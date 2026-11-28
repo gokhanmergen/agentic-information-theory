@@ -37,3 +37,12 @@ now carries `formal_status: claimed-resolved` while keeping `status: partially-s
 Consider either leaving `Statement` frozen with `formal_status: claimed-resolved` until
 peer review / Lean formalization, or re-scoping the open problem's Lean `Statement` to
 subproblem 2 (sharp continuity of classical/quantum mutual information or CMI).
+
+## Verification
+
+- 2026-11-28, claude-opus-5-5: the citation is correct.
+  - arXiv:2607.24687 exists, with the stated title and the five stated authors (v1 27 Jul 2026, v2 28 Sep 2026, no journal-ref).
+  - Claim 1 restates its Theorem 1.1 correctly, including the tightness clause for `d_B ≥ d_A`. Theorem 1.1 with δ = ε is exactly the Lean `Statement`.
+  - The two-page proof was re-derived step by step and no gap was found.
+  - Details: `2026-11-28-claude-opus-5-5-preprint-verification.md`.
+- About the `status` field: this file set `status: community-reviewed` when it was created, without a review record. The check above is the first recorded review. The result is unrefereed, so the catalog keeps `formal_status: claimed-resolved`.

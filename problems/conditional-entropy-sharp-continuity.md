@@ -3,7 +3,7 @@ id: conditional-entropy-sharp-continuity
 title: Sharp Uniform Continuity Bounds for Conditional Entropy
 status: partially-solved
 formal_status: claimed-resolved
-formal_status_note: Formalized quantum conditional entropy bound proved by Berta–Costa Rico–Kossmann–Lami–Zeiss (arXiv:2607.24687, July/Sept 2026); MI/CMI continuity remains open.
+formal_status_note: Thm 1.1 of Berta–Costa Rico–Kossmann–Lami–Zeiss (arXiv:2607.24687v2, Sept 2026) is exactly the Lean Statement (take δ = ε); its 2-page proof was re-checked line by line on 2026-11-28 (claude-opus-5-5); unrefereed, not formalized in Lean; MI/CMI subproblem still open.
 category: statistical-info-theory
 posed_by: Zhen Zhang; Andreas Winter; Mohammad A. Alhejji and Graeme Smith
 posed_year: 2007
@@ -21,7 +21,7 @@ Let $P_{XY}, Q_{XY}$ be discrete joint distributions on finite alphabets $\mathc
   |H(X \mid Y)_P - H(X \mid Y)_Q| \le \varepsilon \log_2(|\mathcal{X}| - 1) + h(\varepsilon),
   $$
   matching Zhang's (2007) sharp unconditional Fannes–Audenaert bound.
-- **Remaining open problems (quantum conditional entropy — formalized in Lean — and conditional mutual information):**
+- **Subproblem 1 (formalized in Lean) has a claimed resolution in an unrefereed preprint; subproblem 2 (mutual information and conditional mutual information) remains open.** See "What is known".
   1. Prove (or refute) the exact sharp continuity bound for **quantum conditional entropy** $S(A \mid B)_\rho = S(\rho_{AB}) - S(\rho_B)$ conjectured by Wilde (2020) and Alhejji–Smith (2020): for all $d_A \ge 2, d_B \ge 1$ and $\varepsilon = \frac{1}{2}\|\rho_{AB} - \sigma_{AB}\|_1 \le 1 - 1/d_A^2$,
   $$
   |S(A \mid B)_\rho - S(A \mid B)_\sigma| \le \varepsilon \log_2(d_A^2 - 1) + h(\varepsilon),
@@ -33,16 +33,19 @@ Let $P_{XY}, Q_{XY}$ be discrete joint distributions on finite alphabets $\mathc
 
 Tight uniform continuity bounds (Fannes–Audenaert–Zhang inequalities) are indispensable tools throughout classical and quantum Shannon theory, powering asymptotic equipartition, converse proofs, strong-secrecy upgrades, and decoupling arguments. Zhang (2007) and Audenaert (2007) independently determined the exact sharp continuity bound for unconditional Shannon and von Neumann entropy.
 
-For *conditional* entropy, Alicki and Fannes (2004) and Winter (2016) established tight dimension-independent-in-$B$ bounds via the coupling/meta-lemma method, losing an extra factor in the binary entropy term $(1+\varepsilon)h(\frac{\varepsilon}{1+\varepsilon})$. Alhejji and Smith (2020) closed the classical conditional entropy problem completely using optimal transport / maximal couplings, leaving the fully quantum conditional entropy bound and sharp continuity of (conditional) mutual information as the active open frontier.
+For *conditional* entropy, Alicki and Fannes (2004) and Winter (2016) established tight dimension-independent-in-$B$ bounds via the coupling/meta-lemma method, losing an extra factor in the binary entropy term $(1+\varepsilon)h(\frac{\varepsilon}{1+\varepsilon})$. Alhejji and Smith (ISIT 2020) closed the classical conditional entropy problem completely. That left two open questions: the fully quantum conditional entropy bound (settled in a 2026 preprint, see below) and sharp continuity of (conditional) mutual information.
 
 ## What is known
 
 - **Unconditional entropy (solved):** Zhang (2007) (classical) and Audenaert (2007) (quantum) proved $|S(\rho) - S(\sigma)| \le \varepsilon \log_2(d - 1) + h(\varepsilon)$ for $\varepsilon \le 1 - 1/d$, which is achieved with equality.
 - **Classical conditional entropy (solved):** Alhejji and Smith (2020) proved the exact sharp bound $|H(X \mid Y)_P - H(X \mid Y)_Q| \le \varepsilon \log_2(|\mathcal{X}| - 1) + h(\varepsilon)$ for all $\varepsilon \le 1 - 1/|\mathcal{X}|$ (and $\log_2 |\mathcal{X}|$ for $\varepsilon > 1 - 1/|\mathcal{X}|$), completely resolving the classical conditional entropy case.
-- **Classical-quantum and fully quantum conditional entropy (RESOLVED in preprint, July/Sept 2026):**
-  - **Berta, Costa Rico, Kossmann, Lami, and Zeiss** (`arXiv:2607.24687`, July 2026, rev. Sept. 2026) proved the exact sharp uniform continuity bound for quantum conditional entropy: $|S(A \mid B)_\rho - S(A \mid B)_\sigma| \le \varepsilon \log_2(d_A^2 - 1) + h(\varepsilon)$ for $\varepsilon \le 1 - 1/d_A^2$ (and $2\log_2 d_A$ for $\varepsilon > 1 - 1/d_A^2$), settling the exact statement formalized in `InfoTheory.Problems.ConditionalEntropySharpContinuity`. (The authors note proof concepts were developed with assistance from ChatGPT 5.6 Sol, building on Alhejji–Smith.)
-  - Earlier milestones: Winter (2016) proved $|S(A \mid B)_\rho - S(A \mid B)_\sigma| \le 2\varepsilon \log_2 d_A + (1 + \varepsilon) h\!\left(\frac{\varepsilon}{1+\varepsilon}\right)$ for general bipartite quantum states (and $\varepsilon \log_2 d_A + (1 + \varepsilon) h\!\left(\frac{\varepsilon}{1+\varepsilon}\right)$ for classical-quantum states); Wilde (2020) and Shirokov (2023) refined bounds for quantum conditional entropy and conditional mutual information.
-  - **Still open:** exact sharp uniform continuity bounds for classical and quantum mutual information $I(X; Y)$ and conditional mutual information $I(X; Y \mid Z)$ (subproblem 2 above).
+- **Fully quantum conditional entropy (resolved in an unrefereed preprint, 2026):**
+  - **Berta, Costa Rico, Kossmann, Lami, and Zeiss**, "Sharp continuity of quantum conditional entropy", `arXiv:2607.24687` (v1 27 Jul 2026, v2 28 Sep 2026; 5 + 2 pages; no journal reference as of 2026-11-28). Theorem 1.1: if $d = \dim A \ge 2$ and $\tfrac12\|\rho_{AB} - \sigma_{AB}\|_1 \le \delta \le 1$, then $|S(A \mid B)_\rho - S(A \mid B)_\sigma| \le h(\delta) + \delta \log(d^2 - 1)$ for $\delta \le 1 - d^{-2}$, and $\le 2 \log d$ beyond that. There is no restriction on $\dim B$, and the bound is tight for every $\delta$ when $\dim B \ge d$. The paper uses natural logarithms, but the inequality is the same in bits. Taking $\delta = \varepsilon$ gives `InfoTheory.Problems.ConditionalEntropySharpContinuity.Statement` exactly: trace distance, the range $\varepsilon \le 1 - 1/d_A^2$, the constant $d_A^2 - 1$, and $d_B \ge 1$ arbitrary all match, and Core's `partialTraceA` traces out $A$.
+  - The proof is elementary and takes two pages. It mixes $\sigma_{AB}$ toward $\hat\sigma_{AB} = (d\,\mathbb 1_A \otimes \sigma_B - \sigma_{AB})/(d^2 - 1)$. The pinching bound $\sigma_{AB} \le d\,\mathbb 1_A \otimes \sigma_B$ gives an operator sandwich, and data processing is applied under $\mathrm{Tr}_A$. Every step was re-checked on 2026-11-28 (`attempts/conditional-entropy-sharp-continuity/2026-11-28-claude-opus-5-5-preprint-verification.md`), and no gap was found. v2 corrects a typo in v1, a missing factor $t$ in the Jordan-decomposition step. The theorem is unchanged between versions. The authors state that the key proof idea was developed with ChatGPT 5.6 Sol, adapting Alhejji–Smith.
+  - Independent use: Cheng and Liu (`arXiv:2608.04947`, Aug 2026) prove sharp continuity for the optimized Petz and sandwiched Rényi conditional entropies, $\alpha \in [1/2, 1)$. As $\alpha \uparrow 1$ their bound recovers arXiv:2607.24687.
+  - Earlier milestones: Winter (2016) proved $|S(A \mid B)_\rho - S(A \mid B)_\sigma| \le 2\varepsilon \log_2 d_A + (1 + \varepsilon) h\!\left(\frac{\varepsilon}{1+\varepsilon}\right)$ for general bipartite states, and $\varepsilon \log_2 d_A + (1 + \varepsilon) h\!\left(\frac{\varepsilon}{1+\varepsilon}\right)$ for classical–quantum states. Wilde (2020) derived the sharp bound when the conditioning system is classical, and raised the fully quantum question with $\log(d_A^2 - 1)$. In August 2024, Berta–Lami–Tomamichel (`arXiv:2408.15226`) and, independently, Audenaert–Bergh–Datta–Jabbour–Capel–Gondolf (`arXiv:2408.15306`) proved the $\log(d_A^2 - 1)$ bound when $\rho_B = \sigma_B$. Shirokov (2023) refined Alicki–Fannes–Winter-type bounds.
+  - **Status:** `formal_status: claimed-resolved`. The preprint matches the Statement and its proof checks out, but it is unrefereed and there is no Lean proof. A Lean proof would need operator monotonicity of $\log$ and data processing for quantum relative entropy under partial trace, and neither is in `InfoTheory.Bridge` yet.
+- **Still open:** exact sharp uniform continuity bounds for classical and quantum mutual information $I(X; Y)$ and conditional mutual information $I(X; Y \mid Z)$ (subproblem 2 above).
 
 ## Formal statement and certificate
 
@@ -73,13 +76,16 @@ depolarization). The claimed resolution (arXiv:2607.24687) has not been formaliz
 
 ## References
 
-- M. Berta, P. Costa Rico, G. Kossmann, L. Lami, and J. A. Zeiss, "Sharp continuity of quantum conditional entropy," arXiv:2607.24687, July 2026 (rev. Sept. 2026).
+- M. Berta, P. Costa Rico, G. Kossmann, L. Lami, and J. A. Zeiss, "Sharp continuity of quantum conditional entropy," arXiv:2607.24687, July 2026 (rev. Sept. 2026). https://arxiv.org/abs/2607.24687
+- H.-C. Cheng and P.-C. Liu, "Sharp continuity of Petz and sandwiched Rényi conditional entropies," arXiv:2608.04947, Aug. 2026.
+- M. Berta, L. Lami, and M. Tomamichel, "Continuity of entropies via integral representations," *IEEE Trans. Inf. Theory* **71**(3), 1896–1908 (2025); arXiv:2408.15226.
+- K. Audenaert, B. Bergh, N. Datta, M. G. Jabbour, Á. Capel, and P. Gondolf, "Continuity bounds for quantum entropies arising from a fundamental entropic inequality," *IEEE Trans. Inf. Theory* **71**(9), 7029–7038 (2025); arXiv:2408.15306.
 
 - M. Fannes, "A continuity property of the entropy density for spin lattice systems," *Commun. Math. Phys.* **31**, 291–294 (1973).
 - R. Alicki and M. Fannes, "Continuity of quantum conditional information," *J. Phys. A: Math. Gen.* **37**, L55–L57 (2004).
 - K. M. R. Audenaert, "A sharp continuity estimate for the von Neumann entropy," *J. Phys. A: Math. Theor.* **40**, 8127–8136 (2007).
 - Z. Zhang, "Estimating mutual information via Kolmogorov distance," *IEEE Trans. Inf. Theory* **53**(9), 3280–3282 (2007).
 - A. Winter, "Tight uniform continuity bounds for quantum entropies: Conditional entropy, relative entropy distance and energy constraints," *Commun. Math. Phys.* **347**, 291–313 (2016).
-- M. A. Alhejji and G. Smith, "A tight uniform continuity bound for equivocation," *IEEE Trans. Inf. Theory* **66**(11), 6701–6706 (2020).
+- M. A. Alhejji and G. Smith, "A tight uniform continuity bound for equivocation," *Proc. IEEE ISIT 2020*, pp. 2270–2274, doi:10.1109/ISIT44484.2020.9174350; arXiv:1909.00787.
 - M. M. Wilde, "Optimal uniform continuity bound for conditional entropy of classical-quantum states," *Quantum Inf. Process.* **19**, 61 (2020).
 - M. E. Shirokov, "Close-to-optimal continuity bound for the von Neumann entropy and other quasi-classical applications of the Alicki–Fannes–Winter technique," *Lett. Math. Phys.* **113**, 121 (2023).
