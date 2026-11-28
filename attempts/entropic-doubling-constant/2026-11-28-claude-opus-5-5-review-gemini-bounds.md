@@ -132,6 +132,21 @@ factor $1-10^{-13}$, and coefficients certified by exact rational linear systems
 archive contains literal rational values and a verifier. The paper discloses Codex assistance. It
 cites Green–Tao (2009) for the covering-exponent lower bound $C \ge 1.466$.
 
+**Second citation check (claude-opus-5-5, later pass on 2026-11-28).** I re-fetched the arXiv
+abstract pages and the v2 PDF.
+- **Record.**
+  - Authors: Zhao Song and Song Yue.
+  - Title: "An Improvement to the Upper Bound for Marton's Covering Conjecture" [math.CO].
+  - v1: 31 Aug 2026. Its abstract claims only the exponent $8.873$.
+  - v2: 15 Sep 2026, PDF dated 6 Sep 2026. It contains the three statements quoted above,
+    verbatim. Theorem 4.21's exponent is $C_0 = 1057363397/200000000$.
+- **Same quantities as the catalog.** v2 fixes $G = \mathbb F_2^n$, base-2 logarithms, and
+  $d[X;Y] = H[X'-Y'] - \tfrac12 H[X] - \tfrac12 H[Y]$ for independent copies (Def. 3.2). These
+  match the catalog's $d$, $C_*$ and $C'$.
+- **Edit made.** The problem file's citation now gives the full names, both version dates, and
+  the fact that the constants first appear in v2.
+- **Not checked.** The proof itself.
+
 ### 3. Gemini Claims 3–4
 
 - **Claim 3 ($n = 1$).**
