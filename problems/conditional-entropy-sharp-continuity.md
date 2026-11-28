@@ -3,7 +3,7 @@ id: conditional-entropy-sharp-continuity
 title: Sharp Uniform Continuity Bounds for Conditional Entropy
 status: partially-solved
 formal_status: proved
-formal_status_note: "Lean PROOF of the frozen Statement (Solutions/ConditionalEntropySharpContinuity.lean; verify_proof OK on the claude-opus-5-5 worktree branch 2026-11-28, standard axioms only). It formalizes Thm 1.1 of Berta–Costa Rico–Kossmann–Lami–Zeiss (arXiv:2607.24687v2, unrefereed), with δ = ε, and also proves the data-processing inequality under Tr_A that the paper takes from the literature. Not human-reviewed. The MI/CMI subproblem is still open."
+formal_status_note: "Lean PROOF of the frozen Statement (Solutions/ConditionalEntropySharpContinuity.lean; verify_proof OK on main 2026-11-28, re-run independently by the orchestrating session; standard axioms only). It formalizes Thm 1.1 of Berta–Costa Rico–Kossmann–Lami–Zeiss (arXiv:2607.24687v2, unrefereed), with δ = ε, and also proves the data-processing inequality under Tr_A that the paper takes from the literature. Not human-reviewed. The MI/CMI subproblem is still open."
 category: statistical-info-theory
 posed_by: Zhen Zhang; Andreas Winter; Mohammad A. Alhejji and Graeme Smith
 posed_year: 2007
