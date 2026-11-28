@@ -155,7 +155,8 @@ def xlogx_upper_N(num: int, den: int) -> int:
     t log t <= t (log_hi(s)/2^P + (t - s)/s)."""
     g = grid_floor(num, den)
     if g is None:
-        return 0
+        # t log t <= 0 for t <= 1;  t log t <= t (t - 1) in general (never used in practice)
+        return 0 if num <= den else -((-(num * (num - den) << (P + QA))) // (den * den))
     e, i, j = g
     mn, ex = grid_val(e, i, j)                 # s = mn / 2^ex
     # t*log_hi/2^P + t*(t - s)/s  =  [num*Lhi*den*mn + 2^P * num*(num*2^ex - mn*den)] / (2^P den^2 mn)
@@ -179,7 +180,8 @@ class Model:
                 C = tuple(int(ci * SC) for ci in c)
                 _check(all(Fr(Ci, SC) == ci for Ci, ci in zip(C, c)), "coef not over 1e12")
                 if any(C):
-                    out.append((W, C))
+                    order = tuple(sorted(range(len(C)), key=lambda i: (-C[i], i)))
+                    out.append((W, C, order))
             return out
         self.h = comp(mdl.h_terms)
         self.g = comp(mdl.g_terms)
@@ -227,18 +229,70 @@ def lp_min(C, lo, hi):
     return -lp_max([-c for c in C], lo, hi)
 
 
-def box_bound(m: Model, lo, hi):
-    """Returns (const, coef): G(p) <= const/DK + coef.p/DC on the box slice."""
+def break_idx(lo, hi, cap, order):
+    """Greedy breakpoint: walk `order` (coordinates by decreasing coefficient), spending the free
+    capacity cap = ONE - sum(lo) on hi - lo; return the coordinate where it runs out.  Mirrors
+    `breakIdx` in Checker.lean (the last index is returned if capacity is never exhausted)."""
+    for n_, k in enumerate(order):
+        if n_ == len(order) - 1:
+            return k
+        w = hi[k] - lo[k]
+        if cap <= w:
+            return k
+        cap -= w
+    return 0
+
+
+def lp_cand(ck, C, lo, hi):
+    v = ck * ONE
+    for ci, l, h in zip(C, lo, hi):
+        d = ci - ck
+        if d > 0:
+            v += d * h
+        elif d < 0:
+            v += d * l
+    return v
+
+
+def lp_max_o(C, order, lo, hi, cap):
+    """Single LP-dual candidate at the greedy breakpoint (an upper bound for every choice of the
+    candidate; equal to the exact LP maximum when the order is right)."""
+    return lp_cand(C[break_idx(lo, hi, cap, order)], C, lo, hi)
+
+
+def lp_min_o(C, order, lo, hi, cap):
+    nC = [-c for c in C]
+    return -lp_cand(nC[break_idx(lo, hi, cap, order[::-1])], nC, lo, hi)
+
+
+ABITS = 12                     # anchor coordinates: a_i = lo_i + ((hi_i - lo_i) * u_i) >> ABITS
+
+
+def anchor_point(lo, hi, u):
+    return [l + (((h - l) * ui) >> ABITS) for l, h, ui in zip(lo, hi, u)]
+
+
+def box_bound(m: Model, lo, hi, u=None):
+    """Returns (const, coef): G(p) <= const/DK + coef.p/DC on the box slice.
+    u = None: the tangent point of each h-term is the grid point at or below the midpoint of its
+    t-range.  u = anchor (integers in [0, 2^ABITS]): the tangent point is the grid point at or
+    below t(a) = C.a at the anchor a = anchor_point(lo, hi, u) (falling back to 2^-EMAX).  Any
+    tangent point m > 0 is sound; anchors only sharpen the bound."""
     n = m.n
     const = 0
     coef = list(m.lin)
     den_t = SC * ONE                          # t = T/den_t
-    for W, C in m.h:
-        t2 = lp_max(C, lo, hi)
+    cap = ONE - sum(lo)
+    a = anchor_point(lo, hi, u) if u is not None else None
+    for W, C, order in m.h:
+        t2 = lp_max_o(C, order, lo, hi, cap)
         if t2 <= 0:
             continue
-        t1 = lp_min(C, lo, hi)
-        g = grid_floor(t1 + t2, 2 * den_t)
+        if a is None:
+            t1 = lp_min_o(C, order, lo, hi, cap)
+            g = grid_floor(t1 + t2, 2 * den_t)
+        else:
+            g = grid_floor(sum(c * x for c, x in zip(C, a)), den_t)
         if g is None:
             g = (EMAX, 0, 0)
         e, i, j = g
@@ -249,11 +303,11 @@ def box_bound(m: Model, lo, hi):
         for k in range(n):
             if C[k]:
                 coef[k] += s * C[k]
-    for W, C in m.g:
-        t2 = lp_max(C, lo, hi)
+    for W, C, order in m.g:
+        t2 = lp_max_o(C, order, lo, hi, cap)
         if t2 <= 0:
             continue
-        t1 = lp_min(C, lo, hi)
+        t1 = max(lp_min_o(C, order, lo, hi, cap), 0)         # t >= 0 on the simplex; clamp keeps the chord sound
         AN = xlogx_upper_N(t1, den_t) if t1 > 0 else 0
         BN = xlogx_upper_N(t2, den_t)
         if t1 == t2:
@@ -270,14 +324,14 @@ def box_bound(m: Model, lo, hi):
     return const, coef
 
 
-def box_upper(m: Model, lo, hi) -> Fr:
-    const, coef = box_bound(m, lo, hi)
+def box_upper(m: Model, lo, hi, u=None) -> Fr:
+    const, coef = box_bound(m, lo, hi, u)
     return Fr(const, DK) + Fr(lp_max(coef, lo, hi), DC * ONE)
 
 
-def box_check(m: Model, lo, hi, Tn: int, Td: int) -> bool:
+def box_check(m: Model, lo, hi, Tn: int, Td: int, u=None) -> bool:
     """True iff the affine majorant is < T = Tn/Td on the box slice (exact integer test)."""
-    const, coef = box_bound(m, lo, hi)
+    const, coef = box_bound(m, lo, hi, u)
     L = lp_max(coef, lo, hi)
     return (const * DC * ONE + L * DK) * Td < Tn * DK * DC * ONE
 
@@ -291,3 +345,66 @@ def tighten(lo, hi):
     if any(a > b for a, b in zip(nlo, nhi)):
         return None
     return nlo, nhi
+
+
+# ------------------------------------------------------------------ anchors (untrusted search)
+def fw_anchor(m: Model, lo, hi, iters=25):
+    """Heuristic (floating point, NOT part of any proof): Frank-Wolfe maximisation over the box
+    slice of the concave majorant  sum_h W h(C.p) + (chords of the g-terms) + lin.p ; returns the
+    maximiser encoded as an anchor u (integers in [0, 2^ABITS]) relative to the box."""
+    import math
+    n = m.n
+    flo = [x / ONE for x in lo]
+    fhi = [x / ONE for x in hi]
+    den = float(SC)
+    cap = ONE - sum(lo)
+    coef0 = [x / DC for x in m.lin]
+    for W, C, order in m.g:
+        t2 = lp_max_o(C, order, lo, hi, cap) / (SC * ONE)
+        if t2 <= 0:
+            continue
+        t1 = max(lp_min_o(C, order, lo, hi, cap), 0) / (SC * ONE)
+        A = t1 * math.log(t1) if t1 > 0 else 0.0
+        if t2 - t1 <= 1e-300:
+            continue
+        B = t2 * math.log(t2)
+        sl = (B - A) / (t2 - t1)
+        for k in range(n):
+            coef0[k] += W / den * sl * C[k] / den
+    hs = [(W / den, [c / den for c in C]) for W, C, _ in m.h]
+
+    def lp_arg(g):
+        order = sorted(range(n), key=lambda i: -g[i])
+        p = list(flo)
+        c = 1.0 - sum(flo)
+        for i in order:
+            inc = min(fhi[i] - flo[i], c)
+            if inc > 0:
+                p[i] += inc
+                c -= inc
+        return p
+    pts = []
+    for i in range(n):
+        e = [0.0] * n
+        e[i] = 1.0
+        pts.append(lp_arg(e))
+        e[i] = -1.0
+        pts.append(lp_arg(e))
+    p = [sum(q[i] for q in pts) / len(pts) for i in range(n)]
+    for it in range(iters):
+        g = list(coef0)
+        for w, C in hs:
+            t = sum(c * x for c, x in zip(C, p))
+            sl = -(1 + math.log(max(t, 1e-300)))
+            for k in range(n):
+                g[k] += w * sl * C[k]
+        s_ = lp_arg(g)
+        gam = 2.0 / (it + 3)
+        p = [x + gam * (y - x) for x, y in zip(p, s_)]
+    u = []
+    for x, l, h in zip(p, flo, fhi):
+        if h - l <= 0:
+            u.append(0)
+        else:
+            u.append(max(0, min(1 << ABITS, round((x - l) / (h - l) * (1 << ABITS)))))
+    return u

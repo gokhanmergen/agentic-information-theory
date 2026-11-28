@@ -56,8 +56,8 @@ def emit_tables():
 
 
 def model_lean(name, m):
-    hs = ", ".join(f"⟨{W}, {lean_list(C)}⟩" for W, C in m.h)
-    gs = ", ".join(f"⟨{W}, {lean_list(C)}⟩" for W, C in m.g)
+    hs = ", ".join(f"⟨{W}, {lean_list(C)}, {lean_list(o)}⟩" for W, C, o in m.h)
+    gs = ", ".join(f"⟨{W}, {lean_list(C)}, {lean_list(o)}⟩" for W, C, o in m.g)
     return (f"def {name} : Model where\n  hs := [{hs}]\n  gs := [{gs}]\n"
             f"  lin := {lean_list(m.lin)}\n")
 
@@ -76,7 +76,7 @@ def emit_models(jobs):
     print("end InfoTheory.HLL40")
 
 
-def collect_leaves(job, T, limit=None):
+def collect_leaves(job, T, limit=None, fw=False):
     m = bnb.make_model(job)
     Tn, Td = T.numerator, T.denominator
     root = K.tighten([0] * m.n, [K.ONE] * m.n)
@@ -87,10 +87,18 @@ def collect_leaves(job, T, limit=None):
         lo, hi = stack.pop()
         nodes += 1
         if K.box_check(m, lo, hi, Tn, Td):
-            leaves.append((lo, hi))
+            if not fw:
+                leaves.append((lo, hi, None))
             if limit and len(leaves) >= limit:
                 break
             continue
+        if fw:
+            u = K.fw_anchor(m, lo, hi)
+            if K.box_check(m, lo, hi, Tn, Td, u):
+                leaves.append((lo, hi, u))
+                if limit and len(leaves) >= limit:
+                    break
+                continue
         widths = [b - a for a, b in zip(lo, hi)]
         ax = max(range(m.n), key=lambda i: (widths[i], -i))
         mid = (lo[ax] + hi[ax]) // 2
@@ -112,14 +120,18 @@ if __name__ == "__main__":
         emit_tables()
     elif what == "models":
         emit_models(sys.argv[2:])
-    elif what == "boxes":
+    elif what in ("boxes", "aboxes"):
         job, n, seed = sys.argv[2], int(sys.argv[3]), int(sys.argv[4])
         T = bnb.T5 + K.Fr(7, 10 ** 7)
-        leaves = collect_leaves(job, T, limit=int(sys.argv[5]) if len(sys.argv) > 5 else None)
+        leaves = collect_leaves(job, T, limit=int(sys.argv[5]) if len(sys.argv) > 5 else None,
+                                fw=(what == "aboxes"))
         rng = random.Random(seed)
         pick = rng.sample(leaves, min(n, len(leaves)))
         name = job.replace(":", "_")
         print("import HLL40.Models\n\nnamespace InfoTheory.HLL40\n")
-        for k, (lo, hi) in enumerate(pick):
-            print(f"def box_{name}_{k} : List Int × List Int := ({lean_list(lo)}, {lean_list(hi)})")
+        pre = "abox" if what == "aboxes" else "box"
+        for k, (lo, hi, u) in enumerate(pick):
+            print(f"def {pre}_{name}_{k} : List Int × List Int := ({lean_list(lo)}, {lean_list(hi)})")
+            if u is not None:
+                print(f"def {pre}_{name}_{k}_u : List Nat := {lean_list(u)}")
         print("\nend InfoTheory.HLL40")

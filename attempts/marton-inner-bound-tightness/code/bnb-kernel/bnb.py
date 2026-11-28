@@ -55,11 +55,13 @@ def make_model(job):
     return K.branch_model(key)
 
 
-def certify(m, T: Fr, max_nodes: int, want_tree=False):
+def certify(m, T: Fr, max_nodes: int, want_tree=False, fw=False):
     Tn, Td = T.numerator, T.denominator
     root = K.tighten([0] * m.n, [K.ONE] * m.n)
     stack = [(root[0], root[1], 0)]
     nodes = leaves = 0
+    anchored = 0
+    anchors = []
     max_depth = 0
     bits = [] if want_tree else None
     while stack:
@@ -72,6 +74,15 @@ def certify(m, T: Fr, max_nodes: int, want_tree=False):
             if want_tree:
                 bits.append(0)
             continue
+        if fw:
+            u = K.fw_anchor(m, lo, hi)
+            if K.box_check(m, lo, hi, Tn, Td, u):
+                leaves += 1
+                anchored += 1
+                if want_tree:
+                    bits.append(2)
+                    anchors.append(u)
+                continue
         if want_tree:
             bits.append(1)
         widths = [b - a for a, b in zip(lo, hi)]
@@ -93,23 +104,30 @@ def certify(m, T: Fr, max_nodes: int, want_tree=False):
                 max_depth = max(max_depth, d + 1)
             elif want_tree:
                 pass  # an empty child is recomputed (and skipped) by the checker
-    res = dict(certified=True, nodes=nodes, leaves=leaves, max_depth=max_depth)
+    res = dict(certified=True, nodes=nodes, leaves=leaves, anchored_leaves=anchored, max_depth=max_depth)
     if want_tree:
-        res["tree_bits"] = len(bits)
+        res["tree_symbols"] = len(bits)
         res["_bits"] = bits
+        res["_anchors"] = anchors
     return res
 
 
 def run_job(args):
-    job, T, max_nodes, tree_dir = args
+    job, T, max_nodes, tree_dir, fw = args
     m = make_model(job)
     t0 = time.time()
-    res = certify(m, T, max_nodes, want_tree=tree_dir is not None)
+    res = certify(m, T, max_nodes, want_tree=tree_dir is not None, fw=fw)
     if tree_dir is not None and res.get("certified"):
         bits = res.pop("_bits")
-        with open(os.path.join(tree_dir, job.replace(":", "_") + ".bits"), "w") as fh:
+        anchors = res.pop("_anchors")
+        tag = job.replace(":", "_") + ("_fw" if fw else "")
+        with open(os.path.join(tree_dir, tag + ".bits"), "w") as fh:
             fh.write("".join(map(str, bits)))
+        if fw:
+            with open(os.path.join(tree_dir, tag + ".anchors"), "w") as fh:
+                fh.write("\n".join(" ".join(map(str, u)) for u in anchors))
     res.pop("_bits", None)
+    res.pop("_anchors", None)
     res.update(job=job, seconds=round(time.time() - t0, 1))
     print(json.dumps(res), flush=True)
     return res
@@ -126,6 +144,7 @@ def main():
                     help="T = T5 + margin*1e-7 (default 7: tau = G(19) + 1.2e-6)")
     ap.add_argument("--target", help="exact T (overrides --margin-e7)")
     ap.add_argument("--tree-dir")
+    ap.add_argument("--fw", action="store_true", help="try Frank-Wolfe anchors before splitting")
     ap.add_argument("--out")
     a = ap.parse_args()
     T = Fr(a.target) if a.target else T5 + a.margin_e7 / 10 ** 7
@@ -135,10 +154,10 @@ def main():
     results = []
     if a.procs == 1:
         for j in jobs:
-            results.append(run_job((j, T, a.max_nodes, a.tree_dir)))
+            results.append(run_job((j, T, a.max_nodes, a.tree_dir, a.fw)))
     else:
         with Pool(a.procs) as pool:
-            for r in pool.imap_unordered(run_job, [(j, T, a.max_nodes, a.tree_dir) for j in jobs]):
+            for r in pool.imap_unordered(run_job, [(j, T, a.max_nodes, a.tree_dir, a.fw) for j in jobs]):
                 results.append(r)
     if a.out:
         json.dump(dict(T=f"{T.numerator}/{T.denominator}", results=results), open(a.out, "w"), indent=1)
