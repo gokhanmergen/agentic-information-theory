@@ -1,7 +1,9 @@
 ---
 id: zero-error-broadcast-channel
 title: Zero-Error Broadcasting over the Pentagon: Is the Free-Lunch Point of C₅ Positive?
-status: open
+status: partially-solved
+formal_status: disproved
+formal_status_note: "Lean DISPROOF (Solutions/ZeroErrorBroadcastChannel.lean; verify_proof OK 2026-11-28, standard axioms only): ρ*(C₅) = 0, i.e. C_ρ(C₅) < ½ log₂ 5 for every ρ > 0, via a sharpened Hu–Shayevitz Lovász-type bound (per-codeword pair count). New as far as we know; not human-reviewed. The exact ρ-capacity of C₅ (Hu–Shayevitz Problem 1(ii)) and Problem 2 remain open."
 category: zero-error
 posed_by: Sihuang Hu, Ofer Shayevitz
 posed_year: 2017
@@ -66,7 +68,20 @@ while each cluster has size $2^{\rho n}$.
   regular graphs (Theorem 4) applies only for $\rho$ in roughly $(0.58, 1.55)$ bits and does
   not decide whether $\rho^*(C_5) > 0$.
 - Single-letter: $\alpha_2(C_5) = 1$ (Example 6).
-- No later work that settles $\rho^*(C_5)$ was found (searched 2026-11-27).
+- No published work settles $\rho^*(C_5)$ (searched 2026-11-27 and 2026-11-28; Semantic
+  Scholar lists three papers citing Hu–Shayevitz, none of which addresses it).
+- **Resolved here (2026-11-28): $\rho^*(C_5) = 0$, so the `Statement` is false.** See
+  `attempts/zero-error-broadcast-channel/2026-11-28-claude-opus-5-5-no-free-lunch.md`, with
+  a verified Lean disproof in `lean/InfoTheory/Solutions/ZeroErrorBroadcastChannel.lean`.
+  The proof is Hu–Shayevitz's Lovász-type argument with one counting step sharpened. The
+  pairs inside clusters are counted per codeword ($N r^i\binom ni$) instead of over the whole
+  graph ($m^n r^i\binom ni$). Every zero-error code satisfies
+  $M_1M_2 \le 5^{n/2}(1+(M_1-1)g)$ with $g = (\sqrt5-1)/2$, and for all $P \ge 1$, $t > 0$,
+  also $M_1M_2 \le 5^{n/2}(M_1t + (1+5g^P)^n/t^{P-1})$. Together these give
+  $C_\rho(C_5) < \tfrac12\log_2 5$ for every $\rho > 0$; quantitatively the gap is
+  $\Theta(\rho/\log(1/\rho))$ (`[sketch]`). The exact $C_\rho(C_5)$ (Problem 1(ii)) and a
+  characterization of $\rho^*(G) > 0$ (Problem 2) remain open. The result is new as far as we
+  know. It has not been human-reviewed.
 
 ## Formal statement (Lean)
 
@@ -91,6 +106,13 @@ while each cluster has size $2^{\rho n}$.
 - Every code has `M₂ ≤ α(C₅^{⊠n}) ≤ √5ⁿ`, so every point of the region has
   `R₂ ≤ ½ log₂ 5`. The $C_5$ receiver alone sees exactly the single-user problem.
 - Every code has `M₁ M₂ ≤ 5ⁿ`, so any witness has `ρ ≤ ½ log₂ 5`.
+
+**Solution** (`lean/InfoTheory/Solutions/ZeroErrorBroadcastChannel.lean`):
+`theorem disproof : ¬ Statement`. `python3 scripts/verify_proof.py --verify
+zero-error-broadcast-channel` passes all three gates (build, `leanchecker`, `CheckSolution`),
+with axioms `propext`, `Classical.choice`, `Quot.sound` only. The file imports only the frozen
+problem module and Mathlib. It realizes the umbrella by explicit vectors in $\mathbb R^3$, so
+the proof needs no trigonometry.
 
 ## References
 
