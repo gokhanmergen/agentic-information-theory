@@ -69,6 +69,15 @@ descends from partial answers to this question.
   - Claimed full solutions are not accepted: Vaezi–Poor (arXiv:1509.02953) was withdrawn
     for a flawed outer bound, and Khandani's preprints (arXiv:2011.12981, arXiv:2501.14941)
     are unrefereed.
+  - Cioffi, "The Gaussian Multiuser Channel Capacity Region" (arXiv:2609.17212v2, Sep 2026,
+    unrefereed), claims a capacity-region construction for Gaussian multiuser channels, the
+    two-user IC included, with Gaussian inputs shown optimal. But it *defines* a memoryless
+    multiuser channel to include an admissible "independent-use signaling ensemble": inputs
+    independent across channel uses given the time-sharing schedule (its Definition, eq. (6)).
+    That is a restricted signaling class, not the operational capacity region of the formal
+    question, so it does not resolve the problem. An earlier paper from the same group
+    (Bhattacharya–Gorle–Mohsin–Cioffi, arXiv:2501.15013) argues informally ("we reason") that
+    Gaussian codebooks suffice. (Checked 2026-11-28 from the PDF of 2609.17212v2.)
 - **Statement-fix (2026-11-27).** The earlier Lean statement compared capacity with the
   *convex hull* of single-phase Gaussian HK polytopes under power control (plain
   time-sharing). That set is strictly smaller than Gaussian HK with a coded time-sharing

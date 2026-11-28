@@ -38,6 +38,7 @@ Combining MDS-coded storage ($K > 1$) with server collusion ($T > 1$)—known as
   $$C(N, K, 1, M) = \left(1 + \frac{K}{N} + \left(\frac{K}{N}\right)^2 + \dots + \left(\frac{K}{N}\right)^{M-1}\right)^{-1}, \qquad C_\infty(N, K, 1) = 1 - \frac{K}{N}.$$
 - **Star-product achievability (Freij-Hollanti et al. 2017; Tajeddine–Gnilke–El Rouayheb 2018):** Using star products of Generalized Reed–Solomon codes, rate $\left(\sum_{i=0}^{M-1} \left(\frac{K+T-1}{N}\right)^i\right)^{-1}$ is achievable whenever $K + T - 1 < N$, giving $C_\infty(N, K, T) \ge 1 - \frac{K+T-1}{N}$.
 - **Disproof of the finite-$M$ conjecture (Sun–Jafar 2018):** For $(N, K, T, M) = (4, 2, 2, 2)$, Sun and Jafar constructed a scheme achieving rate $3/5 = 0.6$, strictly exceeding the conjectured value $(1 + 3/4)^{-1} = 4/7 \approx 0.5714$.
+- **More finite-$M$ counterexamples (2026, unrefereed).** Sun, Tao, Xu and Zhang, "A Disguise-and-Squeeze PIR Scheme for the MDS-TPIR Setting and Beyond" (arXiv:2603.10769v1, Mar 2026), extend the Sun–Jafar counterexample to $(M, N, T, K) = (2, N, 2, K)$ for every $N \ge K+2$. Over GRS codes they reach rate $\frac{N^2-N}{N^2+KN-2K}$, which equals the linear MDS-TPIR capacity when $K = 2$. These are $M = 2$ results and do not bear on the asymptotic ($M \to \infty$) Statement.
 - **Restricted converses (Holzbaur–Freij-Hollanti–Li–Hollanti 2021):** Proved that the Freij-Hollanti formula *is* exact when restricted to **linear, full support-rank** MDS-TPIR schemes, while also showing that relaxing full support-rank allows strictly higher rates for small $M$.
 - **General converse / asymptotic limit $M \to \infty$:** Remains open for general $(N, K, T)$ with $K \ge 2$ and $T \ge 2$.
 
@@ -71,3 +72,5 @@ Combining MDS-coded storage ($K > 1$) with server collusion ($T > 1$)—known as
 - R. Tajeddine, O. W. Gnilke, and S. El Rouayheb, "Private information retrieval from MDS coded data in distributed storage systems," *IEEE Trans. Inf. Theory*, 64(11):7081–7093, 2018.
 - H. Sun and S. A. Jafar, "Private information retrieval from MDS coded data with colluding servers: Settling a conjecture by Freij-Hollanti et al.," *IEEE Trans. Inf. Theory*, 64(2):1000–1022, 2018.
 - L. Holzbaur, R. Freij-Hollanti, J. Li, and C. Hollanti, "Towards the capacity of private information retrieval from coded and colluding servers," *IEEE Trans. Inf. Theory*, 68(1):517–537, 2022 (arXiv:1903.12552, 2019/2021).
+- R. Sun, R. Tao, J. Xu, and Y. Zhang, "A disguise-and-squeeze PIR scheme for the MDS-TPIR setting and beyond," arXiv:2603.10769v1, 2026.
+- R. Sun and Y. Zhang, "The capacity of private information retrieval from coded storage systems with colluding, robust and Byzantine servers," arXiv:2610.37412v1, 2026.

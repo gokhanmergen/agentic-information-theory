@@ -33,6 +33,7 @@ For **noiseless** shuffling and for **memoryless substitution channels** (such a
 - **Substitution noise ($\mathrm{BSC}(p)$ and general DMCs):**
   - Shomorony and Heckel (2021) proved $C_{\mathrm{shuf\text{-}BSC}}(p, \beta) \le 1 - h(p) - 1/\beta$ and showed equality $C_{\mathrm{shuf\text{-}BSC}}(p, \beta) = 1 - h(p) - 1/\beta$ holds whenever $p < 1/4$ and $\beta > \frac{2}{-\log_2(1 - 2p(1-p))}$ (sufficiently large $\beta$), while also showing that for smaller $\beta$ / higher noise, index errors prevent naive index separation.
   - Weinberger and Merhav (2022) derived exact capacity characterizations and error-exponent bounds for the shuffled-sampling DNA storage channel over **arbitrary memoryless substitution DMCs** in the $L = \beta \log_2 M$ regime, using multi-draw mutual information and Poissonized coverage analysis.
+  - **BSC case closed for all parameters (2026, unrefereed).** Liu and Raviv, "The Capacity of the Noisy Torn Paper Channel and the Noisy Shuffling Channel" (arXiv:2610.19300v1, 13 Oct 2026, Thm 2), prove the converse $\limsup \frac1n \sup I(X;Y) \le (1-h(p)-\alpha)^+$ for the noisy shuffling channel with $\mathrm{BSC}(p)$, $p\in(0,1/2)$, where $\alpha = \lim \log n/\ell$ ($=1/\beta$ in this file's normalization). Liu–Raviv say Shomorony–Heckel's index-based scheme achieves every rate below $1-h(p)-1/\beta$, and that the gap left by [Shomorony–Heckel] in part of the parameter range was on the converse side; that is the side their Theorem 2 supplies. Together these give capacity $(1-h(p)-1/\beta)^+$ for every $p$ and $\beta$. (So the general upper bound attributed to Shomorony–Heckel in the bullet above should be read as holding only in their parameter range; not re-checked against SH 2021.) Their discussion (Sec. V) lists insertions and deletions, where the noise also changes the fragment lengths, as an open extension. So the deletion question below is still open as of Oct 2026, and the BSC analogue of the frozen law holds at every $\beta$, not only for large $\beta$.
 - **Deletion / indel noise (open):**
   - Lenz, Siegel, Wachter-Zeh, and Yaakobi (2019, 2020) constructed explicit coding schemes and derived bounds for unordered sets of strings under substitutions and deletions.
   - Exact capacity of the shuffled-noisy-draws channel with $\mathrm{Del}_d$ (or general insertion–deletion) noise remains **open**—both because $C_{\mathrm{del}}(d)$ itself is unknown and because proving the exact $1/\beta$ shuffling-penalty identity $C_{\mathrm{shuf\text{-}del}}(d, \beta) = C_{\mathrm{del}}(d) - 1/\beta$ for large $\beta$ requires controlling finite-blocklength error exponents of $\mathrm{Del}_d$ at logarithmic strand length $L = \beta \log_2 M$.
@@ -43,7 +44,8 @@ Adversarial audit (2026-11-27): the Lean `Statement` is faithful to the open que
 covers the shuffling channel without sampling (each strand is read exactly once).
 - The noiseless (`1 - 1/β`) and BSC (`1 - h(p) - 1/β`, large β) laws are proved results
   (Shomorony–Heckel 2021).
-- A search found no 2024–2026 result for deletion noise.
+- A search (2026-11-28) found no 2024–2026 result for deletion noise. The closest is Liu–Raviv
+  (arXiv:2610.19300), which settles the BSC case and explicitly leaves deletions open.
 
 Certificate `lean/InfoTheory/Known/Certificates/DnaStorageUnorderedChannel.lean` proves the following:
 - Rate 0 is achievable, so the capacity set is non-empty and the capacity is `≥ 0`.
@@ -60,3 +62,4 @@ Not certified: that the set of achievable rates is bounded above, which is neede
 - A. Lenz, P. H. Siegel, A. Wachter-Zeh, and E. Yaakobi, "Anchor-based correction of substitutions in indexed sets," *Proc. IEEE ISIT*, pp. 757–761, 2019 (and "Coding over sets for DNA storage," *IEEE Trans. Inf. Theory*, 66(4):2331–2351, 2020).
 - I. Shomorony and R. Heckel, "DNA-based storage: Models and fundamental limits," *IEEE Trans. Inf. Theory*, 67(6):3675–3689, 2021.
 - N. Weinberger and N. Merhav, "The DNA storage channel: Capacity and error probability bounds," *IEEE Trans. Inf. Theory*, 68(9):5657–5700, 2022.
+- J. Liu and N. Raviv, "The capacity of the noisy torn paper channel and the noisy shuffling channel," arXiv:2610.19300v1, Oct. 2026.

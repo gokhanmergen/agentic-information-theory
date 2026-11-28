@@ -29,6 +29,20 @@ Because $\overline{\Gamma^*_n}$ is non-polyhedral for $n \ge 4$ (Matúš 2007), 
 - **Exact characterization via $\overline{\Gamma^*_n}$:** Yan, Yeung, and Zhang (2007, 2012) expressed the exact multi-source network coding capacity region in terms of $\Gamma^*_n$ and its closure $\overline{\Gamma^*_n}$. Chan and Grant (2008) showed a converse duality: characterizing $\overline{\Gamma^*_n}$ is equivalent to determining the capacity regions of all multi-source networks.
 - **Shannon-type LP outer bound is computable but not tight:** Replacing $\overline{\Gamma^*_n}$ by the Shannon polymatroid cone $\Gamma_n$ gives a computable linear-programming outer bound, which is strictly loose for general networks (Dougherty–Freiling–Zeger 2007).
 - **Undecidability of exact zero-error solvability (settled 2022–2023):** Cheuk Ting Li (IEEE TIT 2023, arXiv:2205.11461) proved that deciding whether a given network admits an exact zero-error scalar/vector network code of rate $1$ is **undecidable** (along with conditional information inequalities and conditional independence implication).
+- **Undecidability of exact membership in $\overline{\Gamma^*_n}$ (2025).**
+  - Yashfe, "On the recognition problem for limits of entropy functions" (arXiv:2509.06302v1,
+    Sep 2025, Thm 1), proves that no algorithm decides, given $n$ and an integer vector
+    $v\in\mathbb Z^{2^n}$, whether $v\in\overline{\Gamma^*_n}$. Equivalently, no algorithm decides
+    whether a finite matroid is almost entropic.
+  - Earlier, Kühne–Yashfe (arXiv:2206.03465) proved the same for entropic and for
+    almost-multilinear representability.
+  - Through the Chan–Grant duality between entropy functions and network codes, this strongly
+    suggests that *exact* questions about asymptotic network-coding capacity, such as "is
+    $C_{\mathrm{asymp}}(\mathcal N)\ge 1$?", are undecidable `[heuristic]`. The reduction was
+    not written out here.
+  - It does **not** settle the frozen Statement. That asks for approximation with a promise
+    gap $1/\mathrm{prec}$, and an undecidable exact threshold is compatible with a computable
+    real number, just as "$x\ge1$?" is undecidable for computable reals in general.
 - **Asymptotic / vanishing-error capacity remains open:** As explicitly noted by Li (2023), the undecidability proof for exact zero-error solvability uses exact conditional independence / group-homomorphism constraints that break down under vanishing $\varepsilon$-error approximations; whether $C_{\mathrm{asymp}}(\mathcal{N})$ is computable (approximable to within any rational $\varepsilon > 0$) remains **open**.
 
 ## Formal statement and certificate
@@ -55,3 +69,5 @@ Certificate `lean/InfoTheory/Known/Certificates/NetworkCodingCapacityDecidabilit
 - F. Matúš, "Infinitely many information inequalities," *Proc. IEEE ISIT*, pp. 41–44, 2007.
 - T. H. Chan and A. Grant, "Dualities between entropy functions and network codes," *IEEE Trans. Inf. Theory*, 54(10):4470–4487, 2008.
 - C. T. Li, "Undecidability of network coding, conditional information inequalities, and conditional independence implication," *IEEE Trans. Inf. Theory*, 69(6):3493–3510, 2023 (arXiv:2205.11461, 2022).
+- G. Yashfe, "On the recognition problem for limits of entropy functions," arXiv:2509.06302v1, 2025.
+- L. Kühne and G. Yashfe, "On entropic and almost multilinear representability of matroids," arXiv:2206.03465, 2022.
