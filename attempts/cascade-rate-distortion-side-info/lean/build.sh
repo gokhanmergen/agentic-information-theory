@@ -13,7 +13,7 @@ set -e
 HERE=$(cd "$(dirname "$0")" && pwd)
 REPO=$(cd "$HERE/../../.." && pwd)
 OUT=${CASCADE_BUILD_DIR:-$HERE/.build}
-MODULES=${CASCADE_MODULES:-"Glue Pullback Reduction"}
+MODULES=${CASCADE_MODULES:-"Glue Pullback Reduction Eta"}
 mkdir -p "$OUT/Cascade"
 cd "$REPO/lean"
 CHECK=""

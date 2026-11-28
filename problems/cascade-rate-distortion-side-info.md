@@ -76,9 +76,9 @@ converse bounds remains a central open problem in multiterminal rate-distortion 
   for finite-alphabet discrete memoryless sources (with an unbounded gap in $R_2$), via an
   exponential-family Jacobian converse for the quadratic-Gaussian cascade pulled back onto a
   finite quantized grid. A Lean reduction (2026-11-28,
-  `2026-11-28-claude-opus-5-5-lean-disproof-plan.md`) proves `¬ Statement` from three named
-  facts: the Gaussian operational converse, a 1-D quantization-error bound, and the witness bounds.
-  The finite and measure-theoretic glue is kernel-checked. Finding a computable single-letter
+  `2026-11-28-claude-opus-5-5-lean-disproof-plan.md`) proves `¬ Statement` from two named facts:
+  the Gaussian operational converse and the witness bounds. The 1-D quantization-error bound and
+  the finite and measure-theoretic glue are kernel-checked. Finding a computable single-letter
   characterization of the exact cascade rate-distortion region remains open.
 
 ## References

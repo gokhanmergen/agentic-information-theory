@@ -23,22 +23,27 @@ and found none (Claim 5). Every such converse is a single-letter or cut-set boun
 **Proved in Lean** (standard axioms only, in `attempts/cascade-rate-distortion-side-info/lean/`,
 built by `build.sh`):
 
-`not_statement_of_gaussian_facts : H_G → H_η → H_W → ¬ Statement`
+`not_statement_of_gaussian_facts : H_G → H_η → H_W → ¬ Statement`, and `eta_bound : H_η`, hence
 
-The three hypotheses are explicit statements about concrete objects:
+`not_statement_of_gaussian_converse_and_witness : H_G → H_W → ¬ Statement`.
+
+The hypotheses are explicit statements about concrete objects (`H_η` is now proved):
 
 | | statement | source on paper |
 |---|---|---|
 | `H_G` | Gaussian operational converse: every real cascade code for `X ~ N(0,1)`, `Y = X + N(0,1)` with `M₁ ≤ 2^{n r₁}`, `M₂ ≤ 2^{n r₂}` has MSE `≥ v₀ + v₀² 2^{-2r₂}`, where `v₀ = 2^{-2r₁}/2` | gemini Claim 2 (non-EPI form) |
-| `H_η` | `E[(X − Q_Δ X)²] ≤ 10⁻⁵` for `X ~ N(0,1)`, step `1/200`, range `[−9, 9]` | Claim 3, item 1 (`≈ 6.25·10⁻⁶`) |
+| `H_η` | `E[(X − Q_Δ X)²] ≤ 10⁻⁵` for `X ~ N(0,1)`, step `1/200`, range `[−9, 9]` — **proved** (`Cascade/Eta.lean`) | Claim 3, item 1 (`≈ 6.25·10⁻⁶`) |
 | `H_W` | for some secondary grid `(δ, M_δ)`, the paper witness has distortion `≤ 0.2545`, `I(X;U|Y) ≤ 0.504`, `I(X,Y;X̂) ≤ 1.296` on the quantized source | Claim 3, items 2–5 (limits `0.25439`, `0.50383`, `1.29533`) |
 
 All the glue is proved:
 
 - outer-bound membership of every product-form witness;
 - the pull-back of a real-valued converse to the quantized source;
-- the transport of `H_η`;
+- the transport of `H_η`, and `H_η` itself;
 - the closing numerical inequality.
+
+**Remaining hypotheses:** `H_G` (the Gaussian converse, the hard core) and `H_W` (the witness
+bounds).
 
 ## Approach
 
@@ -98,17 +103,26 @@ All the glue is proved:
 
    A proof of either hypothesis can therefore work at moderate precision, and `H_W` only needs some
    finite `δ`.
+3a. **[proved]** *(`H_η`; `Cascade/Eta.lean`, `eta_bound`.)* `E[(X − cΔ(qΔ X))²] ≤ 10⁻⁵` for
+   `X ~ N(0,1)`. The proof has two steps.
+   - Pointwise (`sq_err_le`): `(x − cΔ(qΔ x))² ≤ 1/160000 + 81 e^{−81}(e^{9x} + e^{−9x})`. In range
+     the error is at most half a step (`gridQ_cases`). Out of range it is at most `|x|`, and
+     `x² ≤ 81 e^{9|x|−81}` for `|x| ≥ 9`.
+   - Integrating with the Gaussian mgf (`mgf_fun_id_gaussianReal`) gives
+     `1/160000 + 162 e^{−81/2} ≤ 10⁻⁵`.
+
+   Hence `not_statement_of_gaussian_converse_and_witness : H_G → H_W → ¬ Statement`.
 4. **[sketch]** *(The remaining chain, with difficulty and size estimates.)* Each row is a separate
    work package; the estimates are for an agent familiar with `Bridge/`.
 
    | package | content | what exists | difficulty | estimate |
    |---|---|---|---|---|
-   | `H_η` | 1-D Gaussian integral. On `|x| ≤ 9.0025` the integrand is `≤ 1/160000`. On the tail, `(x−9)² ≤ x²` and `E[X² 1{|X|>9}] ≤ E[X^{2k+2}]/81^k`, or use an exponential moment `E e^{aX²}` | `gaussianReal`, `integral_gaussian`; the floor/clamp algebra of `gridQ` | routine | 200–500 lines |
+   | `H_η` | 1-D Gaussian integral | — | **done** (Claim 3a) | 190 lines |
    | `H_W`, distortion and `R₂` | gemini items 4–5: Minkowski on `X_Δ − X̂_Δ`, the variance identities `‖X/4 − N/4 − W/2‖ = 1/2`, and `I(X_Δ,Y_Δ;X̂_Δ) ≤ h(Z) − h(W/2)` via max-entropy. Plus the `δ → 0` limit (pmf convergence, because `Z` has a density) | Core MI is finite-only. There is no mixed discrete/continuous MI and no DPI into a continuous variable | moderate–hard | 1,500–3,000 lines |
    | `H_W`, `R₁` | `I(X_Δ;U_Δ|Y_Δ) ≤ I(X_Δ;X_Δ+W|Y_Δ) ≤ ½ log₂(1 + 2 E[(X_Δ − Y_Δ/2)²])`, then Minkowski | same gap: mixed MI, conditional max-entropy | moderate | shared with the row above |
    | `H_G` | gemini Claim 2, five steps: (1) `h(Xⁿ|Yⁿ) − h(Xⁿ|M₁,Yⁿ) = H(M₁|Yⁿ)`; (2) multivariate Gaussian max-entropy `h(Z) ≤ ½ log((2πe)ⁿ det Cov Z)`, conditionally, so `E log det Σ ≥ n log v₀`; (3) MSE orthogonality, AM–GM and Jensen; (4) the exponential family `A_{m₁}(θ)` (differentiation under the integral, `∇A = T`, `∇²A = Σ ≻ 0`, global injectivity of `y ↦ T(m₁,y)`) and change of variables for differential entropy, `h(T|M₁=m₁) = h(Y|M₁=m₁) + E log det Σ − n log σ²`; (5) `H(X̂) ≥ I(T;X̂) = h(T) − h(T|X̂)` with an n-dim Gaussian max-entropy bound | Mathlib: `integral_image_eq_integral_abs_det_fderiv_smul` (change of variables for injective differentiable maps), `hasFDerivAt_integral_of_dominated_of_fderiv_le`, `gaussianReal`/`multivariateGaussian`. Bridge: `Density d`, `diffEntropy`, 1-D max-entropy only, no conditional differential entropy, no mixed discrete/continuous entropies | **hard (the core)** | 5,000–10,000 lines |
 
-   Recommended order: first `H_η` (cheap; it fixes the `gridQ` API); then `H_G` steps (3) and (5),
+   Recommended order (`H_η` is done): first `H_G` steps (3) and (5),
    which are pure inequalities given the right entropy notions; then the entropy infrastructure
    (conditional differential entropy given a finite variable, mixed `I(T; X̂)`); then step (4).
    `H_W` can be attacked in parallel. A redesign worth considering is to replace the continuous
@@ -169,10 +183,12 @@ witness distortion is `≤ 0.2545`. The paper's own presentation of the same gap
 `R₂ ≥ 1.45` operationally against `R₂ ≤ 1.2953` in the outer bound.
 
 **Build.** `sh attempts/cascade-rate-distortion-side-info/lean/build.sh` compiles `Cascade.Glue`,
-`Cascade.Pullback` and `Cascade.Reduction` against the repository's lake cache, then replays them
-with `leanchecker`. `#print axioms` reports `[propext, Classical.choice, Quot.sound]` for
-`not_statement_of_facts`, `cascadeCodeConverse_of_real`, `gap_numeric` and
-`not_statement_of_gaussian_facts`.
+`Cascade.Pullback`, `Cascade.Reduction` and `Cascade.Eta` against the repository's lake cache, then
+replays them with `leanchecker`. `#print axioms` reports `[propext, Classical.choice, Quot.sound]`
+for:
+- `not_statement_of_facts` and `cascadeCodeConverse_of_real`;
+- `gap_numeric` and `not_statement_of_gaussian_facts`;
+- `eta_bound` and `not_statement_of_gaussian_converse_and_witness`.
 
 ## Dead ends
 
