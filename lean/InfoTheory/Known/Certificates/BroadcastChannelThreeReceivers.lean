@@ -304,7 +304,7 @@ theorem bc3CapacityRegion_subset_box (W : BroadcastChannel3 X Y₁ Y₂ Y₃) :
   exact ⟨⟨h1.1, shannon_channel_coding_converse _ _ h1⟩,
     ⟨h2.1, shannon_channel_coding_converse _ _ h2⟩, ⟨h3.1, shannon_channel_coding_converse _ _ h3⟩⟩
 
-/-! ### Marton's three-receiver region satisfies the same bound -/
+/-! ### Data processing through a receiver's marginal channel (used for the UM bound below) -/
 
 section Projection
 
