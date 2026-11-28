@@ -123,8 +123,14 @@ $b = g_{23}$, unit noise variances.
   Moreover $(1+\gamma)P/C(P,\gamma P)$ is nondecreasing in $P$ (their Lemma 1).
 - Cutset lower bound (EMZ 2006, Table II; Kosut–Effros–Langberg 2024, eq. (9)):
   $E^* \ge 2 \ln 2 \cdot \frac{1 + a^2 + b^2}{(1 + a^2)(1 + b^2)}$, which is
-  $\tfrac34 \cdot 2 \ln 2 \approx 1.040$ at $a = b = 1$. It is attained at power ratio
-  $P_2/P_1 \approx 0.2$, not at $P_1 = P_2$.
+  $\tfrac34 \cdot 2 \ln 2 \approx 1.040$ at $a = b = 1$. It is attained exactly at power ratio
+  $\gamma = P_2/P_1 = 1/5$ (correlation $\rho = 1/\sqrt5$), not at $P_1 = P_2$. To first
+  order in $P_1$ the cutset bound is
+  $\max_\rho \min\{2(1-\rho^2),\, 1 + \gamma + 2\rho\sqrt\gamma\}\, P_1/(2\ln 2)$, and
+  $\min\{\cdot\} \le \tfrac13 \cdot 2(1-\rho^2) + \tfrac23(1 + \gamma + 2\rho\sqrt\gamma)
+  = \tfrac43(1+\gamma) - \tfrac23(\rho - \sqrt\gamma)^2$, so the energy per bit
+  $(1+\gamma)P_1/C$ is at least $\tfrac34 \cdot 2\ln 2$. Equality needs $\rho = \sqrt\gamma$ and
+  equal terms, $2(1-\gamma) = 1 + 3\gamma$, i.e. $\gamma = 1/5$.
 - Upper bounds:
   - Direct transmission gives $E^* \le 2 \ln 2$.
   - The block-Markov (decode-forward) bound is
@@ -182,7 +188,7 @@ $b = g_{23}$, unit noise variances.
   - Two claims of that version were also wrong.
     - The fixed-ratio slope question is not EMZ's energy-per-bit question. $E^*$ optimizes the
       power split, and at unit gains the cutset value $\tfrac34 \cdot 2 \ln 2$ is attained at
-      $P_2/P_1 \approx 0.2$, not at $P_1 = P_2$.
+      $P_2/P_1 = 1/5$ exactly, not at $P_1 = P_2$.
     - The claim that no converse improves the cutset slope at low SNR is contradicted by EGN's
       bound.
   - The old proposition is kept in Lean as `LowSnrCutsetSlopeStatement`, marked RETIRED. It is
