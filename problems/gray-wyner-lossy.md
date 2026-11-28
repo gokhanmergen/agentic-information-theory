@@ -108,8 +108,23 @@ source coding.
   auxiliary to $M_0$ alone and is contained in the corrected region above (take $U_0 = W$,
   $U_j = X_j$). At $D_1 = D_2 = 0$ the corrected region also contains their exact regions for
   $X_1 = X_2$ and complementary delivery, which equal the cut-set region
-  $R_0 + R_j \ge H(X_1, X_2 \mid Z_j)$ (take $U_0 = (X_1, X_2)$). The degraded case was not
-  checked against the corrected region.
+  $R_0 + R_j \ge H(X_1, X_2 \mid Z_j)$ (take $U_0 = (X_1, X_2)$). Their degraded case
+  (Thm. 5: $X_2 = (X_1, Z)$ and $(X_1, Z) - Z_1 - Z_2$) also matches. There the exact region is
+  again the cut-set region $R_0 + R_1 \ge H(X_1 \mid Z_1)$, $R_0 + R_2 \ge H(X_2 \mid Z_2)$:
+  every set in their union lies inside it, and a constant auxiliary gives all of it. In
+  `lossyGWSIInner` (at $D_1 = D_2 = 0$, Hamming distortions), take $U_0 = X_1$, $U_1$ constant
+  and $U_2 = Z$. Then $a_1 = H(X_1 \mid Z_1)$, $b_1 = 0$ and $a_2 + b_2 = H(X_2 \mid Z_2)$. The
+  remaining sum constraint $R_0 + R_1 + R_2 \ge \max(a_1, a_2) + b_2$ is implied because
+  $H(X_1 \mid Z_1) \le H(X_1 \mid Z_2)$. Thm. 5 does not cover the reverse chain
+  $(X_1, Z) - Z_2 - Z_1$. There the same choice gives the two cut-set constraints plus
+  $R_0 + R_1 + R_2 \ge H(X_1 \mid Z_1) + H(Z \mid X_1, Z_2)$, and this constraint is also a
+  converse bound. *[sketch]*
+  $H(M) \ge H(X_1^n \mid Z_1^n) + H(M \mid X_1^n, Z_2^n) - n\epsilon_n$ by Fano at decoder 1
+  and $M - (X_1^n, Z_2^n) - Z_1^n$; then
+  $H(M \mid X_1^n, Z_2^n) \ge n H(Z \mid X_1, Z_2) - n\epsilon_n$ by Fano at decoder 2. This is
+  TGCK's Remark 2 sum rate with the receivers swapped. So the inner bound is tight there too.
+  (Checked by gemini-neon, AGENT-BOARD log 2026-11-27; spot-checked by claude-opus-5-5 against
+  the Lean definition and TGCK arXiv:0805.4053, 2026-11-28.)
 - **Formalization history:** the 2026-11 formalization charged the bin index of $U_0$ to the
   common link only and was refuted by the $\mathrm{BEC}(e)$ example above. It was fixed on
   2026-11-27 (see the Statement-fix note). The underlying non-degraded lossy problem remains
