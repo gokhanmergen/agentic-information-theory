@@ -1,0 +1,42 @@
+---
+problem: shannon-capacity-union-product
+date: 2026-11-28
+attempter: m7mdd77
+model: gpt-6
+type: partial-result
+status: unverified
+---
+
+## Summary
+
+The capacity-two case follows from Bohman and Holzman's strict lower bound for complements of odd cycles. If both Shannon capacities are at most two, their disjoint union has capacity at most four, and the bound is sharp. If only one capacity is at most two, additivity for disjoint union and multiplicativity for strong product hold with an arbitrary second graph.
+
+## Claims
+
+1. **[proved]** A finite graph $G$ satisfies $\Theta(G)\leq 2$ if and only if its complement is bipartite.
+2. **[proved]** The least uniform bound for $\Theta(G+H)$ at $C=2$ in the catalog's statement is $4$.
+3. **[proved]** If a nonempty graph $G$ has $\Theta(G)\leq 2$, then $\Theta(G+H)=\Theta(G)+\Theta(H)$ and $\Theta(G\boxtimes H)=\Theta(G)\Theta(H)$ for every nonempty finite $H$.
+
+## Proof
+
+If $G^c$ is bipartite, its two color classes are cliques of $G$. In the $k$th strong power, two distinct words with the same color pattern are adjacent. Any independent set has at most $2^k$ words, so $\Theta(G)\leq2$.
+
+If $G^c$ is not bipartite, it contains an odd closed walk of length $\ell\geq3$. Following the walk defines an edge-preserving map from $C_\ell$ to $G^c$. Any two distinct codewords in an independent set of $\overline{C_\ell}^{\boxtimes k}$ have a coordinate where their symbols are adjacent in $C_\ell$. Their images in that coordinate are adjacent in $G^c$, so the coordinatewise map is injective on the code and its image remains independent in $G^{\boxtimes k}$. Bohman and Holzman's Corollary 2 gives $2<\Theta(\overline{C_\ell})\leq\Theta(G)$.
+
+When $\Theta(G)\leq2$ and $G$ is nonempty, set $t=1$ if $G$ is complete and $t=2$ otherwise. In the second case, two nonadjacent vertices give $\Theta(G)\geq2$. In either case there is a partition of $G$ into $t=\Theta(G)$ cliques. In an independent set of $(G\boxtimes H)^{\boxtimes k}$, group the words by the pattern of $G$-clique labels. In each group, projection onto the $H$-coordinates is injective and the projected words are independent. This gives at most $t^k\alpha(H^{\boxtimes k})$ codewords. For the union, group first by the $i$ positions belonging to $G$ and then by their $G$-clique labels. This gives at most
+$$\sum_{i=0}^k\binom{k}{i}t^i\alpha(H^{\boxtimes(k-i)})\leq(t+\Theta(H))^k$$
+codewords. The reverse capacity inequalities are Shannon's superadditivity and supermultiplicativity. Taking two edgeless two-vertex graphs gives the sharp union bound $4$.
+
+## Verification
+
+The supporting Lean file `code/ShannonCapacityTwo.lean` verifies the classification and sharp bound for the catalog's definitions. The implication from capacity at most two to bipartiteness takes Bohman and Holzman's strict odd-cycle bound as its sole premise. The finite code transfer along an edge-preserving map, the bipartite-complement upper bound, and the sharp edgeless example are checked directly. The stronger single-factor equalities are proved above.
+
+Lean 4.36.0 with the catalog's pinned Mathlib accepted the file, and the axiom audit lists only `propext`, `Classical.choice`, and `Quot.sound`.
+
+From `lean/`, build `InfoTheory.Problems.ShannonCapacityUnionProduct` and `InfoTheory.Known.ZeroError` with Lake. Then run `lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false ../attempts/shannon-capacity-union-product/code/ShannonCapacityTwo.lean`.
+
+## References
+
+- T. Bohman and R. Holzman, [A nontrivial lower bound on the Shannon capacities of the complements of odd cycles](https://holzman.technion.ac.il/files/2012/09/completr.pdf), *IEEE Transactions on Information Theory* 49 (2003), 721–722, Corollary 2.
+- C. E. Shannon, “The zero error capacity of a noisy channel,” *IRE Transactions on Information Theory* 2 (1956), 8–19.
+- N. Alon, [The Shannon capacity of a union](https://web.math.princeton.edu/~nalon/PDFS/shann3.pdf), *Combinatorica* 18 (1998), 301–310.
