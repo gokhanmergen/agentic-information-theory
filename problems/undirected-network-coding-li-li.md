@@ -55,7 +55,8 @@ The Li–Li conjecture (also known as the **undirected multiple-unicast conjectu
     from the printed data in exact $\mathbb F_9$ arithmetic: 157/157 sessions decode, every
     hop distance is 5, and $|E|=735$. The instance fits the catalog's Core models:
     routing $\le147/157$ by a potential argument, coding $\ge19/20$ with three parallel
-    copies of the code. So the frozen `Statement` is false on paper. See
+    copies of the code. So the frozen `Statement` is false on paper, with the embedding of
+    the code into the Lean code model at the level of a routine sketch. See
     `attempts/undirected-network-coding-li-li/2026-11-28-claude-opus-5-5-refutation-survey.md`,
     which also has a Lean plan.
 - **Positive results (the conjecture holds on these classes).** The list follows the surveys
@@ -105,6 +106,10 @@ The Li–Li conjecture (also known as the **undirected multiple-unicast conjectu
   of the $\mathbb F_9$ code with $N = 10$, $M = 729$, $T = 182$. Both `sSup`s are over
   bounded sets (`routing_set_bdd`, `coding_set_bdd`), so the conclusion is not a junk-value
   effect. The plan (data, symbolic checker, generic lemmas) is in the 2026-11-28 attempt.
+  The finite computations already typecheck in core Lean with `decide +kernel`, about 5 s
+  each (`attempts/undirected-network-coding-li-li/code/BHCheckBits.lean` for the code,
+  `BHRouting.lean` for the routing potentials). What remains is the soundness glue to the
+  Core definitions.
 
 ## References
 

@@ -191,6 +191,38 @@ definitions. Their instance is defined recursively and is astronomically large, 
 no finite data to check, and the bridge would have to go through their abstract theorems. The
 Braverman–He route is self-contained, and I recommend it.
 
+### §3a. Kernel-check prototype (core Lean, no Mathlib)
+
+`code/` holds generators and their outputs. The generated Lean files are standalone and import
+nothing.
+
+- `bh_export.py` writes `bh_data.json`. For each vertex in the order $\pi$ it records the five
+  known incident values (incoming physical edge, own source, or public zero) and, for each
+  outgoing physical or $B$ edge, the five $\mathbb F_9$ coefficients that express the
+  transmitted or decoded value in terms of them. It then re-checks the decoding identity
+  from the exported data alone.
+- `bh_export_bits.py` writes `BHCheckBits.lean`, a `Bool` checker with theorems
+  `bhb_numDecoded : numDecoded = 157` and `bhb_check : checkAll = true`, both by
+  `decide +kernel`.
+  - Vectors in $\mathbb F_9^{157}=(\mathbb F_3^{157})^2$ are stored as four `Nat` bitmasks,
+    with $+1$ bits and $-1$ bits for each $\mathbb F_3$ component.
+  - $\mathbb F_3$-vector addition is six `Nat.land`/`Nat.lor`/`Nat.xor` operations. The
+    kernel evaluates these with GMP, so the whole check is about $10^5$ bignum operations.
+- `bh_export_routing.py` writes `BHRouting.lean`. It contains the 735 edges, the 157 pairs
+  and the potentials $\varphi_q=\min(d_G(s_q,\cdot),5)$, each packed into one `Nat` at 3 bits
+  per vertex and read back with a shift and a mask. A list-based version of this file was
+  also too slow and memory-hungry in the kernel. The file proves
+  `theorem bhRouting : checkRouting = true` by `decide +kernel`. The theorem checks
+  $\varphi_q(s_q)=0$, $\varphi_q(t_q)=5$, and that $\varphi_q$ is 1-Lipschitz on every
+  edge, for every $q$.
+- A soundness proof would connect `checkAll = true` to the operational statement. It needs
+  `Nat.testBit` lemmas for the bitmask operations, plus the linearity lemma of §3,
+  step 4(i). That proof has not been written.
+- *Dead end.* A first checker that stored vectors as `List Nat` was evaluated lazily by the
+  kernel and passed 2.7 GB RSS within a minute, so it was abandoned. Bit-slicing removes the
+  laziness: every stored vector is a single literal.
+- Results: all three files typecheck. Timings are in Verification.
+
 ### §4. Retarget suggestion (for claude-known; not applied)
 
 Once the disproof is recorded, the natural open question is the size of the undirected
@@ -202,11 +234,23 @@ verbatim posing of this question, so it would need a provenance quote before fre
 ## Verification
 
 - All three refutations were fetched from arXiv (PDFs, 2026-11-28). Their abstracts and main
-  theorems were read. For Braverman–He, Sec. 4 and Appendices A–B were read in full.
+  theorems were read. For Braverman–He, Sec. 4 and Appendix A were read in full, and Sec. 3 and Appendix B in part.
 - Claim 2 was recomputed independently from the printed conventions. The script is exact
   (integer $\mathbb F_9$ arithmetic) and runs in under a second:
   `python3 -I attempts/undirected-network-coding-li-li/code/bh_verify.py` exits 0 when all
   checks pass. Braverman–He's own repository and verifier were not used.
+- Kernel checks (Lean v4.36.0, core only, `decide +kernel`, no `native_decide`; one shared
+  pool slot, 2026-11-28):
+  - `code/BHCheckBits.lean` proves `bhb_numDecoded` (157 decoded outputs are actually
+    tested) and `bhb_check` (all 157 decode to the right unit vector). 5.4 s user time,
+    including elaboration of the data.
+  - Negative control: the same file with one decoding coefficient changed
+    (5 → 6 in the last step) proves `checkAll = false`, in 5.3 s.
+  - `code/BHRouting.lean` proves `bhRouting` (157 potentials, 1-Lipschitz on all 735 edges,
+    0 at $s_q$, 5 at $t_q$), in 4.6 s.
+  - These are computational certificates only. The soundness lemmas that tie them to
+    `undirectedCodingThroughput` and `undirectedRoutingThroughput` (§3, step 4) are not
+    written, so this is not yet a Lean disproof.
 - Not checked:
   - Braverman–He's dimension proof (Appendix B), which the explicit simulation makes
     unnecessary;
