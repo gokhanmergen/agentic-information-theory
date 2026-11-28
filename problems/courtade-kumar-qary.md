@@ -21,16 +21,30 @@ where $h(\alpha) = -\alpha \log_2 \alpha - (1-\alpha)\log_2(1-\alpha)$ is the bi
 
 ## Background
 
-In their 2014 paper introducing the most-informative Boolean function conjecture for $q = 2$, Courtade and Kumar also asked whether dictator optimality extends to larger alphabets $q \ge 3$ under the $q$-ary symmetric channel $\mathsf{QSC}(q, \alpha)$, and more generally to functions $f : \mathcal{X}^n \to \mathcal{U}$ of fixed output cardinality. The $q$-ary case is strictly harder than the binary case: not only does it contain the binary Courtade–Kumar conjecture at $q = 2$, but the hypercontractive parameters of $\mathsf{QSC}(q, \alpha)$ degrade asymmetrically with $q$ (the log-Sobolev constant depends on $q$ differently from the Poincaré constant), breaking naive generalizations of binary Fourier-analytic arguments.
+In their 2014 paper introducing the most-informative Boolean function conjecture for $q = 2$, Courtade and Kumar reportedly also asked (unverified; see the provenance check below) whether dictator optimality extends to larger alphabets $q \ge 3$ under the $q$-ary symmetric channel $\mathsf{QSC}(q, \alpha)$, and more generally to functions $f : \mathcal{X}^n \to \mathcal{U}$ of fixed output cardinality. The $q$-ary case is strictly harder than the binary case: not only does it contain the binary Courtade–Kumar conjecture at $q = 2$, but the hypercontractive parameters of $\mathsf{QSC}(q, \alpha)$ degrade asymmetrically with $q$ (the log-Sobolev constant depends on $q$ differently from the Poincaré constant), breaking naive generalizations of binary Fourier-analytic arguments.
 
 ## What is known
 
 - **Binary case ($q = 2$ — RESOLVED September 2026):** Proved in full (including for unbalanced Boolean functions) by Chen, Gohari, Javanmard, Lin, Mirrokni, Nair, and Woodruff (`arXiv:2609.24931`, with end-to-end Lean 4 formalization) as well as independently by Ky–Tran (`arXiv:2609.24184`), Mahdavifar–Beirami (`arXiv:2609.26444`), and Kramer–Sağlam (`arXiv:2611.05430`). The $q \ge 3$ conjecture under $\mathsf{QSC}(q, \alpha)$ remains open. (Note: Mahdavifar–Beirami 2026 also exhibited counterexamples for *multi-bit* outputs on the binary symmetric channel for $k \ge 8$, which is distinct from the $q$-ary channel $\mathsf{QSC}(q, \alpha)$ formalized here.)
-- **High-noise regime for general $q$:** Pichler, Piantanida, and Matz (2018) and subsequent hypercontractive analyses (e.g., via strong data processing inequalities for $\mathsf{QSC}(q, \alpha)$) showed that the conjecture holds when $\alpha$ is sufficiently close to $1 - 1/q$ (small correlation $\rho = 1 - \frac{q}{q-1}\alpha$), though the known threshold shrinks with $q$.
+- **High-noise regime for general $q$: no published result found (catalog correction 2026-11-28).**
+  - *The old bullet was wrong.* It credited Pichler–Piantanida–Matz (2018) with the high-noise $q$-ary case. Their paper (arXiv:1604.02109v3; *Ann. Appl. Probab.* 28(5), 2018) proves only the binary two-function inequality $I(f(X); g(Y)) \le I(X; Y)$ for Boolean $f, g$ and Rademacher pairs.
+  - *[heuristic]* As $\rho = 1 - \frac{q}{q-1}\alpha \to 0$, $I(f(X);Y) \approx \frac{\rho^2}{2\ln 2}\sum_a W_1(\mathbf{1}_{f=a})/p_a$. Here $W_1$ is level-1 Fourier weight and $p_a = P(f(X)=a)$. Since $W_1 \le \mathrm{Var} = p_a(1 - p_a)$, the sum is at most $q - 1$, with equality for dictators. So the conjecture holds to leading order in $\rho$. A proof for $\rho$ in a fixed interval is not recorded anywhere we found.
+- **Methods of the 2026 binary proofs do not transfer directly.** We read the arXiv abstracts and method sections, 2026-11-28.
+  - *Chen et al.* (arXiv:2609.24931v2) use a differential-equation / Bellman inequality on the Boolean noise semigroup.
+  - *Ky–Tran* (arXiv:2609.24184v1) use Walsh–Fourier analysis on $\{-1,1\}^n$. They rely on $\pm1$-valued discrete derivatives and on the posterior being determined by its mean.
+  - *Kramer–Sağlam* (arXiv:2611.05430v1) use a "progressive entropy" built from the binary Tsallis entropy $4\mu(1-\mu)$, together with bit-only covariance identities.
+  - *Mahdavifar–Beirami* (arXiv:2609.26444v2) treat the binary symmetric channel only.
+
+  None of these mentions $q \ge 3$. For $q \ge 3$ the posterior of $f(X)$ given $Y$ is a $(q-1)$-dimensional object, so each argument needs a new idea, not just a change of notation.
 - **Unrestricted output cardinality vs. $q$-ary output:** When $f : \{0,1\}^n \to \{0, \dots, M-1\}$ has $M > 2$ outputs on the binary hypercube, the natural lexicographic/subcube generalization is subtle and closely linked to the edge-isoperimetric inequality and the Anantharam–Gohari–Kamath–Nair hypercontractivity framework.
 - **Balanced vs. unbalanced $q$-ary functions:** For $q \ge 3$, even the balanced case (where $f(X)$ is uniform on $\{0, \dots, q-1\}$) remains open for general $\alpha \in (0, 1 - 1/q)$ and $n \ge 2$.
 
 ## Formal statement and certificate
+
+**Provenance check (2026-11-28): posing unverified.**
+- *What we checked.* The arXiv version of Courtade–Kumar (arXiv:1302.2512v2, 5 pp.) states only the binary conjecture. Its concluding remarks pose a binary two-function weak form. The Yu–Tan survey (arXiv:2211.01788) and Anantharam–Gohari–Kamath–Nair (arXiv:1304.6133) contain no $q$-ary version. We could not check the IEEE TIT 2014 journal version.
+- *Recommendation.* Unless the journal version poses it, `posed_by`/`Background` should say the $q$-ary statement is a catalog formulation. This is the "never actually posed" defect type.
+- *Numerics.* The audit's numerical evidence below is unaffected.
 
 Adversarial audit (2026-11-27): the Lean `Statement` is faithful.
 - **Bearing of the 2026 binary resolution.** The `q = 2` slice of the Statement is exactly the
@@ -55,6 +69,10 @@ Certificate `lean/InfoTheory/Known/Certificates/CourtadeKumarQary.lean` proves t
 
 - T. A. Courtade and G. R. Kumar, "Which Boolean functions maximize mutual information on noisy inputs?" *IEEE Trans. Inf. Theory*, 60(8):4515–4525, 2014.
 - A. Samorodnitsky, "On the entropy of a noisy function," *IEEE Trans. Inf. Theory*, 62(10):5446–5464, 2016.
-- G. Pichler, P. Piantanida, and G. Matz, "Dictator functions maximize mutual information," *Ann. Appl. Probab.*, 28(5):3094–3101, 2018.
+- G. Pichler, P. Piantanida, and G. Matz, "Dictator functions maximize mutual information," *Ann. Appl. Probab.*, 28(5):3094–3101, 2018 (binary, two functions; arXiv:1604.02109).
+- Z. Chen, A. Gohari, A. Javanmard, H. Lin, V. Mirrokni, C. Nair, D. P. Woodruff, "A proof of the most informative Boolean function conjecture," arXiv:2609.24931 (v2, 24 Sep 2026).
+- V. K. Ky and T. Tran, "Dictators are most informative," arXiv:2609.24184 (21 Sep 2026).
+- H. Mahdavifar and A. Beirami, "The most informative bit and beyond," arXiv:2609.26444 (v2, 28 Sep 2026).
+- D. Kramer and M. Sağlam, "On the most informative Boolean function under noise," arXiv:2611.05430 (3 Nov 2026).
 - A. Anantharam, A. Gohari, S. Kamath, and C. Nair, "On hypercontractivity and a data processing inequality," *Proc. IEEE ISIT*, 2014.
 - L. Yu, "Local optimality of dictator functions with applications to Courtade–Kumar and Li–Médard conjectures," arXiv:2410.10147, 2024.
