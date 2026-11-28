@@ -10,7 +10,7 @@ REPO="$(cd "$HERE/../../.." && pwd)"
 export PATH="$HOME/.elan/bin:$PATH"
 mkdir -p "$HERE/.build/CESC"
 cd "$REPO/lean"
-for m in Basic Bipartite Main Regularize Final; do
+for m in Basic Bipartite Main Regularize Final JointConvexity Twirl Proof; do
   echo "== CESC.$m"
   lake env bash -c 'LEAN_PATH="'"$HERE"'/.build:$LEAN_PATH" lean -R "'"$HERE"'" \
     -o "'"$HERE"'/.build/CESC/'"$m"'.olean" -i "'"$HERE"'/.build/CESC/'"$m"'.ilean" \
