@@ -58,6 +58,18 @@ $\Theta(G)$ and $\Theta(H)$.
   is finite even for $C = 3$ (or even $C = 2$ with $\alpha(G) = 2$ and $\Theta(G) = 2$? Note:
   if $\Theta(G) = 2$, is $\Theta(G + H)$ always bounded by a function of $\Theta(H)$? Even that
   remains open for general $C$).
+- **Provenance and later work (checked 2026-11-28):**
+  - Alon, Combinatorica 18 (1998), §5, verbatim: "The problem of estimating the maximum possible
+    value of the capacity of the disjoint union of two graphs $G$ and $H$ each of which has
+    capacity at most $k$ is another intriguing open problem. By Theorem 1.1, this maximum is at
+    least $k^{\Omega(\log k/\log\log k)}$, but at the moment we are not even able to show that it
+    is upper bounded by any function of $k$." The frozen `Statement` is exactly this.
+  - Schrijver, arXiv:2204.06853 (2022), gives an elementary proof that
+    $\Theta(G \sqcup H) > \Theta(G)+\Theta(H)$ iff $\Theta(G\boxtimes H) > \Theta(G)\Theta(H)$.
+    Wigderson–Zuiddam proved the same independently.
+  - Keevash–Long, arXiv:1603.03616, answer negatively a different question from the same §5,
+    on normalized capacity.
+  - External PR #9 (unmerged) claims the capacity-two case. It was not assessed here.
 
 ## References
 

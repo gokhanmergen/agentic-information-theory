@@ -43,25 +43,47 @@ argument gives $|C| \le 2 \cdot (3/2)^n$, i.e. $C_{3/2, 2} \le \log_2(3/2) \appr
 Despite forty years of effort — including graph-entropy bounds, linear programming, and modern
 algebraic tensor methods such as slice rank (which solved the cap set problem!) — **not a single
 exponential improvement** over $(3/2)^n$ has been achieved, leaving a dramatic gap to the best
-known lower bound $\frac{1}{4}\log_2(9/5) \approx 0.2120$ (Körner–Marton 1988).
+known lower bound. That was $\frac{1}{4}\log_2(9/5) \approx 0.2120$ (Körner–Marton 1988) until two
+unrefereed 2026 preprints improved it slightly, to about $0.2173$ (Bhandari–Khetan; see below).
 
 ## What is known
 
-- **Best asymptotic rate lower bound:** Körner and Marton (1988) achieved
-  $C_{3/2, 2} \ge \frac{1}{4} \log_2(9/5) \approx 0.2120$ bits via random coding concatenated
-  with a small inner trifferent code.
-- **Best asymptotic rate upper bound:** $C_{3/2, 2} \le \log_2(3/2) \approx 0.5850$ bits
-  (elementary; Fredman–Komlós 1984; Körner 1986).
-- **Subexponential improvements:** Bhandari and Khetan (2022) improved the upper bound on
-  maximum trifferent code size to $T(n) = O(n^{-2/5} (3/2)^n)$ (improving earlier $O((3/2)^n)$
-  constants), which still leaves the asymptotic rate upper bound at $\log_2(3/2)$.
-- **Barriers to polynomial/slice-rank methods:** Costa and Dalai (2021) proved structural
-  limitations showing that straightforward applications of the slice-rank method cannot beat
-  $\log_2(3/2)$ for trifferent codes.
+*Updated 2026-11-28. Corrected the arXiv IDs and the Costa–Dalai reference, and added the 2026
+lower-bound improvements. All items were checked against arXiv abstracts.*
+
+- **Lower bounds on the rate:**
+  - Körner and Marton (1988): $C_{3/2, 2} \ge \frac{1}{4} \log_2(9/5) \approx 0.21200$ bits,
+    via random coding concatenated with a small inner trifferent code. This stood for 38 years.
+  - **2026 improvements (unrefereed):**
+    - Bhandari–Khetan, arXiv:2611.33212 (Nov 2026): $T(n) = \Omega(1.162579^n)$, a rate of
+      $\log_2 1.162579 \approx 0.21733$. They use random overlapping local constraints, and
+      finitely many inequalities verified rigorously by computer.
+    - Yuan–Zhu, arXiv:2611.11262 (Nov 2026): a strict improvement of $\frac14\log_2\frac95$, via
+      non-perfect $(9,3)$-hash codes and the tetra-code construction.
+    - Han–Sun–Ge, arXiv:2607.26376: $T(n) \ge c\sqrt n\,(9/5)^{n/4}$, a polynomial-factor gain
+      only.
+- **Upper bound on the rate:** $C_{3/2, 2} \le \log_2(3/2) \approx 0.5850$ bits. This is
+  elementary; see Elias (1988), Fredman–Komlós (1984) and Körner (1986).
+- **Subexponential improvements of $T(n) = O((3/2)^n)$:**
+  - Kurz, arXiv:2310.13563: exact small values $T(7) = 16$, $T(8) = 20$, $T(9) = 27$, extending
+    $T(5) = 10$ and $T(6) = 13$.
+  - Bhandari–Khetan, arXiv:2402.02390 (2024): $T(n) = O(n^{-2/5}(3/2)^n)$. The ID 2204.06498
+    given here before is an unrelated paper.
+  - Bhandari–Khetan, arXiv:2611.33212 (2026): $T(n) = O(n^{-1/2}(3/2)^n)$.
+  - None of these moves the rate upper bound $\log_2(3/2)$.
+- **Barrier for the slice-rank method:** Costa and Dalai, "A gap in the slice rank of
+  $k$-tensors", arXiv:1905.07355 (J. Combin. Theory Ser. A 177 (2021)). The asymptotic slice
+  rank of any $k$-tensor is either $1$ or at least $k/(k-1)^{(k-1)/k}$. For $k = 3$ that is
+  $\approx 1.89 > 3/2$, so a direct slice-rank argument cannot reach even $(3/2)^n$. Trifferent
+  codes were their stated motivation. (The catalog previously cited their "New bounds for
+  perfect $k$-hashing" here; that paper is about $k \ge 4$.)
 - **Larger $q$ and list sizes:** For $q \ge 4$, Fredman–Komlós (1984), Körner–Marton (1988),
-  Dalai–Guruswami–Radhakrishnan (2020), and Bhandari–Radhakrishnan (2021) obtained tighter
-  bounds for $q$-hashing and the $q/(q-1)$ channel, while the exact zero-error list-decoding
-  capacity remains open for all $q \ge 3$ and $L = q - 1$.
+  Dalai–Guruswami–Radhakrishnan (2020) and Bhandari–Radhakrishnan (2021) obtained tighter
+  bounds for $q$-hashing and the $q/(q-1)$ channel. The exact zero-error list-decoding capacity
+  remains open for all $q \ge 3$ and $L = q - 1$.
+- The frozen `Statement` (strict inequality $C_{3/2,2} < \log_2(3/2)$) is untouched by the 2026
+  work, which improves the lower bound and polynomial factors only. Survey:
+  `attempts/list-decoding-zero-error-capacity/2026-11-28-claude-opus-5-5-literature-update.md`.
 
 ## References
 
@@ -71,9 +93,16 @@ known lower bound $\frac{1}{4}\log_2(9/5) \approx 0.2120$ (Körner–Marton 1988
   functions," SIAM J. Algebraic Discrete Methods, 1984.
 - J. Körner and K. Marton, "New bounds for perfect hashing via information theory,"
   Eur. J. Combin., 1988.
-- S. Costa and M. Dalai, "New bounds for perfect $k$-hashing,"
-  Discrete Appl. Math., 2021.
+- S. Costa and M. Dalai, "A gap in the slice rank of $k$-tensors," J. Combin. Theory Ser. A
+  177 (2021); arXiv:1905.07355.
 - M. Dalai, V. Guruswami, and J. Radhakrishnan, "An improved bound for zero-error list decoding
   of the 4/3 channel," IEEE Trans. Inf. Theory, 2020.
-- S. Bhandari and A. Khetan, "Improved upper bound for the size of trifferent codes,"
-  arXiv:2204.06498, 2022.
+- S. Bhandari and A. Khetan, "Improved upper bound for the size of a trifferent code,"
+  arXiv:2402.02390, 2024.
+- S. Bhandari and A. Khetan, "Constructions and upper bounds for trifferent codes,"
+  arXiv:2611.33212, 2026.
+- C. Yuan and R. Zhu, "Improving the trifference lower bound via non-perfect hashing,"
+  arXiv:2611.11262, 2026.
+- X. Han, Y. Sun, G. Ge, "Polynomially improved lower bounds for trifferent codes via locally
+  sparse 3-uniform hypergraphs," arXiv:2607.26376, 2026.
+- S. Kurz, "Trifferent codes with small lengths," arXiv:2310.13563, 2023.

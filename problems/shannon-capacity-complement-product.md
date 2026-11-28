@@ -58,6 +58,15 @@ and Ramsey theory.
 - **Random graphs:** For $G \sim G(n, 1/2)$, $\alpha(G) = (2 + o(1))\log_2 n$ and
   $\vartheta(G) = (2 + o(1))\sqrt{n}$ w.h.p., while the true order of $\Theta(G(n, 1/2))$ is
   completely unknown (even whether $\Theta(G(n, 1/2)) \le n^{1/2 - \varepsilon}$ is open!).
+- **Provenance (checked 2026-11-28 against Alon's PDF).** Alon (Combinatorica 18 (1998), §5)
+  poses "the problem of estimating the minimum possible value of $c(G) + c(\bar G)$ over all
+  graphs of $n$ vertices". He shows it is at most $e^{O(\sqrt{\log n\log\log n})}$ and, by
+  Ramsey, at least $\Omega(\log n)$. In the same section he states Conjecture 5.1:
+  $\Pr[\Theta(G(n,1/2)) > b\log_2 n] \to 0$ for some absolute $b$. The catalog's product form
+  is equivalent for the polylogarithmic question. Since $\Theta \ge 1$,
+  $\Theta(G)+\Theta(\bar G) \le 2\Theta(G)\Theta(\bar G) \le \tfrac12(\Theta(G)+\Theta(\bar G))^2$
+  `[proved]`, so a polylog bound on one gives a polylog bound on the other. We found no
+  2020–2026 progress.
 
 ## References
 

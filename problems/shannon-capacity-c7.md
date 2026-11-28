@@ -39,11 +39,29 @@ combinatorial question that has been open for nearly seventy years.
 - Lower bounds come from explicit independent sets in small powers $C_7^{\boxtimes k}$;
   the record has crept upward over the years (Baumert et al.; Vesel–Žerovnik;
   Polak–Schrijver 2019, via $\alpha(C_7^{\boxtimes 5}) \geq 367$, giving
-  $\Theta(C_7) \geq 367^{1/5} \approx 3.2578$). A gap to the $\vartheta$ bound remains.
+  $\Theta(C_7) \geq 367^{1/5} \approx 3.257866$). A gap to the $\vartheta$ bound remains.
+- **2026 lower-bound improvements** (checked against the arXiv abstracts on 2026-11-28). After
+  seven years without progress, a quick succession of mostly AI-assisted constructions appeared:
+  - Itty–Rosin–Carstensen–Reichman, arXiv:2607.21517: an independent set of size $134753$ in
+    $C_7^{\boxtimes 10}$, so $\Theta(C_7) \ge 134753^{1/10} > 3.25802$.
+  - Gao, arXiv:2607.27869: a recursive product lemma starting from the Polak–Schrijver set,
+    with an explicit set in $C_7^{\boxtimes 200}$; $\Theta(C_7) \ge 3.2587891539\ldots$.
+  - Buys–Polak–Zuiddam, arXiv:2607.29681: $\Theta(C_7) \ge 3.258805369885\ldots$, **fully
+    formalised in Lean**, plus new bounds for $C_{11}, \dots, C_{23}$.
+  - Tandon, arXiv:2608.30273 (Aug 2026): heterogeneous refinements of the Gao/BPZ recursion
+    give an independent set in $C_7^{\boxtimes 500}$ and $\Theta(C_7) \ge 3.25883262\ldots$.
+    This is the best lower bound we found.
+
+  Tandon states that $\vartheta(C_7) = 3.31766720\ldots$ "remains the best known upper bound".
+  The gap to $\vartheta$ is now $\approx 0.0588$. All four papers are unrefereed. The frozen
+  Lean docstring still quotes $367^{1/5}$, which is a valid but no longer best lower bound. The
+  `Statement` ($\Theta(C_7) < \vartheta(C_7)$) is unaffected. Survey:
+  `attempts/shannon-capacity-c7/2026-11-28-claude-opus-5-5-lower-bound-survey.md`.
 - Fractional relaxations, Haemers' rank bound, and known SDP hierarchies have not
   closed the gap; it is not even known whether $\Theta(C_7)$ is achieved by
   $\alpha(C_7^{\boxtimes k})^{1/k}$ at any finite $k$, nor whether $\Theta$ is in
-  general computable.
+  general computable. For some graphs, non-attainment is known: Lavi–Sason, arXiv:2509.24600,
+  construct infinitely many connected graphs whose capacity is attained by no finite power.
 
 ## References
 
@@ -56,3 +74,11 @@ combinatorial question that has been open for nearly seventy years.
   Inf. Process. Lett., 2002.
 - S. C. Polak and A. Schrijver, "New lower bound on the Shannon capacity of C7 from
   circular graphs," Inf. Process. Lett., 2019.
+- N. Itty, C. D. Rosin, C. Carstensen, D. Reichman, "Improved lower bounds for the Shannon
+  capacity of odd cycles," arXiv:2607.21517, 2026.
+- Y. Gao, "A recursive construction improving the lower bound on the Shannon capacity of
+  $C_7$," arXiv:2607.27869, 2026.
+- P. Buys, S. Polak, J. Zuiddam, "Lean-verified lower bounds for the Shannon capacity of odd
+  cycles," arXiv:2607.29681, 2026.
+- R. Tandon, "Strengthening recursive constructions for zero-error Shannon capacity,"
+  arXiv:2608.30273, 2026.

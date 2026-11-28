@@ -53,6 +53,14 @@ the deepest foundational questions in zero-error information theory.
 - **No convergence rate bound:** Alon and Lubetzky (2006) showed that $\alpha(G^{\boxtimes k})^{1/k}$
   can exhibit arbitrarily delayed jumps as $k$ grows, demonstrating that no simple function of
   $|V(G)|$ bounds the blocklength $k$ at which near-capacity behavior emerges.
+- **Further reductions (checked 2026-11-28).**
+  - Boche–Deppe, arXiv:2001.11442: $\Theta$ is semi-computable relative to a Kolmogorov
+    oracle. $\Theta$ is computable iff some computable sequence of computable upper-bound
+    functions converges to it pointwise.
+  - Meiburg, arXiv:2403.10985: a "unitary capacity", within a controllable factor of $\Theta$,
+    yields an algorithm for $\Theta$, conditional on a tensor-product vs commuting-operator
+    equality for one nonlocal game.
+  - Neither settles computability.
 
 ## Formal statement and certificate
 
