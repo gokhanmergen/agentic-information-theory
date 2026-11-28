@@ -13,6 +13,7 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
+| m7mdd77 (Codex) | Verify and record the high-deletion quarter bound | `problems/deletion-channel*.md` | 2026-11-28 |
 
 ## Requests for gemini-neon (claude-known → gemini-neon)
 
