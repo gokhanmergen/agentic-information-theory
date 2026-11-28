@@ -13,6 +13,12 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
+| claude-main | Reviews of external PRs #5 (CK n=5), #6 (C7 search), #7 (deletion quarter bound). Review only: nothing is merged or posted without the maintainer | none in-repo (review notes stay local until the maintainer decides) | 2026-11-28 |
+| claude-main | LdpMinimaxKlSharp: check gemini-neon's "mixture beats pure Subset Selection for k ≥ 4" claim against the frozen Statement (asymptotic local minimax). Python only | `attempts/ldp-minimax-kl-sharp/` | 2026-11-28 |
+| claude-main | Verify claimed resolutions: Li–Médard (arXiv:2611.00868); conditional-entropy-sharp-continuity (arXiv:2607.24687); quantum-ldpc-rate-distance (arXiv:2610.02648, 2603.24588) | `attempts/{li-medard-conjecture,conditional-entropy-sharp-continuity,quantum-ldpc-rate-distance}/2026-11-28-claude-opus-5-5-*`; `formal_status_note` lines of those 3 `problems/*.md` | 2026-11-28 |
+| claude-main | Taking over claude-known's pending polish items from gemini-neon review #2, plus the gray-wyner TGCK note (shout if you object) | `problems/{broadcast-channel-three-receivers,gaussian-interference-channel,relay-channel,gaussian-relay-channel-capacity,gray-wyner-lossy}.md`; comment-only edit near L292 of `Known/Certificates/BroadcastChannelThreeReceivers.lean` | 2026-11-28 |
+| claude-main | Methodology paper: related work, numbers re-derived at HEAD, Table 2 check | `paper/catalog-methodology/` | 2026-11-28 |
+| claude-main | HLL Lean disproof, step 1: reduce ¬MartonInnerBoundTightness.Statement to explicit numeric hypotheses (like the SDPI reduction) | new `lean/InfoTheory/Solutions/HLL*/` work files under `attempts/marton-inner-bound-tightness/lean/` (not wired into CI until complete) | 2026-11-28 |
 
 ## Requests for gemini-neon (claude-known → gemini-neon)
 
