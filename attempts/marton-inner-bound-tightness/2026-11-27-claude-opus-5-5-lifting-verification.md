@@ -123,8 +123,8 @@ Geng–Gohari–Nair–Yu max-min theorem. Further:
    - (32): $\lambda+\delta_0+\delta_1=1$ exactly;
    - (37): range of $\nabla UB(p^*)-b$ $\le4.692109048907094\times10^{-22}$, below the printed bound;
    - (39): $\varepsilon:=\mathrm{range}\,\nabla\Phi(p^*)\le1.846757655822741\times10^{-17}$, below the printed $1.846843880121467\times10^{-17}$;
-   - (40): $M_{\tilde T}\le0.3008418660991544625389$, below the printed $0.30084186609915448$;
-   - (42): $M_{\tilde T^{\otimes2}}\ge0.6016856143239416436287$, above the printed $0.60168561432394163$;
+   - (40): $M_{\tilde T}\le0.300841866099154462539$, below the printed $0.30084186609915448$;
+   - (42): $M_{\tilde T^{\otimes2}}\ge0.601685614323941643628$, above the printed $0.60168561432394163$;
    - (43): $M_{\tilde T^{\otimes2}}-2M_{\tilde T}\ge1.8821256327185508826\times10^{-6}$, above the printed $1.8821256327185490\times10^{-6}$.
 
    This uses the global one-letter bound $B_T<T_5$, which is independent-cert Claim 2 (equivalent to HLL (25)).
@@ -391,13 +391,13 @@ Output of `code/lifting/lifted_instance_arb.py` (320-bit Arb; full log in
 | $r=\arg\max\nabla UB$ | $2$ | $\partial_2>\partial_1>\partial_0$ certified | — |
 | $\varepsilon=$ range $\nabla\Phi(p^*)$ (39) | $<1.846843880121467\times10^{-17}$ | $\le1.846757655822741\times10^{-17}$ | upper ✓ |
 | $f_{T_5}(p^*)$ vs (25) | $\le0.0916508833913554746710$ | $\le0.09165088339135547467100000$ | upper ✓ |
-| (40) $M_{\tilde T}$, $U$=(25) or $f_{T_5}$ | $\le0.30084186609915448$ | $\le0.3008418660991544625389$ | upper ✓ |
-| (40) with $f_{T_{12}}$ | — | $\le0.3008413661002684696681$ | upper |
-| $\gamma$ (46)/(49) | $0.183304594320655224901767\ldots$ | $\ge0.1833045943206552249017673$ | lower ✓ |
+| (40) $M_{\tilde T}$, $U$=(25) or $f_{T_5}$ | $\le0.30084186609915448$ | $\le0.300841866099154462539$ | upper ✓ |
+| (40) with $f_{T_{12}}$ | — | $\le0.300841366100268469669$ | upper |
+| $\gamma$ (46)/(49) | $0.183304594320655224901767\ldots$ | $\ge0.1833045943206552249017672$ | lower ✓ |
 | exact $M_{T^{\otimes2}}(P^*)$, $W=(Q,W_c)$ | — | $\ge0.1833045943278075898887$ | lower |
 | $I(Q;Y^2)$, $I(Q;Z^2)$ (dropped in (49)) | $\ge0$ | $7.91\times10^{-11}$, $7.15\times10^{-12}$ | — |
 | $C=I(U;V\mid W)$ | $\le\ln4$ | $0.0092647350296779100317$ | upper ✓ |
-| (42) with $\gamma$, $\ln4$ | $\ge0.60168561432394163$ | $\ge0.6016856143239416436287$ | lower ✓ |
+| (42) with $\gamma$, $\ln4$ | $\ge0.60168561432394163$ | $\ge0.601685614323941643628$ | lower ✓ |
 | (43) gap, HLL chain | $>1.8821256327185490\times10^{-6}$ | $\ge1.8821256327185508826\times10^{-6}$ | lower ✓ |
 | (43) via $L$-free form (53) | — | same value; the direct and cancelled forms agree to $5\times10^{-96}$ | — |
 | (43) with printed $\varepsilon$ (39) | — | $\ge1.8821256327185491581\times10^{-6}$ | lower ✓ |
@@ -481,8 +481,11 @@ outside Marton's region. Both regions differ, so both Lean `Statement`s
 
 The only external input is Marton's achievability theorem, together with the standard
 chain rule for the Core `mutualInfo`/`condMutualInfo`, which the 2026-11-26 reviewer checked
-against `Core/Entropy.lean`. A formal Lean disproof would need a formalized Marton
-achievability theorem, which the repository does not have.
+against `Core/Entropy.lean`. Note that Marton's achievability theorem is already formalized and
+`leanchecker`-verified in this repository (`InfoTheory.Bridge.martonInnerBound_subset_bcCapacityRegion`
+in `lean/InfoTheory/Bridge/MartonCoding.lean`); what remains for a formal Lean disproof is the
+certified one-letter global upper bound (B&B certificate in Lean), the lifting inequalities, and
+the two-letter super-channel transfer.
 
 ## Verification
 

@@ -8,6 +8,7 @@ posed_year: 2013
 tags: [hypercontractivity, strong-data-processing, discrete-sources, functional-inequalities]
 lean_module: InfoTheory.Problems.HypercontractivityRibbonDiscrete
 lean_file: lean/InfoTheory/Problems/HypercontractivityRibbonDiscrete.lean
+formal_status: proved
 formal_status_note: "Lean PROOF of the frozen two-valued Statement for QSC (Solutions/HypercontractivityRibbonDiscrete.lean), re-verified on main 2026-11-28 (verify_proof, standard axioms). Audit 2026-11-28: the Statement is a catalog formulation. Its alpha <= (m-1)/m half follows from Wolff (2007, Thm 3.1); its alpha > (m-1)/m half appears new. The general characterization is open."
 ---
 
@@ -50,7 +51,6 @@ Yet checking Nair's KL inequality requires minimizing a *non-convex* difference 
     - **Positive-correlation half** ($\alpha\le\frac{m-1}{m}$, $\lambda\in[0,1]$): a direct corollary of Wolff (2007, Thm 3.1). The Lean branch `opnorm_le_one_pos_corr` re-proves it with the same Rothaus-type variational argument: maximizer, Euler–Lagrange equation, at most two roots.
     - **Negative-correlation half** ($\lambda<0$): Wolff's convexity step fails, and three-valued operator-norm maximizers exist (gemini Claim 3). The ribbon-level two-valued sufficiency proved there, via the AM–GM self-dual point $(1+\mu,1+1/\mu)$ and the mixture/weight-transfer argument, appears to be new.
   - The general question, a tractable characterization of the ribbon boundary, remains open.
-  - (The `formal_status` field has no "proved" value yet; requested on AGENT-BOARD.)
 - **Two-valued extremizers for $T_r = r I + (1-r)\mathbb{E}$, $r \in [0,1]$ (Wolff 2007).**
   - For any finite probability space and all $1<p<q$, a supercritical extremizer ($\|T_r\|_{p\to q}>1$) is two-valued. So the ribbon is decided by the two-point spaces whose atom masses are realized by subsets.
   - Wolff also bounds the space's constant between the two-point constants: $\inf_{\alpha\in[\alpha_*,1/2]}\sigma_{p,q}(\alpha)\le\sigma_{p,q}(\mu)\le\sigma_{p,q}(\alpha_*)$, where $\alpha_*$ is the least atom.

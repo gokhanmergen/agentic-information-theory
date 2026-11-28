@@ -9,7 +9,7 @@ tags: [network-information-theory, interference-channel, cognitive-radio, broadc
 lean_module: InfoTheory.Problems.CognitiveInterferenceChannel
 lean_file: lean/InfoTheory/Problems/CognitiveInterferenceChannel.lean
 formal_status: claimed-resolved
-formal_status_note: "Reduces to broadcast-channel at |X1|=1; false if Huang–Liu–Liu arXiv:2608.19869 holds (unverified)"
+formal_status_note: "Reduces to broadcast-channel at |X1|=1; Huang–Liu–Liu arXiv:2608.19869 (unrefereed) full chain independently checked by AI agents; human review pending"
 ---
 
 ## Statement

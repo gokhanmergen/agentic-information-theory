@@ -15,7 +15,8 @@ Huang--Liu--Liu Counterexample to Marton's Inner Bound}
   [Author list TBD]\thanks{%
   Code and outputs:
   \url{https://github.com/gokhanmergen/information-theory-problems},
-  directory \texttt{attempts/marton-inner-bound-tightness/code/independent-cert}.}%
+  directories \texttt{code/independent-cert} and \texttt{code/lifting} under
+  \texttt{attempts/marton-inner-bound-tightness/}.}%
 \thanks{AI use: the verification code, the computations and this draft were produced by an AI
 system (Claude Opus 5.5, Anthropic). The human authors are responsible for the content.}}
 
@@ -69,7 +70,7 @@ $G^\star:=G(19)=-1.06471340944277385029433\ldots$, and it induces exactly~$p^*$.
 \[
 UB(p^*)=I(U;Y)+I(V;Z)-I(U;V)\big|_{(19)}+(B_T-G^\star)=0.0916503833913554\ldots+(B_T-G^\star),
 \]
-inequality~(25) is equivalent to $B_T-G^\star\le 5.0000000000000000000189\times10^{-7}$. So the
+inequality~(25) is equivalent to $B_T-G^\star\le 5.000000000000000189\times10^{-7}$. So the
 certified quantity is the gap between the global maximum of $G$ and its value at~(19).
 
 \section{Reduction to a finite-dimensional problem}
@@ -164,7 +165,7 @@ construction.
 \emph{Targets.} We take $T_5$ to be a rational on the $10^{-30}$ grid (the largest one below
 the lower endpoint of an Arb enclosure, hence conservative) such that
 \[\alpha H_{p^*}(Y)+\ab H_{p^*}(Z)+T_5-a\cdot p^*\le 0.0916508833913554746710,\]
-computed with outward rounding. This gives $T_5-G^\star=5.0000000000000000189\times10^{-7}$. The sharper target is
+computed with outward rounding. This gives $T_5-G^\star=5.000000000000000189\times10^{-7}$. The sharper target is
 $T_{12}=-10647134094417738503/10^{19}$, for which $T_{12}-G^\star=9.99999994\times10^{-13}$.
 
 \begin{theorem}\label{thm:main}
@@ -258,7 +259,7 @@ holds in the needed direction:
 \item $\mathrm{range}\,\nabla\Phi(p^*)\le1.8467577\times10^{-17}$, against
 $1.8468439\times10^{-17}$ printed;
 \item $M_{\tilde T}\le0.30084186609915446254$, against $0.30084186609915448$ printed;
-\item $M_{\tilde T^{\otimes2}}\ge0.60168561432394164363$, against $0.60168561432394163$ printed.
+\item $M_{\tilde T^{\otimes2}}\ge0.60168561432394164362$, against $0.60168561432394163$ printed.
 \end{itemize}
 Hence
 \[
@@ -268,7 +269,7 @@ Two sharper bounds hold for the same channel:
 \begin{itemize}
 \item with $B_T<G^\star+10^{-12}$, the gap is at least $2.8821\times10^{-6}$;
 \item if in addition the crude bound $I(U;V|W)\le\ln4$ is replaced by the exact value $0.0092647$
-for the witness, the gap is at least $3.5101\times10^{-6}$.
+for the witness, the gap is at least $3.51009\times10^{-6}$.
 \end{itemize}
 The printed~(43) was computed from unrounded values: it exceeds printed (42) minus twice printed
 (40) by $4.6\times10^{-17}$. The certified gap exceeds the printed~(43).
