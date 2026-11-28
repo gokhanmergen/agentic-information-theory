@@ -31,8 +31,24 @@ For $n \le 3$, all polymatroids are linearly representable ($\overline{\mathcal{
 - **$n \le 3$:** $\overline{\mathcal{L}_n} = \Gamma_n$ (polyhedral, characterized by Shannon inequalities alone).
 - **$n = 4$ (Ingleton, 1971; Hammer–Romashchenko–Shen–Vereshchagin, 2000):** $\overline{\mathcal{L}_4}$ is polyhedral, completely characterized by Shannon inequalities plus the 6 permutations of Ingleton's inequality.
 - **$n = 5$ (Dougherty–Freiling–Zeger, 2009):** $\overline{\mathcal{L}_5}$ is polyhedral, completely characterized by Shannon inequalities, Ingleton inequalities, and 24 explicit new linear rank inequalities (up to symmetry, all valid over every field).
-- **$n = 6$ (Dougherty–Freiling–Zeger, 2009; Dougherty, 2014):** Over 1,000 new independent linear rank inequalities on 6 variables have been discovered computationally (including inequalities derived from common-information / Ahlswede–Körner–style subspace extensions and non-Pappus / Desarguesian matroid obstructions). Some inequalities for $n \ge 6$ even depend on the **characteristic** of the underlying field (e.g., Fano vs. non-Fano matroids at $n = 7$ and characteristic-dependent rank inequalities).
+- **$n = 6$ (Dougherty–Freiling–Zeger, 2009; Dougherty, 2014):** Dougherty's partial computations (ISIT 2014, pp. 2819–2823) found that "the number of sharp inequalities … is more than one billion", counting variable-permuted forms. Earlier, DFZ had listed a partial set of new 6-variable inequalities (including inequalities derived from common-information / Ahlswede–Körner–style subspace extensions and non-Pappus / Desarguesian matroid obstructions). Some inequalities for $n \ge 6$ even depend on the **characteristic** of the underlying field (e.g., Fano vs. non-Fano matroids at $n = 7$ and characteristic-dependent rank inequalities).
 - **Polyhedrality for $n = 6$:** It remains completely open whether $\overline{\mathcal{L}_6}$ (over $\mathbb{Q}$, or over all fields) is polyhedral or infinitely faceted.
+
+## Formal statement (note, 2026-11-28)
+
+- **Fields: the `.md` and the Lean statement differ.** The Statement section above speaks of
+  rank vectors "over $\mathbb{Q}$". The Lean `IsLinearRankVector` instead takes subspaces over
+  *any* finite field `GaloisField p r`, so the Lean cone is the closed conic hull of the union
+  over all finite fields.
+  - *[sketch]* This union cone equals the all-fields cone. A rank function representable in
+    characteristic 0 is also representable over a number field, and its reduction modulo all but
+    finitely many primes preserves every rank. Its dual is therefore the set of inequalities
+    valid over every field, which is DFZ's notion of "linear rank inequality".
+  - *Consequence.* The Lean statement asks DFZ's question. The `.md` phrasing "over
+    $\mathbb{Q}$" could differ if characteristic-dependent 6-variable inequalities exist.
+  - *Recommendation.* Reword the `.md`, not the Lean statement.
+- **No resolution found.** Searches on 2026-11-28 found no 2024–2026 result on polyhedrality of
+  $\overline{\mathcal{L}_6}$.
 
 ## References
 

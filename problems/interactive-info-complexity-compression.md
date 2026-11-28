@@ -44,7 +44,10 @@ The **single-shot interactive compression** problem asks whether a single execut
   - Bounded rounds: For $r$-round protocols, Braverman, Garg, Pankratov, and Weinstein (2013) compressed internal information cost to $O(I + r \log(r/\varepsilon))$ (with logarithmic/polynomial dependence on $r$ and $\varepsilon$), while the optimal round dependence remains actively studied.
 - **External information cost (and product distributions $\mu = \mu_X \times \mu_Y$):**
   - Barak–Braverman–Chen–Rao (2010) achieved $O(I^{\mathrm{ext}} \cdot \mathrm{polylog}(C))$.
-  - Braverman–Garg–Pankratov–Weinstein (2013) and Kol (2016) eliminated the dependence on $C$ on product distributions, achieving **$O(I \log I)$** communication (for bounded error); Sherstov (2016) and Braverman–Weinstein also studied related regimes.
+  - Product distributions (catalog correction 2026-11-28):
+    - Kol (ECCC TR15-168, STOC 2016) gave the first compression polynomial in $I$, namely $I^2 \cdot \mathrm{polylog}(I)$ bits.
+    - Sherstov (ECCC TR16-081, FOCS 2016) improved this to $O(I \log^2 I)$, with no dependence on $C$. This "essentially match[es] the well-known lower bound $\Omega(I)$".
+    - So for product distributions the gap between $O(I \log^2 I)$ and linear $O(I)$ is polylogarithmic. The earlier text credited "$O(I\log I)$" to Braverman–Garg–Pankratov–Weinstein and Kol, which was wrong.
   - **Linear compression $O(I^{\mathrm{ext}} + 1)$ vs $\Omega(I^{\mathrm{ext}} \log I^{\mathrm{ext}})$** remains a flagship open problem (BBCR 2010; Braverman 2012; Kol 2016).
 
 ## Formal statement and certificate

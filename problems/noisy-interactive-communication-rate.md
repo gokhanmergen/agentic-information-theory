@@ -8,6 +8,8 @@ posed_year: 1996
 tags: [interactive-coding, bsc, interactive-capacity, coding-theory, communication-complexity]
 lean_module: InfoTheory.Problems.NoisyInteractiveCommunicationRate
 lean_file: lean/InfoTheory/Problems/NoisyInteractiveCommunicationRate.lean
+formal_status: expected-false
+formal_status_note: "Haeupler (arXiv:1408.1467v2, FOCS 2014) conjectures 1 − C_int(ε) = Θ(√ε) for random errors (alternating input protocols, shared randomness allowed), the negation of the O(h(ε)) Statement; no converse beyond 1 − h(ε) is known for the formal (adaptive) model"
 ---
 
 ## Statement
@@ -32,12 +34,13 @@ For one-way communication, Shannon's theorem establishes the exact capacity $1 -
 
 - **Constant-rate achievability:** Schulman (1992, 1996) proved $C_{\mathrm{int}}(\varepsilon) > 0$ for small $\varepsilon > 0$.
 - **High-rate achievability as $\varepsilon \to 0$:**
-  - Kol and Raz (2013) proved $C_{\mathrm{int}}(\varepsilon) \ge 1 - O(\sqrt{h(\varepsilon)}) = 1 - O(\sqrt{\varepsilon \log(1/\varepsilon)})$ for non-adaptive alternating simulations over $\mathrm{BSC}(\varepsilon)$.
-  - Haeupler (2014) improved the achievable rate to $1 - O(\sqrt{\varepsilon \log\log(1/\varepsilon)})$ for non-adaptive protocols and $1 - O(\sqrt{\varepsilon})$ when adaptive speaking order (or shared randomness) is allowed.
+  - Kol and Raz (2013) proved $C_{\mathrm{int}}(\varepsilon) \ge 1 - O(\sqrt{h(\varepsilon)}) = 1 - O(\sqrt{\varepsilon \log(1/\varepsilon)})$ for alternating input protocols over $\mathrm{BSC}(\varepsilon)$.
+  - Haeupler (arXiv:1408.1467v2, FOCS 2014) gave simulations of alternating input protocols that can themselves keep a fixed alternating order. They achieve rate $1 - O(\sqrt{\varepsilon \log\log(1/\varepsilon)})$ against adversarial errors, and $1 - O(\sqrt{\varepsilon})$ for random, oblivious, or computationally bounded channels, or when the parties share randomness unknown to the channel. Adaptive speaking order is needed only for *non-alternating* input protocols. (Catalog correction 2026-11-28: this bullet previously attributed the $\sqrt\varepsilon$ rate to adaptivity.)
 - **Upper bounds / converses:**
   - Trivially $C_{\mathrm{int}}(\varepsilon) \le 1 - h(\varepsilon)$.
-  - Kol and Raz (2013) proved that non-adaptive protocols over $\mathrm{BSC}(\varepsilon)$ cannot achieve Shannon capacity $1 - h(\varepsilon)$ in general (establishing a strict separation below $1 - h(\varepsilon)$), and Efremenko, Gelles, and Haeupler (2016) analyzed maximal tolerable noise and rate limits across erasure, feedback, and BSC models.
-- **Exact scaling of $1 - C_{\mathrm{int}}(\varepsilon)$ remains open:** Between the Shannon lower bound $\Omega(\varepsilon \log(1/\varepsilon))$ and the Haeupler upper bound $O(\sqrt{\varepsilon \log\log(1/\varepsilon)})$ (or $O(\sqrt{\varepsilon})$ with adaptivity), the true order of magnitude of $1 - C_{\mathrm{int}}(\varepsilon)$ as $\varepsilon \to 0^+$ remains completely open (Gelles 2017).
+  - Kol and Raz (2013) proved the upper bound $1 - \Omega(\sqrt{h(\varepsilon)})$. Haeupler (footnote 1 of arXiv:1408.1467v2) points out that this bound "does not hold for alternating input protocols". It assumes an input protocol with a more complex speaking order, *and* simulations restricted to a fixed (non-adaptive) order. So it does not apply to the formal model here, which has alternating inputs and adaptive, randomized simulations.
+  - Efremenko, Gelles, and Haeupler (2016) analyzed tolerable noise and rates across erasure, feedback, and BSC models. Per Haeupler's paper, rate $1 - \Theta(H(\varepsilon))$ is achievable over channels with feedback and over erasure channels.
+- **Exact scaling of $1 - C_{\mathrm{int}}(\varepsilon)$ remains open.** For random errors the known range is from the Shannon lower bound $\Omega(\varepsilon \log(1/\varepsilon))$ up to Haeupler's upper bound $O(\sqrt{\varepsilon})$. Haeupler conjectures (Conjecture 1.2 of arXiv:1408.1467v2) that $1 - \Theta(\sqrt\varepsilon)$ is the interactive capacity for random errors. That would make the formal `Statement`, $O(h(\varepsilon))$, **false**; hence `formal_status: expected-false`. No 2025–2026 converse was found in the 2026-11-28 search.
 
 ## Formal statement and certificate
 
