@@ -90,6 +90,13 @@ question quoted above. For $R_0$ we found no source that poses it.
   Roumy (2023, arXiv:2305.01459) note that $\bar H$ "has no single-letter formula, except for
   perfect graphs, for the pentagon graph with uniform distribution $G_5$, and for their disjoint
   union", and that characterizing the cases of equality in those inequalities "is an open problem".
+- **One perfect graph suffices (repo-internal, 2026-11-28, unverified):** A product-colouring
+  argument gives $\bar H(F \cup G, P) \le H(F, P) + \bar H(G, P)$ for all $F, G, P$. The inequality
+  is Claim 4(a) of `attempts/graph-entropy-subadditivity/2026-11-27-gemini-4-neon.md`; a direct proof
+  is in `2026-11-28-claude-opus-5-5-review-of-gemini-forest.md`. With $\bar H = H$ for perfect
+  graphs, Körner's inequality follows whenever *one* of $F, G$ is perfect. Most of the gemini
+  attempt (forest colourings; $\alpha((C_5 *_{\rm OR} C_5)^{\boxtimes k}) = 4\cdot 5^{k-1}$)
+  targets the retired $R_0$ formulation.
 - **General case:** open. A literature search (2026-11: Simonyi 1995/2001, Tuncel et al. 2009,
   Charpenay–Le Treust–Roumy 2023) found no resolution of Körner's question.
 

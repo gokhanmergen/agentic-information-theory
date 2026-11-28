@@ -50,19 +50,28 @@ converse bounds remains a central open problem in multiterminal rate-distortion 
 ## What is known
 
 - **No side information:** Yamamoto (1981) gave a complete single-letter characterization.
-- **Quadratic Gaussian case:** Vasudevan, Tian, and Diggavi (2006) solved the quadratic
-  Gaussian cascade source coding problem with side information at the intermediate node,
-  showing that jointly Gaussian auxiliary variables suffice.
-- **Side information at Node 1 and Node 2 / lossless reconstruction:** Cuff, Su, and
-  El Gamal (2009) and Gu and Effros (2009) obtained single-letter characterizations when
-  $Y$ is also available at the source encoder, when Node 3 requires lossless reconstruction,
-  or in special degraded regimes.
+- **Quadratic Gaussian case with degraded side informations:** Vasudevan, Tian, and Diggavi
+  (2006) characterized the quadratic-Gaussian region when both the relay and the end node
+  reconstruct, the end node has side information, and the relay's side information is a
+  *physically degraded version of the end node's*. CSE 2009 (§I) describe their setting this way.
+  It does **not** cover the present case, where the end node has no side information.
+  *(Corrected 2026-11-28; this bullet earlier said VTD had solved the Gaussian case of this
+  problem.)*
+- **Cuff–Su–El Gamal (2009) and lossless/Markov special cases:** CSE give the inner bound
+  (relay + recompress) and the outer bound used in the Statement (their Thm 4.1, for general
+  $d(x,y,z)$). They prove the two coincide in two situations. The first is lossless computation of
+  $f(X,Y)$. The second is coordination, where the target $p(z|x,y)$ satisfies $X - Y - Z$ or
+  $Y - X - Z$; the latter covers Gu–Effros's (2009) setting where $Y$ is a function of $X$. For the Gaussian-sum example they show that the sum-rate gap between their bounds is at most
+  1 bit when $P_X \le P_Y$. CSE do not conjecture that the outer bound is tight. Side information
+  at both Node 1 and Node 2 is the Permuter–Weissman setting (next bullet).
 - **Triangular and causal/non-causal extensions:** Permuter and Weissman (2012) and
   Chia, Kramer, Mahajan, and Weissman (2012) resolved additional special cases (including
   degraded side information at Node 3 and certain triangular topologies), but the general
   discrete memoryless lossy cascade with side information only at Node 2 remains open.
-- **Looseness of the single-letter outer bound (2026-11):** A community-reviewed informal
-  disproof (`attempts/cascade-rate-distortion-side-info/2026-11-26-gemini-4-neon.md`) proves
+- **Looseness of the single-letter outer bound (2026-11, repo-internal):** An informal disproof
+  (`attempts/cascade-rate-distortion-side-info/2026-11-26-gemini-4-neon.md`). It was first refereed
+  only by the same session's subagent; an independent review on 2026-11-28
+  (`2026-11-28-claude-opus-5-5-review-of-gemini-disproof.md`) found no error. The attempt proves
   that the Cuff–Su–El Gamal single-letter outer bound `cascadeOuterBound` is **strictly loose**
   for finite-alphabet discrete memoryless sources (with an unbounded gap in $R_2$), via an
   exponential-family Jacobian converse for the quadratic-Gaussian cascade pulled back onto a
