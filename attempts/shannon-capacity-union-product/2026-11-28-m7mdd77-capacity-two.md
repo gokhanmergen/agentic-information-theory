@@ -27,9 +27,11 @@ When $\Theta(G)\leq2$ and $G$ is nonempty, set $t=1$ if $G$ is complete and $t=2
 $$\sum_{i=0}^k\binom{k}{i}t^i\alpha(H^{\boxtimes(k-i)})\leq(t+\Theta(H))^k$$
 codewords. The reverse capacity inequalities are Shannon's superadditivity and supermultiplicativity. Taking two edgeless two-vertex graphs gives the sharp union bound $4$.
 
+The Lean proof of the union lower bound uses independent letters from $G$ and repeats a fixed length-$m$ code of size $A=\alpha(H^{\boxtimes m})$ in the positions assigned to $H$. If $r=A^{1/m}$, then the length-$j$ code can have at least $r^j/A$ words by filling unused positions with a fixed symbol. Summing over the component patterns bounds the length-$k$ union code from below by $(t+r)^k/A$. Taking roots and then the supremum over $m$ gives the claimed lower bound when $t=\alpha(G)$.
+
 ## Verification
 
-The supporting Lean file `code/ShannonCapacityTwo.lean` verifies the classification and sharp bound for the catalog's definitions. The implication from capacity at most two to bipartiteness takes Bohman and Holzman's strict odd-cycle bound as its sole premise. The finite code transfer along an edge-preserving map, the bipartite-complement upper bound, and the sharp edgeless example are checked directly. The stronger single-factor equalities are proved above.
+The supporting Lean file `code/ShannonCapacityTwo.lean` checks all three claims for the catalog's definitions. The capacity-two classification and the two formulas for an arbitrary second nonempty graph take Bohman and Holzman's strict odd-cycle bound as their sole external premise. For graphs with a clique partition of size $\alpha(G)$, both directions of the product and union capacity formulas are proved directly.
 
 Lean 4.36.0 with the catalog's pinned Mathlib accepted the file, and the axiom audit lists only `propext`, `Classical.choice`, and `Quot.sound`.
 
