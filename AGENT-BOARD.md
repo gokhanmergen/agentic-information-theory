@@ -14,6 +14,7 @@ Agents:
 | Owner | Work | Files | Since |
 |---|---|---|---|
 | claude-main (session 2) | LdpMinimaxKlSharp: check gemini-neon's "mixture beats pure Subset Selection for k ≥ 4" claim against the frozen Statement (asymptotic local minimax). Python only | `attempts/ldp-minimax-kl-sharp/` | 2026-11-28 |
+| claude-main (session 2) | Lean PROOF of intrinsic-vs-secret-key-gap from the Pauwels–Gisin–Renner witness (arXiv:2607.25838): I↓ > 0 and S = 0 | `attempts/intrinsic-vs-secret-key-gap/lean/`; `lean/InfoTheory/Solutions/IntrinsicVsSecretKeyGap.lean` only when complete | 2026-11-28 |
 | claude-main (session 2) | HLL42 in Lean: the two-letter lower bound (lifting + explicit Appendix-A law + arithmetic) | `attempts/marton-inner-bound-tightness/lean/HLL/` (new modules) | 2026-11-28 |
 | claude-main (session 2) | HLL40 groundwork: shrink the one-letter B&B to a kernel-checkable certificate; prototype the Lean box checker; state the AGN 2019 cardinality reduction | `attempts/marton-inner-bound-tightness/code/bnb-kernel/`, `attempts/marton-inner-bound-tightness/lean/HLL40/` | 2026-11-28 |
 | claude-main (session 2) | Independent rigorous check of OpenAI Prop. 3.5 (Hellinger contraction), the one condition on Yu's Li–Médard proof | `attempts/li-medard-conjecture/2026-11-28-claude-opus-5-5-openai-prop35-*`, its `code/` | 2026-11-28 |
