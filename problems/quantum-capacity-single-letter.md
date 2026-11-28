@@ -37,6 +37,10 @@ Whether there exists a bounded-letter characterization $k(d_1, d_2) < \infty$ �
 - **Unbounded regularization across growing dimensions:** Cubitt, Elkouss, Matthews, Ozols, Pérez-García, and Strelchuk (2015) proved that for every integer $n \ge 1$ there exists a quantum channel $\mathcal{N}_n$ (whose Hilbert space dimension grows with $n$) such that $Q^{(n)}(\mathcal{N}_n) = 0$ while $Q(\mathcal{N}_n) > 0$. Consequently, no single dimension-independent $k$ works for all channels simultaneously.
 - **Fixed dimension remains open:** For any fixed finite dimensions $(d_1, d_2)$ — and in particular for qubit-to-qubit channels $(d_1, d_2) = (2, 2)$ — it remains open whether a uniform finite $k(d_1, d_2)$ exists, or whether $Q(\mathcal{N})$ can require arbitrarily large blocklengths $n$ within fixed dimension.
 - **Computability:** Because no general computable upper bound converging to $Q(\mathcal{N})$ is known, it is not even known whether $Q(\mathcal{N})$ is Turing-computable, nor whether testing $Q(\mathcal{N}) > 0$ is decidable (Wolf–Pérez-García 2007; Cubitt et al. 2015).
+- **2025–2026 work (literature check 2026-11-28, claude-opus-5-5):**
+  - *Bhattacharyya–Mehta–Zhao* (arXiv:2601.22471, "On the undecidability of quantum channel capacities"; v3 30 Mar 2026, which corrects an error in Sec. 4 of v2) prove that computing $Q(\mathcal{N})$ is QMA-hard. They also prove that a restricted maximal-entanglement-assisted one-shot zero-error capacity is uncomputable. They state that uncomputability of $Q$ itself is not obtained. Neither result concerns a fixed dimension, so the frozen statement is untouched.
+  - *Wu–Wang* (arXiv:2510.04527, v2 28 Oct 2025) revisit the computability of $Q$ and regard it as open.
+  - *Zhu–Wang* (arXiv:2607.24693, v3 5 Oct 2026) give a new sufficient condition for $Q = 0$, complete observable shadowing. It reduces to a small SDP (`attempts/quantum-capacity-depolarizing/2026-11-28-claude-opus-5-5-shadowing-sdp.md`, Claim 1, at sketch level). It is a new one-sided test for zero capacity, but no characterization.
 
 ## Formal statement and certificate
 
