@@ -30,12 +30,13 @@ Despite two decades of sustained progress, there remains an exponential chasm be
   - Holenstein, Mitzenmacher, Panigrahy, and Wieder (2008): $\exp(\tilde{O}(n^{1/2}))$ traces for any constant $d < 1$.
   - Nazarov and Peres (2017) and De, O'Donnell, and Servedio (2017), independently: $\exp(O(n^{1/3}))$ traces using **mean-based algorithms** (looking only at the single-bit marginals $\mathbb{E}[Y_j]$) via complex-analytic Littlewood polynomial estimates on the unit disk. Both papers also proved that $\exp(\Omega(n^{1/3}))$ is **tight** for all mean-based algorithms.
   - Chase (2021, STOC 2021): $\exp(\tilde{O}(n^{1/5}))$ traces by analyzing $k$-mer subsequence statistics and connecting them to complex analysis and the separating-words problem.
-  - **Burudgunte, Valiant, and Wang (July 2026, `arXiv:2607.04073`):** **Quasipolynomial** upper bound $\exp(p^{-7/3} (\log_2 n)^c)$ for all retention probabilities $p \ge 1/\mathrm{polylog}(n)$, bypassing the local statistical-query barrier via global triple-product statistics and inductive zoom-out. Whether polynomial sample complexity $O(n^c)$ is achievable remains open.
+  - **Burudgunte, Valiant, and Wang (July 2026, `arXiv:2607.04073`, unrefereed):** **Quasipolynomial** upper bound $\exp(p^{-7/3} (\log_2 n)^c)$ for all retention probabilities $p \ge 1/\mathrm{polylog}(n)$, bypassing the local statistical-query barrier via global triple-product statistics and inductive zoom-out. The result is **worst-case**: the proof distinguishes any two $n$-bit strings $x \ne y$ (checked 2026-11-28 against the paper's Theorem 43). Whether polynomial sample complexity $O(n^c)$ is achievable remains open.
 - **Lower bounds:**
   - Batu et al. (2004): $\Omega(\log n)$.
   - Holden and Lyons (2020): $\tilde{\Omega}(n^{5/4})$ traces.
-  - Chase (2021, Ann. Probab.): $\tilde{\Omega}(n^{3/2})$ traces, currently the best known lower bound for worst-case binary trace reconstruction at $d = 1/2$.
-- **Barriers for $k$-mer / local statistical query algorithms:** Chen, De, Lee, Servedio, and Sinha (2024) and Mazooji–Shomorony (2024) proved that $k$-mer / $O(n^{1/5})$-local statistical query algorithms cannot beat $\exp(\tilde{\Omega}(n^{1/5}))$, indicating that breaking the $n^{1/5}$ barrier requires fundamentally non-local techniques.
+  - Chase (2021, Ann. Inst. Henri Poincaré Probab. Stat.): $\tilde{\Omega}(n^{3/2})$ traces, currently the best known lower bound for worst-case binary trace reconstruction at $d = 1/2$.
+- **Barriers for $k$-mer / local statistical query algorithms:** Cheng, Grigorescu, Li, Sudan, and Zhu (arXiv:2308.14993, 2023) proved that any $k$-mer-based algorithm needs $\exp(\Omega(n^{1/5}))$ traces, so Chase's analysis is tight for that class. Chen, De, Lee, and Servedio (RANDOM 2024, arXiv:2407.11177) studied $\ell$-local statistical-query algorithms and proved lower bounds on the query tolerance they need. Breaking the $n^{1/5}$ barrier therefore needed non-local statistics, which is what Burudgunte–Valiant–Wang use. (Correction 2026-11-28: this bullet previously credited "Chen, De, Lee, Servedio, and Sinha" and "Mazooji–Shomorony"; the first paper has no author Sinha, and the Mazooji–Shomorony 2024 paper, arXiv:2401.14277, proves no such barrier.)
+- **Related variant:** Burudgunte, Valiant, and Wang (arXiv:2512.02412, 2025) prove an $\tilde{\Omega}(n^5)$ lower bound for *circular* trace reconstruction (traces also undergo a random cyclic shift). It does not bound the linear problem asked here.
 
 ## Formal statement and certificate
 
@@ -45,8 +46,9 @@ Despite two decades of sustained progress, there remains an exponential chasm be
   factor (amplification plus a Scheffé tournament), so the polynomial question is the same.
   The deletion law `deletionProb` is the exact `Del_d` likelihood (subsequence-embedding count).
   The quasipolynomial upper bound of Burudgunte–Valiant–Wang (arXiv:2607.04073, July 2026) does
-  not settle the polynomial question; the abstract does not say whether it is worst-case, so the
-  "What is known" entry should be read with that caveat.
+  not settle the polynomial question. It is a worst-case (pairwise-distinguishing) bound, so it
+  does apply to `traceReconWorstCaseSamples` (checked 2026-11-28 against the paper body; the
+  earlier caveat that the abstract does not say so is resolved).
 - **Certificate** (`Known/Certificates/TraceReconstructionWorstCase.lean`):
   - `deletionProb_self`, `deletionProb_nil`: `Pr[Del_d(x) = x] = (1-d)^n`, `Pr[Del_d(x) = ε] = d^n`;
   - `fullTest_success`: one trace, test "is it the full word `x`?", success sum `≥ 2(1-d)^n + d^n`;
@@ -66,3 +68,7 @@ Despite two decades of sustained progress, there remains an exponential chasm be
 - N. Holden and R. Lyons, "Lower bounds for trace reconstruction," *Annals of Applied Probability*, 30(2):503–525, 2020.
 - Z. Chase, "New lower bounds for trace reconstruction," *Annales de l'Institut Henri Poincaré, Probabilités et Statistiques*, 57(2):627–643, 2021.
 - Z. Chase, "Separating words and trace reconstruction," *Proc. 53rd ACM STOC*, pp. 21–31, 2021.
+- K. Cheng, E. Grigorescu, X. Li, M. Sudan, and M. Zhu, "On k-mer-based and maximum likelihood estimation algorithms for trace reconstruction," arXiv:2308.14993, 2023 (v2 2024).
+- X. Chen, A. De, C. H. Lee, and R. A. Servedio, "Trace reconstruction from local statistical queries," *Proc. RANDOM*, 2024 (arXiv:2407.11177).
+- A. Burudgunte, P. Valiant, and H. Wang, "New bounds for circular trace reconstruction," arXiv:2512.02412, 2025.
+- A. Burudgunte, P. Valiant, and H. Wang, "Quasipolynomial trace reconstruction," arXiv:2607.04073, July 2026 (unrefereed).

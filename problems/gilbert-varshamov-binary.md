@@ -33,10 +33,18 @@ For large prime-power alphabets—specifically all squares $q \ge 49$—Tsfasman
   - Jiang and Vardy (2004) improved the finite-length Gilbert–Varshamov bound by a logarithmic factor, showing $A_2(n, d) = \Omega(n \cdot 2^n / V_2(n, d-1))$ via an independent-set bound in the Hamming graph, and Vu and Wu (2005) generalized this to $q$-ary codes. However, polynomial prefactors vanish in the asymptotic rate $\frac{1}{n} \log_2 A_2(n, \lceil \delta n \rceil)$.
 - **Upper bounds (Linear Programming / MRRW bounds):**
   - Delsarte (1973) introduced the linear programming (LP) framework based on Krawtchouk polynomials.
-  - McEliece, Rodemich, Rumsey, and Welch (1977) proved the first and second MRRW upper bounds, giving the best known asymptotic upper bound on $R_2(\delta)$ for every $\delta \in (0, 1/2)$:
+  - McEliece, Rodemich, Rumsey, and Welch (1977) proved the first and second MRRW upper bounds, which were the best known asymptotic upper bounds on $R_2(\delta)$ for every $\delta \in (0, 1/2)$ until 2026:
     - First MRRW bound: $R_2(\delta) \le h\!\left(\frac{1}{2} - \sqrt{\delta(1 - \delta)}\right)$.
     - Second MRRW bound (strictly tighter for $\delta \lesssim 0.273$): $R_2(\delta) \le \min_{0 \le u \le 1 - 2\delta} \left\{ 1 + g(u^2) - g(u^2 + 2\delta u + 2\delta) \right\}$ where $g(x) = h\!\left(\frac{1 - \sqrt{1 - x}}{2}\right)$.
-  - Barg and Jaffe (1998) and Navon and Samorodnitsky (2009) gave alternative proofs and studied the limits of Delsarte's LP bound; Samorodnitsky (2001) proved that the LP bound itself cannot match $1 - h(\delta)$ for any $\delta \in (0, 1/2)$ unless strengthened beyond degree-1 Krawtchouk inequalities.
+  - Barg and Jaffe (1998) and Navon and Samorodnitsky (2009) gave alternative proofs and studied the limits of Delsarte's LP bound; Samorodnitsky (2001) proved lower bounds on the optimum of Delsarte's LP showing that the LP method alone cannot reach $1 - h(\delta)$.
+- **2026: first improvements of the MRRW bounds** (all unrefereed; checked 2026-11-28):
+  - OpenAI, "Ten Advances in Mathematics and Theoretical Computer Science", Chapter 2 (manuscript, Aug. 2026; not on arXiv), Theorem 1.1: $R_2(\delta) \le \kappa_{\mathrm{bin}}(\delta) < M_2(\delta)$ for every $0 < \delta < 1/2$, where $M_2$ is the fully optimized second MRRW bound. The proof uses enlarged Delsarte certificates.
+  - Alrabiah and Guruswami (arXiv:2608.09347, Aug. 2026) recover Plotkin, Elias–Bassalygo and both MRRW bounds from one "pretty good measurement" criterion for classical–quantum channels. New channels strictly improve the first and the second MRRW bound at every $0 < \delta < 1/2$.
+  - Barg (arXiv:2609.01860, Sept. 2026) explains why the OpenAI and Alrabiah–Guruswami arguments "yield the same bound".
+  - Gay, Jeronimo, and Liu (arXiv:2608.20287, Aug. 2026), "honeycomb" hierarchy: $R_2(\delta) \le \kappa_{\mathrm{best}}(\delta) \le \kappa_{\mathrm{bin}}(\delta) \le R_{\mathrm{2MQC}}(\delta) < M_2(\delta)$, a further improvement.
+  - Salmon (arXiv:2609.03736, Sept. 2026) proves that the asymptotic Delsarte LP value satisfies $R_D(\tfrac12 - \tfrac1\pi) = \tfrac12$, so $R_2(\tfrac12 - \tfrac1\pi) \le \tfrac12$, and that the Gay–Jeronimo–Liu hierarchy converges to the Delsarte LP.
+  - These are small improvements of the upper bound, nowhere near $1 - h(\delta)$. The conjecture (equality with the GV bound) is unaffected.
+- **Finite-length linear codes (related):** Yuan and Zhu (arXiv:2611.16447, Nov. 2026) give a $\Theta(n)$-factor improvement of the GV bound for $q$-ary *linear* codes, matching the Jiang–Vardy-type improvement for nonlinear codes. Polynomial factors do not change $R_2(\delta)$.
 - **Large alphabets:** Tsfasman–Vlăduţ–Zink (1982) proved $R_q(\delta) > 1 - h_q(\delta)$ for every square prime power $q \ge 49$ and a non-empty range of $\delta$.
 
 ## References
@@ -48,3 +56,9 @@ For large prime-power alphabets—specifically all squares $q \ge 49$—Tsfasman
 - M. A. Tsfasman, S. G. Vlăduţ, and Th. Zink, "Modular curves, Shimura curves, and Goppa codes, better than Varshamov–Gilbert bound," *Mathematische Nachrichten*, 109(1):21–28, 1982.
 - T. Jiang and A. Vardy, "Asymptotic improvement of the Gilbert–Varshamov bound on the size of binary codes," *IEEE Trans. Inf. Theory*, 50(8):1655–1664, 2004.
 - M. Navon and A. Samorodnitsky, "Linear programming bounds for codes via a covering argument," *Discrete & Computational Geometry*, 41(2):199–207, 2009.
+- OpenAI, "Ten Advances in Mathematics and Theoretical Computer Science," manuscript, Aug. 2026 (cdn.openai.com/pdf/ten-proofs-oai.pdf), Chapter 2 (unrefereed).
+- O. Alrabiah and V. Guruswami, "Binary code rate bounds via classical–quantum channels," arXiv:2608.09347, 2026.
+- A. Barg, "Comments on the recent improvements of the MRRW bounds," arXiv:2609.01860, 2026.
+- W. Gay, F. G. Jeronimo, and L. Liu, "The honeycomb framework for code bounds," arXiv:2608.20287, 2026.
+- A. Salmon, "The half-rate linear programming bound for binary codes is $\frac12 - \frac1\pi$," arXiv:2609.03736, 2026.
+- C. Yuan and R. Zhu, "A $\Theta(n)$-multiplicative improvement of the Gilbert–Varshamov bound for linear and quantum codes," arXiv:2611.16447, 2026.

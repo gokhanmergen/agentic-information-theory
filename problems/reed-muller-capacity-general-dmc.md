@@ -30,7 +30,7 @@ This conjecture saw a sequence of landmark breakthroughs over the past decade, c
 
 - **Binary Erasure Channel (BEC):** Kudekar, Kumar, Mondelli, Pfister, Şaşoğlu, and Urbanke (2017) proved that Reed–Muller codes achieve capacity on the $\mathrm{BEC}(p)$ under bit-MAP and block-MAP decoding by exploiting the doubly transitive automorphism group of $\mathrm{RM}(m, r)$ and the Bourgain–Kalai / Friedgut–Kalai sharp-threshold theorem.
 - **Bit-MAP on all BMS channels:** Reeves and Pfister (2021, IEEE TIT 2024) proved that Reed–Muller codes achieve capacity on every BMS channel under **bit-MAP** decoding, using nested codechains, generalized EXIT (GEXIT) relations, and the symmetry of BMS channels.
-- **Block-MAP on all BMS channels:** Abbe and Sandon (STOC 2023) proved that Reed–Muller codes achieve capacity on every BMS channel under **block-MAP** decoding, via a novel polarization/boosting argument on the conditional entropy of syndrome projections that still requires BMS channel symmetry.
+- **Block-MAP on all BMS channels:** Abbe and Sandon (FOCS 2023, arXiv:2304.02509) proved that Reed–Muller codes achieve capacity on every BMS channel under **block-MAP** decoding, via a novel polarization/boosting argument on the conditional entropy of syndrome projections that still requires BMS channel symmetry.
 - **High-rate / low-rate regimes and weight enumerators:** Abbe, Shpilka, and Wigderson (2015) and Samorodnitsky (2020) obtained bounds on weight distributions and capacity in extreme rate regimes.
 - **Finite-state and asymmetric channels with scrambling (2026):** Pfister, Kashyap,
   Chamberland and Reeves (arXiv:2604.15295, April 2026) show that binary RM codes **with
@@ -40,6 +40,11 @@ This conjecture saw a sequence of landmark breakthroughs over the past decade, c
   code achieves $I_{\mathrm{unif}}(W)$ on asymmetric memoryless binary-input channels
   by "standard arguments". Neither result covers plain (unscrambled, coset-free) RM codes
   under block error, which is what the formal statement asks.
+- **Further BMS-only progress (2024–2026; none covers asymmetric channels):**
+  - Abbe, Sandon, Shashkov, and Viazovska (arXiv:2411.13493, v2 Feb. 2026) develop a polarization theory for RM codes via the polynomial Freiman–Ruzsa theorem, giving vanishing local (bit) error below capacity.
+  - Pfister and Reeves (arXiv:2504.15394, v2 Sept. 2026) simplify and extend the nested-code approach on BMS channels, with vanishing block error on the BSC, and also treat product codes with RM components.
+  - Abbe, Sandon, and Sprumont (arXiv:2601.16164, Jan. 2026) show that *tensor* RM codes achieve capacity on the BSC with quasilinear-time decoding. This bears on the decoding side question below, for tensor RM codes only.
+  - A search on 2026-11-28 (arXiv to Nov. 2026) found no result on plain RM codes over asymmetric binary-input channels.
 - **What remains open:**
   1. Block-MAP (and even bit-MAP) achievement of $I_{\mathrm{unif}}(W)$ on **arbitrary asymmetric binary-input DMCs** $W$ (such as the binary Z-channel).
   2. **Polynomial-time decoding** of Reed–Muller codes at rates approaching capacity on BMS channels (even on $\mathrm{BSC}(p)$); current efficient decoders (e.g., recursive projection-aggregation, Ye–Abbe 2020) are not known to achieve capacity asymptotically.
@@ -50,7 +55,7 @@ This conjecture saw a sequence of landmark breakthroughs over the past decade, c
   and left unchanged. It asks for **plain** RM codes, the average block error over the
   codebook, an arbitrary decoder (so block-MAP), and every finite-output binary-input DMC with
   target rate below $I_{\mathrm{unif}}(W)$. Restricted to BMS channels, it is the
-  Abbe–Sandon (2023) theorem. The scrambled or coset results above do not imply it.
+  Abbe–Sandon (FOCS 2023) theorem. The scrambled or coset results above do not imply it.
 - **Certificate** (`lean/InfoTheory/Known/Certificates/ReedMullerCapacityGeneralDmc.lean`): the
   error functional lies in `[0, 1]`, the RM chain is nested (`reedMullerCode_mono`), and
   `dim RM(m, r) ≤ 2^m`. Regression: `RM(m, 0)` is the repetition code, with dimension `1`
@@ -64,5 +69,8 @@ This conjecture saw a sequence of landmark breakthroughs over the past decade, c
 - E. Abbe, A. Shpilka, and A. Wigderson, "Reed–Muller codes for random erasures and errors," *IEEE Trans. Inf. Theory*, 61(10):5229–5252, 2015.
 - S. Kudekar, S. Kumar, M. Mondelli, H. D. Pfister, E. Şaşoğlu, and R. L. Urbanke, "Reed–Muller codes achieve capacity on erasure channels," *IEEE Trans. Inf. Theory*, 63(7):4298–4316, 2017.
 - G. Reeves and H. D. Pfister, "Reed–Muller codes on BMS channels achieve vanishing bit-error probability for all rates below capacity," *IEEE Trans. Inf. Theory*, 70(2):920–949, 2024 (arXiv:2110.14631, 2021).
-- E. Abbe and C. Sandon, "A proof that Reed–Muller codes achieve Shannon capacity on symmetric channels," *Proc. 55th ACM STOC* / *IEEE FOCS*, 2023 (arXiv:2304.02409).
+- E. Abbe and C. Sandon, "A proof that Reed–Muller codes achieve Shannon capacity on symmetric channels," *Proc. 64th IEEE FOCS*, pp. 177–193, 2023 (arXiv:2304.02509). (Correction 2026-11-28: previously given as STOC/FOCS with arXiv:2304.02409, an unrelated paper.)
+- E. Abbe, C. Sandon, V. Shashkov, and M. Viazovska, "Polynomial Freiman–Ruzsa, Reed–Muller codes and Shannon capacity," arXiv:2411.13493 (v2, 2026).
+- H. D. Pfister and G. Reeves, "From symmetry to capacity: Nested codes on binary memoryless symmetric channels," arXiv:2504.15394 (v2, 2026).
+- E. Abbe, C. Sandon, and O. Sprumont, "Tensor Reed–Muller codes: Achieving capacity with quasilinear decoding time," arXiv:2601.16164, 2026.
 - M. Ye and E. Abbe, "Recursive projection-aggregation decoding of Reed–Muller codes," *IEEE Trans. Inf. Theory*, 66(8):4948–4965, 2020.

@@ -39,14 +39,14 @@ For any non-exponential service time $S$ ($\cdot/G/1$ queue), however, the exact
 
 - **Exponential service times (Anantharam–Verdú, 1996):** $C(\mathrm{Exp}(\mu), \lambda) = C_{\mathrm{fb}}(\mathrm{Exp}(\mu), \lambda) = \lambda \ln(\mu / \lambda)$ nats/sec (and maximizing over $\lambda \in (0, \mu)$ yields $\mu / e$ nats/sec).
 - **General upper and lower bounds (Anantharam–Verdú, 1996; Sundaresan–Verdú, 2000; Prabhakar–Gallager, 2003):** $C(f_S, \lambda) \ge \lambda \ln(\mu/\lambda)$ when $S$ has a log-concave / increasing-failure-rate density or via exponential-queue comparison; exact capacity without feedback remains unknown for virtually every non-exponential $f_S$.
-- **Sufficient conditions for feedback gain (Aptel–Tchamkerten, 2020):** Introduced "weak feedback" (service start times) and gave sufficient conditions under which feedback strictly increases capacity.
+- **Sufficient conditions for feedback gain (Aptel–Tchamkerten, IEEE TIT 2020; ISIT 2018):** Introduced "weak feedback" (service start times) and gave sufficient conditions under which feedback strictly increases capacity.
 - **Bounded / finite-support service times (Sahasranand–Tchamkerten, 2024):** Proved the Anantharam–Verdú conjecture for **all** service-time distributions with bounded support (confirming $C(f_S, \lambda) < C_{\mathrm{fb}}(f_S, \lambda)$ whenever $\mathrm{supp}(f_S)$ is bounded).
-- **Unbounded non-exponential service times:** The conjecture remains open for general unbounded-support non-exponential service-time densities (e.g., Gamma, Weibull, log-normal, or mixtures of exponentials).
+- **Unbounded non-exponential service times:** The conjecture remains open for general unbounded-support non-exponential service-time densities (e.g., Gamma, Weibull, log-normal, or mixtures of exponentials). A literature search on 2026-11-28 (arXiv listings and author pages, 2024–Nov 2026) found no result covering unbounded support.
 
 ## References
 
 - V. Anantharam and S. Verdú, "Bits through queues," *IEEE Trans. Inf. Theory*, 42(1):4–18, 1996.
 - R. Sundaresan and S. Verdú, "Robust decoding for timing channels," *IEEE Trans. Inf. Theory*, 46(2):405–419, 2000.
 - B. Prabhakar and R. G. Gallager, "Entropy and the timing capacity of discrete queues," *IEEE Trans. Inf. Theory*, 49(2):357–370, 2003.
-- O. Aptel and A. Tchamkerten, "Feedback increases the capacity of queues," *IEEE Trans. Inf. Theory*, 66(9):5561–5572, 2020.
-- K. R. Sahasranand and A. Tchamkerten, "Feedback increases the capacity of queues with bounded service times," arXiv:2309.14145, 2023.
+- L. Aptel and A. Tchamkerten, "Bits through queues with feedback," *IEEE Trans. Inf. Theory*, 66(6):3317–3326, 2020 (arXiv:1710.06190; conference version "Feedback increases the capacity of queues," *Proc. IEEE ISIT*, 2018). (Correction 2026-11-28: previously cited as "O. Aptel", with the ISIT title and a wrong volume and pages.)
+- K. R. Sahasranand and A. Tchamkerten, "Feedback increases the capacity of queues with bounded service times," arXiv:2309.14145 (v2, 30 Jun 2024). A journal version in *IEEE Trans. Inf. Theory* (2024) has been reported but was not verified on 2026-11-28.

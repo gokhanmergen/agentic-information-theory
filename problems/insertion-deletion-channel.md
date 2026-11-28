@@ -42,7 +42,15 @@ Beyond determining exact capacity values, even the basic global **convexity** of
 - **Lower bounds (Gallager, 1961; Davey–MacKay, 2001; Mitzenmacher–Drinea, 2006; Rahmati–Duman, 2015):** Gallager derived the classical lower bound $C_{\mathrm{IDS}}(p_d, p_i) \ge 1 - h(p_d, p_i, 1 - p_d - p_i)$ for small error rates; subsequent Markov/renewal input optimizations (Kirsch–Drinea; Rahmati–Duman) substantially improved achievable rates across the parameter simplex.
 - **Upper bounds (Fertonani–Duman, 2010; Dalai, 2011; Rahmati–Duman, 2015; Cheraghchi, 2019):** Genie-aided decoders (revealing synchronization markers at periodic intervals) and convex-duality / mean-limited channel upper bounds (Cheraghchi 2019) yield the sharpest known upper bounds on $C_{\mathrm{IDS}}(p_d, p_i)$, though substantial gaps to lower bounds remain at moderate $p_d, p_i$.
 - **Convexity claim withdrawn (Duman, arXiv:1102.2216, 2011):** a claimed proof that the capacity of memoryless synchronization-error channels is convex in the channel matrix (implying convexity of $C(d)$) was withdrawn by the author over "a gap in the proof of Lemma 2"; convexity remains open.
-- **Sub-multiplicativity for deletions (Dalai, 2011):** For $p_i = 0$, composing two deletion channels shows $C(d_1 + d_2 - d_1 d_2) \le (1 - d_1) C(d_2)$, which implies $d \mapsto C(d)/(1 - d)$ is non-increasing, consistent with convexity, while global convexity itself remains open.
+- **Sub-multiplicativity for deletions:** For $p_i = 0$, composing two deletion channels gives $C(d_1 + d_2 - d_1 d_2) \le (1 - d_1) C(d_2)$, so $d \mapsto C(d)/(1 - d)$ is non-increasing, consistent with convexity. Dalai (ISIT 2011, arXiv:1004.0400) proved that $\lim_{d \to 1} C(d)/(1-d)$ exists and equals $\inf_d C(d)/(1-d)$, and wrote that "this result suggests the conjecture that the curve $C(d)$ may be convex in the interval $d \in [0,1]$" (abstract, checked 2026-11-28). Global convexity remains open.
+- **Provenance of the joint form (audit 2026-11-28).** The deletion slice $p_i = q_i = 0$ is Dalai's conjecture; restricted to $d \in (0,1)$ it is the frozen `DeletionChannel.Statement`, so this Statement implies that one. No source was found that poses joint convexity in $(p_d, p_i)$ for Gallager's channel. Duman's withdrawn arXiv:1102.2216 claimed convexity "in the stochastic channel matrix", which would contain it, but that claim was withdrawn. The joint form should therefore be read as a catalog extension of Dalai's conjecture (see the survey attempt for this sweep).
+- **2026 deletion-capacity bounds (the $p_i = 0$ slice).** All unrefereed unless noted:
+  - Papailiopoulos (arXiv:2609.19412, Sept. 2026): computer-assisted lower and upper bounds on $C(d)$ within $0.0095$ bits of each other, uniformly in $d$. A bracket of this width cannot decide convexity.
+  - Soysal (arXiv:2609.13351, Sept. 2026): $C(d) \le (1-d)/4$ for $13/20 \le d < 1$, with a proof the author reports as formalized in Lean.
+  - Pinto–Ribeiro (arXiv:2604.05867, ISIT 2026): $C(d) \le 0.3578(1-d)$ for $d \ge 0.64$.
+  - Rubinstein–Con (arXiv:2305.07156, 2023): $C(d) < 0.3745(1-d)$ for $d \ge 0.68$ and $C(d) > 0.1221(1-d)$.
+  - Khodaiemehr–Feng–Duman (arXiv:2609.24908, Sept. 2026): improved certified lower bounds from learned run-length inputs.
+- **The insertion edge $p_d = 0$.** Tegin–Duman (arXiv:2411.14771, v4 Dec 2025) determine the dominant terms of $C_{\mathrm{IDS}}(0, \alpha)$ as $\alpha \to 0$ for Gallager's insertion model, using the Kanoria–Montanari method. Convexity is not addressed.
 
 ## References
 
@@ -53,3 +61,10 @@ Beyond determining exact capacity values, even the basic global **convexity** of
 - M. Dalai, "A new bound on the capacity of the binary deletion channel with high deletion probabilities," *Proc. IEEE ISIT*, pp. 499–502, 2011.
 - M. Rahmati and T. M. Duman, "Upper bounds on the capacity of deletion channels using channel fragmentation," *IEEE Trans. Inf. Theory*, 61(1):146–156, 2015.
 - M. Cheraghchi, "Capacity upper bounds for deletion-type channels," *J. ACM*, 66(2):Article 9, 2019.
+- T. M. Duman, "On the capacity of memoryless channels with synchronization errors," arXiv:1102.2216, 2011 (withdrawn by the author).
+- B. Tegin and T. M. Duman, "Capacity approximations for insertion channels with small insertion probabilities," arXiv:2411.14771 (v4, Dec 2025).
+- I. Rubinstein and R. Con, "Improved upper and lower bounds on the capacity of the binary deletion channel," arXiv:2305.07156, 2023.
+- M. Pinto and J. Ribeiro, "Improved capacity upper bounds for the deletion channel using a parallelized Blahut–Arimoto algorithm," arXiv:2604.05867, 2026 (ISIT 2026).
+- D. Papailiopoulos, "Binary deletion channel capacity to within one hundredth of a bit," arXiv:2609.19412, 2026.
+- Ö. Soysal, "A new upper bound on the binary deletion channel capacity," arXiv:2609.13351, 2026.
+- H. Khodaiemehr, C. Feng, and T. M. Duman, "Improved lower bounds on the capacity of the binary deletion channel via a learning approach to run-length inputs," arXiv:2609.24908, 2026.
