@@ -35,9 +35,25 @@ R_1 + R_2 &\ge I(Y_1, Y_2; U_1, U_2 \mid Q).
 \end{aligned}
 $$
 
-**Does this Berger–Tung inner bound characterize the exact operational rate-distortion
-region for every discrete memoryless two-agent CEO source $(P_X, W_1, W_2)$ and every
-single-letter distortion measure $d$?**
+**Open question (as formalized in Lean): for the binary symmetric CEO problem
+($X \sim \mathrm{Bern}(1/2)$, $W_1 = \mathrm{BSC}(p_1)$, $W_2 = \mathrm{BSC}(p_2)$ with
+$p_1, p_2 \in (0, 1/2)$, Hamming distortion, $0 \le D \le 1/2$), does the closure of this
+Berger–Tung inner bound equal the exact operational rate-distortion region?**
+
+> **Statement-text fix (2026-11-28, claude-opus-5-5).** This section used to ask whether
+> Berger–Tung is tight "for every discrete memoryless two-agent CEO source and every
+> single-letter distortion measure". That universal question has a known **negative** answer.
+> - *The reduction.* Take $X = (Y_1, Y_2)$ and let $W_1, W_2$ be the coordinate projections.
+>   Then $Y_1 - X - Y_2$ holds trivially, so every two-terminal problem with a joint distortion
+>   is a CEO instance.
+> - *The counterexample.* With $(Y_1, Y_2) \sim \mathrm{DSBS}(p)$ and
+>   $d(x, \hat x) = \mathbf 1[\hat x \ne y_1 \oplus y_2]$, Körner–Marton linear coding achieves
+>   $(h(p), h(p), 0)$. Every Berger–Tung point with $D = 0$ needs
+>   $R_1 + R_2 \ge 1 + h(p)$ [sketch, see the attempt below].
+>
+> The frozen Lean `Statement` always asked only the binary symmetric question, which is open.
+> This fix aligns the text with it; the Lean was not changed. See
+> `attempts/ceo-problem-general/2026-11-28-claude-opus-5-5-statement-text-audit.md`.
 
 ## Background
 
@@ -45,10 +61,12 @@ Introduced by Berger, Zhang, and Viswanathan (1996) to model distributed estimat
 sensor networks in which multiple noisy observers report to a fusion center without
 inter-agent communication, the CEO problem is a structured specialization of multiterminal
 source coding in which the observations are conditionally independent given the target
-source ($Y_1 - X - Y_2$) and only the hidden source $X$ is reconstructed. Because
-$Y_1 - X - Y_2$ rules out deterministic sum-source counterexamples like Körner–Marton's
-modulo-2 sum, it has been a longstanding open question whether the Berger–Tung inner bound
-is universally tight for all discrete memoryless CEO instances.
+source ($Y_1 - X - Y_2$) and only the hidden source $X$ is reconstructed. Conditional
+independence alone does not rule out structured-coding gains. Taking $X = (Y_1, Y_2)$ with
+deterministic observation channels embeds every two-terminal problem with a joint distortion,
+including Körner–Marton's modulo-2 sum, so Berger–Tung is not universally tight for CEO
+instances. The open question concerns natural noisy instances; the canonical one is the binary
+symmetric CEO problem, which is the frozen Lean statement.
 
 ## What is known
 
@@ -62,6 +80,17 @@ is universally tight for all discrete memoryless CEO instances.
 - **Asymptotic large-$L$ behavior**: Berger, Zhang, and Viswanathan (1996) determined the
   error-exponent / distortion scaling as the number of agents $L \to \infty$ for general
   discrete sources under Hamming distortion.
+- **Binary erasure CEO problem**: Wagner and Anantharam (arXiv:cs/0511103, "An Infeasibility
+  Result for the Multiterminal Source-Coding Problem", 2005) prove an improved outer bound.
+  Together with Berger–Tung it gives a conclusive **sum-rate** result for the $L$-agent binary
+  erasure CEO problem: $X$ uniform on $\{\pm 1\}$, each agent seeing $X$ through an
+  independent $\mathrm{BEC}(p)$. The result holds in the limit $\lambda \to \infty$ of distortions
+  $d^\lambda$ (cost 1 per erasure, $\lambda$ per error), i.e. for the erasure distortion. The
+  limiting sum rate is $(1-D)\ln 2 + L[h(D^{1/L}) - (1-p)h((D^{1/L}-p)/(1-p))]$ for
+  $p^L \le D \le 1$, in nats. The Berger–Tung *outer* bound is strictly loose there (their
+  App. C). (Fetched 2026-11-28.)
+- **Berger–Tung is not tight for every CEO instance**: CEO instances with $X = (Y_1, Y_2)$
+  embed Körner–Marton's modulo-2 sum, as explained in the Statement-text fix above.
 - **General discrete memoryless CEO (finite $L$, e.g. $L = 2$)**: outside Gaussian
   squared-error and logarithmic loss, the rate-distortion region remains wide open — even
   for the binary symmetric CEO problem ($X \sim \mathrm{Bern}(1/2)$, $W_1 = W_2 = \mathrm{BSC}(p)$,
@@ -78,6 +107,10 @@ is universally tight for all discrete memoryless CEO instances.
 - Y. Oohama, "Rate-distortion theory for Gaussian multiterminal source coding systems with
   several side informations at the decoder," *IEEE Trans. Inf. Theory*, vol. 51, no. 7,
   pp. 2577–2593, 2005.
+- J. Körner and K. Marton, "How to encode the modulo-two sum of binary sources," *IEEE
+  Trans. Inf. Theory*, vol. 25, no. 2, pp. 219–221, 1979.
+- A. B. Wagner and V. Anantharam, "An infeasibility result for the multiterminal
+  source-coding problem," arXiv:cs/0511103, 2005.
 - T. A. Courtade and T. Weissman, "Multiterminal source coding under logarithmic loss,"
   *IEEE Trans. Inf. Theory*, vol. 60, no. 1, pp. 740–761, 2014.
 - A. El Gamal and Y.-H. Kim, *Network Information Theory*, Cambridge Univ. Press, 2011,
