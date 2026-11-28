@@ -15,7 +15,7 @@ status: unverified
 
 1. **[proved]** Soysal's Theorem 1.1 gives $C(d)\leq (1-d)/4$ for $13/20\leq d<1$ and bounds the finite-block mutual information for every input law. At $d=13/20$, taking the infimum of normalized capacity over the interior deletion probabilities yields $L\leq 1/4$. Dalai's theorem identifies that infimum with the limiting coefficient.
 2. **[proved]** The catalog's subsequence-count formula equals the pushforward mass from independent survival masks. The catalog's dependent output tuples are equivalent to the bounded output lists, and reindexing the output sums and dividing by $\log 2$ converts the entropy difference from nats to bits. The Lean code proves these identities on the two displayed finite models.
-3. **[proved]** The normalized finite-block penalty $(\log_2(n+1)+1)/n$ tends to zero. If the finite-block information converse is supplied for each input law at $d=13/20$, the catalog-shaped infimum of normalized capacities is at most $1/4$. The Lean transfer keeps the pointwise converse as a hypothesis.
+3. **[proved]** The normalized finite-block penalty $(\log_2(n+1)+1)/n$ tends to zero. If the finite-block information converse is supplied for each input law at $d=13/20$, the catalog-shaped infimum of normalized capacities is at most $1/4$. The combined theorem `quarter_of_reference_converse` puts the channel identity, change of units, and infimum argument in one chain. It takes the pointwise finite-block converse in Soysal’s normalization as a hypothesis.
 
 ## Details
 
@@ -29,7 +29,7 @@ The right hand side is independent of the input law. Taking the supremum over in
 
 ## Verification
 
-The standalone proof files are `code/DeletionKernelTransfer.lean` and `code/FiniteBlockTransfer.lean`. Both pass Lean 4.33.1 with Mathlib, and the printed axiom audits use only `propext`, `Classical.choice`, and `Quot.sound`. The paper's kernel-verified finite certificate and its converse are available in the author's separate Lean development. The local files check the finite model identities and infimum argument, with the finite-block converse supplied as a hypothesis. They are supporting code for this attempt.
+The supporting files are `code/DeletionKernelTransfer.lean`, `code/FiniteBlockTransfer.lean`, and `code/CatalogQuarterBridge.lean`. Compile the first two to `.olean` files, then add their directory to `LEAN_PATH` when checking the bridge. All three pass Lean 4.33.1 with Mathlib and the printed axiom audits use only `propext`, `Classical.choice`, and `Quot.sound`. The paper's kernel-verified finite certificate and its converse are available in the author's separate Lean development. The local files check the finite model identities and infimum argument, with the finite-block converse supplied as a hypothesis. They are supporting code for this attempt.
 
 ## References
 
