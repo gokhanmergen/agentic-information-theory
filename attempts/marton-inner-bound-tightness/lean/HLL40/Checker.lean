@@ -18,10 +18,12 @@ namespace InfoTheory.HLL40
 
 /-- `Σ_i (C_i - ck)⁺ hi_i - (ck - C_i)⁺ lo_i`. -/
 def lpAcc (ck : Int) : List Int → List Int → List Int → Int
+  | [], _, _ => 0
+  | _ :: _, [], _ => 0
+  | _ :: _, _ :: _, [] => 0
   | c :: cs, l :: ls, h :: hs =>
       let d := c - ck
       (if 0 < d then d * h else if d < 0 then d * l else 0) + lpAcc ck cs ls hs
-  | _, _, _ => 0
 
 /-- `min_k (C_k · ONE + lpAcc C_k)`: an upper bound for `C · p` (exact if the slice is nonempty). -/
 def lpMax (C lo hi : List Int) : Int :=
@@ -30,6 +32,24 @@ def lpMax (C lo hi : List Int) : Int :=
   | c0 :: cs => cs.foldl (fun b ck => min b (ck * ONE + lpAcc ck C lo hi)) (c0 * ONE + lpAcc c0 C lo hi)
 
 def lpMin (C lo hi : List Int) : Int := - lpMax (C.map (fun c => -c)) lo hi
+
+/-- Greedy breakpoint along `ord` with free capacity `cap = ONE - Σ lo`. -/
+def breakIdx (lo hi : List Int) : Int → List Nat → Nat
+  | _, [] => 0
+  | _, [k] => k
+  | cap, k :: k' :: ks =>
+    let w := hi.getD k 0 - lo.getD k 0
+    if cap ≤ w then k else breakIdx lo hi (cap - w) (k' :: ks)
+
+/-- One LP-dual candidate: an upper bound for `C · p` for every `ck`. -/
+def lpCand (ck : Int) (C lo hi : List Int) : Int := ck * ONE + lpAcc ck C lo hi
+
+def lpMaxO (C : List Int) (ord : List Nat) (lo hi : List Int) (cap : Int) : Int :=
+  lpCand (C.getD (breakIdx lo hi cap ord) 0) C lo hi
+
+def lpMinO (C : List Int) (ord : List Nat) (lo hi : List Int) (cap : Int) : Int :=
+  let nC := C.map (fun c => -c)
+  0 - lpCand (nC.getD (breakIdx lo hi cap ord.reverse) 0) nC lo hi
 
 /-! ### Grid points and log bounds -/
 
@@ -53,7 +73,7 @@ def logHi (e i j : Nat) : Int := (LA.get i).2 + (LB.get j).2 - (e : Int) * ln2lo
 /-- `AN` with `AN / 2^(P+QA) ≥ t log t`, `t = num/den` (see `schemek.xlogx_upper_N`). -/
 def xlogxUp (num den : Int) : Int :=
   match gridFloor num.toNat den.toNat with
-  | none => 0
+  | none => if num ≤ den then 0 else cdiv (num * (num - den) * pow2 (P + QA)) (den * den)
   | some (e, i, j) =>
     let mn : Int := (256 + (i : Int)) * (65536 + (j : Int))
     let Lh := logHi e i j
@@ -68,20 +88,36 @@ def addScaled (s : Int) : List Int → List Int → List Int
   | as, [] => as
   | [], _ :: _ => []
 
-def hStep (lo hi : List Int) (acc : Int × List Int) (t : Term) : Int × List Int :=
-  let t2 := lpMax t.C lo hi
+/-- `Σ cᵢ aᵢ` on integers. -/
+def dotI : List Int → List Int → Int
+  | c :: cs, x :: xs => c * x + dotI cs xs
+  | _, _ => 0
+
+/-- Anchor point `aᵢ = loᵢ + ⌊(hiᵢ - loᵢ) uᵢ / 2^12⌋` (`schemek.anchor_point`). -/
+def anchorPt : List Int → List Int → List Nat → List Int
+  | l :: ls, h :: hs, u :: us => (l + ((h - l) * (u : Int)) / 4096) :: anchorPt ls hs us
+  | _, _, _ => []
+
+/-- Tangent grid point of an h-term: at the midpoint of its `t`-range (no anchor), or at `C · a`
+    (anchor `a`); `2^-EMAX` if the grid search fails. Any choice is sound. -/
+def hPoint (t : Term) (lo hi : List Int) (cap : Int) (t2 : Int) : Option (List Int) → Nat × Nat × Nat
+  | none => (gridFloor (lpMinO t.C t.ord lo hi cap + t2).toNat (2 * denT).toNat).getD (EMAX, 0, 0)
+  | some a => (gridFloor (dotI t.C a).toNat denT.toNat).getD (EMAX, 0, 0)
+
+def hStep (lo hi : List Int) (cap : Int) (a : Option (List Int)) (acc : Int × List Int) (t : Term) :
+    Int × List Int :=
+  let t2 := lpMaxO t.C t.ord lo hi cap
   if t2 ≤ 0 then acc else
-  let t1 := lpMin t.C lo hi
-  match (gridFloor (t1 + t2).toNat (2 * denT).toNat).getD (EMAX, 0, 0) with
+  match hPoint t lo hi cap t2 a with
   | (e, i, j) =>
     let mn : Int := (256 + (i : Int)) * (65536 + (j : Int))
     let Ll := logLo e i j
     (acc.1 + t.W * mn * pow2 (P + QA - (24 + e)), addScaled (-(TWOP + Ll) * t.W) acc.2 t.C)
 
-def gStep (lo hi : List Int) (acc : Int × List Int) (t : Term) : Int × List Int :=
-  let t2 := lpMax t.C lo hi
+def gStep (lo hi : List Int) (cap : Int) (acc : Int × List Int) (t : Term) : Int × List Int :=
+  let t2 := lpMaxO t.C t.ord lo hi cap
   if t2 ≤ 0 then acc else
-  let t1 := lpMin t.C lo hi
+  let t1 := max (lpMinO t.C t.ord lo hi cap) 0
   let AN := if 0 < t1 then xlogxUp t1 denT else 0
   let BN := xlogxUp t2 denT
   if t1 = t2 then (acc.1 + t.W * AN, acc.2) else
@@ -89,12 +125,15 @@ def gStep (lo hi : List Int) (acc : Int × List Int) (t : Term) : Int × List In
   let KN := AN - (SG * t1 * pow2 QA) / denT
   (acc.1 + t.W * KN, addScaled (t.W * SG) acc.2 t.C)
 
-/-- `(const, coef)` with `G(p) ≤ const/DK + coef·p/DC` on the box slice. -/
-def boxBound (M : Model) (lo hi : List Int) : Int × List Int :=
-  M.gs.foldl (gStep lo hi) (M.hs.foldl (hStep lo hi) (0, M.lin))
+/-- `(const, coef)` with `G(p) ≤ const/DK + coef·p/DC` on the box slice; `u` is an optional
+    anchor (see `hPoint`). -/
+def boxBound (M : Model) (lo hi : List Int) (u : Option (List Nat) := none) : Int × List Int :=
+  let cap := ONE - lo.foldl (· + ·) 0
+  let a := u.map (anchorPt lo hi)
+  M.gs.foldl (gStep lo hi cap) (M.hs.foldl (hStep lo hi cap a) (0, M.lin))
 
-def checkBox (M : Model) (lo hi : List Int) (Tn Td : Int) : Bool :=
-  match boxBound M lo hi with
+def checkBox (M : Model) (lo hi : List Int) (Tn Td : Int) (u : Option (List Nat) := none) : Bool :=
+  match boxBound M lo hi u with
   | (k, coef) => decide ((k * DC * ONE + lpMax coef lo hi * DK) * Td < Tn * DK * DC * ONE)
 
 /-! ### Branch and bound inside the kernel -/
@@ -127,6 +166,27 @@ def bnb (M : Model) (Tn Td : Int) : Nat → List Int → List Int → Bool
        (match tighten (lo.set ax mid) hi with
         | none => true
         | some (l, h) => bnb M Tn Td fuel l h))
+
+/-- A branch-and-bound certificate: the tree shape (splits are recomputed by the checker) and,
+    for anchored leaves, the anchor. -/
+inductive Cert where
+  | leaf
+  | aleaf (u : List Nat)
+  | split (l r : Cert)
+
+/-- Certificate checker: structural recursion on the certificate, no fuel. -/
+def checkCert (M : Model) (Tn Td : Int) : Cert → List Int → List Int → Bool
+  | .leaf, lo, hi => checkBox M lo hi Tn Td
+  | .aleaf u, lo, hi => checkBox M lo hi Tn Td (some u)
+  | .split l r, lo, hi =>
+    let ax := longest lo hi
+    let mid := (lo.getD ax 0 + hi.getD ax 0) / 2
+    (match tighten lo (hi.set ax mid) with
+     | none => true
+     | some (a, b) => checkCert M Tn Td l a b) &&
+    (match tighten (lo.set ax mid) hi with
+     | none => true
+     | some (a, b) => checkCert M Tn Td r a b)
 
 /-- Root of a job: the bounds-consistent hull of `[0,1]^n`. -/
 def rootBox (n : Nat) : List Int × List Int :=

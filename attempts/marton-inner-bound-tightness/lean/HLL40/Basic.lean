@@ -19,10 +19,13 @@ def Tbl.get : Tbl → Nat → Int × Int
   | .leaf a b, _ => (a, b)
   | .node l r, i => if i % 2 = 0 then l.get (i / 2) else r.get (i / 2)
 
-/-- One term `w · φ(c · p)` of the objective; `W`, `C` are integers over `10^12`. -/
+/-- One term `w · φ(c · p)` of the objective; `W`, `C` are integers over `10^12`; `ord` lists
+    the coordinates by decreasing coefficient (used only to pick the LP-dual candidate, so it
+    affects the quality of the bound but never its soundness). -/
 structure Term where
   W : Int
   C : List Int
+  ord : List Nat
 
 /-- The objective `G(p) = Σ_h W h(C·p) + Σ_g W g(C·p) + lin·p`, `h = -t log t`, `g = t log t`. -/
 structure Model where

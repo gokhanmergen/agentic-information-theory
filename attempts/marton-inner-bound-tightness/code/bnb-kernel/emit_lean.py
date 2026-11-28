@@ -114,12 +114,94 @@ def collect_leaves(job, T, limit=None, fw=False):
     return leaves
 
 
+def build_tree(job, T, fw=True):
+    """Full B&B tree (nested tuples) with the deterministic split rule of bnb.py."""
+    m = bnb.make_model(job)
+    Tn, Td = T.numerator, T.denominator
+
+    def rec(lo, hi):
+        if K.box_check(m, lo, hi, Tn, Td):
+            return ("L", lo, hi)
+        if fw:
+            u = K.fw_anchor(m, lo, hi)
+            if K.box_check(m, lo, hi, Tn, Td, u):
+                return ("A", lo, hi, u)
+        widths = [b - a for a, b in zip(lo, hi)]
+        ax = max(range(m.n), key=lambda i: (widths[i], -i))
+        mid = (lo[ax] + hi[ax]) // 2
+        nhi = list(hi); nhi[ax] = mid
+        nlo = list(lo); nlo[ax] = mid
+        cl = K.tighten(lo, nhi)
+        cr = K.tighten(nlo, hi)
+        return ("S", lo, hi, rec(*cl) if cl else None, rec(*cr) if cr else None)
+    root = K.tighten([0] * m.n, [K.ONE] * m.n)
+    return rec(*root)
+
+
+def n_leaves(t):
+    if t is None:
+        return 0
+    if t[0] == "S":
+        return n_leaves(t[3]) + n_leaves(t[4])
+    return 1
+
+
+def cert_lean(t):
+    if t is None or t[0] == "L":
+        return ".leaf"
+    if t[0] == "A":
+        return f"(.aleaf {lean_list(t[3])})"
+    return f"(.split {cert_lean(t[3])} {cert_lean(t[4])})"
+
+
+def find_subtree(t, lo_n, hi_n):
+    if t is None or t[0] != "S":
+        return None
+    k = n_leaves(t)
+    if lo_n <= k <= hi_n:
+        return t
+    for c in (t[3], t[4]):
+        r = find_subtree(c, lo_n, hi_n)
+        if r is not None:
+            return r
+    return None
+
+
 if __name__ == "__main__":
     what = sys.argv[1]
     if what == "tables":
         emit_tables()
     elif what == "models":
         emit_models(sys.argv[2:])
+    elif what == "cert":
+        # python -I emit_lean.py cert JOB MINLEAVES MAXLEAVES  (a subtree certificate, for timing)
+        job, a_, b_ = sys.argv[2], int(sys.argv[3]), int(sys.argv[4])
+        T = bnb.T5 + K.Fr(7, 10 ** 7)
+        sys.setrecursionlimit(10000)
+        tree = build_tree(job, T)
+        sub = tree if a_ == 0 else find_subtree(tree, a_, b_)
+        name = job.replace(":", "_")
+        print("import HLL40.Models\n\nnamespace InfoTheory.HLL40\n")
+        print(f"/-- Subtree of the `{job}` certificate: {n_leaves(sub)} leaves. -/")
+        print(f"def cert_{name}_box : List Int × List Int := ({lean_list(sub[1])}, {lean_list(sub[2])})")
+        print(f"def cert_{name} : Cert := {cert_lean(sub)}")
+        print("\nend InfoTheory.HLL40")
+    elif what == "certs":
+        # python -I emit_lean.py certs JOB SIZE1 SIZE2 ...: one subtree per target size (leaves in
+        # [SIZE, 2*SIZE]), each as its own definition, for scaling measurements
+        job = sys.argv[2]
+        sizes = [int(x) for x in sys.argv[3:]]
+        T = bnb.T5 + K.Fr(7, 10 ** 7)
+        sys.setrecursionlimit(10000)
+        tree = build_tree(job, T)
+        name = job.replace(":", "_")
+        print("import HLL40.Models\n\nnamespace InfoTheory.HLL40\n")
+        for sz in sizes:
+            sub = find_subtree(tree, sz, 2 * sz)
+            print(f"/-- Subtree of the `{job}` certificate: {n_leaves(sub)} leaves. -/")
+            print(f"def cs{sz}_box : List Int × List Int := ({lean_list(sub[1])}, {lean_list(sub[2])})")
+            print(f"def cs{sz} : Cert := {cert_lean(sub)}\n")
+        print("end InfoTheory.HLL40")
     elif what in ("boxes", "aboxes"):
         job, n, seed = sys.argv[2], int(sys.argv[3]), int(sys.argv[4])
         T = bnb.T5 + K.Fr(7, 10 ** 7)
