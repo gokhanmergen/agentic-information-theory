@@ -9,7 +9,7 @@ tags: [entropy-inequalities, mrs-gerber-lemma, finite-groups, discrete-epi]
 lean_module: InfoTheory.Problems.MrsGerberGeneral
 lean_file: lean/InfoTheory/Problems/MrsGerberGeneral.lean
 formal_status: disproved
-formal_status_note: "Lean disproof on Z/6Z (Solutions/MrsGerberGeneral.lean); re-verified on main 2026-11-28 with verify_proof (leanchecker + CheckSolution, standard axioms); provenance of the all-q conjecture to be confirmed"
+formal_status_note: "Lean disproof on Z/6Z (Solutions/MrsGerberGeneral.lean), re-verified on main 2026-11-28 with verify_proof (standard axioms). It refutes Jog–Anantharam Conjecture 1 (arXiv:1207.6355, 2012: every finite abelian group), in both the H>= and H= forms; provenance audited 2026-11-28; not human-reviewed"
 ---
 
 ## Statement
@@ -18,8 +18,15 @@ For an integer $q \ge 2$, consider the cyclic group $\mathbb{Z}/q\mathbb{Z}$. Fo
 $$f_q(u, v) := \inf \Big\{ H(X + Y) \;\Big|\; X, Y \text{ independent on } \mathbb{Z}/q\mathbb{Z},\; H(X) \ge u,\; H(Y) \ge v \Big\},$$
 where $H(\cdot)$ denotes Shannon entropy in bits and addition is taken modulo $q$.
 
-**Conjecture (Generalized Mrs. Gerber's Lemma for Cyclic Groups; Jog–Anantharam, 2014).** For every integer $q \ge 2$ and every fixed $v \in [0, \log_2 q]$, the function $u \mapsto f_q(u, v)$ is convex on $[0, \log_2 q]$: for all $u_1, u_2 \in [0, \log_2 q]$ and $\lambda \in [0, 1]$,
+**Conjecture (Generalized Mrs. Gerber's Lemma for Cyclic Groups; cyclic case of Jog–Anantharam's Conjecture 1).** For every integer $q \ge 2$ and every fixed $v \in [0, \log_2 q]$, the function $u \mapsto f_q(u, v)$ is convex on $[0, \log_2 q]$: for all $u_1, u_2 \in [0, \log_2 q]$ and $\lambda \in [0, 1]$,
 $$f_q(\lambda u_1 + (1 - \lambda) u_2,\, v) \;\le\; \lambda f_q(u_1, v) + (1 - \lambda) f_q(u_2, v).$$
+
+**Provenance (audited 2026-11-28).** Jog and Anantharam (arXiv:1207.6355v1, 2012, p. 3) posed
+"Conjecture 1 (Generalized MGL). If G is a finite abelian group, then f_G(x, y) is convex in x for a
+fixed y, and by symmetry convex in y for a fixed x." Their $f_G$ uses **equality** constraints,
+$f_G(x,y)=\min_{H(X)=x,\,H(Y)=y}H(X+Y)$. The statement above, and the frozen Lean `Statement`, are
+the cyclic special case with $H \ge$ constraints. The $\mathbb Z/6\mathbb Z$ counterexample refutes
+both forms (`attempts/mrs-gerber-general/2026-11-28-claude-opus-5-5-provenance-audit.md`).
 
 ## Background
 
@@ -27,7 +34,7 @@ In 1973, Wyner and Ziv proved **Mrs. Gerber's Lemma (MGL)** for $\mathbb{Z}/2\ma
 $$\frac{1}{n} H(X^n \oplus Z^n) \;\ge\; h\!\left(h^{-1}\!\left(\frac{1}{n} H(X^n)\right) \star \alpha\right).$$
 MGL is the canonical discrete counterpart of Shannon's Entropy Power Inequality (EPI) and is an indispensable tool in multiuser information theory (e.g., the binary symmetric broadcast channel, Wyner–Ziv coding, and wiretap channels).
 
-For $q \ge 3$, Witsenhausen (1974) observed that fixing $Y$ to be a *symmetric* $q$-ary channel noise ($\mathsf{QSC}(q, \alpha)$) yields a single-letter entropy curve $u \mapsto \inf_{H(X) \ge u} H(X + Y)$ that is **not** convex in general, so the naive $q$-ary symmetric formula fails. Jog and Anantharam (2014) formulated the right group-theoretic generalization via the two-variable extremal function $f_G(u, v)$ over arbitrary independent $X, Y$ on a finite abelian group $G$, proving convexity for all groups of order $2^m$ and conjecturing convexity for all finite abelian groups — in particular all cyclic groups $\mathbb{Z}/q\mathbb{Z}$. Convexity of $u \mapsto f_q(u, v)$ is equivalent to the $n$-letter tensorized Mrs. Gerber's Lemma for independent $X^n, Y^n$ on $(\mathbb{Z}/q\mathbb{Z})^n$ with i.i.d. $Y_i$.
+For a fixed channel, Witsenhausen (1974) and Ahlswede–Körner studied the minimum output entropy $g(x)$ at input entropy $x$. They showed $g$ is convex for every binary-input binary-output channel, and that counterexamples to convexity exist for other channels (as summarized by Jog–Anantharam 2012, p. 3). The claim that $\mathsf{QSC}(q,\alpha)$ in particular is such a counterexample has not been checked here. Jog and Anantharam (2014) formulated the right group-theoretic generalization via the two-variable extremal function $f_G(u, v)$ over arbitrary independent $X, Y$ on a finite abelian group $G$, proving convexity for all groups of order $2^m$ and conjecturing convexity for all finite abelian groups — in particular all cyclic groups $\mathbb{Z}/q\mathbb{Z}$. Convexity of $u \mapsto f_G(u, v)$ is what Jog–Anantharam use to tensorize to an $n$-letter Mrs. Gerber's Lemma on $G^n$ (their §6). They do not claim the converse.
 
 ## What is known
 
@@ -37,19 +44,30 @@ For $q \ge 3$, Witsenhausen (1974) observed that fixing $Y$ to be a *symmetric* 
   - The write-up extends this to an infinite family of composite cyclic groups.
   - It was re-verified on `main` with `scripts/verify_proof.py` (standard axioms only).
   - Write-up: `paper/mrs-gerber-cyclic-groups-disproof/`. Attempt: `attempts/mrs-gerber-general/2026-11-27-gemini-4-neon.md`.
-  - **Provenance caveat.** We have not confirmed that Jog–Anantharam (2014) conjectured convexity for *all* cyclic
-    groups, as opposed to the groups of order $2^n$ they treat. If they did not, this disproves a catalog formulation.
+  - **Provenance (confirmed 2026-11-28).** Jog–Anantharam's Conjecture 1 (arXiv:1207.6355v1, p. 3) covers *every finite abelian
+    group*, so this is a genuine counterexample to a posed conjecture, not just to a catalog formulation.
+    - The Lean witnesses have exact entropies, and the Lean lower bound covers every pair with $H\ge v$.
+      So their equality-constrained $f_G$ fails convexity on $\mathbb Z/6\mathbb Z$ as well.
+    - Prior art: no earlier counterexample was found among the 26 OpenAlex-listed citing works, nor in 2026
+      preprints on EPIs for groups.
+    - The published IEEE text (2014) was not checked (paywall).
+    - Audit: `attempts/mrs-gerber-general/2026-11-28-claude-opus-5-5-provenance-audit.md`.
+  - **Scope.** Only the $\mathbb Z/6\mathbb Z$ instance is kernel-checked. The write-up's extension to composite $q$
+    (paper Theorem 2 / Corollary 1) is paper-only and was not audited.
   - Not human-reviewed.
+- **Surviving open question.** Convexity for prime cyclic groups $\mathbb Z/p\mathbb Z$ ($p$ odd), or prime-power cyclic
+  groups. These have no incomparable subgroups, and the $\mathbb Z/6\mathbb Z$ mechanism needs them. A separate catalog
+  entry is recommended.
 - **$q = 2$ (Wyner–Ziv, 1973):** Proved completely; $f_2(u, v) = h(h^{-1}(u) \star h^{-1}(v))$ is strictly convex in $u$ for every $v \in (0, 1)$.
 - **Binary-input memoryless symmetric channels (Chayat–Shamai, 1989):** Extended MGL convexity to arbitrary BMS channels.
 - **Abelian groups of order $2^m$ (Jog–Anantharam, 2014):** Proved that $u \mapsto f_G(u, v)$ is convex for every finite abelian group $G$ of order $2^m$ (including $\mathbb{Z}/2^m\mathbb{Z}$ and $\mathbb{F}_2^m$), characterizing the extremal distributions via subgroup mixtures.
-- **General DMCs via lower convex envelopes (Witsenhausen, 1974; Ahlswede–Körner; Nair–El Gamal):** The *lower convex envelope* $\breve{F}_W$ of the single-letter input-output entropy curve always tensorizes to $W^{\otimes n}$, but for $q \ge 3$ and $\mathsf{QSC}(q, \alpha)$ the single-letter curve itself is strictly non-convex for small $\alpha$.
-- **Prime-order cyclic groups $\mathbb{Z}/q\mathbb{Z}$ ($q = 3, 5, \dots$):** Numerical evidence in Jog–Anantharam (2014) supports convexity of $f_q(\cdot, v)$ on $\mathbb{Z}/3\mathbb{Z}$ and $\mathbb{Z}/5\mathbb{Z}$, but a rigorous proof remains open for every $q$ not a power of $2$.
+- **General DMCs via lower convex envelopes (Witsenhausen, 1974; Ahlswede–Körner; Nair–El Gamal):** The *lower convex envelope* $\breve{F}_W$ of the single-letter input-output entropy curve always tensorizes to $W^{\otimes n}$, but for $q \ge 3$ and $\mathsf{QSC}(q, \alpha)$ the single-letter curve itself is strictly non-convex for small $\alpha$ (this QSC-specific claim was not checked in the 2026-11-28 audit).
+- **Prime-order cyclic groups $\mathbb{Z}/q\mathbb{Z}$ ($q = 3, 5, \dots$):** Jog–Anantharam (2012, p. 3) report: "We have carried out simulations to test Conjecture 1 for Z3 and Z5 and it appears to hold for these groups." A rigorous proof is open for every odd prime $q$. For composite $q$ with incomparable subgroups, such as $q=6$, convexity is false (see above).
 
 ## References
 
 - A. D. Wyner and J. Ziv, "A theorem on the entropy of certain binary sequences and applications — Part I," *IEEE Trans. Inf. Theory*, 19(6):769–772, 1973.
 - H. S. Witsenhausen, "Entropy inequalities for discrete channels," *IEEE Trans. Inf. Theory*, 20(5):610–616, 1974.
 - N. Chayat and S. Shamai (Shitz), "Extension of an entropy property for binary input memoryless symmetric channels," *IEEE Trans. Inf. Theory*, 35(5):1077–1079, 1989.
-- V. Jog and V. Anantharam, "The entropy power inequality and Mrs. Gerber's lemma for abelian groups of order $2^n$," *IEEE Trans. Inf. Theory*, 60(7):3773–3786, 2014.
+- V. Jog and V. Anantharam, "The entropy power inequality and Mrs. Gerber's lemma for abelian groups of order $2^n$," *IEEE Trans. Inf. Theory*, 60(7):3773–3786, 2014; arXiv:1207.6355 (2012), Conjecture 1 on p. 3.
 - C. Nair and A. El Gamal, "The capacity region of a class of three-receiver broadcast channels with degraded message sets," *IEEE Trans. Inf. Theory*, 55(10):4479–4493, 2009.
