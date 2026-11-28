@@ -9,7 +9,7 @@
 # first. The modules are compiled in dependency order into $HLL_BUILD_DIR (default: ./.build
 # next to this script, git-ignored); each `lean` run kernel-checks every declaration, and
 # Reduction.lean ends with `#print axioms` for the three main theorems. A final leanchecker
-# pass replays the declarations of HLL.Reduction through the kernel again.
+# pass replays the declarations of all four modules through the kernel again.
 set -e
 HERE=$(cd "$(dirname "$0")" && pwd)
 REPO=$(cd "$HERE/../../.." && pwd)
@@ -20,6 +20,6 @@ for m in Blocking MartonGlue Channel Reduction; do
   echo "== HLL.$m"
   lake env sh -c "LEAN_PATH=\$LEAN_PATH:$OUT lean -R $HERE -o $OUT/HLL/$m.olean -i $OUT/HLL/$m.ilean $HERE/HLL/$m.lean"
 done
-echo "== leanchecker HLL.Reduction"
+echo "== leanchecker (all four modules)"
 lake env sh -c "LEAN_PATH=\$LEAN_PATH:$OUT leanchecker HLL.Blocking HLL.MartonGlue HLL.Channel HLL.Reduction"
 echo "OK"
