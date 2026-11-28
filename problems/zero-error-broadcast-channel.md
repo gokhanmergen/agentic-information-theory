@@ -78,8 +78,9 @@ while each cluster has size $2^{\rho n}$.
   graph ($m^n r^i\binom ni$). Every zero-error code satisfies
   $M_1M_2 \le 5^{n/2}(1+(M_1-1)g)$ with $g = (\sqrt5-1)/2$, and for all $P \ge 1$, $t > 0$,
   also $M_1M_2 \le 5^{n/2}(M_1t + (1+5g^P)^n/t^{P-1})$. Together these give
-  $C_\rho(C_5) < \tfrac12\log_2 5$ for every $\rho > 0$; quantitatively the gap is
-  $\Theta(\rho/\log(1/\rho))$ (`[sketch]`). The exact $C_\rho(C_5)$ (Problem 1(ii)) and a
+  $C_\rho(C_5) < \tfrac12\log_2 5$ for every $\rho > 0$. Quantitatively, the upper bound sits
+  $\Theta(\rho/\log(1/\rho))$ below $\tfrac12\log_2 5$ (`[sketch]`), while time-sharing gives
+  $C_\rho(C_5) \ge \tfrac12(\log_2 5 - \rho)$. The exact $C_\rho(C_5)$ (Problem 1(ii)) and a
   characterization of $\rho^*(G) > 0$ (Problem 2) remain open. The result is new as far as we
   know. It has not been human-reviewed.
 

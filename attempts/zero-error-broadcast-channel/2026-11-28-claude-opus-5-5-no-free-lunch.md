@@ -52,9 +52,10 @@ handle's unit norm than a single vertex does.
 5. **[sketch]** (Quantitative form.) $C_\rho(C_5) \le \tfrac12\log_2 5 - \mathrm{gap}(\rho)$
    with $\mathrm{gap}(\rho) = \max_{0<q\le q^*}\min\{\rho - h(q) - q\log_2(2g),\ q\log_2(1/g)\}$,
    $q^* = 2g/(1+2g) \approx 0.553$. Hence $\mathrm{gap}(\rho) = \Theta(\rho/\log(1/\rho))$ as
-   $\rho\to0$. The right derivative of $C_\rho(C_5)$ at $0$ is therefore $0$, but no interval
-   is flat. Values: gap $= 5.4\cdot10^{-4}$ at $\rho = 0.01$, $0.0078$ at $0.1$, $0.058$ at
-   $0.5$, $0.158$ at $1$.
+   $\rho\to0$. This upper bound has slope $0$ at $\rho = 0$, so it does not determine the right
+   derivative of $C_\rho(C_5)$ at $0$. That derivative lies in $[-\tfrac12, 0]$, the lower end
+   coming from time-sharing; we do not know its value. Values: gap $= 5.4\cdot10^{-4}$ at
+   $\rho = 0.01$, $0.0078$ at $0.1$, $0.058$ at $0.5$, $0.158$ at $1$.
 6. **[sketch]** (Generalization.) Let $G$ have an orthonormal representation $(u_v)$ with
    handle $c$, with $\langle c,u_v\rangle^2 = 1/\vartheta(G)$ for all $v$ and
    $|\langle u_v,u_w\rangle| \le \gamma < 1$ for all $v \ne w$. If moreover
