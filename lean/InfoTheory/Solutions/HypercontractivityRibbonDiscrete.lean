@@ -1,3 +1,4 @@
+import InfoTheory.Solutions.HypercontractivityRibbonDiscreteOneCoordinate
 import InfoTheory.Problems.HypercontractivityRibbonDiscrete
 import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import Mathlib.Analysis.Calculus.MeanValue
@@ -4314,3 +4315,13 @@ theorem proof : InfoTheory.Problems.HypercontractivityRibbonDiscrete.Statement :
 end
 
 end InfoTheory.Solutions.HypercontractivityRibbonDiscrete
+
+-- Check the accompanying fixed-coordinate and scalar criteria when the catalogue verifies this module.
+run_cmd do
+  for result in [
+      ``InfoTheory.Solutions.HypercontractivityRibbonDiscrete.ribbon_iff_oneCoordinate,
+      ``InfoTheory.Solutions.HypercontractivityRibbonDiscrete.ribbon_iff_scalar] do
+    let axioms ← Lean.collectAxioms result
+    let extra := axioms.filter fun ax => !#[``propext, ``Classical.choice, ``Quot.sound].contains ax
+    unless extra.isEmpty do
+      throwError "{result} depends on disallowed axioms: {extra}"
