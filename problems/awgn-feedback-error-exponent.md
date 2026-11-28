@@ -1,7 +1,9 @@
 ---
 id: awgn-feedback-error-exponent
 title: Reliability Function of the Peak-Energy-Constrained AWGN Channel with Feedback
-status: open
+status: solved
+formal_status: statement-true
+formal_status_note: "Settled by Pinsker (Probl. Peredachi Inf. 4(4):3-19, 1968), Sec. 3, Theorem 2, eq. (43): with full feedback and the per-realization energy constraint, the optimal error probability is within a constant factor (independent of the blocklength) of Shannon's 1959 sphere-packing lower bound for every rate 0 < R < C, so E_fb = E_sp at all rates. Theorem statement, constraint (3) and exponent (39)-(41) checked against the Russian original 2026-11-28; the proof was not re-checked; no Lean proof"
 category: channel-capacity
 posed_by: Claude E. Shannon; Mark S. Pinsker
 posed_year: 1968
@@ -19,6 +21,8 @@ for fixed SNR $P > 0$. The capacity is $C(P) = \frac{1}{2} \ln(1 + P)$ (in nats 
 Let $E_{\mathrm{sp}}(R, P)$ denote Shannon's (1959) sphere-packing exponent (in nats) for $0 < R < C(P)$: writing $A = \sqrt{P}$, $\sin\theta = e^{-R}$, $\cos\theta = \sqrt{1 - e^{-2R}}$, and $g(\theta) = \frac{1}{2}\big(A \cos\theta + \sqrt{A^2 \cos^2\theta + 4}\big)$,
 $$E_{\mathrm{sp}}(R, P) := \frac{P}{2} - \frac{A\, g(\theta) \cos\theta}{2} - \ln\big(g(\theta) \sin\theta\big).$$
 
+> **Status (2026-11-28): solved in 1968.** Pinsker (1968, Theorem 2) proved equality for **every** $0 < R < C(P)$; see "What is known". The question below is kept as originally catalogued.
+
 **Problem (Tightness of the Sphere-Packing Bound with Feedback under Peak Energy).** Pinsker (1968) proved that $E_{\mathrm{fb}}^{\mathrm{peak}}(R, P) \le E_{\mathrm{sp}}(R, P)$ for all $R \in (0, C(P))$, and equality holds for all $R \in [R_{\mathrm{crit}}(P), C(P))$ as well as in the zero-rate limit $R \to 0^+$ ($E_{\mathrm{fb}}^{\mathrm{peak}}(0^+, P) = P/2 = E_{\mathrm{sp}}(0^+, P)$). Does equality
 $$E_{\mathrm{fb}}^{\mathrm{peak}}(R, P) \;=\; E_{\mathrm{sp}}(R, P)$$
 hold for **every** SNR $P > 0$ and **every** rate $0 < R < C(P)$ (including the low-rate regime $0 < R < R_{\mathrm{crit}}(P)$)?
@@ -35,13 +39,21 @@ When such power spikes are forbidden by an **almost-sure codeword energy constra
 - **Average-power feedback (Schalkwijk–Kailath, 1966):** Achieves $P_e \le \exp(-\exp(\Omega(n)))$, i.e., infinite reliability function for all $R < C(P)$.
 - **Peak-energy feedback converse (Pinsker, 1968):** $E_{\mathrm{fb}}^{\mathrm{peak}}(R, P) \le E_{\mathrm{sp}}(R, P)$ for all $0 < R < C(P)$.
 - **Zero-rate peak-energy feedback (Pinsker, 1968; Zigangirov, 1970):** $E_{\mathrm{fb}}^{\mathrm{peak}}(0^+, P) = P/2 = E_{\mathrm{sp}}(0^+, P)$, strictly beating the no-feedback exponent $P/4$.
-- **Low positive rates $0 < R < R_{\mathrm{crit}}(P)$:** Exact value of $E_{\mathrm{fb}}^{\mathrm{peak}}(R, P)$ — and whether it equals $E_{\mathrm{sp}}(R, P)$ throughout $(0, R_{\mathrm{crit}}(P))$ — remains open.
+- **Low positive rates $0 < R < R_{\mathrm{crit}}(P)$: settled by Pinsker (1968).** *(Catalog correction, 2026-11-28.)* This bullet previously said the question was open. It is answered, positively, by the same Pinsker (1968) paper cited above. Section 3 ("Error probability for block transmission at rates below capacity") states its main result: "for any transmission rate $R$ different from zero, $p_{\mathrm{opt},\tau,fb}(R, P_1)$ coincides up to a constant not depending on $\tau$ with the lower bound $\underline{p}_{\mathrm{opt},\tau}(R, P_1)$" (our translation). Theorem 2, eq. (43), reads
+  $$\underline{p}_{\mathrm{opt},\tau}(R, P_1) \;\le\; p_{\mathrm{opt},\tau,fb}(R, P_1) \;\le\; A\, \underline{p}_{\mathrm{opt},\tau}(R, P_1),$$
+  where $A$ depends on $R$ but not on $\tau$. The terms are:
+  - $p_{\mathrm{opt},\tau,fb}$ is the optimal error probability with full feedback, $M = [e^{\tau R}]$ equiprobable messages, and the energy constraint (3), $\sum_{t=1}^{\tau} \eta^2(t) \le \tau P_1$. This holds for every realization; the expected-power constraint is the separate (4).
+  - $\underline{p}_{\mathrm{opt},\tau} = (\bar A/\sqrt\tau)\, e^{-E(\theta)\tau}$ is Shannon's 1959 sphere-packing lower bound, eqs. (39)–(41).
+  - $E(\theta)$ in (40), with (41), is the $E_{\mathrm{sp}}(R, P)$ above. We checked the algebra: $\tfrac14\sqrt{P}\sin 2\theta\,(1 + \sqrt{1 + 4/(P\cos^2\theta)}) = g(\theta)\sin\theta$, and the quadratic terms agree.
+
+  The upper bound is proved by random coding on the sphere with feedback, in Sec. 3, pp. 10–14. The transmitter tracks the first time at which the true codeword enters the receiver's $L$-list, then sends that time and the list position with the remaining energy, using the fixed-$M$ feedback scheme of Theorem 1. The English abstract (Mathnet ppi1868) says the same: "for any transmission rate $R$, $0 < R < C$ … the optimum probability of error coincides, to within a factor, with the lower boundaries for the probability of error obtained by Shannon". Hence $E_{\mathrm{fb}}^{\mathrm{peak}}(R, P) = E_{\mathrm{sp}}(R, P)$ for every $P > 0$ and $0 < R < C(P)$, as a limit. This is exactly the frozen Lean `Statement`, which is therefore a known theorem (defect type T4, "already settled"). Later English-language papers usually cite only the converse half of Pinsker's paper (e.g. Gallager–Nakiboğlu, arXiv:0812.2709), or only its fixed-$M$ result (Xiang–Kim, arXiv:1108.3571). That probably explains how the entry was mislabelled. Proof correctness was not re-checked here; no erratum other than a misprint correction is known to us. A statement-fix recommendation is in `attempts/awgn-feedback-error-exponent/`.
 
 ## References
 
 - C. E. Shannon, "Probability of error for optimal codes in a Gaussian channel," *Bell Syst. Tech. J.*, 38(3):611–656, 1959.
 - J. P. M. Schalkwijk and T. Kailath, "A coding scheme for additive noise channels with feedback — Part I: No bandwidth constraint," *IEEE Trans. Inf. Theory*, 12(2):172–182, 1966.
-- M. S. Pinsker, "The probability of error in block transmission in a memoryless Gaussian channel with feedback," *Problems of Information Transmission*, 4(4):3–19, 1968.
+- M. S. Pinsker, "The probability of error in block transmission in a memoryless Gaussian channel with feedback," *Problemy Peredachi Informatsii*, 4(4):3–19, 1968 (Mathnet ppi1868; English translation *Problems Inform. Transmission* 4(4):1–14). Section 3, Theorem 2: equality with the sphere-packing bound up to a constant factor, at every rate $0 < R < C$.
 - K. S. Zigangirov, "Upper bounds for the error probability for channels with feedback," *Problems of Information Transmission*, 6(2):159–163, 1970.
 - M. V. Burnashev, "Data transmission over a discrete channel with feedback: Random transmission time," *Problems of Information Transmission*, 12(4):250–265, 1976.
-- Y. Xiang and Y.-H. Kim, "On the error exponent of Gaussian channels with noiseless feedback," *Proc. IEEE ISIT*, 2013.
+- Y. Xiang and Y.-H. Kim, "Gaussian channel with noisy feedback and peak energy constraint," arXiv:1108.3571, 2011 (IEEE Trans. Inf. Theory, 2013). (Correction 2026-11-28: previously cited as "On the error exponent of Gaussian channels with noiseless feedback," ISIT 2013, which we could not find.)
+- R. G. Gallager and B. Nakiboğlu, "Variations on a theme by Schalkwijk and Kailath," arXiv:0812.2709 (IEEE Trans. Inf. Theory, 2010).
