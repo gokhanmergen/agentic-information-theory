@@ -39,6 +39,10 @@ Despite substantial simplifications of Hastings's construction via random subspa
   - Hastings (2009) proved existence of violations for random unitary channels in sufficiently large dimension (explicitly $\sim 10^8$ or larger).
   - Brandão and Horodecki (2010), Fukuda, King, and Moser (2010), and Aubrun, Szarek, and Werner (2010) simplified the proof and lowered the dimension estimates (to $\sim 10^4$ and below).
   - Belinschi, Collins, and Nechita (2016) used free probability and random quantum channels to prove violations exist at output dimension $d \le 183$ (and with conjugate channels $\mathcal{N} \otimes \bar{\mathcal{N}}$).
+- **Pure-output qubit channels (2026):** Tang–Zhu–Bai–Wang (arXiv:2609.28592, v1 23 Sep 2026) prove a support criterion for strong superadditivity of entanglement of formation (Thm 4.1, arbitrary finite dimensions). From it they get additivity of Holevo information, channel entanglement of formation and parallel entanglement cost, against every finite-dimensional partner, for every qubit-to-qubit channel that maps some pure input to a pure output. This class includes all qubit channels of Kraus rank $\le 2$ and amplitude damping.
+  - *Minimum output entropy.* Their Cor. 5.1 also yields additivity of $S_{\min}$ against any partner [sketch]. The hypothesis covers every qubit-output channel $\mathcal{M}_{d_1} \to \mathcal{M}_2$ whose complementary Kraus operator has rank $\le 1$ in some output basis [proved].
+  - *Effect on the `Statement`.* A non-additive qubit-output pair must therefore avoid this class, entanglement breaking and unital qubit channels in **both** slots.
+  - Details: `attempts/classical-capacity-additivity-threshold/2026-11-28-claude-opus-5-5-pure-output-additivity-survey.md`.
 - **Qubit and qutrit output channels remain open:** For general (non-unital) qubit-output channels ($d = 2$) and qutrit-output channels ($d = 3$), it is unknown whether $S_{\min}(\mathcal{N}_1 \otimes \mathcal{N}_2) = S_{\min}(\mathcal{N}_1) + S_{\min}(\mathcal{N}_2)$ always holds.
 
 ## Formal statement and certificate

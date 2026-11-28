@@ -28,6 +28,12 @@ Quantum channel simulation is the operational dual to channel coding. For univer
 - **Regularized theorem:** Berta–Brandão–Christandl–Wehner (2013) proved that the operational entanglement cost of simulating a quantum channel with free classical communication equals $E_C(\mathcal{N}) = \lim_{n \to \infty} \frac{1}{n} E_F(\mathcal{N}^{\otimes n})$.
 - **High-dimensional non-additivity:** By Shor's equivalence and Hastings' (2009) counterexample to additivity of entanglement of formation in high dimensions, $E_C(\mathcal{N}) < E_F(\mathcal{N})$ can occur for sufficiently high-dimensional channels.
 - **Qubit channels:** Whether $E_C(\mathcal{N}) = E_F(\mathcal{N})$ holds for all qubit channels ($d_1 = d_2 = 2$) remains open, paralleling the open additivity question for qubit minimum output entropy.
+- **Partial result (2026): channels with a pure output.** Tang–Zhu–Bai–Wang (arXiv:2609.28592, v1 23 Sep 2026) prove that, for every qubit-to-qubit channel mapping some pure input to a pure output, $E_F^{\rm ch}(\mathcal{N} \otimes \mathcal{M}) = E_F^{\rm ch}(\mathcal{N}) + E_F^{\rm ch}(\mathcal{M})$ for every finite-dimensional $\mathcal{M}$.
+  - *Consequence for the `Statement`.* Hence $E_C^{\rm par}(\mathcal{N}) = E_F^{\rm ch}(\mathcal{N}) = E_F(J_{\mathcal{N}})$ (the Choi state attains the maximum). So the frozen identity holds on this class, which includes all Kraus-rank-$\le 2$ qubit channels and amplitude damping, where $E_C = h_2((1+\sqrt p)/2)$.
+  - *Why the Lean definitions match.* Their $E_F^{\rm ch}$ maximises over pure inputs with $R \cong X$; the Lean `channelEF` takes the supremum over mixed inputs, and the two agree by convexity of $E_F$.
+  - *Still open.* The `Statement` remains open for qubit channels without a pure output, e.g. depolarizing and Pauli channels, and generalized amplitude damping at finite temperature, which the authors say does not in general satisfy their hypothesis.
+  - The paper reports a Lean 4 formalization (Mathlib + Lean-QIT); we did not inspect its coverage.
+  - Details: `attempts/classical-capacity-additivity-threshold/2026-11-28-claude-opus-5-5-pure-output-additivity-survey.md`, Claim 5.
 
 ## Formal statement and certificate
 
