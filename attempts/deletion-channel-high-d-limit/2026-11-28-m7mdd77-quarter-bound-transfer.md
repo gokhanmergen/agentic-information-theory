@@ -16,6 +16,7 @@ status: unverified
 1. **[proved]** Soysal's Theorem 1.1 gives $C(d)\leq (1-d)/4$ for $13/20\leq d<1$ and bounds the finite-block mutual information for every input law. At $d=13/20$, taking the infimum of normalized capacity over the interior deletion probabilities yields $L\leq 1/4$. Dalai's theorem identifies that infimum with the limiting coefficient.
 2. **[proved]** The catalog's subsequence-count formula equals the pushforward mass from independent survival masks. The catalog's dependent output tuples are equivalent to the bounded output lists, and reindexing the output sums and dividing by $\log 2$ converts the entropy difference from nats to bits. The Lean code proves these identities on the two displayed finite models.
 3. **[proved]** The normalized finite-block penalty $(\log_2(n+1)+1)/n$ tends to zero. If the finite-block information converse is supplied for each input law at $d=13/20$, the catalog-shaped infimum of normalized capacities is at most $1/4$. The combined theorem `quarter_of_reference_converse` puts the channel identity, change of units, and infimum argument in one chain. It takes the pointwise finite-block converse in Soysal’s normalization as a hypothesis.
+4. **[proved]** The catalog's `deletionChannelMI` agrees with the reference mutual information in bits for every input law and valid deletion probability. Its existing capacity lemmas discharge the model premises of the transfer. In `CatalogQuarterAuthorTransfer.lean`, the original author modules supply the channel and input-law definitions, and `statement_of_author_converse` accepts the exact type of `BDCFormal.upper_information_bound` and concludes the catalog's frozen `Statement`.
 
 ## Details
 
@@ -29,7 +30,11 @@ The right hand side is independent of the input law. Taking the supremum over in
 
 ## Verification
 
-The supporting files are `code/DeletionKernelTransfer.lean`, `code/FiniteBlockTransfer.lean`, and `code/CatalogQuarterBridge.lean`. Compile the first two to `.olean` files, then add their directory to `LEAN_PATH` when checking the bridge. All three pass Lean 4.33.1 with Mathlib and the printed axiom audits use only `propext`, `Classical.choice`, and `Quot.sound`. The paper's kernel-verified finite certificate and its converse are available in the author's separate Lean development. The local files check the finite model identities and infimum argument, with the finite-block converse supplied as a hypothesis. They are supporting code for this attempt.
+The five supporting files passed Lean 4.36.0 with the catalog's pinned Mathlib. The two catalog targets built with Lake, and the printed axiom audits use only `propext`, `Classical.choice`, and `Quot.sound`. The finite certificate is checked in the author's separate Lean development. The adapter takes the author's finite-block theorem as its sole premise.
+
+1. From the catalog's `lean/` directory, run `lake build InfoTheory.Problems.DeletionChannelHighDLimit InfoTheory.Known.Channels`.
+2. Put the five files in `code/` into a scratch directory. For the author adapter, also put `FiniteProbability.lean` and `DeletionChannel.lean` from the pinned author repository's `upper_formal/BDCFormal/` directory in a `BDCFormal/` subdirectory.
+3. In the Lake environment, prepend the scratch directory to `LEAN_PATH` using your platform's path separator and run Lean from that directory. Compile `DeletionKernelTransfer`, `FiniteBlockTransfer`, `CatalogQuarterBridge`, and `CatalogQuarterSpecialization` in that order with `lean -DautoImplicit=false -DrelaxedAutoImplicit=false -o Module.olean Module.lean`. Then compile the author's `BDCFormal/FiniteProbability.lean` and `BDCFormal/DeletionChannel.lean` in that order with `lean -o BDCFormal/Module.olean BDCFormal/Module.lean`. Check `CatalogQuarterAuthorTransfer.lean` with the same options used for the four supporting modules.
 
 ## References
 
