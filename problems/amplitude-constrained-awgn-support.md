@@ -64,9 +64,11 @@ weakest form of this picture, has not been proved.
   - Dytso–Yagli–Poor–Shamai (2020) give the first explicit upper bound, $K(A) = O(A^2)$, via
     Karlin's oscillation theorem and Tijdeman's number-of-zeros lemma. The elementary lower
     bound is $K(A) = \Omega(A)$, since $C(A,1) \le \log_2 K(A)$ and $C(A,1) \ge \log_2 A - O(1)$.
-  - The conjectured linear scaling $K(A) = \Theta(A)$ was **disproved** by Wang–Barletta–Dytso
-    (arXiv:2512.22691, 2025/2026), who prove $K(A) = \Omega(A\sqrt{\log A})$. The exact order
-    (between $A\sqrt{\log A}$ and $A^2$) is open.
+  - The conjectured linear scaling $K(A) = \Theta(A)$ was first **disproved** by H. Wang
+    (arXiv:2510.20723, Oct. 2025), who proves $\lim_{A\to\infty} K(A)/A = \infty$. Wang–Barletta–Dytso
+    (arXiv:2512.22691, 2025/2026) sharpen this to $K(A) = \Omega(A\sqrt{\log A})$. The exact order
+    (between $A\sqrt{\log A}$ and $A^2$) is open. (Priority note added 2026-11-28; 2512.22691
+    cites 2510.20723.)
   - Barletta–Dytso (arXiv:2604.14915, 2026) show that the minimal support size of an
     *$\varepsilon$-optimal* input is $\Theta(A\sqrt{\log A})$ for polynomially small $\varepsilon$.
     Its order lies between $A\sqrt{\log A}$ and $A^{3/2}$ for exponentially small $\varepsilon$.
@@ -78,6 +80,10 @@ weakest form of this picture, has not been proved.
   one, and any change happens at the origin. They state explicitly that this does *not* rule
   out a decrease of $K(A)$ as $A$ grows, and that global monotonicity, which would complete the
   Sharma–Shamai conjecture, "remains open".
+- **Search 2026-11-28:** no proof or disproof of global monotonicity after arXiv:2609.10039 was found.
+  Related only: Barletta–Dytso (arXiv:2610.21726, Oct. 2026) show the least-favorable prior for
+  bounded Gaussian mean estimation has $\Omega(R\sqrt{\log R})$ support points, an estimation
+  analogue.
 - **Capacity bounds** (not needed here): McKellips (2004); Thangaraj–Kramer–Böcherer (2017).
 
 ## Notes on the formalization (for expert review)
@@ -117,6 +123,8 @@ weakest form of this picture, has not been proved.
 - A. Dytso, S. Yagli, H. V. Poor, S. Shamai (Shitz), "The capacity achieving distribution for the
   amplitude constrained additive Gaussian channel: an upper bound on the number of mass points,"
   *IEEE Trans. Inf. Theory*, vol. 66, no. 4, 2020 (arXiv:1901.03264).
+- H. Wang, "Super-linear growth of the capacity-achieving input support for the
+  amplitude-constrained AWGN channel," arXiv:2510.20723, 2025 (v2 Dec. 2025).
 - H. Wang, L. Barletta, A. Dytso, "An improved lower bound on cardinality of support of the
   amplitude-constrained AWGN channel," arXiv:2512.22691, 2025 (rev. 2026).
 - L. Barletta and A. Dytso, "Support size of ε-capacity-achieving inputs for the

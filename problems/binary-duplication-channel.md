@@ -31,14 +31,21 @@ Despite this dramatic simplification, no closed-form expression for $C_{\mathrm{
 ## What is known
 
 - **Single-run characterization (Mitzenmacher, 2008):** Proved $C_{\mathrm{dup}}(p) = \sup_{P_R} I(R; S)/\mathbb{E}[R]$ and derived tight numerical lower and upper bounds using finite-support run-length distributions and duality.
-- **Analytical upper bounds (Cheraghchi, 2019; Kovačević, 2020):** Cheraghchi derived general capacity upper bounds for sticky/duplication channels via convex duality; Kovačević studied exact properties and dominance criteria for $q$-ary sticky channels.
+- **Analytical upper bounds (Cheraghchi, 2019; Cheraghchi–Ribeiro, 2018):** Cheraghchi derived general capacity upper bounds for deletion-type channels via convex duality. Cheraghchi and Ribeiro (arXiv:1806.06218) applied this framework to the duplication channel and to geometric repetition channels, getting analytical upper bounds that "sharply approach, and in some cases surpass" earlier numerical ones. *(Correction 2026-11-28: this bullet credited "Kovačević, 2020" with dominance criteria for $q$-ary sticky channels. That description matches Kovačević's 2026 paper, below, not the cited 2019 run-length paper.)*
+- **Exactly solved relatives (2026, unrefereed):**
+  - Kovačević (arXiv:2607.28281, July 2026) determines the capacity of a family of $q$-ary sticky channels: repetition laws on $1 + d\mathbb{Z}_{\ge 0}$ satisfying a coefficientwise-domination criterion, where Shannon capacity equals zero-error capacity. The family does not contain the binary geometric channel studied here.
+  - Bouette, Pearson, Con, and Ribeiro (arXiv:2608.01433, ITW 2026) determine the capacity of *additive-noise* sticky channels with Bernoulli($p$) noise for all $p \le 1/2$. The geometric channel is not additive-noise, because the extension of a run depends on its length. The paper notes that little beyond numerics is known for the sticky channels in the literature.
 - **High-duplication asymptotics ($p \to 1^-$) and small-$p$ regime ($p \to 0^+$):** Asymptotic expansions have been analyzed by Mitzenmacher (2008), Mercier–Tarokh–Labeau, and Kirshner–Farnoud (2020), who also studied capacity bounds for general noisy duplication channels motivated by DNA storage.
+- **Provenance of the convexity question (audit 2026-11-28).** Mitzenmacher (2008) poses closed-form expressions for sticky-channel capacity bounds, simpler upper-bound arguments, and efficient codes. We read his concluding section; it says nothing about convexity. His 2009 survey does not mention convexity of sticky-channel capacity either. The Kirshner–Farnoud ISIT 2020 paper listed below could not be located (arXiv and web searches). So the convexity question in the frozen `Statement` has no verified source. Read it as a catalog formulation (defect type T5) until a source is found. The "determine $C_{\mathrm{dup}}(p)$" part is posed (Mitzenmacher 2008).
 - **Finite-support optimality:** Numerical computations over truncated alphabets $\{1, \dots, M\}$ show rapidly decaying or vanishing mass at large run lengths for small-to-moderate $p$, but whether the exact optimizer $P_R^*$ has finite support for every $p \in (0, 1)$ remains open.
 
 ## References
 
 - M. Mitzenmacher, "Capacity bounds for sticky channels," *IEEE Trans. Inf. Theory*, 54(1):72–77, 2008.
 - M. Cheraghchi, "Capacity upper bounds for deletion-type channels," *J. ACM*, 66(2):Article 9, 2019.
-- N. Kirshner and F. Farnoud, "Capacity bounds for the noisy tandem duplication channel," *Proc. IEEE Int. Symp. Information Theory (ISIT)*, 2020.
+- N. Kirshner and F. Farnoud, "Capacity bounds for the noisy tandem duplication channel," *Proc. IEEE Int. Symp. Information Theory (ISIT)*, 2020. (Could not be located on 2026-11-28; treat as unverified.)
+- M. Cheraghchi and J. Ribeiro, "Sharp analytical capacity upper bounds for sticky and related channels," arXiv:1806.06218, 2018.
+- M. Kovačević, "The capacity of a family of sticky channels," arXiv:2607.28281, 2026.
+- C. Bouette, S. Pearson, R. Con, and J. Ribeiro, "Capacity of additive-noise sticky channels," arXiv:2608.01433, 2026 (ITW 2026).
 - M. Kovačević, "Runlength-limited sequences and shift-correcting codes: Asymptotic analysis," *IEEE Trans. Inf. Theory*, 65(8):4804–4814, 2019.
 - R. L. Dobrushin, "Shannon's theorems for channels with synchronization errors," *Problems of Information Transmission*, 3(4):11–26, 1967.
