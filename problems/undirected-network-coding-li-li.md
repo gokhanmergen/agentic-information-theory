@@ -76,7 +76,9 @@ The Li–Li conjecture (also known as the **undirected multiple-unicast conjectu
   - Liu–Li–Li (arXiv:2610.33655v2, Oct 2026): coding feasibility, fractional-routing
     feasibility and single-sink routability coincide whenever the max-flow between every
     pair of destinations is at least the total demand. A corollary proves the
-    Langberg–Médard (2009) conjecture.
+    Langberg–Médard (2009) conjecture. Cai, Han, Yang and Zang, "Proof of the Langberg–Médard
+    Multiple Unicast Conjecture" (arXiv:2610.33497v1, same day), give an independent proof of
+    the unit-capacity form of that conjecture.
 - **Upper bound on the coding advantage.** Coding rates are bounded by the sparsity (the cut
   bound), and for $k \ge 2$ sessions the maximum concurrent flow is within $O(\log k)$ of
   the sparsity (Leighton–Rao; Linial–London–Rabinovich; Aumann–Rabani). So
@@ -118,3 +120,4 @@ The Li–Li conjecture (also known as the **undirected multiple-unicast conjectu
 - S. Liu, Z. Li, and B. Li, "When multiple-unicast feasibility is equivalent to single-sink routability," arXiv:2610.33655v2, Oct. 2026.
 - S. Liu, L. Que, Z. Li, and B. Li, "On the multiple-unicast conjecture: Beyond cut metrics," arXiv:2608.06070v1, Aug. 2026.
 - M. Braverman and Z. He, "Undirected multicast network coding gaps via locally decodable codes," *Proc. 66th IEEE FOCS*, pp. 2796–2812, 2025.
+- K. Cai, G. Han, M. Yang, and W. Zang, "Proof of the Langberg–Médard multiple unicast conjecture," arXiv:2610.33497v1, Oct. 2026.

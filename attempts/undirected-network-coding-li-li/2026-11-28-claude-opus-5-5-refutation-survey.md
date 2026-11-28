@@ -232,6 +232,8 @@ None. The first explicit certificate examined was correct.
   Routability," arXiv:2610.33655v2, 2026. It proves equality of coding and routing
   feasibility under a pairwise max-flow condition on the destinations, and the
   Langberg–Médard conjecture.
+- K. Cai, G. Han, M. Yang, W. Zang, "Proof of the Langberg–Médard Multiple Unicast Conjecture,"
+  arXiv:2610.33497v1, 2026 (independent proof of the unit-capacity Langberg–Médard conjecture).
 - S. Liu, L. Que, Z. Li, B. Li, "On the Multiple-Unicast Conjecture: Beyond Cut Metrics,"
   arXiv:2608.06070v1, 2026. It proves the conjecture for at most five terminal locations
   and for two further classes.
