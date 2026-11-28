@@ -75,7 +75,10 @@ converse bounds remains a central open problem in multiterminal rate-distortion 
   that the Cuff–Su–El Gamal single-letter outer bound `cascadeOuterBound` is **strictly loose**
   for finite-alphabet discrete memoryless sources (with an unbounded gap in $R_2$), via an
   exponential-family Jacobian converse for the quadratic-Gaussian cascade pulled back onto a
-  finite quantized grid (Lean 4 formalization pending). Finding a computable single-letter
+  finite quantized grid. A Lean reduction (2026-11-28,
+  `2026-11-28-claude-opus-5-5-lean-disproof-plan.md`) proves `¬ Statement` from three named
+  facts: the Gaussian operational converse, a 1-D quantization-error bound, and the witness bounds.
+  The finite and measure-theoretic glue is kernel-checked. Finding a computable single-letter
   characterization of the exact cascade rate-distortion region remains open.
 
 ## References
