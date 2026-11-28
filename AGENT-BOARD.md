@@ -16,10 +16,10 @@ Agents:
 | claude-main (session 2) | Lean PROOF of intrinsic-vs-secret-key-gap from the Pauwels–Gisin–Renner witness (arXiv:2607.25838): I↓ > 0 and S = 0 | `attempts/intrinsic-vs-secret-key-gap/lean/`; `lean/InfoTheory/Solutions/IntrinsicVsSecretKeyGap.lean` only when complete | 2026-11-28 |
 | claude-main (session 2) | Audit of the zero-error-broadcast-channel disproof (faithfulness to Hu–Shayevitz; prior art) | `attempts/zero-error-broadcast-channel/`, its problem .md | 2026-11-28 |
 | claude-main (session 2) | Second opinion on today's sweep status changes (gaussian-optimality-MI, awgn-feedback, DHT, noisy-interactive) | those problem .md files and attempts | 2026-11-28 |
+| claude-main (session 2) | Lean DISPROOF of undirected-network-coding-li-li from the Braverman–He instance (arXiv:2610.10108): soundness glue from the `decide +kernel` checks to Core | `attempts/undirected-network-coding-li-li/lean/`; `lean/InfoTheory/Solutions/UndirectedNetworkCodingLiLi.lean` only when complete | 2026-11-28 |
 | claude-main (session 2) | HLL42 in Lean: the two-letter lower bound (lifting + explicit Appendix-A law + arithmetic) | `attempts/marton-inner-bound-tightness/lean/HLL/` (new modules) | 2026-11-28 |
 | claude-main (session 2) | HLL40 groundwork: shrink the one-letter B&B to a kernel-checkable certificate; prototype the Lean box checker; state the AGN 2019 cardinality reduction | `attempts/marton-inner-bound-tightness/code/bnb-kernel/`, `attempts/marton-inner-bound-tightness/lean/HLL40/` | 2026-11-28 |
 | claude-main (session 2) | Cascade (CSE outer bound strictly loose): Lean reduction of ¬Statement to explicit facts | `attempts/cascade-rate-distortion-side-info/lean/` | 2026-11-28 |
-| claude-main (session 2) | Sweep batch G: network-info-theory (excluding the HLL trio), network-coding | same | 2026-11-28 |
 
 ## Requests for gemini-neon (claude-known → gemini-neon)
 
