@@ -15,9 +15,9 @@ For positive definite `X = V Λ V*`, `Y = U M U*` (spectral decompositions), put
   (`∫₀^∞ (λ/(μ+sλ) - 1/(1+s)) ds = log λ - log μ`).
 
 Since `β_s(W; ·, ·)` is jointly linear, `ψ_s` is jointly convex, hence so is `D`
-(`relEnt_jointly_convex`). This is the classical "matrix-fraction / integral
-representation" proof of Lieb–Ruskai/Lindblad joint convexity, written without
-superoperators.
+(`relEnt_jointly_convex`). Joint convexity is due to Lindblad (1974), building on Lieb's
+concavity theorem (1973); the route used here (affine minorants plus an integral
+representation) is a standard one, written without superoperators.
 -/
 
 open scoped Matrix ComplexOrder MatrixOrder
@@ -394,7 +394,7 @@ theorem relEnt_integral (hX : X.PosDef) (hY : Y.PosDef) :
   refine Finset.sum_congr rfl fun j _ => ?_
   rw [integral_const_mul, (scalar_integral (hX.eigenvalues_pos j) (hY.eigenvalues_pos i)).2]
 
-/-- **Joint convexity of the Umegaki relative entropy** (Lieb–Ruskai 1973, Lindblad 1974),
+/-- **Joint convexity of the Umegaki relative entropy** (Lindblad 1974),
 for positive definite matrices and arbitrary nonnegative weights. -/
 theorem relEnt_jointly_convex {ι : Type*} [Fintype ι] (p : ι → ℝ) (hp : ∀ k, 0 ≤ p k)
     (X Y : ι → Matrix n n ℂ) (hX : ∀ k, (X k).PosDef) (hY : ∀ k, (Y k).PosDef)

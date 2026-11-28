@@ -4,8 +4,8 @@ import CESC.Main
 /-!
 # CESC.Twirl: data processing under `Tr_A` from joint convexity
 
-Standard twirling argument (e.g. Lindblad 1975; Wilde, *Quantum Information Theory*,
-Thm 11.9.2 / Lemma 11.9.x). For `A = ℂ^d`, the `d·2^d` unitaries
+Standard twirling argument (monotonicity under partial trace goes back to Lindblad 1975).
+For `A = ℂ^d`, the `d·2^d` unitaries
 `G_{m,s} = g_{m,s} ⊗ 1_B`, `g_{m,s}|c⟩ = sgn(s c)|c + m⟩` (`m ∈ ℤ/d`, `s ∈ {±1}^d`) satisfy
 
   `∑_{m,s} G (X) G* = 2^d · (1_A ⊗ Tr_A X)`.
@@ -109,7 +109,7 @@ def gmat (m : Fin d) (s : Fin d → Bool) : Matrix (Fin d) (Fin d) ℂ :=
 lemma gmat_star_mul (m : Fin d) (s : Fin d → Bool) : star (gmat m s) * gmat m s = 1 := by
   ext c c'
   rw [Matrix.mul_apply, Fintype.sum_eq_single (c + m)]
-  · simp only [gmat, Matrix.of_apply, Matrix.star_apply, add_sub_cancel_right, if_true,
+  · simp only [gmat, Matrix.of_apply, Matrix.star_apply, add_sub_cancel_right, ite_true,
       star_sgn, Matrix.one_apply]
     by_cases h : c = c'
     · subst h; simp [sgn_mul_self]
@@ -121,7 +121,7 @@ lemma gmat_star_mul (m : Fin d) (s : Fin d → Bool) : star (gmat m s) * gmat m 
 lemma gmat_mul_star (m : Fin d) (s : Fin d → Bool) : gmat m s * star (gmat m s) = 1 := by
   ext a a'
   rw [Matrix.mul_apply, Fintype.sum_eq_single (a - m)]
-  · simp only [gmat, Matrix.of_apply, Matrix.star_apply, if_true, Matrix.one_apply, sub_left_inj]
+  · simp only [gmat, Matrix.of_apply, Matrix.star_apply, ite_true, Matrix.one_apply, sub_left_inj]
     by_cases h : a = a'
     · subst h; simp [star_sgn, sgn_mul_self]
     · simp [h, Ne.symm h]
@@ -184,10 +184,10 @@ lemma sign_sum (x y : Fin d) :
     ∑ s : Fin d → Bool, sgn (s x) * sgn (s y) = if x = y then (2 : ℂ) ^ d else 0 := by
   by_cases hxy : x = y
   · subst hxy
-    simp only [sgn_mul_self, if_true, Finset.sum_const, Finset.card_univ, Fintype.card_fun,
+    simp only [sgn_mul_self, ite_true, Finset.sum_const, Finset.card_univ, Fintype.card_fun,
       Fintype.card_bool, Fintype.card_fin, nsmul_eq_mul, mul_one]
     push_cast; ring
-  · rw [if_neg hxy]
+  · simp only [hxy, ↓reduceIte]
     set F : (Fin d → Bool) → ℂ := fun s => sgn (s x) * sgn (s y) with hF
     have hinv : Function.Involutive (fun s : Fin d → Bool => Function.update s x (!s x)) := by
       intro s; funext z
@@ -219,7 +219,7 @@ lemma twirl_sum (M : Matrix (Fin d × β) (Fin d × β) ℂ) :
   rw [Matrix.smul_apply, lift_apply, ptA_apply]
   by_cases h : a = a'
   · subst h
-    simp only [if_true, Matrix.one_apply_eq, one_mul, ← Finset.mul_sum]
+    simp only [ite_true, Matrix.one_apply_eq, one_mul, ← Finset.mul_sum]
     rw [show (∑ m : Fin d, M (a - m, b) (a - m, b')) = ∑ c : Fin d, M (c, b) (c, b') from
       Fintype.sum_equiv (Equiv.subLeft a) _ _ (fun m => rfl)]
     simp [Complex.real_smul]
