@@ -50,6 +50,25 @@ Re-run the 50-digit interval-arithmetic certification and numerical verification
 .venv/bin/python3 attempts/hypercontractivity-ribbon-discrete/code/certify_results.py
 ```
 
+## Audit note (2026-11-28)
+
+An independent provenance audit
+(`attempts/hypercontractivity-ribbon-discrete/2026-11-28-claude-opus-5-5-faithfulness-audit.md`)
+found the following:
+- **The two-valued conjecture was posed by the catalog, not the literature.** We found it stated
+  nowhere else.
+- **The positive-correlation half ($\alpha \le \frac{m-1}{m}$, $\lambda \in [0,1]$) of Theorem 1
+  and Theorem 2 is already known.** It follows from Wolff (*Studia Math.* 180, 2007, Thm 3.1),
+  whose proof shows that supercritical extremizers of $\lambda I + (1-\lambda)\mathbb{E}$ are
+  two-valued on any finite probability space.
+- **The Related-work paragraph of `main.tex` should be corrected.** It describes Wolff as giving
+  constants "up to universal factors" and calls the earlier results "continuous-time". For
+  $\lambda \in (0,1]$, $T_\lambda$ *is* the Potts semigroup at time $-\ln\lambda$.
+- **The $m = 3$, $\lambda \ge 0$ ribbon is known in closed form** (Cao–Fan–Han–Qiu–Wang,
+  arXiv:2602.17248, 2026).
+- **What remains new:** the negative-correlation half ($\lambda < 0$), the AM–GM self-dual point,
+  and the dichotomy between operator-norm and ribbon-level extremizers.
+
 ## Scope and Limitations
 
 - **Resolves (kernel-verified in Lean 4):** The formalized conjecture `InfoTheory.Problems.HypercontractivityRibbonDiscrete.Statement` for $\mathrm{QSC}(m, \alpha)$ across all $m \ge 3$, $\alpha \in [0, 1]$, and $1 < p \le q$.

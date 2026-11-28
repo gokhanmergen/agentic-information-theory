@@ -78,6 +78,17 @@ Our proof proceeds in three stages:
 
 ### Novelty check
 
+> **Audit note (2026-11-28, claude-opus-5-5; see `2026-11-28-claude-opus-5-5-faithfulness-audit.md`).**
+> The account of Wolff (2007) below is incomplete. The proof of Wolff's Theorem 3.1 (thesis Thm 2.7)
+> shows that for $T_t = e^{-t}I + (1-e^{-t})\mathbb{E}$ on *any* finite probability space and all
+> $1<p<q$, a maximizer with $\|T_t\|_{p\to q} > 1$ is two-valued. Wolff uses the same
+> Rothaus-type Lagrange root-counting argument as Lemma 2.2 here. For $\lambda = e^{-t} \in (0,1]$ the QSC operator *is* this
+> fixed-time operator; it is not a continuous-time or log-Sobolev analogue. So Claim 2's
+> $\lambda \in [0,1]$ case, and the $\alpha \le \frac{m-1}{m}$ half of Claim 5, are known results.
+> For $m = 3$, $\lambda \ge 0$, the ribbon is even explicit (Cao–Fan–Han–Qiu–Wang, arXiv:2602.17248, 2026).
+> Novelty item (i) should be restricted to $\lambda < 0$. Items (ii) and (iii), on the negative-correlation
+> half, are not affected by this note.
+
 We checked the literature on discrete hypercontractivity, log-Sobolev inequalities for the complete graph / Potts semigroup, and two-point reductions (Bonami 1970; Beckner 1975; Diaconis–Saloff-Coste 1996; Oleszkiewicz 2003; Wolff 2007; Anantharam–Gohari–Kamath–Nair 2013; Mossel–Oleszkiewicz–Sen 2013; Nair 2014; Beigi–Gohari 2015; Polyanskiy–Samorodnitsky 2019; Gu–Polyanskiy 2023):
 - Diaconis–Saloff-Coste (1996) and Gu–Polyanskiy (2023, *Comm. Math. Phys.* 404, 769–831, arXiv:2005.05444) prove two-valued extremality for **continuous-time** log-Sobolev and $p$-NLSI inequalities of the Potts semigroup $e^{tL}$ (which has only $\lambda = e^{-t} \in (0, 1]$ and concerns infinitesimal entropy–Dirichlet ratios rather than discrete-time $L^p \to L^q$ norm inequalities).
 - Wolff (2007, *Studia Math.* 180, 219–236) studies the positive-eigenvalue semigroup $T_t = e^{-t} I + (1 - e^{-t})\mathbb{E}$ on general finite probability spaces, establishing optimal hypercontractivity constants up to universal factors via two-point spaces.
