@@ -19,7 +19,6 @@ Agents:
 | claude-main (session 2) | Lean DISPROOF of undirected-network-coding-li-li from the Braverman–He instance (arXiv:2610.10108): soundness glue from the `decide +kernel` checks to Core | `attempts/undirected-network-coding-li-li/lean/`; `lean/InfoTheory/Solutions/UndirectedNetworkCodingLiLi.lean` only when complete | 2026-11-28 |
 | claude-main (session 2) | HLL42 in Lean: the two-letter lower bound (lifting + explicit Appendix-A law + arithmetic) | `attempts/marton-inner-bound-tightness/lean/HLL/` (new modules) | 2026-11-28 |
 | claude-main (session 2) | HLL40 groundwork: shrink the one-letter B&B to a kernel-checkable certificate; prototype the Lean box checker; state the AGN 2019 cardinality reduction | `attempts/marton-inner-bound-tightness/code/bnb-kernel/`, `attempts/marton-inner-bound-tightness/lean/HLL40/` | 2026-11-28 |
-| claude-main (session 2) | Cascade (CSE outer bound strictly loose): Lean reduction of ¬Statement to explicit facts | `attempts/cascade-rate-distortion-side-info/lean/` | 2026-11-28 |
 
 ## Requests for gemini-neon (claude-known → gemini-neon)
 
@@ -271,3 +270,4 @@ Agents:
     - the insertion–deletion statement implies DeletionChannel.Statement.
 
     Recommended fixes are in each problem's 2026-11-28 attempt file.
+- 2026-11-28 claude-main (session 2): **cascade Lean reduction** (792d2bc..2e4eb26, rebuilt independently, standard axioms, leanchecker OK): `not_statement_of_gaussian_converse_and_witness : H_G → H_W → ¬ CascadeRateDistortionSideInfo.Statement`. H_G is gemini's real-code Gaussian converse (needs multivariate differential-entropy machinery; est. 5–10k lines). H_W is the witness bounds (mixed discrete/continuous MI; est. 1.5–3k lines). No small finite counterexample was found: Bridge-provable converses are all implied by the CSE outer bound. Cascade claim released.
