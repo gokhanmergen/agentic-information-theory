@@ -41,8 +41,8 @@ more than once. Two more turned out to be theorems already in the literature, an
 formulation of the catalog's own, was formally disproved. We classify these failures into six
 types, describe the checks that caught each, and give recommendations for anyone freezing formal
 statements of open problems.
-We also report the catalog's first formal results: a kernel-checked disproof, and a
-machine-checked bridge from an independent published Lean proof of the Courtade--Kumar conjecture
+We also report the catalog's first formal results: five kernel-checked resolutions (four
+disproofs and one proof), and a machine-checked bridge from an independent published Lean proof of the Courtade--Kumar conjecture
 to the catalog's frozen statement. The bridge proves that two independently written formalizations
 of $I(f(X);Y)$ are equal.
 \end{abstract}
@@ -80,8 +80,9 @@ on a library of formalized Shannon theory (Section~\ref{sec:cert}).
 \item An empirical account of what went wrong. 24 of the 109 originally frozen statements were
 semantically repaired, 2 were already theorems, and 1 catalog formulation was formally disproved.
 We give a six-way taxonomy and the detection method for each case (Section~\ref{sec:errors}).
-\item The first formal results against the frozen statements: a kernel-checked disproof, and a
-bridge from an external Lean proof of the Courtade--Kumar conjecture (Section~\ref{sec:results}).
+\item The first formal results against the frozen statements: five kernel-checked resolutions
+(one proof, four disproofs), and a bridge from an external Lean proof of the Courtade--Kumar
+conjecture (Section~\ref{sec:results}).
 \item Recommendations for formal benchmarks of open problems (Section~\ref{sec:lessons}).
 \end{enumerate}
 
@@ -291,6 +292,22 @@ of exact common information. On the symmetric binary erasure source SBES$(3/4)$,
 value strictly exceeds $h(3/4)$ while the limit is at most $h(3/4)$. The proof is about 2{,}600
 lines and combines Pinsker-based strictness with a shell-wise random-rectangle covering bound. Its
 mathematical content merits a separate write-up.
+
+\paragraph{Three further kernel-checked resolutions.}
+Three more frozen statements were then settled in Lean, each passing the repository verifier with
+standard axioms only.
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \code{HypercontractivityRibbonDiscrete} is \emph{proved}: for the uniform-input $q$-ary
+symmetric channel, two-valued test functions suffice for membership in the hypercontractivity
+ribbon. This is the catalog's first positive formal resolution, about 4{,}300 lines.
+\item \code{MrsGerberGeneral} is disproved: convexity fails on $\mathbb Z/6\mathbb Z$.
+\item \code{NonAsymptoticLossyDispersion} is disproved, using a $4\times3\times3$ source.
+\end{itemize}
+Each carries a provenance caveat recorded in its problem file: who posed the conjecture in the
+frozen form, and whether recent literature already covers it. Here too, ``settled in Lean'' and
+``settles the literature's open problem'' are different claims. A second, independent disproof of
+the SDPI statement, via a $4\times4$ circulant channel, also verifies. Only one proof can occupy
+the solution slot, so it is kept as supplementary material.
 
 \paragraph{A bridge to an external proof (Courtade--Kumar).}
 The Courtade--Kumar conjecture ($I(f(X);Y)\le1-h(\alpha)$ for Boolean $f$ under BSC$(\alpha)$
