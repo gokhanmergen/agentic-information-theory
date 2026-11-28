@@ -133,9 +133,17 @@ positive answer to Sula–Gastpar–Kramer's question implies a positive answer 
   - every single-user corner $R\,e_{j}$ with $R < \tfrac12\log_2(1+P/N)$ is achievable by
     (feedback-free, hence linear) codes, via the operational AWGN coding theorem. Hence both
     closures contain $[0,\tfrac12\log_2(1+P/N)]\,e_j$.
-- **Not certified:** boundedness of $\mathcal{C}_{\mathrm{FB}}$ (any feedback converse), and
-  achievability of Ozarow / Fourier-MEC rates. A feedback converse needs a change of measure
-  through the causal output map, which `Known` does not yet provide.
+- **Since certified** (noted in the 2026-11-28 sweep, since the earlier text of this list was
+  stale):
+  - the total-cooperation feedback converse `sum_le_of_mem_macFbRegion`,
+    $\sum_j R_j\le\tfrac12\log_2(1+K^2P/N)$, via
+    `Bridge.gaussian_mac_feedback_sum_rate_converse`;
+  - hence `isBounded_macFbRegion` and the compactness of both closures
+    (`isCompact_closure_macFbRegion`, `isCompact_closure_macLinearFbRegion`);
+  - the regression `pentagon_subset_closure_macLinearFbRegion`: every two-user no-feedback
+    Gaussian MAC pentagon, embedded at any pair of senders, lies in both closures.
+- **Not certified:** dependence-balance outer bounds sharper than total cooperation, and
+  achievability of Ozarow / Fourier-MEC rates.
 
 ## References
 

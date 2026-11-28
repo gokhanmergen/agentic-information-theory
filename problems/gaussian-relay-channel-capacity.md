@@ -252,11 +252,16 @@ $b = g_{23}$, unit noise variances.
     - $E^* \le E^*_{\mathrm{lin}}$ for all gains;
     - `statement_iff : Statement ↔ E*_lin(1,1,1) ≤ E*(1,1,1)`;
     - $E^*(1,1,1) \le E^*_{\mathrm{lin}}(1,1,1) \le 2 \ln 2$, so neither side is `⊤`.
-  - **Not certified:**
-    - $E^* \ge \tfrac34 \cdot 2 \ln 2$, in particular $E^* > 0$ (needs a cutset converse for
-      this model). If both sides were the junk value $0$, `Statement` would hold vacuously; the
-      cutset bound rules this out on paper.
-    - Any value of $E^*_{\mathrm{lin}}$ below $2 \ln 2$.
+  - **Since certified** (cutset section, via `Bridge.gaussian_relay_unit_energy_per_bit_ge`):
+    - `le_minEnergyPerBit_unit`: $E^* \ge \tfrac34 \cdot 2 \ln 2$ for both flags;
+    - `minEnergyPerBit_unit_pos`: neither side of `Statement` is the junk value $0$;
+    - `minEnergyPerBit_bracket`: the full chain
+      $\tfrac34 \cdot 2\ln 2 \le E^* \le E^*_{\mathrm{lin}} \le 2\ln 2$;
+    - the BC and MAC cutset converses `gaussianRelayCapacity_le_bc` and
+      `gaussianRelayCapacity_le_mac`, and `gaussianRelayCapacity_lt_top`.
+    (Noted in the 2026-11-28 sweep; an earlier version of this list called the lower bound
+    uncertified.)
+  - **Not certified:** any value of $E^*_{\mathrm{lin}}$ below $2 \ln 2$.
 
 ## References
 
