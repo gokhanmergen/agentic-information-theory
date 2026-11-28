@@ -107,8 +107,8 @@ information theory is.
   - Cover–El Gamal Theorem 7 is stated in its three-constraint form by Chong–Motani
     (IEEE Trans. Inf. Theory 57(3), 2011, Lemma 2). Their Theorem 2 is at least as large,
     and they conjectured it can be strictly larger. El Gamal–Gohari–Nair ("Achievable rates
-    for the relay channel with orthogonal receiver components") showed the two coincide
-    for orthogonal receiver components, simplified the expression, and showed the
+    for the relay channel with orthogonal receiver components", ITW 2021) showed the two
+    coincide for orthogonal receiver components, simplified the expression, and showed the
     Mondelli–Hassani–Urbanke (2019) scheme is subsumed by it. They also showed that
     time-sharing strictly improves pure compress-forward, which disproves an Ahlswede–Han
     conjecture.
@@ -142,7 +142,9 @@ information theory is.
 - H.-F. Chong and M. Motani, "On achievable rates for the general relay channel," IEEE
   Trans. Inf. Theory 57(3):1249–1266, 2011.
 - A. El Gamal, A. Gohari, and C. Nair, "Achievable rates for the relay channel with
-  orthogonal receiver components," manuscript,
+  orthogonal receiver components," Proc. IEEE Information Theory Workshop (ITW), Kanazawa,
+  Japan, 2021, doi:10.1109/ITW48936.2021.9611407; journal version in IEEE Trans. Inf. Theory
+  72(7):4508–4521, 2026, doi:10.1109/TIT.2026.3693057. Preprint:
   http://chandra.ie.cuhk.edu.hk/pub/papers/NIT/Prim-Rel-LB.pdf.
 - J. Liu and A. Özgür, "Capacity upper bounds for the relay channel via reverse
   hypercontractivity," IEEE Trans. Inf. Theory 66(9):5448–5455, 2020.
