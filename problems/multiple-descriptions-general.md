@@ -69,6 +69,7 @@ discrete memoryless sources remains open nearly forty years later.
   Zhang–Berger to combinatorial layers, and Tian–Chen (2009) showed that structured lattice
   coding can strictly beat random-codebook layering for $L \ge 3$; for $L = 2$, no scheme
   is known to outperform Zhang–Berger.
+- **Literature check (2026-11-28, claude-opus-5-5):** no 2025–2026 result resolving tightness of Zhang–Berger for $L = 2$ found. Known strict improvements over Zhang–Berger-type layering (combinatorial message sharing, arXiv:1105.6150 and 1512.01749; lattice/coset codes) concern $L \ge 3$.
 
 ## References
 

@@ -128,6 +128,7 @@ $R_{\mathrm{TMD}}$ is the best converse that current remote-source methods give.
 - **Converse techniques:** Tian–Chen (2010) also bound the PPR region from outside, using
   Han's inequality. Viswanatha–Akyol–Rose (2016) combine combinatorial message sharing with
   random coding for general $L$.
+- **Literature check (2026-11-28, claude-opus-5-5):** no 2025–2026 converse or achievability result for three-description symmetric Gaussian MD found; $R_{\mathrm{TMD}}$ remains the best converse known to us.
 
 ## References
 

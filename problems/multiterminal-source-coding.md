@@ -60,6 +60,7 @@ for separate distortions — has remained open for nearly fifty years.
   every discrete memoryless source under logarithmic-loss distortion.
 - **Suboptimality of Berger–Tung in general (Wagner–Kelly–Altuğ, 2011):** Contrary to earlier hopes, Wagner, Kelly, and Altuğ (2011) constructed a discrete memoryless source with separate distortion measures where structured linear coding strictly outperforms the Berger–Tung inner bound (leveraging a Körner–Marton modulo-2 sum component).
 - **Doubly symmetric binary source (open):** For the canonical two-terminal **doubly symmetric binary source** $(X_1, X_2) \sim \mathrm{DSBS}(p)$ under separate Hamming distortions, no counterexample to Berger–Tung is known, and determining its exact rate-distortion region remains one of the flagship open problems in source coding.
+- **Literature check (2026-11-28, claude-opus-5-5):** no 2025–2026 result on Berger–Tung tightness for $\mathrm{DSBS}(p)$ with separate Hamming distortions found. Wagner–Anantharam's improved outer bound (arXiv:cs/0511103) is strictly tighter than the Berger–Tung outer bound in some instances (e.g. the binary erasure CEO problem), but no matching result for the DSBS is known.
 
 ## References
 
