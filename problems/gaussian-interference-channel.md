@@ -84,7 +84,12 @@ descends from partial answers to this question.
   `InfoTheory.Known.Certificates.GaussianInterferenceChannel` proves that the new region:
   - contains $(0,0)$ and the old convex-hull region;
   - is bounded by $R_j\le\tfrac12\log_2(1+P_j)$;
-  - equals the capacity rectangle when $a=b=0$.
+  - equals the capacity rectangle when $a=b=0$;
+  - under strong interference $a^2\ge1$, $b^2\ge1$ (and $P_1,P_2\ge0$), equals the
+    Sato / Han–Kobayashi region $\{0\le R_j\le C(P_j),\ R_1+R_2\le\min(C(P_1+a^2P_2),
+    C(P_2+b^2P_1))\}$, $C(s)=\tfrac12\log_2(1+s)$ (`strong_region_eq`; as sets, before any
+    closure). This is the known capacity region in that regime, but the operational converse
+    (Sato 1981) is not formalized.
 
   It also proves that $(0,0)$ is operationally achievable.
 
@@ -96,10 +101,18 @@ the closure of the Gaussian Han–Kobayashi region with coded time-sharing and p
 That is, is Gaussian HK with time-sharing and power control capacity-achieving? Costa–Gohari–
 Nair–Ng (ISIT 2023) write that "it is still unknown whether the HK achievable region
 (restricted to Gaussian inputs and allowing for power control) represents the capacity
-region". This is open even for the Z-channel. Cross gains are taken nonnegative, as in the
-literature. The Gaussian HK region depends only on $a^2, b^2$, but negating an input together
-with its output maps $(a,b)$ to $(-a,-b)$, so the sign of $ab$ cannot be normalized away and is
-excluded from the formal question.
+region". This is open even for the Z-channel. Cross gains are taken nonnegative, the standard
+form used in the literature. The Gaussian HK region depends only on $a^2, b^2$. Negating an
+input together with its output only maps $(a,b)$ to $(-a,-b)$, so this symmetry cannot turn
+$ab<0$ into $ab>0$. The known results above still cover both signs. The strong-interference
+capacity region (Sato 1981; Han–Kobayashi 1981) depends on the gains only through $a^2, b^2$:
+its converse bounds the variance of $X_1+aX_2$ for independent inputs, and its "receiver 1
+can decode message 2" step needs only $a^2\ge1$ (and $b^2\ge1$ for the reverse step).
+Etkin–Tse–Wang state their (complex) model with arbitrary complex gains and all their bounds in
+terms of SNRs and INRs, so their one-bit gap holds for every phase. Their arguments use the
+gains only through $|h_{ij}|^2$ and carry over to real gains of either sign. What the symmetry
+does not show is that the exact capacity region is independent of the sign of $ab$, which is
+why the formal question keeps $a,b\ge0$.
 
 ## References
 
