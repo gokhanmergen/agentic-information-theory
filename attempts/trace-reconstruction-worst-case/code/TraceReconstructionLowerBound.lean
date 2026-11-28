@@ -2,6 +2,7 @@ import InfoTheory.Problems.TraceReconstructionWorstCase
 import InfoTheory.Known.Channels
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.Data.Nat.Choose.Sum
 import Mathlib.Order.Lattice.Nat
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
@@ -13,8 +14,60 @@ open scoped BigOperators Topology
 
 abbrev Trace (n : ℕ) := Σ k : Fin (n + 1), Fin k.val → Bool
 
+/-- Summing embedding counts over all length-`k` words counts the `k` kept positions. -/
+theorem sum_subseqCount (xs : List Bool) (k : ℕ) :
+    (∑ y : Fin k → Bool, subseqCount xs (List.ofFn y)) = xs.length.choose k := by
+  induction xs generalizing k with
+  | nil =>
+    cases k with
+    | zero => simp [subseqCount]
+    | succ k => simp [List.ofFn_succ, subseqCount]
+  | cons a xs ih =>
+    cases k with
+    | zero => simp [subseqCount]
+    | succ k =>
+      have hSkip :
+          (∑ b : Bool, ∑ y : Fin k → Bool, subseqCount xs (b :: List.ofFn y)) =
+            xs.length.choose (k + 1) := by
+        rw [← ih (k + 1), ← (Fin.consEquiv (fun _ : Fin (k + 1) => Bool)).sum_comp]
+        simp only [Fintype.sum_prod_type, Fin.consEquiv, Equiv.coe_fn_mk, List.ofFn_succ,
+          Fin.cons_zero, Fin.cons_succ]
+      have hKeep :
+          (∑ b : Bool, ∑ y : Fin k → Bool, if a = b then subseqCount xs (List.ofFn y) else 0) =
+            xs.length.choose k := by
+        cases a <;> simp [ih]
+      rw [← (Fin.consEquiv (fun _ : Fin (k + 1) => Bool)).sum_comp]
+      simp only [Fintype.sum_prod_type, Fin.consEquiv, Equiv.coe_fn_mk, List.ofFn_succ,
+        Fin.cons_zero, Fin.cons_succ, subseqCount, Finset.sum_add_distrib]
+      rw [hSkip, hKeep, List.length_cons, Nat.choose_succ_succ, add_comm]
+
+/-- The mass of traces of a given length is the corresponding binomial mass. -/
+theorem deletion_length_mass (d : ℝ) {n k : ℕ} (x : Fin n → Bool) (hk : k ≤ n) :
+    (∑ y : Fin k → Bool, deletionProb d (List.ofFn x) (List.ofFn y)) =
+      (1 - d) ^ k * d ^ (n - k) * (n.choose k : ℝ) := by
+  simp only [deletionProb, List.length_ofFn, hk, ite_true]
+  rw [← Finset.sum_mul, ← Finset.sum_mul, ← Nat.cast_sum, sum_subseqCount, List.length_ofFn]
+  ring
+
+/-- The catalog's trace alphabet carries the full deletion-channel probability mass. -/
+theorem deletion_trace_total (d : ℝ) {n : ℕ} (x : Fin n → Bool) :
+    (∑ z : Trace n, deletionProb d (List.ofFn x) (List.ofFn z.2)) = 1 := by
+  rw [Fintype.sum_sigma]
+  calc
+    _ = ∑ k : Fin (n + 1), (1 - d) ^ k.val * d ^ (n - k.val) * (n.choose k.val : ℝ) := by
+      apply Finset.sum_congr rfl
+      intro k _
+      exact deletion_length_mass d x (Nat.lt_succ_iff.mp k.isLt)
+    _ = (1 - d + d) ^ n := by
+      rw [Fin.sum_univ_eq_sum_range (fun k => (1 - d) ^ k * d ^ (n - k) * (n.choose k : ℝ)), add_pow]
+    _ = 1 := by simp
+
 noncomputable def traceMass {n : ℕ} (x : Fin n → Bool) (z : Trace n) : ℝ :=
   deletionProb (1 / 2 : ℝ) (List.ofFn x) (List.ofFn z.2)
+
+/-- Total mass of the fair deletion channel. -/
+theorem traceMass_total {n : ℕ} (x : Fin n → Bool) : ∑ z, traceMass x z = 1 :=
+  deletion_trace_total (1 / 2) x
 
 noncomputable def batchMass {α : Type*} {T : ℕ} (p : α → ℝ) (z : Fin T → α) : ℝ :=
   ∏ i, p (z i)
@@ -117,9 +170,7 @@ private theorem batch_avoid {α : Type*} [Fintype α] [DecidableEq α] (p : α �
     _ = _ := by rw [batch_total_pow, hOmit]
 
 /-- At a fixed input length, a batch large enough to show a full copy distinguishes every pair. -/
-theorem feasible_of_normalization
-    (hTotal : ∀ n (x : Fin n → Bool), ∑ z, traceMass x z = 1)
-    (n : ℕ) : ∃ T, Feasible n T := by
+theorem feasible_at_length (n : ℕ) : ∃ T, Feasible n T := by
   classical
   let r : ℝ := 1 - (1 / 2 : ℝ) ^ n
   have hr₀ : 0 ≤ r := sub_nonneg.mpr (pow_le_one₀ (by norm_num) (by norm_num))
@@ -134,14 +185,14 @@ theorem feasible_of_normalization
   let dec : (Fin T → Trace n) → Bool := fun z => !decide (∀ i, z i ≠ fullTrace x)
   have hF (z : Fin T → Trace n) : dec z = false ↔ ∀ i, z i ≠ fullTrace x := by simp [dec]
   have hTrue (z : Fin T → Trace n) : dec z = true ↔ ¬ (∀ i, z i ≠ fullTrace x) := by simp [dec]
-  have hx := batch_avoid (traceMass x) (hTotal n x) (fullTrace x) T
-  have hy := batch_avoid (traceMass y) (hTotal n y) (fullTrace x) T
+  have hx := batch_avoid (traceMass x) (traceMass_total x) (fullTrace x) T
+  have hy := batch_avoid (traceMass y) (traceMass_total y) (fullTrace x) T
   rw [traceMass_full, ite_eq_left rfl] at hx
   rw [traceMass_full, ite_eq_right hxy.symm, sub_zero, one_pow] at hy
   have hPartition :
       (∑ z : Fin T → Trace n, if ¬ (∀ i, z i ≠ fullTrace x) then batchMass (traceMass x) z else 0) +
         (∑ z : Fin T → Trace n, if ∀ i, z i ≠ fullTrace x then batchMass (traceMass x) z else 0) = 1 := by
-    rw [← batch_total (hTotal n x) T, ← Finset.sum_add_distrib]
+    rw [← batch_total (traceMass_total x) T, ← Finset.sum_add_distrib]
     apply Finset.sum_congr rfl
     intro z _
     by_cases hz : ∀ i, z i ≠ fullTrace x <;> simp [hz]
@@ -152,9 +203,8 @@ theorem feasible_of_normalization
   linarith
 
 /-- The superpolynomial one-trace closeness of hard pairs excludes every polynomial bound
-on the catalog's exact pairwise sample definition, when its one-trace laws are normalized. -/
+on the catalog's exact pairwise sample definition. -/
 theorem disproof_of_small_one_trace_distance
-    (hTotal : ∀ n (x : Fin n → Bool), ∑ z, traceMass x z = 1)
     (hSmall : ∀ (c : ℕ) (ε : ℝ), 0 < ε →
       ∃ (n : ℕ), 1 ≤ n ∧ ∃ x y : Fin n → Bool, x ≠ y ∧
         (n : ℝ) ^ c * (∑ z, |traceMass x z - traceMass y z|) < ε) :
@@ -162,16 +212,16 @@ theorem disproof_of_small_one_trace_distance
   rintro ⟨C, c, hC, hBound⟩
   obtain ⟨n, hn, x, y, hxy, hSmall⟩ := hSmall c (1 / (3 * C)) (by positivity)
   set T := traceReconWorstCaseSamples n (1 / 2 : ℝ)
-  have hExists : {t : ℕ | Feasible n t}.Nonempty := feasible_of_normalization hTotal n
+  have hExists : {t : ℕ | Feasible n t}.Nonempty := feasible_at_length n
   have hMin : Feasible n T := Nat.sInf_mem hExists
   obtain ⟨dec, hSuccess⟩ := hMin.2 x y hxy
   have hnn (u : Fin n → Bool) (z : Trace n) : 0 ≤ traceMass u z := by
     unfold traceMass deletionProb
     split_ifs <;> positivity
   have hA := success_le_one_add_l1 (batchMass (traceMass x)) (batchMass (traceMass y))
-    (batch_total (hTotal n y) T) dec
+    (batch_total (traceMass_total y) T) dec
   have hB := batch_l1_le (traceMass x) (traceMass y) (hnn x) (hnn y)
-    (hTotal n x) (hTotal n y) T
+    (traceMass_total x) (traceMass_total y) T
   have hNonneg : 0 ≤ ∑ z, |traceMass x z - traceMass y z| :=
     Finset.sum_nonneg fun _ _ => abs_nonneg _
   have hCBound := mul_le_mul_of_nonneg_right (hBound n hn) hNonneg
@@ -180,8 +230,73 @@ theorem disproof_of_small_one_trace_distance
   rw [hCancel, ← mul_assoc] at hProduct
   linarith
 
+/-- One-trace total variation in the catalog's finite output alphabet. -/
+noncomputable def oneTraceTV {n : ℕ} (x y : Fin n → Bool) : ℝ :=
+  (1 / 2 : ℝ) * ∑ z, |traceMass x z - traceMass y z|
+
+private def traceDistances (n : ℕ) : Set ℝ :=
+  {r | ∃ x y : Fin n → Bool, x ≠ y ∧ r = oneTraceTV x y}
+
+/-- The infimum of one-trace total variation over distinct input words. -/
+noncomputable def minTraceTV (n : ℕ) : ℝ :=
+  sInf (traceDistances n)
+
+private theorem traceDistances_nonempty {n : ℕ} (hn : 1 ≤ n) : (traceDistances n).Nonempty := by
+  let x : Fin n → Bool := fun _ => false
+  let y : Fin n → Bool := fun _ => true
+  have hxy : x ≠ y := by
+    intro h
+    have hBit := congrFun h ⟨0, Nat.zero_lt_of_lt hn⟩
+    exact Bool.false_ne_true hBit
+  exact ⟨oneTraceTV x y, x, y, hxy, rfl⟩
+
+private theorem minTraceTV_nonneg {n : ℕ} (hn : 1 ≤ n) : 0 ≤ minTraceTV n := by
+  apply le_csInf (traceDistances_nonempty hn)
+  rintro _ ⟨x, y, _, rfl⟩
+  unfold oneTraceTV
+  positivity
+
+/-- The one-trace limit of the preprint, stated on the catalog's alphabet, is sufficient to
+refute the frozen polynomial-sample statement. -/
+theorem disproof_of_superpolynomial_one_trace
+    (hLimit : ∀ a : ℝ, 0 < a →
+      Filter.Tendsto (fun n : ℕ => (n : ℝ) ^ a * minTraceTV n) Filter.atTop (𝓝 0)) :
+    ¬ InfoTheory.Problems.TraceReconstructionWorstCase.Statement := by
+  apply disproof_of_small_one_trace_distance
+  intro c ε hε
+  have hEvent : ∀ᶠ n : ℕ in Filter.atTop,
+      (n : ℝ) ^ ((c + 1 : ℕ) : ℝ) * minTraceTV n < ε / 2 :=
+    (hLimit ((c + 1 : ℕ) : ℝ) (by positivity)).eventually (gt_mem_nhds (by positivity))
+  obtain ⟨N, hN⟩ := Filter.eventually_atTop.mp hEvent
+  let n := max 1 N
+  have hn : 1 ≤ n := le_max_left _ _
+  have hnR : (1 : ℝ) ≤ n := by exact_mod_cast hn
+  have hnPos : 0 < (n : ℝ) := zero_lt_one.trans_le hnR
+  have hLarge := hN n (le_max_right _ _)
+  rw [Real.rpow_natCast] at hLarge
+  have hPow : (n : ℝ) ^ c ≤ (n : ℝ) ^ (c + 1) := by
+    rw [pow_succ]
+    exact le_mul_of_one_le_right (by positivity) hnR
+  have hSmall : (n : ℝ) ^ c * minTraceTV n < ε / 2 :=
+    (mul_le_mul_of_nonneg_right hPow (minTraceTV_nonneg hn)).trans_lt hLarge
+  have hScale : 0 < 2 * (n : ℝ) ^ c := by positivity
+  have hInf : minTraceTV n < ε / (2 * (n : ℝ) ^ c) := by
+    apply (lt_div_iff₀ hScale).2
+    calc
+      _ = 2 * ((n : ℝ) ^ c * minTraceTV n) := by ring
+      _ < ε := by linarith
+  obtain ⟨_, ⟨x, y, hxy, rfl⟩, hTV⟩ :=
+    exists_lt_of_csInf_lt (traceDistances_nonempty hn) hInf
+  refine ⟨n, hn, x, y, hxy, ?_⟩
+  calc
+    _ = oneTraceTV x y * (2 * (n : ℝ) ^ c) := by unfold oneTraceTV; ring
+    _ < ε := (lt_div_iff₀ hScale).1 hTV
+
 end TraceReconstructionLowerBound
 
 #print axioms TraceReconstructionLowerBound.batch_l1_le
-#print axioms TraceReconstructionLowerBound.feasible_of_normalization
+#print axioms TraceReconstructionLowerBound.sum_subseqCount
+#print axioms TraceReconstructionLowerBound.deletion_trace_total
+#print axioms TraceReconstructionLowerBound.feasible_at_length
 #print axioms TraceReconstructionLowerBound.disproof_of_small_one_trace_distance
+#print axioms TraceReconstructionLowerBound.disproof_of_superpolynomial_one_trace

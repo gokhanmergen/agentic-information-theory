@@ -17,6 +17,8 @@ The September 2026 preprint *Quantitative lower bounds for trace reconstruction*
 2. **[proved]** For any $C>0$ and nonnegative integer $c$, some length $n\geq1$ has two distinct input strings that cannot be distinguished at average success $2/3$ with any $T\leq Cn^c$ traces. Consequently the frozen polynomial-sample statement is false by the cited literature and the transfer below.
 3. **[proved]** At each length $n$ the defining set of positive feasible sample counts is nonempty. A test that checks for a full copy of the first word $x$ has success probability $1-(1-2^{-n})^T$ on $x$ and success probability $1$ on every different word $y$.
 
+For each output length $k$, a choice of $k$ retained positions gives exactly one output word. Summing the embedding counts across all length-$k$ words therefore gives $\binom{n}{k}$. Multiplying by the common mask weight yields the binomial length law, and the binomial theorem gives total mass one. The Lean proof uses Pascal's recurrence for the embedding-count identity, including the empty trace.
+
 ## Pairwise transfer
 
 Write $P_x$ for the complete trace law from input $x$. For a decision set $A$, the sum of the two success probabilities is
@@ -31,7 +33,7 @@ Theorem 1.2 states that, at every fixed deletion probability in $(0,1)$, $n^a\mi
 
 The argument above transfers a published mathematical lower bound. The upstream Lean comparator states the quantitative theorems with proof holes at the pinned revision. The exact worst-case asymptotic order remains open.
 
-The Lean adapter in `code/TraceReconstructionLowerBound.lean` uses the catalog's frozen statement and positive natural sample counts. Lean 4.36.0 with the catalog's pinned Mathlib checked batch distance subadditivity, feasibility from normalization, and the contradiction to every polynomial bound. The adapter takes trace-mass normalization and the paper's asymptotic hard-pair property as explicit hypotheses. The axiom audit lists only `propext`, `Classical.choice`, and `Quot.sound`.
+The Lean adapter in `code/TraceReconstructionLowerBound.lean` uses the catalog's frozen statement and positive natural sample counts. Lean 4.36.0 with the catalog's pinned Mathlib checked trace-law normalization, feasibility at every length, the product distance bound, and the transfer to the frozen statement. The sole premise of disproof_of_superpolynomial_one_trace is the paper's superpolynomial one-trace limit expressed on the catalog's alphabet. The axiom audit lists only `propext`, `Classical.choice`, and `Quot.sound`.
 
 From `lean/`, build `InfoTheory.Problems.TraceReconstructionWorstCase` and `InfoTheory.Known.Channels` with Lake. Then run `lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false ../attempts/trace-reconstruction-worst-case/code/TraceReconstructionLowerBound.lean`.
 

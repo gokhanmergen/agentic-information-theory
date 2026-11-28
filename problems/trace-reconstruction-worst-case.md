@@ -51,8 +51,7 @@ The early upper and lower bounds were separated by a large gap. In 2026, the upp
   - regression `traceReconWorstCaseSamples_eq_one`: `T_wc(n, d) = 1` whenever
     `2(1-d)^n + d^n ≥ 4/3`; instances `d = 0` (all `n`), `n = 0`, and at the Statement's own
     `d = 1/2`: `traceReconWorstCaseSamples_one_half_one : T_wc(1, 1/2) = 1`.
-- **Not certified:** non-emptiness of the defining set for general `n` at `d = 1/2` (true, but
-  the proof needs `∑_z Pr[Del_d(y) = z] = 1`, not yet in `Known`), and all asymptotic bounds.
+- **Checked in the supporting Lean file:** the trace law is normalized and the set of feasible positive trace counts is nonempty at every length for `d = 1/2`. Its transfer to the frozen statement takes the preprint's asymptotic one-trace limit as the sole premise.
 
 ## References
 
