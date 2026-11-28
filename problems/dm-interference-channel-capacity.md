@@ -90,6 +90,13 @@ exists at all — must go beyond Han–Kobayashi rate splitting.
   inputs equals the single-letter Gaussian-input HK region for every $k$. We found no result
   on whether the $k$-letter HK hierarchy stabilises at a finite $k$ for every DM-IC. That is
   exactly the frozen question.
+  *Provenance (2026-11-28 sweep):* the finite-$k$ form is the catalog's own proxy for "find the
+  capacity region". No source we found poses it; it is the same construction as
+  `two-way-channel-capacity` and `mac-with-feedback` (cf. type T5 in
+  `paper/catalog-methodology`). An external PR (#12, under review at the time of this note)
+  claims that the two-way analogue is false at every finite horizon for a Dueck-type channel.
+  Its argument uses the forced product input at the first channel use, which has no direct
+  counterpart here.
 - **Outer bounds**: for DM-ICs, Sato (1977), Carleial (1983), Telatar–Tse (2007), and
   Gohari–Nair (2022, auxiliary-receiver approach). Telatar–Tse give an outer bound for
   injective *semi-deterministic* ICs that recovers El Gamal–Costa and is within a bounded gap

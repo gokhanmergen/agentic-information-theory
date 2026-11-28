@@ -81,7 +81,12 @@ open after half a century.
   a few examples. For the AWGN MAC at SNR 10 the equal-rate point is $1.2566$ (vs CL
   $1.2470$, VP $1.2709$, Ozarow capacity $1.2847$, as reported in VP §IV). That channel is not
   finite-alphabet. We know of no published result settling whether
-  $\mathcal{R}_{\mathrm{CL}}^{(k)}$ stabilises for every finite-alphabet DM-MAC. A
+  $\mathcal{R}_{\mathrm{CL}}^{(k)}$ stabilises for every finite-alphabet DM-MAC. *(Provenance,
+  2026-11-28 sweep: this finite-$k$ form is the catalog's own proxy; no source posing it was
+  found, cf. type T5 in `paper/catalog-methodology`. External PR #12 claims the two-way analogue
+  fails at every finite horizon, using the product input forced at the first use. Here the
+  common auxiliary $U$ already correlates the first-use inputs in the sum-rate term, so that
+  argument does not transfer directly.)* A
   computer-assisted strict inclusion $\mathcal{R}_{\mathrm{CL}}^{(1)} \subsetneq
   \mathcal{R}_{\mathrm{CL}}^{(2)}$ for the binary MAC above at $q = 1/2$ (the endpoint of the
   family, which VP state for $0 < q < 1/2$; i.e. $Y = X_J$,
