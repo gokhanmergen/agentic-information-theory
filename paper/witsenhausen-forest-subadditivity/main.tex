@@ -1,0 +1,705 @@
+\documentclass[12pt,draftclsnofoot,onecolumn,journal]{IEEEtran}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,decorations.pathreplacing,calc}
+
+% IEEEtran theorem environments
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{remark}{Remark}
+
+\newcommand{\OR}{\mathbin{*_{\mathrm{OR}}}}
+\newcommand{\ind}[1]{\mathbf{1}_{#1}}
+\newcommand{\VP}{\operatorname{VP}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\minrk}{\operatorname{minrk}}
+\newcommand{\Cay}{\operatorname{Cay}}
+\newcommand{\Aut}{\operatorname{Aut}}
+
+\title{Forest-Factorized Colorings, Strong-Square Subadditivity, and Exact OR-Power Barriers for Witsenhausen's Zero-Error Rate}
+
+\author{%
+  [Author list TBD]\thanks{%
+  Code and verification artifacts:
+  \url{https://github.com/gokhanmergen/information-theory-problems}.}%
+\thanks{AI use: the proofs, verification code, and manuscript draft were produced
+by AI systems (Gemini 4 Neon and adversarial auditing via Antigravity, Google);
+the human authors are responsible for the content. See the Contribution and
+AI-Use Statement.}}
+
+\begin{document}
+
+\markboth{Forest-Factorized Colorings and Barriers for Witsenhausen's Rate}%
+{Forest-Factorized Colorings and Barriers for Witsenhausen's Rate}
+
+\maketitle
+
+\begin{abstract}
+Whether Witsenhausen's zero-error rate $R_0(G) = \inf_{k \ge 1} \frac{1}{k}\log_2 \chi(G^{\boxtimes k})$ and the probabilistic complementary graph entropy $\bar{H}(G, P)$ are subadditive under edge union $F \cup G$ on a common vertex set has remained open since the foundational work of K\"orner, Marton, and Simonyi. Unlike K\"orner's OR-product graph entropy $H(G, P)$, for which $(F \cup G)^{\vee k} = F^{\vee k} \cup G^{\vee k}$ makes subadditivity immediate, the strong product $(F \cup G)^{\boxtimes k}$ strictly contains $F^{\boxtimes k} \cup G^{\boxtimes k}$ for every $k \ge 2$.
+
+We develop a complete combinatorial theory of \emph{block-factorized} independent sets and fractional colorings for $(F \cup G)^{\boxtimes K}$ and, more generally, $s$-fold graph unions $(G_1 \cup \dots \cup G_s)^{\boxtimes K}$. First, we prove an exact if-and-only-if characterization: a block-factorized family indexed by coordinate partitions $\mathcal{P}_1, \dots, \mathcal{P}_s$ of $[K]$ is universally independent if and only if its incidence bipartite graph is acyclic (a Berge hyperforest). Second, combining a constructive bipartite forest realization lemma with $S_K$-averaging and Jensen's inequality, we prove a complete \emph{Euler--forest coloring bound}: for all finitely supported probability distributions $\alpha, \beta$ on $\mathbb{Z}_{\ge 1}$ satisfying $\sum_{m} \alpha_m/m + \sum_{\ell} \beta_\ell/\ell \ge 1$,
+\[
+R_0(F \cup G) \le \sum_{m \ge 1} \alpha_m\, r_m(F) + \sum_{\ell \ge 1} \beta_\ell\, r_\ell(G),
+\qquad
+\bar{H}(F \cup G, P) \le \sum_{m \ge 1} \alpha_m\, r_m(F, P) + \sum_{\ell \ge 1} \beta_\ell\, r_\ell(G, P),
+\]
+where $r_m(H) = \frac{1}{m}\log_2 \chi_f(H^{\boxtimes m})$ and $r_m(H, P) = \frac{1}{m}H(H^{\boxtimes m}, P^{\otimes m})$, together with an analogous Shannon-capacity lower bound for arbitrary OR-products $G \OR H$. As consequences, we resolve subadditivity positively for two broad new families---every pair where at least one graph satisfies $R_0 = \log_2 \chi_f$, and every pair where both graphs attain their rate at the strong square ($m \le 2$, including $C_5$, all Paley graphs, and all self-complementary vertex-transitive graphs)---and exhibit an explicit pair $(\Cay(\mathbb{Z}_{13}, H_1 \cup H_2), C_5)$ where a mixed caterpillar forest strictly improves over all pure $(1, \infty)$ and $(2, 2)$ bounds.
+
+On the structural and negative side, we prove that Lov\'asz's $\bar{\vartheta}$ and Haemers's $\minrk_{\mathbb{F}}$ are universally submultiplicative under graph union (so $\bar{\vartheta}$ can never certify a counterexample), determine the exact independence numbers $\alpha((C_5 \OR C_5)^{\boxtimes k}) = 4 \cdot 5^{k-1}$ for all $k \ge 1$---yielding an explicit $25$-vertex graph whose Shannon capacity $\Theta = 5$ is attained at no finite power and showing that finite-block submultiplicativity fails at every even block length $k = 2m$, with Paley violation ratio reaching $4.04$ at $P_{101}$ and $\ge 2 - o(1)$ asymptotically---and prove that every forest-factorized bound on $C_5^{\vee s}$ is capped at $5 \cdot 2^{s-2}$ versus the conjectured $5^{s/2}$, isolating $C_5^{\vee 3}$ as the sharpest concrete test case for the open problem.
+\end{abstract}
+
+\IEEEpeerreviewmaketitle
+
+\section{Introduction}
+
+\IEEEPARstart{A}{mong} the most versatile tools in zero-error information theory and extremal combinatorics is the subadditivity of K\"orner's graph entropy~\cite{Korner73}: for any two finite simple graphs $F, G$ on the same vertex set $V$ and any probability distribution $P \in \Delta(V)$,
+\begin{equation}\label{eq:korner-subadd}
+H(F \cup G, P) \;\le\; H(F, P) + H(G, P),
+\end{equation}
+where $F \cup G = (V, E(F) \cup E(G))$ denotes the edge union. Inequality~\eqref{eq:korner-subadd} underpins information-theoretic lower bounds in perfect hashing and graph covering~\cite{KornerMarton88,Simonyi95}, and its equality case for $G = \overline{F}$ led Csisz\'ar, K\"orner, Lov\'asz, Marton, and Simonyi~\cite{CKLMS90} to their celebrated characterization of perfect graphs via entropy splitting (extended to perfect couples in~\cite{KST92}; see also the surveys~\cite{Simonyi95,Simonyi01}).
+
+Operationally, $H(G, P)$ governs variable-length zero-error source coding under the \emph{co-normal} (or OR) product $G^{\vee k}$, whose maximum over $P \in \Delta(V)$ is $\log_2 \chi_f(G)$~\cite{McEliecePosner71,Korner73}. Because the OR-product distributes cleanly over edge union,
+\[
+(F \cup G)^{\vee k} \;=\; F^{\vee k} \cup G^{\vee k},
+\]
+the product of proper colorings of $F^{\vee k}$ and $G^{\vee k}$ properly colors $(F \cup G)^{\vee k}$, making~\eqref{eq:korner-subadd} essentially immediate.
+
+In zero-error source coding with decoder side information, however, the operational graph power is the \emph{strong} (or AND/normal) product $G^{\boxtimes k}$~\cite{Witsenhausen76,KornerLongo73,AlonOrlitsky96}. Its unweighted asymptotic rate is Witsenhausen's zero-error rate~\cite{Witsenhausen76}
+\begin{equation}\label{eq:witsenhausen}
+R_0(G) \;:=\; \lim_{k \to \infty} \frac{1}{k}\log_2 \chi(G^{\boxtimes k}) \;=\; \inf_{k \ge 1} \frac{1}{k}\log_2 \chi(G^{\boxtimes k}),
+\end{equation}
+with asymptotic chromatic number $\chi_\infty(G) := 2^{R_0(G)}$, and its probabilistic counterpart is the \emph{complementary graph entropy} $\bar{H}(G, P)$~\cite{KornerLongo73,Marton93,AlonOrlitsky96,TNKR09}. Unlike the OR-product, the strong product does \emph{not} distribute over graph union: for every $k \ge 2$, $(F \cup G)^{\boxtimes k}$ strictly contains $F^{\boxtimes k} \cup G^{\boxtimes k}$ whenever $F$ and $G$ have private edges, because two $k$-tuples can be adjacent via an $F$-edge in one coordinate and a $G$-edge in another. Consequently, naive product colorings fail to properly color $(F \cup G)^{\boxtimes k}$, and the fundamental question---whether
+\begin{equation}\label{eq:r0-subadd}
+R_0(F \cup G) \;\le\; R_0(F) + R_0(G)
+\qquad\text{and}\qquad
+\bar{H}(F \cup G, P) \;\le\; \bar{H}(F, P) + \bar{H}(G, P)
+\end{equation}
+hold for all finite simple graphs $F, G$ on a common vertex set $V$---remains open~\cite{KornerMarton88,Marton93,Simonyi95,KornerOrlitsky98}.
+
+Prior to this work,~\eqref{eq:r0-subadd} was known in only two narrow regimes: (i) the complementary case $G = \overline{F}$ ($F \cup \overline{F} = K_n$), which follows from Lov\'asz's sandwich inequality $\vartheta(F)\vartheta(\overline{F}) \ge n$~\cite{Lovasz79}, and (ii) pairs where \emph{both} $F$ and $G$ satisfy $R_0 = \log_2 \chi_f$ (such as perfect graphs), since $\chi_f(F \cup G) \le \chi_f(F)\chi_f(G)$. Note that recent progress on complementary graph entropy by Charpenay, Le Treust, and Roumy~\cite{CLR24} addresses additivity under the \emph{AND product} and \emph{disjoint union} (connecting to the asymptotic spectrum duality of Zuiddam~\cite{Zuiddam19} and Wigderson--Zuiddam~\cite{WigdersonZuiddam23}), which is orthogonal to the edge-union question~\eqref{eq:r0-subadd}.
+
+\subsection{Overview of Contributions}
+
+We attack~\eqref{eq:r0-subadd} from both sides, establishing a complete theory of \emph{forest-factorized} colorings and independent sets for strong powers of graph unions together with exact structural and finite-block barriers.
+
+\begin{enumerate}
+\item \textbf{Spectral/algebraic barriers and OR-product reduction (Section~\ref{sec:prelim}).}
+We observe that Lov\'asz's $\bar{\vartheta}$ and Haemers's $\minrk_{\mathbb{F}}$ satisfy $\vartheta(\overline{F \cup G}) \le \vartheta(\overline{F})\vartheta(\overline{G}) \le \chi_\infty(F)\chi_\infty(G)$ and $\minrk_{\mathbb{F}}(\overline{F \cup G}) \le \minrk_{\mathbb{F}}(\overline{F})\minrk_{\mathbb{F}}(\overline{G})$ universally (Proposition~\ref{prop:theta-minrk}), so any counterexample to~\eqref{eq:r0-subadd} must exhibit a strict Lov\'asz gap $\vartheta(\overline{F \cup G}) < \chi_\infty(F \cup G)$. Expressing the OR-product $G \OR H$ as an edge union of independent-set blowups shows that~\eqref{eq:r0-subadd} implies $\chi_\infty(G \OR H) \le \chi_\infty(G)\chi_\infty(H)$ for all graphs and supermultiplicativity $\Theta(G \OR H) \ge \Theta(G)\Theta(H)$ for all vertex-transitive graphs (Proposition~\ref{prop:or-reduction}).
+
+\item \textbf{Exact Berge-hyperforest characterization (Section~\ref{sec:forest-char}).}
+For any $s \ge 2$ graphs $G_1, \dots, G_s$ on $V$ with private edges and coordinate partitions $\mathcal{P}_1, \dots, \mathcal{P}_s$ of $[K]$, we prove that block-factorized intersections of independent sets $I_B \in \mathcal{I}(G_j^{\boxtimes |B|})$ are universally independent in $(G_1 \cup \dots \cup G_s)^{\boxtimes K}$ \emph{if and only if} the incidence bipartite graph $\mathcal{I}(\mathcal{H})$ of $\mathcal{H} = ([K], \bigsqcup_{j=1}^s \mathcal{P}_j)$ is acyclic (Theorem~\ref{thm:hyperforest}). When $s = 2$, this reduces to acyclicity of the bipartite incidence multigraph $\mathcal{B}(\mathcal{F}, \mathcal{G})$, imposing the exact Euler budget $|\mathcal{F}| + |\mathcal{G}| \ge K + 1$.
+
+\item \textbf{Complete Euler--forest coloring bound (Section~\ref{sec:euler-forest}).}
+Pairing Theorem~\ref{thm:hyperforest} with a constructive Bipartite Forest Realization Lemma (Lemma~\ref{lem:realize}), fractional coverings, and $S_K$-averaged typical-set colorings via Jensen's inequality, we prove Theorem~\ref{thm:euler-forest}: for every pair of finitely supported probability distributions $\alpha, \beta$ on $\mathbb{Z}_{\ge 1}$ satisfying $\sum_{m} \alpha_m/m + \sum_{\ell} \beta_\ell/\ell \ge 1$,
+\begin{align*}
+R_0(F \cup G) &\;\le\; \sum_{m \ge 1} \alpha_m r_m(F) + \sum_{\ell \ge 1} \beta_\ell r_\ell(G),\\
+\bar{H}(F \cup G, P) &\;\le\; \sum_{m \ge 1} \alpha_m r_m(F, P) + \sum_{\ell \ge 1} \beta_\ell r_\ell(G, P),
+\end{align*}
+and for arbitrary (not necessarily vertex-transitive) graphs $G, H$,
+\[
+\Theta(G \OR H) \;\ge\; \prod_{m \ge 1} \alpha(G^{\boxtimes m})^{\alpha_m / m} \cdot \prod_{\ell \ge 1} \alpha(H^{\boxtimes \ell})^{\beta_\ell / \ell}.
+\]
+
+\item \textbf{New subadditive families and strict caterpillar separation (Section~\ref{sec:corollaries}).}
+Specializing Theorem~\ref{thm:euler-forest} to $(\delta_1, \delta_\ell)$ yields one-sided $\chi_f$-tightness (Corollary~\ref{cor:one-sided}), resolving~\eqref{eq:r0-subadd} whenever \emph{at least one} graph satisfies $R_0 = \log_2 \chi_f$ (e.g., perfect graphs or Kneser graphs $KG(n, k)$). Specializing to $(\delta_2, \delta_2)$ via an interlaced path forest yields \emph{strong-square subadditivity} (Corollary~\ref{cor:square}):
+\[
+\chi_\infty(F \cup G) \;\le\; \chi_f(F^{\boxtimes 2})^{1/2}\,\chi_f(G^{\boxtimes 2})^{1/2},
+\qquad
+\Theta(G \OR H) \;\ge\; \alpha(G^{\boxtimes 2})^{1/2}\,\alpha(H^{\boxtimes 2})^{1/2},
+\]
+resolving~\eqref{eq:r0-subadd} for all pairs of strong-square-tight graphs (including $C_5$, all Paley graphs $P_q$, all self-complementary vertex-transitive graphs, and their independent-set blowups and isomorphic disjoint unions). Furthermore, for $F = \Cay(\mathbb{Z}_{13}, H_1 \cup H_2)$ (complement of the cubic-residue Cayley graph on $\mathbb{Z}_{13}$) and $G = C_5$, the mixed caterpillar distribution $(\delta_3, \frac{1}{3}\delta_1 + \frac{2}{3}\delta_2)$ strictly beats all three pure bounds $r_1(F)+R_0(C_5)$, $R_0(F)+r_1(C_5)$, and $r_2(F)+r_2(C_5)$ (Theorem~\ref{thm:caterpillar}).
+
+\item \textbf{Exact all-powers formula for $C_5 \OR C_5$ and finite-block violation (Section~\ref{sec:exact-powers}).}
+Combining our staggered path codes with the Rosenfeld--Hales fractional clique-slice inequality~\cite{Rosenfeld67,Hales73}, we determine the exact independence numbers
+\[
+\alpha\big((C_5 \OR C_5)^{\boxtimes k}\big) \;=\; 4 \cdot 5^{k-1} \qquad \text{for all } k \ge 1
+\]
+(Theorem~\ref{thm:c5-exact}). Thus $C_5 \OR C_5$ is an explicit $25$-vertex graph whose Shannon capacity $\Theta = 5$ is never achieved at any finite power. Moreover, for every self-complementary vertex-transitive graph $G$ on $q$ vertices, finite-block submultiplicativity fails at every even block length $k = 2m$ by factor at least $q/\alpha(G)^2$, reaching $4.04$ for Paley $P_{101}$ and $\ge 2 - o(1)$ for all primes $q \equiv 1 \pmod 4$ via Hanson--Petridis~\cite{HansonPetridis21} (Theorem~\ref{thm:paley-violation}).
+
+\item \textbf{Exponential forest barrier on $C_5^{\vee s}$ and the $C_5^{\vee 3}$ frontier (Section~\ref{sec:c5-barrier}).}
+For the $s$-fold OR-power $C_5^{\vee s}$ ($s \ge 2$), every $s$-partite Berge-hyperforest independent set in $(C_5^{\vee s})^{\boxtimes K}$ has size at most $\frac{4}{5}(5 \cdot 2^{s-2})^K$, capping the forest rate at $5 \cdot 2^{s-2}$ versus the conjectured $5^{s/2}$ (Theorem~\ref{thm:c5-barrier}). For $s = 3$, even the general $2$-graph Euler--forest bound applied to $(C_5 \OR C_5) \OR C_5$ cannot exceed $10$, whereas Schrijver's bound satisfies $\vartheta'(C_5^{\vee 3}) = \vartheta(C_5^{\vee 3}) = 5\sqrt{5} \approx 11.18034$ and $\alpha((C_5^{\vee 3})^{\boxtimes 2}) \le 100 < 125$. Thus deciding whether $\Theta(C_5^{\vee 3}) = 5\sqrt{5}$ is the sharpest concrete test case for Witsenhausen-rate subadditivity.
+\end{enumerate}
+
+All finite computational checks (exact $\alpha(P_q)$ for $q \le 101$, exact $\alpha(F^{\boxtimes 2}) = 5$ for $F = \Cay(\mathbb{Z}_{13}, H_1 \cup H_2)$, staggered-code verification, and $C_5^{\vee 3}$ local optimality) are reproducible via a self-contained Python script in the public repository.
+
+\section{Preliminaries and Classical Spectral/Algebraic Barriers}\label{sec:prelim}
+
+Throughout, graphs are finite, undirected, and simple ($G = (V, E)$, $|V| = n \ge 1$). We write $u \sim_G v$ for adjacency, $\overline{G}$ for the complement, $\mathcal{I}(G)$ for the family of independent sets, $\alpha(G)$ for the independence number, $\chi(G)$ for the chromatic number, and $\chi_f(G)$ for the fractional chromatic number:
+\[
+\chi_f(G) \;:=\; \min\left\{\sum_{I \in \mathcal{I}(G)} \lambda_I : \lambda_I \ge 0,\; \sum_{I \ni v} \lambda_I \ge 1\;\; \forall v \in V\right\}.
+\]
+For graphs $G$ and $H$, their \emph{strong product} $G \boxtimes H$ on $V(G) \times V(H)$ joins distinct $(u_1, v_1)$ and $(u_2, v_2)$ iff ($u_1 = u_2$ or $u_1 \sim_G u_2$) and ($v_1 = v_2$ or $v_1 \sim_H v_2$). Their \emph{co-normal (OR) product} $G \OR H$ on $V(G) \times V(H)$ joins distinct $(u_1, v_1)$ and $(u_2, v_2)$ iff $u_1 \sim_G u_2$ or $v_1 \sim_H v_2$. These products are dual under complementation: $\overline{G \boxtimes H} = \overline{G} \OR \overline{H}$ and $\overline{G \OR H} = \overline{G} \boxtimes \overline{H}$. We write $G^{\boxtimes k}$ and $G^{\vee k}$ for $k$-fold strong and OR powers, respectively, and $\Theta(G) := \sup_{k \ge 1} \alpha(G^{\boxtimes k})^{1/k} = \lim_{k \to \infty} \alpha(G^{\boxtimes k})^{1/k}$ for Shannon capacity~\cite{Shannon56}.
+
+For $m \ge 1$, define the $m$-block fractional rate
+\[
+r_m(H) \;:=\; \frac{1}{m}\log_2 \chi_f(H^{\boxtimes m}).
+\]
+Because $m \mapsto \chi_f(H^{\boxtimes m})$ is submultiplicative and Lov\'asz's greedy covering inequality~\cite{Lovasz75} gives $\chi_f(K) \le \chi(K) \le \lceil \chi_f(K)(1 + \ln |V(K)|) \rceil$ for every graph $K$, Fekete's lemma yields
+\begin{equation}\label{eq:r0-frac}
+R_0(H) \;=\; \inf_{m \ge 1} r_m(H) \;=\; \lim_{m \to \infty} r_m(H), \qquad \chi_\infty(H) \;=\; 2^{R_0(H)}.
+\end{equation}
+If $H$ is vertex-transitive on $n$ vertices, then $H^{\boxtimes m}$ is vertex-transitive on $n^m$ vertices, so $\chi_f(H^{\boxtimes m}) = n^m / \alpha(H^{\boxtimes m})$ and therefore $\chi_\infty(H) = n / \Theta(H)$.
+
+For a probability distribution $P \in \Delta(V)$ with support $V_0 := \supp(P)$, K\"orner's graph entropy~\cite{Korner73} is $H(G, P) = \min_{X \in W \in \mathcal{I}(G)} I(X; W)$, where $X \sim P$. By the convex-corner characterization of Csisz\'ar--K\"orner--Lov\'asz--Marton--Simonyi~\cite{CKLMS90},
+\begin{equation}\label{eq:vp-char}
+H(G, P) \;=\; \min_{a \in \VP(G[V_0])} \sum_{v \in V_0} P(v)\log_2 \frac{1}{a_v},
+\end{equation}
+where $\VP(H) := \operatorname{conv}\{\ind{I} : I \in \mathcal{I}(H)\}$ is the vertex packing polytope of $H$. Set $r_m(H, P) := \frac{1}{m}H(H^{\boxtimes m}, P^{\otimes m})$. The \emph{complementary graph entropy} $\bar{H}(G, P)$~\cite{KornerLongo73,Marton93,AlonOrlitsky96} admits two equivalent standard definitions:
+\begin{align}
+\bar{H}(G, P) &\;=\; \lim_{\varepsilon \to 0^+} \limsup_{K \to \infty} \frac{1}{K}\log_2 \min\big\{\chi(G^{\boxtimes K}[U]) : U \subseteq V^K,\; P^{\otimes K}(U) \ge 1 - \varepsilon\big\} \label{eq:hbar-typ}\\
+&\;=\; \lim_{K \to \infty} \frac{1}{K} H_\chi(G^{\boxtimes K}, P^{\otimes K}) \;=\; \inf_{K \ge 1} \frac{1}{K} H_\chi(G^{\boxtimes K}, P^{\otimes K}), \label{eq:hbar-chi}
+\end{align}
+where $H_\chi(H, Q) := \min\{H(c(X)) : c \text{ proper coloring of } H,\; X \sim Q\}$ is the chromatic entropy~\cite{AlonOrlitsky96}.
+
+\begin{lemma}\label{lem:hbar-inf}
+For every finite simple graph $G$ on $V$ and every $P \in \Delta(V)$,
+\[
+\bar{H}(G, P) \;=\; \inf_{\ell \ge 1} r_\ell(G, P) \;=\; \lim_{\ell \to \infty} r_\ell(G, P).
+\]
+\end{lemma}
+
+\begin{IEEEproof}
+For any proper coloring $c$ of $G^{\boxtimes \ell}$, setting $W = c^{-1}(c(X^\ell)) \in \mathcal{I}(G^{\boxtimes \ell})$ gives $H(G^{\boxtimes \ell}, P^{\otimes \ell}) \le I(X^\ell; W) \le H(c(X^\ell))$, so $r_\ell(G, P) \le \frac{1}{\ell}H_\chi(G^{\boxtimes \ell}, P^{\otimes \ell})$. Conversely, because $E((G^{\boxtimes \ell})^{\boxtimes t}) \subseteq E((G^{\boxtimes \ell})^{\vee t})$ for every $t \ge 1$, every proper coloring of $(G^{\boxtimes \ell})^{\vee t}[U]$ properly colors $G^{\boxtimes (\ell t)}[U]$ on any $U \subseteq V^{\ell t}$; by K\"orner's coding theorem for OR-powers~\cite{Korner73}, this gives $\bar{H}(G, P) \le \frac{1}{\ell}H(G^{\boxtimes \ell}, P^{\otimes \ell}) = r_\ell(G, P)$ for all $\ell \ge 1$. Moreover, $\ell \mapsto H(G^{\boxtimes \ell}, P^{\otimes \ell})$ is subadditive via product couplings $(X_1, W_1) \times (X_2, W_2)$, so $\lim_{\ell \to \infty} r_\ell(G, P) = \inf_{\ell \ge 1} r_\ell(G, P) = \bar{H}(G, P)$.
+\end{IEEEproof}
+
+\subsection{Classical Barriers and Reduction to OR-Products}
+
+Before developing upper bounds, we note why standard spectral and algebraic relaxations cannot refute~\eqref{eq:r0-subadd}, and how~\eqref{eq:r0-subadd} governs OR-products. Recall that Lov\'asz's theta function~\cite{Lovasz79} satisfies $\vartheta(H) = \min \max_{v \in V} \langle c, u_v \rangle^{-2}$ over unit handles $c$ and orthonormal representations $\{u_v\}_{v \in V}$ of $H$ (unit vectors with $\langle u_i, u_j \rangle = 0$ whenever $i \neq j$ and $i \not\sim_H j$), and Haemers's minrank~\cite{Haemers79} over a field $\mathbb{F}$, $\minrk_{\mathbb{F}}(H)$, is the minimum rank of a matrix $M \in \mathbb{F}^{V \times V}$ fitting $H$ ($M_{vv} \neq 0$ for all $v$ and $M_{uv} = 0$ whenever $u \neq v$ and $u \not\sim_H v$).
+
+\begin{proposition}[Universal submultiplicativity of $\bar{\vartheta}$ and $\minrk$]\label{prop:theta-minrk}
+For all finite simple graphs $F, G$ on a common vertex set $V$ and every field $\mathbb{F}$,
+\begin{align}
+\vartheta(\overline{F \cup G}) &\;\le\; \vartheta(\overline{F})\,\vartheta(\overline{G}) \;\le\; \chi_\infty(F)\,\chi_\infty(G), \label{eq:theta-submult}\\
+\minrk_{\mathbb{F}}(\overline{F \cup G}) &\;\le\; \minrk_{\mathbb{F}}(\overline{F})\,\minrk_{\mathbb{F}}(\overline{G}). \label{eq:minrk-submult}
+\end{align}
+Consequently, any counterexample $(F, G)$ to $R_0(F \cup G) \le R_0(F) + R_0(G)$ must satisfy $\vartheta(\overline{F \cup G}) < \chi_\infty(F \cup G)$.
+\end{proposition}
+
+\begin{IEEEproof}
+Let $(\{u_v\}, c_1)$ and $(\{w_v\}, c_2)$ be optimal orthonormal representations achieving $\vartheta(\overline{F})$ and $\vartheta(\overline{G})$, respectively. Define unit vectors $z_v := u_v \otimes w_v$ and unit handle $c := c_1 \otimes c_2$. Whenever $i \neq j$ and $i \not\sim_{\overline{F \cup G}} j$, we have $i \sim_{F \cup G} j$, so either $i \sim_F j$ ($\langle u_i, u_j \rangle = 0$) or $i \sim_G j$ ($\langle w_i, w_j \rangle = 0$); in either case $\langle z_i, z_j \rangle = \langle u_i, u_j \rangle \langle w_i, w_j \rangle = 0$. Thus $\{z_v\}$ is an orthonormal representation of $\overline{F \cup G}$, and $\langle c, z_v \rangle^{-2} = \langle c_1, u_v \rangle^{-2}\langle c_2, w_v \rangle^{-2} \le \vartheta(\overline{F})\vartheta(\overline{G})$ for every $v \in V$. Taking the maximum over $v$ gives the first inequality of~\eqref{eq:theta-submult}. For the second, $\overline{H^{\boxtimes k}} = (\overline{H})^{\vee k}$, and Lov\'asz's OR-product multiplicativity~\cite{Lovasz79,Knuth94} with the sandwich theorem yields $\vartheta(\overline{H})^k = \vartheta(\overline{H^{\boxtimes k}}) \le \chi(H^{\boxtimes k})$, hence $\vartheta(\overline{H}) \le \chi_\infty(H)$.
+
+For~\eqref{eq:minrk-submult}, if $M_1$ fits $\overline{F}$ and $M_2$ fits $\overline{G}$ over $\mathbb{F}$, their entrywise (Hadamard) product $M_1 \circ M_2$ has nonzero diagonal, vanishes on $E(F) \cup E(G) = E(F \cup G)$, and is a principal submatrix of $M_1 \otimes M_2$, so $\operatorname{rank}_{\mathbb{F}}(M_1 \circ M_2) \le \operatorname{rank}_{\mathbb{F}}(M_1)\operatorname{rank}_{\mathbb{F}}(M_2)$.
+\end{IEEEproof}
+
+For a graph $G$ and integer $m \ge 1$, let $G[\overline{K_m}]$ denote the independent-set blowup on $V(G) \times [m]$ with $(u_1, a_1) \sim (u_2, a_2) \iff u_1 \sim_G u_2$.
+
+\begin{proposition}[OR-product reduction]\label{prop:or-reduction}
+For all finite simple graphs $G, H$ and integers $k, m \ge 1$,
+\[
+\chi\big((G[\overline{K_m}])^{\boxtimes k}\big) \;=\; \chi(G^{\boxtimes k})
+\qquad\text{and}\qquad
+\chi_f\big((G[\overline{K_m}])^{\boxtimes k}\big) \;=\; \chi_f(G^{\boxtimes k}).
+\]
+Writing $G \OR H = F \cup G'$ on $V(G) \times V(H)$ with $F = G[\overline{K_{|V(H)|}}]$ and $G' = \overline{K_{|V(G)|}}[H]$, Witsenhausen-rate subadditivity~\eqref{eq:r0-subadd} implies $\chi_\infty(G \OR H) \le \chi_\infty(G)\chi_\infty(H)$ for all $G, H$, and hence $\Theta(G \OR H) \ge \Theta(G)\Theta(H)$ for all vertex-transitive graphs $G, H$.
+\end{proposition}
+
+\begin{IEEEproof}
+Since $G^{\boxtimes k}$ is an induced subgraph of $(G[\overline{K_m}])^{\boxtimes k}$, both $\chi$ and $\chi_f$ can only increase under blowup. Conversely, if $I \in \mathcal{I}(G^{\boxtimes k})$, then $\tilde{I} := \{((u_1, a_1), \dots, (u_k, a_k)) : (u_1, \dots, u_k) \in I\}$ is independent in $(G[\overline{K_m}])^{\boxtimes k}$: two distinct tuples with identical $G$-projections differ in some blowup coordinate $a_i \neq b_i$ where $(u_i, a_i) \not\sim (u_i, b_i)$, while distinct $G$-projections are non-adjacent in some coordinate $u_i \not\sim_G v_i$. Pulling back any proper (or fractional) coloring of $G^{\boxtimes k}$ along the projection therefore properly colors $(G[\overline{K_m}])^{\boxtimes k}$ with identical cost. Thus $\chi_\infty(F) = \chi_\infty(G)$ and $\chi_\infty(G') = \chi_\infty(H)$, and since $G \OR H$ is vertex-transitive whenever $G$ and $H$ are, $\chi_\infty = |V|/\Theta$ converts $\chi_\infty(G \OR H) \le \chi_\infty(G)\chi_\infty(H)$ into $\Theta(G \OR H) \ge \Theta(G)\Theta(H)$.
+\end{IEEEproof}
+
+\section{Exact Berge-Hyperforest Characterization of Block-Factorized Independence}\label{sec:forest-char}
+
+Let $s \ge 2$, let $G_1, \dots, G_s$ be simple graphs on a common vertex set $V$, and let $\mathcal{P}_1, \dots, \mathcal{P}_s$ be partitions of $[K] = \{1, \dots, K\}$ into nonempty blocks. Given a choice of independent sets $I_B \in \mathcal{I}(G_j^{\boxtimes |B|})$ for every $j \in [s]$ and $B \in \mathcal{P}_j$, we call
+\begin{equation}\label{eq:block-fact}
+S(\{I_B\}) \;:=\; \big\{\mathbf{v} \in V^K : \forall j \in [s],\; \forall B \in \mathcal{P}_j,\; \mathbf{v}_B \in I_B\big\}
+\end{equation}
+a \emph{block-factorized set} with respect to $(\mathcal{P}_1, \dots, \mathcal{P}_s)$, where $\mathbf{v}_B := (v_k)_{k \in B}$.
+
+Consider the hypergraph $\mathcal{H} = ([K], \bigsqcup_{j=1}^s \mathcal{P}_j)$ (where blocks from distinct partitions are kept as distinct tagged hyperedges $(j, B)$). Its \emph{incidence bipartite graph} $\mathcal{I}(\mathcal{H})$ is the simple bipartite graph on vertex set $[K] \sqcup \bigsqcup_{j=1}^s \mathcal{P}_j$ with an edge joining $k \in [K]$ to $(j, B)$ whenever $k \in B$. We say $\mathcal{H}$ is a \emph{Berge hyperforest} if $\mathcal{I}(\mathcal{H})$ is acyclic. For $s = 2$ ($\mathcal{P}_1 = \mathcal{F}$, $\mathcal{P}_2 = \mathcal{G}$), every coordinate $k \in [K]$ has degree $2$ in $\mathcal{I}(\mathcal{H})$; contracting each $k \in [K]$ into an edge joining the unique $S_r \in \mathcal{F}$ and $T_s \in \mathcal{G}$ containing $k$ yields the \emph{bipartite incidence multigraph} $\mathcal{B}(\mathcal{F}, \mathcal{G})$ (where $|S_r \cap T_s| \ge 2$ creates parallel edges, i.e., a $2$-cycle), which is a simple forest if and only if $\mathcal{I}(\mathcal{H})$ is acyclic.
+
+\begin{theorem}[Berge-hyperforest characterization of universal independence]\label{thm:hyperforest}
+Let $s \ge 2$, let $G_1, \dots, G_s$ be simple graphs on $V$, and let $\mathcal{P}_1, \dots, \mathcal{P}_s$ be partitions of $[K]$ into nonempty blocks.
+\begin{enumerate}
+\item[(a)] \textbf{Sufficiency (arbitrary $G_1, \dots, G_s$):} If $\mathcal{I}(\mathcal{H})$ is acyclic, then for every choice of independent sets $I_B \in \mathcal{I}(G_j^{\boxtimes |B|})$ ($j \in [s]$, $B \in \mathcal{P}_j$), the block-factorized set $S(\{I_B\})$ is an independent set of $(G_1 \cup \dots \cup G_s)^{\boxtimes K}$.
+\item[(b)] \textbf{Necessity (graphs with private edges):} Suppose that for every $j \in [s]$ there exists a private edge $e_j \in E(G_j) \setminus \bigcup_{\ell \neq j} E(G_\ell)$. If $S(\{I_B\}) \in \mathcal{I}((G_1 \cup \dots \cup G_s)^{\boxtimes K})$ for every choice of $I_B \in \mathcal{I}(G_j^{\boxtimes |B|})$, then $\mathcal{I}(\mathcal{H})$ is acyclic.
+\item[(c)] \textbf{Euler budget:} Whenever $\mathcal{I}(\mathcal{H})$ is acyclic,
+\begin{equation}\label{eq:euler-budget}
+\sum_{j=1}^s \sum_{B \in \mathcal{P}_j} (|B| - 1) \;\le\; K - 1.
+\end{equation}
+In particular, for $s = 2$ ($\mathcal{F} = \{S_1, \dots, S_p\}$, $\mathcal{G} = \{T_1, \dots, T_q\}$), acyclicity of $\mathcal{B}(\mathcal{F}, \mathcal{G})$ forces $p + q \ge K + 1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{IEEEproof}
+\textbf{(a)} Assume $\mathcal{I}(\mathcal{H})$ is acyclic, and suppose for contradiction that distinct $\mathbf{u}, \mathbf{v} \in S(\{I_B\})$ are adjacent in $(G_1 \cup \dots \cup G_s)^{\boxtimes K}$. Let $D := \{k \in [K] : u_k \neq v_k\} \neq \emptyset$, and let $\mathcal{U} := \{(j, B) : j \in [s],\, B \in \mathcal{P}_j,\, B \cap D \neq \emptyset\}$. Orient edges of the induced subgraph of $\mathcal{I}(\mathcal{H})$ on $D \sqcup \mathcal{U}$ as follows:
+\begin{itemize}
+\item For each $k \in D$, since $\mathbf{u} \sim_{(G_1 \cup \dots \cup G_s)^{\boxtimes K}} \mathbf{v}$, there exists at least one $j \in [s]$ with $u_k \sim_{G_j} v_k$. Choose one such $j$, let $B \in \mathcal{P}_j$ be the unique block containing $k$ (so $(j, B) \in \mathcal{U}$), and orient the edge between $k$ and $(j, B)$ as $k \to (j, B)$.
+\item For each $(j, B) \in \mathcal{U}$, we have $\mathbf{u}_B \neq \mathbf{v}_B$ and both lie in $I_B \in \mathcal{I}(G_j^{\boxtimes |B|})$, so $\mathbf{u}_B \not\sim_{G_j^{\boxtimes |B|}} \mathbf{v}_B$. Hence there exists $k \in B \cap D$ with $u_k \not\sim_{G_j} v_k$; choose one such $k$ and orient the edge between $(j, B)$ and $k$ as $(j, B) \to k$.
+\end{itemize}
+No undirected edge $\{k, (j, B)\}$ can receive both orientations, since $k \to (j, B)$ requires $u_k \sim_{G_j} v_k$ whereas $(j, B) \to k$ requires $u_k \not\sim_{G_j} v_k$. Thus we obtain a finite nonempty directed subgraph of $\mathcal{I}(\mathcal{H})$ in which every vertex has out-degree at least $1$. Walking forward until a vertex repeats produces a directed cycle of length at least $4$ (as $\mathcal{I}(\mathcal{H})$ is simple and bipartite), whose underlying undirected cycle contradicts acyclicity of $\mathcal{I}(\mathcal{H})$.
+
+\textbf{(b)} Suppose $\mathcal{I}(\mathcal{H})$ contains a simple cycle
+\[
+C \;=\; \big(k_1,\, (j_1, B_1),\, k_2,\, (j_2, B_2),\, \dots,\, k_r,\, (j_r, B_r),\, k_1\big)
+\]
+of length $2r \ge 4$, with distinct coordinates $k_1, \dots, k_r \in [K]$ and distinct tagged blocks $(j_1, B_1), \dots, (j_r, B_r)$. Indices are read modulo $r$. Because $k_t \in B_{t-1} \cap B_t$ and $\mathcal{P}_{j_t}$ is a partition of $[K]$, consecutive blocks cannot belong to the same partition: $j_{t-1} \neq j_t$ for all $t \in [r]$. Fix an arbitrary vertex $w_0 \in V$ and a private edge $e_j = \{a_j, b_j\} \in E(G_j) \setminus \bigcup_{\ell \neq j} E(G_\ell)$ for each $j \in [s]$. Define $\mathbf{u}, \mathbf{v} \in V^K$ by
+\[
+(u_{k_t}, v_{k_t}) \;:=\; (a_{j_{t-1}}, b_{j_{t-1}}) \quad (t = 1, \dots, r),
+\qquad
+u_k = v_k := w_0 \quad (k \notin \{k_1, \dots, k_r\}).
+\]
+Then $\mathbf{u} \neq \mathbf{v}$ (since $a_{j_r} \neq b_{j_r}$), and at every coordinate $k_t$ we have $u_{k_t} \sim_{G_{j_{t-1}}} v_{k_t}$ while $u_k = v_k$ elsewhere, so $\mathbf{u} \sim_{(G_1 \cup \dots \cup G_s)^{\boxtimes K}} \mathbf{v}$. Set $I_B := \{\mathbf{u}_B, \mathbf{v}_B\}$ for every $j \in [s]$ and $B \in \mathcal{P}_j$. We verify $I_B \in \mathcal{I}(G_\ell^{\boxtimes |B|})$ for every $\ell \in [s]$ and $B \in \mathcal{P}_\ell$:
+\begin{itemize}
+\item If $B \cap \{k_1, \dots, k_r\} = \emptyset$, then $\mathbf{u}_B = \mathbf{v}_B$, so $|I_B| = 1$.
+\item If $(\ell, B) = (j_t, B_t)$ lies on $C$, then $k_t \in B_t$, and $(u_{k_t}, v_{k_t}) = (a_{j_{t-1}}, b_{j_{t-1}})$ is a private edge of $G_{j_{t-1}}$ with $j_{t-1} \neq j_t = \ell$, hence a non-edge of $G_\ell$; thus $\mathbf{u}_B \not\sim_{G_\ell^{\boxtimes |B|}} \mathbf{v}_B$.
+\item If $(\ell, B)$ is not on $C$ and $k_t \in B$, then since $k_t \in B_{t-1} \in \mathcal{P}_{j_{t-1}}$ and $(\ell, B) \neq (j_{t-1}, B_{t-1})$, the partition property of $\mathcal{P}_{j_{t-1}}$ forces $\ell \neq j_{t-1}$. Again $(u_{k_t}, v_{k_t})$ is a non-edge of $G_\ell$, so $\mathbf{u}_B \not\sim_{G_\ell^{\boxtimes |B|}} \mathbf{v}_B$.
+\end{itemize}
+Hence $\mathbf{u}, \mathbf{v} \in S(\{I_B\})$ are adjacent in $(G_1 \cup \dots \cup G_s)^{\boxtimes K}$, violating universal independence.
+
+\textbf{(c)} The bipartite graph $\mathcal{I}(\mathcal{H})$ has $K + \sum_{j=1}^s |\mathcal{P}_j|$ vertices and $\sum_{j=1}^s \sum_{B \in \mathcal{P}_j} |B| = sK$ edges. Being a nonempty forest (since $K \ge 1$), it satisfies $|E| \le |V| - 1$, i.e., $sK \le K + \sum_{j=1}^s |\mathcal{P}_j| - 1$, which rearranges to~\eqref{eq:euler-budget}. For $s = 2$, this is $(K - p) + (K - q) \le K - 1$, i.e., $p + q \ge K + 1$.
+\end{IEEEproof}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  scale=0.88, transform shape,
+  fnode/.style={circle,draw=blue!70!black,fill=blue!10,thick,minimum size=20pt,inner sep=1pt,font=\footnotesize},
+  gnode/.style={rectangle,rounded corners=2pt,draw=red!70!black,fill=red!10,thick,minimum width=22pt,minimum height=17pt,inner sep=2pt,font=\footnotesize},
+  elbl/.style={font=\scriptsize,fill=white,inner sep=1pt}
+]
+% Left: Path forest (m=l=2, K=5)
+\node[font=\small\bfseries] at (3.5,2.2) {(a) Interlaced path forest ($K = 5,\; m = \ell = 2$)};
+\node[fnode] (f1) at (0,1.2) {$\{1\}$};
+\node[gnode] (g1) at (1.35,0.0) {$\{1,2\}$};
+\node[fnode] (f2) at (2.7,1.2) {$\{2,3\}$};
+\node[gnode] (g2) at (4.05,0.0) {$\{3,4\}$};
+\node[fnode] (f3) at (5.4,1.2) {$\{4,5\}$};
+\node[gnode] (g3) at (6.75,0.0) {$\{5\}$};
+\draw[thick] (f1) -- node[elbl] {$1$} (g1)
+             (g1) -- node[elbl] {$2$} (f2)
+             (f2) -- node[elbl] {$3$} (g2)
+             (g2) -- node[elbl] {$4$} (f3)
+             (f3) -- node[elbl] {$5$} (g3);
+\node[font=\scriptsize,align=center] at (3.37,-0.85) {$p = 3,\; q = 3,\; p+q = 6 = K+1$ (acyclic $\implies$ universally independent)};
+
+% Right: Blocking 4-cycle
+\begin{scope}[xshift=9.2cm]
+\node[font=\small\bfseries] at (2.2,2.2) {(b) Blocking $4$-cycle in $\mathcal{B}(\mathcal{F},\mathcal{G})$};
+\node[fnode] (cf1) at (0.8,1.2) {$S_1$};
+\node[fnode] (cf2) at (3.6,1.2) {$S_2$};
+\node[gnode] (cg1) at (0.8,0.0) {$T_1$};
+\node[gnode] (cg2) at (3.6,0.0) {$T_2$};
+\draw[thick,->,>=Latex,blue!75!black] (cf1) -- node[elbl,left=2pt] {$k_1 \in E(F){\setminus}E(G)$} (cg1);
+\draw[thick,->,>=Latex,red!75!black] (cg1) -- node[elbl,below=2pt] {$k_2 \in E(G){\setminus}E(F)$} (cf2);
+\draw[thick,->,>=Latex,blue!75!black] (cf2) -- node[elbl,right=2pt] {$k_3 \in E(F){\setminus}E(G)$} (cg2);
+\draw[thick,->,>=Latex,red!75!black] (cg2) -- node[elbl,above=2pt] {$k_4 \in E(G){\setminus}E(F)$} (cf1);
+\node[font=\scriptsize,align=center] at (2.2,-0.85) {Alternating private edges create an adjacent pair in $(F\cup G)^{\boxtimes K}$};
+\end{scope}
+\end{tikzpicture}
+\caption{The bipartite forest dichotomy of Theorem~\ref{thm:hyperforest} for $s = 2$: circles denote $\mathcal{F}$-blocks ($F$-constraints) and boxes denote $\mathcal{G}$-blocks ($G$-constraints). (a) The interlaced path forest achieving strong-square subadditivity ($m = \ell = 2$). (b) Any cycle in $\mathcal{B}(\mathcal{F},\mathcal{G})$ admits an alternating private-edge assignment violating universal independence.}
+\label{fig:forest-dichotomy}
+\end{figure}
+
+\section{The Complete Euler--Forest Coloring Theorem}\label{sec:euler-forest}
+
+We now show that the Euler budget $p + q \ge K + 1$ of Theorem~\ref{thm:hyperforest}(c) is not merely necessary, but \emph{constructively sufficient} to realize any prescribed block-size distributions as a simple bipartite forest.
+
+\begin{lemma}[Bipartite Forest Realization]\label{lem:realize}
+Let $p, q, K \ge 1$ and positive integers $d_1, \dots, d_p \ge 1$, $e_1, \dots, e_q \ge 1$ satisfy $\sum_{i=1}^p d_i = \sum_{j=1}^q e_j = K$ and $p + q \ge K + 1$. Then there exists a simple bipartite forest $\mathcal{B} = (\mathcal{F}, \mathcal{G}, [K])$ with vertex degrees $(d_1, \dots, d_p)$ on $\mathcal{F}$ and $(e_1, \dots, e_q)$ on $\mathcal{G}$.
+\end{lemma}
+
+\begin{IEEEproof}
+We induct on $K \ge 1$. For $K = 1$, necessarily $p = q = 1$ and $d_1 = e_1 = 1$, realized by a single edge. For $K \ge 2$:
+\begin{itemize}
+\item \textbf{Case 1:} $p + q \ge K + 2$ and there exist indices with $d_i = 1$ and $e_j = 1$. Since $K \ge 2$, we cannot have $p = 1$ (which would force $d_1 = K \ge 2$) or $q = 1$, so $p \ge 2$ and $q \ge 2$. Delete $d_i$ and $e_j$; the reduced sequences satisfy $p' = p - 1 \ge 1$, $q' = q - 1 \ge 1$, $K' = K - 1 \ge 1$, and $p' + q' = p + q - 2 \ge K' + 1$. By induction they realize a simple bipartite forest, and adding an isolated edge $(i, j)$ preserves simplicity and acyclicity.
+\item \textbf{Case 2:} Either $p + q = K + 1$ or one side contains no degree-$1$ vertex. It is impossible that all $d_i \ge 2$ and all $e_j \ge 2$, since that would imply $2p \le K$ and $2q \le K$, contradicting $p + q \ge K + 1$. By symmetry, assume some $e_{j_0} = 1$. If $p + q = K + 1$, then $q = 1$ would force $e_1 = K \ge 2$, so $q \ge 2$ and $p = K + 1 - q \le K - 1 < \sum_{i=1}^p d_i$, forcing some $d_{i_0} \ge 2$; if $p + q \ge K + 2$ and one side has no degree-$1$ vertex, it must be $\mathcal{F}$, so all $d_i \ge 2$ (and $p \le K/2 \implies q \ge K/2 + 2 \ge 3$). In either subcase, we have $q \ge 2$, $e_{j_0} = 1$, and $d_{i_0} \ge 2$. Delete $e_{j_0}$ and decrement $d_{i_0} \mapsto d_{i_0} - 1 \ge 1$, yielding $p' = p \ge 1$, $q' = q - 1 \ge 1$, $K' = K - 1 \ge 1$, and $p' + q' = p + q - 1 \ge K' + 1$. By induction the reduced sequences realize a simple bipartite forest; attaching the new leaf $j_0$ to $i_0$ preserves simplicity and acyclicity.
+\end{itemize}
+\end{IEEEproof}
+
+\begin{theorem}[Euler--forest coloring and capacity bounds]\label{thm:euler-forest}
+Let $\alpha = (\alpha_m)_{m \ge 1}$ and $\beta = (\beta_\ell)_{\ell \ge 1}$ be finitely supported probability distributions on $\mathbb{Z}_{\ge 1}$ satisfying the Euler--forest condition
+\begin{equation}\label{eq:euler-cond}
+\sum_{m \ge 1} \frac{\alpha_m}{m} + \sum_{\ell \ge 1} \frac{\beta_\ell}{\ell} \;\ge\; 1.
+\end{equation}
+Then:
+\begin{enumerate}
+\item[(a)] For all finite simple graphs $F, G$ on a common vertex set $V$,
+\begin{equation}\label{eq:euler-r0}
+R_0(F \cup G) \;\le\; \sum_{m \ge 1} \alpha_m\, r_m(F) + \sum_{\ell \ge 1} \beta_\ell\, r_\ell(G).
+\end{equation}
+\item[(b)] For all finite simple graphs $F, G$ on $V$ and every $P \in \Delta(V)$,
+\begin{equation}\label{eq:euler-hbar}
+\bar{H}(F \cup G, P) \;\le\; \sum_{m \ge 1} \alpha_m\, r_m(F, P) + \sum_{\ell \ge 1} \beta_\ell\, r_\ell(G, P).
+\end{equation}
+\item[(c)] For all finite simple graphs $G, H$ (not necessarily vertex-transitive),
+\begin{equation}\label{eq:euler-theta}
+\Theta(G \OR H) \;\ge\; \prod_{m \ge 1} \alpha(G^{\boxtimes m})^{\alpha_m / m} \cdot \prod_{\ell \ge 1} \alpha(H^{\boxtimes \ell})^{\beta_\ell / \ell}.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{IEEEproof}
+Let $M \ge 1$ be such that $\supp(\alpha), \supp(\beta) \subseteq \{1, \dots, M\}$. Note first that we may assume $\alpha$ and $\beta$ are \emph{rational} and satisfy~\eqref{eq:euler-cond} with \emph{strict} inequality: for any $\varepsilon \in (0, 1)$, the convex combination $(1 - \varepsilon)(\alpha, \beta) + \varepsilon(\delta_1, \delta_1)$ satisfies $\sum \alpha'_m/m + \sum \beta'_\ell/\ell \ge 1 + \varepsilon > 1$, so it can be perturbed arbitrarily closely to a rational pair in $\Delta([M])^2$ still satisfying strict inequality $> 1$, and all three right-hand sides are continuous on $\Delta([M])^2$.
+
+Fix such rational $(\alpha, \beta)$ with $\eta := \sum_{m=1}^M \alpha_m/m + \sum_{\ell=1}^M \beta_\ell/\ell - 1 > 0$. Choose an integer $K_0 \ge 1$ divisible by $m$ and $\ell$ times all denominators of $\alpha_m, \beta_\ell$ ($1 \le m, \ell \le M$). For every integer $t \ge \lceil 1/(\eta K_0) \rceil$, set $K := t K_0$, $p_m := K \alpha_m / m \in \mathbb{Z}_{\ge 0}$, $q_\ell := K \beta_\ell / \ell \in \mathbb{Z}_{\ge 0}$, $p := \sum_{m=1}^M p_m \ge 1$, and $q := \sum_{\ell=1}^M q_\ell \ge 1$. Then $\sum_m m p_m = \sum_\ell \ell q_\ell = K$ and
+\[
+p + q \;=\; K(1 + \eta) \;\ge\; K + 1.
+\]
+By Lemma~\ref{lem:realize}, there exists a simple bipartite forest $\mathcal{B} = (\mathcal{F}, \mathcal{G}, [K])$ whose $\mathcal{F}$-blocks $S_1, \dots, S_p$ have sizes $d_1, \dots, d_p$ (with $p_m$ blocks of size $m$) and whose $\mathcal{G}$-blocks $T_1, \dots, T_q$ have sizes $e_1, \dots, e_q$ (with $q_\ell$ blocks of size $\ell$).
+
+\textbf{Proof of (a).} For each $m \in [M]$, let $\lambda^{(m)}$ be an optimal fractional coloring of $F^{\boxtimes m}$ of total weight $\chi_f(F^{\boxtimes m})$, and let $\mu^{(\ell)}$ be an optimal fractional coloring of $G^{\boxtimes \ell}$ of total weight $\chi_f(G^{\boxtimes \ell})$. For each $\mathbf{I} = (I_1, \dots, I_p) \in \prod_{r=1}^p \mathcal{I}(F^{\boxtimes d_r})$ and $\mathbf{J} = (J_1, \dots, J_q) \in \prod_{s=1}^q \mathcal{I}(G^{\boxtimes e_s})$, Theorem~\ref{thm:hyperforest}(a) certifies that
+\[
+S_{\mathbf{I}, \mathbf{J}} \;:=\; \big\{\mathbf{v} \in V^K : \forall r,\, \mathbf{v}_{S_r} \in I_r \text{ and } \forall s,\, \mathbf{v}_{T_s} \in J_s\big\}
+\]
+is an independent set of $(F \cup G)^{\boxtimes K}$. Assigning weight $\prod_{r=1}^p \lambda^{(d_r)}_{I_r} \cdot \prod_{s=1}^q \mu^{(e_s)}_{J_s}$ to $S_{\mathbf{I}, \mathbf{J}}$ covers every $\mathbf{v} \in V^K$ with total weight
+\[
+\prod_{r=1}^p \left(\sum_{I_r \ni \mathbf{v}_{S_r}} \lambda^{(d_r)}_{I_r}\right) \cdot \prod_{s=1}^q \left(\sum_{J_s \ni \mathbf{v}_{T_s}} \mu^{(e_s)}_{J_s}\right) \;\ge\; 1,
+\]
+and has total weight $\prod_{r=1}^p \chi_f(F^{\boxtimes d_r}) \cdot \prod_{s=1}^q \chi_f(G^{\boxtimes e_s})$. Hence
+\begin{align*}
+\frac{1}{K}\log_2 \chi_f\big((F \cup G)^{\boxtimes K}\big)
+&\;\le\; \frac{1}{K}\sum_{m=1}^M p_m \log_2 \chi_f(F^{\boxtimes m}) + \frac{1}{K}\sum_{\ell=1}^M q_\ell \log_2 \chi_f(G^{\boxtimes \ell})\\
+&\;=\; \sum_{m=1}^M \alpha_m r_m(F) + \sum_{\ell=1}^M \beta_\ell r_\ell(G).
+\end{align*}
+Letting $t \to \infty$ (and invoking~\eqref{eq:r0-frac}) proves~\eqref{eq:euler-r0}.
+
+\textbf{Proof of (b).} Restrict $V$ to $V_0 := \supp(P)$, so $P(v) > 0$ for all $v \in V_0$. By~\eqref{eq:vp-char}, for each $m \in [M]$ choose an optimizer $a^{(m)} = \sum_{I \in \mathcal{I}(F[V_0]^{\boxtimes m})} \lambda^{(m)}_I \ind{I} \in \VP(F[V_0]^{\boxtimes m})$ ($\lambda^{(m)}_I \ge 0$, $\sum_I \lambda^{(m)}_I = 1$) achieving $H(F^{\boxtimes m}, P^{\otimes m})$, and similarly $b^{(\ell)} = \sum_{J \in \mathcal{I}(G[V_0]^{\boxtimes \ell})} \mu^{(\ell)}_J \ind{J}$ achieving $H(G^{\boxtimes \ell}, P^{\otimes \ell})$. Because $P^{\otimes m}(\mathbf{x}) > 0$ on $V_0^m$ and the minima are finite, every coordinate $a^{(m)}_{\mathbf{x}}$ and $b^{(\ell)}_{\mathbf{y}}$ is strictly positive, so
+\[
+C_{P, M} \;:=\; \max_{1 \le m, \ell \le M} \max\left(\max_{\mathbf{x} \in V_0^m} \big|\log_2 a^{(m)}_{\mathbf{x}}\big|,\; \max_{\mathbf{y} \in V_0^\ell} \big|\log_2 b^{(\ell)}_{\mathbf{y}}\big|\right) \;<\; \infty.
+\]
+Fix any $\delta > 0$, and let $T_{P, \delta}^K := \{\mathbf{v} \in V_0^K : \|P_{\mathbf{v}} - P\|_1 \le \delta\}$ be the $\delta$-typical set (where $P_{\mathbf{v}}$ is the empirical distribution of $\mathbf{v}$). For each permutation $\sigma \in S_K$ and each $(\mathbf{I}, \mathbf{J})$, define
+\[
+S_{\sigma, \mathbf{I}, \mathbf{J}} \;:=\; \big\{\mathbf{v} \in T_{P, \delta}^K : \forall r,\, (\mathbf{v} \circ \sigma)_{S_r} \in I_r \text{ and } \forall s,\, (\mathbf{v} \circ \sigma)_{T_s} \in J_s\big\}.
+\]
+Since coordinate permutations are automorphisms of $(F \cup G)^{\boxtimes K}$, Theorem~\ref{thm:hyperforest}(a) guarantees that every $S_{\sigma, \mathbf{I}, \mathbf{J}}$ is an independent set of $(F \cup G)^{\boxtimes K}[T_{P, \delta}^K]$. Assign probability weight $\frac{1}{K!}\prod_{r=1}^p \lambda^{(d_r)}_{I_r}\prod_{s=1}^q \mu^{(e_s)}_{J_s}$ to $S_{\sigma, \mathbf{I}, \mathbf{J}}$ (total weight $1$). For any $\mathbf{v} \in T_{P, \delta}^K$, its total covering weight is
+\begin{align*}
+W(\mathbf{v}) &\;=\; \mathbb{E}_{\sigma \sim \mathrm{Unif}(S_K)}\!\left[\prod_{r=1}^p a^{(d_r)}_{(\mathbf{v} \circ \sigma)_{S_r}} \cdot \prod_{s=1}^q b^{(e_s)}_{(\mathbf{v} \circ \sigma)_{T_s}}\right]\\
+&\;\ge\; \exp\!\left(\sum_{r=1}^p \mathbb{E}_\sigma\big[\ln a^{(d_r)}_{(\mathbf{v} \circ \sigma)_{S_r}}\big] + \sum_{s=1}^q \mathbb{E}_\sigma\big[\ln b^{(e_s)}_{(\mathbf{v} \circ \sigma)_{T_s}}\big]\right)
+\end{align*}
+by Jensen's inequality. For any fixed block $S_r$ of size $m \le M$, $(\mathbf{v} \circ \sigma)_{S_r}$ is a uniformly random ordered $m$-tuple drawn without replacement from the multiset $\mathbf{v}$. Its law $Q_{K, m}(\mathbf{v})$ on $V_0^m$ couples with $m$ i.i.d.\ draws from $P_{\mathbf{v}}$ outside the collision event of probability at most $\binom{m}{2}/K$, so $\|Q_{K, m}(\mathbf{v}) - P_{\mathbf{v}}^{\otimes m}\|_1 \le 2\binom{m}{2}/K = m(m-1)/K$. Moreover, $\|P_{\mathbf{v}}^{\otimes m} - P^{\otimes m}\|_1 \le m\|P_{\mathbf{v}} - P\|_1 \le m\delta$. Hence by H\"older's inequality, uniformly over all $\mathbf{v} \in T_{P, \delta}^K$,
+\[
+\Big|\mathbb{E}_\sigma\big[\log_2 \tfrac{1}{a^{(m)}_{(\mathbf{v} \circ \sigma)_{S_r}}}\big] - H(F^{\boxtimes m}, P^{\otimes m})\Big| \;\le\; C_{P, M}\!\left(\frac{M(M-1)}{K} + M\delta\right),
+\]
+and analogously for every $T_s$. Summing over $r \in [p]$ and $s \in [q]$ (using $p, q \le K$) yields, uniformly for all $\mathbf{v} \in T_{P, \delta}^K$,
+\[
+\frac{1}{K}\log_2 \frac{1}{W(\mathbf{v})} \;\le\; \sum_{m=1}^M \alpha_m r_m(F, P) + \sum_{\ell=1}^M \beta_\ell r_\ell(G, P) + 2C_{P, M}\!\left(\frac{M(M-1)}{K} + M\delta\right).
+\]
+Rescaling all weights by $1/\min_{\mathbf{v} \in T_{P, \delta}^K} W(\mathbf{v})$ gives a fractional coloring of $(F \cup G)^{\boxtimes K}[T_{P, \delta}^K]$, and Lov\'asz's greedy covering bound~\cite{Lovasz75} converts it to an integral proper coloring using $N_K \le \lceil (1 + K\ln|V_0|) / \min_{\mathbf{v} \in T_{P,\delta}^K} W(\mathbf{v}) \rceil$ colors. Assigning each vertex outside $T_{P, \delta}^K$ a distinct singleton color yields a proper coloring $c_K$ of $(F \cup G)^{\boxtimes K}[V_0^K]$ with entropy
+\[
+H(c_K(X^K)) \;\le\; h_2(\eta_K) + (1 - \eta_K)\log_2 N_K + \eta_K K \log_2 |V_0|,
+\]
+where $\eta_K := P^{\otimes K}(V_0^K \setminus T_{P, \delta}^K) \to 0$ as $K \to \infty$ by the weak law of large numbers. Dividing by $K$, letting $t \to \infty$ (along $K = t K_0$, which converges to the limit in~\eqref{eq:hbar-chi} by Fekete's lemma), and finally letting $\delta \to 0^+$ proves~\eqref{eq:euler-hbar}.
+
+\textbf{Proof of (c).} Write $G \OR H = F \cup G'$ on $V(G) \times V(H)$ as in Proposition~\ref{prop:or-reduction}. Pick maximum independent sets $I_r \in \mathcal{I}(G^{\boxtimes d_r})$ and $J_s \in \mathcal{I}(H^{\boxtimes e_s})$. By Proposition~\ref{prop:or-reduction}, the lifted sets $\tilde{I}_r := \{\mathbf{w} \in (V(G)\times V(H))^{d_r} : \pi_1(\mathbf{w}) \in I_r\}$ and $\tilde{J}_s := \{\mathbf{w} \in (V(G)\times V(H))^{e_s} : \pi_2(\mathbf{w}) \in J_s\}$ lie in $\mathcal{I}(F^{\boxtimes d_r})$ and $\mathcal{I}((G')^{\boxtimes e_s})$, respectively. By Theorem~\ref{thm:hyperforest}(a), their block-factorized intersection
+\[
+S \;=\; \Big(\prod_{r=1}^p I_r\Big) \times \Big(\prod_{s=1}^q J_s\Big) \;\subseteq\; V(G)^K \times V(H)^K \;\cong\; (V(G) \times V(H))^K
+\]
+is an independent set of $(G \OR H)^{\boxtimes K}$ of cardinality $\prod_{m=1}^M \alpha(G^{\boxtimes m})^{p_m} \prod_{\ell=1}^M \alpha(H^{\boxtimes \ell})^{q_\ell}$. Taking $K$-th roots gives~\eqref{eq:euler-theta}.
+\end{IEEEproof}
+
+\section{New Subadditive Families and Strict Caterpillar Separation}\label{sec:corollaries}
+
+\begin{corollary}[One-sided $\chi_f$-tightness]\label{cor:one-sided}
+For all finite simple graphs $F, G$ on $V$ and all $P \in \Delta(V)$,
+\begin{align}
+R_0(F \cup G) &\;\le\; \min\!\big(\log_2 \chi_f(F) + R_0(G),\; R_0(F) + \log_2 \chi_f(G)\big),\\
+\bar{H}(F \cup G, P) &\;\le\; \min\!\big(H(F, P) + \bar{H}(G, P),\; \bar{H}(F, P) + H(G, P)\big),
+\end{align}
+and for all $G, H$, $\Theta(G \OR H) \ge \max(\alpha(G)\Theta(H),\; \Theta(G)\alpha(H))$. In particular, $R_0(F \cup G) \le R_0(F) + R_0(G)$ holds whenever \emph{at least one} of $F, G$ satisfies $R_0 = \log_2 \chi_f$ (including all perfect graphs, bipartite graphs, and Kneser graphs $KG(n, k)$, where $\vartheta(KG(n, k)) = \binom{n-1}{k-1} = \alpha(KG(n, k))$~\cite{Lovasz79}).
+\end{corollary}
+
+\begin{IEEEproof}
+Apply Theorem~\ref{thm:euler-forest} to $\alpha = \delta_1$, $\beta = \delta_\ell$ (which satisfies $1 + 1/\ell > 1$ for every $\ell \ge 1$), take the infimum (respectively supremum) over $\ell \ge 1$ using~\eqref{eq:r0-frac} and Lemma~\ref{lem:hbar-inf}, and symmetrize $F \leftrightarrow G$.
+\end{IEEEproof}
+
+\begin{corollary}[Strong-square subadditivity, $m = \ell = 2$]\label{cor:square}
+For all finite simple graphs $F, G$ on $V$ and all $P \in \Delta(V)$,
+\begin{align}
+\chi_\infty(F \cup G) &\;\le\; \chi_f(F^{\boxtimes 2})^{1/2}\,\chi_f(G^{\boxtimes 2})^{1/2}, \label{eq:sq-r0}\\
+\bar{H}(F \cup G, P) &\;\le\; \tfrac{1}{2}H(F^{\boxtimes 2}, P^{\otimes 2}) + \tfrac{1}{2}H(G^{\boxtimes 2}, P^{\otimes 2}), \label{eq:sq-hbar}
+\end{align}
+and for all finite simple graphs $G, H$,
+\begin{equation}\label{eq:sq-theta}
+\Theta(G \OR H) \;\ge\; \alpha(G^{\boxtimes 2})^{1/2}\,\alpha(H^{\boxtimes 2})^{1/2}.
+\end{equation}
+Consequently, $R_0(F \cup G) \le R_0(F) + R_0(G)$ holds whenever \emph{both} $F$ and $G$ satisfy $R_0 = \frac{1}{2}\log_2 \chi_f(\cdot^{\boxtimes 2})$---in particular for all pairs chosen from $C_5$, all Paley graphs $P_q$ ($q \equiv 1 \pmod 4$ a prime power), all self-complementary vertex-transitive graphs, and all independent-set blowups and disjoint unions of isomorphic copies thereof. For any two self-complementary vertex-transitive graphs $G, H$,
+\[
+\Theta(G \OR H) \;=\; \Theta(G)\,\Theta(H) \;=\; \sqrt{|V(G)|\,|V(H)|}.
+\]
+\end{corollary}
+
+\begin{IEEEproof}
+Equations~\eqref{eq:sq-r0}--\eqref{eq:sq-theta} follow immediately from Theorem~\ref{thm:euler-forest} with $\alpha = \beta = \delta_2$ ($1/2 + 1/2 = 1$). (Concretely, at finite odd block length $K = 2t + 1$, the interlaced path forest of Fig.~\ref{fig:forest-dichotomy}(a) already gives $\alpha((G \OR H)^{\boxtimes (2t+1)}) \ge \alpha(G)\alpha(H)\alpha(G^{\boxtimes 2})^t\alpha(H^{\boxtimes 2})^t$.) For any self-complementary vertex-transitive graph $H$ on $n$ vertices, any isomorphism $\pi : H \xrightarrow{\sim} \overline{H}$ produces the $n$-element independent set $\{(v, \pi(v)) : v \in V(H)\}$ of $H^{\boxtimes 2}$, while $\vartheta(H)\vartheta(\overline{H}) = n$~\cite{Lovasz79} gives $\vartheta(H) = \sqrt{n}$; thus $\alpha(H^{\boxtimes 2}) = n$, $\Theta(H) = \sqrt{n}$, and $\chi_f(H^{\boxtimes 2})^{1/2} = \sqrt{n^2/n} = \sqrt{n} = \chi_\infty(H)$. Independent-set blowups preserve both $\chi_f(\cdot^{\boxtimes 2})$ and $\chi_\infty$ by Proposition~\ref{prop:or-reduction}, and disjoint unions of $r$ isomorphic copies satisfy $(rH)^{\boxtimes k} \cong r^k H^{\boxtimes k}$, preserving both $\chi_f$ and $\chi_\infty$. Finally, for self-complementary vertex-transitive $G, H$,~\eqref{eq:sq-theta} gives $\Theta(G \OR H) \ge \sqrt{|V(G)||V(H)|} = \vartheta(G)\vartheta(H) = \vartheta(G \OR H) \ge \Theta(G \OR H)$.
+\end{IEEEproof}
+
+\subsection{Strict Improvement by Mixed Caterpillar Forests}
+
+It is natural to ask whether the general Euler--forest family~\eqref{eq:euler-r0} ever strictly improves over the pure bounds of Corollaries~\ref{cor:one-sided} and~\ref{cor:square}. We show that it does, using an explicit $65$-vertex OR-product whose Lov\'asz theta value we determine analytically via Gaussian periods.
+
+\begin{theorem}[Cubic-residue caterpillar separation]\label{thm:caterpillar}
+Let $H_0 := \{x^3 \bmod 13 : x \in \mathbb{Z}_{13}^*\} = \{1, 5, 8, 12\}$ be the cubic residues modulo $13$, with cosets $H_1 = 2H_0$ and $H_2 = 4H_0$, and let $F := \Cay(\mathbb{Z}_{13}, H_1 \cup H_2)$. Then:
+\begin{enumerate}
+\item[(a)] $\alpha(F) = 2$, $\alpha(F^{\boxtimes 2}) = 5$, and $\alpha(F^{\boxtimes 3}) \ge 13$.
+\item[(b)] $\vartheta(F) = 1 - 4/\lambda_{\min}(\overline{F}) \approx 2.5088114$, where $\lambda_{\min}(\overline{F}) \approx -2.6510934$ is the smallest real root of the cubic Gauss-period polynomial $x^3 + x^2 - 4x + 1 = 0$.
+\item[(c)] Applying Theorem~\ref{thm:euler-forest} to $F \OR C_5$ with the caterpillar distribution $\alpha = \delta_3$, $\beta = \frac{1}{3}\delta_1 + \frac{2}{3}\delta_2$ ($\frac{1}{3} + \frac{1}{3}\cdot 1 + \frac{2}{3}\cdot\frac{1}{2} = 1$) yields
+\[
+R_0(F \OR C_5) \;\le\; r_3(F) + \tfrac{2}{3}r_2(C_5) + \tfrac{1}{3}r_1(C_5) \;\le\; 3.681579,
+\]
+strictly improving over all three pure bounds of Corollaries~\ref{cor:one-sided} and~\ref{cor:square}: $r_1(F) + R_0(C_5) \approx 3.861404$, $R_0(F) + r_1(C_5) \ge \log_2(13/\vartheta(F)) + \log_2(2.5) \approx 3.695364$, and $r_2(F) + r_2(C_5) \approx 3.700440$.
+\end{enumerate}
+\end{theorem}
+
+\begin{IEEEproof}
+\textbf{(a)} Non-edges of $F$ correspond to differences in $H_0 = \{1, 5, 8, 12\}$. Exhaustive verification (see repository script) confirms $\alpha(F) = 2$ (no three elements of $\mathbb{Z}_{13}$ have all pairwise differences in $H_0$) and $\alpha(F^{\boxtimes 2}) = 5$ (branch-and-bound on $169$ vertices, independently cross-checked without pivoting). In $F^{\boxtimes 3}$, the additive subgroup $L := \{(c, 2c, 4c) \bmod 13 : c \in \mathbb{Z}_{13}\}$ has size $13$; for any $c \in \mathbb{Z}_{13}^*$, the three nonzero coordinates $\{c, 2c, 4c\}$ hit each of the three cosets $H_0, H_1, H_2$ exactly once, so one coordinate lies in $H_0$ and hence $L \in \mathcal{I}(F^{\boxtimes 3})$. Thus $\alpha(F^{\boxtimes 3}) \ge 13$ and $r_3(F) \le \frac{1}{3}\log_2(13^3/13) = \frac{2}{3}\log_2 13 \approx 2.466960$.
+
+\textbf{(b)} The complement $\overline{F} = \Cay(\mathbb{Z}_{13}, H_0)$ is $4$-regular, vertex-transitive, and edge-transitive: multiplication by $H_0$ fixes $0$ and acts transitively on its neighborhood $H_0$. By Lov\'asz's formula for vertex- and edge-transitive graphs~\cite[Thms.~8--9]{Lovasz79},
+\[
+\vartheta(\overline{F}) \;=\; \frac{-13\,\lambda_{\min}(\overline{F})}{4 - \lambda_{\min}(\overline{F})}
+\qquad\Longrightarrow\qquad
+\vartheta(F) \;=\; \frac{13}{\vartheta(\overline{F})} \;=\; 1 - \frac{4}{\lambda_{\min}(\overline{F})}.
+\]
+The nontrivial eigenvalues of $A_{\overline{F}}$ are the three Gaussian periods $\eta_j = \sum_{g \in H_j} e^{2\pi i g / 13}$ ($j = 0, 1, 2$), which satisfy $\sum \eta_j = -1$, $\sum_{i < j} \eta_i \eta_j = -4$, and $\eta_0\eta_1\eta_2 = -1$ (i.e., the roots of $x^3 + x^2 - 4x + 1 = 0$: approximately $1.377203$, $0.273891$, and $-2.651093$). Substituting $\lambda_{\min}(\overline{F}) \approx -2.6510934$ gives $\vartheta(F) \approx 2.5088114$ and $R_0(F) \ge \log_2(13/\vartheta(F)) \approx 2.373436$.
+
+\textbf{(c)} Using $r_1(F) = \log_2(13/2) \approx 2.700440$, $r_2(F) = \frac{1}{2}\log_2(169/5) \approx 2.539476$, $r_1(C_5) = \log_2(5/2) \approx 1.321928$, and $r_2(C_5) = R_0(C_5) = \frac{1}{2}\log_2 5 \approx 1.160964$, Table~\ref{tab:caterpillar} compares all four bounds and confirms the strict separation.
+\end{IEEEproof}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  fnode/.style={circle,draw=blue!70!black,fill=blue!10,thick,minimum size=20pt,inner sep=1pt,font=\footnotesize},
+  gnode/.style={rectangle,rounded corners=2pt,draw=red!70!black,fill=red!10,thick,minimum width=20pt,minimum height=16pt,inner sep=2pt,font=\footnotesize},
+  elbl/.style={font=\scriptsize,fill=white,inner sep=1pt}
+]
+% Caterpillar for K = 9: F has three 3-blocks, G has two 2-blocks and five 1-blocks (asymptotically 1/3 singletons + 2/3 pairs in G!)
+\node[fnode] (f1) at (0,0) {$S_1$};
+\node[gnode] (g12) at (2.0,0) {$T_1$};
+\node[fnode] (f2) at (4.0,0) {$S_2$};
+\node[gnode] (g23) at (6.0,0) {$T_2$};
+\node[fnode] (f3) at (8.0,0) {$S_3$};
+
+\node[gnode] (l1a) at (-1.1,1.35) {$L_1$};
+\node[gnode] (l1b) at (0.5,1.35) {$L_2$};
+\node[gnode] (l2)  at (4.0,1.35) {$L_3$};
+\node[gnode] (l3a) at (7.5,1.35) {$L_4$};
+\node[gnode] (l3b) at (9.1,1.35) {$L_5$};
+
+\draw[thick] (f1) -- node[elbl] {$1$} (l1a)
+             (f1) -- node[elbl] {$2$} (l1b)
+             (f1) -- node[elbl] {$3$} (g12)
+             (g12) -- node[elbl] {$4$} (f2)
+             (f2) -- node[elbl] {$5$} (l2)
+             (f2) -- node[elbl] {$6$} (g23)
+             (g23) -- node[elbl] {$7$} (f3)
+             (f3) -- node[elbl] {$8$} (l3a)
+             (f3) -- node[elbl] {$9$} (l3b);
+
+\node[font=\scriptsize,align=center] at (4.0,-0.85) {Spine alternates $3$-blocks $S_r \in \mathcal{F}$ with $2$-blocks $T_s \in \mathcal{G}$; each internal $S_r$ carries one singleton leaf $L_j \in \mathcal{G}$ (ratio $2:1$ in $\mathcal{G}$)};
+\end{tikzpicture}
+\caption{Caterpillar tree realizing $\alpha = \delta_3$ and $\beta = \frac{1}{3}\delta_1 + \frac{2}{3}\delta_2$ (shown for $K = 9$, $p = 3$, $q = 7$). Each internal degree-$3$ vertex $S_r$ on the spine uses two edges to link adjacent $2$-blocks $T_s$ and one edge to attach a singleton leaf $L_j$, strictly beating all pure $(1,\infty)$ and $(2,2)$ bounds on $\Cay(\mathbb{Z}_{13}, H_1 \cup H_2) \OR C_5$.}
+\label{fig:caterpillar}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Comparison of Euler--forest upper bounds on $R_0(F \OR C_5)$ for $F = \Cay(\mathbb{Z}_{13}, H_1 \cup H_2)$.}
+\label{tab:caterpillar}
+\begin{tabular}{llcc}
+\toprule
+\textbf{Bound type} & \textbf{Forest distributions $(\alpha, \beta)$} & \textbf{Upper bound on $R_0(F \OR C_5)$} & \textbf{Implied $\Theta(F \OR C_5) \ge$} \\
+\midrule
+Trivial fractional & $(\delta_1, \delta_1)$ & $r_1(F) + r_1(C_5) = 4.022368$ & $4.0000$ \\
+One-sided (Cor.~\ref{cor:one-sided}) & $(\delta_1, \delta_2)$ & $r_1(F) + R_0(C_5) = 3.861404$ & $4.4721$ \\
+One-sided (Cor.~\ref{cor:one-sided}) & $(\delta_\infty, \delta_1)$ & $R_0(F) + r_1(C_5) \ge 3.695364$ & $\le 5.0176$ \\
+Strong-square (Cor.~\ref{cor:square}) & $(\delta_2, \delta_2)$ & $r_2(F) + r_2(C_5) = 3.700440$ & $5.0000$ \\
+\textbf{Caterpillar (Thm.~\ref{thm:caterpillar})} & $(\delta_3,\; \frac{1}{3}\delta_1 + \frac{2}{3}\delta_2)$ & $\mathbf{\le 3.681579}$ & $\mathbf{\ge 130^{1/3} \approx 5.0658}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Exact Powers of $C_5 \OR C_5$ and Finite-Block Violation}\label{sec:exact-powers}
+
+We now show that even when asymptotic subadditivity holds with equality, \emph{finite-block} submultiplicativity $\chi((F \cup G)^{\boxtimes k}) \le \chi(F^{\boxtimes k})\chi(G^{\boxtimes k})$ fails systematically at every even block length. Our main upper-bound tool is the classical fractional clique-slice inequality of Rosenfeld~\cite{Rosenfeld67} and Hales~\cite{Hales73}; we include its short proof for completeness.
+
+\begin{lemma}[Rosenfeld~\cite{Rosenfeld67}, Hales~\cite{Hales73}]\label{lem:clique-slice}
+For all finite simple graphs $H_1, H_2$, $\alpha(H_1 \boxtimes H_2) \le \chi_f(\overline{H_1})\,\alpha(H_2)$. In particular, for every graph $H$ and integer $k \ge 1$,
+\[
+\alpha(H^{\boxtimes k}) \;\le\; \chi_f(\overline{H})\,\alpha(H^{\boxtimes (k-1)}) \;\le\; \dots \;\le\; \chi_f(\overline{H})^{k-1}\,\alpha(H).
+\]
+\end{lemma}
+
+\begin{IEEEproof}
+Choose integers $a, b \ge 1$ with $a/b = \chi_f(\overline{H_1})$ and cliques $Q_1, \dots, Q_a$ of $H_1$ covering every vertex of $H_1$ at least $b$ times. For any $S \in \mathcal{I}(H_1 \boxtimes H_2)$ and any $i \in [a]$, two distinct vertices $(u_1, v_1), (u_2, v_2) \in S \cap (Q_i \times V(H_2))$ have $u_1 = u_2$ or $u_1 \sim_{H_1} u_2$, forcing $v_1 \neq v_2$ and $v_1 \not\sim_{H_2} v_2$. Thus projection onto $V(H_2)$ maps $S \cap (Q_i \times V(H_2))$ injectively into an independent set of $H_2$, giving $|S \cap (Q_i \times V(H_2))| \le \alpha(H_2)$. Summing over $i = 1, \dots, a$ yields $b|S| \le a\,\alpha(H_2)$.
+\end{IEEEproof}
+
+\begin{theorem}[Exact independence numbers of $(C_5 \OR C_5)^{\boxtimes k}$]\label{thm:c5-exact}
+For every integer $k \ge 1$,
+\begin{equation}\label{eq:c5-exact}
+\alpha\big((C_5 \OR C_5)^{\boxtimes k}\big) \;=\; 4 \cdot 5^{k-1}.
+\end{equation}
+Consequently, $\Theta(C_5 \OR C_5) = 5$ and $\chi_\infty(C_5 \OR C_5) = 5$.
+\end{theorem}
+
+\begin{IEEEproof}
+Let $H := C_5 \OR C_5$. For any graphs $G_1, G_2$, projecting an independent set of $G_1 \OR G_2$ onto each coordinate yields $\alpha(G_1 \OR G_2) = \alpha(G_1)\alpha(G_2)$, so $\alpha(H) = \alpha(C_5)^2 = 4$. Moreover, $\overline{H} = \overline{C_5} \boxtimes \overline{C_5} \cong C_5 \boxtimes C_5$, which has $\chi_f(\overline{H}) = \chi(C_5 \boxtimes C_5) = 5$. Lemma~\ref{lem:clique-slice} immediately yields the upper bound $\alpha(H^{\boxtimes k}) \le 4 \cdot 5^{k-1}$ for all $k \ge 1$.
+
+For the matching lower bound, let $I_1 := \{0, 2\} \in \mathcal{I}(C_5)$ and $I_2 := \{(a, 2a \bmod 5) : a \in \mathbb{Z}_5\} \in \mathcal{I}(C_5^{\boxtimes 2})$.
+\begin{itemize}
+\item For $k = 1$, $I_1 \times I_1$ has size $4 = 4 \cdot 5^0$.
+\item For odd $k = 2t + 1$ ($t \ge 1$), use the path forest $\mathcal{F} = \{\{1\}, \{2,3\}, \dots, \{2t, 2t+1\}\}$, $\mathcal{G} = \{\{1,2\}, \{3,4\}, \dots, \{2t-1, 2t\}, \{2t+1\}\}$ to form
+\[
+S_{2t+1} := \Big\{\big((u, y_1), (x_1, 2y_1), (2x_1, y_2), \dots, (x_t, 2y_t), (2x_t, v)\big) : u, v \in I_1,\; x, y \in \mathbb{Z}_5^t\Big\}
+\]
+(all arithmetic mod $5$), which is independent in $H^{\boxtimes (2t+1)}$ by Theorem~\ref{thm:hyperforest}(a) and has size $2 \cdot 2 \cdot 5^t \cdot 5^t = 4 \cdot 5^{2t} = 4 \cdot 5^{k-1}$.
+\item For even $k = 2t$ ($t \ge 1$), use the path forest $\mathcal{F} = \{\{1\}, \{2,3\}, \dots, \{2t-2, 2t-1\}, \{2t\}\}$, $\mathcal{G} = \{\{1,2\}, \{3,4\}, \dots, \{2t-1, 2t\}\}$ to form
+\begin{align*}
+S_{2t} := \Big\{\big((u, y_1), (x_1, 2y_1), (2x_1, y_2), \dots, (2x_{t-1}, y_t), (v, 2y_t)\big) :\\
+u, v \in I_1,\; x \in \mathbb{Z}_5^{t-1},\; y \in \mathbb{Z}_5^t\Big\},
+\end{align*}
+which is independent in $H^{\boxtimes 2t}$ by Theorem~\ref{thm:hyperforest}(a) and has size $2 \cdot 2 \cdot 5^{t-1} \cdot 5^t = 4 \cdot 5^{2t-1} = 4 \cdot 5^{k-1}$.
+\end{itemize}
+Taking $k$-th roots and letting $k \to \infty$ gives $\Theta(H) = 5$ and $\chi_\infty(H) = 25/5 = 5$.
+\end{IEEEproof}
+
+\begin{remark}[Non-attainment of Shannon capacity at all finite powers]
+Alon~\cite{Alon98} proved that the Shannon capacity of a graph need not be attained at any finite strong power. Theorem~\ref{thm:c5-exact} gives a particularly transparent $25$-vertex example whose entire independence sequence is known in closed form: $\alpha((C_5 \OR C_5)^{\boxtimes k})^{1/k} = 5\,(4/5)^{1/k} < 5$ for every $k \ge 1$, converging to $\Theta(C_5 \OR C_5) = 5$ only in the limit.
+\end{remark}
+
+\begin{theorem}[Finite-block violation of submultiplicativity]\label{thm:paley-violation}
+Let $G$ be any self-complementary vertex-transitive graph on $q$ vertices, and define $F := G[\overline{K_q}]$ and $G' := \overline{K_q}[G]$ on $V(G) \times V(G)$ (so $F \cup G' = G \OR G$). Then for every integer $m \ge 1$, $\chi_f(F^{\boxtimes 2m}) = \chi_f((G')^{\boxtimes 2m}) = q^m$, whereas
+\begin{equation}\label{eq:violation-ratio}
+\frac{\chi_f\big((F \cup G')^{\boxtimes 2m}\big)}{\chi_f(F^{\boxtimes 2m})\,\chi_f((G')^{\boxtimes 2m})} \;\ge\; \frac{q}{\alpha(G)^2}.
+\end{equation}
+Moreover, if $G = \Cay(\Gamma, S)$ is an abelian self-complementary Cayley graph admitting a self-complementary group automorphism $\pi \in \Aut(\Gamma)$ (in particular, every Paley graph $P_q$ for a prime power $q \equiv 1 \pmod 4$), then $\chi(F^{\boxtimes 2m}) = \chi((G')^{\boxtimes 2m}) = q^m$, so the integral chromatic number ratio $\chi((F \cup G')^{\boxtimes 2m}) / (\chi(F^{\boxtimes 2m})\chi((G')^{\boxtimes 2m}))$ also satisfies~\eqref{eq:violation-ratio}. For all primes $q \equiv 1 \pmod 4$, this violation ratio is at least $2 - o(1)$ as $q \to \infty$, and reaches $4.04$ for $P_{101}$.
+\end{theorem}
+
+\begin{IEEEproof}
+As shown in Corollary~\ref{cor:square}, $\alpha(G^{\boxtimes 2}) = q$ and $\vartheta(G) = \sqrt{q}$, so $\alpha(G^{\boxtimes 2m}) = q^m$ and $\chi_f(G^{\boxtimes 2m}) = q^{2m}/q^m = q^m$; Proposition~\ref{prop:or-reduction} yields $\chi_f(F^{\boxtimes 2m}) = \chi_f((G')^{\boxtimes 2m}) = q^m$. Since $\overline{G \OR G} = \overline{G} \boxtimes \overline{G} \cong G \boxtimes G$ has $\chi_f(\overline{G \OR G}) = q$ and $\alpha(G \OR G) = \alpha(G)^2$, Lemma~\ref{lem:clique-slice} yields $\alpha((G \OR G)^{\boxtimes 2m}) \le q^{2m-1}\alpha(G)^2$. By vertex-transitivity of $G \OR G$ on $q^2$ vertices,
+\[
+\chi_f\big((F \cup G')^{\boxtimes 2m}\big) \;=\; \frac{q^{4m}}{\alpha((G \OR G)^{\boxtimes 2m})} \;\ge\; \frac{q^{2m+1}}{\alpha(G)^2} \;=\; \frac{q}{\alpha(G)^2}\,\chi_f(F^{\boxtimes 2m})\,\chi_f((G')^{\boxtimes 2m}).
+\]
+When $G = \Cay(\Gamma, S)$ admits a self-complementary automorphism $\pi \in \Aut(\Gamma)$ (for Paley $P_q$, $\Gamma = (\mathbb{F}_q, +)$ and $\pi(x) = \xi x$ for any quadratic non-residue $\xi \in \mathbb{F}_q^*$), the $q$ translates $I_g := \{(v, \pi(v) + g) : v \in \Gamma\}$ ($g \in \Gamma$) partition $\Gamma^2$ into $q$ independent sets of $G^{\boxtimes 2}$ (if $u \neq v$, then $u - v$ and $\pi(u - v)$ cannot both lie in $S$). Hence $\chi(G^{\boxtimes 2}) = q$, so $\chi(F^{\boxtimes 2m}) = \chi((G')^{\boxtimes 2m}) = q^m$ by submultiplicativity and Proposition~\ref{prop:or-reduction}, while $\chi((F \cup G')^{\boxtimes 2m}) \ge \chi_f((F \cup G')^{\boxtimes 2m})$. Finally, for all primes $q \equiv 1 \pmod 4$, Hanson and Petridis~\cite{HansonPetridis21} proved $\alpha(P_q) = \omega(P_q) \le \sqrt{q/2} + 1$, giving $q/\alpha(P_q)^2 \ge 2 - o(1)$. Table~\ref{tab:paley} lists exact values of $\alpha(P_q)$ and $q/\alpha(P_q)^2$ for all $12$ primes $q \equiv 1 \pmod 4$ up to $q = 101$.
+\end{IEEEproof}
+
+\begin{table}[t]
+\centering
+\caption{Exact independence numbers $\alpha(P_q)$ and finite-block submultiplicativity violation ratios $q/\alpha(P_q)^2$ for $P_q \OR P_q$ at every even block length $k = 2m$.}
+\label{tab:paley}
+\begin{tabular}{rrrrr@{\hspace{2.2em}}rrrrr}
+\toprule
+$q$ & $n = q^2$ & $\alpha(P_q)$ & $q/\alpha(P_q)^2$ & $\chi_f/\chi_\infty$ &
+$q$ & $n = q^2$ & $\alpha(P_q)$ & $q/\alpha(P_q)^2$ & $\chi_f/\chi_\infty$ \\
+\midrule
+$5$  & $25$   & $2$ & $1.2500$ & $1.1180$ & $53$  & $2809$  & $5$ & $2.1200$ & $1.4560$ \\
+$13$ & $169$  & $3$ & $1.4444$ & $1.2019$ & $61$  & $3721$  & $5$ & $2.4400$ & $1.5620$ \\
+$17$ & $289$  & $3$ & $1.8889$ & $1.3744$ & $73$  & $5329$  & $5$ & $2.9200$ & $1.7088$ \\
+$29$ & $841$  & $4$ & $1.8125$ & $1.3463$ & $89$  & $7921$  & $5$ & $3.5600$ & $1.8868$ \\
+$37$ & $1369$ & $4$ & $2.3125$ & $1.5207$ & $97$  & $9409$  & $6$ & $2.6944$ & $1.6415$ \\
+$41$ & $1681$ & $5$ & $1.6400$ & $1.2806$ & $101$ & $10201$ & $5$ & $4.0400$ & $2.0100$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{The $C_5^{\vee s}$ Forest Ceiling and the $C_5^{\vee 3}$ Frontier}\label{sec:c5-barrier}
+
+Proposition~\ref{prop:or-reduction} implies that if Witsenhausen's rate is subadditive under graph union, then iterating on the $s$-fold OR-power $C_5^{\vee s}$ forces $\Theta(C_5^{\vee s}) = \Theta(C_5)^s = 5^{s/2}$ (since $\vartheta(C_5^{\vee s}) = 5^{s/2}$ gives the matching upper bound). Corollary~\ref{cor:square} confirms this for $s = 2$ ($\Theta(C_5^{\vee 2}) = 5$). For every $s \ge 3$, however, we prove that \emph{every} forest-factorized construction falls exponentially short of $5^{s/2}$.
+
+\begin{theorem}[Forest ceiling on $C_5^{\vee s}$ and the $C_5^{\vee 3}$ frontier]\label{thm:c5-barrier}
+For every integer $s \ge 2$:
+\begin{enumerate}
+\item[(a)] \textbf{$s$-partite Berge-hyperforest ceiling:} Let $\mathcal{P}_1, \dots, \mathcal{P}_s$ be partitions of $[K]$ forming a universally independent $s$-partite block-factorized architecture for $(C_5^{\vee s})^{\boxtimes K}$ (so $\mathcal{I}(\mathcal{H})$ is acyclic by Theorem~\ref{thm:hyperforest}(b)). Then every resulting block-factorized independent set $S \subseteq (\mathbb{Z}_5^s)^K$ satisfies
+\begin{equation}\label{eq:c5-s-ceiling}
+|S| \;\le\; \frac{4}{5}\big(5 \cdot 2^{s-2}\big)^K,
+\end{equation}
+and every corresponding $s$-partite forest fractional coloring of $(C_5^{\vee s})^{\boxtimes K}$ has total weight at least $\frac{5}{4}(5^{s-1}/2^{s-2})^K$. Thus $s$-partite forest bounds cap $\Theta(C_5^{\vee s})$ at $5 \cdot 2^{s-2}$ (exponential base $2$ in $s$), whereas subadditivity requires $5^{s/2}$ (exponential base $\sqrt{5}$).
+\item[(b)] \textbf{$2$-graph Euler--forest ceiling on $C_5^{\vee 3}$:} Writing $C_5^{\vee 3} = (C_5 \OR C_5) \OR C_5$, for \emph{every} pair of finitely supported distributions $(\alpha, \beta)$ satisfying the Euler--forest condition~\eqref{eq:euler-cond}, the bound~\eqref{eq:euler-theta} of Theorem~\ref{thm:euler-forest}(c) satisfies
+\begin{equation}\label{eq:c5-3-two-graph}
+\prod_{m \ge 1} \alpha\big((C_5 \OR C_5)^{\boxtimes m}\big)^{\alpha_m / m} \cdot \prod_{\ell \ge 1} \alpha(C_5^{\boxtimes \ell})^{\beta_\ell / \ell} \;\le\; 10 \;<\; 5\sqrt{5}.
+\end{equation}
+\item[(c)] \textbf{Schrijver and finite-block bounds on $C_5^{\vee 3}$:} Schrijver's bound~\cite{Schrijver79} satisfies $\vartheta'(C_5^{\vee s}) = \vartheta(C_5^{\vee s}) = 5^{s/2}$ for all $s \ge 1$, while for $s = 3$ we have $\alpha((C_5^{\vee 3})^{\boxtimes 2}) \le 100 < 125 = (5\sqrt{5})^2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{IEEEproof}
+\textbf{(a)} Because $C_5^{\vee s}$ is the union of the $s$ independent-set blowups of $C_5$ on $\mathbb{Z}_5^s$ (each having private edges), Theorem~\ref{thm:hyperforest}(b)--(c) forces $\sum_{j=1}^s \sum_{B \in \mathcal{P}_j} (|B| - 1) \le K - 1$. For $m = 1$, $\alpha(C_5) = 2 = 2^1 (5/4)^0$. For every $m \ge 2$, $\alpha(C_5^{\boxtimes m}) \le \vartheta(C_5)^m = 5^{m/2}$, so
+\[
+\frac{\alpha(C_5^{\boxtimes m})}{2^m} \;\le\; \left(\frac{\sqrt{5}}{2}\right)^m \;=\; \left(\left(\frac{\sqrt{5}}{2}\right)^{\frac{m}{m-1}}\right)^{m-1} \;\le\; \left(\frac{5}{4}\right)^{m-1},
+\]
+since $m \mapsto m/(m-1)$ is strictly decreasing on $m \ge 2$ and $\sqrt{5}/2 > 1$. Multiplying over all $j \in [s]$ and $B \in \mathcal{P}_j$ (using $\sum_{B \in \mathcal{P}_j} |B| = K$) gives
+\[
+|S| \;\le\; \prod_{j=1}^s \prod_{B \in \mathcal{P}_j} \alpha(C_5^{\boxtimes |B|}) \;\le\; 2^{sK}\left(\frac{5}{4}\right)^{\sum_j \sum_B (|B|-1)} \;\le\; 2^{sK}\left(\frac{5}{4}\right)^{K-1} \;=\; \frac{4}{5}\big(5 \cdot 2^{s-2}\big)^K.
+\]
+The dual fractional-coloring bound follows identically from $\chi_f(C_5^{\boxtimes m}) = 5^m/\alpha(C_5^{\boxtimes m}) \ge (5/2)^m (4/5)^{m-1}$.
+
+\textbf{(b)} By Theorem~\ref{thm:c5-exact}, $\alpha((C_5 \OR C_5)^{\boxtimes m}) = 4 \cdot 5^{m-1} = 5^m (4/5)$ for all $m \ge 1$, while $\alpha(C_5^{\boxtimes \ell}) \le 2^\ell (5/4)^{\ell - 1}$ for all $\ell \ge 1$. Substituting both into the left-hand side of~\eqref{eq:c5-3-two-graph} gives
+\[
+\left(5 \cdot \left(\frac{4}{5}\right)^{\sum_m \alpha_m / m}\right) \cdot \left(2 \cdot \left(\frac{5}{4}\right)^{1 - \sum_\ell \beta_\ell / \ell}\right) \;=\; 10 \cdot \left(\frac{5}{4}\right)^{1 - \sum_m \alpha_m/m - \sum_\ell \beta_\ell/\ell} \;\le\; 10,
+\]
+since $\sum_m \alpha_m/m + \sum_\ell \beta_\ell/\ell \ge 1$ and $5/4 > 1$.
+
+\textbf{(c)} For $C_5$, the optimal Lov\'asz SDP matrix $X_5 := \frac{1}{5}(I_5 + \frac{\sqrt{5}-1}{2}A_{\overline{C_5}})$ is positive semidefinite, entrywise nonnegative, has $\operatorname{Tr}(X_5) = 1$, vanishes on $E(C_5)$, and achieves $\langle J_5, X_5 \rangle = \sqrt{5}$. Its $s$-fold Kronecker power $X_5^{\otimes s}$ retains all four properties with respect to $C_5^{\vee s}$ (vanishing whenever any coordinate is a $C_5$-edge) and achieves $\langle J_{5^s}, X_5^{\otimes s} \rangle = 5^{s/2}$. Thus $5^{s/2} \le \vartheta'(C_5^{\vee s}) \le \vartheta(C_5^{\vee s}) = 5^{s/2}$. Finally, for $s = 3$, $\overline{C_5^{\vee 3}} \cong C_5^{\boxtimes 3}$ has $\alpha(C_5^{\boxtimes 3}) = 10$~\cite{Baumert71}, so $\chi_f(\overline{C_5^{\vee 3}}) = 125/10 = 12.5$ and $\alpha(C_5^{\vee 3}) = 2^3 = 8$; Lemma~\ref{lem:clique-slice} gives $\alpha((C_5^{\vee 3})^{\boxtimes 2}) \le 12.5 \times 8 = 100$.
+\end{IEEEproof}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[xscale=1.25, yscale=0.62]
+% Axes: s from 1 to 6, log2(rate) from 1 to 7
+\draw[->,>=Latex,thick] (0.8,0.8) -- (6.5,0.8) node[right,font=\small] {$s$ (OR-power of $C_5$)};
+\draw[->,>=Latex,thick] (0.8,0.8) -- (0.8,7.6) node[above,font=\small] {$\log_2(\text{rate})$};
+
+% Grid & ticks
+\foreach \x in {1,2,3,4,5,6} {
+  \draw (\x,0.72) -- (\x,0.88) node[below=4pt,font=\footnotesize] {$\x$};
+  \draw[gray!20,thin] (\x,0.8) -- (\x,7.2);
+}
+\foreach \y in {1,2,3,4,5,6,7} {
+  \draw (0.72,\y) -- (0.88,\y) node[left=4pt,font=\footnotesize] {$\y$};
+  \draw[gray!20,thin] (0.8,\y) -- (6.2,\y);
+}
+
+% Curve 1: Conjectured / Lovasz = 5^(s/2) -> log2 = s * 1.160964
+\draw[blue!75!black,very thick,mark=*] plot coordinates {
+  (1, 1.161) (2, 2.322) (3, 3.483) (4, 4.644) (5, 5.805) (6, 6.966)
+};
+\foreach \x/\y in {1/1.161, 2/2.322, 3/3.483, 4/4.644, 5/5.805, 6/6.966} {
+  \fill[blue!75!black] (\x,\y) circle (2.2pt);
+}
+\node[blue!75!black,font=\footnotesize,anchor=south east] at (6.05,6.98) {$\vartheta(C_5^{\vee s}) = \vartheta'(C_5^{\vee s}) = 5^{s/2}$};
+
+% Curve 2: Forest ceiling (s >= 2): 5 * 2^(s-2) -> log2 = log2(5) + s - 2 = 2.3219 + s - 2
+\draw[red!75!black,very thick,dashed] plot coordinates {
+  (2, 2.322) (3, 3.322) (4, 4.322) (5, 5.322) (6, 6.322)
+};
+\foreach \x/\y in {2/2.322, 3/3.322, 4/4.322, 5/5.322, 6/6.322} {
+  \fill[red!75!black] (\x,\y) circle (2.2pt);
+}
+\node[red!75!black,font=\footnotesize,anchor=north west] at (3.6,4.18) {Forest ceiling $5 \cdot 2^{s-2}$};
+
+% Curve 3: Trivial single-letter alpha(C_5^ORs) = 2^s -> log2 = s
+\draw[gray!70!black,thick,dotted] plot coordinates {
+  (1, 1.0) (2, 2.0) (3, 3.0) (4, 4.0) (5, 5.0) (6, 6.0)
+};
+\node[gray!60!black,font=\footnotesize,anchor=north west] at (4.5,4.65) {Trivial $2^s$};
+
+% Highlight s=2 equality and s=3 frontier gap
+\node[font=\scriptsize,fill=white,inner sep=1.5pt,draw=green!50!black,rounded corners=1pt] at (1.95,3.25) {$s=2$: exact ($5$)};
+\draw[->,green!50!black,thin] (1.95,2.95) -- (2.0,2.42);
+
+\draw[<->,>=Latex,orange!85!black,thick] (3.06,3.322) -- (3.06,3.483);
+\node[font=\scriptsize,orange!80!black,right=3pt] at (3.08,3.38) {$s=3$: $10$ vs.\ $5\sqrt{5}$};
+\end{tikzpicture}
+\caption{Exponential separation on $C_5^{\vee s}$ between the forest-factorized ceiling $5 \cdot 2^{s-2}$ (Theorem~\ref{thm:c5-barrier}) and the Lov\'asz/Schrijver bound $5^{s/2}$ required by Witsenhausen-rate subadditivity. Equality holds at $s = 2$ (Theorem~\ref{thm:c5-exact}), while for $s \ge 3$ the multiplicative gap grows as $(\sqrt{5}/2)^{s-2}$.}
+\label{fig:c5-gap}
+\end{figure}
+
+\section{Discussion and Open Frontier}\label{sec:discussion}
+
+Our results map out the exact reach of block-factorized coloring architectures for Witsenhausen's rate under graph union. Whenever a graph pair $(F, G)$ can be scheduled along an acyclic bipartite incidence graph---covering all one-sided $\chi_f$-tight pairs, all strong-square-tight pairs (including every self-complementary vertex-transitive pair), and nontrivial mixed-block pairings such as the cubic-residue caterpillar of Theorem~\ref{thm:caterpillar}---the Euler--forest theorem (Theorem~\ref{thm:euler-forest}) yields rigorous, asymptotically optimal bounds for $R_0$, $\bar{H}$, and $\Theta$.
+
+Conversely, Theorem~\ref{thm:hyperforest} proves that \emph{any} resolution of Witsenhausen-rate subadditivity beyond the Euler--forest frontier---whether positive or negative---must abandon universal block-factorized colorings. The sharpest concrete test case isolated by our work is the $125$-vertex graph $C_5^{\vee 3}$:
+\begin{quote}
+\textbf{Open Problem ($C_5^{\vee 3}$).} \emph{Does $\Theta(C_5^{\vee 3}) = 5\sqrt{5}$, or is $\Theta(C_5^{\vee 3}) < 5\sqrt{5}$?}
+\end{quote}
+A strict inequality $\Theta(C_5^{\vee 3}) < 5\sqrt{5}$ would immediately refute Witsenhausen-rate subadditivity $R_0(F \cup G) \le R_0(F) + R_0(G)$ (Proposition~\ref{prop:or-reduction}). By Theorem~\ref{thm:c5-barrier}(c), neither Lov\'asz $\vartheta$ nor Schrijver $\vartheta'$ can certify such a refutation; a promising algebraic avenue is Haemers's minrank over finite fields, where finding a fitting matrix for $C_5^{\vee 3}$ of rank at most $11$ over any field $\mathbb{F}$ would suffice. Conversely, proving $\Theta(C_5^{\vee 3}) > 10$ (and ultimately $5\sqrt{5}$) requires genuinely \emph{coupled, non-factorized} independent sets in $(C_5^{\vee 3})^{\boxtimes K}$ that exploit the specific cyclic structure of $C_5$ to break the Berge-hyperforest barrier of Theorem~\ref{thm:c5-barrier}. In our computational checks on $(C_5^{\vee 3})^{\boxtimes 2}$, the product independent set $S_{80} = \{0,2\}^2 \times \{0,2\}^2 \times I_2$ of size $80$ is a strongly rigid local maximum (every outside vertex conflicts with at least $18$ elements of $S_{80}$), suggesting that breaking $10$---if possible at all---will require novel coupled coding mechanisms at block length $K \ge 3$ or non-abelian constructions.
+
+\section*{Contribution and AI-Use Statement}
+
+In accordance with IEEE policy on AI-generated content: the mathematical proofs, computational verification script (in the repository directory \path{attempts/graph-entropy-subadditivity/code/}), and initial discovery notes were produced by an AI system (Gemini 4 Neon, Google) operating on a public open-problems repository. A separate adversarial AI audit (Antigravity, Google) independently verified every theorem and computation, generalized the bipartite forest theorem to arbitrary $s$-partite Berge hyperforests, tightened the typical-set proof of Theorem~\ref{thm:euler-forest}(b) and the closed-form Gaussian-period evaluation in Theorem~\ref{thm:caterpillar}(b), added the $2$-graph ceiling~\eqref{eq:c5-3-two-graph}, and prepared this manuscript. The human maintainer supervised the work, reviewed the mathematics, and is responsible for the content.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

@@ -1,0 +1,1505 @@
+\documentclass[12pt,draftclsnofoot,onecolumn,journal]{IEEEtran}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{fillbetween}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{remark}{Remark}
+
+\newcommand{\QSC}{\mathsf{QSC}}
+\newcommand{\BSC}{\mathsf{BSC}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\Unif}{\mathrm{Unif}}
+\newcommand{\supp}{\mathrm{supp}}
+\newcommand{\DKL}{D_{\mathrm{KL}}}
+\newcommand{\one}{\mathbf{1}}
+
+\title{Two-Valued Extremality for the Hypercontractivity Ribbon of the $m$-ary Symmetric Channel and a Sharp Operator-Norm Dichotomy}
+
+\author{%
+  [Author list TBD]\thanks{%
+  Verification code and catalog artifacts:
+  \url{https://github.com/gokhanmergen/information-theory-problems}.}%
+\thanks{AI use: the proofs, certification code, and Lean~4 formalization were
+generated with AI assistance (Gemini 4 Neon, Google), and were independently
+audited, strengthened, and prepared in manuscript form by a separate AI
+referee pass; the main theorem is kernel-verified in Lean~4, and the human
+authors are responsible for the content. See the Contribution and AI-Use
+Statement.}}
+
+\begin{document}
+
+\markboth{Two-Valued Extremality for the QSC Hypercontractivity Ribbon}%
+{Two-Valued Extremality for the QSC Hypercontractivity Ribbon}
+
+\maketitle
+
+\begin{abstract}
+Let $(X,Y)$ be the joint distribution of a uniform input $X$ on an $m$-letter
+alphabet ($m\ge 3$) passed through the $m$-ary symmetric channel
+$\QSC(m,\alpha)$ with crossover probability $\alpha\in[0,1]$, and let
+$T_\lambda f=\lambda f+(1-\lambda)\bar f$ be the associated self-adjoint
+Markov operator with eigenvalue $\lambda=1-\frac{m}{m-1}\alpha\in
+[-\frac{1}{m-1},1]$. We completely resolve the Two-Valued Extremizer
+Conjecture for the forward hypercontractivity ribbon $\cR(\QSC(m,\alpha))$:
+for every $m\ge 3$, every $\alpha\in[0,1]$, and all exponents $1<p\le q$,
+the hypercontractive inequality $\|T_\lambda f\|_q\le\|f\|_p$ (and
+equivalently Nair's KL-divergence ribbon inequality) holds for all nonnegative
+functions $f$ if and only if it holds for all two-valued nonnegative
+functions.
+
+At the same time, we uncover a sharp structural dichotomy between the
+hypercontractivity ribbon ($\|T_\lambda\|_{p\to q}\le 1$) and the general
+$L^p\to L^q$ operator norm ($\|T_\lambda\|_{p\to q}>1$). Whenever
+$\lambda\in[0,1]$ (positive correlation, all $1<p\le q$) or
+$\lambda\in[-\frac{1}{m-1},0)$ with $p\ge 2$ or $q\le 2$, an elementary
+positivity and Euler--Lagrange root-counting argument shows that \emph{every}
+global maximizer of $\|T_\lambda f\|_q/\|f\|_p$ is strictly positive and
+two-valued. By contrast, in the exact remaining quadrant
+$\lambda=-\mu<0$ and $1<p<2<q$, global operator-norm maximizers can take
+three distinct values (with the middle value having multiplicity at most one):
+we exhibit explicit rational strictly three-valued maximizers, both at the
+boundary $\alpha=1$ and for strictly positive channels ($\alpha=14/15$),
+certified by $50$-digit outward-rounded interval arithmetic. To prove that
+two-valued testing nevertheless suffices for the ribbon across the entire
+quadrant $1<p<2<q$, we combine two new ingredients: (i) an exact universal
+hypercontractivity theorem $\|T_{-\mu}f\|_{1+1/\mu}\le\|f\|_{1+\mu}$ at the
+unique self-dual spectral point $(1+\mu,1+1/\mu)$, proved via weighted AM--GM,
+and (ii) a compact measure-theoretic relaxation $\cD_m$ enforcing mass at
+least $1/m$ on the largest atom, paired with an elementary concavity lemma on
+$[0,1]$ that reduces ribbon membership to a \emph{single} extremal two-valued
+partition ($k=m-1$ for $1<p<1+\mu$, or $k=1$ for $1+\mu\le p<2$ and
+$q>1+1/\mu$). The same concavity mechanism yields single-partition ($k=m-1$)
+sufficiency for positive correlation in the quadrant $1<p\le 2\le q$. Finally,
+our complete resolution of the Two-Valued Extremizer Conjecture is formally
+machine-verified in Lean~4 and Mathlib against the frozen catalog statement
+(with kernel replay at trust level~$0$ and standard axioms only), via a
+measure-theory-free compact $7$-dimensional Carath\'eodory reformulation
+$\cK_m$ of $\cD_m$.
+\end{abstract}
+
+\IEEEpeerreviewmaketitle
+
+\section{Introduction}\label{sec:intro}
+
+\IEEEPARstart{H}{ypercontractivity} inequalities are foundational across
+functional analysis, discrete Fourier analysis, and information theory,
+governing small-set expansion, noise stability, strong data-processing
+inequalities, and strong converses~\cite{Bonami70,Nelson73,Beckner75,
+AhlswedeGacs76,Borell82,MOS13,Raginsky16,PolyanskiyWu17}. For a finite
+bipartite source $(X,Y)\sim P_{XY}$ on $\mathcal{X}\times\mathcal{Y}$, the
+\emph{forward hypercontractivity ribbon} $\cR(P_{XY})$ is the set of exponent
+pairs $(p,q)$ with $1<p\le q$ such that
+\begin{equation}\label{eq:hc-bilinear}
+\E_{P_{XY}}[f(X)g(Y)] \;\le\; \|f(X)\|_p\,\|g(Y)\|_{q'}
+\end{equation}
+for all nonnegative functions $f:\mathcal{X}\to\R_{\ge 0}$ and
+$g:\mathcal{Y}\to\R_{\ge 0}$, where $q'=q/(q-1)$ is the H\"older conjugate of
+$q$ and $\|f\|_p=(\E[f(X)^p])^{1/p}$. Equivalently, letting
+$(Tf)(y):=\E[f(X)\mid Y=y]$ denote the conditional expectation operator,
+$(p,q)\in\cR(P_{XY})$ if and only if the nonnegative $L^p\to L^q$ operator
+norm satisfies
+\begin{equation}\label{eq:hc-opnorm}
+\|T\|_{p\to q} \;:=\; \sup_{f\in\R_{\ge 0}^{\mathcal{X}}\setminus\{0\}}
+\frac{\|Tf\|_q}{\|f\|_p} \;\le\; 1.
+\end{equation}
+Anantharam, Gohari, Kamath, and Nair~\cite{AGKN13}, Nair~\cite{Nair14}, and
+Beigi and Gohari~\cite{BeigiGohari15} established an exact information-theoretic
+characterization: $(p,q)\in\cR(P_{XY})$ holds if and only if for every joint
+distribution $Q_{XY}\ll P_{XY}$,
+\begin{equation}\label{eq:nair-kl}
+\frac{1}{p}\DKL(Q_X\|P_X) + \left(1-\frac{1}{q}\right)\DKL(Q_Y\|P_Y)
+\;\le\; \DKL(Q_{XY}\|P_{XY}),
+\end{equation}
+a formulation that makes exact tensorization
+$\cR(P_{XY}^{\otimes n})=\cR(P_{XY})$ transparent.
+
+Despite this conceptual elegance, evaluating whether $(p,q)\in\cR(P_{XY})$
+requires checking a \emph{non-convex} optimization over all functions
+$f\ge 0$ (or all couplings $Q_{XY}\ll P_{XY}$). Exact ribbons are known in
+closed form only for a handful of canonical sources: the doubly symmetric
+binary source $\BSC(\alpha)$~\cite{Bonami70,Beckner75}, the bivariate
+Gaussian source~\cite{Nelson73,Borell82}, and the binary erasure source
+$\mathsf{BEC}(\varepsilon)$~\cite{Nair14,PolyanskiyWu17}. Even for the
+simplest non-binary symmetric channel---the uniform-input $m$-ary symmetric
+channel $\QSC(m,\alpha)$ with $m\ge 3$ and crossover probability
+$\alpha\in[0,1]$---the transition kernel is
+\begin{equation}\label{eq:qsc-kernel}
+W(y\mid x) \;=\;
+\begin{cases}
+1-\alpha, & y=x,\\
+\dfrac{\alpha}{m-1}, & y\neq x,
+\end{cases}
+\qquad x,y\in[m]:=\{1,\dots,m\},
+\end{equation}
+and the associated self-adjoint Markov operator on $L^2([m],\Unif)$ has the
+rank-one-plus-identity form
+\begin{equation}\label{eq:Tlam}
+(T_\lambda f)(x) \;=\; \lambda f(x) + (1-\lambda)\bar f,
+\qquad
+\bar f := \frac{1}{m}\sum_{i=1}^m f(i),
+\qquad
+\lambda := 1 - \frac{m}{m-1}\alpha \in \left[-\frac{1}{m-1},\,1\right].
+\end{equation}
+Unlike $\BSC(\alpha)$, where every function on $\{0,1\}$ is automatically
+two-valued, for $m\ge 3$ the functional optimization in~\eqref{eq:hc-opnorm}
+ranges over the $(m-1)$-dimensional simplex. A natural and long-standing test
+question---formalized in the open-problems catalog as
+\texttt{InfoTheory.Problems.HypercontractivityRibbonDiscrete.Statement}---asks
+whether two-valued functions suffice to determine the entire ribbon:
+
+\medskip
+\noindent\textbf{Two-Valued Extremizer Conjecture for $\QSC(m,\alpha)$.}
+\emph{For every $m\ge 3$, every $\alpha\in[0,1]$, and all $1<p\le q$, does
+the validity of~\eqref{eq:hc-bilinear} over all \emph{two-valued} nonnegative
+functions $f,g:[m]\to\R_{\ge 0}$ imply $(p,q)\in\cR(\QSC(m,\alpha))$?}
+\medskip
+
+\subsection{Related work}
+
+The continuous-time counterpart of $T_\lambda$---the Potts (complete-graph)
+semigroup $P_t=e^{-t}I+(1-e^{-t})\E$, which corresponds solely to positive
+eigenvalues $\lambda=e^{-t}\in(0,1]$---has been studied extensively via
+logarithmic Sobolev inequalities. Diaconis and
+Saloff-Coste~\cite{DiaconisSaloffCoste96} computed the exact log-Sobolev
+constant of the complete graph $K_m$, showing that its extremizer is
+two-valued (a single atom separated from the remaining $m-1$ equal
+coordinates). Gu and Polyanskiy~\cite{GuPolyanskiy23} extended this
+two-valued extremality to continuous-time nonlinear $p$-log-Sobolev
+inequalities ($p$-NLSIs) for the Potts semigroup, building on the improved
+hypercube log-Sobolev framework of Polyanskiy and
+Samorodnitsky~\cite{PolyanskiySamorodnitsky19}. For discrete spaces with
+general stationary weights, Oleszkiewicz~\cite{Oleszkiewicz03} and
+Wolff~\cite{Wolff07} investigated nonsymmetric two-point hypercontractivity
+and optimal constants up to universal factors for the positive-eigenvalue
+semigroup $T_t$.
+
+None of these continuous-time results, however, settles discrete-time
+$L^p\to L^q$ two-valued extremality for $\QSC(m,\alpha)$ across general
+exponents $1<p\le q$, and none addresses the negative-correlation regime
+$\alpha\in(\frac{m-1}{m},1]$ where $\lambda<0$ (which is not embeddable in
+any continuous-time Markov semigroup). As we demonstrate in
+Section~\ref{sec:quadrant}, it is precisely in this negative-correlation
+regime that a surprising phenomenon appears: two-valued extremality
+\emph{fails} for the operator norm $\|T_\lambda\|_{p\to q}$ when
+$1<p<2<q$, yet \emph{holds} for the hypercontractivity ribbon
+$\|T_\lambda\|_{p\to q}\le 1$.
+
+\subsection{Main contributions}
+
+Our primary theorem resolves the Two-Valued Extremizer Conjecture in full
+generality across all alphabet sizes $m\ge 3$, all crossover probabilities
+$\alpha\in[0,1]$, and all exponents $1<p\le q$.
+
+\begin{theorem}[Resolution of the Two-Valued Extremizer Conjecture]\label{thm:main}
+Let $m\ge 3$, $\alpha\in[0,1]$, and $1<p\le q$, and let
+$P_{XY}=\QSC(m,\alpha)\circ\Unif([m])$. Then $(p,q)\in\cR(P_{XY})$---meaning
+both the full functional inequality~\eqref{eq:hc-bilinear} and Nair's KL
+inequality~\eqref{eq:nair-kl} hold---if and only if~\eqref{eq:hc-bilinear}
+holds for all two-valued nonnegative functions $f,g:[m]\to\R_{\ge 0}$.
+
+Moreover, in the negative-correlation quadrant $\alpha\in(\frac{m-1}{m},1]$
+(so $\lambda=-\mu\in[-\frac{1}{m-1},0)$) with $1<p<2<q$:
+\begin{itemize}
+\item if $1+\mu\le p<2$ and $2<q\le 1+1/\mu$, then $(p,q)\in\cR(P_{XY})$ holds
+unconditionally;
+\item if $1<p<1+\mu$ and $q>2$, then testing \emph{only} the single two-valued
+partition $k=m-1$ (functions $f=(t,\dots,t,1)$ with $t\in[0,1]$) suffices;
+\item if $1+\mu\le p<2$ and $q>1+1/\mu$, then testing \emph{only} the single
+two-valued partition $k=1$ (functions $f=(t,1,\dots,1)$ with $t\in[0,1]$)
+suffices.
+\end{itemize}
+\end{theorem}
+
+Theorem~\ref{thm:main} is assembled from four structural theorems that map out
+the entire $(p,q,\lambda)$ phase diagram (summarized in
+Table~\ref{tab:regimes} and illustrated in Fig.~\ref{fig:phase}):
+
+\begin{enumerate}
+\item \textbf{Full operator-norm two-valued extremality outside
+$\{\lambda<0,\;1<p<2<q\}$ (Theorem~\ref{thm:opnorm-2val}):} For all
+$\alpha\in[0,\frac{m-1}{m}]$ ($\lambda\in[0,1]$, all $1<p\le q$) and all
+$\alpha\in(\frac{m-1}{m},1]$ ($\lambda<0$) with either $p\ge 2$ or $q\le 2$,
+\[
+\|T_\lambda\|_{p\to q}
+\;=\;
+\sup_{\substack{f\in\R_{\ge 0}^m\setminus\{0\}\\ f\text{ two-valued}}}
+\frac{\|T_\lambda f\|_q}{\|f\|_p}.
+\]
+Furthermore, whenever $\alpha\notin\{0,\frac{m-1}{m}\}$ and $p<q$, every
+global maximizer of $\|T_\lambda f\|_q/\|f\|_p$ is strictly positive and
+two-valued.
+
+\item \textbf{Three-valued structure and certified operator-norm failure in
+$\{\lambda<0,\;1<p<2<q\}$ (Theorem~\ref{thm:3val}):} For $\lambda=-\mu<0$ and
+$1<p<2<q$, every global maximizer of $\|T_{-\mu}f\|_q/\|f\|_p$ is strictly
+positive, takes at most \emph{three} distinct values $0<x_1<x_2<x_3$, and the
+middle value $x_2$ has multiplicity at most~$1$. Strict three-valued
+maximizers genuinely occur: using $50$-digit outward-rounded interval
+arithmetic, we certify explicit rational witnesses beating all two-valued
+functions both at $\alpha=1$ ($m=3,p=29/20,q=161/50$) and for a strictly
+positive channel $\alpha=14/15$ ($m=3,p=53/40,q=2041/500$).
+
+\item \textbf{Universal self-dual hypercontractivity (Theorem~\ref{thm:selfdual}):}
+For every $m\ge 3$ and every $\mu\in(0,\frac{1}{m-1}]$,
+\[
+\|T_{-\mu}f\|_{1+1/\mu} \;\le\; \|f\|_{1+\mu}
+\qquad \forall f\in\R_{\ge 0}^m.
+\]
+The point $(p_0,q_0)=(1+\mu,1+1/\mu)$ is the unique self-dual point
+($q_0=p_0'$) on the spectral boundary $(q-1)\mu^2=p-1$, and by $L^r$-norm
+monotonicity this single inequality unconditionally certifies the entire
+rectangle $p\ge 1+\mu$, $q\le 1+1/\mu$.
+
+\item \textbf{Single-partition sufficiency for positive correlation
+(Theorem~\ref{thm:pos-single}):} For $\lambda\in(0,1)$ and $1<p\le 2\le q$,
+testing only the single extremal two-valued partition $k=m-1$
+($f=(t,\dots,t,1)$, $t\in[0,1]$) suffices to certify
+$(p,q)\in\cR(\QSC(m,\alpha))$.
+\end{enumerate}
+
+As an immediate consequence, Theorem~\ref{thm:main} yields an explicit,
+tractable, one-dimensional characterization of $\cR(\QSC(m,\alpha))$ for all
+$m\ge 3$ and $\alpha\in[0,1]$ (Corollary~\ref{cor:computable}). Moreover,
+the full resolution of the Two-Valued Extremizer Conjecture
+(Theorem~\ref{thm:main}) has been formally machine-verified in Lean~4 and
+Mathlib~\cite{MouraUllrich21,Mathlib20} against the frozen problem statement
+\texttt{HypercontractivityRibbonDiscrete.Statement}, passing independent
+kernel replay at trust level~$0$ with standard axioms only
+(Section~\ref{sec:lean}).
+
+\begin{table}[t]
+\centering
+\small
+\caption{Complete $(p,q,\lambda)$ structural classification for
+$\QSC(m,\alpha)$ ($m\ge 3$, $\lambda=1-\frac{m}{m-1}\alpha$, $1<p<q$).}
+\label{tab:regimes}
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Regime} & \textbf{Op.\ norm $\|T_\lambda\|_{p\to q}$} & \textbf{Ribbon $\cR$ ($\|T_\lambda\|_{p\to q}\le 1$)} & \textbf{Result}\\
+\midrule
+$\lambda\in(0,1)$, $1<p\le 2\le q$ & All max.\ 2-valued & Single $k=m-1$ suffices & Thms.~\ref{thm:opnorm-2val}, \ref{thm:pos-single}\\
+$\lambda\in(0,1)$, $q<2$ or $p>2$ & All max.\ 2-valued & All 2-valued ($1\le k<m$) & Thm.~\ref{thm:opnorm-2val}\\
+$\lambda=-\mu<0$, $p\ge 2$ or $q\le 2$ & All max.\ 2-valued & All 2-valued ($1\le k<m$) & Thm.~\ref{thm:opnorm-2val}\\
+$\lambda=-\mu<0$, $1{+}\mu\le p<2<q\le 1{+}1/\mu$ & $\le 1$ ($\one$ achieves $1$) & Unconditionally in $\cR$ & Thm.~\ref{thm:selfdual}\\
+$\lambda=-\mu<0$, $1<p<1+\mu$, $q>2$ & \emph{3-valued max.\ exist} & Single $k=m-1$ suffices & Thms.~\ref{thm:main}, \ref{thm:3val}\\
+$\lambda=-\mu<0$, $1+\mu\le p<2$, $q>1+1/\mu$ & \emph{3-valued max.\ exist} & Single $k=1$ suffices & Thms.~\ref{thm:main}, \ref{thm:3val}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    name=plotA,
+    width=0.45\textwidth,
+    height=6.4cm,
+    xmin=1, xmax=2.5,
+    ymin=1, ymax=6.8,
+    xlabel={$p$},
+    ylabel={$q$},
+    title={(a) $\lambda=+\tfrac{1}{2}$ ($\alpha=\tfrac{1}{3}$, pos.\ corr.)},
+    title style={font=\small},
+    label style={font=\small},
+    tick label style={font=\footnotesize},
+    legend pos=south east,
+    legend style={font=\scriptsize, fill=white, fill opacity=0.92, draw=gray!50, inner sep=2pt},
+    grid=major,
+    grid style={dotted, gray!40},
+]
+% Diagonal q = p
+\addplot[name path=diagA, domain=1:2.5, black!60, thick] {x};
+% Exact numerical ribbon boundary q*(p) for m=3, lam=+0.5
+\addplot[name path=ribA, blue!80!black, very thick, smooth] coordinates {
+    (1.000, 1.0000) (1.050, 1.1940) (1.100, 1.3861) (1.200, 1.7663)
+    (1.300, 2.1439) (1.400, 2.5214) (1.500, 2.9004) (1.600, 3.2811)
+    (1.700, 3.6636) (1.800, 4.0476) (1.900, 4.4328) (2.000, 4.8188)
+    (2.150, 5.3993) (2.300, 5.9808) (2.500, 6.7575)
+};
+% Spectral line q_spec = 1 + 4(p-1)
+\addplot[domain=1:2.45, red!75!black, dashed, thick] {1 + 4*(x-1)};
+% Shade ribbon
+\addplot[blue!14] fill between[of=diagA and ribA];
+% Guide lines p=2, q=2
+\draw[gray!60, densely dotted] (axis cs:2,1) -- (axis cs:2,6.8);
+\draw[gray!60, densely dotted] (axis cs:1,2) -- (axis cs:2.5,2);
+% Annotations
+\node[font=\scriptsize, blue!70!black, align=center] at (axis cs:2.10, 3.85) {Ribbon $\cR$\\($\|T_\lambda\|_{p\to q}=1$)};
+\node[font=\scriptsize, black!80, align=center] at (axis cs:1.42, 5.80) {All norm maximizers\\2-valued (Thm.~\ref{thm:opnorm-2val})};
+\node[font=\scriptsize, blue!60!black, align=center] at (axis cs:1.35, 4.25) {$k{=}m{-}1$\\(Thm.~\ref{thm:pos-single})};
+\legend{$q=p$, $q^*(p)$, $1{+}\tfrac{p-1}{\lambda^2}$}
+\end{axis}
+
+\begin{axis}[
+    name=plotB,
+    at={(plotA.east)},
+    anchor=west,
+    xshift=1.35cm,
+    width=0.45\textwidth,
+    height=6.4cm,
+    xmin=1, xmax=2.5,
+    ymin=1, ymax=6.8,
+    xlabel={$p$},
+    ylabel={$q$},
+    title={(b) $\lambda=-\tfrac{1}{2}$ ($\alpha=1$, neg.\ corr.)},
+    title style={font=\small},
+    label style={font=\small},
+    tick label style={font=\footnotesize},
+    legend pos=south east,
+    legend style={font=\scriptsize, fill=white, fill opacity=0.92, draw=gray!50, inner sep=2pt},
+    grid=major,
+    grid style={dotted, gray!40},
+]
+% Universal rectangle [1.5, 2] x [2, 3]
+\fill[green!22, opacity=0.8] (axis cs:1.5,2) rectangle (axis cs:2,3);
+% Diagonal q = p
+\addplot[name path=diagB, domain=1:2.5, black!60, thick] {x};
+% Exact numerical ribbon boundary q*(p) for m=3, lam=-0.5
+\addplot[name path=ribB, blue!80!black, very thick, smooth] coordinates {
+    (1.000, 1.0000) (1.050, 1.1481) (1.100, 1.3237) (1.200, 1.7323)
+    (1.300, 2.1653) (1.400, 2.5910) (1.500, 3.0000) (1.600, 3.3914)
+    (1.700, 3.7668) (1.800, 4.1285) (1.900, 4.4786) (2.000, 4.8188)
+    (2.150, 5.3139) (2.300, 5.7940) (2.500, 6.4160)
+};
+% Spectral line q_spec = 1 + 4(p-1)
+\addplot[domain=1:2.45, red!75!black, dashed, thick] {1 + 4*(x-1)};
+% Shade ribbon
+\addplot[blue!12] fill between[of=diagB and ribB];
+% Re-highlight universal rectangle border
+\draw[green!55!black, thick] (axis cs:1.5,2) rectangle (axis cs:2,3);
+% Quadrant boundaries p=2, q=2, p=1.5, q=3
+\draw[black!70, densely dotted, thick] (axis cs:2,1) -- (axis cs:2,6.8);
+\draw[black!70, densely dotted, thick] (axis cs:1,2) -- (axis cs:2.5,2);
+\draw[gray!65, dotted] (axis cs:1.5,2) -- (axis cs:1.5,6.8);
+% Self-dual point (1.5, 3)
+\addplot[only marks, mark=*, mark size=2.3pt, green!45!black] coordinates {(1.5, 3.0)};
+% Case A 3-valued witness (1.45, 3.22)
+\addplot[only marks, mark=triangle*, mark size=2.8pt, orange!85!black] coordinates {(1.45, 3.22)};
+% Annotations
+\node[font=\scriptsize, green!40!black, align=center] at (axis cs:1.75, 2.48) {Thm.~\ref{thm:selfdual}};
+\node[font=\scriptsize, green!35!black, anchor=west] at (axis cs:1.62, 3.22) {$(1{+}\mu,1{+}1/\mu)$};
+\draw[->, green!45!black, thin] (axis cs:1.63, 3.17) -- (axis cs:1.52, 3.02);
+\node[font=\scriptsize, orange!80!black, anchor=east, align=right] at (axis cs:1.42, 3.55) {Case~A\\3-val.\ max};
+\node[font=\scriptsize, black!80, align=center] at (axis cs:1.25, 5.45) {$k{=}m{-}1$\\(Thm.~\ref{thm:main})};
+\node[font=\scriptsize, black!80, align=center] at (axis cs:1.75, 5.85) {$k{=}1$\\(Thm.~\ref{thm:main})};
+\node[font=\scriptsize, black!70, align=center] at (axis cs:2.26, 4.55) {2-val.\\(Thm.~\ref{thm:opnorm-2val})};
+\legend{$q=p$, $q^*(p)$, $1{+}\tfrac{p-1}{\mu^2}$}
+\end{axis}
+\end{tikzpicture}
+\caption{Phase diagram of the $(p,q)$ plane for $\QSC(3,\alpha)$ (ribbon
+curves $q^*(p)$ computed numerically via Corollary~\ref{cor:computable}; all
+structural boundaries are rigorous). (a)~For positive correlation
+($\lambda=+1/2$), every operator-norm maximizer is two-valued throughout
+$1<p<q$, and the single partition $k=m-1$ suffices on $1<p\le 2\le q$.
+(b)~For negative correlation ($\lambda=-\mu=-1/2$), two-valued operator-norm
+extremality holds on $q\le 2$ and $p\ge 2$, whereas strict three-valued
+operator-norm maximizers arise inside $\{1<p<2<q\}\cap\{q>q^*(p)\}$ (such as
+the certified Case~A witness at $(1.45,3.22)$). Nevertheless, the ribbon
+boundary $q^*(p)$ is tangent to the spectral line at the self-dual point
+$(1+\mu,1+1/\mu)=(1.5,3)$ (Theorem~\ref{thm:selfdual}), switching single-partition
+sufficiency from $k=m-1$ ($p<1+\mu$) to $k=1$ ($p\ge 1+\mu,q>1+1/\mu$).}
+\label{fig:phase}
+\end{figure}
+
+\section{Preliminaries and Two-Valued Reduction}\label{sec:prelim}
+
+Throughout, fix $m\ge 3$, $\alpha\in[0,1]$, and $1<p\le q$, with H\"older
+conjugates $p'=p/(p-1)$ and $q'=q/(q-1)$ satisfying $1<q'\le p'$. Write
+$P_{XY}$ for the joint distribution $P(x,y)=\frac{1}{m}W(y\mid x)$ on
+$[m]\times[m]$ induced by $X\sim\Unif([m])$ and the channel
+$W=\QSC(m,\alpha)$ in~\eqref{eq:qsc-kernel}. Both marginals are uniform:
+$P_X=P_Y=\Unif([m])$. Because $W$ is symmetric, for all
+$f,g:[m]\to\R$,
+\[
+\E_{P_{XY}}[f(X)g(Y)]
+\;=\; \frac{1}{m}\sum_{y=1}^m (T_\lambda f)(y)\,g(y)
+\;=\; \frac{1}{m}\sum_{x=1}^m f(x)\,(T_\lambda g)(x),
+\]
+where $T_\lambda$ is given by~\eqref{eq:Tlam}. We write
+$\|f\|_r:=(\frac{1}{m}\sum_{i=1}^m |f_i|^r)^{1/r}$ for $r\ge 1$, and say
+that $f:[m]\to\R$ is \emph{two-valued} if $|\{f(i):i\in[m]\}|\le 2$.
+
+A key structural feature of $\QSC(m,\alpha)$ is that $T_\lambda$ preserves
+both nonnegativity (since $W\ge 0$) and the class of two-valued functions:
+if $f([m])\subseteq\{a,b\}$, then
+$(T_\lambda f)([m])\subseteq\{\lambda a+(1-\lambda)\bar f,\,
+\lambda b+(1-\lambda)\bar f\}$. This yields an exact equivalence between
+the bilinear two-valued test, the primal and dual two-valued operator
+bounds, and Nair's KL inequality.
+
+\begin{proposition}[Two-valued equivalence and KL implication]\label{prop:equiv}
+Let $m\ge 2$, $\alpha\in[0,1]$, $\lambda=1-\frac{m}{m-1}\alpha$, and
+$1<p\le q$.
+\begin{enumerate}
+\item[(a)] The following three conditions are equivalent:
+\begin{enumerate}
+\item[(i)] $\E_{P_{XY}}[f(X)g(Y)]\le\|f\|_p\|g\|_{q'}$ for all two-valued
+$f,g:[m]\to\R_{\ge 0}$;
+\item[(ii)] $\|T_\lambda f\|_q\le\|f\|_p$ for all two-valued
+$f:[m]\to\R_{\ge 0}$;
+\item[(iii)] $\|T_\lambda g\|_{p'}\le\|g\|_{q'}$ for all two-valued
+$g:[m]\to\R_{\ge 0}$.
+\end{enumerate}
+\item[(b)] If $\|T_\lambda f\|_q\le\|f\|_p$ holds for all
+$f:[m]\to\R_{\ge 0}$, then Nair's KL inequality~\eqref{eq:nair-kl} holds for
+every joint distribution $Q_{XY}\ll P_{XY}$ (including at the boundary values
+$\alpha\in\{0,1\}$ where $P_{XY}$ has zero entries).
+\end{enumerate}
+\end{proposition}
+
+\begin{IEEEproof}
+\textbf{(a)} Assume~(i) and let $f:[m]\to\R_{\ge 0}$ be two-valued. Since
+$T_\lambda f\ge 0$ is two-valued and $q-1>0$, the function
+$g(y):=((T_\lambda f)(y))^{q-1}$ is nonnegative and two-valued (with
+$0^{q-1}=0$ if $(T_\lambda f)(y)=0$). Applying~(i) to $(f,g)$ and using
+$(q-1)q'=q$ and $q/q'=q-1$ gives
+\[
+\|T_\lambda f\|_q^q
+= \E_{P_{XY}}[f(X)g(Y)]
+\le \|f\|_p\|g\|_{q'}
+= \|f\|_p\|T_\lambda f\|_q^{q-1}.
+\]
+If $\|T_\lambda f\|_q=0$, then $\|T_\lambda f\|_q\le\|f\|_p$ is trivial;
+otherwise dividing by $\|T_\lambda f\|_q^{q-1}$ yields~(ii). Conversely,
+(ii)$\Rightarrow$(i) follows immediately from H\"older's inequality, since
+\[
+\E_{P_{XY}}[f(X)g(Y)] = \E[(T_\lambda f)(Y)g(Y)]
+\le \|T_\lambda f\|_q\|g\|_{q'}
+\le \|f\|_p\|g\|_{q'}.
+\]
+The equivalence (i)$\Leftrightarrow$(iii) is identical upon setting
+$f(x):=((T_\lambda g)(x))^{p'-1}$ for any two-valued $g\ge 0$ and using
+$(p'-1)p=p'$ and $p'/p=p'-1$.
+
+\textbf{(b)} Assume $\|T_\lambda f\|_q\le\|f\|_p$ for all $f\ge 0$, so
+$\E_{P_{XY}}[f(X)g(Y)]\le\|f\|_p\|g\|_{q'}$ for all $f,g\ge 0$ by H\"older's
+inequality. Let $Q_{XY}$ be any distribution on $[m]\times[m]$ with
+$Q_{XY}\ll P_{XY}$ (i.e., $P(x,y)=0\Rightarrow Q(x,y)=0$). Since
+$P_X(x)=P_Y(y)=1/m>0$ everywhere, we may define
+$f(x):=(Q_X(x)/P_X(x))^{1/p}\ge 0$ and $g(y):=(Q_Y(y)/P_Y(y))^{1/q'}\ge 0$.
+Then $\|f\|_p=(\sum_x Q_X(x))^{1/p}=1$ and $\|g\|_{q'}=(\sum_y Q_Y(y))^{1/q'}=1$,
+whence $\sum_{x,y}P(x,y)f(x)g(y)\le 1$.
+
+Let $S_Q:=\{(x,y)\in[m]^2:Q(x,y)>0\}$, which is nonempty. For every
+$(x,y)\in S_Q$, absolute continuity ensures $P(x,y)>0$, while
+$Q_X(x)\ge Q(x,y)>0$ and $Q_Y(y)\ge Q(x,y)>0$ ensure $f(x)>0$ and $g(y)>0$.
+By Jensen's inequality for the concave function $\log_2$,
+\begin{align*}
+\sum_{(x,y)\in S_Q} Q(x,y)\log_2\frac{P(x,y)f(x)g(y)}{Q(x,y)}
+&\;\le\; \log_2\!\left(\sum_{(x,y)\in S_Q} P(x,y)f(x)g(y)\right)\\
+&\;\le\; \log_2\!\left(\sum_{x,y} P(x,y)f(x)g(y)\right) \;\le\; 0.
+\end{align*}
+Expanding the logarithm on the left-hand side and summing the marginal terms
+over $S_Q$ (using $\sum_{y:(x,y)\in S_Q}Q(x,y)=Q_X(x)$ for $Q_X(x)>0$ and
+analogously for $Q_Y$) gives
+\[
+-\DKL(Q_{XY}\|P_{XY}) + \frac{1}{p}\DKL(Q_X\|P_X)
++ \left(1-\frac{1}{q}\right)\DKL(Q_Y\|P_Y) \;\le\; 0,
+\]
+which is~\eqref{eq:nair-kl}.
+\end{IEEEproof}
+
+\section{Positivity, Root Counting, and Two-Valued Operator-Norm Extremality}\label{sec:opnorm}
+
+Define the scale-invariant objective $\Phi(f):=\|T_\lambda f\|_q/\|f\|_p$ on
+$\R_{\ge 0}^m\setminus\{0\}$, and restrict by positive homogeneity to the
+compact simplex
+\[
+S \;:=\; \left\{f\in\R_{\ge 0}^m : \frac{1}{m}\sum_{i=1}^m f_i = 1\right\}.
+\]
+Since $\|f\|_p\ge\bar f=1$ on $S$, $\Phi$ is continuous on $S$ and attains
+its global maximum $M=\|T_\lambda\|_{p\to q}\ge\Phi(\one)=1$.
+
+We first rule out boundary maximizers whenever $m\ge 3$, $1<p<q$, and
+$\lambda\notin\{0,1\}$.
+
+\begin{lemma}[Strict positivity of global maximizers]\label{lem:positivity}
+Let $m\ge 3$, $1<p<q$, and $\lambda\in[-\frac{1}{m-1},1)\setminus\{0\}$.
+Every global maximizer $f\in S$ of $\Phi$ satisfies $f_i>0$ and
+$(T_\lambda f)_i>0$ for all $i\in[m]$.
+\end{lemma}
+
+\begin{IEEEproof}
+Suppose for contradiction that some coordinate vanishes; by symmetry assume
+$f_1=0$. Set $A:=\frac{1}{m}\sum_{j=1}^m (T_\lambda f)_j^{q-1}$,
+$B:=\frac{1}{m}\sum_{j=1}^m (T_\lambda f)_j^q$, and
+$C:=\frac{1}{m}\sum_{j=1}^m f_j^p\ge 1$. Since
+$\overline{T_\lambda f}=\bar f=1$, Jensen's inequality gives $B\ge 1$.
+For $\varepsilon>0$, consider the perturbation $f_\varepsilon:=f+\varepsilon e_1$
+(using scale invariance of $\Phi$). In the denominator,
+\[
+\frac{1}{m}\sum_{j=1}^m (f_\varepsilon)_j^p \;=\; C + \frac{\varepsilon^p}{m}
+\;=\; C + o(\varepsilon)
+\]
+because $p>1$. In the numerator,
+$(T_\lambda f_\varepsilon)_1=(1-\lambda)+(\lambda+\frac{1-\lambda}{m})\varepsilon$
+with $1-\lambda>0$, and for $j\ge 2$,
+$(T_\lambda f_\varepsilon)_j=(T_\lambda f)_j+\frac{1-\lambda}{m}\varepsilon$.
+Because $q>1$, the map $u\mapsto u^q$ is $C^1$ on $[0,\infty)$ with
+derivative $qu^{q-1}$ vanishing at $u=0$ (in particular, if
+$(T_\lambda f)_j=0$, then
+$(T_\lambda f_\varepsilon)_j^q=(\frac{1-\lambda}{m}\varepsilon)^q=o(\varepsilon)$).
+Differentiating $\log\Phi(f_\varepsilon)$ at $\varepsilon=0^+$ therefore yields
+\[
+\left.\frac{d}{d\varepsilon}\log\Phi(f_\varepsilon)\right|_{\varepsilon=0^+}
+\;=\; \frac{1}{mB}\Big(\lambda(1-\lambda)^{q-1} + (1-\lambda)A\Big).
+\]
+We consider the two signs of $\lambda$:
+\begin{itemize}
+\item If $\lambda\in(0,1)$, then $\lambda(1-\lambda)^{q-1}>0$ and
+$(1-\lambda)A>0$, so the right derivative is strictly positive.
+\item If $\lambda=-\mu\in[-\frac{1}{m-1},0)$, then $(T_\lambda f)_1=1+\mu$
+and expanding $A$ gives
+\[
+-\mu(1+\mu)^{q-1}+(1+\mu)A
+\;=\; \frac{1-(m-1)\mu}{m}(1+\mu)^{q-1}
++ \frac{1+\mu}{m}\sum_{j=2}^m (T_{-\mu}f)_j^{q-1}.
+\]
+The first term is nonnegative since $\mu\le\frac{1}{m-1}$. Could
+$(T_{-\mu}f)_j=0$ for all $j\in\{2,\dots,m\}$? Since
+$(T_{-\mu}f)_j=1+\mu-\mu f_j$, that would force
+$f_j=\frac{1+\mu}{\mu}\ge m$ for all $m-1$ indices $j\ge 2$, yielding
+$\sum_{j=1}^m f_j\ge (m-1)m>m$ (using $m\ge 3$), contradicting $\bar f=1$.
+Hence at least one $j\ge 2$ satisfies $(T_{-\mu}f)_j>0$, so the right
+derivative is again strictly positive.
+\end{itemize}
+In either case $\Phi(f_\varepsilon)>\Phi(f)$ for sufficiently small
+$\varepsilon>0$, contradicting optimality of $f$. Thus $f_i>0$ for all $i$.
+
+Finally, if $\lambda\in(0,1)$ then $(T_\lambda f)_i=\lambda f_i+1-\lambda>1-\lambda>0$.
+If $\lambda=-\mu<0$, then $f_j>0$ for all $j$ and $\sum_{j=1}^m f_j=m$ imply
+$f_i<m\le\frac{1+\mu}{\mu}$, whence $(T_{-\mu}f)_i=1+\mu-\mu f_i>0$ for all
+$i\in[m]$.
+\end{IEEEproof}
+
+\begin{remark}[Sharpness of $m\ge 3$]
+The hypothesis $m\ge 3$ in Lemma~\ref{lem:positivity} is sharp: when $m=2$
+and $\alpha=1$ ($\lambda=-1$, the deterministic bit-flip channel), the
+boundary vector $f=(2,0)$ has $T_{-1}f=(0,2)$ and achieves the global
+maximum $\|T_{-1}\|_{p\to q}=2^{1/p-1/q}$ for $p<q$.
+\end{remark}
+
+We can now establish two-valued extremality of the full operator norm
+$\|T_\lambda\|_{p\to q}$ outside the single negative-correlation quadrant
+$1<p<2<q$.
+
+\begin{theorem}[Operator-norm two-valued extremality]\label{thm:opnorm-2val}
+Let $m\ge 3$, $\alpha\in[0,1]$, $\lambda=1-\frac{m}{m-1}\alpha$, and
+$1<p\le q$. If any of the following holds:
+\begin{enumerate}
+\item[(i)] $\alpha\in[0,\frac{m-1}{m}]$ ($\lambda\in[0,1]$) and $1<p\le q$;
+\item[(ii)] $\alpha\in(\frac{m-1}{m},1]$ ($\lambda\in[-\frac{1}{m-1},0)$) and $2\le p\le q$;
+\item[(iii)] $\alpha\in(\frac{m-1}{m},1]$ ($\lambda\in[-\frac{1}{m-1},0)$) and $1<p\le q\le 2$;
+\end{enumerate}
+then
+\[
+\|T_\lambda\|_{p\to q}
+\;=\;
+\sup_{\substack{f\in\R_{\ge 0}^m\setminus\{0\}\\ f\text{ two-valued}}}
+\frac{\|T_\lambda f\|_q}{\|f\|_p}.
+\]
+Moreover, in all three cases (whenever $\alpha\notin\{0,\frac{m-1}{m}\}$ and
+$p<q$), \emph{every} global maximizer $f\in\R_{\ge 0}^m\setminus\{0\}$ of
+$\Phi$ is strictly positive and two-valued.
+\end{theorem}
+
+\begin{IEEEproof}
+The degenerate cases are immediate: if $p=q$, Jensen's inequality on each row
+of the doubly stochastic matrix $W$ gives $\|T_\lambda f\|_p\le\|f\|_p$, so
+$\|T_\lambda\|_{p\to p}=1=\Phi(\one)$; if $\lambda=0$, then
+$T_0 f=\bar f\one$ gives $\|T_0 f\|_q=\bar f\le\|f\|_p$, so
+$\|T_0\|_{p\to q}=1=\Phi(\one)$; if $\lambda=1$ ($T_1=I$) and $p<q$,
+monotonicity of $\ell_r$ sums $(\sum f_i^q)^{1/q}\le(\sum f_i^p)^{1/p}$ yields
+$\|f\|_q/\|f\|_p\le m^{1/p-1/q}$, achieved by the two-valued vector $e_1$.
+
+Assume henceforth that $1<p<q$ and $\lambda\in[-\frac{1}{m-1},1)\setminus\{0\}$,
+and let $f\in S$ be a global maximizer of $\Phi$. By
+Lemma~\ref{lem:positivity}, $f_i\in(0,x_{\max})$ for all $i$, where
+$x_{\max}:=\infty$ if $\lambda>0$ and $x_{\max}:=\frac{1+\mu}{\mu}$ if
+$\lambda=-\mu<0$. Since $\Phi$ is scale-invariant and $C^\infty$ in a
+neighborhood of $f$, the unconstrained stationarity condition
+$\partial\log\Phi/\partial f_i=0$ holds at $f$ for every $i\in[m]$:
+\begin{equation}\label{eq:EL-raw}
+0 \;=\; \frac{\lambda(\lambda f_i+1-\lambda)^{q-1}+(1-\lambda)A}{mB}
+- \frac{f_i^{p-1}}{mC},
+\end{equation}
+where $A=\frac{1}{m}\sum_j(T_\lambda f)_j^{q-1}$,
+$B=\frac{1}{m}\sum_j(T_\lambda f)_j^q>0$, and
+$C=\frac{1}{m}\sum_j f_j^p\ge 1$. Multiplying~\eqref{eq:EL-raw} by $-mB$ shows
+that every coordinate $x=f_i\in(0,x_{\max})$ solves
+\begin{equation}\label{eq:EL-h}
+h(x) = c_2,
+\qquad
+h(x) := c_1 x^{p-1} - \lambda(\lambda x+1-\lambda)^{q-1},
+\end{equation}
+with $c_1:=B/C>0$ and $c_2:=(1-\lambda)A>0$. Differentiating $h$ on
+$(0,x_{\max})$ gives
+\begin{equation}\label{eq:hprime}
+h'(x) \;=\; c_1(p-1)x^{p-2} - \lambda^2(q-1)(\lambda x+1-\lambda)^{q-2}
+\;=\; \lambda^2(q-1)x^{p-2}\Big(e^K - e^{\psi(x)}\Big),
+\end{equation}
+where $K:=\ln\bigl(\frac{c_1(p-1)}{\lambda^2(q-1)}\bigr)$ and
+\begin{equation}\label{eq:psi}
+\psi(x) := (q-2)\ln(\lambda x+1-\lambda)-(p-2)\ln x,
+\qquad
+\psi'(x) = \frac{(q-p)\lambda x - (p-2)(1-\lambda)}{x(\lambda x+1-\lambda)}.
+\end{equation}
+We count the roots of $h(x)=c_2$ in $(0,x_{\max})$ by cases:
+
+\textbf{Case~(i-a): $\lambda\in(0,1)$ and $1<p\le 2$.}
+Because $q>p$, $\lambda>0$, and $-(p-2)(1-\lambda)\ge 0$, we have
+$\psi'(x)>0$ strictly on $(0,\infty)$. Hence $h'(x)$ changes sign at most
+once on $(0,\infty)$, so $h(x)=c_2$ has at most two roots in $(0,\infty)$.
+
+\textbf{Case~(i-b): $\lambda\in(0,1)$ and $2<p<q$.}
+Here $\psi'(x)$ vanishes uniquely at
+$x_0=\frac{(p-2)(1-\lambda)}{(q-p)\lambda}>0$, with $\psi'<0$ on $(0,x_0)$
+and $\psi'>0$ on $(x_0,\infty)$. Moreover, $\lim_{x\to 0^+}\psi(x)=+\infty$
+(since $p>2$) and $\lim_{x\to\infty}\psi(x)=+\infty$ (since $q>p$). If
+$\psi(x_0)\ge K$, then $h'(x)\le 0$ on $(0,\infty)$ (with at most one zero),
+so $h(x)<h(0)=-\lambda(1-\lambda)^{q-1}<0<c_2$ for all $x>0$, impossible.
+Otherwise, there exist unique $0<r_1<x_0<r_2<\infty$ such that $h'<0$ on
+$(0,r_1)$, $h'>0$ on $(r_1,r_2)$, and $h'<0$ on $(r_2,\infty)$. Because $h$ is
+strictly decreasing on $[0,r_1]$ and $h(0)=-\lambda(1-\lambda)^{q-1}<0<c_2$,
+we have $h(x)<0<c_2$ throughout $(0,r_1]$, so \emph{zero} roots lie in
+$(0,r_1]$. At most one root lies in $(r_1,r_2]$ (strictly increasing) and at
+most one lies in $(r_2,\infty)$ (strictly decreasing), giving at most two
+roots in $(0,\infty)$.
+
+\textbf{Case~(ii): $\lambda=-\mu\in[-\frac{1}{m-1},0)$ and $2\le p<q$.}
+On $(0,x_{\max})$, the numerator of $\psi'(x)$ is
+$-(q-p)\mu x-(p-2)(1+\mu)<0$, so $\psi$ is strictly decreasing on
+$(0,x_{\max})$. Thus $h'$ changes sign at most once, and $h(x)=c_2$ has at
+most two roots in $(0,x_{\max})$.
+
+\textbf{Case~(iii): $\lambda=-\mu\in[-\frac{1}{m-1},0)$ and $1<p<q\le 2$.}
+Let $f\in S$ be any global maximizer of $\Phi$. By Lemma~\ref{lem:positivity},
+$f>0$ and $T_\lambda f>0$. Set $g:=(T_\lambda f)^{q-1}>0$. By
+self-adjointness of $T_\lambda$ and H\"older's inequality,
+\[
+\|T_\lambda f\|_q^q
+= \E[(T_\lambda f)\,g]
+= \E[f\,(T_\lambda g)]
+\le \|f\|_p\|T_\lambda g\|_{p'}.
+\]
+Since $\|g\|_{q'}=\|T_\lambda f\|_q^{q/q'}=\|T_\lambda f\|_q^{q-1}$, this
+gives
+\[
+\frac{\|T_\lambda g\|_{p'}}{\|g\|_{q'}}
+\;\ge\; \frac{\|T_\lambda f\|_q}{\|f\|_p}
+\;=\; \|T_\lambda\|_{p\to q}
+\;=\; \|T_\lambda\|_{q'\to p'},
+\]
+so $g$ is a global maximizer of $\|T_\lambda g\|_{p'}/\|g\|_{q'}$. Since
+$2\le q'<p'$, Case~(ii) implies that $g$ is two-valued. Because
+$u\mapsto u^{1/(q-1)}$ is injective on $(0,\infty)$ and $\lambda\neq 0$,
+both $T_\lambda f=g^{1/(q-1)}$ and
+$f=\lambda^{-1}(T_\lambda f-(1-\lambda)\bar f\one)$ are two-valued.
+\end{IEEEproof}
+
+\section{The Negative-Correlation Quadrant $1<p<2<q$: Three-Valued Maximizers and Universal Contraction}\label{sec:quadrant}
+
+Throughout this section, set $\alpha\in(\frac{m-1}{m},1]$, so
+$\lambda=-\mu\in[-\frac{1}{m-1},0)$ with $0<\mu\le\frac{1}{m-1}\le\frac{1}{2}$,
+and focus on the single remaining quadrant $1<p<2<q$.
+
+\subsection{Three-valued structure and certified failure of two-valued operator-norm extremality}
+
+In this quadrant, the root-counting argument of Theorem~\ref{thm:opnorm-2val}
+no longer caps the number of roots at two: $\psi$ attains a unique interior
+maximum, permitting up to three distinct roots. A second-order variation
+constrains the multiplicity of the middle root, and interval arithmetic
+certifies that three-valued maximizers genuinely beat all two-valued
+functions when $\|T_{-\mu}\|_{p\to q}>1$.
+
+\begin{theorem}[Three-valued structure and strict operator-norm counterexamples]\label{thm:3val}
+Let $m\ge 3$, $\lambda=-\mu\in[-\frac{1}{m-1},0)$, and $1<p<2<q$.
+\begin{enumerate}
+\item[(a)] Every global maximizer $f\in S$ of $\Phi$ is strictly positive
+and takes at most three distinct values $0<x_1<x_2<x_3<\frac{1+\mu}{\mu}$.
+Whenever three distinct values occur, the Euler--Lagrange function $h$
+in~\eqref{eq:EL-h} satisfies $h'(x_1)>0$, $h'(x_2)<0$, and $h'(x_3)>0$, and
+the middle value $x_2$ occurs on \emph{at most one} coordinate of $f$.
+\item[(b)] Two-valued extremality for $\|T_{-\mu}\|_{p\to q}$ fails
+strictly, both at the boundary $\alpha=1$ and for strictly positive channels
+$\alpha\in(\frac{m-1}{m},1)$:
+\begin{itemize}
+\item \textbf{Case~A} ($m=3$, $\alpha=1$, $\lambda=-1/2$, $p=29/20$,
+$q=161/50$): at $f^*=(\frac{2155}{10000},\frac{5354}{10000},1)$,
+\[
+\frac{\|T_{-1/2}f^*\|_q}{\|f^*\|_p} \;\ge\; 1.00725554567145
+\;>\; 1.00723999992079 \;\ge\;
+\sup_{\substack{f\in\R_{\ge 0}^3\setminus\{0\}\\ f\text{ two-valued}}}
+\frac{\|T_{-1/2}f\|_q}{\|f\|_p}.
+\]
+\item \textbf{Case~B} ($m=3$, $\alpha=14/15$, $\lambda=-2/5$, $p=53/40$,
+$q=2041/500$): at $f^*=(\frac{1074}{10000},\frac{5186}{10000},1)$,
+\[
+\frac{\|T_{-2/5}f^*\|_q}{\|f^*\|_p} \;\ge\; 1.01776158607708
+\;>\; 1.01772999467811 \;\ge\;
+\sup_{\substack{f\in\R_{\ge 0}^3\setminus\{0\}\\ f\text{ two-valued}}}
+\frac{\|T_{-2/5}f\|_q}{\|f\|_p}.
+\]
+\end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{IEEEproof}
+\textbf{(a)} By Lemma~\ref{lem:positivity} and~\eqref{eq:EL-h}, every
+coordinate $f_i\in(0,x_{\max})$ ($x_{\max}=\frac{1+\mu}{\mu}$) solves
+$h(f_i)=c_2$. In~\eqref{eq:psi},
+\[
+\psi'(x) \;=\; \frac{(2-p)(1+\mu)-(q-p)\mu x}{x(1+\mu-\mu x)}
+\]
+has a unique zero $x_0=\frac{(2-p)(1+\mu)}{(q-p)\mu}$, which satisfies
+$0<x_0<x_{\max}$ because $2-p<q-p$ (as $q>2$). Thus $\psi'>0$ on $(0,x_0)$
+and $\psi'<0$ on $(x_0,x_{\max})$, with
+$\lim_{x\to 0^+}\psi(x)=\lim_{x\to x_{\max}^-}\psi(x)=-\infty$. If
+$\psi(x_0)\le K$, then $h'\ge 0$ on $(0,x_{\max})$ with at most one zero, so
+$h$ is strictly increasing and $h(x)=c_2$ has at most one root. Otherwise
+there exist unique $0<r_1<x_0<r_2<x_{\max}$ such that $h'>0$ on $(0,r_1)$,
+$h'<0$ on $(r_1,r_2)$, and $h'>0$ on $(r_2,x_{\max})$. Hence $h(x)=c_2$ has
+at most three roots in $(0,x_{\max})$. Moreover, if $h(r_1)=c_2$, then
+$h(x)<c_2$ on both $(0,r_1)$ and $(r_1,r_2]$, leaving at most two roots
+total; similarly $h(r_2)=c_2$ leaves at most two roots total. Therefore,
+whenever three distinct roots $x_1<x_2<x_3$ exist, they must satisfy
+$x_1\in(0,r_1)$, $x_2\in(r_1,r_2)$, and $x_3\in(r_2,x_{\max})$, whence
+$h'(x_1)>0$, $h'(x_2)<0$, and $h'(x_3)>0$.
+
+Now suppose two distinct indices $i\neq j$ satisfy $f_i=f_j=x>0$, and let
+$u:=(T_{-\mu}f)_i=(T_{-\mu}f)_j=1+\mu-\mu x>0$. For small $|\varepsilon|$,
+the perturbation $f_\varepsilon:=f+\varepsilon(e_i-e_j)$ preserves
+$\overline{f_\varepsilon}=1$ identically, leaves $(T_{-\mu}f_\varepsilon)_k$
+unchanged for $k\notin\{i,j\}$, and shifts $(T_{-\mu}f_\varepsilon)_i=u-\mu\varepsilon$
+and $(T_{-\mu}f_\varepsilon)_j=u+\mu\varepsilon$. Expanding both norms to
+second order (the first-order terms cancel by symmetry) yields
+\begin{align*}
+\frac{1}{q}\log\!\left(\frac{1}{m}\sum_{k=1}^m(T_{-\mu}f_\varepsilon)_k^q\right)
+&= \frac{1}{q}\log B + \frac{(q-1)\mu^2 u^{q-2}}{mB}\varepsilon^2 + O(\varepsilon^4),\\
+\frac{1}{p}\log\!\left(\frac{1}{m}\sum_{k=1}^m(f_\varepsilon)_k^p\right)
+&= \frac{1}{p}\log C + \frac{(p-1)x^{p-2}}{mC}\varepsilon^2 + O(\varepsilon^4).
+\end{align*}
+Subtracting and recalling $c_1=B/C$ and~\eqref{eq:hprime},
+\[
+\log\Phi(f_\varepsilon) - \log\Phi(f)
+\;=\; -\frac{1}{mB}h'(x)\,\varepsilon^2 + O(\varepsilon^4).
+\]
+Global optimality of $f$ therefore forces $h'(x)\ge 0$. Since $h'(x_2)<0$,
+the middle value $x_2$ can appear on at most one coordinate of $f$.
+
+\textbf{(b)} By positive homogeneity and permutation symmetry, every nonzero
+two-valued function $f\in\R_{\ge 0}^m$ is either constant ($\Phi(f)=1$) or,
+after scaling by $\max_i f_i$, consists of $k$ entries equal to $t\in[0,1]$
+and $m-k$ entries equal to $1$ for some $k\in\{1,\dots,m-1\}$. Writing
+$w=k/m$, this gives
+\begin{equation}\label{eq:2val-reduction}
+\sup_{\substack{f\in\R_{\ge 0}^m\setminus\{0\}\\ f\text{ two-valued}}} \Phi(f)
+\;=\; \max\!\left(1,\; \max_{1\le k\le m-1}\sup_{t\in[0,1]} R_{k/m}(t)\right),
+\end{equation}
+where, with $\bar t:=wt+(1-w)$,
+\begin{equation}\label{eq:Rw}
+R_w(t) \;:=\;
+\frac{\bigl(w(\lambda t+(1-\lambda)\bar t)^q+(1-w)(\lambda+(1-\lambda)\bar t)^q\bigr)^{1/q}}%
+{\bigl(w t^p + (1-w)\bigr)^{1/p}}.
+\end{equation}
+Using $50$-digit outward-rounded interval arithmetic (\texttt{mpmath.iv},
+reproducible via the repository script \texttt{certify\_results.py}),
+adaptive dyadic branch-and-bound over $t\in[0,1]$ for $k\in\{1,2\}$ ($m=3$)
+certifies the upper bounds in Table~\ref{tab:cert}, strictly below the
+certified lower bounds at the rational witnesses $f^*$. Note that all
+bisection midpoints at depth $\le 35$ are exact dyadic rationals at $50$-digit
+precision ($\approx 166$ bits), so the interval partition of $[0,1]$ is
+gap-free. Moreover, rewriting the affine expressions in~\eqref{eq:Rw} in
+dependency-free form
+$(T_\lambda f)_1(t)=\frac{m\lambda+k(1-\lambda)}{m}t+\frac{(m-k)(1-\lambda)}{m}$
+and
+$(T_\lambda f)_0(t)=\frac{k(1-\lambda)}{m}t+\frac{m\lambda+(m-k)(1-\lambda)}{m}$
+(both having nonnegative coefficients whenever $\lambda\ge-\frac{1}{m-1}$)
+independently confirms the same enclosures with fewer boxes ($18{,}052$ and
+$3{,}976$, respectively).
+\end{IEEEproof}
+
+\begin{table}[t]
+\centering
+\small
+\caption{Rigorous $50$-digit interval-arithmetic certification of strict
+three-valued operator-norm maximizers on $[3]$ (Theorem~\ref{thm:3val}(b)).}
+\label{tab:cert}
+\begin{tabular}{@{}lllllll@{}}
+\toprule
+\textbf{Case} & $(\alpha,\lambda)$ & $(p,q)$ & \textbf{Witness $f^*$} & \textbf{$\Phi(f^*)\ge$} & \textbf{$\sup_{\text{2-val}}\Phi\le$} & \textbf{Gap $\ge$}\\
+\midrule
+A & $(1,-\tfrac{1}{2})$ & $(\tfrac{29}{20},\tfrac{161}{50})$ & $(\tfrac{2155}{10000},\tfrac{5354}{10000},1)$ & $1.00725554567145$ & $1.00723999992079$ & $1.554\times 10^{-5}$\\
+B & $(\tfrac{14}{15},-\tfrac{2}{5})$ & $(\tfrac{53}{40},\tfrac{2041}{500})$ & $(\tfrac{1074}{10000},\tfrac{5186}{10000},1)$ & $1.01776158607708$ & $1.01772999467811$ & $3.159\times 10^{-5}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Geometric origin of three-valued maximizers]
+In Case~A ($m=3$, $\lambda=-1/2$, $p=1.45$, $q=3.22$), the continuous
+two-point relaxation $\sup_{w\in(0,1),\,t\in[0,1]}R_w(t)$ peaks near
+$w^*\approx 0.50\in(\frac{1}{3},\frac{2}{3})$ (achieving $\approx 1.008148$),
+strictly between the two discrete weights $1/3$ and $2/3$ available to
+two-valued functions on $[3]$. Placing one coordinate at an intermediate
+value $x_2$ allows a three-valued vector $(x_1,x_2,x_3)$ to emulate an
+effective weight between $1/3$ and $2/3$ and strictly outperform both
+two-valued partitions. Crucially, this occurs only above the ribbon
+($q=3.22>q^*(1.45)\approx 2.7978$, where $\|T_{-1/2}\|_{p\to q}>1$).
+\end{remark}
+
+\subsection{Universal hypercontractivity at the self-dual spectral point}
+
+Before attacking the ribbon corners in Section~\ref{sec:resolution}, we show
+that a single elementary weighted AM--GM argument settles an entire
+rectangle inside $1<p<2<q$ unconditionally.
+
+\begin{theorem}[Universal self-dual hypercontractivity]\label{thm:selfdual}
+For every $m\ge 3$ and every $\mu\in(0,\frac{1}{m-1}]$,
+\begin{equation}\label{eq:selfdual-bound}
+\|T_{-\mu}f\|_{1+1/\mu} \;\le\; \|f\|_{1+\mu}
+\qquad \forall f\in\R_{\ge 0}^m.
+\end{equation}
+Consequently, every exponent pair $(p,q)$ with $p\ge 1+\mu$ and
+$q\le 1+1/\mu$ lies unconditionally in $\cR(\QSC(m,\alpha))$.
+\end{theorem}
+
+\begin{IEEEproof}
+Set $p_0:=1+\mu$ and $q_0:=1+1/\mu$. Since $m\ge 3$, we have
+$0<\mu\le\frac{1}{2}<1$, so $1<p_0\le\frac{3}{2}<3\le q_0$. Suppose for
+contradiction that
+$M:=\max_{f\in S}\|T_{-\mu}f\|_{q_0}/\|f\|_{p_0}>1$, attained at $f^*\in S$.
+By Lemma~\ref{lem:positivity}, $f_i^*\in(0,\frac{1+\mu}{\mu})$ for all
+$i\in[m]$. By~\eqref{eq:EL-h}, every $f_i^*$ solves $h(f_i^*)=c_2$, where
+\[
+h(x) \;=\; c_1 x^{\mu} + \mu(1+\mu-\mu x)^{1/\mu},
+\qquad
+c_1 \;=\; \frac{B}{C} \;=\; M^{q_0}\, C^{\frac{q_0-p_0}{p_0}} \;>\; 1
+\]
+(using $M>1$, $C=\overline{(f^*)^{p_0}}\ge(\overline{f^*})^{p_0}=1$ by
+Jensen's inequality, and $q_0>p_0$). Differentiating $h$ on
+$(0,\frac{1+\mu}{\mu})$ gives
+\[
+h'(x) \;=\; \mu x^{\mu-1}\left(c_1 - x^{1-\mu}(1+\mu-\mu x)^{\frac{1-\mu}{\mu}}\right).
+\]
+By the weighted AM--GM inequality with positive weights $\frac{\mu}{1+\mu}$
+and $\frac{1}{1+\mu}$, every $x\in(0,\frac{1+\mu}{\mu})$ satisfies
+\[
+x^{\frac{\mu}{1+\mu}}(1+\mu-\mu x)^{\frac{1}{1+\mu}}
+\;\le\; \frac{\mu}{1+\mu}x + \frac{1}{1+\mu}(1+\mu-\mu x) \;=\; 1.
+\]
+Raising both sides to the positive exponent $\frac{1-\mu^2}{\mu}>0$ yields
+$x^{1-\mu}(1+\mu-\mu x)^{\frac{1-\mu}{\mu}}\le 1<c_1$, so $h'(x)>0$
+strictly on $(0,\frac{1+\mu}{\mu})$. Thus $h$ is strictly increasing, which
+forces $f_1^*=\dots=f_m^*=1$ and hence $M=\Phi(\one)=1$, a contradiction.
+
+Therefore~\eqref{eq:selfdual-bound} holds. For any $p\ge p_0$ and
+$q\le q_0$, monotonicity of $L^r$ norms on the probability space
+$([m],\Unif)$ yields
+$\|T_{-\mu}f\|_q\le\|T_{-\mu}f\|_{q_0}\le\|f\|_{p_0}\le\|f\|_p$.
+\end{IEEEproof}
+
+\begin{remark}[Self-dual tangency]
+The exponent pair $(p_0,q_0)=(1+\mu,1+1/\mu)$ satisfies both $q_0=p_0'$ and
+$(q_0-1)\mu^2=p_0-1$; it is the unique self-dual point on the spectral line
+$q_{\mathrm{spec}}(p)=1+(p-1)/\mu^2$. Because $(p_0,q_0)\in\cR(\QSC(m,\alpha))$
+by Theorem~\ref{thm:selfdual} while $(q-1)\mu^2\le p-1$ is necessary for
+$\cR(\QSC(m,\alpha))$ (Lemma~\ref{lem:spectral} below), the ribbon boundary
+$q^*(p)$ is tangent to the spectral line at $(1+\mu,1+1/\mu)$, as seen in
+Fig.~\ref{fig:phase}(b).
+\end{remark}
+
+\section{Resolution of the Two-Valued Extremizer Conjecture}\label{sec:resolution}
+
+We now prove Theorem~\ref{thm:main} in full. By Proposition~\ref{prop:equiv},
+Theorem~\ref{thm:opnorm-2val}, and Theorem~\ref{thm:selfdual}, the only
+remaining regions of $\{1<p\le q\}$ are the two corners of the
+negative-correlation quadrant ($\lambda=-\mu\in[-\frac{1}{m-1},0)$):
+\begin{itemize}
+\item \textbf{Lower corner:} $1<p<1+\mu$ and $q>2$;
+\item \textbf{Upper corner:} $1+\mu\le p<2$ and $q>1+1/\mu$.
+\end{itemize}
+Observe that H\"older duality $(p,q)\mapsto(q',p')$ maps the upper corner
+strictly into the lower corner: $q>1+1/\mu$ implies
+$1<q'=1+\frac{1}{q-1}<1+\mu$, and $p<2$ implies $p'=\frac{p}{p-1}>2$.
+We therefore first prove single-partition ($k=m-1$) sufficiency in the lower
+corner via three modular lemmas.
+
+\begin{lemma}[Spectral necessity from $k=m-1$]\label{lem:spectral}
+Let $m\ge 3$, $\lambda\in[-\frac{1}{m-1},1]\setminus\{0\}$, and $1<p\le q$.
+If $\|T_\lambda f\|_q\le\|f\|_p$ holds for all two-valued functions of the
+form $f=(t,\dots,t,1)$ ($t\in[0,1]$), then
+\begin{equation}\label{eq:spectral}
+(q-1)\lambda^2 \;\le\; p-1.
+\end{equation}
+\end{lemma}
+
+\begin{IEEEproof}
+For $\varepsilon\in(0,1)$, the vector
+$f_\varepsilon:=(1-\varepsilon,\dots,1-\varepsilon,1+(m-1)\varepsilon)$ is a
+positive scaling of $(t_\varepsilon,\dots,t_\varepsilon,1)$ with
+$t_\varepsilon=\frac{1-\varepsilon}{1+(m-1)\varepsilon}\in(0,1)$, and has
+$\overline{f_\varepsilon}=1$ and
+$T_\lambda f_\varepsilon=(1-\lambda\varepsilon,\dots,1-\lambda\varepsilon,
+1+\lambda(m-1)\varepsilon)$. Taylor expanding both $L^r$ norms as
+$\varepsilon\to 0^+$ gives
+\[
+0 \;\ge\; \log\frac{\|T_\lambda f_\varepsilon\|_q}{\|f_\varepsilon\|_p}
+\;=\; \frac{m-1}{2}\bigl[(q-1)\lambda^2 - (p-1)\bigr]\varepsilon^2 + O(\varepsilon^3).
+\]
+Dividing by $\varepsilon^2$ and letting $\varepsilon\to 0^+$
+yields~\eqref{eq:spectral}.
+\end{IEEEproof}
+
+Next, we introduce a compact measure-theoretic relaxation $\cD_m$ of the
+discrete simplex $S$ that retains the exact constraint that the largest value
+carries probability mass at least $1/m$. Define
+\begin{equation}\label{eq:Dm}
+\cD_m \;:=\; \left\{(b,\tilde\nu)\in[1,m]\times\cP([0,m]) :
+\tilde\nu([0,b])=1,\;
+\int_{[0,m]} x\,d\tilde\nu(x) = \frac{m-b}{m-1}\right\},
+\end{equation}
+where $\cP([0,m])$ carries the weak-$*$ topology. To each
+$(b,\tilde\nu)\in\cD_m$ we associate the probability measure
+\[
+\nu(b,\tilde\nu) \;:=\; \frac{1}{m}\delta_b + \frac{m-1}{m}\tilde\nu \;\in\; \cP([0,m]),
+\]
+which satisfies $\E_{\nu}[X]=1$, and for $\mu\in(0,\frac{1}{m-1}]$ we define
+\[
+F(\nu) \;:=\; \frac{\|1+\mu-\mu X\|_{L^q(\nu)}}{\|X\|_{L^p(\nu)}}.
+\]
+Every $f\in S$ embeds into $\cD_m$ by choosing $i_0\in\arg\max_i f_i$,
+setting $b:=f_{i_0}\in[1,m]$ and
+$\tilde\nu:=\frac{1}{m-1}\sum_{i\neq i_0}\delta_{f_i}$, so that
+$F(\nu(b,\tilde\nu))=\Phi(f)$ and therefore
+$\max_{f\in S}\Phi(f)\le\sup_{(b,\tilde\nu)\in\cD_m}F(\nu(b,\tilde\nu))$.
+
+\begin{lemma}[Two-point support in $\cD_m$]\label{lem:Dm}
+Let $m\ge 3$, $\mu\in(0,\frac{1}{m-1}]$, $1<p<1+\mu$, and $q>2$. Assume
+$\|T_{-\mu}f\|_q\le\|f\|_p$ holds for all two-valued functions
+$f=(t,\dots,t,1)$ ($t\in[0,1]$). Then $\cD_m$ is compact, $F$ attains its
+global maximum $M^*$ at some $(b^*,\tilde\nu^*)\in\cD_m$, and if $M^*>1$,
+then $\nu^*:=\nu(b^*,\tilde\nu^*)$ is supported on exactly two points:
+\[
+\nu^* \;=\; w^*\delta_{y_1} + (1-w^*)\delta_{b^*},
+\]
+with $0\le y_1<1<b^*<m$, $w^*y_1+(1-w^*)b^*=1$, and
+$w^*\in(0,w_0]$ where $w_0:=\frac{m-1}{m}$.
+\end{lemma}
+
+\begin{IEEEproof}
+\emph{Compactness and continuity.} The product space $[1,m]\times\cP([0,m])$
+is compact and metrizable. The mean condition
+$\int x\,d\tilde\nu=\frac{m-b}{m-1}$ defines a closed subset because
+$x\mapsto x$ is continuous on $[0,m]$. If $(b_n,\tilde\nu_n)\to(b,\tilde\nu)$
+with $\tilde\nu_n([0,b_n])=1$, then for every $\varepsilon>0$ eventually
+$\tilde\nu_n([0,\min(m,b+\varepsilon)])=1$, so the Portmanteau theorem gives
+$\tilde\nu([0,\min(m,b+\varepsilon)])=1$; letting $\varepsilon\downarrow 0$
+yields $\tilde\nu([0,b])=1$. Hence $\cD_m$ is compact. Because
+$\mu\le\frac{1}{m-1}$ ensures $1+\mu-\mu x\ge 0$ on $[0,m]$ and Jensen's
+inequality ensures $\|X\|_{L^p(\nu)}\ge 1$, the functional $F$ is continuous
+on $\cD_m$ and attains its global maximum $M^*$ at some
+$(b^*,\tilde\nu^*)\in\cD_m$.
+
+\emph{Strict interiority of $b^*$.} Assume $M^*=F(\nu^*)>1$. If $b^*=1$, then
+$\tilde\nu^*([0,1])=1$ and $\int x\,d\tilde\nu^*=1$ force $\tilde\nu^*=\delta_1$
+and $F(\nu^*)=1$, impossible. If $b^*=m$, then $\int x\,d\tilde\nu^*=0$
+forces $\tilde\nu^*=\delta_0$, so
+$\nu^*=\frac{m-1}{m}\delta_0+\frac{1}{m}\delta_m$ corresponds to the $k=m-1$
+two-valued function $(0,\dots,0,m)$, giving $F(\nu^*)\le 1$ by hypothesis,
+impossible. Hence $b^*\in(1,m)$, which implies both $1+\mu-\mu x>0$ strictly
+on $[0,b^*]$ and $\bar x:=\frac{m-b^*}{m-1}\in(0,1)\subset(0,b^*)$.
+
+\emph{Concave-envelope reduction.} Set
+$B^*:=\E_{\nu^*}[(1+\mu-\mu X)^q]\ge 1$, $C^*:=\E_{\nu^*}[X^p]\ge 1$, and
+define on $[0,b^*]$ the continuous function
+\[
+\varphi(x) \;:=\; \frac{(1+\mu-\mu x)^q}{qB^*} - \frac{x^p}{pC^*}.
+\]
+For any $\tilde\nu\in\cP([0,b^*])$ with $\int x\,d\tilde\nu=\bar x$, setting
+$\tilde\nu_\varepsilon:=(1-\varepsilon)\tilde\nu^*+\varepsilon\tilde\nu$
+keeps $(b^*,\tilde\nu_\varepsilon)\in\cD_m$, and
+$\left.\frac{d}{d\varepsilon}\log F(\nu(b^*,\tilde\nu_\varepsilon))\right|_{\varepsilon=0^+}\le 0$
+yields $\int\varphi\,d\tilde\nu\le\int\varphi\,d\tilde\nu^*$. Thus
+$\tilde\nu^*$ attains the upper concave envelope $\hat\varphi(\bar x)$ of
+$\varphi$ on $[0,b^*]$. Because $\bar x\in(0,b^*)$ is an interior point,
+$\hat\varphi$ admits a supporting affine line $\ell(x)=\alpha_0+\alpha_1 x$
+at $\bar x$. The continuous function $L(x):=\varphi(x)-\alpha_0-\alpha_1 x$
+satisfies $L(x)\le 0$ for all $x\in[0,b^*]$ and $\int L\,d\tilde\nu^*=0$,
+whence $L(x)=0$ for every $x\in\supp(\tilde\nu^*)$.
+
+On $(0,b^*)$, $L$ is $C^\infty$ with second derivative
+\[
+L''(x) \;=\; \frac{\mu^2(q-1)x^{p-2}}{B^*}\Big(e^{\psi(x)} - e^{K^*}\Big),
+\]
+where $\psi(x)=(q-2)\ln(1+\mu-\mu x)+(2-p)\ln x$,
+$c_1^*:=B^*/C^*=(M^*)^q(C^*)^{\frac{q-p}{p}}>1$, and
+$K^*:=\ln\bigl(\frac{c_1^*(p-1)}{\mu^2(q-1)}\bigr)>0$ strictly by
+Lemma~\ref{lem:spectral} ($(q-1)\mu^2\le p-1$) and $c_1^*>1$. As in
+Theorem~\ref{thm:3val}(a), $\psi$ has a unique maximum on $(0,\frac{1+\mu}{\mu})$
+at $x_0=\frac{(2-p)(1+\mu)}{(q-p)\mu}$. Combining $(q-1)\mu^2\le p-1$ with
+$0<p-1<\mu$ and $0<\mu\le\frac{1}{2}$ gives
+\[
+(q-p)\mu \;=\; (q-1)\mu - (p-1)\mu
+\;\le\; \frac{p-1}{\mu}(1-\mu^2)
+\;<\; (1-\mu)(1+\mu)
+\;<\; (2-p)(1+\mu),
+\]
+so $x_0>1$. Consequently, on $(0,1]$ we have $\psi(x)\le\psi(1)=0<K^*$,
+hence $L''(x)<0$ strictly on $(0,1]$. Since $\psi$ increases on $(0,x_0)$
+and decreases on $(x_0,b^*)$, there are only three possibilities for the sign
+of $L''$ on $(0,b^*)$:
+\begin{enumerate}
+\item $L''\le 0$ on $(0,b^*)$ (with at most one zero at $x_0$): $L$ is
+strictly concave on $[0,b^*]$, so $\supp(\tilde\nu^*)=\{y_1\}$ is a singleton.
+\item $L''$ changes sign once at $r_1\in(1,b^*)$ ($L''<0$ on $(0,r_1)$,
+$L''>0$ on $(r_1,b^*)$): $L$ is strictly concave on $[0,r_1]$ and strictly
+convex on $[r_1,b^*]$. Note $L(r_1)<0$ (if $L(r_1)=0$, then $L'(r_1)=0$ and
+$L''>0$ on $(r_1,b^*)$ would force $L>0$ on $(r_1,b^*)$), and strict
+convexity gives $L<0$ on $(r_1,b^*)$. Thus
+$\supp(\tilde\nu^*)\subseteq\{y_1,b^*\}$ for some $y_1\in[0,r_1)$.
+\item $L''$ changes sign twice at $1<r_1<x_0<r_2<b^*$ ($L''<0$ on $(0,r_1)$,
+$L''>0$ on $(r_1,r_2)$, $L''<0$ on $(r_2,b^*)$): by the same convexity
+argument $L<0$ on $[r_1,r_2]$, while strict concavity on $[0,r_1)$ and
+$(r_2,b^*]$ yields $\supp(\tilde\nu^*)\subseteq\{y_1,y_2\}$ with
+$0\le y_1<r_1<r_2<y_2\le b^*$.
+\end{enumerate}
+
+\emph{Eliminating an interior upper atom $y_2<b^*$.} Suppose in case~(3)
+that $\tilde\nu^*(\{y_2\})>0$ with $r_2<y_2<b^*$. Because
+$\int x\,d\tilde\nu^*=\bar x<1<r_2<y_2$, we must also have
+$\tilde\nu^*(\{y_1\})>0$, so $\tilde\nu^*=(1-s)\delta_{y_1}+s\delta_{y_2}$
+with $s\in(0,1)$ and $y_1<\bar x<1<y_2<b^*$. Since $y_2\in(r_2,b^*)$ is an
+interior global maximum of $L$, we have $L(y_2)=0$ and $L'(y_2)=0$. Because
+$L''<0$ strictly on $(r_2,b^*)$ and $L$ is $C^\infty$ in a neighborhood of
+$b^*<\frac{1+\mu}{\mu}$, it follows that
+\[
+L'(b^*) \;<\; L'(y_2) \;=\; 0.
+\]
+For sufficiently small $\varepsilon>0$ (with $b^*-\varepsilon>y_2$ and
+$\frac{\varepsilon}{(m-1)(y_2-y_1)}<1-s$), define
+\[
+b_\varepsilon := b^*-\varepsilon \in (1,m),
+\qquad
+\tilde\nu_\varepsilon := \tilde\nu^* + \frac{\varepsilon}{(m-1)(y_2-y_1)}(\delta_{y_2}-\delta_{y_1}).
+\]
+Then $\tilde\nu_\varepsilon\in\cP([0,b_\varepsilon])$ with
+$\int x\,d\tilde\nu_\varepsilon=\bar x+\frac{\varepsilon}{m-1}=\frac{m-b_\varepsilon}{m-1}$,
+so $(b_\varepsilon,\tilde\nu_\varepsilon)\in\cD_m$. Differentiating
+$\log F(\nu(b_\varepsilon,\tilde\nu_\varepsilon))$ at $\varepsilon=0^+$ and
+using $L(y_2)=L(y_1)=0$ (so $\varphi(y_2)-\varphi(y_1)=\alpha_1(y_2-y_1)$)
+gives
+\begin{align*}
+\left.\frac{d}{d\varepsilon}\log F(\nu(b_\varepsilon,\tilde\nu_\varepsilon))\right|_{\varepsilon=0^+}
+&\;=\; -\frac{1}{m}\varphi'(b^*) + \frac{\varphi(y_2)-\varphi(y_1)}{m(y_2-y_1)}\\
+&\;=\; -\frac{1}{m}\bigl(\varphi'(b^*)-\alpha_1\bigr)
+\;=\; -\frac{1}{m}L'(b^*) \;>\; 0,
+\end{align*}
+contradicting optimality of $(b^*,\tilde\nu^*)$.
+
+In all three cases we therefore conclude $\supp(\tilde\nu^*)\subseteq\{y_1,b^*\}$.
+Because $\int x\,d\tilde\nu^*=\bar x<1<b^*$, we must have
+$\tilde\nu^*(\{y_1\})>0$ and $y_1\le\bar x<1$. Hence
+$\nu^*=w^*\delta_{y_1}+(1-w^*)\delta_{b^*}$ with
+$w^*=\frac{m-1}{m}\tilde\nu^*(\{y_1\})\in(0,\frac{m-1}{m}]$,
+$0\le y_1<1<b^*<m$, and $w^*y_1+(1-w^*)b^*=1$.
+\end{IEEEproof}
+
+The final ingredient transfers the bound $F\le 1$ from the single discrete
+weight $w_0=\frac{m-1}{m}$ to every smaller weight $w^*\in(0,w_0]$ via an
+elementary concavity lemma on $[0,1]$.
+
+\begin{lemma}[Weight transfer via {$[0,1]$}-concavity]\label{lem:weight-transfer}
+Let $\lambda\in[-\frac{1}{m-1},1)\setminus\{0\}$ and $1<p<q$ satisfy
+$(q-1)\lambda^2\le p-1$. Suppose either:
+\begin{enumerate}
+\item[(a)] $\lambda=-\mu\in[-\frac{1}{m-1},0)$, $1<p<1+\mu$, and $q>2$; or
+\item[(b)] $\lambda\in(0,1)$ and $1<p\le 2\le q$.
+\end{enumerate}
+Let $\nu^*=w^*\delta_{y_1}+(1-w^*)\delta_{b^*}$ be any mean-$1$ two-point
+probability measure with $0\le y_1<1<b^*$, $1-\lambda+\lambda b^*\ge 0$, and
+$0<w^*\le w_0:=\frac{m-1}{m}$. If $\|T_\lambda f\|_q\le\|f\|_p$ holds for
+all $k=m-1$ two-valued functions $f=(t,\dots,t,1)$ ($t\in[0,1]$), then
+$\|(\lambda X+1-\lambda)\|_{L^q(\nu^*)}\le\|X\|_{L^p(\nu^*)}$.
+\end{lemma}
+
+\begin{IEEEproof}
+If $w^*=w_0$, then $\nu^*$ is the empirical measure of the $k=m-1$
+two-valued vector $(y_1,\dots,y_1,b^*)$ (a positive scaling of
+$(y_1/b^*,\dots,y_1/b^*,1)$), so the claim holds by hypothesis. Assume
+$0<w^*<w_0$ and set
+\[
+y_1' \;:=\; 1 - \frac{1-w_0}{w_0}(b^*-1).
+\]
+Since $1-y_1=\frac{1-w^*}{w^*}(b^*-1)$ and
+$0<\frac{1-w_0}{w_0}<\frac{1-w^*}{w^*}$, we have $0\le y_1<y_1'<1$ and
+$y_1'=\theta y_1+(1-\theta)\cdot 1$ with
+\[
+\theta \;:=\; \frac{1-y_1'}{1-y_1} \;=\; \frac{w^*(1-w_0)}{w_0(1-w^*)} \;\in\; (0,1).
+\]
+The mean-$1$ measure $\nu_0:=w_0\delta_{y_1'}+(1-w_0)\delta_{b^*}$
+corresponds to the $k=m-1$ two-valued vector $(y_1',\dots,y_1',b^*)$, so by
+hypothesis $\E_{\nu_0}[(\lambda X+1-\lambda)^q]\le(\E_{\nu_0}[X^p])^{q/p}$.
+
+Set $c:=\E_{\nu_0}[X^p]\ge(\E_{\nu_0}[X])^p=1$, and define on
+$\{x\ge 0:\lambda x+1-\lambda\ge 0\}$ the linearized functional
+\[
+\Psi_c(x) \;:=\; (\lambda x+1-\lambda)^q - \frac{q}{p}c^{\frac{q}{p}-1}x^p
++ \left(\frac{q}{p}-1\right)c^{q/p}.
+\]
+We verify three properties of $\Psi_c$:
+\begin{enumerate}
+\item $\E_{\nu_0}[\Psi_c(X)]=\E_{\nu_0}[(\lambda X+1-\lambda)^q]-c^{q/p}\le 0$.
+\item $\Psi_c(1)=1-\frac{q}{p}c^{\frac{q}{p}-1}+(\frac{q}{p}-1)c^{q/p}\ge 0$,
+by convexity of $s\mapsto s^{q/p}$ ($q/p>1$) at $s=c$:
+$1^{q/p}\ge c^{q/p}+\frac{q}{p}c^{\frac{q}{p}-1}(1-c)$.
+\item $\Psi_c$ is \emph{concave on $[0,1]$}: for every $x\in(0,1]$,
+\[
+\Psi_c''(x) \;=\; q x^{p-2}\Big((q-1)\lambda^2(\lambda x+1-\lambda)^{q-2}x^{2-p}
+- (p-1)c^{\frac{q}{p}-1}\Big).
+\]
+We show that $(\lambda x+1-\lambda)^{q-2}x^{2-p}\le 1$ on $(0,1]$ in both
+cases:
+\begin{itemize}
+\item In case~(b) ($\lambda\in(0,1)$, $p\le 2\le q$), every $x\in(0,1]$
+satisfies $0<\lambda x+1-\lambda\le 1$, so $(\lambda x+1-\lambda)^{q-2}\le 1$
+and $x^{2-p}\le 1$.
+\item In case~(a) ($\lambda=-\mu<0$, $1<p<1+\mu$, $q>2$), consider
+$g(x):=(q-2)\ln(1+\mu-\mu x)+(2-p)\ln x$ on $(0,1]$. Then $g(1)=0$ and, for
+every $x\in(0,1]$,
+\[
+g'(x) \;=\; \frac{(2-p)(1+\mu)-(q-p)\mu x}{x(1+\mu-\mu x)}
+\;\ge\; \frac{(2-p)-(q-2)\mu}{x(1+\mu-\mu x)}.
+\]
+Using $(q-1)\mu^2\le p-1$ (so $(q-2)\mu\le\frac{p-1}{\mu}-\mu$) and
+$p<1+\mu$, we obtain
+\[
+(2-p)-(q-2)\mu \;\ge\; 2-p-\frac{p-1}{\mu}+\mu
+\;=\; (1+\mu-p)\!\left(1+\frac{1}{\mu}\right) \;>\; 0.
+\]
+Hence $g'(x)>0$ on $(0,1]$, so $g(x)\le g(1)=0$, i.e.,
+$(1+\mu-\mu x)^{q-2}x^{2-p}\le 1$ on $(0,1]$.
+\end{itemize}
+Combining this bound with $c^{\frac{q}{p}-1}\ge 1$ and
+$(q-1)\lambda^2\le p-1$ gives
+$\Psi_c''(x)\le qx^{p-2}[(q-1)\lambda^2-(p-1)]\le 0$ for all $x\in(0,1]$.
+By continuity at $0$, $\Psi_c$ is concave on $[0,1]$.
+\end{enumerate}
+
+Applying concavity of $\Psi_c$ on $[0,1]$ to $y_1'=\theta y_1+(1-\theta)\cdot 1$
+together with $\Psi_c(1)\ge 0$ gives
+$\Psi_c(y_1')\ge\theta\Psi_c(y_1)+(1-\theta)\Psi_c(1)\ge\theta\Psi_c(y_1)$.
+Using the identity $w_0\theta=\frac{1-w_0}{1-w^*}w^*$, we obtain
+\begin{align*}
+0 \;\ge\; \E_{\nu_0}[\Psi_c(X)]
+&\;=\; w_0\Psi_c(y_1') + (1-w_0)\Psi_c(b^*)\\
+&\;\ge\; w_0\theta\Psi_c(y_1) + (1-w_0)\Psi_c(b^*)
+\;=\; \frac{1-w_0}{1-w^*}\E_{\nu^*}[\Psi_c(X)].
+\end{align*}
+Since $\frac{1-w_0}{1-w^*}>0$, we deduce $\E_{\nu^*}[\Psi_c(X)]\le 0$.
+Finally, applying the tangent-line lower bound for the convex function
+$s\mapsto s^{q/p}$ at $c$ to $s=\E_{\nu^*}[X^p]$ yields
+\[
+\E_{\nu^*}[(\lambda X+1-\lambda)^q]
+\;\le\; \frac{q}{p}c^{\frac{q}{p}-1}\E_{\nu^*}[X^p]
+- \left(\frac{q}{p}-1\right)c^{q/p}
+\;\le\; \bigl(\E_{\nu^*}[X^p]\bigr)^{q/p},
+\]
+completing the proof.
+\end{IEEEproof}
+
+\begin{IEEEproof}[Proof of Theorem~\ref{thm:main}]
+Necessity is immediate because two-valued functions are a subset of all
+nonnegative functions (and~\eqref{eq:nair-kl} implies~\eqref{eq:hc-bilinear}
+by~\cite{Nair14}; we only use the implication proved in
+Proposition~\ref{prop:equiv}(b) for sufficiency).
+
+For sufficiency, assume~\eqref{eq:hc-bilinear} holds for all two-valued
+$f,g\ge 0$. By Proposition~\ref{prop:equiv}, it suffices to show
+$\|T_\lambda f\|_q\le\|f\|_p$ for all $f\in S$, and we have both
+$\|T_\lambda f\|_q\le\|f\|_p$ for all two-valued $f\ge 0$ and
+$\|T_\lambda g\|_{p'}\le\|g\|_{q'}$ for all two-valued $g\ge 0$.
+\begin{itemize}
+\item If $\lambda\in[0,1]$, or $\lambda<0$ with $p\ge 2$ or $q\le 2$, then
+Theorem~\ref{thm:opnorm-2val} yields $\|T_\lambda\|_{p\to q}\le 1$.
+\item If $\lambda=-\mu<0$, $1+\mu\le p<2$, and $2<q\le 1+1/\mu$, then
+Theorem~\ref{thm:selfdual} yields $\|T_{-\mu}\|_{p\to q}\le 1$
+unconditionally.
+\item If $\lambda=-\mu<0$, $1<p<1+\mu$, and $q>2$, assume only that
+$\|T_{-\mu}f\|_q\le\|f\|_p$ holds for all $k=m-1$ functions
+$f=(t,\dots,t,1)$ ($t\in[0,1]$). If $\max_{f\in S}\Phi(f)>1$, then the
+maximum $M^*$ of $F$ on $\cD_m$ satisfies $M^*>1$, so Lemma~\ref{lem:Dm}
+produces a two-point maximizer $\nu^*=w^*\delta_{y_1}+(1-w^*)\delta_{b^*}$
+with $w^*\in(0,w_0]$; Lemma~\ref{lem:spectral} and
+Lemma~\ref{lem:weight-transfer}(a) then give $F(\nu^*)\le 1$, contradicting
+$M^*>1$. Hence $\|T_{-\mu}\|_{p\to q}\le 1$.
+\item If $\lambda=-\mu<0$, $1+\mu\le p<2$, and $q>1+1/\mu$, assume only that
+$\|T_{-\mu}f\|_q\le\|f\|_p$ holds for all $k=1$ functions
+$f=(t,1,\dots,1)$ ($t\in[0,1]$). For any dual $k=m-1$ function
+$g=(s,\dots,s,1)$ ($s\in[0,1]$), because $\lambda=-\mu<0$ reverses order,
+$T_{-\mu}g=(B,\dots,B,A)$ with $0\le A\le B$ and $B>0$; hence
+$f:=(T_{-\mu}g)^{p'-1}$ is, up to permutation and positive scaling, of the
+form $(t,1,\dots,1)$ with $t=(A/B)^{p'-1}\in[0,1]$. By hypothesis
+$\|T_{-\mu}f\|_q\le\|f\|_p$, so self-adjointness and H\"older's inequality
+yield
+\[
+\|T_{-\mu}g\|_{p'}^{p'}
+= \E[(T_{-\mu}g)f]
+= \E[g(T_{-\mu}f)]
+\le \|g\|_{q'}\|T_{-\mu}f\|_q
+\le \|g\|_{q'}\|f\|_p
+= \|g\|_{q'}\|T_{-\mu}g\|_{p'}^{p'-1},
+\]
+and therefore $\|T_{-\mu}g\|_{p'}\le\|g\|_{q'}$. Since $(q',p')$ satisfies
+$1<q'<1+\mu$ and $p'>2$, the lower-corner result just proved yields
+$\|T_{-\mu}\|_{q'\to p'}\le 1$, whence
+$\|T_{-\mu}\|_{p\to q}=\|T_{-\mu}\|_{q'\to p'}\le 1$ by H\"older duality.
+\end{itemize}
+This completes the proof.
+\end{IEEEproof}
+
+The exact same concavity mechanism immediately gives single-partition
+sufficiency in the central quadrant for positive correlation.
+
+\begin{theorem}[Single-partition sufficiency for $\lambda\in(0,1)$, $1<p\le 2\le q$]\label{thm:pos-single}
+Let $m\ge 3$, $\alpha\in(0,\frac{m-1}{m})$ ($\lambda\in(0,1)$), and
+$1<p\le 2\le q$. Then $(p,q)\in\cR(\QSC(m,\alpha))$ if and only if
+$\|T_\lambda f\|_q\le\|f\|_p$ holds for all $k=m-1$ two-valued functions
+$f=(t,\dots,t,1)$ with $t\in[0,1]$.
+\end{theorem}
+
+\begin{IEEEproof}
+If $p=q=2$, then $\|T_\lambda\|_{2\to 2}=1$ trivially. Otherwise $1<p\le 2\le q$
+with $p<q$. Assume $\|T_\lambda f\|_q\le\|f\|_p$ for all $k=m-1$ functions
+$f=(t,\dots,t,1)$, so $(q-1)\lambda^2\le p-1$ by Lemma~\ref{lem:spectral}. By
+Theorem~\ref{thm:opnorm-2val}, $\|T_\lambda\|_{p\to q}$ is attained at a
+strictly positive two-valued function $f^*\in S$. If $f^*$ is constant then
+$\Phi(f^*)=1$; otherwise its empirical measure is
+$\nu^*=w^*\delta_{y_1}+(1-w^*)\delta_{b^*}$ with $0<y_1<1<b^*$ and
+$w^*=k/m\in\{\frac{1}{m},\dots,\frac{m-1}{m}\}$, so $w^*\le w_0=\frac{m-1}{m}$.
+Lemma~\ref{lem:weight-transfer}(b) therefore gives $\Phi(f^*)\le 1$.
+\end{IEEEproof}
+
+Combining Theorem~\ref{thm:main}, Theorem~\ref{thm:pos-single},
+and~\eqref{eq:2val-reduction} yields a one-dimensional computable
+characterization of $\cR(\QSC(m,\alpha))$.
+
+\begin{corollary}[Computable characterization of $\cR(\QSC(m,\alpha))$]\label{cor:computable}
+For every $m\ge 3$, $\alpha\in[0,1]$ ($\lambda=1-\frac{m}{m-1}\alpha$), and
+$1<p\le q$, membership $(p,q)\in\cR(\QSC(m,\alpha))$ is equivalent to
+\[
+\max_{1\le k\le m-1}\sup_{t\in[0,1]} R_{k/m}(t) \;\le\; 1,
+\]
+with $R_w(t)$ defined in~\eqref{eq:Rw}. In the regimes
+$\{\lambda\in(0,1),\,1<p\le 2\le q\}$ and
+$\{\lambda=-\mu<0,\,1<p<1+\mu,\,q>2\}$, this reduces to the single
+one-variable test $\sup_{t\in[0,1]}R_{(m-1)/m}(t)\le 1$; in
+$\{\lambda=-\mu<0,\,1+\mu\le p<2,\,q>1+1/\mu\}$, it reduces to
+$\sup_{t\in[0,1]}R_{1/m}(t)\le 1$.
+\end{corollary}
+
+Note that in the continuous-time limit $\alpha\to 0^+$ ($\lambda=e^{-t}$,
+$t\to 0^+$) at $p=2$, Theorem~\ref{thm:pos-single} recovers the classical
+two-valued ($k=m-1$) extremizer of the complete-graph log-Sobolev constant
+$\alpha_{\mathrm{LSI}}(K_m)=\frac{1-2/m}{\ln(m-1)}$ of Diaconis and
+Saloff-Coste~\cite{DiaconisSaloffCoste96}.
+
+\section{Lean 4 Formalization and Machine Verification}\label{sec:lean}
+
+The complete resolution of the Two-Valued Extremizer Conjecture
+(Theorem~\ref{thm:main}) has been formally machine-verified in Lean~4
+(\texttt{leanprover/lean4:v4.36.0}) and Mathlib~\cite{MouraUllrich21,Mathlib20}
+in the module
+\path{lean/InfoTheory/Solutions/HypercontractivityRibbonDiscrete.lean}
+($4{,}316$ lines), proving the exact target theorem
+\[
+\texttt{theorem proof : InfoTheory.Problems.HypercontractivityRibbonDiscrete.Statement}
+\]
+against the frozen problem file
+\path{lean/InfoTheory/Problems/HypercontractivityRibbonDiscrete.lean}
+(whose SHA-256 lock is certified via \texttt{verify\_proof.py -{}-check-lock}).
+
+\subsection{Kernel certification and trust base}
+
+Executing the repository verifier
+\begin{center}
+\small\texttt{python3 scripts/verify\_proof.py -{}-verify hypercontractivity-ribbon-discrete}
+\end{center}
+certifies \texttt{proof} through two independent checks:
+\begin{enumerate}
+\item \texttt{CheckSolution.lean} typechecks \texttt{proof} at
+\texttt{trustLevel := 0} directly against the unmodified target proposition
+\texttt{Statement} and prints its complete axiom closure;
+\item the standalone Lean kernel replayer \texttt{leanchecker} replays the
+compiled environment from scratch.
+\end{enumerate}
+The certified axiom closure consists solely of the three standard foundational
+axioms of Lean~4 and classical mathematics---\texttt{propext},
+\texttt{Quot.sound}, and \texttt{Classical.choice}---with zero
+\texttt{sorryAx}, zero custom axioms, and zero compiler-trust escapes.
+
+\subsection{Measure-theory-free architecture: $7$-dimensional Carath\'eodory compactness}
+
+While the analytic proof of Lemma~\ref{lem:Dm} in Section~\ref{sec:resolution}
+works in the infinite-dimensional weak-$*$ compact space
+$\cD_m\subset[1,m]\times\cP([0,m])$, formalizing Prokhorov's theorem and
+weak-$*$ convergence in Lean would introduce substantial measure-theoretic
+overhead. The formal proof eliminates measure theory completely---importing
+only finite-dimensional linear algebra (\path{LinearAlgebra.Dimension.Finrank})
+and elementary one-variable calculus---by replacing $\cD_m$ with a compact
+$7$-dimensional space $\cK_m\subset\R\times\R^3\times\R^3$ (\texttt{Mix3},
+\texttt{Km}) of tuples $(b,y,w)$ encoding $3$-point discrete mixtures
+\begin{align*}
+\nu(b,y,w) &\;=\; \frac{1}{m}\delta_b + \frac{m-1}{m}\sum_{j=0}^2 w_j\delta_{y_j},\\
+b\in[1,m],\quad y_j\in[0,b],\quad w_j\ge 0,&\quad \sum_{j=0}^2 w_j=1,\quad
+\sum_{j=0}^2 w_j y_j = \frac{m-b}{m-1}.
+\end{align*}
+Compactness of $\cK_m$ (\texttt{isCompact\_Km}) follows immediately from
+Heine--Borel compactness of closed intervals (\texttt{isCompact\_Icc}) and
+closedness of polynomial/linear constraints.
+
+The bridge between arbitrary finite discrete measures and $\cK_m$ is a
+self-contained Carath\'eodory compression lemma
+(\texttt{caratheodory\_reduce\_3}), proved from the rank-nullity helper
+\texttt{exists\_nonzero\_kernel\_3}: given any $n$-point discrete probability
+measure $\sum_{i=1}^n w_i\delta_{y_i}$ on $[0,b]$ and any three real functions
+$f,g,h$, when $n\ge 4$ the linear map
+$v\mapsto(\sum_i v_i,\sum_i v_i f(y_i),\sum_i v_i g(y_i))$
+has a nontrivial kernel vector $v$ with $\sum_i v_i h(y_i)\ge 0$. Moving along
+$w+tv$ drives one weight to zero while preserving $\E[f]$ and $\E[g]$ and not
+decreasing $\E[h]$, and induction compresses the support to at most $3$ points.
+Taking $f(x)=x$, $g(x)=x^p$, and $h(x)=(1+\mu-\mu x)^q$ yields both:
+\begin{itemize}
+\item \texttt{embed\_simplex\_le\_Km}: every $f\in S$ embeds into $\cK_m$ with
+nondecreasing objective $\Phi(f)\le\texttt{mixF}(z)$;
+\item \texttt{finite\_mix\_le\_max\_Km}: any finite discrete mixture
+perturbation of a maximizer $z^*\in\cK_m$ (in particular, the $4$-point
+convex combinations used to derive first-order optimality) compresses back
+into $\cK_m$ without decreasing \texttt{mixF}.
+\end{itemize}
+Inside \texttt{opnorm\_le\_one\_lower\_corner}, the supporting affine line
+$\ell(x)=\alpha_0+\alpha_1 x$ at $\bar x\in(0,b^*)$ is constructed explicitly
+via \texttt{sSup} over difference quotients rather than invoking a general
+concave-envelope library; mean-value-theorem zero-counting on $L''$ and the
+top-atom perturbation $b\mapsto b-\varepsilon$ collapse any maximizer with
+$M^*>1$ to a two-point distribution with weight $w^*\le(m-1)/m$, which is
+ruled out by \texttt{weight\_transfer\_neg}. Similarly,
+\texttt{ribbon\_of\_opnorm\_le\_one} establishes Nair's KL inequality directly
+from the elementary bound $\ln u\le u-1$ (\texttt{Real.log\_le\_sub\_one\_of\_pos}).
+
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{Correspondence between manuscript results and verified declarations in
+\texttt{HypercontractivityRibbonDiscrete.lean} ($4{,}316$ lines).}
+\label{tab:lean}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.46\textwidth}r@{}}
+\toprule
+\textbf{Manuscript result} & \textbf{Lean~4 declaration(s)} & \textbf{Lines}\\
+\midrule
+Prop.~\ref{prop:equiv}(a) (2-val.\ equiv.) & \texttt{twoValued\_primal\_of\_test}, \texttt{twoValued\_dual\_of\_test}, \texttt{primal\_of\_dual} & 485--699\\
+Prop.~\ref{prop:equiv}(b) (op.\ norm $\Rightarrow$ KL) & \texttt{ribbon\_of\_opnorm\_le\_one} & 702--900\\
+Boundary ($p{=}q$, $\lambda{\in}\{0,1\}$) & \texttt{opnorm\_p\_eq\_q}, \texttt{opnorm\_lam\_zero}, \texttt{false\_of\_lam\_one\_lt} & 905--981\\
+Lemma~\ref{lem:positivity} (strict positivity) & \texttt{isCompact\_simplex}, \texttt{exists\_max\_Phi}, \texttt{positivity\_of\_maximizer} & 1001--1430\\
+Thm.~\ref{thm:opnorm-2val} (EL, 2-val.) & \texttt{euler\_lagrange\_of\_maximizer}, \texttt{at\_most\_two\_roots\_*}, \texttt{opnorm\_le\_one\_*} & 1461--2020\\
+Thm.~\ref{thm:selfdual} ($(1{+}\mu,1{+}1/\mu)$) & \texttt{opnorm\_selfdual}, \texttt{opnorm\_selfdual\_rect} & 2027--2172\\
+Lemma~\ref{lem:spectral} (spectral bound) & \texttt{spectral\_bound\_of\_twoValued} & 2178--2384\\
+Lemma~\ref{lem:Dm} (7D space $\cK_m$) & \texttt{caratheodory\_reduce\_3}, \texttt{Km}, \texttt{isCompact\_Km}, \texttt{finite\_mix\_le\_max\_Km} & 2387--2863\\
+Lemma~\ref{lem:weight-transfer} ($[0,1]$-concavity) & \texttt{concave\_combo\_of\_deriv\_antitone}, \texttt{neg\_corr\_prod\_le\_one}, \texttt{weight\_transfer\_neg} & 2865--3225\\
+Lower \& upper corners & \texttt{opnorm\_le\_one\_lower\_corner}, \texttt{opnorm\_le\_one\_upper\_corner} & 3229--4246\\
+Thm.~\ref{thm:main} (Main theorem) & \texttt{proof : HypercontractivityRibbonDiscrete.Statement} & 4252--4312\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Discussion and Open Problems}\label{sec:discussion}
+
+\paragraph{Why the constrained space $\cD_m$ is necessary}
+A natural first attempt in the lower corner $1<p<1+\mu,q>2$ is to relax $S$
+to \emph{all} mean-$1$ probability measures $\nu\in\cP([0,m])$. While every
+maximizer of $F$ over $\cP([0,m])$ is indeed two-point
+$\nu^*=w^*\delta_{y_1}+(1-w^*)\delta_{y_2}$, the bound $y_2\le m$ does not
+prevent $w^*$ from exceeding $\frac{m-1}{m}$ when $y_1>0$. Numerically, at
+$m=3$, $\lambda=-1/2$, $p=1.45$, and the exact discrete ribbon boundary
+$q^*\approx 2.797759$, the measure
+$\nu=0.8\,\delta_{0.944}+0.2\,\delta_{1.223}\in\cP([0,3])$ satisfies
+$F(\nu)>1$ even though every discrete function on $[3]$ satisfies $\Phi\le 1$.
+Encoding the exact discrete lower bound $\nu(\{\max\supp(\nu)\})\ge 1/m$ in
+$\cD_m$ eliminates this obstruction cleanly.
+
+\paragraph{Global single-partition sufficiency}
+Numerical experiments across $m\in\{3,4,5,6\}$ suggest that single-partition
+sufficiency may hold even beyond the regimes proved in
+Theorems~\ref{thm:main} and~\ref{thm:pos-single}: specifically, $k=m-1$
+appears to determine $\cR(\QSC(m,\alpha))$ for all $\lambda\in(0,1)$ and all
+$1<p\le q$ (including $p>2$ and $q<2$), while for $\lambda=-\mu<0$ it appears
+that $k=m-1$ determines the ribbon for all $1<p<1+\mu$ (including $q\le 2$)
+and $k=1$ determines the ribbon for all $p>1+\mu$ (including $p\ge 2$). In
+those regimes, $\Psi_c''$ can change sign on $(0,1]$, so proving global
+single-partition sufficiency requires a refinement beyond direct
+$[0,1]$-concavity.
+
+\paragraph{General discrete sources and scope of formalization}
+The broader open question of finding a tractable characterization of
+$\cR(P_{XY})$ for general \emph{asymmetric} discrete bipartite sources
+remains open; for asymmetric channels, two-valued testing is known not to
+suffice in general because the Markov operator need not preserve two-valued
+functions. On the formalization side, Theorem~\ref{thm:main}
+(\texttt{HypercontractivityRibbonDiscrete.Statement}) is now completely
+kernel-verified in Lean~4 (Section~\ref{sec:lean}). Extending the formal
+library to cover the companion results---specifically, full operator-norm
+two-valuedness for $\|T_\lambda\|_{p\to q}>1$ (Theorem~\ref{thm:opnorm-2val}),
+the positive-correlation single-partition refinement
+(Theorem~\ref{thm:pos-single}), and formal interval certification of the
+three-valued operator-norm witnesses (Theorem~\ref{thm:3val}(b))---is a
+straightforward next step using the same calculus infrastructure.
+
+\section*{Contribution and AI-Use Statement}
+
+In accordance with IEEE policy on AI-generated content:
+
+\paragraph{Initial generation and Lean~4 formalization}
+The proof strategy, Lemmas~\ref{lem:positivity}--\ref{lem:weight-transfer},
+Theorems~\ref{thm:main}--\ref{thm:pos-single}, the interval-arithmetic
+certification script \texttt{certify\_results.py}, and the complete Lean~4
+proof module \texttt{HypercontractivityRibbonDiscrete.lean} (including the
+measure-theory-free $7$-dimensional Carath\'eodory architecture $\cK_m$) were
+produced with AI assistance (Gemini 4 Neon, Google) operating on the public
+open-problems repository.
+
+\paragraph{Independent adversarial audit and manuscript preparation}
+A separate AI referee pass audited every theorem, edge case, and interval
+certificate against the Lean~4 formal statement
+\texttt{HypercontractivityRibbonDiscrete.lean}, verified all numerical bounds
+independently with a dependency-free affine interval enclosure, strengthened
+Theorem~\ref{thm:opnorm-2val} (extending global maximizer uniqueness to
+Case~(iii) via H\"older pullback) and Theorem~\ref{thm:3val}(a) (strict
+derivative signs at all three roots), verified bibliography provenance
+(correcting the arXiv identifier of~\cite{AGKN13}), verified the Paper-to-Lean
+declaration mapping against the kernel-certified Lean module, and prepared
+this manuscript.
+
+\paragraph{Human responsibility}
+The human maintainer supervised the workflow, reviewed the mathematics and
+formal verification outputs, and takes responsibility for the content.
+Theorem~\ref{thm:main} is mechanically verified by the Lean~4 kernel at trust
+level~$0$; readers are invited to re-run the Lean verifier and the public
+interval-certification script from the repository.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

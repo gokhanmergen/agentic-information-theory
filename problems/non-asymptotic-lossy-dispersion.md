@@ -1,13 +1,15 @@
 ---
 id: non-asymptotic-lossy-dispersion
 title: Second-Order Dispersion of Lossy Source Coding with Side Information (Wyner–Ziv)
-status: open
+status: partially-solved
 category: source-coding
 posed_by: Victoria Kostina, Sergio Verdú; Shun Watanabe, Shigeaki Kuzuoka, Vincent Y. F. Tan
 posed_year: 2012
 tags: [source-coding, finite-blocklength, dispersion, wyner-ziv, rate-distortion]
 lean_module: InfoTheory.Problems.NonAsymptoticLossyDispersion
 lean_file: lean/InfoTheory/Problems/NonAsymptoticLossyDispersion.lean
+formal_status: disproved
+formal_status_note: "Lean disproof of the two-constant dispersion form (Solutions/NonAsymptoticLossyDispersion.lean); re-verified on main 2026-11-28 with verify_proof (leanchecker + CheckSolution, standard axioms); exact second-order rate open"
 ---
 
 ## Statement
@@ -46,6 +48,14 @@ matches the second-order achievability dispersion remains open for general discr
 
 ## What is known
 
+- **Formal disproof (2026-11-27/28).** `lean/InfoTheory/Solutions/NonAsymptoticLossyDispersion.lean` (5,304 lines)
+  proves `¬ NonAsymptoticLossyDispersion.Statement`.
+  - The counterexample is an elementary $4\times3\times3$ source, with
+    $\limsup_n\sqrt n\,(R_{\mathrm{WZ}}(n,D,\tfrac12)-R_{\mathrm{WZ}}(D))\le-0.0624<0$. The frozen form predicts $0$ at $\varepsilon=\tfrac12$.
+  - It was re-verified on `main` with `scripts/verify_proof.py` (standard axioms only).
+  - Write-up: `paper/wyner-ziv-second-order-dispersion/`. It positions the result relative to Li–Li (2025) and
+    Zhou (2026), which may already establish piecewise-Gaussian behaviour; check before claiming novelty.
+  - The exact Wyner–Ziv second-order rate remains open.
 - **Point-to-point lossy dispersion:** Completely solved by Ingber–Kochman (2011) and
   Kostina–Verdú (2012) for discrete memoryless and quadratic Gaussian sources; the sharp
   point-to-point third-order term $\frac{1}{2} \frac{\log n}{n}$ was also subsequently

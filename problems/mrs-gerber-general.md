@@ -1,13 +1,15 @@
 ---
 id: mrs-gerber-general
 title: Generalization of Mrs. Gerber's Lemma to Cyclic Groups
-status: open
+status: solved
 category: entropy-inequalities
 posed_by: Aaron D. Wyner and Jacob Ziv; Varun Jog and Venkat Anantharam
 posed_year: 1973
 tags: [entropy-inequalities, mrs-gerber-lemma, finite-groups, discrete-epi]
 lean_module: InfoTheory.Problems.MrsGerberGeneral
 lean_file: lean/InfoTheory/Problems/MrsGerberGeneral.lean
+formal_status: disproved
+formal_status_note: "Lean disproof on Z/6Z (Solutions/MrsGerberGeneral.lean); re-verified on main 2026-11-28 with verify_proof (leanchecker + CheckSolution, standard axioms); provenance of the all-q conjecture to be confirmed"
 ---
 
 ## Statement
@@ -29,6 +31,15 @@ For $q \ge 3$, Witsenhausen (1974) observed that fixing $Y$ to be a *symmetric* 
 
 ## What is known
 
+- **Formal disproof (2026-11-27/28).** `lean/InfoTheory/Solutions/MrsGerberGeneral.lean` (2,008 lines)
+  proves `¬ MrsGerberGeneral.Statement`. Convexity of $u\mapsto f_q(u,v)$ fails on $\mathbb Z/6\mathbb Z$.
+  - The mechanism is the competing subgroups $H_2$ and $H_3$, analysed through Fourier multiplicativity.
+  - The write-up extends this to an infinite family of composite cyclic groups.
+  - It was re-verified on `main` with `scripts/verify_proof.py` (standard axioms only).
+  - Write-up: `paper/mrs-gerber-cyclic-groups-disproof/`. Attempt: `attempts/mrs-gerber-general/2026-11-27-gemini-4-neon.md`.
+  - **Provenance caveat.** We have not confirmed that Jog–Anantharam (2014) conjectured convexity for *all* cyclic
+    groups, as opposed to the groups of order $2^n$ they treat. If they did not, this disproves a catalog formulation.
+  - Not human-reviewed.
 - **$q = 2$ (Wyner–Ziv, 1973):** Proved completely; $f_2(u, v) = h(h^{-1}(u) \star h^{-1}(v))$ is strictly convex in $u$ for every $v \in (0, 1)$.
 - **Binary-input memoryless symmetric channels (Chayat–Shamai, 1989):** Extended MGL convexity to arbitrary BMS channels.
 - **Abelian groups of order $2^m$ (Jog–Anantharam, 2014):** Proved that $u \mapsto f_G(u, v)$ is convex for every finite abelian group $G$ of order $2^m$ (including $\mathbb{Z}/2^m\mathbb{Z}$ and $\mathbb{F}_2^m$), characterizing the extremal distributions via subgroup mixtures.

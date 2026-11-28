@@ -1,0 +1,1314 @@
+\documentclass[12pt,draftclsnofoot,onecolumn,journal]{IEEEtran}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+% IEEEtran native theorem styling: italic head, colon, roman body.
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\newtheorem{remark}{Remark}
+
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\diag}{\mathrm{diag}}
+\newcommand{\id}{\mathcal{I}}
+\newcommand{\cX}{\mathcal{X}}
+\newcommand{\cY}{\mathcal{Y}}
+\newcommand{\cZ}{\mathcal{Z}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\newcommand{\braket}[2]{\langle#1|#2\rangle}
+\newcommand{\ketbra}[2]{|#1\rangle\langle#2|}
+
+\title{Sharp Continuity Phenomena for Classical and Quantum Mutual Information: Dichotomies, Saturation Thresholds, and Counterexamples}
+
+\author{%
+  [Author list TBD]\thanks{%
+  Code and verification artifacts:
+  \url{https://github.com/gokhanmergen/information-theory-problems}.}%
+\thanks{AI use: the initial proof derivations, verification code, and draft were
+produced with the assistance of AI systems (Gemini 4 Neon, Google),
+adversarially audited and refined with independent verification and literature
+checks; the human authors are responsible for the content. See the
+Contribution and AI-Use Statement.}}
+
+\begin{document}
+
+\markboth{Sharp Continuity Phenomena for Classical and Quantum Mutual Information}%
+{Sharp Continuity Phenomena for Classical and Quantum Mutual Information}
+
+\maketitle
+
+\begin{abstract}
+With the sharp uniform continuity bound for quantum conditional entropy recently
+resolved by Berta, Costa Rico, Kossmann, Lami, and Zeiss (2026), the exact
+continuity moduli of classical and quantum mutual information and conditional
+mutual information remain the central open frontier in entropic continuity. We
+establish five structural results that map out this landscape. First, when
+\emph{one} marginal agrees ($P_X=Q_X$ or $P_Y=Q_Y$, and analogously $P_{XZ}=Q_{XZ}$
+or $P_{YZ}=Q_{YZ}$), we determine the exact sharp continuity modulus for
+classical mutual information and conditional mutual information as
+$h(\varepsilon)+\varepsilon\log_2(d-1)$ on $[0,1-1/d]$ and $\log_2 d$ on
+$(1-1/d,1]$, where $d=\min(|\cX|,|\cY|)$; while the smaller-marginal case follows
+immediately from Alhejji--Smith (2020), the larger-marginal case requires a
+conditional maximal coupling and Fano's inequality to avoid dependence on the
+larger alphabet, and in fact yields the strictly sharper exact-distance bound
+$h(\varepsilon)+\varepsilon\log_2(d-1)$ across all $\varepsilon\in[0,1]$. Second,
+for general classical distributions without marginal constraints, a five-line
+maximal-coupling argument proves
+$|I(X;Y\mid Z)_P-I(X;Y\mid Z)_Q|\le\min(\log_2 d,\,2h(\varepsilon)+\varepsilon\log_2 d)$,
+matched up to $O(\varepsilon/\sqrt{d})$ by an explicit $(k,d-k)$ block family for
+$d\ge 3$ and by a binary conditional mutual information family for $d=2$. Third,
+for binary classical mutual information ($d=2$), a direct bivariate entropy
+telescoping yields $|I(X;Y)_P-I(X;Y)_Q|\le\min(1,\,h(\varepsilon)+\varepsilon)$,
+matched to $h(\varepsilon)+\varepsilon-\frac{1}{\ln 2}\varepsilon^{3/2}+O(\varepsilon^2)$
+by an explicit $2\times 2$ family; this establishes an exact small-$\varepsilon$
+dichotomy in which the leading coefficient of $\varepsilon\log_2(1/\varepsilon)$
+is $1$ for $d=2$ mutual information, jumps to $2$ for $d\ge 3$ mutual
+information, and is $2$ for all $d\ge 2$ conditional mutual information. Fourth,
+we compute exact closed-form saturation thresholds $\varepsilon^*_{\mathrm{MI}}(d)$,
+$\varepsilon^*_{\mathrm{CMI}}(d)$, and $\varepsilon^*_{\mathrm{QMI}}(d)=\sqrt{1-1/d}$
+for every $d\ge 2$, proving a strict separation
+$\varepsilon^*_{\mathrm{CMI}}(d)<\varepsilon^*_{\mathrm{MI}}(d)$ for every
+non-square $d$ and an analogous strict drop for two-qubit quantum conditional
+mutual information with a classical register. Fifth, we show that the pure-state
+pair $(\ketbra{\Phi_d}{\Phi_d},\ketbra{00}{00})$ refutes the mutual-information
+conjecture in Eq.~(106) of Berta--Lami--Tomamichel (arXiv:2408.15226v2) for
+\emph{every} $d\ge 2$---including $d=2$, where our binary classical theorem proves
+that no classical counterexample exists---and construct a quantum $(k,d-k)$
+block-isotropic family attaining $2h(\varepsilon)+2\varepsilon\log_2 d-O(\varepsilon d^{-2/3})$.
+\end{abstract}
+
+\IEEEpeerreviewmaketitle
+
+\section{Introduction}
+
+\IEEEPARstart{U}{niform} continuity bounds for entropic functionals under total
+variation and trace distance are fundamental workhorses of classical and quantum
+Shannon theory, underlying strong converses, asymptotic equipartition,
+decoupling, and capacity continuity. Starting from Fannes' inequality for von
+Neumann entropy~\cite{Fannes73}, the exact sharp modulus for unconditional
+entropy was determined independently by Zhang~\cite{Zhang07} (classical) and
+Audenaert~\cite{Audenaert07} (quantum), with further structural analysis by Ho
+and Yeung~\cite{HY10}: for states or distributions on a $d$-dimensional space at
+distance $\varepsilon\le 1-1/d$,
+\begin{equation}\label{eq:fannes-audenaert}
+|S(\rho)-S(\sigma)| \;\le\; h(\varepsilon)+\varepsilon\log_2(d-1),
+\end{equation}
+and the bound saturates at $\log_2 d$ for $\varepsilon\ge 1-1/d$, where
+$h(\varepsilon)=-\varepsilon\log_2\varepsilon-(1-\varepsilon)\log_2(1-\varepsilon)$
+is the binary Shannon entropy.
+
+For \emph{conditional} entropy, Alicki and Fannes~\cite{AF04} and
+Winter~\cite{Winter16} established dimension-independent-in-$B$ bounds via
+almost-affinity (further developed by Shirokov~\cite{Shirokov17,Shirokov23} and
+Bluhm \emph{et al.}~\cite{BCGP23}), incurring the auxiliary entropy penalty
+$g(\varepsilon)=(1+\varepsilon)h(\frac{\varepsilon}{1+\varepsilon})>h(\varepsilon)$.
+Alhejji and Smith~\cite{AS20} resolved the classical conditional entropy problem
+completely, proving that for all discrete joint distributions with
+$\TV(P_{XY},Q_{XY})\le\varepsilon\le 1-1/|\cX|$,
+\begin{equation}\label{eq:alhejji-smith}
+|H(X\mid Y)_P-H(X\mid Y)_Q| \;\le\; h(\varepsilon)+\varepsilon\log_2(|\cX|-1),
+\end{equation}
+and Wilde~\cite{Wilde20} lifted \eqref{eq:alhejji-smith} to classical--quantum
+states while conjecturing the quantum analogue
+$|S(A\mid B)_\rho-S(A\mid B)_\sigma|\le h(\varepsilon)+\varepsilon\log_2(d_A^2-1)$
+for $\varepsilon\le 1-d_A^{-2}$. Following the equal-$B$-marginal breakthroughs of
+Berta, Lami, and Tomamichel~\cite{BLT25} (via Frenkel's integral representation
+of quantum relative entropy) and Audenaert \emph{et al.}~\cite{ABDJCG25} (via a
+Jordan--Hahn entropic inequality), the unrestricted quantum conditional entropy
+conjecture was completely proved in July 2026 by Berta, Costa Rico, Kossmann,
+Lami, and Zeiss~\cite{BCKLZ26}, and extended to optimized Petz and sandwiched
+R\'enyi conditional entropies for $\alpha\in[\frac{1}{2},1)$ by Cheng and
+Liu~\cite{CL26}.
+
+With unconditional and conditional entropies now sharply understood in both the
+classical and quantum regimes, the central open frontier is the sharp uniform
+continuity of \emph{mutual information} $I(X;Y)$ (resp.\ $I(A;B)$) and
+\emph{conditional mutual information} $I(X;Y\mid Z)$ (resp.\ $I(A;B\mid C)$).
+Indeed, in their discussion of open problems, Berta, Lami, and
+Tomamichel~\cite[Eq.~(106) in v2; Eq.~(54) in v1]{BLT25} proposed the conjectured
+bound
+\begin{equation}\label{eq:blt106}
+|I(A;B)_\rho-I(A;B)_\sigma| \;\stackrel{?}{\le}\; h(\varepsilon)+\varepsilon\log_2(d^2-1)
+\qquad\bigl(\varepsilon\le 1-d^{-2},\; d=\min(d_A,d_B)\bigr)
+\end{equation}
+for general bipartite states without marginal constraints, noting that even the
+classical version was open. Recently, Y.~Zhang~\cite{YZhang26} refuted
+\eqref{eq:blt106} for $d=3$ using an explicit ternary classical pair achieving
+$2h(\varepsilon)-\varepsilon$ at exact total variation distance $\varepsilon$,
+while remarking that both marginals vary in that construction and leaving the
+equal-one-marginal problem unresolved.
+
+\subsection{Contributions}
+
+In this paper we establish five theorems that resolve the equal-one-marginal
+classical case, tighten and nearly match the general classical continuity modulus,
+uncover an unexpected binary-versus-nonbinary dichotomy, determine the exact
+saturation thresholds across classical MI, classical CMI, and quantum MI, and
+refute \eqref{eq:blt106} for every $d\ge 2$ including two qubits. Table~\ref{tab:summary}
+summarizes the main results.
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\caption{Summary of Sharp Bounds, Asymptotics, and Saturation Thresholds ($d=\min(|\cX|,|\cY|)$ or $\min(d_A,d_B)\ge 2$, $m=\lfloor\sqrt{d}\rfloor$).}
+\label{tab:summary}
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Setting} & \textbf{Bound} & \textbf{Small-$\varepsilon$ Term} & \textbf{Threshold $\varepsilon^*(d)$}\\
+\midrule
+Classical MI/CMI (1 eq.\ marg.) & $h(\varepsilon)+\varepsilon\log_2(d-1)$ (sharp) & $1\cdot\varepsilon\log_2(1/\varepsilon)$ & $1-1/d$\\
+Classical MI, $d=2$ & $\min(1,\,h(\varepsilon)+\varepsilon)$ & $1\cdot\varepsilon\log_2(1/\varepsilon)$ & $\sqrt{2}-1$\\
+Classical MI, $d\ge 3$ & $\min(\log_2 d,\,2h(\varepsilon)+\varepsilon\log_2 d)$ & $2\cdot\varepsilon\log_2(1/\varepsilon)$ & $1-\frac{m}{d}-\bigl(1-\frac{m}{\sqrt{d}}\bigr)^2$\\
+Classical CMI, $d\ge 2$ ($|\cZ|\ge 2$) & $\min(\log_2 d,\,2h(\varepsilon)+\varepsilon\log_2 d)$ & $2\cdot\varepsilon\log_2(1/\varepsilon)$ & $1-\frac{d+m^2+m}{d(2m+1)}$\\
+Quantum MI, $d\ge 2$ & $2h(\varepsilon)+2\varepsilon\log_2 d-O(\varepsilon d^{-2/3})$ (lb, $d\ge 3$) & $2\cdot\varepsilon\log_2(1/\varepsilon)$ ($d\ge 3$) & $\sqrt{1-1/d}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{enumerate}
+\item \textbf{Sharp equal-one-marginal classical MI and CMI (Theorem~\ref{thm:equal-marginal}):}
+For discrete distributions with $d=\min(|\cX|,|\cY|)\ge 2$ and
+$\TV(P_{XYZ},Q_{XYZ})\le\varepsilon$, if \emph{either} $P_{XZ}=Q_{XZ}$ \emph{or}
+$P_{YZ}=Q_{YZ}$, then $|I(X;Y\mid Z)_P-I(X;Y\mid Z)_Q|\le h(\varepsilon)+\varepsilon\log_2(d-1)$
+for $\varepsilon\le 1-1/d$ and $\le\log_2 d$ otherwise, sharp for all
+$\varepsilon\in[0,1]$ and independent of $|\cZ|$ and $\max(|\cX|,|\cY|)$. We
+clarify an important asymmetry: when the \emph{smaller} marginal agrees
+($|\cX|=d$ and $P_{XZ}=Q_{XZ}$), the bound is an immediate corollary of
+Alhejji--Smith~\cite{AS20}; when the \emph{larger} marginal agrees ($P_{YZ}=Q_{YZ}$
+with $|\cY|>d$), applying~\cite{AS20} to $H(Y\mid X,Z)$ would lose the optimal
+dimension $d$ in favor of $|\cY|$. Our conditional maximal coupling plus Fano's
+inequality proof avoids any $|\cY|$-dependence and moreover proves the strictly
+stronger exact-distance bound $h(\varepsilon)+\varepsilon\log_2(d-1)$ for
+\emph{every} $\varepsilon\in[0,1]$ (including $\varepsilon>1-1/d$).
+
+\item \textbf{General classical MI and CMI bounds (Theorem~\ref{thm:general-classical}):}
+A self-contained five-line maximal-coupling proof shows that
+$|I(X;Y\mid Z)_P-I(X;Y\mid Z)_Q| \le \min(\log_2 d,\,2h(\varepsilon)+\varepsilon\log_2 d)$
+for all $d\ge 2$ and $\varepsilon\in[0,1]$, strictly improving both the
+triangle-inequality bound $2h(\varepsilon)+2\varepsilon\log_2(d-1)$ and the
+Alicki--Fannes--Winter/Shirokov bound $2g(\varepsilon)+\varepsilon\log_2 d$
+(aligning with Shirokov's quasi-classical AFW framework~\cite{Shirokov23}).
+Conversely, an explicit $(k,d-k)$ block construction for $d\ge 3$ achieves
+$2h(\varepsilon)+\varepsilon\log_2\frac{(k-1)(d-k)}{k}$ at exact total variation
+$\varepsilon$, matching the upper bound to $O(\varepsilon/\sqrt{d})$ at
+$k=\max(2,\lfloor\sqrt{d}\rfloor)$ (generalizing Y.~Zhang's $d=3,k=2$
+example~\cite{YZhang26}), while a binary CMI construction ($d=2,|\cZ|=2$) achieves
+$(1+\varepsilon)h(\frac{2\varepsilon}{1+\varepsilon})-\varepsilon$, which behaves
+as $2\varepsilon\log_2(1/\varepsilon)+O(\varepsilon)$ and reaches $1$~bit at
+$\varepsilon=1/3$.
+
+\item \textbf{Binary classical MI bound and the small-$\varepsilon$ dichotomy (Theorem~\ref{thm:binary-mi} and Corollary~\ref{cor:dichotomy}):}
+When $d=\min(|\cX|,|\cY|)=2$, a direct bivariate entropy telescoping proves
+$|I(X;Y)_P-I(X;Y)_Q|\le\min(1,\,h(\varepsilon)+\varepsilon)$ for arbitrary
+$|\cY|$, matched up to $O(\varepsilon^{3/2})$ by an explicit one-parameter
+$2\times 2$ family attaining $h(\varepsilon)+\varepsilon-\frac{1}{\ln 2}\varepsilon^{3/2}+O(\varepsilon^2)$.
+Together with Theorem~\ref{thm:general-classical}, this establishes a sharp
+phase transition in the leading small-$\varepsilon$ coefficient:
+\[
+\lim_{\varepsilon\to 0^+}\frac{\sup_{\TV(P,Q)\le\varepsilon}|I(X;Y)_P-I(X;Y)_Q|}{\varepsilon\log_2(1/\varepsilon)}
+\;=\;\begin{cases}1, & d=2,\\ 2, & d\ge 3,\end{cases}
+\]
+whereas for conditional mutual information ($|\cZ|\ge 2$), the limit is $2$ for
+\emph{every} $d\ge 2$.
+
+\item \textbf{Exact closed-form saturation thresholds (Theorem~\ref{thm:saturation} and Proposition~\ref{prop:qcmi-drop}):}
+We determine the exact minimum distance at which mutual information can drop from
+its maximum value to zero: for every $d\ge 2$ and $m=\lfloor\sqrt{d}\rfloor$,
+\[
+\varepsilon^*_{\mathrm{MI}}(d)=1-\frac{m}{d}-\left(1-\frac{m}{\sqrt{d}}\right)^2,\qquad
+\varepsilon^*_{\mathrm{CMI}}(d)=1-\frac{d+m^2+m}{d(2m+1)},\qquad
+\varepsilon^*_{\mathrm{QMI}}(d)=\sqrt{1-\frac{1}{d}}.
+\]
+In particular, $\varepsilon^*_{\mathrm{CMI}}(d)<\varepsilon^*_{\mathrm{MI}}(d)$
+strictly whenever $d$ is not a perfect square (e.g., $\frac{1}{3}<\sqrt{2}-1<\frac{1}{2}$
+for $d=2$), with equality $1-1/\sqrt{d}$ if and only if $d=m^2$. For two-qubit
+quantum CMI with a classical conditioning bit, the threshold drops strictly below
+$\varepsilon^*_{\mathrm{QMI}}(2)=1/\sqrt{2}$ to at most $\frac{3\sqrt{5}+3}{14}\approx 0.69344$.
+
+\item \textbf{Two-qubit refutation of BLT Eq.~(106) and quantum block-isotropic lower bound (Theorem~\ref{thm:quantum-counterexamples}):}
+Because $\varepsilon^*_{\mathrm{QMI}}(d)=\sqrt{1-1/d}<1-d^{-2}$ for every
+$d\ge 2$, the pure-state pair $(\ketbra{\Phi_d}{\Phi_d},\ketbra{00}{00})$
+refutes \eqref{eq:blt106} for \emph{all} $d\ge 2$. Notably, at $d=2$,
+Theorem~\ref{thm:binary-mi} guarantees that $|I(X;Y)_P-I(X;Y)_Q|\le h(\varepsilon)+\varepsilon<h(\varepsilon)+\varepsilon\log_2 3$,
+so \emph{no classical counterexample to \eqref{eq:blt106} can exist at $d=2$};
+quantum entanglement is essential to break \eqref{eq:blt106} in dimension two.
+For $d\ge 3$, a quantum $(k,d-k)$ block-isotropic construction yields
+$I(A;B)_\rho-I(A;B)_\sigma=2h(\varepsilon)+\varepsilon\log_2\frac{(k^2-1)(d-k)^2}{k^2}$
+at exact trace distance $\varepsilon$, achieving
+$2h(\varepsilon)+2\varepsilon\log_2 d-\frac{3}{\ln 2}\varepsilon d^{-2/3}+O(\varepsilon d^{-1})$
+at $k=\max(2,\lfloor d^{1/3}\rfloor)$.
+\end{enumerate}
+
+All analytical bounds, identities, and constructions have been independently
+verified numerically by reproducible Python code in the accompanying repository.
+
+\section{Preliminaries and Notation}
+
+All logarithms are base $2$, and $0\log_2 0\coloneqq 0$. The binary Shannon
+entropy is $h(u)\coloneqq -u\log_2 u-(1-u)\log_2(1-u)$ for $u\in[0,1]$, and the
+Alicki--Fannes--Winter auxiliary entropy function is
+$g(\varepsilon)\coloneqq (1+\varepsilon)h\!\left(\frac{\varepsilon}{1+\varepsilon}\right)$
+for $\varepsilon\ge 0$. Note that $h(\varepsilon)<g(\varepsilon)$ for all
+$\varepsilon\in(0,1]$, with $g(\varepsilon)-h(\varepsilon)=\frac{1}{\ln 2}\varepsilon+O(\varepsilon^2)$
+as $\varepsilon\to 0^+$.
+
+For discrete probability distributions $P,Q$ on a finite alphabet $\Omega$, the
+total variation distance is
+\[
+\TV(P,Q)\;\coloneqq\;\frac{1}{2}\sum_{\omega\in\Omega}|P(\omega)-Q(\omega)|
+\;=\;1-\sum_{\omega\in\Omega}\min\bigl(P(\omega),Q(\omega)\bigr).
+\]
+By the standard maximal-coupling theorem, there exists a coupling
+$(W,W')$ with marginals $W\sim P$, $W'\sim Q$ such that $\Pr[W\neq W']=\TV(P,Q)$.
+For finite alphabets $\cX,\cY,\cZ$, the mutual information and conditional mutual
+information of $P_{XYZ}$ are
+\[
+I(X;Y)_P = H(X)_P-H(X\mid Y)_P,\qquad
+I(X;Y\mid Z)_P = H(X\mid Z)_P-H(X\mid Y,Z)_P,
+\]
+both taking values in $[0,\log_2 d]$, where $d\coloneqq\min(|\cX|,|\cY|)$.
+
+In the quantum setting, let $\cD(\cH)$ denote the set of density operators
+(positive semidefinite operators of unit trace) on a finite-dimensional Hilbert
+space $\cH$. For $\rho,\sigma\in\cD(\cH)$, the trace distance is
+$T(\rho,\sigma)\coloneqq\frac{1}{2}\|\rho-\sigma\|_1=\frac{1}{2}\Tr|\rho-\sigma|$,
+which is contractive under every completely positive trace-preserving (CPTP) map.
+For $\rho_{AB}\in\cD(\cH_A\otimes\cH_B)$ with $\dim\cH_A=d_A$, $\dim\cH_B=d_B$,
+the von Neumann entropy is $S(\rho)=-\Tr(\rho\log_2\rho)$, the quantum
+conditional entropy is $S(A\mid B)_\rho=S(\rho_{AB})-S(\rho_B)$, and the quantum
+mutual information is
+\[
+I(A;B)_\rho \;=\; S(\rho_A)+S(\rho_B)-S(\rho_{AB}) \;\in\; [0,\,2\log_2 d],
+\qquad d\coloneqq\min(d_A,d_B).
+\]
+For a tripartite state $\rho_{ABC}$, $I(A;B\mid C)_\rho=S(AC)_\rho+S(BC)_\rho-S(C)_\rho-S(ABC)_\rho\in[0,2\log_2 d]$.
+We denote the canonical maximally entangled state on $\mathbb{C}^k\otimes\mathbb{C}^k$
+by $\ket{\Phi_k}\coloneqq\frac{1}{\sqrt{k}}\sum_{i=1}^k\ket{i,i}$.
+
+For any integer $d\ge 2$ and $\varepsilon\in[0,1]$, define the uniform continuity
+moduli
+\begin{align*}
+M_d(\varepsilon) &\coloneqq \sup\bigl\{|I(X;Y)_P-I(X;Y)_Q| : \min(|\cX|,|\cY|)=d,\; \TV(P_{XY},Q_{XY})\le\varepsilon\bigr\},\\
+M_d^{\mathrm{c}}(\varepsilon) &\coloneqq \sup\bigl\{|I(X;Y\mid Z)_P-I(X;Y\mid Z)_Q| : \min(|\cX|,|\cY|)=d,\; \TV(P_{XYZ},Q_{XYZ})\le\varepsilon\bigr\},\\
+M_d^{\mathrm{Q}}(\varepsilon) &\coloneqq \sup\bigl\{|I(A;B)_\rho-I(A;B)_\sigma| : \min(d_A,d_B)=d,\; T(\rho_{AB},\sigma_{AB})\le\varepsilon\bigr\},
+\end{align*}
+and the corresponding saturation thresholds
+\begin{align*}
+\varepsilon^*_{\mathrm{MI}}(d) &\coloneqq \inf\{\varepsilon\in[0,1] : M_d(\varepsilon)=\log_2 d\},\\
+\varepsilon^*_{\mathrm{CMI}}(d) &\coloneqq \inf\{\varepsilon\in[0,1] : M_d^{\mathrm{c}}(\varepsilon)=\log_2 d\},\\
+\varepsilon^*_{\mathrm{QMI}}(d) &\coloneqq \inf\{\varepsilon\in[0,1] : M_d^{\mathrm{Q}}(\varepsilon)=2\log_2 d\}.
+\end{align*}
+Let $\phi_d(\varepsilon)\coloneqq h(\varepsilon)+\varepsilon\log_2(d-1)$ for
+$\varepsilon\in[0,1-1/d]$ and $\phi_d(\varepsilon)\coloneqq\log_2 d$ for
+$\varepsilon\in(1-1/d,1]$ denote the Zhang--Audenaert--Alhejji--Smith modulus.
+
+\section{Sharp Equal-One-Marginal Continuity for Classical MI and CMI}
+
+When one marginal is held fixed, the sharp classical continuity modulus drops all
+the way to $\phi_d(\varepsilon)$, closing the classical equal-one-marginal
+question noted by Y.~Zhang~\cite{YZhang26}.
+
+\begin{theorem}[Sharp Equal-One-Marginal Classical MI and CMI]\label{thm:equal-marginal}
+Let $P_{XYZ},Q_{XYZ}$ be discrete joint distributions on finite alphabets
+$\cX\times\cY\times\cZ$ with $d=\min(|\cX|,|\cY|)\ge 2$ and
+$\TV(P_{XYZ},Q_{XYZ})\le\varepsilon\in[0,1]$. If \emph{either} $P_{XZ}=Q_{XZ}$
+\emph{or} $P_{YZ}=Q_{YZ}$, then
+\begin{equation}\label{eq:equal-marginal}
+|I(X;Y\mid Z)_P-I(X;Y\mid Z)_Q| \;\le\; \phi_d(\varepsilon)
+\;=\;\begin{cases}
+h(\varepsilon)+\varepsilon\log_2(d-1), & 0\le\varepsilon\le 1-1/d,\\
+\log_2 d, & 1-1/d<\varepsilon\le 1,
+\end{cases}
+\end{equation}
+and the same bound holds for $|I(X;Y)_P-I(X;Y)_Q|$ when $P_X=Q_X$ or $P_Y=Q_Y$
+(taking $|\cZ|=1$). The bound \eqref{eq:equal-marginal} is sharp for every
+$d\ge 2$ and $\varepsilon\in[0,1]$.
+
+Moreover, if $|\cX|=d\le|\cY|$ and $P_{YZ}=Q_{YZ}$ (the \emph{larger} marginal
+agrees, including both cases whenever $|\cX|=|\cY|=d$), then at \emph{exact}
+distance $\delta=\TV(P_{XYZ},Q_{XYZ})\in[0,1]$, the non-monotone Fano bound
+\begin{equation}\label{eq:equal-marginal-exact}
+|I(X;Y\mid Z)_P-I(X;Y\mid Z)_Q| \;\le\; h(\delta)+\delta\log_2(d-1)
+\end{equation}
+holds across the entire interval $\delta\in[0,1]$ and is sharp for every
+$\delta\in[0,1]$.
+\end{theorem}
+
+\begin{IEEEproof}
+Without loss of generality, let $|\cX|=d\le|\cY|$ and set
+$\delta\coloneqq\TV(P_{XYZ},Q_{XYZ})\le\varepsilon$. Since
+$0\le I(X;Y\mid Z)\le\log_2 d$ and $\phi_d$ is nondecreasing on $[0,1]$, it
+suffices to prove the bound at $\delta$.
+
+\emph{Case 1 ($P_{XZ}=Q_{XZ}$, smaller marginal agrees):} Since
+$H(X\mid Z)_P=H(X\mid Z)_Q$,
+\[
+|I(X;Y\mid Z)_P-I(X;Y\mid Z)_Q| \;=\; |H(X\mid Y,Z)_Q-H(X\mid Y,Z)_P|
+\;\le\; \phi_d(\delta) \;\le\; \phi_d(\varepsilon)
+\]
+directly by the Alhejji--Smith theorem~\cite{AS20} applied to the pair
+$(X,(Y,Z))$.
+
+\emph{Case 2 ($P_{YZ}=Q_{YZ}$, larger marginal agrees):} Note that applying
+\cite{AS20} to $H(Y\mid X,Z)$ would yield $\phi_{|\cY|}(\delta)$, which is
+strictly weaker whenever $|\cY|>d$. Instead, let $\mu\coloneqq P_{YZ}=Q_{YZ}$.
+For each $(y,z)$ with $\mu(y,z)>0$, let $(X,X')\mid(Y=y,Z=z)$ be a maximal
+coupling of $P_{X\mid Y=y,Z=z}$ and $Q_{X\mid Y=y,Z=z}$, so that
+$\Pr[X\neq X'\mid Y=y,Z=z]=\TV(P_{X\mid Y=y,Z=z},Q_{X\mid Y=y,Z=z})$.
+Averaging over $(Y,Z)\sim\mu$ yields a joint law of $(X,X',Y,Z)$ with
+$(X,Y,Z)\sim P_{XYZ}$, $(X',Y,Z)\sim Q_{XYZ}$, and
+\[
+\Pr[X\neq X'] \;=\; \sum_{y,z}\mu(y,z)\,\TV\bigl(P_{X\mid Y=y,Z=z},Q_{X\mid Y=y,Z=z}\bigr)
+\;=\; \TV(P_{XYZ},Q_{XYZ}) \;=\; \delta.
+\]
+By nonnegativity of conditional mutual information, the chain rule, and
+conditioning reduces entropy,
+\begin{align*}
+I(X;Y\mid Z)-I(X';Y\mid Z)
+&\le I(X,X';Y\mid Z)-I(X';Y\mid Z)\\
+&= I(X;Y\mid X',Z) \;\le\; H(X\mid X',Z) \;\le\; H(X\mid X').
+\end{align*}
+Since $X,X'\in\cX$ with $|\cX|=d$ and $\Pr[X\neq X']=\delta$, Fano's inequality
+gives $H(X\mid X')\le h(\delta)+\delta\log_2(d-1)$ for \emph{every}
+$\delta\in[0,1]$. Swapping the roles of $P$ and $Q$ yields
+\eqref{eq:equal-marginal-exact}, and since $h(\delta)+\delta\log_2(d-1)\le\phi_d(\delta)\le\phi_d(\varepsilon)$
+for all $\delta\le\varepsilon$, \eqref{eq:equal-marginal} follows as well.
+
+\emph{Sharpness:} Take trivial $Z$, $|\cX|=|\cY|=d$, and define
+$P(i,j)=\frac{1}{d}\delta_{ij}$ and
+$Q_\delta(i,j)=\frac{1-\delta}{d}\delta_{ij}+\frac{\delta}{d(d-1)}(1-\delta_{ij})$
+for any $\delta\in[0,1]$. Then $P_X=Q_{\delta,X}=P_Y=Q_{\delta,Y}=U_d$,
+$\TV(P,Q_\delta)=\delta$, $I(X;Y)_P=\log_2 d$, and
+$I(X;Y)_{Q_\delta}=\log_2 d-h(\delta)-\delta\log_2(d-1)$, so
+$I(X;Y)_P-I(X;Y)_{Q_\delta}=h(\delta)+\delta\log_2(d-1)$ for all $\delta\in[0,1]$.
+This establishes sharpness of \eqref{eq:equal-marginal-exact} on $[0,1]$, and
+taking $\delta=\min(\varepsilon,1-1/d)$ (so $\TV(P,Q_\delta)\le\varepsilon$)
+establishes sharpness of \eqref{eq:equal-marginal} for all $\varepsilon\in[0,1]$.
+\end{IEEEproof}
+
+\begin{remark}[Exact-Distance Asymmetry for $\delta>1-1/d$]
+The exact-distance phenomenon in \eqref{eq:equal-marginal-exact} is genuinely
+asymmetric between Cases~1 and~2 when $|\cY|>d$. For $d=2$, $|\cY|=3$, and
+$\delta=1$, taking $P(0,0)=P(1,1)=\frac{1}{2}$ and $Q(0,2)=Q(1,2)=\frac{1}{2}$
+gives $P_X=Q_X=U_2$, $\TV(P,Q)=1$, and $I(X;Y)_P-I(X;Y)_Q=1=\log_2 2$, whereas
+under $P_Y=Q_Y$ at $\delta=1$, every conditional distribution on $\{0,1\}$ is
+forced to flip deterministically ($X'=1-X$ a.s.), forcing $I(X;Y)_P=I(X;Y)_Q$
+and matching $h(1)+1\cdot\log_2 1=0$ in \eqref{eq:equal-marginal-exact}.
+\end{remark}
+
+\section{General Classical MI and CMI: Coupling Upper Bound and Block Lower Bounds}
+
+Without marginal constraints, the leading binary-entropy penalty doubles from
+$h(\varepsilon)$ to $2h(\varepsilon)$ for every $d\ge 3$ (and for $d=2$ CMI),
+while the dimensional coefficient remains $\varepsilon\log_2 d$ rather than the
+$2\varepsilon\log_2(d-1)$ obtained from applying \eqref{eq:fannes-audenaert} and
+\eqref{eq:alhejji-smith} separately via the triangle inequality.
+
+\begin{theorem}[General Classical MI and CMI Continuity]\label{thm:general-classical}
+Let $d=\min(|\cX|,|\cY|)\ge 2$.
+\begin{enumerate}
+\item \emph{(Upper bound)} For all discrete distributions $P_{XYZ},Q_{XYZ}$ on
+finite alphabets $\cX\times\cY\times\cZ$ with $\TV(P_{XYZ},Q_{XYZ})\le\varepsilon\in[0,1]$,
+\begin{equation}\label{eq:general-upper}
+|I(X;Y\mid Z)_P-I(X;Y\mid Z)_Q| \;\le\; \min\bigl(\log_2 d,\; 2h(\varepsilon)+\varepsilon\log_2 d\bigr),
+\end{equation}
+and hence the same bound holds for $|I(X;Y)_P-I(X;Y)_Q|$.
+\item \emph{(Block lower bound for $d\ge 3$ MI)} For every $d\ge 3$, every
+integer $2\le k\le d-1$, and every $\varepsilon\in[0,1]$, there exist
+$P_{XY},Q_{XY}$ on $[d]\times[d]$ with $\TV(P_{XY},Q_{XY})=\varepsilon$ and
+\begin{equation}\label{eq:classical-block}
+I(X;Y)_P-I(X;Y)_Q \;=\; 2h(\varepsilon)+\varepsilon\log_2\!\left(\frac{(k-1)(d-k)}{k}\right).
+\end{equation}
+In particular, choosing $k=\max(2,\lfloor\sqrt{d}\rfloor)$ yields
+$2h(\varepsilon)+\varepsilon\log_2 d-O(\varepsilon/\sqrt{d})$ for all
+$\varepsilon\in[0,1-1/k]$.
+\item \emph{(Binary CMI lower bound for $d=2,|\cZ|=2$)} For every
+$\varepsilon\in[0,1/3]$, there exist $P_{XYZ},Q_{XYZ}$ on $\{0,1\}^3$ with
+$\TV(P_{XYZ},Q_{XYZ})=\varepsilon$ and
+\begin{equation}\label{eq:binary-cmi-lower}
+\begin{aligned}
+I(X;Y\mid Z)_P-I(X;Y\mid Z)_Q
+&=\; (1+\varepsilon)\,h\!\left(\frac{2\varepsilon}{1+\varepsilon}\right)-\varepsilon\\
+&=\; 2\varepsilon\log_2(1/\varepsilon)+\left(\frac{2}{\ln 2}-3\right)\varepsilon+O(\varepsilon^2),
+\end{aligned}
+\end{equation}
+attaining $1$~bit at $\varepsilon=1/3$.
+\end{enumerate}
+\end{theorem}
+
+\begin{IEEEproof}
+\emph{1) Upper bound:} First observe that
+$F(\delta)\coloneqq 2h(\delta)+\delta\log_2 d$ is concave on $[0,1]$ with
+$F(0)=0$, $F(1)=\log_2 d$, and $F'(\delta)=2\log_2\frac{1-\delta}{\delta}+\log_2 d$,
+which is positive on $(0,\frac{\sqrt{d}}{\sqrt{d}+1})$. Hence $F(\delta)\ge\log_2 d$
+on $[\delta_1,1]$ where $\delta_1\in(0,\frac{\sqrt{d}}{\sqrt{d}+1})$ is the
+unique root of $F(\delta_1)=\log_2 d$, so $\min(\log_2 d,F(\delta))$ is
+nondecreasing on $[0,1]$. It therefore suffices to prove \eqref{eq:general-upper}
+at exact distance $\delta\coloneqq\TV(P_{XYZ},Q_{XYZ})\le\varepsilon$.
+
+Let $(X,Y,Z,X',Y',Z')$ be a maximal coupling of $P_{XYZ}$ and $Q_{XYZ}$, and
+define the disagreement indicator $E\coloneqq\mathbf{1}\{(X,Y,Z)\neq(X',Y',Z')\}$,
+so $\Pr[E=1]=\delta$ and $H(E)=h(\delta)$. By the chain rule for conditional
+mutual information,
+\[
+I(X;Y,E\mid Z) \;=\; I(X;Y\mid Z)+I(X;E\mid Y,Z) \;=\; I(X;E\mid Z)+I(X;Y\mid Z,E),
+\]
+whence, by nonnegativity of conditional mutual information and entropy,
+\begin{equation}\label{eq:coupling-step1}
+\begin{aligned}
+I(X;Y\mid Z)-I(X;Y\mid Z,E)
+&= I(X;E\mid Z)-I(X;E\mid Y,Z)\\
+&\le I(X;E\mid Z) \;\le\; H(E\mid Z) \;\le\; h(\delta).
+\end{aligned}
+\end{equation}
+Applying the same identity to $(X',Y',Z',E)$ in the opposite direction gives
+\begin{equation}\label{eq:coupling-step2}
+\begin{aligned}
+I(X';Y'\mid Z',E)-I(X';Y'\mid Z')
+&= I(X';E\mid Y',Z')-I(X';E\mid Z')\\
+&\le H(E\mid Y',Z') \;\le\; h(\delta).
+\end{aligned}
+\end{equation}
+On the event $\{E=0\}$ we have $(X,Y,Z)=(X',Y',Z')$ identically, so
+$I(X;Y\mid Z,E=0)=I(X';Y'\mid Z',E=0)$ (when $\delta<1$). Consequently,
+\begin{equation}\label{eq:coupling-step3}
+\begin{aligned}
+I(X;Y\mid Z,E)-I(X';Y'\mid Z',E)
+&= \delta\Bigl(I(X;Y\mid Z,E=1)-I(X';Y'\mid Z',E=1)\Bigr)\\
+&\le \delta\log_2 d,
+\end{aligned}
+\end{equation}
+using $0\le I(X;Y\mid Z,E=1)\le\log_2 d$ and $I(X';Y'\mid Z',E=1)\ge 0$. Summing
+\eqref{eq:coupling-step1}--\eqref{eq:coupling-step3}, using symmetry in $(P,Q)$,
+and combining with the trivial bound $\log_2 d$ proves \eqref{eq:general-upper}.
+
+\emph{2) Block lower bound ($d\ge 3$):} Fix $2\le k\le d-1$ and
+$\varepsilon\in[0,1]$. Define $P,Q$ on $[d]\times[d]$ by
+\begin{align*}
+P(i,i) &= \frac{1-\varepsilon}{k}\quad (1\le i\le k), &
+P(i,i) &= \frac{\varepsilon}{d-k}\quad (k<i\le d),\\
+Q(i,i) &= \frac{1-\varepsilon}{k}\quad (1\le i\le k), &
+Q(i,j) &= \frac{\varepsilon}{k(k-1)}\quad (1\le i\neq j\le k),
+\end{align*}
+with all unlisted entries zero. Then $P-Q$ equals $+\frac{\varepsilon}{d-k}$ on
+$d-k$ entries and $-\frac{\varepsilon}{k(k-1)}$ on $k(k-1)$ disjoint entries, so
+$\TV(P,Q)=\varepsilon$. Since $P$ is diagonal,
+$I(X;Y)_P=H(X)_P=h(\varepsilon)+(1-\varepsilon)\log_2 k+\varepsilon\log_2(d-k)$.
+For $Q$, both marginals are uniform on $\{1,\dots,k\}$, giving $H(X)_Q=\log_2 k$
+and $H(X\mid Y)_Q=h(\varepsilon)+\varepsilon\log_2(k-1)$, hence
+$I(X;Y)_Q=\log_2 k-h(\varepsilon)-\varepsilon\log_2(k-1)$. Subtracting gives
+\eqref{eq:classical-block}. For $d\ge 4$ and $k=\lfloor\sqrt{d}\rfloor\in[2,d-1]$,
+we have $\sqrt{d}-1<k\le\sqrt{d}$, whence
+\[
+\frac{(k-1)(d-k)}{k} \;=\; d+1-\left(k+\frac{d}{k}\right) \;\ge\; d-2\sqrt{d}
+\]
+(since $k+d/k\le(\sqrt{d}-1)+\frac{d}{\sqrt{d}-1}=2\sqrt{d}+\frac{1}{\sqrt{d}-1}\le 2\sqrt{d}+1$),
+which gives $\log_2\frac{(k-1)(d-k)}{k}=\log_2 d-O(d^{-1/2})$.
+
+\emph{3) Binary CMI lower bound ($d=2,|\cZ|=2$):} For $\varepsilon\in[0,1/3]$,
+define $P_{XYZ},Q_{XYZ}$ on $\{0,1\}^3$ by
+\begin{align*}
+P(0,1,0)&=\tfrac{1-\varepsilon}{2}, & P(1,0,0)&=\varepsilon, & P(0,0,1)&=P(1,1,1)=\tfrac{1-\varepsilon}{4},\\
+Q(0,1,0)&=\tfrac{1-\varepsilon}{2}, & Q(0,1,1)&=Q(1,0,1)=\tfrac{\varepsilon}{2}, & Q(0,0,1)&=Q(1,1,1)=\tfrac{1-\varepsilon}{4},
+\end{align*}
+with all other entries zero. Then $\TV(P,Q)=\varepsilon$. Direct evaluation gives
+$P_Z(0)=\frac{1+\varepsilon}{2}$ with $I(X;Y\mid Z=0)_P=h(\frac{2\varepsilon}{1+\varepsilon})$,
+$P_Z(1)=\frac{1-\varepsilon}{2}$ with $I(X;Y\mid Z=1)_P=1$,
+$Q_Z(0)=\frac{1-\varepsilon}{2}$ with $I(X;Y\mid Z=0)_Q=0$, and
+$Q_Z(1)=\frac{1+\varepsilon}{2}$ with $I(X;Y\mid Z=1)_Q=1-h(\frac{2\varepsilon}{1+\varepsilon})$.
+Subtracting yields
+\begin{align*}
+I(X;Y\mid Z)_P-I(X;Y\mid Z)_Q
+&=\;\frac{1+\varepsilon}{2}h\!\left(\frac{2\varepsilon}{1+\varepsilon}\right)+\frac{1-\varepsilon}{2}
+-\frac{1+\varepsilon}{2}\left(1-h\!\left(\frac{2\varepsilon}{1+\varepsilon}\right)\right)\\
+&=\;(1+\varepsilon)\,h\!\left(\frac{2\varepsilon}{1+\varepsilon}\right)-\varepsilon.
+\end{align*}
+At $\varepsilon=1/3$, this equals $\frac{4}{3}h(1/2)-\frac{1}{3}=1$. Expanding
+as $\varepsilon\to 0^+$ yields $2\varepsilon\log_2(1/\varepsilon)+(\frac{2}{\ln 2}-3)\varepsilon+O(\varepsilon^2)$.
+\end{IEEEproof}
+
+\begin{remark}[Comparison with Prior Bounds]
+The bound \eqref{eq:general-upper} strictly improves the Alicki--Fannes--Winter /
+Shirokov bound $2g(\varepsilon)+\varepsilon\log_2 d$~\cite{Winter16,Shirokov17}
+(since $2g(\varepsilon)-2h(\varepsilon)=\frac{2}{\ln 2}\varepsilon+O(\varepsilon^2)$)
+and cuts the dimensional term in half relative to the triangle inequality
+$2h(\varepsilon)+2\varepsilon\log_2(d-1)$. Note that replacing $g(\varepsilon)$ by
+$h(\varepsilon)$ for commuting states via the common sub-distribution
+$\min(P,Q)$ is closely aligned with Shirokov's quasi-classical AFW
+technique~\cite{Shirokov23}; our maximal-coupling derivation establishes
+\eqref{eq:general-upper} in five lines directly from the chain rule. At $d=3,k=2$,
+\eqref{eq:classical-block} recovers Y.~Zhang's ternary example
+$2h(\varepsilon)-\varepsilon$~\cite{YZhang26}.
+\end{remark}
+
+\section{Binary Classical Mutual Information and the Small-\texorpdfstring{$\varepsilon$}{epsilon} Dichotomy}
+
+Why does the block construction \eqref{eq:classical-block} require $d\ge 3$?
+To obtain $2h(\varepsilon)$ without conditioning on $Z$, one needs $P$ to move
+mass $\varepsilon$ onto a \emph{new} correlated support outside $Q$'s support
+(yielding $+h(\varepsilon)$ in $H(X)_P$) while $Q$ simultaneously depolarizes a
+block of size $k\ge 2$ (yielding $+h(\varepsilon)$ in $H(X\mid Y)_Q$), which
+requires $d\ge k+1\ge 3$. When $d=2$, no third symbol is available, and the
+leading factor of $2$ genuinely collapses to $1$.
+
+\begin{theorem}[Binary Classical Mutual Information]\label{thm:binary-mi}
+Let $P_{XY},Q_{XY}$ be discrete distributions on finite alphabets $\cX\times\cY$
+with $\min(|\cX|,|\cY|)=2$ and $\TV(P_{XY},Q_{XY})\le\varepsilon\in[0,1]$. Then
+\begin{equation}\label{eq:binary-mi-upper}
+|I(X;Y)_P-I(X;Y)_Q| \;\le\; \min\bigl(1,\; h(\varepsilon)+\varepsilon\bigr).
+\end{equation}
+Conversely, for every $\varepsilon\in(0,\sqrt{2}-1]$ and every
+$p\in[\varepsilon,1]$, the $2\times 2$ pair
+\begin{equation}\label{eq:binary-family}
+P=\begin{pmatrix}1-p & 0\\ 0 & p\end{pmatrix},\qquad
+Q=\begin{pmatrix}1-p & \varepsilon/2\\ \varepsilon/2 & p-\varepsilon\end{pmatrix}
+\end{equation}
+has $\TV(P,Q)=\varepsilon$ and achieves
+\begin{equation}\label{eq:binary-family-val}
+I(X;Y)_P-I(X;Y)_Q \;=\; 2\bigl(h(p)-h(p-\varepsilon/2)\bigr)+p\,h(\varepsilon/p)+\varepsilon.
+\end{equation}
+Setting $p=\frac{1}{2}\sqrt{\varepsilon}$ (valid for $\varepsilon\le\frac{1}{4}$)
+yields
+\begin{equation}\label{eq:binary-expansion}
+I(X;Y)_P-I(X;Y)_Q \;=\; h(\varepsilon)+\varepsilon-\frac{1}{\ln 2}\varepsilon^{3/2}+O(\varepsilon^2)
+\qquad(\varepsilon\to 0^+).
+\end{equation}
+\end{theorem}
+
+\begin{IEEEproof}
+Assume $|\cX|=2$ with $\cX=\{0,1\}$, $|\cY|$ arbitrary, and
+$I(X;Y)_P\ge I(X;Y)_Q$. Note first that $\psi(\delta)\coloneqq h(\delta)+\delta$
+is concave on $[0,1]$ with $\psi(0)=0$, $\psi(1)=1$, and
+$\psi(1/4)=\frac{9}{4}-\frac{3}{4}\log_2 3>1$ (since $3^3=27<32=2^5\implies\log_2 3<5/3$).
+Thus $\psi(\delta)\ge 1$ on $[1/4,1]$, and $\min(1,\psi(\delta))$ is nondecreasing
+on $[0,1]$. It therefore suffices to prove \eqref{eq:binary-mi-upper} at exact
+distance $\varepsilon\coloneqq\TV(P_{XY},Q_{XY})\in(0,1/4)$.
+
+Decompose $P=M+A$ and $Q=M+B$, where $M(x,y)=\min(P(x,y),Q(x,y))$,
+$A=(P-Q)_+$, and $B=(Q-P)_+$. Put $m_x=\sum_y M(x,y)$, $a_x=\sum_y A(x,y)$,
+$b_x=\sum_y B(x,y)$ for $x\in\{0,1\}$, so $m_0+m_1=1-\varepsilon$ and
+$a_0+a_1=b_0+b_1=\varepsilon$. Relabeling $X\leftrightarrow 1-X$ if necessary,
+assume $p\coloneqq P_X(1)=m_1+a_1\le 1/2$, and let $q\coloneqq Q_X(1)=m_1+b_1$.
+
+\emph{Case 1 ($m_1>1/2-\varepsilon$):} Since $m_1\le p\le 1/2$ and
+$0\le b_1\le\varepsilon$, we have $q=m_1+b_1\in(1/2-\varepsilon,\,1/2+\varepsilon]$,
+so $h(q)\ge h(1/2-\varepsilon)$ while $h(p)\le 1$. The map
+$\varepsilon\mapsto 1-h(1/2-\varepsilon)$ is convex on $[0,1/4]$, vanishes at
+$0$, and satisfies $1-h(1/4)=\frac{3}{4}\log_2 3-1<1/4$ (again by $\log_2 3<5/3$),
+so $H(X)_P-H(X)_Q=h(p)-h(q)\le 1-h(1/2-\varepsilon)\le\varepsilon$. By
+Alhejji--Smith~\cite{AS20} (since $\varepsilon<1/4<1/2$),
+$H(X\mid Y)_Q-H(X\mid Y)_P\le h(\varepsilon)$, and summing gives
+$I(X;Y)_P-I(X;Y)_Q\le h(\varepsilon)+\varepsilon$.
+
+\emph{Case 2 ($m_1\le 1/2-\varepsilon$):} Let $f(x)\coloneqq x\log_2 x$
+($f(0)\coloneqq 0$) and define $H_2(u,v)\coloneqq f(u+v)-f(u)-f(v)$ on
+$\mathbb{R}_{\ge 0}^2$ (so $H_2(u,v)=(u+v)h(\frac{u}{u+v})$ for $u+v>0$, and
+$H_2(0,v)=H_2(u,0)=0$). Four elementary properties hold for all
+$u,v,\beta_0,\beta_1\ge 0$:
+\begin{enumerate}
+\item[(i)] $H_2$ is nondecreasing in each argument
+($\partial_u H_2=\log_2\frac{u+v}{u}\ge 0$ for $u,v>0$, extended by continuity to
+the boundary).
+\item[(ii)] $u\mapsto H_2(u+\beta_0,v)-H_2(u,v)$ is nonincreasing
+($\partial_u=\log_2(1+\frac{v}{u+\beta_0})-\log_2(1+\frac{v}{u})\le 0$), hence
+$H_2(u+\beta_0,v)-H_2(u,v)\le H_2(\beta_0,v)$.
+\item[(iii)] By symmetry, $H_2(u+\beta_0,v+\beta_1)-H_2(u+\beta_0,v)\le H_2(u+\beta_0,\beta_1)$.
+\item[(iv)] $H_2$ is concave and positively homogeneous of degree $1$ (as the
+perspective of $h$), so $\sum_y H_2(x_y,z_y)\le H_2(\sum_y x_y,\sum_y z_y)$.
+\end{enumerate}
+Abbreviating $M_{xy}=M(x,y)$, $A_{xy}=A(x,y)$, and $B_{xy}=B(x,y)$, we have
+$H(X\mid Y)_Q=\sum_y H_2(Q(0,y),Q(1,y))$, and applying (i)--(iv) with $A\ge 0$
+gives
+\begin{align*}
+H(X\mid Y)_Q-H(X\mid Y)_P
+&= \sum_y\Bigl[H_2(M_{0y}+B_{0y},\,M_{1y}+B_{1y})-H_2(M_{0y}+A_{0y},\,M_{1y}+A_{1y})\Bigr]\\
+&\le \sum_y\Bigl[H_2(M_{0y}+B_{0y},\,M_{1y}+B_{1y})-H_2(M_{0y},\,M_{1y})\Bigr]\\
+&\le \sum_y\Bigl[H_2(B_{0y},\,M_{1y})+H_2(M_{0y}+B_{0y},\,B_{1y})\Bigr]\\
+&\le H_2(b_0,m_1)+H_2(m_0+b_0,b_1).
+\end{align*}
+Since $p=m_1+a_1\le m_1+\varepsilon\le 1/2$, we have
+$H(X)_P=h(m_1+a_1)\le h(m_1+\varepsilon)$. Using $h(t)=-f(t)-f(1-t)$,
+$1-(m_1+\varepsilon)=m_0$, $1-(m_1+b_1)=m_0+b_0$, and $(m_0+b_0)+b_1=m_0+\varepsilon$,
+expanding $h(m_1+\varepsilon)-h(m_1+b_1)+H_2(b_0,m_1)+H_2(m_0+b_0,b_1)$ cancels
+the $\pm f(m_0+b_0)$ terms identically, leaving
+\begin{align*}
+I(X;Y)_P-I(X;Y)_Q &\;\le\; \bigl(-f(b_0)-f(b_1)\bigr)+\underbrace{\bigl(f(m_0+\varepsilon)-f(m_0)\bigr)}_{R_2}\\
+&\qquad +\underbrace{\bigl(f(m_1+b_0)+f(m_1+b_1)-f(m_1)-f(m_1+\varepsilon)\bigr)}_{R_1}.
+\end{align*}
+Because $f$ is convex and $b_0+b_1=\varepsilon$:
+\begin{itemize}
+\item $f(m_1+b_0)-f(m_1)\le f(m_1+b_0+b_1)-f(m_1+b_1)$, so $R_1\le 0$;
+\item $t\mapsto f(t+\varepsilon)-f(t)$ is nondecreasing on $[0,1-\varepsilon]$
+and $m_0\le 1-\varepsilon$, so $R_2\le f(1)-f(1-\varepsilon)=-f(1-\varepsilon)$;
+\item $-f(b_0)-f(b_1)=-f(\varepsilon)+\varepsilon h(b_1/\varepsilon)\le -f(\varepsilon)+\varepsilon$.
+\end{itemize}
+Summing yields $I(X;Y)_P-I(X;Y)_Q\le -f(\varepsilon)-f(1-\varepsilon)+\varepsilon=h(\varepsilon)+\varepsilon$.
+
+\emph{Matching lower bound:} For \eqref{eq:binary-family}, $\TV(P,Q)=\varepsilon$,
+$I(X;Y)_P=h(p)$, $Q_X=Q_Y=(1-p+\varepsilon/2,\,p-\varepsilon/2)$, and by the
+grouping property of entropy,
+$H(1-p,\,p-\varepsilon,\,\varepsilon/2,\,\varepsilon/2)=h(p)+p\,h(\varepsilon/p)+\varepsilon$,
+giving \eqref{eq:binary-family-val}. Expanding \eqref{eq:binary-family-val} for
+$\varepsilon\ll p\ll 1$ yields
+\begin{align*}
+2\bigl(h(p)-h(p-\varepsilon/2)\bigr)
+&= \varepsilon\log_2(1/p)+\frac{\varepsilon^2}{4p\ln 2}-\frac{p\varepsilon}{\ln 2}+O(p^2\varepsilon+\varepsilon^3/p^2),\\
+p\,h(\varepsilon/p)
+&= \varepsilon\log_2(p/\varepsilon)+\frac{\varepsilon}{\ln 2}-\frac{\varepsilon^2}{2p\ln 2}+O(\varepsilon^3/p^2),
+\end{align*}
+so the $\varepsilon\log_2 p$ terms cancel and
+\[
+I(X;Y)_P-I(X;Y)_Q \;=\; \varepsilon\log_2(1/\varepsilon)+\frac{\varepsilon}{\ln 2}+\varepsilon
+-\frac{1}{\ln 2}\left(p\varepsilon+\frac{\varepsilon^2}{4p}\right)+O(p^2\varepsilon+\varepsilon^3/p^2).
+\]
+By AM--GM, $p\varepsilon+\frac{\varepsilon^2}{4p}$ is minimized at
+$p=\frac{1}{2}\sqrt{\varepsilon}$, where it equals $\varepsilon^{3/2}$, giving
+\eqref{eq:binary-expansion}.
+\end{IEEEproof}
+
+Combining Theorems~\ref{thm:general-classical} and~\ref{thm:binary-mi} yields an
+exact asymptotic phase transition.
+
+\begin{corollary}[Small-$\varepsilon$ Leading-Coefficient Dichotomy]\label{cor:dichotomy}
+For every integer $d\ge 2$,
+\[
+\lim_{\varepsilon\to 0^+}\frac{M_d(\varepsilon)}{\varepsilon\log_2(1/\varepsilon)}
+\;=\;\begin{cases}1, & d=2,\\ 2, & d\ge 3,\end{cases}
+\qquad\text{whereas}\qquad
+\lim_{\varepsilon\to 0^+}\frac{M_d^{\mathrm{c}}(\varepsilon)}{\varepsilon\log_2(1/\varepsilon)}
+\;=\;2\quad\text{for all }d\ge 2.
+\]
+\end{corollary}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.47\textwidth,
+  height=6.2cm,
+  xlabel={Total variation distance $\varepsilon$},
+  ylabel={$\Delta I$ (bits)},
+  xmin=0, xmax=0.46,
+  ymin=0, ymax=1.08,
+  grid=major,
+  grid style={gray!25},
+  legend pos=south east,
+  legend style={font=\scriptsize, fill=white, fill opacity=0.88, draw=gray!50},
+  tick label style={font=\footnotesize},
+  label style={font=\small},
+  title={(a) Binary MI vs.\ Binary CMI ($d=2$)},
+  title style={font=\small}
+]
+\addplot[thick, dashed, blue!80!black] coordinates {
+  (0.0000,0.00000) (0.0050,0.09583) (0.0100,0.17159) (0.0200,0.30288)
+  (0.0300,0.41878) (0.0500,0.62279) (0.0750,0.84362) (0.0949,1.00000)
+  (0.1500,1.00000) (0.4600,1.00000)
+};
+\addlegendentry{$\min(1,2h(\varepsilon)+\varepsilon)$}
+
+\addplot[thick, orange!85!black] coordinates {
+  (0.0000,0.00000) (0.0050,0.07587) (0.0100,0.13173) (0.0200,0.22346)
+  (0.0300,0.30008) (0.0500,0.42640) (0.0750,0.55175) (0.1000,0.65244)
+  (0.1250,0.73473) (0.1500,0.80226) (0.1750,0.85744) (0.2000,0.90196)
+  (0.2500,0.96369) (0.3000,0.99445) (0.3333,1.00000) (0.4600,1.00000)
+};
+\addlegendentry{$d=2$ CMI lower bound}
+
+\addplot[thick, red!75!black, dashdotted] coordinates {
+  (0.0000,0.00000) (0.0050,0.05041) (0.0100,0.09079) (0.0200,0.16144)
+  (0.0300,0.22439) (0.0500,0.33640) (0.0750,0.45931) (0.1000,0.56900)
+  (0.1250,0.66856) (0.1500,0.75984) (0.1750,0.84402) (0.2000,0.92193)
+  (0.2271,1.00000) (0.4600,1.00000)
+};
+\addlegendentry{$\min(1,h(\varepsilon)+\varepsilon)$}
+
+\addplot[thick, green!55!black] coordinates {
+  (0.0000,0.00000) (0.0050,0.04991) (0.0100,0.08937) (0.0200,0.15741)
+  (0.0300,0.21701) (0.0500,0.32054) (0.0750,0.43021) (0.1000,0.52418)
+  (0.1250,0.60587) (0.1500,0.67730) (0.1750,0.73980) (0.2000,0.79430)
+  (0.2500,0.88189) (0.3000,0.94386) (0.3333,0.97210) (0.3600,0.98754)
+  (0.3900,0.99753) (0.4142,1.00000) (0.4600,1.00000)
+};
+\addlegendentry{$d=2$ MI cubic family}
+
+\addplot[thick, dotted, black!70] coordinates {
+  (0.0000,0.00000) (0.0050,0.04541) (0.0100,0.08079) (0.0200,0.14144)
+  (0.0300,0.19439) (0.0500,0.28640) (0.0750,0.38431) (0.1000,0.46900)
+  (0.1250,0.54356) (0.1500,0.60984) (0.1750,0.66902) (0.2000,0.72193)
+  (0.2500,0.81128) (0.3000,0.88129) (0.3600,0.94268) (0.4142,0.97866)
+  (0.4600,0.99538)
+};
+\addlegendentry{$h(\varepsilon)$ (1 equal marginal)}
+\end{axis}
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.47\textwidth,
+  height=6.2cm,
+  xmode=log,
+  xlabel={Total variation distance $\varepsilon$ (log scale)},
+  ylabel={$\Delta I / (\varepsilon\log_2(1/\varepsilon))$},
+  xmin=1e-4, xmax=0.15,
+  ymin=0.85, ymax=3.45,
+  grid=major,
+  grid style={gray!25},
+  legend pos=north west,
+  legend style={font=\scriptsize, fill=white, fill opacity=0.88, draw=gray!50},
+  tick label style={font=\footnotesize},
+  label style={font=\small},
+  title={(b) Small-$\varepsilon$ Dichotomy ($1$ vs.\ $2$)},
+  title style={font=\small}
+]
+\addplot[thick, dashed, blue!80!black] coordinates {
+  (0.00010,2.2924) (0.00030,2.3320) (0.00100,2.3897) (0.00300,2.4631)
+  (0.01000,2.5826) (0.02000,2.6833) (0.04000,2.8241) (0.06000,2.9355)
+  (0.08000,3.0337) (0.10000,3.1247) (0.12000,3.2112) (0.15000,3.3363)
+};
+\addlegendentry{$2h(\varepsilon)+\varepsilon$ (upper)}
+
+\addplot[thick, purple!80!black] coordinates {
+  (0.00010,2.1419) (0.00030,2.1611) (0.00100,2.1890) (0.00300,2.2244)
+  (0.01000,2.2816) (0.02000,2.3289) (0.04000,2.3934) (0.06000,2.4427)
+  (0.08000,2.4849) (0.10000,2.5226) (0.12000,2.5574) (0.15000,2.6055)
+};
+\addlegendentry{$d=3$ MI ($2h(\varepsilon)-\varepsilon$)}
+
+\addplot[thick, orange!85!black] coordinates {
+  (0.00010,1.9914) (0.00030,1.9902) (0.00100,1.9885) (0.00300,1.9863)
+  (0.01000,1.9827) (0.02000,1.9797) (0.04000,1.9752) (0.06000,1.9713)
+  (0.08000,1.9677) (0.10000,1.9640) (0.12000,1.9603) (0.15000,1.9541)
+};
+\addlegendentry{$d=2$ CMI lower bound}
+
+\addplot[thick, red!75!black, dashdotted] coordinates {
+  (0.00010,1.1838) (0.00030,1.2087) (0.00100,1.2450) (0.00300,1.2912)
+  (0.01000,1.3666) (0.02000,1.4302) (0.04000,1.5197) (0.06000,1.5909)
+  (0.08000,1.6541) (0.10000,1.7128) (0.12000,1.7691) (0.15000,1.8508)
+};
+\addlegendentry{$h(\varepsilon)+\varepsilon$ ($d=2$ upper)}
+
+\addplot[thick, green!55!black] coordinates {
+  (0.00010,1.1827) (0.00030,1.2066) (0.00100,1.2405) (0.00300,1.2818)
+  (0.01000,1.3451) (0.02000,1.3946) (0.04000,1.4586) (0.06000,1.5054)
+  (0.08000,1.5441) (0.10000,1.5779) (0.12000,1.6084) (0.15000,1.6498)
+};
+\addlegendentry{$d=2$ MI cubic family}
+
+\addplot[thin, dotted, black!55] coordinates {(1e-4,1) (0.15,1)};
+\addplot[thin, dotted, black!55] coordinates {(1e-4,2) (0.15,2)};
+\end{axis}
+\end{tikzpicture}
+\caption{The binary-versus-nonbinary and MI-versus-CMI continuity dichotomy
+(Theorems~\ref{thm:equal-marginal}--\ref{thm:binary-mi} and
+Corollary~\ref{cor:dichotomy}). (a) For $d=2$, unconditional MI sits strictly
+below $\min(1,h(\varepsilon)+\varepsilon)$ and saturates at
+$\varepsilon^*_{\mathrm{MI}}(2)=\sqrt{2}-1$, whereas binary CMI already exceeds
+$h(\varepsilon)+\varepsilon$ and saturates at $\varepsilon^*_{\mathrm{CMI}}(2)=1/3$.
+(b) Dividing by $\varepsilon\log_2(1/\varepsilon)$ exhibits the separation of the
+small-$\varepsilon$ leading coefficient: $1$ for $d=2$ MI versus $2$ for $d=2$
+CMI and $d\ge 3$ MI.}
+\label{fig:dichotomy}
+\end{figure}
+
+Figure~\ref{fig:dichotomy} illustrates both the finite-$\varepsilon$ ordering of
+the bounds for $d=2$ and the small-$\varepsilon$ separation between leading
+coefficients $1$ and $2$.
+
+\section{Exact Saturation Thresholds}
+
+Whereas unconditional and conditional entropies saturate at $1-1/d$ (classical)
+and $1-1/d^2$ (quantum), mutual information and conditional mutual information
+saturate strictly earlier, with exact closed-form thresholds that separate
+classical MI from classical CMI at every non-square dimension.
+
+\begin{theorem}[Exact Saturation Thresholds]\label{thm:saturation}
+For every integer $d\ge 2$, let $m\coloneqq\lfloor\sqrt{d}\rfloor$. Then:
+\begin{enumerate}
+\item \emph{(Classical MI)} Over all finite alphabets with $\min(|\cX|,|\cY|)=d$,
+\begin{equation}\label{eq:eps-mi}
+\varepsilon^*_{\mathrm{MI}}(d) \;=\; 1-\frac{m}{d}-\left(1-\frac{m}{\sqrt{d}}\right)^2.
+\end{equation}
+\item \emph{(Classical CMI)} Over all finite alphabets with $\min(|\cX|,|\cY|)=d$
+and arbitrary finite $\cZ$,
+\begin{equation}\label{eq:eps-cmi}
+\varepsilon^*_{\mathrm{CMI}}(d) \;=\; 1-\frac{d+m^2+m}{d(2m+1)},
+\end{equation}
+attained already with $|\cZ|=2$. Moreover,
+\begin{equation}\label{eq:cmi-mi-gap}
+\varepsilon^*_{\mathrm{MI}}(d)-\varepsilon^*_{\mathrm{CMI}}(d)
+\;=\;\frac{2m(\sqrt{d}-m)(m+1-\sqrt{d})}{d(2m+1)} \;\ge\; 0,
+\end{equation}
+with strict inequality $\varepsilon^*_{\mathrm{CMI}}(d)<\varepsilon^*_{\mathrm{MI}}(d)$
+for every non-square $d\ge 2$, and equality
+$\varepsilon^*_{\mathrm{CMI}}(d)=\varepsilon^*_{\mathrm{MI}}(d)=1-1/\sqrt{d}$
+if and only if $d=m^2$.
+\item \emph{(Quantum MI)} Over all finite-dimensional bipartite systems with
+$\min(d_A,d_B)=d$,
+\begin{equation}\label{eq:eps-qmi}
+\varepsilon^*_{\mathrm{QMI}}(d) \;=\; \sqrt{1-\frac{1}{d}},
+\end{equation}
+attained by $\rho_{AB}=\ketbra{\Phi_d}{\Phi_d}$ and $\sigma_{AB}=\ketbra{00}{00}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{IEEEproof}
+\emph{Parts 1 and 2 (Classical MI and CMI):} Assume $|\cX|=d\le|\cY|$,
+$I(X;Y\mid Z)_P=\log_2 d$, and $I(X;Y\mid Z)_Q=0$, and write $a_z\coloneqq P_Z(z)$,
+$b_z\coloneqq Q_Z(z)$. Since $I(X;Y\mid Z=z)_P\le H(X\mid Z=z)_P\le\log_2 d$ for
+every $z$ with $a_z>0$, equality $I(X;Y\mid Z)_P=\log_2 d$ holds if and only if
+for every $z$ with $a_z>0$, $P_{X\mid Z=z}=U_d$ and $H(X\mid Y,Z=z)_P=0$. Thus
+the supports $B_{z,i}\coloneqq\{y\in\cY : P(i,y\mid z)>0\}$ ($i=1,\dots,d$) are
+pairwise disjoint subsets of $\cY$ satisfying
+$\sum_{y\in B_{z,i}}P(i,y\mid z)=1/d$. Likewise, $I(X;Y\mid Z)_Q=0$ holds if and
+only if $Q(x,y\mid z)=u_{z,x}v_{z,y}$ is a product distribution for every $z$
+with $b_z>0$.
+
+Setting $w_{z,i}\coloneqq\sum_{y\in B_{z,i}}v_{z,y}$ (so $\sum_{i=1}^d w_{z,i}\le 1$
+by disjointness of $\{B_{z,i}\}_{i=1}^d$), the overlap satisfies
+\begin{align*}
+1-\TV(P_{XYZ},Q_{XYZ})
+&= \sum_{z : a_z>0}\sum_{i=1}^d\sum_{y\in B_{z,i}}\min\bigl(a_z P(i,y\mid z),\,b_z u_{z,i}v_{z,y}\bigr)\\
+&\le \sum_{z : a_z>0}\sum_{i=1}^d\min\!\left(\frac{a_z}{d},\; b_z u_{z,i}w_{z,i}\right).
+\end{align*}
+For each $z$ with $a_z>0$, put $r_z\coloneqq b_z/a_z$ and
+$s_i\coloneqq\sqrt{\min(1/d,\,r_z u_{z,i}w_{z,i})}\in[0,1/\sqrt{d}]$. By
+Cauchy--Schwarz,
+$\sum_{i=1}^d s_i\le\sqrt{r_z}\sum_{i=1}^d\sqrt{u_{z,i}w_{z,i}}\le\sqrt{r_z}$.
+Hence the inner sum is at most $a_z f_d(r_z)$, where
+\[
+f_d(r) \;\coloneqq\; \max\left\{\sum_{i=1}^d s_i^2 : 0\le s_i\le\frac{1}{\sqrt{d}},\;\sum_{i=1}^d s_i\le\sqrt{r}\right\}.
+\]
+Because $s\mapsto\sum_{i=1}^d s_i^2$ is convex on this polytope, its maximum is
+attained at an extreme point: $f_d(r)=1$ for $r\ge d$, while for $0\le r<d$ with
+$k=\lfloor\sqrt{rd}\rfloor\in\{0,\dots,d-1\}$, the unique maximizing pattern puts
+$k$ coordinates at $1/\sqrt{d}$, one coordinate at $\sqrt{r}-k/\sqrt{d}$, and the
+rest at $0$, yielding
+\[
+f_d(r) \;=\; \frac{k}{d}+\left(\sqrt{r}-\frac{k}{\sqrt{d}}\right)^2.
+\]
+
+For \emph{unconditional MI} ($|\cZ|=1$, $a=b=r=1$), the overlap is at most
+$f_d(1)=\frac{m}{d}+(1-\frac{m}{\sqrt{d}})^2$, giving the lower bound in
+\eqref{eq:eps-mi}. Equality is attained by $P=\frac{1}{d}I_d$ and $Q=ss^T$ with
+$s_1=\dots=s_m=1/\sqrt{d}$, $s_{m+1}=1-m/\sqrt{d}$ (note $m=\lfloor\sqrt{d}\rfloor<d$
+for all $d\ge 2$), and $s_i=0$ for $i>m+1$.
+
+For \emph{conditional MI}, define the affine majorant
+\[
+L_m(r) \;\coloneqq\; \frac{r+m(m+1)/d}{2m+1}.
+\]
+We verify $f_d(r)\le L_m(r)$ for all $r\ge 0$. Set $x\coloneqq\sqrt{rd}$. If
+$x\ge d$, then $d(2m+1)(L_m(r)-1)\ge d^2+m^2+m-d(2m+1)=(d-m)(d-m-1)\ge 0$ since
+$m\le d-1$. If $0\le x<d$, write $x=k+\theta$ with $k=\lfloor x\rfloor$ and
+$\theta\in[0,1)$; then
+\begin{equation}\label{eq:affine-gap}
+\begin{aligned}
+(2m+1)d\bigl(L_m(r)-f_d(r)\bigr)
+&= (k+\theta)^2+m^2+m-(2m+1)(k+\theta^2)\\
+&= -2m\theta^2+2k\theta+(k-m)(k-m-1).
+\end{aligned}
+\end{equation}
+This quadratic in $\theta$ is concave ($-2m<0$), and at its endpoints $\theta=0$
+and $\theta=1$ it evaluates to $(k-m)(k-m-1)\ge 0$ and $(k-m)(k-m+1)\ge 0$
+respectively (each a product of two consecutive integers). Therefore
+$f_d(r)\le L_m(r)$ for all $r\ge 0$, so
+\[
+1-\TV(P_{XYZ},Q_{XYZ}) \;\le\; \sum_{z : a_z>0}a_z L_m\!\left(\frac{b_z}{a_z}\right)
+\;=\;\frac{\sum_{z:a_z>0}b_z+m(m+1)/d}{2m+1} \;\le\; \frac{d+m^2+m}{d(2m+1)},
+\]
+proving the lower bound in \eqref{eq:eps-cmi}. Evaluating \eqref{eq:affine-gap}
+at $r=1$ ($k=m$, $\theta=\sqrt{d}-m$) immediately yields \eqref{eq:cmi-mi-gap}.
+Equality in \eqref{eq:eps-cmi} is attained with $|\cZ|=2$ by setting
+$a_0=\frac{(m+1)^2-d}{2m+1}$, $a_1=\frac{d-m^2}{2m+1}$,
+$b_0=\frac{m^2}{d}a_0$, $b_1=\frac{(m+1)^2}{d}a_1$ (note $b_0+b_1=1$),
+$P(\cdot\mid z)=\frac{1}{d}I_d$, $Q(\cdot\mid 0)=u_0 u_0^T$ ($u_0$ uniform on $m$
+symbols), and $Q(\cdot\mid 1)=u_1 u_1^T$ ($u_1$ uniform on $m+1$ symbols; when $d$
+is non-square, $d\ge m^2+1\ge m+1$, and when $d=m^2$, $a_1=b_1=0$).
+
+\emph{Part 3 (Quantum MI):} Assume $d=d_A\le d_B$, $I(A;B)_\rho=2\log_2 d$, and
+$I(A;B)_\sigma=0$ (so $\sigma_{AB}=\sigma_A\otimes\sigma_B$).
+
+\emph{Step 1 (Reduction to $\ket{\Phi_d}$ on $\mathbb{C}^d\otimes\mathbb{C}^d$):}
+Since $S(A)_\rho\le\log_2 d$ and $S(A\mid B)_\rho\ge-\log_2 d$ (by the
+Araki--Lieb inequality), $I(A;B)_\rho=S(A)_\rho-S(A\mid B)_\rho=2\log_2 d$ forces
+$\rho_A=I_A/d$ and $S(A\mid B)_\rho=-\log_2 d$. Let $\ket{\psi}_{ABE}$ purify
+$\rho_{AB}$. By duality, $S(A\mid E)_\psi=-S(A\mid B)_\psi=\log_2 d=S(A)_\psi$,
+so $I(A;E)_\psi=0$ and $\rho_{AE}=\frac{I_A}{d}\otimes\rho_E$. By Schmidt
+decomposition across $AE:B$, $d_B\ge\mathrm{rank}(\rho_B)=\mathrm{rank}(\rho_{AE})=d\cdot\mathrm{rank}(\rho_E)$.
+Letting $\ket{\phi}_{B_2 E}$ purify $\rho_E$ on $\cH_{B_2}$ with
+$\dim\cH_{B_2}=\mathrm{rank}(\rho_E)$, isometric equivalence of purifications
+gives an isometry $V:\mathbb{C}^d\otimes\cH_{B_2}\to\cH_B$ such that
+$\rho_{AB}=(I_A\otimes V)(\ketbra{\Phi_d}{\Phi_d}_{AB_1}\otimes\tau_{B_2})(I_A\otimes V)^\dagger$,
+where $\tau_{B_2}=\Tr_E(\ketbra{\phi}{\phi}_{B_2 E})$. The CPTP recovery channel
+$\mathcal{R}_B(X)\coloneqq\Tr_{B_2}(V^\dagger XV)+\Tr((I_B-VV^\dagger)X)\frac{I_{B_1}}{d}$
+maps $\rho_{AB}$ to $\ketbra{\Phi_d}{\Phi_d}$ and $\sigma_A\otimes\sigma_B$ to a
+product state $\sigma_A\otimes\tilde{\sigma}_B$ on $\mathbb{C}^d\otimes\mathbb{C}^d$.
+By contractivity of trace distance,
+$T(\rho_{AB},\sigma_A\otimes\sigma_B)\ge T(\ketbra{\Phi_d}{\Phi_d},\sigma_A\otimes\tilde{\sigma}_B)$.
+
+\emph{Step 2 (Diagonalization and twirling):} Diagonalize
+$\sigma_A=U^\dagger\diag(p_1,\dots,p_d)U$ with $U$ unitary. Since
+$(U\otimes U^*)\ket{\Phi_d}=\ket{\Phi_d}$, unitary invariance gives
+$T(\ketbra{\Phi_d}{\Phi_d},\sigma_A\otimes\tilde{\sigma}_B)=T(\ketbra{\Phi_d}{\Phi_d},\diag(p)\otimes\hat{\sigma}_B)$,
+where $\hat{\sigma}_B=U^*\tilde{\sigma}_B(U^*)^\dagger$. Now apply the CPTP
+diagonal twirling channel
+$\mathcal{T}(X)\coloneqq\int_{[0,2\pi)^d}(D_\theta\otimes D_\theta^*)X(D_\theta\otimes D_\theta^*)^\dagger\,\frac{d\theta}{(2\pi)^d}$,
+where $D_\theta=\diag(e^{i\theta_1},\dots,e^{i\theta_d})$. Then
+$\mathcal{T}(\ketbra{\Phi_d}{\Phi_d})=\ketbra{\Phi_d}{\Phi_d}$, while
+$D_\theta$ commutes with $\diag(p)$ and dephases $\hat{\sigma}_B$ to its
+diagonal $\diag(q_1,\dots,q_d)$. By data processing,
+$T(\rho_{AB},\sigma_{AB})\ge T(\ketbra{\Phi_d}{\Phi_d},\diag(p)\otimes\diag(q))$.
+
+\emph{Step 3 (Secular equation and algebraic lower bound):} Put
+$r_i\coloneqq p_i q_i$ and $s_i\coloneqq\sqrt{r_i}$, so
+$\sum_{i=1}^d s_i=\sum_{i=1}^d\sqrt{p_i q_i}\le 1$. In the computational basis
+$\{\ket{i,i}\}_{i=1}^d\oplus\{\ket{i,j}\}_{i\neq j}$,
+\[
+\Delta \;\coloneqq\; \ketbra{\Phi_d}{\Phi_d}-\diag(p)\otimes\diag(q)
+\;=\; \bigl(\ketbra{\Phi_d}{\Phi_d}-\diag(r_1,\dots,r_d)\bigr)\oplus\diag(-p_i q_j)_{i\neq j}.
+\]
+By Weyl's interlacing theorem, the rank-$1$ perturbation
+$\ketbra{\Phi_d}{\Phi_d}-\diag(r)$ of $-\diag(r)\preceq 0$ has at most one
+positive eigenvalue, while all eigenvalues of the second block are $\le 0$. Since
+$\Tr(\Delta)=0$ and $\Delta\neq 0$, $\Delta$ has a unique positive eigenvalue
+$\lambda_+>0$, so $T(\ketbra{\Phi_d}{\Phi_d},\diag(p)\otimes\diag(q))=\lambda_+$.
+From $(\ketbra{\Phi_d}{\Phi_d}-\diag(r))v=\lambda_+ v$, the operator
+$\lambda_+ I+\diag(r)$ is invertible, yielding the secular equation
+\[
+\frac{1}{d}\sum_{i=1}^d\frac{1}{\lambda_+ + r_i} \;=\; 1.
+\]
+Since the left-hand side is strictly decreasing in $\lambda_+>0$, proving
+$\lambda_+\ge\lambda_0\coloneqq\sqrt{1-1/d}$ is equivalent to proving
+$\frac{1}{d}\sum_{i=1}^d\frac{1}{\lambda_0+s_i^2}\ge 1$. Writing
+$\frac{1}{\lambda_0+s_i^2}=\frac{1}{\lambda_0}-\frac{s_i^2}{\lambda_0(\lambda_0+s_i^2)}$
+and using $d(1-\lambda_0)=\frac{1-\lambda_0}{1-\lambda_0^2}=\frac{1}{\lambda_0+1}$,
+this is equivalent to
+\begin{equation}\label{eq:secular-ineq}
+\sum_{i=1}^d\frac{s_i^2}{\lambda_0+s_i^2} \;\le\; \frac{1}{\lambda_0+1}
+\qquad\text{for all } s_i\ge 0,\; \sum_{i=1}^d s_i\le 1.
+\end{equation}
+If every $s_i\le\lambda_0$, then $s_i(1-s_i)(\lambda_0-s_i)\ge 0$ implies
+$\frac{s_i^2}{\lambda_0+s_i^2}\le\frac{s_i}{\lambda_0+1}$, and summing gives
+\eqref{eq:secular-ineq}. Otherwise, since $\lambda_0\ge 1/\sqrt{2}>1/2$, a unique
+coordinate (say $s_1$) satisfies $s_1>\lambda_0$. Then
+$\sum_{i\ge 2}\frac{s_i^2}{\lambda_0+s_i^2}\le\frac{1}{\lambda_0}\sum_{i\ge 2}s_i^2\le\frac{(1-s_1)^2}{\lambda_0}$,
+and algebraic simplification gives
+\[
+\frac{1}{\lambda_0+1}-\frac{s_1^2}{\lambda_0+s_1^2}-\frac{(1-s_1)^2}{\lambda_0}
+\;=\; \frac{1-s_1}{\lambda_0(\lambda_0+1)(\lambda_0+s_1^2)}\,g(s_1),
+\]
+where $g(s)\coloneqq\lambda_0^2(1+s)-(1-s)(\lambda_0+1)(\lambda_0+s^2)$. On
+$[\lambda_0,1]$,
+\[
+g'(s)=\lambda_0^2+(\lambda_0+1)(3s^2-2s+\lambda_0)>0
+\]
+(as $3s^2-2s\ge -1/3$ and $\lambda_0\ge 1/\sqrt{2}>1/3$), and
+$g(\lambda_0)=\lambda_0(1+\lambda_0)(\lambda_0^2+\lambda_0-1)>0$ (as
+$\lambda_0\ge 1/\sqrt{2}>\frac{\sqrt{5}-1}{2}$). Hence $g(s_1)>0$ on
+$[\lambda_0,1]$, establishing \eqref{eq:secular-ineq} and therefore
+$\lambda_+\ge\sqrt{1-1/d}$. Equality is attained by
+$\rho=\ketbra{\Phi_d}{\Phi_d}$ and $\sigma=\ketbra{00}{00}$, for which
+$T(\rho,\sigma)=\sqrt{1-|\braket{\Phi_d}{00}|^2}=\sqrt{1-1/d}$.
+\end{IEEEproof}
+
+\begin{proposition}[Strict Saturation Drop for Two-Qubit Classical-$C$ QCMI]\label{prop:qcmi-drop}
+For $d_A=d_B=2$ and a classical conditioning bit $C\in\{0,1\}$, there exist
+classical-conditioned states $\rho_{ABC},\sigma_{ABC}$ with
+$I(A;B\mid C)_\rho=2$, $I(A;B\mid C)_\sigma=0$, and
+\[
+T(\rho_{ABC},\sigma_{ABC}) \;=\; \frac{3\sqrt{5}+3}{14} \;\approx\; 0.69344
+\;<\; \frac{1}{\sqrt{2}} \;=\; \varepsilon^*_{\mathrm{QMI}}(2).
+\]
+\end{proposition}
+
+\begin{IEEEproof}
+Take
+\[
+\rho_{ABC}=\frac{6}{7}\ketbra{\Phi_2}{\Phi_2}\otimes\ketbra{0}{0}+\frac{1}{7}\ketbra{\Phi_2}{\Phi_2}\otimes\ketbra{1}{1},\qquad
+\sigma_{ABC}=\frac{3}{7}\ketbra{00}{00}\otimes\ketbra{0}{0}+\frac{4}{7}\frac{I_4}{4}\otimes\ketbra{1}{1}.
+\]
+Clearly $I(A;B\mid C)_\rho=2$ and $I(A;B\mid C)_\sigma=0$. On the $C=0$ block,
+$\frac{6}{7}\ketbra{\Phi_2}{\Phi_2}-\frac{3}{7}\ketbra{00}{00}$ acts on
+$\mathrm{span}\{\ket{00},\ket{11}\}$ as $\frac{3}{7}\bigl(\begin{smallmatrix}0&1\\1&1\end{smallmatrix}\bigr)$,
+whose eigenvalues are $\frac{3}{14}(1\pm\sqrt{5})$, contributing
+$\frac{1}{2}\cdot\frac{6\sqrt{5}}{14}=\frac{3\sqrt{5}}{14}$ to the trace
+distance. On the $C=1$ block, $\frac{1}{7}(\ketbra{\Phi_2}{\Phi_2}-I_4)$ has
+eigenvalues $0$ (multiplicity $1$) and $-\frac{1}{7}$ (multiplicity $3$),
+contributing $\frac{3}{14}$. Summing yields $\frac{3\sqrt{5}+3}{14}$.
+\end{IEEEproof}
+
+\begin{table}[t]
+\centering
+\caption{Exact Saturation Thresholds for Dimensions $d=2,\dots,10$.}
+\label{tab:thresholds}
+\begin{tabular}{@{}rccccc@{}}
+\toprule
+$d$ & $\varepsilon^*_{\mathrm{CMI}}(d)$ & $\varepsilon^*_{\mathrm{MI}}(d)$ & $1-1/d$ & $\varepsilon^*_{\mathrm{QMI}}(d)=\sqrt{1-1/d}$ & $1-1/d^2$\\
+\midrule
+$2$ & $1/3\approx 0.33333$ & $\sqrt{2}-1\approx 0.41421$ & $0.50000$ & $0.70711$ & $0.75000$\\
+$3$ & $4/9\approx 0.44444$ & $\frac{2\sqrt{3}-2}{3}\approx 0.48803$ & $0.66667$ & $0.81650$ & $0.88889$\\
+$4$ & $1/2=0.50000$ & $1/2=0.50000$ & $0.75000$ & $0.86603$ & $0.93750$\\
+$5$ & $14/25=0.56000$ & $\frac{4\sqrt{5}-6}{5}\approx 0.58885$ & $0.80000$ & $0.89443$ & $0.96000$\\
+$6$ & $3/5=0.60000$ & $\frac{4\sqrt{6}-6}{6}\approx 0.63299$ & $0.83333$ & $0.91287$ & $0.97222$\\
+$7$ & $22/35\approx 0.62857$ & $\frac{4\sqrt{7}-6}{7}\approx 0.65472$ & $0.85714$ & $0.92582$ & $0.97959$\\
+$8$ & $13/20=0.65000$ & $\frac{4\sqrt{8}-6}{8}\approx 0.66421$ & $0.87500$ & $0.93541$ & $0.98438$\\
+$9$ & $2/3\approx 0.66667$ & $2/3\approx 0.66667$ & $0.88889$ & $0.94281$ & $0.98765$\\
+$10$ & $24/35\approx 0.68571$ & $\frac{6\sqrt{10}-12}{10}\approx 0.69737$ & $0.90000$ & $0.94868$ & $0.99000$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.78\textwidth,
+  height=6.8cm,
+  xlabel={Local dimension $d=\min(|\cX|,|\cY|)$ or $\min(d_A,d_B)$},
+  ylabel={Saturation threshold $\varepsilon^*(d)$},
+  xmin=2, xmax=16,
+  ymin=0.28, ymax=1.03,
+  xtick={2,3,4,5,6,7,8,9,10,11,12,13,14,15,16},
+  grid=major,
+  grid style={gray!25},
+  legend pos=south east,
+  legend style={font=\footnotesize, fill=white, fill opacity=0.9, draw=gray!50},
+  tick label style={font=\footnotesize},
+  label style={font=\small}
+]
+\addplot[thick, dashed, black!65, mark=none] coordinates {
+  (2,0.75000) (3,0.88889) (4,0.93750) (5,0.96000) (6,0.97222)
+  (7,0.97959) (8,0.98438) (9,0.98765) (10,0.99000) (11,0.99174)
+  (12,0.99306) (13,0.99408) (14,0.99490) (15,0.99556) (16,0.99609)
+};
+\addlegendentry{Quantum cond.\ entropy: $1-1/d^2$}
+
+\addplot[thick, blue!80!black, mark=square*, mark size=1.8pt] coordinates {
+  (2,0.70711) (3,0.81650) (4,0.86603) (5,0.89443) (6,0.91287)
+  (7,0.92582) (8,0.93541) (9,0.94281) (10,0.94868) (11,0.95346)
+  (12,0.95743) (13,0.96077) (14,0.96362) (15,0.96609) (16,0.96825)
+};
+\addlegendentry{Quantum MI: $\varepsilon^*_{\mathrm{QMI}}(d)=\sqrt{1-1/d}$}
+
+\addplot[thick, dotted, black!65, mark=none] coordinates {
+  (2,0.50000) (3,0.66667) (4,0.75000) (5,0.80000) (6,0.83333)
+  (7,0.85714) (8,0.87500) (9,0.88889) (10,0.90000) (11,0.90909)
+  (12,0.91667) (13,0.92308) (14,0.92857) (15,0.93333) (16,0.93750)
+};
+\addlegendentry{Classical cond.\ entropy: $1-1/d$}
+
+\addplot[thick, red!75!black, mark=*, mark size=1.8pt] coordinates {
+  (2,0.41421) (3,0.48803) (4,0.50000) (5,0.58885) (6,0.63299)
+  (7,0.65472) (8,0.66421) (9,0.66667) (10,0.69737) (11,0.71816)
+  (12,0.73205) (13,0.74102) (14,0.74642) (15,0.74919) (16,0.75000)
+};
+\addlegendentry{Classical MI: $\varepsilon^*_{\mathrm{MI}}(d)$}
+
+\addplot[thick, green!55!black, mark=triangle*, mark size=2.1pt] coordinates {
+  (2,0.33333) (3,0.44444) (4,0.50000) (5,0.56000) (6,0.60000)
+  (7,0.62857) (8,0.65000) (9,0.66667) (10,0.68571) (11,0.70130)
+  (12,0.71429) (13,0.72527) (14,0.73469) (15,0.74286) (16,0.75000)
+};
+\addlegendentry{Classical CMI: $\varepsilon^*_{\mathrm{CMI}}(d)$}
+\end{axis}
+\end{tikzpicture}
+\caption{Exact saturation thresholds from Theorem~\ref{thm:saturation} for
+$d=2,\dots,16$. Classical CMI strictly undercuts classical MI at every non-square
+dimension and meets it at the perfect squares $d=4,9,16$ (with value
+$1-1/\sqrt{d}$), while quantum MI strictly undercuts the quantum conditional
+entropy threshold $1-1/d^2$ at every $d\ge 2$, immediately yielding the
+pure-state counterexamples of Theorem~\ref{thm:quantum-counterexamples}.}
+\label{fig:thresholds}
+\end{figure}
+
+Table~\ref{tab:thresholds} and Figure~\ref{fig:thresholds} display the exact
+values and hierarchy of the saturation thresholds for $d=2,\dots,16$.
+
+\section{Refutation of BLT Eq.~(106) and Quantum Block-Isotropic Lower Bounds}
+
+Combining Theorem~\ref{thm:saturation} with a quantum block-isotropic analogue of
+Theorem~\ref{thm:general-classical} settles the fate of \eqref{eq:blt106} in
+every dimension $d\ge 2$ and provides tight asymptotic lower bounds for general
+quantum mutual information.
+
+\begin{theorem}[Refutation of BLT Eq.~(106) and Quantum Block-Isotropic Lower Bound]\label{thm:quantum-counterexamples}
+\begin{enumerate}
+\item \emph{(Pure-state refutation for all $d\ge 2$)} For every integer
+$d\ge 2$, the pure-state pair $\rho_{AB}=\ketbra{\Phi_d}{\Phi_d}$ and
+$\sigma_{AB}=\ketbra{00}{00}$ on $\mathbb{C}^d\otimes\mathbb{C}^d$ satisfies
+$\varepsilon\coloneqq T(\rho_{AB},\sigma_{AB})=\sqrt{1-1/d}<1-d^{-2}$ and
+\begin{equation}\label{eq:blt-refutation}
+|I(A;B)_\rho-I(A;B)_\sigma| \;=\; 2\log_2 d \;>\; h(\varepsilon)+\varepsilon\log_2(d^2-1),
+\end{equation}
+refuting \eqref{eq:blt106} for every $d\ge 2$. In particular, for two qubits
+($d=2$), $T=1/\sqrt{2}<3/4$ and $\Delta I=2>h(1/\sqrt{2})+\frac{\log_2 3}{\sqrt{2}}\approx 1.99317$,
+whereas by Theorem~\ref{thm:binary-mi} no classical $d=2$ distribution pair can
+violate $h(\varepsilon)+\varepsilon\log_2 3$.
+\item \emph{(Quantum $(k,d-k)$ block-isotropic lower bound)} For every $d\ge 3$,
+every integer $2\le k\le d-1$, and every $\varepsilon\in[0,1]$, on
+$\mathbb{C}^d=\mathbb{C}^k\oplus\mathbb{C}^{d-k}$ let
+$\ket{\Phi_k}=\frac{1}{\sqrt{k}}\sum_{i=1}^k\ket{i,i}$,
+$\ket{\Phi_{d-k}}=\frac{1}{\sqrt{d-k}}\sum_{i=k+1}^d\ket{i,i}$, and
+$\Pi_{k\times k}=\sum_{i,j=1}^k\ketbra{i,j}{i,j}$. The states
+\begin{equation}\label{eq:quantum-block-states}
+\rho_{AB}=(1-\varepsilon)\ketbra{\Phi_k}{\Phi_k}+\varepsilon\ketbra{\Phi_{d-k}}{\Phi_{d-k}},\qquad
+\sigma_{AB}=(1-\varepsilon)\ketbra{\Phi_k}{\Phi_k}+\varepsilon\frac{\Pi_{k\times k}-\ketbra{\Phi_k}{\Phi_k}}{k^2-1}
+\end{equation}
+satisfy $T(\rho_{AB},\sigma_{AB})=\varepsilon$ and
+\begin{equation}\label{eq:quantum-block-val}
+I(A;B)_\rho-I(A;B)_\sigma \;=\; 2h(\varepsilon)+\varepsilon\log_2\!\left(\frac{(k^2-1)(d-k)^2}{k^2}\right).
+\end{equation}
+In particular, choosing $k=\max(2,\lfloor d^{1/3}\rfloor)$ yields
+\begin{equation}\label{eq:quantum-block-asymp}
+I(A;B)_\rho-I(A;B)_\sigma \;=\; 2h(\varepsilon)+2\varepsilon\log_2 d-\frac{3}{\ln 2}\varepsilon d^{-2/3}+O(\varepsilon d^{-1})
+\end{equation}
+for all $\varepsilon\in(0,1-k^{-2}]$.
+\end{enumerate}
+\end{theorem}
+
+\begin{IEEEproof}
+\emph{1) Pure-state refutation:} For $\rho=\ketbra{\Phi_d}{\Phi_d}$ and
+$\sigma=\ketbra{00}{00}$, we have $T(\rho,\sigma)=\sqrt{1-1/d}$ and
+$I(A;B)_\rho-I(A;B)_\sigma=2\log_2 d$. For every $d\ge 2$,
+\[
+\left(1-\frac{1}{d^2}\right)^2-\left(1-\frac{1}{d}\right)
+\;=\; \frac{1}{d}\left(1-\frac{2}{d}+\frac{1}{d^3}\right) \;>\; 0
+\]
+(equal to $\frac{1}{16}>0$ at $d=2$, and exceeding $\frac{1}{3d}>0$ for $d\ge 3$),
+so $\varepsilon=\sqrt{1-1/d}<1-d^{-2}$. The function
+$F(\delta)\coloneqq h(\delta)+\delta\log_2(d^2-1)$ satisfies
+$F'(\delta)=\log_2\frac{(1-\delta)(d^2-1)}{\delta}>0$ on $(0,1-d^{-2})$ and
+$F(1-d^{-2})=2\log_2 d$, so $F(\varepsilon)<2\log_2 d$, proving
+\eqref{eq:blt-refutation}. For $d=2$ classical distributions,
+Theorem~\ref{thm:binary-mi} yields
+$|I(X;Y)_P-I(X;Y)_Q|\le\min(1,h(\varepsilon)+\varepsilon)\le h(\varepsilon)+\varepsilon\log_2 3$
+for all $\varepsilon\in[0,3/4]$.
+
+\emph{2) Quantum block-isotropic lower bound:} Because
+$\ket{\Phi_{d-k}}$ is supported on $\mathbb{C}^{d-k}\otimes\mathbb{C}^{d-k}$
+while $\Pi_{k\times k}-\ketbra{\Phi_k}{\Phi_k}$ is supported on
+$\mathbb{C}^k\otimes\mathbb{C}^k$, the two difference terms in
+\[
+\rho_{AB}-\sigma_{AB}
+\;=\;\varepsilon\left(\ketbra{\Phi_{d-k}}{\Phi_{d-k}}-\frac{\Pi_{k\times k}-\ketbra{\Phi_k}{\Phi_k}}{k^2-1}\right)
+\]
+are density operators with mutually orthogonal supports, so
+$T(\rho_{AB},\sigma_{AB})=\varepsilon$. For $\rho_{AB}$, since
+$\ket{\Phi_k}\perp\ket{\Phi_{d-k}}$, we have $S(AB)_\rho=h(\varepsilon)$, and
+$\rho_A=\rho_B=\frac{1-\varepsilon}{k}\Pi_k+\frac{\varepsilon}{d-k}\Pi_{d-k}$
+gives $S(A)_\rho=S(B)_\rho=h(\varepsilon)+(1-\varepsilon)\log_2 k+\varepsilon\log_2(d-k)$,
+whence $I(A;B)_\rho=h(\varepsilon)+2(1-\varepsilon)\log_2 k+2\varepsilon\log_2(d-k)$.
+For $\sigma_{AB}$, $\Tr_B(\Pi_{k\times k})=k\Pi_k$ and
+$\Tr_B(\ketbra{\Phi_k}{\Phi_k})=\frac{1}{k}\Pi_k$, so
+$\sigma_A=\sigma_B=\frac{1}{k}\Pi_k$ and $S(A)_\sigma=S(B)_\sigma=\log_2 k$,
+while $\sigma_{AB}$ has eigenvalues $1-\varepsilon$ (multiplicity $1$) and
+$\frac{\varepsilon}{k^2-1}$ (multiplicity $k^2-1$), giving
+$S(AB)_\sigma=h(\varepsilon)+\varepsilon\log_2(k^2-1)$ and
+$I(A;B)_\sigma=2\log_2 k-h(\varepsilon)-\varepsilon\log_2(k^2-1)$. Subtracting
+yields \eqref{eq:quantum-block-val}. Finally, for $d\ge 8$ and
+$k=\lfloor d^{1/3}\rfloor$, writing $k=d^{1/3}(1+O(d^{-1/3}))$ gives
+\[
+\frac{(k^2-1)(d-k)^2}{k^2 d^2}
+\;=\; \left(1-\frac{1}{k^2}\right)\left(1-\frac{k}{d}\right)^2
+\;=\; 1-\frac{1}{k^2}-\frac{2k}{d}+O(d^{-4/3})
+\;=\; 1-3d^{-2/3}+O(d^{-1}),
+\]
+and taking $\log_2$ yields \eqref{eq:quantum-block-asymp}.
+\end{IEEEproof}
+
+\section{Open Problems and Numerical Conjectures}
+
+Our results sharply localize the remaining open problems in mutual-information
+continuity. We highlight two concrete conjectures supported by extensive
+numerical optimization in the accompanying verification suite.
+
+\begin{conjecture}[Exact Binary Classical MI Modulus]\label{conj:binary-exact}
+For every $\varepsilon\in(0,\sqrt{2}-1]$, the exact modulus $M_2(\varepsilon)$ is
+attained by the one-parameter $2\times 2$ family \eqref{eq:binary-family} at
+$p^*=b^*+\varepsilon/2$, where $b^*\in(\varepsilon/2,\,\frac{1-\varepsilon}{2})$
+is the unique root of the cubic stationarity equation
+\[
+b^3-\left(1-\frac{\varepsilon}{2}\right)b^2-\frac{\varepsilon}{2}b+\frac{\varepsilon}{4}\;=\;0.
+\]
+\end{conjecture}
+
+Differentiating \eqref{eq:binary-family-val} with respect to $p$ yields
+$\frac{(1-p)^2}{p(p-\varepsilon)}=\frac{(1-p+\varepsilon/2)^2}{(p-\varepsilon/2)^2}$,
+which reduces directly to the stated cubic in $b=p-\varepsilon/2$. Multi-start
+unconstrained optimization over $2\times 2$, $2\times 3$, and $2\times 4$
+distributions agrees with this cubic curve to $10^{-8}$ across
+$\varepsilon\in[10^{-4},\sqrt{2}-1]$. Proving Conjecture~\ref{conj:binary-exact}
+requires tightening Case~2 of Theorem~\ref{thm:binary-mi}, where replacing $m_0$
+by $m_0+b_0$ in $H_2(m_0+b_0,b_1)$ introduces an $O(\varepsilon^{3/2})$ slack
+(e.g., $0.56900$ versus $0.52418$ at $\varepsilon=0.10$).
+
+\begin{conjecture}[Quantum Equal-One-Marginal QMI]\label{conj:quantum-eq}
+Let $\rho_{AB},\sigma_{AB}\in\cD(\cH_A\otimes\cH_B)$ with $d_A\le d_B$ and
+$T(\rho_{AB},\sigma_{AB})\le\varepsilon\le 1-d_A^{-2}$. If $\rho_B=\sigma_B$,
+then
+\[
+|I(A;B)_\rho-I(A;B)_\sigma| \;\le\; h(\varepsilon)+\varepsilon\log_2(d_A^2-1)
+\]
+(and $\le h(\varepsilon)+\varepsilon\log_2(d_A-1)$ for quantum--classical states
+with $\rho_B=\sigma_B$).
+\end{conjecture}
+
+When the \emph{smaller} marginal agrees ($\rho_A=\sigma_A$), the bound
+$|I(A;B)_\rho-I(A;B)_\sigma|=|S(A\mid B)_\sigma-S(A\mid B)_\rho|\le h(\varepsilon)+\varepsilon\log_2(d_A^2-1)$
+follows immediately from~\cite{BCKLZ26}. When instead $\rho_B=\sigma_B$ with
+$d_A<d_B$, the classical conditional maximal coupling of
+Theorem~\ref{thm:equal-marginal} is blocked by quantum no-broadcasting: no
+tripartite extension $\omega_{AA'B}$ with marginals $\rho_{AB}$ and
+$\sigma_{A'B}$ exists for general entangled states. Numerical optimization for
+$(d_A,d_B)\in\{(2,2),(2,3)\}$ and qubit--classical Holevo quantities
+($d_A=2,d_B\in\{2,3,4\}$) finds zero violations.
+
+Finally, determining the exact general quantum mutual information modulus
+$M_d^{\mathrm{Q}}(\varepsilon)$---in particular whether the small-$\varepsilon$
+dichotomy ($1$ versus $2$) persists for two-qubit quantum mutual information, and
+whether $2h(\varepsilon)+2\varepsilon\log_2 d$ is a valid general upper bound
+matching \eqref{eq:quantum-block-asymp}---as well as the exact saturation
+threshold for quantum conditional mutual information remain compelling open
+problems.
+
+\section*{Contribution and AI-Use Statement}
+
+In accordance with IEEE policy on AI-generated content:
+
+\paragraph{Initial generation} The proof ideas, analytical constructions,
+numerical verification scripts, and initial technical notes were generated with
+the assistance of an AI system (Gemini 4 Neon, Google) working on a public
+open-problems repository.
+
+\paragraph{Independent adversarial audit and refinement} A separate AI review
+pass independently re-verified all five theorems from first principles, performed
+400{,}000-trial random stress tests of the binary mutual information inequality,
+checked 2024--2026 literature attributions and bibliographic records (correcting
+the venue of~\cite{AS20}), refined the exact-distance statement in
+Theorem~\ref{thm:equal-marginal}, fixed the small-$d$ block index choice
+$k=\max(2,\lfloor\sqrt{d}\rfloor)$ and $k=\max(2,\lfloor d^{1/3}\rfloor)$, and
+sharpened the quantum block-isotropic asymptotic error in
+Theorem~\ref{thm:quantum-counterexamples} from $O(\varepsilon d^{-1/3})$ to
+$\frac{3}{\ln 2}\varepsilon d^{-2/3}+O(\varepsilon d^{-1})$.
+
+\paragraph{Human responsibility} The human maintainer supervised the work,
+reviewed the mathematics, and takes full responsibility for the content. All
+proofs in this manuscript are elementary and self-contained, and readers are
+invited to verify them directly alongside the public verification code.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

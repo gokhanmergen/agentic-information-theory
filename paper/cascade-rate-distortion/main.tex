@@ -1,0 +1,1437 @@
+\documentclass[12pt,draftclsnofoot,onecolumn,journal]{IEEEtran}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+% IEEEtran theorem styling (override amsthm only for clean QED / theorem defs)
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ind}[1]{\mathbf{1}_{#1}}
+\newcommand{\Bern}{\mathrm{Bern}}
+\newcommand{\Unif}{\mathrm{Unif}}
+\newcommand{\Rop}{\mathcal{R}_{\mathrm{op}}}
+\newcommand{\Rout}{\mathcal{R}_{\mathrm{out}}}
+\newcommand{\Rincse}{\mathcal{R}_{\mathrm{in}}^{\mathrm{CSE}}}
+\newcommand{\RWZ}{R_{\mathrm{WZ}}}
+\newcommand{\DKL}{D_{\mathrm{KL}}}
+\newcommand{\Hnat}{H_{\mathrm{nat}}}
+\newcommand{\Inat}{I_{\mathrm{nat}}}
+\newcommand{\calX}{\mathcal{X}}
+\newcommand{\calY}{\mathcal{Y}}
+\newcommand{\calU}{\mathcal{U}}
+\newcommand{\calV}{\mathcal{V}}
+\newcommand{\calM}{\mathcal{M}}
+\newcommand{\calG}{\mathcal{G}}
+\newcommand{\calC}{\mathcal{C}}
+\newcommand{\calD}{\mathcal{D}}
+\newcommand{\Xhat}{\hat{X}}
+\newcommand{\xhat}{\hat{x}}
+
+\title{Strict Suboptimality of the Cuff--Su--El Gamal Single-Letter Outer Bound for Cascade Rate--Distortion with Side Information}
+
+\author{%
+  [Author list TBD]\thanks{%
+  Code and verification artifacts:
+  \url{https://github.com/gokhanmergen/information-theory-problems}.}%
+\thanks{AI use: the proof strategy, Python verification scripts, and initial
+  write-up were produced by an AI system (Gemini~4~Neon, Google), independently
+  audited by a fresh-context referee instance of the same model, and
+  independently verified, strengthened (Theorem~\ref{thm:bec}), and drafted into
+  this manuscript with AI assistance; the human authors are responsible for the
+  content. See the Contribution and AI-Use Statement.}}
+
+\begin{document}
+
+\markboth{Strict Suboptimality of the Cuff--Su--El Gamal Cascade Outer Bound}%
+{Strict Suboptimality of the Cuff--Su--El Gamal Cascade Outer Bound}
+
+\maketitle
+
+\begin{abstract}
+Consider the three-node cascade lossy source coding network in which Node~1
+observes an i.i.d.\ source $X^n$ and transmits a message $M_1$ of rate $R_1$ to
+Node~2; Node~2 observes $(M_1, Y^n)$ with correlated side information $Y^n$ and
+transmits a message $M_2$ of rate $R_2$ to Node~3; and Node~3 produces a
+reconstruction $\Xhat^n$ satisfying an average single-letter distortion
+constraint $D$. A natural single-letter outer bound due to Cuff, Su, and
+El~Gamal (2009) consists of all rate pairs $(R_1, R_2)$ satisfying
+$R_1 \ge I(X; U \mid Y)$ and $R_2 \ge I(X, Y; \Xhat)$ for some auxiliary random
+variable $U$ and reconstruction $\Xhat$ forming $U - X - Y$ and
+$X - (U, Y) - \Xhat$ with $\E[d(X, \Xhat)] \le D$. We prove that this outer
+bound is \emph{strictly loose} for finite-alphabet discrete memoryless sources
+and single-letter distortion measures, and in fact exhibits an \emph{unbounded}
+rate gap in $R_2$ as the alphabet size grows.
+
+We first show that the outer bound tensorizes exactly, isolating \emph{local
+randomness} ($H(\Xhat \mid X, Y) > 0$) as the sole structural separation from
+the operational rate--distortion region. We then establish a new operational
+converse for the continuous quadratic-Gaussian cascade network: viewing the
+posterior $P_{X^n \mid M_1 = m_1, Y^n = y}$ as a Gaussian-damped exponential
+family in $\theta = y/\sigma_N^2$, the posterior-mean map
+$y \mapsto T^n(m_1, y) = \E[X^n \mid M_1 = m_1, Y^n = y]$ is a global
+$C^\infty$ diffeomorphism with Jacobian
+$\sigma_N^{-2}\Cov(X^n \mid M_1 = m_1, Y^n = y) \succ 0$. Change of variables
+for differential entropy bounds $\frac{1}{n}h(T^n)$ uniformly from below and
+forces
+$R_2 \ge \frac{1}{2}\log_2 \frac{v_0^2}{\sigma_N^2(D - v_0)} \to +\infty$ as
+$R_1 \downarrow \RWZ(D)$ (with $v_0 := \sigma_{X|Y}^2 2^{-2 R_1}$, further
+sharpened via Shannon's entropy power inequality), whereas the outer bound
+admits a finite $R_2^* = \frac{1}{2}\log_2\frac{1-D}{D(1 - D/\sigma_{X|Y}^2)}$.
+Pulling back codes for finely quantized Gaussian sources onto the continuous
+model yields a purely analytical, zero-quadrature disproof over finite
+alphabets (explicitly at alphabet size $K = 3601$ without the entropy power
+inequality, and numerically down to $K = 96$ with Lloyd--Max quantization and
+the entropy power inequality, or $K = 200$ without it) with gap growing as
+$\frac{1}{2}\log_2(1/\Delta) - O(1)$. Finally, for the three-symbol binary
+erasure side-information source under Hamming distortion, we prove a closed-form
+strict separation between the outer bound and the entire convexified
+Cuff--Su--El~Gamal relay-and-recompress inner bound at the Wyner--Ziv corner.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Cascade source coding, multiterminal rate--distortion theory, Wyner--Ziv
+coding, side information, exponential families, differential entropy, converse
+bounds.
+\end{IEEEkeywords}
+
+\IEEEpeerreviewmaketitle
+
+\section{Introduction}\label{sec:intro}
+
+\IEEEPARstart{I}{n} the three-node cascade lossy source coding network with side
+information at the intermediate node, a memoryless pair of correlated sources
+$(X_i, Y_i)_{i=1}^n \stackrel{\mathrm{i.i.d.}}{\sim} P_{X,Y}$ is observed in
+distributed fashion across a line topology:
+\begin{itemize}
+\item \textbf{Node~1} (source encoder) observes $X^n$ and sends a message
+  $M_1 \in \{1,\dots,\lfloor 2^{n R_1}\rfloor\}$ to Node~2;
+\item \textbf{Node~2} (intermediate relay) observes $(M_1, Y^n)$ and sends a
+  message $M_2 \in \{1,\dots,\lfloor 2^{n R_2}\rfloor\}$ to Node~3;
+\item \textbf{Node~3} (final decoder) observes only $M_2$ and produces a
+  reconstruction $\Xhat^n$ satisfying
+  $\frac{1}{n}\sum_{i=1}^n \E[d(X_i, \Xhat_i)] \le D$.
+\end{itemize}
+Because Node~1 does not observe $Y^n$, it cannot directly match its description
+to the realization of the side information; conversely, because Node~3 does not
+observe $Y^n$, Node~2 must convey a self-contained reconstruction description
+over the second hop.
+
+A natural single-letter outer bound for this network, formulated by Cuff, Su,
+and El~Gamal~\cite{CSE09}, consists of all nonnegative rate pairs $(R_1, R_2)$
+admitting a finite auxiliary variable $U$ and reconstruction $\Xhat$ such that
+$U - X - Y$, $X - (U, Y) - \Xhat$, $\E[d(X, \Xhat)] \le D$, and
+\begin{equation}\label{eq:cse-outer}
+R_1 \ge I(X; U \mid Y), \qquad R_2 \ge I(X, Y; \Xhat).
+\end{equation}
+The first inequality is the Wyner--Ziv cut~\cite{WZ76} across Node~1; the
+second is the centralized rate--distortion cut across Nodes~1 and~2 together.
+While~\eqref{eq:cse-outer} is easily shown to contain the operational
+rate--distortion region $\Rop(P_{X,Y}, d, D)$ (and is tight in several special
+regimes, including lossless reconstruction of a function of $X$, independent
+$(X,Y)$, and the Wyner--Ziv corner of the binary symmetric source under Hamming
+distortion), whether~\eqref{eq:cse-outer} is tight for all finite-alphabet
+discrete memoryless sources (DMSs) and distortion measures has remained open
+since~\cite{CSE09}.
+
+In this paper we settle that question in the negative: the Cuff--Su--El~Gamal
+outer bound~\eqref{eq:cse-outer} is \emph{strictly suboptimal} for
+finite-alphabet DMSs, and the gap in $R_2$ at fixed $R_1$ and $D$ can be made
+\emph{arbitrarily large}.
+
+\subsection{Related Work}\label{sec:related}
+
+Cascade source coding without side information was introduced and solved by
+Yamamoto~\cite{Yamamoto81}, who gave a complete single-letter characterization.
+Subsequent work has resolved several side-information topologies, each
+critically different from the Node-2-only model studied here:
+\begin{itemize}
+\item \textbf{Better side information at the final node:} Vasudevan, Tian, and
+  Diggavi~\cite{VTD06} studied a three-node cascade with side information $Y$ at
+  the intermediate node and $Z$ at the final node under the degraded Markov
+  chain $X - Z - Y$ (so the final decoder has \emph{stronger} side information
+  than the relay), deriving general bounds and solving the quadratic-Gaussian
+  case via jointly Gaussian auxiliaries.
+\item \textbf{Side information at the first two nodes:} Permuter and
+  Weissman~\cite{PW12} characterized the rate--distortion region when $Y$ is
+  available at \emph{both} Node~1 and Node~2 (and not at Node~3), obtaining
+  $R_1 \ge I(X; \Xhat \mid Y)$ and $R_2 \ge I(X, Y; \Xhat)$ when only Node~3
+  reconstructs $X$; Chia, Permuter, and Weissman~\cite{CPW12} extended this to
+  cascade, triangular, and two-way networks with additional degraded side
+  information at Node~3, solving the quadratic-Gaussian case in all of these
+  settings. Because Node~1 knows $Y^n$, it can directly form the reconstruction
+  codebook for Node~3 and bin it against $Y^n$, making~\eqref{eq:cse-outer}
+  tight.
+\item \textbf{Side information only at the intermediate node:} Cuff, Su, and
+  El~Gamal~\cite{CSE09} formulated the exact cascade multiterminal source
+  coding model where Node~1 observes only $X^n$, Node~2 observes $(M_1, Y^n)$,
+  and Node~3 observes only $M_2$ (for general distortion $d(x, y, \xhat)$). They
+  characterized the lossless function-computation region, established the
+  single-letter outer bound~\eqref{eq:cse-outer}, and proved a general inner
+  bound balancing \emph{relaying} ($V$) and \emph{recompression} ($U$):
+  \begin{equation}\label{eq:cse-inner}
+  R_1 \ge I(X; U, V \mid Y), \qquad R_2 \ge I(X; V) + I(U, Y; \Xhat \mid V),
+  \end{equation}
+  over $(U, V) - X - Y$ and $X - (U, V, Y) - \Xhat$. For estimating the sum
+  $X + Y$ of jointly Gaussian sources under MSE distortion, they analyzed the
+  inner bound~\eqref{eq:cse-inner} and identified a variance threshold between
+  relaying and recompression. Related strong converses and rate-region
+  approximations for multiterminal source coding were developed by Gu, Jana, and
+  Effros~\cite{GJE08} and Gu and Effros~\cite{GE09}, and the broader role of
+  local versus common randomness in network coordination was investigated by
+  Cuff, Permuter, and Cover~\cite{CPC10} and Cuff and Zhao~\cite{CZ11}.
+\end{itemize}
+To the best of our literature verification across~\cite{Yamamoto81}--\cite{CZ11}
+and subsequent network source coding work, neither the strict suboptimality
+(with unbounded $R_2$-gap) of the single-letter outer
+bound~\eqref{eq:cse-outer} for finite-alphabet DMSs nor the exponential-family
+Jacobian converse establishing $R_2 \to +\infty$ as $R_1 \downarrow \RWZ(D)$ in
+the quadratic-Gaussian cascade with side information exclusively at Node~2 has
+previously appeared in the literature. (As we did not have direct access to the
+full PDF of the extended arXiv version of~\cite{CSE09}, we frame our novelty
+claim with care and note that every proof presented here is self-contained.)
+
+\subsection{Overview of Contributions}\label{sec:contrib}
+
+Our results are organized into four theorems:
+\begin{enumerate}
+\item \textbf{Tensorization and the local-randomness obstruction
+  (Theorem~\ref{thm:tensor}):} We prove that the outer bound
+  $\Rout(P_{X,Y}, d, D)$ tensorizes exactly, while the operational region
+  $\Rop(P_{X,Y}, d, D)$ admits an exact multi-letter characterization using
+  \emph{deterministic} maps $U^{(n)} = f_1(X^n)$ and
+  $\Xhat^n = f_2(U^{(n)}, Y^n)$ with $\frac{1}{n}H(U^{(n)} \mid Y^n) \le R_1$
+  and $\frac{1}{n}H(\Xhat^n) \le R_2$. Comparing the two reveals that the sole
+  structural advantage of $\Rout$ over $\Rop$ is \emph{local randomness}: in
+  $\Rout$, stochastic encoding $U$ allows $H(\Xhat \mid X, Y) > 0$ even when
+  $\Xhat$ is a deterministic function of $(U, Y)$, reducing
+  $I(X, Y; \Xhat) = H(\Xhat) - H(\Xhat \mid X, Y)$ strictly below $H(\Xhat)$.
+\item \textbf{Continuous quadratic-Gaussian operational converse
+  (Theorem~\ref{thm:gauss-conv}):} For i.i.d.\ jointly Gaussian
+  $(X_i, Y_i)$ with $X_i \sim \mathcal{N}(0, 1)$, $Y_i = X_i + N_i$,
+  $N_i \sim \mathcal{N}(0, \sigma_N^2)$, and MSE distortion $D_G$, any
+  finite-message operational code at rates $(R_1, R_2)$ must satisfy
+  $D_G > v_0 := \sigma_{X|Y}^2 2^{-2 R_1}$ and
+  \begin{equation}\label{eq:intro-conv}
+  R_2 \ge \frac{1}{2}\log_2 \frac{v_0^2}{\sigma_N^2 (D_G - v_0)},
+  \end{equation}
+  sharpened via Shannon's entropy power inequality (EPI)~\cite{Shannon48,Stam59}
+  by an additive term $\frac{1}{2}\log_2(1 + \sigma_N^{-2} 2^{-2 R_1})$. Thus
+  $R_2 \to +\infty$ as $R_1 \downarrow \RWZ(D_G) = \frac{1}{2}\log_2(\sigma_{X|Y}^2 / D_G)$,
+  whereas the continuous Gaussian outer-bound witness achieves the finite rate
+  $R_2^* = \frac{1}{2}\log_2\frac{1 - D_G}{D_G(1 - D_G/\sigma_{X|Y}^2)}$.
+  The proof identifies $P_{X^n \mid M_1 = m_1, Y^n = y}$ as a Gaussian-damped
+  exponential family in $\theta = y/\sigma_N^2$, showing that the posterior-mean
+  map $y \mapsto T^n(m_1, y) = \E[X^n \mid M_1 = m_1, Y^n = y]$ is a global
+  $C^\infty$ diffeomorphism onto an open subset of $\R^n$ with Jacobian
+  $\sigma_N^{-2}\Cov(X^n \mid M_1 = m_1, Y^n = y) \succ 0$.
+\item \textbf{Finite-alphabet pullback and unbounded-gap disproof
+  (Theorem~\ref{thm:finite}):} Quantizing $(X_G, Y_G)$ onto a uniform truncated
+  grid $\calG_\Delta$ of spacing $\Delta$ and range $[-L, L]$ (alphabet size
+  $K = 2M + 1$) produces a finite-alphabet DMS $(X_\Delta, Y_\Delta)$ with
+  squared-error distortion $d_\Delta(x, \xhat) = (x - \xhat)^2$. Pulling back
+  operational codes via coordinatewise quantization into
+  Theorem~\ref{thm:gauss-conv} yields a purely analytical, zero-quadrature
+  disproof of $\Rout \subseteq \Rop$ at $\Delta = 5 \times 10^{-3}$ and
+  $L = 9.0$ ($K = 3601$, without EPI) with an unbounded gap
+  $\frac{1}{2}\log_2(1/\Delta) - O(1) \to +\infty$ as $\Delta \to 0$.
+  Supplementary numerical optimization with Lloyd--Max
+  quantization~\cite{Max60,Lloyd82} exhibits a strict gap already at $K = 96$
+  with EPI and $K = 200$ without EPI.
+\item \textbf{Binary erasure side information (Theorem~\ref{thm:bec}):} For the
+  minimal three-symbol side-information source ($X \sim \Bern(\tfrac12)$,
+  $Y = X$ with probability $1-\varepsilon$ and $Y = e$ with probability
+  $\varepsilon$) under Hamming distortion and $0 < D < \varepsilon/2$, we prove
+  an exact decomposition identity at the Wyner--Ziv corner
+  $R_1 = \RWZ(D) = \varepsilon(1 - h_2(D/\varepsilon))$ showing that the
+  \emph{entire} convexified Cuff--Su--El~Gamal inner bound~\eqref{eq:cse-inner}
+  is bounded strictly above
+  $R_2^{\mathrm{outer}} = 1 - \varepsilon h_2(D/\varepsilon)$ by an explicit
+  positive closed-form margin.
+\end{enumerate}
+
+\emph{Notation.} Throughout, discrete entropies $H(\cdot)$ and mutual
+informations $I(\cdot; \cdot)$ are in bits ($\log_2$), except in
+Section~\ref{sec:gauss} where differential entropies $h(\cdot)$, natural-log
+entropies $\Hnat(\cdot)$, and natural-log mutual informations $\Inat(\cdot;\cdot)$
+are in nats ($\ln$), while rates $(R_1, R_2)$ are always in bits per source
+symbol. The binary entropy function is $h_2(u) := -u\log_2 u - (1-u)\log_2(1-u)$
+with $0\log_2 0 := 0$; $\phi$ and $\Phi$ denote the standard normal density and
+CDF; $\|\cdot\|$ is the Euclidean norm on $\R^n$; and $\lambda_n$ denotes
+$n$-dimensional Lebesgue measure.
+
+\section{Problem Formulation and the Local-Randomness Obstruction}\label{sec:setup}
+
+Let $\calX$, $\calY$, and $\hat{\calX}$ be finite nonempty alphabets, let
+$P_{X,Y}$ be a joint probability mass function on $\calX \times \calY$, and let
+$d : \calX \times \hat{\calX} \to \R_{\ge 0}$ be a single-letter distortion
+measure. For $(X_i, Y_i)_{i=1}^n \stackrel{\mathrm{i.i.d.}}{\sim} P_{X,Y}$ and
+a distortion threshold $D \ge 0$, we use the standard operational definition of
+cascade achievability (matching the formalization in~\cite{CSE09} and the
+repository's Lean~4 statement).
+
+\begin{definition}[Operational cascade rate--distortion region]\label{def:op}
+A rate pair $(R_1, R_2) \in \R_{\ge 0}^2$ is \emph{operationally achievable} at
+distortion $D$, written $(R_1, R_2) \in \Rop(P_{X,Y}, d, D)$, if for every
+$\varepsilon > 0$ there exists $N \in \N_{>0}$ such that for all $n \ge N$,
+setting
+\[
+\calM_1 := \{1,\dots,\max(1, \lfloor 2^{n(R_1 + \varepsilon)}\rfloor)\}, \qquad
+\calM_2 := \{1,\dots,\max(1, \lfloor 2^{n(R_2 + \varepsilon)}\rfloor)\},
+\]
+there exist deterministic maps $\mathrm{enc}_1 : \calX^n \to \calM_1$,
+$\mathrm{enc}_2 : \calM_1 \times \calY^n \to \calM_2$, and
+$\mathrm{dec} : \calM_2 \to \hat{\calX}^n$ such that
+$\Xhat^n := \mathrm{dec}(\mathrm{enc}_2(\mathrm{enc}_1(X^n), Y^n))$ satisfies
+\[
+\frac{1}{n}\sum_{i=1}^n \E\big[d(X_i, \Xhat_i)\big] \le D + \varepsilon.
+\]
+\end{definition}
+
+\begin{definition}[Cuff--Su--El~Gamal outer bound~\cite{CSE09}]\label{def:outer}
+The single-letter outer bound $\Rout(P_{X,Y}, d, D)$ consists of all rate pairs
+$(R_1, R_2) \in \R_{\ge 0}^2$ for which there exist a finite nonempty alphabet
+$\calU$ and a joint law $Q$ on $\calX \times \calY \times \calU \times \hat{\calX}$
+whose $(X, Y)$-marginal is $P_{X,Y}$ such that
+\begin{enumerate}
+\item $U - X - Y$, i.e., $I(U; Y \mid X) = 0$;
+\item $X - (U, Y) - \Xhat$, i.e., $I(X; \Xhat \mid U, Y) = 0$;
+\item $\E[d(X, \Xhat)] \le D$;
+\item $R_1 \ge I(X; U \mid Y)$ and $R_2 \ge I(X, Y; \Xhat)$.
+\end{enumerate}
+\end{definition}
+
+We now show that $\Rout$ tensorizes exactly and contrast it with an exact
+multi-letter characterization of $\Rop$.
+
+\begin{theorem}[Tensorization of $\Rout$ and multi-letter operational characterization]\label{thm:tensor}
+For any finite-alphabet DMS $(X, Y) \sim P_{X,Y}$, distortion measure
+$d : \calX \times \hat{\calX} \to \R_{\ge 0}$, and threshold $D \ge 0$:
+\begin{enumerate}
+\item \emph{(Tensorization of $\Rout$)} For any $n \ge 1$ and any finite-valued
+  random variables $(U^{(n)}, \Xhat^n)$ jointly distributed with i.i.d.\
+  $(X^n, Y^n)$ satisfying $U^{(n)} - X^n - Y^n$,
+  $X^n - (U^{(n)}, Y^n) - \Xhat^n$, and
+  $\frac{1}{n}\sum_{i=1}^n \E[d(X_i, \Xhat_i)] \le D$, the rate pair
+  \[
+  \left(\frac{1}{n}I(X^n; U^{(n)} \mid Y^n),\; \frac{1}{n}I(X^n, Y^n; \Xhat^n)\right)
+  \]
+  belongs to $\Rout(P_{X,Y}, d, D)$. In particular,
+  $\Rop(P_{X,Y}, d, D) \subseteq \bigcap_{\varepsilon > 0} \Rout(P_{X,Y}, d, D + \varepsilon)$
+  (and $\Rop \subseteq \Rout$ when $\Rout$ is closed in $D$).
+\item \emph{(Exact multi-letter operational characterization)} A pair
+  $(R_1, R_2) \in \R_{\ge 0}^2$ belongs to $\Rop(P_{X,Y}, d, D)$ if and only if
+  for every $\varepsilon > 0$ there exist $n \ge 1$ and \emph{deterministic}
+  maps $U^{(n)} = f_1(X^n)$ and $\Xhat^n = f_2(U^{(n)}, Y^n)$ such that
+  \begin{align*}
+  \frac{1}{n}\sum_{i=1}^n \E\big[d(X_i, \Xhat_i)\big] &\le D + \varepsilon,\\
+  \frac{1}{n}H(U^{(n)} \mid Y^n) &\le R_1 + \varepsilon,\\
+  \frac{1}{n}H(\Xhat^n) &\le R_2 + \varepsilon.
+  \end{align*}
+\end{enumerate}
+\end{theorem}
+
+\begin{IEEEproof}
+\emph{Part~1.} Given $(U^{(n)}, \Xhat^n)$ at blocklength $n$, define
+$U_i := (U^{(n)}, Y_{\setminus i}, X^{i-1})$ for $i \in \{1,\dots,n\}$, where
+$Y_{\setminus i} := (Y_1,\dots,Y_{i-1},Y_{i+1},\dots,Y_n)$. Let
+$Q \sim \Unif\{1,\dots,n\}$ be independent of $(X^n, Y^n, U^{(n)}, \Xhat^n)$,
+and define $X := X_Q$, $Y := Y_Q$, $\Xhat := \Xhat_Q$, and $U := (Q, U_Q)$
+(taking values in the finite disjoint union
+$\bigsqcup_{i=1}^n (\calU^{(n)} \times \calY^{n-1} \times \calX^{i-1})$).
+Because $(X_i, Y_i)$ are i.i.d.\ and independent of $Q$, $(X, Y) \sim P_{X,Y}$,
+$(X, Y) \perp Q$, and $\E[d(X, \Xhat)] = \frac{1}{n}\sum_{i=1}^n \E[d(X_i, \Xhat_i)] \le D$.
+
+For the first Markov chain, for each $i$,
+\begin{align*}
+I(U_i; Y_i \mid X_i)
+&\le I(U^{(n)}, Y_{\setminus i}, X_{\setminus i}; Y_i \mid X_i)\\
+&= I(Y_{\setminus i}, X_{\setminus i}; Y_i \mid X_i)
+   + I(U^{(n)}; Y_i \mid X^n, Y_{\setminus i})\\
+&\le 0 + I(U^{(n)}; Y^n \mid X^n) = 0,
+\end{align*}
+using i.i.d.\ independence across coordinates and $U^{(n)} - X^n - Y^n$. Hence
+$I(U; Y \mid X) = I(Q; Y_Q \mid X_Q) + I(U_Q; Y_Q \mid X_Q, Q) = 0 + \frac{1}{n}\sum_{i=1}^n I(U_i; Y_i \mid X_i) = 0$.
+
+For the second Markov chain, by the chain rule,
+\[
+0 = I(X^n; \Xhat^n \mid U^{(n)}, Y^n)
+  = \sum_{i=1}^n I(X_i; \Xhat^n \mid U^{(n)}, Y^n, X^{i-1}).
+\]
+Since every summand is nonnegative, each vanishes; hence
+$I(X_i; \Xhat_i \mid U_i, Y_i) = I(X_i; \Xhat_i \mid U^{(n)}, Y^n, X^{i-1}) \le I(X_i; \Xhat^n \mid U^{(n)}, Y^n, X^{i-1}) = 0$,
+giving $I(X; \Xhat \mid U, Y) = \frac{1}{n}\sum_{i=1}^n I(X_i; \Xhat_i \mid U_i, Y_i) = 0$.
+
+For the rate inequalities, $(X_Q, Y_Q) \perp Q$ and
+$(X_i, Y_i) \perp (Y_{\setminus i}, X^{i-1})$ yield
+\begin{align*}
+I(X; U \mid Y)
+&= I(X_Q; U_Q \mid Y_Q, Q)\\
+&= \frac{1}{n}\sum_{i=1}^n \Big(I(X_i; Y_{\setminus i}, X^{i-1} \mid Y_i)
+   + I(X_i; U^{(n)} \mid Y^n, X^{i-1})\Big)\\
+&= \frac{1}{n}\sum_{i=1}^n I(X_i; U^{(n)} \mid Y^n, X^{i-1})
+ = \frac{1}{n}I(X^n; U^{(n)} \mid Y^n),
+\end{align*}
+and similarly $(X_i, Y_i) \perp (X^{i-1}, Y^{i-1})$ yields
+\begin{align*}
+I(X, Y; \Xhat)
+&\le I(X_Q, Y_Q; \Xhat_Q, Q)
+ = \frac{1}{n}\sum_{i=1}^n I(X_i, Y_i; \Xhat_i)\\
+&\le \frac{1}{n}\sum_{i=1}^n I(X_i, Y_i; \Xhat^n, X^{i-1}, Y^{i-1})\\
+&= \frac{1}{n}\sum_{i=1}^n I(X_i, Y_i; \Xhat^n \mid X^{i-1}, Y^{i-1})
+ = \frac{1}{n}I(X^n, Y^n; \Xhat^n).
+\end{align*}
+Thus $\big(\frac{1}{n}I(X^n; U^{(n)} \mid Y^n), \frac{1}{n}I(X^n, Y^n; \Xhat^n)\big) \in \Rout(P_{X,Y}, d, D)$.
+For any operational code at blocklength $n$ with distortion at most $D + \varepsilon$,
+setting $U^{(n)} = M_1$ and $\Xhat^n = \mathrm{dec}(M_2)$ gives
+$I(X^n; M_1 \mid Y^n) \le H(M_1) \le n(R_1 + \varepsilon)$ and
+$I(X^n, Y^n; \Xhat^n) \le H(M_2) \le n(R_2 + \varepsilon)$ (for $n$ large enough
+that $2^{n(R_j + \varepsilon)} \ge 1$), proving
+$(R_1 + \varepsilon, R_2 + \varepsilon) \in \Rout(P_{X,Y}, d, D + \varepsilon)$.
+
+\emph{Part~2.} ($\Rightarrow$) Given $(R_1, R_2) \in \Rop(P_{X,Y}, d, D)$ and
+$\varepsilon > 0$, take a blocklength-$n$ operational code from
+Definition~\ref{def:op} with $2^{n(R_j+\varepsilon)} \ge 1$ and set
+$U^{(n)} := \mathrm{enc}_1(X^n)$ and
+$\Xhat^n := \mathrm{dec}(\mathrm{enc}_2(U^{(n)}, Y^n))$. Both are
+deterministic, and
+$\frac{1}{n}H(U^{(n)} \mid Y^n) \le \frac{1}{n}H(U^{(n)}) \le R_1 + \varepsilon$,
+$\frac{1}{n}H(\Xhat^n) \le \frac{1}{n}H(M_2) \le R_2 + \varepsilon$.
+
+($\Leftarrow$) Fix $\varepsilon > 0$. By hypothesis with $\varepsilon/4$, there
+exist $n \ge 1$ and deterministic maps $U^{(n)} = f_1(X^n)$ and
+$\Xhat^n = f_2(U^{(n)}, Y^n)$ achieving average distortion at most
+$D + \varepsilon/4$, $\frac{1}{n}H(U^{(n)} \mid Y^n) \le R_1 + \varepsilon/4$,
+and $\frac{1}{n}H(\Xhat^n) \le R_2 + \varepsilon/4$. Consider any total
+blocklength $n' = k n + r$ with $k \in \N$ and $0 \le r < n$. Partition the
+first $kn$ symbols into $k$ i.i.d.\ super-symbols
+$(X^{(n)}_j, Y^{(n)}_j)_{j=1}^k$. Node~1 computes $U^{(n)}_j = f_1(X^{(n)}_j)$
+for $j = 1,\dots,k$ and applies Slepian--Wolf binning~\cite{SW73} with side
+information $(Y^{(n)}_1,\dots,Y^{(n)}_k)$ at rate
+$R_1 + \frac{1}{2}\varepsilon$ bits per original source symbol (using at most
+$2^{k n (R_1 + \varepsilon/2)} \le 2^{n'(R_1 + \varepsilon)}$ messages for
+large $n'$). Node~2 decodes $(\tilde{U}^{(n)}_1,\dots,\tilde{U}^{(n)}_k)$ with
+block error probability $p_{e,1}^{(k)} \to 0$ as $k \to \infty$, computes
+$\tilde{X}^{(n)}_j = f_2(\tilde{U}^{(n)}_j, Y^{(n)}_j)$, and applies lossless
+typical-set compression at rate $R_2 + \frac{1}{2}\varepsilon$ bits per
+original source symbol (block error probability $p_{e,2}^{(k)} \to 0$). On the
+leftover $r < n$ symbols, Node~3 outputs an arbitrary fixed symbol
+$\xhat_0 \in \hat{\calX}$. Letting
+$d_{\max} := \max_{x,\xhat} d(x, \xhat) < \infty$, the overall average
+distortion is at most
+\[
+\frac{kn}{n'}\Big(D + \frac{\varepsilon}{4}\Big)
++ \big(p_{e,1}^{(k)} + p_{e,2}^{(k)} + \frac{r}{n'}\big) d_{\max}
+\le D + \varepsilon
+\]
+for all sufficiently large $n'$. Hence $(R_1, R_2) \in \Rop(P_{X,Y}, d, D)$.
+\end{IEEEproof}
+
+\begin{remark}[The local-randomness obstruction]\label{rem:local-rand}
+Because $\Rout$ tensorizes (Theorem~\ref{thm:tensor}, Part~1), an $n$-letter
+witness $(U^{(n)}, \Xhat^n)$ in $\Rout$ satisfies
+$\frac{1}{n}I(X^n; U^{(n)} \mid Y^n) \le R_1$ and
+$\frac{1}{n}I(X^n, Y^n; \Xhat^n) \le R_2$. For any deterministic code in
+Part~2, $H(U^{(n)} \mid X^n) = 0$ and $H(\Xhat^n \mid X^n, Y^n) = 0$, so
+$I(X^n; U^{(n)} \mid Y^n) = H(U^{(n)} \mid Y^n)$ and
+$I(X^n, Y^n; \Xhat^n) = H(\Xhat^n)$. Thus the \emph{only} structural difference
+between $\Rout$ and $\Rop$ is that $\Rout$ permits stochastic encoding
+$H(U^{(n)} \mid X^n) > 0$, which allows $H(\Xhat^n \mid X^n, Y^n) > 0$ even
+when $\Xhat^n = f_2(U^{(n)}, Y^n)$ is deterministic of $(U^{(n)}, Y^n)$! That
+injected local randomness cancels part of $H(\Xhat^n)$ in
+$I(X^n, Y^n; \Xhat^n) = H(\Xhat^n) - H(\Xhat^n \mid X^n, Y^n)$, whereas an
+operational code cannot inject independent noise into $\Xhat^n$ at Node~1
+without paying for it in $H(M_1)$ (and cannot match it to $X^n$ at Node~2
+without $X^n$).
+
+This explains why $\Rout$ \emph{is} tight in several familiar degenerate cases:
+(i) lossless reconstruction of a function $f(X)$ ($D = 0$), where
+$H(f(X) \mid X, Y) = 0$ precludes cancellation; (ii) independent $(X, Y)$,
+where $X - U - \Xhat$ collapses the problem to point-to-point rate--distortion;
+and (iii) the binary symmetric source $(X, Y)$ under Hamming distortion at the
+Wyner--Ziv corner ($D < p$), where the optimal Wyner--Ziv reconstruction
+$\Xhat^* = U^*$ ignores $Y$, so Node~2 can simply forward the Wyner--Ziv
+codeword index of $U^{*n}$ at rate $I(X; U^*) = I(X, Y; \Xhat^*)$. In contrast,
+when $\Xhat^*$ genuinely combines $U^*$ and $Y$ over large (or continuous)
+alphabets, $H(\Xhat^*)$ and $H(\Xhat^* \mid X, Y)$ both diverge while their
+difference $I(X, Y; \Xhat^*)$ remains $O(1)$---a cancellation impossible
+operationally.
+\end{remark}
+
+\section{Operational Converse for the Continuous Quadratic-Gaussian Cascade}\label{sec:gauss}
+
+In this section all differential entropies $h(\cdot)$, discrete entropies
+$\Hnat(\cdot)$, and mutual informations $\Inat(\cdot;\cdot)$ are measured in
+\emph{nats} ($\ln$), while rates $(R_1, R_2)$ remain in \emph{bits} ($\log_2$).
+
+\begin{theorem}[Continuous quadratic-Gaussian operational converse]\label{thm:gauss-conv}
+Let $(X_i, Y_i)_{i=1}^n$ be i.i.d.\ with $X_i \sim \mathcal{N}(0, 1)$,
+$N_i \sim \mathcal{N}(0, \sigma_N^2)$ independent ($\sigma_N > 0$),
+$Y_i = X_i + N_i$, and $\sigma_{X|Y}^2 := \Var(X_i \mid Y_i) = \frac{\sigma_N^2}{1 + \sigma_N^2}$.
+Let $\tilde{f}_1 : \R^n \to \calM_1$ and
+$\tilde{f}_2 : \calM_1 \times \R^n \to \calM_2$ be Borel-measurable maps into
+finite sets $\calM_1, \calM_2$ with $|\calM_1| \le 2^{n R_1}$ and
+$|\calM_2| \le 2^{n R_2}$ ($R_1, R_2 \ge 0$), and let
+$g : \calM_2 \to \R^n$. Set $M_1 := \tilde{f}_1(X^n)$,
+$M_2 := \tilde{f}_2(M_1, Y^n)$, and $\Xhat^n := g(M_2)$, and suppose
+\begin{equation}\label{eq:gauss-mse}
+\frac{1}{n}\E\big[\|X^n - \Xhat^n\|^2\big] \le D_G.
+\end{equation}
+Define $v_0 := \sigma_{X|Y}^2 2^{-2 R_1}$. Then $D_G > v_0$, and
+\begin{equation}\label{eq:conv-basic}
+R_2 \ge \frac{1}{2}\log_2 \frac{v_0^2}{\sigma_N^2 (D_G - v_0)}.
+\end{equation}
+Moreover, invoking Shannon's entropy power inequality sharpens~\eqref{eq:conv-basic}
+to
+\begin{equation}\label{eq:conv-epi}
+R_2 \ge \frac{1}{2}\log_2 \frac{(\sigma_N^2 + 2^{-2 R_1})\, v_0^2}{\sigma_N^4 (D_G - v_0)}.
+\end{equation}
+In particular, as $R_1 \downarrow \RWZ(D_G) := \frac{1}{2}\log_2(\sigma_{X|Y}^2 / D_G)$,
+we have $D_G - v_0 \downarrow 0$ and $R_2 \to +\infty$, whereas for any
+$D_G \in (0, \sigma_{X|Y}^2)$ the continuous Gaussian outer-bound witness
+$U_G = X + W$ with $W \sim \mathcal{N}\!\left(0, \frac{D_G \sigma_{X|Y}^2}{\sigma_{X|Y}^2 - D_G}\right)$
+independent of $(X, Y)$ and $\Xhat_G = \E[X \mid U_G, Y]$ attains
+$I(X; U_G \mid Y) = \RWZ(D_G)$, $\E[(X - \Xhat_G)^2] = D_G$, and the finite rate
+\begin{equation}\label{eq:gauss-outer-r2}
+I(X, Y; \Xhat_G) = \frac{1}{2}\log_2 \frac{1 - D_G}{D_G\big(1 - D_G / \sigma_{X|Y}^2\big)}.
+\end{equation}
+\end{theorem}
+
+\begin{IEEEproof}
+We first verify~\eqref{eq:gauss-outer-r2}. For $D_G \in (0, \sigma_{X|Y}^2)$ and
+$\sigma_W^{-2} := D_G^{-1} - \sigma_{X|Y}^{-2} > 0$, the posterior variance of
+$X$ given $(U_G, Y)$ is
+$(1 + \sigma_N^{-2} + \sigma_W^{-2})^{-1} = (\sigma_{X|Y}^{-2} + D_G^{-1} - \sigma_{X|Y}^{-2})^{-1} = D_G$,
+and $\Xhat_G = \E[X \mid U_G, Y] = D_G(U_G/\sigma_W^2 + Y/\sigma_N^2)$. Thus
+$I(X; U_G \mid Y) = \frac{1}{2}\log_2(\sigma_{X|Y}^2 / D_G) = \RWZ(D_G)$. By
+orthogonality of MMSE, $\Var(\Xhat_G) = 1 - D_G$, while given $(X, Y)$ the sole
+randomness in $\Xhat_G$ is $(D_G/\sigma_W^2) W$, which has variance
+$D_G^2/\sigma_W^2 = D_G(1 - D_G/\sigma_{X|Y}^2)$. Taking the log-ratio gives
+\eqref{eq:gauss-outer-r2}.
+
+Now let $(M_1, M_2, \Xhat^n)$ be any operational code satisfying
+\eqref{eq:gauss-mse}, so $\Hnat(M_1) \le n R_1 \ln 2$ and
+$\Hnat(M_2) \le n R_2 \ln 2$. Let
+$\calM_1^+ := \{m_1 \in \calM_1 : \Pr(M_1 = m_1) > 0\}$. For each
+$m_1 \in \calM_1^+$, the fiber $A_{m_1} := \tilde{f}_1^{-1}(\{m_1\}) \subset \R^n$
+is a Borel set with strictly positive Lebesgue measure $\lambda_n(A_{m_1}) > 0$
+(since $X^n \sim \mathcal{N}(0, I_n)$ has a strictly positive density on $\R^n$).
+We proceed in five steps.
+
+\textbf{Step~1 (Exact identity for $h(X^n \mid M_1, Y^n)$).}
+The joint density $p_{X^n, Y^n}(x, y)$ is smooth and strictly positive on
+$\R^n \times \R^n$. Since $\lambda_n(A_{m_1}) > 0$, the mixed density of
+$(M_1, Y^n)$ with respect to $(\text{counting on }\calM_1) \otimes \lambda_n$,
+\[
+p_{M_1, Y^n}(m_1, y) = \int_{A_{m_1}} p_{X^n, Y^n}(x, y)\, dx,
+\]
+is strictly positive for every $(m_1, y) \in \calM_1^+ \times \R^n$; hence the
+conditional probability
+$p_{M_1 \mid Y^n}(m_1 \mid y) := p_{M_1, Y^n}(m_1, y) / p_{Y^n}(y)$ lies in
+$(0, 1]$ everywhere. Consequently, for every $(m_1, y) \in \calM_1^+ \times \R^n$,
+the conditional law of $X^n$ given $(M_1 = m_1, Y^n = y)$ has density
+\begin{equation}\label{eq:post-density}
+p_{X^n \mid M_1, Y^n}(x \mid m_1, y)
+= \frac{\ind{A_{m_1}}(x)\, p_{X^n \mid Y^n}(x \mid y)}{p_{M_1 \mid Y^n}(m_1 \mid y)}
+= \frac{\ind{A_{m_1}}(x)\,\exp\!\left(\frac{y \cdot x}{\sigma_N^2} - \frac{1 + \sigma_N^{-2}}{2}\|x\|^2\right)}{Z_{m_1}(y)},
+\end{equation}
+where $Z_{m_1}(y) := \int_{A_{m_1}} \exp\!\left(\frac{y \cdot x}{\sigma_N^2} - \frac{1 + \sigma_N^{-2}}{2}\|x\|^2\right) dx \in (0, \infty)$.
+On $x \in A_{m_1}$, the first equality in~\eqref{eq:post-density} gives
+\begin{equation}\label{eq:log-post-decomp}
+-\ln p_{X^n \mid M_1, Y^n}(x \mid m_1, y)
+= -\ln p_{X^n \mid Y^n}(x \mid y) + \ln p_{M_1 \mid Y^n}(m_1 \mid y).
+\end{equation}
+Since $|\ln p_{X^n \mid Y^n}(X^n \mid Y^n)|$ grows at most quadratically in
+$(X^n, Y^n)$ (hence lies in $L^1(P_{X^n, Y^n})$) and
+$0 \le -\ln p_{M_1 \mid Y^n}(M_1 \mid Y^n)$ has finite expectation
+$\Hnat(M_1 \mid Y^n) \in [0, \ln |\calM_1|]$, both terms on the right-hand side
+of~\eqref{eq:log-post-decomp} are integrable. Moreover, by the second equality
+in~\eqref{eq:post-density}, completing the square shows that
+$p_{X^n \mid M_1, Y^n}(\cdot \mid m_1, y)$ is dominated by a constant multiple
+of a Gaussian density on $\R^n$, so all of its moments are finite and
+$h(X^n \mid M_1 = m_1, Y^n = y) \in (-\infty, \infty)$ is well-defined for every
+$(m_1, y) \in \calM_1^+ \times \R^n$. Taking expectations in
+\eqref{eq:log-post-decomp} yields the exact identity
+\[
+h(X^n \mid M_1, Y^n) = h(X^n \mid Y^n) - \Hnat(M_1 \mid Y^n).
+\]
+Since $h(X^n \mid Y^n) = \frac{n}{2}\ln(2\pi e \sigma_{X|Y}^2)$ and
+$\Hnat(M_1 \mid Y^n) \le \Hnat(M_1) \le n R_1 \ln 2$, we obtain
+\begin{equation}\label{eq:step1}
+\frac{1}{n} h(X^n \mid M_1, Y^n) \ge \frac{1}{2}\ln(2\pi e v_0).
+\end{equation}
+In addition, the triangle inequality and Jensen's inequality applied
+to~\eqref{eq:log-post-decomp} give
+\begin{equation}\label{eq:h-L1}
+\E\big[\,|h(X^n \mid M_1, Y^n = \cdot)|\,\big]
+\le \E\big[|\ln p_{X^n \mid Y^n}(X^n \mid Y^n)|\big] + \Hnat(M_1 \mid Y^n) < \infty,
+\end{equation}
+so $(m_1, y) \mapsto h(X^n \mid M_1 = m_1, Y^n = y)$ belongs to
+$L^1(P_{M_1, Y^n})$.
+
+\textbf{Step~2 (Lower bound on expected log-determinant of posterior covariance).}
+For each $(m_1, y) \in \calM_1^+ \times \R^n$, define the posterior mean and
+covariance
+\[
+T^n(m_1, y) := \E[X^n \mid M_1 = m_1, Y^n = y], \qquad
+\Sigma(m_1, y) := \Cov(X^n \mid M_1 = m_1, Y^n = y).
+\]
+Both are finite because $p_{X^n \mid M_1, Y^n}(\cdot \mid m_1, y)$ has Gaussian
+tail decay. Furthermore, $\Sigma(m_1, y) \succ 0$ everywhere: if
+$v^T \Sigma(m_1, y) v = \Var(v \cdot X^n \mid M_1 = m_1, Y^n = y) = 0$ for some
+$v \in \R^n \setminus \{0\}$, then $A_{m_1}$ would be contained up to a
+$\lambda_n$-null set in a hyperplane $\{x : v \cdot x = c\}$, contradicting
+$\lambda_n(A_{m_1}) > 0$. Applying the multivariate Gaussian maximum-entropy
+inequality pointwise to $(X^n \mid M_1 = m_1, Y^n = y)$ yields
+\begin{equation}\label{eq:pointwise-logdet}
+\ln \det \Sigma(m_1, y) \ge 2 h(X^n \mid M_1 = m_1, Y^n = y) - n\ln(2\pi e).
+\end{equation}
+On the other hand, applying $\ln u \le u$ to the positive eigenvalues of
+$\Sigma(m_1, y)$ gives
+\[
+\ln\det\Sigma(m_1, y) \le \Tr\Sigma(m_1, y),
+\]
+whose expectation satisfies
+\[
+\E\big[\Tr\Sigma(M_1, Y^n)\big]
+= \E\big[\|X^n - T^n(M_1, Y^n)\|^2\big]
+\le \E\big[\|X^n\|^2\big] = n < \infty.
+\]
+Combining this upper bound with~\eqref{eq:pointwise-logdet} and~\eqref{eq:h-L1}
+shows that $\ln\det\Sigma(M_1, Y^n) \in L^1(P_{M_1, Y^n})$, and in particular
+$\ln\det\Sigma(m_1, Y^n) \in L^1(P_{Y^n \mid M_1 = m_1})$ for every
+$m_1 \in \calM_1^+$. Averaging~\eqref{eq:pointwise-logdet} and substituting
+\eqref{eq:step1} yields
+\begin{equation}\label{eq:step2}
+\frac{1}{n}\E\big[\ln\det\Sigma(M_1, Y^n)\big]
+\ge \frac{2}{n} h(X^n \mid M_1, Y^n) - \ln(2\pi e)
+\ge \ln v_0.
+\end{equation}
+
+\textbf{Step~3 (Pythagorean MSE decomposition).}
+Write $T^n := T^n(M_1, Y^n)$. Since $T^n = \E[X^n \mid M_1, Y^n] \in L^2$ and
+$\Xhat^n = g(\tilde{f}_2(M_1, Y^n))$ is finite-valued (hence bounded) and
+$(M_1, Y^n)$-measurable, orthogonality in $L^2$ gives
+\[
+\frac{1}{n}\E\big[\|X^n - \Xhat^n\|^2\big]
+= \frac{1}{n}\E\big[\|X^n - T^n\|^2\big]
+  + \frac{1}{n}\E\big[\|T^n - \Xhat^n\|^2\big].
+\]
+For the first term, AM--GM on the eigenvalues of $\Sigma(M_1, Y^n) \succ 0$ and
+Jensen's inequality on $\exp$ (valid since $\ln\det\Sigma(M_1, Y^n) \in L^1$)
+give
+\begin{align*}
+\frac{1}{n}\E\big[\|X^n - T^n\|^2\big]
+&= \E\!\left[\frac{1}{n}\Tr\Sigma(M_1, Y^n)\right]
+ \ge \E\!\left[\big(\det\Sigma(M_1, Y^n)\big)^{1/n}\right]\\
+&\ge \exp\!\left(\frac{1}{n}\E\big[\ln\det\Sigma(M_1, Y^n)\big]\right)
+ \stackrel{\eqref{eq:step2}}{\ge} v_0.
+\end{align*}
+Therefore~\eqref{eq:gauss-mse} implies
+\begin{equation}\label{eq:step3}
+\frac{1}{n}\E\big[\|T^n - \Xhat^n\|^2\big] \le D_G - v_0.
+\end{equation}
+
+\textbf{Step~4 (Global exponential-family diffeomorphism and lower bound on $h(T^n)$).}
+Fix $m_1 \in \calM_1^+$ and define the log-partition function (cumulant
+generating function)
+\[
+\psi_{m_1}(\theta) := \ln \int_{A_{m_1}} \exp\!\left(\theta \cdot x - \frac{1 + \sigma_N^{-2}}{2}\|x\|^2\right) dx,
+\qquad \theta \in \R^n.
+\]
+For every radius $R > 0$ and every multi-index $\alpha \in \N_0^n$,
+\[
+\sup_{\|\theta\| \le R} |x^\alpha| \exp\!\left(\theta \cdot x - \frac{1 + \sigma_N^{-2}}{2}\|x\|^2\right)
+\le |x^\alpha| \exp\!\left(R\|x\| - \frac{1 + \sigma_N^{-2}}{2}\|x\|^2\right) \in L^1(\R^n).
+\]
+By dominated convergence, $\psi_{m_1} \in C^\infty(\R^n)$ and all partial
+derivatives may be passed under the integral sign. Comparing with
+\eqref{eq:post-density} gives
+\[
+\nabla_\theta \psi_{m_1}(\theta) = T^n(m_1, \sigma_N^2 \theta), \qquad
+\nabla_\theta^2 \psi_{m_1}(\theta) = \Sigma(m_1, \sigma_N^2 \theta) \succ 0.
+\]
+Define $\Phi_{m_1}(y) := T^n(m_1, y) = \nabla_\theta \psi_{m_1}(y/\sigma_N^2)$.
+For any distinct $y_1, y_2 \in \R^n$, setting $\theta_j := y_j/\sigma_N^2$ and
+$v := \theta_1 - \theta_2 \neq 0$, the fundamental theorem of calculus gives
+\[
+v \cdot \big(\Phi_{m_1}(y_1) - \Phi_{m_1}(y_2)\big)
+= \int_0^1 v^T \nabla_\theta^2 \psi_{m_1}\big(\theta_2 + t v\big)\, v \, dt > 0,
+\]
+because the integrand is continuous and strictly positive on $[0, 1]$. Thus
+$\Phi_{m_1} : \R^n \to \R^n$ is globally injective. By the chain rule, its
+Jacobian matrix is $D_y \Phi_{m_1}(y) = \sigma_N^{-2}\Sigma(m_1, y) \succ 0$,
+with determinant $\sigma_N^{-2n}\det\Sigma(m_1, y) > 0$ everywhere on $\R^n$.
+By the inverse function theorem, $\Omega_{m_1} := \Phi_{m_1}(\R^n)$ is an open
+subset of $\R^n$ and $\Phi_{m_1} : \R^n \to \Omega_{m_1}$ is a global $C^\infty$
+diffeomorphism.
+
+Conditional on $M_1 = m_1$, $Y^n = X^n + N^n$ with $N^n \sim \mathcal{N}(0, \sigma_N^2 I_n)$
+independent of $(X^n, M_1)$, so $Y^n \mid (M_1 = m_1)$ has smooth density
+$p_{Y^n \mid M_1}(y \mid m_1) \le (2\pi \sigma_N^2)^{-n/2}$ and finite second
+moment $\E[\|X^n\|^2 \mid M_1 = m_1] + n\sigma_N^2 < \infty$; hence
+$-\ln p_{Y^n \mid M_1}(Y^n \mid m_1)$ is bounded below by
+$\frac{n}{2}\ln(2\pi \sigma_N^2)$ and has finite expectation
+$h(Y^n \mid M_1 = m_1) \in (-\infty, \infty)$, so
+$\ln p_{Y^n \mid M_1}(Y^n \mid m_1) \in L^1(P_{Y^n \mid M_1 = m_1})$.
+By change of variables under the diffeomorphism $\Phi_{m_1}$, the conditional
+law of $T^n = \Phi_{m_1}(Y^n)$ given $M_1 = m_1$ is absolutely continuous with
+respect to $\lambda_n$, supported on $\Omega_{m_1}$, with density
+\[
+p_{T^n \mid M_1}(t \mid m_1)
+= \frac{p_{Y^n \mid M_1}(\Phi_{m_1}^{-1}(t) \mid m_1)}{\sigma_N^{-2n}\det\Sigma(m_1, \Phi_{m_1}^{-1}(t))},
+\qquad t \in \Omega_{m_1},
+\]
+and $0$ outside $\Omega_{m_1}$. Substituting $t = \Phi_{m_1}(y)$,
+\[
+-\ln p_{T^n \mid M_1}(\Phi_{m_1}(y) \mid m_1)
+= -\ln p_{Y^n \mid M_1}(y \mid m_1) + \ln\det\Sigma(m_1, y) - n\ln(\sigma_N^2).
+\]
+Since both $-\ln p_{Y^n \mid M_1}(Y^n \mid m_1)$ and $\ln\det\Sigma(m_1, Y^n)$
+belong to $L^1(P_{Y^n \mid M_1 = m_1})$, so does
+$-\ln p_{T^n \mid M_1}(T^n \mid m_1)$, and taking expectations yields the exact
+finite identity
+\begin{equation}\label{eq:cov-ent}
+h(T^n \mid M_1 = m_1)
+= h(Y^n \mid M_1 = m_1) + \E\big[\ln\det\Sigma(m_1, Y^n) \mid M_1 = m_1\big] - n\ln(\sigma_N^2).
+\end{equation}
+The marginal law of $T^n$ therefore has Lebesgue density
+$p_{T^n}(t) = \sum_{m_1 \in \calM_1^+} \Pr(M_1 = m_1)\, p_{T^n \mid M_1}(t \mid m_1)$.
+We check that $\ln p_{T^n}(T^n) \in L^1$:
+\begin{itemize}
+\item On the one hand, $p_{T^n}(t) \ge \Pr(M_1 = m_1)\, p_{T^n \mid M_1}(t \mid m_1)$
+  for every $m_1 \in \calM_1^+$, so
+  $(-\ln p_{T^n}(t))_+ \le (-\ln p_{T^n \mid M_1}(t \mid m_1))_+ - \ln \Pr(M_1 = m_1)$,
+  whence $\E[(-\ln p_{T^n}(T^n))_+] < \infty$.
+\item On the other hand, the function $u \mapsto (u\ln u)_+$ is convex on
+  $[0, \infty)$, so Jensen's inequality applied to the finite mixture
+  $p_{T^n}(t)$ yields
+  $(p_{T^n}(t)\ln p_{T^n}(t))_+ \le \sum_{m_1 \in \calM_1^+} \Pr(M_1 = m_1)(p_{T^n \mid M_1}(t \mid m_1)\ln p_{T^n \mid M_1}(t \mid m_1))_+$;
+  integrating over $\R^n$ gives $\E[(\ln p_{T^n}(T^n))_+] < \infty$.
+\end{itemize}
+Thus $h(T^n) \in (-\infty, \infty)$ is finite, and nonnegativity of relative
+entropy gives
+$h(T^n) - h(T^n \mid M_1) = \sum_{m_1 \in \calM_1^+} \Pr(M_1 = m_1)\DKL(p_{T^n \mid M_1}(\cdot \mid m_1) \,\|\, p_{T^n}) \ge 0$.
+Averaging~\eqref{eq:cov-ent} over $M_1$ therefore yields
+\begin{equation}\label{eq:step4-main}
+\frac{1}{n} h(T^n) \ge \frac{1}{n} h(Y^n \mid M_1) + \frac{1}{n}\E\big[\ln\det\Sigma(M_1, Y^n)\big] - \ln(\sigma_N^2).
+\end{equation}
+We now bound $\frac{1}{n} h(Y^n \mid M_1)$ from below in two ways:
+\begin{itemize}
+\item \emph{Elementary bound (without EPI):} Conditional on $M_1 = m_1$,
+  $Y^n = X^n + N^n$ with $N^n \perp X^n$, so conditioning on $X^n$ reduces
+  differential entropy:
+  $h(Y^n \mid M_1 = m_1) \ge h(Y^n \mid X^n, M_1 = m_1) = h(N^n) = \frac{n}{2}\ln(2\pi e \sigma_N^2)$.
+  Averaging over $M_1$ gives
+  \begin{equation}\label{eq:hY-basic}
+  \frac{1}{n} h(Y^n \mid M_1) \ge \frac{1}{2}\ln(2\pi e \sigma_N^2).
+  \end{equation}
+\item \emph{EPI-sharpened bound:} For each $m_1 \in \calM_1^+$, $X^n \mid (M_1 = m_1)$
+  has finite differential entropy
+  $h(X^n \mid M_1 = m_1) = \E[-\ln p_{X^n}(X^n) \mid M_1 = m_1] + \ln \Pr(M_1 = m_1)$,
+  and $N^n \sim \mathcal{N}(0, \sigma_N^2 I_n)$ is independent of $(X^n, M_1)$.
+  By Shannon's entropy power inequality~\cite{Shannon48,Stam59},
+  \[
+  \frac{1}{n} h(Y^n \mid M_1 = m_1)
+  \ge \frac{1}{2}\ln\!\left(\exp\!\left(\frac{2}{n}h(X^n \mid M_1 = m_1)\right) + 2\pi e \sigma_N^2\right).
+  \]
+  Since $t \mapsto \frac{1}{2}\ln(e^t + c)$ is convex and strictly increasing
+  for $c = 2\pi e \sigma_N^2 > 0$, Jensen's inequality over $M_1$ combined with
+  $\frac{1}{n}h(X^n \mid M_1) = \frac{1}{n}h(X^n) - \frac{1}{n}\Hnat(M_1) \ge \frac{1}{2}\ln(2\pi e \cdot 2^{-2 R_1})$
+  yields
+  \begin{equation}\label{eq:hY-epi}
+  \frac{1}{n} h(Y^n \mid M_1) \ge \frac{1}{2}\ln\!\big(2\pi e (\sigma_N^2 + 2^{-2 R_1})\big).
+  \end{equation}
+\end{itemize}
+Moreover, because $T^n$ has a Lebesgue density whereas $\Xhat^n$ takes values in
+the finite set $\calC_2 := g(\calM_2) \subset \R^n$, we have
+$\Pr(T^n \in \calC_2) = 0$, so $\|T^n - \Xhat^n\|^2 > 0$ almost surely. Hence
+$\E[\|T^n - \Xhat^n\|^2] > 0$, and~\eqref{eq:step3} immediately implies
+$D_G > v_0$.
+
+\textbf{Step~5 (Lower bound on $R_2$).}
+Let $\calC_2^+ := \{c \in \calC_2 : \Pr(\Xhat^n = c) > 0\}$. Because $T^n$ has
+density $p_{T^n}$, for each $c \in \calC_2^+$ the conditional distribution
+$P_{T^n \mid \Xhat^n = c}$ is dominated by $P_{T^n}$ and therefore has a
+Lebesgue density $p_{T^n \mid \Xhat^n}(\cdot \mid c)$ satisfying
+$r_c(t) := \frac{\Pr(\Xhat^n = c)\,p_{T^n \mid \Xhat^n}(t \mid c)}{p_{T^n}(t)} \in [0, 1]$
+for $P_{T^n}$-a.e.\ $t$, with $\sum_{c \in \calC_2^+} r_c(t) = 1$. On
+$\{p_{T^n \mid \Xhat^n}(t \mid c) > 0\}$,
+\[
+\ln p_{T^n \mid \Xhat^n}(t \mid c) = \ln p_{T^n}(t) - \ln\Pr(\Xhat^n = c) + \ln r_c(t).
+\]
+Since $\ln p_{T^n}(T^n) \in L^1$, $-\ln\Pr(\Xhat^n = c)$ is bounded over finite
+$\calC_2^+$, and
+\[
+\sum_{c \in \calC_2^+} \int_{\R^n} p_{T^n}(t)\, r_c(t)\big(-\ln r_c(t)\big)\, dt
+= \Hnat(\Xhat^n \mid T^n) \in \big[0, \ln |\calC_2^+|\big],
+\]
+each $h(T^n \mid \Xhat^n = c)$ is finite and averaging yields
+\begin{equation}\label{eq:step5-mi}
+h(T^n) - h(T^n \mid \Xhat^n)
+= \Hnat(\Xhat^n) - \Hnat(\Xhat^n \mid T^n)
+\le \Hnat(\Xhat^n) \le \Hnat(M_2) \le n R_2 \ln 2.
+\end{equation}
+For each $c \in \calC_2^+$, set
+$s_c := \frac{1}{n}\E[\|T^n - c\|^2 \mid \Xhat^n = c]$. Since
+$p_{T^n \mid \Xhat^n}(\cdot \mid c)$ is a Lebesgue density with finite second
+moment, $0 < s_c < \infty$. Comparing $p_{T^n \mid \Xhat^n}(\cdot \mid c)$ to
+the isotropic Gaussian density $\varphi_c$ of $\mathcal{N}(c, s_c I_n)$ via
+$\DKL(p_{T^n \mid \Xhat^n}(\cdot \mid c) \,\|\, \varphi_c) \ge 0$ gives
+\[
+h(T^n \mid \Xhat^n = c)
+\le -\int_{\R^n} p_{T^n \mid \Xhat^n}(t \mid c)\ln\varphi_c(t)\, dt
+= \frac{n}{2}\ln(2\pi e s_c).
+\]
+Averaging over $c \in \calC_2^+$ and applying Jensen's inequality to concave
+$\ln$ yields
+\begin{equation}\label{eq:step5-cond}
+\frac{1}{n}h(T^n \mid \Xhat^n)
+\le \frac{1}{2}\ln\!\left(2\pi e \cdot \frac{1}{n}\E\big[\|T^n - \Xhat^n\|^2\big]\right)
+\stackrel{\eqref{eq:step3}}{\le} \frac{1}{2}\ln\!\big(2\pi e(D_G - v_0)\big).
+\end{equation}
+Combining~\eqref{eq:step2}, \eqref{eq:step4-main}, \eqref{eq:hY-basic},
+\eqref{eq:step5-mi}, and~\eqref{eq:step5-cond} gives
+\[
+R_2 \ln 2
+\ge \frac{1}{2}\ln(2\pi e \sigma_N^2) + \ln v_0 - \ln(\sigma_N^2)
+    - \frac{1}{2}\ln\!\big(2\pi e(D_G - v_0)\big)
+= \frac{1}{2}\ln \frac{v_0^2}{\sigma_N^2 (D_G - v_0)},
+\]
+which divides by $\ln 2$ to give~\eqref{eq:conv-basic}. Replacing
+\eqref{eq:hY-basic} by~\eqref{eq:hY-epi} adds
+$\frac{1}{2}\log_2(1 + \sigma_N^{-2} 2^{-2 R_1})$, yielding~\eqref{eq:conv-epi}.
+\end{IEEEproof}
+
+\begin{remark}[Geometric intuition]
+Why does $R_2$ blow up as $R_1 \downarrow \RWZ(D_G)$? Approaching the
+Wyner--Ziv rate forces the conditional error $\|X^n - T^n\|^2/n$ close to its
+floor $v_0$, leaving virtually no MSE budget ($D_G - v_0 \to 0$) for the second
+hop to quantize the continuous posterior mean $T^n = \E[X^n \mid M_1, Y^n]$.
+One might hope that a clever encoder $M_1 = \tilde{f}_1(X^n)$ could collapse
+$T^n(m_1, Y^n)$ into a low-volume or discrete set so that $T^n$ becomes cheap
+to compress. Step~4 rules out any such collapse: because $Y^n = X^n + N^n$ adds
+independent Gaussian noise, $T^n(m_1, y)$ is the mean-parameter map of an
+exponential family whose Jacobian is proportional to the posterior covariance
+$\Sigma(m_1, y)$. Keeping the rate $R_1$ bounded keeps $\ln\det\Sigma$ bounded
+below, which simultaneously forces the volume element of $T^n$---and hence its
+differential entropy $h(T^n)$---away from $-\infty$.
+\end{remark}
+
+\section{Finite-Alphabet Pullback and Unbounded-Gap Disproof}\label{sec:finite}
+
+We now lift Theorem~\ref{thm:gauss-conv} to finite-alphabet discrete memoryless
+sources via coordinatewise quantization, proving that $\Rout$ is strictly loose
+with an unbounded gap in $R_2$.
+
+\subsection{Uniform Truncated Grid: Purely Analytical Disproof}\label{sec:analytical}
+
+Fix the continuous jointly Gaussian pair $(X_G, Y_G)$ with
+$X_G \sim \mathcal{N}(0, 1)$, $N \sim \mathcal{N}(0, 1)$ independent
+($\sigma_N = 1$, $\sigma_{X|Y}^2 = \frac{1}{2}$), $Y_G := X_G + N$, and
+independent auxiliary noise $W \sim \mathcal{N}(0, \frac{1}{2})$. For this
+continuous benchmark, $U_G = X_G + W$ and
+$\Xhat_G = \frac{1}{2}U_G + \frac{1}{4}Y_G$ achieve $D_{\mathrm{cont}} = \frac{1}{4}$,
+$R_{1,\mathrm{cont}} = \frac{1}{2}$~bit, and
+$R_{2,\mathrm{cont}} = \frac{1}{2}\log_2 6 \approx 1.29248$~bits.
+
+For any grid spacing $\Delta > 0$ and integer $M \ge 1$ (with truncation
+$L := M\Delta$ and alphabet size $K := 2M + 1$), define the uniform grid
+$\calG_\Delta := \{-M\Delta, (-M+1)\Delta, \dots, M\Delta\}$ and the
+nearest-neighbor quantizer $Q_\Delta : \R \to \calG_\Delta$ (breaking
+half-integer ties deterministically, e.g., rounding toward $+\infty$). Clearly
+$Q_\Delta$ is Borel measurable. Define the finite-alphabet DMS
+\[
+(X_\Delta, Y_\Delta) := \big(Q_\Delta(X_G),\, Q_\Delta(Y_G)\big) \sim P_\Delta
+\quad \text{on } \calG_\Delta \times \calG_\Delta,
+\]
+with squared-error distortion $d_\Delta(x, \xhat) := (x - \xhat)^2$ on
+$\calG_\Delta \times \calG_\Delta$.
+
+For any secondary grid spacing $\delta > 0$ and integer $M_\delta \ge 1$
+($L_\delta := M_\delta \delta$), define the finite-alphabet outer-bound witness
+\begin{equation}\label{eq:finite-witness}
+U_{\Delta,\delta} := Q_\delta(X_\Delta + W), \qquad
+\Xhat_{\Delta,\delta} := Q_\Delta\!\left(\frac{1}{2}U_{\Delta,\delta} + \frac{1}{4}Y_\Delta\right),
+\end{equation}
+and set
+\[
+D_\Delta(\delta) := \E\big[(X_\Delta - \Xhat_{\Delta,\delta})^2\big], \qquad
+R_1^*(\delta) := I(X_\Delta; U_{\Delta,\delta} \mid Y_\Delta), \qquad
+R_2^*(\delta) := I(X_\Delta, Y_\Delta; \Xhat_{\Delta,\delta}).
+\]
+
+\begin{theorem}[Strict suboptimality and unbounded rate gap on finite alphabets]\label{thm:finite}
+For every $\Delta > 0$, $M \ge 1$, $\delta > 0$, and $M_\delta \ge 1$, the pair
+$(R_1^*(\delta), R_2^*(\delta))$ belongs to
+$\Rout(P_\Delta, d_\Delta, D_\Delta(\delta))$. Moreover:
+\begin{enumerate}
+\item \emph{(Unbounded rate gap)} Taking $L = M\Delta = \Delta^{-1}$ (with
+  $M = \lceil \Delta^{-2}\rceil$) and choosing $\delta > 0$ sufficiently small
+  (with $L_\delta$ sufficiently large) as $\Delta \to 0$, every pair
+  $(R_1^*(\delta), R_2) \in \Rop(P_\Delta, d_\Delta, D_\Delta(\delta))$ must
+  satisfy
+  \begin{equation}\label{eq:unbounded-gap}
+  R_2 - R_2^*(\delta)
+  \ge \frac{1}{2}\log_2\!\left(\frac{1}{\Delta}\right) - \frac{1}{2}\log_2\!\big(6(22 + 3\sqrt{2})\big) - o(1)
+  \xrightarrow[\Delta \to 0]{} +\infty.
+  \end{equation}
+  In particular, for every $B > 0$ there exists a finite-alphabet DMS
+  $(P_\Delta, d_\Delta, D)$ and a rate pair $(R_1^*, R_2^*) \in \Rout(P_\Delta, d_\Delta, D)$
+  such that $(R_1^*, R_2^* + B) \notin \Rop(P_\Delta, d_\Delta, D)$.
+\item \emph{(Explicit zero-quadrature disproof)} At $\Delta = 5 \times 10^{-3}$
+  and $L = 9.0$ ($M = 1800$, alphabet size $K = 3601$), for sufficiently small
+  finite $\delta > 0$, $(R_1^*(\delta), R_2^*(\delta)) \in \Rout(P_\Delta, d_\Delta, D_\Delta(\delta))$
+  satisfies $R_2^*(\delta) \le 1.29533$~bits, whereas every operationally
+  achievable $(R_1^*(\delta), R_2) \in \Rop(P_\Delta, d_\Delta, D_\Delta(\delta))$
+  requires $R_2 \ge 1.45337$~bits by the elementary bound~\eqref{eq:conv-basic}
+  (a strict gap exceeding $0.158$~bits without EPI, and $R_2 \ge 1.74458$~bits,
+  a gap exceeding $0.449$~bits, with~\eqref{eq:conv-epi}).
+\end{enumerate}
+\end{theorem}
+
+\begin{IEEEproof}
+\emph{Validity of the witness.} Since $W \perp (X_G, Y_G)$ and
+$(X_\Delta, Y_\Delta) = (Q_\Delta(X_G), Q_\Delta(Y_G))$, we have
+$W \perp (X_\Delta, Y_\Delta)$. Because $U_{\Delta,\delta} = Q_\delta(X_\Delta + W)$
+is a function of $(X_\Delta, W)$, the Markov chain
+$U_{\Delta,\delta} - X_\Delta - Y_\Delta$ holds identically. Because
+$\Xhat_{\Delta,\delta}$ is a deterministic function of
+$(U_{\Delta,\delta}, Y_\Delta)$, the Markov chain
+$X_\Delta - (U_{\Delta,\delta}, Y_\Delta) - \Xhat_{\Delta,\delta}$ holds
+identically. Thus $(R_1^*(\delta), R_2^*(\delta)) \in \Rout(P_\Delta, d_\Delta, D_\Delta(\delta))$.
+
+\emph{Explicit analytical bounds.} For $Z \sim \mathcal{N}(0, \sigma^2)$ and
+$L > 0$, integration by parts gives the exact tail functional
+\[
+T(\sigma, L) := \E\big[Z^2 \ind{|Z| > L}\big]
+= 2\sigma^2\left(\frac{L}{\sigma}\phi\!\left(\frac{L}{\sigma}\right) + 1 - \Phi\!\left(\frac{L}{\sigma}\right)\right).
+\]
+Set $Z_{\mathrm{hat}} := \frac{1}{2}(X_\Delta + W) + \frac{1}{4}Y_\Delta$ and
+$\Xhat_\Delta^{(\infty)} := Q_\Delta(Z_{\mathrm{hat}})$.
+\begin{enumerate}
+\item \emph{Quantization $L^2$ errors:} For any $z \in \R$,
+  $|z - Q_\Delta(z)| \le \Delta/2$ on $\{|z| \le L\}$ and
+  $|z - Q_\Delta(z)| = |z| - L \le |z|$ on $\{|z| > L\}$. Hence
+  \begin{align*}
+  \eta_X &:= \|X_G - X_\Delta\|_{L^2} \le \sqrt{\tfrac{\Delta^2}{4} + T(1, L)},\\
+  \eta_Y &:= \|Y_G - Y_\Delta\|_{L^2} \le \sqrt{\tfrac{\Delta^2}{4} + T(\sqrt{2}, L)}.
+  \end{align*}
+  Moreover, $|X_\Delta|, |Y_\Delta| \le L$ implies
+  $|Z_{\mathrm{hat}}| \le \frac{3}{4}L + \frac{1}{2}|W|$, so
+  $\{|Z_{\mathrm{hat}}| > L\} \subseteq \{|W| > L/2\}$ and on this event
+  $(|Z_{\mathrm{hat}}| - L)^2 \le (\frac{1}{2}|W| - \frac{1}{4}L)^2 \le \frac{1}{4}W^2$.
+  Therefore
+  \[
+  \eta_{\Xhat} := \|Z_{\mathrm{hat}} - \Xhat_\Delta^{(\infty)}\|_{L^2}
+  \le \sqrt{\tfrac{\Delta^2}{4} + \tfrac{1}{4} T(1/\sqrt{2}, L/2)}.
+  \]
+\item \emph{Uniform upper bound on $R_1^*(\delta)$:} By data processing,
+  translation invariance, Gaussian maximum entropy conditional on
+  $Y_\Delta = y$, Jensen's inequality on $\log_2$, and independence of
+  $W \sim \mathcal{N}(0, \frac{1}{2})$ from $(X_\Delta, Y_\Delta)$,
+  \begin{align*}
+  R_1^*(\delta)
+  &\le I(X_\Delta; X_\Delta + W \mid Y_\Delta)
+   = h_2^{\mathrm{diff}}(X_\Delta + W \mid Y_\Delta) - h_2^{\mathrm{diff}}(W)\\
+  &\le \frac{1}{2}\log_2\!\left(\frac{\E\big[(X_\Delta - \frac{1}{2}Y_\Delta + W)^2\big]}{1/2}\right)
+   = \frac{1}{2}\log_2\!\left(1 + 2\,\E\!\left[\left(X_\Delta - \frac{1}{2}Y_\Delta\right)^2\right]\right),
+  \end{align*}
+  where $h_2^{\mathrm{diff}}(\cdot) := h(\cdot)/\ln 2$ denotes differential
+  entropy in bits. Since
+  $X_G - \frac{1}{2}Y_G = \frac{1}{2}(X_G - N) \sim \mathcal{N}(0, \frac{1}{2})$
+  has $L^2$-norm $1/\sqrt{2}$, Minkowski's inequality gives
+  \begin{equation}\label{eq:R1-ub}
+  R_1^*(\delta) \le \frac{1}{2}\log_2\!\left(1 + 2\left(\frac{1}{\sqrt{2}} + \eta_X + \frac{1}{2}\eta_Y\right)^2\right) =: R_1^{\mathrm{ub}},
+  \end{equation}
+  uniformly in $(\delta, L_\delta)$.
+\item \emph{Limit $\delta \to 0^+, L_\delta \to \infty$ at fixed $(\Delta, L)$:}
+  As $\delta \to 0^+$ with $L_\delta \to \infty$, $U_{\Delta,\delta} \to X_\Delta + W$
+  pointwise, so $\frac{1}{2}U_{\Delta,\delta} + \frac{1}{4}Y_\Delta \to Z_{\mathrm{hat}}$
+  pointwise. The discontinuity set $\calD_\Delta$ of $Q_\Delta$ is finite
+  (the $2M$ midpoints $\{(m + \frac{1}{2})\Delta\}_{m=-M}^{M-1}$). Conditional
+  on $(X_\Delta, Y_\Delta)$, $Z_{\mathrm{hat}}$ is Gaussian with variance
+  $\frac{1}{8} > 0$, so $\Pr(Z_{\mathrm{hat}} \in \calD_\Delta) = 0$. On the
+  probability-$1$ event $\{Z_{\mathrm{hat}} \notin \calD_\Delta\}$, $Q_\Delta$
+  is locally constant at $Z_{\mathrm{hat}}$, hence
+  $\Xhat_{\Delta,\delta} \to \Xhat_\Delta^{(\infty)}$ almost surely. Because
+  $(X_\Delta, Y_\Delta, \Xhat_{\Delta,\delta})$ takes values in the finite set
+  $\calG_\Delta^3$, its joint PMF converges to that of
+  $(X_\Delta, Y_\Delta, \Xhat_\Delta^{(\infty)})$, whence
+  \[
+  D_\Delta(\delta) \to D_\Delta^{(\infty)} := \E\big[(X_\Delta - \Xhat_\Delta^{(\infty)})^2\big], \qquad
+  R_2^*(\delta) \to I(X_\Delta, Y_\Delta; \Xhat_\Delta^{(\infty)}).
+  \]
+\item \emph{Upper bound on $D_\Delta^{(\infty)}$:} Expanding using
+  $Y_G = X_G + N$ and $Z_{\mathrm{hat}} = \frac{1}{2}X_\Delta + \frac{1}{2}W + \frac{1}{4}Y_\Delta$
+  gives the exact algebraic identity
+  \[
+  X_\Delta - \Xhat_\Delta^{(\infty)}
+  = \left(\frac{1}{4}X_G - \frac{1}{4}N - \frac{1}{2}W\right)
+    + \frac{1}{2}(X_\Delta - X_G) - \frac{1}{4}(Y_\Delta - Y_G)
+    + (Z_{\mathrm{hat}} - \Xhat_\Delta^{(\infty)}).
+  \]
+  Since $\frac{1}{4}X_G - \frac{1}{4}N - \frac{1}{2}W \sim \mathcal{N}(0, \frac{1}{4})$
+  has $L^2$-norm $\frac{1}{2}$, Minkowski's inequality gives
+  \begin{equation}\label{eq:D-ub}
+  \sqrt{D_\Delta^{(\infty)}} \le \frac{1}{2} + \frac{1}{2}\eta_X + \frac{1}{4}\eta_Y + \eta_{\Xhat} =: \sqrt{D_\Delta^{\mathrm{ub}}}.
+  \end{equation}
+\item \emph{Upper bound on $I(X_\Delta, Y_\Delta; \Xhat_\Delta^{(\infty)})$:}
+  By data processing and Gaussian maximum entropy, with
+  $\Var(\frac{1}{2}W) = \frac{1}{8}$ and
+  $\|\frac{1}{2}X_G + \frac{1}{4}Y_G\|_{L^2} = \|\frac{3}{4}X_G + \frac{1}{4}N\|_{L^2} = \sqrt{5/8}$,
+  \begin{align}\label{eq:R2-ub}
+  I(X_\Delta, Y_\Delta; \Xhat_\Delta^{(\infty)})
+  &\le I(X_\Delta, Y_\Delta; Z_{\mathrm{hat}})
+   = h_2^{\mathrm{diff}}(Z_{\mathrm{hat}}) - h_2^{\mathrm{diff}}\!\left(\tfrac{1}{2}W\right)\nonumber\\
+  &\le \frac{1}{2}\log_2\!\left(1 + 8\left(\sqrt{\frac{5}{8}} + \frac{1}{2}\eta_X + \frac{1}{4}\eta_Y\right)^2\right) =: R_2^{\mathrm{ub}}.
+  \end{align}
+\item \emph{Operational pullback:} Suppose
+  $(R_1^*(\delta), R_2) \in \Rop(P_\Delta, d_\Delta, D_\Delta(\delta))$. For
+  any $\varepsilon > 0$, Definition~\ref{def:op} yields $n \ge 1$ and
+  deterministic maps $(\mathrm{enc}_1, \mathrm{enc}_2, \mathrm{dec})$ with
+  $|\calM_1| \le 2^{n(R_1^*(\delta) + \varepsilon)}$,
+  $|\calM_2| \le 2^{n(R_2 + \varepsilon)}$, and
+  $\frac{1}{n}\E[\|X_\Delta^n - \Xhat^n\|^2] \le D_\Delta(\delta) + \varepsilon$.
+  Composing with coordinatewise $Q_\Delta$ defines Borel-measurable maps
+  $\tilde{f}_1(x^n) := \mathrm{enc}_1(Q_\Delta(x_1),\dots,Q_\Delta(x_n))$ and
+  $\tilde{f}_2(m_1, y^n) := \mathrm{enc}_2(m_1, (Q_\Delta(y_1),\dots,Q_\Delta(y_n)))$
+  on the continuous Gaussian source $(X_G^n, Y_G^n)$ with identical message
+  cardinalities and, by Minkowski's inequality, Gaussian MSE at most
+  $D_G(\delta, \varepsilon) := \big(\sqrt{D_\Delta(\delta) + \varepsilon} + \eta_X\big)^2$.
+  Set $v_0(\delta, \varepsilon) := \frac{1}{2} 2^{-2(R_1^*(\delta) + \varepsilon)}$.
+  By Theorem~\ref{thm:gauss-conv} (with $\sigma_N = 1$), for every
+  $\varepsilon > 0$ we have $D_G(\delta, \varepsilon) > v_0(\delta, \varepsilon)$
+  and
+  \[
+  R_2 + \varepsilon \ge \frac{1}{2}\log_2 \frac{v_0(\delta, \varepsilon)^2}{D_G(\delta, \varepsilon) - v_0(\delta, \varepsilon)}.
+  \]
+  If $D_G(\delta, 0) \le v_0(\delta, 0)$, then letting $\varepsilon \to 0^+$
+  drives $D_G(\delta, \varepsilon) - v_0(\delta, \varepsilon) \downarrow 0^+$,
+  forcing $R_2 = +\infty$, a contradiction. Otherwise
+  $D_G(\delta, 0) > v_0(\delta, 0)$, and letting $\varepsilon \to 0^+$ gives
+  \begin{equation}\label{eq:pullback-lb}
+  R_2 \ge \frac{1}{2}\log_2 \frac{v_0(\delta, 0)^2}{D_G(\delta, 0) - v_0(\delta, 0)}.
+  \end{equation}
+  Setting $v_0^{\mathrm{lb}} := \frac{1}{2} 2^{-2 R_1^{\mathrm{ub}}} \le v_0(\delta, 0)$
+  and $D_G^{\mathrm{ub}} := (\sqrt{D_\Delta^{\mathrm{ub}}} + \eta_X)^2$, since
+  $v \mapsto v^2 / (D - v)$ is strictly increasing on $(0, D)$ and
+  $D \mapsto v^2 / (D - v)$ is strictly decreasing on $(v, \infty)$, whenever
+  $D_G^{\mathrm{ub}} > v_0^{\mathrm{lb}}$ and $\delta > 0$ is small enough that
+  $D_G(\delta, 0) \le D_G^{\mathrm{ub}} + \gamma$ and
+  $R_2^*(\delta) \le R_2^{\mathrm{ub}} + \gamma$ (for arbitrarily small
+  $\gamma > 0$), we obtain
+  \begin{equation}\label{eq:finite-lb}
+  R_2 \ge \frac{1}{2}\log_2 \frac{(v_0^{\mathrm{lb}})^2}{D_G^{\mathrm{ub}} - v_0^{\mathrm{lb}} + \gamma}
+  \end{equation}
+  (with the same conclusion holding a fortiori if $D_G(\delta, 0) \le v_0^{\mathrm{lb}} \le v_0(\delta, 0)$,
+  which is impossible).
+\end{enumerate}
+
+\emph{Proof of Part~1.} Take $L = \Delta^{-1}$ (with $M = \lceil \Delta^{-2}\rceil$).
+Because $T(\sigma, \Delta^{-1})$ decays super-polynomially as $\Delta \to 0$,
+$\eta_X, \eta_Y, \eta_{\Xhat} = \frac{\Delta}{2} + o(\Delta)$. Substituting
+into~\eqref{eq:R1-ub}--\eqref{eq:R2-ub} yields
+\begin{align*}
+\sqrt{D_G^{\mathrm{ub}}} &= \frac{1}{2} + \frac{3}{2}\eta_X + \frac{1}{4}\eta_Y + \eta_{\Xhat}
+ = \frac{1}{2} + \frac{11}{8}\Delta + o(\Delta)
+ \implies D_G^{\mathrm{ub}} = \frac{1}{4} + \frac{11}{8}\Delta + o(\Delta),\\
+2^{2 R_1^{\mathrm{ub}}} &= 1 + 2\left(\frac{1}{\sqrt{2}} + \frac{3}{4}\Delta + o(\Delta)\right)^2
+ = 2 + \frac{3}{\sqrt{2}}\Delta + o(\Delta)
+ \implies v_0^{\mathrm{lb}} = \frac{1}{4} - \frac{3\sqrt{2}}{16}\Delta + o(\Delta),
+\end{align*}
+so $D_G^{\mathrm{ub}} - v_0^{\mathrm{lb}} = \left(\frac{11}{8} + \frac{3\sqrt{2}}{16}\right)\Delta + o(\Delta)$
+and $(v_0^{\mathrm{lb}})^2 = \frac{1}{16} + O(\Delta)$. Meanwhile
+$R_2^{\mathrm{ub}} = \frac{1}{2}\log_2 6 + O(\Delta)$. Choosing $\delta$ small
+enough that $\gamma = o(\Delta)$, \eqref{eq:finite-lb} gives
+\[
+R_2 - R_2^*(\delta)
+\ge \frac{1}{2}\log_2 \frac{1/16}{\big(\frac{11}{8} + \frac{3\sqrt{2}}{16}\big)\Delta} - \frac{1}{2}\log_2 6 - o(1)
+= \frac{1}{2}\log_2\!\left(\frac{1}{\Delta}\right) - \frac{1}{2}\log_2\!\big(6(22 + 3\sqrt{2})\big) - o(1),
+\]
+proving~\eqref{eq:unbounded-gap}.
+
+\emph{Proof of Part~2.} Evaluating the closed-form expressions
+\eqref{eq:R1-ub}--\eqref{eq:R2-ub} and~\eqref{eq:finite-lb} (with $\gamma \to 0$)
+at $\Delta = 5 \times 10^{-3}$ and $L = 9.0$ ($M = 1800$, $K = 3601$) gives
+$\eta_X \le 2.50000 \times 10^{-3}$, $\eta_Y \le 2.50000 \times 10^{-3}$,
+$\eta_{\Xhat} \le 2.50000 \times 10^{-3}$ (all Gaussian tail terms $T(\cdot)$
+are below $10^{-10}$), whence $R_1^{\mathrm{ub}} \le 0.50383$,
+$D_G^{\mathrm{ub}} \le 0.25692$, $v_0^{\mathrm{lb}} \ge 0.24868$,
+$D_G^{\mathrm{ub}} - v_0^{\mathrm{lb}} \le 0.00825$,
+$R_2^{\mathrm{ub}} \le 1.29533$~bits, and
+\[
+\frac{1}{2}\log_2\frac{(v_0^{\mathrm{lb}})^2}{D_G^{\mathrm{ub}} - v_0^{\mathrm{lb}}} \ge 1.45337\text{ bits},
+\]
+leaving a strict contradiction margin of $+0.15804$~bits (and $+0.44925$~bits
+using~\eqref{eq:conv-epi}, which adds
+$\frac{1}{2}\log_2(1 + 2^{-2 R_1^{\mathrm{ub}}}) \ge 0.29121$~bits). Choosing
+$\delta > 0$ sufficiently small preserves the strict inequality.
+\end{IEEEproof}
+
+Table~\ref{tab:analytical} records the purely analytical bounds across grid
+spacings $\Delta \in [10^{-4}, 10^{-2}]$, reproduced by
+\texttt{verify\_analytical\_constants.py} in the public repository.
+
+\begin{table}[t]
+\centering
+\caption{Purely analytical (zero-quadrature) bounds from Theorem~\ref{thm:finite} for $\sigma_N = 1$, $D_{\mathrm{cont}} = 1/4$. All rates in bits.}
+\label{tab:analytical}
+\begin{tabular}{ccccccccc}
+\toprule
+$\Delta$ & $L$ & $K$ & $R_1^{\mathrm{ub}}$ & $D_G^{\mathrm{ub}} - v_0^{\mathrm{lb}}$ & $R_2^{\mathrm{ub}}$ & $R_2^{\mathrm{basic}}$ & Gap (basic) & Gap (EPI)\\
+\midrule
+$10^{-2}$ & $8.0$ & $1{,}601$ & $0.50770$ & $0.01663$ & $1.29821$ & $0.93971$ & $-0.35851$ & $-0.06858$\\
+$5\times 10^{-3}$ & $9.0$ & $3{,}601$ & $0.50383$ & $0.00825$ & $1.29533$ & $1.45337$ & $+0.15804$ & $+0.44925$\\
+$2\times 10^{-3}$ & $10.0$ & $10{,}001$ & $0.50153$ & $0.00329$ & $1.29362$ & $2.12136$ & $+0.82774$ & $+1.11971$\\
+$10^{-3}$ & $10.0$ & $20{,}001$ & $0.50077$ & $0.00164$ & $1.29305$ & $2.62364$ & $+1.33059$ & $+1.62281$\\
+$5\times 10^{-4}$ & $11.0$ & $44{,}001$ & $0.50038$ & $0.00082$ & $1.29277$ & $3.12482$ & $+1.83205$ & $+2.12441$\\
+$10^{-4}$ & $12.0$ & $240{,}001$ & $0.50008$ & $0.00016$ & $1.29254$ & $4.28671$ & $+2.99417$ & $+3.28662$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Smaller-Alphabet Refinement via Lloyd--Max Quantization}\label{sec:lloydmax}
+
+While Part~2 of Theorem~\ref{thm:finite} prioritizes a purely analytical proof
+with zero numerical integration, replacing the uniform grid by a $K$-level
+Lloyd--Max MSE-optimal scalar quantizer~\cite{Max60,Lloyd82} for
+$X_G \sim \mathcal{N}(0, 1)$ (and scaled bins for $Y_G, U_G, \Xhat_G$), while
+evaluating $P_\Delta$ via $80$-point Gauss--Legendre quadrature and computing
+$(R_1^*, R_2^*, D_\Delta)$ directly for the exact finite-alphabet witness
+(via \texttt{lloyd\_max\_counterexample.py}), reduces the alphabet size needed
+to observe a positive gap by more than an order of magnitude. As summarized in
+Table~\ref{tab:lloydmax}, a strict separation already appears at $K = 96$ with
+the EPI-sharpened converse~\eqref{eq:conv-epi} (gap $+0.05205$~bits at
+$\sigma_N = 1.2$, $D_{\mathrm{cont}}/\sigma_{X|Y}^2 = 0.78$) and at $K = 200$
+with the elementary converse~\eqref{eq:conv-basic} (gap $+0.23966$~bits at
+$\sigma_N = 1.5$, $D_{\mathrm{cont}}/\sigma_{X|Y}^2 = 0.84$). We emphasize
+that Table~\ref{tab:lloydmax} is supporting numerical evidence (using floating-point
+quadrature), whereas Theorem~\ref{thm:finite} is purely analytical.
+
+\begin{table}[t]
+\centering
+\caption{Lloyd--Max quantized Gaussian counterexample search ($80$-point Gauss--Legendre quadrature). All rates in bits.}
+\label{tab:lloydmax}
+\begin{tabular}{ccccccc}
+\toprule
+$K$ & $\eta_X$ & Best Basic Gap & $(\sigma_N, D/\sigma_{X|Y}^2)$ & Best EPI Gap & $(\sigma_N, D/\sigma_{X|Y}^2)$ & $(R_2^{\mathrm{out}}, R_2^{\mathrm{EPI}})$\\
+\midrule
+$64$  & $0.03746$ & $-0.43200$ & $(1.5, 0.84)$ & $-0.17722$ & $(1.2, 0.78)$ & $(1.2226, 1.0454)$\\
+$80$  & $0.03169$ & $-0.30895$ & $(1.5, 0.84)$ & $-0.05307$ & $(1.2, 0.78)$ & $(1.2241, 1.1710)$\\
+$96$  & $0.02749$ & $-0.20450$ & $(1.5, 0.84)$ & $\mathbf{+0.05205}$ & $(1.2, 0.78)$ & $(1.2254, 1.2774)$\\
+$128$ & $0.02178$ & $-0.03392$ & $(1.5, 0.84)$ & $\mathbf{+0.22347}$ & $(1.2, 0.78)$ & $(1.2269, 1.4504)$\\
+$200$ & $0.01498$ & $\mathbf{+0.23966}$ & $(1.5, 0.84)$ & $\mathbf{+0.49887}$ & $(1.2, 0.78)$ & $(1.2277, 1.7265)$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Binary Erasure Side Information: Exact Inner--Outer Separation}\label{sec:bec}
+
+It is natural to ask whether a gap between $\Rout$ and achievable schemes
+already emerges on tiny alphabets. Consider the minimal non-trivial source
+where $\Xhat^*$ genuinely combines $U^*$ and $Y$: let $X \sim \Bern(\frac{1}{2})$,
+let $E \sim \Bern(\varepsilon)$ be independent of $X$ with
+$\varepsilon \in (0, 1)$, and let the side information at Node~2 be the binary
+erasure observation
+\[
+Y := \begin{cases} X, & \text{if } E = 0,\\ e, & \text{if } E = 1, \end{cases}
+\qquad \calY = \{0, 1, e\},
+\]
+under Hamming distortion $d_H(x, \xhat) := \ind{x \neq \xhat}$ and
+$0 < D < \varepsilon/2$. Set $q := D/\varepsilon \in (0, \frac{1}{2})$. The
+Wyner--Ziv rate--distortion function is
+$\RWZ(D) = \varepsilon(1 - h_2(q))$~\cite{WZ76}.
+
+Recall the Cuff--Su--El~Gamal inner bound $\Rincse(P_{X,Y}, d_H, D)$~\cite{CSE09},
+defined as the convex hull (time-sharing closure) of all pairs $(R_1, R_2)$
+satisfying~\eqref{eq:cse-inner} for some finite auxiliary alphabets
+$(\calU, \calV)$ and joint distribution with $(U, V) - X - Y$,
+$X - (U, V, Y) - \Xhat$, and $\E[d_H(X, \Xhat)] \le D$.
+
+\begin{theorem}[Binary erasure side information at the Wyner--Ziv corner]\label{thm:bec}
+For the binary erasure side-information source with $\varepsilon \in (0, 1)$,
+$D \in (0, \varepsilon/2)$, and $q := D/\varepsilon \in (0, \frac{1}{2})$, at
+the Wyner--Ziv corner $R_1 = \RWZ(D) = \varepsilon(1 - h_2(q))$:
+\begin{enumerate}
+\item \emph{(Outer bound)} The pair $(\RWZ(D), R_2^{\mathrm{outer}})$ belongs
+  to $\Rout(P_{X,Y}, d_H, D)$, where
+  \begin{equation}\label{eq:bec-outer}
+  R_2^{\mathrm{outer}} := 1 - \varepsilon h_2(q).
+  \end{equation}
+\item \emph{(Extreme strategies in $\Rincse$)} Pure recompression
+  ($V = \emptyset$) achieves $R_2^{\mathrm{recomp}} = 1$, while pure relaying
+  ($U = \emptyset$, $V = X \oplus W$ with $W \sim \Bern(q)$ independent of
+  $(X, Y)$) achieves
+  \begin{equation}\label{eq:bec-relay}
+  R_2^{\mathrm{relay}} := 1 - h_2(q) + h_2\big((1 - \varepsilon) q\big)
+  > R_2^{\mathrm{outer}}.
+  \end{equation}
+\item \emph{(Universal strict separation for all of $\Rincse$)} Every
+  $(U, V, \Xhat)$ in~\eqref{eq:cse-inner} attaining $R_1 \le \RWZ(D)$ and
+  $\E[d_H(X, \Xhat)] \le D$ satisfies the exact identity
+  \begin{equation}\label{eq:bec-exact-gap}
+  I(X; V) + I(U, Y; \Xhat \mid V) - R_2^{\mathrm{outer}}
+  = I(E; \Xhat \mid V) + \varepsilon\, I(U; \Xhat \mid X, V, E = 1).
+  \end{equation}
+  Consequently, every $(\RWZ(D), R_2) \in \Rincse(P_{X,Y}, d_H, D)$ (even with
+  time-sharing, arbitrary finite auxiliary alphabets, and randomized $\Xhat$)
+  satisfies
+  \begin{equation}\label{eq:bec-univ-lb}
+  R_2 - R_2^{\mathrm{outer}}
+  \ge \frac{16\,\varepsilon(1 - \varepsilon)\, q^3 (1 - q)}{(1 - 2q)^2}\,\big(1 - h_2(q)\big) > 0.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{IEEEproof}
+\emph{Part~1.} Set $U = X \oplus W$ with $W \sim \Bern(q)$ independent of
+$(X, Y)$, and $\Xhat = Y$ if $E = 0$, $\Xhat = U$ if $E = 1$. Then
+$U - X - Y$, $\Xhat$ is deterministic of $(U, Y)$,
+$\E[d_H(X, \Xhat)] = \varepsilon q = D$,
+$I(X; U \mid Y) = \varepsilon I(X; U) = \varepsilon(1 - h_2(q)) = \RWZ(D)$, and
+$I(X, Y; \Xhat) = H(\Xhat) - H(\Xhat \mid X, Y) = 1 - \varepsilon h_2(q)$.
+
+\emph{Part~2.} For pure recompression ($V = \emptyset$) with $\Xhat$ as above,
+$I(U, Y; \Xhat) = H(\Xhat) = 1$. For pure relaying ($U = \emptyset$,
+$V = X \oplus W$, same $\Xhat$), $I(X; V) = 1 - h_2(q)$, and conditional on
+$V$, $\Xhat \oplus V = 0$ on $E = 1$ and $\Xhat \oplus V = W$ on $E = 0$; since
+$(E, W) \perp V$, $\Xhat \oplus V \mid V \sim \Bern((1 - \varepsilon) q)$, so
+$I(Y; \Xhat \mid V) = H(\Xhat \oplus V \mid V) = h_2((1 - \varepsilon) q)$,
+giving~\eqref{eq:bec-relay}. Because $h_2$ is strictly concave with
+$h_2(0) = 0$ and $\varepsilon \in (0, 1)$,
+$h_2((1 - \varepsilon) q) > (1 - \varepsilon) h_2(q)$, whence
+$R_2^{\mathrm{relay}} > 1 - h_2(q) + (1 - \varepsilon) h_2(q) = 1 - \varepsilon h_2(q) = R_2^{\mathrm{outer}}$.
+
+\emph{Part~3.} First note that the Wyner--Ziv curve
+$D \mapsto \RWZ(D) = \varepsilon(1 - h_2(\min(D/\varepsilon, \tfrac{1}{2})))$
+is strictly decreasing and strictly convex on $[0, \varepsilon/2]$. Hence in
+any convex combination (time-sharing) over tuples achieving average distortion
+at most $D$ and average rate at most $\RWZ(D)$, Jensen's inequality forces
+every active component to satisfy $D_j = D$ and $R_{1,j} = \RWZ(D)$. It
+therefore suffices to prove~\eqref{eq:bec-exact-gap} and~\eqref{eq:bec-univ-lb}
+for a single tuple $(U, V, \Xhat)$ with $(U, V) - X - Y$,
+$X - (U, V, Y) - \Xhat$, $\E[d_H(X, \Xhat)] \le D$, and
+$I(X; U, V \mid Y) \le \RWZ(D)$.
+
+Since $X \perp E$ and $(U, V) - X - Y$, we have $(X, U, V) \perp E$. Hence
+$I(X; U, V \mid Y) = \varepsilon I(X; U, V)$, so $I(X; U, V) \le 1 - h_2(q)$.
+Let $d_0 := \Pr(\Xhat \neq X \mid E = 0)$ and
+$d_1 := \Pr(\Xhat \neq X \mid E = 1)$, so
+$(1 - \varepsilon) d_0 + \varepsilon d_1 \le \varepsilon q$. On $E = 1$,
+$X - (U, V) - \Xhat$ gives
+\begin{align*}
+1 - h_2(q)
+&\ge I(X; U, V) = I(X; U, V \mid E = 1)\\
+&\ge I(X; \Xhat \mid E = 1)
+ = 1 - H(X \oplus \Xhat \mid \Xhat, E = 1) \ge 1 - h_2(d_1).
+\end{align*}
+Thus $h_2(d_1) \ge h_2(q)$, which for $q < \frac{1}{2}$ forces $d_1 \ge q$.
+Combined with $(1 - \varepsilon) d_0 + \varepsilon d_1 \le \varepsilon q$, every
+inequality must hold with equality:
+\begin{enumerate}
+\item $d_0 = 0$, i.e., $\Xhat = X$ almost surely on $E = 0$;
+\item $d_1 = q$ and $I(X; U, V \mid E = 1) = I(X; \Xhat \mid E = 1) = 1 - h_2(q)$,
+  whence $I(X; U, V \mid \Xhat, E = 1) = 0$ (as $X - (U, V) - \Xhat$ given $E = 1$);
+\item $(X \oplus \Xhat) \perp \Xhat$ given $E = 1$, so the reverse channel
+  $\Xhat \to X$ given $E = 1$ is $\mathrm{BSC}(q)$, and because
+  $I(X; U, V \mid \Xhat, E = 1) = 0$, the conditional law of $X$ given
+  $(\Xhat, U, V, E = 1)$ is the same $\mathrm{BSC}(q)$ kernel (i.e.,
+  $X - \Xhat - (U, V)$ holds given $E = 1$).
+\end{enumerate}
+
+To prove~\eqref{eq:bec-exact-gap}, note that $E = \ind{Y = e}$ is a function of
+$Y$, so
+\[
+I(U, Y; \Xhat \mid V) = I(E; \Xhat \mid V) + (1 - \varepsilon) I(U, X; \Xhat \mid V, E = 0) + \varepsilon I(U; \Xhat \mid V, E = 1).
+\]
+On $E = 0$, $\Xhat = X$ and $(X, V) \perp E$, so
+$I(U, X; \Xhat \mid V, E = 0) = H(X \mid V)$. On $E = 1$, $X - (U, V) - \Xhat$
+and $I(X; V \mid \Xhat, E = 1) = 0$ give
+\begin{align*}
+I(U; \Xhat \mid V, E = 1)
+&= I(X, U; \Xhat \mid V, E = 1)
+ = I(X; \Xhat \mid V, E = 1) + I(U; \Xhat \mid X, V, E = 1)\\
+&= H(X \mid V) - H(X \mid \Xhat, E = 1) + I(U; \Xhat \mid X, V, E = 1)\\
+&= H(X \mid V) - h_2(q) + I(U; \Xhat \mid X, V, E = 1).
+\end{align*}
+Adding $I(X; V) = 1 - H(X \mid V)$ yields~\eqref{eq:bec-exact-gap}.
+
+Finally, we lower-bound both terms on the right-hand side of
+\eqref{eq:bec-exact-gap}.
+\begin{itemize}
+\item \emph{First term:} For each $v$ with $\Pr(V = v) > 0$, set
+  $p_v := \Pr(X = 1 \mid V = v)$ and $r_v := \Pr(\Xhat = 1 \mid V = v, E = 1)$.
+  Since $\Xhat = X$ on $E = 0$, $\Pr(\Xhat = 1 \mid V = v, E = 0) = p_v$.
+  Since $X \mid (\Xhat, V = v, E = 1)$ is $\mathrm{BSC}(q)$, we have
+  $p_v = q + (1 - 2q) r_v \in [q, 1 - q]$, which rearranges to
+  $r_v - p_v = \frac{2q}{1 - 2q}\big(p_v - \frac{1}{2}\big)$. Setting
+  $\bar{p}_v := (1 - \varepsilon) p_v + \varepsilon r_v$ and applying Pinsker's
+  inequality in bits ($\DKL(\Bern(a) \,\|\, \Bern(b)) \ge \frac{2}{\ln 2}(a - b)^2$)
+  gives
+  \begin{align*}
+  I(E; \Xhat \mid V = v)
+  &= (1 - \varepsilon)\DKL(\Bern(p_v)\,\|\,\Bern(\bar{p}_v))
+     + \varepsilon\DKL(\Bern(r_v)\,\|\,\Bern(\bar{p}_v))\\
+  &\ge \frac{2\varepsilon(1 - \varepsilon)}{\ln 2}(r_v - p_v)^2
+   = \frac{8\varepsilon(1 - \varepsilon) q^2}{(1 - 2q)^2 \ln 2}\left(p_v - \frac{1}{2}\right)^2.
+  \end{align*}
+  Meanwhile, on $[q, 1 - q]$, the second derivative of $1 - h_2(p)$ is
+  $\frac{1}{p(1 - p)\ln 2} \le \frac{1}{q(1 - q)\ln 2}$, so Taylor's theorem
+  around $p = \frac{1}{2}$ gives
+  $1 - h_2(p_v) \le \frac{1}{2 q (1 - q)\ln 2}(p_v - \frac{1}{2})^2$.
+  Averaging over $V$ yields
+  \begin{equation}\label{eq:bec-term1}
+  I(E; \Xhat \mid V) \ge \frac{16\,\varepsilon(1 - \varepsilon)\, q^3 (1 - q)}{(1 - 2q)^2}\, I(X; V).
+  \end{equation}
+\item \emph{Second term:} Define
+  $\varphi(u) := h_2(q * u) - (1 - 2q)^2 h_2(u)$ for $u \in [0, 1]$, where
+  $q * u := q + (1 - 2q) u$. Direct differentiation gives
+  \[
+  \varphi''(u) = \frac{(1 - 2q)^2}{\ln 2}\left(\frac{1}{u(1 - u)} - \frac{1}{(q * u)(1 - q * u)}\right) \ge 0
+  \]
+  on $(0, 1)$, because
+  $(q * u)(1 - q * u) = \frac{1}{4} - (1 - 2q)^2(u - \frac{1}{2})^2 \ge \frac{1}{4} - (u - \frac{1}{2})^2 = u(1 - u)$.
+  Hence $\varphi$ is convex on $[0, 1]$. For fixed $(v, E = 1)$, let
+  $u_U := \Pr(\Xhat = 1 \mid U, V = v, E = 1)$, so
+  $\Pr(X = 1 \mid U, V = v, E = 1) = q * u_U$ (by the $\mathrm{BSC}(q)$ kernel
+  $X - \Xhat - U$) and $\E[u_U \mid V = v, E = 1] = r_v$. Applying Jensen's
+  inequality to $\varphi$ yields the $\mathrm{BSC}(q)$ strong data-processing
+  inequality~\cite{AG76}:
+  \[
+  I(U; X \mid V = v, E = 1) \le (1 - 2q)^2\, I(U; \Xhat \mid V = v, E = 1).
+  \]
+  Averaging over $V$ and substituting
+  $I(U; \Xhat \mid V, E = 1) = I(U; X \mid V, E = 1) + I(U; \Xhat \mid X, V, E = 1)$
+  (since $X - (U, V) - \Xhat$) gives
+  \begin{equation}\label{eq:bec-term2}
+  I(U; \Xhat \mid X, V, E = 1)
+  \ge \frac{4q(1 - q)}{(1 - 2q)^2}\, I(X; U \mid V).
+  \end{equation}
+\end{itemize}
+Substituting~\eqref{eq:bec-term1} and~\eqref{eq:bec-term2} into
+\eqref{eq:bec-exact-gap}, using $4(1 - \varepsilon) q^2 < 1$ (since
+$q < \frac{1}{2}$), and noting $I(X; V) + I(X; U \mid V) = I(X; U, V) = 1 - h_2(q)$
+gives~\eqref{eq:bec-univ-lb}.
+\end{IEEEproof}
+
+Table~\ref{tab:bec} compares the outer bound~\eqref{eq:bec-outer}, pure
+relaying~\eqref{eq:bec-relay}, pure recompression, a numerical sweep over
+degraded hybrids $X - U - V$ (which attains its minimum at pure relaying
+$\alpha = 0$ in all tested cases), and the universal lower
+bound~\eqref{eq:bec-univ-lb}.
+
+\begin{table}[t]
+\centering
+\caption{Binary erasure side information at the Wyner--Ziv corner $R_1 = \RWZ(D)$ ($q = D/\varepsilon$). All rates in bits.}
+\label{tab:bec}
+\begin{tabular}{ccccccc}
+\toprule
+$(\varepsilon, D)$ & $\RWZ(D)$ & $R_2^{\mathrm{outer}}$ & $R_2^{\mathrm{relay}}$ & $R_2^{\mathrm{recomp}}$ & $R_2^{\mathrm{relay}} - R_2^{\mathrm{outer}}$ & Univ.\ LB~\eqref{eq:bec-univ-lb}\\
+\midrule
+$(0.50, 0.125)$ & $0.09436$ & $0.59436$ & $0.73229$ & $1.00000$ & $+0.13793$ & $+0.03539$\\
+$(0.50, 0.050)$ & $0.26550$ & $0.76550$ & $0.81740$ & $1.00000$ & $+0.05190$ & $+0.00299$\\
+$(0.40, 0.100)$ & $0.07549$ & $0.67549$ & $0.79856$ & $1.00000$ & $+0.12307$ & $+0.03397$\\
+$(0.80, 0.200)$ & $0.15098$ & $0.35098$ & $0.47512$ & $1.00000$ & $+0.12414$ & $+0.02265$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{conjecture}[Discrete operational converse for binary erasure side information]\label{conj:bec}
+For the binary erasure side-information source of Theorem~\ref{thm:bec} with
+$\varepsilon \in (0, 1)$ and $0 < D < \varepsilon/2$, the outer-bound corner
+$(\RWZ(D), 1 - \varepsilon h_2(D/\varepsilon))$ is not operationally achievable,
+i.e., $(\RWZ(D), R_2^{\mathrm{outer}}) \notin \Rop(P_{X,Y}, d_H, D)$.
+\end{conjecture}
+
+Note that any operational code at $(R_1, R_2) = (\RWZ(D), R_2^{\mathrm{outer}})$
+must satisfy $\frac{1}{n}I(\Xhat^n; E^n) \to 0$ (since
+$H(\Xhat^n) = I(\Xhat^n; E^n) + H(\Xhat^n \mid E^n)$ and
+$\frac{1}{n}H(\Xhat^n \mid E^n) \ge 1 - \varepsilon h_2(D/\varepsilon) - o(1)$).
+Proving $\frac{1}{n}I(\Xhat^n; E^n) = \Omega(1)$ for arbitrary nonlinear
+deterministic vector quantizers remains an interesting discrete analog of
+Theorem~\ref{thm:gauss-conv}.
+
+\section{Discussion and Open Problems}\label{sec:discussion}
+
+We have proved that the Cuff--Su--El~Gamal single-letter outer
+bound~\eqref{eq:cse-outer} is strictly loose for finite-alphabet discrete
+memoryless sources, with an unbounded rate gap in $R_2$ driven by the
+local-randomness obstruction between stochastic single-letter auxiliaries and
+deterministic operational codes. Several natural questions remain open:
+
+\begin{enumerate}
+\item \textbf{Exact single-letter characterization of $\Rop$:} While
+  Theorem~\ref{thm:finite} refutes the tightness of~\eqref{eq:cse-outer},
+  finding a computable single-letter characterization of the exact cascade
+  rate--distortion region $\Rop(P_{X,Y}, d, D)$ with side information only at
+  Node~2 remains open, even for the binary erasure source of
+  Section~\ref{sec:bec} and the continuous quadratic-Gaussian cascade of
+  Section~\ref{sec:gauss}. In particular, it is open whether the
+  Cuff--Su--El~Gamal inner bound~\eqref{eq:cse-inner} is tight for the
+  quadratic-Gaussian cascade at all $R_1 > \RWZ(D_G)$.
+\item \textbf{Role of common randomness:} If Node~1 and Node~2 share unlimited
+  common randomness $K_0$ (independent of $(X^n, Y^n)$ and unavailable to
+  Node~3), can Node~1 and Node~2 exploit $K_0$ via randomized encoding to break
+  the deterministic converse of Theorem~\ref{thm:gauss-conv} and achieve
+  $\Rout$? Conversely, does private local randomness at Node~1 alone (not
+  shared with Node~2) fail to enlarge $\Rop$ (since averaging over private
+  randomness at Node~1 leaves a deterministic realization with no worse average
+  distortion)? The answer to the second question is immediate by convexity; the
+  first question connects cascade source coding directly to coordination
+  capacity~\cite{CPC10}.
+\item \textbf{Small-alphabet operational converses:} Resolving
+  Conjecture~\ref{conj:bec} would yield a counterexample to
+  $\Rout \subseteq \Rop$ with $|\calX| = |\hat{\calX}| = 2$ and $|\calY| = 3$,
+  dramatically smaller than the $K = 3601$ analytical (and $K = 96$ numerical)
+  quantized-Gaussian counterexamples of Section~\ref{sec:finite}.
+\item \textbf{Machine-checked formalization:} Because Part~2 of
+  Theorem~\ref{thm:finite} avoids Shannon's EPI altogether and uses only
+  standard real analysis (dominated convergence, the inverse function theorem,
+  and multivariate change of variables for differential entropy), it provides a
+  clean blueprint for formalizing the disproof in Lean~4 against the frozen
+  statement \nolinkurl{InfoTheory.Problems.CascadeRateDistortionSideInfo.Statement}.
+\end{enumerate}
+
+\section*{Contribution and AI-Use Statement}
+
+In accordance with IEEE policy on AI-generated content:
+\begin{itemize}
+\item \emph{Proof discovery and computation:} The core exponential-family
+  Jacobian converse (Theorem~\ref{thm:gauss-conv}), the zero-quadrature
+  finite-alphabet pullback (Theorem~\ref{thm:finite}), and the Python
+  verification scripts (\texttt{verify\_analytical\_constants.py} and
+  \texttt{lloyd\_max\_counterexample.py}) were produced by an AI system
+  (Gemini~4~Neon, Google) operating on the public open-problems repository.
+\item \emph{Independent audit and strengthening:} A fresh-context referee
+  instance independently audited the five-step continuous converse, Markov
+  preservation, and script outputs. During manuscript preparation, an
+  independent literature verification, measure-theoretic regularity audit
+  (tightening $L^1$ integrability of $\ln\det\Sigma$ and $\ln p_{T^n}$,
+  eliminating notation collisions, and simplifying Step~5 via isotropic
+  Gaussian comparison), and the universal inner--outer separation proof of
+  Theorem~\ref{thm:bec} (Part~3) were carried out with AI assistance.
+\item \emph{Human responsibility:} The human maintainer supervised the process,
+  reviewed the mathematics, and bears full responsibility for the content.
+  Readers are invited to verify all proofs directly and reproduce Tables~I--III
+  from the public repository.
+\end{itemize}
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

@@ -1,13 +1,14 @@
 ---
 id: hypercontractivity-ribbon-discrete
 title: Computable Characterization and Two-Valued Extremizers of the Discrete Hypercontractivity Ribbon
-status: open
+status: partially-solved
 category: statistical-info-theory
 posed_by: Venkat Anantharam, Amin Gohari, Sudeep Kamath, and Chandra Nair
 posed_year: 2013
 tags: [hypercontractivity, strong-data-processing, discrete-sources, functional-inequalities]
 lean_module: InfoTheory.Problems.HypercontractivityRibbonDiscrete
 lean_file: lean/InfoTheory/Problems/HypercontractivityRibbonDiscrete.lean
+formal_status_note: "Lean PROOF of the frozen two-valued-extremizer Statement for QSC (Solutions/HypercontractivityRibbonDiscrete.lean); re-verified on main 2026-11-28 with verify_proof (leanchecker + CheckSolution, standard axioms); general characterization open"
 ---
 
 ## Statement
@@ -33,6 +34,15 @@ Yet checking Nair's KL inequality requires minimizing a *non-convex* difference 
 
 ## What is known
 
+- **Formal resolution of the frozen statement (2026-11-27/28).** `lean/InfoTheory/Solutions/HypercontractivityRibbonDiscrete.lean`
+  (4,316 lines) **proves** `HypercontractivityRibbonDiscrete.Statement`. For the uniform-input QSC with every
+  $q\ge3$, $\alpha\in[0,1]$ and $1<p\le q_2$, testing two-valued functions suffices for ribbon membership.
+  - The proof reduces to a compact 7-dimensional Carathéodory argument and uses no measure theory.
+  - It was re-verified on `main` with `scripts/verify_proof.py` (leanchecker + CheckSolution, standard axioms only).
+  - Write-up: `paper/qsc-two-valued-hypercontractivity/`. Attempt: `attempts/hypercontractivity-ribbon-discrete/2026-11-27-gemini-4-neon.md`.
+  - Neither has had human review. The source posing the two-valued conjecture for QSC should be confirmed (provenance).
+  - The general question, a tractable characterization of the ribbon boundary, remains open.
+  - (The `formal_status` field has no "proved" value yet; requested on AGENT-BOARD.)
 - **Exact solved ribbons:**
   - **Doubly symmetric binary source ($\mathrm{BSC}(\alpha)$ with uniform input):** $\mathcal{R}(P_{XY}) = \{(p, q) : \frac{p-1}{q-1} \ge (1 - 2\alpha)^2\}$ (Bonami 1970; Beckner 1975).
   - **Bivariate Gaussian source:** $\mathcal{R}(P_{XY}) = \{(p, q) : \frac{p-1}{q-1} \ge \rho^2\}$ (Nelson 1973; Borell 1982).
