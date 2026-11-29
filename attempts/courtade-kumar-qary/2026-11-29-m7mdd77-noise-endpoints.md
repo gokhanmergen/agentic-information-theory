@@ -1,4 +1,4 @@
----
+--
 problem: courtade-kumar-qary
 date: 2026-11-29
 attempter: m7mdd77
@@ -27,6 +27,15 @@ status: unverified
    $\rho^2/2$. For balanced nondictators, the minimum positive gaps in
    the single-symbol boundary coefficient $\Lambda(f)-1$ are $1/2$ and $2/9$,
    respectively.
+
+4. **[proved]** The high-noise uniqueness interval extends to
+   $0<\rho\le 1/[N(q-1)(n+q-1)]$ by a variance estimate for the noise
+   operator. On the first half of this interval the gap is at least
+   $\rho^2/(8N\ln 2)$ bits for every nondictator.
+5. **[proved]** For any nonuniform output law, with $b=N/q$, the
+   entropy deficit from the uniform law is at least $1/(Nb)$ nats.
+   In particular, at $q=5$, $n=3$, all unequal output-size patterns
+   are strictly suboptimal for $0<\alpha\le1/40960$.
 
 ## Proof of claim 1
 
@@ -235,6 +244,87 @@ $t=1/\sqrt\alpha$, and $1+\ln(q-1)\le q$. The strict inequality uses
 $\alpha\le1/(64qN^4)$. Since mutual information is at most the output entropy
 of $f$, every nonuniform-output function is also strictly below the dictator.
 
+## Proof of claim 4
+
+Put $a=q-1$, and retain the notation $G_j,R_j$ and $A_f$ of claim 1,
+using $j$ for output labels. If all $q$ labels are used and $f$ is
+not a coordinate permutation, there is a two-coordinate rectangle
+on which some fiber indicator has a nonzero alternating difference.
+The differences over all label indicators sum to zero. At least
+two different labels $j,k$ therefore have nonzero, integral
+differences on that rectangle. The corresponding residuals $R_j,R_k$
+have squared norms at least $1/(4N)$ each by the same four-point
+Cauchy–Schwarz inequality as in claim 1. Their total contribution to
+the normalized gap is at least
+$$
+\frac{1}{4N}\left(\frac{1}{p_j}+\frac{1}{p_k}\right)\ge\frac1N
+$$
+since $p_j+p_k\le1$. When fewer labels are used, the gap is at least
+one by the formula for $A_f$. In either case $a-A_f\ge\delta=1/N$.
+
+On each coordinate the posterior averaging operator acts as the
+identity on constants and as multiplication by $\rho$ on
+mean-zero functions. Its product acts on the component that is
+mean-zero in exactly the coordinates of a set $S$ and constant
+elsewhere by $\rho^{|S|}$. These components form an orthogonal
+direct sum, by taking the tensor product of the two decompositions
+in each coordinate. $G_j$ has only degree one, and $R_j$ has
+degrees at least two. Thus
+$$
+\sum_j\frac{\mathbb E(U_j-p_j)^2}{p_j}
+\le\rho^2 A_f+\rho^4(L-1-A_f)
+\le\rho^2[a-\delta(1-\rho^2)]
+$$
+where $L$ is the number of used labels.
+
+For each used label, $U_j/p_j\ge(1-\rho)^n\ge1-n\rho$ by the
+channel product formula. Taylor's theorem with
+$\phi_{p_j}''(u)=1/u$ bounds $I_f$ above by the preceding normalized
+variance divided by $2(1-n\rho)$ in nats. For the coordinate
+projection, $U_j/p_j\le1+a\rho$ and the normalized variance is
+exactly $a\rho^2$. The same argument bounds its information below
+by $a\rho^2/[2(1+a\rho)]$. The difference is at least
+$$
+\frac{\rho^2}{2(1-n\rho)(1+a\rho)}
+\left[\delta(1+a\rho)(1-\rho^2)-a(n+a)\rho\right].
+$$
+At $0<\rho\le1/[Na(n+a)]$, we have $n\rho<1$ and $\rho\le1/2$.
+In this range $(1+a\rho)(1-\rho^2)>1$, because
+$a(1-\rho^2)-\rho>0$. This makes the bracket strictly positive.
+In the first half of the interval the bracket is at least
+$\delta/2$ and the denominator is at most $4$. Convert the
+resulting gap to bits by dividing by $\ln 2$.
+
+## Proof of claim 5
+
+Pad the output-size vector with zeros to length $q$, and write
+$b=N/q$. In a nonuniform vector there are counts $s\le b-1$ and
+$t\ge b+1$. Moving one unit from $t$ to $s$ strictly increases
+the entropy by strict convexity of $x\ln x$, with $0\ln0=0$.
+Repeating reaches the uniform vector, since $\sum_j(k_j-b)^2$
+decreases at each step. The last nonuniform vector has one
+count $b-1$, one count $b+1$, and the rest $b$. Consequently the
+entropy deficit for every nonuniform vector is at least
+$$
+\frac{(b+1)\ln(b+1)+(b-1)\ln(b-1)-2b\ln b}{N}\ge \frac1{Nb}.
+$$
+For the inequality, use the even function
+$(b+x)\ln(b+x)+(b-x)\ln(b-x)-2b\ln b$ on $-b<x<b$.
+Its value and derivative vanish at zero and its second derivative
+is $1/(b+x)+1/(b-x)\ge2/b$. Evaluate at $x=1$, taking the limit
+when $b=1$.
+
+For $q=5$, $n=3$, the entropy deficit is at least $1/3125$.
+The loss of the coordinate projection from $\ln 5$ is at most
+$\alpha[1+\ln(4/\alpha)]$, which is increasing on
+$(0,1/40960]$. At the right endpoint,
+$\ln(4/\alpha)=17\ln 2+\ln(5/4)$, with
+$\ln2<25/36$ by the positive series for $2\operatorname{atanh}(1/3)$
+and $\ln(5/4)\le1/4$. Thus the loss is below
+$131/(10\cdot40960)<1/3125$. The entropy bound
+$I_f\le H(f(X))$ gives the strict comparison on the full
+stated interval.
+
 ## Verification and scope
 
 [QaryNoiseEndpoints.lean](code/QaryNoiseEndpoints.lean) certifies the one-use and block retention kernels and the
@@ -246,6 +336,8 @@ comparison in the balanced low-noise case. It
 compiled on Lean 4.36.0 with pinned Mathlib and the axiom audits reported only
 the standard Lean axioms. The posterior derivation, orthogonality identity,
 and uniform Taylor estimate are proved above.
+The improved cutoff and the entropy-deficit estimate in claims 4 and 5
+are analytic supplements to those Lean lemmas.
 
 [check_endpoint_coefficients.py](code/check_endpoint_coefficients.py) independently checks the
 quadratic coefficient identity, balanced boundary coefficient, and equality cases using exact fractions across all 256

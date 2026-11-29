@@ -1,4 +1,4 @@
----
+--
 id: courtade-kumar-qary
 title: The q-ary Courtade–Kumar Most-Informative-Function Conjecture
 status: open
@@ -27,18 +27,21 @@ In their 2014 paper introducing the most-informative Boolean function conjecture
 
 - **Binary case ($q = 2$ — RESOLVED September 2026):** Proved in full (including for unbalanced Boolean functions) by Chen, Gohari, Javanmard, Lin, Mirrokni, Nair, and Woodruff (`arXiv:2609.24931`, with end-to-end Lean 4 formalization) as well as independently by Ky–Tran (`arXiv:2609.24184`), Mahdavifar–Beirami (`arXiv:2609.26444`), and Kramer–Sağlam (`arXiv:2611.05430`). The $q \ge 3$ conjecture under $\mathsf{QSC}(q, \alpha)$ remains open. (Note: Mahdavifar–Beirami 2026 also exhibited counterexamples for *multi-bit* outputs on the binary symmetric channel for $k \ge 8$, which is distinct from the $q$-ary channel $\mathsf{QSC}(q, \alpha)$ formalized here.)
 - **Dimension-dependent high-noise theorem for general $q$:** With
-  $\rho=1-\frac{q}{q-1}\alpha$, $N=q^n$, and $B=n(q-1)$, dictators are the
-  unique maximizers for $0<\rho\le 1/(224NB^3)$. Every nondictator is at least
-  $\rho^2/(16N\ln 2)$ below the dictator value in bits. The proof quantifies
-  the gap in the first-order coordinate projection of the fiber indicators and
-  bounds the cubic remainder uniformly over all functions. The cutoff depends
-  on $n$. See the noise-endpoint attempt for the proof and the Lean lemmas.
+  $\rho=1-\frac{q}{q-1}\alpha$ and $N=q^n$, dictators are the unique maximizers
+  for $0<\rho\le 1/[N(q-1)(n+q-1)]$. On the first half of this interval every
+  nondictator is at least $\rho^2/(8N\ln 2)$ below the dictator value in bits.
+  The proof uses the first-order projection gap and the spectrum of the
+  noise operator. See the noise-endpoint attempt for the proof and the
+  Lean lemmas associated with the earlier cutoff.
   The earlier attribution to Pichler–Piantanida–Matz (2018) concerned their
   binary two-function theorem.
 - **Dimension-dependent low-noise theorem for general $q$:** The same attempt
   proves that only dictators maximize mutual information for
   $0<\alpha\le(2qn)^{-32q^n}$. The proof uses the contribution of single-coordinate
   errors and the entropy deficit for functions with nonuniform outputs.
+  For nonuniform outputs the stronger deficit $q/N^2$ nats applies,
+  and for five symbols and three coordinates it settles the entire
+  range $0<\alpha\le1/40960$.
 - **Methods of the 2026 binary proofs do not transfer directly.** We read the arXiv abstracts and method sections, 2026-11-28.
   - *Chen et al.* (arXiv:2609.24931v2) use a differential-equation / Bellman inequality on the Boolean noise semigroup.
   - *Ky–Tran* (arXiv:2609.24184v1) use Walsh–Fourier analysis on $\{-1,1\}^n$. They rely on $\pm1$-valued discrete derivatives and on the posterior being determined by its mean.
