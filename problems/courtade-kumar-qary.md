@@ -21,9 +21,10 @@ where $h(\alpha) = -\alpha \log_2 \alpha - (1-\alpha)\log_2(1-\alpha)$ is the bi
 
 - **Cartesian-product fibers:** At every alphabet size and input length,
   the conjectured bound and equality cases hold across the full noise
-  range for quantizers whose nonempty fibers are Cartesian products of
-  coordinate subsets. See the Cartesian-fiber attempt for the proof and
-  the bound with an arbitrary number of labels.
+  range for quantizers whose nonempty fibers are products over disjoint
+  coordinate blocks, with each factor a Cartesian product or its complement
+  in that block. See the Cartesian-fiber attempt for the proof and the bound
+  with an arbitrary number of labels.
 
 ## Background
 

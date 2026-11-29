@@ -19,6 +19,11 @@ status: unverified
    into $m$ equally sized classes. In particular, the bound is attained
    if and only if $m$ divides $q$.
 
+3. **[proved]** The same conclusions hold when each nonempty fiber
+   is a Cartesian product over disjoint coordinate blocks and each
+   block factor is a Cartesian product or its complement within
+   that block. The coordinate blocks may depend on the fiber.
+
 ## One-coordinate divergence
 
 Let $q\ge2$, $n\ge1$, and $0<\rho<1$, where the crossover probability is
@@ -96,6 +101,58 @@ coordinate produces the usual one-use channel row, so this is
 $\ln q-h_{\rm nat}(\alpha)-\alpha\ln(q-1)$. Division by $\ln2$
 gives the stated bit bound. Equality is possible only for $m=q$,
 when the equally sized classes are singletons.
+
+## Complements and products over blocks
+
+For a rectangular event $A=\prod_i A_i$ in any one block, let
+$p=\prod_i t_i$ and $u=P(X\in A\mid Y)$. The posterior factors as
+$\prod_i u_i$, where $u_i=a t_i+\rho\mathbf{1}_{A_i}(Y_i)$.
+As a comparison use $v=ap+\rho\mathbf{1}_A(Y)$. Both have uniform
+average $p$. We will show
+$$
+\mathbb E[u^j]\le\mathbb E[v^j]\qquad(j=2,3,\ldots).
+$$
+For a coordinate subset of proportion $t=e^{-s}$, the $j$-th
+moment of $u_i/t$ is
+$$
+M_j(s)=a^j+\sum_{\ell=1}^{j}
+  \binom{j}{\ell}a^{j-\ell}\rho^\ell e^{(\ell-1)s}.
+$$
+The logarithm of a positive sum of exponentials is convex, as its
+second derivative is the variance of their exponents under weights
+proportional to the summands. Here it is strictly convex for $j\ge2$
+because the terms of exponents zero and one have positive weights.
+Also $M_j(0)=1$. Therefore $\sum_i\ln M_j(-\ln t_i)\le
+\ln M_j(-\ln p)$ by the same increasing-derivative argument used
+for $K_\rho$. Independence makes the left side the logarithm of
+$\mathbb E[u^j]/p^j$, and the right side is the logarithm of
+$\mathbb E[v^j]/p^j$. The moment comparison is strict when at least
+two $t_i$ are less than one.
+
+The complement event has posterior $1-u$, and its comparison
+posterior is $1-v=a(1-p)+\rho\mathbf 1_{A^c}(Y)$. For $0\le x\le1$,
+$$
+(1-x)\ln(1-x)=-x+\sum_{j=2}^{\infty}\frac{x^j}{j(j-1)},
+$$
+with the continuous value at $x=1$. The series is uniformly convergent
+on $[0,1]$ by comparison with $\sum_{j\ge2}1/(j(j-1))$. Since $u$ and $v$
+have the same mean, the moment comparison gives
+$\mathbb E[(1-u)\ln(1-u)]\le\mathbb E[(1-v)\ln(1-v)]$.
+Subtracting $(1-p)\ln(1-p)$ from both sides shows that the fiber
+contribution of a nonempty $A^c$ is at most $G_\rho(1-p)$.
+It is strict when $A$ restricts two or more coordinates. The complement
+of an empty rectangle is the full block and has equality at zero
+divergence.
+
+For a fiber that is a product of such factors across blocks, the
+conditional output factorizes across those blocks. If the factor
+probabilities are $\pi_b$, the divergence for the whole fiber is
+at most $\sum_b K_\rho(-\ln\pi_b)\le K_\rho(-\ln\prod_b\pi_b)$.
+Equality requires at most one block of probability below one,
+and that block may restrict only one coordinate, by strictness
+in the rectangular and complement comparisons. Thus at equality
+the full fiber is unrestricted or a cylinder in a single coordinate.
+The sum over fibers and the equality argument above apply unchanged.
 
 ## Related work
 
