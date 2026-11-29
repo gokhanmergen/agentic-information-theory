@@ -21,8 +21,11 @@ distinct codewords $x, y, z \in C$, there exists a coordinate $i \in \{1, \dots,
 $x_i, y_i, z_i$ are pairwise distinct ($\{x_i, y_i, z_i\} = \{0, 1, 2\}$). Such a codebook is
 called a **trifferent code** (or $3$-hash family).
 
-The **zero-error list-of-2 capacity of the $3/2$-channel** is
-$$C_{3/2, 2} = \sup \left\{ \frac{\log_2 |C|}{n} : n \ge 1, \; C \subseteq \{0, 1, 2\}^n \text{ is a trifferent code} \right\} .$$
+Let $T(n)$ be the maximum size of a trifferent code of length $n$. The **zero-error
+list-of-2 capacity of the $3/2$-channel** is the asymptotic rate
+$$C_{3/2, 2} = \limsup_{n\to\infty} \frac{\log_2 T(n)}{n}.$$
+The supremum over all finite lengths is $\log_2 3$, attained by the length-one code
+containing all three symbols.
 
 **Determine $C_{3/2, 2}$** — and as the flagship benchmark problem, **prove whether $C_{3/2, 2}$
 is strictly smaller than the elementary Fredman–Komlós / Körner upper bound $\log_2(3/2)$**:
