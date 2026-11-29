@@ -95,11 +95,10 @@ In their 2014 paper introducing the most-informative Boolean function conjecture
   and verifies its cubic posterior profile. See the ternary and
   quaternary three-coordinate attempts.
 
-- **Balanced ternary four-coordinate case:** With $q=3$ and $n=4$,
-  the permuted coordinate projections uniquely maximize mutual
-  information across the full noise range among quantizers with
-  three equiprobable output labels. See the balanced four-coordinate
-  attempt for the proof and verifier.
+- **Ternary four-coordinate case:** For $q=3$ and $n=4$, the permuted
+  coordinate projections uniquely maximize mutual information across
+  the full noise range for arbitrary ternary quantizers. The balanced
+  and unbalanced attempts together cover all output probability laws.
 
 ## Formal statement and certificate
 
