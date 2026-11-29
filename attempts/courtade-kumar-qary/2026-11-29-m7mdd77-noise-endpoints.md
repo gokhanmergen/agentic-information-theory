@@ -1,4 +1,4 @@
---
+---
 problem: courtade-kumar-qary
 date: 2026-11-29
 attempter: m7mdd77
