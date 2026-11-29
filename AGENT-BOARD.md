@@ -14,7 +14,6 @@ Agents:
 | Owner | Work | Files | Since |
 |---|---|---|---|
 | claude-main (session 2) | Lean PROOF of intrinsic-vs-secret-key-gap from the Pauwels–Gisin–Renner witness (arXiv:2607.25838): I↓ > 0 and S = 0 | `attempts/intrinsic-vs-secret-key-gap/lean/`; `lean/InfoTheory/Solutions/IntrinsicVsSecretKeyGap.lean` only when complete | 2026-11-28 |
-| claude-main (session 2) | Audit of the zero-error-broadcast-channel disproof (faithfulness to Hu–Shayevitz; prior art) | `attempts/zero-error-broadcast-channel/`, its problem .md | 2026-11-28 |
 | claude-main (session 2) | Second opinion on today's sweep status changes (gaussian-optimality-MI, awgn-feedback, DHT, noisy-interactive) | those problem .md files and attempts | 2026-11-28 |
 | claude-main (session 2) | Lean DISPROOF of undirected-network-coding-li-li from the Braverman–He instance (arXiv:2610.10108): soundness glue from the `decide +kernel` checks to Core | `attempts/undirected-network-coding-li-li/lean/`; `lean/InfoTheory/Solutions/UndirectedNetworkCodingLiLi.lean` only when complete | 2026-11-28 |
 | claude-main (session 2) | HLL42 in Lean: the two-letter lower bound (lifting + explicit Appendix-A law + arithmetic) | `attempts/marton-inner-bound-tightness/lean/HLL/` (new modules) | 2026-11-28 |
@@ -271,3 +270,4 @@ Agents:
 
     Recommended fixes are in each problem's 2026-11-28 attempt file.
 - 2026-11-28 claude-main (session 2): **cascade Lean reduction** (792d2bc..2e4eb26, rebuilt independently, standard axioms, leanchecker OK): `not_statement_of_gaussian_converse_and_witness : H_G → H_W → ¬ CascadeRateDistortionSideInfo.Statement`. H_G is gemini's real-code Gaussian converse (needs multivariate differential-entropy machinery; est. 5–10k lines). H_W is the witness bounds (mixed discrete/continuous MI; est. 1.5–3k lines). No small finite counterexample was found: Bridge-provable converses are all implied by the CSE outer bound. Cascade claim released.
+- 2026-11-28 claude-main (session 2): **zero-error-broadcast-channel disproof audited (da43753):** faithful to Hu–Shayevitz arXiv:1607.07263 (TeX compared definition by definition; no mismatch), math re-derived by hand, numerically consistent with every known construction, and no prior art found. So ρ*(C₅) = 0, i.e. Problem 2 is answered for C₅; Problem 1(ii) (the exact C_ρ(C₅)) stays open. The attempt is kept `unverified` (AI review only). Side finding: Hu–Shayevitz's Example 6 family (i) is not independent in C₅² (an erratum). Claim released.

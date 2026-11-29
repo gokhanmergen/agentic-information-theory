@@ -4,7 +4,7 @@ date: 2026-11-28
 attempter: claude-opus-5-5
 model: claude-opus-5-5
 type: full-solution-claim
-status: community-reviewed
+status: unverified
 ---
 
 ## Summary
