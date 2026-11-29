@@ -125,12 +125,36 @@ def gap_lower_bound(shape, terms, radius):
     return value[0] - mul((max_abs_derivative,) * 2, (radius,) * 2)[1]
 
 
-def check_middle(q, endpoints, differences, partitions):
+def signed_lower_components(terms, terms_and_counts):
+    """Cache products shared by the profile lower bounds on one interval."""
+    components = {}
+    for term, count in terms_and_counts:
+        value, derivative = terms[term]
+        if count > 0:
+            components[term, count] = (count * value[0], count * derivative[0], count * derivative[1])
+        else:
+            components[term, count] = (count * value[1], count * derivative[1], count * derivative[0])
+    return components
+
+
+def cached_gap_lower_bound(shape, components, radius):
+    value = derivative_lower = derivative_upper = 0
+    for key in shape:
+        v, lower, upper = components[key]
+        value += v
+        derivative_lower += lower
+        derivative_upper += upper
+    derivative = max(abs(derivative_lower), abs(derivative_upper))
+    return value - (derivative * radius + SCALE - 1) // SCALE
+
+
+def check_middle(q, endpoints, differences, partitions=None, *, aggregate=None):
     n = q * q
     prior = {k: ratio(k, n) for k in range(1, n + 1)}
     log_prior = {k: log_range(p) for k, p in prior.items()}
     posterior_terms = {term for shapes in differences.values()
                        for shape in shapes for term, count in shape}
+    terms_and_counts = {item for shapes in differences.values() for shape in shapes for item in shape}
     first, last = endpoints
     pending = [(first, last, 0)]
     covered = []
@@ -140,11 +164,19 @@ def check_middle(q, endpoints, differences, partitions):
         radius = max(center - left, right - center)
         terms = {term: value_and_derivative(q, term, (left, right), center, prior, log_prior)
                  for term in posterior_terms}
-        minimum = {k: min(gap_lower_bound(shape, terms, radius) for shape in shapes)
-                   for k, shapes in differences.items()}
+        if aggregate is None:
+            minimum = {k: min(gap_lower_bound(shape, terms, radius) for shape in shapes)
+                       for k, shapes in differences.items()}
+        else:
+            components = signed_lower_components(terms, terms_and_counts)
+            minimum = {k: min(cached_gap_lower_bound(shape, components, radius) for shape in shapes)
+                       for k, shapes in differences.items()}
         nonline_gap = minimum[q]
         minimum[q] = min(0, nonline_gap)
-        unbalanced_gap = min(sum(minimum[k] for k in sizes) for sizes in partitions)
+        if aggregate is None:
+            unbalanced_gap = min(sum(minimum[k] for k in sizes) for sizes in partitions)
+        else:
+            unbalanced_gap = aggregate(minimum)
         bound = min(nonline_gap, unbalanced_gap)
         if bound > 0:
             covered.append((depth, bound))

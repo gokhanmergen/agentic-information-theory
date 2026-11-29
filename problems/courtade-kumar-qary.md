@@ -65,6 +65,22 @@ In their 2014 paper introducing the most-informative Boolean function conjecture
   nested rows. See the seven-symbol two-coordinate attempt for the
   compression proof and exact verifier.
 
+- **Eight-symbol two-coordinate case:** For $q=8$ and $n=2$, dictators
+  are the only maximizers throughout $0<\alpha<7/8$. The proof combines
+  column compression with a recurrence over fiber sizes. See the
+  eight-symbol two-coordinate attempt for the exact verifier.
+
+- **Nine- and ten-symbol two-coordinate cases:** For $q=9$ and $q=10$
+  with $n=2$, dictators are the only maximizers throughout the
+  admissible noise range. Both comparisons use column compression
+  and the exact recurrence over fiber sizes. See the nine- and
+  ten-symbol attempts for the proofs and verifiers.
+
+- **All alphabet sizes at the two-coordinate endpoints:** For any
+  $q\ge2$ with $n=2$, the analytic two-coordinate attempt proves dictator
+  optimality and uniqueness for $0<\rho\le[84q^4(q+1)]^{-1}$ or
+  $0<\alpha\le(2q)^{-8q}$, with $\rho=1-q\alpha/(q-1)$.
+
 ## Formal statement and certificate
 
 **Provenance check (2026-11-28): posing unverified.**

@@ -54,7 +54,7 @@ Apply these moves until no row has an empty position before
 an occupied position. A move that changes the grid decreases the
 sum of the column indices of the occupied entries, so the
 process terminates. Every row is then an initial segment and
-the rows can be sorted by length. If a nonline fiber becomes a
+the rows can be sorted by length. If a fiber other than a line becomes a
 line, at least one strict move occurred. Otherwise the moves
 could only have permuted columns, which preserve the line property.
 
