@@ -1,4 +1,4 @@
----
+--
 id: courtade-kumar-qary
 title: The q-ary Courtade–Kumar Most-Informative-Function Conjecture
 status: open
@@ -99,6 +99,11 @@ In their 2014 paper introducing the most-informative Boolean function conjecture
   coordinate projections uniquely maximize mutual information across
   the full noise range for arbitrary ternary quantizers. The balanced
   and unbalanced attempts together cover all output probability laws.
+
+- **Balanced five-symbol three-coordinate case:** With $q=5$ and $n=3$,
+  the permuted coordinate projections uniquely maximize mutual information
+  among quantizers with five equiprobable output labels. See the balanced
+  five-symbol attempt and exact verifier.
 
 ## Formal statement and certificate
 
