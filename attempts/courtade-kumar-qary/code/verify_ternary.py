@@ -49,15 +49,21 @@ def divide(x, denominator):
 
 def logarithm_series(w):
     """Enclose 2 atanh(w), for exact 0 <= w <= 1/3."""
-    w2 = mul(w, w)
-    power = w
-    total = ZERO
+    lower, upper = w
+    assert 0 <= lower <= upper
+    mask = SCALE - 1
+    square_lower = (lower * lower) >> BITS
+    square_upper = (upper * upper + mask) >> BITS
+    total_lower = total_upper = 0
     for j in range(TERMS):
-        total = add(total, divide(power, 2 * j + 1))
-        power = mul(power, w2)
-    lo, hi = scale(total, 2)
+        denominator = 2 * j + 1
+        total_lower += lower // denominator
+        total_upper += (upper + denominator - 1) // denominator
+        # Products of nonnegative intervals attain their bounds at matching endpoints.
+        lower = (lower * square_lower) >> BITS
+        upper = (upper * square_upper + mask) >> BITS
     # The omitted positive tail is bounded by one unit in the last place.
-    return lo, hi + 1
+    return 2 * total_lower, 2 * total_upper + 1
 
 
 # For 0 <= w <= 1/3, the omitted tail is at most

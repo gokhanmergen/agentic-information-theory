@@ -41,8 +41,10 @@ def verify(q, profile_count, internal_edges, gaps, high_exponent, low_exponent):
     unbalanced = q * reference + partition_minimum(q, {k: -v for k, v in best.items()})
     assert (reference - competitor, unbalanced) == gaps
     endpoints = (SCALE >> high_exponent, SCALE - (SCALE >> low_exponent))
-    differences = signed_profiles(q, profiles, line)
-    intervals, depth, gap = check_middle(q, endpoints, differences, aggregate=partial(partition_minimum, q))
+    intervals, depth, gap = check_middle(
+        q, endpoints, signed_profiles(q, profiles, line),
+        aggregate=partial(partition_minimum, q),
+    )
     print(f'{profile_count:,} nested-fiber profiles. All unbalanced size patterns checked by recurrence.')
     print(f'{intervals} intervals, maximum bisection depth {depth}.')
     print(f'Smallest certified nested-profile gap in nats: {Fraction(gap, q * n * SCALE)}.')

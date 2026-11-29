@@ -81,6 +81,20 @@ In their 2014 paper introducing the most-informative Boolean function conjecture
   optimality and uniqueness for $0<\rho\le[84q^4(q+1)]^{-1}$ or
   $0<\alpha\le(2q)^{-8q}$, with $\rho=1-q\alpha/(q-1)$.
 
+- **Eleven-symbol two-coordinate case:** For $q=11$ and $n=2$, the
+  permuted coordinate projections are the only maximizers for every
+  $0<\alpha<10/11$. See the eleven-symbol attempt for the exact verifier.
+
+- **Twelve-symbol two-coordinate case:** For $q=12$ and $n=2$, coordinate
+  projections uniquely maximize mutual information up to relabeling for
+  every $0<\alpha<11/12$. See the twelve-symbol attempt and verifier.
+
+- **Three-coordinate cases:** For $q=3$ and $q=4$ with $n=3$, the permuted
+  coordinate projections are the unique maximizers across the full
+  noise range. The proof compresses each fiber to a coordinate downset
+  and verifies its cubic posterior profile. See the ternary and
+  quaternary three-coordinate attempts.
+
 ## Formal statement and certificate
 
 **Provenance check (2026-11-28): posing unverified.**

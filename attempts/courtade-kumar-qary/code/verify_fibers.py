@@ -2,6 +2,7 @@
 from collections import Counter, defaultdict
 from fractions import Fraction
 from itertools import combinations_with_replacement
+from operator import itemgetter
 
 from verify_ternary import BITS, ONE, SCALE, ZERO, add, divide, log_range, mul, ratio, scale, sub
 
@@ -137,15 +138,16 @@ def signed_lower_components(terms, terms_and_counts):
     return components
 
 
-def cached_gap_lower_bound(shape, components, radius):
-    value = derivative_lower = derivative_upper = 0
-    for key in shape:
-        v, lower, upper = components[key]
-        value += v
-        derivative_lower += lower
-        derivative_upper += upper
-    derivative = max(abs(derivative_lower), abs(derivative_upper))
-    return value - (derivative * radius + SCALE - 1) // SCALE
+def compiled_lower_bounds(components, terms_and_counts, radius, profiles):
+    """Evaluate the two signed linear lower bounds using exact integer sums."""
+    left, right = [], []
+    for key in terms_and_counts:
+        value, lower, upper = components[key]
+        left.append(value * SCALE + radius * lower)
+        right.append(value * SCALE - radius * upper)
+    return {k: min(min(sum(take(left)) for take in group),
+                   min(sum(take(right)) for take in group)) // SCALE
+            for k, group in profiles.items()}
 
 
 def check_middle(q, endpoints, differences, partitions=None, *, aggregate=None):
@@ -154,7 +156,14 @@ def check_middle(q, endpoints, differences, partitions=None, *, aggregate=None):
     log_prior = {k: log_range(p) for k, p in prior.items()}
     posterior_terms = {term for shapes in differences.values()
                        for shape in shapes for term, count in shape}
-    terms_and_counts = {item for shapes in differences.values() for shape in shapes for item in shape}
+    if aggregate is not None:
+        terms_and_counts = tuple(sorted({item for shapes in differences.values()
+                                         for shape in shapes for item in shape}))
+        indices = {key: i for i, key in enumerate(terms_and_counts)}
+        assert all(len(shape) > 1 for shapes in differences.values() for shape in shapes)
+        compiled = {k: tuple(itemgetter(*(indices[key] for key in shape)) for shape in shapes)
+                    for k, shapes in differences.items()}
+        del differences
     first, last = endpoints
     pending = [(first, last, 0)]
     covered = []
@@ -169,8 +178,7 @@ def check_middle(q, endpoints, differences, partitions=None, *, aggregate=None):
                        for k, shapes in differences.items()}
         else:
             components = signed_lower_components(terms, terms_and_counts)
-            minimum = {k: min(cached_gap_lower_bound(shape, components, radius) for shape in shapes)
-                       for k, shapes in differences.items()}
+            minimum = compiled_lower_bounds(components, terms_and_counts, radius, compiled)
         nonline_gap = minimum[q]
         minimum[q] = min(0, nonline_gap)
         if aggregate is None:
