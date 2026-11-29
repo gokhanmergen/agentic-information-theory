@@ -1,6 +1,8 @@
 import InfoTheory.Problems.SpernerCapacityDirectedGraphs
-import InfoTheory.Known
-import Mathlib.Analysis.SpecialFunctions.Log.Base
+import InfoTheory.Known.ZeroError
+import Mathlib.Algebra.Polynomial.BigOperators
+import Mathlib.Algebra.Polynomial.Eval.Degree
+import Mathlib.LinearAlgebra.Dimension.Constructions
 
 /-!
 # Certificate for `InfoTheory.Problems.SpernerCapacityDirectedGraphs`
@@ -17,6 +19,11 @@ Certified about the exact objects in `Statement`:
   balanced binary codes and `C(2m, m) ≥ 4^m/(2m+1)`; classical, cf. Gargano–Körner–Vaccaro,
   *Sperner capacities*, Graphs Combin. 9 (1993); Körner–Simonyi, JCTA 59 (1992)).
 
+* `card_le_pow_outDegree`, `two_rpow_spernerCapacity_le_min_degrees` — Alon's
+  finite-block and capacity bounds from the maximum out-degree and in-degree.
+* `spernerCapacity_directedCycle_eq` — `Σ = 1` for every consistently directed cycle
+  of length at least two.
+
 History: the entry previously stated `Σ(\vec{C}_5) < 1`; `one_le_spernerCapacity_directedCycle`
 shows that was false (with Alon's out-degree bound `Σ(\vec{C}_m) = 1`), which is why the
 entry was replaced (statement-fix commit 0c19d64).
@@ -28,8 +35,8 @@ entry was replaced (statement-fix commit 0c19d64).
   Shannon capacity of the edgeless confusability graph); `regression_empty` — the edgeless
   digraph has `Σ = 0 = log₂ Θ(K_n)`.
 
-Not certified: Alon's construction of tournaments with `2^{Σ} ≥ n/2` and transitive
-subtournaments of size `O(log n)`, and the out-degree upper bound.
+Not certified: Alon's construction of tournaments on `2n` vertices with `2^{Σ} ≥ √n` and
+transitive subtournaments of size `O(log n)`.
 -/
 
 open scoped BigOperators
@@ -130,6 +137,172 @@ theorem one_le_spernerCapacity [Fintype V] (D : DiGraph V) {u v : V} (huv : D.ed
   filter_upwards [eventually_gt_atTop 0] with m hm
   exact one_sub_log2_le_spernerCapacity D huv hm
 
+section Degree
+
+variable {V : Type*} [Fintype V]
+
+open Classical in
+/-- The vertices reached by an edge from x. -/
+noncomputable def outNeighbors (D : DiGraph V) (x : V) : Finset V :=
+  Finset.univ.filter (D.edge x)
+
+/-- Alon's finite-block out-degree bound. -/
+theorem card_le_pow_outDegree (D : DiGraph V) {d k : ℕ} {C : Finset (Fin k → V)}
+    (hD : ∀ x, (outNeighbors D x).card ≤ d) (hC : IsSpernerCode D k C) :
+    C.card ≤ (d + 1) ^ k := by
+  classical
+  let label (x : V) : ℚ := (Fintype.equivFin V x).val
+  have hlabel : Function.Injective label := by
+    intro x y he
+    apply (Fintype.equivFin V).injective
+    apply Fin.ext
+    change ((Fintype.equivFin V x).val : ℚ) = (Fintype.equivFin V y).val at he
+    exact_mod_cast he
+  let poly (x : V) : Polynomial ℚ :=
+    ∏ w ∈ outNeighbors D x, (Polynomial.X - Polynomial.C (label w))
+  have hdegree (x : V) : (poly x).natDegree < d + 1 := by
+    apply Nat.lt_succ_of_le
+    refine (Polynomial.natDegree_prod_le _ _).trans ?_
+    simpa only [Polynomial.natDegree_X_sub_C, Finset.sum_const, smul_eq_mul, mul_one] using hD x
+  let evaluate (x y : Fin k → V) : ℚ := ∏ i : Fin k, (poly (x i)).eval (label (y i))
+  let coeff (x : Fin k → V) (j : Fin k → Fin (d + 1)) : ℚ :=
+    ∏ i : Fin k, (poly (x i)).coeff (j i).val
+  let monomial (y : Fin k → V) (j : Fin k → Fin (d + 1)) : ℚ :=
+    ∏ i : Fin k, label (y i) ^ (j i).val
+  have heval (x y : Fin k → V) :
+      evaluate x y = ∑ j : Fin k → Fin (d + 1), coeff x j * monomial y j := by
+    simp only [evaluate, coeff, monomial, ← Finset.prod_mul_distrib]
+    rw [← Fintype.prod_sum (κ := fun _ : Fin k => Fin (d + 1))
+      (fun i j => (poly (x i)).coeff j.val * label (y i) ^ j.val)]
+    apply Finset.prod_congr rfl
+    intro i _
+    rw [Polynomial.eval_eq_sum_range' (hdegree (x i)), ← Fin.sum_univ_eq_sum_range]
+  have hfactor (x y : V) :
+      (poly x).eval (label y) = ∏ w ∈ outNeighbors D x, (label y - label w) := by
+    simp [poly, Polynomial.eval_prod]
+  have hdiag (x : Fin k → V) : evaluate x x ≠ 0 := by
+    apply Finset.prod_ne_zero_iff.mpr
+    intro i _
+    rw [hfactor]
+    apply Finset.prod_ne_zero_iff.mpr
+    intro w hw
+    have hedge : D.edge (x i) w := (Finset.mem_filter.mp hw).2
+    exact sub_ne_zero.mpr (fun he => D.irrefl (x i) ((hlabel he).symm ▸ hedge))
+  have hoff {x y : Fin k → V} (hx : x ∈ C) (hy : y ∈ C) (hne : x ≠ y) :
+      evaluate x y = 0 := by
+    obtain ⟨i, hi⟩ := hC x hx y hy hne
+    apply Finset.prod_eq_zero (Finset.mem_univ i)
+    rw [hfactor]
+    have hyi : y i ∈ outNeighbors D (x i) := Finset.mem_filter.mpr ⟨Finset.mem_univ _, hi⟩
+    exact Finset.prod_eq_zero hyi (sub_self _)
+  have hind : LinearIndependent ℚ (fun x : C => coeff x) := by
+    apply Fintype.linearIndependent_iff.mpr
+    intro a hsum y
+    have hcoeff (j : Fin k → Fin (d + 1)) : ∑ x : C, a x * coeff x j = 0 := by
+      simpa only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Pi.zero_apply] using congrFun hsum j
+    have hzero : ∑ x : C, a x * evaluate x y = 0 := calc
+      _ = ∑ x : C, ∑ j, a x * (coeff x j * monomial y j) := by
+        simp only [heval, Finset.mul_sum]
+      _ = ∑ j, (∑ x : C, a x * coeff x j) * monomial y j := by
+        rw [Finset.sum_comm]
+        simp only [Finset.sum_mul, mul_assoc]
+      _ = 0 := Finset.sum_eq_zero fun j _ => mul_eq_zero_of_left (hcoeff j) _
+    rw [Finset.sum_eq_single y] at hzero
+    · exact (mul_eq_zero.mp hzero).resolve_right (hdiag y)
+    · intro x _ hne
+      have hne' : (x : Fin k → V) ≠ y := fun e => hne (Subtype.ext e)
+      rw [hoff x.property y.property hne', mul_zero]
+    · simp
+  have h := hind.fintype_card_le_finrank
+  simpa [Module.finrank_pi_fintype, Fintype.card_fun] using h
+
+/-- Alon's capacity bound in terms of a uniform bound on every out-degree. -/
+theorem spernerCapacity_le_outDegree [Nonempty V] (D : DiGraph V) {d : ℕ}
+    (hD : ∀ x, (outNeighbors D x).card ≤ d) : spernerCapacity D ≤ log2 (d + 1 : ℕ) := by
+  classical
+  obtain ⟨v⟩ := ‹Nonempty V›
+  refine csSup_le ⟨_, 1, {fun _ => v}, one_pos, by simp, ?_, rfl⟩ ?_
+  · intro x hx y hy hxy
+    simp only [Finset.mem_singleton] at hx hy
+    exact (hxy (hx.trans hy.symm)).elim
+  · rintro r ⟨k, C, hk, hne, hC, rfl⟩
+    have hk' : (0 : ℝ) < k := by exact_mod_cast hk
+    have hsize : (C.card : ℝ) ≤ ((d + 1 : ℕ) : ℝ) ^ k := by
+      exact_mod_cast card_le_pow_outDegree D hD hC
+    have hpos : (0 : ℝ) < C.card := by exact_mod_cast hne.card_pos
+    have hlog := Real.log_le_log hpos hsize
+    rw [Real.log_pow] at hlog
+    rw [div_le_iff₀ hk']
+    unfold log2
+    rw [mul_comm _ (k : ℝ), ← mul_div_assoc]
+    exact div_le_div_of_nonneg_right hlog (Real.log_pos one_lt_two).le
+
+private def reverse (D : DiGraph V) : DiGraph V :=
+  ⟨fun x y => D.edge y x, D.irrefl⟩
+
+/-- The vertices with edges into x. -/
+noncomputable def inNeighbors (D : DiGraph V) (x : V) : Finset V :=
+  outNeighbors (reverse D) x
+
+/-- Alon's capacity bound in terms of a uniform bound on every in-degree. -/
+theorem spernerCapacity_le_inDegree [Nonempty V] (D : DiGraph V) {d : ℕ}
+    (hD : ∀ x, (inNeighbors D x).card ≤ d) :
+    spernerCapacity D ≤ log2 (d + 1 : ℕ) := by
+  have eq : spernerCapacity D = spernerCapacity (reverse D) := by
+    unfold spernerCapacity
+    apply congrArg (sSup : Set ℝ → ℝ)
+    ext r
+    apply exists_congr
+    intro k
+    apply exists_congr
+    intro C
+    have hs : IsSpernerCode D k C ↔ IsSpernerCode (reverse D) k C :=
+      ⟨fun hc x hx y hy he => hc y hy x hx he.symm,
+        fun hc x hx y hy he => hc y hy x hx he.symm⟩
+    rw [hs]
+  rw [eq]
+  exact spernerCapacity_le_outDegree _ hD
+
+theorem directedCycle_upper (m : ℕ) [NeZero m] : spernerCapacity (directedCycle m) ≤ 1 := by
+  classical
+  have hdeg (x : ZMod m) : (outNeighbors (directedCycle m) x).card ≤ 1 := by
+    have hsub : outNeighbors (directedCycle m) x ⊆ {x + 1} := by
+      intro y hy
+      have hh := (Finset.mem_filter.mp hy).2
+      change x ≠ y ∧ y - x = 1 at hh
+      simp only [Finset.mem_singleton]
+      exact (sub_eq_iff_eq_add.mp hh.2).trans (add_comm _ _)
+    simpa using Finset.card_le_card hsub
+  have h := spernerCapacity_le_outDegree (directedCycle m) hdeg
+  simpa [log2, (Real.log_pos one_lt_two).ne'] using h
+
+end Degree
+
+private theorem two_rpow_log2 {x : ℝ} (hx : 0 < x) :
+    (2 : ℝ) ^ log2 x = x := by
+  rw [Real.rpow_def_of_pos (by norm_num : (0 : ℝ) < 2), log2,
+    mul_comm (Real.log 2), div_mul_cancel₀ _ (Real.log_pos one_lt_two).ne', Real.exp_log hx]
+
+/-- Alon's degree bound on the exponential form of Sperner capacity. -/
+theorem two_rpow_spernerCapacity_le_min_degrees {V : Type*} [Fintype V] [Nonempty V]
+    (D : DiGraph V) {dOut dIn : ℕ}
+    (hout : ∀ x, (outNeighbors D x).card ≤ dOut)
+    (hin : ∀ x, (inNeighbors D x).card ≤ dIn) :
+    (2 : ℝ) ^ spernerCapacity D ≤ (min dOut dIn + 1 : ℕ) := by
+  have h : spernerCapacity D ≤ log2 (min dOut dIn + 1 : ℕ) := by
+    rcases le_total dOut dIn with hle | hle
+    · simpa only [min_eq_left hle] using spernerCapacity_le_outDegree D hout
+    · simpa only [min_eq_right hle] using spernerCapacity_le_inDegree D hin
+  have hr := Real.rpow_le_rpow_of_exponent_le (show (1 : ℝ) ≤ 2 by norm_num) h
+  rwa [two_rpow_log2 (by positivity)] at hr
+
+/-- A consistently directed cycle of length at least two has Sperner capacity one bit. -/
+theorem spernerCapacity_directedCycle_eq (m : ℕ) [NeZero m] (hm : 2 ≤ m) :
+    spernerCapacity (directedCycle m) = 1 := by
+  have : Fact (1 < m) := ⟨by omega⟩
+  have hedge : (directedCycle m).edge 0 1 := ⟨zero_ne_one, sub_zero (1 : ZMod m)⟩
+  exact le_antisymm (directedCycle_upper m) (one_le_spernerCapacity _ hedge)
+
 /-- `\vec{C}_5` has the edge `0 → 1`. -/
 theorem directedCycle5_edge : (directedCycle 5).edge 0 1 := by
   refine ⟨by decide, by decide⟩
@@ -178,8 +351,7 @@ theorem known_bounds_tournament {n : ℕ} (hn : 2 ≤ n)
           Real.rpow_le_rpow_of_exponent_le (by norm_num) h2
       _ = n := by
           rw [Fintype.card_fin]
-          have : log2 (n : ℝ) = Real.logb 2 n := rfl
-          rw [this, Real.rpow_logb (by norm_num) (by norm_num) hn0]
+          exact two_rpow_log2 hn0
 
 /-! ### Regression: solved cases -/
 
