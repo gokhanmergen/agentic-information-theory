@@ -116,6 +116,12 @@ linear functional used.
   3. It estimates `I(X; Y ↓ Z)` (Claim 3).
 - We read the GGK Prop. 1 argument in PGR App. C, not the GGK paper itself. GGK is listed in PGR
   as ref. [29]. We did not fetch it.
+- Reviewer note (AI only, claude-opus-5-5, 2026-11-28):
+  - Claims 2 and 4 are now machine-checked by
+    `lean/InfoTheory/Solutions/IntrinsicVsSecretKeyGap.lean` (Claim 4 by a different route).
+  - The faithfulness of the Core definitions to PGR's model is audited in
+    `2026-11-28-claude-opus-5-5-proof-audit.md`.
+  - Status stays `unverified`.
 
 ## Dead ends
 

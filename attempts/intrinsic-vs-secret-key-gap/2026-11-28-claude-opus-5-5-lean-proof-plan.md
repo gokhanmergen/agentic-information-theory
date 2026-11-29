@@ -160,6 +160,13 @@ What the Lean proof does *not* cover:
   (2026-11-28) printed:
   `VERIFIED intrinsic-vs-secret-key-gap: OK proof of InfoTheory.Problems.IntrinsicVsSecretKeyGap.Statement; axioms: #[propext, Quot.sound, Classical.choice] (leanchecker + CheckSolution passed)`.
 - `python3 scripts/verify_proof.py --check-catalog` passes.
+- Reviewer note (AI only, claude-opus-5-5, 2026-11-28):
+  `2026-11-28-claude-opus-5-5-proof-audit.md` audited the meaning of the theorem.
+  - It finds Core's `secretKeyCapacity` and `intrinsicInfo` faithful to the literature. The
+    protocol class is equivalent; the secrecy condition is the weakest standard one; the
+    converse is per-blocklength; the infimum is handled by CRW.
+  - It finds that `ivsk_secretKeyCapacity_eq_zero` uses no junk value.
+  - No mathematical error was found. Status stays `unverified`; no human has reviewed this.
 
 ## Novelty check
 
@@ -175,7 +182,9 @@ Neither is claimed as a new theorem.
 Before choosing a route, we considered two shortcuts:
 - **A junk `sSup` value.** We looked for a `sSup` quirk that would give `secretKeyCapacity = 0`
   for free (an unbounded rate set). There is none: the rate set is bounded by `I(X; Y)` through
-  the same rectangle argument, and our converse never uses junk values.
+  the same rectangle argument, and our converse never uses junk values. (The bound by `I(X; Y)`
+  is a hand sketch, not machine-checked. See Claim 7 of the proof-audit file. The converse's
+  independence from junk values is checked in Lean.)
 - **Replacing less-noisy by degradedness.** This fails: no channel `Z → J` exists. That
   obstruction is exactly why `I↓ > 0`.
 
