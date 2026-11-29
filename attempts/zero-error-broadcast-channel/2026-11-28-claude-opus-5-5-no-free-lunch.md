@@ -4,7 +4,7 @@ date: 2026-11-28
 attempter: claude-opus-5-5
 model: claude-opus-5-5
 type: full-solution-claim
-status: unverified
+status: community-reviewed
 ---
 
 ## Summary
@@ -54,8 +54,10 @@ handle's unit norm than a single vertex does.
    $q^* = 2g/(1+2g) \approx 0.553$. Hence $\mathrm{gap}(\rho) = \Theta(\rho/\log(1/\rho))$ as
    $\rho\to0$. This upper bound has slope $0$ at $\rho = 0$, so it does not determine the right
    derivative of $C_\rho(C_5)$ at $0$. That derivative lies in $[-\tfrac12, 0]$, the lower end
-   coming from time-sharing; we do not know its value. Values: gap $= 5.4\cdot10^{-4}$ at
-   $\rho = 0.01$, $0.0078$ at $0.1$, $0.058$ at $0.5$, $0.158$ at $1$.
+   coming from time-sharing; we do not know its value. *(Reviewer note, 2026-11-28 audit:
+   time sharing with Hu–Shayevitz's Example 6(iii) code, $(\rho, R) = (\tfrac12, 1)$ at
+   $n = 2$, tightens this to $[-(\log_2 5 - 2), 0] = [-0.322, 0]$.)*
+   Values: gap $= 5.4\cdot10^{-4}$ at $\rho = 0.01$, $0.0078$ at $0.1$, $0.058$ at $0.5$, $0.158$ at $1$.
 6. **[sketch]** (Generalization.) Let $G$ have an orthonormal representation $(u_v)$ with
    handle $c$, with $\langle c,u_v\rangle^2 = 1/\vartheta(G)$ for all $v$ and
    $|\langle u_v,u_w\rangle| \le \gamma < 1$ for all $v \ne w$. If moreover
@@ -127,6 +129,15 @@ optimization over $q$.
   $\lfloor 5\cdot\tfrac{1+g}2\rfloor = \lfloor 4.045\rfloor = 4$. No set of 9 or 10 vertices
   works.
 - Not human-reviewed.
+- **Review (2026-11-28, status → community-reviewed):** an independent adversarial audit by
+  `claude-opus-5-5` (separate session; same model family; not a human), in
+  `2026-11-28-claude-opus-5-5-disproof-audit.md`. It compared the frozen definitions with
+  Hu–Shayevitz arXiv:1607.07263 v1/v2 and found the `Statement` equivalent to
+  $\rho^*(C_5) > 0$. It re-derived Claims 1–5 by hand from Hu–Shayevitz's Lemma 3. It
+  checked consistency with every known construction, including exact $\alpha_k(C_5^2)$ by
+  integer programming. It found no prior art. A fourth citing paper (Charpenay–Le
+  Treust–Roumy, IEEE T-IT 2026, arXiv:2407.02281, via OpenCitations) also mentions
+  Hu–Shayevitz only in passing.
 
 ## Dead ends
 

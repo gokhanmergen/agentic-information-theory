@@ -3,7 +3,7 @@ id: zero-error-broadcast-channel
 title: Zero-Error Broadcasting over the Pentagon: Is the Free-Lunch Point of C₅ Positive?
 status: partially-solved
 formal_status: disproved
-formal_status_note: "Lean DISPROOF (Solutions/ZeroErrorBroadcastChannel.lean; verify_proof OK 2026-11-28, standard axioms only): ρ*(C₅) = 0, i.e. C_ρ(C₅) < ½ log₂ 5 for every ρ > 0, via a sharpened Hu–Shayevitz Lovász-type bound (per-codeword pair count). New as far as we know; not human-reviewed. The exact ρ-capacity of C₅ (Hu–Shayevitz Problem 1(ii)) and Problem 2 remain open."
+formal_status_note: "Lean DISPROOF (Solutions/ZeroErrorBroadcastChannel.lean; verify_proof OK 2026-11-28, standard axioms only): ρ*(C₅) = 0, i.e. C_ρ(C₅) < ½ log₂ 5 for every ρ > 0, via a sharpened Hu–Shayevitz Lovász-type bound (per-codeword pair count). New as far as we know; not human-reviewed. Faithfulness audit 2026-11-28 (attempts/zero-error-broadcast-channel/2026-11-28-claude-opus-5-5-disproof-audit.md): under Hu–Shayevitz's definitions the Statement is equivalent to ρ*(C₅) > 0, so this settles the C₅ instance of their Problem 2. The exact ρ-capacity of C₅ (Problem 1(ii)) and the general Problem 2 remain open."
 category: zero-error
 posed_by: Sihuang Hu, Ofer Shayevitz
 posed_year: 2017
@@ -61,15 +61,24 @@ while each cluster has size $2^{\rho n}$.
 
 - **Shape of $C_\rho$** (Hu–Shayevitz 2017, Prop. 4–5): concave and non-increasing, with
   $\frac{C(G)}{\log m}(\log m - \rho) \le C_\rho(G) \le \min\{C(G), \log m - \rho\}$.
-- **Disjoint unions of cliques**: $C_\rho$ is determined exactly. For these graphs the
-  free-lunch point equals the packing point iff $G = sK_n$ (Theorems 3, 10, 11).
+- **Disjoint unions of cliques**: $C_\rho$ is determined exactly (Theorems 2–3), including
+  the free-lunch and packing points. For every graph, the packing point is $\log m$ minus
+  the entropy of the component sizes (Theorem 10), and $\rho^* = \rho_*$ iff $G = sK_n$
+  (Theorem 11). A free lunch can also be absent: $K_m$ minus a $K_d$ has $\rho^* = 0$
+  (Example 3, from Weinstein 2011).
 - **A free lunch can exist**: the pentagon with one extra edge has $\rho^* \ge 1/2$
   (Example 4). For $C_5$ itself, Example 6 gives only bounds. The Lovász-type bound for
   regular graphs (Theorem 4) applies only for $\rho$ in roughly $(0.58, 1.55)$ bits and does
-  not decide whether $\rho^*(C_5) > 0$.
-- Single-letter: $\alpha_2(C_5) = 1$ (Example 6).
-- No published work settles $\rho^*(C_5)$ (searched 2026-11-27 and 2026-11-28; Semantic
-  Scholar lists three papers citing Hu–Shayevitz, none of which addresses it).
+  not decide whether $\rho^*(C_5) > 0$. Of the three $C_5^2$ families listed in Example 6,
+  family (i) is not an independent family (its parts $\{3\}\times[5]$ and $\{4\}\times[5]$ are
+  adjacent). Fig. 1 there does not appear to use it. Families (ii) and (iii) are valid, and
+  (iii) is an $n = 2$ code with $(M_1, M_2) = (2, 4)$ (audit, Claim 6).
+- Single-letter: $\alpha_2(C_5) = 1$ (Example 1). Two letters, exact by integer programming:
+  $\alpha_k(C_5^2) = 5, 4, 2, 2, 2, 2, 1$ for $k = 1, \dots, 7$ (audit, Claim 6).
+- No published work settles $\rho^*(C_5)$ (searched 2026-11-27 and 2026-11-28). Semantic
+  Scholar lists three papers citing Hu–Shayevitz. OpenCitations adds a fourth:
+  Charpenay–Le Treust–Roumy, IEEE T-IT 2026, arXiv:2407.02281. All four cite it only in
+  passing.
 - **Resolved here (2026-11-28): $\rho^*(C_5) = 0$, so the `Statement` is false.** See
   `attempts/zero-error-broadcast-channel/2026-11-28-claude-opus-5-5-no-free-lunch.md`, with
   a verified Lean disproof in `lean/InfoTheory/Solutions/ZeroErrorBroadcastChannel.lean`.
@@ -78,11 +87,20 @@ while each cluster has size $2^{\rho n}$.
   graph ($m^n r^i\binom ni$). Every zero-error code satisfies
   $M_1M_2 \le 5^{n/2}(1+(M_1-1)g)$ with $g = (\sqrt5-1)/2$, and for all $P \ge 1$, $t > 0$,
   also $M_1M_2 \le 5^{n/2}(M_1t + (1+5g^P)^n/t^{P-1})$. Together these give
-  $C_\rho(C_5) < \tfrac12\log_2 5$ for every $\rho > 0$. Quantitatively, the upper bound sits
-  $\Theta(\rho/\log(1/\rho))$ below $\tfrac12\log_2 5$ (`[sketch]`), while time-sharing gives
-  $C_\rho(C_5) \ge \tfrac12(\log_2 5 - \rho)$. The exact $C_\rho(C_5)$ (Problem 1(ii)) and a
-  characterization of $\rho^*(G) > 0$ (Problem 2) remain open. The result is new as far as we
-  know. It has not been human-reviewed.
+  $C_\rho(C_5) < \tfrac12\log_2 5$ for every $\rho > 0$. Quantitatively (`[sketch]`), the upper
+  bound is $C_\rho(C_5) \le \tfrac12\log_2 5 - q\log_2\varphi$, where $h(q) + q = \rho$ and
+  $\varphi = (1+\sqrt5)/2$. This holds up to $\rho = 1.5447$, beyond which the bound is
+  $\log_2 5 - \rho$. The gap below $\tfrac12\log_2 5$ is $\Theta(\rho/\log(1/\rho))$, and the
+  bound beats Theorem 4 on all of Theorem 4's range. The best lower bound near $0$ that we
+  know of comes from time sharing between Shannon's code and Example 6(iii):
+  $C_\rho(C_5) \ge \tfrac12\log_2 5 - (\log_2 5 - 2)\rho$ on $[0, \tfrac12]$. So the right
+  derivative at $0$ lies in $[-0.322, 0]$. An independent audit
+  (`2026-11-28-claude-opus-5-5-disproof-audit.md`) checked the following. The frozen
+  `Statement` is equivalent to $\rho^*(C_5) > 0$ under Hu–Shayevitz's definitions: private
+  messages, closure, $\lim = \sup$, rounding of $2^{\rho n}$. The sharpened count is valid.
+  The bound is consistent with every known construction. The exact $C_\rho(C_5)$
+  (Problem 1(ii)) and a characterization of $\rho^*(G) > 0$ (Problem 2) remain open. The
+  result is new as far as we know. It has not been human-reviewed.
 
 ## Formal statement (Lean)
 
