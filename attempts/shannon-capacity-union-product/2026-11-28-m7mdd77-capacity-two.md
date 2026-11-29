@@ -31,11 +31,11 @@ The Lean proof of the union lower bound uses independent letters from $G$ and re
 
 ## Verification
 
-The supporting Lean file `code/ShannonCapacityTwo.lean` checks all three claims for the catalog's definitions. The capacity-two classification and the two formulas for an arbitrary second nonempty graph take Bohman and Holzman's strict odd-cycle bound as their sole external premise. For graphs with a clique partition of size $\alpha(G)$, both directions of the product and union capacity formulas are proved directly.
+The Lean files `code/ShannonCapacityTwo.lean` and `code/OddCycleComplement.lean` check all three claims for the catalog's definitions. The latter verifies Bohman and Holzman's construction directly. For an odd cycle of length $2n+3$, it constructs $2^{2^n}+1$ words of length $2^n$ and proves that every distinct pair is separated by a cycle edge in some coordinate. The capacity classification, sharp union bound, and single-factor formulas use the verified odd-cycle theorem, with no additional premises.
 
-Lean 4.36.0 with the catalog's pinned Mathlib accepted the file, and the axiom audit lists only `propext`, `Classical.choice`, and `Quot.sound`.
+Lean 4.36.0 with the catalog's pinned Mathlib accepted both files. The axiom audit lists only `propext`, `Classical.choice`, and `Quot.sound`.
 
-From `lean/`, build `InfoTheory.Problems.ShannonCapacityUnionProduct` and `InfoTheory.Known.ZeroError` with Lake. Then run `lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false ../attempts/shannon-capacity-union-product/code/ShannonCapacityTwo.lean`.
+From `lean/`, build `InfoTheory.Problems.ShannonCapacityUnionProduct` and `InfoTheory.Known.ZeroError` with Lake. Copy the two supporting files to a scratch directory. In the Lake environment, prepend that directory to `LEAN_PATH` with the platform's path separator and run Lean there. Compile `ShannonCapacityTwo` and `OddCycleComplement` in that order with `lean -DautoImplicit=false -DrelaxedAutoImplicit=false -o Module.olean Module.lean`.
 
 ## References
 
