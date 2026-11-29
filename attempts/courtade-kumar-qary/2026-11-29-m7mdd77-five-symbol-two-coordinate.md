@@ -32,8 +32,9 @@ under row permutations.
 
 An arbitrary subset of the $5\times5$ grid is represented by five
 five-bit row masks. Sorting those masks leaves its profile invariant.
-The verifier visits every nonempty sorted choice, exactly
-$\binom{36}{5}-1=376{,}991$, and finds 2,153 distinct profiles. It
+The verifier also sorts the columns using the argument in the
+[six-symbol proof](2026-11-29-m7mdd77-six-symbol-two-coordinate.md).
+It visits 24,519 nonempty grids and finds 2,153 distinct profiles. It
 checks that the size-five line profile occurs exactly for full rows
 or columns. A partition into five lines uses only parallel lines
 and gives a permuted coordinate projection.

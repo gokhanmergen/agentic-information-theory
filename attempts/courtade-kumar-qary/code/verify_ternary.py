@@ -7,9 +7,9 @@ from functools import lru_cache
 from itertools import product
 from fractions import Fraction
 
-BITS = 84
+BITS = 128
 SCALE = 1 << BITS
-TERMS = 36
+TERMS = 44
 ZERO = (0, 0)
 ONE = (SCALE, SCALE)
 if not __debug__:

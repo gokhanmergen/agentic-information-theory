@@ -54,6 +54,11 @@ In their 2014 paper introducing the most-informative Boolean function conjecture
   each fiber before enumeration leaves only 2,153 profiles to compare.
   See the five-symbol two-coordinate attempt for the exact verifier.
 
+- **Six-symbol two-coordinate case:** For $q=6$ and $n=2$, dictators
+  are the only maximizers for every $0<\alpha<5/6$. The exact verifier
+  enumerates fiber profiles using row and column permutations.
+  See the six-symbol two-coordinate attempt for the proof and verifier.
+
 ## Formal statement and certificate
 
 **Provenance check (2026-11-28): posing unverified.**

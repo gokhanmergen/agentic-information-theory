@@ -2,9 +2,28 @@
 from collections import Counter, defaultdict
 from fractions import Fraction
 from itertools import combinations_with_replacement
-from math import comb
 
 from verify_ternary import BITS, ONE, SCALE, ZERO, add, divide, log_range, mul, ratio, scale, sub
+
+
+def sorted_grids(q):
+    """Generate every grid whose rows and columns are lexicographically sorted."""
+    masks = range(1 << q)
+    boundaries = (1 << (q - 1)) - 1
+    descents = [(mask >> 1) & ~mask for mask in masks]
+    ascents = [mask & ~(mask >> 1) & boundaries for mask in masks]
+    allowed = [tuple(mask for mask in masks if not descents[mask] & ~strict)
+               for strict in range(1 << (q - 1))]
+
+    def extend(prefix, first, strict):
+        if len(prefix) == q:
+            yield prefix
+            return
+        for mask in allowed[strict]:
+            if mask >= first:
+                yield from extend((*prefix, mask), mask, strict | ascents[mask])
+
+    return extend((), 0, 0)
 
 
 def enumerate_profiles(q):
@@ -15,11 +34,13 @@ def enumerate_profiles(q):
     profiles = defaultdict(set)
     max_internal_edges = 0
     line_count = 0
-    for masks in combinations_with_replacement(range(1 << q), q):
+    nonempty_grids = 0
+    for masks in sorted_grids(q):
         row_counts = tuple(weights[r] for r in masks)
         k = sum(row_counts)
         if not k:
             continue
+        nonempty_grids += 1
         column_counts = tuple(map(sum, zip(*(rows[r] for r in masks))))
         counts = Counter(
             (k, row_counts[i] + column_counts[j], rows[r][j])
@@ -36,9 +57,8 @@ def enumerate_profiles(q):
                 degrees = row_counts + column_counts
                 internal_edges = sum(d * (d - 1) for d in degrees)
                 max_internal_edges = max(max_internal_edges, internal_edges)
-    # The sorted row masks give one horizontal class and q vertical classes.
-    assert line_count == q + 1
-    return {k: sorted(shapes) for k, shapes in profiles.items()}, line, max_internal_edges
+    assert line_count == 2
+    return {k: sorted(shapes) for k, shapes in profiles.items()}, line, max_internal_edges, nonempty_grids
 
 
 def quadratic_coefficient(q, profile):
@@ -136,7 +156,7 @@ def check_middle(q, endpoints, differences, partitions):
 
 def verify(q, high_exponent, low_exponent, profile_count, partition_count, internal_edges, gaps):
     n = q * q
-    profiles, line, max_internal_edges = enumerate_profiles(q)
+    profiles, line, max_internal_edges, grids = enumerate_profiles(q)
     partitions = size_partitions(q)
     assert sum(map(len, profiles.values())) == profile_count
     assert len(partitions) == partition_count
@@ -144,8 +164,7 @@ def verify(q, high_exponent, low_exponent, profile_count, partition_count, inter
     check_quadratic(q, profiles, line, partitions, gaps)
     endpoints = SCALE >> high_exponent, SCALE - (SCALE >> low_exponent)
     intervals, depth, bound = check_middle(q, endpoints, signed_profiles(q, profiles, line), partitions)
-    row_classes = comb((1 << q) + q - 1, q) - 1
-    print(f'{row_classes:,} nonempty choices of sorted rows: {profile_count:,} profiles, '
+    print(f'{grids:,} nonempty grids with sorted rows and columns: {profile_count:,} profiles, '
           f'{partition_count} unbalanced size partitions.')
     print(f'{intervals} intervals, maximum bisection depth {depth}.')
     print(f'Smallest certified gap in nats: {Fraction(bound, q * n * SCALE)}.')

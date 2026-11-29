@@ -106,16 +106,16 @@ corresponds to $\alpha=2^{-24}$. Together with the two endpoint
 proofs this covers $0<\alpha<2/3$.
 
 Each arithmetic interval has endpoints that are integer multiples
-of $2^{-84}$. Addition, subtraction, multiplication and division
+of $2^{-128}$. Addition, subtraction, multiplication and division
 by positive integers round the lower endpoint down and the upper
 endpoint up. For the logarithm of a positive dyadic endpoint,
 the verifier reduces by an exact power of two to a mantissa
 $m\in[1,2)$ and uses
 $$\ln m
- =2\sum_{j=0}^{35}\frac{w^{2j+1}}{2j+1}+R,\qquad
+ =2\sum_{j=0}^{43}\frac{w^{2j+1}}{2j+1}+R,\qquad
  w=\frac{m-1}{m+1}.$$
 For $0\le w\le1/3$, the omitted positive tail is at most
-$2\cdot 3^{-73}/(73(1-1/9))<2^{-84}$. The verifier checks
+$2\cdot 3^{-89}/(89(1-1/9))<2^{-128}$. The verifier checks
 this inequality with integers and uses the same series at $w=1/3$
 for $\ln2$. It bounds the logarithm of an interval by its endpoint
 logarithms. No floating-point arithmetic is used.

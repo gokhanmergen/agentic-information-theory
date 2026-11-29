@@ -34,9 +34,9 @@ common contribution for a full row or column $\ell$. Every dictator has
 mutual information $4F_\ell$.
 
 The verifier covers the $2^{16}-1=65{,}535$ nonempty subsets by
-sorting their four row masks. This visits 3,875 nonempty choices
-and finds 178 profiles, since rearranging rows leaves every profile
-unchanged. An individual fiber in a four-fiber size partition
+sorting their rows and columns as in the
+[six-symbol proof](2026-11-29-m7mdd77-six-symbol-two-coordinate.md).
+This visits 649 nonempty grids and finds 178 profiles. An individual fiber in a four-fiber size partition
 $(4,4,4,4)$ has the line profile exactly when it is a full row or column.
 Four disjoint full rows or columns must all be parallel, since an
 intersecting row and column cannot coexist as fibers. They give exactly
@@ -122,7 +122,7 @@ label law on this endpoint interval.
 
 The verifier covers $[2^{-14},1-2^{-32}]$ in $\rho$. At its right
 endpoint $\alpha=\tfrac34 2^{-32}$, so the intervals overlap. It
-uses the 84-bit dyadic interval and logarithm routines from
+uses the 128-bit dyadic interval and logarithm routines from
 [the ternary verifier](code/verify_ternary.py). For a posterior term
 the derivative of $\phi_p(u(\rho))$ is $u'(\rho)\ln(u(\rho)/p)$ with
 $$
