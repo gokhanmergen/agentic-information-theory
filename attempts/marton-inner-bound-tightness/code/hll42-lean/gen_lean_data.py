@@ -316,6 +316,16 @@ NEED = {"W": "lh", "UW": "lh", "VW": "lh", "UVW": "l", "Y": "l", "Z": "l", "WY":
 parts = []
 for k, (dist, vf, ty, hv) in SPEC.items():
     c = CERT[k]
+    if hv.startswith("fun t => "):
+        lemma, phi = hv[len("fun t => "):].split(" (", 1)
+        phi = "(" + phi.rsplit(" t.1 t.2", 1)[0]
+        vname = "vY" if lemma == "pmf_vY" else "vZ"
+        parts.append(f"""
+theorem pmf{k} (t : {ty}) : ({dist}).pmf t = ({vname} {phi} t.1 t.2 : ℝ) := by
+  rcases t with ⟨b, y⟩
+  exact {lemma} {phi} b y
+""")
+        hv = f"pmf{k}"
     parts.append(f"""
 /-! #### `{k}` -/
 
