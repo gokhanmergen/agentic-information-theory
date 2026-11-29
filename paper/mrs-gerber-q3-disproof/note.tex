@@ -1,0 +1,798 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{xcolor}
+
+\hypersetup{colorlinks=true, linkcolor=blue!50!black, citecolor=blue!50!black, urlcolor=blue!50!black}
+
+% Symbol footnotes (*, \dag, ...) so the Muse credit gets an asterisk.
+\renewcommand{\thefootnote}{\fnsymbol{footnote}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\f}{f}
+\newcommand{\fsym}{f_{\mathrm{sym}}}
+\newcommand{\hfun}{h}
+\newcommand{\dd}{\mathrm{d}}
+
+\title{A Counterexample to Convexity in a Cyclic-Group Generalization\\ of Mrs.\ Gerber's Lemma}
+\author{deliquidate, with Muse\thanks{Muse is an AI agent developed by Meta Platforms.}}
+\date{November 28, 2026}
+
+\begin{document}
+
+\maketitle
+
+%======================================================================
+\section{Abstract}
+%======================================================================
+
+Mrs.\ Gerber's lemma states that for binary random variables the map
+$u \mapsto h(h^{-1}(u) \star \alpha)$ is convex, where $h$ is the binary
+entropy function and $\star$ is binary convolution. Jog and Anantharam
+proved the analogous statement for groups of order $2^m$ and conjectured
+that the corresponding convexity holds for every finite abelian group.
+We disprove the conjecture at $q = 3$.
+
+Let $f_3(u,v) = \inf\{H(X+Y) : X, Y \text{ independent on } \Z/3\Z,
+\ H(X) \ge u, \ H(Y) \ge v\}$, with entropy in bits. At $v = 1.1514$,
+with $u_1 = 1.4920$, $\bar u = 1.55690432$, $u_2 = 1.5848$ and
+$\lambda = 0.3006$ (so $\bar u = \lambda u_1 + (1-\lambda) u_2$), we
+prove
+\[
+  f_3(\bar u, v) - \bigl[\lambda f_3(u_1,v) + (1-\lambda) f_3(u_2,v)\bigr]
+  \approx +5.0098470007 \times 10^{-5} > 0,
+\]
+violating convexity of $u \mapsto f_3(u,v)$. The three values of $f_3$ are identified with the corresponding
+symmetric--symmetric entropies by the joint-optimality argument. The
+displayed decimal values and Jensen gap are numerical evaluations of
+explicit entropy expressions. The proof is a KKT
+classification of the two-angle Fourier problem combined with a
+validated enclosure ruling out interior critical points. The complete
+proofs are given in the companion paper \cite{deliquidate2026full};
+this note states the result, exhibits the counterexample, and sketches
+the argument. The cases $q = 5$ and other $q$ remain open, as does the
+$n$-letter tensorized form of the inequality.
+
+%======================================================================
+\section{Introduction}
+%======================================================================
+
+For independent binary random variables $X$ and $Z$ with $H(Z) = h(\alpha)$,
+where $h$ is the binary entropy function, Mrs.\ Gerber's lemma asserts
+that the map $u \mapsto h(h^{-1}(u) \star \alpha)$ is convex on $[0,1]$,
+where $\star$ denotes binary convolution,
+$a \star b = a(1-b) + (1-a)b$. The lemma was proved by Wyner and Ziv
+\cite{wynerziv1973} and has been a central tool in information theory
+ever since, notably in Shamai and Wyner's binary analog of the entropy
+power inequality \cite{shamaiwyner1990}.
+
+A natural question is whether the same convexity persists when the binary
+alphabet is replaced by a larger group. Jog and Anantharam
+\cite{joganantharam2014} proved the entropy power inequality and
+Mrs.\ Gerber's lemma for groups of order $2^m$, and conjectured that the
+corresponding convexity holds for general finite abelian groups. The
+conjecture is recorded in the open-problem catalog of Mergen
+\cite{mergen2026} as problem \texttt{mrs-gerber-general}: for every
+integer $q \ge 2$ and every fixed $v \in [0, \log_2 q]$, the function
+$u \mapsto f_q(u,v)$ is convex on $[0, \log_2 q]$, where
+\begin{equation}
+\label{eq:fq}
+  f_q(u,v) = \inf\bigl\{ H(X+Y) : X, Y \text{ independent on } \Z/q\Z,
+  \ H(X) \ge u,\ H(Y) \ge v \bigr\},
+\end{equation}
+with entropy in bits. Jog and Anantharam report that they ``have carried
+out simulations to test Conjecture 1 for $Z_3$ and $Z_5$ and it appears to
+hold for these groups'' \cite{joganantharam2014}. The present note
+exhibits a candidate violation at $q = 3$. (Note added, 29 November 2026:
+an independent disproof at $q = 6$, using the two incomparable subgroups
+of $\Z/6\Z$, is elementary, computer-free, and machine-checked in Lean;
+it does not cover $q = 3$, which has no nontrivial subgroups.)
+
+\begin{theorem}[Disproof of the cyclic-group generalization at $q=3$]
+\label{thm:main}
+Let $v = 1.1514$, $u_1 = 1.4920$, $u_2 = 1.5848$,
+$\bar u = 1.55690432$ and $\lambda = 0.3006$, so that
+$\bar u = \lambda u_1 + (1-\lambda) u_2$. Then
+\begin{equation}
+\label{eq:main-gap}
+  f_3(\bar u, v) - \bigl[\lambda f_3(u_1,v) + (1-\lambda) f_3(u_2,v)\bigr]
+  \approx +5.0098470007 \times 10^{-5} > 0,
+\end{equation}
+where the three values of $f_3$ are
+\begin{equation}
+\label{eq:f3-values}
+  f_3(u_1,v) \approx 1.5541596098399786, \qquad
+  f_3(\bar u,v) \approx 1.5757162992430196, \qquad
+  f_3(u_2,v) \approx 1.5849096683659065,
+\end{equation}
+in bits. Hence $u \mapsto f_3(u,v)$ is not convex, and the conjecture
+as stated --- convexity for every $q \ge 2$ and every fixed $v$ --- is
+false.
+\end{theorem}
+
+The gap is small, about $5 \times 10^{-5}$ bits, and it is localized:
+it sits near the top of the entropy range, at $u$ close to
+$\log_2 3 = 1.5849625007211562$, where the symmetric curve
+$f_{\mathrm{sym}}$ turns from convex to concave. That a gap of this
+size is genuine, and not a numerical artifact, is the substance of the
+argument sketched in \S\ref{sec:argument}. The values in
+\eqref{eq:f3-values} are not upper bounds obtained by exhibiting a
+good pair of distributions: we prove that the symmetric pair is the
+\emph{joint minimiser} of $H(X+Y)$ at each of the three points, so the
+values are exact.
+
+This note is the short form of the result. Section~\ref{sec:counterexample}
+exhibits the counterexample and the explicit distributions.
+Section~\ref{sec:argument} sketches the proof of joint symmetric
+optimality: the reduction to two angles, the fixed-$Q$ lemma, the KKT
+classification, and the validated enclosure. The statements in
+\S\ref{sec:argument} are proved in full in the companion paper
+\cite{deliquidate2026full}; we state them, explain how they fit together,
+and give the idea of the analytic proofs where they are short. The one
+computer-assisted step, the enclosure of \S\ref{sec:enclosure}, is a
+validated enclosure with complete error accounting, not a floating-point
+experiment. Section~\ref{sec:whats-new} says what the counterexample
+does and does not settle, and \S\ref{sec:open} lists open questions.
+A Lean formalization of this disproof is in progress and will be
+reported separately; nothing in this note depends on it.
+
+%======================================================================
+\section{The Ternary Counterexample}
+%======================================================================
+\label{sec:counterexample}
+
+\subsection{Setting: symmetric distributions on $\Z/3\Z$}
+
+All entropies are Shannon entropies with logarithms to base $2$,
+measured in bits, unless stated otherwise; derivative formulas are
+stated in nats where noted, and signs are base-independent. The
+entropy function and its basic properties are classical; see
+\cite{shannon1948} and \cite{coverthomas2006}. The
+infimum in \eqref{eq:fq} is attained: the set of pairs of distributions
+on a finite group is compact and $H$ is continuous, so the infimum is
+a minimum. The entropy floors are active at the optimum for
+$u,v\in(1,\log_2 3)$ (the floors lemma of the companion paper
+\cite{deliquidate2026full}, proved by a Chebyshev/log-mean argument),
+so we work with $H(X) = u$, $H(Y) = v$.
+
+A distribution on $\Z/3\Z$ is \emph{symmetric} if it is invariant
+under some reflection $x\mapsto -x+b$, i.e.\ if two of its entries
+are equal. The \emph{peaked} symmetric distributions are
+$P_t=(1-2t,t,t)$ for $t\in[0,1/3]$, invariant under $j\mapsto -j$;
+their rotations $(t,1-2t,t)$ and $(t,t,1-2t)$ are the
+\emph{dipped} symmetric distributions, invariant under
+$j\mapsto2-j$ and $j\mapsto1-j$ respectively. In Fourier terms
+(see \S\ref{sec:reduction}), a distribution is symmetric exactly
+when $\theta\equiv0$ (peaked) or $\theta\equiv\pi/3$ (dipped)
+modulo $2\pi/3$; for other $\theta$ all three entries are distinct. The entropy of $P_t$ is
+\begin{equation}
+\label{eq:phi}
+  \varphi(t) = H(P_t) = -(1-2t)\log_2(1-2t) - 2t\log_2 t,
+\end{equation}
+a strictly increasing function of $t$ on $[0, 1/3]$ with
+$\varphi(0) = 0$ and $\varphi(1/3) = \log_2 3$. For any
+$u \in [0, \log_2 3]$ we write $t(u) = \varphi^{-1}(u)$ for the unique
+parameter with $H(P_{t(u)}) = u$. The convolution of two peaked
+symmetric distributions is peaked symmetric, with the parameter law
+\begin{equation}
+\label{eq:conv-t}
+  t_2 = s + t - 3st,
+\end{equation}
+where $s$ and $t$ are the parameters of the two factors. We define the
+\emph{symmetric value}
+\begin{equation}
+\label{eq:fsym}
+  \fsym(u,v) = \varphi\bigl(t(u) + t(v) - 3\, t(u) t(v)\bigr)
+  = H(P_{t(u)} \ast P_{t(v)}),
+\end{equation}
+the entropy of the sum of the symmetric distributions of entropies
+$u$ and $v$. Clearly $\fsym(u,v) \ge f_3(u,v)$, since the symmetric
+pair is one feasible pair. The central question is whether equality
+holds at the points of interest; \S\ref{sec:argument} proves that it
+does.
+
+\subsection{The three points}
+
+Fix $v = 1.1514$. The relevant parameters, computed at 50 digits, are:
+\begin{equation}
+\label{eq:params}
+\begin{aligned}
+  s &= t(v) = 0.14341044827833436, & 1 - 3s &= 0.569768655,\\
+  t(u_1) &= 0.24608830440224521, & u_1 &= 1.4920,\\
+  t(\bar u) &= 0.28592638701777594, & \bar u &= 1.55690432,\\
+  t(u_2) &= 0.32978946282899916, & u_2 &= 1.5848.
+\end{aligned}
+\end{equation}
+The symmetric distributions are therefore
+\begin{align*}
+  P_1 &= (0.50782339,\ 0.24608830,\ 0.24608830), &
+  Q &= (0.71317910,\ 0.14341045,\ 0.14341045),\\
+  \bar P &= (0.42814723,\ 0.28592639,\ 0.28592639), &
+  P_2 &= (0.34042107,\ 0.32978946,\ 0.32978946),
+\end{align*}
+with $H(P_1) = 1.4920$, $H(Q) = 1.1514$, $H(\bar P) = 1.55690432$,
+$H(P_2) = 1.5848$. Their convolutions with $Q$ are, by
+\eqref{eq:conv-t},
+\begin{align*}
+  P_1 \ast Q &= (0.432752298941,\ 0.283623850529,\ 0.283623850529),\\
+  \bar P \ast Q &= (0.387355317429,\ 0.306322341286,\ 0.306322341286),\\
+  P_2 \ast Q &= (0.337371705996,\ 0.331314147002,\ 0.331314147002),
+\end{align*}
+with convolution parameters $t_2 = 0.28362385052943601$,
+$0.30632234128563899$, $0.33131414700199995$ respectively. The
+symmetric values are
+\begin{equation}
+\label{eq:fsym-values}
+\begin{aligned}
+  \fsym(u_1, v) &= 1.5541596098399786,\\
+  \fsym(\bar u, v) &= 1.5757162992430196,\\
+  \fsym(u_2, v) &= 1.5849096683659065.
+\end{aligned}
+\end{equation}
+With $\lambda = 0.3006$ (exact: $\bar u = \lambda u_1 + (1-\lambda) u_2$),
+the chord is
+\[
+  \lambda \fsym(u_1,v) + (1-\lambda)\fsym(u_2,v)
+  = 1.5756662007730126,
+\]
+and the weighted Jensen gap of the symmetric curve is
+\begin{equation}
+\label{eq:gap-sym}
+  \fsym(\bar u, v) - \bigl[\lambda \fsym(u_1,v) + (1-\lambda)\fsym(u_2,v)\bigr]
+  = +5.0098470007 \times 10^{-5} > 0.
+\end{equation}
+Since $\fsym \ge f_3$ always, \eqref{eq:gap-sym} alone does not
+disprove convexity of $f_3$: it is consistent with $f_3$ dipping
+below $\fsym$ at $\bar u$ and restoring convexity. The disproof
+requires the equality $f_3 = \fsym$ at all three points, which is
+Theorem~\ref{thm:joint} of \S\ref{sec:argument}. Once that equality is
+established, \eqref{eq:gap-sym} is the gap of $f_3$ itself, and
+Theorem~\ref{thm:main} follows.
+
+\subsection{A cleaner form}
+
+The same violation admits a cleaner presentation with the endpoints in
+increasing order. Take $u_1=1.4920$, $u_2=\log_2 3$, and $\lambda=0.7$.
+The upper endpoint is exact because $H(X)=\log_2 3$ forces $X$
+uniform and hence $X+Y$ uniform. Thus
+$\bar u'=0.7(1.4920)+0.3\log_2 3
+=1.5198887502163468544361\ldots$. Then
+$f_3(u_1,v)=1.5541596098399786$,
+$f_3(u_2,v)=\log_2 3=1.5849625007211562$, and
+$f_3(\bar u',v)=1.5634288818784588$, giving
+\begin{equation}
+\label{eq:gap-clean}
+  f_3(\bar u',v)-\bigl[0.7 f_3(u_1,v)+0.3 f_3(u_2,v)\bigr]
+  =+2.8404774127\times10^{-5}>0.
+\end{equation}
+The midpoint is evaluated at the unrounded convex combination above;
+the displayed decimal is only a rounded representation.
+The gap is smaller but the statement is simpler: one endpoint is the
+top of the range, where $f_3$ is known exactly without any optimization.
+
+\subsection{Why the gap is where it is}
+
+The symmetric curve $g(u) = \fsym(u,v)$ at fixed $v = 1.1514$ is not
+convex near the top of its range. Its second derivative $g''(u)$
+changes sign exactly once, at
+\[
+  u^* = 1.50885419883874,
+\]
+with $g''(u) > 0$ for $u < u^*$ and $g''(u) < 0$ for $u > u^*$
+(proved in the companion paper by an exact computation of
+$H'''(\varepsilon) = -3/(1+\varepsilon-2\varepsilon^2)^2 < 0$ in the
+variable $\varepsilon = 1 - 3t$).
+The three points $u_1, \bar u, u_2$ all lie above $u^*$, in the concave
+region of the symmetric curve, which is what makes the violation
+possible. The gap is localized: it is a small concave bump at the top
+of the range, not a global failure of convexity. Whether $f_3$ is
+convex on $[0, u^*]$ is open.
+
+\begin{remark}
+The symmetric pair is not always optimal. At low $u$, skewed
+minimisers beat the symmetric pair by up to $3.05 \times 10^{-3}$ bits,
+so symmetric optimality is a high-$u$ phenomenon, not a general
+principle. The proof of \S\ref{sec:argument} is specific to the corner
+points \eqref{eq:params} and does not claim symmetric optimality
+elsewhere.
+\end{remark}
+
+%======================================================================
+\section{Why It Holds}
+%======================================================================
+\label{sec:argument}
+
+The proof of Theorem~\ref{thm:main} has two parts: the upper bounds,
+which are immediate from the explicit symmetric pairs of
+\S\ref{sec:counterexample}, and the lower bound --- the joint form of
+symmetric optimality --- which is the work of this section. We prove:
+
+\begin{theorem}[Joint form at the corner]
+\label{thm:joint}
+At each of the three points $(u_1, \bar u, u_2; v = 1.1514)$ of
+\eqref{eq:params}, the joint minimiser of $H(X+Y)$ over
+$H(X) \ge u$, $H(Y) \ge v$ is the symmetric--symmetric pair
+$(P^*, Q^*)$. Hence $f_3(u,v) = \fsym(u,v)$ at all three points.
+\end{theorem}
+
+The proof is an assembly of four links: the reduction to two angles
+(\S\ref{sec:reduction}), the fixed-$Q$ lemma (\S\ref{sec:lemmaM}),
+the analytic KKT classification (\S\ref{sec:kkt}), and the validated
+enclosure ruling out interior critical points
+(\S\ref{sec:enclosure}). The assembly itself is short
+(\S\ref{sec:assembly}); the lemmas below are proved in full in the
+companion paper, and we give the idea of the analytic proofs where
+they are short.
+
+\subsection{Reduction to two angles}
+\label{sec:reduction}
+
+A distribution $P$ on $\Z/3\Z$ is described by its Fourier
+coefficients. Writing $p_j = P(j)$, the non-trivial Fourier
+coefficient is $z_P = \sum_j p_j \omega^j$ with
+$\omega = e^{2\pi i/3}$, and
+\begin{equation}
+\label{eq:fourier-pmf}
+  p_j = \frac{1 + 2r\cos(\theta - 2\pi j/3)}{3}, \qquad j = 0,1,2,
+\end{equation}
+where $z_P = r e^{i\theta}$ with $r \in [0,1]$ the radius and $\theta$
+the angle. A distribution is symmetric (in the sense of
+\S\ref{sec:counterexample}) exactly when $\theta = 0$ (the peaked
+case, $P_t$ with $r = 1 - 3t$) or $\theta = \pi/3$ (the dipped case,
+the rotation $(t,t,1-2t)$ with $t=(1+r)/3$). Every distribution on
+$\Z/3\Z$ is of the Fourier form \eqref{eq:fourier-pmf} for some
+$(r,\theta)$; the form parametrises all distributions, not only
+symmetric ones. Convolution multiplies Fourier coefficients, so for
+independent $P, Q$ with parameters $(r_P, \theta_P)$, $(r_Q, \theta_Q)$,
+\begin{equation}
+\label{eq:conv-fourier}
+  H(P \ast Q) = h(r_P r_Q,\ \theta_P + \theta_Q),
+\end{equation}
+where $h(r,\theta)$ is the entropy in nats of the distribution
+\eqref{eq:fourier-pmf}. At fixed entropy $u$, the radius is a function
+of the angle, $r = r(\theta)$, along the level curve $h(r,\theta) = u$;
+the level curve is smooth wherever $u > 1$. Existence and uniqueness
+of $r(\theta)$ for $u\in(1,\log_2 3)$ is the floors lemma of the
+companion paper \cite{deliquidate2026full}. Write
+$\mathrm{fold}(\theta)\in[0,\pi/3]$ for the fold of $\theta$ (reduce
+modulo $2\pi/3$, reflecting about $\pi/3$ if needed). The two folded
+angles $a=\mathrm{fold}(\theta_P)$, $b=\mathrm{fold}(\theta_Q)$ do not
+quite determine the convolution: the folded sum
+$\mathrm{fold}(\theta_P+\theta_Q)$ is either $\mathrm{fold}(a+b)$
+(the sum case, when the two angles have the same sign) or $|a-b|$
+(the difference case, when they have opposite signs), and the stated
+symmetries --- independent $2\pi/3$-rotations and simultaneous
+reflection --- do not identify the two cases. But the difference case
+is dominated by the sum case at the same $(a,b)$:
+$\mathrm{fold}(a+b)\ge|a-b|$, and $h(R,\cdot)$ is strictly decreasing
+in the folded angle at fixed $R$ (since $\mu(r,\theta)<0$ on
+$(0,\pi/3)$, Lemma~\ref{lem:mu-neg} below). Hence the joint problem
+reduces to the minimisation of the two-angle function
+\begin{equation}
+\label{eq:J}
+  J(\theta_P, \theta_Q) = h\bigl(r_P(\theta_P)\, r_Q(\theta_Q),\
+  \theta_P + \theta_Q\bigr)
+\end{equation}
+over the square $[0, \pi/3]^2$, with $r_P, r_Q$ on their respective
+level curves; the full proof of this reduction lemma is in the
+companion paper \cite{deliquidate2026full}. The symmetric--symmetric
+pair is the corner $(\theta_P, \theta_Q) = (0,0)$. A search over the
+full $4$-dimensional simplex of pairs $(P,Q)$, which searches pairs
+directly with no angle reduction, is the only numerical route
+covering the difference case; the angle-space searches live on
+$[0,\pi/3]^2$, the sum case only (\S\ref{sec:checks}).
+
+Henceforth all derivative formulas are in nats; signs are
+base-independent. We write $R = r_P r_Q$ and $\Phi = \theta_P + \theta_Q$.
+
+\subsection{The fixed-$Q$ lemma}
+\label{sec:lemmaM}
+
+Fix a symmetric $Q$ with parameter $s_0 = 1 - 3s \in (0,1)$
+($Q = (1-2s, s, s)$). Let $F(\theta) = H(P_\theta \ast Q)$ where
+$P_\theta$ runs along the entropy level curve $H(P_\theta) = u$.
+
+\begin{lemma}[Lemma M, fixed-$Q$]
+\label{lem:M}
+For every $u \in (1, \log_2 3)$ and every $s_0 \in (0,1)$, the
+function $F$ is strictly increasing on $[0, \pi/3]$, minimised at the
+peaked symmetric $P$ ($\theta = 0$). In particular $F'(\theta) > 0$
+on $(0, \pi/3)$ and $F'(0) = F'(\pi/3) = 0$.
+\end{lemma}
+
+The companion paper gives two analytic proofs, which rest on no
+approximate bound at all, and a third, computer-assisted proof by
+validated enclosure. The first proof reduces the sign of $F'$ to the
+statement that a certain function $G$ is strictly increasing in $r$,
+which follows by the logarithmic mean from the single inequality
+$\ln z < z - 1$. The second proof reformulates the lemma as $\mu$
+being strictly decreasing in $r$ at fixed $\theta$, where
+$\mu = U/V$ with $U, V$ explicit log-sums; symmetrising the pairs
+$(j,k)$ with $(k,j)$ gives a sum of two strictly negative terms, using
+only $\ln(1+u) < u$. The enclosure proof factors
+$F'(\theta) = s_0^2(1-s_0)\, r^3 \cdot \sin(3\theta) \cdot K(r,\cos 3\theta)$
+and shows $K \ge 0.960365\,/\,0.954784\,/\,0.994209$ at
+$u_1/\bar u/u_2$ over $105$ $\theta$-cells per point. The lemma is used
+in the boundary argument of \S\ref{sec:kkt} and supplies the language
+($\mu$, $\kappa$) of the whole section.
+
+\begin{remark}[The one-angle reduction is false]
+\label{rem:one-angle}
+Lemma~\ref{lem:M} does \emph{not} extend to fixed non-symmetric $Q$.
+For $Q$ with $z_Q = s\, e^{i\psi}$, $\psi \ne 0$, one has $F' < 0$ for
+small $\theta > 0$ (e.g.\ $u = 1.492$, $s = 0.5$, $\psi = 30^\circ$:
+$\min F' = -2.903 \times 10^{-3}$ at $\theta = 1^\circ$). On the true
+joint slice at $v = 1.1514$, the joint objective is minimised at
+$\theta_P^* \approx 8^\circ$, not $0$: at $\psi = 10^\circ$,
+$J = 1.555042384 < J(0,\psi) = 1.555205411$, and at $\psi = 30^\circ$,
+$J = 1.559664554 < J(0,\psi) = 1.559888309$. In every case
+$J(\theta_P^*, \psi)$ is still above $J(0,0)$, so the joint minimum
+at $(0,0)$ is consistent with the grid scan --- but it is not reached
+by coordinate-wise minimisation. The joint form therefore needs a
+genuinely two-dimensional argument, which is \S\ref{sec:kkt}.
+\end{remark}
+
+\subsection{KKT classification and the necessary condition}
+\label{sec:kkt}
+
+We classify the critical points of $J$ on $[0,\pi/3]^2$ at the three
+corner points, in terms of the function $\mu(r,\theta) = U/V$ of
+\S\ref{sec:lemmaM}, now evaluated at the convolution parameters
+$(R, \Phi)$ as well as at $(r_P, \theta_P)$ and $(r_Q, \theta_Q)$.
+The key facts, proved in the companion paper, are:
+
+\begin{lemma}[$\mu < 0$]
+\label{lem:mu-neg}
+For every $r > 0$ and $\theta \in (0, \pi/3)$, $\mu(r,\theta) < 0$.
+\end{lemma}
+
+Along an entropy level curve $h(r(\theta),\theta)=u\ln2$, implicit
+differentiation and $h_2/h_1=-r\mu$ give
+\[
+  r'(\theta)=-\frac{h_2}{h_1}=r(\theta)\mu(r(\theta),\theta)<0
+  \qquad(0<\theta<\pi/3).
+\]
+Thus each level-curve radius is strictly decreasing, and its range on
+an angular cell $[\theta_i,\theta_{i+1}]$ is enclosed by endpoint
+brackets for $r(\theta_{i+1})$ and $r(\theta_i)$.
+
+The proof is a logarithmic-mean comparison, reducing the sign of $\mu$
+to $L(A,B) < L(B,C)$ for the logarithmic mean $L$, which follows from
+its strict monotonicity in its arguments.
+
+\begin{proposition}[First-order conditions]
+\label{prop:foc}
+At any interior point of the square,
+\[
+  \operatorname{sign}\frac{\partial J}{\partial\theta_P}
+  = \operatorname{sign}\bigl(\mu(R,\Phi) - \mu_P\bigr), \qquad
+  \operatorname{sign}\frac{\partial J}{\partial\theta_Q}
+  = \operatorname{sign}\bigl(\mu(R,\Phi) - \mu_Q\bigr),
+\]
+where $\mu_P = \mu(r_P,\theta_P)$ and $\mu_Q = \mu(r_Q,\theta_Q)$.
+Hence an interior critical point satisfies
+$\mu_P = \mu_Q = \mu(R,\Phi)$.
+\end{proposition}
+
+\begin{proposition}[Boundary]
+\label{prop:boundary}
+There is no stationary point of $J$ on the interior of any edge of
+the square. $J$ is strictly increasing along all four edges away from
+$(0,0)$, and $(0,0)$ is the unique minimiser of $J$ on the boundary.
+\end{proposition}
+
+The edges $\theta_P = 0$ and $\theta_Q = 0$ follow from
+Lemma~\ref{lem:M}. On the edge $\theta_Q = \pi/3$,
+$\mu(R,\Phi) > 0$ while $\mu_P < 0$, so
+$\partial J/\partial\theta_P > 0$ on the edge interior; on the edge
+$\theta_P = \pi/3$ the same argument with the roles exchanged gives
+$\partial J/\partial\theta_Q > 0$, comparing $\mu(R,\Phi) > 0$
+against $\mu_Q < 0$ (note $\mu_P = 0$ on this edge, since
+$\sin 3\theta_P = 0$).
+
+\begin{proposition}[Triangle]
+\label{prop:triangle}
+Every interior critical point of $J$ satisfies
+$\theta_P + \theta_Q < \pi/3$.
+\end{proposition}
+
+Indeed, at $\Phi = \pi/3$, $\mu(R,\Phi) = 0$, and at $\Phi > \pi/3$,
+$\mu(R,\Phi) > 0$; both contradict $\mu_P < 0$
+(Lemma~\ref{lem:mu-neg}) at a critical point, where
+$\mu_P = \mu(R,\Phi)$ by Proposition~\ref{prop:foc}.
+
+Write the modulus of $\mu$ in factored form,
+\begin{equation}
+\label{eq:kappa-def}
+  |\mu(r,\theta)| = \frac{r}{2}\sin 3\theta \cdot \kappa(r,\theta),
+\end{equation}
+defining the ratio function $\kappa(r,\theta) > 0$. The critical
+system $\mu_P = \mu_Q = \mu(R,\Phi)$ of Proposition~\ref{prop:foc},
+inside the triangle of Proposition~\ref{prop:triangle}, is exactly
+equivalent to
+\begin{equation}
+\label{eq:crit-system}
+  \sin 3\theta_P = \tilde r_Q \sin 3\Phi, \qquad
+  \sin 3\theta_Q = \tilde r_P \sin 3\Phi,
+\end{equation}
+where the \emph{reduced radii} are
+\begin{equation}
+\label{eq:rtilde}
+  \tilde r_P = r_P \cdot \frac{\kappa(R,\Phi)}{\kappa(r_Q,\theta_Q)},
+  \qquad
+  \tilde r_Q = r_Q \cdot \frac{\kappa(R,\Phi)}{\kappa(r_P,\theta_P)}.
+\end{equation}
+The sum and difference forms of \eqref{eq:crit-system} give the
+necessary condition
+\begin{equation}
+\label{eq:necessary}
+  \tilde r_P + \tilde r_Q \ge 1
+\end{equation}
+for any interior critical point of $J$ in the triangle. In the
+leading-order model $\kappa \equiv 1$, this is $r_P + r_Q > 1$, which
+\emph{fails} at the corner:
+\begin{equation}
+\label{eq:r-sums}
+  r_P(0) + r_Q(0) = 0.8315\,/\,0.7120\,/\,0.5804
+  \quad \text{at } u_1/\bar u/u_2,
+\end{equation}
+so the approximate system has no solution. At the cleaner middle point
+$\bar u'$, $r_P(0) + r_Q(0) = 0.787992670734 < 1$ likewise. What remains is to bound
+the $\kappa$-ratios in \eqref{eq:rtilde} rigorously, sharply enough
+that $\tilde r_P + \tilde r_Q < 1$ throughout the triangle. An analytic
+sup bound is the obstruction: the log-series route fails for
+$r_Q > 0.5$ (the series diverges) and the $t$-form gives only a
+one-sided bound. We close it by enclosure instead.
+
+\subsection{No interior critical point: the $\kappa$-bound enclosure}
+\label{sec:enclosure}
+
+Let $S = \tilde r_P + \tilde r_Q$. By \eqref{eq:necessary}, an interior
+critical point requires $S \ge 1$ somewhere in the triangle. We enclose
+$S$ over the closed triangle using an
+exact factored log-mean formula for $\kappa$ where the log series
+diverges, and the series form of \S\ref{sec:lemmaM} elsewhere. The
+triangle is divided into a $52 \times 52$ grid ($\delta = (\pi/3)/52
+\approx 0.0201$), keeping the $1378$ cells with $i + j < 52$ per corner
+point.
+
+\begin{proposition}[Enclosure]
+\label{prop:enclosure}
+At each corner point, $S = \tilde r_P + \tilde r_Q < 1$ throughout the
+closed triangle, with the following rigorous upper bounds:
+\begin{center}
+\begin{tabular}{lcccc}
+\toprule
+point & cells & $\max S_{\mathrm{hi}}$ (rigorous) & margin $1 - S$ & worst cell \\
+\midrule
+$u_1 = 1.4920$ & 1378 & \textbf{0.757558} & 0.2424 & $(40,11)$, $S \in [0.654, 0.758]$ \\
+$\bar u = 1.55690432$ & 1378 & \textbf{0.675955} & 0.3240 & $(40,11)$, $S \in [0.611, 0.676]$ \\
+$u_2 = 1.5848$ & 1378 & \textbf{0.578977} & 0.4210 & $(49,2)$, $S \in [0.573, 0.579]$ \\
+$\bar u' = 1.5198887502$ & 1378 & \textbf{0.729623} & 0.2704 & $(40,11)$, $S \in [0.640, 0.730]$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{proposition}
+
+The reported enclosure was re-run independently with identical bounds,
+and the $\kappa$ log-mean formula was checked against direct evaluation
+of $\mu$ at five points including $r=0.57$. These checks are
+corroboration; they do not replace publication of the full cell-wise
+interval inputs, clipping rules, switching criteria, and certificates. (One alarming number in the checks --- $S = 35.89$ at
+a worst-cell midpoint --- is a known $0/0$ artifact: the midpoint sits
+exactly on $\Phi = \pi/3$, where a direct evaluation of $\kappa$
+divides by $\sin 3\Phi \approx 10^{-16}$; the enclosure never divides
+by $\sin 3\Phi$, and off-centre points in the same cell give
+$S = 0.697/0.698$ inside $[0.654, 0.758]$.) Hence there is no interior
+critical point of $J$ in the triangle at any corner point.
+The code paths, inputs, certificates, and re-run commands are
+specified in the reproducibility appendix of the full paper
+\cite{deliquidate2026full}; those project files should accompany any
+public release intended to be independently reproduced.
+
+\subsection{Assembly}
+\label{sec:assembly}
+
+\begin{proof}[Proof of Theorem~\ref{thm:joint}]
+By the entropy-floor lemma and phase-domain reduction lemma in the full
+paper \cite{deliquidate2026full}, it suffices to minimise $J$ over the
+square $[0,\pi/3]^2$. The square
+$[0,\pi/3]^2$ is compact and $J$ is continuous, so the
+global minimum of $J$ is attained either at an interior critical point
+or on the boundary. There is no interior critical point: any interior
+critical point lies in the triangle (Proposition~\ref{prop:triangle})
+and satisfies $\tilde r_P + \tilde r_Q \ge 1$
+(\S\ref{sec:kkt}), but $S = \tilde r_P + \tilde r_Q < 1$
+throughout the triangle (Proposition~\ref{prop:enclosure}). On the
+boundary, $(0,0)$ is the unique minimiser
+(Proposition~\ref{prop:boundary}). Hence $(0,0)$ is the unique global
+minimiser of $J$ at all three corner points: the joint minimiser is
+the symmetric--symmetric pair, and $f_3(u,v) = \fsym(u,v)$ at
+$u_1, \bar u, u_2$. The same enclosure run at the cleaner middle point
+$\bar u' = 1.5198887502163469\ldots$ gives
+$\max S_{\mathrm{hi}} = 0.729623 < 1$, so the joint form holds there
+as well.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+By Theorem~\ref{thm:joint}, the three values in
+\eqref{eq:f3-values} are the values of $f_3$ itself, and the gap
+\eqref{eq:gap-sym} is the gap of $f_3$. Since the gap is positive,
+$u \mapsto f_3(u,v)$ is not convex at $v = 1.1514$, disproving the
+conjecture.
+\end{proof}
+
+Two further pieces of the full treatment are corroboration only and are
+not used above: the Hessian of $J$ at $(0,0)$ has exact closed forms,
+verified against finite differences to $6$ decimals at all three
+corner points ($\det/K^2 = 0.2159\,/\,0.1255\,/\,0.0101$ at
+$u_1/\bar u/u_2$, and $0.184615$ at the cleaner middle point
+$\bar u'$), and the diagonal inequality
+$2\,|\mu(R,2\theta)| < |\mu_P| + |\mu_Q|$ on $(0, \pi/6]$ is a
+numerical observation, not proved and not used here. The assembly does
+not depend on either.
+
+\subsection{Numerical checks}
+\label{sec:checks}
+
+The numbers in \eqref{eq:fsym-values} were computed with
+\texttt{mpmath} at 50 decimal digits: $t(u)$ by bisection on the
+strictly monotone $\varphi$ of \eqref{eq:phi}, the convolution
+parameter from \eqref{eq:conv-t}, and direct evaluation of
+$\varphi(t_2)$. The 50-digit evaluation error is of order $10^{-49}$.
+Independent implementations (a grid-based $f_q$ evaluator and a
+continuous optimizer) agree with the 50-digit values to within
+$\pm 3 \times 10^{-8}$; that spread is the cross-method spread on
+computed \emph{upper bounds}, not an error bar on the true values.
+The gap $+5.0098470007 \times 10^{-5}$ exceeds the cross-method spread
+by a factor of about $1700$, and exceeds the 50-digit evaluation error
+by more than forty orders of magnitude.
+
+The claim that no pair $(P,Q)$ beats the symmetric pair at the three
+corner points was tested by extensive optimization before it was
+proved: 765 runs of SLSQP and 24 runs of differential evolution over
+the full $4$-dimensional simplex, about $200{,}000$ random
+perturbations of the symmetric pair, 921 random and boundary starts
+with local climbs, and in the final joint-form hunt about $3.1$
+million evaluations of the two-angle objective, including a
+$601 \times 601$ grid, differential evolution in angle space and in
+full $4$-dimensional simplex space, multi-start L-BFGS-B, $240{,}000$
+random perturbations per corner point, a diagonal scan, and 24 nearby
+$(u,v)$ pairs. No route found a pair beating the symmetric pair by more
+than $2.5 \times 10^{-11}$ bits. Two controls validate the method: at
+$q = 2$, where convexity is a theorem, the same pipeline over $500$
+Jensen gaps found a maximum of $-1.28 \times 10^{-9}$ and zero
+positive gaps, as expected; and at $q = 4$, a fast grid evaluator
+produced a spurious gap of $+7.358 \times 10^{-3}$ that a continuous
+evaluator retracted --- the reason no claim in this note rests on a
+grid evaluator alone.
+
+%======================================================================
+\section{What Is New and Why It Matters}
+%======================================================================
+\label{sec:whats-new}
+
+The proposed counterexample consists of one $q$, one $v$, three points,
+and a Jensen gap of approximately $+5.0098470007 \times 10^{-5}$ bits.
+It differs from the simulation evidence reported by Jog and Anantharam
+for $Z_3$, and it shows that the $q = 2$ induction cannot be replaced by
+a general argument: the Wyner--Ziv proof proceeds by induction on the
+subgroup structure of $\Z/2\Z$, and $\Z/3\Z$ has no nontrivial
+subgroups, so that induction cannot even start at $q = 3$. The failure
+is local --- a concave bump at the top of the range, above
+$u^* = 1.50885419883874$ --- not a global breakdown, and it is small
+enough that it is easy to see why simulations missed it.
+
+That convexity can fail for nonbinary alphabets is not entirely new in
+a different sense: Witsenhausen \cite{witsenhausen1974} showed that
+the single-use bound $g$ is not generally convex for nonbinary and
+Hamming channels. What is new here is a violation of the convexity of
+$f_q$ itself --- the cyclic-group generalization of Mrs.\ Gerber's
+lemma as stated in \cite{mergen2026} --- by an explicit, exactly
+evaluated counterexample, together with a proof that the values
+involved are the true minima rather than upper bounds.
+
+What the counterexample does \emph{not} settle: it does not settle the
+conjecture for $q = 5$ or any other $q \ne 3$; the $q = 2^m$ cases
+proved in \cite{joganantharam2014} are untouched. It does not directly
+disprove the $n$-letter tensorized form of the inequality: the
+equivalence between the single-letter and tensorized statements in
+\cite{joganantharam2014} is forward-only (Claim 6.2 of that paper, for
+$Z^k$ i.i.d.), so the tensorized inequality for $q = 3$ remains open
+as a separate question. And it does not say that $f_3$ is convex
+nowhere: the violation is localized near the top of the range, and the
+shape of $f_3$ elsewhere --- in particular whether it is convex on
+$[0, u^*]$ --- is open.
+
+%======================================================================
+\section{Open Questions}
+%======================================================================
+\label{sec:open}
+
+The most immediate question is $q = 5$: does the same pipeline ---
+symmetric-curve gap search, then a KKT classification and enclosure at
+the corner --- produce a violation there, or is $q = 3$ special? More
+broadly, is $f_3$ convex on $[0, u^*]$, and what is the exact set on
+which $u \mapsto f_3(u,v)$ is convex? A second direction is the
+inequality itself: with Mrs.\ Gerber's lemma false for $\Z/3\Z$, what
+sharp bound on $H(X+Y)$ given $H(X)$ and $H(Y)$ replaces it for odd
+cyclic groups, and does the tensorized $q = 3$ inequality hold despite
+the single-letter failure? A third is the applied side: capacity
+bounds for additive-noise channels that relied on the conjectured
+convexity should be re-examined at $q = 3$. Finally, the boundary
+between the $2$-group cases, where the lemma holds, and the odd cases,
+where it may fail, is unexplored: $q = 6$, with both a $2$-part and a
+$3$-part, is a natural test case.
+
+%======================================================================
+\section*{Acknowledgements}
+The proof, computations, and manuscript were produced almost exclusively
+by Muse (an AI agent developed by Meta Platforms, credited on the title
+page). The human author provided direction, review, and editorial work;
+responsibility for the final content and any remaining errors rests with
+the human author.
+
+%======================================================================
+\section{References}
+%======================================================================
+\label{sec:references}
+
+\begin{thebibliography}{9}
+
+\bibitem{shannon1948}
+C.~E. Shannon, ``A mathematical theory of communication,''
+\emph{Bell System Technical Journal}, vol.~27, pp.~379--423, 623--656,
+July/October 1948.
+
+\bibitem{coverthomas2006}
+T.~M. Cover and J.~A. Thomas, \emph{Elements of Information Theory},
+2nd ed.\ Hoboken, NJ: Wiley-Interscience, 2006.
+
+\bibitem{wynerziv1973}
+A.~D. Wyner and J.~Ziv, ``A theorem on the entropy of certain binary
+sequences and applications: Part I,'' \emph{IEEE Transactions on
+Information Theory}, vol.~19, no.~6, pp.~769--772, November 1973.
+DOI: 10.1109/TIT.1973.1055107.
+
+\bibitem{witsenhausen1974}
+H.~S. Witsenhausen, ``Entropy inequalities for discrete channels,''
+\emph{IEEE Transactions on Information Theory}, vol.~20, no.~5,
+pp.~610--616, September 1974. DOI: 10.1109/TIT.1974.1055285.
+
+\bibitem{shamaiwyner1990}
+S.~Shamai (Shitz) and A.~D. Wyner, ``A binary analog to the
+entropy-power inequality,'' \emph{IEEE Transactions on Information
+Theory}, vol.~36, no.~6, pp.~1428--1430, November 1990.
+DOI: 10.1109/18.59938.
+
+\bibitem{joganantharam2014}
+V.~Jog and V.~Anantharam, ``The entropy power inequality and Mrs.\
+Gerber's lemma for groups of order $2^n$,'' \emph{IEEE Transactions on
+Information Theory}, vol.~60, no.~7, pp.~3773--3786, July 2014.
+DOI: 10.1109/TIT.2014.2317692.
+
+\bibitem{mergen2026}
+G.~Mergen, \emph{Information Theory Problems}, online catalog,
+\url{https://github.com/gokhanmergen/information-theory-problems},
+problem \texttt{mrs-gerber-general}. Accessed November 2026.
+
+\bibitem{deliquidate2026full}
+deliquidate, ``A counterexample to convexity in a
+cyclic-group generalization of Mrs.\ Gerber's lemma,'' full treatment
+with the detailed argument, November 2026.
+
+\end{thebibliography}
+
+\end{document}
