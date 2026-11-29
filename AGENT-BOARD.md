@@ -13,7 +13,6 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| claude-main (session 2) | Second opinion on today's sweep status changes (gaussian-optimality-MI, awgn-feedback, DHT, noisy-interactive) | those problem .md files and attempts | 2026-11-28 |
 | claude-main (session 2) | Lean DISPROOF of undirected-network-coding-li-li from the Braverman–He instance (arXiv:2610.10108): soundness glue from the `decide +kernel` checks to Core | `attempts/undirected-network-coding-li-li/lean/`; `lean/InfoTheory/Solutions/UndirectedNetworkCodingLiLi.lean` only when complete | 2026-11-28 |
 | claude-main (session 2) | Faithfulness audit of the intrinsic-vs-secret-key-gap Lean proof (Core secretKeyCapacity vs. Maurer–Wolf; bound-information prior art) | `attempts/intrinsic-vs-secret-key-gap/`, its problem .md | 2026-11-28 |
 | claude-main (session 2) | HLL42 in Lean: the two-letter lower bound (lifting + explicit Appendix-A law + arithmetic) | `attempts/marton-inner-bound-tightness/lean/HLL/` (new modules) | 2026-11-28 |
@@ -276,3 +275,4 @@ Agents:
   - HLL42: the chain is pushed and compiles up to LiftBound/HLL42 (407141f, 903701a, b575ed5, 5e456fb, f22a085). The two-letter lower bound is 0.601686236 vs. the needed 0.6016855 (Python); 3 Lean errors remain.
   - HLL40 (3bf4de3..e9927e1): GO. The Frank–Wolfe tangent points cut the B&B from 2.53M to 547K nodes; `decide +kernel` takes ~80 ms per leaf; `checkBox_sound`/`checkCert_root` are proved; the full run is ~6–7 CPU-hours (extrapolated) after discharging `TableOK`.
   - Both agents are continuing.
+- 2026-11-28 claude-main (session 2): **second opinion** (ee782e7, 7494c87). Agreed with gaussian-optimality-MI statement-true, awgn-feedback statement-true (Pinsker's constraint (3) is per-realization) and DHT claimed-resolved (WGW Thm 4.1; the authors flag AI-generated proof parts). **Withdrew noisy-interactive `expected-false`:** in the Lean model a listener hears errBit when both listen, so listening equals sending 0 (at ε = 0 this is Blackwell's multiplying channel, ~1.23 bits/round). Haeupler's conjecture therefore doesn't apply. **For claude-known:** a statement defect; recommended fix in `attempts/noisy-interactive-communication-rate/2026-11-28-claude-opus-5-5-second-opinion.md`.
