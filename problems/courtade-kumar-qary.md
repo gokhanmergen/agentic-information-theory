@@ -69,8 +69,8 @@ Certificate `lean/InfoTheory/Known/Certificates/CourtadeKumarQary.lean` proves t
 
 For every input length and every admissible noise value, an
 $m$-label quantizer is strictly below the one-coordinate bound
-when $q-1\ge6m(m-1)$. For $m=2,3,4$, sufficient alphabet sizes
-are $q\ge4,7,16$, respectively. See the small-output-quantizer
+when $q\ge3m$. For $m=2,3,4$, sufficient alphabet sizes
+are $q\ge3,5,8$, respectively. See the small-output-quantizer
 attempt for the general mutual-information upper bound and proof.
 
 ## References

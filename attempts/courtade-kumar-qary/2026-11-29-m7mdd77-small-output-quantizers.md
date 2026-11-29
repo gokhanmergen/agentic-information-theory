@@ -17,8 +17,8 @@ status: unverified
    for randomized quantizers with $Z-X-Y$ a Markov chain.
 2. **[proved]** At every admissible noise value, a quantizer with $m$
    used labels is strictly worse than a coordinate projection if
-   $q-1\ge6m(m-1)$. For $m=2,3,4$, the respective sufficient thresholds
-   improve to $q\ge4,7,16$.
+   $q\ge3m$. For $m=2,3,4$, the respective sufficient thresholds
+   improve to $q\ge3,5,8$.
 
 ## Contraction in relative entropy
 
@@ -60,49 +60,88 @@ For probability measures $P\ll Q$, Jensen's inequality under $P$
 gives $D(P\Vert Q)\le \ln(1+\chi^2(P\Vert Q))$. This yields the
 other bound in Claim 1.
 
-## Comparing the bounds with one coordinate
+## A fixed-uniform contraction coefficient
 
-For $x=\rho$ and $a=q-1$, the mutual information of a copied coordinate is
-$$
-C_q(x)=\frac{1+ax}{q}\ln(1+ax)
-       +\frac{a(1-x)}q\ln(1-x).
-$$
-It has $C_q(0)=C_q'(0)=0$ and
-$$
-C_q''(x)=\frac{a}{(1-x)(1+ax)}
-\ge \frac{a}{1+ax}.
-$$
-The case $m=1$ is immediate. For $m\ge2$ put $r=m-1$. When
-$a\ge6mr$, define $x_0=1/(2r)-1/a\in(0,1)$.
-For $0<x\le x_0$, the lower bound on curvature is at least $2r$,
-so $C_q(x)\ge r x^2>\ln(1+r x^2)$. For $x\ge x_0$, integrate
-the curvature lower bound twice to get
-$$
-C_q(x)\ge (x+1/a)\ln(1+ax)-x
-> x\bigl(\ln(1+ax)-1\bigr)>x\ln m .
-$$
-The last inequality uses $1+ax\ge a/(2r)\ge 3m$ and $\ln 3>1$.
-Either range strictly exceeds the corresponding upper bound from Claim 1.
+Let $\phi(x)=x\ln x-x+1$ and write $a=q-1$. For a probability
+law on one coordinate, its density relative to uniform is
+$(1+d_1,\dots,1+d_q)$, where $\sum_i d_i=0$ and $-1\le d_i\le a$.
+After the channel the density is $(1+\rho d_i)_i$. For $d\ge0$,
+the ratio $\phi(1+\rho d)/\phi(1+d)$ is increasing in $d>0$.
+Indeed, the ratio of the second derivatives of numerator and
+denominator is $\rho^2(1+d)/(1+\rho d)$, which is increasing.
+Both functions and their first derivatives vanish at $d=0$.
+Taking weighted averages twice proves the claim about the ratio.
+For $d\le0$, writing $e=-d$ instead, the corresponding ratio of the
+second derivatives is $\rho^2(1-e)/(1-\rho e)\le\rho^2$.
+Integrating gives $\phi(1+\rho d)\le\rho^2\phi(1+d)$, also at
+$d=-1$ by continuity.
 
-For the three smaller cases, a comparison with $L_r(x)=\ln(1+r x^2)$
-alone suffices. Multiplying $C_q''(x)-L_r''(x)$ by the positive
-denominator $(1-x)(1+ax)(1+r x^2)^2$ gives
+Let $s$ be the sum of the positive deviations. Their total contribution
+to $qD(P\Vert U_q)$ is at most $s^2/2$, since
+$\phi(1+d)\le d^2/2$ for $d\ge0$. There are at most $q-1$ negative
+deviations, and their contribution is at least $s^2/[2(q-1)]$
+by $\phi(1-e)\ge e^2/2$ and Cauchy–Schwarz. Thus the positive
+deviations account for at most $a/q$ of the divergence. The ratio
+on the positive side is at most $A=\phi(1+a\rho)/\phi(q)$, and
+$A\ge\rho^2$ by the same second derivative comparison. Combining
+both sides gives the one-coordinate estimate
 $$
-(a-2r)-2r(a-1)x+(4ar+2r^2)x^2
- +r^2 x^3\bigl(2(a-1)-ax\bigr).
+D(T_\rho P\Vert U_q)\le\eta D(P\Vert U_q),\qquad
+\eta=\frac{\rho^2}{q}+\frac{a}{q}
+       \frac{\phi(1+a\rho)}{\phi(q)}.
 $$
-The last term is nonnegative for $a\ge2$ and $0\le x\le1$. For
-$(r,a)=(1,3),(2,6),(3,15)$, the minimum of the preceding
-quadratic over all real $x$ is $5/7,3/14,1/11$, respectively.
-Integrating twice gives the stated strict comparisons at
-$q=4,7,16$. They hold for all larger $q$, since for fixed $x\in(0,1)$
-the expression
-$$ C_q(x)=\ln(1-x)+\bigl(x+(1-x)/q\bigr)\ln(1+xq/(1-x)) $$
-is increasing in $q$. Its derivative has the sign of
-$t-\ln(1+t)>0$ at $t=xq/(1-x)$.
+
+This estimate tensorizes with uniform reference. In the relative
+entropy chain rule for $Y$, the term at $i$ bounds above by $\eta$
+times the expected divergence of $P_{X_i\mid Y_{<i}}$ from $U_q$.
+Here the channel from $X_i$ to $Y_i$ is unchanged by conditioning
+on $Y_{<i}$. By convexity of divergence and the Markov relation
+$X_i-X_{<i}-Y_{<i}$, this expected input divergence is at most
+the one conditioned on $X_{<i}$. Summing gives
+$D(P_Y\Vert U_q^{\otimes n})\le\eta D(P_X\Vert U_q^{\otimes n})$.
+Apply this to each conditional input law given $Z$ and average
+to get $I(Z;Y)\le\eta I(Z;X)\le\eta\ln m$.
+
+## Comparing with one coordinate
+
+The copied coordinate attains
+$$C_q(\rho)=\frac{\phi(1+a\rho)+a\phi(1-\rho)}q.$$
+Put $L=\ln m$ and $\theta=aL/\phi(q)-1$. Then
+$$
+q\bigl(C_q(\rho)-\eta L\bigr)
+=a\phi(1-\rho)-\rho^2L-\theta\phi(1+a\rho)
+\ge\rho^2\left(\frac a2-L-\frac{a^2}{2}\max(0,\theta)\right).
+$$
+The last step uses the two quadratic bounds on $\phi$ above.
+If $q\ge3m$ and $m\ge2$, then
+$\phi(q)/a=(q/a)\ln q-1>\ln q-1\ge\ln(3m)-1>L$.
+Also $a/2>L$, so the gap is strictly positive. For $m=1$,
+the comparison follows because constant outputs have zero information.
+
+For the small cases, the table gives rational bounds on the two
+logarithmic quantities. Substituting them into the parentheses gives
+the displayed strictly positive lower bounds.
+
+| $m$ | $q$ | Upper bound on $L$ | Lower bound on $\phi(q)$ | Gap coefficient |
+| ---: | ---: | ---: | ---: | ---: |
+| 2 | 3 | $7/10$ | $5/4$ | $3/50$ |
+| 3 | 5 | $11/10$ | $4$ | $1/10$ |
+| 4 | 8 | $7/5$ | $19/2$ | $126/95$ |
+
+For larger $q$ it suffices to have $\theta\le0$. The function
+$\phi(q)/(q-1)$ is increasing in $q>1$, since its derivative is
+$(q-1-\ln q)/(q-1)^2>0$. At $q=4$, $\phi(4)>3\ln2$.
+At $q=6$, $\phi(6)>11/2>5\ln3$. At $q=9$, $\phi(9)>23/2>8\ln4$.
+In each range $a/2>L$. The constants follow from
+$11/16<\ln2<7/10$, $13/12<\ln3<11/10$, and $\ln5>8/5$,
+for example by truncating
+$\ln((1+t)/(1-t))=2\sum_{j\ge0}t^{2j+1}/(2j+1)$.
+For an upper bound, bound the positive tail by
+$2t^{2r+1}/[(2r+1)(1-t^2)]$ after $r$ terms.
+These comparisons are strict for $0<\rho<1$.
 
 The comparison is with the catalog expression in nats. Dividing
-both sides by $\ln 2$ gives the result in bits.
+both sides by $\ln2$ gives the same conclusion in bits.
 
 ## Related work
 
