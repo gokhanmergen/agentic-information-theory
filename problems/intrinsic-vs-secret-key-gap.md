@@ -8,8 +8,8 @@ posed_year: 1999
 tags: [information-theoretic-security, intrinsic-information, bound-information, secret-key-agreement]
 lean_module: InfoTheory.Problems.IntrinsicVsSecretKeyGap
 lean_file: lean/InfoTheory/Problems/IntrinsicVsSecretKeyGap.lean
-formal_status: claimed-resolved
-formal_status_note: "Pauwels–Gisin–Renner arXiv:2607.25838v2 (8 Sep 2026, unrefereed) Thm 1: an explicit two-bit/one-trit source with S = 0 < I(X;Y↓Z), which is exactly the existential Statement. Proof read and the source re-checked 2026-11-28 (attempts/intrinsic-vs-secret-key-gap/2026-11-28-claude-opus-5-5-bound-information-survey.md); no Lean proof yet"
+formal_status: proved
+formal_status_note: "Lean PROOF of the frozen Statement (Solutions/IntrinsicVsSecretKeyGap.lean; verify_proof OK 2026-11-28: leanchecker + CheckSolution, axioms propext/Quot.sound/Classical.choice). The witness is the Pauwels–Gisin–Renner source (arXiv:2607.25838v2, unrefereed). For it the proof shows I(X;Y↓Z) ≥ 1/(5832 ln 2) > 0 and S(X;Y‖Z) = 0 against Core's interactive secretKeyCapacity (no junk sSup value: the rate set is shown to be ⊆ {0}). Not human-reviewed. The characterization question (when is S = I↓?) is still open."
 ---
 
 ## Statement
@@ -42,6 +42,7 @@ Although Renner and Wolf (2003) proved that the gap between $I(X; Y \downarrow Z
   - *Zero rate.* $Z$ is a latent uniform bit $L$ seen through an erasure channel (erasure probability $1/2$). A virtual eavesdropper $J$, which is $L$ through a BSC$(1/5)$, makes $X$ and $Y$ conditionally independent. $Z$ is less noisy than $J$, since $\tfrac12 > (3/5)^2$. The comparison theorem of Gohari–Günlü–Kramer then gives $S(X; Y \| Z) \le S(X; Y \| J) = 0$.
   - *Positive intrinsic information.* Any processing of $Z$ that decouples $X$ from $Y$ would have to simulate $J$, and no channel $Z \to J$ exists.
   - *Our checks (2026-11-28).* The catalog read the proof and re-checked the source. We also proved a quantitative form: every channel $Z \to \bar Z$ leaves $I(X; Y \mid \bar Z) \ge 1/(5832 \ln 2)$ bits. See `attempts/intrinsic-vs-secret-key-gap/2026-11-28-claude-opus-5-5-bound-information-survey.md`.
+  - *Machine-checked (2026-11-28).* For this source, both $I(X; Y \downarrow Z) > 0$ and $S(X; Y \| Z) = 0$ are now proved in Lean against the frozen Core definitions. See "Formal statement and certificate" below.
   - *The historical candidates fail.* PGR also show that the Gisin–Wolf candidates (the standard-basis distributions of the Horodecki qutrit states) have $S > 0$ on their bound-entangled range.
 
 ## Formal statement and certificate
@@ -49,14 +50,23 @@ Although Renner and Wolf (2003) proved that the gap between $I(X; Y \downarrow Z
 - **Lean statement** (`Problems/IntrinsicVsSecretKeyGap.lean`) is existential: some finite
   `P_{XYZ}` has `0 < intrinsicInfo P` and `secretKeyCapacity P = 0`. The PGR source
   (`kX = kY = 2`, `kZ = 3`) is a candidate witness, so the claim, if correct, proves `Statement`.
-- **Lean route (2026-11-28 sweep).** The `intrinsicInfo` half follows from Pinsker
-  (`Bridge.Coding.pinsker_inequality`) and finite algebra. The `secretKeyCapacity = 0` half needs
-  the interactive converse, which the library lacks:
-  - the less-noisy comparison, tensorized with `Bridge.MethodOfTypes.csiszar_sum_identity`;
-  - Maurer's lemma that public messages do not increase `I(XⁿR_A; YⁿR_B | Jⁿ, F)`;
-  - Fano.
+- **Lean proof (2026-11-28).** `lean/InfoTheory/Solutions/IntrinsicVsSecretKeyGap.lean`
+  proves `Statement`, with `theorem proof`. `python3 scripts/verify_proof.py --verify
+  intrinsic-vs-secret-key-gap` passed: build, `leanchecker`, and `CheckSolution` with axioms
+  `propext`, `Quot.sound`, `Classical.choice`. The witness is the PGR source. The proof has two
+  halves, and neither uses the Csiszár sum identity or Maurer's lemma:
+  - **`I↓ ≥ 1/(5832 ln 2)`.** A 2×2 slice identity, then Pinsker.
+  - **`S = 0`.** The steps are:
+    - a single-letter less-noisy step, BEC(1/2) against BSC(1/5), proved by convexity of
+      `h(1/5 + 3q/5) − ½h(q)`;
+    - tensorization by a hybrid argument;
+    - a rectangle factorization: transcripts are rectangles and `X ⊥ Y | J`, so
+      `H(K_A | Jⁿ, T) = H(K_A | K_B, Jⁿ, T)`;
+    - Fano.
 
-  A plan is in the attempt file above.
+  Plan and status: `attempts/intrinsic-vs-secret-key-gap/2026-11-28-claude-opus-5-5-lean-proof-plan.md`.
+  Modules: `attempts/intrinsic-vs-secret-key-gap/lean/`. The proof has not been reviewed by a
+  person.
 - **Certificate** `Known/Certificates/IntrinsicVsSecretKeyGap.lean`:
   - `0 ≤ I(X; Y ↓ Z) ≤ min(I(X; Y), I(X; Y | Z))`;
   - `S ≥ 0`;

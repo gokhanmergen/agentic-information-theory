@@ -3,18 +3,30 @@ problem: intrinsic-vs-secret-key-gap
 date: 2026-11-28
 attempter: claude-opus-5-5
 model: claude-opus-5-5
-type: partial-result
+type: full-solution-claim
 status: unverified
 ---
 
 ## Summary
 
-A lemma-by-lemma plan for a kernel-checked proof of
+This attempt is a kernel-checked Lean 4 proof of
 `InfoTheory.Problems.IntrinsicVsSecretKeyGap.Statement`, with the Pauwels–Gisin–Renner source
-(arXiv:2607.25838v2) as the witness. We checked the plan against the exact Core definitions
-(`intrinsicInfo`, `secretKeyCapacity`, `publicDiscussionTranscript`, `condEntropy`). It differs
-from the route in `2026-11-28-claude-opus-5-5-bound-information-survey.md` in three places.
-Each change removes a large block of work:
+(arXiv:2607.25838v2, unrefereed) as the witness.
+
+1. **[proved]** (Lean, standard axioms only) `1/(5832 ln 2) ≤ intrinsicInfo ivskP`, hence
+   `0 < I(X; Y ↓ Z)`. This is `IVSK.Intrinsic.ivsk_intrinsicInfo_ge`.
+2. **[proved]** (Lean, standard axioms only) `secretKeyCapacity ivskP = 0`, against Core's
+   definition: unlimited interactive public discussion, private randomness, error `≤ ε`,
+   and the normalized secrecy gap `log₂ kK − H(K_A | Zⁿ, T) ≤ nε`. This is
+   `IVSK.ZeroRate.ivsk_secretKeyCapacity_eq_zero`.
+3. **[proved]** (Lean) `IVSK.Proof.ivsk_statement : Statement`. `#print axioms` reports
+   `[propext, Classical.choice, Quot.sound]`. The concatenated file is
+   `lean/InfoTheory/Solutions/IntrinsicVsSecretKeyGap.lean` (`theorem proof`); see the
+   Verification section.
+
+The whole development is about 1350 lines, not the "few thousand" the survey estimated. It
+differs from the route in `2026-11-28-claude-opus-5-5-bound-information-survey.md` in three
+places, each of which removes a large block of work:
 
 1. *No Csiszár sum identity.* The less-noisy comparison is tensorized by a **hybrid
    argument**: replace `Zᵢ` by `Jᵢ` one coordinate at a time. A hybrid needs only the two
@@ -30,8 +42,8 @@ Each change removes a large block of work:
    conditioning, reindexing and factorization become finite-sum algebra. No normalization to
    conditional laws is ever needed.
 
-The Lean development is in `attempts/intrinsic-vs-secret-key-gap/lean/`. The Status section
-records what compiles.
+The Lean development is in `attempts/intrinsic-vs-secret-key-gap/lean/` (`build.sh`,
+`mksol.py`).
 
 ## The witness
 
@@ -113,11 +125,41 @@ The lemmas:
 
 ## Status
 
-See the Lean directory and its `build.sh`. Labels:
-- A1–A3 and B1–B11 are `[proved]` by hand above, or in the cited PGR argument.
-- A Lean item is `[proved]` only once its file compiles with standard axioms only.
+Every module in `attempts/intrinsic-vs-secret-key-gap/lean/IVSK/` compiles with `build.sh`
+(`autoImplicit` off), with no `sorry`:
 
-The final status is recorded in the commit messages and the problem file's `formal_status`.
+| module | content | plan items |
+|---|---|---|
+| Basic | `colEnt`, homogeneity, `condEntropy = Σ colEnt`, pmf bookkeeping | B2 |
+| Witness | source, `W_Z`, `W_J`, rank-one slices | witness |
+| Intrinsic | `I↓ ≥ 1/(5832 ln 2)` | A1–A4 |
+| Convex | convexity of `φ`, subadditivity of `Φ`, `ivsk_bec_bsc` | B3–B5 |
+| LessNoisy | single-letter comparison for the PGR channels | B6 |
+| Hybrid | generic hybrid tensorization | B7 |
+| Rectangle | transcripts are rectangles; product columns | B8, B9 (part) |
+| ZeroRate | transport, factorization, Fano, `S = 0` | B0, B1, B9–B11 |
+| Proof | `ivsk_statement : Statement` | — |
+
+Labels: every item above is `[proved]` in Lean. The A/B items in the plan were also checked by
+hand first.
+
+What the Lean proof does *not* cover:
+- It does not prove PGR's general theorem, the comparison `S(X; Y ‖ Z) ≤ S(X; Y ‖ J)` for
+  arbitrary less-noisy pairs. It proves only what this source needs. The hybrid lemma
+  (`ivskHC_mono`) is generic, though, and so are the rectangle lemma and the `colEnt`
+  calculus.
+- It does not resolve the characterization question in the problem file. It settles only the
+  existential `Statement`.
+
+## Verification
+
+- Attempt modules: `IVSK/Proof.lean` ends with `#print axioms`. It reports
+  `'InfoTheory.Attempts.IVSK.ivsk_statement' depends on axioms: [propext, Classical.choice,
+  Quot.sound]`.
+- Solutions file: `python3 scripts/verify_proof.py --verify intrinsic-vs-secret-key-gap`
+  (2026-11-28) printed:
+  `VERIFIED intrinsic-vs-secret-key-gap: OK proof of InfoTheory.Problems.IntrinsicVsSecretKeyGap.Statement; axioms: #[propext, Quot.sound, Classical.choice] (leanchecker + CheckSolution passed)`.
+- `python3 scripts/verify_proof.py --check-catalog` passes.
 
 ## Novelty check
 
