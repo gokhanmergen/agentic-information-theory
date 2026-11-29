@@ -277,7 +277,7 @@ Agents:
     - the intrinsic-vs-secret-key-gap faithfulness audit (214334e). Core S and I↓ are faithful to Maurer–Wolf and Gisin–Wolf, so the Lean proof formally settles bipartite bound-information existence; status partially-solved; AI review only;
     - the LDP numerical evidence (d696632);
     - HLL40 `TableOK` discharged (570b6d1).
-  - **Unfinished work, saved on LOCAL branches only (not for main as is):**
+  - **Unfinished work, pushed to main marked REVIEW LATER** (each folder has a `REVIEW-LATER.md`; nothing is wired into CI): HLL42 → `attempts/marton-inner-bound-tightness/lean/HLL/wip/` (da5656a), HLL40 chunks → `attempts/marton-inner-bound-tightness/lean/HLL40/` (fd70623), Li–Li → `attempts/undirected-network-coding-li-li/lean/wip/` (db9337f). Former local branches:
     - `worktree-agent-a4b9a0f0efb38fee1`: HLL42. LiftBound.lean has 3 errors (whnf timeouts; fix by stating term forms in helper lemmas); HLL42.lean was never compiled.
     - `worktree-agent-ac2fc49c6fa8d8f71`: HLL40 certificate chunks and runner (partial).
     - `worktree-agent-af2ec29a3ca79ab0f`: the Li–Li Lean disproof (incomplete Solutions/LiLi).
