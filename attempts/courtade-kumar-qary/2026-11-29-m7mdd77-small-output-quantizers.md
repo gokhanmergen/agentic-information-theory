@@ -1,4 +1,4 @@
---
+---
 problem: courtade-kumar-qary
 date: 2026-11-29
 attempter: m7mdd77
@@ -248,6 +248,138 @@ unequal five-label patterns remain outside these two results.
 Run from the repository root.
 
     python3 attempts/courtade-kumar-qary/code/verify_small_output_contraction.py
+
+## A stronger bound for deterministic five-symbol quantizers
+
+Write $P_A$ for the uniform law on a nonempty set $A\subset[5]^2$,
+$U_2$ for the uniform law on the grid, and $W$ for the five-symbol
+channel at retention $\rho$. The following two-coordinate inequality
+holds at every $0<\rho<1$:
+$$
+D(P_A W^{\otimes2}\Vert U_2)
+\le r\,D(P_A\Vert U_2),
+\qquad r=\frac{C_5(\rho)}{\ln5}.
+$$
+A point, a full row or column, and the full grid satisfy equality.
+For the application only the non-strict inequality is needed for
+arbitrary $A$.
+
+To reduce the comparison to downsets, compress each row to an initial
+segment, then each column to an initial segment. Each compression
+increases the divergence. In a compression on one coordinate, fix
+the other output coordinate. Before applying the channel on the
+compressed coordinate, the membership weights form a weighted sum of
+indicator vectors of lines of $A$. The weights are nonnegative and
+independent of the symbol on the compressed coordinate. The sum of
+the largest $j$ entries is at most the weighted sum of the smaller
+of $j$ and each line's size. Aligned initial segments attain all
+these bounds and preserve the total. The coordinate channel maps
+each entry to $\rho$ times the entry plus $(1-\rho)$ times their
+common mean, so the majorization persists. Convexity of
+$s\ln s$ gives the divergence comparison. After the first
+compression the column sizes decrease along the ordered coordinates.
+The second compression therefore preserves the initial segments of
+the rows and produces a downset.
+
+In such a shape let $k=|A|$, let $d$ be the sum of the row and column
+sizes through $y$, and let $z=\mathbf 1_A(y)$. The likelihood ratio
+at $y$ is
+$$
+v_y=(1-\rho)^2+\frac{5d}{k}\rho(1-\rho)+\frac{25z}{k}\rho^2.
+$$
+Hence the target comparison is
+$25^{-1}\sum_y\phi(v_y)\le t C_5(\rho)$ for $t=\ln(25/k)/\ln5$.
+Put $M$ equal to the sum of the squares of all row sizes and all
+column sizes. The verifier checks every one of the 247 shapes
+outside the point, lines, empty set and full grid. It verifies
+that the squared norm of the degree-one component of the input
+likelihood ratio is $(5M-2k^2)/k^2<(15/4)t$, and that
+the directed edge boundary, divided by $4k$, is
+$(10k-M)/(4k)>(109/100)t$. The degree-one formula follows
+from the coordinate marginals. A line with $s$ points contributes
+$s(5-s)$ outward edges to the boundary formula.
+
+For $0<\rho\le 2^{-7}$ the noise operator multiplies the degree-one
+and degree-two components by $\rho$ and $\rho^2$, respectively.
+The total input variance is $25/k-1=5^t-1\le12t$ by convexity on
+$0\le t\le2$. Hence the output variance is at most
+$$
+\rho^2 t\left[\frac{15}4(1-\rho^2)+12\rho^2\right].
+$$
+Since $v_y\ge(1-\rho)^2\ge1-2\rho$, Taylor's bound $\phi''(v)=1/v$
+gives the divergence upper bound of this variance divided by
+$2(1-2\rho)$. The same Taylor estimate applied in the other direction
+to the one-coordinate law gives $C_5(\rho)\ge2\rho^2/(1+4\rho)$.
+The latter strictly wins after multiplication by $t$ because
+$4(1-2\rho)>(1+4\rho)(15+33\rho^2)/4$ on this interval.
+The left side decreases and the right side increases, so the
+verifier checks this inequality at $2^{-7}$.
+
+For $0<\alpha=(4/5)(1-\rho)\le2^{-60}$, write $P=P_AW^{\otimes2}$.
+The entropy increase equals $-\sum_y P(y)\ln(kP(y))$. Every term
+is nonnegative by double stochasticity. For $y\notin A$ the
+quantity $kP(y)$ is at most $1-\rho^2\le(5/2)\alpha$, since
+the event that both coordinates are retained has probability
+$\rho^2$. The mass outside $A$ is at least
+$\alpha(1-\alpha)(109/100)t$ by the single-coordinate errors on
+the directed boundary. Thus the entropy increase is greater than
+$$
+\frac{109}{100}(1-\alpha)\alpha t
+\bigl(\ln(1/\alpha)-\ln(5/2)\bigr).
+$$
+This exceeds $t\alpha[\ln(1/\alpha)+1+\ln4]$, an upper bound on
+$t(\ln5-C_5(\rho))$. Indeed
+$(109/100)(1-\alpha)>217/200$, $\ln(5/2)<1$,
+$1+\ln4<12/5$, and
+$(17/200)\ln(1/\alpha)\ge(17/200)60\ln 2>217/200+12/5$.
+This proves the divergence comparison at the low-noise endpoint.
+
+The [exact five-by-five verifier](code/verify_quinary_flat_pair.py)
+covers the middle interval $[2^{-7},1-2^{-60}]$. It computes
+the signed gap $C_5(\rho)\ln(25/k)-D(P\Vert U_2)\ln5$ at the
+midpoint and encloses its derivative over the whole interval
+with outward-rounded dyadic arithmetic. It checks 114 accepted
+intervals, with maximum bisection depth 58. The low-noise
+analytic interval overlaps because $\alpha=(4/5)(1-\rho)$.
+
+### Application to three coordinates
+
+Let $P_A$ now be uniform on a nonempty subset of $[5]^3$ and let
+$U_3$ be uniform on the cube. Use $\eta$ for the uniform-reference
+one-coordinate coefficient from the rectangle comparison above,
+so $r\le\eta<C_5(\rho)/(1393/1000)$. The lower inequality follows
+by testing a point mass in the scalar coefficient.
+
+For a coordinate $i$, let $s_i=\ln5-H_{P_A}(X_i)$ and write
+$S=D(P_A\Vert U_3)$. Expand the output divergence by the chain
+rule in the blocks $i$ and its complementary pair. The first
+block contributes at most $\eta s_i$. By convexity of divergence
+and independent channel noise, conditioning the output pair on
+the input $X_i$ gives an upper bound on the conditional divergence
+when conditioning on the noisy $Y_i$. Given each possible $X_i$,
+the input pair is uniform on a subset, so the two-coordinate
+bound applies. Its average contribution is at most $r(S-s_i)$.
+Since $\sum_i H_{P_A}(X_i)\ge H_{P_A}(X)$, averaging the three
+orders gives
+$$
+D(P_A W^{\otimes3}\Vert U_3)\le \frac{\eta+2r}{3}S.
+$$
+
+For a deterministic quantizer apply this to each nonempty fiber and
+average over its label. The input divergences average to $H(Z)$.
+Therefore $I(Z;Y)<C_5(\rho)$ whenever $H(Z)\le153/100$ nats.
+The verifier checks
+$$
+\frac{153}{300}\left(\frac{1000}{1393}+\frac{2}{\ln5}\right)<1
+$$
+and counts 86,172 of the 91,606 five-label size patterns below
+that ceiling. This leaves 5,434 patterns above the ceiling,
+including the balanced pattern settled separately. The stronger
+bound uses the uniform conditional laws of deterministic fibers.
+
+Run from the repository root.
+
+    python3 attempts/courtade-kumar-qary/code/verify_quinary_flat_pair.py
 
 ## Limitation of the capacity-ratio argument
 

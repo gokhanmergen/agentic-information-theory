@@ -1,4 +1,4 @@
---
+---
 id: courtade-kumar-qary
 title: The q-ary Courtade–Kumar Most-Informative-Function Conjecture
 status: open
@@ -75,8 +75,9 @@ attempt for the proof, general information bound, and exact verifier.
 
 The same contraction proof excludes quantizers with small $I(Z;X)$
 using explicit ceilings for alphabets of size $3$ through $12$. For
-five symbols and three input coordinates it rules out $60{,}662$ of
-$91{,}606$ possible positive five-label size patterns at every
+deterministic quantizers with five symbols and three input coordinates,
+a sharper bound uses the uniform conditional law on each fiber. It rules
+out $86{,}172$ of $91{,}606$ positive five-label size patterns at every
 admissible noise level.
 
 ## References

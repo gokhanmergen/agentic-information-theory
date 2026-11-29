@@ -1,4 +1,4 @@
-""Exact capacity-ratio certificates for quantizers with few output labels."""
+"""Exact capacity-ratio certificates for quantizers with few output labels."""
 from functools import lru_cache
 from itertools import combinations_with_replacement
 
@@ -142,12 +142,11 @@ def verify_capacity_ratio(q, information_limit):
     return len(success), max(depth for depth, _ in success)
 
 
-def count_quinary_size_patterns():
+def count_quinary_size_patterns(cutoff=ratio(1393, 1000)):
     total = 125
     terms = {size: scale(log_range(scale(ONE, size)), size)
              for size in range(1, total + 1)}
     log_total = log_range(scale(ONE, total))
-    cutoff = ratio(1393, 1000)
     assert log_range(scale(ONE, 4))[1] < cutoff[0]
     patterns = excluded = 0
     for prefix in combinations_with_replacement(range(1, 63), 4):
