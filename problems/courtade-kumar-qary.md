@@ -65,6 +65,14 @@ Certificate `lean/InfoTheory/Known/Certificates/CourtadeKumarQary.lean` proves t
 - The conjectured bound is non-negative for all `α ∈ [0, 1]`.
 - The `q = 2` reduction to the binary bound.
 
+## Quantizers with few output labels
+
+For every input length and every admissible noise value, an
+$m$-label quantizer is strictly below the one-coordinate bound
+when $q-1\ge6m(m-1)$. For $m=2,3,4$, sufficient alphabet sizes
+are $q\ge4,7,16$, respectively. See the small-output-quantizer
+attempt for the general mutual-information upper bound and proof.
+
 ## References
 
 - T. A. Courtade and G. R. Kumar, "Which Boolean functions maximize mutual information on noisy inputs?" *IEEE Trans. Inf. Theory*, 60(8):4515–4525, 2014.
