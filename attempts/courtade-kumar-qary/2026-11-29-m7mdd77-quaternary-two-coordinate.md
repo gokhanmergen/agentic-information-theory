@@ -33,8 +33,10 @@ the multiplicities of the triples $(k,d,z)$. Let $F_\ell$ denote the
 common contribution for a full row or column $\ell$. Every dictator has
 mutual information $4F_\ell$.
 
-The verifier enumerates the $2^{16}-1=65{,}535$ nonempty subsets and
-finds 178 profiles. An individual fiber in a four-fiber size partition
+The verifier covers the $2^{16}-1=65{,}535$ nonempty subsets by
+sorting their four row masks. This visits 3,875 nonempty choices
+and finds 178 profiles, since rearranging rows leaves every profile
+unchanged. An individual fiber in a four-fiber size partition
 $(4,4,4,4)$ has the line profile exactly when it is a full row or column.
 Four disjoint full rows or columns must all be parallel, since an
 intersecting row and column cannot coexist as fibers. They give exactly

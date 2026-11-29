@@ -1,0 +1,151 @@
+"""Exact two-coordinate q-ary comparisons via individual-fiber profiles."""
+from collections import Counter, defaultdict
+from fractions import Fraction
+from itertools import combinations_with_replacement
+from math import comb
+
+from verify_ternary import BITS, ONE, SCALE, ZERO, add, divide, log_range, mul, ratio, scale, sub
+
+
+def enumerate_profiles(q):
+    n = q * q
+    rows = tuple(tuple((mask >> j) & 1 for j in range(q)) for mask in range(1 << q))
+    weights = tuple(map(sum, rows))
+    line = (((q, 1, 0), n - q), ((q, q + 1, 1), q))
+    profiles = defaultdict(set)
+    max_internal_edges = 0
+    line_count = 0
+    for masks in combinations_with_replacement(range(1 << q), q):
+        row_counts = tuple(weights[r] for r in masks)
+        k = sum(row_counts)
+        if not k:
+            continue
+        column_counts = tuple(map(sum, zip(*(rows[r] for r in masks))))
+        counts = Counter(
+            (k, row_counts[i] + column_counts[j], rows[r][j])
+            for i, r in enumerate(masks) for j in range(q)
+        )
+        profile = tuple(sorted(counts.items()))
+        profiles[k].add(profile)
+        if k == q:
+            is_line = q in row_counts or q in column_counts
+            assert (profile == line) == is_line
+            if is_line:
+                line_count += 1
+            else:
+                degrees = row_counts + column_counts
+                internal_edges = sum(d * (d - 1) for d in degrees)
+                max_internal_edges = max(max_internal_edges, internal_edges)
+    # The sorted row masks give one horizontal class and q vertical classes.
+    assert line_count == q + 1
+    return {k: sorted(shapes) for k, shapes in profiles.items()}, line, max_internal_edges
+
+
+def quadratic_coefficient(q, profile):
+    return sum(Fraction(count * (q * d - 2 * k)**2, q**4 * k)
+               for (k, d, inside), count in profile)
+
+
+def size_partitions(q):
+    n = q * q
+    return [sizes for length in range(1, q + 1)
+            for sizes in combinations_with_replacement(range(1, n + 1), length)
+            if sum(sizes) == n and sizes != (q,) * q]
+
+
+def check_quadratic(q, profiles, line, partitions, expected_gaps):
+    best = {k: max(quadratic_coefficient(q, shape) for shape in shapes)
+            for k, shapes in profiles.items()}
+    reference = quadratic_coefficient(q, line)
+    assert reference == Fraction(q - 1, q)
+    balanced_gap = reference - max(quadratic_coefficient(q, shape)
+                                   for shape in profiles[q] if shape != line)
+    unbalanced_gap = q * reference - max(sum(best[k] for k in sizes) for sizes in partitions)
+    assert (balanced_gap, unbalanced_gap) == expected_gaps
+
+
+def signed_profiles(q, profiles, line):
+    result = defaultdict(list)
+    for k, shapes in profiles.items():
+        for shape in shapes:
+            if shape == line:
+                continue
+            counts = Counter({term: k * count for term, count in line})
+            counts.subtract({term: q * count for term, count in shape})
+            result[k].append(tuple((term, count) for term, count in counts.items() if count))
+    return result
+
+
+def posterior(q, term, rho):
+    k, d, inside = term
+    s = divide(sub(ONE, rho), q)
+    return add(add(scale(mul(s, s), k), scale(mul(s, rho), d)),
+               scale(mul(rho, rho), inside))
+
+
+def value_and_derivative(q, term, interval, center, prior, log_prior):
+    k, d, inside = term
+    n = q * q
+    center_u = posterior(q, term, (center, center))
+    value = add(mul(center_u, sub(log_range(center_u), log_prior[k])),
+                sub(prior[k], center_u))
+    u = posterior(q, term, interval)
+    du = divide(add(scale(ONE, q * d - 2 * k),
+                    scale(interval, 2 * (k - q * d + n * inside))), n)
+    return value, mul(du, sub(log_range(u), log_prior[k]))
+
+
+def gap_lower_bound(shape, terms, radius):
+    value, derivative = ZERO, ZERO
+    for term, count in shape:
+        v, d = terms[term]
+        value = add(value, scale(v, count))
+        derivative = add(derivative, scale(d, count))
+    max_abs_derivative = max(abs(endpoint) for endpoint in derivative)
+    return value[0] - mul((max_abs_derivative,) * 2, (radius,) * 2)[1]
+
+
+def check_middle(q, endpoints, differences, partitions):
+    n = q * q
+    prior = {k: ratio(k, n) for k in range(1, n + 1)}
+    log_prior = {k: log_range(p) for k, p in prior.items()}
+    posterior_terms = {term for shapes in differences.values()
+                       for shape in shapes for term, count in shape}
+    first, last = endpoints
+    pending = [(first, last, 0)]
+    covered = []
+    while pending:
+        left, right, depth = pending.pop()
+        center = (left + right) // 2
+        radius = max(center - left, right - center)
+        terms = {term: value_and_derivative(q, term, (left, right), center, prior, log_prior)
+                 for term in posterior_terms}
+        minimum = {k: min(gap_lower_bound(shape, terms, radius) for shape in shapes)
+                   for k, shapes in differences.items()}
+        nonline_gap = minimum[q]
+        minimum[q] = min(0, nonline_gap)
+        unbalanced_gap = min(sum(minimum[k] for k in sizes) for sizes in partitions)
+        bound = min(nonline_gap, unbalanced_gap)
+        if bound > 0:
+            covered.append((depth, bound))
+            continue
+        assert depth < BITS - 1 and left < center < right
+        pending.extend(((left, center, depth + 1), (center, right, depth + 1)))
+    return len(covered), max(depth for depth, bound in covered), min(bound for depth, bound in covered)
+
+
+def verify(q, high_exponent, low_exponent, profile_count, partition_count, internal_edges, gaps):
+    n = q * q
+    profiles, line, max_internal_edges = enumerate_profiles(q)
+    partitions = size_partitions(q)
+    assert sum(map(len, profiles.values())) == profile_count
+    assert len(partitions) == partition_count
+    assert max_internal_edges == internal_edges
+    check_quadratic(q, profiles, line, partitions, gaps)
+    endpoints = SCALE >> high_exponent, SCALE - (SCALE >> low_exponent)
+    intervals, depth, bound = check_middle(q, endpoints, signed_profiles(q, profiles, line), partitions)
+    row_classes = comb((1 << q) + q - 1, q) - 1
+    print(f'{row_classes:,} nonempty choices of sorted rows: {profile_count:,} profiles, '
+          f'{partition_count} unbalanced size partitions.')
+    print(f'{intervals} intervals, maximum bisection depth {depth}.')
+    print(f'Smallest certified gap in nats: {Fraction(bound, q * n * SCALE)}.')

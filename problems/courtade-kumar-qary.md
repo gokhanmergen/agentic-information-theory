@@ -49,6 +49,11 @@ In their 2014 paper introducing the most-informative Boolean function conjecture
   individual fiber contributions using exact enumeration and interval
   arithmetic. See the quaternary two-coordinate attempt for the verifier.
 
+- **Five-symbol two-coordinate case:** For $q=5$ and $n=2$, dictators
+  are the only maximizers for every $0<\alpha<4/5$. Sorting the rows of
+  each fiber before enumeration leaves only 2,153 profiles to compare.
+  See the five-symbol two-coordinate attempt for the exact verifier.
+
 ## Formal statement and certificate
 
 **Provenance check (2026-11-28): posing unverified.**
