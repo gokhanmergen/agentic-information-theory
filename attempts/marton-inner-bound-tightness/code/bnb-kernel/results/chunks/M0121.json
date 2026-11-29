@@ -1,0 +1,21 @@
+{
+ "job": "map:0121",
+ "CL": 8,
+ "BL": 800,
+ "leaves": 962,
+ "batches": [
+  {
+   "batch": "B0000",
+   "path": 1,
+   "leaves": 673,
+   "chunks": 159
+  },
+  {
+   "batch": "B0001",
+   "path": 1,
+   "leaves": 289,
+   "chunks": 65
+  }
+ ],
+ "chunks": 224
+}

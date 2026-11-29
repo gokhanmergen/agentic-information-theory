@@ -1,0 +1,267 @@
+{
+ "job": "map:0110",
+ "CL": 8,
+ "BL": 800,
+ "leaves": 10673,
+ "batches": [
+  {
+   "batch": "B0000",
+   "path": 4,
+   "leaves": 171,
+   "chunks": 56
+  },
+  {
+   "batch": "B0001",
+   "path": 6,
+   "leaves": 690,
+   "chunks": 243
+  },
+  {
+   "batch": "B0002",
+   "path": 10,
+   "leaves": 40,
+   "chunks": 27
+  },
+  {
+   "batch": "B0003",
+   "path": 14,
+   "leaves": 35,
+   "chunks": 27
+  },
+  {
+   "batch": "B0004",
+   "path": 16,
+   "leaves": 342,
+   "chunks": 131
+  },
+  {
+   "batch": "B0005",
+   "path": 16,
+   "leaves": 749,
+   "chunks": 277
+  },
+  {
+   "batch": "B0006",
+   "path": 15,
+   "leaves": 1,
+   "chunks": 1
+  },
+  {
+   "batch": "B0007",
+   "path": 13,
+   "leaves": 1,
+   "chunks": 1
+  },
+  {
+   "batch": "B0008",
+   "path": 16,
+   "leaves": 30,
+   "chunks": 23
+  },
+  {
+   "batch": "B0009",
+   "path": 18,
+   "leaves": 638,
+   "chunks": 235
+  },
+  {
+   "batch": "B0010",
+   "path": 18,
+   "leaves": 700,
+   "chunks": 267
+  },
+  {
+   "batch": "B0011",
+   "path": 17,
+   "leaves": 1,
+   "chunks": 1
+  },
+  {
+   "batch": "B0012",
+   "path": 15,
+   "leaves": 1,
+   "chunks": 1
+  },
+  {
+   "batch": "B0013",
+   "path": 16,
+   "leaves": 517,
+   "chunks": 199
+  },
+  {
+   "batch": "B0014",
+   "path": 16,
+   "leaves": 307,
+   "chunks": 110
+  },
+  {
+   "batch": "B0015",
+   "path": 15,
+   "leaves": 1,
+   "chunks": 1
+  },
+  {
+   "batch": "B0016",
+   "path": 13,
+   "leaves": 1,
+   "chunks": 1
+  },
+  {
+   "batch": "B0017",
+   "path": 11,
+   "leaves": 1,
+   "chunks": 1
+  },
+  {
+   "batch": "B0018",
+   "path": 9,
+   "leaves": 1,
+   "chunks": 1
+  },
+  {
+   "batch": "B0019",
+   "path": 8,
+   "leaves": 745,
+   "chunks": 279
+  },
+  {
+   "batch": "B0020",
+   "path": 7,
+   "leaves": 1,
+   "chunks": 1
+  },
+  {
+   "batch": "B0021",
+   "path": 5,
+   "leaves": 1,
+   "chunks": 1
+  },
+  {
+   "batch": "B0022",
+   "path": 3,
+   "leaves": 332,
+   "chunks": 98
+  },
+  {
+   "batch": "B0023",
+   "path": 2,
+   "leaves": 329,
+   "chunks": 107
+  },
+  {
+   "batch": "B0024",
+   "path": 4,
+   "leaves": 87,
+   "chunks": 33
+  },
+  {
+   "batch": "B0025",
+   "path": 7,
+   "leaves": 51,
+   "chunks": 28
+  },
+  {
+   "batch": "B0026",
+   "path": 8,
+   "leaves": 213,
+   "chunks": 75
+  },
+  {
+   "batch": "B0027",
+   "path": 8,
+   "leaves": 600,
+   "chunks": 208
+  },
+  {
+   "batch": "B0028",
+   "path": 6,
+   "leaves": 1,
+   "chunks": 1
+  },
+  {
+   "batch": "B0029",
+   "path": 8,
+   "leaves": 45,
+   "chunks": 28
+  },
+  {
+   "batch": "B0030",
+   "path": 11,
+   "leaves": 39,
+   "chunks": 25
+  },
+  {
+   "batch": "B0031",
+   "path": 12,
+   "leaves": 350,
+   "chunks": 127
+  },
+  {
+   "batch": "B0032",
+   "path": 12,
+   "leaves": 513,
+   "chunks": 172
+  },
+  {
+   "batch": "B0033",
+   "path": 10,
+   "leaves": 1,
+   "chunks": 1
+  },
+  {
+   "batch": "B0034",
+   "path": 10,
+   "leaves": 659,
+   "chunks": 227
+  },
+  {
+   "batch": "B0035",
+   "path": 10,
+   "leaves": 610,
+   "chunks": 198
+  },
+  {
+   "batch": "B0036",
+   "path": 7,
+   "leaves": 1,
+   "chunks": 1
+  },
+  {
+   "batch": "B0037",
+   "path": 9,
+   "leaves": 31,
+   "chunks": 20
+  },
+  {
+   "batch": "B0038",
+   "path": 9,
+   "leaves": 787,
+   "chunks": 273
+  },
+  {
+   "batch": "B0039",
+   "path": 8,
+   "leaves": 1,
+   "chunks": 1
+  },
+  {
+   "batch": "B0040",
+   "path": 7,
+   "leaves": 358,
+   "chunks": 117
+  },
+  {
+   "batch": "B0041",
+   "path": 3,
+   "leaves": 29,
+   "chunks": 7
+  },
+  {
+   "batch": "B0042",
+   "path": 2,
+   "leaves": 662,
+   "chunks": 206
+  }
+ ],
+ "chunks": 3837
+}
