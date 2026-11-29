@@ -1,4 +1,4 @@
----
+--
 id: courtade-kumar-qary
 title: The q-ary Courtade–Kumar Most-Informative-Function Conjecture
 status: open
@@ -72,6 +72,12 @@ $m$-label quantizer is strictly below the one-coordinate bound
 when $q\ge3m$. For $m=2,\ldots,7$, sufficient alphabet sizes
 are $3,4,5,7,8,9$, respectively. See the small-output-quantizer
 attempt for the proof, general information bound, and exact verifier.
+
+The same contraction proof excludes quantizers with small $I(Z;X)$
+using explicit ceilings for alphabets of size $3$ through $12$. For
+five symbols and three input coordinates it rules out $60{,}662$ of
+$91{,}606$ possible positive five-label size patterns at every
+admissible noise level.
 
 ## References
 

@@ -1,5 +1,6 @@
-"""Exact capacity-ratio certificates for quantizers with few output labels."""
+""Exact capacity-ratio certificates for quantizers with few output labels."""
 from functools import lru_cache
+from itertools import combinations_with_replacement
 
 
 BITS = 128
@@ -87,9 +88,8 @@ def divide_power(box, x, degree):
     return (box[0]*factor//denominator,-((-box[1]*factor)//denominator))
 
 
-def run(q,m):
+def verify_capacity_ratio(q, information_limit):
     a=q-1
-    log_m=log_range(scale(ONE,m))
 
     @lru_cache(maxsize=300000)
     def g(x):
@@ -127,7 +127,7 @@ def run(q,m):
         u,v=minimum(a_l,a_r),minimum(b_l,b_r)
         assert u>0 and v>0
         lower=(u*v)//SCALE
-        upper=mul(log_m,(cross,cross))[1]
+        upper=mul(information_limit,(cross,cross))[1]
         gap=lower-upper
         checked+=1
         if gap>0:
@@ -138,8 +138,33 @@ def run(q,m):
         else:
             mid=(b_l+b_r)//2
             pending.extend(((a_l,a_r,b_l,mid,depth+1),(a_l,a_r,mid,b_r,depth+1)))
-        assert depth<24 and checked<1000000
-    print(q,m,len(success),max(d for d,v in success),min(v for d,v in success),flush=True)
+        assert depth < 32 and checked < 1_000_000
+    return len(success), max(depth for depth, _ in success)
+
+
+def count_quinary_size_patterns():
+    total = 125
+    terms = {size: scale(log_range(scale(ONE, size)), size)
+             for size in range(1, total + 1)}
+    log_total = log_range(scale(ONE, total))
+    cutoff = ratio(1393, 1000)
+    assert log_range(scale(ONE, 4))[1] < cutoff[0]
+    patterns = excluded = 0
+    for prefix in combinations_with_replacement(range(1, 63), 4):
+        last = total - sum(prefix)
+        if last < prefix[-1]:
+            continue
+        patterns += 1
+        entropy = sub(log_total, divide((
+            sum(terms[size][0] for size in (*prefix, last)),
+            sum(terms[size][1] for size in (*prefix, last)),
+        ), total))
+        if entropy[1] <= cutoff[0]:
+            excluded += 1
+        else:
+            assert entropy[0] > cutoff[1]
+    assert patterns == 91606
+    return excluded, patterns
 
 def check_analytic_tail(q, m):
     """The analytic criterion then holds at this q and all larger q."""
@@ -162,6 +187,11 @@ def check_limitation():
 if __name__ == '__main__':
     for m, first, analytic_tail in ((3, 4, 6), (4, 5, 9), (5, 7, 11), (6, 8, 14), (7, 9, 16)):
         for q in range(first, analytic_tail):
-            run(q, m)
+            print(q, m, *verify_capacity_ratio(q, log_range(scale(ONE, m))), flush=True)
         check_analytic_tail(analytic_tail, m)
+    limits = (896, 1176, 1393, 1571, 1721, 1851, 1965, 2068, 2160, 2245)
+    for q, numer in enumerate(limits, start=3):
+        print(q, f'{numer}/1000 nats', *verify_capacity_ratio(q, ratio(numer, 1000)), flush=True)
+    excluded, patterns = count_quinary_size_patterns()
+    print(f'Quinary three-coordinate exclusion: {excluded:,} of {patterns:,} five-label patterns.')
     check_limitation()

@@ -1,4 +1,4 @@
----
+--
 problem: courtade-kumar-qary
 date: 2026-11-29
 attempter: m7mdd77
@@ -209,6 +209,41 @@ For each analytic tail the verifier checks at the first $q$ that
 $\phi(q)/(q-1)>\ln m$ and $(q-1)/2>\ln m$. Both inequalities
 persist by monotonicity. The two-label threshold is proved
 analytically above.
+
+## Bounds from input–output information
+
+The rectangle test also works with a rational ceiling $L$ in place
+of $\ln m$. If $I(Z;X)\le L$ and
+$L G_q(\rho t)<G_q(\rho)G_q(t)$ on the closed unit square, the same
+contraction coefficient gives $I(Z;Y)\le\lambda I(Z;X)<C_q(\rho)$
+for every $0<\rho<1$. This includes randomized quantizers and
+uses their actual input–output information. For a deterministic
+quantizer $I(Z;X)=H(Z)$.
+
+The verifier certifies the following ceilings in nats.
+
+| Alphabet size $q$ | $1000L$ |
+| ---: | ---: |
+| 3 | 896 |
+| 4 | 1176 |
+| 5 | 1393 |
+| 6 | 1571 |
+| 7 | 1721 |
+| 8 | 1851 |
+| 9 | 1965 |
+| 10 | 2068 |
+| 11 | 2160 |
+| 12 | 2245 |
+
+For $q=5$ and three input coordinates, a deterministic five-label
+quantizer is specified at the level of output probabilities by a sorted
+positive integer pattern $k_1\le\cdots\le k_5$ with sum $125$.
+The verifier encloses the entropy
+$\ln 125-\sum_i k_i\ln(k_i)/125$ of every pattern and finds that
+$60{,}662$ of the $91{,}606$ patterns have entropy below $1393/1000$.
+All these patterns are strictly suboptimal at every admissible noise
+level. Including the separately settled balanced pattern, $30{,}943$
+unequal five-label patterns remain outside these two results.
 
 Run from the repository root.
 
