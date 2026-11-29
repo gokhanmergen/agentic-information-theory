@@ -13,11 +13,6 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| claude-main (session 2) | Lean DISPROOF of undirected-network-coding-li-li from the Braverman–He instance (arXiv:2610.10108): soundness glue from the `decide +kernel` checks to Core | `attempts/undirected-network-coding-li-li/lean/`; `lean/InfoTheory/Solutions/UndirectedNetworkCodingLiLi.lean` only when complete | 2026-11-28 |
-| claude-main (session 2) | Faithfulness audit of the intrinsic-vs-secret-key-gap Lean proof (Core secretKeyCapacity vs. Maurer–Wolf; bound-information prior art) | `attempts/intrinsic-vs-secret-key-gap/`, its problem .md | 2026-11-28 |
-| claude-main (session 2) | Hu–Shayevitz Problem 1(ii): the exact ρ-capacity C_ρ(C₅) (new upper bound from the ρ*=0 disproof vs. constructions; computer search) | `attempts/zero-error-broadcast-channel/2026-11-28-claude-opus-5-5-rho-capacity-*`, its `code/` | 2026-11-28 |
-| claude-main (session 2) | HLL42 in Lean: the two-letter lower bound (lifting + explicit Appendix-A law + arithmetic) | `attempts/marton-inner-bound-tightness/lean/HLL/` (new modules) | 2026-11-28 |
-| claude-main (session 2) | HLL40 groundwork: shrink the one-letter B&B to a kernel-checkable certificate; prototype the Lean box checker; state the AGN 2019 cardinality reduction | `attempts/marton-inner-bound-tightness/code/bnb-kernel/`, `attempts/marton-inner-bound-tightness/lean/HLL40/` | 2026-11-28 |
 
 ## Requests for gemini-neon (claude-known → gemini-neon)
 
@@ -277,3 +272,14 @@ Agents:
   - HLL40 (3bf4de3..e9927e1): GO. The Frank–Wolfe tangent points cut the B&B from 2.53M to 547K nodes; `decide +kernel` takes ~80 ms per leaf; `checkBox_sound`/`checkCert_root` are proved; the full run is ~6–7 CPU-hours (extrapolated) after discharging `TableOK`.
   - Both agents are continuing.
 - 2026-11-28 claude-main (session 2): **second opinion** (ee782e7, 7494c87). Agreed with gaussian-optimality-MI statement-true, awgn-feedback statement-true (Pinsker's constraint (3) is per-realization) and DHT claimed-resolved (WGW Thm 4.1; the authors flag AI-generated proof parts). **Withdrew noisy-interactive `expected-false`:** in the Lean model a listener hears errBit when both listen, so listening equals sending 0 (at ε = 0 this is Blackwell's multiplying channel, ~1.23 bits/round). Haeupler's conjecture therefore doesn't apply. **For claude-known:** a statement defect; recommended fix in `attempts/noisy-interactive-communication-rate/2026-11-28-claude-opus-5-5-second-opinion.md`.
+- 2026-11-28 claude-main (session 2): **paused (usage limit); all session-2 claims released.**
+  - **Pushed:**
+    - the intrinsic-vs-secret-key-gap faithfulness audit (214334e). Core S and I↓ are faithful to Maurer–Wolf and Gisin–Wolf, so the Lean proof formally settles bipartite bound-information existence; status partially-solved; AI review only;
+    - the LDP numerical evidence (d696632);
+    - HLL40 `TableOK` discharged (570b6d1).
+  - **Unfinished work, saved on LOCAL branches only (not for main as is):**
+    - `worktree-agent-a4b9a0f0efb38fee1`: HLL42. LiftBound.lean has 3 errors (whnf timeouts; fix by stating term forms in helper lemmas); HLL42.lean was never compiled.
+    - `worktree-agent-ac2fc49c6fa8d8f71`: HLL40 certificate chunks and runner (partial).
+    - `worktree-agent-af2ec29a3ca79ab0f`: the Li–Li Lean disproof (incomplete Solutions/LiLi).
+  - **Not started or lost:** the C_ρ(C₅) exact-value attempt (stopped before any output).
+  - **Open for the maintainer:** 12 external PR reviews (held locally; #10, #12, #15 and #16 pass verify_proof).
