@@ -55,6 +55,9 @@ The FEI conjecture is one of the central open problems in the analysis of Boolea
   partial, e.g. arXiv:2606.00246 ("Further evidence towards the Fourier Entropy-Influence
   conjecture", June 2026) and X. Han's bound `H ≤ O(I(f) + ∑_k I_k(f) log(1/I_k(f)))`
   (Combinatorica 2025).
+  The 2026-11-28 sweep found more special classes but still no proof:
+  - Potapov (arXiv:2609.21563, Sept 2026, written with ChatGPT assistance) proves FEI for plateaued functions (sharp constant 4) and for partially bent functions (sharp constant 2).
+  - Paraashar–Saurabh (arXiv:2611.06451, Nov 2026) bound `H(f̂²)` by approximate spectral norm and parity-query measures, not by influence.
 - **Certificate** `lean/InfoTheory/Known/Certificates/LogSobolevHypercubeSharp.lean`:
   `abs_fourierCoeff_le_one`, `fourierEntropy_nonneg`, `totalInfluence_nonneg` (both sides are
   genuine nonnegative reals); the regression for the 2-bit AND, `fourierCoeff_and2`

@@ -28,7 +28,7 @@ Despite this success over large alphabets, bringing explicit capacity-achieving 
 - **High-noise binary regime ($p = 1/2 - \varepsilon$):**
   - Random codes achieve rate $\Theta(\varepsilon^2)$.
   - Guruswami–Rudra concatenation gives rate $\Omega(\varepsilon^3)$.
-  - Ta-Shma (2017) constructed explicit binary codes with distance $1/2 - \varepsilon$ and rate $\Omega(\varepsilon^{2 + o(1)})$ using expander walks, and Jeronimo, Quintana, Srivastava, and Tulsiani (2021) gave polynomial-time list-decoding algorithms for Ta-Shma-type codes near $p = 1/2 - \varepsilon$ at rate $\Omega(\varepsilon^{2 + o(1)})$—still far from achieving $1 - h(p) - \varepsilon$ for fixed $p \in (0, 1/2)$.
+  - Ta-Shma (2017) constructed explicit binary codes with distance $1/2 - \varepsilon$ and rate $\Omega(\varepsilon^{2 + o(1)})$ using expander walks. Jeronimo, Quintana, Srivastava, and Tulsiani (arXiv:2011.05500, FOCS 2020) gave polynomial-time unique decoding for Ta-Shma-type codes of rate $\Omega(\varepsilon^{2+\beta})$, and list decoding up to radius $1/2 - \varepsilon'$ with $\varepsilon', \beta \to 0$ as $\varepsilon \to 0$. The list-decoding radius is therefore not matched to the rate at $1/2-\varepsilon$. All of this is far from $1 - h(p) - \varepsilon$ for fixed $p \in (0, 1/2)$. (Correction 2026-11-28: the reference list previously cited a "Jeronimo–Mittal–Srivastava–Tulsiani, STOC/FOCS 2021" paper that we could not find; the intended paper is arXiv:2011.05500.)
 - **Concatenated / expander-based binary codes for fixed $p \in (0, 1/2)$:** Guruswami and Rudra (2008, 2011) achieved the binary Blokh–Zyablov list-decoding tradeoff via multilevel concatenation, which remains strictly below $1 - h(p)$ for all $p \in (0, 1/2)$.
 - **Randomized (non-explicit) binary codes:** Random linear codes and random LDPC codes (Mosheiff et al. 2020) achieve list-decoding capacity $1 - h(p) - \varepsilon$ with constant list size, but have no known polynomial-time (or polynomial-size circuit) list-decoding algorithm up to $p$.
 
@@ -44,7 +44,7 @@ Despite this success over large alphabets, bringing explicit capacity-achieving 
   (`m ≥ N₀`), which is the standard notion of an explicit family. Everything else is unchanged:
   uniform single-tape TMs, time `c n^d`, injective encoder, constant list size `L`, worst-case
   radius `p n`.
-- **Still open (checked 2026-11):** explicit capacity-achieving list decoding is known only over
+- **Still open (checked 2026-11; re-checked 2026-11-28 with arXiv searches to Nov. 2026):** explicit capacity-achieving list decoding is known only over
   large alphabets (folded RS, multiplicity codes, and the 2025 expander-based constructions with
   list size `O(1/ε)`); for binary codes the best explicit efficiently list-decodable trade-off is
   still the Blokh–Zyablov bound (Guruswami–Rudra), strictly below `1 - h(p)`.
@@ -64,5 +64,5 @@ Despite this success over large alphabets, bringing explicit capacity-achieving 
 - V. Guruswami and A. Rudra, "Explicit codes achieving list decoding capacity: Error-correction with optimal redundancy," *IEEE Trans. Inf. Theory*, 54(1):135–150, 2008.
 - A. Ta-Shma, "Explicit, almost optimal, epsilon-balanced codes," *Proc. 49th ACM STOC*, pp. 238–251, 2017.
 - S. Kopparty, N. Ron-Zewi, S. Saraf, and M. Wootters, "Improved decoding of folded Reed–Solomon and multiplicity codes," *Proc. 59th IEEE FOCS*, pp. 212–223, 2018 (SIAM J. Comput., 2023).
-- F. G. Jeronimo, T. Mittal, S. Srivastava, and M. Tulsiani, "Explicit codes approaching distance $1/2$ with near-optimal rate and polynomial-time list decoding," *Proc. 53rd ACM STOC* / *62nd IEEE FOCS*, 2021.
+- F. G. Jeronimo, D. Quintana, S. Srivastava, and M. Tulsiani, "Unique decoding of explicit $\varepsilon$-balanced codes near the Gilbert–Varshamov bound," *Proc. 61st IEEE FOCS*, 2020 (arXiv:2011.05500).
 - J. Mosheiff, N. Resch, N. Ron-Zewi, S. Silas, and M. Wootters, "LDPC codes achieve list decoding capacity," *Proc. 61st IEEE FOCS*, pp. 458–469, 2020.

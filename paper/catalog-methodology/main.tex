@@ -75,8 +75,9 @@ can be caught mechanically before anyone tries to solve the problem.
 \item A catalog of 114 open problems across ten areas of information theory, each with a frozen
 Lean~4 statement and a kernel-checked solution protocol (Section~\ref{sec:catalog}).
 \item \emph{Certificates}: Lean proofs about the exact objects in every frozen statement, showing
-that the statement is not vacuous and agrees with known special cases. Coverage is 114/114, built
-on a library of formalized Shannon theory (Section~\ref{sec:cert}).
+that the statement is not vacuous and agrees with known special cases. Every problem has a
+certificate module (113/114 certified plus 1 settled-false), built on a library of formalized
+Shannon theory (Section~\ref{sec:cert}).
 \item An empirical account of what went wrong. 24 of the 109 originally frozen statements were
 semantically repaired, 2 were already theorems, and 1 catalog formulation was formally disproved.
 We give a six-way taxonomy and the detection method for each case (Section~\ref{sec:errors}).
@@ -125,7 +126,7 @@ Formal solutions live in \code{Solutions/}. Informal work (partial results, nume
 dead ends) is recorded in per-problem attempt files that follow a protocol. In that protocol
 every claim is tagged \code{[proved]}, \code{[sketch]}, \code{[heuristic]} or
 \code{[conjectural]}, and the file's status moves from \emph{unverified} to
-\emph{community-reviewed}, \emph{verified} or \emph{refuted}. The repository currently holds 64
+\emph{community-reviewed}, \emph{verified} or \emph{refuted}. The repository currently holds 75
 attempt files.
 
 \section{Certificates}\label{sec:cert}
@@ -152,19 +153,21 @@ entropy of $K_n$ under the uniform law is $\log_2 n$.
 separately and excludes it from coverage, and the statement goes to a repair pass.
 \end{itemize}
 CI builds all certificates, audits every declaration for axioms beyond the standard three and for
-name collisions, and replays each module with \code{leanchecker}. Coverage is currently 114/114,
-with one statement listed as settled-false (Section~\ref{sec:results}).
+name collisions, and replays each module with \code{leanchecker}. All 114 statements have a
+certificate module: coverage is 113/114, with one statement excluded and listed separately as
+settled-false (Section~\ref{sec:results}).
 
 \paragraph{The supporting library.}
 The certificates needed real information theory, not just unfolding. Over the same period,
 two cooperating agents built about 60{,}000 lines of ``bridge'' modules connecting \code{Core}
-to Mathlib, plus about 10{,}000 lines of textbook results. Together they contain roughly 3{,}900
-theorem and lemma declarations. Among them are chain rules, Fano, the AEP and typicality, Pinsker,
+to Mathlib, plus about 10{,}000 lines of textbook results ($\approx 1{,}840$ theorem and lemma
+declarations), alongside about 34{,}000 lines of certificates ($\approx 1{,}980$ declarations, for
+roughly 3{,}820 theorem and lemma declarations across the audited library). Among them are chain rules, Fano, the AEP and typicality, Pinsker,
 the method of types, Sanov, and Chernoff--Stein. They also include operational coding theorems
 stated against \code{Core}:
 \begin{itemize}[leftmargin=*,itemsep=1pt]
 \item channel coding and the AWGN capacity $\tfrac12\log_2(1+P/N)$;
-\item Slepian--Wolf, Wyner--Ziv and Gelfand--Pinsker;
+\item Slepian--Wolf, Wyner--Ziv, Berger--Tung and Gelfand--Pinsker;
 \item the Gaussian MAC region;
 \item Marton achievability (\code{martonInnerBound\_subset\_bcCapacityRegion});
 \item the physically degraded relay capacity;
@@ -173,7 +176,6 @@ stated against \code{Core}:
 \item minimax universal redundancy asymptotics;
 \item Lov\'asz's $\Theta(C_5)=\sqrt5$.
 \end{itemize}
-Certificates are about 34{,}000 lines.
 
 \section{What went wrong}\label{sec:errors}
 
@@ -213,36 +215,36 @@ decoding: a Turing-machine decoder had to compute $\lfloor(1-h(p)-\varepsilon)n\
 non-computable reals; earlier, its tape had no blank delimiter. LDP minimax: zero-mass
 estimators gave infinite KL. &
 Re-audit; non-vacuity certificates\\
-T2. Mis-transcribed known regions or definitions & 7 (+2 \code{Core}) &
+T2. Mis-transcribed known regions or definitions & 8 (+2 \code{Core}) &
 Relay: Cover--El Gamal Thm.~7 transcribed without its auxiliary structure. Gray--Wyner with side
 information: bin index charged only to the common link. Three-receiver BC: a hand-made Marton
-region. Gaussian IC: time sharing without power control or coded $Q$. BMC: the plain
+region. Gaussian IC: time sharing without power control or coded $Q$. Cognitive IC: a missing
+mutual-covering rate constraint in the RTD inner bound. BMC: the plain
 Dueck/Berger bound, vacuous here. Polar codes: the ``SC decoder'' was any function, i.e.\
 block-MAP decoding. Distributed hypothesis testing: the Shimokawa--Han--Amari exponent without time sharing. Hypercontractivity ribbon (\code{Core}): wrong orientation and form, replaced
 by Nair's KL characterization. Network coding (\code{Core}): sources could equal sinks. &
 Regression certificates; literature re-reading\\
-T3. Statements false as posed (contradicted by known results or numerics) & 7 &
+T3. Statements false as posed (contradicted by known results or numerics) & 8 &
 Gaussian relay: hybrid DF/CF optimality, false by El Gamal--Mohseni--Zahedi (2006); then a
 low-SNR slope question contradicted by El Gamal--Gohari--Nair (2022). Primitive BSC relay:
 $\max(\text{PDF},\text{CF})$, beaten by time sharing. Gaussian MD3: equality with a single
-scheme. Poisson: $O(\sqrt A)$ support, against $A^{0.71}$ numerics. Timing: a relaxed constraint
+scheme. Wyner--Ziv dispersion: a single-dispersion form $\exists V$, false for non-unique optimal
+test channels (replaced by $(V_{\min},V_{\max})$). Poisson: $O(\sqrt A)$ support, against $A^{0.71}$ numerics. Timing: a relaxed constraint
 made the statement false for every service law. Universal lossy: full-simplex minimax. Sperner:
 $\Sigma(\vec C_5)<1$, but $\Sigma(\vec C_m)=1$ for every directed cycle. &
 Literature; numerics; explicit counterexamples\\
-T4. Already settled questions & 3 (+2) &
+T4. Already settled questions & 2 (+2) &
 Covert communication: the keyed-vs-keyless question is settled by Tahmasbi--Bloch Thm.~1.
-Wyner--Ziv dispersion: a single-dispersion form, replaced by a two-constant $(V_{\min},V_{\max})$ form (the reason is recorded only in the diff; counted here provisionally). Noisy
-interactive coding: a non-adaptive model, against the adaptive randomized one in which the
-question is posed. Plus the two known theorems above (R\'enyi EPI, MMSE). &
+Noisy interactive coding: a non-adaptive model (settled by Kol--Raz 2013), against the adaptive
+randomized one in which the question is posed. Plus the two known theorems above (R\'enyi EPI, MMSE). &
 Literature search\\
 T5. Unposed or misattributed questions & 2 (+1) &
 Zero-error BC: computability of a feedback capacity (posed nowhere), retargeted to Hu--Shayevitz's
 $\rho^*(C_5)>0$. Graph entropy: the open question concerns complementary graph entropy, not
 Witsenhausen's rate. Batch codes: misattributed conjecture (no change to the Lean statement). &
 Provenance audit (verbatim quote required)\\
-T6. Degenerate quantifier domains & 2 &
-Network-coding decidability: networks with only local demands. Cognitive IC: a missing rate
-constraint in the region. &
+T6. Degenerate quantifier domains & 1 &
+Network-coding decidability: networks with only local demands. &
 Re-audit\\
 \bottomrule
 \end{tabularx}
@@ -269,7 +271,7 @@ formulations, SDPI and LDP minimax) had no verifiable source posing them in the 
 from a source that poses the question was the single most effective provenance check.
 
 \paragraph{Errors cluster in network information theory and in operational definitions.} Of the
-24 repaired statements, 11 are in network information theory or multiterminal source coding.
+24 repaired statements, 11 are in network information theory or source coding.
 These are the areas with the most auxiliary random variables, time-sharing conventions and
 closure operations.
 
@@ -348,7 +350,7 @@ first thing a prover will exploit.
 were caught this way, and nothing else caught them reliably.
 \item \textbf{Prefer operational definitions.} Defining capacities through codes, not formulas,
 kept every single-letter formula a theorem to be proved rather than a definition.
-\item \textbf{Require a verbatim source for ``open''.} Eight of the 27 defective statements
+\item \textbf{Require a verbatim source for ``open''.} Seven of the 27 defective statements
 were either posed nowhere in the frozen form or already settled.
 \item \textbf{Search for settled-ness, and re-search.} The literature moves quickly. Two
 statements were already theorems, and four more problems saw claimed resolutions within months.

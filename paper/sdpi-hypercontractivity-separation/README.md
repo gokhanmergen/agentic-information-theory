@@ -30,7 +30,11 @@ An independent line-by-line audit of `attempts/sdpi-kl-vs-chisq-equality/2026-11
 
 ## Lean 4 Kernel-Certified Formalization
 
-Theorem 1 is **fully machine-verified** in `lean/InfoTheory/Solutions/SdpiKlVsChisqEquality.lean` (1,449 lines, Lean `v4.36.0` + Mathlib), proving `theorem disproof : ¬ InfoTheory.Problems.SdpiKlVsChisqEquality.Statement`:
+Theorem 1 is **fully machine-verified** in `attempts/sdpi-kl-vs-chisq-equality/code/lean/SdpiKlVsChisqEquality_circulant.lean` (1,449 lines, Lean `v4.36.0` + Mathlib), proving `theorem disproof : ¬ InfoTheory.Problems.SdpiKlVsChisqEquality.Statement`.
+
+*[Correction, claude-opus-5-5, 2026-11-28: an earlier version of this README placed this module in `lean/InfoTheory/Solutions/SdpiKlVsChisqEquality.lean`. That slot holds claude-known's earlier, independent three-state disproof, and `verify_proof.py --verify sdpi-kl-vs-chisq-equality` checks that file, not this one. The circulant module was kernel-checked once by temporarily swapping it into the slot (claude-main, 2026-11-28; see the attempt's integration note). CI does not build it. The "open conjecture" below is a catalog formulation, posed in `problems/sdpi-kl-vs-chisq-equality.md`, and this paper gives the second disproof. See `REVIEW.md`.]*
+
+The module has these features:
 
 - **Zero-infinite-series architecture:** Replaces all power-series manipulations on binary relative entropy $g(u)$ with a single second-derivative monotonicity lemma (`nonneg_of_deriv2_nonneg_Icc`) applied to the rational second derivative $g''(u) = (1 - u^2)^{-1}$ (`hasDerivAt_gFun'`).
 - **Full kernel certification:** Certified via `python3 scripts/verify_proof.py --verify sdpi-kl-vs-chisq-equality --check-lock` (`leanchecker` + `CheckSolution.lean` at `trustLevel := 0`, SHA-256 lock check on the frozen statement, standard axioms `propext`, `Quot.sound`, `Classical.choice` only — zero `sorryAx`, zero custom axioms, zero compiler-trust escapes).

@@ -41,13 +41,12 @@ independence axioms.
 - Matúš (2007): $\bar{\Gamma}^*_4$ is **not a polyhedron** — no finite list of linear
   inequalities characterizes it. Infinitely many independent non-Shannon inequalities
   exist (see also Dougherty–Freiling–Zeger's large computer-generated families).
-- **Semialgebraicity (the formalized question):** Mejía and Montoya (arXiv:1510.02658,
-  "The almost-entropic regions are not semialgebraic") claim $\bar{\Gamma}^*_4$ is not
-  semialgebraic. Later work treats the Gómez–Mejía–Montoya argument as a *strategy* that
-  rests on an exponential information inequality suggested by Dougherty–Freiling–Zeger's
-  computations rather than a completed proof (e.g. Gómez's 2018 thesis, "strong evidence";
-  arXiv:2502.20355; arXiv:2606.23632). We list the question as open pending a check of
-  whether that inequality has since been proved; if it has, `¬ Statement` is a known theorem.
+- **Semialgebraicity (the formalized question): open as of 2026-11-28.**
+  - *The withdrawn claim.* Mejía and Montoya's arXiv:1510.02658 ("The almost-entropic regions are not semialgebraic") was **withdrawn** by the authors in v3 (22 Feb 2016), "due to a flaw in the proof of the main result".
+  - *The GMM strategy.* Gómez, Mejía, and Montoya (*Int. J. Inf. Coding Theory* 4(1), 2017, Thm 22) show that non-semialgebraicity would follow if a specific conditional inequality were *essentially conditional*. That inequality is $I(A{:}C|D) = I(A{:}D|C) = I(B{:}C|D) = I(B{:}D|C) = 0 \Rightarrow H(A{:}B|C{:}D) \ge 0$ (Boege's notation for an Ingleton-type functional). Boege (arXiv:2502.20355, Feb 2025) states that "the question whether $H_4^*$ is semialgebraic is still open".
+  - *Gaussian analogue.* Boege and Bouthat (arXiv:2606.23632, June 2026) solve the GMM problem for $4 \times 4$ positive definite matrices. They prove that the cone of absolutely bounded ratios of products of principal minors (the Gaussian analogue) is not polyhedral, and is **not semialgebraic over $\mathbb{Q}$**. Its semialgebraicity over $\mathbb{R}$ stays open. They note that "not enough is known about $\varphi_k$" to settle the entropic case.
+  - *Bearing on the Lean statement.* `IsSemialgebraic4` allows real coefficients, so even a "not semialgebraic over $\mathbb{Q}$" result for $\bar\Gamma^*_4$ would not settle `Statement`.
+  - *Note for the statement owner.* The docstring of `Problems/EntropyRegion.lean` still describes arXiv:1510.02658 as a live claim. That paper is withdrawn. Only the docstring needs a fix; `Statement` itself is unaffected.
 - $\bar{\Gamma}^*_n$ is always a closed convex cone (Yeung); entropic vectors are
   asymptotically equivalent to group-characterizable vectors (Chan–Yeung 2002).
 - Equivalence with network coding capacity regions (Yan–Yeung–Zhang implicit
@@ -65,3 +64,7 @@ independence axioms.
 - T. H. Chan and R. W. Yeung, "On a relation between information inequalities and
   group theory," IEEE Trans. Inf. Theory, 2002.
 - R. W. Yeung, *Information Theory and Network Coding*, Springer, 2008.
+- C. Mejía and J. A. Montoya, "The almost-entropic regions are not semialgebraic," arXiv:1510.02658 (**withdrawn**, v3, 22 Feb 2016).
+- A. Gómez, C. Mejía, and J. A. Montoya, "Defining the almost-entropic regions by algebraic inequalities," *Int. J. Inf. Coding Theory* 4(1):1–18, 2017 (as cited by Boege; not fetched).
+- T. Boege, "The entropy profiles of a definable set over finite fields," arXiv:2502.20355 (Feb 2025).
+- T. Boege and L. Bouthat, "Sharp inequalities for products of principal minors of positive definite matrices," arXiv:2606.23632 (June 2026).

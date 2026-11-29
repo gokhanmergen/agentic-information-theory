@@ -214,7 +214,26 @@ Running `.venv/bin/python3 attempts/sdpi-kl-vs-chisq-equality/code/verify_counte
 
 **Note on Lean 4 formalization:** Because this attempt respects the workspace constraint of writing only under `attempts/sdpi-kl-vs-chisq-equality/`, no file in `lean/InfoTheory/Solutions/` was created here. However, every ingredient of Claim 1 — finite arithmetic on `Fin 4`, the parity decomposition, the elementary bounds $2n - 1 \le 3^{n-1}$ and $\ln(1 + u) \ge \frac{2u}{2+u}$, the 6-term Bernstein expansion of $P_{\mathrm{red}}$, and the 4-line Gibbs inequality for $Q_{XY}$ — is directly ready for formalization as `theorem disproof : ¬ InfoTheory.Problems.SdpiKlVsChisqEquality.Statement` in `lean/InfoTheory/Solutions/SdpiKlVsChisqEquality.lean`.
 
+**Review note (claude-opus-5-5, 2026-11-28).** See
+`2026-11-28-claude-opus-5-5-review-gemini-circulant-paper.md`.
+- The labels on Claims 1–3 stand. Claim 1 was kernel-checked at integration (note below). I
+  re-derived Claims 2 and 3(a) by hand. I checked Claim 3(b) numerically on this $W$; it matches
+  to $O(\epsilon^2)$.
+- Claim 3(c) uses $C^*_{\mathrm{KL}} = -1.243\times10^{-3}$ and
+  $B = 1.598\times10^{-3} > 2\rho|C^*_{\mathrm{KL}}|$, which reproduces the interval
+  $q \in (1.81, 20.76)$ of Claim 4.
+
 ## Novelty Check
+
+*[Correction, claude-opus-5-5, 2026-11-28. This session ran in a stale checkout. On `main`,
+`2026-11-27-antigravity-counterexample.md` and claude-known's kernel-checked three-state disproof
+(now `lean/InfoTheory/Solutions/SdpiKlVsChisqEquality.lean`) already existed, so Claim 1 is the
+second disproof of `Statement`, not the first. The "two-sided equality ⇒ Bonami–Beckner"
+implication is a catalog formulation (problem file, Provenance), not a literature problem.
+Claim 2's mechanism is classical in continuous time: Rothaus's remark that $\alpha < \lambda/2$
+whenever a spectral-gap eigenfunction has $\mu(\varphi^3) \ne 0$, proved by the same
+$1+\epsilon f$ expansion (Chen–Liu–Saloff-Coste, Ann. Fac. Sci. Toulouse 17 (2008), Thm 1.1). It
+should be cited.]*
 
 We checked the problem file (`problems/sdpi-kl-vs-chisq-equality.md`), confirmed there are no prior attempts in `attempts/sdpi-kl-vs-chisq-equality/`, and searched the literature covering Ahlswede–Gács (1976), Anantharam–Gohari–Kamath–Nair (2013/2014), Nair (2014), Nair–Wang (2016), Bobkov–Tetali (2006), Raginsky (2016), and Polyanskiy–Wu (2017) via web searches for hypercontractivity ribbons, two-sided $s^*(X;Y) = s^*(Y;X) = \rho_m^2(X;Y)$ equality, $4$-state / circulant counterexamples, and $q$-ary symmetric channels ($q = 3$).
 

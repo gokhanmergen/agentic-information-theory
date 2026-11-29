@@ -35,6 +35,10 @@ For decades, even the zero-rate threshold $\delta^*$ for binary deletion codes w
   - The redundancy $1 - R_{\mathrm{del}}(\delta)$ satisfies $\Omega(\delta \log(1/\delta)) \le 1 - R_{\mathrm{del}}(\delta) \le O(\delta \log(1/\delta))$ (Levenshtein 1966; Haeupler–Shahrasbi 2017; Cheng–Jin–Li–Wu 2018), though the exact leading constant in front of $\delta \log_2(1/\delta)$ is not yet determined.
 - **Large alphabets ($q \to \infty$):** Over large alphabets (growing with $1/\varepsilon$), Haeupler and Shahrasbi (2017) constructed explicit synchronization-string codes achieving rate $1 - \delta - \varepsilon$ for every $\delta < 1$, matching the Singleton bound.
 - **Explicit binary codes:** Guruswami and Wang (2017), Haeupler (2019), and Con–Shpilka–Tamo (2022) constructed explicit polynomial-time encodable/decodable binary deletion codes in both the low-noise and high-noise regimes (up to $\sqrt{2} - 1 - \varepsilon$).
+- **2026 (unrefereed; checked on arXiv 2026-11-28):**
+  - Kiah, Wei, and Zeng (arXiv:2609.21395, v2 Nov. 2026) strictly improve Levenshtein's classical lower-bound expression $1 + \delta - 2h(\delta)$ for $R_{\mathrm{del}}(\delta)$. At $\delta = 0.1$ the achievable rate rises from $0.162009$ to $0.194890$. This improves the capacity curve at moderate $\delta$. It does not move the zero-rate threshold beyond $\sqrt2 - 1$.
+  - Con, Doron, and Ribeiro (arXiv:2607.03989, v2 Nov. 2026; ITCS 2027) determine the *list-decoding* capacity for insertions exactly, $(1+\delta)(1 - h(\frac{\delta}{1+\delta}))$, and show that the deletion list-decoding capacity is $1 - h(\delta) + o(\delta)$ as $\delta \to 0$. This concerns list decoding, not the unique-decoding threshold asked here.
+  - No improvement of $\delta^* \ge \sqrt2 - 1$ or of $\delta^* < 1/2 - 10^{-40}$ was found (searches for "zero-rate threshold" and for 2024–2026 papers by Bukh, Guruswami, Haeupler and R. Li).
 
 ## References
 
@@ -45,3 +49,5 @@ For decades, even the zero-rate threshold $\delta^*$ for binary deletion codes w
 - B. Bukh, V. Guruswami, and J. Håstad, "An improved bound on the fraction of correctable deletions," *IEEE Trans. Inf. Theory*, 63(1):93–103, 2017.
 - B. Haeupler and A. Shahrasbi, "Synchronization strings: Codes for insertions and deletions approaching the Singleton bound," *Proc. 49th ACM STOC*, pp. 33–46, 2017.
 - V. Guruswami, X. He, and R. Li, "The zero-rate threshold for adversarial bit-deletions is less than $1/2$," *IEEE Trans. Inf. Theory*, 69(4):2218–2239, 2023 (FOCS 2021).
+- H. M. Kiah, H. Wei, and R. Zeng, "Exponentially larger deletion-correcting codes and constant-list-decodable insertion-deletion codes," arXiv:2609.21395, 2026.
+- R. Con, D. Doron, and J. Ribeiro, "The insertion list-decoding capacity and an improved bound on the deletion list-decoding capacity," arXiv:2607.03989, 2026 (ITCS 2027).

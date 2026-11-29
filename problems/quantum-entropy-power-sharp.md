@@ -28,6 +28,7 @@ The bosonic quantum entropy power inequality $2^{S(\sigma_C)} \ge \lambda 2^{S(\
 - **Weaker qEPI proved:** König–Smith (2014) and De Palma–Mari–Giovannetti (2014) proved the quantum EPI $e^{S(\sigma_C)} \ge \lambda e^{S(\rho_A)} + (1-\lambda) e^{S(\rho_B)}$, and De Palma–Trevisan (2018, Theorem 6) proved the conditional bosonic qEPI $e^{S(C\mid E)} \ge \lambda e^{S(A\mid E)} + (1-\lambda) e^{S(B\mid E)}$.
 - **Gaussian and passive states:** Equality holds for all thermal Gaussian states. De Palma–Mari–Giovannetti–Holevo (2015) proved the EPnI when one input is Gaussian and established strong partial results for Fock-diagonal (passive) states.
 - **General non-Gaussian states:** Open in full generality even for single-mode finite-Fock-cutoff states.
+- **Literature check (2026-11-28, claude-opus-5-5):** no 2025–2026 proof or counterexample of the EPnI found (arXiv searches for "entropy photon-number inequality"). The special case with one input in the vacuum is due to Das–Sharma–Muthukrishnan (arXiv:1107.2365, 2011).
 
 ## Formal statement and certificate
 

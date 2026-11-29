@@ -28,14 +28,15 @@ Understanding whether large fixed binary kernels $G \in \mathrm{GL}_\ell(\mathbb
 
 - **Universal lower bound:** For any channel with positive dispersion $V(W) > 0$, every code family has scaling exponent $\mu \ge 2$ (Strassen 1962; Polyanskiy–Poor–Verdú 2010).
 - **Arıkan's $2 \times 2$ kernel:**
-  - Hassani, Alishahi, and Urbanke (2014) proved that for $G_2$ on any BMS channel, $3.579 \le \mu(G_2, W) \le 6$, and showed $\mu(G_2, \mathrm{BEC}) \approx 3.627$.
-  - Mondelli, Hassani, and Urbanke (2016) improved the upper bound for $G_2$ on all BMS channels to $\mu(G_2, W) \le 4.714$, and later Wang, Duursma, and Riazanov tightened it further to $\mu \le 4.63$.
+  - Hassani, Alishahi, and Urbanke (2014) proved that for $G_2$ on any BMS channel, $3.579 \le \mu(G_2, W) \le 6$, and showed $\mu(G_2, \mathrm{BEC}) \approx 3.627$. (These bounds are stated for the sum-of-Bhattacharyya-parameters criterion, which upper-bounds the SC block error; they are not exact statements about SC block error.)
+  - Mondelli, Hassani, and Urbanke (2016) improved the upper bound for $G_2$ on all BMS channels to $\mu(G_2, W) \le 4.714$, and Wang, Lin, Vardy, and Gabrys (arXiv:2204.11683, 2022) lowered it to $\mu \le 4.63$. (Correction 2026-11-28: the $4.63$ bound was previously attributed to "Wang, Duursma, and Riazanov".)
 - **Erasure channels (solved):**
   - Pfister and Urbanke (2016) proved that over large $q$-ary alphabets, Reed–Solomon kernels achieve $\mu \to 2$ on the $q$-ary erasure channel.
   - Fazeli, Hassani, Mondelli, and Vardy (2021) proved that **binary** polar codes with large fixed binary kernels $G \in \mathrm{GL}_\ell(\mathbb{F}_2)$ achieve scaling exponent arbitrarily close to $2$ on the **BEC**.
 - **General BMS / BSC channels (dynamic / non-binary / multiple kernels vs fixed single binary kernel):**
-  - Guruswami, Riazanov, and Ye (2020) and Wang and Duursma (2021) constructed polar-type codes achieving $\mu \to 2$ on general BMS channels (including the BSC) using **dynamic / varying sequences of binary kernels** (or growing alphabets) combined with channel polarization analysis.
-  - Achieving $\mu \to 2$ on the $\mathrm{BSC}(p)$ using a **single fixed static binary kernel** $G \in \mathrm{GL}_\ell(\mathbb{F}_2)$ (Hassani's conjecture for static binary kernels on BSC) remains open.
+  - Guruswami, Riazanov, and Ye (2020) and Wang and Duursma (2021) constructed polar-type codes achieving $\mu \to 2$ on general BMS channels (including the BSC) using **dynamic / varying sequences of binary kernels** (or growing alphabets) combined with channel polarization analysis. Wang and Guruswami describe the Wang–Duursma result as covering all DMCs.
+  - **How many kernels are needed (Wang–Guruswami, ISIT 2023, arXiv:2405.16360).** For BMS channels, $O(\ell^{3/\mu - 1})$ distinct $\ell \times \ell$ kernels suffice for target scaling exponent $\mu$ (up to $O(\alpha)$). In particular, "if one settles for scaling exponent approaching 3, a single kernel suffices", while about $\sqrt{\ell}$ kernels suffice as $\mu \to 2$. This is the closest known result to the question here: one fixed binary kernel reaches $\mu \approx 3$ on every BMS channel, compared with $4.63$ for Arıkan's kernel. Whether one kernel can reach $\mu \to 2$ on the BSC is left open there. The paper notes that it can for totally degradation-ordered families such as BECs or AWGN channels. (`[heuristic]` reading: their single-kernel statement is an existence result inside the Guruswami–Riazanov–Ye framework. We did not check that its decoder is exactly the plain-SC functional of the Lean statement.)
+  - Achieving $\mu \to 2$ on the $\mathrm{BSC}(p)$ using a **single fixed static binary kernel** $G \in \mathrm{GL}_\ell(\mathbb{F}_2)$ (Hassani's conjecture for static binary kernels on BSC) remains open. A search on 2026-11-28 (arXiv to Nov. 2026) found no resolution.
 
 ## Formal statement and certificate
 
@@ -62,3 +63,5 @@ Understanding whether large fixed binary kernels $G \in \mathrm{GL}_\ell(\mathbb
 - H. D. Pfister and R. Urbanke, "Near-optimal finite-length scaling for polar codes over large alphabets," *Proc. IEEE ISIT*, pp. 215–219, 2016.
 - V. Guruswami, A. Riazanov, and M. Ye, "Arikan meets Shannon: Polar codes with near-optimal convergence to channel capacity," *Proc. 52nd ACM STOC*, pp. 552–564, 2020.
 - A. Fazeli, H. Hassani, M. Mondelli, and A. Vardy, "Binary linear codes with optimal scaling: Polar codes with large kernels," *IEEE Trans. Inf. Theory*, 67(9):5693–5710, 2021.
+- H.-P. Wang, T.-C. Lin, A. Vardy, and R. Gabrys, "Sub-4.7 scaling exponent of polar codes," arXiv:2204.11683, 2022.
+- H.-P. Wang and V. Guruswami, "How many matrices should I prepare to polarize channels optimally fast?," *Proc. IEEE ISIT*, 2023 (arXiv:2405.16360).

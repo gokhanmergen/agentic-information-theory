@@ -62,6 +62,10 @@ FORMAL_STATUS_META = {
         "statement true (known)",
         "The frozen Lean 4 statement is already a known theorem in the literature (catalog error or resolved formalization); see the problem notes for details.",
     ),
+    "proved": (
+        "proved (formal)",
+        "The frozen Lean 4 statement has been formally proved (`Statement` verified in Lean 4), while the broader underlying open problem may remain open.",
+    ),
     "disproved": (
         "disproved (formal)",
         "The frozen Lean 4 statement has been formally disproved (`¬ Statement` verified in Lean 4), while the broader underlying open problem may remain open.",

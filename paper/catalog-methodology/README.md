@@ -15,6 +15,4 @@ Where the numbers come from (re-derive them before submission, since the catalog
 - Coverage (114/114, with SDPI settled-false) is from the AuditKnown output in recent commits.
 
 Open items for a reviewer:
-- The T4 classification of the Wyner–Ziv dispersion repair is provisional: 0c19d64 records no
-  reason.
 - There is no related-work section yet (e.g. formal open-problem benchmarks in other fields).

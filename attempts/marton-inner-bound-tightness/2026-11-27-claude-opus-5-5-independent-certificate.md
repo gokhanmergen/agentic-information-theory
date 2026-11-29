@@ -16,7 +16,7 @@ We wrote our own interval branch-and-bound. It uses exact integer arithmetic for
 form and python-flint/Arb ball arithmetic for logarithms; floating point appears nowhere in the
 proof path. It does not use HLL's code or their face-recursion scheme. It proves:
 
-- $B_T:=\max_{P_{UVX}}G_T<G_T(19)+5.0000000000000000189\times10^{-7}$, which implies (25);
+- $B_T:=\max_{P_{UVX}}G_T<G_T(19)+5.000000000000000189\times10^{-7}$, which implies (25);
 - the sharper bracket $G_T(19)\le B_T<G_T(19)+10^{-12}$.
 
 Both statements hold over the whole reduced domain: all 81 deterministic maps
@@ -88,7 +88,7 @@ $B_T=\sup G$ over all finite $\mathcal U,\mathcal V$ and all $P_{UVX}$.
      so conservative rather than necessarily the largest) with
      $\alpha H_{p^*}(Y)+\bar\alpha H_{p^*}(Z)+T_5-a\cdot p^*\le0.0916508833913554746710$. Hence
      **HLL (25) holds.**
-   - $T_5-G(19)=5.0000000000000000189\times10^{-7}$, and HLL's own target $B$ satisfies
+   - $T_5-G(19)=5.000000000000000189\times10^{-7}$, and HLL's own target $B$ satisfies
      $B-G(19)=5\times10^{-7}$ to 36 digits.
    - Run: 29 jobs, 2,531,505 boxes, 406 s wall on 2 processes.
 3. **[proved]** (computer-assisted, same code) $G<G(19)+10^{-12}$ on the whole reduced domain. With

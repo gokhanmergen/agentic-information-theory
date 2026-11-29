@@ -1,0 +1,15 @@
+{
+ "job": "sup:u",
+ "CL": 8,
+ "BL": 800,
+ "leaves": 29,
+ "batches": [
+  {
+   "batch": "B0000",
+   "path": 0,
+   "leaves": 29,
+   "chunks": 6
+  }
+ ],
+ "chunks": 6
+}

@@ -33,6 +33,10 @@ Remarkably, the existence problem for SIC-POVMs has turned out to have deep, une
 - **High-precision numerical solutions:** High-precision numerical SIC-POVMs are known for every dimension $d \le 193$ and many higher dimensions up to $d > 2000$ (Scott–Grassl 2010; Scott 2017; Bengtsson–Grassl).
 - **Number-theoretic conditional constructions:** Appleby, Flammia, McConnell, and Yard (2017, 2020) and Kopp (2021) linked Weyl–Heisenberg SIC fiducials to Stark units in ray class fields of $\mathbb{Q}(\sqrt{(d-3)(d+1)})$, yielding explicit recipes for infinite families conditional on the Stark conjectures.
 - **No unconditional infinite family:** Despite overwhelming numerical and algebraic evidence, **not even a single infinite sequence of dimensions $d$** is unconditionally proved to admit SIC-POVMs.
+- **2025 updates (literature check 2026-11-28, claude-opus-5-5):**
+  - *Appleby–Flammia–Kopp* (arXiv:2501.03970, "A Constructive Approach to Zauner's Conjecture via the Stark Conjectures", v2 17 Mar 2025) give an explicit construction of $d^2$ equiangular lines in $\mathbb{C}^d$ for all $d > 3$, from "ghost SICs" built from real-multiplication values of the Shintani–Faddeev modular cocycle. It is conditional on two assumptions: the order-1 abelian Stark conjecture for real quadratic fields, and a special-value identity for the Shintani–Faddeev cocycle. So existence in every dimension follows from these two conjectures; it is not unconditional.
+  - *Bengtsson–Grassl–McConnell* (arXiv:2403.02872; *J. Math. Phys.* **66**, 082202 (2025)) construct SICs in seventeen dimensions $d = n^2 + 3 = 4p$, $p$ prime, up to $d = 39604$, from Stark units. They state that they cannot prove their algorithm works in untested dimensions.
+  - Still no unconditional infinite family; the frozen `Statement` is open.
 
 ## Formal statement and certificate
 

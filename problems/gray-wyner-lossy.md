@@ -129,6 +129,7 @@ source coding.
   common link only and was refuted by the $\mathrm{BEC}(e)$ example above. It was fixed on
   2026-11-27 (see the Statement-fix note). The underlying non-degraded lossy problem remains
   open.
+- **Literature check (2026-11-28, claude-opus-5-5):** no 2025–2026 result on the non-degraded two-decoder Heegard–Berger or Gray–Wyner-with-side-information problem found. Unal–Wagner ("A rate-distortion approach to index coding", arXiv:1402.0258) show that their rate-distortion bounds coincide for all groupcast index-coding instances with at most three decoders. They give no counterexample to a Heegard–Berger-type inner bound with two decoders.
 
 ## Formal statement (Lean)
 

@@ -113,9 +113,16 @@ entry formalizes that question.
   - every single-user rate $R < \tfrac12\log_2(1+h_1^2P)$ is achievable, via the operational
     AWGN coding theorem, so both sides of the equation are $\ge \tfrac12\log_2(1+h^2P)$;
   - the formula side is non-junk and bounded.
-- **Not certified:** any feedback converse. Even finiteness of the operational sum-capacity is
-  not certified, because it needs a change of measure through the causal output map, which is
-  not yet in `Known`. Achievability of $C_{\mathrm{LF}}$ is not certified either.
+- **Since certified** (via `Bridge.gaussian_bc_feedback_sum_rate_converse`; noted in the
+  2026-11-28 sweep, since the earlier text of this list was stale):
+  - the cooperative-receiver cut-set feedback converse `sum_le_of_isBcFbAchievable`,
+    $R_1+R_2\le\tfrac12\log_2(1+(h_1^2+h_2^2)P)$;
+  - hence `bcFbSumCapacity_le`, `bcFbSumCapacity_lt_top` (the operational side is finite)
+    and `bcFbSumCapacity_symm_le`;
+  - the consistency check `linearFbSumRate_le_cutset`: the formula side does not exceed that
+    bound.
+- **Not certified:** converses sharper than the cut-set bound, and achievability of
+  $C_{\mathrm{LF}}$.
 
 ## References
 

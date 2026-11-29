@@ -35,8 +35,10 @@ For several years after Katz and Trevisan, it was widely conjectured that $q$-qu
 - **3-query LDC lower bounds:**
   - Katz and Trevisan (2000): $n = \Omega(k^{3/2})$.
   - Kerenidis and de Wolf (2004): $n = \Omega(k^2 / \log k)$ (and Woodruff 2007 improved the log factor).
-  - Alrabiah, Guruswami, Kothari, and Manohar (2023, STOC 2024): $n \ge \Omega(k^3 / (\log k)^6)$ for all (even nonlinear) 3-query binary LDCs, via Kikuchi matrix spectral bounds for semirandom 3-XOR refutation.
-- **Separation from 3-query LCCs:** Kothari and Manohar (2024) proved an **exponential** lower bound $n \ge 2^{\Omega(k^{1/8})}$ for linear 3-query Locally *Correctable* Codes (LCCs), establishing the first exponential separation between 3-query LCCs and 3-query LDCs.
+  - Alrabiah, Guruswami, Kothari, and Manohar (STOC 2023, arXiv:2308.15403): $n \ge \Omega(k^3 / (\log k)^6)$ for all (even nonlinear) 3-query binary LDCs, via Kikuchi matrix spectral bounds for semirandom 3-XOR refutation.
+  - Janzer and Manohar (arXiv:2411.14276, v2 Aug. 2025) extend the $\tilde{\Omega}(k^{q/(q-2)})$ bound to every odd $q$; for $q = 3$ it is the same $\tilde{\Omega}(k^3)$.
+- **Barrier for matching-vector constructions (2026, related only):** Saraogi (arXiv:2608.27859, Aug. 2026) bounds 3-restricted matching-vector families in $\mathbb{Z}_m^n$, $m \le \sqrt{n}$, by $2^{O(\sqrt{n \log n \log m})}$, improving Bhowmick–Dvir–Lovett. This limits the matching-vector approach to short 3-query LDCs, not 3-query LDCs in general.
+- **Separation from 3-query LCCs:** Kothari and Manohar (STOC 2024, arXiv:2311.00558) proved an **exponential** lower bound $n \ge 2^{\Omega(k^{1/8})}$ for linear 3-query Locally *Correctable* Codes (LCCs), establishing the first exponential separation between 3-query LCCs and 3-query LDCs. For binary linear 3-LCCs this was sharpened to $n \ge 2^{\Omega(\sqrt{k/\log k})}$ (Alrabiah–Guruswami, arXiv:2404.05864, 2024) and to the tight $n \ge 2^{\Omega(\sqrt{k})}$ (Janzer–Manohar, arXiv:2611.03145, Nov. 2026, unrefereed; Reed–Muller codes match it). These bounds do not apply to LDCs.
 
 ## Formal statement and certificate
 
@@ -47,7 +49,10 @@ For several years after Katz and Trevisan, it was widely conjectured that $q$-qu
   `n ≥ Ω̃(k^3)` (Alrabiah–Guruswami–Kothari–Manohar 2023; Janzer–Manohar 2024 give the same
   exponent for `q = 3`), best upper bound `exp(exp(Õ(√log k)))` (Efremenko 2009). Late-2025
   progress concerns *relaxed* LDCs (Gur–Minzer–Weissenberg–Zheng, ECCC TR25-217: 3-query RLDCs of
-  length `Õ(k^2)`) and does not affect this statement.
+  length `Õ(k^2)`) and does not affect this statement. Re-checked 2026-11-28: the 2026 results
+  (tight `2^{Θ(√k)}` for binary *linear* 3-LCCs; matching-vector barriers) leave the 3-LDC
+  question where it was. Grigorescu–Kumar–Manohar–Mon (arXiv:2511.02633) show that every linear
+  3-query relaxed LDC is a 3-LDC (related only).
 - **Certificate** (`Known/Certificates/LocallyDecodableCodes3Query.lean`):
   - `hadamard_isBinaryLDC`, `hadamard_isBinaryLDC_of_le`: the Hadamard code of length `2^k` is a
     3-query `(δ, ε)`-LDC for every `k` whenever `δ ≤ 1/8`, `ε ≤ 1/4`, so the hypothesis of the
@@ -64,5 +69,9 @@ For several years after Katz and Trevisan, it was widely conjectured that $q$-qu
 - S. Yekhanin, "Towards 3-query locally decodable codes of subexponential length," *J. ACM*, 55(1):1–16, 2008.
 - K. Efremenko, "3-query locally decodable codes of subexponential length," *SIAM J. Comput.*, 41(6):1694–1703, 2012 (STOC 2009).
 - Z. Dvir, P. Gopalan, and S. Yekhanin, "Matching vector codes," *SIAM J. Comput.*, 40(4):1154–1178, 2011.
-- O. Alrabiah, V. Guruswami, P. K. Kothari, and P. Manohar, "A near-cubic lower bound for 3-query locally decodable codes from semirandom CSP refutation," *Proc. 56th ACM STOC*, 2024 (arXiv:2308.01937, 2023).
+- O. Alrabiah, V. Guruswami, P. K. Kothari, and P. Manohar, "A near-cubic lower bound for 3-query locally decodable codes from semirandom CSP refutation," *Proc. 55th ACM STOC*, 2023 (arXiv:2308.15403). (Correction 2026-11-28: previously cited as STOC 2024 with arXiv:2308.01937, an unrelated paper.)
+- O. Janzer and P. Manohar, "A $k^{q/(q-2)}$ lower bound for odd query locally decodable codes from bipartite Kikuchi graphs," arXiv:2411.14276, 2024 (v2 2025).
+- O. Alrabiah and V. Guruswami, "Near-tight bounds for 3-query locally correctable binary linear codes via rainbow cycles," arXiv:2404.05864, 2024.
+- O. Janzer and P. Manohar, "Reed–Muller codes are optimal binary linear 3-query LCCs," arXiv:2611.03145, Nov. 2026 (unrefereed).
+- S. Saraogi, "Improved subexponential upper bounds for 3-restricted matching vector families," arXiv:2608.27859, 2026.
 - P. K. Kothari and P. Manohar, "An exponential lower bound for linear 3-query locally correctable codes," *Proc. 56th ACM STOC*, 2024 (arXiv:2311.00558, 2023).

@@ -8,6 +8,8 @@ posed_year: 2004
 tags: [network-coding, undirected-networks, multiple-unicast, li-li-conjecture]
 lean_module: InfoTheory.Problems.UndirectedNetworkCodingLiLi
 lean_file: lean/InfoTheory/Problems/UndirectedNetworkCodingLiLi.lean
+formal_status: claimed-resolved
+formal_status_note: "Refuted in three independent unrefereed preprints (Oct 2026): Braverman-He arXiv:2610.10108 (explicit 182-vertex, 735-edge instance; F_9 code at rate 1 for 157 sessions vs routing <= 147/157), Zhang-Li-Li arXiv:2610.09367 (external Lean proof, own models), Li-Li-Liu arXiv:2610.20079. The Braverman-He certificate was re-verified by an independent exact computation on 2026-11-28, and its fit to the Core models was checked on paper. No catalog-side Lean disproof yet"
 ---
 
 ## Statement
@@ -23,19 +25,68 @@ $$\lambda_{\mathrm{code}}(G) = \lambda_{\mathrm{route}}(G).$$
 
 In **directed** networks, network coding can dramatically outperform routing even for two unicast sessions (as demonstrated by the famous butterfly network, where coding achieves throughput $1$ vs. routing throughput $1/2$, and more generally the coding advantage can grow as $\Omega(|V|)$). In **undirected** networks, however, Li and Li (2004) observed that every undirected multiple-unicast example they examined had coding throughput equal to multicommodity flow throughput—unlike undirected *multicast* networks, where coding can achieve a constant-factor advantage up to $2$ (Agarwal–Charikar 2004).
 
-The Li–Li conjecture (also widely known as the **undirected multiple-unicast conjecture**) is arguably the most famous open problem in network coding theory. Its validity would imply deep structural consequences beyond networking: Adler, Harvey, Jain, Kleinberg, and Lehman (2006) showed that a refutation with a large gap would connect to non-trivial circuit/communication lower bounds, while Braverman, Garg, and Schvartzman (2017) linked the conjecture to external information complexity and graph-cut metrics.
+The Li–Li conjecture (also known as the **undirected multiple-unicast conjecture**; Harvey, Kleinberg and Lehman posed it independently in 2004) was for two decades a central open problem in network coding. It was used as a *hypothesis* in complexity theory: lower bounds for oblivious and external-memory computation (Adler–Harvey–Jain–Kleinberg–Lehman 2006; Farhadi–Hajiaghayi–Larsen–Shi 2019) and an $\Omega(n\log n)$ bound for constant-degree Boolean circuits for integer multiplication (Afshani–Freksen–Kamma–Larsen 2019) were proved assuming it. Braverman, Garg, and Schvartzman (2017) showed that any strict coding advantage on one undirected instance can be amplified, by a tensor-product construction, to a polylogarithmic one. In October 2026 the conjecture was refuted (see below).
 
 ## What is known
 
-- **Solved special cases (confirming $\lambda_{\mathrm{code}} = \lambda_{\mathrm{route}}$):**
-  - $k = 1$ (single unicast): max-flow/min-cut.
-  - $k = 2$ (two unicast pairs): Hu's two-commodity flow theorem (1963) implies the cut-set bound equals fractional routing throughput, so coding cannot improve upon routing.
-  - All networks where the sparsest-cut / multicommodity flow-cut gap is $1$ (e.g., planar graphs with all terminals on the outer face, Okamura–Seymour networks, $K_{2,3}$-minor-free graphs).
-  - **Bipartite graphs and graphs with small terminals / symmetric instances:** Harvey, Kleinberg, and Lehman (2006) proved $\lambda_{\mathrm{code}} = \lambda_{\mathrm{route}}$ on several structured classes (such as the Okamura–Seymour graph and certain symmetric bipartite graphs) using the **information dominance / PdE (partition-based) outer bound** rather than cuts alone.
-  - **Linear network coding and $k$-pairs on small graphs:** Extensive computer searches using Shannon-type information inequalities (and Matúš/Zhang–Yeung inequalities) have failed to produce any counterexample, even on the smallest graph with a strict flow-cut gap (the $K_{3,3}$-like Okamura–Seymour / $K_{2,3}$-containing instances, where the flow-cut gap is $> 1$ yet the Shannon-type coding bound still matches routing!).
-- **Known upper bounds on the possible coding advantage:**
-  - By Leighton–Rao (1999) and Linial–London–Rabinovich (1995) / Aumann–Rabani (1998), the multicommodity flow-cut gap in any undirected graph with $k$ terminal pairs is $O(\log k)$. Since network coding is bounded above by the cut-set (sparsest-cut) bound, $\lambda_{\mathrm{code}}(G) / \lambda_{\mathrm{route}}(G) = O(\log k)$ always holds.
-- **Undirected multicast contrast:** For undirected single-source multicast, Li and Li (2004) and Agarwal and Charikar (2004) proved that coding can outperform routing (fractional Steiner tree packing), with advantage at most $2$ (matching the integrality gap of the bidirected cut relaxation).
+- **Refuted (Oct 2026; three independent preprints, unrefereed).**
+  - Braverman and He, "The Multiple Unicast Conjecture is False", arXiv:2610.10108v1
+    (7 Oct 2026).
+    - **Instance.** A 182-vertex, 735-edge bipartite subgraph of the point–line incidence
+      graph of PG(2,9), with unit capacities and 157 sessions.
+    - **Coding.** A causal scalar linear code over $\mathbb F_9$ uses every edge once and
+      delivers all sessions, so $\lambda_{\mathrm{code}}\ge1$.
+    - **Routing.** Every session has hop distance $\ge5$, so
+      $\lambda_{\mathrm{route}}\le 735/(157\cdot5)=147/157$.
+    - All data (edge set, vertex order, terminal pairs) is printed in its Appendix A.
+  - X. Zhang, B. Li and Z. Li, "Network Coding Can Beat Routing in Undirected
+    Multiple-Unicast Networks", arXiv:2610.09367v1 (7 Oct 2026).
+    - A subcubic network with distinct leaf terminals, on which a binary linear block code
+      beats fractional routing at a finite block length.
+    - The authors formalized it in Lean 4 (github.com/iQua/li-li-conjecture; standard axioms
+      per its README; not replayed here).
+  - B. Li, Z. Li and S. Liu, arXiv:2610.20079 (v1 14 Oct 2026). A third counterexample,
+    derived from the finite linear circuit in OpenAI's integer-multiplication preprint
+    (Sep 2026) and applied to external-memory integer sorting.
+  - By Braverman–Garg–Schvartzman amplification, the coding/routing gap on $n$-vertex
+    undirected instances is $\Omega((\log n)^{c})$ for some $c>0$ (Braverman–He Cor. 1.2;
+    Zhang–Li–Li Thm VI.2). The flow-cut gap keeps it $O(\log n)$.
+  - **Catalog check (2026-11-28).** The Braverman–He certificate was recomputed independently
+    from the printed data in exact $\mathbb F_9$ arithmetic: 157/157 sessions decode, every
+    hop distance is 5, and $|E|=735$. The instance fits the catalog's Core models:
+    routing $\le147/157$ by a potential argument, coding $\ge19/20$ with three parallel
+    copies of the code. So the frozen `Statement` is false on paper, with the embedding of
+    the code into the Lean code model at the level of a routine sketch. See
+    `attempts/undirected-network-coding-li-li/2026-11-28-claude-opus-5-5-refutation-survey.md`,
+    which also has a Lean plan.
+- **Positive results (the conjecture holds on these classes).** The list follows the surveys
+  in Zhang–Li–Li §I and Liu–Li–Li (arXiv:2610.33655) §II; the older sources were not re-read
+  here.
+  - $k = 1$ (max-flow/min-cut).
+  - $k = 2$: Hu's two-commodity theorem (1963) makes the cut condition sufficient for
+    routing, and coding rates satisfy the cut condition.
+  - More generally, every class on which the cut condition guarantees fractional routing,
+    e.g. Seymour's four-terminal theorem and Okamura–Seymour planar networks.
+  - The Okamura–Seymour example, settled concurrently by Jain–Vazirani–Yuval, by
+    Harvey–Kleinberg–Lehman and by Kramer–Savari (2006). Harvey–Kleinberg–Lehman also cover
+    bipartite families generalizing it (informational dominance).
+  - Classes on which the Qureshi–Thakor partition bound is tight.
+  - Networks with at most six coding nodes (Yin–Li–Liu–Wang 2018).
+  - Liu–Que–Li–Li (arXiv:2608.06070, 2026): at most five terminal locations, and two further
+    structured classes.
+  - Liu–Li–Li (arXiv:2610.33655v2, Oct 2026): coding feasibility, fractional-routing
+    feasibility and single-sink routability coincide whenever the max-flow between every
+    pair of destinations is at least the total demand. A corollary proves the
+    Langberg–Médard (2009) conjecture. Cai, Han, Yang and Zang, "Proof of the Langberg–Médard
+    Multiple Unicast Conjecture" (arXiv:2610.33497v1, same day), give an independent proof of
+    the unit-capacity form of that conjecture.
+- **Upper bound on the coding advantage.** Coding rates are bounded by the sparsity (the cut
+  bound), and for $k \ge 2$ sessions the maximum concurrent flow is within $O(\log k)$ of
+  the sparsity (Leighton–Rao; Linial–London–Rabinovich; Aumann–Rabani). So
+  $\lambda_{\mathrm{code}}/\lambda_{\mathrm{route}} = O(\log k)$.
+- **Undirected multicast contrast.** For undirected single-source multicast, coding can beat
+  fractional Steiner-tree packing by at most a factor 2 (Li–Li 2004; Agarwal–Charikar 2004).
+  For multi-source multicast an $\Omega(\log k)$ advantage was shown by Braverman–He (FOCS 2025).
 
 ## Formal statement and certificate
 
@@ -49,6 +100,16 @@ The Li–Li conjecture (also widely known as the **undirected multiple-unicast c
   argument on the exact code model). Regression ($k = 1$): on a single unit edge,
   `λ_route = λ_code = 1` (`liLi_singleEdge`). The inequality `λ_route ≤ λ_code` is not
   certified in general.
+- **Lean disproof target (2026-11-28).** The Braverman–He instance is a finite witness for
+  `¬ Statement` in these exact models. Routing is at most $147/157$, by a potential argument
+  that uses only the Core flow definition. Coding is at least $19/20$: three parallel copies
+  of the $\mathbb F_9$ code with $N = 10$, $M = 729$, $T = 182$. Both `sSup`s are over
+  bounded sets (`routing_set_bdd`, `coding_set_bdd`), so the conclusion is not a junk-value
+  effect. The plan (data, symbolic checker, generic lemmas) is in the 2026-11-28 attempt.
+  The finite computations already typecheck in core Lean with `decide +kernel`, about 5 s
+  each (`attempts/undirected-network-coding-li-li/code/BHCheckBits.lean` for the code,
+  `BHRouting.lean` for the routing potentials). What remains is the soundness glue to the
+  Core definitions.
 
 ## References
 
@@ -57,4 +118,11 @@ The Li–Li conjecture (also widely known as the **undirected multiple-unicast c
 - N. J. A. Harvey, R. Kleinberg, and A. R. Lehman, "On the capacity of information networks," *IEEE Trans. Inf. Theory*, 52(6):2345–2364, 2006.
 - A. Agarwal and M. Charikar, "On the advantage of network coding for improving network throughput," *Proc. IEEE Information Theory Workshop (ITW)*, pp. 247–249, 2004.
 - S. Jalali, M. Effros, and T. Ho, "On the impact of a single edge on the network coding capacity," *Proc. Information Theory and Applications Workshop (ITA)*, 2011.
-- M. Braverman, A. Garg, and A. Schvartzman, "Coding in undirected graphs is either very helpful or not helpful at all," *Proc. 8th ITCS*, pp. 18:1–18:18, 2017.
+- M. Braverman, S. Garg, and A. Schvartzman, "Coding in undirected graphs is either very helpful or not helpful at all," *Proc. 8th ITCS*, pp. 18:1–18:18, 2017.
+- M. Braverman and Z. He, "The multiple unicast conjecture is false," arXiv:2610.10108v1, Oct. 2026.
+- X. Zhang, B. Li, and Z. Li, "Network coding can beat routing in undirected multiple-unicast networks," arXiv:2610.09367v1, Oct. 2026 (Lean: github.com/iQua/li-li-conjecture).
+- B. Li, Z. Li, and S. Liu, "Undirected multiple-unicast network coding and faster external-memory integer sorting," arXiv:2610.20079v4, 2026.
+- S. Liu, Z. Li, and B. Li, "When multiple-unicast feasibility is equivalent to single-sink routability," arXiv:2610.33655v2, Oct. 2026.
+- S. Liu, L. Que, Z. Li, and B. Li, "On the multiple-unicast conjecture: Beyond cut metrics," arXiv:2608.06070v1, Aug. 2026.
+- M. Braverman and Z. He, "Undirected multicast network coding gaps via locally decodable codes," *Proc. 66th IEEE FOCS*, pp. 2796–2812, 2025.
+- K. Cai, G. Han, M. Yang, and W. Zang, "Proof of the Langberg–Médard multiple unicast conjecture," arXiv:2610.33497v1, Oct. 2026.

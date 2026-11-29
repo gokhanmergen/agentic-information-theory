@@ -26,19 +26,26 @@ Shannon's continuous Entropy Power Inequality (EPI) asserts that $e^{2h(X+Y)} \g
 
 ## What is known
 
-- **Unconditional constant-gap bounds (Tao, 2010; Madiman–Marcus–Tetali, 2012):** Tao (2010) proved $H(X_1 + X_2) \ge H(X_1) + \frac{1}{2}\ln 2 - o(1)$ cannot be beaten by discrete Gaussians, and posed the general $n$-fold discrete EPI as Conjecture 2.9; Madiman, Marcus, and Tetali established general submodularity and Plünnecke–Ruzsa-type inequalities for discrete entropy on $\mathbb{Z}$.
+- **The case $n = 1$ is a theorem (Tao, 2010).**
+  - *Tao's result.* Tao (arXiv:0906.4387v5, Theorem 1.13; *Combin. Probab. Comput.* 19(4), 2010) proves the following for every torsion-free group $G$, hence for $\mathbb{Z}$: for every $\varepsilon > 0$, $\sigma(X) := e^{H(X_1+X_2) - H(X)} \ge \sqrt 2 - \varepsilon$ once $H(X)$ is large enough, depending only on $\varepsilon$. Equivalently, $H(X_1 + X_2) \ge H(X) + \tfrac12 \ln 2 - o(1)$, uniformly in the law of $X$. The bound is sharp: the near-Gaussian binomial example is in §1.12.
+  - *Where the problem comes from.* The general-$n$ inequality is Tao's display (21). Tao writes that he "w[as] not able to establish this because the inverse theorem is not applicable in this setting".
+  - *Catalog correction (2026-11-28).* This entry earlier said that even $n = 1$ was open, which was wrong. The `n = 1` slice of the Lean `Statement` is Tao's Theorem 1.13, so the frozen statement is open only for $n \ge 2$.
+  - *Related work.* Madiman, Marcus, and Tetali established submodularity and Plünnecke–Ruzsa-type inequalities for discrete entropy (not re-checked).
 - **Log-concave integer random variables (Woo–Madiman, 2015; Bobkov–Marsiglietti–Melbourne, 2022; Gavalakis, 2023):**
   - Woo and Madiman (2015) proved discrete EPIs for symmetric unimodal / uniform-like distributions via rearrangement and majorization.
   - Bobkov, Marsiglietti, and Melbourne (2022) established explicit universal-constant discrete EPIs $e^{2H(X+Y)} \ge c\,(e^{2H(X)} + e^{2H(Y)})$ for all independent discrete log-concave distributions on $\mathbb{Z}$.
-  - Gavalakis (2023) proved Tao's conjecture $H(X_1 + \cdots + X_{n+1}) \ge H(X_1 + \cdots + X_n) + \frac{1}{2}\ln\frac{n+1}{n} - o(1)$ completely under the assumption that $X_1$ is **log-concave** on $\mathbb{Z}$.
+  - Gavalakis (arXiv:2210.06624, v2 Oct 2023; *Combin. Probab. Comput.*, 2024) proved Tao's conjecture $H(X_1 + \cdots + X_{n+1}) \ge H(X_1 + \cdots + X_n) + \frac{1}{2}\ln\frac{n+1}{n} - o(1)$ for all $n$ when $X_1$ is **log-concave** on $\mathbb{Z}$. The proof compares with uniform perturbations and then applies Artstein–Ball–Barthe–Naor.
+  - Fradelizi, Gavalakis, and Rapaport (arXiv:2401.15462, v4 17 Dec 2025, to appear in *Discrete Comput. Geom.*) extend this to isotropic log-concave vectors on $\mathbb{Z}^d$. Their abstract also covers "more general assumptions than log-concavity, which are preserved up to constants under convolution". General laws on $\mathbb{Z}$ remain open for $n \ge 2$.
 - **Binomial / Poisson regimes (Harremoës–Vignat, 2003; Johnson–Yu, 2010):** Exact discrete EPIs hold for restricted families such as binomial sums and ultra-log-concave (ULC) distributions.
-- **General integer distributions:** Removing the log-concavity assumption — even for the two-summand case $n = 1$ — remains completely open.
+- **General integer distributions:** For $n \ge 2$, removing the log-concavity assumption is open. The case $n = 1$ is Tao's Theorem 1.13 (first bullet). Tao's inverse-sumset method does not reach $n \ge 2$.
+- *(The Woo–Madiman, Bobkov–Marsiglietti–Melbourne and Harremoës–Vignat bullets were not re-checked in the 2026-11-28 sweep.)*
 
 ## References
 
-- T. Tao, "Sumset and inverse sumset theory for Shannon entropy," *Combin. Probab. Comput.*, 19(4):603–639, 2010.
+- T. Tao, "Sumset and inverse sumset theory for Shannon entropy," *Combin. Probab. Comput.*, 19(4):603–639, 2010; arXiv:0906.4387 (v5). Theorem 1.13 is the case $n = 1$, and display (21) is the conjecture.
 - P. Harremoës and C. Vignat, "An entropy power inequality for the binomial family," *J. Inequal. Pure Appl. Math.*, 4(5):Article 93, 2003.
 - J. O. Woo and M. Madiman, "A discrete entropy power inequality for uniform distributions," *Proc. IEEE ISIT*, pp. 1625–1629, 2015.
 - S. G. Bobkov, A. Marsiglietti, and J. Melbourne, "Concentration functions and entropy bounds for discrete log-concave distributions," *Combin. Probab. Comput.*, 31(1):54–72, 2022.
-- L. Gavalakis, "Entropy power inequality for discrete log-concave random variables," *IEEE Trans. Inf. Theory*, 69(10):6181–6190, 2023.
+- L. Gavalakis, "Approximate discrete entropy monotonicity for log-concave sums," arXiv:2210.06624 (v2, 18 Oct 2023); *Combin. Probab. Comput.* (2024). (The IEEE TIT citation formerly listed here could not be verified.)
+- M. Fradelizi, L. Gavalakis, and M. Rapaport, "On the monotonicity of discrete entropy for log-concave random vectors on $\mathbb{Z}^d$," arXiv:2401.15462 (v4, 17 Dec 2025).
 - M. Madiman, A. W. Marcus, and P. Tetali, "Entropy and set cardinality inequalities for partition-determined functions," *Random Structures Algorithms*, 40(4):399–424, 2012.

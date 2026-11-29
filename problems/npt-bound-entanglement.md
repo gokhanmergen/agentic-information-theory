@@ -32,6 +32,7 @@ Whether the PPT condition is *exact* for undistillability — or whether there e
 - **Low-dimensional results:** Every NPT state in $2 \times 2$ or $2 \times 3$ dimensions is distillable (Horodecki–Horodecki–Horodecki 1997; Horodecki–Horodecki 1999). Every NPT state of rank $\le \max(d_A, d_B)$ is distillable (Chen–Đoković 2011).
 - **$n$-copy undistillability:** Watrous (2004) proved that for every integer $n \ge 1$ there exist NPT states (in sufficiently high dimension $d(n)$) that are $n$-copy undistillable yet distillable at larger copy numbers. Strong analytical and numerical evidence (DiVincenzo et al. 2000; Dür et al. 2000; Pankowski–Piani–Horodecki–Horodecki 2010) suggests that Werner states with $\alpha = -1/2$ in dimension $d = 3$ (or $d \ge 4$) are $n$-copy undistillable for all $n \ge 1$, but a proof for all $n$ simultaneously remains elusive.
 - **Implications:** If NPT bound entanglement exists, then the set of undistillable states is non-convex (Shor–Smolin–Terhal 2001), and distillable entanglement $E_D$ is non-additive even on states of zero distillable entanglement.
+- **Literature check (2026-11-28, claude-opus-5-5):** no 2025–2026 resolution found. The most recent dedicated paper found is "Unveiling NPT bound problem" (arXiv:2402.18037, 2024; *Phys. Rev. A* **110**, 012406). It reduces $N$-copy undistillability checks to repeated 1-copy checks and gives a dimension-independent $N$-undistillability bound for Werner states.
 
 ## Formal statement and certificate
 

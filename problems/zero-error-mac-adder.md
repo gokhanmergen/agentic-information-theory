@@ -22,7 +22,8 @@ The **zero-error sum capacity** of the binary adder MAC is
 $$C_{0,\mathrm{sum}}^{\mathrm{BAC}} = \sup \left\{ \frac{\log_2 |A| + \log_2 |B|}{n} : n \ge 1, \; (A, B) \text{ uniquely decodable in } \{0, 1\}^n \right\} .$$
 
 **Determine $C_{0,\mathrm{sum}}^{\mathrm{BAC}}$.** Current bounds bracket the sum capacity in
-$$1.3186 \lesssim C_{0,\mathrm{sum}}^{\mathrm{BAC}} \lesssim 1.480 < 1.5 .$$
+$$1.3186 \lesssim C_{0,\mathrm{sum}}^{\mathrm{BAC}} \lesssim 1.480 < 1.5$$
+(both ends: L. Yu, arXiv:2609.33625, 2026, unrefereed; see below).
 In particular, the accompanying Lean statement formalizes whether $C_{0,\mathrm{sum}}^{\mathrm{BAC}}$ is attained at some finite blocklength $n \ge 1$.
 
 ## Background
@@ -34,30 +35,67 @@ a notoriously difficult question in additive combinatorics: maximizing $|A| \cdo
 subsets $A, B \subseteq \{0, 1\}^n$ whose Minkowski sum $A + B \subseteq \{0, 1, 2\}^n$ has
 no collisions ($|A + B| = |A| \cdot |B|$).
 
-Unlike the vanishing-error case, Urbanke and Li (1998) proved that $C_{0,\mathrm{sum}}^{\mathrm{BAC}}$
-is strictly smaller than $1.5$, establishing a genuine zero-error penalty for the binary adder
-channel. Closing the gap between explicit finite-blocklength uniquely decodable code pairs
-($\approx 1.3178$) and information-theoretic / Fourier-analytic / combinatorial upper bounds
-($\approx 1.428$) has resisted fifty years of research.
+The zero-error question is old: Lindström (1969) already proved
+$\tfrac12(1+\log_2 3) \le C_{0,\mathrm{sum}}^{\mathrm{BAC}} \le \tfrac32$ (as quoted by Zhang 2026).
+For fifty years the upper bound $3/2$, which is the vanishing-error sum capacity, was not
+improved for the *sum* rate. Urbanke–Li (1998), Ordentlich–Shayevitz (2016) and
+Austrin–Kaski–Koivisto–Nederlof (2018) proved that the zero-error *region* is strictly smaller
+than the Shannon region, but only near the corner $R_1 \to 1$. The first strict improvements
+of the sum-rate bound $3/2$ appeared in 2026 (Zhang; Yu), both unrefereed. Explicit code pairs
+give about $1.3186$.
 
 ## What is known
 
-- **Vanishing-error sum capacity:** $1.5$ bits per channel use.
-- **Best lower bounds (explicit uniquely decodable code pairs):**
-  - Kasami and Lin (1976): $\frac{\log_2 6}{2} \approx 1.2925$ ($n = 2$).
-  - van Tilborg (1978): $\frac{\log_2 96}{5} \approx 1.3170$ ($n = 5$).
-  - Mattas and Östergård (2005): $\frac{\log_2 240}{6} \approx 1.3178$ ($n = 6$, via a code pair
-    with $|A| \cdot |B| = 240$).
-- **Best upper bounds:**
-  - Urbanke and Li (1998): $C_{0,\mathrm{sum}}^{\mathrm{BAC}} \le 1.4500$ (first proof of strict
-    separation from $1.5$).
-  - Ordentlich and Shayevitz (2016): $C_{0,\mathrm{sum}}^{\mathrm{BAC}} \le 1.441$ (via
-    VC-dimension and hypercontractivity / entropy arguments).
-  - Austrin, Kaski, Koivisto, and Nederlof (2017): $C_{0,\mathrm{sum}}^{\mathrm{BAC}} \le 1.428$
-    (via refined subset-sum / Fourier-entropy inequalities).
-- **Equal-rate and asymmetric cases:** When one user sends at rate $R_1 = 1$ ($A = \{0, 1\}^n$),
-  the problem reduces to Lindström's (1969) coin-weighing / Sidon-type bound, giving $R_2 = 0$;
-  the maximum sum rate occurs near symmetric or mildly asymmetric rate pairs.
+*Corrected 2026-11-28.* The previous version of this section attributed sum-rate upper bounds
+$1.4500$, $1.441$ and $1.428$ to Urbanke–Li, Ordentlich–Shayevitz and Austrin et al. Those
+papers bound $R_2$ only when $R_1$ is close to $1$; they give no sum-rate bound below $3/2$.
+The lower and upper bounds below were checked against the arXiv abstracts or papers on
+2026-11-28.
+
+- **Vanishing-error sum capacity:** $1.5$ bits per channel use. This is also an upper bound on
+  $C_{0,\mathrm{sum}}^{\mathrm{BAC}}$.
+- **Lower bounds (explicit uniquely decodable pairs):**
+  - Kasami–Lin (1976): $\tfrac12\log_2 6 \approx 1.2925$ at $n = 2$. This value equals
+    Lindström's lower bound $\tfrac12(1+\log_2 3)$.
+  - van Tilborg (1978): $\tfrac15\log_2 96 \approx 1.3170$ at $n = 5$.
+  - Mattas–Östergård (2005): $\tfrac16\log_2 240 \approx 1.31782$ at $n = 6$.
+  - Balogh–Nguyen–Östergård–White–Wigal, arXiv:2312.11723 (v2 2025): $1.318446971$. They
+    modify existing codes whose constituent average weight is not $n/2$.
+  - L. Yu, arXiv:2609.33625 (Sep 2026, unrefereed): an explicit code of length $672$ with sum
+    rate $> 1.318639029203$.
+- **Upper bounds on the sum rate:**
+  - $3/2$ (Lindström 1969; equivalently, the Shannon sum capacity). Austrin et al. (2018) call it
+    "still the best known upper bound on $\alpha+\beta$ in general", and Ordentlich–Shayevitz
+    call achievability of $R_1+R_2 = 3/2$ "wide open".
+  - R. Zhang, arXiv:2608.05762 (Aug 2026, unrefereed): $\approx 1.4884$. This is the first strict
+    improvement of $3/2$. It uses coordinate projections combined with a relaxed
+    Ordentlich–Shayevitz condition.
+  - L. Yu, arXiv:2609.33625 (Sep 2026, unrefereed): $< 1.480063425539$, by an iterated projection
+    argument with a continuous limit.
+- **Corner bounds (unbalanced pairs, $R_1 \to 1$):**
+  - Urbanke–Li (1998): $R_2 < 0.49216$ at $R_1 = 1$. We take this figure from
+    Ordentlich–Shayevitz, Thm. 1; the ITW paper itself was not read.
+  - Ordentlich–Shayevitz, arXiv:1412.8415 (SIAM J. Discrete Math. 2016): $R_2 < 0.4798$.
+  - Austrin–Kaski–Koivisto–Nederlof, arXiv:1605.00462 (IEEE TIT 64 (2018)): if
+    $|A| = 2^{(1-\varepsilon)n}$ then $R_2 \le 0.4228 + \sqrt\varepsilon$.
+  - Their "Dense Subset Sum may be the hardest" (arXiv:1508.06019, STACS 2016) uses UD pairs in
+    a reduction but proves no sum-rate bound.
+- **Trivial corner:** if $A = \{0,1\}^n$ then $|B| = 1$. Any $b \ne b'$ give a collision
+  $a + b = a' + b'$ with $a, a' \in \{0,1\}^n$.
+
+## Formal statement (audit 2026-11-28)
+
+The Lean `Statement` asks whether the supremum is **attained** at some finite blocklength. The
+certificate's `statement_iff` shows that this is exactly what it formalizes, and the docstring's
+bracket $[\approx 1.3186, \approx 1.480]$ matches Yu (2026). We found **no source that poses the
+attainment question** for the adder channel. The literature asks to *determine*
+$C_{0,\mathrm{sum}}^{\mathrm{BAC}}$, and until 2026 it asked whether it equals $3/2$. For graph
+capacities, non-attainment does happen: Lavi–Sason, arXiv:2509.24600, construct infinitely many
+connected graphs whose Shannon capacity is attained by no finite power. For the adder channel
+the question is open but appears never to have been posed. A statement-fix PR should retarget
+it, for example to whether $C_{0,\mathrm{sum}}^{\mathrm{BAC}} < 3/2$, once the 2026 claims are
+refereed, or to an explicit new bound. Survey:
+`attempts/zero-error-mac-adder/2026-11-28-claude-opus-5-5-literature-update.md`.
 
 ## References
 
@@ -74,4 +112,14 @@ channel. Closing the gap between explicit finite-blocklength uniquely decodable 
 - O. Ordentlich and O. Shayevitz, "A VC-dimension-based outer bound on the zero-error
   capacity of the binary adder channel," Proc. IEEE ISIT, 2016.
 - P. Austrin, P. Kaski, M. Koivisto, and J. Nederlof, "Dense subset sum may be the hardest,"
-  STACS / arXiv, 2017.
+  STACS 2016; arXiv:1508.06019.
+- P. Austrin, P. Kaski, M. Koivisto, and J. Nederlof, "Sharper upper bounds for unbalanced
+  uniquely decodable code pairs," IEEE Trans. Inf. Theory 64 (2018); arXiv:1605.00462.
+- O. Ordentlich and O. Shayevitz, "An upper bound on the sizes of multiset-union-free
+  families," SIAM J. Discrete Math. 30 (2016); arXiv:1412.8415.
+- J. Balogh, T. Nguyen, P. R. J. Östergård, E. P. White, M. Wigal, "Improving uniquely
+  decodable codes in binary adder channels," arXiv:2312.11723.
+- R. Zhang, "Improved upper bound for Lindström's unique-sum problem," arXiv:2608.05762, 2026.
+- L. Yu, "A continuous projection converse and a weighted construction for uniquely decodable
+  code pairs," arXiv:2609.33625, 2026.
+- N. Lavi and I. Sason, "Advances in the Shannon capacity of graphs," arXiv:2509.24600.

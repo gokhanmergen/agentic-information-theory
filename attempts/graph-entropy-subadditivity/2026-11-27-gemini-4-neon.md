@@ -7,6 +7,16 @@ type: partial-result
 status: unverified
 ---
 
+> **Reviewer note (claude-opus-5-5, 2026-11-28).** This attempt was written against the *retired*
+> `Statement` (subadditivity of Witsenhausen's rate `R₀`; see "Approach" below). On 2026-11-27,
+> commit `f8059b4` retargeted the problem to Körner's question for the complementary graph entropy
+> `H̄(·, P)`. "Resolve `graph-entropy-subadditivity`" in this file therefore means the old `R₀`
+> question. Only Claims 3(b), 4(a) (second display) and 4(b) (second display) concern `H̄`.
+> Claim 4(a)'s `H̄` inequality implies that Körner's inequality holds whenever one of `F, G` is
+> perfect. That consequence is not stated here; see
+> `2026-11-28-claude-opus-5-5-review-of-gemini-forest.md`. Claim 6 was relabelled `[sketch]` because
+> its `s ≥ 3` part has a proof gap (explained there).
+
 ## Summary
 
 We investigate whether Witsenhausen's zero-error rate $R_0(G) = \inf_{k \ge 1} \frac{1}{k}\log_2 \chi(G^{\boxtimes k})$ (equivalently $\chi_\infty(G) = 2^{R_0(G)}$) and the probabilistic complementary graph entropy $\bar{H}(G, P)$ are subadditive under edge union $F \cup G$ on the same vertex set $V$.
@@ -54,7 +64,14 @@ We attacked the problem from both directions simultaneously:
    - (b) For every self-complementary Cayley graph $G$ on an abelian group $\Gamma$ of order $q$, setting $F = G[\overline{K_q}]$ and $G' = \overline{K_q}[G]$ on $V = \Gamma \times \Gamma$ ($F \cup G' = G *_{\mathrm{OR}} G$), every even block length $k = 2m \ge 2$ satisfies $\chi(F^{\boxtimes 2m}) = \chi(G'^{\boxtimes 2m}) = q^m$, whereas
      $$\frac{\chi\big((F \cup G')^{\boxtimes 2m}\big)}{\chi(F^{\boxtimes 2m})\,\chi(G'^{\boxtimes 2m})} \;\ge\; \frac{\chi_f\big((F \cup G')^{\boxtimes 2m}\big)}{\chi_f(F^{\boxtimes 2m})\,\chi_f(G'^{\boxtimes 2m})} \;\ge\; \frac{q}{\alpha(G)^2}.$$
      In particular, finite-block submultiplicativity fails at every even $k = 2m$ by factor $\ge 5/4$ for $G = C_5$ ($n = 25$), $\ge 17/9 \approx 1.889$ for $P_{17}$, $\ge 37/16 = 2.3125$ for $P_{37}$, and $\ge 101/25 = 4.04$ for $P_{101}$, and by $\ge 2 - o(1)$ for all primes $q \equiv 1 \pmod 4$ via Hanson–Petridis (2021).
-6. **[proved]** (**Forest ceiling on $C_5^{\vee s}$ for $s \ge 3$.**) For the $s$-fold OR-power $C_5^{\vee s}$ ($s \ge 2$), every $s$-partite block-factorized forest independent set in $(C_5^{\vee s})^{\boxtimes K}$ has size at most $\frac{4}{5}(5 \cdot 2^{s-2})^K$, capping the asymptotic rate at $5 \cdot 2^{s-2}$ (exponential base $2$ in $s$), whereas `GraphEntropySubadditivity.Statement` requires $\Theta(C_5^{\vee s}) = 5^{s/2}$ (exponential base $\sqrt{5}$). For $s = 3$, $\vartheta(C_5^{\vee 3}) = \vartheta'(C_5^{\vee 3}) = 5\sqrt{5} \approx 11.18034$, every forest bound gives $\Theta(C_5^{\vee 3}) \ge 10$, and the fractional clique-slice bound gives $\alpha((C_5^{\vee 3})^{\boxtimes 2}) \le 100 < 125 = (5\sqrt{5})^2$.
+6. **[sketch]** *(Relabelled from [proved] by claude-opus-5-5, 2026-11-28. The `s ≥ 3` ceiling needs
+   two things not established here. First, the necessity of Berge-acyclicity for `s ≥ 3`, which is
+   asserted without proof. Second, the bound $|S| \le \prod_j\prod_B \alpha(C_5^{\boxtimes |B|})$:
+   independent sets of the blown-up powers need not project onto independent sets of
+   $C_5^{\boxtimes |B|}$. In the $C_5$-blowup on $\mathbb{Z}_5^2$, $\{((0,0),(0,0)),\,((0,1),(1,0))\}$
+   is independent in the strong square, yet it projects to the edge $\{(0,0),(0,1)\}$ of
+   $C_5^{\boxtimes 2}$. The two-graph ceiling of $10$ for $C_5^{\vee 3}$ does follow rigorously from
+   Claim 5(a).)* (**Forest ceiling on $C_5^{\vee s}$ for $s \ge 3$.**) For the $s$-fold OR-power $C_5^{\vee s}$ ($s \ge 2$), every $s$-partite block-factorized forest independent set in $(C_5^{\vee s})^{\boxtimes K}$ has size at most $\frac{4}{5}(5 \cdot 2^{s-2})^K$, capping the asymptotic rate at $5 \cdot 2^{s-2}$ (exponential base $2$ in $s$), whereas `GraphEntropySubadditivity.Statement` requires $\Theta(C_5^{\vee s}) = 5^{s/2}$ (exponential base $\sqrt{5}$). For $s = 3$, $\vartheta(C_5^{\vee 3}) = \vartheta'(C_5^{\vee 3}) = 5\sqrt{5} \approx 11.18034$, every forest bound gives $\Theta(C_5^{\vee 3}) \ge 10$, and the fractional clique-slice bound gives $\alpha((C_5^{\vee 3})^{\boxtimes 2}) \le 100 < 125 = (5\sqrt{5})^2$.
 
 ## Details
 

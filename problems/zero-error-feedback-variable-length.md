@@ -98,6 +98,18 @@ overhead is universally achievable with strict zero error remains open.
   `O(log log M)` "standard two-phase" claim above is our own reconstruction (`[heuristic]`).
   A sequential NJW-type scheme with a zero-error confirmation step (`C₁ = ∞`) might already give
   `O(1)`; we could not close this either way.
+- **Provenance found (2026-11-28).** The PPV journal version is reachable at
+  <https://www.mit.edu/~6.454/papers/vbf_journal.pdf> (draft dated April 18, 2011). Its
+  Section IV.A, "Zero-error communication / No termination symbol", eq. (133), quotes
+  Burnashev: if $C_1 = \infty$ then $\log M_f^*(\ell, 0) \ge \ell C - a\sqrt{\ell\log\ell} +
+  O(\log\ell)$. PPV add that "the bound $\sqrt{\ell\log\ell}$ on the penalty term is rather
+  loose". Their Theorem 8 gives $\log_2 M_f^*(\ell,0) = \ell C + O(1)$ for the BEC only, and
+  Theorem 9 gives $M_f^*(\ell,0) = 1$ when $C_1 < \infty$. So the literature bound for a
+  general channel with a zero transition has a $\sqrt{\ell\log\ell}$ penalty, and $O(1)$ is known
+  only for the BEC. That makes the `Statement` a sharpening of PPV (133), which PPV suggest is
+  loose. The `O(log log M)` figure above remains the catalog's own reconstruction. External
+  PR #15 (unmerged, under review elsewhere) claims a Lean proof of the `Statement`. This sweep
+  did not assess it.
 - **Certificate** `lean/InfoTheory/Known/Certificates/ZeroErrorFeedbackVariableLength.lean`:
   `pathProb_nonneg`; `isStopPath_fixed_iff` (fixed-length stopping rules have exactly the
   intended first-stopping paths); and the regression on the binary noiseless channel. There,

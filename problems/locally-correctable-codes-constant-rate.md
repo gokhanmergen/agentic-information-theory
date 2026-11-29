@@ -31,7 +31,7 @@ In a breakthrough, Kopparty, Meir, Ron-Zewi, and Saraf (2017) constructed the fi
     obtained via high-rate locally testable codes (LTCs) and recursive tensoring/distance amplification.
   - Hemenway, Ron-Zewi, and Wootters (2020) and Kopparty, Ron-Zewi, Saraf, and Wootters (2020) achieved optimal rate–distance tradeoffs with $q = n^{o(1)}$ queries.
 - **Lower bounds on constant-rate LCCs:**
-  - For constant $q$: $q = 2$ requires $n = 2^{\Omega(k)}$ (Kerenidis–de Wolf 2004); $q = 3$ linear LCCs require $n = 2^{\Omega(k^{1/8})}$ (Kothari–Manohar 2024); for general constant $q \ge 4$, Katz–Trevisan (2000) and Woodruff (2007) give $n = \Omega(k^{1 + 1/(\lceil q/2 \rceil - 1)} / \log k)$, ruling out constant rate for any constant $q$.
+  - For constant $q$: $q = 2$ requires $n = 2^{\Omega(k)}$ (Kerenidis–de Wolf 2004). For $q = 3$, binary linear LCCs require $n = 2^{\Omega(k^{1/8})}$ (Kothari–Manohar, arXiv:2311.00558, STOC 2024), improved to dimension $k \le O_\delta(\log^2 n \cdot \log\log n)$, i.e. $n \ge 2^{\Omega(\sqrt{k/\log k})}$ (Alrabiah–Guruswami, arXiv:2404.05864, 2024), and then to $n \ge 2^{\Omega(\sqrt{k})}$ (Janzer–Manohar, arXiv:2611.03145, Nov. 2026, unrefereed), which matches Reed–Muller codes up to the constant in the exponent. For general constant $q \ge 4$, Katz–Trevisan (2000) and Woodruff (2007) give $n = \Omega(k^{1 + 1/(\lceil q/2 \rceil - 1)} / \log k)$, ruling out constant rate for any constant $q$. For binary linear $r$-query LCCs with $r \ge 3$, Lin (arXiv:2611.05034, Nov. 2026, unrefereed) proves $k \le \tilde{O}(n^{1 - 2/(r-1)})$, the same exponent as the odd-query LDC bounds. None of these bounds says anything when $q$ grows with $n$.
   - For growing $q = \omega(1)$ at constant rate $k = \Omega(n)$, no super-logarithmic lower bound is known: the gap between $\Omega(\log n)$ and $\exp(O(\sqrt{\log n \log \log n}))$ (and in particular whether $q = \mathrm{polylog}(n)$ is achievable) remains completely open.
 - **Related contrast with LTCs:** In 2022, Dinur–Evra–Livne–Lubotzky–Mozes and Panteleev–Kalachev constructed constant-rate, constant-distance Locally *Testable* Codes (LTCs) with $O(1)$ queries. No analogous $O(1)$-query or $\mathrm{polylog}(n)$-query construction is known for constant-rate LCCs.
 
@@ -45,6 +45,8 @@ In a breakthrough, Kopparty, Meir, Ron-Zewi, and Saraf (2017) constructed the fi
   polylog queries only for *relaxed* LCCs; Yankovitz (ECCC TR25-168, rev. 2026) gets constant-rate
   polylog-query block-wise LCCs only over alphabets with `log |Σ| ≤ k^ε` (concatenating to binary
   multiplies the query count by `k^ε`). Best binary: `exp(Õ(√log n))` (Kopparty–Meir–Ron-Zewi–Saraf 2017).
+  Re-checked 2026-11-28 (arXiv and ECCC listings to Nov. 2026): no polylog-query constant-rate binary
+  LCC and no super-logarithmic lower bound for growing `q`. The 2026 results above concern constant `q`.
 - **Certificate** (`Known/Certificates/LocallyCorrectableCodesConstantRate.lean`):
   - `card_good_ge`: the union bound behind 2-query self-correction;
   - regression `hadamard_isBinaryLCC`: the Hadamard code (length `2^k`, dimension `k`) is a
@@ -60,4 +62,7 @@ In a breakthrough, Kopparty, Meir, Ron-Zewi, and Saraf (2017) constructed the fi
 - A. Guo, S. Kopparty, and M. Sudan, "New affine-invariant codes from lifting," *Proc. 4th ITCS*, pp. 529–540, 2013.
 - S. Kopparty, O. Meir, N. Ron-Zewi, and S. Saraf, "High-rate locally correctable and locally testable codes with sub-polynomial query complexity," *J. ACM*, 64(2):11:1–11:42, 2017 (STOC 2016).
 - B. Hemenway, N. Ron-Zewi, and M. Wootters, "Local list recovery of high-rate tensor codes and applications," *SIAM J. Comput.*, 49(4):FOCS17-157–FOCS17-195, 2020.
-- P. K. Kothari and P. Manohar, "An exponential lower bound for linear 3-query locally correctable codes," *Proc. 56th ACM STOC*, 2024.
+- P. K. Kothari and P. Manohar, "An exponential lower bound for linear 3-query locally correctable codes," *Proc. 56th ACM STOC*, 2024 (arXiv:2311.00558).
+- O. Alrabiah and V. Guruswami, "Near-tight bounds for 3-query locally correctable binary linear codes via rainbow cycles," arXiv:2404.05864, 2024.
+- O. Janzer and P. Manohar, "Reed–Muller codes are optimal binary linear 3-query LCCs," arXiv:2611.03145, Nov. 2026 (unrefereed).
+- A. D. Lin, "A short proof and generalization of the rainbow cycle theorem and improved bounds for binary even-query LCCs," arXiv:2611.05034, Nov. 2026 (unrefereed).

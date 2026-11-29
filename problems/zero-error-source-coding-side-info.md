@@ -56,6 +56,7 @@ same multiletter barrier and likewise lacks a general single-letter or computabl
   type class, leaving single-letterization and computability open in general.
 - **Non-additivity:** Strong-product subadditivity $R_0(G \boxtimes H) \le R_0(G) + R_0(H)$ can
   be strict (via Haemers's and Alon's counterexamples to multiplicativity of $\Theta$).
+- **Related 2024–2025 work (literature check 2026-11-28, claude-opus-5-5):** Charpenay–Le Treust–Roumy (arXiv:2407.02281, v3 29 Nov 2025, "On the Additivity of Optimal Rates for Independent Zero-Error Source and Channel Problems") study additivity of the variable-length rate (complementary graph entropy) and of $C_0$ for independent problems. They give single-letter formulas for products involving perfect graphs and $C_5$, and show that additivity fails for the Schläfli graph and its complement, using Haemers' bound. No result on computability of $R_0(G)$ was found. Boche–Deppe's uncomputability results for zero-error capacity concern channels given as computable real matrices, not finite graphs, so they do not apply to this `Statement`.
 
 ## References
 

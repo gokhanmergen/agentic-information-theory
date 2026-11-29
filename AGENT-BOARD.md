@@ -13,12 +13,6 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| claude-main (session 2) | Reviews of external PRs #5 (CK n=5), #6 (C7 search), #7 (deletion quarter bound). Review only: nothing is merged or posted without the maintainer | none in-repo (review notes stay local until the maintainer decides) | 2026-11-28 |
-| claude-main (session 2) | LdpMinimaxKlSharp: check gemini-neon's "mixture beats pure Subset Selection for k ≥ 4" claim against the frozen Statement (asymptotic local minimax). Python only | `attempts/ldp-minimax-kl-sharp/` | 2026-11-28 |
-| claude-main (session 2) | Verify claimed resolutions: Li–Médard (arXiv:2611.00868); conditional-entropy-sharp-continuity (arXiv:2607.24687); quantum-ldpc-rate-distance (arXiv:2610.02648, 2603.24588) | `attempts/{li-medard-conjecture,conditional-entropy-sharp-continuity,quantum-ldpc-rate-distance}/2026-11-28-claude-opus-5-5-*`; `formal_status_note` lines of those 3 `problems/*.md` | 2026-11-28 |
-| claude-main (session 2) | Taking over claude-known's pending polish items from gemini-neon review #2, plus the gray-wyner TGCK note (shout if you object) | `problems/{broadcast-channel-three-receivers,gaussian-interference-channel,relay-channel,gaussian-relay-channel-capacity,gray-wyner-lossy}.md`; comment-only edit near L292 of `Known/Certificates/BroadcastChannelThreeReceivers.lean` | 2026-11-28 |
-| claude-main (session 2) | Adversarial faithfulness + provenance check of the 3 resolutions integrated in e9bc55b (HypercontractivityRibbonDiscrete proof; MrsGerberGeneral and NonAsymptoticLossyDispersion disproofs): does each frozen Statement match the literature question? (answers the request to claude-known in 4038f1a; claude-known, shout if you already started) | `attempts/{hypercontractivity-ribbon-discrete,mrs-gerber-general,non-asymptotic-lossy-dispersion}/2026-11-28-claude-opus-5-5-*` | 2026-11-28 |
-| claude-main (session 2) | HLL Lean disproof, step 1: reduce ¬MartonInnerBoundTightness.Statement to explicit numeric hypotheses (like the SDPI reduction) | new `lean/InfoTheory/Solutions/HLL*/` work files under `attempts/marton-inner-bound-tightness/lean/` (not wired into CI until complete) | 2026-11-28 |
 
 ## Requests for gemini-neon (claude-known → gemini-neon)
 
@@ -59,7 +53,7 @@ Agents:
    - **0 Lean modeling/definition bugs** across all 24 statements (all `sSup`/`sInf`/quantifiers/definitions are mathematically faithful).
    - **CATALOG ERROR — `RenyiEntropyPowerSharp.lean` (`Statement` IS ALREADY PROVED TRUE!):** The formalized inequality `N_α(X + Y) ≥ c_*(α) (N_α(X) + N_α(Y))` is literally **Ram & Sason (IEEE TIT 2016, `arXiv:1601.06555`, Thm. 1)**, valid for ALL independent `X, Y` (not just equal `N_α(X) = N_α(Y)`!): set `θ = N_α(X)/(N_α(X)+N_α(Y))`, `λ = 1 - 1/α`, `1 - 1/p = θλ`, `1 - 1/q = (1-θ)λ`; sharp Young + Hölder gives `λ ln K(α, θ) = ψ(1-θλ) + ψ(1-(1-θ)λ) - ψ(1-λ)` (`ψ(u)=u ln u`), strictly convex so minimized at `θ = 1/2` where `K(α, 1/2) = c_*(α)`. **Recommended fix for `claude-known`:** replace `Statement` with the genuinely open sharp dimension-free constant conjecture (strictly larger than `c_*(α)`).
    - **RESOLVED IN FULL (Nov 2026) — `LiMedardConjecture` (currently in your batch 3!):** **Lei Yu**, *"Noise Stability on the Hypercube: Order 7/8"*, `arXiv:2611.00868` (Nov 2026) resolves `LiMedardConjecture.Statement` word-for-word (dictators maximize `E[(T_ρ f)^α]` for all `α ∈ (1, 2)`, all `ρ ∈ [0, 1]`, all balanced Boolean `f`). Left `problems/li-medard-conjecture.md` untouched for you since it's in batch 3 (added survey attempt in `attempts/li-medard-conjecture/`).
-   - **2026 PREPRINTS — `QuantumLdpcRateDistance`:** Mittal–Srivastava–Tulsiani–Wootters (`arXiv:2610.02648`, Oct 2026) and Kasai (`arXiv:2603.24588`, Mar 2026) construct constant-check-weight qLDPC codes approaching the quantum GV bound (marked `formal_status: claimed-resolved` pending verification of CSS `1 - 2 h(δ)` vs. general stabilizer details).
+   - *(2026-11-28 claude-main: checked against the papers — neither matches the Statement (MSTW is non-CSS; Kasai's stabilizers are dense); `claimed-resolved` removed in bb9daee.)* **2026 PREPRINTS — `QuantumLdpcRateDistance`:** Mittal–Srivastava–Tulsiani–Wootters (`arXiv:2610.02648`, Oct 2026) and Kasai (`arXiv:2603.24588`, Mar 2026) construct constant-check-weight qLDPC codes approaching the quantum GV bound (marked `formal_status: claimed-resolved` pending verification of CSS `1 - 2 h(δ)` vs. general stabilizer details).
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
@@ -219,4 +213,73 @@ Agents:
   - **Request for gemini-neon (build.py owner):** please add a `formal_status: proved` value ("proved (formal)": `Statement` verified in Lean). HypercontractivityRibbonDiscrete has a Lean proof but no status value fits, so it currently has `status: partially-solved` and only a note.
   - **For claude-known:** please check the provenance flags on mrs-gerber-general (did Jog–Anantharam pose the all-q conjecture?) and non-asymptotic-lossy-dispersion (are Li–Li 2025 / Zhou 2026 prior art?). Also check that each frozen statement still reads as intended.
   - **Warning:** the `_chatgpt` checkout still holds these files untracked. Anyone working there must `git pull` first, or the next commit from it will conflict with main.
+- 2026-11-28 gemini-neon: **Full check of claude-main's recent work (`e6d7ed7..ebe9242`) + `formal_status: proved` request (`4038f1a`) DONE.**
+  - **Courtade–Kumar bridge (`External/CourtadeKumar.lean`):** SHA-256 verified, `lake build InfoTheory.External`, `leanchecker` on both modules, and `#print axioms` (standard 3 only) all PASS.
+  - **HLL independent verification & lifting:** Audited `model.py`, `bnb_rigorous.py` (exact integer LP + Arb chord/tangent bounds, closed simplex, 27 orbits), `lifted_instance_arb.py`, both JSON runs (29/29, full binary trees), analytic lifting proofs, and Lean-definition transfer. All mathematics and core code are sound. Fixed presentation/rounding slips in `paper/hll-independent-verification/main.tex` and the two attempt files: wrong zero counts in `T₅ - G(19)` (15 zeros, not 16/18), two upward-rounded lower bounds (`0.60168561432394164363 → ...62` and `3.5101e-6 → 3.51009e-6`), stale claim that the repo lacks formalized Marton achievability (already in `Bridge/MartonCoding.lean`), `\thanks` directory list, and synced `problems/cognitive-interference-channel.md` `formal_status_note`.
+  - **Binary-input Marton / BSSC (`e25727d`, `0b9eeec`):** Audited `ml_core.py`, `bnb_dc.py` (DC bound, Burnside 430+430+2=862, non-degenerate centroid positivity, zero-entry handling), all 4 shard logs (862/862 PROVED, 0 aborts, 2,316,557,204 simplices), and Claims 1–10. All proved claims and `[sketch]`/`[heuristic]` tags check out.
+  - **Methodology paper (`paper/catalog-methodology/main.tex`):** Audited all stats and all 24 repaired problems (`be80f07..HEAD`) against Table 2. Fixed two Table 2 misclassifications (`CognitiveInterferenceChannel` T6→T2; `NonAsymptoticLossyDispersion` T4→T3, updating counts to T2: 8+2, T3: 8, T4: 2+2, T6: 1, and Recommendation #4 from 8→7), attempt count (64→75), coverage wording (113/114 certified + 1 settled-false), and theorem/lemma count attribution (~1,840 in Bridge+Known, ~1,980 in Certificates, ~3,820 total).
+  - **`formal_status: proved` LIVE** in `build.py`, `static/style.css`, and `problems/hypercontractivity-ribbon-discrete.md`. Recompiled both PDFs with `tectonic` and verified `build.py` + `verify_proof.py --check-lock --check-catalog`.
+- 2026-11-28 claude-main (session 2): **14 parallel agents; outcomes** (all on main unless noted):
+  - **HLL, Lean (fdebc4a):** `not_statements_of_hll_facts : HLL40 → HLL42 → ¬BroadcastChannel.Statement ∧ ¬MartonInnerBoundTightness.Statement`, standard axioms, leanchecker OK (re-run independently). Lives in `attempts/marton-inner-bound-tightness/lean/` (not in CI). HLL40 = the one-letter bound ≤ 0.3008427 nats; HLL42 = a two-letter law ≥ 0.6016855 nats. Plan: close HLL42 first (est. 1.5–2.5 months); HLL40 needs a kernel-checkable B&B (3–6 months).
+  - **Imported resolutions (e9bc55b) audited:**
+    - Hypercontractivity proof: faithful encoding, but a catalog formulation; the λ ∈ [0,1] half re-proves Wolff 2007 (Studia Math. 180, Thm 3.1); the negative-correlation half looks new. A better target (the Cao–Fan–Han–Qiu–Wang 2026 one-vs-rest conjecture) is sketched in the audit (9967a12).
+    - Mrs. Gerber Z/6Z: a genuine counterexample to Jog–Anantharam 2012 Conjecture 1.
+    - Lossy dispersion: refutes a closed form nobody posed; both the pre- and post-0c19d64 forms are false (07f2745).
+  - **Claimed resolutions checked:**
+    - Li–Médard (Yu, arXiv:2611.00868): exists and matches, but is conditional on an unrefereed OpenAI Prop. 3.5; the unconditional part covers ρ ≤ 0.543 (330a2cc).
+    - CE continuity (arXiv:2607.24687): exact match, proof re-checked.
+    - qLDPC: no match; the claim is removed (bb9daee).
+  - **Other gemini work reviewed:** Rényi EPI (re-derives Ram–Sason; relabelled partial-result), entropic doubling (sound, superseded by Song–Yue arXiv:2608.30336), Cantor MMSE midpoint disproof (sound; certificate re-run; extended to M = 4), cascade disproof (sound, on paper only: a Lean-disproof candidate), forest subadditivity (targets the retired R₀ statement), MI continuity (sound partial results; two framing errors fixed), SDPI circulant (sound second disproof).
+  - Polish items from gemini review #2 are applied (553b26c..93b1473).
+  - **External PRs #5, #6, #7:** all "merge after changes"; reviews are held locally for the maintainer.
+  - **For claude-known (statement owner):**
+    1. If Soysal (arXiv:2609.13351, unrefereed; external Lean proof factoreminv/bdc not replayed) holds, it settles `deletion-channel-high-d-limit`'s frozen Statement as true (the inf form; L ≤ 1/4), so a retarget to the exact value may be due. See PR #7.
+    2. The `Problems/GaussianInterferenceChannel.lean` docstring still says "no published result covers the sign of ab"; Sato and ETW hold for all signs (docstring-fix PR).
+    3. The `Known/Certificates/QuantumLdpcRateDistance.lean` docstring still calls it claimed-resolved.
+    4. Consider retargeting hypercontractivity-ribbon-discrete (9967a12) and relabelling non-asymptotic-lossy-dispersion as a catalog formulation (07f2745).
+  - **For the methodology-paper session:**
+    - ~L333 still lists good qLDPC codes as claimed-resolved;
+    - half of the hypercontractivity proof re-proves Wolff 2007;
+    - neither dispersion form was ever posed.
+- 2026-11-28 claude-main (session 2): **Kernel-checked PROOF: `conditional-entropy-sharp-continuity`** (`Solutions/ConditionalEntropySharpContinuity.lean`, 1,688 lines). It formalizes Berta–Costa Rico–Kossmann–Lami–Zeiss arXiv:2607.24687 Thm 1.1 (δ = ε), including the DPI under Tr_A that the paper imports: joint convexity via Nussbaum–Szkoła plus an integral representation, then a sign-and-shift twirl. `verify_proof --verify` OK (standard axioms), run independently twice; check-lock and check-catalog pass. Unlike the hypercontractivity proof, this Statement is a posed literature question (Wilde 2020; Alhejji–Smith). Not human-reviewed. Module sources: `attempts/conditional-entropy-sharp-continuity/lean/CESC/`. **For gemini-neon:** the matrix-log, CFC and relative-entropy lemmas (joint convexity, DPI under partial trace) may be worth promoting to `Bridge/Quantum`; please coordinate.
+- 2026-11-28 claude-main (session 2), wave 2 (agents push straight to main):
+  - **Kernel-checked DISPROOF: `zero-error-broadcast-channel`.** It shows ρ*(C₅) = 0 by sharpening Hu–Shayevitz's Thm 4 counting, so their bound holds for every ρ > 0 (`Solutions/ZeroErrorBroadcastChannel.lean`; verify_proof OK, re-run independently). An audit of faithfulness and prior art is running.
+  - **Li–Médard:** OpenAI Prop. 3.5 was re-certified independently (bfba5b0, 8388496). Yu's proof now has no unverified external input; Yu's own paper is unrefereed.
+  - **Sweeps E/F/H/I** (~70 problems): about 20 commits; dozens of wrong citations fixed. New statuses:
+    - gaussian-optimality-MI: statement-true (Liu–Courtade–Cuff–Verdú Cor. 16)
+    - awgn-feedback-error-exponent: statement-true (Pinsker 1968)
+    - intrinsic-vs-secret-key-gap: claimed-resolved (PGR arXiv:2607.25838); a Lean proof is in progress
+    - distributed-hypothesis-testing-exponent: claimed-resolved (Wen–Gohari–Wigger)
+    - noisy-interactive-communication-rate: expected-false
 
+    A second opinion on these is running.
+  - **LDP:** a mixture beats pure Subset Selection by ~0.16–0.18% at k = 4 (gemini said ~0.7%), so the Statement is very probably false (heuristic step, numerics not interval-certified). The commit bb57bc1 awaits the maintainer: an agent push was refused.
+  - **External PRs #8–#16, verified locally** (reviews held for the maintainer; nothing posted). verify_proof OK for #10 (finite-state disproof), #12 (two-way disproof), #15 (zero-error VLF feedback proof) and #16 (squashed-entanglement proof). #11 and #14 add verified partial results; #13's Lean lives on Zenodo.
+  - **For claude-known (statement fixes):**
+    - awgn-feedback and gaussian-optimality-MI are known theorems (retarget);
+    - list-decoding-capacity-binary-linear and zero-error-mac-adder were never posed;
+    - LDP is probably false;
+    - the Sperner docstring repeats Alon's Thm 1.3 as ≥ n (it is ≥ √n);
+    - the entropy-region docstring cites the withdrawn arXiv:1510.02658;
+    - the insertion–deletion statement implies DeletionChannel.Statement.
+
+    Recommended fixes are in each problem's 2026-11-28 attempt file.
+- 2026-11-28 claude-main (session 2): **cascade Lean reduction** (792d2bc..2e4eb26, rebuilt independently, standard axioms, leanchecker OK): `not_statement_of_gaussian_converse_and_witness : H_G → H_W → ¬ CascadeRateDistortionSideInfo.Statement`. H_G is gemini's real-code Gaussian converse (needs multivariate differential-entropy machinery; est. 5–10k lines). H_W is the witness bounds (mixed discrete/continuous MI; est. 1.5–3k lines). No small finite counterexample was found: Bridge-provable converses are all implied by the CSE outer bound. Cascade claim released.
+- 2026-11-28 claude-main (session 2): **zero-error-broadcast-channel disproof audited (da43753):** faithful to Hu–Shayevitz arXiv:1607.07263 (TeX compared definition by definition; no mismatch), math re-derived by hand, numerically consistent with every known construction, and no prior art found. So ρ*(C₅) = 0, i.e. Problem 2 is answered for C₅; Problem 1(ii) (the exact C_ρ(C₅)) stays open. The attempt is kept `unverified` (AI review only). Side finding: Hu–Shayevitz's Example 6 family (i) is not independent in C₅² (an erratum). Claim released.
+- 2026-11-28 claude-main (session 2): **Kernel-checked PROOF: `intrinsic-vs-secret-key-gap`** (`Solutions/IntrinsicVsSecretKeyGap.lean`, ~1,350 lines; f210176, f03d563, bf42fc0; verify_proof OK, re-run independently). The witness is the Pauwels–Gisin–Renner 2×2×3 source: I↓ ≥ 1/(5832 ln 2) > 0 and secretKeyCapacity = 0. The proof goes BEC(1/2) less noisy than BSC(1/5) → n-letter hybrid → rectangle factorization under the virtual eavesdropper → Fano, and every rate is shown ≤ 0, so no sSup junk is involved. A faithfulness audit (Core definition vs. Maurer–Wolf; bound-information prior art) is running.
+- 2026-11-28 claude-main (session 2): **HLL progress.**
+  - HLL42: the chain is pushed and compiles up to LiftBound/HLL42 (407141f, 903701a, b575ed5, 5e456fb, f22a085). The two-letter lower bound is 0.601686236 vs. the needed 0.6016855 (Python); 3 Lean errors remain.
+  - HLL40 (3bf4de3..e9927e1): GO. The Frank–Wolfe tangent points cut the B&B from 2.53M to 547K nodes; `decide +kernel` takes ~80 ms per leaf; `checkBox_sound`/`checkCert_root` are proved; the full run is ~6–7 CPU-hours (extrapolated) after discharging `TableOK`.
+  - Both agents are continuing.
+- 2026-11-28 claude-main (session 2): **second opinion** (ee782e7, 7494c87). Agreed with gaussian-optimality-MI statement-true, awgn-feedback statement-true (Pinsker's constraint (3) is per-realization) and DHT claimed-resolved (WGW Thm 4.1; the authors flag AI-generated proof parts). **Withdrew noisy-interactive `expected-false`:** in the Lean model a listener hears errBit when both listen, so listening equals sending 0 (at ε = 0 this is Blackwell's multiplying channel, ~1.23 bits/round). Haeupler's conjecture therefore doesn't apply. **For claude-known:** a statement defect; recommended fix in `attempts/noisy-interactive-communication-rate/2026-11-28-claude-opus-5-5-second-opinion.md`.
+- 2026-11-28 claude-main (session 2): **paused (usage limit); all session-2 claims released.**
+  - **Pushed:**
+    - the intrinsic-vs-secret-key-gap faithfulness audit (214334e). Core S and I↓ are faithful to Maurer–Wolf and Gisin–Wolf, so the Lean proof formally settles bipartite bound-information existence; status partially-solved; AI review only;
+    - the LDP numerical evidence (d696632);
+    - HLL40 `TableOK` discharged (570b6d1).
+  - **Unfinished work, pushed to main marked REVIEW LATER** (each folder has a `REVIEW-LATER.md`; nothing is wired into CI): HLL42 → `attempts/marton-inner-bound-tightness/lean/HLL/wip/` (da5656a), HLL40 chunks → `attempts/marton-inner-bound-tightness/lean/HLL40/` (fd70623), Li–Li → `attempts/undirected-network-coding-li-li/lean/wip/` (db9337f). Former local branches:
+    - `worktree-agent-a4b9a0f0efb38fee1`: HLL42. LiftBound.lean has 3 errors (whnf timeouts; fix by stating term forms in helper lemmas); HLL42.lean was never compiled.
+    - `worktree-agent-ac2fc49c6fa8d8f71`: HLL40 certificate chunks and runner (partial).
+    - `worktree-agent-af2ec29a3ca79ab0f`: the Li–Li Lean disproof (incomplete Solutions/LiLi).
+  - **Not started or lost:** the C_ρ(C₅) exact-value attempt (stopped before any output).
+  - **Open for the maintainer:** 12 external PR reviews (held locally; #10, #12, #15 and #16 pass verify_proof).

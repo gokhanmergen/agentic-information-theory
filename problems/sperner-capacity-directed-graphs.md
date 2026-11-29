@@ -30,30 +30,53 @@ generalization of Shannon's zero-error capacity, motivated by extremal set theor
 zero-error channels. For any tournament $T$, the size $t(T)$ of its largest transitive
 subtournament always satisfies $t(T) \le 2^{\Sigma(T)}$.
 
-Körner and Simonyi conjectured that $2^{\Sigma(T)} = t(T)$ for every tournament $T$. In 1998,
-Noga Alon famously disproved this conjecture by constructing tournaments on $2n$ vertices with
-$2^{\Sigma(T)} \ge n$ despite having $t(T) = O(\log n)$, and proved the general out-degree upper
-bound $2^{\Sigma(D)} \le \Delta^+(D) + 1$ (which together with Sperner's theorem immediately gives
-$\Sigma(\vec{C}_m) = 1$ for every directed cycle $\vec{C}_m$, $m \ge 2$). Alon simultaneously asked
-for the typical Sperner capacity of a uniformly random tournament $T_n$: since $t(T_n) = \Theta(\log n)$
-with high probability (Erdős–Moser 1964), does $2^{\Sigma(T_n)} = O(\log n)$ still hold for almost
-all tournaments?
+Körner and Simonyi conjectured that $2^{\Sigma(T)} = t(T)$ for every tournament $T$. In 1998
+Noga Alon disproved this. His Theorem 1.3 gives, for every $n$, a tournament on $2n$ vertices
+with $2^{\Sigma(T)} \ge \sqrt n$ whose largest transitive subtournament has at most
+$4\log_2 n + 2$ vertices. His Theorem 1.2 is the degree bound
+$2^{\Sigma(D)} \le \min(\Delta^+(D), \Delta^-(D)) + 1$, which with Sperner's theorem gives
+$\Sigma(\vec{C}_m) = 1$ for every directed cycle $\vec{C}_m$, $m \ge 2$. In his concluding
+section Alon states the random-tournament question as **Conjecture 4.1**: "There is an absolute
+constant $c$ so that the probability that the capacity of a random tournament on $n$ vertices
+exceeds $c\log_2 n$ tends to $0$ as $n$ tends to infinity." This was checked against Alon's PDF
+on 2026-11-28. Here "capacity" means $2^{\Sigma}$. Since $t(T_n) = \Theta(\log n)$ with high
+probability (Erdős–Moser), the conjecture says that random tournaments behave like their
+transitive subtournaments.
 
 ## What is known
 
 - **Cyclic triangle & directed cycles:** $\Sigma(\vec{C}_3) = 1$ (Calderbank–Frankl–Graham–Li–Shepp
   1993; Blokhuis 1993), and more generally $\Sigma(\vec{C}_m) = 1$ for every $m \ge 2$ (upper bound
   via Alon 1998, $\Delta^+ + 1 = 2$; lower bound via Sperner's theorem on a single edge).
-- **Small tournaments & digraphs:** Every tournament on at most $6$ vertices satisfies
-  $2^{\Sigma(T)} = t(T)$, while separation begins at $7$ vertices; Kiviluoto–Östergård–Vaskelainen
-  (2009) determined $\Sigma(D)$ for all but $8$ of the $9{,}846$ digraphs on $\le 5$ vertices.
-- **Extremal tournaments (Alon 1998):** There exist tournaments on $2n$ vertices with
-  $2^{\Sigma(T)} \ge n$ and $t(T) = O(\log n)$, showing $2^{\Sigma(T)} / t(T)$ can be as large as
-  $\Omega(n / \log n)$ (and $\Omega(\sqrt{n}/\log n)$ for Paley tournaments).
+- **Small tournaments and digraphs:**
+  - Alon (1998) verified $2^{\Sigma(T)} = t(T)$ for all tournaments on at most $4$ vertices, and
+    with Szabó and Tardos for at most $5$ vertices. He asked for the smallest counterexample. His
+    explicit one is the quadratic-residue tournament $Q_{67}$: $t \le 8 < \sqrt{67} \le 2^{\Sigma}$.
+  - The catalog previously stated "every tournament on at most $6$ vertices has
+    $2^{\Sigma} = t$, and separation begins at $7$" without a source. We found no refereed
+    source. The unrefereed Lean repository `JD-Jones-ASES/sperner-t7-lean` (created
+    2026-10-09) gives a 7-vertex example. Our independent computation confirms both halves; see
+    `attempts/sperner-capacity-directed-graphs/2026-11-28-claude-opus-5-5-survey-small-tournaments.md`.
+    - All 56 tournaments on 6 vertices, and all smaller ones, have a GF(2) Haemers-type matrix
+      of rank $t(T)$, so $2^{\Sigma} = t$.
+    - $Q_{23}$ restricted to $\{0,1,2,3,9,14,18\}$ has $t = 4$ but $2^{\Sigma} \ge \sqrt{18} > 4$.
+    - So the smallest counterexample to Körner–Simonyi has exactly 7 vertices (computer-assisted).
+  - Kiviluoto–Östergård–Vaskelainen (Adv. Math. Commun. 3 (2009) 125–133) determined
+    $\Sigma(D)$ for all but $8$ of the $9{,}846$ digraphs on at most $5$ vertices.
+- **Extremal tournaments (Alon 1998):**
+  - Tournaments on $2n$ vertices with $2^{\Sigma(T)} \ge \sqrt n$ and $t(T) \le 4\log_2 n + 2$.
+    Alon writes that the maximum of $2^{\Sigma(T)}/t(T)$ over $n$-vertex tournaments is "at least
+    $\Omega(\sqrt n/\log n)$, but we suspect it might be bigger".
+  - Quadratic-residue tournaments $Q_p$, $p \equiv 3 \pmod 4$, have $2^{\Sigma} \ge \sqrt p$.
+  - *Corrected 2026-11-28:* the catalog previously said $2^{\Sigma} \ge n$ and a ratio of
+    $\Omega(n/\log n)$. The frozen Lean docstring repeats "at least `n`". This does not affect
+    the `Statement`.
 - **Random tournaments:** For $T_n \sim \mathrm{Unif}(\text{tournaments on } [n])$,
   $t(T_n) = (2 - o(1)) \log_2 n$ w.h.p. gives $2^{\Sigma(T_n)} = \Omega(\log n)$, while Alon's
-  out-degree bound gives $2^{\Sigma(T_n)} \le (1/2 + o(1)) n$. Whether $2^{\Sigma(T_n)} = O(\log n)$
-  w.h.p. remains open.
+  out-degree bound gives $2^{\Sigma(T_n)} \le (1/2 + o(1)) n$. Alon remarks, without proof, that it
+  "is not too difficult to show" the capacity is $o(n)$ w.h.p. Whether $2^{\Sigma(T_n)} = O(\log n)$
+  w.h.p. remains open. We found no 2020–2026 work on Sperner capacity of tournaments
+  (arXiv search, 2026-11-28).
 
 ## References
 

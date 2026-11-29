@@ -37,10 +37,16 @@ When the alphabet size $k$ grows proportionally with the sample size $n$ ($k / n
 - **Small-alphabet regime ($k = o(n)$):** Braess and Sauer (2004) proved $r_{k, n} = \frac{k - 1}{2 n} + o(k/n)$ (in nats), achieved by the two-parameter Braess–Sauer estimator ($\beta_0 = 3/4$ for unseen symbols, $\beta_1 = 1/2$ for seen symbols), improving on the standard Krichevsky–Trofimov add-$1/2$ estimator whose worst-case risk at the simplex boundary is slightly larger ($\approx 0.509 \cdot k/n$).
 - **Ultra-large-alphabet regime ($k \gg n$):** Paninski (2004) and Kamath, Orlitsky, Pichapati, and Suresh (2015) proved $r_{k, n} = \ln(k / n) + o(1)$ (in nats), with sharp lower-order asymptotics.
 - **Proportional regime ($k / n \to \alpha \in (0, \infty)$):**
-  - Kamath, Orlitsky, Pichapati, and Suresh (2015) proved sharp upper and lower bounds for every $\alpha > 0$, showing e.g. that for $\alpha = 1$ ($k = n$), $r_{n, n}$ lies in a narrow interval strictly below $1/2$ nat ($\approx 0.42$ to $0.50$ nats), and that single-parameter add-$\beta$ estimators are strictly suboptimal compared to estimators that treat unseen symbols separately.
+  - *(Unverified, probably wrong; flagged 2026-11-28.)* This bullet used to say that Kamath, Orlitsky, Pichapati, and Suresh (COLT 2015) proved sharp bounds for every $\alpha > 0$, with $r_{n,n} \in (0.42, 0.50)$ nats. The PMLR abstract (v40:1066–1100) does not support this. It treats $\ell_2^2$, $\ell_1$, $\chi^2$ and smooth losses, and says only that KL was "resolved" earlier. The numerical interval has no source and should not be relied on.
+  - Mourtada (arXiv:2504.21787, v3 23 Jan 2026) studies KL estimation *with high probability*. He shows the Laplace estimator is optimal among confidence-independent estimators, and gives sparsity-adaptive smoothing for $k > n$. He does not give constants in the proportional regime.
   - Orlitsky and Suresh (2015) showed that modified Good–Turing estimators are competitive against the best *natural* (label-invariant) estimator on every distribution, yet the exact minimax value $c(\alpha)$ and the exact asymptotic minimax-optimal estimator in the proportional regime $k / n \to \alpha \in (0, \infty)$ remain open.
 
 ## Formal statement and certificate
+
+- **Provenance (2026-11-28): no source found.** We found no paper that asks whether the
+  two-parameter Braess–Sauer family is asymptotically minimax for `k/n → α`. The formal question
+  is probably a catalog formulation (the "never actually posed" defect type). The headline
+  question, the value of `c(α)`, is natural but also lacks a located source.
 
 - **Adversarial check (2026-11-27): Statement is faithful.** Every Braess–Sauer estimator has full support, so all KL values are finite. The family is a subset of the full-support estimators that `minimaxKLRisk` ranges over. So `minimaxKLRisk ≤ braessSauerKLRisk` always holds, and `Statement` asks for the reverse inequality up to `o(1)` when `k = max 2 ⌊αn⌋`. Bits vs nats does not matter for an `o(1)` question. A literature search (2026-11) found no resolution: Kamath–Orlitsky–Pichapati–Suresh (2015) give only bounds for `k/n → α`.
 - **Certificate** `lean/InfoTheory/Known/Certificates/MinimaxKlLargeAlphabet.lean` (kernel-checked, standard axioms only). For every `k ≥ 1` it proves:

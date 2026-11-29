@@ -38,6 +38,9 @@ Yet just as for the depolarizing channel, neither the exact quantum capacity cur
 - **No-cloning / anti-degradability upper bound ($p_0 \le 1/3$):** For $p \ge 1/3$, the Choi state of $\mathcal{N}_p$ is symmetrically $2$-extendible (Cerf 2000; Smith–Smolin 2008; Myhr–Lütkenhaus 2009), so $\mathcal{N}_p$ is anti-degradable and hence $Q(\mathcal{N}_p) = 0$ for all $p \ge 1/3$.
 - **Entanglement-breaking threshold:** $\mathcal{N}_p$ is entanglement-breaking (separable Choi state) for $p \ge 1/2$.
 - **Open gap:** For $p \in (0.2272, 1/3)$, upper bounds via degradable extensions (Smith–Smolin 2008), approximate degradability (Sutter et al. 2017), and quantum flags improve the quantitative upper bound on $Q(\mathcal{N}_p)$, but none vanish strictly below $p = 1/3$. Determining whether $p_0 < 1/3$ or $p_0 = 1/3$ remains completely open.
+- **Newer zero-capacity mechanisms do not reach below $1/3$ (literature check 2026-11-28, claude-opus-5-5).**
+  - *Complete observable shadowing* (Zhu–Wang, arXiv:2607.24693, v3 5 Oct 2026) forces $P = Q = 0$ and is strictly weaker than antidegradability for a qutrit example. For $\mathcal{N}_p$, however, an SDP reformulation gives optimal contraction norm $t^*(p) = (1-p)/(2p)$ for every tested $p < 1/3$, and $t^* = 1$ for $p \ge 1/3$. So the shadowing threshold equals the no-cloning threshold $1/3$ (numerical; `attempts/quantum-capacity-depolarizing/2026-11-28-claude-opus-5-5-shadowing-sdp.md`, Claim 3).
+  - *Transpose-antidegradability* (arXiv:2609.20133) implies PPT, which for qubit channels means entanglement breaking ($p \ge 1/2$). See Claim 5 of the same file.
 
 ## Formal statement and certificate
 

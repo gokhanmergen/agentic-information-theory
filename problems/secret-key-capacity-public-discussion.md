@@ -39,6 +39,7 @@ Despite more than thirty years of intensive work, no single-letter characterizat
   - **Intrinsic information** (Maurer–Wolf 1999): $S(X; Y \mathbin{\|} Z) \le I(X; Y \downarrow Z) := \inf_{P_{\bar{Z}|Z}} I(X; Y \mid \bar{Z})$, shown strictly loose in general by Renner and Wolf (2003).
   - **Reduced intrinsic information** (Renner–Wolf 2003): $S(X; Y \mathbin{\|} Z) \le I(X; Y \downarrow\downarrow Z) := \inf_{P_{U|XYZ}} [I(X; Y \downarrow ZU) + H(U)]$, classical analogue of squashed entanglement.
   - **Gohari–Anantharam upper bound** (2010): $S(X; Y \mathbin{\|} Z) \le \inf_{P_{U|XYZ}} [I(X; Y \downarrow ZU) + I(U; X, Y \mid Z)]$, which sharpens $I(X; Y \downarrow\downarrow Z)$ and remains tight on all known evaluated classes; whether it equals $S(X; Y \mathbin{\|} Z)$ in general is open.
+  - **Related 2026 development.** Pauwels–Gisin–Renner (arXiv:2607.25838v2, unrefereed) use a comparison theorem of Gohari–Günlü–Kramer. If $P_{Z|XY}$ is less noisy than $P_{J|XY}$, then $S(X;Y\|Z) \le S(X;Y\|J)$. This yields a new upper bound: the infimum of $I(X;Y|J)$ over all $J$ that $Z$ dominates in the less-noisy order. PGR state that it lies between the Gohari–Anantharam bound and $I(X;Y\downarrow Z)$. Their bound-information source has $S = 0 < I(X;Y\downarrow Z)$, and the new bound vanishes there. So, by PGR's ordering, it is *not* a counterexample to the Lean `Statement` ($U_{\mathrm{GA}} = S$). See `intrinsic-vs-secret-key-gap`.
 
 ## References
 

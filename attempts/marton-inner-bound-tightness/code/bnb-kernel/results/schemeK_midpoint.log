@@ -1,0 +1,63 @@
+[leanrun] slot acquired after 0 s; running: python3 -I bnb.py --job map:0120 --tree-dir runs --out runs/r_0120.json
+T = -532356104721386925147158010951/500000000000000000000000000000 ~ -1.064712209442774  T - T5 = 7e-07
+{"certified": true, "nodes": 418265, "leaves": 209133, "max_depth": 52, "tree_bits": 418265, "job": "map:0120", "seconds": 82.5}
+ALL CERTIFIED jobs 1 nodes 418265 leaves 209133 time 83s
+[leanrun] slot acquired after 0 s; running: sh -c python3 -I bnb.py --job map:0211 --tree-dir runs --out runs/r_0211.json; python3 -I bnb.py --job map:0212 --tree-dir runs --out runs/r_0212.json
+T = -532356104721386925147158010951/500000000000000000000000000000 ~ -1.064712209442774  T - T5 = 7e-07
+{"certified": true, "nodes": 391971, "leaves": 195986, "max_depth": 47, "tree_bits": 391971, "job": "map:0211", "seconds": 76.8}
+ALL CERTIFIED jobs 1 nodes 391971 leaves 195986 time 77s
+T = -532356104721386925147158010951/500000000000000000000000000000 ~ -1.064712209442774  T - T5 = 7e-07
+{"certified": true, "nodes": 357647, "leaves": 178824, "max_depth": 47, "tree_bits": 357647, "job": "map:0212", "seconds": 63.9}
+ALL CERTIFIED jobs 1 nodes 357647 leaves 178824 time 64s
+[leanrun] slot acquired after 0 s; running: sh -c for j in map:0001 map:0002 map:0012 map:0102 map:0110 map:0111 map:0112 map:0121 map:0122 map:0220 map:0221 map:0222 map:1112 map:1221 map:1222 sup:u sup:v; do python3 -I bnb.py --job $j --tree-dir runs --out runs/r_${j#map:}.json; done
+T = -532356104721386925147158010951/500000000000000000000000000000 ~ -1.064712209442774  T - T5 = 7e-07
+{"certified": true, "nodes": 46241, "leaves": 23121, "max_depth": 51, "tree_bits": 46241, "job": "map:0001", "seconds": 9.1}
+ALL CERTIFIED jobs 1 nodes 46241 leaves 23121 time 9s
+T = -532356104721386925147158010951/500000000000000000000000000000 ~ -1.064712209442774  T - T5 = 7e-07
+{"certified": true, "nodes": 41685, "leaves": 20843, "max_depth": 52, "tree_bits": 41685, "job": "map:0002", "seconds": 8.1}
+ALL CERTIFIED jobs 1 nodes 41685 leaves 20843 time 8s
+T = -532356104721386925147158010951/500000000000000000000000000000 ~ -1.064712209442774  T - T5 = 7e-07
+{"certified": true, "nodes": 49737, "leaves": 24869, "max_depth": 46, "tree_bits": 49737, "job": "map:0012", "seconds": 10.0}
+ALL CERTIFIED jobs 1 nodes 49737 leaves 24869 time 10s
+T = -532356104721386925147158010951/500000000000000000000000000000 ~ -1.064712209442774  T - T5 = 7e-07
+{"certified": true, "nodes": 31997, "leaves": 15999, "max_depth": 51, "tree_bits": 31997, "job": "map:0102", "seconds": 6.9}
+ALL CERTIFIED jobs 1 nodes 31997 leaves 15999 time 7s
+T = -532356104721386925147158010951/500000000000000000000000000000 ~ -1.064712209442774  T - T5 = 7e-07
+{"certified": true, "nodes": 52639, "leaves": 26320, "max_depth": 49, "tree_bits": 52639, "job": "map:0110", "seconds": 10.5}
+ALL CERTIFIED jobs 1 nodes 52639 leaves 26320 time 11s
+T = -532356104721386925147158010951/500000000000000000000000000000 ~ -1.064712209442774  T - T5 = 7e-07
+{"certified": true, "nodes": 37573, "leaves": 18787, "max_depth": 46, "tree_bits": 37573, "job": "map:0111", "seconds": 7.2}
+ALL CERTIFIED jobs 1 nodes 37573 leaves 18787 time 7s
+T = -532356104721386925147158010951/500000000000000000000000000000 ~ -1.064712209442774  T - T5 = 7e-07
+{"certified": true, "nodes": 32909, "leaves": 16455, "max_depth": 46, "tree_bits": 32909, "job": "map:0112", "seconds": 6.1}
+ALL CERTIFIED jobs 1 nodes 32909 leaves 16455 time 6s
+T = -532356104721386925147158010951/500000000000000000000000000000 ~ -1.064712209442774  T - T5 = 7e-07
+{"certified": true, "nodes": 4019, "leaves": 2010, "max_depth": 25, "tree_bits": 4019, "job": "map:0121", "seconds": 0.7}
+ALL CERTIFIED jobs 1 nodes 4019 leaves 2010 time 1s
+T = -532356104721386925147158010951/500000000000000000000000000000 ~ -1.064712209442774  T - T5 = 7e-07
+{"certified": true, "nodes": 4535, "leaves": 2268, "max_depth": 25, "tree_bits": 4535, "job": "map:0122", "seconds": 0.8}
+ALL CERTIFIED jobs 1 nodes 4535 leaves 2268 time 1s
+T = -532356104721386925147158010951/500000000000000000000000000000 ~ -1.064712209442774  T - T5 = 7e-07
+{"certified": true, "nodes": 56579, "leaves": 28290, "max_depth": 52, "tree_bits": 56579, "job": "map:0220", "seconds": 10.6}
+ALL CERTIFIED jobs 1 nodes 56579 leaves 28290 time 11s
+T = -532356104721386925147158010951/500000000000000000000000000000 ~ -1.064712209442774  T - T5 = 7e-07
+{"certified": true, "nodes": 38421, "leaves": 19211, "max_depth": 47, "tree_bits": 38421, "job": "map:0221", "seconds": 6.3}
+ALL CERTIFIED jobs 1 nodes 38421 leaves 19211 time 6s
+T = -532356104721386925147158010951/500000000000000000000000000000 ~ -1.064712209442774  T - T5 = 7e-07
+{"certified": true, "nodes": 43949, "leaves": 21975, "max_depth": 47, "tree_bits": 43949, "job": "map:0222", "seconds": 8.0}
+ALL CERTIFIED jobs 1 nodes 43949 leaves 21975 time 8s
+T = -532356104721386925147158010951/500000000000000000000000000000 ~ -1.064712209442774  T - T5 = 7e-07
+{"certified": true, "nodes": 3791, "leaves": 1896, "max_depth": 25, "tree_bits": 3791, "job": "map:1112", "seconds": 0.5}
+ALL CERTIFIED jobs 1 nodes 3791 leaves 1896 time 1s
+T = -532356104721386925147158010951/500000000000000000000000000000 ~ -1.064712209442774  T - T5 = 7e-07
+{"certified": true, "nodes": 2615, "leaves": 1308, "max_depth": 24, "tree_bits": 2615, "job": "map:1221", "seconds": 0.4}
+ALL CERTIFIED jobs 1 nodes 2615 leaves 1308 time 0s
+T = -532356104721386925147158010951/500000000000000000000000000000 ~ -1.064712209442774  T - T5 = 7e-07
+{"certified": true, "nodes": 3469, "leaves": 1735, "max_depth": 24, "tree_bits": 3469, "job": "map:1222", "seconds": 0.5}
+ALL CERTIFIED jobs 1 nodes 3469 leaves 1735 time 1s
+T = -532356104721386925147158010951/500000000000000000000000000000 ~ -1.064712209442774  T - T5 = 7e-07
+{"certified": true, "nodes": 107, "leaves": 54, "max_depth": 11, "tree_bits": 107, "job": "sup:u", "seconds": 0.0}
+ALL CERTIFIED jobs 1 nodes 107 leaves 54 time 0s
+T = -532356104721386925147158010951/500000000000000000000000000000 ~ -1.064712209442774  T - T5 = 7e-07
+{"certified": true, "nodes": 113, "leaves": 57, "max_depth": 13, "tree_bits": 113, "job": "sup:v", "seconds": 0.0}
+ALL CERTIFIED jobs 1 nodes 113 leaves 57 time 0s

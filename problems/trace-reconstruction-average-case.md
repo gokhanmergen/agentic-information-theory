@@ -29,7 +29,7 @@ Historically, researchers asked whether $O(\log n)$ traces suffice in the averag
 
 - **Upper bounds:**
   - Peres and Zhai (2017): $\exp(O(\log^{1/2} n))$ traces for $d < 1/2$.
-  - Holden, Pemantle, Peres, and Zhai (2020, Ann. Probab. / COLT 2018): $\exp(O(\log^{1/3} n))$ traces for every constant $d < 1$, by aligning traces locally and invoking the $\exp(O(m^{1/3}))$ mean-based worst-case algorithm on blocks of length $m = O(\log n)$.
+  - Holden, Pemantle, Peres, and Zhai (Math. Stat. Learn. 2020; COLT 2018): $\exp(O(\log^{1/3} n))$ traces for every constant $d < 1$, by aligning traces locally and invoking the $\exp(O(m^{1/3}))$ mean-based worst-case algorithm on blocks of length $m = O(\log n)$.
   - Rubinstein (2023): $\exp(\tilde{O}(\log^{1/5} n))$ traces for every constant $d < 1$, via a general average-to-shifted-worst-case reduction combined with Chase's (2021) $\exp(\tilde{O}(m^{1/5}))$ worst-case algorithm.
 - **Lower bounds:**
   - McGregor, Price, and Vorotnikova (2014): $\Omega(\log n / \log \log n)$.
@@ -41,6 +41,11 @@ Historically, researchers asked whether $O(\log n)$ traces suffice in the averag
 
 Adversarial audit (2026-11-27): the Lean `Statement` is faithful and open. The best upper bound is
 `exp(Õ(log^{1/5} n))`, and a search found no polylogarithmic upper bound as of 2026-11.
+Re-checked 2026-11-28: the quasipolynomial *worst-case* bound of Burudgunte–Valiant–Wang
+(arXiv:2607.04073, July 2026, unrefereed) still cites `exp(Õ(log^{1/5} n))` [Rubinstein 2023] as the
+best average-case bound. It does not claim the *shifted* worst-case bound that Rubinstein's
+reduction needs, so it does not give a polylogarithmic (or `exp(poly(log log n))`) average-case
+bound as stated. Whether its method extends to the shifted setting is open (`[heuristic]`).
 
 Certificate `lean/InfoTheory/Known/Certificates/TraceReconstructionAverageCase.lean` proves the following:
 - `Pr[Del_d(x) = x] = (1-d)^n`.
@@ -60,4 +65,4 @@ is `1 - (1-2^{-n})^T → 1`. The proof needs the deletion-channel normalisation 
 - N. Holden and R. Lyons, "Lower bounds for trace reconstruction," *Annals of Applied Probability*, 30(2):503–525, 2020.
 - Z. Chase, "New lower bounds for trace reconstruction," *Annales de l'Institut Henri Poincaré, Probabilités et Statistiques*, 57(2):627–643, 2021.
 - Z. Chase, "Separating words and trace reconstruction," *Proc. 53rd ACM STOC*, pp. 21–31, 2021.
-- I. Rubinstein, "Average-case to (shifted) worst-case reduction for the trace reconstruction problem," *Proc. 50th ICALP*, 2023 (arXiv:2202.07577).
+- I. Rubinstein, "Average-case to (shifted) worst-case reduction for the trace reconstruction problem," *Proc. 50th ICALP*, 2023 (arXiv:2207.11489). (Correction 2026-11-28: the arXiv number was previously given as 2202.07577, which is an unrelated paper.)

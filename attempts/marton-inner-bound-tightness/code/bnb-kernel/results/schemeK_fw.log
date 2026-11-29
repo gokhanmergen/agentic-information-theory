@@ -1,0 +1,63 @@
+[leanrun] slot acquired after 0 s; running: python3 -I bnb.py --fw --job map:0120 --tree-dir runs --out runs/fw_0120.json
+T = -532356104721386925147158010951/500000000000000000000000000000 ~ -1.064712209442774  T - T5 = 7e-07
+{"certified": true, "nodes": 159195, "leaves": 79598, "anchored_leaves": 53042, "max_depth": 49, "tree_symbols": 159195, "job": "map:0120", "seconds": 62.8}
+ALL CERTIFIED jobs 1 nodes 159195 leaves 79598 time 63s
+[leanrun] slot acquired after 0 s; running: sh -c python3 -I bnb.py --fw --job map:0211 --tree-dir runs --out runs/fw_0211.json; python3 -I bnb.py --fw --job map:0212 --tree-dir runs --out runs/fw_0212.json
+T = -532356104721386925147158010951/500000000000000000000000000000 ~ -1.064712209442774  T - T5 = 7e-07
+{"certified": true, "nodes": 110559, "leaves": 55280, "anchored_leaves": 33272, "max_depth": 44, "tree_symbols": 110559, "job": "map:0211", "seconds": 42.1}
+ALL CERTIFIED jobs 1 nodes 110559 leaves 55280 time 42s
+T = -532356104721386925147158010951/500000000000000000000000000000 ~ -1.064712209442774  T - T5 = 7e-07
+{"certified": true, "nodes": 105333, "leaves": 52667, "anchored_leaves": 30712, "max_depth": 44, "tree_symbols": 105333, "job": "map:0212", "seconds": 37.5}
+ALL CERTIFIED jobs 1 nodes 105333 leaves 52667 time 37s
+[leanrun] slot acquired after 0 s; running: sh -c for j in map:0001 map:0002 map:0012 map:0102 map:0110 map:0111 map:0112 map:0121 map:0122 map:0220 map:0221 map:0222 map:1112 map:1221 map:1222 sup:u sup:v; do python3 -I bnb.py --fw --job $j --tree-dir runs --out runs/fw_${j#map:}.json; done
+T = -532356104721386925147158010951/500000000000000000000000000000 ~ -1.064712209442774  T - T5 = 7e-07
+{"certified": true, "nodes": 19769, "leaves": 9885, "anchored_leaves": 4649, "max_depth": 47, "tree_symbols": 19769, "job": "map:0001", "seconds": 7.0}
+ALL CERTIFIED jobs 1 nodes 19769 leaves 9885 time 7s
+T = -532356104721386925147158010951/500000000000000000000000000000 ~ -1.064712209442774  T - T5 = 7e-07
+{"certified": true, "nodes": 18569, "leaves": 9285, "anchored_leaves": 4234, "max_depth": 48, "tree_symbols": 18569, "job": "map:0002", "seconds": 6.6}
+ALL CERTIFIED jobs 1 nodes 18569 leaves 9285 time 7s
+T = -532356104721386925147158010951/500000000000000000000000000000 ~ -1.064712209442774  T - T5 = 7e-07
+{"certified": true, "nodes": 15771, "leaves": 7886, "anchored_leaves": 4688, "max_depth": 43, "tree_symbols": 15771, "job": "map:0012", "seconds": 5.6}
+ALL CERTIFIED jobs 1 nodes 15771 leaves 7886 time 6s
+T = -532356104721386925147158010951/500000000000000000000000000000 ~ -1.064712209442774  T - T5 = 7e-07
+{"certified": true, "nodes": 13595, "leaves": 6798, "anchored_leaves": 3133, "max_depth": 47, "tree_symbols": 13595, "job": "map:0102", "seconds": 4.9}
+ALL CERTIFIED jobs 1 nodes 13595 leaves 6798 time 5s
+T = -532356104721386925147158010951/500000000000000000000000000000 ~ -1.064712209442774  T - T5 = 7e-07
+{"certified": true, "nodes": 21345, "leaves": 10673, "anchored_leaves": 4133, "max_depth": 47, "tree_symbols": 21345, "job": "map:0110", "seconds": 7.0}
+ALL CERTIFIED jobs 1 nodes 21345 leaves 10673 time 7s
+T = -532356104721386925147158010951/500000000000000000000000000000 ~ -1.064712209442774  T - T5 = 7e-07
+{"certified": true, "nodes": 15031, "leaves": 7516, "anchored_leaves": 3484, "max_depth": 44, "tree_symbols": 15031, "job": "map:0111", "seconds": 5.1}
+ALL CERTIFIED jobs 1 nodes 15031 leaves 7516 time 5s
+T = -532356104721386925147158010951/500000000000000000000000000000 ~ -1.064712209442774  T - T5 = 7e-07
+{"certified": true, "nodes": 9995, "leaves": 4998, "anchored_leaves": 2745, "max_depth": 42, "tree_symbols": 9995, "job": "map:0112", "seconds": 3.7}
+ALL CERTIFIED jobs 1 nodes 9995 leaves 4998 time 4s
+T = -532356104721386925147158010951/500000000000000000000000000000 ~ -1.064712209442774  T - T5 = 7e-07
+{"certified": true, "nodes": 1923, "leaves": 962, "anchored_leaves": 464, "max_depth": 22, "tree_symbols": 1923, "job": "map:0121", "seconds": 0.6}
+ALL CERTIFIED jobs 1 nodes 1923 leaves 962 time 1s
+T = -532356104721386925147158010951/500000000000000000000000000000 ~ -1.064712209442774  T - T5 = 7e-07
+{"certified": true, "nodes": 2123, "leaves": 1062, "anchored_leaves": 534, "max_depth": 22, "tree_symbols": 2123, "job": "map:0122", "seconds": 0.7}
+ALL CERTIFIED jobs 1 nodes 2123 leaves 1062 time 1s
+T = -532356104721386925147158010951/500000000000000000000000000000 ~ -1.064712209442774  T - T5 = 7e-07
+{"certified": true, "nodes": 22333, "leaves": 11167, "anchored_leaves": 4258, "max_depth": 48, "tree_symbols": 22333, "job": "map:0220", "seconds": 7.3}
+ALL CERTIFIED jobs 1 nodes 22333 leaves 11167 time 7s
+T = -532356104721386925147158010951/500000000000000000000000000000 ~ -1.064712209442774  T - T5 = 7e-07
+{"certified": true, "nodes": 11677, "leaves": 5839, "anchored_leaves": 3147, "max_depth": 40, "tree_symbols": 11677, "job": "map:0221", "seconds": 4.3}
+ALL CERTIFIED jobs 1 nodes 11677 leaves 5839 time 4s
+T = -532356104721386925147158010951/500000000000000000000000000000 ~ -1.064712209442774  T - T5 = 7e-07
+{"certified": true, "nodes": 15331, "leaves": 7666, "anchored_leaves": 3658, "max_depth": 42, "tree_symbols": 15331, "job": "map:0222", "seconds": 5.8}
+ALL CERTIFIED jobs 1 nodes 15331 leaves 7666 time 6s
+T = -532356104721386925147158010951/500000000000000000000000000000 ~ -1.064712209442774  T - T5 = 7e-07
+{"certified": true, "nodes": 1909, "leaves": 955, "anchored_leaves": 418, "max_depth": 22, "tree_symbols": 1909, "job": "map:1112", "seconds": 0.6}
+ALL CERTIFIED jobs 1 nodes 1909 leaves 955 time 1s
+T = -532356104721386925147158010951/500000000000000000000000000000 ~ -1.064712209442774  T - T5 = 7e-07
+{"certified": true, "nodes": 945, "leaves": 473, "anchored_leaves": 228, "max_depth": 21, "tree_symbols": 945, "job": "map:1221", "seconds": 0.3}
+ALL CERTIFIED jobs 1 nodes 945 leaves 473 time 0s
+T = -532356104721386925147158010951/500000000000000000000000000000 ~ -1.064712209442774  T - T5 = 7e-07
+{"certified": true, "nodes": 1573, "leaves": 787, "anchored_leaves": 382, "max_depth": 22, "tree_symbols": 1573, "job": "map:1222", "seconds": 0.5}
+ALL CERTIFIED jobs 1 nodes 1573 leaves 787 time 1s
+T = -532356104721386925147158010951/500000000000000000000000000000 ~ -1.064712209442774  T - T5 = 7e-07
+{"certified": true, "nodes": 57, "leaves": 29, "anchored_leaves": 9, "max_depth": 8, "tree_symbols": 57, "job": "sup:u", "seconds": 0.0}
+ALL CERTIFIED jobs 1 nodes 57 leaves 29 time 0s
+T = -532356104721386925147158010951/500000000000000000000000000000 ~ -1.064712209442774  T - T5 = 7e-07
+{"certified": true, "nodes": 75, "leaves": 38, "anchored_leaves": 8, "max_depth": 12, "tree_symbols": 75, "job": "sup:v", "seconds": 0.0}
+ALL CERTIFIED jobs 1 nodes 75 leaves 38 time 0s

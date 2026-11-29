@@ -53,6 +53,17 @@ capacity $\Theta(G \boxtimes H)$ under the same threshold on both factors.
   for every graph $H$.
 - **Sharp bound at capacity two:** By Bohman and Holzman's odd-cycle-complement theorem, $\Theta(G)\leq 2$ holds exactly when $G^c$ is bipartite. Thus for $\Theta(G),\Theta(H)\leq 2$ the disjoint union has capacity at most $4$, attained by two edgeless two-vertex graphs. More generally, if one nonempty factor has capacity at most two, the disjoint union is additive and the strong product is multiplicative with any nonempty second factor. The proof is in the Attempts section.
 - **General bounded-capacity question:** The case $C=3$ and the existence of a uniform bound for every $C$ remain open.
+- **Provenance and later work (checked 2026-11-28):**
+  - Alon, Combinatorica 18 (1998), §5, verbatim: "The problem of estimating the maximum possible
+    value of the capacity of the disjoint union of two graphs $G$ and $H$ each of which has
+    capacity at most $k$ is another intriguing open problem. By Theorem 1.1, this maximum is at
+    least $k^{\Omega(\log k/\log\log k)}$, but at the moment we are not even able to show that it
+    is upper bounded by any function of $k$." The frozen `Statement` is exactly this.
+  - Schrijver, arXiv:2204.06853 (2022), gives an elementary proof that
+    $\Theta(G \sqcup H) > \Theta(G)+\Theta(H)$ iff $\Theta(G\boxtimes H) > \Theta(G)\Theta(H)$.
+    Wigderson–Zuiddam proved the same independently.
+  - Keevash–Long, arXiv:1603.03616, answer negatively a different question from the same §5,
+    on normalized capacity.
 
 ## References
 

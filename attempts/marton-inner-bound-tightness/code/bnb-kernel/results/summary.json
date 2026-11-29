@@ -1,0 +1,400 @@
+{
+ "schemeK_midpoint": {
+  "T": "-532356104721386925147158010951/500000000000000000000000000000",
+  "jobs": 20,
+  "nodes": 1618262,
+  "leaves": 809141,
+  "anchored_leaves": 0,
+  "results": [
+   {
+    "certified": true,
+    "nodes": 418265,
+    "leaves": 209133,
+    "max_depth": 52,
+    "tree_bits": 418265,
+    "job": "map:0120",
+    "seconds": 82.5
+   },
+   {
+    "certified": true,
+    "nodes": 391971,
+    "leaves": 195986,
+    "max_depth": 47,
+    "tree_bits": 391971,
+    "job": "map:0211",
+    "seconds": 76.8
+   },
+   {
+    "certified": true,
+    "nodes": 357647,
+    "leaves": 178824,
+    "max_depth": 47,
+    "tree_bits": 357647,
+    "job": "map:0212",
+    "seconds": 63.9
+   },
+   {
+    "certified": true,
+    "nodes": 56579,
+    "leaves": 28290,
+    "max_depth": 52,
+    "tree_bits": 56579,
+    "job": "map:0220",
+    "seconds": 10.6
+   },
+   {
+    "certified": true,
+    "nodes": 52639,
+    "leaves": 26320,
+    "max_depth": 49,
+    "tree_bits": 52639,
+    "job": "map:0110",
+    "seconds": 10.5
+   },
+   {
+    "certified": true,
+    "nodes": 49737,
+    "leaves": 24869,
+    "max_depth": 46,
+    "tree_bits": 49737,
+    "job": "map:0012",
+    "seconds": 10.0
+   },
+   {
+    "certified": true,
+    "nodes": 46241,
+    "leaves": 23121,
+    "max_depth": 51,
+    "tree_bits": 46241,
+    "job": "map:0001",
+    "seconds": 9.1
+   },
+   {
+    "certified": true,
+    "nodes": 43949,
+    "leaves": 21975,
+    "max_depth": 47,
+    "tree_bits": 43949,
+    "job": "map:0222",
+    "seconds": 8.0
+   },
+   {
+    "certified": true,
+    "nodes": 41685,
+    "leaves": 20843,
+    "max_depth": 52,
+    "tree_bits": 41685,
+    "job": "map:0002",
+    "seconds": 8.1
+   },
+   {
+    "certified": true,
+    "nodes": 38421,
+    "leaves": 19211,
+    "max_depth": 47,
+    "tree_bits": 38421,
+    "job": "map:0221",
+    "seconds": 6.3
+   },
+   {
+    "certified": true,
+    "nodes": 37573,
+    "leaves": 18787,
+    "max_depth": 46,
+    "tree_bits": 37573,
+    "job": "map:0111",
+    "seconds": 7.2
+   },
+   {
+    "certified": true,
+    "nodes": 32909,
+    "leaves": 16455,
+    "max_depth": 46,
+    "tree_bits": 32909,
+    "job": "map:0112",
+    "seconds": 6.1
+   },
+   {
+    "certified": true,
+    "nodes": 31997,
+    "leaves": 15999,
+    "max_depth": 51,
+    "tree_bits": 31997,
+    "job": "map:0102",
+    "seconds": 6.9
+   },
+   {
+    "certified": true,
+    "nodes": 4535,
+    "leaves": 2268,
+    "max_depth": 25,
+    "tree_bits": 4535,
+    "job": "map:0122",
+    "seconds": 0.8
+   },
+   {
+    "certified": true,
+    "nodes": 4019,
+    "leaves": 2010,
+    "max_depth": 25,
+    "tree_bits": 4019,
+    "job": "map:0121",
+    "seconds": 0.7
+   },
+   {
+    "certified": true,
+    "nodes": 3791,
+    "leaves": 1896,
+    "max_depth": 25,
+    "tree_bits": 3791,
+    "job": "map:1112",
+    "seconds": 0.5
+   },
+   {
+    "certified": true,
+    "nodes": 3469,
+    "leaves": 1735,
+    "max_depth": 24,
+    "tree_bits": 3469,
+    "job": "map:1222",
+    "seconds": 0.5
+   },
+   {
+    "certified": true,
+    "nodes": 2615,
+    "leaves": 1308,
+    "max_depth": 24,
+    "tree_bits": 2615,
+    "job": "map:1221",
+    "seconds": 0.4
+   },
+   {
+    "certified": true,
+    "nodes": 113,
+    "leaves": 57,
+    "max_depth": 13,
+    "tree_bits": 113,
+    "job": "sup:v",
+    "seconds": 0.0
+   },
+   {
+    "certified": true,
+    "nodes": 107,
+    "leaves": 54,
+    "max_depth": 11,
+    "tree_bits": 107,
+    "job": "sup:u",
+    "seconds": 0.0
+   }
+  ]
+ },
+ "schemeK_fw_anchors": {
+  "T": "-532356104721386925147158010951/500000000000000000000000000000",
+  "jobs": 20,
+  "nodes": 547108,
+  "leaves": 273564,
+  "anchored_leaves": 157198,
+  "results": [
+   {
+    "certified": true,
+    "nodes": 159195,
+    "leaves": 79598,
+    "anchored_leaves": 53042,
+    "max_depth": 49,
+    "tree_symbols": 159195,
+    "job": "map:0120",
+    "seconds": 62.8
+   },
+   {
+    "certified": true,
+    "nodes": 110559,
+    "leaves": 55280,
+    "anchored_leaves": 33272,
+    "max_depth": 44,
+    "tree_symbols": 110559,
+    "job": "map:0211",
+    "seconds": 42.1
+   },
+   {
+    "certified": true,
+    "nodes": 105333,
+    "leaves": 52667,
+    "anchored_leaves": 30712,
+    "max_depth": 44,
+    "tree_symbols": 105333,
+    "job": "map:0212",
+    "seconds": 37.5
+   },
+   {
+    "certified": true,
+    "nodes": 22333,
+    "leaves": 11167,
+    "anchored_leaves": 4258,
+    "max_depth": 48,
+    "tree_symbols": 22333,
+    "job": "map:0220",
+    "seconds": 7.3
+   },
+   {
+    "certified": true,
+    "nodes": 21345,
+    "leaves": 10673,
+    "anchored_leaves": 4133,
+    "max_depth": 47,
+    "tree_symbols": 21345,
+    "job": "map:0110",
+    "seconds": 7.0
+   },
+   {
+    "certified": true,
+    "nodes": 19769,
+    "leaves": 9885,
+    "anchored_leaves": 4649,
+    "max_depth": 47,
+    "tree_symbols": 19769,
+    "job": "map:0001",
+    "seconds": 7.0
+   },
+   {
+    "certified": true,
+    "nodes": 18569,
+    "leaves": 9285,
+    "anchored_leaves": 4234,
+    "max_depth": 48,
+    "tree_symbols": 18569,
+    "job": "map:0002",
+    "seconds": 6.6
+   },
+   {
+    "certified": true,
+    "nodes": 15771,
+    "leaves": 7886,
+    "anchored_leaves": 4688,
+    "max_depth": 43,
+    "tree_symbols": 15771,
+    "job": "map:0012",
+    "seconds": 5.6
+   },
+   {
+    "certified": true,
+    "nodes": 15331,
+    "leaves": 7666,
+    "anchored_leaves": 3658,
+    "max_depth": 42,
+    "tree_symbols": 15331,
+    "job": "map:0222",
+    "seconds": 5.8
+   },
+   {
+    "certified": true,
+    "nodes": 15031,
+    "leaves": 7516,
+    "anchored_leaves": 3484,
+    "max_depth": 44,
+    "tree_symbols": 15031,
+    "job": "map:0111",
+    "seconds": 5.1
+   },
+   {
+    "certified": true,
+    "nodes": 13595,
+    "leaves": 6798,
+    "anchored_leaves": 3133,
+    "max_depth": 47,
+    "tree_symbols": 13595,
+    "job": "map:0102",
+    "seconds": 4.9
+   },
+   {
+    "certified": true,
+    "nodes": 11677,
+    "leaves": 5839,
+    "anchored_leaves": 3147,
+    "max_depth": 40,
+    "tree_symbols": 11677,
+    "job": "map:0221",
+    "seconds": 4.3
+   },
+   {
+    "certified": true,
+    "nodes": 9995,
+    "leaves": 4998,
+    "anchored_leaves": 2745,
+    "max_depth": 42,
+    "tree_symbols": 9995,
+    "job": "map:0112",
+    "seconds": 3.7
+   },
+   {
+    "certified": true,
+    "nodes": 2123,
+    "leaves": 1062,
+    "anchored_leaves": 534,
+    "max_depth": 22,
+    "tree_symbols": 2123,
+    "job": "map:0122",
+    "seconds": 0.7
+   },
+   {
+    "certified": true,
+    "nodes": 1923,
+    "leaves": 962,
+    "anchored_leaves": 464,
+    "max_depth": 22,
+    "tree_symbols": 1923,
+    "job": "map:0121",
+    "seconds": 0.6
+   },
+   {
+    "certified": true,
+    "nodes": 1909,
+    "leaves": 955,
+    "anchored_leaves": 418,
+    "max_depth": 22,
+    "tree_symbols": 1909,
+    "job": "map:1112",
+    "seconds": 0.6
+   },
+   {
+    "certified": true,
+    "nodes": 1573,
+    "leaves": 787,
+    "anchored_leaves": 382,
+    "max_depth": 22,
+    "tree_symbols": 1573,
+    "job": "map:1222",
+    "seconds": 0.5
+   },
+   {
+    "certified": true,
+    "nodes": 945,
+    "leaves": 473,
+    "anchored_leaves": 228,
+    "max_depth": 21,
+    "tree_symbols": 945,
+    "job": "map:1221",
+    "seconds": 0.3
+   },
+   {
+    "certified": true,
+    "nodes": 75,
+    "leaves": 38,
+    "anchored_leaves": 8,
+    "max_depth": 12,
+    "tree_symbols": 75,
+    "job": "sup:v",
+    "seconds": 0.0
+   },
+   {
+    "certified": true,
+    "nodes": 57,
+    "leaves": 29,
+    "anchored_leaves": 9,
+    "max_depth": 8,
+    "tree_symbols": 57,
+    "job": "sup:u",
+    "seconds": 0.0
+   }
+  ]
+ }
+}

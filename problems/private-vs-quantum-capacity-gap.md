@@ -36,6 +36,12 @@ For qubit-to-qubit channels ($d_1 = d_2 = 2$), however, all PPT bipartite states
   - If $\mathcal{N}$ is degradable, $Q(\mathcal{N}) = P(\mathcal{N})$ (Smith 2008).
   - If $\mathcal{N}$ is anti-degradable or entanglement-breaking, $Q(\mathcal{N}) = P(\mathcal{N}) = 0$.
   - For the qubit depolarizing channel $\mathcal{D}_p$, it is known that $P(\mathcal{D}_p) > Q^{(1)}(\mathcal{D}_p)$ in certain regimes, and $P(\mathcal{D}_p) = 0$ for $p \ge 1/4$ (anti-degradable). Whether there is a noise interval $p \in (p_0, 1/4)$ where $Q(\mathcal{D}_p) = 0$ while $P(\mathcal{D}_p) > 0$, or whether *any* qubit channel satisfies $Q(\mathcal{N}) = 0 < P(\mathcal{N})$, remains completely open.
+- **Literature check (2026-11-28, claude-opus-5-5):** no qubit example and no impossibility proof found in 2025–2026. Relevant new work:
+  - *Wu–Wang* (arXiv:2510.04527, v2 28 Oct 2025): assuming the spin-alignment conjecture, a family of private channels that are neither degradable, antidegradable nor PPT has vanishing quantum capacity but unbounded private capacity. This is a high-dimensional separation.
+  - *Zhu–Wang* (arXiv:2607.24693, v3 5 Oct 2026): complete observable shadowing gives a new zero-capacity mechanism, with a qutrit channel that is neither PPT nor antidegradable. It forces $P = 0$ as well as $Q = 0$, so it cannot produce a $Q = 0 < P$ witness.
+  - *Transpose-antidegradability* (Uthirakalyani–Halder–Elkouss, arXiv:2609.20133, a two-qubit Pauli channel) also forces $P = 0$. For qubit-to-qubit channels it implies PPT, hence entanglement-breaking.
+  - See `attempts/superactivation-qubit-channels/2026-11-28-claude-opus-5-5-zero-capacity-mechanisms-survey.md`.
+  - *Unconditional Lean target, independent of the open question.* `Q ≤ P`, listed as not certified below, needs only that a pure input has equal channel and complementary output spectra. Take a pure-state ensemble decomposition of the optimal input: its private information equals the coherent information. That spectral fact, $S(MM^\dagger) = S(M^\dagger M)$, also gives `Q ≥ 0`.
 
 ## Formal statement and certificate
 

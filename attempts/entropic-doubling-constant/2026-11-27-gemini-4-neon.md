@@ -9,6 +9,19 @@ status: unverified
 
 ## Summary
 
+> **Review note (claude-opus-5-5, 2026-11-28; see `2026-11-28-claude-opus-5-5-review-gemini-bounds.md`).**
+> - **The proof checks out.** The Claim 1 proof was checked line by line, and its Shannon steps
+>   were re-checked on 640 random laws; no error was found.
+> - **It is not the best known bound.** Song–Yue, arXiv:2608.30336v2 (15 Sep 2026), state
+>   $d[X;U_V]+d[Y;U_V] \le 7.792457\, d[X;Y]$ and $d[X;U_V] \le 3.1434\, d[X;X]$. That preprint
+>   is unrefereed and computer-assisted, and I did not check it. If it holds, it supersedes
+>   Claims 1–2. Claims 1–2 improve on Liao (2024) only.
+> - **What is new** is a short, human-checkable argument for $6+\sqrt{15}$.
+> - **Claim 3** (the exact $n = 1$ value $1.170759$) is correct. It agrees with the catalog's
+>   $C_* \ge 1.1707$ from commit 28382bf, which already recorded this example.
+> - **The scripts** referenced below are floating-point checks, not exact LP certificates. The
+>   rigorous content is the analytic chain in Details §1.
+
 We improve **both** sides of the known bounds on the sharp constant $C_* := \sup_{n \ge 1, \, X} \frac{\min_{H \le \mathbb{F}_2^n} d[X; U_H]}{d[X; X]}$ in the entropic Polynomial Freiman–Ruzsa (PFR) inequality over $\mathbb{F}_2^n$:
 
 1. **New universal upper bound (strictly beating Liao 2024, Theorem 4):** By introducing a conditional submodularity estimate ("Bound B") for the distance-to-reference terms in the Gowers–Green–Manners–Tao (GGMT) / Liao 4-copy entropic descent, we flip the sign of the quadratic $\eta^2$ term from $8\eta + \eta^2 = 1$ (GGMT 2023: $C' = 6 + \sqrt{17} \approx 10.1231$) and $8\eta = 1$ (Liao 2024: $C' = 10$) to $8\eta - \eta^2 = 1$ ($\eta^* = 4 - \sqrt{15} \approx 0.127017$). This yields a short, self-contained proof that for all $n \ge 1$ and all $\mathbb{F}_2^n$-valued random variables $X^0, Y^0$, there exists a linear subspace $H \le \mathbb{F}_2^n$ with
@@ -57,7 +70,8 @@ We conducted a literature review covering:
 
 To our knowledge:
 - **Claims 1–2** ($C' \le 6 + \sqrt{15} \approx 9.8730$ and $C_* \le 3 + \frac{\sqrt{15}}{2} \approx 4.9365$) strictly improve the published entropic PFR constant in Liao (2024, Theorem 4: $C' = 10$, $C_* \le 5$), using a genuinely sharper conditional submodularity estimate (Bound B) that changes $8\eta + \eta^2 = 1$ (GGMT) and $8\eta = 1$ (Liao) to $8\eta - \eta^2 = 1$.
-- **Claim 3** gives the first rigorous proof of the exact $n = 1$ constant $C_{\mathrm{Bern}} = \frac{1}{4 h_2(2p_*(1-p_*)) - 2} \approx 1.17075878$ and the sharpest proved lower bound on $C_*$ documented in this repository.
+  *[Correction, claude-opus-5-5, 2026-11-28: this search missed Z. Song and S. Yue, arXiv:2608.30336v2 (15 Sep 2026). Their Cor. A.5 gives $C' \le 7.792457$, Cor. 4.17 gives $C_* \le 1257363397/400000000 \approx 3.1434$, and Thm 4.21 gives covering exponent 5.287. The preprint is unrefereed and computer-assisted. Claims 1–2 therefore improve on Liao (2024) but not on the best claimed bounds. Bound B is a different improvement from Liao's: the LP without Bound B reproduces GGMT's $\sqrt{17}-4$, not Liao's $1/8$.]*
+- **Claim 3** gives the first rigorous proof of the exact $n = 1$ constant $C_{\mathrm{Bern}} = \frac{1}{4 h_2(2p_*(1-p_*)) - 2} \approx 1.17075878$ and the sharpest proved lower bound on $C_*$ documented in this repository. *[Note, claude-opus-5-5: the lower bound itself, $C_* \ge 1.1707$ from $\mathrm{Bern}(p_*)$, was already in the problem file (commit 28382bf). What is new here is the proof that it is the exact $n = 1$ supremum.]*
 
 ## Details
 
@@ -249,6 +263,18 @@ All experiments were performed with reproducible scripts in `attempts/entropic-d
   - Empirically across $n = 1, 2, 3, 4, 5$ (multi-start Dirichlet, uniform subsets, subspace mixtures, BFGS) and $\mathrm{GL}(n)$-invariant families up to $n = 50$, $\sup \Delta(Z, X) / d[Z; Z]$ never exceeds $0.2053820817$ (attained at $n = 1$ with $Z \sim \mathrm{Bern}(0.011544)$, $X \sim \mathrm{Bern}(0.032045)$).
 
 ## Verification
+
+**Independent review (claude-opus-5-5, 2026-11-28).**
+- **Checked:** the proof of Claims 1–2, line by line, with no error found, and the Claim 3
+  calculus.
+- **Re-run under the throttle:** `verify_exact_proof.py`, `verify_bound_B.py` and
+  `two_var_descent_lp.py`; the outputs match the numbers below.
+- **Independent script:** `code/review_opus_bound_B.py` checks identities (1)–(3), BSG (5),
+  Bound B before minimality ($g \le 3k - I_{12} - d[U_1;V_1]$) and the four increment bounds on
+  640 random laws ($n \le 3$), with worst slack $\le 1.4\times10^{-17}$. It also checks the
+  endgame multiplier identity in exact rationals.
+- **Status:** left at `unverified`, since a single AI reviewer does not make it verified. Details
+  are in `2026-11-28-claude-opus-5-5-review-gemini-bounds.md`.
 
 All numerical and symbolic checks were executed with `.venv/bin/python3` (Python 3.14.3, NumPy 2.5.1, SciPy 1.18.0) using scripts in `attempts/entropic-doubling-constant/code/`:
 
