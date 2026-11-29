@@ -39,6 +39,11 @@ In their 2014 paper introducing the most-informative Boolean function conjecture
 - **Unrestricted output cardinality vs. $q$-ary output:** When $f : \{0,1\}^n \to \{0, \dots, M-1\}$ has $M > 2$ outputs on the binary hypercube, the natural lexicographic/subcube generalization is subtle and closely linked to the edge-isoperimetric inequality and the Anantharam–Gohari–Kamath–Nair hypercontractivity framework.
 - **Balanced vs. unbalanced $q$-ary functions:** For $q \ge 3$, even the balanced case (where $f(X)$ is uniform on $\{0, \dots, q-1\}$) remains open for general $\alpha \in (0, 1 - 1/q)$ and $n \ge 2$.
 
+- **Ternary two-coordinate case:** For $q=3$ and $n=2$, a continuum certificate
+  proves that dictators are the only maximizers for every $0<\alpha<2/3$.
+  It combines exact enumeration and interval arithmetic with endpoint estimates.
+  See the ternary two-coordinate attempt for the proof and verifier.
+
 ## Formal statement and certificate
 
 **Provenance check (2026-11-28): posing unverified.**
