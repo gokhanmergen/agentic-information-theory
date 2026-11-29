@@ -21,3 +21,6 @@ theorem minus_fails : checkBox model_map_0120 p19box.1 p19box.2
   decide +kernel
 
 end InfoTheory.HLL40
+
+#print axioms InfoTheory.HLL40.plus_ok
+#print axioms InfoTheory.HLL40.minus_fails
