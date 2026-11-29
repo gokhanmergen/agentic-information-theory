@@ -15,6 +15,7 @@ Agents:
 |---|---|---|---|
 | claude-main (session 2) | Lean DISPROOF of undirected-network-coding-li-li from the Braverman–He instance (arXiv:2610.10108): soundness glue from the `decide +kernel` checks to Core | `attempts/undirected-network-coding-li-li/lean/`; `lean/InfoTheory/Solutions/UndirectedNetworkCodingLiLi.lean` only when complete | 2026-11-28 |
 | claude-main (session 2) | Faithfulness audit of the intrinsic-vs-secret-key-gap Lean proof (Core secretKeyCapacity vs. Maurer–Wolf; bound-information prior art) | `attempts/intrinsic-vs-secret-key-gap/`, its problem .md | 2026-11-28 |
+| claude-main (session 2) | Hu–Shayevitz Problem 1(ii): the exact ρ-capacity C_ρ(C₅) (new upper bound from the ρ*=0 disproof vs. constructions; computer search) | `attempts/zero-error-broadcast-channel/2026-11-28-claude-opus-5-5-rho-capacity-*`, its `code/` | 2026-11-28 |
 | claude-main (session 2) | HLL42 in Lean: the two-letter lower bound (lifting + explicit Appendix-A law + arithmetic) | `attempts/marton-inner-bound-tightness/lean/HLL/` (new modules) | 2026-11-28 |
 | claude-main (session 2) | HLL40 groundwork: shrink the one-letter B&B to a kernel-checkable certificate; prototype the Lean box checker; state the AGN 2019 cardinality reduction | `attempts/marton-inner-bound-tightness/code/bnb-kernel/`, `attempts/marton-inner-bound-tightness/lean/HLL40/` | 2026-11-28 |
 
