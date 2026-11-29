@@ -16,10 +16,10 @@ REPO=$(cd "$HERE/../../.." && pwd)
 OUT=${HLL_BUILD_DIR:-$HERE/.build}
 mkdir -p "$OUT/HLL"
 cd "$REPO/lean"
-for m in Blocking MartonGlue Channel Reduction LiftTools LogBounds BaseTable BaseLaw; do
+for m in Blocking MartonGlue Channel Reduction LiftTools Lifting LogBounds BaseTable BaseLaw; do
   echo "== HLL.$m"
   lake env sh -c "LEAN_PATH=\$LEAN_PATH:$OUT lean -R $HERE -o $OUT/HLL/$m.olean -i $OUT/HLL/$m.ilean $HERE/HLL/$m.lean"
 done
 echo "== leanchecker (all modules)"
-lake env sh -c "LEAN_PATH=\$LEAN_PATH:$OUT leanchecker HLL.Blocking HLL.MartonGlue HLL.Channel HLL.Reduction HLL.LiftTools HLL.LogBounds HLL.BaseTable HLL.BaseLaw"
+lake env sh -c "LEAN_PATH=\$LEAN_PATH:$OUT leanchecker HLL.Blocking HLL.MartonGlue HLL.Channel HLL.Reduction HLL.LiftTools HLL.Lifting HLL.LogBounds HLL.BaseTable HLL.BaseLaw"
 echo "OK"
