@@ -17,8 +17,8 @@ status: unverified
    for randomized quantizers with $Z-X-Y$ a Markov chain.
 2. **[proved]** At every admissible noise value, a quantizer with $m$
    used labels is strictly worse than a coordinate projection if
-   $q\ge3m$. For $m=2,3,4$, the respective sufficient thresholds
-   improve to $q\ge3,5,8$.
+   $q\ge3m$. The sufficient alphabet sizes for $m=2,\ldots,7$ are
+   $3,4,5,7,8,9$, respectively.
 
 ## Contraction in relative entropy
 
@@ -142,6 +142,84 @@ These comparisons are strict for $0<\rho<1$.
 
 The comparison is with the catalog expression in nats. Dividing
 both sides by $\ln2$ gives the same conclusion in bits.
+
+## Sharper finite thresholds
+
+Let $C_q(x)=[\phi(1+ax)+a\phi(1-x)]/q$ as above with $a=q-1$,
+and put $G_q(x)=C_q(x)/x^2$, with $G_q(0)=a/2$ by continuity.
+For the listed finite pairs $(q,m)$ the verifier establishes
+$$
+(\ln m)G_q(\rho t)<G_q(\rho)G_q(t)
+\quad\text{for all }(\rho,t)\in[0,1]^2 .
+$$
+This implies that the continuous function
+$\rho^2G_q(\rho t)/G_q(t)$ has a maximum $\lambda$ over
+$t\in[0,1]$ strictly below $C_q(\rho)/\ln m$ for each
+$0<\rho<1$. Its value at $t=0$ is $\rho^2$, so
+$\lambda\ge\rho^2$.
+
+To see why this bounds one-coordinate relative entropy for
+every input law, set
+$\psi(d)=\phi(1+\rho d)-\lambda\phi(1+d)$.
+On $-1<d<q-1$, the sign of $\psi''(d)$ is the sign of
+$$
+(\rho^2-\lambda)+(\rho^2-\lambda\rho)d .
+$$
+This expression is negative at $d=-1$ and nonpositive at $d=0$.
+Thus $\psi$ is concave on an initial segment containing zero,
+with a possible strictly convex terminal segment. Maximize
+$\sum_i\psi(d_i)$ subject to $-1\le d_i\le q-1$ and $\sum_i d_i=0$.
+A maximizer cannot have two entries in the strictly convex
+segment. Both would be interior to the upper bound $q-1$,
+since one entry equal to $q-1$ forces all others to be $-1$.
+Transferring a small amount between two such entries would
+strictly increase the sum in at least one direction.
+If all entries are in the concave segment, Jensen bounds the
+sum by $q\psi(0)=0$. Otherwise put $d$ for the single larger
+entry. Jensen bounds the sum of the remaining terms by their
+value when all their arguments equal $-d/(q-1)$.
+Setting $t=d/(q-1)$ yields a total at most
+$q[C_q(\rho t)-\lambda C_q(t)]\le0$ by the choice of $\lambda$.
+Hence $\lambda$ is a valid contraction coefficient for uniform
+reference. Tensorization as above gives
+$I(Z;Y)\le\lambda\ln m<C_q(\rho)$.
+
+To verify the bivariate inequality, note that
+$$
+G_q(x)=\int_0^1(1-u)C_q''(ux)\,du,\qquad
+C_q''(x)=\frac{a}{q}\left(\frac1{1-x}+\frac{a}{1+ax}\right).
+$$
+Thus $G_q$ is convex on $[0,1]$, using continuity at the right
+endpoint. On a dyadic rectangle the verifier bounds
+$G_q(\rho)$ and $G_q(t)$ below using support lines at the
+midpoints, and bounds $G_q(\rho t)$ above at the endpoints of
+the product interval. It bisects unverified rectangles and
+uses integer enclosures throughout. The exact rectangle
+checks and the analytic tails cover the following ranges.
+
+| Used labels $m$ | Alphabets checked by the rectangle verifier | Analytic range |
+| ---: | --- | --- |
+| 3 | $4,5$ | $q\ge6$ |
+| 4 | $5,6,7,8$ | $q\ge9$ |
+| 5 | $7,8,9,10$ | $q\ge11$ |
+| 6 | $8,\ldots,13$ | $q\ge14$ |
+| 7 | $9,\ldots,15$ | $q\ge16$ |
+
+For each analytic tail the verifier checks at the first $q$ that
+$\phi(q)/(q-1)>\ln m$ and $(q-1)/2>\ln m$. Both inequalities
+persist by monotonicity. The two-label threshold is proved
+analytically above.
+
+Run from the repository root.
+
+    python3 attempts/courtade-kumar-qary/code/verify_small_output_contraction.py
+
+## Limitation of the capacity-ratio argument
+
+At $q=6$, $m=5$, and $\rho=t=1/2$, the verifier obtains
+$(\ln5)C_6(1/4)>C_6(1/2)^2$ by exact enclosures. Thus this
+particular uniform-reference contraction comparison fails for
+that pair.
 
 ## Related work
 
