@@ -1,5 +1,5 @@
 import InfoTheory.Problems.ZeroErrorSourceCodingSideInfo
-import InfoTheory.Known
+import InfoTheory.Known.ZeroError
 
 /-!
 # Certificate for `InfoTheory.Problems.ZeroErrorSourceCodingSideInfo`
@@ -20,18 +20,181 @@ zero-error side-information rate `witsenhausenRate (graphOfCode n code)` to with
   — for the exact graphs of `Statement`: every target lies in `[0, log₂ n]`, and the
   bitmask `0` gives target `0`; the targets are genuine reals, not junk.
 
+* `log2_card_div_capacity_le_witsenhausenRate`, `log2_card_div_theta_le_witsenhausenRate` —
+  the lower bounds `log₂(|V| / Θ(G)) ≤ R₀(G)` and `log₂(|V| / ϑ(G)) ≤ R₀(G)` for each
+  nonempty vertex set.
+* `cycle5EvenColor_proper`, `cycle5EvenColor_optimal`, `witsenhausenRate_cycle5` —
+  the exact even-block palette size `5^k` for `2k` symbols and the rate `log₂ √5`.
+
 ## Not certified
-* The Lovász-theta / Shannon-capacity bounds `log₂(n/Θ(G)) ≤ R₀(G)` and `R₀(C₅) = log₂ √5`
-  (need the strong-product/complement duality; not attempted).
+
 * Upper semicomputability of `R₀` (it is an infimum of computable quantities): requires
   formalizing register-machine programs for chromatic numbers of strong powers.
 -/
 
-open scoped BigOperators
+open scoped BigOperators InfoTheory.Known
 
 namespace InfoTheory.Known.Certificates.ZeroErrorSourceCodingSideInfo
 
 open InfoTheory InfoTheory.Problems.ZeroErrorSourceCodingSideInfo
+
+private abbrev rateSet {V : Type*} (G : SimpleGraph V) : Set ℝ :=
+  { r | ∃ (k m : ℕ) (c : (Fin k → V) → Fin m), 0 < k ∧ 0 < m ∧
+    (∀ x y, (strongPower G k).Adj x y → c x ≠ c y) ∧ r = log2 (m : ℝ) / (k : ℝ) }
+
+private theorem rateSet_bddBelow {V : Type*} (G : SimpleGraph V) : BddBelow (rateSet G) := by
+  refine ⟨0, ?_⟩
+  rintro r ⟨k, m, _, _, hm, _, rfl⟩
+  unfold log2
+  exact div_nonneg (div_nonneg (Real.log_nonneg (by exact_mod_cast hm))
+    (Real.log_pos one_lt_two).le) (Nat.cast_nonneg k)
+
+private theorem rateSet_nonempty {V : Type*} [Fintype V] [Nonempty V] (G : SimpleGraph V) :
+    (rateSet G).Nonempty := by
+  refine ⟨_, 1, Fintype.card V, fun x => Fintype.equivFin V (x 0),
+    one_pos, Fintype.card_pos, fun x y h he => h.1 ?_, rfl⟩
+  funext i
+  rw [Fin.fin_one_eq_zero i]
+  exact (Fintype.equivFin V).injective he
+
+/-- Every coloring of a strong power gives an upper bound on the asymptotic rate. -/
+theorem witsenhausenRate_le_of_power_coloring {V : Type*} [Fintype V] (G : SimpleGraph V)
+    {k m : ℕ} (hk : 0 < k) (hm : 0 < m) (c : (Fin k → V) → Fin m)
+    (hc : ∀ x y, (strongPower G k).Adj x y → c x ≠ c y) :
+    witsenhausenRate G ≤ log2 (m : ℝ) / (k : ℝ) :=
+  csInf_le (rateSet_bddBelow G) ⟨k, m, c, hk, hm, hc, rfl⟩
+
+/-- Each color class is an independent set, so the palette size times the independence
+number bounds the size of the vertex set. -/
+theorem card_pow_le_colors_mul_indepNumber {V : Type*} [Fintype V] (G : SimpleGraph V)
+    {k m : ℕ} (c : (Fin k → V) → Fin m)
+    (hc : ∀ x y, (strongPower G k).Adj x y → c x ≠ c y) :
+    Fintype.card V ^ k ≤ m * indepNumber (strongPower G k) := by
+  let fiber (a : Fin m) := Finset.univ.filter (fun x => c x = a)
+  have hindep (a : Fin m) : IsIndepSet (strongPower G k) (fiber a) := by
+    intro x hx y hy hxy
+    simp only [fiber, Finset.mem_filter, Finset.mem_univ, true_and] at hx hy
+    exact hc x y hxy (hx.trans hy.symm)
+  calc
+    Fintype.card V ^ k = (Finset.univ : Finset (Fin k → V)).card := by simp
+    _ = ∑ a : Fin m, (fiber a).card :=
+      Finset.card_eq_sum_card_fiberwise (fun x _ => Finset.mem_univ (c x))
+    _ ≤ ∑ _a : Fin m, indepNumber (strongPower G k) :=
+      Finset.sum_le_sum fun a _ => card_le_indepNumber (hindep a)
+    _ = m * indepNumber (strongPower G k) := by simp
+
+private theorem indepNumber_le_capacity_pow {V : Type*} [Fintype V] (G : SimpleGraph V)
+    {k : ℕ} (hk : 0 < k) :
+    (indepNumber (strongPower G k) : ℝ) ≤ shannonCapacity G ^ k := by
+  have hk' : (0 : ℝ) < k := by exact_mod_cast hk
+  have h := indepNumber_strongPower_rpow_le_shannonCapacity G hk
+  have hp := Real.rpow_le_rpow (Real.rpow_nonneg (Nat.cast_nonneg _) _) h hk'.le
+  rwa [← Real.rpow_mul (Nat.cast_nonneg _), one_div_mul_cancel hk'.ne',
+    Real.rpow_one, Real.rpow_natCast] at hp
+
+private theorem card_pow_le_colors_mul_capacity_pow {V : Type*} [Fintype V] (G : SimpleGraph V)
+    {k m : ℕ} (hk : 0 < k) (c : (Fin k → V) → Fin m)
+    (hc : ∀ x y, (strongPower G k).Adj x y → c x ≠ c y) :
+    (Fintype.card V : ℝ) ^ k ≤ (m : ℝ) * shannonCapacity G ^ k := by
+  have h1 : (Fintype.card V : ℝ) ^ k ≤ (m : ℝ) * indepNumber (strongPower G k) := by
+    exact_mod_cast card_pow_le_colors_mul_indepNumber G c hc
+  exact h1.trans (mul_le_mul_of_nonneg_left (indepNumber_le_capacity_pow G hk) (Nat.cast_nonneg m))
+
+/-- For every nonempty finite graph, log₂(|V| / Θ(G)) is a lower bound on the rate. -/
+theorem log2_card_div_capacity_le_witsenhausenRate
+    {V : Type*} [Fintype V] [Nonempty V] (G : SimpleGraph V) :
+    log2 ((Fintype.card V : ℝ) / shannonCapacity G) ≤ witsenhausenRate G := by
+  refine le_csInf (rateSet_nonempty G) ?_
+  rintro r ⟨k, m, c, hk, hm, hc, rfl⟩
+  have hTheta : 0 < shannonCapacity G := zero_lt_one.trans_le (one_le_shannonCapacity G)
+  have hcard : (0 : ℝ) < Fintype.card V := by exact_mod_cast Fintype.card_pos (α := V)
+  have hk' : (0 : ℝ) < k := by exact_mod_cast hk
+  have hpow : ((Fintype.card V : ℝ) / shannonCapacity G) ^ k ≤ m := by
+    rw [div_pow, div_le_iff₀ (pow_pos hTheta _)]
+    exact card_pow_le_colors_mul_capacity_pow G hk c hc
+  have hlog := Real.log_le_log (pow_pos (div_pos hcard hTheta) _) hpow
+  rw [Real.log_pow] at hlog
+  rw [le_div_iff₀ hk']
+  unfold log2
+  rw [mul_comm _ (k : ℝ), ← mul_div_assoc]
+  exact div_le_div_of_nonneg_right hlog (Real.log_pos one_lt_two).le
+
+/-- The Lovász theta function also bounds the rate via the same color-class argument. -/
+theorem log2_card_div_theta_le_witsenhausenRate
+    {V : Type*} [Fintype V] [Nonempty V] (G : SimpleGraph V) :
+    log2 ((Fintype.card V : ℝ) / lovaszTheta G) ≤ witsenhausenRate G := by
+  have hcap : 0 < shannonCapacity G := zero_lt_one.trans_le (one_le_shannonCapacity G)
+  have htheta := shannonCapacity_le_lovaszTheta G
+  have hnum : (0 : ℝ) < Fintype.card V := by exact_mod_cast Fintype.card_pos (α := V)
+  refine le_trans ?_ (log2_card_div_capacity_le_witsenhausenRate G)
+  unfold log2
+  exact div_le_div_of_nonneg_right
+    (Real.log_le_log (div_pos hnum (hcap.trans_le htheta))
+      (div_le_div_of_nonneg_left hnum.le hcap htheta)) (Real.log_pos one_lt_two).le
+
+/-- A five-coloring of the square of the pentagon, by the residue x₀ + 2 x₁. -/
+def cycle5Color (x : Fin 2 → ZMod 5) : Fin 5 :=
+  ⟨(x 0 + 2 * x 1).val, ZMod.val_lt _⟩
+
+theorem cycle5Color_proper :
+    ∀ x y, (strongPower (cycleGraph 5) 2).Adj x y → cycle5Color x ≠ cycle5Color y := by
+  decide +kernel
+
+private theorem log2_sqrt5 : log2 (Real.sqrt 5) = log2 5 / 2 := by
+  rw [Real.sqrt_eq_rpow, log2, log2, Real.log_rpow (by norm_num : (0 : ℝ) < 5)]
+  ring
+
+theorem witsenhausenRate_cycle5 : witsenhausenRate (cycleGraph 5) = log2 (Real.sqrt 5) := by
+  refine le_antisymm ?_ ?_
+  · rw [log2_sqrt5]
+    exact witsenhausenRate_le_of_power_coloring (cycleGraph 5)
+      (by decide : 0 < 2) (by decide : 0 < 5) cycle5Color cycle5Color_proper
+  · have h := log2_card_div_capacity_le_witsenhausenRate (cycleGraph 5)
+    rw [shannonCapacity_cycle5, ZMod.card] at h
+    have hsqrt : (5 : ℝ) / Real.sqrt 5 = Real.sqrt 5 := by
+      rw [div_eq_iff (Real.sqrt_pos.2 (by norm_num : (0 : ℝ) < 5)).ne']
+      nlinarith [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 5)]
+    simpa only [Nat.cast_ofNat, hsqrt] using h
+
+private def pairBlock {k : ℕ} (x : Fin (k * 2) → ZMod 5) (i : Fin k) (j : Fin 2) : ZMod 5 :=
+  x (finProdFinEquiv (i, j))
+
+/-- Pair the coordinates and apply the square coloring to each pair. -/
+noncomputable def cycle5EvenColor (k : ℕ) (x : Fin (k * 2) → ZMod 5) : Fin (5 ^ k) :=
+  Fintype.equivFinOfCardEq (by simp : Fintype.card (Fin k → Fin 5) = 5 ^ k)
+    (fun i => cycle5Color (pairBlock x i))
+
+theorem cycle5EvenColor_proper (k : ℕ) :
+    ∀ x y, (strongPower (cycleGraph 5) (k * 2)).Adj x y →
+      cycle5EvenColor k x ≠ cycle5EvenColor k y := by
+  intro x y hxy hcolor
+  have hpals : (fun i => cycle5Color (pairBlock x i)) =
+      (fun i => cycle5Color (pairBlock y i)) := (Fintype.equivFinOfCardEq
+        (by simp : Fintype.card (Fin k → Fin 5) = 5 ^ k)).injective hcolor
+  apply hxy.1
+  funext t
+  obtain ⟨⟨i, j⟩, rfl⟩ := finProdFinEquiv.surjective t
+  have hpair : pairBlock x i = pairBlock y i := by
+    by_contra hne
+    exact cycle5Color_proper _ _ ⟨hne, fun j => hxy.2 (finProdFinEquiv (i, j))⟩ (congrFun hpals i)
+  exact congrFun hpair j
+
+/-- Every palette for 2k pentagon symbols has at least 5^k colors. -/
+theorem cycle5EvenColor_optimal {k m : ℕ} (c : (Fin (k * 2) → ZMod 5) → Fin m)
+    (hc : ∀ x y, (strongPower (cycleGraph 5) (k * 2)).Adj x y → c x ≠ c y) : 5 ^ k ≤ m := by
+  cases k with
+  | zero =>
+    exact Nat.succ_le_of_lt (Nat.zero_lt_of_lt (c (fun _ => 0)).isLt)
+  | succ k =>
+    have hk : 0 < (k + 1) * 2 := Nat.mul_pos (Nat.succ_pos _) (by decide)
+    have h := card_pow_le_colors_mul_capacity_pow (cycleGraph 5) hk c hc
+    rw [shannonCapacity_cycle5, ZMod.card] at h
+    push_cast at h
+    have hcapacity : (Real.sqrt 5) ^ ((k + 1) * 2) = (5 : ℝ) ^ (k + 1) := by
+      rw [Nat.mul_comm, pow_mul, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 5)]
+    rw [hcapacity, pow_mul, pow_two] at h
+    have hp : (0 : ℝ) < (5 : ℝ) ^ (k + 1) := by positivity
+    exact_mod_cast (le_of_mul_le_mul_right h hp)
 
 section Witsenhausen
 

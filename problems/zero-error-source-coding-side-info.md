@@ -45,8 +45,8 @@ same multiletter barrier and likewise lacks a general single-letter or computabl
 
 - **Bounds:** For every finite graph $G$ on $n$ vertices,
   $$\max\!\left(\log_2 \omega(G), \; \log_2 \frac{n}{\Theta(G)}\right) \le R_0(G) \le \log_2 \chi_f(G) \le \log_2 \chi(G) ,$$
-  and via Lovász's theta function, $\log_2(n / \vartheta(G)) \le R_0(G)$ when $G$ is
-  vertex-transitive (and $\log_2 \vartheta(\bar{G}) \le R_0(G)$ in general).
+  The inequality $\Theta(G) \le \vartheta(G)$ also gives $\log_2(n / \vartheta(G)) \le R_0(G)$
+  for all nonempty finite graphs. The lower bound $\log_2 \vartheta(\bar{G}) \le R_0(G)$ also holds.
 - **Exact values for special classes:** $R_0(G) = \log_2 \omega(G)$ for perfect graphs;
   $R_0(C_5) = \log_2 \sqrt{5} \approx 1.1610$; exact rates are also known for odd cycles
   whenever $\Theta$ is known (currently only $C_5$).
