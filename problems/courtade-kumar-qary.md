@@ -1,4 +1,4 @@
---
+---
 id: courtade-kumar-qary
 title: The q-ary Courtade–Kumar Most-Informative-Function Conjecture
 status: open

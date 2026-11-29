@@ -1,4 +1,4 @@
-""Exact balanced five-symbol comparison with three coordinates."""
+"""Exact balanced five-symbol comparison with three coordinates."""
 from fractions import Fraction
 from functools import lru_cache
 from itertools import combinations_with_replacement, product
