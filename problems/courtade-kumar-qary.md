@@ -59,6 +59,12 @@ In their 2014 paper introducing the most-informative Boolean function conjecture
   enumerates fiber profiles using row and column permutations.
   See the six-symbol two-coordinate attempt for the proof and verifier.
 
+- **Seven-symbol two-coordinate case:** For $q=7$ and $n=2$, dictators
+  are the only maximizers for every $0<\alpha<6/7$. A compression valid
+  for every alphabet size reduces individual fiber comparisons to
+  nested rows. See the seven-symbol two-coordinate attempt for the
+  compression proof and exact verifier.
+
 ## Formal statement and certificate
 
 **Provenance check (2026-11-28): posing unverified.**
