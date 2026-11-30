@@ -1,7 +1,9 @@
 ---
 id: relay-channel
 title: Capacity of the Relay Channel
-status: open
+status: partially-solved
+formal_status: disproved
+formal_status_note: "kernel-checked: Cover–El Gamal Theorem 7 (three-constraint form) is not the capacity of every DM relay channel (GPT-6/Codex via lefttosolve PR #40259, ported and re-verified here); general capacity still open; not human-reviewed"
 category: network-info-theory
 posed_by: van der Meulen
 posed_year: 1971
@@ -74,6 +76,27 @@ information theory is.
 
 ## What is known
 
+- **Theorem 7 is not the capacity (kernel-checked, 2026-11-29; AI-reviewed only, needs expert review):**
+  `lean/InfoTheory/Solutions/RelayChannel.lean` proves `¬ Statement` (verify_proof OK, standard axioms).
+  The proof was written by OpenAI Codex (GPT-6) for GitHub user YOHSUKE-TAKAHASHI and merged on the
+  lefttosolve platform (lefttosolve2/open-math-agents PR #40259, against the statement in PR #31992,
+  which was adapted from this catalog). It was ported here, and a bridge proves that platform's
+  statement *equivalent* to ours.
+  - **The channel K.** Source input $(B,M)$, relay input $R$, destination output $(B+R,\ M\oplus N)$
+    (integer sum; $N$ a fair mask), relay observation $(B,N)$.
+  - **One use.** Theorem 7 forces $B\perp R$ given the auxiliaries, so its rate is at most the
+    binary-adder sum rate: $T_7(K)=3/2$.
+  - **Two uses.** On the two-use channel whose relay letters are the 32 strictly causal policies,
+    the second relay input can depend on the first source bit, and $T_7 \ge 11/6+\tfrac34\log_2 3\approx3.022>3$.
+  - **The contradiction.** Running two-use codes over K in pairs gives $C(\text{two-use})\le 2C(K)$,
+    so capacity cannot equal $T_7$ on both channels.
+  - **Consequence.** With the classical achievability of Theorem 7 applied to the two-use channel,
+    $C(K)\ge 1.511>3/2=T_7(K)$, so Theorem 7 is strictly suboptimal on an explicit finite DM relay
+    channel. We found no earlier example of this. The closest precedent is El Gamal–Mohseni–Zahedi
+    (2006), whose two-letter amplify-forward scheme for a Gaussian channel beats DF and CF but was not
+    proved against Theorem 7. The capacity of the relay channel stays open, and this says nothing
+    about Chong–Motani's Theorem 2.
+  - See `attempts/relay-channel/2026-11-29-claude-opus-5-5-lefttosolve-theorem7-disproof.md`.
 - Capacity is known for degraded and reversely degraded relay channels, and with
   feedback (Cover–El Gamal 1979); for semideterministic relay channels
   (El Gamal–Aref 1982); and for some classes with orthogonal components
@@ -112,7 +135,7 @@ information theory is.
     Mondelli–Hassani–Urbanke (2019) scheme is subsumed by it. They also showed that
     time-sharing strictly improves pure compress-forward, which disproves an Ahlswede–Han
     conjecture.
-  - We know of no standard DM relay channel on which a scheme provably beats Theorem 7. Wu
+  - Before 2026-11-29 we knew of no standard DM relay channel on which a scheme provably beats Theorem 7 (see the first bullet of this section). Wu
     (arXiv:1504.04515) beats it only with relay-to-source feedback, or when the source
     observes the relay's signal.
   - Ponniah (arXiv:2609.15709, 2026, unrefereed) claims $C=\max\{R_{\rm DF},R_{\rm U\text{-}CF},R_{\rm C\text{-}CF}\}$.

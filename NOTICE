@@ -13,3 +13,8 @@ Files contributed by Leonard MacEachern are licensed under the MIT License (Lean
 and CC-BY-4.0 (documentation); see licenses/leonard-maceachern/.
 
 See LICENSING.md for which license applies to which part of this repository.
+
+lean/InfoTheory/Solutions/RelayChannelSupport/ is adapted from lefttosolve2/open-math-agents
+(https://github.com/lefttosolve2/open-math-agents, Apache License 2.0): the disproof of PR #40259
+(GitHub user YOHSUKE-TAKAHASHI, written with OpenAI Codex) and the statement of PR #31992
+(GitHub user eltociear). Changes are listed in each file's header.
