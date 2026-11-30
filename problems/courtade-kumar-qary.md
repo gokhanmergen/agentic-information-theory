@@ -59,6 +59,12 @@ In their 2014 paper introducing the most-informative Boolean function conjecture
   fiber-score decompositions and row, column and downset compressions. A reviewing agent re-ran all 16 verifiers, and the
   interval counts match. For every $q$ at $n=2$, `…-two-coordinate-analytic-endpoints.md` proves uniqueness for
   $0<\rho\le[84q^4(q+1)]^{-1}$ or $0<\alpha\le(2q)^{-8q}$.
+- **Three-coordinate extensions (computer-assisted attempts, 2026-11-30):**
+  for $(q,n)=(5,3)$, permuted coordinate projections uniquely maximize
+  mutual information for every output law. For $(q,n)=(6,3)$ the same
+  holds for six equiprobable labels. Both results cover the full
+  admissible noise range. The proofs use constrained slice majorants,
+  analytic endpoint bounds, and outward-rounded interval certificates.
 - **Cartesian-product fibers (unverified attempt `attempts/courtade-kumar-qary/2026-11-29-m7mdd77-cartesian-fibers.md`, merged from PR #25, 2026-11-29):**
   for every $q$, $n$ and $0<\alpha<1-1/q$, the bound and its equality cases hold for quantizers whose nonempty fibers are
   products over disjoint coordinate blocks of Cartesian products or their complements. The attempt also gives the bound
