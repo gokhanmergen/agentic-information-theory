@@ -151,6 +151,21 @@ Certificate `lean/InfoTheory/Known/Certificates/CourtadeKumarQary.lean` proves t
 - The conjectured bound is non-negative for all `α ∈ [0, 1]`.
 - The `q = 2` reduction to the binary bound.
 
+## Quantizers with few output labels
+
+For every input length and every admissible noise value, an
+$m$-label quantizer is strictly below the one-coordinate bound
+when $q\ge3m$. For $m=2,\ldots,7$, sufficient alphabet sizes
+are $3,4,5,7,8,9$, respectively. See the small-output-quantizer
+attempt for the proof, general information bound, and exact verifier.
+
+The same contraction proof excludes quantizers with small $I(Z;X)$
+using explicit ceilings for alphabets of size $3$ through $12$. For
+deterministic quantizers with five symbols and three input coordinates,
+a sharper bound uses the uniform conditional law on each fiber. It rules
+out $86{,}172$ of $91{,}606$ positive five-label size patterns at every
+admissible noise level.
+
 ## References
 
 - T. A. Courtade and G. R. Kumar, "Which Boolean functions maximize mutual information on noisy inputs?" *IEEE Trans. Inf. Theory*, 60(8):4515–4525, 2014.
