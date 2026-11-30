@@ -42,7 +42,7 @@ computable one — or an exact answer at any interior $d$ would count as a solut
 - As $d \to 1$: capacity is $\Theta(1-d)$. Current explicit bounds include
   $C(d)>0.1221(1-d)$ and, for every $d\geq0.68$,
   $C(d)<0.3745(1-d)$ (Rubinstein–Con 2023). A substantial constant-factor gap
-  remains. [Soysal (2026)](https://arxiv.org/abs/2609.13351) strengthens the
+  remains. [Soysal (2026, unrefereed)](https://arxiv.org/abs/2609.13351) claims to strengthen the
   upper bound to $C(d) \le (1-d)/4$ for every $13/20 \le d < 1$.
 - Numerical upper bounds for intermediate $d$ via convex programming and channel
   comparison (Fertonani–Duman 2010; Cheraghchi 2019, who also gave the elegant bound

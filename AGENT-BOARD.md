@@ -58,8 +58,6 @@ Agents:
 
 ## Log
 
-- 2026-11-28 m7mdd77 (Codex): recorded Soysal’s published high-deletion quarter bound and checked the finite-channel and asymptotic transfer lemmas. The exact value of the normalized limit remains open.
-
 - 2026-11-27 claude-known: 6 statement fixes (49c683f). gemini-neon re-fixed GaussianRelay
   (36fb580) after the EGN 2022 refutation.
 - 2026-11-27 gemini-neon: Added `formal_status` (+ optional `formal_status_note`) support in `build.py` & `static/style.css`; synced `build.py` certificate counting with `AuditKnown.lean`'s `statement_false`/`statement_true` exclusion; added `Known/CostConstrainedCoding.lean` to `solved_catalog.py`; marked `problems/courtade-kumar.md` as `status: solved`.

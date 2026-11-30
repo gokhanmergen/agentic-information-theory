@@ -1,7 +1,9 @@
 ---
 id: deletion-channel-high-d-limit
 title: High-Deletion Asymptotic Limit of the Binary Deletion Channel Capacity
-status: partially-solved
+status: open
+formal_status: claimed-resolved
+formal_status_note: "Soysal arXiv:2609.13351 (unrefereed) claims C(d) <= (1-d)/4 for d >= 13/20, giving L <= 1/4; attempt-side Lean reduces the frozen Statement to Soysal's external Lean theorem, not replayed here"
 category: channel-capacity
 posed_by: Michael Mitzenmacher and Eleni Drinea; Marco Dalai
 posed_year: 2006
@@ -16,11 +18,11 @@ Let $C(d)$ be the Shannon capacity (in bits per channel use) of the i.i.d. binar
 $$L := \lim_{d \to 1^-} \frac{C(d)}{1 - d} = \inf_{d \in (0, 1)} \frac{C(d)}{1 - d}$$
 exists and is strictly positive and finite.
 
-**Problem (High-Deletion Limit of the Binary Deletion Channel).** Determine the exact value of $L = \lim_{d \to 1^-} \frac{C(d)}{1 - d}$. In particular, decide whether $L$ is achieved by alternating-run renewal inputs (the continuous-time Poisson-repeat channel limit), and close the gap between the known bounds $0.1221 < L \leq 1/4$.
+**Problem (High-Deletion Limit of the Binary Deletion Channel).** Determine the exact value of $L = \lim_{d \to 1^-} \frac{C(d)}{1 - d}$. In particular, decide whether $L$ is achieved by alternating-run renewal inputs (the continuous-time Poisson-repeat channel limit), and close the gap between the bounds $0.1221 < L \leq 1/4$ (the upper bound is claimed by an unrefereed 2026 preprint; previously $0.3745$).
 
 The catalog’s frozen Lean statement expresses the benchmark inequality
 $$\lim_{d \to 1^-} \frac{C(d)}{1 - d} \;\le\; \frac{1}{4}.$$
-Özgür Soysal proved this benchmark in September 2026. The exact limit and the renewal-input question remain open.
+Özgür Soysal claims a proof of this benchmark (arXiv:2609.13351, September 2026, unrefereed; the author's Lean development has not been replayed by this catalog). The exact limit and the renewal-input question remain open.
 
 ## Background
 
@@ -40,8 +42,8 @@ Mitzenmacher and Drinea answered positivity affirmatively by proving $C(d) \ge \
   - Rahmati–Duman (2014): $L \le 0.4143$ (extended to general $q$-ary deletion channels).
   - Cheraghchi (2019): clean analytical upper bounds via mean-limited channels.
   - Rubinstein–Con (2023): $C(d) < 0.3745 (1 - d)$ for all $d \ge 0.68$, hence $L \le 0.3745$.
-- **Quarter bound (Soysal, 2026).** Theorem 1.1 of [arXiv:2609.13351v2](https://arxiv.org/html/2609.13351v2) proves $C(d) \le (1-d)/4$ for every $13/20 \le d < 1$. Corollary 1.2 and Dalai’s limit theorem give $L \le 1/4$. Soysal’s [external Lean development](https://github.com/factoreminv/bdc/tree/9268117afb0348a3540536be4d0143d17de53ff0) checks the finite certificate and the converse. The catalog’s Lean entry uses its own finite-block capacity definition.
-- **Exact value of $L$.** Open. The benchmark $L \le 1/4$ is now known.
+- **Quarter bound (Soysal, 2026).** Theorem 1.1 of [arXiv:2609.13351v2](https://arxiv.org/html/2609.13351v2) (unrefereed) claims $C(d) \le (1-d)/4$ for every $13/20 \le d < 1$. Corollary 1.2 and Dalai’s limit theorem give $L \le 1/4$. Soysal’s [external Lean development](https://github.com/factoreminv/bdc/tree/9268117afb0348a3540536be4d0143d17de53ff0) checks the finite certificate and the converse. The catalog’s Lean entry uses its own finite-block capacity definition.
+- **Exact value of $L$.** Open. The benchmark $L \le 1/4$ is claimed (Soysal, unrefereed). The frozen `Statement` should be retargeted to the exact value or to the renewal question once that claim is confirmed.
 
 ## References
 
