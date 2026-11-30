@@ -1,7 +1,9 @@
 ---
 id: finite-state-channel-capacity
 title: Finite-Memory Input Optimality for Indecomposable Finite-State Channels
-status: open
+status: solved
+formal_status: disproved
+formal_status_note: "kernel-checked counterexample (L. MacEachern, PR #10): a 2-state indecomposable FSC where no finite-order Markov input attains capacity; Ising/trapdoor instances still open; not human-reviewed"
 category: channel-capacity
 posed_by: Robert G. Gallager; Haim H. Permuter, Tsachy Weissman, and Andrea J. Goldsmith
 posed_year: 1968
@@ -29,6 +31,15 @@ By contrast, when **noiseless feedback** is available, Permuter, Cuff, Van Roy, 
 
 ## What is known
 
+- **Kernel-checked negative answer (L. MacEachern, PR #10, merged 2026-11-29; AI-reviewed only):**
+  `lean/InfoTheory/Solutions/FiniteStateChannelCapacity.lean` proves `¬ Statement` (verify_proof OK,
+  standard axioms). The witness is an explicit indecomposable 2-state channel with 4 inputs and 6
+  outputs (a control bit resets the state; the payload is erased with probability 1/2 in state 0). The
+  capacity is pinned down by matching block bounds, and every Markov order loses a positive amount.
+  The attempt notes that Marcus–Petersen–Williams (1984, constrained deterministic channel) already
+  implies non-attainment in substance, so the general answer was probably known. Whether finite-order
+  inputs attain capacity for the Ising and trapdoor channels is still open. See
+  `attempts/finite-state-channel-capacity/2026-11-27-leonard-maceachern.md`.
 - **Multi-letter capacity theorem (Gallager, 1968):** For every indecomposable FSC, $C(W) = \lim_{n \to \infty} \frac{1}{n} \max_{P(x^n)} I(X^n; Y^n \mid s_0)$ exists independently of $s_0$ and satisfies $\underline{C}_n \le C(W) \le \overline{C}_n$ with $\overline{C}_n - \underline{C}_n \le \frac{\log_2 |\mathcal{S}|}{n}$.
 - **Density of finite-order Markov sources:** The supremum over all finite-order stationary Markov input processes approaches $C(W)$ as the Markov order $M \to \infty$ (i.e., $\sup_{M \ge 0} C^{(M)}(W) = C(W)$), and generalized Blahut–Arimoto algorithms (Vontobel–Arnold 2001; Kavčić 2001) compute tight lower bounds $C^{(M)}(W)$ for small $M$.
 - **Exact solutions with feedback (Permuter–Cuff–Van Roy–Weissman, 2008; Elishco–Permuter, 2014):** Dynamic programming yields closed-form *feedback* capacities for the Trapdoor channel ($\log_2 \frac{1+\sqrt{5}}{2} \approx 0.6942$ bits), the Ising channel, and several unifilar FSCs, whereas their *non-feedback* capacities remain open.

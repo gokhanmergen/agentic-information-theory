@@ -1,7 +1,9 @@
 ---
 id: two-way-channel-capacity
 title: Capacity Region of Shannon's Discrete Memoryless Two-Way Channel
-status: open
+status: solved
+formal_status: disproved
+formal_status_note: "kernel-checked counterexample (L. MacEachern, PR #12): a two-way channel whose capacity region is not equal to G_k for any finite k; the binary multiplier channel is still open; not human-reviewed"
 category: network-info-theory
 posed_by: Claude E. Shannon
 posed_year: 1961
@@ -55,6 +57,14 @@ is known.
 
 ## What is known
 
+- **Kernel-checked negative answer (L. MacEachern, PR #12, merged 2026-11-29; AI-reviewed only):**
+  `lean/InfoTheory/Solutions/TwoWayChannelCapacity.lean` proves `¬ Statement` (verify_proof OK,
+  standard axioms). The witness is a retuned Dueck channel on alphabets 4/4/8/8. A zero-error
+  pipeline in the style of Weng–Alajaji–Linder Ex. 4 puts $(1,1)$ in the closed capacity region,
+  while every $\mathcal{G}_k$ has sum rate at most $2-\delta/k$. The noise law is obtained by
+  compactness, as a maximizer of $H(AB\mid A)+H(AB\mid B)$. So no finite-letter Shannon inner bound
+  equals the capacity region in general. The capacity of the binary multiplier channel is still open.
+  See `attempts/two-way-channel-capacity/2026-11-27-leonard-maceachern.md`.
 - **Shannon's bounds (1961)**: $\mathcal{G}_1(W) \subseteq \mathcal{C}_{\mathrm{TWC}}(W) \subseteq \mathcal{G}_{\mathrm{out}}(W)$,
   where $\mathcal{G}_{\mathrm{out}}(W)$ allows arbitrary joint distributions $p(x_1, x_2)$.
   Both bounds coincide for several symmetric classes (e.g., additive-noise / modulo-sum

@@ -1,7 +1,9 @@
 ---
 id: zero-error-feedback-variable-length
 title: Constant Additive Overhead for Zero-Error Variable-Length Feedback Coding
-status: open
+status: solved
+formal_status: proved
+formal_status_note: "kernel-checked proof (L. MacEachern, PR #15): log2 M*_f(l,0) >= lC - C0 with C0 = B/C + 4/p; may be folklore; not human-reviewed"
 category: zero-error
 posed_by: Mikhail V. Burnashev; Yury Polyanskiy, H. Vincent Poor, Sergio Verdú
 posed_year: 2011
@@ -56,6 +58,14 @@ overhead is universally achievable with strict zero error remains open.
 
 ## What is known
 
+- **Kernel-checked proof (L. MacEachern, PR #15, merged 2026-11-29; AI-reviewed only):**
+  `lean/InfoTheory/Solutions/ZeroErrorFeedbackVariableLength.lean` proves `Statement` (verify_proof OK,
+  standard axioms). The scheme runs a sequential likelihood-ratio test on a capacity-achieving input
+  law: Wald's identity bounds the data phase by $(\log_2 M + B)/C$ uses, Ville's inequality bounds the
+  expected number of false candidates, and each candidate is confirmed with zero error by the input
+  pair $x_+x_0$ / $x_0x_+$ at a cost of about $2/p$ uses. Compactness then gives a deterministic
+  codebook. The additive overhead is $C_0 = B/C + 4/p$. This sharpens PPV (2011) eq. (133) and may be
+  folklore. See `attempts/zero-error-feedback-variable-length/2026-11-27-leonard-maceachern.md`.
 - **First-order asymptotics:** Whenever $\exists x_1, x_2, y$ with $W(y \mid x_1) > 0$ and
   $W(y \mid x_2) = 0$, the zero-error VLF capacity equals $C(W)$ (Burnashev 1976;
   Polyanskiy–Poor–Verdú 2011); otherwise no zero-error VLF code exists for $M \ge 2$.
@@ -107,9 +117,8 @@ overhead is universally achievable with strict zero error remains open.
   Theorem 9 gives $M_f^*(\ell,0) = 1$ when $C_1 < \infty$. So the literature bound for a
   general channel with a zero transition has a $\sqrt{\ell\log\ell}$ penalty, and $O(1)$ is known
   only for the BEC. That makes the `Statement` a sharpening of PPV (133), which PPV suggest is
-  loose. The `O(log log M)` figure above remains the catalog's own reconstruction. External
-  PR #15 (unmerged, under review elsewhere) claims a Lean proof of the `Statement`. This sweep
-  did not assess it.
+  loose. The `O(log log M)` figure above remains the catalog's own reconstruction. PR #15
+  (merged 2026-11-29) proves the `Statement` in Lean; see the bullet at the top of this section.
 - **Certificate** `lean/InfoTheory/Known/Certificates/ZeroErrorFeedbackVariableLength.lean`:
   `pathProb_nonneg`; `isStopPath_fixed_iff` (fixed-length stopping rules have exactly the
   intended first-stopping paths); and the regression on the binary noiseless channel. There,

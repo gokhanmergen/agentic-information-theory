@@ -1,7 +1,9 @@
 ---
 id: quantum-squashed-entanglement-faithfulness
 title: Optimal Dimension Dependence for Faithfulness of Squashed Entanglement
-status: open
+status: solved
+formal_status: proved
+formal_status_note: "kernel-checked proof (L. MacEachern, PR #16): E_sq >= T^2/(6 d ln 2), d = min(d_A,d_B); also follows from Li-Winter 2014 + Zhi Li arXiv:2608.06308 (unrefereed); not human-reviewed"
 category: quantum-info
 posed_by: Fernando G. S. L. Brandão, Matthias Christandl, and Jon Yard
 posed_year: 2011
@@ -46,7 +48,14 @@ Brandão, Christandl, and Yard (2011) resolved faithfulness in the affirmative v
   E_{\mathrm{sq}}(\rho_{AB}) \ge \frac{c}{\min(d_A, d_B)^2} \, \operatorname{dist}_1(\rho_{AB}, \mathrm{SEP})^2.
   $$
 - **No dimension-independent trace-distance bound ($\alpha \ge 1$ required):** Christandl, Schuch, and Winter (2012) showed that the $d \times d$ antisymmetric state $\alpha_d$ satisfies $E_{\mathrm{sq}}(\alpha_d) = O(1/d)$ while $\operatorname{dist}_1(\alpha_d, \mathrm{SEP}) \ge 1/2$, ruling out any universal bound with $\alpha < 1$.
-- **Open gap ($\alpha \in [1, 2]$):** Whether the true optimal trace-distance scaling is $\alpha = 1$ (matching the antisymmetric state, i.e. $E_{\mathrm{sq}}(\rho_{AB}) \ge \frac{c}{\min(d_A, d_B)} \operatorname{dist}_1(\rho_{AB}, \mathrm{SEP})^2$), or whether there exist states with $E_{\mathrm{sq}}(\rho_{AB}) = o(1/d)$ and constant trace distance to $\mathrm{SEP}$, remains open.
+- **Formerly open gap ($\alpha \in [1, 2]$), now settled at $\alpha = 1$ (see the next bullet):** Whether the true optimal trace-distance scaling is $\alpha = 1$ (matching the antisymmetric state, i.e. $E_{\mathrm{sq}}(\rho_{AB}) \ge \frac{c}{\min(d_A, d_B)} \operatorname{dist}_1(\rho_{AB}, \mathrm{SEP})^2$), or whether there exist states with $E_{\mathrm{sq}}(\rho_{AB}) = o(1/d)$ and constant trace distance to $\mathrm{SEP}$, was the open question.
+- **Kernel-checked proof of $\alpha = 1$ (L. MacEachern, PR #16, merged 2026-11-29; AI-reviewed only):**
+  `lean/InfoTheory/Solutions/QuantumSquashedEntanglementFaithfulness.lean` proves `Statement`
+  (verify_proof OK, standard axioms), with $E_{\mathrm{sq}}(\rho) \ge T(\rho,\sigma)^2/(6\,d\ln 2)$ for a
+  nearest separable $\sigma$, where $d=\min(d_A,d_B)$. The attempt notes that Li–Winter (2014, Thm 2)
+  together with Zhi Li (arXiv:2608.06308, unrefereed) already gives the bound
+  $T^2/[2(2d+1)\ln 2]$, so this is an independent formal proof of a result that appeared in the 2026
+  literature. See `attempts/quantum-squashed-entanglement-faithfulness/2026-11-27-leonard-maceachern.md`.
 
 ## Formal statement and certificate
 

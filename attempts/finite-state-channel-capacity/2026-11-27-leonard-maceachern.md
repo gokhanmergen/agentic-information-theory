@@ -10,7 +10,7 @@ status: unverified
 
 A rational two-state channel has capacity strictly above the rate of every finite-order Markov input, for every distribution on the initial input window. The proof obtains capacity from a renewal law. A finite matrix recurrence implies a positive relative entropy loss for each finite-order kernel.
 
-Marcus, Petersen, and Williams previously showed finite-order nonattainment for a constrained deterministic channel. The [proof note](../../README.md) explains how that example also yields an unconstrained indecomposable counterexample and gives the separate two-state proof formalized here. In their original proof (pp. 287–289), the two cycles each account separately for the same positive term and both contribute on a third residue class. Corollary 3.3 (p. 292) gives a hidden Markov capacity achiever in the deterministic, constrained setting. [Marcus, Petersen, and Williams](https://doi.org/10.1090/conm/026/737408), [Han, Marcus, and Wu](https://doi.org/10.1017/etds.2023.103)
+Marcus, Petersen, and Williams previously showed finite-order nonattainment for a constrained deterministic channel. The [proof note](https://doi.org/10.5281/zenodo.24618290) explains how that example also yields an unconstrained indecomposable counterexample and gives the separate two-state proof formalized here. In their original proof (pp. 287–289), the two cycles each account separately for the same positive term and both contribute on a third residue class. Corollary 3.3 (p. 292) gives a hidden Markov capacity achiever in the deterministic, constrained setting. [Marcus, Petersen, and Williams](https://doi.org/10.1090/conm/026/737408), [Han, Marcus, and Wu](https://doi.org/10.1017/etds.2023.103)
 
 ## Verification
 
