@@ -147,7 +147,7 @@ $\log_2 3-h(\alpha)-\alpha$ in bits.
   2014, Appendix B for the relation between low noise and the edge boundary.
 - H. Yang and R. D. Wesel, [On the Most Informative Boolean Functions of the Very Noisy Channel](https://arxiv.org/abs/1807.11289),
   for the binary second-derivative argument.
-- [Q-ary endpoint bounds, PR #22](https://github.com/gokhanmergen/information-theory-problems/pull/22),
+- [Q-ary noise-endpoint attempt](2026-11-29-m7mdd77-noise-endpoints.md),
   for the general dimension-dependent endpoint framework. The estimates
   required in the present certificate are given above.
 

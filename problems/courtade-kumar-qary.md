@@ -19,13 +19,6 @@ $$W(y \mid x) = \begin{cases} 1 - \alpha & \text{if } y = x, \\ \dfrac{\alpha}{q
 $$I(f(X); Y) \;\le\; \log_2 q - h(\alpha) - \alpha \log_2(q - 1),$$
 where $h(\alpha) = -\alpha \log_2 \alpha - (1-\alpha)\log_2(1-\alpha)$ is the binary entropy function. Equality is achieved by any single-coordinate ("dictator") function $f(x) = \pi(x_i)$ for a bijection $\pi$ of $\{0, \dots, q-1\}$.
 
-- **Cartesian-product fibers:** At every alphabet size and input length,
-  the conjectured bound and equality cases hold across the full noise
-  range for quantizers whose nonempty fibers are products over disjoint
-  coordinate blocks, with each factor a Cartesian product or its complement
-  in that block. See the Cartesian-fiber attempt for the proof and the bound
-  with an arbitrary number of labels.
-
 ## Background
 
 In their 2014 paper introducing the most-informative Boolean function conjecture for $q = 2$, Courtade and Kumar reportedly also asked (unverified; see the provenance check below) whether dictator optimality extends to larger alphabets $q \ge 3$ under the $q$-ary symmetric channel $\mathsf{QSC}(q, \alpha)$, and more generally to functions $f : \mathcal{X}^n \to \mathcal{U}$ of fixed output cardinality. The $q$-ary case is strictly harder than the binary case: not only does it contain the binary Courtade–Kumar conjecture at $q = 2$, but the hypercontractive parameters of $\mathsf{QSC}(q, \alpha)$ degrade asymmetrically with $q$ (the log-Sobolev constant depends on $q$ differently from the Poincaré constant), breaking naive generalizations of binary Fourier-analytic arguments.
@@ -33,22 +26,20 @@ In their 2014 paper introducing the most-informative Boolean function conjecture
 ## What is known
 
 - **Binary case ($q = 2$ — RESOLVED September 2026):** Proved in full (including for unbalanced Boolean functions) by Chen, Gohari, Javanmard, Lin, Mirrokni, Nair, and Woodruff (`arXiv:2609.24931`, with end-to-end Lean 4 formalization) as well as independently by Ky–Tran (`arXiv:2609.24184`), Mahdavifar–Beirami (`arXiv:2609.26444`), and Kramer–Sağlam (`arXiv:2611.05430`). The $q \ge 3$ conjecture under $\mathsf{QSC}(q, \alpha)$ remains open. (Note: Mahdavifar–Beirami 2026 also exhibited counterexamples for *multi-bit* outputs on the binary symmetric channel for $k \ge 8$, which is distinct from the $q$-ary channel $\mathsf{QSC}(q, \alpha)$ formalized here.)
-- **Dimension-dependent high-noise theorem for general $q$:** With
+- **Dimension-dependent high-noise theorem for general $q$ (unverified attempt `attempts/courtade-kumar-qary/2026-11-29-m7mdd77-noise-endpoints.md`, merged from PR #22, 2026-11-29):** With
   $\rho=1-\frac{q}{q-1}\alpha$ and $N=q^n$, dictators are the unique maximizers
   for $0<\rho\le 1/[N(q-1)(n+q-1)]$. On the first half of this interval every
   nondictator is at least $\rho^2/(8N\ln 2)$ below the dictator value in bits.
   The proof uses the first-order projection gap and the spectrum of the
-  noise operator. See the noise-endpoint attempt for the proof and the
-  Lean lemmas associated with the earlier cutoff.
+  noise operator. The attempt-side Lean file checks auxiliary lemmas for an earlier, weaker cutoff, not the theorem.
   The earlier attribution to Pichler–Piantanida–Matz (2018) concerned their
   binary two-function theorem.
 - **Dimension-dependent low-noise theorem for general $q$:** The same attempt
   proves that only dictators maximize mutual information for
   $0<\alpha\le(2qn)^{-32q^n}$. The proof uses the contribution of single-coordinate
   errors and the entropy deficit for functions with nonuniform outputs.
-  For nonuniform outputs the stronger deficit $q/N^2$ nats applies,
-  and for five symbols and three coordinates it settles the entire
-  range $0<\alpha\le1/40960$.
+  For nonuniform outputs the sharper deficit $q/N^2$ nats gives larger radii. For example, at $(q,n)=(5,3)$ every function
+  with a nonuniform output law is strictly suboptimal for $0<\alpha\le1/40960$ (this step does not cover balanced functions).
 - **Methods of the 2026 binary proofs do not transfer directly.** We read the arXiv abstracts and method sections, 2026-11-28.
   - *Chen et al.* (arXiv:2609.24931v2) use a differential-equation / Bellman inequality on the Boolean noise semigroup.
   - *Ky–Tran* (arXiv:2609.24184v1) use Walsh–Fourier analysis on $\{-1,1\}^n$. They rely on $\pm1$-valued discrete derivatives and on the posterior being determined by its mean.
@@ -57,73 +48,25 @@ In their 2014 paper introducing the most-informative Boolean function conjecture
 
   None of these mentions $q \ge 3$. For $q \ge 3$ the posterior of $f(X)$ given $Y$ is a $(q-1)$-dimensional object, so each argument needs a new idea, not just a change of notation.
 - **Unrestricted output cardinality vs. $q$-ary output:** When $f : \{0,1\}^n \to \{0, \dots, M-1\}$ has $M > 2$ outputs on the binary hypercube, the natural lexicographic/subcube generalization is subtle and closely linked to the edge-isoperimetric inequality and the Anantharam–Gohari–Kamath–Nair hypercontractivity framework.
-- **Balanced vs. unbalanced $q$-ary functions:** For $q \ge 3$, even the balanced case (where $f(X)$ is uniform on $\{0, \dots, q-1\}$) remains open for general $\alpha \in (0, 1 - 1/q)$ and $n \ge 2$.
+- **Balanced vs. unbalanced $q$-ary functions:** For $q \ge 3$, the balanced case (where $f(X)$ is uniform on $\{0, \dots, q-1\}$) remains open for general $\alpha \in (0, 1 - 1/q)$ and $n \ge 2$, apart from the small cases listed below.
+- **Small cases, full noise range (unverified computer-assisted attempts `attempts/courtade-kumar-qary/2026-11-29-m7mdd77-*.md`, merged from PR #24, 2026-11-29):**
+  permuted coordinate projections are the unique maximizers for every $0<\alpha<1-1/q$ in these cases:
+  - $n=2$ with $3\le q\le12$;
+  - $(q,n)=(3,3)$, $(4,3)$ and $(3,4)$;
+  - $(5,3)$, among balanced quantizers.
 
-- **Ternary two-coordinate case:** For $q=3$ and $n=2$, a continuum certificate
-  proves that dictators are the only maximizers for every $0<\alpha<2/3$.
-  It combines exact enumeration and interval arithmetic with endpoint estimates.
-  See the ternary two-coordinate attempt for the proof and verifier.
-
-- **Quaternary two-coordinate case:** For $q=4$ and $n=2$, dictators
-  are the only maximizers for every $0<\alpha<3/4$. The proof bounds
-  individual fiber contributions using exact enumeration and interval
-  arithmetic. See the quaternary two-coordinate attempt for the verifier.
-
-- **Five-symbol two-coordinate case:** For $q=5$ and $n=2$, dictators
-  are the only maximizers for every $0<\alpha<4/5$. Sorting the rows of
-  each fiber before enumeration leaves only 2,153 profiles to compare.
-  See the five-symbol two-coordinate attempt for the exact verifier.
-
-- **Six-symbol two-coordinate case:** For $q=6$ and $n=2$, dictators
-  are the only maximizers for every $0<\alpha<5/6$. The exact verifier
-  enumerates fiber profiles using row and column permutations.
-  See the six-symbol two-coordinate attempt for the proof and verifier.
-
-- **Seven-symbol two-coordinate case:** For $q=7$ and $n=2$, dictators
-  are the only maximizers for every $0<\alpha<6/7$. A compression valid
-  for every alphabet size reduces individual fiber comparisons to
-  nested rows. See the seven-symbol two-coordinate attempt for the
-  compression proof and exact verifier.
-
-- **Eight-symbol two-coordinate case:** For $q=8$ and $n=2$, dictators
-  are the only maximizers throughout $0<\alpha<7/8$. The proof combines
-  column compression with a recurrence over fiber sizes. See the
-  eight-symbol two-coordinate attempt for the exact verifier.
-
-- **Nine- and ten-symbol two-coordinate cases:** For $q=9$ and $q=10$
-  with $n=2$, dictators are the only maximizers throughout the
-  admissible noise range. Both comparisons use column compression
-  and the exact recurrence over fiber sizes. See the nine- and
-  ten-symbol attempts for the proofs and verifiers.
-
-- **All alphabet sizes at the two-coordinate endpoints:** For any
-  $q\ge2$ with $n=2$, the analytic two-coordinate attempt proves dictator
-  optimality and uniqueness for $0<\rho\le[84q^4(q+1)]^{-1}$ or
-  $0<\alpha\le(2q)^{-8q}$, with $\rho=1-q\alpha/(q-1)$.
-
-- **Eleven-symbol two-coordinate case:** For $q=11$ and $n=2$, the
-  permuted coordinate projections are the only maximizers for every
-  $0<\alpha<10/11$. See the eleven-symbol attempt for the exact verifier.
-
-- **Twelve-symbol two-coordinate case:** For $q=12$ and $n=2$, coordinate
-  projections uniquely maximize mutual information up to relabeling for
-  every $0<\alpha<11/12$. See the twelve-symbol attempt and verifier.
-
-- **Three-coordinate cases:** For $q=3$ and $q=4$ with $n=3$, the permuted
-  coordinate projections are the unique maximizers across the full
-  noise range. The proof compresses each fiber to a coordinate downset
-  and verifies its cubic posterior profile. See the ternary and
-  quaternary three-coordinate attempts.
-
-- **Ternary four-coordinate case:** For $q=3$ and $n=4$, the permuted
-  coordinate projections uniquely maximize mutual information across
-  the full noise range for arbitrary ternary quantizers. The balanced
-  and unbalanced attempts together cover all output probability laws.
-
-- **Balanced five-symbol three-coordinate case:** With $q=5$ and $n=3$,
-  the permuted coordinate projections uniquely maximize mutual information
-  among quantizers with five equiprobable output labels. See the balanced
-  five-symbol attempt and exact verifier.
+  The proofs combine analytic endpoint estimates with exact dyadic interval certificates (Python, no floating point), using
+  fiber-score decompositions and row, column and downset compressions. A reviewing agent re-ran all 16 verifiers, and the
+  interval counts match. For every $q$ at $n=2$, `…-two-coordinate-analytic-endpoints.md` proves uniqueness for
+  $0<\rho\le[84q^4(q+1)]^{-1}$ or $0<\alpha\le(2q)^{-8q}$.
+- **Cartesian-product fibers (unverified attempt `attempts/courtade-kumar-qary/2026-11-29-m7mdd77-cartesian-fibers.md`, merged from PR #25, 2026-11-29):**
+  for every $q$, $n$ and $0<\alpha<1-1/q$, the bound and its equality cases hold for quantizers whose nonempty fibers are
+  products over disjoint coordinate blocks of Cartesian products or their complements. The attempt also gives the bound
+  $K_\rho(\ln m)$ for $m$ such fibers.
+- **Quantizers with few output labels (unverified attempt `attempts/courtade-kumar-qary/2026-11-29-m7mdd77-small-output-quantizers.md`, merged from PR #26, 2026-11-29):**
+  for every $n$ and $0<\alpha<1-1/q$, an $m$-label quantizer is strictly below the dictator value when $q\ge3m$. An exact
+  certificate lowers this to $q\ge3,4,5,7,8,9$ for $m=2,\dots,7$. The same contraction bound excludes quantizers with small
+  $I(Z;X)$. For deterministic quantizers at $(5,3)$ it rules out $86{,}172$ of the $91{,}606$ five-label size patterns.
 
 ## Formal statement and certificate
 
@@ -151,20 +94,6 @@ Certificate `lean/InfoTheory/Known/Certificates/CourtadeKumarQary.lean` proves t
 - The conjectured bound is non-negative for all `α ∈ [0, 1]`.
 - The `q = 2` reduction to the binary bound.
 
-## Quantizers with few output labels
-
-For every input length and every admissible noise value, an
-$m$-label quantizer is strictly below the one-coordinate bound
-when $q\ge3m$. For $m=2,\ldots,7$, sufficient alphabet sizes
-are $3,4,5,7,8,9$, respectively. See the small-output-quantizer
-attempt for the proof, general information bound, and exact verifier.
-
-The same contraction proof excludes quantizers with small $I(Z;X)$
-using explicit ceilings for alphabets of size $3$ through $12$. For
-deterministic quantizers with five symbols and three input coordinates,
-a sharper bound uses the uniform conditional law on each fiber. It rules
-out $86{,}172$ of $91{,}606$ positive five-label size patterns at every
-admissible noise level.
 
 ## References
 

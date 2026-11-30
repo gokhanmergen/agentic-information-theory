@@ -18,7 +18,16 @@ status: unverified
 2. **[proved]** At every admissible noise value, a quantizer with $m$
    used labels is strictly worse than a coordinate projection if
    $q\ge3m$. The sufficient alphabet sizes for $m=2,\ldots,7$ are
-   $3,4,5,7,8,9$, respectively.
+   $3,4,5,7,8,9$, respectively (for $m\ge3$ via claim 3).
+3. **[proved]** (computer-assisted, exact) For the listed $(q,m)$, $\lambda\ln m<C_q(\rho)$ on $0<\rho<1$, which gives the
+   alphabet thresholds $4,5,7,8,9$ for $m=3,\dots,7$.
+4. **[proved]** (computer-assisted) The information-ceiling table: $I(Z;X)\le L$ implies $I(Z;Y)<C_q(\rho)$.
+5. **[proved]** (computer-assisted) $D(P_AW^{\otimes2}\,\|\,U)\le(C_5(\rho)/\ln5)\,D(P_A\,\|\,U)$ for uniform laws on subsets of $[5]^2$.
+6. **[proved]** (computer-assisted) At $(5,3)$, a deterministic quantizer with $H(Z)\le153/100$ nats is strictly
+   suboptimal at every noise level, which covers $86{,}172$ of the $91{,}606$ patterns.
+
+*Claims 3–6 were tagged by the maintainer at merge (PR #26, 2026-11-29). They restate results proved in
+the sections below and checked by the two verifiers.*
 
 ## Contraction in relative entropy
 
@@ -242,7 +251,7 @@ The verifier encloses the entropy
 $\ln 125-\sum_i k_i\ln(k_i)/125$ of every pattern and finds that
 $60{,}662$ of the $91{,}606$ patterns have entropy below $1393/1000$.
 All these patterns are strictly suboptimal at every admissible noise
-level. Including the separately settled balanced pattern, $30{,}943$
+level. Including the separately settled balanced pattern ([balanced five-symbol attempt](2026-11-29-m7mdd77-balanced-quinary-three-coordinate.md)), $30{,}943$
 unequal five-label patterns remain outside these two results.
 
 Run from the repository root.
