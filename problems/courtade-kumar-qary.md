@@ -60,15 +60,16 @@ In their 2014 paper introducing the most-informative Boolean function conjecture
   interval counts match. For every $q$ at $n=2$, `…-two-coordinate-analytic-endpoints.md` proves uniqueness for
   $0<\rho\le[84q^4(q+1)]^{-1}$ or $0<\alpha\le(2q)^{-8q}$.
 - **Three-coordinate extensions (computer-assisted attempts, 2026-11-30):**
-  for $q=5,6$ and $n=3$, permuted coordinate projections uniquely maximize
+  for $q=5,6,7$ and $n=3$, permuted coordinate projections uniquely maximize
   mutual information for every output law across the full admissible noise range.
-  The [five-symbol](../attempts/courtade-kumar-qary/2026-11-30-m7mdd77-unrestricted-quinary-three-coordinate.md)
-  and [six-symbol](../attempts/courtade-kumar-qary/2026-11-30-m7mdd77-unrestricted-six-symbol-three-coordinate.md)
+  The [five-symbol](../attempts/courtade-kumar-qary/2026-11-30-m7mdd77-unrestricted-quinary-three-coordinate.md),
+  [six-symbol](../attempts/courtade-kumar-qary/2026-11-30-m7mdd77-unrestricted-six-symbol-three-coordinate.md),
+  and [seven-symbol](../attempts/courtade-kumar-qary/2026-11-30-m7mdd77-unrestricted-seven-symbol-three-coordinate.md)
   proofs use constrained slice majorants, analytic endpoint bounds, and
   outward-rounded interval certificates.
-- **Balanced seven-symbol three-coordinate case.** The
-  [seven-symbol attempt](../attempts/courtade-kumar-qary/2026-11-30-m7mdd77-balanced-seven-symbol-three-coordinate.md)
-  proves uniqueness up to coordinate and label permutations for seven
+- **Balanced eight-symbol three-coordinate case.** The
+  [eight-symbol attempt](../attempts/courtade-kumar-qary/2026-11-30-m7mdd77-balanced-eight-symbol-three-coordinate.md)
+  proves that permuted coordinate projections uniquely maximize information for eight
   equiprobable output labels across the full noise range.
 - **Cartesian-product fibers (unverified attempt `attempts/courtade-kumar-qary/2026-11-29-m7mdd77-cartesian-fibers.md`, merged from PR #25, 2026-11-29):**
   for every $q$, $n$ and $0<\alpha<1-1/q$, the bound and its equality cases hold for quantizers whose nonempty fibers are
@@ -83,6 +84,10 @@ In their 2014 paper introducing the most-informative Boolean function conjecture
   gives a strict bound for deterministic quantizers with at most five labels and $1\le n\le10$.
   For $n=3$, entropy at most $1711/1000$ nats suffices across the full noise range, ruling out $5{,}826{,}740$
   of the $6{,}023{,}602$ positive six-label size patterns.
+- **Seven-symbol quantizers with low output entropy.** The
+  [seven-symbol conditional-pair attempt](../attempts/courtade-kumar-qary/2026-11-30-m7mdd77-seven-symbol-flat-pair.md)
+  gives a strict bound for deterministic quantizers with at most six labels and $1\le n\le5$.
+  At $n=3$, the strict comparison holds for all output entropy at most $233/125$ nats.
 
 ## Formal statement and certificate
 

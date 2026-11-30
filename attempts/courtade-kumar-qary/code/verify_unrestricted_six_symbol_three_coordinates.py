@@ -88,27 +88,28 @@ def prepare(required):
     return groups, (slab_keys, slab_indices), denominator, eligible_count
 
 
-def check_interval(groups, reference, denominator, lo, hi):
+def check_interval(groups, reference, denominator, lo, hi, q=Q):
+    total, slab = q**3, q*q
     mid = (lo+hi)//2
     a, b = mid-lo, hi-mid
-    b0, b1, bd = basis((mid, mid), 3, Q), basis((lo, hi), 3, Q), basis((lo, hi), 2, Q)
+    b0, b1, bd = basis((mid, mid), 3, q), basis((lo, hi), 3, q), basis((lo, hi), 2, q)
     keys, indices = reference
-    prior = ratio(SLAB, N)
+    prior = ratio(slab, total)
     log_prior = log_range(prior)
-    terms = [term_enclosures(t, b0, b1, bd, denominator, prior, log_prior, Q) for t in keys]
+    terms = [term_enclosures(t, b0, b1, bd, denominator, prior, log_prior, q) for t in keys]
     weights = np.bincount(indices.ravel()).tolist()
     ref_center = sum(v[0][0]*w for v, w in zip(terms, weights))*SCALE
     ref_start = (ref_center-a*sum(v[1][1]*w for v, w in zip(terms, weights)))*SUM_SCALE//SCALE**2
     ref_end = (ref_center+b*sum(v[1][0]*w for v, w in zip(terms, weights)))*SUM_SCALE//SCALE**2
     v0, v1, vd = ([binary64(box) for box in boxes] for boxes in (b0, b1, bd))
     left_radius, right_radius = binary64((a, a)), binary64((b, b))
-    by_size = [0]*(N+1)
+    by_size = [0]*(total+1)
     for k, (coefficients, denominators, indices) in groups.items():
-        center, slo, shi = vector_enclosures(coefficients, k, v0, v1, vd, denominators, Q)
+        center, slo, shi = vector_enclosures(coefficients, k, v0, v1, vd, denominators, q)
         upper_left = upper(center+upper(-slo*np.where(slo < 0, left_radius[1], left_radius[0])))
         upper_right = upper(center+upper(shi*np.where(shi < 0, right_radius[0], right_radius[1])))
-        by_size[k] = min(k*ref_start-SLAB*sum_upper(upper_left, indices),
-                         k*ref_end-SLAB*sum_upper(upper_right, indices))
+        by_size[k] = min(k*ref_start-slab*sum_upper(upper_left, indices),
+                         k*ref_end-slab*sum_upper(upper_right, indices))
     return by_size
 
 
