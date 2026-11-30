@@ -30,14 +30,30 @@ def candidate_patterns():
     return np.array(result, dtype=np.int64)
 
 
-def partitions(total, slots, minimum=0):
+def partitions(total, slots, minimum=0, maximum=SLAB):
     if slots == 1:
-        if minimum <= total <= SLAB:
+        if minimum <= total <= maximum:
             yield (total,)
         return
-    for first in range(max(minimum, total-(slots-1)*SLAB), min(SLAB, total//slots)+1):
-        for tail in partitions(total-first, slots-1, first):
+    for first in range(max(minimum, total-(slots-1)*maximum), min(maximum, total//slots)+1):
+        for tail in partitions(total-first, slots-1, first, maximum):
             yield (first, *tail)
+
+
+def grouped_slopes(k, q, vectors, limits, counts, membership, denominator):
+    total = q**3
+    d, z = counts[vectors, limits], membership[vectors]
+    c1 = d.sum(axis=1, keepdims=True)+denominator*vectors[:, :, None]
+    c2 = d+denominator*z.sum(axis=1, keepdims=True)
+    prefix_one = np.cumsum(np.sort(c1.reshape(-1, total), axis=1)[:, ::-1], axis=1)
+    prefix_two = np.cumsum(np.sort(c2.reshape(-1, total), axis=1)[:, ::-1], axis=1)
+    assert np.all(prefix_one[:, -1] == 3*q**2*k*denominator)
+    assert np.all(prefix_two[:, -1] == 3*q*k*denominator)
+    for largest in sorted(set(vectors[:, -1].tolist())):
+        mask = vectors[:, -1] == largest
+        first = concave_slopes([0, *prefix_one[mask].max(axis=0).tolist()])
+        second = concave_slopes([0, *prefix_two[mask].max(axis=0).tolist()])
+        yield first, second
 
 
 def prepare(required):
@@ -50,20 +66,10 @@ def prepare(required):
         valid = feasible[vectors, limits].all(axis=1)
         vectors, limits = vectors[valid], limits[valid]
         eligible_count += len(vectors)
-        d, z = counts[vectors, limits], membership[vectors]
-        c1 = d.sum(axis=1, keepdims=True)+denominator*vectors[:, :, None]
-        c2 = d+denominator*z.sum(axis=1, keepdims=True)
-        prefix_one = np.cumsum(np.sort(c1.reshape(-1, N), axis=1)[:, ::-1], axis=1)
-        prefix_two = np.cumsum(np.sort(c2.reshape(-1, N), axis=1)[:, ::-1], axis=1)
-        assert np.all(prefix_one[:, -1] == 3*Q**2*k*denominator)
-        assert np.all(prefix_two[:, -1] == 3*Q*k*denominator)
         # Within each class the largest input slice has the same size.
         # Majorize each coefficient separately and put the slopes in rank order.
         profiles = []
-        for largest in sorted(set(vectors[:, -1].tolist())):
-            mask = vectors[:, -1] == largest
-            first = concave_slopes([0, *prefix_one[mask].max(axis=0).tolist()])
-            second = concave_slopes([0, *prefix_two[mask].max(axis=0).tolist()])
+        for first, second in grouped_slopes(k, Q, vectors, limits, counts, membership, denominator):
             row = []
             for index, (a, b) in enumerate(zip(first, second)):
                 common = lcm(a.denominator, b.denominator)

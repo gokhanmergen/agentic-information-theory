@@ -66,6 +66,10 @@ In their 2014 paper introducing the most-informative Boolean function conjecture
   and [six-symbol](../attempts/courtade-kumar-qary/2026-11-30-m7mdd77-unrestricted-six-symbol-three-coordinate.md)
   proofs use constrained slice majorants, analytic endpoint bounds, and
   outward-rounded interval certificates.
+- **Balanced seven-symbol three-coordinate case.** The
+  [seven-symbol attempt](../attempts/courtade-kumar-qary/2026-11-30-m7mdd77-balanced-seven-symbol-three-coordinate.md)
+  proves uniqueness up to coordinate and label permutations for seven
+  equiprobable output labels across the full noise range.
 - **Cartesian-product fibers (unverified attempt `attempts/courtade-kumar-qary/2026-11-29-m7mdd77-cartesian-fibers.md`, merged from PR #25, 2026-11-29):**
   for every $q$, $n$ and $0<\alpha<1-1/q$, the bound and its equality cases hold for quantizers whose nonempty fibers are
   products over disjoint coordinate blocks of Cartesian products or their complements. The attempt also gives the bound
