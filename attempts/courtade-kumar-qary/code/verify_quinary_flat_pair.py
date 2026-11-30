@@ -17,12 +17,12 @@ HIGH_EXPONENT = 7
 LOW_EXPONENT = 60
 
 
-def loss_and_slope(k, d, member, midpoint, interval):
+def loss_and_slope(k, d, member, midpoint, interval, q=Q):
     """Enclose phi of the likelihood at the midpoint and its slope on the interval."""
     x = (midpoint, midpoint)
     s = sub(ONE, x)
-    marginal = ratio(Q*d, k)
-    membership = ratio(N*member, k)
+    marginal = ratio(q*d, k)
+    membership = ratio(q*q*member, k)
     likelihood = add(mul(s, s), add(mul(marginal, mul(x, s)),
                                     mul(membership, mul(x, x))))
 
@@ -58,7 +58,7 @@ def prepare():
     return profiles
 
 
-def aggregate(profile, values):
+def aggregate(profile, values, total=N):
     value = (0, 0)
     slope = (0, 0)
     for term, multiplicity in profile.items():
@@ -66,7 +66,7 @@ def aggregate(profile, values):
         value = add(value, scale(v, multiplicity))
         slope = add(slope, scale(d, multiplicity))
     # Divide by the number of output words. The density has mean one.
-    return divide(value, N), divide(slope, N)
+    return divide(value, total), divide(slope, total)
 
 
 def check_endpoints():

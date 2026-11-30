@@ -60,11 +60,12 @@ In their 2014 paper introducing the most-informative Boolean function conjecture
   interval counts match. For every $q$ at $n=2$, `…-two-coordinate-analytic-endpoints.md` proves uniqueness for
   $0<\rho\le[84q^4(q+1)]^{-1}$ or $0<\alpha\le(2q)^{-8q}$.
 - **Three-coordinate extensions (computer-assisted attempts, 2026-11-30):**
-  for $(q,n)=(5,3)$, permuted coordinate projections uniquely maximize
-  mutual information for every output law. For $(q,n)=(6,3)$ the same
-  holds for six equiprobable labels. Both results cover the full
-  admissible noise range. The proofs use constrained slice majorants,
-  analytic endpoint bounds, and outward-rounded interval certificates.
+  for $q=5,6$ and $n=3$, permuted coordinate projections uniquely maximize
+  mutual information for every output law across the full admissible noise range.
+  The [five-symbol](../attempts/courtade-kumar-qary/2026-11-30-m7mdd77-unrestricted-quinary-three-coordinate.md)
+  and [six-symbol](../attempts/courtade-kumar-qary/2026-11-30-m7mdd77-unrestricted-six-symbol-three-coordinate.md)
+  proofs use constrained slice majorants, analytic endpoint bounds, and
+  outward-rounded interval certificates.
 - **Cartesian-product fibers (unverified attempt `attempts/courtade-kumar-qary/2026-11-29-m7mdd77-cartesian-fibers.md`, merged from PR #25, 2026-11-29):**
   for every $q$, $n$ and $0<\alpha<1-1/q$, the bound and its equality cases hold for quantizers whose nonempty fibers are
   products over disjoint coordinate blocks of Cartesian products or their complements. The attempt also gives the bound
@@ -73,6 +74,11 @@ In their 2014 paper introducing the most-informative Boolean function conjecture
   for every $n$ and $0<\alpha<1-1/q$, an $m$-label quantizer is strictly below the dictator value when $q\ge3m$. An exact
   certificate lowers this to $q\ge3,4,5,7,8,9$ for $m=2,\dots,7$. The same contraction bound excludes quantizers with small
   $I(Z;X)$. For deterministic quantizers at $(5,3)$ it rules out $86{,}172$ of the $91{,}606$ five-label size patterns.
+- **Six-symbol quantizers with low output entropy.** The
+  [six-symbol conditional-pair attempt](../attempts/courtade-kumar-qary/2026-11-30-m7mdd77-six-symbol-flat-pair.md)
+  gives a strict bound for deterministic quantizers with at most five labels and $1\le n\le10$.
+  For $n=3$, entropy at most $1711/1000$ nats suffices across the full noise range, ruling out $5{,}826{,}740$
+  of the $6{,}023{,}602$ positive six-label size patterns.
 
 ## Formal statement and certificate
 
