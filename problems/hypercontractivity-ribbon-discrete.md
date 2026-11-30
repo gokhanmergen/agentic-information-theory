@@ -56,6 +56,11 @@ Yet checking Nair's KL inequality requires minimizing a *non-convex* difference 
   - Wolff also bounds the space's constant between the two-point constants: $\inf_{\alpha\in[\alpha_*,1/2]}\sigma_{p,q}(\alpha)\le\sigma_{p,q}(\mu)\le\sigma_{p,q}(\alpha_*)$, where $\alpha_*$ is the least atom.
   - Equality with $\sigma_{p,q}(\alpha_*)$ is known when $p=2$ or $q=2$ (Wolff) and for conjugate pairs $q = p/(p-1)$ (Cao–Fan–Han–Qiu–Wang 2026, Cor. 1.7).
   - Cao–Fan–Han–Qiu–Wang conjecture $\sigma_{p,q}(\mu)=\sigma_{p,q}(\alpha_*)$ for all $1<p<q$. For the uniform measure this says the one-vs-rest partition decides the QSC ribbon for $\alpha\le\frac{m-1}{m}$. It is open for $m\ge4$ and a natural next formal target; a Lean sketch is in the audit attempt.
+    **Update (PR #14, L. MacEachern, merged 2026-11-29; AI-reviewed only):** `Solutions/HypercontractivityRibbonDiscreteOneCoordinate.lean`
+    proves, kernel-checked for all $m\ge3$, all $\alpha\in[0,1]$ (including negative eigenvalue) and all $1<p\le q$, that ribbon
+    membership is decided by inputs constant off one fixed symbol (`ribbon_iff_oneCoordinate`) and by a scalar inequality
+    (`ribbon_iff_scalar`). For the uniform measure this is the one-vs-rest reduction above. Kripner et al. (Nov 2026) may
+    already cover $\lambda\ge0$. See `attempts/hypercontractivity-ribbon-discrete/2026-11-27-leonard-maceachern.md`.
 - **Exact ℤ₃ / QSC(3) ribbon for $\alpha\le 2/3$ (Cao–Fan–Han–Qiu–Wang, arXiv:2602.17248, 2026).**
   - The constant is $r_{p,q}(\mathbb{Z}_3) = \frac{(1+2x)(1-y)}{(1+2y)(1-x)}$, where $(x,y)\in(0,1)^2$ solves an explicit two-equation system. It equals $\sigma_{p,q}(1/3)$.
   - For rational $p,q$ the constant is algebraic, but generally not expressible in radicals.

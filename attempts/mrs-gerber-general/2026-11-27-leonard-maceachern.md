@@ -2,7 +2,7 @@
 problem: mrs-gerber-general
 date: 2026-11-27
 attempter: leonard-maceachern
-type: full-solution-claim
+type: partial-result
 status: unverified
 ---
 
@@ -25,6 +25,19 @@ Every ternary law of entropy at least v has collision probability at most 1/2. T
 The endpoint distributions give λF(v,v)+(1−λ)F(L,v) ≤ L−(λ/2)log₂(9/8). This is strictly smaller than L−cλ/3, by the integer inequality 9⁵³ > 2⁹·8⁵³. Thus the chord joining the two endpoints lies below the interior value.
 
 ## Verification
+
+*Maintainer note (merge of PR #11, 2026-11-29):* the checker line below verifies the existing
+Z/6Z `disproof` already on main, not the ternary result. The ternary results
+`ternary_disproof` and `exact_entropy_reverse_jensen` live in
+`lean/InfoTheory/Solutions/MrsGerberTernaryPrime.lean`. They were built and kernel-replayed
+(`leanchecker`) on the merge result, and the module's closing `run_cmd` checks that only standard
+axioms are used. CI builds that module separately; the import and `run_cmd` that the PR added to
+`Solutions/MrsGerberGeneral.lean` were moved into the new module so the audited Z/6Z file is
+unchanged. An AI review checked the q = 3 mathematics by hand: the witness (2/3, 1/6, 1/6) has entropy
+log₂3 − 1/3, `collision_of_entropy`, the `sqDev_conv` identity, and the final inequality
+2⁹ < (9/8)⁵³. This contradicts Jog–Anantharam's remark that convexity "appears to hold for Z3".
+It has not been human-reviewed. The catalog problem itself was already settled by the Z/6Z disproof,
+so this is a partial result: the first prime case.
 
 The catalogue checker accepted InfoTheory.Solutions.MrsGerberGeneral.disproof at revision 36fb580be8e2d1f941e799bd0fb7614e5e044b97. [Lean source](../../lean/InfoTheory/Solutions/MrsGerberTernaryPrime.lean)
 

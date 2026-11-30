@@ -1,4 +1,3 @@
-import InfoTheory.Solutions.MrsGerberTernaryPrime
 import InfoTheory.Problems.MrsGerberGeneral
 import InfoTheory.Bridge.CoverThomas
 import InfoTheory.Known.Entropy
@@ -2007,13 +2006,3 @@ theorem disproof : ¬ InfoTheory.Problems.MrsGerberGeneral.Statement := by
 end
 
 end InfoTheory.Solutions.MrsGerberGeneral
-
--- Check the accompanying ternary prime-case results when the catalogue verifies this module.
-run_cmd do
-  for result in [
-      ``InfoTheory.Solutions.MrsGerberGeneral.exact_entropy_reverse_jensen,
-      ``InfoTheory.Solutions.MrsGerberGeneral.ternary_disproof] do
-    let axioms ← Lean.collectAxioms result
-    let extra := axioms.filter fun ax => !#[``propext, ``Classical.choice, ``Quot.sound].contains ax
-    unless extra.isEmpty do
-      throwError "{result} depends on disallowed axioms: {extra}"

@@ -121,3 +121,13 @@ theorem ternary_disproof : ¬ InfoTheory.Problems.MrsGerberGeneral.Statement := 
 end
 
 end InfoTheory.Solutions.MrsGerberGeneral
+
+-- Check the accompanying ternary prime-case results (moved here from the main solution file at merge time).
+run_cmd do
+  for result in [
+      ``InfoTheory.Solutions.MrsGerberGeneral.exact_entropy_reverse_jensen,
+      ``InfoTheory.Solutions.MrsGerberGeneral.ternary_disproof] do
+    let axioms ← Lean.collectAxioms result
+    let extra := axioms.filter fun ax => !#[``propext, ``Classical.choice, ``Quot.sound].contains ax
+    unless extra.isEmpty do
+      throwError "{result} depends on disallowed axioms: {extra}"

@@ -62,3 +62,13 @@ theorem ribbon_iff_scalar {m : ℕ} [Nonempty (Fin m)] (hm : 3 ≤ m)
     (oneCoordinateTest_iff_scalar (by omega) h0 h1 i hp hpq)
 
 end InfoTheory.Solutions.HypercontractivityRibbonDiscrete
+
+-- Check the accompanying fixed-coordinate and scalar criteria (moved here from the main solution file at merge time).
+run_cmd do
+  for result in [
+      ``InfoTheory.Solutions.HypercontractivityRibbonDiscrete.ribbon_iff_oneCoordinate,
+      ``InfoTheory.Solutions.HypercontractivityRibbonDiscrete.ribbon_iff_scalar] do
+    let axioms ← Lean.collectAxioms result
+    let extra := axioms.filter fun ax => !#[``propext, ``Classical.choice, ``Quot.sound].contains ax
+    unless extra.isEmpty do
+      throwError "{result} depends on disallowed axioms: {extra}"

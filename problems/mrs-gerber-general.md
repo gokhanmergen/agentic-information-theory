@@ -55,14 +55,14 @@ For a fixed channel, Witsenhausen (1974) and Ahlswede–Körner studied the mini
   - **Scope.** Only the $\mathbb Z/6\mathbb Z$ instance is kernel-checked. The write-up's extension to composite $q$
     (paper Theorem 2 / Corollary 1) is paper-only and was not audited.
   - Not human-reviewed.
-- **Surviving open question.** Convexity for prime cyclic groups $\mathbb Z/p\mathbb Z$ ($p$ odd), or prime-power cyclic
-  groups. These have no incomparable subgroups, and the $\mathbb Z/6\mathbb Z$ mechanism needs them. A separate catalog
-  entry is recommended.
+- **Surviving open question.** Convexity for prime cyclic groups $\mathbb Z/p\mathbb Z$ with $p \ge 5$, or prime-power cyclic
+  groups. These have no incomparable subgroups, so the $\mathbb Z/6\mathbb Z$ mechanism does not apply. A separate catalog
+  entry is recommended. **$p = 3$ is now settled negatively** (next bullet but three).
 - **$q = 2$ (Wyner–Ziv, 1973):** Proved completely; $f_2(u, v) = h(h^{-1}(u) \star h^{-1}(v))$ is strictly convex in $u$ for every $v \in (0, 1)$.
 - **Binary-input memoryless symmetric channels (Chayat–Shamai, 1989):** Extended MGL convexity to arbitrary BMS channels.
 - **Abelian groups of order $2^m$ (Jog–Anantharam, 2014):** Proved that $u \mapsto f_G(u, v)$ is convex for every finite abelian group $G$ of order $2^m$ (including $\mathbb{Z}/2^m\mathbb{Z}$ and $\mathbb{F}_2^m$), characterizing the extremal distributions via subgroup mixtures.
 - **General DMCs via lower convex envelopes (Witsenhausen, 1974; Ahlswede–Körner; Nair–El Gamal):** The *lower convex envelope* $\breve{F}_W$ of the single-letter input-output entropy curve always tensorizes to $W^{\otimes n}$, but for $q \ge 3$ and $\mathsf{QSC}(q, \alpha)$ the single-letter curve itself is strictly non-convex for small $\alpha$ (this QSC-specific claim was not checked in the 2026-11-28 audit).
-- **Prime-order cyclic groups $\mathbb{Z}/q\mathbb{Z}$ ($q = 3, 5, \dots$):** Jog–Anantharam (2012, p. 3) report: "We have carried out simulations to test Conjecture 1 for Z3 and Z5 and it appears to hold for these groups." A rigorous proof is open for every odd prime $q$. For composite $q$ with incomparable subgroups, such as $q=6$, convexity is false (see above).
+- **Prime-order cyclic groups $\mathbb{Z}/q\mathbb{Z}$ ($q = 3, 5, \dots$):** Jog–Anantharam (2012, p. 3) report: "We have carried out simulations to test Conjecture 1 for Z3 and Z5 and it appears to hold for these groups." **$q = 3$ is false (kernel-checked; L. MacEachern, PR #11, merged 2026-11-29; AI-reviewed only):** `Solutions/MrsGerberTernaryPrime.lean` proves `ternary_disproof` (the catalog `Statement` fails at $q=3$) and `exact_entropy_reverse_jensen` (the same failure for Jog–Anantharam's equality-constrained $f_G$). The violation sits near the uniform law: $v=\log_2 3-1/3$, the chord runs from $u_1=v$ to $u_2=\log_2 3$, and the weight is $10^{-6}$. An independent interval computation (external PR #21, not merged) finds a larger violation of the same mechanism at $v\approx1.1514$. Other odd primes are open. For composite $q$ with incomparable subgroups, such as $q=6$, convexity is false (see above).
 
 ## References
 

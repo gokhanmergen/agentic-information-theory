@@ -2,7 +2,7 @@
 problem: hypercontractivity-ribbon-discrete
 date: 2026-11-27
 attempter: leonard-maceachern
-type: full-solution-claim
+type: partial-result
 status: unverified
 ---
 
@@ -29,6 +29,17 @@ Normalize f to have mean one and put zᵢ = fᵢ−1. Define h(z) = (1+z)ᵖ−1
 For positive λ and p > 2, apply the result at conjugate exponents q′ ≤ p′ < 2 and use symmetry of the channel. The finite Gibbs inequality gives the relative-entropy characterization used in the catalogue.
 
 ## Verification
+
+*Maintainer note (merge of PR #14, 2026-11-29):* the frozen `Statement` was already proved on main
+(`Solutions/HypercontractivityRibbonDiscrete.lean`, integrated in e9bc55b; audited in 9967a12). The
+checker line below verifies that existing proof, not this attempt's new theorems.
+`ribbon_iff_oneCoordinate` and `ribbon_iff_scalar` are in
+`lean/InfoTheory/Solutions/HypercontractivityRibbonDiscreteOneCoordinate.lean`. They were built and
+kernel-replayed on the merge result, the module's closing `run_cmd` checks the axioms, and CI builds
+the module separately. The import and `run_cmd` that the PR added to the existing proof file were
+moved here. The contribution is the one-vs-rest (least-atom) reduction for the uniform measure,
+including negative eigenvalue (λ < 0). This is the target the 9967a12 audit recommended. Kripner et al.
+(Nov 2026) may already cover λ ∈ [0, 1]. AI-reviewed only.
 
 The catalogue checker accepted InfoTheory.Solutions.HypercontractivityRibbonDiscrete.proof at revision 792d2bc2cefbf0869eeb337830d83f31b1fa915b. [Lean source](../../lean/InfoTheory/Solutions/HypercontractivityRibbonDiscreteOneCoordinate.lean)
 

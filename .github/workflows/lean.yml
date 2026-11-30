@@ -73,3 +73,12 @@ jobs:
           python3 scripts/verify_proof.py --check-catalog
           python3 scripts/verify_proof.py --self-test
           python3 scripts/verify_proof.py --verify-all
+
+      - name: Build and kernel-replay supplementary Solutions modules (not imported by any Solution)
+        working-directory: lean
+        run: |
+          # Each module ends with a run_cmd that fails on non-standard axioms.
+          for m in InfoTheory.Solutions.MrsGerberTernaryPrime InfoTheory.Solutions.HypercontractivityRibbonDiscreteOneCoordinate; do
+            lake build "$m"
+            lake env leanchecker "$m"
+          done
