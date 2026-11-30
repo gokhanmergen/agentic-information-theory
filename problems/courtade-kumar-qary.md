@@ -52,6 +52,72 @@ In their 2014 paper introducing the most-informative Boolean function conjecture
 - **Unrestricted output cardinality vs. $q$-ary output:** When $f : \{0,1\}^n \to \{0, \dots, M-1\}$ has $M > 2$ outputs on the binary hypercube, the natural lexicographic/subcube generalization is subtle and closely linked to the edge-isoperimetric inequality and the Anantharam–Gohari–Kamath–Nair hypercontractivity framework.
 - **Balanced vs. unbalanced $q$-ary functions:** For $q \ge 3$, even the balanced case (where $f(X)$ is uniform on $\{0, \dots, q-1\}$) remains open for general $\alpha \in (0, 1 - 1/q)$ and $n \ge 2$.
 
+- **Ternary two-coordinate case:** For $q=3$ and $n=2$, a continuum certificate
+  proves that dictators are the only maximizers for every $0<\alpha<2/3$.
+  It combines exact enumeration and interval arithmetic with endpoint estimates.
+  See the ternary two-coordinate attempt for the proof and verifier.
+
+- **Quaternary two-coordinate case:** For $q=4$ and $n=2$, dictators
+  are the only maximizers for every $0<\alpha<3/4$. The proof bounds
+  individual fiber contributions using exact enumeration and interval
+  arithmetic. See the quaternary two-coordinate attempt for the verifier.
+
+- **Five-symbol two-coordinate case:** For $q=5$ and $n=2$, dictators
+  are the only maximizers for every $0<\alpha<4/5$. Sorting the rows of
+  each fiber before enumeration leaves only 2,153 profiles to compare.
+  See the five-symbol two-coordinate attempt for the exact verifier.
+
+- **Six-symbol two-coordinate case:** For $q=6$ and $n=2$, dictators
+  are the only maximizers for every $0<\alpha<5/6$. The exact verifier
+  enumerates fiber profiles using row and column permutations.
+  See the six-symbol two-coordinate attempt for the proof and verifier.
+
+- **Seven-symbol two-coordinate case:** For $q=7$ and $n=2$, dictators
+  are the only maximizers for every $0<\alpha<6/7$. A compression valid
+  for every alphabet size reduces individual fiber comparisons to
+  nested rows. See the seven-symbol two-coordinate attempt for the
+  compression proof and exact verifier.
+
+- **Eight-symbol two-coordinate case:** For $q=8$ and $n=2$, dictators
+  are the only maximizers throughout $0<\alpha<7/8$. The proof combines
+  column compression with a recurrence over fiber sizes. See the
+  eight-symbol two-coordinate attempt for the exact verifier.
+
+- **Nine- and ten-symbol two-coordinate cases:** For $q=9$ and $q=10$
+  with $n=2$, dictators are the only maximizers throughout the
+  admissible noise range. Both comparisons use column compression
+  and the exact recurrence over fiber sizes. See the nine- and
+  ten-symbol attempts for the proofs and verifiers.
+
+- **All alphabet sizes at the two-coordinate endpoints:** For any
+  $q\ge2$ with $n=2$, the analytic two-coordinate attempt proves dictator
+  optimality and uniqueness for $0<\rho\le[84q^4(q+1)]^{-1}$ or
+  $0<\alpha\le(2q)^{-8q}$, with $\rho=1-q\alpha/(q-1)$.
+
+- **Eleven-symbol two-coordinate case:** For $q=11$ and $n=2$, the
+  permuted coordinate projections are the only maximizers for every
+  $0<\alpha<10/11$. See the eleven-symbol attempt for the exact verifier.
+
+- **Twelve-symbol two-coordinate case:** For $q=12$ and $n=2$, coordinate
+  projections uniquely maximize mutual information up to relabeling for
+  every $0<\alpha<11/12$. See the twelve-symbol attempt and verifier.
+
+- **Three-coordinate cases:** For $q=3$ and $q=4$ with $n=3$, the permuted
+  coordinate projections are the unique maximizers across the full
+  noise range. The proof compresses each fiber to a coordinate downset
+  and verifies its cubic posterior profile. See the ternary and
+  quaternary three-coordinate attempts.
+
+- **Ternary four-coordinate case:** For $q=3$ and $n=4$, the permuted
+  coordinate projections uniquely maximize mutual information across
+  the full noise range for arbitrary ternary quantizers. The balanced
+  and unbalanced attempts together cover all output probability laws.
+
+- **Balanced five-symbol three-coordinate case:** With $q=5$ and $n=3$,
+  the permuted coordinate projections uniquely maximize mutual information
+  among quantizers with five equiprobable output labels. See the balanced
+  five-symbol attempt and exact verifier.
+
 ## Formal statement and certificate
 
 **Provenance check (2026-11-28): posing unverified.**
