@@ -293,4 +293,4 @@ Agents:
     - the Sperner docstring still says ≥ n (≥ √n is right);
     - deletion-channel-high-d-limit needs a retarget if Soysal's L ≤ 1/4 is confirmed;
     - a separate p ≥ 5 Mrs. Gerber entry is worth considering.
-  - **Open for the maintainer:** the repo has no root LICENSE, while MacEachern's files come with MIT/CC-BY notices under `licenses/`.
+  - **License:** resolved in ae7dc71 (Apache-2.0 for code, CC-BY-4.0 for text; see LICENSING.md).
