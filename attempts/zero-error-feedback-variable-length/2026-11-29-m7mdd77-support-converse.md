@@ -48,7 +48,7 @@ frozen statement. The full certificate compiled on Lean 4.36.0 with pinned
 Mathlib and passed kernel replay. All eight new theorems use only the standard Lean axioms.
 The result concerns the necessity of distinguishable supports and a bound on the
 stopping-time tail. The expected-length achievability theorem by Leonard
-MacEachern is in [PR #15](https://github.com/gokhanmergen/information-theory-problems/pull/15).
+MacEachern (PR #15, merged) is `lean/InfoTheory/Solutions/ZeroErrorFeedbackVariableLength.lean`; it settles the `Statement`, so this certificate is supporting material.
 
 ## References
 

@@ -14,6 +14,27 @@ For the peak-only zero-dark-current channel, Dytso, Barletta and Shamai proved a
 
 The revised catalogue asks whether, for each dark current, some exponent β < 1 gives an upper bound O(A^β). Our lower bound shows that at zero dark current any such exponent must satisfy β > 1/2. Whether an exponent between 1/2 and 1 suffices remains open. [Statement change](https://github.com/gokhanmergen/information-theory-problems/commit/6e9452a5e27f141e246c86e392b39c3ff020ace2)
 
+## Claims
+
+*Tags added by the maintainer at merge (PR #13, 2026-11-29); the attempt text is otherwise unchanged.*
+
+1. `[sketch]` At zero dark current with $A=\mu=m^2$, for each fixed $B>0$ and all large $m$, every
+   capacity-attaining finite input has more than $2Bm$ atoms (Lean theorem
+   `eventually_optimizer_support_gt`). The Lean development is archived externally
+   (Zenodo 10.5281/zenodo.24618297) and has **not** been replayed or reviewed in this repository, so
+   this is tagged `[sketch]`, not `[proved]`.
+2. `[proved]`, given claim 1: at zero dark current the *revised* statement (6e9452a) cannot hold
+   with an exponent $\beta \le 1/2$. Whether some $\beta\in(1/2,1)$ works is still open.
+
+**Novelty.** Dytso–Barletta–Shamai give $\Omega(\sqrt A)$ for the peak-only zero-dark-current
+channel. Wang–Barletta–Dytso (arXiv:2512.22691) prove the Gaussian analogue, of order
+$A\sqrt{\log A}$, and do not treat Poisson. The Poisson statement here appears new but is weaker:
+it gives no rate and holds only along square peaks.
+
+**Note on the Verification section below.** The quoted checker output certifies a disproof of the
+*original* catalog statement at 36fb580, which was superseded the same day by 6e9452a. That
+proposition is obsolete.
+
 ## Proof
 
 For a Poisson count with mean x, the variance is x. Away from zero, the variance-stabilizing change of variable solves g′(x)√x = 1, giving g(x) = 2√x up to an additive constant. The continuous reference input X = m²S² with S uniform on [0, 1] has a capacity gap tending to zero. At each fixed m, finitely supported inputs can approximate its mutual information to arbitrary accuracy. The support lower bound uses exact attainment, including the one-point optimality condition in the next step. [Lapidoth and Moser, Theorem 4 and Eq. (46)](https://moser-isi.ethz.ch/docs/papers/alap-smos-2009-1.pdf)
