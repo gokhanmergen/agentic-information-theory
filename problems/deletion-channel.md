@@ -42,7 +42,8 @@ computable one — or an exact answer at any interior $d$ would count as a solut
 - As $d \to 1$: capacity is $\Theta(1-d)$. Current explicit bounds include
   $C(d)>0.1221(1-d)$ and, for every $d\geq0.68$,
   $C(d)<0.3745(1-d)$ (Rubinstein–Con 2023). A substantial constant-factor gap
-  remains.
+  remains. [Soysal (2026)](https://arxiv.org/abs/2609.13351) strengthens the
+  upper bound to $C(d) \le (1-d)/4$ for every $13/20 \le d < 1$.
 - Numerical upper bounds for intermediate $d$ via convex programming and channel
   comparison (Fertonani–Duman 2010; Cheraghchi 2019, who also gave the elegant bound
   family via "mean-limited" channels).
@@ -64,3 +65,4 @@ computable one — or an exact answer at any interior $d$ would count as a solut
 - M. Cheraghchi, "Capacity upper bounds for deletion-type channels," J. ACM, 2019.
 - I. Rubinstein and R. Con, "Improved upper and lower bounds on the capacity of the
   binary deletion channel," arXiv:2305.07156, 2023.
+- Ö. Soysal, [A New Upper Bound on the Binary Deletion Channel Capacity](https://arxiv.org/abs/2609.13351), 2026.

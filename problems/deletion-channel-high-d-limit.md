@@ -1,7 +1,7 @@
 ---
 id: deletion-channel-high-d-limit
 title: High-Deletion Asymptotic Limit of the Binary Deletion Channel Capacity
-status: open
+status: partially-solved
 category: channel-capacity
 posed_by: Michael Mitzenmacher and Eleni Drinea; Marco Dalai
 posed_year: 2006
@@ -16,16 +16,17 @@ Let $C(d)$ be the Shannon capacity (in bits per channel use) of the i.i.d. binar
 $$L := \lim_{d \to 1^-} \frac{C(d)}{1 - d} = \inf_{d \in (0, 1)} \frac{C(d)}{1 - d}$$
 exists and is strictly positive and finite.
 
-**Problem (High-Deletion Limit of the Binary Deletion Channel).** Determine the exact value of $L = \lim_{d \to 1^-} \frac{C(d)}{1 - d}$. In particular, decide whether $L$ is achieved by alternating-run renewal inputs (the continuous-time Poisson-repeat channel limit), and close the more than three-fold gap between the best known bounds $0.1221 < L < 0.3745$.
+**Problem (High-Deletion Limit of the Binary Deletion Channel).** Determine the exact value of $L = \lim_{d \to 1^-} \frac{C(d)}{1 - d}$. In particular, decide whether $L$ is achieved by alternating-run renewal inputs (the continuous-time Poisson-repeat channel limit), and close the gap between the known bounds $0.1221 < L \leq 1/4$.
 
-As a sharp quantitative benchmark conjecture (well below the current upper bound $0.3745$ and above the renewal lower bound $0.1221$), we formalize the conjecture:
+The catalog’s frozen Lean statement expresses the benchmark inequality
 $$\lim_{d \to 1^-} \frac{C(d)}{1 - d} \;\le\; \frac{1}{4}.$$
+Özgür Soysal proved this benchmark in September 2026. The exact limit and the renewal-input question remain open.
 
 ## Background
 
 When $d \to 1^-$, almost all transmitted bits are deleted, and only an average fraction $1 - d$ of the input bits survive. Dividing $C(d)$ by $1 - d$ measures the **number of reliable bits conveyed per surviving output bit**. Clearly $L \le 1$ (at most one bit per surviving bit), and a long-standing question posed by Mitzenmacher and Drinea (2006) was even whether $L > 0$.
 
-Mitzenmacher and Drinea answered positivity affirmatively by proving $C(d) \ge \frac{1}{9}(1 - d)$ via Jigsaw/run-length codes, showing that reliable communication at a positive rate per surviving bit is possible even as $d \to 1^-$. Dalai (2011) showed by channel composition $C(d_1 + d_2 - d_1 d_2) \le (1 - d_1) C(d_2)$ that $C(d)/(1 - d)$ is non-increasing, proving the limit $L$ exists and equals $\inf_{d \in (0,1)} C(d)/(1 - d)$. Despite nearly two decades of work using run-length renewal processes, Blahut–Arimoto-style numerical optimization, and genie-aided upper bounds, the gap between the best lower bound ($0.1221$) and best upper bound ($0.3745$) remains wide, and it is widely believed that the true limit $L$ is much closer to the lower bound (likely well below $1/4$).
+Mitzenmacher and Drinea answered positivity affirmatively by proving $C(d) \ge \frac{1}{9}(1 - d)$ via Jigsaw/run-length codes, showing that reliable communication at a positive rate per surviving bit is possible even as $d \to 1^-$. Dalai (2011) showed by channel composition $C(d_1 + d_2 - d_1 d_2) \le (1 - d_1) C(d_2)$ that $C(d)/(1 - d)$ is non-increasing, proving the limit $L$ exists and equals $\inf_{d \in (0,1)} C(d)/(1 - d)$. The current bounds leave a gap of about a factor of two. The older genie-aided upper bounds are useful for comparison with the 2026 converse.
 
 ## What is known
 
@@ -39,7 +40,8 @@ Mitzenmacher and Drinea answered positivity affirmatively by proving $C(d) \ge \
   - Rahmati–Duman (2014): $L \le 0.4143$ (extended to general $q$-ary deletion channels).
   - Cheraghchi (2019): clean analytical upper bounds via mean-limited channels.
   - Rubinstein–Con (2023): $C(d) < 0.3745 (1 - d)$ for all $d \ge 0.68$, hence $L \le 0.3745$.
-- **Exact value of $L$:** Completely open; even proving $L \le 1/4$ or $L \ge 1/5$ would be a major breakthrough.
+- **Quarter bound (Soysal, 2026).** Theorem 1.1 of [arXiv:2609.13351v2](https://arxiv.org/html/2609.13351v2) proves $C(d) \le (1-d)/4$ for every $13/20 \le d < 1$. Corollary 1.2 and Dalai’s limit theorem give $L \le 1/4$. Soysal’s [external Lean development](https://github.com/factoreminv/bdc/tree/9268117afb0348a3540536be4d0143d17de53ff0) checks the finite certificate and the converse. The catalog’s Lean entry uses its own finite-block capacity definition.
+- **Exact value of $L$.** Open. The benchmark $L \le 1/4$ is now known.
 
 ## References
 
@@ -49,3 +51,4 @@ Mitzenmacher and Drinea answered positivity affirmatively by proving $C(d) \ge \
 - M. Dalai, "A new bound on the capacity of the binary deletion channel with high deletion probabilities," *Proc. IEEE ISIT*, pp. 499–502, 2011.
 - M. Cheraghchi, "Capacity upper bounds for deletion-type channels," *J. ACM*, 66(2):Article 9, 2019.
 - I. Rubinstein and R. Con, "Improved upper and lower bounds on the capacity of the binary deletion channel," arXiv:2305.07156, 2023.
+- Ö. Soysal, [A New Upper Bound on the Binary Deletion Channel Capacity](https://arxiv.org/abs/2609.13351), 2026.
