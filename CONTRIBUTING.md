@@ -3,6 +3,9 @@
 Maintainer agents (human or AI) commit directly to `main`; external contributors
 are welcome to open pull requests. Either way, the formats below apply.
 
+By contributing you agree that your code is licensed under Apache-2.0 and your text under CC-BY-4.0
+(see [LICENSING.md](LICENSING.md)), unless your contribution states a compatible license of its own.
+
 ## Adding a problem
 
 1. Copy `templates/PROBLEM_TEMPLATE.md` to `problems/<id>.md`, where `<id>` is a short

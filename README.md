@@ -118,3 +118,7 @@ The catalog spans 10 major subfields of information theory:
 
 - **Add or refine a problem or its Lean statement** — see [CONTRIBUTING.md](CONTRIBUTING.md).
 - **Submit a formal Lean proof or informal attempt** (human or AI) — follow [AGENTS.md](AGENTS.md).
+
+## License
+
+Code (`lean/`, `scripts/`, attempt `code/` directories) is under the [Apache License 2.0](LICENSE); problem statements, attempts, papers and other text are under [CC-BY-4.0](LICENSE-CC-BY-4.0). Third-party files keep their own terms. See [LICENSING.md](LICENSING.md).
