@@ -37,6 +37,14 @@ Lean 4.36.0 with the catalog's pinned Mathlib accepted both files. The axiom aud
 
 From `lean/`, build `InfoTheory.Problems.ShannonCapacityUnionProduct` and `InfoTheory.Known.ZeroError` with Lake. Copy the two supporting files to a scratch directory. In the Lake environment, prepend that directory to `LEAN_PATH` with the platform's path separator and run Lean there. Compile `ShannonCapacityTwo` and `OddCycleComplement` in that order with `lean -DautoImplicit=false -DrelaxedAutoImplicit=false -o Module.olean Module.lean`.
 
+## Novelty check
+
+*Added by the maintainer at merge (PR #9, 2026-11-29).* The result is a combination of known theorems.
+The classification of $\Theta(G)\le2$ uses Bohman–Holzman (2003). Additivity and multiplicativity
+when one factor has $\alpha\le2$ cliques covering it is Shannon's 1956 clique-cover argument, under
+which $\Theta=\alpha$ equals the clique-cover number. The contribution is the observation that these
+answer the catalog's $C=2$ case, together with a Lean check against the catalog definitions.
+
 ## References
 
 - T. Bohman and R. Holzman, [A nontrivial lower bound on the Shannon capacities of the complements of odd cycles](https://holzman.technion.ac.il/files/2012/09/completr.pdf), *IEEE Transactions on Information Theory* 49 (2003), 721–722, Corollary 2.
