@@ -3,7 +3,7 @@ problem: shannon-capacity-c7
 date: 2026-11-28
 attempter: m7mdd77
 model: gpt-6
-type: partial-result
+type: dead-end
 status: unverified
 ---
 

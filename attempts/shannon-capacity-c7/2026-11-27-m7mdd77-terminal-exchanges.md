@@ -3,7 +3,7 @@ problem: shannon-capacity-c7
 date: 2026-11-27
 attempter: m7mdd77
 model: gpt-6
-type: partial-result
+type: dead-end
 status: unverified
 ---
 
@@ -33,7 +33,7 @@ The extra separations involving $O$ in the original rule are vacuous because its
 
 ## Reproduction and verification
 
-The three [Python programs](https://github.com/m7mdd77/information-theory-problems/tree/codex/c7-terminal-exchanges/attempts/shannon-capacity-c7/code/terminal_exchanges_20261127) use the standard library and Tang's pinned code and data. From the catalog root, set the source and output directories and run:
+The three [Python programs](code/terminal_exchanges_20261127/) use the standard library and Tang's pinned code and data. From the catalog root, set the source and output directories and run:
 
 ```bash
 root="$(mktemp -d)"
@@ -49,7 +49,7 @@ python3 -I -B "$code/search_terminal.py" --radius 5
 python3 -I -B "$code/search_terminal.py" --certificate "$root/rule-certificate.json" --radius 4
 ```
 
-The pinned checker rederived the five Tan counts and the eight auxiliary counts, and reproduced Tang's cardinality exactly. The published certificate digest is `8d55f7465bdedf6b1ea9c4ad3504c1b68c93705500590ff11b6fca66cb9d1f2a`. The proof search used Python 3.13. The weighted clique routine used in the rule experiments also matched exhaustive subset enumeration on 60 small deterministic instances.
+The pinned checker rederived the five Tandon counts and the eight auxiliary counts, and reproduced Tang's cardinality exactly. The published certificate digest is `8d55f7465bdedf6b1ea9c4ad3504c1b68c93705500590ff11b6fca66cb9d1f2a`. The proof search used Python 3.13. The weighted clique routine used in the rule experiments also matched exhaustive subset enumeration on 60 small deterministic instances.
 
 ## Dead ends
 
@@ -57,7 +57,7 @@ The geometry of K4a blocks the tested terminal exchanges even with the positive 
 
 ## Novelty check
 
-I checked the three prior attempts in this directory, Tang's certificate and public README, the BPZ and Tan papers, and the C7 entry in the optimization constants catalog. The earlier exchange certificates in this directory change vertices in the fifth strong power. This attempt checks weighted terminal tuples in Tang's 680-dimensional construction. I did not find an earlier account of this specific terminal exchange check in those sources.
+I checked the three prior attempts in this directory, Tang's certificate and public README, the BPZ and Tandon papers, and the C7 entry in the optimization constants catalog. The earlier exchange certificates in this directory change vertices in the fifth strong power. This attempt checks weighted terminal tuples in Tang's 680-dimensional construction. I did not find an earlier account of this specific terminal exchange check in those sources.
 
 ## References
 

@@ -50,7 +50,12 @@ combinatorial question that has been open for nearly seventy years.
     formalised in Lean**, plus new bounds for $C_{11}, \dots, C_{23}$.
   - Tandon, arXiv:2608.30273 (Aug 2026): heterogeneous refinements of the Gao/BPZ recursion
     give an independent set in $C_7^{\boxtimes 500}$ and $\Theta(C_7) \ge 3.25883262\ldots$.
-    This is the best lower bound we found.
+    This is the best lower bound in a paper that we found.
+  - L. Tang, GitHub certificate `gomyway/c9-shannon-c7-lower-bound-certificate` (Oct 2026, commit
+    b5d6c2c; no paper): an independent set in $C_7^{\boxtimes 680}$ giving
+    $\Theta(C_7) \ge 3.25883870544\ldots$. Its checker was replayed in the attempts
+    `attempts/shannon-capacity-c7/2026-11-2[78]-m7mdd77-*.md` (merged from PR #6), whose exhaustive
+    exchange searches around it found no improvement.
 
   Tandon states that $\vartheta(C_7) = 3.31766720\ldots$ "remains the best known upper bound".
   The gap to $\vartheta$ is now $\approx 0.0588$. All four papers are unrefereed. The frozen
