@@ -1,7 +1,9 @@
 ---
 id: entropy-region
 title: Characterize the Entropy Region for Four or More Random Variables
-status: open
+status: partially-solved
+formal_status: disproved
+formal_status_note: "kernel-checked: the 4-variable almost-entropic cone is NOT semialgebraic (GPT-6/Codex via lefttosolve PR #34235, ported and re-verified here); also answers the Gómez–Mejía–Montoya essential-conditionality question; explicit characterization of the region still open; not human-reviewed"
 category: entropy-inequalities
 posed_by: Zhang and Yeung (explicitly); implicit in Pippenger
 posed_year: 1998
@@ -41,7 +43,14 @@ independence axioms.
 - Matúš (2007): $\bar{\Gamma}^*_4$ is **not a polyhedron** — no finite list of linear
   inequalities characterizes it. Infinitely many independent non-Shannon inequalities
   exist (see also Dougherty–Freiling–Zeger's large computer-generated families).
-- **Semialgebraicity (the formalized question): open as of 2026-11-28.**
+- **Semialgebraicity (the formalized question): settled negatively, kernel-checked 2026-11-29 (AI-reviewed only; needs expert review).**
+  - *The result.* `lean/InfoTheory/Solutions/EntropyRegion.lean` proves `¬ Statement`, i.e. $\bar\Gamma^*_4$ is **not semialgebraic** (verify_proof OK, standard axioms). The proof was written by OpenAI Codex (GPT-6) for GitHub user YOHSUKE-TAKAHASHI and merged on the lefttosolve platform (lefttosolve2/open-math-agents PR #34235, against the statement in PR #25155 by nnkostov). It was ported here, and a bridge proves our `Statement` implies that platform's statement. The bridge handles the extra $\emptyset$ coordinate (it is always 0) and our closed-set $\{0\le P\}$ form of semialgebraicity.
+  - *The argument.* Write $V=-\mathrm{Ingleton}_{AB}$ and $P=I(A;C|B)+I(B;C|A)+I(A;D|B)+I(B;D|A)$. Up to relabeling, these four terms are the conditions of the GMM/Boege conditional Ingleton inequality. The proof has three steps.
+    1. A Behrend/Vandermonde incidence construction over $\mathbb F_q$ gives finite distributions with $V/P$ unbounded. So the conditional Ingleton inequality is *essentially conditional*, which answers the question Boege called "one of the most alluring open questions in this area".
+    2. Dougherty–Freiling–Zeger's Theorem 10 family, proved in Lean by conditional copies, caps $V \le 2^{-1/(8P)}$ on a 2-parameter slice.
+    3. A doubly-exponentially flat boundary is impossible for a semialgebraic set.
+  - *Status of the claim.* No published proof was found for 2016–2026. The search was AI-only and needs human confirmation. A search snippet mentions a second proof on lefttosolve (Cárdenes Wuttig and Tindall), which we could not open. See `attempts/entropy-region/2026-11-29-claude-opus-5-5-lefttosolve-nonsemialgebraic.md`.
+  - *History (before 2026-11-29: open):*
   - *The withdrawn claim.* Mejía and Montoya's arXiv:1510.02658 ("The almost-entropic regions are not semialgebraic") was **withdrawn** by the authors in v3 (22 Feb 2016), "due to a flaw in the proof of the main result".
   - *The GMM strategy.* Gómez, Mejía, and Montoya (*Int. J. Inf. Coding Theory* 4(1), 2017, Thm 22) show that non-semialgebraicity would follow if a specific conditional inequality were *essentially conditional*. That inequality is $I(A{:}C|D) = I(A{:}D|C) = I(B{:}C|D) = I(B{:}D|C) = 0 \Rightarrow H(A{:}B|C{:}D) \ge 0$ (Boege's notation for an Ingleton-type functional). Boege (arXiv:2502.20355, Feb 2025) states that "the question whether $H_4^*$ is semialgebraic is still open".
   - *Gaussian analogue.* Boege and Bouthat (arXiv:2606.23632, June 2026) solve the GMM problem for $4 \times 4$ positive definite matrices. They prove that the cone of absolutely bounded ratios of products of principal minors (the Gaussian analogue) is not polyhedral, and is **not semialgebraic over $\mathbb{Q}$**. Its semialgebraicity over $\mathbb{R}$ stays open. They note that "not enough is known about $\varphi_k$" to settle the entropic case.
