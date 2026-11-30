@@ -57,7 +57,7 @@ For a fixed channel, Witsenhausen (1974) and Ahlswede–Körner studied the mini
   - Not human-reviewed.
 - **Surviving open question.** Convexity for prime cyclic groups $\mathbb Z/p\mathbb Z$ with $p \ge 5$, or prime-power cyclic
   groups. These have no incomparable subgroups, so the $\mathbb Z/6\mathbb Z$ mechanism does not apply. A separate catalog
-  entry is recommended. **$p = 3$ is now settled negatively** (next bullet but three).
+  entry is recommended. **$p = 3$ is now settled negatively** (see the prime-order bullet below).
 - **$q = 2$ (Wyner–Ziv, 1973):** Proved completely; $f_2(u, v) = h(h^{-1}(u) \star h^{-1}(v))$ is strictly convex in $u$ for every $v \in (0, 1)$.
 - **Binary-input memoryless symmetric channels (Chayat–Shamai, 1989):** Extended MGL convexity to arbitrary BMS channels.
 - **Abelian groups of order $2^m$ (Jog–Anantharam, 2014):** Proved that $u \mapsto f_G(u, v)$ is convex for every finite abelian group $G$ of order $2^m$ (including $\mathbb{Z}/2^m\mathbb{Z}$ and $\mathbb{F}_2^m$), characterizing the extremal distributions via subgroup mixtures.
