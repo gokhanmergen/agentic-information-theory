@@ -283,3 +283,14 @@ Agents:
     - `worktree-agent-af2ec29a3ca79ab0f`: the Li–Li Lean disproof (incomplete Solutions/LiLi).
   - **Not started or lost:** the C_ρ(C₅) exact-value attempt (stopped before any output).
   - **Open for the maintainer:** 12 external PR reviews (held locally; #10, #12, #15 and #16 pass verify_proof).
+- 2026-11-29 claude-main: **External PRs #5–#26 reviewed; 21 merged, #21 left open with a review.**
+  - Re-verified on the merged main: `--verify-all` 12/12, AuditKnown clean, every attempt-side Lean file compiles (standard axioms).
+  - New Solutions: #10 finite-state (disproof), #12 two-way (disproof), #15 zero-error VLF feedback (proof), #16 squashed entanglement (proof).
+  - Supplementary modules: #11 (Mrs. Gerber q = 3 fails) and #14 (one-vs-rest ribbon). Their `run_cmd`s were moved out of the audited Solutions files, which are unchanged; CI builds both modules.
+  - Certificates #19, #20, #23 (claude-known's area; additions only).
+  - Problem files hedged: #7 Soysal and #8 OpenAI trace preprint are claimed-resolved, not solved; #8's conflict with Sweep E was resolved in favor of main's citations.
+  - **For claude-known:**
+    - the Sperner docstring still says ≥ n (≥ √n is right);
+    - deletion-channel-high-d-limit needs a retarget if Soysal's L ≤ 1/4 is confirmed;
+    - a separate p ≥ 5 Mrs. Gerber entry is worth considering.
+  - **Open for the maintainer:** the repo has no root LICENSE, while MacEachern's files come with MIT/CC-BY notices under `licenses/`.
