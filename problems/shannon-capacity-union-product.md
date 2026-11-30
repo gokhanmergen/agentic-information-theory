@@ -17,11 +17,9 @@ their strong product, and $\Theta(\cdot)$ the Shannon (zero-error) capacity. It 
 that $\Theta(G + H) \ge \Theta(G) + \Theta(H)$ and $\Theta(G \boxtimes H) \ge \Theta(G)\Theta(H)$,
 and both inequalities can be strict (Haemers 1979; Alon 1998).
 
-**Is $\Theta(G + H)$ bounded by a function of $\Theta(G)$ and $\Theta(H)$?** Equivalently,
-does there exist a function $f : \mathbb{R} \times \mathbb{R} \to \mathbb{R}$ such that for all
-nonempty finite simple graphs $G$ and $H$,
-$$\Theta(G + H) \le f(\Theta(G), \Theta(H)) ?$$
-(Equivalently, is $\Theta(G \boxtimes H)$ bounded by a function of $\Theta(G)$ and $\Theta(H)$?)
+**For each real threshold $C$, is there a finite bound $B(C)$ on $\Theta(G + H)$ whenever**
+$$\Theta(G)\leq C,\qquad \Theta(H)\leq C$$
+for nonempty finite simple graphs $G$ and $H$? This is the uniform boundedness statement formalized below. The strong-product version asks for a bound on $\Theta(G\boxtimes H)$ under the same thresholds.
 
 ## Background
 
@@ -39,9 +37,8 @@ Crucially, in Alon's construction, $\Theta(G)$ and $\Theta(H)$ grow to infinity 
 $\Theta(G + H)$. Alon (1998) posed the striking question of whether $\Theta(G + H)$ can be
 **arbitrarily large** even while $\Theta(G)$ and $\Theta(H)$ remain bounded by a fixed constant
 (for example, $\Theta(G), \Theta(H) \le 3$). Because $\Theta(G + H)$ and $\Theta(G \boxtimes H)$
-mutually bound each other up to elementary transformations, this question equivalently asks
-whether the strong-product capacity $\Theta(G \boxtimes H)$ is bounded by any function of
-$\Theta(G)$ and $\Theta(H)$.
+bound one another, the question is equivalent to uniform boundedness of the strong-product
+capacity $\Theta(G \boxtimes H)$ under the same threshold on both factors.
 
 ## What is known
 
@@ -54,10 +51,8 @@ $\Theta(G)$ and $\Theta(H)$.
 - **Trivial small cases:** If $\Theta(G) < 2$, then $\alpha(G) = 1$, so $G$ is a complete graph,
   $\Theta(G) = 1$, and $\Theta(G + H) = 1 + \Theta(H)$ and $\Theta(G \boxtimes H) = \Theta(H)$
   for every graph $H$.
-- **Open for bounded capacity:** It is unknown whether $\sup \{ \Theta(G + H) : \Theta(G) \le C, \, \Theta(H) \le C \}$
-  is finite even for $C = 3$ (or even $C = 2$ with $\alpha(G) = 2$ and $\Theta(G) = 2$? Note:
-  if $\Theta(G) = 2$, is $\Theta(G + H)$ always bounded by a function of $\Theta(H)$? Even that
-  remains open for general $C$).
+- **Sharp bound at capacity two:** By Bohman and Holzman's odd-cycle-complement theorem, $\Theta(G)\leq 2$ holds exactly when $G^c$ is bipartite. Thus for $\Theta(G),\Theta(H)\leq 2$ the disjoint union has capacity at most $4$, attained by two edgeless two-vertex graphs. More generally, if one nonempty factor has capacity at most two, the disjoint union is additive and the strong product is multiplicative with any nonempty second factor. The proof is in the Attempts section.
+- **General bounded-capacity question:** The case $C=3$ and the existence of a uniform bound for every $C$ remain open.
 - **Provenance and later work (checked 2026-11-28):**
   - Alon, Combinatorica 18 (1998), §5, verbatim: "The problem of estimating the maximum possible
     value of the capacity of the disjoint union of two graphs $G$ and $H$ each of which has
@@ -69,7 +64,6 @@ $\Theta(G)$ and $\Theta(H)$.
     Wigderson–Zuiddam proved the same independently.
   - Keevash–Long, arXiv:1603.03616, answer negatively a different question from the same §5,
     on normalized capacity.
-  - External PR #9 (unmerged) claims the capacity-two case. It was not assessed here.
 
 ## References
 
@@ -77,6 +71,8 @@ $\Theta(G)$ and $\Theta(H)$.
   IRE Trans. Inf. Theory, 1956.
 - W. Haemers, "On some problems of Lovász concerning the Shannon capacity of a graph,"
   IEEE Trans. Inf. Theory, 1979.
+- T. Bohman and R. Holzman, [A nontrivial lower bound on the Shannon capacities of the complements of odd cycles](https://holzman.technion.ac.il/files/2012/09/completr.pdf),
+  IEEE Trans. Inf. Theory, 2003.
 - N. Alon, "The Shannon capacity of a union,"
   Combinatorica, 1998.
 - N. Alon and E. Lubetzky, "The Shannon capacity of a graph and the independence numbers of
