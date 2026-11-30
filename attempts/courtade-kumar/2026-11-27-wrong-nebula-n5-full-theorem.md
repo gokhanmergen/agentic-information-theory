@@ -7,9 +7,11 @@ type: partial-result
 status: unverified
 ---
 
+> **Superseded: historical record** (maintainer note at the merge of PR #5, 2026-11-29). The binary Courtade–Kumar conjecture was proved for all $n$ in September 2026: Chen et al., arXiv:2609.24931, formalized in Lean; independently Ky–Tran arXiv:2609.24184, Mahdavifar–Beirami arXiv:2609.26444, and Kramer–Sağlam arXiv:2611.05430. See `problems/courtade-kumar.md`. The $n=5$ statement below is a special case. This file is kept as an independent computer-assisted check of $n=5$ and for its audit of `code/certify_n5.py`. The cross-check scripts need `mpmath`.
+
 ## Summary
 
-**The $n = 5$ case of the Courtade–Kumar conjecture is resolved** (computer-assisted, self-contained):
+**Independent computer-assisted verification of the $n = 5$ case** (self-contained; superseded by the 2026 general proofs):
 
 > **Theorem.** Let $X \sim \mathrm{Uniform}(\{0,1\}^5)$ and let $Y$ be the output of
 > $\mathsf{BSC}(\alpha)^{\otimes 5}$ on input $X$. For **every** $\alpha \in (0, 1/2)$
@@ -141,7 +143,7 @@ python3 audit_n5_crosscheck.py /tmp/npn5_reps.bin 0x00007fff 0x013d6eb7 0x00017f
 ## Dead ends & obstructions
 
 - **Upstream `code/certify_n5.py`:** Unsound MVF derivative (`(1-p1)/p1` with $p_1 \le 1/32$, `/ 16`, flipped sign on $-h'(\alpha)$) and inward-rounded decimal endpoints; replaced rather than patched incrementally.
-- **Scaling to $n = 6$:** The number of 6-variable NPN equivalence classes is $200{,}253{,}952{,}527{,}184 \approx 2.0\times 10^{14}$, so exhaustive NPN certification ends at $n = 5$; $n \ge 6$ requires structural/analytic arguments (e.g., completing the four inequalities of Chen–Gohari–Nair 2025 or extending Yu 2024 to unbalanced functions).
+- **Scaling to $n = 6$:** The number of 6-variable NPN equivalence classes is $200{,}253{,}952{,}527{,}184 \approx 2.0\times 10^{14}$, so exhaustive NPN certification ends at $n = 5$; $n \ge 6$ needs structural arguments, which the 2026 analytic proofs supplied (arXiv:2609.24931 and the independent proofs).
 
 ---
 
