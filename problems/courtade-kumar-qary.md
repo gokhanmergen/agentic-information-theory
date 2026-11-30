@@ -19,6 +19,13 @@ $$W(y \mid x) = \begin{cases} 1 - \alpha & \text{if } y = x, \\ \dfrac{\alpha}{q
 $$I(f(X); Y) \;\le\; \log_2 q - h(\alpha) - \alpha \log_2(q - 1),$$
 where $h(\alpha) = -\alpha \log_2 \alpha - (1-\alpha)\log_2(1-\alpha)$ is the binary entropy function. Equality is achieved by any single-coordinate ("dictator") function $f(x) = \pi(x_i)$ for a bijection $\pi$ of $\{0, \dots, q-1\}$.
 
+- **Cartesian-product fibers:** At every alphabet size and input length,
+  the conjectured bound and equality cases hold across the full noise
+  range for quantizers whose nonempty fibers are products over disjoint
+  coordinate blocks, with each factor a Cartesian product or its complement
+  in that block. See the Cartesian-fiber attempt for the proof and the bound
+  with an arbitrary number of labels.
+
 ## Background
 
 In their 2014 paper introducing the most-informative Boolean function conjecture for $q = 2$, Courtade and Kumar reportedly also asked (unverified; see the provenance check below) whether dictator optimality extends to larger alphabets $q \ge 3$ under the $q$-ary symmetric channel $\mathsf{QSC}(q, \alpha)$, and more generally to functions $f : \mathcal{X}^n \to \mathcal{U}$ of fixed output cardinality. The $q$-ary case is strictly harder than the binary case: not only does it contain the binary Courtade–Kumar conjecture at $q = 2$, but the hypercontractive parameters of $\mathsf{QSC}(q, \alpha)$ degrade asymmetrically with $q$ (the log-Sobolev constant depends on $q$ differently from the Poincaré constant), breaking naive generalizations of binary Fourier-analytic arguments.
