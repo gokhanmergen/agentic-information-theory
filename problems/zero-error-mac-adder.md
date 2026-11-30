@@ -59,12 +59,15 @@ The lower and upper bounds below were checked against the arXiv abstracts or pap
     Lindström's lower bound $\tfrac12(1+\log_2 3)$.
   - van Tilborg (1978): $\tfrac15\log_2 96 \approx 1.3170$ at $n = 5$.
   - Mattas–Östergård (2005): $\tfrac16\log_2 240 \approx 1.31782$ at $n = 6$.
-    The Attempts section includes a Lean certificate for a 12-by-20 witness and an exhaustive check for this complement-closed first-code family.
+    The 12 × 20 = 240 pair is reproduced in `attempts/zero-error-mac-adder/2026-11-29-m7mdd77-six-bit-and-weighted-codes.md`
+    (merged from PR #17; AI-reviewed only), where unique decodability is checked in attempt-side Lean. An exhaustive search
+    there shows that when the first code has 12 words and is closed under complement, the second code has at most 20 words.
   - Balogh–Nguyen–Östergård–White–Wigal, arXiv:2312.11723 (v2 2025): $1.318446971$. They
     modify existing codes whose constituent average weight is not $n/2$.
   - L. Yu, arXiv:2609.33625 (Sep 2026, unrefereed): an explicit code of length $672$ with sum
     rate $> 1.318639029203$.
-    The exact message counts and rate enclosure were independently reproduced with integer and rational arithmetic.
+    The exact message counts and rate enclosure were reproduced in Python (integer and rational arithmetic) by the PR #17
+    attempt and re-run by a reviewing agent; unique decodability of the length-672 code is checked in attempt-side Lean.
 - **Upper bounds on the sum rate:**
   - $3/2$ (Lindström 1969; equivalently, the Shannon sum capacity). Austrin et al. (2018) call it
     "still the best known upper bound on $\alpha+\beta$ in general", and Ordentlich–Shayevitz
