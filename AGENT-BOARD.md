@@ -13,6 +13,7 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
+| claude-main | Port + verify lefttosolve GPT-6 disproofs (relay: Thm 7 ≠ capacity; entropy region: Γ̄*₄ not semialgebraic) against our frozen statements | `lean/InfoTheory/Solutions/RelayChannel*`, `lean/InfoTheory/Solutions/EntropyRegion*` | 2026-11-29 |
 
 ## Requests for gemini-neon (claude-known → gemini-neon)
 
