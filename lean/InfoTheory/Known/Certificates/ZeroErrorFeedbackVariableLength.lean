@@ -1,5 +1,5 @@
 import InfoTheory.Problems.ZeroErrorFeedbackVariableLength
-import InfoTheory.Known
+import InfoTheory.Known.Channels
 
 /-!
 # Certificate for `InfoTheory.Problems.ZeroErrorFeedbackVariableLength`
@@ -21,6 +21,11 @@ variable-length feedback codes with `E[τ] ≤ log₂ M / C + C₀` for all `M �
   (`C > 0` and a zero transition), and `noiseless_bound_M2` — the bound of `Statement` holds
   for it at `M = 2` with `C₀ = 0`.
 
+* `no_zeroErrorVLF_of_sameOutputSupport`, `distinguishing_transition_of_zeroErrorVLF` —
+  exact decoding for two or more messages requires unequal conditional output supports.
+* `stop_false_on_common_symbol`, `survivalMass_ge_pow_of_common_symbol` — a common output
+  with probability at least `r > 0` forces survival mass at least `r^t` at every horizon.
+
 ## Not certified
 * The Wald/Fano converse `E[τ] ≥ log₂ M / C` for general zero-error VLF codes.
 * The first-order result (Burnashev 1976) that the zero-error VLF capacity equals `C` when a
@@ -37,6 +42,172 @@ theorem pathProb_nonneg {α β : Type*} [Fintype α] [Fintype β] (W : DMC α β
     (enc : ∀ t : ℕ, Fin M → (Fin t → β) → α) (m : Fin M) (t : ℕ) (y : Fin t → β) :
     0 ≤ pathProb W enc m t y :=
   Finset.prod_nonneg fun _ _ => W.nonneg _ _
+
+section Supports
+
+variable {α β : Type*} [Fintype α] [Fintype β]
+
+/-- Every input letter gives positive probability to the same set of outputs. -/
+def SameOutputSupport (W : DMC α β) : Prop :=
+  ∀ x x' y, 0 < W.trans x y ↔ 0 < W.trans x' y
+
+/-- With identical row supports, a path has positive probability for one message
+exactly when it has positive probability for another. -/
+theorem pathProb_pos_iff_of_sameOutputSupport {W : DMC α β}
+    (hW : SameOutputSupport W) {M : ℕ}
+    (enc : ∀ t : ℕ, Fin M → (Fin t → β) → α)
+    (m m' : Fin M) (t : ℕ) (y : Fin t → β) :
+    0 < pathProb W enc m t y ↔ 0 < pathProb W enc m' t y := by
+  have transfer (u v : Fin M) (hp : 0 < pathProb W enc u t y) :
+      0 < pathProb W enc v t y := by
+    unfold pathProb at hp ⊢
+    apply Finset.prod_pos
+    intro i hi
+    have hne := Finset.prod_ne_zero_iff.mp hp.ne' i hi
+    exact (hW _ _ _).mp (lt_of_le_of_ne (W.nonneg _ _) hne.symm)
+  exact ⟨transfer m m', transfer m' m⟩
+
+open Classical in
+/-- Almost-sure termination supplies a reachable first-stopping transcript for
+each message. -/
+theorem exists_reachable_stopPath {W : DMC α β} {M : ℕ}
+    {enc : ∀ t : ℕ, Fin M → (Fin t → β) → α}
+    {stop : ∀ t : ℕ, (Fin t → β) → Bool}
+    {dec : ∀ t : ℕ, (Fin t → β) → Fin M}
+    (hcode : IsZeroErrorVLFCode W M enc stop dec) (m : Fin M) :
+    ∃ (t : ℕ) (y : Fin t → β), IsStopPath stop t y ∧ 0 < pathProb W enc m t y := by
+  by_contra! habs
+  have hzero (t : ℕ) : (∑ y : Fin t → β,
+      if IsStopPath stop t y then pathProb W enc m t y else 0) = 0 := by
+    apply Finset.sum_eq_zero
+    intro y _
+    split_ifs with hs
+    · exact le_antisymm (habs t y hs) (pathProb_nonneg W enc m t y)
+    · rfl
+  have hmass := hcode.2.1 m
+  simp_rw [hzero, tsum_zero] at hmass
+  exact zero_ne_one hmass
+
+/-- The vanishing-error capacity does not enter the support converse. Identical
+row supports rule out zero-error variable-length coding for two or more messages. -/
+theorem no_zeroErrorVLF_of_sameOutputSupport {W : DMC α β} (hW : SameOutputSupport W)
+    {M : ℕ} (hM : 2 ≤ M)
+    (enc : ∀ t : ℕ, Fin M → (Fin t → β) → α)
+    (stop : ∀ t : ℕ, (Fin t → β) → Bool)
+    (dec : ∀ t : ℕ, (Fin t → β) → Fin M) : ¬ IsZeroErrorVLFCode W M enc stop dec := by
+  intro hcode
+  let m₀ : Fin M := ⟨0, by omega⟩
+  let m₁ : Fin M := ⟨1, by omega⟩
+  obtain ⟨t, y, hs, hp⟩ := exists_reachable_stopPath hcode m₀
+  have hp₁ := (pathProb_pos_iff_of_sameOutputSupport hW enc m₀ m₁ t y).mp hp
+  have he := (hcode.2.2.2 m₀ t y hs hp).symm.trans (hcode.2.2.2 m₁ t y hs hp₁)
+  have hv := congrArg Fin.val he
+  exact Nat.zero_ne_one hv
+
+/-- A nontrivial zero-error VLF code needs an output possible under one input and
+impossible under another. -/
+theorem distinguishing_transition_of_zeroErrorVLF {W : DMC α β} {M : ℕ} (hM : 2 ≤ M)
+    {enc : ∀ t : ℕ, Fin M → (Fin t → β) → α}
+    {stop : ∀ t : ℕ, (Fin t → β) → Bool}
+    {dec : ∀ t : ℕ, (Fin t → β) → Fin M}
+    (hcode : IsZeroErrorVLFCode W M enc stop dec) :
+    ∃ x x' y, 0 < W.trans x y ∧ W.trans x' y = 0 := by
+  by_contra! hnone
+  have transfer (x x' : α) (y : β) (hp : 0 < W.trans x y) : 0 < W.trans x' y :=
+    lt_of_le_of_ne (W.nonneg _ _) (Ne.symm (hnone x x' y hp))
+  have hw : SameOutputSupport W := fun x x' y => ⟨transfer x x' y, transfer x' x y⟩
+  exact no_zeroErrorVLF_of_sameOutputSupport hw hM enc stop dec hcode
+
+/-- A transcript that repeats an output possible from all inputs can never trigger
+a zero-error stop when there are two or more messages. -/
+theorem stop_false_on_common_symbol {W : DMC α β} {M : ℕ} (hM : 2 ≤ M)
+    {enc : ∀ t : ℕ, Fin M → (Fin t → β) → α}
+    {stop : ∀ t : ℕ, (Fin t → β) → Bool}
+    {dec : ∀ t : ℕ, (Fin t → β) → Fin M}
+    (hcode : IsZeroErrorVLFCode W M enc stop dec) (y : β)
+    (hy : ∀ x, 0 < W.trans x y) (t : ℕ) :
+    stop t (fun _ => y) = false := by
+  classical
+  by_contra! hfalse
+  have htrue : stop t (fun _ => y) = true := by
+    cases h : stop t (fun _ => y) <;> simp_all
+  have hex : ∃ n, stop n (fun _ => y) = true := ⟨t, htrue⟩
+  let n := Nat.find hex
+  have hfirst : IsStopPath stop n (fun _ => y) := by
+    refine ⟨Nat.find_spec hex, ?_⟩
+    intro s
+    have hn : ¬ stop s.1 (fun _ => y) = true := Nat.find_min hex s.isLt
+    cases he : stop s.1 (fun _ => y) <;> simp_all
+  have hpos (m : Fin M) : 0 < pathProb W enc m n (fun _ => y) :=
+    Finset.prod_pos fun i _ => hy (enc i.val m (fun _ => y))
+  let m₀ : Fin M := ⟨0, by omega⟩
+  let m₁ : Fin M := ⟨1, by omega⟩
+  have he := (hcode.2.2.2 m₀ n _ hfirst (hpos m₀)).symm.trans
+    (hcode.2.2.2 m₁ n _ hfirst (hpos m₁))
+  exact Nat.zero_ne_one (congrArg Fin.val he)
+
+open Classical in
+/-- Total probability of length-`t` output paths for which no stop has occurred
+at a prefix of length at most `t`. -/
+noncomputable def survivalMass {M : ℕ} (W : DMC α β)
+    (enc : ∀ s : ℕ, Fin M → (Fin s → β) → α) (m : Fin M)
+    (stop : ∀ s : ℕ, (Fin s → β) → Bool) (t : ℕ) : ℝ :=
+  ∑ y : Fin t → β,
+    if ∀ s : Fin (t + 1), stop s.1
+      (fun i => y ⟨i.1, i.2.trans_le (Nat.le_of_lt_succ s.2)⟩) = false
+    then pathProb W enc m t y else 0
+
+/-- A common output of probability at least r forces a surviving transcript of
+probability at least r^t at every horizon t. -/
+theorem survivalMass_ge_pow_of_common_symbol {W : DMC α β} {M : ℕ} (hM : 2 ≤ M)
+    {enc : ∀ t : ℕ, Fin M → (Fin t → β) → α}
+    {stop : ∀ t : ℕ, (Fin t → β) → Bool}
+    {dec : ∀ t : ℕ, (Fin t → β) → Fin M}
+    (hcode : IsZeroErrorVLFCode W M enc stop dec) (y : β) {r : ℝ} (hr : 0 < r)
+    (hy : ∀ x, r ≤ W.trans x y) (m : Fin M) (t : ℕ) :
+    r ^ t ≤ survivalMass W enc m stop t := by
+  classical
+  let z : Fin t → β := fun _ => y
+  have hsurvive (s : Fin (t + 1)) :
+      stop s.1 (fun i => z ⟨i.1, i.2.trans_le (Nat.le_of_lt_succ s.2)⟩) = false :=
+    stop_false_on_common_symbol hM hcode y (fun x => hr.trans_le (hy x)) s.1
+  have hpath : r ^ t ≤ pathProb W enc m t z := by
+    calc
+      r ^ t = ∏ _ : Fin t, r := by simp
+      _ ≤ _ := Finset.prod_le_prod₀ (fun _ _ => hr.le) (fun i _ => hy (enc i.val m (fun _ => y)))
+  unfold survivalMass
+  exact hpath.trans (by
+    have hsum := Finset.single_le_sum
+      (f := fun (z' : Fin t → β) =>
+        if ∀ s : Fin (t + 1), stop s.1
+          (fun i => z' ⟨i.1, i.2.trans_le (Nat.le_of_lt_succ s.2)⟩) = false
+        then pathProb W enc m t z' else 0)
+      (fun x _ => by split_ifs; exact pathProb_nonneg W enc m t x; exact le_rfl)
+      (a := z) (Finset.mem_univ z)
+    simpa only [ite_eq_left hsurvive] using hsum)
+
+/-- A binary symmetric channel with strictly interior crossover probability
+has identical full row supports. -/
+theorem bsc_sameOutputSupport {ε : ℝ} (h0 : 0 < ε) (h1 : ε < 1) :
+    SameOutputSupport (bsc ε h0.le h1.le) := by
+  have hpos (x y : Bool) : 0 < (bsc ε h0.le h1.le).trans x y := by
+    simp only [bsc]
+    split_ifs <;> linarith
+  intro x x' y
+  exact iff_of_true (hpos x y) (hpos x' y)
+
+/-- On a binary erasure channel, the all-erasure path contributes at least ε^t
+to survival under each message. -/
+theorem bec_survivalMass_ge_pow {ε : ℝ} (h0 : 0 < ε) (h1 : ε ≤ 1) {M : ℕ}
+    (hM : 2 ≤ M)
+    {enc : ∀ t : ℕ, Fin M → (Fin t → Option Bool) → Bool}
+    {stop : ∀ t : ℕ, (Fin t → Option Bool) → Bool}
+    {dec : ∀ t : ℕ, (Fin t → Option Bool) → Fin M}
+    (hcode : IsZeroErrorVLFCode (bec ε h0.le h1) M enc stop dec) (m : Fin M) (t : ℕ) :
+    ε ^ t ≤ survivalMass (bec ε h0.le h1) enc m stop t :=
+  survivalMass_ge_pow_of_common_symbol hM hcode none h0 (fun _ => le_rfl) m t
+
+end Supports
 
 /-- The fixed-length stopping rule `stop t _ = (t = n)`. -/
 def fixedStop {β : Type*} (n : ℕ) : ∀ t : ℕ, (Fin t → β) → Bool := fun t _ => decide (t = n)
