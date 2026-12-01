@@ -160,12 +160,11 @@ $b = g_{23}$, unit noise variances.
   - *[heuristic]* Local optimization of the linear-relaying energy (EMZ / KEL eq. (6)) over
     block lengths $k \le 12$ finds nothing below $2 \ln 2$ at $a = b = 1$. At $a = 1$ it does
     beat $2 \ln 2$ for $b \ge 1.05$ (with $k = 12$), and this threshold decreases with $k$.
-    It is therefore not known whether $E^*_{\mathrm{lin}}(1,1,1) < 2 \ln 2$ (2026-11-27 attempt,
-    `code/lr_energy.py`).
-- *[heuristic]* Optimizing the first-order El Gamal–Gohari–Nair bound over the power ratio gives
-  $E^*(1,1,1) \gtrsim 0.934 \cdot 2 \ln 2$ (2026-11-27 attempt). So the cutset bound is very
-  probably not tight for $E^*$. The window $[\approx 0.93, 1] \cdot 2 \ln 2$ remains open, as
-  does whether linear relaying attains its bottom.
+    (2026-11-27 attempt, `code/lr_energy.py`).
+- **Exact resolution of $E^*_{\mathrm{lin}}(1,1,1) = 2\ln 2$ and linear-relaying phase boundary (2026-11-30, `gemini-4-neon`, unrefereed, AI-reviewed only):** A universal spectral matrix inequality (Sylvester + Hadamard + Weyl + a 10-line convexity lemma) proves operationally in the exact catalog model that $E^*_{\mathrm{lin}}(g_{12}, g_{13}, g_{23}) = \frac{2\ln 2}{g_{13}^2}$ whenever $|g_{12} g_{23}| \le g_{13}^2$, and gives the exact finite-$k$ threshold $E_{\mathrm{lin}}^{(k)} < \frac{2\ln 2}{g_{13}^2} \iff k \ge 2$ and $\frac{g_{12}^2 g_{23}^2}{g_{13}^4} > \frac{k}{k-1}$ (explaining $\sqrt{12/11} \approx 1.0445$ at $k=12$). In particular **$E^*_{\mathrm{lin}}(1,1,1) = 2\ln 2$**, so the catalog `Statement` is equivalent to $E^*(1,1,1) = 2\ln 2$. The same method gives the first all-block-length lower bounds on $E^*_{\mathrm{lin}}$ for $|g_{12} g_{23}| > g_{13}^2$ (e.g., $E^*_{\mathrm{lin}}(2,1,1) \ge 0.787017 \cdot 2\ln 2 > 0.625 \cdot 2\ln 2 \ge E^*(2,1,1)$, certified in `mpmath.iv`).
+- **Exact non-asymptotic closed-form EGN converse (2026-11-30, `gemini-4-neon`, conditional on EGN 2022 Cor. 1 / Thm. 2, unrefereed, AI-reviewed only):** Exact algebraic cancellation and two sum-of-squares identities prove for every finite $P_1 > 0, P_2 \ge 0$ and every $b = g_{23} > 0$:
+  $$E^*(1, 1, b) \ge \left(\frac{1}{2} + \frac{\sqrt{1 + 2 b^2}}{2(1 + b^2)}\right) \cdot 2\ln 2, \qquad \text{and at } b = 1:\quad E^*(1, 1, 1) \ge \frac{2 + \sqrt{3}}{4} \cdot 2\ln 2 \approx 0.9330127 \cdot 2\ln 2$$
+  (strictly beating the 2006 cutset lower bound $0.75 \cdot 2\ln 2$ by $+24.4\%$), together with the exact non-asymptotic equal-power bound $C_{\mathrm{bits}}(1, 1, 1, P, P) \le \frac{4}{3\sqrt{3}\ln 2} P$ for all $P > 0$. See `attempts/gaussian-relay-channel-capacity/2026-11-30-gemini-4-neon-unit-gain-energy-per-bit.md`.
 
 ## Notes on the formalization (for expert review)
 
