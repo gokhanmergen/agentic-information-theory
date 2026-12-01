@@ -1,0 +1,87 @@
+A. X uniform on a type class (orbit of S_s); I/s maximised over w; C = 1-h(p)
+  p=0.01: C=0.9192
+     s=    2  max_w I/s=0.4894  gap C-I/s=0.4298  Claim-3 lower bound (w=s/2)=-0.8733
+     s=    4  max_w I/s=0.6293  gap C-I/s=0.2899  Claim-3 lower bound (w=s/2)=-0.1613
+     s=    8  max_w I/s=0.7411  gap C-I/s=0.1781  Claim-3 lower bound (w=s/2)=0.2730
+     s=   16  max_w I/s=0.8187  gap C-I/s=0.1005  Claim-3 lower bound (w=s/2)=0.5387
+     s=   32  max_w I/s=0.8665  gap C-I/s=0.0527  Claim-3 lower bound (w=s/2)=0.6991
+     s=   64  max_w I/s=0.8930  gap C-I/s=0.0263  Claim-3 lower bound (w=s/2)=0.7939
+     s=  128  max_w I/s=0.9063  gap C-I/s=0.0129  Claim-3 lower bound (w=s/2)=0.8488
+     s=  256  max_w I/s=0.9128  gap C-I/s=0.0064  Claim-3 lower bound (w=s/2)=0.8801
+     s= 1024  max_w I/s=0.9176  gap C-I/s=0.0016  Claim-3 lower bound (w=s/2)=0.9075
+  p=0.05: C=0.7136
+     s=    2  max_w I/s=0.4401  gap C-I/s=0.2735  Claim-3 lower bound (w=s/2)=-1.0789
+     s=    4  max_w I/s=0.5515  gap C-I/s=0.1621  Claim-3 lower bound (w=s/2)=-0.3669
+     s=    8  max_w I/s=0.6293  gap C-I/s=0.0843  Claim-3 lower bound (w=s/2)=0.0674
+     s=   16  max_w I/s=0.6730  gap C-I/s=0.0406  Claim-3 lower bound (w=s/2)=0.3331
+     s=   32  max_w I/s=0.6940  gap C-I/s=0.0196  Claim-3 lower bound (w=s/2)=0.4935
+     s=   64  max_w I/s=0.7039  gap C-I/s=0.0097  Claim-3 lower bound (w=s/2)=0.5883
+     s=  128  max_w I/s=0.7088  gap C-I/s=0.0048  Claim-3 lower bound (w=s/2)=0.6432
+     s=  256  max_w I/s=0.7112  gap C-I/s=0.0024  Claim-3 lower bound (w=s/2)=0.6745
+     s= 1024  max_w I/s=0.7130  gap C-I/s=0.0006  Claim-3 lower bound (w=s/2)=0.7019
+  p=0.11: C=0.5001
+     s=    2  max_w I/s=0.3568  gap C-I/s=0.1433  Claim-3 lower bound (w=s/2)=-1.2924
+     s=    4  max_w I/s=0.4276  gap C-I/s=0.0724  Claim-3 lower bound (w=s/2)=-0.5804
+     s=    8  max_w I/s=0.4669  gap C-I/s=0.0332  Claim-3 lower bound (w=s/2)=-0.1462
+     s=   16  max_w I/s=0.4846  gap C-I/s=0.0155  Claim-3 lower bound (w=s/2)=0.1196
+     s=   32  max_w I/s=0.4925  gap C-I/s=0.0076  Claim-3 lower bound (w=s/2)=0.2799
+     s=   64  max_w I/s=0.4963  gap C-I/s=0.0037  Claim-3 lower bound (w=s/2)=0.3747
+     s=  128  max_w I/s=0.4982  gap C-I/s=0.0019  Claim-3 lower bound (w=s/2)=0.4297
+     s=  256  max_w I/s=0.4992  gap C-I/s=0.0009  Claim-3 lower bound (w=s/2)=0.4610
+     s= 1024  max_w I/s=0.4999  gap C-I/s=0.0002  Claim-3 lower bound (w=s/2)=0.4884
+  p=0.2: C=0.2781
+     s=    2  max_w I/s=0.2303  gap C-I/s=0.0478  Claim-3 lower bound (w=s/2)=-1.5144
+     s=    4  max_w I/s=0.2581  gap C-I/s=0.0200  Claim-3 lower bound (w=s/2)=-0.8024
+     s=    8  max_w I/s=0.2694  gap C-I/s=0.0087  Claim-3 lower bound (w=s/2)=-0.3682
+     s=   16  max_w I/s=0.2740  gap C-I/s=0.0041  Claim-3 lower bound (w=s/2)=-0.1024
+     s=   32  max_w I/s=0.2761  gap C-I/s=0.0020  Claim-3 lower bound (w=s/2)=0.0579
+     s=   64  max_w I/s=0.2771  gap C-I/s=0.0010  Claim-3 lower bound (w=s/2)=0.1527
+     s=  128  max_w I/s=0.2776  gap C-I/s=0.0005  Claim-3 lower bound (w=s/2)=0.2077
+     s=  256  max_w I/s=0.2778  gap C-I/s=0.0002  Claim-3 lower bound (w=s/2)=0.2390
+     s= 1024  max_w I/s=0.2780  gap C-I/s=0.0001  Claim-3 lower bound (w=s/2)=0.2664
+
+B. max over v of I/s, X uniform on the orbit of v under the cyclic group Z_s
+  p=0.05: C=0.7136
+     s= 2  max I/s=0.4401   (log2 s)/s=0.5000
+     s= 3  max I/s=0.4569   (log2 s)/s=0.5283
+     s= 4  max I/s=0.4401   (log2 s)/s=0.5000
+     s= 5  max I/s=0.4145   (log2 s)/s=0.4644
+     s= 6  max I/s=0.4029   (log2 s)/s=0.4308
+     s= 7  max I/s=0.3886   (log2 s)/s=0.4011
+     s= 8  max I/s=0.3648   (log2 s)/s=0.3750
+     s= 9  max I/s=0.3442   (log2 s)/s=0.3522
+     s=10  max I/s=0.3272   (log2 s)/s=0.3322
+     s=11  max I/s=0.3122   (log2 s)/s=0.3145
+     s=12  max I/s=0.2969   (log2 s)/s=0.2987
+  p=0.11: C=0.5001
+     s= 2  max I/s=0.3568   (log2 s)/s=0.5000
+     s= 3  max I/s=0.3609   (log2 s)/s=0.5283
+     s= 4  max I/s=0.3568   (log2 s)/s=0.5000
+     s= 5  max I/s=0.3406   (log2 s)/s=0.4644
+     s= 6  max I/s=0.3452   (log2 s)/s=0.4308
+     s= 7  max I/s=0.3423   (log2 s)/s=0.4011
+     s= 8  max I/s=0.3251   (log2 s)/s=0.3750
+     s= 9  max I/s=0.3105   (log2 s)/s=0.3522
+     s=10  max I/s=0.3013   (log2 s)/s=0.3322
+     s=11  max I/s=0.2932   (log2 s)/s=0.3145
+     s=12  max I/s=0.2807   (log2 s)/s=0.2987
+
+C. R_giant(p) = inf_tau max(1-h(tau), 8 tau log2(1/Z)) versus C(p)
+  p=0.0001  C=0.9985  R_giant=0.8635  tau*=0.0191  gap=+0.1350
+  p=0.001   C=0.9886  R_giant=0.8264  tau*=0.0259  gap=+0.1622
+  p=0.01    C=0.9192  R_giant=0.7553  tau*=0.0405  gap=+0.1639
+  p=0.02    C=0.8586  R_giant=0.7183  tau*=0.0489  gap=+0.1402
+  p=0.03    C=0.8056  R_giant=0.6902  tau*=0.0556  gap=+0.1154
+  p=0.04    C=0.7577  R_giant=0.6662  tau*=0.0616  gap=+0.0915
+  p=0.05    C=0.7136  R_giant=0.6444  tau*=0.0672  gap=+0.0692
+  p=0.06    C=0.6726  R_giant=0.6243  tau*=0.0727  gap=+0.0483
+  p=0.07    C=0.6341  R_giant=0.6051  tau*=0.0779  gap=+0.0289
+  p=0.08    C=0.5978  R_giant=0.5868  tau*=0.0832  gap=+0.0110
+  p=0.09    C=0.5635  R_giant=0.5690  tau*=0.0884  gap=-0.0055
+  p=0.1     C=0.5310  R_giant=0.5517  tau*=0.0936  gap=-0.0207
+  p=0.11    C=0.5001  R_giant=0.5347  tau*=0.0988  gap=-0.0346
+  crossing p* = 0.086579  (R_giant(p) < C(p) exactly for p < p*)
+
+D. brute-force checks of Claim 1 (monotonicity) and Claim 2 (product bound)
+  Claim 1 checked on 272 instances, min slack 0.000e+00 (>=0 required)
+  Claim 2 checked on 229 instances, min slack -6.661e-16 (>=0 required)
