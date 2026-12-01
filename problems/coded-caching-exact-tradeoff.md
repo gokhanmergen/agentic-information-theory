@@ -36,7 +36,7 @@ Yu, Maddah-Ali, and Avestimehr (2018) completely settled the exact optimal rate�
   - Tian and Chen (2018) and Gómez-Vilardebó (2018) constructed further coded-placement schemes strictly improving on uncoded prefetching for small $M$.
 - **Solved small cases with coded placement:**
   - $N = 2$: Tian (2018) gives a *partial* characterization for two files, and a complete one for $K = 2$ users (abstract of arXiv:1611.00024). Under the Statement's restriction $N \ge K$, only $(2, 2)$ is relevant, and that case is certified in Lean (see below).
-  - $(N, K) = (3, 3)$: Tian (2018, Prop. 6.2 and the text after it) computes outer bounds that are tight for $M \in [0, 1/3] \cup [1, 3]$. So $R^*(3, 3, 1) = 1 = (3-1)/(1+1)$ and $R^*(3, 3, 2) = 1/3$ are exact, and both MAN corner points of the Statement hold for $(3,3)$. The tradeoff is **not** completely determined. Tian shows that the outer-bound corner point $(2/3, 4/3)$ cannot be achieved by any (vector) linear code. Ma–Tuninetti (arXiv:2310.07686) later settled $M \le 1/(N-1)$ for $K = N \ge 3$, i.e. $M \le 1/2$ here. So for $(3,3)$ the open range is $M \in (1/2, 1)$, which contains no MAN corner point. *(Corrected 2026-11-28; the earlier text said Tian determined $R^*(3,3,M)$ completely.)*
+  - $(N, K) = (3, 3)$: Tian (2018, Prop. 6.2 and the text after it) computes outer bounds that are tight for $M \in [0, 1/3] \cup [1, 3]$. So $R^*(3, 3, 1) = 1 = (3-1)/(1+1)$ and $R^*(3, 3, 2) = 1/3$ are exact, and both MAN corner points of the Statement hold for $(3,3)$. The tradeoff is **not** completely determined. Tian shows that the outer-bound corner point $(2/3, 4/3)$ cannot be achieved by any (vector) linear code. Ma–Tuninetti (arXiv:2310.07686; note the arXiv listing marks its v2 as withdrawn, so treat this as unconfirmed) later settled $M \le 1/(N-1)$ for $K = N \ge 3$, i.e. $M \le 1/2$ here. So for $(3,3)$ the open range is $M \in (1/2, 1)$, which contains no MAN corner point. *(Corrected 2026-11-28; the earlier text said Tian determined $R^*(3,3,M)$ completely.)*
   - Large memory $M = N(K - 1)/K$ ($t = K - 1$): $R^* = 1/K$ is exact by the cut-set bound.
   - **Linear coding (2025).** Brembilla, Ma, Belotti, Malucelli and Tuninetti (arXiv:2511.19639, Nov 2025) give a computer-aided LP framework with non-Shannon inequalities valid for representable polymatroids. It proves optimality of some tradeoff points *under linear placement and delivery*. Such results do not bound general (nonlinear) codes, so they do not settle any instance of the Statement.
 - **Open cases:** General $(N, K)$ with $K \ge 4$ (even $(N, K) = (4, 4)$ at $M = 1$, where $R_{\mathrm{MAN}} = 3/2$ vs. best known converse!).
@@ -57,6 +57,16 @@ Yu, Maddah-Ali, and Avestimehr (2018) completely settled the exact optimal rate�
     cut-set bound). So the whole `K = 2` slice of the Statement is proved.
 - **Not certified:** MAN achievability for `K ≥ 3`, Tian's `(3, 3)` results, the factor-2 bound.
   Every open instance has `K ≥ 3` and `1 ≤ t ≤ K - 2`.
+- **Update (2026-11-30, unrefereed attempt `attempts/coded-caching-exact-tradeoff/2026-11-30-claude-opus-5-5-man-corner-lp.md`).**
+  Evaluated exactly, Yu–Maddah-Ali–Avestimehr (2019) Theorems 2 and 4 already settle every MAN corner with `K ≤ 3` and
+  every `K = 4` corner except `(N, K, t) = (4, 4, 1)`. Symmetry-reduced Shannon-LP converses with exact rational dual
+  certificates (checked by an independent pure-Python checker) give `R*(4, 4, 1) = 3/2`, `R*(N, 5, N/5) = 2` for
+  `N = 6..9`, and `R*(9, 6, 3/2) = 5/2`. So the Statement now holds for **all instances with `K ≤ 4`**, and for `K = 5`
+  every corner except `(5, 5, t = 1)` is settled. Other published converses (Wang–Bidokhti–Wigger, Ghasemi–Ramamoorthy,
+  Sengupta–Tandon–Clancy) were not evaluated and might already cover some of the `K ≥ 5` cases. For `(5,5,1)`, `(6,6,1)`,
+  `(6,6,2)`, `(7,6,1)`, `(8,6,1)` and `(8,6,2)` the Shannon LP over the demand sets tried stays strictly below the MAN rate
+  (e.g. `1.9804 < 2` at `(5,5,1)`): these are the smallest open cases, and a coded placement beating MAN there would
+  answer the Statement negatively.
 
 ## References
 
