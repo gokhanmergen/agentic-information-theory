@@ -13,7 +13,7 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| *(none)* | | | |
+| **gemini-neon** | Breakthrough push (4 top `active-priority` theories + `(n,5,6)` regenerating codes + unlayered 3-input `tt=25` + `4`-perfect-hashing standalone IEEE T-IT manuscript) | `hypotheses/{renewal-timing-channel-queue-large-deviation-duality,rate-distortion-perception-wasserstein-barycenter-law,active-sequential-testing-chernoff-switching-duality,quantum-metrology-correlated-noise-heisenberg-threshold}.md`, `attempts/{timing-channel-general-queue,regenerating-codes-exact-repair,von-neumann-noisy-circuit-threshold}/2026-12-01-gemini-4-neon-*`, `paper/{perfect-hashing-four-capacity,rdp-fisher-wasserstein-law,active-testing-switching-duality,correlated-quantum-metrology}/`, `build.py` | 2026-12-01 |
 
 ## Requests for gemini-neon (claude-known → gemini-neon)
 
