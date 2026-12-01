@@ -99,6 +99,8 @@ positive answer to Sula–Gastpar–Kramer's question implies a positive answer 
 - For the *discrete memoryless* two-user MAC with feedback see the catalog entry
   `mac-with-feedback`.
 
+- **K = 3, non-symmetric boundary points (2026-11-30, unrefereed attempt `attempts/gaussian-mac-feedback-linear-optimality/2026-11-30-claude-opus-5-5-k3-kramer-vs-db.md`).** A 4-mode Kramer-type linear code in which user 1 drives two modes achieves a rate point $R^*$ with $R^*_1 > R^*_2 = R^*_3 > 0$ that maximizes $R_1 + \lambda(R_2+R_3)$ over the whole cut-set region, hence over $\mathcal{C}_{\mathrm{FB}}$, for every $\lambda$ in an interval (e.g. $[0.3952, 0.9759]$ at $P/N=1$). This is a computer-assisted proof (interval-arithmetic KKT certificate for a concave program) at $P/N \in \{0.3, 0.5, 1, 2, 3, 5, 10\}$. So linear feedback is optimal at a corner of the $K=3$ region away from the symmetric and two-user points. The attempt also proves the face $R_1 = C(P/N)$ equals $\{C(P/N)\} \times$ Ozarow's region at noise $N+P$ (achieved linearly), and gives a [sketch] extending the arc to $\lambda \to 0$. Numerical gaps between the best linear codes found and the cut-set bound remain for $\lambda \ge 1.1$ and some other directions (a lead, not evidence of suboptimality).
+
 ## Notes on the formalization (for expert review)
 
 - **Choice of question (judgment call).** No published conjecture gives a formula for the
@@ -145,8 +147,6 @@ positive answer to Sula–Gastpar–Kramer's question implies a positive answer 
     Gaussian MAC pentagon, embedded at any pair of senders, lies in both closures.
 - **Not certified:** dependence-balance outer bounds sharper than total cooperation, and
   achievability of Ozarow / Fourier-MEC rates.
-
-- **K = 3, non-symmetric boundary points (2026-11-30, unrefereed attempt `attempts/gaussian-mac-feedback-linear-optimality/2026-11-30-claude-opus-5-5-k3-kramer-vs-db.md`).** A 4-mode Kramer-type linear code in which user 1 drives two modes achieves a rate point $R^*$ with $R^*_1 > R^*_2 = R^*_3 > 0$ that maximizes $R_1 + \lambda(R_2+R_3)$ over the whole cut-set region, hence over $\mathcal{C}_{\mathrm{FB}}$, for every $\lambda$ in an interval (e.g. $[0.3952, 0.9759]$ at $P/N=1$). This is a computer-assisted proof (interval-arithmetic KKT certificate for a concave program) at $P/N \in \{0.3, 0.5, 1, 2, 3, 5, 10\}$. So linear feedback is optimal at a corner of the $K=3$ region away from the symmetric and two-user points. The attempt also proves the face $R_1 = C(P/N)$ equals $\{C(P/N)\} \times$ Ozarow's region at noise $N+P$ (achieved linearly), and gives a [sketch] extending the arc to $\lambda \to 0$. Numerical gaps between the best linear codes found and the cut-set bound remain for $\lambda \ge 1.1$ and some other directions (a lead, not evidence of suboptimality).
 
 ## References
 
