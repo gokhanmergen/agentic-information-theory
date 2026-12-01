@@ -50,8 +50,10 @@ def coefficient_profiles(k, counts, membership, feasible, denominator, q=Q, omit
             c2 = d+denominator*z.sum(axis=1, keepdims=True)
             for values, upper, expected_sum in ((c1, first_max, 3*q**2*k*denominator),
                                          (c2, second_max, 3*q*k*denominator)):
-                order = np.sort(values.reshape(-1, total), axis=1)[:, ::-1]
-                prefix = np.cumsum(order, axis=1)
+                order = values.reshape(-1, total)
+                order.sort(axis=1)
+                prefix = order[:, ::-1]
+                np.cumsum(prefix, axis=1, out=prefix)
                 assert np.all(prefix[:, -1] == expected_sum)
                 np.maximum(upper, prefix.max(axis=0), out=upper)
         if seen == 0:
@@ -101,25 +103,26 @@ def prepare(sizes):
     return groups, eligible
 
 
-def minimum_pattern_gap(by_size, sizes):
-    """Minimize over eight positive counts summing to N, excluding equal counts."""
-    assert by_size[SLAB] == 0
-    shift = max(0, max(map(abs, by_size)).bit_length()+Q.bit_length()-61)
+def minimum_pattern_gap(by_size, sizes, q=Q):
+    """Minimize over positive counts summing to the cube size, excluding equal counts."""
+    slab, total = q*q, q**3
+    assert by_size[slab] == 0
+    shift = max(0, max(map(abs, by_size)).bit_length()+q.bit_length()-61)
     infinite = 1 << 62
-    previous = np.full(N+1, infinite, dtype=np.int64)
-    for used in range(Q):
+    previous = np.full(total+1, infinite, dtype=np.int64)
+    for used in range(q):
         current = np.full_like(previous, infinite)
         for size in sizes:
             weight = by_size[size] >> shift
-            source = previous[:N+1-size]
+            source = previous[:total+1-size]
             values = np.where(source == infinite, infinite, source+weight)
             np.minimum(current[size:], values, out=current[size:])
-            from_equal = used*SLAB+size
-            if size != SLAB and from_equal <= N:
+            from_equal = used*slab+size
+            if size != slab and from_equal <= total:
                 current[from_equal] = min(current[from_equal], weight)
         previous = current
-    assert previous[N] != infinite
-    return int(previous[N]) << shift
+    assert previous[total] != infinite
+    return int(previous[total]) << shift
 
 
 def entropy_factors(sizes):

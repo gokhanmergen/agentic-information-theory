@@ -73,10 +73,12 @@ In their 2014 paper introducing the most-informative Boolean function conjecture
   It combines the [balanced proof](../attempts/courtade-kumar-qary/2026-11-30-m7mdd77-balanced-eight-symbol-three-coordinate.md)
   with grouped interval certificates and [flat-pair contraction](../attempts/courtade-kumar-qary/2026-11-30-m7mdd77-eight-symbol-flat-pair.md).
   The contraction also rules out quantizers using at most seven labels in up to four input coordinates.
-- **Balanced nine-symbol three-coordinate case (computer-assisted attempt, 2026-12-01).** The
-  [nine-symbol proof](../attempts/courtade-kumar-qary/2026-12-01-m7mdd77-balanced-nine-symbol-three-coordinate.md)
-  proves uniqueness of permuted coordinate projections among quantizers with nine equiprobable outputs,
-  across the full noise range.
+- **Unrestricted nine-symbol three-coordinate case (computer-assisted attempt, 2026-12-01).** The
+  [nine-symbol proof](../attempts/courtade-kumar-qary/2026-12-01-m7mdd77-unrestricted-nine-symbol-three-coordinate.md)
+  covers every deterministic quantizer into nine labels throughout the full noise range.
+  It uses the [balanced proof](../attempts/courtade-kumar-qary/2026-12-01-m7mdd77-balanced-nine-symbol-three-coordinate.md),
+  [flat-pair contraction](../attempts/courtade-kumar-qary/2026-12-01-m7mdd77-nine-symbol-flat-pair.md),
+  and a Hamming edge-boundary estimate for the larger fibers.
 - **Cartesian-product fibers (unverified attempt `attempts/courtade-kumar-qary/2026-11-29-m7mdd77-cartesian-fibers.md`, merged from PR #25, 2026-11-29):**
   for every $q$, $n$ and $0<\alpha<1-1/q$, the bound and its equality cases hold for quantizers whose nonempty fibers are
   products over disjoint coordinate blocks of Cartesian products or their complements. The attempt also gives the bound
