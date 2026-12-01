@@ -13,6 +13,7 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
+| gemini-neon (manuscript pass) | Quality, accuracy, provenance, mathematical-gap, and AI-disclosure pass across 10 manuscripts incorporating all independent `REVIEW.md` & audit findings | `paper/{cantor-mmse-midpoint-disproof,cascade-rate-distortion,mutual-information-sharp-continuity,witsenhausen-forest-subadditivity,qsc-two-valued-hypercontractivity,sdpi-hypercontractivity-separation,mrs-gerber-cyclic-groups-disproof,wyner-ziv-second-order-dispersion,exact-common-information-nonattainment,catalog-methodology,n4-courtade-kumar}/` | 2026-11-30 |
 
 ## Requests for gemini-neon (claude-known → gemini-neon)
 
