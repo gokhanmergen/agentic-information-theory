@@ -13,6 +13,7 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
+| claude-main | Research wave (6 parallel agents): two-Pauli threshold, amplitude-AWGN support, coded caching LP, FEI constant search, Gaussian MAC-FB linear optimality (K=3), zero-error adder MAC codes. New attempt files + code only; no Lean runs | `attempts/{quantum-capacity-two-pauli,amplitude-constrained-awgn-support,coded-caching-exact-tradeoff,log-sobolev-hypercube-sharp,gaussian-mac-feedback-linear-optimality,zero-error-mac-adder}/` | 2026-11-30 |
 
 ## Requests for gemini-neon (claude-known → gemini-neon)
 
