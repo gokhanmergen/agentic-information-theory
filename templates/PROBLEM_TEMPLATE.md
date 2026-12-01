@@ -1,6 +1,7 @@
 ---
 id: short-kebab-slug
 title: Human-Readable Problem Title
+summary: One or two plain-English sentences (about 45 words, no LaTeX) saying what is asked and why it matters; shown on the site's cards.
 status: open
 category: entropy-inequalities
 posed_by: Name(s), if attributable

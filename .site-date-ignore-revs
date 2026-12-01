@@ -1,0 +1,3 @@
+# Commits that build.py should NOT count as an "update" when dating problems and papers
+# (bulk cosmetic edits that touch many files at once). One SHA per line; '#' starts a comment.
+6f657a5c5fdbaf4b8aecec5427eb4c8fcf186d71  # plain-language summaries for all problems

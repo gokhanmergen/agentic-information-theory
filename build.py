@@ -13,6 +13,7 @@ numbered lists, > blockquotes, ``` fenced code, | tables, **bold**, *italic*,
 `code`, [text](url), horizontal rules. $...$ / $$...$$ are passed through
 untouched for MathJax.
 """
+import datetime
 import html
 import os
 import re
@@ -53,30 +54,43 @@ STATUS_LABELS = {
     "solved": "solved",
 }
 
+STATUS_DESCRIPTIONS = {
+    "open": "Nobody has solved this yet.",
+    "partially-solved": "Important special cases are settled, but the full question is still open.",
+    "solved": "This problem has been solved; it stays in the catalog for reference.",
+}
+
+# key -> (badge label, plain-language explanation shown in tooltips, banners and the guide)
 FORMAL_STATUS_META = {
     "statement-false": (
-        "statement false",
-        "The frozen Lean 4 statement is known to be false as formalized (catalog modeling error pending statement fix); the underlying open mathematical problem remains open.",
+        "Lean statement false",
+        "The Lean version of this problem turned out to be false as written. That is a mistake in "
+        "how the problem was formalized, not a solution: the real mathematical question is still "
+        "open, and a corrected Lean statement is pending.",
     ),
     "statement-true": (
-        "statement true (known)",
-        "The frozen Lean 4 statement is already a known theorem in the literature (catalog error or resolved formalization); see the problem notes for details.",
+        "Lean statement already known",
+        "The Lean version of this problem, as written, follows from results already in the "
+        "literature, so it does not capture what is actually open. The notes below explain the gap.",
     ),
     "proved": (
-        "proved (formal)",
-        "The frozen Lean 4 statement has been formally proved (`Statement` verified in Lean 4), while the broader underlying open problem may remain open.",
+        "Lean proof",
+        "The Lean statement has a machine-checked proof. The broader problem described on this "
+        "page may still be partly open; the notes below say how much is settled.",
     ),
     "disproved": (
-        "disproved (formal)",
-        "The frozen Lean 4 statement has been formally disproved (`¬ Statement` verified in Lean 4), while the broader underlying open problem may remain open.",
+        "Lean disproof",
+        "The Lean statement has a machine-checked disproof (a proof that it is false). The broader "
+        "problem described on this page may still be partly open; the notes below say how much is settled.",
     ),
     "claimed-resolved": (
-        "claimed resolved",
-        "A recent preprint claims to resolve this problem, but the proof is not yet independently verified or peer-reviewed.",
+        "claimed solved",
+        "A recent preprint claims to solve this problem. The claim has not yet been independently "
+        "verified or peer reviewed.",
     ),
     "expected-false": (
         "expected false",
-        "The frozen Lean 4 statement is open, though experts/heuristics expect the answer to be negative.",
+        "Still open, but experts or heuristics suggest the answer will turn out to be negative.",
     ),
 }
 
@@ -114,7 +128,9 @@ def parse_frontmatter(path):
             fail(f"{path}: bad frontmatter line: {line!r}")
         key, _, val = line.partition(":")
         val = val.strip()
-        if val.startswith("[") and val.endswith("]"):
+        if len(val) >= 2 and val[0] == val[-1] and val[0] in "\"'":
+            val = val[1:-1]
+        elif val.startswith("[") and val.endswith("]"):
             val = [v.strip() for v in val[1:-1].split(",") if v.strip()]
         meta[key.strip()] = val
     return meta, body.strip()
@@ -160,7 +176,16 @@ def _inline(text):
     return text
 
 
-def md_to_html(body):
+def slugify(text):
+    text = re.sub(r"<[^>]+>", "", text)
+    text = html.unescape(text).lower()
+    text = re.sub(r"[^a-z0-9]+", "-", text).strip("-")
+    return text or "section"
+
+
+def md_to_html(body, used_ids=None):
+    if used_ids is None:
+        used_ids = set()
     store = []
     body = _protect(body, store)
     body = html.escape(body, quote=False)
@@ -178,7 +203,16 @@ def md_to_html(body):
             i += 1
         elif s.startswith("#"):
             level = len(s) - len(s.lstrip("#"))
-            out.append(f"<h{level}>{_inline(s[level:].strip())}</h{level}>")
+            inner = _inline(s[level:].strip())
+            if level in (2, 3):
+                hid = slugify(_restore(inner, store))
+                base, k = hid, 2
+                while hid in used_ids:
+                    hid, k = f"{base}-{k}", k + 1
+                used_ids.add(hid)
+                out.append(f'<h{level} id="{hid}">{inner}</h{level}>')
+            else:
+                out.append(f"<h{level}>{inner}</h{level}>")
             i += 1
         elif s.startswith("|"):
             rows = []
@@ -363,6 +397,199 @@ def load_certificate_info(short_mod):
     }
 
 
+# ---------------------------------------------------------------- last-updated dates
+
+DATE_IGNORE_FILE = ROOT / ".site-date-ignore-revs"
+
+
+def _date_ignore_revs():
+    """Commits that should not count as an 'update' (bulk cosmetic edits), one SHA per line."""
+    if not DATE_IGNORE_FILE.is_file():
+        return set()
+    revs = set()
+    for line in DATE_IGNORE_FILE.read_text(encoding="utf-8").splitlines():
+        line = line.split("#", 1)[0].strip()
+        if line:
+            revs.add(line)
+    return revs
+
+
+def git_last_dates():
+    """Map repo-relative path -> ISO timestamp of the last commit touching it (newest first).
+
+    Needs full history (CI checks out with fetch-depth: 0). Returns {} if git is unavailable,
+    in which case pages simply omit dates and sort by title.
+    """
+    ignore = _date_ignore_revs()
+    try:
+        out = subprocess.check_output(
+            ["git", "log", "--format=%x01%H %cI", "--name-only", "--no-renames", "HEAD"],
+            cwd=ROOT, stderr=subprocess.DEVNULL,
+        ).decode("utf-8", "replace")
+    except Exception:
+        return {}
+    dates, cur, skip = {}, None, False
+    for line in out.splitlines():
+        if line.startswith("\x01"):
+            sha, _, cur = line[1:].partition(" ")
+            skip = any(sha.startswith(r) for r in ignore)
+        elif line and cur and not skip and line not in dates:
+            dates[line] = cur
+    return dates
+
+
+def last_updated(dates, paths=(), prefixes=()):
+    best = ""
+    for p in paths:
+        best = max(best, dates.get(p, ""))
+    if prefixes:
+        for p, d in dates.items():
+            if d > best and p.startswith(prefixes):
+                best = d
+    return best
+
+
+def fmt_date(iso):
+    if not iso:
+        return ""
+    d = datetime.date.fromisoformat(iso[:10])
+    return f"{d:%b} {d.day}, {d.year}"
+
+
+# ---------------------------------------------------------------- papers
+
+PAPER_DIR = ROOT / "paper"
+
+# Primary catalog problem(s) each manuscript is about. Papers not listed here fall back to the
+# problems whose Markdown mentions `paper/<slug>`.
+PAPER_PROBLEMS = {
+    "bs-zic-capacity": ["binary-symmetric-z-interference-channel"],
+    "cantor-mmse-midpoint-disproof": ["mmse-dimension-single-crossing"],
+    "cascade-rate-distortion": ["cascade-rate-distortion-side-info"],
+    "catalog-methodology": [],
+    "exact-common-information-nonattainment": ["common-information-exact-vs-wyner"],
+    "hll-independent-verification": ["marton-inner-bound-tightness"],
+    "mrs-gerber-cyclic-groups-disproof": ["mrs-gerber-general"],
+    "mutual-information-sharp-continuity": ["conditional-entropy-sharp-continuity"],
+    "n4-courtade-kumar": ["courtade-kumar"],
+    "qsc-two-valued-hypercontractivity": ["hypercontractivity-ribbon-discrete"],
+    "sdpi-hypercontractivity-separation": ["sdpi-kl-vs-chisq-equality"],
+    "witsenhausen-forest-subadditivity": ["graph-entropy-subadditivity"],
+    "wyner-ziv-second-order-dispersion": ["non-asymptotic-lossy-dispersion"],
+}
+
+_TEX_ACCENTS = {
+    ("'", "a"): "á", ("'", "e"): "é", ("'", "i"): "í", ("'", "o"): "ó", ("'", "u"): "ú",
+    ("`", "a"): "à", ("`", "e"): "è", ('"', "a"): "ä", ('"', "o"): "ö", ('"', "u"): "ü",
+    ("^", "e"): "ê", ("~", "n"): "ñ", ("c", "c"): "ç", ("v", "s"): "š", ("v", "c"): "č",
+}
+
+
+def _braced(text, i):
+    """Return (content, end) for the balanced {...} group starting at text[i] == '{'."""
+    depth = 0
+    for j in range(i, len(text)):
+        if text[j] == "{" and text[j - 1] != "\\":
+            depth += 1
+        elif text[j] == "}" and text[j - 1] != "\\":
+            depth -= 1
+            if depth == 0:
+                return text[i + 1:j], j + 1
+    return None, len(text)
+
+
+def _tex_macros(tex):
+    """Zero-argument \\newcommand / \\DeclareMathOperator definitions, for inlining into abstracts."""
+    macros = {}
+    for m in re.finditer(r"\\(newcommand|renewcommand|DeclareMathOperator)\*?\{?\\([A-Za-z]+)\}?\s*(\[\d\])?\s*(?=\{)", tex):
+        if m.group(3):  # macros with arguments are not inlined
+            continue
+        body, _ = _braced(tex, m.end())
+        if body is None:
+            continue
+        macros[m.group(2)] = r"\operatorname{" + body + "}" if m.group(1) == "DeclareMathOperator" else body
+    return macros
+
+
+def tex_to_html(text, macros=None):
+    """Best-effort LaTeX prose -> HTML; math is left in $...$ for MathJax."""
+    text = re.sub(r"(?<!\\)%.*", "", text)
+    text = html.escape(text, quote=False)
+    for name, body in sorted((macros or {}).items(), key=lambda kv: -len(kv[0])):
+        text = re.sub(r"\\" + name + r"(?![A-Za-z])", lambda _m, b=body: b, text)
+    for (acc, ch), rep in _TEX_ACCENTS.items():
+        a = re.escape(acc)
+        text = re.sub(r"\\" + a + r"\{?" + ch + r"\}?", rep, text)
+        text = re.sub(r"\\" + a + r"\{?" + ch.upper() + r"\}?", rep.upper(), text)
+    text = re.sub(r"\\(?:cite|citep|citet|ref|eqref|cref|Cref|autoref|label)(?:\[[^\]]*\])?\{[^}]*\}", "", text)
+    text = re.sub(r"\\(?:emph|textit)\{([^{}]*)\}", r"<em>\1</em>", text)
+    text = re.sub(r"\\textbf\{([^{}]*)\}", r"<strong>\1</strong>", text)
+    text = re.sub(r"\\(?:texttt|url)\{([^{}]*)\}", r"<code>\1</code>", text)
+    text = re.sub(r"\\(?:textsc|textrm|mbox|text)\{([^{}]*)\}", r"\1", text)
+    # outside math only
+    parts = re.split(r"(\$\$.*?\$\$|\$[^$]*\$)", text, flags=re.S)
+    for k in range(0, len(parts), 2):
+        t = parts[k]
+        t = t.replace("\\\\", " ").replace("---", "—").replace("--", "–")
+        t = t.replace("``", "“").replace("''", "”").replace("~", " ")
+        t = re.sub(r"\\([.,;: ])", lambda m: " " if m.group(1) == " " else m.group(1), t)
+        t = re.sub(r"\\(?:[A-Za-z]+)\b\s*", "", t)  # drop leftover prose commands
+        t = t.replace("{", "").replace("}", "")
+        parts[k] = t
+    text = "".join(parts)
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def load_papers(problems_by_id, dates):
+    papers = []
+    if not PAPER_DIR.is_dir():
+        return papers
+    for d in sorted(p for p in PAPER_DIR.iterdir() if p.is_dir()):
+        tex_path, pdf_path = d / "main.tex", d / "main.pdf"
+        if not tex_path.is_file():
+            continue
+        tex = tex_path.read_text(encoding="utf-8")
+        macros = _tex_macros(tex)
+        m = re.search(r"\\title\{((?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*)\}", tex, flags=re.S)
+        title = tex_to_html(m.group(1), macros) if m else d.name
+        m = re.search(r"\\begin\{abstract\}(.*?)\\end\{abstract\}", tex, flags=re.S)
+        abstract = tex_to_html(m.group(1), macros) if m else ""
+        summary = ""
+        readme = d / "README.md"
+        if readme.is_file():
+            rm = re.search(r"\*\*Plain-language summary:\*\*\s*(.+?)(?:\n\s*\n|\Z)",
+                           readme.read_text(encoding="utf-8"), flags=re.S)
+            if rm:
+                summary = " ".join(rm.group(1).split())
+        slug = d.name
+        if slug in PAPER_PROBLEMS:
+            related = PAPER_PROBLEMS[slug]
+        else:
+            related = sorted(
+                pid for pid in problems_by_id
+                if f"paper/{slug}" in (ROOT / "problems" / f"{pid}.md").read_text(encoding="utf-8")
+            )
+        for pid in related:
+            if pid not in problems_by_id:
+                fail(f"PAPER_PROBLEMS[{slug!r}] references unknown problem {pid!r}")
+        rel = f"paper/{slug}/"
+        papers.append({
+            "slug": slug,
+            "title": title,
+            "abstract": abstract,
+            "summary": summary,
+            "has_pdf": pdf_path.is_file(),
+            "pdf_path": pdf_path,
+            "has_review": (d / "REVIEW.md").is_file(),
+            "has_readme": readme.is_file(),
+            "related": related,
+            "updated": last_updated(dates, prefixes=(rel,)),
+            "draft": "Author list TBD" in tex or "DRAFT" in tex,
+        })
+    papers.sort(key=lambda p: (p["updated"], p["slug"]), reverse=True)
+    return papers
+
+
 # ---------------------------------------------------------------- templates
 
 MATHJAX = (
@@ -370,91 +597,122 @@ MATHJAX = (
     '<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>'
 )
 
+REPO_URL = "https://github.com/gokhanmergen/information-theory-problems"
 
-def make_filter_js(noun="problems", has_cert=False):
-    cert_var = "let activeCert = 'all';" if has_cert else ""
-    cert_cond = "const okCert = activeCert === 'all' || c.dataset.cert === activeCert;" if has_cert else "const okCert = true;"
-    cert_bind = """
-  document.querySelectorAll('[data-filter-cert]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('[data-filter-cert]').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      activeCert = btn.dataset.filterCert;
-      apply();
-    });
-  });""" if has_cert else ""
+NAV_ITEMS = [
+    ("open", "index.html", "Open problems"),
+    ("solved", "solved/index.html", "Solved theorems"),
+    ("papers", "papers/index.html", "Papers"),
+    ("about", "about.html", "Guide"),
+]
+
+
+def make_filter_js(noun="problems", default_sort="updated"):
+    """Client-side search / filter / sort for a page of `.card[data-cat]` elements inside #card-list."""
     return f"""<script>
 (function(){{
+  const list = document.getElementById('card-list');
+  if (!list) return;
+  const cards = Array.from(list.querySelectorAll('.card[data-cat]'));
   const q = document.getElementById('search');
-  const cards = Array.from(document.querySelectorAll('.card[data-cat]'));
+  const catSel = document.getElementById('filter-cat');
+  const sortSel = document.getElementById('sort');
+  const certBox = document.getElementById('filter-cert');
   const countEl = document.getElementById('match-count');
-  let activeCat = 'all', activeStatus = 'all';
-  {cert_var}
+  const empty = document.getElementById('no-results');
+  let activeStatus = 'all';
+
+  const cmp = {{
+    updated: (a, b) => (b.dataset.updated || '').localeCompare(a.dataset.updated || '') || a.dataset.title.localeCompare(b.dataset.title),
+    title: (a, b) => a.dataset.title.localeCompare(b.dataset.title),
+    oldest: (a, b) => (parseInt(a.dataset.year) || 9999) - (parseInt(b.dataset.year) || 9999) || a.dataset.title.localeCompare(b.dataset.title),
+    newest: (a, b) => (parseInt(b.dataset.year) || 0) - (parseInt(a.dataset.year) || 0) || a.dataset.title.localeCompare(b.dataset.title),
+    attempts: (a, b) => (parseInt(b.dataset.attempts) || 0) - (parseInt(a.dataset.attempts) || 0) || a.dataset.title.localeCompare(b.dataset.title),
+    catalog: (a, b) => (parseInt(a.dataset.order) || 0) - (parseInt(b.dataset.order) || 0),
+  }};
 
   function apply(){{
     const term = (q && q.value ? q.value : '').trim().toLowerCase();
+    const cat = catSel ? catSel.value : 'all';
+    const certOnly = certBox ? certBox.checked : false;
+    const sortKey = sortSel ? sortSel.value : '{default_sort}';
+    cards.sort(cmp[sortKey] || cmp.title).forEach(c => list.appendChild(c));
     let shown = 0;
     for (const c of cards){{
-      const okCat = activeCat === 'all' || c.dataset.cat === activeCat;
-      const okSt = activeStatus === 'all' || (c.dataset.status || 'all') === activeStatus;
-      {cert_cond}
-      const okQ = !term || (c.dataset.search || '').includes(term);
-      const show = okCat && okSt && okCert && okQ;
-      c.style.display = show ? '' : 'none';
-      if (show) shown++;
+      const ok = (cat === 'all' || c.dataset.cat === cat)
+        && (activeStatus === 'all' || c.dataset.status === activeStatus)
+        && (!certOnly || c.dataset.cert === 'yes')
+        && (!term || (c.dataset.search || '').includes(term));
+      c.hidden = !ok;
+      if (ok) shown++;
     }}
-    if (countEl) countEl.textContent = shown + ' of ' + cards.length + ' {noun} shown';
+    if (countEl) countEl.textContent = shown === cards.length
+      ? 'Showing all ' + cards.length + ' {noun}'
+      : 'Showing ' + shown + ' of ' + cards.length + ' {noun}';
+    if (empty) empty.hidden = shown !== 0;
   }}
-
-  document.querySelectorAll('[data-filter-cat]').forEach(btn => {{
-    btn.addEventListener('click', () => {{
-      document.querySelectorAll('[data-filter-cat]').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      activeCat = btn.dataset.filterCat;
-      apply();
-    }});
-  }});
 
   document.querySelectorAll('[data-filter-status]').forEach(btn => {{
     btn.addEventListener('click', () => {{
-      document.querySelectorAll('[data-filter-status]').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
+      document.querySelectorAll('[data-filter-status]').forEach(b => {{
+        b.classList.remove('active'); b.setAttribute('aria-pressed', 'false');
+      }});
+      btn.classList.add('active'); btn.setAttribute('aria-pressed', 'true');
       activeStatus = btn.dataset.filterStatus;
       apply();
     }});
-  }});{cert_bind}
-
-  if (q) q.addEventListener('input', apply);
+  }});
+  const reset = document.getElementById('reset-filters');
+  if (reset) reset.addEventListener('click', () => {{
+    if (q) q.value = '';
+    if (catSel) catSel.value = 'all';
+    if (certBox) certBox.checked = false;
+    const allBtn = document.querySelector('[data-filter-status="all"]');
+    if (allBtn) allBtn.click(); else apply();
+  }});
+  [q, catSel, sortSel, certBox].forEach(el => {{
+    if (el) el.addEventListener(el === q ? 'input' : 'change', apply);
+  }});
   apply();
 }})();
 </script>"""
 
 
-def page(title, body_html, depth=0, active="open", extra_js=""):
+def page(title, body_html, depth=0, active="open", extra_js="", description=""):
     rel = "../" * depth
-    cls_open = ' class="nav-active"' if active == "open" else ""
-    cls_solved = ' class="nav-active"' if active == "solved" else ""
+    nav = "".join(
+        f'<a href="{rel}{href}"{" class=\"nav-active\" aria-current=\"page\"" if key == active else ""}>{label}</a>'
+        for key, href, label in NAV_ITEMS
+    )
+    desc = description or (
+        "A newcomer-friendly catalog of open problems in information theory, with precise "
+        "Lean 4 statements, machine-checked known results, attempts and papers."
+    )
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)}</title>
+<meta name="description" content="{html.escape(desc)}">
 <link rel="stylesheet" href="{rel}style.css">
 {MATHJAX}
 </head>
 <body>
-<header>
-  <nav class="header-nav">
-    <a href="{rel}index.html"{cls_open}>Open Problems in Information Theory</a>
-    <a href="{rel}solved/index.html"{cls_solved}>Solved Problems: Lean Proofs</a>
-  </nav>
-  <span class="header-note">Lean 4 Verified · 0 sorry · Standard Axioms</span>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="{rel}index.html"><span class="brand-mark" aria-hidden="true">H(X)</span><span>Information Theory Problems</span></a>
+    <nav class="header-nav" aria-label="Main">{nav}</nav>
+  </div>
 </header>
-<main>
+<main id="main">
 {body_html}
 </main>
-<footer>Maintained on <a href="https://github.com/gokhanmergen/information-theory-problems">GitHub</a> — problems, Lean 4 formalizations, corrections, and proofs (human or AI) welcome by pull request.</footer>
+<footer>
+  <p>An open, community-maintained catalog. Problems, corrections, Lean proofs and attempts (by people or AI agents) are welcome on
+  <a href="{REPO_URL}">GitHub</a>. New here? Start with the <a href="{rel}about.html">guide</a>.</p>
+</footer>
 {extra_js}
 </body>
 </html>
@@ -463,7 +721,9 @@ def page(title, body_html, depth=0, active="open", extra_js=""):
 
 def badge(status):
     label = STATUS_LABELS.get(status, status)
-    return f'<span class="badge badge-{html.escape(status)}">{html.escape(label)}</span>'
+    tip = STATUS_DESCRIPTIONS.get(status, "")
+    return (f'<span class="badge badge-{html.escape(status)}" title="{html.escape(tip)}">'
+            f'{html.escape(label)}</span>')
 
 
 def formal_status_badge(formal_status):
@@ -471,8 +731,13 @@ def formal_status_badge(formal_status):
         return ""
     if formal_status not in FORMAL_STATUS_META:
         fail(f"unknown formal_status {formal_status!r}; expected one of {sorted(FORMAL_STATUS_META)}")
-    label, _ = FORMAL_STATUS_META[formal_status]
-    return f'<span class="badge badge-formal-{html.escape(formal_status)}">{html.escape(label)}</span>'
+    label, desc = FORMAL_STATUS_META[formal_status]
+    return (f'<span class="badge badge-formal-{html.escape(formal_status)}" title="{html.escape(desc)}">'
+            f'{html.escape(label)}</span>')
+
+
+def plural(n, word, plural_word=None):
+    return f"{n} {word if n == 1 else (plural_word or word + 's')}"
 
 
 def load_attempts(problem_id):
@@ -509,7 +774,193 @@ def load_lean_info(meta):
     }
 
 
+ATTEMPT_TYPE_HELP = {
+    "full-solution-claim": "claims to solve the whole problem",
+    "partial-result": "a new result short of a full solution",
+    "new-bound": "improves a known bound",
+    "reduction": "relates the problem to another one",
+    "numerical-evidence": "computations for or against a conjecture",
+    "survey": "summarizes what is known",
+    "dead-end": "a documented approach that fails, and why",
+}
+
+
+def toc_html(items):
+    if len(items) < 3:
+        return ""
+    links = "".join(f'<li><a href="#{hid}">{label}</a></li>' for hid, label in items)
+    return f'<nav class="toc" aria-label="On this page"><span class="toc-label">On this page</span><ul>{links}</ul></nav>'
+
+
+def stat(num, label, hint=""):
+    t = f' title="{html.escape(hint)}"' if hint else ""
+    return f'<div class="stat"{t}><span class="stat-num">{num}</span><span class="stat-lbl">{label}</span></div>'
+
+
+# ---------------------------------------------------------------- pages
+
+def build_about(n_total, n_open, n_lean, n_certified, n_classical, n_papers):
+    status_rows = "".join(
+        f"<tr><td>{badge(k)}</td><td>{html.escape(STATUS_DESCRIPTIONS[k])}</td></tr>" for k in STATUS_LABELS
+    )
+    formal_rows = "".join(
+        f"<tr><td>{formal_status_badge(k)}</td><td>{html.escape(desc)}</td></tr>"
+        for k, (_, desc) in FORMAL_STATUS_META.items()
+    )
+    attempt_rows = "".join(
+        f"<tr><td><span class=\"tag\">{html.escape(k)}</span></td><td>{html.escape(v[0].upper() + v[1:])}.</td></tr>"
+        for k, v in ATTEMPT_TYPE_HELP.items()
+    )
+    body = f"""
+<p class="breadcrumb"><a href="index.html">← All open problems</a></p>
+<h1>A guide for newcomers</h1>
+<p class="lede">This site collects well-known unsolved questions in information theory and states each one precisely
+enough that a computer can check a proposed answer. You don't need to know Lean or be an expert to browse it.</p>
+
+{toc_html([("what", "What is this?"), ("read", "Reading a problem page"), ("badges", "What the labels mean"),
+           ("lean", "Lean, explained"), ("glossary", "Glossary"), ("contribute", "How to contribute")])}
+
+<h2 id="what">What is this?</h2>
+<p><strong>Information theory</strong> is the mathematics of communication, compression and secrecy. It asks
+questions like: how fast can data be sent reliably over a noisy link? How small can a file be compressed?
+How much can an eavesdropper learn? Claude Shannon answered the simplest versions of these questions in 1948.
+Many natural follow-up questions are still unsolved decades later, and this site lists {n_total} of them
+({n_open} still open or only partly solved).</p>
+<p>The site has four parts:</p>
+<ul>
+<li><a href="index.html"><strong>Open problems</strong></a>: the catalog. Each problem has a plain-language summary, background,
+what is known so far, and a precise statement.</li>
+<li><a href="solved/index.html"><strong>Solved theorems</strong></a>: {n_classical} classical textbook results (Shannon's theorems and
+their relatives) whose proofs have been checked by computer. They are the building blocks for the open problems.</li>
+<li><a href="papers/index.html"><strong>Papers</strong></a>: {n_papers} manuscripts written in this project about particular problems.</li>
+<li>This <strong>guide</strong>.</li>
+</ul>
+
+<h2 id="read">Reading a problem page</h2>
+<ol>
+<li><strong>Summary and statement.</strong> The top of the page says what is being asked, in plain words and then precisely.</li>
+<li><strong>Background and what is known.</strong> Why the problem matters, the best results so far, and references.</li>
+<li><strong>Papers and related theorems.</strong> Manuscripts from this project and computer-checked classical results that the problem builds on.</li>
+<li><strong>Lean formalization.</strong> The exact statement in the Lean 4 proof language ({n_lean} problems have one). It is collapsed by
+default; you only need it if you want to check or submit a formal proof.</li>
+<li><strong>Attempts.</strong> Write-ups by people or AI agents that tried the problem, including failed approaches.
+Every claim in an attempt is labeled <em>proved</em>, <em>sketch</em>, <em>heuristic</em> or <em>conjectural</em>, so you can tell
+a finished proof from an educated guess.</li>
+</ol>
+<p>On the problem list, <em>Sort by → Recently updated</em> (the default) shows the problems with the latest activity first.</p>
+
+<h2 id="badges">What the labels mean</h2>
+<p>Every problem has one <strong>status</strong>:</p>
+<div class="tablewrap"><table class="legend">{status_rows}</table></div>
+<p>Some problems also carry a <strong>formalization label</strong>. These are about the Lean version of the problem, which can differ
+from the informal question (see the next section):</p>
+<div class="tablewrap"><table class="legend">{formal_rows}</table></div>
+<p><span class="badge badge-certified">certified bounds</span> means the known partial results quoted for a problem
+(for example "the answer is between A and B") have themselves been proved in Lean, about exactly the objects in its formal
+statement. {n_certified} of {n_total} problems have this. It is evidence that the formal statement is meaningful, not a solution.</p>
+<p>Attempts are labeled by type:</p>
+<div class="tablewrap"><table class="legend">{attempt_rows}</table></div>
+
+<h2 id="lean">Lean, explained</h2>
+<p><a href="https://lean-lang.org/">Lean 4</a> is a programming language for writing mathematical statements and proofs that a
+computer checks line by line. For each problem the catalog fixes ("freezes") a Lean statement called <code>Statement</code>.
+Anyone who writes a Lean proof of <code>Statement</code>, or of its negation <code>¬ Statement</code>, can have it checked automatically:
+no referee has to trust the argument.</p>
+<p>Two caveats. First, a Lean statement is only as good as its translation of the informal problem, and translations can be wrong.
+When that happens the problem gets a label such as <em>Lean statement false</em>, and the statement is repaired. Second, a
+checked proof is only trusted if it uses Lean's three standard axioms and no <code>sorry</code> (Lean's placeholder for a missing proof).
+The repository's scripts check both.</p>
+
+<h2 id="glossary">Glossary</h2>
+<dl class="glossary">
+<dt>Capacity</dt><dd>The highest rate (bits per channel use) at which information can be sent with vanishing error probability.</dd>
+<dt>Channel</dt><dd>A model of a noisy link: for each input it gives a probability distribution over outputs.</dd>
+<dt>Entropy</dt><dd>The average uncertainty of a random variable, in bits. It is the limit of lossless compression.</dd>
+<dt>Mutual information</dt><dd>How much observing one random variable tells you about another.</dd>
+<dt>Rate region</dt><dd>For networks with several users, the set of all combinations of rates that can be achieved at once.</dd>
+<dt>Single-letter characterization</dt><dd>A formula for a capacity or rate that involves only one use of the channel or source,
+rather than a limit over ever-longer blocks. Many open problems ask for one.</dd>
+<dt>Achievability / converse</dt><dd>An achievability result shows some rate can be reached; a converse shows no scheme can do better.
+A problem is solved when the two meet.</dd>
+<dt>Frozen statement</dt><dd>The fixed Lean version of a problem that proofs are checked against. Only a separate, reviewed fix may change it.</dd>
+<dt>Certificate</dt><dd>A Lean file proving the known bounds quoted for a problem, about the exact objects in its frozen statement.</dd>
+<dt><code>sorry</code></dt><dd>Lean's placeholder for an unfinished proof. Results on this site are checked to contain none.</dd>
+</dl>
+
+<h2 id="contribute">How to contribute</h2>
+<p>Everything lives in the <a href="{REPO_URL}">GitHub repository</a>. You can:</p>
+<ul>
+<li>propose a new problem or fix an error in a problem's description;</li>
+<li>add an <strong>attempt</strong> (a partial result, a survey, numerical evidence, or a documented dead end) following the
+<a href="{REPO_URL}/blob/main/AGENTS.md">attempt protocol</a>;</li>
+<li>submit a Lean proof or disproof of a frozen statement and verify it with
+<code>python3 scripts/verify_proof.py --verify &lt;problem-id&gt;</code>.</li>
+</ul>
+<p>Honest partial progress is welcome. A clearly labeled heuristic or a well-documented failed approach is as useful as a new theorem.</p>
+"""
+    (SITE / "about.html").write_text(
+        page("Guide · Information Theory Problems", body, depth=0, active="about",
+             description="A newcomer's guide to the open problems in information theory catalog: labels, Lean 4, and how to contribute."),
+        encoding="utf-8",
+    )
+
+
+def build_papers(papers, problems_by_id):
+    (SITE / "papers").mkdir(parents=True, exist_ok=True)
+    cards = []
+    for pp in papers:
+        if pp["has_pdf"]:
+            shutil.copy(pp["pdf_path"], SITE / "papers" / f'{pp["slug"]}.pdf')
+        src = f'{REPO_URL}/tree/{GITHUB_REF}/paper/{pp["slug"]}'
+        links = []
+        if pp["has_pdf"]:
+            links.append(f'<a class="btn btn-primary" href="{html.escape(pp["slug"])}.pdf">Read PDF</a>')
+        links.append(f'<a class="btn" href="{src}">LaTeX source</a>')
+        if pp["has_review"]:
+            links.append(f'<a class="btn" href="{GITHUB_BLOB}/paper/{pp["slug"]}/REVIEW.md">Internal review</a>')
+        rel = "".join(
+            f'<a class="chip" href="../problems/{html.escape(pid)}.html">{html.escape(problems_by_id[pid][0]["title"])}</a>'
+            for pid in pp["related"]
+        )
+        rel_html = f'<div class="paper-related"><span class="muted">About:</span> {rel}</div>' if rel else (
+            '<div class="paper-related"><span class="muted">About:</span> the catalog as a whole</div>'
+        )
+        meta_bits = []
+        if pp["updated"]:
+            meta_bits.append(f'Updated {fmt_date(pp["updated"])}')
+        meta_bits.append("draft, not peer reviewed" if pp["draft"] else "not peer reviewed")
+        summary = f'<p class="paper-summary">{html.escape(pp["summary"])}</p>' if pp["summary"] else ""
+        abstract = (
+            f'<details class="abstract"><summary>Abstract</summary><p>{pp["abstract"]}</p></details>'
+            if pp["abstract"] else ""
+        )
+        cards.append(
+            f'<article class="paper-card" id="{html.escape(pp["slug"])}">'
+            f'<h2>{pp["title"]}</h2>'
+            f'<div class="card-meta">{" · ".join(meta_bits)}</div>'
+            f'{rel_html}{summary}{abstract}'
+            f'<div class="paper-links">{"".join(links)}</div>'
+            f'</article>'
+        )
+    body = (
+        '<h1>Papers</h1>'
+        f'<p class="lede">{plural(len(papers), "manuscript")} written in this project, each about one of the catalog\'s problems '
+        '(plus one about the catalog itself). Newest activity first.</p>'
+        '<div class="callout callout-warn"><strong>Please read with care.</strong> These are drafts. None has been peer reviewed, and most were '
+        'drafted with substantial help from AI systems, as each paper\'s acknowledgments state. Where a paper has an '
+        '<em>internal review</em>, it records an independent check of the arguments. Lean-checked parts are the most reliable; '
+        'the problem page for each paper says how its claims have been verified.</div>'
+        + "".join(cards)
+    )
+    (SITE / "papers" / "index.html").write_text(
+        page("Papers · Information Theory Problems", body, depth=1, active="papers",
+             description="Manuscripts on open problems in information theory from the Lean 4 catalog project."),
+        encoding="utf-8",
+    )
+
+
 def main():
+    dates = git_last_dates()
     problems = []
     problems_by_id = {}
     for f in sorted((ROOT / "problems").glob("*.md")):
@@ -520,6 +971,12 @@ def main():
         if meta["id"] != f.stem:
             fail(f"{f}: id {meta['id']!r} != filename stem")
         lean_info = load_lean_info(meta)
+        upd_paths = [f"problems/{meta['id']}.md"]
+        if lean_info:
+            upd_paths += [lean_info["file"], lean_info["solution_file"]]
+            if lean_info["cert"]:
+                upd_paths.append(lean_info["cert"]["file"])
+        meta["_updated"] = last_updated(dates, upd_paths, prefixes=(f"attempts/{meta['id']}/",))
         rec = (meta, body, load_attempts(meta["id"]), lean_info)
         problems.append(rec)
         problems_by_id[meta["id"]] = rec
@@ -547,6 +1004,12 @@ def main():
             open_to_solved[oid].append((entry, "analogous"))
         solved_entries.append({**entry, "resolved_decls": resolved_decls})
 
+    papers = load_papers(problems_by_id, dates)
+    problem_to_papers = {pid: [] for pid in problems_by_id}
+    for pp in papers:
+        for pid in pp["related"]:
+            problem_to_papers[pid].append(pp)
+
     n_proved_decls, n_proof_files = count_proved_lean_theorems()
 
     if SITE.exists():
@@ -565,6 +1028,7 @@ def main():
         if l is not None and l["cert"] is not None and l["cert"]["settled_kind"] is None
     )
     n_classical = len(solved_entries)
+    n_attempts = sum(len(a) for _, _, a, _ in problems)
 
     # ------------------------------------------------------------ Open Problems Index
     cat_counts = {}
@@ -576,149 +1040,170 @@ def main():
     for meta, _, attempts, lean_info in problems:
         cat = meta.get("category", "uncategorized")
         cat_label = CATEGORY_LABELS.get(cat, cat)
-        tags = " ".join(f'<span class="tag">{html.escape(t)}</span>' for t in meta.get("tags", []))
-        posed = html.escape(meta.get("posed_year", ""))
-        att = f'{len(attempts)} attempt{"s" if len(attempts) != 1 else ""}' if attempts else "no attempts yet"
-        n_rel_solved = len(open_to_solved[meta["id"]])
-        rel_note = (
-            f' · {n_rel_solved} related Lean proof{"s" if n_rel_solved != 1 else ""}'
-            if n_rel_solved
-            else ""
-        )
-        badges = []
-        if lean_info:
-            if lean_info["has_solution"]:
-                badges.append('<span class="badge badge-lean-verified">Lean 4 proof</span>')
-            else:
-                badges.append('<span class="badge badge-lean">Lean 4</span>')
-            if lean_info["cert"]:
-                if lean_info["cert"]["settled_kind"] is None:
-                    badges.append('<span class="badge badge-certified">Certified</span>')
-                else:
-                    badges.append('<span class="badge badge-partially-solved">Statement bug</span>')
-        if meta.get("formal_status"):
-            badges.append(formal_status_badge(meta["formal_status"]))
+        posed = meta.get("posed_year", "")
+        has_cert = bool(lean_info and lean_info["cert"] and lean_info["cert"]["settled_kind"] is None)
+        badges = [formal_status_badge(meta["formal_status"])] if meta.get("formal_status") else []
         badges.append(badge(meta["status"]))
-        has_cert = "yes" if (lean_info and lean_info["cert"] and lean_info["cert"]["settled_kind"] is None) else "no"
+        meta_bits = [html.escape(cat_label)]
+        if posed:
+            meta_bits.append(f"posed {html.escape(posed)}")
+        if meta["_updated"]:
+            meta_bits.append(f'updated {fmt_date(meta["_updated"])}')
+        meta_bits.append(plural(len(attempts), "attempt") if attempts else "no attempts yet")
+        n_pap = len(problem_to_papers[meta["id"]])
+        if n_pap:
+            meta_bits.append(plural(n_pap, "paper"))
+        summary = meta.get("summary", "")
         search_blob = " ".join([
-            meta["id"], meta["title"], meta.get("posed_by", ""),
+            meta["id"], meta["title"], summary, meta.get("posed_by", ""),
             cat, cat_label, " ".join(meta.get("tags", [])),
-            "certified" if has_cert == "yes" else "",
+            "certified" if has_cert else "",
             meta.get("formal_status", ""),
         ]).lower()
         rows.append(
             f'<a class="card" href="problems/{meta["id"]}.html" '
             f'data-cat="{html.escape(cat)}" data-status="{html.escape(meta["status"])}" '
-            f'data-cert="{has_cert}" data-search="{html.escape(search_blob)}">'
+            f'data-cert="{"yes" if has_cert else "no"}" data-updated="{html.escape(meta["_updated"])}" '
+            f'data-title="{html.escape(meta["title"].lower())}" data-year="{html.escape(posed)}" '
+            f'data-attempts="{len(attempts)}" data-search="{html.escape(search_blob)}">'
             f'<div class="card-top"><h2>{html.escape(meta["title"])}</h2>'
             f'<div class="badges">{"".join(badges)}</div></div>'
-            f'<div class="card-meta">{html.escape(cat_label)} · '
-            f'{f"posed {posed} · " if posed else ""}{att}{rel_note}</div>'
-            f'<div class="tags">{tags}</div></a>'
+            + (f'<p class="card-summary">{html.escape(summary)}</p>' if summary else "")
+            + f'<div class="card-meta">{" · ".join(meta_bits)}</div></a>'
         )
 
-    cat_buttons = ['<button class="pill active" data-filter-cat="all">All (' + str(n_total) + ')</button>']
-    for cat_key, cat_label in CATEGORY_LABELS.items():
-        if cat_key in cat_counts:
-            cat_buttons.append(
-                f'<button class="pill" data-filter-cat="{html.escape(cat_key)}">'
-                f'{html.escape(cat_label)} ({cat_counts[cat_key]})</button>'
-            )
-
-    status_buttons = [
-        '<button class="pill active" data-filter-status="all">All statuses</button>',
-        '<button class="pill" data-filter-status="open">Open</button>',
-        '<button class="pill" data-filter-status="partially-solved">Partially solved</button>',
-        '<button class="pill" data-filter-status="solved">Solved</button>',
-        f'<button class="pill" data-filter-cert="yes">Certified bounds ({n_certified})</button>',
-        '<button class="pill active" data-filter-cert="all">All certification</button>',
+    cat_options = [f'<option value="all">All topics ({n_total})</option>'] + [
+        f'<option value="{html.escape(k)}">{html.escape(v)} ({cat_counts[k]})</option>'
+        for k, v in CATEGORY_LABELS.items() if k in cat_counts
     ]
-
+    n_partial = sum(1 for m, _, _, _ in problems if m["status"] == "partially-solved")
+    n_strict_open = sum(1 for m, _, _, _ in problems if m["status"] == "open")
+    status_pills = (
+        '<button class="pill active" aria-pressed="true" data-filter-status="all">All</button>'
+        f'<button class="pill" aria-pressed="false" data-filter-status="open">Open ({n_strict_open})</button>'
+        f'<button class="pill" aria-pressed="false" data-filter-status="partially-solved">Partially solved ({n_partial})</button>'
+        f'<button class="pill" aria-pressed="false" data-filter-status="solved">Solved ({n_solved_open_cat})</button>'
+    )
     intro = (
+        '<section class="hero">'
         "<h1>Open Problems in Information Theory</h1>"
-        f"<p class='lede'>A curated, Lean 4–formalized catalog of <strong>{n_open} open problems</strong> "
-        f"({n_total} total, {n_lean} with machine-checked Lean 4 statements), in the spirit of "
-        '<a href="https://www.erdosproblems.com/">erdosproblems.com</a>. '
-        "Provability comes for free via Lean: submit a proof of <code>Statement</code> (or "
-        "<code>¬ Statement</code>) under <code>lean/InfoTheory/Solutions/</code> and run "
-        "<code>python3 scripts/verify_proof.py --verify &lt;id&gt;</code>.</p>"
-        '<div class="sister-banner">'
-        f'<span><strong>Sister Catalog:</strong> {n_classical} classical theorems &amp; '
-        f'{n_certified} certified open-problem bounds ({n_proved_decls} proved Lean 4 theorems, 0 sorry).</span>'
-        '<a href="solved/index.html">Browse Solved Problems: Lean Proofs →</a>'
-        '</div>'
+        "<p class='lede'>Information theory is the mathematics of communication, compression and secrecy. "
+        f"This is a catalog of <strong>{n_open} of its unsolved questions</strong>, each explained in plain language "
+        "and stated precisely in <a href=\"about.html#lean\">Lean 4</a>, a language in which computers can check proofs. "
+        'In the spirit of <a href="https://www.erdosproblems.com/">erdosproblems.com</a>.</p>'
+        '<div class="callout"><strong>New here?</strong> Click any problem to read what it asks, why it matters and what is known. '
+        'The <a href="about.html">guide</a> explains the labels and how to contribute; the '
+        '<a href="papers/index.html">papers</a> collect write-ups from this project.</div>'
+        "</section>"
         '<div class="stats">'
-        f'<div class="stat"><span class="stat-num">{n_open}</span><span class="stat-lbl">Open / Partial</span></div>'
-        f'<div class="stat"><span class="stat-num">{n_lean}</span><span class="stat-lbl">Lean 4 Statements</span></div>'
-        f'<div class="stat"><span class="stat-num">{n_certified}/{n_total}</span><span class="stat-lbl">Certified Bounds</span></div>'
-        f'<div class="stat"><span class="stat-num">{n_proved_decls}</span><span class="stat-lbl">Proved Lean Theorems</span></div>'
+        + stat(n_open, "open or partly solved", "Problems whose status is open or partially solved")
+        + stat(n_lean, "stated in Lean 4", "Problems with a frozen, machine-readable Lean statement")
+        + stat(n_certified, "with certified bounds", "Problems whose quoted known bounds are proved in Lean")
+        + stat(n_attempts, "attempts logged", "Write-ups of partial progress, evidence and dead ends")
+        + "</div>"
+        + '<div class="controls" role="search">'
+        '<label class="visually-hidden" for="search">Search problems</label>'
+        '<input id="search" type="search" placeholder="Search by title, topic, author or keyword…">'
+        f'<div class="pill-row" aria-label="Status">{status_pills}</div>'
+        '<div class="control-row">'
+        f'<label>Topic <select id="filter-cat">{"".join(cat_options)}</select></label>'
+        '<label>Sort by <select id="sort">'
+        '<option value="updated">Recently updated</option>'
+        '<option value="title">Title (A–Z)</option>'
+        '<option value="oldest">Oldest problems first</option>'
+        '<option value="newest">Newest problems first</option>'
+        '<option value="attempts">Most attempts</option>'
+        '</select></label>'
+        '<button type="button" class="link-btn" id="reset-filters">Reset</button>'
         '</div>'
-        '<div class="controls">'
-        '<input id="search" type="search" placeholder="Search open problems by title, author, tag, or subfield…">'
-        f'<div class="pill-row">{"".join(status_buttons[:4])}</div>'
-        f'<div class="pill-row">{"".join(status_buttons[5:])}{status_buttons[4]}</div>'
-        f'<div class="pill-row">{"".join(cat_buttons)}</div>'
-        '<div id="match-count" class="match-count"></div>'
+        '<div id="match-count" class="match-count" aria-live="polite"></div>'
         '</div>'
     )
     (SITE / "index.html").write_text(
         page(
             "Open Problems in Information Theory",
-            intro + "\n".join(rows),
+            intro + '<div id="card-list">' + "\n".join(rows) + "</div>"
+            '<p id="no-results" class="muted" hidden>No problems match these filters. '
+            'Try another search or press Reset.</p>',
             depth=0,
             active="open",
-            extra_js=make_filter_js("problems", has_cert=True),
+            extra_js=make_filter_js("problems", default_sort="updated"),
         ),
         encoding="utf-8",
     )
 
     # ------------------------------------------------------------ Open Problem Pages
     for meta, body, attempts, lean_info in problems:
+        has_cert = bool(lean_info and lean_info["cert"])
         badges = []
-        if lean_info:
-            if lean_info["has_solution"]:
-                badges.append('<span class="badge badge-lean-verified">Lean 4 proof</span>')
-            else:
-                badges.append('<span class="badge badge-lean">Lean 4</span>')
-            if lean_info["cert"]:
-                badges.append('<span class="badge badge-certified">Certified bounds</span>')
         if meta.get("formal_status"):
             badges.append(formal_status_badge(meta["formal_status"]))
         badges.append(badge(meta["status"]))
         parts = [
-            f'<div class="card-top"><h1>{html.escape(meta["title"])}</h1>'
-            f'<div class="badges">{"".join(badges)}</div></div>'
+            '<p class="breadcrumb"><a href="../index.html">← All open problems</a></p>',
+            f'<div class="page-head"><h1>{html.escape(meta["title"])}</h1>'
+            f'<div class="badges">{"".join(badges)}</div></div>',
         ]
+        if meta.get("summary"):
+            parts.append(f'<p class="lede summary">{html.escape(meta["summary"])}</p>')
         posed_by, posed_year = meta.get("posed_by", ""), meta.get("posed_year", "")
         cat = meta.get("category", "")
         cat_label = CATEGORY_LABELS.get(cat, cat)
         prov_bits = []
         if posed_by or posed_year:
-            prov_bits.append(f"Posed by {posed_by}" + (f", {posed_year}" if posed_year else ""))
+            prov_bits.append("Posed by " + html.escape(posed_by) + (f", {html.escape(posed_year)}" if posed_year else ""))
         if cat_label:
-            prov_bits.append(cat_label)
+            prov_bits.append(html.escape(cat_label))
+        if meta["_updated"]:
+            prov_bits.append(f'Last updated {fmt_date(meta["_updated"])}')
+        if meta.get("review"):
+            prov_bits.append(f'Statement review: {html.escape(meta["review"])}')
         if prov_bits:
-            parts.append(f'<p class="provenance">{html.escape(" · ".join(prov_bits))}.</p>')
+            parts.append(f'<p class="provenance">{" · ".join(prov_bits)}</p>')
         fs = meta.get("formal_status")
         if fs:
             fs_label, fs_desc = FORMAL_STATUS_META[fs]
             note = meta.get("formal_status_note", "")
-            extra = f" — {html.escape(note)}" if note else ""
+            extra = f' <span class="muted">({html.escape(note)})</span>' if note else ""
             parts.append(
                 f'<div class="formal-status-banner formal-{html.escape(fs)}">'
-                f'<strong>Formalization status ({html.escape(fs_label)}):</strong> '
+                f'<strong>{html.escape(fs_label[0].upper() + fs_label[1:])}.</strong> '
                 f'{html.escape(fs_desc)}{extra}</div>'
             )
 
-        parts.append(md_to_html(body))
+        used_ids = set()
+        body_html = md_to_html(body, used_ids)
+        toc = [(m.group(1), re.sub(r"<[^>]+>", "", m.group(2)))
+               for m in re.finditer(r'<h2 id="([^"]+)">(.*?)</h2>', body_html)]
 
-        # Related Solved Theorems (reverse cross-links!)
+        tail = []
+        rel_papers = problem_to_papers[meta["id"]]
+        if rel_papers:
+            toc.append(("papers", "Papers"))
+            tail.append('<h2 id="papers">Papers about this problem</h2>')
+            tail.append(
+                '<p class="muted">Draft manuscripts from this project (not peer reviewed). '
+                'See the <a href="../papers/index.html">papers page</a> for context.</p>'
+            )
+            pcards = []
+            for pp in rel_papers:
+                pdf = f'../papers/{html.escape(pp["slug"])}.pdf' if pp["has_pdf"] else f'../papers/index.html#{html.escape(pp["slug"])}'
+                pcards.append(
+                    f'<a class="crosslink-card" href="{pdf}">'
+                    f'<span class="crosslink-title">{pp["title"]}</span>'
+                    f'<span class="crosslink-meta"><span>{"PDF" if pp["has_pdf"] else "Paper"}'
+                    f'{" · updated " + fmt_date(pp["updated"]) if pp["updated"] else ""}</span></span></a>'
+                )
+            tail.append(f'<div class="crosslink-grid">{"".join(pcards)}</div>')
+
+        # Related Solved Theorems (reverse cross-links)
         rel_solved = open_to_solved[meta["id"]]
         if rel_solved:
-            parts.append("<h2>Related Solved Theorems (Lean 4 Proofs)</h2>")
-            parts.append(
-                '<p class="muted">Machine-checked classical theorems in this codebase related to '
-                'this open problem (labeled <em>direct</em> vs. <em>analogous</em>):</p>'
+            toc.append(("related-theorems", "Related theorems"))
+            tail.append('<h2 id="related-theorems">Related solved theorems</h2>')
+            tail.append(
+                '<p class="muted">Classical results with computer-checked Lean proofs that this problem builds on. '
+                '<em>Direct</em> means the problem extends the theorem; <em>analogous</em> means it is a similar result in a different setting.</p>'
             )
             cards = []
             for se, rel_kind in rel_solved:
@@ -734,18 +1219,13 @@ def main():
                     f'<span class="crosslink-meta"><span>{html.escape(scat)}</span>'
                     f'{rel_badge}</span></a>'
                 )
-            parts.append(f'<div class="crosslink-grid">{"".join(cards)}</div>')
-        else:
-            parts.append("<h2>Related Solved Theorems (Lean 4 Proofs)</h2>")
-            parts.append(
-                '<p class="muted">No directly linked classical Lean proof in the '
-                '<a href="../solved/index.html">Solved Problems</a> catalog yet.</p>'
-            )
+            tail.append(f'<div class="crosslink-grid">{"".join(cards)}</div>')
 
         # Machine-checked Certificate for this open problem (if present)
-        if lean_info and lean_info["cert"]:
+        if has_cert:
             cert = lean_info["cert"]
-            parts.append("<h2>Certified Known Bounds (Lean 4)</h2>")
+            toc.append(("certified-bounds", "Certified bounds"))
+            tail.append('<h2 id="certified-bounds">Certified known bounds</h2>')
             cert_url = f'{GITHUB_BLOB}/{cert["file"]}'
             decl_links = ", ".join(
                 f'<a href="{cert_url}#L{ln}"><code>{html.escape(dn)}</code></a>'
@@ -753,54 +1233,81 @@ def main():
             )
             if len(cert["decls"]) > 12:
                 decl_links += f' (+{len(cert["decls"]) - 12} more)'
-            parts.append(
+            tail.append(
                 '<div class="cert-box">'
-                f'<p>Module <code>{html.escape(cert["module"])}</code> '
-                f'(<a href="{cert_url}">{html.escape(cert["file"])}</a>) '
-                f'machine-checks <strong>{len(cert["decls"])}</strong> known-bound theorem'
-                f'{"s" if len(cert["decls"]) != 1 else ""} directly about this frozen <code>Statement</code> '
-                f'(standard axioms only, replayed by <code>leanchecker</code>).</p>'
-                f'<p class="muted">Certified declarations: {decl_links}</p>'
-                f'<details class="attempt"><summary>View certificate Lean 4 source ({len(cert["decls"])} theorems)</summary>'
+                f'<p>The known results quoted for this problem are proved in Lean, about exactly the objects in its formal statement: '
+                f'<strong>{plural(len(cert["decls"]), "theorem")}</strong> in '
+                f'<a href="{cert_url}"><code>{html.escape(cert["file"])}</code></a>, using only Lean\'s standard axioms. '
+                'This shows the formal statement is meaningful; it does not solve the problem.</p>'
+                f'<p class="muted small">Theorems: {decl_links}</p>'
+                f'<details class="attempt"><summary>Show the certificate\'s Lean source</summary>'
                 f'<div class="attempt-body"><pre class="lean-code"><code>{html.escape(cert["code"])}</code></pre></div>'
                 '</details></div>'
             )
 
         if lean_info:
-            parts.append("<h2>Lean 4 Formalization</h2>")
+            toc.append(("lean-formalization", "Lean statement"))
+            tail.append('<h2 id="lean-formalization">Lean 4 formalization</h2>')
             src_url = f'{GITHUB_BLOB}/{lean_info["file"]}'
-            parts.append(
-                f'<p class="muted">Module <code>{html.escape(lean_info["module"])}</code> '
-                f'(<a href="{src_url}"><code>{html.escape(lean_info["file"])}</code></a>). '
-                f'To certify a proof or disproof mechanically, add '
-                f'<code>{html.escape(lean_info["solution_file"])}</code> defining '
-                f'<code>proof : {html.escape(lean_info["module"])}.Statement</code> (or '
-                f'<code>disproof : ¬ {html.escape(lean_info["module"])}.Statement</code>) and run '
-                f'<code>python3 scripts/verify_proof.py --verify {html.escape(meta["id"])}</code>.</p>'
+            status_line = (
+                '<p><span class="badge badge-lean-verified">Lean proof submitted</span> '
+                f'See <a href="{GITHUB_BLOB}/{lean_info["solution_file"]}"><code>{html.escape(lean_info["solution_file"])}</code></a>.</p>'
+                if lean_info["has_solution"] else ""
             )
-            parts.append(f'<pre class="lean-code"><code>{html.escape(lean_info["code"])}</code></pre>')
+            tail.append(
+                status_line
+                + '<p>The precise, frozen version of this problem is the proposition <code>Statement</code> in '
+                f'<a href="{src_url}"><code>{html.escape(lean_info["file"])}</code></a>. '
+                'A computer-checked proof of it (or of its negation) settles the formal question. '
+                '<a href="../about.html#lean">What is Lean?</a></p>'
+                '<details class="attempt"><summary>How to submit a formal proof</summary><div class="attempt-body">'
+                f'<p>Add <code>{html.escape(lean_info["solution_file"])}</code> defining '
+                f'<code>theorem proof : {html.escape(lean_info["module"])}.Statement</code> (or '
+                f'<code>theorem disproof : ¬ {html.escape(lean_info["module"])}.Statement</code>), then run '
+                f'<code>python3 scripts/verify_proof.py --verify {html.escape(meta["id"])}</code>. '
+                'The script checks the proof type-checks against the frozen statement and uses only standard axioms.</p>'
+                '</div></details>'
+                f'<details class="attempt" open><summary>Show the Lean statement</summary><div class="attempt-body">'
+                f'<pre class="lean-code"><code>{html.escape(lean_info["code"])}</code></pre></div></details>'
+            )
 
-        parts.append(f"<h2>Attempts ({len(attempts)})</h2>")
+        toc.append(("attempts", f"Attempts ({len(attempts)})"))
+        tail.append(f'<h2 id="attempts">Attempts ({len(attempts)})</h2>')
         if not attempts:
-            parts.append(
-                '<p class="muted">No attempts recorded yet. See AGENTS.md in the repository for the attempt protocol.</p>'
+            tail.append(
+                '<p class="muted">No attempts recorded yet. Partial results, surveys, numerical evidence and documented '
+                f'dead ends are all welcome; see the <a href="{REPO_URL}/blob/main/AGENTS.md">attempt protocol</a>.</p>'
             )
-        for name, ameta, abody in attempts:
+        else:
+            tail.append(
+                '<p class="muted">Write-ups by people or AI agents, newest first. Each claim inside is labeled '
+                '<em>proved</em>, <em>sketch</em>, <em>heuristic</em> or <em>conjectural</em>; the status shows whether anyone has checked it. '
+                '<a href="../about.html#badges">Attempt types explained</a>.</p>'
+            )
+        for name, ameta, abody in sorted(attempts, key=lambda a: (a[1].get("date", ""), a[0]), reverse=True):
+            atype = ameta.get("type", "")
             head = (
                 f'<span class="att-who">{html.escape(ameta.get("attempter", "?"))}</span> '
                 f'<span class="muted">{html.escape(ameta.get("date", ""))}'
                 f'{" · " + html.escape(ameta["model"]) if ameta.get("model") else ""}</span> '
-                f'<span class="tag">{html.escape(ameta.get("type", ""))}</span> '
+                f'<span class="tag" title="{html.escape(ATTEMPT_TYPE_HELP.get(atype, ""))}">{html.escape(atype)}</span> '
                 f'<span class="tag tag-status">{html.escape(ameta.get("status", ""))}</span>'
             )
-            parts.append(
+            tail.append(
                 f'<details class="attempt"><summary>{head}</summary>'
-                f'<div class="attempt-body">{md_to_html(abody)}'
-                f'<p class="muted">source: attempts/{html.escape(meta["id"])}/{html.escape(name)}</p>'
+                f'<div class="attempt-body prose">{md_to_html(abody)}'
+                f'<p class="muted small">Source: <a href="{GITHUB_BLOB}/attempts/{html.escape(meta["id"])}/{html.escape(name)}">'
+                f'attempts/{html.escape(meta["id"])}/{html.escape(name)}</a></p>'
                 f"</div></details>"
             )
+
+        parts.append(toc_html(toc))
+        parts.append(f'<article class="prose">{body_html}</article>')
+        parts.extend(tail)
         (SITE / "problems" / f'{meta["id"]}.html').write_text(
-            page(meta["title"], "\n".join(parts), depth=1, active="open"), encoding="utf-8"
+            page(f'{meta["title"]} · Open Problems in Information Theory', "\n".join(parts), depth=1,
+                 active="open", description=meta.get("summary", "")),
+            encoding="utf-8",
         )
 
     # ------------------------------------------------------------ Solved Problems Index
@@ -810,16 +1317,14 @@ def main():
         solved_cat_counts[c] = solved_cat_counts.get(c, 0) + 1
 
     solved_rows = []
-    for se in solved_entries:
+    for order, se in enumerate(solved_entries):
         cat = se["category"]
         cat_label = SOLVED_CATEGORY_LABELS.get(cat, cat)
-        tags = " ".join(f'<span class="tag">{html.escape(t)}</span>' for t in se["tags"])
         n_decls = len(se["resolved_decls"])
         n_rel = len(se["related_open"]) + len(se.get("analogous_open", []))
-        files_used = sorted({rp.replace("lean/InfoTheory/", "") for rp, _, _, _ in se["resolved_decls"]})
-        files_str = ", ".join(files_used)
+        summary = se.get("summary", "")
         search_blob = " ".join([
-            se["id"], se["title"], se["authors"], se["reference"],
+            se["id"], se["title"], summary, se["authors"], se["reference"],
             cat, cat_label, " ".join(se["tags"]),
             " ".join(dn for _, dn, _, _ in se["resolved_decls"]),
             " ".join(se["related_open"]),
@@ -827,27 +1332,21 @@ def main():
         ]).lower()
         solved_rows.append(
             f'<a class="card" href="{html.escape(se["id"])}.html" '
-            f'data-cat="{html.escape(cat)}" data-status="solved" '
+            f'data-cat="{html.escape(cat)}" data-status="solved" data-order="{order}" '
+            f'data-title="{html.escape(se["title"].lower())}" data-year="{html.escape(se["year"])}" '
             f'data-search="{html.escape(search_blob)}">'
             f'<div class="card-top"><h2>{html.escape(se["title"])}</h2>'
-            f'<div class="badges"><span class="badge badge-lean-verified">Lean 4 proved</span></div></div>'
-            f'<div class="card-meta">{html.escape(cat_label)} · {html.escape(se["year"])} · '
-            f'{n_decls} key declaration{"s" if n_decls != 1 else ""} ({html.escape(files_str)}) · '
-            f'links to {n_rel} open problem{"s" if n_rel != 1 else ""}</div>'
-            f'<div class="tags">{tags}</div></a>'
+            f'<div class="badges"><span class="badge badge-lean-verified" title="Proved in Lean 4 with no sorry and standard axioms only">proved in Lean</span></div></div>'
+            + (f'<p class="card-summary">{html.escape(summary)}</p>' if summary else "")
+            + f'<div class="card-meta">{html.escape(cat_label)} · {html.escape(se["year"])} · '
+            f'{plural(n_decls, "Lean theorem")} · related to {plural(n_rel, "open problem")}</div></a>'
         )
 
-    solved_cat_buttons = [
-        f'<button class="pill active" data-filter-cat="all">All ({n_classical})</button>'
+    solved_cat_options = [f'<option value="all">All chapters ({n_classical})</option>'] + [
+        f'<option value="{html.escape(k)}">{html.escape(v)} ({solved_cat_counts[k]})</option>'
+        for k, v in SOLVED_CATEGORY_LABELS.items() if k in solved_cat_counts
     ]
-    for cat_key, cat_label in SOLVED_CATEGORY_LABELS.items():
-        if cat_key in solved_cat_counts:
-            solved_cat_buttons.append(
-                f'<button class="pill" data-filter-cat="{html.escape(cat_key)}">'
-                f'{html.escape(cat_label)} ({solved_cat_counts[cat_key]})</button>'
-            )
 
-    # Certified open-problem bounds section on Solved Index
     cert_cards = []
     for meta, _, _, lean_info in problems:
         if lean_info and lean_info["cert"] and lean_info["cert"]["settled_kind"] is None:
@@ -858,55 +1357,63 @@ def main():
                 f'<a class="crosslink-title" href="../problems/{html.escape(meta["id"])}.html">'
                 f'{html.escape(meta["title"])}</a>'
                 f'<div class="crosslink-meta">'
-                f'<a href="{cert_url}"><code>{html.escape(lean_info["short_mod"])}.lean</code> ({len(cert["decls"])} theorems)</a>'
+                f'<a href="{cert_url}">{plural(len(cert["decls"]), "theorem")}</a>'
                 f'{badge(meta["status"])}'
                 f'</div></div>'
             )
 
     solved_intro = (
-        "<h1>Solved Problems in Information Theory: Lean Proofs</h1>"
-        f"<p class='lede'>Machine-checked Lean 4 proofs of <strong>{n_classical} classical theorems</strong> "
-        f"spanning Cover &amp; Thomas (<em>Elements of Information Theory</em>), El Gamal &amp; Kim "
-        f"(<em>Network Information Theory</em>), Yeung, Gallager, Lovász, and classical coding theory — "
-        f"comprising <strong>{n_proved_decls} proved theorems</strong> across <strong>{n_proof_files} Lean modules</strong> "
-        f"with <strong>zero <code>sorry</code></strong>, standard axioms only "
-        f"(<code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>), "
-        f"and full <code>leanchecker</code> kernel replay.</p>"
-        '<div class="sister-banner">'
-        f'<span><strong>Sister Catalog:</strong> {n_open} open problems formalized in Lean 4, '
-        f'bidirectionally linked to the classical proofs below.</span>'
-        '<a href="../index.html">← Browse Open Problems in Information Theory</a>'
-        '</div>'
+        '<section class="hero">'
+        "<h1>Solved theorems, checked by computer</h1>"
+        f"<p class='lede'>{n_classical} classical results of information theory (Shannon's coding theorems, "
+        "entropy inequalities, coding bounds and more, from textbooks such as Cover &amp; Thomas and El Gamal &amp; Kim) "
+        "with proofs written in Lean 4 and checked by computer. They are the toolkit the "
+        '<a href="../index.html">open problems</a> build on, and each one links to the open problems it relates to.</p>'
+        '<div class="callout"><strong>What "checked by computer" means here:</strong> '
+        f"{n_proved_decls} Lean theorems across {n_proof_files} files, with no <code>sorry</code> (unfinished proofs) "
+        "and no axioms beyond Lean's standard three. Every file is re-checked by Lean's independent kernel checker. "
+        '<a href="../about.html#lean">More about Lean</a>.</div>'
+        "</section>"
         '<div class="stats">'
-        f'<div class="stat"><span class="stat-num">{n_classical}</span><span class="stat-lbl">Classical Theorems</span></div>'
-        f'<div class="stat"><span class="stat-num">{n_proved_decls}</span><span class="stat-lbl">Lean 4 Theorems</span></div>'
-        f'<div class="stat"><span class="stat-num">{n_proof_files}</span><span class="stat-lbl">Lean Proof Modules</span></div>'
-        f'<div class="stat"><span class="stat-num">{n_certified}/{n_total}</span><span class="stat-lbl">Certified Open Bounds</span></div>'
+        + stat(n_classical, "classical theorems")
+        + stat(n_proved_decls, "Lean theorems proved")
+        + stat(n_proof_files, "Lean proof files")
+        + stat(f"{n_certified}/{n_total}", "open problems with certified bounds")
+        + "</div>"
+        '<div class="controls" role="search">'
+        '<label class="visually-hidden" for="search">Search theorems</label>'
+        '<input id="search" type="search" placeholder="Search by name, author, chapter, Lean name or related problem…">'
+        '<div class="control-row">'
+        f'<label>Chapter <select id="filter-cat">{"".join(solved_cat_options)}</select></label>'
+        '<label>Sort by <select id="sort">'
+        '<option value="catalog">Textbook order</option>'
+        '<option value="title">Title (A–Z)</option>'
+        '<option value="oldest">Oldest first</option>'
+        '<option value="newest">Newest first</option>'
+        '</select></label>'
+        '<button type="button" class="link-btn" id="reset-filters">Reset</button>'
         '</div>'
-        '<div class="controls">'
-        '<input id="search" type="search" placeholder="Search solved theorems by title, author, chapter, Lean name, or open problem…">'
-        f'<div class="pill-row">{"".join(solved_cat_buttons)}</div>'
-        '<div id="match-count" class="match-count"></div>'
+        '<div id="match-count" class="match-count" aria-live="polite"></div>'
         '</div>'
     )
 
     cert_section = (
-        f"<h2>Certified Known Bounds on Open Problems ({n_certified}/{n_total})</h2>"
-        '<p class="muted">In addition to the standalone classical theorems above, the following '
-        'machine-checked certificate modules under <code>lean/InfoTheory/Known/Certificates/</code> '
-        'prove the textbook upper/lower bounds claimed in the docstrings of our frozen open-problem '
-        'statements — verifying non-vacuity directly against the exact Lean objects in each '
-        '<code>Statement</code>.</p>'
+        f'<h2 id="certified">Certified known bounds on open problems ({n_certified}/{n_total})</h2>'
+        '<p class="muted">For these open problems, the partial results quoted on the problem page (for example, '
+        '"the answer lies between A and B") are themselves proved in Lean, about exactly the objects in the frozen statement. '
+        'This checks that each formal statement is meaningful; it does not solve the problem.</p>'
         f'<div class="crosslink-grid">{"".join(cert_cards)}</div>'
     )
 
     (SITE / "solved" / "index.html").write_text(
         page(
-            "Solved Problems in Information Theory: Lean Proofs",
-            solved_intro + "\n".join(solved_rows) + cert_section,
+            "Solved Theorems in Information Theory, Checked in Lean 4",
+            solved_intro + '<div id="card-list">' + "\n".join(solved_rows) + "</div>"
+            '<p id="no-results" class="muted" hidden>No theorems match. Try another search or press Reset.</p>'
+            + cert_section,
             depth=1,
             active="solved",
-            extra_js=make_filter_js("classical theorems", has_cert=False),
+            extra_js=make_filter_js("theorems", default_sort="catalog"),
         ),
         encoding="utf-8",
     )
@@ -915,18 +1422,25 @@ def main():
     for se in solved_entries:
         cat_label = SOLVED_CATEGORY_LABELS.get(se["category"], se["category"])
         sparts = [
-            f'<div class="card-top"><h1>{html.escape(se["title"])}</h1>'
-            f'<div class="badges"><span class="badge badge-lean-verified">Lean 4 proved</span></div></div>',
+            '<p class="breadcrumb"><a href="index.html">← All solved theorems</a></p>',
+            f'<div class="page-head"><h1>{html.escape(se["title"])}</h1>'
+            f'<div class="badges"><span class="badge badge-lean-verified">proved in Lean</span></div></div>',
+        ]
+        if se.get("summary"):
+            sparts.append(f'<p class="lede summary">{html.escape(se["summary"])}</p>')
+        sparts += [
             f'<p class="provenance">{html.escape(se["authors"])} ({html.escape(se["year"])}) · '
-            f'{html.escape(cat_label)} · {html.escape(se["reference"])}.</p>',
-            "<h2>Theorem Statement</h2>",
+            f'{html.escape(cat_label)} · {html.escape(se["reference"])}</p>',
+            '<article class="prose">',
+            '<h2 id="statement">Statement</h2>',
             md_to_html(se["statement"]),
-            "<h2>Proof Overview</h2>",
+            '<h2 id="proof">How the proof works</h2>',
             md_to_html(se["proof_notes"]),
-            f'<h2>Lean 4 Machine-Checked Declarations ({len(se["resolved_decls"])})</h2>',
-            '<p class="muted">All declarations below are compiled in Lean 4 (v4.36.0), verified to depend '
-            'exclusively on <code>[propext, Classical.choice, Quot.sound]</code> via '
-            '<code>scripts/AuditKnown.lean</code>, and kernel-replayed by <code>leanchecker</code>.</p>',
+            '</article>',
+            f'<h2 id="lean">Lean declarations ({len(se["resolved_decls"])})</h2>',
+            '<p class="muted">The key theorems in the Lean library. Each is compiled with Lean 4, uses only the standard axioms '
+            '<code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>, and is re-checked by '
+            '<code>leanchecker</code>. Click a name to see the full proof on GitHub.</p>',
         ]
 
         decl_items = []
@@ -936,33 +1450,26 @@ def main():
             decl_items.append(
                 "<li>"
                 '<div class="decl-head">'
-                f'<strong><code>{html.escape(decl_name)}</code></strong>'
-                f'<a href="{url}">{html.escape(mod_name)} (line {line_no}) ↗</a>'
+                f'<a href="{url}"><strong><code>{html.escape(decl_name)}</code></strong></a>'
+                f'<span class="muted small">{html.escape(mod_name)}, line {line_no}</span>'
                 "</div>"
                 f'<pre class="lean-code decl-sig"><code>{html.escape(sig)}</code></pre>'
                 "</li>"
             )
         sparts.append(f'<ul class="decl-list">{"".join(decl_items)}</ul>')
 
-        # Cross-links to Open Problems
         direct_open = se["related_open"]
         analog_open = se.get("analogous_open", [])
         n_total_open_links = len(direct_open) + len(analog_open)
         if n_total_open_links:
-            sparts.append(f'<h2>Related Open Problems ({n_total_open_links})</h2>')
+            sparts.append(f'<h2 id="open">Related open problems ({n_total_open_links})</h2>')
             sparts.append(
-                '<p class="muted">Open problems in the sister catalog that build on, generalize, or '
-                'are analogous to this classical theorem:</p>'
+                '<p class="muted">Open problems that build on, generalize, or are analogous to this theorem.</p>'
             )
             ocards = []
             for oid, rel_kind in [(o, "direct") for o in direct_open] + [(o, "analogous") for o in analog_open]:
                 ometa, _, _, olean = problems_by_id[oid]
                 ocat = CATEGORY_LABELS.get(ometa.get("category", ""), ometa.get("category", ""))
-                cert_tag = (
-                    ' <span class="badge badge-certified">Certified</span>'
-                    if (olean and olean["cert"])
-                    else ""
-                )
                 kind_tag = (
                     ' <span class="badge badge-partially-solved">analogous</span>'
                     if rel_kind == "analogous"
@@ -972,24 +1479,23 @@ def main():
                     f'<a class="crosslink-card" href="../problems/{html.escape(oid)}.html">'
                     f'<span class="crosslink-title">{html.escape(ometa["title"])}</span>'
                     f'<span class="crosslink-meta"><span>{html.escape(ocat)}</span>'
-                    f'<span>{kind_tag}{cert_tag}{badge(ometa["status"])}</span></span></a>'
+                    f'<span>{kind_tag}{badge(ometa["status"])}</span></span></a>'
                 )
             sparts.append(f'<div class="crosslink-grid">{"".join(ocards)}</div>')
 
-        sparts.append(
-            '<p class="muted"><a href="index.html">← All Solved Problems: Lean Proofs</a> · '
-            '<a href="../index.html">Open Problems in Information Theory</a></p>'
-        )
-
         (SITE / "solved" / f'{se["id"]}.html').write_text(
             page(
-                f'{se["title"]} — Solved Problems in Information Theory',
+                f'{se["title"]} · Solved Theorems in Lean 4',
                 "\n".join(sparts),
                 depth=1,
                 active="solved",
+                description=se.get("summary", ""),
             ),
             encoding="utf-8",
         )
+
+    build_papers(papers, problems_by_id)
+    build_about(n_total, n_open, n_lean, n_certified, n_classical, len(papers))
 
     # Post-render privacy guard: refuse any file:// or local home-directory path anywhere in site/
     for html_file in sorted(SITE.rglob("*.html")):
@@ -1001,7 +1507,8 @@ def main():
         f"built site/ — {n_total} open-catalog problems ({n_open} open/partial, {n_solved_open_cat} solved, "
         f"{n_lean} Lean 4 formalized, {n_certified} certified), "
         f"{n_classical} classical solved theorems ({n_proved_decls} source-level theorem/lemma declarations across {n_proof_files} modules), "
-        f"{sum(len(a) for _, _, a, _ in problems)} attempts"
+        f"{n_attempts} attempts, {len(papers)} papers"
+        + ("" if dates else " [no git history: dates omitted]")
     )
 
 
