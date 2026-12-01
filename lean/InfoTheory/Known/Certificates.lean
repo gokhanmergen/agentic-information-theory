@@ -3,6 +3,7 @@ import InfoTheory.Known.Certificates.AvcDeterministicMaximalError
 import InfoTheory.Known.Certificates.AwgnFeedbackErrorExponent
 import InfoTheory.Known.Certificates.AwgnReliabilityLowRate
 import InfoTheory.Known.Certificates.BatchCodesOptimalRedundancy
+import InfoTheory.Known.Certificates.BernoulliCapacityPriorAtoms
 import InfoTheory.Known.Certificates.BinaryDuplicationChannel
 import InfoTheory.Known.Certificates.BinaryMultiplierTwoWayChannel
 import InfoTheory.Known.Certificates.BinarySkewSymmetricBc
@@ -14,6 +15,7 @@ import InfoTheory.Known.Certificates.BscReliabilityFunction
 import InfoTheory.Known.Certificates.CascadeRateDistortionSideInfo
 import InfoTheory.Known.Certificates.CeoProblemGeneral
 import InfoTheory.Known.Certificates.CernyConjecture
+import InfoTheory.Known.Certificates.ChannelSimulationPermutationInvariant
 import InfoTheory.Known.Certificates.ClassicalCapacityAdditivityThreshold
 import InfoTheory.Known.Certificates.CodedCachingExactTradeoff
 import InfoTheory.Known.Certificates.CognitiveInterferenceChannel
@@ -45,6 +47,7 @@ import InfoTheory.Known.Certificates.FiniteStateChannelCapacity
 import InfoTheory.Known.Certificates.FixFreeCodesThreeQuarters
 import InfoTheory.Known.Certificates.FourSourceEntropyCharacterization
 import InfoTheory.Known.Certificates.GaussianBcFeedbackSumCapacity
+import InfoTheory.Known.Certificates.GaussianErasureChannelDispersion
 import InfoTheory.Known.Certificates.GaussianInterferenceChannel
 import InfoTheory.Known.Certificates.GaussianMacFeedbackLinearOptimality
 import InfoTheory.Known.Certificates.GaussianMultipleDescriptions3
@@ -90,6 +93,7 @@ import InfoTheory.Known.Certificates.NetworkCodingCapacityDecidability
 import InfoTheory.Known.Certificates.NetworkCodingZeroErrorVsVanishingError
 import InfoTheory.Known.Certificates.NoisyInteractiveCommunicationRate
 import InfoTheory.Known.Certificates.NonAsymptoticLossyDispersion
+import InfoTheory.Known.Certificates.NonparametricHolderKlRiskLogGap
 import InfoTheory.Known.Certificates.NptBoundEntanglement
 import InfoTheory.Known.Certificates.PartiallyAsynchronousMac
 import InfoTheory.Known.Certificates.PirCodedCollusionCapacity
@@ -131,7 +135,10 @@ import InfoTheory.Known.Certificates.TwoWayChannelCapacity
 import InfoTheory.Known.Certificates.TwoWayLossySourceCodingComputability
 import InfoTheory.Known.Certificates.UndetectedErrorExponentDmc
 import InfoTheory.Known.Certificates.UndirectedNetworkCodingLiLi
+import InfoTheory.Known.Certificates.UnionClosedSetsConjecture
 import InfoTheory.Known.Certificates.UniversalLossyRedundancy
+import InfoTheory.Known.Certificates.VariableLengthRdInfiniteDmax
+import InfoTheory.Known.Certificates.VonNeumannNoisyCircuitThreshold
 import InfoTheory.Known.Certificates.WiretapChannelCompoundSecrecy
 import InfoTheory.Known.Certificates.WiretapWithFeedbackCapacity
 import InfoTheory.Known.Certificates.ZeroErrorBroadcastChannel

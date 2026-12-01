@@ -3,6 +3,7 @@ import InfoTheory.Problems.AvcDeterministicMaximalError
 import InfoTheory.Problems.AwgnFeedbackErrorExponent
 import InfoTheory.Problems.AwgnReliabilityLowRate
 import InfoTheory.Problems.BatchCodesOptimalRedundancy
+import InfoTheory.Problems.BernoulliCapacityPriorAtoms
 import InfoTheory.Problems.BinaryDuplicationChannel
 import InfoTheory.Problems.BinaryMultiplierTwoWayChannel
 import InfoTheory.Problems.BinarySkewSymmetricBc
@@ -14,6 +15,7 @@ import InfoTheory.Problems.BscReliabilityFunction
 import InfoTheory.Problems.CascadeRateDistortionSideInfo
 import InfoTheory.Problems.CeoProblemGeneral
 import InfoTheory.Problems.CernyConjecture
+import InfoTheory.Problems.ChannelSimulationPermutationInvariant
 import InfoTheory.Problems.ClassicalCapacityAdditivityThreshold
 import InfoTheory.Problems.CodedCachingExactTradeoff
 import InfoTheory.Problems.CognitiveInterferenceChannel
@@ -45,6 +47,7 @@ import InfoTheory.Problems.FiniteStateChannelCapacity
 import InfoTheory.Problems.FixFreeCodesThreeQuarters
 import InfoTheory.Problems.FourSourceEntropyCharacterization
 import InfoTheory.Problems.GaussianBcFeedbackSumCapacity
+import InfoTheory.Problems.GaussianErasureChannelDispersion
 import InfoTheory.Problems.GaussianInterferenceChannel
 import InfoTheory.Problems.GaussianMacFeedbackLinearOptimality
 import InfoTheory.Problems.GaussianMultipleDescriptions3
@@ -90,6 +93,7 @@ import InfoTheory.Problems.NetworkCodingCapacityDecidability
 import InfoTheory.Problems.NetworkCodingZeroErrorVsVanishingError
 import InfoTheory.Problems.NoisyInteractiveCommunicationRate
 import InfoTheory.Problems.NonAsymptoticLossyDispersion
+import InfoTheory.Problems.NonparametricHolderKlRiskLogGap
 import InfoTheory.Problems.NptBoundEntanglement
 import InfoTheory.Problems.PartiallyAsynchronousMac
 import InfoTheory.Problems.PirCodedCollusionCapacity
@@ -131,7 +135,10 @@ import InfoTheory.Problems.TwoWayChannelCapacity
 import InfoTheory.Problems.TwoWayLossySourceCodingComputability
 import InfoTheory.Problems.UndetectedErrorExponentDmc
 import InfoTheory.Problems.UndirectedNetworkCodingLiLi
+import InfoTheory.Problems.UnionClosedSetsConjecture
 import InfoTheory.Problems.UniversalLossyRedundancy
+import InfoTheory.Problems.VariableLengthRdInfiniteDmax
+import InfoTheory.Problems.VonNeumannNoisyCircuitThreshold
 import InfoTheory.Problems.WiretapChannelCompoundSecrecy
 import InfoTheory.Problems.WiretapWithFeedbackCapacity
 import InfoTheory.Problems.ZeroErrorBroadcastChannel
@@ -152,6 +159,7 @@ def allProblems : List OpenProblem := [
   InfoTheory.Problems.AwgnFeedbackErrorExponent.problem,
   InfoTheory.Problems.AwgnReliabilityLowRate.problem,
   InfoTheory.Problems.BatchCodesOptimalRedundancy.problem,
+  InfoTheory.Problems.BernoulliCapacityPriorAtoms.problem,
   InfoTheory.Problems.BinaryDuplicationChannel.problem,
   InfoTheory.Problems.BinaryMultiplierTwoWayChannel.problem,
   InfoTheory.Problems.BinarySkewSymmetricBc.problem,
@@ -163,6 +171,7 @@ def allProblems : List OpenProblem := [
   InfoTheory.Problems.CascadeRateDistortionSideInfo.problem,
   InfoTheory.Problems.CeoProblemGeneral.problem,
   InfoTheory.Problems.CernyConjecture.problem,
+  InfoTheory.Problems.ChannelSimulationPermutationInvariant.problem,
   InfoTheory.Problems.ClassicalCapacityAdditivityThreshold.problem,
   InfoTheory.Problems.CodedCachingExactTradeoff.problem,
   InfoTheory.Problems.CognitiveInterferenceChannel.problem,
@@ -192,6 +201,7 @@ def allProblems : List OpenProblem := [
   InfoTheory.Problems.FiniteStateChannelCapacity.problem,
   InfoTheory.Problems.FixFreeCodesThreeQuarters.problem,
   InfoTheory.Problems.FourSourceEntropyCharacterization.problem,
+  InfoTheory.Problems.GaussianErasureChannelDispersion.problem,
   InfoTheory.Problems.GaussianInterferenceChannel.problem,
   InfoTheory.Problems.GaussianMultipleDescriptions3.problem,
   InfoTheory.Problems.GaussianOptimalityMutualInformation.problem,
@@ -236,6 +246,7 @@ def allProblems : List OpenProblem := [
   InfoTheory.Problems.NetworkCodingZeroErrorVsVanishingError.problem,
   InfoTheory.Problems.NoisyInteractiveCommunicationRate.problem,
   InfoTheory.Problems.NonAsymptoticLossyDispersion.problem,
+  InfoTheory.Problems.NonparametricHolderKlRiskLogGap.problem,
   InfoTheory.Problems.NptBoundEntanglement.problem,
   InfoTheory.Problems.PartiallyAsynchronousMac.problem,
   InfoTheory.Problems.PirCodedCollusionCapacity.problem,
@@ -277,7 +288,10 @@ def allProblems : List OpenProblem := [
   InfoTheory.Problems.TwoWayLossySourceCodingComputability.problem,
   InfoTheory.Problems.UndetectedErrorExponentDmc.problem,
   InfoTheory.Problems.UndirectedNetworkCodingLiLi.problem,
+  InfoTheory.Problems.UnionClosedSetsConjecture.problem,
   InfoTheory.Problems.UniversalLossyRedundancy.problem,
+  InfoTheory.Problems.VariableLengthRdInfiniteDmax.problem,
+  InfoTheory.Problems.VonNeumannNoisyCircuitThreshold.problem,
   InfoTheory.Problems.WiretapChannelCompoundSecrecy.problem,
   InfoTheory.Problems.WiretapWithFeedbackCapacity.problem,
   InfoTheory.Problems.ZeroErrorBroadcastChannel.problem,
