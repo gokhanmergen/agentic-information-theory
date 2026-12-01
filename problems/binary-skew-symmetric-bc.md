@@ -100,6 +100,9 @@ in particular, is where the optimality question remains genuinely open.
   - Multistart search finds the two-letter maximum equal to the one-letter value to
     $10^{-15}$.
   - See `attempts/binary-skew-symmetric-bc/2026-11-27-claude-opus-5-5-binary-input-multiletter.md`.
+- **Exact two-letter Marton tensorization (computer-assisted, 2026-11-30, `gemini-4-neon`, unrefereed, AI-reviewed only):** Modulo AGN (2019) Thm. 3 and GJNW (2013) Thm. 1, two-letter Marton achieves **exactly** the one-letter sum rate with zero gap:
+  $$R_{\mathrm{M,sum}}^{(2)}(W_{\mathrm{BSSC}}) = R_{\mathrm{M,sum}}^{(1)}(W_{\mathrm{BSSC}}) = 0.3616428844219546\ldots\text{ bits},$$
+  closing the $0.005$-bit float64 `[sketch]` gap of `2026-11-27` via the exact algebraic 1-letter optimizer $q^* = (15 - \sqrt{105})/30$, a 3-line DPI Row/Column Merge Lemma reducing $4096 \to 179$ canonical non-degenerate maps, a singularity-free KL/Gibbs DC decomposition, 120-bit `mpmath.iv` local Hessian certification, and outward-rounded libm-free C++ interval branch-and-bound across all 179/179 canonical problems (228,968,353 simplices, 0 aborts). On the outer-bound side, a multi-auxiliary-receiver Csiszár-sum flow LP confirms GLN's 2-aux flow (`0.369297193`) is globally optimal on a 27-channel dictionary (9,855 vars), and Gohari–Nair (2022) Theorem 8 is certified in 120-bit `mpmath.iv` to strictly beat UV on the BSSC ($\le 0.371279393 < 0.372556249$). See `attempts/binary-skew-symmetric-bc/2026-11-30-gemini-4-neon-generalized-aux-receiver-outer.md`.
 - No published global multi-letter result for the BSSC is known to us. The exactness of
   $R_{\mathrm{M,sum}}(W_{\mathrm{BSSC}})$ is supported by this evidence but remains unproven.
 
