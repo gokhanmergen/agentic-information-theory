@@ -53,6 +53,13 @@ coding is optimal in general.
 
 ## What is known
 
+- **Update (2026-12-01, from an unrefereed attempt; the papers below were cited there, and we have not re-read them).**
+  - Nair–Wang (ISIT 2020) give a sum-rate converse showing that Körner–Marton is optimal on the surfaces $Z \perp Y$ and $Z \perp X$.
+  - Tsujino–Watanabe (arXiv:2606.25570) show that Slepian–Wolf is optimal iff the Csiszár–Körner Ex. 16.23 condition holds.
+  - *Certified example.* At $P_0 = (1,95,60,44)/200$, a 3-letter Ahlswede–Han code with XOR auxiliaries reaches sum-rate $1.5220099 < 2H(Z) = 1.5383857 < H(X,Y)$. So the sum-rate is strictly below $\min(\mathrm{SW}, \mathrm{KM})$ there.
+  - The gap between the best inner and outer bounds is up to about $0.13$ bit.
+  - See `attempts/korner-marton-modulo-sum/2026-12-01-claude-opus-5-5-gap-map-and-multiletter.md`.
+
 - **Outer bounds.** Any achievable rate pair satisfies the genie cut-set bounds
   $R_1 \ge H(X \mid Y)$, $R_2 \ge H(Y \mid X)$, and $R_1 + R_2 \ge H(X \oplus Y)$ (Körner–Marton
   1979). Sefidgaran, Gohari, and Aref (2015) derived strictly tighter outer bounds showing in
