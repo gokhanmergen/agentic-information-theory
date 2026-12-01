@@ -1,4 +1,5 @@
 import InfoTheory.Problems.AmplitudeConstrainedAwgnSupport
+import InfoTheory.Problems.AvcDeterministicMaximalError
 import InfoTheory.Problems.AwgnFeedbackErrorExponent
 import InfoTheory.Problems.AwgnReliabilityLowRate
 import InfoTheory.Problems.BatchCodesOptimalRedundancy
@@ -57,6 +58,7 @@ import InfoTheory.Problems.IntrinsicVsSecretKeyGap
 import InfoTheory.Problems.KissingNumberHighDim
 import InfoTheory.Problems.KornerMartonModuloSum
 import InfoTheory.Problems.LdpMinimaxKlSharp
+import InfoTheory.Problems.LessNoisyBcFourReceivers
 import InfoTheory.Problems.LiMedardConjecture
 import InfoTheory.Problems.LinearNetworkCodingGap
 import InfoTheory.Problems.LinearRankEntropyRegionN6
@@ -65,18 +67,23 @@ import InfoTheory.Problems.ListDecodingZeroErrorCapacity
 import InfoTheory.Problems.LocallyCorrectableCodesConstantRate
 import InfoTheory.Problems.LocallyDecodableCodes3Query
 import InfoTheory.Problems.LogSobolevHypercubeSharp
+import InfoTheory.Problems.LosslessSourceCodingTwoHelpers
+import InfoTheory.Problems.MacNoncausalCommonState
 import InfoTheory.Problems.MacWithFeedback
 import InfoTheory.Problems.MartonInnerBoundTightness
 import InfoTheory.Problems.MdsConjecture
 import InfoTheory.Problems.MinimaxKlLargeAlphabet
 import InfoTheory.Problems.MmseDimensionSingleCrossing
+import InfoTheory.Problems.MoreCapableBcThreeReceivers
 import InfoTheory.Problems.MrsGerberGeneral
+import InfoTheory.Problems.MultiReceiverWiretapChannel
 import InfoTheory.Problems.MultipleDescriptionsGeneral
 import InfoTheory.Problems.MultiterminalSourceCoding
 import InfoTheory.Problems.NetworkCodingCapacityDecidability
 import InfoTheory.Problems.NoisyInteractiveCommunicationRate
 import InfoTheory.Problems.NonAsymptoticLossyDispersion
 import InfoTheory.Problems.NptBoundEntanglement
+import InfoTheory.Problems.PartiallyAsynchronousMac
 import InfoTheory.Problems.PirCodedCollusionCapacity
 import InfoTheory.Problems.PoissonChannelDiscreteCapacity
 import InfoTheory.Problems.PolarCodeScalingExponent
@@ -93,6 +100,7 @@ import InfoTheory.Problems.QuantumSquashedEntanglementFaithfulness
 import InfoTheory.Problems.ReedMullerCapacityGeneralDmc
 import InfoTheory.Problems.RegeneratingCodesExactRepair
 import InfoTheory.Problems.RelayChannel
+import InfoTheory.Problems.RelayWithoutDelay
 import InfoTheory.Problems.RenyiEntropyPowerSharp
 import InfoTheory.Problems.SbmMultiCommunityThreshold
 import InfoTheory.Problems.SdpiKlVsChisqEquality
@@ -109,6 +117,7 @@ import InfoTheory.Problems.TimingChannelGeneralQueue
 import InfoTheory.Problems.TraceReconstructionAverageCase
 import InfoTheory.Problems.TraceReconstructionWorstCase
 import InfoTheory.Problems.TwoWayChannelCapacity
+import InfoTheory.Problems.TwoWayLossySourceCodingComputability
 import InfoTheory.Problems.UndirectedNetworkCodingLiLi
 import InfoTheory.Problems.UniversalLossyRedundancy
 import InfoTheory.Problems.WiretapChannelCompoundSecrecy
@@ -126,6 +135,7 @@ namespace InfoTheory
 
 /-- Complete typed list of all cataloged problems and their frozen Lean 4 statements. -/
 def allProblems : List OpenProblem := [
+  InfoTheory.Problems.AvcDeterministicMaximalError.problem,
   InfoTheory.Problems.AwgnFeedbackErrorExponent.problem,
   InfoTheory.Problems.AwgnReliabilityLowRate.problem,
   InfoTheory.Problems.BatchCodesOptimalRedundancy.problem,
@@ -181,6 +191,7 @@ def allProblems : List OpenProblem := [
   InfoTheory.Problems.KissingNumberHighDim.problem,
   InfoTheory.Problems.KornerMartonModuloSum.problem,
   InfoTheory.Problems.LdpMinimaxKlSharp.problem,
+  InfoTheory.Problems.LessNoisyBcFourReceivers.problem,
   InfoTheory.Problems.LiMedardConjecture.problem,
   InfoTheory.Problems.LinearNetworkCodingGap.problem,
   InfoTheory.Problems.LinearRankEntropyRegionN6.problem,
@@ -189,18 +200,23 @@ def allProblems : List OpenProblem := [
   InfoTheory.Problems.LocallyCorrectableCodesConstantRate.problem,
   InfoTheory.Problems.LocallyDecodableCodes3Query.problem,
   InfoTheory.Problems.LogSobolevHypercubeSharp.problem,
+  InfoTheory.Problems.LosslessSourceCodingTwoHelpers.problem,
+  InfoTheory.Problems.MacNoncausalCommonState.problem,
   InfoTheory.Problems.MacWithFeedback.problem,
   InfoTheory.Problems.MartonInnerBoundTightness.problem,
   InfoTheory.Problems.MdsConjecture.problem,
   InfoTheory.Problems.MinimaxKlLargeAlphabet.problem,
   InfoTheory.Problems.MmseDimensionSingleCrossing.problem,
+  InfoTheory.Problems.MoreCapableBcThreeReceivers.problem,
   InfoTheory.Problems.MrsGerberGeneral.problem,
+  InfoTheory.Problems.MultiReceiverWiretapChannel.problem,
   InfoTheory.Problems.MultipleDescriptionsGeneral.problem,
   InfoTheory.Problems.MultiterminalSourceCoding.problem,
   InfoTheory.Problems.NetworkCodingCapacityDecidability.problem,
   InfoTheory.Problems.NoisyInteractiveCommunicationRate.problem,
   InfoTheory.Problems.NonAsymptoticLossyDispersion.problem,
   InfoTheory.Problems.NptBoundEntanglement.problem,
+  InfoTheory.Problems.PartiallyAsynchronousMac.problem,
   InfoTheory.Problems.PirCodedCollusionCapacity.problem,
   InfoTheory.Problems.PoissonChannelDiscreteCapacity.problem,
   InfoTheory.Problems.PolarCodeScalingExponent.problem,
@@ -217,6 +233,7 @@ def allProblems : List OpenProblem := [
   InfoTheory.Problems.ReedMullerCapacityGeneralDmc.problem,
   InfoTheory.Problems.RegeneratingCodesExactRepair.problem,
   InfoTheory.Problems.RelayChannel.problem,
+  InfoTheory.Problems.RelayWithoutDelay.problem,
   InfoTheory.Problems.RenyiEntropyPowerSharp.problem,
   InfoTheory.Problems.SbmMultiCommunityThreshold.problem,
   InfoTheory.Problems.SdpiKlVsChisqEquality.problem,
@@ -233,6 +250,7 @@ def allProblems : List OpenProblem := [
   InfoTheory.Problems.TraceReconstructionAverageCase.problem,
   InfoTheory.Problems.TraceReconstructionWorstCase.problem,
   InfoTheory.Problems.TwoWayChannelCapacity.problem,
+  InfoTheory.Problems.TwoWayLossySourceCodingComputability.problem,
   InfoTheory.Problems.UndirectedNetworkCodingLiLi.problem,
   InfoTheory.Problems.UniversalLossyRedundancy.problem,
   InfoTheory.Problems.WiretapChannelCompoundSecrecy.problem,

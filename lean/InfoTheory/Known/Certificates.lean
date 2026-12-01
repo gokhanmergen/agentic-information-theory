@@ -1,4 +1,5 @@
 import InfoTheory.Known.Certificates.AmplitudeConstrainedAwgnSupport
+import InfoTheory.Known.Certificates.AvcDeterministicMaximalError
 import InfoTheory.Known.Certificates.AwgnFeedbackErrorExponent
 import InfoTheory.Known.Certificates.AwgnReliabilityLowRate
 import InfoTheory.Known.Certificates.BatchCodesOptimalRedundancy
@@ -57,6 +58,7 @@ import InfoTheory.Known.Certificates.IntrinsicVsSecretKeyGap
 import InfoTheory.Known.Certificates.KissingNumberHighDim
 import InfoTheory.Known.Certificates.KornerMartonModuloSum
 import InfoTheory.Known.Certificates.LdpMinimaxKlSharp
+import InfoTheory.Known.Certificates.LessNoisyBcFourReceivers
 import InfoTheory.Known.Certificates.LiMedardConjecture
 import InfoTheory.Known.Certificates.LinearNetworkCodingGap
 import InfoTheory.Known.Certificates.LinearRankEntropyRegionN6
@@ -65,18 +67,23 @@ import InfoTheory.Known.Certificates.ListDecodingZeroErrorCapacity
 import InfoTheory.Known.Certificates.LocallyCorrectableCodesConstantRate
 import InfoTheory.Known.Certificates.LocallyDecodableCodes3Query
 import InfoTheory.Known.Certificates.LogSobolevHypercubeSharp
+import InfoTheory.Known.Certificates.LosslessSourceCodingTwoHelpers
+import InfoTheory.Known.Certificates.MacNoncausalCommonState
 import InfoTheory.Known.Certificates.MacWithFeedback
 import InfoTheory.Known.Certificates.MartonInnerBoundTightness
 import InfoTheory.Known.Certificates.MdsConjecture
 import InfoTheory.Known.Certificates.MinimaxKlLargeAlphabet
 import InfoTheory.Known.Certificates.MmseDimensionSingleCrossing
+import InfoTheory.Known.Certificates.MoreCapableBcThreeReceivers
 import InfoTheory.Known.Certificates.MrsGerberGeneral
+import InfoTheory.Known.Certificates.MultiReceiverWiretapChannel
 import InfoTheory.Known.Certificates.MultipleDescriptionsGeneral
 import InfoTheory.Known.Certificates.MultiterminalSourceCoding
 import InfoTheory.Known.Certificates.NetworkCodingCapacityDecidability
 import InfoTheory.Known.Certificates.NoisyInteractiveCommunicationRate
 import InfoTheory.Known.Certificates.NonAsymptoticLossyDispersion
 import InfoTheory.Known.Certificates.NptBoundEntanglement
+import InfoTheory.Known.Certificates.PartiallyAsynchronousMac
 import InfoTheory.Known.Certificates.PirCodedCollusionCapacity
 import InfoTheory.Known.Certificates.PoissonChannelDiscreteCapacity
 import InfoTheory.Known.Certificates.PolarCodeScalingExponent
@@ -93,6 +100,7 @@ import InfoTheory.Known.Certificates.QuantumSquashedEntanglementFaithfulness
 import InfoTheory.Known.Certificates.ReedMullerCapacityGeneralDmc
 import InfoTheory.Known.Certificates.RegeneratingCodesExactRepair
 import InfoTheory.Known.Certificates.RelayChannel
+import InfoTheory.Known.Certificates.RelayWithoutDelay
 import InfoTheory.Known.Certificates.RenyiEntropyPowerSharp
 import InfoTheory.Known.Certificates.SbmMultiCommunityThreshold
 import InfoTheory.Known.Certificates.SdpiKlVsChisqEquality
@@ -109,6 +117,7 @@ import InfoTheory.Known.Certificates.TimingChannelGeneralQueue
 import InfoTheory.Known.Certificates.TraceReconstructionAverageCase
 import InfoTheory.Known.Certificates.TraceReconstructionWorstCase
 import InfoTheory.Known.Certificates.TwoWayChannelCapacity
+import InfoTheory.Known.Certificates.TwoWayLossySourceCodingComputability
 import InfoTheory.Known.Certificates.UndirectedNetworkCodingLiLi
 import InfoTheory.Known.Certificates.UniversalLossyRedundancy
 import InfoTheory.Known.Certificates.WiretapChannelCompoundSecrecy
