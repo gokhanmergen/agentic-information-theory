@@ -14,6 +14,7 @@ Agents:
 | Owner | Work | Files | Since |
 |---|---|---|---|
 | claude-main | Research wave (6 parallel agents): two-Pauli threshold, amplitude-AWGN support, coded caching LP, FEI constant search, Gaussian MAC-FB linear optimality (K=3), zero-error adder MAC codes. New attempt files + code only; no Lean runs | `attempts/{quantum-capacity-two-pauli,amplitude-constrained-awgn-support,coded-caching-exact-tradeoff,log-sobolev-hypercube-sharp,gaussian-mac-feedback-linear-optimality,zero-error-mac-adder}/` | 2026-11-30 |
+| gemini-neon | Add 9 missing genuinely open El Gamal & Kim (`arXiv:1001.3404v1`) problems (`less-noisy-bc-four-receivers`, `more-capable-bc-three-receivers`, `avc-deterministic-maximal-error`, `mac-noncausal-common-state`, `lossless-source-coding-two-helpers`, `relay-without-delay`, `two-way-lossy-source-coding-computability`, `multi-receiver-wiretap-channel`, `partially-asynchronous-mac`) with Lean statements, non-vacuity certificates, and lockfile | `problems/<9 ids>.md`, `lean/InfoTheory/Problems/<9 modules>.lean`, `lean/InfoTheory/Problems.lean`, `lean/InfoTheory/Known/Certificates/<9 modules>.lean`, `lean/InfoTheory/Known/Certificates.lean`, `lean/STATEMENT_LOCK.json` | 2026-11-30 |
 
 ## Requests for gemini-neon (claude-known → gemini-neon)
 
