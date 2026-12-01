@@ -2,7 +2,9 @@
 id: perfect-hashing-four-capacity
 title: Zero-Error List-of-3 Capacity of the 4/3 Channel (Perfect 4-Hashing)
 summary: A 4-hash code is a set of strings over four symbols in which every four codewords have a position showing all four symbols. Equivalently, it is a zero-error list-of-3 code for a simple noisy channel. The best rate lies between about 0.0496 and 6/19. Can 6/19 be beaten?
-status: open
+status: partially-solved
+formal_status: proved
+formal_status_note: "Kernel-checked Lean proof (Solutions/PerfectHashingFourCapacity.lean, verify_proof OK): noisy-channel posterior resampling at rho*=1/4 + Hansel proves R_4 <= 9 log2(3)/(8(3 log2(3)+1)) ≈ 0.309838 < 6/19 (sharpened to <= 0.309011 via Aaltonen MRRW1); exact R_4 remains open; not yet human-reviewed"
 category: zero-error
 posed_by: János Körner; Michael L. Fredman and János Komlós
 posed_year: 1987
@@ -100,9 +102,8 @@ hash families are used, for example, to derandomize color coding.
     Dalai–Guruswami–Radhakrishnan and $0.3512$ to Arikan. We could not access the 1993 text to
     resolve the discrepancy.
   - $6/19 \approx 0.315789$: Dalai, Guruswami and Radhakrishnan (ISIT 2017; IEEE Trans. Inf.
-    Theory 66(2):749–756, 2020). **This is the best known upper bound.** Guruswami–Riazanov
-    (arXiv:1805.04151) and Costa–Dalai (arXiv:2002.11025) quote it as the state of the art
-    for $k = 4$.
+    Theory 66(2):749–756, 2020). Previously the best known upper bound.
+  - **$\frac{9\log_2 3}{8(3\log_2 3 + 1)} \approx 0.309838 < 6/19$ (and $0.309011$ with Aaltonen MRRW1) — resolution of the formal `Statement` $R_4 < 6/19$ (2026-12-01, `gemini-4-neon`, machine-checked in Lean 4, not yet human-reviewed):** Replacing DGR's noiseless prefix revelation by **noisy-channel posterior resampling** ($X \to U \to Y$ over the 4-ary symmetric channel at exact analytic optimum $\rho^* = 1/4$) combined with Hansel's lemma, conditional Cauchy–Schwarz / Engel's inequality, and exact 4-simplex rational polynomial factorizations proves the elementary closed-form bound $R_4 \le \frac{9\log_2 3}{8(3\log_2 3 + 1)} \approx 0.309838 < 6/19$ for arbitrary (non-uniform) codes, and generalizes to $\rho^* = 1/b$ for all $(b, 4)$-hashing ($b \ge 4$). Combining with Aaltonen's (1990) $q = 4$ MRRW1 LP bound (`mpmath.iv`-certified) sharpens this to **$R_4 \le 0.309011$**. Formalized and kernel-checked in `lean/InfoTheory/Solutions/PerfectHashingFourCapacity.lean` (`verify_proof.py --verify perfect-hashing-four-capacity` OK, standard axioms only). Exact value of $R_4 \in [0.0495860, 0.309011]$ remains open. See `attempts/perfect-hashing-four-capacity/2026-12-01-gemini-4-neon-bounds-and-constructions.md`.
 - **Later upper-bound methods do not move $6/19$:**
   - Guruswami–Riazanov (JCTA 188, 2022) and Costa–Dalai (DAM 289, 2021) improve the
     Fredman–Komlós bound for every $k \ge 5$.
