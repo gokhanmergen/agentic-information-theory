@@ -47,6 +47,12 @@ Over the next four decades, the exact noise threshold for **formulas** (trees, i
     $$\frac{1}{6} \;\le\; \delta^*(3) \;\le\; \frac{1}{2} - \frac{1}{2\sqrt{3}} \;\approx\; 0.21132.$$
 - **Noiseless sanity check ($\delta = 0$):** At $\delta = 0$, every Boolean function $f : \{0,1\}^n \to \{0,1\}$ ($n \ge 1$) is computed exactly by a $3$-input circuit (e.g., via Shannon expansion using $3$-input multiplexer gates), so $0 \le \delta^*(3) \le 1/2$.
 - **Related improvements / partial results:** Unger (2007, 2008) tightened thresholds for noisy $2$-input gate circuits and certain restricted gate sets (e.g., showing $\delta^*(2) \le \frac{3 - \sqrt{7}}{4}$ for circuits of noisy $2$-input gates with uniform noise), while for $K = 3$ closing the gap between $1/6$ and $\frac{1}{2} - \frac{1}{2\sqrt{3}}$ for general circuits remains open.
+- **Beating Evans–Schulman via split-noise height-$H$ greedy peeling (2026-12-01, `gemini-4-neon`, exact rational + 50-digit `mpmath.iv` certified, unrefereed, AI-reviewed only):** Factoring gate noise $\mathsf{BSC}(\delta) = \mathsf{BSC}(d_1) \circ \mathsf{BSC}(d_2)$ and tracking a height-$H$ greedy peeling potential yields four rigorous upper bounds for **arbitrary fan-out** DAGs strictly beating Evans–Schulman (1999):
+  - all general unlayered $2$-input circuits (all 16 gates): $\delta^*(2) \le 0.1418324 < \frac{1}{2} - \frac{1}{2\sqrt{2}} \approx 0.146447$ (closed form);
+  - general unlayered $3$-input circuits over 10/14 NPN classes (112/256 gates, including all 16 symmetric gates $\mathrm{MAJ}_3, \mathrm{AND}_3, \mathrm{NAND}_3, \mathrm{OR}_3, \mathrm{NOR}_3, \mathrm{XOR}_3, \mathrm{XNOR}_3$): $\delta^*_{\mathcal{G}_{112}}(3) \le 0.2085188 < \frac{1}{2} - \frac{1}{2\sqrt{3}} \approx 0.211325$;
+  - all layered (synchronous) general $3$-input circuits (all 256 gates): $\delta^*_{\mathrm{layered}}(3) \le \frac{61}{320} = 0.190625$ (closing 46.35% of the gap to $1/6$);
+  - layered general $\mathrm{MAJ}_3$ circuits: $\delta^*_{\mathrm{layered}, \mathrm{MAJ}_3}(3) \le 0.185935$ (closed-form Cauchy–Schwarz, closing 56.85% of the gap to $1/6$).
+  Also proves an exact obstruction showing unlayered `1-fresh` single-gate MI inequalities cannot beat $3(1-2\delta)^2$ on NPN class `tt=25` ($\phi_{28}$). See `attempts/von-neumann-noisy-circuit-threshold/2026-12-01-gemini-4-neon-three-input-contraction.md`.
 
 ## References
 
