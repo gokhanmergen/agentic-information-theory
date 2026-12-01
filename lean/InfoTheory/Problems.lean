@@ -9,6 +9,7 @@ import InfoTheory.Problems.BinarySkewSymmetricBc
 import InfoTheory.Problems.BinarySymmetricZInterferenceChannel
 import InfoTheory.Problems.BroadcastChannel
 import InfoTheory.Problems.BroadcastChannelThreeReceivers
+import InfoTheory.Problems.BscFeedbackReliabilityFunction
 import InfoTheory.Problems.BscReliabilityFunction
 import InfoTheory.Problems.CascadeRateDistortionSideInfo
 import InfoTheory.Problems.CeoProblemGeneral
@@ -32,6 +33,7 @@ import InfoTheory.Problems.DiscreteEntropyPowerInequality
 import InfoTheory.Problems.DistributedHypothesisTestingExponent
 import InfoTheory.Problems.DmInterferenceChannelCapacity
 import InfoTheory.Problems.DmbcWithFeedback
+import InfoTheory.Problems.DmcReliabilityLimitExistence
 import InfoTheory.Problems.DmcZeroRateErrorExponent
 import InfoTheory.Problems.DnaStorageUnorderedChannel
 import InfoTheory.Problems.EditDistanceCodeCapacity
@@ -41,6 +43,7 @@ import InfoTheory.Problems.EntropyRegionDecidability
 import InfoTheory.Problems.ExplicitListDecodableBinary
 import InfoTheory.Problems.FiniteStateChannelCapacity
 import InfoTheory.Problems.FixFreeCodesThreeQuarters
+import InfoTheory.Problems.FourSourceEntropyCharacterization
 import InfoTheory.Problems.GaussianBcFeedbackSumCapacity
 import InfoTheory.Problems.GaussianInterferenceChannel
 import InfoTheory.Problems.GaussianMacFeedbackLinearOptimality
@@ -70,6 +73,7 @@ import InfoTheory.Problems.LocallyCorrectableCodesConstantRate
 import InfoTheory.Problems.LocallyDecodableCodes3Query
 import InfoTheory.Problems.LogSobolevHypercubeSharp
 import InfoTheory.Problems.LosslessSourceCodingTwoHelpers
+import InfoTheory.Problems.MacDeterministicMaximalErrorCapacity
 import InfoTheory.Problems.MacNoncausalCommonState
 import InfoTheory.Problems.MacWithFeedback
 import InfoTheory.Problems.MartonInnerBoundTightness
@@ -115,13 +119,16 @@ import InfoTheory.Problems.ShannonCapacityComplementProduct
 import InfoTheory.Problems.ShannonCapacityComputability
 import InfoTheory.Problems.ShannonCapacityUnionProduct
 import InfoTheory.Problems.SicPovmZauner
+import InfoTheory.Problems.SlepianWolfErrorExponent
 import InfoTheory.Problems.SpernerCapacityDirectedGraphs
 import InfoTheory.Problems.SuperactivationQubitChannels
 import InfoTheory.Problems.TimingChannelGeneralQueue
 import InfoTheory.Problems.TraceReconstructionAverageCase
 import InfoTheory.Problems.TraceReconstructionWorstCase
+import InfoTheory.Problems.TwoObserverDmcCapacity
 import InfoTheory.Problems.TwoWayChannelCapacity
 import InfoTheory.Problems.TwoWayLossySourceCodingComputability
+import InfoTheory.Problems.UndetectedErrorExponentDmc
 import InfoTheory.Problems.UndirectedNetworkCodingLiLi
 import InfoTheory.Problems.UniversalLossyRedundancy
 import InfoTheory.Problems.WiretapChannelCompoundSecrecy
@@ -130,6 +137,7 @@ import InfoTheory.Problems.ZeroErrorBroadcastChannel
 import InfoTheory.Problems.ZeroErrorFeedbackVariableLength
 import InfoTheory.Problems.ZeroErrorMacAdder
 import InfoTheory.Problems.ZeroErrorSourceCodingSideInfo
+import InfoTheory.Problems.ZeroUndetectedErrorCapacity
 
 /-!
 # Master Registry of All 109 Information Theory Problems
@@ -149,6 +157,7 @@ def allProblems : List OpenProblem := [
   InfoTheory.Problems.BinarySymmetricZInterferenceChannel.problem,
   InfoTheory.Problems.BroadcastChannel.problem,
   InfoTheory.Problems.BroadcastChannelThreeReceivers.problem,
+  InfoTheory.Problems.BscFeedbackReliabilityFunction.problem,
   InfoTheory.Problems.BscReliabilityFunction.problem,
   InfoTheory.Problems.CascadeRateDistortionSideInfo.problem,
   InfoTheory.Problems.CeoProblemGeneral.problem,
@@ -171,6 +180,7 @@ def allProblems : List OpenProblem := [
   InfoTheory.Problems.DistributedHypothesisTestingExponent.problem,
   InfoTheory.Problems.DmInterferenceChannelCapacity.problem,
   InfoTheory.Problems.DmbcWithFeedback.problem,
+  InfoTheory.Problems.DmcReliabilityLimitExistence.problem,
   InfoTheory.Problems.DmcZeroRateErrorExponent.problem,
   InfoTheory.Problems.DnaStorageUnorderedChannel.problem,
   InfoTheory.Problems.EditDistanceCodeCapacity.problem,
@@ -180,6 +190,7 @@ def allProblems : List OpenProblem := [
   InfoTheory.Problems.ExplicitListDecodableBinary.problem,
   InfoTheory.Problems.FiniteStateChannelCapacity.problem,
   InfoTheory.Problems.FixFreeCodesThreeQuarters.problem,
+  InfoTheory.Problems.FourSourceEntropyCharacterization.problem,
   InfoTheory.Problems.GaussianInterferenceChannel.problem,
   InfoTheory.Problems.GaussianMultipleDescriptions3.problem,
   InfoTheory.Problems.GaussianOptimalityMutualInformation.problem,
@@ -207,6 +218,7 @@ def allProblems : List OpenProblem := [
   InfoTheory.Problems.LocallyDecodableCodes3Query.problem,
   InfoTheory.Problems.LogSobolevHypercubeSharp.problem,
   InfoTheory.Problems.LosslessSourceCodingTwoHelpers.problem,
+  InfoTheory.Problems.MacDeterministicMaximalErrorCapacity.problem,
   InfoTheory.Problems.MacNoncausalCommonState.problem,
   InfoTheory.Problems.MacWithFeedback.problem,
   InfoTheory.Problems.MartonInnerBoundTightness.problem,
@@ -252,13 +264,16 @@ def allProblems : List OpenProblem := [
   InfoTheory.Problems.ShannonCapacityComputability.problem,
   InfoTheory.Problems.ShannonCapacityUnionProduct.problem,
   InfoTheory.Problems.SicPovmZauner.problem,
+  InfoTheory.Problems.SlepianWolfErrorExponent.problem,
   InfoTheory.Problems.SpernerCapacityDirectedGraphs.problem,
   InfoTheory.Problems.SuperactivationQubitChannels.problem,
   InfoTheory.Problems.TimingChannelGeneralQueue.problem,
   InfoTheory.Problems.TraceReconstructionAverageCase.problem,
   InfoTheory.Problems.TraceReconstructionWorstCase.problem,
+  InfoTheory.Problems.TwoObserverDmcCapacity.problem,
   InfoTheory.Problems.TwoWayChannelCapacity.problem,
   InfoTheory.Problems.TwoWayLossySourceCodingComputability.problem,
+  InfoTheory.Problems.UndetectedErrorExponentDmc.problem,
   InfoTheory.Problems.UndirectedNetworkCodingLiLi.problem,
   InfoTheory.Problems.UniversalLossyRedundancy.problem,
   InfoTheory.Problems.WiretapChannelCompoundSecrecy.problem,
@@ -267,6 +282,7 @@ def allProblems : List OpenProblem := [
   InfoTheory.Problems.ZeroErrorFeedbackVariableLength.problem,
   InfoTheory.Problems.ZeroErrorMacAdder.problem,
   InfoTheory.Problems.ZeroErrorSourceCodingSideInfo.problem,
+  InfoTheory.Problems.ZeroUndetectedErrorCapacity.problem,
 ]
 
 end InfoTheory

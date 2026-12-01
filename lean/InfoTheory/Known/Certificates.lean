@@ -9,6 +9,7 @@ import InfoTheory.Known.Certificates.BinarySkewSymmetricBc
 import InfoTheory.Known.Certificates.BinarySymmetricZInterferenceChannel
 import InfoTheory.Known.Certificates.BroadcastChannel
 import InfoTheory.Known.Certificates.BroadcastChannelThreeReceivers
+import InfoTheory.Known.Certificates.BscFeedbackReliabilityFunction
 import InfoTheory.Known.Certificates.BscReliabilityFunction
 import InfoTheory.Known.Certificates.CascadeRateDistortionSideInfo
 import InfoTheory.Known.Certificates.CeoProblemGeneral
@@ -32,6 +33,7 @@ import InfoTheory.Known.Certificates.DiscreteEntropyPowerInequality
 import InfoTheory.Known.Certificates.DistributedHypothesisTestingExponent
 import InfoTheory.Known.Certificates.DmInterferenceChannelCapacity
 import InfoTheory.Known.Certificates.DmbcWithFeedback
+import InfoTheory.Known.Certificates.DmcReliabilityLimitExistence
 import InfoTheory.Known.Certificates.DmcZeroRateErrorExponent
 import InfoTheory.Known.Certificates.DnaStorageUnorderedChannel
 import InfoTheory.Known.Certificates.EditDistanceCodeCapacity
@@ -41,6 +43,7 @@ import InfoTheory.Known.Certificates.EntropyRegionDecidability
 import InfoTheory.Known.Certificates.ExplicitListDecodableBinary
 import InfoTheory.Known.Certificates.FiniteStateChannelCapacity
 import InfoTheory.Known.Certificates.FixFreeCodesThreeQuarters
+import InfoTheory.Known.Certificates.FourSourceEntropyCharacterization
 import InfoTheory.Known.Certificates.GaussianBcFeedbackSumCapacity
 import InfoTheory.Known.Certificates.GaussianInterferenceChannel
 import InfoTheory.Known.Certificates.GaussianMacFeedbackLinearOptimality
@@ -70,6 +73,7 @@ import InfoTheory.Known.Certificates.LocallyCorrectableCodesConstantRate
 import InfoTheory.Known.Certificates.LocallyDecodableCodes3Query
 import InfoTheory.Known.Certificates.LogSobolevHypercubeSharp
 import InfoTheory.Known.Certificates.LosslessSourceCodingTwoHelpers
+import InfoTheory.Known.Certificates.MacDeterministicMaximalErrorCapacity
 import InfoTheory.Known.Certificates.MacNoncausalCommonState
 import InfoTheory.Known.Certificates.MacWithFeedback
 import InfoTheory.Known.Certificates.MartonInnerBoundTightness
@@ -115,13 +119,16 @@ import InfoTheory.Known.Certificates.ShannonCapacityComplementProduct
 import InfoTheory.Known.Certificates.ShannonCapacityComputability
 import InfoTheory.Known.Certificates.ShannonCapacityUnionProduct
 import InfoTheory.Known.Certificates.SicPovmZauner
+import InfoTheory.Known.Certificates.SlepianWolfErrorExponent
 import InfoTheory.Known.Certificates.SpernerCapacityDirectedGraphs
 import InfoTheory.Known.Certificates.SuperactivationQubitChannels
 import InfoTheory.Known.Certificates.TimingChannelGeneralQueue
 import InfoTheory.Known.Certificates.TraceReconstructionAverageCase
 import InfoTheory.Known.Certificates.TraceReconstructionWorstCase
+import InfoTheory.Known.Certificates.TwoObserverDmcCapacity
 import InfoTheory.Known.Certificates.TwoWayChannelCapacity
 import InfoTheory.Known.Certificates.TwoWayLossySourceCodingComputability
+import InfoTheory.Known.Certificates.UndetectedErrorExponentDmc
 import InfoTheory.Known.Certificates.UndirectedNetworkCodingLiLi
 import InfoTheory.Known.Certificates.UniversalLossyRedundancy
 import InfoTheory.Known.Certificates.WiretapChannelCompoundSecrecy
@@ -130,6 +137,7 @@ import InfoTheory.Known.Certificates.ZeroErrorBroadcastChannel
 import InfoTheory.Known.Certificates.ZeroErrorFeedbackVariableLength
 import InfoTheory.Known.Certificates.ZeroErrorMacAdder
 import InfoTheory.Known.Certificates.ZeroErrorSourceCodingSideInfo
+import InfoTheory.Known.Certificates.ZeroUndetectedErrorCapacity
 
 /-!
 # Problem-statement certificates
