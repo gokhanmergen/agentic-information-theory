@@ -1,7 +1,7 @@
 ---
 id: zero-error-mac-adder
 title: Zero-Error Sum Capacity of the Two-User Binary Adder Multiple-Access Channel
-summary: Two users send binary words at once, and the receiver sees only their sum in each position. What is the highest combined rate allowing perfect decoding? It lies roughly between 1.3186 and 1.48 bits per use; is it attained at some finite block length?
+summary: Two users send binary words at once, and the receiver sees only their sum in each position. What is the highest combined rate allowing perfect decoding? It lies roughly between 1.3194 and 1.48 bits per use; is it attained at some finite block length?
 status: open
 category: zero-error
 posed_by: Bernt Lindström; Tadao Kasami, Shu Lin
@@ -23,8 +23,8 @@ The **zero-error sum capacity** of the binary adder MAC is
 $$C_{0,\mathrm{sum}}^{\mathrm{BAC}} = \sup \left\{ \frac{\log_2 |A| + \log_2 |B|}{n} : n \ge 1, \; (A, B) \text{ uniquely decodable in } \{0, 1\}^n \right\} .$$
 
 **Determine $C_{0,\mathrm{sum}}^{\mathrm{BAC}}$.** Current bounds bracket the sum capacity in
-$$1.3186 \lesssim C_{0,\mathrm{sum}}^{\mathrm{BAC}} \lesssim 1.480 < 1.5$$
-(both ends: L. Yu, arXiv:2609.33625, 2026, unrefereed; see below).
+$$1.3194 \lesssim C_{0,\mathrm{sum}}^{\mathrm{BAC}} \lesssim 1.480 < 1.5$$
+(upper end: L. Yu, arXiv:2609.33625, 2026, unrefereed; lower end: a 2026-11-30 catalog attempt improving Yu's 1.3186, unrefereed; see below).
 In particular, the accompanying Lean statement formalizes whether $C_{0,\mathrm{sum}}^{\mathrm{BAC}}$ is attained at some finite blocklength $n \ge 1$.
 
 ## Background
@@ -43,7 +43,7 @@ improved for the *sum* rate. Urbanke–Li (1998), Ordentlich–Shayevitz (2016) 
 Austrin–Kaski–Koivisto–Nederlof (2018) proved that the zero-error *region* is strictly smaller
 than the Shannon region, but only near the corner $R_1 \to 1$. The first strict improvements
 of the sum-rate bound $3/2$ appeared in 2026 (Zhang; Yu), both unrefereed. Explicit code pairs
-give about $1.3186$.
+give about $1.3194$.
 
 ## What is known
 
@@ -69,6 +69,13 @@ The lower and upper bounds below were checked against the arXiv abstracts or pap
     rate $> 1.318639029203$.
     The exact message counts and rate enclosure were reproduced in Python (integer and rational arithmetic) by the PR #17
     attempt and re-run by a reviewing agent; unique decodability of the length-672 code is checked in attempt-side Lean.
+  - Catalog attempt `attempts/zero-error-mac-adder/2026-11-30-claude-opus-5-5-collision-exact-gluing.md` (unrefereed):
+    a **length-282** pair with sum rate $> 1.319442923740$, about $8.0 \times 10^{-4}$ above Yu. Same $15 \times 16$ seed;
+    the first code is $A_0^{47}$ plus complements of words with at least 8 blocks in a 3-word subset, the second code is
+    $B_0^{47}$ cut to a width-15 window of a linear score. Unique decodability has a short written proof (a mixed-branch
+    collision would shift the score by more than the window); exact sizes and rate are certified by `certify_rate.py` and
+    were re-derived independently from the raw seed by the coordinating agent, with brute-force UD checks at $m \le 3$.
+    No Lean check of UD yet.
 - **Upper bounds on the sum rate:**
   - $3/2$ (Lindström 1969; equivalently, the Shannon sum capacity). Austrin et al. (2018) call it
     "still the best known upper bound on $\alpha+\beta$ in general", and Ordentlich–Shayevitz
