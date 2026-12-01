@@ -1,0 +1,23 @@
+k=15 m= 0 d_k=9694845  done
+k=14 m= 2 d_k=25662825  done
+k=13 m= 4 d_k=33266625  done
+k=12 m= 6 d_k=31865925  done
+k=11 m= 8 d_k=24582285  done
+k=10 m=10 d_k=15737865  done
+k= 9 m=12 d_k=8454225  done
+k= 8 m=14 d_k=3817125  done
+k= 7 m=16 d_k=1442025  done
+k= 6 m=18 d_k=451269  done
+k= 5 m=20 d_k=115101  done
+k= 4 m=22 d_k=23345  done
+k= 3 m=24 d_k=3625  done
+k= 2 m=26 d_k=405  done
+k= 1 m=28 d_k=29  done
+k= 0 m=30 d_k=1  done
+n=30  p=23707/100000 = 0.23707
+exact trace check: sum_k d_k Tr B_k == 1  OK
+S(B)  in [19.91767951320257638851029, 19.91767951320257638851029]
+S(RB) in [19.91767716993379751774276, 19.91767716993379751774276]
+I_c   in [2.3432687788707675340e-6, 2.3432687788707675340e-6]  bits
+certified lower bound I_c >= 2.34326877887076753395658192803e-6;  enclosure width 1.48e-73
+CERTIFIED POSITIVE

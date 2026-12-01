@@ -1,0 +1,44 @@
+k=18 m= 0 d_k=477638700  done
+k=17 m= 2 d_k=1289624490  done
+k=16 m= 4 d_k=1739969550  done
+k=15 m= 6 d_k=1771605360  done
+k=14 m= 8 d_k=1485507600  done
+k=13 m=10 d_k=1059111900  done
+k=12 m=12 d_k=650872404  done
+k=11 m=14 d_k=346618440  done
+k=10 m=16 d_k=160043576  done
+k= 9 m=18 d_k=63882940  done
+k= 8 m=20 d_k=21912660  done
+k= 7 m=22 d_k=6399888  done
+k= 6 m=24 d_k=1570800  done
+k= 5 m=26 d_k=318087  done
+k= 4 m=28 d_k=51765  done
+k= 3 m=30 d_k=6510  done
+k= 2 m=32 d_k=594  done
+k= 1 m=34 d_k=35  done
+k= 0 m=36 d_k=1  done
+n=36  p=2389/10000 = 0.2389
+exact trace check: sum_k d_k Tr B_k == 1  OK
+S(B)  in [22.86200262283833751330578, 22.86200262283833751330578]
+S(RB) in [22.86199701768581667678272, 22.86199701768581667678272]
+I_c   in [5.6051525208365230674e-6, 5.6051525208365230674e-6]  bits
+certified lower bound I_c >= 5.60515252083652306740118113510e-6;  enclosure width 1.85e-73
+CERTIFIED POSITIVE
+       42.88 real        40.89 user         0.30 sys
+           259686400  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               42230  page reclaims
+                 525  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                  19  voluntary context switches
+               27974  involuntary context switches
+        596916565401  instructions retired
+        134756014236  cycles elapsed
+           287179376  peak memory footprint
