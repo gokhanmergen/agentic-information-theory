@@ -1,0 +1,23 @@
+# stage-2 algebra screen summary (CAP=150); columns: tag n k idx alpha theta best ranks
+# n=10 candidates processed=9
+# n=11 candidates processed=6
+# n=12 candidates processed=8
+# n=13 candidates processed=12
+# n=14 candidates processed=36
+# n=15 candidates processed=20
+# n=16 candidates processed=96
+# n=17 candidates processed=34
+# n=18 candidates processed=151
+# n=19 candidates processed=58
+# n=20 candidates processed=627
+# n=21 candidates processed=168
+# n=22 candidates processed=756
+# n=23 candidates processed=186
+# n=24 candidates processed=4904
+# n=25 candidates processed=351
+# n=26 candidates processed=4077
+# n=27 candidates processed=1038
+HIT	24	7	54	7	8.5714	8	{'R': 9, 'F2': 8, 'F3': 9}	WsaCC@OIHHCSGWK?H@yGmOep@\B???^AC]AEFPA_uOcAyCO
+HIT	24	9	870	6	8.0000	7	{'R': 7, 'F2': 7, 'F3': 7}	WtaCCQC_`WdSHoEKai_fOYKldTRFRB[B`P}@VDcatTGIxh?
+HIT	27	10	194	6	9.0000	7	{'R': 7, 'F2': 7, 'F3': 7}	Z{eCKA@_C?iiTISqIUAYPRKPJQATW@iP[spUKse`dWwDi[PJJXCIriGDUyG?
+# stage-3 near-miss local search (150 graphs, n<=23): HITs = 0
