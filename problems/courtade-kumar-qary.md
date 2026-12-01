@@ -79,6 +79,9 @@ In their 2014 paper introducing the most-informative Boolean function conjecture
   It uses the [balanced proof](../attempts/courtade-kumar-qary/2026-12-01-m7mdd77-balanced-nine-symbol-three-coordinate.md),
   [flat-pair contraction](../attempts/courtade-kumar-qary/2026-12-01-m7mdd77-nine-symbol-flat-pair.md),
   and a Hamming edge-boundary estimate for the larger fibers.
+- **Balanced ten-symbol three-coordinate case (computer-assisted attempt, 2026-12-01).** The
+  [ten-symbol proof](../attempts/courtade-kumar-qary/2026-12-01-m7mdd77-balanced-ten-symbol-three-coordinate.md)
+  gives the same uniqueness result among ten equiprobable outputs throughout the full noise range.
 - **Cartesian-product fibers (unverified attempt `attempts/courtade-kumar-qary/2026-11-29-m7mdd77-cartesian-fibers.md`, merged from PR #25, 2026-11-29):**
   for every $q$, $n$ and $0<\alpha<1-1/q$, the bound and its equality cases hold for quantizers whose nonempty fibers are
   products over disjoint coordinate blocks of Cartesian products or their complements. The attempt also gives the bound

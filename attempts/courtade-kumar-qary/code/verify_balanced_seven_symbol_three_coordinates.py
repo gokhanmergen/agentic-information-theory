@@ -36,7 +36,8 @@ def profiles(q=Q, expected_tuples=14557, expected_groups=38):
 
 
 def check_endpoints(profiles, q=Q, variance_gap=Fraction(640, 2401),
-                    flux_floor=Fraction(22, 21), root_bound=Fraction(5, 2)):
+                    flux_floor=Fraction(22, 21), root_bound=Fraction(5, 2),
+                    low_exponent=LOW_EXPONENT):
     size, total = q*q, q**3
     variance = max(sum((q*x/size-3)**2 for x, _, _ in row)/total for row in profiles)
     assert q-1-variance == variance_gap
@@ -45,7 +46,7 @@ def check_endpoints(profiles, q=Q, variance_gap=Fraction(640, 2401),
     excess = high*((6*q-3)+(4*q-1)*high)
     assert (q-1)*(1-3*high) > (1+(q-1)*high)*(variance+2*root_bound*excess+excess**2)
 
-    alpha = Fraction(1, 2**LOW_EXPONENT)
+    alpha = Fraction(1, 2**low_exponent)
     rho = 1-q*alpha/(q-1)
     assert 3*q*alpha/(q-1) < Fraction(1, 4)
     assert log_range(scale(ONE, 4))[0] > SCALE
@@ -63,7 +64,7 @@ def check_endpoints(profiles, q=Q, variance_gap=Fraction(640, 2401),
             upper_logs[weight] = mul(enclosure, log_range(enclosure))[1]
         log_sum = Fraction(sum(upper_logs[weight] for weight in weights), SCALE*size)
         assert rho**2*flux > 1
-        gain = (rho**2*flux-1)*LOW_EXPONENT*log_two+rho**5*flux-max(log_sum, rho**2*log_sum)
+        gain = (rho**2*flux-1)*low_exponent*log_two+rho**5*flux-max(log_sum, rho**2*log_sum)
         assert gain > 1+log_errors
     assert min(first_order) == flux_floor
 
@@ -84,13 +85,13 @@ def prepare(profiles, q=Q):
             inverse.reshape(-1, q**3).astype(np.uint16))
 
 
-def verify_middle(keys, denom, indices, q=Q):
+def verify_middle(keys, denom, indices, q=Q, low_exponent=LOW_EXPONENT):
     size, total = q*q, q**3
     prior = ratio(size, total)
     log_prior = log_range(prior)
     slab = ((size, size+2*q, 2*q+1, 1), (size, 2*q, 1, 0))
     counts = (size, total-size)
-    pending = [(SCALE >> HIGH_EXPONENT, SCALE-(SCALE >> LOW_EXPONENT), 0)]
+    pending = [(SCALE >> HIGH_EXPONENT, SCALE-(SCALE >> low_exponent), 0)]
     accepted = []
     while pending:
         lo, hi, depth = pending.pop()

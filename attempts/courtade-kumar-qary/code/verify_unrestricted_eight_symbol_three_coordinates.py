@@ -25,14 +25,19 @@ PREFIX_SCALE = 1 << 20
 LARGEST_ENUMERATED = 89
 
 
-def coefficient_profiles(k, counts, membership, feasible, denominator, q=Q, omit_slab=False):
+def coefficient_profiles(k, counts, membership, feasible, denominator, q=Q, omit_slab=False,
+                         largest_slice=None, prefix_scale=PREFIX_SCALE):
     """Compute prefix maxima within each largest-slice class in bounded memory."""
     total = q**3
     maximum = min(k-int(omit_slab), q*q)
     assert not omit_slab or k==q*q
     eligible_count = 0
     profiles = []
-    for largest in range((k+q-1)//q, maximum+1):
+    largest_values = range((k+q-1)//q, maximum+1)
+    if largest_slice is not None:
+        assert largest_slice in largest_values
+        largest_values = (largest_slice,)
+    for largest in largest_values:
         tuples = partitions(k-largest, q-1, maximum=largest)
         first_max = np.zeros(total, dtype=np.int64)
         second_max = np.zeros(total, dtype=np.int64)
@@ -61,16 +66,18 @@ def coefficient_profiles(k, counts, membership, feasible, denominator, q=Q, omit
         eligible_count += seen
         # Round each prefix upward at a common scale before taking its
         # concave envelope. The total remains exactly representable.
-        first = concave_slopes([0, *(-(-v*PREFIX_SCALE//denominator)
+        first = concave_slopes([0, *(-(-v*prefix_scale//denominator)
                                       for v in first_max.tolist())])
-        second = concave_slopes([0, *(-(-v*PREFIX_SCALE//denominator)
+        second = concave_slopes([0, *(-(-v*prefix_scale//denominator)
                                        for v in second_max.tolist())])
         row = []
         for i, (a, b) in enumerate(zip(first, second)):
-            a, b = a/PREFIX_SCALE, b/PREFIX_SCALE
+            a, b = a/prefix_scale, b/prefix_scale
             common = lcm(a.denominator, b.denominator)
             row.append((common, k*common, int(a*common), int(b*common), common*int(i < k)))
         profiles.append(row)
+    if not profiles and largest_slice is not None:
+        return None, 0
     assert profiles
     assert max(max(term) for row in profiles for term in row)*3*q < 2**52
     keys, inverse = np.unique(np.array(profiles, dtype=np.int64).reshape(-1, 5),

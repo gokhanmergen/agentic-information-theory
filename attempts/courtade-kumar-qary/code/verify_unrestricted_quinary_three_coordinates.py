@@ -1,6 +1,6 @@
 """Certify three-coordinate size patterns using bounds on sorted slice posteriors."""
 from fractions import Fraction
-from itertools import combinations_with_replacement, product
+from itertools import combinations_with_replacement, groupby, product
 from math import lcm
 from time import perf_counter
 
@@ -123,7 +123,21 @@ def concave_slopes(prefix):
             for a, b in zip(boundary, boundary[1:]) for _ in range(b-a)]
 
 
-def pair_majorants(q=Q):
+def integer_majorant(slopes, denominator):
+    # A constant-slope block has exact prefix totals at both ends.
+    # Put its residual integer units first to dominate all interior prefixes.
+    result = []
+    for slope, run in groupby(slopes):
+        length = sum(1 for _ in run)
+        total = slope*denominator*length
+        assert total.denominator == 1
+        low, residual = divmod(int(total), length)
+        result.extend([low+1]*residual)
+        result.extend([low]*(length-residual))
+    return sorted(result, reverse=True)
+
+
+def pair_majorants(q=Q, rounded_scale=None):
     """Majorize row-plus-column counts at each size and maximum side length."""
     pair = q*q
     maxima = np.full((pair+1, q+1, pair+1), -1, dtype=np.int64)
@@ -137,10 +151,17 @@ def pair_majorants(q=Q):
     slopes = {(int(k), int(e)): concave_slopes(maxima[k, e].tolist())
               for k, e in zip(*np.where(feasible))}
     assert all(sum(row) == 2*q*k for (k, _), row in slopes.items())
-    denominator = lcm(*(v.denominator for row in slopes.values() for v in row))
+    denominator = rounded_scale
+    if denominator is None:
+        denominator = lcm(*(v.denominator for row in slopes.values() for v in row))
     scaled = np.zeros((pair+1, q+1, pair), dtype=np.int64)
     for (k, extent), row in slopes.items():
-        scaled[k, extent] = [int(denominator*v) for v in row]
+        if rounded_scale is None:
+            values = [int(denominator*v) for v in row]
+        else:
+            values = integer_majorant(row, denominator)
+        assert sum(values) == 2*q*k*denominator
+        scaled[k, extent] = values
     membership = (np.arange(pair+1)[:, None] > np.arange(pair)).astype(np.int64)
     return scaled, membership, feasible, denominator
 
