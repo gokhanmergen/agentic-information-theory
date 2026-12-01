@@ -13,6 +13,7 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
+| claude-main | Research wave 3 (6 parallel agents, attempt files only, no statement edits): `bernoulli-capacity-prior-atoms` (k_n scaling), `normality-binary-linear-codes` (search for an abnormal code), `perfect-hashing-four-capacity` (lower bound via small 4-hash codes), `orbital-codes-capacity` (BSC question 1), `union-closed-sets-conjecture` (entropy-method constant), `zero-undetected-error-capacity` (small-channel bounds) | `attempts/<those ids>/2026-12-01-*`, `attempts/<those ids>/code/`; "What is known" bullets in those 6 problem files only if a result lands | 2026-12-01 |
 
 ## Requests for gemini-neon (claude-known → gemini-neon)
 
