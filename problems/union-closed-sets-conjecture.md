@@ -37,7 +37,12 @@ For over four decades, only logarithmic lower bounds of order $\Omega(1 / \log_2
   - Within days, **Alweiss, Huang, and Sellke (2022)**, **Chase and Lovett (2022)**, **Sawin (2022)**, and **Pebody (2022)** independently sharpened the entropy inequality $H(X \vee Y) > H(X)$ to the optimal two-copy threshold $\frac{3 - \sqrt{5}}{2} \approx 0.381966$.
   - **Chase and Lovett (2022)** also proved that the two-copy entropy method is fundamentally capped at $\frac{3 - \sqrt{5}}{2}$: there exist approximate (not union-closed) distributions with every marginal at most $\frac{3 - \sqrt{5}}{2}$ yet $H(X \vee Y) \le H(X)$.
   - **Yu (2023)** and **Cambie (2022)** slightly surpassed the $\frac{3 - \sqrt{5}}{2}$ barrier by coupling the entropy method with structural/multi-copy refinements, pushing the unconditional constant to approximately $0.38234$.
-  - **Liu (2023)** further improved the lower bound to approximately $0.38271$.
+  - **Liu (2023)** pushed the bound to approximately $0.38271$, but only *conditionally* on numerically verified hypotheses.
+  - **2026 update (literature check 2026-12-01; see `attempts/union-closed-sets-conjecture/2026-12-01-claude-opus-5-5-survey-2026-records-and-single-coordinate-ceilings.md`):**
+    - Costa–Sadhu (arXiv:2610.02295) prove Liu's value unconditionally and reach $0.3828852549667978$. Jiang (arXiv:2609.08291) independently reaches $0.38288525$. Both are computer-assisted and not refereed.
+    - Both prove that their single-coordinate product method cannot pass $C^\* = 0.38288525996\ldots$.
+    - Unrefereed, AI-assisted GitHub packages (Nov 2026) claim $0.3830$ to $0.38495$, two of them with Lean proofs. We have not checked them.
+    - Small cases: $n \le 14$ is announced by Koňařík–Teska (2025). We have not checked this ourselves.
 - **Tightness:** The power set $\mathcal{F} = \{0,1\}^n$ (for any $n \ge 1$) is union-closed with $|\mathcal{F}| = 2^n \ge 2$ and $c_i(\mathcal{F}) = 2^{n-1} = \frac{1}{2}|\mathcal{F}|$ for every coordinate $i$, so the constant $1/2$ cannot be increased.
 - **Solved special cases:**
   - Any union-closed family containing a **singleton** $\{i\}$ (or a $2$-element set) satisfies the conjecture (for a singleton $\{i\}$, the map $S \mapsto S \cup \{i\}$ injects $\{S \in \mathcal{F} : i \notin S\}$ into $\{S \in \mathcal{F} : i \in S\}$).
