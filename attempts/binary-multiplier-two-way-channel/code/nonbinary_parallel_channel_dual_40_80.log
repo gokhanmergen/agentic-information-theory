@@ -1,0 +1,29 @@
+part A: (sum-leak) gain of best kernel over HW kernel at HW's |U|=3 optimiser, objective leak1+leak2+nu*I(X1;X2|Y,B)
+  nu=    0: gain = [0.0291 0.1778 0.0291]
+  nu= 0.25: gain = [0.0149 0.1194 0.0149]
+  nu=  0.5: gain = [0.0037 0.0644 0.0037]
+  nu= 0.75: gain = [-0.0006  0.0353 -0.0006]
+  nu=  1.0: gain = [-0.0006  0.0205 -0.0006]
+  nu=  1.1: gain = [-0.0006  0.0166 -0.0006]
+  nu=  1.2: gain = [-0.0006  0.0135 -0.0006]
+  nu=  1.3: gain = [-0.0006  0.0109 -0.0006]
+  nu=  1.5: gain = [-0.0006  0.0075 -0.0006]
+  nu=    2: gain = [-0.0006  0.0003 -0.0006]
+  nu=    5: gain = [-0.0006 -0.0001 -0.0006]
+
+part B: q-grid 1/40 (12341 laws), envelope grid 1/80
+  symmetric multipliers (lam, t0) at HW's dual optimum, varying mu:
+   mu=    0.1: D_HW=0.6901162  D_gen=0.6899217  diff=1.94e-04  q*=[0.025 0.3   0.3   0.375]
+   mu=    0.3: D_HW=0.6732975  D_gen=0.6732975  diff=0.00e+00  q*=[0.05  0.25  0.275 0.425]
+   mu=      1: D_HW=0.6575047  D_gen=0.6575047  diff=0.00e+00  q*=[0.075 0.25  0.225 0.45 ]
+   mu=      3: D_HW=0.6505277  D_gen=0.6505277  diff=0.00e+00  q*=[0.075 0.2   0.225 0.5  ]
+   mu=     10: D_HW=0.6472436  D_gen=0.6472436  diff=0.00e+00  q*=[0.075 0.15  0.275 0.5  ]
+   mu=     30: D_HW=0.6461565  D_gen=0.6461565  diff=0.00e+00  q*=[0.075 0.2   0.2   0.525]
+   mu=    100: D_HW=0.6459782  D_gen=0.6459782  diff=0.00e+00  q*=[0.075 0.3   0.125 0.5  ]
+   mu=   1000: D_HW=0.6459782  D_gen=0.6459782  diff=0.00e+00  q*=[0.075 0.3   0.125 0.5  ]
+  Nelder-Mead minimisation of D_gen over all 7 multiplier coordinates:
+   D_gen=0.6459742 (D_HW same mult 0.6459742) w=[0.1454 0.1454 0.3546 0.3546] t=(0.6643,0.6643) mu=334 q*=[0.05 0.45 0.05 0.45]
+   D_gen=0.6459772 (D_HW same mult 0.6459772) w=[0.1483 0.1462 0.3488 0.3567] t=(0.6694,0.6637) mu=34.6 q*=[0.05 0.45 0.05 0.45]
+   D_gen=0.6481439 (D_HW same mult 0.6481439) w=[0.13   0.1366 0.3836 0.3498] t=(0.6408,0.6670) mu=7.53 q*=[0.075 0.15  0.275 0.5  ]
+  reference: min over (lam,t0) of the HW dual on the same q-grid, mu=1e4:
+   D_HW*=0.6459308 at lam=0.30043, t0=0.66950

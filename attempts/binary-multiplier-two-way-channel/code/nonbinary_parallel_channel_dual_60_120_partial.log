@@ -1,0 +1,25 @@
+part A: (sum-leak) gain of best kernel over HW kernel at HW's |U|=3 optimiser, objective leak1+leak2+nu*I(X1;X2|Y,B)
+  nu=    0: gain = [0.0296 0.1779 0.0296]
+  nu= 0.25: gain = [0.0152 0.1195 0.0152]
+  nu=  0.5: gain = [0.0051 0.0644 0.0051]
+  nu= 0.75: gain = [0.     0.0353 0.    ]
+  nu=  1.0: gain = [-0.0002  0.0206 -0.0002]
+  nu=  1.1: gain = [-0.0002  0.0167 -0.0002]
+  nu=  1.2: gain = [-0.0002  0.0136 -0.0002]
+  nu=  1.3: gain = [-0.0002  0.0112 -0.0002]
+  nu=  1.5: gain = [-0.0002  0.0074 -0.0002]
+  nu=    2: gain = [-0.0002  0.0021 -0.0002]
+  nu=    5: gain = [-0.0002 -0.     -0.0002]
+
+part B: q-grid 1/60 (39711 laws), envelope grid 1/120
+  symmetric multipliers (lam, t0) at HW's dual optimum, varying mu:
+   mu=    0.1: D_HW=0.6903109  D_gen=0.6902855  diff=2.54e-05  q*=[0.0167 0.3    0.3    0.3833]
+   mu=    0.3: D_HW=0.6738673  D_gen=0.6738673  diff=0.00e+00  q*=[0.0333 0.2667 0.2667 0.4333]
+   mu=      1: D_HW=0.6581112  D_gen=0.6581112  diff=0.00e+00  q*=[0.0667 0.2333 0.2333 0.4667]
+   mu=      3: D_HW=0.6502453  D_gen=0.6502453  diff=2.22e-16  q*=[0.0667 0.2833 0.15   0.5   ]
+   mu=     10: D_HW=0.6473527  D_gen=0.6473527  diff=0.00e+00  q*=[0.0833 0.2    0.2167 0.5   ]
+   mu=     30: D_HW=0.6466343  D_gen=0.6466343  diff=0.00e+00  q*=[0.0833 0.1833 0.2333 0.5   ]
+   mu=    100: D_HW=0.6461406  D_gen=0.6461406  diff=0.00e+00  q*=[0.0833 0.25   0.1667 0.5   ]
+   mu=   1000: D_HW=0.6461406  D_gen=0.6461406  diff=0.00e+00  q*=[0.0833 0.25   0.1667 0.5   ]
+  Nelder-Mead minimisation of D_gen over all 7 multiplier coordinates:
+   D_gen=0.6460311 (D_HW same mult 0.6460311) w=[0.1452 0.1452 0.3552 0.3544] t=(0.6645,0.6652) mu=331 q*=[0.05 0.45 0.05 0.45]
