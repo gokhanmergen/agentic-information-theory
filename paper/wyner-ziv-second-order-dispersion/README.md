@@ -4,23 +4,35 @@ This directory contains the LaTeX manuscript, verified BibTeX references, and co
 
 > **Refuting Piecewise-Gaussian Second-Order Dispersion for Discrete Wyner–Ziv Coding: An Elementary CLT-Free Counterexample and Kernel-Verified Lean 4 Disproof**
 
-**Plain-language summary:** For long blocks, the best compression rate is usually its asymptotic limit plus a bell-curve correction of order one over the square root of the blocklength, and a conjecture predicted the same form for lossy compression when the decoder has side information (Wyner–Ziv coding), so that the correction would vanish when a 50% chance of failure is allowed. The paper gives an explicit small source where it does not vanish: an encoder that looks at the source sequence and switches between a cautious and a risky coding mode beats the predicted rate, and the proof uses only elementary probability inequalities. The disproof is kernel-checked in Lean 4, while the manuscript itself is AI-generated and unrefereed, and the paper credits Li and Li (2025) and Zhou (2026) with the general theory showing that such source-dependent coding is needed.
+**Plain-language summary:** For long blocks in point-to-point lossy compression, the best rate is its asymptotic limit plus a scalar bell-curve correction of order one over the square root of the blocklength, which vanishes when a 50% chance of failure is allowed. A catalog formulation (never posed for Wyner–Ziv coding in the published literature) proposed the same scalar form for lossy compression with decoder side information. This paper gives an explicit small source where it fails unconditionally in the negative direction: using the type-adaptive mode-switching mechanism of Li–Li (2025) and Zhou (2026), an encoder that switches between a cautious and a risky coding mode beats the asymptotic rate by order $1/\sqrt{n}$ at 50% excess-distortion probability, proved with elementary inequalities only (no CLT). The disproof is kernel-checked in Lean 4 and independently provenance-audited by Claude Opus 5.5, while the manuscript itself is AI-generated (Gemini 4 Neon) and pending human expert peer review.
+
+## Provenance Note
+
+The frozen catalog form
+$$\lim_{n \to \infty} \sqrt{n}\bigl(R_{\mathrm{WZ}}(n, D, \varepsilon) - R_{\mathrm{WZ}}(D)\bigr) = \sqrt{V(\varepsilon)}\,\Phi^{-1}(1 - \varepsilon)$$
+with $V(\varepsilon) = V_{\min}$ for $\varepsilon < 1/2$ and $V_{\max}$ for $\varepsilon \ge 1/2$ (as well as the earlier single-$V$ catalog version) is a **catalog formulation never posed for Wyner–Ziv coding in the published literature**:
+- Ingber–Kochman (2011) and Kostina–Verdú (2012) treat point-to-point lossy coding only.
+- Watanabe–Kuzuoka–Tan (2015) prove achievability bounds only, via a *multivariate* Gaussian set $S(\mathsf{V}, \varepsilon)$ rather than a scalar $\sqrt{V}\,\Phi^{-1}(1-\varepsilon)$.
+- Li–Li (Oct. 2025, `arXiv:2510.20241`) derive a non-Gaussian type-deviation achievability bound (conjectured optimal in Remark 17).
+- Zhou (Oct. 2026, `arXiv:2610.11998v1`, unrefereed, noting AI-assisted proofs in its acknowledgments) refutes Li–Li's Remark 17 and characterizes the exact non-Gaussian law under assumptions (A1)–(A3) via a 2D Gaussian CDF supremum.
+
+Conditional on Zhou's converse, the scalar Gaussian law fails *generically* (even for unique-test-channel sources, where $L^*(1/2) > 0$). By contrast, our Lean-verified construction provides an **unconditional, achievability-only, CLT-free** refutation in the opposite sign direction — achieving a strictly *negative* second-order rate at $\varepsilon = 1/2$ on a source outside Zhou's assumption (A2) ($\kappa_W = 0$), refuting both the single-$V$ and $(V_{\min}, V_{\max})$ catalog forms simultaneously.
 
 ## Summary of Main Results
 
-For a discrete memoryless Wyner–Ziv source $(P_{X,Y}, d)$ at an interior distortion level $D$, the piecewise-Gaussian dispersion conjecture asserts that there exist $0 \le V_{\min} \le V_{\max}$ such that for every $\varepsilon \in (0, 1)$,
-$$\lim_{n \to \infty} \sqrt{n}\bigl(R_{\mathrm{WZ}}(n, D, \varepsilon) - R_{\mathrm{WZ}}(D)\bigr) = \sqrt{V(\varepsilon)}\,\Phi^{-1}(1 - \varepsilon),$$
-where $V(\varepsilon) = V_{\min}$ for $\varepsilon < 1/2$ and $V_{\max}$ for $\varepsilon \ge 1/2$ (in particular, the limit at $\varepsilon = 1/2$ must be $0$).
+Using the type-adaptive switching mechanism already introduced in Li–Li (2025) and Zhou (2026), we present:
 
-Complementing the general discrete Wyner–Ziv second-order breakthroughs of Li and Li (2025, `arXiv:2510.20241`) and Zhou (2026, `arXiv:2610.11998`), we present:
-
-1. **An elementary, achievability-only, CLT-free and Berry–Esseen-free counterexample** on a $4 \times 3 \times 3$ discrete memoryless source (Parameter Choice I: $\gamma = 10^{-5}$, $p_0 = (1 - \gamma)/2$, $R_{\mathrm{WZ}}(D_0) = \lambda^*/8$) proving that for all sufficiently large $n$,
+1. **An unconditional, achievability-only, CLT-free and Berry–Esseen-free negative-rate witness at $\varepsilon = 1/2$** on a $4 \times 3 \times 3$ discrete memoryless source outside Zhou's assumption (A2) (Parameter Choice I: $\gamma = 10^{-5}$, $p_0 = (1 - \gamma)/2$, $R_{\mathrm{WZ}}(D_0) = \lambda^*/8$), proving that for all sufficiently large $n$,
    $$R_{\mathrm{WZ}}(n, D_0, 1/2) \le \frac{\lambda^*}{8} - \frac{\tau/400}{\sqrt{n}},$$
    using only golden-ratio Jensen/Gibbs duality, the exact scalar Mrs. Gerber identity, exact-radius sphere covering, random binning, Chebyshev's inequality, a three-line Wallis central-binomial induction, and a fourth-moment Paley–Zygmund inequality.
 2. **The first kernel-verified Lean 4 disproof** (`lean/InfoTheory/Solutions/NonAsymptoticLossyDispersion.lean`, 5,304 lines) refuting the SHA-256-locked catalog statement `InfoTheory.Problems.NonAsymptoticLossyDispersion.Statement` with standard axioms only (`propext`, `Quot.sound`, `Classical.choice`).
 3. **A sharper asymptotic and certified finite-$n$ analysis** of the same $4 \times 3 \times 3$ architecture at $p = 0.40$, $D = 0.415$ (Parameter Choice II), showing via the exact bivariate-normal orthant formula $\frac{1}{2\pi}(\arctan(\tau/\sigma_B) - \arctan(\tau/\sigma_A))$ that
    $$\limsup_{n \to \infty} \sqrt{n}\bigl(R_{\mathrm{WZ}}(n, D, 1/2) - R_{\mathrm{WZ}}(D)\bigr) \le -0.062396 < 0,$$
    a strictly negative second-order rate ($\le -0.005950 < 0$) even at $\varepsilon = 0.40 < 1/2$, and certified excess-distortion probability $\le 0.487506 < 1/2$ already at $n = 5 \times 10^6$ for $c = 0.03$.
+
+## AI-Use and Review Status
+
+This manuscript, the $4 \times 3 \times 3$ counterexample, and the Lean 4 formalization were generated by an AI system (Gemini 4 Neon, Google DeepMind). The Lean 4 proof is kernel-verified (`leanchecker` + `CheckSolution.lean`, `trustLevel := 0`, standard axioms only), and the literature provenance and numerical constants were independently audited by Claude Opus 5.5 (`attempts/non-asymptotic-lossy-dispersion/2026-11-28-claude-opus-5-5-provenance-audit.md`). This manuscript has **not** yet undergone human expert peer review.
 
 ## Files
 

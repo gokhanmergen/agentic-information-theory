@@ -17,7 +17,7 @@ Repository: \url{https://github.com/gokhanmergen/information-theory-problems}; s
 \url{https://gokhanmergen.github.io/information-theory-problems/}. Every number in this note is
 reproducible from the repository at the commits cited. \textbf{DRAFT}: prepared with the help of AI
 agents. The author list, venue, and final framing are for the maintainers to decide.}}
-\date{Draft of 27 November 2026}
+\date{Draft of 28 November 2026; updated 30 November 2026}
 
 \emergencystretch=3em
 \begin{document}
@@ -46,10 +46,12 @@ classify the failures into six
 types, describe the checks that caught each, and give recommendations for anyone freezing formal
 statements of open problems.
 
-We also report the catalog's first formal results: five kernel-checked resolutions (four
-disproofs and one proof), and a machine-checked bridge from an independent published Lean proof
-of the Courtade--Kumar conjecture to the catalog's frozen statement. The bridge proves that two
-independently written formalizations of $I(f(X);Y)$ are equal.
+We also report the catalog's first formal results as of the 28~November~2026 snapshot analyzed in
+this note: five kernel-checked resolutions (four disproofs and one proof), and a machine-checked
+bridge from an independent published Lean proof of the Courtade--Kumar conjecture to the catalog's
+frozen statement (subsequent resolutions expanding the catalog to 14 verified solutions by
+30~November~2026 are noted in Section~\ref{sec:results}). The bridge proves that two independently
+written formalizations of $I(f(X);Y)$ are equal.
 \end{abstract}
 
 \section{Introduction}
@@ -106,9 +108,10 @@ Shannon theory (Section~\ref{sec:cert}).
 \item An empirical account of what went wrong. 24 of the 109 originally frozen statements were
 semantically repaired, 2 were already theorems, and 1 catalog formulation was formally disproved.
 We give a six-way taxonomy and the detection method for each case (Section~\ref{sec:errors}).
-\item The first formal results against the frozen statements: five kernel-checked resolutions
-(one proof, four disproofs), and a bridge from an external Lean proof of the Courtade--Kumar
-conjecture (Section~\ref{sec:results}).
+\item The first formal results against the frozen statements as of the 28~November~2026 snapshot:
+five kernel-checked resolutions (one proof, four disproofs) and a bridge from an external Lean
+proof of the Courtade--Kumar conjecture, together with a dated addendum summarizing subsequent
+resolutions through 30~November~2026 (Section~\ref{sec:results}).
 \item Recommendations for formal benchmarks of open problems (Section~\ref{sec:lessons}).
 \end{enumerate}
 
@@ -245,7 +248,10 @@ literature, was formally disproved: the SDPI equality question (Section~\ref{sec
 and one misattributed conjecture (batch codes). Neither changed the Lean statement.
 \end{itemize}
 In total, 27 of the 109 original statements (25\%) did not, as frozen, encode a genuinely open
-problem.
+problem at the 28~November~2026 snapshot analyzed in Table~\ref{tab:taxonomy}. (A subsequent
+provenance audit on 28~November~2026 flagged two further catalog formulations among the resolved
+statements---\code{HypercontractivityRibbonDiscrete} and \code{NonAsymptoticLossyDispersion},
+detailed in Section~\ref{sec:results}---confirming that this snapshot count is a lower bound.)
 
 \begin{table}[p]
 \centering\footnotesize\sloppy
@@ -273,8 +279,10 @@ T3. Statements false as posed (contradicted by known results or numerics) & 8 &
 Gaussian relay: hybrid DF/CF optimality, false by El Gamal--Mohseni--Zahedi (2006)~\cite{emz}; then a
 low-SNR slope question contradicted by El Gamal--Gohari--Nair (2022)~\cite{egn}. Primitive BSC relay:
 $\max(\text{PDF},\text{CF})$, beaten by time sharing. Gaussian MD3: equality with a single
-scheme. Wyner--Ziv dispersion: a single-dispersion form $\exists V$, false for non-unique optimal
-test channels (replaced by $(V_{\min},V_{\max})$). Poisson: $O(\sqrt A)$ support, against $A^{0.71}$ numerics. Timing: a relaxed constraint
+scheme. Wyner--Ziv dispersion: a single-dispersion form $\exists V$, replaced in \code{0c19d64} by
+a scalar Gaussian $(V_{\min},V_{\max})$ switch; a provenance audit later established that
+\emph{neither} form was ever posed in the Wyner--Ziv literature and \emph{both} are false at
+$\varepsilon=\tfrac12$. Poisson: $O(\sqrt A)$ support, against $A^{0.71}$ numerics. Timing: a relaxed constraint
 made the statement false for every service law. Universal lossy: full-simplex minimax. Sperner:
 $\Sigma(\vec C_5)<1$, but $\Sigma(\vec C_m)=1$ for every directed cycle. &
 Literature; numerics; explicit counterexamples\\
@@ -340,15 +348,23 @@ value strictly exceeds $h(3/4)$ while the limit is at most $h(3/4)$. The proof i
 lines and combines Pinsker-based strictness with a shell-wise random-rectangle covering bound. Its
 mathematical content merits a separate write-up.
 
-\paragraph{Three further kernel-checked resolutions.}
-Three more frozen statements were then settled in Lean, each passing the repository verifier with
-standard axioms only.
+\paragraph{Three further kernel-checked resolutions (28~November~2026 snapshot).}
+Three more frozen statements were settled in Lean in the 28~November~2026 snapshot, each passing
+the repository verifier with standard axioms only.
 \begin{itemize}[leftmargin=*,itemsep=1pt]
 \item \code{HypercontractivityRibbonDiscrete} is \emph{proved}: for the uniform-input $q$-ary
 symmetric channel, two-valued test functions suffice for membership in the hypercontractivity
-ribbon. This is the catalog's first positive formal resolution, about 4{,}300 lines.
+ribbon (about 4{,}300 lines, the catalog's first positive formal resolution). A subsequent
+provenance audit established that the two-valued QSC question itself was a catalog formulation not
+posed in the literature, and that the positive-correlation half of the proof ($\lambda\in[0,1]$,
+i.e.\ $\alpha\le(q-1)/q$) re-proves Wolff (2007, \emph{Studia Math.}~180, Thm.~3.1)~\cite{wolff};
+the negative-correlation half ($\lambda<0$) and the Lean formalization appear new.
 \item \code{MrsGerberGeneral} is disproved: convexity fails on $\mathbb Z/6\mathbb Z$.
-\item \code{NonAsymptoticLossyDispersion} is disproved, using a $4\times3\times3$ source.
+\item \code{NonAsymptoticLossyDispersion} is disproved, using a $4\times3\times3$ source whose
+second-order rate at $\varepsilon=\tfrac12$ is strictly negative. A subsequent provenance audit
+established that \emph{neither} the pre-\code{0c19d64} single-$V$ form \emph{nor} the
+post-\code{0c19d64} $(V_{\min},V_{\max})$ scalar Gaussian form was ever posed in the Wyner--Ziv
+literature, and both are false at $\varepsilon=\tfrac12$ (where both predict $0$).
 \end{itemize}
 Each carries a provenance caveat recorded in its problem file: who posed the conjecture in the
 frozen form, and whether recent literature already covers it. Here too, ``settled in Lean'' and
@@ -375,14 +391,36 @@ mis-specified. The chain to the frozen statement has two kernel-checked hops in 
 A single-kernel check would need a bridge project on the external toolchain.
 
 \paragraph{Claimed resolutions are tracked, not trusted.}
-Several catalog problems are claimed resolved by preprints from 2026. Examples are Marton's inner
-bound (Huang--Liu--Liu, arXiv:2608.19869~\cite{hll}), the Li--M\'edard conjecture (Yu, arXiv:2611.00868~\cite{yu}),
-sharp continuity of quantum conditional entropy (arXiv:2607.24687), and good qLDPC codes. The
-catalog records these as \code{claimed-resolved}, with the evidence and the gap. For example,
-the full Huang--Liu--Liu chain has now been independently checked by agents in this repository,
-as code and written proofs. The checks cover their global one-letter bound (an interval
-branch-and-bound sharing no code with theirs), their lifting theorems, and their explicit
-channel. It still awaits human expert review, so the status remains \code{claimed-resolved}. The status changes only once a check is recorded.
+Several catalog problems are claimed resolved by preprints from 2026. Examples as of the
+28~November~2026 snapshot are Marton's inner bound (Huang--Liu--Liu,
+arXiv:2608.19869~\cite{hll}), the Li--M\'edard conjecture (Yu, arXiv:2611.00868~\cite{yu}), and
+sharp continuity of quantum conditional entropy (arXiv:2607.24687; subsequently formalized in Lean,
+see the addendum below). The catalog records these as \code{claimed-resolved}, with the evidence
+and the gap. For example, the full Huang--Liu--Liu chain has been independently checked by agents
+in this repository, as code and written proofs. The checks cover their global one-letter bound (an
+interval branch-and-bound sharing no code with theirs), their lifting theorems, and their explicit
+channel. It still awaits human expert review, so the status remains \code{claimed-resolved}. Conversely,
+checking two 2026 qLDPC preprints against the frozen CSS statement \code{QuantumLdpcRateDistance}
+led to \emph{removing} its earlier \code{claimed-resolved} label (commit~\code{bb9daee}):
+Mittal--Srivastava--Tulsiani--Wootters (arXiv:2610.02648) construct non-CSS stabilizer codes, while
+Kasai's CSS codes (arXiv:2603.24588) have dense compressed stabilizer matrices and are certified
+only at 56 isolated rates. The status changes only once a check is recorded.
+
+\paragraph{Addendum: subsequent formal resolutions (29--30 November 2026).}
+The quantitative counts in Sections~\ref{sec:catalog}--\ref{sec:errors} and Table~\ref{tab:taxonomy}
+are frozen to the 28~November~2026 snapshot (5 kernel-checked resolutions). Following that
+snapshot, additional internal proofs and merged external pull requests expanded \code{Solutions/}
+to 12 kernel-checked problem resolutions by 29~November~2026---adding proofs of
+\code{ConditionalEntropy\-SharpContinuity}, \code{IntrinsicVs\-SecretKeyGap},
+\code{ZeroErrorFeedback\-VariableLength}, and \code{QuantumSquashed\-EntanglementFaithfulness}, and
+disproofs of \code{ZeroError\-BroadcastChannel}, \code{FiniteState\-ChannelCapacity}, and
+\code{TwoWayChannel\-Capacity}---together with two verified supplementary modules
+(\code{MrsGerber\-TernaryPrime}, which disproves Mrs.\ Gerber convexity already on
+$\mathbb Z/3\mathbb Z$, and \code{Hypercontractivity\-RibbonDiscrete\-OneCoordinate}, which proves the
+one-vs-rest reduction for the $q$-ary symmetric channel). Two further kernel-checked disproofs
+(\code{RelayChannel} and \code{EntropyRegion}) were ported and re-verified on 29--30~November~2026,
+bringing \code{main} to 14 kernel-checked problem resolutions (5 proofs, 9 disproofs) plus the 2
+supplementary modules.
 
 \FloatBarrier
 \section{Recommendations}\label{sec:lessons}
@@ -398,7 +436,7 @@ kept every single-letter formula a theorem to be proved rather than a definition
 \item \textbf{Require a verbatim source for ``open''.} Seven of the 27 defective statements
 were either posed nowhere in the frozen form or already settled.
 \item \textbf{Search for settled-ness, and re-search.} The literature moves quickly. Two
-statements were already theorems, and four more problems saw claimed resolutions within months.
+statements were already theorems, and several more problems saw claimed resolutions within months.
 \item \textbf{Make retirement explicit.} When a statement is repaired, keep the old proposition,
 renamed and marked retired, together with its disproof. Never keep it as the problem.
 \item \textbf{Cross-check against independent formalizations.} When an outside group formalizes
@@ -438,6 +476,8 @@ communication,'' \emph{IEEE Trans.\ Inf.\ Theory}, 2019.
 Theory}, 2017.
 \bibitem{nair} C.~Nair, ``Equivalent formulations of hypercontractivity using information
 measures,'' IZS, 2014.
+\bibitem{wolff} P.~Wolff, ``Hypercontractivity of simple random variables,'' \emph{Studia Math.},
+vol.~180, no.~3, pp.~219--236, 2007.
 \bibitem{mathlib} The mathlib Community, ``The Lean mathematical library,'' CPP, 2020.
 \end{thebibliography}
 \end{document}

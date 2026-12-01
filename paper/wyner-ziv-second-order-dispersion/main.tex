@@ -44,11 +44,14 @@ Kernel-Verified Lean~4 Disproof}
   [Author list TBD]\thanks{%
   Lean~4 formalization, verification harness, numerical scripts, and paper
   sources: \url{https://github.com/gokhanmergen/information-theory-problems}.}%
-\thanks{AI use: the mathematical counterexample, CLT-free proof, 5,304-line
-Lean~4 disproof, independent referee audit, and manuscript draft were generated
-with an AI system (Gemini~4 Neon, Google DeepMind) under human maintainer
-supervision; the human authors are responsible for the content. See the
-Contribution and AI-Use Statement.}}
+\thanks{AI use and verification status: the mathematical counterexample,
+CLT-free proof, 5,304-line Lean~4 disproof, and manuscript draft were generated
+by an AI system (Gemini~4 Neon, Google DeepMind). The Lean~4 disproof is
+kernel-verified (\texttt{leanchecker}, \texttt{trustLevel := 0}, standard
+axioms only), and the literature provenance and numerical constants were
+independently audited by Claude Opus~5.5 (2026-11-28). This manuscript has not
+yet undergone human expert peer review. See the Contribution and AI-Use
+Statement.}}
 
 \begin{document}
 
@@ -60,39 +63,48 @@ Contribution and AI-Use Statement.}}
 \begin{abstract}
 This paper studies the second-order (``dispersion'') term in the minimum
 rate of discrete Wyner--Ziv coding, i.e., lossy source coding with side
-information at the decoder, and disproves a conjectured piecewise-Gaussian
-form for that term. We construct an explicit $4\times 3\times 3$ source for
-which, at excess-distortion probability $\varepsilon=\tfrac12$, the optimal
-rate lies $\Omega(n^{-1/2})$ below the Wyner--Ziv rate, whereas the
-conjecture predicts a vanishing second-order term; the proof avoids the
-central limit theorem (CLT) and is kernel-verified in Lean~4.
+information at the decoder, and disproves a scalar piecewise-Gaussian catalog
+formulation for that term. We emphasize up front that neither the original
+single-$V$ scalar Gaussian form nor the two-constant $(V_{\min},V_{\max})$
+piecewise-Gaussian form was ever posed for Wyner--Ziv coding in the published
+literature; both are catalog formulations. We construct an explicit
+$4\times 3\times 3$ source for which, at excess-distortion probability
+$\varepsilon=\tfrac12$, the optimal rate lies $\Omega(n^{-1/2})$ below the
+Wyner--Ziv rate, whereas both scalar Gaussian forms predict a vanishing
+second-order term; the proof is unconditional, achievability-only, avoids the
+central limit theorem (CLT), and is kernel-verified in Lean~4.
 
-\emph{Background and details.} In point-to-point lossy compression of a discrete memoryless source, Ingber and
-Kochman and Kostina and Verd\'u established the normal approximation
+\emph{Background and provenance.} In point-to-point lossy compression of a
+discrete memoryless source, Ingber and Kochman (2011) and Kostina and Verd\'u
+(2012) established the single-dispersion normal approximation
 $R(n,D,\varepsilon)=R(D)+\sqrt{V(D)/n}\,\Phi^{-1}(1-\varepsilon)+o(n^{-1/2})$.
-For lossy source coding with decoder side information (Wyner--Ziv coding),
-Watanabe, Kuzuoka, and Tan proved fixed-test-channel second-order achievability
-bounds of the same Gaussian form, motivating the conjecture that every
-finite-alphabet Wyner--Ziv source $(P_{X,Y},d)$ at an interior distortion
-level~$D$ obeys a piecewise-Gaussian second-order expansion
-$\lim_{n\to\infty}\sqrt{n}\bigl(\RWZ(n,D,\varepsilon)-\RWZ(D)\bigr)
-=\sqrt{V(\varepsilon)}\,\Phi^{-1}(1-\varepsilon)$ with $V(\varepsilon)=V_{\min}$
-for $\varepsilon<\tfrac12$ and $V(\varepsilon)=V_{\max}$ for
-$\varepsilon\ge\tfrac12$. Recently, Li and Li (2025) introduced non-Gaussian
-type-deviation achievability bounds, and Zhou (2026) established the exact
-second-order asymptotics for discrete Wyner--Ziv coding via source-type-dependent
-test channels, showing that fixed-test-channel bounds are strictly suboptimal.
-Complementing that general theory, we make two distinct contributions:
-(i)~an entirely elementary, achievability-only, CLT-free and Berry--Esseen-free
-counterexample on a $4\times 3\times 3$ discrete memoryless source that refutes
-the piecewise-Gaussian dispersion conjecture at $\varepsilon=\tfrac12$
-(where $\Phi^{-1}(\tfrac12)=0$) using only golden-ratio Jensen/Gibbs duality,
+For Wyner--Ziv coding, by contrast, published second-order formulations are
+inherently multivariate or non-Gaussian: Watanabe, Kuzuoka, and Tan (2015)
+derived achievability bounds via a \emph{multivariate} Gaussian set
+$S(\mathsf{V},\varepsilon)$ (not a scalar $\sqrt{V}\,\Phi^{-1}(1-\varepsilon)$);
+Li and Li (Oct.~2025, arXiv:2510.20241) introduced a non-Gaussian
+type-deviation achievability bound (conjectured optimal in Remark~17); and
+Zhou (Oct.~2026, arXiv:2610.11998v1, an unrefereed preprint noting AI-assisted
+proofs in its acknowledgments) refuted Li--Li's Remark~17 and characterized the
+exact non-Gaussian second-order law under assumptions~(A1)--(A3) via a
+two-dimensional Gaussian CDF supremum over source-type-dependent test channels.
+Conditional on Zhou's converse, any scalar Gaussian law
+$\sqrt{V(\varepsilon)}\,\Phi^{-1}(1-\varepsilon)$ fails \emph{generically}
+(even for unique-test-channel sources, where $L^*(\tfrac12)>0$). Using the
+type-adaptive test-channel switching mechanism already introduced in Li--Li
+(2025) and Zhou (2026), we make two complementary contributions:
+(i)~an entirely elementary, unconditional, achievability-only, CLT-free and
+Berry--Esseen-free refutation on a $4\times 3\times 3$ discrete memoryless
+source lying outside Zhou's assumption~(A2) ($\kappa_W=0$), achieving a strictly
+\emph{negative} second-order rate at $\varepsilon=\tfrac12$ (where
+$\Phi^{-1}(\tfrac12)=0$)---refuting both the single-$V$ and $(V_{\min},V_{\max})$
+catalog forms simultaneously---using only golden-ratio Jensen/Gibbs duality,
 the exact scalar Mrs.~Gerber identity, probabilistic exact-radius sphere
 covering, random binning, Chebyshev's inequality, a three-line Wallis
 central-binomial induction, and a fourth-moment Paley--Zygmund inequality; and
 (ii)~the first kernel-verified Lean~4 disproof
-(\texttt{lean/InfoTheory/Solutions/NonAsymptoticLossyDispersion.lean},
-5,304~lines), checked against a SHA-256-locked catalog statement via
+(\nolinkurl{lean/InfoTheory/Solutions/NonAsymptoticLossyDispersion.lean},
+5,304~lines), checked against the SHA-256-locked catalog statement via
 \texttt{leanchecker} and \texttt{CheckSolution.lean} using only the three
 standard Lean axioms. We also present a sharper asymptotic and non-asymptotic
 analysis of the same $4\times 3\times 3$ source architecture at crossover
@@ -145,80 +157,134 @@ second-order asymptotics to multiterminal coding with side information,
 Tan and Kosut~\cite{TanKosut2014} established tight second-order regions for
 lossless Slepian--Wolf coding, and Watanabe, Kuzuoka, and
 Tan~\cite{WatanabeKuzuokaTan2015} proved non-asymptotic and second-order
-achievability bounds for Wyner--Ziv coding of the Gaussian form
-$\sqrt{V_{\WZ}(D)}\,\Phi^{-1}(1-\varepsilon)$ via random binning and
-channel-simulation techniques (matching the converse in special cases such as
-quadratic-Gaussian sources). When the optimal test channel $P_{U\mid X}$ in~\eqref{eq:rwz-def} is
-non-unique, fixing a single optimal test channel across all source sequences
-$x^n$ naturally suggests minimizing the conditional variance for
-$\varepsilon<\tfrac12$ (where $\Phi^{-1}(1-\varepsilon)>0$) and maximizing it
-for $\varepsilon>\tfrac12$ (where $\Phi^{-1}(1-\varepsilon)<0$). This led to
-the \emph{piecewise-Gaussian Wyner--Ziv dispersion conjecture}: for every
-finite-alphabet source $(P_{X,Y},d)$ and strictly interior distortion
-level~$D$, do there exist dispersion constants $0\le V_{\min}\le V_{\max}$ such
+achievability bounds (with no matching converse) for Wyner--Ziv and
+Wyner--Ahlswede--K\"orner coding via random binning and channel-simulation
+techniques. Crucially, Watanabe, Kuzuoka, and Tan~\cite{WatanabeKuzuokaTan2015}
+formulated their Wyner--Ziv second-order achievability region through a
+\emph{multivariate} Gaussian set
+$S(\mathsf{V},\varepsilon):=\{z\in\R^k:\Prob(Z\le z)\ge 1-\varepsilon\}$ (for
+a $k$-dimensional Gaussian vector $Z$), \emph{not} a scalar quantile
+$\sqrt{V}\,\Phi^{-1}(1-\varepsilon)$.
+
+In the formal open-problems catalog accompanying this repository
+(\nolinkurl{lean/InfoTheory/Problems/NonAsymptoticLossyDispersion.lean}),
+however, a scalar Gaussian closed form was proposed as a formal target:
+initially with a single constant $V$, and later modified (commit
+\texttt{0c19d64}) to a two-constant $(V_{\min},V_{\max})$ switch borrowed from
+channel coding with non-unique capacity-achieving inputs~\cite{PolyanskiyPoorVerdu2010}.
+Specifically, this \emph{piecewise-Gaussian catalog formulation} asks whether,
+for every finite-alphabet source $(P_{X,Y},d)$ and strictly interior distortion
+level~$D$, there exist dispersion constants $0\le V_{\min}\le V_{\max}$ such
 that for every $\varepsilon\in(0,1)$,
 \begin{equation}\label{eq:conjecture}
 \lim_{n\to\infty}\sqrt{n}\bigl(\RWZ(n,D,\varepsilon)-\RWZ(D)\bigr)
 \;=\;\begin{cases}
 \sqrt{V_{\min}}\,\Phi^{-1}(1-\varepsilon), & \varepsilon<\tfrac12,\\
-\sqrt{V_{\max}}\,\Phi^{-1}(1-\varepsilon), & \varepsilon\ge\tfrac12\;?
+\sqrt{V_{\max}}\,\Phi^{-1}(1-\varepsilon), & \varepsilon\ge\tfrac12.
 \end{cases}
 \end{equation}
-In particular,~\eqref{eq:conjecture} predicts that at $\varepsilon=\tfrac12$,
+We state explicitly that \textbf{neither the single-$V$ version nor the
+two-constant $(V_{\min},V_{\max})$ version~\eqref{eq:conjecture} was ever posed
+for Wyner--Ziv coding in the published literature}; both are catalog
+formulations. In particular, both versions predict that at $\varepsilon=\tfrac12$,
 the second-order coding rate must vanish identically:
 $\lim_{n\to\infty}\sqrt{n}\bigl(\RWZ(n,D,\tfrac12)-\RWZ(D)\bigr)=0$.
 
 \paragraph*{Overview in plain terms}
 At blocklength $n$, the best achievable rate typically exceeds the asymptotic
-limit $\RWZ(D)$ by a correction of order $1/\sqrt{n}$, and for many problems
-this correction is a Gaussian quantile $\sqrt{V}\,\Phi^{-1}(1-\varepsilon)$,
-which vanishes at $\varepsilon=\tfrac12$. We show that this fails for
-Wyner--Ziv coding. The key observation is that the encoder sees the source
-sequence before choosing how to encode it: on ``lucky'' source sequences it
-can use a cautious, low-variance coding mode, and on ``unlucky'' ones a
-risky, high-variance mode that sometimes succeeds thanks to favorable side
-information. Choosing the mode adaptively raises the success probability
-above $\tfrac12$ at rate $\RWZ(D)$, so the rate can be lowered by a constant
-times $1/\sqrt{n}$ while keeping the error probability at most $\tfrac12$.
-We build an explicit source with two such modes, prove the gain with
-elementary inequalities only (Chebyshev's inequality and a fourth-moment
+limit $\RWZ(D)$ by a correction of order $1/\sqrt{n}$, and for point-to-point
+problems this correction is a scalar Gaussian quantile
+$\sqrt{V}\,\Phi^{-1}(1-\varepsilon)$, which vanishes at $\varepsilon=\tfrac12$.
+A catalog formulation extended that scalar rule to Wyner--Ziv coding; we show
+unconditionally that it fails. The key observation---already central to the
+general theory of Li--Li~\cite{LiLi2025} and Zhou~\cite{Zhou2026}---is that
+the encoder sees the source sequence before choosing how to encode it: on
+``lucky'' source sequences it can use a cautious, low-variance coding mode, and
+on ``unlucky'' ones a risky, high-variance mode that sometimes succeeds thanks
+to favorable side information. Choosing the mode adaptively raises the success
+probability above $\tfrac12$ at rate $\RWZ(D)$, so the rate can be lowered by a
+constant times $1/\sqrt{n}$ while keeping the error probability at most
+$\tfrac12$. We build an explicit source with two such modes, prove the gain
+with elementary inequalities only (Chebyshev's inequality and a fourth-moment
 Paley--Zygmund bound in place of the CLT), and machine-check the argument in
 Lean~4. Throughout, $\Phi$ is the standard normal cumulative distribution
 function, $\varepsilon$ is the allowed excess-distortion probability, and
 ``Mode~A/Mode~B'' refer to the two coding modes of Section~\ref{subsec:intuition}.
 
-\subsection{Literature Context and Precise Scope of Our Contribution}\label{subsec:related}
+\subsection{Literature Provenance and Precise Scope of Our Contribution}\label{subsec:related}
 
-To position our contribution with complete historical and technical precision:
+To position our contribution with complete historical and technical precision
+(incorporating the independent provenance audit in
+\nolinkurl{attempts/non-asymptotic-lossy-dispersion/2026-11-28-claude-opus-5-5-provenance-audit.md}):
 \begin{itemize}
-\item \emph{Recent resolution of exact discrete Wyner--Ziv second-order
-asymptotics:} Two landmark preprints have transformed the understanding of
-discrete Wyner--Ziv second-order asymptotics beyond the fixed-test-channel
-paradigm of~\cite{WatanabeKuzuokaTan2015}. First, Xiang~Li and Cheuk~Ting~Li
-(October~2025, \cite{LiLi2025}) introduced a \emph{type deviation convergence}
-framework yielding non-Gaussian second-order achievability bounds that strictly
-improve upon~\cite{WatanabeKuzuokaTan2015} for Wyner--Ziv, Heegard--Berger, and
-Gel'fand--Pinsker coding. Second, Lin~Zhou (October~2026, \cite{Zhou2026})
-resolved the exact second-order asymptotics of the discrete Wyner--Ziv problem
-by pairing a matching converse (via posterior decomposition, concentration, and
-martingale conditional Gaussian approximation) with a refined achievability
-bound whose test channel depends on the empirical type of the observed source
-sequence $X^n$, and demonstrated on a quaternary source that fixed-test-channel
-bounds are strictly suboptimal.
-\item \emph{What is new in this paper:} We do \emph{not} claim priority for the
-general discovery that discrete Wyner--Ziv second-order asymptotics requires
-source-type-dependent test channels or beats fixed-test-channel Gaussian
-bounds. Rather, our contribution is twofold:
+\item \emph{Published and preprint literature on Wyner--Ziv second-order
+asymptotics:}
+  \begin{enumerate}
+  \item \emph{Point-to-point only:} Ingber and Kochman~\cite{IngberKochman2011}
+    and Kostina and Verd\'u~\cite{KostinaVerdu2012} establish the scalar
+    dispersion law~\eqref{eq:p2p-dispersion} for point-to-point lossy coding
+    only (no side information).
+  \item \emph{Multivariate achievability:} Watanabe, Kuzuoka, and
+    Tan~\cite{WatanabeKuzuokaTan2015} prove achievability bounds only, expressed
+    through a \emph{multivariate} Gaussian set $S(\mathsf{V},\varepsilon)$
+    rather than a scalar $\sqrt{V}\,\Phi^{-1}(1-\varepsilon)$.
+  \item \emph{Non-Gaussian type-deviation achievability:} Xiang~Li and
+    Cheuk~Ting~Li (October~2025, \cite{LiLi2025}) introduce a \emph{type
+    deviation convergence} framework yielding a non-Gaussian second-order
+    achievability bound (Theorem~15) that strictly improves
+    upon~\cite{WatanabeKuzuokaTan2015} for Wyner--Ziv, Heegard--Berger, and
+    Gel'fand--Pinsker coding, and conjecture in Remark~17 that their bound is
+    optimal.
+  \item \emph{Claimed exact non-Gaussian law:} Lin~Zhou (October~2026,
+    \cite{Zhou2026}---an \emph{unrefereed} preprint whose acknowledgments note
+    that parts of its proofs were AI-assisted) refutes Li--Li's Remark~17
+    conjecture (Lemma~2) and characterizes the exact second-order rate under
+    assumptions~(A1) full-support marginals $P_X,P_Y$, (A2) positive overlap
+    $\kappa_W:=\min_{x,x'}\sum_y P_{Y\mid X}(y\mid x)P_{Y\mid X}(y\mid x')>0$,
+    and (A3) interior distortion $D_{\min}<D<D_0$. In~\cite[Cor.~1]{Zhou2026},
+    $L^*_{\WZ}(D,\varepsilon)=L^*(\varepsilon):=\inf\{L:F^*(L)\ge 1-\varepsilon\}$,
+    where
+    $F^*(L)=\E\bigl[\sup_{(P,t)\in\mathcal{P}^*(D)\times\R}\Phi_{\Sigma(P)}(L-\Lambda-\lambda^* t,\,t)\bigr]$
+    involves a \emph{two-dimensional} Gaussian CDF $\Phi_{\Sigma(P)}$ coupling
+    rate and distortion events.
+  \end{enumerate}
+\item \emph{Generic failure (conditional on~\cite{Zhou2026}) vs.\ our
+unconditional negative-sign refutation:} Conditional on Zhou's unrefereed
+converse~\cite[Thm.~1, Cor.~1]{Zhou2026}, the scalar catalog
+form~\eqref{eq:conjecture} fails \emph{generically}, even for sources with a
+\emph{unique} optimal test channel and nondegenerate rate-distortion covariance
+$\Sigma\succ 0$: if $(J_1,J_2)\sim\mathcal{N}(0,\Sigma)$ and
+$s^2=\Var(J_1+\lambda^* J_2)$, then the strict event inclusion
+$\{J_1\le a-\lambda^* t,\,J_2\le t\}\subset\{J_1+\lambda^* J_2\le a\}$ yields
+$\sup_t\Phi_{\Sigma}(a-\lambda^* t,t)<\Phi(a/s)$, hence
+$F^*(0)<\E[\Phi(-\Lambda/s)]=\tfrac12$ and therefore $L^*(\tfrac12)>0$ (the
+scalar Gaussian law is recovered only in degenerate cases where $J_2\equiv 0$,
+corresponding to Li--Li's $\sigma_{D_Y}=0$ regime). Likewise, Zhou's Table~I
+ratios $L^*(\varepsilon)/\Phi^{-1}(1-\varepsilon)$ are already non-constant
+across $\varepsilon\in\{0.05,0.10,0.20\}$. By contrast, our construction
+provides an \textbf{unconditional, achievability-only, CLT-free} refutation in
+the \emph{opposite} sign direction---proving a strictly \emph{negative}
+second-order rate at $\varepsilon=\tfrac12$---on an interior $4\times 3\times 3$
+source with $\kappa_W=0$ (outside Zhou's assumption~(A2)), while refuting both
+the original single-$V$ and two-constant $(V_{\min},V_{\max})$ catalog forms
+simultaneously.
+\item \emph{Prior art credit and precise scope of what is new:} We do
+\emph{not} claim priority for the type-adaptive test-channel switching
+mechanism (already introduced in~\cite{LiLi2025,Zhou2026}) or for the general
+fact that discrete Wyner--Ziv second-order asymptotics is non-Gaussian; indeed,
+the $S=1$ branch of our source reuses the binary-symmetric Wyner--Ziv tangent
+construction of Zhou's quaternary example (with Choice~II's $p=0.40$ matching
+Zhou's $p=2/5$). Rather, our contribution is twofold:
 \begin{enumerate}
-\item \emph{An elementary, achievability-only, CLT-free and Berry--Esseen-free
-refutation of~\eqref{eq:conjecture}:} We construct an explicit $4\times 3\times 3$
-discrete memoryless source $(P,d)$ and interior threshold $D$ for which a
-two-mode type-adaptive code beats $\RWZ(D)$ by $\Omega(n^{-1/2})$ at
-$\varepsilon=\tfrac12$. Crucially, the disproof requires \emph{no second-order
-converse}, \emph{no central limit theorem}, and \emph{no Berry--Esseen
-theorem}: every probabilistic step reduces to Chebyshev's inequality, a
-three-line Wallis induction for $\binom{n}{k}/2^n\le 1/\sqrt{n}$, and a
-self-contained fourth-moment Paley--Zygmund inequality.
+\item \emph{An unconditional, achievability-only, CLT-free and Berry--Esseen-free
+negative-rate witness at $\varepsilon=\tfrac12$:} On an explicit
+$4\times 3\times 3$ discrete memoryless source $(P,d)$ outside Zhou's
+assumption~(A2) ($\kappa_W=0$), a two-mode type-adaptive code beats $\RWZ(D)$
+by $\Omega(n^{-1/2})$ at $\varepsilon=\tfrac12$. Crucially, the proof requires
+\emph{no second-order converse}, \emph{no central limit theorem}, and \emph{no
+Berry--Esseen theorem}: every probabilistic step reduces to Chebyshev's
+inequality, a three-line Wallis induction for $\binom{n}{k}/2^n\le 1/\sqrt{n}$,
+and a self-contained fourth-moment Paley--Zygmund inequality.
 \item \emph{The first kernel-verified Lean~4 disproof:} We formalize the
 entire CLT-free refutation in Lean~4.36.0~\cite{deMouraUllrich2021} with
 Mathlib~\cite{mathlib2020} (5,304~lines), refuting the frozen catalog statement
@@ -320,11 +386,12 @@ source $(P^{(p_0)},d^{(p_0,C_0)})$ defined in Section~\ref{sec:defs}:
 The proof uses no central limit theorem and no Berry--Esseen bound.
 \end{theorem}
 
-\begin{corollary}[Refutation of Conjecture~\eqref{eq:conjecture}]\label{cor:disproof}
-The piecewise-Gaussian Wyner--Ziv second-order dispersion
-conjecture~\eqref{eq:conjecture} is false: for the finite-alphabet source
-$(P^{(p_0)},d^{(p_0,C_0)})$ and interior distortion threshold $D_0$ of
-Theorem~\ref{thm:clt-free}, $\Phi^{-1}(1-\tfrac12)=0$ whereas
+\begin{corollary}[Refutation of the Piecewise-Gaussian Catalog Form~\eqref{eq:conjecture}]\label{cor:disproof}
+Both the two-constant piecewise-Gaussian catalog formulation~\eqref{eq:conjecture}
+and its single-dispersion specialization ($V_{\min}=V_{\max}=V$) are false:
+for the finite-alphabet source $(P^{(p_0)},d^{(p_0,C_0)})$ and interior
+distortion threshold $D_0$ of Theorem~\ref{thm:clt-free},
+$\Phi^{-1}(1-\tfrac12)=0$ whereas
 \[
 \limsup_{n\to\infty}\sqrt{n}\Bigl(\RWZ\!\left(n,D_0,\tfrac12\right)-\RWZ(D_0)\Bigr)
 \;\le\;-\frac{\tau}{400}\;<\;0.
@@ -1295,8 +1362,8 @@ Mathlib~\cite{mathlib2020}.
 
 In the SHA-256-locked catalog module
 \begin{center}\small\nolinkurl{lean/InfoTheory/Problems/NonAsymptoticLossyDispersion.lean}\end{center}
-the piecewise-Gaussian dispersion conjecture~\eqref{eq:conjecture} is
-formalized verbatim as:
+the catalog's piecewise-Gaussian dispersion formulation~\eqref{eq:conjecture}
+is formalized verbatim as:
 \begin{quote}\footnotesize\ttfamily
 def Statement : Prop :=\\
 \hspace*{1em}$\forall$ (kX kY kXh : $\N$), 0 < kX $\to$ 0 < kY $\to$ 0 < kXh $\to$\\
@@ -1442,19 +1509,27 @@ given $X^n$) completely eliminates this simultaneous-noise penalty: Mode~A has
 $\sigma_R=0$ and Mode~B has $\sigma_D=0$.
 \end{enumerate}
 
-\paragraph{Relation to exact second-order characterization and future
-formalization}
-In Zhou's exact second-order theorem for discrete Wyner--Ziv
-coding~\cite{Zhou2026}, the achievable second-order rate maximizes the
-conditional success probability pointwise over source-type-dependent test
-channels before averaging over the Gaussian type deviation $G$. Our
-$4\times 3\times 3$ source realizes this variational principle in its purest
-two-mode form, while our CLT-free witness ($\gamma=10^{-5}$) shows that even
-the qualitative refutation of the piecewise-Gaussian dispersion law can be
-established entirely by elementary finite-sample inequalities. Formalizing the
-full exact second-order characterization of~\cite{Zhou2026}---including its
-posterior-decomposition converse---in Lean~4 is a compelling next challenge for
-formalized network information theory.
+\paragraph{Provenance, relation to exact second-order characterization, and
+future directions}
+As emphasized in Section~\ref{subsec:related}, the scalar piecewise-Gaussian
+law~\eqref{eq:conjecture} (and its earlier single-$V$ variant) is a catalog
+formulation never posed for Wyner--Ziv coding in the published literature;
+conditional on Zhou's unrefereed converse~\cite{Zhou2026}, it fails generically
+even for unique-test-channel sources (with $L^*(\tfrac12)>0$). In Zhou's
+exact second-order characterization under assumptions~(A1)--(A3)~\cite{Zhou2026},
+the achievable second-order rate maximizes a two-dimensional Gaussian CDF
+pointwise over source-type-dependent test channels before averaging over the
+Gaussian type deviation $G$. Our $4\times 3\times 3$ source realizes
+type-adaptive switching in its purest two-mode form, giving an unconditional,
+achievability-only, CLT-free proof of a strictly \emph{negative} second-order
+rate at $\varepsilon=\tfrac12$ on a source with $\kappa_W=0$ (outside Zhou's
+assumption~(A2)). Three natural open directions follow: (i)~extending Zhou's
+characterization beyond assumption~(A2)---for which our $4\times 3\times 3$
+source is a concrete test case whose exact $L^*(\tfrac12)$ remains unknown;
+(ii)~determining third-order terms and the quadratic-Gaussian Wyner--Ziv
+second-order law~\cite[Sec.~VI]{Zhou2026}; and (iii)~formalizing the exact
+non-Gaussian second-order characterization of~\cite{Zhou2026} (including its
+posterior-decomposition converse) in Lean~4.
 
 \section*{Contribution and AI-Use Statement}
 
@@ -1462,20 +1537,25 @@ In accordance with IEEE policy on AI-generated content:
 \paragraph{Generation and formalization} The $4\times 3\times 3$ coupled
 counterexample, the sharper asymptotic and non-asymptotic analyses at $p=0.40$,
 the CLT-free proof architecture at $\gamma=10^{-5}$, the 5,304-line Lean~4
-disproof, and this manuscript were generated with an AI system (Gemini~4 Neon,
+disproof, and this manuscript were generated by an AI system (Gemini~4 Neon,
 Google DeepMind) operating on a public open-problems repository.
 \paragraph{Verification and audit} The Lean~4 disproof was mechanically
 verified by the Lean~4.36.0 kernel via \texttt{leanchecker} and
-\texttt{CheckSolution.lean} (\texttt{trustLevel := 0}) against the
-SHA-256-locked statement catalog. The mathematical proofs, numerical
-verification script, and literature citations were independently audited by a
-fresh-context AI referee instance.
-\paragraph{Human responsibility} The human maintainer supervised the work,
-maintained the frozen statement catalog and verification harness, reviewed the
-mathematics, and takes responsibility for the manuscript. Readers are invited
-to inspect the self-contained proofs in
-Sections~\ref{sec:single-letter}--\ref{sec:achievability} directly and to
-re-run the public Lean~4 verification script.
+\texttt{CheckSolution.lean} (\texttt{trustLevel := 0}, standard axioms only)
+against the SHA-256-locked catalog statement. An initial referee pass on the
+attempt write-up was performed by an instance of the same model (Gemini~4 Neon);
+subsequently, an independent provenance and numerical-constant audit was
+conducted by Claude Opus~5.5 (audit file
+\nolinkurl{2026-11-28-claude-opus-5-5-provenance-audit.md} and script
+\nolinkurl{audit_wz_constants.py} in
+\nolinkurl{attempts/non-asymptotic-lossy-dispersion/}), confirming that
+\eqref{eq:conjecture} is a catalog formulation never posed in the published
+literature and independently reproducing the key single-letter and asymptotic
+constants.
+\paragraph{Human review status} This manuscript has \emph{not} yet undergone
+human expert peer review. Readers are invited to inspect the self-contained
+proofs in Sections~\ref{sec:single-letter}--\ref{sec:achievability} directly
+and to re-run the public Lean~4 kernel verification script.
 
 \bibliographystyle{IEEEtran}
 \bibliography{references}
