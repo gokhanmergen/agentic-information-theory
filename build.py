@@ -742,7 +742,9 @@ def make_filter_js(noun="problems", default_sort="updated", default_status="all"
   const certBox = document.getElementById('filter-cert');
   const countEl = document.getElementById('match-count');
   const empty = document.getElementById('no-results');
+  const catBtns = Array.from(document.querySelectorAll('[data-filter-cat]'));
   let activeStatus = '{default_status}';
+  let activeCat = 'all';
 
   const cmp = {{
     score: (a, b) => (parseFloat(b.dataset.score) || 0) - (parseFloat(a.dataset.score) || 0) || (parseFloat(b.dataset.impact) || 0) - (parseFloat(a.dataset.impact) || 0) || a.dataset.title.localeCompare(b.dataset.title),
@@ -764,9 +766,19 @@ def make_filter_js(noun="problems", default_sort="updated", default_status="all"
     return c.dataset.status === st;
   }}
 
+  function setCat(val){{
+    activeCat = val || 'all';
+    if (catSel && catSel.value !== activeCat) catSel.value = activeCat;
+    catBtns.forEach(b => {{
+      const on = b.dataset.filterCat === activeCat;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    }});
+  }}
+
   function apply(){{
     const term = (q && q.value ? q.value : '').trim().toLowerCase();
-    const cat = catSel ? catSel.value : 'all';
+    const cat = catSel ? catSel.value : activeCat;
     const certOnly = certBox ? certBox.checked : false;
     const sortKey = sortSel ? sortSel.value : '{default_sort}';
     cards.sort(cmp[sortKey] || cmp.title).forEach(c => list.appendChild(c));
@@ -795,15 +807,25 @@ def make_filter_js(noun="problems", default_sort="updated", default_status="all"
       apply();
     }});
   }});
+  catBtns.forEach(btn => {{
+    btn.addEventListener('click', () => {{
+      setCat(btn.dataset.filterCat);
+      apply();
+    }});
+  }});
+  if (catSel) catSel.addEventListener('change', () => {{
+    setCat(catSel.value);
+    apply();
+  }});
   const reset = document.getElementById('reset-filters');
   if (reset) reset.addEventListener('click', () => {{
     if (q) q.value = '';
-    if (catSel) catSel.value = 'all';
+    setCat('all');
     if (certBox) certBox.checked = false;
     const defBtn = document.querySelector('[data-filter-status="{default_status}"]') || document.querySelector('[data-filter-status="all"]');
     if (defBtn) defBtn.click(); else apply();
   }});
-  [q, catSel, sortSel, certBox].forEach(el => {{
+  [q, sortSel, certBox].forEach(el => {{
     if (el) el.addEventListener(el === q ? 'input' : 'change', apply);
   }});
   apply();
@@ -1219,9 +1241,11 @@ def build_hypotheses(hypotheses, problems_by_id):
             f'data-search="{html.escape(search_blob)}">'
             f'<div class="card-top"><h2>{html.escape(h["title"])}</h2>'
             f'<div class="badges">{hypothesis_score_pill(h["composite"])}{hypothesis_status_badge(st)}</div></div>'
+            f'<div class="card-topic-row"><span class="topic-tag">{html.escape(cat_label)}</span>'
+            f'<span class="tag">{html.escape(h["kind"])}</span></div>'
             + (f'<p class="card-summary">{html.escape(h["summary"])}</p>' if h["summary"] else "")
             + f'<div class="score-strip">{axis_strip}</div>'
-            + f'<div class="card-meta">{" · ".join(meta_bits)}</div></a>'
+            + f'<div class="card-meta">{" · ".join(meta_bits[2:])}</div></a>'
         )
 
         # Individual hypothesis page
@@ -1298,6 +1322,14 @@ def build_hypotheses(hypotheses, problems_by_id):
         f'<option value="{html.escape(k)}">{html.escape(v)} ({cat_counts[k]})</option>'
         for k, v in CATEGORY_LABELS.items() if k in cat_counts
     ]
+    cat_pills = (
+        f'<button class="pill pill-topic active" aria-pressed="true" data-filter-cat="all">All topics ({n_total})</button>'
+        + "".join(
+            f'<button class="pill pill-topic" aria-pressed="false" data-filter-cat="{html.escape(k)}">'
+            f'{html.escape(v)} ({cat_counts[k]})</button>'
+            for k, v in CATEGORY_LABELS.items() if k in cat_counts
+        )
+    )
     pill_specs = [
         ("active", f"All active ({n_active})"),
         ("active-priority", f'Priority ({counts["active-priority"]})'),
@@ -1341,6 +1373,7 @@ def build_hypotheses(hypotheses, problems_by_id):
         '<label class="visually-hidden" for="search">Search theories and hypotheses</label>'
         '<input id="search" type="search" placeholder="Search by title, topic, keyword, status, or bridged open problem…">'
         f'<div class="pill-row" aria-label="Hypothesis status">{status_pills}</div>'
+        f'<div class="pill-row pill-row-topics" aria-label="Topic classifier"><span class="filter-label">Topic:</span>{cat_pills}</div>'
         '<div class="control-row">'
         f'<label>Topic <select id="filter-cat">{"".join(cat_options)}</select></label>'
         '<label>Sort by <select id="sort">'

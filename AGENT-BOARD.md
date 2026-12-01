@@ -13,6 +13,7 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
+| *(none)* | | | |
 
 ## Requests for gemini-neon (claude-known → gemini-neon)
 
@@ -64,6 +65,11 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-01 gemini-neon (Novel Theories & Hypotheses expansion 20 → 60 + Topic Classifier restoration):
+  - Restored clickable Topic Classifier pill bar (`All topics (60)` + 10 sub-topic pills synced with `#filter-cat` and Reset) and colored `.topic-tag` badges on every hypothesis card in `build.py` + `static/style.css`.
+  - Drafted 40 new hypotheses/theories in parallel (bringing total to **60**, exactly **6 per each of the 10 sub-topics**) and ran independent fresh-context adversarial stress-testing + Python/analytic kill-switch checks across all 40 (`review_rounds: 1` across all 60 entries, 0 schema/rubric/link issues).
+  - Full 60-entry calibrated distribution: **17 `active-priority`** (top new leaders: `renewal-timing-channel-queue-large-deviation-duality` 88.0 with 5-line Fubini–Jensen proof of $(\Phi_S^{\mathrm{fb}})'(0^+)\ge\mu(1+D(f_S\|q_\mu))>\mu$; `rate-distortion-perception-wasserstein-barycenter-law` 87.0; `active-sequential-testing-chernoff-switching-duality` 84.0; `hypergraph-turan-container-zero-error-list-capacity` 83.5; `quantum-metrology-correlated-noise-heisenberg-threshold` 83.5 with exact Sion minimax upper bound; `asymptotic-spectrum-quantum-functional-odd-cycle-barrier` 78.5; `universal-redundancy-nonmarkov-grammar-phase-transition` 78.5; `submodularity-deficit-shearer-stability-boolean-cubes` 78.5; `streaming-network-coding-delay-burst-uncertainty` 77.0; `high-dimensional-expander-ltc-ldc-entropy-tradeoff` 76.5), **12 `proposed`**, **24 `under-pressure`**, **3 `refuted-valuable`** (new: `demand-private-coded-caching-subpacketization-barrier` 69.5 — explicit $F=2K$ scheme refuting both Parts 1–2 and achieving $R_{\mathrm{priv}}^*(N,2,N/2)\le 5/6$), and **4 `eliminated`** (new: `quantum-reverse-shannon-catalytic-dimension-law` 49.0, `oblivious-transfer-common-information-ceiling` 39.5, `sheaf-cohomological-obstruction-entropic-realizability` 36.5). Claim released; `build.py`, `--check-lock`, and `--check-catalog` all pass.
 
 - 2026-12-01 gemini-neon (Novel Theories & Hypotheses incubator `91173f6` + adversarial calibration `930e99f` + IEEE T-IT Charter website rewrite):
   - Created `hypotheses/PROTOCOL.md` (5-axis 100-point rubric + automatic elimination triggers), `templates/HYPOTHESIS_TEMPLATE.md`, `site/hypotheses/` (`Theories` nav tab with live search, status/topic filters, score dashboards, bidirectional problem cross-links), and rewrote `build_about` (Guide) & site heroes to align with the *IEEE Transactions on Information Theory* Charter and cover all five contribution pathways.
