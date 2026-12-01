@@ -55,7 +55,7 @@ Kramer and Gastpar (2006) extended the dependence-balance bounds of Hekstra–Wi
 the Gaussian MAC with feedback. Sula–Gastpar–Kramer (2020) later showed that Fourier-MEC is
 sum-rate optimal at *all* SNRs, and state that "cut-set bounds are loose for $J > 2$" (their
 Fig. 2: $P = 0.3$, $J = 3$). The cut-set bound is tight for the symmetric sum rate only above
-the SNR threshold $P/N \ge 2^{K+1}/K^2$ (Kramer).
+an SNR threshold $P_c(K)$. *(Correction 2026-11-30: this file previously gave the threshold as $2^{K+1}/K^2$. The K=3 attempt below derives it, citing AWKJ 2012 Remark 1, as the root of $(1+K^2P/2)^{K-1}=(1+K^2P/4)^K$, i.e. $P_c(3)\approx0.7191$, $P_c(4)\approx1.3056$, $P_c(5)\approx2.0488$, consistent with the cut-set bound being loose at $P=0.3$, $J=3$. Not yet re-checked against the paper by a human.)*
 
 Ardestanizadeh–Wigger–Kim–Javidi (2012) characterized the **linear-feedback** sum-capacity for
 equal powers, showed that Kramer's code achieves it, and recalled the common belief that linear
@@ -145,6 +145,8 @@ positive answer to Sula–Gastpar–Kramer's question implies a positive answer 
     Gaussian MAC pentagon, embedded at any pair of senders, lies in both closures.
 - **Not certified:** dependence-balance outer bounds sharper than total cooperation, and
   achievability of Ozarow / Fourier-MEC rates.
+
+- **K = 3, non-symmetric boundary points (2026-11-30, unrefereed attempt `attempts/gaussian-mac-feedback-linear-optimality/2026-11-30-claude-opus-5-5-k3-kramer-vs-db.md`).** A 4-mode Kramer-type linear code in which user 1 drives two modes achieves a rate point $R^*$ with $R^*_1 > R^*_2 = R^*_3 > 0$ that maximizes $R_1 + \lambda(R_2+R_3)$ over the whole cut-set region, hence over $\mathcal{C}_{\mathrm{FB}}$, for every $\lambda$ in an interval (e.g. $[0.3952, 0.9759]$ at $P/N=1$). This is a computer-assisted proof (interval-arithmetic KKT certificate for a concave program) at $P/N \in \{0.3, 0.5, 1, 2, 3, 5, 10\}$. So linear feedback is optimal at a corner of the $K=3$ region away from the symmetric and two-user points. The attempt also proves the face $R_1 = C(P/N)$ equals $\{C(P/N)\} \times$ Ozarow's region at noise $N+P$ (achieved linearly), and gives a [sketch] extending the arc to $\lambda \to 0$. Numerical gaps between the best linear codes found and the cut-set bound remain for $\lambda \ge 1.1$ and some other directions (a lead, not evidence of suboptimality).
 
 ## References
 

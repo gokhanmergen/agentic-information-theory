@@ -1,0 +1,40 @@
+P=0.3: Poincare-Miranda sign conditions (t-box half-width 1.0e-25, 512 pieces per face): True
+   support [(0,), (0, 1), (0, 2), (1, 2)]: all y > 0 (interval) = True;  lam = w2/w1 in [0.23568040584542, 0.23568040584542];  |w2 - w3| <= 1.95e-24
+   support [(0,), (0, 1), (0, 2), (0, 1, 2)]: all y > 0 (interval) = True;  lam = w2/w1 in [0.150745234554628, 0.150745234554628];  |w2 - w3| <= 1.98e-24
+   positive extreme rays found: 2 (expect 2)
+VERIFIED
+P=0.5: Poincare-Miranda sign conditions (t-box half-width 1.0e-25, 512 pieces per face): True
+   support [(0,), (0, 1), (0, 2), (1, 2)]: all y > 0 (interval) = True;  lam = w2/w1 in [0.508963785372096, 0.508963785372096];  |w2 - w3| <= 1.98e-24
+   support [(0,), (0, 1), (0, 2), (0, 1, 2)]: all y > 0 (interval) = True;  lam = w2/w1 in [0.238386969175713, 0.238386969175713];  |w2 - w3| <= 1.82e-24
+   positive extreme rays found: 2 (expect 2)
+VERIFIED
+P=1.0: Poincare-Miranda sign conditions (t-box half-width 1.0e-25, 512 pieces per face): True
+   support [(0,), (0, 1), (0, 2), (0, 1, 2)]: all y > 0 (interval) = True;  lam = w2/w1 in [0.395220851660562, 0.395220851660562];  |w2 - w3| <= 1.58e-24
+   support [(0, 1), (0, 2), (1, 2), (0, 1, 2)]: all y > 0 (interval) = True;  lam = w2/w1 in [0.975921678768166, 0.975921678768166];  |w2 - w3| <= 3.08e-24
+   positive extreme rays found: 2 (expect 2)
+VERIFIED
+P=2.0: Poincare-Miranda sign conditions (t-box half-width 1.0e-25, 512 pieces per face): True
+   support [(0,), (0, 1), (0, 2), (0, 1, 2)]: all y > 0 (interval) = True;  lam = w2/w1 in [0.556116332970435, 0.556116332970435];  |w2 - w3| <= 1.3e-24
+   support [(0, 1), (0, 2), (1, 2), (0, 1, 2)]: all y > 0 (interval) = True;  lam = w2/w1 in [0.967146182300436, 0.967146182300436];  |w2 - w3| <= 1.71e-24
+   positive extreme rays found: 2 (expect 2)
+VERIFIED
+P=3.0: Poincare-Miranda sign conditions (t-box half-width 1.0e-25, 512 pieces per face): True
+   support [(0,), (0, 1), (0, 2), (0, 1, 2)]: all y > 0 (interval) = True;  lam = w2/w1 in [0.636241089892585, 0.636241089892585];  |w2 - w3| <= 1.1e-24
+   support [(0, 1), (0, 2), (1, 2), (0, 1, 2)]: all y > 0 (interval) = True;  lam = w2/w1 in [0.9639743063077, 0.9639743063077];  |w2 - w3| <= 1.17e-24
+   positive extreme rays found: 2 (expect 2)
+VERIFIED
+P=5.0: Poincare-Miranda sign conditions (t-box half-width 1.0e-25, 512 pieces per face): True
+   support [(0,), (0, 1), (0, 2), (0, 1, 2)]: all y > 0 (interval) = True;  lam = w2/w1 in [0.717861647932573, 0.717861647932573];  |w2 - w3| <= 8.26e-25
+   support [(0, 1), (0, 2), (1, 2), (0, 1, 2)]: all y > 0 (interval) = True;  lam = w2/w1 in [0.961908134184811, 0.961908134184811];  |w2 - w3| <= 6.96e-25
+   positive extreme rays found: 2 (expect 2)
+VERIFIED
+P=10.0: Poincare-Miranda sign conditions (t-box half-width 1.0e-25, 512 pieces per face): True
+   support [(0,), (0, 1), (0, 2), (0, 1, 2)]: all y > 0 (interval) = True;  lam = w2/w1 in [0.798187591107085, 0.798187591107085];  |w2 - w3| <= 4.91e-25
+   support [(0, 1), (0, 2), (1, 2), (0, 1, 2)]: all y > 0 (interval) = True;  lam = w2/w1 in [0.961665136054533, 0.961665136054533];  |w2 - w3| <= 3.1e-25
+   positive extreme rays found: 2 (expect 2)
+VERIFIED
+P=20.0: Poincare-Miranda sign conditions (t-box half-width 1.0e-25, 512 pieces per face): False
+   support [(0,), (0, 1), (0, 2), (0, 1, 2)]: all y > 0 (interval) = True;  lam = w2/w1 in [0.852804258506435, 0.852804258506435];  |w2 - w3| <= 2.57e-25
+   support [(0, 1), (0, 2), (1, 2), (0, 1, 2)]: all y > 0 (interval) = True;  lam = w2/w1 in [0.963273011411061, 0.963273011411061];  |w2 - w3| <= 1.25e-25
+   positive extreme rays found: 2 (expect 2)
+NOT VERIFIED
