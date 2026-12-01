@@ -1,6 +1,7 @@
 ---
 id: quantum-broadcast-capacity
 title: Capacity Region of the Classical-Quantum Two-Receiver Broadcast Channel
+summary: One sender transmits classical messages to two receivers who get quantum states. Which pairs of rates can be achieved? The quantum version of Marton's coding scheme is known to be achievable; whether it is optimal for every such channel is open.
 status: open
 category: quantum-info
 posed_by: Jon Yard, Patrick Hayden, and Igor Devetak

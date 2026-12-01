@@ -1,6 +1,7 @@
 ---
 id: hypercontractivity-ribbon-discrete
 title: Computable Characterization and Two-Valued Extremizers of the Discrete Hypercontractivity Ribbon
+summary: Hypercontractivity measures how correlated two random variables are through the norm inequalities they satisfy. Is there a computable description of this set for discrete sources? For the q-ary symmetric channel, a Lean proof shows two-valued test functions suffice; the general question remains open.
 status: partially-solved
 category: statistical-info-theory
 posed_by: Venkat Anantharam, Amin Gohari, Sudeep Kamath, and Chandra Nair

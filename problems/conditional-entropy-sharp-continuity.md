@@ -1,6 +1,7 @@
 ---
 id: conditional-entropy-sharp-continuity
 title: Sharp Uniform Continuity Bounds for Conditional Entropy
+summary: If two probability distributions or quantum states are close, how far apart can their conditional entropies be? The classical sharp bound is known; the quantum one is claimed in a 2026 unrefereed preprint, now formalized in Lean. Sharp bounds for mutual information remain open.
 status: partially-solved
 formal_status: proved
 formal_status_note: "Lean PROOF of the frozen Statement (Solutions/ConditionalEntropySharpContinuity.lean; verify_proof OK on main 2026-11-28, re-run independently by the orchestrating session; standard axioms only). It formalizes Thm 1.1 of Berta–Costa Rico–Kossmann–Lami–Zeiss (arXiv:2607.24687v2, unrefereed), with δ = ε, and also proves the data-processing inequality under Tr_A that the paper takes from the literature. Not human-reviewed. The MI/CMI subproblem is still open."

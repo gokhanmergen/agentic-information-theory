@@ -1,6 +1,7 @@
 ---
 id: shannon-capacity-c7
 title: The Shannon Capacity of the 7-Cycle
+summary: The Shannon capacity of a graph measures how many messages can be sent with zero error over a channel whose confusable symbols are joined by edges. For the 7-cycle it is only known to lie between about 3.2588 and 3.3177.
 status: open
 category: zero-error
 posed_by: Claude Shannon

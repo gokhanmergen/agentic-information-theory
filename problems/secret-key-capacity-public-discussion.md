@@ -1,6 +1,7 @@
 ---
 id: secret-key-capacity-public-discussion
 title: Single-Letter Characterization of Secret Key Capacity with Unlimited Public Discussion
+summary: Alice and Bob observe correlated random data that an eavesdropper partly sees, and may talk freely over a public channel. How fast can they generate a shared secret key? No computable formula is known; the Gohari–Anantharam upper bound might be exact.
 status: open
 category: security-privacy
 posed_by: Ueli M. Maurer; Rudolf Ahlswede and Imre Csiszár

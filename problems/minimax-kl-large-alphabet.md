@@ -1,6 +1,7 @@
 ---
 id: minimax-kl-large-alphabet
 title: Exact Leading Constant of Minimax KL Risk for Large-Alphabet Distribution Estimation
+summary: Estimate a distribution over k symbols from n samples, with error measured by KL divergence. What is the exact worst-case risk when k and n grow proportionally? In particular, do simple add-constant estimators stay optimal, or do estimators using finer count information do strictly better?
 status: open
 category: statistical-info-theory
 posed_by: Dietrich Braess and Thomas Sauer; Sudeep Kamath, Alon Orlitsky, Dheeraj Pichapati, and Ananda Theertha Suresh

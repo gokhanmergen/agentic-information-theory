@@ -1,6 +1,7 @@
 ---
 id: discrete-entropy-power-inequality
 title: Discrete Entropy Power Inequality on the Integers
+summary: Tao conjectured that for integer-valued random variables with large entropy, sums of independent copies gain entropy at least as fast as in the continuous Gaussian case, up to a vanishing error. Tao proved it for two copies; for longer sums it is open except for log-concave distributions.
 status: open
 category: entropy-inequalities
 posed_by: Terence Tao; Peter Harremoës and Christophe Vignat; Mokshay Madiman

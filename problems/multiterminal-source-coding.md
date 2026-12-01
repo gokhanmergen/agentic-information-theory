@@ -1,6 +1,7 @@
 ---
 id: multiterminal-source-coding
 title: Rate-Distortion Region for Two-Terminal Distributed Lossy Source Coding
+summary: Two separate encoders compress correlated sources for one decoder that must reconstruct both within given distortions. Is the Berger–Tung scheme optimal for the doubly symmetric binary source with Hamming distortion? It fails for some other sources but is optimal for Gaussian ones.
 status: open
 category: source-coding
 posed_by: Toby Berger and Sui-Yin Tung

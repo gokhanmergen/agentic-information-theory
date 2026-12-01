@@ -1,6 +1,7 @@
 ---
 id: broadcast-channel
 title: Capacity Region of the General Two-Receiver Broadcast Channel
+summary: One sender transmits separate messages to two receivers over a shared noisy channel. Which pairs of rates are achievable? Open since 1972. A 2026 preprint, not yet peer reviewed, claims Marton's best known scheme is not always optimal, but no computable formula is known.
 status: open
 category: network-info-theory
 posed_by: Thomas Cover

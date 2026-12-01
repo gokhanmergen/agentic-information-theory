@@ -1,6 +1,7 @@
 ---
 id: distributed-hypothesis-testing-exponent
 title: Optimal Type-II Error Exponent for General Two-Terminal Distributed Hypothesis Testing
+summary: One terminal sends a rate-limited message about its data to another, which combines it with its own correlated data to decide between two hypotheses. How fast can the miss probability decay? A 2026 unrefereed preprint claims a classic scheme is optimal for binary data.
 status: open
 category: statistical-info-theory
 posed_by: Rudolf Ahlswede and Imre Csiszár

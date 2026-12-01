@@ -1,6 +1,7 @@
 ---
 id: sic-povm-zauner
 title: Zauner's Conjecture on the Existence of SIC-POVMs in Every Dimension
+summary: Does every dimension d admit d squared quantum states that are perfectly evenly spread, with every pair having the same overlap 1/(d+1) (a SIC-POVM)? They are known exactly or numerically in many dimensions, but no infinite family is proved unconditionally.
 status: open
 category: quantum-info
 posed_by: Gerhard Zauner

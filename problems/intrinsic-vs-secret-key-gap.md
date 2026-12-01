@@ -1,6 +1,7 @@
 ---
 id: intrinsic-vs-secret-key-gap
 title: Classical Bound Information and the Gap Between Intrinsic Information and Secret Key Capacity
+summary: Two parties with correlated data want a secret key hidden from an eavesdropper. Can correlation look secret (positive intrinsic information) yet yield zero key rate? A 2026 example, now proved in Lean, says yes; exactly when the key rate equals intrinsic information is still open.
 status: partially-solved
 category: security-privacy
 posed_by: Ueli M. Maurer and Stefan Wolf; Nicolas Gisin and Stefan Wolf

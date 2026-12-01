@@ -1,6 +1,7 @@
 ---
 id: shannon-capacity-union-product
 title: Boundedness of Shannon Capacity under Disjoint Union and Strong Product
+summary: Combining two zero-error channels can give more capacity than the parts suggest. If two graphs each have Shannon capacity at most C, is the capacity of their disjoint union bounded by some function of C? Yes when C is 2; open from C = 3 on.
 status: open
 category: zero-error
 posed_by: Claude Shannon; Noga Alon

@@ -1,6 +1,7 @@
 ---
 id: conditional-entropy-power-conjecture
 title: Unconstrained Strong Conditional Entropy Power Inequality
+summary: Entropy power inequalities bound how much randomness grows when independent random vectors are added. Courtade proved a strengthened inequality for three summands when one of them is Gaussian. Does it hold for arbitrary independent summands, or is there a non-Gaussian counterexample?
 status: open
 category: entropy-inequalities
 posed_by: Thomas A. Courtade; Mokshay Madiman and Ioannis Kontoyiannis; Ram Zamir and Meir Feder

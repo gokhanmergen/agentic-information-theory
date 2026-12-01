@@ -1,6 +1,7 @@
 ---
 id: entropy-region
 title: Characterize the Entropy Region for Four or More Random Variables
+summary: Which combinations of joint entropies can a collection of random variables have? For four or more variables no explicit description is known. A 2026 Lean-checked proof, not yet human-reviewed, shows the four-variable region cannot even be described by polynomial inequalities.
 status: partially-solved
 formal_status: disproved
 formal_status_note: "kernel-checked: the 4-variable almost-entropic cone is NOT semialgebraic (GPT-6/Codex via lefttosolve PR #34235, ported and re-verified here); also answers the Gómez–Mejía–Montoya essential-conditionality question; explicit characterization of the region still open; not human-reviewed"

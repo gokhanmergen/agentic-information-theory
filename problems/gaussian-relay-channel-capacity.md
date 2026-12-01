@@ -1,6 +1,7 @@
 ---
 id: gaussian-relay-channel-capacity
 title: "Minimum Energy per Bit of the Symmetric Gaussian Relay Channel: Is Linear Relaying Optimal?"
+summary: A relay node can help a sender reach a receiver over noisy Gaussian links. When all three links are equally strong, does a relay that just forwards linear combinations of what it heard achieve the least total energy per bit, or can nonlinear relaying do better?
 status: open
 category: network-info-theory
 posed_by: Abbas El Gamal, Mehdi Mohseni, and Sina Zahedi

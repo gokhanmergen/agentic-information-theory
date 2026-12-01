@@ -1,6 +1,7 @@
 ---
 id: zero-error-source-coding-side-info
 title: Computability of Witsenhausen's Zero-Error Source Coding Rate with Side Information
+summary: To compress a source with zero error when the decoder has correlated side information, Witsenhausen showed the best rate is a limit of graph-coloring numbers. Is there an algorithm that computes this rate to any desired precision for every graph? It is unknown.
 status: open
 category: source-coding
 posed_by: Hans S. Witsenhausen

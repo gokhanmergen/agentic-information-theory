@@ -1,6 +1,7 @@
 ---
 id: mds-conjecture
 title: The MDS Conjecture
+summary: MDS codes are linear error-correcting codes with the best possible distance for their size. The conjecture says their length is at most q + 1 over a field of size q, apart from two exceptions. It is proved for prime q; unrefereed 2026 preprints claim much more.
 status: partially-solved
 category: coding-theory
 posed_by: Beniamino Segre

@@ -1,6 +1,7 @@
 ---
 id: finite-state-channel-capacity
 title: Finite-Memory Input Optimality for Indecomposable Finite-State Channels
+summary: For a channel with hidden internal memory, can capacity (maximum reliable data rate) always be reached by inputs that remember only finitely many past symbols? Solved negatively: a Lean-checked two-state counterexample needs unbounded input memory; famous cases like the trapdoor and Ising channels remain open.
 status: solved
 formal_status: disproved
 formal_status_note: "kernel-checked counterexample (L. MacEachern, PR #10): a 2-state indecomposable FSC where no finite-order Markov input attains capacity; Ising/trapdoor instances still open; not human-reviewed"

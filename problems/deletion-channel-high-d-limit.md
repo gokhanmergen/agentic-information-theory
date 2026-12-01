@@ -1,6 +1,7 @@
 ---
 id: deletion-channel-high-d-limit
 title: High-Deletion Asymptotic Limit of the Binary Deletion Channel Capacity
+summary: When almost every bit is deleted (deletion probability d near 1), the binary deletion channel's capacity behaves like L·(1−d) for a constant L. What is L? It is known that L > 0.1221; a 2026 unrefereed preprint claims L ≤ 1/4, but the exact value is open.
 status: open
 formal_status: claimed-resolved
 formal_status_note: "Soysal arXiv:2609.13351 (unrefereed) claims C(d) <= (1-d)/4 for d >= 13/20, giving L <= 1/4; attempt-side Lean reduces the frozen Statement to Soysal's external Lean theorem, not replayed here"

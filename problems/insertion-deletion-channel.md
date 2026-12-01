@@ -1,6 +1,7 @@
 ---
 id: insertion-deletion-channel
 title: Capacity and Convexity of the Binary Insertion–Deletion Channel
+summary: Bits sent over this channel may be randomly deleted or replaced by two random bits, with no markers showing where. Is its capacity (the maximum reliable data rate) a convex function of the deletion and insertion probabilities? Even convexity for pure deletions is an open conjecture.
 status: open
 category: channel-capacity
 posed_by: Robert G. Gallager; Michael Mitzenmacher

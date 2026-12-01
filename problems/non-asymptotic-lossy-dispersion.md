@@ -1,6 +1,7 @@
 ---
 id: non-asymptotic-lossy-dispersion
 title: Second-Order Dispersion of Lossy Source Coding with Side Information (Wyner–Ziv)
+summary: In lossy compression with side information at the decoder (Wyner–Ziv), how fast does the minimum rate at finite blocklength approach its limit? A catalog-proposed Gaussian-style formula was disproved in Lean; an unrefereed 2026 preprint claims the exact, non-Gaussian second-order law.
 status: partially-solved
 category: source-coding
 posed_by: Victoria Kostina, Sergio Verdú; Shun Watanabe, Shigeaki Kuzuoka, Vincent Y. F. Tan

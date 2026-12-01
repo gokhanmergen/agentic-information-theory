@@ -1,6 +1,7 @@
 ---
 id: noisy-interactive-communication-rate
 title: Exact Interactive Coding Capacity over the Binary Symmetric Channel as ε → 0
+summary: Two parties hold a back-and-forth conversation over a channel that flips each bit with small probability ε. How much rate must be sacrificed to protect the interaction? Is the overhead as small as for one-way communication, of order ε log(1/ε), or larger, like √ε?
 status: open
 category: statistical-info-theory
 posed_by: Leonard J. Schulman; Gillat Kol and Ran Raz

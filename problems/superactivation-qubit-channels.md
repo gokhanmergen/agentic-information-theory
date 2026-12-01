@@ -1,6 +1,7 @@
 ---
 id: superactivation-qubit-channels
 title: Superactivation of Quantum Capacity for Qubit Channels
+summary: Can two qubit channels that each have zero quantum capacity transmit quantum information when used together? This superactivation happens in higher dimensions. For qubits it is open, and would require a kind of zero-capacity qubit channel not known to exist.
 status: open
 category: quantum-info
 posed_by: Graeme Smith and Jon Yard

@@ -1,6 +1,7 @@
 ---
 id: bsc-reliability-function
 title: Exact Reliability Function of the Binary Symmetric Channel Below the Critical Rate
+summary: For a channel that flips each bit with probability p, how fast can the error probability of the best codes fall with block length, at rates below the critical rate? The conjecture that classical random-coding bounds are exact has been open for nearly sixty years.
 status: open
 category: channel-capacity
 posed_by: Claude E. Shannon, Robert G. Gallager, and Elwyn R. Berlekamp

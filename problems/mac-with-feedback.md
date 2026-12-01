@@ -1,6 +1,7 @@
 ---
 id: mac-with-feedback
 title: Capacity Region of the Multiple-Access Channel with Noiseless Feedback
+summary: Two senders transmit to one receiver over a noisy channel and both see the channel output through feedback. Capacity is known only as a limit of ever-longer multi-letter formulas. For every discrete channel, does some finite block length already achieve the full capacity region?
 status: open
 category: network-info-theory
 posed_by: N. Thomas Gaarder and Jack Keil Wolf

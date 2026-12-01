@@ -1,6 +1,7 @@
 ---
 id: zero-error-broadcast-channel
 title: Zero-Error Broadcasting over the Pentagon: Is the Free-Lunch Point of C₅ Positive?
+summary: In zero-error broadcasting to a noiseless receiver and one whose confusable inputs form a pentagon, can the noiseless receiver get some rate for free, without lowering the other's maximum? A machine-checked proof here shows no; the full rate tradeoff for the pentagon remains open.
 status: partially-solved
 formal_status: disproved
 formal_status_note: "Lean DISPROOF (Solutions/ZeroErrorBroadcastChannel.lean; verify_proof OK 2026-11-28, standard axioms only): ρ*(C₅) = 0, i.e. C_ρ(C₅) < ½ log₂ 5 for every ρ > 0, via a sharpened Hu–Shayevitz Lovász-type bound (per-codeword pair count). New as far as we know; not human-reviewed. Faithfulness audit 2026-11-28 (attempts/zero-error-broadcast-channel/2026-11-28-claude-opus-5-5-disproof-audit.md): under Hu–Shayevitz's definitions the Statement is equivalent to ρ*(C₅) > 0, so this settles the C₅ instance of their Problem 2. The exact ρ-capacity of C₅ (Problem 1(ii)) and the general Problem 2 remain open."

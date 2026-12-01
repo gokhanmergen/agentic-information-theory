@@ -1,6 +1,7 @@
 ---
 id: zero-error-mac-adder
 title: Zero-Error Sum Capacity of the Two-User Binary Adder Multiple-Access Channel
+summary: Two users send binary words at once, and the receiver sees only their sum in each position. What is the highest combined rate allowing perfect decoding? It lies roughly between 1.3186 and 1.48 bits per use; is it attained at some finite block length?
 status: open
 category: zero-error
 posed_by: Bernt Lindström; Tadao Kasami, Shu Lin

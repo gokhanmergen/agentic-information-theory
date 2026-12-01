@@ -1,6 +1,7 @@
 ---
 id: relay-channel
 title: Capacity of the Relay Channel
+summary: A relay listens to a sender and transmits to help the receiver. What is the capacity (maximum reliable rate) of this three-node channel? It is open even with Gaussian noise. A machine-checked example here shows the classic Cover–El Gamal scheme is not always optimal.
 status: partially-solved
 formal_status: disproved
 formal_status_note: "kernel-checked: Cover–El Gamal Theorem 7 (three-constraint form) is not the capacity of every DM relay channel (GPT-6/Codex via lefttosolve PR #40259, ported and re-verified here); general capacity still open; not human-reviewed"

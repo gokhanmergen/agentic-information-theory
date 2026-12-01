@@ -1,6 +1,7 @@
 ---
 id: binary-symmetric-z-interference-channel
 title: Capacity Region of the Binary Symmetric Z-Interference Channel
+summary: Two binary links with random bit flips, where one receiver also hears the other user's signal added in. Which pairs of data rates can both users achieve at once? Solved: classical interference-channel results give the exact capacity region for all noise levels.
 status: solved
 category: network-info-theory
 posed_by: folklore

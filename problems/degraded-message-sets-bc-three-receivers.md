@@ -1,6 +1,7 @@
 ---
 id: degraded-message-sets-bc-three-receivers
 title: Three-Receiver Broadcast Channel with Two Degraded Message Sets
+summary: A transmitter sends one common message to three receivers and an extra private message to one of them. Is the Nair–El Gamal scheme, which uses indirect decoding, optimal for every such channel? The two-receiver version was solved in 1977; three receivers remain open.
 status: open
 category: network-info-theory
 posed_by: János Körner and Katalin Marton; Chandra Nair and Abbas El Gamal

@@ -1,6 +1,7 @@
 ---
 id: correlated-sources-over-mac
 title: Lossless Transmission of Correlated Sources over a Multiple-Access Channel
+summary: Two encoders observe correlated data and send it over a shared multiple-access channel to one decoder, which must recover both streams without loss. When is this possible? Compressing and channel-coding separately is not optimal, and no computable exact condition is known.
 status: open
 category: network-info-theory
 posed_by: Thomas M. Cover, Abbas El Gamal, and Masoud Salehi

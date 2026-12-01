@@ -1,6 +1,7 @@
 ---
 id: gilbert-varshamov-binary
 title: Asymptotic Tightness of the Binary Gilbert–Varshamov Bound
+summary: How large can a binary code be if every two codewords differ in at least a fraction δ of positions? Random codes reach rate 1 − h(δ), the Gilbert–Varshamov bound, and no binary construction has ever beaten it. Is that rate actually optimal?
 status: open
 category: coding-theory
 posed_by: E. N. Gilbert; R. R. Varshamov (folklore)

@@ -1,6 +1,7 @@
 ---
 id: quantum-capacity-single-letter
 title: Bounded-Letter Regularization and Computability of Quantum Capacity
+summary: Quantum capacity is defined by optimizing over ever-longer blocks of channel uses, which may keep improving forever. For channels of a fixed small dimension, is there a block length that always suffices? More broadly, can quantum capacity be computed at all?
 status: open
 category: quantum-info
 posed_by: David P. DiVincenzo, Peter W. Shor, and John A. Smolin

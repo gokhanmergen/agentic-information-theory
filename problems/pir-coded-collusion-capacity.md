@@ -1,6 +1,7 @@
 ---
 id: pir-coded-collusion-capacity
 title: Capacity of T-Colluding Private Information Retrieval from MDS-Coded Databases
+summary: A user retrieves one file from N servers storing coded data (any K servers can rebuild it), hiding which file from any T colluding servers. With many files, is the best download efficiency exactly 1 − (K+T−1)/N? This is known for K = 1 or T = 1.
 status: open
 category: network-coding
 posed_by: Ragnar Freij-Hollanti, Oliver W. Gnilke, Camilla Hollanti, and David A. Karpuk; Hua Sun and Syed A. Jafar

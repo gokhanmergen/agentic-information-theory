@@ -1,6 +1,7 @@
 ---
 id: dmc-zero-rate-error-exponent
 title: Tightness of the Expurgated and Random-Coding Exponents for Binary-Input DMCs
+summary: For channels with two input symbols, how fast can the error probability of the best codes fall with block length at low rates? The conjecture is that Gallager's classical random-coding and expurgated bounds are exact; they fail for larger input alphabets, but no binary-input counterexample is known.
 status: open
 category: channel-capacity
 posed_by: Claude E. Shannon, Robert G. Gallager, and Elwyn R. Berlekamp; Marco Dalai

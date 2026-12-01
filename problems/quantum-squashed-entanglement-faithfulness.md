@@ -1,6 +1,7 @@
 ---
 id: quantum-squashed-entanglement-faithfulness
 title: Optimal Dimension Dependence for Faithfulness of Squashed Entanglement
+summary: Squashed entanglement measures how entangled a two-party quantum state is. How small can it be for a state far from unentangled, as a function of dimension d? The conjectured order 1/d, matching the antisymmetric state, has a machine-checked proof here awaiting human review.
 status: solved
 formal_status: proved
 formal_status_note: "kernel-checked proof (L. MacEachern, PR #16): E_sq >= T^2/(6 d ln 2), d = min(d_A,d_B); also follows from Li-Winter 2014 + Zhi Li arXiv:2608.06308 (unrefereed); not human-reviewed"

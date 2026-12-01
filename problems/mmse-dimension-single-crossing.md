@@ -1,6 +1,7 @@
 ---
 id: mmse-dimension-single-crossing
 title: Matrix-SNR Single-Crossing Inequality and MMSE Dimension for Non-Gaussian Vectors
+summary: Compare the estimation error for a non-Gaussian vector signal in Gaussian noise with a Gaussian reference. If the non-Gaussian error is smaller at one matrix signal-to-noise ratio, does that persist at every larger one? Yes: a short known argument settles the formalized version.
 status: solved
 category: statistical-info-theory
 posed_by: Dongning Guo, Shlomo Shamai (Shitz), and Sergio Verdú; Yihong Wu and Sergio Verdú

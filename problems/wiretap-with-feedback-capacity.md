@@ -1,6 +1,7 @@
 ---
 id: wiretap-with-feedback-capacity
 title: Secrecy Capacity of the General Wiretap Channel with Noiseless Output Feedback
+summary: A sender transmits secretly past an eavesdropper while the legitimate receiver privately feeds its outputs back. What is the secrecy capacity? The Ahlswede–Cai upper bound is exact for degraded channels; whether it holds for every channel is open.
 status: open
 category: security-privacy
 posed_by: Rudolf Ahlswede and Ning Cai

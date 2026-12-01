@@ -1,6 +1,7 @@
 ---
 id: shannon-capacity-complement-product
 title: Minimum Product of Shannon Capacities of a Graph and Its Complement
+summary: Shannon capacity measures zero-error communication over a channel described by a graph. For an n-vertex graph and its complement, the product of their capacities can be far below n. Can it be as small as a fixed power of log n?
 status: open
 category: zero-error
 posed_by: László Lovász; Willem Haemers; Noga Alon

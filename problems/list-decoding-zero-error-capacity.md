@@ -1,6 +1,7 @@
 ---
 id: list-decoding-zero-error-capacity
 title: Zero-Error List-Decoding Capacity of the 3/2 Channel (Trifferent Codes)
+summary: A trifferent code is a set of ternary strings in which every three codewords have a position showing all three symbols. At what exponential rate can such codes grow? The simple upper bound log₂(3/2) has never been improved; is the true rate strictly smaller?
 status: open
 category: zero-error
 posed_by: Peter Elias; János Körner, Katalin Marton

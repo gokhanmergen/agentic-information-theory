@@ -1,6 +1,7 @@
 ---
 id: linear-network-coding-gap
 title: Maximum Multiplicative Gap Between Nonlinear and Linear Network Coding Capacity
+summary: In networks with many source–destination pairs, nonlinear coding at intermediate nodes can beat every linear code. How large can this advantage grow with the network size V? Gaps growing like V^c for a small c are known; can the gap approach V?
 status: partially-solved
 category: network-coding
 posed_by: Randall Dougherty, Chris Freiling, and Kenneth Zeger

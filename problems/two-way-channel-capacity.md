@@ -1,6 +1,7 @@
 ---
 id: two-way-channel-capacity
 title: Capacity Region of Shannon's Discrete Memoryless Two-Way Channel
+summary: In Shannon's two-way channel, two users talk to each other at once and can adapt to what they hear. Does some finite-length strategy always achieve the full capacity region? A machine-checked counterexample here shows no; the binary multiplier channel's capacity is still open.
 status: solved
 formal_status: disproved
 formal_status_note: "kernel-checked counterexample (L. MacEachern, PR #12): a two-way channel whose capacity region is not equal to G_k for any finite k; the binary multiplier channel is still open; not human-reviewed"

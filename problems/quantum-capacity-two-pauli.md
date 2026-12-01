@@ -1,6 +1,7 @@
 ---
 id: quantum-capacity-two-pauli
 title: Exact Quantum Capacity and Positivity Threshold of the Qubit Two-Pauli Channel
+summary: This qubit channel applies a bit-flip or a phase-flip error, each with probability p/2. What is its quantum capacity (the maximum rate of reliable qubit transmission), and at what noise level does it reach zero? That threshold is only known to lie between about 0.227 and 1/3.
 status: open
 category: quantum-info
 posed_by: David P. DiVincenzo, Peter W. Shor, and John A. Smolin

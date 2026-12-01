@@ -1,6 +1,7 @@
 ---
 id: sdpi-kl-vs-chisq-equality
 title: Equality Conditions Between KL and Chi-Squared Strong Data Processing Constants
+summary: Strong data processing constants measure how much a noisy channel shrinks information, and differ for KL divergence and chi-squared. If they agree in both directions, must the source's hypercontractivity ribbon take its simplest Bonami–Beckner form? A machine-checked 3-letter counterexample shows no.
 status: solved
 category: statistical-info-theory
 posed_by: Rudolf Ahlswede and Péter Gács; Venkat Anantharam, Amin Gohari, Sudeep Kamath, and Chandra Nair

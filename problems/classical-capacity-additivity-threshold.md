@@ -1,6 +1,7 @@
 ---
 id: classical-capacity-additivity-threshold
 title: Minimum Output Dimension for Non-Additivity of Minimum Output Entropy
+summary: Hastings showed that two quantum channels used together, with entangled inputs, can give purer outputs (lower minimum output entropy) than used separately, which matters for classical capacity. All known examples need large output dimension. Can this already happen for channels with qubit outputs?
 status: open
 category: quantum-info
 posed_by: Matthew B. Hastings

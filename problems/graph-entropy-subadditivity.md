@@ -1,6 +1,7 @@
 ---
 id: graph-entropy-subadditivity
 title: Subadditivity of Complementary Graph Entropy under Graph Union
+summary: Complementary graph entropy is a zero-error coding rate defined through colorings of a graph's powers. Körner asked: for two graphs on the same vertices, is the value for their union at most the sum of their values? The analogous fact for ordinary graph entropy is classical.
 status: open
 category: zero-error
 posed_by: János Körner (as recorded by Gábor Simonyi)

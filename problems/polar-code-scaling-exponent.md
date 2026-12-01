@@ -1,6 +1,7 @@
 ---
 id: polar-code-scaling-exponent
 title: Optimal Scaling Exponent of Binary Polar Codes with Finite Kernels on the BSC
+summary: Polar codes reach channel capacity, but how quickly they approach it as blocks grow depends on a small kernel matrix. Can one fixed binary kernel reach the optimal speed on the binary symmetric channel? This is known for erasure channels but open here.
 status: partially-solved
 category: coding-theory
 posed_by: Erdal Arıkan; S. Hamed Hassani, Kasra Alishahi, and Rüdiger L. Urbanke

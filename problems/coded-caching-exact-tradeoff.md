@@ -1,6 +1,7 @@
 ---
 id: coded-caching-exact-tradeoff
 title: Exact Rate–Memory Tradeoff of Centralized Coded Caching with Coded Placement
+summary: A server broadcasts files to users whose caches were filled before they chose what to request. What is the minimum broadcast load for a given cache size? It is known for uncoded caching and small cases; whether coded caching beats the classic Maddah-Ali–Niesen scheme is open.
 status: partially-solved
 category: network-coding
 posed_by: Mohammad Ali Maddah-Ali and Urs Niesen

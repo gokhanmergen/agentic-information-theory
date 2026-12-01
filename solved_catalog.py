@@ -28,6 +28,7 @@ SOLVED_THEOREMS = [
     {
         "id": "gibbs-inequality",
         "title": "Gibbs' Inequality and Non-negativity of KL Divergence",
+        "summary": "The KL divergence, a measure of how different two probability distributions are, is never negative and is zero only when the distributions are identical. Almost every converse bound in information theory rests on this fact.",
         "category": "ch2-entropy",
         "authors": "Josiah Willard Gibbs; Solomon Kullback and Richard Leibler",
         "year": "1951",
@@ -40,6 +41,7 @@ SOLVED_THEOREMS = [
             "with equality $D(P \\| Q) = 0$ if and only if $P = Q$."
         ),
         "proof_notes": (
+            "The classical proof applies Jensen's inequality to the concave logarithm (equivalently, log t ≤ t − 1). "
             "Proved by constructing an exact bridge from `InfoTheory.Core.ProbDist` to Mathlib's "
             "`PMF` and `MeasureTheory.Measure`, identifying `Real.log 2 * klDivergence P Q` with "
             "`(InformationTheory.klDiv (toMeasure P) (toMeasure Q)).toReal`, and inheriting both "
@@ -62,6 +64,7 @@ SOLVED_THEOREMS = [
     {
         "id": "data-processing-inequality",
         "title": "Data Processing Inequality for Maps, Channels, and Mutual Information",
+        "summary": "Passing data through any function or noisy channel can never increase relative entropy or mutual information. In other words, no post-processing, however clever, can create information that is not already there.",
         "category": "ch2-entropy",
         "authors": "Claude E. Shannon; Imre Csiszár",
         "year": "1948",
@@ -77,6 +80,7 @@ SOLVED_THEOREMS = [
             "$I(X; Z) \\le I(X; Y)$."
         ),
         "proof_notes": (
+            "Classically this follows from the chain rule for relative entropy: pushing both distributions through the same channel can only merge evidence that distinguishes them, never create it. "
             "Bridges `InfoTheory.Core.DMC` to Mathlib's Markov kernels (`ProbabilityTheory.Kernel`), "
             "pulls back `InformationTheory.klDiv_map_le` and `klDiv_comp_right_le`, and derives the "
             "mutual-information DPI by applying channel DPI to the lifted channel $\\mathrm{id} \\times W$ "
@@ -101,6 +105,7 @@ SOLVED_THEOREMS = [
     {
         "id": "max-entropy-and-conditioning",
         "title": "Maximum Entropy of Uniform Distributions & Conditioning Reduces Entropy",
+        "summary": "Entropy, the average uncertainty of a random variable, is largest for the uniform distribution; mutual information is never negative; and learning another variable can only reduce uncertainty on average. These are the basic sanity laws of information measures.",
         "category": "ch2-entropy",
         "authors": "Claude E. Shannon",
         "year": "1948",
@@ -135,6 +140,7 @@ SOLVED_THEOREMS = [
     {
         "id": "chain-rules-and-polymatroids",
         "title": "Chain Rules, Strong Subadditivity, and Shannon Polymatroid Inclusion",
+        "summary": "The uncertainty of a pair of variables splits into the uncertainty of one plus what remains given it, and conditional mutual information is never negative. Hence every list of joint entropies obeys the basic Shannon inequalities (it is a polymatroid).",
         "category": "ch2-entropy",
         "authors": "Claude E. Shannon; Fujishige; Raymond W. Yeung",
         "year": "1978",
@@ -173,6 +179,7 @@ SOLVED_THEOREMS = [
     {
         "id": "log-sum-and-convexity",
         "title": "Log-Sum Inequality, Convexity of KL Divergence, and Concavity of Entropy",
+        "summary": "A simple inequality about sums of logarithms implies that KL divergence is convex and entropy is concave: mixing distributions never raises divergence above the average, nor lowers entropy below it. These shape properties are used throughout capacity and compression calculations.",
         "category": "ch2-entropy",
         "authors": "Imre Csiszár; Thomas M. Cover and Joy A. Thomas",
         "year": "1991",
@@ -184,6 +191,7 @@ SOLVED_THEOREMS = [
             "Consequently, $D(P \\| Q)$ is jointly convex in $(P, Q)$ (on $P \\ll Q$) and $H(P)$ is concave in $P$."
         ),
         "proof_notes": (
+            "The log-sum inequality is Jensen's inequality for the convex function t log t; convexity of divergence and concavity of entropy follow by applying it term by term to mixtures. "
             "Derived from the non-negativity of Mathlib's `InformationTheory.klFun` and applied "
             "coordinatewise to convex mixtures `probMix t P₁ P₂`."
         ),
@@ -202,6 +210,7 @@ SOLVED_THEOREMS = [
     {
         "id": "fano-inequality",
         "title": "Fano's Inequality (Sharp and General Forms)",
+        "summary": "If you guess X from an observation Y and are wrong with probability Pe, the remaining uncertainty about X is bounded by a simple function of Pe and the alphabet size. It drives most converse (impossibility) proofs in coding theory.",
         "category": "ch2-entropy",
         "authors": "Robert M. Fano",
         "year": "1952",
@@ -234,6 +243,7 @@ SOLVED_THEOREMS = [
     {
         "id": "csiszar-sum-identity",
         "title": "Csiszár's Sum Identity",
+        "summary": "An exact identity between two sums of conditional mutual informations over a block of symbols: one pairs each X symbol with future Y symbols, the other pairs each Y symbol with past X symbols. It is a key step in many converses.",
         "category": "ch2-entropy",
         "authors": "Imre Csiszár and János Körner",
         "year": "1978",
@@ -266,6 +276,7 @@ SOLVED_THEOREMS = [
     {
         "id": "aep-weak-typicality",
         "title": "Asymptotic Equipartition Property (AEP) and Weak Typicality",
+        "summary": "For long sequences from a memoryless source, nearly all the probability sits on a typical set of about 2 to the power nH sequences, each roughly equally likely. This is why the entropy H measures how far data can be compressed.",
         "category": "ch3-4-aep",
         "authors": "Claude E. Shannon; Brockway McMillan; Leo Breiman",
         "year": "1948",
@@ -279,6 +290,7 @@ SOLVED_THEOREMS = [
             "3. $|A_\\varepsilon^{(n)}| \\ge (1 - \\delta) 2^{n(H(P) - \\varepsilon)}$ for all sufficiently large $n$."
         ),
         "proof_notes": (
+            "The idea is the weak law of large numbers: the per-symbol surprisal is an average of independent terms, so Chebyshev's inequality concentrates it around the entropy. "
             "Proved completely via finite-sum independence of the centered surprisals "
             "$Z_i = -\\log_2 P(X_i) - H(P)$ with explicit variance `varentropy P`."
         ),
@@ -297,6 +309,7 @@ SOLVED_THEOREMS = [
     {
         "id": "joint-aep-and-packing",
         "title": "Joint AEP and Packing Lemma Independent-Pair Bound",
+        "summary": "Pairs of long sequences generated together are almost always jointly typical, while independently generated pairs look jointly typical only with probability about 2 to the power minus n times their mutual information. This is the engine of random-coding proofs.",
         "category": "ch3-4-aep",
         "authors": "Claude E. Shannon; Thomas M. Cover; Abbas El Gamal and Young-Han Kim",
         "year": "1975",
@@ -330,6 +343,7 @@ SOLVED_THEOREMS = [
     {
         "id": "fekete-and-entropy-rate",
         "title": "Fekete's Subadditivity Lemma and Existence of Stationary Entropy Rate",
+        "summary": "If a sequence grows at most additively when pieces are joined (subadditivity), its average per step converges. Applied to block entropies, this shows every stationary source has a well-defined entropy rate: its long-run uncertainty per symbol.",
         "category": "ch3-4-aep",
         "authors": "Michael Fekete; Claude E. Shannon",
         "year": "1923",
@@ -343,6 +357,7 @@ SOLVED_THEOREMS = [
             "exists and equals $\\inf_{k \\ge 1} H(X_1, \\dots, X_k)/k$."
         ),
         "proof_notes": (
+            "Block entropies of a stationary process are subadditive (a long block has at most the entropy of its pieces combined), so Fekete's lemma applies. "
             "Bridges directly to Mathlib's `Subadditive.tendsto_lim` (`Mathlib.Analysis.Subadditive`), "
             "derives the dual superadditive theorem, and proves `shannonEntropy (P (m + n)) ≤ "
             "shannonEntropy (P m) + shannonEntropy (P n)` for shift-invariant block distributions."
@@ -366,6 +381,7 @@ SOLVED_THEOREMS = [
     {
         "id": "kraft-mcmillan-theorem",
         "title": "Kraft–McMillan Inequality and Kraft Prefix-Free Code Existence",
+        "summary": "The codeword lengths of any uniquely decodable code obey a budget: the sum of D to the power minus each length is at most 1. Conversely, any lengths within this budget are achieved by a prefix-free code, so prefix codes lose nothing.",
         "category": "ch5-compression",
         "authors": "Leon G. Kraft; Brockway McMillan",
         "year": "1949",
@@ -396,6 +412,7 @@ SOLVED_THEOREMS = [
     {
         "id": "shannon-source-coding",
         "title": "Shannon's Variable-Length Source Coding Theorem (Converse & Shannon–Fano)",
+        "summary": "No lossless code can have average codeword length below the source entropy, and a simple prefix code (Shannon–Fano) comes within one code symbol of it. Entropy is therefore the fundamental limit of lossless compression.",
         "category": "ch5-compression",
         "authors": "Claude E. Shannon; Robert M. Fano",
         "year": "1948",
@@ -432,6 +449,7 @@ SOLVED_THEOREMS = [
     {
         "id": "shannon-channel-coding",
         "title": "Shannon's Channel Coding Theorem (Achievability and Weak Converse)",
+        "summary": "Every discrete memoryless noisy channel has a capacity C, the largest mutual information between its input and output: any rate below C can be sent with vanishing error probability, and no rate above C can. This founded information theory.",
         "category": "ch7-channel",
         "authors": "Claude E. Shannon",
         "year": "1948",
@@ -477,6 +495,7 @@ SOLVED_THEOREMS = [
     {
         "id": "bsc-and-bec-capacity",
         "title": "Exact Capacities of the Binary Symmetric, Erasure, and Noiseless Channels",
+        "summary": "Capacities of three textbook channels: flipping each bit with probability p gives 1 − h(p), where h is the binary entropy function; erasing each bit with probability ε gives 1 − ε; and a noiseless channel gives log2 of its alphabet size.",
         "category": "ch7-channel",
         "authors": "Claude E. Shannon; Peter Elias",
         "year": "1955",
@@ -488,6 +507,7 @@ SOLVED_THEOREMS = [
             "\\qquad C(\\mathrm{Id}_{\\mathcal{X}}) = \\log_2 |\\mathcal{X}|.$$"
         ),
         "proof_notes": (
+            "Each capacity follows by writing the mutual information as output entropy minus a noise term that does not depend on the input distribution, then checking that a uniform input maximizes it. "
             "Proved directly against `InfoTheory.Core.Channels.{bsc, bec}` in `Known/Channels.lean`, "
             "serving as both a textbook lemma base and a machine-checked sanity certification of the "
             "Core DMC definitions."
@@ -508,6 +528,7 @@ SOLVED_THEOREMS = [
     {
         "id": "deletion-channel-bounds",
         "title": "Binary Deletion Channel Baseline Capacity Bounds",
+        "summary": "For a channel that silently deletes each bit with probability d, capacity is 1 when nothing is deleted and never exceeds 1 − d, the capacity of the easier erasure channel. These are baseline bounds for a famous open problem.",
         "category": "ch7-channel",
         "authors": "Roland L. Dobrushin; Michael Mitzenmacher",
         "year": "1967",
@@ -518,6 +539,7 @@ SOLVED_THEOREMS = [
             "$$C_{\\mathrm{del}}(0) = 1, \\qquad 0 \\le C_{\\mathrm{del}}(d) \\le \\frac{1}{n} \\max_{P_{X^n}} I(X^n; Y) \\quad (\\forall n \\ge 1), \\qquad C_{\\mathrm{del}}(d) \\le 1 - d.$$"
         ),
         "proof_notes": (
+            "Classically, the bound 1 − d holds because a genie revealing the deletion positions turns the channel into an erasure channel with capacity 1 − d. "
             "Proved directly against `InfoTheory.Core.Channels.binaryDeletionCapacity` in "
             "`Known/Channels.lean` (and certified for all three deletion-channel open statements "
             "under `Known/Certificates/`)."
@@ -540,6 +562,7 @@ SOLVED_THEOREMS = [
     {
         "id": "gallager-random-coding-exponent",
         "title": "Gallager's Random-Coding Error Exponent Bound",
+        "summary": "There exist codes whose error probability decays exponentially with block length, at a rate given by Gallager's explicit E0 function. This gives a concrete lower bound on the reliability function, the best achievable error exponent.",
         "category": "ch7-channel",
         "authors": "Robert G. Gallager",
         "year": "1965",
@@ -573,6 +596,7 @@ SOLVED_THEOREMS = [
     {
         "id": "feedback-does-not-increase-dmc-capacity",
         "title": "Feedback Does Not Increase the Capacity of a Discrete Memoryless Channel",
+        "summary": "Letting the transmitter see every output the receiver has received so far does not raise the capacity of a discrete memoryless channel. The maximum reliable rate is the same with or without this feedback.",
         "category": "ch7-channel",
         "authors": "Claude E. Shannon",
         "year": "1956",
@@ -615,6 +639,7 @@ SOLVED_THEOREMS = [
     {
         "id": "cost-constrained-dmc-coding",
         "title": "Cost-Constrained Channel Coding Achievability (Random Coding & Expurgation)",
+        "summary": "Even when every codeword must respect a budget on transmission cost, such as power, any rate below the mutual information of a budget-respecting input distribution is achievable. Random codes with their worst codewords thrown out (expurgation) do the job.",
         "category": "ch7-channel",
         "authors": "Robert G. Gallager; Abbas El Gamal and Young-Han Kim",
         "year": "1968",
@@ -655,6 +680,7 @@ SOLVED_THEOREMS = [
     {
         "id": "gaussian-max-entropy",
         "title": "Gaussian Differential Entropy, Scaling, and Maximum Entropy Theorem",
+        "summary": "Among all continuous distributions with a given mean power (second moment), the Gaussian has the largest differential entropy, equal to one half log(2πe times the power). This explains the central role of Gaussians in channel and coding problems.",
         "category": "ch8-9-gaussian",
         "authors": "Claude E. Shannon",
         "year": "1948",
@@ -670,6 +696,7 @@ SOLVED_THEOREMS = [
             "$h(\\mathcal{N}(0, \\mathrm{diag}(v))) = \\frac{1}{2}\\sum_{i=1}^d \\ln(2\\pi e v_i)$."
         ),
         "proof_notes": (
+            "The maximum-entropy bound is Gibbs' inequality in disguise: the divergence from any density to the Gaussian with the same second moment is nonnegative. "
             "Bridges `InfoTheory.Core.Entropy.gaussianPdf1D` to Mathlib's `ProbabilityTheory.gaussianPDFReal` "
             "and `variance_fun_id_gaussianReal`, and proves maximum entropy pointwise from Mathlib's "
             "`InformationTheory.klFun_nonneg`."
@@ -698,6 +725,7 @@ SOLVED_THEOREMS = [
     {
         "id": "awgn-capacity-bound",
         "title": "AWGN Channel Capacity Upper Bound and Gaussian Optimality",
+        "summary": "When Gaussian noise of power N is added to a signal of power at most P, each use carries at most one half log(1 + P/N) of information, achieved exactly by a Gaussian input. This is the upper half of the famous capacity formula.",
         "category": "ch8-9-gaussian",
         "authors": "Claude E. Shannon",
         "year": "1948",
@@ -734,6 +762,7 @@ SOLVED_THEOREMS = [
     {
         "id": "awgn-operational-converse",
         "title": "Shannon's AWGN Channel Coding Theorem (Operational Capacity = ½ log₂(1 + P/N))",
+        "summary": "Shannon's formula: over a channel that adds Gaussian noise, with signal power P and noise power N, reliable communication is possible at any rate below one half log2(1 + P/N) bits per use and impossible above it.",
         "category": "ch8-9-gaussian",
         "authors": "Claude E. Shannon",
         "year": "1948",
@@ -776,6 +805,7 @@ SOLVED_THEOREMS = [
     {
         "id": "shannon-epi-debruijn-stam",
         "title": "De Bruijn's Identity, Stam's Inequality, Shannon's 1D Entropy Power Inequality & Gaussian BC Converse",
+        "summary": "Adding independent continuous random variables increases entropy power, a volume-like measure of spread, at least additively (the entropy power inequality). The proof links entropy to Fisher information via Gaussian smoothing and yields the Gaussian broadcast channel converse.",
         "category": "ch8-9-gaussian",
         "authors": "Claude E. Shannon; A. J. Stam; Nelson M. Blachman; Patrick P. Bergmans",
         "year": "1959",
@@ -830,6 +860,7 @@ SOLVED_THEOREMS = [
     {
         "id": "rate-distortion-and-covering",
         "title": "Covering Lemma and Shannon's Rate–Distortion Theorem (Converse & Achievability)",
+        "summary": "To describe a source to within average distortion D you need at least R(D) bits per symbol, and R(D) bits suffice, where R(D) is a single-letter mutual-information minimization. This is the fundamental limit of lossy compression.",
         "category": "ch10-rate-distortion",
         "authors": "Claude E. Shannon; Toby Berger",
         "year": "1959",
@@ -876,6 +907,7 @@ SOLVED_THEOREMS = [
     {
         "id": "markov-source-shannon-lower-bound",
         "title": "Binary Symmetric Markov Source Entropy Rate & Shannon Lower Bound",
+        "summary": "For a binary Markov source whose bits flip with probability q, the entropy rate is h(q), and the bits per symbol needed at error rate D are at least h(q) − h(D), where h is the binary entropy function.",
         "category": "ch10-rate-distortion",
         "authors": "Robert M. Gray; Toby Berger",
         "year": "1970",
@@ -914,6 +946,7 @@ SOLVED_THEOREMS = [
     {
         "id": "pinsker-inequality",
         "title": "Pinsker's Inequality Relating Total Variation and KL Divergence",
+        "summary": "If two distributions have small KL divergence, they are also close in total variation, the largest difference in probability they assign to any event. This turns information-theoretic bounds into concrete statistical ones.",
         "category": "ch11-types",
         "authors": "Mark S. Pinsker; Imre Csiszár; Solomon Kullback; J. H. B. Kemperman",
         "year": "1964",
@@ -944,6 +977,7 @@ SOLVED_THEOREMS = [
     {
         "id": "method-of-types-and-sanov",
         "title": "Method of Types and Sanov's Large-Deviations Theorem",
+        "summary": "Sorting sequences by their empirical letter frequencies (types) gives sharp counting estimates. Sanov's theorem follows: the probability that a sample's frequencies fall in a set E decays exponentially, at a rate set by the smallest KL divergence from E.",
         "category": "ch11-types",
         "authors": "Imre Csiszár; Ivan N. Sanov",
         "year": "1957",
@@ -991,6 +1025,7 @@ SOLVED_THEOREMS = [
     {
         "id": "chernoff-stein-lemma",
         "title": "Chernoff–Stein Lemma for Binary Hypothesis Testing",
+        "summary": "When deciding between distributions P and Q from n samples while keeping the chance of wrongly rejecting P fixed, the best chance of wrongly accepting P decays like 2 to the power minus n D(P||Q). KL divergence is the exact testing exponent.",
         "category": "ch11-types",
         "authors": "Herman Chernoff; Charles Stein",
         "year": "1952",
@@ -1028,6 +1063,7 @@ SOLVED_THEOREMS = [
     {
         "id": "krichevsky-trofimov-universal-coding",
         "title": "Shtarkov NML, Krichevsky–Trofimov Universal Coding & Exact Minimax Redundancy Asymptotics",
+        "summary": "One compression scheme can work almost as well as a scheme tuned to the unknown source: the Krichevsky–Trofimov add-one-half estimator wastes only about (k − 1)/2 times log2 n bits over k letters, and this overhead is asymptotically optimal.",
         "category": "ch11-types",
         "authors": "Raphail E. Krichevsky and Victor K. Trofimov; Yuri M. Shtarkov; Robert G. Gallager",
         "year": "1981",
@@ -1076,6 +1112,7 @@ SOLVED_THEOREMS = [
     {
         "id": "slepian-wolf-theorem",
         "title": "Slepian–Wolf Distributed Lossless Source Coding Theorem",
+        "summary": "Two correlated sources can be compressed by separate encoders that never communicate, yet together need only their joint entropy H(X,Y), provided each rate covers its own conditional entropy. This is the foundation of distributed compression.",
         "category": "ch15-network",
         "authors": "David Slepian and Jack K. Wolf",
         "year": "1973",
@@ -1112,6 +1149,7 @@ SOLVED_THEOREMS = [
     {
         "id": "mac-capacity-region",
         "title": "Two-User Multiple-Access Channel (MAC) Capacity Region Theorem",
+        "summary": "When two senders share one channel to a single receiver, the achievable rate pairs are exactly the convex hull of pentagons, each cut out by mutual-information limits on the two individual rates and on their sum.",
         "category": "ch15-network",
         "authors": "Rudolf Ahlswede; Henry H. Liao",
         "year": "1971",
@@ -1148,6 +1186,7 @@ SOLVED_THEOREMS = [
     {
         "id": "mrs-gerber-and-degraded-bc",
         "title": "Mrs. Gerber's Lemma (Scalar & Vector) and Binary Degraded Broadcast Channel",
+        "summary": "Mrs. Gerber's Lemma lower-bounds the entropy of a binary sequence after it passes through a bit-flipping channel, in terms of its entropy before. It confines the rate pairs of the binary degraded broadcast channel to Bergmans's boundary curve.",
         "category": "ch15-network",
         "authors": "Aaron D. Wyner and Jacob Ziv; Patrick P. Bergmans",
         "year": "1973",
@@ -1193,6 +1232,7 @@ SOLVED_THEOREMS = [
     {
         "id": "multiuser-operational-degenerate-cases",
         "title": "Degenerate-Case Operational Capacity Regions (BC, IC, Relay, Feedback MAC)",
+        "summary": "Sanity checks on the multi-user capacity definitions: when a broadcast, interference, relay, or feedback multiple-access channel degenerates into ordinary point-to-point links, its capacity reduces exactly to the textbook single-user answer.",
         "category": "ch15-network",
         "authors": "Abbas El Gamal and Young-Han Kim",
         "year": "2011",
@@ -1208,6 +1248,7 @@ SOLVED_THEOREMS = [
             "(with the matching $R_1 \\le C(V)$ converse now also proved in `Bridge/FeedbackConverse.lean`)."
         ),
         "proof_notes": (
+            "In each degenerate case the multi-user code collapses to an ordinary point-to-point code, so Shannon's channel coding theorem gives the answer. "
             "Proved in `Known/Operational.lean` by reducing each multi-user error expression directly to "
             "`InfoTheory.Bridge.shannon_channel_coding_theorem` and proving causal-chain normalization "
             "`sum_causal_prod_eq_one` for feedback codes."
@@ -1230,6 +1271,7 @@ SOLVED_THEOREMS = [
     {
         "id": "relay-channel-cutset-bound",
         "title": "Operational Cut-Set Outer Bound for the Discrete Memoryless Relay Channel",
+        "summary": "For a relay channel, where a helper node listens and retransmits, capacity never exceeds the smaller of two cut bounds: what the sender can push to the relay and receiver together, and what sender and relay can jointly deliver to the receiver.",
         "category": "ch15-network",
         "authors": "Thomas M. Cover and Abbas El Gamal",
         "year": "1979",
@@ -1263,6 +1305,7 @@ SOLVED_THEOREMS = [
     {
         "id": "degraded-relay-df-capacity",
         "title": "Decode-and-Forward Achievability & Physically Degraded Relay Channel Capacity Theorem",
+        "summary": "A relay can decode the message and help resend it (decode-and-forward), achieving an explicit rate. When the receiver's signal is a degraded version of what the relay hears, this rate meets the cut-set bound and is the exact capacity.",
         "category": "ch15-network",
         "authors": "Thomas M. Cover and Abbas El Gamal",
         "year": "1979",
@@ -1302,6 +1345,7 @@ SOLVED_THEOREMS = [
     {
         "id": "degraded-broadcast-channel-capacity",
         "title": "Superposition Coding & Operational Capacity Region of Degraded Broadcast Channels",
+        "summary": "When one transmitter serves two receivers and one receiver sees a degraded version of the other's signal, superposition coding, layering a fine private message on top of a coarse message both can decode, achieves the entire capacity region.",
         "category": "ch15-network",
         "authors": "Thomas M. Cover; Patrick P. Bergmans; Robert G. Gallager",
         "year": "1974",
@@ -1346,6 +1390,7 @@ SOLVED_THEOREMS = [
     {
         "id": "marton-inner-bound-broadcast-channel",
         "title": "Mutual Covering Lemma & Marton's Inner Bound for General Broadcast Channels",
+        "summary": "Marton's coding scheme achieves an explicit rate region for any two-receiver broadcast channel, degraded or not. Its key tool, the mutual covering lemma, guarantees that two random codebooks contain a jointly typical (statistically compatible) pair.",
         "category": "ch15-network",
         "authors": "Katalin Marton; Abbas El Gamal and Young-Han Kim",
         "year": "1979",
@@ -1391,6 +1436,7 @@ SOLVED_THEOREMS = [
     {
         "id": "gelfand-pinsker-theorem",
         "title": "Gelfand–Pinsker Theorem (Channel Coding with Noncausal Transmitter Side Information)",
+        "summary": "When the transmitter knows the channel's random state in advance but the receiver does not, capacity equals the best value of I(U;Y) − I(U;S) over an auxiliary variable U. It is the basic theorem for interference known only at the transmitter.",
         "category": "ch15-network",
         "authors": "Sergei I. Gelfand and Mark S. Pinsker",
         "year": "1980",
@@ -1436,6 +1482,7 @@ SOLVED_THEOREMS = [
     {
         "id": "markov-lemma-and-wyner-ziv",
         "title": "Strong Typicality, the Markov Lemma, and the Wyner–Ziv Theorem",
+        "summary": "When the decoder has correlated side information that the encoder cannot see, the minimum rate for lossy compression is given by an explicit mutual-information formula. The Markov lemma, a key typicality tool, is proved along the way.",
         "category": "ch15-network",
         "authors": "Aaron D. Wyner and Jacob Ziv; Toby Berger",
         "year": "1976",
@@ -1478,6 +1525,7 @@ SOLVED_THEOREMS = [
     {
         "id": "berger-tung-multiterminal-source-coding",
         "title": "Extended Markov Lemma & Berger–Tung Inner and Outer Bounds for Multiterminal Source Coding",
+        "summary": "Two encoders separately compress correlated sources for one decoder that tolerates some distortion; the Berger–Tung inner and outer bounds sandwich the achievable rate pairs. In special cases they collapse to Slepian–Wolf and Wyner–Ziv.",
         "category": "ch15-network",
         "authors": "Toby Berger; Sui-Yin Tung",
         "year": "1978",
@@ -1526,6 +1574,7 @@ SOLVED_THEOREMS = [
     {
         "id": "wyner-csiszar-korner-wiretap",
         "title": "Wyner–Csiszár–Körner Wiretap Channel Secrecy Capacity Theorem",
+        "summary": "When an eavesdropper overhears a noisy copy of the transmission, messages can be sent reliably while the eavesdropper learns a vanishing amount per symbol, at any rate below the secrecy capacity, the best value of I(V;Y) − I(V;Z).",
         "category": "ch15-network",
         "authors": "Aaron D. Wyner; Imre Csiszár and János Körner",
         "year": "1978",
@@ -1567,6 +1616,7 @@ SOLVED_THEOREMS = [
     {
         "id": "gaussian-mac-and-bc-capacity",
         "title": "Two-User Gaussian MAC Capacity Region & Scalar Gaussian BC Superposition Achievability",
+        "summary": "For two users sending to one receiver through Gaussian noise, the capacity region is an explicit pentagon given by signal-to-noise formulas. For one sender broadcasting to two Gaussian receivers, superposition coding achieves the classic power-split rates.",
         "category": "ch15-network",
         "authors": "Thomas M. Cover; Aaron D. Wyner; Patrick P. Bergmans",
         "year": "1974",
@@ -1611,6 +1661,7 @@ SOLVED_THEOREMS = [
     {
         "id": "gaussian-causal-feedback-and-relay-converse",
         "title": "Causal Multi-User Gaussian Feedback & Relay Cut-Set Converses (EMZ Minimum Energy per Bit Bound)",
+        "summary": "Even with feedback, Gaussian multi-user channels obey explicit rate ceilings: bounds for feedback multiple-access, broadcast, and relay channels, including a lower bound on the energy needed per transmitted bit on the Gaussian relay channel.",
         "category": "ch15-network",
         "authors": "Thomas M. Cover and Abbas El Gamal; Abbas El Gamal, Mehdi Mohseni, and Sina Zahedi",
         "year": "2006",
@@ -1661,6 +1712,7 @@ SOLVED_THEOREMS = [
     {
         "id": "fannes-audenaert-continuity-and-shearer",
         "title": "Fannes–Audenaert / Winter Entropy Continuity, Shearer's Lemma, and Han's Inequality",
+        "summary": "Entropy is continuous: distributions that are close in total variation have entropies differing by an explicit small amount. Shearer's lemma and Han's inequality bound the joint entropy of many variables by entropies of their subsets.",
         "category": "entropy-region",
         "authors": "Zhen Zhang; Koenraad Audenaert; Andreas Winter; Fan Chung et al.; Te Sun Han",
         "year": "2007",
@@ -1703,6 +1755,7 @@ SOLVED_THEOREMS = [
     {
         "id": "zhang-yeung-non-shannon",
         "title": "The Copy Lemma and Zhang–Yeung Non-Shannon Information Inequality",
+        "summary": "A non-Shannon information inequality: it holds for the entropies of any four random variables, yet cannot be derived from the basic Shannon inequalities. So Shannon's laws alone do not capture every constraint on entropy.",
         "category": "entropy-region",
         "authors": "Zhen Zhang and Raymond W. Yeung",
         "year": "1998",
@@ -1739,6 +1792,7 @@ SOLVED_THEOREMS = [
     {
         "id": "ingleton-linear-rank",
         "title": "Ingleton's Inequality for Linear Rank Vectors & Separation from Polymatroids",
+        "summary": "Ingleton's inequality holds for the dimensions of any four subspaces of a vector space, and hence for entropies arising from linear schemes, but some polymatroids violate it. This separates linear constructions from general entropy-like functions.",
         "category": "entropy-region",
         "authors": "Aubrey W. Ingleton",
         "year": "1971",
@@ -1777,6 +1831,7 @@ SOLVED_THEOREMS = [
     {
         "id": "lovasz-theta-and-c5",
         "title": "Lovász Sandwich Theorem and Shannon Capacity of the 5-Cycle",
+        "summary": "The zero-error capacity of a channel whose confusable symbols form a graph lies between the graph's independence number (largest set of mutually non-confusable symbols) and its Lovász theta number. For the 5-cycle this gives exactly √5.",
         "category": "zero-error-coding",
         "authors": "László Lovász",
         "year": "1979",
@@ -1813,6 +1868,7 @@ SOLVED_THEOREMS = [
     {
         "id": "c7-trifferent-adder-mac-bounds",
         "title": "Classical Zero-Error Capacity Bounds: C₇, Trifferent Codes, and Adder MAC",
+        "summary": "Machine-checked classical bounds on three open zero-error problems: the Shannon capacity of the 7-cycle lies between √10 and about 3.32, trifferent codes have rate at most log2(3/2), and the binary adder multiple-access channel's zero-error sum rate is bracketed.",
         "category": "zero-error-coding",
         "authors": "Claude E. Shannon; Peter Elias; László Lovász; R. Urbanke and Q. Li",
         "year": "1979",
@@ -1847,6 +1903,7 @@ SOLVED_THEOREMS = [
     {
         "id": "classical-coding-bounds",
         "title": "Singleton, Hamming, Gilbert–Varshamov Bounds & Reed–Solomon MDS Optimality",
+        "summary": "Fundamental limits on error-correcting codes: the Singleton and Hamming bounds cap how many codewords a code with given minimum distance can have, Gilbert–Varshamov guarantees good codes exist, and Reed–Solomon codes meet the Singleton bound exactly.",
         "category": "zero-error-coding",
         "authors": "Richard W. Hamming; Edgar N. Gilbert; Rom R. Varshamov; Richard C. Singleton; Irving S. Reed and Gustave Solomon",
         "year": "1950",
@@ -1860,6 +1917,7 @@ SOLVED_THEOREMS = [
             "binary rate bound $R(\\delta) \\ge 1 - h(\\delta)$ for $\\delta \\in (0, 1/2)$."
         ),
         "proof_notes": (
+            "Singleton follows by deleting d − 1 coordinates (codewords stay distinct), Hamming by packing disjoint radius-t balls, Gilbert–Varshamov by greedily choosing words outside the radius-(d − 1) balls, and Reed–Solomon codes meet Singleton because a nonzero low-degree polynomial has few roots. "
             "All five classical coding-theory theorems are proved directly against `InfoTheory.Core.Coding` "
             "in `Known/Coding.lean` (reusing Mathlib's `Hamming` metric via `Bridge/Mathlib.lean` and "
             "`Polynomial.roots` for Reed–Solomon MDS distance)."
@@ -1890,6 +1948,7 @@ SOLVED_THEOREMS = [
     {
         "id": "von-neumann-entropy-and-peres-horodecki",
         "title": "Von Neumann Entropy Properties, Peres–Horodecki PPT Criterion, and Bell-State Entanglement",
+        "summary": "Quantum entropy basics: von Neumann entropy lies between 0 and log2 of the dimension, with concavity and additivity like Shannon entropy; every unentangled state passes the partial-transpose (PPT) test; and the Bell state is entangled.",
         "category": "quantum-info",
         "authors": "John von Neumann; Asher Peres; Michał, Paweł, and Ryszard Horodecki",
         "year": "1996",
@@ -1933,6 +1992,7 @@ SOLVED_THEOREMS = [
     {
         "id": "quantum-channels-capacities-and-sic-povm",
         "title": "Quantum Channel Capacities, Explicit Depolarizing/Two-Pauli Channels, Trace Distance & d = 2 SIC-POVM",
+        "summary": "Foundational facts about quantum channels: trace distance between states ranges from 0 to 1, channel capacities lie between 0 and log2 of the output dimension, and explicit depolarizing channels and a qubit SIC-POVM (a symmetric measurement) meet their definitions.",
         "category": "quantum-info",
         "authors": "Alexander S. Holevo; Seth Lloyd; Peter W. Shor; Igor Devetak; Gerhard Zauner",
         "year": "1999",
@@ -1951,6 +2011,7 @@ SOLVED_THEOREMS = [
             "witnesses `IsSICPOVM 2`."
         ),
         "proof_notes": (
+            "These are mostly direct matrix computations with Kraus operators, combined with the basic bounds on von Neumann entropy. "
             "Proved directly against `InfoTheory.Core.Quantum` in `Bridge/Quantum.lean` (91 public "
             "declarations), validating all quantum channel, capacity, trace-distance, and SIC-POVM "
             "definitions in `Core/Quantum.lean`."

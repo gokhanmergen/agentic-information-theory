@@ -1,6 +1,7 @@
 ---
 id: multiple-descriptions-general
 title: Rate-Distortion Region for General Two-Channel Multiple Descriptions
+summary: A source is compressed into two descriptions: each alone gives a rough reconstruction, both together a finer one. Does the Zhang–Berger scheme give the exact optimal rates and distortions for every discrete source? Only special cases, such as Gaussian sources, are solved.
 status: open
 category: source-coding
 posed_by: Abbas El Gamal and Thomas Cover (and Zhang–Berger)

@@ -1,6 +1,7 @@
 ---
 id: quantum-capacity-depolarizing
 title: Exact Quantum Capacity and Zero-Capacity Threshold of the Qubit Depolarizing Channel
+summary: The qubit depolarizing channel applies a random bit or phase error with total probability p. What is its quantum capacity (the maximum rate of reliable qubit transmission), and at what noise level does it reach zero? That threshold lies somewhere between about 0.19 and 0.25.
 status: open
 category: quantum-info
 posed_by: Charles H. Bennett, David P. DiVincenzo, John A. Smolin, and William K. Wootters

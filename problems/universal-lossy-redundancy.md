@@ -1,6 +1,7 @@
 ---
 id: universal-lossy-redundancy
 title: Exact Minimax Redundancy Constant for Universal d-Semifaithful Lossy Source Coding
+summary: When compressing an unknown source while allowing a fixed fraction of symbol errors, how much extra rate does not knowing the source cost? It scales like log n / n for blocklength n; does its leading constant exist, conjecturally (m+1)/2 for alphabet size m?
 status: open
 category: source-coding
 posed_by: Bin Yu, T. P. Speed; Zhen Zhang, En-Hui Yang, Victor K. Wei

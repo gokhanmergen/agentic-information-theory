@@ -1,6 +1,7 @@
 ---
 id: log-sobolev-hypercube-sharp
 title: The Fourier Entropy–Influence Conjecture on the Boolean Hypercube
+summary: The squared Fourier coefficients of a Boolean function form a probability distribution. The Fourier Entropy–Influence conjecture of Friedgut and Kalai says its entropy is at most a constant times the function's total influence (sensitivity to bit flips). It is proved only for special classes.
 status: open
 category: entropy-inequalities
 posed_by: Michel Talagrand; Ehud Friedgut and Gil Kalai

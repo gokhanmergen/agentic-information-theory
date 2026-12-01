@@ -1,6 +1,7 @@
 ---
 id: sperner-capacity-directed-graphs
 title: Sperner Capacity of Random Tournaments and Directed Graphs
+summary: Sperner capacity extends zero-error capacity to directed graphs, where distinguishability is one-way. Alon conjectured that a uniformly random tournament on n vertices has, with high probability, Sperner capacity corresponding to an effective alphabet of at most a constant times log n symbols.
 status: open
 category: zero-error
 posed_by: Noga Alon; Luisa Gargano, János Körner, Ugo Vaccaro

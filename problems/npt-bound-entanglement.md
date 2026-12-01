@@ -1,6 +1,7 @@
 ---
 id: npt-bound-entanglement
 title: Existence of NPT Bound Entangled Quantum States
+summary: Some entangled quantum states cannot be distilled into pure entanglement, and all known examples have positive partial transpose (PPT). Do undistillable entangled states without this property exist? Strong evidence points to certain Werner states, but no proof covers all copy numbers.
 status: open
 category: quantum-info
 posed_by: David P. DiVincenzo, Peter W. Shor, John A. Smolin, Barbara M. Terhal, and Ashish V. Thapliyal

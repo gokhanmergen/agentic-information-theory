@@ -1,6 +1,7 @@
 ---
 id: binary-multiplier-two-way-channel
 title: Symmetric Capacity of Blackwell's Binary Multiplying Channel
+summary: In Blackwell's channel, two users exchange bits but both see only the AND of their inputs. What is the best rate each can get when both send equally fast? It is known only to lie between about 0.6307 and 0.6463 bits per use.
 status: open
 category: network-info-theory
 posed_by: David Blackwell (via Claude E. Shannon)

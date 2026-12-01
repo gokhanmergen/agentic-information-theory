@@ -1,6 +1,7 @@
 ---
 id: cascade-rate-distortion-side-info
 title: Cascade Rate-Distortion with Side Information at the Intermediate Node
+summary: A source is compressed in two hops: a relay with correlated side information receives a description and forwards a new one to a decoder that must reconstruct the source within a target distortion. Which link rates suffice? Whether a natural outer bound is tight is open.
 status: open
 category: source-coding
 posed_by: Dinkar Vasudevan, Chao Tian, Suhas Diggavi; Paul Cuff, Han-I Su, Abbas El Gamal

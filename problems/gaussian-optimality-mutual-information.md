@@ -1,6 +1,7 @@
 ---
 id: gaussian-optimality-mutual-information
 title: Gaussian Optimality for Multi-Branch Vector Information Bottleneck Functionals
+summary: Under a covariance limit, does a Gaussian maximize β times a signal's entropy minus the entropies of that signal after passing through two Gaussian noise channels? Yes: this follows from a known 2018 theorem of Liu, Courtade, Cuff and Verdú on Gaussian optimality.
 status: solved
 category: entropy-inequalities
 posed_by: Venkat Anantharam, Varun Jog, and Chandra Nair; Thomas A. Courtade

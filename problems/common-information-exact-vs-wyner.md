@@ -1,6 +1,7 @@
 ---
 id: common-information-exact-vs-wyner
 title: Finite-Letter Attainment and Single-Letter Characterization of Exact Common Information
+summary: How much shared randomness per symbol do two parties need to generate correlated data with exactly the right joint distribution? Whether this rate has a computable single-letter formula is open; that it is always reached at a finite block length was disproved in Lean.
 status: partially-solved
 category: source-coding
 posed_by: Gowtham R. Kumar, Cheuk Ting Li, and Abbas El Gamal; Lei Yu and Vincent Y. F. Tan

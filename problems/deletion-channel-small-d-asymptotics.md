@@ -1,6 +1,7 @@
 ---
 id: deletion-channel-small-d-asymptotics
 title: Small-Deletion-Probability Asymptotic Expansion of the Binary Deletion Channel
+summary: When bits are silently deleted with small probability d, the capacity (maximum reliable data rate) of the deletion channel has been computed exactly up to second-order terms in d. Does the expansion continue as a convergent power series in d, with no logarithmic surprises at higher orders?
 status: partially-solved
 category: channel-capacity
 posed_by: Yashodhan Kanoria and Andrea Montanari

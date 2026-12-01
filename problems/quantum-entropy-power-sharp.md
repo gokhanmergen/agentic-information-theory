@@ -1,6 +1,7 @@
 ---
 id: quantum-entropy-power-sharp
 title: The Bosonic Entropy Photon-Number Inequality (EPnI)
+summary: Mix two independent light modes on a beam splitter. Is the output's entropy, expressed as the photon number of a thermal state with equal entropy, at least the weighted average of the inputs'? A weaker version is proved; the conjecture is open for general non-Gaussian states.
 status: open
 category: quantum-info
 posed_by: Saikat Guha, Jeffrey H. Shapiro, and Baris I. Erkmen

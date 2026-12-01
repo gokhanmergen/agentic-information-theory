@@ -1,6 +1,7 @@
 ---
 id: quantum-ldpc-rate-distance
 title: Optimal Rate–Distance Tradeoff for Constant-Weight Quantum LDPC Codes
+summary: Quantum LDPC codes protect qubits using checks that each involve only a few qubits. Good such codes exist since 2022, but can they match the best rate-versus-distance tradeoff of random CSS codes (the Gilbert–Varshamov bound)? Recent preprints come close without settling it.
 status: partially-solved
 category: coding-theory
 posed_by: Pavel Panteleev and Gleb Kalachev; Anthony Leverrier and Gilles Zémor (folklore)

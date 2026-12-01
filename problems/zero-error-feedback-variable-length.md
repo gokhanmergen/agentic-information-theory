@@ -1,6 +1,7 @@
 ---
 id: zero-error-feedback-variable-length
 title: Constant Additive Overhead for Zero-Error Variable-Length Feedback Coding
+summary: With feedback and variable-length coding, a channel can deliver messages with zero error at the capacity rate. Is the expected number of extra channel uses bounded by a constant? A machine-checked proof here shows yes; it awaits human review and may be folklore.
 status: solved
 formal_status: proved
 formal_status_note: "kernel-checked proof (L. MacEachern, PR #15): log2 M*_f(l,0) >= lC - C0 with C0 = B/C + 4/p; may be folklore; not human-reviewed"

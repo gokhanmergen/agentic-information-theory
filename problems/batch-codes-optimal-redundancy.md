@@ -1,6 +1,7 @@
 ---
 id: batch-codes-optimal-redundancy
 title: Optimal Redundancy of Primitive Multiset Batch Codes
+summary: Batch codes spread n data bits over servers so that any k requests, even repeated ones, can be answered by reading each server at most once. For fixed k, is the extra storage needed of order √n, closing a log n gap between known bounds?
 status: open
 category: network-coding
 posed_by: Yuval Ishai, Eyal Kushilevitz, Rafail Ostrovsky, and Amit Sahai (batch codes); log-factor gap documented by Vardy–Yaakobi and Li–Wootters

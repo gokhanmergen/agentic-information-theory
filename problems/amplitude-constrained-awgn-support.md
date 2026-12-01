@@ -1,6 +1,7 @@
 ---
 id: amplitude-constrained-awgn-support
 title: Monotonicity of the Support Size of the Amplitude-Constrained AWGN Optimal Input
+summary: When a Gaussian-noise channel's input is limited to a peak amplitude A, the best input uses only finitely many signal levels. Does the number of levels needed never decrease as A grows? Computations say yes, but no proof is known.
 status: open
 category: channel-capacity
 posed_by: Nitin Sharma and Shlomo Shamai (Shitz)

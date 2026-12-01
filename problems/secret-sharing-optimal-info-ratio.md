@@ -1,6 +1,7 @@
 ---
 id: secret-sharing-optimal-info-ratio
 title: Super-Linear Lower Bounds on the Optimal Information Ratio of Secret Sharing
+summary: Secret sharing splits a secret into shares for n people so that only authorized groups can recover it. How large must shares be in the worst case? Known schemes use exponentially large shares, yet no access structure is proved to need more than about n/log n.
 status: open
 category: security-privacy
 posed_by: László Csirmaz

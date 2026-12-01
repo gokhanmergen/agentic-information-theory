@@ -1,6 +1,7 @@
 ---
 id: gaussian-bc-feedback-sum-capacity
 title: Sum-Capacity of the Symmetric Gaussian Broadcast Channel with Feedback
+summary: A transmitter sends separate messages to two receivers over equally noisy Gaussian channels and hears back everything they receive. Feedback is known to help. Do the best known linear feedback schemes achieve the maximum total rate, or can nonlinear schemes do better?
 status: open
 category: network-info-theory
 posed_by: Lawrence H. Ozarow and S. K. Leung-Yan-Cheong; Belhadj Amor, Steinberg and Wigger
