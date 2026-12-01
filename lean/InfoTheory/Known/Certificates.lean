@@ -3,6 +3,7 @@ import InfoTheory.Known.Certificates.AvcDeterministicMaximalError
 import InfoTheory.Known.Certificates.AwgnFeedbackErrorExponent
 import InfoTheory.Known.Certificates.AwgnReliabilityLowRate
 import InfoTheory.Known.Certificates.BatchCodesOptimalRedundancy
+import InfoTheory.Known.Certificates.BayesPredictiveKlConsistency
 import InfoTheory.Known.Certificates.BernoulliCapacityPriorAtoms
 import InfoTheory.Known.Certificates.BinaryDuplicationChannel
 import InfoTheory.Known.Certificates.BinaryMultiplierTwoWayChannel
@@ -42,6 +43,7 @@ import InfoTheory.Known.Certificates.EditDistanceCodeCapacity
 import InfoTheory.Known.Certificates.EntropicDoublingConstant
 import InfoTheory.Known.Certificates.EntropyRegion
 import InfoTheory.Known.Certificates.EntropyRegionDecidability
+import InfoTheory.Known.Certificates.EssentialAverageMutualInformation
 import InfoTheory.Known.Certificates.ExplicitListDecodableBinary
 import InfoTheory.Known.Certificates.FiniteStateChannelCapacity
 import InfoTheory.Known.Certificates.FixFreeCodesThreeQuarters
@@ -94,8 +96,11 @@ import InfoTheory.Known.Certificates.NetworkCodingZeroErrorVsVanishingError
 import InfoTheory.Known.Certificates.NoisyInteractiveCommunicationRate
 import InfoTheory.Known.Certificates.NonAsymptoticLossyDispersion
 import InfoTheory.Known.Certificates.NonparametricHolderKlRiskLogGap
+import InfoTheory.Known.Certificates.NormalityBinaryLinearCodes
 import InfoTheory.Known.Certificates.NptBoundEntanglement
+import InfoTheory.Known.Certificates.OrbitalCodesCapacity
 import InfoTheory.Known.Certificates.PartiallyAsynchronousMac
+import InfoTheory.Known.Certificates.PerfectHashingFourCapacity
 import InfoTheory.Known.Certificates.PirCodedCollusionCapacity
 import InfoTheory.Known.Certificates.PoissonChannelDiscreteCapacity
 import InfoTheory.Known.Certificates.PolarCodeScalingExponent

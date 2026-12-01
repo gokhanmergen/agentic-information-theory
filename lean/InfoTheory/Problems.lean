@@ -3,6 +3,7 @@ import InfoTheory.Problems.AvcDeterministicMaximalError
 import InfoTheory.Problems.AwgnFeedbackErrorExponent
 import InfoTheory.Problems.AwgnReliabilityLowRate
 import InfoTheory.Problems.BatchCodesOptimalRedundancy
+import InfoTheory.Problems.BayesPredictiveKlConsistency
 import InfoTheory.Problems.BernoulliCapacityPriorAtoms
 import InfoTheory.Problems.BinaryDuplicationChannel
 import InfoTheory.Problems.BinaryMultiplierTwoWayChannel
@@ -42,6 +43,7 @@ import InfoTheory.Problems.EditDistanceCodeCapacity
 import InfoTheory.Problems.EntropicDoublingConstant
 import InfoTheory.Problems.EntropyRegion
 import InfoTheory.Problems.EntropyRegionDecidability
+import InfoTheory.Problems.EssentialAverageMutualInformation
 import InfoTheory.Problems.ExplicitListDecodableBinary
 import InfoTheory.Problems.FiniteStateChannelCapacity
 import InfoTheory.Problems.FixFreeCodesThreeQuarters
@@ -94,8 +96,11 @@ import InfoTheory.Problems.NetworkCodingZeroErrorVsVanishingError
 import InfoTheory.Problems.NoisyInteractiveCommunicationRate
 import InfoTheory.Problems.NonAsymptoticLossyDispersion
 import InfoTheory.Problems.NonparametricHolderKlRiskLogGap
+import InfoTheory.Problems.NormalityBinaryLinearCodes
 import InfoTheory.Problems.NptBoundEntanglement
+import InfoTheory.Problems.OrbitalCodesCapacity
 import InfoTheory.Problems.PartiallyAsynchronousMac
+import InfoTheory.Problems.PerfectHashingFourCapacity
 import InfoTheory.Problems.PirCodedCollusionCapacity
 import InfoTheory.Problems.PoissonChannelDiscreteCapacity
 import InfoTheory.Problems.PolarCodeScalingExponent
@@ -159,6 +164,7 @@ def allProblems : List OpenProblem := [
   InfoTheory.Problems.AwgnFeedbackErrorExponent.problem,
   InfoTheory.Problems.AwgnReliabilityLowRate.problem,
   InfoTheory.Problems.BatchCodesOptimalRedundancy.problem,
+  InfoTheory.Problems.BayesPredictiveKlConsistency.problem,
   InfoTheory.Problems.BernoulliCapacityPriorAtoms.problem,
   InfoTheory.Problems.BinaryDuplicationChannel.problem,
   InfoTheory.Problems.BinaryMultiplierTwoWayChannel.problem,
@@ -197,6 +203,7 @@ def allProblems : List OpenProblem := [
   InfoTheory.Problems.EntropicDoublingConstant.problem,
   InfoTheory.Problems.EntropyRegion.problem,
   InfoTheory.Problems.EntropyRegionDecidability.problem,
+  InfoTheory.Problems.EssentialAverageMutualInformation.problem,
   InfoTheory.Problems.ExplicitListDecodableBinary.problem,
   InfoTheory.Problems.FiniteStateChannelCapacity.problem,
   InfoTheory.Problems.FixFreeCodesThreeQuarters.problem,
@@ -247,8 +254,11 @@ def allProblems : List OpenProblem := [
   InfoTheory.Problems.NoisyInteractiveCommunicationRate.problem,
   InfoTheory.Problems.NonAsymptoticLossyDispersion.problem,
   InfoTheory.Problems.NonparametricHolderKlRiskLogGap.problem,
+  InfoTheory.Problems.NormalityBinaryLinearCodes.problem,
   InfoTheory.Problems.NptBoundEntanglement.problem,
+  InfoTheory.Problems.OrbitalCodesCapacity.problem,
   InfoTheory.Problems.PartiallyAsynchronousMac.problem,
+  InfoTheory.Problems.PerfectHashingFourCapacity.problem,
   InfoTheory.Problems.PirCodedCollusionCapacity.problem,
   InfoTheory.Problems.PoissonChannelDiscreteCapacity.problem,
   InfoTheory.Problems.PolarCodeScalingExponent.problem,
