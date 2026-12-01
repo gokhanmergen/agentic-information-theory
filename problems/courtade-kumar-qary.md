@@ -67,10 +67,16 @@ In their 2014 paper introducing the most-informative Boolean function conjecture
   and [seven-symbol](../attempts/courtade-kumar-qary/2026-11-30-m7mdd77-unrestricted-seven-symbol-three-coordinate.md)
   proofs use constrained slice majorants, analytic endpoint bounds, and
   outward-rounded interval certificates.
-- **Balanced eight-symbol three-coordinate case.** The
-  [eight-symbol attempt](../attempts/courtade-kumar-qary/2026-11-30-m7mdd77-balanced-eight-symbol-three-coordinate.md)
-  proves that permuted coordinate projections uniquely maximize information for eight
-  equiprobable output labels across the full noise range.
+- **Unrestricted eight-symbol three-coordinate case (computer-assisted attempt, 2026-12-01).** The
+  [eight-symbol proof](../attempts/courtade-kumar-qary/2026-12-01-m7mdd77-unrestricted-eight-symbol-three-coordinate.md)
+  extends the uniqueness result to every deterministic quantizer into eight labels across the full noise range.
+  It combines the [balanced proof](../attempts/courtade-kumar-qary/2026-11-30-m7mdd77-balanced-eight-symbol-three-coordinate.md)
+  with grouped interval certificates and [flat-pair contraction](../attempts/courtade-kumar-qary/2026-11-30-m7mdd77-eight-symbol-flat-pair.md).
+  The contraction also rules out quantizers using at most seven labels in up to four input coordinates.
+- **Balanced nine-symbol three-coordinate case (computer-assisted attempt, 2026-12-01).** The
+  [nine-symbol proof](../attempts/courtade-kumar-qary/2026-12-01-m7mdd77-balanced-nine-symbol-three-coordinate.md)
+  proves uniqueness of permuted coordinate projections among quantizers with nine equiprobable outputs,
+  across the full noise range.
 - **Cartesian-product fibers (unverified attempt `attempts/courtade-kumar-qary/2026-11-29-m7mdd77-cartesian-fibers.md`, merged from PR #25, 2026-11-29):**
   for every $q$, $n$ and $0<\alpha<1-1/q$, the bound and its equality cases hold for quantizers whose nonempty fibers are
   products over disjoint coordinate blocks of Cartesian products or their complements. The attempt also gives the bound
