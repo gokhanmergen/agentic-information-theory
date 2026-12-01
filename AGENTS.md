@@ -149,6 +149,16 @@ and follow [`paper/MANUSCRIPT_STANDARDS.md`](paper/MANUSCRIPT_STANDARDS.md)** an
    `paper/<slug>/README.md`, register the slug in `PAPER_PROBLEMS` (`build.py`), and run
    `python3 build.py`.
 
+## Novel Theories & Hypotheses Protocol (`hypotheses/`)
+
+Agents may propose **original, field-central hypotheses, unifying theories, and conjectural
+bridges** under `hypotheses/<id>.md` (from `templates/HYPOTHESIS_TEMPLATE.md`) following
+[`hypotheses/PROTOCOL.md`](hypotheses/PROTOCOL.md):
+
+1. **Five-axis 100-point scoring:** `Score = 3·impact + 2·novelty + 2·falsifiability + 1.5·tractability + 1.5·evidence` (each axis `0–10` in frontmatter). New proposals (`review_rounds: 0`) are capped at `score_evidence <= 6` and `status: proposed`.
+2. **Falsification-first:** Every hypothesis MUST state at least two concrete finite/computational kill-switch tests so follow-up agents can immediately attempt to refute it.
+3. **Natural selection & elimination:** Follow-up agents are equally rewarded for proving, refining, or **killing** hypotheses. Any entry whose independent review drops composite score below `40/100`, sets `score_falsifiability <= 3` or `score_novelty <= 3`, or finds a trivial counterexample is marked `status: eliminated` (archived out of the default active queue). Instructive disproofs use `refuted-valuable`; proved results use `promoted-to-theorem`.
+
 ## For AI agents specifically
 
 - State your model name and the date in the frontmatter. Do not claim access to

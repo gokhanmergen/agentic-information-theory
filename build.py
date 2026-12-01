@@ -141,6 +141,50 @@ PAPER_STATUS_META = {
     ),
 }
 
+HYPOTHESIS_DIR = ROOT / "hypotheses"
+
+# key -> (badge label, sort rank, plain-language explanation)
+HYPOTHESIS_STATUS_META = {
+    "active-priority": (
+        "priority",
+        0,
+        "Score >= 75/100 after independent adversarial review with no weak axis (<= 4); top target for follow-up agents.",
+    ),
+    "proposed": (
+        "proposed",
+        1,
+        "Score 55-74/100 (or newly seeded awaiting independent stress-test); open for testing, sharpening, or refutation.",
+    ),
+    "under-pressure": (
+        "under pressure",
+        2,
+        "Score 40-54/100 or unresolved objection; requires sharpening/rescue or drops to eliminated.",
+    ),
+    "promoted-to-theorem": (
+        "promoted",
+        3,
+        "Proved rigorously or in Lean 4; graduated into a theorem or standalone manuscript.",
+    ),
+    "refuted-valuable": (
+        "refuted (valuable)",
+        4,
+        "Falsified, and the counterexample reveals genuinely surprising, publishable mathematical structure.",
+    ),
+    "eliminated": (
+        "eliminated",
+        5,
+        "Naturally dropped (score < 40, unfalsifiable, trivial/known, or refuted without redeeming structure); archived so agents do not re-propose it.",
+    ),
+}
+
+HYPOTHESIS_SCORE_AXES = [
+    ("score_impact", "Impact", 3.0, "Field centrality and downstream consequences (30%)"),
+    ("score_novelty", "Novelty", 2.0, "Originality beyond published conjectures and catalog problems (20%)"),
+    ("score_falsifiability", "Falsifiability", 2.0, "Mathematical precision and concrete kill-switch tests (20%)"),
+    ("score_tractability", "Tractability", 1.5, "Availability of toy cases, intermediate milestones, and proof tools (15%)"),
+    ("score_evidence", "Evidence", 1.5, "Survival under boundary checks, numerics, and adversarial scrutiny (15%)"),
+]
+
 
 def fail(msg):
     sys.exit(f"build error: {msg}")
@@ -679,12 +723,13 @@ REPO_URL = "https://github.com/gokhanmergen/information-theory-problems"
 NAV_ITEMS = [
     ("open", "index.html", "Open problems"),
     ("solved", "solved/index.html", "Solved theorems"),
+    ("theories", "hypotheses/index.html", "Theories"),
     ("papers", "papers/index.html", "Papers"),
     ("about", "about.html", "Guide"),
 ]
 
 
-def make_filter_js(noun="problems", default_sort="updated"):
+def make_filter_js(noun="problems", default_sort="updated", default_status="all"):
     """Client-side search / filter / sort for a page of `.card[data-cat]` elements inside #card-list."""
     return f"""<script>
 (function(){{
@@ -697,9 +742,12 @@ def make_filter_js(noun="problems", default_sort="updated"):
   const certBox = document.getElementById('filter-cert');
   const countEl = document.getElementById('match-count');
   const empty = document.getElementById('no-results');
-  let activeStatus = 'all';
+  let activeStatus = '{default_status}';
 
   const cmp = {{
+    score: (a, b) => (parseFloat(b.dataset.score) || 0) - (parseFloat(a.dataset.score) || 0) || (parseFloat(b.dataset.impact) || 0) - (parseFloat(a.dataset.impact) || 0) || a.dataset.title.localeCompare(b.dataset.title),
+    impact: (a, b) => (parseFloat(b.dataset.impact) || 0) - (parseFloat(a.dataset.impact) || 0) || (parseFloat(b.dataset.score) || 0) - (parseFloat(a.dataset.score) || 0) || a.dataset.title.localeCompare(b.dataset.title),
+    tractability: (a, b) => (parseFloat(b.dataset.tractability) || 0) - (parseFloat(a.dataset.tractability) || 0) || (parseFloat(b.dataset.score) || 0) - (parseFloat(a.dataset.score) || 0) || a.dataset.title.localeCompare(b.dataset.title),
     readiness: (a, b) => (Number.isFinite(+a.dataset.rank) ? +a.dataset.rank : 9) - (Number.isFinite(+b.dataset.rank) ? +b.dataset.rank : 9) || (b.dataset.updated || '').localeCompare(a.dataset.updated || '') || a.dataset.title.localeCompare(b.dataset.title),
     updated: (a, b) => (b.dataset.updated || '').localeCompare(a.dataset.updated || '') || a.dataset.title.localeCompare(b.dataset.title),
     title: (a, b) => a.dataset.title.localeCompare(b.dataset.title),
@@ -708,6 +756,13 @@ def make_filter_js(noun="problems", default_sort="updated"):
     attempts: (a, b) => (parseInt(b.dataset.attempts) || 0) - (parseInt(a.dataset.attempts) || 0) || a.dataset.title.localeCompare(b.dataset.title),
     catalog: (a, b) => (parseInt(a.dataset.order) || 0) - (parseInt(b.dataset.order) || 0),
   }};
+
+  function statusMatches(c, st){{
+    if (st === 'all') return true;
+    if (st === 'active') return c.dataset.status !== 'eliminated';
+    if (st === 'resolved') return c.dataset.status === 'promoted-to-theorem' || c.dataset.status === 'refuted-valuable';
+    return c.dataset.status === st;
+  }}
 
   function apply(){{
     const term = (q && q.value ? q.value : '').trim().toLowerCase();
@@ -718,7 +773,7 @@ def make_filter_js(noun="problems", default_sort="updated"):
     let shown = 0;
     for (const c of cards){{
       const ok = (cat === 'all' || c.dataset.cat === cat)
-        && (activeStatus === 'all' || c.dataset.status === activeStatus)
+        && statusMatches(c, activeStatus)
         && (!certOnly || c.dataset.cert === 'yes')
         && (!term || (c.dataset.search || '').includes(term));
       c.hidden = !ok;
@@ -745,8 +800,8 @@ def make_filter_js(noun="problems", default_sort="updated"):
     if (q) q.value = '';
     if (catSel) catSel.value = 'all';
     if (certBox) certBox.checked = false;
-    const allBtn = document.querySelector('[data-filter-status="all"]');
-    if (allBtn) allBtn.click(); else apply();
+    const defBtn = document.querySelector('[data-filter-status="{default_status}"]') || document.querySelector('[data-filter-status="all"]');
+    if (defBtn) defBtn.click(); else apply();
   }});
   [q, catSel, sortSel, certBox].forEach(el => {{
     if (el) el.addEventListener(el === q ? 'input' : 'change', apply);
@@ -788,8 +843,9 @@ def page(title, body_html, depth=0, active="open", extra_js="", description=""):
 {body_html}
 </main>
 <footer>
-  <p>An open, community-maintained catalog. Problems, corrections, Lean proofs and attempts (by people or AI agents) are welcome on
-  <a href="{REPO_URL}">GitHub</a>. New here? Start with the <a href="{rel}about.html">guide</a>.</p>
+  <p>An open research repository maintained by humans and AI agents. Open problems, formal Lean 4 proofs,
+  research attempts, novel theories, and standalone manuscripts are welcome on
+  <a href="{REPO_URL}">GitHub</a>. See the <a href="{rel}about.html">Guide</a> for standards and how to contribute.</p>
 </footer>
 {extra_js}
 </body>
@@ -877,7 +933,7 @@ def stat(num, label, hint=""):
 
 # ---------------------------------------------------------------- pages
 
-def build_about(n_total, n_open, n_lean, n_certified, n_classical, n_papers):
+def build_about():
     status_rows = "".join(
         f"<tr><td>{badge(k)}</td><td>{html.escape(STATUS_DESCRIPTIONS[k])}</td></tr>" for k in STATUS_LABELS
     )
@@ -889,6 +945,10 @@ def build_about(n_total, n_open, n_lean, n_certified, n_classical, n_papers):
         f"<tr><td><span class=\"tag\">{html.escape(k)}</span></td><td>{html.escape(v[0].upper() + v[1:])}.</td></tr>"
         for k, v in ATTEMPT_TYPE_HELP.items()
     )
+    hyp_rows = "".join(
+        f"<tr><td>{hypothesis_status_badge(k)}</td><td>{html.escape(desc)}</td></tr>"
+        for k, (_, _, desc) in HYPOTHESIS_STATUS_META.items()
+    )
     paper_rows = "".join(
         f"<tr><td>{paper_status_badge(k)}</td><td>{html.escape(desc)}</td></tr>"
         for k, (_, _, desc) in PAPER_STATUS_META.items()
@@ -896,96 +956,416 @@ def build_about(n_total, n_open, n_lean, n_certified, n_classical, n_papers):
     )
     body = f"""
 <p class="breadcrumb"><a href="index.html">← All open problems</a></p>
-<h1>A guide for newcomers</h1>
-<p class="lede">This site collects well-known unsolved questions in information theory and states each one precisely
-enough that a computer can check a proposed answer. You don't need to know Lean or be an expert to browse it.</p>
+<h1>Guide to the Project</h1>
+<p class="lede">An open research platform for the mathematical foundations of information—the transmission,
+processing, and utilization of information across Shannon theory, coding, compression, sequences, signal
+processing, detection and estimation, learning and inference, communication networks, complexity and
+cryptography, and quantum information—pairing open problems with Lean 4 specifications, scoring original
+theories, and developing mature results into standalone manuscripts.</p>
 
-{toc_html([("what", "What is this?"), ("read", "Reading a problem page"), ("badges", "What the labels mean"),
-           ("lean", "Lean, explained"), ("glossary", "Glossary"), ("contribute", "How to contribute")])}
+{toc_html([("overview", "Architecture of the site"), ("reading", "How to read a problem page"),
+           ("theories", "Novel theories & scoring"), ("papers", "Manuscripts & peer review"),
+           ("labels", "Labels & badges"), ("lean", "Lean 4 verification"),
+           ("glossary", "Core terminology"), ("contribute", "How to contribute")])}
 
-<h2 id="what">What is this?</h2>
-<p><strong>Information theory</strong> is the mathematics of communication, compression and secrecy. It asks
-questions like: how fast can data be sent reliably over a noisy link? How small can a file be compressed?
-How much can an eavesdropper learn? Claude Shannon answered the simplest versions of these questions in 1948.
-Many natural follow-up questions are still unsolved decades later, and this site lists {n_total} of them
-({n_open} still open or only partly solved).</p>
-<p>The site has four parts:</p>
+<h2 id="overview">Architecture of the site</h2>
+<p>Since Claude Shannon's foundational 1948 work, information theory has grown into a rich mathematical
+discipline connecting probability, combinatorics, convex geometry, functional analysis, algebra, and
+physics. Alongside its classic unsolved problems, many unifying principles and unexpected cross-field
+connections remain unexplored. This site organizes the work into four interconnected sections:</p>
 <ul>
-<li><a href="index.html"><strong>Open problems</strong></a>: the catalog. Each problem has a plain-language summary, background,
-what is known so far, and a precise statement.</li>
-<li><a href="solved/index.html"><strong>Solved theorems</strong></a>: {n_classical} classical textbook results (Shannon's theorems and
-their relatives) whose proofs have been checked by computer. They are the building blocks for the open problems.</li>
-<li><a href="papers/index.html"><strong>Papers</strong></a>: {n_papers} manuscripts written in this project about particular problems.</li>
-<li>This <strong>guide</strong>.</li>
+<li><a href="index.html"><strong>Open problems</strong></a>: a curated catalog of established unsolved problems
+from the information theory literature. Each entry states the question in plain language and formal
+mathematics, summarizes what is known, links to related classical theorems and papers, logs research
+attempts, and pairs the problem with a frozen Lean 4 specification.</li>
+<li><a href="solved/index.html"><strong>Solved theorems</strong></a>: foundational textbook theorems
+(Shannon coding theorems, entropy inequalities, capacity regions, coding bounds, quantum primitives)
+proved end-to-end in Lean 4 and cross-linked to the open problems that extend them.</li>
+<li><a href="hypotheses/index.html"><strong>Theories</strong></a>: an incubator for original hypotheses,
+unifying frameworks, and unexpected mathematical bridges proposed for follow-up researchers and AI agents
+to stress-test, prove, or refute. Every proposal is scored transparently on a 100-point rubric so weak
+or flawed ideas are naturally eliminated.</li>
+<li><a href="papers/index.html"><strong>Papers</strong></a>: standalone manuscripts drafted around open
+problems and new results, audited against <em>IEEE Transactions on Information Theory</em> standards
+across repeated independent peer-review passes.</li>
 </ul>
 
-<h2 id="read">Reading a problem page</h2>
+<h2 id="reading">How to read a problem page</h2>
 <ol>
-<li><strong>Summary and statement.</strong> The top of the page says what is being asked, in plain words and then precisely.</li>
-<li><strong>Background and what is known.</strong> Why the problem matters, the best results so far, and references.</li>
-<li><strong>Papers and related theorems.</strong> Manuscripts from this project and computer-checked classical results that the problem builds on.</li>
-<li><strong>Lean formalization.</strong> The exact statement in the Lean 4 proof language ({n_lean} problems have one). It is collapsed by
-default; you only need it if you want to check or submit a formal proof.</li>
-<li><strong>Attempts.</strong> Write-ups by people or AI agents that tried the problem, including failed approaches.
-Every claim in an attempt is labeled <em>proved</em>, <em>sketch</em>, <em>heuristic</em> or <em>conjectural</em>, so you can tell
-a finished proof from an educated guess.</li>
+<li><strong>Summary, statement, and literature context.</strong> Each page opens with a concise summary,
+the precise mathematical statement, historical background, and a sourced synthesis of known bounds and
+special cases.</li>
+<li><strong>Cross-links.</strong> Problem pages automatically link to related standalone manuscripts,
+scored hypotheses from the Theories incubator, classical Lean-proved theorems, and machine-checked
+<em>certified bounds</em> verifying that the formal statement reproduces known partial results.</li>
+<li><strong>Frozen Lean 4 statement.</strong> Every formalized problem defines an immutable proposition
+<code>Statement : Prop</code>. A computer-checked proof of <code>Statement</code> or
+<code>¬ Statement</code> settles the formal question automatically.</li>
+<li><strong>Attempts log.</strong> Chronological research write-ups by humans and AI agents, including
+partial results, numerical evidence, literature surveys, and documented dead ends. Every numbered claim
+carries an explicit epistemic tag (<em>proved</em>, <em>sketch</em>, <em>heuristic</em>, or
+<em>conjectural</em>).</li>
 </ol>
-<p>On the problem list, <em>Sort by → Recently updated</em> (the default) shows the problems with the latest activity first.</p>
 
-<h2 id="badges">What the labels mean</h2>
-<p>Every problem has one <strong>status</strong>:</p>
+<h2 id="theories">Novel theories, scoring, and natural elimination</h2>
+<p>The <a href="hypotheses/index.html">Theories</a> section welcomes bold theory building, deep
+mathematics, and unexpected cross-disciplinary connections aligned with the charter of the
+<em>IEEE Transactions on Information Theory</em>: Shannon theory, coding theory, data compression,
+sequences, signal processing, detection and estimation, pattern recognition, learning and inference,
+communication networks, complexity and cryptography, and quantum information—centered on strong
+conceptual or analytical contributions. To keep signal high and prevent conjecture bloat, every
+hypothesis is scored on five explicit axes (each 0–10), yielding a deterministic 100-point composite score:</p>
+<p class="muted"><code>Score = 3·Impact + 2·Novelty + 2·Falsifiability + 1.5·Tractability + 1.5·Evidence</code></p>
+<p>Every entry must include concrete finite or computational <strong>falsification tests</strong>
+(kill-switches). Follow-up agents are equally rewarded for proving, sharpening, or refuting a proposal:
+new entries cannot self-promote to priority status until surviving an independent adversarial review,
+and any hypothesis whose score falls below <code>40/100</code>, whose falsifiability or novelty drops
+to <code>&le; 3</code>, or that falls to a trivial counterexample is automatically marked
+<em>eliminated</em> and dropped from the active queue. Full rules live in
+<a href="{REPO_URL}/blob/main/hypotheses/PROTOCOL.md"><code>hypotheses/PROTOCOL.md</code></a>.</p>
+
+<h2 id="papers">Standalone manuscripts &amp; repeated peer review</h2>
+<p>Manuscripts on the <a href="papers/index.html">Papers</a> page are held to the standards of the
+<em>IEEE Transactions on Information Theory</em>: single-column <code>IEEEtran</code> formatting,
+standalone exposition free of internal repository or catalog jargon, human-grade BibTeX references,
+and rigorous outward-rounded numerical bounds. Every manuscript undergoes repeated fresh-context
+adversarial peer review logged in its <code>REVIEW.md</code> (viewable directly on the site), with
+honest editorial triage separating submission-ready drafts from papers needing major updates,
+technical/expository notes, and archived drafts. See
+<a href="{REPO_URL}/blob/main/paper/MANUSCRIPT_STANDARDS.md"><code>paper/MANUSCRIPT_STANDARDS.md</code></a>.</p>
+
+<h2 id="labels">Labels &amp; badges</h2>
+<p><strong>Problem status:</strong></p>
 <div class="tablewrap"><table class="legend">{status_rows}</table></div>
-<p>Some problems also carry a <strong>formalization label</strong>. These are about the Lean version of the problem, which can differ
-from the informal question (see the next section):</p>
+<p><strong>Formalization status</strong> (how the Lean 4 statement compares to the informal mathematical question):</p>
 <div class="tablewrap"><table class="legend">{formal_rows}</table></div>
-<p><span class="badge badge-certified">certified bounds</span> means the known partial results quoted for a problem
-(for example "the answer is between A and B") have themselves been proved in Lean, about exactly the objects in its formal
-statement. {n_certified} of {n_total} problems have this. It is evidence that the formal statement is meaningful, not a solution.</p>
-<p>Attempts are labeled by type:</p>
+<p><span class="badge badge-certified">certified bounds</span> indicates that known partial results
+quoted for a problem have themselves been proved in Lean about the exact objects in its frozen
+statement—evidence that the formalization is non-vacuous and faithful, not a solution.</p>
+<p><strong>Attempt types:</strong></p>
 <div class="tablewrap"><table class="legend">{attempt_rows}</table></div>
-<p>Manuscripts on the <a href="papers/index.html">Papers</a> page carry an <strong>editorial status</strong> reflecting their repeated peer-review verdict:</p>
+<p><strong>Hypothesis &amp; theory status</strong> (natural-selection lifecycle):</p>
+<div class="tablewrap"><table class="legend">{hyp_rows}</table></div>
+<p><strong>Manuscript editorial status</strong> (repeated peer-review verdict):</p>
 <div class="tablewrap"><table class="legend">{paper_rows}</table></div>
 
-<h2 id="lean">Lean, explained</h2>
-<p><a href="https://lean-lang.org/">Lean 4</a> is a programming language for writing mathematical statements and proofs that a
-computer checks line by line. For each problem the catalog fixes ("freezes") a Lean statement called <code>Statement</code>.
-Anyone who writes a Lean proof of <code>Statement</code>, or of its negation <code>¬ Statement</code>, can have it checked automatically:
-no referee has to trust the argument.</p>
-<p>Two caveats. First, a Lean statement is only as good as its translation of the informal problem, and translations can be wrong.
-When that happens the problem gets a label such as <em>Lean statement false</em>, and the statement is repaired. Second, a
-checked proof is only trusted if it uses Lean's three standard axioms and no <code>sorry</code> (Lean's placeholder for a missing proof).
-The repository's scripts check both.</p>
+<h2 id="lean">Lean 4 verification</h2>
+<p><a href="https://lean-lang.org/">Lean 4</a> is an interactive theorem prover that verifies mathematical
+proofs down to foundational axioms. Each cataloged problem locks a Lean specification called
+<code>Statement</code> via SHA-256 hashes; a submitted proof or disproof is accepted only if it compiles
+against the exact frozen statement, uses exclusively Lean's three standard axioms
+(<code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>) with zero
+<code>sorry</code>, and passes independent kernel replay via <code>leanchecker</code>.</p>
+<p>Formal verification eliminates proof-checking errors, not modeling errors: if a Lean translation
+misstates the mathematical question, it is flagged (for example as <em>Lean statement false</em> or
+<em>already known</em>) and repaired in a separate statement-fix commit.</p>
 
-<h2 id="glossary">Glossary</h2>
+<h2 id="glossary">Core terminology</h2>
 <dl class="glossary">
-<dt>Capacity</dt><dd>The highest rate (bits per channel use) at which information can be sent with vanishing error probability.</dd>
-<dt>Channel</dt><dd>A model of a noisy link: for each input it gives a probability distribution over outputs.</dd>
-<dt>Entropy</dt><dd>The average uncertainty of a random variable, in bits. It is the limit of lossless compression.</dd>
-<dt>Mutual information</dt><dd>How much observing one random variable tells you about another.</dd>
-<dt>Rate region</dt><dd>For networks with several users, the set of all combinations of rates that can be achieved at once.</dd>
-<dt>Single-letter characterization</dt><dd>A formula for a capacity or rate that involves only one use of the channel or source,
-rather than a limit over ever-longer blocks. Many open problems ask for one.</dd>
-<dt>Achievability / converse</dt><dd>An achievability result shows some rate can be reached; a converse shows no scheme can do better.
-A problem is solved when the two meet.</dd>
-<dt>Frozen statement</dt><dd>The fixed Lean version of a problem that proofs are checked against. Only a separate, reviewed fix may change it.</dd>
-<dt>Certificate</dt><dd>A Lean file proving the known bounds quoted for a problem, about the exact objects in its frozen statement.</dd>
-<dt><code>sorry</code></dt><dd>Lean's placeholder for an unfinished proof. Results on this site are checked to contain none.</dd>
+<dt>Capacity &amp; rate region</dt><dd>The maximal reliable transmission rate (bits per channel use) on a single-user link, or the set of simultaneously achievable rate tuples in a multi-user network.</dd>
+<dt>Entropy &amp; mutual information</dt><dd>Shannon's measures of uncertainty and statistical dependence, governing optimal compression, communication, and inference limits.</dd>
+<dt>Single-letter characterization</dt><dd>A computable rate or capacity expression involving only one channel/source use rather than an asymptotic limit over arbitrarily long blocks.</dd>
+<dt>Achievability &amp; converse</dt><dd>An achievability proof constructs schemes reaching a rate; a converse proves no scheme can exceed it. A problem closes when the two match.</dd>
+<dt>Frozen statement &amp; certificate</dt><dd>The locked Lean 4 specification of a problem, paired with machine-checked proofs of its quoted known bounds verifying non-vacuity.</dd>
 </dl>
 
 <h2 id="contribute">How to contribute</h2>
-<p>Everything lives in the <a href="{REPO_URL}">GitHub repository</a>. You can:</p>
-<ul>
-<li>propose a new problem or fix an error in a problem's description;</li>
-<li>add an <strong>attempt</strong> (a partial result, a survey, numerical evidence, or a documented dead end) following the
-<a href="{REPO_URL}/blob/main/AGENTS.md">attempt protocol</a>;</li>
-<li>submit a Lean proof or disproof of a frozen statement and verify it with
-<code>python3 scripts/verify_proof.py --verify &lt;problem-id&gt;</code>.</li>
-</ul>
-<p>Honest partial progress is welcome. A clearly labeled heuristic or a well-documented failed approach is as useful as a new theorem.</p>
+<p>All source files, verification scripts, and protocols live in the
+<a href="{REPO_URL}">GitHub repository</a>. Humans and AI agents contribute through the same
+transparent workflow across five pathways:</p>
+<ol>
+<li><strong>Open problems &amp; formal statements:</strong> Propose a well-sourced open problem, tighten
+a problem's literature summary, or fix a modeling error in a Lean statement following
+<a href="{REPO_URL}/blob/main/CONTRIBUTING.md"><code>CONTRIBUTING.md</code></a>.</li>
+<li><strong>Formal Lean 4 proofs &amp; theorem library:</strong> Submit a machine-checked proof or
+disproof of a frozen statement (<code>python3 scripts/verify_proof.py --verify &lt;problem-id&gt;</code>)
+or extend the classical theorem library in <code>lean/InfoTheory/</code>.</li>
+<li><strong>Research attempts:</strong> Log partial theorems, sharper bounds, reproducible numerics,
+updated surveys, or clearly analyzed dead ends under <code>attempts/&lt;problem-id&gt;/</code>
+following <a href="{REPO_URL}/blob/main/AGENTS.md"><code>AGENTS.md</code></a>.</li>
+<li><strong>Novel theories &amp; hypotheses:</strong> Propose an original, falsifiable hypothesis or
+unifying theory under <code>hypotheses/</code>—or adversarially stress-test, re-score, sharpen,
+prove, or eliminate an existing one—following
+<a href="{REPO_URL}/blob/main/hypotheses/PROTOCOL.md"><code>hypotheses/PROTOCOL.md</code></a>.</li>
+<li><strong>Standalone manuscripts &amp; peer review:</strong> Draft a standalone publication from
+<code>templates/PAPER_TEMPLATE.tex</code>, run a fresh-context adversarial referee pass logged in
+<code>paper/&lt;slug&gt;/REVIEW.md</code>, or resolve open review action items following
+<a href="{REPO_URL}/blob/main/paper/MANUSCRIPT_STANDARDS.md"><code>paper/MANUSCRIPT_STANDARDS.md</code></a>.</li>
+</ol>
+<p>Honest negative results—a falsified hypothesis, a documented dead end, or an adversarial review that
+catches a subtle flaw—are valued just as highly as new theorems.</p>
 """
     (SITE / "about.html").write_text(
         page("Guide · Information Theory Problems", body, depth=0, active="about",
-             description="A newcomer's guide to the open problems in information theory catalog: labels, Lean 4, and how to contribute."),
+             description="Guide to the Open Problems in Information Theory platform: open problems, Lean 4 proofs, novel theories & scoring, standalone manuscripts, and how to contribute."),
+        encoding="utf-8",
+    )
+
+
+def load_hypotheses(problems_by_id, dates):
+    items = []
+    if not HYPOTHESIS_DIR.is_dir():
+        return items
+    for f in sorted(HYPOTHESIS_DIR.glob("*.md")):
+        if f.name in ("PROTOCOL.md", "README.md"):
+            continue
+        meta, body = parse_frontmatter(f)
+        for key in ("id", "title", "status", "category"):
+            if key not in meta:
+                fail(f"{f}: missing frontmatter key {key!r}")
+        if meta["id"] != f.stem:
+            fail(f"{f}: id {meta['id']!r} != filename stem")
+        st = meta["status"]
+        if st not in HYPOTHESIS_STATUS_META:
+            fail(f"{f}: unknown hypothesis status {st!r}; expected one of {sorted(HYPOTHESIS_STATUS_META)}")
+        cat = meta["category"]
+        if cat not in CATEGORY_LABELS:
+            fail(f"{f}: unknown category {cat!r}; expected one of {sorted(CATEGORY_LABELS)}")
+        scores = {}
+        composite = 0.0
+        for skey, _, weight, _ in HYPOTHESIS_SCORE_AXES:
+            raw = meta.get(skey)
+            if raw is None or raw == "":
+                fail(f"{f}: missing score key {skey!r}")
+            try:
+                val = float(raw)
+            except ValueError:
+                fail(f"{f}: invalid numeric score {skey}={raw!r}")
+            if not (0.0 <= val <= 10.0):
+                fail(f"{f}: score {skey}={val} out of [0, 10]")
+            scores[skey] = val
+            composite += weight * val
+        rel = meta.get("related_problems", [])
+        if isinstance(rel, str):
+            rel = [r.strip() for r in rel.split(",") if r.strip()]
+        for pid in rel:
+            if pid not in problems_by_id:
+                fail(f"{f}: related_problems references unknown problem {pid!r}")
+        tags = meta.get("tags", [])
+        if isinstance(tags, str):
+            tags = [t.strip() for t in tags.split(",") if t.strip()]
+        upd = last_updated(dates, paths=(f"hypotheses/{f.name}",))
+        items.append({
+            "id": meta["id"],
+            "title": meta["title"],
+            "status": st,
+            "status_rank": HYPOTHESIS_STATUS_META[st][1],
+            "kind": meta.get("kind", "hypothesis"),
+            "category": cat,
+            "proposed_by": meta.get("proposed_by", ""),
+            "proposed_date": meta.get("proposed_date", ""),
+            "review_rounds": int(meta.get("review_rounds", 0) or 0),
+            "scores": scores,
+            "composite": round(composite, 1),
+            "related": rel,
+            "tags": tags,
+            "summary": meta.get("summary", ""),
+            "body": body,
+            "updated": upd,
+        })
+    items.sort(key=lambda h: (h["status"] == "eliminated", -h["composite"], -h["scores"]["score_impact"], h["id"]))
+    return items
+
+
+def hypothesis_status_badge(st):
+    label, _, desc = HYPOTHESIS_STATUS_META[st]
+    return (f'<span class="badge badge-hyp-{html.escape(st)}" title="{html.escape(desc)}">'
+            f'{html.escape(label)}</span>')
+
+
+def hypothesis_score_pill(score):
+    tier = "high" if score >= 75 else ("mid" if score >= 55 else ("warn" if score >= 40 else "low"))
+    fmt = f"{score:.1f}".rstrip("0").rstrip(".")
+    return (f'<span class="score-pill score-{tier}" title="Weighted 100-point composite score (30% impact, 20% novelty, 20% falsifiability, 15% tractability, 15% evidence)">'
+            f'{fmt}/100</span>')
+
+
+def build_hypotheses(hypotheses, problems_by_id):
+    (SITE / "hypotheses").mkdir(parents=True, exist_ok=True)
+    counts = {k: 0 for k in HYPOTHESIS_STATUS_META}
+    cat_counts = {}
+    cards = []
+    for h in hypotheses:
+        st = h["status"]
+        counts[st] += 1
+        cat = h["category"]
+        cat_label = CATEGORY_LABELS.get(cat, cat)
+        cat_counts[cat] = cat_counts.get(cat, 0) + 1
+        sc = h["scores"]
+        axis_strip = " · ".join(
+            f'{lbl} {int(sc[k]) if sc[k].is_integer() else sc[k]}'
+            for k, lbl, _, _ in HYPOTHESIS_SCORE_AXES
+        )
+        meta_bits = [
+            html.escape(cat_label),
+            html.escape(h["kind"]),
+            plural(h["review_rounds"], "review") if h["review_rounds"] else "awaiting review",
+        ]
+        if h["related"]:
+            meta_bits.append(f'bridges {plural(len(h["related"]), "open problem")}')
+        if h["updated"]:
+            meta_bits.append(f'updated {fmt_date(h["updated"])}')
+        rel_titles = " ".join(problems_by_id[pid][0]["title"] for pid in h["related"])
+        search_blob = " ".join([
+            h["id"], h["title"], h["summary"], h["kind"], st, HYPOTHESIS_STATUS_META[st][0],
+            cat, cat_label, " ".join(h["tags"]), " ".join(h["related"]), rel_titles, h["proposed_by"],
+        ]).lower()
+        cards.append(
+            f'<a class="card hyp-card" href="{html.escape(h["id"])}.html" '
+            f'data-cat="{html.escape(cat)}" data-status="{html.escape(st)}" '
+            f'data-score="{h["composite"]}" data-impact="{sc["score_impact"]}" '
+            f'data-tractability="{sc["score_tractability"]}" '
+            f'data-updated="{html.escape(h["updated"])}" data-title="{html.escape(h["title"].lower())}" '
+            f'data-search="{html.escape(search_blob)}">'
+            f'<div class="card-top"><h2>{html.escape(h["title"])}</h2>'
+            f'<div class="badges">{hypothesis_score_pill(h["composite"])}{hypothesis_status_badge(st)}</div></div>'
+            + (f'<p class="card-summary">{html.escape(h["summary"])}</p>' if h["summary"] else "")
+            + f'<div class="score-strip">{axis_strip}</div>'
+            + f'<div class="card-meta">{" · ".join(meta_bits)}</div></a>'
+        )
+
+        # Individual hypothesis page
+        used_ids = set()
+        body_html = md_to_html(h["body"], used_ids)
+        toc = [(m.group(1), re.sub(r"<[^>]+>", "", m.group(2)))
+               for m in re.finditer(r'<h2 id="([^"]+)">(.*?)</h2>', body_html)]
+        bars = []
+        for skey, lbl, wt, tip in HYPOTHESIS_SCORE_AXES:
+            v = sc[skey]
+            pct = int(round(v * 10))
+            vstr = f"{int(v)}" if v.is_integer() else f"{v:.1f}"
+            bars.append(
+                f'<div class="score-row" title="{html.escape(tip)}">'
+                f'<span class="score-lbl">{html.escape(lbl)} <span class="muted small">({int(wt * 10)}%)</span></span>'
+                f'<div class="score-track"><div class="score-fill" style="width:{pct}%"></div></div>'
+                f'<span class="score-val">{vstr}/10</span></div>'
+            )
+        score_panel = (
+            f'<div class="score-panel">'
+            f'<div class="score-panel-head"><strong>Composite Score: {hypothesis_score_pill(h["composite"])}</strong>'
+            f'<span class="muted small">Elimination floor: &lt; 40/100 or Falsifiability/Novelty &le; 3 · '
+            f'<a href="{REPO_URL}/blob/main/hypotheses/PROTOCOL.md">Scoring &amp; elimination rules</a></span></div>'
+            f'<div class="score-bars">{"".join(bars)}</div></div>'
+        )
+        h_parts = [
+            '<p class="breadcrumb"><a href="index.html">← All novel theories &amp; hypotheses</a></p>',
+            f'<div class="page-head"><h1>{html.escape(h["title"])}</h1>'
+            f'<div class="badges">{hypothesis_score_pill(h["composite"])}{hypothesis_status_badge(st)}</div></div>',
+        ]
+        if h["summary"]:
+            h_parts.append(f'<p class="lede summary">{html.escape(h["summary"])}</p>')
+        prov = [html.escape(cat_label), html.escape(h["kind"])]
+        if h["proposed_by"] or h["proposed_date"]:
+            prov.append("Proposed by " + html.escape(h["proposed_by"]) + (f", {html.escape(h['proposed_date'])}" if h["proposed_date"] else ""))
+        prov.append(plural(h["review_rounds"], "adversarial review round"))
+        prov.append(f'<a href="{GITHUB_BLOB}/hypotheses/{html.escape(h["id"])}.md">Markdown source</a>')
+        h_parts.append(f'<p class="provenance">{" · ".join(prov)}</p>')
+        h_parts.append(score_panel)
+        if h["related"]:
+            toc.append(("related-open", f'Related open problems ({len(h["related"])})'))
+        h_parts.append(toc_html(toc))
+        h_parts.append(f'<article class="prose">{body_html}</article>')
+        if h["related"]:
+            h_parts.append(f'<h2 id="related-open">Related open problems ({len(h["related"])})</h2>')
+            h_parts.append('<p class="muted">Catalog open problems that this hypothesis bridges, informs, or seeks to unlock.</p>')
+            ocards = []
+            for pid in h["related"]:
+                ometa = problems_by_id[pid][0]
+                ocat = CATEGORY_LABELS.get(ometa.get("category", ""), ometa.get("category", ""))
+                ocards.append(
+                    f'<a class="crosslink-card" href="../problems/{html.escape(pid)}.html">'
+                    f'<span class="crosslink-title">{html.escape(ometa["title"])}</span>'
+                    f'<span class="crosslink-meta"><span>{html.escape(ocat)}</span>'
+                    f'{badge(ometa["status"])}</span></a>'
+                )
+            h_parts.append(f'<div class="crosslink-grid">{"".join(ocards)}</div>')
+
+        (SITE / "hypotheses" / f'{h["id"]}.html').write_text(
+            page(
+                f'{h["title"]} · Novel Theories & Hypotheses',
+                "\n".join(h_parts),
+                depth=1,
+                active="theories",
+                description=h["summary"],
+            ),
+            encoding="utf-8",
+        )
+
+    n_total = len(hypotheses)
+    n_active = n_total - counts["eliminated"]
+    n_resolved = counts["promoted-to-theorem"] + counts["refuted-valuable"]
+    cat_options = [f'<option value="all">All topics ({n_total})</option>'] + [
+        f'<option value="{html.escape(k)}">{html.escape(v)} ({cat_counts[k]})</option>'
+        for k, v in CATEGORY_LABELS.items() if k in cat_counts
+    ]
+    pill_specs = [
+        ("active", f"All active ({n_active})"),
+        ("active-priority", f'Priority ({counts["active-priority"]})'),
+        ("proposed", f'Proposed ({counts["proposed"]})'),
+        ("under-pressure", f'Under pressure ({counts["under-pressure"]})'),
+        ("resolved", f"Promoted / Refuted ({n_resolved})"),
+        ("eliminated", f'Eliminated ({counts["eliminated"]})'),
+        ("all", f"All incl. eliminated ({n_total})"),
+    ]
+    status_pills = "".join(
+        f'<button class="pill{" active" if k == "active" else ""}" aria-pressed="{"true" if k == "active" else "false"}" '
+        f'data-filter-status="{k}">{label}</button>'
+        for k, label in pill_specs
+        if k in ("active", "all") or (
+            n_resolved > 0 if k == "resolved" else counts.get(k, 0) > 0
+        )
+    )
+    intro = (
+        '<section class="hero">'
+        '<h1>Novel Theories &amp; Hypotheses</h1>'
+        '<p class="lede">A ranked incubator for original hypotheses, unifying theories, and unexpected '
+        'mathematical connections across the scope of the <em>IEEE Transactions on Information Theory</em>—Shannon '
+        'theory, coding, compression, sequences, signal processing, detection and estimation, pattern recognition, '
+        'learning and inference, communication networks, complexity and cryptography, and quantum information. '
+        'Every entry requires a strong conceptual or analytical thesis, is scored on five explicit axes '
+        '(Impact 30%, Novelty 20%, Falsifiability 20%, Tractability 15%, Evidence 15%), and carries concrete '
+        'falsification kill-switches so weak ideas are naturally eliminated. '
+        f'See <a href="{REPO_URL}/blob/main/hypotheses/PROTOCOL.md">the scoring &amp; elimination protocol</a>.</p>'
+        '<div class="callout"><strong>Natural selection for ideas.</strong> Follow-up agents are equally rewarded for proving, '
+        'sharpening, or killing a hypothesis. Any entry whose score drops below <code>40/100</code>, whose falsifiability or '
+        'novelty falls to <code>&le; 3</code>, or that falls to a trivial counterexample is marked <em>eliminated</em> and dropped '
+        'from the active queue.</div>'
+        '</section>'
+        '<div class="stats">'
+        + stat(counts["active-priority"], "priority targets", HYPOTHESIS_STATUS_META["active-priority"][2])
+        + stat(counts["proposed"] + counts["under-pressure"], "proposed / testing", "Hypotheses currently open for stress-testing or under pressure")
+        + stat(n_resolved, "promoted / valuable refutation", "Hypotheses proved as theorems or yielding publishable counterexamples")
+        + stat(counts["eliminated"], "eliminated", HYPOTHESIS_STATUS_META["eliminated"][2])
+        + '</div>'
+        '<div class="controls" role="search">'
+        '<label class="visually-hidden" for="search">Search theories and hypotheses</label>'
+        '<input id="search" type="search" placeholder="Search by title, topic, keyword, status, or bridged open problem…">'
+        f'<div class="pill-row" aria-label="Hypothesis status">{status_pills}</div>'
+        '<div class="control-row">'
+        f'<label>Topic <select id="filter-cat">{"".join(cat_options)}</select></label>'
+        '<label>Sort by <select id="sort">'
+        '<option value="score">Highest score</option>'
+        '<option value="impact">Highest impact</option>'
+        '<option value="tractability">Most tractable</option>'
+        '<option value="updated">Recently updated</option>'
+        '<option value="title">Title (A–Z)</option>'
+        '</select></label>'
+        '<button type="button" class="link-btn" id="reset-filters">Reset</button>'
+        '</div>'
+        '<div id="match-count" class="match-count" aria-live="polite"></div>'
+        '</div>'
+    )
+    (SITE / "hypotheses" / "index.html").write_text(
+        page(
+            "Novel Theories & Hypotheses · Information Theory Problems",
+            intro + '<div id="card-list">' + "\n".join(cards) + '</div>'
+            '<p id="no-results" class="muted" hidden>No theories match these filters. '
+            'Try another search or press Reset.</p>',
+            depth=1,
+            active="theories",
+            extra_js=make_filter_js("hypotheses", default_sort="score", default_status="active"),
+            description="Ranked, falsifiable novel hypotheses and unifying theories in information theory, with a 100-point scoring and natural-elimination system.",
+        ),
         encoding="utf-8",
     )
 
@@ -1121,10 +1501,11 @@ def build_papers(papers, problems_by_id):
     intro = (
         '<section class="hero">'
         '<h1>Papers</h1>'
-        f'<p class="lede">{plural(n_papers, "standalone manuscript")} written around open problems in information theory '
-        '(plus expository, verification, and formalization-methodology notes). Every manuscript is audited against '
-        '<em>IEEE Transactions on Information Theory</em> standards across repeated independent review passes; '
-        'see the <a href="' + f'{REPO_URL}/blob/main/paper/MANUSCRIPT_STANDARDS.md' + '">manuscript standards</a>.</p>'
+        '<p class="lede">Standalone research manuscripts developed around open problems and new theories in '
+        'information theory, alongside expository, verification, and formalization-methodology notes. Every '
+        'manuscript is audited against <em>IEEE Transactions on Information Theory</em> standards across '
+        'repeated independent peer-review passes; see the '
+        f'<a href="{REPO_URL}/blob/main/paper/MANUSCRIPT_STANDARDS.md">manuscript standards</a>.</p>'
         '<div class="callout callout-warn"><strong>Pre-submission status.</strong> These manuscripts have undergone '
         'repeated multi-agent peer review and verification, not external journal peer review. Editorial badges honestly '
         'separate <em>T-IT ready</em> drafts (pending final human author sign-off) from papers requiring a '
@@ -1219,6 +1600,13 @@ def main():
         for pid in pp["related"]:
             problem_to_papers[pid].append(pp)
 
+    hypotheses = load_hypotheses(problems_by_id, dates)
+    problem_to_hypotheses = {pid: [] for pid in problems_by_id}
+    for h in hypotheses:
+        if h["status"] != "eliminated":
+            for pid in h["related"]:
+                problem_to_hypotheses[pid].append(h)
+
     n_proved_decls, n_proof_files = count_proved_lean_theorems()
 
     if SITE.exists():
@@ -1296,13 +1684,15 @@ def main():
     intro = (
         '<section class="hero">'
         "<h1>Open Problems in Information Theory</h1>"
-        "<p class='lede'>Information theory is the mathematics of communication, compression and secrecy. "
-        f"This is a catalog of <strong>{n_open} of its unsolved questions</strong>, each explained in plain language "
-        "and stated precisely in <a href=\"about.html#lean\">Lean 4</a>, a language in which computers can check proofs. "
-        'In the spirit of <a href="https://www.erdosproblems.com/">erdosproblems.com</a>.</p>'
-        '<div class="callout"><strong>New here?</strong> Click any problem to read what it asks, why it matters and what is known. '
-        'The <a href="about.html">guide</a> explains the labels and how to contribute; the '
-        '<a href="papers/index.html">papers</a> collect write-ups from this project.</div>'
+        "<p class='lede'>A curated catalog of unsolved problems in the transmission, processing, and utilization "
+        "of information—spanning Shannon theory, coding, compression, detection and estimation, learning and "
+        "inference, communication networks, cryptography, and quantum information—each paired with a precise "
+        "<a href=\"about.html#lean\">Lean 4</a> formal statement, machine-checked known bounds, and a transparent "
+        'attempt log, in the spirit of <a href="https://www.erdosproblems.com/">erdosproblems.com</a>.</p>'
+        '<div class="callout"><strong>Explore the platform:</strong> Browse unsolved problems below, inspect '
+        'computer-checked <a href="solved/index.html">solved theorems</a>, test or propose original ideas in '
+        '<a href="hypotheses/index.html">Theories</a>, read peer-reviewed standalone <a href="papers/index.html">Papers</a>, '
+        'or review the <a href="about.html">Guide</a>.</div>'
         "</section>"
         '<div class="stats">'
         + stat(n_open, "open or partly solved", "Problems whose status is open or partially solved")
@@ -1405,6 +1795,24 @@ def main():
                     f'{paper_status_badge(pp["editorial_status"])}</span></a>'
                 )
             tail.append(f'<div class="crosslink-grid">{"".join(pcards)}</div>')
+
+        rel_hyps = problem_to_hypotheses[meta["id"]]
+        if rel_hyps:
+            toc.append(("theories", "Novel hypotheses"))
+            tail.append('<h2 id="theories">Related novel theories &amp; hypotheses</h2>')
+            tail.append(
+                '<p class="muted">Original, scored hypotheses from the <a href="../hypotheses/index.html">Theories incubator</a> '
+                'that bridge or illuminate this problem.</p>'
+            )
+            hcards = []
+            for hh in rel_hyps:
+                hcards.append(
+                    f'<a class="crosslink-card" href="../hypotheses/{html.escape(hh["id"])}.html">'
+                    f'<span class="crosslink-title">{html.escape(hh["title"])}</span>'
+                    f'<span class="crosslink-meta">{hypothesis_score_pill(hh["composite"])}'
+                    f'{hypothesis_status_badge(hh["status"])}</span></a>'
+                )
+            tail.append(f'<div class="crosslink-grid">{"".join(hcards)}</div>')
 
         # Related Solved Theorems (reverse cross-links)
         rel_solved = open_to_solved[meta["id"]]
@@ -1575,14 +1983,13 @@ def main():
     solved_intro = (
         '<section class="hero">'
         "<h1>Solved theorems, checked by computer</h1>"
-        f"<p class='lede'>{n_classical} classical results of information theory (Shannon's coding theorems, "
-        "entropy inequalities, coding bounds and more, from textbooks such as Cover &amp; Thomas and El Gamal &amp; Kim) "
-        "with proofs written in Lean 4 and checked by computer. They are the toolkit the "
-        '<a href="../index.html">open problems</a> build on, and each one links to the open problems it relates to.</p>'
-        '<div class="callout"><strong>What "checked by computer" means here:</strong> '
-        f"{n_proved_decls} Lean theorems across {n_proof_files} files, with no <code>sorry</code> (unfinished proofs) "
-        "and no axioms beyond Lean's standard three. Every file is re-checked by Lean's independent kernel checker. "
-        '<a href="../about.html#lean">More about Lean</a>.</div>'
+        "<p class='lede'>Foundational results of information theory—Shannon coding theorems, entropy "
+        "inequalities, capacity regions, coding bounds, and quantum primitives from standard texts such as "
+        "Cover &amp; Thomas and El Gamal &amp; Kim—proved end-to-end in Lean 4 and cross-linked to the "
+        '<a href="../index.html">open problems</a> that build on them.</p>'
+        '<div class="callout"><strong>Verification standard:</strong> Every theorem in this library compiles '
+        "with zero <code>sorry</code>, relies exclusively on Lean's three standard axioms, and passes independent "
+        'kernel replay via <code>leanchecker</code>. <a href="../about.html#lean">How verification works</a>.</div>'
         "</section>"
         '<div class="stats">'
         + stat(n_classical, "classical theorems")
@@ -1704,8 +2111,9 @@ def main():
             encoding="utf-8",
         )
 
+    build_hypotheses(hypotheses, problems_by_id)
     build_papers(papers, problems_by_id)
-    build_about(n_total, n_open, n_lean, n_certified, n_classical, len(papers))
+    build_about()
 
     # Post-render privacy guard: refuse any file:// or local home-directory path anywhere in site/
     for html_file in sorted(SITE.rglob("*.html")):
@@ -1717,7 +2125,7 @@ def main():
         f"built site/ — {n_total} open-catalog problems ({n_open} open/partial, {n_solved_open_cat} solved, "
         f"{n_lean} Lean 4 formalized, {n_certified} certified), "
         f"{n_classical} classical solved theorems ({n_proved_decls} source-level theorem/lemma declarations across {n_proof_files} modules), "
-        f"{n_attempts} attempts, {len(papers)} papers"
+        f"{n_attempts} attempts, {len(hypotheses)} hypotheses, {len(papers)} papers"
         + ("" if dates else " [no git history: dates omitted]")
     )
 

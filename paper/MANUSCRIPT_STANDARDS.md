@@ -6,6 +6,9 @@ This document is the binding quality contract for **all** manuscripts under `pap
 
 ## 1. Core Principles (Mandatory for Every Manuscript)
 
+### 1.0 Scope & *IEEE Transactions on Information Theory* Charter Alignment
+Every research manuscript targeting IEEE T-IT must fall squarely within the journal's charter — **the transmission, processing, and utilization of information** (including Shannon theory, coding theory and techniques, data compression, sequences, signal processing, detection and estimation, pattern recognition, learning and inference, communications and communication networks, complexity and cryptography, and quantum information theory and coding) — and deliver a **strong conceptual or analytical contribution**. Manuscripts outside this scope (e.g., interactive theorem-proving methodology or purely expository notes) must be labeled `editorial_status: technical-note` with their true target venue.
+
 ### 1.1 Adhere to *IEEE Transactions on Information Theory* Standards
 - **Document class:** `\documentclass[12pt,draftclsnofoot,onecolumn,journal]{IEEEtran}` — keep this standard IEEE T-IT single-column `12pt` review/submission layout (do **not** switch to two columns, `article`, or `conference`, and do **not** load `\usepackage{amsthm}`; use `IEEEtran`'s native theorem and `IEEEproof` environments). Use subtle colored hyperlinks (`\usepackage{xcolor}` and `\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}`), `\IEEEPARstart` in Section I, and a concise running header `\markboth{Short Title}{Short Title}`.
 - **Abstract:** A **single concise paragraph** (typically 150–250 words), completely self-contained, with **no displayed equations**, **no `\ref`/`\eqref`**, **no `\cite`**, and **no file paths or tool jargon**.

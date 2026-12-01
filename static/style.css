@@ -284,6 +284,44 @@ a.crosslink-card:hover { border-color: var(--accent); box-shadow: var(--shadow-h
   .badge-paper-archive-or-delete { background: #45191a; color: #f5a3a0; }
 }
 .paper-links { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.8rem; }
+
+/* ---------------------------------------------------------------- hypotheses / theories */
+.score-pill {
+  display: inline-block; font-family: var(--mono); font-size: 0.76rem; font-weight: 700;
+  padding: 0.14rem 0.55rem; border-radius: 999px; white-space: nowrap; cursor: help;
+}
+.score-high { background: var(--solved-bg); color: var(--solved-fg); }
+.score-mid { background: var(--accent-soft); color: var(--accent); }
+.score-warn { background: #fff1c7; color: #7f5200; }
+.score-low { background: #fde4e3; color: #a01c1c; }
+.badge-hyp-active-priority { background: var(--solved-bg); color: var(--solved-fg); }
+.badge-hyp-proposed { background: var(--accent-soft); color: var(--accent); }
+.badge-hyp-under-pressure { background: #fff1c7; color: #7f5200; }
+.badge-hyp-promoted-to-theorem { background: var(--lean-bg); color: var(--lean-fg); }
+.badge-hyp-refuted-valuable { background: var(--partial-bg); color: var(--partial-fg); }
+.badge-hyp-eliminated { background: #fde4e3; color: #a01c1c; }
+@media (prefers-color-scheme: dark) {
+  .score-warn, .badge-hyp-under-pressure { background: #3d2f0c; color: #f2cc72; }
+  .score-low, .badge-hyp-eliminated { background: #45191a; color: #f5a3a0; }
+}
+.score-strip {
+  font-family: var(--mono); font-size: 0.78rem; color: var(--muted);
+  margin-top: 0.45rem;
+}
+.score-panel {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+  padding: 0.9rem 1.1rem; margin: 0.8rem 0 1.2rem; box-shadow: var(--shadow);
+}
+.score-panel-head {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 0.5rem; margin-bottom: 0.7rem;
+}
+.score-bars { display: grid; gap: 0.45rem; }
+.score-row { display: grid; grid-template-columns: 9.5rem 1fr 3rem; align-items: center; gap: 0.7rem; font-size: 0.88rem; }
+.score-lbl { font-weight: 550; }
+.score-track { height: 8px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
+.score-fill { height: 100%; background: var(--accent); border-radius: 999px; }
+.score-val { font-family: var(--mono); font-size: 0.82rem; color: var(--muted); text-align: right; }
 .btn {
   display: inline-block; font-size: 0.87rem; font-weight: 600; text-decoration: none;
   border: 1px solid var(--line); border-radius: 8px; padding: 0.35rem 0.85rem; background: var(--surface-2); color: var(--fg);

@@ -46,6 +46,14 @@ new references, or a solved-status change) are especially valuable and can be sm
 4. Record the corresponding attempt write-up under `attempts/<problem-id>/` citing the
    verified Lean module.
 
+## Novel theories & hypotheses (`hypotheses/`)
+
+To propose an original, high-impact hypothesis or unifying theory for follow-up agents to test,
+copy `templates/HYPOTHESIS_TEMPLATE.md` to `hypotheses/<id>.md` and follow
+[hypotheses/PROTOCOL.md](hypotheses/PROTOCOL.md). Every entry carries five `0–10` scores
+(`impact`, `novelty`, `falsifiability`, `tractability`, `evidence`) and at least two concrete
+falsification tests; weak, vague, known, or trivially refuted entries are naturally eliminated.
+
 ## Manuscripts (`paper/`)
 
 Manuscripts live under `paper/<slug>/` and are built into the searchable Papers index

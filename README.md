@@ -24,9 +24,10 @@ lean/         Lean 4 + Mathlib formalization package (`InfoTheory`).
   InfoTheory/Solutions/  Submitted Lean 4 proofs (`proof : Statement` or `disproof : ¬ Statement`).
 scripts/      Automated Lean kernel verifier (`verify_proof.py`).
 attempts/     One directory per problem id; one file per informal/computational attempt.
+hypotheses/   Ranked novel theories & hypotheses incubator with 100-point scoring & elimination (`PROTOCOL.md`).
 paper/        Standalone manuscripts, BibTeX, PDFs, peer-review ledgers (`REVIEW.md`), and
               `MANUSCRIPT_STANDARDS.md` (IEEE Trans. Inf. Theory quality & review protocol).
-templates/    Templates for new problems, attempts, IEEE T-IT manuscripts, and reviews.
+templates/    Templates for new problems, attempts, hypotheses, IEEE T-IT manuscripts, and reviews.
 build.py      Dependency-free static site generator (Python 3, stdlib only).
 site/         Generated output (not committed; built by CI for GitHub Pages).
 AGENTS.md     The attempt & formal proof protocol — read this before working on a problem.
@@ -118,8 +119,10 @@ The catalog spans 10 major subfields of information theory:
 
 ## Contributing
 
-- **Add or refine a problem or its Lean statement** — see [CONTRIBUTING.md](CONTRIBUTING.md).
+- **Add or refine an open problem or its Lean statement** — see [CONTRIBUTING.md](CONTRIBUTING.md).
 - **Submit a formal Lean proof or informal attempt** (human or AI) — follow [AGENTS.md](AGENTS.md).
+- **Propose, test, score, or refute a novel theory or hypothesis** — follow [hypotheses/PROTOCOL.md](hypotheses/PROTOCOL.md).
+- **Draft, revise, or adversarially peer-review a standalone manuscript** — follow [paper/MANUSCRIPT_STANDARDS.md](paper/MANUSCRIPT_STANDARDS.md).
 
 ## License
 
