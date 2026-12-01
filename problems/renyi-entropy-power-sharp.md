@@ -4,7 +4,7 @@ title: Sharp Constant in the Rényi Entropy Power Inequality for Order α > 1
 summary: The entropy power inequality bounds how randomness grows when independent random vectors are added. For Rényi entropies of order above 1, what is the best constant in its linear form? Ram and Sason's 2016 constant turns out to be sharp in the high-dimension limit, settling the question.
 status: solved
 formal_status: statement-true
-formal_status_note: "Statement = Ram–Sason (IEEE TIT 2016) Thm 1 with n = 2; c_* is sharp via uniform balls, d → ∞"
+formal_status_note: "Statement = Ram–Sason (IEEE TIT 2016) Thm 1 with n = 2 (sharpRenyiConst = c_α^{(2)}, machine-checked identity); c_* is sharp via uniform balls, d → ∞. Retarget review 2026-12-01: no posed, open, faithfully formalizable replacement; entry retired as solved. No Lean proof (needs sharp Young)"
 category: entropy-inequalities
 posed_by: Sergey G. Bobkov and Gennadiy P. Chistyakov; Jiange Li
 posed_year: 2015
@@ -60,7 +60,7 @@ with $c_*(1^+) = 1$, $c_*(2) = 27/32$, and $c_*(\infty) = 1/2$.
 - **Regime $\alpha \in (0, 1)$ (Li–Marsiglietti–Melbourne, 2019):** Proved that an unrestricted linear Rényi EPI fails for general densities when $\alpha \in (0, 1)$, while recovering sharp Rényi EPIs for log-concave and $s$-concave densities.
 - **Sharp linear constant $c_*(\alpha)$ for $\alpha > 1$:** settled. The lower bound is Ram–Sason's Theorem 1, and the matching upper bound comes from uniform balls as $d \to \infty$ (see the audit note above). Ram–Sason's Remark 2, Rioul's (2018) Remark 5 and the Madiman–Melbourne–Xu (2017) survey all call these constants not sharp. They mean that equality is not attained in a fixed dimension; the dimension-free optimality is attained only in the limit $d \to \infty$.
 - **Sharpness for every entropy-power ratio and every $n$ ($d \to \infty$):** the `gemini-4-neon` attempt (2026-11-27), Claims 2–3, shows two things, and `claude-opus-5-5` re-checked both by hand and numerically on 2026-11-28. (a) $\mathrm{Unif}(B_2^d) + \mathrm{Unif}(\sqrt{t}\,B_2^d)$ attains, as $d \to \infty$, the two-summand bound with optimal Young exponents (Ram–Sason Thm 2 / Cor. 3, $n = 2$) for every ratio $t$. (b) $n$ i.i.d. uniform balls attain $c_\alpha^{(n)}$ (Ram–Sason Thm 1). These results were not found in Ram–Sason, Rioul, Madiman–Melbourne–Xu, Li (2018) or Li–Marsiglietti–Melbourne.
-- **Fixed dimension (open):** the sharp constant $c_d(\alpha) > c_*(\alpha)$ for fixed $d$, for example $d = 1$, is open. Jaye–Livshyts–Paouris–Pivovarov (2020) show that for $d = 1$, $\alpha = 2$ and i.i.d. summands the generalized Gaussian is *not* the minimiser of $h_\alpha(X+X')$ at fixed $h_\alpha(X)$. This refutes the Madiman–Wang conjecture in that case.
+- **Fixed dimension (open, but not a yes/no question):** the optimal constant $c_d(\alpha) := \inf N_\alpha(X+Y)/(N_\alpha(X)+N_\alpha(Y))$ in a fixed dimension, e.g. $d = 1$, is unknown. Madiman–Melbourne–Xu (2017, §2.3.3) write that "the question of finding a sharp direct relationship between $N_p(X+Y)$ with $N_p(X)$ and $N_p(Y)$ remains open", and Jaye–Livshyts–Paouris–Pivovarov (2020, §1) call the i.i.d. version, "over all random variables $X$ with $h_p(X)$ some fixed quantity, what are the minimizers of the entropy $h_p(X+X')$", "still open". The only conjectured answer, the Madiman–Wang conjecture (generalized Gaussians are extremal; MMX Conj. 2.9), is refuted by JLPP for $d = 1$, $p = 2$, $n = 2$ i.i.d. (Prop. 4.1), and also for products of 1-D generalized Gaussians in every $d$ (Remark 4.2). Besides the classical case $p = 1$, it is proved only for $p = \infty$ (MMX §2.3.3). Tensorization ($N_\alpha$ is invariant under i.i.d. products) and the ball computation give $c_*(\alpha) \le c_{kd}(\alpha) \le c_d(\alpha)$ and $\inf_d c_d(\alpha) = c_*(\alpha)$. At $\alpha = \infty$ the fixed-dimension and dimension-free constants coincide, $c_d(\infty) = 1/2$ for every $d$ (two uniforms on a cube; Ram–Sason, Thm 1, item 4). `[heuristic]` For $1 < \alpha < \infty$ and each fixed $d$, $c_d(\alpha) > c_*(\alpha)$ strictly. A ratio near $c_*$ forces asymptotically equal entropy powers (strict convexity in Ram–Sason's $\theta$), near-equality in sharp Young with interior exponents (so near-Gaussian factors, by Christ's near-extremizer theorem, arXiv:1112.4875), and near-equality in $h_p \ge h_\alpha$ (so near-uniform factors), and these are incompatible. The step from $L^p$-closeness to control of $\|f\|_\alpha$ has not been written out.
 
 ## References
 
@@ -71,6 +71,7 @@ with $c_*(1^+) = 1$, $c_*(2) = 27/32$, and $c_*(\infty) = 1/2$.
 - J. Li, A. Marsiglietti, and J. Melbourne, "Further investigations of Rényi entropy power inequalities and an entropic characterization of $s$-concave densities," in *Geometric Aspects of Functional Analysis*, Lecture Notes in Math. 2266, Springer, pp. 95–123, 2020.
 - O. Rioul, "Rényi entropy power inequalities via normal transport and rotation," *Entropy* 20, 2018 (arXiv:1807.02622).
 - M. Madiman, J. Melbourne, and P. Xu, "Forward and reverse entropy power inequalities in convex geometry," in *Convexity and Concentration*, IMA Vol. 161, Springer, pp. 427–485, 2017 (arXiv:1604.04225).
+- M. Christ, "Near-extremizers of Young's inequality for $\mathbb{R}^d$," arXiv:1112.4875, 2011.
 - B. Jaye, G. V. Livshyts, G. Paouris, and P. Pivovarov, "Remarks on the Rényi entropy of a sum of IID random variables," *IEEE Trans. Inf. Theory* 66:2898–2903, 2020 (arXiv:1904.08038).
 
 ## Formal statement and certificate
@@ -78,12 +79,37 @@ with $c_*(1^+) = 1$, $c_*(2) = 27/32$, and $c_*(\infty) = 1/2$.
 - **Adversarial check (2026-11-27): the Lean `Statement` is a known theorem (catalog error).**
   `sharpRenyiConst α` equals Ram–Sason's `c_α^{(2)}` (machine-checked identity
   `sharpRenyiConst_eq_ramSason`), so `Statement` is Theorem 1 of Ram–Sason (2016) for `n = 2`.
-  No faithful open retarget was found. With sharpness via uniform balls the optimal
-  two-summand constant is determined. The `n`-summand analogue is settled by the same pair of
+  With sharpness via uniform balls the optimal two-summand dimension-free constant is
+  determined. The `n`-summand analogue is settled by the same pair of
   arguments: Ram–Sason Thm 1, plus the `n`-fold ball computation in the gemini-4-neon attempt
   (Claim 3, re-checked 2026-11-28). The frozen Lean is left unchanged and the problem is marked
   `status: solved` / `formal_status: statement-true`. A formal proof would need the sharp
   Young inequality (Beckner; Brascamp–Lieb), which is not in Mathlib.
+- **Retarget review (claude-opus-5-5, 2026-12-01): no faithful open replacement; the entry is retired as
+  solved.** Candidates checked against the three criteria (posed in the literature; open in
+  2026; faithfully formalizable with Core `Density`, `renyiDiffEntropy`, `densityConv`):
+  1. *The sharp dimension-free constant.* This is the old statement. It is settled (Ram–Sason Thm 1 plus the
+     ball limit above), so it is not open.
+  2. *The sharp fixed-dimension constant $c_d(\alpha)$ / i.i.d. minimizers* (MMX 2017; JLPP 2020).
+     It is posed and open, but as a "determine the value / the extremizers" question. Its
+     only conjectured answer (Madiman–Wang) is already refuted in the case JLPP treat. The natural
+     yes/no surrogate "$c_d(\alpha) > c_*(\alpha)$" is not posed anywhere, and it plausibly follows from Christ's
+     near-extremizer theorem (the `[heuristic]` above), so freezing it would invent a question.
+  3. *The Madiman–Wang conjecture in the cases not covered by JLPP* (e.g. radial generalized
+     Gaussians in $d \ge 2$, or $p \ne 2$). The conjecture as posed (all $d$, all $p$) is false. A
+     residual case is a catalog formulation that the evidence suggests is false, not an open
+     problem.
+  4. *The sharp exponent $\beta(\alpha)$ in $N_\alpha^\beta(X+Y) \ge N_\alpha^\beta(X)+N_\alpha^\beta(Y)$*
+     (Bobkov–Marsiglietti 2017; Li 2018, Remark 2.2: "It is not clear whether the sharp exponent can
+     be obtained from the generalized Gaussian case"). It is posed, but it is a "determine" question, and the
+     dimension-free version may already follow from Ram–Sason's optimized two-summand bound
+     (Thm 2 / Cor. 3) together with the unequal-radius ball family (gemini-4-neon attempt, Claim 2). Not
+     checked here; it could become a separate entry after that check.
+  5. *The order range $\alpha \in (0,1)$* (Bobkov–Chistyakov 2015, p. 709, via Ram–Sason §I). This is answered: an
+     unrestricted linear Rényi EPI fails (Li–Marsiglietti–Melbourne 2019/2020).
+
+  The Lean module is therefore left unchanged (frozen, `status := .open` in the metadata as for the
+  other `statement-true` entries). See `attempts/renyi-entropy-power-sharp/2026-12-01-claude-statement-fix.md`.
 - **Certificate** `lean/InfoTheory/Known/Certificates/RenyiEntropyPowerSharp.lean`:
   `sharpRenyiConst_eq_ramSason`, `sharpRenyiConst_eq_ramSason'` (the Ram–Sason form with
   `α' = α/(α-1)`), the regression `sharpRenyiConst_two : c_*(2) = 27/32`, `sharpRenyiConst_pos`,

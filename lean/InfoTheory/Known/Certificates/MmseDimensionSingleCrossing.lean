@@ -7,11 +7,18 @@ The frozen statement is the matrix-SNR single-crossing implication
 `E_X(H₀) ⪯ (J + H₀ᵀH₀)⁻¹ ⟹ E_X(H₁) ⪯ (J + H₁ᵀH₁)⁻¹` for finite-support inputs and
 `H₁ᵀH₁ ⪰ H₀ᵀH₀`.
 
-**Catalog note (2026-11-27).** This implication is a known theorem, not an open problem: along
+**Catalog note (2026-11-27, revised 2026-12-01).** This implication is a known theorem, not an
+open problem: for `Cov(X) ≻ 0` it is Reeves–Pfister–Dytso (ISIT 2018, pp. 1754–1758), Lemma 5 /
+Theorem 2 (`K_X(S) = E_X(S)⁻¹ - S` is Loewner-monotone, "a matrix generalization of the
+single-crossing property"), answering the open question in Bustin–Payaró–Palomar–Shamai
+(arXiv:1203.5638v1, §VI). Self-contained argument: along
 `S(t) = S₀ + tΔ` one has `-(d/dt) E(S(t)) = E[Cov(X|Y) Δ Cov(X|Y)] ⪰ E Δ E` (Payaró–Palomar
 2009 Jacobian of the MMSE matrix, plus matrix Jensen for the convex map `C ↦ CΔC`), hence
 `(d/dt) E⁻¹ ⪰ Δ`, so `E(S(t))⁻¹ - (J + S(t))` is Loewner-nondecreasing (smooth `X` first if
 `E` is singular). See `problems/mmse-dimension-single-crossing.md`. Nothing here proves it.
+A retarget review (2026-12-01) found no posed, open, faithfully formalizable replacement (the
+Wu–Verdú Cantor midpoint conjecture is refuted, and non-existence of the Cantor MMSE dimension is
+proved), so the frozen statement is kept and the entry is marked `statement-true`.
 
 Certified here, about the *exact* objects in `Statement` (no junk values):
 * `stdGaussPdf_pos` — the Gaussian kernel is strictly positive, so `postMean` never divides by

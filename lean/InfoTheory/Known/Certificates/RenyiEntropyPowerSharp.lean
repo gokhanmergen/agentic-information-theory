@@ -11,7 +11,11 @@ The frozen statement asks for `N_α(X + Y) ≥ c_*(α) (N_α(X) + N_α(Y))` for 
 identically, the two-summand Ram–Sason constant `c_α^{(2)} = α^{1/(α-1)} (1 - 1/(2α'))^{2α'-1}`,
 `α' = α/(α-1)` (E. Ram and I. Sason, "On Rényi entropy power inequalities", IEEE Trans. Inf.
 Theory 62(12):6800–6815, 2016, Theorem 1 with `n = 2`), proved there for all independent random
-vectors in every dimension. See `problems/renyi-entropy-power-sharp.md`.
+vectors in every dimension. See `problems/renyi-entropy-power-sharp.md`. A retarget review
+(2026-12-01) found no posed, open, faithfully formalizable replacement (the open fixed-dimension
+constant is a "determine the value" question whose only conjectured answer, Madiman–Wang, is
+refuted by Jaye–Livshyts–Paouris–Pivovarov 2020), so the frozen statement is kept and the entry is
+marked `statement-true`.
 
 ## Certified (about exactly these objects)
 * `sharpRenyiConst_eq_ramSason` — the identity `c_*(α) = α^{1/(α-1)} ((α+1)/(2α))^{(α+1)/(α-1)}`
