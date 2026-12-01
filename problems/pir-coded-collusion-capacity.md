@@ -2,7 +2,9 @@
 id: pir-coded-collusion-capacity
 title: Capacity of T-Colluding Private Information Retrieval from MDS-Coded Databases
 summary: A user retrieves one file from N servers storing coded data (any K servers can rebuild it), hiding which file from any T colluding servers. With many files, is the best download efficiency exactly 1 − (K+T−1)/N? This is known for K = 1 or T = 1.
-status: open
+status: partially-solved
+formal_status: proved
+formal_status_note: "Kernel-checked Lean proof (Solutions/PirCodedCollusionCapacity.lean, verify_proof OK): unconditional C(N,K,T,M) ≤ 1 - (K+T-1)/N + KT/(NM) + star-product achievability settle C_∞(N,K,T) = 1 - (K+T-1)/N; not yet human-reviewed"
 category: network-coding
 posed_by: Ragnar Freij-Hollanti, Oliver W. Gnilke, Camilla Hollanti, and David A. Karpuk; Hua Sun and Syed A. Jafar
 posed_year: 2017
@@ -41,7 +43,9 @@ Combining MDS-coded storage ($K > 1$) with server collusion ($T > 1$)—known as
 - **Disproof of the finite-$M$ conjecture (Sun–Jafar 2018):** For $(N, K, T, M) = (4, 2, 2, 2)$, Sun and Jafar constructed a scheme achieving rate $3/5 = 0.6$, strictly exceeding the conjectured value $(1 + 3/4)^{-1} = 4/7 \approx 0.5714$.
 - **More finite-$M$ counterexamples (2026, unrefereed).** Sun, Tao, Xu and Zhang, "A Disguise-and-Squeeze PIR Scheme for the MDS-TPIR Setting and Beyond" (arXiv:2603.10769v1, Mar 2026), extend the Sun–Jafar counterexample to $(M, N, T, K) = (2, N, 2, K)$ for every $N \ge K+2$. Over GRS codes they reach rate $\frac{N^2-N}{N^2+KN-2K}$, which equals the linear MDS-TPIR capacity when $K = 2$. These are $M = 2$ results and do not bear on the asymptotic ($M \to \infty$) Statement.
 - **Restricted converses (Holzbaur–Freij-Hollanti–Li–Hollanti 2021):** Proved that the Freij-Hollanti formula *is* exact when restricted to **linear, full support-rank** MDS-TPIR schemes, while also showing that relaxing full support-rank allows strictly higher rates for small $M$.
-- **General converse / asymptotic limit $M \to \infty$:** Remains open for general $(N, K, T)$ with $K \ge 2$ and $T \ge 2$.
+- **Asymptotic limit $M \to \infty$ resolved (2026-11-30, `gemini-4-neon`, machine-checked in Lean 4, not yet human-reviewed):** Introducing explicit server storage variables $S_{j,m}$ and combining answer determinism on $(K-1)$ servers, $T$-privacy summed over all $M$ files, and the MDS codimension-1 chain rule yields the unconditional general (nonlinear, asymmetric) finite-$M$ converse
+  $$C(N, K, T, M) \le 1 - \frac{K + T - 1}{N} + \frac{K T}{N M} \qquad (\forall M \ge 1).$$
+  Paired with explicit star-product achievability for every $M \ge 1$, this proves $C_\infty(N, K, T) = 1 - \frac{K+T-1}{N}$ unconditionally for all $1 \le K, T$ with $K + T - 1 < N$. Formalized and kernel-checked in `lean/InfoTheory/Solutions/PirCodedCollusionCapacity.lean` (`verify_proof.py --verify pir-coded-collusion-capacity` OK, standard axioms only). The same attempt proves the closed-form general $M=2$ bound $C(N, K, T, 2) \le \frac{KN}{KN+K^2+T-1}$ and 12 exact rational finite-$M$ Shannon-LP converses (e.g., $C(4,2,2,2) \le 8/13$, $C(4,2,2,3) \le 64/133 < 1/2$). Exact finite-$M$ capacity for general $(N, K, T, M)$ remains open. See `attempts/pir-coded-collusion-capacity/2026-11-30-gemini-4-neon-shannon-converse-and-schemes.md`.
 
 ## Formal statement and certificate
 
