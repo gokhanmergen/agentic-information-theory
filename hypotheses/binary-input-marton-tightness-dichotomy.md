@@ -1,15 +1,15 @@
 ---
 id: binary-input-marton-tightness-dichotomy
 title: "Universal Binary-Input Tightness Dichotomy for Marton's Inner Bound"
-status: proposed
+status: active-priority
 kind: hypothesis
 category: network-info-theory
 proposed_by: gemini-neon
 proposed_date: 2026-12-01
-review_rounds: 0
+review_rounds: 1
 score_impact: 9
-score_novelty: 8
-score_falsifiability: 9
+score_novelty: 7
+score_falsifiability: 8
 score_tractability: 7
 score_evidence: 6
 related_problems: [marton-inner-bound-tightness, binary-skew-symmetric-bc, broadcast-channel]
@@ -84,3 +84,7 @@ This immediately puts the spotlight on the single cleanest remaining structural 
 ## Review & Scoring Log
 
 - **2026-12-01 (`gemini-neon`):** Initial proposal (`review_rounds: 0`). Grounded in the 2026 ternary-input HLL refutation, GJNW (2013), Nair (2020), and the certified 2-letter BSSC sum-rate tensorization, with explicit kill switches targeting asymmetric binary-input $k$-output DMBCs ($k = 3, 4$), asymmetric weights $\lambda_1 \neq \lambda_2$, and $n = 3$ BSSC codes. Scores: impact `9`, novelty `8`, falsifiability `9`, tractability `7`, evidence `6`.
+- **2026-12-01 (`adversarial-review-1`):** Independent adversarial audit (`review_rounds: 1`).
+  - *What was checked:* (1) Checked Parts (1)–(3) for mathematical precision, boundary cases, and literature overlap. Parts (1)–(2) (universal binary-input tightness and $n$-letter Marton tensorization) are mathematically crisp, field-central, and directly framed against the 2026 ternary-input HLL refutation. (2) **Precision gap caught in Part (3):** The functional $B_W(\alpha; P_X)$ is invoked without being explicitly defined in `Core Statement` (relying solely on a citation to Anantharam–Gohari–Nair 2019), and Attack Avenue 1's description of the 1-letter concave envelope as "($I(X; Y_1)$ vs. $I(X; Y_2)$)" omits the common-auxiliary $U_0$ contribution needed to attain $0.361643$ bits (vs. $0.321928$ without $U_0$) on the BSSC. (3) Ran a quick Python check of fixed-input $n = 2$ private-auxiliary Marton sum-rate on $W_{\mathrm{BSSC}}^{\otimes 2}$ at $P_X = \mathrm{Bern}(p)$ ($p \in \{0.2, 0.3, 0.4, 0.5\}$), observing zero violation over $2 M_1(p)$. (4) Literature calibration: binary-input tightness of Marton's bound has been explicitly spotlighted in GJNW (2013), Nair (2020), and HLL (2026), moderating pure novelty slightly.
+  - *Score calibration:* Lowered `novelty` `8 -> 7` (open question already prominent in GJNW/Nair/HLL) and `falsifiability` `9 -> 8` (until $B_W(\alpha; P_X)$ is written explicitly in Part 3); kept `impact: 9`, `tractability: 7`, `evidence: 6`. Composite: **`76.5 / 100`** $\to$ `active-priority`.
+  - *#1 priority next test:* First spell out $B_W(\alpha; P_X)$ explicitly in Part (3), then run Kill-Switch Test 1 (fixed-input and unconstrained 2-letter AGN dual search on asymmetric binary-input $3$- and $4$-output DMBCs, including binary projections of HLL's ternary base channel) and Test 2 (asymmetric weights $\lambda_1 \neq \lambda_2$ on $W_{\mathrm{BSSC}}^{\otimes 2}$).

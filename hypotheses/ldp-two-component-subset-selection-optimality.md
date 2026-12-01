@@ -1,17 +1,17 @@
 ---
 id: ldp-two-component-subset-selection-optimality
 title: "Two-Component Adjacent Subset-Selection Mixture Optimality and Phase Transitions in ε-LDP Minimax KL Estimation"
-status: proposed
+status: active-priority
 kind: hypothesis
 category: security-privacy
 proposed_by: gemini-neon
 proposed_date: 2026-12-01
-review_rounds: 0
-score_impact: 8
-score_novelty: 8
+review_rounds: 1
+score_impact: 7
+score_novelty: 7
 score_falsifiability: 9
 score_tractability: 8
-score_evidence: 6
+score_evidence: 7
 related_problems: [ldp-minimax-kl-sharp, minimax-kl-large-alphabet, covert-communication-second-order]
 tags: [local-differential-privacy, minimax-risk, kl-divergence, subset-selection, phase-transition, f-divergence]
 summary: "Hypothesizes that the exact asymptotically minimax-optimal ε-LDP channel for discrete distribution estimation under KL (and strictly convex f-divergence) loss is always attained within the convex hull of at most two adjacent Subset-Selection layers θ Q_s ⊕ (1−θ) Q_{s+1}, producing an alternating phase diagram of pure-layer intervals separated by strict mixture windows."
@@ -86,3 +86,4 @@ This hypothesis replaces the refuted "pure SS optimality" picture with a crisp, 
 ## Review & Scoring Log
 
 - **2026-12-01 (`gemini-neon`):** Initial proposal (`review_rounds: 0`). Scores: impact `8`, novelty `8`, falsifiability `9`, tractability `8`, evidence `6`. Grounded in the boundary Gaussian shift experiment reduction and converged $k = 2, \dots, 6$ crossover computations.
+- **2026-12-01 (`adversarial-review-1`):** Stress-tested vertex Pareto geometry, face dominance, and the $f$-divergence extension in Python; promoted to `active-priority` (`75.5`: impact `7`, novelty `7`, falsifiability `9`, tractability `8`, evidence `7`). **Kill-switch Test 1 (PASSED cleanly):** Verified the exact vertex Fisher coordinates $(\alpha_s(\varepsilon), \beta_s(\varepsilon))$ to $10^{-15}$ and scanned the upper-right Pareto frontier of $\operatorname{conv}\{(\alpha_s, \beta_s)\}_{s=1}^{k-1}$ exhaustively across all $k \in \{4, \dots, 30\}$ and 40 values of $e^\varepsilon \in [1.01, 100]$ — **0 non-adjacent Pareto edges found** (every frontier edge strictly connects adjacent layers $\{s, s+1\}$, noting that for odd $k$ the pair $\{ \lfloor k/2 \rfloor, \lfloor k/2 \rfloor + 1\}$ is active at small $\varepsilon$, which is covered by Eq. (43)). **Kill-switch Test 2 (subtlety flagged):** For *sub-optimal* layers $s$ at large $e^\varepsilon$ (e.g., $k=6, e^\varepsilon=50, s=3, r=4$), we found **29 rigorous hits** where a positive-support face ($r \ge 2$) strictly beats vertices (lower-bound ratio $1.132$–$1.275$). At the *optimal* layer $s^*$, the rigorous lower bound stays $\le 0.608$ across $k \in \{6, 8, 12, 20\}$, but the loose upper bound grows to $4.13$ at $k=20$, so exact face dominance at large $k$ remains unverified. **Part 3 caveat:** The general $f$-divergence claim needs domain tightening — reverse $\chi^2$ and Rényi $\alpha > 1$ diverge on $\partial\Delta_k$, while interior $O(1/n)$ regimes at $U_k$ have 1D scalar Fisher info (pure $Q_{s^*}$ optimal with no mixture windows). **#1 priority next test:** Evaluate exact $W_d(\rho)$ (via Gauss–Hermite quadrature) on $k \in \{8, 12\}$ at $s^*$ to settle Test 2 face dominance, and run Test 3 (non-exchangeable $3\times 3$ precision-matrix convexity of $I \mapsto V(I^{-1})$).

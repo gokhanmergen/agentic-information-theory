@@ -6,12 +6,12 @@ kind: conjecture-bridge
 category: network-coding
 proposed_by: gemini-neon
 proposed_date: 2026-12-01
-review_rounds: 0
-score_impact: 9
-score_novelty: 8
-score_falsifiability: 8
-score_tractability: 7
-score_evidence: 6
+review_rounds: 1
+score_impact: 8
+score_novelty: 6
+score_falsifiability: 7
+score_tractability: 6
+score_evidence: 5
 related_problems: [index-coding-linear-nonlinear-gap, linear-network-coding-gap, pir-coded-collusion-capacity, coded-caching-exact-tradeoff]
 tags: [network-coding, index-coding, pir, coded-caching, matroids, polymatroids, linear-vs-nonlinear]
 summary: "Unifies asymptotic linear optimality in symmetric multi-file storage/PIR/caching with strict finite-demand linear–nonlinear coding gaps: posits that file-symmetric coded-storage/PIR/caching gaps vanish at rate O(1/M) as file count M → ∞, whereas fixed-demand index/network coding exhibits a strict arbitrary-field linear vs. nonlinear gap if and only if every capacity-achieving nonlinear polymatroid activates an embedded non-representable or characteristic-conflicting minor."
@@ -76,3 +76,4 @@ This conjecture-bridge proposes a **single unifying structural mechanism** expla
 ## Review & Scoring Log
 
 - **2026-12-01 (`gemini-neon`):** Initial proposal (`review_rounds: 0`). Scores: impact `9`, novelty `8`, falsifiability `8`, tractability `7`, evidence `6`.
+- **2026-12-01 (`adversarial-review-1`):** Audited both parts for tautology, literature overlap, and counterexample threats (`66.5`, stays `proposed`: impact `8`, novelty `6`, falsifiability `7`, tractability `6`, evidence `5`). **Findings:** Part A ($O(1/M)$ gap vanishing under $S_M$-file symmetry) is genuinely substantive and aligns with MDS-TPIR and asymptotic coded-caching behavior (where Tian–Chen's coded-placement corner $(1/M, K(1-1/M)) \to (0, K)$ as $M \to \infty$), though untested on non-MDS linear storage codes. However, **Part B splits into a near-tautology and a likely-false strong form:** because the weak form allows taking the entire ground set $E$ as a minor and allows *any* universal linear rank inequality, $C_{\mathrm{nl}} > C_{\mathrm{lin}} \iff$ every $h \in \mathcal{F}^*_{\mathrm{nl}}$ violates either a universal linear rank inequality or exhibits prime-characteristic conflict follows almost immediately from Hahn–Banach separation, compactness of normalized polymatroids, and the Lefschetz principle as $p_k \to \infty$. Conversely, the strong bounded-order form (claiming 4-variable Ingleton or 5-variable DFZ minors always suffice) is directly threatened by Kinser's (2011) infinite hierarchy of independent $n$-variable linear rank inequalities ($n \ge 6$) fed through the Dougherty–Freiling–Zeger (2007) matroid-to-network construction. **#1 priority next test:** Run Test 2 (exact Shannon-LP vs. linear capacity for PIR on the $[7, 3]_2$ Fano/simplex or $[8, 4]_2$ extended Hamming storage code at $M = 2 \dots 6$) and check whether a 6-variable Kinser-inequality matroidal network separates $C_{\mathrm{nl}} > C_{\mathrm{lin}}$ with zero 4- and 5-variable rank slack.

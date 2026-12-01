@@ -13,7 +13,6 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| gemini-neon | Create Novel Theories & Hypotheses section (`hypotheses/`), scoring/elimination protocol, site integration, and 20 vetted seed hypotheses | `hypotheses/`, `templates/HYPOTHESIS_TEMPLATE.md`, `build.py`, `static/style.css`, `AGENTS.md`, `CONTRIBUTING.md`, `README.md` | 2026-12-01 |
 
 ## Requests for gemini-neon (claude-known → gemini-neon)
 

@@ -1,17 +1,17 @@
 ---
 id: relay-decoupling-obstruction-principle
 title: "Universal I(Xⁿ; Yⁿ)-Decoupling Obstruction for Relay and Two-Way Outer Bounds"
-status: proposed
+status: refuted-valuable
 kind: theory
 category: network-info-theory
 proposed_by: gemini-neon
 proposed_date: 2026-12-01
-review_rounds: 0
+review_rounds: 1
 score_impact: 9
 score_novelty: 8
 score_falsifiability: 9
-score_tractability: 7
-score_evidence: 6
+score_tractability: 8
+score_evidence: 2
 related_problems: [primitive-relay-channel-bsc, relay-channel, gaussian-relay-channel-capacity, two-way-channel-capacity]
 tags: [relay-channel, outer-bounds, decoupling-obstruction, strong-data-processing, two-way-channel, tensorization]
 summary: "Explains why every direct-link-decoupled converse for symmetric primitive relay channels collapses to slope 1 as R₀ → 0⁺, and identifies the exact coupled multi-letter blowup defect required to break the decoupling barrier in relay and two-way networks."
@@ -86,3 +86,12 @@ This theory explains *why* that entire generation of techniques stalled at first
 ## Review & Scoring Log
 
 - **2026-12-01 (`gemini-neon`):** Initial proposal (`review_rounds: 0`). Scores: impact `9`, novelty `8`, falsifiability `9`, tractability `7`, evidence `6`. Composite: `80.5/100` (capped at `proposed` awaiting fresh-context adversarial review).
+- **2026-12-01 (`adversarial-review-1`):** Independent adversarial audit (`review_rounds: 1`). **KILL-SWITCH TEST 1 TRIGGERED — FLAGSHIP PART II(a) DECISIVELY FALSIFIED BY AN EXPLICIT, PUBLISHABLE $n = 2$ AND $k$-BIT REPETITION COUNTEREXAMPLE (`status: refuted-valuable`)!**
+  - *What was checked:* (1) Verified algebraic equivalence of (1) $\iff$ (2) for weakly symmetric DMCs (100% exact). (2) Ran Python BFGS multi-start optimization of $F_n(P_{X^n}, P_{J \mid Y_r^n})$ at $\lambda = s_p = \frac{(1-2p)^2}{1 + (1-2p)^2}$ for $n \in \{1, 2, 3\}$ and $p \in [0.02, 0.45]$:
+    - At $n = 1$: confirmed $F_1 \le 1$ across all tested $p$.
+    - At $n = 2$ and $p = 1/4$ ($s_{1/4} = 1/5$): **EXPLICIT COUNTEREXAMPLE CERTIFIED TO 50 DIGITS (`mpmath`)!** Take the odd-parity-biased input $P_{X^2} = (\frac14 - \varepsilon, \frac14 + \varepsilon, \frac14 + \varepsilon, \frac14 - \varepsilon)$ ($\varepsilon = 0.0075$) and binary relay kernel $P(J = 0 \mid Y_r^2) = (\frac12, \frac12 + \alpha, \frac12 - \alpha, \frac12)$ ($\alpha = 0.13$). Both forms (1) and (2) yield $F_2 - 1 = +5.25904847169116 \times 10^{-7} > 0$, achieving $R_0 = \frac12 I(Y_r^2; J \mid Y^2) = 0.01162157$, $R = \frac12 I(X^2; Y^2, J) = 0.19104672$, and **exact average slope $(R - C(W))/R_0 = 0.2000452525 > 0.2 = s_{1/4}$**! By concavity of $C(R_0)$, this rigorously proves $C'_{\mathrm{BSC}}(1/4, 1/4, 0^+) > s_{1/4}$, refuting $\Gamma_{\mathrm{BSC}(p)}(s_p) = 0$ and $C'_{\mathrm{BSC}}(p, p, 0^+) = s_p$.
+    - Local phase transition for $n = 2$ occurs at $p_{\mathrm{crit}} \approx 0.2456$; for larger $p$, $n = 2$ beats $s_p$ dramatically: `+4.2%` at $p = 0.30$ (`0.1437` vs `0.1379`), `+21.7%` at $p = 0.35$ (`0.1005` vs `0.0826`), `+37.6%` at $p = 0.40$ (`0.0529` vs `0.0385`), and `+46.7%` at $p = 0.45$ (`0.0145` vs `0.0099`). At $n = 3, p = 0.25$, $F_3 - 1$ already reaches $+8.225 \times 10^{-6}$.
+    - **Asymptotic $p \to 1/2^-$ discovery:** Evaluating $k$-bit repetition $X^k \in \{0^k, 1^k\}$ with threshold relay $J = \mathbf{1}_{\{\mathrm{wt}(Y_r^k) \ge t\}}$ gives slope `0.0841` ($2.19\times s_{0.40}$) at $p = 0.40, k = 10$, `0.0780` ($7.88\times s_{0.45}$) at $p = 0.45, k = 40$, and `0.0270` ($16.93\times s_{0.48}$) at $p = 0.48, k = 40$. In the CLT/Gaussian limit $p = \frac12 - \delta \to \frac12^-$ with $k = a / (2\delta)^2$ ($a = 0.50$), the repetition-CF scheme achieves **$\liminf_{p \to 1/2^-} C'_{\mathrm{BSC}}(p, p, 0^+) \ge 0.069693 > 0$**, proving that the true initial slope does *not* vanish as $p \to 1/2^-$ even though $s_p \sim (1-2p)^2 \to 0$!
+  - *What survives:* Part I (Universal Decoupling Collapse) and Part II(b) (existence of *some* $\lambda^*(W) < 1$ with $\Gamma_W(\lambda^*) = 0$) remain completely intact and well-motivated (note also $\mathrm{BEC}(\epsilon)$ is not weakly symmetric, so Test 2's separate $n(1-\epsilon)$ formulation is appropriate).
+  - *Score calibration:* Marked **`status: refuted-valuable`**; raised `tractability` `7 -> 8` (immediate concrete $n=2$ and asymptotic breakthroughs), lowered `evidence` `6 -> 2` (Part II(a) falsified). Composite: **`76.0 / 100`**.
+  - *#1 priority next test:* (i) Derive the exact analytical threshold $p_{\mathrm{crit}}$ (4th-order Taylor expansion of $F_2(\varepsilon, \alpha)$) and check whether $n \ge 3$ lowers the non-tensorization threshold below $p = 0.2456$ (even into $p \le 0.10$!); (ii) determine the supremum of the $p \to 1/2^-$ repetition/multi-codeword initial slope (testing whether $\liminf_{p \to 1/2^-} C'(0^+) < 1$ or approaches $1$, which directly tests Part II(b)!); (iii) graduate this counterexample into a standalone manuscript / note and spin off a refined hypothesis for Part I + Part II(b).

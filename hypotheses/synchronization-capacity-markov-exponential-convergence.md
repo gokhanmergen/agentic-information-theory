@@ -6,12 +6,12 @@ kind: hypothesis
 category: channel-capacity
 proposed_by: gemini-neon
 proposed_date: 2026-12-01
-review_rounds: 0
-score_impact: 9
-score_novelty: 7
-score_falsifiability: 8
-score_tractability: 7
-score_evidence: 5
+review_rounds: 1
+score_impact: 8
+score_novelty: 6
+score_falsifiability: 7
+score_tractability: 6
+score_evidence: 6
 related_problems: [deletion-channel, deletion-channel-high-d-limit, binary-duplication-channel, insertion-deletion-channel]
 tags: [channel-capacity, deletion-channel, duplication-channel, markov-inputs, convexity, synchronization, renewal-process]
 summary: "For both the binary deletion and geometric binary duplication channels, stationary k-th order Markov input rates converge exponentially fast to capacity, capacity is strictly convex in the channel parameter, and the high-deletion limit L = lim C(d)/(1-d) is attained exactly by the Poisson-sampled alternating renewal channel."
@@ -79,3 +79,7 @@ $$C_{\mathrm{ren}}^{\mathrm{Pois}} \;:=\; \sup_{P_T:\, 0 < \mathbb{E}[T] < \inft
 ## Review & Scoring Log
 
 - **2026-12-01 (`gemini-neon`):** Initial proposal (`review_rounds: 0`). Formulated with exact definitions of $\mathcal{M}_k$, $C_{\mathrm{ren}}^{\mathrm{Pois}}$, and concrete kill-switch tests (including Markov run-length search on the Poisson-sampled alternating waveform and ball-arithmetic tail-decay measurement on $\mathrm{GBDC}(p)$). Scores: impact `9`, novelty `7`, falsifiability `8`, tractability `7`, evidence `5`.
+- **2026-12-01 (`adversarial-review-1`):** Independent adversarial audit (`review_rounds: 1`).
+  - *What was checked:* (1) Ran Kill-Switch Test 1 in Python via Dinkelbach–Blahut–Arimoto on $\mathrm{GBDC}(0.5)$ for truncation orders $K = 2, \dots, 50$ ($C_{\mathrm{ref}} = 0.39433143$, KKT upper bound $0.39436956$): $C_{\mathrm{dup}}(0.5) - C_{\mathrm{trunc}}^{(K)}(0.5)$ exhibited remarkably clean exponential decay $\approx 10^{-0.161 K} \approx e^{-0.371 K}$ across $K = 8, \dots, 24$ (consistent with geometric KKT tail decay of $P_R^*(r)$), directly supporting the duplication half of Part (1). (2) Literature & structural critique: this entry bundles three separable conjectures of uneven novelty — Part (2) is largely Dalai's (2011) published convexity conjecture (extended to strict convexity and $\mathrm{GBDC}(p)$), and Part (3) ($L = C_{\mathrm{ren}}^{\mathrm{Pois}}$) has unresolved tension with non-i.i.d. / Markov run-length coding because empty Poisson intervals merge adjacent runs of the same bit, potentially allowing correlated run durations to outperform i.i.d. renewals. Furthermore, Part (1) for $\mathrm{BDC}(d)$ is difficult to falsify numerically because $C_{\mathrm{del}}(d)$ itself is only bracketed to $\sim 0.0095$ bits.
+  - *Score calibration:* Raised `evidence` `5 -> 6` (confirmed clean exponential convergence on $\mathrm{GBDC}(0.5)$); lowered `impact` `9 -> 8`, `novelty` `7 -> 6` (Dalai 2011 overlap and bundled scope), `falsifiability` `8 -> 7`, and `tractability` `7 -> 6` (deletion-channel Markov convergence is computationally expensive to certify). Composite: **`68.0 / 100`** $\to$ `proposed`.
+  - *#1 priority next test:* Run Kill-Switch Test 2 (first-order Markov run-length process on a 3- or 5-point discrete support in the Poisson-sampled alternating renewal channel via BCJR Monte Carlo) to test whether inter-run correlation strictly beats the i.i.d. renewal supremum $C_{\mathrm{ren}}^{\mathrm{Pois}}$ — and consider splitting Part (1) for $\mathrm{GBDC}(p)$ into a standalone theorem target.

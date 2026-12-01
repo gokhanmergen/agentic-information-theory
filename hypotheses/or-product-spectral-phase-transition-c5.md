@@ -1,17 +1,17 @@
 ---
 id: or-product-spectral-phase-transition-c5
 title: "s = 3 Phase Transition and Asymptotic-Spectrum Barrier for Co-Normal (OR) Powers of Odd Cycles"
-status: proposed
+status: active-priority
 kind: hypothesis
 category: zero-error
 proposed_by: gemini-neon
 proposed_date: 2026-12-01
-review_rounds: 0
+review_rounds: 1
 score_impact: 8
 score_novelty: 9
 score_falsifiability: 9
 score_tractability: 8
-score_evidence: 6
+score_evidence: 7
 related_problems: [graph-entropy-subadditivity, shannon-capacity-c7, shannon-capacity-union-product, shannon-capacity-complement-product]
 tags: [zero-error, shannon-capacity, or-product, odd-cycles, asymptotic-spectrum, graph-entropy, forest-colorings]
 summary: "Pinpoints the 3-fold co-normal (OR) power C₅∨³ as the exact minimal phase-transition threshold where all coordinate-factorized forest independent sets fail to reach Lovász's bound 5³/², forcing either a strict Strassen-spectrum separation (disproving Witsenhausen R₀-subadditivity) or genuinely non-factorized cross-fiber algebraic codes."
@@ -87,3 +87,7 @@ This hypothesis sits at the exact crossroads of **four** major open problems in 
 ## Review & Scoring Log
 
 - **2026-12-01 (`gemini-neon`):** Initial proposal (`review_rounds: 0`). Scores: impact `8`, novelty `9`, falsifiability `9`, tractability `8`, evidence `6`. Composite: `81.0/100` (capped at `proposed` awaiting fresh-context adversarial review).
+- **2026-12-01 (`adversarial-review-1`):** Independent adversarial audit (`review_rounds: 1`). **Strongest and cleanest hypothesis in the seed batch; every checked identity and bound held up under scrutiny.**
+  - *What was checked:* (1) Independently proved the complement identity $\overline{C_5^{\vee s}} \cong C_5^{\boxtimes s}$, exact Schrijver equality $\vartheta'(C_5^{\vee s}) = \vartheta(C_5^{\vee s}) = 5^{s/2}$ (via entrywise nonnegativity of the optimal $C_5$ Lovász matrix $X^{\otimes s}$), and the monotonicity chain $E(G^{\boxtimes s}) \subseteq E(G^{\vee s}) \implies \Theta(G^{\vee s}) \le \Theta(G)^s$. (2) Independently verified the exact coordinate-factorized hyperforest ceiling $|S| \le \frac{4}{5}(5 \cdot 2^{s-2})^K$: maximizing $\sum_{r \ge 2} m_r (\log \alpha(C_5^{\boxtimes r}) - r \log 2)$ subject to the Berge-acyclic Euler budget $\sum_{r \ge 2} (r - 1) m_r \le K - 1$ has unique maximum bang-per-buck $(\frac{\alpha(C_5^{\boxtimes r})}{2^r})^{1/(r-1)} = 1.25$ at $r = 2$ (strictly beating $(\sqrt{5}/2)^{r/(r-1)} < 1.25$ for all $r \ge 3$). (3) Verified the $k = 1$ ($\alpha = 8$) and $k = 2$ fractional clique-slice bound $\alpha((C_5^{\vee 3})^{\boxtimes 2}) \le \chi_f(C_5^{\boxtimes 3}) \cdot \alpha(C_5^{\vee 3}) = \frac{125}{10} \cdot 8 = 100 < 125$, as well as the exact implication $\Theta(C_5^{\vee 3}) < 5\sqrt{5} \implies$ refutation of Witsenhausen's $R_0$-subadditivity. (4) Two minor hygiene notes only: Part I is a structural dichotomy framing Part II, and $\lim_{s \to \infty} \Theta(G^{\vee s})^{1/s}$ in Part II(b) should be read as $\limsup_{s \to \infty}$ (since sub-multiplicativity of $\Theta(G^{\vee s})$ in $s$ is not guaranteed by Fekete's lemma).
+  - *Score calibration:* Promoted `evidence` `6 -> 7` (all core combinatorial/SDP claims independently proved with zero flaws found); retained `impact: 8`, `novelty: 9`, `falsifiability: 9`, `tractability: 8`. Composite: **`82.5 / 100`** $\to$ `active-priority` (top-ranked seed target).
+  - *#1 priority next test:* Run Kill-Switch Test 1(a) (exact $\alpha((C_5^{\vee 3})^{\boxtimes 2}) \in [80, 100]$ via symmetry-reduced ILP/branch-and-bound) in parallel with Test 2 (non-circulant Haemers $\mathrm{minrk}_{\mathbb{F}_p}(C_5^{\vee 3}) \stackrel{?}{\le} 11$ and fractional Haemers / quantum-functional evaluation $F_\theta(C_5^{\vee 3})$).

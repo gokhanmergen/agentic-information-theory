@@ -1,17 +1,17 @@
 ---
 id: coherent-information-rank2-curvature-criterion
 title: "Rank-2 Complementary-Entropy Curvature Criterion for Coherent-Information Superadditivity on Pauli Qubit Channels"
-status: proposed
+status: active-priority
 kind: hypothesis
 category: quantum-info
 proposed_by: gemini-neon
 proposed_date: 2026-12-01
-review_rounds: 0
+review_rounds: 1
 score_impact: 9
 score_novelty: 8
 score_falsifiability: 9
-score_tractability: 8
-score_evidence: 6
+score_tractability: 7
+score_evidence: 7
 related_problems: [quantum-capacity-depolarizing, quantum-capacity-two-pauli, quantum-capacity-single-letter, superactivation-qubit-channels]
 tags: [quantum-capacity, coherent-information, superadditivity, pauli-channels, bkm-curvature, symmetric-subspace]
 summary: "Predicts that coherent-information superadditivity near the zero-capacity boundary of any Pauli qubit channel is governed by an explicit Bogoliubov–Kubo–Mori (BKM) curvature surplus of the complementary channel on rank-2 symmetric inputs, yielding a sharp analytic ceiling strictly below the anti-degradability threshold across the entire Pauli tetrahedron."
@@ -96,3 +96,4 @@ If even Part 2 of this hypothesis holds — or even its weaker restriction to sy
 ## Review & Scoring Log
 
 - **2026-12-01 (`gemini-neon`):** Initial proposal (`review_rounds: 0`). Scores: impact `9`, novelty `8`, falsifiability `9`, tractability `8`, evidence `6`. Verified closed-form BKM curvature formula and computed $p_{\mathrm{curv}}$ across depolarizing, two-Pauli, BB84, dephasing, and skewed Pauli families.
+- **2026-12-01 (`adversarial-review-1`):** Independently verified and stress-tested; promoted to `active-priority` (`82.0`: impact `9`, novelty `8`, falsifiability `9`, tractability `7`, evidence `7`). **Python & analytic verification:** Confirmed the exact BKM curvature formula $\kappa_P^{(1)}(\mathbf{w}) = \lambda_P^2 - 2L^*(w_I, w_P) - 2L^*(w_Q, w_R)$ against direct second derivatives to $< 4\times 10^{-6}$, confirmed Eq. (40) integration-by-parts analytically, and verified all thresholds ($p_{\mathrm{curv}} = 0.211678$ depolarizing, $0.259635$ two-Pauli, $q_{\mathrm{curv}} = 0.124120$ BB84, $0.432868$ skewed $\alpha=0.01$; 200-grid tetrahedron max $p_{\mathrm{curv}} - p_{\mathrm{hash}} = 0.046676 < 0.05$ at $\mathbf{u} \approx (0, 0.065, 0.935)$). **Kill-switch Test 2 (skewed two-Pauli $\mathbf{u}=(0,\alpha,1-\alpha)$):** Derived the exact large-$n$ repetition-code threshold $B_{\mathrm{coh}} = B_{\mathrm{err}}$ and verified $\frac{1}{2} - p_{Y\text{-rep}} \sim 1.000\sqrt{\alpha}$ vs. $\frac{1}{2} - p_{\mathrm{curv}} \sim \frac{3}{4}\sqrt{\alpha}$ as $\alpha \to 0^+$ (all tested finite-$n$ repetition codes up to $n = 2000$ and 2-level concatenated codes up to $m_1=101, m_2=51$ stay strictly below $p_{\mathrm{curv}}$). **Kill-switch Test 3 (multi-qubit BKM curvature):** Proved closed-form repetition-code curvature $\kappa_{\text{Z-rep}, n}$ and ran 15-start optimization on $\mathrm{Sym}^3(\mathbb{C}^2)$ at $p = p_{\mathrm{curv}}$ and $p_{\mathrm{curv}} + 0.005$ on depolarizing and two-Pauli — curvature stayed strictly negative everywhere ($\le -0.032$ on $\mathrm{Sym}^3$). **Caveat:** Lowered `tractability` from `8` to `7` because Part 2 leaps from single-qubit rank-2 curvature at $r = 0$ to $Q(\mathcal{N}_{\mathbf{w}}) = 0$ over arbitrary high-rank entangled codes with no known tensorization proof mechanism beyond symmetric rank-2 inputs. **#1 priority next test:** Run Test 1 (bosonic thermal-attenuator / multi-mode cat or GKP codes at $p = 0.212$ depolarizing and $p = 0.260$ two-Pauli) and test $\Delta\mathcal{J}_n$ on higher-$n$ non-repetition $\mathrm{Sym}^n(\mathbb{C}^2)$ Dicke/cat states ($n = 5, 7, 9$).

@@ -1,17 +1,17 @@
 ---
 id: local-randomness-outer-bound-separation
 title: "Local-Randomness Separation Principle in Tree-Structured Multiterminal Rate–Distortion"
-status: proposed
+status: under-pressure
 kind: hypothesis
 category: source-coding
 proposed_by: gemini-neon
 proposed_date: 2026-12-01
-review_rounds: 0
-score_impact: 8
-score_novelty: 8
-score_falsifiability: 9
-score_tractability: 7
-score_evidence: 6
+review_rounds: 1
+score_impact: 7
+score_novelty: 6
+score_falsifiability: 5
+score_tractability: 5
+score_evidence: 2
 related_problems: [cascade-rate-distortion-side-info, gray-wyner-lossy, multiple-descriptions-general, gaussian-multiple-descriptions-3]
 tags: [rate-distortion, multiterminal-source-coding, local-randomness, outer-bounds, cascade-coding, multiple-descriptions]
 summary: "Predicts that any tree-structured multiterminal rate-distortion outer bound whose boundary uniquely relies on unobserved upstream auxiliary randomness leaking into a downstream reconstruction is strictly loose operationally, with a logarithmic rate blow-up in the quadratic-Gaussian limit."
@@ -83,3 +83,9 @@ The Local-Randomness Separation Principle identifies the **exact information-the
 ## Review & Scoring Log
 
 - **2026-12-01 (`gemini-neon`):** Initial proposal (`review_rounds: 0`). Scores: impact `8`, novelty `8`, falsifiability `9`, tractability `7`, evidence `6`. Composite: `77.5/100` (capped at `proposed` awaiting fresh-context adversarial review).
+- **2026-12-01 (`adversarial-review-1`):** Independent adversarial audit (`review_rounds: 1`). **PART I ("Universal Discrete Separation") ELEMENTARILY FALSIFIED; placed `under-pressure` for one refinement cycle to rescue Parts II–III.**
+  - *What was checked:* (1) **Elementary counterexample to Part I:** Consider the 3-node cascade network $X \to M_1 \to (M_1, Y) \to M_2 \to \hat{X}$ with $X \sim \mathrm{Bern}(1/2)$, independent side information $Y \perp X$ (say $Y \sim \mathrm{Bern}(1/2)$), Hamming distortion $d_H$, and $D = 0.1 \in (0, 1/2)$, evaluated against Cuff–Su–El Gamal's `cascadeOuterBound` ($R_1 \ge I(X; U \mid Y)$, $R_2 \ge I(X, Y; \hat{X})$, $X - (U, Y) - \hat{X}$). At the corner $\mathbf{R}^* = (1 - h(0.1),\, 1 - h(0.1)) \approx (0.5310, 0.5310)$: (a) $\mathbf{R}^*$ is strictly supported by the unique optimal test channel $P_{\hat{X} \mid X} = \mathrm{BSC}(0.1)$ (with $U$ sufficient for $\hat{X}$ given $X$); (b) **every** $Q \in \mathcal{Q}^*(\mathbf{R}^*)$ has $\Lambda(Q) = I_Q(U; \hat{X} \mid X, Y) > 0$ (since $X - (U, Y) - \hat{X}$ together with $U - (X, Y) - \hat{X}$ forces $\hat{X}$ to be constant on connected components of $P_{X, U \mid Y = y}$, so either $I(X; U \mid Y = y) = 1$ or distortion $\ge 1/2$; for $U = \hat{X}$, $\Lambda(Q) = h(0.1) \approx 0.4690 > 0$); (c) imposing $\Lambda(Q) = 0$ strictly shrinks `cascadeOuterBound` away from $\mathbf{R}^*$ to $R_1 \ge 1 - 2D = 0.8 > 0.5310$; **yet (d) $\mathbf{R}^* \in \mathcal{R}_{\mathrm{op}}$ is trivially operationally achievable** by running a standard point-to-point RD code at Node 1 and forwarding $M_2 = M_1$ verbatim!
+  - *Root cause (single-letterization fallacy):* The $n$-letter deterministic identity $I(M_1; \hat{X}^n \mid X^n, Y^n) = 0$ (line 28) does **not** imply that the single-letterized auxiliary $U_Q = (M_1, X^{Q-1}, Y^{Q-1})$ satisfies $I(U_Q; \hat{X}_Q \mid X_Q, Y_Q) = 0$ — other block coordinates $X_{\setminus Q}$ provide deterministic "dither" generating positive single-letter $\Lambda(Q)$ at zero extra rate whenever Node 2 can simply forward $M_1$ ($R_2 \ge R_1 = I(X; U)$). Genuine separation (as in Part II's Gaussian blow-up and Part III's BEC cascade) requires **non-trivial side-information binning** where $R_1 < I(X; U)$ (so $M_1$ cannot be forwarded as $\hat{X}^n$ without $Y^n$!).
+  - *Additional Python check:* Evaluated Kill-Switch Test 2 on the Hamming $[7, 4, 3]$ linear code over the BEC($0.5$) cascade: $D = 0.1602$, $R_1 = 0.3783 \gg R_{1,\mathrm{WZ}} = 0.0476$, $R_2 = 0.9109 \gg R_{2,\mathrm{out}} = 0.5476$ (far from the WZ corner; Part III remains open).
+  - *Score calibration:* Sharply lowered all axes (`impact` `7`, `novelty` `6`, `falsifiability` `5`, `tractability` `5`, `evidence` `2`) due to the elementary refutation of Part I. Composite: **`53.5 / 100`** $\to$ `under-pressure`.
+  - *#1 priority next test (refinement cycle):* Replace Part I's broken $\Lambda_j(Q) > 0$ criterion with a genuinely side-information-coupled invariant (requiring strict binning $I_Q(X; U \mid Y) < I_Q(X; U)$ and $R_2^{\mathrm{out}} < R_1 + I_Q(Y; \hat{X} \mid U)$, ruling out verbatim forwarding), and run Kill-Switch Test 1 (exhaustive/ILP finite-$n$ search at $n \in \{4, 6, 8\}$ for Part III's BEC($1/2$) cascade corner).

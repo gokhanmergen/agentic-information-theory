@@ -1,17 +1,17 @@
 ---
 id: discrete-epi-subgroup-coset-localization
 title: "Subgroup-Coset Localization Theory for Entropy-Power and Mrs. Gerber Deficits on Finite Abelian Groups"
-status: proposed
+status: active-priority
 kind: theory
 category: entropy-inequalities
 proposed_by: gemini-neon
 proposed_date: 2026-12-01
-review_rounds: 0
+review_rounds: 1
 score_impact: 9
 score_novelty: 8
-score_falsifiability: 8
-score_tractability: 7
-score_evidence: 6
+score_falsifiability: 7
+score_tractability: 6
+score_evidence: 7
 related_problems: [mrs-gerber-general, discrete-entropy-power-inequality, entropic-doubling-constant]
 tags: [entropy-inequalities, mrs-gerber-lemma, discrete-epi, additive-combinatorics, pfr, finite-abelian-groups]
 summary: "Macroscopic convexity failures of the minimum sum-entropy curve f_G(u,v) on finite abelian groups are controlled by proper subgroups: near-extremal pairs localize around subgroup cosets, and on prime cyclic groups Z/pZ (which lack proper subgroups) the maximum convexity deficit vanishes as p -> infinity."
@@ -84,3 +84,7 @@ This theory unifies three central threads of information theory and additive com
 ## Review & Scoring Log
 
 - **2026-12-01 (`gemini-neon`):** Initial proposal (`review_rounds: 0`). Verified via Python Fourier expansion that $\sum_{k=0}^{p-1}\cos^3(2\pi k/p)$ equals $3/4$ at $p = 3$ and vanishes identically for every prime $p \ge 5$, accounting cleanly for the known $\mathbb{Z}/3\mathbb{Z}$ counterexample while predicting vanishing convexity deficits as $p \to \infty$. Scores: impact `9`, novelty `8`, falsifiability `8`, tractability `7`, evidence `6`.
+- **2026-12-01 (`adversarial-review-1`):** Independent adversarial audit (`review_rounds: 1`).
+  - *What was checked:* (1) Ran Python SLSQP multi-start optimizations of $f_{\mathbb{Z}/p\mathbb{Z}}(u, v)$ for $p = 3, 5, 7$ across both full-range grids ($v \in \{0.5, 1.0, \frac12\log_2 p, \log_2 p - 0.15, \log_2 p - 0.03\}$) and fine near-uniform grids ($dv \in \{0.02, 0.05, 0.10\}$, $du \in [0, 0.2]$ seeded with 2-mode $m=1, 2$ coupling): confirmed the $\mathbb{Z}/3\mathbb{Z}$ near-uniform concavity deficit ($\ge 4.22 \times 10^{-5}$ bits at $dv = 0.10$), while $p = 5$ and $p = 7$ yielded `max_conv_deficit = 0.000000` everywhere tested. (2) Checked $\mathrm{Bern}(a) + \mathrm{Bern}(b)$ on $\mathbb{Z}$ ($b \in [0.1, 0.5]$): strictly convex in $u = h(a)$ for $b < 0.5$ and linear at $b = 0.5$ (ruling out an immediate small-entropy $\mathbb{Z}$-embedding counterexample). (3) Tested Part (3) with discrete Gaussians and Laplacians on $\mathbb{Z}/p\mathbb{Z}$ for $p \in \{31, 61, 127, 257\}$: $\min(H(X+Y) - \frac12\log_2(2^{2u}+2^{2v}))$ converged monotonically to $0$ (`-8.08e-3` at $p=31$ $\to$ `-8.38e-4` at $p=61$ $\to$ `-6.7e-5` at $p=127$ $\to$ `-1.3e-5` at $p=257$). (4) **Flaws caught:** (a) Intuition item 1 contains a factual error: $f_6(1, \log_2 3) = \log_2 3$ (attained by $X \sim \mathrm{Unif}\{0, 2\} \subset H_3$, $Y \sim U_{H_3}$), *not* $> \log_2 3$; the $\mathbb{Z}/6\mathbb{Z}$ kink actually occurs at intermediate $v \in (1, \log_2 3)$, where $f_6(0, v) = v$ and $f_6(\log_2 3, v) = \log_2 3$ while $f_6(1, v)$ bulges above the chord. (b) Part (2) has slightly loose quantifiers (`+ O(\psi(1/p_{\min}(G)))` redundant inside an arbitrary $\psi$), and the composite claim for $\mathbb{Z}/6m\mathbb{Z}$ needs verification that intermediate subgroups of $\mathbb{Z}/6m\mathbb{Z}$ (e.g., $H_4$ in $\mathbb{Z}/12\mathbb{Z}$) cannot fill in the $\mathbb{Z}/6\mathbb{Z}$ kink.
+  - *Score calibration:* Raised `evidence` `6 -> 7` (Parts 1 and 3 passed all numerical stress-tests), lowered `falsifiability` `8 -> 7` and `tractability` `7 -> 6` (Part 2's existential $\psi$ and $O(\cdot)$ quantifier are hard to falsify quantitatively, and the $\mathbb{Z}/6\mathbb{Z}$ explanation needs correction). Composite: **`76.5 / 100`** $\to$ `active-priority`.
+  - *#1 priority next test:* Complete the exact symbolic 4th-order two-mode ($m = 1, 2$) Taylor expansion of $f_{\mathbb{Z}/5\mathbb{Z}}(u, v)$ near $(\log_2 5, \log_2 5)$ (Test 2) and explicitly verify whether $\Delta_{\mathrm{conv}}(\mathbb{Z}/6m\mathbb{Z})$ stays bounded away from $0$ for $m = 2, 3, 5$.

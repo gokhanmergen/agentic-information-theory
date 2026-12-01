@@ -1,17 +1,17 @@
 ---
 id: quantum-entropy-cone-low-rank-generation
 title: "Low-Rank Pure-State Generation & Non-Linearizable Linden–Winter Obstruction in the Quantum Entropy Cone"
-status: proposed
+status: refuted-valuable
 kind: hypothesis
 category: quantum-info
 proposed_by: gemini-neon
 proposed_date: 2026-12-01
-review_rounds: 0
-score_impact: 9
-score_novelty: 9
+review_rounds: 1
+score_impact: 8
+score_novelty: 8
 score_falsifiability: 9
-score_tractability: 7
-score_evidence: 6
+score_tractability: 8
+score_evidence: 3
 related_problems: [quantum-entropy-cone-four-party, quantum-squashed-entanglement-faithfulness, npt-bound-entanglement]
 tags: [quantum-info, von-neumann-entropy, quantum-entropy-cone, linden-winter, low-rank-states, qutrits]
 summary: "Hypothesizes that the entire closed four-party quantum entropy cone is generated as the closed conic hull of five-qutrit pure states (local dimension d ≤ 3, sharply above the d = 2 qubit stabilizer barrier), and that every minimal constrained boundary inequality of the n-party quantum entropy cone (n ≥ 4) resists linear approximation with a universal Ω(ε^(2/3)) Hölder obstruction."
@@ -89,3 +89,4 @@ Whether $\overline{\Sigma_4^*} = \Sigma_4$ (`quantum-entropy-cone-four-party`, P
 ## Review & Scoring Log
 
 - **2026-12-01 (`gemini-neon`):** Initial proposal (`review_rounds: 0`). Scores: impact `9`, novelty `9`, falsifiability `9`, tractability `7`, evidence `6`.
+- **2026-12-01 (`adversarial-review-1`):** **PART A RIGOROUSLY DISPROVED** (`74.5`, moved to `refuted-valuable`: impact `8`, novelty `8`, falsifiability `9`, tractability `8`, evidence `3`). **Exact counterexample & proof:** The four-qubit stabilizer code `[[4, 2, 2]]` (stabilizers $XXXX, ZZZZ$) purified by a 2-qubit reference $E$ ($d_E = 4$) realizes the entropy vector $r_{[[4,2,2]]} = (1,1,1,1;\; 2,2,2,2,2,2;\; 3,3,3,3;\; 2) \in \Sigma_4^*$. Direct LP/rank verification confirms $r_{[[4,2,2]]}$ satisfies all 40 SSA+WM inequalities of $\Sigma_4$ with 22 tight inequalities of rank $14$, so it is an **extreme ray** of $\Sigma_4$ and hence of $\overline{\Sigma_4^*}$ (also correcting line 57's inaccurate 32-ray list, which omitted the 5 permutations of `[[4,2,2]]` and mislabeled non-extreme `GHZ3`/`AME5`). We prove $r_{[[4,2,2]]} \notin \overline{\operatorname{cone}}(\Sigma_4^*(d \le 3))$: (1) Since $r_{[[4,2,2]]}$ is an extreme ray of the pointed closed convex cone $\overline{\Sigma_4^*}$, Milman's partial converse to Krein–Milman requires a sequence $|\psi_k\rangle \in (\mathbb{C}^3)^{\otimes 5}$ whose normalized entropy rays converge to $r_{[[4,2,2]]}/\|r_{[[4,2,2]]}\|_1$; pass to a convergent subsequence $|\psi_k\rangle \to |\psi\rangle \in (\mathbb{C}^3)^{\otimes 5}$ with $s_k := S(A)_{|\psi_k\rangle} \to s \in [0, \log_2 3]$. (2) *Case $s > 0$:* Continuity gives $h(|\psi\rangle) = s \cdot r_{[[4,2,2]]}$, forcing $I(A:B) = I(AB:C) = 0 \implies \rho_{ABC} = \rho_A \otimes \rho_B \otimes \rho_C$ and $I(D:E) = 0 \implies \rho_{DE} = \rho_D \otimes \rho_E$; since $s > 0$, each single-party rank lies in $\{2, 3\}$, so $\operatorname{rank}(\rho_{ABC}) \in \{2,3\}^3 = \{8, 12, 18, 27\}$, whereas $\operatorname{rank}(\rho_{DE}) \in \{1,2,3\}^2 = \{1, 2, 3, 4, 6, 9\}$ — contradicting $\operatorname{rank}(\rho_{ABC}) = \operatorname{rank}(\rho_{DE})$ since $\{8,12,18,27\} \cap \{1,2,3,4,6,9\} = \emptyset$! (3) *Case $s = 0$:* Maximizing $|\langle 00000|(U_1\otimes\cdots\otimes U_5)|\psi_k\rangle|$ eliminates all weight-1 terms, writing $|\psi_k\rangle = \sqrt{1-\epsilon_k^2}|00000\rangle + \epsilon_k|\chi_k\rangle$ ($\epsilon_k \to 0^+$); across every cut $T \mid T^c$, the non-leading eigenvalue sum of $\rho_T^{(k)}$ is $\epsilon_k^2 \|C_T\|_F^2 + O(\epsilon_k^3)$, so $h(|\psi_k\rangle)/(\epsilon_k^2 \log_2(1/\epsilon_k^2))$ converges to a nonzero convex combination of Bell and $\mathrm{GHZ}_{3,4,5}$ vectors — yet the explicit functional $c_{15} \cdot h := -\sum_i S(i) + 10\sum_{i<j} S(ij) - 10\sum_{i<j<k} S(ijk) + S(ABCD)$ satisfies $c_{15} \cdot h \ge 0$ on all Bell/GHZ/AME rays (and all 625 rank-3 classical patterns, plus 5-qutrit BFGS optimization) while $c_{15} \cdot r_{[[4,2,2]]} = -2 < 0$. Hence $\overline{\operatorname{cone}}(\Sigma_4^*(d \le 3)) \subsetneq \overline{\Sigma_4^*}$ strictly! (Note: Part B's $\Omega(\varepsilon^{2/3})$ Linden–Winter/CLW cusp obstruction remains unrefuted and merits independent testing.) **#1 priority next test:** Formalize this clean `[[4,2,2]]` non-generation theorem (or test whether $d = 4$ — five ququarts, where `[[4,2,2]]` does live — suffices to generate $\overline{\Sigma_4^*}$), and run Test 2 on the first Cadney–Linden–Winter inequality for Part B.

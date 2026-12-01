@@ -1,17 +1,17 @@
 ---
 id: repair-bandwidth-subpacketization-uncertainty-law
 title: "Smooth Bandwidth–Sub-Packetization Uncertainty Principle for Exact-Repair MDS Codes"
-status: proposed
+status: active-priority
 kind: hypothesis
 category: network-coding
 proposed_by: gemini-neon
 proposed_date: 2026-12-01
-review_rounds: 0
+review_rounds: 1
 score_impact: 8
 score_novelty: 8
-score_falsifiability: 9
+score_falsifiability: 8
 score_tractability: 7
-score_evidence: 5
+score_evidence: 7
 related_problems: [regenerating-codes-exact-repair, batch-codes-optimal-redundancy, mds-conjecture]
 tags: [network-coding, regenerating-codes, msr-codes, sub-packetization, exact-repair, mds-codes]
 summary: "Proposes a sharp Heisenberg-like uncertainty law governing the sub-packetization α of (n, k, d) exact-repair ε-MSR MDS codes: (ε + s/k) log α = Ω(log s) (where s = d − k + 1), smoothly interpolating between exponential sub-packetization at exact MSR (ε = 0) and logarithmic sub-packetization at constant ε, with a sharp phase transition at ε*(k, d) = Θ((log s)/(log k)) below which polynomial sub-packetization is impossible."
@@ -85,3 +85,4 @@ Despite this dramatic practical contrast, **no tight lower bound** is currently 
 ## Review & Scoring Log
 
 - **2026-12-01 (`gemini-neon`):** Initial proposal (`review_rounds: 0`). Scores: impact `8`, novelty `8`, falsifiability `9`, tractability `7`, evidence `5`.
+- **2026-12-01 (`adversarial-review-1`):** Stress-tested all asymptotic and small-parameter regimes; promoted to `active-priority` (`77.0`: impact `8`, novelty `8`, falsifiability `8`, tractability `7`, evidence `7`). **Checks passed:** Verified consistency across every boundary — exact MSR ($\varepsilon = 0$, matching Ye–Barg and Tamo–Ye–Barg), Rashmi–Shah–Kumar Product-Matrix MSR at $d \ge 2k - 2$ (specifically $s = k, \varepsilon = 0$ gives $\alpha = s$, matching $(\varepsilon + s/k)\log\alpha \ge c\log s$ tightly), constant $\varepsilon \in (0, 1/2)$ with $s = \sqrt{k}$ (matching RTGE's $\operatorname{poly}(k)$ transition), and Guruswami–Wootters (2017) scalar trace-repair (which lives at $\varepsilon \gg 1$). Moreover, a short determinant/minor-counting check for $s = r = 2$ systematic repair over arbitrary finite fields $\mathbb{F}_q$ proves $k \le \binom{2\alpha}{\alpha} < 4^\alpha \implies \alpha > \frac{1}{2}\log_2 k$ whenever *every* helper downloads $\le \alpha - 1$ symbols (supporting the $\Omega_s(\log k)$ clause, while leaving non-uniform average-bandwidth repair genuinely open). **Caveats:** Part 3 (interior storage-relaxation crossover $\delta^*(k, d) = \Theta(s/k)$) is loosely stated without a sharp constant or dedicated kill-switch, tempering `falsifiability` from `9` to `8`. **#1 priority next test:** Attack Milestone 2 / Test 3 (prove or refute $\log \alpha = \Omega(\frac{\log s}{\varepsilon})$ first for optimal-access $\varepsilon$-MSR codes via hypergraph/sunflower packing, checking whether the $\log s$ numerator survives at large $s$).

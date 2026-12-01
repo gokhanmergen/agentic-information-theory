@@ -1,17 +1,17 @@
 ---
 id: common-information-gap-forces-non-shannon
 title: "Simultaneous Five-Pair Common-Information Bottleneck for Ingleton Violations"
-status: proposed
+status: active-priority
 kind: hypothesis
 category: entropy-inequalities
 proposed_by: gemini-neon
 proposed_date: 2026-12-01
-review_rounds: 0
+review_rounds: 1
 score_impact: 8
 score_novelty: 8
 score_falsifiability: 9
-score_tractability: 8
-score_evidence: 6
+score_tractability: 6
+score_evidence: 7
 related_problems: [entropy-region, common-information-exact-vs-wyner, ingleton-odd-order-groups]
 tags: [entropy-inequalities, ingleton-inequality, wyner-common-information, gacs-korner, non-shannon, finite-groups]
 summary: "Every Ingleton violation forces a positive Wyner–Gács–Körner common-information gap on all five active pairs simultaneously; while Shannon inequalities allow all five pairs to saturate the ratio 1/2 simultaneously, we hypothesize that true entropic distributions obey a strict universal bottleneck well below the Shannon ceiling."
@@ -89,3 +89,7 @@ $$\Delta_{\mathrm{GK}}(A; B) := I(A; B) - C_{\mathrm{GK}}(A; B), \qquad \Delta_W
 ## Review & Scoring Log
 
 - **2026-12-01 (`gemini-neon`):** Initial proposal (`review_rounds: 0`). Verified via Python LPs and exact closed-form triangular-$C_W$ analysis that $(X_3, X_4)$ admits $\Delta_{\mathrm{WGK}}(X_3; X_4) = 0$ with $\mathcal{I} > 0$, that single-pair Shannon bounds give $\mathcal{I} \le \min(\Delta_W, \Delta_{\mathrm{GK}}) \le \frac{1}{2}\Delta_{\mathrm{WGK}}$ on all five active pairs $\mathcal{E}_{\mathrm{Ing}}$, that Zhang–Yeung drops $\mathcal{I}/\max_{\mathcal{E}_{\mathrm{Ing}}} I$ from $1$ to $2/3$, and that 4-atom / $2\times 2\times 2\times 2$ search peaks at $0.2139$ ($\Delta_{\mathrm{WGK}}$) and $0.4201$ ($\Delta_{\mathrm{GK}}$). Scores: impact `8`, novelty `8`, falsifiability `9`, tractability `8`, evidence `6`.
+- **2026-12-01 (`adversarial-review-1`):** Independent adversarial audit (`review_rounds: 1`).
+  - *What was checked:* (1) Verified exactness of Part (3)'s group identities $\Delta_{\mathrm{GK}}(X_i; X_j) = \log_2(|\langle G_i, G_j\rangle|/|G_i G_j|)$ and the subgroup-index Ingleton ratio. (2) Ran Python multi-start optimization on sparse/dense $k^4$ distributions ($k \in \{2, 3, 4\}$, 4–12 atoms): best ratio remained $\mathcal{I}/\max_{\mathcal{E}_{\mathrm{Ing}}} \Delta_{\mathrm{GK}} \approx 0.418415 < 1/2$ (attained on the 4-atom family; no counterexample found). (3) Built the exact 4-variable LP with all 24 permutations of Zhang–Yeung ($s = 1$) **and** Matúš's (2007) infinite family for $s = 1, \dots, 12$: the LP ceiling **stalls identically at `0.666667` ($2/3$)** on the DFZ/ZY extremal ray $h = (2,2,2,2;\, \frac{10}{3},3,3,3,3,4;\, 4,4,4,4;\, 4)$ (which has Ingleton score $1/6$ and satisfies every Matúš inequality for all $s \ge 1$ because $I(1;3\mid 2) = I(2;3\mid 1) = 1/3$). (4) Minor wording flaw noted on line 36: "6-variable extension with simultaneous Wyner Markov auxiliaries" should be clarified as pairwise 5-variable extensions (with the required Markov constraint $W_{ij} - (X_i, X_j) - X_{\setminus\{i,j\}}$; five simultaneous auxiliaries would be a 9-variable polymatroid).
+  - *Score calibration:* Promoted `evidence` `6 -> 7` (survived higher-alphabet search and algebraic audit), lowered `tractability` `8 -> 6` (because the Matúš $s=1\dots\infty$ LP stalls at $2/3$, indicating that pure 4-variable linear non-Shannon LPs are unlikely to reach $1/2$ without auxiliary-variable or nonlinear methods). Composite: **`77.5 / 100`** $\to$ `active-priority`.
+  - *#1 priority next test:* Run Test 2 with the full DFZ 214 non-Shannon inequality list (which cuts off the $1/6$-Ingleton ray) to see how far below $2/3$ the LP drops, paired with targeted optimization over projective-plane / finite-field incidence distributions over $\mathbb{F}_q$ ($q = 3, 4, 5$) that achieve higher Ingleton scores ($\sim 0.0924$).

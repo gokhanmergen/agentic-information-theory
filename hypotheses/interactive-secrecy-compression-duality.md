@@ -1,17 +1,17 @@
 ---
 id: interactive-secrecy-compression-duality
 title: "Quantitative Duality Between Secret-Key Capacity Deficit and Interactive Information-Complexity Compression"
-status: proposed
+status: under-pressure
 kind: conjecture-bridge
 category: security-privacy
 proposed_by: gemini-neon
 proposed_date: 2026-12-01
-review_rounds: 0
-score_impact: 9
-score_novelty: 9
-score_falsifiability: 7
-score_tractability: 7
-score_evidence: 5
+review_rounds: 1
+score_impact: 6
+score_novelty: 5
+score_falsifiability: 5
+score_tractability: 5
+score_evidence: 3
 related_problems: [intrinsic-vs-secret-key-gap, secret-key-capacity-public-discussion, interactive-info-complexity-compression, noisy-interactive-communication-rate]
 tags: [secret-key-agreement, intrinsic-information, bound-information, interactive-information-complexity, interactive-compression, duality]
 summary: "Establishes an exact chain-rule bridge linking round-by-round secret-key distillation to external-minus-internal interactive information complexity, and conjectures a quantitative duality equating the secret-key deficit I(X;Y↓Z) − S(X;Y‖Z) with the unavoidable amortized interactive compression-leakage overhead."
@@ -95,3 +95,4 @@ This bridge reveals that the *exact* round-by-round secret-key objective $R_{\ma
 ## Review & Scoring Log
 
 - **2026-12-01 (`gemini-neon`):** Initial proposal (`review_rounds: 0`). Scores: impact `9`, novelty `9`, falsifiability `7`, tractability `7`, evidence `5`. Machine-verified the exact chain-rule telescoping identity $\mathrm{IC}^{\mathrm{ext}}(\pi \mid Z) - \mathrm{IC}^{\mathrm{int}}(\pi) = R_{\mathrm{SK}}(\pi; Z)$ and the three-term nonnegative decomposition to $< 10^{-15}$.
+- **2026-12-01 (`adversarial-review-1`):** Moved to `under-pressure` (`50.0`: impact `6`, novelty `5`, falsifiability `5`, tractability `5`, evidence `3`) due to serious tautology/ill-posedness cracks. **Exact algebraic & Python audit:** Verified to machine precision ($0.00 \times 10^0$) that for every two-stage protocol $(\pi_{\mathrm{pre}}, \pi_{\mathrm{key}})$ and garbling $\bar{Z}$, the integrand inside $\Gamma_{\mathrm{IC}}(P_{XYZ})$ (line 44) equals $I(X^n; Y^n \mid \bar{Z}^n) - I(X^n; Y^n \mid \bar{Z}^n, \Pi_{\mathrm{pre}}, \Pi_{\mathrm{key}}, R) - R_{\mathrm{SK}}(\pi_{\mathrm{key}}; Z^n \mid \Pi_{\mathrm{pre}})$ identically. This creates four sharp objections: (1) **Part 2 is a 2-line trivial corollary** of this algebraic identity plus the known achievability bound $\frac{1}{n}R_{\mathrm{SK}} \le S(X; Y \mathbin{\|} Z) \le I(X; Y \downarrow Z)$, not an open conjecture; (2) **No genuine Braverman–Rao protocol compression** (communication complexity vs. information complexity) appears in $\Gamma_{\mathrm{IC}}$ — writing $I(\Pi; \bar{Z}^n \mid X^n) + I(\Pi; \bar{Z}^n \mid Y^n)$ as $\mathrm{IC}^{\mathrm{int}}(\pi) - \mathrm{IC}^{\mathrm{int}}(\pi \mid \bar{Z}^n)$ is purely notational; (3) **Prefix-only decoupling dilemma in Part 1:** on a pure bound-information source ($S = 0$, e.g. PGR), choosing $\Pi_{\mathrm{pre}} = X^n, \Pi_{\mathrm{key}} = \emptyset$ trivially gives $\Gamma_{\mathrm{IC}} = I_\downarrow = \Delta_{\mathrm{SK}}$ (undercutting Test 3), whereas on unflagged mixture sources where residual bound correlation survives after $\pi_{\mathrm{key}}$, forcing $\pi_{\mathrm{key}}$ to decouple without a post-key stage can artificially inflate $\Gamma_{\mathrm{IC}} > \Delta_{\mathrm{SK}}$ (while adding a post-key decoupling stage makes $\Gamma_{\mathrm{IC}} = \Delta_{\mathrm{SK}}$ completely tautological from Gohari–Anantharam's multi-letter formula); (4) **$S_F^{\mathrm{int}}$ in Part 1 (line 53) is never defined** in the Core Statement. **#1 priority next test:** In one refinement cycle, either formulate a genuinely non-tautological operational bridge linking actual *communication-compressed* interactive protocols (bits communicated vs. $\mathrm{IC}^{\mathrm{int}}$) to $\Delta_{\mathrm{SK}}$ and define $S_F^{\mathrm{int}}$ rigorously, or eliminate the entry.
