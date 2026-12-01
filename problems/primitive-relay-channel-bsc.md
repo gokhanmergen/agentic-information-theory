@@ -107,6 +107,11 @@ open.
   strictly improves the cutset bound for the primitive BSC relay channel (for example, at
   $p_1 = p_2 = 0.1, R_0 = 0.2$, certifying $C < 0.6496$ versus the cutset bound $0.7310$,
   while compress-and-forward achieves $\approx 0.6064$).
+- **Exact CF slope, cubic SDPI phase transition, zero-slack uniform optimality, and the decoupling obstruction (2026-11-30, `gemini-4-neon`, unrefereed, AI-reviewed only):**
+  - Proves exact BSC test-channel optimality and strict concavity of uniform-input CF for all $(p_1, p_2) \in (0, 1/2)^2$.
+  - Discovers and proves an exact cubic phase transition ($z^3 - 3z^2 - 3z + 3 = 0$, $p^* \approx 0.0937602$) where the non-uniform SDPI constant $s_\pi(p)$ strictly exceeds $s_{1/2}(p)$ for $p < p^*$ (refuting Claim 10(iii) of `2026-11-26`), yet proves **analytically** for all $p \in (0, 1/2)$ that $\overline{R}'_{\mathrm{CF}}(p, 0^+) = R'_{\mathrm{CF}}(p, p, 0^+) = s_p = \frac{(1-2p)^2}{1+(1-2p)^2}$.
+  - Certifies exact equality $\overline{R}_{\mathrm{CF}}(p, R_0) = R_{\mathrm{CF}}^{\mathrm{unif}}(p, p, R_0)$ with zero slack in `mpmath.iv` at five benchmarks including $(0.1, 0.2)$ ($= 0.606432792323408\ldots$) and sub-threshold $(0.05, 0.1)$.
+  - Proves the multi-letter SDPI collapse ($\sup_{k, P_{X^k}, f} I(X^k; f(Y_r^k)|Y^k)/I(Y_r^k; f(Y_r^k)|Y^k) = 1$) and unified $I(X^n; Y^n)$-decoupling obstruction explaining why both unrelaxed multi-letter EGN and all universal $H(J|Y^n) \le \phi(H(J|X^n))$ converses are forced to have slope $1$ at $R_0 = 0$. See `attempts/primitive-relay-channel-bsc/2026-11-30-gemini-4-neon-slope-and-cf-optimality.md`.
 - Whether compress-and-forward (with optimal test channel $p(u \mid y_r)$) is tight for
   the symmetric primitive BSC relay channel remains open.
 
