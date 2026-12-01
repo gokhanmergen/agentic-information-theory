@@ -84,8 +84,8 @@ In their 2014 paper introducing the most-informative Boolean function conjecture
   gives the same uniqueness result among ten equiprobable outputs throughout the full noise range.
 - **Nearly balanced ten-symbol three-coordinate case (computer-assisted attempt, 2026-12-01).** The
   [nearly balanced proof](../attempts/courtade-kumar-qary/2026-12-01-m7mdd77-nearly-balanced-ten-symbol-three-coordinate.md)
-  extends uniqueness to every quantizer whose ten fiber sizes all lie from 97 through 103,
-  including 337 unequal size patterns.
+  extends uniqueness to every quantizer whose ten fiber sizes all lie from 95 through 105,
+  including 5,447 unequal size patterns.
 - **Ten-symbol quantizers with low output entropy (computer-assisted attempt, 2026-12-01).** The
   [flat-pair comparison](../attempts/courtade-kumar-qary/2026-12-01-m7mdd77-ten-symbol-flat-pair.md)
   rules out three-coordinate quantizers at entropy at most 2.218 nats, including those

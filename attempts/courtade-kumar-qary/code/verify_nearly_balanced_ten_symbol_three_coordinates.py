@@ -1,4 +1,4 @@
-"""Verify the ten-symbol comparison for fiber sizes 97 through 103."""
+"""Verify the ten-symbol comparison for fiber sizes 95 through 105."""
 from concurrent.futures import ProcessPoolExecutor
 from fractions import Fraction
 
@@ -12,7 +12,7 @@ from verify_unrestricted_six_symbol_three_coordinates import check_interval
 
 
 N = Q**3
-SIZES = tuple(range(97, 104))
+SIZES = tuple(range(95, 106))
 
 
 def one_largest(task):
@@ -75,6 +75,6 @@ if __name__=="__main__":
     assert log_range(scale(ONE,9))[1] < ratio(23,10)[0]
     groups, eligible = prepare(SIZES)
     profiles = sum(len(arrays[2]) for arrays in groups.values())
-    assert eligible == 35_930_058 and profiles == 515
+    assert eligible == 60_800_061 and profiles == 852
     print(f"{eligible:,} eligible tuples and {profiles:,} profiles.", flush=True)
     print(verify(SIZES, groups), flush=True)

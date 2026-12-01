@@ -12,7 +12,7 @@ status: unverified
 1. **[proved]** Let $X$ be uniform on $[10]^3$ and $Y$ be obtained
    by independent ten-symbol symmetric noise at $0<\alpha<9/10$.
    Among deterministic quantizers whose ten fiber sizes lie
-   in $97,\ldots,103$, permuted coordinate projections
+   in $95,\ldots,105$, permuted coordinate projections
    uniquely maximize $I(f(X);Y)$.
 
 ## Endpoints and the size-100 comparison
@@ -50,12 +50,12 @@ enclosures bound $g_k=kF_\ell-LF_A$ from below uniformly over
 size-$k$ fibers. For $k=L$ use the lower bound zero.
 The minimum-weight recurrence checks all size sequences having
 ten entries with sum $1000$ and at least one size different
-from $100$. This includes 337 unequal unordered patterns.
+from $100$. This includes 5,447 unequal unordered patterns.
 The minimum sum of the $g_k$ bounds divided by $L$ is a lower
 bound on the mutual-information gap.
 
-The verifier groups 35,930,058 eligible slice tuples into
-515 coefficient profiles and accepts 290
+The verifier groups 60,800,061 eligible slice tuples into
+852 coefficient profiles and accepts 290
 intervals at depth at most 21. Its certified gap
 is at least $78507/879609302220800000$ nats on the middle range. The endpoints
 and the balanced proof give the claim and its equality cases.
