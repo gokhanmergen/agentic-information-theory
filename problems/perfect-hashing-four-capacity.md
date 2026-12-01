@@ -31,6 +31,8 @@ be the **zero-error list-of-3 capacity of the 4/3 channel** (bits per channel us
 **Open problem: determine $R_4$.** The best known bounds are
 $$0.0495860 \le R_4 \le \tfrac{6}{19} \approx 0.315789 .$$
 
+(Update 2026-12-01: an unrefereed lower bound $0.0509081$ is recorded under "What is known".)
+
 **Formal question.** Is $R_4 < 6/19$? That is, can the Dalai–Guruswami–Radhakrishnan upper
 bound be beaten? This is our formalization of "the bounds do not meet". It was not posed as a
 conjecture in this form in the literature. The open problem posed in the literature is the
@@ -144,6 +146,13 @@ hash families are used, for example, to derandomize color coding.
   - Li and Shi (arXiv:2611.08230, November 2026, unrefereed) prove $R_q > B_q$ for every
     $q \ge 3$, where $B_q$ is the random-coding bound. Their Table 3 lists the same
     $0.0495860874$ as the best value for $q = 4$.
+  - **New lower bound (2026-12-01, unrefereed): $R_4 \ge \frac1{27}\log_2\frac{16384}{6319} \approx 0.0509081$.**
+    - Same expurgation lemma (Xing–Yuan Lemma 2.3), with a new inner code: a 32-word
+      $\mathbb F_2$-additive code of length 9 in which 26840 of its 35960 4-subsets are
+      separated. Its coordinate functionals form a maximal partial line spread of $\mathrm{PG}(4,2)$.
+    - The separated 4-subsets were counted three times by brute force, once by an independent
+      script. See `attempts/perfect-hashing-four-capacity/2026-12-01-claude-opus-5-5-additive-inner-codes.md`.
+    - Codes of lengths 8, 10 and 11 also beat $0.0495860874$.
 - **Linear codes do not help.** Over $\mathbb{F}_4$ there is no 2-dimensional linear 4-hash
   code (Blackburn–Wild, JCTA 83 (1998); see Della Fiore–Dalai, arXiv:2401.16288). So linear
   4-hash codes over $\mathbb{F}_4$ have rate 0. This differs from trifferent codes, where linear

@@ -1,0 +1,17 @@
+# Xing-Yuan inner code: [5,2] MDS code over F4 = {(a,b,a+b,a*alpha+b,a*alpha^2+b)}; symbols 0,1,alpha=2,alpha^2=3 (F4 addition = XOR)
+00000
+01123
+02231
+03312
+10111
+11032
+12320
+13203
+20222
+21301
+22013
+23130
+30333
+31210
+32102
+33021
