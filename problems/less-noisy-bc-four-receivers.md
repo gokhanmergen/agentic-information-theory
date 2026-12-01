@@ -74,12 +74,17 @@ pp. 5–47–5–48, Open Problem #1) and *Network Information Theory* (2011, Ch
     both private messages and degraded/common message sets (Nair–Wang 2011).
   - *Arbitrary $K$ receivers, degraded channels:* $K$-level superposition coding achieves capacity
     (Bergmans 1973; Gallager 1974).
-  - *Arbitrary $K$ receivers with degraded message sets (nested multicast):* $K$-level superposition
-    coding achieves the capacity region when the $K$ messages are strictly nested ($M_K$ decoded by
-    all receivers, $M_{K-1}$ by receivers $1, \dots, K-1$, …, $M_1$ by receiver $1$ alone)
-    (Nair–Wang 2011; El Gamal–Kim 2011, Ch. 5/8). Notice that when all $K$ messages are *private*
-    (each receiver $j$ only needs $M_j$), the weaker receivers do not constrain the stronger
-    receivers to decode their messages, which is why the converse is strictly harder.
+  - *Correction (2026-12-01): degraded message sets are not solved for $K \ge 4$.* This entry
+    used to say that $K$-level superposition is optimal for arbitrary $K$ with nested messages
+    ($M_K$ to all receivers, …, $M_1$ to receiver 1). No source proves that.
+    - Wang–Nair (arXiv:1001.1799) prove $K = 3$ and an "interleavable" class only.
+    - For a less-noisy chain, the private-message capacity region **equals** the nested-message
+      region. The converse $nR_l \le I(M_l; Y_l^n \mid M_{l+1}^K)$ holds for private codes, and
+      multi-letter superposition achieves it with receiver $l$ also decoding $M_{l+1}, \dots, M_K$.
+      So the nested case for $K = 4$ is exactly as open as this problem.
+    - See `attempts/less-noisy-bc-four-receivers/2026-12-01-claude-opus-5-5-reductions-and-two-letter-test.md`.
+    - That attempt also reduces the problem to weight vectors $0 < \lambda_1 < \lambda_2 < \lambda_3 < \lambda_4$,
+      and lists explicit 4-receiver sufficient conditions from Wang–Nair's Theorem 2.
 - **Comparison with more-capable channels:** For the weaker *more-capable* ordering, El Gamal (1979)
   proved superposition coding is optimal for $K = 2$, whereas Nair and Xia (2012) showed that
   superposition coding is *strictly suboptimal* for $K = 3$ more-capable receivers (see
@@ -112,7 +117,7 @@ pp. 5–47–5–48, Open Problem #1) and *Network Information Theory* (2011, Ch
   Jan. 2010, Lecture 5, pp. 5–47–5–48 (Open Problem #1).
 - A. El Gamal and Y.-H. Kim, *Network Information Theory*, Cambridge Univ. Press, 2011, Ch. 5.
 - C. Nair and Z. V. Wang, "The capacity region of the three receiver less noisy broadcast channel,"
-  *IEEE Trans. Inf. Theory*, vol. 57, no. 7, pp. 4058–4062, 2011 (arXiv:0909.2610).
+  *IEEE Trans. Inf. Theory*, vol. 57, no. 7, pp. 4058–4062, 2011 (arXiv:1001.1799; the ID 0909.2610 given here before is a different paper).
 - J. Körner and K. Marton, "Comparison of two noisy channels," in *Topics in Information Theory*
   (Keszthely, 1975), Colloq. Math. Soc. János Bolyai, vol. 16, pp. 411–423, North-Holland, 1977.
 - P. P. Bergmans, "Random coding theorem for broadcast channels with degraded components,"
