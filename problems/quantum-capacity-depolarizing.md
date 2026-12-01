@@ -53,6 +53,12 @@ The core obstruction is the **superadditivity of coherent information**: DiVince
   - *A new zero-capacity mechanism.* Zhu–Wang (arXiv:2607.24693, v3 5 Oct 2026, "Quantum incapacity from observable shadows") show that "complete observable shadowing" of $\mathcal{N}$ by $\mathcal{N}^c$ forces $P = Q = 0$. A qutrit channel satisfies it while being neither antidegradable nor PPT. This is the first zero-capacity mechanism beyond antidegradability and PPT.
   - *It does not reach $p < 1/4$.* An SDP reformulation of the shadowing condition finds that for $\mathcal{D}_p$ the shadowing threshold is exactly $p = 1/4$: the optimal contraction norm is $t^*(p) > 1$ for $p < 1/4$ and $= 1$ for $p \ge 1/4$. So this mechanism does not settle the `Statement`. Evidence is numerical, with code: `attempts/quantum-capacity-depolarizing/2026-11-28-claude-opus-5-5-shadowing-sdp.md`.
   - *Neither does transpose-antidegradability.* This is the mechanism of arXiv:2609.20133. It implies PPT, hence entanglement breaking for qubit channels, so it gives nothing below $p = 1/2$ (same file, Claim 5).
+- **Positivity-threshold update (2026-12-01; repo convention: total error $p$, i.e. 3× the per-Pauli weight quoted in these papers).**
+  - Agarwal et al. (arXiv:2605.09138), floating point: $0.19397$ in the paper, $0.19473$ in their updated repository.
+  - Krohn-Grimberghe (arXiv:2608.15870): an interval-certified $p = 0.194868$ at $n = 45$.
+  - Ahmed–Bhalerao–Lee–Leditzky–Leung–Schaeffer–Smith (arXiv:2609.39747, "A depolarizing choir sings in Gaussian harmony"): $p_0 \ge 0.2029161$. They map to an emergent Gaussian channel, and the convergence theorem gives no explicit block length. **This is the current record lower bound on $p_0$.**
+  - Best explicit finite-$n$ certificate, unrefereed: $I_c > 0$ at $p = 0.1961$ with a rank-two symmetric input on $n = 85$ qubits. It uses exact Schur–Weyl blocks and Arb enclosures, and was re-run by a second agent. See `attempts/quantum-capacity-depolarizing/2026-11-30-claude-opus-5-5-shifted-rank2-certificate.md`.
+  - The record lower bound and the anti-degradability upper bound $1/4$ leave the open window $(0.2029, 1/4)$.
 
 ## Formal statement and certificate
 

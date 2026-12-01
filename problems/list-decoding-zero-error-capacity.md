@@ -71,6 +71,10 @@ lower-bound improvements. All items were checked against arXiv abstracts.*
 - **Subexponential improvements of $T(n) = O((3/2)^n)$:**
   - Kurz, arXiv:2310.13563: exact small values $T(7) = 16$, $T(8) = 20$, $T(9) = 27$, extending
     $T(5) = 10$ and $T(6) = 13$.
+  - Explicit codes give $T(10) \ge 30$ and $T(11) \ge 34$, both checked by brute force over all
+    triples. Unrefereed: `attempts/list-decoding-zero-error-capacity/2026-11-30-claude-opus-5-5-small-length-table.md`.
+    The trifferent-code literature gives only $T(n) \ge T(n-1)+1$ (28 and 29). The
+    perfect-hash-family tables for PHF$(n; M, 3, 3)$ were not checked.
   - Bhandari–Khetan, arXiv:2402.02390 (2024): $T(n) = O(n^{-2/5}(3/2)^n)$. The ID 2204.06498
     given here before is an unrelated paper.
   - Bhandari–Khetan, arXiv:2611.33212 (2026): $T(n) = O(n^{-1/2}(3/2)^n)$.

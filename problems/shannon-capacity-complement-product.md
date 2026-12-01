@@ -68,6 +68,14 @@ and Ramsey theory.
   $\Theta(G)+\Theta(\bar G) \le 2\Theta(G)\Theta(\bar G) \le \tfrac12(\Theta(G)+\Theta(\bar G))^2$
   `[proved]`, so a polylog bound on one gives a polylog bound on the other. We found no
   2020–2026 progress.
+- **Small $n$ (side question, 2026-11-30, unrefereed).** We asked for the smallest $n$ with a
+  certified $\Theta(G)\Theta(\bar G) < n$. It is at most $22$:
+  - every 22-vertex induced subgraph of the Schläfli graph has product $\le 21$;
+  - a 24-vertex vertex-transitive graph $X_{24}$ has $\mathrm{rank}_{\mathbb F_2}(A+I) = 8 < \vartheta = 60/7$,
+    so its product is $< 22.42$.
+
+  No certified example with $n \le 21$ is known. See
+  `attempts/shannon-capacity-complement-product/2026-11-30-claude-opus-5-5-small-n-search.md`.
 
 ## References
 
