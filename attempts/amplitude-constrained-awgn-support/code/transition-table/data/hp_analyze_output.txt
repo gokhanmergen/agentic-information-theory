@@ -1,0 +1,47 @@
+high-precision transitions: 31   anomalies: 0
+strong-form pattern holds at every transition: True
+   2-> 3 birth A*=1.6659256412712826563329 qchk=7.4e-43 gap=         i2=     -1.7534e-01 i4=9.2985e-01 dA/dw0=1.779267 |double_run1-hp|=1.1e-14 |double_run2-hp|=1.9e-15
+   3-> 4 split A*=2.9074640718521515797750 qchk=0.0e+00 gap=1.241538 i2=0 (defining eq.) i4=-2.9007e-01 (A-A*)/x1^2=0.575570 |double_run1-hp|=2.6e-15 |double_run2-hp|=5.8e-16
+   4-> 5 birth A*=4.0212753222069123233450 qchk=0.0e+00 gap=1.113811 i2=     -3.5266e-03 i4=6.3133e-02 dA/dw0=1.535873 |double_run1-hp|=3.3e-15 |double_run2-hp|=3.2e-14
+   5-> 6 split A*=5.0580752330273935201939 qchk=0.0e+00 gap=1.036800 i2=0 (defining eq.) i4=-2.1468e-02 (A-A*)/x1^2=0.483676 |double_run1-hp|=7.5e-15 |double_run2-hp|=3.5e-15
+   6-> 7 birth A*=6.0398312466669551031053 qchk=0.0e+00 gap=0.981756 i2=     -2.8856e-04 i4=7.1571e-03 dA/dw0=1.593943 |double_run1-hp|=1.5e-13 |double_run2-hp|=5.9e-14
+   7-> 8 split A*=6.9789594281356540156880 qchk=0.0e+00 gap=0.939128 i2=0 (defining eq.) i4=-2.9369e-03 (A-A*)/x1^2=0.442774 |double_run1-hp|=8.0e-15 |double_run2-hp|=2.3e-14
+   8-> 9 birth A*=7.8834798596116484136166 qchk=0.0e+00 gap=0.904520 i2=     -3.9172e-05 i4=1.1873e-03 dA/dw0=1.663883 |double_run1-hp|=4.0e-13 |double_run2-hp|=9.9e-13
+   9->10 split A*=8.7590077551623344943451 qchk=0.0e+00 gap=0.875528 i2=0 (defining eq.) i4=-5.4741e-04 (A-A*)/x1^2=0.416063 |double_run1-hp|=2.3e-13 |double_run2-hp|=2.4e-13
+  10->11 birth A*=9.6096906207238150692686 qchk=0.0e+00 gap=0.850683 i2=     -7.1023e-06 i4=2.4899e-04 dA/dw0=1.729004 |double_run1-hp|=1.0e-12 |double_run2-hp|=1.9e-13
+  11->12 split A*=10.438711542934213492833 qchk=0.0e+00 gap=0.829021 i2=0 (defining eq.) i4=-1.2442e-04 (A-A*)/x1^2=0.396237 |double_run1-hp|=1.9e-14 |double_run2-hp|=3.6e-13
+  12->13 birth A*=11.248585434110864246500 qchk=0.0e+00 gap=0.809874 i2=     -1.5625e-06 i4=6.1398e-05 dA/dw0=1.788261 |double_run1-hp|=6.3e-12 |double_run2-hp|=6.0e-12
+  13->14 split A*=12.041345403432474686726 qchk=0.0e+00 gap=0.792760 i2=0 (defining eq.) i4=-3.2570e-05 (A-A*)/x1^2=0.380553 |double_run1-hp|=9.1e-13 |double_run2-hp|=3.6e-12
+  14->15 birth A*=12.818666051971934662382 qchk=0.0e+00 gap=0.777321 i2=     -3.9570e-07 i4=1.7078e-05 dA/dw0=1.842363 |double_run1-hp|=2.7e-11 |double_run2-hp|=1.5e-11
+  15->16 split A*=13.581948322614753652430 qchk=0.0e+00 gap=0.763282 i2=0 (defining eq.) i4=-9.4913e-06 (A-A*)/x1^2=0.367645 |double_run1-hp|=1.1e-11 |double_run2-hp|=1.8e-12
+  16->17 birth A*=14.332379787834623641945 qchk=0.0e+00 gap=0.750431 i2=     -1.1166e-07 i4=5.2183e-06 dA/dw0=1.892123 |double_run1-hp|=6.6e-11 |double_run2-hp|=1.1e-10
+  17->18 split A*=15.070978636016893468628 qchk=0.0e+00 gap=0.738599 i2=0 (defining eq.) i4=-3.0113e-06 (A-A*)/x1^2=0.356726 |double_run1-hp|=1.8e-11 |double_run2-hp|=1.3e-11
+  18->19 birth A*=15.798626492176046699058 qchk=0.0e+00 gap=0.727648 i2=     -3.4354e-08 i4=1.7204e-06 dA/dw0=1.938228 |double_run1-hp|=1.1e-10 |double_run2-hp|=4.0e-10
+  19->20 split A*=16.516093384339388327180 qchk=0.0e+00 gap=0.717467 i2=0 (defining eq.) i4=-1.0242e-06 (A-A*)/x1^2=0.347298 |double_run1-hp|= |double_run2-hp|=
+  20->21 birth A*=17.224057057008788574986 qchk=0.0e+00 gap=0.707964 i2=     -1.1349e-08 i4=6.0408e-07 dA/dw0=1.981229 |double_run1-hp|= |double_run2-hp|=
+  21->22 split A*=17.923118134273897730257 qchk=0.0e+00 gap=0.699061 i2=0 (defining eq.) i4=-3.6927e-07 (A-A*)/x1^2=0.339027 |double_run1-hp|= |double_run2-hp|=
+  22->23 birth A*=18.613812181890858421269 qchk=0.0e+00 gap=0.690694 i2=     -3.9801e-09 i4=2.2375e-07 dA/dw0=2.021563 |double_run1-hp|= |double_run2-hp|=
+  23->24 split A*=19.296619416000212946997 qchk=0.0e+00 gap=0.682807 i2=0 (defining eq.) i4=-1.3993e-07 (A-A*)/x1^2=0.331678 |double_run1-hp|= |double_run2-hp|=
+  24->25 birth A*=19.971972600829097374122 qchk=0.0e+00 gap=0.675353 i2=     -1.4692e-09 i4=8.6781e-08 dA/dw0=2.059583 |double_run1-hp|= |double_run2-hp|=
+  25->26 split A*=20.640263535122534150386 qchk=0.0e+00 gap=0.668291 i2=0 (defining eq.) i4=-5.5358e-08 (A-A*)/x1^2=0.325079 |double_run1-hp|= |double_run2-hp|=
+  26->27 birth A*=21.301848426219641236779 qchk=0.0e+00 gap=0.661585 i2=     -5.6698e-10 i4=3.5037e-08 dA/dw0=2.095574 |double_run1-hp|= |double_run2-hp|=
+  27->28 split A*=21.957052378234518135363 qchk=0.0e+00 gap=0.655204 i2=0 (defining eq.) i4=-2.2746e-08 (A-A*)/x1^2=0.319103 |double_run1-hp|= |double_run2-hp|=
+  28->29 birth A*=22.606173167965074354968 qchk=0.0e+00 gap=0.649121 i2=     -2.2753e-10 i4=1.4657e-08 dA/dw0=2.129772 |double_run1-hp|= |double_run2-hp|=
+  29->30 split A*=23.249484443104814026871 qchk=0.0e+00 gap=0.643311 i2=0 (defining eq.) i4=-9.6648e-09 (A-A*)/x1^2=0.313650 |double_run1-hp|= |double_run2-hp|=
+  30->31 birth A*=23.887238448118611194496 qchk=0.0e+00 gap=0.637754 i2=     -9.4533e-11 i4=6.3281e-09 dA/dw0=2.162370 |double_run1-hp|= |double_run2-hp|=
+  31->32 split A*=24.519668361039245005557 qchk=0.0e+00 gap=0.632430 i2=0 (defining eq.) i4=-4.2318e-09 (A-A*)/x1^2=0.308643 |double_run1-hp|= |double_run2-hp|=
+  32->33 birth A*=25.146990307541589241087 qchk=0.0e+00 gap=0.627322 i2=     -4.0515e-11 i4=2.8109e-09 dA/dw0=2.193535 |double_run1-hp|= |double_run2-hp|=
+sweep: 655 amplitudes in [0.500, 25.159], K from 2 to 33
+  K nondecreasing: True | C strictly increasing: True
+  E_up < 0 at every sweep point: True  E_dn > 0 at every sweep point: True  min nonzero-atom mass: 1.465e-02
+  nonlocal KKT max (non-atom local maxima of i, x>0): none exist
+  majorization check (consecutive sweep points, r < n): max_r [S_r(A_j) - S_r(A_j-1)] = 0.000e+00 at A in (np.float64(0.5), np.float64(0.55), 1)
+  fit K ~ 1.3591*A + -1.979 on A>5: max|res| = 1.105
+  fit K ~ 0.7008*A*sqrt(ln A) + 0.891 on A>5: max|res| = 0.596
+  fit K ~ 0.4146*A^(4/3) + 2.519 on A>5: max|res| = 0.119
+  free fit K ~ 0.4595*A^1.3038 + 2.212 on A>5: max|res| = 0.015
+  free fit on A>10: exponent b = 1.3094
+  free fit on A>15: exponent b = 1.3122
+  gaps between consecutive transitions: 1.2415 1.1138 1.0368 0.9818 0.9391 0.9045 0.8755 0.8507 0.8290 0.8099 0.7928 0.7773 0.7633 0.7504 0.7386 0.7276 0.7175 0.7080 0.6991 0.6907 0.6828 0.6754 0.6683 0.6616 0.6552 0.6491 0.6433 0.6378 0.6324 0.6273
+  i''(0) at births  : -1.75e-01 -3.53e-03 -2.89e-04 -3.92e-05 -7.10e-06 -1.56e-06 -3.96e-07 -1.12e-07 -3.44e-08 -1.13e-08 -3.98e-09 -1.47e-09 -5.67e-10 -2.28e-10 -9.45e-11 -4.05e-11
+  i''''(0) at splits: -2.90e-01 -2.15e-02 -2.94e-03 -5.47e-04 -1.24e-04 -3.26e-05 -9.49e-06 -3.01e-06 -1.02e-06 -3.69e-07 -1.40e-07 -5.54e-08 -2.27e-08 -9.66e-09 -4.23e-09

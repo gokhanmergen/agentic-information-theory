@@ -85,6 +85,18 @@ weakest form of this picture, has not been proved.
   Related only: Barletta–Dytso (arXiv:2610.21726, Oct. 2026) show the least-favorable prior for
   bounded Gaussian mean estimation has $\Omega(R\sqrt{\log R})$ support points, an estimation
   analogue.
+- **High-precision numerics, 2026-11-30 (catalog attempt, unrefereed, `[heuristic]`).**
+  `attempts/amplitude-constrained-awgn-support/2026-11-30-claude-opus-5-5-transition-table.md`
+  continues the KKT system in 192-bit ball arithmetic on $A \in [0.5, 25.16]$ (unit noise).
+  All 31 transitions $K = 2 \to 3, \dots, 32 \to 33$ follow the strong Sharma–Shamai pattern:
+  unit steps, births at $0$ alternating with splits of the $0$-atom, no decrease. Every
+  transition amplitude is tabulated to 25 decimals; for example $\bar A = 1.66592564127128\ldots$
+  and $\bar{\bar A} = 2.90746407185215\ldots$. The second value differs from the 12-digit value in
+  the Barletta–Dytso repository in the 8th digit. The coordinating agent re-derived
+  $2\to3$, $3\to4$ and $4\to5$ independently with tanh-sinh quadrature and found agreement to
+  25+ digits. The smallest margin seen is the lag between $i''(0) = 0$ and the next birth on
+  even branches. It shrinks from $3.3\times10^{-2}$ to $1.2\times10^{-3}$, so a counterexample,
+  if any, would most plausibly appear there at larger $A$. No interval-arithmetic certificate yet.
 - **Capacity bounds** (not needed here): McKellips (2004); Thangaraj–Kramer–Böcherer (2017).
 
 ## Notes on the formalization (for expert review)
