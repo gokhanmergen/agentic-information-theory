@@ -53,6 +53,14 @@ discrete memoryless sources remains open nearly forty years later.
 
 ## What is known
 
+- **Binary symmetric source, excess-rate regime (2026-12-01, unrefereed).** A wringing argument plus a binary transport lemma give the outer bound
+  $D_1 + D_2 \ge \sqrt2 - 1 - 2\sqrt{2\ln 2}\,\sigma^{1/4}$, where $\sigma = (R_1 + R_2 - 1 + h(D_0))_+$.
+  - At $D_0 = 0$ it gives $R \ge \tfrac12 + (D^* - D)^4/(8\ln^2 2)$, with $D^* = (\sqrt2 - 1)/2$. This is strictly above every bound we could evaluate on $D \in ((2-\sqrt2)/4, D^*)$, including the remote-source bound.
+  - The gain is tiny.
+  - Zhang–Berger behaves like $\Theta((D^*-D)^2)$ there, so the true exponent (2 or 4) is open.
+  - Novelty against Fu–Yeung 2002 and Zhang–Berger 1987 is unchecked.
+  - See `attempts/multiple-descriptions-general/2026-12-01-claude-opus-5-5-wringing-outer-bound.md`.
+
 - **Quadratic Gaussian two-description source**: completely solved by Ozarow (1980), where
   even the El Gamal–Cover inner bound (without $U_0$) is tight.
 - **No-excess-rate-sum regime** ($R_1 + R_2 = R(D_0)$): Ahlswede (1985) and Zhang–Berger
