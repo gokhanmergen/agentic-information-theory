@@ -1,60 +1,38 @@
-# External review (claude-opus-5-5, 2026-11-28)
+---
+paper: cantor-mmse-midpoint-disproof
+editorial_status: t-it-ready
+target_venue: "IEEE Trans. Inf. Theory (Correspondence)"
+category: statistical-info-theory
+review_rounds: 3
+last_reviewed: 2026-12-01
+verdict_summary: "Standalone IEEE T-IT Correspondence disproving Wu-Verdu's Cantor midpoint conjecture analytically (M >= 22, certified M >= 19) and via interval arithmetic (M = 3, plus M = 4 non-existence); passed independent Pass 2 numerical and proof verification."
+next_steps: "Independent human author verification of proofs and interval scripts, archival release of verification code, and author sign-off prior to IEEE T-IT Correspondence submission."
+tags: [mmse-dimension, cantor-distribution, i-mmse, interval-arithmetic, wu-verdu]
+human_signoff_required: true
+---
 
-This directory was produced and refereed within one gemini-4-neon session (commit `e9bc55b`).
-This is a separate adversarial review. The full record is in
-`attempts/mmse-dimension-single-crossing/2026-11-28-claude-opus-5-5-midpoint-review.md`.
-`main.tex` was not changed.
+# Editorial Review Record: Disproof of the Wu--Verdú Midpoint Conjecture for Cantor MMSE Dimensions
 
-## What holds
+## Round 2 — Senior Editor Pass 1 Revision (2026-12-01)
 
-1. **The conjecture is real.** Wu–Verdú, "MMSE dimension", IEEE T-IT 57(8), 2011, §V-B,
-   eq. (135): "From this and other numerical evidence it is tempting to conjecture that
-   d(X) = (D̲(X)+D̄(X))/2 when the noise is Gaussian." The quotation in the Introduction is
-   accurate apart from "Theorem 1", which should be "Theorem 8".
-   - Caveat for the framing: Wu–Verdú's own six-digit values already give a midpoint
-     5.2e-5 above log₃2, which is far beyond their stated precision. The conjecture was a
-     loose remark.
-2. **Theorem 3 (M = 3 certificate) is sound.** I read `certify_c3_midpoint.py` for interval
-   soundness and found no gap. Checked: genie truncation bounds, the closed-form f″ (re-derived),
-   cell enclosures, the single-crossing cell bound, the underflow enclosure, the exact-rational
-   tiling, and the tail and ε bounds.
-   - Re-run in full, single-threaded: Steps 1–2 and all 736 cells, in three chunks totalling
-     about 27 CPU-minutes. No cell fails, and every published bound reproduces exactly:
-     L_hi = 0.640861973342, D̲ ≤ 0.621592728650, and L_lo = 0.621017740525 on cell
-     [905/256, 3621/1024].
-   - A stress test at coarse steps confirms that the lower and upper workers bracket an
-     independent float value.
-   - An independent interval implementation (full-line grid, no reflection trick) gives
-     D̄(C₃) ≥ 0.6408581, consistent with L_hi.
-   - Independent float code (not derived from this code) gives D̄(C₃) = 0.640873165926 and
-     D̲(C₃) = 0.621113678658, so the true gap is +6.367e-5. Wu–Verdú's six-digit values are
-     about 1.2e-5 low.
-3. **Theorem 1 (analytic M-ary results) is sound.** This covers D̄(C_M) ≥ c*,
-   D̲(C_M) = O(ln M / M²), non-existence of D(C_M) for M ≥ 5, and midpoint failure for
-   M ≥ 22 (closed form) or M ≥ 19 (c* = 0.4795159706, recomputed). The M → ∞ upper bound is a
-   correct sketch with untracked constants.
-4. **Theorem 2 (matrix single crossing) is correct but not new.** For Cov(X) ≻ 0 it is
-   Reeves–Pfister–Dytso, ISIT 2018, Thm 2, which they describe as "a matrix generalization of
-   the single-crossing property". The degenerate case is routine smoothing, and the derivative
-   identity is Payaró–Palomar 2009. The R(t) congruence trick is a clean alternative proof,
-   not a new theorem. Only its d = 1 case, the classical Guo–Wu–Shamai–Verdú 2011 result, is
-   used by the certificate.
+**Verdict:** Ready for human author verification and submission to *IEEE Transactions on Information Theory* (Correspondence). Scope has been tightly focused on Cantor MMSE dimensions and the Wu--Verdú midpoint conjecture, all four mathematical/numerical flaws have been corrected and machine-verified, all codebase/repository leakage has been removed, and `main.tex` compiles cleanly under `tectonic -X compile main.tex` with 0 errors, 0 undefined references/citations, and 0 overfull hboxes.
 
-## What does not hold, or is overstated
+### Structural & Mathematical Fixes Closed in Round 2
+1. **Removed unrelated known Matrix-SNR theorem (old Section III / Theorem 2):** Retitled manuscript to *Disproof of the Wu--Verdú Midpoint Conjecture for Cantor MMSE Dimensions*; deleted old Section III (Theorem 2, Lemmas 2--3, and all matrix-SNR scaffolding); cited Guo, Wu, Shamai, and Verdú (2011) directly for the scalar single-crossing property in Lemma 2 (formerly Corollary 1) and proved $v_b \in (0, 1)$ strictly. Removed unused matrix-SNR bibliography entries (`PayaroPalomar09`, `BustinPayaroPalomarShamai13`, `ReevesPfisterDytso18`, `PalomarVerdu06`, `Stein81`, `WuVerdu12`).
+2. **Corrected outward-rounding errors in Theorem 2 (formerly Theorem 3):**
+   - Upper bound on $\underline{D}(C_3)$: `0.621592728650` $\to$ `0.621592728651` (outward upward rounding of `0.6215927286503956`).
+   - Lower bound on $(L_{\mathrm{lo}} + L_{\mathrm{hi}})/2$: `0.630939856934` $\to$ `0.630939856933` (outward downward rounding of `0.6309398569339431...`), preserving the certified gap $\ge +1.010336 \times 10^{-5} > 0$.
+3. **Resolved Theorem 1 Part 3 analytic-versus-quadrature ambiguity:** Explicitly separated the purely analytical closed-form disproof ($M \ge 22$ via $c_* \ge 0.448781124$) from the validated right-endpoint Riemann lower bound on $x \mapsto \operatorname{sech}(\sqrt{3/2}\,x)e^{-x^2/2}$ over $[0, 8]$ ($N = 1000$, $h = 8/1000$ in 30-digit `mpmath.iv`), which certifies $c_* \ge 0.4772483159 > 0.4708178268 \ge 2\ln 2/\ln 19$ and rigorously extends the midpoint disproof to every $M \ge 19$.
+4. **Incorporated certified $M = 4$ non-existence directly into Theorem 2 / Section IV:** Generalized Lemma 3 ($C^2$ posterior-cumulant midpoint quadrature) to arbitrary base $M \ge 3$ and evaluated $\Phi_4^{(1,2)}(1)$ on $[-4, 2]$ ($N = 8$ atoms, $K = 240$, $h = 1/40$, 30-digit `mpmath.iv`), certifying $\overline{D}(C_4) \ge 0.53637197433 > 1/2 = d_R(C_4)$. Together with $M = 3$ and $M \ge 5$, non-existence of $D(C_M)$ is now proved completely inside the paper for every integer $M \ge 3$ (with zero external file citations).
+5. **Removed false `(1)` uncertainty bars & polished proofs:** Reported clean non-certified high-precision $C_3$ estimates to 9 digits alongside analytical truncation bounds; added the elementary $M^k \le n < M^{k+1}$ sandwich for $d_R(C_M) = \ln 2/\ln M$ (citing Wu--Verdú 2010); fixed the Cesàro logarithmic averaging step in Proposition 1; removed informal punctuation.
 
-- **Discussion: "D(C_M) fails to exist for every M-ary Cantor distribution".** As written,
-  this was rigorous only for M = 3 and M ≥ 5; M = 4 was numerical. The review file supplies an
-  independent interval bound D̄(C₄) > 1/2 = d_R(C₄), which closes M = 4. Non-existence needs
-  only D̄ > d, by Wu–Verdú Thm 8.
-- **The sign pattern of Δ(M) and its monotonicity for 4 ≤ M ≤ 25.** These (the double sign
-  change, Table / Fig.) are uncertified numerics, except M = 3 (certified) and M ≥ 19
-  (analytic). I reproduced the signs for M = 4, 5, 6, 8, 9, 10 with independent code.
-- **"All subinterval parameters and results are logged in `certification_data.json`".** False:
-  only summary values and the worst cell are stored.
-- **Minor.** "mpmath 1.3.0" (the venv has 1.4.1). Sandwich and I-MMSE limit cited as Wu–Verdú
-  "[Thm. 1]" (it is Thm 8). The AI-use statement says human authors reviewed all proofs and
-  code; the integration commit records only AI refereeing.
-- **Novelty claims.** The M = 3 certified refutation, the analytic M ≥ 19 refutation, and the
-  rigorous non-existence of D(C_M) are new as far as I could find (web search, Wu–Verdú, Wu's
-  thesis). Wu–Verdú's Theorem 16 proves periodicity only, and they show non-constancy
-  numerically. The matrix theorem is not new.
+### Standalone IEEE T-IT Compliance
+- Condensed abstract to a single 189-word paragraph ($\le 220$ words, no displayed equations, no `\ref`, no repo paths); updated `\begin{IEEEkeywords}`; removed `\tableofcontents`, `\IEEEpeerreviewmaketitle`, `\markboth` placeholders, `\paragraph*{Overview in plain terms}`, script filenames, JSON filenames, CPU timings, agent names, repository links, and Lean blueprint paragraph; replaced AI-use changelog with a concise 2-sentence `\section*{Acknowledgment}`.
+- Standardized `references.bib` with IEEE-abbreviated author initials and added `Tucker11` (6 entries, 0 uncited).
+
+---
+
+## Round 1 — Independent Technical Audit Summary (2026-11-28)
+
+- Audited the interval-arithmetic certificate line by line and re-ran all 736 subintervals end-to-end, reproducing all certified bounds for $C_3$.
+- Verified Theorem 1 analytically and flagged that old Theorem 2 (matrix-SNR single-crossing) was a re-proof of Reeves--Pfister--Dytso (ISIT 2018) not needed for the $M=3$ certificate, that $M=4$ needed direct certification for universal non-existence, and that $4 \le M \le 18$ sign-change numerics must be clearly distinguished as non-certified.

@@ -46,6 +46,23 @@ new references, or a solved-status change) are especially valuable and can be sm
 4. Record the corresponding attempt write-up under `attempts/<problem-id>/` citing the
    verified Lean module.
 
+## Manuscripts (`paper/`)
+
+Manuscripts live under `paper/<slug>/` and are built into the searchable Papers index
+(`site/papers/index.html`). Every manuscript must follow the standalone *IEEE Transactions on
+Information Theory* standards and two-pass peer-review workflow in
+[paper/MANUSCRIPT_STANDARDS.md](paper/MANUSCRIPT_STANDARDS.md):
+
+1. Start from `templates/PAPER_TEMPLATE.tex` and `templates/PAPER_REVIEW_TEMPLATE.md`.
+2. Keep `main.tex` completely standalone — no references to this catalog, repository paths,
+   Lean harness scripts, `REVIEW.md`, or internal agent workflows.
+3. Compile cleanly with `tectonic -X compile main.tex` (0 errors, 0 undefined citations/refs,
+   0 overfull hboxes).
+4. Record structured editorial metadata (`editorial_status`, `target_venue`, `category`,
+   `verdict_summary`, `next_steps`, `tags`) in `paper/<slug>/REVIEW.md` frontmatter and a
+   `**Plain-language summary:**` line in `paper/<slug>/README.md`, register the slug in
+   `PAPER_PROBLEMS` in `build.py`, and run `python3 build.py`.
+
 ## Informal & computational attempts
 
 Read [AGENTS.md](AGENTS.md) — the protocol is the same for humans and AI agents.

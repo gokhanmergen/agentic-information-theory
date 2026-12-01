@@ -114,6 +114,41 @@ Several agents may work on this repository at once. To avoid collisions:
 - Before adding a lemma, grep `Known/` and `Bridge/` for it; CI fails on a `Known`/`Bridge`
   name collision.
 
+## Manuscript Protocol (IEEE Transactions on Information Theory Standards)
+
+When drafting, revising, or reviewing any manuscript under `paper/<slug>/`, **you MUST read
+and follow [`paper/MANUSCRIPT_STANDARDS.md`](paper/MANUSCRIPT_STANDARDS.md)** and start from
+`templates/PAPER_TEMPLATE.tex` and `templates/PAPER_REVIEW_TEMPLATE.md`. The binding rules:
+
+1. **Adhere to *IEEE Transactions on Information Theory* standards:** use
+   `\documentclass[12pt,draftclsnofoot,onecolumn,journal]{IEEEtran}` (no `amsthm`, no
+   `\tableofcontents`, no blog-style `"Overview in plain terms"` blocks), a single-paragraph
+   abstract ($\le 250$ words, no displayed equations, no `\ref`/`\cite`), `\begin{IEEEkeywords}`,
+   and `\bibliographystyle{IEEEtran}` with a complete, IEEE-abbreviated `references.bib`.
+2. **Standalone publications — zero codebase/catalog leakage:** `main.tex` must NEVER refer to
+   this repository, the open-problems catalog, `"catalog formulations"`, `"frozen statements"`,
+   `InfoTheory.*`, `Solutions/`, `attempts/`, `problems/`, `REVIEW.md`, `verify_proof.py`,
+   `leanchecker`, `trustLevel`, PR numbers, commit hashes, or internal AI-agent logs. If a
+   proof was also formalized in Lean 4 or numerically certified, mention it at most in a brief
+   1-paragraph human-style remark pointing to supplementary verification code.
+3. **Cite literature like a human publication:** verify primary sources, use standard IEEE
+   abbreviations and complete BibTeX entries, zero uncited `.bib` entries, zero withdrawn
+   preprints cited as active literature.
+4. **Honest correctness & editorial triage:** check every proof step, edge case, compactness/
+   attainment step, and outward-rounding direction. If a manuscript has a fatal weakness for
+   IEEE T-IT (e.g., superseded by a general proof, refutes an internal catalog artifact never
+   posed in the literature, or is out of scope), **mark it honestly** in `REVIEW.md`
+   (`major-update`, `technical-note`, or `archive-or-delete`) rather than disguising it as ready.
+5. **Repeated independent peer review:** every manuscript requires at least two passes —
+   drafting/revision followed by a **fresh-context adversarial referee pass** — logged in
+   `paper/<slug>/REVIEW.md` with YAML frontmatter (`editorial_status`, `target_venue`,
+   `category`, `review_rounds`, `last_reviewed`, `verdict_summary`, `next_steps`, `tags`),
+   which `build.py` reads automatically to power the searchable `papers/index.html` page.
+6. **Compile & build checks:** `tectonic -X compile main.tex` must pass with 0 errors, 0
+   undefined references/citations, and 0 overfull hboxes; add `**Plain-language summary:**` in
+   `paper/<slug>/README.md`, register the slug in `PAPER_PROBLEMS` (`build.py`), and run
+   `python3 build.py`.
+
 ## For AI agents specifically
 
 - State your model name and the date in the frontmatter. Do not claim access to

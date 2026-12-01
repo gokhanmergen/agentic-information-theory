@@ -1,44 +1,28 @@
-# Disproof of the Generalized Mrs. Gerber's Lemma Conjecture for Composite Cyclic Groups
+# Disproof of the Generalized Mrs. Gerber's Lemma Conjecture for Composite Cyclic and Finite Abelian Groups
 
-This directory contains a self-contained *IEEE Transactions on Information Theory* manuscript disproving the Generalized Mrs. Gerber's Lemma Conjecture for general cyclic groups (`problems/mrs-gerber-general.md`, formalized in `lean/InfoTheory/Problems/MrsGerberGeneral.lean`). Theorem 1 (the explicit $\mathbb{Z}/6\mathbb{Z}$ disproof) is **formally machine-verified in Lean 4 + Mathlib** (`lean/InfoTheory/Solutions/MrsGerberGeneral.lean`, 2,008 lines).
+**Plain-language summary:** Mrs. Gerber's Lemma gives a sharp lower bound on the entropy of the sum of two independent binary random variables via a convex function. Jog and Anantharam (2014) conjectured that the analogous function remains convex for arbitrary finite cyclic groups. This paper disproves the conjecture elementarily on $\mathbb{Z}/6\mathbb{Z}$ via competing subgroup obstructions (with an independent Lean 4 formalization) and establishes an exact second-order subgroup-threshold asymptotic proving non-convexity across an infinite positive-density family of composite cyclic and finite abelian groups. All proofs passed independent review; direct verification of the published 2014 IEEE T-IT PDF and human sign-off remain before submission (see `REVIEW.md`).
 
-**Plain-language summary:** Mrs. Gerber's Lemma describes how little the randomness (entropy) of a sum of two independent random quantities can be, given how random each one is, and a 2012/2014 conjecture of Jog and Anantharam predicted that this trade-off is always convex on any finite abelian group. This paper shows the conjecture is false on cyclic groups such as the integers mod 6, 10, 12 and 15, because these groups contain two subgroups, neither inside the other, that offer competing ways to keep the sum's entropy low. The mod-6 counterexample is proved by hand, machine-checked by the Lean 4 proof assistant, and independently provenance-audited; the general result for other composite cyclic (and finite abelian) groups is a hand proof that has not been machine-checked or independently audited, and the plotted numerical profiles are illustrations only. A separate Lean-verified proof in the repository (`MrsGerberTernaryPrime.lean`) has subsequently refuted the integers mod 3 via a different mechanism, leaving odd prime powers starting with mod 5 open. The manuscript is AI-generated and has not yet undergone human expert peer review.
+## Overview
+
+This directory contains a draft manuscript prepared for the *IEEE Transactions on Information Theory* disproving the generalized Mrs. Gerber's Lemma convexity conjecture of Jog and Anantharam (2014) for composite cyclic groups and an infinite family of finite abelian groups.
 
 ## Main Results
 
-1. **Theorem 1 (Elementary Analytic & Lean 4-Verified Disproof on $\mathbb{Z}/6\mathbb{Z}$):** A completely self-contained, zero-computer-assistance proof that at $v = \log_2 3 - \frac{1}{100}$, $u_1 = 1$, $u_2 = \log_2 3$, and $\lambda = \frac{1/100}{\log_2 3 - 1}$,
+1. **Theorem 1 (Elementary Analytic Disproof on $\mathbb{Z}/6\mathbb{Z}$):** A completely self-contained, zero-computer-assistance proof that at $v = \log_2 3 - \frac{1}{100}$, $u_1 = 1$, $u_2 = \log_2 3$, and $\lambda = \frac{1/100}{\log_2 3 - 1}$,
    $$f_6(\lambda u_1 + (1-\lambda)u_2, v) \ge \log_2 3 - \frac{9}{8\ln 2}\varepsilon^2 > \log_2 3 - \frac{1}{\log_2 3 - 1}\varepsilon^2 \ge \lambda f_6(1, v) + (1-\lambda) f_6(\log_2 3, v),$$
-   refuting Jog–Anantharam Conjecture 1 (`arXiv:1207.6355v1`, p. 3) under both the inequality-constrained ($\inf_{H \ge}$) catalog form and Jog–Anantharam's equality-constrained ($\min_{H =}$) form. Formally certified in Lean 4 (`v4.36.0`) + Mathlib as `theorem InfoTheory.Solutions.MrsGerberGeneral.disproof : ¬ InfoTheory.Problems.MrsGerberGeneral.Statement` (`trustLevel := 0`, `leanchecker` kernel replay, standard axioms `propext`, `Quot.sound`, `Classical.choice` only), and independently provenance- and numerically audited by Claude Opus 5.5 (`attempts/mrs-gerber-general/2026-11-28-claude-opus-5-5-provenance-audit.md`).
-2. **Theorem 2, Corollary 1, & Remark 2 (General Composite Cyclic & Finite Abelian Groups — Paper-Only):** Analytic proof (not yet Lean-formalized, audited only within the authoring session) of the exact second-order characterization
-   $$\lim_{\varepsilon \to 0^+} \frac{\log_2 d - f_q(\log_2 d - \varepsilon, \log_2 d - \varepsilon)}{\varepsilon^2} = c(d) := \begin{cases} \ln 2 & (d \text{ odd}), \\ 2\ln 2 & (d \text{ even}), \end{cases}$$
-   for every divisor $d \mid q$ ($d \ge 2$). Consequently, $u \mapsto f_q(u, v)$ (and $\tilde{f}_q$) is strictly non-convex whenever $\mathbb{Z}/q\mathbb{Z}$ admits two divisors $2 \le d_1 < d_2$ with $d_2/d_1 < e$ ($d_2$ odd) or $d_2/d_1 < \sqrt{e}$ ($d_2$ even) — covering $\mathbb{Z}/6\mathbb{Z}$, $\mathbb{Z}/10\mathbb{Z}$, $\mathbb{Z}/12\mathbb{Z}$, $\mathbb{Z}/15\mathbb{Z}$, and an infinite family of positive natural density — and Remark 2 gives the full extension to arbitrary finite abelian groups $G$ (handling non-uniqueness of order-$d$ subgroups via convergent-subsequence quotienting and character-group Parseval analysis).
-3. **Subsequent $\mathbb{Z}/3\mathbb{Z}$ Disproof & Surviving Open Frontier:** While our competing-subgroup obstruction applies specifically to composite groups, a subsequent kernel-verified Lean 4 disproof in this repository (`lean/InfoTheory/Solutions/MrsGerberTernaryPrime.lean`, PR #11, L. MacEachern) also refuted convexity on the prime cyclic group $\mathbb{Z}/3\mathbb{Z}$ (both $f_3$ and $\tilde{f}_3$) via a separate near-uniform vs. far-endpoint mechanism at $v = \log_2 3 - 1/3$. The surviving open frontier for cyclic groups therefore consists of odd prime powers $\mathbb{Z}/p^k\mathbb{Z}$ with $p \ge 5$ (starting with $\mathbb{Z}/5\mathbb{Z}$), along with composite orders outside Corollary 1's ratio threshold (such as $\mathbb{Z}/14\mathbb{Z}$).
+   holding simultaneously for both the inequality-constrained ($f_6$) and equality-constrained ($\tilde{f}_6$) formulations. Independently formalized and machine-verified in Lean 4 + Mathlib (Remark 2).
+2. **Theorem 2 & Corollary 1 (Exact Subgroup-Threshold Asymptotics for Arbitrary Finite Abelian Groups):** For every finite abelian group $G$ and every divisor $d \mid |G|$ ($d \ge 2$), proves
+   $$\lim_{\varepsilon \to 0^+} \frac{\log_2 d - f_G(\log_2 d - \varepsilon, \log_2 d - \varepsilon)}{\varepsilon^2} = \lim_{\varepsilon \to 0^+} \frac{\log_2 d - \tilde{f}_G(\log_2 d - \varepsilon, \log_2 d - \varepsilon)}{\varepsilon^2} = c(d) := \begin{cases} \ln 2 & (d \text{ odd}), \\ 2\ln 2 & (d \text{ even}). \end{cases}$$
+   Consequently, $u \mapsto f_G(u, v)$ and $u \mapsto \tilde{f}_G(u, v)$ fail to be convex whenever $|G|$ admits divisors $2 \le d_1 < d_2$ with $d_2/d_1 < e$ ($d_2$ odd) or $d_2/d_1 < \sqrt{e}$ ($d_2$ even), covering $\mathbb{Z}/6\mathbb{Z}$, $\mathbb{Z}/10\mathbb{Z}$, $\mathbb{Z}/12\mathbb{Z}$, $\mathbb{Z}/15\mathbb{Z}$, and an infinite family of composite cyclic and finite abelian groups of positive natural density.
 
-## AI-Use and Review Status
+## Compilation
 
-This manuscript, Theorem 1's Lean 4 formalization, and `verify_disproof.py` were generated by an AI system (Gemini 4 Neon, Google), with Theorem 2 and Corollary 1 developed in an authoring-session AI referee pass. Theorem 1 is kernel-verified in Lean 4 (standard axioms only) and independently provenance- and numerically audited by Claude Opus 5.5 (2026-11-28). This manuscript has **not** yet undergone human expert peer review.
+From `paper/mrs-gerber-cyclic-groups-disproof/`:
 
-## Files
-
-- `main.tex`: Publication-grade IEEEtran manuscript with complete proofs, TikZ/pgfplots phase-transition figure, composite-group comparison table, and Lean 4 formalization & correspondence section (Section VI, Table III), notation table (Table I), and table of contents.
-- `references.bib`: Verified BibTeX bibliography (including Lean 4 and Mathlib references).
-- `main.pdf`: Compiled PDF output.
-
-## Build & Verification
-
-Compile the manuscript:
 ```bash
-cd paper/mrs-gerber-cyclic-groups-disproof
-tectonic -X compile main.tex
+/opt/homebrew/bin/tectonic -X compile main.tex
 ```
 
-Certify the Lean 4 formal disproof (kernel replay at `trustLevel := 0` + frozen-statement hash check):
-```bash
-python3 scripts/verify_proof.py --verify mrs-gerber-general
-python3 scripts/verify_proof.py --check-lock
-```
+## Editorial Status
 
-Run the independent Python verification and numerical profile script:
-```bash
-.venv/bin/python3 attempts/mrs-gerber-general/code/verify_disproof.py
-```
+See `REVIEW.md` for the current editorial status (`major-update`), verification summary, and remaining pre-submission requirements.

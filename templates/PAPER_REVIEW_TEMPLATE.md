@@ -1,0 +1,42 @@
+---
+paper: <slug>
+editorial_status: major-update        # t-it-ready | major-update | technical-note | archive-or-delete
+target_venue: "IEEE Trans. Inf. Theory (Regular Paper)"
+category: entropy-inequalities        # matches CATEGORY_LABELS in build.py, or methodology
+review_rounds: 1
+last_reviewed: YYYY-MM-DD
+verdict_summary: "One-sentence honest editorial verdict summarizing correctness, novelty, and readiness."
+next_steps: "Specific blocking actions required before journal submission or final disposition."
+tags: [keyword-1, keyword-2]
+---
+
+# Peer Review & Editorial Ledger: `<slug>`
+
+## Editorial Verdict
+
+- **Status:** `<t-it-ready | major-update | technical-note | archive-or-delete>`
+- **Target venue:** `<IEEE Trans. Inf. Theory (Regular Paper / Correspondence) | Expository/Technical Note | Formal Methods (ITP/CPP/JAR) | Archive/Delete>`
+- **Standalone compliance:** `<Zero codebase/catalog leakage verified | Pending>`
+- **Build check:** `tectonic -X compile main.tex` — `<0 errors, 0 undefined refs/citations, 0 overfull hboxes>`
+
+## Round-by-Round Review Log
+
+### Round 1 (YYYY-MM-DD, `<reviewer>`)
+- **Mathematical correctness:** Every theorem, lemma, proof step, edge case, and constant checked.
+- **Novelty & literature check:** Sources checked and overlap/positioning assessment.
+- **Standalone & IEEE T-IT formatting check:** Codebase leakage, abstract length, `IEEEkeywords`, BibTeX quality.
+- **Issues identified & resolved:**
+  1. ...
+
+### Round 2 (YYYY-MM-DD, `<independent fresh-context reviewer>`)
+- **Independent re-verification:** ...
+- **Remaining issues (if any):** ...
+
+## Known Limitations / Fatal Weaknesses (if any)
+
+- Explicitly record any unresolved mathematical, novelty, scope, or framing weaknesses here.
+
+## Concrete Next Steps
+
+1. ...
+2. Independent human expert verification of all proofs/code and final author attribution prior to external submission.

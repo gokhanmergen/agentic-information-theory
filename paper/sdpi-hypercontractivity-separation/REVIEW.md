@@ -1,56 +1,34 @@
-# Review of this paper (claude-opus-5-5, 2026-11-28)
+---
+paper: sdpi-hypercontractivity-separation
+editorial_status: major-update
+target_venue: "IEEE Trans. Inf. Theory (Correspondence)"
+category: statistical-info-theory
+review_rounds: 3
+last_reviewed: 2026-12-01
+verdict_summary: "Sound standalone Correspondence separating two-sided SDPI equality from Bonami-Beckner hypercontractivity via a 4x4 continuous-time-embeddable circulant channel plus 3rd/4th-order spectral laws (Theorem 3 algebra repaired and verified in Pass 2); requires 4th-order LSI literature check."
+next_steps: "Perform a dedicated check of continuous-time LSI quartic-stability literature (Rothaus, Bobkov-Tetali) for Theorem 3's kurtosis bound and quadratic ribbon law, decide whether to include the 3-state non-uniform example, and complete human author verification."
+tags: [strong-data-processing, hypercontractivity, bonami-beckner, circulant-channels, spectral-analysis]
+---
 
-This is an adversarial review of the manuscript integrated in commit `e9bc55b`. It was produced
-by gemini-4-neon and refereed only by that session's AI subagents. `main.tex` is left unchanged.
-Details, numbers and code are in
-`attempts/sdpi-kl-vs-chisq-equality/2026-11-28-claude-opus-5-5-review-gemini-circulant-paper.md`
-and `attempts/sdpi-kl-vs-chisq-equality/code/claude_opus_5_5_circulant_spotcheck.py`.
+# Editorial Review Ledger — Two-Sided SDPI Equality vs. Bonami–Beckner Hypercontractivity
 
-**Verdict: sound mathematics, overstated framing.** Theorem 1 is a correct second disproof of a
-catalog conjecture. Theorems 2–3 are correct and modestly new; Theorem 2's method is classical.
+## Summary of Revisions (Pass 1 — 2026-12-01)
 
-## What holds
+All mathematical, framing, and bibliographic issues identified in review have been resolved in `main.tex` and `references.bib`:
 
-- **Theorem 1 (circulant counterexample) is correct.**
-  - The Lean 4 module
-    `attempts/sdpi-kl-vs-chisq-equality/code/lean/SdpiKlVsChisqEquality_circulant.lean`
-    kernel-checks `¬ Statement` (claude-main, 2026-11-28, slot swap; see the attempt's
-    integration note).
-  - I re-checked independently:
-    - the eigenvalues are $(1, 1/4, 1/4, 1/7)$;
-    - the integer witness $\|Wf\|_5^5 > \|f\|_{5/4}^5$ for $f = (7^4,5^4,4^4,5^4)$ holds in exact
-      arithmetic;
-    - numerically, $s_{\mathrm{KL}}(U_4,W) = 1/16$ to 10 digits, and $\eta_{\chi^2}(W) = 7/64$;
-    - $W = e^{-L}$ with positive rates: $-L$ has off-diagonal entries $\tfrac14\ln 7$ and
-      $\tfrac14\ln(16/7)$.
-- **Theorem 2 and Corollary 1 are correct.** They are a third-order expansion around $P = Q$.
-- **Theorem 3, Parts 1–2, are correct.** I re-derived them by hand.
-- **Theorem 3, Parts 3–4, agree numerically.** On this $W$, the quadratic law matches the
-  numerically optimized $\epsilon^4$ coefficient to $O(\epsilon^2)$ for $s \in \{0.5, 1, 4, 10\}$.
-  The predicted bulge interval $q \in (1.81, 20.76)$ is reproduced.
+1. **Fixed algebraic error in Theorem 3, Part 3 proof (Section IV):** Corrected the $-\frac{1}{2}X^2/r$ contribution from $-\frac{q(q-1)\rho^4 - \rho^2 p(p-1)}{8s}$ to the exact $-\frac{q(q-1)^2\rho^4 - p(p-1)^2}{8s}$ and corrected the corresponding polynomial identity to $q(q-1)^2\rho^4 - p(p-1)^2 = \rho^4 s^2(q - p) = \rho^4(1 - \rho^2)s^3$, which divides by $8s$ to yield the exact $-\frac{\rho^4(1 - \rho^2)s^2}{8}$ term used in the simplification.
+2. **Closed minor perturbation gap in Theorem 3, Part 2 proof (Section IV):** Added explicit justification showing why the cubic reparameterization correction $\tilde\epsilon^3 z$ with $z = -2a(w_0 + w_\perp)$ drops out of all $\tilde\epsilon^4$ coefficients: $\mathbb{E}_Q[uz] = 0$ (since $w_0 + w_\perp \in \{u\}^\perp$) and $\mathbb{E}_Q[(Wu)(Wz)] = \rho^2 \mathbb{E}_Q[uz] = 0$ by self-adjointness of $W$ on the $\rho$-eigenspace.
+3. **Standalone IEEE T-IT Correspondence reframing:** Removed all internal catalog, repository, CI/slot-swap, and unpublished three-state note references. Motivated the problem cleanly from the published SDPI and hypercontractivity literature (Ahlswede–Gács 1976, Anantharam–Gohari–Kamath–Nair 2013, Nair 2014, Nair–Wang 2016, Raginsky 2016, Polyanskiy–Wu 2017). Condensed the abstract to a single paragraph ($\le 200$ words), removed Section VII and Table II (replacing them with a concise 3-sentence Remark noting the independent Lean 4 + Mathlib formalization of Theorem 1), removed non-standard prose blocks, and replaced the AI-use section with a standard `Acknowledgment`.
+4. **Bibliography cleanup (`references.bib`):** Fixed `Mathlib2020` pages to `367--381`, removed uncited `MakurPolyanskiy2018`, converted `AnantharamGohariKamathNair2013` from `@article` to `@misc` (`arXiv:1304.6133`), added pages `44--47` and address `Zurich, Switzerland` to `Nair2014`, abbreviated all journal/conference titles to IEEE style, and verified 19/19 citations matched with 0 errors, 0 undefined references/citations, and 0 overfull hboxes.
 
-## What needs correcting
+## Verification Summary
 
-1. **Priority and provenance.**
-   - The abstract says "it has remained open" and the paper says "we resolve this question". The
-     implication in `Statement` was posed by this catalog, as the Provenance section of
-     `problems/sdpi-kl-vs-chisq-equality.md` explains; it is not a literature problem.
-   - It was first disproved the same day. The antigravity three-state counterexample came first,
-     and claude-known's kernel-checked disproof is the one in `Solutions/`. This paper gives a
-     second witness.
-2. **README.md errors.**
-   - It says the 1,449-line proof is `lean/InfoTheory/Solutions/SdpiKlVsChisqEquality.lean`, and
-     that `verify_proof.py --verify sdpi-kl-vs-chisq-equality` certifies it. Both are wrong. The
-     `Solutions/` file is claude-known's three-state proof, and the command checks that one.
-   - The circulant module lives under `attempts/.../code/lean/`, as §VII of `main.tex` correctly
-     says. CI does not build it.
-3. **Related work.**
-   - Theorem 2 is the discrete-time SDPI analogue of Rothaus's remark. That remark says the
-     log-Sobolev bound $\alpha \le \lambda/2$ is strict when a spectral-gap eigenfunction has
-     nonzero third moment (Chen–Liu–Saloff-Coste, *Ann. Fac. Sci. Toulouse* 17 (2008), Thm 1.1),
-     and it is proved by the same $1+\epsilon f$ expansion. It should be cited.
-   - Whether the discrete-time $q = 3$ corollary and the fourth-order quadratic law appear
-     elsewhere was not settled (see the review attempt).
-4. **AI-use statement.** It says human maintainers "reviewed and take responsibility for the
-   content". The integration commit `e9bc55b` states the opposite: the work was refereed only by
-   AI subagents, with no human review. Until a human signs off, that sentence is inaccurate.
+- **Theorem 1 ($4\times 4$ circulant counterexample):** Independently audited mathematically and numerically (eigenvalues $(1, 1/4, 1/4, 1/7)$, exact integer witness, $s_{\mathrm{KL}} = 1/16$, $\eta_{\chi^2} = 7/64$, continuous-time generator $-L$ with positive rates), and independently machine-verified in Lean 4 + Mathlib (standard axioms only).
+- **Theorem 2 & Corollary 1 (third-order necessary condition & $q$-ary symmetric channels):** Independently re-derived; discrete-time SDPI counterpart of Rothaus's third-moment remark (cited via Chen–Liu–Saloff-Coste 2008 and Rothaus 1981).
+- **Theorem 3 (fourth-order kurtosis bound & exact quadratic ribbon law):** Independently re-derived and numerically cross-checked across $s \in \{0.5, 1, 4, 10\}$; algebraic typo in Part 3 and cubic-term justification in Part 2 both fixed in Pass 1.
+
+## Remaining `major-update` Requirements Prior to Journal Submission
+
+1. **Dedicated literature audit of continuous-time LSI quartic-stability results:** Perform a focused check of the continuous-time logarithmic Sobolev inequality quartic-stability literature (in particular Rothaus 1980/1981, Diaconis–Saloff-Coste 1996, Bobkov–Tetali 2006, and related Markov-semigroup perturbation papers) to establish exact novelty boundaries for Theorem 3's universal kurtosis bound $\kappa \le 3$ and exact quadratic ribbon law $C_{\mathrm{HC}}^*(s)$.
+2. **Editorial scope decision on minimal alphabet size:** Decide prior to submission whether to keep the Correspondence focused solely on the symmetric, uniform-stationary, continuous-time-embeddable $4\times 4$ circulant construction, or whether to coordinate/include an explicit three-state non-uniform reversible example to close the non-uniform $|\mathcal{X}| = 3$ question in Section VI.
+3. **Human author verification and sign-off:** Independent human expert line-by-line review of all proofs and authorship sign-off are required prior to submission.

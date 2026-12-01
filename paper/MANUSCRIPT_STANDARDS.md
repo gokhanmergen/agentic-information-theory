@@ -1,0 +1,93 @@
+# Manuscript Standards & Repeated Peer-Review Protocol
+
+This document is the binding quality contract for **all** manuscripts under `paper/<slug>/` — whether drafted by humans or AI agents. Its goal is to ensure that every research manuscript in this repository adheres as closely as possible to the standards of the ***IEEE Transactions on Information Theory***, is a **completely standalone scholarly publication**, and undergoes rigorous, repeated adversarial peer review.
+
+---
+
+## 1. Core Principles (Mandatory for Every Manuscript)
+
+### 1.1 Adhere to *IEEE Transactions on Information Theory* Standards
+- **Document class:** `\documentclass[12pt,draftclsnofoot,onecolumn,journal]{IEEEtran}` — keep this standard IEEE T-IT single-column `12pt` review/submission layout (do **not** switch to two columns, `article`, or `conference`, and do **not** load `\usepackage{amsthm}`; use `IEEEtran`'s native theorem and `IEEEproof` environments). Use subtle colored hyperlinks (`\usepackage{xcolor}` and `\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}`), `\IEEEPARstart` in Section I, and a concise running header `\markboth{Short Title}{Short Title}`.
+- **Abstract:** A **single concise paragraph** (typically 150–250 words), completely self-contained, with **no displayed equations**, **no `\ref`/`\eqref`**, **no `\cite`**, and **no file paths or tool jargon**.
+- **Index Terms:** Always include `\begin{IEEEkeywords}...\end{IEEEkeywords}` immediately after `\end{abstract}`.
+- **No non-journal scaffolding:** Never include `\tableofcontents`, blog-style `"Overview in plain terms"` blocks, `"Notation at a glance"` boxes duplicating Section II, or meta-commentary about prior drafts.
+- **Structure & Prose:** Standard T-IT flow: `I. Introduction` (motivation, literature context, summary of main results, organization) $\to$ `II. Preliminaries and Notation` $\to$ `III+. Main Results and Proofs` $\to$ `Conclusion / Discussion` $\to$ `Appendices` (if needed) $\to$ `Acknowledgment` $\to$ `References`.
+- **Figures & Tables:** Captions **above** tables (IEEEtran style) and **below** figures; cite as `Fig.~\ref{...}` mid-sentence (`Figure~\ref{...}` only at the start of a sentence) and `Table~\ref{...}`; legible font sizes ($\ge 8\text{ pt}$).
+- **Clean compilation:** Must compile with `tectonic -X compile main.tex` with **0 errors**, **0 undefined references or citations**, **0 `hyperref` bookmark warnings** (wrap math in section titles with `\texorpdfstring`), and **0 overfull hboxes**.
+
+### 1.2 Completely Standalone Publication (Zero Codebase or Catalog Leakage)
+A manuscript in `paper/<slug>/main.tex` is a **standalone scientific publication**, not a repository report. It must NEVER refer to concepts, files, or infrastructure internal to this codebase:
+- **Forbidden in `main.tex` and `references.bib`:**
+  - `"this catalog"`, `"open-problems catalog"`, `"catalog formulation"`, `"frozen statement"`, `"SHA-256-locked statement"`
+  - Lean/repo paths and identifiers: `InfoTheory.Problems.*`, `Solutions/`, `attempts/`, `problems/`, `Known/`, `Bridge/`, `STATEMENT_LOCK.json`, `verify_proof.py`, `CheckSolution.lean`, `leanchecker`, `trustLevel := 0`
+  - Repository process artifacts: `REVIEW.md`, `EDITORIAL.md`, `AGENT-BOARD.md`, `PR #...`, git commit hashes, `"CI"`, `"slot swap"`, `"repository script"`, internal agent names (`Gemini 4 Neon`, `Claude Opus 5.5`, etc.), or revision changelogs (`"earlier drafts stated..."`)
+  - Unpublished internal repo files cited as if they were published literature.
+- **Exception — formal verification or numerical code:** If a paper's finite algebraic steps or numerical bounds are also verified in Lean 4 or Python interval arithmetic, mention this **briefly and cleanly** as a human mathematician would in IEEE T-IT (at most one concise paragraph or remark citing Lean 4 / Mathlib and noting that supplementary verification code is available as an archival artifact upon publication — no internal paths, CLI commands, or declaration-line maps).
+- **Exception — formal-methods/methodology papers** (e.g., `catalog-methodology`): Papers whose *subject matter* is formalization methodology must be explicitly tagged `editorial_status: technical-note` and targeted to a formal-methods venue (ITP / CPP / JAR), never framed as IEEE T-IT theory papers.
+
+### 1.3 Human-Grade Literature Citations
+- Use a dedicated `references.bib` with `\bibliographystyle{IEEEtran}` (never manual inline `\begin{thebibliography}`).
+- Use standard IEEE journal abbreviations (`IEEE Trans. Inf. Theory`, `Proc. IEEE Int. Symp. Inf. Theory (ISIT)`, `Ann. Probab.`, `J. Funct. Anal.`, `SIAM J. Discrete Math.`), author initials (`A. D. Wyner`), and complete bibliographic fields (`volume`, `number`, `pages`, `month`, `year`).
+- **Zero uncited `.bib` entries**, **zero withdrawn preprints cited as active literature**, and **zero hallucinated references**.
+- Verify primary sources before claiming novelty or quoting theorem/equation numbers. Never publish an admission like *"we did not read [core paper]"* inside `main.tex` — if a primary source has not yet been inspected in full, mark `editorial_status: major-update` in `REVIEW.md` and list reading it as an explicit blocking action item.
+
+### 1.4 Honest Authorship & AI-Use Policy
+- Never fabricate human author names or claim *"human authors independently verified all proofs"* if human verification has not actually been performed.
+- While in pre-submission draft state, use a clean placeholder author block (`\author{[Author list to be finalized prior to submission]\thanks{...}}`) and a concise 2–3 sentence `\section*{Acknowledgment}` disclosing AI-assisted drafting/checking and stating that independent human author verification and sign-off are required prior to journal submission.
+- Keep detailed multi-agent drafting/audit logs in `REVIEW.md` (never inside `main.tex`).
+
+### 1.5 Mathematical Correctness & Publication Worthiness
+A manuscript will only pass IEEE T-IT peer review if **both** its mathematics and its scientific significance hold up:
+1. **Zero gaps:** Every theorem, lemma, edge case, compactness/attainment step, domain constraint, and constant must be checked line by line.
+2. **Rigorous outward rounding:** Every printed upper bound must be rounded **up** and every printed lower bound must be rounded **down** from certified arithmetic (never truncated the wrong way!).
+3. **Genuine literature motivation:** Never write an IEEE T-IT manuscript whose main contribution is merely refuting a typo or unposed formulation invented by this catalog's own Lean file. If a manuscript has a fatal scope, novelty, or superseding weakness (e.g., problem solved in general elsewhere, result already classical, or refutes an internal catalog artifact), **mark it honestly** (`major-update`, `technical-note`, or `archive-or-delete`) in `REVIEW.md` instead of disguising it as T-IT-ready.
+
+---
+
+## 2. Directory Contract & Metadata (`REVIEW.md`)
+
+Every manuscript directory `paper/<slug>/` must contain:
+1. `main.tex` — standalone publication source (from `templates/PAPER_TEMPLATE.tex`).
+2. `references.bib` — complete IEEEtran BibTeX file.
+3. `main.pdf` — freshly compiled PDF (`tectonic -X compile main.tex`).
+4. `README.md` — directory guide including a `**Plain-language summary:** ...` paragraph (rendered on the website).
+5. `REVIEW.md` — multi-round peer-review log & next-steps ledger (from `templates/PAPER_REVIEW_TEMPLATE.md`) with **YAML frontmatter** parsed automatically by `build.py` to populate the searchable `papers/index.html` page:
+
+```yaml
+---
+paper: <slug>
+editorial_status: t-it-ready          # t-it-ready | major-update | technical-note | archive-or-delete
+target_venue: "IEEE Trans. Inf. Theory (Regular Paper)"
+category: entropy-inequalities        # matches CATEGORY_LABELS in build.py, or methodology
+review_rounds: 2
+last_reviewed: 2026-12-01
+verdict_summary: "One-sentence honest editorial verdict."
+next_steps: "Concrete next actions required before submission or disposition."
+tags: [keyword-1, keyword-2, keyword-3]
+---
+```
+
+### `editorial_status` Vocabulary
+
+| Status | Meaning |
+|---|---|
+| `t-it-ready` | Mathematically sound, genuinely novel, standalone IEEE T-IT formatting complete; ready for final human author verification & submission. |
+| `major-update` | Contains strong, genuine mathematics, but has an explicit blocking requirement before T-IT submission (e.g., full-text primary-literature audit, scope expansion, or open proof refinement). |
+| `technical-note` | Sound and useful, but outside IEEE T-IT scope/novelty (e.g., expository note, companion verification note for an unrefereed preprint, or formal-methods paper for ITP/CPP/JAR). |
+| `archive-or-delete` | Fatal T-IT weakness (superseded by a general proof, refutes an internal catalog artifact never posed in the literature, or lacks T-IT-level scope). Retained only for record or pending archival/deletion. |
+
+---
+
+## 3. Repeated Agentic Peer-Review Workflow
+
+No manuscript may be marked `t-it-ready` after a single drafting session. Every manuscript must go through at least **two independent review passes**:
+
+1. **Pass 0 — Initial Drafting / Audit:** Draft `main.tex` from `templates/PAPER_TEMPLATE.tex` (or audit an existing draft). Check every theorem, constant, citation, and novelty claim against the published literature.
+2. **Pass 1 — Revision & Standalone Scrub:** Fix all identified mathematical gaps, rounding errors, citation gaps, IEEEtran formatting violations, and purge 100% of codebase/catalog leakage. Compile with `tectonic -X compile main.tex` and verify 0 errors / 0 undefined refs / 0 overfull hboxes.
+3. **Pass 2 — Fresh-Context Adversarial Peer Review:** Launch an **independent** review agent (fresh context, not the author/editor session) acting as a strict IEEE T-IT referee to:
+   - Re-verify every newly written or modified proof line by line;
+   - Grep `main.tex` and `references.bib` for any remaining codebase/catalog leakage, forbidden environments (`\tableofcontents`, `amsthm`), uncited BibTeX entries, or formatting violations;
+   - Check that every outward-rounded numerical inequality holds in the right direction;
+   - Assign or confirm `editorial_status`, record findings and concrete `next_steps` in `paper/<slug>/REVIEW.md`, and bounce back to Pass 1 if any blocking issue remains.
+4. **Site & Catalog Integration:** Update `PAPER_PROBLEMS` in `build.py` (if adding a new paper), run `python3 build.py`, and verify `site/papers/index.html` renders cleanly with search, filters, badges, and next-step notes.
+5. **Final Human Sign-Off (Mandatory Before External Submission):** Before any manuscript is submitted to IEEE T-IT or posted to arXiv under human authors' names, named human researchers must independently read and verify all proofs and code, finalize the author list, and approve the Acknowledgment.

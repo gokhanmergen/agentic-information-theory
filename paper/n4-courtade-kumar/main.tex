@@ -43,9 +43,10 @@ binary entropy function: no one-bit quantization of $X$ is more informative
 about the noisy observation than a single coordinate. We prove the conjecture
 for $n=4$ and every $\alpha\in(0,\tfrac12)$, with dictators and their
 complements (anti-dictators; often grouped together as dictator functions) the
-unique maximizers on $[0.001,0.495]$. To our knowledge this is the first
-rigorous full-noise-range verification for arbitrary Boolean functions at a
-fixed $n$. The proof is computer-assisted and completely self-contained: two
+unique maximizers on $[0.001,0.495]$. Because the general conjecture for all
+$n\ge 1$ was subsequently proved in full in September--November~2026, this
+$n=4$ verification is preserved here as a historical/archival note rather than
+a priority claim. The proof is computer-assisted and completely self-contained: two
 short analytic lemmas handle neighborhoods of the degenerate endpoints
 $\alpha\to0$ and $\alpha\to\tfrac12$, with their finitely many per-class
 hypotheses verified directly in exact rational arithmetic across all $220$
@@ -131,13 +132,14 @@ be concatenated with grid computations; and the low-noise limit --- where
 
 \paragraph{Note added (November 2026)} After this work was completed, the
 general conjecture --- for all $n\ge1$, all $\alpha\in(0,\tfrac12)$, and all
-(possibly unbalanced) $f$ --- was reported proved by Chen, Gohari, Javanmard,
-Lin, Mirrokni, Nair, and Woodruff~\cite{CGJLMNW26}, who also formally verified
-their proof in Lean~4 (connected to this repository's frozen statement via the
-machine-checked bridge \texttt{External/CourtadeKumar.lean}), and independent
-analytical proofs were reported shortly afterwards; the inequality in
-Theorem~\ref{thm:main} below is therefore a special case of that result, and
-the present paper is an independent, self-contained proof for $n=4$.
+(possibly unbalanced) $f$ --- was proved in full by four independent groups:
+Chen, Gohari, Javanmard, Lin, Mirrokni, Nair, and
+Woodruff~\cite{CGJLMNW26} (including an end-to-end Lean~4 formalization),
+Ky and Tran~\cite{KT26}, Mahdavifar and Beirami~\cite{MB26}, and Kramer and
+Sa\u{g}lam~\cite{KS26}. Theorem~\ref{thm:main} below is therefore superseded
+as a special case of those general all-$n$ results, and this manuscript is
+retained solely as a historical/archival record of a self-contained $n=4$
+verification.
 
 \subsection{Contribution}
 
@@ -527,9 +529,16 @@ conjecture are equivalent,'' \emph{Proc.\ IEEE ISIT}, 2020.
 \bibitem{CGN25} Z.~Chen, A.~Gohari, and C.~Nair, ``A differential equation
 approach to the most-informative Boolean function conjecture,''
 \emph{Proc.\ IEEE ISIT}, 2025; arXiv:2502.10019.
-\bibitem{CGJLMNW26} Chen, Gohari, Javanmard, Lin, Mirrokni, Nair, and
-Woodruff, proof of the general Courtade--Kumar conjecture, arXiv:2609.24931,
-September 2026 (with a Lean~4 formalization).
+\bibitem{CGJLMNW26} Z.~Chen, A.~Gohari, A.~Javanmard, H.~Lin, V.~Mirrokni,
+C.~Nair, and D.~P. Woodruff, ``A proof of the most informative Boolean function
+conjecture,'' arXiv:2609.24931, Sep.~2026 (with an end-to-end Lean~4
+formalization).
+\bibitem{KT26} V.~K. Ky and T.~Tran, ``A proof of the Courtade--Kumar
+conjecture,'' arXiv:2609.24184, Sep.~2026.
+\bibitem{MB26} H.~Mahdavifar and A.~Beirami, ``Proof of the Courtade--Kumar
+conjecture,'' arXiv:2609.26444, Sep.~2026.
+\bibitem{KS26} D.~Kramer and M.~Sa\u{g}lam, ``On the Courtade--Kumar
+conjecture,'' arXiv:2611.05430, Nov.~2026.
 \bibitem{Kesal15} M.~Kesal, arXiv:1511.01828 (withdrawn).
 \bibitem{Sarbu16} S.~S\^arbu, arXiv:1604.05113 (withdrawn).
 \bibitem{Harrison65} M.~A. Harrison, \emph{Introduction to Switching and

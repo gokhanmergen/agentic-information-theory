@@ -107,6 +107,40 @@ CATEGORY_LABELS = {
     "statistical-info-theory": "Statistical Info Theory & Testing",
 }
 
+PAPER_CATEGORY_LABELS = {
+    **CATEGORY_LABELS,
+    "methodology": "Formal Methods & Methodology",
+}
+
+# key -> (badge label, sort rank, plain-language explanation)
+PAPER_STATUS_META = {
+    "t-it-ready": (
+        "T-IT ready",
+        0,
+        "Standalone IEEE Transactions on Information Theory draft verified across multiple review rounds; pending final human author verification and sign-off.",
+    ),
+    "major-update": (
+        "major update",
+        1,
+        "Contains strong mathematics, but requires specific blocking updates (such as full-text primary-literature verification) before IEEE T-IT submission.",
+    ),
+    "technical-note": (
+        "note / other venue",
+        2,
+        "Mathematically sound expository note, verification report, or formal-methods manuscript outside IEEE T-IT scope.",
+    ),
+    "archive-or-delete": (
+        "archive / delete",
+        3,
+        "Fatal IEEE T-IT scope, novelty, or superseding weakness documented in the peer review; retained for archival record or pending deletion.",
+    ),
+    "unreviewed": (
+        "unreviewed",
+        4,
+        "Manuscript has not yet undergone structured editorial review.",
+    ),
+}
+
 
 def fail(msg):
     sys.exit(f"build error: {msg}")
@@ -554,6 +588,8 @@ def load_papers(problems_by_id, dates):
         title = tex_to_html(m.group(1), macros) if m else d.name
         m = re.search(r"\\begin\{abstract\}(.*?)\\end\{abstract\}", tex, flags=re.S)
         abstract = tex_to_html(m.group(1), macros) if m else ""
+        kw_m = re.search(r"\\begin\{IEEEkeywords\}(.*?)\\end\{IEEEkeywords\}", tex, flags=re.S)
+        keywords = tex_to_html(kw_m.group(1), macros) if kw_m else ""
         summary = ""
         readme = d / "README.md"
         if readme.is_file():
@@ -572,21 +608,62 @@ def load_papers(problems_by_id, dates):
         for pid in related:
             if pid not in problems_by_id:
                 fail(f"PAPER_PROBLEMS[{slug!r}] references unknown problem {pid!r}")
+
+        review_path = d / "REVIEW.md"
+        review_meta, review_body = {}, ""
+        if review_path.is_file():
+            rtext = review_path.read_text(encoding="utf-8")
+            if rtext.startswith("---"):
+                review_meta, review_body = parse_frontmatter(review_path)
+            else:
+                review_body = rtext.strip()
+
+        ed_status = review_meta.get("editorial_status", "unreviewed")
+        if ed_status not in PAPER_STATUS_META:
+            fail(f"{review_path}: unknown editorial_status {ed_status!r}; expected one of {sorted(PAPER_STATUS_META)}")
+        default_cat = (
+            problems_by_id[related[0]][0].get("category", "methodology")
+            if related else "methodology"
+        )
+        cat = review_meta.get("category", default_cat)
+        if cat not in PAPER_CATEGORY_LABELS:
+            fail(f"{review_path}: unknown paper category {cat!r}; expected one of {sorted(PAPER_CATEGORY_LABELS)}")
+        tags = review_meta.get("tags", [])
+        if isinstance(tags, str):
+            tags = [t.strip() for t in tags.split(",") if t.strip()]
+
         rel = f"paper/{slug}/"
         papers.append({
             "slug": slug,
             "title": title,
+            "title_plain": html.unescape(re.sub(r"<[^>]+>", "", title)),
             "abstract": abstract,
+            "keywords": keywords,
             "summary": summary,
             "has_pdf": pdf_path.is_file(),
             "pdf_path": pdf_path,
-            "has_review": (d / "REVIEW.md").is_file(),
+            "has_review": review_path.is_file(),
+            "review_meta": review_meta,
+            "review_body": review_body,
+            "editorial_status": ed_status,
+            "status_rank": PAPER_STATUS_META[ed_status][1],
+            "target_venue": review_meta.get("target_venue", ""),
+            "category": cat,
+            "review_rounds": review_meta.get("review_rounds", ""),
+            "last_reviewed": review_meta.get("last_reviewed", ""),
+            "verdict_summary": review_meta.get("verdict_summary", ""),
+            "next_steps": review_meta.get("next_steps", ""),
+            "tags": tags,
             "has_readme": readme.is_file(),
             "related": related,
             "updated": last_updated(dates, prefixes=(rel,)),
-            "draft": "Author list TBD" in tex or "DRAFT" in tex,
+            "draft": "Author list" in tex or "DRAFT" in tex,
         })
-    papers.sort(key=lambda p: (p["updated"], p["slug"]), reverse=True)
+    papers.sort(key=lambda p: (
+        p["status_rank"],
+        -int(p["updated"][:10].replace("-", "")) if p["updated"] else 0,
+        p["slug"],
+    ))
     return papers
 
 
@@ -623,6 +700,7 @@ def make_filter_js(noun="problems", default_sort="updated"):
   let activeStatus = 'all';
 
   const cmp = {{
+    readiness: (a, b) => (Number.isFinite(+a.dataset.rank) ? +a.dataset.rank : 9) - (Number.isFinite(+b.dataset.rank) ? +b.dataset.rank : 9) || (b.dataset.updated || '').localeCompare(a.dataset.updated || '') || a.dataset.title.localeCompare(b.dataset.title),
     updated: (a, b) => (b.dataset.updated || '').localeCompare(a.dataset.updated || '') || a.dataset.title.localeCompare(b.dataset.title),
     title: (a, b) => a.dataset.title.localeCompare(b.dataset.title),
     oldest: (a, b) => (parseInt(a.dataset.year) || 9999) - (parseInt(b.dataset.year) || 9999) || a.dataset.title.localeCompare(b.dataset.title),
@@ -811,6 +889,11 @@ def build_about(n_total, n_open, n_lean, n_certified, n_classical, n_papers):
         f"<tr><td><span class=\"tag\">{html.escape(k)}</span></td><td>{html.escape(v[0].upper() + v[1:])}.</td></tr>"
         for k, v in ATTEMPT_TYPE_HELP.items()
     )
+    paper_rows = "".join(
+        f"<tr><td>{paper_status_badge(k)}</td><td>{html.escape(desc)}</td></tr>"
+        for k, (_, _, desc) in PAPER_STATUS_META.items()
+        if k != "unreviewed"
+    )
     body = f"""
 <p class="breadcrumb"><a href="index.html">← All open problems</a></p>
 <h1>A guide for newcomers</h1>
@@ -860,6 +943,8 @@ from the informal question (see the next section):</p>
 statement. {n_certified} of {n_total} problems have this. It is evidence that the formal statement is meaningful, not a solution.</p>
 <p>Attempts are labeled by type:</p>
 <div class="tablewrap"><table class="legend">{attempt_rows}</table></div>
+<p>Manuscripts on the <a href="papers/index.html">Papers</a> page carry an <strong>editorial status</strong> reflecting their repeated peer-review verdict:</p>
+<div class="tablewrap"><table class="legend">{paper_rows}</table></div>
 
 <h2 id="lean">Lean, explained</h2>
 <p><a href="https://lean-lang.org/">Lean 4</a> is a programming language for writing mathematical statements and proofs that a
@@ -905,56 +990,180 @@ A problem is solved when the two meet.</dd>
     )
 
 
+def paper_status_badge(ed_status):
+    label, _, desc = PAPER_STATUS_META.get(ed_status, PAPER_STATUS_META["unreviewed"])
+    return (f'<span class="badge badge-paper-{html.escape(ed_status)}" title="{html.escape(desc)}">'
+            f'{html.escape(label)}</span>')
+
+
 def build_papers(papers, problems_by_id):
     (SITE / "papers").mkdir(parents=True, exist_ok=True)
+    status_counts = {k: 0 for k in PAPER_STATUS_META}
+    cat_counts = {}
     cards = []
     for pp in papers:
+        ed_status = pp["editorial_status"]
+        status_counts[ed_status] = status_counts.get(ed_status, 0) + 1
+        cat = pp["category"]
+        cat_label = PAPER_CATEGORY_LABELS.get(cat, cat)
+        cat_counts[cat] = cat_counts.get(cat, 0) + 1
+
         if pp["has_pdf"]:
             shutil.copy(pp["pdf_path"], SITE / "papers" / f'{pp["slug"]}.pdf')
+
         src = f'{REPO_URL}/tree/{GITHUB_REF}/paper/{pp["slug"]}'
+        review_href = f'{html.escape(pp["slug"])}-review.html'
         links = []
         if pp["has_pdf"]:
             links.append(f'<a class="btn btn-primary" href="{html.escape(pp["slug"])}.pdf">Read PDF</a>')
-        links.append(f'<a class="btn" href="{src}">LaTeX source</a>')
         if pp["has_review"]:
-            links.append(f'<a class="btn" href="{GITHUB_BLOB}/paper/{pp["slug"]}/REVIEW.md">Internal review</a>')
+            links.append(f'<a class="btn" href="{review_href}">Peer review &amp; next steps</a>')
+        links.append(f'<a class="btn" href="{src}">LaTeX source</a>')
+
         rel = "".join(
             f'<a class="chip" href="../problems/{html.escape(pid)}.html">{html.escape(problems_by_id[pid][0]["title"])}</a>'
             for pid in pp["related"]
         )
         rel_html = f'<div class="paper-related"><span class="muted">About:</span> {rel}</div>' if rel else (
-            '<div class="paper-related"><span class="muted">About:</span> the catalog as a whole</div>'
+            '<div class="paper-related"><span class="muted">About:</span> formalization methodology &amp; catalog</div>'
         )
-        meta_bits = []
+
+        meta_bits = [html.escape(cat_label)]
+        if pp["target_venue"]:
+            meta_bits.append(html.escape(pp["target_venue"]))
+        if pp["review_rounds"]:
+            meta_bits.append(plural(int(pp["review_rounds"]), "review round") if str(pp["review_rounds"]).isdigit() else f'Review: {html.escape(str(pp["review_rounds"]))}')
         if pp["updated"]:
             meta_bits.append(f'Updated {fmt_date(pp["updated"])}')
-        meta_bits.append("draft, not peer reviewed" if pp["draft"] else "not peer reviewed")
+
+        verdict_html = ""
+        if pp["verdict_summary"] or pp["next_steps"]:
+            vbits = []
+            if pp["verdict_summary"]:
+                vbits.append(f'<div><strong>Review verdict:</strong> {html.escape(pp["verdict_summary"])}</div>')
+            if pp["next_steps"]:
+                vbits.append(f'<div><strong>Next steps:</strong> {html.escape(pp["next_steps"])}</div>')
+            verdict_html = f'<div class="paper-verdict paper-verdict-{html.escape(ed_status)}">{"".join(vbits)}</div>'
+
         summary = f'<p class="paper-summary">{html.escape(pp["summary"])}</p>' if pp["summary"] else ""
         abstract = (
             f'<details class="abstract"><summary>Abstract</summary><p>{pp["abstract"]}</p></details>'
             if pp["abstract"] else ""
         )
+        related_titles = " ".join(problems_by_id[pid][0]["title"] for pid in pp["related"])
+        search_blob = " ".join([
+            pp["slug"], pp["title_plain"], pp["summary"],
+            html.unescape(re.sub(r"<[^>]+>", "", pp["abstract"])),
+            html.unescape(re.sub(r"<[^>]+>", "", pp["keywords"])),
+            cat, cat_label, ed_status, PAPER_STATUS_META[ed_status][0],
+            pp["target_venue"], pp["verdict_summary"], pp["next_steps"],
+            " ".join(pp["tags"]), " ".join(pp["related"]), related_titles,
+        ]).lower()
+
         cards.append(
-            f'<article class="paper-card" id="{html.escape(pp["slug"])}">'
-            f'<h2>{pp["title"]}</h2>'
+            f'<article class="card paper-card" id="{html.escape(pp["slug"])}" '
+            f'data-cat="{html.escape(cat)}" data-status="{html.escape(ed_status)}" '
+            f'data-rank="{pp["status_rank"]}" data-updated="{html.escape(pp["updated"])}" '
+            f'data-title="{html.escape(pp["title_plain"].lower())}" data-search="{html.escape(search_blob)}">'
+            f'<div class="card-top"><h2>{pp["title"]}</h2>'
+            f'<div class="badges">{paper_status_badge(ed_status)}</div></div>'
             f'<div class="card-meta">{" · ".join(meta_bits)}</div>'
-            f'{rel_html}{summary}{abstract}'
+            f'{rel_html}{summary}{verdict_html}{abstract}'
             f'<div class="paper-links">{"".join(links)}</div>'
             f'</article>'
         )
-    body = (
+
+        # Render individual on-site Peer Review & Next Steps page
+        if pp["has_review"]:
+            r_parts = [
+                '<p class="breadcrumb"><a href="index.html">← All papers</a></p>',
+                f'<div class="page-head"><h1>Peer Review: {pp["title"]}</h1>'
+                f'<div class="badges">{paper_status_badge(ed_status)}</div></div>',
+                f'<p class="provenance">{" · ".join(meta_bits)}</p>',
+                verdict_html,
+                '<div class="paper-links" style="margin-bottom:1.2rem">'
+                + (f'<a class="btn btn-primary" href="{html.escape(pp["slug"])}.pdf">Read PDF</a>' if pp["has_pdf"] else "")
+                + f'<a class="btn" href="{src}">LaTeX source</a>'
+                + f'<a class="btn" href="{GITHUB_BLOB}/paper/{html.escape(pp["slug"])}/REVIEW.md">Raw REVIEW.md</a>'
+                + '</div>',
+                f'<article class="prose">{md_to_html(pp["review_body"])}</article>',
+            ]
+            (SITE / "papers" / f'{pp["slug"]}-review.html').write_text(
+                page(
+                    f'Review · {pp["title_plain"]} · Papers',
+                    "\n".join(r_parts),
+                    depth=1,
+                    active="papers",
+                    description=pp["verdict_summary"] or f'Peer review and next steps for {pp["title_plain"]}.',
+                ),
+                encoding="utf-8",
+            )
+
+    n_papers = len(papers)
+    cat_options = [f'<option value="all">All topics ({n_papers})</option>'] + [
+        f'<option value="{html.escape(k)}">{html.escape(v)} ({cat_counts[k]})</option>'
+        for k, v in PAPER_CATEGORY_LABELS.items() if k in cat_counts
+    ]
+    pill_specs = [
+        ("all", f"All ({n_papers})"),
+        ("t-it-ready", f'T-IT Ready ({status_counts["t-it-ready"]})'),
+        ("major-update", f'Major Update ({status_counts["major-update"]})'),
+        ("technical-note", f'Note / Other Venue ({status_counts["technical-note"]})'),
+        ("archive-or-delete", f'Archive / Delete ({status_counts["archive-or-delete"]})'),
+    ]
+    status_pills = "".join(
+        f'<button class="pill{" active" if k == "all" else ""}" aria-pressed="{"true" if k == "all" else "false"}" '
+        f'data-filter-status="{k}">{label}</button>'
+        for k, label in pill_specs
+        if k == "all" or status_counts.get(k, 0) > 0
+    )
+
+    intro = (
+        '<section class="hero">'
         '<h1>Papers</h1>'
-        f'<p class="lede">{plural(len(papers), "manuscript")} written in this project, each about one of the catalog\'s problems '
-        '(plus one about the catalog itself). Newest activity first.</p>'
-        '<div class="callout callout-warn"><strong>Please read with care.</strong> These are drafts. None has been peer reviewed, and most were '
-        'drafted with substantial help from AI systems, as each paper\'s acknowledgments state. Where a paper has an '
-        '<em>internal review</em>, it records an independent check of the arguments. Lean-checked parts are the most reliable; '
-        'the problem page for each paper says how its claims have been verified.</div>'
-        + "".join(cards)
+        f'<p class="lede">{plural(n_papers, "standalone manuscript")} written around open problems in information theory '
+        '(plus expository, verification, and formalization-methodology notes). Every manuscript is audited against '
+        '<em>IEEE Transactions on Information Theory</em> standards across repeated independent review passes; '
+        'see the <a href="' + f'{REPO_URL}/blob/main/paper/MANUSCRIPT_STANDARDS.md' + '">manuscript standards</a>.</p>'
+        '<div class="callout callout-warn"><strong>Pre-submission status.</strong> These manuscripts have undergone '
+        'repeated multi-agent peer review and verification, not external journal peer review. Editorial badges honestly '
+        'separate <em>T-IT ready</em> drafts (pending final human author sign-off) from papers requiring a '
+        '<em>major update</em>, <em>notes / other venues</em>, and drafts marked <em>archive / delete</em> due to '
+        'fatal scope, novelty, or superseding issues.</div>'
+        '</section>'
+        '<div class="stats">'
+        + stat(status_counts["t-it-ready"], "T-IT ready drafts", PAPER_STATUS_META["t-it-ready"][2])
+        + stat(status_counts["major-update"], "major update needed", PAPER_STATUS_META["major-update"][2])
+        + stat(status_counts["technical-note"], "notes / other venues", PAPER_STATUS_META["technical-note"][2])
+        + stat(status_counts["archive-or-delete"], "archive / delete", PAPER_STATUS_META["archive-or-delete"][2])
+        + '</div>'
+        '<div class="controls" role="search">'
+        '<label class="visually-hidden" for="search">Search papers</label>'
+        '<input id="search" type="search" placeholder="Search by title, abstract, topic, keyword, venue, status or related problem…">'
+        f'<div class="pill-row" aria-label="Editorial status">{status_pills}</div>'
+        '<div class="control-row">'
+        f'<label>Topic <select id="filter-cat">{"".join(cat_options)}</select></label>'
+        '<label>Sort by <select id="sort">'
+        '<option value="readiness">Editorial readiness</option>'
+        '<option value="updated">Recently updated</option>'
+        '<option value="title">Title (A–Z)</option>'
+        '</select></label>'
+        '<button type="button" class="link-btn" id="reset-filters">Reset</button>'
+        '</div>'
+        '<div id="match-count" class="match-count" aria-live="polite"></div>'
+        '</div>'
     )
     (SITE / "papers" / "index.html").write_text(
-        page("Papers · Information Theory Problems", body, depth=1, active="papers",
-             description="Manuscripts on open problems in information theory from the Lean 4 catalog project."),
+        page(
+            "Papers · Information Theory Problems",
+            intro + '<div id="card-list">' + "\n".join(cards) + '</div>'
+            '<p id="no-results" class="muted" hidden>No manuscripts match these filters. '
+            'Try another search or press Reset.</p>',
+            depth=1,
+            active="papers",
+            extra_js=make_filter_js("manuscripts", default_sort="readiness"),
+            description="Searchable index of standalone information theory manuscripts, editorial readiness verdicts, and peer-review reports.",
+        ),
         encoding="utf-8",
     )
 
@@ -1192,7 +1401,8 @@ def main():
                     f'<a class="crosslink-card" href="{pdf}">'
                     f'<span class="crosslink-title">{pp["title"]}</span>'
                     f'<span class="crosslink-meta"><span>{"PDF" if pp["has_pdf"] else "Paper"}'
-                    f'{" · updated " + fmt_date(pp["updated"]) if pp["updated"] else ""}</span></span></a>'
+                    f'{" · updated " + fmt_date(pp["updated"]) if pp["updated"] else ""}</span>'
+                    f'{paper_status_badge(pp["editorial_status"])}</span></a>'
                 )
             tail.append(f'<div class="crosslink-grid">{"".join(pcards)}</div>')
 

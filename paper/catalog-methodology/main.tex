@@ -249,9 +249,12 @@ and one misattributed conjecture (batch codes). Neither changed the Lean stateme
 \end{itemize}
 In total, 27 of the 109 original statements (25\%) did not, as frozen, encode a genuinely open
 problem at the 28~November~2026 snapshot analyzed in Table~\ref{tab:taxonomy}. (A subsequent
-provenance audit on 28~November~2026 flagged two further catalog formulations among the resolved
+provenance audit on 28~November~2026 flagged two catalog formulations among the resolved
 statements---\code{HypercontractivityRibbonDiscrete} and \code{NonAsymptoticLossyDispersion},
-detailed in Section~\ref{sec:results}---confirming that this snapshot count is a lower bound.)
+detailed in Section~\ref{sec:results}. Because \code{NonAsymptoticLossyDispersion} is already
+counted under~T3 in Table~\ref{tab:taxonomy}, only \code{HypercontractivityRibbonDiscrete} is
+additional beyond the 27/109 snapshot count, raising it to 28/109 and confirming that the snapshot
+figure is a lower bound.)
 
 \begin{table}[p]
 \centering\footnotesize\sloppy
@@ -375,7 +378,7 @@ the solution slot, so it is kept as supplementary material.
 \paragraph{A bridge to an external proof (Courtade--Kumar).}
 The Courtade--Kumar conjecture ($I(f(X);Y)\le1-h(\alpha)$ for Boolean $f$ under BSC$(\alpha)$
 noise) was proved in September 2026 by several groups. One proof (Chen et~al., arXiv:2609.24931~\cite{cgjlmnw})
-is formalized in Lean in a separate repository of about 45{,}500 modules on Lean v4.33.1. The
+is formalized in Lean in a separate repository with an import closure of about 45{,}500 modules on Lean v4.33.1. The
 catalog uses v4.36.0, so the proof cannot be imported. Its target proposition, however, depends
 only on Mathlib.
 

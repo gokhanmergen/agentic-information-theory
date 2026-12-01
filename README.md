@@ -24,7 +24,9 @@ lean/         Lean 4 + Mathlib formalization package (`InfoTheory`).
   InfoTheory/Solutions/  Submitted Lean 4 proofs (`proof : Statement` or `disproof : ¬ Statement`).
 scripts/      Automated Lean kernel verifier (`verify_proof.py`).
 attempts/     One directory per problem id; one file per informal/computational attempt.
-templates/    Templates for new problems and new attempts.
+paper/        Standalone manuscripts, BibTeX, PDFs, peer-review ledgers (`REVIEW.md`), and
+              `MANUSCRIPT_STANDARDS.md` (IEEE Trans. Inf. Theory quality & review protocol).
+templates/    Templates for new problems, attempts, IEEE T-IT manuscripts, and reviews.
 build.py      Dependency-free static site generator (Python 3, stdlib only).
 site/         Generated output (not committed; built by CI for GitHub Pages).
 AGENTS.md     The attempt & formal proof protocol — read this before working on a problem.

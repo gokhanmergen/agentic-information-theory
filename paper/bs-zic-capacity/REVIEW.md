@@ -1,0 +1,41 @@
+---
+paper: bs-zic-capacity
+editorial_status: technical-note
+target_venue: "Expository Note / arXiv (Not for IEEE T-IT)"
+category: network-info-theory
+review_rounds: 2
+last_reviewed: 2026-12-01
+verdict_summary: "Mathematically sound classical exposition (Sato/Costa-El Gamal strong regime; Benzel/Liu-Goldsmith/Wyner weak regime); unsuitable for IEEE T-IT on novelty, cleaned as standalone expository note."
+next_steps: "Keep as pedagogical/expository arXiv note after human sign-off; do not submit to IEEE T-IT."
+tags: [interference-channel, z-interference, mrs-gerber, expository]
+---
+
+# Editorial Review: *Capacity Region of the Binary Symmetric Z-Interference Channel: A Direct Derivation*
+
+## Editorial Verdict
+
+**Not suitable for *IEEE Transactions on Information Theory* (reject on novelty); approved as a cleaned standalone expository / arXiv technical note.**
+
+This incorporates and updates the Round 1 editorial assessment recorded in `EDITORIAL.md` (2026-07-19). The mathematics is sound and cleanly presented, but the capacity characterization is classical in substance:
+- The strong-interference regime ($p_1 \le p_2$) is a direct instantiation of Sato (1978, 1981) and Costa–El Gamal (1987).
+- The weak-interference regime ($p_1 > p_2$) follows from the degraded additive-interference capacity equivalence of Benzel (1979) and the Z-interference characterization of Liu–Goldsmith (2009), combined with Wyner's (1973) degraded binary symmetric broadcast channel region via Mrs. Gerber's Lemma (Wyner–Ziv 1973).
+
+An IEEE T-IT referee would rightly reject the manuscript on novelty. Its real value is pedagogical and expository: assembling both regimes in one explicit closed-form theorem, presenting a short direct weak-regime converse via Mrs. Gerber's Lemma without auxiliary random variables, giving a two-line TIN achievability calculation, and observing the absence of a very-strong-interference regime.
+
+## Round 2 Editorial & Technical Fixes Applied (2026-12-01)
+
+The following formatting, provenance, and technical proof blemishes identified during editorial review were fixed directly in `main.tex` and `references.bib`:
+
+1. **Document class & IEEEtran metadata:** Switched `IEEEtran` option from `conference` to `journal`, cleared the running header, removed the internal merge comment at lines 1–3, replaced `[Author list TBD]`, deleted the inaccurate `\thanks{Code and verification artifacts: ...}` footnote (no code exists for this note), added an honest expository-note `\thanks`, and added `\begin{IEEEkeywords}...\end{IEEEkeywords}`.
+2. **Structure & style:** Folded the non-standard `\paragraph*{Overview in plain terms}` cleanly into Section I, replaced manual `\hfill$\blacksquare$` terminators with `\begin{IEEEproof}...\end{IEEEproof}`, and migrated the inline bibliography to `references.bib` with `\bibliographystyle{IEEEtran}` and standard IEEE journal abbreviations.
+3. **Technical proof tightening:**
+   - Explicitly stated the point-to-point converse $R_2 \le 1 - h(p_2)$ in Section IV (weak-regime converse).
+   - Fixed the domain justification for $f_q(h(p_2) + R_2 - \epsilon_n)$: $h(p_2) + R_2 - \epsilon_n \le \frac{1}{n}H(V^n) \le 1$ holds for every $n$, and $p_2 \in (0, \tfrac12) \implies h(p_2) > 0$ makes the argument strictly positive for all sufficiently large $n$.
+   - Noted that $f_q$ is *strictly* increasing on $[0, 1]$ for $q \in (0, \tfrac12)$.
+   - Removed `"or constant-composition"` from the weak-regime achievability argument, keeping the clean i.i.d. $\mathrm{Bern}(\pi)$ random coding argument (which matches the i.i.d. interference distribution $X_2 \oplus N_1 \sim \mathrm{Bern}(\pi \star p_1)$ directly).
+4. **Honest AI disclosure:** Replaced the contradictory disclosure (which previously claimed human authors had independently checked all derivations and listed internal agent names) with a concise, honest two-sentence Acknowledgment.
+
+## Next Steps
+
+- Obtain human sign-off on the short proofs if posting to arXiv as an expository/pedagogical note.
+- Do not submit to *IEEE Transactions on Information Theory* or another research journal.

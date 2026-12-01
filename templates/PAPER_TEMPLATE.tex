@@ -1,0 +1,83 @@
+\documentclass[12pt,draftclsnofoot,onecolumn,journal]{IEEEtran}
+
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{mathtools}
+\usepackage{bm}
+\usepackage{booktabs}
+\usepackage{cite}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
+
+% IEEEtran's native theorem styling: italic head, colon, roman body (do NOT load amsthm)
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+\newtheorem{conjecture}{Conjecture}
+\newtheorem{example}{Example}
+
+\title{Concise, Precise Title Reflecting Main Information-Theoretic Contribution}
+
+\author{[Author list to be finalized prior to submission]%
+\thanks{Draft manuscript prepared for the \emph{IEEE Transactions on Information Theory}.
+Prepared and reviewed with AI assistance; independent human author verification and
+sign-off are required prior to submission.}}
+
+\markboth{Short Manuscript Title}{Short Manuscript Title}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Single self-contained paragraph (150--250 words). State the problem clearly in the first
+sentence, summarize the main theorems and proof techniques precisely, and state the main
+implications. Do not include displayed equations, forward \verb|\ref|/\verb|\eqref| calls,
+citations, internal repository paths, or tool/workflow jargon.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Keyword one, keyword two, keyword three, keyword four.
+\end{IEEEkeywords}
+
+\section{Introduction}
+\IEEEPARstart{M}{otivate} the problem directly from the published information theory
+literature, citing foundational and recent work accurately~\cite{CoverThomas06}. Never
+motivate a theorem from internal repository or benchmark formulations.
+
+\subsection{Main Contributions}
+Summarize the main results concisely and relate them quantitatively to prior art.
+
+\subsection{Organization}
+Section~\ref{sec:prelim} establishes notation and preliminaries.
+Section~\ref{sec:results} states and proves the main theorems.
+Section~\ref{sec:conclusion} concludes with open problems.
+
+\section{Preliminaries and Notation}\label{sec:prelim}
+Define all random variables, alphabets, logarithm bases, entropy/divergence conventions,
+and non-standard operators unambiguously before use.
+
+\section{Main Results and Proofs}\label{sec:results}
+
+\begin{theorem}\label{thm:main}
+State the theorem with all hypotheses explicit.
+\end{theorem}
+
+\begin{IEEEproof}
+Provide a complete, self-contained proof. Check all boundary cases, compactness or
+attainment assumptions, and outward-rounding directions for any numerical bounds.
+\end{IEEEproof}
+
+\section{Conclusion}\label{sec:conclusion}
+Summarize key takeaways and natural open questions for future work.
+
+\section*{Acknowledgment}
+This manuscript was drafted and checked with AI assistance; independent human author
+verification and approval are pending prior to journal submission.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

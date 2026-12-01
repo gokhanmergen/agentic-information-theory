@@ -1,45 +1,28 @@
 # Strict Suboptimality of the Cuff–Su–El Gamal Single-Letter Outer Bound for Cascade Rate–Distortion with Side Information
 
-**Plain-language summary:** In a three-node relay chain for lossy compression, a source is described to a middle node that also sees correlated side information, and the middle node must then pass a description on to a final node; a well-known single-letter formula of Cuff, Su, and El Gamal (2009) bounds the rates such a chain can achieve, and this paper asks whether that bound is actually attainable. It shows that it is not: the bound implicitly lets the reconstruction carry free randomness that real (deterministic) codes cannot exploit, and for finely quantized Gaussian sources this costs the second link an arbitrarily large amount of extra rate. The manuscript is unrefereed and AI-generated; an independent AI review (REVIEW.md) re-derived the four theorems and found no error, but notes that novelty is not established, that it refutes the repository's formal problem statement rather than a published conjecture, that the smallest-alphabet thresholds are only numerical, and that no Lean proof exists yet.
+**Plain-language summary:** In a three-node relay chain for lossy compression, a source is compressed to an intermediate relay that observes correlated side information, and the relay forwards a second description to a final decoder. Cuff, Su, and El Gamal (2009) derived a single-letter outer bound on achievable rate pairs; this paper proves that the outer bound is strictly loose—by an arbitrarily large second-hop rate gap even on finite alphabets—via a continuous quadratic-Gaussian exponential-family diffeomorphism converse and an explicit finite-alphabet quantization pullback, and also establishes an exact inner–outer separation for binary erasure side information. All proofs and outward-rounded bounds passed independent review; full-text verification against Tandon–Mohajer–Poor (ISIT 2011) and Cuff/Su theses is listed in `REVIEW.md` prior to journal submission.
 
-## Abstract
+## Overview
 
-Cuff, Su, and El Gamal (ISIT 2009 / `arXiv:0905.1883`, Thm. 4.1) formulated the single-letter outer bound `R₁ ≥ I(X; U | Y)`, `R₂ ≥ I(X, Y; X̂)` (with `U - X - Y` and `X - (U, Y) - X̂`) for three-node cascade lossy source coding with side information exclusively at the intermediate node, and established tightness only in special cases without conjecturing general tightness. We settle the tightness question negatively: this outer bound is **strictly loose** for finite-alphabet discrete memoryless sources and single-letter distortion measures, with an **unbounded** rate gap in `R₂` as alphabet size grows. This refutes the catalog's frozen formal problem statement `InfoTheory.Problems.CascadeRateDistortionSideInfo.Statement`.
+This directory contains a draft manuscript prepared for the *IEEE Transactions on Information Theory* settling negatively the tightness question for the single-letter outer bound of Cuff, Su, and El Gamal (ISIT 2009 / `arXiv:0905.1883`, Thm. 4.1) for three-node cascade lossy source coding with side information exclusively at the intermediate node.
 
-## Main Theorems
+## Main Results
 
-- **Theorem 1 (Tensorization & Multi-Letter Operational Characterization):** Proves exact tensorization of `cascadeOuterBound` and an exact multi-letter deterministic characterization of `IsCascadeAchievable`, isolating *local randomness* (`H(X̂ | X, Y) > 0`) as the sole structural separation between the outer bound and operational achievability.
-- **Theorem 2 (Continuous Quadratic-Gaussian Operational Converse):** Viewing `P(X^n | M₁ = m₁, Y^n = y)` as a Gaussian-damped exponential family in `θ = y / σ_N²`, the posterior-mean map `y ↦ T^n(m₁, y) = E[X^n | M₁ = m₁, Y^n = y]` is a global `C^∞` diffeomorphism onto an open subset of `ℝ^n` with Jacobian `σ_N⁻² Cov(X^n | M₁ = m₁, Y^n = y) ≻ 0`. Change of variables for differential entropy forces
+- **Theorem 1 (Tensorization and Multi-Letter Operational Characterization):** Proves exact tensorization of $\mathcal{R}_{\mathrm{out}}$, establishes the Fenchel–Eggleston–Carathéodory cardinality bound $|\mathcal{U}| \le |\mathcal{X}||\mathcal{Y}||\hat{\mathcal{X}}|$ (hence compactness and unconditional inclusion $\mathcal{R}_{\mathrm{op}} \subseteq \mathcal{R}_{\mathrm{out}}$), and gives an exact multi-letter deterministic characterization of $\mathcal{R}_{\mathrm{op}}$, isolating *local randomness* ($H(\hat{X} \mid X, Y) > 0$) as the sole structural separation between $\mathcal{R}_{\mathrm{out}}$ and $\mathcal{R}_{\mathrm{op}}$.
+- **Theorem 2 (Continuous Quadratic-Gaussian Operational Converse):** Viewing $P_{X^n \mid M_1 = m_1, Y^n = y}$ as a Gaussian-damped exponential family in $\theta = y / \sigma_N^2$, proves that the posterior-mean map $y \mapsto T^n(m_1, y) = \mathbb{E}[X^n \mid M_1 = m_1, Y^n = y]$ is a global $C^\infty$ diffeomorphism onto an open subset of $\mathbb{R}^n$ with Jacobian $\sigma_N^{-2}\operatorname{Cov}(X^n \mid M_1 = m_1, Y^n = y) \succ 0$. Change of variables for differential entropy forces
   $$R_2 \ge \frac{1}{2}\log_2 \frac{v_0^2}{\sigma_N^2 (D_G - v_0)} \to +\infty \quad \text{as } R_1 \downarrow R_{\mathrm{WZ}}(D_G)$$
-  (with `v₀ = σ_{X|Y}² 2^{-2 R₁}`, sharpened by `+ ½ log₂(1 + σ_N⁻² 2^{-2 R₁})` via Shannon's EPI), whereas the continuous Gaussian outer-bound witness attains finite `R₂* = ½ log₂[(1 - D_G) / (D_G (1 - D_G / σ_{X|Y}²))]`.
-- **Theorem 3 (Finite-Alphabet Pullback & Unbounded-Gap Disproof):** Pulling back operational codes for a uniformly quantized Gaussian source on `K = 2M + 1` levels onto Theorem 2 proves an unbounded rate gap `½ log₂(1/Δ) - O(1) → +∞` as `Δ → 0`, and yields a purely analytical, zero-quadrature disproof at `Δ = 5×10⁻³, L = 9.0` (`K = 3601`) without EPI (gap `+0.15804` bits; `+0.44925` bits with EPI). Separate supporting numerical quadrature (80-point Gauss–Legendre, not part of the analytical proof) with Lloyd–Max quantization observes a positive gap at `K = 96` (with EPI) and `K = 200` (without EPI).
-- **Theorem 4 (Binary Erasure Side Information — Inner–Outer Separation Only):** At the Wyner–Ziv corner `R₁ = ε(1 - h₂(D/ε))` for `X ~ Bern(1/2)` and binary erasure side information `Y`, derives the exact identity `R₂^{CSE} - R₂^{outer} = I(E; X̂ | V) + ε I(U; X̂ | X, V, E = 1)` and proves a universal closed-form strictly positive gap separating the entire convexified Cuff–Su–El Gamal *inner bound* from `cascadeOuterBound`. This separates single-letter bounds rather than the operational region; operational non-achievability remains open as Conjecture 1 (cf. Tandon, Mohajer, and Poor, ISIT 2011, pp. 2944–2948).
+  (sharpened via Shannon's EPI), whereas the continuous Gaussian outer-bound witness achieves a finite $R_2^*$.
+- **Theorem 3 (Finite-Alphabet Pullback and Unbounded-Gap Disproof):** Pulls back operational codes for a uniformly quantized Gaussian source onto Theorem 2, proving an unbounded rate gap $\frac{1}{2}\log_2(1/\Delta) - O(1) \to +\infty$ as $\Delta \to 0$, and giving a purely analytical, zero-quadrature disproof at $\Delta = 5\times 10^{-3}$, $L = 9.0$ ($K = 3601$): $R_2^*(\delta) \le 1.29534$ bits versus $R_2 \ge 1.45337$ bits without EPI (gap $> 0.15803$ bits) and $R_2 \ge 1.74457$ bits with EPI (gap $> 0.44924$ bits). Supporting numerical Lloyd–Max quadrature indicates a positive gap down to $K = 96$ with EPI and $K = 200$ without EPI.
+- **Theorem 4 (Binary Erasure Side Information — Inner–Outer Separation):** At the Wyner–Ziv corner $R_1 = \varepsilon(1 - h_2(D/\varepsilon))$ for $X \sim \mathrm{Bern}(1/2)$ and binary erasure side information $Y$, proves an exact decomposition identity and a universal closed-form positive margin separating the entire convexified Cuff–Su–El Gamal inner bound from $\mathcal{R}_{\mathrm{out}}$. Operational non-achievability for this three-symbol source remains open as Conjecture 1.
 
-## Reproduction Instructions
-
-### 1. Re-run all numerical verifications (Tables I–III)
-
-From the repository root:
-
-```bash
-.venv/bin/python3 attempts/cascade-rate-distortion-side-info/code/verify_analytical_constants.py
-.venv/bin/python3 attempts/cascade-rate-distortion-side-info/code/lloyd_max_counterexample.py
-```
-
-### 2. Compile the LaTeX manuscript
+## Compilation
 
 From `paper/cascade-rate-distortion/`:
 
 ```bash
-/opt/homebrew/bin/tectonic main.tex
+/opt/homebrew/bin/tectonic -X compile main.tex
 ```
 
-## Review Status, Novelty Caveats, and Limitations
+## Editorial Status
 
-- **Provenance and review status:** Initially generated by Gemini 4 Neon (Google) with an internal fresh-context referee pass, and subsequently audited step-by-step by an independent AI reviewer (Claude Opus 5.5; see `REVIEW.md` and `attempts/cascade-rate-distortion-side-info/2026-11-28-claude-opus-5-5-review-of-gemini-disproof.md`), who re-derived Theorems 1–4, re-ran `verify_analytical_constants.py` and checked the `K = 3601` row by hand, and numerically cross-checked Theorem 4 on 400 random corner tuples (error `2.4×10⁻¹⁵`). Supervised by the human repository maintainer; **pending independent human expert peer review**.
-- **Framing and novelty caveats:** Cuff–Su–El Gamal (ISIT 2009 / `arXiv:0905.1883`) presented `R_out` as an outer bound without conjecturing general tightness; this paper refutes the catalog's formal `Statement` rather than a published conjecture. Prior solved quadratic-Gaussian cascade settings assume either stronger side information at Node 3 (Vasudevan–Tian–Diggavi, Allerton 2006, `X - Z - Y`) or side information at *both* Node 1 and Node 2 (Permuter–Weissman, IEEE TIT 2012; Chia–Permuter–Weissman, IEEE TIT 2012). Novelty is not fully established: full-text checks of Tandon–Mohajer–Poor ("Cascade source coding with erased side information," ISIT 2011, pp. 2944–2948, relevant to Theorem 4 and Conjecture 1), the theses of Cuff and Su, and the exercises of El Gamal–Kim (*Network Information Theory*) have not been performed.
-- **Remaining open problems & Lean 4 status:**
-  1. Finding a computable single-letter characterization of the exact operational cascade rate–distortion region `R_op` remains open.
-  2. Proving a direct discrete operational converse for the 3-symbol binary erasure source (Conjecture 1) remains open; Theorem 4 separates only the CSE *inner* bound from `R_out`.
-  3. The Lloyd–Max smaller-alphabet thresholds (`K = 96` with EPI, `K = 200` without EPI) rely on 80-point floating-point quadrature and are supporting numerical evidence, distinct from the purely analytical `K = 3601` proof (Theorem 3).
-  4. **Lean 4 formalization (partial):** In `attempts/cascade-rate-distortion-side-info/lean/`, the finite outer-bound glue, operational pullback, uniform-grid quantization MSE bound `eta_bound` (`H_η`), and numerical gap closure have been kernel-checked (standard axioms only), proving `not_statement_of_gaussian_converse_and_witness : H_G → H_W → ¬ Statement`. However, both the continuous Gaussian operational converse `H_G` and the finite-alphabet witness bounds `H_W` remain open formalization targets, so **no complete Lean 4 disproof exists yet**.
+See `REVIEW.md` for the current editorial status (`major-update`), verification summary, and remaining pre-submission requirements.

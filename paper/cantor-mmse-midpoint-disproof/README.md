@@ -1,39 +1,26 @@
-# Disproof of the Wu–Verdú Midpoint Conjecture for Cantor MMSE Dimensions and a Singularity-Free Matrix-SNR Single-Crossing Proof
+# Disproof of the Wu–Verdú Midpoint Conjecture for Cantor MMSE Dimensions
 
-**Plain-language summary:** When a random quantity is observed through Gaussian noise, the best achievable estimation error, scaled by the signal-to-noise ratio, can keep oscillating forever as the noise vanishes; for fractal inputs such as Cantor distributions, Wu and Verdú (2011) suggested that the information dimension always sits exactly at the midpoint of this oscillation. This paper shows the midpoint guess is false: by pen-and-paper proofs for Cantor distributions built from large bases (base 22 and up, or 19 and up using one numerically evaluated constant), and, for the classical middle-thirds Cantor set, by a computer-assisted proof using rigorous interval arithmetic, where the certified gap is tiny (at least 0.00001). The manuscript is unrefereed and AI-generated; an independent AI review (REVIEW.md) re-ran the interval-arithmetic certificate and found the main results sound, but noted that its matrix single-crossing theorem is a new proof of a known result rather than a new theorem, and no part is Lean-checked.
+**Plain-language summary:** When a random quantity is observed through Gaussian noise, the best achievable estimation error, scaled by the signal-to-noise ratio, can keep oscillating forever as the noise vanishes; for fractal inputs such as Cantor distributions, Wu and Verdú (2011) asked whether the Rényi information dimension always sits exactly at the midpoint of this oscillation. This paper disproves that midpoint conjecture both purely analytically for generalized $M$-ary Cantor distributions ($M \ge 22$ in closed form, extended rigorously to $M \ge 19$ via a validated one-dimensional Riemann lower bound) and, for the classical middle-thirds Cantor distribution $C_3$, via validated outward-rounded interval arithmetic certifying a positive midpoint discrepancy of at least $+1.010 \times 10^{-5}$. Incorporating a certified lower bound at $M = 4$ completes a rigorous proof inside the paper that the MMSE dimension $D(C_M)$ fails to exist for every integer $M \ge 3$. The manuscript was prepared and audited with AI assistance, revised to full standalone IEEE T-IT Correspondence standards, and is awaiting independent human expert peer review.
 
-This directory contains a self-contained IEEE Transactions on Information Theory–formatted manuscript (`main.tex`, `references.bib`, compiled `main.pdf`) and its validated interval-arithmetic certification script (`certify_c3_midpoint.py`).
+This directory contains a standalone *IEEE Transactions on Information Theory* Correspondence manuscript (`main.tex`, `references.bib`, compiled `main.pdf`) together with its interval-arithmetic certification script (`certify_c3_midpoint.py`) and logged summary data (`certification_data.json`).
 
 ## Main Results
 
-1. **Purely Analytical Disproof of Wu & Verdú's (2011) Midpoint Conjecture (Theorem 1):**
+1. **Analytical Disproof of Wu & Verdú's (2011) Midpoint Conjecture for Large $M$ (Theorem 1):**
    - Establishes uniform log-periodic convergence $(M^{2k}\gamma_0)\operatorname{mmse}(C_M, M^{2k}\gamma_0) \to \Phi_M(\gamma_0)$ with explicit super-exponential upper-cluster and fine-tail truncation bounds (Proposition 1).
-   - Proves $\operatorname{mmse}(\mathrm{Rad}, s) = e^{-s/2}\mathbb{E}[\operatorname{sech}(\sqrt{s}Z)] \ge e^{-s/2}/\sqrt{1+s}$, yielding $c_* \ge \frac{\sqrt{2}\,e^{-1/\sqrt{2}}}{\sqrt{1+\sqrt{2}}} \approx 0.448781$.
-   - Proves $c_* \le \overline{D}(C_M) \le c_* + O((\ln M)^3/M^2)$ and $\underline{D}(C_M) = O((\ln M)/M^2) \to 0$, giving purely analytical strict oscillation for all $M \ge 5$ and purely analytical refutation $\frac{1}{2}(\underline{D}(C_M) + \overline{D}(C_M)) > d_R(C_M)$ for all $M \ge 22$ (closed-form) and $M \ge 19$ (exact $c_* \approx 0.479516$), with asymptotic limit $+\frac{1}{2}c_* \approx +0.239758$.
+   - Proves $\operatorname{mmse}(R, s) = e^{-s/2}\mathbb{E}[\operatorname{sech}(\sqrt{s}Z)] \ge e^{-s/2}/\sqrt{1+s}$, yielding $c_* \ge \frac{\sqrt{2}\,e^{-1/\sqrt{2}}}{\sqrt{1+\sqrt{2}}} = 0.448781124\ldots$
+   - Proves $c_* \le \overline{D}(C_M) \le c_* + O((\ln M)^3/M^2)$ and $\underline{D}(C_M) = O((\ln M)/M^2) \to 0$, giving purely analytical non-existence of $D(C_M)$ for every $M \ge 5$ and purely analytical refutation $\frac{1}{2}(\underline{D}(C_M) + \overline{D}(C_M)) > d_R(C_M)$ for every $M \ge 22$ (extended rigorously to $M \ge 19$ by a validated 1000-subinterval right-endpoint Riemann lower bound $c_* \ge 0.4772483159 > 2\ln 2/\ln 19$), with asymptotic limit $+\frac{1}{2}c_* \approx +0.239758$.
 
-2. **Singularity-Free Alternative Proof of Matrix-SNR Single-Crossing (Theorem 2):**
-   - Gives a self-contained, singularity-free alternative proof of the known Matrix-SNR Single-Crossing Inequality (Reeves, Pfister, and Dytso, ISIT 2018, Thm. 2 for $\operatorname{Cov}(X) \succ 0$, building on Payaró–Palomar 2009, with singular inputs via Gaussian smoothing) that handles arbitrary $X \in L^2(\mathbb{R}^d)$ and singular $S_0 \succeq 0$ directly via the smooth canonical sufficient statistic $U_t$ and the congruence Riccati functional $R(t) = (J+S(t)) - (J+S(t))\mathbf{E}_X(S(t))(J+S(t))$ satisfying $R'(t) \succeq 0$ unconditionally. Only the classical scalar ($d = 1$) Guo–Wu–Shamai–Verdú (2011) case is used by Theorem 3.
-
-3. **Validated Interval-Arithmetic Refutation at $M = 3$ (Theorem 3):**
-   - Uses `mpmath.iv` (`mpmath` 1.4.1) with exact $C^2$ posterior-cumulant midpoint enclosures and Corollary 1 (classical scalar single-crossing interval monotonicity) over a gap-free dyadic-rational partition of $[1, 9]$ into $736$ subintervals to certify:
+2. **Validated Interval-Arithmetic Refutation at $M = 3$ and Universal Non-Existence (Theorem 2):**
+   - Combines the classical scalar single-crossing property of Guo, Wu, Shamai, and Verdú (2011) with an exact $C^2$ posterior-cumulant midpoint quadrature in outward-rounded interval arithmetic (`mpmath.iv`) over a gap-free dyadic-rational partition of $[1, 9]$ into $736$ subintervals to certify:
      - $\overline{D}(C_3) \ge 0.640861973342$,
-     - $\underline{D}(C_3) \in [0.621017740525,\, 0.621592728650]$,
+     - $\underline{D}(C_3) \in [0.621017740525,\, 0.621592728651]$,
      - $\frac{1}{2}(\underline{D}(C_3) + \overline{D}(C_3)) - \frac{\ln 2}{\ln 3} \ge +1.010336 \times 10^{-5} > 0$.
-   - `certification_data.json` logs summary bounds, partition breakdown, worst-case cell details, and floating-point plotting data; `certify_c3_midpoint.py` deterministically reproduces all $736$ cells (independently re-run end-to-end single-threaded in $\approx 27$ CPU-minutes, reproducing every printed digit).
-   - Together with the independent interval-arithmetic closure of $M = 4$ ($\overline{D}(C_4) \ge 0.53619 > 1/2 = d_R(C_4)$) in `attempts/mmse-dimension-single-crossing/2026-11-28-claude-opus-5-5-midpoint-review.md` (Claim 5), non-existence of $D(C_M)$ is rigorous for every $M \ge 3$. The numerical values and double sign change of $\Delta(M)$ for $4 \le M \le 18$ are uncertified floating-point numerics (independently corroborated).
+   - Certifies $\overline{D}(C_4) \ge \Phi_4(1) \ge \Phi_4^{(1,2)}(1) \ge 0.53637197433 > \frac{1}{2} = d_R(C_4)$ via the same $C^2$ midpoint quadrature on $[-4, 2]$ ($N = 240$, $h = 1/40$, $30$-digit `mpmath.iv`), completing a rigorous proof that $D(C_M)$ fails to exist for every integer $M \ge 3$.
 
-## Provenance and Review Status
-
-- Initially generated by Gemini 4 Neon (Google), and independently audited and re-run (including full 736-cell re-verification) by a separate AI reviewer (Claude Opus 5.5; see `REVIEW.md`), under human maintainer supervision of the repository workflow.
-- **Pending independent human expert peer review.** No part is formalized in Lean 4 yet.
-
-## Reproducibility
+## Building the PDF
 
 ```bash
-# Compile manuscript
 cd paper/cantor-mmse-midpoint-disproof
-/opt/homebrew/bin/tectonic main.tex
-
-# Re-run interval-arithmetic certification for M = 3 and M = 3..25 table
-.venv/bin/python3 paper/cantor-mmse-midpoint-disproof/certify_c3_midpoint.py
+/opt/homebrew/bin/tectonic -X compile main.tex
 ```

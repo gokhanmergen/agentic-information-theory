@@ -1,7 +1,4 @@
-% Merged revision: Reviewer 1's revised manuscript (base) + Reviewer 2 items:
-% no-very-strong-interference observation, regime continuity, convexity,
-% edge cases, Gaussian sum-capacity trio, EG-Costa'82, region figure.
-\documentclass[12pt,draftclsnofoot,onecolumn,conference]{IEEEtran}
+\documentclass[12pt,draftclsnofoot,onecolumn,journal]{IEEEtran}
 \usepackage{amsmath,amssymb}
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.16}
@@ -14,14 +11,15 @@
 \title{Capacity Region of the Binary Symmetric\\
 Z-Interference Channel: A Direct Derivation}
 \author{%
-  [Author list TBD]\thanks{%
-  Code and verification artifacts:
-  \url{https://github.com/gokhanmergen/information-theory-problems}.}}
+  [Author list to be finalized prior to posting]\thanks{%
+  Self-contained expository note drafted and checked with AI assistance;
+  intended as a pedagogical exposition rather than an original journal
+  submission. Independent human author verification and sign-off are pending
+  prior to archival posting.}}
 
 \begin{document}
 
-\markboth{Capacity Region of the Binary Symmetric Z-Interference Channel}%
-{Capacity Region of the Binary Symmetric Z-Interference Channel}
+\markboth{Capacity Region of the Binary Symmetric Z-Interference Channel}{Capacity Region of the Binary Symmetric Z-Interference Channel}
 
 \maketitle
 
@@ -46,7 +44,10 @@ the purpose of this note is to assemble the two regimes in one explicit
 formula and give a direct weak-regime converse based on Mrs.~Gerber's Lemma.
 \end{abstract}
 
-\IEEEpeerreviewmaketitle
+\begin{IEEEkeywords}
+Binary symmetric Z-inter\-ference channel, capacity region, degraded broadcast
+channel, Mrs.\ Gerber's Lemma, strong interference, treating interference as noise.
+\end{IEEEkeywords}
 
 \section{Introduction}
 
@@ -58,19 +59,6 @@ interference, partially decoding it, or treating it as noise. Even for the
 Gaussian Z-interference channel, the full weak-interference capacity region
 remains unresolved~\cite{Costa85,CNN24,GNZ24}.
 
-\paragraph*{Overview in plain terms}
-In the binary symmetric Z-interference channel (BS-ZIC) studied here, two
-transmitters send independent messages over binary links that flip each bit
-independently with a fixed probability. Receiver~2 hears only its own
-transmitter, while receiver~1 hears the modulo-2 sum of both transmitted bits
-plus its own noise. Which interference strategy is optimal depends only on
-which receiver has the less noisy link. If receiver~1's link is at least as
-clean ($p_1\le p_2$), it can afford to decode user~2's message as well, and
-the region is a simple polytope. If receiver~1's link is noisier
-($p_1>p_2$), the best strategy is for receiver~1 to treat the interference as
-noise while user~2 biases its input, and the region coincides with that of a
-degraded binary broadcast channel.
-
 This note considers the binary additive model
 \begin{equation}\label{eq:model}
 Y_1=X_1\oplus X_2\oplus N_1,\qquad Y_2=X_2\oplus N_2,
@@ -79,7 +67,11 @@ where $\oplus$ denotes modulo-2 addition, all variables are binary, the
 Bernoulli noises $N_1\sim\mathrm{Bern}(p_1)$ and
 $N_2\sim\mathrm{Bern}(p_2)$ are independent of each other and of the inputs,
 and $p_1,p_2\in(0,\tfrac12)$. Receiver~$i$ decodes only message~$i$, and the
-encoders are independent.
+encoders are independent. The optimal interference strategy depends solely on
+which receiver has the cleaner link: when $p_1\le p_2$, receiver~1 can decode
+both messages and the capacity region is a simple polytope; when $p_1>p_2$,
+receiver~1 optimally treats user~2's biased signal as noise and the region
+coincides with that of a degraded binary symmetric broadcast channel.
 
 The value of the result is primarily expository and structural rather than a
 new general capacity theorem. First, it places the strong and weak parameter
@@ -233,11 +225,12 @@ unique sum-capacity rate pair.}
 
 \section{Strong-Interference Regime}\label{sec:strong}
 
-\paragraph{Converse}
+\begin{IEEEproof}[Proof of Theorem~\ref{thm}(i)]
+\emph{Converse:}
 Suppose $p_1\le p_2$. Then $p_2=p_1\st p_0$ for some
 $p_0\in[0,\tfrac12)$, so we may couple
 $N_2^n=N_1^n\oplus N_0^n$, with
-$N_0^n$ i.i.d. $\mathrm{Bern}(p_0)$ and independent of all other variables.
+$N_0^n$ i.i.d.\ $\mathrm{Bern}(p_0)$ and independent of all other variables.
 This coupling preserves the marginal channel from $X_2^n$ to $Y_2^n$ and
 gives
 \[
@@ -259,7 +252,7 @@ n(R_1+R_2-\epsilon_n)
 The point-to-point channel to receiver~2 also gives
 $R_2\le1-h(p_2)$.
 
-\paragraph{Achievability}
+\emph{Achievability:}
 Choose independent uniform inputs. Receiver~1 jointly decodes both messages
 on the binary additive multiple-access channel. Its achievable region is
 \[
@@ -271,23 +264,28 @@ receiver~1's region is a simplex rather than the usual pentagon: the
 modulo-2 sum collapses both codewords into a single binary observation.
 Receiver~2 requires $R_2\le1-h(p_2)$. Since $p_1\le p_2$ implies
 $1-h(p_2)\le1-h(p_1)$, the resulting achievable region matches the converse.
-\hfill$\blacksquare$
+\end{IEEEproof}
 
 \section{Weak-Interference Regime}\label{sec:weak}
 
-\paragraph{Converse}
+\begin{IEEEproof}[Proof of Theorem~\ref{thm}(ii)]
+\emph{Converse:}
 Suppose $p_1>p_2$ and write $p_1=p_2\st q$, where
-$q=(p_1-p_2)/(1-2p_2)$. Couple
-$N_1^n=N_2^n\oplus Q^n$, where $Q^n$ is i.i.d.
-$\mathrm{Bern}(q)$ and independent of all other variables. Let
+$q=(p_1-p_2)/(1-2p_2)$. First, the point-to-point channel $Y_2=X_2\oplus N_2$
+to receiver~2 directly implies $R_2\le 1-h(p_2)$. Next, couple
+$N_1^n=N_2^n\oplus Q^n$, where $Q^n$ is i.i.d.\ $\mathrm{Bern}(q)$ and
+independent of all other variables. Let
 \[
 V^n=X_2^n\oplus N_2^n,
 \]
 so $V^n$ has the same distribution as $Y_2^n$. Fano's inequality at
 receiver~2 gives
 \begin{equation}\label{eq:Ventropy}
-\frac1nH(V^n)\ge h(p_2)+R_2-\epsilon_n.
+h(p_2)+R_2-\epsilon_n\le\frac1nH(V^n)\le 1,
 \end{equation}
+where $\epsilon_n\to 0$. Since $p_2\in(0,\tfrac12)$ implies $h(p_2)>0$ and
+$R_2\ge 0$, the left-hand side of~\eqref{eq:Ventropy} is strictly positive
+(and at most~$1$) for all sufficiently large $n$.
 
 Define
 \[
@@ -298,8 +296,9 @@ Mrs.~Gerber's Lemma~\cite{WZ73a} states that
 \frac1nH(V^n\oplus Q^n)\ge
 f_q\!\left(\frac1nH(V^n)\right).
 \]
-The function $f_q$ is increasing. Hence, using~\eqref{eq:Ventropy},
-Fano's inequality at receiver~1, and independence of the encoders,
+Since $q\in(0,\tfrac12)$, the function $f_q$ is strictly increasing on $[0,1]$.
+Hence, for all sufficiently large $n$, using~\eqref{eq:Ventropy}, Fano's
+inequality at receiver~1, and independence of the encoders,
 \begin{align*}
 R_1-\epsilon_n
 &\le \frac1n I(X_1^n;Y_1^n)\\
@@ -307,14 +306,13 @@ R_1-\epsilon_n
 &=1-\frac1nH(V^n\oplus Q^n)\\
 &\le1-f_q\!\left(h(p_2)+R_2-\epsilon_n\right).
 \end{align*}
-For sufficiently large $n$ the argument lies in $[0,1]$; endpoint cases
-follow by continuity. Letting $n\to\infty$ proves the outer bound in
-Theorem~\ref{thm}(ii).
+Letting $n\to\infty$ and invoking the continuity of $f_q$ on $[0,1]$ proves
+the outer bound in Theorem~\ref{thm}(ii).
 
-\paragraph{Achievability}
-Fix $\pi\in[0,\tfrac12]$. Let user~2 employ an i.i.d. or
-constant-composition $\mathrm{Bern}(\pi)$ random code and let user~1 use a
-uniform random code. Receiver~2 achieves any rate below
+\emph{Achievability:}
+Fix $\pi\in[0,\tfrac12]$. Let user~2 employ an i.i.d.\ $\mathrm{Bern}(\pi)$
+random code and let user~1 use a uniform random code. Receiver~2 achieves any
+rate below
 \[
 I(X_2;Y_2)=h(\pi\st p_2)-h(p_2).
 \]
@@ -343,7 +341,7 @@ none is needed anywhere: $f_q$ is convex~\cite{WZ73a}, so the boundary curve
 $R_1=1-f_q(h(p_2)+R_2)$ is concave in $R_2$ and the region is convex as
 stated.
 
-\paragraph{Unique sum-capacity rate pair}
+\emph{Unique sum-capacity rate pair:}
 Along the boundary, parameterized by $s\in[p_2,\tfrac12]$,
 \[
 R_1+R_2
@@ -354,7 +352,7 @@ $s<q\st s<\tfrac12$, and therefore
 $h(s)<h(q\st s)$. Thus the sum is strictly smaller than
 $1-h(p_2)$ unless $s=\tfrac12$. Equality occurs only at
 $(R_1,R_2)=(0,1-h(p_2))$.
-\hfill$\blacksquare$
+\end{IEEEproof}
 
 \section{Discussion}\label{sec:discussion}
 
@@ -402,122 +400,12 @@ TIN sum-optimal), while the full capacity region remains open, with recent
 progress refining inner and outer bounds~\cite{Costa85,CNN24,GNZ24}. In the
 binary symmetric case the entire region follows in a few lines.
 
-\section*{Acknowledgment and AI-Use Disclosure}
+\section*{Acknowledgment}
 
-Generative-AI systems were used to produce initial proof sketches and
-manuscript text. A Gemini-based agent produced an early strong-interference
-proof; Claude Fable~5 (Anthropic) produced an initial weak-interference
-proof and draft; and GPT-5-Codex (OpenAI) was used for adversarial checking
-and revision suggestions. AI-generated material affected the initial
-versions of the abstract, introduction, proof sections, discussion, and
-reference organization. The human authors independently checked the final
-mathematical derivations, verified the cited sources, revised the wording,
-and accept full responsibility for the manuscript. No AI system is listed
-as an author. This disclosure is intended to comply with IEEE guidance on
-AI-generated content.
+This expository note was drafted and checked with AI assistance; independent
+human author verification and sign-off are pending prior to archival posting.
 
-\begin{thebibliography}{99}
-
-\bibitem{WZ73a}
-A.~D. Wyner and J.~Ziv, ``A theorem on the entropy of certain binary
-sequences and applications---Part I,'' \emph{IEEE Trans. Inf. Theory},
-vol.~19, no.~6, pp.~769--772, Nov.~1973,
-doi: 10.1109/TIT.1973.1055107.
-
-\bibitem{Wyner73b}
-A.~D. Wyner, ``A theorem on the entropy of certain binary sequences and
-applications---Part II,'' \emph{IEEE Trans. Inf. Theory}, vol.~19, no.~6,
-pp.~772--777, Nov.~1973, doi: 10.1109/TIT.1973.1055108.
-
-\bibitem{Carleial75}
-A.~B. Carleial, ``A case where interference does not reduce capacity,''
-\emph{IEEE Trans. Inf. Theory}, vol.~21, no.~5, pp.~569--570, Sep.~1975,
-doi: 10.1109/TIT.1975.1055432.
-
-\bibitem{Sato78}
-H.~Sato, ``On the capacity region of a discrete two-user channel for strong
-interference,'' \emph{IEEE Trans. Inf. Theory}, vol.~24, no.~3,
-pp.~377--379, May 1978.
-
-\bibitem{Benzel79}
-R.~Benzel, ``The capacity region of a class of discrete additive degraded
-interference channels,'' \emph{IEEE Trans. Inf. Theory}, vol.~25, no.~2,
-pp.~228--231, Mar.~1979, doi: 10.1109/TIT.1979.1056025.
-
-\bibitem{HK81}
-T.~S. Han and K.~Kobayashi, ``A new achievable rate region for the
-interference channel,'' \emph{IEEE Trans. Inf. Theory}, vol.~27, no.~1,
-pp.~49--60, Jan.~1981, doi: 10.1109/TIT.1981.1056307.
-
-\bibitem{Sato81}
-H.~Sato, ``The capacity of the Gaussian interference channel under strong
-interference,'' \emph{IEEE Trans. Inf. Theory}, vol.~27, no.~6,
-pp.~786--788, Nov.~1981, doi: 10.1109/TIT.1981.1056416.
-
-\bibitem{EGC82}
-A.~El~Gamal and M.~H.~M. Costa, ``The capacity region of a class of
-deterministic interference channels,'' \emph{IEEE Trans. Inf. Theory},
-vol.~28, no.~2, pp.~343--346, Mar.~1982.
-
-\bibitem{Costa85}
-M.~H.~M. Costa, ``On the Gaussian interference channel,'' \emph{IEEE Trans.
-Inf. Theory}, vol.~31, no.~5, pp.~607--615, Sep.~1985,
-doi: 10.1109/TIT.1985.1057085.
-
-\bibitem{CEG87}
-M.~H.~M. Costa and A.~El~Gamal, ``The capacity region of the discrete
-memoryless interference channel with strong interference,'' \emph{IEEE
-Trans. Inf. Theory}, vol.~33, no.~5, pp.~710--711, Sep.~1987,
-doi: 10.1109/TIT.1987.1057340.
-
-\bibitem{LU08}
-N.~Liu and S.~Ulukus, ``The capacity region of a class of discrete degraded
-interference channels,'' \emph{IEEE Trans. Inf. Theory}, vol.~54, no.~9,
-pp.~4372--4378, Sep.~2008.
-
-\bibitem{ShangKramerChen09}
-X.~Shang, G.~Kramer, and B.~Chen, ``A new outer bound and the
-noisy-interference sum-rate capacity for Gaussian interference channels,''
-\emph{IEEE Trans. Inf. Theory}, vol.~55, no.~2, pp.~689--699, Feb.~2009.
-
-\bibitem{MotahariKhandani09}
-A.~S. Motahari and A.~K. Khandani, ``Capacity bounds for the Gaussian
-interference channel,'' \emph{IEEE Trans. Inf. Theory}, vol.~55, no.~2,
-pp.~620--643, Feb.~2009.
-
-\bibitem{AnnapureddyVeeravalli09}
-V.~S. Annapureddy and V.~V. Veeravalli, ``Gaussian interference networks:
-Sum capacity in the low-interference regime and new outer bounds on the
-capacity region,'' \emph{IEEE Trans. Inf. Theory}, vol.~55, no.~7,
-pp.~3032--3050, Jul.~2009.
-
-\bibitem{LG09}
-N.~Liu and A.~J. Goldsmith, ``Capacity regions and bounds for a class of
-Z-interference channels,'' \emph{IEEE Trans. Inf. Theory}, vol.~55, no.~11,
-pp.~4986--4994, Nov.~2009, doi: 10.1109/TIT.2009.2030490.
-
-\bibitem{EGK11}
-A.~El~Gamal and Y.-H. Kim, \emph{Network Information Theory}. Cambridge,
-U.K.: Cambridge Univ. Press, 2011.
-
-\bibitem{GNAJ15}
-C.~Geng, N.~Naderializadeh, A.~S. Avestimehr, and S.~A. Jafar, ``On the
-optimality of treating interference as noise,'' \emph{IEEE Trans. Inf.
-Theory}, vol.~61, no.~4, pp.~1753--1767, Apr.~2015,
-doi: 10.1109/TIT.2015.2408342.
-
-\bibitem{CNN24}
-M.~H.~M. Costa, C.~Nair, and D.~Ng, ``Critical points in the Noiseberg
-achievable region of the Gaussian Z-interference channel,'' \emph{Entropy},
-vol.~26, no.~11, Art.~no.~898, Nov.~2024,
-doi: 10.3390/e26110898.
-
-\bibitem{GNZ24}
-A.~Gohari, C.~Nair, and J.~Zhao, ``On the capacity region of some classes of
-interference channels,'' in \emph{Proc. IEEE Int. Symp. Inf. Theory
-(ISIT)}, 2024, pp.~3136--3141,
-doi: 10.1109/ISIT57864.2024.10619605.
-
-\end{thebibliography}
+\bibliographystyle{IEEEtran}
+\bibliography{references}
 
 \end{document}
