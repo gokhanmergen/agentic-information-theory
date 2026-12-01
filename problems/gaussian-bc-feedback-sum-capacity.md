@@ -67,6 +67,18 @@ entry formalizes that question.
 
 - **Ozarow–Leung (1984):** an achievable region and an outer bound for the two-user Gaussian BC
   with feedback. Feedback strictly enlarges the region for independent noises.
+- **Sum-rate window pinned to $O(1/P)$ (2026-12-01, unrefereed; symmetric case, unit noises, $P$ = SNR).**
+  - *Upper bound.* The enhanced-receiver bound (El Gamal's degraded-BC feedback converse, plus the
+    EPI), symmetrised by convexity, gives $C_{\mathrm{FB,sum}} \le \log_2\frac{\sqrt{9+8P}-1}{2}$.
+    This is strictly below cut-set for every $P > 0$. The bound may already be Ozarow–Leung's outer
+    bound, whose text was not available to us.
+  - *Linear feedback.* The best linear-feedback sum rate is $\log_2 t$, where
+    $(t+1)^2(t-1) = 2Pt$.
+  - *The window.* Their difference is below $\log_2 e/(4P)$ for every $P$. So
+    $C_{\mathrm{FB,sum}} = \tfrac12\log_2(2P) - \frac{\log_2 e}{2\sqrt{2P}} + O(1/P)$.
+  - *Low SNR.* Feedback can lower the sum-rate minimum $E_b/N_0$ by at most $1.25$ dB.
+  - Whether feedback helps at all to first order at low SNR is open (conjectured not).
+  - See `attempts/gaussian-bc-feedback-sum-capacity/2026-12-01-claude-opus-5-5-enhanced-receiver-gap.md`.
 - **Elia (2004):** a control-oriented (Bode-integral) linear feedback scheme with a better sum
   rate than Ozarow–Leung.
 - **Ardestanizadeh–Minero–Franceschetti (2012):** an LQG code for $k$ receivers. For
