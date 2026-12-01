@@ -1,5 +1,6 @@
 import InfoTheory.Problems.AmplitudeConstrainedAwgnSupport
 import InfoTheory.Problems.AwgnFeedbackErrorExponent
+import InfoTheory.Problems.AwgnReliabilityLowRate
 import InfoTheory.Problems.BatchCodesOptimalRedundancy
 import InfoTheory.Problems.BinaryDuplicationChannel
 import InfoTheory.Problems.BinaryMultiplierTwoWayChannel
@@ -10,6 +11,7 @@ import InfoTheory.Problems.BroadcastChannelThreeReceivers
 import InfoTheory.Problems.BscReliabilityFunction
 import InfoTheory.Problems.CascadeRateDistortionSideInfo
 import InfoTheory.Problems.CeoProblemGeneral
+import InfoTheory.Problems.CernyConjecture
 import InfoTheory.Problems.ClassicalCapacityAdditivityThreshold
 import InfoTheory.Problems.CodedCachingExactTradeoff
 import InfoTheory.Problems.CognitiveInterferenceChannel
@@ -125,6 +127,7 @@ namespace InfoTheory
 /-- Complete typed list of all cataloged problems and their frozen Lean 4 statements. -/
 def allProblems : List OpenProblem := [
   InfoTheory.Problems.AwgnFeedbackErrorExponent.problem,
+  InfoTheory.Problems.AwgnReliabilityLowRate.problem,
   InfoTheory.Problems.BatchCodesOptimalRedundancy.problem,
   InfoTheory.Problems.BinaryDuplicationChannel.problem,
   InfoTheory.Problems.BinaryMultiplierTwoWayChannel.problem,
@@ -135,6 +138,7 @@ def allProblems : List OpenProblem := [
   InfoTheory.Problems.BscReliabilityFunction.problem,
   InfoTheory.Problems.CascadeRateDistortionSideInfo.problem,
   InfoTheory.Problems.CeoProblemGeneral.problem,
+  InfoTheory.Problems.CernyConjecture.problem,
   InfoTheory.Problems.ClassicalCapacityAdditivityThreshold.problem,
   InfoTheory.Problems.CodedCachingExactTradeoff.problem,
   InfoTheory.Problems.CognitiveInterferenceChannel.problem,

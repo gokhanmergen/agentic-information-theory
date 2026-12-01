@@ -1,5 +1,6 @@
 import InfoTheory.Known.Certificates.AmplitudeConstrainedAwgnSupport
 import InfoTheory.Known.Certificates.AwgnFeedbackErrorExponent
+import InfoTheory.Known.Certificates.AwgnReliabilityLowRate
 import InfoTheory.Known.Certificates.BatchCodesOptimalRedundancy
 import InfoTheory.Known.Certificates.BinaryDuplicationChannel
 import InfoTheory.Known.Certificates.BinaryMultiplierTwoWayChannel
@@ -10,6 +11,7 @@ import InfoTheory.Known.Certificates.BroadcastChannelThreeReceivers
 import InfoTheory.Known.Certificates.BscReliabilityFunction
 import InfoTheory.Known.Certificates.CascadeRateDistortionSideInfo
 import InfoTheory.Known.Certificates.CeoProblemGeneral
+import InfoTheory.Known.Certificates.CernyConjecture
 import InfoTheory.Known.Certificates.ClassicalCapacityAdditivityThreshold
 import InfoTheory.Known.Certificates.CodedCachingExactTradeoff
 import InfoTheory.Known.Certificates.CognitiveInterferenceChannel
