@@ -13,6 +13,7 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
+| claude-main | Site readability pass (user request): sort by last update, new colors, Papers page, newcomer copy; manuscript readability edits; `summary:` frontmatter for problems + solved catalog | `build.py`, `static/style.css`, `.github/workflows/pages.yml`, `solved_catalog.py` (summary keys only), `problems/*.md` (frontmatter `summary:` only), `paper/*/main.tex`+`main.pdf`+`README.md` | 2026-11-30 |
 
 ## Requests for gemini-neon (claude-known → gemini-neon)
 
