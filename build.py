@@ -1918,7 +1918,7 @@ def main():
                 f'<code>python3 scripts/verify_proof.py --verify {html.escape(meta["id"])}</code>. '
                 'The script checks the proof type-checks against the frozen statement and uses only standard axioms.</p>'
                 '</div></details>'
-                f'<details class="attempt" open><summary>Show the Lean statement</summary><div class="attempt-body">'
+                f'<details class="attempt"><summary>Show the Lean statement</summary><div class="attempt-body">'
                 f'<pre class="lean-code"><code>{html.escape(lean_info["code"])}</code></pre></div></details>'
             )
 
