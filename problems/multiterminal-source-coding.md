@@ -51,6 +51,13 @@ for separate distortions — has remained open for nearly fifty years.
 
 ## What is known
 
+- **DSBS low-rate analysis (2026-12-01, unrefereed).**
+  - *Proved.* Every BT point is an explicit functional of two independent posterior-mean laws.
+  - *Proved.* As $D \to \tfrac12$, the BT sum rate is $\tfrac{2}{\ln 2}\,\varepsilon^2/\kappa(\rho)$, with $\max((1+\rho)^2/4, \tfrac12) \le \kappa \le (1+\rho^2)/2$.
+  - *Conditional.* The lower endpoint is attained if one numerically verified inequality holds. In that case BT's low-rate constant is strictly worse than the best converse's (ratio down to $0.854$). So either a better low-rate converse exists, or BT is not tight.
+  - *Also.* A closed-form $n$-letter Mrs. Gerber converse.
+  - See `attempts/multiterminal-source-coding/2026-12-01-claude-opus-5-5-low-rate-constant.md`.
+
 - **Lossless case ($D_1 = D_2 = 0$)**: completely solved by Slepian and Wolf (1973).
 - **One lossless, one lossy ($D_1 = 0$ or $D_2 = 0$)**: Berger–Tung is tight (Berger–Yeung
   1989; Kaspi–Berger 1982).
