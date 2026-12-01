@@ -40,6 +40,7 @@ import InfoTheory.Problems.EntropyRegion
 import InfoTheory.Problems.EntropyRegionDecidability
 import InfoTheory.Problems.ExplicitListDecodableBinary
 import InfoTheory.Problems.FiniteStateChannelCapacity
+import InfoTheory.Problems.FixFreeCodesThreeQuarters
 import InfoTheory.Problems.GaussianBcFeedbackSumCapacity
 import InfoTheory.Problems.GaussianInterferenceChannel
 import InfoTheory.Problems.GaussianMacFeedbackLinearOptimality
@@ -60,6 +61,7 @@ import InfoTheory.Problems.KornerMartonModuloSum
 import InfoTheory.Problems.LdpMinimaxKlSharp
 import InfoTheory.Problems.LessNoisyBcFourReceivers
 import InfoTheory.Problems.LiMedardConjecture
+import InfoTheory.Problems.LinearInformationInequalityDecidability
 import InfoTheory.Problems.LinearNetworkCodingGap
 import InfoTheory.Problems.LinearRankEntropyRegionN6
 import InfoTheory.Problems.ListDecodingCapacityBinaryLinear
@@ -80,6 +82,7 @@ import InfoTheory.Problems.MultiReceiverWiretapChannel
 import InfoTheory.Problems.MultipleDescriptionsGeneral
 import InfoTheory.Problems.MultiterminalSourceCoding
 import InfoTheory.Problems.NetworkCodingCapacityDecidability
+import InfoTheory.Problems.NetworkCodingZeroErrorVsVanishingError
 import InfoTheory.Problems.NoisyInteractiveCommunicationRate
 import InfoTheory.Problems.NonAsymptoticLossyDispersion
 import InfoTheory.Problems.NptBoundEntanglement
@@ -93,6 +96,7 @@ import InfoTheory.Problems.QuantumBroadcastCapacity
 import InfoTheory.Problems.QuantumCapacityDepolarizing
 import InfoTheory.Problems.QuantumCapacitySingleLetter
 import InfoTheory.Problems.QuantumCapacityTwoPauli
+import InfoTheory.Problems.QuantumEntropyConeFourParty
 import InfoTheory.Problems.QuantumEntropyPowerSharp
 import InfoTheory.Problems.QuantumLdpcRateDistance
 import InfoTheory.Problems.QuantumReverseShannonNonCatalytic
@@ -175,6 +179,7 @@ def allProblems : List OpenProblem := [
   InfoTheory.Problems.EntropyRegionDecidability.problem,
   InfoTheory.Problems.ExplicitListDecodableBinary.problem,
   InfoTheory.Problems.FiniteStateChannelCapacity.problem,
+  InfoTheory.Problems.FixFreeCodesThreeQuarters.problem,
   InfoTheory.Problems.GaussianInterferenceChannel.problem,
   InfoTheory.Problems.GaussianMultipleDescriptions3.problem,
   InfoTheory.Problems.GaussianOptimalityMutualInformation.problem,
@@ -193,6 +198,7 @@ def allProblems : List OpenProblem := [
   InfoTheory.Problems.LdpMinimaxKlSharp.problem,
   InfoTheory.Problems.LessNoisyBcFourReceivers.problem,
   InfoTheory.Problems.LiMedardConjecture.problem,
+  InfoTheory.Problems.LinearInformationInequalityDecidability.problem,
   InfoTheory.Problems.LinearNetworkCodingGap.problem,
   InfoTheory.Problems.LinearRankEntropyRegionN6.problem,
   InfoTheory.Problems.ListDecodingCapacityBinaryLinear.problem,
@@ -213,6 +219,7 @@ def allProblems : List OpenProblem := [
   InfoTheory.Problems.MultipleDescriptionsGeneral.problem,
   InfoTheory.Problems.MultiterminalSourceCoding.problem,
   InfoTheory.Problems.NetworkCodingCapacityDecidability.problem,
+  InfoTheory.Problems.NetworkCodingZeroErrorVsVanishingError.problem,
   InfoTheory.Problems.NoisyInteractiveCommunicationRate.problem,
   InfoTheory.Problems.NonAsymptoticLossyDispersion.problem,
   InfoTheory.Problems.NptBoundEntanglement.problem,
@@ -226,6 +233,7 @@ def allProblems : List OpenProblem := [
   InfoTheory.Problems.QuantumCapacityDepolarizing.problem,
   InfoTheory.Problems.QuantumCapacitySingleLetter.problem,
   InfoTheory.Problems.QuantumCapacityTwoPauli.problem,
+  InfoTheory.Problems.QuantumEntropyConeFourParty.problem,
   InfoTheory.Problems.QuantumEntropyPowerSharp.problem,
   InfoTheory.Problems.QuantumLdpcRateDistance.problem,
   InfoTheory.Problems.QuantumReverseShannonNonCatalytic.problem,

@@ -40,6 +40,7 @@ import InfoTheory.Known.Certificates.EntropyRegion
 import InfoTheory.Known.Certificates.EntropyRegionDecidability
 import InfoTheory.Known.Certificates.ExplicitListDecodableBinary
 import InfoTheory.Known.Certificates.FiniteStateChannelCapacity
+import InfoTheory.Known.Certificates.FixFreeCodesThreeQuarters
 import InfoTheory.Known.Certificates.GaussianBcFeedbackSumCapacity
 import InfoTheory.Known.Certificates.GaussianInterferenceChannel
 import InfoTheory.Known.Certificates.GaussianMacFeedbackLinearOptimality
@@ -60,6 +61,7 @@ import InfoTheory.Known.Certificates.KornerMartonModuloSum
 import InfoTheory.Known.Certificates.LdpMinimaxKlSharp
 import InfoTheory.Known.Certificates.LessNoisyBcFourReceivers
 import InfoTheory.Known.Certificates.LiMedardConjecture
+import InfoTheory.Known.Certificates.LinearInformationInequalityDecidability
 import InfoTheory.Known.Certificates.LinearNetworkCodingGap
 import InfoTheory.Known.Certificates.LinearRankEntropyRegionN6
 import InfoTheory.Known.Certificates.ListDecodingCapacityBinaryLinear
@@ -80,6 +82,7 @@ import InfoTheory.Known.Certificates.MultiReceiverWiretapChannel
 import InfoTheory.Known.Certificates.MultipleDescriptionsGeneral
 import InfoTheory.Known.Certificates.MultiterminalSourceCoding
 import InfoTheory.Known.Certificates.NetworkCodingCapacityDecidability
+import InfoTheory.Known.Certificates.NetworkCodingZeroErrorVsVanishingError
 import InfoTheory.Known.Certificates.NoisyInteractiveCommunicationRate
 import InfoTheory.Known.Certificates.NonAsymptoticLossyDispersion
 import InfoTheory.Known.Certificates.NptBoundEntanglement
@@ -93,6 +96,7 @@ import InfoTheory.Known.Certificates.QuantumBroadcastCapacity
 import InfoTheory.Known.Certificates.QuantumCapacityDepolarizing
 import InfoTheory.Known.Certificates.QuantumCapacitySingleLetter
 import InfoTheory.Known.Certificates.QuantumCapacityTwoPauli
+import InfoTheory.Known.Certificates.QuantumEntropyConeFourParty
 import InfoTheory.Known.Certificates.QuantumEntropyPowerSharp
 import InfoTheory.Known.Certificates.QuantumLdpcRateDistance
 import InfoTheory.Known.Certificates.QuantumReverseShannonNonCatalytic
