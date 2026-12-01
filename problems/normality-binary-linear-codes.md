@@ -48,6 +48,10 @@ Graham and Sloane (1985) introduced the norm to improve the direct sum. The dire
   - Minimum distance $d \ge 2R - 1$, in particular all quasi-perfect codes (Hou 1991).
   - The first-order Reed–Muller codes for even $m$ (Graham and Sloane 1985) and $RM(1,7)$ (Hou 1997). Sloane (1987, Problem 5) asked for the odd-$m$ case, which remains open beyond $m = 7$ as far as we found.
   - All but eight of the binary cyclic codes of length at most 64 and redundancy at most 28 (Dougherty and Janwa 1991, by computer). The abstract does not say that the remaining eight are abnormal.
+  - *Computation 2026-12-01 (unrefereed).* **Every** binary cyclic code with $n \le 64$ and $r \le 28$ is normal: 3540 classes under multipliers, including repeated-root lengths. So Dougherty–Janwa's eight leftover codes are normal, provided they lie in this range under the same counting (their paper was not accessible).
+    - The same run also covers 1557 non-cyclic abelian group codes (lengths 25–81, $11 \le r \le 28$).
+    - Elementary lemma: a coordinate that lies on a codeword of weight $\le 3$ is acceptable. Combined with Hou (1991), an abnormal code needs $4 \le d \le 2R-2$.
+    - See `attempts/normality-binary-linear-codes/2026-12-01-claude-opus-5-5-cyclic-and-group-code-norms.md`.
 - **Small parameters.**
   - Length $n \le 8$ (Graham and Sloane 1985, Theorem 12, by computer).
   - $n \le 14$ (Kilby and Sloane 1987, Part II, Theorem 18).
