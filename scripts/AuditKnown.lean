@@ -58,21 +58,30 @@ def main : IO UInt32 := do
   let mods := env.header.moduleNames.filter audited
   let mut nThm := 0
   let mut nBad := 0
+  let mut auditedNames : Array Name := #[]
   let mut collisions : Array (Name × Name) := #[]
   for (n, ci) in env.constants.toList do
     let some m := modName n | continue
     unless audited m do continue
     if ci matches .thmInfo _ then nThm := nThm + 1
-    -- 1. axioms
-    let ((), (_, axs)) := (collect env n).run ({}, #[])
-    let bad := axs.filter (!allowed.contains ·)
-    unless bad.isEmpty do
-      nBad := nBad + 1
-      IO.println s!"BAD AXIOMS {n}: {bad}"
+    auditedNames := auditedNames.push n
     -- 2. Known/Bridge name collisions
     if (`InfoTheory.Known).isPrefixOf n && isUserDecl n then
       let twin := n.replacePrefix `InfoTheory.Known `InfoTheory.Bridge
       if env.contains twin then collisions := collisions.push (n, twin)
+  -- 1. axioms: fast linear-time union DFS (visits each constant in the transitive closure once).
+  -- Since (∀ n, bad(n) = ∅) ↔ (⋃ n, bad(n) = ∅), if the union has no disallowed axioms then
+  -- every audited declaration is clean. Only on failure do we run per-declaration blame.
+  let ((), (_, allAxs)) := (do
+    for n in auditedNames do collect env n).run ({}, #[])
+  let anyBad := allAxs.filter (!allowed.contains ·)
+  unless anyBad.isEmpty do
+    for n in auditedNames do
+      let ((), (_, axs)) := (collect env n).run ({}, #[])
+      let bad := axs.filter (!allowed.contains ·)
+      unless bad.isEmpty do
+        nBad := nBad + 1
+        IO.println s!"BAD AXIOMS {n}: {bad}"
   for (a, b) in collisions do
     IO.println s!"NAME COLLISION {a} vs {b}: delete the Known copy and import the Bridge one"
   -- 3. certificate coverage (statements settled by a certificate are listed separately)
