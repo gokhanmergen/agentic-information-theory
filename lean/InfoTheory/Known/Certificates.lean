@@ -56,6 +56,7 @@ import InfoTheory.Known.Certificates.GrayWynerLossy
 import InfoTheory.Known.Certificates.HypercontractivityRibbonDiscrete
 import InfoTheory.Known.Certificates.IndexCodingLinearNonlinearGap
 import InfoTheory.Known.Certificates.IndexCodingSingleLetter
+import InfoTheory.Known.Certificates.IngletonOddOrderGroups
 import InfoTheory.Known.Certificates.InsertionDeletionChannel
 import InfoTheory.Known.Certificates.InteractiveInfoComplexityCompression
 import InfoTheory.Known.Certificates.IntrinsicVsSecretKeyGap

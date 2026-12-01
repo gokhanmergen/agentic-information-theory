@@ -56,6 +56,7 @@ import InfoTheory.Problems.GrayWynerLossy
 import InfoTheory.Problems.HypercontractivityRibbonDiscrete
 import InfoTheory.Problems.IndexCodingLinearNonlinearGap
 import InfoTheory.Problems.IndexCodingSingleLetter
+import InfoTheory.Problems.IngletonOddOrderGroups
 import InfoTheory.Problems.InsertionDeletionChannel
 import InfoTheory.Problems.InteractiveInfoComplexityCompression
 import InfoTheory.Problems.IntrinsicVsSecretKeyGap
@@ -201,6 +202,7 @@ def allProblems : List OpenProblem := [
   InfoTheory.Problems.HypercontractivityRibbonDiscrete.problem,
   InfoTheory.Problems.IndexCodingLinearNonlinearGap.problem,
   InfoTheory.Problems.IndexCodingSingleLetter.problem,
+  InfoTheory.Problems.IngletonOddOrderGroups.problem,
   InfoTheory.Problems.InsertionDeletionChannel.problem,
   InfoTheory.Problems.InteractiveInfoComplexityCompression.problem,
   InfoTheory.Problems.IntrinsicVsSecretKeyGap.problem,
