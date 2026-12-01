@@ -2,6 +2,8 @@
 
 Manuscript resolving the hypercontractivity-extremality conjecture formalized in `lean/InfoTheory/Problems/SdpiKlVsChisqEquality.lean` (catalog problem `problems/sdpi-kl-vs-chisq-equality.md`).
 
+**Plain-language summary:** Strong data processing constants and hypercontractivity are two ways of measuring how much a noisy channel destroys information, and for the simplest channels both are governed by a single number, the maximal correlation. The paper asks whether a channel whose Kullback–Leibler and chi-squared data processing constants agree in both directions must also have the simplest possible hypercontractivity behaviour, and answers no with an explicit symmetric channel on four letters; it also proves general third- and fourth-order perturbation results explaining why. The counterexample has an elementary proof that was kernel-checked in Lean 4 (the module is stored with the attempt files and is not built by CI), it is the second disproof of this catalog-posed question, and the manuscript is AI-generated and unrefereed; see REVIEW.md for an internal review.
+
 ## Main Results
 
 1. **Theorem 1 (Disproof of `InfoTheory.Problems.SdpiKlVsChisqEquality.Statement`):**

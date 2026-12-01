@@ -1,9 +1,10 @@
 \documentclass[12pt,draftclsnofoot,onecolumn,journal]{IEEEtran}
 \usepackage{amsmath,amssymb}
-\usepackage[hidelinks]{hyperref}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
 \usepackage{booktabs}
 \usepackage{tikz}
 \usetikzlibrary{positioning,arrows.meta,decorations.pathreplacing,calc}
+\setlength{\emergencystretch}{3em}
 
 % IEEEtran theorem environments
 \newtheorem{theorem}{Theorem}
@@ -39,7 +40,7 @@ AI-Use Statement.}}
 \maketitle
 
 \begin{abstract}
-Whether Witsenhausen's zero-error rate $R_0(G) = \inf_{k \ge 1} \frac{1}{k}\log_2 \chi(G^{\boxtimes k})$ and the probabilistic complementary graph entropy $\bar{H}(G, P)$ are subadditive under edge union $F \cup G$ on a common vertex set has remained open since the foundational work of K\"orner, Marton, and Simonyi. Unlike K\"orner's OR-product graph entropy $H(G, P)$, for which $(F \cup G)^{\vee k} = F^{\vee k} \cup G^{\vee k}$ makes subadditivity immediate, the strong product $(F \cup G)^{\boxtimes k}$ strictly contains $F^{\boxtimes k} \cup G^{\boxtimes k}$ for every $k \ge 2$.
+This paper studies whether Witsenhausen's zero-error rate $R_0(G) = \inf_{k \ge 1} \frac{1}{k}\log_2 \chi(G^{\boxtimes k})$ and the probabilistic complementary graph entropy $\bar{H}(G, P)$ are subadditive under edge union $F \cup G$ of two graphs on a common vertex set, i.e., whether $R_0(F \cup G) \le R_0(F) + R_0(G)$; this question has remained open since the foundational work of K\"orner, Marton, and Simonyi. We do not settle it in general: we prove subadditivity for two broad families of graph pairs, prove barriers showing where our coloring method must stop, and isolate a concrete $125$-vertex test case. Unlike K\"orner's OR-product graph entropy $H(G, P)$, for which $(F \cup G)^{\vee k} = F^{\vee k} \cup G^{\vee k}$ makes subadditivity immediate, the strong product $(F \cup G)^{\boxtimes k}$ strictly contains $F^{\boxtimes k} \cup G^{\boxtimes k}$ for every $k \ge 2$.
 
 We develop a complete combinatorial theory of \emph{block-factorized} independent sets and fractional colorings for $(F \cup G)^{\boxtimes K}$ and, more generally, $s$-fold graph unions $(G_1 \cup \dots \cup G_s)^{\boxtimes K}$. First, we prove an exact if-and-only-if characterization: a block-factorized family indexed by coordinate partitions $\mathcal{P}_1, \dots, \mathcal{P}_s$ of $[K]$ is universally independent if and only if its incidence bipartite graph is acyclic (a Berge hyperforest). Second, combining a constructive bipartite forest realization lemma with $S_K$-averaging and Jensen's inequality, we prove a complete \emph{Euler--forest coloring bound}: for all finitely supported probability distributions $\alpha, \beta$ on $\mathbb{Z}_{\ge 1}$ satisfying $\sum_{m} \alpha_m/m + \sum_{\ell} \beta_\ell/\ell \ge 1$,
 \[
@@ -81,6 +82,12 @@ R_0(F \cup G) \;\le\; R_0(F) + R_0(G)
 hold for all finite simple graphs $F, G$ on a common vertex set $V$---remains open~\cite{KornerMarton88,Marton93,Simonyi95,KornerOrlitsky98}.
 
 Prior to this work,~\eqref{eq:r0-subadd} was known in only two narrow regimes: (i) the complementary case $G = \overline{F}$ ($F \cup \overline{F} = K_n$), which follows from Lov\'asz's sandwich inequality $\vartheta(F)\vartheta(\overline{F}) \ge n$~\cite{Lovasz79}, and (ii) pairs where \emph{both} $F$ and $G$ satisfy $R_0 = \log_2 \chi_f$ (such as perfect graphs), since $\chi_f(F \cup G) \le \chi_f(F)\chi_f(G)$. Note that recent progress on complementary graph entropy by Charpenay, Le Treust, and Roumy~\cite{CLR24} addresses additivity under the \emph{AND product} and \emph{disjoint union} (connecting to the asymptotic spectrum duality of Zuiddam~\cite{Zuiddam19} and Wigderson--Zuiddam~\cite{WigdersonZuiddam23}), which is orthogonal to the edge-union question~\eqref{eq:r0-subadd}.
+
+\paragraph*{Overview in plain terms}
+A confusability graph $G$ joins two source symbols when the decoder's side information may fail to tell them apart, and $R_0(G)$ is the minimum number of bits per symbol that a fixed-length code needs to describe long blocks of source symbols to that decoder with zero error. If the confusions come from two sources $F$ and $G$, it is natural to expect that describing the combined confusions costs no more than describing each separately, i.e.\ $R_0(F\cup G)\le R_0(F)+R_0(G)$. For K\"orner's graph entropy this is easy because the relevant graph product splits over unions; for $R_0$ it does not, since a pair of long blocks can be confused through $F$ in one position and through $G$ in another. Our approach is to build colorings of long blocks by splitting the positions into small groups, coloring some groups using $F$ and others using $G$; we show this works for all graph pairs exactly when the grouping pattern has no cycles (a ``forest''), derive the resulting bounds, and show where such forest constructions provably run out of power.
+
+\paragraph*{Notation at a glance}
+For a graph $H$: $\alpha(H)$ is its independence number, $\chi(H)$ its chromatic number, $\chi_f(H)$ its fractional chromatic number, $\vartheta(H)$ its Lov\'asz theta function, $\minrk_{\mathbb{F}}(H)$ its Haemers minrank over a field $\mathbb{F}$, $\overline{H}$ its complement, and $\Theta(H)$ its Shannon capacity. $G\boxtimes H$ is the strong (AND) product and $G^{\boxtimes k}$ the $k$-fold strong power; $G\OR H$ is the co-normal (OR) product and $G^{\vee k}$ the $k$-fold OR power. $\chi_\infty(G)=2^{R_0(G)}$ is the asymptotic chromatic number, $r_m(H)=\frac1m\log_2\chi_f(H^{\boxtimes m})$ is the $m$-block fractional rate, $H(G,P)$ is K\"orner's graph entropy, and $\bar H(G,P)$ is the complementary graph entropy. $C_5$ is the $5$-cycle, $P_q$ the Paley graph on $q$ vertices, and $\Cay(\mathbb{Z}_n,S)$ the Cayley graph of $\mathbb{Z}_n$ with connection set $S$. Precise definitions are given in Section~\ref{sec:prelim}.
 
 \subsection{Overview of Contributions}
 
@@ -125,6 +132,9 @@ For the $s$-fold OR-power $C_5^{\vee s}$ ($s \ge 2$), every $s$-partite Berge-hy
 \end{enumerate}
 
 All finite computational checks (exact $\alpha(P_q)$ for $q \le 101$, exact $\alpha(F^{\boxtimes 2}) = 5$ for $F = \Cay(\mathbb{Z}_{13}, H_1 \cup H_2)$, staggered-code verification, and $C_5^{\vee 3}$ local optimality) are reproducible via a self-contained Python script in the public repository.
+
+\paragraph*{Organization of the paper}
+Each item above names the section where it is proved. In order: Section~\ref{sec:prelim} collects definitions and the classical $\vartheta$/minrank barriers; Section~\ref{sec:forest-char} characterizes block-factorized independence; Section~\ref{sec:euler-forest} proves the Euler--forest bound; Section~\ref{sec:corollaries} derives the new subadditive families and the caterpillar separation; Section~\ref{sec:exact-powers} computes the independence numbers of powers of $C_5\OR C_5$; Section~\ref{sec:c5-barrier} proves the forest ceiling for $C_5^{\vee s}$; and Section~\ref{sec:discussion} states the remaining open problem.
 
 \section{Preliminaries and Classical Spectral/Algebraic Barriers}\label{sec:prelim}
 
@@ -497,6 +507,7 @@ The nontrivial eigenvalues of $A_{\overline{F}}$ are the three Gaussian periods 
 \centering
 \caption{Comparison of Euler--forest upper bounds on $R_0(F \OR C_5)$ for $F = \Cay(\mathbb{Z}_{13}, H_1 \cup H_2)$.}
 \label{tab:caterpillar}
+\setlength{\tabcolsep}{4pt}
 \begin{tabular}{llcc}
 \toprule
 \textbf{Bound type} & \textbf{Forest distributions $(\alpha, \beta)$} & \textbf{Upper bound on $R_0(F \OR C_5)$} & \textbf{Implied $\Theta(F \OR C_5) \ge$} \\

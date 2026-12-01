@@ -4,7 +4,8 @@
 \usepackage{booktabs}
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.18}
-\usepackage[hidelinks]{hyperref}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
+\setlength{\emergencystretch}{3em}
 
 % IEEEtran native theorem styling
 \newtheorem{theorem}{Theorem}
@@ -57,7 +58,16 @@ Contribution and AI-Use Statement.}}
 \maketitle
 
 \begin{abstract}
-In point-to-point lossy compression of a discrete memoryless source, Ingber and
+This paper studies the second-order (``dispersion'') term in the minimum
+rate of discrete Wyner--Ziv coding, i.e., lossy source coding with side
+information at the decoder, and disproves a conjectured piecewise-Gaussian
+form for that term. We construct an explicit $4\times 3\times 3$ source for
+which, at excess-distortion probability $\varepsilon=\tfrac12$, the optimal
+rate lies $\Omega(n^{-1/2})$ below the Wyner--Ziv rate, whereas the
+conjecture predicts a vanishing second-order term; the proof avoids the
+central limit theorem (CLT) and is kernel-verified in Lean~4.
+
+\emph{Background and details.} In point-to-point lossy compression of a discrete memoryless source, Ingber and
 Kochman and Kostina and Verd\'u established the normal approximation
 $R(n,D,\varepsilon)=R(D)+\sqrt{V(D)/n}\,\Phi^{-1}(1-\varepsilon)+o(n^{-1/2})$.
 For lossy source coding with decoder side information (Wyner--Ziv coding),
@@ -157,6 +167,25 @@ that for every $\varepsilon\in(0,1)$,
 In particular,~\eqref{eq:conjecture} predicts that at $\varepsilon=\tfrac12$,
 the second-order coding rate must vanish identically:
 $\lim_{n\to\infty}\sqrt{n}\bigl(\RWZ(n,D,\tfrac12)-\RWZ(D)\bigr)=0$.
+
+\paragraph*{Overview in plain terms}
+At blocklength $n$, the best achievable rate typically exceeds the asymptotic
+limit $\RWZ(D)$ by a correction of order $1/\sqrt{n}$, and for many problems
+this correction is a Gaussian quantile $\sqrt{V}\,\Phi^{-1}(1-\varepsilon)$,
+which vanishes at $\varepsilon=\tfrac12$. We show that this fails for
+Wyner--Ziv coding. The key observation is that the encoder sees the source
+sequence before choosing how to encode it: on ``lucky'' source sequences it
+can use a cautious, low-variance coding mode, and on ``unlucky'' ones a
+risky, high-variance mode that sometimes succeeds thanks to favorable side
+information. Choosing the mode adaptively raises the success probability
+above $\tfrac12$ at rate $\RWZ(D)$, so the rate can be lowered by a constant
+times $1/\sqrt{n}$ while keeping the error probability at most $\tfrac12$.
+We build an explicit source with two such modes, prove the gain with
+elementary inequalities only (Chebyshev's inequality and a fourth-moment
+Paley--Zygmund bound in place of the CLT), and machine-check the argument in
+Lean~4. Throughout, $\Phi$ is the standard normal cumulative distribution
+function, $\varepsilon$ is the allowed excess-distortion probability, and
+``Mode~A/Mode~B'' refer to the two coding modes of Section~\ref{subsec:intuition}.
 
 \subsection{Literature Context and Precise Scope of Our Contribution}\label{subsec:related}
 
@@ -463,6 +492,7 @@ reaching $-0.06240$ at $\varepsilon=\tfrac12$.}
 \label{fig:mechanism}
 \end{figure}
 
+\paragraph*{Organization of the paper}
 The remainder of the paper is organized as follows. Section~\ref{sec:defs}
 states the formal definitions and specifies the $4\times 3\times 3$ source
 family. Section~\ref{sec:single-letter} proves the exact single-letter
@@ -1267,7 +1297,7 @@ In the SHA-256-locked catalog module
 \begin{center}\small\nolinkurl{lean/InfoTheory/Problems/NonAsymptoticLossyDispersion.lean}\end{center}
 the piecewise-Gaussian dispersion conjecture~\eqref{eq:conjecture} is
 formalized verbatim as:
-\begin{quote}\small\ttfamily
+\begin{quote}\footnotesize\ttfamily
 def Statement : Prop :=\\
 \hspace*{1em}$\forall$ (kX kY kXh : $\N$), 0 < kX $\to$ 0 < kY $\to$ 0 < kXh $\to$\\
 \hspace*{2em}$\forall$ (P : ProbDist (Fin kX $\times$ Fin kY)) (d : Distortion (Fin kX) (Fin kXh)) (D : $\R$),\\

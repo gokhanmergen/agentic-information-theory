@@ -3,7 +3,7 @@
 \usepackage{booktabs}
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.18}
-\usepackage[hidelinks]{hyperref}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
 
 % IEEEtran native theorem styling
 \newtheorem{theorem}{Theorem}
@@ -45,6 +45,8 @@ generalization, and manuscript draft were generated with an AI system
 authors are responsible for the content. See the Contribution and AI-Use
 Statement.}}
 
+\emergencystretch=2em
+
 \begin{document}
 
 \markboth{Finite-Blocklength Non-Attainment for Exact Common Information}%
@@ -53,10 +55,20 @@ Statement.}}
 \maketitle
 
 \begin{abstract}
-For a finite-alphabet bipartite source $(X,Y)\sim P_{XY}$, let
-$G_1(X;Y):=\inf_{X-W-Y}H(W)$ be the one-shot exact common information and
-$G(X;Y):=\inf_{n\ge1}\frac{1}{n}G_1(X^n;Y^n)$ be the asymptotic exact common
-information of Kumar, Li, and El~Gamal. While $G_1(X;Y)>G(X;Y)$ is known to
+This paper asks whether the exact common information of a correlated pair $(X,Y)$---the minimum
+asymptotic rate of shared random bits that two non-communicating parties need in order to
+generate independent copies of $(X,Y)$ exactly---is always attained at some finite blocklength.
+We answer this question completely for the symmetric binary erasure source $\SBES(e)$: the
+infimum over blocklengths is attained at $n=1$ when $e\in[0,\tfrac12]\cup\{1\}$, and at no finite
+blocklength when $e\in(\tfrac12,1)$, so finite-blocklength attainment fails in general.
+
+In more detail, for a finite-alphabet bipartite source $(X,Y)\sim P_{XY}$, let
+\[
+G_1(X;Y):=\inf_{X-W-Y}H(W)\quad\text{and}\quad
+G(X;Y):=\inf_{n\ge1}\frac{1}{n}G_1(X^n;Y^n)
+\]
+be the one-shot exact common information and the asymptotic exact common
+information of Kumar, Li, and El~Gamal, respectively. While $G_1(X;Y)>G(X;Y)$ is known to
 occur at blocklength $n=1$ for the symmetric binary erasure source
 $\SBES(e)$ with erasure probability $e>\tfrac12$, it has remained natural to
 ask whether the infimum defining $G(X;Y)$ is always attained at some finite
@@ -83,6 +95,8 @@ SHA-256-locked statement using only the three standard Lean axioms.
 \end{abstract}
 
 \IEEEpeerreviewmaketitle
+
+\tableofcontents
 
 \section{Introduction}\label{sec:intro}
 
@@ -131,6 +145,16 @@ $G(X;Y)=\frac{1}{n}G_1(X^n;Y^n)$?
 computable single-letter characterization for arbitrary finite-alphabet
 sources?
 \end{enumerate}
+
+\paragraph*{In plain terms}
+The quantity $\frac1nG_1(X^n;Y^n)$ is the smallest per-symbol entropy of a shared random
+variable $W$ from which the two parties, each using only $W$ and private randomness, can
+generate a block of $n$ symbol pairs with exactly the right joint law; $G(X;Y)$ is the smallest
+such value over all block lengths. Question~1 asks whether some finite block length is already optimal, or whether one
+must let the blocks grow without bound. For the symmetric binary erasure source we show that the
+answer depends on the erasure probability~$e$: for $e\le\tfrac12$ (and trivially for $e=1$),
+handling one symbol pair at a time is already optimal, while for $\tfrac12<e<1$ every finite
+block length is strictly suboptimal, although the excess rate is at most $O((\log n)/n)$.
 
 \subsection{Related Work and Scope of Our Contribution}\label{subsec:related}
 
@@ -295,8 +319,8 @@ Theorem~\ref{thm:dichotomy} across $e\in[0,1]$.
 % Mark e = 3/4 Lean witness
 \addplot[only marks,mark=*,mark size=2.6pt,red!80!black,forget plot]
   coordinates {(0.75, 0.811278)};
-\node[anchor=south west,font=\footnotesize,align=left]
-  at (axis cs:0.755,0.83) {Lean~4 witness\\$e=\tfrac34,\;h(\tfrac34)\approx 0.811$};
+\node[anchor=north east,font=\scriptsize,align=right,inner sep=1pt]
+  at (axis cs:0.745,0.765) {Lean~4 witness\\$e=\tfrac34,\;h(\tfrac34)\approx 0.811$};
 
 % Regime annotations
 \node[font=\footnotesize\bfseries,blue!70!black]
@@ -321,7 +345,33 @@ Section~\ref{sec:lower} proves the strict finite-$n$ lower bound for every
 $e\in(\tfrac12,1)$. Section~\ref{sec:upper} presents the elementary
 shell-covering achievability proof. Section~\ref{sec:lean} documents the
 kernel-verified Lean~4 formalization, and Section~\ref{sec:discussion}
-discusses open questions.
+discusses open questions. Table~\ref{tab:notation} collects the main notation.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Main Notation}
+\label{tab:notation}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Symbol} & \textbf{Meaning}\\
+\midrule
+$e\in[0,1]$ & erasure probability\\
+$\erase$ & erasure symbol (sans-serif, distinct from $e$)\\
+$P_e=\SBES(e)$ & joint law of $(X,Y)$ on $\{0,1\}\times\{0,1,\erase\}$, see~\eqref{eq:sbes-def}\\
+$h(u)$ & binary entropy function in bits\\
+$C_W(X;Y)$ & Wyner's common information, see~\eqref{eq:wyner}\\
+$G_1(X;Y)$ & one-shot exact common information, see~\eqref{eq:one-shot-ci}\\
+$G(X;Y)$ & (asymptotic) exact common information, see~\eqref{eq:exact-ci}\\
+$\Gfin$, $\Gcnt$ & $G_1$ over finite / countable auxiliary alphabets, see~\eqref{eq:g1-fin}--\eqref{eq:g1-cnt}\\
+$X-W-Y$ & Markov chain $X\perp Y\mid W$; with $(X,Y)\sim P$, a \emph{coupling} (Section~\ref{sec:prelim})\\
+$y_x$, $y_\erase$ & unerased copy of $x\in\{0,1\}^n$; all-erasure string $\erase^n$, see~\eqref{eq:p0-pe}\\
+$\Delta_1$, $\Delta_2$ & $n-H(X^n,Y^n\mid W)$ and $H(W\mid X^n,Y^n)$, see~\eqref{eq:identity}\\
+$c(n,e)$ & explicit finite-$n$ gap constant, see~\eqref{eq:gap-params}--\eqref{eq:gap-c}\\
+$S_k$ & shell of pairs with exactly $k$ unerased positions (Section~\ref{sec:upper})\\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \section{Definitions and Preliminaries}\label{sec:prelim}
 
@@ -810,7 +860,8 @@ N(x,y):=\bigl|\{j\in\{1,\dots,M_k\}:(x,y)\in A_{w_j}\times B_{w_j}\}\bigr|
 
 \begin{IEEEproof}
 Draw $W_1,\dots,W_{M_k}\stackrel{\mathrm{i.i.d.}}{\sim}\Unif(\cW_k)$, and set
-$t:=\delta/2\in(0,\tfrac14]$. Since $e^{-t}\ge 1-t\ge\tfrac34>0$, we have
+$t:=\delta/2\in(0,\tfrac14]$. (In this proof only, $e$ denotes Euler's number, not the erasure
+probability.) Since $e^{-t}\ge 1-t\ge\tfrac34>0$, we have
 $e^t\le(1-t)^{-1}$ and hence
 \[
 e^t-1-t(1+\delta)
@@ -865,11 +916,16 @@ P_{W_k}(x,y) &:= r(x,y) := \frac{1}{|S_k|}\left(1-\frac{N(x,y)}{(1+\delta)M_k p_
 \end{align*}
 By Lemma~\ref{lem:mgf-cover}, $r(x,y)\ge0$ for all $(x,y)\in S_k$. By double
 counting and~\eqref{eq:pk},
-$\sum_{(x,y)\in S_k}N(x,y)=\sum_{j=1}^{M_k}|A_{w_j}||B_{w_j}|=M_k p_k |S_k|$,
+\[
+\sum_{(x,y)\in S_k}N(x,y)=\sum_{j=1}^{M_k}|A_{w_j}||B_{w_j}|=M_k p_k |S_k|,
+\]
 so $\sum_{(x,y)\in S_k}r(x,y)=1-\frac{1}{1+\delta}=\frac{\delta}{1+\delta}$
 and $P_{W_k}$ is a valid pmf. Set the local kernels to
-$P_{X^n\mid W_k=j}=\Unif(A_{w_j})$, $P_{Y^n\mid W_k=j}=\Unif(B_{w_j})$ for
-$j\in[M_k]$, and point masses $\delta_x,\delta_y$ for $(x,y)\in S_k$. Then
+\[
+P_{X^n\mid W_k=j}=\Unif(A_{w_j}),\qquad P_{Y^n\mid W_k=j}=\Unif(B_{w_j})
+\qquad(j\in[M_k]),
+\]
+and to point masses $\delta_x,\delta_y$ for $(x,y)\in S_k$. Then
 $X^n\perp Y^n\mid W_k$, and for every $(x,y)\in S_k$, using~\eqref{eq:pk},
 \[
 \sum_{j=1}^{M_k}\frac{1}{(1+\delta)M_k}

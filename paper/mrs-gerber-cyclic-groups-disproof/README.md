@@ -2,6 +2,8 @@
 
 This directory contains a self-contained *IEEE Transactions on Information Theory* manuscript disproving the Generalized Mrs. Gerber's Lemma Conjecture for general cyclic groups (`problems/mrs-gerber-general.md`, formalized in `lean/InfoTheory/Problems/MrsGerberGeneral.lean`). Theorem 1 (the explicit $\mathbb{Z}/6\mathbb{Z}$ disproof) is **formally machine-verified in Lean 4 + Mathlib** (`lean/InfoTheory/Solutions/MrsGerberGeneral.lean`, 2,008 lines).
 
+**Plain-language summary:** Mrs. Gerber's Lemma describes how little the randomness (entropy) of a sum of two independent random quantities can be, given how random each one is, and a 2014 conjecture of Jog and Anantharam predicted that this trade-off is always convex on any finite abelian group. This paper shows the conjecture is false on cyclic groups such as the integers mod 6, 10, 12 and 15, because these groups contain two subgroups, neither inside the other, that offer competing ways to keep the sum's entropy low. The mod-6 counterexample is proved by hand and also checked by the Lean 4 proof assistant; the general result for other composite cyclic groups is a hand proof that has not been machine-checked or peer reviewed, and the plotted numerical profiles are illustrations only. The case of prime-power cyclic groups such as the integers mod 3 remains open.
+
 ## Main Results
 
 1. **Theorem 1 (Elementary Analytic & Lean 4-Verified Disproof on $\mathbb{Z}/6\mathbb{Z}$):** A completely self-contained, zero-computer-assistance proof that at $v = \log_2 3 - \frac{1}{100}$, $u_1 = 1$, $u_2 = \log_2 3$, and $\lambda = \frac{1/100}{\log_2 3 - 1}$,
@@ -14,7 +16,7 @@ This directory contains a self-contained *IEEE Transactions on Information Theor
 
 ## Files
 
-- `main.tex`: Publication-grade IEEEtran manuscript with complete proofs, TikZ/pgfplots phase-transition figure, composite-group comparison table, and Lean 4 formalization & correspondence section (Section VI, Table II).
+- `main.tex`: Publication-grade IEEEtran manuscript with complete proofs, TikZ/pgfplots phase-transition figure, composite-group comparison table, and Lean 4 formalization & correspondence section (Section VI, Table III), notation table (Table I), and table of contents.
 - `references.bib`: Verified BibTeX bibliography (including Lean 4 and Mathlib references).
 - `main.pdf`: Compiled PDF output.
 
@@ -23,7 +25,7 @@ This directory contains a self-contained *IEEE Transactions on Information Theor
 Compile the manuscript:
 ```bash
 cd paper/mrs-gerber-cyclic-groups-disproof
-/opt/homebrew/bin/tectonic main.tex
+tectonic -X compile main.tex
 ```
 
 Certify the Lean 4 formal disproof (kernel replay at `trustLevel := 0` + frozen-statement hash check):

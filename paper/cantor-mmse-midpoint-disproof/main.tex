@@ -2,11 +2,11 @@
 
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs}
-\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
 \usepackage{tikz}
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.18}
-\usepackage{xcolor}
 
 % IEEEtran's native theorem styling: italic head, colon, roman body.
 \newtheorem{theorem}{Theorem}
@@ -42,6 +42,9 @@
   upgrades performed independently; the human authors are responsible for all
   content. See the Contribution and AI-Use Statement.}}
 
+% Allow a little extra inter-word stretch to avoid lines running into the margin.
+\setlength{\emergencystretch}{2em}
+
 \begin{document}
 
 \markboth{Disproof of the Wu--Verd\'u Midpoint Conjecture and Matrix-SNR Single-Crossing}%
@@ -50,25 +53,31 @@
 \maketitle
 
 \begin{abstract}
-In their foundational study of MMSE dimension, Wu and Verd\'u (2011) showed that
-the high-SNR product $\gamma\,\mmse(X,\gamma)$ of the middle-thirds Cantor
-distribution $C_3$ does not converge to R\'enyi's information dimension
-$d_R(C_3)=\frac{\ln 2}{\ln 3}$, but instead oscillates log-periodically between
-lower and upper MMSE dimensions $\underline{D}(C_3)\approx 0.621102$ and
+This paper studies the midpoint conjecture of Wu and Verd\'u (2011) for
+estimation in Gaussian noise: that the R\'enyi information dimension $d_R(X)$ of
+a random variable equals the average $\tfrac{1}{2}(\underline{D}(X)+\overline{D}(X))$
+of its lower and upper minimum mean-square error (MMSE) dimensions, i.e., of the
+$\liminf$ and $\limsup$ of $\gamma\,\mmse(X,\gamma)$ as the signal-to-noise
+ratio (SNR) $\gamma\to\infty$. We disprove this midpoint conjecture both purely
+analytically across the family of $M$-ary Cantor distributions $C_M$ and with
+validated interval arithmetic for the classical middle-thirds Cantor
+distribution $C_3$ itself.
+In their foundational study of MMSE dimension, Wu and Verd\'u showed that
+the high-SNR product $\gamma\,\mmse(X,\gamma)$ of $C_3$ does not converge to
+$d_R(C_3)=\ln 2/\ln 3$, but instead oscillates log-periodically between
+$\underline{D}(C_3)\approx 0.621102$ and
 $\overline{D}(C_3)\approx 0.640861$. Based on these six-digit estimates and
 further numerical evidence, they noted that it is tempting to conjecture that
-under Gaussian noise, $d_R(X) = \frac{1}{2}(\underline{D}(X)+\overline{D}(X))$.
-We disprove this midpoint conjecture both purely analytically across the family
-of $M$-ary Cantor distributions $C_M$ and with validated interval arithmetic for
-the classical middle-thirds Cantor distribution $C_3$ itself.
+under Gaussian noise, $d_R(X) = \tfrac{1}{2}(\underline{D}(X)+\overline{D}(X))$.
 
 First, we establish uniform convergence to the log-periodic limit $\Phi_M$ with
-explicit super-exponential upper-cluster and fine-tail truncation bounds. Using
-the elementary bound $\mmse(\mathrm{Rad},s) = e^{-s/2}\E[\sech(\sqrt{s}Z)]
-\ge e^{-s/2}/\sqrt{1+s}$, we prove purely analytically that
+explicit super-exponential upper-cluster and fine-tail truncation bounds.
+For a Rademacher variable $\mathrm{Rad}$ we use the elementary bound
+$\mmse(\mathrm{Rad},s) = e^{-s/2}\E[\sech(\sqrt{s}Z)]
+\ge e^{-s/2}/\sqrt{1+s}$ to prove purely analytically that
 $c_* \le \overline{D}(C_M) \le c_* + O((\ln M)^3/M^2)$, where
-$c_* := \sup_{s>0} s\,\mmse(\mathrm{Rad},s) \ge \sqrt{2}\,e^{-1/\sqrt{2}}/\sqrt{1+\sqrt{2}}
-\approx 0.448781$, while $\underline{D}(C_M) = O((\ln M)/M^2) \to 0$.
+$c_* := \sup_{s>0} s\,\mmse(\mathrm{Rad},s)$ satisfies
+$c_* \ge \sqrt{2}\,e^{-1/\sqrt{2}}/\sqrt{1+\sqrt{2}} \approx 0.448781$, while $\underline{D}(C_M) = O((\ln M)/M^2) \to 0$.
 Hence $\underline{D}(C_M) < d_R(C_M) < \overline{D}(C_M)$ for all
 $M \ge 5$, and $\frac{1}{2}(\underline{D}(C_M)+\overline{D}(C_M)) > d_R(C_M)$
 for all $M \ge 22$ via the closed-form bound (and all $M \ge 19$ using
@@ -110,13 +119,16 @@ arithmetic.
 
 \IEEEpeerreviewmaketitle
 
+{\small\setcounter{tocdepth}{2}\tableofcontents}
+
 % ==============================================================================
 \section{Introduction}
 \label{sec:intro}
 
 \IEEEPARstart{T}{he} I-MMSE relationship of Guo, Shamai, and Verd\'u~\cite{GuoShamaiVerdu05}
 connects the mutual information of a scalar additive white Gaussian noise
-(AWGN) channel $Y = \sqrt{\gamma} X + Z$, $Z \sim \mathcal{N}(0,1)$ independent
+(AWGN) channel $Y = \sqrt{\gamma} X + Z$, with signal-to-noise ratio (SNR)
+$\gamma > 0$ and $Z \sim \mathcal{N}(0,1)$ independent
 of $X$, to its minimum mean-square error (MMSE)
 $\mmse(X,\gamma) := \E[(X - \E[X \mid \sqrt{\gamma}X + Z])^2]$ via
 \begin{equation}\label{eq:immse}
@@ -162,6 +174,23 @@ $\frac{1}{2}(0.621102 + 0.640861) = 0.6309815$ lies within $5.2\times 10^{-5}$
 of $\log_3 2$, close enough to suggest an underlying symmetry of Gaussian
 denoising. To our knowledge, this midpoint conjecture has remained unresolved
 since 2011.
+
+\paragraph*{Overview in plain terms}
+Suppose one observes a random quantity $X$ through Gaussian noise and estimates
+it as well as possible. As the noise vanishes, the estimation error times the
+SNR measures how ``spread out'' $X$ is, and its long-run logarithmic average
+equals R\'enyi's information dimension (a fractal notion of dimension)
+whenever the latter exists. For fractal
+inputs such as Cantor distributions this quantity keeps oscillating instead of
+settling down, and Wu and Verd\'u asked whether the information dimension
+always sits exactly halfway between the bottom and the top of the oscillation.
+We show that it does not: for Cantor distributions built from a large base
+$M$ the oscillation is lopsided, so the midpoint lies strictly above the information
+dimension, and for the classical middle-thirds Cantor set we certify the
+(small) discrepancy rigorously with computer-verified interval arithmetic.
+Along the way we give a self-contained proof of a matrix version of the
+\emph{single-crossing property}, a monotonicity fact about MMSE that our
+certificate needs only in its scalar form.
 
 A closely related pillar of the I-MMSE framework is the \emph{single-crossing
 property}. In the scalar case ($d=1$), Guo, Wu, Shamai, and
@@ -306,6 +335,29 @@ $\frac{1}{2}(\underline{D}(C_M)+\overline{D}(C_M)) - d_R(C_M)$ is not even
 sign-definite: it is positive at $M \in \{3,4\}$, negative at
 $M \in \{5,6,7,8\}$, and strictly positive for all $M \ge 9$.
 
+\paragraph*{Organization}
+Section~\ref{sec:truncation} establishes the log-periodic limit $\Phi_M$ and
+the explicit truncation bounds (Proposition~\ref{prop:truncation}) on which
+all later arguments rest. Section~\ref{sec:analytic} proves the elementary
+Rademacher bound and Theorem~\ref{thm:analytic-cantor}.
+Section~\ref{sec:matrix-sc} proves the matrix-SNR single-crossing
+Theorem~\ref{thm:matrix-sc} and derives its scalar interval corollary.
+Section~\ref{sec:c3} carries out the validated interval-arithmetic
+certification of Theorem~\ref{thm:c3-cert} and reports the high-precision
+values, Fourier spectrum, and the behavior of the midpoint discrepancy
+across $M$. Section~\ref{sec:discussion} discusses open questions.
+
+\paragraph*{Notation}
+Logarithms $\ln$ are natural; $\mmse(X,\gamma)$ is the MMSE of $X$ from
+$\sqrt{\gamma}X+Z$; $\underline{D}$, $\overline{D}$, and $d_R$ are the lower
+and upper MMSE dimensions and the R\'enyi information dimension
+of~\eqref{eq:mmse-dim-def} and~\eqref{eq:sandwich}; $C_M$ is the $M$-ary
+Cantor variable of~\eqref{eq:CM-def}; $\Phi_M$ is its log-periodic
+high-SNR profile (Proposition~\ref{prop:truncation}); $R$ (or
+$\mathrm{Rad}$) is a Rademacher variable and $c_*$ is defined
+in~\eqref{eq:cstar}; $\Emat_X(S)$ is the MMSE covariance matrix at matrix SNR
+$S$; and $A \preceq B$ denotes the Loewner (positive-semidefinite) order.
+
 % ==============================================================================
 \section{Log-Periodic Scaling and Certified Truncation Bounds for $C_M$}
 \label{sec:truncation}
@@ -337,8 +389,8 @@ Let $M \ge 3$ and $Z \sim \mathcal{N}(0,1)$.
     \end{align}
     Moreover, $\Phi_M^{(m)}(\gamma_0)$ is nondecreasing in $m$ and bounded above
     by $1$, so $\Phi_M(\gamma_0) := \lim_{m\to\infty}\Phi_M^{(m)}(\gamma_0)$
-    exists on $(0,\infty)$, is continuous and $(2\ln M)$-log-periodic
-    ($\Phi_M(M^2\gamma_0) = \Phi_M(\gamma_0)$), is the uniform limit of
+    exists on $(0,\infty)$, is continuous and $(2\ln M)$-log-periodic,
+    i.e., $\Phi_M(M^2\gamma_0) = \Phi_M(\gamma_0)$, is the uniform limit of
     $(M^{2k}\gamma_0)\mmse(C_M, M^{2k}\gamma_0)$ on $[1, M^2]$ as $k\to\infty$,
     and obeys
     \begin{equation}\label{eq:log-avg}

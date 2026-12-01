@@ -4,6 +4,8 @@ This directory contains the LaTeX manuscript, verified BibTeX references, and co
 
 > **Refuting Piecewise-Gaussian Second-Order Dispersion for Discrete Wyner–Ziv Coding: An Elementary CLT-Free Counterexample and Kernel-Verified Lean 4 Disproof**
 
+**Plain-language summary:** For long blocks, the best compression rate is usually its asymptotic limit plus a bell-curve correction of order one over the square root of the blocklength, and a conjecture predicted the same form for lossy compression when the decoder has side information (Wyner–Ziv coding), so that the correction would vanish when a 50% chance of failure is allowed. The paper gives an explicit small source where it does not vanish: an encoder that looks at the source sequence and switches between a cautious and a risky coding mode beats the predicted rate, and the proof uses only elementary probability inequalities. The disproof is kernel-checked in Lean 4, while the manuscript itself is AI-generated and unrefereed, and the paper credits Li and Li (2025) and Zhou (2026) with the general theory showing that such source-dependent coding is needed.
+
 ## Summary of Main Results
 
 For a discrete memoryless Wyner–Ziv source $(P_{X,Y}, d)$ at an interior distortion level $D$, the piecewise-Gaussian dispersion conjecture asserts that there exist $0 \le V_{\min} \le V_{\max}$ such that for every $\varepsilon \in (0, 1)$,

@@ -1,7 +1,7 @@
 \documentclass[12pt,draftclsnofoot,onecolumn,journal]{IEEEtran}
 \usepackage{amsmath,amssymb,mathtools}
 \usepackage{booktabs}
-\usepackage[hidelinks]{hyperref}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
 \usepackage{tikz}
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.18}
@@ -48,11 +48,15 @@ Contribution and AI-Use Statement.}}
 \maketitle
 
 \begin{abstract}
-With the sharp uniform continuity bound for quantum conditional entropy recently
-resolved by Berta, Costa Rico, Kossmann, Lami, and Zeiss (2026), the exact
-continuity moduli of classical and quantum mutual information and conditional
-mutual information remain the central open frontier in entropic continuity. We
-establish five structural results that map out this landscape. First, when
+We study how much the mutual information and the conditional mutual
+information of a classical distribution or a quantum state can change when
+the distribution or state is perturbed by at most $\varepsilon$ in total
+variation or trace distance, i.e., the exact (sharp) uniform continuity
+moduli of these quantities. With the sharp uniform continuity bound for
+quantum conditional entropy recently resolved by Berta, Costa Rico, Kossmann,
+Lami, and Zeiss (2026), these moduli remain the central open frontier in
+entropic continuity, and we establish five structural results that map out
+this landscape. First, when
 \emph{one} marginal agrees ($P_X=Q_X$ or $P_Y=Q_Y$, and analogously $P_{XZ}=Q_{XZ}$
 or $P_{YZ}=Q_{YZ}$), we determine the exact sharp continuity modulus for
 classical mutual information and conditional mutual information as
@@ -89,6 +93,8 @@ block-isotropic family attaining $2h(\varepsilon)+2\varepsilon\log_2 d-O(\vareps
 
 \IEEEpeerreviewmaketitle
 
+\tableofcontents
+
 \section{Introduction}
 
 \IEEEPARstart{U}{niform} continuity bounds for entropic functionals under total
@@ -107,6 +113,19 @@ and the bound saturates at $\log_2 d$ for $\varepsilon\ge 1-1/d$, where
 $h(\varepsilon)=-\varepsilon\log_2\varepsilon-(1-\varepsilon)\log_2(1-\varepsilon)$
 is the binary Shannon entropy.
 
+\paragraph{Overview in plain terms} A continuity bound answers the question:
+if two probability distributions (or two quantum states) are close, how far
+apart can an information quantity computed from them be? For entropy and
+conditional entropy, the best possible answers are now known. This paper
+studies the same question for mutual information, which measures how much
+one random variable reveals about another, and for its conditional version.
+We obtain the exact answer when one of the two marginal distributions is held
+fixed; upper and lower bounds that nearly match in the general classical case;
+a difference between binary and larger alphabets in how fast mutual
+information can change under small perturbations; the exact distance at which
+mutual information can fall from its maximum value to zero; and quantum
+examples concerning a conjecture of Berta, Lami, and Tomamichel.
+
 For \emph{conditional} entropy, Alicki and Fannes~\cite{AF04} and
 Winter~\cite{Winter16} established dimension-independent-in-$B$ bounds via
 almost-affinity (further developed by Shirokov~\cite{Shirokov17,Shirokov23} and
@@ -114,7 +133,7 @@ Bluhm \emph{et al.}~\cite{BCGP23}), incurring the auxiliary entropy penalty
 $g(\varepsilon)=(1+\varepsilon)h(\frac{\varepsilon}{1+\varepsilon})>h(\varepsilon)$.
 Alhejji and Smith~\cite{AS20} resolved the classical conditional entropy problem
 completely, proving that for all discrete joint distributions with
-$\TV(P_{XY},Q_{XY})\le\varepsilon\le 1-1/|\cX|$,
+total variation distance (TV) $\TV(P_{XY},Q_{XY})\le\varepsilon\le 1-1/|\cX|$,
 \begin{equation}\label{eq:alhejji-smith}
 |H(X\mid Y)_P-H(X\mid Y)_Q| \;\le\; h(\varepsilon)+\varepsilon\log_2(|\cX|-1),
 \end{equation}
@@ -132,10 +151,11 @@ Liu~\cite{CL26}.
 
 With unconditional and conditional entropies now sharply understood in both the
 classical and quantum regimes, the central open frontier is the sharp uniform
-continuity of \emph{mutual information} $I(X;Y)$ (resp.\ $I(A;B)$) and
-\emph{conditional mutual information} $I(X;Y\mid Z)$ (resp.\ $I(A;B\mid C)$).
-Indeed, in their discussion of open problems, Berta, Lami, and
-Tomamichel~\cite[Eq.~(106) in v2; Eq.~(54) in v1]{BLT25} proposed the conjectured
+continuity of \emph{mutual information} (MI) $I(X;Y)$ (resp.\ quantum mutual
+information (QMI) $I(A;B)$) and \emph{conditional mutual information} (CMI)
+$I(X;Y\mid Z)$ (resp.\ $I(A;B\mid C)$). Indeed, in their discussion of open
+problems, Berta, Lami, and Tomamichel (BLT)~\cite[Eq.~(106) in v2; Eq.~(54) in
+v1]{BLT25} proposed the conjectured
 bound
 \begin{equation}\label{eq:blt106}
 |I(A;B)_\rho-I(A;B)_\sigma| \;\stackrel{?}{\le}\; h(\varepsilon)+\varepsilon\log_2(d^2-1)
@@ -233,7 +253,7 @@ its maximum value to zero: for every $d\ge 2$ and $m=\lfloor\sqrt{d}\rfloor$,
 In particular, $\varepsilon^*_{\mathrm{CMI}}(d)<\varepsilon^*_{\mathrm{MI}}(d)$
 strictly whenever $d$ is not a perfect square (e.g., $\frac{1}{3}<\sqrt{2}-1<\frac{1}{2}$
 for $d=2$), with equality $1-1/\sqrt{d}$ if and only if $d=m^2$. For two-qubit
-quantum CMI with a classical conditioning bit, the threshold drops strictly below
+quantum CMI (QCMI) with a classical conditioning bit, the threshold drops strictly below
 $\varepsilon^*_{\mathrm{QMI}}(2)=1/\sqrt{2}$ to at most $\frac{3\sqrt{5}+3}{14}\approx 0.69344$.
 
 \item \textbf{Two-qubit refutation of BLT Eq.~(106) and quantum block-isotropic lower bound (Theorem~\ref{thm:quantum-counterexamples}):}
@@ -253,7 +273,22 @@ at $k=\max(2,\lfloor d^{1/3}\rfloor)$.
 All analytical bounds, identities, and constructions have been independently
 verified numerically by reproducible Python code in the accompanying repository.
 
-\section{Preliminaries and Notation}
+\subsection{Organization of the paper}
+
+Section~\ref{sec:prelim} fixes notation and defines the continuity moduli
+$M_d$, $M_d^{\mathrm{c}}$, $M_d^{\mathrm{Q}}$ and the saturation thresholds
+$\varepsilon^*_{\mathrm{MI}}$, $\varepsilon^*_{\mathrm{CMI}}$,
+$\varepsilon^*_{\mathrm{QMI}}$ used throughout. Sections~\ref{sec:equal-marginal},
+\ref{sec:general-classical}, and~\ref{sec:binary} prove the three classical
+results (Theorems~\ref{thm:equal-marginal}, \ref{thm:general-classical},
+and~\ref{thm:binary-mi} with Corollary~\ref{cor:dichotomy}).
+Section~\ref{sec:saturation} determines the saturation thresholds
+(Theorem~\ref{thm:saturation} and Proposition~\ref{prop:qcmi-drop}).
+Section~\ref{sec:quantum} treats the quantum constructions
+(Theorem~\ref{thm:quantum-counterexamples}), and Section~\ref{sec:open}
+collects open problems and numerically supported conjectures.
+
+\section{Preliminaries and Notation}\label{sec:prelim}
 
 All logarithms are base $2$, and $0\log_2 0\coloneqq 0$. The binary Shannon
 entropy is $h(u)\coloneqq -u\log_2 u-(1-u)\log_2(1-u)$ for $u\in[0,1]$, and the
@@ -313,7 +348,7 @@ Let $\phi_d(\varepsilon)\coloneqq h(\varepsilon)+\varepsilon\log_2(d-1)$ for
 $\varepsilon\in[0,1-1/d]$ and $\phi_d(\varepsilon)\coloneqq\log_2 d$ for
 $\varepsilon\in(1-1/d,1]$ denote the Zhang--Audenaert--Alhejji--Smith modulus.
 
-\section{Sharp Equal-One-Marginal Continuity for Classical MI and CMI}
+\section{Sharp Equal-One-Marginal Continuity for Classical MI and CMI}\label{sec:equal-marginal}
 
 When one marginal is held fixed, the sharp classical continuity modulus drops all
 the way to $\phi_d(\varepsilon)$, closing the classical equal-one-marginal
@@ -407,7 +442,7 @@ forced to flip deterministically ($X'=1-X$ a.s.), forcing $I(X;Y)_P=I(X;Y)_Q$
 and matching $h(1)+1\cdot\log_2 1=0$ in \eqref{eq:equal-marginal-exact}.
 \end{remark}
 
-\section{General Classical MI and CMI: Coupling Upper Bound and Block Lower Bounds}
+\section{General Classical MI and CMI: Coupling Upper Bound and Block Lower Bounds}\label{sec:general-classical}
 
 Without marginal constraints, the leading binary-entropy penalty doubles from
 $h(\varepsilon)$ to $2h(\varepsilon)$ for every $d\ge 3$ (and for $d=2$ CMI),
@@ -552,7 +587,7 @@ technique~\cite{Shirokov23}; our maximal-coupling derivation establishes
 $2h(\varepsilon)-\varepsilon$~\cite{YZhang26}.
 \end{remark}
 
-\section{Binary Classical Mutual Information and the Small-\texorpdfstring{$\varepsilon$}{epsilon} Dichotomy}
+\section{Binary Classical Mutual Information and the Small-\texorpdfstring{$\varepsilon$}{epsilon} Dichotomy}\label{sec:binary}
 
 Why does the block construction \eqref{eq:classical-block} require $d\ge 3$?
 To obtain $2h(\varepsilon)$ without conditioning on $Z$, one needs $P$ to move
@@ -826,7 +861,7 @@ Figure~\ref{fig:dichotomy} illustrates both the finite-$\varepsilon$ ordering of
 the bounds for $d=2$ and the small-$\varepsilon$ separation between leading
 coefficients $1$ and $2$.
 
-\section{Exact Saturation Thresholds}
+\section{Exact Saturation Thresholds}\label{sec:saturation}
 
 Whereas unconditional and conditional entropies saturate at $1-1/d$ (classical)
 and $1-1/d^2$ (quantum), mutual information and conditional mutual information
@@ -1136,7 +1171,7 @@ pure-state counterexamples of Theorem~\ref{thm:quantum-counterexamples}.}
 Table~\ref{tab:thresholds} and Figure~\ref{fig:thresholds} display the exact
 values and hierarchy of the saturation thresholds for $d=2,\dots,16$.
 
-\section{Refutation of BLT Eq.~(106) and Quantum Block-Isotropic Lower Bounds}
+\section{Refutation of BLT Eq.~(106) and Quantum Block-Isotropic Lower Bounds}\label{sec:quantum}
 
 Combining Theorem~\ref{thm:saturation} with a quantum block-isotropic analogue of
 Theorem~\ref{thm:general-classical} settles the fate of \eqref{eq:blt106} in
@@ -1228,7 +1263,7 @@ $k=\lfloor d^{1/3}\rfloor$, writing $k=d^{1/3}(1+O(d^{-1/3}))$ gives
 and taking $\log_2$ yields \eqref{eq:quantum-block-asymp}.
 \end{IEEEproof}
 
-\section{Open Problems and Numerical Conjectures}
+\section{Open Problems and Numerical Conjectures}\label{sec:open}
 
 Our results sharply localize the remaining open problems in mutual-information
 continuity. We highlight two concrete conjectures supported by extensive

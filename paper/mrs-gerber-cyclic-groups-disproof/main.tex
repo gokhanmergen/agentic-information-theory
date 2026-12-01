@@ -5,7 +5,7 @@
 \usepackage{tikz}
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.18}
-\usepackage[hidelinks]{hyperref}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
 
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}{Lemma}
@@ -41,21 +41,24 @@ the content. See the Contribution and AI-Use Statement.}}
 \maketitle
 
 \begin{abstract}
-For a cyclic group $\Z/q\Z$ ($q \ge 2$), let $f_q(u, v)$ denote the minimum
+We study the generalized Mrs.\ Gerber's Lemma conjecture of Jog and
+Anantharam: whether, on every finite abelian group, the minimum entropy of a
+sum of two independent random variables is a convex function of the entropy
+of one summand. We disprove this conjecture for composite cyclic groups.
+Precisely, for a cyclic group $\Z/q\Z$ ($q \ge 2$), let $f_q(u, v)$ denote the minimum
 Shannon entropy $H(X + Y)$ over independent random variables $X, Y$ on $\Z/q\Z$
 satisfying $H(X) \ge u$ and $H(Y) \ge v$. Building on Wyner and Ziv's classical
 Mrs.\ Gerber's Lemma ($q = 2$), Jog and Anantharam proved in 2014 that
 $u \mapsto f_G(u, v)$ is convex for every finite abelian group $G$ of order
 $2^n$ and conjectured convexity for arbitrary finite abelian groups, including
-all cyclic groups $\Z/q\Z$. We disprove this conjecture for composite cyclic
-groups. First, on the smallest non-prime-power cyclic group $\Z/6\Z$, we give a
+all cyclic groups $\Z/q\Z$. First, on the smallest non-prime-power cyclic group $\Z/6\Z$, we give a
 completely elementary, self-contained analytic proof (requiring no computer
 assistance) that $u \mapsto f_6(u, \log_2 3 - \tfrac{1}{100})$ is strictly
 non-convex on $[0, \log_2 6]$, violating convexity between $u_1 = 1$ and
 $u_2 = \log_2 3$ at $u = \log_2 3 - \tfrac{1}{100}$. The proof combines the
 Chinese Remainder Theorem $\Z/6\Z \cong \Z/2\Z \times \Z/3\Z$, exact
 multiplicativity of the single squared Fourier modulus on $\Z/3\Z$, three
-elementary simplex inequalities on $\Delta_3$, and Jensen's inequality; the
+elementary inequalities on the probability simplex $\Delta_3$, and Jensen's inequality; the
 entire $\Z/6\Z$ disproof is also formally verified in Lean~4 + Mathlib
 (\texttt{leanchecker} kernel replay at \texttt{trustLevel := 0}, standard
 axioms only). Second,
@@ -74,6 +77,8 @@ natural surviving domain of the conjecture.
 \end{abstract}
 
 \IEEEpeerreviewmaketitle
+
+\tableofcontents
 
 \section{Introduction}
 
@@ -95,6 +100,19 @@ MGL serves as the canonical discrete counterpart of Shannon's Entropy Power
 Inequality (EPI) and is a workhorse of multiuser information theory, appearing
 in degraded broadcast channels, Wyner--Ziv source coding, wiretap channels, and
 cryptographic masking~\cite{WynerZiv73,NairElGamal09,Beguinot23}.
+
+\paragraph{The question in brief} Adding an independent random variable $Y$
+to a random variable $X$ taking values in a group can never decrease entropy:
+$H(X + Y) \ge \max(H(X), H(Y))$. Mrs.\ Gerber's Lemma and its generalizations
+ask for the \emph{least} possible entropy of the sum when the entropies of
+the two summands are prescribed, and whether this least value is a convex
+function of one summand's entropy. Convexity is what turns a one-letter
+inequality into a bound for long sequences, as in~\eqref{eq:mgl-nletter}. It
+is known to hold on groups of order $2^n$. We show that it fails on the
+cyclic group $\Z/6\Z$ and on many other cyclic groups of composite order. The
+reason is that $\Z/6\Z$ has two subgroups, of orders $2$ and $3$, neither
+contained in the other, and they offer two competing ways to keep the sum's
+entropy low.
 
 Extending MGL beyond $\Z/2\Z$ has been a long-standing problem. Shortly after
 Wyner and Ziv's paper, Witsenhausen~\cite{Witsenhausen74} showed that fixing
@@ -261,6 +279,20 @@ lemma force every sequence of near-threshold minimizers on $\Z/q\Z$ to converge
 to cosets of the unique subgroup $H_d$, allowing a uniform quotient chain-rule
 and quadratic Fourier analysis that yields the exact constant $c(d)$.
 
+\subsection{Organization of the paper}
+
+Section~\ref{sec:prelim} fixes notation (summarized in
+Table~\ref{tab:notation}) and proves the subgroup endpoint bounds shared by
+all our results. Section~\ref{sec:z6} gives the elementary proof of
+Theorem~\ref{thm:z6} on $\Z/6\Z$. Section~\ref{sec:general} proves
+Theorem~\ref{thm:general} and Corollary~\ref{cor:composite} for general
+cyclic groups. Section~\ref{sec:numerics} reports numerical profiles
+(Fig.~\ref{fig:z6-profile}, Table~\ref{tab:composite}), which are
+illustrative and not part of any proof. Section~\ref{sec:lean} describes the
+Lean~4 formalization of Theorem~\ref{thm:z6}, and
+Section~\ref{sec:discussion} discusses the prime-power case that remains
+open.
+
 \section{Preliminaries and Subgroup Endpoint Bounds}\label{sec:prelim}
 
 For a finite set $\mathcal{X}$, let $\Delta(\mathcal{X})$ denote the simplex of
@@ -289,6 +321,27 @@ and symmetrically $H(X + Y) \ge H(Y)$, so $H(X + Y) \ge \max(H(X), H(Y))$.
 Every divisor $d \mid q$ determines a unique subgroup
 $H_d := (q/d)\Z/q\Z \le \Z/q\Z$ of order $d$. Let $U_{H_d}$ denote the uniform
 distribution on $H_d$.
+
+\begin{table}[t]
+\centering
+\caption{Frequently used notation.}
+\label{tab:notation}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.26\linewidth}>{\raggedright\arraybackslash}p{0.64\linewidth}}
+\toprule
+Symbol & Meaning \\
+\midrule
+$H(\cdot)$, $h_2(\cdot)$ & Shannon entropy and binary entropy, in bits \\
+$\Delta(\mathcal{X})$, $\Delta_d$ & probability simplex on $\mathcal{X}$; $\Delta_d := \Delta(\{0,\dots,d-1\})$ \\
+$P * Q$ & group convolution, the law of $X + Y$ for independent $X \sim P$, $Y \sim Q$ \\
+$f_q(u, v)$, $\tilde{f}_q(u, v)$ & minimum of $H(X+Y)$ on $\Z/q\Z$ subject to $H(X) \ge u$, $H(Y) \ge v$ (for $\tilde{f}_q$: with equalities); see~\eqref{eq:fq-def}--\eqref{eq:fq-tilde-def} \\
+$H_d$, $U_{H_d}$ & the unique subgroup of $\Z/q\Z$ of order $d \mid q$, and the uniform law on it \\
+$t(p)$ & squared Fourier modulus $|\hat{p}(1)|^2$ of $p \in \Delta_3$; see~\eqref{eq:t-def} \\
+$c(d)$ & second-order constant: $\ln 2$ ($d$ odd), $2\ln 2$ ($d$ even); see~\eqref{eq:cd-def} \\
+$\varepsilon$, $\lambda$ & distance below a threshold $\log_2 d$, and the secant weight $\varepsilon/\log_2(d_2/d_1)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \begin{proposition}[Subgroup endpoint bounds and secant line]\label{prop:endpoints}
 Let $q \ge 6$ and let $d_1, d_2 \mid q$ be divisors with $2 \le d_1 < d_2$.

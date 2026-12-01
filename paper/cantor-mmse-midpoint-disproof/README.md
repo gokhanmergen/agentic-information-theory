@@ -1,5 +1,7 @@
 # Disproof of the Wu–Verdú Midpoint Conjecture for Cantor MMSE Dimensions and a Singularity-Free Matrix-SNR Single-Crossing Proof
 
+**Plain-language summary:** When a random quantity is observed through Gaussian noise, the best achievable estimation error, scaled by the signal-to-noise ratio, can keep oscillating forever as the noise vanishes; for fractal inputs such as Cantor distributions, Wu and Verdú (2011) suggested that the information dimension always sits exactly at the midpoint of this oscillation. This paper shows the midpoint guess is false: by pen-and-paper proofs for Cantor distributions built from large bases (base 22 and up, or 19 and up using one numerically evaluated constant), and, for the classical middle-thirds Cantor set, by a computer-assisted proof using rigorous interval arithmetic, where the certified gap is tiny (at least 0.00001). The manuscript is unrefereed and AI-generated; an independent AI review (REVIEW.md) re-ran the interval-arithmetic certificate and found the main results sound, but noted that its matrix single-crossing theorem is a new proof of a known result rather than a new theorem, and no part is Lean-checked.
+
 This directory contains a self-contained IEEE Transactions on Information Theory–formatted manuscript (`main.tex`, `references.bib`, compiled `main.pdf`) and its validated interval-arithmetic certification script (`certify_c3_midpoint.py`).
 
 ## Main Results

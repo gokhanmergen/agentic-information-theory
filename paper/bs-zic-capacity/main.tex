@@ -5,7 +5,8 @@
 \usepackage{amsmath,amssymb}
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.16}
-\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
 \newtheorem{theorem}{Theorem}
 \newtheorem{remark}{Remark}
 \newcommand{\st}{\star}
@@ -25,11 +26,12 @@ Z-Interference Channel: A Direct Derivation}
 \maketitle
 
 \begin{abstract}
-We present a compact, self-contained derivation of the capacity region of the
-two-user binary symmetric Z-interference channel
+This note studies the capacity region of the two-user binary symmetric
+Z-interference channel (BS-ZIC)
 $Y_1=X_1\oplus X_2\oplus N_1$, $Y_2=X_2\oplus N_2$, where the noises are
 independent and $N_i\sim\mathrm{Bern}(p_i)$ with
-$p_i\in(0,\tfrac12)$. If $p_1\le p_2$, the strong-interference condition
+$p_i\in(0,\tfrac12)$: only receiver~1 suffers interference, from user~2.
+We give a compact, self-contained derivation of this region. If $p_1\le p_2$, the strong-interference condition
 holds and the capacity region is
 $\{(R_1,R_2)\ge0:R_1+R_2\le1-h(p_1),\ R_2\le1-h(p_2)\}$. If $p_1>p_2$,
 the region equals the degraded binary symmetric broadcast-channel region
@@ -56,11 +58,25 @@ interference, partially decoding it, or treating it as noise. Even for the
 Gaussian Z-interference channel, the full weak-interference capacity region
 remains unresolved~\cite{Costa85,CNN24,GNZ24}.
 
+\paragraph*{Overview in plain terms}
+In the binary symmetric Z-interference channel (BS-ZIC) studied here, two
+transmitters send independent messages over binary links that flip each bit
+independently with a fixed probability. Receiver~2 hears only its own
+transmitter, while receiver~1 hears the modulo-2 sum of both transmitted bits
+plus its own noise. Which interference strategy is optimal depends only on
+which receiver has the less noisy link. If receiver~1's link is at least as
+clean ($p_1\le p_2$), it can afford to decode user~2's message as well, and
+the region is a simple polytope. If receiver~1's link is noisier
+($p_1>p_2$), the best strategy is for receiver~1 to treat the interference as
+noise while user~2 biases its input, and the region coincides with that of a
+degraded binary broadcast channel.
+
 This note considers the binary additive model
 \begin{equation}\label{eq:model}
 Y_1=X_1\oplus X_2\oplus N_1,\qquad Y_2=X_2\oplus N_2,
 \end{equation}
-where $N_1\sim\mathrm{Bern}(p_1)$ and
+where $\oplus$ denotes modulo-2 addition, all variables are binary, the
+Bernoulli noises $N_1\sim\mathrm{Bern}(p_1)$ and
 $N_2\sim\mathrm{Bern}(p_2)$ are independent of each other and of the inputs,
 and $p_1,p_2\in(0,\tfrac12)$. Receiver~$i$ decodes only message~$i$, and the
 encoders are independent.
@@ -69,14 +85,15 @@ The value of the result is primarily expository and structural rather than a
 new general capacity theorem. First, it places the strong and weak parameter
 regimes in a single closed-form statement. Second, in the weak regime it
 reduces the converse to a direct application of Mrs.~Gerber's
-Lemma~\cite{WZ73a}, without introducing an auxiliary random variable or
+Lemma~\cite{WZ73a} (a sharp lower bound on the entropy of a binary sequence
+after it passes through a binary symmetric channel), without introducing an auxiliary random variable or
 first invoking broadcast-channel equivalence. Third, it shows directly that
 every boundary point is attained by a single product input distribution:
 receiver~1 treats user~2's signal as noise, while user~2 adjusts its input
 bias. Finally, it makes explicit the precise correspondence with the
 degraded binary symmetric broadcast channel~\cite{Wyner73b}, and records a
 structural feature of independent interest: this channel has no
-very-strong-interference regime (Section~V).
+very-strong-interference regime (Section~\ref{sec:discussion}).
 
 \subsection{Related work and scope of the contribution}
 
@@ -107,13 +124,23 @@ sum-capacity rate pair. The general Han--Kobayashi construction is relevant
 background~\cite{HK81}, but no partial message splitting is required for
 this particular channel.
 
-\section{Model and Main Result}
+\paragraph*{Organization}
+Section~\ref{sec:model} fixes notation and states the main result,
+Theorem~\ref{thm}, with an illustration in Fig.~\ref{fig:regions}.
+Section~\ref{sec:strong} proves the strong-interference case ($p_1\le p_2$),
+and Section~\ref{sec:weak} proves the weak-interference case ($p_1>p_2$),
+including the uniqueness of the sum-capacity rate pair.
+Section~\ref{sec:discussion} discusses the absence of a
+very-strong-interference regime, the broadcast-channel correspondence, and the
+contrast with Gaussian models.
+
+\section{Model and Main Result}\label{sec:model}
 
 Let
 \[
 h(x)=-x\log_2x-(1-x)\log_2(1-x),\qquad x\in[0,1],
 \]
-be the binary entropy function, let
+be the binary entropy function (all logarithms are base~2), let
 $h^{-1}:[0,1]\to[0,\tfrac12]$ denote its inverse on
 $[0,\tfrac12]$, and define binary convolution by
 \[
@@ -204,7 +231,7 @@ unique sum-capacity rate pair.}
 \label{fig:regions}
 \end{figure}
 
-\section{Strong-Interference Regime}
+\section{Strong-Interference Regime}\label{sec:strong}
 
 \paragraph{Converse}
 Suppose $p_1\le p_2$. Then $p_2=p_1\st p_0$ for some
@@ -246,7 +273,7 @@ Receiver~2 requires $R_2\le1-h(p_2)$. Since $p_1\le p_2$ implies
 $1-h(p_2)\le1-h(p_1)$, the resulting achievable region matches the converse.
 \hfill$\blacksquare$
 
-\section{Weak-Interference Regime}
+\section{Weak-Interference Regime}\label{sec:weak}
 
 \paragraph{Converse}
 Suppose $p_1>p_2$ and write $p_1=p_2\st q$, where
@@ -329,7 +356,7 @@ $1-h(p_2)$ unless $s=\tfrac12$. Equality occurs only at
 $(R_1,R_2)=(0,1-h(p_2))$.
 \hfill$\blacksquare$
 
-\section{Discussion}
+\section{Discussion}\label{sec:discussion}
 
 \paragraph{No very-strong-interference regime}
 In the Gaussian and general discrete interference channels, sufficiently
@@ -354,7 +381,7 @@ cloud center and then recover the satellite layer. Benzel's degraded
 additive-interference result~\cite{Benzel79} and the Z-channel formulation
 of Liu and Goldsmith~\cite{LG09} formalize this equivalence.
 
-\paragraph{A decode-all/TIN dichotomy}
+\paragraph{A decode-all versus treating-interference-as-noise (TIN) dichotomy}
 When $p_1\le p_2$, receiver~1 can decode user~2's message at least as
 reliably as receiver~2 can, once $X_1^n$ is given; full interference decoding
 is optimal. When $p_1>p_2$, the entire boundary is achieved by treating

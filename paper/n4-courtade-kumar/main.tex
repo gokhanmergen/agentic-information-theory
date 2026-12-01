@@ -1,6 +1,7 @@
 \documentclass[12pt,draftclsnofoot,onecolumn,journal]{IEEEtran}
 \usepackage{amsmath,amssymb}
-\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
 \usepackage{booktabs}
 
 % IEEEtran's native theorem styling: italic head, colon, roman body.
@@ -30,7 +31,11 @@ Contribution and AI-Use Statement.}}
 \maketitle
 
 \begin{abstract}
-Let $X$ be uniform on $\{0,1\}^n$ and let $Y$ be the output of a memoryless
+We study the Courtade--Kumar ``most informative Boolean function''
+conjecture, which asks whether any one-bit function of a uniformly random
+binary vector can reveal more about a noisy copy of that vector than a single
+coordinate does; we settle it for vectors of length $n=4$. Precisely, let $X$
+be uniform on $\{0,1\}^n$ and let $Y$ be the output of a memoryless
 binary symmetric channel with crossover probability $\alpha$ on input $X$.
 Courtade and Kumar conjectured that every Boolean function
 $f:\{0,1\}^n\to\{0,1\}$ satisfies $I(f(X);Y)\le 1-h(\alpha)$, where $h$ is the
@@ -44,7 +49,8 @@ analytic lemmas handle neighborhoods of the degenerate endpoints
 $\alpha\to0$ and $\alpha\to\tfrac12$, with their finitely many per-class
 hypotheses verified in exact rational arithmetic, and validated interval
 arithmetic certifies the strict inequality on the compact middle range, class
-by class over the $222$ NPN equivalence classes of $4$-variable Boolean
+by class over the $222$ NPN equivalence classes (classes under input
+negations, input permutations, and output negation) of $4$-variable Boolean
 functions. An explicit covering lemma assembles the regimes. All computations
 are reproducible from the public repository.
 \end{abstract}
@@ -55,7 +61,8 @@ are reproducible from the public repository.
 
 \IEEEPARstart{H}{ow} much can a single bit reveal about a noisy vector? Let
 $X\sim\mathrm{Uniform}(\{0,1\}^n)$ and let $Y$ be obtained from $X$ by
-passing each coordinate independently through $\BSC(\alpha)$,
+passing each coordinate independently through a binary symmetric channel
+$\BSC(\alpha)$, which flips its input bit with probability
 $\alpha\in(0,\tfrac12)$. Every Boolean function $f:\{0,1\}^n\to\{0,1\}$ is a
 one-bit quantization of the clean data, and data processing alone bounds its
 relevance to the noisy observer only by
@@ -75,9 +82,21 @@ of information theory with the analysis of Boolean functions: a one-line,
 finite-dimensional statement that has resisted hypercontractivity, Fourier
 perturbation, and isoperimetric methods for over a decade.
 
+\paragraph{Overview in plain terms} For $n=4$ there are only $2^{16}$
+Boolean functions, and symmetry reduces them to $222$ essentially different
+ones, so one might hope simply to check \eqref{eq:ck} by computer. The
+obstacle is that the noise level $\alpha$ ranges over a continuum, and at
+both ends of that range the inequality becomes tight for many functions, so
+no finite grid of numerical evaluations can certify it. We split the noise
+range into three parts: near $\alpha=0$ and near $\alpha=\tfrac12$, two short
+analytic lemmas reduce \eqref{eq:ck} to finitely many exact rational
+checks per function class; in between, rigorous interval arithmetic proves a
+strict inequality. A covering lemma confirms that the parts leave no gaps.
+
 \subsection{Related work}
 
-The conjecture remains open in general. Among peer-reviewed results: it holds
+At the time this work was carried out, the conjecture was open in general.
+Among peer-reviewed results: it holds
 in the high-noise regime $\alpha\in[\tfrac12-\delta,\tfrac12)$ for an
 inexplicit absolute constant $\delta$~\cite{Samorodnitsky16}; improved global
 bounds short of \eqref{eq:ck} appear in~\cite{OSW16}; the conjecture is
@@ -104,6 +123,15 @@ recorded: the high-noise theorems have inexplicit constants, so they cannot
 be concatenated with grid computations; and the low-noise limit --- where
 \eqref{eq:ck} degenerates to equality for every balanced $f$ at $\alpha=0$
 --- has no general theorem at all.
+
+\paragraph{Note added (November 2026)} After this work was completed, the
+general conjecture --- for all $n\ge1$, all $\alpha\in(0,\tfrac12)$, and all
+(possibly unbalanced) $f$ --- was reported proved by Chen, Gohari, Javanmard,
+Lin, Mirrokni, Nair, and Woodruff~\cite{CGJLMNW26}, who also formally verified
+their proof in Lean~4, and independent analytical proofs were reported shortly
+afterwards; the inequality in Theorem~\ref{thm:main} below is therefore a
+special case of that result, and the present paper is an independent,
+self-contained proof for $n=4$.
 
 \subsection{Contribution}
 
@@ -141,6 +169,14 @@ on the certified range, and we know of no mechanism producing one in the
 endpoint slivers.
 \end{remark}
 
+\paragraph{Organization of the paper} Section~\ref{sec:setup} fixes notation
+($h$, $\rho$, $q_1$, the gap $g_f$) and reduces the problem to $222$ symmetry
+classes. Sections~\ref{sec:low} and~\ref{sec:high} prove the low-noise and
+high-noise lemmas. Section~\ref{sec:certify} describes the validated interval
+computation on the middle range, and Section~\ref{sec:cover} assembles the
+regimes and completes the proof of Theorem~\ref{thm:main}.
+Section~\ref{sec:discussion} discusses extensions to $n=5$.
+
 \section{Setup, symmetry reduction, and class accounting}\label{sec:setup}
 
 Throughout, $h(u)=-u\log_2 u-(1-u)\log_2(1-u)$ with the convention
@@ -162,7 +198,9 @@ input and a symmetric channel).
 
 $I(f(X);Y)$ is invariant under permutations of the coordinates, flips of
 input coordinates, and complementation of the output, so it suffices to prove
-\eqref{eq:ck} for one representative of each NPN equivalence class. For
+\eqref{eq:ck} for one representative of each NPN equivalence class (NPN:
+\emph{N}egation of inputs, \emph{P}ermutation of inputs, \emph{N}egation of the
+output). For
 $n=4$ there are $222$ classes~\cite{Harrison65}, a count our enumeration
 reproduces, with orbit sizes summing to $2^{16}$. The accounting used
 throughout is given in Table~\ref{tab:accounting}.
@@ -170,6 +208,7 @@ throughout is given in Table~\ref{tab:accounting}.
 \centering
 \caption{Disposition of the 222 NPN classes.}
 \label{tab:accounting}
+\small
 \begin{tabular}{lll}
 \toprule
 \textbf{Classes} & \textbf{Method} & \textbf{Conclusion}\\
@@ -185,7 +224,7 @@ interval certification additionally re-verifies the constant class (whose
 zero $c_{v,y,d}$ counts drop out of the entropy sum by the $0\log_20$
 convention), which is why its logs report $221$.
 
-\section{The low-noise lemma}
+\section{The low-noise lemma}\label{sec:low}
 
 For $y\in\{0,1\}^4$ let $b_y$ be the number of Hamming neighbors $x$ of $y$
 with $f(x)\neq f(y)$, and set $c_1=\tfrac1{16}\sum_y b_y$ (so $16c_1=2B$ with
@@ -245,13 +284,13 @@ criterion against $m_0>0$.
 
 All $220$ classes satisfy the applicable criterion, verified in exact
 rational arithmetic with two-sided rational enclosures of
-$\log_23,\log_25,\log_27,\log_211,\log_213,\log_2e,\log_21000$ (each proved
+$\log_23$, $\log_25$, $\log_27$, $\log_211$, $\log_213$, $\log_2e$, $\log_21000$ (each proved
 by integer exponentiation or a rational series, and used in the unfavorable
 direction). The minimum slack over all classes is
 $1680/546377\approx3.1\times10^{-3}$, attained by class \texttt{0x1669}
 ($q_1=7/16$); no class is borderline.
 
-\section{The high-noise lemma}
+\section{The high-noise lemma}\label{sec:high}
 
 Fourier conventions: for $S\subseteq\{1,\dots,4\}$ let
 \[
@@ -359,7 +398,7 @@ archived release with a machine-readable per-subinterval certificate and an
 independent certificate checker is planned before submission; the full audit
 history of the artifact is recorded in the repository.
 
-\section{Covering the noise interval}
+\section{Covering the noise interval}\label{sec:cover}
 
 \begin{lemma}\label{lem:cover}
 Every $\alpha\in(0,\tfrac12)$ lies in at least one verified regime, and
@@ -452,6 +491,9 @@ conjecture are equivalent,'' \emph{Proc.\ IEEE ISIT}, 2020.
 \bibitem{CGN25} Z.~Chen, A.~Gohari, and C.~Nair, ``A differential equation
 approach to the most-informative Boolean function conjecture,''
 \emph{Proc.\ IEEE ISIT}, 2025; arXiv:2502.10019.
+\bibitem{CGJLMNW26} Chen, Gohari, Javanmard, Lin, Mirrokni, Nair, and
+Woodruff, proof of the general Courtade--Kumar conjecture, arXiv:2609.24931,
+September 2026 (with a Lean~4 formalization).
 \bibitem{Kesal15} M.~Kesal, arXiv:1511.01828 (withdrawn).
 \bibitem{Sarbu16} S.~S\^arbu, arXiv:1604.05113 (withdrawn).
 \bibitem{Harrison65} M.~A. Harrison, \emph{Introduction to Switching and

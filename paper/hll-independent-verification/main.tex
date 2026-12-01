@@ -1,6 +1,7 @@
 \documentclass[11pt,draftclsnofoot,onecolumn,journal]{IEEEtran}
 \usepackage{amsmath,amssymb}
-\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
 \usepackage{booktabs}
 
 \newtheorem{theorem}{Theorem}
@@ -24,8 +25,13 @@ system (Claude Opus 5.5, Anthropic). The human authors are responsible for the c
 \maketitle
 
 \begin{abstract}
-Huang, Liu and Liu (arXiv:2608.19869, not yet peer reviewed) recently claimed that Marton's
-inner bound is not tight for the two-receiver broadcast channel. Their argument rests on a ternary base channel~$T$ with a
+This note independently checks a recent claim by Huang, Liu and Liu (arXiv:2608.19869, not yet
+peer reviewed) that Marton's inner bound is not tight for the two-receiver broadcast channel.
+We give an independent computer-assisted certificate for the one-letter bound on which their
+argument rests, sharpen that bound, and re-check the remaining steps of their chain; we found no
+error.
+
+Their argument rests on a ternary base channel~$T$ with a
 fixed-input two-letter gain of $2.83\times10^{-6}$ nats. The upper side of that gain is a
 one-letter bound $UB(p^*)\le 0.0916508833913554746710$, and proving it requires certifying a
 \emph{global} maximum of a non-concave information functional $G_T$ over all auxiliary
@@ -46,10 +52,45 @@ original certificate files and reproduce all 83 of their transcript hashes bit f
 We also re-prove the analytic lifting of Huang--Liu--Liu (gradient shaping and constraint
 removal) and re-certify their explicit unconstrained channel in ball arithmetic. Its two-letter
 gain is at least $1.88\times10^{-6}$ nats, and at least $2.88\times10^{-6}$ with our sharper
-one-letter bound. We found no error.
+one-letter bound. All checks are computer-assisted (exact integer and Arb ball arithmetic); the
+code has not been reviewed by a human, and there is no formal (Lean) proof.
 \end{abstract}
 
-\section{Setting}
+\section{Introduction}
+
+\paragraph*{The question in plain terms}
+In a two-receiver broadcast channel one sender transmits to two receivers at once. Its capacity
+region is unknown in general. The best known general achievable region is Marton's inner bound,
+and whether it equals the capacity region has been open for decades. Huang, Liu and
+Liu~\cite{HLL} recently claimed a counterexample: an explicit finite channel on which Marton's
+scheme applied to pairs of channel uses achieves a strictly larger sum rate than Marton's inner
+bound for single uses, so that the inner bound is strictly smaller than the capacity region. The
+gain is tiny (of order $10^{-6}$ nats), so the claim stands or falls with a rigorous numerical
+certificate that a certain non-concave function has no global maximum above a stated value. This
+note re-does that certificate independently and re-checks the rest of their argument.
+
+\paragraph*{Contributions}
+\begin{itemize}
+\item A reduction of the global maximization to finitely many compact problems, including a check
+that the cardinality theorem of Anantharam, Gohari and Nair~\cite{AGN} applies with explicit
+parameters, and a self-contained proof of its determinism part (Section~\ref{sec:red}).
+\item An independent branch-and-bound certificate (Theorem~\ref{thm:main}) that proves the bound
+of~\cite{HLL} and a sharper one, and the resulting fixed-input gap (Sections~\ref{sec:cert}
+and~\ref{sec:gap}).
+\item A re-proof of the analytic lifting to an unconstrained channel and a re-certification of
+the explicit lifted channel (Section~\ref{sec:lift}).
+\item An audit of the original certificate files (Section~\ref{sec:audit}), and a list of what
+our checks do and do not establish (Section~\ref{sec:status}).
+\end{itemize}
+
+\paragraph*{Conventions}
+All logarithms and information quantities are in nats. Parenthesized equation numbers such
+as~(19) or~(25) refer to the equations of~\cite{HLL}. $\Delta(\mathcal X)$ and $\Delta_k$ denote
+probability simplices (the latter of dimension~$k$). We write $h_2(r)=H_2(r)=-r\ln r-(1-r)\ln(1-r)$
+for the binary entropy in nats. ``Arb'' is a library for ball (midpoint--radius interval)
+arithmetic~\cite{Arb}, which returns guaranteed enclosures of real numbers.
+
+\section{Setting}\label{sec:setting}
 
 All logarithms are natural. Let $T$ be the ternary broadcast channel of~\cite[(14)--(15)]{HLL}
 with marginals $T_Y,T_Z$. Let $p^*$ be the input law of~\cite[(16)]{HLL}, and let
@@ -73,7 +114,7 @@ UB(p^*)=I(U;Y)+I(V;Z)-I(U;V)\big|_{(19)}+(B_T-G^\star)=0.0916503833913554\ldots+
 inequality~(25) is equivalent to $B_T-G^\star\le 5.000000000000000189\times10^{-7}$. So the
 certified quantity is the gap between the global maximum of $G$ and its value at~(19).
 
-\section{Reduction to a finite-dimensional problem}
+\section{Reduction to a finite-dimensional problem}\label{sec:red}
 
 \begin{proposition}\label{prop:red}
 $B_T$ equals the maximum of $G$ over the following domain:
@@ -128,7 +169,7 @@ proof of~\cite[Prop.~3, Lemma~1]{AGN} but did not re-derive its appendix lemma o
 $H(V|Z)$ under multiplicative perturbations.
 \end{remark}
 
-\section{The certificate}
+\section{The certificate}\label{sec:cert}
 
 For a map $f$ and the cell vector $p\in\Delta_3$,
 \[
@@ -197,7 +238,7 @@ unsplittable box within $2\times10^{-4}$ of~(19). A randomized test compares Lem
 bound with $G$ evaluated directly from its mutual-information form at 50 digits. It covers 400
 boxes with widths from $2^{-1}$ to $2^{-45}$, 30\% of them touching the boundary, and finds no violation.
 
-\section{Consequence for the fixed-input gap}
+\section{Consequence for the fixed-input gap}\label{sec:gap}
 
 Take Huang--Liu--Liu's explicit two-letter law~\cite[App.~A]{HLL}, with $W=(Q,W_c)$ and $P(Q=0)=\mu$ as
 printed. Each of its two components has both coordinate marginals exactly equal to $p^*$, which
@@ -280,7 +321,7 @@ $R_1+R_2>M_{\tilde T}$ into the capacity region of $\tilde T$. Every point of Ma
 with or without a common message, satisfies $R_0+R_1+R_2\le M_{\tilde T}$, so the inclusion is
 strict.
 
-\section{Audit of the original certificate}
+\section{Audit of the original certificate}\label{sec:audit}
 
 We read the original certificate files (seven JSON files) as untrusted data and checked them
 with our own Arb code. Every check passed:
@@ -305,7 +346,7 @@ G(p)&=\textstyle\sum_bP(b)G(p_b)+\ab I(B;Y)+\alpha I(B;Z)+H(B)-I(B;UY)-I(B;VZ)\\
 &\le(1-r)G(q)+rG(e_i)+H_2(r).
 \end{align*}
 
-\section{What is and is not established}
+\section{What is and is not established}\label{sec:status}
 
 Theorem~\ref{thm:main} rests on four things:
 \begin{itemize}

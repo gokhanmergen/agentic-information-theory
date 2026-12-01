@@ -24,9 +24,15 @@ agents. The author list, venue, and final framing are for the maintainers to dec
 \maketitle
 
 \begin{abstract}
-We describe a public catalog of 114 open problems in information theory in which every
-problem is paired with a \emph{frozen} Lean~4/Mathlib proposition \code{Statement : Prop}.
-Anyone, human or machine, may settle a problem by giving a kernel-checked proof of
+This note asks how often carefully written formal statements of open problems fail to encode
+the open problem they are meant to capture. We study the question on a public catalog of 114
+open problems in information theory in which every problem is paired with a \emph{frozen}
+Lean~4/Mathlib proposition \code{Statement : Prop}.
+We find that many do fail: of the 109 statements in the first frozen release, 24 (22\%) had to
+be semantically repaired, some more than once; two more turned out to be theorems already in the
+literature; and one, a formulation of the catalog's own, was formally disproved.
+
+Anyone, human or machine, may settle a catalog problem by giving a kernel-checked proof of
 \code{Statement} or of \code{\textasciitilde Statement} that uses only Lean's standard axioms.
 Such a benchmark is only as meaningful as its formal statements. A proof of a mis-formalized
 proposition settles nothing, and a mis-formalized proposition is exactly what an automated prover
@@ -35,16 +41,15 @@ We therefore attach to every statement a machine-checked \emph{certificate}: Lea
 exact objects in \code{Statement} satisfy the known bounds quoted in the problem's docstring, and
 regression tests against textbook special cases. These are backed by a 70k-line library of
 formalized Shannon theory.
-Building the certificates and auditing provenance changed a large share of the catalog.
-Of the 109 statements in the first frozen release, 24 (22\%) had to be semantically repaired, some
-more than once. Two more turned out to be theorems already in the literature, and one, a
-formulation of the catalog's own, was formally disproved. We classify these failures into six
+Building the certificates and auditing provenance changed a large share of the catalog. We
+classify the failures into six
 types, describe the checks that caught each, and give recommendations for anyone freezing formal
 statements of open problems.
+
 We also report the catalog's first formal results: five kernel-checked resolutions (four
-disproofs and one proof), and a machine-checked bridge from an independent published Lean proof of the Courtade--Kumar conjecture
-to the catalog's frozen statement. The bridge proves that two independently written formalizations
-of $I(f(X);Y)$ are equal.
+disproofs and one proof), and a machine-checked bridge from an independent published Lean proof
+of the Courtade--Kumar conjecture to the catalog's frozen statement. The bridge proves that two
+independently written formalizations of $I(f(X);Y)$ are equal.
 \end{abstract}
 
 \section{Introduction}
@@ -57,13 +62,33 @@ capacity of $C_7$, the entropy region for four or more variables, and many more.
 scattered across surveys, monographs and talk slides, with statements that differ in their
 quantifiers and conventions.
 
+\paragraph{The idea in plain terms.}
+We wrote each open problem as a precise mathematical proposition in the Lean~4 proof assistant,
+so that a solution is a computer-checked proof, not a paper that must be refereed. The catch is
+that the computer checks only the proof, not whether the proposition says what the literature
+means. If the proposition is subtly wrong (too easy, false for a trivial reason, or about a
+different question), a ``solution'' is worthless. This note reports how often that happened in
+our catalog, how we caught it, and what we recommend.
+
+\paragraph{Background for readers new to Lean.}
+Lean~4 is an interactive proof assistant: definitions, statements and proofs are written as
+code, and a small trusted program, the \emph{kernel}, checks every proof step. Mathlib is Lean's
+community library of formalized mathematics~\cite{mathlib}. A proposition of type \code{Prop} is
+a statement that may be true or false; a proof of it is a term of that type. A proof is
+\emph{kernel-checked} when the kernel has accepted it, and it uses only the \emph{standard
+axioms} when it relies on nothing beyond \code{propext}, \code{Classical.choice} and
+\code{Quot.sound} (in particular, not on \code{sorry}, Lean's placeholder for a missing proof).
+\code{sSup} and \code{sInf} denote the supremum and infimum of a set (for example, of real numbers).
+
+\paragraph{How the catalog works.}
 We built a catalog of these problems as a git repository. Each problem has a Markdown file
 (statement, background, what is known, references) and a Lean~4 file defining a proposition
-\code{Statement}. The Lean files and the shared \code{Core} definitions are frozen: a SHA-256 lock
-file covers 130 files, and CI rejects any solution that modifies them. A solution is a Lean file
-proving \code{Statement} or its negation. A verifier checks definitional equality of the proved
-type with the frozen proposition and that the proof depends only on \code{propext},
-\code{Classical.choice} and \code{Quot.sound}, and replays the proof with \code{leanchecker}.
+\code{Statement}. The Lean files and the shared \code{Core} definitions are frozen: a SHA-256
+(cryptographic hash) lock file covers 130 files, and continuous integration (CI) rejects any
+solution that modifies them. A solution is a Lean file proving \code{Statement} or its negation.
+A verifier checks definitional equality of the proved type with the frozen proposition and that
+the proof depends only on \code{propext}, \code{Classical.choice} and \code{Quot.sound}, and
+replays the proof with \code{leanchecker}, an independent re-checker of compiled proofs.
 
 Freezing statements makes a solution's meaning unambiguous, but it also freezes any mistake. The
 main lesson of this note is that such mistakes are common, even in statements written carefully
@@ -87,6 +112,26 @@ conjecture (Section~\ref{sec:results}).
 \item Recommendations for formal benchmarks of open problems (Section~\ref{sec:lessons}).
 \end{enumerate}
 
+\paragraph{Organization.}
+Section~\ref{sec:catalog} describes the catalog and its shared definitions.
+Section~\ref{sec:cert} explains certificates and the supporting library.
+Section~\ref{sec:errors}, the core of the note, counts and classifies what went wrong.
+Section~\ref{sec:results} reports the formal results obtained so far, and
+Section~\ref{sec:lessons} distills recommendations. Section~\ref{sec:limits} states the
+limitations. Readers mainly interested in the lessons can read Sections~\ref{sec:errors}
+and~\ref{sec:lessons} on their own.
+
+\paragraph{Abbreviations.}
+AEP: asymptotic equipartition property. AWGN: additive white Gaussian noise. BC: broadcast
+channel. BEC, BSC: binary erasure and binary symmetric channel. BMC: Blackwell's binary
+multiplying channel. DF, CF, PDF: decode-, compress- and partial-decode-and-forward relaying.
+EPI: entropy power inequality. IC: interference channel. KL: Kullback--Leibler (divergence).
+LDP: local differential privacy. LP: linear program. MAC: multiple-access channel. MD3:
+three-description multiple descriptions. MMSE: minimum mean-square error. qLDPC: quantum
+low-density parity-check. RTD: Rini--Tuninetti--Devroye. SBES: symmetric binary erasure source.
+SC: successive cancellation (decoding). SDPI: strong data-processing inequality. SNR:
+signal-to-noise ratio. $h(\cdot)$ denotes the binary entropy function in bits.
+
 \section{The catalog}\label{sec:catalog}
 
 \begin{table}[t]
@@ -107,7 +152,7 @@ Security and privacy & 8 & Statistical information theory & 8\\
 
 Table~\ref{tab:areas} lists the areas. Problems range from the classical (the binary deletion
 channel, the general relay channel, the Shannon capacity of $C_7$, the four-variable entropy
-region) to recent questions with precise conjectured answers (e.g.\ the Tahmasbi--Bloch
+region) to recent questions with precise conjectured answers (e.g.\ the Tahmasbi--Bloch~\cite{tb}
 second-order conjecture for covert communication, or the minimum energy per bit of the Gaussian
 relay channel under linear relaying).
 
@@ -191,7 +236,7 @@ than once: Gaussian relay three times, universal lossy redundancy three times, a
 interference channel, three-description Gaussian multiple descriptions, explicit list decoding and
 the timing channel twice each.
 \item \textbf{2} statements were found to be known theorems. The sharp R\'enyi entropy power
-inequality statement is Ram--Sason (2016), Thm.~1, which holds for all independent pairs. The formalized matrix-SNR
+inequality statement is Ram--Sason (2016)~\cite{rs}, Thm.~1, which holds for all independent pairs. The formalized matrix-SNR
 single-crossing property of the MMSE follows from Payar\'o--Palomar (2009) and
 Bustin--Payar\'o--Palomar--Shamai (2013). Both are now marked solved.
 \item \textbf{1} statement, a formulation of the catalog's own that is not posed in the
@@ -222,11 +267,11 @@ region. Gaussian IC: time sharing without power control or coded $Q$. Cognitive 
 mutual-covering rate constraint in the RTD inner bound. BMC: the plain
 Dueck/Berger bound, vacuous here. Polar codes: the ``SC decoder'' was any function, i.e.\
 block-MAP decoding. Distributed hypothesis testing: the Shimokawa--Han--Amari exponent without time sharing. Hypercontractivity ribbon (\code{Core}): wrong orientation and form, replaced
-by Nair's KL characterization. Network coding (\code{Core}): sources could equal sinks. &
+by Nair's KL characterization~\cite{nair}. Network coding (\code{Core}): sources could equal sinks. &
 Regression certificates; literature re-reading\\
 T3. Statements false as posed (contradicted by known results or numerics) & 8 &
-Gaussian relay: hybrid DF/CF optimality, false by El Gamal--Mohseni--Zahedi (2006); then a
-low-SNR slope question contradicted by El Gamal--Gohari--Nair (2022). Primitive BSC relay:
+Gaussian relay: hybrid DF/CF optimality, false by El Gamal--Mohseni--Zahedi (2006)~\cite{emz}; then a
+low-SNR slope question contradicted by El Gamal--Gohari--Nair (2022)~\cite{egn}. Primitive BSC relay:
 $\max(\text{PDF},\text{CF})$, beaten by time sharing. Gaussian MD3: equality with a single
 scheme. Wyner--Ziv dispersion: a single-dispersion form $\exists V$, false for non-unique optimal
 test channels (replaced by $(V_{\min},V_{\max})$). Poisson: $O(\sqrt A)$ support, against $A^{0.71}$ numerics. Timing: a relaxed constraint
@@ -234,12 +279,12 @@ made the statement false for every service law. Universal lossy: full-simplex mi
 $\Sigma(\vec C_5)<1$, but $\Sigma(\vec C_m)=1$ for every directed cycle. &
 Literature; numerics; explicit counterexamples\\
 T4. Already settled questions & 2 (+2) &
-Covert communication: the keyed-vs-keyless question is settled by Tahmasbi--Bloch Thm.~1.
+Covert communication: the keyed-vs-keyless question is settled by Tahmasbi--Bloch~\cite{tb}, Thm.~1.
 Noisy interactive coding: a non-adaptive model (settled by Kol--Raz 2013), against the adaptive
 randomized one in which the question is posed. Plus the two known theorems above (R\'enyi EPI, MMSE). &
 Literature search\\
 T5. Unposed or misattributed questions & 2 (+1) &
-Zero-error BC: computability of a feedback capacity (posed nowhere), retargeted to Hu--Shayevitz's
+Zero-error BC: computability of a feedback capacity (posed nowhere), retargeted to Hu--Shayevitz's~\cite{hs}
 $\rho^*(C_5)>0$. Graph entropy: the open question concerns complementary graph entropy, not
 Witsenhausen's rate. Batch codes: misattributed conjecture (no change to the Lean statement). &
 Provenance audit (verbatim quote required)\\
@@ -313,7 +358,7 @@ the solution slot, so it is kept as supplementary material.
 
 \paragraph{A bridge to an external proof (Courtade--Kumar).}
 The Courtade--Kumar conjecture ($I(f(X);Y)\le1-h(\alpha)$ for Boolean $f$ under BSC$(\alpha)$
-noise) was proved in September 2026 by several groups. One proof (Chen et~al., arXiv:2609.24931)
+noise) was proved in September 2026 by several groups. One proof (Chen et~al., arXiv:2609.24931~\cite{cgjlmnw})
 is formalized in Lean in a separate repository of about 45{,}500 modules on Lean v4.33.1. The
 catalog uses v4.36.0, so the proof cannot be imported. Its target proposition, however, depends
 only on Mathlib.
@@ -331,7 +376,7 @@ A single-kernel check would need a bridge project on the external toolchain.
 
 \paragraph{Claimed resolutions are tracked, not trusted.}
 Several catalog problems are claimed resolved by preprints from 2026. Examples are Marton's inner
-bound (Huang--Liu--Liu, arXiv:2608.19869), the Li--M\'edard conjecture (Yu, arXiv:2611.00868),
+bound (Huang--Liu--Liu, arXiv:2608.19869~\cite{hll}), the Li--M\'edard conjecture (Yu, arXiv:2611.00868~\cite{yu}),
 sharp continuity of quantum conditional entropy (arXiv:2607.24687), and good qLDPC codes. The
 catalog records these as \code{claimed-resolved}, with the evidence and the gap. For example,
 the full Huang--Liu--Liu chain has now been independently checked by agents in this repository,
@@ -360,7 +405,7 @@ renamed and marked retired, together with its disproof. Never keep it as the pro
 the same quantity, proving the two definitions equal is cheap. It is also strong evidence for both.
 \end{enumerate}
 
-\section{Limitations}
+\section{Limitations}\label{sec:limits}
 
 Certificates establish non-vacuity and agreement with special cases. They cannot establish that a
 statement says what the literature means. Most of the auditing described here was done by AI

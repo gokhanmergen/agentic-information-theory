@@ -2,7 +2,8 @@
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{mathtools}
 \usepackage{booktabs}
-\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
 
 % IEEEtran theorem styling (override amsthm only for clean QED / theorem defs)
 \newtheorem{theorem}{Theorem}
@@ -55,6 +56,9 @@
   this manuscript with AI assistance; the human authors are responsible for the
   content. See the Contribution and AI-Use Statement.}}
 
+% Allow a little extra inter-word stretch to avoid lines running into the margin.
+\setlength{\emergencystretch}{2em}
+
 \begin{document}
 
 \markboth{Strict Suboptimality of the Cuff--Su--El Gamal Cascade Outer Bound}%
@@ -63,13 +67,14 @@
 \maketitle
 
 \begin{abstract}
-Consider the three-node cascade lossy source coding network in which Node~1
+This paper asks whether a natural single-letter outer bound of Cuff, Su, and
+El~Gamal (2009) is tight for three-node cascade lossy source coding with side
+information available only at the intermediate node. In this network, Node~1
 observes an i.i.d.\ source $X^n$ and transmits a message $M_1$ of rate $R_1$ to
 Node~2; Node~2 observes $(M_1, Y^n)$ with correlated side information $Y^n$ and
 transmits a message $M_2$ of rate $R_2$ to Node~3; and Node~3 produces a
 reconstruction $\Xhat^n$ satisfying an average single-letter distortion
-constraint $D$. A natural single-letter outer bound due to Cuff, Su, and
-El~Gamal (2009) consists of all rate pairs $(R_1, R_2)$ satisfying
+constraint $D$. The Cuff--Su--El~Gamal outer bound consists of all rate pairs $(R_1, R_2)$ satisfying
 $R_1 \ge I(X; U \mid Y)$ and $R_2 \ge I(X, Y; \Xhat)$ for some auxiliary random
 variable $U$ and reconstruction $\Xhat$ forming $U - X - Y$ and
 $X - (U, Y) - \Xhat$ with $\E[d(X, \Xhat)] \le D$. We prove that this outer
@@ -110,6 +115,8 @@ bounds.
 \end{IEEEkeywords}
 
 \IEEEpeerreviewmaketitle
+
+{\small\setcounter{tocdepth}{2}\tableofcontents}
 
 \section{Introduction}\label{sec:intro}
 
@@ -153,6 +160,24 @@ outer bound~\eqref{eq:cse-outer} is \emph{strictly suboptimal} for
 finite-alphabet DMSs, and the gap in $R_2$ at fixed $R_1$ and $D$ can be made
 \emph{arbitrarily large}.
 
+\paragraph*{Overview in plain terms}
+The outer bound~\eqref{eq:cse-outer} allows Node~1 to describe $X^n$ with a
+\emph{randomized} description $U$, and charges the second hop only for the
+information that the reconstruction carries about the sources, not for any
+extra randomness it contains. Real codes, by contrast, are deterministic
+maps, so the relay must spend second-hop rate on every bit of the
+reconstruction it sends, including the ``noise'' left over from Node~1's
+quantization that the relay cannot remove. We show that this mismatch (which
+we call \emph{local randomness}) is the only structural advantage of the bound
+over the true region, and that it can be made to matter a great deal. In a
+Gaussian cascade, when Node~1 operates near its minimum possible rate, any
+real code needs a second-hop rate that blows up, while the outer bound stays
+finite; finely quantizing this Gaussian example turns it into a
+finite-alphabet counterexample with an arbitrarily large gap. A separate
+binary example with erased side information shows a strict gap between the
+outer bound and the Cuff--Su--El~Gamal inner bound (an achievable region);
+whether that gap is also operational is left as a conjecture.
+
 \subsection{Related Work}\label{sec:related}
 
 Cascade source coding without side information was introduced and solved by
@@ -187,7 +212,8 @@ critically different from the Node-2-only model studied here:
   R_1 \ge I(X; U, V \mid Y), \qquad R_2 \ge I(X; V) + I(U, Y; \Xhat \mid V),
   \end{equation}
   over $(U, V) - X - Y$ and $X - (U, V, Y) - \Xhat$. For estimating the sum
-  $X + Y$ of jointly Gaussian sources under MSE distortion, they analyzed the
+  $X + Y$ of jointly Gaussian sources under mean-squared-error (MSE)
+  distortion, they analyzed the
   inner bound~\eqref{eq:cse-inner} and identified a variance threshold between
   relaying and recompression. Related strong converses and rate-region
   approximations for multiterminal source coding were developed by Gu, Jana, and
@@ -264,6 +290,17 @@ Our results are organized into four theorems:
   positive closed-form margin.
 \end{enumerate}
 
+\emph{Organization.} Section~\ref{sec:setup} defines the operational region
+$\Rop$ and the outer bound $\Rout$ precisely and proves
+Theorem~\ref{thm:tensor}. Section~\ref{sec:gauss} proves the
+quadratic-Gaussian converse, Theorem~\ref{thm:gauss-conv}.
+Section~\ref{sec:finite} transfers it to finite alphabets
+(Theorem~\ref{thm:finite}), first analytically on a uniform grid
+(Section~\ref{sec:analytical}) and then numerically with Lloyd--Max
+quantizers (Section~\ref{sec:lloydmax}). Section~\ref{sec:bec} treats the
+binary erasure example (Theorem~\ref{thm:bec}), and
+Section~\ref{sec:discussion} lists open problems.
+
 \emph{Notation.} Throughout, discrete entropies $H(\cdot)$ and mutual
 informations $I(\cdot; \cdot)$ are in bits ($\log_2$), except in
 Section~\ref{sec:gauss} where differential entropies $h(\cdot)$, natural-log
@@ -271,7 +308,7 @@ entropies $\Hnat(\cdot)$, and natural-log mutual informations $\Inat(\cdot;\cdot
 are in nats ($\ln$), while rates $(R_1, R_2)$ are always in bits per source
 symbol. The binary entropy function is $h_2(u) := -u\log_2 u - (1-u)\log_2(1-u)$
 with $0\log_2 0 := 0$; $\phi$ and $\Phi$ denote the standard normal density and
-CDF; $\|\cdot\|$ is the Euclidean norm on $\R^n$; and $\lambda_n$ denotes
+cumulative distribution function (CDF); $\|\cdot\|$ is the Euclidean norm on $\R^n$; and $\lambda_n$ denotes
 $n$-dimensional Lebesgue measure.
 
 \section{Problem Formulation and the Local-Randomness Obstruction}\label{sec:setup}
@@ -518,7 +555,7 @@ $X$ given $(U_G, Y)$ is
 $(1 + \sigma_N^{-2} + \sigma_W^{-2})^{-1} = (\sigma_{X|Y}^{-2} + D_G^{-1} - \sigma_{X|Y}^{-2})^{-1} = D_G$,
 and $\Xhat_G = \E[X \mid U_G, Y] = D_G(U_G/\sigma_W^2 + Y/\sigma_N^2)$. Thus
 $I(X; U_G \mid Y) = \frac{1}{2}\log_2(\sigma_{X|Y}^2 / D_G) = \RWZ(D_G)$. By
-orthogonality of MMSE, $\Var(\Xhat_G) = 1 - D_G$, while given $(X, Y)$ the sole
+orthogonality of minimum mean-square error (MMSE) estimation, $\Var(\Xhat_G) = 1 - D_G$, while given $(X, Y)$ the sole
 randomness in $\Xhat_G$ is $(D_G/\sigma_W^2) W$, which has variance
 $D_G^2/\sigma_W^2 = D_G(1 - D_G/\sigma_{X|Y}^2)$. Taking the log-ratio gives
 \eqref{eq:gauss-outer-r2}.

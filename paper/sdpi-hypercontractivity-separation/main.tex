@@ -3,11 +3,12 @@
 \usepackage{amsmath,amssymb,amsfonts}
 \usepackage{array}
 \usepackage{booktabs}
-\usepackage[hidelinks]{hyperref}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
 \usepackage{tikz}
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.18}
 \usepgfplotslibrary{fillbetween}
+\setlength{\emergencystretch}{3em}
 
 % IEEEtran's native theorem styling
 \newtheorem{theorem}{Theorem}
@@ -48,7 +49,9 @@
 \maketitle
 
 \begin{abstract}
-For a finite full-support bipartite source $(X,Y)\sim Q_X\times W = Q_Y\times W^*$, the input-dependent Kullback--Leibler (KL) strong data processing constant $\sKL(Q_X,W)$ always dominates the Pearson $\chi^2$ contraction constant $\schi(Q_X,W)=\rho_m^2(X;Y)$, where $\rho_m(X;Y)$ is the Hirschfeld--Gebelein--R\'enyi maximal correlation. While $\sKL(Q_X,W)$ and $\sKL(Q_Y,W^*)$ govern the two extremal boundary slopes ($q\to 1^+$ and $q\to\infty$) of the hypercontractivity ribbon $\mathcal{R}(P_{XY})$, it has remained open whether \emph{two-sided} KL/$\chi^2$ equality $\sKL(Q_X,W)=\sKL(Q_Y,W^*)=\rho_m^2(X;Y)$ forces the entire hypercontractivity ribbon to coincide with the Bonami--Beckner hyperbola $\frac{p-1}{q-1}\ge\rho_m^2(X;Y)$.
+This paper asks whether a finite bipartite source $(X,Y)$ whose Kullback--Leibler (KL) and $\chi^2$ strong data processing inequality (SDPI) constants coincide in both directions must have a hypercontractivity ribbon equal to the Bonami--Beckner region determined by its maximal correlation. We show that it need not, by an explicit $4\times 4$ channel; the disproof is elementary and machine-verified in Lean~4. We also prove general third- and fourth-order perturbation results that explain the mechanism.
+
+In more detail, for a finite full-support bipartite source $(X,Y)\sim Q_X\times W = Q_Y\times W^*$, the input-dependent KL strong data processing constant $\sKL(Q_X,W)$ always dominates the Pearson $\chi^2$ contraction constant $\schi(Q_X,W)=\rho_m^2(X;Y)$, where $\rho_m(X;Y)$ is the Hirschfeld--Gebelein--R\'enyi maximal correlation. While $\sKL(Q_X,W)$ and $\sKL(Q_Y,W^*)$ govern the two extremal boundary slopes ($q\to 1^+$ and $q\to\infty$) of the hypercontractivity ribbon $\mathcal{R}(P_{XY})$, it has remained open whether \emph{two-sided} KL/$\chi^2$ equality $\sKL(Q_X,W)=\sKL(Q_Y,W^*)=\rho_m^2(X;Y)$ forces the entire hypercontractivity ribbon to coincide with the Bonami--Beckner hyperbola $\frac{p-1}{q-1}\ge\rho_m^2(X;Y)$.
 
 We resolve this question in the negative with an explicit, strictly positive, symmetric $4\times 4$ circulant channel $W=\circmat(\frac{23}{56},\frac{12}{56},\frac{9}{56},\frac{12}{56})$ at uniform input $Q_X=Q_Y=U_4$ (which is even embeddable in a continuous-time reversible Markov semigroup on $\Z_4$). Both parts of the disproof are completely elementary and require no interval arithmetic: (i) global KL contraction $\sKL(U_4,W)=\sKL(U_4,W^*)=\schi(U_4,W)=\frac{1}{16}$ is proved analytically via a $\Z_4$ parity chain-rule decomposition, a logarithmic lower bound on binary relative entropy, and a degree-$5$ univariate polynomial with all six integer Bernstein coefficients strictly positive on $[0,1]$---even though $W$ lies strictly in the non-concave regime $\etachi(W)\ge\frac{7}{64}>\frac{1}{16}$; (ii) violation of Nair's KL hypercontractivity ribbon inequality at the self-dual point $(p,q)=(\frac{5}{4},5)$ is certified by a single exact integer inequality for $f=(7^4,5^4,4^4,5^4)$ and a four-line Gibbs argument. Moreover, the entire disproof of Theorem~\ref{thm:counterexample} is formally machine-verified in Lean~4 + Mathlib ($1{,}449$ lines, zero \texttt{sorry}, standard axioms only, independently kernel-replayed at trust level~$0$ against the SHA-256-locked formal problem statement).
 
@@ -110,6 +113,12 @@ does its entire hypercontractivity ribbon $\mathcal{R}(P_{XY})$ necessarily coin
 \end{quote}
 
 Notice why this question is delicate. For every binary-input channel (including $\BSC$ and $\BEC$), the answer is \emph{yes}: for $\BSC$, two-sided equality forces $Q_X=\Unif\{0,1\}$ where Bonami--Beckner holds~\cite{AhlswedeGacs1976}; for $\BEC(\varepsilon)$ with uniform input, $\sKL(Q_Y,W^*)=\schi(Q_Y,W^*)=1-\varepsilon$ holds precisely for $\varepsilon\le\frac{1}{2}$, which is also the exact threshold where $\mathcal{R}(P_{XY})$ equals the Bonami--Beckner hyperbola~\cite{NairWang2016}. In continuous time, Bobkov and Tetali~\cite{BobkovTetali2006} and Raginsky~\cite{Raginsky2016} noted separations between modified logarithmic Sobolev inequalities (infinitesimal relative-entropy decay) and standard logarithmic Sobolev inequalities (infinitesimal $L^2$-hypercontractivity) for Markov semigroups, but those do not settle whether \emph{two-sided} global equality $\sKL=\schi$ at the spectral-gap value $\rho_m^2$ can coexist with a strict interior violation of~\eqref{eq:bb-hyperbola} for a single discrete bipartite source.
+
+\paragraph*{Overview in plain terms}
+Two standard ways to measure how much a noisy channel ``forgets'' are (i)~how much it shrinks statistical divergences (the SDPI constants $\sKL$ and $\schi$) and (ii)~which norm-improving inequalities $\|Tf\|_q\le\|f\|_p$ it satisfies (the hypercontractivity ribbon). For the best-understood examples, such as the binary symmetric channel with uniform input, everything is governed by a single number, the maximal correlation $\rho_m$: the KL and $\chi^2$ constants both equal $\rho_m^2$, and the ribbon is exactly the Bonami--Beckner region~\eqref{eq:bb-hyperbola}. Since the KL constants control the two ends of the ribbon boundary, one might hope that ``KL equals $\chi^2$ in both directions'' already forces the whole ribbon to be Bonami--Beckner. We show this is false: for an explicit symmetric channel on four letters, the two limiting slopes of the ribbon boundary agree with the Bonami--Beckner hyperbola, yet the ribbon is strictly smaller than the Bonami--Beckner region in between. A fourth-order expansion around the constant function explains when and where such a bulge appears.
+
+\paragraph*{Acronyms and notation}
+KL: Kullback--Leibler; SDPI: strong data processing inequality; DMC: discrete memoryless channel; HGR: Hirschfeld--Gebelein--R\'enyi (maximal correlation); $\BSC$/$\BEC$: binary symmetric/erasure channel; $U_k$: the uniform distribution on $\Z_k$; $\circmat(a_0,\dots,a_{k-1})$: the circulant matrix with first row $(a_0,\dots,a_{k-1})$; $W^*$: the reverse channel; $T$: the conditional expectation operator. $\DKL$ is measured in bits and $\Dnat$ in nats. Full definitions are collected in Section~\ref{sec:prelim}.
 
 \subsection{Main Contributions}
 
@@ -199,7 +208,10 @@ Let $W$ be a finite reversible Markov kernel with full-support stationary distri
 \end{enumerate}
 \end{theorem}
 
-Equation~\eqref{eq:cosh-form} immediately explains the design of our counterexample: on a reversible kernel, any secondary eigenvalue $\lambda_j=\rho^2$ (as in a product of $\BSC$s) forces $B=0$ and $C_{\mathrm{HC}}^*(s)=C_{\mathrm{KL}}^*(\rho^2 s^2+1)$, making interior separation impossible at fourth order; pushing $\lambda_j$ into an open window $(\rho^2,\lambda^{\mathrm{crit}})$ preserves $C_{\mathrm{KL}}^*<0$ while driving $B>2\rho|C_{\mathrm{KL}}^*|$, causing the ribbon to bulge strictly inside the Bonami--Beckner hyperbola around $(1+\rho,1+1/\rho)$ while clinging to the hyperbola at both ends!
+Equation~\eqref{eq:cosh-form} immediately explains the design of our counterexample: on a reversible kernel, any secondary eigenvalue $\lambda_j=\rho^2$ (as in a product of $\BSC$s) forces $B=0$ and $C_{\mathrm{HC}}^*(s)=C_{\mathrm{KL}}^*(\rho^2 s^2+1)$, making interior separation impossible at fourth order; pushing $\lambda_j$ into an open window $(\rho^2,\lambda^{\mathrm{crit}})$ preserves $C_{\mathrm{KL}}^*<0$ while driving $B>2\rho|C_{\mathrm{KL}}^*|$, causing the ribbon to bulge strictly inside the Bonami--Beckner hyperbola around $(1+\rho,1+1/\rho)$ while clinging to the hyperbola at both ends.
+
+\paragraph*{Organization of the paper}
+Section~\ref{sec:prelim} fixes notation. Section~\ref{sec:third-order} proves Theorem~\ref{thm:third-order} and Corollary~\ref{cor:qsc}, and Section~\ref{sec:fourth-order} proves Theorem~\ref{thm:fourth-order}. Section~\ref{sec:proof-thm1} proves Theorem~\ref{thm:counterexample} in three steps: the spectral facts about $W$ (Section~\ref{subsec:spectral}), the global equality $\sKL=\frac{1}{16}$ (Section~\ref{subsec:global-skl}), and the integer witness violating Nair's inequality (Section~\ref{subsec:nair-viol}). Section~\ref{sec:geometry} plots the bulge, Section~\ref{sec:lean} describes the Lean~4 formalization, and Section~\ref{sec:discussion} lists open questions.
 
 \section{Preliminaries and Notation}\label{sec:prelim}
 
@@ -330,7 +342,7 @@ Applying $\ln(1+X+Y)=X+Y-\frac{1}{2}X^2+O(\epsilon^5)$ and dividing by $r$ yield
 \begin{align}\label{eq:lp-exp}
   \ln\|f\|_{L^r(Q)} &= \frac{r-1}{2}\epsilon^2
   + \epsilon^4\!\left[\frac{r-1}{2}\E_Q[w^2] + \frac{(r-1)(r-2)}{2}\E_Q[u^2 w]\right. \nonumber\\
-  &\qquad\qquad\qquad \left.+ \frac{(r-1)(r-2)(r-3)}{24}\kappa - \frac{r(r-1)^2}{8}\right] + O(\epsilon^5).
+  &\qquad\qquad \left.+ \frac{(r-1)(r-2)(r-3)}{24}\kappa - \frac{r(r-1)^2}{8}\right] + O(\epsilon^5).
 \end{align}
 For $Wf=1+\epsilon\sigma\rho u+\epsilon^2 Ww$, the same expansion applies with $\E_Q[(\sigma\rho u)^2]=\rho^2$, $\E_Q[(\sigma\rho u)^2 Ww]=\rho^2\E_Q[u^2 Ww]$, and $\E_Q[(\sigma\rho u)^4]=\rho^4\kappa$, so the $-\frac{1}{2}X^2/r$ term acquires a factor $\rho^4$. Evaluating~\eqref{eq:lp-exp} at $r=q=1+s$ for $Wf$ and at $r=p=1+\rho^2 s$ for $f$, subtracting, and dividing by $s=q-1>0$, the $\epsilon^2$ terms cancel and the $\epsilon^4$ coefficient is
 \begin{align*}
@@ -796,16 +808,16 @@ making the exact self-dual symmetry $u\leftrightarrow -u$ (i.e., $s\leftrightarr
 \section{Lean~4 Formalization and Machine Verification}\label{sec:lean}
 
 To eliminate any possibility of algebraic, boundary-case, or quantifier error in the disproof of Theorem~\ref{thm:counterexample}, we formalized the entire argument in Lean~4~\cite{deMouraUllrich2021} (toolchain \texttt{leanprover/lean4:v4.36.0}) with Mathlib~\cite{Mathlib2020} as the standalone $1{,}449$-line module
-\[
-  \texttt{attempts/sdpi-kl-vs-chisq-equality/code/lean/SdpiKlVsChisqEquality\_circulant.lean}
-\]
+\begin{center}
+  \footnotesize\path{attempts/sdpi-kl-vs-chisq-equality/code/lean/SdpiKlVsChisqEquality_circulant.lean}
+\end{center}
 (the repository's \texttt{Solutions/} slot holds an earlier, independent disproof via a
 three-state counterexample; this module was verified against the same frozen statement with the
 repository verifier by placing it temporarily in that slot),
 which proves
-\[
-  \texttt{theorem disproof : $\neg$ InfoTheory.Problems.SdpiKlVsChisqEquality.Statement}
-\]
+\begin{center}
+  \small\texttt{theorem disproof : $\neg$ InfoTheory.Problems.SdpiKlVsChisqEquality.Statement}
+\end{center}
 importing only the frozen problem specification and three standard Mathlib real-analysis modules (\texttt{MeanValue}, \texttt{Log.Deriv}, and \texttt{Log.NegMulLog}), with zero auxiliary dependencies on \texttt{InfoTheory.Known} or \texttt{InfoTheory.Bridge}.
 
 \subsection{Zero-Infinite-Series Second-Derivative Proof Architecture}

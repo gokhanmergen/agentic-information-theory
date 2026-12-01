@@ -1,11 +1,12 @@
 \documentclass[12pt,draftclsnofoot,onecolumn,journal]{IEEEtran}
 \usepackage{amsmath,amssymb}
-\usepackage[hidelinks]{hyperref}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
 \usepackage{booktabs}
 \usepackage{array}
 \usepackage{tikz}
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.18}
+\setlength{\emergencystretch}{3em}
 \usepgfplotslibrary{fillbetween}
 
 \newtheorem{theorem}{Theorem}
@@ -48,7 +49,16 @@ Statement.}}
 \maketitle
 
 \begin{abstract}
-Let $(X,Y)$ be the joint distribution of a uniform input $X$ on an $m$-letter
+This paper asks whether, for the $m$-ary symmetric channel, it is enough to
+test \emph{two-valued} functions in order to decide which exponent pairs
+$(p,q)$ belong to its hypercontractivity ribbon (the set of $(p,q)$ for which
+the channel's noise operator contracts $L^p$ into $L^q$). We show that the
+answer is yes for every alphabet size $m\ge 3$ and every crossover
+probability, even though two-valued functions do \emph{not} always achieve
+the general $L^p\to L^q$ operator norm; the main theorem is machine-checked
+in Lean~4.
+
+In detail, let $(X,Y)$ be the joint distribution of a uniform input $X$ on an $m$-letter
 alphabet ($m\ge 3$) passed through the $m$-ary symmetric channel
 $\QSC(m,\alpha)$ with crossover probability $\alpha\in[0,1]$, and let
 $T_\lambda f=\lambda f+(1-\lambda)\bar f$ be the associated self-adjoint
@@ -168,6 +178,35 @@ the validity of~\eqref{eq:hc-bilinear} over all \emph{two-valued} nonnegative
 functions $f,g:[m]\to\R_{\ge 0}$ imply $(p,q)\in\cR(\QSC(m,\alpha))$?}
 \medskip
 
+\paragraph*{Overview in plain terms}
+A hypercontractive inequality says that passing a function through a noisy
+channel makes it ``smoother'' in a quantitative sense: its $L^q$ norm after
+the channel is at most its $L^p$ norm before, for some $q\ge p$. The ribbon
+$\cR$ records exactly which pairs $(p,q)$ work. Checking membership directly
+means optimizing over all nonnegative functions on $[m]$, which is hard; the
+conjecture asks whether one may restrict attention to functions taking only
+two values, which reduces the search to a one-parameter family for each way
+of splitting $[m]$ into two groups. Our answer is that this restriction is
+always valid for the ribbon. The surprise is that it is \emph{not} valid for
+the closely related question of computing the full operator norm
+$\|T_\lambda\|_{p\to q}$ when the channel is ``anti-correlated''
+($\lambda<0$) and $1<p<2<q$: there, the best functions can take three values.
+The two questions nonetheless have the same answer at the threshold
+$\|T_\lambda\|_{p\to q}=1$ that defines the ribbon.
+
+\paragraph*{Notation at a glance}
+$[m]=\{1,\dots,m\}$; $\Unif([m])$ is the uniform distribution on $[m]$;
+$\|f\|_r=(\frac1m\sum_i |f_i|^r)^{1/r}$ is the normalized $L^r$ norm under
+$\Unif([m])$; $r'=r/(r-1)$ is the H\"older conjugate of $r$; $\bar f$ is the
+mean of $f$; $T_\lambda$ is the channel operator~\eqref{eq:Tlam} with
+eigenvalue $\lambda$, and we write $\lambda=-\mu$ with $\mu>0$ in the
+negative-correlation regime; $\DKL$ is the Kullback--Leibler (KL)
+divergence; a function is \emph{two-valued} if it takes at most two distinct
+values, and the ``partition $k$'' refers to the two-valued functions that
+(up to scaling and permuting coordinates) equal $t\in[0,1]$ on $k$
+coordinates and $1$ on the remaining $m-k$, e.g.\ $f=(t,\dots,t,1)$ for
+$k=m-1$.
+
 \subsection{Related work}
 
 The continuous-time counterpart of $T_\lambda$---the Potts (complete-graph)
@@ -280,6 +319,22 @@ Mathlib~\cite{MouraUllrich21,Mathlib20} against the frozen problem statement
 \texttt{HypercontractivityRibbonDiscrete.Statement}, passing independent
 kernel replay at trust level~$0$ with standard axioms only
 (Section~\ref{sec:lean}).
+
+\paragraph*{Organization of the paper}
+Section~\ref{sec:prelim} sets up notation and shows that two-valued testing
+of the bilinear inequality, of $\|T_\lambda f\|_q\le\|f\|_p$, and of its dual
+are all equivalent, and that the full operator inequality implies Nair's KL
+inequality (Proposition~\ref{prop:equiv}). Section~\ref{sec:opnorm} proves that the operator
+norm is attained by two-valued functions outside the quadrant
+$\{\lambda<0,\;1<p<2<q\}$ (Theorem~\ref{thm:opnorm-2val}).
+Section~\ref{sec:quadrant} studies that quadrant: it exhibits certified
+three-valued maximizers (Theorem~\ref{thm:3val}) and proves the self-dual
+inequality (Theorem~\ref{thm:selfdual}). Section~\ref{sec:resolution}
+completes the proof of Theorem~\ref{thm:main} via the relaxation $\cD_m$ and
+a concavity lemma, and also proves Theorem~\ref{thm:pos-single} and
+Corollary~\ref{cor:computable}. Section~\ref{sec:lean} describes the Lean~4
+formalization, and Section~\ref{sec:discussion} discusses open questions.
+Table~\ref{tab:regimes} and Fig.~\ref{fig:phase} summarize the regimes.
 
 \begin{table}[t]
 \centering
@@ -1325,18 +1380,21 @@ The complete resolution of the Two-Valued Extremizer Conjecture
 in the module
 \path{lean/InfoTheory/Solutions/HypercontractivityRibbonDiscrete.lean}
 ($4{,}316$ lines), proving the exact target theorem
-\[
-\texttt{theorem proof : InfoTheory.Problems.HypercontractivityRibbonDiscrete.Statement}
-\]
+\begin{center}
+\small\texttt{theorem proof : InfoTheory.Problems.HypercontractivityRibbonDiscrete.Statement}
+\end{center}
 against the frozen problem file
-\path{lean/InfoTheory/Problems/HypercontractivityRibbonDiscrete.lean}
-(whose SHA-256 lock is certified via \texttt{verify\_proof.py -{}-check-lock}).
+\begin{center}
+\small\path{lean/InfoTheory/Problems/HypercontractivityRibbonDiscrete.lean}
+\end{center}
+(whose SHA-256 lock is certified via
+\path{verify_proof.py --check-lock}).
 
 \subsection{Kernel certification and trust base}
 
 Executing the repository verifier
 \begin{center}
-\small\texttt{python3 scripts/verify\_proof.py -{}-verify hypercontractivity-ribbon-discrete}
+\footnotesize\texttt{python3 scripts/verify\_proof.py -{}-verify hypercontractivity-ribbon-discrete}
 \end{center}
 certifies \texttt{proof} through two independent checks:
 \begin{enumerate}

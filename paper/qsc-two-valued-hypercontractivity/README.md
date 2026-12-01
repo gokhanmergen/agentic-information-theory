@@ -2,6 +2,8 @@
 
 Manuscript resolving the Two-Valued Extremizer Conjecture for the uniform-input $m$-ary symmetric channel $\mathrm{QSC}(m, \alpha)$ formalized in `lean/InfoTheory/Problems/HypercontractivityRibbonDiscrete.lean` (catalog problem `problems/hypercontractivity-ribbon-discrete.md`).
 
+**Plain-language summary:** When a symbol from an alphabet of size m is sent through a noisy channel that either keeps it or replaces it by a uniformly random other symbol, hypercontractivity measures how much the noise smooths out functions of the symbol, and the question is whether checking only functions that take two values is enough to decide when this smoothing inequality holds. The paper shows that it is enough for every alphabet size of at least 3 and every noise level, even though two-valued functions are not always the worst case for the closely related operator-norm problem, where certified three-valued examples exist. The main theorem is kernel-checked in Lean 4; the manuscript itself is AI-generated and unrefereed, and an audit note below records that the positive-correlation half follows from earlier work of Wolff (2007).
+
 ## Main Results
 
 1. **Theorem 1 (Complete, Lean 4 Kernel-Verified Resolution of `InfoTheory.Problems.HypercontractivityRibbonDiscrete.Statement`):**
