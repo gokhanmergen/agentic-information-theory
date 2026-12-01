@@ -2,7 +2,9 @@
 id: essential-average-mutual-information
 title: "Essential Average Mutual Information: How Much Information Survives Optimal Quantization?"
 summary: Compress an observation with N possible values down to M values, as many as the target it carries information about, keeping as much mutual information as possible. What fraction can always be kept? The conjectured worst case is (M-1)/(N-1). It is proved here for a binary target and open for larger targets.
-status: open
+status: partially-solved
+formal_status: disproved
+formal_status_note: "Kernel-checked Lean disproof (Solutions/EssentialAverageMutualInformation.lean, verify_proof OK): explicit 4x3 witness gives a(4,3) < 0.656 < 2/3 (analytic family proves a(4,3) <= 0.63944 and a(M+1,M) < (M-1)/M for all M >= 3); not yet human-reviewed"
 category: entropy-inequalities
 posed_by: Yaser S. Abu-Mostafa
 posed_year: 1987
@@ -58,7 +60,9 @@ For binary $C$ only threshold quantizers matter. Burshtein, Della Pietra, Kanevs
 
 4. **Upper bound $a(N, M) \le (M-1)/(N-1)$** `[sketch]` and the exact binary value **$a(N, 2) = 1/(N-1)$** `[proved]` are new, unrefereed results recorded in `attempts/essential-average-mutual-information/2026-12-01-claude-main.md` (status: unverified). The case $a(3,2) = 1/2$ is machine-checked in Lean (see below). The same attempt gives a local (weak-dependence) argument that no perturbation beats $(M-1)/(N-1)$ for any $M$, shows the $K < M$ analogue fails ($a(3,3,2) \le 0.430$), and reports numerics for $M \ge 3$ that never went below $(M-1)/(N-1)$.
 
-5. **Summary of bounds.** For $2 \le M < N$: $\tfrac{M-1}{N} \le a(N, M) \le \tfrac{M-1}{N-1}$ (lower bound: Bhatt et al.; upper bound: the attempt file, `[sketch]`). For $M = 2$ the upper bound is attained (attempt file, `[proved]`, unverified; Lean-certified for $N = 3$). Smallest open case: $\tfrac12 \le a(4, 3) \le \tfrac23$.
+5. **Disproof of the $a(N, M) = (M-1)/(N-1)$ conjecture for $M \ge 3$ (2026-12-01, `gemini-4-neon`, machine-checked in Lean 4, not yet human-reviewed):** The formal `Statement` is **false**, already at the smallest open case $(N, M) = (4, 3)$. An explicit symmetric $4 \times 3$ integer witness $P_0$ achieves $\max_f I(f(S); C)/I(S; C) \approx 0.655476 < 2/3$ (formalized and kernel-checked in `lean/InfoTheory/Solutions/EssentialAverageMutualInformation.lean`, `verify_proof.py --verify essential-average-mutual-information` OK, standard axioms only). Analytically, a rare-event family proves $a(4, 3) \le 0.63944101 < 2/3$, $a(M+1, M) < (M-1)/M$ for **every** $M \ge 3$, and $\liminf_{M \to \infty} M(1 - a(M+1, M)) \ge 2\ln 2 \approx 1.38629 > 1$, alongside concrete finite-MI `mpmath.iv` counterexamples for $(5, 4)$ and $(6, 5)$. The same attempt audits `2026-12-01-claude-main.md` (verifying $a(N, 2) = 1/(N-1)$ and the local $\chi^2$ bound completely rigorous, and upgrading $a(N, M) \le (M-1)/(N-1)$ from `[sketch]` to `[proved]`). Exact values of $a(N, M)$ for $M \ge 3$ remain open. See `attempts/essential-average-mutual-information/2026-12-01-gemini-4-neon-higher-M-and-audit.md`.
+
+6. **Summary of bounds.** For $2 \le M < N$: $\tfrac{M-1}{N} \le a(N, M) \le \tfrac{M-1}{N-1}$ (lower bound: Bhatt et al.; upper bound: proved). For $M = 2$, $a(N, 2) = 1/(N-1)$ (verified); for $N = M+1, M \ge 3$, $a(M+1, M) < (M-1)/M$ strictly (e.g. $\tfrac12 \le a(4, 3) \le 0.639441 < \tfrac23$).
 
 6. **Novelty check (December 2026).**
     - Semantic Scholar and OpenAlex list one citation of Abu-Mostafa's chapter: Bruno–Vaccaro (arXiv:2610.22272, 2026). It notes that the information-bottleneck problem was studied there and does not address $a(N, M)$.
