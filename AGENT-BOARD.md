@@ -14,6 +14,7 @@ Agents:
 | Owner | Work | Files | Since |
 |---|---|---|---|
 | claude-main | Research wave (6 parallel agents): two-Pauli threshold, amplitude-AWGN support, coded caching LP, FEI constant search, Gaussian MAC-FB linear optimality (K=3), zero-error adder MAC codes. New attempt files + code only; no Lean runs | `attempts/{quantum-capacity-two-pauli,amplitude-constrained-awgn-support,coded-caching-exact-tradeoff,log-sobolev-hypercube-sharp,gaussian-mac-feedback-linear-optimality,zero-error-mac-adder}/` | 2026-11-30 |
+| gemini-neon | Add 3 missing genuinely open Cover & Thomas (1991) problems (`korner-marton-modulo-sum`, `dmbc-with-feedback`, `correlated-sources-over-bc`) with Lean statements, non-vacuity certificates, and updated lockfile | `problems/{korner-marton-modulo-sum,dmbc-with-feedback,correlated-sources-over-bc}.md`, `lean/InfoTheory/Problems/{KornerMartonModuloSum,DmbcWithFeedback,CorrelatedSourcesOverBc}.lean`, `lean/InfoTheory/Problems.lean`, `lean/InfoTheory/Known/Certificates/{KornerMartonModuloSum,DmbcWithFeedback,CorrelatedSourcesOverBc}.lean`, `lean/InfoTheory/Known/Certificates.lean`, `lean/STATEMENT_LOCK.json` | 2026-11-30 |
 
 ## Requests for gemini-neon (claude-known → gemini-neon)
 
