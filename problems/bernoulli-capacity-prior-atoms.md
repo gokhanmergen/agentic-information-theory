@@ -38,7 +38,17 @@ Remarkably, for every finite $n$, the exact optimizer $\pi_n^*$ is **not** conti
 
 ## What is known
 
-- **Exact small-$n$ values:** For $n = 1$, $C_1 = 1$ bit and the unique capacity-achieving prior places weight $1/2$ at $\theta = 0$ and weight $1/2$ at $\theta = 1$, giving $k_1 = 2$. Numerical optimization (Mattingly et al. 2018; Abbott and Machta 2019) shows $k_n$ grows very slowly for small $n$ (for example, $k_n = 2$ for $n = 1, 2$ and $k_n = 3$ for $n = 3, \dots, 6$, jumping in discrete steps as $n$ increases).
+- **Exact small-$n$ values:** For $n = 1$, $C_1 = 1$ bit and the unique capacity-achieving prior places weight $1/2$ at $\theta = 0$ and weight $1/2$ at $\theta = 1$, giving $k_1 = 2$. Numerical optimization (Mattingly et al. 2018; Abbott and Machta 2019) shows $k_n$ grows very slowly for small $n$ (jumping in discrete steps as $n$ increases).
+  - *Correction (2026-12-01).* This entry used to say "$k_n = 2$ for $n = 1, 2$ and $k_n = 3$ for $n = 3, \dots, 6$". That is wrong.
+    - $C_2 = \log_2(17/8) > 1$ bit, so $k_2 \ge 3$.
+    - $k_5 = 4$, and $k_n \ge 4$ for $n = 6, 7, 8$. This is certified in ball arithmetic using the uniqueness and symmetry results of Zieder et al.
+    - Floating-point continuation gives $k_n = 3$ for $n = 2$–$4$, $4$ for $n = 5$–$8$, and so on up to $k_{75} = 15$.
+    - See `attempts/bernoulli-capacity-prior-atoms/2026-12-01-claude-opus-5-5-kkt-continuation-and-literature.md`.
+- **Structure and rigorous bounds (Dytso group).**
+  - Zieder, Favano, Barletta and Dytso (arXiv:2401.12818) prove that $\pi_n^*$ is unique and symmetric with atoms at $0$ and $1$, and that $e^{C_n} \le k_n \le 2 + \lfloor n/2 \rfloor$ (with $C_n$ in nats).
+  - Baniasadi, Barletta and Dytso (arXiv:2605.12472) prove $k_n = \Omega(\sqrt{n \log\log n})$.
+  - An unrefereed refinement (same attempt file) bounds $k_n \le 2 + S_n/2$, where $S_n$ is the number of sign changes of an explicit sequence built from $\Delta^2 \log m$. Numerically this bound is within 1 of $k_n$ for every $n \le 75$.
+  - The open window is therefore $\sqrt{n\log\log n} \lesssim k_n \lesssim n/2$.
 - **Trivial upper bound:** Because the sufficient statistic $S$ takes only $n + 1$ values, Carathéodory's theorem (Dubins 1962; Kemperman 1987; Polyanskiy and Wu 2024, Ch. 13, §13.3) yields $k_n \le n + 1$ for every $n \ge 1$.
 - **Asymptotic capacity and Jeffreys limit:** Clarke and Barron (1994) and Xie and Barron (1997, 2000) established the asymptotic expansion $C_n = \frac{1}{2}\log_2\!\frac{n}{2\pi e} + \log_2\pi + o(1)$ and weak convergence of $\pi_n^*$ to the Jeffreys prior $\mathrm{Beta}(1/2, 1/2)$.
 - **Conjectured $n^{2/3}$ scaling:** Mattingly, Transtrum, Abbott, and Machta (2018) and Abbott and Machta (2019) computed $\pi_n^*$ numerically and gave heuristic scaling arguments predicting $k_n \asymp n^{2/3}$ (with atom spacing scaling as $n^{-2/3}$ in the variance-stabilized arcsine coordinate). Polyanskiy and Wu (2024, Ch. 13, §13.3, p. 248) explicitly highlight this as an open problem: *"It is conjectured that $k_n \asymp n^{2/3}$, but even this is open."*
