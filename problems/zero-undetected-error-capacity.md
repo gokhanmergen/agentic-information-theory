@@ -68,18 +68,27 @@ combinatorial subtleties closely parallel to Shannon's zero-error capacity.
 - **Relation to ordinary capacity on erasures-only / binary-output channels (Pinsker–Ševerdjaev
   1970; Ahlswede–Cai–Zhang 1996):** For the binary erasure channel $\mathsf{BEC}(\varepsilon)$,
   $C_{0u}(\mathsf{BEC}(\varepsilon)) = 1 - \varepsilon = C(\mathsf{BEC}(\varepsilon))$, even though
-  $C_0(\mathsf{BEC}(\varepsilon)) = 0$. More generally, whenever every output $y$ can be produced by
-  at most two inputs, or for channels whose bipartite graph satisfies strong structural conditions,
-  $C_{0u}(W)$ equals $C(W)$ or an explicit single-letter value.
+  $C_0(\mathsf{BEC}(\varepsilon)) = 0$.
+  - $C_{0u} = C$ when the bipartite channel graph is acyclic (Pinsker–Ševerdjaev).
+  - $C_{0u} = C$ when $W$ factorises as $A(x)B(y)$ on its support (Csiszár–Narayan).
+  - *Correction (2026-12-01).* This entry used to say that "at most two inputs per output" is
+    enough. It is not. In the ternary typewriter $T_\varepsilon$ every output has two preimages,
+    yet $C_{0u}(T_\varepsilon) \le 1 < C(T_\varepsilon)$ for $\varepsilon < 0.1403$. The 1-bit
+    bound is BLS ISIT 2013, as cited in BLS 2014.
 - **Strict gap below $C(W)$ and relation to $C_0(W)$ (Csiszár–Narayan 1995; Ahlswede–Cai–Zhang
   1996):** Ahlswede, Cai, and Zhang (1996) gave channels where $C_{0u}(W)$ is strictly less than
   $C(W)$ and studied single-letter upper bounds via hypergraph / list-decoding relaxations.
-- **Refined upper and lower bounds (Bunte–Lapidoth–Samorodnitsky 2014):** Bunte, Lapidoth, and
-  Samorodnitsky (2014) established new single-letter upper bounds on $C_{0u}(W)$ (as well as
-  improved lower bounds via random coding with typical-set erasure decoders), proving in particular
-  that for the symmetric ternary typewriter channel (and generalizations), $C_{0u}(W)$ is strictly
-  smaller than the previously best upper bounds; yet even for small channels such as the $5$-ary
-  typewriter channel, the exact value of $C_{0u}(W)$ remains open.
+- **Bunte–Lapidoth–Samorodnitsky 2014 (corrected 2026-12-01).**
+  - They prove the Ahlswede–Cai–Zhang conjecture that $C_{0u} \to$ Sperner capacity for
+    $\varepsilon$-noise channels (Thm I.1).
+  - They also prove the multi-letter formula $C_{0u} = \lim = \sup_n \frac1n \max$ of Forney's
+    $n$-letter bound over inputs uniform on their support (Thm III.1).
+  - *Consequence.* $C_{0u}$ is lower semicomputable, so the Lean `Statement` is equivalent to
+    upper semicomputability. That remains open.
+  - The symmetric $q$-ary typewriter ($\varepsilon = 1/2$) is solved: $C_{0u} = C = \log_2(q/2)$.
+  - The open small cases are the asymmetric typewriters $T_\varepsilon$, $\varepsilon \ne 1/2$.
+    Certified 2–4-letter LM lower bounds for $T_\varepsilon$ (unrefereed) are in
+    `attempts/zero-undetected-error-capacity/2026-12-01-claude-opus-5-5-lsc-and-ternary-typewriter.md`.
 - **Maximal vs. average erasure probability:** By standard expurgation, requiring maximal erasure
   probability $\max_m e_{\mathrm{er}}(m) \le \varepsilon$ yields the same capacity $C_{0u}(W)$ as
   requiring average erasure probability $\le \varepsilon$ (while preserving the strict
@@ -116,5 +125,5 @@ combinatorial subtleties closely parallel to Shannon's zero-error capacity.
 - R. Ahlswede, N. Cai, and Z. Zhang, "Erasure, list, and detection zero-error capacities for low
   noise and a relation to identification," *IEEE Trans. Inf. Theory*, vol. 42, no. 1, pp. 55–62,
   1996.
-- C. Bunte, A. Lapidoth, and A. Samorodnitsky, "A new upper bound on the zero-undetected-error
-  capacity," *IEEE Trans. Inf. Theory*, vol. 60, no. 7, pp. 3839–3848, 2014.
+- C. Bunte, A. Lapidoth, and A. Samorodnitsky, "The zero-undetected-error capacity approaches the
+  Sperner capacity," *IEEE Trans. Inf. Theory*, vol. 60, no. 7, pp. 3825–3833, 2014; arXiv:1309.4930.
