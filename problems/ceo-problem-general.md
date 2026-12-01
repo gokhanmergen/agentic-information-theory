@@ -71,6 +71,12 @@ symmetric CEO problem, which is the frozen Lean statement.
 
 ## What is known
 
+- **Berger–Tung sum rate (2026-12-01, unrefereed).**
+  - *Proved.* The BT sum-rate/distortion problem reduces to two independent mean-zero laws of the sensors' posterior biases. So binary test channels and $|Q| \le 2$ suffice.
+  - *Conditional.* Assume one explicit scalar inequality (E), which is checked on a 60-digit grid and proved near equality. Then the BT sum rate equals the single-sensor rate $R_1(p_{\min}, D) = 1 - h\big(\tfrac{D - p_{\min}}{1 - 2p_{\min}}\big)$. So under Hamming loss BT gains nothing from the second sensor's sum rate.
+  - *Consequence.* The open question becomes whether any scheme can beat the single-sensor rate.
+  - See `attempts/ceo-problem-general/2026-12-01-claude-opus-5-5-bt-sumrate-reduction.md`.
+
 - **Quadratic Gaussian CEO problem**: completely solved — Oohama (1998, 2005) established
   the sum-rate distortion function, and Prabhakaran, Tse, and Ramchandran (2004) and
   Oohama (2005) proved that the Berger–Tung inner bound is **tight** for the full
