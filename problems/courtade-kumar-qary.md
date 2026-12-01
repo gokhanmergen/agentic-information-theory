@@ -82,6 +82,11 @@ In their 2014 paper introducing the most-informative Boolean function conjecture
 - **Balanced ten-symbol three-coordinate case (computer-assisted attempt, 2026-12-01).** The
   [ten-symbol proof](../attempts/courtade-kumar-qary/2026-12-01-m7mdd77-balanced-ten-symbol-three-coordinate.md)
   gives the same uniqueness result among ten equiprobable outputs throughout the full noise range.
+- **Ten-symbol quantizers with low output entropy (computer-assisted attempt, 2026-12-01).** The
+  [flat-pair comparison](../attempts/courtade-kumar-qary/2026-12-01-m7mdd77-ten-symbol-flat-pair.md)
+  rules out three-coordinate quantizers at entropy at most 2.218 nats, including those
+  with at most nine labels. The remaining unequal-output comparison involves ten positive
+  fiber sizes from 6 through 242.
 - **Cartesian-product fibers (unverified attempt `attempts/courtade-kumar-qary/2026-11-29-m7mdd77-cartesian-fibers.md`, merged from PR #25, 2026-11-29):**
   for every $q$, $n$ and $0<\alpha<1-1/q$, the bound and its equality cases hold for quantizers whose nonempty fibers are
   products over disjoint coordinate blocks of Cartesian products or their complements. The attempt also gives the bound
