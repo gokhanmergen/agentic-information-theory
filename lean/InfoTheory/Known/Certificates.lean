@@ -16,6 +16,7 @@ import InfoTheory.Known.Certificates.CognitiveInterferenceChannel
 import InfoTheory.Known.Certificates.CommonInformationExactVsWyner
 import InfoTheory.Known.Certificates.ConditionalEntropyPowerConjecture
 import InfoTheory.Known.Certificates.ConditionalEntropySharpContinuity
+import InfoTheory.Known.Certificates.CorrelatedSourcesOverBc
 import InfoTheory.Known.Certificates.CorrelatedSourcesOverMac
 import InfoTheory.Known.Certificates.CourtadeKumar
 import InfoTheory.Known.Certificates.CourtadeKumarQary
@@ -27,6 +28,7 @@ import InfoTheory.Known.Certificates.DeletionChannelSmallDAsymptotics
 import InfoTheory.Known.Certificates.DiscreteEntropyPowerInequality
 import InfoTheory.Known.Certificates.DistributedHypothesisTestingExponent
 import InfoTheory.Known.Certificates.DmInterferenceChannelCapacity
+import InfoTheory.Known.Certificates.DmbcWithFeedback
 import InfoTheory.Known.Certificates.DmcZeroRateErrorExponent
 import InfoTheory.Known.Certificates.DnaStorageUnorderedChannel
 import InfoTheory.Known.Certificates.EditDistanceCodeCapacity
@@ -51,6 +53,7 @@ import InfoTheory.Known.Certificates.InsertionDeletionChannel
 import InfoTheory.Known.Certificates.InteractiveInfoComplexityCompression
 import InfoTheory.Known.Certificates.IntrinsicVsSecretKeyGap
 import InfoTheory.Known.Certificates.KissingNumberHighDim
+import InfoTheory.Known.Certificates.KornerMartonModuloSum
 import InfoTheory.Known.Certificates.LdpMinimaxKlSharp
 import InfoTheory.Known.Certificates.LiMedardConjecture
 import InfoTheory.Known.Certificates.LinearNetworkCodingGap

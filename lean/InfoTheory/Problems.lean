@@ -16,6 +16,7 @@ import InfoTheory.Problems.CognitiveInterferenceChannel
 import InfoTheory.Problems.CommonInformationExactVsWyner
 import InfoTheory.Problems.ConditionalEntropyPowerConjecture
 import InfoTheory.Problems.ConditionalEntropySharpContinuity
+import InfoTheory.Problems.CorrelatedSourcesOverBc
 import InfoTheory.Problems.CorrelatedSourcesOverMac
 import InfoTheory.Problems.CourtadeKumar
 import InfoTheory.Problems.CourtadeKumarQary
@@ -27,6 +28,7 @@ import InfoTheory.Problems.DeletionChannelSmallDAsymptotics
 import InfoTheory.Problems.DiscreteEntropyPowerInequality
 import InfoTheory.Problems.DistributedHypothesisTestingExponent
 import InfoTheory.Problems.DmInterferenceChannelCapacity
+import InfoTheory.Problems.DmbcWithFeedback
 import InfoTheory.Problems.DmcZeroRateErrorExponent
 import InfoTheory.Problems.DnaStorageUnorderedChannel
 import InfoTheory.Problems.EditDistanceCodeCapacity
@@ -51,6 +53,7 @@ import InfoTheory.Problems.InsertionDeletionChannel
 import InfoTheory.Problems.InteractiveInfoComplexityCompression
 import InfoTheory.Problems.IntrinsicVsSecretKeyGap
 import InfoTheory.Problems.KissingNumberHighDim
+import InfoTheory.Problems.KornerMartonModuloSum
 import InfoTheory.Problems.LdpMinimaxKlSharp
 import InfoTheory.Problems.LiMedardConjecture
 import InfoTheory.Problems.LinearNetworkCodingGap
@@ -138,6 +141,8 @@ def allProblems : List OpenProblem := [
   InfoTheory.Problems.CommonInformationExactVsWyner.problem,
   InfoTheory.Problems.ConditionalEntropyPowerConjecture.problem,
   InfoTheory.Problems.ConditionalEntropySharpContinuity.problem,
+  InfoTheory.Problems.CorrelatedSourcesOverBc.problem,
+  InfoTheory.Problems.CorrelatedSourcesOverMac.problem,
   InfoTheory.Problems.CourtadeKumar.problem,
   InfoTheory.Problems.CourtadeKumarQary.problem,
   InfoTheory.Problems.CovertCommunicationSecondOrder.problem,
@@ -147,6 +152,7 @@ def allProblems : List OpenProblem := [
   InfoTheory.Problems.DiscreteEntropyPowerInequality.problem,
   InfoTheory.Problems.DistributedHypothesisTestingExponent.problem,
   InfoTheory.Problems.DmInterferenceChannelCapacity.problem,
+  InfoTheory.Problems.DmbcWithFeedback.problem,
   InfoTheory.Problems.DmcZeroRateErrorExponent.problem,
   InfoTheory.Problems.DnaStorageUnorderedChannel.problem,
   InfoTheory.Problems.EditDistanceCodeCapacity.problem,
@@ -169,6 +175,7 @@ def allProblems : List OpenProblem := [
   InfoTheory.Problems.InteractiveInfoComplexityCompression.problem,
   InfoTheory.Problems.IntrinsicVsSecretKeyGap.problem,
   InfoTheory.Problems.KissingNumberHighDim.problem,
+  InfoTheory.Problems.KornerMartonModuloSum.problem,
   InfoTheory.Problems.LdpMinimaxKlSharp.problem,
   InfoTheory.Problems.LiMedardConjecture.problem,
   InfoTheory.Problems.LinearNetworkCodingGap.problem,
