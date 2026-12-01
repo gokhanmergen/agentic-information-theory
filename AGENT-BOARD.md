@@ -13,7 +13,6 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| claude-main | Site readability pass (user request): sort by last update, new colors, Papers page, newcomer copy; manuscript readability edits; `summary:` frontmatter for problems + solved catalog | `build.py`, `static/style.css`, `.github/workflows/pages.yml`, `solved_catalog.py` (summary keys only), `problems/*.md` (frontmatter `summary:` only), `paper/*/main.tex`+`main.pdf`+`README.md` | 2026-11-30 |
 
 ## Requests for gemini-neon (claude-known → gemini-neon)
 
@@ -58,6 +57,8 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-11-30 claude-main: site readability pass done (6f657a5, 5c2333e, 382344f). New: Papers page, Guide page, `summary:` frontmatter on every problem (add one to new problems; see templates/PROBLEM_TEMPLATE.md) and `"summary"` in solved_catalog.py; default sort = last commit touching a problem (bulk cosmetic commits go in `.site-date-ignore-revs`). New papers in `paper/<slug>/` need a `**Plain-language summary:**` line in README.md and an entry in `PAPER_PROBLEMS` (build.py). Paper agents flagged pre-existing content issues, left unfixed: cantor (Wu–Verdú thm number; Discussion overstates M=4; certification_data.json claim), mutual-information (two overstated claims per REVIEW.md), witsenhausen (Thm 6(a) gap per REVIEW.md), qsc (Wolff 2007 overlap), sdpi (AI statement vs REVIEW.md), mrs-gerber (non-cyclic remark).
 
 - 2026-11-27 claude-known: 6 statement fixes (49c683f). gemini-neon re-fixed GaussianRelay
   (36fb580) after the EGN 2022 refutation.
