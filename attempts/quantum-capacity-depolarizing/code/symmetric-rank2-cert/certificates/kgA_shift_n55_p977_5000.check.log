@@ -1,0 +1,53 @@
+k=27 m= 1 d_k=263747951750360  done
+k=26 m= 3 d_k=474746313150648  done
+k=25 m= 5 d_k=597261490737912  done
+k=24 m= 7 d_k=622147386185325  done
+k=23 m= 9 d_k=565588532895750  done
+k=22 m=11 d_k=459124809056550  done
+k=21 m=13 d_k=336691526641470  done
+k=20 m=15 d_k=224461017760980  done
+k=19 m=17 d_k=136496564854650  done
+k=18 m=19 d_k=75831424919250  done
+k=17 m=21 d_k=38499031112850  done
+k=16 m=23 d_k=17849550788685  done
+k=15 m=25 d_k=7546151552940  done
+k=14 m=27 d_k=2902365981900  done
+k=13 m=29 d_k=1012453249500  done
+k=12 m=31 d_k=319076175600  done
+k=11 m=33 d_k=90404916420  done
+k=10 m=35 d_k=22890247380  done
+k= 9 m=37 d_k=5140835700  done
+k= 8 m=39 d_k=1014638625  done
+k= 7 m=41 d_k=173938050  done
+k= 6 m=43 d_k=25510914  done
+k= 5 m=45 d_k=3137706  done
+k= 4 m=47 d_k=314820  done
+k= 3 m=49 d_k=24750  done
+k= 2 m=51 d_k=1430  done
+k= 1 m=53 d_k=54  done
+k= 0 m=55 d_k=1  done
+n=55  p=977/5000 = 0.1954
+exact trace check: sum_k d_k Tr B_k == 1  OK
+S(B)  in [32.61682589758869210438938, 32.61682589758869210438938]
+S(RB) in [32.61682573261139546070894, 32.61682573261139546070894]
+I_c   in [1.6497729664368044360e-7, 1.6497729664368044360e-7]  bits
+certified lower bound I_c >= 1.64977296643680443595553045321e-7;  enclosure width 3.47e-73
+CERTIFIED POSITIVE
+      790.77 real       305.46 user         8.71 sys
+           409927680  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              478668  page reclaims
+                1007  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                 787  voluntary context switches
+             1458088  involuntary context switches
+       3469699663166  instructions retired
+        991551688799  cycles elapsed
+           434586344  peak memory footprint
