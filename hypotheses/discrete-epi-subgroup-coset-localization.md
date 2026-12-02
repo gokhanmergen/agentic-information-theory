@@ -14,7 +14,7 @@ score_tractability: 6
 score_evidence: 8
 related_problems: [mrs-gerber-general, discrete-entropy-power-inequality, entropic-doubling-constant]
 tags: [entropy-inequalities, mrs-gerber-lemma, discrete-epi, additive-combinatorics, pfr, finite-abelian-groups]
-summary: "The minimum sum entropy on prime cyclic groups converges to the continuous entropy-power curve when the larger input entropy and its distance from uniform both diverge. Convexity on all slices and localization near proper subgroups remain conjectural."
+summary: "The minimum sum entropy on prime cyclic groups converges to the continuous entropy-power curve when the larger input entropy and its distance from uniform both diverge. The global limit of the convexity deficit and localization near proper subgroups remain conjectural."
 ---
 
 ## Core Statement
@@ -111,12 +111,12 @@ H(X+Y)\ge M+aN-h_2(a).
 $$
 Here $h_2$ is binary entropy. In particular $a\le 3/(2N)\le 3/M$.
 
-Use the paired-component decomposition of Wang, Lemma 3.1. If $q_1\ge q_2\ge\cdots\ge q_p$ are the masses of $Y$, retain $q_1,q_3,q_3,q_5,q_5,\ldots$ at the corresponding ranks, and put the removed mass $r$ into a residual component. This gives $Y=(1-r)Y_0+rY_1$ in distribution, where $0\le r\le1/2$, and
+Use the paired-component decomposition of Wang, Lemma 3.1. If $q_1\ge q_2\ge\cdots\ge q_p$ are the masses of $Y$, retain $q_1,q_3,q_3,q_5,q_5,\ldots$ at the corresponding ranks, and put the removed mass $r$ into a residual component. This gives the mixture law $\mathcal{L}(Y)=(1-r)\mathcal{L}(Y_0)+r\mathcal{L}(Y_1)$, where $0\le r\le1/2$, and
 $$
 (1-r)H(Y_0)\ge N-b(r),\qquad
 b(r)=h_2(r)+\tfrac12 h_2(2r).
 $$
-For $r=0$ the residual branch is omitted. The ranked masses of $(1-r)Y_0$ are pointwise bounded by the original ranked masses. Let $A,B$ be the independent integer variables obtained by placing the ranked masses of $X,Y_0$ respectively in the order $0,1,-1,2,-2,\ldots$ on centered representatives. Since $Y_0$ has paired masses, Corollary 3.6 of Madiman, Wang and Woo gives $H(X+Y_0)\ge H((A+B)\bmod p)$. Wang's Lemma 3.2 gives $H(A+B)\ge F(M,H(Y_0))-(\log_2 e)a/2$, using unimodality of $A$. Both applications concern finite supports. [Wang, Lemmas 3.1–3.2](https://arxiv.org/html/2609.21459v1) · [Madiman, Wang and Woo, Corollary 3.6](https://arxiv.org/pdf/1710.00812)
+For $r=0$ the residual branch is omitted. The ranked masses of $(1-r)\mathcal{L}(Y_0)$ are pointwise bounded by the original ranked masses. Let $A,B$ be the independent integer variables obtained by placing the ranked masses of $X,Y_0$ respectively in the order $0,1,-1,2,-2,\ldots$ on centered representatives. Since $Y_0$ has paired masses, Corollary 3.6 of Madiman, Wang and Woo gives $H(X+Y_0)\ge H((A+B)\bmod p)$. Wang's Lemma 3.2 gives $H(A+B)\ge F(M,H(Y_0))-(\log_2 e)a/2$, using unimodality of $A$. Both applications concern finite supports. [Wang, Lemmas 3.1–3.2](https://arxiv.org/html/2609.21459v1) · [Madiman, Wang and Woo, Corollary 3.6](https://arxiv.org/pdf/1710.00812)
 
 Write $w=H(A+B)-H((A+B)\bmod p)$. On the residual branch the output entropy is at least $M$, by independence. Hence
 $$
