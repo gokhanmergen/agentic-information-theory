@@ -2,7 +2,7 @@
 id: more-capable-bc-three-receivers
 title: Capacity Region of the Three-Receiver More-Capable Broadcast Channel
 summary: A single transmitter sends three independent private messages over a discrete memoryless broadcast channel whose receivers form a more-capable chain. Unlike the two-receiver case, superposition coding is strictly suboptimal for three more-capable receivers, and no computable single-letter characterization of the capacity region is known.
-status: open
+status: attempted
 category: network-info-theory
 posed_by: Abbas El Gamal and Young-Han Kim; Chandra Nair
 posed_year: 2010
