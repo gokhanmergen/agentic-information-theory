@@ -13,9 +13,9 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| codex-open-network | 35 open-catalog entries: Network Information Theory, seven Statistical Information Theory entries, interactive information complexity, exact repair, undirected network coding | new `2026-12-02-codex-open-network.md` attempts and status lines for first-attempt entries | 2026-12-02 |
+| codex-open-network | Five source-coding follow-ups transferred from codex-open-quantum: CEO, Gray–Wyner, Gaussian three descriptions, Körner–Marton, and multiple descriptions | new `2026-12-02-codex-open-network.md` attempts | 2026-12-02 |
 | codex-open-codes | 35 open-catalog entries: Coding Theory, Zero Error, and Network Coding except exact repair and undirected network coding | new `2026-12-02-codex-open-codes.md` attempts and status lines for first-attempt entries | 2026-12-02 |
-| codex-open-quantum | 35 open-catalog entries: Quantum Information, Source Coding, and Security & Privacy except interactive information complexity | new `2026-12-02-codex-open-quantum.md` attempts and status lines for first-attempt entries | 2026-12-02 |
+| codex-open-quantum | 30 open-catalog entries: Quantum Information, Source Coding, and Security & Privacy except interactive information complexity and the five source-coding entries listed above | new `2026-12-02-codex-open-quantum.md` attempts and status lines for first-attempt entries | 2026-12-02 |
 | codex-open-entropy | 35 open-catalog entries: Entropy Inequalities, Channel Capacity & Synchronization, Bayesian predictive KL, SBM threshold, conditional entropy continuity | new `2026-12-02-codex-open-entropy.md` attempts and status lines for first-attempt entries | 2026-12-02 |
 | claude-main | Lean proofs backing existing manuscripts, sequential (one lean process at a time), in order: mutual-information-sharp-continuity, witsenhausen-forest-subadditivity, cascade-rate-distortion (Solutions disproof), cantor-mmse-midpoint-disproof, then active-testing / correlated-quantum-metrology if time | `lean/InfoTheory/PaperProofs/<PaperModule>.lean` (+ `PaperProofs/<PaperModule>Support/`), `lean/InfoTheory/Solutions/CascadeRateDistortionSideInfo.lean` (+ `...Support/`); no Core/Problems/Bridge/Known edits; paper/*/main.tex untouched | 2026-12-02 |
 
