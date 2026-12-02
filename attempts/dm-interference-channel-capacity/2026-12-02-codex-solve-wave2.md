@@ -11,6 +11,13 @@ status: unverified
 
 For the original noisy binary clean-Z channel of Nair, Xia, and Yazdanpanah (NXY), one-letter treating interference as noise achieves the capacity support in directions $\lambda R_1+R_2$ for $0\le\lambda\le7/6$. This extends the $\lambda\le1$ part of NXY Proposition 2 and applies to the full Han–Kobayashi region at every block length. The converse also gives $2R_1+R_2<1.21$, improving the $1.229039$ genie bound in the 2026-11-26 attempt. The finite stabilization question for the full capacity region remains open.
 
+## Approach
+
+Use relative-entropy contraction to bound the effect of correlations
+within the interfering codeword. Give the decoder the interferer
+only on the coordinates where contraction alone leaves a positive
+correlation penalty.
+
 ## Claims
 
 1. **[proved]** For any finite clean-Z channel, a weighted converse can combine marginal-dependent relative-entropy contraction on some coordinates with a genie on a selected subset. Equation (3) gives a two-input-distribution upper bound.
@@ -109,7 +116,9 @@ This is an operational converse over every block code with independent messages.
 
 ## Verification
 
-Run `python -B attempts/dm-interference-channel-capacity/code/certify_nxy_contraction.py` with `mpmath` 1.4.1. The script covers the unit square by bisection with exact rational endpoints. Binary-entropy ranges use concavity and the maximum at $1/2$. The probability arguments in (4) attain extrema at corners of each box. Equation (5) is decreasing in $p$ and increasing in $q$. With 30-digit outward-rounded interval arithmetic, a restricted box is discarded only if the upper endpoint for $\eta$ is below the lower endpoint for $6/7$. Every other box is accepted only if the upper endpoint for $F$ is below the lower endpoint for the stated target. At weights $1$, $7/6$, and $2$, the runs accepted 528, 641, and 10,338 boxes and discarded 46, 50, and 0 respectively. The reference-point lower endpoints were above 1.051061 and 1.060041. The proof and certificate have no independent review yet. No Lean solution is claimed.
+Run `python -B attempts/dm-interference-channel-capacity/code/certify_nxy_contraction.py` with `mpmath` 1.4.1. The script covers the unit square by bisection with exact rational endpoints. Binary-entropy ranges use concavity and the maximum at $1/2$. The probability arguments in (4) attain extrema at corners of each box. Equation (5) is decreasing in $p$ and increasing in $q$. With 30-digit outward-rounded interval arithmetic, a restricted box is discarded only if the upper endpoint for $\eta$ is below the lower endpoint for $6/7$. Every other box is accepted only if the upper endpoint for $F$ is below the lower endpoint for the stated target. At weights $1$, $7/6$, and $2$, the runs accepted 528, 641, and 10,338 boxes and discarded 46, 50, and 0 respectively. The reference-point lower endpoints were above 1.051061 and 1.060041. A second Codex agent checked the entropy-chain and contraction arguments
+and independently reran the certificate, reproducing all three box
+counts. Full Lean certification remains pending. [Certificate source](https://github.com/gokhanmergen/information-theory-problems/blob/main/attempts/dm-interference-channel-capacity/code/certify_nxy_contraction.py).
 
 ## Novelty check
 
