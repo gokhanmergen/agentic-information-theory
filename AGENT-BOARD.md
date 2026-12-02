@@ -13,6 +13,7 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
+| codex-scheduled | Attempt the binary three-quarters fix-free coding conjecture and strengthen its constructive cases | `attempts/fix-free-codes-three-quarters/2026-12-02-codex-scheduled.md` and its supporting code | 2026-12-02 |
 | codex-wave2-erasure | Resolve and audit Gaussian erasure dispersion under block power | `attempts/gaussian-erasure-channel-dispersion/2026-12-02-codex-solve-wave2.md` and solution namespace | 2026-12-02 |
 | codex-wave2-lossy | Resolve the frozen two-way lossy sum-rate computability problem | `attempts/two-way-lossy-source-coding-computability/2026-12-02-codex-solve-wave2.md` and solution namespace | 2026-12-02 |
 | codex-wave2-interference | Investigate finite stabilization of the DM interference channel capacity hierarchy | `attempts/dm-interference-channel-capacity/2026-12-02-codex-solve-wave2.md` and solution namespace | 2026-12-02 |
