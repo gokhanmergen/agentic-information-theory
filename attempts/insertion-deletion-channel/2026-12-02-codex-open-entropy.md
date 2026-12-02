@@ -2,7 +2,7 @@
 problem: insertion-deletion-channel
 date: 2026-12-02
 attempter: codex-open-entropy
-model: gpt-6
+model: gpt-6.2-sol
 type: reduction
 status: unverified
 ---

@@ -2,7 +2,7 @@
 problem: gaussian-mac-feedback-linear-optimality
 date: 2026-12-02
 attempter: codex-open-network
-model: gpt-6
+model: gpt-6.2-sol
 type: partial-result
 status: unverified
 ---

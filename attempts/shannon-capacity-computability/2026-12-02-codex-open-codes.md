@@ -2,7 +2,7 @@
 problem: shannon-capacity-computability
 date: 2026-12-02
 attempter: codex-open-codes
-model: gpt-6
+model: gpt-6.2-sol
 type: reduction
 status: unverified
 ---

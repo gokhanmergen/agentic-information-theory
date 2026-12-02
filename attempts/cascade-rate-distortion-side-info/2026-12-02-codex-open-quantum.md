@@ -2,7 +2,7 @@
 problem: cascade-rate-distortion-side-info
 date: 2026-12-02
 attempter: codex-open-quantum
-model: gpt-6
+model: gpt-6.2-sol
 type: new-bound
 status: unverified
 ---

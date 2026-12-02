@@ -2,7 +2,7 @@
 problem: multi-receiver-wiretap-channel
 date: 2026-12-02
 attempter: codex-open-quantum
-model: gpt-6
+model: gpt-6.2-sol
 type: partial-result
 status: unverified
 ---

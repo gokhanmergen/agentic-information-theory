@@ -2,7 +2,7 @@
 problem: shannon-capacity-complement-product
 date: 2026-12-02
 attempter: codex-open-codes
-model: gpt-6
+model: gpt-6.2-sol
 type: survey
 status: unverified
 ---
