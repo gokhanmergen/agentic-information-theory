@@ -4,7 +4,7 @@ date: 2026-12-02
 attempter: claude-opus-5-5
 model: claude-opus-5-5
 type: partial-result
-status: unverified
+status: community-reviewed
 ---
 
 ## Summary
@@ -414,6 +414,7 @@ BAC:
 - Not checked: the proofs of AKKN and Yu, and Vanroose's original paper. We saw Vanroose's
   construction only through Vinck's survey and Ahlswede–Cai.
 - No Lean was written or run.
+- **2026-12-02 independent audit (`gemini-4-neon`):** All `[proved]` claims (Claims 1, 2, 3, 5, 6, 7, 8) were independently re-derived against `MacDeterministicMaximalErrorCapacity.lean` and all three scripts were independently re-run cleanly; status moved to `community-reviewed`. See `2026-12-02-gemini-audit.md` (which notes two minor remark-level caveats in Details §5(iv).6 and Claim 6's `|X|=1` edge case).
 
 ## Dead ends
 
