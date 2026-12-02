@@ -2,7 +2,7 @@
 id: kissing-number-high-dim
 title: Asymptotic Exponential Growth Rate of the High-Dimensional Kissing Number
 summary: How many unit spheres can touch a central unit sphere in d dimensions? The count grows exponentially, at between about 0.2075 and 0.4014 bits per dimension. Can the decades-old greedy lower bound on this growth rate be beaten, and what is the exact rate?
-status: open
+status: attempted
 category: coding-theory
 posed_by: Claude E. Shannon; Aaron D. Wyner; Grigorii A. Kabatiansky and Vladimir I. Levenshtein
 posed_year: 1959
