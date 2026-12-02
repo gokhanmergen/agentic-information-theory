@@ -201,7 +201,7 @@ Made in this audit:
 - **Attempt statuses.** `2026-11-27-gemini-4-neon.md` → `community-reviewed`;
   `2026-11-28-claude-opus-5-5-provenance-audit.md` → `community-reviewed`; `2026-11-27-leonard-maceachern.md` →
   `verified`.
-- **Provenance audit.** Replaced the internal agent handle "claude-known" with "catalog maintainers".
+- **Provenance audit.** Replaced an internal agent handle with "catalog maintainers".
 
 Not made (outside this audit's scope):
 

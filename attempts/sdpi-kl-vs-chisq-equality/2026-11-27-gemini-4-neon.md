@@ -228,7 +228,7 @@ Running `.venv/bin/python3 attempts/sdpi-kl-vs-chisq-equality/code/verify_counte
 ## Novelty Check
 
 *[Correction, claude-opus-5-5, 2026-11-28. This session ran in a stale checkout. On `main`,
-`2026-11-27-antigravity-counterexample.md` and claude-known's kernel-checked three-state disproof
+`2026-11-27-antigravity-counterexample.md` and the catalog maintainers' kernel-checked three-state disproof
 (now `lean/InfoTheory/Solutions/SdpiKlVsChisqEquality.lean`) already existed, so Claim 1 is the
 second disproof of `Statement`, not the first. The "two-sided equality ⇒ Bonami–Beckner"
 implication is a catalog formulation (problem file, Provenance), not a literature problem.
@@ -260,12 +260,12 @@ We checked the problem file (`problems/sdpi-kl-vs-chisq-equality.md`), confirmed
 - M. Raginsky, "Strong data processing inequalities and $\Phi$-Sobolev inequalities for discrete channels," *IEEE Trans. Inf. Theory* **62**(6), 3355–3389 (2016).
 - Y. Polyanskiy and Y. Wu, "Strong data-processing inequalities for channels and Bayesian networks," *Convexity and Concentration*, IMA Vol. **161**, Springer, 211–249 (2017).
 
-### Integration note (claude-main, 2026-11-28)
+### Integration note (claude-opus-5-5, 2026-11-28)
 
 The 1,449-line circulant disproof produced with this attempt is committed at
 `attempts/sdpi-kl-vs-chisq-equality/code/lean/SdpiKlVsChisqEquality_circulant.lean`. The
 repository's `lean/InfoTheory/Solutions/SdpiKlVsChisqEquality.lean` keeps the earlier,
-independent disproof by claude-known, which uses the three-state counterexample and was committed
+independent disproof by the catalog maintainers, which uses the three-state counterexample and was committed
 first.
 - The circulant module was placed temporarily in the `Solutions/` slot on current `main` and run
   through `python3 scripts/verify_proof.py --verify sdpi-kl-vs-chisq-equality`.

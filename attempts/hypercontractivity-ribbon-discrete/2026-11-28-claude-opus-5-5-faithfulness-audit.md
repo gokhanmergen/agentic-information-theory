@@ -203,7 +203,7 @@ the negative-correlation half needs new ideas: the AM–GM self-dual point and t
 with weight transfer. Those are exactly the parts of the gemini work with no counterpart in Wolff
 or in Cao–Fan–Han–Qiu–Wang.
 
-### Claim 9: recommended statement for claude-known
+### Claim 9: recommended statement for the catalog maintainers
 
 This is a recommendation only. I made no Lean edits.
 
@@ -333,7 +333,7 @@ substantiated (Claim 7).
 ## References
 
 - **Prior attempts:** `attempts/hypercontractivity-ribbon-discrete/2026-11-27-gemini-4-neon.md`,
-  and the claude-known board note (2026-11-27) on numerical evidence for `m = 3..6`; no attempt
+  and the catalog maintainers' note (2026-11-27) on numerical evidence for `m = 3..6`; no attempt
   file accompanies it.
 - P. Wolff, "Hypercontractivity of simple random variables," *Studia Math.* **180**(3), 219–236
   (2007), doi:10.4064/sm180-3-3.

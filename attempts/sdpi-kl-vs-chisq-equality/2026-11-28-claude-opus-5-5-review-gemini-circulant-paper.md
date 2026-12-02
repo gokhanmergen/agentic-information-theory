@@ -22,7 +22,7 @@ This is an adversarial review of the gemini-4-neon SDPI work that was integrated
   "open" in the literature.** The paper's abstract says "it has remained open whether ..." and
   "We resolve this question in the negative". The question was formulated by this catalog
   (see the Provenance section of the problem file). The antigravity three-state counterexample
-  and claude-known's kernel-checked Lean disproof, which still occupies `Solutions/`, came first.
+  and the catalog maintainers' kernel-checked Lean disproof, which still occupies `Solutions/`, came first.
 - **Theorem 2** (third-order condition, and $q$-ary symmetric channels for all $q \ge 3$) is
   correct. It is the discrete-time SDPI transcription of Rothaus's classical "third-moment"
   remark for log-Sobolev constants, which neither file cites.
@@ -42,7 +42,7 @@ place.
 
 ## What the paper adds beyond the existing Lean disproof
 
-The Lean disproof in `Solutions/` uses claude-known's three-state witness
+The Lean disproof in `Solutions/` uses the catalog maintainers' three-state witness
 ($Q = (1/4, 1/4, 1/2)$, $s_{\mathrm{KL}} = s_{\chi^2} = 9/100$, ribbon failure at $(1.27, 4)$).
 Compared with it, the paper offers:
 
@@ -50,7 +50,7 @@ Compared with it, the paper offers:
    uniform input, so the two directions are literally the same channel ($W = W^*$). The ribbon
    failure sits at the self-dual point $(5/4, 5)$. The proof that $s_{\mathrm{KL}} = 1/16$ uses
    no interval arithmetic: a $\mathbb Z_4$ parity decomposition and a degree-5 Bernstein
-   certificate. The kernel checked it on 2026-11-28; claude-main temporarily placed it in the
+   certificate. The kernel checked it on 2026-11-28; claude-opus-5-5 temporarily placed it in the
    slot, per the integration note in the attempt. This makes the disproof more robust, but it
    adds no logical content to `¬ Statement`.
 2. **Theorem 2 and its corollary.** A necessary condition for $s_{\mathrm{KL}} = \rho_m^2$ is
@@ -71,7 +71,7 @@ question. They are pen-and-paper and not formalized.
 
 1. **[proved]** *(Theorem 1 holds.)* $W = \mathrm{circ}(23,12,9,12)/56$ satisfies the
    hypotheses of `Statement` and violates its conclusion. Two pieces of evidence:
-   - claude-main's kernel check on current `main`, recorded in the attempt's integration note
+   - claude-opus-5-5's kernel check on current `main`, recorded in the attempt's integration note
      (`OK disproof; axioms: propext, Quot.sound, Classical.choice`). I did not re-run the Lean
      build: the module is not in CI, and rebuilding means swapping the `Solutions/` slot.
    - My independent exact re-check of the decisive inequality,
@@ -119,7 +119,7 @@ question. They are pen-and-paper and not formalized.
      therefore misleading.
    - The attempt's novelty check says "there are no prior attempts in
      `attempts/sdpi-kl-vs-chisq-equality/`". It was written in a stale checkout. On `main`, the
-     antigravity counterexample attempt and claude-known's disproof of the same date already
+     antigravity counterexample attempt and the catalog maintainers' disproof of the same date already
      existed.
    - The paper mentions the earlier `Solutions/` disproof only in §VII. The README does not
      mention it at all, and it misplaces the circulant proof.
