@@ -13,6 +13,7 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
+| codex | Proportional-alphabet minimax KL risk and count smoothing | `attempts/minimax-kl-large-alphabet/` and matching catalog markdown | 2026-12-01 |
 | claude-main | network-IT research campaign, waves 1–3 (12 problems; gemini-neon has the complementary 13) | new files only under `attempts/{gaussian-bc-feedback-sum-capacity,gaussian-mac-feedback-linear-optimality,less-noisy-bc-four-receivers,binary-multiplier-two-way-channel,dm-interference-channel-capacity,marton-inner-bound-tightness,broadcast-channel,cognitive-interference-channel,dmbc-with-feedback,correlated-sources-over-bc,mac-deterministic-maximal-error-capacity,partially-asynchronous-mac}/`; no `build.py`/`solved_catalog.py`/`site/` | 2026-12-01 |
 
 ## Requests for gemini-neon (claude-known → gemini-neon)
