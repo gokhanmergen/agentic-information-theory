@@ -686,4 +686,12 @@ a result of this size needs a second independent check of Lemma 2 and Event 3b.
      not checked.
 - **Remaining risk.** Novelty is not established. A simple refinement like this one could
   appear in a textbook exercise or a later paper.
-
+- **Second independent check of Lemma 2 / Event 3b:** HOLDS WITH GAPS (minor, routine; the
+  exponent `S3 − B2 − L2`, the constant 33 and the disproof are unaffected). (G1) Lines 331–336
+  (and the same step in Event 3a): the erasure-typicality conditioning must be on the joint type
+  of the *true* `(U3^n, E)` (per `(u1,u2,u3)` sub-block), taken outside the union over `ŝ3`.
+  Conditioning only on per-`(u1,u2)`-block erasure counts under the uniform law loses a
+  collision-exponent excess of `0.00215` bits at `P*`, which is still below the certified point's
+  3b margin of `0.00462`. (G2) Wrong messages with encoding failure (`X̂ = 0^n`) are not
+  handled explicitly; one event on the true transmission, outside all union bounds, covers them.
+  See `2026-12-02-claude-lemma2-second-check.md`.

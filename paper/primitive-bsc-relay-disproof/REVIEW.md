@@ -1,12 +1,12 @@
 ---
 paper: primitive-bsc-relay-disproof
-editorial_status: t-it-ready
+editorial_status: major-update
 target_venue: "IEEE Trans. Inf. Theory (Regular Paper)"
 category: network-info-theory
 review_rounds: 2
 last_reviewed: 2026-12-02
-verdict_summary: "Mathematically verified, genuinely novel IEEE T-IT Regular Paper resolving the exact initial slope C'(0+) = 1 and universal suboptimality of time-shared single-letter CF on the symmetric BSC primitive relay channel; Pass-2 adversarial review independently certified all proofs, interval bounds, and citations, fixed minor technical/reproducibility/BibTeX issues, and cleared the manuscript for human sign-off."
-next_steps: "Register primitive-bsc-relay-disproof in build.py and run site build; obtain independent human author verification, final author attribution, and sign-off prior to external IEEE T-IT / arXiv submission."
+verdict_summary: "Pass-2 adversarial review independently verified all proofs, interval bounds, and citations (0 errors/leaks), and Theorem 4(a) plus Theorem 1 (for k^3+k^2 <= 1) are kernel-verified in Lean 4; held at major-update under the manuscript-gating policy until Theorems 1 (small-p), 2 (C'(0+)=1), 3, and 5 are also formalized in Lean 4."
+next_steps: "Formalize Theorems 1 (small-p regime), 2 (exact initial slope C'(0+) = 1), 3 (second-order rate bound), and 5 (product-input tensorization) in Lean 4 + Mathlib under the project's Lean-gating policy, then promote to t-it-ready and obtain independent human author sign-off."
 tags: [primitive-relay-channel, binary-symmetric-channel, compress-and-forward, channel-resolvability, strong-data-processing, formal-verification]
 ---
 

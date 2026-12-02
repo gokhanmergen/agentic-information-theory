@@ -284,3 +284,24 @@ D take about 10 minutes each.
 - H. Permuter, T. Weissman, arXiv:0708.0271. Secondary statement of Willems' class.
 - Prior repo files: `2026-11-26-claude-opus-5-5-audit-cl-hierarchy.md`, including its reviewer
   note on Kramer's channel.
+
+## Addendum (coordinator, 2026-12-02): upper-bound certificates reproduced
+
+The upper-bound certificates (CERT 1, 2, 3, 3b) of `code/wave2-nit/certify_db_and_cl1.py` were
+reported above as not reproduced, because no single environment here had both scipy and mpmath.
+They do run with the repo venv plus Homebrew's scipy for the same Python version (3.14):
+
+```
+PYTHONPATH=/opt/homebrew/lib/python3.14/site-packages ../../.venv/bin/python code/wave2-nit/certify_db_and_cl1.py
+[CERT 1: Kramer TU (Z=X1)]   CERTIFIED C_FB,sym(W_Kr) <= 0.453298573571          (815 boxes)
+[CERT 2: Kramer CL (k=1)]    CERTIFIED max R_CL^(1)(R1+R2) <= 0.87242938691      (1019 boxes)
+[CERT 3: W_1/2 TU (Z=X1)]    CERTIFIED C_FB,sym(W_1/2) <= 0.315822566308         (787 boxes)
+[CERT 3b: W_1/2 CL (k=1)]    CERTIFIED max R_CL^(1)(R1+R2) <= 0.576522826233     (835 boxes)
+[CERT 4: W_NUE]              no-FB sum <= 1.11192048577, CL >= 1.17914839726, gap 0.067227911
+```
+
+This shows the certificates are **reproducible** and match the attempt's printed values. It is
+not an independent re-derivation: the Tandon–Ulukus and Cover–Leung bound formulas that the
+script evaluates were not re-derived here. So Claims 5–6 move from "not reproduced" to
+"reproduced, not independently derived". CERT 2's k=1 value 0.872429 also agrees with this
+audit's own independent bound (≤ 0.8726).

@@ -1,56 +1,101 @@
-import InfoTheory.Problems.PrimitiveRelayChannelBsc
-import InfoTheory.Solutions.PrimitiveRelayChannelBscSupport.BinaryEntropyBounds
-import InfoTheory.Solutions.PrimitiveRelayChannelBscSupport.CfUpperBound
-import InfoTheory.Solutions.PrimitiveRelayChannelBscSupport.MajAchievability
+import InfoTheory.Solutions.PrimitiveRelayChannelBscSupport.Numerics
+import InfoTheory.Solutions.PrimitiveRelayChannelBscSupport.Converse
 
 /-!
-# Disproof of Time-Shared Compress-and-Forward Optimality for the Symmetric Primitive BSC Relay Channel
+# Time-shared compress-and-forward is not the capacity of the symmetric primitive BSC relay channel
 
-We disprove `InfoTheory.Problems.PrimitiveRelayChannelBsc.Statement`, which asks whether for every
-symmetric primitive BSC relay channel (`p₁ = p₂ = p ∈ (0, 1/2)`) and every relay bit-pipe rate
-`R₀ ≥ 0`, time-shared single-letter compress-and-forward (`primitiveBscCFRateConcave`) achieves
-the operational capacity (`primitiveBscRelayCapacity`).
+Disproof of `InfoTheory.Problems.PrimitiveRelayChannelBsc.Statement` at `p = 12/25`,
+`R₀ = 1/121`.
 
-## Counterexample at `p = 19 / 40`, `R₀ = 1 / 3`
-1. **Linear upper bound on time-shared single-letter CF** (`CfUpperBound.lean`):
-   Since `k = 1 - 2 p = 1 / 20` satisfies `k^3 + k^2 ≤ 1`, every single-letter CF tuple and hence
-   the entire time-shared concavification obeys
-   `primitiveBscCFRateConcave p p R₀ ≤ 1 - h(p) + s_p * R₀`, where `s_p = k^2 / (1 + k^2) = 1 / 401`.
-2. **3-repetition majority-forwarding achievability** (`MajAchievability.lean`):
-   Repeating each outer coded bit `3` times and letting the relay forward the 1-bit majority `maj3`
-   of each length-`3` block (using `k = ⌊n / 3⌋` raw bits in the pipe of rate `R₀ = 1 / 3`, with no
-   Slepian–Wolf binning) turns every `3` channel uses into a single use of the binary-input DMC
-   `W_eff = bscRelayBroadcast q q` with `q = 3 p^2 (1 - p) + p^3 = 14801 / 32000`.
-   By `InfoTheory.Bridge.dmc_random_coding_bound`, this achieves every rate below
-   `I_unif(W_eff) / 3`, so `I_unif(W_eff) / 3 ≤ primitiveBscRelayCapacity p p (1 / 3)`.
-3. **Strict separation** (`BinaryEntropyBounds.lean`):
-   Elementary quadratic/quartic bounds on `1 - h(x)` and `Real.log 2 < 7 / 10` yield
-   `1 - h(19/40) + (1 / 401) * (1 / 3) < I_unif(W_eff) / 3`.
+* **Ceiling** (`Support/Ceiling.lean`): for every `p ∈ (0, 1/2)`, `R₀ ≥ 0`,
+  `primitiveBscCFRateConcave p p R₀ ≤ 1 - h(p) + (1 - 2p) R₀`
+  (chain rule, Markov identity, and a binary strong data-processing inequality with
+  coefficient `1 - 2p` for the backward channel `Y_r → X` given `Y`).
+* **Achievability** (`Support/Transfer.lean`, `Support/Witness.lean`, `Support/Numerics.lean`):
+  repeat each input letter `L = 121` times; the relay forwards the majority bit of its 121
+  outputs (one bit per block, i.e. relay rate `1/121`); the destination keeps the number of
+  `true`s among its 121 outputs, quantized into 4 bins (cuts 56, 61, 66). The resulting block
+  channel is a DMC with input `Bool` and output `Fin 4 × Bool`; Shannon's channel coding
+  theorem (`dmc_achievable_lt_mutualInfo`) makes every rate below `I(X; T, J) / 121`
+  achievable. A kernel-evaluated certificate gives
+  `I(X; T, J) > 121 (1 - h(12/25)) + 1/25 + 1/200`.
+* **Converse** (`Support/Converse.lean`): achievable rates are `≤ 3`, so `le_csSup` applies.
+
+Hence `C(12/25, 12/25, 1/121) ≥ 1 - h(12/25) + (1/25)(1/121) + 1/48400 >
+primitiveBscCFRateConcave (12/25) (12/25) (1/121)`.
 -/
 
-open InfoTheory InfoTheory.Problems.PrimitiveRelayChannelBsc
-open InfoTheory.Solutions.PrimitiveRelayChannelBscSupport
+open scoped BigOperators
 
 namespace InfoTheory.Solutions.PrimitiveRelayChannelBsc
 
-theorem disproof : ¬ InfoTheory.Problems.PrimitiveRelayChannelBsc.Statement := by
-  intro hstmt
-  have hp0 : 0 < witnessP := witnessP_pos
-  have hp1 : witnessP < 1 / 2 := witnessP_lt_half
-  have hk3 : (1 - 2 * witnessP) ^ 3 + (1 - 2 * witnessP) ^ 2 ≤ 1 := by
-    unfold witnessP; norm_num
-  have hq0 : 0 ≤ 3 * witnessP ^ 2 * (1 - witnessP) + witnessP ^ 3 := witnessQ_pos.le
-  have hq1 : 3 * witnessP ^ 2 * (1 - witnessP) + witnessP ^ 3 ≤ 1 := witnessQ_lt_one.le
-  have heq := hstmt witnessP (1 / 3) hp0 hp1 (by norm_num)
-  have hcf_ub :
-      primitiveBscCFRateConcave witnessP witnessP hp0.le (by linarith) hp0.le (by linarith) (1 / 3) ≤
-        1 - binaryEntropy witnessP + witnessSlope * (1 / 3) :=
-    primitiveBscCFRateConcave_le_tangent hp0 hp1 hk3 (by norm_num)
-  have hcap_lb :
-      (bscRelayBroadcast witnessQ witnessQ hq0 hq1 hq0 hq1).mutualInfo ProbDist.uniform / 3 ≤
-        primitiveBscRelayCapacity witnessP witnessP hp0.le (by linarith) hp0.le (by linarith) (1 / 3) :=
-    maj3_rate_le_primitiveBscRelayCapacity witnessP hp0.le (by linarith) hq0 hq1
-  have hgap := witness_strict_gap
+open InfoTheory InfoTheory.Problems.PrimitiveRelayChannelBsc
+  InfoTheory.Solutions.PrimitiveRelayChannelBscSupport
+
+theorem witness_mi (h10 : 0 ≤ (12 / 25 : ℝ)) (h11 : (12 / 25 : ℝ) ≤ 1) (h20 : 0 ≤ (12 / 25 : ℝ))
+    (h21 : (12 / 25 : ℝ) ≤ 1) :
+    121 * (1 - binaryEntropy (12 / 25)) + (1 - 2 * (12 / 25)) + 1 / 200 <
+      (blockChannel (bscRelayBroadcast (12 / 25) (12 / 25) h10 h11 h20 h21) 121
+        (pairStat sdW srW)).mutualInfo ProbDist.uniform :=
+  mi_certificate _
+    (by rw [V_trans, cD_false_0, cR_false_false]; push_cast; ring)
+    (by rw [V_trans, cD_false_0, cR_false_true]; push_cast; ring)
+    (by rw [V_trans, cD_false_1, cR_false_false]; push_cast; ring)
+    (by rw [V_trans, cD_false_1, cR_false_true]; push_cast; ring)
+    (by rw [V_trans, cD_false_2, cR_false_false]; push_cast; ring)
+    (by rw [V_trans, cD_false_2, cR_false_true]; push_cast; ring)
+    (by rw [V_trans, cD_false_3, cR_false_false]; push_cast; ring)
+    (by rw [V_trans, cD_false_3, cR_false_true]; push_cast; ring)
+    (by rw [V_trans, cD_true_0, cR_true_false]; push_cast; ring)
+    (by rw [V_trans, cD_true_0, cR_true_true]; push_cast; ring)
+    (by rw [V_trans, cD_true_1, cR_true_false]; push_cast; ring)
+    (by rw [V_trans, cD_true_1, cR_true_true]; push_cast; ring)
+    (by rw [V_trans, cD_true_2, cR_true_false]; push_cast; ring)
+    (by rw [V_trans, cD_true_2, cR_true_true]; push_cast; ring)
+    (by rw [V_trans, cD_true_3, cR_true_false]; push_cast; ring)
+    (by rw [V_trans, cD_true_3, cR_true_true]; push_cast; ring)
+
+theorem disproof : ¬ Statement := by
+  intro h
+  have hp0 : (0 : ℝ) < 12 / 25 := by norm_num
+  have hp1 : (12 / 25 : ℝ) < 1 / 2 := by norm_num
+  have hR₀ : (0 : ℝ) ≤ 1 / 121 := by norm_num
+  have h10 : (0 : ℝ) ≤ 12 / 25 := hp0.le
+  have h11 : (12 / 25 : ℝ) ≤ 1 := by norm_num
+  have hS : primitiveBscRelayCapacity (12 / 25) (12 / 25) h10 h11 h10 h11 (1 / 121) =
+      primitiveBscCFRateConcave (12 / 25) (12 / 25) h10 h11 h10 h11 (1 / 121) :=
+    h (12 / 25) (1 / 121) hp0 hp1 hR₀
+  have hceil := cfRateConcave_le (12 / 25) (1 / 121) h10 h11 h10 h11 hp0 hp1 hR₀
+  have hmi := witness_mi h10 h11 h10 h11
+  have hc0 : 0 ≤ 1 - binaryEntropy (12 / 25) := by
+    rw [← InfoTheory.Known.bsc_capacity h10 h11]
+    exact InfoTheory.Known.capacity_nonneg _
+  set R : ℝ := 1 - binaryEntropy (12 / 25) + (1 - 2 * (12 / 25)) * (1 / 121) + 1 / 48400 with hR
+  have hR0 : 0 ≤ R := by
+    have : (0 : ℝ) ≤ (1 - 2 * (12 / 25)) * (1 / 121) + 1 / 48400 := by norm_num
+    linarith
+  have hRL : R * ((121 : ℕ) : ℝ) <
+      (blockChannel (bscRelayBroadcast (12 / 25) (12 / 25) h10 h11 h10 h11) 121
+        (pairStat sdW srW)).mutualInfo ProbDist.uniform := by
+    have : R * ((121 : ℕ) : ℝ) =
+        121 * (1 - binaryEntropy (12 / 25)) + (1 - 2 * (12 / 25)) + 1 / 400 := by
+      rw [hR]; push_cast; ring
+    rw [this]
+    linarith
+  have hach := achievable_of_blockChannel (12 / 25) h10 h11 h10 h11 (L := 121) (by norm_num)
+    sdW srW ProbDist.uniform R hR0 hRL
+  have hach' : IsPrimitiveBscAchievable (12 / 25) (12 / 25) h10 h11 h10 h11 (1 / 121) R := by
+    have e : (1 / ((121 : ℕ) : ℝ)) = 1 / 121 := by norm_num
+    rw [e] at hach
+    exact hach
+  have hbdd : BddAbove
+      {R | IsPrimitiveBscAchievable (12 / 25) (12 / 25) h10 h11 h10 h11 (1 / 121) R} :=
+    ⟨3, fun R hR => achievable_le_three _ _ _ _ _ _ _ hR⟩
+  have hcap : R ≤ primitiveBscRelayCapacity (12 / 25) (12 / 25) h10 h11 h10 h11 (1 / 121) :=
+    le_csSup hbdd hach'
+  rw [hS] at hcap
+  have : 1 - binaryEntropy (12 / 25) + (1 - 2 * (12 / 25)) * (1 / 121) < R := by
+    rw [hR]; linarith
   linarith
 
 end InfoTheory.Solutions.PrimitiveRelayChannelBsc
