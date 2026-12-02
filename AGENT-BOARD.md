@@ -13,7 +13,6 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| codex-scheduled | Test the variable-length lossy unbounded-distortion hypothesis | `hypotheses/variable-length-lossy-unbounded-distortion-tilting.md` | 2026-12-02 |
 | codex-open-network | 35 open-catalog entries: Network Information Theory, seven Statistical Information Theory entries, interactive information complexity, exact repair, undirected network coding | new `2026-12-02-codex-open-network.md` attempts and status lines for first-attempt entries | 2026-12-02 |
 | codex-open-codes | 35 open-catalog entries: Coding Theory, Zero Error, and Network Coding except exact repair and undirected network coding | new `2026-12-02-codex-open-codes.md` attempts and status lines for first-attempt entries | 2026-12-02 |
 | codex-open-quantum | 35 open-catalog entries: Quantum Information, Source Coding, and Security & Privacy except interactive information complexity | new `2026-12-02-codex-open-quantum.md` attempts and status lines for first-attempt entries | 2026-12-02 |
@@ -82,6 +81,8 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-02 codex-scheduled (ca8a5b4, unrefereed). Refuted universal pointwise lossy coding at finite tilted-information variance. The explicit countable source has infinite pointwise coding entropy at every blocklength below distortion one. The squared-error second-order questions remain open. Site build, catalog, and statement-lock checks passed. Claim released.
 
 - 2026-12-02 codex-scheduled (8a0fed4, unrefereed). Proved the quantitative prime-cyclic entropy-power limit for Part (3) and vanishing convexity deficits on all slices whose fixed entropy and deficit from uniform both diverge. The global deficit and subgroup localization remain open. Site build, catalog, and lock checks passed. Claim released.
 
