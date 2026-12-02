@@ -33,6 +33,17 @@ A manuscript in `paper/<slug>/main.tex` is a **standalone scientific publication
 - Use standard IEEE journal abbreviations (`IEEE Trans. Inf. Theory`, `Proc. IEEE Int. Symp. Inf. Theory (ISIT)`, `Ann. Probab.`, `J. Funct. Anal.`, `SIAM J. Discrete Math.`), author initials (`A. D. Wyner`), and complete bibliographic fields (`volume`, `number`, `pages`, `month`, `year`).
 - **Zero uncited `.bib` entries**, **zero withdrawn preprints cited as active literature**, and **zero hallucinated references**.
 - Verify primary sources before claiming novelty or quoting theorem/equation numbers. Never publish an admission like *"we did not read [core paper]"* inside `main.tex` — if a primary source has not yet been inspected in full, mark `editorial_status: major-update` in `REVIEW.md` and list reading it as an explicit blocking action item.
+- **Getting primary sources (legitimate routes only).** Check, in order:
+  1. reference PDFs the human has supplied locally;
+  2. arXiv and later arXiv versions;
+  3. author homepages and university repositories, including theses;
+  4. open-access indexes (Unpaywall, OpenAlex, Semantic Scholar);
+  5. open conference proceedings;
+  6. citing papers that restate the result verbatim. These are evidence only, not a substitute for the source.
+
+  Never use shadow libraries (Sci-Hub, LibGen, etc.). Never bypass access controls (spoofed user agents, retrying sites that refuse automated access). If a source cannot be obtained this way, leave it blocking and ask a human with institutional access.
+- **Record exactly what was read.** For every source check, write in `REVIEW.md` the exact version (journal vs. arXiv vN vs. lecture notes), the URL or file, and the pages or equations compared. A preprint or textbook restatement counts only for what it actually says. Cite theorem and equation numbers from the version you actually read.
+- **Source-form faithfulness.** When a result is about a published object (a region, bound or conjecture from a paper), the definition the paper and its Lean proof use must be compared with the **published** version, not only a preprint. Preprints and journal versions of network-IT regions often differ (e.g. rate-transfer terms added in revision, ≥ vs. = constraints). Either prove the result for the published form too, or state precisely which version is treated.
 
 ### 1.4 Honest Authorship & AI-Use Policy
 - Never fabricate human author names or claim *"human authors independently verified all proofs"* if human verification has not actually been performed.
@@ -46,6 +57,23 @@ A manuscript will only pass IEEE T-IT peer review if **both** its mathematics an
 3. **Mathematical significance and honest framing (not provenance gating):** Original theories and hypotheses formulated inside this repository (`hypotheses/`, especially `worth-solving` entries) are **first-class publishable research targets** on equal footing with conjectures from external papers—never archive or reject a genuine, novel theorem simply because the question was first posed here. Instead, judge every manuscript on **intrinsic mathematical significance, novelty over prior art, and honest framing**: present original theorems honestly in their own right (never falsely claiming to refute an external conjecture if none was posed), and downgrade (`major-update`, `technical-note`, or `archive-or-delete`) only for genuine mathematical, prior-art, completeness, or scope weaknesses.
 
 ---
+
+### 1.6 Lean 4 Gate (Mandatory)
+- **No manuscript before a Lean proof.** Do not start a `paper/<slug>/` draft until the statements it rests on have kernel-verified Lean 4 proofs. An AI audit or `community-reviewed` status is not enough.
+- **Every stated result is Lean-backed with identical content.** Each theorem, proposition, lemma and corollary in `main.tex` must correspond to a Lean theorem with the same parameters, quantifiers, ranges, constants and definitions.
+  - Check this by unfolding the Lean definitions. Do not trust docstrings or attempt prose.
+  - If Lean proves an instantiated or weaker version, the paper states that version.
+  - General or stronger forms may appear only as remarks explicitly labelled "not formally verified".
+  - Printed constants must be ones Lean states (or weaker).
+  - Results cited from the literature are exempt.
+- **Where the Lean lives.**
+  - Resolutions of a catalog `Statement`: `lean/InfoTheory/Solutions/<Module>.lean` (+ `<Module>Support/`).
+  - Other paper results: `lean/InfoTheory/PaperProofs/<PaperModule>.lean` (+ `<PaperModule>Support/`).
+  - Each must end with a `run_cmd` guard that fails the build on any non-standard axiom.
+  - It must pass `lake build`, `lake env leanchecker` on every module, and `#print axioms` = `[propext, Classical.choice, Quot.sound]`.
+  - A coordinator re-runs these checks independently before the paper is marked `t-it-ready`.
+- **`REVIEW.md` keeps the paper→Lean table**: one row per stated result, with the Lean theorem name and the verdict MATCH / WEAKER / NONE. The formal-verification remark in `main.tex` must list exactly what is verified; never "100% verified" when anything is not.
+- **Faithfulness of the formal statement itself.** If the Lean proof targets a frozen catalog statement, the paper's result is only as good as that encoding. Check it against the published source (§1.3) before relying on it.
 
 ## 2. Directory Contract & Metadata (`REVIEW.md`)
 
@@ -74,7 +102,7 @@ tags: [keyword-1, keyword-2, keyword-3]
 
 | Status | Meaning |
 |---|---|
-| `t-it-ready` | Mathematically sound, genuinely novel, standalone IEEE T-IT formatting complete; ready for final human author verification & submission. |
+| `t-it-ready` | Mathematically sound, genuinely novel, standalone IEEE T-IT formatting complete, **every stated result Lean-backed (§1.6)**, and every primary source read in the cited version (§1.3); ready for final human author verification & submission. |
 | `major-update` | Contains strong, genuine mathematics, but has an explicit blocking requirement before T-IT submission (e.g., full-text primary-literature audit, scope expansion, or open proof refinement). |
 | `technical-note` | Sound and useful, but outside IEEE T-IT scope/novelty (e.g., expository note, companion verification note for an unrefereed preprint, or formal-methods paper for ITP/CPP/JAR). |
 | `archive-or-delete` | Fatal mathematical, prior-art, or completeness weakness (e.g., core mechanism is already prior art, proof is incomplete, or result is superseded without redeeming independent technique). Retained only for record or pending archival/deletion. |
@@ -91,6 +119,8 @@ No manuscript may be marked `t-it-ready` after a single drafting session. Every 
    - Re-verify every newly written or modified proof line by line;
    - Grep `main.tex` and `references.bib` for any remaining codebase/catalog leakage, forbidden environments (`\tableofcontents`, `amsthm`), uncited BibTeX entries, or formatting violations;
    - Check that every outward-rounded numerical inequality holds in the right direction;
+   - Independently match every stated result to its Lean theorem by unfolding definitions (§1.6). Flag anything stated more strongly than Lean, and anything without a Lean counterpart;
+   - Check the source-form faithfulness of any published object the paper attacks or extends (§1.3);
    - Assign or confirm `editorial_status`, record findings and concrete `next_steps` in `paper/<slug>/REVIEW.md`, and bounce back to Pass 1 if any blocking issue remains.
 4. **Site & Catalog Integration:** Update `PAPER_PROBLEMS` in `build.py` (if adding a new paper), run `python3 build.py`, and verify `site/papers/index.html` renders cleanly with search, filters, badges, and next-step notes.
 5. **Final Human Sign-Off (Mandatory Before External Submission):** Before any manuscript is submitted to IEEE T-IT or posted to arXiv under human authors' names, named human researchers must independently read and verify all proofs and code, finalize the author list, and approve the Acknowledgment.

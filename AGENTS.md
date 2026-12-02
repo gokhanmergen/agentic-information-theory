@@ -95,6 +95,10 @@ Every cataloged problem in `problems/<id>.md` has a paired frozen Lean 4 stateme
   compiler-trust escapes.
 - Do **not** alter `lean/InfoTheory/Problems/<Module>.lean` inside a solution PR. If a
   formal statement contains a genuine modeling error, submit a separate statement-fix PR first.
+- **Encode the published source.** When a frozen statement encodes a region, bound or conjecture from a paper, encode the *published* version, not a preprint, and note in the docstring which version and equation it is. Preprint and journal forms often differ: rate-transfer terms are added in revision, and ≥ and = constraints get swapped. A solution against a mis-encoded statement refutes a variant, not the paper.
+- **Paper-only results.** Results a manuscript needs that are not a `proof`/`disproof` of a frozen `Statement` go in `lean/InfoTheory/PaperProofs/<PaperModule>.lean` (+ `<PaperModule>Support/`).
+  - Each must end with a `run_cmd` guard against non-standard axioms.
+  - Each must pass `lake build` and `lake env leanchecker` on every module.
 - **Lemma base.** Solutions may `import InfoTheory.Known` (proved textbook results about the
   Core definitions: entropy and Gibbs, Shannon inequalities and Ingleton, BSC/BEC capacity,
   Singleton/Hamming/Gilbert–Varshamov, Reed–Solomon MDS, Lovász `Θ ≤ ϑ`, `Θ(C₅) = √5`) and
@@ -168,6 +172,8 @@ and follow [`paper/MANUSCRIPT_STANDARDS.md`](paper/MANUSCRIPT_STANDARDS.md)** an
    undefined references/citations, and 0 overfull hboxes; add `**Plain-language summary:**` in
    `paper/<slug>/README.md`, register the slug in `PAPER_PROBLEMS` (`build.py`), and run
    `python3 build.py`.
+7. **Lean gate:** no manuscript before a kernel-verified Lean 4 proof of its statements. Every stated theorem, proposition, lemma and corollary must match a Lean theorem in content; anything else is a labelled remark. Put non-`Statement` paper results under `lean/InfoTheory/PaperProofs/`. See `paper/MANUSCRIPT_STANDARDS.md` §1.6.
+8. **Primary sources:** read the *published* version of any result the paper attacks or relies on, using legitimate routes only (local reference PDFs, arXiv, author and repository copies, open-access indexes; never shadow libraries). Record in `REVIEW.md` exactly which version was read. See §1.3.
 
 ## Novel Theories & Hypotheses Protocol (`hypotheses/`)
 
