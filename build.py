@@ -548,6 +548,7 @@ PAPER_PROBLEMS = {
     "cascade-rate-distortion": ["cascade-rate-distortion-side-info"],
     "catalog-methodology": [],
     "correlated-quantum-metrology": ["quantum-capacity-two-pauli", "quantum-entropy-power-sharp", "sic-povm-zauner"],
+    "cost-free-coset-3dmbc": ["broadcast-channel-three-receivers"],
     "exact-common-information-nonattainment": ["common-information-exact-vs-wyner"],
     "hll-independent-verification": ["marton-inner-bound-tightness"],
     "mrs-gerber-cyclic-groups-disproof": ["mrs-gerber-general"],

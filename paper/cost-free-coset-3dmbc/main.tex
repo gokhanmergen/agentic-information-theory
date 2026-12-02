@@ -1,0 +1,1076 @@
+\documentclass[12pt,draftclsnofoot,onecolumn,journal]{IEEEtran}
+\usepackage{newtxtext}
+
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{mathtools}
+\usepackage{bm}
+\usepackage{booktabs}
+\usepackage{cite}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
+
+% IEEEtran native theorem environments
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+
+\newcommand{\BSC}{\mathrm{BSC}}
+\newcommand{\Bern}{\mathrm{Bern}}
+\newcommand{\Unif}{\mathrm{Unif}}
+\newcommand{\UM}{\mathrm{UM}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Prb}{\mathbb{P}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\conv}{\star}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\cX}{\mathcal{X}}
+\newcommand{\cY}{\mathcal{Y}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\wh}{w_{\mathrm{H}}}
+
+\title{Suboptimality of the Unstructured Marton Region for a Cost-Free Three-Receiver Broadcast Channel}
+
+\author{{\it Open Problems in Information Theory} Collaborators%
+\thanks{Draft Correspondence prepared for the \emph{IEEE Transactions on Information Theory}.
+Prepared and reviewed with AI assistance; independent human author verification and
+sign-off are required prior to submission.}}
+
+\markboth{Suboptimality of the Unstructured Marton Region for a Cost-Free 3-DMBC}%
+{Suboptimality of the Unstructured Marton Region for a Cost-Free 3-DMBC}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Padakandla and Pradhan proved that nested coset codes can strictly enlarge the largest known
+single-letter unstructured coding inner bound---the three-layer unstructured Marton (UM)
+region---for three-receiver discrete memoryless broadcast channels (3-DMBCs) subject to an
+input cost constraint. Whether an input cost constraint is necessary for this separation has
+remained open. We resolve this question on an explicit cost-free four-input,
+three-binary-output additive broadcast channel in which every two-receiver marginal is
+equivalent to two independent parallel binary symmetric channels. Using nested binary linear
+codes perturbed by an independent Bernoulli codebook injected directly into one input
+coordinate, we achieve a private-message rate triple that lies strictly outside the closed
+convex hull of the UM region over all finite auxiliary alphabets of arbitrary cardinality.
+Our outer bound on the UM region combines an exact nine-constraint linear-programming dual
+reduction that eliminates the time-sharing, public, and semi-private auxiliaries without loss
+or cardinality bounds, two single-letter bounds via maximum a posteriori estimators (an
+analytic binary dirty-paper bound and an additive conditioning identity), and a compact
+twelve-strip one-dimensional rational certificate. The complete proof of the main separation
+theorem has been formally verified in Lean~4.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Broadcast channel, coset codes, interference alignment, Marton coding, network information
+theory, three-receiver discrete memoryless broadcast channel.
+\end{IEEEkeywords}
+
+\section{Introduction}\label{sec:intro}
+
+\IEEEPARstart{D}{etermining} the private-message capacity region of the general discrete
+memoryless broadcast channel (DMBC), introduced by Cover~\cite{Cover72}, remains one of the
+central open problems of network information theory~\cite{ElGamalKim11}. While the capacity
+region is known for degraded broadcast channels with any number of
+receivers~\cite{Bergmans73,Gallager74}, the general non-degraded case is open even for two
+receivers, where Marton's inner bound~\cite{Marton79} and the Nair--El~Gamal outer
+bound~\cite{NairElGamal07} are the standard benchmarks~\cite{GohariElGamalAnantharam14}.
+
+For three-receiver DMBCs (3-DMBCs), a major conceptual shift occurred with the work of
+Padakandla and Pradhan~\cite{PadakandlaPradhan18}. Inspired by the Körner--Marton
+structured-coding advantage for distributed compression of a binary
+sum~\cite{KornerMarton79}, Padakandla and Pradhan formalized the natural three-receiver
+extension of Marton coding with superposition and binning---the \emph{unstructured Marton}
+(UM) region $\cR_{\UM}(W)$, built from a time-sharing variable $Q$, a public cloud $W$,
+three pairwise semi-private clouds $(U_{12}, U_{23}, U_{31})$, and three private satellites
+$(V_1, V_2, V_3)$---and constructed an achievable region using nested linear coset codes. In
+their primary additive example~\cite[Example~1, Theorem~3]{PadakandlaPradhan18}, the channel
+takes three binary inputs $X = (X_1, X_2, X_3) \in \{0,1\}^3$ with outputs
+\[
+  Y_1 = X_1 \oplus X_2 \oplus X_3 \oplus N_1, \qquad
+  Y_2 = X_2 \oplus N_2, \qquad
+  Y_3 = X_3 \oplus N_3,
+\]
+and an explicit Hamming input cost constraint $\Prb(X_1 = 1) \le \tau$. The cost constraint
+prevents the encoder from using $X_1$ freely to cancel $X_2 \oplus X_3$ at Receiver~1, and
+the converse proof of~\cite[Theorem~3]{PadakandlaPradhan18} relies directly on this input
+cost structure via a state-dependent point-to-point reduction. Their non-additive example
+(\cite[Example~2]{PadakandlaPradhan18}) likewise imposes per-user input cost constraints.
+
+This left open whether an explicit input cost constraint is necessary for structured coset
+codes to strictly beat the UM region on a finite-alphabet 3-DMBC. In this Correspondence, we
+show that it is not. Our key observation on the achievability side is that the input bit
+$X_1$ can be removed altogether: on the four-input, three-binary-output cost-free channel
+$W_{\delta_1,\delta_2}$ defined on $X = (X_2, X_3) \in \{0,1\}^2$ by
+\begin{equation}\label{eq:channel}
+  Y_1 = X_2 \oplus X_3 \oplus N_1, \qquad
+  Y_2 = X_2 \oplus N_2, \qquad
+  Y_3 = X_3 \oplus N_3,
+\end{equation}
+with independent $N_1 \sim \Bern(\delta_1)$ and $N_2, N_3 \sim \Bern(\delta_2)$, we fold a
+sparse $\Bern(\tau)^n$ perturbation codebook $\{e^n(m_1)\}$ directly into $X_3^n = m_3 G_3
+\oplus e^n(m_1)$ while encoding $X_2^n = m_2 G_2$ with nested linear codes $\cC_3 \subseteq
+\cC_2$. Receiver~3's own rate requirement then acts endogenously in place of an external cost
+constraint, while the linear interference $m_2 G_2 \oplus m_3 G_3 \in \cC_2$ remains aligned
+at Receiver~1. Notably, every two-receiver marginal $(Y_i, Y_j)$ of $W_{\delta_1,\delta_2}$ is
+equivalent via a bijection on $\F_2^2$ to two independent parallel binary symmetric channels
+($\BSC$s), whose capacity region is trivially achieved by unstructured coding; hence our
+separation is genuinely a three-receiver phenomenon, completely decoupled from whether
+two-receiver Marton coding is tight.
+
+Proving an outer bound on $\cR_{\UM}(W_{\delta_1,\delta_2})$ without an input cost constraint
+is the main technical challenge. Because all four input pairs $(X_2, X_3) \in \{0,1\}^2$ are
+freely available and no cardinality bounds are assumed on the seven UM auxiliaries, neither
+Padakandla--Pradhan's cost-constrained converse~\cite{PadakandlaPradhan18} nor brute-force
+numerical search applies. Instead, we develop a three-stage outer-bounding method:
+\begin{enumerate}
+  \item \emph{Exact nine-constraint LP dual reduction (Theorem~\ref{thm:dual}):} For the
+  separating linear functional $J(R_1, R_2, R_3) = R_1/C_1 + M R_2/C_2 + R_3/C_2$ ($M \ge 1$),
+  an explicit nonnegative dual combination of six decoding and three covering constraints
+  eliminates $(Q, W, U_{12}, U_{23}, U_{31})$ completely via chain rules and conditional Han's
+  inequality, reducing $\sup_{\cR_{\UM}} J$ to $(M-1) + \sup_{P_3} \Phi_M(P_3)$ over
+  three-auxiliary laws $P_3(V_1, V_2, V_3, X)$ of arbitrary finite cardinality.
+  \item \emph{Two analytic single-letter bounds via MAP estimators
+  (Theorem~\ref{thm:single-letter}):} Introducing the maximum a posteriori (MAP) estimators
+  $A = \hat{x}_2(V_2)$ and $C = \hat{x}_3(V_3)$, the weighted conditional-entropy penalty
+  $-2 M \Prb(X_2 \neq A)$ dominates all approximation errors linearly at $M = 10$. Two
+  self-contained information-theoretic bounds---a binary dirty-paper bound $B_1(a, x_3)$ using
+  a $C^1$ concave majorant $\hat{\psi}$ and an additive conditioning identity $B_{2A}(a, x_3)$
+  coupled with a two-line linear envelope---reduce $\Phi_M(P_3)$ to
+  $\min(B_1(a, x_3), B_{2A}(a, x_3))$ over $(a, x_3) \in [0, 1/2]^2$.
+  \item \emph{Zero-box analytic verification of $\hat{\psi}$ and a twelve-strip certificate
+  (Propositions~\ref{prop:psihat}--\ref{prop:cert}):} Using an elementary binary contraction
+  inequality and a degree-5 Bernstein sum-of-squares polynomial identity, we prove
+  analytically (with zero grid boxes) both the dirty-paper majorant property of $\hat{\psi}$
+  and the antitonicity of $B_1$ in $a$. Antitonicity collapses the 2D region $[0, 1/2]^2$ to
+  just twelve vertical strips in $x_3$, each certified by one-dimensional affine-chord bounds
+  and three-term $\operatorname{atanh}$ rational enclosures, establishing
+  $\sup_{\cR_{\UM}} J \le 11.035 < 11.04033 < J(R_1^*, R_2^*, R_3^*)$ at
+  $(\delta_1, \delta_2, \tau, M) = (3/100, 13/100, 1/10, 10)$ (Theorem~\ref{thm:main}).
+\end{enumerate}
+
+The remainder of this Correspondence is organized as follows. Section~\ref{sec:prelim}
+defines the 3-DMBC capacity region, the UM region, the cost-free channel
+$W_{\delta_1,\delta_2}$, and states our main separation result (Theorem~\ref{thm:main}).
+Section~\ref{sec:achievability} proves nested linear coset-code achievability
+(Theorem~\ref{thm:achievability}). Section~\ref{sec:dual} proves the exact dual reduction
+(Theorem~\ref{thm:dual}). Section~\ref{sec:single-letter} derives the two MAP-estimator
+single-letter bounds $B_1$ and $B_{2A}$ (Theorem~\ref{thm:single-letter}).
+Section~\ref{sec:cert} completes the analytic verification of $\hat{\psi}$, the twelve-strip
+rational certificate, and the proof of Theorem~\ref{thm:main}. Section~\ref{sec:conclusion}
+concludes with discussion and open questions.
+
+\section{Problem Formulation and Main Result}\label{sec:prelim}
+
+Throughout, all logarithms and entropies are base $2$. For $p \in [0, 1]$,
+$h(p) := -p \log_2 p - (1-p)\log_2(1-p)$ denotes the binary entropy function (with
+$0 \log_2 0 := 0$), and for $u, v \in [0, 1]$, $u \conv v := u(1-v) + (1-u)v$ denotes binary
+convolution. For a binary random variable $Z$ with $\Prb(Z = 1) = p$, passing $Z$ through
+$\BSC(\delta)$ yields $H(Z \oplus N) = h(p \conv \delta)$ for $N \sim \Bern(\delta)$
+independent of $Z$.
+
+\subsection{Three-Receiver Broadcast Channels and Capacity Region}
+
+A finite-alphabet 3-DMBC is a transition probability kernel
+$W(y_1, y_2, y_3 \mid x)$ from a finite input alphabet $\cX$ to finite output alphabets
+$\cY_1 \times \cY_2 \times \cY_3$. A private-message rate triple
+$(R_1, R_2, R_3) \in \R_{\ge 0}^3$ is \emph{achievable} on $W$ if for every $\varepsilon > 0$
+there exists $N \in \N$ such that for all blocklengths $n \ge N$, setting
+$M_j := \max(1, \lfloor 2^{n R_j} \rfloor)$ for $j \in \{1, 2, 3\}$, there exist an encoder
+$f : [M_1] \times [M_2] \times [M_3] \to \cX^n$ and three decoders
+$g_j : \cY_j^n \to [M_j]$ whose average joint probability of error over uniform independent
+messages $(M_1', M_2', M_3')$ satisfies
+\begin{align*}
+  P_e^{(n)} := \frac{1}{M_1 M_2 M_3} \sum_{m_1, m_2, m_3}
+  \Prb\Big(&g_1(Y_1^n) \neq m_1 \;\lor\; g_2(Y_2^n) \neq m_2 \\
+  &\lor\; g_3(Y_3^n) \neq m_3
+  \;\Big|\; X^n = f(m_1, m_2, m_3)\Big) \le \varepsilon,
+\end{align*}
+where $[M] := \{1, \dots, M\}$. The \emph{capacity region} $\cC_3(W) \subseteq \R_{\ge 0}^3$
+is the closure of the set of all achievable rate triples. There is no input cost constraint.
+
+\subsection{The Padakandla--Pradhan Unstructured Marton Region}
+
+Following Padakandla and Pradhan~\cite[Sec.~II-D, Thm.~2]{PadakandlaPradhan18}, consider any
+finite-alphabet joint distribution $P(q, w, u, v, x)$ coupled with the channel $W$ so that
+$(Q, W, U, V) - X - (Y_1, Y_2, Y_3)$ forms a Markov chain, where
+$U := (U_{12}, U_{23}, U_{31})$ and $V := (V_1, V_2, V_3)$. No cardinality bound is imposed
+on any auxiliary alphabet. Let cyclic triples $(i, j, k)$ range over $(1,2,3)$, $(2,3,1)$,
+and $(3,1,2)$, and denote the three-variable conditional multi-informations and cross-layer
+mutual informations by
+\begin{align*}
+  \Gamma_U &:= I(U_{12}; U_{23} \mid Q, W) + I(U_{12}, U_{23}; U_{31} \mid Q, W), \\
+  \Gamma_V &:= I(V_1; V_2 \mid Q, W, U) + I(V_1, V_2; V_3 \mid Q, W, U), \\
+  J_i &:= I(V_i; U_{jk} \mid Q, W, U_{ij}, U_{ki}), \qquad i \in \{1, 2, 3\}.
+\end{align*}
+Consider $18$ nonnegative rate-splitting and binning variables $K_i$, $K_{ij}$, $L_{ij}$,
+$S_{ij}$, $T_i$, $S_i$ indexed over cyclic $(i, j, k)$, where $K_i$ is the public rate,
+$K_{ij}$ and $L_{ij}$ are the rates of messages $i$ and $j$ carried in $U_{ij}$, $T_i$ is the
+private rate, and $S_{ij}, S_i$ are the semi-private and private bin rates, with
+$\Sigma_U := S_{12} + S_{23} + S_{31}$. This tuple satisfies the \emph{covering constraints} if
+\begin{align}
+  S_{ij} + S_{jk} &\ge I(U_{ij}; U_{jk} \mid Q, W), \label{eq:cov2} \\
+  \Sigma_U &\ge \Gamma_U, \label{eq:cov3} \\
+  S_i + \Sigma_U &\ge \Gamma_U + J_i, \label{eq:cov4} \\
+  S_i + S_j + \Sigma_U &\ge \Gamma_U + J_i + J_j + I(V_i; V_j \mid Q, W, U), \label{eq:cov5} \\
+  S_1 + S_2 + S_3 + \Sigma_U &\ge \Gamma_U + J_1 + J_2 + J_3 + \Gamma_V, \label{eq:cov6}
+\end{align}
+for all cyclic $(i, j, k)$. Writing $I_{ij,ki} := I(U_{ij}; U_{ki} \mid Q, W)$, the tuple
+satisfies the \emph{decoding constraints} at Receiver~$i$ (which decodes $W$, $U_{ij}$,
+$U_{ki}$, and $V_i$) if
+\begin{align}
+  T_i + S_i &\le I(V_i; Y_i \mid Q, W, U_{ij}, U_{ki}), \label{eq:dec7} \\
+  K_{ij} + L_{ij} + S_{ij} + T_i + S_i &\le I(U_{ij}, V_i; Y_i \mid Q, W, U_{ki}) + I_{ij,ki},
+  \label{eq:dec8} \\
+  K_{ki} + L_{ki} + S_{ki} + T_i + S_i &\le I(U_{ki}, V_i; Y_i \mid Q, W, U_{ij}) + I_{ij,ki},
+  \label{eq:dec9} \\
+  K_{ij} + L_{ij} + S_{ij} + K_{ki} + L_{ki} + S_{ki} + T_i + S_i
+  &\le I(U_{ij}, U_{ki}, V_i; Y_i \mid Q, W) + I_{ij,ki}, \label{eq:dec10} \\
+  K_1 + K_2 + K_3 + K_{ij} + L_{ij} + S_{ij}
+  + K_{ki} + L_{ki} &+ S_{ki} + T_i + S_i \nonumber \\
+  &\le I(W, U_{ij}, U_{ki}, V_i; Y_i \mid Q) + I_{ij,ki}. \label{eq:dec11}
+\end{align}
+The message rates are $R_i = T_i + K_{ij} + L_{ki} + K_i$ for cyclic $(i,j,k)$. The
+\emph{unstructured Marton region} $\cR_{\UM}(W)$ is the closure of the convex hull of all rate
+triples $(R_1, R_2, R_3)$ admitting such a finite-alphabet auxiliary distribution $P$ and
+nonnegative rate tuple satisfying~\eqref{eq:cov2}--\eqref{eq:dec11} for all three receivers.
+(Replacing the strict inequalities of~\cite{PadakandlaPradhan18} by non-strict inequalities
+prior to taking the closure only enlarges the region, so any outer bound on $\cR_{\UM}(W)$
+holds a fortiori for the region of~\cite[Theorem~2]{PadakandlaPradhan18}.)
+
+\subsection{The Cost-Free Channel and Main Separation Theorem}
+
+For $\delta_1, \delta_2 \in (0, 1/2)$, define the four-input, three-binary-output cost-free
+3-DMBC $W_{\delta_1, \delta_2}$ on $\cX = \{0,1\}^2$, $\cY_1 = \cY_2 = \cY_3 = \{0,1\}$ by
+\begin{equation}\label{eq:Wdef}
+  W_{\delta_1, \delta_2}(y_1, y_2, y_3 \mid x_2, x_3)
+  := \BSC_{\delta_1}(y_1 \mid x_2 \oplus x_3)\,
+     \BSC_{\delta_2}(y_2 \mid x_2)\,
+     \BSC_{\delta_2}(y_3 \mid x_3),
+\end{equation}
+where $\BSC_\delta(y \mid x) := 1 - \delta$ if $y = x$ and $\delta$ otherwise. The
+point-to-point capacities of the three marginal channels are
+\[
+  C_1 := 1 - h(\delta_1), \qquad C_2 := 1 - h(\delta_2).
+\]
+Moreover, each of the three two-receiver marginals---$(Y_2, Y_3)$ given $(X_2, X_3)$,
+$(Y_1, Y_2)$ given $(X_2 \oplus X_3, X_2)$, and $(Y_1, Y_3)$ given
+$(X_2 \oplus X_3, X_3)$---is a pair of independent parallel $\BSC$s, so the three
+pair-communication corners $(C_1, C_2, 0)$, $(0, C_2, C_2)$, and $(C_1, 0, C_2)$ are all
+achievable by trivial unstructured point-to-point coding.
+
+\begin{theorem}[Strict Suboptimality of the UM Region Without Input Cost]\label{thm:main}
+Let $\delta_1 = 3/100$, $\delta_2 = 13/100$, $\tau = 1/10$, and $M = 10$, and define the
+linear functional
+\begin{equation}\label{eq:sepFun}
+  J(R_1, R_2, R_3) := \frac{R_1}{C_1} + M\frac{R_2}{C_2} + \frac{R_3}{C_2}.
+\end{equation}
+Then:
+\begin{enumerate}
+  \item The rate triple
+  \[
+    (R_1^*, R_2^*, R_3^*) :=
+    \big(h(\tau \conv \delta_1) - h(\delta_1),\; 1 - h(\delta_2),\; 1 - h(\tau \conv \delta_2)\big)
+  \]
+  belongs to $\cC_3(W_{\delta_1, \delta_2})$ and satisfies
+  \[
+    J(R_1^*, R_2^*, R_3^*) > 11.04033.
+  \]
+  \item Every rate triple $(R_1, R_2, R_3) \in \cR_{\UM}(W_{\delta_1, \delta_2})$ satisfies
+  \[
+    J(R_1, R_2, R_3) \le 11.035.
+  \]
+\end{enumerate}
+Consequently, $(R_1^*, R_2^*, R_3^*) \in \cC_3(W_{\delta_1, \delta_2}) \setminus
+\cR_{\UM}(W_{\delta_1, \delta_2})$, so $\cR_{\UM}(W_{\delta_1, \delta_2}) \neq
+\cC_3(W_{\delta_1, \delta_2})$ and, in particular, the achievable UM region
+of~\cite[Theorem~2]{PadakandlaPradhan18} is strictly contained in
+$\cC_3(W_{\delta_1, \delta_2})$.
+\end{theorem}
+
+\begin{remark}[Formal Verification]\label{rem:formal}
+The complete proof of Theorem~\ref{thm:main}---comprising Lemma~\ref{lem:contraction},
+Propositions~\ref{prop:psihat}--\ref{prop:cert}, and the instantiated versions of
+Theorems~\ref{thm:achievability}--\ref{thm:single-letter} and Lemma~\ref{lem:y2} at
+$(\delta_1, \delta_2, \tau, M) = (3/100, 13/100, 1/10, 10)$ establishing
+$(R_1^*, R_2^*, R_3^*) \in \cC_3(W_{\delta_1, \delta_2}) \setminus
+\cR_{\UM}(W_{\delta_1, \delta_2})$---has been formally machine-checked in
+Lean~4~\cite{deMouraUllrich21} using Mathlib~\cite{Mathlib20} with only the standard Lean
+axioms and no unproved gaps. Supplementary verification code will be made available as an
+archival artifact upon publication.
+\end{remark}
+
+\section{Nested Linear Coset-Code Achievability}\label{sec:achievability}
+
+We first show that folding a sparse Bernoulli perturbation into one coordinate of a nested
+binary linear code achieves $(R_1^*, R_2^*, R_3^*)$ on $W_{\delta_1, \delta_2}$.
+
+\begin{theorem}[Coset-Code Achievability]\label{thm:achievability}
+Let $\delta_1, \delta_2, \tau \in (0, 1/2)$ satisfy $\tau \conv \delta_1 < \delta_2$. Then
+\[
+  (R_1^*, R_2^*, R_3^*) :=
+  \big(h(\tau \conv \delta_1) - h(\delta_1),\; 1 - h(\delta_2),\; 1 - h(\tau \conv \delta_2)\big)
+  \in \cC_3(W_{\delta_1, \delta_2}).
+\]
+\end{theorem}
+
+\begin{IEEEproof}
+Since $\delta_2, \tau \in (0, 1/2)$, we have
+$\tau \conv \delta_2 = \delta_2 + \tau(1 - 2\delta_2) \in (\delta_2, 1/2)$, so strict
+monotonicity of $h$ on $[0, 1/2]$ gives $0 < R_3^* < R_2^* = C_2$ and $R_1^* > 0$. Moreover,
+$\tau \conv \delta_1 < \delta_2 < 1/2$ implies $h(\tau \conv \delta_1) < h(\delta_2) = 1 - R_2^*$.
+Because $\cC_3(W_{\delta_1, \delta_2})$ is closed, it suffices (taking $(R_1^* - \eta, R_2^* - \eta,
+R_3^* - \eta)$ for arbitrarily small $\eta > 0$) to prove achievability of any rate triple
+$(R_1, R_2, R_3)$ satisfying
+\begin{equation}\label{eq:interior-rates}
+  0 < R_1 < R_1^*, \qquad
+  0 < R_3 < R_3^*, \qquad
+  R_3 \le R_2 < R_2^*, \qquad
+  h(\tau \conv \delta_1) < 1 - R_2.
+\end{equation}
+
+Fix such $(R_1, R_2, R_3)$ and any $\varepsilon > 0$. By continuity of $h$, choose margins
+$\gamma_1, \gamma_2, \gamma_3 > 0$ such that
+\begin{align*}
+  \tau \conv \delta_1 + \gamma_1 < 1/2, &\qquad h(\tau \conv \delta_1 + \gamma_1) < 1 - R_2, \\
+  \delta_2 + \gamma_2 < 1/2, &\qquad R_2 < 1 - h(\delta_2 + \gamma_2), \\
+  \tau \conv \delta_2 + \gamma_3 < 1/2, &\qquad R_3 < 1 - h(\tau \conv \delta_2 + \gamma_3).
+\end{align*}
+For blocklength $n \ge 1$, set $M_j := \max(1, \lfloor 2^{n R_j} \rfloor)$ and
+$k_j := \lceil n R_j \rceil$ for $j \in \{2, 3\}$. Since $R_3 \le R_2$, we have $k_3 \le k_2$,
+and $M_j \le 2^{k_j}$, so we fix injective embeddings $\iota_2 : [M_2] \hookrightarrow \F_2^{k_2}$
+and $\iota_3 : [M_3] \hookrightarrow \F_2^{k_3}$, and zero-pad $\iota_3(m_3)$ to
+$\tilde{\iota}_3(m_3) := (\iota_3(m_3), 0^{k_2 - k_3}) \in \F_2^{k_2}$. Let
+$\cB_n(r) := \{v \in \F_2^n : \wh(v) \le r\}$ be the binary Hamming ball of radius $r$. Recall
+two elementary facts:
+\begin{enumerate}
+  \item \emph{Exact uniformity of random linear codes~\cite{Elias55}:} If
+  $G \sim \Unif(\F_2^{k_2 \times n})$ and $u \in \F_2^{k_2} \setminus \{0\}$, then
+  $u G \sim \Unif(\F_2^n)$ (fixing a coordinate $i_0$ with $u_{i_0} = 1$, shifting row $i_0$
+  of $G$ acts transitively and freely on $\F_2^n$). Consequently, for any deterministic
+  $z \in \F_2^n$ and $r \in \N$, $\Prb_G(\wh(z \oplus u G) \le r) = |\cB_n(r)| / 2^n$.
+  \item \emph{Hamming-ball volume and Chebyshev tail:} For $\delta \in (0, 1/2]$ and
+  $r \le \delta n$, we have $|\cB_n(r)| = \sum_{w=0}^r \binom{n}{w} \le 2^{n h(\delta)}$.
+  For $V^n \sim \Bern(p)^n$ and $\gamma > 0$, Chebyshev's inequality yields
+  $\Prb(\wh(V^n) > n(p + \gamma)) \le p(1-p)/(n \gamma^2) \le 1/(4 n \gamma^2)$.
+\end{enumerate}
+
+\emph{Random codebook ensemble and encoder.} Draw a generator matrix
+$G \sim \Unif(\F_2^{k_2 \times n})$ (defining the linear code
+$\cC_2(G) := \{u G : u \in \F_2^{k_2}\}$) independently of an i.i.d.\ perturbation codebook
+$E = \{e^n(m_1)\}_{m_1 \in [M_1]}$ with $e^n(m_1) \sim \Bern(\tau)^n$. Given
+$(m_1, m_2, m_3)$, the encoder transmits
+\[
+  X_2^n = \iota_2(m_2)\, G, \qquad
+  X_3^n = \tilde{\iota}_3(m_3)\, G \oplus e^n(m_1).
+\]
+Crucially, $X_2^n \oplus X_3^n = (\iota_2(m_2) \oplus \tilde{\iota}_3(m_3))\, G \oplus e^n(m_1)$,
+where $c^n := (\iota_2(m_2) \oplus \tilde{\iota}_3(m_3))\, G \in \cC_2(G)$ holds
+deterministically even when $G$ is rank-deficient.
+
+\emph{Decoders and ensemble-average error analysis.} Set radii
+$r_1 := \lfloor n(\tau \conv \delta_1 + \gamma_1) \rfloor$,
+$r_2 := \lfloor n(\delta_2 + \gamma_2) \rfloor$, and
+$r_3 := \lfloor n(\tau \conv \delta_2 + \gamma_3) \rfloor$. Averaging over $(G, E)$, uniform
+messages $(M_1', M_2', M_3')$, and channel noises $(N_1^n, N_2^n, N_3^n)$, we bound each
+receiver's error by $\varepsilon / 4$ (with Receiver~1 split into two steps):
+
+\emph{Receiver~2:} Given $Y_2^n = \iota_2(M_2') G \oplus N_2^n$, Receiver~2 outputs the unique
+$\hat{m}_2 \in [M_2]$ with $\wh(Y_2^n \oplus \iota_2(\hat{m}_2) G) \le r_2$ (or $1$ if none
+or multiple exist). A miss occurs only if $\wh(N_2^n) > n(\delta_2 + \gamma_2)$ (probability
+$\le \frac{1}{4 n \gamma_2^2}$). A collision occurs only if some $m_2' \neq M_2'$ satisfies
+$\wh((\iota_2(M_2') \oplus \iota_2(m_2')) G \oplus N_2^n) \le r_2$. Since
+$\iota_2(M_2') \oplus \iota_2(m_2') \neq 0$ and $G$ is independent of $N_2^n$, each
+alternative has probability $|\cB_n(r_2)| / 2^n \le 2^{-n(1 - h(\delta_2 + \gamma_2))}$. By
+the union bound over $M_2 - 1 \le 2^{n R_2}$ alternatives,
+\[
+  \E[P_{e,2}] \le \frac{1}{4 n \gamma_2^2} + 2^{-n(1 - h(\delta_2 + \gamma_2) - R_2)} \le \frac{\varepsilon}{4}
+\]
+for all sufficiently large $n$.
+
+\emph{Receiver~3:} Given $Y_3^n = \tilde{\iota}_3(M_3') G \oplus \tilde{N}_3^n$ where
+$\tilde{N}_3^n := e^n(M_1') \oplus N_3^n$, Receiver~3 outputs the unique $\hat{m}_3 \in [M_3]$
+with $\wh(Y_3^n \oplus \tilde{\iota}_3(\hat{m}_3) G) \le r_3$. Because $e^n(M_1') \sim \Bern(\tau)^n$
+is independent of $(G, M_3', N_3^n)$, the effective noise $\tilde{N}_3^n$ is distributed as
+$\Bern(\tau \conv \delta_2)^n$ independent of $(G, M_3')$. Because $\tilde{\iota}_3$ is
+injective, the identical Chebyshev and union-bound calculation gives
+\[
+  \E[P_{e,3}] \le \frac{1}{4 n \gamma_3^2} + 2^{-n(1 - h(\tau \conv \delta_2 + \gamma_3) - R_3)} \le \frac{\varepsilon}{4}
+\]
+for all sufficiently large $n$.
+
+\emph{Receiver~1 (two-step decoder):} Receiver~1 observes $Y_1^n = c^n \oplus Z^n$, where
+$c^n \in \cC_2(G)$ and $Z^n := e^n(M_1') \oplus N_1^n \sim \Bern(\tau \conv \delta_1)^n$ is
+independent of $G$.
+\begin{itemize}
+  \item \emph{Step~1 (coset recovery of $Z^n$):} Search for the unique $\hat{z}^n \in \cB_n(r_1)$
+  such that $Y_1^n \oplus \hat{z}^n \in \cC_2(G)$ (outputting $0^n$ otherwise). Since
+  $Y_1^n \oplus Z^n = c^n \in \cC_2(G)$, a miss requires $\wh(Z^n) > n(\tau \conv \delta_1 + \gamma_1)$
+  (probability $\le \frac{1}{4 n \gamma_1^2}$). A false match requires some
+  $z' \in \cB_n(r_1) \setminus \{Z^n\}$ with $Y_1^n \oplus z' \in \cC_2(G)$, i.e.,
+  $Z^n \oplus z' \in \cC_2(G)$. For any nonzero $v \in \F_2^n \setminus \{0\}$,
+  \[
+    \Prb_G(v \in \cC_2(G)) \le \sum_{u \in \F_2^{k_2} \setminus \{0\}} \Prb_G(u G = v)
+    = (2^{k_2} - 1) 2^{-n} < 2^{k_2 - n}.
+  \]
+  Conditioning on $Z^n$ (independent of $G$) and summing over $z' \in \cB_n(r_1)$ with
+  $k_2 = \lceil n R_2 \rceil < n R_2 + 1$ gives
+  \[
+    \E\big[\Prb(\hat{z}^n \neq Z^n)\big]
+    \le \frac{1}{4 n \gamma_1^2} + 2 \cdot 2^{-n(1 - R_2 - h(\tau \conv \delta_1 + \gamma_1))}
+    \le \frac{\varepsilon}{4}
+  \]
+  for all sufficiently large $n$.
+  \item \emph{Step~2 (point-to-point decoding of $M_1'$):} Applying standard joint-typicality
+  decoding~\cite[Ch.~7]{CoverThomas06} for the i.i.d.\ $\Bern(\tau)^n$ codebook $E$ over
+  $\BSC(\delta_1)$ to $\hat{z}^n$, on the event $\hat{z}^n = Z^n = e^n(M_1') \oplus N_1^n$ we
+  have $R_1 < I(E_1; E_1 \oplus N_1) = h(\tau \conv \delta_1) - h(\delta_1) = R_1^*$, so
+  choosing $\varepsilon_{\mathrm{jt}} := (R_1^* - R_1)/4 > 0$ drives the ensemble-average
+  typicality error below $\varepsilon / 4$ for all sufficiently large $n$.
+\end{itemize}
+By the union bound over all four error events, $\E_{G,E}[P_e^{(n)}] \le \varepsilon$ for all
+sufficiently large $n$, so a deterministic code $(G, E)$ with $P_e^{(n)} \le \varepsilon$
+exists for every such $n$.
+\end{IEEEproof}
+
+\section{Exact Dual Reduction of the Unstructured Marton Region}\label{sec:dual}
+
+We now reduce the full seven-auxiliary UM optimization to a three-auxiliary functional
+$\Phi_M$ without imposing any cardinality restriction on the auxiliary alphabets.
+
+\begin{theorem}[Lossless Nine-Constraint Dual Reduction]\label{thm:dual}
+Let $\delta_1, \delta_2 \in (0, 1/2)$ satisfy $C_2 < C_1 < 2 C_2$, and let $M \ge 1$. For any
+finite alphabets $\mathcal{V}_1, \mathcal{V}_2, \mathcal{V}_3$ and any joint distribution
+$P_3$ on $\mathcal{V}_1 \times \mathcal{V}_2 \times \mathcal{V}_3 \times \{0,1\}^2$ coupled
+with $W_{\delta_1, \delta_2}$ so that $(V_1, V_2, V_3) - (X_2, X_3) - (Y_1, Y_2, Y_3)$, define
+\begin{align}
+  \Phi_M(P_3) :=\;& \Big(1 + \frac{C_1}{2 C_2}\Big)
+  + \frac{1}{C_1}\big[I(V_1; Y_1) - I(V_1; V_2, V_3)\big]
+  - \frac{1}{2 C_2}\big(H(Y_1) - h(\delta_1)\big) \nonumber \\
+  &+ \frac{1}{2 C_2}\big(H(Y_2) - h(\delta_2)\big)
+  - \frac{M}{C_2}\big(H(Y_2 \mid V_2) - h(\delta_2)\big) \nonumber \\
+  &+ \frac{1}{2 C_2}\big(H(Y_3) - h(\delta_2)\big)
+  + \frac{1}{C_2}\big(h(\delta_2) - H(Y_3 \mid V_3)\big)
+  - \frac{1}{C_2} I(V_2; V_3). \label{eq:PhiM}
+\end{align}
+If $U \in \R$ satisfies $\Phi_M(P_3) \le U$ for every finite-alphabet $P_3$, then every rate
+triple $(R_1, R_2, R_3) \in \cR_{\UM}(W_{\delta_1, \delta_2})$ satisfies
+\begin{equation}\label{eq:dual-bound}
+  \frac{R_1}{C_1} + M\frac{R_2}{C_2} + \frac{R_3}{C_2} \le (M - 1) + U.
+\end{equation}
+\end{theorem}
+
+\begin{IEEEproof}
+Set $w_1 := 1/C_1$, $w_2 := 1/C_2$, $\alpha := 1/(2 C_2)$, and $\beta := w_1 - \alpha$.
+Because $C_2 < C_1 < 2 C_2$ and $M \ge 1$, we have $\alpha > 0$, $\beta > 0$, $w_2 - w_1 > 0$,
+$(M - 1) w_2 \ge 0$, $M w_2 - w_1 > 0$, $2\alpha = w_2$, and $\alpha + \beta = w_1$.
+
+Fix any finite-alphabet UM distribution $P(q, w, u_{12}, u_{23}, u_{31}, v_1, v_2, v_3, x)$
+and any nonnegative $18$-tuple $(K_i, K_{ij}, L_{ij}, S_{ij}, T_i, S_i)$
+satisfying~\eqref{eq:cov2}--\eqref{eq:dec11}. Denote by $\mathrm{Rx}_i(d)$ the decoding
+inequality~\eqref{eq:dec7}--\eqref{eq:dec11} (labeled $d \in \{7,\dots,11\}$) at Receiver~$i$,
+and by $\mathrm{Cov}_c$ the covering inequality~\eqref{eq:cov2}--\eqref{eq:cov6}
+($c \in \{2,\dots,6\}$). Form the nonnegative linear combination of six decoding upper bounds
+minus three covering lower bounds:
+\begin{align*}
+  \mathcal{D}_M :=\;&
+    \beta\,\mathrm{Rx}_1(7) + \alpha\,\mathrm{Rx}_1(11)
+    + \alpha\,\mathrm{Rx}_2(7) + \big(\alpha + (M-1)w_2\big)\,\mathrm{Rx}_2(11) \\
+  &+ \alpha\,\mathrm{Rx}_3(7) + \alpha\,\mathrm{Rx}_3(10)
+    - w_1\,\mathrm{Cov}_6 \\
+  &- (w_2 - w_1)\,\mathrm{Cov}_5(V_2, V_3)
+    - (M-1)w_2\,\mathrm{Cov}_2(U_{12}, U_{23}).
+\end{align*}
+Collecting coefficients across all $18$ rate variables using $2\alpha = w_2$ and
+$\alpha + \beta = w_1$ yields the exact algebraic identity
+\begin{align*}
+  \mathrm{LHS}(\mathcal{D}_M)
+  =\;& w_1 R_1 + M w_2 R_2 + w_2 R_3
+  + (M w_2 - w_1)(K_1 + K_{12}) \\
+  &+ (M - 1)w_2(K_3 + L_{23} + S_2) + (w_2 - w_1) L_{31},
+\end{align*}
+with exact coefficient $0$ on $S_{12}, S_{23}, S_{31}, S_1, S_3$ and nonnegative coefficients
+on all remaining slack variables; hence
+$w_1 R_1 + M w_2 R_2 + w_2 R_3 \le \mathrm{LHS}(\mathcal{D}_M) \le \mathrm{RHS}(\mathcal{D}_M)$.
+
+We now upper-bound $\mathrm{RHS}(\mathcal{D}_M)$ in five elementary steps:
+
+\emph{Step~1 ($(M-1)w_2$ pair):} Subtracting $\mathrm{Cov}_2(U_{12}, U_{23})$ from
+$\mathrm{Rx}_2(11)$ cancels $I(U_{12}; U_{23} \mid Q, W)$ exactly, leaving
+\begin{align*}
+  I(W, U_{12}, U_{23}, V_2; Y_2 \mid Q)
+  &\le I(W, U, V_2; Y_2 \mid Q) \\
+  &= H(Y_2 \mid Q) - H(Y_2 \mid Q, W, U, V_2) \\
+  &\le 1 - H(Y_2 \mid Q, W, U, V_2)
+  = C_2 - \big(H(Y_2 \mid Q, W, U, V_2) - h(\delta_2)\big),
+\end{align*}
+since $Y_2 \in \{0, 1\}$. Multiplying by $(M-1)w_2 = (M-1)/C_2$ gives
+$(M-1) - \frac{M-1}{C_2}(H(Y_2 \mid Q, W, U, V_2) - h(\delta_2))$.
+
+\emph{Step~2 (Chain-rule split of the remaining decoding terms):} Applying the chain rule
+to $\mathrm{Rx}_1(11)$, $\mathrm{Rx}_2(11)$, and $\mathrm{Rx}_3(10)$ and using
+$\alpha + \beta = w_1$, $2\alpha = w_2$ partitions the remaining decoding terms into:
+\begin{itemize}
+  \item private terms: $w_1 I(V_1; Y_1 \mid Q, W, U_{12}, U_{31})
+  + w_2 I(V_2; Y_2 \mid Q, W, U_{12}, U_{23})
+  + w_2 I(V_3; Y_3 \mid Q, W, U_{23}, U_{31})$;
+  \item cloud terms: $\alpha\big[I(W, U_{12}, U_{31}; Y_1 \mid Q)
+  + I(W, U_{12}, U_{23}; Y_2 \mid Q) + I(U_{23}, U_{31}; Y_3 \mid Q, W)\big]$;
+  \item pairwise $U$-terms: $+\alpha\big[I(U_{12}; U_{31} \mid Q, W)
+  + I(U_{12}; U_{23} \mid Q, W) + I(U_{23}; U_{31} \mid Q, W)\big]$.
+\end{itemize}
+
+\emph{Step~3 (Eliminating $\Gamma_U$ via conditional Han's inequality):} The two remaining
+covering constraints $-w_1\,\mathrm{Cov}_6 - (w_2 - w_1)\,\mathrm{Cov}_5(V_2, V_3)$
+contribute $-w_2 \Gamma_U = -2\alpha \Gamma_U$. For any three variables $(A, B, C)$
+conditioned on $Z = (Q, W)$,
+\begin{align*}
+  &I(A; B \mid Z) + I(B; C \mid Z) + I(C; A \mid Z) - 2\big(I(A; B \mid Z) + I(A, B; C \mid Z)\big) \\
+  &\qquad = -I(A; C \mid B, Z) - I(B; A, C \mid Z) \le 0.
+\end{align*}
+Thus the pairwise $U$-terms minus $2\alpha \Gamma_U$ are nonpositive and may be dropped.
+
+\emph{Step~4 (Eliminating $J_1, J_2, J_3$ and rearranging $\Gamma_V$):} The covering terms
+contribute $-w_1 J_1 - w_2 J_2 - w_2 J_3$. For each cyclic $(i, j, k)$,
+\begin{align*}
+  I(V_i; Y_i \mid Q, W, U_{ij}, U_{ki}) - J_i
+  &= I(V_i; Y_i \mid Q, W, U) - I(V_i; U_{jk} \mid Q, W, U_{ij}, U_{ki}, Y_i) \\
+  &\le I(V_i; Y_i \mid Q, W, U).
+\end{align*}
+By symmetry of three-variable conditional multi-information,
+$\Gamma_V = I(V_2; V_3 \mid Q, W, U) + I(V_1; V_2, V_3 \mid Q, W, U)$, so the remaining
+$V$-covering terms simplify exactly to
+$-w_1 I(V_1; V_2, V_3 \mid Q, W, U)$ minus $w_2 I(V_2; V_3 \mid Q, W, U)$.
+
+\emph{Step~5 (Binary cloud absorption and conditioning on $Z = (Q, W, U)$):} Since
+$Y_j \in \{0, 1\}$, each cloud term obeys
+$I(W, U_{12}, U_{31}; Y_1 \mid Q) \le I(W, U; Y_1 \mid Q) = H(Y_1 \mid Q) - H(Y_1 \mid Q, W, U)
+\le 1 - H(Y_1 \mid Q, W, U) = C_1 - (H(Y_1 \mid Q, W, U) - h(\delta_1))$, and identically for
+$Y_2$ and $Y_3$ (using $I(U_{23}, U_{31}; Y_3 \mid Q, W) \le I(W, U; Y_3 \mid Q)$).
+Multiplying by $\alpha = 1/(2 C_2)$ contributes $\alpha(C_1 + 2 C_2) = 1 + C_1/(2 C_2)$ minus
+$\frac{1}{2 C_2}\sum_{j=1}^3 (H(Y_j \mid Q, W, U) - h(\delta_j))$ (with $\delta_3 := \delta_2$).
+Writing $I(V_j; Y_j \mid Q, W, U) = H(Y_j \mid Q, W, U) - H(Y_j \mid Q, W, U, V_j)$ for
+$j \in \{2, 3\}$ and combining with the $-\frac{M-1}{C_2}(H(Y_2 \mid Q, W, U, V_2) - h(\delta_2))$
+term from Step~1 expresses the entire remaining upper bound as an expectation over
+$Z := (Q, W, U)$:
+\[
+  w_1 R_1 + M w_2 R_2 + w_2 R_3
+  \le (M - 1) + \E_Z\big[\Phi_M(P_{V_1, V_2, V_3, X \mid Z})\big]
+  \le (M - 1) + U,
+\]
+because conditioning $P$ on any realization $Z = z$ of positive probability preserves the
+channel kernel $W_{\delta_1, \delta_2}$ and produces a valid finite-alphabet $P_3$.
+Finally, since the half-space $\{r \in \R^3 : w_1 r_1 + M w_2 r_2 + w_2 r_3 \le (M-1) + U\}$
+is closed and convex, it contains the closed convex hull $\cR_{\UM}(W_{\delta_1, \delta_2})$.
+\end{IEEEproof}
+
+\section{Single-Letter Analytic Upper Bounds on \texorpdfstring{$\Phi_M$}{Phi\_M}}\label{sec:single-letter}
+
+Fix any finite-alphabet joint law $P_3(V_1, V_2, V_3, X_2, X_3)$ coupled with
+$W_{\delta_1, \delta_2}$. We eliminate all three auxiliaries $(V_1, V_2, V_3)$ analytically by
+introducing binary MAP estimators:
+\begin{itemize}
+  \item For each $v_2$, choose $\hat{x}_2(v_2) \in \arg\max_{x \in \{0,1\}} \Prb(X_2 = x \mid V_2 = v_2)$,
+  and set $A := \hat{x}_2(V_2)$, $q_2(v_2) := \Prb(X_2 \neq \hat{x}_2(v_2) \mid V_2 = v_2) \in [0, 1/2]$,
+  $E_2 := X_2 \oplus A$, $q_2 := \Prb(E_2 = 1) = \E[q_2(V_2)] \in [0, 1/2]$, and
+  $a := \min(\Prb(A = 0), \Prb(A = 1)) \in [0, 1/2]$ (so $H(A) = h(a)$).
+  \item For each $v_3$, choose $\hat{x}_3(v_3) \in \arg\max_{x \in \{0,1\}} \Prb(X_3 = x \mid V_3 = v_3)$,
+  and set $C := \hat{x}_3(V_3)$ and
+  $T_3 := q_3(V_3) := \Prb(X_3 \neq \hat{x}_3(V_3) \mid V_3) \in [0, 1/2]$. Then
+  $H(X_3 \mid V_3) = \E[h(T_3)]$, $H(Y_3 \mid V_3) = \E[h(T_3 \conv \delta_2)]$, and
+  $H(X_3 \oplus N_1 \mid V_3) = \E[h(T_3 \conv \delta_1)]$.
+  \item Set $x_3 := \min(\Prb(X_3 = 0), \Prb(X_3 = 1)) \in [0, 1/2]$, so $H(X_3) = h(x_3)$,
+  $H(Y_3) = h(x_3 \conv \delta_2)$, $H(X_3 \oplus N_1) = h(x_3 \conv \delta_1)$, and
+  $\E[h(T_3)] = H(X_3 \mid V_3) \le H(X_3) = h(x_3)$.
+  \item Set $B := A \oplus C$, $S := X_2 \oplus X_3$, $\tilde{S} := A \oplus X_3 = S \oplus E_2$,
+  and $\tilde{Y}_1 := \tilde{S} \oplus N_1 = Y_1 \oplus E_2$.
+\end{itemize}
+Define the Lipschitz constants of $p \mapsto h(p \conv \delta_2)$ and $p \mapsto h(p \conv \delta_1)$ on $[0, 1]$:
+\[
+  L_2 := (1 - 2\delta_2)\log_2\frac{1 - \delta_2}{\delta_2}, \qquad
+  L_1'' := (1 - 2\delta_1)\log_2\frac{1 - \delta_1}{\delta_1}.
+\]
+
+\begin{lemma}[Common $Y_2$ Bound]\label{lem:y2}
+For any $M \ge 1$ and any finite-alphabet $P_3$,
+\begin{equation}\label{eq:y2-bound}
+  \frac{H(Y_2) - h(\delta_2)}{2 C_2} - \frac{M}{C_2}\big(H(Y_2 \mid V_2) - h(\delta_2)\big)
+  \le \frac{h(a \conv \delta_2) - h(\delta_2)}{2 C_2} + \Big(\frac{L_2}{2 C_2} - 2 M\Big) q_2.
+\end{equation}
+\end{lemma}
+
+\begin{IEEEproof}
+Because $r \mapsto h(r \conv \delta_2)$ is concave on $[0, 1/2]$ with values $h(\delta_2)$ at
+$0$ and $1$ at $1/2$, its secant chord yields $h(r \conv \delta_2) - h(\delta_2) \ge 2 C_2 r$
+for all $r \in [0, 1/2]$. Taking expectations over $V_2$ gives
+$H(Y_2 \mid V_2) - h(\delta_2) = \E[h(q_2(V_2) \conv \delta_2) - h(\delta_2)] \ge 2 C_2 q_2$.
+For $H(Y_2)$, let $x_2 := \min(\Prb(X_2 = 0), \Prb(X_2 = 1)) \in [0, 1/2]$. Since
+$|\Prb(X_2 = 1) - \Prb(A = 1)| \le \Prb(X_2 \neq A) = q_2$, we have
+$x_2 \le \min(1/2, a + q_2)$. By monotonicity and $L_2$-Lipschitzness of
+$r \mapsto h(r \conv \delta_2)$ on $[0, 1/2]$,
+$H(Y_2) = h(x_2 \conv \delta_2) \le h(\min(1/2, a + q_2) \conv \delta_2) \le h(a \conv \delta_2) + L_2 q_2$.
+Combining both estimates yields~\eqref{eq:y2-bound}.
+\end{IEEEproof}
+
+\begin{theorem}[Two Analytic Single-Letter Bounds]\label{thm:single-letter}
+Let $\delta_1, \delta_2 \in (0, 1/2)$ satisfy $C_2 < C_1 < 2 C_2$, and let $M \ge 1$.
+Suppose:
+\begin{enumerate}
+  \item $\hat{\psi} : [0, \infty) \to \R$ is concave and nondecreasing with
+  $\hat{\psi}(x + y) \le \hat{\psi}(x) + L_1 y$ for all $x, y \ge 0$ (for some $L_1 > 0$),
+  such that $h(\min(1/2, p + r)) - h(p \conv \delta_1) \le \hat{\psi}(r)$ for all
+  $(p, r) \in [0, 1/2]^2$, and $\eta_1 \ge 0$ satisfies
+  \begin{equation}\label{eq:eta1-hyp}
+    \frac{\hat{\psi}(t)}{C_1} + \frac{1 - h(t \conv \delta_2)}{C_2} - 1 \le \eta_1
+    \qquad \forall t \in [0, 1/2].
+  \end{equation}
+  \item For $f(t) := \frac{h(t \conv \delta_1) - h(\delta_1)}{C_1} - \frac{h(t \conv \delta_2)}{C_2}$,
+  a finite family $\{(\alpha_j, \beta_j)\}_{j=1}^m$ with $\beta_j \ge 0$ satisfies
+  $f(t) \le \alpha_j + \beta_j h(t)$ for all $t \in [0, 1/2]$, and
+  $F_{\mathrm{env}}(x_3) := \min_{1 \le j \le m}(\alpha_j + \beta_j h(x_3))$.
+  \item The weight $M$ dominates the linear $q_2$-perturbation slopes:
+  \begin{equation}\label{eq:M-cond}
+    \frac{L_1}{C_1} + \frac{L_2}{2 C_2} \le 2 M, \qquad
+    \Big(\frac{1}{C_1} + \frac{1}{2 C_2}\Big) L_1'' + \frac{L_2}{2 C_2} \le 2 M.
+  \end{equation}
+\end{enumerate}
+Then for every finite-alphabet joint distribution $P_3$, with $a, x_3 \in [0, 1/2]$ defined
+above,
+\[
+  \Phi_M(P_3) \le \min\big(B_1(a, x_3),\; B_{2A}(a, x_3)\big),
+\]
+where $B_1(a, x_3) := B_{1,a}(a) + B_{1,x}(x_3)$ with
+\begin{align}
+  B_{1,a}(a) &:= 2 + \frac{1 - h(a)}{C_1} - \frac{1 - h(a \conv \delta_2)}{2 C_2} + \eta_1,
+  \qquad
+  B_{1,x}(x_3) := -\frac{1 - h(x_3 \conv \delta_2)}{2 C_2}, \label{eq:B1-def} \\
+  B_{2A}(a, x_3) &:= \Big(1 + \frac{C_1}{2 C_2}\Big)
+  + \frac{h(a \conv \delta_2) - h(\delta_2)}{2 C_2} \nonumber \\
+  &\quad + \frac{h(x_3 \conv \delta_2) - h(x_3 \conv \delta_1) + h(\delta_1) + h(\delta_2)}{2 C_2}
+  + F_{\mathrm{env}}(x_3). \label{eq:B2A-def}
+\end{align}
+\end{theorem}
+
+\begin{IEEEproof}
+\emph{Proof of $\Phi_M(P_3) \le B_1(a, x_3)$ (Binary dirty-paper bound):}
+Since $(T_3, B)$ is a deterministic function of $(V_2, V_3)$, data processing and the chain
+rule give
+\begin{align}
+  I(V_1; Y_1) - I(V_1; V_2, V_3)
+  &\le I(V_1; Y_1) - I(V_1; T_3, B) \nonumber \\
+  &= H(Y_1) - H(Y_1 \mid V_1) - I(V_1; T_3) - I(V_1; B \mid T_3) \nonumber \\
+  &\le H(Y_1) - H(Y_1 \mid V_1, T_3) - H(B \mid T_3) + H(B \mid V_1, T_3) \nonumber \\
+  &= \big[H(Y_1) - H(B \mid T_3)\big] \nonumber \\
+  &\quad + \E_{T_3}\Big[\E_{V_1 \mid T_3}\big[H(B \mid V_1, T_3) - H(Y_1 \mid V_1, T_3)\big]\Big].
+  \label{eq:b1-step1}
+\end{align}
+Because $(T_3, C)$ is a function of $V_3$ and $A$ is a function of $V_2$,
+\begin{align}
+  H(B \mid T_3) &= H(A \oplus C \mid T_3) \ge H(A \oplus C \mid T_3, C) \nonumber \\
+  &= H(A \mid T_3, C) = H(A) - I(A; T_3, C) \ge h(a) - I(V_2; V_3).
+  \label{eq:HB-lb}
+\end{align}
+Next, condition on any realization $(V_1, T_3) = (v_1, t_3)$ of positive probability, and set
+$p_{v_1} := \min_{s \in \{0,1\}} \Prb(S = s \mid v_1, t_3) \in [0, 1/2]$,
+$q_{v_1} := \Prb(S \neq B \mid v_1, t_3) \in [0, 1]$, and
+$\tilde{q}_{v_1} := \min(q_{v_1}, 1 - q_{v_1}) \in [0, 1/2]$. Replacing $B$ by $B \oplus 1$
+when $q_{v_1} > 1/2$ preserves $H(B \mid v_1, t_3)$ and yields the conditional tail bound
+$\min_{b \in \{0,1\}} \Prb(B = b \mid v_1, t_3) \le \min(1/2, p_{v_1} + \tilde{q}_{v_1})$.
+Since $H(Y_1 \mid v_1, t_3) = h(p_{v_1} \conv \delta_1)$ and $\hat{\psi}$ is nondecreasing,
+\[
+  H(B \mid v_1, t_3) - H(Y_1 \mid v_1, t_3)
+  \le h\big(\min(1/2, p_{v_1} + \tilde{q}_{v_1})\big) - h(p_{v_1} \conv \delta_1)
+  \le \hat{\psi}(\tilde{q}_{v_1}) \le \hat{\psi}(q_{v_1}).
+\]
+Averaging over $V_1 \mid (T_3 = t_3)$ and applying Jensen's inequality to the concave function
+$\hat{\psi}$ gives
+$\E_{V_1 \mid T_3 = t_3}[H(B \mid V_1, T_3) - H(Y_1 \mid V_1, T_3)] \le \hat{\psi}(\Prb(S \neq B \mid T_3 = t_3))$.
+Because $S \oplus B = (X_2 \oplus A) \oplus (X_3 \oplus C)$, the union bound and the tower
+property $\Prb(X_3 \neq C \mid T_3 = t_3) = t_3$ give
+$\Prb(S \neq B \mid T_3 = t_3) \le t_3 + r_2(t_3)$, where
+$r_2(t_3) := \Prb(X_2 \neq A \mid T_3 = t_3)$. Using monotonicity and the sub-Lipschitz
+property of $\hat{\psi}$, and averaging over $T_3$ (noting $\E[r_2(T_3)] = q_2$),
+\begin{equation}\label{eq:b1-jensen}
+  \E_{T_3}\Big[\E_{V_1 \mid T_3}\big[H(B \mid V_1, T_3) - H(Y_1 \mid V_1, T_3)\big]\Big]
+  \le \E_{T_3}\big[\hat{\psi}(T_3)\big] + L_1 q_2.
+\end{equation}
+Substitute~\eqref{eq:b1-step1}--\eqref{eq:b1-jensen} and Lemma~\ref{lem:y2} into~\eqref{eq:PhiM}.
+Notice that the net coefficient of $H(Y_1)$ is $\frac{1}{C_1} - \frac{1}{2 C_2} > 0$ (so
+$H(Y_1) \le 1$ applies in the right direction), the net coefficient of $I(V_2; V_3)$ is
+$\frac{1}{C_1} - \frac{1}{C_2} < 0$ (so that term is dropped), and
+\begin{align*}
+  &\frac{H(Y_3) - h(\delta_2)}{2 C_2} + \frac{h(\delta_2) - H(Y_3 \mid V_3)}{C_2}
+  = -\frac{1}{2} - \frac{1 - h(x_3 \conv \delta_2)}{2 C_2}
+  + \frac{1}{C_2}\E_{T_3}\big[1 - h(T_3 \conv \delta_2)\big], \\
+  &\frac{h(a \conv \delta_2) - h(\delta_2)}{2 C_2}
+  = \frac{1}{2} - \frac{1 - h(a \conv \delta_2)}{2 C_2}.
+\end{align*}
+Collecting constants using $C_1 = 1 - h(\delta_1)$ yields
+\begin{align*}
+  \Phi_M(P_3) &\le 2 + \frac{1 - h(a)}{C_1}
+  - \frac{1 - h(a \conv \delta_2)}{2 C_2} - \frac{1 - h(x_3 \conv \delta_2)}{2 C_2} \\
+  &\quad + \E_{T_3}\!\left[\frac{\hat{\psi}(T_3)}{C_1}
+  + \frac{1 - h(T_3 \conv \delta_2)}{C_2} - 1\right]
+  + \Big(\frac{L_1}{C_1} + \frac{L_2}{2 C_2} - 2 M\Big) q_2
+  \le B_1(a, x_3),
+\end{align*}
+by~\eqref{eq:eta1-hyp} and the first inequality in~\eqref{eq:M-cond}.
+
+\emph{Proof of $\Phi_M(P_3) \le B_{2A}(a, x_3)$ (Lipschitz perturbation and additive
+conditioning):}
+First, by the chain rule and the fact that $H(Y_1 \mid V_1, V_2, V_3) \ge H(Y_1 \mid X) = h(\delta_1)$,
+\[
+  I(V_1; Y_1) - I(V_1; V_2, V_3) \le I(V_1; Y_1 \mid V_2, V_3)
+  \le H(Y_1 \mid V_2, V_3) - h(\delta_1).
+\]
+Second, since $p \mapsto h(p \conv \delta_1)$ is $L_1''$-Lipschitz on $[0, 1]$,
+$|\Prb(S = 1) - \Prb(\tilde{S} = 1)| \le \Prb(E_2 = 1) = q_2$, and
+$|\Prb(S = 1 \mid v_2, v_3) - \Prb(\tilde{S} = 1 \mid v_2, v_3)| \le \Prb(E_2 = 1 \mid v_2, v_3)$
+for every $(v_2, v_3)$, averaging over $(V_2, V_3)$ yields
+\begin{equation}\label{eq:lip-y1}
+  |H(Y_1) - H(\tilde{Y}_1)| \le L_1'' q_2, \qquad
+  |H(Y_1 \mid V_2, V_3) - H(\tilde{Y}_1 \mid V_2, V_3)| \le L_1'' q_2.
+\end{equation}
+Third, we establish the exact additive conditioning inequality
+\begin{equation}\label{eq:add-cond}
+  H(\tilde{Y}_1) - h(\delta_1) + I(V_2; V_3)
+  \ge I(V_3; X_3 \oplus N_1) + \big(H(\tilde{Y}_1 \mid V_2, V_3) - h(\delta_1)\big).
+\end{equation}
+Indeed, setting $Z_3 := X_3 \oplus N_1$ so that $\tilde{Y}_1 = A \oplus Z_3$, we have
+\begin{align*}
+  H(\tilde{Y}_1) &\ge H(\tilde{Y}_1 \mid A) = H(Z_3 \mid A) = H(Z_3) - I(A; Z_3), \\
+  I(A; Z_3) &\le I(A; V_3, Z_3) = I(A; V_3) + H(Z_3 \mid V_3) - H(Z_3 \mid A, V_3),
+\end{align*}
+where $I(A; V_3) \le I(V_2; V_3)$ by data processing and
+$H(Z_3 \mid A, V_3) = H(\tilde{Y}_1 \mid A, V_3) \ge H(\tilde{Y}_1 \mid V_2, V_3)$ because $A$
+is a function of $V_2$. Subtracting the second display from the first and rearranging
+$H(Z_3) - H(Z_3 \mid V_3) = I(V_3; Z_3)$ gives~\eqref{eq:add-cond}.
+
+Moreover, because $A$ is a function of $V_2$,
+$H(\tilde{Y}_1 \mid V_2, V_3) = H(Z_3 \mid V_2, V_3) \le H(Z_3 \mid V_3) = \E_{T_3}[h(T_3 \conv \delta_1)]$.
+Applying~\eqref{eq:lip-y1}, \eqref{eq:add-cond} (dropping the leftover
+$-\frac{1}{2 C_2} I(V_2; V_3) \le 0$), and $\frac{1}{C_1} - \frac{1}{2 C_2} > 0$, we obtain
+\begin{align*}
+  &\frac{1}{C_1}\big(H(Y_1 \mid V_2, V_3) - h(\delta_1)\big)
+  - \frac{1}{2 C_2}\big(H(Y_1) - h(\delta_1)\big) - \frac{1}{C_2} I(V_2; V_3) \\
+  &\quad \le \Big(\frac{1}{C_1} - \frac{1}{2 C_2}\Big)\big(\E_{T_3}[h(T_3 \conv \delta_1)] - h(\delta_1)\big)
+  - \frac{1}{2 C_2}\big(h(x_3 \conv \delta_1) - \E_{T_3}[h(T_3 \conv \delta_1)]\big) \\
+  &\qquad + \Big(\frac{1}{C_1} + \frac{1}{2 C_2}\Big) L_1'' q_2.
+\end{align*}
+Adding $(1 + \frac{C_1}{2 C_2})$, Lemma~\ref{lem:y2}, and the $Y_3$-terms
+$\frac{h(x_3 \conv \delta_2) + h(\delta_2)}{2 C_2} - \frac{1}{C_2}\E_{T_3}[h(T_3 \conv \delta_2)]$,
+all $\E_{T_3}$-terms combine algebraically into $\E_{T_3}[f(T_3)]$. For every
+$j \in \{1, \dots, m\}$, since $\beta_j \ge 0$ and $\E[h(T_3)] = H(X_3 \mid V_3) \le h(x_3)$,
+\[
+  \E_{T_3}[f(T_3)] \le \alpha_j + \beta_j \E_{T_3}[h(T_3)] \le \alpha_j + \beta_j h(x_3),
+\]
+hence $\E_{T_3}[f(T_3)] \le F_{\mathrm{env}}(x_3)$. Finally, the $q_2$-coefficient is
+$(\frac{1}{C_1} + \frac{1}{2 C_2}) L_1'' + \frac{L_2}{2 C_2} - 2 M \le 0$
+by~\eqref{eq:M-cond}, completing the proof that $\Phi_M(P_3) \le B_{2A}(a, x_3)$.
+\end{IEEEproof}
+
+\section{Analytic Verification of \texorpdfstring{$\hat{\psi}$}{psi-hat} and Twelve-Strip Certificate}\label{sec:cert}
+
+We now specialize to the exact rational parameters
+\[
+  \delta_1 = \frac{3}{100}, \qquad \delta_2 = \frac{13}{100}, \qquad
+  \tau = \frac{1}{10}, \qquad M = 10,
+\]
+and certify every hypothesis of Theorems~\ref{thm:achievability}--\ref{thm:single-letter} and
+the global bound $\min(B_1, B_{2A}) \le 2.035$ on $[0, 1/2]^2$.
+
+\subsection{Elementary Binary Contraction and Zero-Box Construction of \texorpdfstring{$\hat{\psi}$}{psi-hat}}
+
+We first record an elementary contraction property of binary convolution (a differential form
+of strong data processing related to Mrs.~Gerber's Lemma~\cite{WynerZiv73}).
+
+\begin{lemma}[Binary Contraction Inequality]\label{lem:contraction}
+For all $\delta \in (0, 1/2)$ and $t \in (0, 1/2)$,
+\begin{equation}\label{eq:deriv-contraction}
+  (1 - 2\delta)\log_2\frac{1 - (t \conv \delta)}{t \conv \delta}
+  \le (1 - 2\delta)^2 \log_2\frac{1 - t}{t},
+\end{equation}
+and consequently, for all $t \in [0, 1/2]$,
+\begin{equation}\label{eq:ent-contraction}
+  1 - h(t \conv \delta) \le (1 - 2\delta)^2 (1 - h(t)).
+\end{equation}
+\end{lemma}
+
+\begin{IEEEproof}
+Set $\lambda := 1 - 2\delta \in (0, 1)$ and $w := 1 - 2t \in (0, 1)$, so
+$t \conv \delta = (1 - \lambda w)/2$ and $1 - (t \conv \delta) = (1 + \lambda w)/2$. For
+$s \in [0, w]$, the function
+$g(s) := \lambda \ln\frac{1+s}{1-s} - \ln\frac{1+\lambda s}{1-\lambda s}$ satisfies $g(0) = 0$
+and $g'(s) = \frac{2\lambda s^2(1 - \lambda^2)}{(1 - s^2)(1 - \lambda^2 s^2)} \ge 0$, so
+$g(w) \ge 0$. Multiplying by $\lambda / \ln 2$ yields~\eqref{eq:deriv-contraction}.
+Integrating the nonpositive derivative of
+$s \mapsto (1 - 2\delta)^2(1 - h(s)) - (1 - h(s \conv \delta))$ from $t$ to $1/2$ (where it
+vanishes) yields~\eqref{eq:ent-contraction}.
+\end{IEEEproof}
+
+Now set $t_0 := 1261/10000$, $L_1 := h'(t_0) = \log_2\frac{1 - t_0}{t_0}$,
+$c_0 := h(t_0) - h(\delta_1) - L_1 t_0$, $\eta_1 := 1/10000$, and define
+$\hat{\psi} : [0, \infty) \to \R$ by
+\begin{equation}\label{eq:psihat-def}
+  \hat{\psi}(r) := \begin{cases}
+    c_0 + L_1 r, & 0 \le r \le t_0, \\
+    h(r) - h(\delta_1), & t_0 \le r \le 1/2, \\
+    C_1, & r \ge 1/2.
+  \end{cases}
+\end{equation}
+Values and derivatives match at $r = t_0$ and $r = 1/2$, and $\hat{\psi}'$ is continuous,
+nonnegative, nonincreasing, and bounded above by $L_1$; hence $\hat{\psi}$ is $C^1$, concave,
+nondecreasing on $[0, \infty)$, and satisfies $\hat{\psi}(x + y) \le \hat{\psi}(x) + L_1 y$
+for all $x, y \ge 0$.
+
+\begin{proposition}[Analytic Verification of $\hat{\psi}$, $\eta_1$, and Antitonicity of $B_{1,a}$]\label{prop:psihat}
+At $\delta_1 = 3/100$, $\delta_2 = 13/100$, $t_0 = 1261/10000$, and $\eta_1 = 10^{-4}$:
+\begin{enumerate}
+  \item If $c_0 \ge 0$, then $h(\min(1/2, p + r)) - h(p \conv \delta_1) \le \hat{\psi}(r)$
+  holds for all $(p, r) \in [0, 1/2]^2$.
+  \item If $(1 - 2\delta_2)^2 / C_2 \le 1 / C_1$ and $c_0 / C_1 \le \eta_1$, then
+  $\frac{\hat{\psi}(t)}{C_1} + \frac{1 - h(t \conv \delta_2)}{C_2} - 1 \le \eta_1$ holds for
+  all $t \in [0, 1/2]$.
+  \item If $(1 - 2\delta_2)^2 / C_2 \le 1 / C_1$, then $B_{1,a}$ is antitone on $[0, 1/2]$.
+\end{enumerate}
+\end{proposition}
+
+\begin{IEEEproof}
+\emph{Part~1:} Split into two cases according to $r \le t_0$ or $t_0 < r \le 1/2$.
+
+\emph{Case~1a ($r \le t_0$, so $\hat{\psi}(r) = c_0 + L_1 r$):} Let $y := p \conv \delta_1 \in [\delta_1, 1/2]$
+and $x := \min(1/2, p + r)$. If $y \ge t_0$: either $x \le y$, in which case
+$h(x) - h(y) \le 0 \le c_0 + L_1 r$, or $x > y \ge t_0$, in which case concavity of $h$ gives
+$h(x) - h(y) \le h'(y)(x - y) \le L_1(x - y) \le L_1 r \le c_0 + L_1 r$ since $y \ge p$ and
+$x \le p + r$. If instead $y < t_0$: define
+$p_{\max} := (t_0 - \delta_1)/(1 - 2\delta_1) = 961/9400 < t_0$, so $p \in [0, p_{\max}]$
+and $p_{\max} \conv \delta_1 = t_0$. By concavity of $u \mapsto h(u \conv \delta_1)$ on
+$[0, p_{\max}]$,
+\[
+  h(y) \ge h(\delta_1) + \frac{p}{p_{\max}}\big(h(t_0) - h(\delta_1)\big)
+  \ge h(\delta_1) + \frac{p}{p_{\max}}(L_1 t_0) \ge h(\delta_1) + L_1 p,
+\]
+using $c_0 \ge 0$ and $p_{\max} \le t_0$. Meanwhile, the tangent to $h$ at $t_0$ gives
+$h(x) \le h(t_0) + L_1(x - t_0) \le h(t_0) + L_1(p + r - t_0)$. Subtracting yields
+$h(x) - h(y) \le h(t_0) - h(\delta_1) - L_1 t_0 + L_1 r = c_0 + L_1 r$.
+
+\emph{Case~1b ($t_0 < r \le 1/2$, so $\hat{\psi}(r) = h(r) - h(\delta_1)$):} Set
+$p' := \min(p, 1/2 - r) \in [0, 1/2 - r]$. Then $\min(1/2, p + r) = p' + r$ and
+$h(p' \conv \delta_1) \le h(p \conv \delta_1)$, so it suffices to prove that
+$g(u) := h(u + r) - h(u \conv \delta_1)$ is antitone on $[0, 1/2 - r]$ (since
+$g(0) = h(r) - h(\delta_1)$). For $u \in (0, 1/2 - r)$,
+\[
+  g'(u) = \log_2\frac{1 - (u + r)}{u + r} - (1 - 2\delta_1)\log_2\frac{1 - (u \conv \delta_1)}{u \conv \delta_1}.
+\]
+Because $r > t_0$, $\frac{1 - (u + r)}{u + r} \le \frac{1 - (u + t_0)}{u + t_0}$, while
+$1 - 2\delta_1 = 94/100 \ge 2/3$ and $\log_2\frac{1 - (u \conv \delta_1)}{u \conv \delta_1} > 0$
+since $u \conv \delta_1 < 1/2$. Thus $g'(u) \le 0$ follows immediately from the degree-$5$
+polynomial inequality
+\[
+  (u + t_0)^3 (1 - u \conv \delta_1)^2 - (1 - u - t_0)^3 (u \conv \delta_1)^2 \ge 0
+  \qquad \forall u \in [0, 1/2 - t_0].
+\]
+Substituting $v := \frac{5}{2} u \in [0, 1]$ (since $\frac{5}{2}(\frac{1}{2} - t_0) = \frac{3739}{4000} < 1$)
+and $s := 1 - v \ge 0$, direct polynomial expansion verifies the exact sum-of-squares identity
+\begin{align*}
+  &(u + t_0)^3 (1 - u \conv \delta_1)^2 - (1 - u - t_0)^3 (u \conv \delta_1)^2 \\
+  &\quad = \frac{6429900078929}{5 \cdot 10^{15}} s^5
+  + v s^2 \left[\frac{1}{125}\Big(s - \frac{5}{8}v\Big)^2
+    + \frac{17232362301793}{25 \cdot 10^{15}} s^2\right] \\
+  &\qquad + v s^2 \left[\frac{72258968803237}{625 \cdot 10^{14}} v s
+    + \frac{4374269821492941}{625 \cdot 10^{14}} v^2\right] \\
+  &\qquad + \frac{13137386841322077}{125 \cdot 10^{15}} v^4 s
+  + \frac{4229341826406929}{125 \cdot 10^{15}} v^5 \ge 0,
+\end{align*}
+proving $g'(u) \le 0$ on $(0, 1/2 - r)$ and completing Part~1.
+
+\emph{Part~2:} For any $s \in [0, 1/2]$, Lemma~\ref{lem:contraction} and the hypothesis
+$(1 - 2\delta_2)^2 / C_2 \le 1 / C_1$ give
+\begin{align}
+  \frac{h(s) - h(\delta_1)}{C_1} + \frac{1 - h(s \conv \delta_2)}{C_2} - 1
+  &= -\frac{1 - h(s)}{C_1} + \frac{1 - h(s \conv \delta_2)}{C_2} \nonumber \\
+  &\le \Big(\frac{(1 - 2\delta_2)^2}{C_2} - \frac{1}{C_1}\Big)(1 - h(s)) \le 0.
+  \label{eq:htop}
+\end{align}
+For $t \in (t_0, 1/2]$, $\hat{\psi}(t) = h(t) - h(\delta_1)$, so~\eqref{eq:htop} gives
+$\le 0 \le \eta_1$. For $t \in [0, t_0]$, the function
+$t \mapsto \frac{c_0 + L_1 t}{C_1} + \frac{1 - h(t \conv \delta_2)}{C_2} - 1$ is convex
+(being affine minus concave), so it is bounded by its maximum at the endpoints: at $t = 0$
+its value is $c_0 / C_1 \le \eta_1$, and at $t = t_0$ its value is $\le 0 \le \eta_1$
+by~\eqref{eq:htop}.
+
+\emph{Part~3:} For $a \in (0, 1/2)$, Lemma~\ref{lem:contraction} yields
+\[
+  B_{1,a}'(a) = -\frac{h'(a)}{C_1} + \frac{(1 - 2\delta_2) h'(a \conv \delta_2)}{2 C_2}
+  \le \Big(\frac{(1 - 2\delta_2)^2}{2 C_2} - \frac{1}{C_1}\Big) h'(a) \le 0,
+\]
+since $(1 - 2\delta_2)^2 / (2 C_2) < (1 - 2\delta_2)^2 / C_2 \le 1/C_1$ and $h'(a) > 0$.
+Thus $B_{1,a}$ is antitone on $[0, 1/2]$.
+\end{IEEEproof}
+
+\subsection{Affine-Chord 1D Enclosures and Rational Certification}
+
+To certify all scalar logarithms, the two-line envelope for $f$, and the global upper bound
+on $\min(B_1, B_{2A})$ by rational arithmetic, we use two elementary tools.
+
+First, for every $u \in [0, 1)$, comparing derivatives on $[0, u]$ against
+$\frac{d}{dt}\ln\frac{1+t}{1-t} = \frac{2}{1-t^2}$ gives the three-term $\operatorname{atanh}$
+enclosure
+\begin{equation}\label{eq:atanh-enc}
+  2\!\left(u + \frac{u^3}{3} + \frac{u^5}{5}\right)
+  \le \ln\frac{1 + u}{1 - u}
+  \le 2\!\left(u + \frac{u^3}{3} + \frac{u^5}{5} + \frac{u^7}{7(1 - u^2)}\right).
+\end{equation}
+Writing any positive rational $r = 2^k \frac{1 \pm u}{1 \mp u}$ with $k \in \mathbb{Z}$ and
+small $u \in [0, 1/5]$ together with $0.6931471803 < \ln 2 < 0.6931471808$ encloses
+$h(q)$ and $\log_2((1-q)/q)$ to within $\pm 2 \times 10^{-6}$ by exact rational arithmetic.
+
+Second, on any subinterval $[x_0, x_1] \subseteq [0, 1/2]$ with midpoint $x_m := (x_0 + x_1)/2$:
+\begin{itemize}
+  \item \emph{Affine-chord bound for $f$:} Because $t \mapsto h(t \conv \delta_1)$ is upper-bounded
+  by its tangent at $x_m$, while $t \mapsto h(t \conv \delta_2)$ and $t \mapsto h(t)$ are
+  concave (lower-bounded by their chords on $[x_0, x_1]$), the inequality
+  $f(t) \le \alpha + \beta h(t)$ ($\beta \ge 0$) holds for all $t \in [x_0, x_1]$ whenever
+  the affine-tangent relaxation holds at both endpoints $t \in \{x_0, x_1\}$.
+  \item \emph{Twelve-strip bound for $\min(B_1, B_{2A})$:} Fix a cutoff $a_c \in [0, 1/2]$ on
+  the vertical strip $[0, 1/2] \times [x_0, x_1]$. For $a \ge a_c$, antitonicity of $B_{1,a}$
+  (Proposition~\ref{prop:psihat}) and monotonicity of $B_{1,x}$ imply
+  $B_1(a, x_3) \le B_1(a_c, x_1)$. For $a < a_c$, monotonicity of $B_{2A}$ in $a$ gives
+  $B_{2A}(a, x_3) \le B_{2A}(a_c, x_3)$; replacing $F_{\mathrm{env}}(x_3)$ by either line
+  $\ell_j(x_3) = \alpha_j + \beta_j h(x_3)$ and upper-bounding $h(x_3 \conv \delta_2)$ and
+  $\beta_j h(x_3)$ by their tangents at $x_m$ while lower-bounding $h(x_3 \conv \delta_1)$ by
+  its chord on $[x_0, x_1]$ yields an affine upper bound $\widehat{B}_{2A}^{(j)}(x_3)$ whose
+  maximum over $[x_0, x_1]$ is attained at $x_3 \in \{x_0, x_1\}$. Thus
+  $\min(B_1(a, x_3), B_{2A}(a, x_3)) \le U$ on $[0, 1/2] \times [x_0, x_1]$ reduces to three
+  scalar inequalities:
+  \begin{equation}\label{eq:strip-check}
+    B_1(a_c, x_1) \le U, \qquad
+    \widehat{B}_{2A}^{(j)}(x_0) \le U, \qquad
+    \widehat{B}_{2A}^{(j)}(x_1) \le U.
+  \end{equation}
+\end{itemize}
+
+\begin{proposition}[Certified Rational Bounds and Twelve-Strip Certificate]\label{prop:cert}
+At $\delta_1 = 3/100$, $\delta_2 = 13/100$, $\tau = 1/10$, $M = 10$, $t_0 = 1261/10000$, and
+$\eta_1 = 10^{-4}$:
+\begin{enumerate}
+  \item The channel parameters satisfy $\tau \conv \delta_1 = 31/250 < 13/100 = \delta_2$,
+  $\tau \conv \delta_2 = 51/250$,
+  \begin{align*}
+    h(\delta_1) &\in [0.194391,\, 0.194393], &
+    C_1 &\in [0.805607,\, 0.805609], \\
+    h(\delta_2) &\in [0.557437,\, 0.557440], &
+    C_2 &\in [0.442560,\, 0.442563],
+  \end{align*}
+  so $C_2 < C_1 < 2 C_2$, $(1 - 2\delta_2)^2 / C_2 < 1.2374 < 1.2412 < 1/C_1$,
+  $0 \le c_0 \le 7.0563 \times 10^{-5}$, and $c_0 / C_1 < 8.76 \times 10^{-5} \le \eta_1$.
+  \item The Lipschitz constants satisfy $L_1 \le 2.792901$, $L_2 \le 2.029454$, and
+  $L_1'' \le 4.714054$, whence both conditions of~\eqref{eq:M-cond} hold at $M = 10$:
+  \[
+    \frac{L_1}{C_1} + \frac{L_2}{2 C_2} < 5.760 < 20, \qquad
+    \Big(\frac{1}{C_1} + \frac{1}{2 C_2}\Big) L_1'' + \frac{L_2}{2 C_2} < 13.471 < 20.
+  \]
+  \item For all $t \in [0, 1/2]$, $f(t) \le F_{\mathrm{env}}(t) := \min(\ell_0(t), \ell_1(t))$
+  with $\ell_0(t) := -1218/1000$ and $\ell_1(t) := -1257/1000 + \frac{1}{4} h(t)$.
+  \item For all $(a, x_3) \in [0, 1/2]^2$, $\min(B_1(a, x_3), B_{2A}(a, x_3)) \le 2035/1000$.
+  \item The coset rate triple satisfies $R_1^* \ge 0.346357$, $R_2^* = C_2$, and
+  $R_3^* \ge 0.270142$, yielding
+  \[
+    J(R_1^*, R_2^*, R_3^*) \ge \frac{0.346357}{0.805609} + 10 + \frac{0.270142}{0.442563}
+    > 11.04033 > 11.035.
+  \]
+\end{enumerate}
+\end{proposition}
+
+\begin{IEEEproof}
+Parts~1, 2, and~5 follow directly from~\eqref{eq:atanh-enc} evaluated at the rational points
+$3/100$, $13/100$, $1261/10000$, $31/250$, and $51/250$ (in particular $h(31/250) \ge 0.540750$
+and $h(51/250) \le 0.729858$).
+
+For Part~3, applying the affine-chord criterion to $\ell_0$ on the ten subintervals of
+$[0, 1/2]$ delimited by the grid
+$\{0, \frac{1}{25}, \frac{7}{100}, \frac{9}{100}, \frac{11}{100}, \frac{13}{100},
+\frac{17}{100}, \frac{21}{100}, \frac{1}{4}, \frac{7}{20}, \frac{1}{2}\}$
+yields certified rational-enclosure endpoint upper bounds at most $-1.21805 < -1.218$ on
+every subinterval. Applying the same criterion to $\ell_1$ on the five subintervals delimited
+by $\{0, \frac{1}{100}, \frac{3}{100}, \frac{1}{10}, \frac{1}{4}, \frac{1}{2}\}$ yields
+certified endpoint upper bounds at most $-1.2589 < -1.257$ on every subinterval.
+
+For Part~4, partitioning $x_3 \in [0, 1/2]$ into the twelve strips listed in
+Table~\ref{tab:strips} and checking~\eqref{eq:strip-check} via~\eqref{eq:atanh-enc} shows
+that every strip has all three certified upper bounds at most $2.0341 < 2.035$.
+\end{IEEEproof}
+
+\begin{table}[!t]
+\centering
+\caption{Twelve-Strip Certificate Proving $\min(B_1(a, x_3), B_{2A}(a, x_3)) \le 2.035$ on $[0, 1/2]^2$ (Certified Rational-Enclosure Bounds Rounded Upward)}
+\label{tab:strips}
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+Strip & $[x_0, x_1]$ & Cutoff $a_c$ & Line & $B_1(a_c, x_1) \le$ & $\widehat{B}_{2A}(x_0) \le$ & $\widehat{B}_{2A}(x_1) \le$ \\
+\midrule
+ 1 & $[0,\; 1/100]$      & $1/20$   & $\ell_1$ & $2.0140$ & $2.0202$ & $2.0108$ \\
+ 2 & $[1/100,\; 1/40]$   & $3/50$   & $\ell_1$ & $2.0145$ & $2.0300$ & $2.0146$ \\
+ 3 & $[1/40,\; 7/200]$   & $7/100$  & $\ell_0$ & $2.0059$ & $2.0293$ & $2.0073$ \\
+ 4 & $[7/200,\; 1/20]$   & $2/25$   & $\ell_0$ & $2.0085$ & $2.0253$ & $1.9956$ \\
+ 5 & $[1/20,\; 2/25]$    & $1/10$   & $\ell_0$ & $2.0149$ & $2.0301$ & $1.9795$ \\
+ 6 & $[2/25,\; 3/25]$    & $13/100$ & $\ell_0$ & $2.0177$ & $2.0268$ & $1.9724$ \\
+ 7 & $[3/25,\; 17/100]$  & $17/100$ & $\ell_0$ & $2.0191$ & $2.0283$ & $1.9750$ \\
+ 8 & $[17/100,\; 23/100]$& $21/100$ & $\ell_0$ & $2.0321$ & $2.0233$ & $1.9747$ \\
+ 9 & $[23/100,\; 3/10]$  & $27/100$ & $\ell_0$ & $2.0281$ & $2.0341$ & $1.9934$ \\
+10 & $[3/10,\; 37/100]$  & $8/25$   & $\ell_0$ & $2.0299$ & $2.0311$ & $2.0042$ \\
+11 & $[37/100,\; 11/25]$ & $9/25$   & $\ell_0$ & $2.0296$ & $2.0275$ & $2.0126$ \\
+12 & $[11/25,\; 1/2]$    & $37/100$ & $\ell_0$ & $2.0310$ & $2.0169$ & $2.0129$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{IEEEproof}[Proof of Theorem~\ref{thm:main}]
+By Proposition~\ref{prop:cert}(1) and Theorem~\ref{thm:achievability},
+$(R_1^*, R_2^*, R_3^*) \in \cC_3(W_{3/100, 13/100})$, and Proposition~\ref{prop:cert}(5) gives
+$J(R_1^*, R_2^*, R_3^*) > 11.04033$. Conversely, by Propositions~\ref{prop:psihat}
+and~\ref{prop:cert}(1)--(4) together with Theorem~\ref{thm:single-letter}, every
+finite-alphabet three-auxiliary law $P_3$ satisfies $\Phi_{10}(P_3) \le 2.035$. Applying
+Theorem~\ref{thm:dual} with $M = 10$ and $U = 2.035$ shows that every
+$(R_1, R_2, R_3) \in \cR_{\UM}(W_{3/100, 13/100})$ satisfies
+$J(R_1, R_2, R_3) \le 9 + 2.035 = 11.035$. Since $11.035 < 11.04033$, we conclude that
+$(R_1^*, R_2^*, R_3^*) \notin \cR_{\UM}(W_{3/100, 13/100})$.
+\end{IEEEproof}
+
+\section{Discussion and Conclusion}\label{sec:conclusion}
+
+We have shown that the Padakandla--Pradhan unstructured Marton region $\cR_{\UM}(W)$ is
+strictly smaller than the private-message capacity region $\cC_3(W)$ on a cost-free
+four-input, three-binary-output additive 3-DMBC whose every two-receiver marginal is two
+independent parallel $\BSC$s. Removing the input cost constraint of~\cite[Example~1,
+Theorem~3]{PadakandlaPradhan18} forces the outer-bound proof to work purely from the channel
+law over arbitrary finite auxiliary alphabets, which we achieved via a lossless nine-constraint
+LP dual reduction, MAP-estimator single-letter bounds, and a twelve-strip analytic-rational
+certificate.
+
+Two caveats and open directions merit attention. First, while our result rules out optimality
+of Padakandla--Pradhan's three-layer unstructured Marton region without input costs,
+$\cR_{\UM}(W)$ is a specific single-letter superposition-plus-binning scheme rather than an
+exhaustive envelope over all conceivable unstructured coding strategies. Second, numerical
+exploration of $\Phi_M(P_3)$ suggests that the true supremum of $J(R_1, R_2, R_3)$ over
+$\cR_{\UM}(W_{3/100, 13/100})$ may be exactly $11$ (attained by time-sharing the
+pair-communication corners, even at $M = 1$ with value $2$). Establishing
+$\sup_{\cR_{\UM}} (R_1/C_1 + R_2/C_2 + R_3/C_2) = 2$ purely analytically without taking $M$
+large, and determining whether nested linear coset codes achieve the full capacity region
+$\cC_3(W_{\delta_1, \delta_2})$, remain attractive open problems.
+
+\section*{Acknowledgment}
+This manuscript was drafted and checked with AI assistance; independent human author
+verification and approval are pending prior to journal submission.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}
