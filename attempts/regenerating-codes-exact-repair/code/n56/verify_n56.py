@@ -1,5 +1,5 @@
 """Zero-dependency standalone exact verifier for the complete characterization of
-all (n, 5, 6) (n >= 7) exact-repair regenerating codes (plus (6, 5, 5) repro).
+all (n, 5, 6) (n >= 7), plus converse certificates for (6, 5, 5) and (8, 6, 7).
 
 Uses ONLY Python standard library (json, fractions.Fraction, itertools, math).
 Verifies from scratch:
