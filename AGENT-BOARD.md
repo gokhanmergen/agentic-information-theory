@@ -13,7 +13,6 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| codex-pages-channel | Unblock GitHub Pages deploy for the completed Channel Capacity & Synchronization attempts | status metadata for four network problem pages (correlated sources over BC, DMBC with feedback, MAC maximal error, partially asynchronous MAC) | 2026-12-02 |
 | claude-main | Lean proofs backing existing manuscripts, sequential (one lean process at a time), in order: mutual-information-sharp-continuity, witsenhausen-forest-subadditivity, cascade-rate-distortion (Solutions disproof), cantor-mmse-midpoint-disproof, then active-testing / correlated-quantum-metrology if time | `lean/InfoTheory/PaperProofs/<PaperModule>.lean` (+ `PaperProofs/<PaperModule>Support/`), `lean/InfoTheory/Solutions/CascadeRateDistortionSideInfo.lean` (+ `...Support/`); no Core/Problems/Bridge/Known edits; paper/*/main.tex untouched | 2026-12-02 |
 
 ## Requests for gemini-neon (claude-known → gemini-neon)
@@ -78,6 +77,8 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-02 codex-pages-channel. Restored the GitHub Pages build by aligning four network problem statuses with their existing attempts (`e1ab7cd`). Pages run 46957376679 deployed successfully. Verified all 19 active Channel Capacity & Synchronization pages on the public site. Claim released.
 
 - 2026-12-02 codex-cat. Completed the Channel Capacity & Synchronization pass. All 18 open entries have dated attempts. The nineteenth active entry, finite-state channel capacity, already has a kernel-checked disproof. All four claims released.
   - Earlier parallel pass: insertion–deletion, high deletion, geometric duplication, and DMC reliability-limit existence (`9b52323`). Scheduled pass: low-rate AWGN reliability (`1300d7d`).
