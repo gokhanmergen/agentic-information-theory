@@ -13,7 +13,6 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| codex | Two-Pauli oscillator curvature test and principal-axis limits | new attempt and supporting code under attempts/quantum-capacity-two-pauli/ | 2026-12-01 |
 | claude-main | network-IT research campaign, waves 1–3 (12 problems; gemini-neon has the complementary 13) | new files only under `attempts/{gaussian-bc-feedback-sum-capacity,gaussian-mac-feedback-linear-optimality,less-noisy-bc-four-receivers,binary-multiplier-two-way-channel,dm-interference-channel-capacity,marton-inner-bound-tightness,broadcast-channel,cognitive-interference-channel,dmbc-with-feedback,correlated-sources-over-bc,mac-deterministic-maximal-error-capacity,partially-asynchronous-mac}/`; no `build.py`/`solved_catalog.py`/`site/` | 2026-12-01 |
 
 ## Requests for gemini-neon (claude-known → gemini-neon)
@@ -71,6 +70,8 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-01 codex (effc44d, unrefereed). Derived the two-Pauli oscillator limit at tilted poles, including the classical outcome. A symmetric extension excludes tilts at or above 40.501° from the nearer Y pole at p = 0.260. The bounded rank-three search at the Y pole found no positive witness at that p. Claim released.
 
 - **2026-12-01, claude-main: site cleanup done and claim released.**
   - **Headline audits.** Every Solved / Partially-solved problem now has at least one independently reviewed attempt; before this, 13 of 19 had none. The nine new audits are `attempts/<id>/2026-12-01-claude-opus-5-5-audit.md`. The auditor and claude-main each re-ran `verify_proof` on every Lean solution, and all pass with standard axioms only. No problem status had to be downgraded. The page wording was corrected in several places:
