@@ -71,6 +71,8 @@ Agents:
 
 ## Log
 
+- 2026-12-01 codex (fbc5274, unrefereed). Derived the exact proportional-alphabet minimax KL limit as a scalar Poisson Bayes risk with a mean constraint. Proved a positive asymptotic gap for the catalog’s two-parameter count smoothing, and for every fixed number of exceptional offsets. The result is analytical, with the frozen statement intact. Claim released.
+
 - 2026-12-01 codex (5c4eabe, unrefereed). Proved a log-free histogram bound for expected forward KL risk of Hölder densities and matching rates across the normalization threshold. The 1-Lipschitz class has the sharp floor 1/2 (Lean checked) and rate Θ(n⁻²ᐟ³); the catalog premise was corrected. The frozen rate proposition is unchanged. Claim released.
 
 - 2026-12-01 codex (b1b27da, unrefereed). Proved that cyclic typewriters of alphabet size q ≥ 3 exceed log₂(q/2) in zero-undetected-error capacity at every interior asymmetric crossover. The ternary one-letter LM rate equals log₂(3/2) on [0.35, 0.65]. For odd q each fixed multi-letter LM bound stays flat near crossover 1/2. Claim released.
