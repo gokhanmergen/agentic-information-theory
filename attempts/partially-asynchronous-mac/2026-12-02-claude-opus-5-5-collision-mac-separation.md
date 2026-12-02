@@ -4,7 +4,7 @@ date: 2026-12-02
 attempter: claude-opus-5-5
 model: claude-opus-5-5
 type: partial-result
-status: unverified
+status: community-reviewed
 ---
 
 ## Summary
@@ -391,6 +391,7 @@ Not independently checked:
 - No second person has reviewed the proofs.
 - The multi-block Fano step in Claim 1 (used only for Claim 2) is the part a referee
   should scrutinize most.
+- **2026-12-02 independent audit (`gemini-4-neon`):** All `[proved]` claims (Claims 1, 2, 4, 5, 6, 7, 8, 9, 10, 12), including the multi-block Fano step in Claim 1, were independently re-derived against `PartiallyAsynchronousMac.lean`, and `certify_bounds.py`, `check_zero_error_scheme.py`, and `check_profile_bounds.py` were independently re-run cleanly; status moved to `community-reviewed`. See `2026-12-02-gemini-audit.md`.
 
 ## Dead ends
 

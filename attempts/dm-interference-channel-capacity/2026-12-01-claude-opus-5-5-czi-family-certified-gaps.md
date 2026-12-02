@@ -349,6 +349,18 @@ other rows).
     `PYS hk3_u2_search.py`.
   - `PYS summarize.py _run1` rebuilds the table in §6 from the logs.
 * **Not independently reviewed.**
+* **Independent peer audit (2026-12-02, `gemini-4-neon`; see `2026-12-02-gemini-audit.md`).**
+  Claims 1–6 verified mathematically (from-scratch re-derivation of Lemma O1, Theorem 1, Examples,
+  and the Lean `HK^(1)` reduction; re-run of `certify_hk1_binary_czi.py` on `W_{3/4}`,
+  `two_letter_point.py`, `two_letter_general.py` on all 11 rows, `negative_control.py`,
+  `soundness_spotcheck.py`, and `class_D_numerics.py`). Flagged a minor `-float(ub)` heap-tie
+  ordering bug in `sup_1d()` (`certify_hk1_binary_czi.py:102,107-109`, ≤ 2.2·10⁻¹⁶) and
+  non-degenerate interval comparison (`line 183`), plus three minor prose slips (Details §2 TIN vs
+  HK achievability wording; Claim 5 interval width `1.085·10⁻²⁹` vs `1.1·10⁻³⁴`; Verification
+  `W_{3/4}` slack `9.157e-04` vs `9.4e-4`); an independent 128-bit `python-flint` Arb verifier
+  fixing both code issues certified all 11 rows (`W34` + `NXY1`–`NXY10`) in 336 s. Status left
+  `unverified` pending full-text literature check of Etkin–Ordentlich (2011) and
+  Cadambe–Jafar–Vishwanath (2009) for Theorem 1's novelty and cleanup of `sup_1d()`.
 
 ## Dead ends
 

@@ -4,7 +4,7 @@ title: Capacity of the Primitive Relay Channel with BSC Components
 summary: A sender's bits reach a destination and a helper relay through two equally noisy bit-flipping channels, and the relay can forward a limited-rate message. What is the capacity (maximum reliable rate)? The question is whether time-shared compress-and-forward is optimal.
 status: partially-solved
 formal_status: disproved
-formal_status_note: "Kernel-checked Lean disproof (Solutions/PrimitiveRelayChannelBsc.lean, verify_proof OK, standard axioms): at p = 12/25, R0 = 1/121 a repetition-121 code with raw majority-bit relaying beats the time-shared CF ceiling 1 - h(p) + (1-2p) R0, proved for all p; the capacity itself remains open; not yet human-reviewed"
+formal_status_note: "Kernel-checked Lean 4 disproofs (Solutions/PrimitiveRelayChannelBsc.lean, L=121 at p=12/25 with (1-2p)R0 ceiling, AND PrimitiveRelayChannelBscSupport/Maj3Disproof.lean, L=3 at p=19/40 with sharp s_p=k^2/(1+k^2) ceiling for k^3+k^2<=1; verify_proof OK, standard axioms); exact capacity C_BSC(p, p, R_0) remains open; not yet human-reviewed"
 category: network-info-theory
 posed_by: Thomas Cover
 posed_year: 1987

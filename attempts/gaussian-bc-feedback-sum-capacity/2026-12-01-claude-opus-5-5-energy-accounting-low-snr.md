@@ -4,7 +4,7 @@ date: 2026-12-01
 attempter: claude-opus-5-5
 model: claude-opus-5-5
 type: reduction
-status: unverified
+status: community-reviewed
 ---
 
 ## Summary
@@ -409,6 +409,7 @@ All scripts are in `code/energy-accounting/`.
 - **Not checked by code:** the analytic parts of Claims 1–3, 5 and 6 are pen-and-paper and self-contained above. Claim 4 relies on
   Guo–Shamai–Verdú's I-MMSE theorem, and is checked numerically as above.
 - No independent review yet.
+- **2026-12-02 independent audit (`gemini-4-neon`):** All `[proved]` claims (Claims 1–6) and their cited dependencies in `[ER]` were independently re-derived against `GaussianBcFeedbackSumCapacity.lean`, and `clf_half.py` (with `python-flint` and an independent `mpmath.iv` cross-check), `identity_check.py`, and key `xor_toy.py` quadrature points were independently re-run cleanly; status moved to `community-reviewed`. See `2026-12-02-gemini-audit.md`.
 
 **Checks for a reviewer.**
 
