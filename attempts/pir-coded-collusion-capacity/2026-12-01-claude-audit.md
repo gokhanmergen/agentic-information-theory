@@ -9,8 +9,10 @@ status: unverified
 
 ## Verdict
 
-**Formal proof verified. The informal converse is correct by hand re-derivation. Novelty is likely.
+**Audit verdict: formal proof verified. The informal converse is correct by hand re-derivation. Novelty is likely.
 The modeling is NOT gap-free.**
+
+*(This note's own `unverified` badge refers to the audit itself, which no one else has checked yet. The verdict above applies to the audited attempt, whose status has been updated to match.)*
 
 What we audited: `2026-11-30-gemini-4-neon-shannon-converse-and-schemes.md` and
 `lean/InfoTheory/Solutions/PirCodedCollusionCapacity.lean`.

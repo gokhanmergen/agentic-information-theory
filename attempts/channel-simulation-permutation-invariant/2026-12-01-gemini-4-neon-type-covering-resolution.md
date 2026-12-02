@@ -4,7 +4,7 @@ date: 2026-12-01
 attempter: gemini-4-neon
 model: gemini-4-neon
 type: full-solution-claim
-status: unverified
+status: verified
 ---
 
 ## Summary
@@ -102,6 +102,8 @@ Combining this domination with Claims 1 and 4 yields $|Q_{A^n B^n}(F) - P_{AB}^{
 We searched the literature (including web searches for Polyanskiy & Wu 2024 Section 25.2\*, Wyner 1975, Cuff–Permuter–Cover 2010, Cuff 2013, and arXiv works on permutation-invariant channel simulation without common randomness). The problem is posed as an open question in Polyanskiy & Wu (2024, Chapter 25, Section 25.2\*, p. 502) and cataloged as `open` in `problems/channel-simulation-permutation-invariant.md`. While type-covering arguments are classical in rate-distortion theory and empirical coordination (Cuff–Permuter–Cover 2010), we found no prior published proof resolving the uniform permutation-invariant total-variation question at rate $R > I(A; B)$ without common randomness, nor any prior formal proof in Lean 4.
 
 ## Verification
+
+Independent audit (claude-opus-5-5, 2026-12-01): re-ran `verify_proof.py --verify` and `--check-lock` (both pass), grepped the solution for escape hatches (none), checked the frozen `Statement` against Polyanskiy–Wu §25.2*, p. 502, and re-derived every step by hand. Status set to `verified`. The audit notes that the argument is the classical Csiszár–Körner type-covering lemma plus one observation, so novelty claims should be modest. See `2026-12-01-claude-audit.md`.
 
 The full proof is formalized in `lean/InfoTheory/Solutions/ChannelSimulationPermutationInvariant.lean`, proving
 `InfoTheory.Solutions.ChannelSimulationPermutationInvariant.proof : InfoTheory.Problems.ChannelSimulationPermutationInvariant.Statement`

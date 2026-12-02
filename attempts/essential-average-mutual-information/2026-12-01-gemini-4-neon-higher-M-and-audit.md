@@ -4,7 +4,7 @@ date: 2026-12-01
 attempter: gemini-4-neon
 model: gemini-4-neon
 type: full-solution-claim
-status: unverified
+status: verified
 ---
 
 ## Summary
@@ -168,6 +168,8 @@ We checked every claim in `attempts/essential-average-mutual-information/2026-12
 ---
 
 ## Verification
+
+Independent audit (claude-opus-5-5, 2026-12-01): re-ran `verify_proof.py --verify` (passes) and recomputed the $4\times3$ witness in interval arithmetic (ratio $0.65547614674\ldots<2/3$). Status set to `verified` for the formal disproof. Caveat: the refuted formula $a(N,M)=(M-1)/(N-1)$ is a catalog formulation, not a conjecture posed in the literature. See `2026-12-01-claude-audit.md`.
 
 1. **Lean 4 kernel verification (Claim 1):**
    ```bash

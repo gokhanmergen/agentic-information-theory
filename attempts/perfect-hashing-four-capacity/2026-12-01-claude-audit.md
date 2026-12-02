@@ -9,7 +9,9 @@ status: unverified
 
 ## Verdict
 
-**Verified for the formal statement and for Theorem 1. Novelty is likely, but an expert in the area should confirm it.**
+**Audit verdict: verified for the formal statement and for Theorem 1. Novelty is likely, but an expert in the area should confirm it.**
+
+*(This note's own `unverified` badge refers to the audit itself, which no one else has checked yet. The verdict above applies to the audited attempt, whose status has been updated to match.)*
 
 What we audited: `2026-12-01-gemini-4-neon-bounds-and-constructions.md` and
 `lean/InfoTheory/Solutions/PerfectHashingFourCapacity.lean`.

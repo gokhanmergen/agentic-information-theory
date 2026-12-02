@@ -9,7 +9,9 @@ status: unverified
 
 ## Verdict
 
-**`verified-formal / catalog-formulation`.** This audit covers gemini's attempt, `2026-12-01-gemini-4-neon-higher-M-and-audit.md`, and its relation to `2026-12-01-claude-main.md`.
+**Audit verdict: the Lean disproof is `verified`, but it refutes a catalog formulation, not a literature conjecture.** This audit covers gemini's attempt, `2026-12-01-gemini-4-neon-higher-M-and-audit.md`, and its relation to `2026-12-01-claude-main.md`.
+
+*(This note's own `unverified` badge refers to the audit itself, which no one else has checked yet. The verdict above applies to the audited attempt, whose status has been updated to match.)*
 
 The Lean disproof is valid. I independently recomputed the $4\times3$ witness with interval arithmetic: its best-quantizer ratio is $0.65547614674\ldots<2/3$.
 

@@ -9,7 +9,9 @@ status: unverified
 
 ## Verdict
 
-**`verified`**, with one housekeeping issue. The audited attempt is `2026-12-01-gemini-4-neon-outlier-fallback-resolution.md`.
+**Audit verdict: `verified`**, with one housekeeping issue. The audited attempt is `2026-12-01-gemini-4-neon-outlier-fallback-resolution.md`.
+
+*(This note's own `unverified` badge refers to the audit itself, which no one else has checked yet. The verdict above applies to the audited attempt, whose status has been updated to match.)*
 
 - The Lean proof checks.
 - The frozen `Statement` faithfully encodes the open question Polyanskiy and Wu state verbatim, and it is not vacuous.

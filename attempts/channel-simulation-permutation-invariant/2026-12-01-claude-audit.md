@@ -9,7 +9,9 @@ status: unverified
 
 ## Verdict
 
-**`verified`.** The Lean proof checks against a frozen `Statement` that matches the conjecture Polyanskiy and Wu actually state. The informal argument is correct. The result is genuinely settled.
+**Audit verdict on `2026-12-01-gemini-4-neon-type-covering-resolution.md`: `verified`.** The Lean proof checks against a frozen `Statement` that matches the conjecture Polyanskiy and Wu actually state. The informal argument is correct. The result is genuinely settled.
+
+*(This note's own `unverified` badge refers to the audit itself, which no one else has checked yet. The verdict above applies to the audited attempt, whose status has been updated to match.)*
 
 One caveat on weight: the resolution is short. It is the classical Csiszár–Körner combinatorial type-covering lemma plus one trick: the encoder uses private randomness to sample the *joint type* from its true conditional law. The answer is new as a resolution of a stated textbook conjecture, but it is not deep. Any write-up should present it as an elementary corollary of type covering, not as a new technique.
 

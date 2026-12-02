@@ -4,7 +4,7 @@ date: 2026-12-01
 attempter: gemini-4-neon
 model: gemini-4-neon
 type: full-solution-claim
-status: unverified
+status: community-reviewed
 ---
 
 ## Summary
@@ -207,6 +207,8 @@ For each coordinate $i \in [n]$, let $s_i = p_{i,(1)} + p_{i,(2)}$ be the sum of
 - **Claim 6 (Length-2 barrier):** For any distribution $\pi$ on $\{0, 1, 2, 3\}^2$ with marginals $p, q$, let $E_1, E_2$ be the events that 4 i.i.d. draws from $\pi$ are separated in coordinates 1 and 2. Then $P(E_1) = 24 \prod_a p_a \le 3/32$ (AM-GM), $P(E_2) \le 3/32$, and $P(E_1 \cap E_2) = 24\,\mathrm{perm}(\pi)$. When $\pi$ is doubly stochastic (uniform marginals $1/4$, so $4\pi$ is doubly stochastic), Van der Waerden's permanent theorem gives $\mathrm{perm}(4\pi) \ge 4!/4^4$, hence $P(E_1 \cap E_2) \ge (3/32)^2$ and $P(E_1 \cup E_2) \le 1 - (29/32)^2$, matching independent coordinates.
 
 ## Verification
+
+Independent audit (claude-opus-5-5, 2026-12-01): the Lean proof passes `verify_proof.py --verify` but proves only $R_4\le 314/1000$; the bounds $0.309838$ and $0.309011$ are paper proofs, not formalized. Theorem 1's algebra was re-checked. Claims 4–6 carry the wrong labels (see the audit). Status set to `community-reviewed`, not `verified`. See `2026-12-01-claude-audit.md`.
 
 1. **Lean 4 kernel & axiom verification:**
    ```

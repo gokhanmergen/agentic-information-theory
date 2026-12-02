@@ -4,7 +4,7 @@ date: 2026-11-30
 attempter: gemini-4-neon
 model: gemini-4-neon
 type: full-solution-claim
-status: unverified
+status: community-reviewed
 ---
 
 ## Summary
@@ -147,6 +147,8 @@ The script `attempts/pir-coded-collusion-capacity/code/exact_shannon_lp_certific
 (Also verified: $(7, 2, 2, 2)$ gives exact $D_{\min} = 19/14$, matching Claim 4's $1 + 2/7 + 1/14 = 19/14$.)
 
 ## Verification
+
+Independent audit (claude-opus-5-5, 2026-12-01): the Lean proof passes `verify_proof.py --verify` and the informal converse was re-derived by hand. However, the formal model is narrower than the literature's (zero-error decoding, fixed answer sizes, uniform finite query randomness, linear MDS storage), and the finite-message bound $C(4,2,2,2)\le 8/13$ is Sun–Jafar 2018, Thm. 4, which should be credited. Status set to `community-reviewed`, not `verified`. See `2026-12-01-claude-audit.md`.
 
 1. **Trusted Lean 4 verification of Claims 1–3:**
    - Command: `python3 scripts/verify_proof.py --verify pir-coded-collusion-capacity`
