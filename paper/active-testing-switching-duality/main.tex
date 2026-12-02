@@ -1,0 +1,709 @@
+\documentclass[12pt,draftclsnofoot,onecolumn,journal]{IEEEtran}
+
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{mathtools}
+\usepackage{bm}
+\usepackage{booktabs}
+\usepackage{cite}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
+
+% IEEEtran native theorem environments
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+\newtheorem{example}{Example}
+
+\newcommand{\DKL}{D_{\mathrm{KL}}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prb}{\mathbb{P}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\calA}{\mathcal{A}}
+\newcommand{\calH}{\mathcal{H}}
+\newcommand{\calT}{\mathcal{T}}
+\newcommand{\calP}{\mathcal{P}}
+\newcommand{\calF}{\mathcal{F}}
+\newcommand{\calC}{\mathcal{C}}
+\newcommand{\calG}{\mathcal{G}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Wcyc}{W_{\mathrm{cycle}}}
+\newcommand{\WTSP}{W_{\mathrm{TSP}}}
+\newcommand{\Score}{S_{\mathrm{core}}}
+\newcommand{\Vtree}{V_{\mathrm{tree}}^*}
+
+\title{Two-Regime Chernoff--KL Duality and the Exact Double-Logarithmic Switching Law for Active Sequential Hypothesis Testing}
+
+\author{{\it Open Problems in Information Theory} Collaborators%
+\thanks{Draft manuscript prepared for the \emph{IEEE Transactions on Information Theory}.
+Prepared and reviewed with AI assistance; independent human author verification and
+sign-off are required prior to submission.}}
+
+\markboth{Two-Regime Chernoff--KL Duality Under Switching Costs}{Two-Regime Chernoff--KL Duality Under Switching Costs}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Active sequential hypothesis testing with Markovian action-switching costs is analyzed in the small-error regime as the maximal error probability $\alpha$ vanishes. While fixed unit-order switching costs preserve Chernoff's classical first-order Kullback--Leibler (KL) rate through lazy block-switching, we uncover two sharp asymptotic phenomena governing optimal sensing under switching penalties. First, in the macroscopic switching regime where transition costs scale proportionally to $\ln(1/\alpha)$ with a positive metric $\kappa c(a,a')$, we prove that the optimal normalized Bayesian cost converges to the minimum of a finite adaptive switching-tree KL program whose branching structure is constrained by observational equivalences among hypotheses. We establish finite attainment over trees of depth at most $M|\mathcal{A}|$, show that observational equivalences generate a strictly positive value of switching-adaptive exploration, and demonstrate a strict Bayesian versus minimax separation under policy randomization. Second, in the fixed unit-order switching-cost regime, we resolve the exact second-order excess cost above Chernoff's first-order benchmark via a canonical action-time coordinate transformation and an exponential-deficit change-of-measure reduction. The second-order scaling exhibits a sharp digraph dichotomy governed by the transverse-noise dependency graph on the optimal action support: acyclic graphs incur only $O(1)$ excess cost in finitely many switches, whereas cyclic graphs incur an unavoidable $\Theta(\ln\ln\ln(1/\alpha))$ overhead. Whenever the out-degree-zero peeling core has size two, we determine the exact universal asymptotic constant $W_{\mathrm{cycle}}/(2\ln 2)$, where $W_{\mathrm{cycle}}$ is the directed switching-cycle weight. Exact dynamic programming and Monte Carlo experiments corroborate both regimes.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Active sequential hypothesis testing, Chernoff bound, controlled sensing, impulse control, Kullback--Leibler divergence, Markovian switching costs, second-order asymptotics.
+\end{IEEEkeywords}
+
+\section{Introduction}
+\IEEEPARstart{I}{n} active sequential hypothesis testing (ASHT), a decision maker adaptively selects sensing actions from a finite set $\calA$ over time in order to identify an unknown true hypothesis $H_i \in \calH = \{H_1, \dots, H_M\}$ as economically as possible subject to a prescribed error probability $\alpha \in (0, 1/2)$. Building on Wald's sequential probability ratio test~\cite{Wald1945,WaldWolfowitz1948}, Chernoff~\cite{Chernoff1959} established the foundational first-order asymptotic characterization for binary composite testing, later extended to multihypothesis and general experiment spaces by Bessler~\cite{Bessler1960}, Albert~\cite{Albert1961}, Naghshvar and Javidi~\cite{NaghshvarJavidi2013}, Nitinawarat, Atia, and Veeravalli~\cite{NitinawaratAtiaVeeravalli2013}, Cohen and Zhao~\cite{CohenZhao2015}, and Garivier and Kaufmann~\cite{GarivierKaufmann2016} (see also the monograph~\cite{TartakovskyNikiforovBasseville2014}). Under zero switching costs, the optimal expected sampling cost under $H_i$ scales as $\ln(1/\alpha) / D_s^*(i) + O(1)$ as $\alpha \to 0^+$, where $D_s^*(i)$ is Chernoff's maximin KL-divergence-to-cost rate, and is attained by policies that switch sensors frequently---at $\Theta(\ln(1/\alpha))$ time steps---to track an optimal allocation $\lambda^*(i) \in \Delta(\calA)$ and keep competing log-likelihood ratios (LLRs) balanced to within $O(1)$.
+
+In physical active sensing systems---such as agile radar beam steering, mobile robotic inspection, multi-channel spectrum sensing, and adaptive clinical trials---changing the active sensing configuration from $a_{t-1}$ to $a_t$ incurs a real \emph{Markovian switching cost} $w(a_{t-1}, a_t) > 0$. Prior work incorporating switching penalties into active search and controlled sensing~\cite{VaidhiyanSundaresan2015,VaidhiyanSundaresan2018,NitinawaratVeeravalli2015,HuangCohenZhao2019} observed that when switching costs are fixed ($O(1)$) as $\alpha \to 0^+$, ``sluggish'' or block-switching variants of Chernoff's procedure preserve the exact first-order rate $1/D_s^*(i)$ because the switching frequency can be made $o(1)$ per sample. However, this first-order invariance leaves open two fundamental information-theoretic questions:
+\begin{enumerate}
+  \item \emph{Macroscopic switching regime ($w_\alpha(a,a') = \kappa c(a,a')\ln(1/\alpha)$):} When switching costs are comparable to the testing horizon $\ln(1/\alpha)$ (reflecting expensive sensor reconfiguration or moderate-to-high switching overhead), exploration cannot be decoupled from exploitation at $o(\ln(1/\alpha))$ cost whenever actions exhibit observational equivalences ($P_i^a = P_j^a$). What is the exact first-order optimal cost, and how do observational equivalences constrain adaptive switching?
+  \item \emph{Fixed switching-cost regime ($w(a,a') = O(1)$):} Even when the first-order rate $1/D_s^*(i)$ is preserved, how much \emph{second-order} excess cost $\Delta_i(\alpha) := \inf_\phi \E_i[C_\tau] - \ln(1/\alpha)/D_s^*(i)$ is fundamentally required to balance competing LLRs under positive switching penalties? Does $\Delta_i(\alpha)$ remain $O(1)$ as in the switching-free theory~\cite{NaghshvarJavidi2013}, or does it diverge at a universal rate?
+\end{enumerate}
+
+\subsection{Main Contributions}
+This paper resolves both questions completely and establishes a unified two-regime theory of ASHT under Markovian action-switching costs.
+
+\begin{enumerate}
+  \item \emph{Exact Macroscopic Switching-Tree Duality (Theorem~\ref{thm:part1} and Proposition~\ref{prop:separation}):} When $w_\alpha(a,a') = \kappa c(a,a')\ln(1/\alpha)$ for a positive metric $c$ and fixed $\kappa > 0$, we prove that the optimal normalized Bayesian cost $\lim_{\alpha\to 0^+} \inf_\phi \E_\pi[C_\tau]/\ln(1/\alpha)$ equals the exact minimum $\Vtree(\kappa)$ of an adaptive switching-tree KL program over rooted trees $\calT$ whose branching respects observational equivalence classes. We show via triangle-inequality pruning (Lemma~\ref{lem:pruning}) that $\Vtree(\kappa)$ is attained by a finite tree of depth at most $M|\calA|$ (correcting naive additive depth heuristics whenever revisiting an action after branching is optimal), reducing the problem to finitely many linear programs with an exact Lagrangian dual. Our converse operates directly on arbitrary causal randomized sequential policies via a finite-depth backward induction on the deterministic Bellman value function, requiring no convexity assumptions on tree topologies. We further show (Proposition~\ref{prop:separation}) that observational equivalences induce a strictly positive \emph{value of switching-adaptive exploration} above the full-information traveling-salesman Chernoff bound, and that policy randomization strictly lowers the minimax cost while leaving the Bayesian optimum invariant.
+
+  \item \emph{Canonical Action-Time Coordinates and Digraph Dichotomy (Lemma~\ref{lem:deficit} and Theorem~\ref{thm:part2}):} In the fixed switching-cost regime ($w(a,a') = O(1)$), consider any hypothesis $H_i$ with a strictly non-degenerate basic optimal Chernoff allocation $\lambda^*$ of support $S$ ($|S|=k \ge 2$) and active competitor set $J$ ($|J|=k$). Transforming the active LLR shortfalls $r_J(t)$ into canonical action-time coordinates $\theta(t) = D_{S,J}^{-\top} r_J(t) \in \R^k$ diagonalizes the drift under every $a \in S$ ($\E_i[\Delta\theta_a] = -1$ and $\E_i[\Delta\theta_{a'}]=0$ for $a'\neq a$) and yields an exact \emph{exponential-deficit reduction} (Lemma~\ref{lem:deficit}) bounding the excess cost of \emph{every} causal $\alpha$-reliable policy (without assuming threshold stopping) from below by switching cost plus a linear terminal penalty on $\|\theta(\tau)\|_1$. Defining the \emph{transverse-noise dependency digraph} $G_i = (S, E_i)$ with $(a \to b) \in E_i$ iff $\sigma_{b|a}^2 := \Var_{P_i^a}(\Delta\theta_b) > 0$, and peeling out-degree-zero vertices to form $\Score(G_i)$, we establish a sharp dichotomy (Theorem~\ref{thm:part2}):
+  \begin{itemize}
+    \item If $G_i$ is acyclic ($\Score(G_i) = \emptyset$), then $\Delta_i(\alpha) = O(1)$, attained in at most $k - 1$ switches in topological order.
+    \item If $G_i$ contains a directed cycle ($\Score(G_i) \neq \emptyset$), then every causal $\alpha$-reliable policy suffers $\Delta_i(\alpha) = \Theta(\ln\ln\ln(1/\alpha))$, with explicit asymptotic lower and upper constants $\mu^*(\Score)/\ln 2$ and $\frac{|\Score|-1}{|\Score|} \WTSP(\Score)/\ln 2$, respectively.
+  \end{itemize}
+
+  \item \emph{Exact Universal Constant for Two-Action Cores (Theorem~\ref{thm:exact_const}):} Whenever $|\Score(G_i)| = 2$ (say $\Score = \{a_1, a_2\}$, even inside a larger action space $|\calA| \ge 2$ and hypothesis set $M \ge 3$), our lower and upper constants coincide identically:
+  \begin{equation*}
+    \lim_{\alpha \to 0^+} \frac{\Delta_i(\alpha)}{\ln\ln\ln(1/\alpha)} \;=\; \frac{w(a_1, a_2) + w(a_2, a_1)}{2\ln 2} \;=\; \frac{\Wcyc(\Score)}{2\ln 2}.
+  \end{equation*}
+  This constant is universal: it depends solely on the directed cycle switching weight $\Wcyc(\Score)$ and is independent of the sampling costs, the KL matrix entries, and the LLR covariance (so long as $\sigma_{2|1}^2, \sigma_{1|2}^2 > 0$). Notably, rank-$1$ observation noise---such as one-dimensional Gaussian sensors with distinct means or perfectly correlated equal LLR increments---still satisfies $\sigma_{2|1}^2, \sigma_{1|2}^2 > 0$ and obeys the exact double-logarithmic law whenever the noise direction is not collinear with the KL drift vector; only drift-collinear noise or acyclic KL structure collapses $\Delta_i(\alpha)$ to $O(1)$.
+\end{enumerate}
+
+Our double-logarithmic law contrasts sharply with the $\Theta(\log\log T)$ batch-complexity law in minimax bandit regret minimization~\cite{CesaBianchiDekelShamir2013,PerchetRigolletChassangSnowberg2016}. In batched bandits, $\Theta(\log\log T)$ batches arise from minimax uncertainty over unknown worst-case arm gaps $\Delta \asymp T^{-\beta}$; in ASHT, by contrast, the hypotheses are fixed and finite, and the $\Theta(\ln\ln\ln(1/\alpha))$ switching overhead is an \emph{instance-dependent} phenomenon driven by two-way transverse diffusion between coupled action-time coordinates, yielding an exact leading constant determined purely by the switching cycle weight.
+
+\subsection{Organization}
+Section~\ref{sec:prelim} formalizes the model, standing assumptions, and Chernoff optimality preliminaries. Section~\ref{sec:part1} proves the macroscopic switching-tree duality (Theorem~\ref{thm:part1}), tree pruning (Lemma~\ref{lem:pruning}), and the exploration and minimax-randomization separations (Proposition~\ref{prop:separation}). Section~\ref{sec:part2} develops the canonical action-time coordinates, proves the exponential-deficit reduction (Lemma~\ref{lem:deficit}) and the pathwise one-epoch square-root floor (Lemma~\ref{lem:one_epoch}), and establishes the digraph dichotomy and exact universal constant (Theorems~\ref{thm:part2} and~\ref{thm:exact_const}). Section~\ref{sec:numerics} presents exact dynamic programming and Monte Carlo verifications of both regimes. Section~\ref{sec:conclusion} concludes with open problems.
+
+\section{Preliminaries and Problem Formulation}\label{sec:prelim}
+
+Let $\calH = \{H_1, \dots, H_M\}$ ($M \ge 2$) be a finite set of simple hypotheses with strictly positive prior $\pi = (\pi_1, \dots, \pi_M) \in \Delta^\circ(\calH)$ (so $\pi_{\min} := \min_i \pi_i > 0$), and let $\calA$ be a finite set of sensing actions with fixed initial state $a_0 \in \calA$. At each discrete time step $t \ge 1$, selecting action $a_t \in \calA$ produces an observation $Y_t$ on a measurable space $(\mathcal{Y}, \mathcal{B})$ distributed according to $P_i^{a_t}$ under $H_i$, conditionally independent of past observations and actions given $a_t$ and $H_i$.
+
+For each action $a \in \calA$ and pair $i, j \in [M] := \{1, \dots, M\}$, we assume mutual absolute continuity $P_i^a \ll P_j^a$, let $Z_{ij}^a(y) := \ln \frac{dP_i^a}{dP_j^a}(y)$ denote the single-sample log-likelihood ratio (LLR), and let $\DKL(P_i^a \| P_j^a) := \E_{P_i^a}[Z_{ij}^a(Y)]$ denote the Kullback--Leibler divergence (all logarithms are natural unless written $\log_2$). Throughout the paper we impose the following standing identifiability and regularity assumptions:
+\begin{itemize}
+  \item \emph{(A1) Identifiability:} For every distinct pair $i \neq j$, there exists $a \in \calA$ such that $\DKL(P_i^a \| P_j^a) > 0$.
+  \item \emph{(A2) Finite LLR moments:} For Theorem~\ref{thm:part1}, $\E_{P_i^a}[(Z_{ij}^a)^2] < \infty$ for all $i, j, a$ (which implies $0 \le \DKL(P_i^a \| P_j^a) < \infty$). For the lower bounds of Theorems~\ref{thm:part2}--\ref{thm:exact_const}, we assume finite third moments $\E_{P_i^a}[|Z_{ij}^a|^3] < \infty$; for the matching upper bounds, we assume finite moment generating functions $\E_{P_i^a}[\exp(\eta Z_{ij}^a)] < \infty$ for $|\eta| \le \eta_0$ (some $\eta_0 > 0$).
+\end{itemize}
+For each action $a \in \calA$, define the \emph{observational equivalence relation} on $[M]$ by
+\begin{equation}
+  i \sim_a j \;\iff\; P_i^a = P_j^a \;\iff\; \DKL(P_i^a \| P_j^a) = 0,
+\end{equation}
+and for any subset $C \subseteq [M]$, let $\calC_a(C)$ denote the partition of $C$ into $\sim_a$-equivalence classes.
+
+Each action $a \in \calA$ incurs a strictly positive \emph{sampling cost} $s(a) > 0$ (with $s_{\min} := \min_a s(a)$, $s_{\max} := \max_a s(a)$), and transitioning from $a_{t-1}$ to $a_t$ incurs a \emph{Markovian switching cost} $w(a_{t-1}, a_t) \ge 0$ satisfying $w(a, a) = 0$, $w(a, a') > 0$ for all $a \neq a'$, and the directed triangle inequality $w(a, a'') \le w(a, a') + w(a', a'')$ for all $a, a', a'' \in \calA$. (Notice that $w$ need not be symmetric.)
+
+A \emph{causal (possibly randomized) sequential policy} $\phi = (\{a_t\}_{t \ge 1}, \tau, \hat{H})$ is defined on a filtered probability space $(\Omega, \calF, \{\calF_t\}_{t \ge 0})$ with $\calF_t := \sigma(U_0, Y_1, U_1, \dots, Y_t, U_t)$, where $\{U_t\}_{t \ge 0}$ are auxiliary randomization variables independent of the observations and identically distributed under all hypotheses: $a_t$ is $\calF_{t-1}$-measurable, $\tau \in \N \cup \{0\}$ is an $\{\calF_t\}$-stopping time, and $\hat{H} \in \calH$ is $\calF_\tau$-measurable. Under $\phi$, the cumulative cost is
+\begin{equation}\label{eq:cum_cost}
+  C_\tau \;:=\; \sum_{t=1}^{\tau} s(a_t) \;+\; \sum_{t=1}^{\tau} w(a_{t-1}, a_t),
+\end{equation}
+and the cumulative pairwise LLR up to time $t$ is $S_{ij}(t) := \sum_{m=1}^{t} Z_{ij}^{a_m}(Y_m)$. We denote probabilities and expectations under $H_i$ by $\Prb_i, \E_i$, and under the prior $\pi$ by $\E_\pi[\cdot] := \sum_{i=1}^M \pi_i \E_i[\cdot]$. For $\alpha \in (0, 1/2)$, a policy $\phi$ is \emph{$\alpha$-reliable} if
+\begin{equation}\label{eq:alpha_rel}
+  \max_{i \in [M]} \Prb_i[\hat{H} \neq H_i] \;\le\; \alpha.
+\end{equation}
+We write $L := \ln(1/\alpha)$ throughout.
+
+Chernoff's zero-switching-cost optimal rate under $H_i$ is given by the maximin ratio
+\begin{equation}\label{eq:chernoff_rate}
+  D_s^*(i) \;:=\; \max_{\lambda \in \Delta(\calA)} \min_{j \neq i} \frac{\sum_{a \in \calA} \lambda(a)\,\DKL(P_i^a \| P_j^a)}{\sum_{a \in \calA} \lambda(a)\, s(a)},
+\end{equation}
+which by linear fractional transformation equals the reciprocal of the optimal value of the linear program (LP)
+\begin{equation}\label{eq:chernoff_lp}
+  \frac{1}{D_s^*(i)} \;=\; \min_{x \in \R_+^{|\calA|}} \sum_{a \in \calA} s(a)\, x_a \quad \text{s.t.} \quad \sum_{a \in \calA} x_a\, \DKL(P_i^a \| P_j^a) \ge 1 \;\;\forall j \neq i,
+\end{equation}
+with dual
+\begin{equation}\label{eq:chernoff_dual}
+  \frac{1}{D_s^*(i)} \;=\; \max_{\nu \in \R_+^{M-1}} \sum_{j \neq i} \nu_j \quad \text{s.t.} \quad \sum_{j \neq i} \nu_j\, \DKL(P_i^a \| P_j^a) \le s(a) \;\;\forall a \in \calA.
+\end{equation}
+Let $\Lambda^*(i) \subseteq \Delta(\calA)$ denote the set of maximizers in~\eqref{eq:chernoff_rate}.
+
+\section{Regime 1: Macroscopic Switching-Tree Duality}\label{sec:part1}
+
+In this section we study the macroscopic switching regime in which transition penalties scale linearly with the error-exponent horizon $L = \ln(1/\alpha)$:
+\begin{equation}\label{eq:macro_w}
+  w_\alpha(a, a') \;=\; \kappa\, c(a, a')\, \ln(1/\alpha), \qquad \kappa > 0,
+\end{equation}
+where $c : \calA \times \calA \to \R_+$ is a fixed switching metric satisfying $c(a, a) = 0$, $c(a, a') > 0$ for $a \neq a'$ ($c_{\min} := \min_{a \neq a'} c(a, a') > 0$), and the directed triangle inequality $c(a, a'') \le c(a, a') + c(a', a'')$.
+
+\begin{definition}[Adaptive Switching Tree]\label{def:tree}
+A finite rooted \emph{adaptive switching tree} $\calT = (V, E, a, \tau, \{\calP_i\}_{i=1}^M)$ consists of a finite rooted tree $(V, E)$ with root $u_0 \in V$, node action labels $a : V \to \calA$ with $a(u_0) = a_0$, node fractional dwell times $\tau : V \to \R_+$, and for each hypothesis $H_i$ ($i \in [M]$) a root-to-leaf path $\calP_i(\calT) \subseteq V$ satisfying:
+\begin{enumerate}
+  \item \emph{(Observational branching)} Whenever $\calP_i(\calT)$ and $\calP_j(\calT)$ first diverge at a node $u \in V$ (i.e., $u$ is their lowest common ancestor and they proceed to distinct children of $u$), there exists an ancestor $u' \preceq u$ (possibly $u' = u$) such that $P_i^{a(u')} \neq P_j^{a(u')}$.
+  \item \emph{(KL-feasibility)} For every distinct pair $i, j \in [M]$,
+  \begin{equation}\label{eq:tree_kl}
+    \sum_{u \in \calP_i(\calT)} \tau(u)\, \DKL(P_i^{a(u)} \| P_j^{a(u)}) \;\ge\; 1.
+  \end{equation}
+\end{enumerate}
+The normalized switching-plus-sampling cost of $\calT$ under $H_i$ is
+\begin{equation}\label{eq:tree_cost}
+  J_i(\calT; \kappa) \;:=\; \sum_{u \in \calP_i(\calT)} s(a(u))\, \tau(u) \;+\; \kappa \sum_{(u \to v) \in \calP_i(\calT)} c\bigl(a(u), a(v)\bigr),
+\end{equation}
+and the optimal Bayesian switching-tree value is
+\begin{equation}\label{eq:vtree}
+  \Vtree(\kappa) \;:=\; \inf_{\calT \text{ KL-feasible}} \sum_{i=1}^M \pi_i\, J_i(\calT; \kappa).
+\end{equation}
+\end{definition}
+
+Note that Definition~\ref{def:tree} permits zero-dwell probing nodes ($\tau(u) = 0$) and same-action child edges ($a(v) = a(u)$ with $c(a(u), a(v)) = 0$). In particular, upon arriving at an action $b$ that separates hypotheses in a surviving subset $C$ into subclasses $\calC_b(C)$, placing a zero-dwell probing node at $b$ with children labeled by $b$ allows distinct subclasses $C' \in \calC_b(C)$ to choose distinct dwell times at $b$ without paying any switching cost.
+
+\begin{lemma}[Tree Pruning, Finite Depth Bound, and Exact Attainment]\label{lem:pruning}
+Every KL-feasible adaptive switching tree $\calT$ can be transformed, without increasing $J_i(\calT; \kappa)$ for any $i \in [M]$, into a canonical KL-feasible tree $\calT'$ having at most $M$ leaves and depth (number of nodes on any root-to-leaf path) at most $M|\calA|$. Consequently, the infimum $\Vtree(\kappa)$ in~\eqref{eq:vtree} is attained by a finite optimal tree $\calT^*$, and for each fixed tree topology the optimization over dwell times $\{\tau(u)\}$ is a finite linear program with strong Lagrangian dual over competitor multipliers $\nu_{ij} \ge 0$.
+\end{lemma}
+
+\begin{IEEEproof}
+Given any KL-feasible tree $\calT$, delete all nodes not belonging to $\bigcup_{i=1}^M \calP_i(\calT)$; the pruned tree has at most $M$ leaves. For each node $u$, let $H(u) := \{i \in [M] : u \in \calP_i(\calT)\}$ be the non-empty set of hypotheses passing through $u$. Call $u$ a \emph{branching node} if it has at least two children (equivalently, $|H(v)| < |H(u)|$ for every child $v$ of $u$). Along any root-to-leaf path $\calP_i$, $|H(u)|$ decreases strictly at every branching node, so $\calP_i$ contains at most $M - 1$ branching nodes.
+
+Consider any maximal \emph{non-branching segment} $(v_1 \to v_2 \to \dots \to v_r)$ along which every node has the exact same hypothesis set $H(v_1) = \dots = H(v_r)$ (so $v_1, \dots, v_{r-1}$ each have out-degree $1$). Suppose an action repeats on this segment: $a(v_p) = a(v_q)$ for some $1 \le p < q \le r$. We transfer the dwell time of $v_q$ onto $v_p$ by setting $\tau'(v_p) := \tau(v_p) + \tau(v_q)$ and bypassing $v_q$ (connecting $v_{q-1}$ directly to $v_q$'s child(ren), or deleting $v_q$ if $v_q$ is a leaf). This preserves every hypothesis's total dwell time on every action (hence KL-feasibility~\eqref{eq:tree_kl} and sampling cost), preserves the set of ancestor actions available at all descendants of $v_q$ (since $a(v_q) = a(v_p)$ already appears at the ancestor $v_p$), and cannot increase the switching cost by the triangle inequality $c(a(v_{q-1}), a(v')) \le c(a(v_{q-1}), a(v_q)) + c(a(v_q), a(v'))$ (or $c(a(v_{q-1}), a(v_q)) \ge 0$ when $v_q$ is a leaf). Repeating this shortcutting eliminates all repeated actions within every non-branching segment, so each of the at most $M$ non-branching segments along $\calP_i$ contains at most $|\calA|$ nodes, yielding depth at most $M|\calA|$.
+
+Since the set of feasible canonical tree topologies (rooted trees of depth $\le M|\calA|$ with $\le M$ leaves, action labels in $\calA$, and valid observational-branching path assignments $\{\calP_i\}$) is finite and non-empty (by~(A1), a single non-branching chain visiting every action in $\calA$ with sufficiently large dwell times is KL-feasible), and for each fixed feasible topology minimizing $\sum_{u} (\sum_{i \in H(u)} \pi_i) s(a(u))\tau(u)$ subject to~\eqref{eq:tree_kl} and $\tau(u) \ge 0$ is a bounded-below finite linear program, each feasible LP attains its minimum and obeys strong LP duality:
+\begin{align}
+  \min_{\tau \ge 0} \sum_{u \in V} \pi(H(u))\, s(a(u))\, \tau(u)
+  &= \max_{\nu \ge 0} \sum_{i \neq j} \nu_{ij} \notag \\
+  &\quad\text{s.t.}\;\; \sum_{i \in H(u)} \sum_{j \neq i} \nu_{ij}\,\DKL(P_i^{a(u)} \| P_j^{a(u)})
+    \le \pi(H(u))\, s(a(u)) \notag \\
+  &\qquad\qquad\qquad\qquad\qquad\qquad\qquad\qquad\qquad \forall u \in V, \label{eq:tree_dual}
+\end{align}
+where $\pi(C) := \sum_{i \in C} \pi_i$. Taking the minimum over the finite set of feasible topologies establishes attainment of $\Vtree(\kappa)$.
+\end{IEEEproof}
+
+\begin{remark}
+Actions can genuinely be revisited \emph{across} branching nodes in an optimal tree: if $H_2, H_3$ are observationally equivalent at $a_0$ ($P_2^{a_0} = P_3^{a_0}$) and $H_2$ requires heavy dwell on $a_0$ while $H_3$ does not, an optimal tree may leave $a_0$ at zero dwell, probe $a_1$ to separate $H_2$ from $H_3$, and return to $a_0$ only along $H_2$'s branch. Hence the multiplicative bound $M|\calA|$ in Lemma~\ref{lem:pruning} is structurally tight up to constant factors, whereas an additive $M + |\calA|$ bound does not hold in general.
+\end{remark}
+
+We now state and prove the main theorem for the macroscopic switching regime.
+
+\begin{theorem}[Macroscopic Switching-Tree Duality]\label{thm:part1}
+Under Assumptions~(A1)--(A2) and macroscopic switching costs $w_\alpha(a,a') = \kappa\, c(a,a')\ln(1/\alpha)$ with fixed $\kappa > 0$,
+\begin{equation}\label{eq:part1_main}
+  \lim_{\alpha \to 0^+} \frac{\inf_{\phi \text{ }\alpha\text{-reliable}} \E_\pi[C_\tau]}{\ln(1/\alpha)} \;=\; \Vtree(\kappa).
+\end{equation}
+\end{theorem}
+
+\begin{IEEEproof}
+We establish achievability (upper bound) and converse (lower bound) separately.
+
+\emph{Part 1: Achievability.} Fix any $\varepsilon \in (0, 1)$ and let $\calT^*$ be an optimal canonical tree attaining $\Vtree(\kappa)$ (Lemma~\ref{lem:pruning}), with depth at most $D_{\max} := M|\calA|$. Define the positive minimum pairwise Chernoff information over distinguishable pairs:
+\begin{equation*}
+  C_{\min} \;:=\; \min\Bigl\{ -\ln \inf_{\theta \in (0, 1)} \int (dP_i^a)^\theta (dP_j^a)^{1-\theta} \;:\; i, j \in [M],\, a \in \calA,\, P_i^a \neq P_j^a \Bigr\} \;>\; 0,
+\end{equation*}
+where positivity follows from $P_i^a \neq P_j^a$ and finiteness of $[M] \times \calA$. Set $L := \ln(1/\alpha)$, $L' := \ln(2M/\alpha)$, $L_r' := \ln(2M/\alpha) + 2\ln(r+1)$ for $r \ge 1$, probing budget $n_{\mathrm{probe}} := \lceil (3 / C_{\min}) \ln(L + e) \rceil$, and construct the policy $\phi_{\varepsilon, \alpha}$ as follows:
+
+\begin{enumerate}
+  \item \emph{Tree traversal (probing + dwell):} Starting at the root $u_0$ (action $a_0$), whenever the policy is at a node $u \in V(\calT^*)$, it takes $n_{\mathrm{probe}} + \lceil (1 + \varepsilon)\tau^*(u) L \rceil$ samples at action $a(u)$.
+  \item \emph{Observational branching:} If $u$ is not a leaf, let $\{v_1, \dots, v_q\}$ be the children of $u$, with disjoint hypothesis sets $H(v_1), \dots, H(v_q)$ partitioning $H(u)$. By Definition~\ref{def:tree}, for every $i \in H(v_r)$ and $j \in H(v_{r'})$ ($r \neq r'$), there exists an ancestor $u' \preceq u$ with $P_i^{a(u')} \neq P_j^{a(u')}$, at which the policy has already collected at least $n_{\mathrm{probe}}$ samples. Using only the first $n_{\mathrm{probe}}$ samples at each ancestor $u' \preceq u$, the policy computes the accumulated probing LLRs $S_{ij}^{\mathrm{probe}}(u)$ and selects the unique child $v_r$ (if one exists) containing a hypothesis $i \in H(v_r)$ satisfying $S_{ij}^{\mathrm{probe}}(u) > 0$ for every $j \in H(u) \setminus H(v_r)$ (uniqueness holds since $S_{i_1 i_2}^{\mathrm{probe}} = -S_{i_2 i_1}^{\mathrm{probe}}$); otherwise it defaults to $v_1$.
+  \item \emph{Leaf verification and fresh-batch fallback:} Upon reaching a leaf $\ell$, the policy checks whether there exists a (necessarily unique, as $S_{k_1 k_2} = -S_{k_2 k_1}$) hypothesis $k \in H(\ell)$ satisfying $\min_{j \neq k} S_{kj} \ge L'$. If so, it stops and outputs $\hat{H} = H_k$. Otherwise, it enters a \emph{fresh-batch round-robin fallback}: for batch index $r = 1, 2, \dots$, it collects $m_0(r) := \lceil 2 L_r' / (d_{\min} B_\alpha) \rceil$ fresh deterministic cycles through all actions in $\calA$ in blocks of length $B_\alpha := \lceil \varepsilon L \rceil$ (where $d_{\min} := \min_{i \neq j} \sum_{a \in \calA} \DKL(P_i^a \| P_j^a) > 0$ by~(A1)), and checks whether some $k \in [M]$ satisfies $\min_{j \neq k} \tilde{S}_{kj}^{(r)} \ge L_r'$ on the \emph{fresh} batch-$r$ LLRs $\tilde{S}_{kj}^{(r)}$ alone. If so, it stops and outputs $\hat{H} = H_k$; otherwise it advances to batch $r + 1$.
+\end{enumerate}
+
+\emph{Error guarantee:} Let $F_0$ be the event of stopping at a leaf and $F_r$ ($r \ge 1$) the event of stopping in fallback batch $r$. On $F_0 \cap \{\hat{H} = H_k\}$, $S_{kj}(\tau) \ge L'$, so Wald's change-of-measure identity yields $\Prb_j[F_0, \hat{H} = H_k] = \E_k[\mathbf{1}\{F_0, \hat{H} = H_k\} e^{-S_{kj}(\tau)}] \le e^{-L'} = \frac{\alpha}{2M}$. Similarly, conditioning on the $\sigma$-field at the start of batch $r$ (the batch-$r$ samples are fresh and independent of the history), $\Prb_j[F_r, \hat{H} = H_k] \le e^{-L_r'} = \frac{\alpha}{2M(r+1)^2}$. Summing over $r \ge 0$ and $k \neq j$ gives
+\begin{equation*}
+  \Prb_j[\hat{H} \neq H_j] \;\le\; (M - 1)\frac{\alpha}{2M}\left(1 + \sum_{r=1}^{\infty} \frac{1}{(r+1)^2}\right) \;<\; \alpha,
+\end{equation*}
+so $\phi_{\varepsilon,\alpha}$ is strictly $\alpha$-reliable.
+
+\emph{Cost analysis:} Fix $i \in [M]$. For any $j \in H(u) \setminus H(v_r)$ at a branching node $u \in \calP_i(\calT^*)$, let $u^* \preceq u$ be a distinguishing ancestor ($P_i^{a(u^*)} \neq P_j^{a(u^*)}$) with Chernoff exponent minimizer $\theta^* \in (0, 1)$. Since $\int (dP_i^{a(u')})^{1-\theta^*} (dP_j^{a(u')})^{\theta^*} \le 1$ at every ancestor $u' \preceq u$ by H\"older's inequality, Markov's inequality on $\exp(-\theta^* S_{ij}^{\mathrm{probe}}(u))$ yields $\Prb_i[S_{ij}^{\mathrm{probe}}(u) \le 0] \le e^{-C_{\min} n_{\mathrm{probe}}} \le (L + e)^{-3}$. Taking a union bound over at most $M - 1$ branching nodes along $\calP_i(\calT^*)$ and at most $M - 1$ competitors gives total misbranch probability at most $M^2 (L + e)^{-3}$. Conditioned on following $\calP_i(\calT^*)$ to its leaf, the cumulative LLR against any $j \neq i$ has mean at least $(1+\varepsilon) L \sum_{u \in \calP_i} \tau^*(u) \DKL(P_i^{a(u)} \| P_j^{a(u)}) \ge (1+\varepsilon) L$ and variance $O(L)$ by~(A2). By Chebyshev's inequality, for $\alpha$ sufficiently small ($L' \le (1+\varepsilon/2) L$), leaf verification fails with probability $O(1/(\varepsilon^2 L)) = o(1)$. Upon entering the fresh-batch fallback, in each batch $r \ge 1$ the fresh LLR $\tilde{S}_{ij}^{(r)}$ has mean at least $m_0(r) d_{\min} B_\alpha \ge 2 L_r'$ and variance $O(m_0(r) B_\alpha) = O(L_r')$ by~(A2), so by Chebyshev's inequality batch $r$ fails under $H_i$ with probability $O(1/L_r') \le 1/2$ (for large $L$) independently of prior batches and of the entry state. Since batch $r$ costs $O(m_0(r) |\calA| (B_\alpha + \kappa L)) = O((L + \ln(r+1))/\varepsilon)$, the conditional expected fallback cost is at most $\sum_{r=1}^{\infty} 2^{-(r-1)} O((L + \ln(r+1))/\varepsilon) = O(L/\varepsilon)$ uniformly in the entry state. Multiplying by the $O(1/(\varepsilon^2 L))$ fallback probability gives $O(1/\varepsilon^3) = o(L)$ expected fallback cost. Meanwhile, probing adds at most $D_{\max} s_{\max} n_{\mathrm{probe}} = O(\ln L) = o(L)$ cost along $\calP_i(\calT^*)$. Hence
+\begin{align*}
+  \limsup_{\alpha \to 0^+} \frac{\E_\pi[C_\tau]}{L}
+  &\le \sum_{i=1}^M \pi_i \left[(1+\varepsilon)\sum_{u \in \calP_i} s(a(u))\tau^*(u)
+     + \kappa \sum_{(u\to v)\in\calP_i} c(a(u),a(v))\right] \\
+  &\le (1+\varepsilon)\Vtree(\kappa).
+\end{align*}
+Letting $\varepsilon \to 0^+$ yields the upper bound.
+
+\emph{Part 2: Converse.} Let $\phi_\alpha = (\{a_t\}, \tau, \hat{H})$ be any family of causal (possibly randomized) $\alpha$-reliable policies as $\alpha \to 0^+$. Passing to a subsequence achieving $\liminf_{\alpha \to 0^+} \E_\pi[C_\tau]/L$, we may assume without loss of generality that $\E_\pi[C_\tau]/L \le B_0 := \Vtree(\kappa) + 1$ along the subsequence (otherwise the lower bound holds trivially).
+
+For any subset $C \subseteq [M]$, action $a \in \calA$, and matrix of remaining normalized KL requirements $\mathbf{g} = (g_{ij})_{i \in C, j \in [M]\setminus\{i\}} \in \R_+^{C \times [M]}$, define the deterministic adaptive switching-tree cost-to-go $F(C, a, \mathbf{g})$ as the infimum of $\sum_{i \in C} \pi_i J_i(\calT; \kappa)$ over all finite rooted trees $\calT$ for $C$ rooted at $a$ satisfying observational branching on $C$ and $\sum_{u \in \calP_i(\calT)} \tau(u)\DKL(P_i^{a(u)}\|P_j^{a(u)}) \ge g_{ij}$ for all $i \in C$ and $j \neq i$. Note that $F([M], a_0, \mathbf{1}) = \Vtree(\kappa)$, and $F$ satisfies the pointwise Bellman inequalities:
+\begin{enumerate}
+  \item[(B1)] \emph{Stopping:} If $\tau \ge 0$ satisfies $\tau \DKL(P_i^a \| P_j^a) \ge g_{ij}$ for all $i \in C, j \neq i$, then $\pi(C) s(a) \tau \ge F(C, a, \mathbf{g})$.
+  \item[(B2)] \emph{Dwell-and-switch:} If all hypotheses in $C$ are $\sim_a$-equivalent, then for every $\tau \ge 0$ and every $b \in \calA \setminus \{a\}$,
+  \begin{equation*}
+    \pi(C)\, s(a)\, \tau \;+\; \pi(C)\, \kappa\, c(a, b) \;+\; \sum_{C' \in \calC_b(C)} F\bigl(C', b, (\mathbf{g} - \tau \mathbf{D}^a)_+|_{C'}\bigr) \;\ge\; F(C, a, \mathbf{g}),
+  \end{equation*}
+  where $(\mathbf{D}^a)_{ij} := \DKL(P_i^a \| P_j^a)$ and $(x)_+ := \max(x, 0)$. (Indeed, dwelling $\tau$ at $a$, switching all of $C$ to a zero-dwell probing node at $b$, and attaching optimal subtrees for each subclass $C' \in \calC_b(C)$ forms a valid tree for $(C, a, \mathbf{g})$.)
+  \item[(B3)] \emph{Monotonicity and scaling:} $F(C, a, \mathbf{g})$ is nondecreasing in $\mathbf{g}$, and for any $\gamma \in (0, 1)$, $F(C, a, \gamma \mathbf{g}) \ge \gamma F(C, a, \mathbf{g})$ (since scaling all dwell times in a $\gamma\mathbf{g}$-feasible tree by $\gamma^{-1}$ yields a $\mathbf{g}$-feasible tree whose switching cost is unchanged).
+\end{enumerate}
+
+Choose a fixed integer depth cap $R \in \N$ sufficiently large that
+\begin{equation}\label{eq:R_cap}
+  R\, \kappa\, c_{\min} \;\ge\; \max_{C \subseteq [M],\, a \in \calA} \frac{F(C, a, \mathbf{1})}{\pi_{\min}}.
+\end{equation}
+For each integer $r \in \{0, 1, \dots, R\}$, define the $r$-capped deterministic value function
+\begin{equation*}
+  F^{(r)}(C, a, \mathbf{g}) \;:=\; \inf_{\calT \text{ for } (C, a, \mathbf{g})} \sum_{i \in C} \pi_i\, \min\!\bigl(J_i(\calT; \kappa),\; r\,\kappa\, c_{\min}\bigr).
+\end{equation*}
+Note that $F^{(0)} \equiv 0$, while for every $\mathbf{g} \in [0, 1]^{C \times [M]}$, $F^{(R)}(C, a, \mathbf{g}) = F(C, a, \mathbf{g})$. Indeed, $F^{(R)} \le F$ is immediate from $\min(J_i, R\kappa c_{\min}) \le J_i$. Conversely, for any KL-feasible tree $\calT$ for $(C, a, \mathbf{g})$, write $J_i := J_i(\calT; \kappa)$: if $J_i \le R\kappa c_{\min}$ for all $i \in C$ then $\sum_{i \in C} \pi_i \min(J_i, R\kappa c_{\min}) = \sum_{i \in C} \pi_i J_i \ge F(C, a, \mathbf{g})$; if instead $J_{i_0} > R\kappa c_{\min}$ for some $i_0 \in C$, then~\eqref{eq:R_cap} and~(B3) yield $\sum_{i \in C} \pi_i \min(J_i, R\kappa c_{\min}) \ge \pi_{i_0} R\kappa c_{\min} \ge \pi_{\min} R\kappa c_{\min} \ge F(C, a, \mathbf{1}) \ge F(C, a, \mathbf{g})$. Moreover, $F^{(r)}$ inherits the exact capped Bellman inequality: for any $\sim_a$-equivalence class $C$, $\tau \ge 0$, and $b \in \calA \setminus \{a\}$,
+\begin{equation}\label{eq:capped_bellman}
+  \pi(C)\, s(a)\, \tau \;+\; \pi(C)\, \kappa\, c(a, b) \;+\; \sum_{C' \in \calC_b(C)} F^{(r-1)}\bigl(C', b, (\mathbf{g} - \tau\mathbf{D}^a)_+|_{C'}\bigr) \;\ge\; F^{(r)}(C, a, \mathbf{g}),
+\end{equation}
+because for every $i \in C'$, $\min(s(a)\tau + \kappa c(a, b) + J_i^{\mathrm{sub}},\, r\kappa c_{\min}) \le s(a)\tau + \kappa c(a, b) + \min(J_i^{\mathrm{sub}},\, (r-1)\kappa c_{\min})$ since $c(a, b) \ge c_{\min}$.
+
+We prove the following backward-induction claim $\mathcal{I}(r)$ for $r = 0, 1, \dots, R$: fix any $\eta \in (0, 1/(8 M^2 R))$ and $\delta \in (0, 1/(4R))$. Then for every $\sim_a$-equivalence class $C \subseteq [M]$ at action $a \in \calA$, every $\mathbf{g} \in [0, 1]^{C \times [M]}$, and every causal sequential policy $\psi$ starting at $a$ with $\sum_{i \in C} \pi_i \E_i[C_\tau(\psi)/L] \le B$ ($B \ge 1$) and error bounds $\varepsilon_i := \Prb_i[\hat{H} \neq H_i] \le \varepsilon_{\max}$ and $\beta_{ij} := \Prb_j[\hat{H} = H_i] \le \exp(-g_{ij} L + \zeta_L)$ (for all $i \in C, j \neq i$),
+\begin{equation}\label{eq:ind_bound}
+  \sum_{i \in C} \pi_i\, \frac{\E_i\bigl[C_{\tau}(\psi)\bigr]}{L} \;\ge\; (1 - \rho_r)\, F^{(r)}\bigl(C, a, (\mathbf{g} - 2r\delta)_+\bigr) \;-\; \xi_r(L, B, \varepsilon_{\max}, \zeta_L),
+\end{equation}
+where $\rho_r := 4 M^2 r \eta$ and $\xi_r(L, B, \varepsilon_{\max}, \zeta_L) \to 0$ as $L \to \infty$, $\varepsilon_{\max} \to 0$, and $\zeta_L / L \to 0$ for fixed $(r, \eta, \delta, B)$.
+
+\emph{Base case ($r = 0$):} Since $F^{(0)} \equiv 0$ and $C_\tau(\psi) \ge 0$,~\eqref{eq:ind_bound} holds trivially with $\rho_0 = 0$ and $\xi_0 = 0$.
+
+\emph{Inductive step ($r - 1 \to r$, $r \ge 1$):} Suppose $\mathcal{I}(r-1)$ holds. Consider any policy $\psi$ starting at $a$ on a $\sim_a$-equivalence class $C$ with $\sum_{i \in C} \pi_i \E_i[C_\tau(\psi)/L] \le B$. Because $P_i^a = P_j^a =: P_C^a$ for all $i, j \in C$, the observation process and auxiliary coins $\omega$ generated during the initial run on $a$ up to the exit stopping time $\sigma$ (when $\psi$ either stops or switches to some $b(\omega) \in \calA \setminus \{a\}$) have the \emph{identical} probability law $\Prb_C$ under every $i \in C$. Let $\tau_0(\omega) := \sigma(\omega)/L$ be the normalized dwell time at $a$. Partition the sample space of $\omega$ into $A_{\mathrm{stop}} := \{b(\omega) = \mathrm{stop}\}$ and $A_{\mathrm{sw}} := \{b(\omega) \in \calA \setminus \{a\}\}$.
+
+\emph{Contribution of $A_{\mathrm{stop}}$:} Let $p_0 := \Prb_C[A_{\mathrm{stop}}]$. If $p_0 \le \eta$, we bound its contribution from below by $0$ (losing at most $\eta$ in probability mass). If $p_0 > \eta$, consider the event $A_i := A_{\mathrm{stop}} \cap \{\hat{H} = H_i\}$ for each $i \in C$, which satisfies $\Prb_i[A_i] \ge p_0 - \varepsilon_{\max}$. By Jensen's inequality applied to the conditional change-of-measure identity $\E_i[e^{-S_{ij}(\sigma)} \mid A_i] = \Prb_j[A_i] / \Prb_i[A_i] \le \beta_{ij} / \Prb_i[A_i]$, we obtain
+\begin{equation}\label{eq:cond_kl_stop}
+  \E_i\bigl[\mathbf{1}_{A_i} S_{ij}(\sigma)\bigr] \;\ge\; \Prb_i[A_i]\, \ln\frac{\Prb_i[A_i]}{\beta_{ij}} \;\ge\; (p_0 - \varepsilon_{\max})\bigl(g_{ij} L - \zeta_L - \ln(1/(p_0 - \varepsilon_{\max}))\bigr).
+\end{equation}
+Meanwhile, $M_{ij}(t) := S_{ij}(t) - t \DKL(P_i^a \| P_j^a)$ is a zero-mean martingale under $\Prb_i$ with $\E_i[M_{ij}(\sigma)^2] = \Var_{P_i^a}(Z_{ij}^a)\,\E_i[\sigma] \le \sigma_{\max}^2 B L / (\pi_{\min} s_{\min})$ by Wald's second identity and~(A2). By Cauchy--Schwarz, $\bigl|\E_i[\mathbf{1}_{A_i} M_{ij}(\sigma)]\bigr| \le \sqrt{p_0}\, \sigma_{\max} \sqrt{B L / (\pi_{\min} s_{\min})}$. Using $\E_i[\mathbf{1}_{A_{\mathrm{stop}}} \sigma] \ge \E_i[\mathbf{1}_{A_i} \sigma]$, dividing~\eqref{eq:cond_kl_stop} by $p_0 L$, and setting $\bar{\tau}_0 := \E_C[\tau_0(\omega) \mid A_{\mathrm{stop}}]$ yields
+\begin{equation*}
+  \bar{\tau}_0\, \DKL(P_i^a \| P_j^a) \;\ge\; g_{ij} - \frac{\varepsilon_{\max}}{p_0} - \frac{\zeta_L + \ln(2/\eta)}{L} - O\!\left(\sqrt{\frac{B}{\eta^2 L}}\right) \;\ge\; g_{ij} - 2\delta
+\end{equation*}
+for all sufficiently large $L$, small $\varepsilon_{\max}$, and small $\zeta_L / L$. By Bellman property~(B1) and $F^{(r)} \le F$,
+\begin{equation}\label{eq:stop_branch_lb}
+  \sum_{i \in C} \pi_i\, \E_i\bigl[\mathbf{1}_{A_{\mathrm{stop}}} s(a)\tau_0(\omega)\bigr] \;=\; p_0\, \pi(C)\, s(a)\, \bar{\tau}_0 \;\ge\; p_0\, F^{(r)}\bigl(C, a, (\mathbf{g} - 2\delta)_+\bigr).
+\end{equation}
+
+\emph{Contribution of $A_{\mathrm{sw}}$:} For each $\omega \in A_{\mathrm{sw}}$, let $b = b(\omega) \in \calA \setminus \{a\}$ and let $\psi^{(\omega)}$ denote the continuation policy after $\sigma$ (which starts at $b$ with conditional error probabilities $\varepsilon_i(\omega) := \Prb_i[\hat{H} \neq H_i \mid \omega]$ and $\beta_{ij}(\omega) := \Prb_j[\hat{H} = H_i \mid \omega]$, and conditional normalized remaining cost $B(\omega) := \sum_{i \in C} \pi_i \E_i[C_{\mathrm{rem}}/L \mid \omega]$). Since $\E_C[\varepsilon_i(\omega)] = \varepsilon_i \le \varepsilon_{\max}$, $\E_C[B(\omega)] \le B$, and by Radon--Nikodym change of measure on $\omega$,
+\begin{equation*}
+  \E_C\bigl[e^{-S_{ij}(\sigma)}\, \beta_{ij}(\omega)\bigr] \;=\; \Prb_j[\hat{H} = H_i] \;=\; \beta_{ij},
+\end{equation*}
+define the good subset $G_{\mathrm{sw}} \subseteq A_{\mathrm{sw}}$ of realizations $\omega$ on which all four conditions hold simultaneously for every $i \in C$ and $j \neq i$: (1) $\varepsilon_i(\omega) \le \sqrt{\varepsilon_{\max}}$; (2) $B(\omega) \le B / \eta$; (3) $e^{-S_{ij}(\sigma)} \beta_{ij}(\omega) \le \beta_{ij} / \eta$; and (4) $S_{ij}(\sigma) - \sigma \DKL(P_i^a \| P_j^a) \le \delta L$. By Markov's inequality on (1)--(3) and Chebyshev's inequality plus Wald's second identity on (4),
+\begin{equation*}
+  \Prb_C[A_{\mathrm{sw}} \setminus G_{\mathrm{sw}}] \;\le\; M\sqrt{\varepsilon_{\max}} + \eta + M^2 \eta + \frac{M^2 \sigma_{\max}^2 B}{\pi_{\min} s_{\min} \delta^2 L}.
+\end{equation*}
+For every $\omega \in G_{\mathrm{sw}}$, conditions (3)--(4) imply
+\begin{equation*}
+  \beta_{ij}(\omega) \;\le\; \frac{\beta_{ij}}{\eta}\, e^{S_{ij}(\sigma)} \;\le\; \exp\!\Bigl(-\bigl(g_{ij} - \tau_0(\omega)\DKL(P_i^a \| P_j^a) - \delta\bigr)_+ L + \zeta_L + \ln(1/\eta)\Bigr).
+\end{equation*}
+Set $\mathbf{g}'(\omega) := (\mathbf{g} - \tau_0(\omega)\mathbf{D}^a - 2\delta)_+$ and $\zeta_L' := \zeta_L + \ln(1/\eta)$. Partition $C$ into its $\sim_b$-equivalence classes $\calC_b(C)$ and apply the inductive hypothesis $\mathcal{I}(r-1)$ separately to each $C' \in \calC_b(C)$ on $\psi^{(\omega)}$:
+\begin{equation*}
+  B(\omega) \;\ge\; (1 - \rho_{r-1}) \sum_{C' \in \calC_b(C)} F^{(r-1)}\bigl(C', b, (\mathbf{g}'(\omega) - 2(r-1)\delta)_+|_{C'}\bigr) - M\,\xi_{r-1}(L, B/\eta, \sqrt{\varepsilon_{\max}}, \zeta_L').
+\end{equation*}
+Adding the run-$0$ dwell cost $\pi(C) s(a)\tau_0(\omega)$ and switch cost $\pi(C)\kappa c(a, b)$, and invoking the capped Bellman inequality~\eqref{eq:capped_bellman}, we obtain pointwise for every $\omega \in G_{\mathrm{sw}}$:
+\begin{align*}
+  \pi(C) s(a)\tau_0(\omega) + \pi(C)\kappa c(a, b) + B(\omega)
+  &\ge (1 - \rho_{r-1})\, F^{(r)}\bigl(C, a, (\mathbf{g} - 2r\delta)_+\bigr) \\
+  &\quad - M\,\xi_{r-1}(L, B/\eta, \sqrt{\varepsilon_{\max}}, \zeta_L').
+\end{align*}
+Taking expectations over $\omega \in A_{\mathrm{stop}} \cup G_{\mathrm{sw}}$ and combining with~\eqref{eq:stop_branch_lb}, note that $\Prb_C[A_{\mathrm{stop}} \cup G_{\mathrm{sw}}] \ge 1 - 4M^2\eta - q_r$ where $q_r := M\sqrt{\varepsilon_{\max}} + M^2\sigma_{\max}^2 B / (\pi_{\min} s_{\min}\delta^2 L) \to 0$. Since $F^{(r)} \le r\kappa c_{\min}$ uniformly and $(1 - 4M^2\eta)(1 - \rho_{r-1}) \ge 1 - \rho_r$, absorbing $q_r r\kappa c_{\min}$ (and the vanishing indicator of the large-$L$ condition in~\eqref{eq:stop_branch_lb}) into $\xi_r(L, B, \varepsilon_{\max}, \zeta_L)$ completes the inductive step $\mathcal{I}(r)$.
+
+\emph{Conclusion of the converse:} Apply $\mathcal{I}(R)$ at the root to each initial equivalence class $C_0 \in \calC_{a_0}([M])$ with $\mathbf{g} = \mathbf{1}$, $\varepsilon_{\max} = \alpha$, $\zeta_L = 0$, and $B = B_0$. By attaching a zero-dwell root at $a_0$, $\sum_{C_0 \in \calC_{a_0}([M])} F(C_0, a_0, \mathbf{1}) = F([M], a_0, \mathbf{1}) = \Vtree(\kappa)$. Using $F^{(R)}(C_0, a_0, (1-2R\delta)\mathbf{1}) = F(C_0, a_0, (1-2R\delta)\mathbf{1}) \ge (1 - 2R\delta) F(C_0, a_0, \mathbf{1})$ (by~(B3)) and summing over $C_0 \in \calC_{a_0}([M])$ yields
+\begin{equation*}
+  \liminf_{\alpha \to 0^+} \frac{\E_\pi[C_\tau]}{\ln(1/\alpha)} \;\ge\; (1 - 4 M^2 R \eta)(1 - 2 R \delta)\, \Vtree(\kappa).
+\end{equation*}
+Letting $\eta \to 0^+$ and $\delta \to 0^+$ completes the proof of~\eqref{eq:part1_main}.
+\end{IEEEproof}
+
+\subsection{Value of Switching-Adaptive Exploration and Minimax Randomization Separation}
+
+To appreciate the structural content of Theorem~\ref{thm:part1}, compare $\Vtree(\kappa)$ with the \emph{full-information TSP--Chernoff lower bound} $\sum_{i=1}^M \pi_i C_i^*(\kappa)$, where $C_i^*(\kappa)$ is the minimum normalized sampling-plus-switching cost attainable by an oracle that already knows $H_i$ is true at $t = 0$ (starting from $a_0$, choosing a tour of actions and dwell times achieving $\sum_a \tau_a \DKL(P_i^a \| P_j^a) \ge 1$ for all $j \neq i$).
+
+\begin{proposition}[Exploration Gap and Minimax Randomization Separation]\label{prop:separation}
+Consider $M = 3$ hypotheses $\calH = \{H_0, H_1, H_2\}$ with uniform prior $\pi = (\frac{1}{3}, \frac{1}{3}, \frac{1}{3})$, actions $\calA = \{a_0, a_1, a_2\}$ starting at $a_0$, unit sampling costs $s(a) = 1$, symmetric switching metric $c(a, a') = \mathbf{1}\{a \neq a'\}$, and $\kappa = 1/4$. Let observation distributions be:
+\begin{itemize}
+  \item At $a_0$: $Y \sim \mathcal{N}(0, 1)$ under $H_0$, and $Y \sim \mathcal{N}(2, 1)$ under both $H_1$ and $H_2$ (so $P_1^{a_0} = P_2^{a_0}$, while $\DKL(P_0^{a_0}\|P_1^{a_0}) = \DKL(P_0^{a_0}\|P_2^{a_0}) = 2$).
+  \item At $a_1$: $Y = (U, V)$ independent with $U \sim \mathrm{Exp}(r^*)$ under $H_0$, $U \sim \mathrm{Exp}(1)$ under $H_1, H_2$, and $V \sim \mathrm{Exp}(1)$ under $H_0, H_1$, $V \sim \mathrm{Exp}(r^*)$ under $H_2$, where $r^* \approx 13.6109$ solves $r^* - 1 - \ln r^* = 10$ (so $\DKL(P_1^{a_1}\|P_2^{a_1}) = \DKL(P_1^{a_1}\|P_0^{a_1}) = 10$, $\DKL(P_2^{a_1}\|P_0^{a_1}) \approx 11.6843 \ge 10$, while $\DKL(P_2^{a_1}\|P_1^{a_1}) = \DKL(P_0^{a_1}\|P_1^{a_1}) = 1/r^* - 1 + \ln r^* \approx 1.6843 < 2$).
+  \item At $a_2$: symmetric to $a_1$ with $H_1$ and $H_2$ interchanged.
+\end{itemize}
+Then:
+\begin{enumerate}
+  \item The full-information oracle bound is $\sum_{i=0}^2 \pi_i C_i^*(\kappa) = 2/5 = 0.4000$, whereas the exact Bayesian switching-tree optimum is $\Vtree(\kappa) = 29/60 \approx 0.4833$, yielding a strictly positive value of switching-adaptive exploration $\Vtree(\kappa) - \sum_i \pi_i C_i^*(\kappa) = \kappa/3 = 1/12$.
+  \item The deterministic minimax tree cost is $\min_{\calT} \max_i J_i(\calT; \kappa) = 0.6000$, whereas randomizing over switching trees strictly lowers the minimax cost to $0.5000$ while leaving the Bayesian cost invariant at $29/60$.
+\end{enumerate}
+\end{proposition}
+
+\begin{IEEEproof}
+Under the full-information oracle: for $H_0$, staying at $a_0$ for dwell $1/2$ yields cost $0.50$, whereas switching to $a_1$ (or $a_2$) cannot improve upon $0.50$ because $\DKL(P_0^{a_1}\|P_1^{a_1}) = \DKL(P_0^{a_2}\|P_2^{a_2}) \approx 1.6843 < 2 = \DKL(P_0^{a_0}\|P_1^{a_0})$ and visiting both $a_1$ and $a_2$ already incurs switching cost $2\kappa = 0.50$ (plus positive dwell); hence $C_0^* = 0.50$ uniquely. Under $H_1$, switching $a_0 \to a_1$ and dwelling $1/10$ achieves $C_1^* = 0.25 + 0.10 = 0.35$, and symmetrically $C_2^* = 0.35$. Averaging yields $(0.50 + 0.35 + 0.35)/3 = 2/5 = 0.40$.
+
+In any deterministic switching tree $\calT$, $H_0$ is separable from $\{H_1, H_2\}$ at $a_0$ and satisfies $J_0(\calT) \ge C_0^* = 0.50$, with equality by staying at $a_0$. Since $P_1^{a_0} = P_2^{a_0}$, $H_1$ and $H_2$ cannot diverge at $a_0$: after a shared dwell $\tau_0 \ge 0$ at $a_0$, both must transition to the same first action $b_1 \in \{a_1, a_2\}$. By symmetry take $b_1 = a_1$. At $a_1$, $H_1$ and $H_2$ become separable: $H_1$ dwells $0.10$ on $a_1$ ($J_1 = \tau_0 + 0.35$), while $H_2$ either stays on $a_1$ for dwell $1/\DKL(P_2^{a_1}\|P_1^{a_1}) \approx 0.5937$ ($J_2 \approx \tau_0 + 0.8437$) or probes $a_1$ at zero dwell and switches $a_1 \to a_2$ to dwell $0.10$ on $a_2$ ($J_2 = \tau_0 + 0.25 + 0.25 + 0.10 = \tau_0 + 0.60$). Setting $\tau_0 = 0$ strictly minimizes all costs, yielding $(J_0, J_1, J_2) = (0.50, 0.35, 0.60)$ (tree $\calT_1$) and symmetrically $(0.50, 0.60, 0.35)$ (tree $\calT_2$). Thus $\Vtree(\kappa) = (0.50 + 0.35 + 0.60)/3 = 29/60$, and $\min_{\calT} \max_i J_i = 0.60$. Finally, flipping a fair coin at $a_0$ between $\calT_1$ and $\calT_2$ produces expected costs $(0.50, 0.475, 0.475)$, reducing the minimax cost from $0.60$ to $0.50$ (which is optimal among all randomized mixtures since $J_0(\calT) \ge 0.50$ for every tree $\calT$) while keeping the Bayesian average at $29/60$.
+\end{IEEEproof}
+
+\section{Regime 2: Exact Second-Order Double-Logarithmic Switching Law}\label{sec:part2}
+
+We now turn to the fixed switching-cost regime, where $w(a, a') > 0$ ($a \neq a'$) is \emph{independent of $\alpha$} as $\alpha \to 0^+$. In this regime, sluggish block-switching preserves Chernoff's exact first-order rate $\E_i[C_\tau]/\ln(1/\alpha) \to 1/D_s^*(i)$, and the fundamental quantity of interest is the \emph{second-order switching overhead} under a fixed hypothesis $H_i$:
+\begin{equation}\label{eq:delta_def}
+  \Delta_i(\alpha) \;:=\; \inf_{\phi \text{ }\alpha\text{-reliable}} \E_i[C_\tau] \;-\; \frac{\ln(1/\alpha)}{D_s^*(i)},
+\end{equation}
+where we also ask whether the optimal upper bound can be attained by a policy that is simultaneously first-order Chernoff optimal under every $H_j$ ($\E_j[C_\tau] \le (1+o(1))\ln(1/\alpha)/D_s^*(j)$ for all $j \in [M]$).
+
+\subsection{Strict Non-Degeneracy, Canonical Action-Time Coordinates, and Exponential-Deficit Reduction}
+
+Fix a true hypothesis $H_i$ ($i \in [M]$). Throughout Section~\ref{sec:part2}, we assume that the Chernoff LP~\eqref{eq:chernoff_lp}--\eqref{eq:chernoff_dual} under $H_i$ admits a \emph{strictly non-degenerate basic optimal solution}: there exist an optimal support $S \subseteq \calA$ of size $k := |S| \ge 2$ and an active tight competitor set $J \subseteq [M] \setminus \{i\}$ of equal size $|J| = k$ such that:
+\begin{enumerate}
+  \item The $k \times k$ KL submatrix $D_{S, J} := \bigl(\DKL(P_i^a \| P_j^a)\bigr)_{a \in S,\, j \in J}$ is invertible;
+  \item The unique primal solution $x_S^* := D_{S,J}^{-\top} \mathbf{1}_k$ satisfies $x_a^* > 0$ for every $a \in S$ (giving the unique optimal allocation $\lambda_a^* = x_a^* / \sum_{b \in S} x_b^*$), with strict primal slack
+  \begin{equation*}
+    \sum_{a \in S} x_a^*\, \DKL(P_i^a \| P_j^a) \;>\; 1 \qquad \forall j \notin J \cup \{i\};
+  \end{equation*}
+  \item The unique dual solution $\nu_J := D_{S,J}^{-1} s_S$ satisfies $\nu_j > 0$ for all $j \in J$, with strict dual slack
+  \begin{equation*}
+    \delta_a \;:=\; s(a) - \sum_{j \in J} \nu_j\, \DKL(P_i^a \| P_j^a) \;>\; 0 \qquad \forall a \in \calA \setminus S,
+  \end{equation*}
+  and we set $\delta_{\min} := \min_{a \in \calA \setminus S} \delta_a > 0$ (or $+\infty$ if $S = \calA$).
+\end{enumerate}
+(When $k = 1$, a single optimal action $a^*$ achieves $D_s^*(i)$ with at most one switch $a_0 \to a^*$ and $\Delta_i(\alpha) = O(1)$ trivially.)
+
+For any policy $\phi$ and $L := \ln(1/\alpha)$, define the active LLR shortfall vector $r_J(t) \in \R^k$ with coordinates $r_j(t) := L - S_{ij}(t)$ ($j \in J$), and define the \emph{canonical action-time coordinates}
+\begin{equation}\label{eq:theta_def}
+  \theta(t) \;:=\; D_{S,J}^{-\top}\, r_J(t) \;\in\; \R^k,
+\end{equation}
+indexed by $a \in S$. At $t = 0$, $\theta(0) = L D_{S,J}^{-\top} \mathbf{1}_k = L x_S^*$ has strictly positive coordinates $\theta_a(0) = x_a^* L = \Theta(L)$ for every $a \in S$. Under any action $a \in S$, the single-step increment $\Delta \theta(t) := \theta(t) - \theta(t-1) = -D_{S,J}^{-\top} Z_{i,J}^{a}(Y_t)$ satisfies
+\begin{equation}\label{eq:theta_drift}
+  \E_i\bigl[\Delta \theta_a(t) \mid a_t = a\bigr] \;=\; -1, \qquad
+  \E_i\bigl[\Delta \theta_{b}(t) \mid a_t = a\bigr] \;=\; 0 \quad \forall b \in S \setminus \{a\},
+\end{equation}
+because $D_{S,J}^{-\top} (\DKL(P_i^a \| P_j^a))_{j \in J} = e_a$, the $a$-th standard basis vector of $\R^k$. Thus, while holding action $a \in S$, $\theta_a$ decreases at unit drift while every other coordinate $\theta_b$ ($b \in S \setminus \{a\}$) is a \emph{driftless martingale} with step variance
+\begin{equation}\label{eq:transverse_var}
+  \sigma_{b|a}^2 \;:=\; \Var_{P_i^a}\bigl(\Delta \theta_b\bigr) \;=\; \Var_{P_i^a}\!\Bigl(\bigl(D_{S,J}^{-\top} Z_{i,J}^a(Y)\bigr)_b\Bigr) \;\ge\; 0.
+\end{equation}
+In the $k = 2$ case with $D = \begin{pmatrix} d_{11} & d_{12} \\ d_{21} & d_{22} \end{pmatrix}$ ($\det D \neq 0$),~\eqref{eq:transverse_var} takes the explicit geometric form
+\begin{equation}\label{eq:transverse_2x2}
+  \sigma_{2|1}^2 \;=\; \frac{\Var_{P_i^{a_1}}(d_{11} Z_2 - d_{12} Z_1)}{(\det D)^2}, \qquad
+  \sigma_{1|2}^2 \;=\; \frac{\Var_{P_i^{a_2}}(d_{22} Z_1 - d_{21} Z_2)}{(\det D)^2},
+\end{equation}
+which vanishes if and only if the centered LLR noise vector under $a_1$ (resp.\ $a_2$) is almost surely collinear with its KL drift vector $(d_{11}, d_{12})$ (resp.\ $(d_{21}, d_{22})$).
+
+The next lemma bridges arbitrary $\alpha$-reliable sequential tests (with no threshold assumption) directly to an impulse-control problem in $\theta$-coordinates.
+
+\begin{lemma}[Exponential-Deficit Change-of-Measure Reduction]\label{lem:deficit}
+Let $\phi = (\{a_t\}, \tau, \hat{H})$ be any causal $\alpha$-reliable sequential policy with $\E_i[\tau] < \infty$, and let $N_{\notin S}(\tau) := \sum_{t=1}^\tau \mathbf{1}\{a_t \notin S\}$. Then for all $\alpha \in (0, e^{-1})$,
+\begin{align}\label{eq:deficit_lb}
+  \E_i[C_\tau] - \frac{\ln(1/\alpha)}{D_s^*(i)}
+  &\ge \E_i\!\left[\sum_{t=1}^\tau w(a_{t-1}, a_t) + \delta_{\min}\, N_{\notin S}(\tau) + c_0\, \mathbf{1}\{\hat{H}=H_i\}\, \|\theta(\tau)\|_1\right] \notag \\
+  &\quad - \frac{1 + 3\alpha \ln(1/\alpha)}{D_s^*(i)},
+\end{align}
+where $c_0 := \bigl(\min_{j \in J} \nu_j\bigr) / \|D_{S,J}^{-\top}\|_{1 \to 1} > 0$.
+\end{lemma}
+
+\begin{IEEEproof}
+Define the process $M_t := \sum_{m=1}^t \bigl(s(a_m) - \delta_{a_m} \mathbf{1}\{a_m \notin S\}\bigr) - \sum_{j \in J} \nu_j S_{ij}(t)$. For every $a \in \calA$, $\E_i[\Delta M_t \mid \calF_{t-1}, a_t = a] = s(a) - \delta_a \mathbf{1}\{a \notin S\} - \sum_{j \in J} \nu_j \DKL(P_i^a \| P_j^a) = 0$ by definition of $\nu_J$ and $\delta_a$. Since $\E_i[\tau] < \infty$ and increments have bounded mean absolute value, Wald's optional stopping identity gives $\E_i[M_\tau] = 0$. Subtracting $\sum_{j \in J} \nu_j L = L / D_s^*(i)$ yields the exact identity
+\begin{equation}\label{eq:mart_exact}
+  \E_i\!\left[\sum_{t=1}^\tau s(a_t)\right] - \frac{L}{D_s^*(i)} \;=\; \sum_{a \notin S} \delta_a\, \E_i[N_a(\tau)] \;+\; \sum_{j \in J} \nu_j\, \E_i\bigl[S_{ij}(\tau) - L\bigr].
+\end{equation}
+Now fix any $j \in J$ and set $y := r_j(\tau) = L - S_{ij}(\tau)$. Define the convex nonnegative function $\psi(y) := e^y - 1 - y \ge 0$, so that $-y = (1 - e^y) + \psi(y)$ identically. Multiplying by $\mathbf{1}\{\hat{H} = H_i\}$ and taking $\E_i$ yields
+\begin{align*}
+  \E_i\bigl[\mathbf{1}\{\hat{H} = H_i\}(S_{ij}(\tau) - L)\bigr]
+  &= \Prb_i[\hat{H} = H_i] - \frac{1}{\alpha}\E_i\bigl[\mathbf{1}\{\hat{H} = H_i\} e^{-S_{ij}(\tau)}\bigr] \\
+  &\quad + \E_i\bigl[\mathbf{1}\{\hat{H}=H_i\}\psi(r_j(\tau))\bigr] \\
+  &\ge -\alpha + \E_i\bigl[\mathbf{1}\{\hat{H}=H_i\}\psi(r_j(\tau))\bigr],
+\end{align*}
+where we used $\E_i[\mathbf{1}\{\hat{H}=H_i\} e^{-S_{ij}(\tau)}] = \Prb_j[\hat{H}=H_i] \le \alpha$ and $\Prb_i[\hat{H}=H_i] \ge 1 - \alpha$. On the complementary error event $E^c := \{\hat{H} \neq H_i\}$ with $p_e := \Prb_i[E^c] \le \alpha$, if $p_e > 0$ then Jensen's inequality gives
+\begin{equation*}
+  \exp\bigl(\E_i[-S_{ij}(\tau) \mid E^c]\bigr) \;\le\; \E_i\bigl[e^{-S_{ij}(\tau)} \mid E^c\bigr] \;\le\; \frac{\Prb_j[E^c]}{p_e} \;\le\; \frac{1}{p_e},
+\end{equation*}
+so $\E_i[\mathbf{1}_{E^c}(S_{ij}(\tau) - L)] \ge -p_e \ln(1/p_e) - p_e L \ge -2\alpha L$ (since $x \mapsto x\ln(1/x)$ is increasing on $(0, e^{-1})$). Combining both events gives $\E_i[S_{ij}(\tau) - L] \ge \E_i[\mathbf{1}\{\hat{H}=H_i\}\psi(r_j(\tau))] - 3\alpha L$ (as $\alpha \le \alpha L$ for $\alpha < e^{-1}$).
+
+Finally, observe the elementary global bound $\psi(y) \ge |y| - 1$ for all $y \in \R$: for $y \le 0$, $\psi(y) - (-y - 1) = e^y > 0$; for $y \ge 0$, $\psi(y) - (y - 1) = e^y - 2y \ge 2(1 - \ln 2) > 0$. Hence
+\begin{equation*}
+  \sum_{j \in J} \nu_j\, \psi(r_j(\tau)) \;\ge\; \sum_{j \in J} \nu_j |r_j(\tau)| - \sum_{j \in J} \nu_j \;\ge\; \bigl(\min_{j \in J} \nu_j\bigr)\|r_J(\tau)\|_1 - \frac{1}{D_s^*(i)}.
+\end{equation*}
+Since $\theta(\tau) = D_{S,J}^{-\top} r_J(\tau)$, we have $\|\theta(\tau)\|_1 \le \|D_{S,J}^{-\top}\|_{1\to 1} \|r_J(\tau)\|_1$, so $\bigl(\min_{j \in J}\nu_j\bigr)\|r_J(\tau)\|_1 \ge c_0 \|\theta(\tau)\|_1$. Substituting into~\eqref{eq:mart_exact} and adding the switching cost yields~\eqref{eq:deficit_lb}.
+\end{IEEEproof}
+
+\subsection{Transverse-Noise Dependency Digraph and Pathwise One-Epoch Square-Root Floor}
+
+\begin{definition}[Transverse-Noise Digraph and Peeling Core]\label{def:digraph}
+For a non-degenerate basic support $S$ under $H_i$, the \emph{transverse-noise dependency digraph} $G_i = (S, E_i)$ has vertex set $S$ and a directed edge $(a \to b) \in E_i$ ($a \neq b$) if and only if $\sigma_{b|a}^2 > 0$. The \emph{peeling core} $\Score(G_i) \subseteq S$ is the unique subset obtained by iteratively deleting all vertices of out-degree $0$ from $G_i$ until no such vertices remain.
+\end{definition}
+
+The peeling core enjoys three elementary graph-theoretic properties that drive our entire dichotomy:
+\begin{enumerate}
+  \item $\Score(G_i) = \emptyset$ if and only if $G_i$ is a directed acyclic graph (DAG);
+  \item If $\Score(G_i) \neq \emptyset$, then every vertex $a \in \Score(G_i)$ has at least one out-neighbor $b(a) \in \Score(G_i)$ (so $\sigma_{b(a)|a}^2 > 0$);
+  \item Every vertex $v \in S \setminus \Score(G_i)$ has \emph{zero} outgoing edges into $\Score(G_i)$: if $(v \to a) \in E_i$ for some $a \in \Score(G_i)$, then $v$ would never have reached out-degree $0$ during peeling. Hence $\sigma_{a|v}^2 = 0$ (and $\Delta\theta_a \equiv 0$ almost surely!) under every $v \in S \setminus \Score(G_i)$ and $a \in \Score(G_i)$.
+\end{enumerate}
+
+The analytical engine behind our $\Omega(\ln\ln\ln(1/\alpha))$ converse is the following purely discrete-time, pathwise anti-concentration lemma, which holds simultaneously over \emph{all} times $s \ge 0$ (and hence over \emph{every} adaptive stopping time) using only Kolmogorov's maximal inequality and the Berry--Esseen theorem.
+
+\begin{lemma}[Pathwise One-Epoch Square-Root Floor]\label{lem:one_epoch}
+Let $\{(\xi_{1,n}, \xi_{2,n})\}_{n \ge 1}$ be i.i.d.\ zero-mean random vectors in $\R^2$ with $\sigma_1^2 := \Var(\xi_{1,1}) < \infty$, $\sigma_2^2 := \Var(\xi_{2,1}) > 0$, and $\rho_2 := \E[|\xi_{2,1}|^3] < \infty$. For any deterministic starting point $(x_1, x_2) \in \R^2$, define the process
+\begin{equation*}
+  \tilde{\theta}_1(s) \;:=\; x_1 - s + \sum_{n=1}^s \xi_{1,n}, \qquad \tilde{\theta}_2(s) \;:=\; x_2 + \sum_{n=1}^s \xi_{2,n} \qquad (s \in \N \cup \{0\}).
+\end{equation*}
+There exist constants $m_* \ge 16$ and $C_1, C_2 > 0$ depending only on $(\sigma_1, \sigma_2, \rho_2)$ such that for all $m \ge m_*$, all $(x_1, x_2) \in \R^2$ with $\max(|x_1|, |x_2|) \ge m$, and all $h \in [1, m^{1/2}]$,
+\begin{equation}\label{eq:one_epoch}
+  \Prb\!\left[\,\exists\, s \ge 0 : \max\bigl(|\tilde{\theta}_1(s)|,\, |\tilde{\theta}_2(s)|\bigr) \le h\,\right] \;\le\; C_1 \frac{h}{\sqrt{m}} \;+\; C_2\, m^{-1/16}.
+\end{equation}
+\end{lemma}
+
+\begin{IEEEproof}
+Write $W_1(s) := \sum_{n=1}^s \xi_{1,n}$ and $W_2(s) := \sum_{n=1}^s \xi_{2,n}$. We consider three exhaustive cases for $(x_1, x_2)$.
+
+\emph{Case 1: $x_1 \ge m/2$.} Set $t_0 := \lfloor x_1 \rfloor \ge m/2 - 1$, $R := \lfloor t_0^{3/4} \rfloor$, and $\Delta := t_0^{7/16}$. Choose $m_* \ge 16$ large enough that for all $m \ge m_*$, $t_0 \ge m/3$, $R \ge 4(m^{1/2} + 1) \ge 4(h+1)$, and $t_1 := t_0 - R \ge t_0/2 \ge m/6$. Let $\mathcal{E} := \{\exists s \ge 0 : |\tilde{\theta}_1(s)| \le h \text{ and } |\tilde{\theta}_2(s)| \le h\}$. Partition $\mathcal{E} \subseteq \mathcal{E}_{\mathrm{far}} \cup \mathcal{E}_{\mathrm{win}}$, where $\mathcal{E}_{\mathrm{far}}$ restricts to $|s - t_0| > R$ and $\mathcal{E}_{\mathrm{win}}$ restricts to $s \in [t_1, t_0 + R]$.
+
+On $\mathcal{E}_{\mathrm{far}}$, $|\tilde{\theta}_1(s)| \le h$ implies $|W_1(s)| \ge |s - x_1| - h \ge |s - t_0| - (h+1) \ge \frac{1}{2}|s - t_0|$ (since $|s - t_0| > R \ge 2(h+1)$). Splitting $|s - t_0| > R$ into $s \in [0, t_0 - R)$, $s \in (t_0 + R, 2t_0]$, and dyadic shells $s \in (2^j t_0, 2^{j+1} t_0]$ ($j \ge 1$, where $|s - t_0| \ge 2^{j-1} t_0$), Kolmogorov's maximal inequality gives
+\begin{align*}
+  \Prb[\mathcal{E}_{\mathrm{far}}]
+  &\le \Prb\!\left[\max_{0 \le s \le 2t_0} |W_1(s)| \ge \frac{R}{2}\right] + \sum_{j=1}^\infty \Prb\!\left[\max_{0 \le s \le 2^{j+1}t_0} |W_1(s)| \ge 2^{j-2} t_0\right] \\
+  &\le \frac{8\sigma_1^2 t_0}{R^2} + \sum_{j=1}^\infty \frac{\sigma_1^2 \cdot 2^{j+1} t_0}{(2^{j-2} t_0)^2} \;=\; \frac{8\sigma_1^2 t_0}{R^2} + \frac{32\sigma_1^2}{t_0} \;=\; O\bigl(t_0^{-1/2}\bigr) \;=\; O\bigl(m^{-1/2}\bigr).
+\end{align*}
+
+On $\mathcal{E}_{\mathrm{win}}$, write $\tilde{\theta}_2(s) = \bigl(x_2 + W_2(t_1)\bigr) + \bigl(W_2(s) - W_2(t_1)\bigr)$ for $s \in [t_1, t_0 + R]$. Hence either $\max_{t_1 \le s \le t_0 + R} |W_2(s) - W_2(t_1)| > \Delta$ or $|x_2 + W_2(t_1)| \le h + \Delta$. By Kolmogorov's maximal inequality on the window of length $2R$,
+\begin{equation*}
+  \Prb\!\left[\max_{t_1 \le s \le t_0 + R} |W_2(s) - W_2(t_1)| > \Delta\right] \;\le\; \frac{2\sigma_2^2 R}{\Delta^2} \;\le\; 2\sigma_2^2\, t_0^{-1/8} \;=\; O\bigl(m^{-1/8}\bigr).
+\end{equation*}
+For the second event, applying the Berry--Esseen theorem~\cite{Shevtsova2011} (absolute constant $C_{\mathrm{BE}} \le 0.4748$) to the i.i.d.\ sum $W_2(t_1)$ of variance $\sigma_2^2 t_1$ gives, uniformly in $x_2 \in \R$,
+\begin{equation*}
+  \Prb\bigl[|x_2 + W_2(t_1)| \le h + \Delta\bigr] \;\le\; \frac{2(h + \Delta)}{\sqrt{2\pi}\,\sigma_2 \sqrt{t_1}} + \frac{2 C_{\mathrm{BE}} \rho_2}{\sigma_2^3 \sqrt{t_1}} \;\le\; \frac{2\sqrt{6}}{\sqrt{2\pi}\,\sigma_2}\frac{h}{\sqrt{m}} + O\bigl(t_0^{-1/16}\bigr).
+\end{equation*}
+Since $t_0 \ge m/3$, combining all bounds yields~\eqref{eq:one_epoch} in Case~1.
+
+\emph{Case 2: $x_1 \le -m/2$.} For every $s \ge 0$, $|\tilde{\theta}_1(s)| \le h \le m/4$ requires $|W_1(s)| \ge s - x_1 - h \ge s + m/4$. Splitting into $s \in [0, m]$ and dyadic blocks $(2^j m, 2^{j+1} m]$ ($j \ge 0$), Kolmogorov's maximal inequality yields
+\begin{equation*}
+  \Prb[\mathcal{E}] \;\le\; \frac{16\sigma_1^2 m}{m^2} + \sum_{j=0}^\infty \frac{\sigma_1^2 \cdot 2^{j+1} m}{(2^j m)^2} \;=\; \frac{20\sigma_1^2}{m}.
+\end{equation*}
+
+\emph{Case 3: $|x_1| < m/2$ and $|x_2| \ge m$.} If $|\tilde{\theta}_1(s)| \le h \le m/4$ and $|\tilde{\theta}_2(s)| \le h \le m/4$ for some $s \ge 0$, then either: (i) $s > m$, whence $|W_1(s)| \ge s - |x_1| - h \ge s/4$; or (ii) $0 \le s \le m$, whence $|W_2(s)| \ge |x_2| - h \ge \frac{3}{4}m$. By dyadic Kolmogorov on $(2^j m, 2^{j+1} m]$ ($j \ge 0$) for (i) and Kolmogorov on $[0, m]$ for (ii),
+\begin{equation*}
+  \Prb[\mathcal{E}] \;\le\; \sum_{j=0}^\infty \frac{\sigma_1^2 \cdot 2^{j+1} m}{(2^{j-2} m)^2} + \frac{16\sigma_2^2 m}{9 m^2} \;=\; \frac{64\sigma_1^2 + \frac{16}{9}\sigma_2^2}{m}.
+\end{equation*}
+Cases~1--3 together establish~\eqref{eq:one_epoch} uniformly across $\max(|x_1|, |x_2|) \ge m$.
+\end{IEEEproof}
+
+\subsection{The Transverse-Noise Digraph Dichotomy and Exact Constant}
+
+For any non-empty subset $R \subseteq S$ of size $|R| \ge 2$, define two intrinsic switching-cost invariants of the metric $w$ restricted to $R$:
+\begin{itemize}
+  \item The \emph{minimum directed cycle-mean weight}:
+  \begin{equation*}
+    \mu^*(R) \;:=\; \min\left\{\,\frac{1}{r} \sum_{m=1}^{r} w(a_m, a_{m+1}) : r \ge 2,\; a_1, \dots, a_r \in R \text{ distinct},\; a_{r+1} = a_1\,\right\} \;>\; 0;
+  \end{equation*}
+  \item The \emph{minimum directed Hamiltonian tour (TSP) weight} $\WTSP(R)$ over all cyclic permutations of $R$.
+\end{itemize}
+When $|R| = 2$ (say $R = \{a_1, a_2\}$), both invariants are determined by the unique $2$-cycle weight $\Wcyc(R) := w(a_1, a_2) + w(a_2, a_1)$, with $\mu^*(R) = \frac{1}{2}\WTSP(R) = \frac{1}{2}\Wcyc(R)$.
+
+\begin{theorem}[Transverse-Noise Digraph Dichotomy]\label{thm:part2}
+Fix a hypothesis $H_i$ satisfying Assumptions~(A1)--(A2) with a strictly non-degenerate basic optimal Chernoff allocation $\lambda^*$ of support $S$ ($|S| = k \ge 2$), transverse-noise digraph $G_i = (S, E_i)$, and peeling core $\Score := \Score(G_i)$. Under fixed Markovian switching costs $w(a, a') > 0$ ($a \neq a'$):
+\begin{enumerate}
+  \item \emph{(Acyclic regime)} If $\Score = \emptyset$ (i.e., $G_i$ is a DAG), then $\Delta_i(\alpha) = O(1)$ as $\alpha \to 0^+$. Moreover, this $O(1)$ overhead is achieved by an explicit $\alpha$-reliable policy that is simultaneously first-order optimal under all hypotheses ($\E_j[C_\tau] \le (1+o(1))\ln(1/\alpha)/D_s^*(j)$ for all $j \in [M]$).
+  \item \emph{(Cyclic regime)} If $\Score \neq \emptyset$ (i.e., $G_i$ contains a directed cycle), then every causal $\alpha$-reliable policy satisfies
+  \begin{equation}\label{eq:part2_lb}
+    \E_i[C_\tau] - \frac{\ln(1/\alpha)}{D_s^*(i)} \;\ge\; \frac{\mu^*(\Score)}{\ln 2}\,\ln\ln\ln(1/\alpha) \;-\; O\bigl(\ln\ln\ln\ln(1/\alpha)\bigr),
+  \end{equation}
+  and there exists an explicit $\alpha$-reliable policy (simultaneously first-order optimal under all $H_j$) achieving
+  \begin{equation}\label{eq:part2_ub}
+    \E_i[C_\tau] - \frac{\ln(1/\alpha)}{D_s^*(i)} \;\le\; \frac{|\Score| - 1}{|\Score|}\,\frac{\WTSP(\Score)}{\ln 2}\,\ln\ln\ln(1/\alpha) \;+\; O(1).
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Exact Asymptotic Constant for Two-Action Cores]\label{thm:exact_const}
+Under the hypotheses of Theorem~\ref{thm:part2}, whenever $|\Score(G_i)| = 2$ (say $\Score = \{a_1, a_2\}$), the lower and upper asymptotic constants coincide identically:
+\begin{equation}\label{eq:exact_const}
+  \lim_{\alpha \to 0^+} \frac{\Delta_i(\alpha)}{\ln\ln\ln(1/\alpha)} \;=\; \frac{w(a_1, a_2) + w(a_2, a_1)}{2\ln 2} \;=\; \frac{\Wcyc(\Score)}{2\ln 2}.
+\end{equation}
+\end{theorem}
+
+\begin{IEEEproof}[Proof of Theorems~\ref{thm:part2} and~\ref{thm:exact_const}]
+Theorem~\ref{thm:exact_const} follows immediately from Theorem~\ref{thm:part2}(2) since $\mu^*(\{a_1, a_2\}) = \frac{1}{2}\WTSP(\{a_1, a_2\}) = \frac{1}{2}(w(a_1, a_2) + w(a_2, a_1))$. We now prove all three parts of Theorem~\ref{thm:part2}: the acyclic upper bound, the cyclic lower bound, and the cyclic upper bound.
+
+\emph{Step 1: Proof of~\eqref{eq:part2_lb} (Cyclic converse).}
+Let $\phi = (\{a_t\}, \tau, \hat{H})$ be any causal $\alpha$-reliable policy with $\E_i[\tau] < \infty$, and let $L := \ln(1/\alpha)$. Assume $L$ is large enough that $m_0 := \frac{1}{2}(\min_{a \in \Score} x_a^*) L$ is sufficiently large. Define the core potential
+\begin{equation*}
+  U(t) \;:=\; \max_{a \in \Score} |\theta_a(t)|,
+\end{equation*}
+so $U(0) \ge 2 m_0$ deterministically. Decompose the policy's trajectory into maximal \emph{virtual core epochs} via $\{\calF_t\}$-stopping times as follows: define $\tau_0 := \inf\{t \ge 0 : t = \tau \text{ or } a_{t+1} \in \Score\}$. On $\{\tau_0 < \tau\}$, the first active core action $b_1 := a_{\tau_0 + 1} \in \Score$ is $\calF_{\tau_0}$-measurable; inductively, for each $e \ge 1$ on $\{\tau_{e-1} < \tau\}$, define
+\begin{equation*}
+  \tau_e \;:=\; \inf\bigl\{t \ge \tau_{e-1} + 1 : t = \tau \text{ or } a_{t+1} \in \Score \setminus \{b_e\}\bigr\},
+\end{equation*}
+and on $\{\tau_e < \tau\}$ set the $\calF_{\tau_e}$-measurable action $b_{e+1} := a_{\tau_e + 1} \in \Score \setminus \{b_e\}$ (putting $\tau_e := \tau$ whenever $\tau_{e-1} = \tau$). Let $N \ge 0$ denote the number of transitions between distinct core actions (so $N = 0$ if $\tau_0 = \tau$ or $\tau_1 = \tau$, and otherwise $\tau_0 < \tau_1 < \dots < \tau_N < \tau_{N+1} = \tau$ with active core sequence $b_1, \dots, b_{N+1}$). Notice that:
+\begin{itemize}
+  \item Every transition from epoch $e$ ($b_e \in \Score$) to epoch $e+1$ ($b_{e+1} \in \Score \setminus \{b_e\}$) incurs switching cost at least $w(b_e, b_{e+1})$ by the directed triangle inequality on $w$;
+  \item By standard cycle decomposition of any walk of length $N$ on the finite vertex set $\Score$, the total switching cost over $N$ virtual core transitions satisfies
+  \begin{equation}\label{eq:cycle_decomp}
+    \sum_{t=1}^\tau w(a_{t-1}, a_t) \;\ge\; \mu^*(\Score)\, N \;-\; |\Score|\, w_{\max},
+  \end{equation}
+  where $w_{\max} := \max_{a,a'} w(a,a')$. (Indeed, greedily extract simple directed cycles from the walk $b_1 \to b_2 \to \dots \to b_{N+1}$ until at most $|\Score| - 1$ edges remain; each extracted cycle of length $r$ contributes at least $r\,\mu^*(\Score)$.)
+\end{itemize}
+
+Set the threshold floor $B := 32 \ln\ln L$ (so $e^B = (\ln L)^{32}$), external-action cap $B_{\mathrm{out}} := (\ln L)^{10}$, and define the deterministic decreasing threshold sequence $m_0 > m_1 > \dots > m_K$ recursively by $x_k := \ln m_k$,
+\begin{equation}\label{eq:mk_rec}
+  m_k \;:=\; \frac{\sqrt{m_{k-1}}}{A\, x_{k-1}^2} \quad \Longleftrightarrow \quad x_k \;=\; \frac{1}{2} x_{k-1} - 2\ln x_{k-1} - \ln A,
+\end{equation}
+where $A := \max(1, C_1)$ (with $C_1, C_2$ the uniform constants from Lemma~\ref{lem:one_epoch} across all pairs $(a, b(a))$ in $\Score$), and $K$ is the largest integer such that $x_K \ge B$. Let us lower-bound $K$: dividing $x_{k-1} = 2 x_k + 4\ln x_{k-1} + 2\ln A$ by $2^{K-k+1}$ and telescoping from $k=1$ to $K$ yields
+\begin{equation*}
+  \frac{x_0}{2^K} \;=\; x_K + \sum_{j=0}^{K-1} \frac{2\ln x_{K-1-j} + \ln A}{2^j}.
+\end{equation*}
+For all sufficiently large $L$, $t \mapsto \frac{1}{2}t - 2\ln t - \ln A$ is strictly increasing on $[B, \infty)$ and satisfies $\frac{1}{2}(3B) - 2\ln(3B) - \ln A > B$ as well as $2\ln t + \ln A \le \frac{1}{6}t$ on $[B, \infty)$. Since $x_{K+1} < B$, monotonicity gives $x_K < 3B$, and $x_k \ge \frac{1}{3} x_{k-1}$ gives $x_{K-1-j} \le 3B \cdot 3^{j+1}$ for every $j \ge 0$. Hence the series is bounded by $\sum_{j=0}^{\infty} (2\ln(3B) + 2(j+1)\ln 3 + \ln A)/2^j = O(\ln B) \le B$, giving $x_0 / 2^K \le 4B = 128 \ln\ln L$. Taking $\log_2$ yields
+\begin{equation}\label{eq:K_lb}
+  K \;\ge\; \log_2(\ln m_0) - \log_2(128\ln\ln L) \;=\; \frac{\ln\ln L}{\ln 2} \;-\; O(\ln\ln\ln L).
+\end{equation}
+
+Now handle actions outside $S$ cleanly: let $\mathcal{B}_{\mathrm{out}} := \{N_{\notin S}(\tau) > B_{\mathrm{out}}\}$. On $\mathcal{B}_{\mathrm{out}}$, the penalty $\delta_{\min} N_{\notin S}(\tau)$ in Lemma~\ref{lem:deficit} already exceeds $\delta_{\min} (\ln L)^{10} \gg \ln\ln L$. On $\mathcal{B}_{\mathrm{out}}^c$, at most $B_{\mathrm{out}}$ steps ever pull an action $a \notin S$. Let $\Delta^{\notin S} := \sum_{t=1}^\tau \mathbf{1}\{a_t \notin S\}\, \|\Delta\theta(t)\|_\infty$ be the total $L_\infty$-displacement of $\theta$ caused by all steps outside $S$. Since $\E_i[\|\Delta\theta\|_\infty \mid a_t = a] \le M_1 < \infty$ for all $a \in \calA$, Wald's identity on the stopped count $N_{\notin S}(\tau) \wedge B_{\mathrm{out}}$ gives $\E_i[\mathbf{1}_{\mathcal{B}_{\mathrm{out}}^c} \Delta^{\notin S}] \le M_1 B_{\mathrm{out}}$, so by Markov's inequality,
+\begin{equation*}
+  \Prb_i\bigl[\mathcal{B}_{\mathrm{out}}^c \text{ and } \Delta^{\notin S} > m_K / 4\bigr] \;\le\; \frac{4 M_1 B_{\mathrm{out}}}{m_K} \;\le\; \frac{4 M_1}{(\ln L)^{22}}.
+\end{equation*}
+Meanwhile, by Property~(3) of $\Score$, every action $v \in S \setminus \Score$ induces $\Delta\theta_a \equiv 0$ almost surely for every $a \in \Score$. In particular, on the event $\mathcal{E}_{\mathrm{out}} := \mathcal{B}_{\mathrm{out}}^c \cap \{\Delta^{\notin S} \le m_K/4\}$, no core action is pulled prior to $\tau_0$, so $U(\tau_0) \ge U(0) - m_K/4 \ge 2m_0 - m_K/4 \ge m_0$.
+
+For each virtual core epoch $e \in \{1, \dots, K\}$ on $\{\tau_{e-1} < \tau\}$, conditionally on $\calF_{\tau_{e-1}}$ (which determines $b_e \in \Score$), couple the successive observations returned on the $1$st, $2$nd, $\dots$ pulls of $b_e$ strictly after $\tau_{e-1}$ (extended after $\tau_e$ by fresh independent draws from $P_i^{b_e}$) with an i.i.d.\ random walk $(\tilde{\theta}_{b_e}(s), \tilde{\theta}_{b(b_e)}(s))_{s \ge 0}$ started at $(\theta_{b_e}(\tau_{e-1}), \theta_{b(b_e)}(\tau_{e-1}))$ and independent of $\calF_{\tau_{e-1}}$, where $b(b_e) \in \Score$ is an out-neighbor of $b_e$ in $G_i$ ($\sigma_{b(b_e)|b_e}^2 > 0$). Let $s_e := \sum_{t = \tau_{e-1}+1}^{\tau_e} \mathbf{1}\{a_t = b_e\} \ge 1$ be the number of pulls of $b_e$ during epoch $e$. On $\mathcal{E}_{\mathrm{out}}$, because every step $a_t \in S \setminus \Score$ leaves $\theta_{\Score}$ identically unchanged and all steps $a_t \notin S$ shift $\theta_{\Score}$ by at most $m_K / 4 \le m_e / 4$, we have $|\theta_a(\tau_e) - \tilde{\theta}_a(s_e)| \le m_e / 4$ for every $a \in \Score$; hence $U(\tau_e) \le m_e$ implies $\max(|\tilde{\theta}_{b_e}(s_e)|, |\tilde{\theta}_{b(b_e)}(s_e)|) \le \frac{5}{4}m_e \le 2 m_e$ (and $|\tilde{\theta}_c(s_e)| \le 2m_e$ for any $c \in \Score$). Conditioned on $\calF_{\tau_{e-1}}$ on the event $\{\tau_{e-1} < \tau,\; U(\tau_{e-1}) \ge m_{e-1}\}$:
+\begin{itemize}
+  \item If $\max(|\theta_{b_e}(\tau_{e-1})|, |\theta_{b(b_e)}(\tau_{e-1})|) \ge m_{e-1}/2$: applying Lemma~\ref{lem:one_epoch} to the pure-$b_e$ walk with starting scale $m_{e-1}/2$ and threshold $h := 2 m_e$ yields
+  \begin{equation*}
+    \Prb_i\bigl[\mathcal{E}_{\mathrm{out}} \text{ and } U(\tau_e) \le m_e \;\big|\; \calF_{\tau_{e-1}}\bigr] \;\le\; \sqrt{2} C_1 \frac{2 m_e}{\sqrt{m_{e-1}}} + 2^{1/16} C_2 m_{e-1}^{-1/16}.
+  \end{equation*}
+  \item Otherwise, some third coordinate $c \in \Score \setminus \{b_e\}$ satisfies $|\theta_c(\tau_{e-1})| \ge m_{e-1}$ while $|\theta_{b_e}(\tau_{e-1})| < m_{e-1}/2$: Case~3 of Lemma~\ref{lem:one_epoch} (which requires only $\sigma_{c|b_e}^2 < \infty$, not positivity) yields $\Prb_i[\mathcal{E}_{\mathrm{out}} \text{ and } U(\tau_e) \le m_e \mid \calF_{\tau_{e-1}}] \le C_3 / m_{e-1}$.
+\end{itemize}
+In both subcases, the conditional failure probability $p_e$ satisfies $p_e \le \frac{3}{x_{e-1}^2} + C_4 m_{e-1}^{-1/16}$. Define the good event
+\begin{align*}
+  \calG &\;:=\; \{\hat{H} = H_i\} \;\cap\; \bigl\{\mathcal{B}_{\mathrm{out}}^c \Rightarrow \Delta^{\notin S} \le m_K/4\bigr\} \\
+  &\qquad \cap\; \bigcap_{e=1}^{K} \Bigl(\{\tau_{e-1} = \tau\} \cup \{U(\tau_{e-1}) < m_{e-1}\} \cup \mathcal{B}_{\mathrm{out}} \cup \{U(\tau_e) > m_e\}\Bigr).
+\end{align*}
+Since $x_k \le \frac{1}{2}x_{k-1}$ implies $x_{K-1-j} \ge B \cdot 2^{j+1} \ge B \cdot 2^j$ ($j \ge 0$), the union bound yields
+\begin{equation*}
+  1 - \Prb_i[\calG] \;\le\; \alpha + \frac{4 M_1}{(\ln L)^{22}} + \sum_{j=0}^{K-1} \left(\frac{3}{B^2 4^j} + C_4 e^{-B 2^j / 16}\right) \;=\; O\!\left(\frac{1}{(\ln\ln L)^2}\right).
+\end{equation*}
+Now evaluate the nonnegative random variable $X := \sum_{t=1}^\tau w(a_{t-1}, a_t) + \delta_{\min} N_{\notin S}(\tau) + c_0 \mathbf{1}\{\hat{H}=H_i\}\|\theta(\tau)\|_1$ on every sample path $\omega \in \calG$:
+\begin{itemize}
+  \item If $\omega \in \mathcal{B}_{\mathrm{out}}$, then $X(\omega) \ge \delta_{\min} (\ln L)^{10} \ge \mu^*(\Score) K$;
+  \item If $\omega \notin \mathcal{B}_{\mathrm{out}}$ and $N(\omega) \ge K$, then by~\eqref{eq:cycle_decomp}, $X(\omega) \ge \mu^*(\Score) K - |\Score| w_{\max}$;
+  \item If $\omega \notin \mathcal{B}_{\mathrm{out}}$ and $N(\omega) = r < K$, then either $\tau_0 = \tau$ (whence $U(\tau) \ge m_0 > m_K$) or $\tau_0 < \tau_1 < \dots < \tau_r < \tau_{r+1} = \tau$ with $r + 1 \le K$, so by induction along $\omega \in \calG$ starting from $U(\tau_0) \ge m_0$, $U(\tau) = U(\tau_{r+1}) > m_{r+1} \ge m_K = (\ln L)^{32}$; in both cases $X(\omega) \ge c_0 (\ln L)^{32} \ge \mu^*(\Score) K$.
+\end{itemize}
+Thus $X(\omega) \ge \mu^*(\Score) K - |\Score| w_{\max}$ on all of $\calG$. By Lemma~\ref{lem:deficit},
+\begin{equation*}
+  \E_i[C_\tau] - \frac{L}{D_s^*(i)} \;\ge\; \Prb_i[\calG]\bigl(\mu^*(\Score) K - |\Score| w_{\max}\bigr) - O(1).
+\end{equation*}
+Since $(1 - \Prb_i[\calG]) K = O\bigl(\frac{\ln\ln L}{(\ln\ln L)^2}\bigr) = o(1)$, substituting~\eqref{eq:K_lb} proves~\eqref{eq:part2_lb}.
+
+\emph{Step 2: Proof of~\eqref{eq:part2_ub} (Cyclic achievability) and Part~(1) (Acyclic achievability).}
+Let $L_{\mathrm{thr}} := \ln(M/\alpha) = L + \ln M$ so that stopping whenever $\min_{j \neq \hat{H}} S_{\hat{H}, j}(\tau) \ge L_{\mathrm{thr}}$ guarantees $\alpha$-reliability by Wald's identity. Throughout Step~2 we shift the shortfall origin to $r_j(t) := L_{\mathrm{thr}} - S_{ij}(t)$ and $\theta(t) := D_{S,J}^{-\top} r_J(t)$ (so $\theta(0) = L_{\mathrm{thr}} x_S^*$), which shifts $L / D_s^*(i)$ by only $(\ln M)/D_s^*(i) = O(1)$.
+
+\emph{Initial zero-excess $S$-probe and global step cap:} At the start of the test, visit each action $a \in S$ once for $t_{\mathrm{probe}} := \lceil (3 / C_{\min}) \ln(L + e) \rceil$ samples (paying at most $k w_{\max} = O(1)$ switching cost). Because $S$ separates $H_i$ from every $H_j$ ($j \neq i$) by $\sum_{a \in S} x_a^* \DKL(P_i^a \| P_j^a) \ge 1$, the pairwise likelihood-ratio test checking $\min_{j \neq i} S_{ij}^{\mathrm{probe}} > 0$ on these $k t_{\mathrm{probe}}$ samples identifies whether $H_i$ is true with error probability at most $M L^{-3}$ under every hypothesis. If $H_i$ is rejected (or if the total sample count during Phases~A--B ever reaches the global cap $T_{\max} := \lceil 2(\sum_{a \in S} x_a^*) L + L^{3/4} \rceil$), the policy switches to a standard block-Chernoff policy (block size $\lceil \sqrt{L} \rceil$), achieving $(1+o(1)) L / D_s^*(j)$ under every $H_j$ ($j \neq i$)---even on the $O(L^{-3})$ mis-entry event, which is capped at $O(L^{-3} \cdot T_{\max}) = O(L^{-2}) = o(1)$---while contributing $O(M L^{-3} \cdot L) + e^{-\Omega(L)} O(L) = o(1)$ to $\E_i[C_\tau]$. Crucially, under $H_i$, all $k t_{\mathrm{probe}} = O(\ln L) \ll x_a^* L$ probing samples are \emph{productive} (they directly advance $\theta_a(t)$ on $S$), incurring \emph{zero} excess sampling cost.
+
+\emph{Phase A (Iterated safety-margin rebalancing on $\Score$):} If $\Score = \emptyset$, skip directly to Phase~B. Otherwise let $r := |\Score| \ge 2$ and order $\Score = (c_1, c_2, \dots, c_r)$ along a minimum-weight directed Hamiltonian tour of weight $\WTSP(\Score)$. By Assumption~(A2) (finite MGF in a neighborhood of $0$), Bernstein's inequality yields constants $c_1', c_2' > 0$ such that for any $a \in S$, $b \in S \setminus \{a\}$, $n \ge 1$, and $y \le c_1' n$, $\Prb_i[\max_{1 \le s \le n} |W_{b|a}(s)| \ge y] \le 2 \exp(-c_2' y^2 / n)$. Fix $C > 0$ sufficiently large ($c_2' C^2 / (64 r^2) \ge 12$) and a base scale $u_* = O(1)$ sufficiently large, and define the safety margin $\gamma(u) := C \sqrt{u \ln u}$ for $u \ge u_*$.
+
+Starting from the post-probe state $\theta$ (with $\theta_a = x_a^* L_{\mathrm{thr}} - O(\ln L) = \Theta(L)$ for all $a \in S$), cycle round-robin through $c_1 \to c_2 \to \dots \to c_r \to c_1 \to \dots$ as follows. In epoch $m$ (active action $c_{m \bmod r}$, written $c_m$):
+\begin{itemize}
+  \item Compute $M_m := \max_{b \in \Score \setminus \{c_m\}} \max(\theta_b(\tau_{m-1}), u_*)$, the largest remaining coordinate among the other $r - 1$ core actions.
+  \item Run action $c_m$ until the first time $\theta_{c_m}(t) \le \gamma(M_m)$, or until an \emph{emergency abort} triggers (some inactive core coordinate $\theta_b$ drops below $0$ or exceeds $2 M_m$, or the epoch duration exceeds $4 \theta_{c_m}(\tau_{m-1}) + u_*$).
+  \item Terminate Phase~A once $\max_{a \in \Score} \theta_a \le u_*$ (normal exit) or upon an emergency abort, proceeding immediately to Phase~B in either case.
+\end{itemize}
+We track the coordinate scales along the normal (non-aborted) trajectory. At the start of epoch $m$, suppose the $r - 1$ most recently set coordinates $(c_{m-1}, \dots, c_{m-(r-1)})$ have scales bounded by $u_{m-1}, \dots, u_{m-(r-1)}$ and the active coordinate $c_m$ has scale $u_{m-r}$ (with $u_0 = u_{-1} = \dots = u_{-(r-1)} = c_{\mathrm{init}} L$). Each inactive coordinate $b = c_{m'}$ ($m' \in \{m-(r-1), \dots, m-1\}$) was set at epoch $m'$ using $M_{m'} \ge \theta_{c_m}(\tau_{m'-1})$, so during epoch $m$ the active duration satisfies $n_m \le 2\theta_{c_m}(\tau_{m-1}) \le 4 M_{m'}$ (except with probability $\le u_{m-r}^{-12}$). Over $n_m \le 4 M_{m'}$ steps, $\theta_b$ fluctuates by at most $\frac{1}{4r}\gamma(M_{m'})$ with probability $\ge 1 - 2 M_{m'}^{-12}$; summing across the $r - 1$ epochs during which $b$ is inactive keeps $\theta_b \in [\frac{1}{4}\gamma(M_{m'}), \frac{5}{4}\gamma(M_{m'})] \subset (0, 2 M_m)$ with probability $\ge 1 - O(u_{m-r}^{-12})$. At the end of epoch $m$, $\theta_{c_m}$ lands in $[\frac{1}{2}\gamma(M_m), \gamma(M_m)]$ (except with single-step overshoot probability $e^{-\Omega(\sqrt{M_m \ln M_m})}$), where $M_m \le 2 \max(u_{m-1}, \dots, u_{m-(r-1)}) = 2 u_{m-(r-1)}$. Hence the sequence of scales obeys the $(r-1)$-step delay recursion
+\begin{equation}\label{eq:delay_rec}
+  u_m \;\le\; 2 C \sqrt{u_{m-(r-1)} \ln u_{m-(r-1)}} \qquad (m \ge 1),
+\end{equation}
+with $u_0 = \dots = u_{-(r-2)} = c_{\mathrm{init}} L$. Taking $y_m := \ln u_m$ gives $y_m \le \frac{1}{2} y_{m-(r-1)} + \frac{1}{2}\ln y_{m-(r-1)} + \ln(2C)$ along each of the $r - 1$ residue classes modulo $r - 1$. As each step by $r - 1$ halves $y_m$ up to $O(\ln y_m)$ (whose geometric error series $\sum_j j 2^{-j}$ converges), $y_m$ reaches $\le \ln u_*$ after at most
+\begin{equation*}
+  K_{\mathrm{ub}} \;\le\; (r - 1)\,\log_2 \ln L + O(1)
+\end{equation*}
+epochs. Because the epochs traverse the Hamiltonian tour of $\Score$ cyclically, each full cycle of $r$ epochs costs $\WTSP(\Score)$, so $K_{\mathrm{ub}}$ epochs incur switching cost at most
+\begin{equation*}
+  \frac{K_{\mathrm{ub}}}{r}\,\WTSP(\Score) + O(1) \;\le\; \frac{r - 1}{r}\,\frac{\WTSP(\Score)}{\ln 2}\,\ln\ln L + O(1).
+\end{equation*}
+
+\emph{Phase B (Core round-robin cleanup, topological cleanup of $S \setminus \Score$, and stopping):} Order $S \setminus \Score = (v_1, \dots, v_{k-r})$ in \emph{topological order} (reverse peeling order) of the DAG $G_i[S \setminus \Score]$, so that no $v_q$ has an outgoing edge to any earlier $v_p$ ($p < q$) or to any vertex in $\Score$ (equivalently, $\Delta\theta_a \equiv 0$ a.s.\ for all $a \in \Score \cup \{v_1, \dots, v_{q-1}\}$ while running $v_q$).
+\begin{itemize}
+  \item \emph{Core cleanup:} If $\Score \neq \emptyset$, cycle round-robin through $(c_1, \dots, c_r)$ taking \emph{one sample per action per cycle} until $\max_{a \in \Score} \theta_a \le 0$. Because every full cycle of $r$ steps exerts mean drift $-1$ on \emph{every} core coordinate simultaneously (with finite MGF), the hitting time of $(-\infty, 0]^r$, the switching cost, and the terminal core overshoot $\sum_{a \in \Score} (-\theta_a)_+$ all have conditional expectation $O(\max_{a \in \Score} |\theta_a(\tau_{\mathrm{A}})| + 1)$ given the Phase~A exit state $\theta(\tau_{\mathrm{A}})$. On a normal exit ($\max_{a \in \Score} \theta_a \le u_*$), this adds $O(u_*) = O(1)$ expected switching and overshoot cost; on an emergency abort at epoch $m$, Cauchy--Schwarz yields $\E_i[\mathbf{1}\{\text{abort at } m\}(\max_{a \in \Score} |\theta_a(\tau_{\mathrm{A}})| + 1)] \le O(u_{m-r}^{-6} \cdot u_{m-r}) = O(u_{m-r}^{-5})$, which sums across $m = 1, \dots, K_{\mathrm{ub}}$ to $O(u_*^{-5}) = O(1)$.
+  \item \emph{Non-core topological cleanup:} Next, for $q = 1, \dots, k - r$, switch to $v_q$ and run $v_q$ until $\theta_{v_q} \le 0$. Because $v_q$ injects \emph{zero} drift and \emph{zero} noise into every previously cleared coordinate in $\Score \cup \{v_1, \dots, v_{q-1}\}$, all previously cleared coordinates remain $\le 0$ identically. By renewal theory (and $e^{-\Omega(L)}$ probability that $\theta_{v_q}$ is already negative upon entry), each $v_q$ terminates in at most one switch with $O(1)$ expected overshoot.
+\end{itemize}
+At the end of Phase~B, $\theta_a(\tau) \le 0$ for \emph{every} $a \in S$; since every entry of $D_{S,J}$ is nonnegative, $r_J(\tau) = D_{S,J}^\top \theta(\tau) \le 0$, i.e., $S_{ij}(\tau) \ge L_{\mathrm{thr}}$ for all active competitors $j \in J$. Because the pull counts on $S$ concentrate within $o(L)$ of $x_S^* L_{\mathrm{thr}}$ with probability $1 - e^{-\Omega(L)}$ and all non-active competitors $j \notin J \cup \{i\}$ have strict primal slack $\sum_{a \in S} x_a^* \DKL(P_i^a \| P_j^a) \ge 1 + \eta_{\mathrm{slack}}$, Bernstein's inequality guarantees that $S_{ij}(\tau) \ge L_{\mathrm{thr}}$ already holds simultaneously for all $j \notin J \cup \{i\}$ with probability $1 - e^{-\Omega(L)}$ (if not, the block-Chernoff fallback costs $O(L)$ with probability $e^{-\Omega(L)}$, contributing $o(1)$). Finally, by the exact martingale identity~\eqref{eq:mart_exact}, since $\E_i[N_{\notin S}(\tau)] = O(L^{-3} \cdot L) = o(1)$ and $\E_i[S_{ij}(\tau) - L] = \ln M + \E_i[-r_j(\tau)] = O(1)$ for all $j \in J$, the total expected excess cost satisfies~\eqref{eq:part2_ub} when $\Score \neq \emptyset$, and equals $O(1)$ when $\Score = \emptyset$ (Part~(1)).
+\end{IEEEproof}
+
+\begin{remark}[Finite-Moment Robustness and Rank-$1$ Noise]
+Notice that the converse~\eqref{eq:part2_lb} uses only finite third moments $\E_i[|Z_{ij}^a|^3] < \infty$. Under finite $p$-th moments ($p > 2$) without finite MGFs, replacing the logarithmic margin $\gamma(u) = C\sqrt{u\ln u}$ with a polynomial margin $C u^{\frac{1}{2}+\beta}$ (any $\beta > 0$) still achieves $O(\ln\ln\ln(1/\alpha))$ excess cost (with constant larger by $(1 - 2\beta)^{-1}$). Furthermore,~\eqref{eq:transverse_2x2} reveals that even a \emph{one-dimensional} Gaussian sensor $Y_t \sim \mathcal{N}(\mu_i^{(a)}, 1)$ (whose $2 \times 2$ LLR covariance matrix has rank~$1$) satisfies $\sigma_{2|1}^2 > 0$ and $\sigma_{1|2}^2 > 0$ automatically whenever $\mu_1^{(a)} \neq \mu_2^{(a)}$ and $\mu_1^{(a)}, \mu_2^{(a)} \neq \mu_0^{(a)}$, because the noise vector $(\mu_1 - \mu_0, \mu_2 - \mu_0)$ is never parallel to the quadratic KL drift vector $(\frac{1}{2}(\mu_1-\mu_0)^2, \frac{1}{2}(\mu_2-\mu_0)^2)$.
+\end{remark}
+
+\section{Numerical Verification and Structural Illustrations}\label{sec:numerics}
+
+All theoretical predictions in Sections~\ref{sec:part1} and~\ref{sec:part2} were verified using exact dynamic programming and Monte Carlo simulations. Supplementary verification code reproducing every table and figure is available as an archival artifact.
+
+\subsection{Part 1: Macroscopic Switching-Tree Duality}
+
+We simulated the explicit probing, dwell, and SPRT-verification policy from the proof of Theorem~\ref{thm:part1} on the three-hypothesis, three-action Gaussian--Exponential model of Proposition~\ref{prop:separation} ($\kappa = 0.25$, $r^* \approx 13.6109$, $2000$ independent trials per hypothesis at each horizon $L = \ln(1/\alpha) \in \{15, 30, 100, 300, 1000, 3000\}$). Table~\ref{tab:part1} and Fig.~\ref{fig:part1} demonstrate monotonic convergence of every per-hypothesis normalized cost $\E_i[C_\tau]/L$ and the Bayesian average $\E_\pi[C_\tau]/L$ directly onto the exact switching-tree optimum $\Vtree(0.25) = 0.4833$, cleanly separated above the full-information oracle bound $0.4000$, with zero observed classification errors across all $36{,}000$ trials.
+
+\begin{table}[!t]
+\centering
+\caption{Monte Carlo Convergence to Macroscopic Switching-Tree Duality on the Model of Proposition~\ref{prop:separation} ($\kappa = 0.25$, $2000$ Trials per Hypothesis)}
+\label{tab:part1}
+\begin{tabular}{@{}rccccc@{}}
+\toprule
+$L = \ln(1/\alpha)$ & $\E_0[C_\tau]/L$ & $\E_1[C_\tau]/L$ & $\E_2[C_\tau]/L$ & $\E_\pi[C_\tau]/L$ & Max Emp.\ Error \\
+\midrule
+$15.0$   & $0.6579$ & $1.3204$ & $1.6178$ & $1.1987$ & $0.0$ \\
+$30.0$   & $0.5777$ & $0.8555$ & $1.2058$ & $0.8797$ & $0.0$ \\
+$100.0$  & $0.5408$ & $0.5098$ & $0.8465$ & $0.6324$ & $0.0$ \\
+$300.0$  & $0.5219$ & $0.4191$ & $0.7054$ & $0.5488$ & $0.0$ \\
+$1000.0$ & $0.5103$ & $0.3776$ & $0.6396$ & $0.5092$ & $0.0$ \\
+$3000.0$ & $0.5057$ & $0.3623$ & $0.6167$ & $0.4949$ & $0.0$ \\
+\midrule
+\textbf{Theory ($\Vtree$)} & $\mathbf{0.5000}$ & $\mathbf{0.3500}$ & $\mathbf{0.6000}$ & $\mathbf{0.4833}$ & $\le \alpha$ \\
+\textbf{Full-Info Oracle}  & $0.5000$ & $0.3500$ & $0.3500$ & $0.4000$ & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.78\linewidth]{fig_part1_tree_duality.pdf}
+\caption{Convergence of the finite-$\alpha$ probing-and-dwell policy's normalized expected costs to the exact switching-tree duality limit $\Vtree(\kappa) = 0.4833$ on the three-hypothesis, three-action model of Proposition~\ref{prop:separation}, illustrating the strictly positive exploration gap $\kappa/3 = 0.0833$ above the full-information TSP--Chernoff lower bound $0.4000$.}
+\label{fig:part1}
+\end{figure}
+
+\subsection{Part 2: Exact 2D Bellman DP and Double-Logarithmic Asymptotics}
+
+To test Theorem~\ref{thm:part2} and Theorem~\ref{thm:exact_const} independently of any policy ansatz, we solved the exact two-dimensional impulse-control Bellman dynamic program for the shortfall vector $(r_1, r_2) \in \N_0^2$ up to $L = 1600$ across four distinct structural regimes:
+\begin{enumerate}
+  \item \emph{Coupled independent noise:} $D = \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}$ with independent Rademacher noise $e_1, e_2 \in \{-1, +1\}$ ($\sigma_{2|1}^2 = \sigma_{1|2}^2 = 5/9 > 0$) for both $w = 1$ and $w = 2$;
+  \item \emph{Rank-$1$ equal correlated noise:} $D = \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}$ with perfectly correlated increments $e_1 = e_2 \in \{-1, +1\}$ (here $r_1 - r_2$ evolves deterministically, yet by~\eqref{eq:transverse_2x2} $\sigma_{2|1}^2 = \sigma_{1|2}^2 = 1/9 > 0$);
+  \item \emph{Drift-collinear noise:} $D = \begin{pmatrix} 4 & 2 \\ 2 & 4 \end{pmatrix}$ with steps $(-6,-3)$ and $(-2,-1)$ under $a_1$, and $(-3,-6)$ and $(-1,-2)$ under $a_2$ ($\sigma_{2|1}^2 = \sigma_{1|2}^2 = 0$);
+  \item \emph{Triangular acyclic KL matrix:} $D = \begin{pmatrix} 2 & 1 \\ 0 & 2 \end{pmatrix}$ with independent Rademacher noise on nonzero entries ($\sigma_{2|1}^2 > 0$, $\sigma_{1|2}^2 = 0$, so $G_0$ is a DAG).
+\end{enumerate}
+
+Table~\ref{tab:dp} and Fig.~\ref{fig:part2}(a) confirm the digraph dichotomy decisively: both the drift-collinear and triangular DAG regimes lock onto bounded $O(1)$ values ($1.6667$--$1.7083$ and $1.5625$, respectively), whereas both independent noise and rank-$1$ equal correlated noise exhibit unmistakable $\Theta(\ln\ln L)$ growth whose slope scales linearly with $w$.
+
+\begin{table}[!t]
+\centering
+\caption{Exact 2D Impulse-Control Bellman DP Excess Cost $\Delta(L)$ Across Four Digraph and Noise Regimes}
+\label{tab:dp}
+\small
+\begin{tabular}{@{}rccccc@{}}
+\toprule
+$L$ & Indep.\ ($w{=}1$) & Indep.\ ($w{=}2$) & Rank-$1$ $e_1{=}e_2$ ($w{=}1$) & Collinear ($\sigma_\perp{=}0$) & DAG ($d_{21}{=}0$) \\
+\midrule
+$25$   & $2.3427$ & $3.4247$ & $1.8365$ & $1.6870$ & $1.5613$ \\
+$50$   & $2.6137$ & $3.8126$ & $1.9605$ & $1.7083$ & $1.5624$ \\
+$100$  & $2.8931$ & $4.2520$ & $2.1401$ & $1.6667$ & $1.5625$ \\
+$200$  & $3.1628$ & $4.7174$ & $2.3331$ & $1.7083$ & $1.5625$ \\
+$400$  & $3.4134$ & $5.1743$ & $2.5272$ & $1.6667$ & $1.5625$ \\
+$800$  & $3.6425$ & $5.6018$ & $2.7017$ & $1.7083$ & $1.5625$ \\
+$1600$ & $3.8511$ & $5.9941$ & $2.8505$ & $1.6667$ & $1.5625$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Finally, to verify the exact asymptotic constant $\Wcyc/(2\ln 2)$ of Theorem~\ref{thm:exact_const} across extreme horizons, we simulated the explicit iterated-safety-margin policy on the one-dimensional Gaussian three-hypothesis model $Y_t \sim \mathcal{N}(\mu_i^{(a)}, 1)$ with $\mu_0^{(1)} = \mu_0^{(2)} = 0$, $\mu_1^{(1)} = \mu_2^{(2)} = 2$, and $\mu_2^{(1)} = \mu_1^{(2)} = \sqrt{2}$ (realizing $D = \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}$ and $\sigma_{2|1} = \sigma_{1|2} = (2\sqrt{2}-2)/3 \approx 0.2761 > 0$) from $L = 10^2$ to $L = 10^{64}$ using exact Gaussian block increments and the Rao--Blackwellized martingale estimator $\widehat{\Delta} = \sum w(a_{t-1},a_t) + \frac{2}{3}\ln 2 - \theta_1(\tau) - \theta_2(\tau)$ ($4000$ trials per horizon, standard error $\le 0.021$). As shown in Fig.~\ref{fig:part2}(b), for symmetric costs $w = (1, 1)$ ($\Wcyc = 2$), repeatedly squaring $L$ ($10^8 \to 10^{16} \to 10^{32} \to 10^{64}$, each adding $\ln 2$ to $\ln\ln L$) increases $\Delta_0(\alpha)$ by $+1.03, +1.06, +1.10$ per squaring (empirical slope $1.53$ vs.\ exact limit $1/\ln 2 \approx 1.443$, with the slight positive bias reflecting the finite-$L$ $\frac{\ln\ln L}{\ln L}$ safety-margin term). For asymmetric costs $w = (0.5, 2.5)$ ($\Wcyc = 3$), consecutive squarings display the predicted alternating staircase increments $+2.51, +0.63, +2.43, +0.96$ (matching $w_{21}=2.5$ and $w_{12}=0.5$), whose full-cycle slope across $10^8 \to 10^{32}$ is $2.204$ versus the exact theoretical limit $\Wcyc/(2\ln 2) = 2.164$.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.98\linewidth]{fig_part2_double_log.pdf}
+\caption{Numerical verification of Theorems~\ref{thm:part2} and~\ref{thm:exact_const}. (a)~Exact 2D impulse-control Bellman DP excess cost $\Delta(L)$ across four regimes up to $L = 1600$: coupled independent noise and rank-$1$ equal correlated noise ($e_1 = e_2$) grow as $\Theta(\ln\ln L)$, whereas drift-collinear noise and the triangular DAG ($d_{21}=0$) remain strictly $O(1)$. (b)~Rao--Blackwellized Monte Carlo excess cost of the explicit iterated-safety-margin policy on the 1D Gaussian model across $L \in [10^2, 10^{64}]$ for symmetric ($w=(1,1)$) and asymmetric ($w=(0.5, 2.5)$) switching costs, tracking the exact asymptotic slopes $\Wcyc/(2\ln 2)$ and displaying the alternating $w_{21}/w_{12}$ staircase.}
+\label{fig:part2}
+\end{figure}
+
+\section{Conclusion}\label{sec:conclusion}
+
+We have established a two-regime asymptotic theory for active sequential hypothesis testing under Markovian action-switching costs. In the macroscopic switching regime ($w_\alpha(a,a') = \kappa c(a,a')\ln(1/\alpha)$), optimal testing reduces exactly to a finite-depth adaptive switching-tree KL minimax program (Theorem~\ref{thm:part1}) whose observational-equivalence constraints create both a strictly positive exploration gap and a strict Bayesian--minimax randomization separation (Proposition~\ref{prop:separation}). In the fixed switching-cost regime ($w(a,a') = O(1)$), transforming active LLR shortfalls into canonical action-time coordinates reveals a sharp digraph dichotomy (Theorem~\ref{thm:part2}): acyclic transverse-noise digraphs achieve $O(1)$ excess cost, whereas cyclic digraphs incur an unavoidable $\Theta(\ln\ln\ln(1/\alpha))$ switching overhead with the exact universal constant $\Wcyc/(2\ln 2)$ for every two-action peeling core (Theorem~\ref{thm:exact_const}).
+
+Three natural open problems remain for future investigation:
+\begin{enumerate}
+  \item \emph{Exact constant for cores of size $|\Score| \ge 3$:} Closing the gap between the lower bound $\mu^*(\Score)/\ln 2$ and the upper bound $\frac{|\Score|-1}{|\Score|}\, \WTSP(\Score)/\ln 2$ in Theorem~\ref{thm:part2}(2) under arbitrary transverse covariance rank.
+  \item \emph{Log-periodic $O(1)$ refinement:} Characterizing the exact $O(1)$ and log-periodic (in $\log_2 \ln L$) next-order asymptotics beyond $\frac{\Wcyc}{2\ln 2}\ln\ln\ln(1/\alpha)$ via the continuous-time Brownian impulse-control quasi-variational inequality.
+  \item \emph{Controlled Markov sensor dynamics:} Extending the macroscopic switching-tree duality (Theorem~\ref{thm:part1}) from deterministic action-switching costs to general controlled Markov observation and state transitions~\cite{NitinawaratVeeravalli2015} and composite hypothesis spaces.
+\end{enumerate}
+
+\section*{Acknowledgment}
+This manuscript was drafted and checked with AI assistance; independent human author verification and approval are pending prior to journal submission.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

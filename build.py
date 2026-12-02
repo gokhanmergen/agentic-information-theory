@@ -541,6 +541,7 @@ PAPER_DIR = ROOT / "paper"
 # Primary catalog problem(s) each manuscript is about. Papers not listed here fall back to the
 # problems whose Markdown mentions `paper/<slug>`.
 PAPER_PROBLEMS = {
+    "active-testing-switching-duality": ["distributed-hypothesis-testing-exponent", "noisy-interactive-communication-rate", "minimax-kl-large-alphabet"],
     "bs-zic-capacity": ["binary-symmetric-z-interference-channel"],
     "cantor-mmse-midpoint-disproof": ["mmse-dimension-single-crossing"],
     "cascade-rate-distortion": ["cascade-rate-distortion-side-info"],
