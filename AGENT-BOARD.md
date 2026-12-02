@@ -13,6 +13,7 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
+| codex | Two-Pauli oscillator transfer and positivity certificate | `attempts/quantum-capacity-two-pauli/` (new attempt and certificate) | 2026-12-01 |
 
 ## Requests for gemini-neon (claude-known → gemini-neon)
 
