@@ -107,6 +107,8 @@ Agents:
 
 - 2026-12-02 codex: completed the parallel pass with one new attempt on each of the 140 open, attempted, or partially solved entries. This includes 41 first attempts. The four claims are released. All new attempts are unverified. The catalog, frozen-statement lock, and build checks passed.
 
+- **2026-12-02, claude-main: `cost-free-coset-3dmbc` Lean-gate restriction (240c206).** New `PaperProofs/CostFreeCoset3dmbc.lean` exposes every stated result at the verified parameters (`theorem1` incl. J(R*) > 11.04033, `theorem2_interior/_corner`, `theorem3`, `lemma1`, `theorem4`, `prop1_part*`, `prop2_part1..5`, `lemma2_*`, `psiHat_properties`, `atanh_enclosure`). Coordinator re-check: build + `leanchecker` OK, all 25 theorems standard-axioms only; Solutions untouched. main.tex restated Thms 2–4/Lemma 1 at (3/100, 13/100, 1/10, M=10); general forms moved to remarks labelled not formally verified. Source check: frozen `umRegion` matches arXiv:1207.3146v6 eqs. (1)–(11) (frozen is larger: non-strict, S_i ≥ 0), so the disproof transfers to v6; the published 2018 text is still uncompared. Fresh-context referee running.
+
 - **2026-12-02, claude-main: Lean-gate audit of all 7 `t-it-ready` papers; all moved to `major-update`** (REVIEW.md frontmatter only; main.tex untouched). None met "every stated result has a matching kernel-verified Lean theorem".
   - `cost-free-coset-3dmbc`: main separation Lean-backed, but Thms 2–4 and Lemma 1 are stated generally while Lean proves fixed parameters, and 11.04033 is not in Lean. A text-only fix plus one short lemma restores it; also check the published PP 2018 constraints.
   - `perfect-hashing-four-capacity`: Lean has only R4 ≤ 0.314.
