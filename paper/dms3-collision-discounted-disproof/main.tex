@@ -1,0 +1,1029 @@
+\documentclass[12pt,draftclsnofoot,onecolumn,journal]{IEEEtran}
+\usepackage{newtxtext}
+
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{mathtools}
+\usepackage{bm}
+\usepackage{booktabs}
+\usepackage{cite}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
+
+% IEEEtran native theorem environments
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+\newtheorem{openproblem}{Open Problem}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prb}{\mathbb{P}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\cX}{\mathcal{X}}
+\newcommand{\cY}{\mathcal{Y}}
+\newcommand{\cU}{\mathcal{U}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\RNE}{\mathcal{R}_{\mathrm{NE}}}
+\newcommand{\eb}{\bar{e}}
+\newcommand{\er}{\mathsf{?}}
+
+\title{The Nair--El~Gamal Inner Bound Is Not the Capacity Region: Collision-Discounted Marton Binning for Three-Receiver Broadcast Channels with Degraded Message Sets}
+
+\author{{\it Open Problems in Information Theory} Collaborators%
+\thanks{Draft manuscript prepared for the \emph{IEEE Transactions on Information Theory}.
+Prepared and reviewed with AI assistance; independent human author verification and
+sign-off are required prior to submission.}}
+
+\markboth{The Nair--El Gamal Inner Bound Is Not the Capacity Region}%
+{The Nair--El Gamal Inner Bound Is Not the Capacity Region}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We consider the three-receiver discrete memoryless broadcast channel with two degraded message
+sets, in which a common message is sent to all three receivers and a private message to the
+first receiver only. Nair and El~Gamal established an inner bound for this setting by
+combining superposition coding, Marton binning of two satellite layers, and indirect decoding,
+and showed that it is the capacity region when the first receiver is less noisy than the
+third. We show that this inner bound is not the capacity region in general. For an explicit
+channel with a ternary input, in which the first receiver observes the input through an
+erasure channel with erasure probability one sixteenth and the other two receivers form a
+Blackwell deterministic broadcast channel, we prove that the rate pair (0.2545, 1.2144) is
+achievable, whereas every rate pair in the closed Nair--El~Gamal region, over auxiliary
+alphabets of arbitrary finite size, satisfies a linear inequality that this pair violates by
+more than four ten-thousandths of a bit. The achievability uses the Nair--El~Gamal code
+structure with constant-composition codebooks and uniform tie-breaking among matching
+satellite pairs; the gain comes from a refined analysis of the first receiver, which accounts
+for the small probability that a wrong product bin selects the transmitted satellite
+codeword. The converse for the inner bound combines two of its defining inequalities with
+an erasure-channel identity, an elementary pointwise inequality for the Blackwell channel,
+data processing, and a finite convexity certificate on the probability simplex.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Broadcast channel, degraded message sets, indirect decoding, Marton coding, superposition
+coding, network information theory.
+\end{IEEEkeywords}
+
+\section{Introduction}\label{sec:intro}
+
+\IEEEPARstart{T}{he} broadcast channel~\cite{Cover72} with degraded message sets asks a
+sender to deliver a common message to every receiver and additional private messages to
+nested subsets of the receivers. For two receivers, K\"orner and Marton~\cite{KornerMarton77} showed that
+superposition coding achieves the capacity region. For three or more receivers the problem
+remains open, even when there are only two messages. Nair and
+El~Gamal~\cite{NairElGamal09} showed that the straightforward extension of the
+K\"orner--Marton region is not optimal for three receivers. Their key idea was
+\emph{indirect decoding}: a receiver that cannot decode a cloud center directly recovers it
+through the satellite codewords superimposed on it. With this idea they determined the
+capacity region of the three-receiver multilevel broadcast channel. They also gave inner and
+outer bounds for the general three-receiver channel in which the common message $M_0$ goes to
+all receivers and the private message $M_1$ goes to receiver~$1$ only.
+
+The inner bound of~\cite[Proposition~5]{NairElGamal09}, which we denote by $\RNE$, uses
+superposition coding for the common message, Marton binning~\cite{Marton79,
+ElGamalvanderMeulen81} of two satellite layers decoded indirectly by receivers~$2$ and~$3$,
+and a final superposition layer. The bound is tight when receiver~$1$ is less noisy than
+receiver~$3$~\cite[Proposition~7]{NairElGamal09}. It has not been known whether it is the
+capacity region of every three-receiver discrete memoryless broadcast channel (3-DMBC) with
+this message configuration. In this paper we show that it is not.
+
+\subsection{Main Contributions}
+
+We exhibit an explicit 3-DMBC $W$ with ternary input. Receiver~$1$ observes the input through
+a binary-erasure-type channel with erasure probability $1/16$. Receivers~$2$ and~$3$ observe
+the indicators $\ind\{X=2\}$ and $\ind\{X=1\}$, which together form the Blackwell
+deterministic broadcast channel~\cite[Ch.~8]{ElGamalKim11}. For this channel we prove the
+following (Theorem~\ref{thm:main}).
+\begin{enumerate}
+\item The pair $(R_0^*, R_1^*) = (0.2545,\, 1.2144)$ is achievable; note that
+$\tfrac43 R_0^* + R_1^* = 46612/30000 > 1.55373$.
+\item Every rate pair in the closure of $\RNE(W)$, over auxiliary alphabets of arbitrary
+finite cardinality, satisfies $\tfrac43 R_0 + R_1 \le 1.55325$.
+\end{enumerate}
+Hence $\RNE(W)$ is strictly smaller than the capacity region of $W$.
+
+The achievability uses the same code architecture as~\cite{NairElGamal09}, with
+constant-composition codebooks and uniform tie-breaking among the jointly typical satellite
+pairs of each product bin. It departs from~\cite{NairElGamal09} only in the error analysis at
+receiver~$1$. Consider the event that the common message and the first satellite bin are
+decoded correctly but the second bin is wrong. The analysis in~\cite{NairElGamal09} treats
+the satellite codeword selected by the wrong product bin as if it always coincided with the
+transmitted one. Under uniform tie-breaking, however, a wrong product bin selects the
+transmitted satellite codeword only with probability of order $2^{-nB}$, where $B$ is the
+binning rate. Making this precise requires a pointwise domination of the law of the selected
+codewords by a product law. We obtain it through a covering lemma and an inverse-second-moment
+bound for binomial random variables (Lemmas~\ref{lem:cover}--\ref{lem:select}).
+
+The converse for $\RNE(W)$ uses only two of the ten inequalities defining the region. We
+combine them with an exact identity for erasure channels, an elementary pointwise inequality
+that holds on the support of the Blackwell channel, and data processing through a binary test
+channel. This reduces the problem to bounding a function of four real variables, which we do
+with a finite convexity certificate. No cardinality bounds on the auxiliary random variables
+are needed.
+
+\subsection{Related Work}
+
+For the configuration in which $M_1$ is sent to two receivers, Nair and Wang~\cite{NairWang09}
+compared the standard inner and outer bounds, and Nair and Yazdanpanah~\cite{NairYazdanpanah17}
+showed that the superposition coding region is suboptimal. Our configuration is different:
+$M_1$ is sent to receiver~$1$ only. Saeedi Bidokhti and Prabhakaran~\cite{BidokhtiPrabhakaran14}
+showed that indirect (non-unique) decoding in~\cite{NairElGamal09} can be replaced by a
+suitably designed joint unique decoder without loss of rate; their analysis does not change
+the receiver-$1$ constraints that we refine. Saeedi Bidokhti, Prabhakaran, and
+Diggavi~\cite{BidokhtiPrabhakaranDiggavi16} obtained capacity results for nested message sets
+over combination networks and proposed a block-Markov scheme for broadcast channels with two
+nested messages whose region contains the previously known ones; whether that inclusion is
+strict was left open. Salman and Varanasi~\cite{SalmanVaranasi18} and Romero and
+Varanasi~\cite{RomeroVaranasi20} developed general rate-splitting, superposition, and binning
+frameworks for groupcasting. A complementary line of work characterizes the best rates
+attainable by a given random code ensemble under optimal decoding~\cite{BandemerElGamalKim15,
+SenLimKim20}; our refinement can be viewed as a step in that direction for one specific
+ensemble. Very recently, Huang, Liu, and Liu~\cite{HuangLiuLiu26} reported that Marton's
+inner bound for the two-receiver broadcast channel with private messages is strictly
+suboptimal, using a two-letter construction. Our separation is single-letter and arises from
+the error analysis of a fixed code ensemble; we are not aware of a reduction from the
+two-receiver private-message setting to the message configuration studied here.
+
+\subsection{Organization}
+Section~\ref{sec:prelim} fixes notation, the operational definitions, the region $\RNE$, and
+the channel $W$. Section~\ref{sec:main} states the main theorem and explains the mechanism.
+Section~\ref{sec:ach} proves the achievability and Section~\ref{sec:conv} proves the upper
+bound on $\RNE(W)$. Section~\ref{sec:conclusion} discusses open problems.
+
+\section{Preliminaries and Notation}\label{sec:prelim}
+
+\subsection{Notation}
+All logarithms are to base~$2$ and all information quantities are in bits. We write
+$h(q) = -q\log q - (1-q)\log(1-q)$ for the binary entropy function and
+$H(p_0, \ldots, p_{k-1})$ for the entropy of a probability vector, with $0 \log 0 = 0$. The
+set $\{1, \ldots, m\}$ is denoted $[m]$, $\binom{m}{a}$ is a binomial coefficient, and
+$\Delta_3 = \{(p_0,p_1,p_2) \in [0,1]^3 : p_0+p_1+p_2 = 1\}$. For a finite set $A$, $|A|$ is
+its cardinality, and ``uniform on $A$'' means the uniform distribution on $A$.
+
+\subsection{Channel Model and Capacity Region}
+
+A 3-DMBC consists of finite alphabets $\cX$, $\cY_1$, $\cY_2$, $\cY_3$ and a transition
+probability $p(y_1, y_2, y_3 \mid x)$. It is used memorylessly.
+
+\begin{definition}[Codes and achievability]\label{def:ach}
+Let $R_0, R_1 \ge 0$ and $n \ge 1$. Set $M_0 = \max\{1, \lfloor 2^{nR_0} \rfloor\}$ and
+$M_1 = \max\{1, \lfloor 2^{nR_1} \rfloor\}$. A code consists of an encoder
+$x^n(m_0, m_1)$, $(m_0, m_1) \in [M_0] \times [M_1]$, a decoder
+$y_1^n \mapsto (\hat m_{0}^{(1)}, \hat m_1) \in [M_0] \times [M_1]$, and decoders
+$y_j^n \mapsto \hat m_0^{(j)} \in [M_0]$ for $j = 2, 3$. Its average error probability is
+\begin{multline*}
+P_e^{(n)} = \frac{1}{M_0 M_1} \sum_{m_0, m_1}
+\Prb\bigl\{(\hat m_0^{(1)}, \hat m_1) \ne (m_0, m_1) \text{ or }
+\hat m_0^{(2)} \ne m_0 \\ \text{ or } \hat m_0^{(3)} \ne m_0 \bigm| x^n(m_0,m_1)
+\text{ sent}\bigr\}.
+\end{multline*}
+A pair $(R_0, R_1)$ is \emph{achievable} if for every $\epsilon > 0$ there is $n_0$ such that
+for every $n \ge n_0$ some code has $P_e^{(n)} \le \epsilon$. The capacity region $\cC$ is the
+closure of the set of achievable pairs.
+\end{definition}
+
+\subsection{The Nair--El~Gamal Inner Bound}
+
+Let $U_1, U_2, U_3$ take values in finite sets and let $p(u_1, u_2, u_3, x)$ be an arbitrary
+joint law, extended by the channel to $(U_1, U_2, U_3, X, Y_1, Y_2, Y_3)$. Write
+$V_2 = (U_1, U_2)$, $V_3 = (U_1, U_3)$, and
+\begin{align*}
+I_2 &= I(V_2; Y_2), & I_3 &= I(V_3; Y_3), & I_{23} &= I(U_2; U_3 \mid U_1), \\
+L_2 &= I(X; Y_1 \mid V_2), & L_3 &= I(X; Y_1 \mid V_3), & L_{23} &= I(X; Y_1 \mid U_1, U_2, U_3),\\
+L_1 &= I(X; Y_1 \mid U_1), & K &= I(X; Y_1). & &
+\end{align*}
+Let $\cR(p)$ be the set of pairs $(R_0, R_1)$ with $R_0, R_1 \ge 0$ and
+\begin{align}
+R_0 &\le I_2, \qquad R_0 \le I_3, \label{eq:ne1}\\
+2R_0 &\le I_2 + I_3 - I_{23}, \label{eq:ne3}\\
+R_1 &\le L_2 + L_3, \qquad R_1 \le L_1, \label{eq:ne4}\\
+R_0 + R_1 &\le K, \quad R_0 + R_1 \le I_2 + L_2, \quad R_0 + R_1 \le I_3 + L_3,
+  \label{eq:ne6}\\
+2R_0 + R_1 &\le I_2 + I_3 + L_{23} - I_{23}, \label{eq:ne9}\\
+2R_0 + 2R_1 &\le I_2 + L_2 + I_3 + L_3 - I_{23}. \label{eq:ne10}
+\end{align}
+We define $\RNE$ as the closure of $\bigcup_p \cR(p)$, where the union is over all finite
+auxiliary alphabets and all joint laws.
+
+\begin{remark}[Relation to the original statement; elementary, not part of the formal
+verification]\label{rem:equiv}
+Nair and El~Gamal~\cite[Proposition~5]{NairElGamal09} state the region with $U_2$, $U_3$ in
+place of $V_2$, $V_3$ and require the Markov chains $U_1 \to U_2 \to (U_3, X)$ and
+$U_1 \to U_3 \to (U_2, X)$. Under these chains $U_1$ is conditionally independent of
+$(U_3, X, Y_1, Y_2, Y_3)$ given $U_2$ and of $(U_2, X, Y_1, Y_2, Y_3)$ given $U_3$. It follows
+that each quantity in their region equals the corresponding quantity above; for example
+$I(U_2; Y_2) = I(V_2; Y_2)$ and $I(X; Y_1 \mid U_2, U_3) = L_{23}$. Hence their region (before
+closure) is contained in $\bigcup_p \cR(p)$. Conversely, $(U_1, V_2, V_3, X)$ satisfies both
+Markov chains for every $p$, so $\bigcup_p \cR(p)$ is contained in their region, as noted
+in~\cite[Remark~5.1]{NairElGamal09}. In particular, their achievability proof gives
+$\RNE \subseteq \cC$ for every 3-DMBC. Only the inclusion of their region in $\RNE$ is needed
+to conclude from Theorem~\ref{thm:main} that a rate pair lies outside their region.
+\end{remark}
+
+\subsection{The Erasure--Blackwell Channel}
+
+For $e \in (0,1)$, let $W_e$ be the 3-DMBC with $\cX = \{0,1,2\}$,
+$\cY_1 = \{0,1,2,\er\}$, $\cY_2 = \cY_3 = \{0,1\}$, and
+\begin{equation*}
+Y_1 = \begin{cases} X & \text{with probability } 1 - e,\\ \er & \text{with probability } e,
+\end{cases} \qquad Y_2 = \ind\{X = 2\}, \qquad Y_3 = \ind\{X = 1\}.
+\end{equation*}
+The erasure event is independent of $X$. The pair $(Y_2, Y_3)$ is a deterministic function of
+$X$ that never equals $(1,1)$; up to relabeling it is the Blackwell broadcast channel. We fix
+$e = 1/16$, write $\eb = 1 - e = 15/16$, and set $W = W_{1/16}$.
+
+\section{Main Result}\label{sec:main}
+
+\begin{theorem}\label{thm:main}
+Let $W = W_{1/16}$ and $(R_0^*, R_1^*) = (2545/10000,\ 12144/10000)$. Then:
+\begin{enumerate}
+\item[(a)] $(R_0^*, R_1^*)$ is achievable for $W$; in particular
+$(R_0^*, R_1^*) \in \cC(W)$;
+\item[(b)] every $(R_0, R_1) \in \RNE(W)$ satisfies
+$\tfrac{4}{3} R_0 + R_1 \le 155325/100000$;
+\item[(c)] $\tfrac43 R_0^* + R_1^* = 46612/30000 > 155325/100000$.
+\end{enumerate}
+Consequently $(R_0^*, R_1^*) \in \cC(W) \setminus \RNE(W)$, and $\cC(W) \ne \RNE(W)$.
+\end{theorem}
+
+\begin{IEEEproof}
+Part~(a) is Proposition~\ref{prop:ach} in Section~\ref{sec:ach}. Part~(b) is
+Proposition~\ref{prop:conv} in Section~\ref{sec:conv}. Part~(c) is arithmetic:
+$\tfrac43 \cdot 0.2545 + 1.2144 = 1.553733\ldots$, and $46612/30000 - 155325/100000 =
+0.000483\ldots > 0$. If $(R_0^*, R_1^*)$ belonged to $\RNE(W)$, part~(b) would contradict
+part~(c).
+\end{IEEEproof}
+
+\begin{remark}[Strict inclusion]\label{rem:strict}
+By Remark~\ref{rem:equiv}, $\RNE(W) \subseteq \cC(W)$ follows from the achievability proof
+of~\cite{NairElGamal09}. Together with Theorem~\ref{thm:main}, this gives
+$\RNE(W) \subsetneq \cC(W)$. The bound in part~(b) is linear, so it also holds on the closed
+convex hull of $\RNE(W)$; time sharing between Nair--El~Gamal codes does not reach
+$(R_0^*, R_1^*)$ either.
+\end{remark}
+
+\begin{remark}[Where the gain comes from; heuristic explanation]\label{rem:mechanism}
+In the scheme of~\cite{NairElGamal09}, the private message is split as
+$M_1 = (S_1, S_2, S_3)$ with rates $(S_1, S_2, S_3)$. The satellite layer $U_2$ has
+$2^{nT_2}$ codewords in $2^{nS_2}$ bins, so the binning rate is $B_2 = T_2 - S_2$; similarly
+for $U_3$. Each product bin $(s_2, s_3)$ transmits a jointly typical pair. Receiver~$1$
+decodes the whole index. For the error event in which $m_0$ and $s_2$ are correct but $s_3$
+is wrong, the analysis in~\cite{NairElGamal09} requires $S_1 + S_3 < I(X; Y_1 \mid V_2)$, as
+if the wrong product bin $(s_2, \hat s_3)$ always reused the transmitted $U_2$ codeword. In
+our scheme ($S_1 = 0$, $S_2 = S_3 = S$, $B_2 = B_3 = B$, uniform tie-breaking) this event
+splits into two sub-events. If the wrong bin selects a different $U_2$ codeword, the two
+codewords look independent given $U_1$, and the requirement becomes $S < I(X; Y_1 \mid U_1)$.
+If it selects the same $U_2$ codeword, which happens with probability of order $2^{-nB}$,
+the requirement becomes $S - B < I(X; Y_1 \mid V_2)$. For the input law used in
+Section~\ref{sec:ach}, $I(X; Y_1 \mid V_2) \approx 0.5395$. The requirement
+$S < I(X;Y_1 \mid V_2)$ fails at $S = 0.6072$, whereas $S - B = 0.5349$ satisfies the
+discounted requirement. After Fourier--Motzkin elimination, the conservative requirements are
+the source of the constraints $R_1 \le L_2 + L_3$ and~\eqref{eq:ne10}. The proof of
+Theorem~\ref{thm:main} below does not rely on this heuristic.
+\end{remark}
+
+\begin{remark}[Numerical context; not used in the proofs]\label{rem:numerics}
+In floating-point evaluation, the two functions bounded in Lemmas~\ref{lem:simplex}
+and~\ref{lem:t2} have maxima of about $0.71883$ and $0.83173$, against the certified bounds
+$0.7215$ and $0.83175$. The analytic bound of Section~\ref{sec:conv} is therefore about
+$1.5506$. For the input law $P^*$ of Section~\ref{sec:ach}, the largest value of
+$\tfrac43 R_0 + R_1$ over $\cR(P^*)$ is about $1.5088$.
+\end{remark}
+
+\section{Achievability}\label{sec:ach}
+
+\begin{proposition}\label{prop:ach}
+The pair $(R_0^*, R_1^*) = (0.2545, 1.2144)$ is achievable for $W$.
+\end{proposition}
+
+The proof occupies this section. It uses three binary auxiliary sequences. Their target joint
+law $P^*$ on $(U_1, U_2, U_3, X)$ has $U_1$ uniform on $\{0,1\}$, $X = f(U_2, U_3)$ with
+$f(0,0) = 0$, $f(0,1) = 1$, $f(1,0) = 2$, and $(U_2,U_3) \ne (1,1)$, and conditional
+probabilities given in Table~\ref{tab:pstar}. On this support $Y_2 = U_2$ and $Y_3 = U_3$.
+
+\begin{table}[t]
+\centering
+\caption{Conditional law of $(U_2, U_3)$ given $U_1$ under $P^*$}
+\label{tab:pstar}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$u_1$ & $\Prb(U_2 = 0, U_3 = 0)$ & $\Prb(U_2 = 0, U_3 = 1)$ & $\Prb(U_2 = 1, U_3 = 0)$
+& $\Prb(U_2 = 1, U_3 = 1)$ \\
+\midrule
+$0$ & $3/10$ & $1/10$ & $6/10$ & $0$ \\
+$1$ & $3/10$ & $6/10$ & $1/10$ & $0$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Target Rates and Margins}
+
+Define the constants
+\begin{align*}
+I_2^* &= h(7/20), \qquad K^* = \eb\, H(3/10, 7/20, 7/20), \qquad
+L_1^* = \eb\, H(3/10, 3/5, 1/10),\\
+I_{23}^* &= h(3/5) + h(1/10) - H(3/10, 3/5, 1/10),\\
+L_2^* &= \eb\,\bigl(H(3/10, 3/5, 1/10) - \tfrac12 h(3/5) - \tfrac12 h(1/10)\bigr).
+\end{align*}
+A direct computation, used only for interpretation, shows that under $P^*$ and $W$ these
+equal $I(V_2; Y_2)$, $I(U_2; U_3 \mid U_1)$, $I(X; Y_1)$,
+$I(X; Y_1 \mid U_1)$, and $I(X; Y_1 \mid V_2)$, respectively; by symmetry $I(V_3;Y_3) = I_2^*$
+and $I(X;Y_1 \mid V_3) = L_2^*$. Numerically, $I_2^* \approx 0.934068$,
+$I_{23}^* \approx 0.144484$, $K^* \approx 1.482460$, $L_1^* \approx 1.214495$, and
+$L_2^* \approx 0.539521$. We split $R_1^* = 2S$ with $S = 0.6072$ and use the binning rate
+$B = 0.0723$, so that $T = S + B = 0.6795$.
+
+\begin{lemma}[Rate margins]\label{lem:margins}
+The following strict inequalities hold:
+$B < I_{23}^* < 2B$, $R_0^* + T < I_2^*$, $R_0^* + R_1^* < K^*$, $R_1^* < L_1^*$, and
+$S - B < L_2^*$.
+\end{lemma}
+
+\begin{IEEEproof}
+Each inequality is a comparison between a rational number and a finite combination of
+logarithms of the rationals $7/20$, $13/20$, $3/10$, $3/5$, $2/5$, $1/10$, $9/10$. It is
+verified with rigorous rational enclosures of these logarithms. Numerically, the smallest
+margins are $I_2^* - R_0^* - T \approx 6.81 \times 10^{-5}$,
+$L_1^* - R_1^* \approx 9.55 \times 10^{-5}$, and $2B - I_{23}^* \approx 1.157 \times 10^{-4}$.
+\end{IEEEproof}
+
+\subsection{Constant-Composition Sets}
+
+Fix $n \ge 80$ and write $n = 20k + r$ with $0 \le r < 20$. Define:
+\begin{itemize}
+\item $\Omega_1$: the subsets $I_1 \subseteq [n]$ with $|I_1| = 10k$. A set $I_1$ defines the
+sequence $u_1^n$ with $u_{1,i} = \ind\{i \in I_1\}$; write $I_0 = [n] \setminus I_1$, so
+$|I_0| = 10k + r$.
+\item $\Omega_2$: the pairs $(A_0, A_1)$ with $A_0 \subseteq [10k + r]$, $|A_0| = 6k$, and
+$A_1 \subseteq [10k]$, $|A_1| = k$.
+\item $\Omega_3$: the pairs $(B_0, B_1)$ with $B_0 \subseteq [10k + r]$, $|B_0| = k$, and
+$B_1 \subseteq [10k]$, $|B_1| = 6k$.
+\item $\rho$: the relation on $\Omega_2 \times \Omega_3$ given by
+$\rho((A_0, A_1), (B_0, B_1)) \Leftrightarrow A_0 \cap B_0 = \emptyset$ and
+$A_1 \cap B_1 = \emptyset$.
+\end{itemize}
+Given $u_1^n$, identify $[10k + r]$ with $I_0$ and $[10k]$ with $I_1$ by the increasing
+bijections. An element $\omega_2 = (A_0, A_1)$ then defines the binary sequence
+$u_2^n(u_1^n, \omega_2)$ that equals $1$ exactly on the images of $A_0$ and $A_1$. Similarly
+$\omega_3$ defines $u_3^n(u_1^n, \omega_3)$, and we set
+$x^n(u_1^n, \omega_2, \omega_3) = f(u_2^n, u_3^n)$ symbolwise, with the convention
+$f(1,1) = 0$. If $\rho(\omega_2, \omega_3)$ holds, the joint type of
+$(u_1^n, u_2^n, u_3^n, x^n)$ is the law $P_n$ that has the support of $P^*$ and the following
+counts: in the $u_1 = 0$ block, $6k$ positions with $(u_2, u_3) = (1, 0)$, $k$ with $(0, 1)$,
+and $3k + r$ with $(0,0)$; in the $u_1 = 1$ block, $k$ with $(1, 0)$, $6k$ with $(0, 1)$, and
+$3k$ with $(0,0)$. In particular, $\ind\{x_i = 2\} = u_{2,i}$ and $\ind\{x_i = 1\} = u_{3,i}$.
+We write $H_n(\cdot)$ for entropies under $P_n$, for example
+$H_n(X) = H\bigl(\tfrac{6k+r}{n}, \tfrac{7k}{n}, \tfrac{7k}{n}\bigr)$ and
+\begin{equation*}
+H_n(U_3 \mid U_1, U_2) = \tfrac{4k + r}{n}\, h\Bigl(\tfrac{k}{4k + r}\Bigr)
++ \tfrac{9k}{n}\, h\Bigl(\tfrac{6}{9}\Bigr).
+\end{equation*}
+
+The relation $\rho$ is biregular. Every $\omega_2$ is related to exactly
+$d_3 = \binom{4k + r}{k}\binom{9k}{6k}$ elements of $\Omega_3$, and every $\omega_3$ to
+exactly $d_2 = \binom{9k + r}{6k}\binom{4k}{k}$ elements of $\Omega_2$. Counting related pairs
+in two ways gives
+\begin{equation*}
+p_n := \frac{d_3}{|\Omega_3|} = \frac{d_2}{|\Omega_2|}.
+\end{equation*}
+
+\begin{lemma}[Asymptotics of the types]\label{lem:asym}
+Let $H^*(X) = H(3/10, 7/20, 7/20)$, $H^*(X \mid U_1) = H(3/10, 3/5, 1/10)$, and
+$H^*(Y_2 \mid U_1) = \tfrac12 h(3/5) + \tfrac12 h(1/10)$. For every $\delta > 0$ there is
+$n_0 \ge 20$ such that for all $n \ge n_0$:
+\begin{enumerate}
+\item $H_n(X) > H^*(X) - \delta$ and $H_n(X \mid U_1) > H^*(X \mid U_1) - \delta$;
+\item $H_n(U_3 \mid U_1, U_2) > H^*(X \mid U_1) - H^*(Y_2 \mid U_1) - \delta$, and the same
+holds for $H_n(U_2 \mid U_1, U_3)$;
+\item $(n+1)^{-4}\, 2^{-n(I_{23}^* + \delta)} \le p_n \le (n+1)^4\, 2^{-n(I_{23}^* - \delta)}$;
+\item $1/\binom{n}{7k} \le (n+1)^2\, 2^{-n(I_2^* - \delta)}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{IEEEproof}
+Every probability in $P_n$ converges to the corresponding probability in $P^*$, because
+$k/n \to 1/20$ and $r/n \to 0$. The entropies converge by continuity, which gives~(1)
+and~(2). For~(3) and~(4), apply the standard bounds
+$(m+1)^{-1} 2^{m h(a/m)} \le \binom{m}{a} \le 2^{m h(a/m)}$~\cite[Lemma~2.3]{CsiszarKorner11}
+to the binomial coefficients in $d_3$, $|\Omega_3|$ and $\binom{n}{7k}$. The exponents
+converge to $I_{23}^*$ and $h(7/20) = I_2^*$, respectively.
+\end{IEEEproof}
+
+\subsection{Random Code, Encoder, and Decoders}
+
+Let $M_0 = \max\{1, \lfloor 2^{nR_0^*}\rfloor\}$, $M_1 = \max\{1, \lfloor 2^{nR_1^*}\rfloor\}$,
+$M_S = \lceil 2^{nS} \rceil$, and $N = \lceil 2^{nB} \rceil$. Since $R_1^* = 2S$, we have
+$M_1 \le M_S^2$; fix an injection $\iota : [M_1] \to [M_S] \times [M_S]$ and write
+$\iota(m_1) = (s_2, s_3)$.
+
+\emph{Codebook.} Draw $U_1(m_0)$, $m_0 \in [M_0]$, independently and uniformly from $\Omega_1$.
+For every $(m_0, s_2) \in [M_0] \times [M_S]$ draw a bin
+$\mathcal{C}_2(m_0, s_2) = (U_2(m_0, s_2, j))_{j \in [N]}$ of independent uniform elements of
+$\Omega_2$. For every $(m_0, s_3)$ draw a bin
+$\mathcal{C}_3(m_0, s_3) = (U_3(m_0, s_3, k))_{k \in [N]}$ of independent uniform elements of
+$\Omega_3$. All these draws are mutually independent.
+
+\emph{Encoder with uniform tie-breaking.} For each triple $(m_0, s_2, s_3)$, let
+\begin{equation*}
+\cM(m_0, s_2, s_3) = \bigl\{(j, k) \in [N]^2 :
+\rho\bigl(U_2(m_0, s_2, j), U_3(m_0, s_3, k)\bigr)\bigr\}.
+\end{equation*}
+If $\cM(m_0, s_2, s_3) \neq \emptyset$, a pair $(j^*, k^*)$ is selected uniformly from it,
+independently across triples, and the codeword for $(m_0, s_2, s_3)$ is
+$x^n\bigl(U_1(m_0), U_2(m_0, s_2, j^*), U_3(m_0, s_3, k^*)\bigr)$. Otherwise the triple is
+marked \emph{unselected} and its codeword is the all-zero sequence. Message $(m_0, m_1)$ is
+sent with the codeword of $(m_0, \iota(m_1))$.
+
+\emph{Decoders $2$ and $3$.} Receiver~$2$ outputs the unique $\hat m_0$ for which some
+pair $(s_2, j)$ satisfies
+\begin{equation*}
+u_2^n\bigl(U_1(\hat m_0), U_2(\hat m_0, s_2, j)\bigr) = y_2^n,
+\end{equation*}
+and an arbitrary index if there is no unique such $\hat m_0$. Receiver~$3$ is analogous,
+with $U_3$ in place of $U_2$.
+
+\emph{Decoder $1$.} Receiver~$1$ knows the codebook and the selections. It outputs the unique
+$(\hat m_0, \hat m_1)$ such that $(\hat m_0, \iota(\hat m_1))$ is selected and its codeword
+agrees with $y_1^n$ at every non-erased position, and an arbitrary pair otherwise. Unselected
+triples are never candidates.
+
+For fixed codebook and selections this is a deterministic code. We bound the error
+probability averaged over the codebook and the selections, separately for each message pair,
+and then extract a deterministic code.
+
+\subsection{Matching and Selection Lemmas}
+
+The next four lemmas concern an arbitrary pair of finite sets $\Omega_2$, $\Omega_3$ with a
+biregular relation $\rho$. Every $u_2 \in \Omega_2$ is related to exactly $d_3 \ge 1$ elements
+of $\Omega_3$, every $u_3$ to exactly $d_2$ elements of $\Omega_2$, and
+$p = d_3/|\Omega_3| = d_2/|\Omega_2|$. For $c_2 \in \Omega_2^{N_2}$ and
+$c_3 \in \Omega_3^{N_3}$ let $\cM(c_2, c_3) = \{(j,k) : \rho(c_2(j), c_3(k))\}$.
+
+\begin{lemma}[Matching]\label{lem:match}
+Let $C_2 \in \Omega_2^{N_2}$ and $C_3 \in \Omega_3^{N_3}$ be independent, each with
+i.i.d.\ uniform entries. Then
+\begin{equation*}
+\Prb\{\cM(C_2, C_3) = \emptyset\} \le \frac{1}{N_2 N_3 p}.
+\end{equation*}
+\end{lemma}
+
+\begin{IEEEproof}
+Let $Z = |\cM(C_2, C_3)|$ be the sum of the indicators of the events
+$\rho(C_2(j), C_3(k))$. By biregularity, each indicator has mean $p$, also conditionally on
+$C_2(j)$ or on $C_3(k)$. Hence indicators of distinct pairs are pairwise independent,
+$\mathrm{Var}(Z) \le \E Z = N_2 N_3 p$, and Chebyshev's inequality gives
+$\Prb\{Z = 0\} \le \mathrm{Var}(Z)/(\E Z)^2 \le 1/(N_2 N_3 p)$.
+\end{IEEEproof}
+
+For $c_3 \in \Omega_3^K$ let $r(c_3)$ be the fraction of $\Omega_2$ that is related to at least
+one entry of $c_3$. For $c_2 \in \Omega_2^m$ let $S(c_2, c_3)$ be the number of indices
+$j \in [m]$ such that $c_2(j)$ is related to at least one entry of $c_3$.
+
+\begin{lemma}[Covering]\label{lem:cover}
+Let $C_3$ have $K$ i.i.d.\ uniform entries and suppose $Kp \le 1$. Then
+$\Prb\{r(C_3) < Kp/4\} \le (9/10)^K$.
+\end{lemma}
+
+\begin{IEEEproof}
+Let $r_i$ be the covered fraction after the first $i$ entries and $D_i = r_i - r_{i-1}$. By
+biregularity, each uncovered $u_2$ is covered by the $i$-th entry with probability exactly $p$.
+Hence $\E[D_i \mid r_{i-1}, \ldots] = p(1 - r_{i-1})$. Moreover $0 \le D_i \le p$, because one
+entry covers $d_2 = p|\Omega_2|$ elements. Define the stopped increments $\tilde D_i = D_i$ if
+$r_{i-1} < 1/2$ and $\tilde D_i = p$ otherwise. Then $\tilde D_i \in [0,p]$ and
+$\E[\tilde D_i \mid \cdot] \ge p/2$. By convexity, $e^{-t} \le 1 - (1 - e^{-1}) t$ for
+$t \in [0,1]$, so $\E[e^{-\tilde D_i/p} \mid \cdot] \le (1 + e^{-1})/2$. Iterating gives
+$\E\exp(-\sum_i \tilde D_i/p) \le ((1+e^{-1})/2)^K$, and Markov's inequality gives
+$\Prb\{\sum_i \tilde D_i < Kp/4\} \le (e^{1/4}(1+e^{-1})/2)^K \le (9/10)^K$. Finally, if
+$r_K < Kp/4 \le 1/4$, then $r_{i-1} < 1/2$ for every $i$ because the $r_i$ are nondecreasing.
+In that case $\sum_i \tilde D_i = r_K$, which proves the claim.
+\end{IEEEproof}
+
+\begin{lemma}[Inverse second moment]\label{lem:invmoment}
+\begin{enumerate}
+\item If $B \sim \mathrm{Binomial}(m, q)$ with $0 < q \le 1$, then
+$\E[(1+B)^{-2}] \le 2/((m+1)^2 q^2)$.
+\item Let $C_2$ have $m$ i.i.d.\ uniform entries and $C_3$ have $K \ge 1$ i.i.d.\ uniform
+entries, independent of each other, and suppose $Kp \le 1$. Then
+\begin{equation*}
+\beta_{m,K} := \E\bigl[(1 + S(C_2, C_3))^{-2}\bigr]
+\le \frac{32}{(m+1)^2 K^2 p^2} + \Bigl(\frac{9}{10}\Bigr)^K.
+\end{equation*}
+\end{enumerate}
+\end{lemma}
+
+\begin{IEEEproof}
+(1) Use $(1+B)^{-2} \le 2/((1+B)(2+B))$ and the identity
+$\binom{m}{b}/((b+1)(b+2)) = \binom{m+2}{b+2}/((m+1)(m+2))$. Summing against the binomial law
+gives $\E[2/((1+B)(2+B))] \le 2/((m+1)(m+2)q^2)$. (2) Given $C_3$, $S$ is
+$\mathrm{Binomial}(m, r(C_3))$. On $\{r(C_3) \ge Kp/4\}$ apply~(1). On the complement bound
+$(1+S)^{-2} \le 1$ and use Lemma~\ref{lem:cover}.
+\end{IEEEproof}
+
+For the selection lemma, let $\sigma(c_2, c_3; j, k) = \ind\{(j,k) \in \cM(c_2,c_3)\} /
+|\cM(c_2,c_3)|$ be the probability that uniform tie-breaking selects $(j,k)$. For
+$u_3 \in \Omega_3$ let
+\begin{equation*}
+\Sigma(c_2, c_3; j, u_3) = \sum_{k} \ind\{c_3(k) = u_3\}\, \sigma(c_2, c_3; j, k).
+\end{equation*}
+This is the probability that the selected pair has first index $j$ and second codeword $u_3$.
+Write $\beta = \beta_{N_2 - 2,\, N_3 - 1}$.
+
+\begin{lemma}[Pointwise domination of selected codewords]\label{lem:select}
+Let $N_2 \ge 2$ and $N_3 \ge 1$. Let $C_2 \in \Omega_2^{N_2}$ and $C_3, C_3' \in \Omega_3^{N_3}$
+be independent with i.i.d.\ uniform entries.
+\begin{enumerate}
+\item (Single selection.) If $\rho(u_2, u_3)$, then
+\begin{equation*}
+\sum_{j} \E\bigl[\ind\{C_2(j) = u_2\}\, \Sigma(C_2, C_3; j, u_3)\bigr]
+\le \frac{N_2 N_3}{|\Omega_2||\Omega_3|} \sqrt{\beta}.
+\end{equation*}
+\item (Distinct first indices.) If $\rho(u_2, u_3)$ and $\rho(u_2', u_3')$, then
+\begin{equation*}
+\sum_{j_1 \ne j_2} \E\bigl[\ind\{C_2(j_1) = u_2,\, C_2(j_2) = u_2'\}\,
+\Sigma(C_2, C_3; j_1, u_3)\, \Sigma(C_2, C_3'; j_2, u_3')\bigr]
+\le \frac{N_2^2 N_3^2}{|\Omega_2|^2 |\Omega_3|^2}\, \beta.
+\end{equation*}
+\item (Collision.) If $\rho(u_2, u_3)$ and $\rho(u_2, u_3')$, then
+\begin{equation*}
+\sum_{j} \E\bigl[\ind\{C_2(j) = u_2\}\, \Sigma(C_2, C_3; j, u_3)\,
+\Sigma(C_2, C_3'; j, u_3')\bigr]
+\le \frac{N_2 N_3^2}{|\Omega_2| |\Omega_3|^2}\, \beta.
+\end{equation*}
+\end{enumerate}
+\end{lemma}
+
+\begin{IEEEproof}
+We prove~(3); the other two parts are analogous. Fix $j$ and a second index $j_0 \ne j$. Let
+$C_2^-$ be the $N_2 - 2$ entries of $C_2$ other than $j$ and $j_0$. Fix $k$. On the event
+$\{C_3(k) = u_3,\ C_2(j) = u_2\}$ the pair $(j,k)$ lies in $\cM$. Moreover, every index
+$j' \notin \{j, j_0\}$ whose entry is related to some $C_3(k')$, $k' \ne k$, contributes a
+further pair. Hence $|\cM| \ge 1 + S(C_2^-, C_3^{(-k)})$, where $C_3^{(-k)}$ denotes the other
+$N_3 - 1$ entries. This lower bound depends neither on $C_3(k)$ nor on $C_2(j)$. Using
+exchangeability in $k$ and the independence of $C_3(k)$ from everything else,
+\begin{equation*}
+\E\bigl[\Sigma(C_2, C_3; j, u_3) \bigm| C_2\bigr] \le \frac{N_3}{|\Omega_3|}\, g(C_2^-),
+\qquad g(c) = \E\bigl[(1 + S(c, \tilde C_3))^{-1}\bigr],
+\end{equation*}
+on $\{C_2(j) = u_2\}$, where $\tilde C_3$ has $N_3 - 1$ i.i.d.\ uniform entries. The same bound,
+with the same function $g$, holds for $C_3'$ and $u_3'$. Given $C_2$, the two factors are
+independent, because $C_3$ and $C_3'$ are independent of each other and of $C_2$. Since
+$C_2(j)$ is independent of $C_2^-$, the $j$-th term is at most
+\begin{equation*}
+\frac{1}{|\Omega_2|} \Bigl(\frac{N_3}{|\Omega_3|}\Bigr)^2 \E\bigl[g(C_2^-)^2\bigr]
+\le \frac{1}{|\Omega_2|} \Bigl(\frac{N_3}{|\Omega_3|}\Bigr)^2 \beta,
+\end{equation*}
+by Jensen's inequality $g(c)^2 \le \E[(1+S(c,\tilde C_3))^{-2}]$. Summing over $j$ gives~(3).
+For~(2), exclude both $j_1$ and $j_2$. For~(1), there is a single factor, and
+$\E[g] \le \sqrt{\E[g^2]}$.
+\end{IEEEproof}
+
+We apply these lemmas to the sets $\Omega_2, \Omega_3$, the relation $\rho$ of the
+constant-composition construction, and $N_2 = N_3 = N$. We also apply them with the roles of
+$\Omega_2$ and $\Omega_3$ exchanged.
+
+\begin{lemma}[Domination constants]\label{lem:constants}
+Let $n \ge 80$, $N \ge 12\,000\,001$, and $(N-1)p_n \le 1$. Then
+\begin{align*}
+\frac{N^2}{|\Omega_2||\Omega_3|}\sqrt{\beta} &\le \frac{24}{|\Omega_2|\, d_3}, &
+\frac{N^4}{|\Omega_2|^2|\Omega_3|^2}\,\beta &\le \frac{528}{(|\Omega_2|\, d_3)^2}, &
+\frac{N^3}{|\Omega_2||\Omega_3|^2}\,\beta &\le \frac{528/N}{|\Omega_2|\, d_3^2},
+\end{align*}
+and the last two bounds also hold with $(\Omega_2, d_3)$ and $(\Omega_3, d_2)$ exchanged.
+\end{lemma}
+
+\begin{IEEEproof}
+By Lemma~\ref{lem:invmoment}(2) with $m = N - 2$ and $K = N - 1$, and using $(9/10)^K \le K^{-4}$
+for $K \ge 12\,000\,000$ together with $p_n \le 1$, we get $\beta \le 33/((N-1)^4 p_n^2)$.
+Substitute $p_n |\Omega_3| = d_3$ and use $N/(N-1) \le 2$. This gives the constants
+$4\sqrt{33} \le 24$ and $16 \cdot 33 = 528$.
+\end{IEEEproof}
+
+\subsection{Erasure Lemmas}
+
+Let $E \subseteq [n]$ be the random set of non-erased positions. Each position belongs to $E$
+independently with probability $\eb = 15/16$, independently of the transmitted codeword.
+
+\begin{lemma}[Erasure concentration]\label{lem:cheb}
+Let $w \in [0, M]^n$ and $\delta > 0$. Then
+\begin{equation*}
+\Prb\Bigl\{\sum_{i \in E} w_i < \eb \sum_{i=1}^n w_i - n\delta\Bigr\} \le \frac{M^2}{n\delta^2}.
+\end{equation*}
+\end{lemma}
+
+\begin{IEEEproof}
+The variance of $\sum_{i \in E} w_i$ equals $\eb e \sum_i w_i^2 \le n M^2$. Apply Chebyshev's
+inequality.
+\end{IEEEproof}
+
+For a transmitted related triple $(u_1^n, \omega_2, \omega_3)$, we call $E$ \emph{good} if
+four inequalities hold simultaneously. Each has the form
+$\sum_{i \in E} w_i \ge \eb\, n H_n(\cdot) - n\delta$, with $w_i = -\log P_n(\cdot)$ evaluated
+at position $i$. The four weights are $-\log P_n(x_i)$, $-\log P_n(x_i \mid u_{1,i})$,
+$-\log P_n(u_{3,i} \mid u_{1,i}, u_{2,i})$, and $-\log P_n(u_{2,i} \mid u_{1,i}, u_{3,i})$,
+compared with $H_n(X)$, $H_n(X \mid U_1)$, $H_n(U_3 \mid U_1, U_2)$, and
+$H_n(U_2 \mid U_1, U_3)$, respectively. For $n \ge 80$ every positive probability of $P_n$ is
+at least $1/16$, so all weights lie in $[0,4]$. Lemma~\ref{lem:cheb} and a union bound give,
+for every fixed transmitted triple,
+\begin{equation}\label{eq:badE}
+\Prb\{E \text{ is not good}\} \le \frac{64}{n\delta^2}.
+\end{equation}
+The good event depends only on the \emph{transmitted} triple and on $E$. It therefore sits
+outside every union bound over wrong messages below.
+
+\begin{lemma}[Completion bound]\label{lem:complete}
+Let $\cT_P$ be the type class of a type $P$ of length-$m$ sequences over a finite alphabet
+$\mathcal{A}$, and let $x \in \cT_P$ and $E \subseteq [m]$. Then
+\begin{equation*}
+\frac{|\{\hat x \in \cT_P : \hat x_i = x_i \ \forall i \in E\}|}{|\cT_P|}
+\le (m+1)^{|\mathcal{A}|} \prod_{i \in E} P(x_i).
+\end{equation*}
+Consequently, for $n \ge 80$, a transmitted related triple $(u_1^n, \omega_2, \omega_3)$ with
+codeword $x^n$, and a good $E$:
+\begin{enumerate}
+\item the fraction of related triples $(\hat u_1^n, \hat \omega_2, \hat \omega_3)$ whose
+codeword agrees with $x^n$ on $E$ is at most $(n+1)^3\, 2^{-n(\eb H_n(X) - \delta)}$;
+\item the fraction of related pairs $(\hat \omega_2, \hat \omega_3)$ for which
+$x^n(u_1^n, \hat \omega_2, \hat \omega_3)$ agrees with $x^n$ on $E$ is at most
+$(n+1)^6\, 2^{-n(\eb H_n(X \mid U_1) - \delta)}$;
+\item the fraction of $\hat\omega_3$ related to $\omega_2$ for which
+$x^n(u_1^n, \omega_2, \hat \omega_3)$ agrees with $x^n$ on $E$ is at most
+$(n+1)^4\, 2^{-n(\eb H_n(U_3 \mid U_1, U_2) - \delta)}$;
+\end{enumerate}
+and the analogue of~(3) with the roles of $U_2$ and $U_3$ exchanged holds.
+\end{lemma}
+
+\begin{IEEEproof}
+The agreeing $\hat x$ are determined by their restriction to $[m] \setminus E$. That
+restriction ranges over a type class of some type $P'$ on $m - |E|$ positions, of size at most
+$2^{(m - |E|) H(P')}$. By Gibbs' inequality,
+$(m - |E|) H(P') \le -\sum_{i \notin E} \log P(x_i)$. Moreover
+$|\cT_P| \ge (m+1)^{-|\mathcal{A}|} 2^{m H(P)}$~\cite[Lemma~2.3]{CsiszarKorner11}, and
+$m H(P) = -\sum_{i} \log P(x_i)$. Dividing gives the first claim.
+
+For~(1), apply this to the type class of $x^n$; by symmetry, every sequence in this class is
+the codeword of the same number of related triples. For~(2), apply it in each $u_1$-block to the ternary conditional
+type classes. For~(3), apply it in each $u_1$-block to the binary type class of $u_3$ on the
+positions where $u_2 = 0$; there $x = f(0, u_3)$ determines $u_3$. In each case, the product
+$\prod_{i \in E} P_n(\cdot)$ equals $2^{-\sum_{i\in E} w_i}$ for the corresponding weight. On a
+good $E$ this is at most $2^{-n(\eb H_n(\cdot) - \delta)}$.
+\end{IEEEproof}
+
+\subsection{Finite-Length Error Bound}
+
+\begin{proposition}\label{prop:finite}
+Let $n \ge 80$, let $M_0, M_{S_2}, M_{S_3}, M_1 \ge 1$, let
+$\iota : [M_1] \to [M_{S_2}] \times [M_{S_3}]$ be injective, and let $N \ge 12\,000\,001$
+satisfy $(N-1)p_n \le 1$. Consider the random code of the previous subsection with $M_{S_2}$
+and $M_{S_3}$ bins for the two satellite layers. Let $\delta > 0$. For every message pair
+$(m_0, m_1)$, the error probability averaged over the codebook and the selections is at most
+\begin{align*}
+&\frac{1}{N^2 p_n} + \frac{M_0 (M_{S_2} + M_{S_3}) N}{\binom{n}{7k}} + \frac{64}{n\delta^2}
++ 24\, M_0 M_{S_2} M_{S_3} (n+1)^3\, 2^{-n(\eb H_n(X) - \delta)} \\
+&\quad + \bigl(24\, M_{S_2} M_{S_3} + 528\,(M_{S_2} + M_{S_3})\bigr)(n+1)^6\,
+2^{-n(\eb H_n(X \mid U_1) - \delta)} \\
+&\quad + 528\, \frac{M_{S_3}}{N} (n+1)^4\, 2^{-n(\eb H_n(U_3 \mid U_1, U_2) - \delta)}
++ 528\, \frac{M_{S_2}}{N} (n+1)^4\, 2^{-n(\eb H_n(U_2 \mid U_1, U_3) - \delta)}.
+\end{align*}
+\end{proposition}
+
+\begin{IEEEproof}
+Let $(m_0, s_2, s_3) = (m_0, \iota(m_1))$ be the transmitted triple. An error implies one of
+the following events.
+\begin{itemize}
+\item \emph{Enc:} $(m_0, s_2, s_3)$ is unselected.
+\item \emph{Rx2, Rx3:} receiver~$2$ (resp.~$3$) finds a match for some $\hat m_0 \ne m_0$.
+\item \emph{Bad:} $E$ is not good for the transmitted triple.
+\item \emph{Ev1--Ev4:} $E$ is good and some selected triple other than $(m_0, s_2, s_3)$ has a
+codeword that agrees with the transmitted codeword on $E$, where the wrong triple has:
+$\hat m_0 \ne m_0$ (Ev1); $\hat m_0 = m_0$, $\hat s_2 \ne s_2$, $\hat s_3 \ne s_3$ (Ev2);
+$\hat m_0 = m_0$, $\hat s_2 = s_2$, $\hat s_3 \ne s_3$ (Ev3); or $\hat m_0 = m_0$,
+$\hat s_2 \ne s_2$, $\hat s_3 = s_3$ (Ev4).
+\end{itemize}
+Ev3 is further split into Ev3a, where the wrong triple selects a different first index
+($\hat j^* \ne j^*$), and Ev3b, where it selects the same one ($\hat j^* = j^*$). Ev4 is split
+in the same way.
+
+Indeed, if the transmitted triple is selected, its own codeword is consistent with $y_1^n$.
+Receiver~$1$ then errs only if another selected triple is consistent with $y_1^n$. This
+explains why only selected wrong triples appear. Receivers~$2$ and~$3$ always find a match
+for $m_0$ when the triple is selected, because $y_2^n = u_2^n$ and $y_3^n = u_3^n$.
+
+\emph{Enc.} By Lemma~\ref{lem:match}, its probability is at most $1/(N^2 p_n)$.
+
+\emph{Rx2, Rx3.} For $\hat m_0 \ne m_0$, the pair $(U_1(\hat m_0), U_2(\hat m_0, \hat s_2, j))$
+is independent of $y_2^n$. Its $U_2$-sequence is uniform over the binary sequences of weight
+$7k$: by symmetry of $\Omega_1$, the $U_2$-sequence of a uniform pair is invariant under every
+permutation of $[n]$. A union bound over the $M_0 M_{S_2} N$ candidates gives
+$M_0 M_{S_2} N/\binom{n}{7k}$, and similarly for receiver~$3$.
+
+\emph{Bad.} The bound is~\eqref{eq:badE}.
+
+\emph{Ev1 and Ev2.} The wrong triple uses codebook entries that are independent of those of
+the transmitted triple. For Ev2 they share only $U_1(m_0)$. By Lemma~\ref{lem:select}(1) and
+Lemma~\ref{lem:constants}, the probability that the wrong triple is selected with given
+related entries is at most $24$ times the uniform probability over related entries. We sum the
+agreement indicator against this law, use Lemma~\ref{lem:complete}(1) and~(2), and take a union
+bound over the at most $M_0 M_{S_2} M_{S_3}$ (resp.\ $M_{S_2} M_{S_3}$) wrong triples.
+
+\emph{Ev3a and Ev4a.} The wrong triple $(m_0, s_2, \hat s_3)$ shares the bin
+$\mathcal{C}_2(m_0, s_2)$ with the transmitted triple but selects a different index. By
+Lemma~\ref{lem:select}(2) and Lemma~\ref{lem:constants}, the joint law of the two selected
+related pairs is at most $528$ times the product of the uniform laws over related pairs. With
+Lemma~\ref{lem:complete}(2) and a union bound over $\hat s_3$, Ev3a contributes
+$528\, M_{S_3} (n+1)^6\, 2^{-n(\eb H_n(X\mid U_1) - \delta)}$. Ev4a is symmetric.
+
+\emph{Ev3b (the collision event).} Here both triples select the same entry
+$U_2(m_0, s_2, j^*) = \omega_2$, together with second entries $\omega_3$ (transmitted) and
+$\hat\omega_3$ (wrong), both related to $\omega_2$. By Lemma~\ref{lem:select}(3) and
+Lemma~\ref{lem:constants}, this has probability at most $(528/N) / (|\Omega_2| d_3^2)$ for
+each such configuration. For a fixed transmitted configuration $(\omega_2, \omega_3)$ and a
+good $E$, Lemma~\ref{lem:complete}(3) shows that at most
+$d_3 (n+1)^4\, 2^{-n(\eb H_n(U_3 \mid U_1, U_2) - \delta)}$ choices of $\hat\omega_3$ produce a
+codeword that agrees with the transmitted one on $E$. Summing over the $|\Omega_2| d_3$
+related configurations $(\omega_2, \omega_3)$ and over $\hat s_3$ gives
+\begin{equation*}
+\Prb\{\text{Ev3b}\} \le 528\, \frac{M_{S_3}}{N} (n+1)^4\,
+2^{-n(\eb H_n(U_3 \mid U_1, U_2) - \delta)}.
+\end{equation*}
+Ev4b is symmetric. Summing all contributions proves the proposition.
+\end{IEEEproof}
+
+The factor $1/N$ in the Ev3b and Ev4b terms is the collision discount. Without it, these terms
+would require $S < \eb H^*(U_3 \mid U_1, U_2) = L_2^*$ instead of $S - B < L_2^*$.
+
+\subsection{Proof of Proposition~\ref{prop:ach}}
+
+Let $\epsilon > 0$. Let $\delta$ be one eighth of the smallest of the six margins in
+Lemma~\ref{lem:margins}, and take $n_0$ from Lemma~\ref{lem:asym}. Use the parameters of the
+random code with $M_{S_2} = M_{S_3} = M_S$. Then $M_S \le 2 \cdot 2^{nS}$,
+$2^{nB} \le N \le 2 \cdot 2^{nB}$, and $M_1 \le M_S^2$, so $\iota$ exists. For large $n$ we
+have $N \ge 12\,000\,001$, and
+$(N-1)p_n \le 2(n+1)^4 2^{-n(I_{23}^* - B - \delta)} \le 1$ because $B < I_{23}^* - \delta$.
+
+By Lemma~\ref{lem:asym}, the terms of Proposition~\ref{prop:finite} are bounded by
+polynomials in $n$ times the following exponentials:
+\begin{itemize}
+\item $2^{-n(2B - I_{23}^* - \delta)}$ for Enc;
+\item $2^{-n(I_2^* - R_0^* - T - \delta)}$ for Rx2 and Rx3;
+\item $2^{-n(K^* - R_0^* - R_1^* - 2\delta)}$ for Ev1;
+\item $2^{-n(L_1^* - R_1^* - 2\delta)}$ for Ev2, Ev3a, and Ev4a;
+\item $2^{-n(L_2^* - S + B - 2\delta)}$ for Ev3b and Ev4b.
+\end{itemize}
+Here we used $\eb H^*(X) = K^*$, $\eb H^*(X \mid U_1) = L_1^*$, and
+$\eb(H^*(X\mid U_1) - H^*(Y_2 \mid U_1)) = L_2^*$. Each exponent is positive by the choice of
+$\delta$, and $64/(n\delta^2) \to 0$. Hence there is $n_1$ such that for every $n \ge n_1$ and
+every $(m_0, m_1)$ the averaged error probability is at most $\epsilon$. Averaging over the
+messages and choosing a realization of the codebook and selections whose average error does not
+exceed the ensemble average gives, for every $n \ge n_1$, a deterministic code in the sense of
+Definition~\ref{def:ach} with $P_e^{(n)} \le \epsilon$. \hfill$\IEEEQED$
+
+\section{An Upper Bound on the Nair--El~Gamal Region of $W$}\label{sec:conv}
+
+\begin{proposition}\label{prop:conv}
+Every $(R_0, R_1) \in \RNE(W)$ satisfies $\tfrac43 R_0 + R_1 \le 155325/100000$.
+\end{proposition}
+
+The bound holds for auxiliary alphabets of any finite size. Since the set
+$\{(R_0,R_1) : \tfrac43 R_0 + R_1 \le c\}$ is closed, it suffices to prove the bound on each
+$\cR(p)$. We use only~\eqref{eq:ne9} and~\eqref{eq:ne10}.
+
+\subsection{Single-Letter Reduction}
+
+\begin{lemma}[Erasure identity]\label{lem:bec}
+For every random variable $A$ jointly distributed with $X$ such that $A \to X \to Y_1$,
+\begin{equation*}
+H(Y_1, A) = h(e) + e\, H(A) + \eb\, H(A, X), \qquad I(X; Y_1 \mid A) = \eb\, H(X \mid A).
+\end{equation*}
+\end{lemma}
+
+\begin{IEEEproof}
+The erasure indicator is independent of $(A, X)$. When it is $0$, $Y_1 = X$; when it is $1$,
+$Y_1 = \er$. Since the indicator is a function of $Y_1$, expanding $H(Y_1, A)$ over it gives the first
+identity. Subtracting $H(A)$ gives $H(Y_1 \mid A) = h(e) + \eb H(X \mid A)$. The second
+identity follows because $H(Y_1 \mid X, A) = H(Y_1 \mid X) = h(e)$.
+\end{IEEEproof}
+
+\begin{lemma}\label{lem:4q}
+For $q \in [0,1]$, $4q(1-q) \le h(q)$.
+\end{lemma}
+
+\begin{IEEEproof}
+Let $g(q) = h(q) - 4q(1-q)$. Then $g(0) = g(1/2) = g(1) = 0$ and $g$ is symmetric about $1/2$.
+On $(0, 1/2)$, $g''(q) = 8 - 1/(q(1-q)\ln 2)$ changes sign once, from negative to positive.
+Hence there is $c \in (0,1/2)$ such that $g$ is concave on $[0,c]$ and convex on $[c,1/2]$.
+By symmetry $g'(1/2) = 0$, so on $[c,1/2]$ the derivative $g'$ is nondecreasing with final
+value $0$; thus $g$ is nonincreasing there and $g \ge g(1/2) = 0$. On $[0,c]$, $g$ is concave
+with $g(0) = 0$ and $g(c) \ge 0$, so $g \ge 0$.
+\end{IEEEproof}
+
+\begin{lemma}[Per-slice bound]\label{lem:slice}
+Let $(U_2, U_3, X)$ have an arbitrary joint law on finite sets with $X \in \{0,1,2\}$, and let
+$(p_0, p_1, p_2)$ be the law of $X$. Set $Y_2 = \ind\{X=2\}$ and $Y_3 = \ind\{X=1\}$. Then
+\begin{multline*}
+\Psi := \eb\Bigl(H(X) - \tfrac23 h(p_1) - \tfrac23 h(p_2)\Bigr)
+- \tfrac{1}{24}\bigl(H(Y_2 \mid U_2) + H(Y_3 \mid U_3)\bigr)\\
+- \tfrac{17}{48}\, I(U_2; U_3) + \tfrac{591}{1000}(p_1 + p_2) \le \tfrac{7215}{10000}.
+\end{multline*}
+\end{lemma}
+
+\begin{IEEEproof}
+Let $\hat y_2(u_2) = \Prb\{Y_2 = 1 \mid U_2 = u_2\}$, $\hat y_3(u_3) = \Prb\{Y_3 = 1 \mid U_3 =
+u_3\}$, and $\mu = \E[\hat y_2(U_2)\, \hat y_3(U_3)]$. Then $0 \le \mu \le \min\{p_1, p_2\}$.
+
+\emph{Step 1.} For $(y_2, y_3) \in \{(0,0), (1,0), (0,1)\}$, which is the support of
+$(Y_2,Y_3)$, and for $a, b \in [0,1]$, we have $ab \le a(1 - y_2) + b(1 - y_3)$. Check the three
+cases directly: $ab \le a + b$, $ab \le b$, and $ab \le a$. Substitute $a = \hat y_2(U_2)$ and
+$b = \hat y_3(U_3)$ and take expectations. Since $\E[\hat y_2(U_2)(1 - Y_2)] =
+\E[\hat y_2(U_2)(1 - \hat y_2(U_2))]$, Lemma~\ref{lem:4q} gives
+\begin{equation*}
+4\mu \le \E\bigl[h(\hat y_2(U_2))\bigr] + \E\bigl[h(\hat y_3(U_3))\bigr]
+= H(Y_2 \mid U_2) + H(Y_3 \mid U_3).
+\end{equation*}
+
+\emph{Step 2.} Generate binary $Z_2$ and $Z_3$ from $U_2$ and $U_3$, conditionally
+independently, with $\Prb\{Z_2 = 1 \mid U_2\} = \hat y_2(U_2)$ and
+$\Prb\{Z_3 = 1 \mid U_3\} = \hat y_3(U_3)$. Then
+$\Prb\{Z_2 = 1\} = p_2$, $\Prb\{Z_3 = 1\} = p_1$, and $\Prb\{Z_2 = Z_3 = 1\} = \mu$. By data
+processing,
+\begin{equation*}
+I(U_2; U_3) \ge I(Z_2; Z_3) = h(p_1) + h(p_2) - H(p_0 + \mu, p_1 - \mu, p_2 - \mu, \mu).
+\end{equation*}
+
+\emph{Step 3.} We insert Steps~1 and~2 into $\Psi$ and use the identity
+$H(X) = H(p_0,p_1,p_2)$. This gives $\Psi \le G(p_0, p_1, p_2, \mu)$, where
+\begin{multline*}
+G(p_0, p_1, p_2, \mu) = \eb\, H(p_0, p_1, p_2) - \tfrac{47}{48}\bigl(h(p_1) + h(p_2)\bigr)
+- \tfrac{\mu}{6} \\
++ \tfrac{17}{48} H(p_0 + \mu, p_1 - \mu, p_2 - \mu, \mu) + \tfrac{591}{1000}(p_1 + p_2).
+\end{multline*}
+Lemma~\ref{lem:simplex} below shows that $G \le 7215/10000$ on its domain.
+\end{IEEEproof}
+
+\subsection{Two Certified Scalar Bounds}
+
+\begin{lemma}[Simplex certificate]\label{lem:simplex}
+Let $(p_0, p_1, p_2) \in \Delta_3$ and $0 \le \mu \le \min\{p_1, p_2\}$. Then
+\begin{equation*}
+G(p_0, p_1, p_2, \mu) \le \frac{7215}{10000}.
+\end{equation*}
+\end{lemma}
+
+\begin{IEEEproof}
+\emph{Eliminating $\mu$.} Let $a_0, a_1, a_2, q_{00}, q_{01}, q_{10}, q_{11}$ be positive
+integers with $A = a_0 + a_1 + a_2$ and $Q = q_{00} + q_{01} + q_{10} + q_{11}$, and suppose
+\begin{equation}\label{eq:mucond}
+8 + 17 \log \frac{q_{00} q_{11}}{q_{01} q_{10}} \ge 0.
+\end{equation}
+Apply Gibbs' inequality to $(p_0,p_1,p_2)$ against $(a_i/A)$, and to
+$(p_0+\mu, p_1-\mu, p_2-\mu, \mu)$ against $(q_{00}, q_{01}, q_{10}, q_{11})/Q$. The total
+coefficient of $\mu$ becomes $-\tfrac16 - \tfrac{17}{48}\log\frac{q_{00}q_{11}}{q_{01}q_{10}}$,
+which is nonpositive by~\eqref{eq:mucond}. Hence $G(p, \mu) \le U(p)$, where
+\begin{multline*}
+U(p) = -\eb \sum_{i} p_i \log\frac{a_i}{A}
+- \tfrac{17}{48}\Bigl(p_0 \log\frac{q_{00}}{Q} + p_1 \log\frac{q_{01}}{Q}
++ p_2 \log\frac{q_{10}}{Q}\Bigr)\\
+- \tfrac{47}{48}\bigl(h(p_1) + h(p_2)\bigr) + \tfrac{591}{1000}(p_1 + p_2).
+\end{multline*}
+The function $U$ is convex on $\Delta_3$, because $h$ is concave. Therefore its maximum over
+any triangle in $\Delta_3$ is attained at a vertex.
+
+\emph{Covering.} Since $G$ is invariant under exchanging $p_1$ and $p_2$, it suffices to treat the half-simplex $\{p_1 \le p_2\}$. This is the triangle with vertices
+$(1,0,0)$, $(0,0,1)$, and $(0, \tfrac12, \tfrac12)$. We cover it by $273$ triangles, obtained
+by recursive bisection of edges, so that all vertices have dyadic rational coordinates. Each
+triangle is assigned integer parameters $(a, q)$ satisfying~\eqref{eq:mucond}. At each of its
+three vertices we verify $U \le 7215/10000$. The values of $\log$ and $p\log p$ at rational
+arguments are replaced by rigorous rational lower or upper bounds, as appropriate, from a
+truncated $\operatorname{artanh}$ series with a certified remainder. This is a finite
+computation in exact integer arithmetic; the triangles and parameters are listed in the
+supplementary material.
+\end{IEEEproof}
+
+\begin{lemma}\label{lem:t2}
+For $p_1, p_2 \ge 0$ with $p_1 + p_2 \le 1$,
+$\tfrac23\bigl(h(p_1) + h(p_2)\bigr) - \tfrac{591}{1000}(p_1 + p_2) \le 83175/100000$.
+\end{lemma}
+
+\begin{IEEEproof}
+Let $q_0 = 1097/3125$. By Gibbs' inequality,
+$h(p) \le -p \log q_0 - (1-p)\log(1-q_0)$ for $p \in [0,1]$. Therefore the left-hand side is
+at most
+\begin{equation*}
+-\tfrac43 \log(1 - q_0)
++ \Bigl(\tfrac23 \log\tfrac{1 - q_0}{q_0} - \tfrac{591}{1000}\Bigr)(p_1 + p_2).
+\end{equation*}
+Rigorous rational enclosures of $\log(2028/1097)$ and $\log(2028/3125)$ show that the
+coefficient in parentheses is negative, and that $-\tfrac43 \log(1-q_0) \le 83175/100000$
+(its value is about $0.831732$).
+\end{IEEEproof}
+
+\subsection{Proof of Proposition~\ref{prop:conv}}
+
+Fix finite auxiliary alphabets, a joint law $p$, and $(R_0, R_1) \in \cR(p)$ for $W$. Adding
+one third of~\eqref{eq:ne9} and one third of~\eqref{eq:ne10} gives
+\begin{equation}\label{eq:comb}
+\tfrac43 R_0 + R_1 \le \tfrac13\bigl(2 I_2 + 2 I_3 + L_2 + L_3 + L_{23} - 2 I_{23}\bigr).
+\end{equation}
+By Lemma~\ref{lem:bec}, $L_2 = \eb H(X \mid V_2)$, $L_3 = \eb H(X \mid V_3)$, and
+$L_{23} = \eb H(X \mid U_1, U_2, U_3)$. We now use three nonnegative conditional mutual
+informations.
+\begin{enumerate}
+\item From $I(U_2; U_3 \mid U_1, X) \ge 0$:
+$H(X \mid U_1, U_2, U_3) \le H(X \mid V_2) + H(X \mid V_3) - H(X \mid U_1) + I_{23}$.
+\item From $I(X; U_2 \mid U_1, Y_2) \ge 0$, and since $Y_2$ is a function of $X$:
+$H(X \mid V_2) = H(Y_2 \mid V_2) + H(X \mid V_2, Y_2) \le H(Y_2 \mid V_2) + H(X \mid U_1) -
+H(Y_2 \mid U_1)$.
+\item Similarly, from $I(X; U_3 \mid U_1, Y_3) \ge 0$:
+$H(X \mid V_3) \le H(Y_3 \mid V_3) + H(X \mid U_1) - H(Y_3 \mid U_1)$.
+\end{enumerate}
+Substitute these into~\eqref{eq:comb}, using
+$I_2 = H(Y_2) - H(Y_2 \mid V_2)$ and $I_3 = H(Y_3) - H(Y_3 \mid V_3)$. Collecting terms, with
+$\tfrac{2e}{3} = \tfrac{1}{24}$ and $\tfrac{1+e}{3} = \tfrac{17}{48}$, gives
+\begin{multline*}
+\tfrac43 R_0 + R_1 \le \tfrac23\bigl(H(Y_2) + H(Y_3)\bigr)
++ \eb\Bigl(H(X \mid U_1) - \tfrac23 H(Y_2 \mid U_1) - \tfrac23 H(Y_3 \mid U_1)\Bigr)\\
+- \tfrac{1}{24}\bigl(H(Y_2 \mid V_2) + H(Y_3 \mid V_3)\bigr) - \tfrac{17}{48}\, I_{23}.
+\end{multline*}
+Let $(\bar p_0, \bar p_1, \bar p_2)$ be the law of $X$, so that $H(Y_2) = h(\bar p_2)$ and
+$H(Y_3) = h(\bar p_1)$. Every conditional term on the right-hand side is an average over $u_1$
+of the corresponding quantity under the conditional law of $(U_2, U_3, X)$ given
+$U_1 = u_1$. Add and subtract
+\begin{equation*}
+\tfrac{591}{1000}(\bar p_1 + \bar p_2)
+= \sum_{u_1} p(u_1)\, \tfrac{591}{1000}\bigl(p_1(u_1) + p_2(u_1)\bigr),
+\end{equation*}
+where $p_x(u_1) = \Prb\{X = x \mid U_1 = u_1\}$. This gives
+\begin{equation*}
+\tfrac43 R_0 + R_1 \le \Bigl[\tfrac23\bigl(h(\bar p_1) + h(\bar p_2)\bigr)
+- \tfrac{591}{1000}(\bar p_1 + \bar p_2)\Bigr] + \sum_{u_1 : p(u_1) > 0} p(u_1)\,
+\Psi(u_1),
+\end{equation*}
+where $\Psi(u_1)$ is the quantity of Lemma~\ref{lem:slice} evaluated for the conditional law
+given $U_1 = u_1$. By Lemma~\ref{lem:t2}, the bracket is at most $83175/100000$. By
+Lemma~\ref{lem:slice}, each $\Psi(u_1)$ is at most $7215/10000$. Hence
+$\tfrac43 R_0 + R_1 \le 83175/100000 + 72150/100000 = 155325/100000$. This bound holds on
+every $\cR(p)$, hence on their union and on its closure. \hfill$\IEEEQED$
+
+\begin{remark}[Formal verification]\label{rem:lean}
+The complete proof of Theorem~\ref{thm:main} has also been formally verified in the Lean~4
+proof assistant~\cite{deMouraUllrich21}, using the Mathlib library~\cite{Mathlib20}. This
+covers Propositions~\ref{prop:ach}, \ref{prop:finite}, and~\ref{prop:conv},
+Lemmas~\ref{lem:margins}--\ref{lem:t2}, and the operational definitions of
+Section~\ref{sec:prelim}. The verification includes the exact constant-composition
+construction, the uniform tie-breaking encoder, the derandomization step, and the
+$273$-triangle certificate of Lemma~\ref{lem:simplex}, and it relies only on the standard
+axioms of the system. Remarks~\ref{rem:equiv}--\ref{rem:numerics} are not part of the formal
+verification. Supplementary verification code will be made available as an archival artifact
+upon publication.
+\end{remark}
+
+\section{Discussion and Open Problems}\label{sec:conclusion}
+
+We have shown that the Nair--El~Gamal inner bound for the three-receiver broadcast channel with
+two degraded message sets is not the capacity region in general. The witness is an explicit
+channel with a ternary input. The gain comes from a sharper error analysis of the same code
+ensemble, not from a new coding architecture: a wrong product bin rarely selects the
+transmitted satellite codeword, and accounting for this relaxes two of the receiver-$1$
+constraints. The certified gap, $46612/30000 - 155325/100000 > 4.8 \times 10^{-4}$ bits, is
+small. It is nevertheless rigorous, and the numerical evaluations in Remark~\ref{rem:numerics}
+suggest that $\tfrac43 R_0^* + R_1^*$ exceeds the supremum of $\tfrac43 R_0 + R_1$ over
+$\RNE(W)$ by at least about $3 \times 10^{-3}$ bits. Several questions remain.
+
+\begin{openproblem}[General collision-discounted region]
+In Remark~\ref{rem:mechanism}, replace the receiver-$1$ requirements of~\cite{NairElGamal09}
+for the events ``$m_0, s_2$ correct, $s_3$ wrong'' and ``$m_0, s_3$ correct, $s_2$ wrong'' by
+their collision-discounted versions. Fourier--Motzkin elimination then suggests the region
+obtained from $\cR(p)$ by deleting the constraint $R_1 \le L_2 + L_3$ and
+constraint~\eqref{eq:ne10}. Is this region achievable for every 3-DMBC and every $p$? This
+would require extending Proposition~\ref{prop:finite} to noisy channels, to a third
+superposition layer, and to binning rates at or above $I_{23}$.
+\end{openproblem}
+
+\begin{openproblem}[Capacity of $W$]
+Determine $\cC(W)$, or at least $\max\{\tfrac43 R_0 + R_1 : (R_0,R_1) \in \cC(W)\}$. The
+outer bound of~\cite[Proposition~6]{NairElGamal09} is a natural starting point.
+\end{openproblem}
+
+\begin{openproblem}[Relation to other schemes]
+Does the block-Markov region of~\cite{BidokhtiPrabhakaranDiggavi16}, or the general
+groupcasting regions of~\cite{SalmanVaranasi18, RomeroVaranasi20}, contain
+$(R_0^*, R_1^*)$ for $W$? More broadly, what is the optimal rate region of the
+Nair--El~Gamal random code ensemble under optimal decoding, in the sense
+of~\cite{BandemerElGamalKim15, SenLimKim20}?
+\end{openproblem}
+
+\section*{Acknowledgment}
+This manuscript was drafted and checked with AI assistance. Independent human author
+verification of all proofs and of the supplementary verification code, together with
+approval of the final author list, is required prior to journal submission.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}
