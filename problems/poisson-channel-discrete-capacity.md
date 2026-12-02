@@ -53,6 +53,15 @@ In 1990, Shamai adapted J. G. Smith's KKT/identity-theorem framework to prove th
   polynomially sublinear upper bound remains open.
   [Proof](https://github.com/gokhanmergen/information-theory-problems/tree/main/attempts/poisson-channel-discrete-capacity).
 
+- **Sharp near-capacity support (2026-12-02, proof awaiting independent review).**
+  For every fixed dark current and $0<s\le1$, a grid equally spaced in
+  $2\sqrt{x+\lambda_0}$ attains capacity within $O(L^{-s})$ nats,
+  where $L=2\sqrt{A+\lambda_0}$. Its support size is
+  $(\sqrt{s}/(\sqrt{2}\,\pi)+o(1))\sqrt{A\ln A}$, and every finite input
+  family with a gap of that order has at least the same leading
+  coefficient. The proof also characterizes slower vanishing gap
+  scales. [Proof](https://github.com/gokhanmergen/information-theory-problems/blob/main/attempts/poisson-channel-discrete-capacity/2026-12-02-codex-near-capacity-grid.md).
+
 ## References
 
 - S. Shamai (Shitz), "Capacity of a pulse amplitude modulated direct detection photon channel," *IEE Proc. I — Commun., Speech and Vision*, 137(6):424–430, 1990.
