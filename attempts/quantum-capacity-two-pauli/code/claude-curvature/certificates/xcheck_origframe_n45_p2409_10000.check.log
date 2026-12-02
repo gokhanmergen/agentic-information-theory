@@ -1,0 +1,48 @@
+k=22 m= 1 d_k=343059613650  done
+k=21 m= 3 d_k=603784920024  done
+k=20 m= 5 d_k=731508653106  done
+k=19 m= 7 d_k=722477682080  done
+k=18 m= 9 d_k=612815891050  done
+k=17 m=11 d_k=456442180920  done
+k=16 m=13 d_k=301758997386  done
+k=15 m=15 d_k=177996090624  done
+k=14 m=17 d_k=93865125915  done
+k=13 m=19 d_k=44246187300  done
+k=12 m=21 d_k=18609425835  done
+k=11 m=23 d_k=6960408624  done
+k=10 m=25 d_k=2304024151  done
+k= 9 m=27 d_k=670609940  done
+k= 8 m=29 d_k=170173575  done
+k= 7 m=31 d_k=37234560  done
+k= 6 m=33 d_k=6923301  done
+k= 5 m=35 d_k=1072764  done
+k= 4 m=37 d_k=134805  done
+k= 3 m=39 d_k=13200  done
+k= 2 m=41 d_k=945  done
+k= 1 m=43 d_k=44  done
+k= 0 m=45 d_k=1  done
+n=45  p=2409/10000 = 0.2409
+exact trace check: sum_k d_k Tr B_k == 1  OK
+S(B)  in [29.39586103158728473799222, 29.39586103158728473799222]
+S(RB) in [29.39585753947482802482444, 29.39585753947482802482444]
+I_c   in [3.4921124567131677737e-6, 3.4921124567131677737e-6]  bits
+certified lower bound I_c >= 3.49211245671316777374316653564e-6;  enclosure width 2.89e-73
+CERTIFIED POSITIVE
+      131.85 real       123.09 user         1.12 sys
+           660914176  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               93874  page reclaims
+                 520  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   6  voluntary context switches
+              135924  involuntary context switches
+       1661922231733  instructions retired
+        396201785750  cycles elapsed
+           652592040  peak memory footprint

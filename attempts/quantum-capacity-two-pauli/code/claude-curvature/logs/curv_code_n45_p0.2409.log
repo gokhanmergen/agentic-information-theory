@@ -1,0 +1,6 @@
+n=45 p=0.2409 rho eigenvalues [0.40302159 0.59697841]
+  stored state sits at r = 0.193957; I_c there = +3.492112e-06 bits
+  r=+0.000  I_c=-1.735574e-05 bits  DeltaJ_n(r)=+2.359225e-03
+  r=+0.200  I_c=+3.558963e-06 bits  DeltaJ_n(r)=+2.773476e-03
+  r=+0.500  I_c=-3.808500e-05 bits  DeltaJ_n(r)=+2.005353e-03
+  r=+0.900  I_c=-1.267366e-04 bits  DeltaJ_n(r)=-2.386758e-02

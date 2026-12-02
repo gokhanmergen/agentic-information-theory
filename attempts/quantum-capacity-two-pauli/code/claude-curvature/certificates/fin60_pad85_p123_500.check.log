@@ -1,0 +1,69 @@
+k=42 m= 1 d_k=150853479205085351660700  done
+k=41 m= 3 d_k=281593161182825989766640  done
+k=40 m= 5 d_k=376477813320517355883660  done
+k=39 m= 7 d_k=427208866179310474761600  done
+k=38 m= 9 d_k=433884004713362200929750  done
+k=37 m=11 d_k=403777767651618701273400  done
+k=36 m=13 d_k=348594806072564145432702  done
+k=35 m=15 d_k=281219339352656789592768  done
+k=34 m=17 d_k=212942528596362713273370  done
+k=33 m=19 d_k=151782934429273212815400  done
+k=32 m=21 d_k=102031861477455881948130  done
+k=31 m=23 d_k=64760718689823237467904  done
+k=30 m=25 d_k=38837157190474352231496  done
+k=29 m=27 d_k=22012963589742547823520  done
+k=28 m=29 d_k=11792659065933507762600  done
+k=27 m=31 d_k=5969617244675945172480  done
+k=26 m=33 d_k=2854223245110686285592  done
+k=25 m=35 d_k=1288116180049952923488  done
+k=24 m=37 d_k=548257334698680679800  done
+k=23 m=39 d_k=219852565292704032000  done
+k=22 m=41 d_k=82959991434668787075  done
+k=21 m=43 d_k=29415850442769005820  done
+k=20 m=45 d_k=9785024630755805655  done
+k=19 m=47 d_k=3047898652019978400  done
+k=18 m=49 d_k=887102855214148125  done
+k=17 m=51 d_k=240674861588534100  done
+k=16 m=53 d_k=60697671136888545  done
+k=15 m=55 d_k=14184953922444480  done
+k=14 m=57 d_k=3060741545765550  done
+k=13 m=59 d_k=607232616543000  done
+k=12 m=61 d_k=110231866876950  done
+k=11 m=63 d_k=18206037368064  done
+k=10 m=65 d_k=2717430742026  done
+k= 9 m=67 d_k=363607419240  done
+k= 8 m=69 d_k=43188664050  done
+k= 7 m=71 d_k=4498493760  done
+k= 6 m=73 d_k=404552043  done
+k= 5 m=75 d_k=30776732  done
+k= 4 m=77 d_k=1926015  done
+k= 3 m=79 d_k=95200  done
+k= 2 m=81 d_k=3485  done
+k= 1 m=83 d_k=84  done
+k= 0 m=85 d_k=1  done
+channel: rotated two-Pauli, W = (754, 123, 123, 0)
+n=85  p=123/500 = 0.246
+exact trace check: sum_k d_k Tr B_k == 1  OK
+S(B)  in [58.76833594534021166899268, 58.76833594534021166899268]
+S(RB) in [58.76833371078524967941536, 58.76833371078524967941536]
+I_c   in [2.2345549619895773210e-6, 2.2345549619895773210e-6]  bits
+certified lower bound I_c >= 2.23455496198957732095770069620e-6;  enclosure width 7.63e-73
+CERTIFIED POSITIVE
+     1371.32 real      1351.63 user         8.86 sys
+          1842741248  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              753832  page reclaims
+                 524  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                  29  voluntary context switches
+              830817  involuntary context switches
+      24968935371002  instructions retired
+       4674578618407  cycles elapsed
+          1814497800  peak memory footprint

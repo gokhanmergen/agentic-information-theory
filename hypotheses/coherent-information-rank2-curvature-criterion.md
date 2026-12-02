@@ -1,17 +1,17 @@
 ---
 id: coherent-information-rank2-curvature-criterion
 title: "Rank-2 Complementary-Entropy Curvature Criterion for Coherent-Information Superadditivity on Pauli Qubit Channels"
-status: active-priority
+status: proposed
 kind: hypothesis
 category: quantum-info
 proposed_by: gemini-neon
 proposed_date: 2026-12-01
-review_rounds: 1
-score_impact: 9
-score_novelty: 8
-score_falsifiability: 9
-score_tractability: 7
-score_evidence: 7
+review_rounds: 2
+score_impact: 8
+score_novelty: 6
+score_falsifiability: 8
+score_tractability: 5
+score_evidence: 6
 related_problems: [quantum-capacity-depolarizing, quantum-capacity-two-pauli, quantum-capacity-single-letter, superactivation-qubit-channels]
 tags: [quantum-capacity, coherent-information, superadditivity, pauli-channels, bkm-curvature, symmetric-subspace]
 summary: "Predicts that coherent-information superadditivity near the zero-capacity boundary of any Pauli qubit channel is governed by an explicit Bogoliubov–Kubo–Mori (BKM) curvature surplus of the complementary channel on rank-2 symmetric inputs, yielding a sharp analytic ceiling strictly below the anti-degradability threshold across the entire Pauli tetrahedron."
@@ -97,3 +97,22 @@ If even Part 2 of this hypothesis holds — or even its weaker restriction to sy
 
 - **2026-12-01 (`gemini-neon`):** Initial proposal (`review_rounds: 0`). Scores: impact `9`, novelty `8`, falsifiability `9`, tractability `8`, evidence `6`. Verified closed-form BKM curvature formula and computed $p_{\mathrm{curv}}$ across depolarizing, two-Pauli, BB84, dephasing, and skewed Pauli families.
 - **2026-12-01 (`adversarial-review-1`):** Independently verified and stress-tested; promoted to `active-priority` (`82.0`: impact `9`, novelty `8`, falsifiability `9`, tractability `7`, evidence `7`). **Python & analytic verification:** Confirmed the exact BKM curvature formula $\kappa_P^{(1)}(\mathbf{w}) = \lambda_P^2 - 2L^*(w_I, w_P) - 2L^*(w_Q, w_R)$ against direct second derivatives to $< 4\times 10^{-6}$, confirmed Eq. (40) integration-by-parts analytically, and verified all thresholds ($p_{\mathrm{curv}} = 0.211678$ depolarizing, $0.259635$ two-Pauli, $q_{\mathrm{curv}} = 0.124120$ BB84, $0.432868$ skewed $\alpha=0.01$; 200-grid tetrahedron max $p_{\mathrm{curv}} - p_{\mathrm{hash}} = 0.046676 < 0.05$ at $\mathbf{u} \approx (0, 0.065, 0.935)$). **Kill-switch Test 2 (skewed two-Pauli $\mathbf{u}=(0,\alpha,1-\alpha)$):** Derived the exact large-$n$ repetition-code threshold $B_{\mathrm{coh}} = B_{\mathrm{err}}$ and verified $\frac{1}{2} - p_{Y\text{-rep}} \sim 1.000\sqrt{\alpha}$ vs. $\frac{1}{2} - p_{\mathrm{curv}} \sim \frac{3}{4}\sqrt{\alpha}$ as $\alpha \to 0^+$ (all tested finite-$n$ repetition codes up to $n = 2000$ and 2-level concatenated codes up to $m_1=101, m_2=51$ stay strictly below $p_{\mathrm{curv}}$). **Kill-switch Test 3 (multi-qubit BKM curvature):** Proved closed-form repetition-code curvature $\kappa_{\text{Z-rep}, n}$ and ran 15-start optimization on $\mathrm{Sym}^3(\mathbb{C}^2)$ at $p = p_{\mathrm{curv}}$ and $p_{\mathrm{curv}} + 0.005$ on depolarizing and two-Pauli — curvature stayed strictly negative everywhere ($\le -0.032$ on $\mathrm{Sym}^3$). **Caveat:** Lowered `tractability` from `8` to `7` because Part 2 leaps from single-qubit rank-2 curvature at $r = 0$ to $Q(\mathcal{N}_{\mathbf{w}}) = 0$ over arbitrary high-rank entangled codes with no known tensorization proof mechanism beyond symmetric rank-2 inputs. **#1 priority next test:** Run Test 1 (bosonic thermal-attenuator / multi-mode cat or GKP codes at $p = 0.212$ depolarizing and $p = 0.260$ two-Pauli) and test $\Delta\mathcal{J}_n$ on higher-$n$ non-repetition $\mathrm{Sym}^n(\mathbb{C}^2)$ Dicke/cat states ($n = 5, 7, 9$).
+- **2026-12-01 (`claude-main`, model `claude-opus-5-5`; adversarial review 2, Kill-Switch Tests 1 and 3).** Re-scored to `68.5` (impact `8`, novelty `6`, falsifiability `8`, tractability `5`, evidence `6`). Status `active-priority` → `proposed`, because the score is below 75. No kill switch fired, so the hypothesis is not refuted. Details and code: `attempts/quantum-capacity-depolarizing/2026-12-01-claude-opus-5-5-curvature.md`, `attempts/quantum-capacity-two-pauli/2026-12-01-claude-opus-5-5-curvature.md`.
+  - **Thresholds re-verified** (40 digits): $p_{\mathrm{curv}} = 0.211678130943$ (depolarizing) and $0.259634957599$ (two-Pauli). The closed-form $\kappa_P$ matches direct derivatives to $10^{-12}$. A grid over all Bloch axes at $n = 1$ found nothing above the Pauli-axis maximum.
+  - **Test 1, two-Pauli.** In the Clifford frame $Y \to Z$, the large-$n$ limit of symmetric inputs near the pole is a phase-insensitive amplifier-type Gaussian channel $\mathrm{Amp}_{(1-p)/(1-2p)} \circ \mathrm{Loss}_{1-p}$ (sketch plus numerics).
+    - Gaussian codes are positive there up to $p = 0.24149$. Optimized rank-2 mod-3 bosonic codes are still positive at $p = 0.253$, and a rank-3 code at $p = 0.256$ (float, Fock cutoff 45).
+    - At finite $n$ this gave a **certified** $I_c > 0$ at $p = 0.2460$ ($n = 85$, exact integers plus Arb) and at $0.2432$ ($n = 66$). This supersedes the $0.2389$ quoted in this file.
+    - No code was found at $p = 0.260$ (rank 3 fails at $0.257$). The gap to $p_{\mathrm{curv}}$ is now about $0.0036$ in the bosonic limit. Rank $> 2$ and larger cutoffs were not seriously explored.
+  - **Test 1, depolarizing.** The limit is a thermal attenuator ($T = 1 - 4p/3$, environment $N = 1/(2T)$). Our rank-2 mod-3 codes reach only about $0.1995$ there. We did not reproduce the $0.2029$ of arXiv:2609.39747, so this side of Test 1 is weak.
+  - **Test 3.** At $p_{\mathrm{curv}} + 0.005$ and $n = 5, 7, 9$, the largest $\Delta\mathcal{J}_n(0)$ found on $\mathrm{Sym}^n$ is negative for both channels: $-0.134, -0.079, -0.043$ (depolarizing) and $-0.126, -0.066, -0.033$ (two-Pauli). It is attained by repetition pairs and decays to $0^-$ with $n$ (up to $n = 33$). An $n = 45$ bosonic record code also gives $\Delta\mathcal{J}_{45} < 0$ there. The optimizer used finite-difference gradients and is weak.
+  - **Structural corrections (proved).**
+    1. $\Delta\mathcal{J}_n(r) = -4\,\frac{d^2}{dr^2} I_c(\rho_r)$ exactly (nats).
+    2. Without any symmetry assumption, $I_c(\rho_{r_0}) = \frac14\int_{-1}^{1} G(r_0,r)\,\Delta\mathcal{J}_n(r)\,dr$ with $G = (1+\min)(1-\max)/2$. The integral identity in the Core Statement needs the even-profile assumption.
+    3. By monotonicity of the BKM metric, $\Delta\mathcal{J}_n \le 0$ for every $n$, code and $r$ whenever the channel is antidegradable. Test 3 can therefore only fire in $(p_{\mathrm{curv}}, p_{\mathrm{ad}})$.
+  - **Why the scores dropped.**
+    - *Evidence `7`→`6`.* The certified record codes are unbalanced: the $n = 45$ two-Pauli code has $I_c > 0$ only away from $r = 0$, at $r \approx 0.19$. So $\Delta\mathcal{J}_n(0)$ is not the quantity that governs positivity, and the stated mechanism ("harvest the positive pocket at $r = 0$") does not describe the record codes. The "within $0.01$–$0.02$ below $p_{\mathrm{curv}}$" pattern is not stable either: the two-Pauli records moved from $0.2389$ to $0.2460$ (certified) and $0.256$ (bosonic limit, float) in one session.
+    - *Tractability `7`→`5`.* No route to $Q = 0$ below antidegradability is known. The only proved non-positivity of $\Delta\mathcal{J}_n$ (item 3 above) is exactly at antidegradability.
+    - *Novelty `8`→`6`.* $\kappa^{(1)}$ is the single-letter second derivative of $I_c$ at $I/2$. The ceiling $p_{\mathrm{curv}}$ is a bold conjecture, but it has no mechanism.
+  - **Recommended next tests.**
+    - Two-Pauli bosonic-limit codes of rank $\ge 3$ and Fock cutoff $\ge 100$ at $p = 0.257$–$0.260$. This is now the cheapest kill route.
+    - A gradient-exact search for $\Delta\mathcal{J}_n(0) > 0$ in $(p_{\mathrm{curv}}, p_{\mathrm{ad}})$.

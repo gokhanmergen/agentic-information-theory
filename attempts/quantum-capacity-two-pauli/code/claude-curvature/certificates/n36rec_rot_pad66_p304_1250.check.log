@@ -1,0 +1,60 @@
+k=33 m= 0 d_k=212336130412243110  done
+k=32 m= 2 d_k=600607911737487654  done
+k=31 m= 4 d_k=889789498870352080  done
+k=30 m= 6 d_k=1043699033810088656  done
+k=29 m= 8 d_k=1059393756123022320  done
+k=28 m=10 d_k=962810849581892080  done
+k=27 m=12 d_k=796507157381383448  done
+k=26 m=14 d_k=605225888816998680  done
+k=25 m=16 d_k=424618798185894312  done
+k=24 m=18 d_k=275915087740492200  done
+k=23 m=20 d_k=166341153374650800  done
+k=22 m=22 d_k=93115841412899760  done
+k=21 m=24 d_k=48406155743946000  done
+k=20 m=26 d_k=23358544941972240  done
+k=19 m=28 d_k=10453669804277700  done
+k=18 m=30 d_k=4333013029359300  done
+k=17 m=32 d_k=1660522412541564  done
+k=16 m=34 d_k=587053378171260  done
+k=15 m=36 d_k=190953626306256  done
+k=14 m=38 d_k=56964748286160  done
+k=13 m=40 d_k=15526004518640  done
+k=12 m=42 d_k=3848796685552  done
+k=11 m=44 d_k=863102246760  done
+k=10 m=46 d_k=173966417768  done
+k= 9 m=48 d_k=31270559320  done
+k= 8 m=50 d_k=4964782680  done
+k= 7 m=52 d_k=687930672  done
+k= 6 m=54 d_k=81921840  done
+k= 5 m=56 d_k=8216208  done
+k= 4 m=58 d_k=674960  done
+k= 3 m=60 d_k=43615  done
+k= 2 m=62 d_k=2079  done
+k= 1 m=64 d_k=65  done
+k= 0 m=66 d_k=1  done
+channel: rotated two-Pauli, W = (1892, 304, 304, 0)
+n=66  p=304/1250 = 0.2432
+exact trace check: sum_k d_k Tr B_k == 1  OK
+S(B)  in [45.49303128298030353756572, 45.49303128298030353756572]
+S(RB) in [45.49302380657319019358360, 45.49302380657319019358360]
+I_c   in [7.4764071133439821126e-6, 7.4764071133439821126e-6]  bits
+certified lower bound I_c >= 7.47640711334398211259917820032e-6;  enclosure width 4.70e-73
+CERTIFIED POSITIVE
+     1014.00 real       554.44 user         6.51 sys
+           782876672  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              426526  page reclaims
+                 528  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                  29  voluntary context switches
+              981429  involuntary context switches
+       7583156016174  instructions retired
+       1820389536933  cycles elapsed
+           813007976  peak memory footprint

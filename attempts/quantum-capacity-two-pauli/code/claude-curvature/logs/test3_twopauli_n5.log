@@ -1,0 +1,30 @@
+channel twopauli  n=5  p=0.26464  weights=(0.73536, 0.13232, 0.0, 0.13232)
+  Dicke 0,n (Z-rep)                             DeltaJ_n(0) = -1.255920e-01   I_c(rho_0) = -5.034354e-02 bits
+  cat +/- (GHZ)                                 DeltaJ_n(0) = -1.688210e-01   I_c(rho_0) = -5.034354e-02 bits
+  X-rep |+..+>,|-..->                           DeltaJ_n(0) = -1.255919e-01   I_c(rho_0) = -5.034354e-02 bits
+  Y-rep                                         DeltaJ_n(0) = -6.154131e-01   I_c(rho_0) = -2.185219e-01 bits
+  Dicke 0,1                                     DeltaJ_n(0) = -7.915290e-01   I_c(rho_0) = -2.262418e-01 bits
+  Dicke mid                                     DeltaJ_n(0) = -5.907732e-01   I_c(rho_0) = -1.769101e-01 bits
+  mod-2 parity cat (even/odd Dicke, binomial)   DeltaJ_n(0) = -1.688210e-01   I_c(rho_0) = -5.034354e-02 bits
+  start  0: max DeltaJ_n(0) found = -1.256028e-01  I_c(rho_0) = -5.0346e-02
+  start  1: max DeltaJ_n(0) found = -1.688264e-01  I_c(rho_0) = -5.0345e-02
+  start  2: max DeltaJ_n(0) found = -1.255989e-01  I_c(rho_0) = -5.0345e-02
+  start  3: max DeltaJ_n(0) found = -6.154155e-01  I_c(rho_0) = -2.1852e-01
+  start  4: max DeltaJ_n(0) found = -1.266087e-01  I_c(rho_0) = -5.0647e-02
+  start  5: max DeltaJ_n(0) found = -1.694677e-01  I_c(rho_0) = -5.0502e-02
+  start  6: max DeltaJ_n(0) found = -1.688370e-01  I_c(rho_0) = -5.0348e-02
+  start  7: max DeltaJ_n(0) found = -1.330624e-01  I_c(rho_0) = -5.2585e-02
+  start  8: max DeltaJ_n(0) found = -1.371095e-01  I_c(rho_0) = -5.2853e-02
+  start  9: max DeltaJ_n(0) found = -1.273144e-01  I_c(rho_0) = -5.0829e-02
+  start 10: max DeltaJ_n(0) found = -1.480938e-01  I_c(rho_0) = -5.2860e-02
+  start 11: max DeltaJ_n(0) found = -1.269988e-01  I_c(rho_0) = -5.0766e-02
+  start 12: max DeltaJ_n(0) found = -1.349046e-01  I_c(rho_0) = -5.2153e-02
+  start 13: max DeltaJ_n(0) found = -1.305839e-01  I_c(rho_0) = -5.1491e-02
+  start 14: max DeltaJ_n(0) found = -1.577719e-01  I_c(rho_0) = -6.0663e-02
+  start 15: max DeltaJ_n(0) found = -1.366860e-01  I_c(rho_0) = -5.3360e-02
+  start 16: max DeltaJ_n(0) found = -1.486602e-01  I_c(rho_0) = -5.2231e-02
+  start 17: max DeltaJ_n(0) found = -1.375758e-01  I_c(rho_0) = -5.3124e-02
+  start 18: max DeltaJ_n(0) found = -1.485448e-01  I_c(rho_0) = -5.1595e-02
+BEST DeltaJ_n(0) = -1.25598912e-01   (h=5e-4 recheck: -1.25598941e-01)
+  |psi0|^2 by Dicke index: [0.0311 0.1566 0.3116 0.3127 0.1565 0.0315]
+  |psi1|^2 by Dicke index: [0.0316 0.1568 0.3138 0.3112 0.1554 0.0312]
