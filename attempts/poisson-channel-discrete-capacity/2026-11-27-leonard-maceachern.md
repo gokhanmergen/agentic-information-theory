@@ -47,6 +47,8 @@ Wang, Barletta and Dytso prove the wrapped-mixture obstruction for finitely supp
 
 ## Verification
 
+The square-peak lower bound is formalized as `InfoTheory.Known.Certificates.PoissonSupport.eventually_optimizer_support_gt` in [PoissonSupport.lean](../../lean/InfoTheory/Known/Certificates/PoissonSupport.lean). It uses the current catalogue definitions of `dtpcDiscreteMI` and `dtpcCapacity`.
+
 The theorem in `PoissonChannelDiscreteCapacity.lean` named `InfoTheory.Solutions.PoissonChannelDiscreteCapacity.disproof` proves the negation of the original catalogue statement at revision 36fb580. Its companion theorems `eventually_optimizer_support_gt` and `rootReference_capacity_gap_tendsto_zero` give the eventual support bound and the reference capacity gap. [Lean source](https://doi.org/10.5281/zenodo.24618297)
 
 The catalogue checker at revision `36fb580be8e2d1f941e799bd0fb7614e5e044b97` returned
