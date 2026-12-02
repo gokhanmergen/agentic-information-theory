@@ -1,4 +1,4 @@
-import InfoTheory.PaperProofs.MutualInformationSharpContinuitySupport.Binary
+import InfoTheory.PaperProofs.MutualInformationSharpContinuitySupport.Sharpness
 
 /-!
 # Lean proofs for "Sharp Continuity Phenomena for Classical and Quantum Mutual Information"
@@ -19,8 +19,13 @@ definitions (`ProbDist`, `tvDistance`, `binaryEntropy`, `log2`, `mutualInfo`,
 | Thm 2(1), eq. (general-upper-combined), CMI and MI | `theorem2_cmi_combined`, `theorem2_mi_combined` |
 | Thm 2(1), closed form for `ε ≤ 1 - 1/d` | `theorem2_combined_closed_form` |
 | Thm 3, eq. (binary-mi-upper) | `theorem3_upper` |
+| Thm 1, sharpness of (equal-marginal-exact) and (equal-marginal) | `theorem1_sharp_exact`, `theorem1_sharp` |
+| Thm 2(2), eq. (classical-block) | `theorem2_block` |
+| Thm 2(3), eq. (binary-cmi-lower), first line, and the value `1` at `ε = 1/3` | `theorem2_binary_cmi`, `theorem2_binary_cmi_third` |
+| Thm 3, eq. (binary-family-val) | `theorem3_family` |
 
-The sharpness / lower-bound constructions, Theorem 4, Proposition 1, Lemma 1 and
+The asymptotic expansions (eqs. (binary-expansion), second line of (binary-cmi-lower),
+`O(ε/√d)`), Corollary 1, Theorem 4, Proposition 1, Lemma 1 and
 Theorem 5 are not formalized here; see the coverage report in
 `attempts/conditional-entropy-sharp-continuity/`.
 
@@ -125,6 +130,53 @@ theorem theorem3_upper {α β : Type*} [Fintype α] [Fintype β] (P Q : ProbDist
     |mutualInfo P - mutualInfo Q| ≤ min 1 (binaryEntropy ε + ε) :=
   binary_mi P Q hd hε hε1
 
+/-- **Theorem 1, sharpness of eq. (equal-marginal-exact)**: for `d ≥ 2`, `δ ∈ [0,1]`, there are
+`P, Q` on `[d] × [d]` with `P_X = Q_X`, `P_Y = Q_Y`, `TV(P,Q) = δ` and
+`I_P - I_Q = h(δ) + δ log₂(d - 1)` (trivial `Z`). -/
+theorem theorem1_sharp_exact {d : ℕ} (hd : 2 ≤ d) {δ : ℝ} (h0 : 0 ≤ δ) (h1 : δ ≤ 1) :
+    ∃ P Q : ProbDist (Fin d × Fin d), P.fst = Q.fst ∧ P.snd = Q.snd ∧ tvDistance P Q = δ ∧
+      mutualInfo P - mutualInfo Q = binaryEntropy δ + δ * log2 ((d : ℝ) - 1) :=
+  theorem1_sharp_exact_mi hd h0 h1
+
+/-- **Theorem 1, sharpness of eq. (equal-marginal)** for every `ε ∈ [0,1]`. -/
+theorem theorem1_sharp {d : ℕ} (hd : 2 ≤ d) {ε : ℝ} (h0 : 0 ≤ ε) (h1 : ε ≤ 1) :
+    ∃ P Q : ProbDist (Fin d × Fin d), P.fst = Q.fst ∧ P.snd = Q.snd ∧ tvDistance P Q ≤ ε ∧
+      mutualInfo P - mutualInfo Q = phi d ε :=
+  theorem1_sharp_mi hd h0 h1
+
+/-- **Theorem 2(2), eq. (classical-block)**: for `2 ≤ k ≤ d - 1` (`m = d - k ≥ 1`) and
+`ε ∈ [0,1]`, there are `P, Q` on a `d × d` alphabet (`d = k + m`) with `TV(P,Q) = ε` and
+`I_P - I_Q = 2h(ε) + ε log₂((k-1)(d-k)/k)`. -/
+theorem theorem2_block {k m : ℕ} (hk : 2 ≤ k) (hm : 1 ≤ m) {ε : ℝ} (h0 : 0 ≤ ε) (h1 : ε ≤ 1) :
+    ∃ P Q : ProbDist ((Fin k ⊕ Fin m) × (Fin k ⊕ Fin m)),
+      Fintype.card (Fin k ⊕ Fin m) = k + m ∧ tvDistance P Q = ε ∧
+      mutualInfo P - mutualInfo Q = 2 * binaryEntropy ε + ε * log2 (((k : ℝ) - 1) * m / k) :=
+  ⟨_, _, by simp, (block_lower hk hm h0 h1).1, (block_lower hk hm h0 h1).2⟩
+
+/-- **Theorem 2(3), eq. (binary-cmi-lower)** (exact identity; asymptotic expansion not
+formalized): for `ε ∈ [0,1]` (paper: `[0, 1/3]`) there are `P, Q` on `{0,1}³` with
+`TV(P,Q) = ε` and `I(X;Y|Z)_P - I(X;Y|Z)_Q = (1+ε) h(2ε/(1+ε)) - ε`. -/
+theorem theorem2_binary_cmi {ε : ℝ} (h0 : 0 ≤ ε) (h1 : ε ≤ 1) :
+    ∃ P Q : ProbDist (Fin 2 × Fin 2 × Fin 2), tvDistance P Q = ε ∧
+      condMutualInfo P - condMutualInfo Q = (1 + ε) * binaryEntropy (2 * ε / (1 + ε)) - ε :=
+  ⟨_, _, binary_cmi_example h0 h1⟩
+
+/-- The binary CMI lower bound equals one bit at `ε = 1/3`. -/
+theorem theorem2_binary_cmi_third :
+    (1 + 1 / 3 : ℝ) * binaryEntropy (2 * (1 / 3) / (1 + 1 / 3)) - 1 / 3 = 1 :=
+  binary_cmi_example_third
+
+/-- **Theorem 3, eq. (binary-family-val)**: for `0 < ε ≤ p ≤ 1` (paper: `ε ≤ √2 - 1`), the
+`2 × 2` pair `P = diag(1-p, p)`, `Q = [[1-p, ε/2], [ε/2, p-ε]]` has `TV = ε` and
+`I_P - I_Q = 2(h(p) - h(p - ε/2)) + p h(ε/p) + ε`. -/
+theorem theorem3_family {ε p : ℝ} (hε : 0 < ε) (hεp : ε ≤ p) (hp : p ≤ 1) :
+    ∃ P Q : ProbDist (Fin 2 × Fin 2),
+      (∀ q, P.pmf q = tab2 (1 - p) 0 0 p q) ∧ (∀ q, Q.pmf q = tab2 (1 - p) (ε / 2) (ε / 2) (p - ε) q) ∧
+      tvDistance P Q = ε ∧
+      mutualInfo P - mutualInfo Q =
+        2 * (binaryEntropy p - binaryEntropy (p - ε / 2)) + p * binaryEntropy (ε / p) + ε :=
+  ⟨_, _, fun _ => rfl, fun _ => rfl, (binary_family hε hεp hp).1, (binary_family hε hεp hp).2⟩
+
 end InfoTheory.PaperProofs.MutualInformationSharpContinuity
 
 -- Fail the build if any headline result depends on a non-standard axiom.
@@ -139,7 +191,13 @@ run_cmd do
       ``InfoTheory.PaperProofs.MutualInformationSharpContinuity.theorem2_cmi_combined,
       ``InfoTheory.PaperProofs.MutualInformationSharpContinuity.theorem2_mi_combined,
       ``InfoTheory.PaperProofs.MutualInformationSharpContinuity.theorem2_combined_closed_form,
-      ``InfoTheory.PaperProofs.MutualInformationSharpContinuity.theorem3_upper] do
+      ``InfoTheory.PaperProofs.MutualInformationSharpContinuity.theorem3_upper,
+      ``InfoTheory.PaperProofs.MutualInformationSharpContinuity.theorem1_sharp_exact,
+      ``InfoTheory.PaperProofs.MutualInformationSharpContinuity.theorem1_sharp,
+      ``InfoTheory.PaperProofs.MutualInformationSharpContinuity.theorem2_block,
+      ``InfoTheory.PaperProofs.MutualInformationSharpContinuity.theorem2_binary_cmi,
+      ``InfoTheory.PaperProofs.MutualInformationSharpContinuity.theorem2_binary_cmi_third,
+      ``InfoTheory.PaperProofs.MutualInformationSharpContinuity.theorem3_family] do
     let axioms ← Lean.collectAxioms result
     let extra := axioms.filter fun ax => !#[``propext, ``Classical.choice, ``Quot.sound].contains ax
     unless extra.isEmpty do

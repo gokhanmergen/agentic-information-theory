@@ -15,7 +15,9 @@ and Quantum Mutual Information"). The paper's upper bounds in Theorem 1 (equal o
 and Theorem 2(1) (general bound and combined bound) are now formal theorems about the Core
 definitions. So is the external ingredient the paper cites, the Alhejji–Smith sharp classical
 conditional-entropy bound [AS20], with a short self-contained proof, and Theorem 3's binary
-MI upper bound `min(1, h(ε)+ε)`. The sharpness and lower-bound constructions, Corollary 1, Lemma 1, Theorem 4, Proposition 1 and the
+MI upper bound `min(1, h(ε)+ε)`. The explicit constructions are formalized as well: Theorem 1
+sharpness, the Theorem 2(2) block family, the Theorem 2(3) binary CMI example and the Theorem 3
+family, each as exact identities. Not formalized: the asymptotic expansions, Corollary 1, Lemma 1, Theorem 4, Proposition 1 and the
 quantum Theorem 5 are **not** formalized yet; the table below records this exactly.
 
 No paper statement was found to be false. Numerical searches (code below) found no
@@ -27,7 +29,7 @@ Theorem 1, eq. (equal-marginal-exact). Lean confirms the latter bound for every
 
 `lean/InfoTheory/PaperProofs/MutualInformationSharpContinuity.lean`, with helper modules in
 `lean/InfoTheory/PaperProofs/MutualInformationSharpContinuitySupport/` (`Basic`, `Mixture`,
-`General`, `Coupling`, `Phi`, `AlhejjiSmith`, `EqualMarginal`, `Binary`). The namespace is
+`General`, `Coupling`, `Phi`, `AlhejjiSmith`, `EqualMarginal`, `Binary`, `Sharpness`). The namespace is
 `InfoTheory.PaperProofs.MutualInformationSharpContinuity`. All statements are about Core's
 `ProbDist`, `tvDistance`, `binaryEntropy`, `log2`, `condEntropy`, `mutualInfo` and
 `condMutualInfo`. `d = min(|X|,|Y|)`, and `phi d ε` is the paper's `φ_d(ε)` (`h(ε)+ε log₂(d-1)`
@@ -47,14 +49,15 @@ module and on each support module.
 | Thm 1, eq. (equal-marginal), CMI, either `P_XZ=Q_XZ` or `P_YZ=Q_YZ` | `theorem1_cmi` | covered (Lean version does not need `ε ≤ 1`) |
 | Thm 1, MI version (`P_X=Q_X` or `P_Y=Q_Y`) | `theorem1_mi` | covered |
 | Thm 1, eq. (equal-marginal-exact), all `δ ∈ [0,1]` | `theorem1_exact` | covered; the Lean statement drops the paper's hypothesis `\|X\| ≤ \|Y\|` (stronger) |
-| Thm 1, sharpness of (equal-marginal) and (equal-marginal-exact) | — | not covered |
+| Thm 1, sharpness of (equal-marginal) and (equal-marginal-exact) | `theorem1_sharp`, `theorem1_sharp_exact` | covered (trivial `Z`, as in the paper) |
 | Thm 2(1), eq. (general-upper), CMI and MI | `theorem2_cmi`, `theorem2_mi` | covered (Lean version holds for `d ≥ 1`) |
 | Thm 2(1), eq. (general-upper-combined), CMI and MI | `theorem2_cmi_combined`, `theorem2_mi_combined` | covered |
 | Thm 2(1), closed form `min(log d, 2h + ε min(log d, 2log(d-1)))` for `ε ≤ 1-1/d` | `theorem2_combined_closed_form` | covered |
-| Thm 2(2), block lower bound (classical-block) | — | not covered |
-| Thm 2(3), binary CMI lower bound (binary-cmi-lower) | — | not covered |
+| Thm 2(2), block lower bound (classical-block) | `theorem2_block` | covered (alphabet `Fin k ⊕ Fin (d-k)` of size `d`; the `O(ε/√d)` remark is not formalized) |
+| Thm 2(3), binary CMI lower bound (binary-cmi-lower), exact identity and value 1 at `ε = 1/3` | `theorem2_binary_cmi`, `theorem2_binary_cmi_third` | partial: the identity is proved for all `ε ∈ [0,1]` (the paper states `[0,1/3]`); the expansion `2ε log(1/ε) + (2/ln2 - 3)ε + O(ε²)` is not formalized |
 | Thm 3, eq. (binary-mi-upper) `min(1, h(ε)+ε)`, arbitrary `\|Y\|` | `theorem3_upper` | covered |
-| Thm 3, family (binary-family-val) and expansion (binary-expansion) | — | not covered |
+| Thm 3, family (binary-family-val) | `theorem3_family` | covered, for all `0 < ε ≤ p ≤ 1` |
+| Thm 3, expansion (binary-expansion) | — | not covered |
 | Cor. 1 (small-ε dichotomy) | — | not covered |
 | Lemma 1 (stability reduction) | — | not covered |
 | Thm 4 (saturation thresholds), eqs. (eps-mi), (eps-cmi), (cmi-mi-gap), (eps-qmi) | — | not covered |
@@ -68,6 +71,9 @@ module and on each support module.
 2. **[proved]** Theorem 1, eqs. (equal-marginal) and (equal-marginal-exact), and the MI version.
 3. **[proved]** Theorem 2(1), eqs. (general-upper) and (general-upper-combined), and the MI versions.
 4. **[proved]** Theorem 3, eq. (binary-mi-upper).
+5. **[proved]** The exact identities behind the constructions: Theorem 1 sharpness (equal
+   marginals, `TV = δ`, gap `h(δ)+δ log₂(d-1)` for all `δ ∈ [0,1]`), (classical-block),
+   (binary-cmi-lower) first line, and (binary-family-val).
 
 ## Details
 
