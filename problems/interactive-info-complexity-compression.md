@@ -2,7 +2,7 @@
 id: interactive-info-complexity-compression
 title: Optimal Compression of Interactive Protocols by External Information Cost
 summary: Two parties converse to compute a function, and the external information cost measures how much an outside observer learns about their inputs. Can every such conversation be compressed to a number of bits proportional to that information? Known compression methods lose extra logarithmic factors.
-status: open
+status: attempted
 category: security-privacy
 posed_by: Boaz Barak, Mark Braverman, Xi Chen, and Anup Rao
 posed_year: 2010
