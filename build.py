@@ -554,6 +554,7 @@ PAPER_PROBLEMS = {
     "mutual-information-sharp-continuity": ["conditional-entropy-sharp-continuity"],
     "n4-courtade-kumar": ["courtade-kumar"],
     "perfect-hashing-four-capacity": ["perfect-hashing-four-capacity"],
+    "primitive-bsc-relay-disproof": ["primitive-relay-channel-bsc"],
     "qsc-two-valued-hypercontractivity": ["hypercontractivity-ribbon-discrete"],
     "rdp-fisher-wasserstein-law": ["non-asymptotic-lossy-dispersion", "variable-length-rd-infinite-dmax", "channel-simulation-permutation-invariant"],
     "sdpi-hypercontractivity-separation": ["sdpi-kl-vs-chisq-equality"],

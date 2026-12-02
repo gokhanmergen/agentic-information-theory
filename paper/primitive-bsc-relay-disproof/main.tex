@@ -1,0 +1,1463 @@
+\documentclass[12pt,draftclsnofoot,onecolumn,journal]{IEEEtran}
+\usepackage{newtxtext}
+
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{mathtools}
+\usepackage{bm}
+\usepackage{booktabs}
+\usepackage{cite}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
+
+% IEEEtran's native theorem styling: italic head, colon, roman body (do NOT load amsthm)
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+
+\newcommand{\BSC}{\mathrm{BSC}}
+\newcommand{\CF}{\mathrm{CF}}
+\newcommand{\Unif}{\mathrm{Unif}}
+\newcommand{\Bern}{\mathrm{Bern}}
+\newcommand{\wt}{\mathrm{wt}}
+\newcommand{\maj}{\mathrm{maj}}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\ind}{\mathbf{1}}
+
+\title{Exact Initial Slope and Suboptimality of Compress-and-Forward for the Symmetric Binary Primitive Relay Channel}
+
+\author{{\it Open Problems in Information Theory} Collaborators%
+\thanks{Draft manuscript prepared for the \emph{IEEE Transactions on Information Theory}.
+Prepared and reviewed with AI assistance; independent human author verification and
+sign-off are required prior to submission.}}
+
+\markboth{Initial Slope and Suboptimality of CF on the Symmetric BSC Primitive Relay Channel}%
+{Initial Slope and Suboptimality of CF on the Symmetric BSC Primitive Relay Channel}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We determine the exact first-order capacity slope at zero relay link rate for the symmetric
+binary symmetric primitive relay channel and prove that time-shared single-letter
+compress-and-forward is strictly suboptimal for every crossover probability $p \in (0, 1/2)$.
+First, via an exact second-derivative factorization and elementary binary divergence estimates,
+we prove that single-letter compress-and-forward and its time-shared upper concave envelope
+satisfy a universal linear ceiling with exact initial slope $s_p = (1-2p)^2 / (1+(1-2p)^2) < 1$
+for all $p \in (0, 1/2)$. Second, using random-codebook opportunistic threshold-erasure
+decode-and-forward paired with a Jensen channel-resolvability bound, we prove that the
+operational capacity satisfies $C'_{\mathrm{BSC}}(p,p,0^+) = 1$ for every $p \in (0,1/2)$,
+together with an explicit second-order lower bound
+$C_{\mathrm{BSC}}(p,p,R_0) \ge 1 - h(p) + R_0 - C_p R_0 / \sqrt{\log_2(1/R_0)}$ as $R_0 \to 0^+$.
+This resolves why published converses beyond the cut-set bound retain unit slope at zero relay
+rate and establishes universal suboptimality of time-shared compress-and-forward. Third, we
+exhibit minimal finite-blocklength explicit counterexamples, including a zero-binning
+$3$-repetition majority-forwarding scheme at $p = 19/40$, $R_0 = 1/3$ and a $2$-letter
+tie-broken majority witness at $p = 2/5$. Finally, we prove exact tensorization of multi-letter
+compress-and-forward under product inputs for arbitrary discrete memoryless primitive relay
+channels, showing that coded input correlation is both necessary and sufficient to beat
+time-shared single-letter compress-and-forward.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Binary symmetric channel, channel resolvability, compress-and-forward, network information
+theory, primitive relay channel, strong data-processing inequality.
+\end{IEEEkeywords}
+
+\section{Introduction}
+\IEEEPARstart{T}{he} primitive relay channel, introduced by Kim~\cite{Kim07} as a canonical
+abstraction of Cover's relay channel~\cite{CoverElGamal79,Cover87,ElGamalKim11}, consists of a
+discrete memoryless broadcast channel $W(y, z \mid x)$ from a source $X$ to a destination $Y$
+and a relay $Z$, augmented by an orthogonal noiseless bit-pipe of rate $R_0 \ge 0$ from the
+relay to the destination. Despite its apparent simplicity, its operational capacity
+$C(W, R_0)$ remains open in general, even for the symmetric binary symmetric ($\BSC$)
+instance in which $Y = X \oplus N_1$ and $Z = X \oplus N_2$ with independent
+$N_1, N_2 \sim \Bern(p)$ and crossover probability $p \in (0, 1/2)$.
+
+Classical single-letter achievability schemes for the primitive relay channel are partial
+decode-and-forward and compress-and-forward (CF)~\cite{CoverElGamal79,Kim07,ElGamalKim11}.
+In the symmetric $\BSC(p)$ case, the source-to-relay and source-to-destination channels have
+identical marginals, so partial decode-and-forward cannot exceed direct transmission capacity
+$1 - h(p)$. Single-letter CF, by contrast, yields strictly positive rate gains for all
+$R_0 > 0$, and its time-shared upper concave envelope $\overline{R}_{\CF}(p, R_0)$ has long
+served as the benchmark achievable rate. Prior separations showing suboptimality of
+single-letter CF on primitive relay channels relied either on semi-deterministic channels with
+a noiseless or ternary structure~\cite{TandonUlukus10}, or on asymmetric erasure channels with
+a strictly stronger source-to-relay link where chaining time-shares between decode-and-forward
+and CF~\cite{MondelliHassaniUrbanke19}. Neither mechanism applies when $Y$ and $Z$ are
+identically distributed $\BSC(p)$ observations of $X$. Indeed, Kim~\cite{Kim07} proved that
+codebook-aware hash-and-forward does not improve on CF and explicitly asked how a relay that
+cannot reliably decode the transmitted codeword can nevertheless exploit codebook structure.
+
+On the converse side, a celebrated line of work has strengthened the cut-set bound
+\[
+  C_{\BSC}(p,p,R_0) \le \min\big\{1 - h(p) + R_0,\; 1 + h(p \star p) - 2h(p)\big\}
+\]
+at positive relay rates using channel simulation~\cite{Xue14}, typical-set
+geometry~\cite{WuOzgurXie17,BarnesWuOzgur17,WuBarnesOzgur19}, reverse
+hypercontractivity~\cite{LiuOzgur20}, and single-letter auxiliary
+strengthenings~\cite{ElGamalGohariNair22}. Yet a puzzling phenomenon persists across these
+converses for the symmetric $\BSC(p)$ channel: as $R_0 \to 0^+$, the published bounds approach
+the cut-set tangent $1 - h(p) + R_0$ with right-derivative equal to $1$ at $R_0 = 0$, whereas
+uniform-input CF exhibits the strictly smaller initial slope
+$s_p = (1 - 2p)^2 / (1 + (1 - 2p)^2) < 1$. This
+left a sharp first-order dichotomy: either a stronger converse would pull the initial capacity
+slope below $1$, or a genuinely multi-letter coding scheme would achieve slope strictly above
+$s_p$ and refute optimality of time-shared single-letter CF.
+
+\subsection{Main Contributions}
+In this paper we resolve this dichotomy completely in favor of the latter alternative: the true
+initial capacity slope at $R_0 = 0$ is $1$, and time-shared single-letter CF is strictly
+suboptimal for every crossover probability $p \in (0, 1/2)$. Our main contributions are:
+\begin{enumerate}
+  \item \emph{Exact linear ceiling and initial slope of time-shared CF (Theorem~\ref{thm:cf-ceiling}):}
+  We give a completely self-contained, computer-free proof that for every $p \in (0, 1/2)$,
+  every input distribution $P_X$, and every finite-alphabet auxiliary $U$ satisfying
+  $U - Z - (X, Y)$,
+  \[
+    I(X; Y, U) - s_p\, I(U; Z \mid Y) \le 1 - h(p), \qquad s_p := \frac{(1-2p)^2}{1 + (1-2p)^2}.
+  \]
+  Consequently, $\overline{R}_{\CF}(p, R_0) \le 1 - h(p) + s_p R_0$ holds for every $R_0 \ge 0$,
+  with exact initial slope $\overline{R}'_{\CF}(p, 0^+) = R'_{\CF}(p, p, 0^+) = s_p$. Whenever
+  $k = 1 - 2p$ satisfies $k^3 + k^2 \le 1$ (i.e., $p \ge p_0 \approx 0.122561$), an integral-free
+  second-derivative factorization yields the stronger pointwise conditional strong
+  data-processing inequality $I(U; X \mid Y) \le s_p I(U; Z \mid Y)$.
+
+  \item \emph{Exact unit initial slope and universal suboptimality of CF (Theorem~\ref{thm:slope-one}):}
+  We prove that $C'_{\BSC}(p, p, 0^+) = 1$ for every $p \in (0, 1/2)$ via random-codebook
+  opportunistic threshold-erasure decode-and-forward. The codebook operates slightly above
+  single-link capacity at rate $R_c = 1 - h(p) + \delta$; on the rare low-noise event that a
+  unique codeword lies within a strict Hamming ball around $Z^n$, the relay forwards its index,
+  and otherwise sends an erasure symbol. A one-line Jensen bound on random-codebook channel
+  resolvability shows that the direct-link divergence penalty $D(P_{Y^n \mid \mathcal{C}} \| U_n)$
+  decays at the exact same exponential rate as the rare-event probability $p_{\mathrm{hit}}$
+  with no factor of $n$, whereas both the relay gain and pipe rate scale linearly in $n p_{\mathrm{hit}}$.
+  Combined with Theorem~\ref{thm:cf-ceiling}, this proves $C_{\BSC}(p, p, R_0) > \overline{R}_{\CF}(p, R_0)$
+  for all sufficiently small $R_0 > 0$ at every $p \in (0, 1/2)$. It also explains why every
+  published converse has slope $1$ at $R_0 = 0$ and answers Kim's question~\cite{Kim07} on
+  exploiting codebook structure at a non-decoding relay.
+
+  \item \emph{Quantitative second-order small-$R_0$ rate bound (Theorem~\ref{thm:second-order}):}
+  By making every finite-blocklength parameter in the opportunistic scheme explicit, we prove
+  that for every $p \in (0, 1/2)$ there exist explicit constants $C_p, r_p > 0$ such that
+  $C_{\BSC}(p, p, R_0) \ge 1 - h(p) + R_0 - C_p R_0 / \sqrt{\log_2(1/R_0)}$ for all
+  $R_0 \in (0, r_p)$.
+
+  \item \emph{Minimal explicit counterexamples (Theorem~\ref{thm:minimal-witnesses}):}
+  We give two elementary finite-blocklength disproofs. First, a zero-binning $3$-repetition
+  code in which the relay forwards one raw deterministic majority bit per block ($R_0 = 1/3$)
+  requires only Shannon's point-to-point channel coding theorem~\cite{Shannon48} and elementary
+  quadratic and quartic binary entropy bounds to strictly beat $\overline{R}_{\CF}$ at
+  $p = 19/40$ (excess exceeding $6.012 \times 10^{-5}$ bits). Second, a $2$-letter repetition
+  code with randomized tie-broken majority yields exact closed forms for $R(p)$ and $R_0(p)$,
+  a computer-free asymptotic excess $\frac{1 - \ln 2}{4\ln 2} k^2 + O(k^4)$ as
+  $k = 1 - 2p \to 0^+$, and an explicit rational-entropy witness at $p = 2/5$ with excess
+  exceeding $0.002879333$ bits.
+
+  \item \emph{Product-input tensorization dichotomy (Theorem~\ref{thm:tensorization}) and
+  short linear-code witnesses (Section~\ref{sec:linear-codes}):}
+  We prove that for any discrete memoryless primitive relay channel and any product input
+  $P_{X^n} = \prod_{i=1}^n P_{X_i}$, multi-letter CF never exceeds $\overline{R}_{\CF}(W, R_0)$.
+  Thus coded input correlation across channel uses is both strictly necessary and strictly
+  sufficient to beat time-shared single-letter CF. We also present interval-certified witnesses
+  from short binary linear codes ($[3,2]$ single parity-check, $[7,3]$ Simplex, $[16,7]$
+  extended BCH, and $L$-bit repetition codes) across $p \in [0.25, 0.49]$.
+\end{enumerate}
+
+\subsection{Organization}
+Section~\ref{sec:prelim} defines the operational model, notation, concavity, and super-letter
+CF achievability. Section~\ref{sec:cf-ceiling} states and proves Theorem~\ref{thm:cf-ceiling}.
+Section~\ref{sec:slope-one} proves Theorems~\ref{thm:slope-one} and~\ref{thm:second-order} and
+reports finite-blocklength certified slope bounds. Section~\ref{sec:minimal} establishes the
+minimal explicit counterexamples of Theorem~\ref{thm:minimal-witnesses}.
+Section~\ref{sec:tensorization} proves the product-input tensorization theorem
+(Theorem~\ref{thm:tensorization}). Section~\ref{sec:linear-codes} develops $C$-equivariant
+relaying for short linear codes and discusses extensions to general symmetric and asymmetric
+channels. Section~\ref{sec:conclusion} concludes with open problems.
+
+\section{Preliminaries and Operational Model}\label{sec:prelim}
+All logarithms are base $2$ unless written $\ln$ (natural logarithm), and information quantities
+are measured in bits. For $x \in [0, 1]$, let $h(x) := -x \log_2 x - (1-x)\log_2(1-x)$
+(with $0 \log_2 0 := 0$) denote binary entropy, $v(x) := x(1-x)$ the Bernoulli variance, and
+$d(a \| b) := a \log_2\frac{a}{b} + (1-a)\log_2\frac{1-a}{1-b}$ the binary Kullback--Leibler
+(KL) divergence. For $a, b \in [0, 1]$, denote binary convolution by
+$a \star b := a(1-b) + (1-a)b$. For $p \in (0, 1/2)$, set
+\[
+  k := 1 - 2p \in (0, 1), \qquad w := p(1-p) = \frac{1 - k^2}{4}, \qquad
+  s_p := \frac{k^2}{1 + k^2}, \qquad c := \log_2\frac{1-p}{p} > 0.
+\]
+We write $U_n := \Unif(\{0,1\}^n)$, $\wt(x^n)$ for Hamming weight, $d_H(x^n, z^n)$ for Hamming
+distance, and $A - B - C$ for a Markov chain.
+
+\begin{definition}[Discrete Memoryless Primitive Relay Channel]\label{def:prc}
+A discrete memoryless primitive relay channel is specified by finite alphabets
+$\mathcal{X}, \mathcal{Y}, \mathcal{Z}$ and a conditional probability transition matrix
+$W(y, z \mid x)$. For blocklength $n \ge 1$, message rate $R \ge 0$, and relay link rate
+$R_0 \ge 0$, let $M := \max(1, \lfloor 2^{n R} \rfloor)$ and
+$M_0 := \max(1, \lfloor 2^{n R_0} \rfloor)$. An $(n, R, R_0)$ code consists of a deterministic
+encoder $\mathrm{enc} : \{1, \dots, M\} \to \mathcal{X}^n$, a deterministic relay map
+$\phi : \mathcal{Z}^n \to \{1, \dots, M_0\}$, and a deterministic decoder
+$\mathrm{dec} : \mathcal{Y}^n \times \{1, \dots, M_0\} \to \{1, \dots, M\}$. Its average error
+probability is
+\[
+  P_e^{(n)} := \frac{1}{M} \sum_{m=1}^M \Pr\Big(\mathrm{dec}\big(Y^n, \phi(Z^n)\big) \neq m
+  \;\Big|\; X^n = \mathrm{enc}(m)\Big),
+\]
+where $(Y^n, Z^n)$ is drawn according to $W^{\otimes n}(\cdot, \cdot \mid X^n)$. A rate $R \ge 0$
+is \emph{achievable} at relay rate $R_0$ if for every $\varepsilon > 0$ there exists $n_0$ such
+that for every $n \ge n_0$ there is an $(n, R, R_0)$ code with $P_e^{(n)} \le \varepsilon$. The
+operational capacity $C(W, R_0)$ is the supremum of all achievable rates $R$. For the binary
+symmetric primitive relay channel with conditionally independent components $\BSC(p_1)$ to $Y$
+and $\BSC(p_2)$ to $Z$, we write $C_{\BSC}(p_1, p_2, R_0)$.
+\end{definition}
+
+For any discrete memoryless primitive relay channel $W(y, z \mid x)$, the single-letter CF
+rate~\cite{CoverElGamal79,Kim07,ElGamalKim11} at relay link rate $R_0 \ge 0$ is
+\begin{equation}\label{eq:rcf-def}
+  R_{\CF}(W, R_0) := \sup_{P_X,\, P_{U \mid Z}} \min\Big\{I(X; Y, U),\;
+  I(X; Y) + R_0 - I(U; Z \mid X, Y)\Big\},
+\end{equation}
+where the supremum ranges over all input distributions $P_X$ on $\mathcal{X}$ and all
+finite-alphabet auxiliaries $U$ satisfying $U - Z - (X, Y)$. Its \emph{time-shared} (upper
+concave envelope) rate is
+\begin{equation}\label{eq:rcf-bar-def}
+  \overline{R}_{\CF}(W, R_0) := \sup\left\{\sum_{j=1}^m \alpha_j R_{\CF}(W, R_{0,j}) :
+  m \ge 1,\; \alpha_j \ge 0,\; \sum_{j=1}^m \alpha_j = 1,\;
+  \sum_{j=1}^m \alpha_j R_{0,j} \le R_0\right\}.
+\end{equation}
+For the symmetric $\BSC(p)$ channel ($p_1 = p_2 = p$), we write $R_{\CF}(p, p, R_0)$ and
+$\overline{R}_{\CF}(p, R_0)$. Note that since $U - Z - (X, Y)$ implies
+$I(U; Z \mid X, Y) = I(U; Z \mid Y) - I(U; X \mid Y)$, the inner minimum in~\eqref{eq:rcf-def}
+can be rewritten equivalently as
+\begin{equation}\label{eq:cf-min-rewrite}
+  I(X; Y) + I(U; X \mid Y) - \max\big\{0,\, I(U; Z \mid Y) - R_0\big\}.
+\end{equation}
+
+The following lemma summarizes two standard operational properties needed throughout the paper.
+
+\begin{lemma}[Concavity and Super-Letter CF Achievability]\label{lem:super-cf}
+Let $W(y, z \mid x)$ be a discrete memoryless primitive relay channel.
+\begin{enumerate}
+  \item[(a)] The operational capacity $R_0 \mapsto C(W, R_0)$ is nondecreasing and concave on
+  $[0, \infty)$, hence continuous on $(0, \infty)$, and its right-derivative at zero,
+  \[
+    C'(W, 0^+) := \lim_{R_0 \to 0^+} \frac{C(W, R_0) - C(W, 0)}{R_0},
+  \]
+  exists in $[0, \infty]$.
+  \item[(b)] Fix an integer $n \ge 1$, an input distribution $P_{X^n}$ on $\mathcal{X}^n$, and
+  a finite-alphabet test channel $P_{J \mid Z^n}$ with $J - Z^n - (X^n, Y^n)$. Set
+  $R := \frac{1}{n} I(X^n; Y^n, J)$ and $R_0 := \frac{1}{n} I(Z^n; J \mid Y^n)$. Then
+  $C(W, R_0) \ge R$. In particular, for the symmetric $\BSC(p)$ channel, whenever $R_0 > 0$,
+  \[
+    C'_{\BSC}(p, p, 0^+) \ge \frac{C_{\BSC}(p, p, R_0) - (1 - h(p))}{R_0}
+    \ge \frac{R - (1 - h(p))}{R_0}.
+  \]
+\end{enumerate}
+\end{lemma}
+
+\begin{IEEEproof}
+(a) Monotonicity is immediate because any code for pipe rate $R_0$ is valid for any larger pipe
+rate. For concavity, suppose $R_a$ is achievable at $R_{0a}$ and $R_b$ at $R_{0b}$, and fix
+$\lambda \in (0, 1)$, $R < \lambda R_a + (1 - \lambda) R_b$, and
+$R_0 > \lambda R_{0a} + (1 - \lambda) R_{0b}$. Given $\varepsilon > 0$ and blocklength $n$, set
+$n_a := \lfloor \lambda n \rfloor$ and $n_b := n - n_a$. For all sufficiently large $n$, there
+exist $(n_a, R_a, R_{0a})$ and $(n_b, R_b, R_{0b})$ codes with average error at most
+$\varepsilon/2$ each. Concatenating them on the first $n_a$ and last $n_b$ channel uses yields
+$M_a M_b \ge 2^{n_a R_a + n_b R_b - 2} \ge \max(1, \lfloor 2^{n R} \rfloor)$ message pairs and
+relay index product
+$M_{0a} M_{0b} \le 2^{n_a R_{0a} + n_b R_{0b}} \le 2^{n(\lambda R_{0a} + (1-\lambda) R_{0b}) + R_{0b}}
+\le \lfloor 2^{n R_0} \rfloor$ for all sufficiently large $n$. By independence of the two
+sub-blocks and the union bound, the average error over all $M_a M_b$ pairs is at most
+$\varepsilon$; selecting the $M = \max(1, \lfloor 2^{n R} \rfloor)$ pairs with smallest error
+probabilities preserves average error at most $\varepsilon$. Hence
+$C(W, \lambda R_{0a} + (1-\lambda) R_{0b} + \eta) \ge \lambda C(W, R_{0a}) + (1-\lambda) C(W, R_{0b})$
+for every $\eta > 0$. Setting $D(x) := \lim_{\eta \to 0^+} C(W, x + \eta)$, it follows that $D$
+is concave on $[0, \infty)$ and therefore continuous on $(0, \infty)$. Monotonicity gives
+$D(x - \delta) \le C(W, x) \le D(x)$ for every $x > 0$ and $\delta \in (0, x)$, so $C(W, x) = D(x)$
+on $(0, \infty)$, and $C(W, 0) \le D(0)$ yields concavity on all of $[0, \infty)$. Concavity
+guarantees existence of the right-derivative $C'(W, 0^+)$ as the supremum of difference
+quotients $(C(W, R_0) - C(W, 0))/R_0$ over $R_0 > 0$.
+
+(b) Treat $n$ uses of $W$ as a single memoryless super-channel
+$\widetilde{W}(\tilde{y}, \tilde{z} \mid \tilde{x}) := W^{\otimes n}(\tilde{y}, \tilde{z} \mid \tilde{x})$.
+For any $\eta > 0$, set $\widetilde{R}_0 := n(R_0 + \eta)$. Since $J - Z^n - (X^n, Y^n)$,
+\begin{align*}
+  I(X^n; Y^n) + \widetilde{R}_0 - I(J; Z^n \mid X^n, Y^n)
+  &= I(X^n; Y^n) + I(J; Z^n \mid Y^n) - I(J; Z^n \mid X^n, Y^n) + n\eta \\
+  &= I(X^n; Y^n, J) + n\eta > n R.
+\end{align*}
+By the Cover--El Gamal / Kim single-letter CF achievability
+theorem~\cite{CoverElGamal79,Kim07,ElGamalKim11} applied to $\widetilde{W}$, for any
+$\varepsilon > 0$ and any $R' \in (0, R)$, there exists $m_0$ such that for every $m \ge m_0$
+there is an $(m, n R', n(R_0 + \eta))$ super-channel code with average error at most
+$\varepsilon$. Writing any sufficiently large base blocklength $N \ge (m_0 + 1)n$ as
+$N = m n + r$ with $m \ge m_0$ and $0 \le r < n$, transmitting the length-$m$ super-code on the
+first $m n$ uses and a fixed dummy symbol on the last $r$ uses (ignored by relay and decoder),
+and retaining the $\max(1, \lfloor 2^{N R''} \rfloor)$ lowest-error messages shows that every
+$R'' < R'$ is achievable at every pipe rate $R_0'' > R_0 + \eta$. Thus $C(W, R_0'') \ge R$ for
+all $R_0'' > R_0$. If $R_0 > 0$, continuity of $C(W, \cdot)$ on $(0, \infty)$ gives
+$C(W, R_0) \ge R$; if $R_0 = 0$, then $I(X^n; J \mid Y^n) \le I(Z^n; J \mid Y^n) = 0$, so
+$R = \frac{1}{n} I(X^n; Y^n) \le C(W, 0)$. The final inequality follows from concavity and
+$C_{\BSC}(p, p, 0) = 1 - h(p)$.
+\end{IEEEproof}
+
+\section{Linear Upper Bound and Exact Initial Slope of Time-Shared Compress-and-Forward}\label{sec:cf-ceiling}
+
+We now establish the exact universal linear ceiling on single-letter and time-shared CF for the
+symmetric $\BSC(p)$ primitive relay channel across all $p \in (0, 1/2)$.
+
+\begin{theorem}[Linear Ceiling and Exact Initial Slope of Time-Shared CF]\label{thm:cf-ceiling}
+Let $p \in (0, 1/2)$, $k := 1 - 2p$, and $s_p := k^2 / (1 + k^2)$.
+\begin{enumerate}
+  \item[(a)] For every input distribution $P_X$ on $\{0, 1\}$ and every finite-alphabet
+  auxiliary $U$ with $U - Z - (X, Y)$,
+  \begin{equation}\label{eq:cf-lagrangian-bound}
+    I(X; Y, U) - s_p\, I(U; Z \mid Y) \le 1 - h(p).
+  \end{equation}
+  \item[(b)] Whenever $k^3 + k^2 \le 1$ (equivalently, $p \ge p_0 := (1 - k_0)/2 \approx 0.122561$,
+  where $k_0 \in (0, 1)$ is the unique positive root of $k_0^3 + k_0^2 = 1$), the stronger
+  conditional strong data-processing inequality
+  \begin{equation}\label{eq:cond-sdpi}
+    I(U; X \mid Y) \le s_p\, I(U; Z \mid Y)
+  \end{equation}
+  holds for every $(P_X, U)$ with $U - Z - (X, Y)$.
+  \item[(c)] Consequently, for all $p \in (0, 1/2)$ and all $R_0 \ge 0$,
+  \begin{equation}\label{eq:cf-linear-ceiling}
+    R_{\CF}(p, p, R_0) \le \overline{R}_{\CF}(p, R_0) \le 1 - h(p) + s_p R_0,
+  \end{equation}
+  and the right-derivative at $R_0 = 0$ satisfies
+  $\overline{R}'_{\CF}(p, 0^+) = R'_{\CF}(p, p, 0^+) = s_p$.
+\end{enumerate}
+\end{theorem}
+
+\begin{IEEEproof}
+Let $\pi := P_X(1) \in [0, 1]$. If $\pi \in \{0, 1\}$, then $X$ is deterministic, so
+$I(X; Y, U) = I(U; X \mid Y) = 0$ while $I(U; Z \mid Y) \ge 0$ and $1 - h(p) > 0$, making
+both~\eqref{eq:cf-lagrangian-bound} and~\eqref{eq:cond-sdpi} trivial. By the relabeling
+symmetry $(X, Y, Z) \mapsto (1-X, 1-Y, 1-Z)$, assume without loss of generality that
+$\pi \in (0, 1/2]$, and put $\delta := \frac{1}{2} - \pi \in [0, 1/2)$ and
+$\mu := \pi \star p = p + k\pi = \frac{1}{2} - k\delta \in (p, 1/2]$.
+
+\emph{Step 1 (KL expansion and exact second-derivative factorization):}
+Because $P(x, y, z, u) = P_X(x) W(y \mid x) W(z \mid x) P_{U \mid Z}(u \mid z)$, we have
+$Y \perp (Z, U) \mid X$, hence $I(U; Y \mid X) = 0$ and $I(U; Y \mid Z) = 0$. By the chain
+rule, $I(U; X \mid Y) = I(U; X) - I(U; Y)$ and $I(U; Z \mid Y) = I(U; Z) - I(U; Y)$.
+Furthermore, $P(Y = 1) = P(Z = 1) = \mu$, so
+$I(X; Y) = h(\mu) - h(p) = 1 - h(p) - d(\mu \| \tfrac{1}{2})$. For each $u$ with
+$P(U = u) > 0$, set $\theta_u := P(Z = 1 \mid U = u) \in [0, 1]$. Using $U - Z - (X, Y)$,
+\[
+  r_0 := P(X = 1 \mid Z = 0) = \frac{\pi p}{1 - \mu}, \qquad
+  r_1 := P(X = 1 \mid Z = 1) = \frac{\pi(1 - p)}{\mu},
+\]
+and the posterior probabilities given $U = u$ are affine functions of $\theta_u$:
+\[
+  x(\theta) := (1 - \theta) r_0 + \theta r_1, \qquad
+  y(\theta) := x(\theta) \star p = p + k x(\theta).
+\]
+Notice that $v(\mu) = \frac{1}{4} - k^2 \delta^2 = w + k^2 v(\pi) = v(\pi) + (1 - k^2)\delta^2 \ge v(\pi) > 0$,
+so $\alpha := v(\pi) / v(\mu) \in (0, 1]$. Direct simplification yields
+\[
+  r_1 - r_0 = \frac{\pi(1 - p - \mu)}{v(\mu)} = \frac{k v(\pi)}{v(\mu)} = k \alpha > 0,
+\]
+and $(1 - \mu) r_0 + \mu r_1 = \pi$, so $x(\theta) = \pi + k\alpha(\theta - \mu)$ and
+$y(\theta) = \mu + k^2\alpha(\theta - \mu)$. Moreover, $0 < r_0 \le x(\theta) \le r_1 < 1$ and
+$0 < p < y(\theta) < 1 - p < 1$ for every $\theta \in [0, 1]$.
+
+Using $I(U; X) = \E_U[d(x(\theta_U) \| \pi)]$, $I(U; Y) = \E_U[d(y(\theta_U) \| \mu)]$, and
+$I(U; Z) = \E_U[d(\theta_U \| \mu)]$, we obtain
+\begin{equation}\label{eq:cf-G-identity}
+  I(U; X \mid Y) - s_p\, I(U; Z \mid Y) = \E_U\big[G(\theta_U)\big],
+\end{equation}
+\begin{equation}\label{eq:cf-L-identity}
+  1 - h(p) - \big(I(X; Y, U) - s_p\, I(U; Z \mid Y)\big)
+  = \E_U\big[d(\mu \| \tfrac{1}{2}) - G(\theta_U)\big],
+\end{equation}
+where $G(\theta) := d(x(\theta) \| \pi) - (1 - s_p) d(y(\theta) \| \mu) - s_p d(\theta \| \mu)$.
+Let $g(\theta) := (\ln 2) G(\theta)$. Then $g$ is continuous on $[0, 1]$ and smooth on $(0, 1)$,
+with $g(\mu) = 0$, $g'(\mu) = 0$, and for every $t \in (0, 1)$,
+\begin{equation}\label{eq:g-second-deriv}
+  g''(t) = \frac{(k\alpha)^2}{v(x(t))} - (1 - s_p) \frac{(k^2\alpha)^2}{v(y(t))} - \frac{s_p}{v(t)}
+  = \frac{k^2}{1 + k^2} \cdot \frac{\mathcal{N}(t)}{v(t)\, v(x(t))\, v(y(t))},
+\end{equation}
+where $\mathcal{N}(t) := \alpha^2(1 + k^2) v(t) v(y(t)) - k^2 \alpha^2 v(t) v(x(t)) - v(x(t)) v(y(t))$.
+
+Fix $t \in (0, 1)$ and set $u := \mu - t$ and $q := 1 - \frac{2 k \delta u}{v(\mu)}$. Since
+$t = \frac{1}{2} - k\delta - u$, we have
+\[
+  v(t) = \tfrac{1}{4} - (k\delta + u)^2 = v(\mu) - 2k\delta u - u^2 = v(\mu) q - u^2.
+\]
+In particular, $v(\mu) q = v(t) + u^2 > 0$, so $q > 0$ for all $t \in (0, 1)$. Similarly,
+$x(t) = \frac{1}{2} - \delta - k\alpha u$ and $v(\pi) = \alpha v(\mu) = \alpha(w + k^2 \alpha v(\mu))$
+give
+\begin{align*}
+  v(x(t)) &= v(\pi) - 2 k \alpha \delta u - k^2 \alpha^2 u^2
+  = \alpha v(\mu) q - k^2 \alpha^2 u^2 \\
+  &= w \alpha q + k^2 \alpha^2(v(\mu) q - u^2)
+  = L + k^2 \alpha^2 v(t),
+\end{align*}
+where $L := w \alpha q > 0$. Likewise, $y(t) = \frac{1}{2} - k(\frac{1}{2} - x(t))$ yields
+$v(y(t)) = w + k^2 v(x(t))$. Substituting $v(y(t))$ and then $v(x(t)) = L + k^2 \alpha^2 v(t)$
+into $\mathcal{N}(t)$, the $v(t)^2$ term $k^6 \alpha^4 v(t)^2$ cancels identically, leaving
+\[
+  \mathcal{N}(t) = \alpha^2 v(t)(w - k^4 L) - L(w + k^2 L).
+\]
+Dividing by $\alpha w^2$ (using $L = w \alpha q$) and replacing the outer factor $q$ in the
+second term by $(v(t) + u^2)/v(\mu)$, we obtain
+\[
+  \frac{\mathcal{N}(t)}{\alpha w^2}
+  = v(t)\left[\frac{\alpha}{w}(1 - k^4 \alpha q) - \frac{1 + k^2 \alpha q}{v(\mu)}\right]
+    - \frac{1 + k^2 \alpha q}{v(\mu)} u^2.
+\]
+Now substitute $q = 1 - \frac{2k\delta u}{v(\mu)}$ inside the square brackets. From
+$v(\mu) = w + k^2 v(\pi) = w + k^2 \alpha v(\mu)$ we have $1 - k^2 \alpha = w / v(\mu)$, hence
+$1 - k^4 \alpha = (1 - k^2) + k^2(1 - k^2 \alpha) = w\big(4 + \frac{k^2}{v(\mu)}\big)$, so the
+$q = 1$ contribution is
+$4\alpha + \frac{k^2\alpha}{v(\mu)} - \frac{1 + k^2\alpha}{v(\mu)} = \frac{4 v(\pi) - 1}{v(\mu)}
+= -\frac{4\delta^2}{v(\mu)}$. The remaining term proportional to $u$ is
+\[
+  \frac{2 k^3 \alpha \delta u}{v(\mu)}\left(\frac{k^2 \alpha}{w} + \frac{1}{v(\mu)}\right)
+  = \frac{2 k^3 \alpha \delta u}{v(\mu)} \cdot \frac{k^2 v(\pi) + w}{w v(\mu)}
+  = \frac{2 k^3 \alpha \delta u}{w v(\mu)}.
+\]
+Finally, since $1 = 4 v(\pi) + 4\delta^2 = 4 \alpha v(\mu) + 4\delta^2$, splitting the
+$-u^2 / v(\mu)$ term yields the exact factorization
+\begin{equation}\label{eq:N-star}
+  \frac{\mathcal{N}(\mu - u)}{\alpha w^2}
+  = \frac{2 k^3 \alpha \delta u}{w v(\mu)} v(t) - 4 \alpha u^2
+    - \frac{4 \delta^2}{v(\mu)} v(t) - \frac{4 \delta^2 + k^2 \alpha q}{v(\mu)} u^2.
+\end{equation}
+
+\emph{Step 2 (Integral-free proof of (b) when $k^3 + k^2 \le 1$):}
+Notice first that for \emph{any} $k \in (0, 1)$, if $t \in [\mu, 1)$ then $u = \mu - t \le 0$
+and $q > 0$, so every term on the right-hand side of~\eqref{eq:N-star} is nonpositive, giving
+$\mathcal{N}(t) \le 0$ and $g''(t) \le 0$ on $[\mu, 1)$.
+
+Assume now that $k^3 + k^2 \le 1$, which is equivalent to $k^3 \le 1 - k^2 = 4w$, i.e.,
+$\frac{2 k^3}{w} \le 8$. For $t \in (0, \mu)$ we have $u = \mu - t > 0$ and
+$v(\mu) - v(t) = (\mu - t)(1 - \mu - t) > 0$ (since $t < \mu \le 1/2$), so $v(t) \le v(\mu)$.
+Because $\alpha \in (0, 1]$, we have $\alpha^2 v(t) \le \alpha v(\mu)$, and hence
+\[
+  4\alpha u^2 + \frac{4\delta^2}{v(\mu)} v(t) - \frac{8\alpha \delta u v(t)}{v(\mu)}
+  = \frac{4 u^2\big(\alpha v(\mu) - \alpha^2 v(t)\big) + 4 v(t)(\alpha u - \delta)^2}{v(\mu)}
+  \ge 0.
+\]
+Combining this with $\frac{2 k^3}{w} \le 8$ and dropping the fourth (nonpositive) term
+in~\eqref{eq:N-star} yields $\mathcal{N}(t) \le 0$ for all $t \in (0, \mu)$ as well. Therefore
+$g''(t) \le 0$ on all of $(0, 1)$, so $g'$ is nonincreasing on $(0, 1)$ with $g'(\mu) = 0$.
+Consequently $g$ is nondecreasing on $[0, \mu]$ and nonincreasing on $[\mu, 1]$, whence
+$g(\theta) \le g(\mu) = 0$ for all $\theta \in [0, 1]$. By~\eqref{eq:cf-G-identity}
+and~\eqref{eq:cf-L-identity}, this proves both~\eqref{eq:cond-sdpi} and~\eqref{eq:cf-lagrangian-bound}
+whenever $k^3 + k^2 \le 1$.
+
+\emph{Step 3 (Proof of (a) when $k^3 + k^2 > 1$):}
+Suppose $k^3 + k^2 > 1$. Since $(3/4)^3 + (3/4)^2 = 63/64 < 1$, we have $k > 3/4$ (and
+$p < 1/8$). If $\delta = 0$ ($\pi = 1/2$), then $\mathcal{N}(t) \le 0$ on $(0, 1)$ directly
+from~\eqref{eq:N-star}, so $g(\theta) \le 0 = (\ln 2) d(\mu \| \tfrac{1}{2})$. Assume $\delta > 0$.
+By~\eqref{eq:cf-L-identity}, it suffices to prove $g(\theta) \le (\ln 2) d(\mu \| \tfrac{1}{2})$
+for all $\theta \in [0, 1]$.
+
+First note the elementary Pinsker lower bound: for any $x \in (0, 1)$ with $r := 1 - 2x$, the
+even function $\phi(r) := 2(\ln 2)(1 - h(x)) = (1 - r)\ln(1 - r) + (1 + r)\ln(1 + r)$
+satisfies $\phi(0) = \phi'(0) = 0$ and $\phi''(r) = \frac{2}{1 - r^2} \ge 2$, hence
+$\phi(r) \ge r^2$, i.e.,
+\begin{equation}\label{eq:pinsker-bin}
+  (\ln 2)\, d(\mu \| \tfrac{1}{2}) = (\ln 2)\big(1 - h(\mu)\big)
+  \ge \frac{(1 - 2\mu)^2}{2} = 2 k^2 \delta^2.
+\end{equation}
+
+If $\theta \in [\mu, 1]$, then as observed in Step~2 we have $g''(t) \le 0$ on $(\mu, 1)$ with
+$g'(\mu) = 0$, so $g(\theta) \le g(\mu) = 0 \le (\ln 2) d(\mu \| \tfrac{1}{2})$. Now suppose
+$\theta \in [0, \mu)$. For every $\theta' \in (0, \mu)$, Taylor's theorem with integral
+remainder on $[\theta', \mu]$ and $g(\mu) = g'(\mu) = 0$ give
+\[
+  g(\theta') = \int_{\theta'}^{\mu} (t - \theta')\, g''(t)\, dt
+  \le \int_{\theta'}^{\mu} t\, (g''(t))_+\, dt
+  \le \int_{0}^{\mu} t\, (g''(t))_+\, dt,
+\]
+where $(a)_+ := \max(a, 0)$. By continuity of $g$ at $0$, this bound holds for all
+$\theta \in [0, \mu)$, including $\theta = 0$. From~\eqref{eq:N-star}, dropping the last two
+nonpositive terms gives, for all $t = \mu - u \in (0, \mu)$,
+\begin{equation}\label{eq:N-pos-ub}
+  \frac{\mathcal{N}(t)}{v(t)}
+  \le \alpha w \left(\frac{2 k^3 \alpha \delta u}{v(\mu)} - \frac{4 \alpha w u^2}{v(t)}\right).
+\end{equation}
+We treat two subcases according to $\pi \in (0, 1/4]$ and $\pi \in [1/4, 1/2)$.
+
+\emph{Subcase 3A ($\pi \in (0, 1/4]$):}
+Drop $-\frac{4\alpha^2 w^2 u^2}{v(t)} \le 0$ in~\eqref{eq:N-pos-ub}. For $t \in (0, \mu)$,
+since $x(t) = r_0 + k\alpha t > k\alpha t$ and $x(t) \le x(\mu) = \pi$, we have
+$v(x(t)) \ge k\alpha t (1 - \pi)$; likewise $y(t) = p + k x(t) > p$ and $y(t) \le \mu$ yield
+$v(y(t)) \ge p(1 - \mu)$. Substituting into~\eqref{eq:g-second-deriv}, using $w / p = 1 - p$
+and $\int_0^\mu (\mu - t)\, dt = \mu^2 / 2$, and simplifying
+$\frac{\alpha \mu^2}{v(\mu)(1 - \pi)(1 - \mu)} = \frac{\pi}{(1 - \mu)^3}$ (since
+$\alpha = \frac{\pi(1-\pi)}{\mu(1-\mu)}$ and $v(\mu) = \mu(1-\mu)$), we obtain
+\[
+  \int_0^\mu t\, (g''(t))_+\, dt
+  \le \frac{k^2}{1 + k^2} \int_0^\mu t \cdot
+    \frac{2 k^3 \alpha^2 w \delta (\mu - t) / v(\mu)}{k\alpha t (1 - \pi)\, p(1 - \mu)}\, dt
+  = \frac{k^4 (1 - p)}{1 + k^2} \cdot \frac{\delta \pi}{(1 - \mu)^3}.
+\]
+Because $k \in (3/4, 1)$ gives $\frac{k^2}{1 + k^2} < \frac{1}{2}$ and $1 - p < 1$, while
+$\pi \le 1/4 \le \delta$ implies $\pi \delta \le \delta^2$ and
+$\mu = \frac{1}{2} - k\delta < \frac{1}{2} - \frac{3}{4}\cdot\frac{1}{4} = \frac{5}{16}$ (so
+$1 - \mu > \frac{11}{16}$),
+\[
+  \int_0^\mu t\, (g''(t))_+\, dt
+  < \frac{1}{2} k^2 \delta^2 \left(\frac{16}{11}\right)^3
+  = \frac{2048}{1331} k^2 \delta^2 < 2 k^2 \delta^2 \le (\ln 2)\, d(\mu \| \tfrac{1}{2}).
+\]
+
+\emph{Subcase 3B ($\pi \in [1/4, 1/2)$):}
+Maximizing the concave quadratic $A u - B u^2 \le A^2 / (4B)$ in~\eqref{eq:N-pos-ub} with
+$A = 2 k^3 \alpha \delta / v(\mu)$ and $B = 4 \alpha w / v(t)$ yields
+\[
+  \left(\frac{\mathcal{N}(t)}{v(t)}\right)_+
+  \le \alpha w \cdot \frac{4 k^6 \alpha^2 \delta^2 / v(\mu)^2}{16 \alpha w / v(t)}
+  = \frac{k^6 \alpha^2 \delta^2 v(t)}{4 v(\mu)^2}.
+\]
+From $v(x(t)) = L + k^2 \alpha^2 v(t) > k^2 \alpha^2 v(t)$ and
+$v(y(t)) = w + k^2 v(x(t)) > k^4 \alpha^2 v(t)$, together with $\alpha v(\mu) = v(\pi)$ and
+$t / v(t) = 1 / (1 - t)$, we find
+\[
+  \int_0^\mu t\, (g''(t))_+\, dt
+  \le \frac{k^2}{1 + k^2} \int_0^\mu
+    \frac{t \cdot k^6 \alpha^2 \delta^2 v(t)}{4 v(\mu)^2 \cdot (k^2 \alpha^2 v(t))(k^4 \alpha^2 v(t))}\, dt
+  = \frac{k^2 \delta^2}{4(1 + k^2) v(\pi)^2} \ln\frac{1}{1 - \mu}.
+\]
+Put $z := 2\delta \in (0, 1/2]$. Then $v(\pi) = (1 - z^2)/4$, $1 - \mu = (1 + k z)/2$, and
+$k > 3/4$ gives $\frac{4}{1 + k^2} < \frac{64}{25}$ and
+$\ln\frac{1}{1 - \mu} < \ln 2 - \ln(1 + \frac{3}{4} z)$. Using $\ln 2 < \frac{7}{10}$ (since
+$e^{7/10} > 1 + \frac{7}{10} + \frac{49}{200} + \frac{343}{6000} = \frac{12013}{6000} > 2$) and
+$\ln(1 + y) \ge y - y^2 / 2$ for $y \ge 0$, together with
+$2(1 - z^2)^2 = 2 - 4 z^2 + 2 z^4 \ge \frac{15}{8} - 3 z^2$ (since $2(z^2 - \frac{1}{4})^2 \ge 0$),
+we obtain
+\begin{align*}
+  2(1 - z^2)^2 - \frac{4}{1 + k^2} \ln\frac{1}{1 - \mu}
+  &> \left(\frac{15}{8} - 3 z^2\right)
+     - \frac{64}{25}\left(\frac{7}{10} - \frac{3}{4} z + \frac{9}{32} z^2\right) \\
+  &= \frac{83}{1000} + \frac{48}{25} z - \frac{93}{25} z^2.
+\end{align*}
+This concave quadratic in $z$ evaluates to $\frac{83}{1000} > 0$ at $z = 0$ and
+$\frac{113}{1000} > 0$ at $z = 1/2$, hence is strictly positive on $[0, 1/2]$. Therefore
+$\frac{1}{4(1+k^2) v(\pi)^2} \ln\frac{1}{1 - \mu} < 2$, which implies
+$\int_0^\mu t\, (g''(t))_+\, dt < 2 k^2 \delta^2 \le (\ln 2) d(\mu \| \tfrac{1}{2})$. This
+completes the proof of~(a).
+
+\emph{Step 4 (Proof of (c)):}
+For any $(P_X, U)$ and $R_0 \ge 0$, since $\max(0, t) \ge s_p t$ for all $t \in \R$ (as
+$s_p \in (0, 1)$), \eqref{eq:cf-min-rewrite} and~\eqref{eq:cf-lagrangian-bound} yield
+\begin{align*}
+  I(X; Y) + I(U; X \mid Y) - \max\big\{0,\, I(U; Z \mid Y) - R_0\big\}
+  &\le I(X; Y, U) - s_p\, I(U; Z \mid Y) + s_p R_0 \\
+  &\le 1 - h(p) + s_p R_0.
+\end{align*}
+Taking the supremum over $(P_X, U)$ yields $R_{\CF}(p, p, R_0) \le 1 - h(p) + s_p R_0$, and
+because the right-hand side is affine in $R_0$, the same upper bound holds for the time-shared
+envelope $\overline{R}_{\CF}(p, R_0)$.
+
+For the matching lower bound on the initial slope, take $X \sim \Bern(1/2)$ and a symmetric
+test channel $U = Z \oplus Q$ with $Q \sim \Bern(\theta)$, $\theta = \frac{1}{2}(1 - \xi)$ as
+$\xi \to 0^+$. By $U - Z - X - Y$, direct computation gives
+$I(U; X \mid Y) = h(\theta \star p \star p) - h(\theta \star p)
+= \frac{k^2(1 - k^2)}{2\ln 2}\xi^2 + O(\xi^4)$ and
+$I(U; Z \mid Y) = h(\theta \star p \star p) - h(\theta)
+= \frac{1 - k^4}{2\ln 2}\xi^2 + O(\xi^4)$.
+Setting $R_0(\xi) := I(U; Z \mid Y) \to 0^+$ yields
+\[
+  \liminf_{\xi \to 0^+} \frac{R_{\CF}(p, p, R_0(\xi)) - (1 - h(p))}{R_0(\xi)}
+  \ge \lim_{\xi \to 0^+} \frac{I(U; X \mid Y)}{I(U; Z \mid Y)}
+  = \frac{k^2(1 - k^2)}{1 - k^4} = s_p.
+\]
+Combined with~\eqref{eq:cf-linear-ceiling}, this establishes
+$\overline{R}'_{\CF}(p, 0^+) = R'_{\CF}(p, p, 0^+) = s_p$.
+\end{IEEEproof}
+
+\begin{remark}[Elementary Dobrushin Ceiling]\label{rem:dobrushin}
+An even shorter bound suffices to deduce suboptimality of $\overline{R}_{\CF}$ from
+Theorem~\ref{thm:slope-one} below. For any $p_1, p_2 \in (0, 1/2)$ and any $P_X$, conditioned
+on $Y = y$, the backward binary-input channel $Z \mapsto X \mid (Y = y)$ has two rows whose
+posterior log-odds are $\ell_y \pm \ln\frac{1 - p_2}{p_2}$; the total-variation distance
+between these rows is $\sigma(\ell_y + \ln\frac{1-p_2}{p_2}) - \sigma(\ell_y - \ln\frac{1-p_2}{p_2})$
+(where $\sigma(t) = (1 + e^{-t})^{-1}$), which is maximized at $\ell_y = 0$ and equals $1 - 2p_2$.
+By the coupling characterization of the Dobrushin contraction coefficient~\cite{PolyanskiyWu17},
+$I(U; X \mid Y = y) \le (1 - 2p_2) I(U; Z \mid Y = y)$ for every $y$, hence
+$\overline{R}_{\CF}(p_1, p_2, R_0) \le 1 - h(p_1) + (1 - 2p_2) R_0$. While weaker than
+$s_p = k^2 / (1 + k^2)$ (and insufficient for the minimal finite-blocklength witnesses of
+Theorem~\ref{thm:minimal-witnesses}), the slope $1 - 2p < 1$ already separates
+$\overline{R}_{\CF}$ from any scheme with slope $1$.
+\end{remark}
+
+\begin{remark}[Sub-Threshold Exceedance of the Conditional SDPI Ratio]\label{rem:subthreshold}
+Although~\eqref{eq:cond-sdpi} holds for all $p \ge p_0 \approx 0.122561$, it actually
+\emph{fails} for sufficiently small $p$: expanding $G(\mu + \tau)$ to fourth order in
+$(\delta, \tau)$ around $(\delta, \tau) = (0, 0)$ shows that $G$ takes strictly positive values
+for small $\delta > 0$ whenever $z = k^2$ exceeds the unique root $z^* \in (0, 1)$ of
+$z^3 - 3z^2 - 3z + 3 = 0$, i.e., for all $p < p^* := (1 - \sqrt{z^*})/2 \approx 0.093760$.
+Retaining the direct-link deficit $d(\mu \| \tfrac{1}{2})$ in~\eqref{eq:cf-L-identity} is
+therefore essential to establish~\eqref{eq:cf-lagrangian-bound} throughout $p \in (0, p_0)$.
+\end{remark}
+
+\section{Exact Initial Capacity Slope and Quantitative Small-\texorpdfstring{$R_0$}{R0} Bound}\label{sec:slope-one}
+
+We now prove that the true initial slope of $C_{\BSC}(p, p, R_0)$ at $R_0 = 0$ is equal to $1$
+for every $p \in (0, 1/2)$, establishing universal suboptimality of time-shared single-letter CF.
+
+\begin{theorem}[Exact Initial Slope $C'_{\BSC}(p, p, 0^+) = 1$ and Universal CF Suboptimality]\label{thm:slope-one}
+For every crossover probability $p \in (0, 1/2)$, the operational capacity of the symmetric
+$\BSC(p)$ primitive relay channel satisfies
+\begin{equation}\label{eq:slope-one}
+  C'_{\BSC}(p, p, 0^+) := \lim_{R_0 \to 0^+} \frac{C_{\BSC}(p, p, R_0) - (1 - h(p))}{R_0} = 1.
+\end{equation}
+Specifically, for every $\delta \in \big(0, \frac{p(1-p)(1-2p) c}{p^2 + (1-p)^2}\big)$, where
+$c = \log_2\frac{1-p}{p}$,
+\begin{equation}\label{eq:slope-delta}
+  C'_{\BSC}(p, p, 0^+) \ge \frac{\delta}{\delta + d(p - \delta / c \,\|\, p)}
+  \xrightarrow{\;\delta \to 0^+\;} 1.
+\end{equation}
+Consequently, for every $p \in (0, 1/2)$ there exists $\varepsilon(p) > 0$ such that
+\[
+  C_{\BSC}(p, p, R_0) > \overline{R}_{\CF}(p, R_0) \qquad \forall\, R_0 \in (0, \varepsilon(p)).
+\]
+\end{theorem}
+
+\begin{IEEEproof}
+By the cut-set bound $C_{\BSC}(p, p, R_0) \le 1 - h(p) + R_0$, we have
+$C'_{\BSC}(p, p, 0^+) \le 1$. Fix $p \in (0, 1/2)$ and $\delta > 0$ such that
+\[
+  t_0 := p - \frac{\delta}{c} \in \left(\frac{p^2}{p^2 + (1 - p)^2},\; p\right),
+\]
+which is nonempty since $p - \frac{p^2}{p^2 + (1-p)^2} = \frac{p(1-p)(1-2p)}{p^2 + (1-p)^2} > 0$.
+To prove~\eqref{eq:slope-delta}, it suffices by Lemma~\ref{lem:super-cf}(b) to show that for
+every $\lambda < \frac{\delta}{\delta + d(t_0 \| p)}$, there exist $n \ge 1$, an input
+distribution $P_{X^n}$, and a deterministic relay map $J = f(Z^n)$ such that
+\[
+  \Delta_\lambda := I(X^n; Y^n, J) - n(1 - h(p)) - \lambda\, I(Z^n; J \mid Y^n) > 0.
+\]
+Indeed, $\Delta_\lambda > 0$ forces $R_0 := \frac{1}{n} I(Z^n; J \mid Y^n) > 0$ (otherwise
+$I(X^n; J \mid Y^n) \le I(Z^n; J \mid Y^n) = 0$ and $\Delta_\lambda \le 0$), whereupon
+Lemma~\ref{lem:super-cf}(b) yields $C'_{\BSC}(p, p, 0^+) > \lambda$.
+
+\emph{Construction (Opportunistic Threshold-Erasure Decode-and-Forward):}
+Set $R_c := 1 - h(p) + \delta$ and fix an integer $K \ge \lceil 1 / c \rceil$ independent of $n$
+(so that $2^{-c K} \le 1/2$). For every
+integer $n$ sufficiently large that $M := \lfloor 2^{n R_c} \rfloor \ge 2$ and
+$w_n := \lfloor n t_0 \rfloor - K \ge 1$, draw a random codebook
+$\mathcal{C} = (X(1), \dots, X(M))$ with $X(1), \dots, X(M) \stackrel{\text{i.i.d.}}{\sim} U_n$.
+Independently of $\mathcal{C}$, draw $U \sim \Unif(\{1, \dots, M\})$ and channel noise vectors
+$N_1^n, N_2^n \stackrel{\text{i.i.d.}}{\sim} \Bern(p)^{\otimes n}$, and set
+$X^n := X(U)$, $Y^n := X^n \oplus N_1^n$, and $Z^n := X^n \oplus N_2^n$. Define the
+deterministic relay map $J = f_{\mathcal{C}}(Z^n) \in \{1, \dots, M\} \cup \{\e\}$ by
+\[
+  J := \begin{cases}
+    m & \text{if there is a unique } m \in \{1, \dots, M\} \text{ with } d_H(X(m), Z^n) \le w_n, \\
+    \e & \text{otherwise.}
+  \end{cases}
+\]
+For every fixed realization of $\mathcal{C}$, since $Y^n = X^n \oplus N_1^n$ we have
+$I(X^n; Y^n \mid \mathcal{C}) = n(1 - h(p)) - D(P_{Y^n \mid \mathcal{C}} \| U_n)$, and since
+$J = f_{\mathcal{C}}(Z^n)$ is deterministic given $(\mathcal{C}, Z^n)$,
+$I(Z^n; J \mid Y^n, \mathcal{C}) = H(J \mid Y^n, \mathcal{C})$. Furthermore, because
+$X^n = X(U)$ is a deterministic function of $(U, \mathcal{C})$ and $U - X^n - (Y^n, Z^n, J)$
+given $\mathcal{C}$, we have the exact identity
+$I(X^n; J \mid Y^n, \mathcal{C}) = I(U; J \mid Y^n, \mathcal{C})$ (even when codewords
+collide). Averaging over $\mathcal{C}$ gives
+\begin{equation}\label{eq:Delta-decomp}
+  \E_{\mathcal{C}}[\Delta_\lambda(\mathcal{C})]
+  = \underbrace{I(U; J \mid Y^n, \mathcal{C})}_{\text{Term 1}}
+    - \underbrace{\E_{\mathcal{C}}\big[D(P_{Y^n \mid \mathcal{C}} \| U_n)\big]}_{\text{Term 2}}
+    - \lambda\, \underbrace{H(J \mid Y^n, \mathcal{C})}_{\text{Term 3}}.
+\end{equation}
+
+Define $b(w) := \binom{n}{w} p^w (1 - p)^{n - w}$, $w_0 := \lfloor n t_0 \rfloor$, the events
+\begin{align*}
+  A_{\mathrm{true}} &:= \{d_H(X(U), Z^n) \le w_n\} = \{\wt(N_2^n) \le w_n\}, \\
+  A_{\mathrm{false}} &:= \{\exists m \neq U : d_H(X(m), Z^n) \le w_n\},
+\end{align*}
+and the binary indicators $B := \ind_{A_{\mathrm{true}}}$ and $E := \ind_{\{J \neq \e\}}$.
+Let $p_{\mathrm{hit}} := \Pr(A_{\mathrm{true}}) = \sum_{w=0}^{w_n} b(w)$.
+
+\emph{Independence and False-Alarm Bound:}
+First, $B$ depends only on $N_2^n$, so $B \perp (U, Y^n, \mathcal{C})$. Second, conditioned on
+$(U, X(U), N_1^n, N_2^n)$ (which fixes $Z^n$), the shifted codewords $\{X(m) \oplus Z^n\}_{m \neq U}$
+are i.i.d.\ $U_n$, whose law does not depend on $(U, X(U), N_1^n, N_2^n)$; therefore
+$A_{\mathrm{false}} \perp (U, X(U), N_1^n, N_2^n)$, and in particular $A_{\mathrm{false}} \perp B$.
+By the union bound over $m \neq U$ and $M \le 2^{n R_c}$,
+\[
+  \Pr(A_{\mathrm{false}}) \le M \cdot 2^{-n} \sum_{w=0}^{w_n} \binom{n}{w}
+  \le \sum_{w=0}^{w_n} b(w)\, 2^{n(R_c - 1) - w \log_2 p - (n - w)\log_2(1 - p)}.
+\]
+For every $w \le w_n = \lfloor n t_0 \rfloor - K$, the exponent equals
+\[
+  n\big(R_c - (1 - h(p))\big) - (n p - w) c = n\delta - (n p - w) c = c(w - n t_0) \le -c K.
+\]
+Hence, for every $n \ge 1$,
+\begin{equation}\label{eq:F1}
+  \Pr(A_{\mathrm{false}}) \le 2^{-c K}\, p_{\mathrm{hit}}.
+\end{equation}
+Because $\{B \neq E\} \subseteq A_{\mathrm{false}}$ and
+$\{B = 1, J \neq U\} \subseteq A_{\mathrm{false}}$, we have
+$\Pr(B \neq E) \le 2^{-c K} p_{\mathrm{hit}}$ and, by $A_{\mathrm{false}} \perp B$,
+$\Pr(J \neq U \mid B = 1) \le \Pr(A_{\mathrm{false}}) \le 2^{-c K} p_{\mathrm{hit}} \le 2^{-c K}$.
+
+\emph{Term 2 (One-Line Jensen Channel-Resolvability Bound):}
+By symmetry over $U \in \{1, \dots, M\}$,
+\[
+  \E_{\mathcal{C}}\big[D(P_{Y^n \mid \mathcal{C}} \| U_n)\big]
+  = \E_{\mathcal{C}, Y^n \mid U = 1}\!\left[\log_2\!\left(
+    \frac{2^n}{M} W^n(Y^n \mid X(1)) + \frac{2^n}{M} \sum_{m=2}^M W^n(Y^n \mid X(m))
+  \right)\right],
+\]
+where $W^n(y^n \mid x^n) = p^{d_H(x^n, y^n)} (1 - p)^{n - d_H(x^n, y^n)}$. Conditioned on
+$(X(1), Y^n)$, the remaining codewords $X(2), \dots, X(M)$ are independent uniform vectors, so
+$\E\big[\frac{2^n}{M} \sum_{m=2}^M W^n(Y^n \mid X(m)) \mid X(1), Y^n\big] = \frac{M - 1}{M} < 1$.
+Applying Jensen's inequality to the concave map $s \mapsto \log_2(a + s)$ gives
+\begin{equation}\label{eq:T2}
+  \E_{\mathcal{C}}\big[D(P_{Y^n \mid \mathcal{C}} \| U_n)\big]
+  \le \sum_{w=0}^n b(w)\, \log_2\big(1 + a(w)\big), \qquad
+  a(w) := \frac{2^n}{M} p^w (1 - p)^{n - w}.
+\end{equation}
+Since $M = \lfloor 2^{n R_c} \rfloor \ge \frac{1}{2} 2^{n R_c}$, we have
+$\log_2 a(w) \le 1 + c(n t_0 - w)$. Split the sum in~\eqref{eq:T2} at $w_0 = \lfloor n t_0 \rfloor$:
+\begin{itemize}
+  \item \emph{Lower tail ($w = w_0 - r$, $r \ge 0$):} Here $n t_0 - (w_0 - r) < 1 + r$, so
+  $\log_2(1 + a(w_0 - r)) \le 2 + c(1 + r)$. Moreover,
+  \begin{align*}
+    \frac{b(w_0 - r)}{b(w_0)}
+    &= \prod_{j=0}^{r-1} \frac{w_0 - j}{n - w_0 + j + 1}\cdot\frac{1 - p}{p} \\
+    &\le \left(\frac{w_0}{n - w_0 + 1}\cdot\frac{1 - p}{p}\right)^r \le \rho_1^r,
+    \qquad \rho_1 := \frac{t_0(1 - p)}{(1 - t_0) p} < 1,
+  \end{align*}
+  because $w_0 \le n t_0$ and $t_0 < p$. Summing the geometric series yields
+  \[
+    \sum_{r=0}^{w_0} b(w_0 - r)\, \log_2\big(1 + a(w_0 - r)\big)
+    \le b(w_0)\left(\frac{2 + c}{1 - \rho_1} + \frac{c \rho_1}{(1 - \rho_1)^2}\right).
+  \]
+  \item \emph{Upper tail ($w = w_0 + r$, $r \ge 1$):} Here $a(w_0 + r) \le 2^{1+c} (p/(1-p))^r$,
+  so $\log_2(1 + a(w_0 + r)) \le \frac{2^{1+c}}{\ln 2} (p/(1-p))^r$. Also,
+  \[
+    \frac{b(w_0 + r)}{b(w_0)}
+    = \prod_{j=1}^r \frac{n - w_0 - j + 1}{w_0 + j}\cdot\frac{p}{1 - p}
+    \le \left(\frac{n - w_0}{w_0 + 1}\cdot\frac{p}{1 - p}\right)^r.
+  \]
+  Since $\frac{n - w_0}{w_0 + 1} < \frac{1 - t_0}{t_0} + \frac{1}{n t_0}$ and
+  $t_0 > \frac{p^2}{p^2 + (1-p)^2}$ implies $\frac{(1 - t_0) p^2}{t_0 (1 - p)^2} < 1$, there
+  exists $\rho_2 \in (0, 1)$ independent of $n$ such that
+  $\frac{n - w_0}{w_0 + 1}\cdot\frac{p^2}{(1 - p)^2} \le \rho_2$ for all sufficiently large $n$.
+  Summing over $r \ge 1$ bounds the upper tail by $\frac{2^{1+c} \rho_2}{(1 - \rho_2)\ln 2} b(w_0)$.
+\end{itemize}
+Combining both tails yields a constant $C_2(p, \delta)$ independent of $n$ such that
+$\E_{\mathcal{C}}[D(P_{Y^n \mid \mathcal{C}} \| U_n)] \le C_2(p, \delta)\, b(w_0)$ for all large $n$.
+Conversely, for each $0 \le j < K$,
+$\frac{b(w_0 - j - 1)}{b(w_0 - j)} = \frac{w_0 - j}{n - w_0 + j + 1}\frac{1-p}{p} \to \rho_1 > 0$
+as $n \to \infty$, so $p_{\mathrm{hit}} \ge b(w_0 - K) \ge \frac{1}{2} \rho_1^K b(w_0)$ for all
+sufficiently large $n$. Therefore,
+\begin{equation}\label{eq:L-T2}
+  \frac{\E_{\mathcal{C}}\big[D(P_{Y^n \mid \mathcal{C}} \| U_n)\big]}{n\, p_{\mathrm{hit}}}
+  \le \frac{2 C_2(p, \delta)}{n\, \rho_1^K} \xrightarrow{\;n \to \infty\;} 0.
+\end{equation}
+
+\emph{Term 1 (Lower Bound on $I(U; J \mid Y^n, \mathcal{C})$):}
+Using $B \perp (U, Y^n, \mathcal{C})$ (hence $I(U; B \mid Y^n, \mathcal{C}) = 0$) and the chain
+rule in two ways,
+\begin{align*}
+  I(U; J \mid Y^n, \mathcal{C})
+  &= I(U; J, B \mid Y^n, \mathcal{C}) - I(U; B \mid Y^n, J, \mathcal{C}) \\
+  &\ge p_{\mathrm{hit}}\, I(U; J \mid Y^n, \mathcal{C}, B = 1) - H(B \mid J).
+\end{align*}
+Since $E$ is a function of $J$, $H(B \mid J) \le H(B \mid E) \le H(B \oplus E) = h(\Pr(B \neq E))
+\le h(2^{-c K} p_{\mathrm{hit}})$ whenever $2^{-c K} p_{\mathrm{hit}} < 1/2$. Next, by
+$B \perp (U, Y^n, \mathcal{C})$ and $I(U; Y^n \mid \mathcal{C}) \le n(1 - h(p))$,
+\[
+  H(U \mid Y^n, \mathcal{C}, B = 1) = H(U \mid Y^n, \mathcal{C})
+  = \log_2 M - I(U; Y^n \mid \mathcal{C}) \ge n\delta - 1.
+\]
+Finally, by Fano's inequality given $B = 1$ with $\Pr(J \neq U \mid B = 1) \le 2^{-c K}$,
+\[
+  H(U \mid Y^n, J, \mathcal{C}, B = 1) \le H(U \mid J, B = 1)
+  \le h(2^{-c K}) + 2^{-c K} \log_2 M.
+\]
+Consequently, for all sufficiently large $n$,
+\begin{equation}\label{eq:T1}
+  I(U; J \mid Y^n, \mathcal{C})
+  \ge p_{\mathrm{hit}}\big(n\delta - 1 - h(2^{-c K}) - 2^{-c K} \log_2 M\big)
+      - h(2^{-c K} p_{\mathrm{hit}}).
+\end{equation}
+Using the elementary bound $h(x) \le x \log_2(e / x)$ on $(0, 1]$ (since
+$-(1-x)\ln(1-x) \le x$) together with the standard type-counting lower bound
+$p_{\mathrm{hit}} \ge b(w_n) \ge (n+1)^{-1} 2^{-n d(w_n/n \| p)}$, we obtain
+$\limsup_{n \to \infty} \frac{1}{n} \log_2(1 / p_{\mathrm{hit}}) \le d(t_0 \| p)$, and hence
+\begin{equation}\label{eq:L-T1}
+  \liminf_{n \to \infty} \frac{I(U; J \mid Y^n, \mathcal{C})}{n\, p_{\mathrm{hit}}}
+  \ge \delta - 2^{-c K}\big(R_c + d(t_0 \| p)\big).
+\end{equation}
+
+\emph{Term 3 (Upper Bound on $H(J \mid Y^n, \mathcal{C})$):}
+By the chain rule,
+\[
+  H(J \mid Y^n, \mathcal{C}) \le H(B)
+  + p_{\mathrm{hit}}\, H(J \mid Y^n, \mathcal{C}, B = 1)
+  + (1 - p_{\mathrm{hit}})\, H(J \mid Y^n, \mathcal{C}, B = 0).
+\]
+We bound the three summands individually:
+\begin{itemize}
+  \item $H(B) = h(p_{\mathrm{hit}}) \le p_{\mathrm{hit}}\big(n d(w_n/n \| p) + \log_2(e(n+1))\big)$.
+  \item Conditioned on $B = 1$, let $F := \ind_{\{J \neq U\}}$, so
+  $\Pr(F = 1 \mid B = 1) \le 2^{-c K}$. On $\{F = 0\}$ we have $J = U$, so
+  \begin{align*}
+    \Pr(F = 0 &\mid B = 1)\, H(J \mid Y^n, \mathcal{C}, B = 1, F = 0) \\
+    &\le H(U \mid Y^n, \mathcal{C}, B = 1, F) \le H(U \mid Y^n, \mathcal{C}) \\
+    &= \log_2 M - n(1 - h(p)) + \E_{\mathcal{C}}[D(P_{Y^n \mid \mathcal{C}} \| U_n)] \\
+    &\le n\delta + \E_{\mathcal{C}}[D(P_{Y^n \mid \mathcal{C}} \| U_n)].
+  \end{align*}
+  Hence
+  \begin{equation}\label{eq:T3b}
+    p_{\mathrm{hit}}\, H(J \mid Y^n, \mathcal{C}, B = 1)
+    \le p_{\mathrm{hit}}\Big(n\delta + \E_{\mathcal{C}}[D(P_{Y^n \mid \mathcal{C}} \| U_n)]
+    + h(2^{-c K}) + 2^{-c K} \log_2(M + 1)\Big).
+  \end{equation}
+  \item Conditioned on $B = 0$, $\{E = 1\} \subseteq A_{\mathrm{false}}$, so
+  $\Pr(E = 1 \mid B = 0) \le \Pr(A_{\mathrm{false}} \mid B = 0) = \Pr(A_{\mathrm{false}})
+  \le 2^{-c K} p_{\mathrm{hit}}$. Thus
+  \begin{equation}\label{eq:T3c}
+    (1 - p_{\mathrm{hit}})\, H(J \mid Y^n, \mathcal{C}, B = 0)
+    \le h(2^{-c K} p_{\mathrm{hit}}) + 2^{-c K} p_{\mathrm{hit}} \log_2 M.
+  \end{equation}
+\end{itemize}
+Combining the three summands and using $\E_{\mathcal{C}}[D]/n \to 0$ yields
+\begin{equation}\label{eq:L-T3}
+  \limsup_{n \to \infty} \frac{H(J \mid Y^n, \mathcal{C})}{n\, p_{\mathrm{hit}}}
+  \le \delta + d(t_0 \| p) + 2^{-c K}\big(2 R_c + d(t_0 \| p)\big).
+\end{equation}
+
+\emph{Conclusion:}
+Combining~\eqref{eq:Delta-decomp}, \eqref{eq:L-T2}, \eqref{eq:L-T1}, and~\eqref{eq:L-T3}, for
+every fixed $\delta$ and $K \ge \lceil 1 / c \rceil$ there exists a codebook $\mathcal{C}^*$
+achieving
+\[
+  C'_{\BSC}(p, p, 0^+) \ge
+  \frac{\delta - 2^{-c K}(R_c + d(t_0 \| p))}{\delta + d(t_0 \| p) + 2^{-c K}(2 R_c + d(t_0 \| p))}.
+\]
+Letting $K \to \infty$ gives~\eqref{eq:slope-delta}. Since
+$d(p - \delta/c \| p) = \frac{\delta^2}{2 p(1-p) c^2 \ln 2} + O(\delta^3) = o(\delta)$,
+letting $\delta \to 0^+$ yields $C'_{\BSC}(p, p, 0^+) \ge 1$, hence~\eqref{eq:slope-one}.
+Finally, since $\overline{R}_{\CF}(p, R_0) \le 1 - h(p) + s_p R_0$ with $s_p < 1$
+(Theorem~\ref{thm:cf-ceiling}), we obtain $C_{\BSC}(p, p, R_0) > \overline{R}_{\CF}(p, R_0)$
+for all sufficiently small $R_0 > 0$.
+\end{IEEEproof}
+
+\begin{table}[!t]
+\centering
+\caption{Outward-Rounded Interval-Certified Finite-Blocklength Slope Bounds from Theorem~\ref{thm:slope-one}
+(Lower Bounds Rounded Down, $s_p$ Rounded Up)}
+\label{tab:slope-finite-n}
+\begin{tabular}{cccccc}
+\toprule
+$p$ & $(\delta, K, n)$ & Certified $C'_{\BSC}(p, p, 0^+) \ge$ & $s_p \le$ & $R_0^{\min} \ge$ \\
+\midrule
+$0.05$ & $(0.05,\; 3,\; 4000)$   & $0.746093$ & $0.447514$ & $1.969 \times 10^{-6}$ \\
+$0.10$ & $(0.05,\; 4,\; 2000)$   & $0.608112$ & $0.390244$ & $6.575 \times 10^{-5}$ \\
+$0.10$ & $(0.05,\; 4,\; 6000)$   & $0.835168$ & $0.390244$ & $2.711 \times 10^{-7}$ \\
+$0.10$ & $(0.025,\; 5,\; 20000)$ & $0.873039$ & $0.390244$ & $1.089 \times 10^{-6}$ \\
+$0.25$ & $(0.03,\; 7,\; 5000)$   & $0.738817$ & $0.200000$ & $9.073 \times 10^{-6}$ \\
+$0.40$ & $(0.01,\; 15,\; 5000)$  & $0.392737$ & $0.038462$ & $8.125 \times 10^{-6}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Evaluating the exact non-asymptotic bounds of the proof in $50$-digit outward-rounded interval
+arithmetic---specifically retaining $\log_2 M - n(1 - h(p))$ in $H(U \mid Y^n, \mathcal{C}, B = 1)$
+and the exact union bound $q_f := M \cdot 2^{-n} \sum_{w=0}^{w_n} \binom{n}{w}$ for
+$\Pr(A_{\mathrm{false}})$ in~\eqref{eq:T1}, \eqref{eq:T3b}, and~\eqref{eq:T3c}, together
+with~\eqref{eq:T2}---yields explicit finite-$n$ certificates of
+$C_{\BSC}(p, p, R_0) > \overline{R}_{\CF}(p, R_0)$ on explicit intervals $(0, R_0^{\min}]$ (via
+$R_0(\mathcal{C}^*) \ge \mu_{s_p} / ((1 - s_p) n)$ whenever
+$\mu_{s_p} := \text{Term 1}_{\mathrm{lb}} - \text{Term 2}_{\mathrm{ub}} - s_p \text{Term 3}_{\mathrm{ub}} > 0$),
+summarized in Table~\ref{tab:slope-finite-n}.
+
+\begin{remark}[Reconciliation with Published Converses and Kim's Question]\label{rem:converses}
+Theorem~\ref{thm:slope-one} resolves why every published converse beyond the cut-set
+bound~\cite{WuOzgurXie17,BarnesWuOzgur17,LiuOzgur20,ElGamalGohariNair22} exhibits right-derivative
+$1$ at $R_0 = 0$: no converse can possess a smaller initial slope because slope $1$ is
+operationally achievable. Moreover, the opportunistic threshold-erasure decoder provides a
+direct positive answer to Kim's question~\cite{Kim07} on how a relay that cannot typically
+decode the codeword can exploit codebook structure: operating at rate $1 - h(p) + \delta$
+forces the destination's output distribution to remain exponentially close to uniform while
+allowing the relay to decode with vanishing conditional error on rare low-noise realizations.
+\end{remark}
+
+By making every parameter and finite-$n$ threshold in the proof of Theorem~\ref{thm:slope-one}
+explicit as a function of $\delta$, we obtain a quantitative second-order small-$R_0$ rate
+lower bound.
+
+\begin{theorem}[Quantitative Second-Order Small-$R_0$ Rate Lower Bound]\label{thm:second-order}
+For every $p \in (0, 1/2)$, there exist explicit constants $C_p > 0$ and $r_p \in (0, 1)$ such
+that for every $R_0 \in (0, r_p)$,
+\begin{equation}\label{eq:second-order}
+  C_{\BSC}(p, p, R_0) \ge 1 - h(p) + R_0 - \frac{C_p\, R_0}{\sqrt{\log_2(1 / R_0)}}.
+\end{equation}
+\end{theorem}
+
+\begin{IEEEproof}
+Fix $p \in (0, 1/2)$, $v := p(1 - p)$, and $c := \log_2\frac{1 - p}{p} > 0$. Define the
+$p$-dependent constants
+\[
+  t_{\min} := \frac{1}{2}\left(p + \frac{p^2}{p^2 + (1 - p)^2}\right)
+  \in \left(\frac{p^2}{p^2 + (1 - p)^2},\; p\right), \qquad
+  \rho_2^* := \frac{(1 - t_{\min}) p^2}{t_{\min}(1 - p)^2} < 1,
+\]
+and set $\rho_2 := (1 + \rho_2^*)/2 \in (\rho_2^*, 1)$,
+$\kappa_1 := \big(2 t_{\min}(1 - p) c^2 \ln 2\big)^{-1}$,
+\[
+  C_2' := (2 + c) c p + c^3 p^2 + \frac{2^{1+c} \rho_2}{(1 - \rho_2)\ln 2}, \qquad
+  A := \max\big\{1,\, \lceil 2 C_2' \rceil\big\}, \qquad
+  L := 2\kappa_1 + 12.
+\]
+For each $\delta > 0$, set
+\[
+  t_0 := p - \frac{\delta}{c}, \qquad R_c := 1 - h(p) + \delta, \qquad
+  K := \left\lceil \frac{2}{c} \log_2\frac{1}{\delta} \right\rceil, \qquad
+  n := \left\lceil \frac{A}{\delta^4} \right\rceil.
+\]
+Then $2^{-c K} \le \delta^2$ and $K \le \frac{2}{c}\log_2(1/\delta) + 1$. Since $n \ge A\delta^{-4} \ge \delta^{-4}$
+while $K = O(\log_2(1/\delta))$, there exists a strictly positive threshold $\delta_*(p) > 0$
+such that for every $\delta \in (0, \delta_*(p)]$ all of the following conditions hold simultaneously:
+\begin{enumerate}
+  \item $\delta \le \min\big\{\frac{c(p - t_{\min})}{2},\; \frac{c v}{2},\; \frac{h(p)}{2},\;
+        \frac{1}{4},\; \frac{1}{2 L},\; (2\kappa_1)^{-1/2}\big\}$ (so $t_0 \in [\frac{p + t_{\min}}{2}, p)$,
+        $R_c \in (0, 1)$, and $\lambda := 1 - L\delta \in [\frac{1}{2}, 1)$);
+  \item $n R_c \ge 2$, $n t_{\min} \ge 4(K + 2)$, and $\frac{1}{n t_{\min}}\frac{p^2}{(1-p)^2} \le \rho_2 - \rho_2^*$
+        (so $M = \lfloor 2^{n R_c} \rfloor \ge 2$, $w_n = \lfloor n t_0 \rfloor - K \ge 1$, and
+        $\frac{n - w_0}{w_0 + 1}\frac{p^2}{(1-p)^2} \le \rho_2$);
+  \item $\frac{K + 1}{n} \le \min\big\{\frac{p - t_{\min}}{2},\; \frac{\delta}{3 c}\big\}$;
+  \item $K\big(\frac{\delta}{c v} + \frac{K + 1}{n t_{\min}(1 - p)}\big) \le \frac{1}{2}$;
+  \item $\frac{2 + \log_2(e(n+1)/\delta^2)}{n} \le \delta^2$ and
+        $\delta^2 \log_2\frac{3 L A}{\delta^5} \le 1$.
+\end{enumerate}
+
+Fix any $\delta \in (0, \delta_*(p)]$ and apply the random-codebook construction of
+Theorem~\ref{thm:slope-one} with parameters $(n, \delta, K)$. We check every bound explicitly.
+
+\emph{Step 1 (Divergence and lower-tail bounds):}
+On $[t_{\min}, p]$, $\frac{d^2}{dt^2} d(t \| p) = (t(1-t)\ln 2)^{-1} \le (t_{\min}(1-p)\ln 2)^{-1}$,
+so Taylor's theorem at $t = p$ gives $d(t \| p) \le \kappa_1 c^2 (p - t)^2$ for all
+$t \in [t_{\min}, p]$. By condition~(3), $w_n / n \in [t_{\min}, t_0]$ and
+$p - w_n / n \le \frac{\delta}{c} + \frac{K+1}{n} \le \frac{4\delta}{3c}$, hence
+\[
+  d(w_n / n \| p) \le \frac{16}{9}\kappa_1 \delta^2 < 2 \kappa_1 \delta^2.
+\]
+Consequently, type counting yields
+$p_{\mathrm{hit}} \ge b(w_n) \ge \frac{1}{n + 1} 2^{-2\kappa_1 n \delta^2}$.
+
+Next, $\rho_1 = \frac{t_0(1-p)}{(1-t_0)p} = 1 - \frac{\delta}{c p(1 - t_0)}$ satisfies
+$\frac{\delta}{c p} < 1 - \rho_1 < \frac{\delta}{c v}$ (since $1 - p < 1 - t_0 < 1$). For every
+$0 \le j < K$, using $\frac{1 - a}{1 + b} \ge 1 - a - b$ ($a, b \ge 0$),
+\begin{align*}
+  \frac{b(w_0 - j - 1)}{b(w_0 - j)}
+  &\ge \frac{n t_0 - (K + 1)}{n(1 - t_0) + (K + 1)}\cdot\frac{1 - p}{p} \\
+  &\ge \rho_1 \left(1 - \frac{K + 1}{n t_0} - \frac{K + 1}{n(1 - t_0)}\right)
+  \ge 1 - \frac{\delta}{c v} - \frac{K + 1}{n t_{\min}(1 - p)}.
+\end{align*}
+By Bernoulli's inequality and condition~(4),
+\[
+  \frac{p_{\mathrm{hit}}}{b(w_0)} \ge \frac{b(w_0 - K)}{b(w_0)}
+  \ge 1 - K\left(\frac{\delta}{c v} + \frac{K + 1}{n t_{\min}(1 - p)}\right) \ge \frac{1}{2}.
+\]
+
+\emph{Step 2 (Exact bounds on Terms 1, 2, and 3):}
+In Term~2, combining the lower and upper tails of~\eqref{eq:T2} with $1 - \rho_1 > \delta / (c p)$,
+$\rho_1 < 1$, and condition~(2) gives
+$\E_{\mathcal{C}}[D(P_{Y^n \mid \mathcal{C}} \| U_n)] \le b(w_0) C_2' \delta^{-2}$. Since
+$p_{\mathrm{hit}} \ge \frac{1}{2} b(w_0)$ and $n \ge A \delta^{-4} \ge 2 C_2' \delta^{-4}$, we obtain
+\begin{equation}\label{eq:S-T2}
+  \frac{\E_{\mathcal{C}}\big[D(P_{Y^n \mid \mathcal{C}} \| U_n)\big]}{n\, p_{\mathrm{hit}}}
+  \le \frac{2 C_2' \delta^{-2}}{A \delta^{-4}} \le \delta^2.
+\end{equation}
+Using $h(x) \le x \log_2(e / x)$, $2^{-c K} p_{\mathrm{hit}} \le \delta^2 p_{\mathrm{hit}} < 1/2$,
+$p_{\mathrm{hit}} \ge (n+1)^{-1} 2^{-2\kappa_1 n \delta^2}$, and conditions~(1) and~(5):
+\begin{align*}
+  \frac{h(p_{\mathrm{hit}})}{n\, p_{\mathrm{hit}}}
+  &\le 2\kappa_1 \delta^2 + \frac{\log_2(e(n+1))}{n} \le (2\kappa_1 + 1)\delta^2, \\
+  \frac{h(2^{-c K} p_{\mathrm{hit}})}{n\, p_{\mathrm{hit}}}
+  &\le 2\kappa_1 \delta^4 + \frac{\delta^2 \log_2(e(n+1)/\delta^2)}{n} \le 2\delta^2.
+\end{align*}
+Substituting into~\eqref{eq:T1} with $h(2^{-c K}) \le 1$, $\log_2 M \le n R_c < n$,
+$2\kappa_1 \delta^4 \le \delta^2$ (condition~(1)), and
+$\frac{2 + \delta^2 \log_2(e(n+1)/\delta^2)}{n} \le \frac{2 + \log_2(e(n+1)/\delta^2)}{n} \le \delta^2$
+(condition~(5)) gives
+\begin{equation}\label{eq:S-T1}
+  \frac{I(U; J \mid Y^n, \mathcal{C})}{n\, p_{\mathrm{hit}}}
+  \ge \delta - \frac{2}{n} - \delta^2 R_c - 2\kappa_1 \delta^4
+      - \frac{\delta^2 \log_2(e(n+1)/\delta^2)}{n}
+  \ge \delta - 3 \delta^2.
+\end{equation}
+Similarly, for Term~3, substituting~\eqref{eq:S-T2}, $\log_2(M+1) \le n + 1$, and condition~(5)
+into $H(B)$, \eqref{eq:T3b}, and~\eqref{eq:T3c}:
+\begin{align*}
+  \frac{H(B)}{n\, p_{\mathrm{hit}}} &\le (2\kappa_1 + 1)\delta^2, \\
+  \frac{p_{\mathrm{hit}} H(J \mid Y^n, \mathcal{C}, B = 1)}{n\, p_{\mathrm{hit}}}
+  &\le \delta + \delta^2 + \frac{1 + \delta^2}{n} + \delta^2 \le \delta + 3\delta^2, \\
+  \frac{(1 - p_{\mathrm{hit}}) H(J \mid Y^n, \mathcal{C}, B = 0)}{n\, p_{\mathrm{hit}}}
+  &\le 2\delta^2 + \delta^2 = 3\delta^2,
+\end{align*}
+and summing the three displays gives
+\begin{equation}\label{eq:S-T3}
+  \frac{H(J \mid Y^n, \mathcal{C})}{n\, p_{\mathrm{hit}}} \le \delta + (2\kappa_1 + 7)\delta^2.
+\end{equation}
+
+\emph{Step 3 (Exact combination and inversion):}
+With $\lambda = 1 - L\delta$ and $L = 2\kappa_1 + 12$, combining~\eqref{eq:Delta-decomp},
+\eqref{eq:S-T2}, \eqref{eq:S-T1}, and~\eqref{eq:S-T3}
+gives, with every higher-order term accounted for explicitly,
+\begin{align*}
+  \frac{\E_{\mathcal{C}}[\Delta_\lambda(\mathcal{C})]}{n\, p_{\mathrm{hit}}}
+  &\ge (\delta - 3\delta^2) - \delta^2 - (1 - L\delta)\big(\delta + (2\kappa_1 + 7)\delta^2\big) \\
+  &= \big(L - (2\kappa_1 + 11)\big)\delta^2 + L(2\kappa_1 + 7)\delta^3
+  > \delta^2 > 0.
+\end{align*}
+Hence there exists a deterministic codebook $\mathcal{C}^*$ with
+$\Delta_\lambda(\mathcal{C}^*) \ge n p_{\mathrm{hit}} \delta^2 > 0$. Since
+$\Delta_\lambda(\mathcal{C}^*) \le (1 - \lambda) n R_0(\mathcal{C}^*) = L\delta\, n R_0(\mathcal{C}^*)$,
+we obtain
+\[
+  R_0(\mathcal{C}^*) \ge \frac{\delta}{L} p_{\mathrm{hit}}
+  \ge \frac{\delta}{L(n + 1)} 2^{-2\kappa_1 n \delta^2}.
+\]
+Because $n = \lceil A \delta^{-4} \rceil \le 2 A \delta^{-4}$ (as $A \ge 1, \delta \le 1/4$),
+we have $2\kappa_1 n \delta^2 \le 4\kappa_1 A \delta^{-2}$ and
+$\log_2\frac{L(n+1)}{\delta} \le \log_2\frac{3 L A}{\delta^5} \le \delta^{-2}$ by condition~(5).
+Setting $C_4 := 4\kappa_1 A + 1$, it follows that $R_0(\mathcal{C}^*) \ge 2^{-C_4 / \delta^2}$.
+By Lemma~\ref{lem:super-cf},
+\[
+  C_{\BSC}(p, p, R_0) \ge 1 - h(p) + (1 - L\delta) R_0
+  \qquad \forall\, R_0 \in \big[0,\, 2^{-C_4 / \delta^2}\big].
+\]
+Finally, define $r_p := 2^{-C_4 / \delta_*(p)^2} \in (0, 1)$ and $C_p := L\sqrt{C_4}$. For any
+$R_0 \in (0, r_p)$, setting $\delta := \sqrt{C_4 / \log_2(1 / R_0)} \in (0, \delta_*(p)]$ gives
+$R_0 = 2^{-C_4 / \delta^2}$ and yields~\eqref{eq:second-order}.
+\end{IEEEproof}
+
+\begin{remark}[Sharper Second-Order Scaling]\label{rem:sharper-second-order}
+Retaining the geometric-series lower bound $p_{\mathrm{hit}} = \Theta(b(w_0)/\delta)$ in Step~1
+of Theorem~\ref{thm:second-order} reduces the required blocklength from $n = \Theta(\delta^{-4})$
+to $n = \Theta(\delta^{-3})$, sharpening the remainder in~\eqref{eq:second-order} to
+$O(R_0 / \log_2(1/R_0))$. We presented the square-root logarithmic form above because its proof
+uses only the single-term bound $p_{\mathrm{hit}} \ge b(w_n)$.
+\end{remark}
+
+\section{Minimal Explicit Disproofs}\label{sec:minimal}
+
+While Theorem~\ref{thm:slope-one} disproves optimality of $\overline{R}_{\CF}$ at every
+$p \in (0, 1/2)$ using long random codes, remarkably simple finite-blocklength schemes already
+beat time-shared single-letter CF with short, completely elementary proofs. We present two
+complementary minimal witnesses: (a) a zero-binning $3$-repetition deterministic majority scheme
+that requires only Shannon's point-to-point channel coding theorem~\cite{Shannon48}, and (b) a
+$2$-letter repetition witness with randomized tie-broken majority giving exact closed forms and
+a larger rate separation.
+
+\begin{theorem}[Minimal Explicit Counterexamples]\label{thm:minimal-witnesses}
+\begin{enumerate}
+  \item[(a)] \emph{(Zero-binning $3$-repetition majority witness at $R_0 = 1/3$.)} For every
+  $p \in (0, 1/2)$, repeating each outer coded bit $3$ times and having the relay forward the raw
+  deterministic $3$-bit majority of each block (with zero binning and zero randomization) achieves
+  \begin{equation}\label{eq:maj3-rate}
+    C_{\BSC}(p, p, 1/3)
+    \ge \frac{1}{3}\big(q^2 + (1 - q)^2\big)\left(1 - h\!\left(\frac{q^2}{q^2 + (1 - q)^2}\right)\right)
+    \ge \frac{k_{\maj}^2}{3(1 + k_{\maj}^2)\ln 2},
+  \end{equation}
+  where $q := 3 p^2 (1 - p) + p^3$ and $k_{\maj} := 1 - 2q = \frac{k(3 - k^2)}{2}$. As
+  $k = 1 - 2p \to 0^+$, the excess over $1 - h(p) + \frac{1}{3} s_p$ is
+  $\frac{3 - 4\ln 2}{12\ln 2} k^2 + O(k^4) > 0$. Concretely, at $p = 19/40$ ($k = 1/20$,
+  $s_p = 1/401$, $q = 14801/32000$), purely rational arithmetic yields
+  \begin{equation}\label{eq:maj3-gap}
+    C_{\BSC}\!\left(\tfrac{19}{40}, \tfrac{19}{40}, \tfrac{1}{3}\right)
+    - \overline{R}_{\CF}\!\left(\tfrac{19}{40}, \tfrac{1}{3}\right)
+    > 6.012 \times 10^{-5} > 0
+  \end{equation}
+  (with a purely rational-arithmetic lower bound exceeding $3.997 \times 10^{-5}$ bits).
+
+  \item[(b)] \emph{(Minimal $2$-letter witness with tie-broken majority.)} Let $n = 2$,
+  $X \sim \Bern(1/2)$, $X^2 = (X, X) \in \{00, 11\}$, and let $J \in \{0, 1\}$ satisfy
+  $\Pr(J = 0 \mid Z^2 = 00) = \Pr(J = 1 \mid Z^2 = 11) = 1$ and
+  $\Pr(J = 1 \mid Z^2 \in \{01, 10\}) = 1/2$. Then super-letter CF achieves
+  $C_{\BSC}(p, p, R_0(p)) \ge R(p)$ with exact closed forms
+  \begin{align}
+    R(p) &:= \frac{1}{2} I(X^2; Y^2, J) \nonumber \\
+    &\phantom{:}= \frac{1}{2}\left(1 - \big(p^3 + (1 - p)^3\big)\,
+      h\!\left(\frac{p^3}{p^3 + (1 - p)^3}\right) - 3 p(1 - p)\, h(p)\right), \label{eq:rep2-R} \\
+    R_0(p) &:= \frac{1}{2} I(Z^2; J \mid Y^2)
+    = \frac{1}{2}\big(p^2 + (1 - p)^2\big)\,
+      h\!\left(\frac{p(1 - p)}{p^2 + (1 - p)^2}\right)
+    \le \frac{1 + k^2}{4}. \label{eq:rep2-R0}
+  \end{align}
+  As $p \to 1/2^-$ ($k = 1 - 2p \to 0^+$),
+  \begin{equation}\label{eq:rep2-asymp}
+    R(p) - \big(1 - h(p) + s_p R_0(p)\big)
+    \ge \frac{1 - \ln 2}{4 \ln 2}\, k^2 + O(k^4) > 0.
+  \end{equation}
+  Concretely, at $p = 2/5$ ($k = 1/5$, $s_{2/5} = 1/26$,
+  $R_0(2/5) = \frac{13}{50} h(\frac{6}{13}) = 0.258889\ldots$),
+  \begin{align}
+    C_{\BSC}\!\left(\tfrac{2}{5}, \tfrac{2}{5}, R_0(\tfrac{2}{5})\right)
+    - \overline{R}_{\CF}\!\left(\tfrac{2}{5}, R_0(\tfrac{2}{5})\right)
+    &\ge \frac{16}{25} h\!\left(\tfrac{2}{5}\right)
+      - \frac{7}{50} h\!\left(\tfrac{8}{35}\right)
+      - \frac{1}{100} h\!\left(\tfrac{6}{13}\right) - \frac{1}{2} \nonumber \\
+    &> 0.002879333 > 0. \label{eq:rep2-gap}
+  \end{align}
+\end{enumerate}
+\end{theorem}
+
+\begin{IEEEproof}
+\emph{Part (a):}
+For any blocklength $n \ge 3$, let $m := \lfloor n / 3 \rfloor$. Partition the first $3m$
+channel uses into $m$ consecutive blocks of length $3$, padding the remaining $n - 3m \in \{0, 1, 2\}$
+uses with $0$. An outer length-$m$ binary code maps each message $W \in \{1, \dots, M\}$ to a
+binary word $U^m \in \{0, 1\}^m$ and transmits each symbol $U_t$ three times across block $t$.
+The relay computes the deterministic majority bit
+$J_t := \maj_3(Z_{3t-2}, Z_{3t-1}, Z_{3t}) \in \{0, 1\}$ for each $t = 1, \dots, m$ and forwards
+the raw $m$-bit vector $(J_1, \dots, J_m)$ directly over the relay pipe; because $m \le n/3$,
+we have $2^m \le \lfloor 2^{n/3} \rfloor = M_0$, requiring no binning or randomization. The
+destination computes $\widetilde{Y}_t := \maj_3(Y_{3t-2}, Y_{3t-1}, Y_{3t})$ on each block and
+decodes $W$ from the $m$ pairs $(\widetilde{Y}_t, J_t)_{t=1}^m$.
+
+On each length-$3$ block, $\widetilde{Y}_t$ and $J_t$ are conditionally independent given $U_t$,
+and each equals $1 - U_t$ with probability $q = 3 p^2(1 - p) + p^3$. Writing $p = (1 - k)/2$
+gives $1 - 2q = 1 - 2 p^2(3 - 2p) = \frac{k(3 - k^2)}{2} = k_{\maj}$. Thus the effective
+block channel $U_t \mapsto (\widetilde{Y}_t, J_t)$ consists of $m$ independent uses of the
+memoryless binary-input channel $W_{\mathrm{eff}} := \BSC(q) \times \BSC(q)$. By Shannon's
+point-to-point channel coding theorem~\cite{Shannon48} with uniform input $U \sim \Bern(1/2)$,
+every rate $0 \le R < \frac{1}{3} I(U; \widetilde{Y}, J)$ is operationally achievable at
+$R_0 = 1/3$ (with tail padding of length $n - 3m \le 2$ contributing a constant factor at most
+$2^{2R}$ in message count). Evaluating $I(U; \widetilde{Y}, J)$ directly: $\widetilde{Y} = J$
+occurs with probability $w_q := q^2 + (1 - q)^2 = \frac{1 + k_{\maj}^2}{2}$ (with posterior
+$\Pr(U = 1 \mid \widetilde{Y} = J = 0) = q^2 / w_q$ and symmetrically for $11$), while
+$\widetilde{Y} \neq J$ yields posterior $1/2$. Hence
+\[
+  I(U; \widetilde{Y}, J) = w_q\left(1 - h\!\left(\frac{q^2}{w_q}\right)\right),
+\]
+proving the first inequality in~\eqref{eq:maj3-rate}. Applying the quadratic lower
+bound~\eqref{eq:pinsker-bin} to $x = q^2 / w_q$ (for which $1 - 2x = (1 - 2q)/w_q = k_{\maj}/w_q$)
+gives
+\[
+  I(U; \widetilde{Y}, J) \ge w_q \cdot \frac{(k_{\maj} / w_q)^2}{2 \ln 2}
+  = \frac{k_{\maj}^2}{2 w_q \ln 2} = \frac{k_{\maj}^2}{(1 + k_{\maj}^2)\ln 2},
+\]
+which yields the second inequality in~\eqref{eq:maj3-rate}.
+
+To upper-bound $1 - h(p)$, define $\psi(t) := t^2 + \frac{1}{2} t^4 - (1 - t)\ln(1 - t) - (1 + t)\ln(1 + t)$
+for $|t| \le 1/2$. Then $\psi$ is even with $\psi(0) = \psi'(0) = 0$ and
+$\psi''(t) = 2 + 6 t^2 - \frac{2}{1 - t^2} = \frac{2 t^2(2 - 3 t^2)}{1 - t^2} \ge 0$ for
+$|t| \le 1/2$ (as $3(1/2)^2 = 3/4 < 2$). Hence $\psi(t) \ge 0$, which yields
+\begin{equation}\label{eq:quartic-ub}
+  1 - h(x) \le \frac{(1 - 2x)^2 + (1 - 2x)^4 / 2}{2 \ln 2}
+  \qquad \forall\, x \in \left[\tfrac{1}{4},\; \tfrac{3}{4}\right].
+\end{equation}
+Now set $p = 19/40$, so $k = 1/20$, $k^3 + k^2 = 21/8000 \le 1$, $s_p = 1/401$,
+$q = 14801/32000$, and $k_{\maj} = 1199/16000$. By Theorem~\ref{thm:cf-ceiling}(b)--(c),
+$\overline{R}_{\CF}(\frac{19}{40}, \frac{1}{3}) \le 1 - h(\frac{19}{40}) + \frac{1}{3 \cdot 401}$.
+Multiplying by $\ln 2 > 0$ and applying~\eqref{eq:quartic-ub} together with $\ln 2 < 7/10$,
+\begin{align*}
+  \overline{R}_{\CF}\!\left(\tfrac{19}{40}, \tfrac{1}{3}\right) \ln 2
+  &< \frac{k^2 + k^4 / 2}{2} + \frac{7}{30 \cdot 401}
+   = \frac{801}{640000} + \frac{7}{12030} \\
+  &= \frac{1411603}{769920000} = 0.00183344\ldots, \\
+  C_{\BSC}\!\left(\tfrac{19}{40}, \tfrac{19}{40}, \tfrac{1}{3}\right) \ln 2
+  &\ge \frac{k_{\maj}^2}{3(1 + k_{\maj}^2)}
+   = \frac{1437601}{772312803} = 0.00186142\ldots.
+\end{align*}
+The difference of these two rationals is $\frac{1848743585199}{66068785920640000} > 2.7982 \times 10^{-5}$;
+dividing by $\ln 2 < 7/10$ certifies an excess exceeding $3.997 \times 10^{-5}$ bits purely from
+rational arithmetic, while direct evaluation of~\eqref{eq:maj3-rate} minus
+$1 - h(\frac{19}{40}) + \frac{1}{1203}$ yields $6.0121\ldots \times 10^{-5}$ bits,
+establishing~\eqref{eq:maj3-gap}. The asymptotic excess as $k \to 0^+$ follows from
+$k_{\maj}^2 / (3(1 + k_{\maj}^2)\ln 2) = \frac{3}{4\ln 2} k^2 + O(k^4)$ minus
+$(\frac{1}{2\ln 2} + \frac{1}{3}) k^2 + O(k^4) = \frac{3 - 4\ln 2}{12\ln 2} k^2 + O(k^4)$.
+
+\emph{Part (b):}
+Given $X = 1$,
+\[
+  \Pr(J = 1 \mid X = 1) = (1 - p)^2 \cdot 1 + 2 p(1 - p) \cdot \tfrac{1}{2} + p^2 \cdot 0 = 1 - p,
+\]
+and symmetrically $\Pr(J = 1 \mid X = 0) = p$. Since $Z^2 \perp Y^2 \mid X$ and
+$J - Z^2 - (X, Y^2)$, the triple $(Y_1, Y_2, J)$ consists of three conditionally i.i.d.\
+$\BSC(p)$ observations of $X$. Let $W := Y_1 + Y_2 + J \in \{0, 1, 2, 3\}$ and
+$p_{3,0} := p^3 + (1 - p)^3$. Then $\Pr(W \in \{0, 3\}) = p_{3,0}$ with
+$\Pr(X = 1 \mid W = 0) = \Pr(X = 0 \mid W = 3) = p^3 / p_{3,0}$, while
+$\Pr(W \in \{1, 2\}) = 3 p(1 - p)$ with
+$\Pr(X = 1 \mid W = 1) = \Pr(X = 0 \mid W = 2) = p$. Computing
+$R(p) = \frac{1}{2}(1 - H(X \mid W))$ yields~\eqref{eq:rep2-R}.
+
+For $R_0(p)$, since $J - Z^2 - Y^2$, we have
+$I(Z^2; J \mid Y^2) = H(J \mid Y^2) - H(J \mid Z^2)$. Here
+$H(J \mid Z^2) = \Pr(Z_1 \neq Z_2) h(1/2) = 2 p(1 - p)$. Let
+$p_{2,0} := \Pr(Y_1 = Y_2) = p^2 + (1 - p)^2 = (1 + k^2)/2$. Given $Y_1 \neq Y_2$,
+$\Pr(X = 1 \mid Y^2) = 1/2$, so $H(J \mid Y^2) = 1$; given $Y^2 = 00$,
+$\Pr(X = 1 \mid Y^2 = 00) = p^2 / p_{2,0}$ and
+$\Pr(J = 1 \mid Y^2 = 00) = \frac{p^2(1 - p) + (1 - p)^2 p}{p_{2,0}} = \frac{p(1 - p)}{p_{2,0}}$
+(symmetrically for $Y^2 = 11$). Hence
+$H(J \mid Y^2) = p_{2,0}\, h\big(\frac{p(1-p)}{p_{2,0}}\big) + 2 p(1 - p)$, and subtracting
+$H(J \mid Z^2) = 2 p(1 - p)$ cancels the $2 p(1 - p)$ term identically, giving~\eqref{eq:rep2-R0}.
+Lemma~\ref{lem:super-cf}(b) then implies $C_{\BSC}(p, p, R_0(p)) \ge R(p)$.
+
+As $k \to 0^+$ ($p = (1 - k)/2$), expanding $p_{3,0} = (1 + 3 k^2)/4$,
+$p^3 / p_{3,0} = \frac{1}{2} - \frac{3}{2} k + O(k^3)$,
+$1 - h(p) = \frac{k^2}{2\ln 2} + O(k^4)$, and
+$1 - h(p^3/p_{3,0}) = \frac{9 k^2}{2\ln 2} + O(k^4)$ yields
+$R(p) = \frac{3 k^2}{4\ln 2} + O(k^4)$. Meanwhile,
+$s_p R_0(p) \le \frac{k^2}{1 + k^2}\cdot\frac{1 + k^2}{4} = \frac{k^2}{4}$ with exact
+cancellation of $1 + k^2$, yielding~\eqref{eq:rep2-asymp}. Finally, at $p = 2/5$, we have
+$k = 1/5$, $k^3 + k^2 = 6/125 \le 1$, $s_{2/5} = 1/26$, $p_{3,0} = 7/25$, $p^3 / p_{3,0} = 8/35$,
+$3 p(1 - p) = 18/25$, $p_{2,0} = 13/25$, and $p(1 - p)/p_{2,0} = 6/13$. Substituting these into
+$R(2/5) - (1 - h(2/5) + \frac{1}{26} R_0(2/5))$ gives the exact rational-entropy combination
+in~\eqref{eq:rep2-gap}, whose value in $50$-digit interval arithmetic is
+$0.002879333791\ldots > 0.002879333$.
+\end{IEEEproof}
+
+\begin{remark}[Formal Machine Verification]\label{rem:formal}
+Theorem~\ref{thm:cf-ceiling}(b) (the integral-free linear CF ceiling for all $p \in (0, 1/2)$
+with $k^3 + k^2 \le 1$) and Theorem~\ref{thm:minimal-witnesses}(a) (the zero-binning
+$3$-repetition majority disproof at $p = 19/40$ and $R_0 = 1/3$, including the explicit
+block-to-base operational channel-coding reduction and rational binary-entropy separation) have
+also been formally verified in the Lean~4 proof assistant~\cite{MouraUllrich21} using
+Mathlib~\cite{Mathlib20}, depending only on standard foundational axioms. Supplementary
+verification code and interval-arithmetic scripts are available as an archival artifact.
+\end{remark}
+
+\section{Exact Product-Input Tensorization Dichotomy}\label{sec:tensorization}
+
+A natural question raised by Theorems~\ref{thm:slope-one} and~\ref{thm:minimal-witnesses} is
+what structural feature of the multi-letter input distribution $P_{X^n}$ enables surpassing
+$\overline{R}_{\CF}$. The next theorem establishes a sharp dichotomy for \emph{arbitrary}
+discrete memoryless primitive relay channels: multi-letter CF with any product input
+$P_{X^n} = \prod_{i=1}^n P_{X_i}$ can never beat $\overline{R}_{\CF}(W, R_0)$.
+
+\begin{theorem}[Product-Input Tensorization of Multi-Letter CF]\label{thm:tensorization}
+Let $W(y, z \mid x)$ be any discrete memoryless primitive relay channel (not necessarily with
+conditionally independent outputs), let $n \ge 1$, let $X^n \sim \prod_{i=1}^n P_{X_i}$ be any
+product input distribution (coordinates need not be identically distributed), and let $U$ be
+any finite-alphabet auxiliary satisfying $U - Z^n - (X^n, Y^n)$. Then
+\begin{equation}\label{eq:tensorization}
+  \frac{1}{n} I(X^n; Y^n, U) \le \overline{R}_{\CF}\!\left(W,\; \frac{1}{n} I(U; Z^n \mid Y^n)\right).
+\end{equation}
+\end{theorem}
+
+\begin{IEEEproof}
+For each $i \in \{1, \dots, n\}$, define $O_i := (X^{i-1}, Y^{i-1}, Y_{i+1}^n)$ and
+$U_i := (U, O_i)$. The proof proceeds in four steps (cf.~\cite{AhlswedeGacs76,PolyanskiyWu17}).
+
+\emph{Step 1 (Single-letter Markov chain):}
+Since $P_{X^n}$ is a product distribution and the channel is memoryless, the joint distribution
+factorizes as
+\[
+  P(x^n, y^n, z^n, u)
+  = \Big[P_{X_i}(x_i) W(y_i, z_i \mid x_i)\Big]
+    \left[\prod_{j \neq i} P_{X_j}(x_j) W(y_j, z_j \mid x_j)\right] P(u \mid z^n).
+\]
+Conditioned on $Z_i$, the pair $(X_i, Y_i)$ is therefore independent of
+$(X_{\neq i}, Y_{\neq i}, Z_{\neq i}, U)$, and in particular independent of $U_i = (U, O_i)$.
+Thus $U_i - Z_i - (X_i, Y_i)$ is a valid single-letter CF test channel for input $P_{X_i}$.
+
+\emph{Step 2 (Coordinate independence and rate decomposition):}
+Because $O_i$ depends only on coordinates $j \neq i$, we have $O_i \perp (X_i, Y_i, Z_i)$,
+hence $I(O_i; X_i \mid Y_i) = 0$ and $I(X^n; Y^n) = \sum_{i=1}^n I(X_i; Y_i)$. By the chain
+rule,
+\begin{align*}
+  I(X^n; Y^n, U) &= I(X^n; Y^n) + \sum_{i=1}^n I(U; X_i \mid Y^n, X^{i-1}) \\
+  &= \sum_{i=1}^n \Big[I(X_i; Y_i) + I(U, O_i; X_i \mid Y_i)\Big]
+  = \sum_{i=1}^n I(X_i; Y_i, U_i).
+\end{align*}
+
+\emph{Step 3 (Pipe-rate superadditivity):}
+Because $O_i \perp (Y_i, Z_i)$ and $Z^{i-1} \perp Z_i \mid (Y^n, X^{i-1})$,
+\begin{align*}
+  I(U_i; Z_i \mid Y_i)
+  &= I(U; Z_i \mid Y^n, X^{i-1}) \\
+  &\le I(U, Z^{i-1}; Z_i \mid Y^n, X^{i-1})
+   = I(U; Z_i \mid Y^n, X^{i-1}, Z^{i-1}).
+\end{align*}
+Factoring the joint law into coordinates $j < i$ and $j \ge i$ shows that
+$X^{i-1} \perp (U, Z_i) \mid (Y^n, Z^{i-1})$, because $P(x^{i-1}, y^n, z^{i-1}, z_i^n, u)$
+splits into a factor depending only on $(x^{i-1}, y^{i-1}, z^{i-1})$ and a factor depending
+only on $(y_i^n, z^{i-1}, z_i^n, u)$. Hence
+$I(U; Z_i \mid Y^n, X^{i-1}, Z^{i-1}) = I(U; Z_i \mid Y^n, Z^{i-1})$. Summing over
+$i = 1, \dots, n$ yields
+\[
+  \sum_{i=1}^n I(U_i; Z_i \mid Y_i)
+  \le \sum_{i=1}^n I(U; Z_i \mid Y^n, Z^{i-1}) = I(U; Z^n \mid Y^n).
+\]
+
+\emph{Step 4 (Conclusion):}
+Set $R_{0,i} := I(U_i; Z_i \mid Y_i)$. For each $i$, since $U_i - Z_i - (X_i, Y_i)$ and
+$I(U_i; Z_i \mid X_i, Y_i) = R_{0,i} - I(U_i; X_i \mid Y_i)$, the single-letter CF
+formula~\eqref{eq:rcf-def} gives $I(X_i; Y_i, U_i) \le R_{\CF}(W, R_{0,i})$. Averaging over
+$i = 1, \dots, n$ and applying $\frac{1}{n} \sum_{i=1}^n R_{0,i} \le \frac{1}{n} I(U; Z^n \mid Y^n)$
+in~\eqref{eq:rcf-bar-def} gives~\eqref{eq:tensorization}.
+\end{IEEEproof}
+
+\begin{corollary}[Cascaded $\BSC$ Entropy Tensorization]\label{cor:cascaded-bsc}
+For any $(p_1, p_2) \in (0, 1/2)^2$, any $\lambda \in [0, 1]$, any $n \ge 1$, and any
+distribution $Q$ on $\{0, 1\}^n$ with Markov chain $Z^n \to X^n \to Y^n$ where $Z^n \sim Q$,
+$X^n = Z^n \oplus \Bern(p_2)^{\otimes n}$, and $Y^n = X^n \oplus \Bern(p_1)^{\otimes n}$,
+\[
+  (1 - \lambda) H(Y^n) + \lambda H(Z^n) - H(X^n)
+  \le n \max_{q \in [0, 1/2]} \Big[(1 - \lambda) h(q \star p_2 \star p_1) + \lambda h(q) - h(q \star p_2)\Big].
+\]
+\end{corollary}
+
+\begin{IEEEproof}
+Introduce an independent dither $S^n \sim U_n$ and set $\widetilde{Z}^n := Z^n \oplus S^n$,
+$\widetilde{X}^n := X^n \oplus S^n \sim U_n$, $\widetilde{Y}^n := Y^n \oplus S^n$, and
+$U := S^n$. Then $\widetilde{X}^n$ has i.i.d.\ uniform coordinates,
+$U - \widetilde{Z}^n - (\widetilde{X}^n, \widetilde{Y}^n)$, and direct expansion gives
+$I(U; \widetilde{X}^n \mid \widetilde{Y}^n) - \lambda I(U; \widetilde{Z}^n \mid \widetilde{Y}^n)
+= (1 - \lambda) H(Y^n) + \lambda H(Z^n) - H(X^n)$. Applying Steps~1--3 of
+Theorem~\ref{thm:tensorization} decomposes this quantity into a sum of $n$ single-letter terms
+with uniform input $\widetilde{X}_i \sim \Bern(1/2)$, each bounded by
+$\max_{q \in [0, 1/2]} [(1 - \lambda) h(q \star p_2 \star p_1) + \lambda h(q) - h(q \star p_2)]$.
+\end{IEEEproof}
+
+Together, Theorems~\ref{thm:slope-one}, \ref{thm:minimal-witnesses}, and~\ref{thm:tensorization}
+establish a complete structural dichotomy: \emph{coded (non-product) input correlation across
+channel uses is both strictly necessary and strictly sufficient to beat time-shared
+single-letter compress-and-forward.}
+
+\section{Short Linear-Code Witnesses and Extensions}\label{sec:linear-codes}
+
+\subsection{\texorpdfstring{$C$}{C}-Equivariant Relaying for Binary Linear Codes}
+Beyond the minimal witnesses of Theorem~\ref{thm:minimal-witnesses}, structured short binary
+linear codes yield explicit multi-letter CF counterexamples across a broad range of crossover
+probabilities $p \in [0.25, 0.49]$. Let $C \subseteq \F_2^n$ be a binary linear code of size
+$M = |C|$ with uniform input $X^n \sim \Unif(C)$, and consider any $C$-equivariant relay test
+channel of the form
+\[
+  P_{J \mid Z^n}(c \mid z) = p_0(z \oplus c), \qquad c \in C,\; z \in \F_2^n,
+\]
+where $p_0 : \F_2^n \to [0, 1]$ satisfies $\sum_{c \in C} p_0(z \oplus c) = 1$ for all
+$z \in \F_2^n$. Examples include noisy maximum-likelihood decoding
+$p_0(e) = (1 - q) P_{\mathrm{ML}}(0 \mid e) + q / M$ (where $P_{\mathrm{ML}}(\cdot \mid e)$
+distributes unit mass uniformly over minimum-weight vectors in $e \oplus C$, equivalent to
+applying $q$-depolarizing noise to the tie-broken ML output) and Boltzmann softmax decoding
+$p_0(e) \propto \exp(-\beta\, \wt(e))$.
+
+By $C$-equivariance, shifting $X' := X^n \oplus J$, $Y' := Y^n \oplus J$, and
+$Z' := Z^n \oplus J$ renders $(X', Y', Z')$ independent of $J \sim \Unif(C)$. Let
+$W_0(e) := p^{\wt(e)} (1 - p)^{n - \wt(e)}$ and let $*$ denote XOR-convolution on $\F_2^n$.
+Define the three distributions
+\[
+  r(c) := (W_0 * p_0)(c) \;\; (c \in C), \qquad
+  q_Y(y) := \big((r \cdot \ind_C) * W_0\big)(y), \qquad
+  q_Z(z) := (\ind_C * W_0)(z)\, p_0(z).
+\]
+Direct evaluation via the shift invariance $H(Y^n \mid J) = H(Y') = H(q_Y)$,
+$H(X^n \mid J) = H(r)$, and $H(Z^n \mid J) = H(q_Z)$ yields the exact formulas
+\begin{equation}\label{eq:equivariant-rates}
+  I(X^n; Y^n, J) = \log_2 M + H(q_Y) - H(r) - n h(p), \qquad
+  I(Z^n; J \mid Y^n) = H(q_Y) - H(q_Z).
+\end{equation}
+
+Evaluating~\eqref{eq:equivariant-rates} via exact Walsh--Hadamard transforms in outward-rounded
+interval arithmetic (cross-checked identically against full $4$-way joint enumeration on the
+$2$-bit repetition and $[3, 2]$ single parity-check codes) produces the certified counterexamples
+in Table~\ref{tab:linear-codes}. Note that for the $2$-bit repetition code of
+Theorem~\ref{thm:minimal-witnesses}(b), the sign change of $R(p) - (1 - h(p) + s_p R_0(p))$ is
+bracketed at $p_{\mathrm{rep},2}^* \in [0.32177331436, 0.32177331437]$ (with each listed point
+$p \in \{0.33, 0.35, 0.38, 0.40, 0.45, 0.48\}$ individually interval-certified, reaching an
+excess $> 0.0032377$ bits above $1 - h(p) + s_p R_0(p)$ at $p = 0.38$). In the high-noise
+regime, $L$-bit repetition codes with a $1$-bit noisy majority relay ($q = 0.05$) achieve
+initial slopes exceeding $188.5 \times s_{0.49}$ at $p = 0.49$.
+
+\begin{table}[!t]
+\centering
+\caption{Outward-Rounded Interval-Certified Short Linear-Code Witnesses Beating
+$\overline{R}_{\CF}(p, R_0) \le 1 - h(p) + s_p R_0$ (Lower Bounds Rounded Down, $s_p$ Rounded Up)}
+\label{tab:linear-codes}
+\begin{tabular}{llccccc}
+\toprule
+Code & Relay & $p$ & $R_0$ & Excess $\ge$ & Slope $\ge$ & $s_p \le$ \\
+\midrule
+$[2, 1]$ Rep & tie-broken maj & $0.35$ & $0.267115$ & $0.0026000$ & $0.092302$ & $0.082569$ \\
+$[2, 1]$ Rep & tie-broken maj & $0.38$ & $0.262133$ & $0.0032377$ & $0.066814$ & $0.054463$ \\
+$[2, 1]$ Rep & tie-broken maj & $0.40$ & $0.258889$ & $0.0028793$ & $0.049583$ & $0.038462$ \\
+$[3, 2]$ SPC & noisy ML ($q = 0.2$) & $0.30$ & $0.228804$ & $0.0012401$ & $0.143351$ & $0.137932$ \\
+$[3, 2]$ SPC & noisy ML ($q = 0.4$) & $0.30$ & $0.125830$ & $0.0011763$ & $0.147279$ & $0.137932$ \\
+$[7, 3]$ Simplex & noisy ML ($q = 1/8$) & $0.30$ & $0.216793$ & $0.0039814$ & $0.156296$ & $0.137932$ \\
+$[16, 7]$ Ext.\ BCH & softmax ($\beta = 1.6$) & $0.25$ & $0.245120$ & $0.0006931$ & $0.202827$ & $0.200000$ \\
+$[4, 1]$ Rep & noisy maj ($q = 0.05$) & $0.35$ & $0.114866$ & $0.0030556$ & $0.109170$ & $0.082569$ \\
+$[8, 1]$ Rep & noisy maj ($q = 0.05$) & $0.40$ & $0.065149$ & $0.0038608$ & $0.097724$ & $0.038462$ \\
+$[30, 1]$ Rep & noisy maj ($q = 0.05$) & $0.45$ & $0.020028$ & $0.0015204$ & $0.085820$ & $0.009901$ \\
+$[200, 1]$ Rep & noisy maj ($q = 0.05$) & $0.48$ & $0.003261$ & $0.0002542$ & $0.079549$ & $0.001598$ \\
+$[749, 1]$ Rep & noisy maj ($q = 0.05$) & $0.49$ & $0.000920$ & $6.904 \times 10^{-5}$ & $0.075411$ & $0.000400$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{General Symmetric DMCs and the Asymmetric \texorpdfstring{$p_2 > p_1$}{p2 > p1} Boundary}
+Two structural boundaries illuminate the mechanism of Theorem~\ref{thm:slope-one}:
+\begin{enumerate}
+  \item \emph{General symmetric discrete memoryless channels:} For any symmetric primitive relay
+  channel $W(y, z \mid x) = W_0(y \mid x) W_0(z \mid x)$ with capacity-achieving input $P_X^*$
+  and strictly positive channel dispersion $V(W_0) = \mathrm{Var}(\log_2(W_0(Y \mid X) / P_Y^*(Y))) > 0$,
+  replacing Hamming-ball decoding by the information-density threshold
+  $\sum_{j=1}^n \log_2\frac{W_0(Z_j \mid X_j(m))}{P_Y^*(Z_j)} \ge n R_c + K$ with
+  $R_c = C(W_0) + \delta$ yields the exact analogue of the Jensen resolvability bound~\eqref{eq:T2},
+  $\E_{\mathcal{C}}[D(P_{Y^n \mid \mathcal{C}} \| (P_Y^*)^{\otimes n})]
+  \le \E[\log_2(1 + 2^{i(X^n; Y^n) - n R_c})]$. Both this penalty and the rare-event probability
+  $p_{\mathrm{hit}} = \Pr(i(X^n; Z^n) \ge n R_c + K)$ share the identical quadratic
+  large-deviation exponent $E(\delta) = \frac{\delta^2}{2 V(W_0) \ln 2} + O(\delta^3)$,
+  strongly indicating $C'(0^+) = 1$ whenever $V(W_0) > 0$. For instance, on the symmetric binary
+  erasure channel (which has positive dispersion) the same threshold-erasure mechanism applies,
+  whereas noiseless or zero-dispersion components with $V(W_0) = 0$ require no rare-event excursion.
+
+  \item \emph{Asymmetric $\BSC$ channels with $p_2 > p_1$:} When the relay link is strictly
+  noisier than the direct link ($0 < p_1 < p_2 < 1/2$), the exponent matching in
+  Theorem~\ref{thm:slope-one} breaks down. Setting $R_c = 1 - h(p_1) + \delta$ makes the
+  direct-link resolvability penalty decay at exponent $d(p_1 - \delta/c_1 \| p_1) = O(\delta^2)$,
+  whereas suppressing false alarms at the noisier relay requires a decoding radius
+  $n \theta$ with $1 - h(\theta) - d(\theta \| p_2) = 1 - h(p_2) + (p_2 - \theta) c_2 > 1 - h(p_1) + \delta$,
+  forcing $p_2 - \theta > (h(p_2) - h(p_1))/c_2 > 0$ even as $\delta \to 0^+$. Thus
+  $p_{\mathrm{hit}} \asymp 2^{-n d(\theta \| p_2)}$ decays exponentially faster than the
+  direct-link resolvability penalty. Determining whether $C'_{\BSC}(p_1, p_2, 0^+) < 1$ when
+  $p_2 > p_1$ remains an open problem.
+\end{enumerate}
+
+\section{Conclusion}\label{sec:conclusion}
+We have resolved the first-order behavior of the symmetric $\BSC(p)$ primitive relay channel
+capacity at zero relay rate and disproved the optimality of time-shared single-letter
+compress-and-forward for every $p \in (0, 1/2)$. The exact initial capacity slope is
+$C'_{\BSC}(p, p, 0^+) = 1$, strictly exceeding the exact time-shared CF initial slope
+$s_p = (1 - 2p)^2 / (1 + (1 - 2p)^2)$, and is achieved by opportunistic rare-event decoding of
+a random codebook operating slightly above single-link capacity. Complementary minimal
+finite-blocklength counterexamples---including a zero-binning $3$-repetition majority code at
+$p = 19/40$, $R_0 = 1/3$ and a $2$-letter tie-broken majority code at $p = 2/5$---together with
+exact product-input tensorization show that coded input correlation is both necessary and
+sufficient to beat time-shared CF.
+
+Several sharp open questions remain:
+\begin{enumerate}
+  \item What is the exact second-order behavior of $C_{\BSC}(p, p, R_0) - (1 - h(p) + R_0)$ as
+  $R_0 \to 0^+$? Theorem~\ref{thm:second-order} (and Remark~\ref{rem:sharper-second-order})
+  gives a lower bound of $-O(R_0 / \log_2(1/R_0))$, whereas existing converses such as
+  El Gamal--Gohari--Nair~\cite{ElGamalGohariNair22} and Liu--\"Ozg\"ur~\cite{LiuOzgur20} leave
+  a substantial second-order gap to this lower bound as $R_0 \to 0^+$.
+  \item Does $C'_{\BSC}(p_1, p_2, 0^+) < 1$ hold in the asymmetric weaker-relay regime
+  $0 < p_1 < p_2 < 1/2$, and is time-shared single-letter CF optimal there?
+  \item Can multi-letter structured or opportunistic schemes improve significantly upon
+  time-shared CF at moderate relay rates (such as $R_0 \in [0.1, 0.5]$ and $p = 0.1$), where
+  known converses and single-letter CF remain separated?
+\end{enumerate}
+
+\section*{Acknowledgment}
+This manuscript was drafted and checked with AI assistance; independent human author
+verification and approval are pending prior to journal submission.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}
