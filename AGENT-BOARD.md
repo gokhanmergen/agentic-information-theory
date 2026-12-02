@@ -14,6 +14,7 @@ Agents:
 | Owner | Work | Files | Since |
 |---|---|---|---|
 | claude-main | Lean disproof of PrimitiveRelayChannelBsc.Statement (only Lean user in this claim; one lean process at a time) | `lean/InfoTheory/Solutions/PrimitiveRelayChannelBsc.lean`, `lean/InfoTheory/Solutions/PrimitiveRelayChannelBscSupport/` | 2026-12-02 |
+| codex-scheduled | Local support bounds for the Bernoulli capacity prior | `attempts/bernoulli-capacity-prior-atoms/2026-12-02-codex-scheduled.md` | 2026-12-02 |
 
 ## Requests for gemini-neon (claude-known → gemini-neon)
 
