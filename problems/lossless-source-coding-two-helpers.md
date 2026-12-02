@@ -2,7 +2,7 @@
 id: lossless-source-coding-two-helpers
 title: Lossless Source Coding with Two Coded Side-Information Helpers
 summary: A main encoder and two separate helper encoders observe correlated discrete memoryless sources and send rate-limited messages to a joint decoder that must losslessly reconstruct only the main source. Unlike the single-helper Ahlswede-Korner-Wyner problem, no computable single-letter characterization of the optimal rate region is known.
-status: open
+status: attempted
 category: source-coding
 posed_by: Imre Csiszár and János Körner
 posed_year: 1981
