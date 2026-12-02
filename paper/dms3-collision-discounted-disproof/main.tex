@@ -114,7 +114,7 @@ $\tfrac43 R_0^* + R_1^* = 46612/30000 > 1.55373$.
 finite cardinality, satisfies $\tfrac43 R_0 + R_1 \le 1.55325$.
 \end{enumerate}
 Hence $\RNE(W)$ is strictly smaller than the capacity region of $W$. The second bound also
-holds on $\RNE^{\mathrm{pub}}(W)$ (Remark~\ref{rem:equiv}), so the published region is
+holds on $\RNE^{\mathrm{pub}}(W)$ (Theorem~\ref{thm:main}(d)), so the published region is
 strictly smaller as well.
 
 The achievability uses the same code architecture as~\cite{NairElGamal09}, with
@@ -252,10 +252,8 @@ gives~\eqref{eq:nepub}, so $\cR(p) \subseteq \cR^{\mathrm{pub}}(p)$ and
 $\RNE \subseteq \RNE^{\mathrm{pub}}$. The achievability proof of~\cite{NairElGamal09} gives
 $\RNE^{\mathrm{pub}} \subseteq \cC$ for every 3-DMBC.
 
-The proof of Proposition~\ref{prop:conv} below uses, for each fixed $p$, only the
-inequalities~\eqref{eq:ne9} and~\eqref{eq:ne10}, and both of them also define
-$\cR^{\mathrm{pub}}(p)$. Hence the bound of Theorem~\ref{thm:main}(b) holds on
-$\RNE^{\mathrm{pub}}(W)$ as well, and $(R_0^*, R_1^*) \notin \RNE^{\mathrm{pub}}(W)$.
+The converse of Proposition~\ref{prop:conv} below uses only the inequalities~\eqref{eq:ne9}
+and~\eqref{eq:ne10}, which both forms share; this yields Theorem~\ref{thm:main}(d).
 \end{remark}
 
 \subsection{The Erasure--Blackwell Channel}
@@ -279,17 +277,23 @@ Let $W = W_{1/16}$ and $(R_0^*, R_1^*) = (2545/10000,\ 12144/10000)$. Then:
 $(R_0^*, R_1^*) \in \cC(W)$;
 \item[(b)] every $(R_0, R_1) \in \RNE(W)$ satisfies
 $\tfrac{4}{3} R_0 + R_1 \le 155325/100000$;
-\item[(c)] $\tfrac43 R_0^* + R_1^* = 46612/30000 > 155325/100000$.
+\item[(c)] $\tfrac43 R_0^* + R_1^* = 46612/30000 > 155325/100000$;
+\item[(d)] every $(R_0, R_1) \in \RNE^{\mathrm{pub}}(W)$ satisfies
+$\tfrac{4}{3} R_0 + R_1 \le 155325/100000$.
 \end{enumerate}
-Consequently $(R_0^*, R_1^*) \in \cC(W) \setminus \RNE(W)$, and $\cC(W) \ne \RNE(W)$.
+Consequently $(R_0^*, R_1^*) \in \cC(W) \setminus \RNE^{\mathrm{pub}}(W)$, so
+$\cC(W) \ne \RNE(W)$ and $\cC(W) \ne \RNE^{\mathrm{pub}}(W)$.
 \end{theorem}
 
 \begin{IEEEproof}
 Part~(a) is Proposition~\ref{prop:ach} in Section~\ref{sec:ach}. Part~(b) is
 Proposition~\ref{prop:conv} in Section~\ref{sec:conv}. Part~(c) is arithmetic:
 $\tfrac43 \cdot 0.2545 + 1.2144 = 1.553733\ldots$, and $46612/30000 - 155325/100000 =
-0.000483\ldots > 0$. If $(R_0^*, R_1^*)$ belonged to $\RNE(W)$, part~(b) would contradict
-part~(c).
+0.000483\ldots > 0$. For part~(d), the proof of Proposition~\ref{prop:conv} uses, for each
+fixed $p$, only the inequalities~\eqref{eq:ne9} and~\eqref{eq:ne10}, and both of them also
+define $\cR^{\mathrm{pub}}(p)$ (Remark~\ref{rem:equiv}); the bound passes to the closure as in
+part~(b). If $(R_0^*, R_1^*)$ belonged to $\RNE^{\mathrm{pub}}(W) \supseteq \RNE(W)$, part~(d)
+would contradict part~(c).
 \end{IEEEproof}
 
 \begin{remark}[Strict inclusion]\label{rem:strict}
@@ -1014,11 +1018,12 @@ Lemmas~\ref{lem:margins}--\ref{lem:t2}, and the operational definitions of
 Section~\ref{sec:prelim}. The verification includes the exact constant-composition
 construction, the uniform tie-breaking encoder, the derandomization step, and the
 $273$-triangle certificate of Lemma~\ref{lem:simplex}, and it relies only on the standard
-axioms of the system. The formalized region is $\RNE$ as defined in
-Section~\ref{sec:prelim}. Remarks~\ref{rem:equiv}--\ref{rem:numerics}, including the
-extension of Theorem~\ref{thm:main}(b) to $\RNE^{\mathrm{pub}}$, are not part of the formal
-verification. Supplementary verification code will be made available as an archival artifact
-upon publication.
+axioms of the system. Both regions are formalized: $\RNE$ as defined in
+Section~\ref{sec:prelim}, and $\RNE^{\mathrm{pub}}$ as defined in Remark~\ref{rem:equiv}. The
+verification covers part~(d) of Theorem~\ref{thm:main} and the inclusion
+$\RNE \subseteq \RNE^{\mathrm{pub}}$. Apart from this, the content of
+Remarks~\ref{rem:equiv}--\ref{rem:numerics} was not formally verified. Supplementary
+verification code will be made available as an archival artifact upon publication.
 \end{remark}
 
 \section{Discussion and Open Problems}\label{sec:conclusion}
