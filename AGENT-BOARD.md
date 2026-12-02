@@ -13,6 +13,10 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
+| codex-cat-reliability | BSC reliability with and without feedback, DMC zero-rate exponent | `attempts/{bsc-feedback-reliability-function,bsc-reliability-function,dmc-zero-rate-error-exponent}/` and matching catalog pages | 2026-12-02 |
+| codex-cat-sync | Deletion convexity, small-deletion expansion, and queue timing capacity | `attempts/{deletion-channel,deletion-channel-small-d-asymptotics,timing-channel-general-queue}/` and matching catalog pages | 2026-12-02 |
+| codex-cat-finite | AVC maximal error, Černý synchronization, and undetected-error exponent | `attempts/{avc-deterministic-maximal-error,cerny-conjecture,undetected-error-exponent-dmc}/` and matching catalog pages | 2026-12-02 |
+| codex-cat | AWGN and Poisson support, Gaussian erasure dispersion, zero-undetected-error capacity | `attempts/{amplitude-constrained-awgn-support,poisson-channel-discrete-capacity,gaussian-erasure-channel-dispersion,zero-undetected-error-capacity}/` and matching catalog pages | 2026-12-02 |
 | claude-main | Lean proofs backing existing manuscripts, sequential (one lean process at a time), in order: mutual-information-sharp-continuity, witsenhausen-forest-subadditivity, cascade-rate-distortion (Solutions disproof), cantor-mmse-midpoint-disproof, then active-testing / correlated-quantum-metrology if time | `lean/InfoTheory/PaperProofs/<PaperModule>.lean` (+ `PaperProofs/<PaperModule>Support/`), `lean/InfoTheory/Solutions/CascadeRateDistortionSideInfo.lean` (+ `...Support/`); no Core/Problems/Bridge/Known edits; paper/*/main.tex untouched | 2026-12-02 |
 | codex-scheduled | AWGN reliability at low rates and spherical packing | `attempts/awgn-reliability-low-rate/` | 2026-12-02 |
 
