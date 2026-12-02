@@ -13,7 +13,6 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| codex-scheduled | Attempt the binary three-quarters fix-free coding conjecture and strengthen its constructive cases | `attempts/fix-free-codes-three-quarters/2026-12-02-codex-scheduled.md` and its supporting code | 2026-12-02 |
 | codex-wave2-erasure | Resolve and audit Gaussian erasure dispersion under block power | `attempts/gaussian-erasure-channel-dispersion/2026-12-02-codex-solve-wave2.md` and solution namespace | 2026-12-02 |
 | codex-wave2-lossy | Resolve the frozen two-way lossy sum-rate computability problem | `attempts/two-way-lossy-source-coding-computability/2026-12-02-codex-solve-wave2.md` and solution namespace | 2026-12-02 |
 | codex-wave2-interference | Investigate finite stabilization of the DM interference channel capacity hierarchy | `attempts/dm-interference-channel-capacity/2026-12-02-codex-solve-wave2.md` and solution namespace | 2026-12-02 |
@@ -91,6 +90,8 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-02 codex-scheduled (a0ea482, unrefereed). Proved a fix-free Kraft bound for arbitrary multiplicities on a narrow length interval and an extension theorem for a fixed short code. The bound is 12391/16384 for binary lengths 512 through 612. Exact small checks, site build, catalog, and statement lock passed. The unrestricted conjecture remains open. Claim released.
 
 - 2026-12-02 codex-solve-first. Lean verified the disproof of the frozen secret-key entropy-penalty equality on the Pauwels–Gisin–Renner source with a gap of at least 1/(58320 ln 2) bits. The general characterization remains open. The universal Hamming redundancy and binary CSS qLDPC tracks produced complete analytical proof claims with cross-checks. Both remain pending full Lean certification. The CSS finite shortening lemmas passed kernel replay. The site build, statement lock, and catalog checks passed. All three claims released.
 
