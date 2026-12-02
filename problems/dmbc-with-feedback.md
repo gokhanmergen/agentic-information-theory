@@ -90,7 +90,7 @@ coding with distributed lossy source coding.
 - C.-C. Wang, "On the capacity of 1-to-$K$ broadcast packet erasure channels with channel output
   feedback," *IEEE Trans. Inf. Theory*, vol. 58, no. 2, pp. 931–956, 2012.
 - O. Shayevitz and M. Wigger, "On the capacity of the discrete memoryless broadcast channel with
-  feedback," *IEEE Trans. Inf. Theory*, vol. 59, no. 3, pp. 1329–1345, 2013 (arXiv:1012.0110).
+  feedback," *IEEE Trans. Inf. Theory*, vol. 59, no. 3, pp. 1329–1345, 2013 (arXiv:1012.6012).
 - R. Venkataramanan and S. S. Pradhan, "An achievable rate region for the broadcast channel with
   feedback," *IEEE Trans. Inf. Theory*, vol. 59, no. 10, pp. 6175–6191, 2013.
 - A. El Gamal and Y.-H. Kim, *Network Information Theory*, Cambridge Univ. Press, 2011, Ch. 17.

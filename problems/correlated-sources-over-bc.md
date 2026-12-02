@@ -59,7 +59,7 @@ an exact Gács–Körner common part plus independent private parts.
   avoids explicitly extracting the Gács–Körner common part.
 - **Outer bounds.** Cooperative and single-user cut-set necessary conditions require
   $H(U) \le \max_{p(x)} I(X; Y_1)$, $H(V) \le \max_{p(x)} I(X; Y_2)$, and
-  $H(U, V) \le \max_{p(x)} I(X; Y_1, Y_2)$ at $\rho = 1$. Gohari and Anantharam (2012) derived
+  $H(U, V) \le \max_{p(x)} I(X; Y_1, Y_2)$ at $\rho = 1$. Gohari and Anantharam (2014) derived
   tighter single-letter outer bounds extending Nair–El Gamal-style broadcast outer bounds, which do
   not match the Han–Costa / Kramer–Nair inner bound in general.
 - **Solved special cases.** Necessary and sufficient conditions are known for degraded message/source
@@ -82,8 +82,8 @@ an exact Gács–Körner common part plus independent private parts.
   *Proc. IEEE Int. Symp. Inf. Theory (ISIT)*, pp. 2777–2779, 2009 (arXiv:0903.5262).
 - S. I. Bross, A. Lapidoth, and S. Tinguely, "Broadcasting correlated Gaussians," *IEEE Trans. Inf.
   Theory*, vol. 56, no. 7, pp. 3057–3068, 2010.
-- A. Gohari and V. Anantharam, "Evaluation of Marton's inner bound for the general broadcast
-  channel," *IEEE Trans. Inf. Theory*, vol. 58, no. 2, pp. 608–619, 2012.
+- A. Gohari and V. Anantharam, "Infeasibility proof and information state in network information
+  theory," *IEEE Trans. Inf. Theory*, vol. 60, no. 10, pp. 5992–6004, 2014.
 - P. Minero, S. H. Lim, and Y.-H. Kim, "A unified approach to hybrid coding," *IEEE Trans. Inf.
   Theory*, vol. 61, no. 4, pp. 1509–1523, 2015.
 - A. El Gamal and Y.-H. Kim, *Network Information Theory*, Cambridge Univ. Press, 2011, Ch. 14.

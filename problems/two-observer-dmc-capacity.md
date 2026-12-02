@@ -57,11 +57,11 @@ oblivious relays* or *cloud radio access network (C-RAN) uplink* with finite-cap
 (Sanderovich, Shamai, Steinberg, & Kramer 2008; Simeone et al. 2009; Aguerri, Zaidi, Caire, &
 Shamai 2019).
 
-In contrast to the **single-observer** model ($R_2 = 0$, or one observer seeing $(Y_1, Y_2)$),
-where the capacity is completely characterized by the single-letter information bottleneck /
-compress-and-forward formula
-$$C(W, R_1, 0) = \max_{p(x)\, p(u \mid y_1) :\, I(Y_1; U) \le R_1} I(X; U),$$
-adding a second distributed observer couples channel coding with the **distributed source coding**
+In contrast to the **single-observer** model ($R_2 = 0$), where an observer that knows the
+codebook can simply decode and forward, so that $C(W, R_1, 0) = \min\{C(W_1), R_1\}$ (and the
+single-letter information-bottleneck formula
+$\max_{p(x)\, p(u \mid y_1) :\, I(Y_1; U) \le R_1} I(X; U)$ is the capacity only for an
+*oblivious* observer), adding a second distributed observer couples channel coding with the **distributed source coding**
 (Berger–Tung / multiterminal CEO) problem: the two observers must compress correlated noisy
 observations $(Y_1^n, Y_2^n)$ of the codeword $X^n$ without cooperating with one another. When
 $Y_1$ and $Y_2$ have arbitrary conditional correlation given $X$, this inherits the full
@@ -71,14 +71,21 @@ help distributed compression).
 
 ## What is known
 
-- **One-observer special case ($R_2 = 0$):** Completely solved by the single-letter formula
-  $C(W, R_1, 0) = \max_{p(x)\, p(u_1 \mid y_1) :\, I(Y_1; U_1) \le R_1} I(X; U_1)$ (Csiszár–Körner
-  1981, Ch. 3 §2; Ahlswede–Körner 1975 helper / Wyner–Ahlswede–Körner connection).
+- **One-observer special case ($R_2 = 0$):** For the codes defined above (the observer's map
+  $g_1$ may depend on the codebook), $C(W, R_1, 0) = \min\{C(W_1), R_1\}$: decode-and-forward
+  achieves it, and $R_X \le R_1$ and $R_X \le C(W_1)$ are immediate converses. The
+  single-letter information-bottleneck formula
+  $\max_{p(x)\, p(u_1 \mid y_1) :\, I(Y_1; U_1) \le R_1} I(X; U_1)$ is the capacity of the
+  *oblivious*-observer model (Sanderovich et al. 2008) and is strictly smaller in general
+  (e.g. for $W_1 = \mathrm{BSC}(p)$, $0 < p < 1/2$, and $0 < R_1 \le 1 - h(p)$).
 - **One unlimited observer ($R_2 \ge \log_2 |\mathcal{Y}_2|$):** When observer 2 can forward
-  $Y_2^n$ losslessly to the decoder, the problem reduces to Wyner–Ziv / compress-and-forward with
-  decoder side information $Y_2^n$, which has the single-letter capacity
-  $\max_{p(x)\, p(u_1 \mid y_1) :\, I(Y_1; U_1 \mid Y_2) \le R_1} I(X; U_1, Y_2)$ (Csiszár–Körner
-  1981; Sanderovich et al. 2008).
+  $Y_2^n$ losslessly to the decoder, the problem is exactly the discrete memoryless *primitive
+  relay channel* (relay output $Y_1$, destination output $Y_2$, relay link rate $R_1$), whose
+  capacity is open in general. The Wyner–Ziv / compress-and-forward rate
+  $\max_{p(x)\, p(u_1 \mid y_1) :\, I(Y_1; U_1 \mid Y_2) \le R_1} I(X; U_1, Y_2)$ is achievable,
+  and it is the capacity for an *oblivious* observer 1 (Sanderovich et al. 2008), but it is not
+  optimal for the codes defined above: when $Y_2$ is independent of $X$ it reduces to the
+  information-bottleneck value, below $\min\{C(W_1), R_1\}$.
 - **Oblivious relays with conditionally independent observations ($Y_1 - X - Y_2$):** When the
   two observers are oblivious to the transmitter's codebook (formally modeled via randomized
   codebooks averaged over all relay mappings) and $W(y_1, y_2 \mid x) = W_1(y_1 \mid x) W_2(y_2 \mid x)$,

@@ -67,7 +67,8 @@ coloring and Shannon's zero-error capacity).
 ## What is known
 
 - **Strict separation from average error (Dueck 1978):** Dueck constructed an explicit DM-MAC
-  (with $|\mathcal{X}_1| = |\mathcal{X}_2| = 3$, $|\mathcal{Y}| = 4$, deterministic output map)
+  (the "contraction channel": $|\mathcal{X}_1| = 4$, $|\mathcal{X}_2| = 2$, output
+  $(Y_1, Y_2)$ with $|\mathcal{Y}_1| = 6$ and $Y_2 = X_2$, deterministic; see Cai 2014, §2.2)
   whose deterministic maximal-error capacity region $\mathcal{C}_{\mathrm{max}}(W)$ is strictly
   smaller than the Ahlswede–Liao average-error region $\mathcal{C}_{\mathrm{avg}}(W)$.
 - **Connection to randomized encoders and AVC maximal error (Ahlswede 1982; Ahlswede–Cai 1999):**
@@ -123,6 +124,8 @@ coloring and Shannon's zero-error capacity).
   pp. 271–272, Discussion p. 283, and Problem 3\* p. 284.
 - R. Ahlswede, "An elementary proof of the strong converse theorem for the multiple-access
   channel," *J. Combin., Inform. System Sci.*, vol. 7, no. 3, pp. 216–230, 1982.
+- N. Cai, "The maximum error probability criterion, random encoder, and feedback, in multiple
+  input channels," *Entropy*, vol. 16, no. 3, pp. 1211–1242, 2014.
 - R. Ahlswede and N. Cai, "Correlated sources help transmission over an arbitrarily varying
   channel," *IEEE Trans. Inf. Theory*, vol. 45, no. 4, pp. 1254–1255, 1999.
 - A. El Gamal and Y.-H. Kim, *Network Information Theory*, Cambridge Univ. Press, 2011, Ch. 4.
