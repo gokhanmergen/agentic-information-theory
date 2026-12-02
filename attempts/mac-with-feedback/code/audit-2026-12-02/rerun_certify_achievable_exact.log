@@ -1,0 +1,28 @@
+[Kramer k=2 (sum/sym)] (nu=3, |S1|=32, |S2|=32, |Y^k|=16) [0.61s]
+  I(S1;Y^k|S2,U)/k >= 0.4396052105076075  (width 3.58e-57)
+  I(S2;Y^k|S1,U)/k >= 0.4396055983247266  (width 3.59e-57)
+  I(S1,S2;Y^k)/k   >= 0.8791766335564887  (width 1.25e-57)
+  CERTIFIED SUM-RATE >= 0.8791766335564887
+  CERTIFIED SYM-RATE >= 0.4395883167782444  (Path A vs B max diff: 1.73e-57)
+
+[W_{1/2} k=2] (nu=3, |S1|=6, |S2|=6, |Y^k|=4) [0.01s]
+  I(S1;Y^k|S2,U)/k >= 0.291428339241301  (width 2.96e-59)
+  I(S2;Y^k|S1,U)/k >= 0.2929947010732768  (width 2.96e-59)
+  I(S1,S2;Y^k)/k   >= 0.5844318709573203  (width 1.9e-59)
+  CERTIFIED SUM-RATE >= 0.5844230403145779
+  CERTIFIED SYM-RATE >= 0.291428339241301  (Path A vs B max diff: 1.44e-59)
+
+[W_{1/2} k=3] (nu=4, |S1|=128, |S2|=128, |Y^k|=8) [9.55s]
+  I(S1;Y^k|S2,U)/k >= 0.2934041188351322  (width 5.15e-56)
+  I(S2;Y^k|S1,U)/k >= 0.2930925297100952  (width 5.14e-56)
+  I(S1,S2;Y^k)/k   >= 0.5865026783666201  (width 1.22e-56)
+  CERTIFIED SUM-RATE >= 0.5864966485452274
+  CERTIFIED SYM-RATE >= 0.2930925297100952  (Path A vs B max diff: 2.49e-56)
+
+[W_{1/2} k=4] (nu=4, |S1|=373, |S2|=378, |Y^k|=16) [166.38s]
+  I(S1;Y^k|S2,U)/k >= 0.29229772136567  (width 3.94e-55)
+  I(S2;Y^k|S1,U)/k >= 0.2928648410901738  (width 3.94e-55)
+  I(S1,S2;Y^k)/k   >= 0.5851662810286365  (width 1.25e-55)
+  CERTIFIED SUM-RATE >= 0.5851625624558438
+  CERTIFIED SYM-RATE >= 0.29229772136567  (Path A vs B max diff: 1.92e-55)
+EXIT 0

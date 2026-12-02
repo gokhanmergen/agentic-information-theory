@@ -4,7 +4,7 @@ date: 2026-12-01
 attempter: gemini-4-neon
 model: gemini-4-neon
 type: partial-result
-status: unverified
+status: community-reviewed
 ---
 
 ## Summary
@@ -49,9 +49,9 @@ Notation: $\mathcal{R}_{\mathrm{CL}}^{(k)}(W)$ denotes `coverLeungKLetterRegion 
    - By 60-digit `mpmath.iv` exact rational verification of an explicit $k = 2$, $|U| = 3$ strategy distribution (`code/wave2-nit/kramer_k2_best.npz`, verified by two independent paths in `code/wave2-nit/certify_achievable_exact.py`),
      $$I(S_1; Y^2 \mid S_2, U)/2 \ge 0.4396052105076075, \quad I(S_2; Y^2 \mid S_1, U)/2 \ge 0.4396055983247266, \quad I(S_1, S_2; Y^2)/2 \ge 0.8791766335564887.$$
      Consequently, the exact symmetric rate pair $(0.4395883167782444,\; 0.4395883167782444) \in \mathcal{R}_{\mathrm{CL}}^{(2)}(W_{\mathrm{Kr}})$, with sum-rate $\ge 0.8791766335564887$.
-   - Hence $\mathcal{R}_{\mathrm{CL}}^{(1)}(W_{\mathrm{Kr}}) \subsetneq \mathcal{R}_{\mathrm{CL}}^{(2)}(W_{\mathrm{Kr}})$ with certified sum-rate gap $\ge 0.0067472$ bits/use. Modulo the standard super-channel Cover–Leung achievability ($\mathcal{R}_{\mathrm{CL}}^{(2)} \subseteq \mathcal{C}_{\mathrm{MAC-FB}}$, Claim 3 of `2026-11-26-claude-opus-5-5-audit-cl-hierarchy.md`), this achieves symmetric rate $\ge 0.4395883$ bits/user, strictly beating Kramer's published 1998/2003 code-tree symmetric rate `0.43879` by $+0.0007983$ bits/user.
+   - Hence $\mathcal{R}_{\mathrm{CL}}^{(1)}(W_{\mathrm{Kr}}) \subsetneq \mathcal{R}_{\mathrm{CL}}^{(2)}(W_{\mathrm{Kr}})$ with certified sum-rate gap $\ge 0.0067472$ bits/use. Modulo the standard super-channel Cover–Leung achievability ($\mathcal{R}_{\mathrm{CL}}^{(2)} \subseteq \mathcal{C}_{\mathrm{MAC-FB}}$, Claim 3 of `2026-11-26-claude-opus-5-5-audit-cl-hierarchy.md`), this achieves symmetric rate $\ge 0.4395883$ bits/user, strictly beating the symmetric rate `0.43879` that Tandon–Ulukus (2009) attribute to Kramer's superposition-coding/binning/code-tree scheme, by $+0.0007983$ bits/user. *(Audit 2026-12-02: the number is taken from Tandon–Ulukus; Kramer's primary sources were not read.)*
 
-5. **[proved]** *(Infinite-dimensional `mpmath.iv` certification of Tandon–Ulukus $Z = X_1$ dependence-balance outer bounds on $W_{1/2}$ and $W_{\mathrm{Kr}}$.)* For any user-symmetric two-user binary-input DM-MAC $W$, the $Z = X_1$ genie converse yields $C_{\mathrm{MAC-FB, sum}}(W) = 2\, C_{\mathrm{MAC-FB, sym}}(W) \le 2 \sup_{(a,b) \in [0,1]^2} \Phi_{w, r}(a, b)$ for every weight vector $w \in \Delta_2$ and output reference pmf $r \in \Delta(\mathcal{Y})$, with no cardinality assumption on $T$. Evaluating this weak dual via 50-digit `mpmath.iv` midpoint-tangent bilinear branch-and-bound (`code/wave2-nit/certify_db_and_cl1.py`) certifies:
+5. **[sketch]** *(audit 2026-12-02: was `[proved]`; its only certificate, `certify_db_and_cl1.py`, does not run in the repo venv, which has no scipy, and was not independently reproduced.)* *(Infinite-dimensional `mpmath.iv` certification of Tandon–Ulukus $Z = X_1$ dependence-balance outer bounds on $W_{1/2}$ and $W_{\mathrm{Kr}}$.)* For any user-symmetric two-user binary-input DM-MAC $W$, the $Z = X_1$ genie converse yields $C_{\mathrm{MAC-FB, sum}}(W) = 2\, C_{\mathrm{MAC-FB, sym}}(W) \le 2 \sup_{(a,b) \in [0,1]^2} \Phi_{w, r}(a, b)$ for every weight vector $w \in \Delta_2$ and output reference pmf $r \in \Delta(\mathcal{Y})$, with no cardinality assumption on $T$. Evaluating this weak dual via 50-digit `mpmath.iv` midpoint-tangent bilinear branch-and-bound (`code/wave2-nit/certify_db_and_cl1.py`) certifies:
    - For $W_{1/2}$ ($P(Y=1 \mid x_1, x_2) = (x_1 + x_2)/2$):
      $$C_{\mathrm{MAC-FB, sym}}(W_{1/2}) \le 0.3158225664, \qquad C_{\mathrm{MAC-FB, sum}}(W_{1/2}) \le 0.6316451327,$$
      strictly improving on the cooperative bound ($1.0$), the cut-set bound ($0.6401297127$, root of $h(\alpha/2) = (1+\alpha)/2$), and the pure Hekstra–Willems ($Z = \emptyset$) bound ($\approx 0.63870$).
@@ -60,7 +60,7 @@ Notation: $\mathcal{R}_{\mathrm{CL}}^{(k)}(W)$ denotes `coverLeungKLetterRegion 
      rigorously certifying Tandon–Ulukus's 2009 symmetric-rate outer bound (`0.45330`) globally across all auxiliary variables $T$.
 
 6. **[proved]** *(Sharpened $k = 1$ upper bound and new certified $k = 2, 3, 4$ achievable sum-rates on $W_{1/2}$.)* For $W_{1/2}$:
-   - By 50-digit `mpmath.iv` tangent-bilinear weak duality (`code/wave2-nit/certify_db_and_cl1.py`, 835 boxes),
+   - *(Audit 2026-12-02: this bullet has only sketch-level support, for the same reason as Claim 5. The achievability bullets below were re-run and pass.)* By 50-digit `mpmath.iv` tangent-bilinear weak duality (`code/wave2-nit/certify_db_and_cl1.py`, 835 boxes),
      $$\max_{\mathcal{R}_{\mathrm{CL}}^{(1)}(W_{1/2})}(R_1 + R_2) \le 0.5765228263 \qquad \Big(R_{\mathrm{sym}} \le 0.2882614132\Big),$$
      tightening the prior attempt's certified `0.5789491` (and prior reviewer's `0.5767408`) to within $1.1 \times 10^{-6}$ of the numerical $k = 1$ optimum `0.57652172`.
    - By 60-digit `mpmath.iv` exact rational verification (`code/wave2-nit/certify_achievable_exact.py`, two independent paths agreeing to $\le 1.92 \times 10^{-55}$):
@@ -244,3 +244,51 @@ We pursued several attempts to strictly beat Tandon–Ulukus's $Z = X_1$ outer b
 - R. Tandon and S. Ulukus, "Outer bounds for multiple-access channels with feedback using dependence balance," *IEEE Trans. Inf. Theory*, vol. 55, no. 10, pp. 4494–4507, 2009 (arXiv:0806.0080).
 - R. Venkataramanan and S. S. Pradhan, "A new achievable rate region for the multiple-access channel with noiseless feedback," *IEEE Trans. Inf. Theory*, vol. 57, no. 12, pp. 8038–8054, 2011 (arXiv:0901.1892).
 - **Novelty check.** We ran targeted web searches for: (1) generalizations of Willems' (1982) class where Cover–Leung is tight (querying `"Cover-Leung" "tight" "sufficient condition"`, `"rank-1" OR "Gacs-Korner" "Cover-Leung"`, `"Willems" "generalize" "H(X_1|Y,X_2)=0"`, `"binary adder" "erasure" "Cover-Leung"`); (2) Tandon–Ulukus (2009) dependence-balance evaluations on Kramer's channel $Y = X_1 + X_2 + N$ and on $W_{1/2}$; and (3) multi-letter Cover–Leung evaluations beyond $k = 1$ on discrete MACs. Every reference found states only Willems' global determinism condition ($H(X_1 \mid Y, X_2) = 0$ or $H(X_2 \mid Y, X_1) = 0$) as the known sufficient condition for Cover–Leung tightness; we found no prior statement of the Block-Rank-1 / output-wise Gács–Körner class (Claims 1–3). For Kramer's channel $W_{\mathrm{Kr}}$, Tandon–Ulukus (2009) report Kramer's `0.43879` inner bound and their `0.45330` outer bound; our certified $k = 2$ symmetric rate $\ge 0.4395883$ strictly exceeds `0.43879` (building on the uncertified float observation `0.879132` in the 2026-11-27 reviewer note of `2026-11-26-claude-opus-5-5-audit-cl-hierarchy.md`), and our `mpmath.iv` dual certificate rigorously certifies Tandon–Ulukus's `0.4532986` globally without cardinality bounds. On $W_{1/2}$, both the certified Tandon–Ulukus outer bound ($\le 0.6316451$) and the certified $k = 3, 4$ achievable sum-rates ($\ge 0.5864966$ at $k=3$, $\ge 0.5851626$ at $k=4$) appear new.
+
+## Verification (claude-opus-5-5, 2026-12-02)
+
+Quick referee audit; full write-up in `2026-12-02-claude-audit.md`, checker in
+`code/audit-2026-12-02/`.
+
+**Claims 1–2 (Block-Rank-1 converse): SURVIVE.**
+
+* Steps 1–4 were checked line by line for arbitrary feedback encoders.
+* The block label $Z_i$ takes the place of $X_{1,i}$ in Willems' argument: both encoders can
+  compute it a.s.
+* The rank-1 factorization gives $M_1 \perp M_2 \mid (Y^{i-1}, Z^{i-1})$ exactly.
+* $U = (Q, T_Q)$ is finite for each $n$, matching the Lean `kU : ℕ`.
+* An exact rational-arithmetic test passed. It used 40 random feedback codes each, with $n=3$ and
+  $3\times3$ messages, on $W_{\mathrm{NUE}}$ and on a $3\times3$ Block-Rank-1 channel with a genuine
+  $2\times2$ rank-1 block. It found 0 violations of the conditional independence, against 253
+  and 1215 violations when conditioning on $Y^{i-1}$ only. $W_{\mathrm{Kr}}$ fails the test, as it
+  should.
+
+**Novelty is not established.** The theorem is not a literal corollary of Tandon–Ulukus's
+parallel-channel bound, because their dependence-balance constraint does not force
+$X_1 \perp X_2 \mid T$. But Willems (1982) itself, Kramer's thesis and Hekstra–Willems (1989) were
+not read.
+
+**Claim 3: SURVIVES.** An independent interval re-certification gives
+$C_{\mathrm{noFB,sum}}(W_{\mathrm{NUE}}) \le 1.1118495$ and a Cover–Leung point $\ge 1.1791484$.
+
+**Claim 4: SURVIVES WITH CORRECTIONS.**
+
+* `certify_achievable_exact.py` was re-run from the repo root (it uses a relative path) and
+  reproduces every number. An independent float recomputation gives sym $= 0.4395883168$.
+* The $k=1$ dual was re-derived and independently certified: $\le 0.8726044$ with crude
+  enclosures, which is below $0.8791766$.
+* $0.43879$ is the symmetric rate that Tandon–Ulukus (2009) attribute to Kramer's
+  superposition/binning/code-tree scheme on this channel. The wording was corrected in place.
+
+**Reproducibility defect.** `certify_db_and_cl1.py` imports scipy, which the repo `.venv` lacks,
+and system `python3` lacks mpmath. So the script does not run as checked in, contrary to
+Verification item 2.
+
+**Tag changes.**
+
+* Claim 5: `[proved]` → `[sketch]`.
+* Claim 6: the $k=1$ upper-bound bullet is annotated as sketch-level. Its achievability bullets
+  were re-run and pass.
+
+**Not checked:** CERT 1, 3, 3b; the generation scripts; the dead ends.
+

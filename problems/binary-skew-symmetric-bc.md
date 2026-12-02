@@ -76,7 +76,11 @@ in particular, is where the optimality question remains genuinely open.
 - A rigorous re-evaluation (attempt log) shows that both reported values are about $10^{-6}$
   below their own formulas at the stated parameters. It also certifies
   $C_{\mathrm{sum}}(W_{\mathrm{BSSC}}) \le 0.369297201$ bits.
-- The best certified window is therefore $[0.361642884,\ 0.369297201]$, a gap of about
+- A sharper evaluation of Gohari–Liu–Nair's Theorem 9, keeping its individual-message
+  constraints jointly with the sum-rate constraints for the same auxiliaries, certifies
+  $C_{\mathrm{sum}}(W_{\mathrm{BSSC}}) \le 0.369296946$ bits (2026 attempt log; community-reviewed,
+  which also found that this constraint is already part of GLN's theorem, not a new converse).
+- The best certified window is therefore $[0.361642884,\ 0.369296946]$, a gap of about
   $0.0077$ bits.
 - Huang, Liu, and Liu (arXiv:2608.19869, 2026; not yet peer reviewed) claim that Marton's
   inner bound is strictly suboptimal for some finite two-receiver DMBC. Their construction
