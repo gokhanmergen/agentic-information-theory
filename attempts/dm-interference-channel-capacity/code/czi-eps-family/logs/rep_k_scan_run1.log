@@ -1,0 +1,49 @@
+k=2 rep-T best 1.10814129 R1=0.064029 R2=0.980083 a=0.49458 [0s]
+  wt 0 min/max/sum 0.15346 0.15346 0.15346
+  wt 1 min/max/sum 0.28223 0.28223 0.56445
+  wt 2 min/max/sum 0.28209 0.28209 0.28209
+k=3 rep-T best 1.11020457 R1=0.087825 R2=0.934554 a=0.43482 [0s]
+  wt 0 min/max/sum 0.0 0.0 0.0
+  wt 1 min/max/sum 0.1362 0.1362 0.40861
+  wt 2 min/max/sum 0.1543 0.1543 0.4629
+  wt 3 min/max/sum 0.1285 0.1285 0.1285
+k=4 rep-T best 1.10888944 R1=0.070561 R2=0.967767 a=0.46378 [0s]
+  wt 0 min/max/sum 0.0 0.0 0.0
+  wt 1 min/max/sum 0.0447 0.04471 0.17881
+  wt 2 min/max/sum 0.0788 0.07881 0.47285
+  wt 3 min/max/sum 0.07316 0.07316 0.29262
+  wt 4 min/max/sum 0.05572 0.05572 0.05572
+k=5 rep-T best 1.10889103 R1=0.085369 R2=0.938152 a=0.43573 [0s]
+  wt 0 min/max/sum 0.0 0.0 0.0
+  wt 1 min/max/sum 0.0 0.0 0.0
+  wt 2 min/max/sum 0.03935 0.03937 0.39366
+  wt 3 min/max/sum 0.04171 0.04173 0.41719
+  wt 4 min/max/sum 0.03309 0.03309 0.16546
+  wt 5 min/max/sum 0.02369 0.02369 0.02369
+k=6 rep-T best 1.10608732 R1=0.069282 R2=0.967522 a=0.45530 [1s]
+  wt 0 min/max/sum 0.0 0.0 0.0
+  wt 1 min/max/sum 0.0 0.0 0.0
+  wt 2 min/max/sum 0.01352 0.01353 0.20292
+  wt 3 min/max/sum 0.0211 0.02111 0.42208
+  wt 4 min/max/sum 0.01874 0.01875 0.28119
+  wt 5 min/max/sum 0.01401 0.01402 0.08408
+  wt 6 min/max/sum 0.00973 0.00973 0.00973
+k=7 rep-T best 1.10359697 R1=0.079620 R2=0.944358 a=0.44339 [3s]
+  wt 0 min/max/sum 0.0 0.0 0.0
+  wt 1 min/max/sum 0.0 0.0 0.0
+  wt 2 min/max/sum 0.0 0.0 0.0
+  wt 3 min/max/sum 0.01077 0.01079 0.37753
+  wt 4 min/max/sum 0.01116 0.01117 0.3909
+  wt 5 min/max/sum 0.00877 0.00877 0.18412
+  wt 6 min/max/sum 0.00618 0.00618 0.04329
+  wt 7 min/max/sum 0.00416 0.00416 0.00416
+k=8 rep-T best 1.10137489 R1=0.066341 R2=0.968694 a=0.45389 [7s]
+  wt 0 min/max/sum 0.0 0.0 0.0
+  wt 1 min/max/sum 0.0 0.0 0.0
+  wt 2 min/max/sum 0.0 0.0 1e-05
+  wt 3 min/max/sum 0.00401 0.00401 0.22437
+  wt 4 min/max/sum 0.00549 0.00551 0.38511
+  wt 5 min/max/sum 0.00479 0.0048 0.26851
+  wt 6 min/max/sum 0.00359 0.00359 0.10046
+  wt 7 min/max/sum 0.00249 0.00249 0.01989
+  wt 8 min/max/sum 0.00165 0.00165 0.00165

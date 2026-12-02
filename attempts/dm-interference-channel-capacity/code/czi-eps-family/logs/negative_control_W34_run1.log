@@ -1,0 +1,13 @@
+float max of g + Cf = 1.3102156 at p* = 0.5165
+  width 2^-6: UB = 1.3539877  (UB - float max = +4.38e-02)
+  width 2^-7: UB = 1.3354131  (UB - float max = +2.52e-02)
+  width 2^-8: UB = 1.3250292  (UB - float max = +1.48e-02)
+  width 2^-9: UB = 1.3178960  (UB - float max = +7.68e-03)
+  width 2^-10: UB = 1.3140987  (UB - float max = +3.88e-03)
+  width 2^-11: UB = 1.3121634  (UB - float max = +1.95e-03)
+  width 2^-12: UB = 1.3111916  (UB - float max = +9.76e-04)
+  width 2^-13: UB = 1.3107022  (UB - float max = +4.87e-04)
+  width 2^-14: UB = 1.3104593  (UB - float max = +2.44e-04)
+  width 2^-15: UB = 1.3103375  (UB - float max = +1.22e-04)
+  width 2^-16: UB = 1.3102767  (UB - float max = +6.10e-05)
+negative control passed (UB never below the float maximum): True

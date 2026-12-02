@@ -1,0 +1,7 @@
+W = [[0.356166, 0.073253], [0.985504, 0.031707]], lam = 3, TARGET = 1.3000
+float estimate of max_HK1 (grid 2001 x 4001): 1.2921720 at p = 0.5000
+CERTIFIED: sup_(p,q)[g + Cf] <= [1.299939652973764027872356, 1.299939652973764027872356] < TARGET = 1.3000
+accepted p-boxes: 202; interval evaluations: 245540; finest p-width: 0.000977; time 471s
+real 471.29
+user 273.47
+sys 1.10
