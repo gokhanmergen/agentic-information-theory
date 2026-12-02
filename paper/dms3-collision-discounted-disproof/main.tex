@@ -32,15 +32,15 @@
 \newcommand{\eb}{\bar{e}}
 \newcommand{\er}{\mathsf{?}}
 
-\title{The Nair--El~Gamal Inner Bound Is Not the Capacity Region: Collision-Discounted Marton Binning for Three-Receiver Broadcast Channels with Degraded Message Sets}
+\title{Strict Sub-Optimality of the Nair--El~Gamal Inner Bound for Three-Receiver Broadcast Channels with Two Degraded Message Sets}
 
 \author{{\it Open Problems in Information Theory} Collaborators%
 \thanks{Draft manuscript prepared for the \emph{IEEE Transactions on Information Theory}.
 Prepared and reviewed with AI assistance; independent human author verification and
 sign-off are required prior to submission.}}
 
-\markboth{The Nair--El Gamal Inner Bound Is Not the Capacity Region}%
-{The Nair--El Gamal Inner Bound Is Not the Capacity Region}
+\markboth{Strict Sub-Optimality of the Nair--El Gamal Inner Bound}%
+{Strict Sub-Optimality of the Nair--El Gamal Inner Bound}
 
 \begin{document}
 \maketitle
@@ -51,19 +51,20 @@ sets, in which a common message is sent to all three receivers and a private mes
 first receiver only. Nair and El~Gamal established an inner bound for this setting by
 combining superposition coding, Marton binning of two satellite layers, and indirect decoding,
 and showed that it is the capacity region when the first receiver is less noisy than the
-third. We show that this inner bound is not the capacity region in general. For an explicit
-channel with a ternary input, in which the first receiver observes the input through an
-erasure channel with erasure probability one sixteenth and the other two receivers form a
-Blackwell deterministic broadcast channel, we prove that the rate pair (0.2545, 1.2144) is
-achievable, whereas every rate pair in the closed Nair--El~Gamal region, over auxiliary
-alphabets of arbitrary finite size, satisfies a linear inequality that this pair violates by
-more than four ten-thousandths of a bit. The achievability uses the Nair--El~Gamal code
-structure with constant-composition codebooks and uniform tie-breaking among matching
-satellite pairs; the gain comes from a refined analysis of the first receiver, which accounts
-for the small probability that a wrong product bin selects the transmitted satellite
-codeword. The converse for the inner bound combines two of its defining inequalities with
-an erasure-channel identity, an elementary pointwise inequality for the Blackwell channel,
-data processing, and a finite convexity certificate on the probability simplex.
+third. We show that it is not the capacity region, in both its preprint and its published
+(rate-transfer) form. For an explicit channel with a ternary input, in
+which the first receiver observes the input through an erasure channel with erasure
+probability 1/16 and the other two receivers form a Blackwell deterministic
+broadcast channel, we prove that the rate pair (0.2545, 1.2144) is achievable, whereas every
+rate pair in the closed Nair--El~Gamal region, for auxiliary alphabets of any finite
+size, satisfies a linear inequality that this pair violates by more than four
+ten-thousandths of a bit. The achievability uses the same code structure with
+constant-composition codebooks and uniform tie-breaking among matching satellite pairs. The
+original error analysis is valid but conservative; ours also accounts for the small
+probability that a wrong product bin selects the transmitted satellite codeword. The
+converse for the inner bound uses two of its defining inequalities with an
+erasure-channel identity, an elementary pointwise inequality for the Blackwell channel, data
+processing, and a finite convexity certificate on the probability simplex.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -86,13 +87,18 @@ capacity region of the three-receiver multilevel broadcast channel. They also ga
 outer bounds for the general three-receiver channel in which the common message $M_0$ goes to
 all receivers and the private message $M_1$ goes to receiver~$1$ only.
 
-The inner bound of~\cite[Proposition~5]{NairElGamal09}, which we denote by $\RNE$, uses
-superposition coding for the common message, Marton binning~\cite{Marton79,
-ElGamalvanderMeulen81} of two satellite layers decoded indirectly by receivers~$2$ and~$3$,
-and a final superposition layer. The bound is tight when receiver~$1$ is less noisy than
-receiver~$3$~\cite[Proposition~7]{NairElGamal09}. It has not been known whether it is the
-capacity region of every three-receiver discrete memoryless broadcast channel (3-DMBC) with
-this message configuration. In this paper we show that it is not.
+The inner bound of~\cite[Proposition~5]{NairElGamal09} uses superposition coding for the
+common message, Marton binning~\cite{Marton79, ElGamalvanderMeulen81} of two satellite
+layers decoded indirectly by receivers~$2$ and~$3$, and a final superposition layer. It
+appears in two forms. The preprint~\cite[Proposition~5]{NairElGamal08arXiv} states the
+region obtained without rate transfer; we denote it by $\RNE$ (Section~\ref{sec:prelim}).
+The published version~\cite[Proposition~5]{NairElGamal09} also lets part of the private
+message ride on the cloud center; its region $\RNE^{\mathrm{pub}}$ contains $\RNE$
+(Remark~\ref{rem:equiv}). The bound is tight when receiver~$1$ is less noisy than
+receiver~$3$~\cite[Proposition~7]{NairElGamal09}. Nair and El~Gamal did not conjecture that
+it is tight in general, and it has not been known whether it is the capacity region of every
+three-receiver discrete memoryless broadcast channel (3-DMBC) with this message
+configuration. In this paper we show that it is not, in either form.
 
 \subsection{Main Contributions}
 
@@ -107,7 +113,9 @@ $\tfrac43 R_0^* + R_1^* = 46612/30000 > 1.55373$.
 \item Every rate pair in the closure of $\RNE(W)$, over auxiliary alphabets of arbitrary
 finite cardinality, satisfies $\tfrac43 R_0 + R_1 \le 1.55325$.
 \end{enumerate}
-Hence $\RNE(W)$ is strictly smaller than the capacity region of $W$.
+Hence $\RNE(W)$ is strictly smaller than the capacity region of $W$. The second bound also
+holds on $\RNE^{\mathrm{pub}}(W)$ (Remark~\ref{rem:equiv}), so the published region is
+strictly smaller as well.
 
 The achievability uses the same code architecture as~\cite{NairElGamal09}, with
 constant-composition codebooks and uniform tie-breaking among the jointly typical satellite
@@ -115,7 +123,8 @@ pairs of each product bin. It departs from~\cite{NairElGamal09} only in the erro
 receiver~$1$. Consider the event that the common message and the first satellite bin are
 decoded correctly but the second bin is wrong. The analysis in~\cite{NairElGamal09} treats
 the satellite codeword selected by the wrong product bin as if it always coincided with the
-transmitted one. Under uniform tie-breaking, however, a wrong product bin selects the
+transmitted one. This is a valid but conservative bound, so~\cite[Proposition~5]{NairElGamal09}
+is a correct inner bound; it is simply not the best evaluation of its own code ensemble. Under uniform tie-breaking, however, a wrong product bin selects the
 transmitted satellite codeword only with probability of order $2^{-nB}$, where $B$ is the
 binning rate. Making this precise requires a pointwise domination of the law of the selected
 codewords by a product law. We obtain it through a covering lemma and an inverse-second-moment
@@ -140,9 +149,13 @@ the receiver-$1$ constraints that we refine. Saeedi Bidokhti, Prabhakaran, and
 Diggavi~\cite{BidokhtiPrabhakaranDiggavi16} obtained capacity results for nested message sets
 over combination networks and proposed a block-Markov scheme for broadcast channels with two
 nested messages whose region contains the previously known ones; whether that inclusion is
-strict was left open. Salman and Varanasi~\cite{SalmanVaranasi18} and Romero and
+strict was left open. Salman and Varanasi~\cite{SalmanVaranasi20, SalmanVaranasi23} and Romero and
 Varanasi~\cite{RomeroVaranasi20} developed general rate-splitting, superposition, and binning
-frameworks for groupcasting. A complementary line of work characterizes the best rates
+frameworks for groupcasting. For our message configuration, an example in~\cite{SalmanVaranasi23}
+compares a superposition scheme without binning with the capacity region of a combination
+network, for particular choices of auxiliaries, and the authors describe their general region
+as potentially strictly larger than earlier ones; neither work shows that the region
+of~\cite{NairElGamal09} is not the capacity region. A complementary line of work characterizes the best rates
 attainable by a given random code ensemble under optimal decoding~\cite{BandemerElGamalKim15,
 SenLimKim20}; our refinement can be viewed as a step in that direction for one specific
 ensemble. Very recently, Huang, Liu, and Liu~\cite{HuangLiuLiu26} reported that Marton's
@@ -212,19 +225,37 @@ R_0 + R_1 &\le K, \quad R_0 + R_1 \le I_2 + L_2, \quad R_0 + R_1 \le I_3 + L_3,
 We define $\RNE$ as the closure of $\bigcup_p \cR(p)$, where the union is over all finite
 auxiliary alphabets and all joint laws.
 
-\begin{remark}[Relation to the original statement; elementary, not part of the formal
-verification]\label{rem:equiv}
-Nair and El~Gamal~\cite[Proposition~5]{NairElGamal09} state the region with $U_2$, $U_3$ in
-place of $V_2$, $V_3$ and require the Markov chains $U_1 \to U_2 \to (U_3, X)$ and
-$U_1 \to U_3 \to (U_2, X)$. Under these chains $U_1$ is conditionally independent of
-$(U_3, X, Y_1, Y_2, Y_3)$ given $U_2$ and of $(U_2, X, Y_1, Y_2, Y_3)$ given $U_3$. It follows
-that each quantity in their region equals the corresponding quantity above; for example
-$I(U_2; Y_2) = I(V_2; Y_2)$ and $I(X; Y_1 \mid U_2, U_3) = L_{23}$. Hence their region (before
-closure) is contained in $\bigcup_p \cR(p)$. Conversely, $(U_1, V_2, V_3, X)$ satisfies both
-Markov chains for every $p$, so $\bigcup_p \cR(p)$ is contained in their region, as noted
-in~\cite[Remark~5.1]{NairElGamal09}. In particular, their achievability proof gives
-$\RNE \subseteq \cC$ for every 3-DMBC. Only the inclusion of their region in $\RNE$ is needed
-to conclude from Theorem~\ref{thm:main} that a rate pair lies outside their region.
+\begin{remark}[Relation to the statements in~\cite{NairElGamal08arXiv, NairElGamal09};
+elementary, not part of the formal verification]\label{rem:equiv}
+\emph{Preprint form.} The preprint~\cite[Proposition~5]{NairElGamal08arXiv} states exactly
+the inequalities~\eqref{eq:ne1}--\eqref{eq:ne10}, with $U_2$, $U_3$ in place of $V_2$, $V_3$,
+and requires the Markov chains $U_1 \to U_2 \to (U_3, X)$ and $U_1 \to U_3 \to (U_2, X)$.
+Under these chains $U_1$ is conditionally independent of $(U_3, X, Y_1, Y_2, Y_3)$ given
+$U_2$ and of $(U_2, X, Y_1, Y_2, Y_3)$ given $U_3$. Hence each quantity in the preprint
+region equals the corresponding quantity above; for example $I(U_2; Y_2) = I(V_2; Y_2)$ and
+$I(X; Y_1 \mid U_2, U_3) = L_{23}$. Conversely, $(U_1, V_2, V_3, X)$ satisfies both chains for
+every $p$, as noted in~\cite[Remark~5.1]{NairElGamal09}. So the preprint region, after
+closure, is $\RNE$.
+
+\emph{Published form.} The published proof~\cite[Proposition~5]{NairElGamal09} splits off a
+further part of $M_1$ that is carried by the cloud center (rate transfer), and its region,
+eq.~(18) there, differs from the preprint one. In our notation it is the set
+$\cR^{\mathrm{pub}}(p)$ of pairs $(R_0,R_1)$ with $R_0, R_1 \ge 0$ that
+satisfy~\eqref{eq:ne1}, \eqref{eq:ne3}, \eqref{eq:ne6}, \eqref{eq:ne9}, \eqref{eq:ne10},
+and
+\begin{equation}\label{eq:nepub}
+2R_0 + 2R_1 \le I_2 + I_3 + L_1 + L_{23} - I_{23};
+\end{equation}
+the two bounds~\eqref{eq:ne4} are absent. Let $\RNE^{\mathrm{pub}}$ be the closure of
+$\bigcup_p \cR^{\mathrm{pub}}(p)$. Adding~\eqref{eq:ne9} and $R_1 \le L_1$
+gives~\eqref{eq:nepub}, so $\cR(p) \subseteq \cR^{\mathrm{pub}}(p)$ and
+$\RNE \subseteq \RNE^{\mathrm{pub}}$. The achievability proof of~\cite{NairElGamal09} gives
+$\RNE^{\mathrm{pub}} \subseteq \cC$ for every 3-DMBC.
+
+The proof of Proposition~\ref{prop:conv} below uses, for each fixed $p$, only the
+inequalities~\eqref{eq:ne9} and~\eqref{eq:ne10}, and both of them also define
+$\cR^{\mathrm{pub}}(p)$. Hence the bound of Theorem~\ref{thm:main}(b) holds on
+$\RNE^{\mathrm{pub}}(W)$ as well, and $(R_0^*, R_1^*) \notin \RNE^{\mathrm{pub}}(W)$.
 \end{remark}
 
 \subsection{The Erasure--Blackwell Channel}
@@ -262,16 +293,18 @@ part~(c).
 \end{IEEEproof}
 
 \begin{remark}[Strict inclusion]\label{rem:strict}
-By Remark~\ref{rem:equiv}, $\RNE(W) \subseteq \cC(W)$ follows from the achievability proof
-of~\cite{NairElGamal09}. Together with Theorem~\ref{thm:main}, this gives
-$\RNE(W) \subsetneq \cC(W)$. The bound in part~(b) is linear, so it also holds on the closed
+By Remark~\ref{rem:equiv}, $\RNE(W) \subseteq \RNE^{\mathrm{pub}}(W) \subseteq \cC(W)$
+follows from the achievability proof of~\cite{NairElGamal09}. Together with
+Theorem~\ref{thm:main} and Remark~\ref{rem:equiv}, this gives
+$\RNE(W) \subseteq \RNE^{\mathrm{pub}}(W) \subsetneq \cC(W)$. The bound in part~(b) is linear, so it also holds on the closed
 convex hull of $\RNE(W)$; time sharing between Nair--El~Gamal codes does not reach
 $(R_0^*, R_1^*)$ either.
 \end{remark}
 
 \begin{remark}[Where the gain comes from; heuristic explanation]\label{rem:mechanism}
-In the scheme of~\cite{NairElGamal09}, the private message is split as
-$M_1 = (S_1, S_2, S_3)$ with rates $(S_1, S_2, S_3)$. The satellite layer $U_2$ has
+In the scheme of~\cite{NairElGamal08arXiv}, the private message is split as
+$M_1 = (S_1, S_2, S_3)$ with rates $(S_1, S_2, S_3)$; the published scheme adds a part
+carried by the cloud center. The satellite layer $U_2$ has
 $2^{nT_2}$ codewords in $2^{nS_2}$ bins, so the binning rate is $B_2 = T_2 - S_2$; similarly
 for $U_3$. Each product bin $(s_2, s_3)$ transmits a jointly typical pair. Receiver~$1$
 decodes the whole index. For the error event in which $m_0$ and $s_2$ are correct but $s_3$
@@ -285,8 +318,9 @@ the requirement becomes $S - B < I(X; Y_1 \mid V_2)$. For the input law used in
 Section~\ref{sec:ach}, $I(X; Y_1 \mid V_2) \approx 0.5395$. The requirement
 $S < I(X;Y_1 \mid V_2)$ fails at $S = 0.6072$, whereas $S - B = 0.5349$ satisfies the
 discounted requirement. After Fourier--Motzkin elimination, the conservative requirements are
-the source of the constraints $R_1 \le L_2 + L_3$ and~\eqref{eq:ne10}. The proof of
-Theorem~\ref{thm:main} below does not rely on this heuristic.
+the source of constraint~\eqref{eq:ne10}, and in the preprint form also of
+$R_1 \le L_2 + L_3$; the rate transfer of the published form already removes the latter.
+The proof of Theorem~\ref{thm:main} below does not rely on this heuristic.
 \end{remark}
 
 \begin{remark}[Numerical context; not used in the proofs]\label{rem:numerics}
@@ -294,7 +328,9 @@ In floating-point evaluation, the two functions bounded in Lemmas~\ref{lem:simpl
 and~\ref{lem:t2} have maxima of about $0.71883$ and $0.83173$, against the certified bounds
 $0.7215$ and $0.83175$. The analytic bound of Section~\ref{sec:conv} is therefore about
 $1.5506$. For the input law $P^*$ of Section~\ref{sec:ach}, the largest value of
-$\tfrac43 R_0 + R_1$ over $\cR(P^*)$ is about $1.5088$.
+$\tfrac43 R_0 + R_1$ over $\cR(P^*)$ is about $1.5088$. A randomized local search over joint
+laws with $|\cU_1| \le 4$ and $|\cU_2|, |\cU_3| \le 3$ found no law for which the largest
+value of $\tfrac43 R_0 + R_1$ over $\cR(p)$ or $\cR^{\mathrm{pub}}(p)$ exceeds $1.5433$.
 \end{remark}
 
 \section{Achievability}\label{sec:ach}
@@ -978,7 +1014,9 @@ Lemmas~\ref{lem:margins}--\ref{lem:t2}, and the operational definitions of
 Section~\ref{sec:prelim}. The verification includes the exact constant-composition
 construction, the uniform tie-breaking encoder, the derandomization step, and the
 $273$-triangle certificate of Lemma~\ref{lem:simplex}, and it relies only on the standard
-axioms of the system. Remarks~\ref{rem:equiv}--\ref{rem:numerics} are not part of the formal
+axioms of the system. The formalized region is $\RNE$ as defined in
+Section~\ref{sec:prelim}. Remarks~\ref{rem:equiv}--\ref{rem:numerics}, including the
+extension of Theorem~\ref{thm:main}(b) to $\RNE^{\mathrm{pub}}$, are not part of the formal
 verification. Supplementary verification code will be made available as an archival artifact
 upon publication.
 \end{remark}
@@ -986,21 +1024,23 @@ upon publication.
 \section{Discussion and Open Problems}\label{sec:conclusion}
 
 We have shown that the Nair--El~Gamal inner bound for the three-receiver broadcast channel with
-two degraded message sets is not the capacity region in general. The witness is an explicit
+two degraded message sets is not the capacity region in general, in its preprint form and in
+its published form with rate transfer. The witness is an explicit
 channel with a ternary input. The gain comes from a sharper error analysis of the same code
 ensemble, not from a new coding architecture: a wrong product bin rarely selects the
 transmitted satellite codeword, and accounting for this relaxes two of the receiver-$1$
 constraints. The certified gap, $46612/30000 - 155325/100000 > 4.8 \times 10^{-4}$ bits, is
 small. It is nevertheless rigorous, and the numerical evaluations in Remark~\ref{rem:numerics}
 suggest that $\tfrac43 R_0^* + R_1^*$ exceeds the supremum of $\tfrac43 R_0 + R_1$ over
-$\RNE(W)$ by at least about $3 \times 10^{-3}$ bits. Several questions remain.
+$\RNE^{\mathrm{pub}}(W)$ by about $10^{-2}$ bits. Several questions remain.
 
 \begin{openproblem}[General collision-discounted region]
 In Remark~\ref{rem:mechanism}, replace the receiver-$1$ requirements of~\cite{NairElGamal09}
 for the events ``$m_0, s_2$ correct, $s_3$ wrong'' and ``$m_0, s_3$ correct, $s_2$ wrong'' by
 their collision-discounted versions. Fourier--Motzkin elimination then suggests the region
 obtained from $\cR(p)$ by deleting the constraint $R_1 \le L_2 + L_3$ and
-constraint~\eqref{eq:ne10}. Is this region achievable for every 3-DMBC and every $p$? This
+constraint~\eqref{eq:ne10}, and, with rate transfer, the region obtained from
+$\cR^{\mathrm{pub}}(p)$ by deleting~\eqref{eq:ne10}. Is this region achievable for every 3-DMBC and every $p$? This
 would require extending Proposition~\ref{prop:finite} to noisy channels, to a third
 superposition layer, and to binning rates at or above $I_{23}$.
 \end{openproblem}
@@ -1012,7 +1052,7 @@ outer bound of~\cite[Proposition~6]{NairElGamal09} is a natural starting point.
 
 \begin{openproblem}[Relation to other schemes]
 Does the block-Markov region of~\cite{BidokhtiPrabhakaranDiggavi16}, or the general
-groupcasting regions of~\cite{SalmanVaranasi18, RomeroVaranasi20}, contain
+groupcasting regions of~\cite{SalmanVaranasi23, RomeroVaranasi20}, contain
 $(R_0^*, R_1^*)$ for $W$? More broadly, what is the optimal rate region of the
 Nair--El~Gamal random code ensemble under optimal decoding, in the sense
 of~\cite{BandemerElGamalKim15, SenLimKim20}?

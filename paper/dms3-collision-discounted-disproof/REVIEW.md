@@ -1,12 +1,12 @@
 ---
 paper: dms3-collision-discounted-disproof
 editorial_status: major-update
-target_venue: "IEEE Trans. Inf. Theory (Regular Paper)"
+target_venue: "IEEE Trans. Inf. Theory (short Regular Paper); ISIT-length version also viable"
 category: network-info-theory
-review_rounds: 1
+review_rounds: 2
 last_reviewed: 2026-12-02
-verdict_summary: "Pass 1 draft. Every stated result maps to a kernel-verified Lean 4 theorem (aa0421a). The draft proves that the Nair–El Gamal Prop. 5 inner bound is not the capacity region, using an explicit Erasure–Blackwell channel and a certified gap of 4.8e-4 bits. Self-audit found no mathematical error. Status stays major-update until a fresh-context Pass-2 referee signs off and the open literature checks are closed."
-next_steps: "(1) Fresh-context Pass-2 adversarial referee; it should re-derive Lemma 6(3) and the Ev3b bound (Prop. 2) and confirm the paper-to-Lean table. (2) Close the literature items: El Gamal–Kim Ch. 8 treatment of the NE bound, the Nair–Yazdanpanah 2017 full text, whether the Saeedi Bidokhti–Prabhakaran–Diggavi 2016 block-Markov region already contains the point, and the Romero–Varanasi ISIT 2017 version. (3) Prepare the supplementary artifact listing the 273 triangles and their integer parameters for Lemma 13. (4) Human author verification and sign-off."
+verdict_summary: "Pass 2 (fresh-context referee). Mathematics re-derived and independently re-computed; no error found in the achievability, the finite-n error analysis, or the converse. Every Theorem/Proposition/Lemma matches a kernel-verified Lean theorem for the region R_NE as defined in the paper. Blocking finding: the published Nair-El Gamal Prop. 5 (TIT 2009, eq. (18), with rate transfer) is NOT the region in the paper or in the formal statement; that region is the arXiv-preprint form, which is contained in the published one. The witness still lies outside the published region (the converse uses only two inequalities common to both forms), and the paper now says so, but that extension is not Lean-verified. Title changed to 'Strict Sub-Optimality of ...'. Novelty: no prior proof of non-tightness found."
+next_steps: "(1) Add a Lean theorem bounding (4/3)R0+R1 <= 1.55325 on the PUBLISHED Prop. 5 region (immediate from the private per-distribution lemma unclosed_nairElGamal_linear_ub, which uses only the 2R0+R1 and 2R0+2R1 constraints), then promote Remark 1's published-form claim to the theorem. (2) Open a statement-fix issue: the frozen nairElGamalInnerBound encodes the preprint region, which is contained in (possibly strictly smaller than) the published region; if strictly smaller for some channel, the frozen Statement is trivially false by NE's published achievability. (3) Verify the Nair-Yazdanpanah ISIT 2017 configuration from the full text, and El Gamal-Kim Ch. 8's statement of the bound. (4) Ship the 273-triangle certificate as supplementary material with an independent exact-integer checker. (5) human_signoff_required: author list, independent human verification of proofs."
 tags: [broadcast-channel, degraded-message-sets, three-receiver-dmbc, indirect-decoding, marton-coding, formal-verification]
 ---
 
@@ -14,8 +14,10 @@ tags: [broadcast-channel, degraded-message-sets, three-receiver-dmbc, indirect-d
 
 ## Editorial Verdict
 
-- **Status:** `major-update`. Pass 1 (drafting and self-audit) is complete. A fresh-context
-  Pass-2 adversarial referee and the open literature checks are still required.
+- **Status:** `major-update` after Pass 2 (fresh-context referee, 2026-12-02). The
+  mathematics checks out and every numbered result is Lean-backed for the preprint form of the
+  region. The blocking gap: the headline claim for the *published* NE Prop. 5 rests on an
+  elementary remark that is not yet Lean-verified. See "Pass 2" below.
 - **Target venue:** IEEE Trans. Inf. Theory (Regular Paper).
 - **Standalone compliance:** no codebase or catalog leakage. An automated grep of `main.tex`
   and `references.bib` for catalog, frozen-statement, `InfoTheory`, repository paths,
@@ -44,7 +46,15 @@ The frozen statement asserts, for every finite-alphabet 3-DMBC $W$, that
 
 I compared it against the published NE 2009 Prop. 5 (TIT 55(10), eq. (18); arXiv
 0712.3327v2, eq. (14)), which I extracted to text from both versions. The six lines of
-Prop. 5 expand to exactly the 10 inequalities. Prop. 5 is an **inner bound** (achievable
+Prop. 5 expand to exactly the 10 inequalities.
+
+> **Correction (Pass 2, 2026-12-02).** The sentence above is true only for the arXiv
+> preprint, eq. (14). The published eq. (18) (checked from a rendered image of p. 4486 of the
+> journal PDF; the text extraction drops the formulas) uses rate transfer
+> ($R_1=S_0+S_1+S_2+S_3$). It drops $R_1\le I(X;Y_1|V_2)+I(X;Y_1|V_3)$ and
+> $R_1\le I(X;Y_1|U)$, and adds
+> $2R_0+2R_1\le I(V_2;Y_2)+I(V_3;Y_3)+I(X;Y_1|U)+I(X;Y_1|V_2,V_3)-I(V_2;V_3|U)$.
+> Hence preprint region $\subseteq$ published region. See Pass 2 below. Prop. 5 is an **inner bound** (achievable
 region). NE prove it tight when $Y_1$ is less noisy than $Y_3$ (Prop. 7). They do not claim
 or conjecture that it is tight in general: the conclusion only asks about optimality for
 deterministic and Gaussian classes.
@@ -279,6 +289,212 @@ These appear only as labelled remarks or open problems.
     `\tableofcontents`; `\IEEEPARstart`, `\markboth` and `IEEEkeywords` present.
   - Default collaborator author line and AI-use acknowledgment.
   - One verification remark with no identifiers or paths.
+
+### Round 2 (2026-12-02, Pass 2: fresh-context adversarial referee, claude-opus-5-5)
+
+I did not rely on the Pass-1 paper-to-Lean table. I read the frozen statement, the top-level
+`disproof`, and the statements of all exported and private lemmas in the 9 support modules as
+text. I did not run `lake`, `lean` or `leanchecker`.
+
+**Verdict:** `major-update`. One blocking issue (P2-1); everything else is fixed or minor.
+Mathematically the paper is correct. It is publishable in principle as a short T-IT regular
+paper; an ISIT version is also natural.
+
+#### P2-1 (major, blocking; text fixed, Lean gap open). The published Prop. 5 is not the paper's region.
+
+- **Source check.** I downloaded both versions of Nair–El Gamal.
+  - The arXiv v2 (0712.3327) Prop. 5, eq. (14), matches the paper's (1)–(6) and the frozen
+    `nairElGamalInnerBound` exactly.
+  - The published TIT version (55(10), p. 4486, eq. (18)) was read from a rendered page
+    image, because text extraction drops formulas. It is different. With rate transfer
+    $R_1=S_0+S_1+S_2+S_3$ it:
+    - drops $R_1\le L_2+L_3$ and $R_1\le L_1$;
+    - adds $2R_0+2R_1\le I_2+I_3+L_1+L_{23}-I_{23}$.
+- **Consequences.**
+  - Because (5) and $R_1\le L_1$ imply the new bound, preprint $\subseteq$ published $\subseteq\mathcal C$.
+  - The old Remark 1 said the published region is contained in $\mathcal R_{\rm NE}$. That
+    is false as stated. Pass 1's statement-match claim was also wrong (corrected in place
+    above).
+- **Why the result survives.**
+  - Prop. 3 uses only (5) $2R_0+R_1$ and (6) $2R_0+2R_1$, which are among the published
+    constraints. So the witness is outside the published region too.
+  - In Lean, the per-distribution lemma `unclosed_nairElGamal_linear_ub` (private,
+    `NEUpperBound.lean`) indeed takes only `hineq9` and `hineq10` as hypotheses.
+- **Fixed in text.**
+  - Remark 1 is rewritten. It now covers the preprint form, the published form, the
+    inclusion, and the extension of Thm 1(b), and it is labelled not formally verified.
+  - Remark 2, Remark 3, Remark 5, the introduction, the abstract, the discussion and Open
+    Problem 1 are updated.
+  - New bib entry `NairElGamal08arXiv`.
+- **Open (blocking for `t-it-ready` under the Lean-gating rule).** The abstract and title
+  claim the published form, but no Lean theorem states it.
+  - Remedy: a small Lean theorem on the published region, defined like the frozen
+    `nairElGamalInnerBound` with the eq. (18) constraint list. It follows in a few lines from
+    `unclosed_nairElGamal_linear_ub`, which must be made public or re-exported.
+  - Catalog issue (statement-fix issue, not a paper fix): the frozen statement models the
+    preprint region. If that region is strictly smaller than the published one for some
+    channel, `Statement` is false for a trivial reason.
+    - My numerical search did not separate the two regions on $W_{1/16}$ for this objective.
+
+#### P2-2 (moderate, fixed). Framing
+
+- NE did not conjecture that Prop. 5 is tight. Their conclusion only asks about optimality
+  for deterministic and Gaussian classes.
+- The paper now says this explicitly. It also says that NE's analysis is valid but
+  conservative, in the introduction, the abstract and the README, so it no longer implies
+  that their proof is wrong.
+- **Title.**
+  - The old title ("… Is Not the Capacity Region: Collision-Discounted Marton Binning …")
+    was accurate but ambiguous: NE have several inner bounds. It also sold an error-analysis
+    refinement as a new scheme.
+  - New title: "Strict Sub-Optimality of the Nair–El Gamal Inner Bound for Three-Receiver
+    Broadcast Channels with Two Degraded Message Sets". This follows the style of
+    Nair–Yazdanpanah and Huang–Liu–Liu.
+  - The word "disproof" (slug only) is a misnomer for an inner bound that nobody conjectured
+    tight. It should not appear in any public title. The slug is kept because `build.py`
+    registers it.
+
+#### P2-3 (minor, fixed). Related work
+
+- Added Salman–Varanasi, IEEE TIT 69(1):194–222, 2023 (arXiv 1812.10525). Example 10 of the
+  arXiv version treats exactly this message set ($E=\{1,123\}$) on combination networks.
+  - It shows that a superposition-only scheme, with specific single-distribution choices,
+    falls short of the combination-network capacity.
+  - It calls the general region "potentially strictly larger".
+  - Neither point proves NE Prop. 5 non-tight. The paper now cites it.
+  - The pinpoint "Example 10" is not cited, because journal numbering is unverified.
+- Replaced the arXiv-only Salman–Varanasi 1812.10520 with its journal version (TIT
+  66(1):65–81, 2020; Crossref).
+- Checked Bib metadata via Crossref:
+  - NE09, BP14, BPD16 and BEK15 are confirmed.
+  - Sen–Lim–Kim is TIT 66(10):6200–6221.
+  - Nair–Wang ISIT 2009 is pp. 1844–1848.
+  - Nair–Yazdanpanah ISIT 2017 is pp. 1038–1042.
+  - Romero–Varanasi is still arXiv-only (not withdrawn).
+- 20/20 entries are cited.
+
+#### P2-4 (minor, fixed). Numerical remark
+
+- I added an independent dense estimate. A randomized local search over $|\mathcal U_1|\le4$
+  and $|\mathcal U_2|,|\mathcal U_3|\le3$, for both forms, gives $\sup(\tfrac43R_0+R_1)\approx1.5433$.
+- The discussion now says the true gap is "about $10^{-2}$" instead of "at least about
+  $3\times10^{-3}$". The gap is not certified, and the remark still says so.
+
+#### P2-5 (minor, not changed). Lemma 10 generality
+
+- The paper states the erasure identity for any $A$ with $A\to X\to Y_1$.
+- Lean (`ebJoint_*`, private) proves it for $A=g(U_1,U_2,U_3,X)$ under the channel-induced
+  joint law, which is the only use. This is an acceptable specialization.
+
+#### P2-6 (to verify, human or a later pass)
+
+- Nair–Yazdanpanah 2017's configuration ($M_1$ to two receivers) is still inferred, not read.
+- El Gamal–Kim Ch. 8's version of the bound has not been checked.
+
+#### Lean faithfulness (re-done independently)
+
+- **Operational definition.**
+  - `IsDMS3Achievable` uses $\max\{1,\lfloor2^{nR}\rfloor\}$ messages and the average error
+    over uniform $(M_0,M_1)$ that any receiver errs.
+  - It holds for all $n\ge N$ (not just infinitely many $n$).
+  - `dms3CapacityRegion` is the closure. This matches Def. 1.
+- **Channel.** `W_eb` matches Sec. II-D: BEC$_{1/16}$ into Fin 4 with 3 = erasure,
+  $f_2=\mathbf 1[X=2]$, $f_3=\mathbf 1[X=1]$.
+- **Witness constants.** `R0_wit` and `R1_wit` are 2545/10000 and 12144/10000.
+  - `witness_objective_val` gives 46612/30000.
+  - `nairElGamalInnerBound_linear_ub` gives 155325/100000.
+  - The auxiliary alphabets are arbitrary $(k_1,k_2,k_3)\in\mathbb N^3$, and closure is taken.
+- **Statement-by-statement match.** Each of the following matches the paper statement,
+  including constants and hypotheses:
+  - Lemma 1 ↔ `witness_rate_margins` (six strict inequalities);
+  - Lemma 2 ↔ `asymptotic_type_bounds`;
+  - Lemmas 3–8 ↔ `matching_empty_prob_le`, `covered_fraction_tail_le`,
+    `binomial_inv_sq_le`/`inv_sq_Srest_le`, `tieBreak_{single,distinct,collide}_le`,
+    `domination_constants` ($N\ge12{,}000{,}001$, $(N-1)p_n\le1$), `erasure_chebyshev_tail`;
+  - Lemma 9 ↔ `typeClass_erasure_completions_le` + `event{1,2,3b,4b}_good_erasure_bound`;
+  - Prop. 2 ↔ `expected_msg_err_le` (same nine terms, injective $\iota$);
+  - Lemma 11 ↔ `four_mul_mul_one_sub_le_binaryEntropy`;
+  - Lemma 12 ↔ `slice_bound`;
+  - Lemma 13 ↔ `simplexObj_le` (273 leaves counted; root triangle $(2,0,0),(0,0,2),(0,1,1)/2$;
+    $\mu$-condition `8 ln2 + 17 ln(q00 q11/(q01 q10)) ≥ 0` matches (8));
+  - Lemma 14 ↔ `T2_bound`.
+- **No overclaims.** No paper Theorem, Proposition or Lemma is stronger than its Lean
+  counterpart for $\mathcal R_{\rm NE}$ as defined. The only unverified content is in the
+  labelled remarks, now including the published-form extension.
+
+#### Mathematics (re-derived)
+
+- **Matching (Chebyshev).** Pairwise independence follows from biregularity.
+- **Covering MGF bound.** $e^{1/4}(1+e^{-1})/2=0.878\le0.9$, and the stopping argument is valid.
+- **Inverse moment.** The identity $\binom m b/((b+1)(b+2))=\binom{m+2}{b+2}/((m+1)(m+2))$ holds.
+- **Selection lemma (3).** $|\mathcal M|\ge1+S(C_2^-,C_3^{(-k)})$. Conditional independence
+  of $C_3$ and $C_3'$ given $C_2$, and Jensen, are used correctly.
+- **Constants.** $4\sqrt{33}=22.98\le24$ and $16\cdot33=528$. Also $(9/10)^K\le K^{-4}$
+  holds already for $K\gtrsim 400$; the threshold 12,000,000 is generous but harmless.
+- **Erasure tail.** Chebyshev with weights in $[0,4]$ (probabilities $\ge1/16$ for
+  $n\ge80$; the worst case is $4/59$). The four events give $64/(n\delta^2)$. The
+  polynomial tail depends only on (transmitted triple, $E$), so it sits outside all union
+  bounds. This is correct.
+- **Completion bound.** Correct; the multiset equality on $E^c$ justifies Gibbs.
+- **Ev1/Ev2/Ev3a/Ev3b sums.**
+  - Ev3b: $|\Omega_2|d_3\cdot d_3\cdot\text{frac}\cdot528/(N|\Omega_2|d_3^2)=528\,\text{frac}/N$. ✓
+- **Exponents in Prop. 1.**
+  - The $p_n$ exponent equals $I_{23}^*$ exactly; I checked this numerically.
+  - $(N-1)p_n\le1$ follows from $B<I_{23}^*-\delta$.
+- **Prop. 3 chain.** I verified each step by entropy expansion:
+  - the $(1/3,1/3)$ combination;
+  - $H(X|U_1U_2U_3)\le H(X|V_2)+H(X|V_3)-H(X|U_1)+I_{23}$, whose slack is exactly
+    $I(U_2;U_3|U_1,X)$;
+  - the coefficients $2e/3=1/24$ and $(1+e)/3=17/48$;
+  - the slice decomposition;
+  - Lemma 12, Steps 1–3 (including $5/8+17/48=47/48$);
+  - Lemma 13's $\mu$ elimination;
+  - Lemma 11's sign-change argument.
+
+#### Independent numbers (mpmath, 40 digits)
+
+- **Rates and gap.**
+  - $\tfrac43R_0^*+R_1^*=1.5537333\ldots$, and the certified gap is $4.8333\times10^{-4}$.
+  - $I_2^*=0.9340681$, $I_{23}^*=0.1444843$, $K^*=1.4824602$, $L_1^*=1.2144955$, $L_2^*=0.5395207$.
+- **Margins.**
+  - $I_{23}-B=0.07218$ and $2B-I_{23}=1.157\times10^{-4}$.
+  - $I_2-R_0-T=6.806\times10^{-5}$ and $K-R_0-R_1=0.01356$.
+  - $L_1-R_1=9.548\times10^{-5}$ and $L_2-S+B=4.621\times10^{-3}$.
+  - Without the discount, $L_2-S=-0.0677$.
+- **Lemma 14.** The slope is $-3.92\times10^{-6}<0$ and the constant is $0.8317314\le0.83175$.
+- **Grid maxima.** $\max G=0.718824$ on a 400-grid × 60 values of $\mu$ (bound 0.7215), and
+  $\max T_2=0.8317286$.
+- **NE region at $P^*$.** $1.5087816$ in both forms. At $P^*$, (5) has slack $2.5\times10^{-4}$
+  and (6) is violated by $0.135$.
+- **Dense maximization.** I ran 12 independent runs of $(4/3)R_0+R_1$ over $\mathcal R(p)$,
+  $\mathcal R^{\rm pub}(p)$ and the (5)+(6) relaxation, with alphabets up to $4\times3\times3$
+  (random restarts with polishing, each $p$ solved exactly as a 2-D LP). The best value is
+  $1.54319$, below 1.55325 and below the witness.
+
+#### Standards and build
+
+- The abstract has 246 words (248 if `~` is split), is one paragraph, and has no displayed
+  math, `\cite` or `\ref`.
+- The IEEEtran options are as required.
+- Leakage grep: only the template AI-assistance footnote and acknowledgment. There is one
+  human-style Lean remark, which now says that the formalized region is $\mathcal R_{\rm NE}$.
+- `tectonic -X compile main.tex` gives 0 errors, 0 undefined references or citations, and 0
+  overfull or underfull boxes. The only warnings are the four known `TU/ptm` font-shape
+  substitutions, and BibTeX gives no warnings.
+
+#### Significance (honest)
+
+- The paper settles a natural question that has been open since 2009. It gives the first
+  proof that the NE inner bound for this configuration is not the capacity region, with an
+  explicit single-letter witness and a fully formalized proof.
+- **Weaknesses:**
+  - The gain comes from a sharper analysis of the *same* ensemble, not a new scheme.
+  - The certified gap is tiny ($4.8\times10^{-4}$ bits).
+  - The general collision-discounted region is only conjectured (Open Problem 1).
+- **Expected referee response.** A demanding T-IT referee will likely accept it as a concise
+  regular paper, or ask for the general region. Proving Open Problem 1, even for
+  deterministic $Y_2,Y_3$ and erasure $Y_1$, would make it a clear regular paper. It is not
+  archive material.
 
 ## Known Limitations / Open Checks
 
