@@ -1,0 +1,12 @@
+lam=(0, 1, 1): LB feasible=True  V1 in [0.361642884402, 0.361642886054]  gap<=1.65e-09  boxes=521  agrees_with_mpmath_run=True
+lam=(0, 1.25, 1): LB feasible=True  V1 in [0.427843448101, 0.427843459684]  gap<=1.16e-08  boxes=519  agrees_with_mpmath_run=True
+lam=(0, 1.5, 1): LB feasible=True  V1 in [0.500254600235, 0.500254620365]  gap<=2.01e-08  boxes=503  agrees_with_mpmath_run=True
+lam=(0, 2, 1): LB feasible=True  V1 in [0.652369173398, 0.652369175299]  gap<=1.90e-09  boxes=477  agrees_with_mpmath_run=True
+lam=(0, 3, 1): LB feasible=True  V1 in [0.967894593748, 0.967894594917]  gap<=1.17e-09  boxes=459  agrees_with_mpmath_run=True
+lam=(0, 5, 1): LB feasible=True  V1 in [1.609771962420, 1.609771963824]  gap<=1.40e-09  boxes=447  agrees_with_mpmath_run=True
+lam=(1.25, 1, 1): LB feasible=True  V1 in [0.403622655530, 0.403622655564]  gap<=3.37e-11  boxes=559  agrees_with_mpmath_run=True
+lam=(1.5, 1, 1): LB feasible=True  V1 in [0.468357714310, 0.468357721303]  gap<=6.99e-09  boxes=481  agrees_with_mpmath_run=True
+lam=(2, 1, 1): LB feasible=True  V1 in [0.622556248898, 0.622556248920]  gap<=2.12e-11  boxes=473  agrees_with_mpmath_run=True
+lam=(3, 1, 1): LB feasible=True  V1 in [0.933834373347, 0.933834373379]  gap<=3.12e-11  boxes=477  agrees_with_mpmath_run=True
+lam=(2, 1.5, 1): LB feasible=True  V1 in [0.624756214488, 0.624756215457]  gap<=9.69e-10  boxes=471  agrees_with_mpmath_run=True
+ALL LOWER-BOUND CERTIFICATES FEASIBLE

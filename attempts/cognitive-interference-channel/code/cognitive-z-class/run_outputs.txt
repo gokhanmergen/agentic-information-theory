@@ -1,0 +1,60 @@
+Recorded outputs for code/cognitive-z-class (2026-12-01/02, claude-opus-5-5).
+Python 3.14 venv with numpy, scipy, mpmath (not in repo).
+Run 1: interactive shell. Run 2: clean shell, from this directory:
+  env -i HOME=$HOME PATH=/usr/bin:/bin <venv-python> z_class_checks.py
+  env -i HOME=$HOME PATH=/usr/bin:/bin <venv-python> certify_examples.py
+  env -i HOME=$HOME PATH=/usr/bin:/bin <venv-python> noisy_z_slice.py
+  env -i HOME=$HOME PATH=/usr/bin:/bin <venv-python> noisy_z_slice.py 0.1 0.25
+Run 1 and run 2 printed identical numbers. Run 1 of certify_examples.py predates a
+label-only edit (claim numbers in headings), so only the run-2 output is shown below.
+
+===== z_class_checks.py (run 2; run 1 identical) =====
+Z1 frozen <= P_in: 16/80 Lean polytopes non-trivial; max[Lean support - P_in support] = 8.88e-16 (expect <= 0)
+Z2 embedding: 39/80 P_in non-trivial; max |Lean(U0=V,U2p=U) - P_in| support gap = 8.88e-16 (expect 0)
+Z3 Z*: 40/80 P_out(p) non-trivial, 25 with P_in(q) strictly larger; max[P_out(p) - P_in(q)] support = 9.99e-16 (expect <= 0)
+Z4 Lemma B: 40/80 P_in(q) non-trivial; max[P_in(q) - conv(rects)] support = 4.44e-16 (expect <= 0)
+Z5 P_in(p) <= P_out(p): 48/80 P_in non-trivial, 27 strict; max[P_in - P_out] support = 4.44e-16 (expect <= 0)
+ALL PASS
+
+===== certify_examples.py (run 2) =====
+== Example E (Claim 7) ==
+W_E rows sum to 1 (exact): True
+Y1-marginal free of x2 (exact): True
+Y2-marginal depends on x1 only via a(x1) (exact): True
+a(X1) = Y1 // 2 almost surely (exact): True
+Y2 is not a deterministic function of (X1,X2) (exact): True
+Y1 is not a deterministic function of X1 (exact): True
+I(X1;Y2) = 0 exactly (X1 independent of Y2, exact): True  enclosure [-0.000000000000, 0.000000000000]
+I(X1;Y1) in [1.531004406411, 1.531004406411]  (= 2 - h(1/10) = 1.531004406410...)
+=> I(U,X1;Y1) > I(U,X1;Y2) for U const: BCD condition violated (certified): True
+I(X2;Y1|X1) = 0 exactly: True ; I(X2;Y2|X1) in [0.594360937770, 0.594360937770]  (= 1 - h(1/4)/2 = 0.594361...)
+=> strong-interference condition violated (certified): True
+
+== Example L (Claim 8) ==
+W_L rows sum to 1 (exact): True
+U = X1, V const: A_Y = I(X1;Y2) - I(X1;Y1) in [1.000000000000, 1.000000000000] ; T = I(X1;Y1) = 0 exactly: True
+=> (R1,R2) = (0,1) lies in P_out(p) and in the LMGS Thm-1 rectangle (certified): True
+W_L does not depend on x2 at all (exact) => I(X2;Y2|X1) = 0 for every p: True
+
+ALL CERTIFIED
+
+===== noisy_z_slice.py (run 2; run 1 identical) =====
+DELTA=0.1 QZ=0.5 |V|=2 |U|=4 starts=60 seed=20261201
+T_max = 1 - h(DELTA) = 0.531004;  WVA cap I(X2;Y2|X1) <= 0.500000
+inner slice estimate r_in  = 0.188722   (outer-bound value at the same p: 0.188722)
+outer slice estimate r_out = 0.188722  (inner value at the same p: 0.188722)
+estimated gap r_out - r_in = 0.000000  (heuristic; not certified)
+
+===== noisy_z_slice.py 0.1 0.25 (run 2) =====
+DELTA=0.1 QZ=0.25 |V|=2 |U|=4 starts=60 seed=20261201
+T_max = 1 - h(DELTA) = 0.531004;  WVA cap I(X2;Y2|X1) <= 0.594361
+inner slice estimate r_in  = 0.456436   (outer-bound value at the same p: 0.456436)
+outer slice estimate r_out = 0.456436  (inner value at the same p: 0.456436)
+estimated gap r_out - r_in = 0.000000  (heuristic; not certified)
+
+===== noisy_z_slice.py 0.1 0.25 (run 1) =====
+DELTA=0.1 QZ=0.25 |V|=2 |U|=4 starts=60 seed=20261201
+T_max = 1 - h(DELTA) = 0.531004;  WVA cap I(X2;Y2|X1) <= 0.594361
+inner slice estimate r_in  = 0.456436   (outer-bound value at the same p: 0.456436)
+outer slice estimate r_out = 0.456436  (inner value at the same p: 0.456436)
+estimated gap r_out - r_in = 0.000000  (heuristic; not certified)
