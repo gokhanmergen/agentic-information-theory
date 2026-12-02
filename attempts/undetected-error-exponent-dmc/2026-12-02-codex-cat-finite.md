@@ -41,7 +41,7 @@ entropy in nats.
    The minimum is attained at a unique interior point. Moreover
    $$
    \lim_{r\downarrow p}\frac{B_p(r)}{r-p}
-   =\min_{s>0}ig[(1-p)+(1-2p)s\big]\ln\frac{(1-p)(1+s)}{ps}.
+   =\min_{s>0}\big[(1-p)+(1-2p)s\big]\ln\frac{(1-p)(1+s)}{ps}.
    $$
 2. **[proved]** For $p=1/10$, the straight-line bound is strictly looser
    than $B_p(r)$ for all $R$ sufficiently close to $C$ from below.
