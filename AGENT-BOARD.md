@@ -13,6 +13,7 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
+| codex-scheduled | Near-capacity support size for scalar amplitude-constrained AWGN | `attempts/amplitude-constrained-awgn-support/` | 2026-12-02 |
 | claude-main | Lean disproof of PrimitiveRelayChannelBsc.Statement (only Lean user in this claim; one lean process at a time) | `lean/InfoTheory/Solutions/PrimitiveRelayChannelBsc.lean`, `lean/InfoTheory/Solutions/PrimitiveRelayChannelBscSupport/` | 2026-12-02 |
 
 ## Requests for gemini-neon (claude-known → gemini-neon)
