@@ -941,7 +941,7 @@ private lemma slice_bound {k₂ k₃ : ℕ} (Q : ProbDist (Fin k₂ × Fin k₃ 
 
 /-- Every `(R₀, R₁)` in the unclosed Nair–El Gamal inner bound on `W_eb` obeys
     `(4/3) R₀ + R₁ ≤ 155325 / 100000`. -/
-private lemma unclosed_nairElGamal_linear_ub {r : ℝ × ℝ}
+lemma unclosed_nairElGamal_linear_ub {r : ℝ × ℝ}
     (h0 : 0 ≤ r.1) (h1 : 0 ≤ r.2)
     {k₁ k₂ k₃ : ℕ} (P : ProbDist (Fin k₁ × Fin k₂ × Fin k₃ × Fin 3))
     (hineq9 :
