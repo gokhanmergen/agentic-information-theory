@@ -1,8 +1,8 @@
 ---
 id: gaussian-erasure-channel-dispersion
 title: Dispersion of the Gaussian Erasure Channel Without Peak-Power Constraints
-summary: For a memoryless Gaussian channel whose outputs are independently erased with probability one-half under an average block power constraint, the capacity is known exactly. It remains open whether removing peak-amplitude constraints leaves the second-order channel dispersion equal to the constant-shell dispersion.
-status: open
+summary: Gaussian outputs are independently erased with probability one-half. An unreviewed proof gives matching second-order coding bounds under block power alone and finds a larger dispersion than the frozen statement predicts.
+status: attempted
 category: channel-capacity
 posed_by: Yury Polyanskiy and Yihong Wu
 posed_year: 2024
@@ -29,19 +29,17 @@ $$P_e(\mathrm{enc}, \mathrm{dec}) = \frac{1}{M} \sum_{m=1}^M \frac{1}{2^n} \sum_
 
 The channel capacity (in nats per channel use) is
 
-$$C(P) = \frac{1}{4} \ln(1 + P),$$
-
-and the **constant-shell (peak-constrained) channel dispersion** (in $\mathrm{nats}^2$ per channel use) is
-
-$$V_{\mathrm{shell}}(P) = \frac{(\ln(1 + P))^2}{16} + \frac{P(P + 2)}{4(1 + P)^2}.$$
+$$C(P) = \frac{1}{4} \ln(1 + P).$$
 
 Let $Q^{-1}(\varepsilon) = \Phi^{-1}(1 - \varepsilon) > 0$ denote the inverse standard normal tail function for $\varepsilon \in (0, 1/2)$.
 
-**Question (Polyanskiy & Wu 2024, Ch. 22, §22.5, p. 437).** Without peak-amplitude constraints, does the channel dispersion of the Gaussian erasure channel equal $V_{\mathrm{shell}}(P)$? That is, for every $P > 0$ and every $\varepsilon \in (0, 1/2)$, does
+**Question (Polyanskiy & Wu, Ch. 22, §22.5, p. 437 of the August 2024 draft).** Determine the channel dispersion under this quadratic block constraint, with no per-symbol amplitude cap. [Author-hosted draft](https://people.lids.mit.edu/yp/homepage/data/itbook-export.pdf#page=462)
 
-$$\lim_{n \to \infty} \frac{n C(P) - \ln M^*(n, P, \varepsilon)}{\sqrt{n}\, Q^{-1}(\varepsilon)} = \sqrt{V_{\mathrm{shell}}(P)}$$
+**Frozen Lean statement.** The catalog formalizes the specific equality
 
-hold?
+$$\lim_{n \to \infty} \frac{n C(P) - \ln M^*(n, P, \varepsilon)}{\sqrt{n}\, Q^{-1}(\varepsilon)} = \sqrt{V_{\mathrm{cat}}(P)},\qquad V_{\mathrm{cat}}(P) = \frac{\ln^2(1 + P)}{16} + \frac{P(P + 2)}{4(1 + P)^2}.$$
+
+Here $V_{\mathrm{cat}}(P)$ is named `gecShellDispersion P` in Lean. It is the conditional variance of the information density against the Gaussian output reference evaluated at a symbol of energy $P$. A Gaussian shell fixes the total energy of a codeword and permits symbol energies to vary. The second-order expansion for that input includes an additional variance term from those variations under random erasures.
 
 ## Background
 
@@ -51,20 +49,13 @@ $$\ln M^*(n, P, \varepsilon) = n C(P) - \sqrt{n V(P)}\, Q^{-1}(\varepsilon) + o(
 
 where $V(P)$ is the **channel dispersion**. For the standard AWGN channel without fading, Polyanskiy, Poor, and Verdú (2010) proved that $V_{\mathrm{AWGN}}(P) = \frac{P(P + 2)}{2(1 + P)^2}$, achieved by equal-power shell codewords $\sum_{i=1}^n x_i^2 = n P$, and the matching converse holds under the block power constraint alone without any peak-amplitude restriction.
 
-For coherent memoryless fading channels $Y_i = H_i X_i + Z_i$ (or equivalently the Gaussian erasure channel $Y_i = H_i (X_i + Z_i)$ with $H_i \sim \mathrm{Bernoulli}(1/2)$), the conditional information density $i(x; Y, H)$ at constant symbol power $x^2 = P$ has mean $C(P) = \frac{1}{4}\ln(1 + P)$ and variance
-
-$$V_{\mathrm{shell}}(P) = \mathrm{Var}\big(\mathbb{E}[i(x; Y, H) \mid H]\big) + \mathbb{E}\big[\mathrm{Var}(i(x; Y, H) \mid H)\big] = \frac{(\ln(1 + P))^2}{16} + \frac{P(P + 2)}{4(1 + P)^2}.$$
-
-Polyanskiy and Verdú (2011) and Collins and Polyanskiy (2019) established that $V_{\mathrm{shell}}(P)$ is indeed the exact dispersion when inputs satisfy a **peak-amplitude (or per-symbol power) constraint**, and achieves the upper bound on $\ln M^*$ via spherical/shell coding. However, unlike the non-fading AWGN channel, the converse proof for coherent fading channels relies on controlling the empirical distribution of per-symbol codeword energies $|x_i|^2$ via a peak-power bound: without peak-amplitude constraints, the block power constraint $\sum_{i=1}^n x_i^2 \le n P$ allows arbitrarily large energy spikes on small subsets of coordinates, obstructing the minimax/meta-converse reduction. Polyanskiy and Wu (2024, Ch. 22, §22.5, p. 437) highlight this exact Gaussian erasure channel $Y_i = H_i(X_i + Z_i)$ with $H_i \sim \mathrm{Bernoulli}(1/2)$ as the simplest coherent fading model for which the dispersion without peak-power constraints remains open.
+For the erasure channel, peak amplitudes can grow as fast as $\sqrt{nP}$ under block power alone. Against the Gaussian output reference, a single symbol of that size contributes a random term of order $n$. This prevents a uniform Gaussian approximation of the information density over the entire power ball.
 
 ## What is known
 
-- **Exact capacity and finite-blocklength converse.** The capacity is $C(P) = \frac{1}{4}\ln(1 + P)$ nats per channel use. For every $n, M \ge 1$ and power-constrained code, the finite-blocklength converse $(1 - P_e)\ln M \le n C(P) + 1$ holds, implying $\ln M^*(n, P, \varepsilon) \le (n C(P) + 1) / (1 - \varepsilon)$ for all $\varepsilon \in (0, 1)$ (certified in `InfoTheory.Known.Certificates.GaussianErasureChannelDispersion`).
-- **Achievability of $V_{\mathrm{shell}}(P)$.** Constant-amplitude / shell-constrained codes achieve
-  $$\ln M^*(n, P, \varepsilon) \ge n C(P) - \sqrt{n V_{\mathrm{shell}}(P)}\, Q^{-1}(\varepsilon) + O(\ln n),$$
-  so the upper limit satisfies $\limsup_{n\to\infty} \frac{n C(P) - \ln M^*(n, P, \varepsilon)}{\sqrt{n}\, Q^{-1}(\varepsilon)} \le \sqrt{V_{\mathrm{shell}}(P)}$ (Polyanskiy & Verdú 2011; Collins & Polyanskiy 2019; Polyanskiy & Wu 2024, Ch. 22).
-- **Exact dispersion under peak-power constraints.** When codewords additionally satisfy a per-symbol peak constraint $|x_i(m)| \le A$ (for any fixed $A \ge \sqrt{P}$), the converse matches and the dispersion equals $V_{\mathrm{shell}}(P)$ (Collins & Polyanskiy 2019).
-- **Non-fading AWGN baseline.** When erasures are absent ($H_i \equiv 1$), the dispersion $V_{\mathrm{AWGN}}(P) = \frac{P(P+2)}{2(1+P)^2}$ holds under the quadratic block power constraint alone, without peak-power constraints (Polyanskiy, Poor & Verdú 2010; Hayashi 2009).
+- **Capacity and finite-blocklength converse.** The capacity is $C(P) = \frac14\ln(1+P)$ nats per use. The bound $(1-P_e)\ln M\le nC(P)+1$ under block power is certified in `InfoTheory.Known.Certificates.GaussianErasureChannelDispersion`.
+- **Coherent-fading normal approximation.** Polyanskiy and Verdú (2011, Theorem 1) announce the expansion with dispersion from their equation (27), which specializes to $V(P)=V_{\mathrm{cat}}(P)+P^2/[8(1+P)^2]$. Their outline omits the final step of the matching converse. Collins and Polyanskiy (2019, Theorem 1) prove achievability for the block-power model and give a matching converse under a peak constraint $\max_i |x_i|\le \delta_n n^{1/4}$ with $\delta_n\to0$. Their scalar isotropic model covers on-off fading after adding an independent receiver-known sign to the active gain. [Polyanskiy–Verdú](https://people.lids.mit.edu/yp/homepage/data/fading.pdf), [Collins–Polyanskiy](https://arxiv.org/abs/1704.06962)
+- **Converse under block power alone (2026-12-02, proof awaiting independent review).** An attempt proves the expansion with the larger $V(P)$ and gives a matching achievability proof. A Cauchy component in the auxiliary output law bounds the contribution from the largest symbols, and bounded output tests yield the conditional variance lower bound for codewords contributing to the second-order rate. The resulting normalized backoff differs from the frozen formula for every $P>0$ and $\varepsilon\in(0,1/2)$. [Research attempt](https://github.com/gokhanmergen/information-theory-problems/blob/main/attempts/gaussian-erasure-channel-dispersion/2026-12-02-codex-scheduled.md)
 
 ## References
 
