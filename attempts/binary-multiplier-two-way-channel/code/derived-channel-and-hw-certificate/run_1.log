@@ -1,0 +1,43 @@
+== HW constant: rigorous lower bound (explicit |U|=3 point)
+r1 = I(X1;YB|X2U)    in [0.646283152959658, 0.646283152959658]
+O1 = P2 h(P11/P2)    in [0.646283153963976, 0.646283153963976]
+r2 = I(X2;YB|X1U)    in [0.646283152959658, 0.646283152959658]
+O2 = P1 h(P11/P1)    in [0.646283153963976, 0.646283153963976]
+CERTIFIED: C_HW >= min of the four terms >= 0.646283152959658
+in particular C_HW >= 0.64628315
+== HW constant: rigorous upper bound (dual + interval branch and bound)
+lam=29060299/100000000 t0=66353023/100000000 DCERT=16157079/25000000 = 0.6462831600
+phase 1 (float search): 17489 boxes, 13117 leaves, min width 3.05e-05, 4.6s
+phase 2 (mpmath.iv, prec 80): all 13117 leaves certified, covered area 1.0, max leaf bound 0.646283159968, 30.0s
+CERTIFIED: max over [0,1]^2 of g <= 16157079/25000000 ~ 0.6462831600; hence C_HW <= 0.6462831600
+== HW dual multipliers (float)
+[0.29060299 0.66353023] 0.6462831536849187
+[(np.float64(0.70875), np.float64(0.71125), np.float64(0.6462829806436885)), (np.float64(0.71125), np.float64(0.70875), np.float64(0.6462829806436885)), (np.float64(0.71), np.float64(0.71), np.float64(0.6462830260614493)), (np.float64(0.3975), np.float64(0.96875), np.float64(0.646283097112367)), (np.float64(0.96875), np.float64(0.3975), np.float64(0.646283097112367))]
+== derived channel: certified rates of the stored rational policies
+n=3: certified lower bounds  R1 >= 0.619644797931  R2 >= 0.619644797931  symmetric (R1+R2)/2 >= 0.619644797931   [0.0s, 16 paths at last level]
+n=4: certified lower bounds  R1 >= 0.620647819919  R2 >= 0.620647819919  symmetric (R1+R2)/2 >= 0.620647819919   [0.0s, 64 paths at last level]
+n=5: certified lower bounds  R1 >= 0.622199697424  R2 >= 0.622199697424  symmetric (R1+R2)/2 >= 0.622199697424   [0.0s, 153 paths at last level]
+n=6: certified lower bounds  R1 >= 0.622324352656  R2 >= 0.622324352656  symmetric (R1+R2)/2 >= 0.622324352656   [0.1s, 993 paths at last level]
+n=7: certified lower bounds  R1 >= 0.623033530197  R2 >= 0.623033530197  symmetric (R1+R2)/2 >= 0.623033530197   [0.3s, 4059 paths at last level]
+n=10: certified lower bounds  R1 >= 0.623100952781  R2 >= 0.623100952781  symmetric (R1+R2)/2 >= 0.623100952781   [4.8s, 60432 paths at last level]
+== derived channel: independent cross-check
+(A) n=2: I(S1;Y^2|S2) = 1.142313961489  vs  sum_t H(Y_t|Y^(t-1),X2^t) = 1.142313961489
+         I(S2;Y^2|S1) = 0.608133911651  vs  sum_t H(Y_t|Y^(t-1),X1^t) = 0.608133911651
+(B) policy_n3.json: n=3, joint support 55, R1 = 0.619644797931, R2 = 0.619644797931
+(B) policy_n7.json: n=7, joint support 15945, R1 = 0.623033530197, R2 = 0.623033530197
+== derived channel optimiser, n=2 (asym, seed 0, 8 starts) and n=3 (sym, seed 2, 200 starts)
+7 0.6169486429059532 0.0
+best 0.6169486429275883
+/Users/gokhanmergen/PycharmProjects/information_theory_problems_all/information_theory_problems/attempts/binary-multiplier-two-way-channel/code/derived-channel-and-hw-certificate/derived_channel_opt.py:65: RuntimeWarning: overflow encountered in exp
+  sig=lambda z:1/(1+np.exp(-z))
+199 0.6163844227401472 3.3
+best 0.619644797464998
+== stationary clockless schemes: k=3 sym (m=5, seed 5, 10 starts), k=2 asym (m=6, seed 5, 30 starts)
+pol1 [0.8266, 0.6023, 0.7032, 0.6025, 0.8339, 0.7034, 0.7025, 0.7043, 0.7033, 0.6053, 0.8426, 0.7032, 0.8304, 0.4298, 0.7038, 0.7023, 0.7036, 0.7033, 0.7014, 0.7031, 0.7035, 0.7051, 0.6999, 0.7031, 0.7025, 0.7039, 0.7033]
+pol2 [0.8266, 0.6023, 0.7032, 0.6025, 0.8339, 0.7034, 0.7025, 0.7043, 0.7033, 0.6053, 0.8426, 0.7032, 0.8304, 0.4298, 0.7038, 0.7023, 0.7036, 0.7033, 0.7014, 0.7031, 0.7035, 0.7051, 0.6999, 0.7031, 0.7025, 0.7039, 0.7033]
+m=5 user1 (L,U)=(np.float64(0.6171079558187611), np.float64(0.6171255030644978)) user2 (L,U)=(np.float64(0.6171079558187611), np.float64(0.6171255030644978))
+m=7 user1 (L,U)=(np.float64(0.6171231406097407), np.float64(0.6171237512308165)) user2 (L,U)=(np.float64(0.6171231406097407), np.float64(0.6171237512308165))
+pol1 [0.6709, 0.7569, 0.7034, 0.7552, 0.6205, 0.7033, 0.7025, 0.7042, 0.7034]
+pol2 [0.7468, 0.6502, 0.7035, 0.6486, 0.7729, 0.7034, 0.7025, 0.7045, 0.7035]
+m=6 user1 (L,U)=(np.float64(0.6170498509435061), np.float64(0.6170498513660962)) user2 (L,U)=(np.float64(0.6168631587888145), np.float64(0.6168631591860736))
+m=8 user1 (L,U)=(np.float64(0.6170498513549101), np.float64(0.6170498513553702)) user2 (L,U)=(np.float64(0.6168631591736868), np.float64(0.6168631591741256))

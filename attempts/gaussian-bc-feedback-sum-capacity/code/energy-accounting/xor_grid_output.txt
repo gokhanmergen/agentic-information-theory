@@ -1,0 +1,11 @@
+a= 0.1: V0/E0=0.497516 | max V/E=0.497516 at c=0 (no XOR) | max eta=0.28923 at (c,tk,tn)=(0.05, 0.0, 50.0)
+a= 0.2: V0/E0=0.490254 | max V/E=0.490254 at c=0 (no XOR) | max eta=0.32562 at (c,tk,tn)=(0.05, 0.0, 50.0)
+a= 0.3: V0/E0=0.478721 | max V/E=0.478721 at c=0 (no XOR) | max eta=0.35615 at (c,tk,tn)=(0.05, 0.0, 50.0)
+a= 0.5: V0/E0=0.445686 | max V/E=0.445686 at c=0 (no XOR) | max eta=0.39165 at (c,tk,tn)=(0.05, 0.0, 50.0)
+a=0.75: V0/E0=0.393193 | max V/E=0.393193 at c=0 (no XOR) | max eta=0.38270 at (c,tk,tn)=(0.05, 0.0, 50.0)
+a= 1.0: V0/E0=0.336831 | max V/E=0.336831 at c=0 (no XOR) | max eta=0.32743 at (c,tk,tn)=(0.05, 0.0, 50.0)
+a= 1.5: V0/E0=0.234123 | max V/E=0.234123 at c=0 (no XOR) | max eta=0.18825 at (c,tk,tn)=(5.0, 0.0, -0.5)
+a= 2.0: V0/E0=0.158180 | max V/E=0.158186 at (c,tk,tn)=(5.0, -50.0, -0.5) | max eta=0.21191 at (c,tk,tn)=(5.0, 0.0, -0.5)
+a= 3.0: V0/E0=0.076589 | max V/E=0.076589 at (c,tk,tn)=(5.0, -50.0, 0.0) | max eta=0.11584 at (c,tk,tn)=(5.0, 0.0, 0.0)
+
+Grid maxima: V/E = 0.497516 (< 1/2: True),  eta = 0.39165

@@ -1,0 +1,24 @@
+Baseline c=0 (two plain BPSK symbols): V0/E0 = I_BPSK(a^2)/a^2  (h=0.05)
+  a=  0.1: V0/E0 = 0.497516
+  a=  0.2: V0/E0 = 0.490254
+  a=  0.3: V0/E0 = 0.478721
+  a=  0.5: V0/E0 = 0.445686
+  a= 0.75: V0/E0 = 0.393193
+  a=  1.0: V0/E0 = 0.336831
+  a=  1.5: V0/E0 = 0.234123
+  a=  2.0: V0/E0 = 0.158180
+
+For each fixed a: maximise over (c, tk, tn) [Nelder-Mead, 4 starts, <=100 iterations each, h=0.1]
+  (i)  the incremental efficiency eta of the XOR slot,  (ii) the total V/E;
+  maximisers re-evaluated at h=0.05.  A scheme in this family beats 1/2 only if eta > 1/2
+  somewhere (since V0/E0 < 1/2 for every a > 0).
+  a=  0.1: max eta = 0.28923 at (c,tk,tn)=(0.050,0.006,44.257);  max V/E = 0.497516 at (c,tk,tn)=(0.300,5.067,-0.004);  V0/E0 = 0.497516
+  a=  0.2: max eta = 0.32562 at (c,tk,tn)=(0.050,0.012,5.881);  max V/E = 0.490254 at (c,tk,tn)=(0.254,5.006,-0.003);  V0/E0 = 0.490254
+  a=  0.3: max eta = 0.35616 at (c,tk,tn)=(0.050,0.012,5.881);  max V/E = 0.478721 at (c,tk,tn)=(1.294,7.127,-0.023);  V0/E0 = 0.478721
+  a=  0.5: max eta = 0.39165 at (c,tk,tn)=(0.050,0.013,5.181);  max V/E = 0.445686 at (c,tk,tn)=(2.144,13.933,-0.078);  V0/E0 = 0.445686
+  a= 0.75: max eta = 0.34964 at (c,tk,tn)=(0.500,0.000,50.000);  max V/E = 0.393193 at (c,tk,tn)=(0.000,4.132,0.002);  V0/E0 = 0.393193
+  a=  1.0: max eta = 0.32743 at (c,tk,tn)=(0.050,0.003,61.681);  max V/E = 0.336831 at (c,tk,tn)=(1.371,13.732,-0.073);  V0/E0 = 0.336831
+  a=  1.5: max eta = 0.17419 at (c,tk,tn)=(0.050,0.001,60.246);  max V/E = 0.234123 at (c,tk,tn)=(1.412,5.523,-2.415);  V0/E0 = 0.234123
+  a=  2.0: max eta = 0.28371 at (c,tk,tn)=(5.364,0.432,-1.249);  max V/E = 0.158180 at (c,tk,tn)=(1.453,5.765,-19.189);  V0/E0 = 0.158180
+
+Over the grid: max eta = 0.39165,  max V/E = 0.497516  (both < 1/2: True)

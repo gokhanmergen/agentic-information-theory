@@ -1,0 +1,15 @@
+Part 1: identity checks (all residuals should be ~1e-12; quadrature 60-pt Gauss-Legendre)
+            scheme         E    V=I1+I2      V/E       G+Q    K1 res    K2 res   ID1 res   ID2 res IDsum res
+          nofb n=2    3.0900   0.662739  0.21448   3.44634   5.6e-17   1.1e-15  -1.6e-15  -1.6e-15  -2.4e-15
+     random n=2 #0    4.0473   0.666309  0.16463   5.66420   2.1e-16   3.9e-15  -4.7e-15  -2.2e-15  -6.9e-15
+     random n=3 #1    2.8180   0.311466  0.11053   4.52454  -5.6e-17   3.9e-16  -1.2e-15   6.7e-16   0.0e+00
+     random n=4 #2   19.8162   0.376478  0.01900  37.40392   7.2e-16   3.4e-15  -1.1e-14  -4.0e-15  -1.6e-14
+     random n=2 #3    2.1278   0.505987  0.23780   2.34654  -5.2e-17   1.8e-15  -1.9e-15  -8.9e-16  -2.7e-15
+     random n=3 #4   27.6356   1.023224  0.03703  51.67825  -5.6e-16   3.7e-15  -6.0e-15  -2.4e-15  -1.2e-14
+     random n=4 #5   99.9837   0.907620  0.00908 196.52161   4.8e-15  -1.1e-14  -6.2e-14  -9.0e-14  -1.5e-13
+ OL-like n=4 p=0.1    1.2000   0.125163  0.10430   1.88731  -5.6e-17  -2.8e-17   5.6e-17  -1.1e-16  -1.7e-16
+ OL-like n=4 p=1.0    3.0000   0.847298  0.28243   2.91911   5.6e-17   5.6e-16  -6.7e-16  -6.7e-16  -1.3e-15
+worst residual = 1.51e-13
+
+Part 2: random linear-feedback schemes, max V/E (sanity check; expected <= 1/2 for linear feedback)
+  max V/E over 3000 random linear schemes = 0.498324

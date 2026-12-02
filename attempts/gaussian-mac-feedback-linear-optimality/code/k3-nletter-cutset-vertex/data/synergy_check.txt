@@ -1,0 +1,20 @@
+Part 1: 20000 random instances, 1463 with tau < 1/2; violations of Corr(L2,L3) <= -1 + 2 tau: 0; smallest margin 2.931e-11
+Part 2: cancellation family at Q*(1):  Var(V)   l2      l12'    l3      l13'    l23     1-rho_max   tau
+           1e+00  2.73e-03 1.85e-04 2.73e-03 1.85e-04 0.2697  4.38e-02  1.08e-01
+           1e+02  2.78e-05 1.85e-06 2.78e-05 1.85e-06 0.2697  4.48e-04  1.10e-03
+           1e+04  2.78e-07 1.85e-08 2.78e-07 1.85e-08 0.2697  4.48e-06  1.10e-05
+           1e+06  2.78e-09 1.85e-10 2.78e-09 1.85e-10 0.2697  4.48e-08  1.10e-07
+           1e+08  2.78e-11 1.85e-12 2.78e-11 1.85e-12 0.2697  4.48e-10  1.10e-09
+Part 3: steady state of the best 6-mode codes (prior attempt, P = 1), per-real-use bits
+   w = [1.0, 1.5, 1.5]: value 1.7019662, R = [0.402672, 0.433098, 0.433098], max split frac 1.9e-22
+      Q12 = Q13 = 0.28803, Q23 = 0.32732  (Q*: 0.27957, 0.35106);  max |Im K_x| = 3.6e-08
+      losses l_T (T = conditioned group): {'1': np.float64(0.0), '2': np.float64(0.00268), '3': np.float64(0.00268), '12': np.float64(0.01141), '13': np.float64(0.01142), '23': np.float64(0.05077)}
+      canonical correlation rho_max(W2; W3 | past) = 0.35867
+   w = [1.0, 1.1, 1.1]: value 1.3570368, R = [0.412904, 0.429151, 0.429151], max split frac 1.2e-13
+      Q12 = Q13 = 0.29671, Q23 = 0.31939  (Q*: 0.27957, 0.35106);  max |Im K_x| = 8.0e-08
+      losses l_T (T = conditioned group): {'1': np.float64(0.0), '2': np.float64(0.0001), '3': np.float64(0.0001), '12': np.float64(0.01589), '13': np.float64(0.01589), '23': np.float64(0.03728)}
+      canonical correlation rho_max(W2; W3 | past) = 0.37678
+   w = [1.0, 2.0, 2.0]: value 2.1375675, R = [0.383521, 0.438511, 0.438512], max split frac 2.6e-09
+      Q12 = Q13 = 0.26927, Q23 = 0.33153  (Q*: 0.27957, 0.35106);  max |Im K_x| = 2.8e-05
+      losses l_T (T = conditioned group): {'1': np.float64(0.0), '2': np.float64(0.01193), '3': np.float64(0.01193), '12': np.float64(0.00726), '13': np.float64(0.00726), '23': np.float64(0.07609)}
+      canonical correlation rho_max(W2; W3 | past) = 0.35713

@@ -1,0 +1,79 @@
+P = 0.3:  Krawczyk unique root: True   Q* PD: True
+   a = Q12 = Q13 = 0.037533836754531647748   b = Q23 = 0.042154748705784512658
+   C* = (0.1789416571620797, 0.1839943921197104, 0.1839943921197104)   sum = 0.5469304414015006
+   s* = f_1(Q*) - C*_1 = 0.00573026968756  (> 0: True);  1 + alpha > 0: True
+   symmetric ray ('y2', 'y12', 'y23'): lam in [2.72813985140443, 2.72813985140443]   stationary: True  nu > 0: True  Hessian ND: True
+   symmetric ray ('y2', 'y23', 'y123'): lam in [6.53582296363483, 6.53582296363483]   stationary: True  nu > 0: True  Hessian ND: True
+   full-cone ray [(1,), (2,), (1, 2), (0, 1, 2)]: (1, 6.53582296363, 6.53582296363)   stationary: True  nu > 0: True  Hessian ND: True
+   full-cone ray [(1,), (0, 1), (0, 2), (1, 2)]: (1, 4.38929675943, 1.06698294338)   stationary: True  nu > 0: True  Hessian ND: True
+   full-cone ray [(1,), (0, 1), (1, 2), (0, 1, 2)]: (1, 6.99492585005, 1.10781385022)   stationary: True  nu > 0: True  Hessian ND: True
+   full-cone ray [(2,), (0, 1), (0, 2), (1, 2)]: (1, 1.06698294338, 4.38929675943)   stationary: True  nu > 0: True  Hessian ND: True
+   full-cone ray [(2,), (0, 2), (1, 2), (0, 1, 2)]: (1, 1.10781385022, 6.99492585005)   stationary: True  nu > 0: True  Hessian ND: True
+   CERTIFIED
+P = 0.5:  Krawczyk unique root: True   Q* PD: True
+   a = Q12 = Q13 = 0.091869850849030045687   b = Q23 = 0.10815548112646628998
+   C* = (0.2605899631456019, 0.2758811921724984, 0.2758811921724984)   sum = 0.8123523474905986
+   s* = f_1(Q*) - C*_1 = 0.0184182924778  (> 0: True);  1 + alpha > 0: True
+   symmetric ray ('y2', 'y12', 'y23'): lam in [1.54630540060349, 1.54630540060349]   stationary: True  nu > 0: True  Hessian ND: True
+   symmetric ray ('y2', 'y23', 'y123'): lam in [4.19220913574890, 4.19220913574890]   stationary: True  nu > 0: True  Hessian ND: True
+   full-cone ray [(1,), (2,), (1, 2), (0, 1, 2)]: (1, 4.19220913575, 4.19220913575)   stationary: True  nu > 0: True  Hessian ND: True
+   full-cone ray [(1,), (0, 1), (0, 2), (1, 2)]: (1, 2.03121685335, 1.06139394786)   stationary: True  nu > 0: True  Hessian ND: True
+   full-cone ray [(1,), (0, 1), (1, 2), (0, 1, 2)]: (1, 4.50578605888, 1.14528167088)   stationary: True  nu > 0: True  Hessian ND: True
+   full-cone ray [(2,), (0, 1), (0, 2), (1, 2)]: (1, 1.06139394786, 2.03121685335)   stationary: True  nu > 0: True  Hessian ND: True
+   full-cone ray [(2,), (0, 2), (1, 2), (0, 1, 2)]: (1, 1.14528167088, 4.50578605888)   stationary: True  nu > 0: True  Hessian ND: True
+   CERTIFIED
+P = 1:  Krawczyk unique root: True   Q* PD: True
+   a = Q12 = Q13 = 0.27957041723586951598   b = Q23 = 0.35105723459942059327
+   C* = (0.3900275464183607, 0.4402655634884932, 0.4402655634884932)   sum = 1.270558673395347
+   s* = f_1(Q*) - C*_1 = 0.0669862487411  (> 0: True);  1 + alpha > 0: True
+   symmetric ray ('y2', 'y23', 'y123'): lam in [2.61261970411870, 2.61261970411870]   stationary: True  nu > 0: True  Hessian ND: True
+   symmetric ray ('y12', 'y23', 'y123'): lam in [1.05060741914987, 1.05060741914987]   stationary: True  nu > 0: True  Hessian ND: True
+   full-cone ray [(1,), (2,), (1, 2), (0, 1, 2)]: (1, 2.61261970412, 2.61261970412)   stationary: True  nu > 0: True  Hessian ND: True
+   full-cone ray [(1,), (0, 1), (1, 2), (0, 1, 2)]: (1, 2.77745782542, 1.18766108274)   stationary: True  nu > 0: True  Hessian ND: True
+   full-cone ray [(2,), (0, 2), (1, 2), (0, 1, 2)]: (1, 1.18766108274, 2.77745782542)   stationary: True  nu > 0: True  Hessian ND: True
+   full-cone ray [(0, 1), (0, 2), (1, 2), (0, 1, 2)]: (1, 1.05060741915, 1.05060741915)   stationary: True  nu > 0: True  Hessian ND: True
+   CERTIFIED
+P = 2:  Krawczyk unique root: True   Q* PD: True
+   a = Q12 = Q13 = 0.75808229433745102697   b = Q23 = 0.99783476936962918099
+   C* = (0.5204014118448035, 0.6368804725559920, 0.6368804725559920)   sum = 1.794162356956788
+   s* = f_1(Q*) - C*_1 = 0.173444580083  (> 0: True);  1 + alpha > 0: True
+   symmetric ray ('y2', 'y23', 'y123'): lam in [1.91413625942974, 1.91413625942974]   stationary: True  nu > 0: True  Hessian ND: True
+   symmetric ray ('y12', 'y23', 'y123'): lam in [1.06972042228965, 1.06972042228965]   stationary: True  nu > 0: True  Hessian ND: True
+   full-cone ray [(1,), (2,), (1, 2), (0, 1, 2)]: (1, 1.91413625943, 1.91413625943)   stationary: True  nu > 0: True  Hessian ND: True
+   full-cone ray [(1,), (0, 1), (1, 2), (0, 1, 2)]: (1, 1.99647266888, 1.20744567644)   stationary: True  nu > 0: True  Hessian ND: True
+   full-cone ray [(2,), (0, 2), (1, 2), (0, 1, 2)]: (1, 1.20744567644, 1.99647266888)   stationary: True  nu > 0: True  Hessian ND: True
+   full-cone ray [(0, 1), (0, 2), (1, 2), (0, 1, 2)]: (1, 1.06972042229, 1.06972042229)   stationary: True  nu > 0: True  Hessian ND: True
+   CERTIFIED
+P = 3:  Krawczyk unique root: True   Q* PD: True
+   a = Q12 = Q13 = 1.3019013143347256542   b = Q23 = 1.7407201412731214374
+   C* = (0.5923587186971963, 0.7598508873016375, 0.7598508873016375)   sum = 2.112060493300471
+   s* = f_1(Q*) - C*_1 = 0.265575035716  (> 0: True);  1 + alpha > 0: True
+   symmetric ray ('y2', 'y23', 'y123'): lam in [1.69202363346966, 1.69202363346966]   stationary: True  nu > 0: True  Hessian ND: True
+   symmetric ray ('y12', 'y23', 'y123'): lam in [1.07623158977381, 1.07623158977381]   stationary: True  nu > 0: True  Hessian ND: True
+   full-cone ray [(1,), (2,), (1, 2), (0, 1, 2)]: (1, 1.69202363347, 1.69202363347)   stationary: True  nu > 0: True  Hessian ND: True
+   full-cone ray [(1,), (0, 1), (1, 2), (0, 1, 2)]: (1, 1.74746147647, 1.20843979792)   stationary: True  nu > 0: True  Hessian ND: True
+   full-cone ray [(2,), (0, 2), (1, 2), (0, 1, 2)]: (1, 1.20843979792, 1.74746147647)   stationary: True  nu > 0: True  Hessian ND: True
+   full-cone ray [(0, 1), (0, 2), (1, 2), (0, 1, 2)]: (1, 1.07623158977, 1.07623158977)   stationary: True  nu > 0: True  Hessian ND: True
+   CERTIFIED
+P = 5:  Krawczyk unique root: True   Q* PD: True
+   a = Q12 = Q13 = 2.4895221874141975719   b = Q23 = 3.3545944650106089691
+   C* = (0.6786172201420664, 0.9181349719295010, 0.9181349719295010)   sum = 2.514887164001068
+   s* = f_1(Q*) - C*_1 = 0.408958609514  (> 0: True);  1 + alpha > 0: True
+   symmetric ray ('y2', 'y23', 'y123'): lam in [1.51010320357812, 1.51010320357812]   stationary: True  nu > 0: True  Hessian ND: True
+   symmetric ray ('y12', 'y23', 'y123'): lam in [1.07957945067510, 1.07957945067510]   stationary: True  nu > 0: True  Hessian ND: True
+   full-cone ray [(1,), (2,), (1, 2), (0, 1, 2)]: (1, 1.51010320358, 1.51010320358)   stationary: True  nu > 0: True  Hessian ND: True
+   full-cone ray [(1,), (0, 1), (1, 2), (0, 1, 2)]: (1, 1.54468354694, 1.20153362138)   stationary: True  nu > 0: True  Hessian ND: True
+   full-cone ray [(2,), (0, 2), (1, 2), (0, 1, 2)]: (1, 1.20153362138, 1.54468354694)   stationary: True  nu > 0: True  Hessian ND: True
+   full-cone ray [(0, 1), (0, 2), (1, 2), (0, 1, 2)]: (1, 1.07957945068, 1.07957945068)   stationary: True  nu > 0: True  Hessian ND: True
+   CERTIFIED
+P = 10:  Krawczyk unique root: True   Q* PD: True
+   a = Q12 = Q13 = 5.7501894771472262111   b = Q23 = 7.6971931910559322491
+   C* = (0.7913345778139570, 1.133523414374508, 1.133523414374508)   sum = 3.058381406562974
+   s* = f_1(Q*) - C*_1 = 0.638976569003  (> 0: True);  1 + alpha > 0: True
+   symmetric ray ('y2', 'y23', 'y123'): lam in [1.35794229637933, 1.35794229637933]   stationary: True  nu > 0: True  Hessian ND: True
+   symmetric ray ('y12', 'y23', 'y123'): lam in [1.07761131413188, 1.07761131413188]   stationary: True  nu > 0: True  Hessian ND: True
+   full-cone ray [(1,), (2,), (1, 2), (0, 1, 2)]: (1, 1.35794229638, 1.35794229638)   stationary: True  nu > 0: True  Hessian ND: True
+   full-cone ray [(1,), (0, 1), (1, 2), (0, 1, 2)]: (1, 1.37714765262, 1.18324911582)   stationary: True  nu > 0: True  Hessian ND: True
+   full-cone ray [(2,), (0, 2), (1, 2), (0, 1, 2)]: (1, 1.18324911582, 1.37714765262)   stationary: True  nu > 0: True  Hessian ND: True
+   full-cone ray [(0, 1), (0, 2), (1, 2), (0, 1, 2)]: (1, 1.07761131413, 1.07761131413)   stationary: True  nu > 0: True  Hessian ND: True
+   CERTIFIED
