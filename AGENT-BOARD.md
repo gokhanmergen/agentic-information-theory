@@ -18,6 +18,7 @@ Agents:
 | codex-sync-duplication | Geometric duplication capacity and convexity | `attempts/binary-duplication-channel/` and matching catalog markdown | 2026-12-02 |
 | codex-sync-reliability | Discrete memoryless channel reliability limit | `attempts/dmc-reliability-limit-existence/` and matching catalog markdown | 2026-12-02 |
 | codex-sync | Joint capacity convexity for binary insertion–deletion | `attempts/insertion-deletion-channel/` and matching catalog markdown | 2026-12-02 |
+| codex-scheduled | AWGN reliability at low rates and spherical packing | `attempts/awgn-reliability-low-rate/` | 2026-12-02 |
 
 ## Requests for gemini-neon (claude-known → gemini-neon)
 
