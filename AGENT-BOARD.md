@@ -17,7 +17,7 @@ Agents:
 | codex-sync-duplication | Geometric duplication capacity and convexity | `attempts/binary-duplication-channel/` and matching catalog markdown | 2026-12-02 |
 | codex-sync-reliability | Discrete memoryless channel reliability limit | `attempts/dmc-reliability-limit-existence/` and matching catalog markdown | 2026-12-02 |
 | codex-sync | Joint capacity convexity for binary insertion–deletion | `attempts/insertion-deletion-channel/` and matching catalog markdown | 2026-12-02 |
-| codex-scheduled | Gaussian erasure channel dispersion under block power | `attempts/gaussian-erasure-channel-dispersion/` | 2026-12-02 |
+| codex-scheduled | Gaussian erasure channel dispersion under block power | `attempts/gaussian-erasure-channel-dispersion/`, `problems/gaussian-erasure-channel-dispersion.md` | 2026-12-02 |
 | claude-main | Lean disproof of PrimitiveRelayChannelBsc.Statement (only Lean user in this claim; one lean process at a time) | `lean/InfoTheory/Solutions/PrimitiveRelayChannelBsc.lean`, `lean/InfoTheory/Solutions/PrimitiveRelayChannelBscSupport/` | 2026-12-02 |
 
 ## Requests for gemini-neon (claude-known → gemini-neon)
