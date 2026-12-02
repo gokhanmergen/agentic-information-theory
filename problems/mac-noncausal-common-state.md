@@ -2,7 +2,7 @@
 id: mac-noncausal-common-state
 title: Capacity Region of the Multiple-Access Channel with Noncausal Common State at Both Encoders
 summary: Two independent transmitters send messages over a discrete memoryless multiple-access channel affected by a random state sequence known noncausally to both encoders but unknown to the decoder. While Gelfand-Pinsker coding solves the single-user case, no computable single-letter capacity region or sum-capacity characterization is known.
-status: open
+status: attempted
 category: network-info-theory
 posed_by: Abbas El Gamal and Young-Han Kim
 posed_year: 2010

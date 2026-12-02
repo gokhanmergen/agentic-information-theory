@@ -2,7 +2,7 @@
 id: relay-without-delay
 title: Capacity of the Discrete Memoryless Relay Channel Without Delay
 summary: A source communicates to a destination aided by a memoryless relay whose transmitted symbol at each channel use may depend instantaneously on the current and past relay receptions. Despite strictly improving upon standard strictly-causal relay capacity, no computable single-letter capacity formula is known.
-status: open
+status: attempted
 category: network-info-theory
 posed_by: Abbas El Gamal and Navid Hassanpour
 posed_year: 2005

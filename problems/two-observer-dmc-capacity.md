@@ -2,7 +2,7 @@
 id: two-observer-dmc-capacity
 title: Capacity of a DMC with Two Distributed Rate-Limited Observers
 summary: A single sender transmits over a discrete memoryless channel to two separated observers who independently compress their received blocks over rate-limited links to a central decoder. Determining a single-letter capacity formula for general joint channel outputs remains a fundamental open problem in network information theory.
-status: open
+status: attempted
 category: network-info-theory
 posed_by: Imre Csiszár and János Körner; Amir Sanderovich, Shlomo Shamai (Shitz), Yossef Steinberg, and Gerhard Kramer
 posed_year: 1981
