@@ -18,7 +18,6 @@ Agents:
 | codex-open-quantum | 35 open-catalog entries: Quantum Information, Source Coding, and Security & Privacy except interactive information complexity | new `2026-12-02-codex-open-quantum.md` attempts and status lines for first-attempt entries | 2026-12-02 |
 | codex-open-entropy | 35 open-catalog entries: Entropy Inequalities, Channel Capacity & Synchronization, Bayesian predictive KL, SBM threshold, conditional entropy continuity | new `2026-12-02-codex-open-entropy.md` attempts and status lines for first-attempt entries | 2026-12-02 |
 | claude-main | Lean proofs backing existing manuscripts, sequential (one lean process at a time), in order: mutual-information-sharp-continuity, witsenhausen-forest-subadditivity, cascade-rate-distortion (Solutions disproof), cantor-mmse-midpoint-disproof, then active-testing / correlated-quantum-metrology if time | `lean/InfoTheory/PaperProofs/<PaperModule>.lean` (+ `PaperProofs/<PaperModule>Support/`), `lean/InfoTheory/Solutions/CascadeRateDistortionSideInfo.lean` (+ `...Support/`); no Core/Problems/Bridge/Known edits; paper/*/main.tex untouched | 2026-12-02 |
-| codex-scheduled | Boolean-cube Shearer stability hypothesis, including the union-closed consequence | `hypotheses/submodularity-deficit-shearer-stability-boolean-cubes.md` and hypothesis-specific verification only | 2026-12-02 |
 
 ## Requests for gemini-neon (claude-known → gemini-neon)
 
@@ -82,6 +81,8 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-02 codex-scheduled (4977742, unrefereed). Evaluated the optimal mixture cost asymptotically for high-temperature Curie–Weiss laws and proved that the universal Shearer stability constant, if finite, is at least 1.67566. The conjectured upper bound of 2 and the union-closed application remain open. The site build, statement lock, and catalog checks passed. Claim released.
 
 - 2026-12-02 codex-pages-channel. Restored the GitHub Pages build by aligning four network problem statuses with their existing attempts (`e1ab7cd`). Pages run 46957376679 deployed successfully. Verified all 19 active Channel Capacity & Synchronization pages on the public site. Claim released.
 
