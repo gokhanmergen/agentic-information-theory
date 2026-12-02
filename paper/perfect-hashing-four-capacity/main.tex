@@ -1,0 +1,873 @@
+\documentclass[12pt,draftclsnofoot,onecolumn,journal]{IEEEtran}
+
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{mathtools}
+\usepackage{bm}
+\usepackage{booktabs}
+\usepackage{cite}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prb}{\mathbb{P}}
+\newcommand{\PG}{\mathrm{PG}}
+\newcommand{\Unif}{\mathrm{Unif}}
+\newcommand{\Bin}{\mathrm{Bin}}
+\newcommand{\perm}{\operatorname{perm}}
+\newcommand{\ind}{\mathbf{1}}
+
+\title{Improved Upper and Lower Bounds on the Zero-Error List-of-3 Capacity of the 4/3 Channel and $(b, 4)$-Hashing}
+
+\author{[Author list to be finalized prior to submission]%
+\thanks{Draft manuscript prepared for the \emph{IEEE Transactions on Information Theory}.
+Prepared and reviewed with AI assistance; independent human author verification and
+sign-off are required prior to submission.}}
+
+\markboth{Bounds on Perfect 4-Hashing and (b, 4)-Hashing}{Bounds on Perfect 4-Hashing and (b, 4)-Hashing}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Determining the largest asymptotic rate $R_4$ of a perfect $4$-hash code---equivalently, the zero-error list-of-$3$ capacity of Elias's $4/3$ channel---is a long-standing open problem in zero-error information theory and combinatorics. Previously, the best known bounds were $0.049586 < R_4 \le 6/19 \approx 0.315789$. We tighten both bounds and establish an unconditional closed-form upper bound on the general $(b, 4)$-hashing rate $R_{(b, 4)}$ for all $b \ge 4$. On the converse side, replacing noiseless prefix revelation with a posterior-resampling coupling $X \to U \to Y$ over a memoryless $b$-ary symmetric channel at noise level $\rho^* = 1/b$, combined with a multipartite Hansel covering lemma, conditional Cauchy--Schwarz, and exact bivariate rational tangent certificates on the $b$-simplex, yields an explicit closed-form upper bound on $R_{(b, 4)}$ for every $b \ge 4$. At $b = 4$, this gives the elementary bound $R_4 \le \frac{9\log_2 3}{8(3\log_2 3 + 1)} < 0.309838 < 6/19$. Combining the coupling with Aaltonen's $4$-ary first linear programming bound via a non-uniformity excess trade-off sharpens this to $R_4 \le 0.309011$. We also prove a multi-letter tensorization theorem showing that $W_{1/b}^{\otimes k}$ achieves the exact global maximum collision-gain-per-bit efficiency over all block channels. On the achievability side, replacing the $[5, 2]_4$ Reed--Solomon inner code of Xing and Yuan with a $32$-word, length-$9$ $\mathbb{F}_2$-additive code arising from a maximal partial line spread of $\mathrm{PG}(4, 2)$ improves the lower bound to $R_4 \ge \frac{1}{27}\log_2\frac{16384}{6319} > 0.0509081$.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Zero-error list decoding, perfect hashing, $4/3$ channel, $(b, 4)$-hashing, posterior-resampling coupling, Hansel's lemma, linear programming bound, partial spreads.
+\end{IEEEkeywords}
+
+\section{Introduction}
+\IEEEPARstart{P}{erfect} hashing and zero-error list decoding share a classical combinatorial core. A block code $C \subseteq \{0, 1, \dots, b-1\}^n$ is called a \emph{$(b, k)$-hash code} (or \emph{$k$-separated code}) if for every $k$ distinct codewords $x^{(1)}, \dots, x^{(k)} \in C$ there exists at least one coordinate $i \in \{1, \dots, n\}$ at which all $k$ symbols $x^{(1)}_i, \dots, x^{(k)}_i$ are pairwise distinct. Equivalently, the $n$ coordinate projections form a family of $(b, k)$-perfect hash functions on $C$~\cite{FredmanKomlos1984,Korner1986,Korner1987}. Let $M_{(b,k)}(n)$ denote the maximum cardinality of a $(b, k)$-hash code of block length $n$, and define the asymptotic rate (in bits per coordinate)
+\begin{equation}
+  R_{(b,k)} \;\triangleq\; \limsup_{n \to \infty} \frac{\log_2 M_{(b,k)}(n)}{n},
+  \qquad R_k \;\triangleq\; R_{(k,k)}.
+\end{equation}
+As shown by Elias~\cite{Elias1988}, $R_q$ is precisely the zero-error list-of-$(q-1)$ capacity of the $q/(q-1)$ discrete memoryless channel, whose input and output alphabets are $\{0, 1, \dots, q-1\}$ and in which input $a$ may produce any output $y \neq a$: a code is zero-error list-of-$(q-1)$ decodable if and only if no output sequence is compatible with $q$ distinct codewords, which holds if and only if every $q$-subset of codewords displays all $q$ symbols in some coordinate.
+
+The determination of $R_k$ remains open for every $k \ge 3$~\cite{Korner1987}. For $k = 3$ (trifferent codes), the elementary volume bound $R_3 \le \log_2(3/2) \approx 0.584963$ has never been improved. By contrast, $k = 4$ (the $4/3$ channel) is the smallest alphabet size for which the elementary bound $R_4 \le \log_2(4/3) \approx 0.415037$ has been beaten, and it has served for four decades as the central testbed for zero-error converse and achievability techniques.
+
+On the converse side, Fredman and Koml\'os~\cite{FredmanKomlos1984} established $R_k \le k!/k^{k-1}$ via a graph-covering argument later cast in the language of graph entropy by K\"orner~\cite{Korner1986} and extended by K\"orner and Marton~\cite{KornerMarton1988}; at $k = 4$ this yields $R_4 \le 3/8 = 0.375$. Ar{\i}kan~\cite{Arikan1994} introduced a general upper bound on zero-error list-coding capacity, improving this to $R_4 \le 0.3512$. Dalai, Guruswami, and Radhakrishnan~\cite{DalaiGuruswamiRadhakrishnan2020} subsequently combined a prefix-conditioning argument with Hansel's bipartite covering lemma~\cite{Hansel1964} to prove $R_4 \le 6/19 \approx 0.315789$. While subsequent papers improved the Fredman--Koml\'os bound for all $k \ge 5$~\cite{CostaDalai2021,GuruswamiRiazanov2022} and extended the Dalai--Guruswami--Radhakrishnan approach to general $(b, k)$-hashing~\cite{DellaFioreCostaDalai2022}, the bound $6/19$ at $(b, k) = (4, 4)$ remained unbroken. Indeed, for $(b, 4)$-hashing with uniform coordinate symbol frequencies, combining Hansel's lemma with the $b$-ary Plotkin bound produces a rate crossing that equals $6/19$ identically at $b = 4$ with zero slack, whereas for $b \ge 5$ Della Fiore, Costa, and Dalai~\cite{DellaFioreCostaDalai2022} showed that the direct prefix-revelation bound is not sharp.
+
+On the achievability side, random coding with expurgation yields the classical probabilistic lower bound $R_4 \ge \frac{1}{3}\log_2\frac{32}{29} \approx 0.047340$~\cite{FredmanKomlos1984,Korner1986}. Blackburn and Wild~\cite{BlackburnWild1998} proved that no $2$-dimensional $\F_4$-linear $4$-hash code exists, implying that $\F_4$-linear $4$-hash codes have asymptotic rate zero. Breaking a thirty-year barrier, Xing and Yuan~\cite{XingYuan2023} showed that concatenating a random outer code with an imperfect inner code---specifically, the extended $[5, 2]_4$ Reed--Solomon (MDS) code of size $16$ and length $5$, in which $1100$ of the $\binom{16}{4} = 1820$ four-subsets are separated---strictly improves the lower bound to $R_4 \ge \frac{1}{15}\log_2\frac{2048}{1223} \approx 0.0495861$.
+
+\subsection{Main Contributions}
+
+This paper narrows the interval for $R_4$ from both sides and establishes a new unconditional closed-form converse for all $(b, 4)$-hash codes ($b \ge 4$). Our main results are summarized in Table~\ref{tab:history} and itemized below:
+
+\begin{table}[!t]
+\centering
+\caption{Progression of Asymptotic Lower and Upper Bounds on the Perfect $4$-Hashing Rate $R_4$ (Bits per Coordinate)}
+\label{tab:history}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Direction & Rate Bound & Exact / Analytic Form & Source \\
+\midrule
+Upper & $0.415038$ & $\log_2(4/3)$ & Elementary counting~\cite{KornerMarton1988} \\
+Upper & $0.375000$ & $3/8$ & Fredman--Koml\'os~\cite{FredmanKomlos1984} \\
+Upper & $0.3512$ & Numerical optimization & Ar{\i}kan~\cite{Arikan1994} \\
+Upper & $0.315790$ & $6/19$ & Dalai--Guruswami--Radhakrishnan~\cite{DalaiGuruswamiRadhakrishnan2020} \\
+Upper & \textbf{0.309838} & $\dfrac{9\log_2 3}{8(3\log_2 3 + 1)}$ & \textbf{Theorem~\ref{thm:b4_closed_form}} ($b = 4$, elementary) \\[6pt]
+Upper & \textbf{0.309011} & Coupling + $q = 4$ MRRW1 & \textbf{Theorem~\ref{thm:mrrw1}} (certified) \\
+\midrule
+Lower & $0.0473396$ & $\frac{1}{3}\log_2\frac{32}{29}$ & Random coding~\cite{FredmanKomlos1984,Korner1986} \\
+Lower & $0.0495860$ & $\frac{1}{15}\log_2\frac{2048}{1223}$ & Xing--Yuan~\cite{XingYuan2023} ($[5, 2]_4$ MDS) \\
+Lower & \textbf{0.0509081} & $\dfrac{1}{27}\log_2\dfrac{16384}{6319}$ & \textbf{Theorem~\ref{thm:lower_bound}} ($A_{9,32}$, $\PG(4, 2)$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{enumerate}
+  \item \emph{Noisy-channel posterior-resampling converse for all $(b, 4)$-hashing (Theorem~\ref{thm:b4_closed_form}):} Viewing prefix conditioning as passing a uniform codeword $X \sim \Unif(C)$ through a noiseless-or-erased channel and resampling $Y \sim P_{X \mid U}$, we replace noiseless symbol revelation with a memoryless $b$-ary symmetric channel $W_\rho$ at the exact analytic optimum $\rho^* = 1/b$. Through a diagonal Hansel identity, conditional Cauchy--Schwarz (Engel's inequality), and exact bivariate rational tangent factorizations on the $b$-simplex $\Delta_b$, we prove unconditionally for every integer $b \ge 4$ that
+  \begin{equation}
+    R_{(b, 4)} \;\le\; \frac{(b-1)^2 (b-2) \log_2(b-1)\log_2(b-2)}{b\Bigl(b(b-1)\log_2(b-1) + (b-2)^2 \log_2(b-2)\Bigr)}.
+  \end{equation}
+  At $b = 4$, this yields the elementary closed-form bound
+  \begin{equation}
+    R_4 \;\le\; \frac{9\log_2 3}{8(3\log_2 3 + 1)} \;<\; 0.30983800 \;<\; \frac{6}{19},
+  \end{equation}
+  improving $6/19$ by $0.005951$ bits per coordinate without invoking any external coding-theory bounds, and strictly improving the prefix-revelation bound of~\cite{DellaFioreCostaDalai2022} for every $b \ge 4$.
+
+  \item \emph{Multi-letter tensorization and exact optimality of $W_{1/b}$ (Theorem~\ref{thm:tensorization}):} We prove analytically that for every $b \ge 4$, every block length $k \ge 1$, and every channel $W : [b]^k \to \mathcal{U}$, the collision-gain-per-bit efficiency $\sum_{i=1}^k (\|q_{u,i}\|_2^2 - 1/b) / (k\log_2 b - H(q_u))$ is bounded above by $\frac{b-2}{(b-1)\log_2(b-1)}$, with equality attained by $W_{1/b}^{\otimes k}$ (and, up to output relabeling and erasure mixing, uniquely by channels whose non-uniform posteriors are products of $W_{1/b}$ posteriors). Thus Theorem~\ref{thm:b4_closed_form} represents the exact limit of channel-coupling plus Hansel bounds at uniform marginals.
+
+  \item \emph{Sharpened upper bound via Aaltonen's linear programming bound (Theorem~\ref{thm:mrrw1}):} Introducing the average coordinate non-uniformity excess $\Delta = \frac{1}{n}\sum_{i=1}^n (p_{i,(1)} + p_{i,(2)} - \frac{1}{2})$ bridges Hansel's lemma to a relative minimum distance lower bound $\delta(C) \ge 2(R - \Delta) - o(1)$. Combining Aaltonen's $4$-ary first linear programming bound~\cite{Aaltonen1990} with a subset-averaged posterior-resampling coupling and Lagrangian relaxation (certified via interval arithmetic) yields $R_4 \le 0.309011$.
+
+  \item \emph{Improved lower bound via projective partial spreads (Theorem~\ref{thm:lower_bound}):} We show that pairwise-uniform $\F_2$-additive inner codes of size $2^m$ and length $\ell$ over $\{0, 1, 2, 3\} \cong \F_2^2$ correspond precisely to $\ell$-line partial spreads of $\PG(m-1, 2)$. Whereas Xing and Yuan's $[5, 2]_4$ inner code corresponds to the full $5$-line spread of $\PG(3, 2)$, moving to the odd binary dimension $m = 5$---which $\F_4$-linearity cannot reach---and selecting a maximal $9$-line partial spread of $\PG(4, 2)$~\cite{Beutelspacher1975} produces an explicit $32$-word, length-$9$ code $A_{9,32}$ separating $26\,840$ of its $35\,960$ four-subsets, giving
+  \begin{equation}
+    R_4 \;\ge\; \frac{1}{27}\log_2\frac{16\,384}{6\,319} \;>\; 0.05090812.
+  \end{equation}
+  We also record three additional $\F_2$-additive codes (of lengths $8$, $10$, and $11$) that beat $0.0495861$, and prove via the van der Waerden permanent theorem~\cite{Egorychev1981,Falikman1981} that length-$2$ uniform-marginal inner distributions cannot beat single-letter random coding (Proposition~\ref{prop:len2_barrier}).
+\end{enumerate}
+
+\subsection{Organization}
+
+Section~\ref{sec:prelim} establishes notation, channel definitions, and the multipartite Hansel covering lemma. Section~\ref{sec:coupling} develops the posterior-resampling coupling and proves Theorems~\ref{thm:b4_closed_form} and~\ref{thm:tensorization}. Section~\ref{sec:mrrw1} combines the coupling with Aaltonen's $q = 4$ linear programming bound to prove Theorem~\ref{thm:mrrw1}. Section~\ref{sec:lower} presents the projective-spread construction and proves Proposition~\ref{prop:len2_barrier} and Theorem~\ref{thm:lower_bound}. Section~\ref{sec:conclusion} concludes with open problems.
+
+\section{Preliminaries and Notation}\label{sec:prelim}
+
+For an integer $b \ge 4$, write $[b] \triangleq \{0, 1, \dots, b-1\}$ and $[n] \triangleq \{1, \dots, n\}$. A subset $C \subseteq [b]^n$ is a \emph{$(b, 4)$-hash code} if for every four pairwise distinct codewords $x, y, z, w \in C$ there exists $i \in [n]$ such that $|\{x_i, y_i, z_i, w_i\}| = 4$. A $(4, 4)$-hash code is simply called a \emph{$4$-hash code}. Throughout, all logarithms are base $2$ unless $\ln$ is written explicitly, and all rates are expressed in bits per coordinate.
+
+Let $\Delta_b \triangleq \{p \in [0, 1]^b : \sum_{a=0}^{b-1} p_a = 1\}$ denote the probability simplex on $[b]$, and $u_b \triangleq (1/b, \dots, 1/b) \in \Delta_b$ the uniform distribution. For $p \in \Delta_b$, $H(p) \triangleq -\sum_{a=0}^{b-1} p_a \log_2 p_a$ denotes its Shannon entropy (with $0 \log_2 0 = 0$) and $\|p\|_2^2 \triangleq \sum_{a=0}^{b-1} p_a^2$ its collision probability. We write $h_2(x) \triangleq -x\log_2 x - (1-x)\log_2(1-x)$ for $x \in [0, 1]$, and $H_b(x) \triangleq h_2(x) + x\log_2(b-1)$ for the $b$-ary entropy function (in bits). For $x, y \in [b]^n$, $d_H(x, y) \triangleq |\{i \in [n] : x_i \neq y_i\}|$ is the Hamming distance, and for $|C| \ge 2$, $\delta(C) \triangleq \frac{1}{n}\min_{x \neq y \in C} d_H(x, y)$ is the relative minimum distance of $C$.
+
+For $\rho \in (0, \frac{b-1}{b})$, the \emph{$b$-ary symmetric channel} $W_\rho : [b] \to [b]$ has transition probabilities
+\begin{equation}\label{eq:bsc_def}
+  W_\rho(v \mid a) \;=\; \begin{cases}
+    1 - \rho, & v = a,\\
+    \dfrac{\rho}{b-1}, & v \neq a.
+  \end{cases}
+\end{equation}
+Its channel capacity (achieved by uniform input) is $C(W_\rho) = \log_2 b - H_b(\rho)$. A central role in this paper is played by the noise level $\rho^* = 1/b$, for which
+\begin{equation}\label{eq:W_1b_values}
+  W_{1/b}(v \mid a) = \begin{cases}
+    \dfrac{b-1}{b}, & v = a,\\[6pt]
+    \dfrac{1}{b(b-1)}, & v \neq a,
+  \end{cases}
+  \qquad
+  C(W_{1/b}) = \frac{b-2}{b}\log_2(b-1),
+\end{equation}
+and for any $m \ge 1$ and $x, u \in [b]^m$ at Hamming distance $d = d_H(x, u)$, the $m$-fold product channel simplifies identically to
+\begin{equation}\label{eq:W_1b_product}
+  W_{1/b}^{\otimes m}(u \mid x)
+  \;=\; \left(\frac{b-1}{b}\right)^{m-d} \left(\frac{1}{b(b-1)}\right)^{d}
+  \;=\; b^{-m}\,(b-1)^{m - 2d}.
+\end{equation}
+
+Our converse proofs build on the following multipartite extension of Hansel's covering lemma~\cite{Hansel1964,Korner1986,DalaiGuruswamiRadhakrishnan2020}, for which we include a short self-contained probabilistic proof.
+
+\begin{lemma}[Multipartite Hansel Covering Lemma]\label{lem:hansel}
+Let $b \ge 4$ and let $C \subseteq [b]^n$ be a $(b, 4)$-hash code of cardinality $M = |C| \ge 3$. For every pair of distinct codewords $x, y \in C$,
+\begin{equation}\label{eq:hansel_pointwise}
+  \frac{M - 2}{M}\log_2(M - 2)
+  \;\le\; \log_2(b - 2)\sum_{i=1}^n \Prb_{Z \sim \Unif(C)}\!\bigl[x_i \neq y_i \text{ and } Z_i \notin \{x_i, y_i\}\bigr].
+\end{equation}
+\end{lemma}
+
+\begin{IEEEproof}
+Let $V \triangleq C \setminus \{x, y\}$, so $|V| = M - 2 \ge 1$. For each coordinate $i \in [n]$ with $x_i \neq y_i$, draw a random symbol $R_i \sim \Unif([b] \setminus \{x_i, y_i\})$ independently across $i$, and consider the random surviving set
+\begin{equation}
+  S(R) \;\triangleq\; \bigl\{v \in V : \forall i \in [n] \text{ with } x_i \neq y_i,\; v_i \notin \{x_i, y_i\} \Rightarrow v_i = R_i\bigr\}.
+\end{equation}
+We claim that $|S(R)| \le 1$ deterministically for every realization of $R$. Indeed, if $u, v \in S(R)$ were distinct, then $\{x, y, u, v\}$ would consist of four distinct codewords in $C$, so there would exist $i \in [n]$ with $|\{x_i, y_i, u_i, v_i\}| = 4$. In that coordinate, $x_i \neq y_i$ and $u_i, v_i \notin \{x_i, y_i\}$, so $u, v \in S(R)$ forces $u_i = R_i = v_i$, contradicting $u_i \neq v_i$.
+
+For each $v \in V$, let $\tau(v) \triangleq |\{i \in [n] : x_i \neq y_i \text{ and } v_i \notin \{x_i, y_i\}\}|$. At each of these $\tau(v)$ coordinates, $v$ survives with probability $1/(b-2)$, independently across coordinates; at all other coordinates, $v$ survives with probability $1$. Hence $\Prb_R[v \in S(R)] = (b-2)^{-\tau(v)}$, and linearity of expectation gives
+\begin{equation}
+  \sum_{v \in V} (b - 2)^{-\tau(v)} \;=\; \E_R[|S(R)|] \;\le\; 1.
+\end{equation}
+Dividing by $|V| = M - 2$ and applying Jensen's inequality to the convex function $t \mapsto (b-2)^{-t}$ yields
+\begin{equation}
+  (b - 2)^{-\frac{1}{M-2}\sum_{v \in V} \tau(v)} \;\le\; \frac{1}{M - 2}\sum_{v \in V} (b - 2)^{-\tau(v)} \;\le\; \frac{1}{M - 2}.
+\end{equation}
+Taking $\log_2$ of both sides and noting that neither $z = x$ nor $z = y$ satisfies $z_i \notin \{x_i, y_i\}$, we obtain
+\begin{align}
+  \log_2(M - 2)
+  &\;\le\; \frac{\log_2(b - 2)}{M - 2}\sum_{v \in V} \tau(v) \notag\\
+  &\;=\; \frac{\log_2(b - 2)}{M - 2}\sum_{i=1}^n \bigl|\{z \in C : x_i \neq y_i \text{ and } z_i \notin \{x_i, y_i\}\}\bigr| \notag\\
+  &\;=\; \frac{M \log_2(b - 2)}{M - 2}\sum_{i=1}^n \Prb_{Z \sim \Unif(C)}\!\bigl[x_i \neq y_i \text{ and } Z_i \notin \{x_i, y_i\}\bigr].
+\end{align}
+Multiplying both sides by $(M-2)/M$ gives~\eqref{eq:hansel_pointwise}.
+\end{IEEEproof}
+
+\section{Posterior-Resampling Couplings and Unconditional Upper Bounds for \texorpdfstring{$(b, 4)$}{(b, 4)}-Hashing}\label{sec:coupling}
+
+\subsection{Intuition: Why Noisy Resampling Beats Prefix Revelation}
+
+In the prefix-conditioning method of~\cite{DalaiGuruswamiRadhakrishnan2020,DellaFioreCostaDalai2022}, one partitions $C$ according to a prefix of length $m = \lfloor w n \rfloor$ and draws $(X, Y)$ conditionally independently inside the same prefix fiber. From a channel-theoretic viewpoint, this corresponds to passing $X \sim \Unif(C)$ through a noiseless-or-erased channel that reveals the prefix $X_{[m]}$ noiselessly (capacity $\log_2 b$ bits per revealed coordinate) and erases the suffix, then resampling $Y \sim P_{X \mid U}(\cdot \mid U)$. On a noiselessly revealed coordinate with uniform input, the posterior $q$ is a point mass, paying $\log_2 b$ bits of channel capacity to raise the diagonal collision probability $\sum_a \Prb[X_i = Y_i = a] = \E[\|q\|_2^2]$ from $1/b$ to $1$, an efficiency ratio of
+\begin{equation}
+  \eta_b(0) \;=\; \frac{1 - 1/b}{\log_2 b} \;=\; \frac{b - 1}{b \log_2 b}
+  \qquad \Bigl(= \frac{3}{8} = 0.375 \text{ at } b = 4\Bigr).
+\end{equation}
+
+Replacing noiseless revelation on each prefix coordinate by the noisy symmetric channel $W_\rho$ yields posterior $q_\rho = (1-\rho, \frac{\rho}{b-1}, \dots, \frac{\rho}{b-1})$ at uniform input, with collision gain and capacity cost
+\begin{equation}\label{eq:f_g_def}
+  f_b(\rho) \;\triangleq\; \|q_\rho\|_2^2 - \frac{1}{b} \;=\; \frac{b}{b-1}\left(\frac{b-1}{b} - \rho\right)^2,
+  \qquad
+  g_b(\rho) \;\triangleq\; \log_2 b - H_b(\rho).
+\end{equation}
+Evaluating the logarithmic derivatives at $\rho^* = 1/b$ reveals an exact analytic resonance for every $b \ge 4$:
+\begin{equation}\label{eq:log_deriv_match}
+  f_b\!\left(\frac{1}{b}\right) = \frac{(b-2)^2}{b(b-1)}, \qquad
+  g_b\!\left(\frac{1}{b}\right) = \frac{b-2}{b}\log_2(b-1), \qquad
+  \frac{f_b'(1/b)}{f_b(1/b)} = -\frac{2b}{b-2} = \frac{g_b'(1/b)}{g_b(1/b)}.
+\end{equation}
+Consequently, $\rho^* = 1/b$ is a stationary point of the efficiency ratio $\eta_b(\rho) \triangleq f_b(\rho)/g_b(\rho)$, achieving
+\begin{equation}
+  \eta_b\!\left(\frac{1}{b}\right) \;=\; \frac{b - 2}{(b - 1)\log_2(b - 1)}
+  \qquad \Bigl(= \frac{2}{3\log_2 3} \approx 0.420620 > 0.375 \text{ at } b = 4\Bigr).
+\end{equation}
+Fig.~\ref{fig:efficiency} illustrates $\eta_4(\rho)$ on $[0, 3/4)$. Crucially, posterior resampling $X \to U \to Y$ preserves exact uniform marginals $X, Y \sim \Unif(C)$ and exchangeability $P(X = x, Y = y) = P(X = y, Y = x)$, which enables clean control over arbitrary non-uniform coordinate distributions $p_i \in \Delta_b$.
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}[scale=1.0]
+  % Axes
+  \draw[->, thick] (0, 0) -- (9.6, 0) node[right] {$\rho$};
+  \draw[->, thick] (0, 0) -- (0, 4.7) node[above] {$\eta_4(\rho) = \dfrac{\|q_\rho\|_2^2 - 1/4}{2 - H_4(\rho)}$};
+
+  % Gridlines and ticks
+  \foreach \r/\x in {0/0, 0.25/3.0, 0.50/6.0, 0.75/9.0} {
+    \draw (\x, 0) -- (\x, -0.12) node[below] {$\r$};
+  }
+  \foreach \e/\y in {0.34/0.0, 0.36/1.0, 0.38/2.0, 0.40/3.0, 0.42/4.0} {
+    \draw (0, \y) -- (-0.12, \y) node[left] {$\e$};
+    \draw[gray!25, thin] (0, \y) -- (9.2, \y);
+  }
+
+  % Reference dashed line at noiseless efficiency 0.375
+  \draw[dashed, red!65!black, thick] (0, 1.750) -- (9.0, 1.750);
+  \node[red!65!black, anchor=west, font=\small] at (5.6, 1.98) {Noiseless prefix ($\eta_4(0) = 0.375$)};
+
+  % Vertical dashed line at rho* = 1/4
+  \draw[dotted, blue!60!black, thick] (3.000, 0) -- (3.000, 4.031);
+
+  % Main curve (exact precomputed coordinates: x = 12*rho, y = 50*(eta - 0.34))
+  \draw[blue!70!black, very thick]
+    (0.000, 1.750) -- (0.060, 2.008) -- (0.180, 2.323) -- (0.360, 2.658) --
+    (0.600, 2.987) -- (0.960, 3.344) -- (1.320, 3.597) -- (1.680, 3.778) --
+    (2.040, 3.904) -- (2.400, 3.983) -- (2.700, 4.019) -- (3.000, 4.031) --
+    (3.360, 4.015) -- (3.720, 3.970) -- (4.200, 3.866) -- (4.800, 3.672) --
+    (5.400, 3.409) -- (6.000, 3.079) -- (6.600, 2.681) -- (7.200, 2.213) --
+    (7.800, 1.671) -- (8.400, 1.047) -- (9.000, 0.329);
+
+  % Highlighted points
+  \fill[red!70!black] (0.000, 1.750) circle (2.2pt);
+  \fill[blue!70!black] (3.000, 4.031) circle (2.6pt);
+  \node[blue!70!black, anchor=south west, font=\small] at (3.12, 4.04)
+    {Global optimum $\rho^* = \frac{1}{4}$, $\eta_4(\frac{1}{4}) = \frac{2}{3\log_2 3} \approx 0.4206$};
+  \fill[black!70] (9.000, 0.329) circle (2.0pt);
+  \node[black!75, anchor=south east, font=\small] at (8.95, 0.42) {$\frac{\ln 2}{2} \approx 0.3466$};
+\end{tikzpicture}
+\caption{Collision-gain-per-bit efficiency $\eta_4(\rho) = (\|q_\rho\|_2^2 - \frac{1}{4})/(2 - H_4(\rho))$ for the $4$-ary symmetric channel $W_\rho$ at uniform input. Replacing noiseless coordinate revelation ($\rho = 0$, efficiency $3/8 = 0.375$) by $W_{1/4}$ boosts efficiency to $\frac{2}{3\log_2 3} \approx 0.420620$, which Theorem~\ref{thm:tensorization} proves is the global optimum over all $k$-letter channels.}
+\label{fig:efficiency}
+\end{figure}
+
+\subsection{Coupling Construction, Vanishing Collisions, and Separable Bounds}
+
+\begin{lemma}[Posterior-Resampling Coupling and Collision Bound]\label{lem:collision}
+Let $b \ge 4$, let $C \subseteq [b]^n$ be any nonempty code of size $M = |C|$, and let $S \subseteq [n]$ be any subset of coordinates of size $m \ge 1$. Draw $X \sim \Unif(C)$, pass its restriction $X_S \in [b]^m$ through $W_{1/b}^{\otimes m}$ to obtain $U \in [b]^m$, and draw $Y \sim P_{X \mid U}(\cdot \mid U)$ conditionally independently of $X$ given $U$. Then:
+\begin{enumerate}
+  \item The joint distribution $P_{X,Y}$ is symmetric ($P_{X,Y}(x, y) = P_{X,Y}(y, x)$) and satisfies $X \sim \Unif(C)$ and $Y \sim \Unif(C)$.
+  \item For every $\eta \in (0, 1/b)$,
+  \begin{equation}\label{eq:collision_bound}
+    \Prb[X = Y] \;\le\; \frac{b - 1}{b^2 \eta^2 m} + \frac{(b - 1)^{\left(\frac{b-2}{b} + 2\eta\right)m}}{M}.
+  \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{IEEEproof}
+Since $W_{1/b}(v \mid a) > 0$ for all $a, v \in [b]$, we have $P_U(u) > 0$ for every $u \in [b]^m$, so $P_{X \mid U}(\cdot \mid u)$ is well-defined everywhere. By construction,
+\begin{equation}
+  P_{X,Y}(x, y) \;=\; \sum_{u \in [b]^m} P_U(u)\,P_{X \mid U}(x \mid u)\,P_{X \mid U}(y \mid u),
+\end{equation}
+which is manifestly symmetric in $(x, y)$, and summing over $y \in C$ recovers $\sum_u P_U(u) P_{X \mid U}(x \mid u) = P_X(x) = 1/M$.
+
+For the collision probability, note that $P_{X, U}(x, u) = \frac{1}{M} W_{1/b}^{\otimes m}(u \mid x_S)$, whence
+\begin{equation}
+  \Prb[X = Y] \;=\; \sum_{x \in C} \sum_{u \in [b]^m} \frac{1}{M}\,W_{1/b}^{\otimes m}(u \mid x_S)\,P_{X \mid U}(x \mid u).
+\end{equation}
+Fix $\eta \in (0, 1/b)$ and set $d_0 \triangleq (\frac{1}{b} - \eta) m$. Split the double sum into the two regimes $d_H(x_S, u) < d_0$ and $d_H(x_S, u) \ge d_0$.
+\begin{itemize}
+  \item When $d_H(x_S, u) < d_0$, we bound $P_{X \mid U}(x \mid u) \le 1$. For each fixed $x \in C$, under $U \sim W_{1/b}^{\otimes m}(\cdot \mid x_S)$, the Hamming distance $D = d_H(x_S, U)$ follows $\Bin(m, 1/b)$ with mean $m/b$ and variance $\frac{b-1}{b^2}m$. By Chebyshev's inequality,
+  \begin{equation}
+    \sum_{u : d_H(x_S, u) < d_0} W_{1/b}^{\otimes m}(u \mid x_S)
+    \;=\; \Prb\bigl[D < (1/b - \eta) m\bigr]
+    \;\le\; \frac{\mathrm{Var}(D)}{(\eta m)^2}
+    \;=\; \frac{b - 1}{b^2 \eta^2 m}.
+  \end{equation}
+  Averaging over $x \in C$ bounds the first regime by $\frac{b-1}{b^2 \eta^2 m}$.
+  \item When $d_H(x_S, u) \ge d_0$,~\eqref{eq:W_1b_product} gives $m - 2 d_H(x_S, u) \le (\frac{b-2}{b} + 2\eta)m$, so $W_{1/b}^{\otimes m}(u \mid x_S) \le b^{-m}(b-1)^{(\frac{b-2}{b} + 2\eta)m}$. Interchanging the sums and using $\sum_{x \in C} P_{X \mid U}(x \mid u) = 1$ for every $u \in [b]^m$, the second regime is bounded above by
+  \begin{equation}
+    \frac{1}{M}\sum_{u \in [b]^m} b^{-m}(b - 1)^{\left(\frac{b-2}{b} + 2\eta\right)m} \sum_{x \in C} P_{X \mid U}(x \mid u)
+    \;=\; \frac{(b - 1)^{\left(\frac{b-2}{b} + 2\eta\right)m}}{M}.
+  \end{equation}
+\end{itemize}
+Summing the two regimes establishes~\eqref{eq:collision_bound}.
+\end{IEEEproof}
+
+\begin{lemma}[Diagonal Hansel Identity and Separable Engel Bound]\label{lem:separable}
+Under the coupling of Lemma~\ref{lem:collision}, let $Z \sim \Unif(C)$ be independent of $(X, U, Y)$. For each coordinate $i \in [n]$, let $p_{i,a} \triangleq \Prb[X_i = a]$ and $P_i(a, a') \triangleq \Prb[X_i = a, Y_i = a']$. Then
+\begin{equation}\label{eq:diag_identity}
+  \Prb[X_i \neq Y_i \text{ and } Z_i \notin \{X_i, Y_i\}]
+  \;=\; \sum_{a=0}^{b-1} \bigl(p_{i,a} - P_i(a, a)\bigr)(1 - 2 p_{i,a}).
+\end{equation}
+Moreover, define on $[0, 1/2]$ the two functions
+\begin{align}
+  \phi_{\mathrm{ind}}(x) &\;\triangleq\; x(1 - x)(1 - 2x), \label{eq:phi_ind_def}\\
+  \phi_{\mathrm{sep}, b}(x) &\;\triangleq\; \frac{x(1 - x)\bigl((b^2 - b - 1) + b(b - 2)^2 x\bigr)(1 - 2x)}{\bigl(1 + b(b - 2)x\bigr)\bigl((b^2 - b - 1) - b(b - 2)x\bigr)}, \label{eq:phi_sep_def}
+\end{align}
+and for $p \in \Delta_b$ set $\Psi_{\mathrm{ind}}(p) \triangleq \sum_{a : p_a \le 1/2} \phi_{\mathrm{ind}}(p_a)$ and $\Psi_{\mathrm{sep}, b}(p) \triangleq \sum_{a : p_a \le 1/2} \phi_{\mathrm{sep}, b}(p_a)$. Then:
+\begin{enumerate}
+  \item For every coordinate $i \notin S$, $\Prb[X_i \neq Y_i \text{ and } Z_i \notin \{X_i, Y_i\}] \le \Psi_{\mathrm{ind}}(p_i)$.
+  \item For every coordinate $i \in S$, $\Prb[X_i \neq Y_i \text{ and } Z_i \notin \{X_i, Y_i\}] \le \Psi_{\mathrm{sep}, b}(p_i)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{IEEEproof}
+Fix a coordinate $i \in [n]$ and drop the subscript $i$ for brevity. Because $Z$ is independent of $(X, Y)$ with $\Prb[Z = a] = p_a$, and because $P(a, a') = P(a', a)$ with $\sum_{a' \neq a} P(a, a') = p_a - P(a, a)$, we have
+\begin{align}
+  \Prb[X \neq Y \text{ and } Z \notin \{X, Y\}]
+  &= \sum_{a \neq a'} P(a, a')(1 - p_a - p_{a'}) \notag\\
+  &= \sum_{a=0}^{b-1} \sum_{a' \neq a} P(a, a') - 2\sum_{a=0}^{b-1} p_a \sum_{a' \neq a} P(a, a') \notag\\
+  &= \sum_{a=0}^{b-1} \bigl(p_a - P(a, a)\bigr)(1 - 2 p_a),
+\end{align}
+proving~\eqref{eq:diag_identity}. Since $P(a, a) \le p_a$ always holds, any symbol with $p_a > 1/2$ contributes a non-positive term to~\eqref{eq:diag_identity} and may be dropped in an upper bound. For every $a$ with $p_a \le 1/2$, we have $1 - 2 p_a \ge 0$, so any lower bound on $P(a, a) = \E_U[\Prb[X = a \mid U]^2]$ yields an upper bound on~\eqref{eq:diag_identity}.
+
+For $i \notin S$, Cauchy--Schwarz gives $P(a, a) = \E_U[\Prb[X = a \mid U]^2] \ge (\E_U[\Prb[X = a \mid U]])^2 = p_a^2$, so $(p_a - P(a, a))(1 - 2 p_a) \le p_a(1 - p_a)(1 - 2 p_a) = \phi_{\mathrm{ind}}(p_a)$, proving~(1).
+
+For $i \in S$, let $U_i \in [b]$ denote the $i$-th component of $U$. Conditioning first on $U_i$ and applying Jensen's inequality (conditional Cauchy--Schwarz) on each fiber $U_i = v$ yields
+\begin{equation}
+  P(a, a) \;=\; \E_U\bigl[\Prb[X_i = a \mid U]^2\bigr]
+  \;\ge\; \E_{U_i}\bigl[\Prb[X_i = a \mid U_i]^2\bigr]
+  \;=\; \sum_{v=0}^{b-1} \frac{\bigl(p_a W_{1/b}(v \mid a)\bigr)^2}{\sum_{c=0}^{b-1} p_c W_{1/b}(v \mid c)}.
+\end{equation}
+Using~\eqref{eq:W_1b_values}, the channel output probability is
+\begin{equation}
+  q_v \;\triangleq\; \sum_{c=0}^{b-1} p_c W_{1/b}(v \mid c)
+  \;=\; \frac{1}{b(b-1)} + p_v\left(\frac{b-1}{b} - \frac{1}{b(b-1)}\right)
+  \;=\; \frac{1 + b(b - 2)p_v}{b(b - 1)}.
+\end{equation}
+Substituting $W_{1/b}(a \mid a) = \frac{b-1}{b} = \frac{(b-1)^2}{b(b-1)}$ and $W_{1/b}(v \mid a) = \frac{1}{b(b-1)}$ ($v \neq a$) gives
+\begin{equation}
+  P(a, a) \;\ge\; \frac{p_a^2}{b(b - 1)}\left(\frac{(b - 1)^4}{1 + b(b - 2)p_a} + \sum_{v \neq a} \frac{1}{1 + b(b - 2)p_v}\right).
+\end{equation}
+The $b - 1$ denominators in the sum over $v \neq a$ are strictly positive and sum to
+\begin{equation}
+  \sum_{v \neq a} \bigl(1 + b(b - 2)p_v\bigr)
+  \;=\; (b - 1) + b(b - 2)(1 - p_a)
+  \;=\; (b^2 - b - 1) - b(b - 2)p_a.
+\end{equation}
+Applying Engel's inequality (Cauchy--Schwarz in the form $\sum_{j=1}^{b-1} \frac{1}{d_j} \ge \frac{(b-1)^2}{\sum_{j=1}^{b-1} d_j}$) gives the separable lower bound
+\begin{equation}
+  P(a, a) \;\ge\; Q_{\mathrm{sep}, b}(p_a) \;\triangleq\; \frac{p_a^2}{b(b - 1)}\left(\frac{(b - 1)^4}{1 + b(b - 2)p_a} + \frac{(b - 1)^2}{(b^2 - b - 1) - b(b - 2)p_a}\right).
+\end{equation}
+Finally, clearing the common denominator $D_b(x) \triangleq (1 + b(b-2)x)((b^2-b-1) - b(b-2)x)$ yields the exact polynomial identity
+\begin{align}
+  b(b - 1)\bigl(x - Q_{\mathrm{sep}, b}(x)\bigr) D_b(x)
+  &= b(b - 1) x D_b(x) - x^2\Bigl((b-1)^4\bigl((b^2-b-1) - b(b-2)x\bigr) \notag\\
+  &\qquad\qquad\qquad\qquad\quad + (b-1)^2\bigl(1 + b(b-2)x\bigr)\Bigr) \notag\\
+  &= b(b - 1)\,x(1 - x)\bigl((b^2 - b - 1) + b(b - 2)^2 x\bigr),
+\end{align}
+which is verified directly by comparing coefficients of $x, x^2, x^3$:
+\begin{itemize}
+  \item $x^1$: $b(b-1)(b^2-b-1)$ on both sides;
+  \item $x^2$: $b(b-1)\bigl[b(b-2)(b^2-b-2)\bigr] - (b-1)^2\bigl[(b-1)^2(b^2-b-1) + 1\bigr] = b(b-1)\bigl[b(b-2)^2 - (b^2-b-1)\bigr]$ (both sides expand to $b^5 - 6b^4 + 10b^3 - 4b^2 - b$);
+  \item $x^3$: $-b(b-1)b^2(b-2)^2 + (b-1)^2 b(b-2)\bigl((b-1)^2 - 1\bigr) = -b^2(b-1)(b-2)^2$ on both sides.
+\end{itemize}
+Multiplying $(x - Q_{\mathrm{sep}, b}(x))$ by $(1 - 2x)$ gives $\phi_{\mathrm{sep}, b}(x)$ in~\eqref{eq:phi_sep_def}, proving~(2).
+\end{IEEEproof}
+
+\subsection{Exact Simplex Maximization via Bivariate Rational Certificates}
+
+Remarkably, both separable functionals $\Psi_{\mathrm{ind}}(p)$ and $\Psi_{\mathrm{sep}, b}(p)$ attain their global maxima over the entire $b$-simplex $\Delta_b$ at the uniform distribution $u_b = (1/b, \dots, 1/b)$ for every integer $b \ge 4$.
+
+\begin{lemma}[Simplex Maxima for All $b \ge 4$]\label{lem:simplex}
+For every integer $b \ge 4$ and every probability vector $p \in \Delta_b$,
+\begin{equation}\label{eq:simplex_bounds}
+  \Psi_{\mathrm{ind}}(p) \;\le\; \frac{(b - 1)(b - 2)}{b^2},
+  \qquad
+  \Psi_{\mathrm{sep}, b}(p) \;\le\; \frac{(b - 2)(2b - 3)}{b^2(b - 1)},
+\end{equation}
+with equality in both inequalities at $p = u_b$.
+\end{lemma}
+
+\begin{IEEEproof}
+First consider $\Psi_{\mathrm{ind}}(p)$. Define the tangent line to $\phi_{\mathrm{ind}}(x) = x - 3x^2 + 2x^3$ at $x = 1/b$:
+\begin{equation}
+  L_{\mathrm{ind}}(x) \;\triangleq\; \frac{(b - 1)(b - 2)}{b^3} + \frac{b^2 - 6b + 6}{b^2}\left(x - \frac{1}{b}\right).
+\end{equation}
+By direct expansion, for every $x \in [0, 1/2]$ and every $b \ge 4$,
+\begin{equation}
+  L_{\mathrm{ind}}(x) - \phi_{\mathrm{ind}}(x)
+  \;=\; \left(x - \frac{1}{b}\right)^2\!\left(3 - \frac{4}{b} - 2x\right)
+  \;\ge\; \left(x - \frac{1}{b}\right)^2 \;\ge\; 0.
+\end{equation}
+If all $p_a \le 1/2$, summing $\phi_{\mathrm{ind}}(p_a) \le L_{\mathrm{ind}}(p_a)$ over $a \in [b]$ yields $\Psi_{\mathrm{ind}}(p) \le \sum_{a=0}^{b-1} L_{\mathrm{ind}}(p_a) = \frac{(b-1)(b-2)}{b^2}$. If some coordinate $p_{a_0} > 1/2$, then the remaining $b - 1$ coordinates lie in $[0, 1/2]$ and sum to $s = 1 - p_{a_0} \in [0, 1/2)$, so
+\begin{align}
+  \Psi_{\mathrm{ind}}(p)
+  &\;\le\; \sum_{a \neq a_0} L_{\mathrm{ind}}(p_a)
+   \;=\; \frac{(b-1)(b-2)}{b^2} - \left[\frac{(b-1)(b-2)}{b^3} + \frac{b^2 - 6b + 6}{b^2}\left(1 - \frac{1}{b} - s\right)\right].
+\end{align}
+The bracketed quantity is affine in $s \in [0, 1/2]$ and evaluates at the endpoints $s = 0$ and $s = 1/2$ to $\frac{(b-1)^2(b-4)}{b^3} \ge 0$ and $\frac{(b-2)^3}{2 b^3} > 0$, respectively. Hence $\Psi_{\mathrm{ind}}(p) \le \frac{(b-1)(b-2)}{b^2}$ for all $p \in \Delta_b$.
+
+Now consider $\Psi_{\mathrm{sep}, b}(p)$. Note that $D_b(x) = (1 + b(b-2)x)((b^2-b-1) - b(b-2)x) > 0$ on $[0, 1/2]$ because $1 + b(b-2)x \ge 1$ and $(b^2-b-1) - b(b-2)x \ge \frac{1}{2}b^2 - 1 \ge 7$. At $x = 1/b$, we have $1 + b(b-2)\frac{1}{b} = b - 1$, $(b^2-b-1) - (b-2) = (b-1)^2$, and $(b^2-b-1) + (b-2)^2 = (b-1)(2b-3)$, whence
+\begin{equation}
+  v_b \;\triangleq\; \phi_{\mathrm{sep}, b}\!\left(\frac{1}{b}\right) \;=\; \frac{(b - 2)(2b - 3)}{b^3(b - 1)},
+  \qquad
+  \beta_b \;\triangleq\; \phi_{\mathrm{sep}, b}'\!\left(\frac{1}{b}\right) \;=\; \frac{b^4 - 9b^3 + 21b^2 - 16b + 2}{b^2(b - 1)^3}.
+\end{equation}
+Define the tangent line $L_b(x) \triangleq v_b + \beta_b(x - \frac{1}{b})$. Clearing the positive denominator $b^3(b-1)^3 D_b(x)$ gives the exact bivariate polynomial identity
+\begin{align}\label{eq:bivariate_tangent}
+  b^3(b - 1)^3 D_b(x)\bigl(L_b(x) - \phi_{\mathrm{sep}, b}(x)\bigr)
+  &\;=\; (b x - 1)^2 \biggl[P_0(b) + b\,P_1(b)\,x \notag\\
+  &\qquad\quad + 2 b^2(b - 1)^3(b - 2)^2 x\!\left(\frac{1}{2} - x\right)\biggr],
+\end{align}
+where
+\begin{align}
+  P_0(b) &\;\triangleq\; b^6 - 3b^5 + 2b^4 - 2b^3 + 6b^2 - b - 4, \\
+  P_1(b) &\;\triangleq\; b^6 - 7b^5 + 13b^4 - 16b^2 + 4b + 6.
+\end{align}
+(Identity~\eqref{eq:bivariate_tangent} is verified identically by expanding both sides as polynomials in $(b, x)$; at $b = 4$, dividing through by $8$ yields the compact identity
+\begin{equation}\label{eq:b4_case1}
+  216(1 + 8x)(11 - 8x)\left(\frac{17 - 23x}{216} - \phi_{\mathrm{sep}, 4}(x)\right)
+  \;=\; (4x - 1)^2\left(187 + 11x + 432 x\!\left(\frac{1}{2} - x\right)\right),
+\end{equation}
+which can be checked by hand.) Writing $t = b - 4 \ge 0$, we expand $P_0(4 + t)$ and $P_1(4 + t)$ with strictly positive coefficients:
+\begin{align}
+  P_0(4 + t) &= 1496 + 2767 t + 2094 t^2 + 830 t^3 + 182 t^4 + 21 t^5 + t^6 \;>\; 0, \\
+  P_1(4 + t) &= 22 + 388 t + 592 t^2 + 368 t^3 + 113 t^4 + 17 t^5 + t^6 \;>\; 0.
+\end{align}
+Therefore, every term inside the brackets of~\eqref{eq:bivariate_tangent} is nonnegative on $[0, 1/2]$, establishing $\phi_{\mathrm{sep}, b}(x) \le L_b(x)$ for all $x \in [0, 1/2]$ and all $b \ge 4$.
+
+\emph{Case 1 (all $p_a \le 1/2$):} Summing $\phi_{\mathrm{sep}, b}(p_a) \le L_b(p_a)$ over $a \in [b]$ gives $\Psi_{\mathrm{sep}, b}(p) \le \sum_{a=0}^{b-1} L_b(p_a) = b v_b = \frac{(b-2)(2b-3)}{b^2(b-1)}$.
+
+\emph{Case 2 (some $p_{a_0} > 1/2$):} The $a_0$-term is omitted, and the remaining $b - 1$ coordinates lie in $[0, 1/2]$ and sum to $s = 1 - p_{a_0} \in [0, 1/2)$.
+\begin{itemize}
+  \item For $b \ge 5$, applying $\phi_{\mathrm{sep}, b}(p_a) \le L_b(p_a)$ to the $b - 1$ remaining terms yields
+  \begin{equation}
+    \Psi_{\mathrm{sep}, b}(p) \;\le\; \sum_{a \neq a_0} L_b(p_a)
+    \;=\; b v_b - \left[v_b + \beta_b\left(1 - \frac{1}{b} - s\right)\right].
+  \end{equation}
+  The bracketed affine function of $s \in [0, 1/2]$ is strictly positive at both endpoints for all $b = 5 + u$ ($u \ge 0$):
+  \begin{align}
+    b^3(b - 1)^3\left(v_b + \frac{b - 1}{b}\beta_b\right)
+      &= 124 + 399 u + 320 u^2 + 109 u^3 + 17 u^4 + u^5 \;>\; 0, \\
+    2 b^3(b - 1)^3\left(v_b + \frac{b - 2}{2b}\beta_b\right)
+      &= 513 + 756 u + 441 u^2 + 127 u^3 + 18 u^4 + u^5 \;>\; 0.
+  \end{align}
+  Hence $\Psi_{\mathrm{sep}, b}(p) \le b v_b$ for all $b \ge 5$.
+  \item For $b = 4$, each of the $3$ remaining coordinates $x \in [0, 1/2]$ satisfies the explicit positive certificate
+  \begin{align}\label{eq:b4_case2}
+    72(1 + 8x)(11 - 8x)\left(\frac{5}{72} - \phi_{\mathrm{sep}, 4}(x)\right)
+    &\;=\; (7 - 28x)^2 + 6 + 120 x^2 \notag\\
+    &\qquad + 720 x^3 + 2304 x^3\!\left(\frac{1}{2} - x\right) \;>\; 0,
+  \end{align}
+  so $\phi_{\mathrm{sep}, 4}(x) \le 5/72$ on $[0, 1/2]$, and summing over the $3$ remaining terms gives $\Psi_{\mathrm{sep}, 4}(p) \le 3 \cdot \frac{5}{72} = \frac{5}{24} = 4 v_4$.
+\end{itemize}
+This completes the proof of~\eqref{eq:simplex_bounds}.
+\end{IEEEproof}
+
+\subsection{Main Unconditional Closed-Form Upper Bound}
+
+\begin{theorem}[Unconditional Upper Bound on $R_{(b, 4)}$ and $R_4$]\label{thm:b4_closed_form}
+For every integer $b \ge 4$, the $(b, 4)$-hashing rate satisfies
+\begin{equation}\label{eq:b4_closed_form}
+  R_{(b, 4)} \;\le\; R_{(b, 4)}^{\mathrm{cc}} \;\triangleq\; \frac{(b - 1)^2 (b - 2)\log_2(b - 1)\log_2(b - 2)}{b\Bigl(b(b - 1)\log_2(b - 1) + (b - 2)^2 \log_2(b - 2)\Bigr)}.
+\end{equation}
+In particular, for perfect $4$-hashing ($b = 4$),
+\begin{equation}\label{eq:r4_closed_form}
+  R_4 \;\le\; \frac{9\log_2 3}{8(3\log_2 3 + 1)} \;<\; 0.30983800 \;<\; \frac{6}{19}.
+\end{equation}
+\end{theorem}
+
+\begin{IEEEproof}
+Define the balancing prefix fraction
+\begin{equation}
+  w^* \;\triangleq\; \frac{(b - 1)^2 \log_2(b - 2)}{b(b - 1)\log_2(b - 1) + (b - 2)^2 \log_2(b - 2)} \;\in\; (0, 1).
+\end{equation}
+One checks directly that $w^*$ solves the balance equation
+\begin{equation}\label{eq:balance_eq}
+  w^* \cdot \frac{b - 2}{b}\log_2(b - 1)
+  \;=\; w^* \cdot \frac{(b - 2)(2b - 3)}{b^2(b - 1)}\log_2(b - 2) + (1 - w^*)\cdot \frac{(b - 1)(b - 2)}{b^2}\log_2(b - 2),
+\end{equation}
+and that both sides equal $R_{(b, 4)}^{\mathrm{cc}}$ (using $(b-1)^2 - (2b-3) = (b-2)^2$).
+
+Suppose for contradiction that $R_{(b, 4)} > R_{(b, 4)}^{\mathrm{cc}}$. Then there exist $\varepsilon > 0$ and a sequence of $(b, 4)$-hash codes $C_k \subseteq [b]^{n_k}$ with $n_k \to \infty$ and $R(C_k) \triangleq \frac{1}{n_k}\log_2 |C_k| \ge R_{(b, 4)}^{\mathrm{cc}} + \varepsilon$. For each $k$ sufficiently large that $M_k = |C_k| \ge 3$ and $m_k \triangleq \lfloor w^* n_k \rfloor \ge 1$, apply the coupling of Lemma~\ref{lem:collision} to $C_k$ on the prefix $S_k = \{1, \dots, m_k\}$.
+
+Choose $\eta \in (0, 1/b)$ small enough that $2\eta w^* \log_2(b - 1) \le \varepsilon / 2$. Since $m_k \le w^* n_k$ and $\log_2 M_k \ge (w^* \frac{b-2}{b}\log_2(b-1) + \varepsilon)n_k$, we have
+\begin{equation}
+  \frac{(b - 1)^{\left(\frac{b-2}{b} + 2\eta\right)m_k}}{M_k}
+  \;\le\; 2^{\left(w^*\frac{b-2}{b}\log_2(b-1) + 2\eta w^*\log_2(b-1) - R(C_k)\right)n_k}
+  \;\le\; 2^{-\frac{\varepsilon}{2} n_k} \;\longrightarrow\; 0.
+\end{equation}
+By Lemma~\ref{lem:collision}, $\Prb[X = Y] \le \frac{b-1}{b^2 \eta^2 m_k} + 2^{-\frac{\varepsilon}{2} n_k} \to 0$ as $k \to \infty$.
+
+Now average the pointwise Hansel inequality~\eqref{eq:hansel_pointwise} (Lemma~\ref{lem:hansel}) over $(X, Y)$, noting that when $X = Y$ the right-hand side of~\eqref{eq:hansel_pointwise} vanishes identically:
+\begin{equation}
+  \Prb[X \neq Y] \cdot \frac{M_k - 2}{M_k}\log_2(M_k - 2)
+  \;\le\; \log_2(b - 2)\sum_{i=1}^{n_k} \Prb_{X, Y, Z}\bigl[X_i \neq Y_i \text{ and } Z_i \notin \{X_i, Y_i\}\bigr].
+\end{equation}
+Applying Lemma~\ref{lem:separable} and Lemma~\ref{lem:simplex} to the $m_k$ prefix coordinates ($i \in S_k$) and $n_k - m_k$ suffix coordinates ($i \notin S_k$) gives
+\begin{align}
+  \Prb[X \neq Y] \cdot \frac{M_k - 2}{M_k}\frac{\log_2(M_k - 2)}{n_k}
+  &\;\le\; \biggl[\frac{m_k}{n_k}\frac{(b - 2)(2b - 3)}{b^2(b - 1)} \notag\\
+  &\qquad + \left(1 - \frac{m_k}{n_k}\right)\frac{(b - 1)(b - 2)}{b^2}\biggr]\log_2(b - 2).
+\end{align}
+Letting $k \to \infty$, we have $\Prb[X \neq Y] \to 1$, $\frac{M_k - 2}{M_k}\frac{\log_2(M_k - 2)}{n_k} = R(C_k) - o(1)$, and $m_k / n_k \to w^*$, so by~\eqref{eq:balance_eq},
+\begin{equation}
+  R_{(b, 4)}^{\mathrm{cc}} + \varepsilon \;\le\; \limsup_{k \to \infty} R(C_k) \;\le\; R_{(b, 4)}^{\mathrm{cc}},
+\end{equation}
+a contradiction. Evaluating~\eqref{eq:b4_closed_form} at $b = 4$ gives $\frac{9\log_2 3}{8(3\log_2 3 + 1)} = 0.3098379964\dots < 0.30983800 < 6/19$.
+\end{IEEEproof}
+
+Table~\ref{tab:b4_bounds} evaluates Theorem~\ref{thm:b4_closed_form} for $4 \le b \le 8$ alongside the Fredman--Koml\'os bound $\frac{(b-1)(b-2)}{b^2}\log_2(b-2)$ and the prefix-revelation bound for $(b, 4)$-hashing~\cite{DalaiGuruswamiRadhakrishnan2020,DellaFioreCostaDalai2022},
+\begin{equation}
+  R_{(b, 4)}^{\mathrm{pref}} \;=\; \frac{(b - 1)(b - 2)\log_2 b\,\log_2(b - 2)}{b^2 \log_2 b + (b - 1)(b - 2)\log_2(b - 2)}.
+\end{equation}
+While Della Fiore, Costa, and Dalai~\cite{DellaFioreCostaDalai2022} established non-sharpness of $R_{(b, 4)}^{\mathrm{pref}}$ for $b \ge 5$ (and left $b = 4$ open), Theorem~\ref{thm:b4_closed_form} provides an explicit, unconditional closed-form strict improvement over $R_{(b, 4)}^{\mathrm{pref}}$ for every $b \ge 4$.
+
+\begin{table}[!t]
+\centering
+\caption{Comparison of Unconditional Closed-Form Upper Bounds on $R_{(b, 4)}$ for $4 \le b \le 8$ (Bits per Coordinate, Outward-Rounded Up)}
+\label{tab:b4_bounds}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$b$ & Fredman--Koml\'os~\cite{FredmanKomlos1984} & Prefix Revelation~\cite{DellaFioreCostaDalai2022} & Theorem~\ref{thm:b4_closed_form} ($W_{1/b}$) & Gain over $R_{(b, 4)}^{\mathrm{pref}}$ \\
+\midrule
+$4$ & $0.375000$ & $0.315790$ ($6/19$) & $\mathbf{0.309838}$ & $0.005951$ \\
+$5$ & $0.760783$ & $0.573029$ & $\mathbf{0.560794}$ & $0.012234$ \\
+$6$ & $1.111112$ & $0.777090$ & $\mathbf{0.761354}$ & $0.015735$ \\
+$7$ & $1.421589$ & $0.943712$ & $\mathbf{0.926316}$ & $0.017395$ \\
+$8$ & $1.696382$ & $1.083632$ & $\mathbf{1.065613}$ & $0.018018$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Multi-Letter Tensorization and Exact Optimality of \texorpdfstring{$W_{1/b}$}{W\_\{1/b\}}}
+
+One naturally asks whether replacing the memoryless symmetric channel $W_{1/b}$ with an asymmetric channel or a correlated $k$-letter block channel $W : [b]^k \to \mathcal{U}$ could achieve a higher collision-gain-per-bit efficiency and thereby improve Theorem~\ref{thm:b4_closed_form} at uniform frequencies. The next theorem proves that it cannot.
+
+\begin{theorem}[Multi-Letter Tensorization and Global Optimality of $W_{1/b}$]\label{thm:tensorization}
+Let $b \ge 4$ and set $\mu_b^* \triangleq \frac{b-2}{(b-1)\log_2(b-1)}$. For every block length $k \ge 1$ and every probability distribution $q \in \Delta_{b^k}$ on $[b]^k$ with single-coordinate marginals $q_1, \dots, q_k \in \Delta_b$,
+\begin{equation}\label{eq:tensor_ineq}
+  \sum_{i=1}^k \left(\|q_i\|_2^2 - \frac{1}{b}\right) \;\le\; \mu_b^*\,\bigl(k\log_2 b - H(q)\bigr).
+\end{equation}
+In particular, for uniform input $X \sim \Unif([b]^k)$ and any channel $W : [b]^k \to \mathcal{U}$ with $I(X; U) > 0$,
+\begin{equation}\label{eq:channel_opt}
+  \frac{\sum_{i=1}^k \left(\E_U\bigl[\|P_{X_i \mid U}(\cdot \mid U)\|_2^2\bigr] - \frac{1}{b}\right)}{I(X; U)} \;\le\; \mu_b^*,
+\end{equation}
+with equality achieved by the memoryless symmetric channel $W_{1/b}^{\otimes k}$.
+\end{theorem}
+
+\begin{IEEEproof}
+By subadditivity of Shannon entropy, $H(q) \le \sum_{i=1}^k H(q_i)$, whence $k\log_2 b - H(q) \ge \sum_{i=1}^k (\log_2 b - H(q_i))$. Thus~\eqref{eq:tensor_ineq} follows immediately from the single-letter inequality $F_b(r) \le 0$ for all $r \in \Delta_b$, where
+\begin{equation}
+  F_b(r) \;\triangleq\; \|r\|_2^2 - \frac{1}{b} - \mu_b^*\,\bigl(\log_2 b - H(r)\bigr)
+  \;=\; \sum_{a=0}^{b-1} \psi_b(r_a) - \frac{1}{b} - \mu_b^*\log_2 b,
+\end{equation}
+with $\psi_b(t) \triangleq t^2 - \mu_b^* t\log_2 t$ on $[0, 1]$. Taking expectation of~\eqref{eq:tensor_ineq} with $q = P_{X \mid U}(\cdot \mid U)$ and using $\E_U[k\log_2 b - H(X \mid U)] = I(X; U)$ then yields~\eqref{eq:channel_opt}.
+
+It remains to prove $F_b(r) \le 0$ on the compact simplex $\Delta_b$. Let $r^* \in \Delta_b$ be any global maximizer of $F_b$. Since $\psi_b'(t) = 2t - \mu_b^*\log_2 t - \mu_b^*/\ln 2 \to +\infty$ as $t \to 0^+$, no coordinate of $r^*$ can vanish (otherwise shifting a small mass $\epsilon > 0$ from a positive entry into a zero entry strictly increases $F_b$ by $-\mu_b^* \epsilon\log_2\epsilon + O(\epsilon) > 0$). Thus $r^* \in (0, 1)^b$.
+
+Differentiating twice gives
+\begin{equation}
+  \psi_b''(t) \;=\; 2 - \frac{\mu_b^*}{t \ln 2} \;=\; 2 - \frac{b - 2}{t(b - 1)\ln(b - 1)},
+\end{equation}
+which has a single sign change on $(0, 1]$, from strictly negative on $(0, t_0)$ to strictly positive on $(t_0, 1]$, at $t_0 \triangleq \frac{b-2}{2(b-1)\ln(b-1)} \in (0, 1/2)$. Consequently:
+\begin{itemize}
+  \item At most one coordinate of $r^*$ lies in $(t_0, 1)$: if two coordinates satisfied $t_0 < x \le y$, then $x + y < 1$, so $t_0 < x \le y < x + y - t_0 < 1$, and strict convexity of $\psi_b$ on $[t_0, 1]$ would give $\psi_b(x) + \psi_b(y) < \psi_b(t_0) + \psi_b(x + y - t_0)$, contradicting maximality of $r^*$.
+  \item All coordinates of $r^*$ in $(0, t_0]$ must be equal: otherwise replacing any two distinct entries in $(0, t_0]$ by their average would strictly increase $F_b$ by strict concavity of $\psi_b$ on $(0, t_0]$.
+\end{itemize}
+Therefore, up to coordinate permutation, $r^*$ has the symmetric form $q(x) = \bigl(x, \frac{1-x}{b-1}, \dots, \frac{1-x}{b-1}\bigr)$ for some $x \in [1/b, 1)$ (if no coordinate exceeds $t_0$ then all $b$ coordinates equal $1/b$, while if one coordinate satisfies $x > t_0$ then $x > \frac{1-x}{b-1}$, so $x > 1/b$).
+
+Define $h_b(x) \triangleq F_b(q(x))$ on $[1/b, 1]$. Direct evaluation using~\eqref{eq:log_deriv_match} shows
+\begin{equation}
+  h_b\!\left(\frac{1}{b}\right) = h_b\!\left(1 - \frac{1}{b}\right) = 0,
+  \qquad
+  h_b'(x) = \frac{2(b x - 1)}{b - 1} - \mu_b^*\log_2\frac{(b - 1)x}{1 - x},
+\end{equation}
+so $h_b'(1/b) = 0$ and $h_b'(1 - 1/b) = \frac{2(b-2)}{b-1} - \mu_b^* \cdot 2\log_2(b-1) = 0$. Differentiating again yields
+\begin{equation}
+  h_b''(x) \;=\; \frac{2b}{b - 1}\left(1 - \frac{c_b}{x(1 - x)}\right),
+  \qquad
+  c_b \;\triangleq\; \frac{b - 2}{2b\ln(b - 1)}.
+\end{equation}
+We verify that $\frac{b-1}{b^2} < c_b < \frac{1}{4}$ for every $b \ge 4$. Setting $u = b - 1 \ge 3$:
+\begin{enumerate}
+  \item $c_b < \frac{1}{4} \iff \ln u > \frac{2(u-1)}{u+1}$, which holds at $u = 3$ ($\ln 3 > 1$) and persists for all $u \ge 3$ since $\frac{d}{du}\bigl(\ln u - \frac{2(u-1)}{u+1}\bigr) = \frac{(u-1)^2}{u(u+1)^2} > 0$.
+  \item $\frac{b-1}{b^2} < c_b \iff \ln u < \frac{u^2 - 1}{2u}$, which holds at $u = 3$ ($\ln 3 < 4/3$, as $3^3 = 27 < 53 < e^4$) and persists for all $u \ge 3$ since $\frac{d}{du}\bigl(\frac{u^2-1}{2u} - \ln u\bigr) = \frac{(u-1)^2}{2u^2} > 0$.
+\end{enumerate}
+Since $x(1 - x)$ is strictly concave and symmetric about $1/2$ with value $\frac{b-1}{b^2} < c_b$ at both $1/b$ and $1 - 1/b$ and value $\frac{1}{4} > c_b$ at $1/2$, the second derivative $h_b''(x)$ has exactly two roots $r_1 < r_2$ in $(1/b, 1 - 1/b)$, with $h_b'' < 0$ on $(0, r_1) \cup (r_2, 1)$ and $h_b'' > 0$ on $(r_1, r_2)$.
+
+Tracking $h_b'$ on $[1/b, 1)$: since $h_b'(1/b) = 0$ and $h_b'' < 0$ on $[1/b, r_1)$, we have $h_b' < 0$ on $(1/b, r_1]$. Similarly, since $h_b'(1 - 1/b) = 0$ and $h_b'' < 0$ on $(r_2, 1)$, we have $h_b' > 0$ on $[r_2, 1 - 1/b)$ and $h_b' < 0$ on $(1 - 1/b, 1)$. Because $h_b'$ is strictly increasing on $[r_1, r_2]$, it has a unique zero $x_0 \in (r_1, r_2)$. Therefore, $h_b$ decreases strictly from $h_b(1/b) = 0$ to $h_b(x_0) < 0$, increases strictly to $h_b(1 - 1/b) = 0$, and decreases strictly on $(1 - 1/b, 1]$. Hence $h_b(x) \le 0$ on $[1/b, 1]$ with equality if and only if $x \in \{1/b, 1 - 1/b\}$. Thus $F_b(r) \le 0$ for all $r \in \Delta_b$, and $W_{1/b}^{\otimes k}$ achieves equality in~\eqref{eq:channel_opt}.
+\end{IEEEproof}
+
+\begin{remark}[Scope of Channel Couplings and Formal Verification]\label{rem:formal}
+Theorem~\ref{thm:tensorization} implies that at uniform coordinate marginals, no choice of coupling channel $W : [b]^k \to \mathcal{U}$ can improve upon the bound of Theorem~\ref{thm:b4_closed_form} within the Hansel framework; moreover, introducing a degraded channel $X \to U \to V$ to draw $Z \sim P_{X \mid V}$ subtracts $I(X; V)$ from the conditional entropy $H(Z \mid V)$ and empirically offers no improvement over $V = \perp$. To move past $0.309838$ at $b = 4$, one must invoke an additional global distance constraint, which we carry out in Section~\ref{sec:mrrw1}.
+
+Supplementary material accompanying this manuscript provides a machine-checked Lean~4 formalization~\cite{deMouraUllrich2021} certifying the strict inequality $R_4 \le 314/1000 < 6/19$ (via Theorem~\ref{thm:b4_closed_form} with rational parameters) as well as reproducible arbitrary-precision interval-arithmetic verification scripts for Theorems~\ref{thm:b4_closed_form}, \ref{thm:mrrw1}, and~\ref{thm:lower_bound}.
+\end{remark}
+
+\section{Sharpened Upper Bound via Aaltonen's \texorpdfstring{$q = 4$}{q = 4} Linear Programming Bound}\label{sec:mrrw1}
+
+To break past the uniform-marginal channel-coupling barrier of $0.309838$, we exploit the fact that a $4$-hash code whose coordinate frequencies are nearly uniform must have large minimum Hamming distance---and therefore must respect the best known nonbinary distance-rate bounds---whereas a highly non-uniform code incurs a strictly positive deficit in the separable Hansel functionals $\Psi_{\mathrm{sep}, 4}(p_i)$ and $\Psi_{\mathrm{ind}}(p_i)$.
+
+For any $4$-hash code $C \subseteq [4]^n$ and each coordinate $i \in [n]$, sort its symbol frequencies in nonincreasing order $p_{i,(1)} \ge p_{i,(2)} \ge p_{i,(3)} \ge p_{i,(4)} \ge 0$, and define the \emph{coordinate non-uniformity excess} and \emph{average excess} by
+\begin{equation}
+  e_i \;\triangleq\; p_{i,(1)} + p_{i,(2)} - \frac{1}{2} \;\in\; \left[0, \frac{1}{2}\right],
+  \qquad
+  \Delta(C) \;\triangleq\; \frac{1}{n}\sum_{i=1}^n e_i \;\in\; \left[0, \frac{1}{2}\right].
+\end{equation}
+(Note $p_{i,(1)} + p_{i,(2)} \ge p_{i,(3)} + p_{i,(4)} = 1 - (p_{i,(1)} + p_{i,(2)})$, so $e_i \ge 0$ always.)
+
+\begin{lemma}[Distance--Non-Uniformity Trade-off]\label{lem:distance_excess}
+Every $4$-hash code $C \subseteq [4]^n$ of size $M \ge 3$ satisfies
+\begin{equation}\label{eq:dist_excess}
+  \delta(C) \;=\; \frac{d_{\min}(C)}{n} \;\ge\; 2\left(\frac{M - 2}{M}\frac{\log_2(M - 2)}{n} - \Delta(C)\right).
+\end{equation}
+\end{lemma}
+
+\begin{IEEEproof}
+For any two distinct codewords $x, y \in C$ and any coordinate $i \in [n]$ with $x_i \neq y_i$, the two symbols $x_i, y_i$ are distinct, so $p_{i, x_i} + p_{i, y_i} \ge p_{i,(3)} + p_{i,(4)} = 1 - (p_{i,(1)} + p_{i,(2)})$. Therefore,
+\begin{equation}
+  \Prb_{Z \sim \Unif(C)}\bigl[Z_i \notin \{x_i, y_i\}\bigr]
+  \;=\; 1 - p_{i, x_i} - p_{i, y_i}
+  \;\le\; p_{i,(1)} + p_{i,(2)}
+  \;=\; \frac{1}{2} + e_i.
+\end{equation}
+Substituting this into Lemma~\ref{lem:hansel} (at $b = 4$) and using $e_i \ge 0$ gives
+\begin{equation}
+  \frac{M - 2}{M}\log_2(M - 2)
+  \;\le\; \sum_{i : x_i \neq y_i} \left(\frac{1}{2} + e_i\right)
+  \;\le\; \frac{1}{2}\,d_H(x, y) + \sum_{i=1}^n e_i
+  \;=\; \frac{1}{2}\,d_H(x, y) + n\,\Delta(C).
+\end{equation}
+Dividing by $n/2$ and minimizing over distinct $x, y \in C$ yields~\eqref{eq:dist_excess}.
+\end{IEEEproof}
+
+We now invoke Aaltonen's $q$-ary first linear programming (MRRW1) bound~\cite{Aaltonen1990}: for $q = 4$, any sequence of $4$-ary codes $C_k \subseteq [4]^{n_k}$ of block length $n_k \to \infty$ and relative minimum distance $\liminf_{k \to \infty} \delta(C_k) \ge \delta \in (0, 3/4)$ satisfies
+\begin{equation}\label{eq:mrrw1}
+  \limsup_{k \to \infty} \frac{\log_2 |C_k|}{n_k}
+  \;\le\; R_{\mathrm{MRRW1}}^{(4)}(\delta)
+  \;\triangleq\; H_4\!\left(\frac{3}{4} - \frac{1}{2}\delta - \frac{1}{2}\sqrt{3\delta(1 - \delta)}\right),
+\end{equation}
+while $\liminf \delta(C_k) \ge 3/4$ forces $\limsup \frac{1}{n_k}\log_2 |C_k| = 0$. Writing $\theta(\delta) \triangleq \frac{3}{4} - \frac{1}{2}\delta - \frac{1}{2}\sqrt{3\delta(1-\delta)}$, one checks that $\theta'(\delta) = -\frac{1}{2} - \frac{\sqrt{3}(1-2\delta)}{4\sqrt{\delta(1-\delta)}} < 0$ on $(0, 3/4)$ (for $\delta \in (0, 1/2]$ both terms are non-positive, and for $\delta \in (1/2, 3/4)$ the inequality $3(2\delta-1)^2 < 4\delta(1-\delta)$ factors as $(4\delta - 1)(4\delta - 3) < 0$), and $H_4'(\theta) = \log_2\frac{3(1-\theta)}{\theta} > 0$ on $(0, 3/4)$. Thus $R_{\mathrm{MRRW1}}^{(4)}(\delta)$ is continuous and strictly decreasing on $(0, 3/4)$.
+
+\begin{theorem}[Sharpened Upper Bound via $q = 4$ MRRW1]\label{thm:mrrw1}
+The zero-error list-of-$3$ capacity of the $4/3$ channel satisfies
+\begin{equation}\label{eq:r4_mrrw1}
+  R_4 \;\le\; 0.309011.
+\end{equation}
+\end{theorem}
+
+\begin{IEEEproof}
+Set $R_0 \triangleq 0.309011$, $\Delta_0 \triangleq 0.029544$, and $w \triangleq R_0 / (\frac{1}{2}\log_2 3) \in (0, 1)$. Suppose for contradiction that $R_4 > R_0$. Then there exist $\varepsilon > 0$ and a sequence of $4$-hash codes $C_k \subseteq [4]^{n_k}$ with $n_k \to \infty$ and $R(C_k) \ge R_0 + \varepsilon$.
+
+\emph{Step A (Forcing non-uniformity $\Delta(C_k) > \Delta_0$):}
+If infinitely many $C_k$ satisfied $\Delta(C_k) \le \Delta_0$, then along that subsequence Lemma~\ref{lem:distance_excess} would give
+\begin{equation}
+  \liminf \delta(C_k) \;\ge\; 2(R_0 + \varepsilon - \Delta_0) \;>\; \delta_0 \;\triangleq\; 2(R_0 - \Delta_0) \;=\; 0.558934 \;\in\; (0, 3/4).
+\end{equation}
+Certified $35$-digit interval arithmetic yields $R_{\mathrm{MRRW1}}^{(4)}(\delta_0) \le 0.30900908 < R_0$. By~\eqref{eq:mrrw1} and monotonicity of $R_{\mathrm{MRRW1}}^{(4)}$, we would obtain $\limsup R(C_k) \le R_{\mathrm{MRRW1}}^{(4)}(\delta_0) < R_0$, contradicting $R(C_k) \ge R_0 + \varepsilon$. Hence $\Delta(C_k) > \Delta_0$ for all sufficiently large $k$.
+
+\emph{Step B (Subset-averaged coupling and Lagrangian relaxation):}
+For each sufficiently large $k$, set $m_k = \lfloor w n_k \rfloor \ge 1$. Choose $\eta \in (0, 1/4)$ with $2\eta w \log_2 3 \le \varepsilon / 2$. For \emph{every} subset $S \subseteq [n_k]$ of size $m_k$, Lemma~\ref{lem:collision} gives the $S$-uniform collision bound
+\begin{equation}
+  \Prb[X = Y \mid S] \;\le\; \frac{3}{16\eta^2 m_k} + 2^{-\frac{\varepsilon}{2} n_k} \;\triangleq\; \xi_k \;\longrightarrow\; 0,
+\end{equation}
+and combining Lemma~\ref{lem:hansel} with Lemma~\ref{lem:separable} gives
+\begin{equation}
+  (1 - \xi_k)\,\frac{M_k - 2}{M_k}\log_2(M_k - 2)
+  \;\le\; \sum_{i \in S} \Psi_{\mathrm{sep}, 4}(p_i) + \sum_{i \notin S} \Psi_{\mathrm{ind}}(p_i).
+\end{equation}
+Averaging this inequality over all $\binom{n_k}{m_k}$ subsets $S \subseteq [n_k]$ of size $m_k$---in which each coordinate $i \in [n_k]$ lies in $S$ with frequency $m_k / n_k$---and dividing by $n_k$ yields
+\begin{equation}
+  (1 - \xi_k)\,\frac{M_k - 2}{M_k}\frac{\log_2(M_k - 2)}{n_k}
+  \;\le\; \frac{1}{n_k}\sum_{i=1}^{n_k} \Phi_w(p_i) + O\!\left(\frac{1}{n_k}\right),
+\end{equation}
+where $\Phi_w(p) \triangleq w\,\Psi_{\mathrm{sep}, 4}(p) + (1 - w)\,\Psi_{\mathrm{ind}}(p) = \sum_{a : p_a \le 1/2} h_w(p_a)$ and $h_w(x) \triangleq w\,\phi_{\mathrm{sep}, 4}(x) + (1 - w)\,\phi_{\mathrm{ind}}(x)$ on $[0, 1/2]$.
+
+We verify analytically that $h_w$ is strictly concave on $[0, 1/2]$: $\phi_{\mathrm{ind}}''(x) = -6 + 12x \le 0$ on $[0, 1/2]$, and by partial-fraction decomposition
+\begin{equation}
+  \phi_{\mathrm{sep}, 4}(x) \;=\; -\frac{1}{2}x^2 - \frac{7}{32}x - \frac{3}{32} - \frac{135}{1024(1 + 8x)} + \frac{2541}{1024(11 - 8x)},
+\end{equation}
+differentiating twice yields
+\begin{equation}
+  \phi_{\mathrm{sep}, 4}''(x) \;=\; -1 - \frac{135}{8(1 + 8x)^3} + \frac{2541}{8(11 - 8x)^3},
+\end{equation}
+which is strictly increasing on $[0, 1/2]$ and attains its maximum at $x = 1/2$, with value $\phi_{\mathrm{sep}, 4}''(1/2) = -1 - \frac{135}{1000} + \frac{2541}{2744} = -\frac{256}{1225} < 0$. Hence $h_w''(x) < 0$ everywhere on $[0, 1/2]$.
+
+For $e \in [0, 1/2]$, define the symmetric profile
+\begin{align}
+  g_0(e) &\;\triangleq\; 2 h_w\!\left(\frac{1}{4} + \frac{e}{2}\right) + 2 h_w\!\left(\frac{1}{4} - \frac{e}{2}\right) \notag\\
+         &\;=\; w\left(2\phi_{\mathrm{sep}, 4}\!\left(\frac{1}{4} + \frac{e}{2}\right) + 2\phi_{\mathrm{sep}, 4}\!\left(\frac{1}{4} - \frac{e}{2}\right)\right) + (1 - w)\left(\frac{3}{8} - \frac{3}{2}e^2\right),
+\end{align}
+where we used the exact algebraic identity $2\phi_{\mathrm{ind}}(\frac{1}{4}+\frac{e}{2}) + 2\phi_{\mathrm{ind}}(\frac{1}{4}-\frac{e}{2}) = \frac{3}{8} - \frac{3}{2}e^2$. Since $h_w$ is strictly concave on $[0, 1/2]$, $g_0$ is even and strictly concave on $[0, 1/2]$ with $g_0'(0) = 0$; hence $\lambda \triangleq -g_0'(\Delta_0) \in [0.0677933, 0.0677934]$ is strictly positive. Because $\Delta(C_k) > \Delta_0$ and $\lambda > 0$, we may add $\lambda(\Delta(C_k) - \Delta_0) > 0$ to obtain
+\begin{equation}\label{eq:lagrangian_avg}
+  (1 - \xi_k)\,\frac{M_k - 2}{M_k}\frac{\log_2(M_k - 2)}{n_k}
+  \;\le\; \frac{1}{n_k}\sum_{i=1}^{n_k} \Bigl(\Phi_w(p_i) + \lambda\bigl(e(p_i) - \Delta_0\bigr)\Bigr) + O\!\left(\frac{1}{n_k}\right).
+\end{equation}
+We bound the coordinate Lagrangian $\mathcal{L}(p) \triangleq \Phi_w(p) + \lambda(e(p) - \Delta_0)$ uniformly over $p \in \Delta_4$:
+\begin{itemize}
+  \item \emph{Case 1 ($p_{(1)} \le 1/2$):} All four entries lie in $[0, 1/2]$, with $p_{(1)} + p_{(2)} = \frac{1}{2} + e$ and $p_{(3)} + p_{(4)} = \frac{1}{2} - e$. By concavity of $h_w$ on $[0, 1/2]$,
+  \begin{equation}
+    \Phi_w(p) \;=\; \sum_{j=1}^4 h_w(p_{(j)}) \;\le\; 2 h_w\!\left(\frac{1}{4} + \frac{e}{2}\right) + 2 h_w\!\left(\frac{1}{4} - \frac{e}{2}\right) \;=\; g_0(e).
+  \end{equation}
+  The function $e \mapsto g_0(e) + \lambda(e - \Delta_0)$ is strictly concave on $[0, 1/2]$ and has derivative $g_0'(\Delta_0) + \lambda = 0$ at $e = \Delta_0$, so its unique global maximum on $[0, 1/2]$ is $g_0(\Delta_0)$. Interval arithmetic certifies $g_0(\Delta_0) \le 0.30901064 < R_0$.
+  \item \emph{Case 2 ($p_{(1)} > 1/2$):} The entry $p_{(1)}$ is omitted from $\Phi_w(p)$, while $p_{(2)}, p_{(3)}, p_{(4)} \in [0, 1/2]$ sum to $1 - p_{(1)}$. Writing $p_{(2)} = t(1 - p_{(1)})$ with $t \in [0, 1]$, concavity of $h_w$ on $\{p_{(3)}, p_{(4)}\}$ gives
+  \begin{equation}
+    \mathcal{L}(p) \;\le\; h_w\bigl(t(1 - p_{(1)})\bigr) + 2 h_w\!\left(\frac{(1 - t)(1 - p_{(1)})}{2}\right) + \lambda\bigl(p_{(1)} + t(1 - p_{(1)}) - \tfrac{1}{2} - \Delta_0\bigr).
+  \end{equation}
+  Evaluating this expression over a $40 \times 40$ grid of interval boxes covering $(p_{(1)}, t) \in [1/2, 1] \times [0, 1]$ certifies $\mathcal{L}(p) \le 0.263001 < R_0$.
+\end{itemize}
+Combining Cases 1 and 2 in~\eqref{eq:lagrangian_avg} and letting $k \to \infty$ gives
+\begin{equation}
+  R_0 + \varepsilon \;\le\; \limsup_{k \to \infty} R(C_k) \;\le\; 0.30901064 \;<\; R_0,
+\end{equation}
+a contradiction. Thus $R_4 \le 0.309011$.
+\end{IEEEproof}
+
+\begin{remark}
+The gain of Theorem~\ref{thm:mrrw1} over Theorem~\ref{thm:b4_closed_form} ($8.27 \times 10^{-4}$ bits) is modest because $\Phi_w(p)$ drops only quadratically in the excess $e_i$ near the uniform distribution, whereas the worst-case pairwise Hansel slack $s_i - \frac{1}{2} = e_i$ grows linearly. Directly multiplying Delsarte's sign-changing linear-programming test polynomials against the pointwise Hansel inequality~\eqref{eq:hansel_pointwise} fails whenever the test polynomial takes negative values, which explains why only positive-definite nonnegative kernels (such as channel couplings) preserve the direction of~\eqref{eq:hansel_pointwise}.
+\end{remark}
+
+\section{Improved Lower Bound via \texorpdfstring{$\F_2$}{F\_2}-Additive Maximal Partial Spread Codes}\label{sec:lower}
+
+We now turn to the achievability side. Following Xing and Yuan~\cite{XingYuan2023}, we construct $4$-hash codes of arbitrarily large length by concatenating a random outer code with an imperfect short inner code (or distribution) and expurgating unseparated $4$-tuples.
+
+\begin{lemma}[Concatenated Random Coding with Expurgation; cf.~\cite{XingYuan2023}]\label{lem:xy_concat}
+Let $P$ be any probability distribution on $[4]^\ell$, and let $\pi(P)$ denote the probability that four independent draws $X^{(1)}, X^{(2)}, X^{(3)}, X^{(4)} \sim P$ are separated in at least one coordinate $t \in [\ell]$ (meaning $\{X_t^{(1)}, X_t^{(2)}, X_t^{(3)}, X_t^{(4)}\} = [4]$). Then $\pi(P) < 1$ and
+\begin{equation}\label{eq:xy_rate}
+  R_4 \;\ge\; \frac{1}{3\ell}\log_2\frac{1}{1 - \pi(P)}.
+\end{equation}
+In particular, if $P$ is uniform on a code $A \subseteq [4]^\ell$ of $M$ distinct words having $S$ separated $4$-subsets, then $\pi(P) = 24 S / M^4$.
+\end{lemma}
+
+\begin{IEEEproof}
+Since four i.i.d.\ draws coincide with probability $\sum_{x \in [4]^\ell} P(x)^4 > 0$ and coinciding tuples are never separated, we have $p \triangleq 1 - \pi(P) \in (0, 1]$. If $p = 1$,~\eqref{eq:xy_rate} is trivial; assume $p \in (0, 1)$. For any integer $N \ge 1$, generate $L$ random strings $Y^{(1)}, \dots, Y^{(L)} \in [4]^{\ell N}$ independently, each obtained by concatenating $N$ independent blocks drawn from $P$. Any $4$-subset of indices $\{i_1, i_2, i_3, i_4\} \subseteq [L]$ fails to be separated across all $\ell N$ coordinates with probability $p^N$ (coinciding strings are automatically unseparated). Thus the expected number of unseparated index $4$-subsets is $\binom{L}{4} p^N$. Fix a realization having at most $\binom{L}{4} p^N$ unseparated $4$-subsets, and delete one index from each to obtain a surviving set $T \subseteq [L]$ of size $|T| \ge L - \binom{L}{4} p^N$. Every $4$-subset of $T$ is separated; moreover, whenever $|T| \ge 4$, the surviving strings $\{Y^{(i)} : i \in T\}$ must be pairwise distinct (two equal strings together with any two other survivors would form an unseparated $4$-subset). Choosing $L = \lfloor (12 / p^N)^{1/3} \rfloor$, for all sufficiently large $N$ we have $L \ge 8$ and $\binom{L}{4} p^N \le \frac{L^4}{24} p^N \le \frac{L}{2}$, so $M_{(4,4)}(\ell N) \ge |T| \ge L/2 \ge 4$. Taking $\frac{1}{\ell N}\log_2$ and letting $N \to \infty$ gives~\eqref{eq:xy_rate}. For uniform $P$ on $A$, ordered $4$-tuples with a repeated word are never separated, and each separated $4$-subset contributes $4! = 24$ ordered $4$-tuples, giving $\pi(P) = 24 S / M^4$.
+\end{IEEEproof}
+
+\subsection{A Length-\texorpdfstring{$2$}{2} Barrier for Uniform-Marginal Distributions}
+
+Before turning to longer inner codes, we observe that length $\ell = 2$ cannot beat the single-letter random-coding bound $\frac{1}{3}\log_2\frac{32}{29}$ among distributions with uniform coordinate marginals.
+
+\begin{proposition}[Length-$2$ Concatenation Barrier]\label{prop:len2_barrier}
+Let $P$ be any probability distribution on $[4]^2$ whose two coordinate marginals are uniform on $[4]$. Then $\pi(P) \le 1 - (29/32)^2$, and consequently Lemma~\ref{lem:xy_concat} yields at most the single-letter random-coding rate $\frac{1}{3}\log_2\frac{32}{29}$.
+\end{proposition}
+
+\begin{IEEEproof}
+Represent $P$ as a $4 \times 4$ matrix with entries $P_{a, b} = \Prb[(X_1, X_2) = (a, b)]$. Because both marginals are uniform, the matrix $A \triangleq 4 P$ is doubly stochastic. Let $E_1$ and $E_2$ be the events that four i.i.d.\ draws from $P$ are separated in coordinates $1$ and $2$, respectively. Then $\Prb[E_1] = \Prb[E_2] = 4!/4^4 = 3/32$, while $E_1 \cap E_2$ occurs precisely when the four draws form a permutation matrix in $[4]^2$ (with $4!$ orderings for each of the $4!$ permutations), so
+\begin{equation}
+  \Prb[E_1 \cap E_2] \;=\; 24\,\perm(P) \;=\; \frac{24}{4^4}\,\perm(A).
+\end{equation}
+By the Egorychev--Falikman theorem resolving van der Waerden's permanent conjecture~\cite{Egorychev1981,Falikman1981}, $\perm(A) \ge 4!/4^4 = 3/32$, whence $\Prb[E_1 \cap E_2] \ge (3/32)^2$. Therefore,
+\begin{equation}
+  \pi(P) \;=\; \Prb[E_1 \cup E_2] \;=\; \Prb[E_1] + \Prb[E_2] - \Prb[E_1 \cap E_2] \;\le\; \frac{6}{32} - \left(\frac{3}{32}\right)^2 \;=\; 1 - \left(\frac{29}{32}\right)^2,
+\end{equation}
+and $\frac{1}{6}\log_2\frac{1}{1 - \pi(P)} \le \frac{1}{3}\log_2\frac{32}{29}$.
+\end{IEEEproof}
+
+\subsection{Projective Partial Spreads and \texorpdfstring{$\F_2$}{F\_2}-Additive Inner Codes}
+
+Identify the alphabet $[4]$ with $\F_2^2$ via $a_0 + 2 a_1 \leftrightarrow (a_0, a_1) \in \F_2^2$. An \emph{$\F_2$-additive code} $A \subseteq (\F_2^2)^\ell$ of binary dimension $m$ (size $M = 2^m$) is specified by $\ell$ pairs of linearly independent dual vectors $(h_i, k_i) \in (\F_2^m \setminus \{0\})^2$ ($h_i \neq k_i$, $i = 1, \dots, \ell$) via the encoding map
+\begin{equation}\label{eq:additive_enc}
+  u \in \F_2^m \;\longmapsto\; \bigl(c_1(u), \dots, c_\ell(u)\bigr) \in (\F_2^2)^\ell,
+  \qquad
+  c_i(u) \;\triangleq\; \bigl(\langle u, h_i \rangle,\; \langle u, k_i \rangle\bigr),
+\end{equation}
+where $\langle \cdot, \cdot \rangle$ is the standard inner product over $\F_2$. Each coordinate $i$ defines a $2$-dimensional dual subspace $V_i \triangleq \mathrm{span}_{\F_2}\{h_i, k_i\} \subseteq \F_2^m$, i.e., a projective line $L_i = \{h_i, k_i, h_i + k_i\}$ in $\PG(m - 1, 2)$.
+
+For $U \sim \Unif(\F_2^m)$, the pair of coordinate outputs $(c_i(U), c_j(U)) \in (\F_2^2)^2$ is uniformly distributed on $[4]^2$ if and only if the four functionals $h_i, k_i, h_j, k_j$ are linearly independent over $\F_2$, which holds if and only if $V_i \cap V_j = \{0\}$, i.e., the projective lines $L_i$ and $L_j$ are disjoint in $\PG(m - 1, 2)$. Thus, pairwise-uniform $\F_2$-additive inner codes of size $2^m$ and length $\ell$ are in exact bijection with \emph{partial line spreads} of size $\ell$ in $\PG(m - 1, 2)$.
+
+This geometric dictionary immediately explains both Xing and Yuan's construction and how to surpass it:
+\begin{itemize}
+  \item At $m = 4$, $\PG(3, 2)$ has $2^4 - 1 = 15$ points, which are partitioned by a full line spread of $15/3 = 5$ pairwise disjoint lines. Under $\F_2^4 \cong \F_4^2$, the $5$ points of $\PG(1, 4)$ induce the regular line spread of $\PG(3, 2)$, whose associated additive code is precisely Xing and Yuan's extended $[5, 2]_4$ Reed--Solomon code ($M = 16$, $\ell = 5$, $S = 1100$, $\pi = 825/2048$, rate $\frac{1}{15}\log_2\frac{2048}{1223} \approx 0.0495861$)~\cite{XingYuan2023}. No $\F_4$-linear code of dimension $2$ can exceed length $5$ without repeating coordinate lines.
+  \item At $m = 5$, $\PG(4, 2)$ has $2^5 - 1 = 31$ points. Because $m = 5$ is odd, $\F_4$-linear codes cannot access this dimension at all. Moreover, a partial line spread of $\PG(4, 2)$ has size at most $9$: indeed, $10$ disjoint lines would cover $30$ of the $31$ points, leaving a unique uncovered point $h \neq 0$; any hyperplane $W = v^\perp \cong \PG(3, 2)$ not containing $h$ contains $15$ points and meets every line $L_i$ in either $1$ or $3$ points (an odd number), yielding the parity contradiction $15 = \sum_{i=1}^{10} |L_i \cap W| \equiv 10 \equiv 0 \pmod{2}$. This matches Beutelspacher's general theorem~\cite{Beutelspacher1975} that the maximum partial line spread of $\PG(2t, q)$ has size $q^3 + 1$ for $t = 2$ (giving $2^3 + 1 = 9$ at $q = 2$). By the same hyperplane parity argument, any $9$-line partial spread leaves $4$ uncovered points whose intersection with every hyperplane is even, meaning their sum in $\F_2^5$ is $0$ (an affine $2$-plane).
+\end{itemize}
+
+\begin{theorem}[Improved Lower Bound on $R_4$]\label{thm:lower_bound}
+Identify elements of $\F_2^5$ with $5$-bit integers in $\{0, 1, \dots, 31\}$ via binary expansion, and let $A_{9,32} \subseteq [4]^9$ be the $32$-word $\F_2$-additive code~\eqref{eq:additive_enc} defined by the nine dual pairs $(h_i, k_i)$:
+\begin{equation}\label{eq:A9_32_gens}
+  (27, 21),\; (31, 25),\; (18, 10),\; (3, 15),\; (8, 13),\; (19, 23),\; (16, 17),\; (7, 29),\; (2, 28).
+\end{equation}
+Then:
+\begin{enumerate}
+  \item The nine lines $L_i = \{h_i, k_i, h_i \oplus k_i\}$ are pairwise disjoint in $\PG(4, 2)$, forming a maximal $9$-line partial spread covering $27$ of the $31$ points (missing the affine $2$-plane $\{9, 11, 20, 22\}$).
+  \item The $32$ codewords of $A_{9,32}$ are pairwise distinct and have exactly $S = 26\,840$ separated $4$-subsets out of $\binom{32}{4} = 35\,960$, giving $\pi(A_{9,32}) = \frac{24 \cdot 26\,840}{32^4} = \frac{10\,065}{16\,384}$.
+  \item Consequently,
+  \begin{equation}\label{eq:r4_lower}
+    R_4 \;\ge\; \frac{1}{27}\log_2\frac{16\,384}{6\,319} \;>\; 0.05090812,
+  \end{equation}
+  improving Xing and Yuan's lower bound~\cite{XingYuan2023} by more than $1.32 \times 10^{-3}$ bits per coordinate.
+\end{enumerate}
+\end{theorem}
+
+\begin{IEEEproof}
+Writing $h_i \oplus k_i$ for bitwise XOR, the nine lines generated by~\eqref{eq:A9_32_gens} are
+\begin{align}
+  &\{27, 21, 14\},\; \{31, 25, 6\},\; \{18, 10, 24\},\; \{3, 15, 12\},\; \{8, 13, 5\}, \notag\\
+  &\{19, 23, 4\},\; \{16, 17, 1\},\; \{7, 29, 26\},\; \{2, 28, 30\}.
+\end{align}
+Direct inspection verifies that all $27$ elements are distinct nonzero integers in $\{1, \dots, 31\}$, with complement $\{9, 11, 20, 22\}$ satisfying $9 \oplus 11 \oplus 20 \oplus 22 = 0$. Since the $27$ covered vectors span $\F_2^5$, the encoding map~\eqref{eq:additive_enc} is injective, so $|A_{9,32}| = 32$.
+
+Exhaustive enumeration over all $\binom{32}{4} = 35\,960$ four-subsets of $A_{9,32}$ (independently cross-checked by enumerating all $32^4 = 1\,048\,576$ ordered $4$-tuples in exact rational arithmetic) yields $S = 26\,840$, whence
+\begin{equation}
+  \pi(A_{9,32}) \;=\; \frac{24 \times 26\,840}{32^4} \;=\; \frac{644\,160}{1\,048\,576} \;=\; \frac{10\,065}{16\,384},
+  \qquad
+  1 - \pi(A_{9,32}) \;=\; \frac{6\,319}{16\,384}.
+\end{equation}
+Applying Lemma~\ref{lem:xy_concat} with $\ell = 9$ gives~\eqref{eq:r4_lower}, whose value is $0.05090812776\ldots > 0.05090812$.
+\end{IEEEproof}
+
+Several neighboring $\F_2$-additive inner codes in dimensions $m = 5$ and $m = 6$ also surpass Xing and Yuan's $0.0495861$ benchmark. Table~\ref{tab:additive_codes} summarizes their exact parameters, separation counts, and outward-rounded rate lower bounds; all four generator lists are explicitly recorded in Table~\ref{tab:additive_gens} for complete reproducibility.
+
+\begin{table}[!t]
+\centering
+\caption{Explicit $\F_2$-Additive Inner Codes Beating the $[5, 2]_4$ Reed--Solomon Benchmark (Rates Outward-Rounded Down)}
+\label{tab:additive_codes}
+\setlength{\tabcolsep}{4.5pt}
+\small
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Code & $\ell$ & $M$ & Partial Spread? & $S$ & Exact $\pi = 24 S / M^4$ & $R_4$ Bound \\
+\midrule
+$[5, 2]_4$ MDS~\cite{XingYuan2023} & $5$ & $16$ & Yes ($\PG(3, 2)$) & $1\,100$ & $825 / 2\,048$ & $0.0495860$ \\
+$A_{8, 32}$ & $8$ & $32$ & Yes ($\PG(4, 2)$) & $24\,728$ & $9\,273 / 16\,384$ & $0.0501734$ \\
+$\mathbf{A_{9, 32}}$ & $\mathbf{9}$ & $\mathbf{32}$ & \textbf{Maximal ($\PG(4, 2)$)} & $\mathbf{26\,840}$ & $\mathbf{10\,065 / 16\,384}$ & $\mathbf{0.0509081}$ \\
+$A_{10, 32}$ & $10$ & $32$ & No & $28\,376$ & $10\,641 / 16\,384$ & $0.0504137$ \\
+$A_{11, 64}$ & $11$ & $64$ & Yes ($\PG(5, 2)$) & $477\,120$ & $22\,365 / 32\,768$ & $0.0501602$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!t]
+\centering
+\caption{Dual Generator Pairs $(h_i, k_i)$ (as $m$-Bit Integers) Defining the $\F_2$-Additive Codes of Table~\ref{tab:additive_codes}}
+\label{tab:additive_gens}
+\small
+\begin{tabular}{@{}lcl@{}}
+\toprule
+Code & $m$ & Generator Pairs $(h_i, k_i)$ for $i = 1, \dots, \ell$ \\
+\midrule
+$A_{8, 32}$ & $5$ & $(5, 28), (16, 31), (23, 12), (10, 30), (6, 14), (7, 3), (29, 22), (9, 17)$ \\
+$A_{9, 32}$ & $5$ & $(27, 21), (31, 25), (18, 10), (3, 15), (8, 13), (19, 23), (16, 17), (7, 29), (2, 28)$ \\
+$A_{10, 32}$ & $5$ & $(10, 27), (24, 14), (21, 9), (30, 12), (13, 5), (20, 19), (29, 31), (11, 15), (25, 3), (16, 17)$ \\
+$A_{11, 64}$ & $6$ & $(7, 28), (6, 35), (53, 26), (1, 22), (56, 20), (21, 5), (63, 46), (41, 29), (57, 51), (36, 12), (49, 50)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Empirical Structural Observations]
+Two numerical observations on $A_{9,32}$ merit further algebraic study. First, $25$ distinct $9$-line partial spreads of $\PG(4, 2)$ generated by randomized greedy search all produced the identical separation count $S = 26\,840$ ($\pi = 10\,065/16\,384$), suggesting that $S$ may be an invariant of every maximal partial line spread of $\PG(4, 2)$. Second, evaluating the marginal separation gain over all $4^9 = 262\,144$ strings in $[4]^9$ and applying Baum--Eagon growth iterations~\cite{BaumEagon1967} from nearby perturbations indicates that the uniform distribution on $A_{9,32}$ is a first-order stationary point (local maximum) of $\pi(P)$ over the entire simplex $\Delta_{4^9}$.
+\end{remark}
+
+\section{Conclusion and Open Problems}\label{sec:conclusion}
+
+We have tightened the asymptotic bounds on the zero-error list-of-$3$ capacity of the $4/3$ channel (perfect $4$-hashing rate) from both sides to
+\begin{equation}
+  0.0509081 \;<\; R_4 \;\le\; 0.309011,
+\end{equation}
+establishing an unconditional closed-form converse $R_{(b, 4)} \le R_{(b, 4)}^{\mathrm{cc}}$ for every $b \ge 4$ via noisy-channel posterior-resampling couplings at $\rho^* = 1/b$, proving multi-letter optimality of $W_{1/b}$ within the channel-coupling framework, and introducing $\F_2$-additive partial-spread inner codes on the achievability side.
+
+Three natural open problems emerge directly from this work:
+\begin{enumerate}
+  \item \emph{Noisy posterior-resampling couplings for $(b, k)$-hashing with $k \ge 5$:} Extending the coupling $X \to U \to Y$ to $k \ge 5$ requires combining the noisy symmetric channel with hypergraph-entropy or K\"orner--Marton inequalities~\cite{KornerMarton1988,GuruswamiRiazanov2022,DellaFioreCostaDalai2022} in place of Hansel's bipartite lemma. Determining the optimal noise parameter $\rho^*(b, k)$ and proving the corresponding simplex maxima remain open.
+  \item \emph{Tighter integration of linear programming bounds:} Theorem~\ref{thm:mrrw1} interfaces Aaltonen's $q = 4$ MRRW1 bound with the coupling only through the worst-case non-uniformity excess $\Delta$. A method that incorporates Delsarte-type distance constraints directly into the resampling distribution---without losing the nonnegativity needed for Hansel's inequality---could substantially narrow the gap below $0.309011$.
+  \item \emph{Higher-dimensional partial spreads and non-additive inner codes:} While $A_{9, 32}$ achieves the exact maximum partial spread size in $\PG(4, 2)$, systematic exploration of larger binary dimensions $m \ge 7$ (partial spreads in $\PG(m-1, 2)$) and non-uniform or nonlinear inner distributions may push the lower bound on $R_4$ further above $0.0509081$. Proving analytically whether every $9$-line partial spread of $\PG(4, 2)$ has $S = 26\,840$ is also an attractive finite-geometry question.
+\end{enumerate}
+
+\section*{Acknowledgment}
+This manuscript was drafted and checked with AI assistance; independent human author verification and approval are pending prior to journal submission.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}
