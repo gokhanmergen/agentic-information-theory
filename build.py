@@ -119,24 +119,24 @@ PAPER_CATEGORY_LABELS = {
 # key -> (badge label, sort rank, plain-language explanation)
 PAPER_STATUS_META = {
     "t-it-ready": (
-        "T-IT ready",
+        "Trans-IT ready",
         0,
         "Standalone IEEE Transactions on Information Theory draft verified across multiple review rounds; pending final human author verification and sign-off.",
     ),
-    "major-update": (
-        "major update",
-        1,
-        "Contains strong mathematics, but requires specific blocking updates (such as full-text primary-literature verification) before IEEE T-IT submission.",
-    ),
     "technical-note": (
         "note / other venue",
+        1,
+        "Mathematically sound independent note, expository note, verification report, or formal-methods manuscript suited for arXiv or another venue.",
+    ),
+    "major-update": (
+        "major update needed",
         2,
-        "Mathematically sound expository note, verification report, or formal-methods manuscript outside IEEE T-IT scope.",
+        "Contains strong mathematics, but requires specific blocking updates (such as full-text primary-literature verification) before IEEE T-IT submission.",
     ),
     "archive-or-delete": (
-        "archive / delete",
+        "discard / delete",
         3,
-        "Fatal IEEE T-IT scope, novelty, or superseding weakness documented in the peer review; retained for archival record or pending deletion.",
+        "Fatal mathematical, prior-art, or completeness weakness documented in peer review; marked to discard or delete.",
     ),
     "unreviewed": (
         "unreviewed",
@@ -1523,10 +1523,10 @@ def build_papers(papers, problems_by_id):
     ]
     pill_specs = [
         ("all", f"All ({n_papers})"),
-        ("t-it-ready", f'T-IT Ready ({status_counts["t-it-ready"]})'),
-        ("major-update", f'Major Update ({status_counts["major-update"]})'),
+        ("t-it-ready", f'Trans-IT Ready ({status_counts["t-it-ready"]})'),
         ("technical-note", f'Note / Other Venue ({status_counts["technical-note"]})'),
-        ("archive-or-delete", f'Archive / Delete ({status_counts["archive-or-delete"]})'),
+        ("major-update", f'Major Update Needed ({status_counts["major-update"]})'),
+        ("archive-or-delete", f'Discard / Delete ({status_counts["archive-or-delete"]})'),
     ]
     status_pills = "".join(
         f'<button class="pill{" active" if k == "all" else ""}" aria-pressed="{"true" if k == "all" else "false"}" '
@@ -1539,21 +1539,20 @@ def build_papers(papers, problems_by_id):
         '<section class="hero">'
         '<h1>Papers</h1>'
         '<p class="lede">Standalone research manuscripts developed around open problems and new theories in '
-        'information theory, alongside expository, verification, and formalization-methodology notes. Every '
+        'information theory, alongside independent, expository, verification, and formalization-methodology notes. Every '
         'manuscript is audited against <em>IEEE Transactions on Information Theory</em> standards across '
         'repeated independent peer-review passes; see the '
         f'<a href="{REPO_URL}/blob/main/paper/MANUSCRIPT_STANDARDS.md">manuscript standards</a>.</p>'
         '<div class="callout callout-warn"><strong>Pre-submission status.</strong> These manuscripts have undergone '
-        'repeated multi-agent peer review and verification, not external journal peer review. Editorial badges honestly '
-        'separate <em>T-IT ready</em> drafts (pending final human author sign-off) from papers requiring a '
-        '<em>major update</em>, <em>notes / other venues</em>, and drafts marked <em>archive / delete</em> due to '
-        'fatal scope, novelty, or superseding issues.</div>'
+        'repeated multi-agent peer review and verification, not external journal peer review. Editorial badges '
+        'order manuscripts as <em>Trans-IT ready</em> (pending final human author sign-off), '
+        '<em>Note / Other Venue</em>, <em>Major Update Needed</em>, and <em>Discard / Delete</em>.</div>'
         '</section>'
         '<div class="stats">'
-        + stat(status_counts["t-it-ready"], "T-IT ready drafts", PAPER_STATUS_META["t-it-ready"][2])
+        + stat(status_counts["t-it-ready"], "Trans-IT ready", PAPER_STATUS_META["t-it-ready"][2])
+        + stat(status_counts["technical-note"], "note / other venue", PAPER_STATUS_META["technical-note"][2])
         + stat(status_counts["major-update"], "major update needed", PAPER_STATUS_META["major-update"][2])
-        + stat(status_counts["technical-note"], "notes / other venues", PAPER_STATUS_META["technical-note"][2])
-        + stat(status_counts["archive-or-delete"], "archive / delete", PAPER_STATUS_META["archive-or-delete"][2])
+        + stat(status_counts["archive-or-delete"], "discard / delete", PAPER_STATUS_META["archive-or-delete"][2])
         + '</div>'
         '<div class="controls" role="search">'
         '<label class="visually-hidden" for="search">Search papers</label>'
