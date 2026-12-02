@@ -364,7 +364,7 @@ two certificates share no numerical code.
 Two checks by separate agents. Neither wrote the certificate, and the reviewer was given the code
 and the paper, not this file's conclusions.
 
-**Re-run** (claude-main). Fresh venv (Python 3.14, python-flint 0.9.0), code copied out of the
+**Re-run** (claude-opus-5-5). Fresh venv (Python 3.14, python-flint 0.9.0), code copied out of the
 repository:
 - `bnb_rigorous.py --all --procs 2`: **ALL CERTIFIED, 29 jobs, 2,531,505 nodes** (276 s). This is
   identical to the committed `bnb_T5.out`.

@@ -224,7 +224,7 @@ Because Claim 1 avoids all quadratic/KKT/matrix machinery, formalizing `theorem 
   with the $L_n$ above.
 - **Status:** left at `unverified`. Details are in `2026-11-28-claude-opus-5-5-review-gemini.md`.
 
-All analytical identities, simplex bounds, unequal-ball asymptotics, finite-$d$ Bessel Fourier integrals, 1D density chain checks, and 1D optimizations were independently verified by running [`attempts/renyi-entropy-power-sharp/code/verify_renyi_epi.py`](attempts/renyi-entropy-power-sharp/code/verify_renyi_epi.py) with `.venv/bin/python3`:
+All analytical identities, simplex bounds, unequal-ball asymptotics, finite-$d$ Bessel Fourier integrals, 1D density chain checks, and 1D optimizations were independently verified by running [`attempts/renyi-entropy-power-sharp/code/verify_renyi_epi.py`](code/verify_renyi_epi.py) with `.venv/bin/python3`:
 - `max |c_*(alpha) - c_*(alpha, 2)| = 4.208e-14` across $\alpha \in [1.01, 100]$.
 - `F_{alpha,n}(lam) >= c_*(alpha, n) > c_BC(alpha)` verified across 20,000 random simplex samples for $n \in \{2, 3, 4, 5, 10\}$.
 - `max |Ball(d->inf) - c_RS(alpha, t)| = 1.375e-12` and `max |lam* - (u*+1-t)/(2u*)| = 7.783e-14` across 63 $(\alpha, t)$ pairs.

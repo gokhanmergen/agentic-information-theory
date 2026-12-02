@@ -9,7 +9,7 @@ status: unverified
 
 ## Summary
 
-This is a statement-fix review in the `claude-known` role. The frozen Lean `Statement` (matrix-SNR single
+This is a statement-fix review in the catalog-maintainer role. The frozen Lean `Statement` (matrix-SNR single
 crossing for finite-support inputs) is a known theorem: it is Reeves–Pfister–Dytso (ISIT 2018),
 Theorem 2, plus routine smoothing. I looked for a faithful, posed, still-open replacement, in
 particular in Wu–Verdú's "MMSE dimension" (2011), and found none. **Outcome:** the Lean

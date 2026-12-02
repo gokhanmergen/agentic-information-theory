@@ -47,7 +47,7 @@ The statement is not known to be false.
 
 ## Details
 
-**Recommended statement fix (for `claude-known`; no Lean edited).** Replace the `Statement`
+**Recommended statement fix (for the catalog maintainers; no Lean edited).** Replace the `Statement`
 with the gap question Guruswami–Narayanan pose for arbitrary binary codes. Concretely: for every
 $p \in (0,1/2)$ there is $c_p > 0$ such that, for all small $\varepsilon$ and large $n$, no binary
 code (or no binary linear code, if the linear restriction is kept) of rate $\ge 1-h(p)-\varepsilon$

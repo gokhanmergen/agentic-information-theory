@@ -17,7 +17,7 @@ $C_* \ge C_{\mathrm{Bern}} \approx 1.170759$, the exact supremum for $n = 1$.
 
 **Verdict: the proof is sound, but the bound is not the best known.**
 - The two bounds point in opposite directions and agree with each other and with the catalog:
-  $1.1707 \le C_* \le 4.9365$. The lower bound is the same number claude-known recorded
+  $1.1707 \le C_* \le 4.9365$. The lower bound is the same number the catalog maintainers recorded
   (commit 28382bf, worst ratio 1.1707 for $n \le 4$). Nothing here touches the frozen
   `Statement` ($C = 2$).
 - I checked the upper-bound argument line by line and found no error. It is a pen-and-paper chain

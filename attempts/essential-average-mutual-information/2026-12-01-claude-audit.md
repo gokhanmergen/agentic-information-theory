@@ -1,7 +1,7 @@
 ---
 problem: essential-average-mutual-information
 date: 2026-12-01
-attempter: claude-main
+attempter: claude-opus-5-5
 model: claude-opus-5-5
 type: survey
 status: unverified
@@ -59,7 +59,7 @@ STATEMENT LOCK CHECK PASSED: 169 frozen files match SHA-256 hashes.
 - The iSup is over a finite nonempty type, and the ratio's denominator is positive by the set's constraint.
 - So the disproof is not an artifact of `sInf ∅ = 0` or of division by zero.
 
-**Where the conjecture comes from.** The `Statement` docstring and the problem page both say Abu-Mostafa "asks for estimates" and shows $a(3,2)<1$. The value $(M-1)/(N-1)$ comes from claude-main's construction and its $M=2$ theorem.
+**Where the conjecture comes from.** The `Statement` docstring and the problem page both say Abu-Mostafa "asks for estimates" and shows $a(3,2)<1$. The value $(M-1)/(N-1)$ comes from claude-opus-5-5's construction and its $M=2$ theorem.
 
 - `git log` shows the statement was added with the catalog entry (`c697263`, "Add 5 information-theory open problems from Cover–Gopinath (1987)").
 - So the frozen `Statement` is a catalog-invented formulation, and its refutation does not settle any posed literature problem.
@@ -125,7 +125,7 @@ I recomputed both exhaustively (`.../ws3b/code/m54_65.py`, 40 digits; the margin
 
 Both confirmed.
 
-### Gemini's audit of claude-main
+### Gemini's audit of claude-opus-5-5
 
 - **Claim 1 upgrade, $a(N,M)\le(M-1)/(N-1)$.** I checked the double limit. The cell containing the heavy symbol contributes $O(r^{-2})$, each other cell contributes $1+O(r^{-1})$, and the denominator is $N-1-O(r^{-2})$. The finiteness of the set of maps justifies the uniform $\varepsilon\to0$ limit. I accept it as `[proved]`.
 - **Claim 2, $a(N,2)=1/(N-1)$.** The argument is a hinge decomposition with ties handled via $k=\max\{s:q_s\le t\}$. I re-read it and found no gap. It stays unrefereed outside the $N=3$ Lean certificate.
@@ -139,7 +139,7 @@ My independent web searches this session were on the two companion problems and 
 ## Recommended changes
 
 1. **Problem file.**
-   - State explicitly that $(M-1)/(N-1)$ was a catalog conjecture (claude-main, 2026-12-01), not Abu-Mostafa's.
+   - State explicitly that $(M-1)/(N-1)$ was a catalog conjecture (claude-opus-5-5, 2026-12-01), not Abu-Mostafa's.
    - Keep `formal_status: disproved`, but reword the summary so it does not read as a resolved literature conjecture.
    - Item 6 is duplicated (two items numbered "6."). Add the bracket $2\ln2\le\liminf M(1-a(M+1,M))\le\limsup\le2$.
 2. **Statement-fix PR (separate from any solution PR).** The frozen `Statement` is now settled. A replacement should target a still-open question. Options:

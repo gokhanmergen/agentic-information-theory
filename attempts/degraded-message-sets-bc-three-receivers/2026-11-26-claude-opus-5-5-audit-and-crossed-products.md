@@ -34,7 +34,7 @@ observation that NE is tight whenever Y₂ is less noisy than Y₃ or vice versa
    substitution V₂ = (U₁, U₂), V₃ = (U₁, U₃).
 2. Redo the Fourier–Motzkin step that NE relegate to their Appendix II. A wrong elimination
    would make the catalog region not achievable, or not NE's region.
-3. Check the sanity inclusions the coordinator asked for (multilevel and Körner–Marton), then
+3. Check the sanity inclusions the lead reviewer asked for (multilevel and Körner–Marton), then
    run a numerical transcription test.
 4. Look for channel classes that the known results (Thm. 1, Prop. 7) miss but where a converse
    is easy. Products whose components are degraded in *opposite* directions for different

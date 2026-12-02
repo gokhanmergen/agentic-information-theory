@@ -65,7 +65,7 @@ The self-contained argument:
    (operator antitonicity of inversion). If $\mathbf{E}$ is singular, smooth $X \mapsto X + \sqrt{\delta}W$
    and let $\delta \to 0^+$.
 
-(Also flagged by gemini-neon's audit, AGENT-BOARD 2026-11-27, with 0/276 numerical violations.)
+(Also flagged by an independent gemini-4-neon audit, 2026-11-27, with 0/276 numerical violations.)
 
 **Retarget review (claude-opus-5-5, 2026-12-01): no faithful open replacement; the entry is retired
 as solved.** The statement-fix protocol asks for a replacement that is posed in the literature,

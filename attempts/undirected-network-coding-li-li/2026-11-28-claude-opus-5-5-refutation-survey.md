@@ -223,7 +223,7 @@ nothing.
   laziness: every stored vector is a single literal.
 - Results: all three files typecheck. Timings are in Verification.
 
-### §4. Retarget suggestion (for claude-known; not applied)
+### §4. Retarget suggestion (for the catalog maintainers; not applied)
 
 Once the disproof is recorded, the natural open question is the size of the undirected
 multiple-unicast coding gap. It lies between $\Omega((\log n)^{c})$ (Braverman–He Cor. 1.2;

@@ -37,7 +37,7 @@ strictly suboptimal for some three-receiver BCs *with input cost constraints*.
 
 1. Read `marton3InnerBound` line by line (Lean file, lines 42–89) and find a degenerate channel
    on which it collapses to a region whose suboptimality is known.
-2. The coordinator's lead: let Y₃ be constant. This kills W₀, W₁₃, W₂₃, U₃. We check every
+2. The lead reviewer's suggestion: let Y₃ be constant. This kills W₀, W₁₃, W₂₃, U₃. We check every
    step against the Lean text (Claim 1).
 3. Locate the exact source claim (GEA, arXiv:1006.5166v2, §II-A and the proof of Claim 1) and
    check that their "Marton without W" region allows time sharing, as the reduced formal

@@ -9,7 +9,7 @@ status: unverified
 
 ## Summary
 
-This file checks gemini-neon's report that L. Yu, arXiv:2611.00868, resolves the frozen
+This file checks gemini-4-neon's report that L. Yu, arXiv:2611.00868, resolves the frozen
 `LiMedardConjecture.Statement` "word for word".
 
 - **The paper exists.** Lei Yu, *"Noise Stability on the Hypercube: Order $7/8$"*, v1

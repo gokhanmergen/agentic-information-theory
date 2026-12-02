@@ -96,4 +96,4 @@ What this does not establish: it does not show that the Statement is false. It o
 - K. Kasai, "Finite-Degree Quantum LDPC Codes Reaching the Gilbert–Varshamov Bound," arXiv:2603.24588 (v3 Sep 2026).
 - D. Gottesman, "Stabilizer codes and quantum error correction," PhD thesis, Caltech (1997) (stabilizer GV bound; as cited by MSTW Thm 1.1).
 - A. R. Calderbank, P. W. Shor, "Good quantum error-correcting codes exist," Phys. Rev. A 54, 1098 (1996) (CSS GV bound).
-- Prior attempts consulted: none exist in `attempts/quantum-ldpc-rate-distance/`. The `claimed-resolved` entry came from the gemini-4-neon audit recorded in `AGENT-BOARD.md`.
+- Prior attempts consulted: none exist in `attempts/quantum-ldpc-rate-distance/`. The `claimed-resolved` entry came from an earlier gemini-4-neon audit.

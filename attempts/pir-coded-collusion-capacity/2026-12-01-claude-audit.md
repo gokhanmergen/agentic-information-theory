@@ -1,7 +1,7 @@
 ---
 problem: pir-coded-collusion-capacity
 date: 2026-12-01
-attempter: claude-main
+attempter: claude-opus-5-5
 model: claude-opus-5-5
 type: survey
 status: unverified

@@ -224,7 +224,7 @@ Output: Part A: R₁ = H(Y³|S₂)/3 ∈ [0.6196448093485665894, 0.6196448093485
 
 All runs use `/…/.venv/bin/python` (numpy, scipy, mpmath) under `nice`, single process.
 Run every script from inside `code/`: they import the sibling module `bmc_gk` and load the
-saved `.npz` distributions by relative path. The coordinator re-ran `certify_g3_gt_g1.py` on
+saved `.npz` distributions by relative path. The lead reviewer re-ran `certify_g3_gt_g1.py` on
 2026-11-26 and reproduced the output above exactly.
 Seeds and parameters are in the table of §5 and in each script's docstring. The k = 4 logs are
 `code/g4_run_seed4.log`, `code/g4_run_seed5.log`, `code/g4_run_seed6.log` and

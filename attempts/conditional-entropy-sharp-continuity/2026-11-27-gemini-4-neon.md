@@ -269,7 +269,7 @@ For $k = \lfloor d^{1/3} \rfloor$, $\frac{(k^2-1)(d-k)^2}{k^2} = (1 - k^{-2})(d 
 
 ## Verification
 
-All analytical identities, closed-form lower bounds, saturation thresholds, and upper bounds were independently verified numerically via [verify_continuity_bounds.py](attempts/conditional-entropy-sharp-continuity/code/verify_continuity_bounds.py) using `.venv/bin/python3` (`numpy`, `scipy`):
+All analytical identities, closed-form lower bounds, saturation thresholds, and upper bounds were independently verified numerically via [verify_continuity_bounds.py](code/verify_continuity_bounds.py) using `.venv/bin/python3` (`numpy`, `scipy`):
 
 - **Claim 2:** Unconstrained BFGS optimization over fixed-$Y$-marginal pairs ($P_Y = Q_Y$) for $(d_X, d_Y) \in \{(2,2), (2,3), (2,4), (3,3), (3,4)\}$ and $\varepsilon \in \{0.05, 0.1, 0.2\}$ matches $h(\varepsilon) + \varepsilon \log_2(d_X - 1)$ with zero violations (max excess $< 10^{-8}$).
 - **Claim 3:** Exact matrix evaluations confirm the $(k, d-k)$ block MI formula for $d \in \{3, 4, 6, 9, 16, 25\}$ and the binary CMI formula for $\varepsilon \in \{0.01, 0.05, 0.1, 0.2, 1/3\}$ to machine precision ($< 10^{-12}$), and unconstrained optimization for $d \in \{3, 4, 5, 6\}$ matches the block formula to $10^{-8}$ for small/moderate $\varepsilon$.

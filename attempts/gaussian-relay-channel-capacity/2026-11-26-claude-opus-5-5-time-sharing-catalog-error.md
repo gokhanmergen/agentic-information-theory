@@ -65,7 +65,7 @@ R_CF := C(s₁₃ + s₁₂s₂₃/(1+s₁₂+s₁₃+s₂₃)). C_Gauss is `gau
 3. **[proved]**, modulo the Gaussian CF achievability theorem (EMZ eq. (7); Cover–El Gamal 1979
    Thm 6 extended to AWGN). At (g₁₂,g₁₃,g₂₃,P₁,P₂) = (1,1,1,10⁻³,10⁻¹):
    C_Gauss ≥ (1/200)log₂(333/280) ≈ 0.00125048 > ½log₂(551601/551000) ≈ 0.00078638 = R_hyb.
-   At the coordinator's point (1,1,3,1/20,1/20) with λ = 3/10:
+   At the lead reviewer's point (1,1,3,1/20,1/20) with λ = 3/10:
    C_Gauss ≥ (3/20)log₂(64/51) ≈ 0.0491362 > ½log₂(33/31) ≈ 0.0450989 = R_hyb.
    **Hence `¬ Statement`.**
 4. **[proved]**, with the same dependence. For all gains with 0 < g₁₂² ≤ g₁₃² and g₂₃ ≠ 0, and

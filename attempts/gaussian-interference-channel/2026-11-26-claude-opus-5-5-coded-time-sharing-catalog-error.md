@@ -387,7 +387,7 @@ corrected.
 outward-rounded code, so the status is now `verified`. The rigorous upper-bound certificate
 is committed as `code/reviewer_bnb_rigorous.py` (run `python reviewer_bnb_rigorous.py 0.003`:
 88,659,404 boxes, about 17 s, prints "Lean-region sum rate <= C(200) + DELTA <= 3.82852584559").
-The coordinator re-ran it and re-read its soundness argument (weak-duality forms, disjoint
+The lead reviewer re-ran it and re-read its soundness argument (weak-duality forms, disjoint
 numerator/denominator coordinates, `nextafter` rounding, the e^t lower bound by squarings, and
 the tail s ≥ SMAX ≥ 401, where L − 2C(s/2) is nondecreasing). My other scripts and logs are
 in `code/review/` (except the 3000-start Nelder–Mead run, which was not kept); the method is

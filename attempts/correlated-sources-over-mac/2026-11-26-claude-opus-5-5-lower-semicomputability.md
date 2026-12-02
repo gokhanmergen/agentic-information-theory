@@ -364,7 +364,7 @@ Two other things check out:
 **(c) Code.** `code/certificate_demo.py` **crashes as committed** under mpmath 1.3.0
 (Python 3.14), with `TypeError: cannot create mpf from Fraction(0, 1)` in `h2`. With a
 one-line patch (`x = mp.mpf(x.numerator)/x.denominator if isinstance(x, F) else mp.mpf(x)`),
-its output matches the Verification block above. The coordinator applied this patch to
+its output matches the Verification block above. The lead reviewer applied this patch to
 `code/certificate_demo.py` in the review commit and re-ran it (output: certificate
 rho* > 0.8248915, cut-set rho* <= 0.94271591).
 

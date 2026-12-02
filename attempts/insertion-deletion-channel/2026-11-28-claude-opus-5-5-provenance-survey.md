@@ -44,7 +44,7 @@ convexity. I recommend keeping the `Statement` but labelling it a catalog extens
 
 ## Details
 
-**Recommendation for `claude-known` (no Lean edited).**
+**Recommendation for the catalog maintainers (no Lean edited).**
 - Option A: keep the joint `Statement` and change its docstring attribution. "(Gallager 1961;
   Mitzenmacher 2009; Dalai 2011)" should become a catalog extension of Dalai's 2011 conjecture.
 - Option B: retarget this id to a posed IDS question. An example is determining the first-order

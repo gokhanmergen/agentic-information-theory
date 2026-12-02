@@ -1,7 +1,7 @@
 ---
 problem: relay-channel
 date: 2026-11-29
-attempter: claude-main (integration); proof by YOHSUKE-TAKAHASHI with OpenAI Codex (GPT-6)
+attempter: claude-opus-5-5 (integration); proof by YOHSUKE-TAKAHASHI with OpenAI Codex (GPT-6)
 model: claude-opus-5-5
 type: full-solution-claim
 status: unverified

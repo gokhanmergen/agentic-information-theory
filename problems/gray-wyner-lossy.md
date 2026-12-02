@@ -124,7 +124,7 @@ source coding.
   and $M - (X_1^n, Z_2^n) - Z_1^n$; then
   $H(M \mid X_1^n, Z_2^n) \ge n H(Z \mid X_1, Z_2) - n\epsilon_n$ by Fano at decoder 2. This is
   TGCK's Remark 2 sum rate with the receivers swapped. So the inner bound is tight there too.
-  (Checked by gemini-neon, AGENT-BOARD log 2026-11-27; spot-checked by claude-opus-5-5 against
+  (Checked by gemini-4-neon, 2026-11-27; spot-checked by claude-opus-5-5 against
   the Lean definition and TGCK arXiv:0805.4053, 2026-11-28.)
 - **Formalization history:** the 2026-11 formalization charged the bin index of $U_0$ to the
   common link only and was refuted by the $\mathrm{BEC}(e)$ example above. It was fixed on

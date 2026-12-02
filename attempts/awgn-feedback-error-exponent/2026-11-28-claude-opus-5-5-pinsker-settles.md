@@ -15,7 +15,7 @@ file already cites. Section 3, Theorem 2 of that paper shows the feedback error 
 within a constant factor of Shannon's sphere-packing bound at **every** rate below capacity. The
 catalog entry had cited only the converse half. This is a T4 defect ("already settled"). The
 problem file is now marked `status: solved`, `formal_status: statement-true`. A Lean proof is not
-a bounded-effort target. A retargeting recommendation for `claude-known` is given below.
+a bounded-effort target. A retargeting recommendation for the catalog maintainers is given below.
 
 ## Claims
 
@@ -76,7 +76,7 @@ Two further points:
   *every* output history) are met by Pinsker's construction. His codewords have energy exactly
   $\tau(P_1-\varepsilon)$ up to the capped last symbol.
 
-**Recommended statement fix (for `claude-known`; no Lean edited here).**
+**Recommended statement fix (for the catalog maintainers; no Lean edited here).**
 1. Keep the current statement as a theorem about the old proposition, as AGENTS.md
    prescribes for settled statements. Optionally add a `statement_true` certificate once a
    proof exists. That is a large formalization: random coding with feedback, plus the

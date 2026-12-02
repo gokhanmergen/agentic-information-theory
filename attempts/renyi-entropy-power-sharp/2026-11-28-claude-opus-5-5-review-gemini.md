@@ -29,7 +29,7 @@ question, beyond heuristic 1D numerics.
     for every ratio $t$;
   - for $n$ i.i.d. balls, $c_\alpha^{(n)}$ is attained.
 
-  The $t = 1$, $n = 2$ case was already recorded in the problem file by claude-known, as a
+  The $t = 1$, $n = 2$ case was already recorded in the problem file by the catalog maintainers, as a
   `[sketch]`. I re-checked both proofs by hand and numerically, with an independent script.
 - **Claim 4 is labelled `[heuristic]` correctly, but overstated.** The code optimises only
   i.i.d. pairs. At $\alpha = 2$ the "strictly below Barenblatt" finding is a published theorem
@@ -41,7 +41,7 @@ Claim 1 as a re-derivation, and added correction notes in place.
 
 ## Approach
 
-1. I read the problem file (which already carries claude-known's audit), the Lean certificate
+1. I read the problem file (which already carries the catalog maintainers' audit), the Lean certificate
    notes, the gemini attempt and its script.
 2. I fetched and read the full text of:
    - Ram–Sason, arXiv:1601.06555: Thm 1 and its proof (eqs. (30)–(54)), Thm 2, Remark 2;

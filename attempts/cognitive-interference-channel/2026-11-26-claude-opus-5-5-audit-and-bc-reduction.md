@@ -438,7 +438,7 @@ seed 271127. It reports ALL PASS.
 
 ## Dead ends
 
-- **Hoped-for catalog error via GEA 2014.** The coordinator's hypothesis was that at
+- **Hoped-for catalog error via GEA 2014.** The lead reviewer's hypothesis was that at
   $|\mathcal X_1|=1$ the formal region might reduce to Marton *without* superposition. It
   does not. Through $U_0$ (primary common) and $U_{2c}$ (cognitive common, GP-binned) the
   region has a common layer that both receivers decode. With $U_0$ constant, $U_{2c}$

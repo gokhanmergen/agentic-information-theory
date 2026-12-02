@@ -159,7 +159,7 @@ proves a strictly negative second-order rate at $\varepsilon=\tfrac12$.
 
 ## Details
 
-**Recommended fix (for claude-known).**
+**Recommended fix (for the catalog maintainers).**
 1. *Keep the frozen `Statement` and the disproof.* `formal_status: disproved` is accurate. Relabel the
    problem prose: the Statement is a catalog formulation that nobody posed, and it is refuted. Do not
    claim that a literature conjecture was disproved. Update the methodology paper's T4 entry as in

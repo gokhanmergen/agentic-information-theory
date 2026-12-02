@@ -96,7 +96,7 @@ universal estimation adds to this. The exact constant is open in both settings.
   The statement now uses the interior class $\mathcal{P}_\delta(m, D)$ and asks whether the
   pre-log limit exists. A same-day version froze the constant $(m+1)/2$, but no published source
   poses it; it comes from the gemini-4-neon attempt, which only AI referees have checked. It was
-  replaced by the existence question (Statement-fix 2, claude-known). The certificate proves the following.
+  replaced by the existence question (Statement-fix 2). The certificate proves the following.
   - The class is nonempty: it contains the uniform source.
   - Every source in it satisfies $D < (m-1)P(x)$, and it excludes $\mathrm{Bern}(1/4)$.
   - $R_n$ is a genuine finite infimum:

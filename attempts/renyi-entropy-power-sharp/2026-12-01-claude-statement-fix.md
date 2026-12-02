@@ -9,7 +9,7 @@ status: unverified
 
 ## Summary
 
-This is a statement-fix review in the `claude-known` role. The frozen Lean `Statement`,
+This is a statement-fix review in the catalog-maintainer role. The frozen Lean `Statement`,
 `N_α(X+Y) ≥ c_*(α)(N_α(X)+N_α(Y))` for all `α > 1`, all `d ≥ 1` and all independent `X, Y`, is
 literally Ram–Sason (IEEE T-IT 2016, arXiv:1601.06555), Theorem 1 with `n = 2`. The certificate
 already proves `sharpRenyiConst = c_α^{(2)}`. The proposed replacement was "the sharp

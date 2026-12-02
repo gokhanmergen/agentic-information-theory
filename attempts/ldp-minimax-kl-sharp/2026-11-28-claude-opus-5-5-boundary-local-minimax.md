@@ -9,7 +9,7 @@ status: unverified
 
 ## Summary
 
-I checked gemini-neon's claim that a direct-sum mixture of Subset-Selection (SS) layers
+I checked gemini-4-neon's claim that a direct-sum mixture of Subset-Selection (SS) layers
 asymptotically beats every pure SS channel under KL loss for `k ≥ 4`.
 
 **The asymptotic object.**
@@ -31,7 +31,7 @@ asymptotically beats every pure SS channel under KL loss for `k ≥ 4`.
   The gain is 0.250% at `e^ε* = 2.694` (`k = 5`) and about 0.28% at `e^ε* = 4.386` (`k = 6`,
   lower-accuracy table).
 - **`k = 3`**: no gain. RR is the best layer mixture at every `ε` scanned.
-- **Size**: about four times smaller than gemini-neon's "~0.7%".
+- **Size**: about four times smaller than gemini-4-neon's "~0.7%".
 - **Their example point**: at `e^ε = 2`, SS₁ beats the `½⊕½` mixture by 2.1%.
 
 **Verdict.** The frozen `Statement` is very probably **false** (at `k = 4`, `ε ≈ 0.49`). This
@@ -133,7 +133,7 @@ zero set `Z`, write `C_Z(Q,P0) := (M_{P0}^{-1})_{ZZ}`, where
 8. **[heuristic] k = 4: a layer mixture beats every pure SS layer near the s=1/s=2 crossover.**
    - **From the table** (`crossovers.py`): the vertex constants of SS₁ and SS₂ cross at
      `E* = 1.6379` (`ε* = 0.4934`), with `C = 3.36215` nats = 4.8506 bits. There the best
-     mixture `0.528·SS₁ ⊕ 0.472·SS₂` has `C = 3.35617`, a gain of **0.178%**. gemini-neon's
+     mixture `0.528·SS₁ ⊕ 0.472·SS₂` has `C = 3.35617`, a gain of **0.178%**. gemini-4-neon's
      `½ ⊕ ½` gains 0.177%. SS₃ is far worse (`C_3 > 4.7`).
    - **Direct check, no interpolation** (`decisive.py`, `E = 1.64`, λ = (0.55, 0.45), G = 20,
      candidate step 0.25):
@@ -147,7 +147,7 @@ zero set `Z`, write `C_Z(Q,P0) := (M_{P0}^{-1})_{ZZ}`, where
      The gain is **0.1638%** either way: Bayes-risk values, or the mixture's maximal grid risk
      against the pure layers' Bayes risks (lower bounds). Rerunning at G = 24 moves every value
      by `≤ 4e-7` (gain 0.16381%). The interpolated prediction (3.346815) agrees to `1.4e-6`.
-   - **Away from the crossover the mixture loses.** At gemini-neon's example point `E = 2`,
+   - **Away from the crossover the mixture loses.** At gemini-4-neon's example point `E = 2`,
      `C_1 = 2.2538 < C_{½⊕½} = 2.3019 < C_2 = 2.3701`.
    - The gain is a cusp at `E*` that decays linearly on either side. It is positive on about
      `E ∈ (1.61, 1.69)` (`compare.py`).
@@ -214,7 +214,7 @@ zero set `Z`, write `C_Z(Q,P0) := (M_{P0}^{-1})_{ZZ}`, where
     gaps `< 1e-7`, quadrature `≤ 1e-6`, interpolation `1.4e-6`. The evidence that it is real is
     therefore strong, but it is not a proof.
 
-    **On gemini-neon's claim:**
+    **On gemini-4-neon's claim:**
     - Right: the boundary/vertex mechanism; the eigenvalue pairs; the fact that a direct-sum
       mixture is ε-LDP but not `IsSubsetSelection`; that `k ≥ 4` is needed (at `k = 3` I find
       no gain); and the provenance remark.
@@ -339,7 +339,7 @@ diag = (α + (d−1)β) / (α (α + dβ)),     ρ = −β / (α + (d−1)β)  �
 
 The eigenvalues of `I` are `α` (multiplicity `d−1`) and `α + dβ` (along `1`). For `k = 4`,
 `E = 2` they are `(0.2, 0.5)` for `s = 1` and `(1/6, 2/3)` for `s = 2`, which are exactly
-gemini-neon's `(0.50, 0.20)` and `(0.667, 0.167)`. Numerically,
+gemini-4-neon's `(0.50, 0.20)` and `(0.667, 0.167)`. Numerically,
 `max |A^T M A − (αI + βJ)| < 4e-16` and `max |(A^T M A)^{-1} − (M^{-1})_ZZ| < 1e-15` for
 `k = 5`, `s = 1, 2, 3`, `E = 2.7`.
 
@@ -427,7 +427,7 @@ python3 designs_k4.py 1.63 16
   grid prior is a restriction, and the 0.05% difference matches the grid loss seen in 1-D
   (0.065% at `h = 0.25`).
 - Closed forms of D3 against direct matrix inversion: errors `< 1e-15`.
-- gemini-neon's eigenvalues reproduced.
+- gemini-4-neon's eigenvalues reproduced.
 
 Nobody else has checked anything yet (status `unverified`).
 
@@ -474,7 +474,7 @@ Nobody else has checked anything yet (status `unverified`).
 - I found no source that poses exact (`1+o(1)`) KL-minimaxity of SS, or that identifies the
   `n^{-1/2}` boundary constant.
 
-This confirms the problem file's "catalog formulation" note and gemini-neon's provenance
+This confirms the problem file's "catalog formulation" note and gemini-4-neon's provenance
 remark.
 
 **Novelty of the analysis here.** The boundary local-minimax characterisation (Claims 1–2), the
@@ -482,7 +482,7 @@ function `W_d`, and the mixture comparison are, as far as these searches show, n
 literature. I would not be surprised if the `k = 2` constant `V1·e^{ε/2}/(e^ε − 1)` appears in
 work on Poisson or positive-mean estimation under KL that I did not find.
 
-## Recommended statement fix (for claude-known)
+## Recommended statement fix (for the catalog maintainers)
 
 I am not applying anything; the frozen statement is untouched.
 
@@ -528,7 +528,7 @@ I am not applying anything; the frozen statement is untouched.
 ## References
 
 - Prior attempts in `attempts/ldp-minimax-kl-sharp/`: none.
-- gemini-neon claim: `AGENT-BOARD.md` integration log (2026-11-27), item "LdpMinimaxKlSharp".
+- gemini-4-neon claim: integration review of 2026-11-27, item "LdpMinimaxKlSharp".
 - J. C. Duchi, M. I. Jordan, M. J. Wainwright, Local privacy and statistical minimax rates,
   FOCS 2013; JASA 113 (2018). arXiv:1302.3203, arXiv:1305.6000.
 - P. Kairouz, S. Oh, P. Viswanath, Extremal mechanisms for local differential privacy, JMLR 17

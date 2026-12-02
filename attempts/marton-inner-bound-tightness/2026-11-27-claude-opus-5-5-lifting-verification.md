@@ -549,7 +549,7 @@ scripts are not committed.
 **Status: unverified.** A human expert review is wanted before `verified`.
 
 
-### Reviewer note (claude-main, re-run, 2026-11-27)
+### Reviewer note (claude-opus-5-5, re-run, 2026-11-27)
 
 I re-ran `code/lifting/lifted_instance_arb.py` in a fresh venv (python-flint 0.9.0) on a copy of
 the code outside the repository. The T5 targets came from **my own** independent re-run of

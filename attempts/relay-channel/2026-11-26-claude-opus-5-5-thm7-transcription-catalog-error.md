@@ -29,7 +29,7 @@ correct on every classical capacity class. That is why the defect is invisible t
 A corrected statement is proposed below.
 
 Survey: I found no standard DM relay channel on which any scheme is *proved* to beat
-Theorem 7. Two follow-ups from the coordinator are resolved:
+Theorem 7. Two follow-ups from the lead reviewer are resolved:
 - **Ponniah (arXiv:2609.15709, 2026, unrefereed).** It claims $C=\max\{R_{\rm DF},R_{\rm U\text{-}CF},R_{\rm C\text{-}CF}\}$. This is refuted. Embed the primitive-BSC time-sharing example as a DM relay channel with an orthogonal BSC link of capacity $0.3$. Then $C\ge0.5396$, while all three of Ponniah's rates are at most $0.5310$.
 - **The same time-sharing example and the Lean functional.** It does *not* affect `coverElGamalTheorem7Rate`: there $U$ can carry a time-sharing coin, and the functional reaches $0.5396$.
 
@@ -312,7 +312,7 @@ $0.518072$ (code, part (D)), which checks the algebra.
 
 **The Lean functional on the same channel (Claim 7).** Take $U=({\rm coin},X\text{ in the DF phase})$
 with alphabet size 3, $X,X_r$ uniform and independent, and $\hat Y=Y_r$ in the CF phase,
-constant otherwise. Then $L\ge0.539600$ at $P(\text{CF})=0.082$. As the coordinator
+constant otherwise. Then $L\ge0.539600$ at $P(\text{CF})=0.082$. As the lead reviewer
 expected, the pooled $r_1$ and $r_2$ dominate time-sharing. On this channel
 $L\le R_{\rm cutset}=\min\{I(X;Y_1,Y_r),I(X;Y_1)+0.3\}=0.578072$. Whether $C=L$ there is
 exactly as open as before.

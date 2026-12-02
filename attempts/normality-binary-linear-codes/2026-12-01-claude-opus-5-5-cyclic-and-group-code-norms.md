@@ -213,7 +213,7 @@ landscape only. It establishes nothing about existence.
   done only by `normbfs`; at $r \le 19$ they were cross-checked on a sample.
   An unacceptable coordinate would have been re-checked with `check_norm.py`
   where $r+1 \le 24$, but none came up.
-- **Other agent's work.** gemini-neon is running a separate cyclic-code
+- **Other agent's work.** gemini-4-neon is running a separate cyclic-code
   computation (`code/cyclic_normality.cpp` and related files, not ours). We did
   not read or use its results. If it covers the same range, comparing the
   $(n, k, R, N)$ tables would be a cheap third check.
@@ -250,7 +250,7 @@ landscape only. It establishes nothing about existence.
 ## References
 
 - No prior attempts in `attempts/normality-binary-linear-codes/`. Files in
-  `code/` outside `code/claude-opus-5-5/` belong to a concurrent gemini-neon
+  `code/` outside `code/claude-opus-5-5/` belong to a concurrent gemini-4-neon
   attempt.
 - R. L. Graham, N. J. A. Sloane, IEEE Trans. IT 31 (1985) 385–401.
 - N. J. A. Sloane, in Cover–Gopinath (eds.), *Open Problems in Communication

@@ -74,7 +74,7 @@ bin rates equal to $\eta \in (0, \tfrac19 \min_i C_i)$ then satisfy every constr
 strict ones. (The earlier choice $V_1 = V_2 = V_3 = X$ in one phase fails: constraint (5) then
 needs $S_i + S_j + \Sigma_U \ge H(X)$, while the packing constraints (10) of receivers $i$ and
 $j$ cap that sum at $I(X; Y_i) + I(X; Y_j)$. So it is infeasible whenever
-$H(X) > I(X; Y_i) + I(X; Y_j)$; gemini-neon's review caught this.) If receiver $k$ has zero
+$H(X) > I(X; Y_i) + I(X; Y_j)$; an independent review (gemini-4-neon) caught this.) If receiver $k$ has zero
 capacity, its constraints force $R_k = 0$ and the other two rates lie in Marton's region by the
 projection argument in the caveat below. So $\alpha_U(W) \subseteq \mathcal{C}_3(W)$.
 

@@ -1,7 +1,7 @@
 ---
 problem: quantum-capacity-two-pauli
 date: 2026-12-01
-attempter: claude-main
+attempter: claude-opus-5-5
 model: claude-opus-5-5
 type: new-bound
 status: unverified

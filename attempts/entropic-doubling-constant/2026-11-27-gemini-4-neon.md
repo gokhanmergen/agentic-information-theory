@@ -278,9 +278,9 @@ All experiments were performed with reproducible scripts in `attempts/entropic-d
 
 All numerical and symbolic checks were executed with `.venv/bin/python3` (Python 3.14.3, NumPy 2.5.1, SciPy 1.18.0) using scripts in `attempts/entropic-doubling-constant/code/`:
 
-1. **[verify_bound_B.py](attempts/entropic-doubling-constant/code/verify_bound_B.py):** Independently tested every exact identity (Eqs. (1)–(3) plus the conditional entropy formulas) and every Bound B and BSG inequality on 200 random tuples $(X_1, X_2, X^0, Y^0)$ on $\mathbb{F}_2^2$ and 60 random tuples on $\mathbb{F}_2^3$. Maximum equality error: $1.78 \times 10^{-15}$ ($n=2$) and $2.67 \times 10^{-15}$ ($n=3$); maximum inequality violation: $-3.04 \times 10^{-5} < 0$ (zero violations).
-2. **[verify_exact_proof.py](attempts/entropic-doubling-constant/code/verify_exact_proof.py):** Verified the exact algebraic multipliers $c_P = (1 - 4\eta + \eta^2)/(1 - \eta) > 0$, $c_Q = 2/(1 - \eta) > 0$, and the exact cancellation $(c_P + c_Q) \cdot 2\eta + 2\eta + \eta^2 = 8\eta - \eta^2$ to machine precision.
-3. **[two_var_descent_lp.py](attempts/entropic-doubling-constant/code/two_var_descent_lp.py):** Verified via `scipy.optimize.linprog` (HiGHS) that:
+1. **[verify_bound_B.py](code/verify_bound_B.py):** Independently tested every exact identity (Eqs. (1)–(3) plus the conditional entropy formulas) and every Bound B and BSG inequality on 200 random tuples $(X_1, X_2, X^0, Y^0)$ on $\mathbb{F}_2^2$ and 60 random tuples on $\mathbb{F}_2^3$. Maximum equality error: $1.78 \times 10^{-15}$ ($n=2$) and $2.67 \times 10^{-15}$ ($n=3$); maximum inequality violation: $-3.04 \times 10^{-5} < 0$ (zero violations).
+2. **[verify_exact_proof.py](code/verify_exact_proof.py):** Verified the exact algebraic multipliers $c_P = (1 - 4\eta + \eta^2)/(1 - \eta) > 0$, $c_Q = 2/(1 - \eta) > 0$, and the exact cancellation $(c_P + c_Q) \cdot 2\eta + 2\eta + \eta^2 = 8\eta - \eta^2$ to machine precision.
+3. **[two_var_descent_lp.py](code/two_var_descent_lp.py):** Verified via `scipy.optimize.linprog` (HiGHS) that:
    - Without Bound B: $\eta^* = \sqrt{17} - 4 \approx 0.12310562$, recovering GGMT's exact $C' = 6 + \sqrt{17} \approx 10.12310563$.
    - With Bound B: $\eta^* = 4 - \sqrt{15} \approx 0.12701665$, certifying $C' = 6 + \sqrt{15} \approx 9.87298335$ and $C_* \le 3 + \frac{\sqrt{15}}{2} \approx 4.93649167$.
 4. **High-precision arithmetic (50-digit `decimal`):** Certified
@@ -289,7 +289,7 @@ All numerical and symbolic checks were executed with `.venv/bin/python3` (Python
    - $C_{\mathrm{Bern}} = 1.170758780837814429964453645617289\dots$,
    - $6 + \sqrt{15} = 9.872983346207416885179265399782399\dots$,
    - $3 + \frac{\sqrt{15}}{2} = 4.936491673103708442589632699891199\dots$.
-5. **[explore_families.py](attempts/entropic-doubling-constant/code/explore_families.py), [vectorized_search.py](attempts/entropic-doubling-constant/code/vectorized_search.py), [attack_cbern.py](attempts/entropic-doubling-constant/code/attack_cbern.py), [shannon_lp_delta.py](attempts/entropic-doubling-constant/code/shannon_lp_delta.py), [test_delta_hard.py](attempts/entropic-doubling-constant/code/test_delta_hard.py), [test_improvements.py](attempts/entropic-doubling-constant/code/test_improvements.py):** All ran cleanly and reproduced the numerical results reported above.
+5. **[explore_families.py](code/explore_families.py), [vectorized_search.py](code/vectorized_search.py), [attack_cbern.py](code/attack_cbern.py), [shannon_lp_delta.py](code/shannon_lp_delta.py), [test_delta_hard.py](code/test_delta_hard.py), [test_improvements.py](code/test_improvements.py):** All ran cleanly and reproduced the numerical results reported above.
 
 ## Dead ends
 
