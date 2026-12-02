@@ -1,0 +1,10 @@
+tetracode    n= 4 M=  9 3/2-chan     log2M= 3.1699 RHS=  3.3399 single-letter sum=  2.3399 sum H(p_i)-n= 2.3399 n*log2(3/2)= 2.3399 OK
+tetracode    n= 4 M=  9 W_rho=0.100  log2M= 3.1699 RHS=  5.2060 single-letter sum=  4.5369 sum H(p_i)-n= 2.3399 n*log2(3/2)= 2.3399 OK
+tetracode    n= 4 M=  9 W_rho=0.300  log2M= 3.1699 RHS=  3.7887 single-letter sum=  3.1404 sum H(p_i)-n= 2.3399 n*log2(3/2)= 2.3399 OK
+tetracode    n= 4 M=  9 W_rho=0.500  log2M= 3.1699 RHS=  3.6714 single-letter sum=  2.7173 sum H(p_i)-n= 2.3399 n*log2(3/2)= 2.3399 OK
+tetracode    n= 4 M=  9 W_rho=0.667  log2M= 3.1699 RHS=  3.6667 single-letter sum=  2.6667 sum H(p_i)-n= 2.3399 n*log2(3/2)= 2.3399 OK
+T10_30.txt   n=10 M= 30 3/2-chan     log2M= 4.9069 RHS=  6.8329 single-letter sum=  5.8329 sum H(p_i)-n= 5.7811 n*log2(3/2)= 5.8496 OK
+T10_30.txt   n=10 M= 30 W_rho=0.100  log2M= 4.9069 RHS= 11.1490 single-letter sum= 11.2876 sum H(p_i)-n= 5.7811 n*log2(3/2)= 5.8496 OK
+T10_30.txt   n=10 M= 30 W_rho=0.300  log2M= 4.9069 RHS=  6.8102 single-letter sum=  7.8033 sum H(p_i)-n= 5.7811 n*log2(3/2)= 5.8496 OK
+T10_30.txt   n=10 M= 30 W_rho=0.500  log2M= 4.9069 RHS=  7.3552 single-letter sum=  6.7332 sum H(p_i)-n= 5.7811 n*log2(3/2)= 5.8496 OK
+T10_30.txt   n=10 M= 30 W_rho=0.667  log2M= 4.9069 RHS=  7.5995 single-letter sum=  6.5995 sum H(p_i)-n= 5.7811 n*log2(3/2)= 5.8496 OK

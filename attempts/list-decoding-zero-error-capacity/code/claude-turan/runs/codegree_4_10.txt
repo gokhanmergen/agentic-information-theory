@@ -1,0 +1,53 @@
+n= 4 Q01                          v=    16 e=         560 D1=      105 D2=    14 irreg=  3.000 tau*=4.000e-01 tau*v=     6.40 tau*v/1.5^n=  1.264 D2/v= 0.875
+n= 4 Q01 u Q12                    v=    31 e=        1870 D1=      260 D2=    21 irreg=  4.310 tau*=3.481e-01 tau*v=    10.79 tau*v/1.5^n=  2.132 D2/v= 0.677
+n= 4 Q01 u Q12 u Q02              v=    45 e=        4836 D1=      360 D2=    28 irreg=  3.350 tau*=2.605e-01 tau*v=    11.72 tau*v/1.5^n=  2.316 D2/v= 0.622
+n= 4 4 random 2-subcubes          v=    47 e=        6170 D1=      506 D2=    37 irreg=  3.854 tau*=2.818e-01 tau*v=    13.25 tau*v/1.5^n=  2.617 D2/v= 0.787
+n= 4 Hamming ball r=1             v=     9 e=          56 D1=       24 D2=     6 irreg=  3.857 tau*=9.643e-01 tau*v=     8.68 tau*v/1.5^n=  1.714 D2/v= 0.667
+n= 4 random |B|=1.5^n             v=     5 e=           2 D1=        2 D2=     2 irreg=  5.000 tau*=5.000e+00 tau*v=    25.00 tau*v/1.5^n=  4.938 D2/v= 0.400
+n= 4 random |B|=2^n               v=    16 e=         181 D1=       44 D2=    11 irreg=  3.890 tau*=9.724e-01 tau*v=    15.56 tau*v/1.5^n=  3.073 D2/v= 0.688
+n= 4 full [3]^n                   v=    81 e=       29160 D1=     1080 D2=    52 irreg=  3.000 tau*=1.444e-01 tau*v=    11.70 tau*v/1.5^n=  2.311 D2/v= 0.642
+n= 5 Q01                          v=    32 e=        4960 D1=      465 D2=    30 irreg=  3.000 tau*=1.935e-01 tau*v=     6.19 tau*v/1.5^n=  0.816 D2/v= 0.938
+n= 5 Q01 u Q12                    v=    63 e=       15500 D1=     1110 D2=    45 irreg=  4.512 tau*=1.829e-01 tau*v=    11.52 tau*v/1.5^n=  1.517 D2/v= 0.714
+n= 5 Q01 u Q12 u Q02              v=    93 e=       38130 D1=     1470 D2=    60 irreg=  3.585 tau*=1.463e-01 tau*v=    13.61 tau*v/1.5^n=  1.792 D2/v= 0.645
+n= 5 4 random 2-subcubes          v=   111 e=       69786 D1=     2282 D2=    93 irreg=  3.630 tau*=1.479e-01 tau*v=    16.42 tau*v/1.5^n=  2.162 D2/v= 0.838
+n= 5 Hamming ball r=1             v=    11 e=         120 D1=       40 D2=     8 irreg=  3.667 tau*=7.333e-01 tau*v=     8.07 tau*v/1.5^n=  1.062 D2/v= 0.727
+n= 5 random |B|=1.5^n             v=     8 e=          15 D1=        8 D2=     5 irreg=  4.267 tau*=2.667e+00 tau*v=    21.33 tau*v/1.5^n=  2.809 D2/v= 0.625
+n= 5 random |B|=2^n               v=    32 e=        1289 D1=      149 D2=    20 irreg=  3.699 tau*=4.965e-01 tau*v=    15.89 tau*v/1.5^n=  2.092 D2/v= 0.625
+n= 5 full [3]^n                   v=   243 e=      651240 D1=     8040 D2=   160 irreg=  3.000 tau*=5.970e-02 tau*v=    14.51 tau*v/1.5^n=  1.910 D2/v= 0.658
+n= 6 Q01                          v=    64 e=       41664 D1=     1953 D2=    62 irreg=  3.000 tau*=9.524e-02 tau*v=     6.10 tau*v/1.5^n=  0.535 D2/v= 0.969
+n= 6 Q01 u Q12                    v=   127 e=      121254 D1=     4508 D2=    93 irreg=  4.722 tau*=9.741e-02 tau*v=    12.37 tau*v/1.5^n=  1.086 D2/v= 0.732
+n= 6 Q01 u Q12 u Q02              v=   189 e=      281436 D1=     5712 D2=   124 irreg=  3.836 tau*=8.327e-02 tau*v=    15.74 tau*v/1.5^n=  1.382 D2/v= 0.656
+n= 6 4 random 2-subcubes          v=   218 e=      565488 D1=     9896 D2=   216 irreg=  3.815 tau*=8.327e-02 tau*v=    18.15 tau*v/1.5^n=  1.594 D2/v= 0.991
+n= 6 Hamming ball r=1             v=    13 e=         220 D1=       60 D2=    10 irreg=  3.545 tau*=5.909e-01 tau*v=     7.68 tau*v/1.5^n=  0.674 D2/v= 0.769
+n= 6 random |B|=1.5^n             v=    11 e=          32 D1=       14 D2=     6 irreg=  4.812 tau*=2.062e+00 tau*v=    22.69 tau*v/1.5^n=  1.992 D2/v= 0.545
+n= 6 random |B|=2^n               v=    64 e=        8881 D1=      538 D2=    47 irreg=  3.877 tau*=3.387e-01 tau*v=    21.68 tau*v/1.5^n=  1.903 D2/v= 0.734
+n= 6 full [3]^n                   v=   729 e=    14028876 D1=    57732 D2=   484 irreg=  3.000 tau*=2.515e-02 tau*v=    18.33 tau*v/1.5^n=  1.610 D2/v= 0.664
+n= 7 Q01                          v=   128 e=      341376 D1=     8001 D2=   126 irreg=  3.000 tau*=4.724e-02 tau*v=     6.05 tau*v/1.5^n=  0.354 D2/v= 0.984
+n= 7 Q01 u Q12                    v=   255 e=      928116 D1=    17934 D2=   189 irreg=  4.927 tau*=5.193e-02 tau*v=    13.24 tau*v/1.5^n=  0.775 D2/v= 0.741
+n= 7 Q01 u Q12 u Q02              v=   381 e=     2027802 D1=    21798 D2=   252 irreg=  4.096 tau*=4.735e-02 tau*v=    18.04 tau*v/1.5^n=  1.056 D2/v= 0.661
+n= 7 4 random 2-subcubes          v=   474 e=     4454648 D1=    41188 D2=   408 irreg=  4.383 tau*=4.341e-02 tau*v=    20.58 tau*v/1.5^n=  1.204 D2/v= 0.861
+n= 7 Hamming ball r=1             v=    15 e=         364 D1=       84 D2=    12 irreg=  3.462 tau*=4.945e-01 tau*v=     7.42 tau*v/1.5^n=  0.434 D2/v= 0.800
+n= 7 random |B|=1.5^n             v=    17 e=         115 D1=       32 D2=    11 irreg=  4.730 tau*=1.626e+00 tau*v=    27.64 tau*v/1.5^n=  1.618 D2/v= 0.647
+n= 7 random |B|=2^n               v=   128 e=       57958 D1=     1623 D2=    90 irreg=  3.584 tau*=1.988e-01 tau*v=    25.44 tau*v/1.5^n=  1.489 D2/v= 0.703
+n= 7 full [3]^n                   v=  2187 e=   297790668 D1=   408492 D2=  1456 irreg=  3.000 tau*=1.069e-02 tau*v=    23.39 tau*v/1.5^n=  1.369 D2/v= 0.666
+n= 8 Q01                          v=   256 e=     2763520 D1=    32385 D2=   254 irreg=  3.000 tau*=2.353e-02 tau*v=     6.02 tau*v/1.5^n=  0.235 D2/v= 0.992
+n= 8 Q01 u Q12                    v=   511 e=     7069790 D1=    70820 D2=   381 irreg=  5.119 tau*=2.754e-02 tau*v=    14.07 tau*v/1.5^n=  0.549 D2/v= 0.746
+n= 8 Q01 u Q12 u Q02              v=   765 e=    14560596 D1=    82920 D2=   508 irreg=  4.357 tau*=2.669e-02 tau*v=    20.42 tau*v/1.5^n=  0.797 D2/v= 0.664
+n= 8 4 random 2-subcubes          v=   955 e=    35025161 D1=   165961 D2=   825 irreg=  4.525 tau*=2.249e-02 tau*v=    21.48 tau*v/1.5^n=  0.838 D2/v= 0.864
+n= 8 Hamming ball r=1             v=    17 e=         560 D1=      112 D2=    14 irreg=  3.400 tau*=4.250e-01 tau*v=     7.22 tau*v/1.5^n=  0.282 D2/v= 0.824
+n= 8 random |B|=1.5^n             v=    26 e=         408 D1=       75 D2=    14 irreg=  4.779 tau*=8.922e-01 tau*v=    23.20 tau*v/1.5^n=  0.905 D2/v= 0.538
+n= 8 random |B|=2^n               v=   256 e=      368949 D1=     5091 D2=   190 irreg=  3.532 tau*=1.318e-01 tau*v=    33.75 tau*v/1.5^n=  1.317 D2/v= 0.742
+n= 9 Q01                          v=   512 e=    22238720 D1=   130305 D2=   510 irreg=  3.000 tau*=1.174e-02 tau*v=     6.01 tau*v/1.5^n=  0.156 D2/v= 0.996
+n= 9 Q01 u Q12                    v=  1023 e=    54012700 D1=   279270 D2=   765 irreg=  5.289 tau*=1.449e-02 tau*v=    14.82 tau*v/1.5^n=  0.386 D2/v= 0.748
+n= 9 Q01 u Q12 u Q02              v=  1533 e=   105284610 D1=   316590 D2=  1020 irreg=  4.610 tau*=1.485e-02 tau*v=    22.77 tau*v/1.5^n=  0.592 D2/v= 0.665
+n= 9 4 random 2-subcubes          v=  1940 e=   273455284 D1=   586587 D2=  1938 irreg=  4.161 tau*=1.375e-02 tau*v=    26.67 tau*v/1.5^n=  0.694 D2/v= 0.999
+n= 9 Hamming ball r=1             v=    19 e=         816 D1=      144 D2=    16 irreg=  3.353 tau*=3.725e-01 tau*v=     7.08 tau*v/1.5^n=  0.184 D2/v= 0.842
+n= 9 random |B|=1.5^n             v=    38 e=         958 D1=      131 D2=    18 irreg=  5.196 tau*=7.140e-01 tau*v=    27.13 tau*v/1.5^n=  0.706 D2/v= 0.474
+n= 9 random |B|=2^n               v=   512 e=     2325803 D1=    16059 D2=   359 irreg=  3.535 tau*=7.903e-02 tau*v=    40.46 tau*v/1.5^n=  1.053 D2/v= 0.701
+n=10 Q01                          v=  1024 e=   178433024 D1=   522753 D2=  1022 irreg=  3.000 tau*=5.865e-03 tau*v=     6.01 tau*v/1.5^n=  0.104 D2/v= 0.998
+n=10 Q01 u Q12                    v=  2047 e=   415179094 D1=  1102508 D2=  1533 irreg=  5.436 tau*=7.558e-03 tau*v=    15.47 tau*v/1.5^n=  0.268 D2/v= 0.749
+n=10 Q01 u Q12 u Q02              v=  3069 e=   770356236 D1=  1216512 D2=  2044 irreg=  4.846 tau*=8.143e-03 tau*v=    24.99 tau*v/1.5^n=  0.433 D2/v= 0.666
+n=10 4 random 2-subcubes          v=  4020 e=  1804129384 D1=  2403075 D2=  3506 irreg=  5.355 tau*=7.812e-03 tau*v=    31.40 tau*v/1.5^n=  0.545 D2/v= 0.872
+n=10 Hamming ball r=1             v=    21 e=        1140 D1=      180 D2=    18 irreg=  3.316 tau*=3.316e-01 tau*v=     6.96 tau*v/1.5^n=  0.121 D2/v= 0.857
+n=10 random |B|=1.5^n             v=    58 e=        2268 D1=      162 D2=    26 irreg=  4.143 tau*=6.649e-01 tau*v=    38.56 tau*v/1.5^n=  0.669 D2/v= 0.448
+n=10 random |B|=2^n               v=  1024 e=    14419295 D1=    46698 D2=   700 irreg=  3.316 tau*=4.971e-02 tau*v=    50.90 tau*v/1.5^n=  0.883 D2/v= 0.684

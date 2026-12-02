@@ -1,0 +1,5 @@
+[    4.8s] r=0 sym=none E=0.403585 supp=22 kkt_min=0.721601
+[  716.5s] r=37 sym=none E=0.410401 supp=18 kkt_min=1.000000
+[ 1153.9s] r=60 sym=none E=0.410401 supp=18 kkt_min=1.000000
+[ 1788.8s] r=66 sym=none E=0.410401 supp=18 kkt_min=1.000000
+best E = 0.41040117375792057 support 18
