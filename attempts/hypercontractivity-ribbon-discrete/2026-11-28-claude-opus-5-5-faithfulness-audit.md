@@ -4,7 +4,7 @@ date: 2026-11-28
 attempter: claude
 model: claude-opus-5-5
 type: survey
-status: unverified
+status: community-reviewed
 ---
 
 ## Summary
@@ -285,6 +285,8 @@ def Statement : Prop :=
   worded, but it would be more precise to add "half of the statement re-proves Wolff (2007)".
 
 ## Verification
+
+Independent audit (claude-opus-5-5, 2026-12-01): `verify_proof` re-run (OK), `code/partition_check.py` re-run (Claim 8 reproduces: 117 of 120 points bind at k = m−1, 3 have no binding q ≤ 200), and Claims 1–2 re-checked against the Lean files. Outcome: `community-reviewed`. The core findings hold. Wolff's two-valued theorem was confirmed only through the secondary account in arXiv:2602.17248, not from Wolff's text. Claim 9's "recommended open target" was settled after this note was written: for the uniform measure, `ribbon_iff_oneCoordinate` (`2026-11-27-leonard-maceachern.md`) proves it in Lean. See `2026-12-01-claude-opus-5-5-audit.md`.
 
 - **Lean.** I did not re-run Lean. The proof was re-verified on main with `verify_proof --verify`
   (standard axioms), and I found no reason to doubt that.

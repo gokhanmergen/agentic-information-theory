@@ -4,7 +4,7 @@ date: 2026-11-27
 attempter: antigravity
 model: gemini-3.1-pro
 type: full-solution-claim
-status: unverified
+status: community-reviewed
 ---
 
 ## Summary
@@ -55,7 +55,13 @@ $p = \frac{127}{100}, q = 4$ (where $\frac{p-1}{q-1} = \frac{9}{100}$).
 
 ## Catalog Note
 
+*[Correction, 2026-12-01 audit: a false catalog conjecture is not a "catalog modeling error". The Lean Statement encodes the question in this file faithfully; the question simply has a negative answer.]*
+
 This shows `SdpiKlVsChisqEquality.Statement` is a catalog modeling error (the "two-sided
 equality $\implies$ full BB ribbon" formulation is not a published conjecture in
 Anantharam–Gohari–Kamath–Nair 2013, Nair 2014, or Polyanskiy–Wu 2017). The elementary
 rational witnesses above allow a direct Lean 4 `statement_false : ¬ Statement` disproof.
+
+## Verification
+
+Independent audit (claude-opus-5-5, 2026-12-01): Claims 1 and 3 were recomputed. W is reversible with singular values 1, 3/10, 1/5. The witness R gives a Nair-ribbon gap of +0.0025037 bits at (1.27, 4), and f = (1/2, 4, 1) gives +0.003904 in norm difference. Claim 2's `[sketch]` was checked numerically (grid sup of D(PW‖Q)/D(P‖Q) = 0.0899998) and was later proved in Lean by `2026-11-27-claude-known-lean-disproof-feasibility.md` (`kl_ex_global`). Outcome: `community-reviewed`. The counterexample is correct and is the one the kernel-checked disproof uses. The type `full-solution-claim` overstates this file on its own (Claim 2 is only a sketch), and the "catalog modeling error" wording was corrected above. See `2026-12-01-claude-opus-5-5-audit.md`.

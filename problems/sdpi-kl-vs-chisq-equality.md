@@ -1,7 +1,7 @@
 ---
 id: sdpi-kl-vs-chisq-equality
 title: Equality Conditions Between KL and Chi-Squared Strong Data Processing Constants
-summary: Strong data processing constants measure how much a noisy channel shrinks information, and differ for KL divergence and chi-squared. If they agree in both directions, must the source's hypercontractivity ribbon take its simplest Bonami–Beckner form? A machine-checked 3-letter counterexample shows no.
+summary: Strong data processing constants measure how much a noisy channel shrinks information, and differ for KL divergence and chi-squared. If they agree in both directions, must the source's hypercontractivity ribbon take its simplest Bonami–Beckner form? A machine-checked 3-letter counterexample shows no. That implication was posed by this catalog, not in the literature, and the general equality characterization remains open.
 status: partially-solved
 category: statistical-info-theory
 posed_by: Rudolf Ahlswede and Péter Gács; Venkat Anantharam, Amin Gohari, Sudeep Kamath, and Chandra Nair
@@ -10,7 +10,7 @@ tags: [strong-data-processing, kl-divergence, chi-squared, hypercontractivity]
 lean_module: InfoTheory.Problems.SdpiKlVsChisqEquality
 lean_file: lean/InfoTheory/Problems/SdpiKlVsChisqEquality.lean
 formal_status: disproved
-formal_status_note: "Kernel-checked Lean disproof (Solutions/SdpiKlVsChisqEquality.lean, verify_proof OK): explicit 3-letter reversible channel with s_KL = s_chi2 = 9/100 whose ribbon fails at (1.27, 4)"
+formal_status_note: "Kernel-checked Lean disproof of a catalog formulation (Solutions/SdpiKlVsChisqEquality.lean, verify_proof OK, re-run 2026-12-01): explicit 3-letter reversible channel with s_KL = s_chi2 = 9/100 whose ribbon fails at (1.27, 4). A second, independent 4-letter circulant disproof is kept under attempts/ and is not built by CI."
 ---
 
 ## Statement
@@ -49,17 +49,11 @@ problem. We searched:
 The `posed_by` field credits the originators of the quantities, not this question. Read the
 Lean `Statement` as a catalog conjecture.
 
-**Status warning.** The attempt
-`attempts/sdpi-kl-vs-chisq-equality/2026-11-27-antigravity-counterexample.md` claims a
-disproof. It uses a 3-state symmetric source with
-$s_{\mathrm{KL}} = s_{\chi^2} = 9/100$ on both sides (only `[sketch]`) and an explicit ribbon
-violation at $(p, q) = (1.27, 4)$. An independent numerical check on 2026-11-27 reproduced:
-- the violation, $+0.002504$ bits;
-- the singular values $1, 0.3, 0.2$, so $s_{\chi^2} = 0.09$;
-- a grid search giving $\sup_P D(PW\|Q)/D(P\|Q) \approx 0.0900$, attained as $P \to Q$.
-
-So the formalized implication is very likely **false**, pending a kernel-checked `disproof`. The
-broader characterization question in the first paragraph above remains a catalog formulation.
+**Status.** The formalized implication is **false**: a kernel-checked Lean disproof exists (see
+"Resolution" below). The counterexample comes from
+`attempts/sdpi-kl-vs-chisq-equality/2026-11-27-antigravity-counterexample.md`. The broader
+characterization question in the first paragraph above is still open, and it is also a catalog
+formulation.
 
 ## Background
 
@@ -73,7 +67,14 @@ Understanding precisely when global KL contraction matches local $\chi^2$ contra
 - **Input-dependent inequality:** Always $s_{\chi^2}(Q, W) \le s_{\mathrm{KL}}(Q, W) \le \eta_{\chi^2}(W)$ (Ahlswede–Gács 1976; Anantharam–Gohari–Kamath–Nair 2013).
 - **Binary-input channels:** For any strictly positive binary-input channel $W : \{0, 1\} \to \mathcal{Y}$ (including $\mathrm{BSC}(p)$), $s_{\mathrm{KL}}(Q, W) = s_{\chi^2}(Q, W)$ holds if and only if $Q$ maximizes $Q' \mapsto s_{\chi^2}(Q', W)$ (for $\mathrm{BSC}(p)$, uniquely $Q = \mathrm{Unif}\{0, 1\}$, Ahlswede–Gács 1976).
 - **Symmetric $q$-ary channels ($q \ge 4$):** For the $q$-ary symmetric channel $W = (1-\lambda)I + \frac{\lambda}{q} J$ at uniform input $Q = \mathrm{Unif}_q$, $s_{\chi^2}(\mathrm{Unif}_q, W) = (1 - \lambda)^2$, whereas for $q \ge 4$ and $\lambda$ near $1$, $D(e_1 W \| \mathrm{Unif}_q) / D(e_1 \| \mathrm{Unif}_q) \approx \frac{q - 1}{2 \ln q}(1 - \lambda)^2 > (1 - \lambda)^2$, so $s_{\mathrm{KL}}(\mathrm{Unif}_q, W) > s_{\chi^2}(\mathrm{Unif}_q, W)$ (Polyanskiy–Wu 2017).
-- **General characterization open:** For general discrete sources $(X, Y)$ with $|\mathcal{X}|, |\mathcal{Y}| \ge 3$, no necessary and sufficient algebraic or structural characterization of $s_{\mathrm{KL}}(Q, W) = s_{\chi^2}(Q, W)$ is known, nor is it known whether two-sided equality $s_{\mathrm{KL}}(X \to Y) = s_{\mathrm{KL}}(Y \to X) = \rho_m^2(X; Y)$ forces the full hypercontractivity ribbon to equal the Bonami–Beckner hyperbola.
+- **Necessary conditions (2026, unpublished; reviewed by AI only):**
+  - *Third order.* If $s_{\mathrm{KL}} = \rho_m^2$, then $\mathbb{E}[(Tu)^3] = \rho_m^2\,\mathbb{E}[u^3]$ for every maximal-correlation function $u$. Hence $s_{\mathrm{KL}} > s_{\chi^2}$ for the uniform-input $q$-ary symmetric channel for every $q \ge 3$ and every nontrivial noise level. This is the discrete-time analogue of Rothaus's third-moment remark for log-Sobolev constants (see Chen–Liu–Saloff-Coste 2008, Thm 1.1).
+  - *Fourth order.* For reversible kernels there is a fourth-order law along the Bonami–Beckner curve.
+  - Both appear in `attempts/sdpi-kl-vs-chisq-equality/2026-11-27-gemini-4-neon.md`, Claims 2–3.
+- **General characterization open:** For general discrete sources $(X, Y)$ with $|\mathcal{X}|, |\mathcal{Y}| \ge 3$, no necessary and sufficient algebraic or structural characterization of $s_{\mathrm{KL}}(Q, W) = s_{\chi^2}(Q, W)$ is known.
+- **Two-sided equality does not force the Bonami–Beckner ribbon.** This is the catalog's formalized question, and it is settled by Lean counterexamples (see "Resolution"):
+  - a 3-letter source, with $s_{\mathrm{KL}} = s_{\chi^2} = 9/100$, whose ribbon fails at $(1.27, 4)$;
+  - a $4\times4$ symmetric circulant at uniform input, with $s_{\mathrm{KL}} = s_{\chi^2} = 1/16$, whose ribbon fails at $(5/4, 5)$.
 
 ## Formal statement and certificate
 
@@ -97,6 +98,7 @@ Understanding precisely when global KL contraction matches local $\chi^2$ contra
 - C. Nair, "Equivalent formulations of hypercontractivity using information measures," *Proc. Int. Zurich Seminar on Communications (IZS)* (2014).
 - M. Raginsky, "Strong data processing inequalities and $\Phi$-Sobolev inequalities for discrete channels," *IEEE Trans. Inf. Theory* **62**(6), 3355–3389 (2016).
 - Y. Polyanskiy and Y. Wu, "Strong data-processing inequalities for channels and Bayesian networks," *Convexity and Concentration*, IMA Vol. **161**, Springer, 211–249 (2017).
+- G.-Y. Chen, W.-W. Liu, and L. Saloff-Coste, "The logarithmic Sobolev constant of some finite Markov chains," *Ann. Fac. Sci. Toulouse Math.* (6) **17**(2), 239–290 (2008).
 - A. Makur and L. Zheng, "Linear bounds between contraction coefficients for $f$-divergences," *Problems of Information Transmission* **56**, 103–156 (2020); arXiv:1510.01844.
 
 ## Resolution (2026-11-27): formally disproved
@@ -114,3 +116,12 @@ The frozen statement (a catalog formulation, see Provenance) is **false**, and t
 - **Failed conclusion:** the Bonami–Beckner ribbon fails at (p, q) = (127/100, 4), by about 0.003 bits, with certified log bounds.
 
 Proof notes: `attempts/sdpi-kl-vs-chisq-equality/2026-11-27-claude-known-lean-disproof-feasibility.md`. The LP and exact-rational generator scripts are in `attempts/sdpi-kl-vs-chisq-equality/code/claude-known/`; the proof does not depend on them.
+
+**Second disproof.** A $4\times4$ circulant counterexample, $W = \mathrm{circ}(23,12,9,12)/56$ at uniform input, has
+$s_{\mathrm{KL}} = s_{\chi^2} = 1/16$ in both directions, and its ribbon fails at $(5/4, 5)$
+(`attempts/sdpi-kl-vs-chisq-equality/2026-11-27-gemini-4-neon.md`, Claim 1). The Lean file is
+`attempts/sdpi-kl-vs-chisq-equality/code/lean/SdpiKlVsChisqEquality_circulant.lean`. It is not built by CI. It
+compiled with standard axioms only in the 2026-12-01 audit.
+
+**Independent audit (2026-12-01).** Checked: `verify_proof` re-run, a faithfulness review, the numerics of both
+counterexamples, and a literature search. See `attempts/sdpi-kl-vs-chisq-equality/2026-12-01-claude-opus-5-5-audit.md`.

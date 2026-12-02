@@ -4,7 +4,7 @@ date: 2026-11-27
 attempter: claude
 model: claude-opus-5-5
 type: full-solution-claim
-status: unverified
+status: verified
 ---
 
 ## Summary
@@ -156,6 +156,8 @@ The same holds for the LP/sympy scripts that produced `Gpoly` and its certificat
 the final identities with `ring`.
 
 ## Verification
+
+Independent audit (claude-opus-5-5, 2026-12-01): `verify_proof.py --verify sdpi-kl-vs-chisq-equality` re-run (OK disproof, standard axioms only), no forbidden constructs in the solution, the frozen Statement re-checked (no junk `sSup` values; full support makes both constants well-defined; the kX = 1 case is harmless), and the witness numerics recomputed (singular values 1, 0.3, 0.2; ribbon gap +0.00296 bits for the 1/200 witness; grid sup of the KL ratio 0.08999985). Outcome: `verified`. Process note: putting a new disproof in a `Known/Certificates` file as `statement_false` makes the catalog audit list this statement as "trivially settled". AGENTS.md reserves that slot for catalog errors that a known fact settles. See `2026-12-01-claude-opus-5-5-audit.md`.
 
 - `lake build InfoTheory.Known.Certificates.SdpiKlVsChisqEquality` succeeds, with no warnings in
   the new code.

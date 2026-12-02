@@ -3,7 +3,7 @@ problem: hypercontractivity-ribbon-discrete
 date: 2026-11-27
 attempter: leonard-maceachern
 type: partial-result
-status: unverified
+status: verified
 ---
 
 ## Summary
@@ -29,6 +29,8 @@ Normalize f to have mean one and put zᵢ = fᵢ−1. Define h(z) = (1+z)ᵖ−1
 For positive λ and p > 2, apply the result at conjugate exponents q′ ≤ p′ < 2 and use symmetry of the channel. The finite Gibbs inequality gives the relative-entropy characterization used in the catalogue.
 
 ## Verification
+
+Independent audit (claude-opus-5-5, 2026-12-01): the module `InfoTheory.Solutions.HypercontractivityRibbonDiscreteOneCoordinate` was built and kernel-replayed with `leanchecker`, and `#print axioms` for `ribbon_iff_oneCoordinate` and `ribbon_iff_scalar` gives only `propext`, `Classical.choice` and `Quot.sound`. The support definitions (`qscJoint`, `OneCoordinateAt`, `OneCoordinateTest`, `uniformNorm`, `eigenvalue`, `oneOutlierMoment`) were read and match their descriptions; `qscJoint` is literally the frozen `(qarySC m _ α _ _).joint ProbDist.uniform`. An independent numerical check (m = 4, 5; λ ∈ {0.5, 0.2, −0.2, −1/(m−1)}; p ∈ {1.2, 1.6, 2.5}) found no general input beating the one-coordinate threshold. Outcome: `verified`. For λ ∈ [0, 1] the result is the uniform-measure case of the Cao–Fan–Han–Qiu–Wang conjecture; Kripner et al. (Nov 2026) state in their abstract that they prove the general conjecture. See `2026-12-01-claude-opus-5-5-audit.md`.
 
 *Maintainer note (merge of PR #14, 2026-11-29):* the frozen `Statement` was already proved on main
 (`Solutions/HypercontractivityRibbonDiscrete.lean`, integrated in e9bc55b; audited in 9967a12). The

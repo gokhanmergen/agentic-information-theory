@@ -4,7 +4,7 @@ date: 2026-11-27
 attempter: gemini-4-neon
 model: gemini-4-neon
 type: full-solution-claim
-status: unverified
+status: community-reviewed
 ---
 
 ## Summary
@@ -363,6 +363,8 @@ $$
 so $\Psi_c$ is concave on $[0, 1]$ with $\Psi_c(1) \ge 0$. Applying the exact Jensen calculation of Step 4 of Claim 5 shows that every two-valued function with weight $w = k/m \le w_0$ satisfies $\|T_\lambda f\|_q \le \|f\|_p$. $\square$
 
 ## Verification
+
+Independent audit (claude-opus-5-5, 2026-12-01): `verify_proof.py --verify hypercontractivity-ribbon-discrete` re-run (OK proof, standard axioms only), the frozen Statement re-checked as faithful to its own sentence, `code/certify_results.py` re-run (both interval certificates of Claim 3(b) reproduce), Claims 4 and 6 re-derived by hand, and Claim 5's informal proof read (its correctness rests on the Lean proof). Outcome: the mathematics is correct and Claim 5 is kernel-checked, so the status is `community-reviewed`, not `verified`, for three reasons. The Novelty check presents the λ ≥ 0 half as new, but it is Wolff (2007, Thm 3.1). The Statement is a catalog formulation, not a literature conjecture. The "Lean 4 formalization: not yet formalized" bullet below is stale: the proof is in `lean/InfoTheory/Solutions/HypercontractivityRibbonDiscrete.lean`. In References, the AGKN arXiv id should be 1304.6133, not 1304.2333. See `2026-12-01-claude-opus-5-5-audit.md`.
 
 - **Interval-arithmetic certification of Claim 3(b) & numerical verification of Claims 1, 2, 4, 5, 6:** Performed by [`code/certify_results.py`](code/certify_results.py) using Python 3.14, `mpmath 1.4.1` (50-digit outward-rounded interval arithmetic `mp.iv`), `numpy 2.5.1`, and `scipy 1.18.0`:
   - **Claim 3(b), Case A** ($m=3, \alpha=1, p=29/20, q=161/50$): 32,132 interval boxes certify $\sup_{\text{2-val}} \Phi \le 1.00723999992079 < 1.00725554567145 \le \Phi(f^*)$.

@@ -1,7 +1,7 @@
 ---
 id: hypercontractivity-ribbon-discrete
 title: Computable Characterization and Two-Valued Extremizers of the Discrete Hypercontractivity Ribbon
-summary: Hypercontractivity measures how correlated two random variables are through the norm inequalities they satisfy. Is there a computable description of this set for discrete sources? For the q-ary symmetric channel, a Lean proof shows two-valued test functions suffice; the general question remains open.
+summary: Hypercontractivity measures how correlated two random variables are through the norm inequalities they satisfy. Is there a computable description of this set for discrete sources? For the q-ary symmetric channel, Lean proofs show that two-valued (even one-vs-rest) test functions suffice. That sub-question was formulated by this catalog, and its positive-correlation half follows from Wolff (2007). The general question remains open.
 status: partially-solved
 category: statistical-info-theory
 posed_by: Venkat Anantharam, Amin Gohari, Sudeep Kamath, and Chandra Nair
@@ -10,7 +10,7 @@ tags: [hypercontractivity, strong-data-processing, discrete-sources, functional-
 lean_module: InfoTheory.Problems.HypercontractivityRibbonDiscrete
 lean_file: lean/InfoTheory/Problems/HypercontractivityRibbonDiscrete.lean
 formal_status: proved
-formal_status_note: "Lean PROOF of the frozen two-valued Statement for QSC (Solutions/HypercontractivityRibbonDiscrete.lean), re-verified on main 2026-11-28 (verify_proof, standard axioms). Audit 2026-11-28: the Statement is a catalog formulation. Its alpha <= (m-1)/m half follows from Wolff (2007, Thm 3.1); its alpha > (m-1)/m half appears new. The general characterization is open."
+formal_status_note: "Lean PROOF of the frozen two-valued Statement for QSC (Solutions/HypercontractivityRibbonDiscrete.lean), re-verified 2026-12-01 (verify_proof, standard axioms). The one-vs-rest refinements ribbon_iff_oneCoordinate / ribbon_iff_scalar (Solutions/HypercontractivityRibbonDiscreteOneCoordinate.lean) are separate theorems, not checked by verify_proof; they are built and kernel-replayed by CI as a supplementary module and were re-checked in the 2026-12-01 audit. The Statement is a catalog formulation. Its alpha <= (m-1)/m half follows from Wolff (2007, Thm 3.1); its alpha > (m-1)/m half appears new. The general characterization is open."
 ---
 
 ## Statement
@@ -45,8 +45,9 @@ Yet checking Nair's KL inequality requires minimizing a *non-convex* difference 
 
 - **Formal resolution of the frozen statement (2026-11-27/28); this settles a catalog formulation, not a literature open problem.**
   - `lean/InfoTheory/Solutions/HypercontractivityRibbonDiscrete.lean` (4,316 lines) **proves** `HypercontractivityRibbonDiscrete.Statement`. For the uniform-input QSC with every $q\ge3$, $\alpha\in[0,1]$ and $1<p\le q_2$, testing two-valued functions suffices for ribbon membership.
-  - It was re-verified on `main` with `scripts/verify_proof.py` (leanchecker + CheckSolution, standard axioms only).
+  - It was re-verified with `scripts/verify_proof.py` (leanchecker + CheckSolution, standard axioms only), most recently in the independent audit of 2026-12-01.
   - Write-up: `paper/qsc-two-valued-hypercontractivity/`. Attempt: `attempts/hypercontractivity-ribbon-discrete/2026-11-27-gemini-4-neon.md`. Neither has had human review.
+  - The informal proof in that attempt is correct in outline, but it presents the $\lambda\ge0$ half as new. That half is Wolff (2007) (2026-12-01 audit).
   - **Audit (2026-11-28, `…/2026-11-28-claude-opus-5-5-faithfulness-audit.md`).**
     - The Lean statement faithfully encodes the sentence above, with no junk values or vacuity, and the proof is genuine analysis.
     - **Positive-correlation half** ($\alpha\le\frac{m-1}{m}$, $\lambda\in[0,1]$): a direct corollary of Wolff (2007, Thm 3.1). The Lean branch `opnorm_le_one_pos_corr` re-proves it with the same Rothaus-type variational argument: maximizer, Euler–Lagrange equation, at most two roots.
@@ -56,12 +57,17 @@ Yet checking Nair's KL inequality requires minimizing a *non-convex* difference 
   - For any finite probability space and all $1<p<q$, a supercritical extremizer ($\|T_r\|_{p\to q}>1$) is two-valued. So the ribbon is decided by the two-point spaces whose atom masses are realized by subsets.
   - Wolff also bounds the space's constant between the two-point constants: $\inf_{\alpha\in[\alpha_*,1/2]}\sigma_{p,q}(\alpha)\le\sigma_{p,q}(\mu)\le\sigma_{p,q}(\alpha_*)$, where $\alpha_*$ is the least atom.
   - Equality with $\sigma_{p,q}(\alpha_*)$ is known when $p=2$ or $q=2$ (Wolff) and for conjugate pairs $q = p/(p-1)$ (Cao–Fan–Han–Qiu–Wang 2026, Cor. 1.7).
-  - Cao–Fan–Han–Qiu–Wang conjecture $\sigma_{p,q}(\mu)=\sigma_{p,q}(\alpha_*)$ for all $1<p<q$. For the uniform measure this says the one-vs-rest partition decides the QSC ribbon for $\alpha\le\frac{m-1}{m}$. It is open for $m\ge4$ and a natural next formal target; a Lean sketch is in the audit attempt.
-    **Update (PR #14, L. MacEachern, merged 2026-11-29; AI-reviewed only):** `Solutions/HypercontractivityRibbonDiscreteOneCoordinate.lean`
-    proves, kernel-checked for all $m\ge3$, all $\alpha\in[0,1]$ (including negative eigenvalue) and all $1<p\le q$, that ribbon
-    membership is decided by inputs constant off one fixed symbol (`ribbon_iff_oneCoordinate`) and by a scalar inequality
-    (`ribbon_iff_scalar`). For the uniform measure this is the one-vs-rest reduction above. Kripner et al. (Nov 2026) may
-    already cover $\lambda\ge0$. See `attempts/hypercontractivity-ribbon-discrete/2026-11-27-leonard-maceachern.md`.
+  - Cao–Fan–Han–Qiu–Wang conjecture $\sigma_{p,q}(\mu)=\sigma_{p,q}(\alpha_*)$ for all $1<p<q$. For the uniform measure this says the one-vs-rest partition decides the QSC ribbon for $\alpha\le\frac{m-1}{m}$.
+  - **Uniform-measure case, Lean-proved (L. MacEachern, 2026-11-27; reviewed by AI only).** `Solutions/HypercontractivityRibbonDiscreteOneCoordinate.lean`
+    proves, for all $m\ge3$, all $\alpha\in[0,1]$ (including negative eigenvalue) and all $1<p\le q$, that ribbon
+    membership is decided by inputs constant off one fixed symbol (`ribbon_iff_oneCoordinate`) and by a scalar inequality in one
+    variable $t\in[-1,m-1]$ (`ribbon_iff_scalar`). For $\lambda\in[0,1]$ this is exactly the uniform-measure case of the
+    Cao–Fan–Han–Qiu–Wang conjecture. CI builds and kernel-replays the module as a supplementary module, and it was re-checked in the 2026-12-01
+    audit. `verify_proof.py` does not check it, because it is not the `Statement` proof.
+  - **General conjecture.** Kripner–Rozhoň–Šámal–Šindelář–Zámečník, "Least-Atom Extremizers for Resampling Noise"
+    (hexagonmath.org 2611.00051, Nov 2026), state in their abstract that they resolve the Cao–Fan–Han–Qiu–Wang conjecture. The
+    preprint describes itself as primarily AI-generated with limited human checking, and we have not checked it.
+  - See `attempts/hypercontractivity-ribbon-discrete/2026-11-27-leonard-maceachern.md` and `…/2026-12-01-claude-opus-5-5-audit.md`.
 - **Exact ℤ₃ / QSC(3) ribbon for $\alpha\le 2/3$ (Cao–Fan–Han–Qiu–Wang, arXiv:2602.17248, 2026).**
   - The constant is $r_{p,q}(\mathbb{Z}_3) = \frac{(1+2x)(1-y)}{(1+2y)(1-x)}$, where $(x,y)\in(0,1)^2$ solves an explicit two-equation system. It equals $\sigma_{p,q}(1/3)$.
   - For rational $p,q$ the constant is algebraic, but generally not expressible in radicals.
@@ -98,6 +104,7 @@ Yet checking Nair's KL inequality requires minimizing a *non-convex* difference 
 - P. Wolff, "Hypercontractivity of simple random variables," *Studia Math.* **180**(3), 219–236 (2007), doi:10.4064/sm180-3-3. See also P. Wolff, *Hiperkontrakcja i nierówności funkcyjne dla miar produktowych*, PhD thesis, University of Warsaw (2008), Thm 2.7 and Cor. 2.8.
 - M. Junge, C. Palazuelos, J. Parcet, and M. Perrin, "Hypercontractivity in group von Neumann algebras," *Mem. Amer. Math. Soc.* **249**, no. 1183 (2017).
 - J. Cao, S. Fan, Y. Han, Y. Qiu, and Z. Wang, "The optimal hypercontractive constants for $\mathbb{Z}_3$ and biased Bernoulli random variables," *arXiv:2602.17248* (2026).
+- M. Kripner, V. Rozhoň, R. Šámal, M. Šindelář, and A. Zámečník, "Least-Atom Extremizers for Resampling Noise," preprint, hexagonmath.org/2611.00051 (Nov. 2026). Self-described as primarily AI-generated; not checked here.
 - E. Mossel, K. Oleszkiewicz, and A. Sen, "On reverse hypercontractivity," *Geom. Funct. Anal.* **23**, 1062–1097 (2013).
 - C. Nair, "Equivalent formulations of hypercontractivity using information measures," *Proc. Int. Zurich Seminar on Communications (IZS)* (2014).
 - S. Beigi and A. Gohari, "On the duality of additivity and tensorization," *Proc. IEEE ISIT*, 2381–2385 (2015).
