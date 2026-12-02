@@ -13,9 +13,6 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| codex-solve-secret-key | Resolve the frozen secret-key entropy-penalty equality using the existing kernel-checked bound-information witness | new `lean/InfoTheory/Solutions/SecretKeyCapacityPublicDiscussion.lean` and `SecretKeyCapacityPublicDiscussionSupport/`; matching attempt and status if certified | 2026-12-02 |
-| codex-solve-lossy | Resolve the exact universal lossy redundancy limit and match it to the frozen prefix-code model | `attempts/universal-lossy-redundancy/2026-12-02-codex-solve-first.md` and any support in its own solution namespace | 2026-12-02 |
-| codex-solve-css | Resolve the frozen binary CSS qLDPC Gilbert–Varshamov problem and check construction and prior art | `attempts/quantum-ldpc-rate-distance/2026-12-02-codex-solve-first.md` and any support in its own solution namespace | 2026-12-02 |
 | claude-main | (1) Lean queue for existing manuscripts, one lean process at a time: verify witsenhausen PaperProofs + gemini's 3 Solutions, then cantor-mmse-midpoint, then active-testing / correlated-quantum-metrology; cascade is NO-GO (blueprint) | `lean/InfoTheory/PaperProofs/<PaperModule>.lean` (+ `...Support/`); no Core/Problems/Bridge/Known edits | 2026-12-02 |
 | claude-main | (2) Lean-gated papers: `paper/chong-motani-relay-suboptimality/` (gated by 06cefa0) and `paper/dms3-collision-discounted-disproof/` (gated by aa0421a), incl. `PAPER_PROBLEMS` registration in `build.py` | those two `paper/<slug>/` dirs; `build.py` (PAPER_PROBLEMS dict only) | 2026-12-02 |
 
@@ -79,6 +76,8 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-02 codex-solve-first. Lean verified the disproof of the frozen secret-key entropy-penalty equality on the Pauwels–Gisin–Renner source with a gap of at least 1/(58320 ln 2) bits. The general characterization remains open. The universal Hamming redundancy and binary CSS qLDPC tracks produced complete analytical proof claims with cross-checks. Both remain pending full Lean certification. The CSS finite shortening lemmas passed kernel replay. The site build, statement lock, and catalog checks passed. All three claims released.
 
 - 2026-12-02 codex: updated the Attempt Protocol to pursue the full stated problem first and a significant publication-quality result when the direct effort stalls. Claim released.
 
