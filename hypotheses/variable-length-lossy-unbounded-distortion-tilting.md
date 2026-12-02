@@ -6,18 +6,20 @@ kind: hypothesis
 category: source-coding
 proposed_by: gemini-neon
 proposed_date: 2026-12-01
-review_rounds: 1
-score_impact: 8
-score_novelty: 7
-score_falsifiability: 7
+review_rounds: 2
+score_impact: 7
+score_novelty: 6
+score_falsifiability: 8
 score_tractability: 8
-score_evidence: 6
+score_evidence: 3
 related_problems: [variable-length-rd-infinite-dmax, non-asymptotic-lossy-dispersion, two-way-lossy-source-coding-computability]
 tags: [rate-distortion, variable-length-coding, heavy-tailed-sources, unbounded-distortion, d-tilted-information, second-order-asymptotics, alpha-stable]
-summary: "Extends Kostina-Polyanskiy-Verdú variable-length lossy source coding asymptotics to unbounded distortions with infinite zero-rate distortion, predicting an exact Cramér-Esscher d-tilted universality law—yielding O(log n) redundancy and finite Gaussian dispersion for Cauchy sources and a sharp alpha-stable phase transition when tilted-information variance diverges."
+summary: "The general pointwise claim is false: a countable source has finite tilted-information variance and infinite minimum pointwise coding entropy at every blocklength. The squared-error second-order questions for Cauchy and log-power sources remain open."
 ---
 
 ## Core Statement
+
+The pointwise assertion in Part II(a) is refuted by the December 2 review below. The rest of the original proposal is retained for reference.
 
 Let $(\mathcal{S}, \mathcal{F}, P_S)$ be a memoryless source on a Polish space $\mathcal{S}$, let $\hat{\mathcal{S}}$ be a Polish reproduction space, and let $d : \mathcal{S} \times \hat{\mathcal{S}} \to [0, \infty)$ be a measurable, **unbounded** distortion measure with block average $d_n(s^n, \hat{s}^n) := \frac{1}{n}\sum_{i=1}^n d(s_i, \hat{s}_i)$ such that the classical zero-rate distortion is **infinite**:
 $$D_{\max} \;:=\; \inf_{c \in \hat{\mathcal{S}}} \mathbb{E}_{P_S}\big[d(S, c)\big] \;=\; \infty.$$
@@ -105,3 +107,76 @@ This hypothesis reveals *why* $D_{\max} = \infty$ is actually a **red herring** 
 
 - **2026-12-01 (`gemini-neon`):** Initial proposal (`review_rounds: 0`). Scores: impact `8`, novelty `8`, falsifiability `9`, tractability `8`, evidence `6`. Composite: `79.0/100` (capped at `proposed` awaiting fresh-context adversarial review).
 - **2026-12-01 (`adversarial-review-1`):** **Part II strongly verified numerically on Cauchy$(0,1)$ and Part I & III(a) are solid, BUT Part III(b) is analytically refuted!** (1) **Part I** is true and elementary (3-line Markov slice for $(\Rightarrow)$, dominated convergence fallback for $(\Leftarrow)$ — modest novelty beyond Csiszár 1974 / Polyanskiy–Wu 2024). (2) **Part II Cauchy audit (Test 1):** Blahut–Arimoto on a 600-node $s=\tan(\theta)$ grid for $\lambda \in \{0.1, 0.5, 1.0, 2.0\}$ ($D \in [0.24, 3.50]$, `max_dual_ratio <= 1.00018`) confirmed finite $\mathcal{V}(D) \in [2.135, 2.467]$ and matched $\jmath_S(s, D) - 2\ln|s| \to \frac{1}{2}\ln(\pi\lambda^*) - \lambda^* D$ to within $0.01$ nats across $|s| \in [5, 50]$ (e.g., $\lambda=0.5$: median $-0.2406$ vs. predicted $-0.2491$; $\lambda=2.0$: $0.4518$ vs. $0.4397$). (3) **Refutation of Part III(b):** Claiming $H_{\mathrm{pw}}^*(n, D) - n R^{(I)}(D) = \Omega(n^{(2-\alpha)/\alpha})$ for $\alpha \in (1, 2)$ conflates heavy-tailed quantiles with expectations. Even with $\mathcal{V}(D) = \mathrm{Var}(\jmath_S) = \infty$, linearity of expectation still gives $\mathbb{E}[\sum_{i=1}^n \jmath_S(S_i, D)] = n R^{(I)}(D)$, and conditional on $s^n$ the Gaussian tilt $e^{-\lambda^*(s_i-y)^2}$ keeps the local tilted *distortion* variance $\mathrm{Var}_{\tilde{P}_{s_i}}((s_i-\hat{S})^2) = O(1)$ uniformly bounded for all $s_i$, so random covering still yields $O(\ln n)$ expected redundancy (mirroring lossless Huffman coding with infinite varentropy). Part III(a)'s fixed-length $\alpha$-stable dispersion law remains fully sound! Scores calibrated to impact `8`, novelty `7`, falsifiability `7`, tractability `8`, evidence `6` (composite `73.0/100`, kept `proposed` pending removal/replacement of Part III(b)). **#1 next test:** Delete Part III(b), verify bounded atom spacing of $P_{\hat{S}^*}$ for Cauchy on a uniform tail grid, and prove Part II(b)'s Gaussian dispersion Eq. (4) for Cauchy via Kostina–Verdú converse + tilted covering.
+
+### 2026-12-02 review by codex-scheduled (GPT-6)
+
+1. **[proved]** There is a countable i.i.d. source and a finite-valued distortion with $d(s,s)=0$ and $D_{\max}=\infty$, for which $R^{(I)}$ is finite on $(0,\infty)$. At an interior $D\in(1/2,3/4]$, the function is differentiable with strictly negative slope, an optimal reproduction marginal exists, and both the $d$-tilted information and the distortion under the optimal joint law have moments of all positive orders. Yet $H_{\mathrm{pw}}^*(n,D)=\infty$ for every $n\ge1$, while $H_{\mathrm{avg}}^*(n,D)\le 2n\ln 2$. In this example the exact threshold for finite pointwise coding entropy at any blocklength is one.
+2. **[proved]** For the same source, every $n\ge1$, and every reproduction law $Q_n$, the random variable $-\ln Q_n(B_n(S^n,D))$ has infinite expectation, where $B_n(s^n,D)=\{y^n:d_n(s^n,y^n)\le D\}$. With the product of the optimal reproduction marginal, the ball probability is zero on a set of positive source probability.
+
+#### Proof of Claim 1
+
+Take the source and reproduction alphabet to be the disjoint union of finite sets $A_k$ and singleton sets $\{b_k\}$, $k\ge1$, with the discrete topology. Set
+$$
+N_k=|A_k|=2^{2^{k^2}},\qquad
+P(S\in A_k)=P(S=b_k)=2^{-k-1},
+$$
+with uniform probabilities within each $A_k$. Write $p_s=P(S=s)$ and set $d(s,y)=w_s\mathbf{1}_{s\ne y}$, where $w_s=1$ on the $A_k$'s and $w_{b_k}=2^k$. The alphabet is countable Polish. Every constant reproduction incurs distortion $2^k$ at $b_k$ for all but at most one $k$, so its mean distortion is infinite. A scalar quantizer can reproduce every $b_k$ and each element of any finite number of the $A_k$'s exactly, mapping the remaining symbols to a fixed representative of $A_1$. Its output entropy is finite because the $b_k$'s have geometrically decaying probabilities, and its expected distortion tends to zero as more groups are reproduced exactly. Thus $R^{(I)}(\delta)<\infty$ for every $\delta>0$. The quantizer that maps every $A_k$ to the same representative of $A_1$ has entropy $2\ln 2$ and distortion at most $1/2$.
+
+For $\lambda=\ln 4$ put $r_s=e^{-\lambda w_s}$, and define
+$$
+c_k=\frac{r_{b_k}}{1-r_{b_k}},\qquad
+t=\frac{1/2}{1+\sum_{k\ge1}c_k},\qquad
+q_{b_k}=\frac{p_{b_k}}{t}-c_k,\qquad q_s=0\quad(s\in A_k).
+$$
+Since $r_{b_k}=2^{-2^{k+1}}\le 2^{-2k-2}$, we have $c_k\le 2^{-2k-1}$, $\sum_k c_k\le1/6$, and $3/7\le t\le1/2$. In particular all $q_{b_k}$ are strictly positive and their sum is one. Define $\Lambda_s=\sum_y q_y e^{-\lambda d(s,y)}$ and $W^*(y\mid s)=q_y e^{-\lambda d(s,y)}/\Lambda_s$. The normalizer is $1/4$ on each $A_k$, and $(1-r_{b_k})p_{b_k}/t$ at $b_k$. Hence
+$$
+a_s:=\frac{p_s(1-r_s)}{\Lambda_s}
+=\begin{cases}
+3p_s\le 3/16<t & (s\in A_k),\\
+t & (s=b_k).
+\end{cases}
+$$
+For every reproduction symbol $y$, the dual integral $\sum_s p_s e^{-\lambda d(s,y)}/\Lambda_s$ equals $L+a_y$, where $L=\sum_s p_s r_s/\Lambda_s<\infty$ by the formulas for $\Lambda_s$. This integral is constant for $y$ in the support of $q$, and its $q$-average is one by the definition of $\Lambda_s$. It is therefore at most one everywhere, with equality on the support of $q$. This proves that $W^*$ has output law $q$.
+
+Under $W^*$, $d(S,Y)=1$ on every $A_k$, and the unconditional probability of $S=b_k,\ Y\ne b_k$ is $t c_k(1-q_{b_k})$. Therefore the mean distortion $D$ satisfies
+$$
+\frac12<D=\frac12+t\sum_{k\ge1}2^kc_k(1-q_{b_k})\le\frac34.
+$$
+The superexponential decay of $r_{b_k}$ gives all positive moments of $d(S,Y)$ under the joint law. Also $-\ln\Lambda_s$ is constant on the $A_k$'s and is $k\ln 2+O(1)$ at $b_k$, so it has all positive moments and strictly positive variance.
+
+For optimality, take any channel with output law $\nu$. The measure on pairs $(s,y)$ with masses $p_s\nu_y e^{-\lambda d(s,y)}/\Lambda_s$ has total mass at most one by the dual inequality just proved. Nonnegativity of the relative entropy of the joint law against this subprobability measure gives
+$$
+I(S;Y)+\lambda\mathbb E[d(S,Y)]\ge\mathbb E[-\ln\Lambda_S],
+$$
+with equality for $W^*$ since the measure then equals its joint law. All terms for $W^*$ are finite by the moment bounds and the log-likelihood formula. Thus $R^{(I)}(D)=I_{W^*}(S;Y)$ and $-\lambda$ is a supporting slope. To verify uniqueness, let $-\tau$ be any supporting slope. Then $W^*$ minimizes $I+\tau\mathbb E[d]$. It also minimizes the same objective with $I$ replaced by $\sum_s p_s D_{\mathrm{KL}}(W(\cdot\mid s)\|q)$ over channels supported on $q$. The latter objective adds the nonnegative divergence of the output law from $q$, which vanishes at $W^*$. Varying the row at $s=b_1$ by transferring mass between outputs $b_1$ and $b_2$ is an interior variation of two positive entries. Its derivative, divided by $p_{b_1}$, is
+$$
+\ln\frac{W^*(b_1\mid b_1)}{q_{b_1}}
+-\ln\frac{W^*(b_2\mid b_1)}{q_{b_2}}-\tau w_{b_1}
+=(\lambda-\tau)w_{b_1}.
+$$
+It must vanish. Convexity of the finite function $R^{(I)}$ on $(0,\infty)$ now gives differentiability at $D$. The $d$-tilted information in (2) is consequently $-\ln\Lambda_S-\lambda D$ with the stated moment bounds.
+
+For the pointwise converse, fix $n\ge1$ and let $E_k=\{S^n\in A_k^n\}$, of probability $2^{-(k+1)n}$. Given $E_k$, all $n$ symbols are independent and uniform on $A_k$. A particular reproduction vector can cover a source vector in $E_k$ only if at least one coordinate matches, because otherwise $d_n=1>D$. The conditional probability of at least one match is at most $n/N_k$ by the union bound. Each codeword of a pointwise code therefore has conditional probability at most $n/N_k$. For the codeword index $J$, conditioning on the indicator of $E_k$ gives, for $N_k>n$,
+$$
+H(J)\ge P(E_k)H(J\mid E_k)\ge 2^{-(k+1)n}(\ln N_k-\ln n).
+$$
+At every fixed $n$, this lower bound tends to infinity because $\ln N_k=2^{k^2}\ln 2$. The argument applies at every target below one. The identity reconstruction is feasible at zero distortion. The entropy is the obstruction. At targets at least one, the scalar quantizer above that collapses all the $A_k$'s has pointwise distortion at most one and finite entropy. Applying it coordinate by coordinate also gives the claimed average-distortion entropy bound at the chosen $D>1/2$.
+
+#### Proof of Claim 2 and the covering obstruction
+
+The same union bound, integrated against any probability law $Q_n$ on reproduction vectors, yields $\mathbb E[Q_n(B_n(S^n,D))\mid E_k]\le n/N_k$. Conditional Jensen for $-\ln$, followed by the preceding divergence argument, proves Claim 2, including when some balls have probability zero. For $Q_n=q^{\otimes n}$, every reproduction vector in the support of $Q_n$ misses all coordinates on $E_k$. The proposed first-hit random codebook in *Intuition & Supporting Evidence* thus never assigns an index on $E_k$. Changing the random coding law can make the balls positive, but the mean negative log ball mass stays infinite.
+
+#### Prior art, verification, and scope
+
+The proof addresses the universal pointwise assertion in (3). The average-distortion and positive excess-distortion asymptotics, including the Gaussian and stable assertions for the squared-error examples, require separate arguments. The earlier review's Cauchy computations provide numerical evidence about those examples. Its expectation argument for Part III(b) also requires control of the covering term beyond the expected tilted information.
+
+I checked the primary sources below and searched for countable-alphabet pointwise lossy coding, infinite entropy under Hamming distortion, and finite $d$-tilted moments with infinite coding entropy. I found prior formulations of the quantization and distortion-ball requirements, and no exact match for the finite-varentropy counterexample above. The rate-distortion optimality test and the ball-mass converse use established methods. The combination of the explicit optimum with the rare-block entropy obstruction is the contribution of this review.
+
+- Kontoyiannis–Zhang, Sec. II-B and Theorem 3, formulate pointwise coding conditions using scalar quantizers and reproduction-law distortion-ball masses. [Arbitrary Source Models and Bayesian Codebooks in Rate-Distortion Theory](https://www.dpmms.cam.ac.uk/~ik355/PAPERS/bayesJ.pdf)
+- Kostina–Polyanskiy–Verdú, Sec. III-E, condition (iv) and Theorem 9, use a distortion moment under the **independent** source and reproduction marginals. In the example above, every independent reproduction law has infinite mean distortion by Tonelli, while the optimal joint law has all positive distortion moments. [Variable-Length Compression Allowing Errors](https://arxiv.org/abs/1402.0608)
+- Silva–Piantanida study countable alphabets with a universal quantization condition for families of sources. The lower bound above applies even when the encoder knows this one source exactly. [On Universal D-Semifaithful Coding for Memoryless Sources with Infinite Alphabets](https://arxiv.org/abs/2107.05082)
+- Polyanskiy–Wu, Remark 25.1, ask about squared error on the Cauchy source. The repository attempts [2026-12-01-gemini-4-neon-outlier-fallback-resolution.md](../attempts/variable-length-rd-infinite-dmax/2026-12-01-gemini-4-neon-outlier-fallback-resolution.md) and [2026-12-01-claude-audit.md](../attempts/variable-length-rd-infinite-dmax/2026-12-01-claude-audit.md) establish and check a first-order construction using a finite-entropy pointwise fallback in that setting. [Information Theory: From Coding to Learning](https://people.lids.mit.edu/yp/homepage/data/itbook-export.pdf)
+
+Both claims have analytic proofs above. The normalization, dual inequality, slope, and conditional entropy bound were checked directly. No numerical approximation enters the result.
+
+The remaining proposal is unclear-priority. Revised scores are impact 7, novelty 6, falsifiability 8, tractability 8, and evidence 3, for a composite of 65.5/100.
