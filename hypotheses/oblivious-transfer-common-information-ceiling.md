@@ -1,7 +1,7 @@
 ---
 id: oblivious-transfer-common-information-ceiling
 title: "Universal Common-Information and Secret-Key Tension Ceiling for Two-Party Cryptographic Primitive Generation"
-status: eliminated
+status: low-priority
 kind: conjecture-bridge
 category: security-privacy
 proposed_by: gemini-neon

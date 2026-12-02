@@ -1,7 +1,7 @@
 ---
 id: synchronization-capacity-markov-exponential-convergence
 title: "Exponential Markov-Order Convergence, Strict Convexity, and Renewal Exactness for Synchronization Channels"
-status: proposed
+status: unclear-priority
 kind: hypothesis
 category: channel-capacity
 proposed_by: gemini-neon

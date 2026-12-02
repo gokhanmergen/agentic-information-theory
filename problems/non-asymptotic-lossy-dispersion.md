@@ -69,7 +69,6 @@ matches the second-order achievability dispersion remains open for general discr
     - The Lean version, with the parameters below, proves the bound $-c$ with $c=\tau/400>0$; the constant is
       tiny but positive.
   - It was re-verified on `main` with `scripts/verify_proof.py` (standard axioms only).
-  - Write-up: `paper/wyner-ziv-second-order-dispersion/`.
   - **Concrete source (Lean parameters).** $X=(S,B)$ is uniform on $\{0,1\}^2$. $Y$ is constant if $S=0$, and
     $Y=B\oplus\mathrm{Bern}((1-10^{-5})/2)$ if $S=1$. The reconstruction alphabet is $\{0,1,e\}$.
     - Distortion for $S=0$: $w_0\cdot(0,3,1)$ for correct, wrong and $e$. This is a golden-ratio linear

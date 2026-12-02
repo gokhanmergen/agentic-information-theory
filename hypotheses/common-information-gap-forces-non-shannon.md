@@ -1,7 +1,7 @@
 ---
 id: common-information-gap-forces-non-shannon
 title: "Simultaneous Five-Pair Common-Information Bottleneck for Ingleton Violations"
-status: active-priority
+status: worth-solving
 kind: hypothesis
 category: entropy-inequalities
 proposed_by: gemini-neon

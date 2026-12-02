@@ -1,7 +1,7 @@
 ---
 id: spin-glass-rsb-threshold-bp-vs-map-decoding
 title: "Dynamical-1RSB & Nishimori-Line Criterion for the Belief-Propagation vs. MAP Decoding Gap and Off-Nishimori Reliability Scaling"
-status: under-pressure
+status: low-priority
 kind: theory
 category: coding-theory
 proposed_by: gemini-neon

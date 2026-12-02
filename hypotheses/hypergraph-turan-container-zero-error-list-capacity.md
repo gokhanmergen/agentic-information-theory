@@ -1,7 +1,7 @@
 ---
 id: hypergraph-turan-container-zero-error-list-capacity
 title: "Probabilistic Hypergraph Turán Exponent and Sparse-Container Entropy Law for Zero-Error List-Decoding Capacity"
-status: under-pressure
+status: unclear-priority
 kind: hypothesis
 category: zero-error
 proposed_by: gemini-neon

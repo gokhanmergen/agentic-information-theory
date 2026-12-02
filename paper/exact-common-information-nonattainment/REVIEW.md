@@ -1,22 +1,22 @@
 ---
 paper: exact-common-information-nonattainment
-editorial_status: archive-or-delete
-target_venue: "Marked for Archival / Deletion (Alternative: CPP/ITP Lean Report)"
+editorial_status: technical-note
+target_venue: "Technical Note / arXiv or CPP/ITP Lean Report (Not IEEE T-IT Regular Paper currently)"
 category: source-coding
 review_rounds: 2
 last_reviewed: 2026-12-01
-verdict_summary: "Proofs are mathematically sound, but fatal IEEE T-IT scope flaw: finite-blocklength attainment of G(X;Y) was never conjectured in the literature (catalog formalization artifact), and SBES(e) bounds leave an exponential-vs-polynomial gap."
-next_steps: "Archive or remove from IEEE T-IT track. Retarget to CPP/ITP for the 2,605-line Lean 4 formalization, or prove general non-attainment criteria and close the finite-blocklength rate gap for T-IT."
-tags: [common-information, exact-common-information, lean4, archive]
+verdict_summary: "Sound, self-contained finite-blocklength non-attainment theorem for SBES(e) with explicit lower/upper bounds and a 2,605-line kernel-verified Lean 4 proof; retained as a technical note rather than an IEEE T-IT Regular Paper due to single-source scope and the exponential-vs-polynomial rate gap (needs repo-path cleanup and standalone reframing before posting)."
+next_steps: "Strip internal repository paths/lockfile references from main.tex and reframe honestly as an original finite-blocklength non-attainment note (or CPP/ITP Lean formalization report). To target IEEE T-IT later, close the SBES(e) scaling gap or establish general non-attainment criteria."
+tags: [common-information, exact-common-information, lean4, technical-note]
 ---
 
 # Associate Editor & Referee Report: *Finite-Blocklength Non-Attainment for Exact Common Information*
 
 ## Editorial Verdict
 
-**Reject / archive for *IEEE Transactions on Information Theory* (Tier 4 — marked for archival or deletion from the T-IT submission track).**
+**Retain as `technical-note` (arXiv Technical Note / CPP or ITP Lean Formalization Report; not yet ready as an *IEEE Transactions on Information Theory* Regular Paper).**
 
-Unlike several other catalog disproofs, the mathematics in this manuscript is **sound and well-organized**: the strict finite-$n$ lower bound for $\mathrm{SBES}(e)$ ($e \in (1/2, 1)$) via Pinsker stability at the extremal all-zero/all-erasure corners, the elementary combinatorial shell-covering upper bound $h(e) + O((\log n)/n)$, and the 2,605-line kernel-verified Lean 4 disproof at $e = 3/4$ are all technically clean. Nevertheless, the paper suffers from a fatal scope and significance problem for *IEEE Transactions on Information Theory*.
+The mathematics in this manuscript is **sound and well-organized**: the strict finite-$n$ lower bound for $\mathrm{SBES}(e)$ ($e \in (1/2, 1)$) via Pinsker stability at the extremal all-zero/all-erasure corners, the elementary combinatorial shell-covering upper bound $h(e) + O((\log n)/n)$, and the 2,605-line kernel-verified Lean 4 proof at $e = 3/4$ are all technically clean. While the finite-blocklength non-attainment question originated internally rather than from an external conjecture, the theorem itself is mathematically solid; it is classified as a `technical-note` (rather than `t-it-ready`) because of its single-source scope, the exponential-vs-polynomial rate gap, and remaining repository-internal framing in `main.tex`.
 
 ---
 

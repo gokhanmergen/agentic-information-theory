@@ -1,7 +1,7 @@
 ---
 id: renyi-leftover-hash-adaptive-leakage-amplification
 title: "Sharp Rényi-Entropy Leftover Hash Amplification Under Adaptive Bounded-Storage Leakage"
-status: under-pressure
+status: unclear-priority
 kind: hypothesis
 category: security-privacy
 proposed_by: gemini-neon

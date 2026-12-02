@@ -1,7 +1,7 @@
 ---
 id: list-decoding-linear-vs-nonlinear-entropy-barrier
 title: "Sharp List-Size Separation Between Linear and Nonlinear Binary Codes Near Capacity"
-status: proposed
+status: unclear-priority
 kind: hypothesis
 category: coding-theory
 proposed_by: gemini-neon

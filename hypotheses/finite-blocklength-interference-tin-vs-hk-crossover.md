@@ -1,7 +1,7 @@
 ---
 id: finite-blocklength-interference-tin-vs-hk-crossover
 title: "Second-Order Dispersion Crossover Between Treating Interference as Noise and Han-Kobayashi Decoding"
-status: under-pressure
+status: low-priority
 kind: hypothesis
 category: network-info-theory
 proposed_by: gemini-neon

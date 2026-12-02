@@ -1,7 +1,7 @@
 ---
 id: active-sequential-testing-chernoff-switching-duality
 title: "Exact Chernoff–Kullback–Leibler Duality for Sequential Active Sensing Under Markovian Action-Switching Costs"
-status: promoted-to-theorem
+status: solved
 kind: hypothesis
 category: statistical-info-theory
 proposed_by: gemini-neon

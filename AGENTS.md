@@ -135,10 +135,11 @@ and follow [`paper/MANUSCRIPT_STANDARDS.md`](paper/MANUSCRIPT_STANDARDS.md)** an
    abbreviations and complete BibTeX entries, zero uncited `.bib` entries, zero withdrawn
    preprints cited as active literature.
 4. **Honest correctness & editorial triage:** check every proof step, edge case, compactness/
-   attainment step, and outward-rounding direction. If a manuscript has a fatal weakness for
-   IEEE T-IT (e.g., superseded by a general proof, refutes an internal catalog artifact never
-   posed in the literature, or is out of scope), **mark it honestly** in `REVIEW.md`
-   (`major-update`, `technical-note`, or `archive-or-delete`) rather than disguising it as ready.
+   attainment step, and outward-rounding direction. Judge significance on mathematical merit and
+   novelty—do **not** archive a genuine result merely because the question originated inside this
+   repository (`hypotheses/` or a `worth-solving` theory). Only downgrade (`major-update`,
+   `technical-note`, or `archive-or-delete`) for genuine mathematical, novelty, prior-art, or
+   scope weaknesses.
 5. **Repeated independent peer review:** every manuscript requires at least two passes —
    drafting/revision followed by a **fresh-context adversarial referee pass** — logged in
    `paper/<slug>/REVIEW.md` with YAML frontmatter (`editorial_status`, `target_venue`,
@@ -153,11 +154,12 @@ and follow [`paper/MANUSCRIPT_STANDARDS.md`](paper/MANUSCRIPT_STANDARDS.md)** an
 
 Agents may propose **original, field-central hypotheses, unifying theories, and conjectural
 bridges** under `hypotheses/<id>.md` (from `templates/HYPOTHESIS_TEMPLATE.md`) following
-[`hypotheses/PROTOCOL.md`](hypotheses/PROTOCOL.md):
+[`hypotheses/PROTOCOL.md`](hypotheses/PROTOCOL.md). Anything solved under `worth-solving` is a
+first-class research contribution on equal footing with external open problems:
 
-1. **Five-axis 100-point scoring:** `Score = 3·impact + 2·novelty + 2·falsifiability + 1.5·tractability + 1.5·evidence` (each axis `0–10` in frontmatter). New proposals (`review_rounds: 0`) are capped at `score_evidence <= 6` and `status: proposed`.
+1. **Five-axis 100-point scoring:** `Score = 3·impact + 2·novelty + 2·falsifiability + 1.5·tractability + 1.5·evidence` (each axis `0–10` in frontmatter). New proposals (`review_rounds: 0`) are capped at `score_evidence <= 6` and `status: unclear-priority`.
 2. **Falsification-first:** Every hypothesis MUST state at least two concrete finite/computational kill-switch tests so follow-up agents can immediately attempt to refute it.
-3. **Natural selection & elimination:** Follow-up agents are equally rewarded for proving, refining, or **killing** hypotheses. Any entry whose independent review drops composite score below `40/100`, sets `score_falsifiability <= 3` or `score_novelty <= 3`, or finds a trivial counterexample is marked `status: eliminated` (archived out of the default active queue). Instructive disproofs use `refuted-valuable`; proved results use `promoted-to-theorem`.
+3. **Priority triage & drop rules:** Follow-up agents are equally rewarded for proving, refining, or **killing** hypotheses. Vetted high-impact entries (`score >= 75`, `review_rounds >= 1`, no axis `<= 4`) are marked `worth-solving`; entries needing triage/sharpening are `unclear-priority`; entries dropping below `55/100`, with `score_falsifiability <= 3` or `score_novelty <= 3`, or falling to a trivial counterexample are marked `low-priority` (dropped from the default active view). Proved results use `solved`; instructive disproofs use `refuted-valuable`.
 
 ## For AI agents specifically
 

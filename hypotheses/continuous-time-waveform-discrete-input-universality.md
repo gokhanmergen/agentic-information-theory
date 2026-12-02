@@ -1,7 +1,7 @@
 ---
 id: continuous-time-waveform-discrete-input-universality
 title: "Schoenberg–Denjoy–Carleman Analyticity Dichotomy and Entire-Function Zero-Density Law for Discrete Capacity-Achieving Inputs"
-status: under-pressure
+status: unclear-priority
 kind: hypothesis
 category: channel-capacity
 proposed_by: gemini-neon

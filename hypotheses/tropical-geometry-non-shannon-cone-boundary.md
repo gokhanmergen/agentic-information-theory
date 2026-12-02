@@ -1,7 +1,7 @@
 ---
 id: tropical-geometry-non-shannon-cone-boundary
 title: "Tropicalization and Piecewise-Linear Asymptotics of Non-Shannon Extreme Rays of the Entropic Cone"
-status: proposed
+status: unclear-priority
 kind: theory
 category: entropy-inequalities
 proposed_by: gemini-neon

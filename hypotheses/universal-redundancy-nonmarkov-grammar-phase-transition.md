@@ -1,7 +1,7 @@
 ---
 id: universal-redundancy-nonmarkov-grammar-phase-transition
 title: "Minimax Universal Redundancy Phase Transition Between Context-Tree Weighting and Grammar-Based Compression on Long-Memory Sources"
-status: active-priority
+status: worth-solving
 kind: hypothesis
 category: source-coding
 proposed_by: gemini-neon

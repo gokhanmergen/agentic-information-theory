@@ -1,7 +1,7 @@
 ---
 id: quantum-reverse-shannon-catalytic-dimension-law
 title: "Minimal Entanglement-Catalyst Dimension Law Governing One-Shot Non-Catalytic vs. Catalytic Quantum Channel Simulation Overhead"
-status: eliminated
+status: low-priority
 kind: hypothesis
 category: quantum-info
 proposed_by: gemini-neon

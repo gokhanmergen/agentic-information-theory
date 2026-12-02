@@ -1,7 +1,7 @@
 ---
 id: ag-tower-subfield-projection-binary-gv-obstruction
 title: "Weil-Bound & Frobenius-Orbit Projection Obstruction for Binary Codes from Fixed-Field Algebraic-Geometry Towers"
-status: under-pressure
+status: unclear-priority
 kind: obstruction
 category: coding-theory
 proposed_by: gemini-neon

@@ -1,7 +1,7 @@
 ---
 id: aperiodic-sequence-autocorrelation-capacity-tradeoff
 title: "Information-Theoretic Uncertainty Law Between Sequence Aperiodic Autocorrelation (Merit Factor) and Constrained Spectral-Null Channel Capacity"
-status: under-pressure
+status: unclear-priority
 kind: conjecture-bridge
 category: channel-capacity
 proposed_by: gemini-neon

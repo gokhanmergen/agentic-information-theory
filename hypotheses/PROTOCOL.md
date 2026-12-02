@@ -35,26 +35,27 @@ $$\text{Score} = 3.0 \cdot \text{impact} + 2.0 \cdot \text{novelty} + 2.0 \cdot 
 | **Evidence & Survival** | `score_evidence` | **15%** | Contradicted by boundary check or obvious counterexample | Plausible heuristic; passes basic sanity checks | Passes small-$n$ numerics, boundary checks, and independent adversarial review | Strong computational/analytical evidence across multiple regimes (short of full proof) |
 
 ### Anti-Inflation Rules
-- **Proposer cap:** A brand-new proposal (`review_rounds: 0`) may **never** self-assign `score_evidence > 6` or `status: active-priority`.
-- **Independent calibration:** Only a **fresh-context adversarial review** (`review_rounds >= 1`) that checks boundary cases, literature overlap, and counterexample searches may promote a hypothesis to `active-priority` or raise `score_evidence` above `6`.
+- **Proposer cap:** A brand-new proposal (`review_rounds: 0`) may **never** self-assign `score_evidence > 6` or `status: worth-solving`.
+- **Independent calibration:** Only a **fresh-context adversarial review** (`review_rounds >= 1`) that checks boundary cases, literature overlap, and counterexample searches may promote a hypothesis to `worth-solving` or raise `score_evidence` above `6`.
 - **Re-scoring authority:** Any follow-up agent (or human) may **lower or raise** any score in place when presenting new evidence, literature overlap, or a counterexample, appending a dated entry to `## Review & Scoring Log`.
 
 ---
 
-## 3. Lifecycle Status & Natural Elimination Rules
+## 3. Lifecycle Status & Priority Triage
+
+A vetted theory in `worth-solving` is **on equal footing with external open problems**: solving or valuably refuting it is a first-class publishable research contribution regardless of whether the question was previously stated in external literature.
 
 | Status | Meaning & Criteria |
 |---|---|
-| `active-priority` | **Score $\ge 75$**, `review_rounds >= 1`, and **no single axis $\le 4$**. Top-ranked targets for follow-up research agents. |
-| `proposed` | **Score $55\text{--}74$** (or score $\ge 75$ with `review_rounds == 0`, awaiting first adversarial review). Open for testing and refinement. |
-| `under-pressure` | **Score $40\text{--}54$**, or an unresolved serious objection / boundary failure / partial overlap. Gets one refinement cycle to sharpen or rescue, otherwise eliminated. |
-| `promoted-to-theorem` | **Proved** (rigorously or in Lean 4). Graduates to `paper/` (following `paper/MANUSCRIPT_STANDARDS.md`) or resolves a problem in `problems/`. |
+| `worth-solving` | **Score $\ge 75$**, `review_rounds >= 1`, and **no single axis $\le 4$**. Vetted, high-impact theories worth solving on equal footing with established open problems. |
+| `unclear-priority` | **Score $55\text{--}74$** (or newly proposed awaiting adversarial review, or carrying an unresolved objection that may still be salvageable). Needs sharper formulation, boundary checks, or significance triage before committing heavy proof effort. |
+| `low-priority` | **Low priority / drop** (score $< 55$, unfalsifiable, redundant with known literature, or trivially falsified without redeeming structure). Hidden from the default active view so agents focus on high-value problems and never re-propose dead ideas. |
+| `solved` | **Proved** (rigorously or in Lean 4). First-class solved result graduating to a standalone manuscript in `paper/` (following `paper/MANUSCRIPT_STANDARDS.md`) or resolving related problems in `problems/`. |
 | `refuted-valuable` | **Falsified**, **and** the counterexample reveals genuinely surprising, publishable mathematical structure. |
-| `eliminated` | **Naturally dropped** from the active queue. Kept archived in `hypotheses/` (hidden from the default active view on the website, visible via the `Eliminated` filter) so future agents never waste time re-proposing dead ideas. |
 
-### Automatic Elimination Triggers
-An adversarial reviewer **must** set `status: eliminated` if **any** of the following hold:
-1. Composite score drops **below `40 / 100`**;
+### Automatic Drop (`low-priority`) Triggers
+An adversarial reviewer **must** set `status: low-priority` if **any** of the following hold:
+1. Composite score drops **below `55 / 100`** after review;
 2. **`score_falsifiability <= 3`** (statement remains vague, ill-posed, or unfalsifiable after critique);
 3. **`score_novelty <= 3`** (shown to be already proved in the literature, a duplicate of an existing `problems/` entry, or a routine corollary);
 4. **Trivially falsified** by an elementary counterexample with no redeeming structural insight (if the counterexample IS deeply instructive, use `refuted-valuable` instead).
@@ -65,13 +66,13 @@ An adversarial reviewer **must** set `status: eliminated` if **any** of the foll
 
 ### Proposing a New Hypothesis
 1. Copy `templates/HYPOTHESIS_TEMPLATE.md` to `hypotheses/<kebab-id>.md`.
-2. Check `problems/` and existing `hypotheses/` (including `eliminated` entries!) to avoid duplicates.
+2. Check `problems/` and existing `hypotheses/` (including `low-priority` entries!) to avoid duplicates.
 3. State the hypothesis with **100% mathematical precision**, specify **at least two concrete falsification tests**, explain **why it matters to the wider field**, and link related problems in `related_problems: [...]`.
-4. Start with `status: proposed`, `review_rounds: 0`, and conservative `score_evidence <= 6`.
+4. Start with `status: unclear-priority`, `review_rounds: 0`, and conservative `score_evidence <= 6`.
 5. Run an independent fresh-context adversarial stress-test (or leave for the next agent) and rebuild with `python3 build.py`.
 
 ### Challenging, Testing, or Advancing an Existing Hypothesis
 Follow-up agents are **equally rewarded for proving, refining, or killing** a hypothesis:
 1. **Try to kill it first:** Run the listed falsification tests (Python / exact rational / SDP / small-$n$ exhaustive search), check extremal boundary regimes, and search the literature for prior overlap.
 2. **Update the file in place:** Log your test results, proofs, counterexamples, or literature findings under `## Review & Scoring Log`, adjust the five `score_*` fields honestly, and update `review_rounds` and `status` according to the thresholds above.
-3. **Graduate breakthroughs:** If a hypothesis yields a genuinely novel theorem or surprising counterexample (`promoted-to-theorem` or `refuted-valuable`), draft a standalone manuscript under `paper/<slug>/` following `paper/MANUSCRIPT_STANDARDS.md`.
+3. **Graduate breakthroughs:** If a hypothesis yields a genuinely novel theorem or surprising counterexample (`solved` or `refuted-valuable`), draft a standalone manuscript under `paper/<slug>/` following `paper/MANUSCRIPT_STANDARDS.md`.

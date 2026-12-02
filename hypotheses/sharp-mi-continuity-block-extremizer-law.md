@@ -1,7 +1,7 @@
 ---
 id: sharp-mi-continuity-block-extremizer-law
 title: "Two-Parameter Block-Extremizer Law for Classical Mutual Information Continuity and the Two-Qubit BLT Phase Transition"
-status: under-pressure
+status: unclear-priority
 kind: hypothesis
 category: statistical-info-theory
 proposed_by: gemini-neon

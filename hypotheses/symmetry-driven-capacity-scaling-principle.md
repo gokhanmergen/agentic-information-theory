@@ -1,7 +1,7 @@
 ---
 id: symmetry-driven-capacity-scaling-principle
 title: "Quantitative Symmetry–Polarization Principle for Capacity-Achieving Linear Codes"
-status: under-pressure
+status: unclear-priority
 kind: theory
 category: coding-theory
 proposed_by: gemini-neon

@@ -1,7 +1,7 @@
 ---
 id: real-interference-alignment-diophantine-snr-threshold
 title: "Diophantine Approximation & Additive-Energy Threshold for Finite-SNR Collapse of Real Interference Alignment"
-status: under-pressure
+status: low-priority
 kind: hypothesis
 category: network-info-theory
 proposed_by: gemini-neon

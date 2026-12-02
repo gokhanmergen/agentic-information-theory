@@ -1,7 +1,7 @@
 ---
 id: finite-state-capacity-spectral-dual-analyticity
 title: "Spectral-Gap Dual Convergence and Real-Analyticity for Primitively Mixing Finite-State Channels"
-status: under-pressure
+status: low-priority
 kind: theory
 category: channel-capacity
 proposed_by: gemini-neon

@@ -1,7 +1,7 @@
 ---
 id: or-product-spectral-phase-transition-c5
 title: "s = 3 Phase Transition and Asymptotic-Spectrum Barrier for Co-Normal (OR) Powers of Odd Cycles"
-status: proposed
+status: unclear-priority
 kind: hypothesis
 category: zero-error
 proposed_by: gemini-neon

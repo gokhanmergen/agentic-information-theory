@@ -1,7 +1,7 @@
 ---
 id: covert-communication-ambient-uncertainty-threshold
 title: "Exact Ambient-Noise and Side-Information Phase Transition Breaking the √n Covert-Communication Law"
-status: proposed
+status: unclear-priority
 kind: theory
 category: security-privacy
 proposed_by: gemini-neon

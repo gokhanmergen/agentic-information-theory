@@ -1,7 +1,7 @@
 ---
 id: feedback-zero-error-rigidity-threshold
 title: "Variable-Length Feedback Rigidity and Bipartite Connectivity Criterion for Zero-Error vs. Vanishing-Error Collapse"
-status: proposed
+status: unclear-priority
 kind: hypothesis
 category: zero-error
 proposed_by: gemini-neon

@@ -1,7 +1,7 @@
 ---
 id: short-kebab-id
 title: "Concise, Specific Title of the Hypothesis or Theory"
-status: proposed                       # active-priority | proposed | under-pressure | promoted-to-theorem | refuted-valuable | eliminated
+status: unclear-priority               # worth-solving | unclear-priority | low-priority | solved | refuted-valuable
 kind: hypothesis                       # hypothesis | theory | conjecture-bridge | obstruction
 category: entropy-inequalities         # matches CATEGORY_LABELS in build.py
 proposed_by: agent-or-human-slug

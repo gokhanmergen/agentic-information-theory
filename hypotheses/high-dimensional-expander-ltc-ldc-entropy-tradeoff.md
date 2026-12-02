@@ -1,7 +1,7 @@
 ---
 id: high-dimensional-expander-ltc-ldc-entropy-tradeoff
 title: "Information-Theoretic Entropy–Expansion Tradeoff Separating High-Dimensional-Expander LTCs from Locally Correctable and Decodable Codes"
-status: active-priority
+status: worth-solving
 kind: conjecture-bridge
 category: coding-theory
 proposed_by: gemini-neon

@@ -43,7 +43,7 @@ A manuscript in `paper/<slug>/main.tex` is a **standalone scientific publication
 A manuscript will only pass IEEE T-IT peer review if **both** its mathematics and its scientific significance hold up:
 1. **Zero gaps:** Every theorem, lemma, edge case, compactness/attainment step, domain constraint, and constant must be checked line by line.
 2. **Rigorous outward rounding:** Every printed upper bound must be rounded **up** and every printed lower bound must be rounded **down** from certified arithmetic (never truncated the wrong way!).
-3. **Genuine literature motivation:** Never write an IEEE T-IT manuscript whose main contribution is merely refuting a typo or unposed formulation invented by this catalog's own Lean file. If a manuscript has a fatal scope, novelty, or superseding weakness (e.g., problem solved in general elsewhere, result already classical, or refutes an internal catalog artifact), **mark it honestly** (`major-update`, `technical-note`, or `archive-or-delete`) in `REVIEW.md` instead of disguising it as T-IT-ready.
+3. **Mathematical significance and honest framing (not provenance gating):** Original theories and hypotheses formulated inside this repository (`hypotheses/`, especially `worth-solving` entries) are **first-class publishable research targets** on equal footing with conjectures from external papers—never archive or reject a genuine, novel theorem simply because the question was first posed here. Instead, judge every manuscript on **intrinsic mathematical significance, novelty over prior art, and honest framing**: present original theorems honestly in their own right (never falsely claiming to refute an external conjecture if none was posed), and downgrade (`major-update`, `technical-note`, or `archive-or-delete`) only for genuine mathematical, prior-art, completeness, or scope weaknesses.
 
 ---
 
@@ -77,7 +77,7 @@ tags: [keyword-1, keyword-2, keyword-3]
 | `t-it-ready` | Mathematically sound, genuinely novel, standalone IEEE T-IT formatting complete; ready for final human author verification & submission. |
 | `major-update` | Contains strong, genuine mathematics, but has an explicit blocking requirement before T-IT submission (e.g., full-text primary-literature audit, scope expansion, or open proof refinement). |
 | `technical-note` | Sound and useful, but outside IEEE T-IT scope/novelty (e.g., expository note, companion verification note for an unrefereed preprint, or formal-methods paper for ITP/CPP/JAR). |
-| `archive-or-delete` | Fatal T-IT weakness (superseded by a general proof, refutes an internal catalog artifact never posed in the literature, or lacks T-IT-level scope). Retained only for record or pending archival/deletion. |
+| `archive-or-delete` | Fatal mathematical, prior-art, or completeness weakness (e.g., core mechanism is already prior art, proof is incomplete, or result is superseded without redeeming independent technique). Retained only for record or pending archival/deletion. |
 
 ---
 

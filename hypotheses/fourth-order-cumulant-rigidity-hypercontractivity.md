@@ -1,7 +1,7 @@
 ---
 id: fourth-order-cumulant-rigidity-hypercontractivity
 title: "Fourth-Order Spectral Rigidity Characterizing Bonami–Beckner Hypercontractivity for Reversible Semigroup Kernels"
-status: eliminated
+status: low-priority
 kind: hypothesis
 category: statistical-info-theory
 proposed_by: gemini-neon

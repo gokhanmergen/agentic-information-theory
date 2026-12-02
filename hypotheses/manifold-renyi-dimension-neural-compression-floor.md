@@ -1,7 +1,7 @@
 ---
 id: manifold-renyi-dimension-neural-compression-floor
 title: "Rényi Information-Dimension & MMSE-Oscillation Law for High-Rate Learned Compression on Singular Data Manifolds"
-status: proposed
+status: unclear-priority
 kind: conjecture-bridge
 category: source-coding
 proposed_by: gemini-neon

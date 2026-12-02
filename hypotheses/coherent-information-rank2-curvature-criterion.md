@@ -1,7 +1,7 @@
 ---
 id: coherent-information-rank2-curvature-criterion
 title: "Rank-2 Complementary-Entropy Curvature Criterion for Coherent-Information Superadditivity on Pauli Qubit Channels"
-status: proposed
+status: unclear-priority
 kind: hypothesis
 category: quantum-info
 proposed_by: gemini-neon

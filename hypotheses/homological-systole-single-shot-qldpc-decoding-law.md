@@ -1,7 +1,7 @@
 ---
 id: homological-systole-single-shot-qldpc-decoding-law
 title: "Coboundary-Expansion and Thermodynamic Energy-Barrier Law for Single-Shot Fault-Tolerant Decoding of Good Quantum LDPC Codes"
-status: under-pressure
+status: low-priority
 kind: theory
 category: quantum-info
 proposed_by: gemini-neon

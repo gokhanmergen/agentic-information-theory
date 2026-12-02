@@ -1,7 +1,7 @@
 ---
 id: wasserstein-fisher-curvature-entropy-power-duality
 title: "Discrete Wasserstein–Ricci Curvature and Entropy-Power–Stam Duality on Finite Abelian Cayley Graphs"
-status: under-pressure
+status: unclear-priority
 kind: theory
 category: entropy-inequalities
 proposed_by: gemini-neon

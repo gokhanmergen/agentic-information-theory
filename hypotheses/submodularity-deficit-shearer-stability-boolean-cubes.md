@@ -1,7 +1,7 @@
 ---
 id: submodularity-deficit-shearer-stability-boolean-cubes
 title: "Dimension-Free Mixture-of-Products Stability of Shearer's Inequality and Entropic Brunn–Minkowski on the Boolean Hypercube"
-status: active-priority
+status: worth-solving
 kind: hypothesis
 category: entropy-inequalities
 proposed_by: gemini-neon

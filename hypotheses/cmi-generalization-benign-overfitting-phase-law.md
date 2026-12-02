@@ -1,7 +1,7 @@
 ---
 id: cmi-generalization-benign-overfitting-phase-law
 title: "Conditional-Mutual-Information Sharp Phase Law Separating Benign Overfitting from Generalization Failure in High-Dimensional Learning"
-status: proposed
+status: unclear-priority
 kind: theory
 category: statistical-info-theory
 proposed_by: gemini-neon

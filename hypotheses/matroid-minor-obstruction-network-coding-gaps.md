@@ -1,7 +1,7 @@
 ---
 id: matroid-minor-obstruction-network-coding-gaps
 title: "Asymptotic vs. Finite-File Matroid-Minor Dichotomy for Linear–Nonlinear Network Coding Gaps"
-status: proposed
+status: unclear-priority
 kind: conjecture-bridge
 category: network-coding
 proposed_by: gemini-neon

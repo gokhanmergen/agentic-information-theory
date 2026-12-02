@@ -1,7 +1,7 @@
 ---
 id: coded-computing-tensor-rank-straggler-frontier
 title: "Bilinear Tensor-Rank Frontier for Exact and Approximate Coded Distributed Matrix Computation Under Stragglers and Collusion"
-status: proposed
+status: unclear-priority
 kind: theory
 category: network-coding
 proposed_by: gemini-neon

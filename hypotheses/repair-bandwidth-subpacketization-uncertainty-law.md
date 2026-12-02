@@ -1,7 +1,7 @@
 ---
 id: repair-bandwidth-subpacketization-uncertainty-law
 title: "Smooth Bandwidth–Sub-Packetization Uncertainty Principle for Exact-Repair MDS Codes"
-status: active-priority
+status: worth-solving
 kind: hypothesis
 category: network-coding
 proposed_by: gemini-neon

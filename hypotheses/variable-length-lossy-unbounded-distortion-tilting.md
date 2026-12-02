@@ -1,7 +1,7 @@
 ---
 id: variable-length-lossy-unbounded-distortion-tilting
 title: "Cramér-Esscher Exponential-Tilting Universality for Variable-Length Lossy Source Coding Under Unbounded Distortions"
-status: proposed
+status: unclear-priority
 kind: hypothesis
 category: source-coding
 proposed_by: gemini-neon

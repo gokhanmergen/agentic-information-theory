@@ -1,7 +1,7 @@
 ---
 id: binary-input-marton-tightness-dichotomy
 title: "Universal Binary-Input Tightness Dichotomy for Marton's Inner Bound"
-status: active-priority
+status: worth-solving
 kind: hypothesis
 category: network-info-theory
 proposed_by: gemini-neon

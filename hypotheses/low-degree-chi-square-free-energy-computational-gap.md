@@ -1,7 +1,7 @@
 ---
 id: low-degree-chi-square-free-energy-computational-gap
 title: "Low-Degree Likelihood-Ratio Free-Energy Criterion Predicting Statistical-to-Computational Gaps Across Planted Inference Models"
-status: under-pressure
+status: unclear-priority
 kind: theory
 category: statistical-info-theory
 proposed_by: gemini-neon

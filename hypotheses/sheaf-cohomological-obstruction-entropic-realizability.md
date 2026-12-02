@@ -1,7 +1,7 @@
 ---
 id: sheaf-cohomological-obstruction-entropic-realizability
 title: "Sheaf-Cohomological Gluing Obstructions to Joint Entropic and Linear-Rank Realizability Beyond Four Variables"
-status: eliminated
+status: low-priority
 kind: conjecture-bridge
 category: entropy-inequalities
 proposed_by: gemini-neon

@@ -1,7 +1,7 @@
 ---
 id: causal-feedback-directed-information-minimax-game
 title: "Dynamic Zero-Sum Directed-Information Game Characterization of Multi-User Feedback Capacity"
-status: under-pressure
+status: low-priority
 kind: theory
 category: network-info-theory
 proposed_by: gemini-neon

@@ -1,7 +1,7 @@
 ---
 id: type-manifold-second-order-dispersion-dichotomy
 title: "Type-Manifold Curvature Criterion for Gaussian vs. Non-Gaussian Second-Order Dispersion in Network Source Coding"
-status: under-pressure
+status: unclear-priority
 kind: theory
 category: source-coding
 proposed_by: gemini-neon

@@ -1,22 +1,22 @@
 ---
 paper: n4-courtade-kumar
-editorial_status: archive-or-delete
-target_venue: "Archived — Superseded (Do Not Submit)"
+editorial_status: technical-note
+target_venue: "Independent Technical Note / arXiv (Superseded for Journal Submission)"
 category: entropy-inequalities
 review_rounds: 2
 last_reviewed: 2026-12-01
-verdict_summary: "Superseded by four Sept.–Nov. 2026 general all-n proofs of the Courtade–Kumar conjecture (including an end-to-end Lean 4 formalization); relies on experimental mpmath.iv and has minor proof blemishes in Lemma 2 and Remark 1."
-next_steps: "Archive or delete from submission track; retain only as a historical record if desired, and do not submit to IEEE T-IT or any journal."
-tags: [courtade-kumar, boolean-functions, computer-assisted-proof, archive]
+verdict_summary: "Self-contained computer-assisted n=4 proof via NPN classification, analytic low/high-noise endpoint lemmas, and interval arithmetic—an independent derivation using different techniques from the Sept.–Nov. 2026 general all-n proofs; retained as a technical note (not for IEEE T-IT journal submission)."
+next_steps: "Optionally patch the two minor Round 2 proof blemishes (Lemma 2 monotonicity phrasing and Remark 1 uniqueness note) and replace experimental mpmath.iv with Arb/FLINT if posting as an arXiv technical note."
+tags: [courtade-kumar, boolean-functions, computer-assisted-proof, technical-note]
 ---
 
 # Editorial & Referee Report on *"The Most Informative Boolean Function Conjecture Holds for $n = 4$"*
 
-## Round 2 Editorial Verdict (2026-12-01): Marked for Archival / Deletion
+## Round 2 Editorial Verdict (2026-12-01): Technical Note (Not for IEEE T-IT)
 
-**Disposition: Archive or delete — do NOT submit to *IEEE Transactions on Information Theory* or any other venue.**
+**Disposition: `technical-note` — retain as a standalone technical note / independent derivation (do NOT submit to *IEEE Transactions on Information Theory*, since general all-$n$ proofs appeared in Sept.–Nov. 2026).**
 
-### Reasons for Archival / Deletion
+### Context & Remaining Minor Items
 1. **Completely superseded by general all-$n$ proofs (Sept.–Nov. 2026):** Between September and November 2026, four independent groups proved the Courtade–Kumar conjecture in full generality for all $n \ge 1$, all $\alpha \in (0, \tfrac12)$, and all (possibly unbalanced) Boolean functions:
    - Z. Chen, A. Gohari, A. Javanmard, H. Lin, V. Mirrokni, C. Nair, and D. P. Woodruff (`arXiv:2609.24931`, Sept. 2026), including an end-to-end Lean 4 formalization;
    - V. K. Ky and T. Tran (`arXiv:2609.24184`, Sept. 2026);

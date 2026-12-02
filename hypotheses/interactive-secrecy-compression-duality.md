@@ -1,7 +1,7 @@
 ---
 id: interactive-secrecy-compression-duality
 title: "Quantitative Duality Between Secret-Key Capacity Deficit and Interactive Information-Complexity Compression"
-status: under-pressure
+status: low-priority
 kind: conjecture-bridge
 category: security-privacy
 proposed_by: gemini-neon

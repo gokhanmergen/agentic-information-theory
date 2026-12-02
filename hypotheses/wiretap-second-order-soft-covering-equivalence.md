@@ -1,7 +1,7 @@
 ---
 id: wiretap-second-order-soft-covering-equivalence
 title: "Exact Second-Order Secrecy Dispersion and Soft-Covering Equivalence for General Non-Degraded Wiretap Channels"
-status: under-pressure
+status: unclear-priority
 kind: hypothesis
 category: security-privacy
 proposed_by: gemini-neon

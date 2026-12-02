@@ -1,7 +1,7 @@
 ---
 id: fourier-entropy-influence-optimal-code-universality
 title: "Boolean Fourier Entropy–Influence Concentration Governs Linear-Code Error Exponents, Asymmetric DMC Capacity, Polarization Speed, and Normality"
-status: under-pressure
+status: unclear-priority
 kind: conjecture-bridge
 category: coding-theory
 proposed_by: gemini-neon

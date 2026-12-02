@@ -1,7 +1,7 @@
 ---
 id: streaming-network-coding-delay-burst-uncertainty
 title: "Fundamental Delay–Burst–Throughput Uncertainty Law for Causal Streaming Codes Over Multi-Hop Erasure Networks"
-status: active-priority
+status: worth-solving
 kind: hypothesis
 category: network-coding
 proposed_by: gemini-neon

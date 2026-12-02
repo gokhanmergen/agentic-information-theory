@@ -1,7 +1,7 @@
 ---
 id: correlated-network-separation-breakdown-bottleneck
 title: "Sharp Information-Bottleneck Criterion for Source-Channel Separation Failure in Correlated Multi-User Networks"
-status: proposed
+status: unclear-priority
 kind: hypothesis
 category: network-info-theory
 proposed_by: gemini-neon

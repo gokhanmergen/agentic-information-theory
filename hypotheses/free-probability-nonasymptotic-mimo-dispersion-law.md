@@ -1,7 +1,7 @@
 ---
 id: free-probability-nonasymptotic-mimo-dispersion-law
 title: "Free-Probability R-Transform Susceptibility and Non-Asymptotic Dispersion Law for Large-System Correlated MIMO Channels"
-status: under-pressure
+status: unclear-priority
 kind: theory
 category: channel-capacity
 proposed_by: gemini-neon

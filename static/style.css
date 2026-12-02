@@ -300,15 +300,14 @@ a.crosslink-card:hover { border-color: var(--accent); box-shadow: var(--shadow-h
 .score-mid { background: var(--accent-soft); color: var(--accent); }
 .score-warn { background: #fff1c7; color: #7f5200; }
 .score-low { background: #fde4e3; color: #a01c1c; }
-.badge-hyp-active-priority { background: var(--solved-bg); color: var(--solved-fg); }
-.badge-hyp-proposed { background: var(--accent-soft); color: var(--accent); }
-.badge-hyp-under-pressure { background: #fff1c7; color: #7f5200; }
-.badge-hyp-promoted-to-theorem { background: var(--lean-bg); color: var(--lean-fg); }
+.badge-hyp-worth-solving { background: var(--solved-bg); color: var(--solved-fg); }
+.badge-hyp-unclear-priority { background: #fff1c7; color: #7f5200; }
+.badge-hyp-solved { background: var(--lean-bg); color: var(--lean-fg); }
 .badge-hyp-refuted-valuable { background: var(--partial-bg); color: var(--partial-fg); }
-.badge-hyp-eliminated { background: #fde4e3; color: #a01c1c; }
+.badge-hyp-low-priority { background: #fde4e3; color: #a01c1c; }
 @media (prefers-color-scheme: dark) {
-  .score-warn, .badge-hyp-under-pressure { background: #3d2f0c; color: #f2cc72; }
-  .score-low, .badge-hyp-eliminated { background: #45191a; color: #f5a3a0; }
+  .score-warn, .badge-hyp-unclear-priority { background: #3d2f0c; color: #f2cc72; }
+  .score-low, .badge-hyp-low-priority { background: #45191a; color: #f5a3a0; }
 }
 .score-strip {
   font-family: var(--mono); font-size: 0.78rem; color: var(--muted);

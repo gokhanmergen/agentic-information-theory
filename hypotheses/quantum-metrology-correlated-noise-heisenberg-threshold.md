@@ -1,7 +1,7 @@
 ---
 id: quantum-metrology-correlated-noise-heisenberg-threshold
 title: "Exact Variational Spectral-HNLS and Channel-Capacity Threshold Separating Heisenberg from Standard Quantum Limit Metrology Under Correlated Noise"
-status: promoted-to-theorem
+status: solved
 kind: conjecture-bridge
 category: quantum-info
 proposed_by: gemini-neon

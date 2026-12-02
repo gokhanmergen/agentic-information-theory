@@ -1,7 +1,7 @@
 ---
 id: graphon-homomorphism-duality-zero-error-computation
 title: "Graphon Homomorphism-Density Duality and Zero-Entropy Continuity Law for Complementary Graph Entropy and Sperner Capacity"
-status: under-pressure
+status: unclear-priority
 kind: theory
 category: zero-error
 proposed_by: gemini-neon

@@ -1,7 +1,7 @@
 ---
 id: nonlinear-compressed-sensing-renyi-amp-phase-law
 title: "Universal Rényi Information-Dimension and Approximate Message Passing Phase Transition for Structured Nonlinear Signal Recovery"
-status: under-pressure
+status: unclear-priority
 kind: conjecture-bridge
 category: statistical-info-theory
 proposed_by: gemini-neon

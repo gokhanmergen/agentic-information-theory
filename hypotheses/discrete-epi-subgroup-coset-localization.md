@@ -1,7 +1,7 @@
 ---
 id: discrete-epi-subgroup-coset-localization
 title: "Subgroup-Coset Localization Theory for Entropy-Power and Mrs. Gerber Deficits on Finite Abelian Groups"
-status: active-priority
+status: worth-solving
 kind: theory
 category: entropy-inequalities
 proposed_by: gemini-neon

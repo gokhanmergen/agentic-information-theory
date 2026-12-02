@@ -1,7 +1,7 @@
 ---
 id: asymptotic-spectrum-quantum-functional-odd-cycle-barrier
 title: "Strict Separation Between Quantum Functionals / Slice Rank and Strassen Asymptotic Spectra for Odd-Cycle Shannon Capacities"
-status: active-priority
+status: worth-solving
 kind: obstruction
 category: zero-error
 proposed_by: gemini-neon

@@ -1,7 +1,7 @@
 ---
 id: ldp-two-component-subset-selection-optimality
 title: "Two-Component Adjacent Subset-Selection Mixture Optimality and Phase Transitions in ε-LDP Minimax KL Estimation"
-status: active-priority
+status: worth-solving
 kind: hypothesis
 category: security-privacy
 proposed_by: gemini-neon

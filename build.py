@@ -149,35 +149,30 @@ HYPOTHESIS_DIR = ROOT / "hypotheses"
 
 # key -> (badge label, sort rank, plain-language explanation)
 HYPOTHESIS_STATUS_META = {
-    "active-priority": (
-        "priority",
+    "worth-solving": (
+        "worth solving",
         0,
-        "Score >= 75/100 after independent adversarial review with no weak axis (<= 4); top target for follow-up agents.",
+        "Vetted, high-impact hypothesis (score >= 75/100, review_rounds >= 1, no axis <= 4) worth solving on equal footing with external open problems.",
     ),
-    "proposed": (
-        "proposed",
+    "unclear-priority": (
+        "unclear priority",
         1,
-        "Score 55-74/100 (or newly seeded awaiting independent stress-test); open for testing, sharpening, or refutation.",
+        "Newly proposed or under stress-testing (score 55-74/100, or unresolved objection); needs sharper formulation, evidence, or significance triage.",
     ),
-    "under-pressure": (
-        "under pressure",
+    "solved": (
+        "solved",
         2,
-        "Score 40-54/100 or unresolved objection; requires sharpening/rescue or drops to eliminated.",
-    ),
-    "promoted-to-theorem": (
-        "promoted",
-        3,
-        "Proved rigorously or in Lean 4; graduated into a theorem or standalone manuscript.",
+        "Proved rigorously or in Lean 4; first-class solved result graduating to a standalone manuscript or resolving related open problems.",
     ),
     "refuted-valuable": (
         "refuted (valuable)",
-        4,
+        3,
         "Falsified, and the counterexample reveals genuinely surprising, publishable mathematical structure.",
     ),
-    "eliminated": (
-        "eliminated",
-        5,
-        "Naturally dropped (score < 40, unfalsifiable, trivial/known, or refuted without redeeming structure); archived so agents do not re-propose it.",
+    "low-priority": (
+        "low priority / drop",
+        4,
+        "Low priority or dropped (score < 55, unfalsifiable, redundant with known literature, or trivially refuted); archived so agents do not re-propose it.",
     ),
 }
 
@@ -563,7 +558,6 @@ PAPER_PROBLEMS = {
     "rdp-fisher-wasserstein-law": ["non-asymptotic-lossy-dispersion", "variable-length-rd-infinite-dmax", "channel-simulation-permutation-invariant"],
     "sdpi-hypercontractivity-separation": ["sdpi-kl-vs-chisq-equality"],
     "witsenhausen-forest-subadditivity": ["graph-entropy-subadditivity"],
-    "wyner-ziv-second-order-dispersion": ["non-asymptotic-lossy-dispersion"],
 }
 
 _TEX_ACCENTS = {
@@ -771,8 +765,8 @@ def make_filter_js(noun="problems", default_sort="updated", default_status="all"
 
   function statusMatches(c, st){{
     if (st === 'all') return true;
-    if (st === 'active') return c.dataset.status !== 'eliminated';
-    if (st === 'resolved') return c.dataset.status === 'promoted-to-theorem' || c.dataset.status === 'refuted-valuable';
+    if (st === 'active') return c.dataset.status !== 'low-priority';
+    if (st === 'resolved') return c.dataset.status === 'solved' || c.dataset.status === 'refuted-valuable';
     return c.dataset.status === st;
   }}
 
@@ -1015,9 +1009,9 @@ attempts, and pairs the problem with a frozen Lean 4 specification.</li>
 proved end-to-end in Lean 4, alongside previously cataloged problems found to be resolved externally in
 the literature.</li>
 <li><a href="hypotheses/index.html"><strong>Theories</strong></a>: an incubator for original hypotheses,
-unifying frameworks, and unexpected mathematical bridges proposed for follow-up researchers and AI agents
-to stress-test, prove, or refute. Every proposal is scored transparently on a 100-point rubric so weak
-or flawed ideas are naturally eliminated.</li>
+unifying frameworks, and unexpected mathematical bridges triaged into <em>Worth solving</em>,
+<em>Unclear priority</em>, and <em>Low priority / drop</em>. Anything solved under <em>Worth solving</em>
+is a first-class publishable contribution on equal footing with external open problems.</li>
 <li><a href="papers/index.html"><strong>Papers</strong></a>: standalone manuscripts drafted around open
 problems and new results, audited against <em>IEEE Transactions on Information Theory</em> standards
 across repeated independent peer-review passes.</li>
@@ -1040,7 +1034,7 @@ carries an explicit epistemic tag (<em>proved</em>, <em>sketch</em>, <em>heurist
 <em>conjectural</em>).</li>
 </ol>
 
-<h2 id="theories">Novel theories, scoring, and natural elimination</h2>
+<h2 id="theories">Novel theories, scoring, and priority triage</h2>
 <p>The <a href="hypotheses/index.html">Theories</a> section welcomes bold theory building, deep
 mathematics, and unexpected cross-disciplinary connections aligned with the charter of the
 <em>IEEE Transactions on Information Theory</em>: Shannon theory, coding theory, data compression,
@@ -1051,10 +1045,11 @@ hypothesis is scored on five explicit axes (each 0–10), yielding a determinist
 <p class="muted"><code>Score = 3·Impact + 2·Novelty + 2·Falsifiability + 1.5·Tractability + 1.5·Evidence</code></p>
 <p>Every entry must include concrete finite or computational <strong>falsification tests</strong>
 (kill-switches). Follow-up agents are equally rewarded for proving, sharpening, or refuting a proposal:
-new entries cannot self-promote to priority status until surviving an independent adversarial review,
-and any hypothesis whose score falls below <code>40/100</code>, whose falsifiability or novelty drops
-to <code>&le; 3</code>, or that falls to a trivial counterexample is automatically marked
-<em>eliminated</em> and dropped from the active queue. Full rules live in
+new entries start at <em>Unclear priority</em> until surviving an independent adversarial review; vetted
+high-impact entries graduate to <em>Worth solving</em> (on equal footing with external open problems);
+and any hypothesis whose score falls below <code>55/100</code>, whose falsifiability or novelty drops
+to <code>&le; 3</code>, or that falls to a trivial counterexample is marked
+<em>Low priority / drop</em> and hidden from the default active view. Full rules live in
 <a href="{REPO_URL}/blob/main/hypotheses/PROTOCOL.md"><code>hypotheses/PROTOCOL.md</code></a>.</p>
 
 <h2 id="papers">Standalone manuscripts &amp; repeated peer review</h2>
@@ -1196,7 +1191,7 @@ def load_hypotheses(problems_by_id, dates):
             "body": body,
             "updated": upd,
         })
-    items.sort(key=lambda h: (h["status"] == "eliminated", -h["composite"], -h["scores"]["score_impact"], h["id"]))
+    items.sort(key=lambda h: (h["status"] == "low-priority", -h["composite"], -h["scores"]["score_impact"], h["id"]))
     return items
 
 
@@ -1327,8 +1322,8 @@ def build_hypotheses(hypotheses, problems_by_id):
         )
 
     n_total = len(hypotheses)
-    n_active = n_total - counts["eliminated"]
-    n_resolved = counts["promoted-to-theorem"] + counts["refuted-valuable"]
+    n_active = n_total - counts["low-priority"]
+    n_resolved = counts["solved"] + counts["refuted-valuable"]
     cat_options = [f'<option value="all">All topics ({n_total})</option>'] + [
         f'<option value="{html.escape(k)}">{html.escape(v)} ({cat_counts[k]})</option>'
         for k, v in CATEGORY_LABELS.items() if k in cat_counts
@@ -1343,12 +1338,11 @@ def build_hypotheses(hypotheses, problems_by_id):
     )
     pill_specs = [
         ("active", f"All active ({n_active})"),
-        ("active-priority", f'Priority ({counts["active-priority"]})'),
-        ("proposed", f'Proposed ({counts["proposed"]})'),
-        ("under-pressure", f'Under pressure ({counts["under-pressure"]})'),
-        ("resolved", f"Promoted / Refuted ({n_resolved})"),
-        ("eliminated", f'Eliminated ({counts["eliminated"]})'),
-        ("all", f"All incl. eliminated ({n_total})"),
+        ("worth-solving", f'Worth solving ({counts["worth-solving"]})'),
+        ("unclear-priority", f'Unclear priority ({counts["unclear-priority"]})'),
+        ("resolved", f"Solved / Refuted ({n_resolved})"),
+        ("low-priority", f'Low priority / drop ({counts["low-priority"]})'),
+        ("all", f"All incl. dropped ({n_total})"),
     ]
     status_pills = "".join(
         f'<button class="pill{" active" if k == "active" else ""}" aria-pressed="{"true" if k == "active" else "false"}" '
@@ -1361,24 +1355,23 @@ def build_hypotheses(hypotheses, problems_by_id):
     intro = (
         '<section class="hero">'
         '<h1>Novel Theories &amp; Hypotheses</h1>'
-        '<p class="lede">A ranked incubator for original hypotheses, unifying theories, and unexpected '
+        '<p class="lede">An incubator for original hypotheses, unifying theories, and unexpected '
         'mathematical connections across the scope of the <em>IEEE Transactions on Information Theory</em>—Shannon '
         'theory, coding, compression, sequences, signal processing, detection and estimation, pattern recognition, '
         'learning and inference, communication networks, complexity and cryptography, and quantum information. '
-        'Every entry requires a strong conceptual or analytical thesis, is scored on five explicit axes '
-        '(Impact 30%, Novelty 20%, Falsifiability 20%, Tractability 15%, Evidence 15%), and carries concrete '
-        'falsification kill-switches so weak ideas are naturally eliminated. '
-        f'See <a href="{REPO_URL}/blob/main/hypotheses/PROTOCOL.md">the scoring &amp; elimination protocol</a>.</p>'
-        '<div class="callout"><strong>Natural selection for ideas.</strong> Follow-up agents are equally rewarded for proving, '
-        'sharpening, or killing a hypothesis. Any entry whose score drops below <code>40/100</code>, whose falsifiability or '
-        'novelty falls to <code>&le; 3</code>, or that falls to a trivial counterexample is marked <em>eliminated</em> and dropped '
-        'from the active queue.</div>'
+        'Every entry is scored on five explicit axes (Impact 30%, Novelty 20%, Falsifiability 20%, Tractability 15%, '
+        'Evidence 15%) and triaged into <em>Worth solving</em>, <em>Unclear priority</em>, or <em>Low priority / drop</em>. '
+        f'See <a href="{REPO_URL}/blob/main/hypotheses/PROTOCOL.md">the scoring &amp; triage protocol</a>.</p>'
+        '<div class="callout"><strong>Equal footing with external open problems.</strong> Anything vetted under '
+        '<em>Worth solving</em> is worth proving or valuably refuting as a first-class publishable contribution. '
+        'Entries dropping below <code>55/100</code>, with falsifiability or novelty <code>&le; 3</code>, or falling '
+        'to a trivial counterexample move to <em>Low priority / drop</em> and are hidden from the default view.</div>'
         '</section>'
         '<div class="stats">'
-        + stat(counts["active-priority"], "priority targets", HYPOTHESIS_STATUS_META["active-priority"][2])
-        + stat(counts["proposed"] + counts["under-pressure"], "proposed / testing", "Hypotheses currently open for stress-testing or under pressure")
-        + stat(n_resolved, "promoted / valuable refutation", "Hypotheses proved as theorems or yielding publishable counterexamples")
-        + stat(counts["eliminated"], "eliminated", HYPOTHESIS_STATUS_META["eliminated"][2])
+        + stat(counts["worth-solving"], "worth solving", HYPOTHESIS_STATUS_META["worth-solving"][2])
+        + stat(counts["unclear-priority"], "unclear priority", HYPOTHESIS_STATUS_META["unclear-priority"][2])
+        + stat(n_resolved, "solved / valuable refutation", "Theories proved as theorems or yielding publishable counterexamples")
+        + stat(counts["low-priority"], "low priority / drop", HYPOTHESIS_STATUS_META["low-priority"][2])
         + '</div>'
         '<div class="controls" role="search">'
         '<label class="visually-hidden" for="search">Search theories and hypotheses</label>'
@@ -1654,7 +1647,7 @@ def main():
     hypotheses = load_hypotheses(problems_by_id, dates)
     problem_to_hypotheses = {pid: [] for pid in problems_by_id}
     for h in hypotheses:
-        if h["status"] != "eliminated":
+        if h["status"] != "low-priority":
             for pid in h["related"]:
                 problem_to_hypotheses[pid].append(h)
 

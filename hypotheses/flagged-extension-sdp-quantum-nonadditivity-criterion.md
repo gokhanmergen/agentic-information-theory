@@ -1,7 +1,7 @@
 ---
 id: flagged-extension-sdp-quantum-nonadditivity-criterion
 title: "Flagged-Extension Semidefinite Convex-Hull Criterion for Non-Additivity of Coherent Information and Superactivation Thresholds"
-status: under-pressure
+status: unclear-priority
 kind: hypothesis
 category: quantum-info
 proposed_by: gemini-neon

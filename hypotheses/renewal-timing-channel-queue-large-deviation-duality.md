@@ -1,7 +1,7 @@
 ---
 id: renewal-timing-channel-queue-large-deviation-duality
 title: "Legendre–Fenchel Duality Between Queueing Timing-Channel Capacity and Inter-Departure Large-Deviation Rate Functions"
-status: active-priority
+status: worth-solving
 kind: theory
 category: channel-capacity
 proposed_by: gemini-neon

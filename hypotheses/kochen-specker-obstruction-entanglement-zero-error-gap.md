@@ -1,7 +1,7 @@
 ---
 id: kochen-specker-obstruction-entanglement-zero-error-gap
 title: "Kochen–Specker Projective-Packing Threshold for Entanglement-Assisted Zero-Error Capacity Separation"
-status: under-pressure
+status: unclear-priority
 kind: conjecture-bridge
 category: zero-error
 proposed_by: gemini-neon

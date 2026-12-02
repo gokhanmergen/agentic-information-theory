@@ -1,7 +1,7 @@
 ---
 id: local-randomness-outer-bound-separation
 title: "Local-Randomness Separation Principle in Tree-Structured Multiterminal Rate–Distortion"
-status: under-pressure
+status: low-priority
 kind: hypothesis
 category: source-coding
 proposed_by: gemini-neon

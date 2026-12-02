@@ -1,7 +1,7 @@
 ---
 id: index-coding-vector-linear-vs-nonlinear-threshold
 title: "Exact Vertex-Count and Field-Size Phase Transitions Between Scalar Minrank, Vector-Linear Rate, and Nonlinear Index-Coding Capacity"
-status: proposed
+status: unclear-priority
 kind: hypothesis
 category: network-coding
 proposed_by: gemini-neon

@@ -1,7 +1,7 @@
 ---
 id: rate-distortion-perception-wasserstein-barycenter-law
 title: "Wasserstein-2 Barycenter Geometry & Universal Rate Overhead of the Rate-Distortion-Perception Tradeoff"
-status: promoted-to-theorem
+status: solved
 kind: theory
 category: source-coding
 proposed_by: gemini-neon
