@@ -1,40 +1,38 @@
 ---
 paper: catalog-methodology
 editorial_status: technical-note
-target_venue: "Formal Methods Venue (ITP / CPP / JAR — Out of Scope for IEEE T-IT)"
+target_venue: "Introductory / Methodology Paper (arXiv cs.IT / Formal Methods & AI-for-Science Venue)"
 category: methodology
-review_rounds: 2
+review_rounds: 3
 last_reviewed: 2026-12-01
-verdict_summary: "Strong empirical Lean 4 formalization methodology paper (out of scope for IEEE T-IT), but counts are stale (114 vs 153+ problems), lacks a Related Work section, and needs venue formatting (acmart/llncs)."
-next_steps: "Freeze a tagged v1.0 milestone snapshot, regenerate all catalog/certificate/attempt counts cleanly, add Related Work (Formal Conjectures, miniF2F, PutnamBench), migrate to BibTeX, and format for CPP/ITP/JAR."
-tags: [lean4, formal-verification, methodology, benchmarks]
+verdict_summary: "Completely rewritten as the introductory paper for the Open Problems in Information Theory Collaboration (bridging Human IT and Agentic IT, covering all 153 problems, 50 classical theorems, 60 scored theories, 19 Lean 4 resolutions, and 16 manuscripts); passed fresh-context Pass 3 adversarial audit after fixing all 4 bibliographic metadata slips, Table 2/3/4 reconciliations, the Marton slack precision note, and line-count details; compiles with 0 errors, 0 warnings, and 0 overfull hboxes."
+next_steps: "Obtain human maintainer review and sign-off on author attribution and venue selection (arXiv / CPP / ITP / AI-for-Science track) prior to external posting."
+tags: [agentic-science, lean4, formal-verification, hypothesis-generation, methodology]
 ---
 
-# Editorial Review: *Frozen, Certified, and Often Wrong: Lessons from Formalizing 114 Open Problems in Information Theory in Lean 4*
+# Editorial & Adversarial Review Ledger: *The Open Problems in Information Theory Collaboration: Bridging Human Information Theory and Agentic Formal Science*
 
-## Editorial Verdict
+## Editorial Verdict (Round 3 — 2026-12-01)
 
-**Out of scope for *IEEE Transactions on Information Theory*; strong candidate for a formal-methods / interactive-theorem-proving venue (CPP, ITP, or *Journal of Automated Reasoning*) after snapshot refresh and structural additions.**
+- **Status:** `technical-note` (*Note / Other Venue* — introductory platform, vision, and formal-methods methodology paper; not a standard IEEE T-IT theory paper by charter, though formatted cleanly in `IEEEtran` with full BibTeX).
+- **Build check:** `tectonic -X compile main.tex` — **0 errors, 0 undefined references/citations, 0 hyperref warnings, 0 overfull hboxes**; 23/23 `.bib` entries cited; abstract 223 words.
 
-### Strengths
-- **Compelling empirical thesis:** Documents with concrete commit-level evidence how frequently carefully drafted formalizations of open research problems fail to capture the intended mathematical question (at least 28 of 109 originally frozen statements, $>25\%$).
-- **Actionable methodology:** The certificate protocol (known bounds, non-vacuity checks, textbook regression certificates, and verbatim-source provenance audits) and the six-way failure taxonomy (T1–T6) provide genuine, reusable methodology for formal mathematics benchmarks.
-- **Substantive engineering artifact:** Backed by a large Lean 4 / Mathlib Shannon-theory library, SHA-256 statement lockfile, `leanchecker` replay, and cross-formalization bridging to an independent Courtade–Kumar development.
+## Round 3 — Full Rewrite & Fresh-Context Adversarial Audit (2026-12-01)
 
-### Why It Is Not Suitable for IEEE T-IT (and What Remains Before Formal-Methods Submission)
-1. **Venue mismatch:** The contribution is empirical formalization methodology and benchmark engineering rather than new information-theoretic theorems. Its natural audience is CPP / ITP / JAR.
-2. **Stale catalog counts:** The manuscript is pinned to the 28 November 2026 snapshot (114 problems, 75 attempt files, 5 resolutions with a 30 November addendum to 14), whereas the repository has continued expanding rapidly (153+ problems and further verified solutions). Before submission, all tables and metrics should be regenerated from a tagged `v1.0` milestone commit.
-3. **Missing Related Work section:** As noted in `README.md`, there is currently no Related Work section comparing this effort with other formal open-problem benchmarks and datasets (e.g., Google DeepMind's Formal Conjectures, miniF2F, PutnamBench, Erdős Problems formalizations, and prior Lean/Coq/Isabelle information-theory libraries).
-4. **Venue formatting & bibliography:** Currently uses generic `article` class with an inline `thebibliography`; target venues require `acmart` (CPP) or `llncs` / Springer (ITP / JAR) with a BibTeX `.bib` file.
+### Scope of Rewrite
+Rewrote the earlier 114-problem snapshot note (*Frozen, Certified, and Often Wrong*) into a comprehensive introductory paper for the **Open Problems in Information Theory Collaboration**, articulating the dual-track **Human IT** vs. **Agentic IT** vision, documenting the newly added **Theories & Hypotheses Incubator** (60 scored proposals triaged into `worth-solving`, `unclear-priority`, `low-priority`, `solved`, and `refuted-valuable`), updating all live metrics to December 1, 2026 (`153` problems, `50` classical Lean theorems, `177,697` lines across `421` substantive Lean modules, `19` distinct kernel-checked problem resolutions, `215` attempts, `16` manuscripts), migrating to `IEEEtran` + BibTeX (`references.bib`), and adding a dedicated **Related Work** section.
 
-## Round 2 Factual Corrections Applied (2026-12-01)
+### Fresh-Context Adversarial Referee Findings — All Fixed
+An independent fresh-context referee audited every count, table, claim, and BibTeX entry against live repository files and primary sources, identifying 10 concrete issues — **all 10 were fixed and re-verified before finalizing**:
+1. **BibTeX primary-source corrections (4):** Fixed `elgamal2022relay` (`no. 8, pp. 5013--5043, Aug. 2022`), `hu2017rho` (`S. Hu`), `polyanskiy2025it` (CUP publication year `2025`), and `nair2014hypercontractivity` (`pages = {44--47}`, `address = {Zurich, Switzerland}`); aligned `chen2026ck` title with `arXiv:2609.24931` and added `reeves2018mmse` and `cover1979relay`.
+2. **Table 2 reconciliation:** Excluded the 0-theorem import barrel `Known/Certificates.lean` from the `Known/` row (`11` files, `9,979` LOC, `457` decls) so `27 + 11 = 38` matches prose, and added `External/` (`2` files, `203` LOC, `14` decls) for exact totals (`421` modules, `177,697` LOC, `6,431` decls).
+3. **Table 3 multi-repair caption:** Restored the explicit explanation that problems repaired twice for different reasons are counted under both types (`5+8+8+2+2+1 = 26` across `24` repaired problems, plus `4` un-repaired settled/unposed statements = `28/109`).
+4. **Marton/HLL verification precision:** Clarified that the $5\times 10^5\times$ tightening applies to the one-letter dual upper-bound slack $B_T - G^\star$ ($5\times 10^{-7}\to 10^{-12}$), raising the certified two-letter fixed-input sub-optimality gap to $3.8275\times 10^{-6}$ nats.
+5. **Table 4 provenance:** Corrected the label for the 6 catalog `t-it-ready` manuscripts (explicitly noting `mrs-gerber-general` is `solved` and `cantor-mmse-midpoint-disproof` addresses a companion conjecture linked to `mmse-dimension-single-crossing`).
+6. **`HypercontractivityRibbonDiscrete` line count:** Clarified as `4,316`-line main module plus `1,824` lines of helper modules (`6,140` lines total).
+7. **Status vs. `formal_status`:** Clarified `status: attempted` with `formal_status: claimed-resolved` for unrefereed 2026 preprint claims.
+8. **Courtade--Kumar bridge phrasing:** Replaced "operational pushforward" with "channel-pushforward (`ProbDist.map`)" and explicitly noted the two-build verification caveat.
+9. **Adversarial review scope & typography:** Fixed the review-catch sentence to scope across all `16` manuscripts, updated the manuscript-auditing description to match the platform's exact wording, and replaced two raw Unicode em-dashes with `---`.
 
-Two factual slips in `main.tex` were corrected immediately so the draft PDF is internally consistent:
-1. **Eliminated `NonAsymptoticLossyDispersion` double-counting:** Clarified in Section~\ref{sec:errors} that `NonAsymptoticLossyDispersion` is already counted under T3 in Table~\ref{tab:taxonomy}, so only `HypercontractivityRibbonDiscrete` is additional beyond the 27/109 snapshot count (raising the snapshot defective count to 28/109).
-2. **Clarified module count for external Courtade–Kumar repo:** Changed "a separate repository of about 45,500 modules" to "a separate repository with an import closure of about 45,500 modules" so readers do not mistake transitive Mathlib imports for newly authored modules.
-
-## Next Steps
-
-1. Freeze a tagged `v1.0` repository milestone and regenerate all catalog, certificate, library-size, and attempt counts automatically from that tag.
-2. Add a dedicated Related Work section situating the catalog alongside Formal Conjectures, miniF2F, PutnamBench, and existing formal information-theory libraries.
-3. Migrate the inline bibliography to BibTeX and reformat into `acmart` (CPP) or `llncs` (ITP) / Springer (JAR), with human maintainer authorship and sign-off.
+## Prior Review History (Rounds 1–2, 2026-11-28 to 2026-12-01)
+Earlier rounds reviewed the 114-problem methodology draft, fixed `NonAsymptoticLossyDispersion` double-counting and the external Courtade--Kumar import-closure wording, and flagged stale counts, missing Related Work, and inline bibliography — all of which are now resolved in Round 3.

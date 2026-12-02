@@ -1013,8 +1013,8 @@ unifying frameworks, and unexpected mathematical bridges triaged into <em>Worth 
 <em>Unclear priority</em>, and <em>Low priority / drop</em>. Anything solved under <em>Worth solving</em>
 is a first-class publishable contribution on equal footing with external open problems.</li>
 <li><a href="papers/index.html"><strong>Papers</strong></a>: standalone manuscripts drafted around open
-problems and new results, audited against <em>IEEE Transactions on Information Theory</em> standards
-across repeated independent peer-review passes.</li>
+problems and new results, audited by AI agents against rigorous publication standards, aiming to match
+or exceed <em>IEEE Transactions on Information Theory</em> standards across repeated independent peer-review passes.</li>
 </ul>
 
 <h2 id="reading">How to read a problem page</h2>
@@ -1540,7 +1540,8 @@ def build_papers(papers, problems_by_id):
         '<h1>Papers</h1>'
         '<p class="lede">Standalone research manuscripts developed around open problems and new theories in '
         'information theory, alongside independent, expository, verification, and formalization-methodology notes. Every '
-        'manuscript is audited against <em>IEEE Transactions on Information Theory</em> standards across '
+        'manuscript is audited by AI agents against rigorous publication standards, aiming to match or exceed '
+        '<em>IEEE Transactions on Information Theory</em> standards across '
         'repeated independent peer-review passes; see the '
         f'<a href="{REPO_URL}/blob/main/paper/MANUSCRIPT_STANDARDS.md">manuscript standards</a>.</p>'
         '<div class="callout callout-warn"><strong>Pre-submission status.</strong> These manuscripts have undergone '

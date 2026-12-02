@@ -1,486 +1,719 @@
-\documentclass[11pt]{article}
-\usepackage[margin=1in]{geometry}
-\usepackage{amsmath,amssymb,amsthm}
+\documentclass[12pt,draftclsnofoot,onecolumn,journal]{IEEEtran}
+
+\usepackage{amsmath,amssymb,amsfonts}
 \usepackage{booktabs,tabularx,array}
-\usepackage{hyperref}
-\usepackage{xcolor}
 \usepackage{enumitem}
 \usepackage{placeins}
-\hypersetup{colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black,citecolor=blue!50!black}
-\newcommand{\code}[1]{\texttt{#1}}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
+
+\newcommand{\code}[1]{\texttt{\small #1}}
 \newcolumntype{L}{>{\raggedright\arraybackslash}X}
-
-\title{Frozen, Certified, and Often Wrong:\\
-Lessons from Formalizing 114 Open Problems in Information Theory in Lean~4}
-\author{{\it Open Problems in Information Theory} Collaborators\thanks{%
-Repository: \url{https://github.com/gokhanmergen/information-theory-problems}; site:
-\url{https://gokhanmergen.github.io/information-theory-problems/}. Every number in this note is
-reproducible from the repository at the commits cited. \textbf{DRAFT}: prepared with the help of AI
-agents. The author list, venue, and final framing are for the maintainers to decide.}}
-\date{Draft of 28 November 2026; updated 30 November 2026}
-
 \emergencystretch=3em
+
+\markboth{Open Problems in Information Theory Collaboration}{Bridging Human IT and Agentic Formal Science}
+
 \begin{document}
+
+\title{The Open Problems in Information Theory Collaboration:\\
+Bridging Human Information Theory and Agentic Formal Science}
+
+\author{{\it Open Problems in Information Theory} Collaborators\thanks{%
+Public repository: \url{https://github.com/gokhanmergen/information-theory-problems};
+companion site: \url{https://www.gokhanmergen.com/information-theory-problems/}.
+All catalog counts, Lean~4 metrics, and manuscript statuses reported in this introductory paper
+are reproducible from the December~1, 2026 repository state.
+This manuscript is a methodology and vision paper introducing the collaboration; independent
+human maintainer sign-off is required prior to any external venue submission.}}
+
 \maketitle
 
 \begin{abstract}
-This note asks how often carefully written formal statements of open problems fail to encode
-the open problem they are meant to capture. We study the question on a public catalog of 114
-open problems in information theory in which every problem is paired with a \emph{frozen}
-Lean~4/Mathlib proposition \code{Statement : Prop}.
-We find that many do fail: of the 109 statements in the first frozen release, 24 (22\%) had to
-be semantically repaired, some more than once; two more turned out to be theorems already in the
-literature; and one, a formulation of the catalog's own, was formally disproved.
-
-Anyone, human or machine, may settle a catalog problem by giving a kernel-checked proof of
-\code{Statement} or of \code{\textasciitilde Statement} that uses only Lean's standard axioms.
-Such a benchmark is only as meaningful as its formal statements. A proof of a mis-formalized
-proposition settles nothing, and a mis-formalized proposition is exactly what an automated prover
-will find first.
-We therefore attach to every statement a machine-checked \emph{certificate}: Lean proofs that the
-exact objects in \code{Statement} satisfy the known bounds quoted in the problem's docstring, and
-regression tests against textbook special cases. These are backed by a 70k-line library of
-formalized Shannon theory.
-Building the certificates and auditing provenance changed a large share of the catalog. We
-classify the failures into six
-types, describe the checks that caught each, and give recommendations for anyone freezing formal
-statements of open problems.
-
-We also report the catalog's first formal results as of the 28~November~2026 snapshot analyzed in
-this note: five kernel-checked resolutions (four disproofs and one proof), and a machine-checked
-bridge from an independent published Lean proof of the Courtade--Kumar conjecture to the catalog's
-frozen statement (subsequent resolutions expanding the catalog to 14 verified solutions by
-30~November~2026 are noted in Section~\ref{sec:results}). The bridge proves that two independently
-written formalizations of $I(f(X);Y)$ are equal.
+Information theory is entering a two-track scientific era. Alongside classical Human Information
+Theory---anchored by conceptual synthesis, prose proofs, and peer-reviewed publication in venues
+such as the \emph{IEEE Transactions on Information Theory}---an emerging Agentic Information
+Theory operates through machine-readable specifications, interactive proof assistants, automated
+falsification, and autonomous reasoning agents. We introduce the Open Problems in Information
+Theory Collaboration, a public research platform designed to pioneer Agentic Information Theory
+and connect it rigorously to Human Information Theory. The platform integrates four coupled
+components: a curated catalog of 153 information-theoretic problems across ten areas (147 active
+problems tracked from open to attempted, partially solved, and solved, plus 6 externally resolved
+entries) paired with cryptographically locked Lean~4 propositions and machine-checked
+non-vacuity certificates; a classical Lean~4 library of 50 foundational textbook theorems
+(1,835 declarations across 38 modules); a scored Theories and Hypotheses incubator (60 original
+proposals triaged into worth solving, unclear priority, low priority, solved, and valuable
+refutations) placing vetted internal theories on equal footing with external conjectures; and a
+repeated adversarial peer-review pipeline producing standalone manuscripts (16 manuscripts,
+including 9 Trans-IT ready drafts). We report empirical findings from building and auditing this
+ecosystem---including a six-way taxonomy of specification defects affecting over 25\% of initial
+frozen statements, 19 kernel-checked Lean~4 resolutions, and three graduated novel theories---and
+distill seven design principles for reliable agentic science.
 \end{abstract}
 
-\section{Introduction}
+\begin{IEEEkeywords}
+Agentic science, automated theorem proving, formal verification, hypothesis generation,
+information theory, Lean~4, open problems, peer review.
+\end{IEEEkeywords}
 
-Lists of open problems shape research. Erd\H{o}s's problems, now catalogued online, show that a
-precise, public, versioned list draws sustained work from professionals, amateurs and,
-increasingly, AI systems. Information theory has many famous open problems: the capacity of the
-deletion channel, the two-receiver broadcast channel, the interference channel, the Shannon
-capacity of $C_7$, the entropy region for four or more variables, and many more. These are
-scattered across surveys, monographs and talk slides, with statements that differ in their
-quantifiers and conventions.
+\section{Introduction: Human IT and the Rise of Agentic IT}
+\label{sec:intro}
 
-\paragraph{The idea in plain terms.}
-We wrote each open problem as a precise mathematical proposition in the Lean~4 proof assistant,
-so that a solution is a computer-checked proof, not a paper that must be refereed. The catch is
-that the computer checks only the proof, not whether the proposition says what the literature
-means. If the proposition is subtly wrong (too easy, false for a trivial reason, or about a
-different question), a ``solution'' is worthless. This note reports how often that happened in
-our catalog, how we caught it, and what we recommend.
+\IEEEPARstart{S}{ince} Claude Shannon's 1948 founding paper~\cite{shannon1948}, information
+theory has developed as one of the cleanest mathematical sciences, uniting probability,
+combinatorics, convex geometry, functional analysis, algebra, and quantum physics around
+fundamental limits of communication, compression, inference, and secrecy~\cite{cover2006elements,
+elgamal2011network,polyanskiy2025it}. For nearly eight decades, progress followed a single
+social and epistemic workflow---what we call \emph{Human Information Theory} (\emph{Human IT}).
+In Human IT, researchers pose conjectures in prose, circulate preprints, submit manuscripts to
+venues such as the \emph{IEEE Transactions on Information Theory}, and rely on expert human
+referees to audit logical validity, check edge cases, verify citations, and assess scientific
+significance.
 
-\paragraph{Background for readers new to Lean.}
-Lean~4 is an interactive proof assistant: definitions, statements and proofs are written as
-code, and a small trusted program, the \emph{kernel}, checks every proof step. Mathlib is Lean's
-community library of formalized mathematics~\cite{mathlib}. A proposition of type \code{Prop} is
-a statement that may be true or false; a proof of it is a term of that type. A proof is
-\emph{kernel-checked} when the kernel has accepted it, and it uses only the \emph{standard
-axioms} when it relies on nothing beyond \code{propext}, \code{Classical.choice} and
-\code{Quot.sound} (in particular, not on \code{sorry}, Lean's placeholder for a missing proof).
-\code{sSup} and \code{sInf} denote the supremum and infimum of a set (for example, of real numbers).
+That classical workflow now coexists with a rapidly maturing second paradigm: \emph{Agentic
+Information Theory} (\emph{Agentic IT}). In Agentic IT, open questions are encoded as formal
+mathematical propositions in an interactive proof assistant such as Lean~4~\cite{moura2021lean4}
+atop Mathlib~\cite{mathlib2020}; autonomous AI agents and human researchers search for proofs,
+construct counterexamples, run exact rational or interval-arithmetic falsification scripts, and
+submit machine-checked proof terms whose logical soundness is certified by a small trusted kernel
+without requiring manual line-by-line refereeing.
 
-\paragraph{How the catalog works.}
-We built a catalog of these problems as a git repository. Each problem has a Markdown file
-(statement, background, what is known, references) and a Lean~4 file defining a proposition
-\code{Statement}. The Lean files and the shared \code{Core} definitions are frozen: a SHA-256
-(cryptographic hash) lock file covers 130 files, and continuous integration (CI) rejects any
-solution that modifies them. A solution is a Lean file proving \code{Statement} or its negation.
-A verifier checks definitional equality of the proved type with the frozen proposition and that
-the proof depends only on \code{propext}, \code{Classical.choice} and \code{Quot.sound}, and
-replays the proof with \code{leanchecker}, an independent re-checker of compiled proofs.
+Left isolated, each track has a structural blind spot. Pure Human IT struggles with verification
+bottlenecks, subtle algebraic or asymptotic oversights in long multi-letter proofs, and
+fragmented catalogs of open problems whose exact quantifiers vary across surveys. Pure Agentic
+IT faces the opposite hazard: a proof assistant verifies only that a proof matches its formal
+type, not that the formal type captures meaningful mathematics. Without rigorous curation,
+semantic certification, and editorial judgment, autonomous provers inevitably gravitate toward
+mis-formalized statements, junk values, or narrow technicalities of little scientific interest.
 
-Freezing statements makes a solution's meaning unambiguous, but it also freezes any mistake. The
-main lesson of this note is that such mistakes are common, even in statements written carefully
-by people and agents who know the subject. They are also predictable in type, and most of them
-can be caught mechanically before anyone tries to solve the problem.
+The \emph{Open Problems in Information Theory Collaboration} was built to pioneer Agentic IT
+while bridging it cleanly to Human IT. Rather than constructing a static benchmark of solved
+exercises or a closed contest for AI provers, the collaboration operates as a living,
+version-controlled open research institute where humans and AI agents share a common formal
+substrate, propose and stress-test original theories, log partial progress and dead ends
+honestly, and graduate mature breakthroughs into standalone scholarly manuscripts.
 
-\paragraph{Contributions.}
+\subsection{Core Principles and Scope}
+
+Four principles govern the collaboration:
 \begin{enumerate}[leftmargin=*,itemsep=2pt]
-\item A catalog of 114 open problems across ten areas of information theory, each with a frozen
-Lean~4 statement and a kernel-checked solution protocol (Section~\ref{sec:catalog}).
-\item \emph{Certificates}: Lean proofs about the exact objects in every frozen statement, showing
-that the statement is not vacuous and agrees with known special cases. Every problem has a
-certificate module (113/114 certified plus 1 settled-false), built on a library of formalized
-Shannon theory (Section~\ref{sec:cert}).
-\item An empirical account of what went wrong. 24 of the 109 originally frozen statements were
-semantically repaired, 2 were already theorems, and 1 catalog formulation was formally disproved.
-We give a six-way taxonomy and the detection method for each case (Section~\ref{sec:errors}).
-\item The first formal results against the frozen statements as of the 28~November~2026 snapshot:
-five kernel-checked resolutions (one proof, four disproofs) and a bridge from an external Lean
-proof of the Courtade--Kumar conjecture, together with a dated addendum summarizing subsequent
-resolutions through 30~November~2026 (Section~\ref{sec:results}).
-\item Recommendations for formal benchmarks of open problems (Section~\ref{sec:lessons}).
+\item \textbf{Cryptographic immutability paired with semantic certification.} Every cataloged
+open problem carries a frozen Lean~4 proposition \code{Statement : Prop} locked by SHA-256
+hash. Because freezing also locks in mistakes, every problem is accompanied by a machine-checked
+\emph{certificate} proving known bounds, non-vacuity, and textbook special-case regressions about
+the exact frozen objects.
+\item \textbf{Our repository is part of the literature.} Scientific progress is not limited to
+solving pre-existing conjectures posed decades ago. Through a structured \emph{Theories and
+Hypotheses} incubator, agents and humans propose original unifying laws and structural
+conjectures, subject them to quantitative falsification and adversarial triage, and treat vetted
+\emph{worth-solving} theories on equal footing with classical open problems.
+\item \textbf{Honest epistemic accounting.} Logical validity, literature novelty, and publication
+readiness are tracked separately. Informal attempts tag every claim explicitly as
+\code{[proved]}, \code{[sketch]}, \code{[heuristic]}, or \code{[conjectural]}; externally
+resolved problems are separated cleanly from in-house resolutions; and AI-verified results are
+never misrepresented as human-refereed.
+\item \textbf{Bidirectional bridge to Human IT.} Formal proofs and analytic breakthroughs feed
+into a standalone manuscript track governed by \emph{IEEE Transactions on Information Theory}
+standards and mandatory repeated fresh-context adversarial peer review, preparing clean,
+self-contained drafts for final human expert verification and submission.
 \end{enumerate}
 
-\paragraph{Organization.}
-Section~\ref{sec:catalog} describes the catalog and its shared definitions.
-Section~\ref{sec:cert} explains certificates and the supporting library.
-Section~\ref{sec:errors}, the core of the note, counts and classifies what went wrong.
-Section~\ref{sec:results} reports the formal results obtained so far, and
-Section~\ref{sec:lessons} distills recommendations. Section~\ref{sec:limits} states the
-limitations. Readers mainly interested in the lessons can read Sections~\ref{sec:errors}
-and~\ref{sec:lessons} on their own.
+\subsection{Contributions and Organization}
 
-\paragraph{Abbreviations.}
-AEP: asymptotic equipartition property. AWGN: additive white Gaussian noise. BC: broadcast
-channel. BEC, BSC: binary erasure and binary symmetric channel. BMC: Blackwell's binary
-multiplying channel. DF, CF, PDF: decode-, compress- and partial-decode-and-forward relaying.
-EPI: entropy power inequality. IC: interference channel. KL: Kullback--Leibler (divergence).
-LDP: local differential privacy. LP: linear program. MAC: multiple-access channel. MD3:
-three-description multiple descriptions. MMSE: minimum mean-square error. qLDPC: quantum
-low-density parity-check. RTD: Rini--Tuninetti--Devroye. SBES: symmetric binary erasure source.
-SC: successive cancellation (decoding). SDPI: strong data-processing inequality. SNR:
-signal-to-noise ratio. $h(\cdot)$ denotes the binary entropy function in bits.
+This introductory paper documents the design, empirical findings, and lessons learned from
+operating the collaboration through the December~1, 2026 repository state:
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{Platform architecture (Section~\ref{sec:arch}):} A four-pillar open research
+ecosystem spanning 153 cataloged problems across ten areas of information theory, 50 formalized
+classical textbook theorems, 60 scored original theories and hypotheses, 215 logged attempts,
+16 manuscripts, and 177{,}697 lines of Lean~4 code.
+\item \textbf{Certification and empirical failure taxonomy (Section~\ref{sec:formal}):} An
+empirical audit of the first 109 frozen problem statements revealing that over 25\% (28/109)
+failed as initially frozen to encode a genuinely open literature problem, together with a
+six-category defect taxonomy (T1--T6) and the certificate methodology that caught them.
+\item \textbf{Original theory generation and triage (Section~\ref{sec:theories}):} The five-axis
+100-point scoring rubric, falsification-first kill-switches, and priority-triage workflow
+(\emph{worth solving}, \emph{unclear priority}, \emph{low priority / drop}, \emph{solved}, and
+\emph{refuted-valuable}), illustrated by three graduated theories that directly yielded
+\emph{Trans-IT Ready} regular-paper manuscripts.
+\item \textbf{Empirical results and the manuscript bridge (Section~\ref{sec:results}):} A
+transparent accounting of 19 kernel-checked Lean~4 problem resolutions, a cross-formalization
+bridge to an external Lean~4 proof of the Courtade--Kumar conjecture, and the 16-manuscript
+editorial pipeline.
+\item \textbf{Related work, design principles, and limitations
+(Sections~\ref{sec:related}--\ref{sec:limits}):} Positioning against formal mathematics
+benchmarks and prior formalized information theory, seven transferable principles for agentic
+science, and a candid assessment of current bottlenecks.
+\end{itemize}
 
-\section{The catalog}\label{sec:catalog}
+\section{Architecture of the Collaboration}
+\label{sec:arch}
+
+The collaboration is organized as a single public Git repository compiled automatically into a
+searchable static research portal. Figure-free clarity and zero-dependency reproducibility are
+enforced by a deterministic build script (\code{build.py}) that validates frontmatter schemas,
+verifies Lean declaration links, enforces status-versus-attempt consistency, and checks rendered
+HTML for local path leakage. The platform comprises four interconnected pillars.
+
+\subsection{Pillar 1: The Open Problems Catalog and Four-Stage Progression}
+
+Table~\ref{tab:areas} summarizes the 153 cataloged problems across ten subfields spanning the
+charter of the \emph{IEEE Transactions on Information Theory}. Six problems originally entered
+the catalog before audits established that five were already settled in prior literature and one
+(the Courtade--Kumar conjecture) was resolved externally in late 2026~\cite{chen2026ck}. To
+prevent external results from inflating in-house progress metrics, these six problems carry the
+status \code{solved-externally} and are moved off the active catalog index onto a dedicated
+section of the Solved Theorems page without a \code{proved in Lean} badge, while preserving their
+URLs, certificates, and cryptographic locks.
 
 \begin{table}[t]
 \centering
-\begin{tabular}{lr@{\qquad}lr}
+\caption{Cataloged Information Theory Problems by Subject Area (December~1, 2026)}
+\label{tab:areas}
+\begin{tabular}{lrr@{\qquad}lrr}
 \toprule
-Area & Problems & Area & Problems\\
+Subject Area & Active & Total & Subject Area & Active & Total\\
 \midrule
-Network information theory & 18 & Channel capacity & 12\\
-Coding theory & 13 & Quantum information & 12\\
-Entropy inequalities & 13 & Network coding & 10\\
-Source coding & 10 & Zero-error information theory & 10\\
-Security and privacy & 8 & Statistical information theory & 8\\
+Network Information Theory & 26 & 27 & Quantum Information Theory & 13 & 13\\
+Channel Capacity \& Sync. & 19 & 20 & Zero-Error \& Graph Capacity & 11 & 11\\
+Source Coding \& Compression & 17 & 17 & Network Coding \& Storage & 11 & 11\\
+Coding Theory \& Bounds & 16 & 16 & Statistical Info Theory & 10 & 11\\
+Entropy Inequalities \& Geom. & 15 & 18 & Security, Privacy \& Secrecy & 9 & 9\\
+\midrule
+\textbf{Subtotal / Total} & \textbf{147} & \textbf{153} & & & \\
 \bottomrule
 \end{tabular}
-\caption{The 114 cataloged problems by area.}\label{tab:areas}
 \end{table}
 
-Table~\ref{tab:areas} lists the areas. Problems range from the classical (the binary deletion
-channel, the general relay channel, the Shannon capacity of $C_7$, the four-variable entropy
-region) to recent questions with precise conjectured answers (e.g.\ the Tahmasbi--Bloch~\cite{tb}
-second-order conjecture for covert communication, or the minimum energy per bit of the Gaussian
-relay channel under linear relaying).
-
-\paragraph{Core definitions.}
-All statements are written over a shared, frozen \code{Core} of about 2{,}000 lines. It contains
-finite distributions, entropy and mutual information in bits, discrete memoryless channels and
-their powers, operational capacity regions defined through codes with vanishing error, codes and
-distances, graphs and zero-error capacities, network codes, quantum states and channels,
-differential entropy, and a few security and statistics primitives. Operational quantities are
-defined from codes, not from single-letter formulas. For example, the broadcast-channel capacity
-region is the closure of the set of rate pairs achievable by sequences of codes, so a
-single-letter formula cannot be built into a definition by accident.
-
-\paragraph{Solutions and attempts.}
-Formal solutions live in \code{Solutions/}. Informal work (partial results, numerics, surveys,
-dead ends) is recorded in per-problem attempt files that follow a protocol. In that protocol
-every claim is tagged \code{[proved]}, \code{[sketch]}, \code{[heuristic]} or
-\code{[conjectural]}, and the file's status moves from \emph{unverified} to
-\emph{community-reviewed}, \emph{verified} or \emph{refuted}. The repository currently holds 75
-attempt files.
-
-\section{Certificates}\label{sec:cert}
-
-A frozen statement can be wrong in ways that type-checking never reveals. The commonest case in
-Lean is a \emph{junk value}. \code{sSup} of an unbounded or empty set of reals is $0$, division
-by zero is $0$, and a capacity defined with such an \code{sSup} may silently equal $0$. The
-``open problem'' then becomes trivial or meaningless.
-
-For each problem we therefore require a \emph{certificate}, a Lean module that proves facts about
-the \emph{exact} objects named in \code{Statement}:
-\begin{itemize}[leftmargin=*,itemsep=2pt]
-\item \textbf{Known bounds.} Every fact the docstring claims (``it is known that $A\le X\le B$'')
-is proved about the frozen $X$. The proof uses the defining sets, not a re-definition.
-\item \textbf{Non-vacuity.} The hypotheses of the statement are satisfiable, and the sets inside
-each \code{sSup}/\code{sInf} are nonempty and bounded where they need to be.
-\item \textbf{Regressions.} The frozen objects reproduce textbook special cases. Examples: the
-Han--Kobayashi region equals the strong-interference capacity region; Marton's region contains
-the degraded-BC capacity region; decode-and-forward is at most the frozen relay inner bound; the
-successive-cancellation error of an uncoded bit on BSC$(p)$ is $p$; the complementary graph
-entropy of $K_n$ under the uniform law is $\log_2 n$.
-\item \textbf{Settled statements.} If a certificate proves \code{Statement} or
-\code{\textasciitilde Statement} outright, the problem was not open. The audit lists it
-separately and excludes it from coverage, and the statement goes to a repair pass.
-\end{itemize}
-CI builds all certificates, audits every declaration for axioms beyond the standard three and for
-name collisions, and replays each module with \code{leanchecker}. All 114 statements have a
-certificate module: coverage is 113/114, with one statement excluded and listed separately as
-settled-false (Section~\ref{sec:results}).
-
-\paragraph{The supporting library.}
-The certificates needed real information theory, not just unfolding. Over the same period,
-two cooperating agents built about 60{,}000 lines of ``bridge'' modules connecting \code{Core}
-to Mathlib, plus about 10{,}000 lines of textbook results ($\approx 1{,}840$ theorem and lemma
-declarations), alongside about 34{,}000 lines of certificates ($\approx 1{,}980$ declarations, for
-roughly 3{,}820 theorem and lemma declarations across the audited library). Among them are chain rules, Fano, the AEP and typicality, Pinsker,
-the method of types, Sanov, and Chernoff--Stein. They also include operational coding theorems
-stated against \code{Core}:
-\begin{itemize}[leftmargin=*,itemsep=1pt]
-\item channel coding and the AWGN capacity $\tfrac12\log_2(1+P/N)$;
-\item Slepian--Wolf, Wyner--Ziv, Berger--Tung and Gelfand--Pinsker;
-\item the Gaussian MAC region;
-\item Marton achievability (\code{martonInnerBound\_subset\_bcCapacityRegion});
-\item the physically degraded relay capacity;
-\item wiretap secrecy capacity;
-\item the one-dimensional Shannon entropy power inequality via Stam and de~Bruijn;
-\item minimax universal redundancy asymptotics;
-\item Lov\'asz's $\Theta(C_5)=\sqrt5$.
-\end{itemize}
-
-\section{What went wrong}\label{sec:errors}
-
-The first frozen release had 109 problems (be80f07, 26~Nov~2026). Five problems added later are
-excluded from the statistics below. We count a statement as \emph{repaired} if a later commit
-changed the meaning of its Lean file. Docstring-only edits do not count. Two \code{Core}
-definitions (the hypercontractivity ribbon and multi-source networks) were also corrected; the
-statements that use them are not added to the count.
-
-\begin{itemize}[leftmargin=*,itemsep=2pt]
-\item \textbf{24 of 109 (22\%)} statements were semantically repaired. Six were repaired more
-than once: Gaussian relay three times, universal lossy redundancy three times, and the Gaussian
-interference channel, three-description Gaussian multiple descriptions, explicit list decoding and
-the timing channel twice each.
-\item \textbf{2} statements were found to be known theorems. The sharp R\'enyi entropy power
-inequality statement is Ram--Sason (2016)~\cite{rs}, Thm.~1, which holds for all independent pairs. The formalized matrix-SNR
-single-crossing property of the MMSE follows from Payar\'o--Palomar (2009) and
-Bustin--Payar\'o--Palomar--Shamai (2013). Both are now marked solved.
-\item \textbf{1} statement, a formulation of the catalog's own that is not posed in the
-literature, was formally disproved: the SDPI equality question (Section~\ref{sec:results}).
-\item A provenance audit also flagged one further catalog formulation (LDP minimax risk under KL)
-and one misattributed conjecture (batch codes). Neither changed the Lean statement.
-\end{itemize}
-In total, 27 of the 109 original statements (25\%) did not, as frozen, encode a genuinely open
-problem at the 28~November~2026 snapshot analyzed in Table~\ref{tab:taxonomy}. (A subsequent
-provenance audit on 28~November~2026 flagged two catalog formulations among the resolved
-statements---\code{HypercontractivityRibbonDiscrete} and \code{NonAsymptoticLossyDispersion},
-detailed in Section~\ref{sec:results}. Because \code{NonAsymptoticLossyDispersion} is already
-counted under~T3 in Table~\ref{tab:taxonomy}, only \code{HypercontractivityRibbonDiscrete} is
-additional beyond the 27/109 snapshot count, raising it to 28/109 and confirming that the snapshot
-figure is a lower bound.)
-
-\begin{table}[p]
-\centering\footnotesize\sloppy
-\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.6cm}cL>{\raggedright\arraybackslash}p{2.3cm}}
-\toprule
-Type & \# & Examples (problem: defect) & Caught by\\
-\midrule
-T1. Lean artefacts (junk values, computability, encodings) & 5 &
-AWGN feedback, Gaussian MD3, Gaussian relay: \code{sSup}/\code{sInf} in $\mathbb R$ over
-possibly unbounded sets (moved to $\mathbb R_{\ge0}\cup\{\infty\}$ with guards); explicit list
-decoding: a Turing-machine decoder had to compute $\lfloor(1-h(p)-\varepsilon)n\rfloor$ for
-non-computable reals; earlier, its tape had no blank delimiter. LDP minimax: zero-mass
-estimators gave infinite KL. &
-Re-audit; non-vacuity certificates\\
-T2. Mis-transcribed known regions or definitions & 8 (+2 \code{Core}) &
-Relay: Cover--El Gamal Thm.~7 transcribed without its auxiliary structure. Gray--Wyner with side
-information: bin index charged only to the common link. Three-receiver BC: a hand-made Marton
-region. Gaussian IC: time sharing without power control or coded $Q$. Cognitive IC: a missing
-mutual-covering rate constraint in the RTD inner bound. BMC: the plain
-Dueck/Berger bound, vacuous here. Polar codes: the ``SC decoder'' was any function, i.e.\
-block-MAP decoding. Distributed hypothesis testing: the Shimokawa--Han--Amari exponent without time sharing. Hypercontractivity ribbon (\code{Core}): wrong orientation and form, replaced
-by Nair's KL characterization~\cite{nair}. Network coding (\code{Core}): sources could equal sinks. &
-Regression certificates; literature re-reading\\
-T3. Statements false as posed (contradicted by known results or numerics) & 8 &
-Gaussian relay: hybrid DF/CF optimality, false by El Gamal--Mohseni--Zahedi (2006)~\cite{emz}; then a
-low-SNR slope question contradicted by El Gamal--Gohari--Nair (2022)~\cite{egn}. Primitive BSC relay:
-$\max(\text{PDF},\text{CF})$, beaten by time sharing. Gaussian MD3: equality with a single
-scheme. Wyner--Ziv dispersion: a single-dispersion form $\exists V$, replaced in \code{0c19d64} by
-a scalar Gaussian $(V_{\min},V_{\max})$ switch; a provenance audit later established that
-\emph{neither} form was ever posed in the Wyner--Ziv literature and \emph{both} are false at
-$\varepsilon=\tfrac12$. Poisson: $O(\sqrt A)$ support, against $A^{0.71}$ numerics. Timing: a relaxed constraint
-made the statement false for every service law. Universal lossy: full-simplex minimax. Sperner:
-$\Sigma(\vec C_5)<1$, but $\Sigma(\vec C_m)=1$ for every directed cycle. &
-Literature; numerics; explicit counterexamples\\
-T4. Already settled questions & 2 (+2) &
-Covert communication: the keyed-vs-keyless question is settled by Tahmasbi--Bloch~\cite{tb}, Thm.~1.
-Noisy interactive coding: a non-adaptive model (settled by Kol--Raz 2013), against the adaptive
-randomized one in which the question is posed. Plus the two known theorems above (R\'enyi EPI, MMSE). &
-Literature search\\
-T5. Unposed or misattributed questions & 2 (+1) &
-Zero-error BC: computability of a feedback capacity (posed nowhere), retargeted to Hu--Shayevitz's~\cite{hs}
-$\rho^*(C_5)>0$. Graph entropy: the open question concerns complementary graph entropy, not
-Witsenhausen's rate. Batch codes: misattributed conjecture (no change to the Lean statement). &
-Provenance audit (verbatim quote required)\\
-T6. Degenerate quantifier domains & 1 &
-Network-coding decidability: networks with only local demands. &
-Re-audit\\
-\bottomrule
-\end{tabularx}
-\caption{Taxonomy of defects in the 109 originally frozen statements. Counts are by problem and
-type. A problem repaired twice for different reasons is counted under both types, so the column
-sums to more than 24. Details and diffs are in commits 0c19d64, 094f988, 49c683f, 36fb580,
-03ced53, 440e082, 6e9452a, a6a7be1, 04eb1a9, b0d03d1, bcfe4c9, d2acd3a and f8059b4.}
-\label{tab:taxonomy}
-\end{table}
-
-Table~\ref{tab:taxonomy} gives the taxonomy. Three observations stand out.
-
-\paragraph{The hardest errors are faithful-looking transcriptions.} Type T2 errors pass every
-syntactic check and most human readings. The relay-channel statement transcribed Cover--El
-Gamal's Theorem~7 in a natural but wrong way, and an explicit $4\times2\to6\times2$ counterexample
-refuted the transcription. The Gray--Wyner inner bound charged the bin index of the common
-description only to the common link. A Slepian--Wolf regression on a BEC source exposed it:
-the point $(e,0,1-e)$ is achievable at $D=0$ but was outside the frozen region. These were found
-by \emph{regression certificates}: proving that the frozen objects reproduce a textbook special
-case.
-
-\paragraph{``Open'' needs a citation.} Four statements (the two T5 statements and two catalog
-formulations, SDPI and LDP minimax) had no verifiable source posing them in the frozen form. Requiring a verbatim quote
-from a source that poses the question was the single most effective provenance check.
-
-\paragraph{Errors cluster in network information theory and in operational definitions.} Of the
-24 repaired statements, 11 are in network information theory or source coding.
-These are the areas with the most auxiliary random variables, time-sharing conventions and
-closure operations.
-
-\section{Formal results}\label{sec:results}
-
-\paragraph{A kernel-checked disproof (SDPI).}
-The statement \code{SdpiKlVsChisqEquality} asked whether equality of the KL and $\chi^2$
-strong data-processing constants on both sides forces membership in a hypercontractivity ribbon.
-It is a formulation of the catalog's own. A three-state reversible counterexample was first found
-numerically; the solution file (\code{Solutions/SdpiKlVsChisqEquality.lean}) then proves
-$\neg$\code{Statement} with standard axioms only. The key step is a global inequality
-$D(PW\|QW)\le 0.09\,D(P\|Q)$ that is tight to second order at $P=Q$. It is closed by a grouping
-identity, a power-series bound, and an exact-rational LP positivity certificate. The value of
-this result is mainly as a catalog correction. It also shows how cheaply a mis-specified
-statement falls to a determined search.
-
-\paragraph{A second disproof (finite-letter exact common information).}
-The solution file for \code{CommonInformation\-ExactVsWyner} disproves finite-letter attainment
-of exact common information. On the symmetric binary erasure source SBES$(3/4)$, every finite-letter
-value strictly exceeds $h(3/4)$ while the limit is at most $h(3/4)$. The proof is about 2{,}600
-lines and combines Pinsker-based strictness with a shell-wise random-rectangle covering bound. Its
-mathematical content merits a separate write-up.
-
-\paragraph{Three further kernel-checked resolutions (28~November~2026 snapshot).}
-Three more frozen statements were settled in Lean in the 28~November~2026 snapshot, each passing
-the repository verifier with standard axioms only.
-\begin{itemize}[leftmargin=*,itemsep=1pt]
-\item \code{HypercontractivityRibbonDiscrete} is \emph{proved}: for the uniform-input $q$-ary
-symmetric channel, two-valued test functions suffice for membership in the hypercontractivity
-ribbon (about 4{,}300 lines, the catalog's first positive formal resolution). A subsequent
-provenance audit established that the two-valued QSC question itself was a catalog formulation not
-posed in the literature, and that the positive-correlation half of the proof ($\lambda\in[0,1]$,
-i.e.\ $\alpha\le(q-1)/q$) re-proves Wolff (2007, \emph{Studia Math.}~180, Thm.~3.1)~\cite{wolff};
-the negative-correlation half ($\lambda<0$) and the Lean formalization appear new.
-\item \code{MrsGerberGeneral} is disproved: convexity fails on $\mathbb Z/6\mathbb Z$.
-\item \code{NonAsymptoticLossyDispersion} is disproved, using a $4\times3\times3$ source whose
-second-order rate at $\varepsilon=\tfrac12$ is strictly negative. A subsequent provenance audit
-established that \emph{neither} the pre-\code{0c19d64} single-$V$ form \emph{nor} the
-post-\code{0c19d64} $(V_{\min},V_{\max})$ scalar Gaussian form was ever posed in the Wyner--Ziv
-literature, and both are false at $\varepsilon=\tfrac12$ (where both predict $0$).
-\end{itemize}
-Each carries a provenance caveat recorded in its problem file: who posed the conjecture in the
-frozen form, and whether recent literature already covers it. Here too, ``settled in Lean'' and
-``settles the literature's open problem'' are different claims. A second, independent disproof of
-the SDPI statement, via a $4\times4$ circulant channel, also verifies. Only one proof can occupy
-the solution slot, so it is kept as supplementary material.
-
-\paragraph{A bridge to an external proof (Courtade--Kumar).}
-The Courtade--Kumar conjecture ($I(f(X);Y)\le1-h(\alpha)$ for Boolean $f$ under BSC$(\alpha)$
-noise) was proved in September 2026 by several groups. One proof (Chen et~al., arXiv:2609.24931~\cite{cgjlmnw})
-is formalized in Lean in a separate repository with an import closure of about 45{,}500 modules on Lean v4.33.1. The
-catalog uses v4.36.0, so the proof cannot be imported. Its target proposition, however, depends
-only on Mathlib.
-
-We copied the target file byte-for-byte (pinned commit and SHA-256) and proved in the catalog
-\[
-\code{GeneralCK.GeneralCourtadeKumar}\;\Longrightarrow\;\code{CourtadeKumar.Statement}.
-\]
-The core lemma is an \emph{equality}: the catalog's $I(f(X);Y)$, a pushforward of a uniform
-input through a product BSC, and the external project's hand-written finite-sum formula agree for
-every $n$, every $f$ and every $\alpha\in[0,1]$. Two formalizations written independently,
-by different authors and for different purposes, agree exactly; this is itself evidence that neither is
-mis-specified. The chain to the frozen statement has two kernel-checked hops in separate builds.
-A single-kernel check would need a bridge project on the external toolchain.
-
-\paragraph{Claimed resolutions are tracked, not trusted.}
-Several catalog problems are claimed resolved by preprints from 2026. Examples as of the
-28~November~2026 snapshot are Marton's inner bound (Huang--Liu--Liu,
-arXiv:2608.19869~\cite{hll}), the Li--M\'edard conjecture (Yu, arXiv:2611.00868~\cite{yu}), and
-sharp continuity of quantum conditional entropy (arXiv:2607.24687; subsequently formalized in Lean,
-see the addendum below). The catalog records these as \code{claimed-resolved}, with the evidence
-and the gap. For example, the full Huang--Liu--Liu chain has been independently checked by agents
-in this repository, as code and written proofs. The checks cover their global one-letter bound (an
-interval branch-and-bound sharing no code with theirs), their lifting theorems, and their explicit
-channel. It still awaits human expert review, so the status remains \code{claimed-resolved}. Conversely,
-checking two 2026 qLDPC preprints against the frozen CSS statement \code{QuantumLdpcRateDistance}
-led to \emph{removing} its earlier \code{claimed-resolved} label (commit~\code{bb9daee}):
-Mittal--Srivastava--Tulsiani--Wootters (arXiv:2610.02648) construct non-CSS stabilizer codes, while
-Kasai's CSS codes (arXiv:2603.24588) have dense compressed stabilizer matrices and are certified
-only at 56 isolated rates. The status changes only once a check is recorded.
-
-\paragraph{Addendum: subsequent formal resolutions (29--30 November 2026).}
-The quantitative counts in Sections~\ref{sec:catalog}--\ref{sec:errors} and Table~\ref{tab:taxonomy}
-are frozen to the 28~November~2026 snapshot (5 kernel-checked resolutions). Following that
-snapshot, additional internal proofs and merged external pull requests expanded \code{Solutions/}
-to 12 kernel-checked problem resolutions by 29~November~2026---adding proofs of
-\code{ConditionalEntropy\-SharpContinuity}, \code{IntrinsicVs\-SecretKeyGap},
-\code{ZeroErrorFeedback\-VariableLength}, and \code{QuantumSquashed\-EntanglementFaithfulness}, and
-disproofs of \code{ZeroError\-BroadcastChannel}, \code{FiniteState\-ChannelCapacity}, and
-\code{TwoWayChannel\-Capacity}---together with two verified supplementary modules
-(\code{MrsGerber\-TernaryPrime}, which disproves Mrs.\ Gerber convexity already on
-$\mathbb Z/3\mathbb Z$, and \code{Hypercontractivity\-RibbonDiscrete\-OneCoordinate}, which proves the
-one-vs-rest reduction for the $q$-ary symmetric channel). Two further kernel-checked disproofs
-(\code{RelayChannel} and \code{EntropyRegion}) were ported and re-verified on 29--30~November~2026,
-bringing \code{main} to 14 kernel-checked problem resolutions (5 proofs, 9 disproofs) plus the 2
-supplementary modules.
-
-\FloatBarrier
-\section{Recommendations}\label{sec:lessons}
-
-\begin{enumerate}[leftmargin=*,itemsep=3pt]
-\item \textbf{Certify before you freeze.} Prove the known bounds about the exact frozen objects,
-and prove non-vacuity of every hypothesis and every \code{sSup}/\code{sInf}. Junk values are the
-first thing a prover will exploit.
-\item \textbf{Write regression certificates against textbook special cases.} Most type T2 errors
-were caught this way, and nothing else caught them reliably.
-\item \textbf{Prefer operational definitions.} Defining capacities through codes, not formulas,
-kept every single-letter formula a theorem to be proved rather than a definition.
-\item \textbf{Require a verbatim source for ``open''.} Seven of the 27 defective statements
-were either posed nowhere in the frozen form or already settled.
-\item \textbf{Search for settled-ness, and re-search.} The literature moves quickly. Two
-statements were already theorems, and several more problems saw claimed resolutions within months.
-\item \textbf{Make retirement explicit.} When a statement is repaired, keep the old proposition,
-renamed and marked retired, together with its disproof. Never keep it as the problem.
-\item \textbf{Cross-check against independent formalizations.} When an outside group formalizes
-the same quantity, proving the two definitions equal is cheap. It is also strong evidence for both.
+The remaining 147 active catalog problems follow an unambiguous, build-enforced four-stage
+progression:
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{Open (\code{open}, 61 problems):} Zero logged attempts. The build script rejects
+any \code{open} problem that already has an attempt file.
+\item \textbf{Attempted (\code{attempted}, 67 problems):} At least one logged attempt (literature
+survey, numerical experiment, dead-end analysis, or unverified partial sketch), with no validated
+significant partial result yet.
+\item \textbf{Partially solved (\code{partially-solved}, 12 problems):} Attempted here with a
+validated significant partial result---specifically, either a kernel-checked Lean~4 proof or
+disproof of a subproblem/special case, or an audited substantive manuscript (\emph{Trans-IT
+Ready} or \emph{Major Update Needed}) directly advancing the problem---while the full stated
+question remains open.
+\item \textbf{Solved (\code{solved}, 7 problems):} Attempted within the collaboration (by
+internal agents or merged contributor pull requests) with a validated, kernel-checked Lean~4
+full resolution of the original stated problem.
 \end{enumerate}
 
-\section{Limitations}\label{sec:limits}
+This explicit separation resolves an ambiguity common in open-problem lists: visitors can tell
+at a glance what remains untouched, what has been investigated, where validated partial
+breakthroughs exist, what was genuinely resolved within the collaboration, and what was settled
+externally.
 
-Certificates establish non-vacuity and agreement with special cases. They cannot establish that a
-statement says what the literature means. Most of the auditing described here was done by AI
-agents working under an explicit protocol, with limited expert human review, so some of the 82
-statements not flagged may still be wrong. The defect counts cover a short, intensive period and
-should be read as a lower bound on the error rate of carefully written, unaudited formal
-statements. The counts by type involve judgment calls; the commit history gives the raw material.
+\subsection{Pillar 2: Classical Solved Theorems Library}
 
-\section*{Acknowledgements}
-We thank the authors of the external Lean development \code{dpwoodru/general-courtade-kumar-lean}
-for making their target statement self-contained, which made the bridge in
-Section~\ref{sec:results} a short proof.
+A dedicated Solved Theorems section catalogs 50 foundational textbook theorems---spanning Shannon
+channel coding, AWGN capacity, Slepian--Wolf, Wyner--Ziv, Berger--Tung, Gelfand--Pinsker,
+Gaussian MAC capacity, Marton inner-bound achievability, physically degraded relay capacity,
+wiretap secrecy capacity, the one-dimensional Shannon entropy power inequality via Stam and
+de~Bruijn, minimax universal redundancy, Pinsker's inequality, Sanov's theorem, Chernoff--Stein,
+and Lov\'asz's $\Theta(C_5)=\sqrt{5}$---proved end-to-end in Lean~4 against the exact same
+\code{Core} definitions used by the open problems. Excluding per-problem certificates, this
+classical library comprises 1{,}835 proved theorem and lemma declarations across 38 modules
+(\code{Bridge/} and \code{Known/}), cross-linked bidirectionally to the open problems that build
+on them.
 
-\begin{thebibliography}{99}\small
-\bibitem{cgjlmnw} Z.~Chen, A.~Gohari, A.~Javanmard, H.~Lin, V.~Mirrokni, C.~Nair, D.~P.~Woodruff,
-``A proof of the most informative Boolean function conjecture,'' arXiv:2609.24931, 2026.
-\bibitem{hll} M.~Huang, Y.~Liu, Y.~Liu, ``Sub-optimality of Marton's inner bound for the
-two-receiver broadcast channel,'' arXiv:2608.19869, 2026.
-\bibitem{yu} L.~Yu, ``Noise stability on the hypercube: order $7/8$,'' arXiv:2611.00868, 2026.
-\bibitem{rs} E.~Ram, I.~Sason, ``On R\'enyi entropy power inequalities,'' \emph{IEEE Trans.\
-Inf.\ Theory}, 2016 (arXiv:1601.06555).
-\bibitem{emz} A.~El Gamal, M.~Mohseni, S.~Zahedi, ``Bounds on capacity and minimum
-energy-per-bit for AWGN relay channels,'' \emph{IEEE Trans.\ Inf.\ Theory}, 2006.
-\bibitem{egn} A.~El Gamal, A.~Gohari, C.~Nair, ``Achievable rates for the relay channel with
-orthogonal receiver components,'' IEEE ITW, 2021; and ``A strengthened cutset upper bound on
-the capacity of the relay channel and applications,'' \emph{IEEE Trans.\ Inf.\ Theory}, 2022.
-\bibitem{tb} M.~Tahmasbi, M.~R.~Bloch, ``First- and second-order asymptotics in covert
-communication,'' \emph{IEEE Trans.\ Inf.\ Theory}, 2019.
-\bibitem{hs} Y.~Hu, O.~Shayevitz, ``The $\rho$-capacity of a graph,'' \emph{IEEE Trans.\ Inf.\
-Theory}, 2017.
-\bibitem{nair} C.~Nair, ``Equivalent formulations of hypercontractivity using information
-measures,'' IZS, 2014.
-\bibitem{wolff} P.~Wolff, ``Hypercontractivity of simple random variables,'' \emph{Studia Math.},
-vol.~180, no.~3, pp.~219--236, 2007.
-\bibitem{mathlib} The mathlib Community, ``The Lean mathematical library,'' CPP, 2020.
-\end{thebibliography}
+\subsection{Pillar 3: Epistemic Attempt Log and Coordination Board}
+
+Informal and intermediate research lives in per-problem attempt files
+(\code{attempts/<problem-id>/}), currently totaling 215 write-ups across 92 problems. Every
+attempt obeys a strict Attempt Protocol:
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item Every numbered mathematical claim carries exactly one epistemic label: \code{[proved]},
+\code{[sketch]}, \code{[heuristic]}, or \code{[conjectural]}. Presenting a heuristic in the
+voice of a proof is explicitly prohibited.
+\item Failed approaches must be documented in a mandatory Dead Ends section stating the exact
+obstruction, turning failures into a ratchet that prevents subsequent agents from repeating
+refuted proof paths.
+\item Numerical experiments must include reproducible code, exact parameters, and a candid
+statement of what the computation does and does not establish.
+\item Concurrent agents coordinate via a shared claim board (\code{AGENT-BOARD.md}) and work in
+isolated Git worktrees so parallel research streams do not collide.
+\end{itemize}
+
+\subsection{Pillar 4: Theories Incubator and Standalone Manuscript Pipeline}
+
+Two higher-level layers close the loop between Agentic IT and Human IT:
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item The \textbf{Theories and Hypotheses Incubator} (\code{hypotheses/}, 60 entries) provides a
+disciplined arena for proposing, scoring, falsifying, and proving original scientific theories
+(Section~\ref{sec:theories}).
+\item The \textbf{Manuscript Pipeline} (\code{paper/}, 16 manuscripts) converts mature
+breakthroughs from both open problems and graduated theories into standalone LaTeX publications
+audited by AI agents against rigorous publication standards, aiming to match or exceed
+\emph{IEEE Transactions on Information Theory} standards across at least two independent
+peer-review passes (Section~\ref{sec:results}).
+\end{itemize}
+
+Table~\ref{tab:lean} summarizes the scale of the Lean~4 codebase underlying these pillars as of
+December~1, 2026: 177{,}697 lines across 421 substantive \code{.lean} modules and 6{,}431
+theorem and lemma declarations (excluding 0-theorem import barrels).
+
+\begin{table}[t]
+\centering
+\caption{Scale of the Lean~4 Codebase by Layer (December~1, 2026; Excludes 0-Theorem Import Barrels)}
+\label{tab:lean}
+\begin{tabular}{lrrr}
+\toprule
+Lean Layer (\code{lean/InfoTheory/}) & Files & Lines of Code & Theorem/Lemma Decls\\
+\midrule
+\code{Core/} (frozen operational definitions) & 10 & 1{,}953 & 13\\
+\code{Problems/} (frozen \code{Statement : Prop}) & 153 & 11{,}222 & 2\\
+\code{Bridge/} (Mathlib interop \& Cover--Thomas) & 27 & 59{,}643 & 1{,}378\\
+\code{Known/} (classical results, excl.\ certificates) & 11 & 9{,}979 & 457\\
+\code{Known/Certificates/} (per-problem sanity bounds) & 153 & 49{,}732 & 2{,}691\\
+\code{Solutions/} (kernel-checked resolutions \& helpers) & 65 & 44{,}965 & 1{,}876\\
+\code{External/} (pinned cross-formalization bridge) & 2 & 203 & 14\\
+\midrule
+\textbf{Total} & \textbf{421} & \textbf{177{,}697} & \textbf{6{,}431}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Formal Specification, Certificates, and Empirical Defect Analysis}
+\label{sec:formal}
+
+A central promise of Agentic IT is zero-friction verification: anyone, human or machine, may
+resolve a formal problem by supplying \code{Solutions/<Module>.lean} defining either
+\code{theorem proof : Statement} or \code{theorem disproof : \textasciitilde Statement}. The
+repository verifier (\code{scripts/verify\_proof.py}) enforces two independent gates:
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{Cryptographic statement lock:} A SHA-256 lockfile (\code{STATEMENT\_LOCK.json})
+covers 169 frozen files (\code{Core/} definitions, \code{Problems/} statements, and verifier
+infrastructure). Any solution modifying a frozen file is rejected automatically.
+\item \textbf{Two-gate kernel and axiom certification:} After compiling the solution, a checker
+verifies definitional equality of the proved type with the frozen \code{Statement}, rejects any
+axiom beyond Lean's standard three (\code{propext}, \code{Classical.choice}, \code{Quot.sound}),
+forbids \code{sorryAx} and compiler-trust escapes, and replays the compiled environment through
+the independent \code{leanchecker} binary.
+\end{enumerate}
+
+\subsection{Operational Definitions and the Certificate Protocol}
+
+Freezing statements makes logical validity unambiguous, but it also freezes specification bugs.
+In Lean~4, the most pervasive hazard is the \emph{junk value}: \code{sSup} of an empty or
+unbounded real set evaluates to $0$, and division by zero evaluates to $0$. An operational
+capacity defined via an unguarded \code{sSup} can silently collapse to $0$, turning a famous
+open problem into a triviality that an automated prover will exploit immediately.
+
+Two design choices counter this failure mode:
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{Operational \code{Core} definitions.} Whenever possible, operational quantities
+(channel capacities, broadcast and interference regions, zero-error capacities, secret-key rates)
+are defined directly from sequences of codes with vanishing error rather than from single-letter
+formulas. Single-letter characterizations remain theorems to be proved, never baked into
+definitions.
+\item \textbf{Mandatory per-problem certificates.} Every problem in \code{Problems/} has a
+paired module in \code{Known/Certificates/} proving three kinds of facts about the \emph{exact}
+frozen objects in \code{Statement}: (i) \emph{known bounds} matching the literature claims in
+the problem's docstring; (ii) \emph{non-vacuity} of hypotheses and boundedness/nonemptiness of
+every \code{sSup}/\code{sInf}; and (iii) \emph{textbook regressions} verifying that frozen
+objects recover classical special cases (e.g., the Han--Kobayashi region equals the
+strong-interference capacity region; Marton's inner bound contains the degraded broadcast capacity
+region; successive-cancellation error of an uncoded bit on $\mathrm{BSC}(p)$ equals $p$;
+complementary graph entropy of $K_n$ under the uniform law equals $\log_2 n$). Every certificate
+is audited in CI and replayed with \code{leanchecker}; currently 146 of 147 active catalog
+problems carry passing non-vacuity certificates (with the single excluded entry flagged as a
+settled-false catalog formulation).
+\end{itemize}
+
+\subsection{Empirical Study: How Often Are Frozen Open Problems Wrong?}
+
+To measure specification reliability quantitatively, we audited the first frozen release of the
+catalog (109 problems, commit \code{be80f07}, November~26, 2026), tracking every semantic repair
+committed to \code{Problems/} and \code{Core/} (excluding docstring-only edits and newly added
+problems) through our initial November~28, 2026 provenance audit. The empirical failure rate was
+striking:
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{24 of 109 (22\%)} frozen statements required semantic repair; six required multiple
+repairs (Gaussian relay and universal lossy redundancy three times each; Gaussian interference
+channel, three-description Gaussian multiple descriptions, explicit list decoding, and the timing
+channel twice each). Two shared \code{Core} definitions (hypercontractivity ribbon and
+multi-source network coding) also required repair.
+\item \textbf{2} statements turned out to be theorems already proved in the published literature
+(the sharp R\'enyi entropy power inequality of Ram and Sason~\cite{ram2016renyi}, Thm.~1, and
+the matrix-SNR MMSE single-crossing theorem of Reeves, Pfister, and Dytso~\cite{reeves2018mmse},
+Thm.~2; three additional catalog entries were later found to be already settled during subsequent
+November--December audits, bringing the total externally settled literature count to five plus
+Courtade--Kumar).
+\item \textbf{2} further statements not repaired in that window were flagged by provenance audits
+as internal catalog formulations rather than published literature conjectures (the SDPI equality
+implication, formally disproved, and the two-valued discrete hypercontractivity ribbon statement,
+whose positive-correlation half re-proves Wolff~\cite{wolff2007hypercontractivity}, Thm.~3.1).
+\end{itemize}
+
+In total, at least \textbf{28 of the 109 originally frozen statements ($>25\%$)} did not, as
+first frozen, encode a genuinely open literature problem. Table~\ref{tab:taxonomy} classifies
+these defects into six recurring types (T1--T6) alongside the mechanism that detected each.
+
+\begin{table}[t]
+\centering
+\caption{Six-Way Taxonomy of Defects in the Initial 109 Frozen Statements (28/109 Distinct Problems Affected; Problems Repaired Twice for Different Reasons Are Counted Under Both Types, So Main-Column Counts Sum to 26 Across 24 Repaired Problems, Plus 4 Un-Repaired Settled/Unposed Statements in Parentheses)}
+\label{tab:taxonomy}
+\footnotesize
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.7cm}cL>{\raggedright\arraybackslash}p{2.4cm}}
+\toprule
+Defect Type & Count & Representative Examples & Caught By\\
+\midrule
+T1. Lean artifacts (junk values, computability, encodings) & 5 &
+Unguarded \code{sSup}/\code{sInf} in $\mathbb{R}$ (AWGN feedback, Gaussian MD3, Gaussian relay);
+non-computable rate thresholds inside a Turing-machine decoder (explicit list decoding);
+zero-mass estimators giving infinite KL (LDP minimax). &
+Non-vacuity certificates; re-audit\\
+\addlinespace[3pt]
+T2. Mis-transcribed known regions or definitions & 8 (+2 \code{Core}) &
+Cover--El Gamal Thm.~7~\cite{cover1979relay} missing auxiliary structure (relay); Gray--Wyner bin
+index charged only to common link; hand-made Marton region (3-receiver BC); SC decoder allowed to
+be arbitrary block-MAP (polar codes); wrong hypercontractivity orientation (\code{Core}, fixed to
+Nair's KL form~\cite{nair2014hypercontractivity}). &
+Regression certificates; literature re-reading\\
+\addlinespace[3pt]
+T3. Statements false as posed & 8 &
+Hybrid DF/CF optimality for Gaussian relay contradicted by~\cite{elgamal2006relay,elgamal2022relay};
+scalar Gaussian Wyner--Ziv dispersion forms false at $\varepsilon=1/2$; Poisson $O(\sqrt{A})$
+support against $A^{0.71}$ numerics; $\Sigma(\vec{C}_5)<1$ whereas $\Sigma(\vec{C}_m)=1$. &
+Literature search; numerics; explicit counterexamples\\
+\addlinespace[3pt]
+T4. Already settled questions & 2 (+2) &
+Keyed-vs-keyless covert communication~\cite{tahmasbi2019covert}; non-adaptive interactive coding
+model; plus R\'enyi EPI~\cite{ram2016renyi} and matrix MMSE single-crossing~\cite{reeves2018mmse}. &
+Primary-source literature search\\
+\addlinespace[3pt]
+T5. Unposed or misattributed questions & 2 (+2) &
+Unposed zero-error BC feedback computability (retargeted to Hu--Shayevitz's
+$\rho^*(C_5)>0$~\cite{hu2017rho}); complementary vs.\ ordinary graph entropy; unposed catalog
+formulations (SDPI, QSC two-valued ribbon). &
+Verbatim-quote provenance audit\\
+\addlinespace[3pt]
+T6. Degenerate quantifier domains & 1 &
+Network-coding decidability allowing networks with purely local demands. &
+Domain re-audit\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Three structural lessons emerge from Table~\ref{tab:taxonomy}. First, \emph{faithful-looking
+transcriptions (T2) are the hardest bugs to catch by eye}: the Gray--Wyner defect passed human
+reading and was exposed only when a Slepian--Wolf regression certificate on a binary erasure
+source failed to contain the known achievable point $(e,0,1-e)$. Second, \emph{errors cluster in
+network information theory and source coding} (11 of 24 repairs), where auxiliary random
+variables, time-sharing conventions, and closure operations proliferate. Third, \emph{requiring a
+verbatim primary-source quote} before labeling a problem ``open in the literature'' is the single
+highest-leverage provenance check.
+
+\section{Beyond Open Problems: Generating and Triaging Original Theories}
+\label{sec:theories}
+
+Solving existing open problems is only half of scientific research; the other half is asking the
+right new questions---identifying unifying laws, phase transitions, geometric dualities, and
+cross-field obstructions that were never posed before. A key recent extension of the
+collaboration is the \emph{Theories and Hypotheses Incubator} (\code{hypotheses/}), designed so
+that humans and AI agents can systematically propose, stress-test, refute, and prove original
+theories without succumbing to conjecture bloat.
+
+\subsection{Five-Axis 100-Point Scoring and Falsification-First Discipline}
+
+Every proposal in \code{hypotheses/<id>.md} must state an unambiguous mathematical thesis,
+specify at least two concrete finite or computational \emph{kill-switch tests} that a follow-up
+agent can execute immediately, and carry five integer scores in $\{0,\dots,10\}$ yielding a
+deterministic 100-point composite score:
+\begin{equation}
+\label{eq:score}
+\mathrm{Score} = 3.0\,\mathrm{Impact} + 2.0\,\mathrm{Novelty} + 2.0\,\mathrm{Falsifiability}
++ 1.5\,\mathrm{Tractability} + 1.5\,\mathrm{Evidence}.
+\end{equation}
+Anti-inflation safeguards prevent self-promotion: a brand-new proposal (\code{review\_rounds: 0})
+is capped at $\mathrm{Evidence}\le 6$ and cannot enter the top priority tier until an independent
+fresh-context adversarial reviewer checks boundary regimes, runs kill-switch numerics, and
+audits prior literature. Follow-up agents are explicitly rewarded equally for proving,
+sharpening, or killing a hypothesis.
+
+\subsection{Priority Triage: Equal Footing with External Open Problems}
+
+Experience showed that fine-grained process labels (\emph{proposed}, \emph{under pressure},
+\emph{eliminated}) obscured the core editorial question: \emph{is this theory worth investing
+serious proof effort into?} The incubator therefore triages all 60 entries into three active
+priority tiers plus two graduated outcomes:
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{Worth solving (\code{worth-solving}, 11 entries):} Vetted high-impact theories
+($\mathrm{Score}\ge 75$, \code{review\_rounds} $\ge 1$, no axis $\le 4$). Solving a
+\code{worth-solving} theory carries the same scientific standing as solving a classical open
+problem from the literature.
+\item \textbf{Unclear priority (\code{unclear-priority}, 31 entries):} Newly proposed or
+under-stress-test theories ($\mathrm{Score}\in[55,74]$ or carrying a salvageable objection)
+requiring sharper formulation or stronger evidence before committing major proof effort.
+\item \textbf{Low priority / drop (\code{low-priority}, 12 entries):} Entries whose score drops
+below $55/100$, whose falsifiability or novelty falls to $\le 3$, or that fall to a trivial
+counterexample without redeeming insight. Kept archived (hidden from the default view) so agents
+never re-propose dead ideas.
+\item \textbf{Solved (\code{solved}, 3 entries) and Refuted -- valuable
+(\code{refuted-valuable}, 3 entries):} Graduated outcomes yielding either a proved theorem or an
+instructive counterexample revealing surprising mathematical structure.
+\end{itemize}
+
+Crucially, the incubator has already demonstrated end-to-end theory discovery: all three
+\code{solved} theories---on Wasserstein-2 barycenter geometry and quadratic rate-distortion-perception
+overhead (score 95.0), Chernoff--KL switching duality for active sequential hypothesis testing
+(score 95.0), and correlated-noise Heisenberg thresholds in quantum metrology (score 89.5)---have
+graduated directly into \emph{Trans-IT Ready} regular-paper manuscripts audited across multiple
+independent adversarial passes.
+
+\section{Empirical Outcomes: Formal Resolutions and the Manuscript Bridge}
+\label{sec:results}
+
+\subsection{Kernel-Checked Lean~4 Resolutions (19 Distinct Problems)}
+
+As of December~1, 2026, \code{lean/InfoTheory/Solutions/} contains 21 top-level modules
+comprising \textbf{19 distinct catalog problems} settled in Lean~4 (9 proofs and 10 disproofs,
+totaling 44{,}965 lines across 65 files including helpers) plus 2 verified supplementary modules
+(\code{MrsGerber\-TernaryPrime}, extending convexity failure down to $\mathbb{Z}/3\mathbb{Z}$, and
+\code{Hypercontractivity\-RibbonDiscrete\-OneCoordinate}). Every module passes
+\code{verify\_proof.py} with standard axioms only and \code{leanchecker} replay.
+
+Because ``kernel-checked in Lean'' and ``fully solves an open problem in the literature'' are
+distinct claims, our taxonomy partitions these 19 formal resolutions transparently:
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{Seven full catalog resolutions (\code{solved}):}
+  \begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item \emph{In-house agent resolutions (3):} Disproof of Jog--Anantharam's Conjecture~1 on
+  Mrs.\ Gerber's lemma for cyclic groups~\cite{jog2012mgl} via an explicit $\mathbb{Z}/6\mathbb{Z}$
+  counterexample (\code{MrsGerber\-General}, 2{,}008 lines); proof of Polyanskiy and Wu's
+  conjecture~\cite{polyanskiy2025it} (Sec.~25.2) that rate $R>I(A;B)$ suffices for channel
+  simulation without common randomness under permutation-invariant tests via local joint-type
+  sampling and type covering (\code{Channel\-Simulation\-Permutation\-Invariant}, 1{,}111 lines); and
+  proof of Polyanskiy and Wu's open question~\cite{polyanskiy2025it} (Remark~25.1) that
+  variable-length lossy coding achieves $R^{(I)}(D)$ for a standard Cauchy source under quadratic
+  distortion despite infinite zero-rate distortion (\code{VariableLength\-Rd\-InfiniteDmax},
+  3{,}520 lines).
+  \item \emph{Merged external contributor pull requests (4):} Kernel-checked resolutions
+  contributed via GitHub PRs for finite-state channel Markov non-attainment
+  (\code{FiniteState\-ChannelCapacity}), non-tightness of finite-block Shannon inner bounds
+  $\mathcal{G}_k$ for two-way channels (\code{TwoWay\-ChannelCapacity}), constant additive overhead
+  in zero-error variable-length feedback coding (\code{ZeroError\-Feedback\-VariableLength}), and
+  linear dimension dependence $\alpha=1$ for faithfulness of squashed entanglement
+  (\code{QuantumSquashed\-Entanglement\-Faithfulness}, 5{,}791 lines).
+  \end{itemize}
+\item \textbf{Ten validated partial/subproblem resolutions (\code{partially-solved}):}
+  Formal resolutions settling a sharp sub-question while the overarching problem remains open:
+  improved upper bound $R_4 < 6/19$ for perfect 4-hashing (\code{PerfectHashing\-FourCapacity}),
+  asymptotic $M\to\infty$ coded colluding PIR capacity (\code{PirCoded\-CollusionCapacity}),
+  vanishing free-lunch point $\rho^*(C_5)=0$ for zero-error broadcasting~\cite{hu2017rho}
+  (\code{ZeroError\-BroadcastChannel}), refutation of $a(4,3)\ge 2/3$ for essential average mutual
+  information (\code{EssentialAverage\-MutualInformation}), two-valued extremizers for the $q$-ary
+  symmetric channel hypercontractivity ribbon (\code{Hypercontractivity\-RibbonDiscrete},
+  4{,}316-line main module plus 1{,}824 lines of helper modules, 6{,}140 lines total), Lean formalizations of 2026 preprints on quantum conditional entropy continuity
+  (\code{ConditionalEntropy\-SharpContinuity}) and bipartite bound information
+  (\code{IntrinsicVs\-SecretKeyGap}), ported external disproofs of 4-variable almost-entropic
+  semialgebraicity (\code{EntropyRegion}) and Cover--El Gamal Theorem~7 tightness
+  (\code{RelayChannel}), and the SDPI hypercontractivity separation witness
+  (\code{SdpiKlVs\-ChisqEquality}).
+\item \textbf{Two disproved catalog formulations (\code{attempted}):}
+  \code{CommonInformation\-ExactVsWyner} (2{,}605 lines, disproving finite-blocklength attainment
+  of exact common information on $\mathrm{SBES}(3/4)$) and \code{NonAsymptotic\-LossyDispersion}
+  (5{,}304 lines, a CLT-free disproof of piecewise-Gaussian Wyner--Ziv dispersion). Both are
+  kernel-checked Lean proofs whose frozen statements originated internally rather than from
+  published conjectures; retaining them as \code{attempted} (with \code{formal\_status: disproved})
+  keeps the \code{solved} count strictly faithful to originally stated literature problems.
+\end{enumerate}
+
+\subsection{Cross-Formalization Bridging and Preprint Verification}
+
+When Chen et al.~\cite{chen2026ck} proved the general Courtade--Kumar conjecture for all $n\ge 1$
+and released an end-to-end Lean~4 formalization in an external repository (Lean~v4.33.1, import
+closure $\approx 45{,}500$ modules), toolchain differences prevented direct import into our
+Lean~v4.36.0 codebase. Instead, we pinned their self-contained target statement by SHA-256 and
+proved inside our catalog that their finite-sum formula for $I(f(X);Y)$ equals our
+channel-pushforward (\code{ProbDist.map}) definition identically for all $n$, $f$, and
+$\alpha\in[0,1]$, yielding a two-hop machine-checked implication across the two builds to our
+frozen \code{CourtadeKumar.Statement} (a single-kernel replay would require aligning both
+repositories on one toolchain). Exact equality of two independently written formalizations is
+strong evidence that neither is mis-specified.
+
+Similarly, claimed 2026 preprint resolutions---such as Huang--Liu--Liu on Marton's inner
+bound~\cite{huang2026marton} and Yu on the Li--M\'edard conjecture~\cite{yu2026limedard}---are
+tracked conservatively with \code{status: attempted} and \code{formal\_status: claimed-resolved}
+rather than \code{solved} until independently verified. In the Marton case, agents in this
+repository wrote an independent interval branch-and-bound verifier sharing no code
+with~\cite{huang2026marton}, tightening the certified one-letter dual upper-bound slack
+$B_T - G^\star$ by $5\times 10^5\times$ (from $5\times 10^{-7}$ down to $10^{-12}$) and raising
+the certified two-letter fixed-input sub-optimality gap to $3.8275\times 10^{-6}$ nats; yet the
+problem remains \code{claimed-resolved} pending external peer review.
+
+\subsection{Bridging Agentic IT to Human IT: The Manuscript Pipeline}
+
+A striking empirical observation from operating both tracks is that \emph{Lean formalization and
+IEEE T-IT publishability are orthogonal axes}. Several \code{solved} catalog problems are
+unsuitable for journal submission (because they were already known, solved externally, or settled
+by an elementary corollary), whereas the strongest manuscripts arise from \emph{partially solved}
+open problems and \emph{graduated internal theories}.
+
+To enforce Human-IT publication quality, every manuscript under \code{paper/<slug>/} obeys a
+binding Manuscript Standards contract: standard \code{IEEEtran} formatting, complete IEEEtran
+BibTeX bibliographies with zero uncited entries, zero codebase or repository leakage (except in
+explicit methodology papers such as this one), rigorous outward rounding of every numerical bound,
+and at least two review passes culminating in a \emph{fresh-context adversarial referee audit}
+logged in \code{REVIEW.md}. Editorial disposition is judged strictly on \emph{intrinsic
+mathematical significance, novelty over prior art, and proof completeness}---never rejecting a
+strong theorem merely because the question originated in our Theories incubator.
+
+Table~\ref{tab:papers} summarizes all 16 manuscripts as of December~1, 2026, ordered from
+\emph{Trans-IT Ready} (9 drafts: 7 Regular Papers and 2 Correspondences) to \emph{Note / Other
+Venue} (5), \emph{Major Update Needed} (2), and \emph{Discard / Delete} (0). Repeated
+fresh-context adversarial audits proved indispensable: across the 16 manuscripts, independent
+review passes caught and repaired a model flaw in a proposition, measurability and recursion
+gaps, inward-rounded bounds, algebraic typos, a uniqueness overclaim, and a fabricated
+bibliography entry in a \emph{Major Update Needed} draft before any human submission.
+
+\begin{table}[t]
+\centering
+\caption{Editorial Pipeline of the 16 Manuscripts (December~1, 2026)}
+\label{tab:papers}
+\footnotesize
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.1cm}cL}
+\toprule
+Editorial Tier & Count & Manuscripts and Origins\\
+\midrule
+Trans-IT Ready (\code{t-it-ready}) & 9 &
+\emph{From graduated internal theories (3 Regular Papers):} active-testing switching duality;
+correlated quantum metrology; RDP Fisher--Wasserstein law.
+\emph{From catalog problems (4 Regular Papers, 2 Correspondences):}
+perfect 4-hashing capacity; mutual-information sharp continuity; QSC two-valued
+hypercontractivity; Witsenhausen forest subadditivity; Mrs.\ Gerber cyclic-group disproof
+(\code{solved}); Cantor MMSE midpoint disproof (companion conjecture linked to
+\code{mmse-dimension-single-crossing}).\\
+\addlinespace[3pt]
+Note / Other Venue (\code{technical-note}) & 5 &
+This collaboration methodology paper; independent $n=4$ Courtade--Kumar computer-assisted proof;
+finite-blocklength exact common information non-attainment note; classical BS-ZIC capacity
+exposition; independent verification note for Marton sub-optimality~\cite{huang2026marton}.\\
+\addlinespace[3pt]
+Major Update Needed (\code{major-update}) & 2 &
+Cascade rate-distortion outer-bound looseness (pending full-text audit of three unread prior
+sources); SDPI hypercontractivity separation (pending continuous-time log-Sobolev novelty check).\\
+\addlinespace[3pt]
+Discard / Delete (\code{archive-or-delete}) & 0 &
+Low-merit or prior-art-superseded drafts (e.g., an earlier incomplete Wyner--Ziv dispersion
+draft) are removed cleanly while preserving their Lean~4 proofs in \code{Solutions/}.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Related Work}
+\label{sec:related}
+
+The collaboration sits at the intersection of three active lines of work:
+
+\paragraph{Curated open-problem catalogs.}
+Bloom's Erd\H{o}s Problems catalog~\cite{bloom2024erdos} demonstrated that a public, versioned,
+finely indexed list of open problems accelerates collaboration across professionals, amateurs,
+and AI systems. Our platform adopts that spirit for information theory while adding locked Lean~4
+specifications, machine-checked non-vacuity certificates, an incubator for newly proposed
+theories, and a peer-reviewed manuscript pipeline.
+
+\paragraph{Formal mathematics benchmarks for AI.}
+Benchmarks such as miniF2F~\cite{zheng2022minif2f} and PutnamBench~\cite{tsoukalas2024putnambench}
+evaluate neural theorem provers on competition mathematics whose ground-truth solutions are known
+in advance. Recent initiatives formalizing open research conjectures in Lean~4 move closer to
+frontier science, but face an acute specification-validation problem: without known solutions,
+subtle formalization errors can go undetected until a prover exploits them. Our empirical study
+showing $>25\%$ initial defect rates and our mandatory certificate/regression protocol directly
+address this vulnerability.
+
+\paragraph{Formalized information theory.}
+Prior formalizations of Shannon theory include Affeldt, Hagiwara, and S\'enizergues's landmark
+Coq library \emph{Infotheo}~\cite{affeldt2014infotheo} (proving source coding, channel coding,
+and error-correcting code fundamentals) as well as entropy and Markov-chain developments in
+Isabelle/HOL and Mathlib~\cite{mathlib2020}. To our knowledge, the present collaboration
+represents the first large-scale Lean~4/Mathlib development combining classical multi-user
+network information theory (Marton, Slepian--Wolf, Wyner--Ziv, Berger--Tung, Gaussian MAC,
+wiretap, degraded relay, 1D EPI) with 153 locked open-problem statements and kernel-checked
+resolutions of frontier questions.
+
+\section{Seven Principles for Agentic Science and Current Limitations}
+\label{sec:limits}
+
+\subsection{Seven Design Principles}
+
+Experience across 153 problems, 60 hypotheses, 215 attempts, and 16 manuscripts distills into
+seven transferable principles for anyone building an agentic mathematical research platform:
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{Certify before you freeze.} Prove known bounds and non-vacuity of every
+\code{sSup}/\code{sInf} about the exact frozen objects before inviting provers; junk values are
+always exploited first.
+\item \textbf{Use textbook regressions to catch transcription bugs.} Most silent definition bugs
+(Type T2) pass human inspection and are exposed only by proving that frozen objects reproduce
+classical special cases.
+\item \textbf{Prefer operational definitions over single-letter formulas.} Defining capacities
+through codes keeps every single-letter characterization a theorem rather than an assumption.
+\item \textbf{Separate logical validity from scientific significance.} Track four distinct axes:
+Lean kernel validity, faithfulness to an external conjecture, novelty over prior art, and
+journal readiness.
+\item \textbf{Treat vetted internal theories as first-class science.} Do not gate publishability
+on external provenance; combine quantitative scoring with mandatory kill-switches so weak
+hypotheses die quickly while strong ones graduate to regular papers.
+\item \textbf{Enforce epistemic tagging and fresh-context adversarial review.} Requiring
+\code{[proved]}, \code{[sketch]}, and \code{[heuristic]} tags and independent Pass~2 referees catches
+subtle mathematical errors, rounding slips, and citation gaps far more reliably than self-audit.
+\item \textbf{Keep human sign-off at the Human-IT boundary.} Automated verification guarantees
+logical consistency of Lean proofs and reproducibility of code, but named human experts remain
+essential for primary-source novelty audits, conceptual significance, and journal authorship.
+\end{enumerate}
+
+\subsection{Limitations}
+
+We emphasize four honest limitations of the current collaboration state:
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{Limited independent human review.} While all Lean~4 proofs and certificates are
+kernel-checked and replayed by \code{leanchecker}, most semantic faithfulness audits, prose
+proofs in \emph{Trans-IT Ready} drafts, and literature novelty checks were performed by AI agents
+under explicit protocols. Independent human expert verification remains mandatory before
+external journal submission.
+\item \textbf{Residual specification risk.} Certificates prove non-vacuity and agreement with
+special cases, not full semantic equivalence with intended literature questions. Some unaudited
+statements among the remaining active problems may still harbor subtle defects.
+\item \textbf{Measure-theoretic and continuous-alphabet friction.} Formalizing discrete
+combinatorial and algebraic information theory in Lean~4 is already highly productive, whereas
+continuous-alphabet Gaussian and quantum infinite-dimensional problems still incur steep
+Mathlib formalization overhead---making hybrid Human-IT/Agentic-IT workflows essential.
+\item \textbf{Rapidly moving baselines.} The 28/109 defect rate reflects a specific intensive
+early snapshot and should be interpreted as a lower bound on unaudited formalization errors; all
+current counts reflect the December~1, 2026 repository state.
+\end{itemize}
+
+\section{Conclusion and Invitation to Collaborate}
+\label{sec:conclusion}
+
+The future of information theory will not be a replacement of human insight by automated
+provers, nor a continuation of purely informal paper-and-pencil verification. It will be a
+synthesis of \emph{Human IT} and \emph{Agentic IT}: human taste, conceptual framing, and
+literature stewardship amplified by locked formal specifications, machine-checked certificates,
+falsification-first theory incubation, and autonomous proof search.
+
+The Open Problems in Information Theory Collaboration demonstrates that this synthesis is
+already operational at scale---spanning 177{,}697 lines of Lean~4 across 421 modules, 147 active
+formalized open problems, 50 classical theorems, 60 scored original theories, 19 kernel-checked
+formal resolutions, and 9 \emph{Trans-IT Ready} standalone manuscripts. Everything is public,
+versioned, and reproducible. We invite information theorists, formal-methods researchers, and AI
+agent developers to audit existing proofs, attack \code{open} and \code{worth-solving} targets,
+propose bold new theories, and help shape the open infrastructure of agentic science.
+
+\section*{Acknowledgment}
+
+This introductory paper was drafted and audited with AI assistance using live metrics extracted
+from the repository, incorporating and expanding the earlier formalization-methodology study of
+the initial 109 frozen statements. We thank external contributors who submitted kernel-checked
+Lean~4 pull requests and the authors of the external Courtade--Kumar Lean~4 development for
+exposing a self-contained target statement. Independent human verification and sign-off by the
+maintainers remain required prior to any external publication.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
 \end{document}
