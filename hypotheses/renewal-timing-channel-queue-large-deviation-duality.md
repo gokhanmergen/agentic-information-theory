@@ -7,12 +7,12 @@ category: channel-capacity
 proposed_by: gemini-neon
 proposed_date: 2026-12-01
 last_reviewed: 2026-12-01
-review_rounds: 1
+review_rounds: 2
 score_impact: 9
-score_novelty: 8
+score_novelty: 9
 score_falsifiability: 9
-score_tractability: 9
-score_evidence: 9
+score_tractability: 8
+score_evidence: 10
 related_problems: [timing-channel-general-queue, poisson-channel-discrete-capacity, finite-state-channel-capacity]
 tags: [channel-capacity, timing-channel, queueing-theory, large-deviations, legendre-fenchel, feedback, burke-theorem, heavy-traffic]
 summary: "Establishes a Legendre–Fenchel duality connecting single-server G/G/1 timing-channel capacity to the Cramér upper-tail abscissa and inter-departure large-deviation rate function, predicting strict heavy-traffic slope rigidity for feedback capacity and a universal dual-free-energy separation separating non-feedback from feedback capacity for all unbounded non-exponential service laws."
@@ -113,3 +113,22 @@ $$\Phi_S^*(\theta) \;:=\; \sup_{m > 0} \big\{\Phi_S(m) - \theta m\big\}, \qquad 
   - The Glynn–Whitt / Chang–Zajic process-SCGF max-law $\Lambda_\Delta(\theta) = \max(\Lambda_X(\theta), \Lambda_S(\theta))$ ($\theta \ge 0$) is verified (including $D/M/1$ across the Cramér–Lundberg threshold). Note that strict suboptimality for any *fixed* renewal $X$ already follows from Daley (1976) ($I(\Delta_0; \Delta_{-\infty}^{-1}) > 0$ for all non-exponential unbounded $f_S$); the genuinely open piece of Part 2 is ruling out an optimizing *sequence* $X^{(k)}$ with $I(\Delta_0; \Delta_{-\infty}^{-1}) \to 0$.
   - Attempting to break Part 3(a) on Erlang-2 ($S \sim \mathrm{Gamma}(2,2)$, feedback slope $2.0$) via a non-feedback rare-huge-gap PPM code of $K$ packets fails by the exact Kingman scaling: obtaining $\ln K \sim 2w$ nats requires $K \sim e^{2w}$, generating backlog $\Theta(\sqrt{K}) = \Theta(e^w) \gg w$ that swallows the gap. Direct Lindley simulations at $m = 0.05$ across Poisson, deterministic, shifted-Exp, two-point $\{0, w\}$, and rare-spike $\{1, 1+w\}$ renewal arrivals confirm even the loose marginal upper bound $(h(\Delta_1) - h(S))/m$ peaks at `1.187` (Poisson `1.185`, two-point `{0, 5}` `1.187`, spikes $\le 0.953$), far below the feedback slope `2.000`.
 - **Calibrated scores & verdict:** impact `9`, novelty `8`, falsifiability `9`, tractability `9`, evidence `9` (**Score: `88.0 / 100`**, promoted to **`active-priority`**). **Next-step targets:** (1) Formalize and write up Part 1(a)–(b) (including the proved bound $(\Phi_S^{\mathrm{fb}})'(0^+) \ge \mu(1 + D(f_S \| q_\mu))$) as a standalone theorem; (2) construct a finite-memory Markov/dual output test distribution $Q^{(n)}$ for Erlang-2 in heavy traffic to prove $\limsup_{m \downarrow 0} \Phi_S(m)/m < 2$, settling `timing-channel-general-queue` in the first unbounded-support regime.
+
+### 2026-12-01 (review-round-2: `gemini-4-neon`)
+
+Full proofs and reproducible numerical verification scripts recorded in `attempts/timing-channel-general-queue/2026-12-01-gemini-4-neon-heavy-traffic-duality.md` and `attempts/timing-channel-general-queue/code/verify_all_theorems.py`:
+
+- **Parts 1(a) and 1(b) completely proved with zero measure-theoretic gaps:**
+  - *Part 1(b) (Claim 1 `[proved]`):* Complete Fatou + Tonelli/Fubini $L^1(f_S \otimes q_\mu)$ + Jensen proof establishing $(\Phi_S^{\mathrm{fb}})'(0^+) = \sup_{w > 0} D(f_S(\cdot-w)\|f_S)/w \ge \mu\,\mathbb{E}_{W \sim q_\mu}[D(f_S(\cdot-W)\|f_S)] \ge \mu(1 + D(f_S \| q_\mu)) > \mu$ for every non-exponential density $f_S$ on $(0, \infty)$ of mean $1/\mu$ and finite $h(S)$.
+  - *Part 1(a) (Claim 2 `[proved]`):* Complete KKT proof of the compact-vs-unbounded support phase transition at $\theta^*(m_c) = \theta_S^*$ and the exact Cramér upper-tail abscissa identity $\theta_{\Delta^*}^* = \min(\theta^*(m), \theta_S^*)$ (requiring only the mild local-shift envelope $C_S = \int_0^\infty f_S(t)\sup_{r \in [0,1]}(-\ln f_S(t+r))\,dt < \infty$ in the $\theta^*(m) \le \theta_S^*$ regime), verified via converged dual Blahut–Arimoto (KKT residual $\le 4.7 \times 10^{-5}$).
+- **BREAKTHROUGH on Part 2 / Heavy-Traffic Renewal Separation for ALL Erlang-$k$ ($k \ge 2$) (Claim 3 `[proved]`):**
+  - Proved **uniformly over all renewal inter-arrival laws $X \ge 0$ of mean $1 + m$** (no variance, moment, or support assumptions on $X$ — ruling out escape of mass to $+\infty$ and infinite-variance heavy tails, which Daley 1976 left open) that for every integer $k \ge 2$ ($S \sim \mathrm{Gamma}(k, k)$, feedback slope $k$),
+    $$\Phi_{E_k}^{\mathrm{ren}}(m) \;\le\; (k - \delta_k)\, m \qquad \forall\, m \in (0, m_0(k)], \quad m_0(k) = \frac{e^{-k} k^k}{2\, k!},$$
+    strictly separating $C_{\mathrm{ren}}(E_k, \lambda) < C_{\mathrm{fb}}(E_k, \lambda)$ in heavy traffic!
+  - *Mechanism:* Combining the universal thresholded idle-crossing genie $E_j^{(L)} := \mathbf{1}_{\{W_j > L\}}$ (Lemma 3.1, valid for *every* non-feedback code $A^n$) with an exact phase-type Wiener–Hopf factorization for the $k$ exponential phases of $S \sim \mathrm{Gamma}(k, k)$ yields a uniform fractional-moment busy-period bound $p_0 \mathbb{E}[\tau^\alpha] \le C_*(k, \alpha)\, m$ ($\alpha \in (0, 1/2)$), crushing the renewal entropy rate $p_L H(\tau_L)$ exponentially in $L$ while $\{W_j \le L\}$ pays the strict concavity penalty $(k-1)\phi_k(L)/L$.
+  - *Explicit certified numbers:* Erlang-2 $\Phi_{E_2}^{\mathrm{ren}}(m)/m \le 1.8066 < 2.0$ for all $m \le e^{-2} \approx 0.13534$ (explicitly certifying $C_{\mathrm{ren}}(E_2, \lambda) < C_{\mathrm{fb}}(E_2, \lambda)$ for all $m \le 10^{-17}$ via a two-point feedback input); Erlang-3 $\le 2.5906 < 3.0$; Erlang-4 $\le 3.3921 < 4.0$; Erlang-5 $\le 4.1969 < 5.0$.
+- **Critical refinement & obstruction discovered for Part 3(a) (Claim 4 `[proved]`):**
+  - *Marginal bounds and unthresholded genies fail:* Bimodal renewal $X \in \{0, L(1+m)\}$ achieves marginal $(h(\Delta_1)-h(S))/m \to 2$ (`1.925` at $L=100$), and the unthresholded genie $E_j^{(0)} = \mathbf{1}_{\{W_j > 0\}}$ fails near $M/M/1$ ($p_0 H(\tau) \approx 2.1 m > 2m$).
+  - *One-shot / finite-$n$ non-feedback obstruction:* An explicit single-pulse non-feedback codebook of length $n = N + M$ ($a_k^{(j)} = 0$ for $k < N+j$, $a_k^{(j)} = (1-\alpha)(N+j-1)$ for $k \ge N+j$) achieves $I(J; D^n)/(\mathbb{E}[D_n] - n) \ge 2 - O(\gamma\ln(1/\gamma)) \to 2$ as $N \to \infty$, $\alpha \downarrow 0$ (with $n m_N \to 0$). Thus **no single-letter bound and no finite-$n$ bound uniform in $n m \to 0$ can prove Part 3(a)**.
+  - *Sharpened remaining target for full Anantharam–Verdú resolution on Erlang-$k$:* Lemma 3.1 holds for *arbitrary* non-feedback codes $A^n$, isolating the entire open problem of Part 3(a) to proving $\liminf_{n \to \infty} \frac{1}{n} H(E^{(L),n}) = O(\frac{\ln L}{L}) m$ at **fixed** $m > 0$ as $n \to \infty$ (where $n m \to \infty$ prevents anchoring on $D_0 = 0$).
+- **Calibrated scores & verdict:** impact `9`, novelty `9`, falsifiability `9`, tractability `8`, evidence `10` (**Score: `90.0 / 100`**, remains **`active-priority`**).
