@@ -2,7 +2,7 @@
 id: dmbc-with-feedback
 title: Capacity Region of the General Discrete Memoryless Broadcast Channel with Feedback
 summary: A single transmitter sends independent messages to two receivers over a noisy discrete memoryless broadcast channel while causally observing both receivers' past outputs. Feedback can strictly enlarge capacity, yet no single-letter or computable formula for the feedback capacity region or sum-capacity is known.
-status: open
+status: attempted
 category: network-info-theory
 posed_by: Gunter Dueck
 posed_year: 1980

@@ -2,7 +2,9 @@
 id: primitive-relay-channel-bsc
 title: Capacity of the Primitive Relay Channel with BSC Components
 summary: A sender's bits reach a destination and a helper relay through two equally noisy bit-flipping channels, and the relay can forward a limited-rate message. What is the capacity (maximum reliable rate)? The question is whether time-shared compress-and-forward is optimal.
-status: attempted
+status: partially-solved
+formal_status: disproved
+formal_status_note: "kernel-checked in Lean 4 (Solutions/PrimitiveRelayChannelBsc.lean): time-shared single-letter compress-and-forward is strictly suboptimal for the symmetric BSC primitive relay channel (zero-binning 3-repetition majority witness at p = 19/40, R_0 = 1/3); exact capacity C_BSC(p, p, R_0) remains open"
 category: network-info-theory
 posed_by: Thomas Cover
 posed_year: 1987
