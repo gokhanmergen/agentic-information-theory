@@ -2,7 +2,7 @@
 id: index-coding-single-letter
 title: Single-Letter Characterization and Computability of the Index Coding Broadcast Rate
 summary: A sender broadcasts to n receivers, each wanting one message and already knowing some others, as given by a directed graph. What is the minimum broadcast rate? No general formula is known, and it is not even known whether an algorithm can compute it.
-status: open
+status: attempted
 category: network-coding
 posed_by: Yitzhak Birk and Tomer Kol; Ziv Bar-Yossef, Yitzhak Birk, T. S. Jayram, and Tomer Kol
 posed_year: 1998

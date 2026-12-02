@@ -2,7 +2,7 @@
 id: explicit-list-decodable-binary
 title: Explicit Polynomial-Time List-Decodable Binary Codes Achieving Capacity
 summary: Random binary codes can correct a fraction p of errors at rates near the optimum 1 − h(p) if the decoder may output a short list of candidates. Can such codes be built explicitly, with fast list decoding? This is done for large alphabets but open for binary.
-status: open
+status: attempted
 category: coding-theory
 posed_by: Venkatesan Guruswami and Madhu Sudan
 posed_year: 2000
