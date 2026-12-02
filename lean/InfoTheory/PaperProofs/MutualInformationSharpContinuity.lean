@@ -1,4 +1,4 @@
-import InfoTheory.PaperProofs.MutualInformationSharpContinuitySupport.Sharpness
+import InfoTheory.PaperProofs.MutualInformationSharpContinuitySupport.SatConverse
 
 /-!
 # Lean proofs for "Sharp Continuity Phenomena for Classical and Quantum Mutual Information"
@@ -23,9 +23,12 @@ definitions (`ProbDist`, `tvDistance`, `binaryEntropy`, `log2`, `mutualInfo`,
 | Thm 2(2), eq. (classical-block) | `theorem2_block` |
 | Thm 2(3), eq. (binary-cmi-lower), first line, and the value `1` at `ε = 1/3` | `theorem2_binary_cmi`, `theorem2_binary_cmi_third` |
 | Thm 3, eq. (binary-family-val) | `theorem3_family` |
+| Thm 4 Parts 1–2, lower bounds for exact extremizers (MI, CMI) | `theorem4_mi_converse`, `theorem4_cmi_converse` |
+| Thm 4, eq. (cmi-mi-gap) and strictness iff `d` non-square | `theorem4_gap`, `theorem4_gap_pos_iff` |
 
 The asymptotic expansions (eqs. (binary-expansion), second line of (binary-cmi-lower),
-`O(ε/√d)`), Corollary 1, Theorem 4, Proposition 1, Lemma 1 and
+`O(ε/√d)`), Corollary 1, Lemma 1 (so Theorem 4 only for exact extremizers), Theorem 4's
+attaining constructions and Part 3, Proposition 1, Lemma 1 and
 Theorem 5 are not formalized here; see the coverage report in
 `attempts/conditional-entropy-sharp-continuity/`.
 
@@ -177,6 +180,37 @@ theorem theorem3_family {ε p : ℝ} (hε : 0 < ε) (hεp : ε ≤ p) (hp : p �
         2 * (binaryEntropy p - binaryEntropy (p - ε / 2)) + p * binaryEntropy (ε / p) + ε :=
   ⟨_, _, fun _ => rfl, fun _ => rfl, (binary_family hε hεp hp).1, (binary_family hε hεp hp).2⟩
 
+/-- **Theorem 4, Part 2 (CMI), exact-extremizer form**: if `|X| = d ≥ 2`,
+`I(X;Y|Z)_P = log₂ d` and `I(X;Y|Z)_Q = 0`, then `TV(P, Q) ≥ 1 - (d + m² + m)/(d(2m+1))`,
+`m = ⌊√d⌋`. (The reduction of the threshold `ε*_CMI` to exact extremizers, Lemma 1, is not
+formalized.) -/
+theorem theorem4_cmi_converse {α β γ : Type*} [Fintype α] [Fintype β] [Fintype γ]
+    (hd : 2 ≤ Fintype.card α) (P Q : ProbDist (α × β × γ))
+    (hP : condMutualInfo P = log2 (Fintype.card α : ℝ)) (hQ : condMutualInfo Q = 0) :
+    epsCMI (Fintype.card α) ≤ tvDistance P Q :=
+  cmi_saturation_converse hd P Q hP hQ
+
+/-- **Theorem 4, Part 1 (MI), exact-extremizer form**: if `|X| = d ≥ 2`, `I(X;Y)_P = log₂ d`
+and `I(X;Y)_Q = 0`, then `TV(P, Q) ≥ 1 - m/d - (1 - m/√d)²`, `m = ⌊√d⌋`. -/
+theorem theorem4_mi_converse {α β : Type*} [Fintype α] [Fintype β] (hd : 2 ≤ Fintype.card α)
+    (P Q : ProbDist (α × β)) (hP : mutualInfo P = log2 (Fintype.card α : ℝ))
+    (hQ : mutualInfo Q = 0) :
+    epsMI (Fintype.card α) ≤ tvDistance P Q :=
+  mi_saturation_converse hd P Q hP hQ
+
+/-- **Theorem 4, eq. (cmi-mi-gap)**. -/
+theorem theorem4_gap {d : ℕ} (hd : 1 ≤ d) :
+    epsMI d - epsCMI d =
+      2 * (⌊Real.sqrt d⌋₊ : ℝ) * (Real.sqrt d - ⌊Real.sqrt d⌋₊) * (⌊Real.sqrt d⌋₊ + 1 - Real.sqrt d) /
+        ((d : ℝ) * (2 * ⌊Real.sqrt d⌋₊ + 1)) :=
+  cmi_mi_gap hd
+
+/-- **Theorem 4**: `ε*_CMI(d) < ε*_MI(d)` iff `d` is not a perfect square (`d ≥ 2`), with equality
+otherwise (`theorem4_gap`). -/
+theorem theorem4_gap_pos_iff {d : ℕ} (hd : 2 ≤ d) :
+    epsCMI d < epsMI d ↔ ¬ ∃ n : ℕ, n * n = d :=
+  cmi_mi_gap_pos_iff hd
+
 end InfoTheory.PaperProofs.MutualInformationSharpContinuity
 
 -- Fail the build if any headline result depends on a non-standard axiom.
@@ -197,7 +231,11 @@ run_cmd do
       ``InfoTheory.PaperProofs.MutualInformationSharpContinuity.theorem2_block,
       ``InfoTheory.PaperProofs.MutualInformationSharpContinuity.theorem2_binary_cmi,
       ``InfoTheory.PaperProofs.MutualInformationSharpContinuity.theorem2_binary_cmi_third,
-      ``InfoTheory.PaperProofs.MutualInformationSharpContinuity.theorem3_family] do
+      ``InfoTheory.PaperProofs.MutualInformationSharpContinuity.theorem3_family,
+      ``InfoTheory.PaperProofs.MutualInformationSharpContinuity.theorem4_cmi_converse,
+      ``InfoTheory.PaperProofs.MutualInformationSharpContinuity.theorem4_mi_converse,
+      ``InfoTheory.PaperProofs.MutualInformationSharpContinuity.theorem4_gap,
+      ``InfoTheory.PaperProofs.MutualInformationSharpContinuity.theorem4_gap_pos_iff] do
     let axioms ← Lean.collectAxioms result
     let extra := axioms.filter fun ax => !#[``propext, ``Classical.choice, ``Quot.sound].contains ax
     unless extra.isEmpty do

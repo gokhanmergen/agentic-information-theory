@@ -17,7 +17,9 @@ definitions. So is the external ingredient the paper cites, the Alhejji–Smith 
 conditional-entropy bound [AS20], with a short self-contained proof, and Theorem 3's binary
 MI upper bound `min(1, h(ε)+ε)`. The explicit constructions are formalized as well: Theorem 1
 sharpness, the Theorem 2(2) block family, the Theorem 2(3) binary CMI example and the Theorem 3
-family, each as exact identities. Not formalized: the asymptotic expansions, Corollary 1, Lemma 1, Theorem 4, Proposition 1 and the
+family, each as exact identities. For Theorem 4 (Parts 1–2), the lower bounds for exact
+extremizers and the gap identity (cmi-mi-gap) are formalized. Not formalized: the asymptotic
+expansions, Corollary 1, Lemma 1, Theorem 4, Proposition 1 and the
 quantum Theorem 5 are **not** formalized yet; the table below records this exactly.
 
 No paper statement was found to be false. Numerical searches (code below) found no
@@ -29,7 +31,8 @@ Theorem 1, eq. (equal-marginal-exact). Lean confirms the latter bound for every
 
 `lean/InfoTheory/PaperProofs/MutualInformationSharpContinuity.lean`, with helper modules in
 `lean/InfoTheory/PaperProofs/MutualInformationSharpContinuitySupport/` (`Basic`, `Mixture`,
-`General`, `Coupling`, `Phi`, `AlhejjiSmith`, `EqualMarginal`, `Binary`, `Sharpness`). The namespace is
+`General`, `Coupling`, `Phi`, `AlhejjiSmith`, `EqualMarginal`, `Binary`, `Sharpness`,
+`SatAlgebra`, `SatConverse`). The namespace is
 `InfoTheory.PaperProofs.MutualInformationSharpContinuity`. All statements are about Core's
 `ProbDist`, `tvDistance`, `binaryEntropy`, `log2`, `condEntropy`, `mutualInfo` and
 `condMutualInfo`. `d = min(|X|,|Y|)`, and `phi d ε` is the paper's `φ_d(ε)` (`h(ε)+ε log₂(d-1)`
@@ -60,7 +63,10 @@ module and on each support module.
 | Thm 3, expansion (binary-expansion) | — | not covered |
 | Cor. 1 (small-ε dichotomy) | — | not covered |
 | Lemma 1 (stability reduction) | — | not covered |
-| Thm 4 (saturation thresholds), eqs. (eps-mi), (eps-cmi), (cmi-mi-gap), (eps-qmi) | — | not covered |
+| Thm 4 Parts 1–2, lower bounds `TV ≥ ε*_MI(d)`, `TV ≥ ε*_CMI(d)` for **exact** extremizers (`I_P = log₂ d`, `I_Q = 0`, `\|X\| = d`) | `theorem4_mi_converse`, `theorem4_cmi_converse` | partial: the paper's extremizer analysis is fully formalized, but the reduction of the sup/inf thresholds to exact extremizers (Lemma 1) is not, so eqs. (eps-mi)/(eps-cmi) as statements about `ε*` are not covered |
+| Thm 4, attaining constructions (equality in (eps-mi), (eps-cmi)) | — | not covered |
+| Thm 4, eq. (cmi-mi-gap); strict separation iff `d` non-square | `theorem4_gap`, `theorem4_gap_pos_iff` | covered (as identities about the closed forms) |
+| Thm 4 Part 3, eq. (eps-qmi) (quantum) | — | not covered |
 | Prop. 1 (two-qubit QCMI drop) | — | not covered |
 | Thm 5 (quantum block-isotropic constructions, BLT regimes) | — | not covered |
 
@@ -74,6 +80,9 @@ module and on each support module.
 5. **[proved]** The exact identities behind the constructions: Theorem 1 sharpness (equal
    marginals, `TV = δ`, gap `h(δ)+δ log₂(d-1)` for all `δ ∈ [0,1]`), (classical-block),
    (binary-cmi-lower) first line, and (binary-family-val).
+6. **[proved]** (Theorem 4, exact extremizers.) If `|X| = d ≥ 2`, `I(X;Y|Z)_P = log₂ d` and
+   `I(X;Y|Z)_Q = 0`, then `TV(P,Q) ≥ 1 - (d+m²+m)/(d(2m+1))` with `m = ⌊√d⌋`. For MI,
+   `TV ≥ 1 - m/d - (1-m/√d)²`. Also eq. (cmi-mi-gap), and strictness iff `d` is not a square.
 
 ## Details
 
@@ -106,6 +115,16 @@ telescopes the two-point entropy `H₂`. Property (ii) of the paper (decreasing 
 argument) is obtained as subadditivity of `H₂(·, v)` from the chord bound, and (iv) comes from
 Jensen. The relabelling `X ↔ 1-X` is done by choosing which of the two symbols plays the
 role of `1`.
+
+*Claim 6* follows the paper. Equality `I_P = log₂ d` forces `H(X|Y,Z)_P = 0`, which makes `X`
+a function of `(Y,Z)` on the support: strict positivity of the two-point entropy. It also
+forces `H(X|Z)_P = log₂ d`, which makes `P_{X|Z=z}` uniform via `D(p‖U) = log₂ d - H(p) = 0`.
+`I_Q = 0` gives `Q = Q_{XZ}Q_{YZ}/Q_Z` (Bridge `condMutualInfo_eq_zero_iff`). The paper's
+convex-maximization step `f_d(r) ≤ L_m(r)` is replaced by two lemmas. The first is
+`∑ tᵢ² ≤ ⌊S⌋ + {S}²` for `tᵢ ∈ [0,1]`, proved by induction with `g(x) = x(1-x)` and fractional
+parts. The second is the paper's eq. (affine-gap). Together they give
+`(2m+1)∑t² ≤ (∑t)² + m(m+1)`; Cauchy–Schwarz is replaced by AM–GM `√(uw) ≤ (u+w)/2`. For MI the
+monotonicity of `S ↦ ⌊S⌋ + {S}²` gives `f_d(1)`.
 
 ## Verification
 
