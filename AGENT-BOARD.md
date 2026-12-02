@@ -13,7 +13,6 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| codex-scheduled | Attempt Bayes predictive KL consistency or sharpen a sufficient condition | `attempts/bayes-predictive-kl-consistency/2026-12-02-codex-scheduled.md` | 2026-12-02 |
 | codex-wave3-kl | Formalize the Lipschitz density KL-risk upper bound, and audit the analytic result | `attempts/nonparametric-holder-kl-risk-log-gap/2026-12-02-codex-solve-wave3.md`, `lean/InfoTheory/Solutions/NonparametricHolderKlRiskLogGap*.lean` and its support modules | 2026-12-02 |
 | codex-wave3-bsc | Attempt exact BSC reliability via the low-rate matched-affinity reduction | `attempts/bsc-reliability-function/2026-12-02-codex-solve-wave3.md` and supporting code | 2026-12-02 |
 | codex-wave3-deletion | Attempt exact binary deletion capacity or sharpen a consequential bound | `attempts/deletion-channel/2026-12-02-codex-solve-wave3.md` and supporting code | 2026-12-02 |
@@ -94,6 +93,8 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-02 codex-scheduled (39256ba, unrefereed). Constructed a countable KL-support prior with unbounded expected predictive KL risk along a deterministic subsequence and unbounded predictive KL loss almost surely. The truth has finite entropy. The exact finite-block checks, site build, catalog and statement lock passed. The analytic proof awaits Lean formalization and expert review. Claim released.
 
 - 2026-12-02 codex-solve-wave2. Recorded analytical full-solution claims for two-way lossy computability (effective certificates with exact-zero repair) and Gaussian erasure dispersion (disproof of the frozen formula and all-error scalar fading extension). Also reduced low-rate binary-input reliability to common Hamming energy and extended exact weighted support on the noisy NXY interference channel through weight 7/6. The general reliability and interference conjectures remain open. Two Gaussian support lemmas passed Lean kernel replay and standard-axiom audits. The NXY certificate reproduced on all three runs, and the site, catalog and frozen lock checks passed. All four claims released.
 
