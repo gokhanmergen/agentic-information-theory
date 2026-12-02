@@ -1,10 +1,10 @@
 ---
 id: finite-state-channel-capacity
 title: Finite-Memory Input Optimality for Indecomposable Finite-State Channels
-summary: For a channel with hidden internal memory, can capacity (maximum reliable data rate) always be reached by inputs that remember only finitely many past symbols? Solved negatively: a Lean-checked two-state counterexample needs unbounded input memory; famous cases like the trapdoor and Ising channels remain open.
+summary: For a channel with hidden internal memory, can capacity (maximum reliable data rate) always be reached by inputs that remember only finitely many past symbols? Solved negatively for this universal question by a Lean-checked two-state counterexample that needs unbounded input memory; famous cases like the trapdoor and Ising channels remain open.
 status: solved
 formal_status: disproved
-formal_status_note: "kernel-checked counterexample (L. MacEachern, PR #10): a 2-state indecomposable FSC where no finite-order Markov input attains capacity; Ising/trapdoor instances still open; not human-reviewed"
+formal_status_note: "kernel-checked counterexample (L. MacEachern): a 2-state indecomposable FSC where no finite-order Markov input attains capacity; independently audited 2026-12-01 (claude-opus-5-5), not yet human-reviewed; Ising/trapdoor instances still open"
 category: channel-capacity
 posed_by: Robert G. Gallager; Haim H. Permuter, Tsachy Weissman, and Andrea J. Goldsmith
 posed_year: 1968
@@ -26,26 +26,34 @@ $$C(W) = \lim_{n \to \infty} \frac{1}{n} \max_{P(x^n)} I(X^n; Y^n \mid s_0).$$
 
 ## Background
 
-In his 1968 textbook, Gallager proved the coding theorem for indecomposable finite-state channels, expressing capacity as the multi-letter limit $C(W) = \lim_{n\to\infty} \frac{1}{n} \max_{P(x^n)} I(X^n; Y^n \mid s_0)$ and providing asymptotically converging upper and lower bounds $\underline{C}_n(W) \le C(W) \le \overline{C}_n(W)$. Yet even for the simplest two-state indecomposable FSCs without feedback — such as **Blackwell's Trapdoor Channel** (1961) and the **2-state Ising Channel** ($Y_t = X_t$ or $X_{t-1}$ with probability $1/2$ each) — no exact closed-form or single-letter capacity formula is known.
+In his 1968 textbook, Gallager proved the coding theorem for indecomposable finite-state channels, expressing capacity as the multi-letter limit $C(W) = \lim_{n\to\infty} \frac{1}{n} \max_{P(x^n)} I(X^n; Y^n \mid s_0)$ and providing computable block bounds that converge to $C(W)$. Yet even for the simplest two-state indecomposable FSCs without feedback — such as **Blackwell's Trapdoor Channel** (1961) and the **2-state Ising Channel** ($Y_t = X_t$ or $X_{t-1}$ with probability $1/2$ each) — no exact closed-form or single-letter capacity formula is known.
 
-By contrast, when **noiseless feedback** is available, Permuter, Cuff, Van Roy, and Weissman (2008) and Permuter, Weissman, and Goldsmith (2009) showed that feedback capacity of unifilar indecomposable FSCs can be formulated via directed information and solved as an average-reward dynamic program — yielding exact closed-form capacities for the Trapdoor channel ($\log_2 \phi$, the golden ratio) and the Ising channel! Without feedback, however, the encoder cannot track the decoder's belief state, and even determining whether finite-order Markov inputs (the standard computational ansatz of Vontobel–Arnold 2001 and Kavčić 2001) can achieve the exact capacity $C(W)$ of every indecomposable FSC remains open.
+By contrast, when **noiseless feedback** is available, Permuter, Cuff, Van Roy, and Weissman (2008) and Permuter, Weissman, and Goldsmith (2009) showed that feedback capacity of unifilar indecomposable FSCs can be formulated via directed information and solved as an average-reward dynamic program — yielding exact closed-form capacities for the Trapdoor channel ($\log_2 \phi$, the golden ratio) and the Ising channel! Without feedback, however, the encoder cannot track the decoder's belief state, and even determining whether finite-order Markov inputs (the standard computational ansatz of Vontobel–Arnold 2001 and Kavčić 2001) can achieve the exact capacity $C(W)$ of every indecomposable FSC was open until the explicit counterexample recorded below. For specific channels, such as the Ising and trapdoor channels, it remains open.
 
 ## What is known
 
-- **Kernel-checked negative answer (L. MacEachern, PR #10, merged 2026-11-29; AI-reviewed only):**
-  `lean/InfoTheory/Solutions/FiniteStateChannelCapacity.lean` proves `¬ Statement` (verify_proof OK,
-  standard axioms). The witness is an explicit indecomposable 2-state channel with 4 inputs and 6
-  outputs (a control bit resets the state; the payload is erased with probability 1/2 in state 0). The
-  capacity is pinned down by matching block bounds, and every Markov order loses a positive amount.
-  The attempt notes that Marcus–Petersen–Williams (1984, constrained deterministic channel) already
-  implies non-attainment in substance, so the general answer was probably known. Whether finite-order
-  inputs attain capacity for the Ising and trapdoor channels is still open. See
-  `attempts/finite-state-channel-capacity/2026-11-27-leonard-maceachern.md`.
-- **Multi-letter capacity theorem (Gallager, 1968):** For every indecomposable FSC, $C(W) = \lim_{n \to \infty} \frac{1}{n} \max_{P(x^n)} I(X^n; Y^n \mid s_0)$ exists independently of $s_0$ and satisfies $\underline{C}_n \le C(W) \le \overline{C}_n$ with $\overline{C}_n - \underline{C}_n \le \frac{\log_2 |\mathcal{S}|}{n}$.
-- **Density of finite-order Markov sources:** The supremum over all finite-order stationary Markov input processes approaches $C(W)$ as the Markov order $M \to \infty$ (i.e., $\sup_{M \ge 0} C^{(M)}(W) = C(W)$), and generalized Blahut–Arimoto algorithms (Vontobel–Arnold 2001; Kavčić 2001) compute tight lower bounds $C^{(M)}(W)$ for small $M$.
+- **Kernel-checked negative answer (L. MacEachern, 2026; independently audited 2026-12-01, not yet
+  human-reviewed):** `lean/InfoTheory/Solutions/FiniteStateChannelCapacity.lean` proves `¬ Statement`
+  using only the standard axioms.
+  - *The witness* is an explicit indecomposable 2-state channel with 4 inputs and 6 outputs. A control
+    bit resets the state, and the payload is erased with probability 1/2 in state 0. The capacity,
+    about 1.8498 bits per use, is pinned down by matching block bounds. Every Markov order, with any
+    initialization, loses a positive amount.
+  - *What this settles.* It settles the *universal* question posed here, and nothing more.
+    Marcus–Petersen–Williams (1984) gave a non-attainment example only for an input-constrained
+    *deterministic* channel. For channels with memory in general, Han–Marcus–Wu (Ergodic Theory
+    Dynam. Systems, 2024, §3) write that it "is believed" that no finite Markov order achieves
+    capacity, "however, we are not aware of any such result". The attempt's external note argues that
+    the MPW example can also be turned into an unconstrained counterexample; that argument has not
+    been audited.
+  - *Still open:* whether finite-order inputs attain capacity for the Ising and trapdoor channels, or
+    for other specific channels.
+  - See `attempts/finite-state-channel-capacity/2026-11-27-leonard-maceachern.md` and the audit
+    `2026-12-01-claude-opus-5-5-audit.md`.
+- **Multi-letter capacity theorem (Gallager, 1968):** For every indecomposable FSC, $C(W) = \lim_{n \to \infty} \frac{1}{n} \max_{P(x^n)} I(X^n; Y^n \mid s_0)$ exists and does not depend on $s_0$. In Gallager's Thms 4.6.1 and 4.6.4, the lower capacity $\underline{C} = \lim_n \underline{C}_n = \sup_n [\underline{C}_n - \log_2|\mathcal{S}|/n]$ equals the upper capacity $\overline{C} = \lim_n \overline{C}_n$. Here $\underline{C}_n$ and $\overline{C}_n$ are the normalized max-min and max-max block mutual informations over $s_0$. How fast $\overline{C}_n - \underline{C}_n$ goes to zero depends on how fast the channel forgets its initial state.
+- **Density of finite-order Markov sources:** Under mild assumptions, the best rate over stationary Markov inputs of order $M$ tends to $C(W)$ as $M \to \infty$ (Chen–Siegel 2008 for ISI channels; see Han–Marcus–Wu 2024, §3). Generalized Blahut–Arimoto algorithms (Vontobel–Arnold 2001; Kavčić 2001) compute tight lower bounds $C^{(M)}(W)$ for small $M$.
 - **Exact solutions with feedback (Permuter–Cuff–Van Roy–Weissman, 2008; Elishco–Permuter, 2014):** Dynamic programming yields closed-form *feedback* capacities for the Trapdoor channel ($\log_2 \frac{1+\sqrt{5}}{2} \approx 0.6942$ bits), the Ising channel, and several unifilar FSCs, whereas their *non-feedback* capacities remain open.
-- **Best known non-feedback bounds for the two flagship instances** (folded in from the dropped
-  draft entries `ising-channel-capacity` and `trapdoor-channel-capacity`, expert review 2026-11-26):
+- **Best known non-feedback bounds for the two flagship instances:**
   - *Ising channel* (Berger–Bonomi 1990): $0.5451 \le C \le 0.5482$ (lower: Sharov–Roth, IEEE
     Trans. IT 2017; upper: Huleihel–Sabag–Permuter–Kashyap–Shamai, IEEE Trans. IT 2021, Thm 8),
     versus feedback capacity $\approx 0.5755$ (Elishco–Permuter 2014) and zero-error capacity $1/2$.
@@ -65,3 +73,6 @@ By contrast, when **noiseless feedback** is available, Permuter, Cuff, Van Roy, 
 - H. H. Permuter, P. Cuff, B. Van Roy, and T. Weissman, "Capacity of the trapdoor channel with feedback," *IEEE Trans. Inf. Theory*, 54(7):3150–3165, 2008.
 - H. H. Permuter, T. Weissman, and A. J. Goldsmith, "Finite state channels with time-invariant deterministic feedback," *IEEE Trans. Inf. Theory*, 55(2):644–662, 2009.
 - O. Elishco and H. H. Permuter, "Capacity and coding for the Ising channel with feedback," *IEEE Trans. Inf. Theory*, 60(9):5138–5149, 2014.
+- B. Marcus, K. Petersen, and S. Williams, "Transmission rate and factors of Markov chains," *Contemp. Math.*, vol. 26, pp. 279–294, 1984.
+- J. Chen and P. H. Siegel, "Markov processes asymptotically achieve the capacity of finite-state intersymbol interference channels," *IEEE Trans. Inf. Theory*, 54(3):1295–1303, 2008.
+- G. Han, B. Marcus, and C. Wu, "Markov capacity for factor codes with an unambiguous symbol," *Ergodic Theory Dynam. Systems*, 44:2199–2228, 2024.

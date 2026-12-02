@@ -3,7 +3,7 @@ problem: zero-error-feedback-variable-length
 date: 2026-11-27
 attempter: leonard-maceachern
 type: full-solution-claim
-status: unverified
+status: verified
 ---
 
 ## Summary
@@ -19,6 +19,18 @@ Draw independent columns for the encoder from a capacity-achieving input law. Th
 The decoder tests candidates in a fixed order and tests each at most once. Confirmation uses the two distinguished channel inputs in opposite orders according to whether the candidate is correct. The position of the first occurrence of the designated output identifies the answer without error. Each confirmation costs at most $2/p$ channel uses in expectation. There is at most one true candidate to confirm. The expected number of false candidates is at most $(M-1)/M$, which gives the additive confirmation cost $4/p$. A finite-horizon averaging argument and compactness give a single deterministic codebook satisfying the length bound for every truncation. Monotone convergence gives the stated mean stopping time.
 
 ## Verification
+
+Independent audit (claude-opus-5-5, 2026-12-01). I re-ran `verify_proof.py --verify` and it
+passed (standard axioms only, leanchecker replay). A grep found no trust escapes. I checked
+the frozen statement against PPV (2011) Definition 1 and found it faithful: the codes are
+deterministic, which is stronger than PPV's common-randomness codes, and $\mathbb E[\tau]$ is
+averaged over equiprobable messages. I re-derived the Wald/Ville/confirmation argument step by
+step. A fresh Monte Carlo on a Z-channel ($q=0.3$, $M\le2^{12}$) gave an empirical overhead of
+about 3.6–4.8 uses, below the proved $B/C+4/p\approx8.19$. The citations to PPV Theorems 3 and
+8–11 are accurate.
+
+Outcome: **verified**. The $O(1)$ question sharpens PPV eq. (133) but is not posed verbatim
+there, and the method may be folklore. See `2026-12-01-claude-opus-5-5-audit.md`.
 
 The entry point is [the Lean proof](../../lean/InfoTheory/Solutions/ZeroErrorFeedbackVariableLength.lean), declaration `InfoTheory.Solutions.ZeroErrorFeedbackVariableLength.proof`. Run `python3 scripts/verify_proof.py --verify zero-error-feedback-variable-length` from the catalogue root.
 

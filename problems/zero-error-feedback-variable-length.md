@@ -1,10 +1,10 @@
 ---
 id: zero-error-feedback-variable-length
 title: Constant Additive Overhead for Zero-Error Variable-Length Feedback Coding
-summary: With feedback and variable-length coding, a channel can deliver messages with zero error at the capacity rate. Is the expected number of extra channel uses bounded by a constant? A machine-checked proof here shows yes; it awaits human review and may be folklore.
+summary: With feedback and variable-length coding, a channel with at least one impossible transition can deliver messages with zero error at the capacity rate. Is the expected number of extra channel uses bounded by a constant? A machine-checked proof here shows yes. It has been independently audited but not yet human-reviewed, and the argument may be folklore.
 status: solved
 formal_status: proved
-formal_status_note: "kernel-checked proof (L. MacEachern, PR #15): log2 M*_f(l,0) >= lC - C0 with C0 = B/C + 4/p; may be folklore; not human-reviewed"
+formal_status_note: "kernel-checked proof (L. MacEachern): N0*(W,M) <= log2 M / C + C0 with C0 = B/C + 4/p, i.e. log2 M*_f(l,0) >= lC - O(1); independently audited 2026-12-01 (claude-opus-5-5), not yet human-reviewed; may be folklore"
 category: zero-error
 posed_by: Mikhail V. Burnashev; Yury Polyanskiy, H. Vincent Poor, Sergio Verdú
 posed_year: 2011
@@ -50,23 +50,29 @@ ordinary Shannon capacity $C(W)$ (Burnashev 1976; Yamamoto–Itoh 1979; Polyansk
 
 In the non-asymptotic regime, Polyanskiy, Poor, and Verdú (2011) proved that for any fixed
 target error probability $\varepsilon > 0$, VLF codes eliminate channel dispersion completely
-and achieve $N^*(W, M, \varepsilon) = \frac{(1 - \varepsilon)\log_2 M}{C(W)} + O(1)$. On
+and achieve $\log M_f^*(\ell, \varepsilon) = \frac{\ell C}{1 - \varepsilon} + O(\log \ell)$ (PPV
+eq. (16); the $O(1)$ refinement is left open there). On
 $\mathrm{BEC}(\varepsilon)$, simple symbol-by-symbol ARQ achieves zero error with $O(1)$
 additive overhead. For general zero-error-confirmable DMCs (such as the binary Z-channel,
-where $C_0(W) = C_{0,f}(W) = 0$ yet $C_{0,\mathrm{vlf}}(W) = C(W)$), standard two-phase
-VLF-plus-ACK/NACK schemes incur an $O(\log \log M)$ additive penalty, and whether $O(1)$
-overhead is universally achievable with strict zero error remains open.
+where $C_0(W) = C_{0,f}(W) = 0$ yet $C_{0,\mathrm{vlf}}(W) = C(W)$), the penalty bound in the literature is Burnashev's $a\sqrt{\ell\log\ell}$ term, quoted as PPV
+eq. (133). PPV call that bound "rather loose", but they establish $O(1)$ only for the BEC. Whether
+$O(1)$ overhead is achievable with strict zero error on every such channel was left unsettled
+there; the proof recorded below settles it.
 
 ## What is known
 
-- **Kernel-checked proof (L. MacEachern, PR #15, merged 2026-11-29; AI-reviewed only):**
-  `lean/InfoTheory/Solutions/ZeroErrorFeedbackVariableLength.lean` proves `Statement` (verify_proof OK,
-  standard axioms). The scheme runs a sequential likelihood-ratio test on a capacity-achieving input
+- **Kernel-checked proof (L. MacEachern, 2026; independently audited 2026-12-01, not yet
+  human-reviewed):** `lean/InfoTheory/Solutions/ZeroErrorFeedbackVariableLength.lean` proves
+  `Statement` using only the standard axioms. The code is deterministic, which is stronger than the
+  common randomness that PPV's VLF definition allows. The scheme runs a sequential likelihood-ratio test on a capacity-achieving input
   law: Wald's identity bounds the data phase by $(\log_2 M + B)/C$ uses, Ville's inequality bounds the
   expected number of false candidates, and each candidate is confirmed with zero error by the input
   pair $x_+x_0$ / $x_0x_+$ at a cost of about $2/p$ uses. Compactness then gives a deterministic
   codebook. The additive overhead is $C_0 = B/C + 4/p$. This sharpens PPV (2011) eq. (133) and may be
-  folklore. See `attempts/zero-error-feedback-variable-length/2026-11-27-leonard-maceachern.md`.
+  folklore: it combines Ville's inequality for likelihood ratios with a Yamamoto–Itoh-style
+  confirmation, but we found no published statement of it. See
+  `attempts/zero-error-feedback-variable-length/2026-11-27-leonard-maceachern.md` and the audit
+  `2026-12-01-claude-opus-5-5-audit.md`.
 - **First-order asymptotics:** Whenever $\exists x_1, x_2, y$ with $W(y \mid x_1) > 0$ and
   $W(y \mid x_2) = 0$, the zero-error VLF capacity equals $C(W)$ (Burnashev 1976;
   Polyanskiy–Poor–Verdú 2011); otherwise no zero-error VLF code exists for $M \ge 2$.
@@ -76,8 +82,9 @@ overhead is universally achievable with strict zero error remains open.
   matching the converse up to an $O(1)$ constant.
 - **General confirmable DMCs:** Two-phase schemes combining Polyanskiy–Poor–Verdú VLF codes
   (with $\varepsilon = 1 / \log_2 M$) and zero-error ACK/NACK confirmation achieve
-  $N_0^*(W, M) \le \frac{\log_2 M}{C(W)} + O(\log \log M)$, while closing the gap between
-  $O(1)$ and $O(\log \log M)$ remains open even for the binary Z-channel.
+  $N_0^*(W, M) \le \frac{\log_2 M}{C(W)} + O(\log \log M)$. This figure is the catalog's own
+  heuristic reconstruction, not a published theorem; the published general bound is the
+  $\sqrt{\ell\log\ell}$ penalty of PPV eq. (133). The first bullet above supersedes both.
 
 ## References
 
@@ -104,11 +111,9 @@ overhead is universally achievable with strict zero error remains open.
   coefficient of the `log N` second-order term of VLF codes at a fixed `ε` (for `C₁ < ∞`). All of these assume `C₁ < ∞` or
   `ε > 0`, so none gives an additive `O(1)` bound for **zero** error with `C₁ = ∞`. The
   nonzero `log N` term at fixed `ε` suggests that the `O(1)` question is substantive.
-  **Doubt:** we did not find a sentence in Burnashev (1976) or PPV (2011) posing the `O(1)`
-  question verbatim (PPV's PDF was not reachable from this environment), and the
-  `O(log log M)` "standard two-phase" claim above is our own reconstruction (`[heuristic]`).
-  A sequential NJW-type scheme with a zero-error confirmation step (`C₁ = ∞`) might already give
-  `O(1)`; we could not close this either way.
+  **Caveat:** neither Burnashev (1976) nor PPV (2011) poses the `O(1)` question verbatim, and
+  the `O(log log M)` "standard two-phase" figure above is the catalog's own reconstruction
+  (`[heuristic]`).
 - **Provenance found (2026-11-28).** The PPV journal version is reachable at
   <https://www.mit.edu/~6.454/papers/vbf_journal.pdf> (draft dated April 18, 2011). Its
   Section IV.A, "Zero-error communication / No termination symbol", eq. (133), quotes
@@ -118,8 +123,8 @@ overhead is universally achievable with strict zero error remains open.
   Theorem 9 gives $M_f^*(\ell,0) = 1$ when $C_1 < \infty$. So the literature bound for a
   general channel with a zero transition has a $\sqrt{\ell\log\ell}$ penalty, and $O(1)$ is known
   only for the BEC. That makes the `Statement` a sharpening of PPV (133), which PPV suggest is
-  loose. The `O(log log M)` figure above remains the catalog's own reconstruction. PR #15
-  (merged 2026-11-29) proves the `Statement` in Lean; see the bullet at the top of this section.
+  loose. MacEachern's Lean proof (2026) proves the `Statement`; see the first bullet under
+  "What is known".
 - **Certificate** `lean/InfoTheory/Known/Certificates/ZeroErrorFeedbackVariableLength.lean`:
   `pathProb_nonneg`; `isStopPath_fixed_iff` (fixed-length stopping rules have exactly the
   intended first-stopping paths); and the regression on the binary noiseless channel. There,

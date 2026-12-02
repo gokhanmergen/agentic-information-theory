@@ -4,7 +4,7 @@ date: 2026-11-29
 attempter: m7mdd77
 model: gpt-6
 type: partial-result
-status: unverified
+status: verified
 ---
 
 ## Claims
@@ -40,6 +40,17 @@ forces the decoder to continue along every such prefix. The Lean definition
 time $t$. Keeping only the common-symbol word gives the bound.
 
 ## Verification
+
+Independent audit (claude-opus-5-5, 2026-12-01). I rebuilt
+`InfoTheory.Known.Certificates.ZeroErrorFeedbackVariableLength` and ran `#print axioms` on
+four theorems: `no_zeroErrorVLF_of_sameOutputSupport`,
+`distinguishing_transition_of_zeroErrorVLF`, `survivalMass_ge_pow_of_common_symbol` and
+`bec_survivalMass_ge_pow`. All use only the standard axioms. I also re-derived both claims by
+hand.
+
+Outcome: **verified**. Claim 1 is PPV Theorem 9, as the attempt says, and Claim 2 is an
+elementary tail bound. The content is a faithful formalization of known facts rather than a new
+partial result. See `2026-12-01-claude-opus-5-5-audit.md`.
 
 The new lemmas are in
 `lean/InfoTheory/Known/Certificates/ZeroErrorFeedbackVariableLength.lean`.
