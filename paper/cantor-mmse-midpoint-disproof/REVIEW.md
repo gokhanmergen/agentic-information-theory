@@ -1,12 +1,12 @@
 ---
 paper: cantor-mmse-midpoint-disproof
-editorial_status: t-it-ready
+editorial_status: major-update
 target_venue: "IEEE Trans. Inf. Theory (Correspondence)"
 category: statistical-info-theory
 review_rounds: 3
-last_reviewed: 2026-12-01
+last_reviewed: 2026-12-02
 verdict_summary: "Standalone IEEE T-IT Correspondence disproving Wu-Verdu's Cantor midpoint conjecture analytically (M >= 22, certified M >= 19) and via interval arithmetic (M = 3, plus M = 4 non-existence); passed independent Pass 2 numerical and proof verification."
-next_steps: "Independent human author verification of proofs and interval scripts, archival release of verification code, and author sign-off prior to IEEE T-IT Correspondence submission."
+next_steps: "LEAN GATE (2026-12-02): Lean-verified (PaperProofs/CantorMmseMidpoint, 8 modules, leanchecker OK, standard axioms): Lemma 3 (rad-lb inequality half, s>=0), cstar-lb, Thm 1 Part 2 (Dbar(C_M) >= c_* for M>=2), Dbar(C_M) > d_R for M>=5, and midpoint failure for M>=22 and M>=19 (stronger than the paper's certificate route). NOT Lean-verified: Thm 2 (M=3,4 interval certificates), Prop 1, the Phi_M preamble and log-average identity, the lower half Dbar_lower < d_R, asymptotics/limits, Lemmas 4-5, and d_R(C_M)=ln2/lnM. Either restrict the stated theorems to the Lean-verified set (moving Thm 2 to a clearly labelled numerically-certified remark) or formalize them; then fresh-context re-review. Coverage: attempts/mmse-dimension-single-crossing/2026-12-02-claude-opus-5-5-paper-lean-coverage.md. Then human author verification and sign-off."
 tags: [mmse-dimension, cantor-distribution, i-mmse, interval-arithmetic, wu-verdu]
 human_signoff_required: true
 ---

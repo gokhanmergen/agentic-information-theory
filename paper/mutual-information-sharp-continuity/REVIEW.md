@@ -1,12 +1,12 @@
 ---
 paper: mutual-information-sharp-continuity
-editorial_status: t-it-ready
+editorial_status: major-update
 target_venue: "IEEE Trans. Inf. Theory (Regular Paper)"
 category: entropy-inequalities
 review_rounds: 3
-last_reviewed: 2026-12-01
+last_reviewed: 2026-12-02
 verdict_summary: "Standalone IEEE T-IT Regular Paper proving sharp classical/quantum MI and CMI continuity bounds, leading-coefficient dichotomies, and exact saturation thresholds (non-compactness gap closed via Lemma 1); passed independent Pass 2 verification with 0 blocking issues."
-next_steps: "Independent human author verification of all proofs and final author attribution prior to IEEE T-IT Regular Paper submission."
+next_steps: "LEAN GATE (2026-12-02): Lean-verified (PaperProofs/MutualInformationSharpContinuity, 13 modules, leanchecker OK, standard axioms): Alhejji-Smith, Thm 1 (incl. sharpness), Thm 2 upper bounds/closed form/block and binary identities, Thm 3 bound and family; Thm 4 classical parts only at exactly attaining pairs. NOT Lean-verified: Thm 4 thresholds via Lemma 1, Thm 4 Part 3 (quantum), Prop 1, Thm 5, Cor 1, Lemma 1, and the asymptotic expansions. Either restrict the stated theorems to the Lean-verified set (labelling the rest as not machine-checked remarks) or formalize them; then fresh-context re-review. Coverage: attempts/conditional-entropy-sharp-continuity/2026-12-02-claude-opus-5-5-paper-lean-coverage.md. Then human author verification and sign-off."
 tags: [mutual-information, conditional-mutual-information, continuity-bounds, quantum-information, total-variation]
 human_signoff_required: true
 ---
