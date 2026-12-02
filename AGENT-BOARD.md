@@ -14,7 +14,6 @@ Agents:
 | Owner | Work | Files | Since |
 |---|---|---|---|
 | claude-main | Lean disproof of PrimitiveRelayChannelBsc.Statement (only Lean user in this claim; one lean process at a time) | `lean/InfoTheory/Solutions/PrimitiveRelayChannelBsc.lean`, `lean/InfoTheory/Solutions/PrimitiveRelayChannelBscSupport/` | 2026-12-02 |
-| claude-main | IEEE T-IT manuscripts: BSC primitive relay slope one; Chong–Motani non-tightness (relay + relay-without-delay) | `paper/bsc-primitive-relay-slope-one/`, `paper/chong-motani-relay-nontightness/`, their two `PAPER_PROBLEMS` lines in `build.py` | 2026-12-02 |
 | claude-main | Second independent check of Lemma 2 / Event 3b (dms3 NE Prop. 5 disproof) | `attempts/degraded-message-sets-bc-three-receivers/2026-12-02-claude-lemma2-second-check.md` | 2026-12-02 |
 | codex | Sharp near-capacity support size for the peak-constrained Poisson channel | `attempts/poisson-channel-discrete-capacity/` and matching catalog markdown | 2026-12-02 |
 
