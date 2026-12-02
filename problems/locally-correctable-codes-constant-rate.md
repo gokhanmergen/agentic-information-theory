@@ -2,7 +2,7 @@
 id: locally-correctable-codes-constant-rate
 title: Optimal Query Complexity of Constant-Rate Binary Locally Correctable Codes
 summary: A locally correctable code lets you recover any symbol of a corrupted codeword by reading only a few positions. Can binary linear codes of constant rate do this with polylogarithmically many queries? The best constructions need more queries than any power of log n.
-status: open
+status: attempted
 category: coding-theory
 posed_by: Swastik Kopparty, Or Meir, Noga Ron-Zewi, and Shubhangi Saraf
 posed_year: 2017
