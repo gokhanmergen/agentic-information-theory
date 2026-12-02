@@ -12,8 +12,9 @@ sparse Bernoulli codebook achieve a rate triple strictly outside the closed conv
 the UM region over all finite auxiliary alphabets of arbitrary cardinality. The outer bound
 combines an exact nine-constraint linear-programming dual reduction, two analytic
 single-letter bounds via maximum a posteriori estimators, and a compact twelve-strip
-one-dimensional rational certificate, and the complete proof of the main separation theorem
-is formally verified in Lean 4.
+one-dimensional rational certificate. All results are stated for one explicit choice of the
+channel and coding parameters, and each stated theorem, proposition and lemma has also been
+checked in Lean 4; extensions to general parameters are noted as unverified remarks.
 
 ## Files
 
