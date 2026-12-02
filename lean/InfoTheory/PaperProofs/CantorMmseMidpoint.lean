@@ -1,6 +1,8 @@
 import InfoTheory.PaperProofs.CantorMmseMidpointSupport.Genie
 import InfoTheory.PaperProofs.CantorMmseMidpointSupport.Numerics
 import InfoTheory.PaperProofs.CantorMmseMidpointSupport.Faithfulness
+import InfoTheory.PaperProofs.CantorMmseMidpointSupport.RademacherSharp
+import InfoTheory.PaperProofs.CantorMmseMidpointSupport.RiemannNumerics
 
 /-!
 # Lean proofs for "Disproof of the Wu–Verdú midpoint conjecture for Cantor MMSE dimensions"
@@ -8,14 +10,15 @@ import InfoTheory.PaperProofs.CantorMmseMidpointSupport.Faithfulness
 
 Kernel-checked proofs of the analytic core of Theorem 1: the Rademacher lower bound (Lemma 3),
 the universal bound `D̄(C_M) ≥ c_*`, and the strict failure of the Wu–Verdú midpoint identity
-for every `M ≥ 22`. All objects are defined from scratch in
+for every `M ≥ 22` (closed form) and every `M ≥ 19` (certified Riemann sum). All objects are defined from scratch in
 `CantorMmseMidpointSupport/Defs.lean` (the repository's `Core` has no scalar MMSE of a general
 law):
 
 * `mmse μ γ = inf_{f measurable} E[(X - f(√γ X + Z))²]`, `X ~ μ`, `Z ~ 𝒩(0,1)` independent —
   the paper's `mmse(X, γ) = E[(X - E[X | √γ X + Z])²]` of eq. `(immse)` (equal, by optimality of
-  the conditional mean; the Lean value is `≤` the paper's for every law, `mmse_le_lintegral`, so
-  every lower bound below holds verbatim for the paper's `mmse`);
+  the conditional mean; the Lean value is `≤` the paper's for every law, `mmse_le_condMeanMse`,
+  so every lower bound below holds verbatim for the paper's `mmse`, see the `*_condMean`
+  theorems);
 * `lowerMmseDim`, `upperMmseDim`: `liminf`/`limsup_{γ → ∞} γ · mmse(X, γ)` in `ℝ≥0∞`,
   eq. `(mmse-dim-def)`;
 * `cantorLaw M`: the law of `C_M = ∑_{j ≥ 1} (M-1) B_j M^{-j}`, `B_j` i.i.d. `Bern(1/2)`,
@@ -31,14 +34,18 @@ law):
 | Thm 1 Part 2, `D̄(C_M) ≥ c_*` (for every `M ≥ 2`) | `theorem1_part2_upper_ge_cstar` |
 | Thm 1 Part 3, `d_R(C_M) < D̄(C_M)` for `M ≥ 5` (upper half of the strict oscillation) | `theorem1_part3_dR_lt_upper` |
 | Thm 1 Part 3, eq. `(mid-fail-M)` for every `M ≥ 22` | `theorem1_part3_midpoint_fails` |
-| the same three Theorem 1 statements with the paper's conditional-mean MMSE `E[(X - E[X|Y])²]` on any probability space carrying independent `X ~ C_M`, `Z ~ 𝒩(0,1)` | `theorem1_part2_condMean`, `theorem1_part3_dR_lt_upper_condMean`, `theorem1_part3_midpoint_fails_condMean` |
+| `mmse(R, s) ≥ e^{-s/2} E[sech(√s Z)]` (inequality half of the identity in `(rad-lb)`) | `mmse_rademacher_ge_lintegral_sech` |
+| Riemann lower bound `c_* > 42/89 > 2 ln 2 / ln 19` (`s = 3/2`, `h = 1/40`, `[0, 3]`) | `cstar_gt_riemann` |
+| Thm 1 Part 3, eq. `(mid-fail-M)` extended to every `M ≥ 19` | `theorem1_part3_midpoint_fails_19` |
+| the same Theorem 1 statements with the paper's conditional-mean MMSE `E[(X - E[X|Y])²]` on any probability space carrying independent `X ~ C_M`, `Z ~ 𝒩(0,1)` | `theorem1_part2_condMean`, `theorem1_part3_dR_lt_upper_condMean`, `theorem1_part3_midpoint_fails_condMean`, `theorem1_part3_midpoint_fails_19_condMean` |
 
 Here `d_R(C_M)` is written out as its classical value `ln 2 / ln M` (Rényi 1959; Wu–Verdú 2010);
 the identification `d_R(C_M) = ln 2 / ln M` is not formalized. Not formalized: the uniform
 convergence to `Φ_M` and its log-average (Proposition 1, Theorem 1 preamble), the asymptotics
 `(asymptotics)` and the limit `(mid-limit)`, the lower half `D̲(C_M) < d_R(C_M)` of the strict
-oscillation (it needs the log-average identity), the Riemann extension to `M ≥ 19`, the identity
-half of `(rad-lb)`, and Theorem 2 (interval certificates at `M = 3, 4`); see
+oscillation (it needs the log-average identity), the identity (`=`) half of `(rad-lb)`, the
+paper's specific `N = 1000`, `[0, 8]` Riemann value `0.4772483159` (a coarser certified sum on
+`[0, 3]` with `N = 120` suffices), and Theorem 2 (interval certificates at `M = 3, 4`); see
 `attempts/mmse-dimension-single-crossing/2026-12-02-claude-opus-5-5-paper-lean-coverage.md`.
 -/
 
@@ -112,6 +119,89 @@ theorem theorem1_part3_midpoint_fails {M : ℕ} (hM : 22 ≤ M) :
     _ ≤ (lowerMmseDim (cantorLaw M) + upperMmseDim (cantorLaw M)) / 2 := by
         gcongr; exact le_add_self
 
+/-! ### Extension to `M ≥ 19` by a certified Riemann sum -/
+
+lemma sechDensity_ge_gNum (x : ℝ) :
+    (√(2 * π))⁻¹ * rexp (-(3 / 4)) * gNum x ≤ sechDensity (3 / 2) x := by
+  unfold sechDensity gNum
+  have hc1 := Real.cosh_pos (√(3 / 2) * x)
+  have hc2 := Real.cosh_pos (49 / 40 * x)
+  have hcosh : Real.cosh (√(3 / 2) * x) ≤ Real.cosh (49 / 40 * x) := by
+    rw [Real.cosh_le_cosh, abs_mul, abs_mul, abs_of_nonneg (Real.sqrt_nonneg _)]
+    gcongr
+    rw [abs_of_pos (by norm_num), Real.sqrt_le_left (by norm_num)]
+    norm_num
+  have he : rexp (-x ^ 2 / 2 - 3 / 2 / 2) = rexp (-(3 / 4)) * rexp (-x ^ 2 / 2) := by
+    rw [← Real.exp_add]; ring_nf
+  rw [he, mul_div_assoc, mul_div_assoc, mul_assoc]
+  gcongr
+
+/-- **Riemann extension (proof of Theorem 1, last paragraph)**: `c_* > 42/89`, from the
+right-endpoint Riemann sum of `x ↦ φ(x) sech(√(3/2) x)` at `s = 3/2` with `h = 1/40` on
+`[0, 3]` (both half-lines), in exact rational arithmetic. (`42/89 = 0.47191…`;
+`2 ln 2 / ln 19 = 0.47082…`.) -/
+theorem cstar_gt_riemann : ENNReal.ofReal (42 / 89) < cStar := by
+  have hmm := mmse_rademacher_ge_riemann (3 / 2) (by norm_num) (h := 1 / 40) (by norm_num) 120
+  have hc : ENNReal.ofReal (3 / 2) * mmse rademacher (3 / 2) ≤ cStar :=
+    le_iSup₂ (f := fun (s : ℝ) (_ : 0 < s) => ENNReal.ofReal s * mmse rademacher s) (3 / 2)
+      (by norm_num)
+  -- the real-number inequality
+  have hK : (√(2 * π))⁻¹ * rexp (-(3 / 4)) * 33.418852097971 ≤
+      ∑ k ∈ Finset.range 120, sechDensity (3 / 2) ((k + 1) * (1 / 40)) := by
+    calc (√(2 * π))⁻¹ * rexp (-(3 / 4)) * 33.418852097971
+        ≤ (√(2 * π))⁻¹ * rexp (-(3 / 4)) *
+            ∑ k ∈ Finset.range 120, gNum ((k + 1) * (1 / 40)) := by
+          gcongr; exact sum_gNum_ge
+      _ = ∑ k ∈ Finset.range 120,
+            (√(2 * π))⁻¹ * rexp (-(3 / 4)) * gNum ((k + 1) * (1 / 40)) := Finset.mul_sum _ _ _
+      _ ≤ _ := Finset.sum_le_sum fun k _ => sechDensity_ge_gNum _
+  generalize (∑ k ∈ Finset.range 120, sechDensity (3 / 2) ((k + 1) * (1 / 40))) = S at hmm hK
+  have hsq : √(2 * π) < 2.5066285 := by
+    rw [Real.sqrt_lt' (by norm_num)]
+    nlinarith [Real.pi_lt_d6]
+  have hsq0 : 0 < √(2 * π) := Real.sqrt_pos.mpr (by positivity)
+  have he : rexp (3 / 4) ≤ 2.1170001 :=
+    exp_le_of 0 (f := 3 / 4) (by norm_num) (by norm_num [abs_le]) (by norm_num [expUpper])
+  have he0 : 0 < rexp (3 / 4) := Real.exp_pos _
+  have hKlow : 1 / (2.5066285 * 2.1170001) ≤ (√(2 * π))⁻¹ * rexp (-(3 / 4)) := by
+    rw [Real.exp_neg, ← mul_inv, ← one_div]
+    exact one_div_le_one_div_of_le (by positivity) (mul_le_mul hsq.le he he0.le (by norm_num))
+  have hreal : (42 / 89 : ℝ) < 3 / 2 * (2 * (1 / 40) * S) := by nlinarith
+  calc ENNReal.ofReal (42 / 89) < ENNReal.ofReal (3 / 2 * (2 * (1 / 40) * S)) :=
+        (ENNReal.ofReal_lt_ofReal_iff (by linarith)).mpr hreal
+    _ = ENNReal.ofReal (3 / 2) * ENNReal.ofReal (2 * (1 / 40) * S) :=
+        ENNReal.ofReal_mul (by norm_num)
+    _ ≤ ENNReal.ofReal (3 / 2) * mmse rademacher (3 / 2) := by gcongr
+    _ ≤ cStar := hc
+
+lemma log_two_div_log_lt_of_19_le {M : ℕ} (hM : 19 ≤ M) :
+    Real.log 2 / Real.log M < 21 / 89 := by
+  have h19 : (19 : ℝ) ≤ M := by exact_mod_cast hM
+  have hlog19 : 0 < Real.log 19 := Real.log_pos (by norm_num)
+  have hmono : Real.log 19 ≤ Real.log M := Real.log_le_log (by norm_num) h19
+  have hkey : 89 * Real.log 2 < 21 * Real.log 19 := by
+    have : Real.log ((2 : ℝ) ^ 89) < Real.log ((19 : ℝ) ^ 21) :=
+      Real.log_lt_log (by positivity) (by norm_num)
+    simpa [Real.log_pow] using this
+  rw [div_lt_iff₀ (hlog19.trans_le hmono)]
+  nlinarith
+
+/-- **Theorem 1, Part 3, eq. `(mid-fail-M)` for every `M ≥ 19`** (the paper's validated Riemann
+extension): `(D̲(C_M) + D̄(C_M)) / 2 > d_R(C_M) = ln 2 / ln M`. -/
+theorem theorem1_part3_midpoint_fails_19 {M : ℕ} (hM : 19 ≤ M) :
+    ENNReal.ofReal (Real.log 2 / Real.log M) <
+      (lowerMmseDim (cantorLaw M) + upperMmseDim (cantorLaw M)) / 2 := by
+  have hup : ENNReal.ofReal (42 / 89) < upperMmseDim (cantorLaw M) :=
+    cstar_gt_riemann.trans_le (theorem1_part2_upper_ge_cstar (M := M) (by omega))
+  calc ENNReal.ofReal (Real.log 2 / Real.log M)
+      < ENNReal.ofReal (21 / 89) :=
+        (ENNReal.ofReal_lt_ofReal_iff (by norm_num)).mpr (log_two_div_log_lt_of_19_le hM)
+    _ = ENNReal.ofReal (42 / 89) / 2 := by
+        rw [← ENNReal.ofReal_ofNat 2, ← ENNReal.ofReal_div_of_pos (by norm_num)]; norm_num
+    _ ≤ upperMmseDim (cantorLaw M) / 2 := by gcongr
+    _ ≤ (lowerMmseDim (cantorLaw M) + upperMmseDim (cantorLaw M)) / 2 := by
+        gcongr; exact le_add_self
+
 /-! ### The same statements for the paper's conditional-mean MMSE -/
 
 section CondMean
@@ -147,6 +237,19 @@ theorem theorem1_part3_midpoint_fails_condMean {M : ℕ} (hM : 22 ≤ M) (hX : M
   · exact lowerMmseDim_le_paper hX hZ hind hZlaw
   · exact upperMmseDim_le_paper hX hZ hind hZlaw
 
+/-- **Theorem 1, Part 3, eq. `(mid-fail-M)` for every `M ≥ 19`**, with the paper's
+conditional-mean MMSE. -/
+theorem theorem1_part3_midpoint_fails_19_condMean {M : ℕ} (hM : 19 ≤ M) (hX : Measurable X)
+    (hZ : Measurable Z) (hind : IndepFun X Z P) (hXlaw : P.map X = cantorLaw M)
+    (hZlaw : P.map Z = gaussianReal 0 1) :
+    ENNReal.ofReal (Real.log 2 / Real.log M) <
+      (paperLowerMmseDim P X Z + paperUpperMmseDim P X Z) / 2 := by
+  refine (theorem1_part3_midpoint_fails_19 hM).trans_le ?_
+  rw [← hXlaw]
+  gcongr
+  · exact lowerMmseDim_le_paper hX hZ hind hZlaw
+  · exact upperMmseDim_le_paper hX hZ hind hZlaw
+
 end CondMean
 
 end InfoTheory.PaperProofs.CantorMmseMidpoint
@@ -164,7 +267,11 @@ run_cmd do
       ``InfoTheory.PaperProofs.CantorMmseMidpoint.cantor_dims_le_one,
       ``InfoTheory.PaperProofs.CantorMmseMidpoint.theorem1_part2_condMean,
       ``InfoTheory.PaperProofs.CantorMmseMidpoint.theorem1_part3_dR_lt_upper_condMean,
-      ``InfoTheory.PaperProofs.CantorMmseMidpoint.theorem1_part3_midpoint_fails_condMean] do
+      ``InfoTheory.PaperProofs.CantorMmseMidpoint.theorem1_part3_midpoint_fails_condMean,
+      ``InfoTheory.PaperProofs.CantorMmseMidpoint.mmse_rademacher_ge_lintegral_sech,
+      ``InfoTheory.PaperProofs.CantorMmseMidpoint.cstar_gt_riemann,
+      ``InfoTheory.PaperProofs.CantorMmseMidpoint.theorem1_part3_midpoint_fails_19,
+      ``InfoTheory.PaperProofs.CantorMmseMidpoint.theorem1_part3_midpoint_fails_19_condMean] do
     let axioms ← Lean.collectAxioms result
     let extra := axioms.filter fun ax => !#[``propext, ``Classical.choice, ``Quot.sound].contains ax
     unless extra.isEmpty do

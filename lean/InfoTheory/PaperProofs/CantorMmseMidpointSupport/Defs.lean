@@ -8,8 +8,8 @@ Standalone definitions (the repository's `Core` has no scalar MMSE of a general 
 * `mmse μ γ` — the scalar MMSE of `X ~ μ` observed as `Y = √γ X + Z`, `Z ~ 𝒩(0,1)`
   independent of `X`, in the variational form `inf_f E[(X - f(Y))²]` over measurable
   estimators `f`, valued in `ℝ≥0∞`. Since the conditional mean `E[X | Y]` is a measurable
-  function of `Y`, this is `≤ E[(X - E[X | Y])²]` (paper eq. `(immse)`'s `mmse`; see
-  `mmse_le_lintegral`), and the two are equal by `L²`-optimality of the conditional mean. Lower
+  function of `Y`, this is `≤ E[(X - E[X | Y])²]` (paper eq. `(immse)`'s `mmse`; proved
+  as `mmse_le_condMeanMse` in `Faithfulness.lean`), and the two are equal by `L²`-optimality of the conditional mean. Lower
   bounds on `mmse` therefore transfer verbatim to the paper's `mmse`.
 * `lowerMmseDim μ`, `upperMmseDim μ` — `liminf`/`limsup` of `γ · mmse μ γ` as `γ → ∞`,
   paper eq. `(mmse-dim-def)` (Wu–Verdú 2011, Def. 1), in `ℝ≥0∞` (no boundedness side
