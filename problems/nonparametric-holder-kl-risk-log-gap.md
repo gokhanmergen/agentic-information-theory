@@ -1,8 +1,10 @@
 ---
 id: nonparametric-holder-kl-risk-log-gap
 title: Logarithmic Gap in Minimax KL Risk for Nonparametric Lipschitz Density Estimation
-summary: Estimate a Lipschitz density from independent samples under expected Kullback-Leibler loss. The catalog asks for an n to the minus 1/2 upper bound. A proof attempt gives a faster rate for the specified class and a log-free bound for broader Hölder classes that allow zeros.
-status: attempted
+summary: Lean proves a minimax expected KL-risk bound of 5 n^(-2/3) for normalized 1-Lipschitz densities on [0, 1], settling the stated n^(-1/2) upper bound.
+status: solved
+formal_status: proved
+formal_status_note: "Lean verifies an upper bound of 5 n^(-2/3) for every positive sample size using a clipped and normalized moving-window estimator. The proof applies to the unit-Lipschitz class in the frozen statement."
 category: statistical-info-theory
 posed_by: Lucien Birgé; Yuhong Yang and Andrew Barron; Yury Polyanskiy and Yihong Wu
 posed_year: 1983
@@ -41,10 +43,17 @@ bound applies. [Author-posted prepublication text](https://people.lids.mit.edu/y
 
 ## What is known
 
+- **Verified upper bound (2026-12-02).** Lean proves
+  $R_{\mathrm{KL}}^*(n;\mathcal F_1)\le5n^{-2/3}$ for every $n\ge1$.
+  The proof uses a moving-window estimator with bandwidth $n^{-1/3}$,
+  then clips and normalizes it. The frozen rate proposition follows
+  with $C=5$. [Proof attempt](https://github.com/gokhanmergen/information-theory-problems/blob/main/attempts/nonparametric-holder-kl-risk-log-gap/2026-12-02-codex-solve-wave3.md),
+  [Lean solution](https://github.com/gokhanmergen/information-theory-problems/blob/main/lean/InfoTheory/Solutions/NonparametricHolderKlRiskLogGap.lean).
+
 - **Normalization in the specified class.** For
   $f\in\mathcal F_1$, integration of $f(x)\ge f(y)-|x-y|$
   gives $f(x)\ge 1-[x^2+(1-x)^2]/2\ge1/2$. The floor is sharp
-  and the uniform lower bound also has a supplementary Lean proof.
+  and the Lean solution uses it to control KL loss by squared error.
 - **Log-free estimation and the sharp rate (2026-12-01, proof attempt
   awaiting independent review).** A smoothed histogram gives
   $R_{\mathrm{KL}}^*(n;\mathcal F_1)\le(7/6)n^{-2/3}$ with a matching
