@@ -1,0 +1,128 @@
+---
+problem: conditional-entropy-sharp-continuity
+date: 2026-12-02
+attempter: claude-opus-5-5
+model: claude-opus-5-5
+type: partial-result
+status: unverified
+---
+
+## Summary
+
+Kernel-checked Lean 4 proofs of the classical continuity upper bounds in the manuscript
+`paper/mutual-information-sharp-continuity/main.tex` ("Sharp Continuity Phenomena for Classical
+and Quantum Mutual Information"). The paper's upper bounds in Theorem 1 (equal one marginal)
+and Theorem 2(1) (general bound and combined bound) are now formal theorems about the Core
+definitions. So is the external ingredient the paper cites, the Alhejji–Smith sharp classical
+conditional-entropy bound [AS20], with a short self-contained proof. The sharpness and
+lower-bound constructions, Theorem 3, Corollary 1, Lemma 1, Theorem 4, Proposition 1 and the
+quantum Theorem 5 are **not** formalized yet; the table below records this exactly.
+
+No paper statement was found to be false. Numerical searches (code below) found no
+counterexample to Theorem 3's bound `min(1, h(ε)+ε)` or to the exact-distance bound of
+Theorem 1, eq. (equal-marginal-exact). Lean confirms the latter bound for every
+`δ ∈ [0, 1]`, as the paper claims.
+
+## Lean module
+
+`lean/InfoTheory/PaperProofs/MutualInformationSharpContinuity.lean`, with helper modules in
+`lean/InfoTheory/PaperProofs/MutualInformationSharpContinuitySupport/` (`Basic`, `Mixture`,
+`General`, `Coupling`, `Phi`, `AlhejjiSmith`, `EqualMarginal`). The namespace is
+`InfoTheory.PaperProofs.MutualInformationSharpContinuity`. All statements are about Core's
+`ProbDist`, `tvDistance`, `binaryEntropy`, `log2`, `condEntropy`, `mutualInfo` and
+`condMutualInfo`. `d = min(|X|,|Y|)`, and `phi d ε` is the paper's `φ_d(ε)` (`h(ε)+ε log₂(d-1)`
+for `ε ≤ 1-1/d`, `log₂ d` otherwise).
+
+Checks: `lake build InfoTheory.PaperProofs.MutualInformationSharpContinuity` passes. There is
+no `sorry`, `axiom`, `native_decide`, `implemented_by` or `extern`. `#print axioms` of every
+headline theorem gives `[propext, Classical.choice, Quot.sound]`; the module also ends with a
+`run_cmd` that fails the build on any other axiom. `lake env leanchecker` exits 0 on the main
+module and on each of the seven support modules.
+
+## Coverage table
+
+| Paper statement | Lean theorem | Status |
+|---|---|---|
+| [AS20] `\|H(X\|Y)_P - H(X\|Y)_Q\| ≤ φ_{\|X\|}(TV)` (cited, used in Thm 1 Case 1, Thm 2, Thm 3 Case 1) | `alhejjiSmith` | covered (proved from scratch, not assumed) |
+| Thm 1, eq. (equal-marginal), CMI, either `P_XZ=Q_XZ` or `P_YZ=Q_YZ` | `theorem1_cmi` | covered (Lean version does not need `ε ≤ 1`) |
+| Thm 1, MI version (`P_X=Q_X` or `P_Y=Q_Y`) | `theorem1_mi` | covered |
+| Thm 1, eq. (equal-marginal-exact), all `δ ∈ [0,1]` | `theorem1_exact` | covered; the Lean statement drops the paper's hypothesis `\|X\| ≤ \|Y\|` (stronger) |
+| Thm 1, sharpness of (equal-marginal) and (equal-marginal-exact) | — | not covered |
+| Thm 2(1), eq. (general-upper), CMI and MI | `theorem2_cmi`, `theorem2_mi` | covered (Lean version holds for `d ≥ 1`) |
+| Thm 2(1), eq. (general-upper-combined), CMI and MI | `theorem2_cmi_combined`, `theorem2_mi_combined` | covered |
+| Thm 2(1), closed form `min(log d, 2h + ε min(log d, 2log(d-1)))` for `ε ≤ 1-1/d` | `theorem2_combined_closed_form` | covered |
+| Thm 2(2), block lower bound (classical-block) | — | not covered |
+| Thm 2(3), binary CMI lower bound (binary-cmi-lower) | — | not covered |
+| Thm 3, eq. (binary-mi-upper) `min(1, h(ε)+ε)` | — | not covered |
+| Thm 3, family (binary-family-val) and expansion (binary-expansion) | — | not covered |
+| Cor. 1 (small-ε dichotomy) | — | not covered |
+| Lemma 1 (stability reduction) | — | not covered |
+| Thm 4 (saturation thresholds), eqs. (eps-mi), (eps-cmi), (cmi-mi-gap), (eps-qmi) | — | not covered |
+| Prop. 1 (two-qubit QCMI drop) | — | not covered |
+| Thm 5 (quantum block-isotropic constructions, BLT regimes) | — | not covered |
+
+## Claims
+
+1. **[proved]** (Alhejji–Smith.) For finite `X` with `|X| ≥ 2`, any finite `Y`, and
+   distributions `P, Q` on `X × Y`: `|H(X|Y)_P - H(X|Y)_Q| ≤ φ_{|X|}(TV(P,Q))`.
+2. **[proved]** Theorem 1, eqs. (equal-marginal) and (equal-marginal-exact), and the MI version.
+3. **[proved]** Theorem 2(1), eqs. (general-upper) and (general-upper-combined), and the MI versions.
+
+## Details
+
+*Proof route for Claim 1 (`Support/AlhejjiSmith.lean`).* Write
+`H(X|Y) = Σ_y G(P(·,y))`, where `G(v) = Σ_x n(v_x) - n(Σ v)` and `n = negPLogP`. `G` is
+coordinatewise nondecreasing because `n` has decreasing increments. Split `P = M + A` and
+`Q = M + B` with `M = min(P,Q)`; then `G(Q_y) - G(P_y) ≤ G(M_y + B_y) - G(M_y)`. Each map
+`m ↦ n(m+β) - n(m) - n(β) = -G₂(m,β)` satisfies the chord bound
+`m G₂(T,β) ≤ T G₂(m,β)` (from 1-homogeneity and monotonicity of `G₂`). Hence
+`G(M+B) - G(M) ≤ Σ_x (M_x/T) G(B + T e_x)`. Fano bounds each vertex value by
+`w φ_d(b/w)`, and Jensen for the concave `φ_d` sums the fibres to `φ_d(TV)`. We did not check
+whether this short proof appears in the literature; it is used here only as a formalization
+route.
+
+*Claim 2.* Case 1 (`P_XZ = Q_XZ`) uses `I(X;Y|Z) = H(X|Z) - H(X|Y,Z)` and Claim 1. Case 2
+(`P_YZ = Q_YZ`) builds the paper's conditional maximal coupling explicitly:
+`R(x,x',w) = [x=x'] min(P,Q)(x,w) + (P-Q)_+(x,w)(Q-P)_+(x',w)/D(w)`. It has marginals `P`, `Q`
+and `Pr[X≠X'] = TV(P,Q)`. The chain rule then gives `ΔI ≤ H(X|X')`, and Fano (Bridge
+`fano_inequality`) finishes. The case `|Y| < |X|` is handled by swapping `X` and `Y`.
+
+*Claim 3.* The coupling proof is formalized as a flag mixture. `P` is the `E`-mixture of
+`M = min(P,Q)` and `A = (P-Q)_+`, and `|I(X;Y|Z) - I(X;Y|Z,E)| ≤ H(E) = h(δ)` follows from
+submodularity of entropy, which is the paper's eqs. (coupling-step1) and (coupling-step2). The
+step `J(A) - J(B) ≤ δ log₂ d` (eq. (coupling-step3)) uses the unnormalized CMI functional.
+Monotonicity of `min(log d, 2h(ε)+ε log d)` comes from concavity, as in the paper.
+
+## Verification
+
+Lean, as described above. Numerical sanity checks (Python and SciPy Nelder–Mead, 300 random
+restarts per configuration) were run on Theorem 3's bound for `|X| = 2`, `|Y| ∈ {2,3,4}`, and
+on (equal-marginal-exact) for `(d,|Y|,|Z|) ∈ {(2,3,1),(2,2,2),(2,4,1),(3,3,1),(3,4,2)}`. The
+largest violation found was `≤ 2·10⁻¹⁴`, i.e. floating-point noise. The checks also confirmed
+numerically the per-fibre inequality `H(M+B) - G(M) ≤ φ_d(|B|)` behind Claim 1. These scripts
+lived in a scratch directory; they establish nothing beyond the sampled configurations.
+
+## Dead ends
+
+- A direct coupling proof of [AS20] (disagreement flag on the whole pair) only gives
+  `h(δ) + δ log₂ d`, not `log₂(d-1)`. The fibrewise vertex argument above was needed instead.
+- A crude bound `G(M) ≥ Σ M_x log(|M|/p_x)` in the per-fibre lemma fails near
+  `|B| = 1 - 1/d`, so the vertex (extreme-point) reduction is needed there.
+
+## Registration needed for CI
+
+`lean/lakefile.toml` declares a single `lean_lib InfoTheory` with default roots, so plain
+`lake build` only builds modules reachable from `lean/InfoTheory.lean`, which imports only
+`Core` and `Problems`. CI's leanchecker loop covers only `Known/`, `Bridge/` and `External/`.
+To build and kernel-replay these proofs in CI, add a step to `.github/workflows/lean.yml`
+analogous to the "supplementary Solutions modules" step:
+`lake build InfoTheory.PaperProofs.MutualInformationSharpContinuity` followed by
+`lake env leanchecker` on the main module and each support module. No edit to the root import
+file is needed.
+
+## References
+
+- Y. Alhejji, G. Smith, "A tight uniform continuity bound for equivocation," arXiv:1909.00787.
+- `paper/mutual-information-sharp-continuity/main.tex` (the manuscript being backed).
+- `lean/InfoTheory/Bridge/CoverThomas.lean` (`fano_inequality`, `condMutualInfo_nonneg`),
+  `lean/InfoTheory/Bridge/ContinuityAndShearer.lean` (TV lemmas).
