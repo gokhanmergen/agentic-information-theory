@@ -1,8 +1,8 @@
 ---
 id: nonparametric-holder-kl-risk-log-gap
 title: Logarithmic Gap in Minimax KL Risk for Nonparametric Lipschitz Density Estimation
-summary: Estimate an unknown 1-Lipschitz probability density on the unit interval from n independent samples, measuring error by Kullback-Leibler divergence without assuming the density stays bounded away from zero. Can an estimator achieve the lower-bound rate of n to the minus 1/2, closing the known square-root-log gap?
-status: open
+summary: Estimate a Lipschitz density from independent samples under expected Kullback-Leibler loss. The catalog asks for an n to the minus 1/2 upper bound. A proof attempt gives a faster rate for the specified class and a log-free bound for broader Hölder classes that allow zeros.
+status: attempted
 category: statistical-info-theory
 posed_by: Lucien Birgé; Yuhong Yang and Andrew Barron; Yury Polyanskiy and Yihong Wu
 posed_year: 1983
@@ -13,7 +13,7 @@ lean_file: lean/InfoTheory/Problems/NonparametricHolderKlRiskLogGap.lean
 
 ## Statement
 
-Let $\mathcal{F}_1 = \mathcal{F}_1(1, 1)$ denote the class of all $1$-Lipschitz probability densities on $[0, 1]$ (with **no** uniform positive lower bound):
+Let $\mathcal{F}_1 = \mathcal{F}_1(1, 1)$ denote the class of all $1$-Lipschitz probability densities on $[0, 1]$ (without imposing a separate lower bound):
 $$
 \mathcal{F}_1 := \left\{ f : [0, 1] \to [0, \infty) \;\middle|\; |f(x) - f(y)| \le |x - y| \text{ for all } x, y \in [0, 1], \text{ and } \int_0^1 f(x)\,dx = 1 \right\}.
 $$
@@ -23,33 +23,38 @@ R_{\mathrm{KL}}^*(n; \mathcal{F}_1) := \inf_{\hat{f}} \sup_{f \in \mathcal{F}_1}
 $$
 denote the minimax expected Kullback–Leibler risk over all jointly measurable density estimators $\hat{f}$ outputting a probability density on $[0, 1]$, where $D_{\mathrm{KL}}(f \| g) = \int_0^1 \left(f(t)\ln\frac{f(t)}{g(t)} + g(t) - f(t)\right) dt \in [0, \infty]$ (with the integrand equal to $+\infty$ wherever $f(t) > 0 = g(t)$).
 
-In general dimension $d$ and Hölder smoothness $\beta \in (0, 1]$, Birgé (1983) and Yang and Barron (1999) established bounds on the minimax KL risk without a lower bound that differ by a logarithmic factor (Polyanskiy and Wu 2024, Ch. 32, §32.4, eq. (32.57), pp. 624–625). In the canonical case $d = 1, \beta = 1$,
+**The rate proposition asks whether there exists a constant $C>0$ such that**
 $$
-n^{-1/2} \lesssim R_{\mathrm{KL}}^*(n; \mathcal{F}_1) \lesssim n^{-1/2} (\log n)^{1/2}.
+R_{\mathrm{KL}}^*(n;\mathcal{F}_1)\le Cn^{-1/2}\qquad\text{for all }n\ge2.
 $$
-
-**Resolve the logarithmic gap for $\mathcal{F}_1$: does there exist a constant $C > 0$ such that**
-$$
-R_{\mathrm{KL}}^*(n; \mathcal{F}_1) \le C\, n^{-1/2} \qquad \text{for all } n \ge 2,
-$$
-or is an extra logarithmic factor unavoidable?
 
 ## Background
 
-When densities in a $\beta$-Hölder class on $[0, 1]^d$ are uniformly bounded away from zero ($f \ge c > 0$), KL divergence is locally equivalent to squared $L_2$ and squared Hellinger distance, and the minimax KL risk scales at the standard nonparametric rate $\Theta(n^{-2\beta/(2\beta + d)})$ (which is $n^{-2/3}$ for $d = 1, \beta = 1$).
-
-Removing the uniform lower bound changes the problem fundamentally: densities may vanish on part of $[0, 1]$, making the log-likelihood ratio $\ln(f / \hat{f})$ blow up wherever $\hat{f}$ underestimates small density values. Even the polynomial exponent degrades from $n^{-2\beta/(2\beta + d)}$ to $n^{-\beta/(\beta + d)}$ (i.e., $n^{-1/2}$ when $d = 1, \beta = 1$), because estimating where $f$ transitions from $0$ to positive values dominates the KL risk. Standard skeleton / metric-entropy estimators with a uniform floor achieve $O(n^{-1/2}(\log n)^{1/2})$, leaving a persistent $\sqrt{\log n}$ gap above the Birgé lower bound.
+In a Hölder class that shares a uniform positive lower bound, the
+standard expected KL rate on $[0,1]^d$ is
+$\Theta(n^{-2\beta/(2\beta+d)})$. The broader question concerns
+classes that contain densities with zeros. Polyanskiy and Wu,
+Sec. 32.4, Eq. (32.57), give a lower bound of order
+$n^{-\beta/(\beta+d)}$ and an upper bound larger by
+$(\log n)^{d/(\beta+d)}$ in the regime where the slower lower
+bound applies. [Author-posted prepublication text](https://people.lids.mit.edu/yp/homepage/data/itbook-export.pdf#page=650).
 
 ## What is known
 
-- **Bounded-away-from-zero Hölder densities:** When $f \ge c > 0$, Yang and Barron (1999) proved that the minimax KL risk is $\Theta(n^{-2\beta/(2\beta + d)})$, matching the squared Hellinger rate with no logarithmic gap.
-- **Unbounded-below densities (general $d, \beta$):** Birgé (1983) and Yang and Barron (1999) analyzed density estimation without a lower bound via Hellinger metric entropy and adaptive truncation / uniform-mixing estimators. As summarized in Polyanskiy and Wu (2024, Ch. 32, §32.4, eq. (32.57), pp. 624–625), for $\beta$-Hölder densities on $[0, 1]^d$ without a positive lower bound, the minimax KL risk satisfies
-  $$
-  n^{-\beta / (\beta + d)} \lesssim R_{\mathrm{KL}}^*(n) \lesssim n^{-\beta / (\beta + d)} (\log n)^{d / (\beta + d)},
-  $$
-  which for $d = 1, \beta = 1$ specializes to $n^{-1/2} \lesssim R_{\mathrm{KL}}^*(n; \mathcal{F}_1) \lesssim n^{-1/2} (\log n)^{1/2}$.
-- **Trivial constant upper bound:** Every $f \in \mathcal{F}_1$ satisfies $0 \le f(x) \le 3/2$ on $[0, 1]$ (sharp for $f(x) = 3/2 - x$), so the constant uniform estimator $\hat{f} \equiv 1$ achieves $R_{\mathrm{KL}}^*(n; \mathcal{F}_1) \le \ln(3/2)$ for every $n$.
-- **Open status:** Polyanskiy and Wu (2024, Ch. 32, §32.4, pp. 624–625) note that closing the logarithmic factor between the lower and upper bounds in eq. (32.57) remains open even in the simplest case $d = 1, \beta = 1$.
+- **Normalization in the specified class.** For
+  $f\in\mathcal F_1$, integration of $f(x)\ge f(y)-|x-y|$
+  gives $f(x)\ge 1-[x^2+(1-x)^2]/2\ge1/2$. The floor is sharp
+  and the uniform lower bound also has a supplementary Lean proof.
+- **Log-free estimation and the sharp rate (2026-12-01, proof attempt
+  awaiting independent review).** A smoothed histogram gives
+  $R_{\mathrm{KL}}^*(n;\mathcal F_1)\le(7/6)n^{-2/3}$ with a matching
+  lower bound in order. For all fixed Lipschitz radii $L>0$ on
+  $[0,1]$, the rate is $n^{-2/3}$ through $L=2$ and $n^{-1/2}$ for
+  $L>2$. The attempt also gives a log-free upper bound in all
+  dimensions for Hölder exponents $0<\beta\le1$, with a sharp
+  radius threshold. [Proof and supplementary Lean file](https://github.com/gokhanmergen/information-theory-problems/tree/main/attempts/nonparametric-holder-kl-risk-log-gap).
+- **Finite-sample baseline.** The upper bound $f\le3/2$ implies that
+  the constant uniform estimator has expected KL risk at most $\ln(3/2)$.
 
 ## Formal statement and certificate
 
