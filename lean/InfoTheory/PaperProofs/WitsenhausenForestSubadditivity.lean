@@ -1,5 +1,6 @@
 import InfoTheory.PaperProofs.WitsenhausenForestSubadditivitySupport.Caterpillar
 import InfoTheory.PaperProofs.WitsenhausenForestSubadditivitySupport.Cluster
+import InfoTheory.PaperProofs.WitsenhausenForestSubadditivitySupport.Hyperforest
 
 /-!
 # Lean proofs for "Witsenhausen forest subadditivity" (`paper/witsenhausen-forest-subadditivity`)
@@ -11,6 +12,10 @@ against the repository's frozen definitions `strongPower`, `indepNumber`, `IsInd
 
 | paper | Lean |
 |---|---|
+| Thm 1(a), any `s` (set form, eq. (block-fact)) | `theorem1a` |
+| Thm 1(a), pairwise form; `s = 2` with `graphUnion` | `theorem1a_pair`, `theorem1a_union` |
+| Thm 1(b), any `s` (set form; pairwise form) | `theorem1b`, `theorem1b_pair` |
+| Thm 1(c), eq. (euler-budget) | `theorem1c` |
 | Thm 3(a), `α(F) = 2` | `theorem3a_alpha` |
 | Thm 3(a), `α(F^{⊠2}) = 5` (upper bound by Ramsey, no computer search) | `theorem3a_alpha_sq` |
 | Thm 3(a), `α(F^{⊠3}) ≥ 13` | `theorem3a_alpha_cube_ge` |
@@ -28,7 +33,8 @@ against the repository's frozen definitions `strongPower`, `indepNumber`, `IsInd
 of co-normal powers `F^{∨t}`); its equality with the `min I(X;W)` formula is Körner's theorem,
 which the paper cites and which is not formalized. Corollary 2 is formalized only for the stated
 special family, by an argument that does not use the paper's (false) claim that independent sets
-of `F^{⊠K}` and `F̄^{⊠K}` meet in at most one vertex. Theorems 1, 2, 3(b)(c), 4–6, Lemmas 1–2,
+of `F^{⊠K}` and `F̄^{⊠K}` meet in at most one vertex. In Theorem 1 the partitions `𝒫ⱼ` are the
+fibres of labellings `b j : Fin K → ι` and `𝓘(𝓗)` is `incGraph b`. Theorems 2, 3(b)(c), 4–6, Lemmas 1–2,
 Propositions 1–2 and Corollary 3 are not formalized; see the coverage report
 `attempts/graph-entropy-subadditivity/2026-12-02-claude-opus-5-5-paper-lean-coverage.md`.
 -/
@@ -37,6 +43,70 @@ open scoped BigOperators
 open InfoTheory InfoTheory.Problems.GraphEntropySubadditivity
 
 namespace InfoTheory.PaperProofs.WitsenhausenForestSubadditivity
+
+/-! ## Theorem 1 (Berge-hyperforest characterization) -/
+
+/-- **Theorem 1(a)** (sufficiency, arbitrary `G₁, …, Gₛ`): if `𝓘(𝓗)` is acyclic, every
+block-factorized set `S({I_{j,B}})` with `I_{j,B} ∈ 𝓘(Gⱼ^{⊠|B|})` is independent in
+`(G₁ ∪ ⋯ ∪ Gₛ)^{⊠K}`. -/
+theorem theorem1a {V ι : Type*} {K s : ℕ} [DecidableEq ι] [Finite ι] (G : Fin s → SimpleGraph V)
+    (b : Fin s → Fin K → ι) (hacyc : (incGraph b).IsAcyclic)
+    (I : ∀ (j : Fin s) (i : ι), Finset (Fin (Fintype.card {k // b j k = i}) → V))
+    (hI : ∀ j i, IsIndepSet (strongPower (G j) _) (I j i)) :
+    ∀ u ∈ blockFactorized b I, ∀ v ∈ blockFactorized b I,
+      ¬ (strongPower (⨆ j, G j) K).Adj u v :=
+  hyperforest_sufficiency G b hacyc I hI
+
+/-- **Theorem 1(a)**, pairwise form: blockwise "equal or separated" pairs are non-adjacent. -/
+theorem theorem1a_pair {V ι : Type*} {K s : ℕ} [Finite ι] (G : Fin s → SimpleGraph V)
+    (b : Fin s → Fin K → ι) (hacyc : (incGraph b).IsAcyclic) (u v : Fin K → V)
+    (hblock : ∀ j i, (∃ k, b j k = i ∧ u k ≠ v k) →
+      ∃ k, b j k = i ∧ u k ≠ v k ∧ ¬ (G j).Adj (u k) (v k)) :
+    ¬ (strongPower (⨆ j, G j) K).Adj u v :=
+  hyperforest_pair G b hacyc u v hblock
+
+/-- **Theorem 1(a)** for `s = 2` (`𝓕`, `𝓖` given by labellings `bF`, `bG`), stated with the
+frozen `graphUnion F G`. -/
+theorem theorem1a_union {V ι : Type*} {K : ℕ} [Finite ι] (F G : SimpleGraph V)
+    (b : Fin 2 → Fin K → ι) (hacyc : (incGraph b).IsAcyclic) (u v : Fin K → V)
+    (hF : ∀ i, (∃ k, b 0 k = i ∧ u k ≠ v k) → ∃ k, b 0 k = i ∧ u k ≠ v k ∧ ¬ F.Adj (u k) (v k))
+    (hG : ∀ i, (∃ k, b 1 k = i ∧ u k ≠ v k) → ∃ k, b 1 k = i ∧ u k ≠ v k ∧ ¬ G.Adj (u k) (v k)) :
+    ¬ (strongPower (graphUnion F G) K).Adj u v := by
+  have h := hyperforest_pair ![F, G] b hacyc u v (fun j => by
+    fin_cases j
+    · exact hF
+    · exact hG)
+  have heq : (⨆ j, ![F, G] j) = graphUnion F G := by
+    rw [iSup_pair_eq_graphUnion]; ext x y; rfl
+  rwa [heq] at h
+
+/-- **Theorem 1(b)** (necessity, graphs with private edges). -/
+theorem theorem1b {V ι : Type*} {K s : ℕ} [DecidableEq ι] (G : Fin s → SimpleGraph V)
+    (b : Fin s → Fin K → ι)
+    (hpriv : ∀ j, ∃ x y, (G j).Adj x y ∧ ∀ ℓ, ℓ ≠ j → ¬ (G ℓ).Adj x y)
+    (h : ∀ I : ∀ (j : Fin s) (i : ι), Finset (Fin (Fintype.card {k // b j k = i}) → V),
+      (∀ j i, IsIndepSet (strongPower (G j) _) (I j i)) →
+      ∀ u ∈ blockFactorized b I, ∀ v ∈ blockFactorized b I,
+        ¬ (strongPower (⨆ j, G j) K).Adj u v) :
+    (incGraph b).IsAcyclic :=
+  hyperforest_necessity G b hpriv h
+
+/-- **Theorem 1(b)**, pairwise form. -/
+theorem theorem1b_pair {V ι : Type*} {K s : ℕ} (G : Fin s → SimpleGraph V)
+    (b : Fin s → Fin K → ι)
+    (hpriv : ∀ j, ∃ x y, (G j).Adj x y ∧ ∀ ℓ, ℓ ≠ j → ¬ (G ℓ).Adj x y)
+    (h : ∀ u v : Fin K → V, (∀ j i, (∃ k, b j k = i ∧ u k ≠ v k) →
+      ∃ k, b j k = i ∧ u k ≠ v k ∧ ¬ (G j).Adj (u k) (v k)) →
+      ¬ (strongPower (⨆ j, G j) K).Adj u v) :
+    (incGraph b).IsAcyclic :=
+  hyperforest_necessity_pair G b hpriv h
+
+/-- **Theorem 1(c)**, eq. (euler-budget), in the subtraction-free form
+`s·K + 1 ≤ K + ∑ⱼ |𝒫ⱼ|` (equivalently `∑ⱼ ∑_{B ∈ 𝒫ⱼ} (|B| - 1) ≤ K - 1`). -/
+theorem theorem1c {ι : Type*} {K s : ℕ} [DecidableEq ι] (b : Fin s → Fin K → ι)
+    (hacyc : (incGraph b).IsAcyclic) (hK : 0 < K) :
+    s * K + 1 ≤ K + ∑ j, (Finset.univ.image (b j)).card :=
+  euler_budget b hacyc hK
 
 /-! ## Theorem 3(a) -/
 
@@ -144,6 +214,12 @@ end InfoTheory.PaperProofs.WitsenhausenForestSubadditivity
 -- Fail the build if any headline result depends on a non-standard axiom.
 run_cmd do
   for result in [
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.theorem1a,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.theorem1a_pair,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.theorem1a_union,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.theorem1b,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.theorem1b_pair,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.theorem1c,
       ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.theorem3_cubicResidues,
       ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.theorem3_diffs,
       ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.theorem3a_alpha,
