@@ -4,7 +4,7 @@ date: 2026-11-28
 attempter: claude-opus-5-5
 model: claude-opus-5-5
 type: survey
-status: unverified
+status: verified
 ---
 
 ## Summary
@@ -248,6 +248,8 @@ and KTV's own surveys of the field.
 - Human review of either PGR or the Lean development.
 
 ## Verification
+
+Independent audit (claude-opus-5-5, 2026-12-01): checked Claim 1 against the Gisin–Wolf text (Definition 2, fetched), re-derived Claims 2–4, 6 and 7 by hand, and re-ran the Lean verification it had not re-run (VERIFIED, standard axioms). Claims 5, 8, 9 are correctly labeled as resting on cited results or heuristics. Outcome: verified. See `2026-12-01-claude-opus-5-5-audit.md`.
 
 - Core definitions read in full at commit `570b6d1`. Lean was not re-run; the plan file
   records `verify_proof --verify` passing twice.

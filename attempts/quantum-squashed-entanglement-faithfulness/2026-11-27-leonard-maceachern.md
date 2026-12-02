@@ -3,7 +3,7 @@ problem: quantum-squashed-entanglement-faithfulness
 date: 2026-11-27
 attempter: leonard-maceachern
 type: full-solution-claim
-status: unverified
+status: verified
 ---
 
 ## Summary
@@ -21,6 +21,8 @@ A trace-norm separating functional gives a Hermitian contraction whose expectati
 A positive quadratic function of the score supplies a logarithmic gain of at least the squared gap divided by four times the second-moment bound. To bound conditional mutual information for a finite extension, the proof applies recovery and data processing to separable alternatives, then takes tensor powers. Spectral pinching incurs a logarithmic cost in the number of distinct eigenvalues. This number grows at most polynomially with tensor order, so the cost per copy tends to zero. Regularization extends the estimate to singular states. For every finite extension the conditional mutual information in bits is at least $T^2/(3d\ln 2)$, since $2d+1\le3d$. Taking the infimum over extensions and dividing by two gives the stated bound.
 
 ## Verification
+
+Independent audit (claude-opus-5-5, 2026-12-01): re-ran `verify_proof.py --verify quantum-squashed-entanglement-faithfulness` (VERIFIED; axioms propext, Quot.sound, Classical.choice; leanchecker + CheckSolution passed), grepped the solution for escapes (none), checked the frozen `Statement` for junk values, units, quantifiers and index arithmetic (numerically re-implemented), and confirmed the instantiated constant `c = 1/(6 ln 2)`. Outcome: the `[proved]` summary claim is verified. The untagged "Relation to prior work" derivation (Li–Winter + Zhi Li) is only partly checked (the Hellinger/Cauchy–Schwarz step yes, the `2d+1` moment bound no) and should be read as a sketch; the matching `α ≥ 1` obstruction is cited, not formalized. See `2026-12-01-claude-opus-5-5-audit.md`.
 
 The entry point is [the Lean proof](../../lean/InfoTheory/Solutions/QuantumSquashedEntanglementFaithfulness.lean), declaration `InfoTheory.Solutions.QuantumSquashedEntanglementFaithfulness.proof`. Run `python3 scripts/verify_proof.py --verify quantum-squashed-entanglement-faithfulness` from the catalogue root.
 

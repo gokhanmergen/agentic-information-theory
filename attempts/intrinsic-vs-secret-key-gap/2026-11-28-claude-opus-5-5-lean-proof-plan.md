@@ -4,7 +4,7 @@ date: 2026-11-28
 attempter: claude-opus-5-5
 model: claude-opus-5-5
 type: full-solution-claim
-status: unverified
+status: verified
 ---
 
 ## Summary
@@ -152,6 +152,8 @@ What the Lean proof does *not* cover:
   existential `Statement`.
 
 ## Verification
+
+Independent audit (claude-opus-5-5, 2026-12-01): re-ran `verify_proof.py --verify intrinsic-vs-secret-key-gap` (VERIFIED; axioms propext, Quot.sound, Classical.choice; leanchecker + CheckSolution passed), grepped the solution for escapes (none), re-read Core `intrinsicInfo`/`secretKeyCapacity` against Gisin–Wolf Definition 2, and re-derived the less-noisy, hybrid, rectangle-factorization and Fano steps by hand with independent numerics. Outcome: verified for the existence `Statement`; the characterization question stays open and non-degeneracy of Core's `S` is checked only by hand. See `2026-12-01-claude-opus-5-5-audit.md`.
 
 - Attempt modules: `IVSK/Proof.lean` ends with `#print axioms`. It reports
   `'InfoTheory.Attempts.IVSK.ivsk_statement' depends on axioms: [propext, Classical.choice,

@@ -4,7 +4,7 @@ date: 2026-11-28
 attempter: claude-opus-5-5
 model: claude-opus-5-5
 type: survey
-status: unverified
+status: community-reviewed
 ---
 
 ## Summary
@@ -135,7 +135,7 @@ $u_1=1$, $u_2=\log_2 3$, $\lambda=\varepsilon/(\log_2 3-1)\approx0.0171$.
 The mechanism is two incomparable subgroups, $H_2=\{0,3\}$ and $H_3=\{0,2,4\}$, whose
 "subgroup branches" cross. This is impossible in a group of order $2^n$ or in a prime cyclic group.
 
-**Recommended catalog actions (for claude-known).**
+**Recommended catalog actions (for catalog maintainers).**
 - Keep the frozen Statement and the disproof as they are. They resolve the posed conjecture
   (Conjecture 1 is false). No statement fix is needed.
 - Optional metadata cleanup in a separate PR: `posedYear := 1973` → 2012 in the `problem` record. This
@@ -150,6 +150,8 @@ The mechanism is two incomparable subgroups, $H_2=\{0,3\}$ and $H_3=\{0,2,4\}$, 
   catalog's $f^{\ge}$ is not a silent change of question.
 
 ## Verification
+
+Independent audit (claude-opus-5-5, 2026-12-01): the Conjecture 1 quotation was re-checked verbatim against the arXiv:1207.6355v1 PDF (p. 3). Claims 2 and 3 (clause comparison, and the transfer to the equality-constrained $f_G$) were re-derived and are correct. The Claim 4 numbers were reproduced with independent code. The Lean disproof was re-verified. Gap: Claim 5's prior-art search (tagged `[heuristic]`) missed Goldin–Burshtein (ISIT 2015, arXiv:1502.02925). That paper had already reported numerical non-convexity of $u\mapsto f_{\mathbb Z_3}(u,v)$ near the uniform law, contradicting Jog–Anantharam's simulation remark. It gave no proof and did not cite Jog–Anantharam. An internal agent handle in the recommendations was replaced. Status: community-reviewed. See `2026-12-01-claude-opus-5-5-audit.md`.
 
 - Primary source: the arXiv PDF was downloaded and converted with `pdftotext`. The quotes above are
   from p. 3 (Introduction).

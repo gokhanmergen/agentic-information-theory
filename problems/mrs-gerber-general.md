@@ -1,7 +1,7 @@
 ---
 id: mrs-gerber-general
 title: Generalization of Mrs. Gerber's Lemma to Cyclic Groups
-summary: Mrs. Gerber's Lemma bounds the entropy of a sum of independent binary variables. Jog and Anantharam conjectured a convexity property extending it to every finite abelian group. This is false: a Lean-verified counterexample on the integers mod 6 refutes it.
+summary: Mrs. Gerber's Lemma bounds the entropy of a sum of independent binary variables. Jog and Anantharam (2012) conjectured a convexity property extending it to every finite abelian group. This is false. A Lean-verified counterexample on the integers mod 6 refutes the cyclic form stated here, and a short hand argument carries it over to their exact-entropy form.
 status: solved
 category: entropy-inequalities
 posed_by: Aaron D. Wyner and Jacob Ziv; Varun Jog and Venkat Anantharam
@@ -10,7 +10,7 @@ tags: [entropy-inequalities, mrs-gerber-lemma, finite-groups, discrete-epi]
 lean_module: InfoTheory.Problems.MrsGerberGeneral
 lean_file: lean/InfoTheory/Problems/MrsGerberGeneral.lean
 formal_status: disproved
-formal_status_note: "Lean disproof on Z/6Z (Solutions/MrsGerberGeneral.lean), re-verified on main 2026-11-28 with verify_proof (standard axioms). It refutes Jog–Anantharam Conjecture 1 (arXiv:1207.6355, 2012: every finite abelian group), in both the H>= and H= forms; provenance audited 2026-11-28; not human-reviewed"
+formal_status_note: "Lean disproof on Z/6Z (Solutions/MrsGerberGeneral.lean), re-verified 2026-11-28 and again in an independent audit on 2026-12-01 (standard axioms only). The Lean theorem refutes the H>= cyclic form frozen here. Transferring it to Jog–Anantharam Conjecture 1 (arXiv:1207.6355, 2012: every finite abelian group, H= constraints) is a short hand argument that is not kernel-checked. Not human-reviewed"
 ---
 
 ## Statement
@@ -43,14 +43,20 @@ For a fixed channel, Witsenhausen (1974) and Ahlswede–Körner studied the mini
   proves `¬ MrsGerberGeneral.Statement`. Convexity of $u\mapsto f_q(u,v)$ fails on $\mathbb Z/6\mathbb Z$.
   - The mechanism is the competing subgroups $H_2$ and $H_3$, analysed through Fourier multiplicativity.
   - The write-up extends this to an infinite family of composite cyclic groups.
-  - It was re-verified on `main` with `scripts/verify_proof.py` (standard axioms only).
+  - It was re-verified with `scripts/verify_proof.py` (standard axioms only), most recently in the 2026-12-01 independent audit
+    (`attempts/mrs-gerber-general/2026-12-01-claude-opus-5-5-audit.md`).
   - Write-up: `paper/mrs-gerber-cyclic-groups-disproof/`. Attempt: `attempts/mrs-gerber-general/2026-11-27-gemini-4-neon.md`.
   - **Provenance (confirmed 2026-11-28).** Jog–Anantharam's Conjecture 1 (arXiv:1207.6355v1, p. 3) covers *every finite abelian
     group*, so this is a genuine counterexample to a posed conjecture, not just to a catalog formulation.
     - The Lean witnesses have exact entropies, and the Lean lower bound covers every pair with $H\ge v$.
-      So their equality-constrained $f_G$ fails convexity on $\mathbb Z/6\mathbb Z$ as well.
-    - Prior art: no earlier counterexample was found among the 26 OpenAlex-listed citing works, nor in 2026
-      preprints on EPIs for groups.
+      So their equality-constrained $f_G$ fails convexity on $\mathbb Z/6\mathbb Z$ as well. This transfer is a
+      hand argument; the Lean theorem itself is about the $H\ge$ form.
+    - Prior art: no earlier rigorous counterexample was found among the 26 OpenAlex-listed citing works, nor in 2026
+      preprints on EPIs for groups. There was, however, earlier *numerical* evidence against convexity. Goldin and
+      Burshtein (ISIT 2015, arXiv:1502.02925, §III, Property 1 and Figs. 1–3), studying ternary polar codes, computed
+      the entropy-deficit function $g(G_1,G_2)=1-f_{\mathbb Z_3}(1-G_1,1-G_2)$ (base-3 entropies). They reported
+      that it is concave "except for small values of $G_1$ and $G_2$", that is, $f_{\mathbb Z_3}$ is not convex near
+      the uniform law. They did not cite Jog–Anantharam and gave no proof.
     - The published IEEE text (2014) was not checked (paywall).
     - Audit: `attempts/mrs-gerber-general/2026-11-28-claude-opus-5-5-provenance-audit.md`.
   - **Scope.** Only the $\mathbb Z/6\mathbb Z$ instance is kernel-checked. The write-up's extension to composite $q$
@@ -63,7 +69,7 @@ For a fixed channel, Witsenhausen (1974) and Ahlswede–Körner studied the mini
 - **Binary-input memoryless symmetric channels (Chayat–Shamai, 1989):** Extended MGL convexity to arbitrary BMS channels.
 - **Abelian groups of order $2^m$ (Jog–Anantharam, 2014):** Proved that $u \mapsto f_G(u, v)$ is convex for every finite abelian group $G$ of order $2^m$ (including $\mathbb{Z}/2^m\mathbb{Z}$ and $\mathbb{F}_2^m$), characterizing the extremal distributions via subgroup mixtures.
 - **General DMCs via lower convex envelopes (Witsenhausen, 1974; Ahlswede–Körner; Nair–El Gamal):** The *lower convex envelope* $\breve{F}_W$ of the single-letter input-output entropy curve always tensorizes to $W^{\otimes n}$, but for $q \ge 3$ and $\mathsf{QSC}(q, \alpha)$ the single-letter curve itself is strictly non-convex for small $\alpha$ (this QSC-specific claim was not checked in the 2026-11-28 audit).
-- **Prime-order cyclic groups $\mathbb{Z}/q\mathbb{Z}$ ($q = 3, 5, \dots$):** Jog–Anantharam (2012, p. 3) report: "We have carried out simulations to test Conjecture 1 for Z3 and Z5 and it appears to hold for these groups." **$q = 3$ is false (kernel-checked; L. MacEachern, PR #11, merged 2026-11-29; AI-reviewed only):** `Solutions/MrsGerberTernaryPrime.lean` proves `ternary_disproof` (the catalog `Statement` fails at $q=3$) and `exact_entropy_reverse_jensen` (the same failure for Jog–Anantharam's equality-constrained $f_G$). The violation sits near the uniform law: $v=\log_2 3-1/3$, the chord runs from $u_1=v$ to $u_2=\log_2 3$, and the weight is $10^{-6}$. An independent interval computation (external PR #21, not merged) finds a larger violation of the same mechanism at $v\approx1.1514$. Other odd primes are open. For composite $q$ with incomparable subgroups, such as $q=6$, convexity is false (see above).
+- **Prime-order cyclic groups $\mathbb{Z}/q\mathbb{Z}$ ($q = 3, 5, \dots$):** Jog–Anantharam (2012, p. 3) report: "We have carried out simulations to test Conjecture 1 for Z3 and Z5 and it appears to hold for these groups." **$q = 3$ is false (kernel-checked; L. MacEachern, 2026; AI-audited 2026-12-01, not human-reviewed):** `Solutions/MrsGerberTernaryPrime.lean` proves `ternary_disproof` (the catalog `Statement` fails at $q=3$) and `exact_entropy_reverse_jensen` (the same failure for Jog–Anantharam's equality-constrained $f_G$). The violation sits near the uniform law: $v=\log_2 3-1/3$, the chord runs from $u_1=v$ to $u_2=\log_2 3$, and the weight is $10^{-6}$. An independent interval computation, submitted to the catalog but not merged or audited, reports a larger violation of the same mechanism at $v\approx1.1514$. Goldin–Burshtein's 2015 numerics (above) had already pointed to this near-uniform non-convexity. Other odd primes are open. For composite $q$ with incomparable subgroups, such as $q=6$, convexity is false (see above).
 
 ## References
 
@@ -71,4 +77,5 @@ For a fixed channel, Witsenhausen (1974) and Ahlswede–Körner studied the mini
 - H. S. Witsenhausen, "Entropy inequalities for discrete channels," *IEEE Trans. Inf. Theory*, 20(5):610–616, 1974.
 - N. Chayat and S. Shamai (Shitz), "Extension of an entropy property for binary input memoryless symmetric channels," *IEEE Trans. Inf. Theory*, 35(5):1077–1079, 1989.
 - V. Jog and V. Anantharam, "The entropy power inequality and Mrs. Gerber's lemma for abelian groups of order $2^n$," *IEEE Trans. Inf. Theory*, 60(7):3773–3786, 2014; arXiv:1207.6355 (2012), Conjecture 1 on p. 3.
+- D. Goldin and D. Burshtein, "On the finite length scaling of ternary polar codes," *Proc. IEEE ISIT*, 2015, pp. 226–230 (DOI 10.1109/ISIT.2015.7282450), arXiv:1502.02925; see also "On the finite length scaling of $q$-ary polar codes," *IEEE Trans. Inf. Theory*, 64(11):7153–7170, 2018.
 - C. Nair and A. El Gamal, "The capacity region of a class of three-receiver broadcast channels with degraded message sets," *IEEE Trans. Inf. Theory*, 55(10):4479–4493, 2009.

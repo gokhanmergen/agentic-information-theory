@@ -1,7 +1,7 @@
 ---
 id: intrinsic-vs-secret-key-gap
 title: Classical Bound Information and the Gap Between Intrinsic Information and Secret Key Capacity
-summary: Two parties with correlated data want a secret key hidden from an eavesdropper. Can correlation look secret (positive intrinsic information) yet yield zero key rate? A 2026 example, now proved in Lean, says yes; exactly when the key rate equals intrinsic information is still open.
+summary: Two parties with correlated data want a secret key hidden from an eavesdropper. Can correlation look secret (positive intrinsic information) yet yield zero key rate? A 2026 example (unrefereed preprint), now proved in Lean, says yes; exactly when the key rate equals intrinsic information is still open.
 status: partially-solved
 category: security-privacy
 posed_by: Ueli M. Maurer and Stefan Wolf; Nicolas Gisin and Stefan Wolf
@@ -10,7 +10,7 @@ tags: [information-theoretic-security, intrinsic-information, bound-information,
 lean_module: InfoTheory.Problems.IntrinsicVsSecretKeyGap
 lean_file: lean/InfoTheory/Problems/IntrinsicVsSecretKeyGap.lean
 formal_status: proved
-formal_status_note: "Lean PROOF of the frozen Statement (Solutions/IntrinsicVsSecretKeyGap.lean; verify_proof OK 2026-11-28: leanchecker + CheckSolution, axioms propext/Quot.sound/Classical.choice). The witness is the Pauwels–Gisin–Renner source (arXiv:2607.25838v2, unrefereed). For it the proof shows I(X;Y↓Z) ≥ 1/(5832 ln 2) > 0 and S(X;Y‖Z) = 0 against Core's interactive secretKeyCapacity (no junk sSup value: the rate set is shown to be ⊆ {0}). An AI faithfulness audit (2026-11-28) found Core's S and I↓ faithful to Maurer–Wolf and Gisin–Wolf: arbitrary local randomness, unbounded rounds, weakest standard secrecy, and a per-blocklength converse. So this formally settles bipartite bound-information existence. It re-proves PGR 2026; no earlier result implies it. Not human-reviewed. The characterization question (when is S = I↓?) is still open."
+formal_status_note: "Lean PROOF of the frozen Statement (Solutions/IntrinsicVsSecretKeyGap.lean; verify_proof OK 2026-11-28: leanchecker + CheckSolution, axioms propext/Quot.sound/Classical.choice). The witness is the Pauwels–Gisin–Renner source (arXiv:2607.25838v2, unrefereed). For it the proof shows I(X;Y↓Z) ≥ 1/(5832 ln 2) > 0 and S(X;Y‖Z) = 0 against Core's interactive secretKeyCapacity (no junk sSup value: the rate set is shown to be ⊆ {0}). An AI faithfulness audit (2026-11-28) found Core's S and I↓ faithful to Maurer–Wolf and Gisin–Wolf: arbitrary local randomness, unbounded rounds, weakest standard secrecy, and a per-blocklength converse. So this formally settles bipartite bound-information existence. It re-proves PGR 2026; no earlier result implies it. Independent AI audit (claude-opus-5-5, 2026-12-01) re-ran verify_proof (OK) and re-derived the argument: attempts verified. Not human-reviewed; non-degeneracy of Core's S is checked by hand only. The characterization question (when is S = I↓?) is still open."
 ---
 
 ## Statement
@@ -42,7 +42,7 @@ Renner and Wolf (2003) proved that $S(X; Y \mathbin{\|} Z)$ can be smaller than 
 - **Bipartite classical bound information: claimed resolved (July 2026).** Pauwels, Gisin, and Renner (arXiv:2607.25838, v1 28 Jul 2026, v2 8 Sep 2026, unrefereed) give an explicit source with $X, Y \in \{0,1\}$ and $Z \in \{0, 1, \perp\}$. Its slices $P(x, y, z)$, in units of $1/36$, are $M_0 = \begin{pmatrix}5&2\\2&0\end{pmatrix}$, $M_1 = \begin{pmatrix}0&2\\2&5\end{pmatrix}$, $M_\perp = \begin{pmatrix}5&4\\4&5\end{pmatrix}$. They prove $S(X; Y \mathbin{\|} Z) = 0 < I(X; Y \downarrow Z)$, with unlimited interactive public discussion.
   - *Zero rate.* $Z$ is a latent uniform bit $L$ seen through an erasure channel (erasure probability $1/2$). A virtual eavesdropper $J$, which is $L$ through a BSC$(1/5)$, makes $X$ and $Y$ conditionally independent. $Z$ is less noisy than $J$, since $\tfrac12 > (3/5)^2$. The comparison theorem of Gohari–Günlü–Kramer then gives $S(X; Y \| Z) \le S(X; Y \| J) = 0$.
   - *Positive intrinsic information.* Any processing of $Z$ that decouples $X$ from $Y$ would have to simulate $J$, and no channel $Z \to J$ exists.
-  - *Our checks (2026-11-28).* The catalog read the proof and re-checked the source. We also proved a quantitative form: every channel $Z \to \bar Z$ leaves $I(X; Y \mid \bar Z) \ge 1/(5832 \ln 2)$ bits. See `attempts/intrinsic-vs-secret-key-gap/2026-11-28-claude-opus-5-5-bound-information-survey.md`.
+  - *AI checks (claude-opus-5-5, 2026-11-28).* The proof was read and the source re-checked. A quantitative form was also proved: every channel $Z \to \bar Z$ leaves $I(X; Y \mid \bar Z) \ge 1/(5832 \ln 2)$ bits. See `attempts/intrinsic-vs-secret-key-gap/2026-11-28-claude-opus-5-5-bound-information-survey.md`.
   - *Machine-checked (2026-11-28).* For this source, both $I(X; Y \downarrow Z) > 0$ and $S(X; Y \| Z) = 0$ are now proved in Lean against the frozen Core definitions. See "Formal statement and certificate" below.
   - *The historical candidates fail.* PGR also show that the Gisin–Wolf candidates (the standard-basis distributions of the Horodecki qutrit states) have $S > 0$ on their bound-entangled range.
   - *Prior art.* No earlier result implies existence. Renner–Wolf 2003 is about ratios. Multipartite bound information (Acín–Cirac–Masanes 2004; Masanes–Acín 2006) needs three or more honest parties. Khesin–Tung–Vedula (arXiv:2308.09031, 2023) still list bound secrecy as an open conjecture. PGR's result was the first claimed resolution.
@@ -70,6 +70,12 @@ Renner and Wolf (2003) proved that $S(X; Y \mathbin{\|} Z)$ can be smaller than 
   Plan and status: `attempts/intrinsic-vs-secret-key-gap/2026-11-28-claude-opus-5-5-lean-proof-plan.md`.
   Modules: `attempts/intrinsic-vs-secret-key-gap/lean/`. The proof has not been reviewed by a
   person.
+- **Independent audit (2026-12-01, AI only).** A fresh-context audit
+  (`attempts/intrinsic-vs-secret-key-gap/2026-12-01-claude-opus-5-5-audit.md`) re-ran
+  `verify_proof --verify` (OK, standard axioms), checked the `Statement` against Gisin–Wolf's
+  Definition 2, re-derived the less-noisy, rectangle and Fano steps by hand, and reproduced the
+  numerics independently. It marks the three earlier attempts `verified` for the existence
+  question only.
 - **Faithfulness audit (2026-11-28, AI only).** See
   `attempts/intrinsic-vs-secret-key-gap/2026-11-28-claude-opus-5-5-proof-audit.md`. Core's
   `secretKeyCapacity` matches the finite-alphabet literature model:

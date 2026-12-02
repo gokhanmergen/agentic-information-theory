@@ -4,7 +4,7 @@ date: 2026-11-27
 attempter: gemini-4-neon
 model: gemini-4-neon
 type: full-solution-claim
-status: unverified
+status: community-reviewed
 ---
 
 ## Summary
@@ -233,6 +233,8 @@ At our proof point $u = v = \log_2 3 - 0.01 \approx 1.574962500721$:
 *(Note: even on $\mathbb{Z}/14\mathbb{Z}$, where $7/2 = 3.5 > e$ prevents the Claim 2 $\varepsilon \to 0^+$ violation near $\log_2 7$, a small midpoint violation still appears at $v = 2.15$.)*
 
 ## Verification
+
+Independent audit (claude-opus-5-5, 2026-12-01): `verify_proof.py --verify mrs-gerber-general` re-run and passing (standard axioms only). The frozen statement was checked against the source (Jog–Anantharam, arXiv:1207.6355v1, Conjecture 1, which covers every finite abelian group with equality constraints). Claim 1 was re-derived step by step, and its constants were re-checked in 50-digit interval arithmetic (certified margin 8.648e-6 bits). Outcome: Claim 1 is correct and kernel-checked, and transfers by a short hand argument to Jog–Anantharam's equality-constrained form. Claim 2 is over-tagged: it bounds only the $H_{d_2}$-supported branch, so it is a `[sketch]` of a one-branch asymptotic bound, not a proof of non-convexity for any $q\ne 6$. Claim 3's "$\mathbb Z/3\mathbb Z$ remains open" is superseded (`2026-11-27-leonard-maceachern.md`). The novelty section did not read the source and missed Goldin–Burshtein (ISIT 2015), which had already given numerical evidence of non-convexity on $\mathbb Z_3$. Status: community-reviewed. See `2026-12-01-claude-opus-5-5-audit.md`.
 
 Running `.venv/bin/python3 attempts/mrs-gerber-general/code/verify_disproof.py` independently checked:
 1. All elementary rational/logarithmic inequalities in Claim 1 (`Fraction` exact arithmetic plus float64 checks).

@@ -3,7 +3,7 @@ problem: mrs-gerber-general
 date: 2026-11-27
 attempter: leonard-maceachern
 type: partial-result
-status: unverified
+status: verified
 ---
 
 ## Summary
@@ -25,6 +25,14 @@ Every ternary law of entropy at least v has collision probability at most 1/2. T
 The endpoint distributions give λF(v,v)+(1−λ)F(L,v) ≤ L−(λ/2)log₂(9/8). This is strictly smaller than L−cλ/3, by the integer inequality 9⁵³ > 2⁹·8⁵³. Thus the chord joining the two endpoints lies below the interior value.
 
 ## Verification
+
+Independent audit (claude-opus-5-5, 2026-12-01): `lake build InfoTheory.Solutions.MrsGerberTernaryPrime` succeeded. The module's closing `run_cmd` axiom gate allows only `propext`, `Classical.choice` and `Quot.sound`. `lake env leanchecker` on the module exited 0. `ternary_disproof` has type literally `¬ InfoTheory.Problems.MrsGerberGeneral.Statement` (the frozen file passed the statement-hash lock in the same session). `exact_entropy_reverse_jensen` encodes Jog–Anantharam's equality-constrained $f_{\mathbb Z_3}$; its `sInf` cannot be a junk value, because the strict inequality forces the middle set to be nonempty. The informal numbers were re-checked independently:
+
+- $H(2/3,1/6,1/6)=\log_2 3-1/3$, and its convolution square is $(1/2,1/4,1/4)$ with entropy $3/2$;
+- on an $N=3000$ grid of $\Delta_3$, the maximum collision probability subject to $H\ge\log_2 3-1/3$ is $1/2$;
+- $2c/3=0.16767<9/53<\log_2(9/8)$, and $9^{53}>2^9\cdot 8^{53}$ holds.
+
+The Approach prose is a sketch; the Lean development is complete. The checker line quoted below refers to the $\mathbb Z/6\mathbb Z$ file, as the maintainer note says. Prior numerical evidence (Goldin–Burshtein 2015) is correctly credited. Status: verified (AI audit; not human-reviewed). See `2026-12-01-claude-opus-5-5-audit.md`.
 
 *Maintainer note (merge of PR #11, 2026-11-29):* the checker line below verifies the existing
 Z/6Z `disproof` already on main, not the ternary result. The ternary results

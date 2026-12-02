@@ -4,7 +4,7 @@ date: 2026-11-28
 attempter: claude-opus-5-5
 model: claude-opus-5-5
 type: survey
-status: unverified
+status: verified
 ---
 
 ## Summary
@@ -103,6 +103,8 @@ linear functional used.
   notes that the interactive converse is missing from the library.
 
 ## Verification
+
+Independent audit (claude-opus-5-5, 2026-12-01): checked the PGR source and latent construction in exact arithmetic, the slice-identity/Pinsker bound `1/(5832 ln 2)` by hand, re-ran `code/pgr_source_checks.py` (output reproduced) and an independent optimizer (`I↓ ≈ 9.670·10⁻⁴` bits). Claims 1–2 are now kernel-checked; Claim 4's plan was realized by a different route. Outcome: verified. See `2026-12-01-claude-opus-5-5-audit.md`.
 
 - arXiv:2607.25838 abstract page and v2 PDF fetched 2026-11-28. Title, authors, versions and
   comments are as stated above.
