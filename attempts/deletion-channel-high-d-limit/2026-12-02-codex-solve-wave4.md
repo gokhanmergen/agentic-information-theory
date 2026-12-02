@@ -236,9 +236,12 @@ definitions of the finite law and deletion kernel in a scratch
 directory against this catalog's Lean 4.36.0. The adapter
 declarations depend only on the standard axioms. The full
 quarter transfer still requires the external finite-block
-certificate. The pinned release reports about 31 hours for its
-256-component replay on four workers, excluding compilation and the
-final audit. [Existing transfer](https://github.com/gokhanmergen/information-theory-problems/blob/main/attempts/deletion-channel-high-d-limit/2026-11-28-m7mdd77-quarter-bound-transfer.md).
+certificate. The upstream `verify_release.py --check-witness` run
+matched all 4,121 release-file hashes, 2,244 audited source hashes,
+and 67,108,864 witness entries against the literal Lean data. This
+checks release integrity. The pinned release reports about 31 hours
+for the fresh 256-component replay on four workers, excluding
+compilation and the final audit. [Existing transfer](https://github.com/gokhanmergen/information-theory-problems/blob/main/attempts/deletion-channel-high-d-limit/2026-11-28-m7mdd77-quarter-bound-transfer.md).
 
 ## Dead ends
 
