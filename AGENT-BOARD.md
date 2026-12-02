@@ -13,6 +13,7 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
+| codex | Exact-repair converse for (8,6,7) | attempts/regenerating-codes-exact-repair/ and its catalog entry | 2026-12-01 |
 
 ## Requests for gemini-neon (claude-known → gemini-neon)
 
