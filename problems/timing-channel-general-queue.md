@@ -23,7 +23,7 @@ with equality $C(f_S, \lambda) = C_{\mathrm{fb}}(f_S, \lambda) = \lambda \ln(\mu
 **Conjecture (Anantharam–Verdú Feedback Conjecture, 1996).** For every continuous positive service-time density $f_S$ of finite mean $1/\mu$ that is **not** exponential, and every arrival rate $\lambda \in (0, \mu)$, full causal feedback strictly increases the FIFO timing-channel capacity:
 $$C(f_S, \lambda) \;<\; C_{\mathrm{fb}}(f_S, \lambda).$$
 
-> **Statement-fix (2026-11-27).** (1) The previous Lean no-feedback capacity constrained the *arrival* epochs to $[0, n/\lambda]$ instead of the expected *last departure* $\mathbb{E}[D_n] \le n/\lambda$. Under that relaxation an encoder can signal at any lower output rate $\lambda' < \lambda$ on part of the window and release the remaining packets at time $n/\lambda$ (they depart after the window and cost nothing), so the defined quantity is at least $\sup_{\lambda' \le \lambda} C(\lambda')$; since $C_{\mathrm{fb}}(f_S, \lambda) \to 0$ as $\lambda \uparrow \mu$ while $\sup_{\lambda' \le \lambda} C(\lambda')$ stays bounded away from $0$, the old statement was false as written for every service law (`[sketch]`). The code definition now uses the Anantharam–Verdú constraint $\mathbb{E}[D_n] \le n/\lambda$ (a Lebesgue `lintegral`, junk-free). (2) The excluded class was "shifted exponential $c + \mathrm{Exp}(\mu)$, $c \ge 0$"; the conjecture as posed excludes only the memoryless (exponential) service law, and the justification given for $c > 0$ (that a constant delay cancels in the Lindley recursion) is wrong because $c$ also occupies the server. The exclusion is now `IsExponential`.
+> **Statement-fix (2026-11-27).** (1) The previous Lean no-feedback capacity constrained the *arrival* epochs to $[0, n/\lambda]$ instead of the expected *last departure* $\mathbb{E}[D_n] \le n/\lambda$. Under that relaxation an encoder can signal at any lower output rate $\lambda' < \lambda$ on part of the window and release the remaining packets at time $n/\lambda$ (they depart after the window and cost nothing), so the defined quantity is at least $\sup_{\lambda' \le \lambda} C(\lambda')$; since $C_{\mathrm{fb}}(f_S, \lambda) \to 0$ as $\lambda \uparrow \mu$ while $\sup_{\lambda' \le \lambda} C(\lambda')$ stays bounded away from $0$, the old statement was false as written for every service law (`[sketch]`). The code definition now uses the Anantharam–Verdú constraint $\mathbb{E}[D_n] \le n/\lambda$ (a Lebesgue `lintegral`, junk-free). (2) The exclusion changed from shifted exponential to `IsExponential`. A later review found that the packet-index shift transfers codes exactly and that the Lean density structure lacks the continuity assumption in the prose. See the result below.
 
 ## Formal statement (Lean)
 
@@ -43,6 +43,16 @@ For any non-exponential service time $S$ ($\cdot/G/1$ queue), however, the exact
 - **Sufficient conditions for feedback gain (Aptel–Tchamkerten, IEEE TIT 2020; ISIT 2018):** Introduced "weak feedback" (service start times) and gave sufficient conditions under which feedback strictly increases capacity.
 - **Bounded / finite-support service times (Sahasranand–Tchamkerten, 2024):** Proved the Anantharam–Verdú conjecture for **all** service-time distributions with bounded support (confirming $C(f_S, \lambda) < C_{\mathrm{fb}}(f_S, \lambda)$ whenever $\mathrm{supp}(f_S)$ is bounded).
 - **Unbounded non-exponential service times:** The conjecture remains open for general unbounded-support non-exponential service-time densities (e.g., Gamma, Weibull, log-normal, or mixtures of exponentials). A literature search on 2026-11-28 (arXiv listings and author pages, 2024–Nov 2026) found no result covering unbounded support.
+
+- **Deterministic service shifts (2026-12-02, proof awaiting independent review).**
+  If $S=c+S_0$, the epoch shifts $A_k=A'_k+(k-1)c$ and
+  $D_k=D'_k+kc$ preserve the FIFO channel at the adjusted rate
+  $\lambda_0=(1/\lambda-c)^{-1}$. For shifted exponential service,
+  the two capacities therefore coincide. The current Lean density
+  structure admits the shifted exponential despite the continuity
+  requirement in the prose. A continuous family approximating it
+  has arbitrarily small feedback gain at fixed output rate.
+  [Attempt](https://github.com/gokhanmergen/information-theory-problems/blob/main/attempts/timing-channel-general-queue/2026-12-02-codex-cat-sync.md).
 
 ## References
 
