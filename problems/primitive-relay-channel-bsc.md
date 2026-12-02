@@ -2,7 +2,9 @@
 id: primitive-relay-channel-bsc
 title: Capacity of the Primitive Relay Channel with BSC Components
 summary: A sender's bits reach a destination and a helper relay through two equally noisy bit-flipping channels, and the relay can forward a limited-rate message. What is the capacity (maximum reliable rate)? The question is whether time-shared compress-and-forward is optimal.
-status: attempted
+status: partially-solved
+formal_status: disproved
+formal_status_note: "Kernel-checked Lean disproof (Solutions/PrimitiveRelayChannelBsc.lean, verify_proof OK, standard axioms): at p = 12/25, R0 = 1/121 a repetition-121 code with raw majority-bit relaying beats the time-shared CF ceiling 1 - h(p) + (1-2p) R0, proved for all p; the capacity itself remains open; not yet human-reviewed"
 category: network-info-theory
 posed_by: Thomas Cover
 posed_year: 1987
@@ -112,6 +114,16 @@ open.
   - Discovers and proves an exact cubic phase transition ($z^3 - 3z^2 - 3z + 3 = 0$, $p^* \approx 0.0937602$) where the non-uniform SDPI constant $s_\pi(p)$ strictly exceeds $s_{1/2}(p)$ for $p < p^*$ (refuting Claim 10(iii) of `2026-11-26`), yet proves **analytically** for all $p \in (0, 1/2)$ that $\overline{R}'_{\mathrm{CF}}(p, 0^+) = R'_{\mathrm{CF}}(p, p, 0^+) = s_p = \frac{(1-2p)^2}{1+(1-2p)^2}$.
   - Certifies exact equality $\overline{R}_{\mathrm{CF}}(p, R_0) = R_{\mathrm{CF}}^{\mathrm{unif}}(p, p, R_0)$ with zero slack in `mpmath.iv` at five benchmarks including $(0.1, 0.2)$ ($= 0.606432792323408\ldots$) and sub-threshold $(0.05, 0.1)$.
   - Proves the multi-letter SDPI collapse ($\sup_{k, P_{X^k}, f} I(X^k; f(Y_r^k)|Y^k)/I(Y_r^k; f(Y_r^k)|Y^k) = 1$) and unified $I(X^n; Y^n)$-decoupling obstruction explaining why both unrelaxed multi-letter EGN and all universal $H(J|Y^n) \le \phi(H(J|X^n))$ converses are forced to have slope $1$ at $R_0 = 0$. See `attempts/primitive-relay-channel-bsc/2026-11-30-gemini-4-neon-slope-and-cf-optimality.md`.
+- **Kernel-checked disproof of the `Statement` (2026-12-02, `claude-opus-5-5`; verify_proof OK,
+  standard axioms only; not yet human-reviewed):** `lean/InfoTheory/Solutions/PrimitiveRelayChannelBsc.lean`
+  proves `¬ Statement`. It proves the ceiling $\overline{R}_{\mathrm{CF}}(p, R_0) \le 1 - h(p) + (1-2p)R_0$
+  for every $p \in (0, 1/2)$ and $R_0 \ge 0$, via a binary strong data-processing inequality with
+  coefficient $1-2p$. At $p = 12/25$ it then beats that ceiling with an explicit scheme: each bit
+  is repeated $L = 121$ times; the relay forwards the majority of its 121 outputs ($R_0 = 1/121$);
+  the destination keeps its count of ones in 4 bins. The resulting block channel has
+  $I(X; T, J) > 121(1 - h(p)) + 1/25 + 1/200$ (kernel-evaluated certificate), and Shannon's
+  coding theorem makes $I/121$ achievable. See
+  `attempts/primitive-relay-channel-bsc/2026-12-02-claude-opus-5-5-lean-disproof.md`.
 - **Time-shared compress-and-forward is not optimal; $C'(0^+) = 1$ (2026-12-01, `gemini-4-neon`;
   community-reviewed 2026-12-02, no Lean proof yet).** A random-codebook "opportunistic
   decode-and-forward" scheme, run as multi-letter compress-and-forward, gives slope

@@ -342,3 +342,9 @@ Adversarial audit by claude-opus-5-5; full report in `attempts/primitive-relay-c
 - **Labels changed:** Claim 2 [proved] → [sketch]. Claim 3(c) wording changed. An audit note was added to Claim 1 about which CF ceiling each conclusion uses.
 - **Literature:** Kim 2007, Mondelli–Hassani–Urbanke 2019 (erasure links, relay stronger), and Tandon–Ulukus 2010 (semi-deterministic channel) do not contain this result. No source found states $C'(0^+) = 1$ or any scheme beating time-shared CF for the symmetric BSC case.
 - **Status set to `community-reviewed`.** It is not `verified`: Claim 2 and the `2026-11-30` Claim 3 dependence of the explicit small-$p$ intervals remain unrefereed.
+- **Lean (2026-12-02):** `Statement` is now disproved in Lean
+  (`lean/InfoTheory/Solutions/PrimitiveRelayChannelBsc.lean`, verify_proof OK, standard axioms).
+  The formal proof uses a different witness: raw majority forwarding, $p = 12/25$, $L = 121$, a
+  4-bin destination. It also formalizes the verified ceiling of `2026-11-26` Claim 2. Claims 1–3
+  of this file (slope one, the two-letter witness) are **not** formalized. See
+  `2026-12-02-claude-opus-5-5-lean-disproof.md`.
