@@ -46,6 +46,16 @@ Fix $p\in(0,1/2)$, $z=2\sqrt{p(1-p)}$, $b=-\log_2 z$, and $M_n=\lceil 2^{nR}\rce
    $$
    Thus even the optimum of the complete pair-distance LP misses the leading $\sqrt R$ loss if the expurgated value is correct. This is a statement about the relaxation.
 
+4. **[proved]** The preprint-independent near-zero bounds are
+   $$
+   b\ \le\ \liminf_{R\downarrow0}\frac{b/2-F_{D,\pm}(b,R)}
+         {\sqrt{R/\log_2(1/R)}}\ \le\
+   \limsup_{R\downarrow0}\frac{b/2-F_{D,\pm}(b,R)}
+         {\sqrt{R/\log_2(1/R)}}\ \le\sqrt{2}\,b .
+   $$
+   In particular, the leading $\sqrt R$ gap from the expurgated exponent
+   in Claim 3 holds independently of the exact hard-distance asymptotic.
+
 ## Details
 
 ### 1. Turning an energy into a hard-distance certificate
@@ -106,13 +116,34 @@ $$
 $$
 Consequently $1/2-\delta_D(R)=\sqrt{R/\log_2(1/R)}(1+o(1))$. Indeed, if $u=(1/2-\delta_D(R))^2$, then $R=u(\log_2(1/u)+O(1))$, so $\log_2(1/R)/\log_2(1/u)\to1$. The $R$-width interval in Claim 1 is negligible at this scale. In contrast, $1-h_2(1/2-x)=(2/\ln2)x^2+O(x^4)$, and for every fixed $p$ the expurgated exponent equals $b\delta_{\rm GV}(R)$ near zero. This yields the displayed gap.
 
+### 4. The near-zero order from classical hard-distance bounds
+
+Write $s_R=\sqrt{R/\log_2(1/R)}$. At $\delta=1/2-\eta$ the first
+McEliece–Rodemich–Rumsey–Welch upper bound on the hard-distance LP rate
+is
+$$
+ U(\delta)=h_2(1/2-\sqrt{\delta(1-\delta)})
+          =\eta^2\log_2(1/\eta^2)(1+o(1)).
+$$
+The Samorodnitsky lower bound $r_S$ is asymptotic to half this expression,
+because $1-h_2(1/2-\eta)=O(\eta^2)$. For any fixed $0<a<1$, choose
+$\delta=1/2-a s_R$. Then $U(\delta)<R$ for all sufficiently small $R$.
+Equation (1) gives $F_{D,+}\le b\delta+U(\delta)-R\le b\delta$.
+For any fixed $c>\sqrt2$, choose $\delta=1/2-c s_R$. Now $r_S(\delta)>R$
+for all sufficiently small $R$. Round $d$ to even values with $d/n\to
+\delta$ and mix the hard-distance witness with the singleton as in
+Claim 1, giving $F_{D,-}\ge b\delta-R$. These statements hold for both
+branches. Let $a\uparrow1$ and $c\downarrow\sqrt2$, using $R=o(s_R)$.
+This proves Claim 4, and comparison with the binomial entropy expansion
+in Section 3 gives the leading expurgated gap.
+
 ## Verification
 
 A second Codex agent checked the Samorodnitsky construction, strict gap,
 finite LP comparison, and the expansion with Salmon's parametrization.
 The near-zero asymptotic relies on Salmon's 2026 preprint.
 
-I checked the orientation of the LP relaxation, the rescaling to an exact integer message mass, the role of repeats in the operational formula, and both limit conventions. This is a mathematical attempt without a Lean proof. Claim 2 and the resulting obstruction do not depend on the 2026 preprint. Claims 1 and 3 use Salmon's Theorem 1.1 for the exact hard-distance rate.
+I checked the orientation of the LP relaxation, the rescaling to an exact integer message mass, the role of repeats in the operational formula, and both limit conventions. This is a mathematical attempt without a Lean proof. The finite part of Claim 1, the strict obstruction in Claim 2, and Claim 4 do not depend on the 2026 preprint. Claims 1 and 3 use Salmon's Theorem 1.1 for the exact hard-distance rate.
 
 The prior-art search included “Delsarte Hamming energy asymptotic,” “binary undetected error exponent optimal Delsarte linear programming,” and “BSC error exponent low rate code spectrum.” Cohn–Zhao formulate the potential energy LP and include both union bounds and undetected error among its applications. Boyvalenkov et al. derive universal LP energy lower bounds including Hamming examples. Barg–McGregor and Burnashev use true distance spectra and, in parts of their converses, geometric information beyond the ambient pair-spectrum polytope. Samorodnitsky and Salmon analyze the hard-distance LP rather than this soft energy optimization. I did not find the finite deletion inequality or these limits on the Hamming-scheme energy LP in the sources checked. The 2026 Alrabiah–Guruswami and Gay–Jeronimo–Liu papers give new hard-distance converses and do not assert an exact low-rate operational exponent.
 
@@ -123,6 +154,7 @@ The direct LP converse sought to prove $S_z(C)\ge 2^{-n(E_{\rm ex}+o(1))}$ in th
 ## References
 
 - Earlier attempts [2026-12-02-codex-cat-reliability.md](https://github.com/gokhanmergen/information-theory-problems/blob/main/attempts/bsc-reliability-function/2026-12-02-codex-cat-reliability.md), [2026-12-02-codex-open-entropy.md](https://github.com/gokhanmergen/information-theory-problems/blob/main/attempts/bsc-reliability-function/2026-12-02-codex-open-entropy.md), and the [binary-DMC Hamming-energy reduction](https://github.com/gokhanmergen/information-theory-problems/blob/main/attempts/dmc-zero-rate-error-exponent/2026-12-02-codex-solve-wave2.md).
+- R. J. McEliece, E. R. Rodemich, H. Rumsey, and L. R. Welch, “New upper bounds on the rate of a code via the Delsarte–MacWilliams inequalities,” IEEE Trans. Inf. Theory, 1977. [Author-hosted copy](https://authors.library.caltech.edu/records/3mas1-6h321).
 - A. Samorodnitsky, “On the optimum of Delsarte's linear program,” *J. Combin. Theory Ser. A*, 2001, Theorem 1.1 and Lemma 3.1. [Full text](https://gilkalai.wordpress.com/wp-content/uploads/2024/01/dels_lin1.pdf).
 - A. Salmon, “The rate of the Delsarte bound for binary codes and spheres,” 2026, equation (1.1) and Theorem 1.1. [arXiv:2610.21263](https://arxiv.org/abs/2610.21263).
 - NIST Digital Library of Mathematical Functions, elliptic integral identities and asymptotics. [Legendre relation](https://dlmf.nist.gov/19.7) · [Derivatives](https://dlmf.nist.gov/19.4) · [Complementary-modulus expansion](https://dlmf.nist.gov/19.12.E1).
