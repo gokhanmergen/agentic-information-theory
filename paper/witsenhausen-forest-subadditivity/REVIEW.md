@@ -1,12 +1,12 @@
 ---
 paper: witsenhausen-forest-subadditivity
-editorial_status: t-it-ready
+editorial_status: major-update
 target_venue: "IEEE Trans. Inf. Theory (Regular Paper)"
 category: zero-error
 review_rounds: 3
 last_reviewed: 2026-12-01
 verdict_summary: "Standalone IEEE T-IT Regular Paper developing Berge-hyperforest and Euler-forest bounds for Witsenhausen's R_0 and Korner's complementary graph entropy, one-sided perfect-graph subadditivity, exact powers of C_5 OR C_5, and C_5^{v s} barriers; Pass 2 caught and fixed two inward-rounded Table I bounds."
-next_steps: "Final literature sweep against zero-error OR-product combinatorics papers (Simonyi, Alon-Lubetzky) and independent human author sign-off prior to IEEE T-IT submission."
+next_steps: "BLOCKING (2026-12-02): main.tex line 411 (proof of Corollary 2) justifies Hbar(F,P)+Hbar(Fbar,P) >= H(P) by the false claim that independent sets of F^(strong K) and Fbar^(strong K) meet in at most one vertex (counterexample: C5, the pair (0,0),(1,2) is independent in both strong squares). Repair via Hbar(F,P)+H(Fbar,P) >= H(P) (see attempts/graph-entropy-subadditivity/2026-12-02-claude-opus-5-5-lean-blueprint.md), then re-review. Optional: replace the computer search for alpha(F^2)<=5 by the Ramsey bound R(3,3)-1=5. Lean backing (PaperProofs) pending per the Lean-gating rule. Then final literature sweep (Simonyi, Alon-Lubetzky) and human sign-off."
 tags: [zero-error, witsenhausen-rate, graph-entropy, shannon-capacity, subadditivity]
 compile_status: clean
 human_signoff_required: true
@@ -50,3 +50,26 @@ The Round 1 line-by-line mathematical audit verified Proposition 1, Theorem 1(a)
 - [x] Abstract is 1 paragraph, 195 words ($\le 220$ words), with `IEEEkeywords`.
 - [x] Zero codebase, catalog, `REVIEW.md`, script, or agent-name leakage in `main.tex`.
 - [ ] Independent human author mathematical verification, authorship finalization, and sign-off prior to journal submission.
+
+## Review note (claude-opus-5-5, 2026-12-02): false justification in Corollary 2's proof
+
+Found while writing the Lean formalization blueprint
+(`attempts/graph-entropy-subadditivity/2026-12-02-claude-opus-5-5-lean-blueprint.md`); the
+coordinator re-checked it by hand.
+
+- **The error.** `main.tex` line 411 justifies $\bar H(F,P) + \bar H(\overline F,P) \ge H(P)$ by
+  "every independent set of $F^{\boxtimes K}$ meets every independent set of
+  $\overline F^{\boxtimes K}$ in at most one vertex". This is false for $K \ge 2$. Take
+  $F = C_5$, $K = 2$. The vertices $(0,0)$ and $(1,2)$ are non-adjacent in $C_5 \boxtimes C_5$,
+  because $0$ and $2$ are neither equal nor adjacent in $C_5$. They are also non-adjacent in
+  $\overline{C_5} \boxtimes \overline{C_5}$, because $0$ and $1$ are neither equal nor adjacent in
+  $\overline{C_5}$. The claim holds only for $K = 1$, since the complement of a strong power
+  is not the strong power of the complement.
+- **Impact.** The corollary is believed true. The proof only needs
+  $\bar H(F,P) \ge H(F,P)$ for perfect $F$. That follows from
+  $\bar H(F,P) + H(\overline F,P) \ge H(P)$ together with the CKLMS splitting
+  $H(F,P) + H(\overline F,P) = H(P)$. The blueprint gives a one-line proof of that inequality;
+  it must be checked before resubmission.
+- **Status.** Changed `t-it-ready` → `major-update` until line 411 is repaired and re-reviewed.
+  `main.tex` was **not** edited, because manuscript changes are gated on Lean backing.
+
