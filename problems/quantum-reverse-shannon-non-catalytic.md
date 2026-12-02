@@ -2,7 +2,7 @@
 id: quantum-reverse-shannon-non-catalytic
 title: Single-Letterization of Quantum Channel Entanglement Cost and Channel Simulation
 summary: How much entanglement per use is needed to simulate a noisy qubit channel when classical communication is free? This cost is defined over many uses; is it always given by a single-use formula? A 2026 preprint proves this for qubit channels with a pure output.
-status: open
+status: attempted
 category: quantum-info
 posed_by: Mario Berta, Fernando G. S. L. Brandão, Matthias Christandl, and Stephanie Wehner
 posed_year: 2013
