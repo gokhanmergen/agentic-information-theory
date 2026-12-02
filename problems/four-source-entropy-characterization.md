@@ -2,7 +2,7 @@
 id: four-source-entropy-characterization
 title: Four-Source Entropy Characterization Problem
 summary: Given a four-component discrete memoryless source, what normalized conditional entropy tuples can be achieved simultaneously by conditioning all four blocks on a single deterministic function of the first block? While the three-source case is solved, characterizing the four-source entropy region remains a central open problem in multi-user information theory.
-status: open
+status: attempted
 category: entropy-inequalities
 posed_by: János Körner and Katalin Marton; Imre Csiszár and János Körner
 posed_year: 1977
