@@ -1,7 +1,7 @@
 ---
 id: poisson-channel-discrete-capacity
 title: Optimal Support Size and Capacity of the Discrete-Time Poisson Channel
-summary: In the discrete-time Poisson channel, a model of photon-counting optical communication, the best input under peak amplitude A uses finitely many intensity levels. How fast does their number grow with A? Is it polynomially smaller than A? Known bounds lie between √A and A log² A.
+summary: In the discrete-time Poisson channel, a model of photon-counting optical communication, the best input under peak amplitude A uses finitely many intensity levels. How fast does their number grow with A? Is it polynomially smaller than A? An unreviewed proof raises the lower bound to order √(A log A) for fixed dark current. The upper bound is linear in A.
 status: attempted
 category: channel-capacity
 posed_by: Shlomo Shamai (Shitz); Amos Lapidoth and Stefan M. Moser; Mahdi Cheraghchi and João Ribeiro
@@ -34,7 +34,7 @@ where $C_{\mathrm{DTPC}}$ is the supremum of $I(X;Y)$ over finitely supported in
 
 The discrete-time Poisson channel is the fundamental mathematical model for direct-detection optical communication with photon counting (intensity modulation / pulse-amplitude modulation). Unlike the continuous-time Poisson channel — whose exact capacity under peak and average power constraints was solved in closed form by Kabanov (1978), Davis (1980), and Wyner (1988) — the **discrete-time** Poisson channel has no known closed-form capacity formula for any non-trivial $(A, \mu, \lambda_0)$ (nor under an average-power-only constraint $\mathbb{E}[X] \le \mu$).
 
-In 1990, Shamai adapted J. G. Smith's KKT/identity-theorem framework to prove that under a peak constraint $0 \le X \le A$, the optimal input distribution is discrete with finitely many mass points (and under an average-power-only constraint, discrete with countably infinitely many mass points accumulating only at $+\infty$, later sharpened by Cao–Hranilovic–Chen 2014). Determining both the exact capacity curve $C_{\mathrm{DTPC}}(\lambda_0, A, \mu)$ and the sharp growth rate of the optimal support size $|\mathrm{supp}(P_X^*)|$ — bridging the gap between the information-theoretic $\Omega(\sqrt{A})$ lower bound and the best known $O(A)$ oscillation-theoretic upper bounds — remains a flagship open problem in optical information theory.
+In 1990, Shamai adapted J. G. Smith's KKT/identity-theorem framework to prove that under a peak constraint $0 \le X \le A$, the optimal input distribution is discrete with finitely many mass points (and under an average-power-only constraint, discrete with countably infinitely many mass points accumulating only at $+\infty$, later sharpened by Cao–Hranilovic–Chen 2014). Determining both the exact capacity curve $C_{\mathrm{DTPC}}(\lambda_0, A, \mu)$ and the sharp growth rate of the optimal support size $|\mathrm{supp}(P_X^*)|$ — bridging the gap between the support lower bounds below and the best known $O(A)$ oscillation-theoretic upper bounds — remains a flagship open problem in optical information theory.
 
 ## What is known
 
@@ -43,6 +43,15 @@ In 1990, Shamai adapted J. G. Smith's KKT/identity-theorem framework to prove th
 - **Non-asymptotic duality upper bounds (Martinez, 2007; Lapidoth–Moser, 2009; Cheraghchi–Ribeiro, 2019):** Convex duality with tailored output test distributions (including modified digamma distributions in Cheraghchi–Ribeiro 2019) yields sharp non-asymptotic upper bounds across all regimes, though no closed-form capacity is known.
 - **Bounds on optimal support cardinality (Dytso–Barletta–Shamai, 2021; Barletta–Dytso–Shamai, 2024):** Dytso, Barletta and Shamai proved $N(A) = O(A \log^2 A)$ and $N(A) = \Omega(\sqrt{A})$ (the latter from $N \ge e^{C}$ and $C \approx \frac12 \log A$); Barletta, Dytso and Shamai (arXiv:2401.05045) sharpened the upper bound to $O(A)$ for $\lambda_0 = 0$, gave an explicit bound linear in $A$ for fixed $\lambda_0 > 0$, showed exactly two mass points when $A + \lambda_0 < e$, and report numerics suggesting $N(A) \approx A^{0.71}$, i.e. that neither bound is tight. The exact order is open.
 - **$N/\sqrt A\to\infty$ along square peaks at $\lambda_0=0$ (L. MacEachern, PR #13, merged 2026-11-29; `[sketch]`):** for $A=m^2$ and each fixed $B$, the optimal input eventually has more than $2Bm$ atoms. The Lean proof is archived on Zenodo and has not been replayed in this repository. If correct, it rules out the revised statement with any exponent $\beta\le1/2$ at zero dark current. See `attempts/poisson-channel-discrete-capacity/2026-11-27-leonard-maceachern.md`.
+
+- **Quantitative lower bound (2026-12-02, proof awaiting independent review).**
+  At every fixed dark current, the support size obeys
+  $\liminf_{A\to\infty}N(\lambda_0,A)/\sqrt{A\ln A}\ge 1/(\sqrt2\pi)$.
+  The same result applies to finite inputs within $O(A^{-1/2})$ nats
+  of capacity. The argument compares the output in square-root
+  coordinates with a wrapped Gaussian mixture. The question of a
+  polynomially sublinear upper bound remains open.
+  [Proof](https://github.com/gokhanmergen/information-theory-problems/tree/main/attempts/poisson-channel-discrete-capacity).
 
 ## References
 
