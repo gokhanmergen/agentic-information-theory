@@ -2,7 +2,7 @@
 id: multi-receiver-wiretap-channel
 title: Secrecy Capacity of the Multi-Receiver Discrete Memoryless Wiretap Channel
 summary: A transmitter sends a single confidential message over a noisy discrete memoryless broadcast channel to two legitimate receivers while keeping an eavesdropper ignorant of the message. Unlike the classical single-receiver wiretap channel, no single-letter or computable formula for the common secrecy capacity is known in general.
-status: open
+status: attempted
 category: security-privacy
 posed_by: Yeow-Khiang Chia and Abbas El Gamal
 posed_year: 2010

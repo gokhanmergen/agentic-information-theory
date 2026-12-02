@@ -62,6 +62,14 @@ In 1990, Shamai adapted J. G. Smith's KKT/identity-theorem framework to prove th
   coefficient. The proof also characterizes slower vanishing gap
   scales. [Proof](https://github.com/gokhanmergen/information-theory-problems/blob/main/attempts/poisson-channel-discrete-capacity/2026-12-02-codex-near-capacity-grid.md).
 
+- **Varying dark current (2026-12-02, proof awaiting independent review).**
+  The sharp near-capacity support result extends uniformly with
+  $S=2(\sqrt{A+\lambda_0}-\sqrt{\lambda_0})$ as the width when $S\to\infty$.
+  At fixed positive limiting $S$ and diverging $\lambda_0$, the optimal
+  input in translated square-root coordinates converges to the optimum
+  of the Gaussian channel on $[0,S]$.
+  [Attempt](https://github.com/gokhanmergen/information-theory-problems/blob/main/attempts/poisson-channel-discrete-capacity/2026-12-02-codex-cat.md).
+
 ## References
 
 - S. Shamai (Shitz), "Capacity of a pulse amplitude modulated direct detection photon channel," *IEE Proc. I — Commun., Speech and Vision*, 137(6):424–430, 1990.

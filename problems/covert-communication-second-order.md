@@ -2,7 +2,7 @@
 id: covert-communication-second-order
 title: Second-Order Asymptotics and Keyless Dispersion of Square-Root-Law Covert Communication
 summary: Covert communication hides transmissions from a watching warden; in n channel uses only about √n bits can be sent undetected (the square-root law). What is the exact next correction term, of order n^(1/4)? The formal question is a 2019 Tahmasbi–Bloch conjecture for one detection measure.
-status: open
+status: attempted
 category: security-privacy
 posed_by: Boulat A. Bash, Dennis Goeckel, and Don Towsley; Ligong Wang, Gregory W. Wornell, and Lizhong Zheng; Matthieu R. Bloch
 posed_year: 2013

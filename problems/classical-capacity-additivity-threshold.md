@@ -44,6 +44,7 @@ Despite substantial simplifications of Hastings's construction via random subspa
   - *Minimum output entropy.* Their Cor. 5.1 also yields additivity of $S_{\min}$ against any partner [sketch]. The hypothesis covers every qubit-output channel $\mathcal{M}_{d_1} \to \mathcal{M}_2$ whose complementary Kraus operator has rank $\le 1$ in some output basis [proved].
   - *Effect on the `Statement`.* A non-additive qubit-output pair must therefore avoid this class, entanglement breaking and unital qubit channels in **both** slots.
   - Details: `attempts/classical-capacity-additivity-threshold/2026-11-28-claude-opus-5-5-pure-output-additivity-survey.md`.
+- **Generalized amplitude damping (2026 preprint):** OpenAI's Corollary 1.2 claims additivity of minimum output entropy, Holevo information, and unassisted classical capacity for generalized amplitude damping at every damping and thermal occupation, with any finite-dimensional CPTP partner. The external formalization has a narrower scope than the full arbitrary-partner result. [Preprint and verification scope](https://wcook04.github.io/plectis-atlas/papers/Classical-capacity-and-entropy-inequalities-for-generalized-amplitude-damping-September-24-2026.html).
 - **Qubit and qutrit output channels remain open:** For general (non-unital) qubit-output channels ($d = 2$) and qutrit-output channels ($d = 3$), it is unknown whether $S_{\min}(\mathcal{N}_1 \otimes \mathcal{N}_2) = S_{\min}(\mathcal{N}_1) + S_{\min}(\mathcal{N}_2)$ always holds.
 
 ## Formal statement and certificate

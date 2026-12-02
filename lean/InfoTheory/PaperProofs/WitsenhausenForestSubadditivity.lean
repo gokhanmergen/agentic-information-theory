@@ -1,0 +1,254 @@
+import InfoTheory.PaperProofs.WitsenhausenForestSubadditivitySupport.Caterpillar
+import InfoTheory.PaperProofs.WitsenhausenForestSubadditivitySupport.Cluster
+import InfoTheory.PaperProofs.WitsenhausenForestSubadditivitySupport.Hyperforest
+
+/-!
+# Lean proofs for "Witsenhausen forest subadditivity" (`paper/witsenhausen-forest-subadditivity`)
+
+Kernel-checked proofs of the load-bearing finite and `H̄` statements of the manuscript, stated
+against the repository's frozen definitions `strongPower`, `indepNumber`, `IsIndepSet`
+(`Core/ZeroError.lean`) and `graphUnion`, `iidProb`, `coEntropyBlock`, `coEntropyLimsup`,
+`complementaryGraphEntropy` (`Problems/GraphEntropySubadditivity.lean`).
+
+| paper | Lean |
+|---|---|
+| Thm 1(a), any `s` (set form, eq. (block-fact)) | `theorem1a` |
+| Thm 1(a), pairwise form; `s = 2` with `graphUnion` | `theorem1a_pair`, `theorem1a_union` |
+| Thm 1(b), any `s` (set form; pairwise form) | `theorem1b`, `theorem1b_pair` |
+| Thm 1(c), eq. (euler-budget) | `theorem1c` |
+| Thm 3(a), `α(F) = 2` | `theorem3a_alpha` |
+| Thm 3(a), `α(F^{⊠2}) = 5` (upper bound by Ramsey, no computer search) | `theorem3a_alpha_sq` |
+| Thm 3(a), `α(F^{⊠3}) ≥ 13` | `theorem3a_alpha_cube_ge` |
+| (replaces Thm 3(a)'s clique search) `α(G) ≤ 2 → α(G^{⊠2}) ≤ 5` | `ramsey_alpha_sq_le_five` |
+| Thm 3, `H₀ = {x³ : x ≠ 0}` and `H₁ ∪ H₂ = 2H₀ ∪ 4H₀` | `theorem3_cubicResidues`, `theorem3_diffs` |
+| Cor 1, eq. (one-sided-hbar), `H̄(F ∪ G) ≤ H(F) + H̄(G)` | `corollary1_hbar` |
+| Cor 1, eq. (one-sided-hbar), `H̄(F ∪ G) ≤ H̄(F) + H(G)` | `corollary1_hbar'` |
+| Cor 1, colouring form `H̄(F ∪ G) ≤ log₂ m + H̄(G)` | `corollary1_hbar_coloring` |
+| `H̄(G, P) ≤ H(G, P)` (used in the proof of Cor 2) | `hbar_le_korner` |
+| Cor 2, instances `χ(F)θ(F) = |V|`, `P` uniform, `G` arbitrary | `corollary2_uniform_instance` |
+| Cor 2, cluster graphs `s·K_a` (instances of the frozen `Statement`) | `statement_instance_cluster`, `hbar_cluster_uniform` |
+| Cor 2, balanced complete multipartite graphs | `statement_instance_multipartite`, `hbar_multipartite_uniform` |
+| Cor 2 proof, parenthetical claim (**false**): counterexample `C₅`, `{(0,0),(1,2)}` | `corollary2_proof_claim_counterexample` |
+
+`H(F, P)` here is `kornerOpEntropy`, Körner's 1973 operational definition (typical-set colourings
+of co-normal powers `F^{∨t}`); its equality with the `min I(X;W)` formula is Körner's theorem,
+which the paper cites and which is not formalized. Corollary 2 is formalized only for the stated
+special family, by an argument that does not use the paper's (false) claim that independent sets
+of `F^{⊠K}` and `F̄^{⊠K}` meet in at most one vertex. In Theorem 1 the partitions `𝒫ⱼ` are the
+fibres of labellings `b j : Fin K → ι` and `𝓘(𝓗)` is `incGraph b`. Theorems 2, 3(b)(c), 4–6, Lemmas 1–2,
+Propositions 1–2 and Corollary 3 are not formalized; see the coverage report
+`attempts/graph-entropy-subadditivity/2026-12-02-claude-opus-5-5-paper-lean-coverage.md`.
+-/
+
+open scoped BigOperators
+open InfoTheory InfoTheory.Problems.GraphEntropySubadditivity
+
+namespace InfoTheory.PaperProofs.WitsenhausenForestSubadditivity
+
+/-! ## Theorem 1 (Berge-hyperforest characterization) -/
+
+/-- **Theorem 1(a)** (sufficiency, arbitrary `G₁, …, Gₛ`): if `𝓘(𝓗)` is acyclic, every
+block-factorized set `S({I_{j,B}})` with `I_{j,B} ∈ 𝓘(Gⱼ^{⊠|B|})` is independent in
+`(G₁ ∪ ⋯ ∪ Gₛ)^{⊠K}`. -/
+theorem theorem1a {V ι : Type*} {K s : ℕ} [DecidableEq ι] [Finite ι] (G : Fin s → SimpleGraph V)
+    (b : Fin s → Fin K → ι) (hacyc : (incGraph b).IsAcyclic)
+    (I : ∀ (j : Fin s) (i : ι), Finset (Fin (Fintype.card {k // b j k = i}) → V))
+    (hI : ∀ j i, IsIndepSet (strongPower (G j) _) (I j i)) :
+    ∀ u ∈ blockFactorized b I, ∀ v ∈ blockFactorized b I,
+      ¬ (strongPower (⨆ j, G j) K).Adj u v :=
+  hyperforest_sufficiency G b hacyc I hI
+
+/-- **Theorem 1(a)**, pairwise form: blockwise "equal or separated" pairs are non-adjacent. -/
+theorem theorem1a_pair {V ι : Type*} {K s : ℕ} [Finite ι] (G : Fin s → SimpleGraph V)
+    (b : Fin s → Fin K → ι) (hacyc : (incGraph b).IsAcyclic) (u v : Fin K → V)
+    (hblock : ∀ j i, (∃ k, b j k = i ∧ u k ≠ v k) →
+      ∃ k, b j k = i ∧ u k ≠ v k ∧ ¬ (G j).Adj (u k) (v k)) :
+    ¬ (strongPower (⨆ j, G j) K).Adj u v :=
+  hyperforest_pair G b hacyc u v hblock
+
+/-- **Theorem 1(a)** for `s = 2` (`𝓕`, `𝓖` given by labellings `bF`, `bG`), stated with the
+frozen `graphUnion F G`. -/
+theorem theorem1a_union {V ι : Type*} {K : ℕ} [Finite ι] (F G : SimpleGraph V)
+    (b : Fin 2 → Fin K → ι) (hacyc : (incGraph b).IsAcyclic) (u v : Fin K → V)
+    (hF : ∀ i, (∃ k, b 0 k = i ∧ u k ≠ v k) → ∃ k, b 0 k = i ∧ u k ≠ v k ∧ ¬ F.Adj (u k) (v k))
+    (hG : ∀ i, (∃ k, b 1 k = i ∧ u k ≠ v k) → ∃ k, b 1 k = i ∧ u k ≠ v k ∧ ¬ G.Adj (u k) (v k)) :
+    ¬ (strongPower (graphUnion F G) K).Adj u v := by
+  have h := hyperforest_pair ![F, G] b hacyc u v (fun j => by
+    fin_cases j
+    · exact hF
+    · exact hG)
+  have heq : (⨆ j, ![F, G] j) = graphUnion F G := by
+    rw [iSup_pair_eq_graphUnion]; ext x y; rfl
+  rwa [heq] at h
+
+/-- **Theorem 1(b)** (necessity, graphs with private edges). -/
+theorem theorem1b {V ι : Type*} {K s : ℕ} [DecidableEq ι] (G : Fin s → SimpleGraph V)
+    (b : Fin s → Fin K → ι)
+    (hpriv : ∀ j, ∃ x y, (G j).Adj x y ∧ ∀ ℓ, ℓ ≠ j → ¬ (G ℓ).Adj x y)
+    (h : ∀ I : ∀ (j : Fin s) (i : ι), Finset (Fin (Fintype.card {k // b j k = i}) → V),
+      (∀ j i, IsIndepSet (strongPower (G j) _) (I j i)) →
+      ∀ u ∈ blockFactorized b I, ∀ v ∈ blockFactorized b I,
+        ¬ (strongPower (⨆ j, G j) K).Adj u v) :
+    (incGraph b).IsAcyclic :=
+  hyperforest_necessity G b hpriv h
+
+/-- **Theorem 1(b)**, pairwise form. -/
+theorem theorem1b_pair {V ι : Type*} {K s : ℕ} (G : Fin s → SimpleGraph V)
+    (b : Fin s → Fin K → ι)
+    (hpriv : ∀ j, ∃ x y, (G j).Adj x y ∧ ∀ ℓ, ℓ ≠ j → ¬ (G ℓ).Adj x y)
+    (h : ∀ u v : Fin K → V, (∀ j i, (∃ k, b j k = i ∧ u k ≠ v k) →
+      ∃ k, b j k = i ∧ u k ≠ v k ∧ ¬ (G j).Adj (u k) (v k)) →
+      ¬ (strongPower (⨆ j, G j) K).Adj u v) :
+    (incGraph b).IsAcyclic :=
+  hyperforest_necessity_pair G b hpriv h
+
+/-- **Theorem 1(c)**, eq. (euler-budget), in the subtraction-free form
+`s·K + 1 ≤ K + ∑ⱼ |𝒫ⱼ|` (equivalently `∑ⱼ ∑_{B ∈ 𝒫ⱼ} (|B| - 1) ≤ K - 1`). -/
+theorem theorem1c {ι : Type*} {K s : ℕ} [DecidableEq ι] (b : Fin s → Fin K → ι)
+    (hacyc : (incGraph b).IsAcyclic) (hK : 0 < K) :
+    s * K + 1 ≤ K + ∑ j, (Finset.univ.image (b j)).card :=
+  euler_budget b hacyc hK
+
+/-! ## Theorem 3(a) -/
+
+/-- **Theorem 3**: `H₀ = {1, 5, 8, 12}` is the set of nonzero cubes in `ℤ₁₃`. -/
+theorem theorem3_cubicResidues :
+    cubicResidues = (Finset.univ.filter (· ≠ 0)).image (fun x : ZMod 13 => x ^ 3) :=
+  cubicResidues_eq
+
+/-- **Theorem 3**: the connection set of `F` is `H₁ ∪ H₂ = 2H₀ ∪ 4H₀ = {2,3,4,6,7,9,10,11}`. -/
+theorem theorem3_diffs : cubicFDiffs = {2, 3, 4, 6, 7, 9, 10, 11} := cubicFDiffs_eq
+
+/-- **Theorem 3(a)**: `α(F) = 2`. -/
+theorem theorem3a_alpha : indepNumber cubicF = 2 := indepNumber_cubicF
+
+/-- **Ramsey bound** used for Theorem 3(a): every graph with `α(G) ≤ 2` has `α(G^{⊠2}) ≤ 5`. -/
+theorem ramsey_alpha_sq_le_five {V : Type*} [Fintype V] (G : SimpleGraph V)
+    (h : indepNumber G ≤ 2) : indepNumber (strongPower G 2) ≤ 5 :=
+  indepNumber_strongPower_two_le_five_of_le_two G h
+
+/-- **Theorem 3(a)**: `α(F^{⊠2}) = 5`. -/
+theorem theorem3a_alpha_sq : indepNumber (strongPower cubicF 2) = 5 := indepNumber_cubicF_sq
+
+/-- **Theorem 3(a)**: `α(F^{⊠3}) ≥ 13`, witnessed by `L = {(c, 2c, 4c)}`. -/
+theorem theorem3a_alpha_cube_ge : 13 ≤ indepNumber (strongPower cubicF 3) :=
+  thirteen_le_indepNumber_cubicF_cube
+
+/-! ## Corollary 1, eq. (one-sided-hbar) -/
+
+/-- **Corollary 1, eq. (one-sided-hbar)**, first term: `H̄(F ∪ G, P) ≤ H(F, P) + H̄(G, P)`. -/
+theorem corollary1_hbar {V : Type*} [Fintype V] [Nonempty V] (F G : SimpleGraph V)
+    (P : ProbDist V) :
+    complementaryGraphEntropy (graphUnion F G) P ≤
+      kornerOpEntropy F P + complementaryGraphEntropy G P :=
+  coEntropy_union_le_kornerOp_add F G P
+
+/-- **Corollary 1, eq. (one-sided-hbar)**, second term: `H̄(F ∪ G, P) ≤ H̄(F, P) + H(G, P)`. -/
+theorem corollary1_hbar' {V : Type*} [Fintype V] [Nonempty V] (F G : SimpleGraph V)
+    (P : ProbDist V) :
+    complementaryGraphEntropy (graphUnion F G) P ≤
+      complementaryGraphEntropy F P + kornerOpEntropy G P :=
+  coEntropy_union_le_add_kornerOp F G P
+
+/-- **Corollary 1**, colouring form: `H̄(F ∪ G, P) ≤ log₂ m + H̄(G, P)` for a proper
+`m`-colouring of `F`. -/
+theorem corollary1_hbar_coloring {V : Type*} [Fintype V] [Nonempty V] (F G : SimpleGraph V)
+    (P : ProbDist V) {m : ℕ} (hm : 0 < m) (c : V → Fin m) (hc : ∀ x y, F.Adj x y → c x ≠ c y) :
+    complementaryGraphEntropy (graphUnion F G) P ≤ log2 m + complementaryGraphEntropy G P :=
+  coEntropy_union_le_log2_coloring_add F G P hm c hc
+
+/-- `H̄(G, P) ≤ H(G, P)`, operational forms. -/
+theorem hbar_le_korner {V : Type*} [Fintype V] [Nonempty V] (G : SimpleGraph V)
+    (P : ProbDist V) : complementaryGraphEntropy G P ≤ kornerOpEntropy G P :=
+  coEntropy_le_kornerOp G P
+
+/-! ## Corollary 2, certified special family -/
+
+/-- **Corollary 2, special family**: if `F` has a proper `m`-colouring and a cover by `s` cliques
+with `m·s ≤ |V|`, then `H̄(F, Unif) = log₂ m` and `H̄(F ∪ G, Unif) ≤ H̄(F, Unif) + H̄(G, Unif)`
+for every graph `G`. -/
+theorem corollary2_uniform_instance {V : Type*} [Fintype V] [Nonempty V] (F G : SimpleGraph V)
+    {m s : ℕ} (hm : 0 < m) (c : V → Fin m) (hc : ∀ x y, F.Adj x y → c x ≠ c y)
+    (q : V → Fin s) (hq : ∀ x y, x ≠ y → q x = q y → F.Adj x y)
+    (hcard : m * s ≤ Fintype.card V) :
+    complementaryGraphEntropy F ProbDist.uniform = log2 (m : ℝ) ∧
+    complementaryGraphEntropy (graphUnion F G) ProbDist.uniform ≤
+      complementaryGraphEntropy F ProbDist.uniform +
+        complementaryGraphEntropy G ProbDist.uniform :=
+  ⟨coEntropy_uniform_eq_of_coloring_cliqueCover F hm c hc q hq hcard,
+    coEntropy_union_le_of_coloring_cliqueCover F G hm c hc q hq hcard⟩
+
+/-- `H̄(s·K_a, Unif) = log₂ a`. -/
+theorem hbar_cluster_uniform {s a : ℕ} (hs : 0 < s) (ha : 0 < a) :
+    haveI : Nonempty (Fin (s * a)) := ⟨⟨0, Nat.mul_pos hs ha⟩⟩
+    complementaryGraphEntropy (clusterGraph s a) ProbDist.uniform = log2 a :=
+  coEntropy_clusterGraph_uniform hs ha
+
+/-- `H̄(K_{a,…,a}, Unif) = log₂ s` (`s` parts of size `a`). -/
+theorem hbar_multipartite_uniform {s a : ℕ} (hs : 0 < s) (ha : 0 < a) :
+    haveI : Nonempty (Fin (s * a)) := ⟨⟨0, Nat.mul_pos hs ha⟩⟩
+    complementaryGraphEntropy (multipartiteGraph s a) ProbDist.uniform = log2 s :=
+  coEntropy_multipartiteGraph_uniform hs ha
+
+/-- **Instances of the frozen `Statement`**: `F = s·K_a` on `Fin (s * a)`, `P` uniform,
+`G` arbitrary. -/
+theorem statement_instance_cluster {s a : ℕ} (hs : 0 < s) (ha : 0 < a)
+    (G : SimpleGraph (Fin (s * a))) :
+    haveI : Nonempty (Fin (s * a)) := ⟨⟨0, Nat.mul_pos hs ha⟩⟩
+    complementaryGraphEntropy (graphUnion (clusterGraph s a) G) ProbDist.uniform ≤
+      complementaryGraphEntropy (clusterGraph s a) ProbDist.uniform +
+        complementaryGraphEntropy G ProbDist.uniform :=
+  statement_clusterGraph_left hs ha G
+
+/-- **Instances of the frozen `Statement`**: `F = K_{a,…,a}` on `Fin (s * a)`, `P` uniform,
+`G` arbitrary. -/
+theorem statement_instance_multipartite {s a : ℕ} (hs : 0 < s) (ha : 0 < a)
+    (G : SimpleGraph (Fin (s * a))) :
+    haveI : Nonempty (Fin (s * a)) := ⟨⟨0, Nat.mul_pos hs ha⟩⟩
+    complementaryGraphEntropy (graphUnion (multipartiteGraph s a) G) ProbDist.uniform ≤
+      complementaryGraphEntropy (multipartiteGraph s a) ProbDist.uniform +
+        complementaryGraphEntropy G ProbDist.uniform :=
+  statement_multipartiteGraph_left hs ha G
+
+open InfoTheory.Known in
+/-- **The parenthetical claim in the proof of Corollary 2 is false.** It asserts that every
+independent set of `F^{⊠K}` meets every independent set of `F̄^{⊠K}` in at most one vertex.
+For `F = C₅`, `K = 2`, the two-element set `{(0,0), (1,2)}` is independent in both `C₅^{⊠2}` and
+`(C₅ᶜ)^{⊠2}`. (Corollary 2 itself is not refuted; only this justification.) -/
+theorem corollary2_proof_claim_counterexample :
+    IsIndepSet (strongPower (cycleGraph 5) 2) {![0, 0], ![1, 2]} ∧
+    IsIndepSet (strongPower (cycleGraph 5)ᶜ 2) {![0, 0], ![1, 2]} ∧
+    ({![0, 0], ![1, 2]} : Finset (Fin 2 → ZMod 5)).card = 2 := by
+  decide
+
+end InfoTheory.PaperProofs.WitsenhausenForestSubadditivity
+
+-- Fail the build if any headline result depends on a non-standard axiom.
+run_cmd do
+  for result in [
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.theorem1a,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.theorem1a_pair,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.theorem1a_union,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.theorem1b,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.theorem1b_pair,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.theorem1c,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.theorem3_cubicResidues,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.theorem3_diffs,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.theorem3a_alpha,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.ramsey_alpha_sq_le_five,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.theorem3a_alpha_sq,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.theorem3a_alpha_cube_ge,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.corollary1_hbar,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.corollary1_hbar',
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.corollary1_hbar_coloring,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.hbar_le_korner,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.corollary2_uniform_instance,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.hbar_cluster_uniform,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.hbar_multipartite_uniform,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.statement_instance_cluster,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.statement_instance_multipartite,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.corollary2_proof_claim_counterexample] do
+    let axioms ← Lean.collectAxioms result
+    let extra := axioms.filter fun ax => !#[``propext, ``Classical.choice, ``Quot.sound].contains ax
+    unless extra.isEmpty do
+      throwError "{result} depends on disallowed axioms: {extra}"

@@ -2,7 +2,7 @@
 id: private-vs-quantum-capacity-gap
 title: Zero-Quantum-Capacity Qubit Channels with Positive Private Capacity
 summary: Can a channel acting on a single qubit be useless for sending quantum information yet still able to send secret classical messages? Such channels exist in four or more dimensions, but for qubits there is neither an example nor an impossibility proof.
-status: open
+status: attempted
 category: quantum-info
 posed_by: Karol Horodecki, Michał Horodecki, Paweł Horodecki, and Jonathan Oppenheim
 posed_year: 2005

@@ -2,7 +2,7 @@
 id: shannon-capacity-computability
 title: Computability of the Shannon Capacity of Finite Graphs
 summary: The Shannon capacity of a graph, the zero-error rate of the associated channel, is defined as a limit over ever-longer blocks. Is there an algorithm that computes it to any desired precision for every finite graph? It can be approximated from below, but nobody knows.
-status: open
+status: attempted
 category: zero-error
 posed_by: Claude Shannon; Noga Alon, Eyal Lubetzky
 posed_year: 1956

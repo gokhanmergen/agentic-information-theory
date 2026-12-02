@@ -1,8 +1,8 @@
 ---
 id: secret-sharing-optimal-info-ratio
 title: Super-Linear Lower Bounds on the Optimal Information Ratio of Secret Sharing
-summary: Secret sharing splits a secret into shares for n people so that only authorized groups can recover it. How large must shares be in the worst case? Known schemes use exponentially large shares, yet no access structure is proved to need more than about n/log n.
-status: open
+summary: Secret sharing splits a secret into shares for n people so that only authorized groups can recover it. How large must shares be in the worst case? General constructions use exponentially large shares. A 2026 preprint gives a linear lower bound, and superlinear growth remains open.
+status: attempted
 category: security-privacy
 posed_by: László Csirmaz
 posed_year: 1997
@@ -32,17 +32,18 @@ $$
 
 Secret sharing was introduced by Shamir (1979) and Blakley (1979) for threshold access structures, where every share has the same size as the secret ($\sigma = 1$). Ito, Saito, and Nishizeki (1987) showed that *every* monotone access structure admits a perfect secret sharing scheme, but their construction uses shares of exponential size $O(2^n / \sqrt{n})$.
 
-A staggering exponential gap has persisted for nearly thirty years between the best general upper bounds ($2^{0.585 n}$) and the best known lower bounds ($\Omega(n / \log n)$). Even more remarkably, Csirmaz (1997) proved that **no argument relying solely on Shannon-type information inequalities** (polymatroid axioms) can ever prove a lower bound better than $n$ for *any* $n$-party access structure! Breaking the $\omega(n)$ barrier therefore requires genuinely non-Shannon information inequalities or fundamentally new combinatorial/algebraic techniques.
+The known general upper bounds are exponential in $n$. Williamson (2026, preprint) gives a linear lower bound, improving the earlier $\Omega(n/\log n)$ bound of Csirmaz (1997), who also proved that **no argument relying solely on Shannon-type information inequalities** (polymatroid axioms) can ever prove a lower bound better than $n$ for *any* $n$-party access structure! Breaking the $\omega(n)$ barrier therefore requires genuinely non-Shannon information inequalities or fundamentally new combinatorial/algebraic techniques.
 
 ## What is known
 
-- **Best known general lower bound:** Csirmaz (1997) constructed an explicit family of $n$-party monotone access structures with $\sigma(\Gamma) = \Omega(n / \log n)$ using Shannon inequalities, and simultaneously proved that the polymatroid relaxation of $\sigma(\Gamma)$ is always at most $n$ for every $n$-party access structure.
+- **General lower bound (2026 preprint):** For $n=3k$ and $k\ge3$, Williamson’s explicit matching-selector access structure satisfies $\sigma(\Gamma)\ge(k+1)/2=n/6+1/2$. Theorem 2 applies to unrestricted perfect schemes with a finite secret of positive entropy, exact reconstruction, and exact privacy, using only Shannon inequalities. The superlinear question remains open. [Williamson, Theorem 2 and Corollary 3](https://arxiv.org/html/2608.17047v1).
+- **Shannon ceiling:** Csirmaz (1997) gave the earlier $\Omega(n/\log n)$ lower bound and proved that the polymatroid relaxation is at most $n$ for every $n$-party structure.
 - **Role of non-Shannon inequalities:** Beimel and Orlov (2011) showed that all known non-Shannon information inequalities on 4 and 5 variables (including Zhang–Yeung 1998 and Dougherty–Freiling–Zeger) still cannot yield lower bounds exceeding $O(n)$ on general access structures.
 - **Best known general upper bounds:**
   - Classic CNF/DNF construction: $\sigma(\Gamma) \le 2^{n - o(n)}$ (Ito–Saito–Nishizeki 1987).
   - Liu and Vaikuntanathan (2018) achieved the first sub-$2^n$ upper bound for all monotone access structures: $\sigma(\Gamma) \le 2^{0.994 n + o(n)}$.
   - Applebaum, Beimel, Farràs, Nir, and Peter (2020) and Applebaum–Nir (2021) improved the general upper bound to $\sigma(\Gamma) \le 2^{0.585 n + o(n)}$ (and $2^{0.7576 n}$ for linear schemes).
-- **Restricted scheme classes:** For *linear* secret sharing schemes (monotone span programs), Babai–Gál–Wigderson (1999) and Pitassi–Robere (2018) proved super-polynomial / exponential lower bounds (e.g., $2^{\Omega(\sqrt{n})}$ or higher for specific classes), whereas for unrestricted (possibly nonlinear) information-theoretic secret sharing, **no lower bound exceeding $O(n / \log n)$ is known for any access structure** (Beimel 2011).
+- **Restricted scheme classes:** For *linear* secret sharing schemes (monotone span programs), Babai–Gál–Wigderson (1999) and Pitassi–Robere (2018) proved super-polynomial / exponential lower bounds (e.g., $2^{\Omega(\sqrt{n})}$ or higher for specific classes).
 
 ## References
 
@@ -61,8 +62,7 @@ A staggering exponential gap has persisted for nearly thirty years between the b
   with a finite common share alphabet `Fin k` (no generality is lost: pad the alphabets). The
   set is bounded below by `0`. If no scheme existed, the `sInf` would be the junk value `0`,
   which can only make `Statement` harder, but schemes always exist (Ito–Saito–Nishizeki).
-  `Statement` (`∀ C, ∃ n Γ, σ(Γ) > C n`) is exactly "super-linear". The best lower bound for
-  general schemes is still Csirmaz's `Ω(n / log n)`.
+  `Statement` (`∀ C, ∃ n Γ, σ(Γ) > C n`) asks for superlinear growth.
 - **Certificate** `lean/InfoTheory/Known/Certificates/SecretSharingOptimalInfoRatio.lean`:
   `exists_essential` (every access structure has an essential participant); `one_le_of_mem` /
   `one_le_of_scheme`, the Karnin–Greene–Hellman bound that every admissible ratio is `≥ 1`

@@ -2,7 +2,7 @@
 id: network-coding-zero-error-vs-vanishing-error
 title: Zero-Error versus Vanishing-Error Capacity of Network Coding (the Edge-Removal Problem)
 summary: When relay nodes may mix data from several independent sources, is every rate reachable with vanishing error probability also reachable with no decoding errors at all? This is known for single-source multicast, co-located sources and undirected networks, and open for directed acyclic networks. It is tied to the edge-removal problem.
-status: open
+status: attempted
 category: network-coding
 posed_by: Michael Langberg and Michelle Effros
 posed_year: 2011

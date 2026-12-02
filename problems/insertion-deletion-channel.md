@@ -53,6 +53,13 @@ Beyond determining exact capacity values, even the basic global **convexity** of
   - Khodaiemehr–Feng–Duman (arXiv:2609.24908, Sept. 2026): improved certified lower bounds from learned run-length inputs.
 - **The insertion edge $p_d = 0$.** Tegin–Duman (arXiv:2411.14771, v4 Dec 2025) determine the dominant terms of $C_{\mathrm{IDS}}(0, \alpha)$ as $\alpha \to 0$ for Gallager's insertion model, using the Kanoria–Montanari method. Convexity is not addressed.
 
+- **Uniform high-noise capacity order (2026-12-02, proof awaiting independent review).**
+  Writing $q=1-p_d-p_i$ and $\rho=1-p_d$, the capacity lies between
+  universal positive constant multiples of $q^2/\rho$ for $q>0$.
+  This gives quadratic vanishing near the zero-capacity edge away
+  from the deletion vertex and linear order when $p_i=O(q)$.
+  [Attempt](https://github.com/gokhanmergen/information-theory-problems/blob/main/attempts/insertion-deletion-channel/2026-12-02-codex-sync.md).
+
 ## References
 
 - R. G. Gallager, "Sequential decoding for binary channels with noise and synchronization errors," *MIT Lincoln Lab. Group Report*, 1961.

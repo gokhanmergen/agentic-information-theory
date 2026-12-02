@@ -2,7 +2,7 @@
 id: trace-reconstruction-average-case
 title: Sample Complexity of Average-Case Binary Trace Reconstruction
 summary: A random n-bit string is copied many times, each copy losing each bit independently with probability 1/2. How many copies are needed to recover the string? Is a polylogarithmic number (a fixed power of log n) enough? The known bounds leave a wide gap.
-status: open
+status: attempted
 category: coding-theory
 posed_by: Tugkan Batu, Sampath Kannan, Sanjeev Khanna, and Andrew McGregor
 posed_year: 2004

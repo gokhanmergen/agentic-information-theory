@@ -2,7 +2,7 @@
 id: deletion-channel-small-d-asymptotics
 title: Small-Deletion-Probability Asymptotic Expansion of the Binary Deletion Channel
 summary: When bits are silently deleted with small probability d, the capacity (maximum reliable data rate) of the deletion channel has been computed exactly up to second-order terms in d. Does the expansion continue as a convergent power series in d, with no logarithmic surprises at higher orders?
-status: open
+status: attempted
 category: channel-capacity
 posed_by: Yashodhan Kanoria and Andrea Montanari
 posed_year: 2013
@@ -37,6 +37,13 @@ Kanoria and Montanari (2013) achieved a landmark breakthrough by turning this in
 - **Provenance (checked 2026-11-28 against arXiv:1104.5546v1, Sec. 6).** Kanoria and Montanari pose exactly this question in their list of open problems: "Can the capacity be expanded as $C = 1 - d\log(1/d) - A_1 d + A_2 d^2 + A_3 d^3 + A_4 d^4 + \dots$ for small $d$? If yes, is this series convergent?", and add "We expect that the answer to both these questions is in the affirmative", with a heuristic based on decay of correlations in the optimal input. The Lean form ($C(d) - (1 - h(d))$ given by a convergent power series) is equivalent, because $(1-d)\log_2(1-d)$ is analytic at $0$. The same section states Conjecture 6.4: their renewal input $X^\dagger$ satisfies $I(X^\dagger) = C - \Theta(d^4)$.
 - **Related (insertion analogue).** Tegin and Duman (arXiv:2411.14771, v4 Dec 2025) carry the Kanoria–Montanari method over to two binary insertion channels, including Gallager's model (each bit replaced by two uniform bits with probability $\alpha$), and determine the capacity to first order in $\alpha$. They do not treat higher orders or analyticity.
 - **Literature search (2026-11-28):** no 2024–2026 work on the $d^3$ term, on $d^k\log d$ terms, or on convergence of the small-$d$ expansion was found.
+
+- **Finite-block perturbation (2026-12-02, proof awaiting independent review).**
+  The optimized finite-block excess after removing the block-length
+  entropy is analytic through $d=0$. Its optimal input has an explicit
+  first-order run-length tilt, which gives the finite-block cubic
+  coefficient. Passing this expansion to capacity requires uniform
+  error bounds on growing blocks. [Attempt](https://github.com/gokhanmergen/information-theory-problems/blob/main/attempts/deletion-channel-small-d-asymptotics/2026-12-02-codex-cat-sync.md).
 
 ## References
 

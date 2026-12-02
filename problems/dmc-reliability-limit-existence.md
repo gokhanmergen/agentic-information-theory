@@ -2,7 +2,7 @@
 id: dmc-reliability-limit-existence
 title: Existence of the Reliability Function Limit for Discrete Memoryless Channels
 summary: Below the critical rate of a discrete memoryless channel, the exact exponential rate at which optimal decoding error probability decays is unknown. Even more fundamentally, it is still open whether the limiting error exponent exists at all, or whether the liminf and limsup reliability functions could differ.
-status: open
+status: attempted
 category: channel-capacity
 posed_by: Claude E. Shannon, Robert G. Gallager, and Elwyn R. Berlekamp; Imre Csiszár and János Körner
 posed_year: 1967
@@ -76,6 +76,14 @@ exists."*
   either `bsc-reliability-function` or `dmc-zero-rate-error-exponent` with matching upper bounds
   would resolve special cases, whereas `dmc-reliability-limit-existence` asks strictly for limit
   existence across all strictly positive DMCs without requiring a closed-form formula).
+
+- **Sample-complexity reduction (2026-12-02, proof awaiting independent review):** For fixed
+  $\lambda>0$, let $N_\lambda(t)$ be the least length needed to transmit at least $t$ bits
+  with error at most $2^{-\lambda t}$. The lower and upper limits of $t/N_\lambda(t)$ are the
+  intersections of the respective reliability functions with $E=\lambda R$. Limit existence throughout
+  the positive-rate region is equivalent to convergence for all positive rational $\lambda$.
+  A puncturing argument also gives a necessary multiplicative gap in the near-optimal
+  blocklengths if the reliability limit fails. [Attempt](https://github.com/gokhanmergen/information-theory-problems/blob/main/attempts/dmc-reliability-limit-existence/2026-12-02-codex-sync-reliability.md).
 
 ## Notes on the formalization
 

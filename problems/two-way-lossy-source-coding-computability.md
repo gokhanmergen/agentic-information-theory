@@ -2,7 +2,7 @@
 id: two-way-lossy-source-coding-computability
 title: Computability of the Interactive Two-Way Lossy Source Coding Rate-Distortion Region
 summary: Two terminals observe correlated discrete memoryless sources and exchange messages back and forth over an unrestricted finite number of interactive rounds so each reconstructs the other's sequence within a distortion limit. While fixed-round regions are characterized, no computable characterization of the unlimited-round rate-distortion region is known.
-status: open
+status: attempted
 category: source-coding
 posed_by: Amiram H. Kaspi; Abbas El Gamal and Young-Han Kim
 posed_year: 1985

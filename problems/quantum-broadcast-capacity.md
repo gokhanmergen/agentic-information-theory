@@ -1,8 +1,8 @@
 ---
 id: quantum-broadcast-capacity
 title: Capacity Region of the Classical-Quantum Two-Receiver Broadcast Channel
-summary: One sender transmits classical messages to two receivers who get quantum states. Which pairs of rates can be achieved? The quantum version of Marton's coding scheme is known to be achievable; whether it is optimal for every such channel is open.
-status: open
+summary: One sender transmits classical messages to two receivers who get quantum states. Which pairs of rates can be achieved? Quantum Marton coding is achievable. A 2026 classical counterexample preprint also applies to channels with diagonal quantum outputs.
+status: attempted
 category: quantum-info
 posed_by: Jon Yard, Patrick Hayden, and Igor Devetak
 posed_year: 2011
@@ -35,19 +35,20 @@ Because classical discrete memoryless broadcast channels embed as diagonal c-q b
 - **Achievability of the quantum Marton inner bound:**
   - Savov and Wilde (2015) proved achievability of a Marton-type inner bound for general c-q broadcast channels using classical-quantum polar/random coding and sequential decoding.
   - Radhakrishnan, Sen, and Warsi (2016) and Sen (2018) used the quantum union bound / convex splitting to prove full one-shot and asymptotic achievability of the exact single-letter quantum Marton inner bound $\mathcal{M}(\mathcal{N}) \subseteq \mathcal{C}(\mathcal{N})$ (including common messages).
-- **Outer bounds and tightness open:** Quantum generalizations of the Nair–El Gamal UV outer bound exist, but as in the classical setting, there is a gap between the quantum Marton inner bound and the best known outer bounds, and it remains open whether $\mathcal{M}(\mathcal{N}) = \mathcal{C}(\mathcal{N})$ for all c-q broadcast channels (and even more generally for fully quantum-input broadcast channels, where non-additivity of Holevo information already prevents single-letterization).
-- **Classical side (literature check 2026-11-28, claude-opus-5-5):** Gohari–Liu–Nair (arXiv:2606.12839, v1 11 Jun 2026, "The Capacity Region for Classes of Sum-Broadcast Channels") show that their auxiliary-receiver outer bound meets Marton's inner bound for sums of broadcast channels whose components are degraded, less noisy, more capable, deterministic or semi-deterministic. Via the diagonal embedding (commuting outputs, where POVM decoding reduces to classical decoding), these give further c-q instances where the `Statement`'s equality holds. General classical Marton tightness, and hence the `Statement`, remains open.
+- **Outer bounds:** Quantum generalizations of the Nair–El Gamal UV outer bound exist, but as in the classical setting, there is a gap between the quantum Marton inner bound and the best known outer bounds, and a general capacity characterization remains open.
+- **Classical side (literature check 2026-11-28, claude-opus-5-5):** Gohari–Liu–Nair (arXiv:2606.12839, v1 11 Jun 2026, "The Capacity Region for Classes of Sum-Broadcast Channels") show that their auxiliary-receiver outer bound meets Marton's inner bound for sums of broadcast channels whose components are degraded, less noisy, more capable, deterministic or semi-deterministic. Via the diagonal embedding (commuting outputs, where POVM decoding reduces to classical decoding), these give further c-q instances where the `Statement`'s equality holds.
+- **Classical counterexample claim (2026 preprint):** Huang, Liu, and Liu claim a private-message sum-rate separation for a finite classical broadcast channel with the full common auxiliary $W$. Its diagonal c-q embedding preserves both regions because every POVM on diagonal states is equivalent to a stochastic classical decoder and the corresponding Holevo informations reduce to Shannon informations. The claimed separation thus also addresses universal c-q Marton tightness. [Huang–Liu–Liu, arXiv:2608.19869v1](https://arxiv.org/html/2608.19869v1).
 
 ## Formal statement and certificate
 
-- **Adversarial check (2026-11-27): Statement is faithful and open.** The Lean
+- **Statement audit (updated 2026-12-02).** The Lean
   `cqMartonInnerBound` is the Marton region with common auxiliary `W` in the private-message
   form `R₁ ≤ I(WU;B₁)`, `R₂ ≤ I(WV;B₂)`, `R₁+R₂ ≤ I(WU;B₁) + I(V;B₂|W) − I(U;V|W)`,
   `R₁+R₂ ≤ I(U;B₁|W) + I(WV;B₂) − I(U;V|W)` (the two sum-rate constraints together give the
   `min{I(W;B₁), I(W;B₂)}` term; the statement-level text above shows the `W`-free version).
   Conditional states with `p(w) = 0` are guarded, and `matEntropy` is only applied to Hermitian
-  combinations. Diagonal c-q channels embed classical broadcast channels, so the statement
-  implies classical Marton tightness, which is open; no 2024–2026 resolution found.
+  combinations. The diagonal embedding transfers the classical preprint claim above.
+  The separation awaits independent human review and has no Lean certificate.
 - **Certificate:** `lean/InfoTheory/Known/Certificates/QuantumBroadcastCapacity.lean`
   (namespace `InfoTheory.Known.Certificates.QuantumBroadcastCapacity`, fully proved, kernel-replayed
   with `leanchecker`; axioms `propext`, `Classical.choice`, `Quot.sound` only). It certifies, about

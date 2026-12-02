@@ -2,7 +2,7 @@
 id: locally-decodable-codes-3-query
 title: Optimal Blocklength of 3-Query Binary Locally Decodable Codes
 summary: A 3-query locally decodable code lets you recover any message bit from a corrupted codeword by reading just three positions. Must such codes be superpolynomially long? Known lower bounds are about k³ for k message bits, while the best constructions are far longer.
-status: open
+status: attempted
 category: coding-theory
 posed_by: Jonathan Katz and Luca Trevisan
 posed_year: 2000

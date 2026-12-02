@@ -2,7 +2,7 @@
 id: dna-storage-unordered-channel
 title: Capacity of the Shuffled Noisy-Draws DNA Storage Channel with Deletion Noise
 summary: In DNA storage, data is written on many short strands that are read back in random order, here with random deletions inside each strand. Is capacity just the deletion channel's capacity minus the cost of lost ordering? Known for noiseless and bit-flip noise, open for deletions.
-status: open
+status: attempted
 category: network-coding
 posed_by: Ilan Shomorony and Reinhard Heckel; Nir Weinberger and Neri Merhav
 posed_year: 2021

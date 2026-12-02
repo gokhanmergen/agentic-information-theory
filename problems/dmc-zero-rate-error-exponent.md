@@ -2,7 +2,7 @@
 id: dmc-zero-rate-error-exponent
 title: Tightness of the Expurgated and Random-Coding Exponents for Binary-Input DMCs
 summary: For channels with two input symbols, how fast can the error probability of the best codes fall with block length at low rates? The conjecture is that Gallager's classical random-coding and expurgated bounds are exact; they fail for larger input alphabets, but no binary-input counterexample is known.
-status: open
+status: attempted
 category: channel-capacity
 posed_by: Claude E. Shannon, Robert G. Gallager, and Elwyn R. Berlekamp; Marco Dalai
 posed_year: 1967
@@ -22,7 +22,7 @@ $$E(W, R) \;=\; \max\!\big(E_r(W, R),\; E_{\mathrm{ex}}(W, R)\big).$$
 
 In their classic 1967 papers, Shannon, Gallager, and Berlekamp (SGB) established the sphere-packing upper bound $E_{\mathrm{sp}}(W, R)$, the straight-line upper bound, and the exact zero-rate error exponent $E(W, 0^+) = E_{\mathrm{ex}}(W, 0^+)$ for every DMC with zero-error capacity $C_0(W) = 0$. For general DMCs at low positive rates $0 < R < R_{\mathrm{crit}}(W)$, a strict gap separates the random-coding/expurgated lower bound $\max(E_r(W, R), E_{\mathrm{ex}}(W, R))$ from the sphere-packing and straight-line upper bounds.
 
-SGB originally asked whether Gallager's expurgated bound (or its multi-letter version) is tight at low rates for general DMCs. For large input alphabets ($|\mathcal{X}| \ge 49$), Katsman, Tsfasman, and Vlăduţ (1984) disproved tightness via algebraic-geometric codes over $q$-ary symmetric channels, and Dalai and Polyanskiy (2018) gave elementary counterexamples to even the multi-letter expurgated bound on small-alphabet ($|\mathcal{X}| \in \{4, 5\}$) typewriter channels. For **binary-input DMCs** ($|\mathcal{X}| = 2$), however — including both symmetric and asymmetric binary-input channels — no counterexample is known and the exact low-rate reliability function between $0$ and $R_{\mathrm{crit}}(W)$ remains completely open.
+SGB originally asked whether Gallager's expurgated bound (or its multi-letter version) is tight at low rates for general DMCs. For large input alphabets ($|\mathcal{X}| \ge 49$), Katsman, Tsfasman, and Vlăduţ (1984) disproved tightness via algebraic-geometric codes over $q$-ary symmetric channels, and Dalai and Polyanskiy (2018) gave elementary counterexamples to even the multi-letter expurgated bound on small-alphabet ($|\mathcal{X}| \in \{4, 5\}$) typewriter channels. For **binary-input DMCs** ($|\mathcal{X}| = 2$), however — including both symmetric and asymmetric binary-input channels — no counterexample is known and the exact reliability function remains open at rates where the known bounds differ.
 
 ## What is known
 
@@ -33,10 +33,16 @@ SGB originally asked whether Gallager's expurgated bound (or its multi-letter ve
 - **Binary-input DMCs ($|\mathcal{X}| = 2$) at $0 < R < R_{\mathrm{crit}}(W)$:** Whether $E(W, R) = \max(E_r(W, R), E_{\mathrm{ex}}(W, R))$ holds for every binary-input DMC remains open.
 - **Audit notes (2026-11-28):**
   - *Scope mismatch.* The Lean `Statement` covers only **strictly positive** channels, `W.IsPositive`, which keeps $E$ and $E_{\mathrm{ex}}$ finite. The Z-channel, the BEC and binary erasure–error channels have zero transition probabilities and are **not** covered, although the text above names them. The Statement section of this file says "every binary-input DMC". The Lean restriction is the operative one.
-  - *Single- versus multi-letter.* Dalai–Polyanskiy describe the 1967 SGB conjecture as one about the (multi-letter) expurgated bound. For binary inputs the Bhattacharyya matrix $\begin{pmatrix}1&z\\z&1\end{pmatrix}$ is positive semidefinite, and for such channels the multi-letter expurgated exponent is known to equal the single-letter one (Jelinek 1968). So Gallager's single-letter $E_{\mathrm{ex}}$ in the Lean statement is the right object (`[sketch]`; Jelinek's paper was not re-read).
+  - *Single- versus multi-letter.* Dalai–Polyanskiy describe the 1967 SGB conjecture as one about the (multi-letter) expurgated bound. For binary inputs the Bhattacharyya matrix $\begin{pmatrix}1&z\\z&1\end{pmatrix}$ is positive semidefinite, and for such channels the multi-letter expurgated exponent is known to equal the single-letter one (Jelinek 1968). So Gallager's single-letter $E_{\mathrm{ex}}$ in the Lean statement is the right object (a direct binary-input proof is included in the attempt below).
   - *liminf.* The Lean `reliabilityFunction` is the liminf exponent (see the note in `bsc-reliability-function`).
   - *Name.* Despite the id, the question is not about rate zero: $E(W,0^+) = E_{\mathrm{ex}}(W,0^+)$ is the SGB theorem. The `Statement` concerns all $0<R<C$, and it contains the BSC conjecture (`bsc-reliability-function`) as the special case $W = \mathsf{BSC}(p)$.
 - **Related (2026):** Moeini, Dalai, and Guillén i Fàbregas (arXiv:2603.01736, v3 Nov. 2026) show that the expurgated exponent is not universally achievable, even at rate zero. This concerns universality, not tightness. The 2026 improvements of the binary MRRW bounds (see `gilbert-varshamov-binary`) feed into minimum-distance upper bounds for binary-input channels, but no exponent consequence has been worked out.
+
+- **Comparison at matched Bhattacharyya coefficient (2026-12-02, awaiting independent review).**
+  At rate $R$, both reliability branches of any strictly positive binary-input channel
+  differ from the corresponding branches of the BSC of the same coefficient by at most $R$.
+  The argument selects an equal-weight subcode to balance the two orientations of pairwise
+  differing coordinates. [Attempt](https://github.com/gokhanmergen/information-theory-problems/blob/main/attempts/dmc-zero-rate-error-exponent/2026-12-02-codex-cat-reliability.md).
 
 ## References
 

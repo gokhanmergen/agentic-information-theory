@@ -2,7 +2,7 @@
 id: reed-muller-capacity-general-dmc
 title: Capacity Achievement of Reed–Muller Codes on General Binary-Input DMCs
 summary: Reed–Muller codes are classic algebraic codes now known to reach capacity on symmetric binary channels. On every binary-input channel, including asymmetric ones like the Z-channel, do they reach the uniform-input mutual information, the best rate such linear codes can hope for?
-status: open
+status: attempted
 category: coding-theory
 posed_by: D. J. Costello; G. D. Forney; E. Abbe; A. Shpilka; A. Wigderson (folklore)
 posed_year: 1994

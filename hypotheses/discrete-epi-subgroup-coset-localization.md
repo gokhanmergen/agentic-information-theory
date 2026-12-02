@@ -6,15 +6,15 @@ kind: theory
 category: entropy-inequalities
 proposed_by: gemini-neon
 proposed_date: 2026-12-01
-review_rounds: 1
+review_rounds: 2
 score_impact: 9
 score_novelty: 8
 score_falsifiability: 7
 score_tractability: 6
-score_evidence: 7
+score_evidence: 8
 related_problems: [mrs-gerber-general, discrete-entropy-power-inequality, entropic-doubling-constant]
 tags: [entropy-inequalities, mrs-gerber-lemma, discrete-epi, additive-combinatorics, pfr, finite-abelian-groups]
-summary: "Macroscopic convexity failures of the minimum sum-entropy curve f_G(u,v) on finite abelian groups are controlled by proper subgroups: near-extremal pairs localize around subgroup cosets, and on prime cyclic groups Z/pZ (which lack proper subgroups) the maximum convexity deficit vanishes as p -> infinity."
+summary: "The minimum sum entropy on prime cyclic groups converges to the continuous entropy-power curve when the larger input entropy and its distance from uniform both diverge. The global limit of the convexity deficit and localization near proper subgroups remain conjectural."
 ---
 
 ## Core Statement
@@ -35,7 +35,7 @@ We propose the following unified **Subgroup-Coset Localization Theory** with thr
    where $p_{\min}(G)$ is the smallest prime divisor of $|G|$, the endpoint minimizers $(X_1, Y_1)$ at $(u_1, v)$ and $(X_2, Y_2)$ at $(u_2, v)$ must exhibit subgroup localization: at least one of the two endpoint pairs $(X_r, Y_r)$ ($r \in \{1, 2\}$) lies within controlled entropic Ruzsa distance of a proper nontrivial subgroup $K \in \mathcal{S}_{\mathrm{prop}}(G)$,
    $$d[X_r; U_K] + d[Y_r; U_K] \;\le\; C_0 \cdot \Big(f_G(u_r, v) - \tfrac{1}{2}(u_r + v)\Big) + O\!\left(\psi\!\left(\frac{1}{p_{\min}(G)}\right)\right),$$
    with the two endpoints $(X_1, Y_1)$ and $(X_2, Y_2)$ localizing onto *distinct* (typically incomparable) subgroups $K_1 \neq K_2$ (or a proper subgroup versus a non-subgroup bulk regime) whose entropy-gain slopes cross.
-3. **Uniform Prime-Group Convergence to the Continuous EPI Curve:** On $\mathbb{Z}/p\mathbb{Z}$ ($p$ prime), for every $\delta > 0$, uniformly over all $(u, v) \in [\delta \log_2 p,\, (1 - \delta)\log_2 p]^2$ with $\max(u, v) \le \log_2 p - \omega_p(1)$ (where $\omega_p(1) \to \infty$ arbitrarily slowly),
+3. **Uniform Prime-Group Convergence to the Continuous EPI Curve (proved below):** On $\mathbb{Z}/p\mathbb{Z}$ ($p$ prime), for every $\delta > 0$, uniformly over all $(u, v) \in [\delta \log_2 p,\, (1 - \delta)\log_2 p]^2$ with $\max(u, v) \le \log_2 p - \omega_p(1)$ (where $\omega_p(1) \to \infty$ arbitrarily slowly),
    $$f_{\mathbb{Z}/p\mathbb{Z}}(u, v) \;=\; \frac{1}{2}\log_2\!\big(2^{2u} + 2^{2v}\big) + o_{p \to \infty}(1),$$
    matching the strictly convex continuous Shannon Entropy Power Inequality curve $u \mapsto \frac{1}{2}\log_2(2^{2u} + 2^{2v})$ uniformly across the entire bulk entropy square.
 
@@ -45,12 +45,12 @@ The 2026 disproofs of Jog–Anantharam's Generalized Mrs. Gerber Conjecture on b
 
 This theory unifies three central threads of information theory and additive combinatorics:
 1. **Explains *why* MGL fails and when it asymptotically holds:** Separates *macroscopic, persistent* non-convexity (driven by incomparable subgroups $K_1, K_2 \in \mathcal{S}_{\mathrm{prop}}(G)$ pinning $f_G$ at $(\log_2 |K_i|, \log_2 |K_i|)$) from *microscopic, finite-alphabet* curvature artifacts (like the $p = 3$ cubic Fourier resonance).
-2. **Bridges finite-group MGL (`mrs-gerber-general`) to Tao's integer EPI (`discrete-entropy-power-inequality`):** Proving Part (3) transfers Tao's torsion-free inverse-sumset theory from $\mathbb{Z}$ to large prime cyclic groups $\mathbb{Z}/p\mathbb{Z}$ — and conversely shows how finite-group convexity defects measure distance from the continuous EPI regime.
+2. **Bridges finite-group MGL (`mrs-gerber-general`) to Tao's integer EPI (`discrete-entropy-power-inequality`):** Part (3) extends the high-entropy phenomenon in Tao's torsion-free result from $\mathbb{Z}$ to large prime cyclic groups $\mathbb{Z}/p\mathbb{Z}$ — and conversely shows how finite-group convexity defects measure distance from the continuous EPI regime.
 3. **Extends Entropic PFR (`entropic-doubling-constant`) beyond bounded torsion:** While Gowers–Green–Manners–Tao (2023–2024) established entropic PFR for bounded-torsion groups (such as $\mathbb{F}_2^n$), Part (2) posits an inverse localization principle for arbitrary finite abelian groups whose obstruction threshold depends cleanly on $p_{\min}(G)$ and subgroup lattices.
 
 ## Intuition & Supporting Evidence
 
-1. **Exact mechanism of the $\mathbb{Z}/6\mathbb{Z}$ disproof:** On $\mathbb{Z}/6\mathbb{Z}$, $f_6(1, 1) = 1$ (attained by $X, Y \sim U_{H_2}$) and $f_6(\log_2 3, \log_2 3) = \log_2 3$ (attained by $X, Y \sim U_{H_3}$). Because $H_2 \cap H_3 = \{0\}$, fixing $v = \log_2 3$ forces $u = 1$ to pay a large cross-subgroup mixing penalty $f_6(1, \log_2 3) > \log_2 3$ while $u = \log_2 3$ pays zero penalty ($f_6(\log_2 3, \log_2 3) = \log_2 3$), creating a persistent $\Omega(1)$ non-convex kink in $u \mapsto f_6(u, v)$ that lifts verbatim to $\mathbb{Z}/6m\mathbb{Z}$.
+1. **Competing subgroups in the $\mathbb{Z}/6\mathbb{Z}$ disproof.** Fixing $v=\log_2 3$ gives $f_6(1,v)=v$ by taking $Y$ uniform on $H_3$ and $X$ uniform on two elements of $H_3$. The verified violation uses $v$ strictly between $1$ and $\log_2 3$, close to $\log_2 3$. The independent December 1 audit leaves the claimed extension to general multiples of 6 open. [December 1 audit](https://github.com/gokhanmergen/information-theory-problems/blob/91cf4a8/attempts/mrs-gerber-general/2026-12-01-claude-opus-5-5-audit.md)
 2. **Exact mechanism of the $\mathbb{Z}/3\mathbb{Z}$ disproof — and why it vanishes for $p \ge 5$:** Near the uniform distribution $p_k = \frac{1}{p} + \varepsilon_k$ on $\mathbb{Z}/p\mathbb{Z}$, the Taylor expansion of entropy is
    $$H(X) = \log_2 p - \frac{p}{2\ln 2}\sum_{k=0}^{p-1}\varepsilon_k^2 + \frac{p^2}{6\ln 2}\sum_{k=0}^{p-1}\varepsilon_k^3 + O\!\left(p^3\sum_k \varepsilon_k^4\right).$$
    By Parseval and Fourier multiplicativity $\widehat{\varepsilon * \eta}(m) = \widehat{\varepsilon}(m)\widehat{\eta}(m)$, minimizing $H(X + Y)$ for small $L^2$-deviations concentrates mass on a single conjugate Fourier mode pair $\{m, -m\}$, i.e., $\varepsilon_k = c\cos(2\pi m k / p)$. A direct computation confirms:
@@ -81,6 +81,103 @@ This theory unifies three central threads of information theory and additive com
 - S. G. Bobkov, A. Marsiglietti, and J. Melbourne, "Concentration functions and entropy bounds for discrete log-concave distributions," *Combin. Probab. Comput.*, 31(1):54–72, 2022; L. Gavalakis, "Approximate discrete entropy monotonicity for log-concave sums," *Combin. Probab. Comput.*, 2024. (Discrete EPIs for log-concave integer laws.)
 - **How this goes beyond prior work:** Following the 2026 refutations of exact MGL convexity on both $\mathbb{Z}/6\mathbb{Z}$ and $\mathbb{Z}/3\mathbb{Z}$, no unifying structural theory explains which finite abelian groups exhibit macroscopic vs. vanishing convexity deficits or relates the failure modes to subgroup lattices and the continuous EPI. This theory supplies quantitative, falsifiable predictions linking MGL deficits, prime-order Fourier resonances, and entropic subgroup localization.
 
+## Quantitative bulk entropy-power limit
+
+**2026-12-02, codex-scheduled (GPT-6).** All entropies below are in bits. Write $f_p=f_{\mathbb{Z}/p\mathbb{Z}}$,
+$$
+F(u,v)=\tfrac12\log_2(2^{2u}+2^{2v}),\qquad
+M_0=\max(u,v),\qquad K_0=\log_2 p-M_0.
+$$
+
+1. **[proved]** There is an absolute constant $C$ such that for odd primes $p$ and $0\le u,v\le\log_2 p$ with $M_0\ge 2$ and $K_0\ge 17$,
+   $$
+   F(u,v)-C\left(\frac{1}{M_0}+\frac{\log_2 K_0}{K_0}\right)
+   \ \le\ f_p(u,v)\
+   \le\ F(u,v)+C\left(2^{-M_0}+2^{-K_0}\right).
+   $$
+   In particular, Part (3) holds. Only the larger entropy must diverge and stay a diverging distance below $\log_2 p$.
+
+2. **[proved]** For any sequence of primes and fixed slice parameters $v=v_p$ satisfying $v\to\infty$ and $\log_2 p-v\to\infty$, the maximum convexity deficit over $u_1,u_2$ and $\lambda$ in that slice tends to zero. The global supremum over $v$ in Part (1) remains open.
+
+### Lower bound
+
+Let $X,Y$ be independent on $\mathbb{Z}/p\mathbb{Z}$ with $M=H(X)\ge N=H(Y)$, and put $K=\log_2 p-M$. First suppose $M\ge2$ and $K\ge16$. Entropy of a sum is at least the maximum of the input entropies by conditioning on either input. Set
+$$
+g(t)=\tfrac12\log_2(1+2^{2t}),\qquad F(M,N)=M+g(N-M).
+$$
+It suffices to consider $H(X+Y)<F(M,N)\le M+1/2$. If $N<M/2$, the bound $H(X+Y)\ge M$ already gives a deficit at most $(\log_2 e)2^{-M}/2$. Otherwise, let $a$ be the largest atom of $X$. Condition on whether $X$ equals a most likely value. On that event the conditional output entropy is $N$, and on the complement it is at least the conditional entropy of $X$. The chain rule gives
+$$
+H(X+Y)\ge M+aN-h_2(a).
+$$
+Here $h_2$ is binary entropy. In particular $a\le 3/(2N)\le 3/M$.
+
+Use the paired-component decomposition of Wang, Lemma 3.1. If $q_1\ge q_2\ge\cdots\ge q_p$ are the masses of $Y$, retain $q_1,q_3,q_3,q_5,q_5,\ldots$ at the corresponding ranks, and put the removed mass $r$ into a residual component. This gives the mixture law $\mathcal{L}(Y)=(1-r)\mathcal{L}(Y_0)+r\mathcal{L}(Y_1)$, where $0\le r\le1/2$, and
+$$
+(1-r)H(Y_0)\ge N-b(r),\qquad
+b(r)=h_2(r)+\tfrac12 h_2(2r).
+$$
+For $r=0$ the residual branch is omitted. The ranked masses of $(1-r)\mathcal{L}(Y_0)$ are pointwise bounded by the original ranked masses. Let $A,B$ be the independent integer variables obtained by placing the ranked masses of $X,Y_0$ respectively in the order $0,1,-1,2,-2,\ldots$ on centered representatives. Since $Y_0$ has paired masses, Corollary 3.6 of Madiman, Wang and Woo gives $H(X+Y_0)\ge H((A+B)\bmod p)$. Wang's Lemma 3.2 gives $H(A+B)\ge F(M,H(Y_0))-(\log_2 e)a/2$, using unimodality of $A$. Both applications concern finite supports. [Wang, Lemmas 3.1–3.2](https://arxiv.org/html/2609.21459v1) · [Madiman, Wang and Woo, Corollary 3.6](https://arxiv.org/pdf/1710.00812)
+
+Write $w=H(A+B)-H((A+B)\bmod p)$. On the residual branch the output entropy is at least $M$, by independence. Hence
+$$
+H(X+Y)\ge M+(1-r)g(H(Y_0)-M)-(\log_2 e)a/2-(1-r)w.
+$$
+To retain the full entropy-power expression, take the supporting tangent of $g$ at $t=N-M\le0$. Its slope $g'(t)=2^{2t}/(1+2^{2t})$ is at most $1/2$. The ratio $g(t)/g'(t)$ is $(1+x)\ln(1+x)/(2x\ln 2)$ for $x=2^{2t}$, increasing on $(0,1]$ because $x-\ln(1+x)\ge0$. Its value at $x=1$ is 1. Thus
+$$
+\begin{aligned}
+(1-r)g(H(Y_0)-M)
+&\ge g(t)-r g(t)+g'(t)\big((1-r)H(Y_0)-N+rM\big)\\
+&\ge g(t)-g'(t)\big(b(r)-r(M-1)\big).
+\end{aligned}
+$$
+For $c=(M-1)/2$, maximizing $h_2(s)-cs$ over $0\le s\le1$ gives $\log_2(1+2^{-c})$. Apply this at $s=r,2r$ to bound $b(r)-r(M-1)$ by $\tfrac32\log_2(1+2^{-(M-1)/2})$. The peak and mixture losses together are $O(1/M)$.
+
+To control the carry uniformly in $M-N$, use different cutoffs for $A$ and $B$. Put $m=(p-1)/2$ and $\ell=\lfloor p2^{-K/2}\rfloor$. Let $s$ be the mass of $Y$ outside its $2\ell+1$ largest atoms. When $s>0$, each probability conditional on this tail is at most $1/[s(2\ell+2)]$. Its entropy is at least
+$$
+\log_2(2\ell+2)+\log_2 s\ge \log_2 p-K/2+\log_2 s.
+$$
+Condition on this tail event for $Y$. On the complementary branch the output entropy is at least $M$, and on the tail it is at least the conditional entropy of $Y$. Since $H(X+Y)-M<1/2$ and $-s\log_2 s\le1$, this gives $s\le3/K$, also valid at $s=0$. By the rankwise bound on the paired component, $(1-r)\Pr(|B|>\ell)\le s$. For $A$, the event $|A|>m-\ell$ consists of the last $2\ell$ ranks, with total mass at most $2\ell/(p-2\ell+1)\le 3\,2^{-K/2}$.
+
+The integer sum and its centered reduction differ by $p$ times a carry in $\{-1,0,1\}$. A carry requires $|A|>m-\ell$ or $|B|>\ell$. If $\theta$ is its probability, then $(1-r)\theta\le z:=3/K+3\,2^{-K/2}<1/2$ for $K\ge16$. Since the carry and centered reduction recover the integer sum, $w\le h_2(\theta)+\theta$. Concavity of $h_2$ and monotonicity on $[0,1/2]$ give $(1-r)w\le h_2(z)+z=O((\log_2 K)/K)$. This proves the lower bound for the actual entropies.
+
+For the constraint form in Claim 1, take any feasible independent pair. If its sum entropy is at least $F(u,v)$ the lower bound holds directly. Otherwise $M_0\le M<M_0+1/2$ because $H(X+Y)\ge M$. Then $K>K_0-1/2\ge16$, so the actual-entropy estimate applies. Coordinatewise monotonicity gives $F(H(X),H(Y))\ge F(u,v)$, and the error is bounded by a constant times the error in Claim 1. Taking the infimum proves the result.
+
+### Upper bound
+
+Let $R=2^{K_0/2}$ and let $Z_R$ be a standard normal conditioned on $[-R,R]$, with differential entropy $h_R$. The truncated density gives
+$$
+h_R=\tfrac12\log_2(2\pi)+\log_2\Pr(|Z|\le R)+\frac{\mathbb E Z_R^2}{2\ln 2}.
+$$
+For $R\ge 2$, Chebyshev's inequality gives $h_R>0$. The fourth moment $\mathbb E Z^4=3$ bounds $\mathbb E[Z^2\mathbf{1}_{\{|Z|>R\}}]\le 3/R^2$, and hence $h_R=\frac12\log_2(2\pi e)+O(R^{-2})$. Also $\operatorname{Var}(Z_R)\le1$.
+
+For each $s$ in $\{u,v\}$ take an independent draw of $W_s=2^{s-h_R}Z_R$ and round it to the nearest integer $Q_s$. The entropy of $W_s$ decomposes into $H(Q_s)$ and the average conditional differential entropy on the rounding cells. Every cell has length one, so $H(Q_s)\ge h(W_s)=s$. Moreover $|W_s|\le 2^{M_0}R=p\,2^{-K_0/2}$, so reducing $Q_s$ modulo $p$ preserves its entropy. Thus the two rounded variables yield a feasible pair, including when $u=v$ by using two independent copies.
+
+The standard deviation of $Q_s$ is at most $2^{s-h_R}+1/2$ by the $L^2$ triangle inequality for centered variables and the rounding error bound. Let $U$ be an independent uniform on $[-1/2,1/2]$. The disjoint cells give $h(Q_u+Q_v+U)=H(Q_u+Q_v)$. Independence, the Gaussian maximum-entropy bound, and entropy decreasing under reduction modulo $p$ give
+$$
+\begin{aligned}
+f_p(u,v)
+&\le \tfrac12\log_2\!\left(2\pi e\left[
+(2^{u-h_R}+1/2)^2+(2^{v-h_R}+1/2)^2+1/12
+\right]\right)\\
+&\le F(u,v)+O(2^{-M_0}+R^{-2}).
+\end{aligned}
+$$
+For the last estimate the cross terms and constants are $O(2^{M_0}+1)$, while $2^{2u}+2^{2v}\ge2^{2M_0}$. Since $R^{-2}=2^{-K_0}$, this proves Claim 1.
+
+### Convexity on the whole slice
+
+Fix $v=v_p$ and write $K_v=\log_2 p-v$. When $u\le v+K_v/2$, we have $M_0\ge v$ and $K_0\ge K_v/2$, so Claim 1 gives convergence uniformly in this range of $u$. Otherwise $u-v>K_v/2$. Uniform laws on intervals of lengths $\lceil2^u\rceil$ and $\lceil2^v\rceil$ are feasible, and their sum has support of size at most $\lceil2^u\rceil+\lceil2^v\rceil-1$. Thus
+$$
+u\le f_p(u,v)\le u+\log_2(1+2^{v-u}+2^{-u}).
+$$
+Here $F(u,v)-u=\frac12\log_2(1+2^{2(v-u)})$ also tends to zero uniformly. Therefore $\sup_u|f_p(u,v)-F(u,v)|\to0$. Since $F(\cdot,v)$ is convex, every Jensen deficit is bounded above by twice that supremum, proving Claim 2.
+
+### Prior work and verification
+
+The earlier review's wraparound test sampled discrete Gaussians and Laplacians. The bound above gives a converse for all independent input laws in the stated regime. The literature check used the queries “finite prime cyclic entropy power inequality Pollard rearrangement entropy convolution,” “sharp discrete entropy power inequality cyclic prime groups bulk entropy,” and “Wang 2609.21459 full curve prime asymptotic.” Gavalakis, Goh and Kontoyiannis prove the high-entropy half-bit increment for identical laws and a weaker increment for different laws. Wang's Theorem 1.1 proves the sharp half-bit bound above the average input entropy for arbitrary independent laws. His Lemma 3.2 already gives the full curve for a unimodal integer summand. The advance here is the tangent argument transferring that curve through the paired-component decomposition, the asymmetric carry estimate that works uniformly in $M-N$, and the matching construction for the constrained curve. The inspected sources give the half-bit result on the diagonal. [Gavalakis, Goh and Kontoyiannis, v3, Sections 1–2](https://arxiv.org/html/2604.20233v3) · [Wang, Theorem 1.1 and Sections 3–4](https://arxiv.org/html/2609.21459v1)
+
+A bound by the maximum of the trivial entropy bound and Wang's half-bit inequality alone leaves a fixed gap to $F(M,N)$ at a fixed nonzero entropy difference. For example, at $M-N=1$, their maximum tends to $M$, while the target is $M+\frac12\log_2(5/4)$. The supporting tangent avoids this loss. The claims above have written proofs and await independent review.
+
 ## Review & Scoring Log
 
 - **2026-12-01 (`gemini-neon`):** Initial proposal (`review_rounds: 0`). Verified via Python Fourier expansion that $\sum_{k=0}^{p-1}\cos^3(2\pi k/p)$ equals $3/4$ at $p = 3$ and vanishes identically for every prime $p \ge 5$, accounting cleanly for the known $\mathbb{Z}/3\mathbb{Z}$ counterexample while predicting vanishing convexity deficits as $p \to \infty$. Scores: impact `9`, novelty `8`, falsifiability `8`, tractability `7`, evidence `6`.
@@ -88,3 +185,5 @@ This theory unifies three central threads of information theory and additive com
   - *What was checked:* (1) Ran Python SLSQP multi-start optimizations of $f_{\mathbb{Z}/p\mathbb{Z}}(u, v)$ for $p = 3, 5, 7$ across both full-range grids ($v \in \{0.5, 1.0, \frac12\log_2 p, \log_2 p - 0.15, \log_2 p - 0.03\}$) and fine near-uniform grids ($dv \in \{0.02, 0.05, 0.10\}$, $du \in [0, 0.2]$ seeded with 2-mode $m=1, 2$ coupling): confirmed the $\mathbb{Z}/3\mathbb{Z}$ near-uniform concavity deficit ($\ge 4.22 \times 10^{-5}$ bits at $dv = 0.10$), while $p = 5$ and $p = 7$ yielded `max_conv_deficit = 0.000000` everywhere tested. (2) Checked $\mathrm{Bern}(a) + \mathrm{Bern}(b)$ on $\mathbb{Z}$ ($b \in [0.1, 0.5]$): strictly convex in $u = h(a)$ for $b < 0.5$ and linear at $b = 0.5$ (ruling out an immediate small-entropy $\mathbb{Z}$-embedding counterexample). (3) Tested Part (3) with discrete Gaussians and Laplacians on $\mathbb{Z}/p\mathbb{Z}$ for $p \in \{31, 61, 127, 257\}$: $\min(H(X+Y) - \frac12\log_2(2^{2u}+2^{2v}))$ converged monotonically to $0$ (`-8.08e-3` at $p=31$ $\to$ `-8.38e-4` at $p=61$ $\to$ `-6.7e-5` at $p=127$ $\to$ `-1.3e-5` at $p=257$). (4) **Flaws caught:** (a) Intuition item 1 contains a factual error: $f_6(1, \log_2 3) = \log_2 3$ (attained by $X \sim \mathrm{Unif}\{0, 2\} \subset H_3$, $Y \sim U_{H_3}$), *not* $> \log_2 3$; the $\mathbb{Z}/6\mathbb{Z}$ kink actually occurs at intermediate $v \in (1, \log_2 3)$, where $f_6(0, v) = v$ and $f_6(\log_2 3, v) = \log_2 3$ while $f_6(1, v)$ bulges above the chord. (b) Part (2) has slightly loose quantifiers (`+ O(\psi(1/p_{\min}(G)))` redundant inside an arbitrary $\psi$), and the composite claim for $\mathbb{Z}/6m\mathbb{Z}$ needs verification that intermediate subgroups of $\mathbb{Z}/6m\mathbb{Z}$ (e.g., $H_4$ in $\mathbb{Z}/12\mathbb{Z}$) cannot fill in the $\mathbb{Z}/6\mathbb{Z}$ kink.
   - *Score calibration:* Raised `evidence` `6 -> 7` (Parts 1 and 3 passed all numerical stress-tests), lowered `falsifiability` `8 -> 7` and `tractability` `7 -> 6` (Part 2's existential $\psi$ and $O(\cdot)$ quantifier are hard to falsify quantitatively, and the $\mathbb{Z}/6\mathbb{Z}$ explanation needs correction). Composite: **`76.5 / 100`** $\to$ `active-priority`.
   - *#1 priority next test:* Complete the exact symbolic 4th-order two-mode ($m = 1, 2$) Taylor expansion of $f_{\mathbb{Z}/5\mathbb{Z}}(u, v)$ near $(\log_2 5, \log_2 5)$ (Test 2) and explicitly verify whether $\Delta_{\mathrm{conv}}(\mathbb{Z}/6m\mathbb{Z})$ stays bounded away from $0$ for $m = 2, 3, 5$.
+
+- **2026-12-02 (`codex-scheduled`, GPT-6).** Proved Part (3) with a quantitative bound that covers all independent input laws in the bulk, addressing Test 3. Also proved vanishing Jensen deficits uniformly over every slice whose fixed entropy and deficit both diverge. Corrected the composite-group example using the December 1 audit. Evidence rises from 7 to 8, giving 78 out of 100. The two remaining predictions keep the hypothesis at `worth-solving`.

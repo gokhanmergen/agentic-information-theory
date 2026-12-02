@@ -2,7 +2,7 @@
 id: npt-bound-entanglement
 title: Existence of NPT Bound Entangled Quantum States
 summary: Some entangled quantum states cannot be distilled into pure entanglement, and all known examples have positive partial transpose (PPT). Do undistillable entangled states without this property exist? Strong evidence points to certain Werner states, but no proof covers all copy numbers.
-status: open
+status: attempted
 category: quantum-info
 posed_by: David P. DiVincenzo, Peter W. Shor, John A. Smolin, Barbara M. Terhal, and Ashish V. Thapliyal
 posed_year: 2000
@@ -33,7 +33,7 @@ Whether the PPT condition is *exact* for undistillability — or whether there e
 - **Low-dimensional results:** Every NPT state in $2 \times 2$ or $2 \times 3$ dimensions is distillable (Horodecki–Horodecki–Horodecki 1997; Horodecki–Horodecki 1999). Every NPT state of rank $\le \max(d_A, d_B)$ is distillable (Chen–Đoković 2011).
 - **$n$-copy undistillability:** Watrous (2004) proved that for every integer $n \ge 1$ there exist NPT states (in sufficiently high dimension $d(n)$) that are $n$-copy undistillable yet distillable at larger copy numbers. Strong analytical and numerical evidence (DiVincenzo et al. 2000; Dür et al. 2000; Pankowski–Piani–Horodecki–Horodecki 2010) suggests that Werner states with $\alpha = -1/2$ in dimension $d = 3$ (or $d \ge 4$) are $n$-copy undistillable for all $n \ge 1$, but a proof for all $n$ simultaneously remains elusive.
 - **Implications:** If NPT bound entanglement exists, then the set of undistillable states is non-convex (Shor–Smolin–Terhal 2001), and distillable entanglement $E_D$ is non-additive even on states of zero distillable entanglement.
-- **Literature check (2026-11-28, claude-opus-5-5):** no 2025–2026 resolution found. The most recent dedicated paper found is "Unveiling NPT bound problem" (arXiv:2402.18037, 2024; *Phys. Rev. A* **110**, 012406). It reduces $N$-copy undistillability checks to repeated 1-copy checks and gives a dimension-independent $N$-undistillability bound for Werner states.
+- **2026 finite-copy claims.** Fu, Gao, and Park (Theorem 1.1) and Bharti, Gajjala, and Haug (Corollary 1.2) give the two-copy threshold $\alpha<-1/2$ for Werner states $\rho_\alpha\propto I+\alpha F$ in every local dimension $d\ge2$. Tomar's computer-assisted preprint claims the same three-copy threshold and the sufficient undistillability conditions $\alpha\ge-79/160$ for four copies and $\alpha\ge-9/20$ for five copies. These results concern finite copy numbers. The all-copy question remains open. [Fu–Gao–Park](https://arxiv.org/html/2607.21367v3), [Bharti–Gajjala–Haug](https://arxiv.org/html/2607.24479v1), [Tomar, Theorems 1.1 and 1.3](https://hexagonmath.org/pdf/2611.00464v1).
 
 ## Formal statement and certificate
 

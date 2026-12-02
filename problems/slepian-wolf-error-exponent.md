@@ -2,7 +2,7 @@
 id: slepian-wolf-error-exponent
 title: Error Exponent of Slepian–Wolf Distributed Source Coding
 summary: Two encoders separately compress correlated memoryless sources for a joint decoder. While the Slepian-Wolf achievable rate region is completely known, determining the optimal exponential decay rate of the decoding error probability across all rate pairs below the alphabet logarithms remains open.
-status: open
+status: attempted
 category: source-coding
 posed_by: Robert G. Gallager; Imre Csiszár, János Körner, and Katalin Marton
 posed_year: 1976

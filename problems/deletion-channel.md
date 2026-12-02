@@ -51,6 +51,12 @@ computable one — or an exact answer at any interior $d$ would count as a solut
 - Mitzenmacher's 2009 survey remains the standard entry point; the gap between upper
   and lower bounds is still wide at moderate $d$ (e.g. at $d = 0.5$).
 
+- **Improved finite-block lower bound (2026-12-02, proof awaiting independent review).**
+  For every block length $n\ge2$, the usual block-length entropy penalty
+  can be reduced by $d(1-d)$ bits per block. For specified input laws,
+  a correction based on runs that cross a block boundary can give
+  a larger reduction. [Attempt](https://github.com/gokhanmergen/information-theory-problems/blob/main/attempts/deletion-channel/2026-12-02-codex-cat-sync.md).
+
 ## References
 
 - R. L. Dobrushin, "Shannon's theorems for channels with synchronization errors,"

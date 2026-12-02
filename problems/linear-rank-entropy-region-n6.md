@@ -2,7 +2,7 @@
 id: linear-rank-entropy-region-n6
 title: Polyhedrality and Characterization of the Six-Variable Linear Rank Cone
 summary: Linear rank inequalities are the linear inequalities always satisfied by the dimensions of sums of vector subspaces. For up to five subspaces, finitely many inequalities describe them all. For six subspaces, are finitely many enough? Over a billion sharp ones are already known.
-status: open
+status: attempted
 category: entropy-inequalities
 posed_by: Randall Dougherty, Chris Freiling, and Kenneth Zeger
 posed_year: 2009

@@ -1,8 +1,8 @@
 ---
 id: quantum-entropy-power-sharp
 title: The Bosonic Entropy Photon-Number Inequality (EPnI)
-summary: Mix two independent light modes on a beam splitter. Is the output's entropy, expressed as the photon number of a thermal state with equal entropy, at least the weighted average of the inputs'? A weaker version is proved; the conjecture is open for general non-Gaussian states.
-status: open
+summary: Mix two independent light modes on a beam splitter. Is the output's entropy, expressed as the photon number of a thermal state with equal entropy, at least the weighted average of the inputs'? A 2026 preprint gives a proof for finite-energy states, including non-Gaussian states, and reports an external Lean formalization.
+status: attempted
 category: quantum-info
 posed_by: Saikat Guha, Jeffrey H. Shapiro, and Baris I. Erkmen
 posed_year: 2008
@@ -22,18 +22,19 @@ $$N(\sigma_C) \;\ge\; \lambda\, N(\rho_A) + (1 - \lambda)\, N(\rho_B).$$
 
 ## Background
 
-The bosonic quantum entropy power inequality $2^{S(\sigma_C)} \ge \lambda 2^{S(\rho_A)} + (1-\lambda) 2^{S(\rho_B)}$ was proved by König–Smith (2014), De Palma–Mari–Giovannetti (2014), and extended to the conditional setting by De Palma–Trevisan (2018). However, the strictly stronger **Entropy Photon-Number Inequality (EPnI)**—which replaces the classical entropy power $2^S$ with the thermal photon number $g^{-1}(S)$ and is tight for thermal Gaussian states—remains open for general non-Gaussian states. Establishing the EPnI would resolve several central capacity region conjectures for bosonic Gaussian broadcast and wiretap channels.
+The bosonic quantum entropy power inequality $2^{S(\sigma_C)} \ge \lambda 2^{S(\rho_A)} + (1-\lambda) 2^{S(\rho_B)}$ was proved by König–Smith (2014), De Palma–Mari–Giovannetti (2014), and extended to the conditional setting by De Palma–Trevisan (2018). However, the strictly stronger **Entropy Photon-Number Inequality (EPnI)**—which replaces the classical entropy power $2^S$ with the thermal photon number $g^{-1}(S)$ and is tight for thermal Gaussian states—was the subject of a general finite-energy proof claim in September 2026. Establishing the EPnI would resolve several central capacity region conjectures for bosonic Gaussian broadcast and wiretap channels.
 
 ## What is known
 
 - **Weaker qEPI proved:** König–Smith (2014) and De Palma–Mari–Giovannetti (2014) proved the quantum EPI $e^{S(\sigma_C)} \ge \lambda e^{S(\rho_A)} + (1-\lambda) e^{S(\rho_B)}$, and De Palma–Trevisan (2018, Theorem 6) proved the conditional bosonic qEPI $e^{S(C\mid E)} \ge \lambda e^{S(A\mid E)} + (1-\lambda) e^{S(B\mid E)}$.
 - **Gaussian and passive states:** Equality holds for all thermal Gaussian states. De Palma–Mari–Giovannetti–Holevo (2015) proved the EPnI when one input is Gaussian and established strong partial results for Fock-diagonal (passive) states.
-- **General non-Gaussian states:** Open in full generality even for single-mode finite-Fock-cutoff states.
-- **Literature check (2026-11-28, claude-opus-5-5):** no 2025–2026 proof or counterexample of the EPnI found (arXiv searches for "entropy photon-number inequality"). The special case with one input in the vacuum is due to Das–Sharma–Muthukrishnan (arXiv:1107.2365, 2011).
+- **Finite-energy proof claim (2026 preprint):** OpenAI’s Theorem 1.1 gives the stated inequality for two independent finite-energy inputs, allowing correlations within each port for any finite number of modes. Every single-mode finite-cutoff state meets the energy assumption. The inequality has an external Lean formalization with infinite Fock-space state and beam-splitter definitions. The local finite-matrix proposition still needs a representation bridge to use that proof. [OpenAI preprint](https://github.com/openai/math/tree/main/preprints/The-entropy-photon-number-inequality-September-24-2026), [formalization scope](https://wcook04.github.io/plectis-atlas/statements/EntropyPhotonNumber.html).
+- **Finite-entropy extension claim (2026 preprint):** Shunia uses the finite-energy theorem and a common photon-number filter to remove the energy hypothesis for inputs of finite von Neumann entropy. [Shunia preprint](https://hexagonmath.org/2611.00882v1).
+- **Earlier vacuum-port result:** Das–Sharma–Muthukrishnan proved the inequality for several classes when one input is the vacuum. [arXiv:1107.2365](https://arxiv.org/abs/1107.2365).
 
 ## Formal statement and certificate
 
-Adversarial re-check (2026-11-27): the Lean `Statement` restricts to inputs below a Fock cutoff `M`. This is a special case of the EPnI, and the general case follows by approximation. The beam-splitter isometry has output cutoff `2M`, so it is exact, with no truncation error. The EPnI is still open in general. The certificate `InfoTheory.Known.Certificates.QuantumEntropyPowerSharp` proves:
+Adversarial re-check (2026-11-27): the Lean `Statement` restricts to inputs below a Fock cutoff `M`. This is a finite-energy special case of the EPnI. The beam-splitter isometry has output cutoff `2M`, so it is exact, with no truncation error. The cutoff bridge to the external proof is pending. The certificate `InfoTheory.Known.Certificates.QuantumEntropyPowerSharp` proves:
 - `bosonicG_zero`, `bosonicG_pos` and `log2_succ_le_bosonicG`;
 - `entropyPhotonNumber_zero` (`N(0) = 0`) and `entropyPhotonNumber_nonneg`;
 - the textbook beam-splitter amplitudes `bs_one_zero`, `bs_zero_one` and `bs_hom` (`⟨1,1|U|1,1⟩ = 2λ − 1`), including the Hong–Ou–Mandel dip `bs_hom_dip`;

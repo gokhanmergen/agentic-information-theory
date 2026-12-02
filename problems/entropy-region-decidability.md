@@ -2,7 +2,7 @@
 id: entropy-region-decidability
 title: Decidability of Membership in the Four-Variable Almost-Entropic Cone
 summary: Which lists of joint entropies can four random variables actually have? The set of achievable lists (after closure) cannot be described by finitely many linear inequalities. Is there at least an algorithm that decides, for any given rational list, whether it belongs to this set?
-status: open
+status: attempted
 category: entropy-inequalities
 posed_by: Terence H. Chan and Raymond W. Yeung; František Matúš
 posed_year: 2002

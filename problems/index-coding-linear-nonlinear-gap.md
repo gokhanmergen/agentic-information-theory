@@ -2,7 +2,7 @@
 id: index-coding-linear-nonlinear-gap
 title: Optimal Asymptotic Separation Between Linear and Nonlinear Index Coding Rates
 summary: In index coding, a sender broadcasts to n receivers that each already know some other receivers' messages. How much worse can the best linear code be than the best nonlinear one? Gaps growing like n^c for a small c are known; can the gap approach n?
-status: open
+status: attempted
 category: network-coding
 posed_by: Erez Lubetzky and Uri Stav; Anna Blasiak, Robert Kleinberg, and Eyal Lubetzky
 posed_year: 2009

@@ -1,8 +1,8 @@
 ---
 id: bsc-reliability-function
 title: Exact Reliability Function of the Binary Symmetric Channel Below the Critical Rate
-summary: For a channel that flips each bit with probability p, how fast can the error probability of the best codes fall with block length, at rates below the critical rate? The conjecture that classical random-coding bounds are exact has been open for nearly sixty years.
-status: open
+summary: For a channel that flips each bit with probability p, how fast can the error probability of the best codes fall with block length, at rates below the critical rate? The conjecture that classical random-coding and expurgated bounds are exact remains open at low rates.
+status: attempted
 category: channel-capacity
 posed_by: Claude E. Shannon, Robert G. Gallager, and Elwyn R. Berlekamp
 posed_year: 1967
@@ -24,7 +24,9 @@ $$E(\mathsf{BSC}(p), R) \;=\; \max\!\big(E_r(\mathsf{BSC}(p), R),\; E_{\mathrm{e
 
 For rates above the critical rate $R_{\mathrm{crit}}(p) = 1 - h\!\big(\frac{\sqrt{p}}{\sqrt{p} + \sqrt{1-p}}\big)$, the reliability function of the BSC is known exactly: Gallager's random-coding lower bound $E_r(R)$ matches the Shannon–Gallager–Berlekamp sphere-packing upper bound $E_{\mathrm{sp}}(R)$. In the zero-rate limit $R \to 0^+$, Shannon, Gallager, and Berlekamp (1967) likewise proved $E(0^+) = E_{\mathrm{ex}}(0^+) = -\frac{1}{2}\log_2(2\sqrt{p(1-p)})$.
 
-For **every** strictly intermediate rate $0 < R < R_{\mathrm{crit}}(p)$, however, the exact value of $E(\mathsf{BSC}(p), R)$ has remained unknown for nearly sixty years. On $(0, R_{\mathrm{crit}}(p))$, the best known lower bound is $\max(E_r(R), E_{\mathrm{ex}}(R))$ — where $E_{\mathrm{ex}}(R) = -\delta_{\mathrm{GV}}(R)\log_2(2\sqrt{p(1-p)})$ directly reflects the Gilbert–Varshamov minimum distance $\delta_{\mathrm{GV}}(R) = h^{-1}(1 - R)$ — while the best known upper bounds come from combining sphere-packing with minimum-distance / linear-programming (JPL) bounds (McEliece–Rodemich–Rumsey–Welch 1977; Litsyn 1999; Barg–McGregor 2005). Notably, disproving the conjecture at sufficiently small $R$ via a high-distance binary code family would resolve the Gilbert–Varshamov conjecture in the negative, whereas proving it would establish the asymptotic optimality of random/expurgated binary coding across all rates.
+Burnashev proved exactness of the random-coding exponent on a nonempty interval immediately below the critical rate for each crossover. At lower positive rates the exact exponent remains open. Gallager's lower bound is $\max(E_r(R), E_{\mathrm{ex}}(R))$. On the low-rate branch,
+$E_{\mathrm{ex}}(R)=-\delta_{\mathrm{GV}}(R)\log_2(2\sqrt{p(1-p)})$, where
+$\delta_{\mathrm{GV}}(R)=h_2^{-1}(1-R)$ on $[0,1/2]$. Conversely, low-rate upper bounds use sphere packing, minimum distance, and code spectra. A distance improvement over Gilbert–Varshamov at a fixed rate would improve the BSC lower bound there for sufficiently small crossovers.
 
 ## What is known
 
@@ -33,8 +35,17 @@ For **every** strictly intermediate rate $0 < R < R_{\mathrm{crit}}(p)$, however
 - **Lower bounds for $0 < R < R_{\mathrm{crit}}(p)$ (Gallager, 1965):** $E(R) \ge \max(E_r(R), E_{\mathrm{ex}}(R))$, where $E_{\mathrm{ex}}(R)$ dominates on $(0, R_{\mathrm{ex}}(p))$ and $E_r(R)$ dominates on $(R_{\mathrm{ex}}(p), R_{\mathrm{crit}}(p))$. No code sequence is known to beat this lower bound for any $p \in (0, 1/2)$ and $R \in (0, R_{\mathrm{crit}}(p))$.
 - **Upper bounds for $0 < R < R_{\mathrm{crit}}(p)$ (Shannon–Gallager–Berlekamp, 1967; McEliece–Omura, 1977; Litsyn, 1999; Barg–McGregor, 2005):** The straight-line bound of SGB, minimum-distance bounds via MRRW, and Litsyn's / Barg–McGregor's distance-distribution bounds strictly improve upon $E_{\mathrm{sp}}(R)$ below $R_{\mathrm{crit}}(p)$, yet a strict gap to $\max(E_r(R), E_{\mathrm{ex}}(R))$ persists at every $0 < R < R_{\mathrm{crit}}(p)$.
 - **Further upper-bound work:** Burnashev, "Code spectrum and reliability function: binary symmetric channel" (Probl. Inf. Transm. 42(4), 2006; arXiv:cs/0612032), improves the earlier upper bounds via the code spectrum. Somekh-Baruch (arXiv:2209.00968, 2022) gives a genie-list upper bound for general DMCs that is strictly tighter than the straight-line bound at some low rates.
-- **2026: new rate–distance upper bounds.** The MRRW bounds were improved for the first time since 1977 (all unrefereed): OpenAI "Ten Advances", Ch. 2 (Aug. 2026); Alrabiah–Guruswami (arXiv:2608.09347); Gay–Jeronimo–Liu (arXiv:2608.20287); see `gilbert-varshamov-binary`. None of these papers states an error-exponent consequence. Feeding a smaller maximal relative distance $\delta_{\max}(R)$ into the minimum-distance bound $E(R) \le -\delta_{\max}(R)\log_2(2\sqrt{p(1-p)})$, combined with the straight-line bound, tightens the low-rate upper bound in principle (`[heuristic]`). Whether this beats Litsyn or Barg–McGregor at any rate has not been checked. The gap to $\max(E_r, E_{\mathrm{ex}})$ remains.
+- **2026: new rate–distance upper bounds.** The MRRW bounds were improved for the first time since 1977 (all unrefereed): OpenAI "Ten Advances", Ch. 2 (Aug. 2026); Alrabiah–Guruswami (arXiv:2608.09347); Gay–Jeronimo–Liu (arXiv:2608.20287); see `gilbert-varshamov-binary`. None of these papers states an error-exponent consequence. Feeding a smaller maximal relative distance $\delta_{\max}(R)$ into the minimum-distance bound $E(R) \le -\delta_{\max}(R)\log_2(2\sqrt{p(1-p)})$, combined with the straight-line bound, tightens the minimum-distance converse. Whether this beats Litsyn or Barg–McGregor at any rate is open here. The gap to $\max(E_r, E_{\mathrm{ex}})$ remains.
 - **Contrast with large-$q$ channels:** For $q$-ary symmetric channels with $q \ge 49$, algebraic-geometric codes beat the $q$-ary Gilbert–Varshamov bound and strictly surpass $E_{\mathrm{ex}}(R)$ (Katsman–Tsfasman–Vlăduţ 1984), whereas for $q = 2$ (the BSC) no improvement over $\max(E_r, E_{\mathrm{ex}})$ is known.
+
+- **Exact subcritical interval (Burnashev, 2015).** For every $p\in(0,1/2)$, the reliability
+  equals the random-coding line on $[R_2(p),R_{\mathrm{crit}}(p)]$, with
+  $R_2(p)<R_{\mathrm{crit}}(p)$. See Theorem 1 and equations (13), (15), and (18).
+  [Primary source](https://arxiv.org/abs/1603.04564).
+- **Small-crossover distance reduction (2026-12-02, awaiting independent review).** Both
+  reliability branches, divided by $-\log_2(2\sqrt{p(1-p)})$, approach the corresponding
+  optimal binary minimum-distance branch at each fixed rate as $p\downarrow0$.
+  [Attempt](https://github.com/gokhanmergen/information-theory-problems/blob/main/attempts/bsc-reliability-function/2026-12-02-codex-cat-reliability.md).
 
 ## References
 

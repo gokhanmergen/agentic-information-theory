@@ -99,6 +99,13 @@ weakest form of this picture, has not been proved.
   if any, would most plausibly appear there at larger $A$. No interval-arithmetic certificate yet.
 - **Capacity bounds** (not needed here): McKellips (2004); Thangaraj–Kramer–Böcherer (2017).
 
+- **Scalar test for ternary optimality (2026-12-02, awaiting independent review).**
+  At every amplitude above the binary threshold, optimize the center mass on $\{-A,0,A\}$.
+  The resulting input achieves full capacity exactly when $i''(0)\le0$ for its KKT
+  information density. The proof counts zeros of a Gaussian convolution and covers
+  the case $i''(0)=0$. It also gives a direct proof of transversality at the binary
+  threshold. [Attempt](https://github.com/gokhanmergen/information-theory-problems/blob/main/attempts/amplitude-constrained-awgn-support/2026-12-02-codex-cat.md).
+
 ## Notes on the formalization (for expert review)
 
 - **Operational, not information-theoretic.** The Lean statement avoids differential entropy

@@ -2,7 +2,7 @@
 id: cerny-conjecture
 title: Shortest Reset Input Sequence for ISI Finite-State Channels (Černý Conjecture)
 summary: A channel whose hidden state is set by its recent inputs can often be forced into a known state by a suitable input sequence. Gallager asked how long that sequence must be. The conjectured worst case, (A − 1)² inputs for A states, is the Černý conjecture, open since 1964.
-status: open
+status: attempted
 category: channel-capacity
 posed_by: Ján Černý; Robert G. Gallager
 posed_year: 1964
@@ -32,6 +32,7 @@ The length of a shortest reset sequence is the synchronization overhead a transm
 
 - **Lower bound (Černý 1964).** The Černý automaton $C_A$ (one letter rotates the states cyclically, the other merges one state into its successor and fixes the rest) has $\mathrm{rt}(C_A) = (A-1)^2$, so the conjectured bound cannot be lowered. The cases $A = 3, 4$ are machine-checked here (see below).
 - **Exponential upper bounds.** The subset argument gives $\mathrm{rt}(f) \le 2^A - A - 1$ (Černý 1964). Gallager's Problem 4.26 asks for $2^A - A$.
+- **Exact compression profile of the Černý series (2026-12-02, proof awaiting independent review).** Worst-case shortest compression lengths for each subset size in the classical examples can be calculated exactly. Summing the separate maxima gives $A^2\ln A+O(A^2)$, even when only reachable subsets are considered. [Attempt](https://github.com/gokhanmergen/information-theory-problems/blob/main/attempts/cerny-conjecture/2026-12-02-codex-cat-finite.md).
 - **Cubic upper bounds.** $\mathrm{rt}(f) \le (A^3 - A)/6$ (Frankl 1982; Pin 1983), improved to about $0.1664\,A^3$ by Szykuła (STACS 2018) and to about $0.1654\,A^3$ by Shitov (2019). No subcubic bound is known.
 - **Special classes where $(A-1)^2$, or better, is proved:**
   - monotonic (orientable) automata (Eppstein 1990);

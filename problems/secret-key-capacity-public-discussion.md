@@ -1,8 +1,8 @@
 ---
 id: secret-key-capacity-public-discussion
 title: Single-Letter Characterization of Secret Key Capacity with Unlimited Public Discussion
-summary: Alice and Bob observe correlated random data that an eavesdropper partly sees, and may talk freely over a public channel. How fast can they generate a shared secret key? No computable formula is known; the Gohari–Anantharam upper bound might be exact.
-status: open
+summary: Alice and Bob observe correlated random data that an eavesdropper partly sees, and may talk freely over a public channel. How fast can they generate a shared secret key? No general computable formula is known. A counterexample to the entropy-penalty equality is recorded as an unverified mathematical claim.
+status: attempted
 category: security-privacy
 posed_by: Ueli M. Maurer; Rudolf Ahlswede and Imre Csiszár
 posed_year: 1993
@@ -17,7 +17,7 @@ Alice, Bob, and Eve observe $n$ i.i.d. draws $(X^n, Y^n, Z^n)$ from a discrete m
 
 **Determine a single-letter (computable) characterization of $S(X; Y \mathbin{\|} Z)$ for a general discrete memoryless source $P_{XYZ}$.**
 
-In particular, the accompanying Lean statement formalizes whether the strongest general single-letter upper bound — the Gohari–Anantharam (2010) sharpening of Renner–Wolf's reduced intrinsic information,
+In particular, the accompanying Lean statement asks whether the Gohari–Anantharam (2010) entropy-penalty upper bound, a sharpening of Renner–Wolf's reduced intrinsic information,
 $$
 U_{\mathrm{GA}}(X; Y \mathbin{\|} Z) := \inf_{P_{U \mid XYZ}} \big[ I(X; Y \downarrow Z U) + I(U; X, Y \mid Z) \big],
 $$
@@ -39,8 +39,9 @@ Despite more than thirty years of intensive work, no single-letter characterizat
 - **General upper bounds:**
   - **Intrinsic information** (Maurer–Wolf 1999): $S(X; Y \mathbin{\|} Z) \le I(X; Y \downarrow Z) := \inf_{P_{\bar{Z}|Z}} I(X; Y \mid \bar{Z})$, shown strictly loose in general by Renner and Wolf (2003).
   - **Reduced intrinsic information** (Renner–Wolf 2003): $S(X; Y \mathbin{\|} Z) \le I(X; Y \downarrow\downarrow Z) := \inf_{P_{U|XYZ}} [I(X; Y \downarrow ZU) + H(U)]$, classical analogue of squashed entanglement.
-  - **Gohari–Anantharam upper bound** (2010): $S(X; Y \mathbin{\|} Z) \le \inf_{P_{U|XYZ}} [I(X; Y \downarrow ZU) + I(U; X, Y \mid Z)]$, which sharpens $I(X; Y \downarrow\downarrow Z)$ and remains tight on all known evaluated classes; whether it equals $S(X; Y \mathbin{\|} Z)$ in general is open.
-  - **Related 2026 development.** Pauwels–Gisin–Renner (arXiv:2607.25838v2, unrefereed) use a comparison theorem of Gohari–Günlü–Kramer. If $P_{Z|XY}$ is less noisy than $P_{J|XY}$, then $S(X;Y\|Z) \le S(X;Y\|J)$. This yields a new upper bound: the infimum of $I(X;Y|J)$ over all $J$ that $Z$ dominates in the less-noisy order. PGR state that it lies between the Gohari–Anantharam bound and $I(X;Y\downarrow Z)$. Their bound-information source has $S = 0 < I(X;Y\downarrow Z)$, and the new bound vanishes there. So, by PGR's ordering, it is *not* a counterexample to the Lean `Statement` ($U_{\mathrm{GA}} = S$). See `intrinsic-vs-secret-key-gap`.
+  - **Gohari–Anantharam upper bound** (2010): $S(X; Y \mathbin{\|} Z) \le \inf_{P_{U|XYZ}} [I(X; Y \downarrow ZU) + I(U; X, Y \mid Z)]$, which sharpens $I(X;Y\downarrow\downarrow Z)$.
+  - **Counterexample to the entropy-penalty equality (unverified local disproof claim).** The bound displayed here equals $\inf_J[I(X;Y\mid J)+I(XY;J\mid Z)]$ by conditional data processing. Ribeiro’s Theorem 4.19 gives that this quantity is zero exactly when intrinsic information is zero on finite alphabets. The Pauwels–Gisin–Renner source therefore has zero key rate and a strictly positive bound. The companion entry has a kernel-checked proof of zero rate and positive intrinsic information. The attempt gives a positive gap of at least $2^{-40}$ bits for the exact expression here. [Ribeiro thesis](https://jmlribeiro.github.io/msc-thesis-eth.pdf), [Pauwels–Gisin–Renner](https://arxiv.org/html/2607.25838v2), [attempt](https://github.com/gokhanmergen/information-theory-problems/blob/main/attempts/secret-key-capacity-public-discussion/2026-12-02-codex-open-quantum.md).
+  - **Stronger bound.** Gohari–Anantharam also give an upper bound with the one-way secret-key rate $S_{\to}(XY;J\|Z)$ in place of $I(XY;J\mid Z)$. The one-way penalty vanishes when $Z$ dominates $J$ in the less-noisy order. This distinction accounts for the comparison in the Pauwels–Gisin–Renner outlook. The general single-letter characterization remains open.
 
 ## References
 
