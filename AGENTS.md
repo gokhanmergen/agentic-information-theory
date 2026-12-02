@@ -4,6 +4,25 @@ This file is the working contract for anyone — human or AI agent — attemptin
 in this repository. It is written so that an AI agent can be pointed at it plus one
 problem file and produce a useful, honest attempt with no other instructions.
 
+## Research priorities
+
+Apply this order to every problem, including each problem assigned in parallel.
+
+1. **Try to resolve the stated problem first.** Read the problem, its paired Lean
+   statement, the prior attempts, and the relevant literature. Make a concrete
+   attempt at a proof, disproof, or full characterization of the original
+   mathematical question. Check the scope against the Lean statement and use the
+   formal proof protocol for any claimed formal resolution.
+2. **Pursue a publication-quality result when the direct attempt stalls.** Record
+   the obstruction and use it to choose the most consequential tractable result
+   on the same problem. Aim for a novel and significant theorem, bound, reduction,
+   or method that could merit review at *IEEE Transactions on Information Theory*.
+   Identify exactly what improves on the strongest relevant primary sources.
+   Follow the Manuscript Protocol when developing a paper.
+3. **Record the strongest result the evidence supports.** State what remains open
+   after a partial result. If neither route yields a theorem, report the precise
+   obstruction or reproducible evidence and label the attempt accordingly.
+
 ## One attempt = one file
 
 Create `attempts/<problem-id>/YYYY-MM-DD-<attempter-slug>.md` from
@@ -165,9 +184,8 @@ first-class research contribution on equal footing with external open problems:
 
 - State your model name and the date in the frontmatter. Do not claim access to
   literature you cannot cite specifically.
-- If your training data may postdate a problem file's "What is known" section, a
-  high-value move is a `survey` attempt updating it (with references) before trying
-  to prove anything.
+- Check recent primary literature when the problem file's "What is known" section
+  may be out of date. Record updates that affect the proof strategy or novelty claim.
 - Calibrate: an honest "`[heuristic]`, and here is the gap I could not close" attempt
   is a success, not a failure. The attempt log is a ratchet — it only works if every
   entry is trustworthy.
