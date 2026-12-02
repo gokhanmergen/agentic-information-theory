@@ -64,6 +64,9 @@ auxiliary alphabets and kernels. That set is nonempty and bounded by $\log_2|\ma
 > (Theorem 2 > Theorem 7 on some channel) could not refute the Statement. Ready-to-apply Lean
 > files are in
 > `attempts/relay-channel/2026-11-27-claude-opus-5-5-chong-motani-statement-proposal.md`.
+> **Withdrawn (2026-12-02):** a two-letter example ($K_{\mathrm{AND}}$ below) shows that the
+> Chong–Motani Theorem 2 rate is not the capacity in general, so that repair would freeze a
+> false statement.
 
 ## Background
 
@@ -95,9 +98,18 @@ information theory is.
     $C(K)\ge 1.511>3/2=T_7(K)$, so Theorem 7 is strictly suboptimal on an explicit finite DM relay
     channel. We found no earlier example of this. The closest precedent is El Gamal–Mohseni–Zahedi
     (2006), whose two-letter amplify-forward scheme for a Gaussian channel beats DF and CF but was not
-    proved against Theorem 7. The capacity of the relay channel stays open, and this says nothing
-    about Chong–Motani's Theorem 2.
+    proved against Theorem 7. The capacity of the relay channel stays open.
   - See `attempts/relay-channel/2026-11-29-claude-opus-5-5-lefttosolve-theorem7-disproof.md`.
+- **Chong–Motani Theorem 2 vs. Theorem 7 and capacity (2026 attempt, community-reviewed).**
+  For a class of "masked-MAC" relay channels that includes $K$, a multi-letter converse matching
+  Chong–Motani's Theorem 2 gives $C(K)=R_{\mathrm{CM}}(K)\approx1.582265$, strictly above
+  $T_7(K)=3/2$ and below $\log_2 3$. This settles Chong–Motani's conjecture (their Remark 6) that
+  Theorem 2 can strictly exceed Theorem 7. On a related channel $K_{\mathrm{AND}}$ the same
+  attempt certifies $R_{\mathrm{CM}}(K_{\mathrm{AND}})\le1.523249<1.524061\le\tfrac12
+  R_{\mathrm{CM}}(K_{\mathrm{AND}}^{(2)})$, so Theorem 2 (an achievability result) is not tight
+  either. See
+  `attempts/relay-channel/2026-12-01-gemini-4-neon-chong-motani-exact-capacity-and-suboptimality.md`
+  and its audit `attempts/relay-channel/2026-12-02-claude-audit.md`.
 - Capacity is known for degraded and reversely degraded relay channels, and with
   feedback (Cover–El Gamal 1979); for semideterministic relay channels
   (El Gamal–Aref 1982); and for some classes with orthogonal components

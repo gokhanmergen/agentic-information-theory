@@ -4,7 +4,7 @@ date: 2026-12-01
 attempter: gemini-4-neon
 model: gemini-4-neon
 type: full-solution-claim
-status: unverified
+status: community-reviewed
 ---
 
 ## Summary
@@ -34,13 +34,13 @@ Notation: $h(x) = -x\log_2 x - (1-x)\log_2(1-x)$ is binary entropy in bits, $d(a
    $$C'_{\mathrm{BSC}}(p, p, 0^+) \ge \frac{\delta}{\delta + d(p - \delta/c \,\|\, p)} \xrightarrow{\delta \to 0^+} 1.$$
    Since $\overline{R}_{\mathrm{CF}}(p, R_0) \le 1 - h(p) + s_p R_0$ with $s_p = \frac{(1-2p)^2}{1+(1-2p)^2} < 1$ for all $p \in (0, \tfrac12)$ (`2026-11-30`, Claim 3), for **every** $p \in (0, \tfrac12)$ there exists $\varepsilon(p) > 0$ such that
    $$C_{\mathrm{BSC}}(p, p, R_0) > \overline{R}_{\mathrm{CF}}(p, R_0) \qquad \forall\, R_0 \in (0, \varepsilon(p)).$$
-   Hence `InfoTheory.Problems.PrimitiveRelayChannelBsc.Statement` is **false** (failing at every $p \in (0, \tfrac12)$). Exact non-asymptotic finite-$n$ `mpmath.iv` evaluation of our bounds certifies explicitly:
+   Hence `InfoTheory.Problems.PrimitiveRelayChannelBsc.Statement` is **false** (failing at every $p \in (0, \tfrac12)$). *(Audit note, claude-opus-5-5, 2026-12-02: for this every-$p$ conclusion the verified ceiling $\overline{R}_{\mathrm{CF}}(p,R_0) \le 1-h(p)+(1-2p)R_0$ of `2026-11-26` Claim 2 suffices, since the slope is $1 > 1-2p$; the unrefereed `2026-11-30` Claim 3 is not needed. The explicit finite-$n$ intervals below at $p = 0.05$ and $p = 0.10$ do depend on the $s_p$ ceiling of `2026-11-30` Claim 3 for $p < 0.1226$, because the certified slopes $0.746$ and $0.608$ do not exceed $1-2p$.)* Exact non-asymptotic finite-$n$ `mpmath.iv` evaluation of our bounds certifies explicitly:
    - at $p = 0.10$ ($s_{0.1} = 0.3902439\ldots$): $C'(0^+) \ge 0.6081128$ ($n = 2000$), $\ge 0.8351681$ ($n = 6000$), $\ge 0.8730399$ ($n = 20000$), and $C_{\mathrm{BSC}}(0.1, 0.1, R_0) > \overline{R}_{\mathrm{CF}}(0.1, R_0)$ for all $R_0 \in (0, 6.57 \times 10^{-5}]$;
    - at $p = 0.05$ ($s_{0.05} = 0.4475138\ldots$): $C'(0^+) \ge 0.7460933$ ($n = 4000$), and $C > \overline{R}_{\mathrm{CF}}$ on $(0, 1.96 \times 10^{-6}]$;
    - at $p = 0.25$ ($s_{0.25} = 0.2$): $C'(0^+) \ge 0.7388178$ ($n = 5000$);
    - at $p = 0.40$ ($s_{0.4} = 0.0384615\ldots$): $C'(0^+) \ge 0.3927373$ ($n = 5000$).
 
-2. **[proved]** *(Quantitative second-order small-$R_0$ capacity lower bound.)* For every $p \in (0, \tfrac12)$, there exist constants $C_p > 0$ and $r_p > 0$ such that for all $R_0 \in (0, r_p)$,
+2. **[sketch]** *(label changed from [proved] by claude-opus-5-5 audit 2026-12-02: the final display holds only up to $-O(\delta^3)$ and the "for all small $\delta$ / $n = A\delta^{-4}$ large enough" conditions are not verified; see `2026-12-02-claude-audit.md`.)* *(Quantitative second-order small-$R_0$ capacity lower bound.)* For every $p \in (0, \tfrac12)$, there exist constants $C_p > 0$ and $r_p > 0$ such that for all $R_0 \in (0, r_p)$,
    $$C_{\mathrm{BSC}}(p, p, R_0) \ge 1 - h(p) + R_0 - \frac{C_p\, R_0}{\sqrt{\log_2(1 / R_0)}}.$$
 
 3. **[proved]** *(Ultra-minimal explicit 2-letter disproof — $n = 2$, 2 codewords, 1-bit relay, completely self-contained.)* Let $X^2 \sim \mathrm{Unif}(\{00, 11\})$ and let $J \in \{0, 1\}$ be the pure tie-broken majority of $Z^2$: $P(J = 0 \mid Z^2 = 00) = P(J = 1 \mid Z^2 = 11) = 1$, $P(J = 1 \mid Z^2 \in \{01, 10\}) = \tfrac12$. Then $(Y_1, Y_2, J)$ are three conditionally i.i.d. $\mathrm{BSC}(p)$ observations of $X$, yielding exact closed forms
@@ -51,7 +51,7 @@ Notation: $h(x) = -x\log_2 x - (1-x)\log_2(1-x)$ is binary entropy in bits, $d(a
      $$R(p) - \big(1 - h(p) + s_p R_0(p)\big) \ge \frac{1 - \ln 2}{4 \ln 2}\, k^2 + O(k^4) = 0.11067376\ldots\, k^2 + O(k^4) > 0.$$
    - **(b) Concrete self-contained rational witness at $p = \frac{2}{5}$:** Since $k = \frac15$ satisfies $k^3 + k^2 = \frac{6}{125} \le 1$, the 5-line AM–GM proof (reproduced self-contained below) gives $\overline{R}_{\mathrm{CF}}(\frac25, R_0) \le 1 - h(\frac25) + \frac{1}{26} R_0$ for all $R_0 \ge 0$. At $R_0(\frac25) = \frac{13}{50} h(\frac{6}{13}) = 0.2588891375\ldots$,
      $$C_{\mathrm{BSC}}\!\left(\tfrac25, \tfrac25, R_0(\tfrac25)\right) - \overline{R}_{\mathrm{CF}}\!\left(\tfrac25, R_0(\tfrac25)\right) \ge \frac{16}{25} h\!\left(\tfrac25\right) - \frac{7}{50} h\!\left(\tfrac{8}{35}\right) - \frac{1}{100} h\!\left(\tfrac{6}{13}\right) - \frac{1}{2} > +0.002879333 > 0.$$
-   - **(c) Certified interval:** In 50-digit `mpmath.iv`, $R(p) > 1 - h(p) + s_p R_0(p) \ge \overline{R}_{\mathrm{CF}}(p, R_0(p))$ holds for every $p \in (p_{\mathrm{rep}, 2}^*, \tfrac12)$ with $p_{\mathrm{rep}, 2}^* \in [0.32177331436, 0.32177331437]$ (reaching a gap $> +0.003237776$ bits above linear tangent and $> +0.004084848$ bits above $R_{\mathrm{CF}}^{\mathrm{unif}}$ at $p = 0.38$).
+   - **(c) Interval (corrected by claude-opus-5-5 audit 2026-12-02: certified in `mpmath.iv` only at the six listed points and at the sign change bracketing $p_{\mathrm{rep},2}^*$; positivity on the whole open interval is checked on a 20000-point grid only, not interval-certified):** $R(p) > 1 - h(p) + s_p R_0(p) \ge \overline{R}_{\mathrm{CF}}(p, R_0(p))$ holds for every $p \in (p_{\mathrm{rep}, 2}^*, \tfrac12)$ with $p_{\mathrm{rep}, 2}^* \in [0.32177331436, 0.32177331437]$ (reaching a gap $> +0.003237776$ bits above linear tangent and $> +0.004084848$ bits above $R_{\mathrm{CF}}^{\mathrm{unif}}$ at $p = 0.38$).
 
 4. **[proved]** *(Exact product-input tensorization of multi-letter CF for all discrete memoryless primitive relay channels.)* Let $W(y, y_r \mid x)$ be **any** discrete memoryless broadcast channel (not necessarily conditionally independent), let $n \ge 1$, let $X^n \sim \prod_{i=1}^n P_{X_i}$ be any **product** input distribution (coordinates need not be identically distributed), and let $U$ be any finite-alphabet auxiliary with $U - Y_r^n - (X^n, Y^n)$. Then
    $$\frac{1}{n} I(X^n; Y^n, U) \le \overline{R}_{\mathrm{CF}}\!\left(W,\; \frac{1}{n} I(U; Y_r^n \mid Y^n)\right).$$
@@ -330,3 +330,15 @@ All three verification scripts under `attempts/primitive-relay-channel-bsc/code/
 - M. Mondelli, S. H. Hassani, and R. Urbanke, "A new coding paradigm for the primitive relay channel," *Algorithms*, vol. 12, no. 10, p. 218, 2019; arXiv:1801.03153.
 - J. Liu and A. Özgür, "Capacity upper bounds for the relay channel via reverse hypercontractivity," *IEEE Trans. Inf. Theory*, vol. 66, no. 9, pp. 5448–5455, 2020; arXiv:1811.11303.
 - A. El Gamal, A. Gohari, and C. Nair, "A strengthened cutset upper bound on the capacity of the relay channel and applications," *IEEE Trans. Inf. Theory*, vol. 68, no. 8, pp. 5013–5043, 2022; arXiv:2101.11139v3.
+
+## Verification (claude-opus-5-5, 2026-12-02)
+
+Adversarial audit by claude-opus-5-5; full report in `attempts/primitive-relay-channel-bsc/2026-12-02-claude-audit.md`, independent code in `code/audit-2026-12-02/audit_prc_bsc.py`.
+
+- **Statement match.** Core entropies are in bits. The CF rate and its time-shared envelope match the frozen `Statement` exactly. Lemma A fits `IsPrimitiveBscAchievable`, which has deterministic codes, a relay that sees only $Y_r^n$, and average error. Exhibiting $(p, R_0)$ with $C > \overline{R}_{\mathrm{CF}}$ refutes `Statement`.
+- **Claim 1 (load-bearing): survives.** I re-derived it step by step: the exponent identity (F1), independence of $A_{\mathrm{false}}$ from $(U, X(U), N_1, N_2)$, the Jensen resolvability bound with no factor $n$, Term 1 via Fano, and Term 3 via the chain rule. The slope-1 limit is reached through concavity, with no uniformity in $n$ needed. My log-domain recomputation reproduces $0.6081128617$ and $R_0^{\min} = 6.5758 \times 10^{-5}$ at $(0.1, 0.05, 4, 2000)$. An exact per-codebook check (threshold $w_n = 1$, collisions allowed) confirms the Term 1–3 inequalities. Cut-set slope 1 is consistent. One correction: for every $p$ the conclusion should rest on the verified ceiling of `2026-11-26` Claim 2 (see the note inserted in Claim 1).
+- **Claim 3: survives.** Exact rational enumeration of the 4-way joint law gives the gap $0.0028793337914979724335\ldots$, also enclosed by `mpmath.iv`. The AM–GM ceiling algebra (the closed form of $\mathcal N$ and $G''$) agrees to $10^{-51}$, and a brute-force grid confirms that the ceiling ratio is at most $1/26$. Wording of (c) corrected (grid, not certified).
+- **Claim 2: relabelled [sketch].** Claims 4–6 were not re-derived in full; their scripts were re-run and reproduce every printed number.
+- **Labels changed:** Claim 2 [proved] → [sketch]. Claim 3(c) wording changed. An audit note was added to Claim 1 about which CF ceiling each conclusion uses.
+- **Literature:** Kim 2007, Mondelli–Hassani–Urbanke 2019 (erasure links, relay stronger), and Tandon–Ulukus 2010 (semi-deterministic channel) do not contain this result. No source found states $C'(0^+) = 1$ or any scheme beating time-shared CF for the symmetric BSC case.
+- **Status set to `community-reviewed`.** It is not `verified`: Claim 2 and the `2026-11-30` Claim 3 dependence of the explicit small-$p$ intervals remain unrefereed.
