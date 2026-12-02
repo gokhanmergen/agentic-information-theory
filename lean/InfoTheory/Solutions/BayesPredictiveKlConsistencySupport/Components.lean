@@ -171,4 +171,55 @@ theorem uniformSupportLikelihood_succ_le {B T : Finset ℕ} {k : ℕ}
         (pow_le_pow_left₀ (by positivity) hv _) (by positivity) (by positivity)
     _ = _ := by ring
 
+/-- The observed letters in the selected block, with repeats removed. -/
+def observedInBlock {n : ℕ} (B : Finset ℕ) (xs : Fin n → ℕ) : Finset ℕ :=
+  (Finset.univ.filter fun i => xs i ∈ B).image xs
+
+/-- The likelihood of one replacement component on a history whose
+in-block observations are distinct. -/
+theorem replaceBlock_prod_of_distinct {n : ℕ} (P : PMF ℕ) (B S : Finset ℕ)
+    (hS : S.Nonempty) (hSB : S ⊆ B) (xs : Fin n → ℕ)
+    (hUniform : ∀ x ∈ B, P x = (∑ y ∈ B, P y) / (B.card : ℝ≥0∞))
+    (hDistinct : Set.InjOn xs ↑(Finset.univ.filter fun i => xs i ∈ B)) :
+    (∏ i, replaceBlock P B S hS (xs i)) =
+      (∏ i, P (xs i)) *
+        if observedInBlock B xs ⊆ S then
+          ((B.card : ℝ≥0∞) / (S.card : ℝ≥0∞)) ^ (observedInBlock B xs).card else 0 := by
+  classical
+  let I : Finset (Fin n) := Finset.univ.filter fun i => xs i ∈ B
+  have hI (i : Fin n) : i ∈ I ↔ xs i ∈ B := by simp [I]
+  have hBT : observedInBlock B xs = I.image xs := rfl
+  have hB : B.Nonempty := hS.mono hSB
+  have hB0 : (B.card : ℝ≥0∞) ≠ 0 := by exact_mod_cast hB.card_ne_zero
+  let r : ℝ≥0∞ := (B.card : ℝ≥0∞) / (S.card : ℝ≥0∞)
+  by_cases hTS : observedInBlock B xs ⊆ S
+  · simp only [hTS, ↓reduceIte]
+    have hcard := Finset.card_image_of_injOn hDistinct
+    change (I.image xs).card = I.card at hcard
+    have hprod (i : Fin n) :
+        replaceBlock P B S hS (xs i) = P (xs i) * (if i ∈ I then r else 1) := by
+      by_cases hi : i ∈ I
+      · have hiB := (hI i).mp hi
+        have hiS := hTS (hBT.symm ▸ Finset.mem_image_of_mem xs hi)
+        rw [replaceBlock_apply_of_mem P B S hS hiB, finiteUniform_apply]
+        simp only [hi, hiS, ↓reduceIte]
+        rw [hUniform _ hiB]
+        unfold r
+        simp only [div_eq_mul_inv, mul_assoc]
+        rw [← mul_assoc (B.card : ℝ≥0∞)⁻¹,
+          ENNReal.inv_mul_cancel hB0 (ENNReal.natCast_ne_top _), one_mul]
+      · rw [replaceBlock_apply_of_notMem P B S hS hSB (fun hy => hi ((hI i).2 hy))]
+        simp [hi]
+    simp_rw [hprod]
+    rw [Finset.prod_mul_distrib, ← Finset.prod_filter, Finset.prod_const, hBT, hcard]
+    simp [r]
+  · simp only [hTS, ↓reduceIte, mul_zero]
+    simp only [Finset.subset_iff, not_forall] at hTS
+    obtain ⟨y, hyT, hyS⟩ := hTS
+    rw [hBT] at hyT
+    obtain ⟨i, hi, rfl⟩ := Finset.mem_image.mp hyT
+    refine Finset.prod_eq_zero (Finset.mem_univ i) ?_
+    rw [replaceBlock_apply_of_mem P B S hS ((hI i).mp hi)]
+    simp [finiteUniform_apply, hyS]
+
 end InfoTheory.Solutions.BayesPredictiveKlConsistency
