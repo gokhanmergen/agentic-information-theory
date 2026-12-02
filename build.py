@@ -433,13 +433,15 @@ _PUBLIC_THEOREM_LINE_RE = re.compile(
 
 
 def count_proved_lean_theorems():
-    """Count source-level `theorem`/`lemma` declarations across Known/ and Bridge/
-    (stripping comments and excluding 0-theorem import barrels)."""
+    """Count source-level `theorem`/`lemma` declarations across the classical library
+    (Bridge/ and Known/, excluding per-problem Certificates/ and 0-theorem import barrels)."""
     total = 0
     proof_files = 0
     for base in (ROOT / "lean" / "InfoTheory" / "Bridge", ROOT / "lean" / "InfoTheory" / "Known"):
         if base.is_dir():
             for f in sorted(base.rglob("*.lean")):
+                if "Certificates" in f.parts:
+                    continue
                 cleaned = _strip_lean_comments(f.read_text(encoding="utf-8"))
                 n_in_file = sum(1 for line in cleaned.splitlines() if _THEOREM_LINE_RE.match(line))
                 if n_in_file > 0:
@@ -2056,29 +2058,14 @@ def main():
         + "\n".join(external_cards)
     )
 
-    cert_cards = []
-    for meta, _, _, lean_info in active_problems:
-        if lean_info and lean_info["cert"] and lean_info["cert"]["settled_kind"] is None:
-            cert = lean_info["cert"]
-            cert_url = f'{GITHUB_BLOB}/{cert["file"]}'
-            cert_cards.append(
-                f'<div class="crosslink-card">'
-                f'<a class="crosslink-title" href="../problems/{html.escape(meta["id"])}.html">'
-                f'{html.escape(meta["title"])}</a>'
-                f'<div class="crosslink-meta">'
-                f'<a href="{cert_url}">{plural(len(cert["decls"]), "theorem")}</a>'
-                f'{badge(meta["status"])}'
-                f'</div></div>'
-            )
-
     solved_intro = (
         '<section class="hero">'
         "<h1>Solved Theorems &amp; Externally Resolved Problems</h1>"
         "<p class='lede'>Foundational results of information theory—Shannon coding theorems, entropy "
         "inequalities, capacity regions, coding bounds, and quantum primitives from standard texts such as "
-        "Cover &amp; Thomas and El Gamal &amp; Kim—proved end-to-end in Lean 4 and cross-linked to the "
-        '<a href="../index.html">open problems</a> that build on them, together with '
-        f'<a href="#external">{n_external} previously cataloged problems</a> resolved in the external literature.</p>'
+        "Cover &amp; Thomas and El Gamal &amp; Kim—proved end-to-end in Lean 4, together with "
+        f'<a href="#external">{n_external} previously cataloged problems</a> resolved in the external literature '
+        "outside this project.</p>"
         '<div class="callout"><strong>Verification standard:</strong> Entries badged <em>proved in Lean</em> '
         "compile with zero <code>sorry</code>, rely exclusively on Lean's three standard axioms, and pass independent "
         'kernel replay via <code>leanchecker</code>. <a href="../about.html#lean">How verification works</a>.</div>'
@@ -2086,8 +2073,8 @@ def main():
         '<div class="stats">'
         + stat(n_classical, "classical Lean theorems")
         + stat(n_external, "resolved externally", "Previously cataloged problems settled in external literature")
-        + stat(n_proved_decls, "Lean theorems proved")
-        + stat(f"{n_certified}/{n_active}", "active problems with certified bounds")
+        + stat(n_proved_decls, "classical Lean declarations", "Proved theorems and lemmas in Bridge/ and Known/ (excluding open-problem certificates)")
+        + stat(n_proof_files, "Lean library modules")
         + "</div>"
         '<div class="controls" role="search">'
         '<label class="visually-hidden" for="search">Search theorems</label>'
@@ -2106,21 +2093,12 @@ def main():
         '</div>'
     )
 
-    cert_section = (
-        f'<h2 id="certified">Certified known bounds on active problems ({n_certified}/{n_active})</h2>'
-        '<p class="muted">For these active catalog problems, the partial results quoted on the problem page (for example, '
-        '"the answer lies between A and B") are themselves proved in Lean, about exactly the objects in the frozen statement. '
-        'This checks that each formal statement is meaningful; it does not solve the problem.</p>'
-        f'<div class="crosslink-grid">{"".join(cert_cards)}</div>'
-    )
-
     (SITE / "solved" / "index.html").write_text(
         page(
             "Solved Theorems & Externally Resolved Problems",
             solved_intro + '<div id="card-list">' + "\n".join(solved_rows) + "</div>"
             '<p id="no-results" class="muted" hidden>No theorems match. Try another search or press Reset.</p>'
-            + external_section
-            + cert_section,
+            + external_section,
             depth=1,
             active="solved",
             extra_js=make_filter_js("theorems", default_sort="catalog"),
