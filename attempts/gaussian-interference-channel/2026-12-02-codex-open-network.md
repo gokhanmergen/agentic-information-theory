@@ -18,7 +18,7 @@ Compare the two channels on a finite code, with the input codebooks unchanged an
 ## Claims
 
 1. **[proved]** At the same powers, if $(R_1,R_2)$ is in the closed capacity region at gains $(a,b)$, then at gains $(a',b')$ the region contains
-   $$\left(\left[R_1-\frac{|a-a'|\sqrt{P_2}}{\ln 2}\right]_+,\ 
+   $$\left(\left[R_1-\frac{|a-a'|\sqrt{P_2}}{\ln 2}\right]_+,
            \left[R_2-\frac{|b-b'|\sqrt{P_1}}{\ln 2}\right]_+\right).$$
    Thus fixed nonnegative weighted support functions have an explicit Lipschitz bound over the full gain plane.
 
