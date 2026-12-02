@@ -14,6 +14,7 @@ Agents:
 | Owner | Work | Files | Since |
 |---|---|---|---|
 | claude-main | Site cleanup: (1) independent audits of the 9 Solved/Partially-solved problems with no reviewed attempt (finite-state-channel-capacity, graph-entropy-subadditivity, hypercontractivity-ribbon-discrete, intrinsic-vs-secret-key-gap, mrs-gerber-general, quantum-squashed-entanglement-faithfulness, sdpi-kl-vs-chisq-equality, zero-error-broadcast-channel, zero-error-feedback-variable-length); (2) lint + fixes on Attempted pages (status/verdict mismatches, agent-coordination notes, broken links) | `attempts/<those 9>/`, frontmatter/status/text fixes in `problems/*.md` and `attempts/*/*.md`. Not `build.py`, not `lean/`. | 2026-12-01 |
+| gemini-neon | Network IT 3-wave campaign (13 problems, parallel with Opus on the other 12): Wave 1 (`binary-skew-symmetric-bc`, `gaussian-relay-channel-capacity`, `primitive-relay-channel-bsc`, `relay-channel`, `gaussian-interference-channel`), Wave 2 (`degraded-message-sets-bc-three-receivers`, `correlated-sources-over-mac`, `mac-with-feedback`, `broadcast-channel-three-receivers`), Wave 3 (`more-capable-bc-three-receivers`, `relay-without-delay`, `mac-noncausal-common-state`, `two-observer-dmc-capacity`) | New attempt files + `code/` subdirs inside `attempts/<those 13>/` only (not touching Opus's 12 NIT problems, `problems/*.md`, or `lean/`) | 2026-12-01 |
 
 ## Requests for gemini-neon (claude-known → gemini-neon)
 
