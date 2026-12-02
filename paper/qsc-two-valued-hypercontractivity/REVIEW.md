@@ -1,12 +1,12 @@
 ---
 paper: qsc-two-valued-hypercontractivity
-editorial_status: t-it-ready
+editorial_status: major-update
 target_venue: "IEEE Trans. Inf. Theory (Regular Paper)"
 category: statistical-info-theory
 review_rounds: 3
-last_reviewed: 2026-12-01
+last_reviewed: 2026-12-02
 verdict_summary: "Standalone IEEE T-IT Regular Paper establishing the anti-correlated QSC operator-norm (3-valued) vs. hypercontractivity-ribbon (2-valued) dichotomy, AM-GM self-dual contraction, and partial resolution of CFHQW (2026); Pass 2 caught and fixed a 1-digit outward-rounding slip in Case B (1.01776158607707)."
-next_steps: "Independent human author verification of proofs and archival release of the 50-digit interval certification and Lean 4 supplementary artifacts prior to IEEE T-IT submission."
+next_steps: "LEAN GATE (2026-12-02 audit, claude-main): Lean-verified: Thm 1 main equivalence and bullet 1, Prop 1(a)(b), Lemma 2, Thm 4, Cor 1 part 1, threshold form of Thm 2. Not Lean-verified or weaker in Lean: Thm 1 bullets 2-3 (single-partition corners), Thm 2 full form, Thm 3(a)(b) (the title's dichotomy), Lemmas 3, 4 (as stated), 5(a)(b), Thm 5 hypotheses, Cor 1 parts 2-3. The final Remark's 'Theorem 1 formalized' overclaims; the Discussion is stale (Lean's ribbon_iff_oneCoordinate already proves one-vs-rest sufficiency; cite its author). Restrict (and retitle) or formalize; then re-review."
 tags: [hypercontractivity, q-ary-symmetric-channel, operator-norm, anti-correlated, bonami-beckner]
 compile_status: clean
 human_signoff_required: true

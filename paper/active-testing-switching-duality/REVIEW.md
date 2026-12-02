@@ -1,12 +1,12 @@
 ---
 paper: active-testing-switching-duality
-editorial_status: t-it-ready
+editorial_status: major-update
 target_venue: "IEEE Trans. Inf. Theory (Regular Paper)"
 category: statistical-info-theory
 review_rounds: 2
-last_reviewed: 2026-12-01
+last_reviewed: 2026-12-02
 verdict_summary: "Passed independent fresh-context Pass 2 adversarial IEEE T-IT referee audit: caught and fixed a critical model flaw in Proposition 1, closed measurability/fallback/core-cleanup/recursion gaps in Theorems 1 and 2, re-verified all exact DP and Monte Carlo tables/figures, and confirmed zero leakage and zero compilation warnings/overfulls; ready for final human expert verification and sign-off."
-next_steps: "Register slug in build.py and rebuild static site; obtain independent human expert verification of all proofs and code, finalize the author list, and approve the Acknowledgment prior to external IEEE T-IT submission."
+next_steps: "LEAN GATE (2026-12-02 audit, claude-main): no stated result is Lean-verified (Lemmas 1-3, Thm 1-3, Prop 1); Lemma 3 needs Berry-Esseen (absent from Mathlib) and Thms 2-3 are infeasible near-term. Not submittable under the Lean-gating rule as is. PAPER_PROBLEMS links in build.py are thematic only."
 tags: [active-hypothesis-testing, sequential-detection, chernoff-bound, switching-costs, impulse-control, second-order-asymptotics]
 ---
 

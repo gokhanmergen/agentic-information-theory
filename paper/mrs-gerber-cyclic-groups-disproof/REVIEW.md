@@ -1,12 +1,12 @@
 ---
 paper: mrs-gerber-cyclic-groups-disproof
-editorial_status: t-it-ready
+editorial_status: major-update
 target_venue: "IEEE Trans. Inf. Theory (Correspondence)"
 category: entropy-inequalities
 review_rounds: 5
-last_reviewed: 2026-12-01
+last_reviewed: 2026-12-02
 verdict_summary: "Sound and, as far as the literature read shows, new: an elementary Z/6Z counterexample to Jog-Anantharam's Conjecture 1 (verified verbatim in arXiv:1207.6355v1, p. 3) plus a rigorous subgroup-threshold asymptotic c(d) for all finite abelian groups; prior ternary work (Goldin-Burshtein ISIT 2015 numerics and Lemma 5; MacEachern 2026 unrefereed Lean archive) is now credited accurately; compiles cleanly."
-next_steps: "Human author line-by-line verification and sign-off (author list, Acknowledgment). Optional: a co-author with IEEE Xplore access should confirm that the 2014 journal version still states Conjecture 1 and check the Goldin-Burshtein 2018 TIT paper (doi 10.1109/TIT.2018.2865742) for a journal locator of the ternary numerics."
+next_steps: "LEAN GATE (2026-12-02 audit, claude-main): Lean-verified: Thm 1 for the >=-constrained envelope f6 and Lemmas 1, 3-5, Lemma 2(1). Not Lean-verified: Thm 1 for the equality-constrained f~6 (Jog-Anantharam's own function; never defined in Lean, small to add), Lemma 2(2) as stated (Lean needs x* >= 2/3), Prop 1 beyond q=6, Lemmas 6-7, Thm 2 and Cor 1 (the headline novelty). The frozen MrsGerberGeneral statement uses the >= form, not JA Conjecture 1's = form (statement-fix request on AGENT-BOARD). Remark 2's 'complete proof of Theorem 1 formalized' overclaims. Restrict or formalize; then re-review."
 tags: [mrs-gerber, cyclic-groups, finite-abelian-groups, entropy-inequalities, polar-codes]
 ---
 

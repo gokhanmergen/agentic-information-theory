@@ -1,12 +1,12 @@
 ---
 paper: correlated-quantum-metrology
-editorial_status: t-it-ready
+editorial_status: major-update
 target_venue: "IEEE Trans. Inf. Theory (Regular Paper)"
 category: quantum-info
 review_rounds: 2
-last_reviewed: 2026-12-01
+last_reviewed: 2026-12-02
 verdict_summary: "Passed independent fresh-context Pass 2 adversarial IEEE T-IT referee review: all proof steps, Knill-Laflamme recovery signs, outward-rounded constants, and full 2^N SDP / Lindblad-QEC verifications are airtight; ready for final human expert verification and author sign-off."
-next_steps: "Register slug in build.py and rebuild site; obtain independent human expert verification of all proofs and code, finalize the author list, and approve the Acknowledgment prior to external submission."
+next_steps: "LEAN GATE (2026-12-02 audit, claude-main): no stated result is Lean-verified (Lemma 1, Thm 1(a)-(c), Prop 1, Thm 2(a)-(c), Cor 1, Prop 2); Core has no quantum Fisher information or Lindblad semigroups. Only finite linear-algebra pieces (~1.5k lines) are near-term formalizable. Not submittable under the Lean-gating rule as is."
 tags: [quantum-metrology, quantum-fisher-information, correlated-noise, quantum-error-correction, schur-hadamard, minimax-duality]
 ---
 

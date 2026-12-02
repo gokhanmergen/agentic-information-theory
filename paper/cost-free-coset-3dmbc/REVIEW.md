@@ -1,12 +1,12 @@
 ---
 paper: cost-free-coset-3dmbc
-editorial_status: t-it-ready
+editorial_status: major-update
 target_venue: "IEEE Trans. Inf. Theory (Correspondence)"
 category: network-info-theory
 review_rounds: 2
 last_reviewed: 2026-12-02
 verdict_summary: "Passed Pass-2 independent fresh-context adversarial IEEE T-IT referee review: mathematically airtight, genuinely novel cost-free separation with 100% Lean-4-verified main theorem, exact rational-enclosure outward rounding, verified 14/14 BibTeX metadata, zero codebase leakage, and clean Tectonic build; ready for final human author verification and sign-off."
-next_steps: "Register cost-free-coset-3dmbc in build.py, run python3 build.py, and obtain independent human author verification, author list finalization, and sign-off prior to external IEEE T-IT / arXiv submission."
+next_steps: "LEAN GATE (2026-12-02 audit, claude-main): main separation C3 != R_UM(W) and its whole proof chain are Lean-verified at fixed parameters (Solutions/BroadcastChannelThreeReceivers + 6 support modules), but Thms 2, 3, 4 and Lemma 1 are stated for general (delta1, delta2, tau, M, psi-hat, envelopes) while Lean proves only (3/100, 13/100, 1/10, 10); Thm 1(1)/Prop 2(5) print J(R*) > 11.04033 but Lean states only > 11.035. Cheapest fix: restate Thms 2-4 and Lemma 1 at the instantiated parameters (general forms -> remarks), add a short Lean lemma for 11.04033 or print 11.035, and drop the '100% Lean-verified' wording. Also BLOCKING: compare the frozen umRegion (encoded from arXiv:1207.3146v6) with the published Padakandla-Pradhan IEEE T-IT 64(4), 2018, Sec. II-D constraints and theorem numbering. Then fresh-context re-review."
 tags: [broadcast-channel, three-receiver-dmbc, coset-codes, marton-coding, interference-alignment, formal-verification]
 ---
 

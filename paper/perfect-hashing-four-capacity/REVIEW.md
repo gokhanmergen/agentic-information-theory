@@ -1,12 +1,12 @@
 ---
 paper: perfect-hashing-four-capacity
-editorial_status: t-it-ready
+editorial_status: major-update
 target_venue: "IEEE Trans. Inf. Theory (Regular Paper)"
 category: zero-error
 review_rounds: 2
-last_reviewed: 2026-12-01
+last_reviewed: 2026-12-02
 verdict_summary: "Passed fresh-context Pass 2 adversarial IEEE T-IT review: all theorems, bivariate rational identities, multi-letter tensorization, interval-certified MRRW1 bounds, and all four explicit F_2-additive partial-spread codes independently re-verified; three algebraic/arithmetic typos and one uniqueness overclaim caught and fixed; compiles cleanly with 0 warnings/errors/overfull hboxes."
-next_steps: "Ready for final human author verification, inspection of the published Della Fiore–Costa–Dalai (2022) numerical tables for b >= 5 (purely for supplementary context beyond R_{(b,4)}^{pref}), final audit of supplementary Lean 4 / interval-arithmetic artifacts, and author sign-off prior to IEEE T-IT submission."
+next_steps: "LEAN GATE (2026-12-02 audit, claude-main): Lean proves only R4 <= 314/1000 < 6/19 (Solutions/PerfectHashingFourCapacity). Not Lean-verified: Thm 1 closed form for general b and R4 < 0.309838, Thm 2 (tensorization), Lemma 5, Thm 3 (0.309011 via MRRW1 + box certificate), Lemma 6, Prop 1, Thm 4 / Table III (0.0509081), and Lemmas 1-4 for b >= 5. Either restrict to the 0.314 result (a correspondence) or formalize the b=4 closed form (medium) and the rest. Also check b >= 5 novelty against Della Fiore-Costa-Dalai 2022 tables."
 tags: [zero-error, list-decoding, perfect-hashing, linear-programming-bound, partial-spreads]
 ---
 

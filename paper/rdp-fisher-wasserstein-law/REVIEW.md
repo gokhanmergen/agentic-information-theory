@@ -1,12 +1,12 @@
 ---
 paper: rdp-fisher-wasserstein-law
-editorial_status: t-it-ready
+editorial_status: major-update
 target_venue: "IEEE Trans. Inf. Theory (Regular Paper)"
 category: source-coding
 review_rounds: 2
-last_reviewed: 2026-12-01
+last_reviewed: 2026-12-02
 verdict_summary: "Passed Pass 2 fresh-context adversarial IEEE T-IT referee audit: all proofs (Lemmas 1-5, Theorems 1-4, Corollary 1), citations, and bit-for-bit reproducible numerics verified after fixing three substantive mathematical/precision issues; ready for independent human author sign-off."
-next_steps: "Obtain independent human expert verification of all proofs and supplementary Python code, finalize author attribution, and approve the Acknowledgment prior to IEEE Trans. Inf. Theory submission."
+next_steps: "LEAN GATE (2026-12-02 audit, claude-main): no stated result is Lean-verified (Thms 1-4, Cor 1, Lemmas 1-5); Lean has no W2/Brenier/RDP theory. Not submittable under the Lean-gating rule as is. PAPER_PROBLEMS links in build.py point at Lean-solved problems this paper does not use."
 tags: [rate-distortion-perception, fisher-information, wasserstein-barycenter, optimal-transport, shannon-lower-bound, gaussian-extremality]
 ---
 
