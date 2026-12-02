@@ -1,0 +1,13 @@
+== A. exact conditional-independence test of Claim 2 Step 3 ==
+  W_NUE: Block-Rank-1=True; trials=40 random (n=3, 3x3-message) feedback codes; CI violations given (Y^(i-1),Z^(i-1)) = 0; given Y^(i-1) only = 253
+  W_BR1_3x3: Block-Rank-1=True; trials=40 random (n=3, 3x3-message) feedback codes; CI violations given (Y^(i-1),Z^(i-1)) = 0; given Y^(i-1) only = 1215
+  W_Kr: Block-Rank-1=False; trials=40 random (n=3, 3x3-message) feedback codes; CI violations given (Y^(i-1),Z^(i-1)) = 398; given Y^(i-1) only = 398
+== B. independent float64 recomputation of the k=2 point on Kramer's channel ==
+  |U|=3, A1/k=0.439605210533, A2/k=0.439605598331, B/k=0.879176633529
+  symmetric rate min(A1,A2,B/2)/k = 0.439588316765  vs Kramer 0.43879, CL(1) sym 0.43621
+== C. independent interval B&B: Kramer CL(k=1) sum-rate dual ==
+  w=29272/1e5, al=41400/1e5: max_CL1 (R1+R2) <= [0.87260442978537584088959591900497133, 0.87260442978537584088959591900497133] (rounded-nearest print; best point [0.87242938595958260775198773488838782, 0.87242938595958260775198773488838782]), boxes=60002
+  attempt claims <= 0.8724293870; k=2 certified sum >= 0.8791766336; margin = 0.0065722
+== D. independent interval check of the W_NUE feedback gain (Claim 3) ==
+  C_noFB,sum(W_NUE) <= 1.111849512 (best point [1.1116966436672616120426653485786528, 1.1116966436672616120426653485786528], boxes=60002); attempt: <= 1.1119204858
+  CL(1) point: I(X1;Y|X2,U) >= [0.58966382934148707072819575700572065, 0.58966382934148707072819575700572065], I(X1X2;Y) >= [1.1791483972588541330735430010278898, 1.1791483972588541330735430010278898]; sum-rate >= [1.1791483972588541330735430010278898, 1.1791483972588541330735430010278898]; attempt: >= 1.1791483973

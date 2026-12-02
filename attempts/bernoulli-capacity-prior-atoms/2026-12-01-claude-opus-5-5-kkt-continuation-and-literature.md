@@ -24,7 +24,7 @@ I solved the KKT system of the binomial channel by Newton's method, continuing i
    (d) k_n ≥ max{2, e^{C(n)}, (1/8)·√(n·log⁺(log(nπ/(2e))/3268))}, i.e. k_n = Ω(√(n log log n)) (Baniasadi et al. 2026, Thm. 4). The third term is positive only once log(nπ/2e) > 3268, so in practice the bound is e^{C_n}.
    So the open gap is now √(n log log n) ≲ k_n ≲ n/2, and the conjecture is still n^{2/3}.
 2. **[proved, given 1(a),(b)]** k_5 = 4, and k_n ≥ 4 for n = 6, 7, 8. In particular the problem file's statement "k_n = 3 for n = 3, …, 6" is wrong for n = 5 and n = 6. (Numerically k_3 = k_4 = 3, k_5 = … = k_8 = 4.)
-3. **[proved]** (Sign-change refinement of Zieder Thm. 2.) For 1 ≤ t ≤ n−1 put m(s) = E_{π*}[Θ^s(1−Θ)^{n−s}], and let c_t = n + t(n−t)·(−Δ² log m(t−1)), with c_0 = c_n = n. Let S_n be the number of sign changes in (c_0, …, c_n). Then k_n ≤ 2 + S_n/2. Equivalently, with λ = Θ/(1−Θ) and the posterior Π*(·|S=t):  c_t > 0 ⇔ E[λ|S=t]·E[λ⁻¹|S=t] < exp(1/t + 1/(n−t)).
+3. **[proved]** (Sign-change refinement of Zieder Thm. 2.) For 1 ≤ t ≤ n−1 put m(s) = E_{π*}[Θ^s(1−Θ)^{n−s}], and let c_t = n + t(n−t)·(−Δ² log m(t−1)), with c_0 = c_n = n. Let S_n be the number of sign changes in (c_0, …, c_n). Then k_n ≤ 2 + S_n/2. For 2 ≤ t ≤ n−2, with λ = Θ/(1−Θ) and the posterior Π*(·|S=t), c_t > 0 iff E[λ|S=t]·E[λ⁻¹|S=t] < exp(1/t + 1/(n−t)). The adjacent endpoints require the corrections in Details.
 4. **[numerical evidence, floating point, not certified]** Every n ≤ 75 has a symmetric prior that satisfies the KKT conditions to about 1e-14 (Newton residual, and grid-scan excess ≤ 2e-15 nats). It has endpoint atoms, and its atom count k_n is:
    k = 2 (n=1), 3 (2–4), 4 (5–8), 5 (9–13), 6 (14–18), 7 (19–23), 8 (24–29), 9 (30–36), 10 (37–43), 11 (44–50), 12 (51–58), 13 (59–66), 14 (67–74), 15 (n=75).
    So k_n is non-decreasing and rises by exactly 1 at each transition. The transitions alternate:
@@ -63,7 +63,11 @@ The comparisons are made as ball comparisons. So C_n > C^{(3)}_n ≥ log 2 for t
 1. Since (B_n g)'' = n(n−1)·Σ_{s≤n−2} Δ²g(s)·b_{s,n−2}, and θ(1−θ)·b_{s,n−2} = [C(n−2,s)/C(n,s+1)]·b_{s+1,n} = [(s+1)(n−s−1)/(n(n−1))]·b_{s+1,n}, we get P(θ) := θ(1−θ)·i''(θ) = Σ_{t=0}^n c_t·b_{t,n}(θ), with c_t as in Claim 3. I checked this identity against a finite-difference i'' at n = 20 to 6 digits.
 2. Substitute u = θ/(1−θ) ∈ (0,∞). Then P = (1−θ)^n·Σ c_t·C(n,t)·u^t. By Descartes' rule of signs, P has at most S_n zeros in (0,1), counted with multiplicity, so i'' changes sign at most S_n times.
 3. Insert this into Zieder et al.'s inequality (77): k_n ≤ 2 + ½·#(sign changes of i'') ≤ 2 + S_n/2. (S_n is even because c_0, c_n > 0.)
-4. The posterior form follows from m(t±1)/m(t) = E[λ^{±1} | S=t] under the prior π*. By Jensen the product of these is ≥ 1, and for the Jeffreys prior it is ≈ exp(1/t + 1/(n−t)) to first order.
+4. The posterior form uses the ratios m(t±1)/m(t) for m(t)>0. For 1 ≤ t ≤ n−1 the posterior excludes both endpoint atoms. If their prior weights are w₀ and w₁, then
+   - m(t+1)/m(t) = E[λ | S=t] + 1{t=n−1}·w₁/m(t)
+   - m(t−1)/m(t) = E[λ⁻¹ | S=t] + 1{t=1}·w₀/m(t)
+
+   The correction restores the endpoint mass in the adjacent moment. Thus c_t > 0 iff the product of the corrected ratios is below exp(1/t + 1/(n−t)). By Jensen the uncorrected product is at least 1. For the Jeffreys prior there are no endpoint atoms, and the product is approximately exp(1/t + 1/(n−t)) to first order away from the endpoints.
 
 Zieder et al. only used S_n ≤ n (the polynomial degree). Claim 3 turns the atom-counting problem into counting oscillations of Δ² log m, i.e. of the posterior spread of the odds. Any proof that S_n = o(n), or S_n = O(n^{2/3}), would give the matching upper bound.
 

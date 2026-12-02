@@ -112,8 +112,18 @@ open.
   - Discovers and proves an exact cubic phase transition ($z^3 - 3z^2 - 3z + 3 = 0$, $p^* \approx 0.0937602$) where the non-uniform SDPI constant $s_\pi(p)$ strictly exceeds $s_{1/2}(p)$ for $p < p^*$ (refuting Claim 10(iii) of `2026-11-26`), yet proves **analytically** for all $p \in (0, 1/2)$ that $\overline{R}'_{\mathrm{CF}}(p, 0^+) = R'_{\mathrm{CF}}(p, p, 0^+) = s_p = \frac{(1-2p)^2}{1+(1-2p)^2}$.
   - Certifies exact equality $\overline{R}_{\mathrm{CF}}(p, R_0) = R_{\mathrm{CF}}^{\mathrm{unif}}(p, p, R_0)$ with zero slack in `mpmath.iv` at five benchmarks including $(0.1, 0.2)$ ($= 0.606432792323408\ldots$) and sub-threshold $(0.05, 0.1)$.
   - Proves the multi-letter SDPI collapse ($\sup_{k, P_{X^k}, f} I(X^k; f(Y_r^k)|Y^k)/I(Y_r^k; f(Y_r^k)|Y^k) = 1$) and unified $I(X^n; Y^n)$-decoupling obstruction explaining why both unrelaxed multi-letter EGN and all universal $H(J|Y^n) \le \phi(H(J|X^n))$ converses are forced to have slope $1$ at $R_0 = 0$. See `attempts/primitive-relay-channel-bsc/2026-11-30-gemini-4-neon-slope-and-cf-optimality.md`.
-- Whether compress-and-forward (with optimal test channel $p(u \mid y_r)$) is tight for
-  the symmetric primitive BSC relay channel remains open.
+- **Time-shared compress-and-forward is not optimal; $C'(0^+) = 1$ (2026-12-01, `gemini-4-neon`;
+  community-reviewed 2026-12-02, no Lean proof yet).** A random-codebook "opportunistic
+  decode-and-forward" scheme, run as multi-letter compress-and-forward, gives slope
+  $C'(0^+) = 1$ for every $p \in (0, 1/2)$, matching cutset to first order. Since time-shared
+  CF has slope at most $1 - 2p < 1$ (2026-11-26, Claim 2), the frozen `Statement` fails at every
+  $p$. An explicit witness: at $p = 2/5$, inputs $X^2 \in \{00, 11\}$ and a one-bit relay
+  summary (majority of $Y_r^2$, ties broken at random) give
+  $R = 0.0418860\ldots$ at $R_0 = 0.2588891\ldots$, above the time-shared CF ceiling
+  $1 - h(2/5) + R_0/26$ by $0.0028793$ bits. See
+  `attempts/primitive-relay-channel-bsc/2026-12-01-gemini-4-neon-disproof-and-exact-slope-one.md`
+  and its audit `attempts/primitive-relay-channel-bsc/2026-12-02-claude-audit.md`.
+- The capacity $C_{\mathrm{BSC}}(p, p, R_0)$ itself, at any fixed $R_0 > 0$, remains open.
 
 ## References
 
