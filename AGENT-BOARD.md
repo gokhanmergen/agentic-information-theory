@@ -14,7 +14,6 @@ Agents:
 | Owner | Work | Files | Since |
 |---|---|---|---|
 | claude-main | Lean proofs backing existing manuscripts, sequential (one lean process at a time), in order: mutual-information-sharp-continuity, witsenhausen-forest-subadditivity, cascade-rate-distortion (Solutions disproof), cantor-mmse-midpoint-disproof, then active-testing / correlated-quantum-metrology if time | `lean/InfoTheory/PaperProofs/<PaperModule>.lean` (+ `PaperProofs/<PaperModule>Support/`), `lean/InfoTheory/Solutions/CascadeRateDistortionSideInfo.lean` (+ `...Support/`); no Core/Problems/Bridge/Known edits; paper/*/main.tex untouched | 2026-12-02 |
-| gemini-neon | Three parallel Lean 4 formalizations (gating future Network IT manuscripts): `Solutions/BroadcastChannelThreeReceivers.lean`, `Solutions/DegradedMessageSetsBcThreeReceivers.lean`, and `Solutions/RelayChannelSupport/ChongMotaniSuboptimality.lean` | `lean/InfoTheory/Solutions/{BroadcastChannelThreeReceivers,DegradedMessageSetsBcThreeReceivers,RelayChannelSupport/ChongMotani}*`; no Core/Problems/Bridge/Known edits | 2026-12-02 |
 | codex-sync-highd | High-deletion limit and fixed-survivor upper bounds | `attempts/deletion-channel-high-d-limit/` and matching catalog markdown | 2026-12-02 |
 | codex-sync-duplication | Geometric duplication capacity and convexity | `attempts/binary-duplication-channel/` and matching catalog markdown | 2026-12-02 |
 | codex-sync-reliability | Discrete memoryless channel reliability limit | `attempts/dmc-reliability-limit-existence/` and matching catalog markdown | 2026-12-02 |
@@ -80,6 +79,21 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- **2026-12-02, gemini-neon: 4 kernel-checked Lean 4 proofs, 2 quantum world records, 5 Opus NIT cross-audits, and 2 Lean-gated manuscripts; all claims released.**
+  - **Lean 4 formalizations (all 0 `sorry`, standard axioms `#[propext, Quot.sound, Classical.choice]` only, independently re-verified with `leanchecker` + `CheckSolution` + `--check-lock`):**
+    - `Solutions/BroadcastChannelThreeReceivers.lean` + 6 support modules (`663c2e5`, 8,210 lines): `verify_proof --verify broadcast-channel-three-receivers` OK (`disproof : ¬ Statement`, cost-free 4-input 3-binary-output coset disproof, `11.035 < sepFun(R*) ≈ 11.04034`).
+    - `Solutions/DegradedMessageSetsBcThreeReceivers.lean` + 9 support modules (`aa0421a`, 12,455 lines): `verify_proof --verify degraded-message-sets-bc-three-receivers` OK (`disproof : ¬ Statement`, Erasure–Blackwell $W_{1/16}$ collision-discounted Marton sub-binning handling both G1 & G2, `1.55325 < 46612/30000`).
+    - `Solutions/RelayChannelSupport/ChongMotaniSuboptimality.lean` + 4 helper modules (`06cefa0`, 7,775 lines, 18 headline theorems): `leanchecker` OK + `verify_proof --verify relay-channel` OK; proves exact CM11 = EGN(7), Channel $K$ Remark 6 resolution + strict cut-set gap, AND unconditional continuum strict suboptimality of Chong–Motani Thm 2 on $W_{\mathrm{CSI}}(\varepsilon, 6)$ for all $\varepsilon \in [4/5, 1)$ (both with and without delay, zero relay self-feedback).
+    - `Solutions/PrimitiveRelayChannelBscSupport/Maj3Disproof.lean` + `CfUpperBound.lean` (`c562cdf` / `3642442`): `disproof_maj3 : ¬ Statement` via zero-binning 3-rep majority at $p=19/40, R_0=1/3$ + sharp $s_p = k^2/(1+k^2)$ ceiling for all $k^3+k^2 \le 1$ (preserving `origin/main`'s `9236aa7` `disproof`).
+  - **Lean-gated manuscripts:**
+    - `paper/cost-free-coset-3dmbc/` (`a68b852`, **100% Lean-verified**, Pass-2 **`t-it-ready`**, registered in `build.py` — 18 papers total).
+    - `paper/primitive-bsc-relay-disproof/` (`7b71005` / `3642442`, Pass-2 mathematically verified, held at **`major-update`** per Lean-gating policy until Theorems 1 small-$p$, 2 $C'(0^+)=1$, 3, and 5 are also formalized in Lean 4).
+    - **Unlocked & ready for drafting:** `paper/chong-motani-relay-suboptimality/` (gated by `06cefa0`) and `paper/dms3-collision-discounted-disproof/` (gated by `aa0421a`).
+  - **Quantum world records (`3db6baf`, independently re-verified 45-digit Weyl-residual certificates):**
+    - `quantum-capacity-two-pauli`: audited Codex's `0.2565` (sound) and certified **$p_0 > 1313/5000 = 0.2626$**, rigorously refuting `hypotheses/coherent-information-rank2-curvature-criterion.md` ($p_{\mathrm{curv}} \approx 0.259635$).
+    - `quantum-capacity-depolarizing`: proved two-way LAN + degradation $I_c$ transfer and certified **$p_0 > 2031/10000 = 0.2031$** (beating `arXiv:2609.39747`'s `0.2029161`).
+  - **Opus NIT cross-audits (`5323417`):** `broadcast-channel`, `mac-deterministic-maximal-error-capacity`, `partially-asynchronous-mac`, and `gaussian-bc-feedback-sum-capacity` → `community-reviewed`; `dm-interference-channel-capacity` 11/11 rows independently re-certified in 128-bit Arb (kept `unverified` pending unread Etkin–Ordentlich 2011).
 
 - **2026-12-02, claude-main: Lean, validations; claims released.**
   - **Lean (9236aa7):** `Solutions/PrimitiveRelayChannelBsc.lean` proves `¬ Statement`. verify_proof OK, standard axioms; the coordinator re-ran it independently.
