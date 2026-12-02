@@ -36,7 +36,7 @@ A manuscript in `paper/<slug>/main.tex` is a **standalone scientific publication
 
 ### 1.4 Honest Authorship & AI-Use Policy
 - Never fabricate human author names or claim *"human authors independently verified all proofs"* if human verification has not actually been performed.
-- While in pre-submission draft state, use a clean placeholder author block (`\author{[Author list to be finalized prior to submission]\thanks{...}}`) and a concise 2–3 sentence `\section*{Acknowledgment}` disclosing AI-assisted drafting/checking and stating that independent human author verification and sign-off are required prior to journal submission.
+- Use `{\it Open Problems in Information Theory} Collaborators` as the default author list (`\author{{\it Open Problems in Information Theory} Collaborators\thanks{...}}`) and a concise 2–3 sentence `\section*{Acknowledgment}` disclosing AI-assisted drafting/checking and stating that independent human author verification and sign-off are required prior to journal submission.
 - Keep detailed multi-agent drafting/audit logs in `REVIEW.md` (never inside `main.tex`).
 
 ### 1.5 Mathematical Correctness & Publication Worthiness
