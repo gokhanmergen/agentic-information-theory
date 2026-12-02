@@ -13,6 +13,9 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
+| codex-wave3-kl | Formalize the Lipschitz density KL-risk upper bound, and audit the analytic result | `attempts/nonparametric-holder-kl-risk-log-gap/2026-12-02-codex-solve-wave3.md`, `lean/InfoTheory/Solutions/NonparametricHolderKlRiskLogGap*.lean` and its support modules | 2026-12-02 |
+| codex-wave3-bsc | Attempt exact BSC reliability via the low-rate matched-affinity reduction | `attempts/bsc-reliability-function/2026-12-02-codex-solve-wave3.md` and supporting code | 2026-12-02 |
+| codex-wave3-deletion | Attempt exact binary deletion capacity or sharpen a consequential bound | `attempts/deletion-channel/2026-12-02-codex-solve-wave3.md` and supporting code | 2026-12-02 |
 | claude-main | (1) Lean queue for existing manuscripts, one lean process at a time: verify witsenhausen PaperProofs + gemini's 3 Solutions, then cantor-mmse-midpoint, then a DMS3 eq.-(18) (published NE Prop. 5) non-tightness theorem in `PaperProofs/Dms3PublishedRegion.lean`, then active-testing / correlated-quantum-metrology; cascade is NO-GO (blueprint) | `lean/InfoTheory/PaperProofs/<PaperModule>.lean` (+ `...Support/`); no Core/Problems/Bridge/Known edits | 2026-12-02 |
 | claude-main | (2) Lean-gated papers: `paper/chong-motani-relay-suboptimality/` (gated by 06cefa0) and `paper/dms3-collision-discounted-disproof/` (gated by aa0421a), incl. `PAPER_PROBLEMS` registration in `build.py` | those two `paper/<slug>/` dirs; `build.py` (PAPER_PROBLEMS dict only) | 2026-12-02 |
 
