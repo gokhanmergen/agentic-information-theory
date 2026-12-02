@@ -41,7 +41,7 @@
 \newcommand{\Xhat}{\hat{X}}
 \newcommand{\xhat}{\hat{x}}
 
-\title{Strict Suboptimality of the Cuff--Su--El Gamal Single-Letter Outer Bound for Cascade Rate--Distortion with Side Information}
+\title{On the Looseness of the Cuff--Su--El Gamal Single-Letter Outer Bound for Cascade Rate--Distortion with Side Information}
 
 \author{[Author list to be finalized prior to submission]\thanks{Draft manuscript prepared for the \emph{IEEE Transactions on Information Theory}. Prepared and reviewed with AI assistance; human author verification and sign-off are required prior to submission.}}
 
@@ -50,7 +50,7 @@
 
 \begin{document}
 
-\markboth{Strict Suboptimality of the Cuff--Su--El Gamal Outer Bound for Cascade Rate--Distortion}{Strict Suboptimality of the Cuff--Su--El Gamal Outer Bound for Cascade Rate--Distortion}
+\markboth{Looseness of the Cuff--Su--El Gamal Outer Bound for Cascade Rate--Distortion}{Looseness of the Cuff--Su--El Gamal Outer Bound for Cascade Rate--Distortion}
 
 \maketitle
 
@@ -60,9 +60,9 @@ three-node cascade lossy source coding with side information exclusively at the
 intermediate node is strictly loose for finite-alphabet discrete memoryless
 sources, exhibiting an unbounded rate gap on the second link as alphabet size
 grows. We first show that this outer bound tensorizes exactly and contrast it
-with an exact multi-letter operational characterization, isolating local
-randomness ($H(\Xhat \mid X, Y) > 0$) as the sole structural separation from
-deterministic operational codes. We then establish an operational converse for
+with an exact multi-letter operational characterization: the two differ only
+in that the outer bound admits stochastic encoders, whose local randomness
+($H(\Xhat \mid X, Y) > 0$) is unavailable to deterministic operational codes. We then establish an operational converse for
 the continuous quadratic-Gaussian cascade: viewing the posterior given the
 first-hop message and side information as a Gaussian-damped exponential family,
 the posterior-mean map is a global $C^\infty$ diffeomorphism whose Jacobian
@@ -112,20 +112,31 @@ R_1 \ge I(X; U \mid Y), \qquad R_2 \ge I(X, Y; \Xhat).
 \end{equation}
 The first inequality is the Wyner--Ziv cut~\cite{WZ76} across Node~1; the
 second is the centralized rate--distortion cut across Nodes~1 and~2 together.
-Cuff, Su, and El~Gamal~\cite{CSE09} (\texttt{arXiv:0905.1883}, Thm.~4.1)
-presented~\eqref{eq:cse-outer} as an outer bound containing the operational
-rate--distortion region $\Rop(P_{X,Y}, d, D)$ and established its tightness
-only in special regimes (lossless computation of a function $f(X, Y)$,
-coordination targets satisfying $X - Y - \Xhat$ or $Y - X - \Xhat$, independent
-$(X,Y)$, and the Wyner--Ziv corner of the binary symmetric source under Hamming
-distortion), \emph{without conjecturing general tightness}. Whether
-$\Rout$ is tight for all finite-alphabet discrete memoryless sources (DMSs) and
-single-letter distortion measures remained a natural open question.
+Cuff, Su, and El~Gamal~\cite[Thm.~4.1]{CSE09} proved
+that~\eqref{eq:cse-outer} (stated there for a general distortion
+$d(x, y, \xhat)$) contains the rate--distortion region, and showed that it
+coincides with their inner bound~\cite[Thm.~3.1]{CSE09} for lossless
+computation of a function $f(X, Y)$ and for coordination targets satisfying
+$X - Y - \Xhat$ or $Y - X - \Xhat$~\cite[Sec.~V]{CSE09}; they did not
+conjecture general tightness. Whether $\Rout$ is tight for all finite-alphabet
+discrete memoryless sources (DMSs) and single-letter distortion measures has,
+to the best of our knowledge, remained open (we found no such statement in the
+work on cascade source coding reviewed in Section~\ref{sec:related}); El~Gamal and Kim note that the rate--distortion region of cascade
+coding for computing is not known in general~\cite[Ch.~21]{EGK11}.
 
 In this paper we settle that tightness question in the negative: the
-Cuff--Su--El~Gamal outer bound~\eqref{eq:cse-outer} is \emph{strictly
-suboptimal} for finite-alphabet DMSs, and the gap in $R_2$ at fixed $R_1$ and
-$D$ can be made \emph{arbitrarily large}.
+Cuff--Su--El~Gamal outer bound~\eqref{eq:cse-outer} is \emph{not tight} for
+finite-alphabet DMSs, and the gap in $R_2$ at fixed $R_1$ and $D$ can be made
+\emph{arbitrarily large}. The mechanism---the second hop must describe an
+estimate formed at the relay, so that distortion accumulates across the
+hops---is closely related to the distortion-accumulation phenomenon identified
+by Yang, Grover, and Kar~\cite{YGK17} for lossy computation of linear functions
+of independent Gaussian sources over tree networks, where it yields outer bounds
+exceeding cut-set bounds by arbitrarily large amounts. Our contributions are an
+exact, non-asymptotic Gaussian converse for the side-information model
+considered here, proved by a different (exponential-family change-of-variables)
+argument, and its transfer to finite alphabets, which is the setting in
+which~\eqref{eq:cse-outer} was formulated.
 
 \subsection{Related Work}\label{sec:related}
 
@@ -136,22 +147,22 @@ El~Gamal and Kim~\cite{EGK11}), each critically different from the Node-2-only
 model studied here:
 \begin{itemize}
 \item \textbf{Better side information at the final node:} Vasudevan, Tian, and
-  Diggavi~\cite{VTD06} studied a three-node cascade with side information $Y$ at
-  the intermediate node and $Z$ at the final node under the degraded Markov
-  chain $X - Z - Y$ (so the final decoder has \emph{stronger} side information
-  than the relay), deriving general bounds and solving the quadratic-Gaussian
-  case via jointly Gaussian auxiliaries.
+  Diggavi~\cite{VTD06} studied a three-node cascade in which both downstream
+  nodes reconstruct $X$, with side information $Y$ at the intermediate node and
+  $Z$ at the final node under the degraded Markov chain $X - Z - Y$ (so the
+  final decoder has \emph{stronger} side information than the relay), deriving
+  inner and outer bounds that coincide in the quadratic-Gaussian case.
 \item \textbf{Side information at the first two nodes:} Permuter and
-  Weissman~\cite{PW12} and Tandon, Mohajer, and Poor~\cite{TMP12} characterized
-  cascade and triangular rate--distortion regions when side information $Y$ is
-  available at \emph{both} Node~1 and Node~2 (and not at Node~3), obtaining
-  $R_1 \ge I(X; \Xhat \mid Y)$ and $R_2 \ge I(X, Y; \Xhat)$ when only Node~3
-  reconstructs $X$; Chia, Permuter, and Weissman~\cite{CPW12} extended this to
-  cascade, triangular, and two-way networks with additional degraded side
-  information at Node~3, solving the quadratic-Gaussian case in all of these
-  settings. Because Node~1 knows $Y^n$, it can directly form the reconstruction
-  codebook for Node~3 and bin it against $Y^n$, making~\eqref{eq:cse-outer}
-  tight.
+  Weissman~\cite[Thm.~1]{PW12} characterized the cascade rate--distortion
+  region when side information $Y$ is available at \emph{both} Node~1 and
+  Node~2 (and not at Node~3); when only Node~3 reconstructs $X$, their region
+  reduces to $R_1 \ge I(X; \Xhat \mid Y)$ and $R_2 \ge I(X, Y; \Xhat)$ over
+  test channels $p(\xhat \mid x, y)$. Chia, Permuter, and
+  Weissman~\cite{CPW12} extended this to cascade, triangular, and two-way
+  settings in which Node~3 observes a degraded version of the side information,
+  with explicit quadratic-Gaussian characterizations. Because Node~1 knows
+  $Y^n$, it can directly form the reconstruction codebook for Node~3 and bin it
+  against $Y^n$; the difficulty studied here disappears.
 \item \textbf{Common reconstruction constraints:} Ahmadi, Tandon, Simeone, and
   Poor~\cite{ATSP13} studied Heegard--Berger and cascade source coding problems
   under common reconstruction constraints, where the encoder (or intermediate
@@ -161,24 +172,46 @@ model studied here:
   coding model where Node~1 observes only $X^n$, Node~2 observes $(M_1, Y^n)$,
   and Node~3 observes only $M_2$ (for general distortion $d(x, y, \xhat)$). They
   characterized the lossless function-computation region, established the
-  single-letter outer bound~\eqref{eq:cse-outer}, and proved a general inner
-  bound balancing \emph{relaying} ($V$) and \emph{recompression} ($U$):
+  single-letter outer bound~\eqref{eq:cse-outer}~\cite[Thm.~4.1]{CSE09}, and
+  proved a general inner bound~\cite[Thm.~3.1]{CSE09} balancing
+  \emph{relaying} ($V$) and \emph{recompression} ($U$), which in our notation
+  (the roles of the two auxiliaries are interchanged relative
+  to~\cite{CSE09}) reads
   \begin{equation}\label{eq:cse-inner}
   R_1 \ge I(X; U, V \mid Y), \qquad R_2 \ge I(X; V) + I(U, Y; \Xhat \mid V),
   \end{equation}
   over $(U, V) - X - Y$ and $X - (U, V, Y) - \Xhat$. For estimating the sum
   $X + Y$ of jointly Gaussian sources under mean-squared-error (MSE)
-  distortion, they analyzed the
-  inner bound~\eqref{eq:cse-inner} and identified a variance threshold between
-  relaying and recompression. Related strong converses and rate-region
-  approximations for multiterminal source coding were developed by Gu, Jana, and
-  Effros~\cite{GJE08} and Gu and Effros~\cite{GE09}, and the broader role of
-  local versus common randomness in network coordination was investigated by
-  Cuff, Permuter, and Cover~\cite{CPC10} and Cuff and Zhao~\cite{CZ11}.
-\item \textbf{Cascade source coding with erased side information:} Closely
-  related to the binary erasure example of Section~\ref{sec:bec}, Tandon,
-  Mohajer, and Poor~\cite{TMP11} investigated cascade lossy source coding when
-  side information is subject to random erasures.
+  distortion, they evaluated~\eqref{eq:cse-inner} with Gaussian auxiliaries,
+  identified a variance threshold between relaying and recompression, and
+  showed that their inner bound and a cut-set relaxation of their outer bound
+  differ in sum rate by at most one bit when $\Var(X) \le \Var(Y)$
+  \cite[Lemma~5.1]{CSE09}. The cascade multiterminal network was also studied
+  as a coordination problem by Cuff, Permuter, and Cover~\cite[Thm.~8]{CPC10},
+  who showed that common randomness does not enlarge empirical coordination
+  regions~\cite[Thm.~2]{CPC10}. In a related implicit-communication setting,
+  where a downstream node observes only an action sequence $A$ generated from
+  the source and produces $B$, Cuff and Zhao~\cite{CZ11} showed that the
+  achievability condition is $H(A) \ge I(X; A, B)$: an entropy, rather than a
+  mutual information, appears on the resource side, as it does for the second
+  hop of an operational cascade code (Remark~\ref{rem:local-rand}).
+\item \textbf{Distortion accumulation in in-network computation:} Yang,
+  Grover, and Kar~\cite{YGK17} showed, for lossy computation of a linear
+  function of independent Gaussian sources over a tree network, that the
+  overall MMSE distortion is the sum of incremental distortions along the
+  links, and derived sum-rate outer bounds that exceed the cut-set bound by an
+  amount that can be arbitrarily large (growing with the number of nodes on a
+  line network). Our Gaussian converse (Theorem~\ref{thm:gauss-conv}) exploits
+  the same accumulation effect on a single two-hop cascade with correlated side
+  information, but bounds the differential entropy of the relay's estimate
+  exactly through an exponential-family change of variables rather than through
+  a small-distortion perturbation argument, and is valid at every rate.
+\item \textbf{Cascade source coding with erased side information:} Tandon,
+  Mohajer, and Poor~\cite{TMP11} studied the cascade problem in which both
+  downstream nodes reconstruct an equiprobable binary source under Hamming
+  distortion and the side information is an erased version of the source, and
+  characterized the rate--distortion region in several configurations of
+  side-information availability.
 \end{itemize}
 
 \subsection{Overview of Contributions}\label{sec:contrib}
@@ -225,8 +258,9 @@ Our results are organized into four theorems:
   disproof of $\Rout \subseteq \Rop$ at $\Delta = 5 \times 10^{-3}$ and
   $L = 9.0$ ($K = 3601$, without EPI) with an unbounded gap
   $\frac{1}{2}\log_2(1/\Delta) - O(1) \to +\infty$ as $\Delta \to 0$.
-  Separate supporting numerical quadrature with Lloyd--Max
-  quantization~\cite{Max60,Lloyd82} (not part of the rigorous proof) observes a
+  Separate supporting floating-point computations with scalar quantizers
+  obtained by Lloyd iterations~\cite{Max60,Lloyd82} (not part of the rigorous
+  proof) observe a
   strict gap down to $K = 96$ with EPI and $K = 200$ without EPI.
 \item \textbf{Binary erasure side information---inner--outer separation
   (Theorem~\ref{thm:bec}):} For the minimal three-symbol side-information
@@ -249,7 +283,7 @@ Theorem~\ref{thm:tensor}. Section~\ref{sec:gauss} proves the
 quadratic-Gaussian converse, Theorem~\ref{thm:gauss-conv}.
 Section~\ref{sec:finite} transfers it to finite alphabets
 (Theorem~\ref{thm:finite}), first analytically on a uniform grid
-(Section~\ref{sec:analytical}) and then numerically with Lloyd--Max
+(Section~\ref{sec:analytical}) and then numerically with Lloyd-iteration
 quantizers (Section~\ref{sec:lloydmax}). Section~\ref{sec:bec} treats the
 binary erasure example (Theorem~\ref{thm:bec}), and
 Section~\ref{sec:discussion} lists open problems.
@@ -270,8 +304,14 @@ Let $\calX$, $\calY$, and $\hat{\calX}$ be finite nonempty alphabets, let
 $P_{X,Y}$ be a joint probability mass function on $\calX \times \calY$, and let
 $d : \calX \times \hat{\calX} \to \R_{\ge 0}$ be a single-letter distortion
 measure. For $(X_i, Y_i)_{i=1}^n \stackrel{\mathrm{i.i.d.}}{\sim} P_{X,Y}$ and
-a distortion threshold $D \ge 0$, we use the standard operational definition of
-cascade achievability~\cite{CSE09}.
+a distortion threshold $D \ge 0$, we use the following expected-distortion
+definition of cascade achievability. (Cuff, Su, and El~Gamal~\cite{CSE09}
+require instead that the empirical distortion exceed $D$ with vanishing
+probability at some blocklength, and take a closure. Since $d$ is bounded, a
+code meeting their criterion is a deterministic code with small expected
+excess distortion, so by Theorem~\ref{thm:tensor} (Part~2) every rate pair
+achievable in their sense lies in $\Rop$; as our converse bounds are continuous
+in $(R_1, D)$, they apply a fortiori to their criterion.)
 
 \begin{definition}[Operational cascade rate--distortion region]\label{def:op}
 A rate pair $(R_1, R_2) \in \R_{\ge 0}^2$ is \emph{operationally achievable} at
@@ -462,7 +502,13 @@ $\frac{1}{n}I(X^n; U^{(n)} \mid Y^n) \le R_1$ and
 $\frac{1}{n}I(X^n, Y^n; \Xhat^n) \le R_2$. For any deterministic code in
 Part~2, $H(U^{(n)} \mid X^n) = 0$ and $H(\Xhat^n \mid X^n, Y^n) = 0$, so
 $I(X^n; U^{(n)} \mid Y^n) = H(U^{(n)} \mid Y^n)$ and
-$I(X^n, Y^n; \Xhat^n) = H(\Xhat^n)$. Thus the \emph{only} structural difference
+$I(X^n, Y^n; \Xhat^n) = H(\Xhat^n)$. Conversely, any randomness of $\Xhat$
+given $(U, Y)$ in Definition~\ref{def:outer} can be absorbed into $U$ (functional
+representation, preserving both Markov chains and $I(X; U \mid Y)$ when the
+added randomness is independent of everything else), so by
+Theorem~\ref{thm:tensor} the two regions are the closures of the same
+multi-letter expressions, taken over stochastic $U^{(n)}$ for $\Rout$ and over
+deterministic $U^{(n)} = f_1(X^n)$ for $\Rop$. In this sense the difference
 between $\Rout$ and $\Rop$ is that $\Rout$ permits stochastic encoding
 $H(U^{(n)} \mid X^n) > 0$, which allows $H(\Xhat^n \mid X^n, Y^n) > 0$ even
 when $\Xhat^n = f_2(U^{(n)}, Y^n)$ is deterministic of $(U^{(n)}, Y^n)$. That
@@ -472,18 +518,23 @@ operational code cannot inject independent noise into $\Xhat^n$ at Node~1
 without paying for it in $H(M_1)$ (and cannot match it to $X^n$ at Node~2
 without $X^n$).
 
-This explains why $\Rout$ \emph{is} tight in several familiar degenerate cases:
-(i) lossless reconstruction of a function $f(X)$ ($D = 0$), where
-$H(f(X) \mid X, Y) = 0$ precludes cancellation; (ii) independent $(X, Y)$,
-where $X - U - \Xhat$ collapses the problem to point-to-point rate--distortion;
-and (iii) the binary symmetric source $(X, Y)$ under Hamming distortion at the
-Wyner--Ziv corner ($D < p$), where the optimal Wyner--Ziv reconstruction
-$\Xhat^* = U^*$ ignores $Y$, so Node~2 can simply forward the Wyner--Ziv
-codeword index of $U^{*n}$ at rate $I(X; U^*) = I(X, Y; \Xhat^*)$. In contrast,
-when $\Xhat^*$ genuinely combines $U^*$ and $Y$ over large (or continuous)
+This heuristic is consistent with the cases in which $\Rout$ is known or easily
+seen to be tight: (i) lossless reconstruction of a function $f(X, Y)$
+($D = 0$)~\cite{CSE09}, where $H(f(X, Y) \mid X, Y) = 0$ precludes
+cancellation; (ii) independent $(X, Y)$ with $d = d(x, \xhat)$, where
+$I(X, Y; \Xhat) \ge I(X; \Xhat)$ and $I(X; U \mid Y) = I(X; U) \ge I(X; \Xhat)$
+reduce both cuts to the point-to-point rate--distortion function; and (iii) the
+doubly symmetric binary source with crossover probability $p$ under Hamming
+distortion, at Wyner--Ziv corners where $\RWZ(D) = h_2(p \ast D) - h_2(D)$
+(with $p \ast D := p(1 - D) + (1 - p)D$) is attained by a reconstruction $\Xhat^* = U^*$ that does not use $Y$: there
+Node~2 can forward the Wyner--Ziv codeword index at rate
+$I(X; U^*) = 1 - h_2(D)$, which equals the point-to-point lower bound
+$R_2 \ge I(X, Y; \Xhat) \ge I(X; \Xhat) \ge 1 - h_2(D)$. In contrast, when
+$\Xhat^*$ genuinely combines $U^*$ and $Y$ over large (or continuous)
 alphabets, $H(\Xhat^*)$ and $H(\Xhat^* \mid X, Y)$ both diverge while their
-difference $I(X, Y; \Xhat^*)$ remains $O(1)$---a cancellation impossible
-operationally.
+difference $I(X, Y; \Xhat^*)$ remains bounded---a cancellation that
+Sections~\ref{sec:gauss} and~\ref{sec:finite} show to be operationally
+impossible.
 \end{remark}
 
 \section{Operational Converse for the Continuous Quadratic-Gaussian Cascade}\label{sec:gauss}
@@ -831,6 +882,24 @@ which divides by $\ln 2$ to give~\eqref{eq:conv-basic}. Replacing
 $\frac{1}{2}\log_2(1 + \sigma_N^{-2} 2^{-2 R_1})$, yielding~\eqref{eq:conv-epi}.
 \end{IEEEproof}
 
+\begin{remark}[Common randomness at Nodes~1 and~2]\label{rem:common-rand}
+Theorem~\ref{thm:gauss-conv} remains valid if Nodes~1 and~2 share a random
+variable $K$ independent of $(X^n, Y^n)$ (unavailable to Node~3) and use maps
+$\tilde{f}_1(\cdot, K)$, $\tilde{f}_2(\cdot, \cdot, K)$ with the same message
+sets. Indeed, for each realization $K = k$ the code is deterministic with some
+distortion $D_k$ satisfying $\E[D_K] \le D_G$, so the theorem gives $D_k > v_0$
+and $R_2 \ge \varphi(D_k)$, where
+$\varphi(D) := \frac{1}{2}\log_2 \frac{v_0^2}{\sigma_N^2 (D - v_0)}$ is convex
+and decreasing on $(v_0, \infty)$; Jensen's inequality yields
+$R_2 \ge \E[\varphi(D_K)] \ge \varphi(\E[D_K]) \ge \varphi(D_G)$, and likewise
+for~\eqref{eq:conv-epi}. The same argument applies to the finite-alphabet
+pullback of Section~\ref{sec:finite}: applying Minkowski's inequality to each
+realization gives Gaussian distortions $(\sqrt{D_k} + \eta_X)^2$, whose average
+is at most $(\sqrt{\E[D_K]} + \eta_X)^2$ by concavity of
+$D \mapsto (\sqrt{D} + \eta_X)^2$, after which the argument above applies. (An analogous statement for empirical
+coordination is~\cite[Thm.~2]{CPC10}.)
+\end{remark}
+
 \begin{remark}[Geometric intuition]
 Why does $R_2$ blow up as $R_1 \downarrow \RWZ(D_G)$? Approaching the
 Wyner--Ziv rate forces the conditional error $\|X^n - T^n\|^2/n$ close to its
@@ -894,8 +963,8 @@ For every $\Delta > 0$, $M \ge 1$, $\delta > 0$, and $M_\delta \ge 1$, the pair
 $(R_1^*(\delta), R_2^*(\delta))$ belongs to
 $\Rout(P_\Delta, d_\Delta, D_\Delta(\delta))$. Moreover:
 \begin{enumerate}
-\item \emph{(Unbounded rate gap)} Taking $L = M\Delta = \Delta^{-1}$ (with
-  $M = \lceil \Delta^{-2}\rceil$) and choosing $\delta > 0$ sufficiently small
+\item \emph{(Unbounded rate gap)} Taking $M := \lceil \Delta^{-2}\rceil$ (so
+  that $L = M\Delta \ge \Delta^{-1}$) and choosing $\delta > 0$ sufficiently small
   (with $L_\delta$ sufficiently large) as $\Delta \to 0$, every pair
   $(R_1^*(\delta), R_2) \in \Rop(P_\Delta, d_\Delta, D_\Delta(\delta))$ must
   satisfy
@@ -909,7 +978,7 @@ $\Rout(P_\Delta, d_\Delta, D_\Delta(\delta))$. Moreover:
   such that $(R_1^*, R_2^* + B) \notin \Rop(P_\Delta, d_\Delta, D)$.
 \item \emph{(Explicit zero-quadrature disproof)} At $\Delta = 5 \times 10^{-3}$
   and $L = 9.0$ ($M = 1800$, alphabet size $K = 3601$), for sufficiently small
-  finite $\delta > 0$, $(R_1^*(\delta), R_2^*(\delta)) \in \Rout(P_\Delta, d_\Delta, D_\Delta(\delta))$
+  $\delta > 0$ and sufficiently large $L_\delta$, $(R_1^*(\delta), R_2^*(\delta)) \in \Rout(P_\Delta, d_\Delta, D_\Delta(\delta))$
   satisfies $R_2^*(\delta) \le 1.29534$~bits, whereas every operationally
   achievable $(R_1^*(\delta), R_2) \in \Rop(P_\Delta, d_\Delta, D_\Delta(\delta))$
   requires $R_2 \ge 1.45337$~bits by the elementary bound~\eqref{eq:conv-basic}
@@ -1052,12 +1121,11 @@ $\Xhat_\Delta^{(\infty)} := Q_\Delta(Z_{\mathrm{hat}})$.
   \begin{equation}\label{eq:finite-lb}
   R_2 \ge \frac{1}{2}\log_2 \frac{(v_0^{\mathrm{lb}})^2}{D_G^{\mathrm{ub}} - v_0^{\mathrm{lb}} + \gamma}
   \end{equation}
-  (with the same conclusion holding a fortiori if $D_G(\delta, 0) \le v_0^{\mathrm{lb}} \le v_0(\delta, 0)$,
-  which is impossible).
 \end{enumerate}
 
-\emph{Proof of Part~1.} Take $L = \Delta^{-1}$ (with $M = \lceil \Delta^{-2}\rceil$).
-Because $T(\sigma, \Delta^{-1})$ decays super-polynomially as $\Delta \to 0$,
+\emph{Proof of Part~1.} Take $M := \lceil \Delta^{-2}\rceil$, so that
+$L = M\Delta \ge \Delta^{-1}$. Because $T(\sigma, L)$ is decreasing in $L$ and
+$T(\sigma, \Delta^{-1})$ decays super-polynomially as $\Delta \to 0$,
 $\eta_X, \eta_Y, \eta_{\Xhat} = \frac{\Delta}{2} + o(\Delta)$. Substituting
 into~\eqref{eq:R1-ub}--\eqref{eq:R2-ub} yields
 \begin{align*}
@@ -1090,18 +1158,20 @@ outward-rounded bounds $\eta_X \le 2.50001 \times 10^{-3}$,
 $\eta_Y \le 2.50334 \times 10^{-3}$, and
 $\eta_{\Xhat} \le 2.50021 \times 10^{-3}$. Evaluating~\eqref{eq:R1-ub}--\eqref{eq:R2-ub}
 and~\eqref{eq:finite-lb} directly from these exact closed-form expressions
-(rounding each reported bound outward) gives $R_1^{\mathrm{ub}} \le 0.50383$,
+(in 60-significant-digit arithmetic, rounding each reported bound outward) gives $R_1^{\mathrm{ub}} \le 0.50383$,
 $D_G^{\mathrm{ub}} \le 0.25693$, $v_0^{\mathrm{lb}} \ge 0.24867$,
 $D_G^{\mathrm{ub}} - v_0^{\mathrm{lb}} \le 0.00825$,
 $R_2^{\mathrm{ub}} \le 1.29534$~bits, and
 \[
 \frac{1}{2}\log_2\frac{(v_0^{\mathrm{lb}})^2}{D_G^{\mathrm{ub}} - v_0^{\mathrm{lb}}} \ge 1.45337\text{ bits},
 \]
-leaving a strict contradiction margin exceeding $0.15803$~bits (and exceeding
+where the final bounds are evaluated from the unrounded quantities (the
+rounded intermediate values are displayed for orientation only), leaving a
+strict contradiction margin exceeding $0.15803$~bits (and exceeding
 $0.44924$~bits using~\eqref{eq:conv-epi}, which adds
 $\frac{1}{2}\log_2(1 + 2^{-2 R_1^{\mathrm{ub}}}) \ge 0.29120$~bits to yield an
 EPI lower bound of at least $1.74457$~bits). Choosing $\delta > 0$ sufficiently
-small preserves the strict inequality.
+small (and $L_\delta$ sufficiently large) preserves the strict inequality.
 \end{IEEEproof}
 
 Table~\ref{tab:analytical} records the purely analytical bounds across grid
@@ -1125,12 +1195,18 @@ $10^{-4}$ & $12.0$ & $240{,}001$ & $0.50008$ & $0.00016$ & $1.29254$ & $4.28671$
 \end{tabular}
 \end{table}
 
-\subsection{Smaller-Alphabet Refinement via Lloyd--Max Quantization}\label{sec:lloydmax}
+\subsection{Smaller-Alphabet Numerical Evidence via Lloyd Iterations}\label{sec:lloydmax}
 
 While Part~2 of Theorem~\ref{thm:finite} prioritizes a purely analytical proof
 with zero numerical integration, replacing the uniform grid by a $K$-level
-Lloyd--Max MSE-optimal scalar quantizer~\cite{Max60,Lloyd82} for
-$X_G \sim \mathcal{N}(0, 1)$ (and scaled bins for $Y_G, U_G, \Xhat_G$), while
+scalar quantizer for $X_G \sim \mathcal{N}(0, 1)$ obtained by $60$ Lloyd
+iterations~\cite{Max60,Lloyd82} started from a uniform grid on
+$[-\ell_K, \ell_K]$, $\ell_K := \min(5.5, 1.5 + 0.7\ln K)$ (not iterated to
+convergence, so its mean-squared error, reported exactly as $\eta_X^2$ in
+Table~\ref{tab:lloydmax}, exceeds the Lloyd--Max optimum), with the bins for
+$Y_G$ and $U_G$ obtained by scaling the bin edges by the respective standard
+deviations and reconstruction points for $\Xhat$ obtained by scaling the
+centroids by $\sqrt{1 - D_{\mathrm{cont}}}$, while
 evaluating $P_\Delta$ via $80$-point Gauss--Legendre quadrature and computing
 $(R_1^*, R_2^*, D_\Delta)$ directly for the exact finite-alphabet witness,
 reduces the alphabet size needed
@@ -1145,7 +1221,7 @@ quadrature), whereas Theorem~\ref{thm:finite} is purely analytical.
 
 \begin{table}[t]
 \centering
-\caption{Supporting numerical evidence (not part of the analytical proof of Theorem~\ref{thm:finite}): Lloyd--Max quantized Gaussian counterexample search via floating-point $80$-point Gauss--Legendre quadrature. All rates in bits.}
+\caption{Supporting numerical evidence (not part of the analytical proof of Theorem~\ref{thm:finite}): quantized Gaussian counterexample search with the Lloyd-iteration quantizers of Section~\ref{sec:lloydmax}, using floating-point $80$-point Gauss--Legendre quadrature. All rates in bits.}
 \label{tab:lloydmax}
 \begin{tabular}{ccccccc}
 \toprule
@@ -1180,8 +1256,12 @@ Y := \begin{cases} X, & \text{if } E = 0,\\ e, & \text{if } E = 1, \end{cases}
 \]
 under Hamming distortion $d_H(x, \xhat) := \ind{x \neq \xhat}$ and
 $0 < D < \varepsilon/2$. Set $q := D/\varepsilon \in (0, \frac{1}{2})$. The
-Wyner--Ziv rate--distortion function is
-$\RWZ(D) = \varepsilon(1 - h_2(q))$~\cite{WZ76}.
+Wyner--Ziv rate--distortion function~\cite{WZ76} is
+$\RWZ(D) = \varepsilon(1 - h_2(q))$: it is achieved by the test channel in
+Part~1 of Theorem~\ref{thm:bec} below, and for any admissible auxiliary $W$
+with reconstruction $\Xhat = f(W, Y)$ one has
+$I(X; W \mid Y) = \varepsilon I(X; W) \ge \varepsilon I(X; \Xhat \mid E = 1) \ge \varepsilon(1 - h_2(d_1))$
+with $d_1 := \Pr(\Xhat \neq X \mid E = 1) \le D/\varepsilon$.
 
 Recall the Cuff--Su--El~Gamal inner bound $\Rincse(P_{X,Y}, d_H, D)$~\cite{CSE09},
 defined as the convex hull (all finite time-sharing mixtures) of all pairs
@@ -1190,7 +1270,9 @@ $(\calU, \calV)$ and joint distribution with $(U, V) - X - Y$,
 $X - (U, V, Y) - \Xhat$, and $\E[d_H(X, \Xhat)] \le D$ (by standard
 Carath\'eodory cardinality bounds on $(\calU, \calV)$~\cite{CSE09,EGK11}, the
 set of achievable single-letter $(R_1, R_2, D)$ triples is compact, so its
-convex hull is already closed).
+convex hull is already closed). Cuff, Su, and El~Gamal observe that their
+region is already convex and state it with strict inequalities; neither
+difference affects the statements below, which concern closed sets.
 
 \begin{theorem}[Binary erasure side information at the Wyner--Ziv corner]\label{thm:bec}
 For the binary erasure side-information source with $\varepsilon \in (0, 1)$,
@@ -1262,7 +1344,10 @@ as $\RWZ'(D) < 0$. Consequently, for any finite convex combination
 $\sum_j \alpha_j (R_{1,j}, R_{2,j}, D_j)$ ($\alpha_j > 0$, $\sum_j \alpha_j = 1$)
 of valid single-letter tuples with $\sum_j \alpha_j D_j \le D$ and
 $\sum_j \alpha_j R_{1,j} \le \RWZ(D)$, the Wyner--Ziv converse
-$R_{1,j} \ge \RWZ(D_j)$ gives
+$R_{1,j} \ge \RWZ(D_j)$ (which holds also for randomized reconstructions: the
+argument preceding Theorem~\ref{thm:bec} with $W = (U, V)$ only uses
+$X - W - \Xhat$ given $E = 1$, which follows from $X - (U, V, Y) - \Xhat$)
+gives
 \begin{align*}
 \RWZ(D)
 &\ge \sum_j \alpha_j R_{1,j} \ge \sum_j \alpha_j \RWZ(D_j)
@@ -1367,7 +1452,9 @@ Finally, we lower-bound both terms on the right-hand side of
   \]
   Averaging over $V$ and substituting
   $I(U; \Xhat \mid V, E = 1) = I(U; X \mid V, E = 1) + I(U; \Xhat \mid X, V, E = 1)$
-  (since $X - (U, V) - \Xhat$) gives
+  (expand $I(U; X, \Xhat \mid V, E = 1)$ in both orders and use
+  $I(U; X \mid \Xhat, V, E = 1) = 0$, which holds because $X - \Xhat - (U, V)$
+  given $E = 1$) gives
   \begin{equation}\label{eq:bec-term2}
   I(U; \Xhat \mid X, V, E = 1)
   \ge \frac{4q(1 - q)}{(1 - 2q)^2}\, I(X; U \mid V).
@@ -1387,16 +1474,16 @@ bound~\eqref{eq:bec-univ-lb}.
 
 \begin{table}[t]
 \centering
-\caption{Binary erasure side information at the Wyner--Ziv corner $R_1 = \RWZ(D)$ ($q = D/\varepsilon$). All rates in bits.}
+\caption{Binary erasure side information at the Wyner--Ziv corner $R_1 = \RWZ(D)$ ($q = D/\varepsilon$). All rates in bits; the last column is rounded down, all other entries to the nearest $10^{-5}$.}
 \label{tab:bec}
 \begin{tabular}{ccccccc}
 \toprule
 $(\varepsilon, D)$ & $\RWZ(D)$ & $R_2^{\mathrm{outer}}$ & $R_2^{\mathrm{relay}}$ & $R_2^{\mathrm{recomp}}$ & $R_2^{\mathrm{relay}} - R_2^{\mathrm{outer}}$ & Univ.\ LB~\eqref{eq:bec-univ-lb}\\
 \midrule
-$(0.50, 0.125)$ & $0.09436$ & $0.59436$ & $0.73229$ & $1.00000$ & $+0.13793$ & $+0.03539$\\
-$(0.50, 0.050)$ & $0.26550$ & $0.76550$ & $0.81740$ & $1.00000$ & $+0.05190$ & $+0.00299$\\
-$(0.40, 0.100)$ & $0.07549$ & $0.67549$ & $0.79856$ & $1.00000$ & $+0.12307$ & $+0.03397$\\
-$(0.80, 0.200)$ & $0.15098$ & $0.35098$ & $0.47512$ & $1.00000$ & $+0.12414$ & $+0.02265$\\
+$(0.50, 0.125)$ & $0.09436$ & $0.59436$ & $0.73229$ & $1.00000$ & $+0.13793$ & $+0.03538$\\
+$(0.50, 0.050)$ & $0.26550$ & $0.76550$ & $0.81740$ & $1.00000$ & $+0.05190$ & $+0.00298$\\
+$(0.40, 0.100)$ & $0.07549$ & $0.67549$ & $0.79856$ & $1.00000$ & $+0.12307$ & $+0.03396$\\
+$(0.80, 0.200)$ & $0.15098$ & $0.35098$ & $0.47512$ & $1.00000$ & $+0.12414$ & $+0.02264$\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -1408,13 +1495,15 @@ $(\RWZ(D), 1 - \varepsilon h_2(D/\varepsilon))$ is not operationally achievable,
 i.e., $(\RWZ(D), R_2^{\mathrm{outer}}) \notin \Rop(P_{X,Y}, d_H, D)$.
 \end{conjecture}
 
-Note that any operational code at $(R_1, R_2) = (\RWZ(D), R_2^{\mathrm{outer}})$
-must satisfy $\frac{1}{n}I(\Xhat^n; E^n) \to 0$ (since
-$H(\Xhat^n) = I(\Xhat^n; E^n) + H(\Xhat^n \mid E^n)$ and
-$\frac{1}{n}H(\Xhat^n \mid E^n) \ge 1 - \varepsilon h_2(D/\varepsilon) - o(1)$).
-Proving $\frac{1}{n}I(\Xhat^n; E^n) = \Omega(1)$ for arbitrary nonlinear
-deterministic vector quantizers remains an open discrete analog of
-Theorem~\ref{thm:gauss-conv} (cf.\ Tandon, Mohajer, and Poor~\cite{TMP11}).
+Heuristically, an operational code at $(R_1, R_2) = (\RWZ(D), R_2^{\mathrm{outer}})$
+would have to make its reconstruction nearly independent of the erasure
+pattern, i.e., $\frac{1}{n}I(\Xhat^n; E^n) \to 0$, because
+$H(\Xhat^n) = I(\Xhat^n; E^n) + H(\Xhat^n \mid E^n)$ and one expects
+$\frac{1}{n}H(\Xhat^n \mid E^n) \ge 1 - \varepsilon h_2(D/\varepsilon) - o(1)$
+at the Wyner--Ziv corner; making this rigorous requires a stability version of
+the Wyner--Ziv converse, which we do not pursue. Proving
+$\frac{1}{n}I(\Xhat^n; E^n) = \Omega(1)$ for arbitrary deterministic vector
+quantizers would be a discrete analog of Theorem~\ref{thm:gauss-conv}.
 
 \section{Discussion and Open Problems}\label{sec:discussion}
 
@@ -1422,8 +1511,10 @@ We have settled negatively the tightness question for the Cuff--Su--El~Gamal
 single-letter outer bound~\eqref{eq:cse-outer} (which~\cite{CSE09} formulated
 as an outer bound without conjecturing general tightness), proving that $\Rout$
 is strictly loose for finite-alphabet discrete memoryless sources with an
-unbounded rate gap in $R_2$ driven by the local-randomness obstruction between
-stochastic single-letter auxiliaries and deterministic operational codes.
+unbounded rate gap in $R_2$. Heuristically, the gap reflects the difference
+between stochastic single-letter auxiliaries and deterministic operational
+codes (Remark~\ref{rem:local-rand}); rigorously, it is driven by the
+accumulation of distortion across the two hops (Section~\ref{sec:gauss}).
 Several natural questions remain open:
 
 \begin{enumerate}
@@ -1436,16 +1527,13 @@ Several natural questions remain open:
   Section~\ref{sec:gauss}. In particular, it is open whether the
   Cuff--Su--El~Gamal inner bound~\eqref{eq:cse-inner} is tight for the
   quadratic-Gaussian cascade at all $R_1 > \RWZ(D_G)$.
-\item \textbf{Role of common randomness:} If Node~1 and Node~2 share unlimited
-  common randomness $K_0$ (independent of $(X^n, Y^n)$ and unavailable to
-  Node~3), can Node~1 and Node~2 exploit $K_0$ via randomized encoding to break
-  the deterministic converse of Theorem~\ref{thm:gauss-conv} and achieve
-  $\Rout$? Conversely, does private local randomness at Node~1 alone (not
-  shared with Node~2) fail to enlarge $\Rop$ (since averaging over private
-  randomness at Node~1 leaves a deterministic realization with no worse average
-  distortion)? The answer to the second question is immediate by convexity; the
-  first question connects cascade source coding directly to coordination
-  capacity~\cite{CPC10}.
+\item \textbf{Improved single-letter outer bounds:} By
+  Remark~\ref{rem:common-rand}, neither private randomness at Node~1 nor
+  common randomness shared by Nodes~1 and~2 can realize the local randomness
+  permitted in $\Rout$ in the Gaussian case. A natural goal is a computable
+  single-letter outer bound that accounts for the accumulation of distortion
+  across the two hops, in the spirit of the incremental-distortion bounds
+  of~\cite{YGK17}, for general finite-alphabet sources.
 \item \textbf{Small-alphabet operational converses:} Resolving
   Conjecture~\ref{conj:bec} would yield a counterexample to
   $\Rout \subseteq \Rop$ with $|\calX| = |\hat{\calX}| = 2$ and $|\calY| = 3$,
@@ -1456,10 +1544,10 @@ Several natural questions remain open:
 
 \section*{Acknowledgment}
 
-Initial mathematical derivations, numerical verification scripts, manuscript
-drafting, and an independent line-by-line audit of the proofs were carried out
-with AI assistance under human editorial oversight. Independent human expert
-verification and sign-off are required prior to submission.
+The mathematical derivations, numerical verification scripts, manuscript
+drafting, and line-by-line audits of the proofs were carried out with AI
+assistance. Independent human expert verification of all proofs and
+computations, and author sign-off, are required prior to submission.
 
 \bibliographystyle{IEEEtran}
 \bibliography{references}
