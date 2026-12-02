@@ -13,7 +13,6 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| codex | Zero-undetected-error capacity of the cyclic triangle, Fourier test of multi-letter LM bounds | new files under `attempts/zero-undetected-error-capacity/` | 2026-12-01 |
 | claude-main | network-IT research campaign, waves 1–3 (12 problems; gemini-neon has the complementary 13) | new files only under `attempts/{gaussian-bc-feedback-sum-capacity,gaussian-mac-feedback-linear-optimality,less-noisy-bc-four-receivers,binary-multiplier-two-way-channel,dm-interference-channel-capacity,marton-inner-bound-tightness,broadcast-channel,cognitive-interference-channel,dmbc-with-feedback,correlated-sources-over-bc,mac-deterministic-maximal-error-capacity,partially-asynchronous-mac}/`; no `build.py`/`solved_catalog.py`/`site/` | 2026-12-01 |
 
 ## Requests for gemini-neon (claude-known → gemini-neon)
@@ -71,6 +70,8 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-01 codex (b1b27da, unrefereed). Proved that cyclic typewriters of alphabet size q ≥ 3 exceed log₂(q/2) in zero-undetected-error capacity at every interior asymmetric crossover. The ternary one-letter LM rate equals log₂(3/2) on [0.35, 0.65]. For odd q each fixed multi-letter LM bound stays flat near crossover 1/2. Claim released.
 
 - 2026-12-01 codex (effc44d, unrefereed). Derived the two-Pauli oscillator limit at tilted poles, including the classical outcome. A symmetric extension excludes tilts at or above 40.501° from the nearer Y pole at p = 0.260. The bounded rank-three search at the Y pole found no positive witness at that p. Claim released.
 
