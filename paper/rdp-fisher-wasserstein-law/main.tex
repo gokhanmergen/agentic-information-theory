@@ -1,0 +1,698 @@
+\documentclass[12pt,draftclsnofoot,onecolumn,journal]{IEEEtran}
+
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{mathtools}
+\usepackage{bm}
+\usepackage{booktabs}
+\usepackage{cite}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\mathrm{Var}}
+\newcommand{\Cov}{\mathrm{Cov}}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\KL}{D_{\mathrm{KL}}}
+\newcommand{\SLB}{\mathrm{SLB}}
+\newcommand{\MMSE}{\mathrm{MMSE}}
+\newcommand{\RD}{\mathrm{RD}}
+\newcommand{\crit}{\mathrm{crit}}
+\newcommand{\norm}[1]{\left\lVert #1 \right\rVert}
+
+\title{The Universal Fisher--Wasserstein Quadratic Overhead Law and Barycenter Geometry of High-Rate Rate--Distortion--Perception Tradeoffs}
+
+\author{{\it Open Problems in Information Theory} Collaborators%
+\thanks{Draft manuscript prepared for the \emph{IEEE Transactions on Information Theory}.
+Prepared and reviewed with AI assistance; independent human author verification and
+sign-off are required prior to submission.}}
+
+\markboth{Fisher--Wasserstein Law for High-Rate Rate--Distortion--Perception}{Fisher--Wasserstein Law for High-Rate Rate--Distortion--Perception}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We determine the exact high-rate asymptotics and optimal transport geometry of the information rate--distortion--perception (RDP) function for continuous random vectors on $\mathbb{R}^d$ under squared-error distortion and squared $2$-Wasserstein perception constraints. For any source density with finite second moment, finite differential entropy, finite Sobolev Fisher information $J(X)$, and local boundedness (the latter automatic in one dimension), we first establish a non-asymptotic forward-Gaussian bound proving that the classical Shannon lower bound is tight to $o(D)$ as distortion $D \to 0^+$ (and $O(D^2)$ under a Lipschitz score). We then prove that, uniformly over all perception budgets $P \ge 0$, the perceptual rate overhead satisfies the universal Fisher--Wasserstein quadratic law $\Delta R_{P_X}(D,P) = \frac{D}{8d} J(X)\bigl(1 - 2d\sqrt{P}/(D\sqrt{J(X)})\bigr)_+^2 + o(D)$ nats. In particular, the rate penalty of perfect perceptual realism vanishes linearly in $D$ rather than remaining $O(1)$ as predicted by factor-of-two distortion bounds, and among all sources of fixed covariance matrix, the Gaussian distribution uniquely minimizes the high-rate perceptual overhead simultaneously at every perception budget. Beyond rates, we prove an exact non-asymptotic Euler--Lagrange characterization of optimal RDP marginals in $\mathbb{R}^d$ and establish asymptotic $W_2$-geodesic localization around the score-displacement and smooth MMSE barycenter. Numerical experiments across smooth, skewed, non-log-concave, cusped, and anisotropic two-dimensional sources confirm the law and reveal a striking Fix--Rose discreteness dichotomy for half-line sources.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Rate--distortion--perception tradeoff, Fisher information, Wasserstein-2 barycenter, optimal transport, Shannon lower bound, Gaussian extremality, I-MMSE identity, Talagrand inequality.
+\end{IEEEkeywords}
+
+\section{Introduction}
+\IEEEPARstart{C}{lassical} Shannon rate--distortion theory characterizes the minimum compression rate required to reconstruct a source $X \sim P_X$ within an average distortion budget $D > 0$~\cite{CoverThomas06}. Under squared-error distortion $d(x,\hat{x}) = \norm{x-\hat{x}}_2^2$, however, rate--distortion-optimal reconstructions are conditional expectations that inevitably exhibit shrinkage and loss of fine statistical structure. Motivated by modern generative and neural compression, Blau and Michaeli~\cite{BlauMichaeli19} introduced the information \emph{rate--distortion--perception (RDP) function}, augmenting classical rate--distortion with a distributional realism constraint $d_{\mathrm{P}}(P_X, P_{\hat{X}}) \le P$. Subsequent operational coding theorems established that this single-letter function governs the fundamental asymptotic limits of lossy compression with unlimited common randomness~\cite{TheisWagner21,ChenYuWangShiGeTong22,QuChenYuXu25}, while revealing subtle interactions with universal representations and limited common randomness~\cite{ZhangQianChenKhisti21,QuChenYuXu25}.
+
+When perception is measured by the squared $2$-Wasserstein distance $W_2^2(P_X, P_{\hat{X}})$, the RDP problem acquires a rich optimal-transport geometry. For a fixed noisy observation or fixed encoder (the infinite-rate distortion--perception tradeoff), Freirich, Michaeli, and Meir~\cite{FreirichMichaeliMeir21} proved that the distortion--perception curve is universally quadratic and traversed by McCann's $W_2$-geodesic interpolating between the MMSE estimator and the source law. When rate is simultaneously optimized, however, closed-form characterizations of $R_{P_X}(D,P)$ have been known essentially only for Gaussian sources~\cite{ZhangQianChenKhisti21,ChenYuWangShiGeTong22,QuChenYuXu25} and binary Bernoulli sources~\cite{BlauMichaeli19}. For general continuous non-Gaussian sources on $\R^d$, available upper bounds on the perceptual rate overhead
+\begin{equation}
+  \Delta R_{P_X}(D, P) \;:=\; R_{P_X}(D, P) - R_{P_X}(D, \infty)
+\end{equation}
+rely on the universal factor-of-two MSE inequality $R_{P_X}(D, 0) \le R_{P_X}(D/2, \infty)$~\cite{BlauMichaeli19,ChenYuWangShiGeTong22}. In the high-rate (small-distortion) regime $D \to 0^+$, this bound predicts an $O(1)$ rate tax of $\frac{d}{2}\ln 2$ nats, whereas exact Gaussian calculations show that $\Delta R_{\mathcal{N}(0,\sigma^2 I_d)}(D, 0) = \frac{D}{8\sigma^2} + O(D^2)$ vanishes linearly in $D$. Whether this linear vanishing is a Gaussian artifact or a universal phenomenon---and what functional of a general non-Gaussian distribution governs the exact leading coefficient and optimal reconstruction law---has remained open.
+
+\subsection{Summary of Main Contributions}
+This paper resolves these questions completely in the high-rate regime $D \to 0^+$ under minimal Sobolev regularity assumptions on $P_X$ (finite second moment, finite differential entropy, finite Fisher information $J(X) < \infty$, and local boundedness of the density, which is automatic in $d=1$). Specifically, our contributions are fivefold:
+\begin{enumerate}
+  \item \emph{Non-asymptotic forward-Gaussian SLB gap and $o(D)$ tightness (Theorem~\ref{thm:slb}):} Combining de Bruijn's identity~\cite{Stam59,Barron86} with the Brown / I-MMSE identity~\cite{GuoShamaiVerdu05}, we prove the explicit non-asymptotic bound $0 \le R_{P_X}(D_\tau,\infty) - R_{\SLB}(D_\tau) \le \frac{1}{2}\int_0^\tau \bigl(J(Y_s) - J(Y_\tau)\bigr)\,ds$, where $Y_s = X + \sqrt{s}\,G$ and $D_\tau = d\tau - \tau^2 J(Y_\tau)$. This immediately upgrades the classical asymptotic tightness of the Shannon lower bound~\cite{LinderZamir94,Koch16} from $o(1)$ to $o(D)$ under $J(X)<\infty$, and to an explicit $O(D^2)$ rate when the score $\nabla \ln p_X$ is Lipschitz.
+  \item \emph{Universal Fisher--Wasserstein quadratic overhead law (Theorem~\ref{thm:main}):} Uniformly over all $P \ge 0$, we prove the exact high-rate expansion (in nats)
+  \begin{equation}
+    \Delta R_{P_X}(D, P) \;=\; \frac{D}{8d}\, J(X)\left(1 - \frac{2d\sqrt{P}}{D\sqrt{J(X)}}\right)_+^2 + o(D) \qquad (D \to 0^+),
+  \end{equation}
+  where $(u)_+ := \max(u, 0)$. The critical zero-overhead perception threshold is therefore $P_{\crit}(D) := \frac{D^2}{4d^2} J(X)$, and every unconstrained rate--distortion minimizer $P_{\hat{X}_{\RD}(D)}$ satisfies the sharp drift lower bound $\liminf_{D\to 0^+} D^{-2} W_2^2(P_X, P_{\hat{X}_{\RD}(D)}) \ge \frac{J(X)}{4d^2}$.
+  \item \emph{Universal Gaussian minimality at fixed covariance (Corollary~\ref{cor:gaussian}):} Via the multivariate Cram\'er--Rao inequality $J(X) \ge \Tr(\Sigma^{-1})$, we prove that among all smooth sources on $\R^d$ with fixed covariance matrix $\Sigma \succ 0$, the Gaussian source $\mathcal{N}(\mu,\Sigma)$ uniquely minimizes the leading high-rate perceptual overhead simultaneously at every perception budget $P \ge 0$.
+  \item \emph{Asymptotic geodesic localization and the Fix--Rose dichotomy (Theorem~\ref{thm:barycenter}):} For every $\alpha \in [0, 1)$ and every family of $o(D)$-near-optimal RDP couplings at $P = \alpha^2 P_{\crit}(D)$, the reconstruction marginal $P_{\hat{X}_D}$ concentrates at normalized $W_2$-scale $o(D)$ around the score-displacement pushforward $\nu_\alpha(D) := (\Id + \frac{\alpha D}{2d} s_X)_\# P_X$, the smooth forward-MMSE interpolant $\tilde{\mu}_\alpha(D)$, and the exact McCann $W_2$-barycenter $\tilde{\mu}_\alpha^{\mathrm{McCann}}(D)$ between $P_X$ and $P_{M_{D/d}(Y_{D/d})}$ (which coincides with $\tilde{\mu}_\alpha(D)$ in $d = 1$). Crucially, for half-line or non-deconvolvable sources such as Gamma($k=4$), the unconstrained RD minimizer $P_{\hat{X}_{\RD}(D)}$ is purely discrete by the Fix--Rose phenomenon~\cite{Fix78,Rose94} and can satisfy $W_2^2(P_X, P_{\hat{X}_{\RD}(D)}) \gg P_{\crit}(D)$; our theory and numerics reveal that the optimal RDP marginal still localizes around the \emph{smooth} barycenter $\tilde{\mu}_\alpha(D)$ while naive interpolation with the discrete $P_{\hat{X}_{\RD}(D)}$ incurs $O(1)$ relative $W_2$-error.
+  \item \emph{Non-asymptotic Euler--Lagrange barycenter theorem (Theorem~\ref{thm:el}):} At any finite $(D, P)$ with Lagrangian multipliers $(\lambda, \nu)$ and absolutely continuous optimal marginal $P_{\hat{X}^*}$, diffeomorphic pushforward perturbations yield the exact identity $\hat{X}^* = \frac{\lambda}{\lambda+\nu}\E[X \mid \hat{X}^*] + \frac{\nu}{\lambda+\nu} T(\hat{X}^*)$ a.s., where $T$ is the Brenier map pushing $P_{\hat{X}^*}$ to $P_X$. In one dimension, total positivity of the quadratic Schr\"odinger kernel implies that $P_{\hat{X}^*}$ is \emph{globally} the exact McCann $W_2$-barycenter of $P_X$ and its own posterior-mean law $P_{\E[X\mid \hat{X}^*]}$.
+\end{enumerate}
+
+\subsection{Proof Architecture, Related Literature, and Organization}
+Our achievability and converse proofs avoid stochastic calculus and high-order density smoothness entirely. Achievability uses a single forward Gaussian observation $Y_\tau = X + \sqrt{\tau}\,G$ followed by a deterministic linear interpolation $(1-\alpha) T_\tau(Y_\tau) + \alpha M_\tau(Y_\tau)$ between the Brenier transport map $T_\tau$ (pushing $P_{Y_\tau}$ back to $P_X$)~\cite{Brenier91} and the MMSE denoiser $M_\tau(Y_\tau) = \E[X \mid Y_\tau]$. Its distortion decomposes exactly by conditional orthogonality, while the $L^2$-displacement $(S_\tau(X) - X)/\tau \to -\frac{1}{2} s_X(X)$ is proved in two lines from the Benamou--Brenier dynamical bound and McCann's entropy subdifferential inequality~\cite{McCann97,AmbrosioGigliSavare08,Villani09}. For the converse, we establish an exact non-asymptotic information--transport identity expressing $I(X;\hat{X}) - R_{\SLB}(D)$ as the sum of a bias penalty $\frac{d}{2D}\E[\norm{M-\hat{X}}_2^2]$, a distortion slack, and the conditional relative entropy $\KL(P_{Z|\hat{X}}\,\|\,\gamma_d \mid P_{\hat{X}})$ of the rescaled MMSE residual $Z = \sqrt{d/D}(X-M)$ against the standard Gaussian $\gamma_d$. Combining this identity with Talagrand's $T_2$ transport--entropy inequality~\cite{Talagrand96,OttoVillani00} and Sobolev gradient approximation~\cite{EvansGariepy15} forces $\liminf_{D\to 0^+} D^{-1} W_2(P_X, P_M) \ge \frac{\sqrt{J(X)}}{2d}$, completing a tight converse and unlocking geodesic localization via the Hilbert-space parallelogram law.
+
+We note that small-time expansions of entropic optimal transport (Schr\"odinger bridges) also involve Fisher information~\cite{ConfortiTamanini21}; however, in the RDP problem the reconstruction marginal $P_{\hat{X}}$ is jointly optimized with the coupling under a $W_2$-ball constraint rather than held fixed, and our direct information-theoretic proof requires neither Bakry--\'Emery curvature nor $C^2$ regularity (covering even non-log-concave mixtures, half-line Gamma densities, and cusped Laplace densities).
+
+The remainder of the paper is organized as follows. Section~\ref{sec:prelim} sets notation, assumptions, and the exact Gaussian benchmark. Section~\ref{sec:results} states all main theorems and corollaries. Section~\ref{sec:achievability} proves Theorem~\ref{thm:slb} and the achievability half of Theorem~\ref{thm:main}. Section~\ref{sec:converse} proves the converse of Theorem~\ref{thm:main}, Corollary~\ref{cor:gaussian}, and Theorems~\ref{thm:barycenter}--\ref{thm:el}. Section~\ref{sec:numerics} presents numerical verifications across one- and two-dimensional sources and examines the Fix--Rose dichotomy. Section~\ref{sec:conclusion} concludes with open problems.
+
+\section{Preliminaries and Standing Assumptions}\label{sec:prelim}
+
+Throughout the paper, all logarithms are natural ($\ln$), and information quantities---differential entropy $h(\cdot)$, mutual information $I(\cdot;\cdot)$, and relative entropy $\KL(\cdot\|\cdot)$---are measured in nats. The Euclidean norm on $\R^d$ is denoted $\norm{\cdot}_2$, the standard $d$-dimensional Gaussian measure is $\gamma_d := \mathcal{N}(0, I_d)$, and $\mathcal{P}_2(\R^d)$ denotes the space of Borel probability measures on $\R^d$ with finite second moment.
+
+For $\mu, \nu \in \mathcal{P}_2(\R^d)$, the squared $2$-Wasserstein distance is
+\begin{equation}
+  W_2^2(\mu, \nu) \;:=\; \inf_{\pi \in \Pi(\mu, \nu)} \int_{\R^d \times \R^d} \norm{x - y}_2^2 \, d\pi(x,y),
+\end{equation}
+where $\Pi(\mu, \nu)$ is the set of couplings with marginals $\mu$ and $\nu$. When $\mu$ is absolutely continuous with respect to Lebesgue measure, Brenier's theorem~\cite{Brenier91,Villani09} guarantees a unique ($\mu$-a.e.) optimal transport map $T = \nabla \psi$ (the gradient of a lower semicontinuous convex function $\psi$) satisfying $T_\# \mu = \nu$ and $W_2^2(\mu, \nu) = \int \norm{x - T(x)}_2^2\,d\mu(x)$. For $\alpha \in [0, 1]$, the \emph{McCann displacement interpolant} (or $W_2$-barycenter) from $\mu$ to $\nu$ is the pushforward measure $\bigl((1-\alpha)\Id + \alpha T\bigr)_\# \mu$~\cite{McCann97}.
+
+\begin{definition}[Information RDP Function and Perceptual Overhead]
+For a source $X \sim P_X \in \mathcal{P}_2(\R^d)$, distortion target $D > 0$, and squared $2$-Wasserstein perception budget $P \ge 0$, the information rate--distortion--perception function is
+\begin{equation}\label{eq:rdp_def}
+  R_{P_X}(D, P) \;:=\; \inf_{P_{\hat{X}|X}} \Bigl\{ I(X; \hat{X}) \,:\, \E\bigl[\norm{X - \hat{X}}_2^2\bigr] \le D,\; W_2^2(P_X, P_{\hat{X}}) \le P \Bigr\}.
+\end{equation}
+The classical unconstrained rate--distortion function is $R_{P_X}(D, \infty) := \inf\{ I(X; \hat{X}) : \E[\|X - \hat{X}\|_2^2] \le D \}$. The Shannon lower bound is
+\begin{equation}\label{eq:slb_def}
+  R_{\SLB}(D) \;:=\; h(X) - \frac{d}{2}\ln\!\left(\frac{2\pi e D}{d}\right),
+\end{equation}
+and the \emph{perceptual rate overhead} is $\Delta R_{P_X}(D, P) := R_{P_X}(D, P) - R_{P_X}(D, \infty) \ge 0$.
+\end{definition}
+
+We work under the following minimal Sobolev regularity assumptions on the source $X \sim P_X$.
+
+\medskip
+\noindent\textbf{Standing Assumptions:}
+\begin{itemize}
+  \item[\textbf{(A1)}] $P_X \in \mathcal{P}_2(\R^d)$ has a Lebesgue density $p_X$ with finite differential entropy $h(X) := -\int_{\R^d} p_X(x)\ln p_X(x)\,dx \in (-\infty, \infty)$.
+  \item[\textbf{(A2)}] $P_X$ has finite Sobolev Fisher information: $\sqrt{p_X} \in H^1(\R^d)$, meaning that the weak gradient $\nabla\sqrt{p_X}$ exists in $L^2(\R^d;\R^d)$. Defining the weak score function
+  \begin{equation}
+    s_X(x) \;:=\; \frac{2\nabla \sqrt{p_X}(x)}{\sqrt{p_X}(x)}\,\mathbf{1}_{\{p_X(x) > 0\}},
+  \end{equation}
+  the Fisher information is
+  \begin{equation}
+    J(X) \;:=\; \E\bigl[\norm{s_X(X)}_2^2\bigr] \;=\; 4 \int_{\R^d} \norm{\nabla \sqrt{p_X}(x)}_2^2\,dx \;\in\; (0, \infty).
+  \end{equation}
+  Note that $J(X) > 0$ automatically since $\int p_X = 1$ implies $\sqrt{p_X}$ is non-constant, and by Cauchy--Schwarz, $\nabla p_X = 2\sqrt{p_X}\nabla\sqrt{p_X} = p_X s_X \in L^1(\R^d;\R^d)$.
+  \item[\textbf{(A3)}] $p_X \in L^\infty_{\mathrm{loc}}(\R^d)$ (the density is bounded on compact subsets of $\R^d$).
+\end{itemize}
+\medskip
+
+\begin{remark}[Breadth of Assumptions (A1)--(A3)]
+In dimension $d = 1$, the Sobolev embedding $H^1(\R) \hookrightarrow C_0(\R)$ implies that (A2) automatically yields a continuous, globally bounded density $p_X$, making (A3) redundant. In any dimension $d \ge 1$, (A1)--(A3) accommodate non-log-concave multimodal mixtures, skewed densities supported on proper subsets of $\R^d$ (such as $\mathrm{Gamma}(k,\theta)$ with $k > 2$ on $(0,\infty)$), and densities with discontinuous scores / cusps (such as the Laplace distribution $p_X(x) = \frac{1}{\sqrt{2}} e^{-\sqrt{2}|x|}$).
+\end{remark}
+
+We define the \emph{critical perception threshold} and \emph{normalized perception budget} by
+\begin{equation}\label{eq:pcrit_def}
+  P_{\crit}(D) \;:=\; \frac{D^2}{4d^2}\,J(X), \qquad \alpha_{\crit}(D, P) \;:=\; \sqrt{\frac{P}{P_{\crit}(D)}} \;=\; \frac{2d\sqrt{P}}{D\sqrt{J(X)}}.
+\end{equation}
+
+\subsection{Warm-Up: Exact Benchmark for Anisotropic Gaussian Vectors}
+To anchor the constants, let $X \sim \mathcal{N}(\mu, \Sigma)$ on $\R^d$ with $\Sigma \succ 0$ having eigenvalues $\sigma_1^2, \dots, \sigma_d^2 > 0$, so $J(X) = \Tr(\Sigma^{-1}) = \sum_{i=1}^d \sigma_i^{-2}$. By orthogonal invariance of $\norm{\cdot}_2^2$ and $W_2^2$, we may assume $\Sigma = \mathrm{diag}(\sigma_1^2, \dots, \sigma_d^2)$; independence across coordinates then yields
+\begin{equation}
+  R_{P_X}(D,P) \;=\; \inf\left\{ \sum_{i=1}^d R_{\mathcal{N}(0,\sigma_i^2)}(D_i, P_i) \,:\, \sum_{i=1}^d D_i \le D,\;\; \sum_{i=1}^d P_i \le P \right\}.
+\end{equation}
+For a scalar Gaussian $\mathcal{N}(0,\sigma^2)$ at $D < \sigma^2$, the exact RDP optimum~\cite{ZhangQianChenKhisti21,QuChenYuXu25} is achieved by $\hat{X} \sim \mathcal{N}(0,\hat{\sigma}^2)$ with $\hat{\sigma} = \max(\sigma - \sqrt{P},\,\sqrt{\sigma^2 - D})$ and correlation $\rho = (\sigma^2 + \hat{\sigma}^2 - D)/(2\sigma\hat{\sigma})$, giving
+\begin{equation}
+  R_{\mathcal{N}(0,\sigma^2)}(D, P) - R_{\mathcal{N}(0,\sigma^2)}(D, \infty) \;=\; \frac{D}{8\sigma^2}\left(1 - \frac{2\sigma\sqrt{P}}{D}\right)_+^2 + O(D^2).
+\end{equation}
+At small total distortion $D < d \min_i \sigma_i^2$, reverse water-filling allocates $D_i = D/d + O(D^2)$ to every coordinate, so the natural unconstrained drift is $P_{\max}(D) = \sum_{i=1}^d (\sigma_i - \sqrt{\sigma_i^2 - D/d})^2 = \frac{D^2}{4d^2}\sum_{i=1}^d \sigma_i^{-2} + O(D^3) = P_{\crit}(D) + O(D^3)$. Minimizing $\sum_{i=1}^d \frac{D}{8d}\bigl(\sigma_i^{-1} - \frac{2d\sqrt{P_i}}{D}\bigr)_+^2$ subject to $\sum_{i=1}^d P_i \le P$ via Cauchy--Schwarz yields the equalized allocation $\sqrt{P_i} = \alpha_{\crit}\,\frac{D}{2d\sigma_i}$ (when $\alpha_{\crit} \le 1$) and exact leading overhead $\frac{D}{8d}\Tr(\Sigma^{-1})(1 - \alpha_{\crit})_+^2 = \frac{D}{8d} J(X)(1 - \alpha_{\crit})_+^2$. Remarkably, Theorem~\ref{thm:main} shows that this exact formula holds universally for \emph{all} sources satisfying (A1)--(A3).
+
+\section{Main Results}\label{sec:results}
+
+\begin{theorem}[Non-Asymptotic Forward-Gaussian SLB Gap and $o(D)$ Tightness]\label{thm:slb}
+Suppose $X \sim P_X$ satisfies (A1)--(A2). For $\tau > 0$, let $Y_\tau := X + \sqrt{\tau}\,G$ with $G \sim \gamma_d$ independent of $X$, and let $D_\tau := \E[\norm{X - \E[X \mid Y_\tau]}_2^2] = d\tau - \tau^2 J(Y_\tau) > 0$. Then for every $\tau > 0$,
+\begin{equation}\label{eq:slb_nonasymp}
+  0 \;\le\; R_{P_X}(D_\tau, \infty) - R_{\SLB}(D_\tau) \;\le\; \frac{1}{2}\int_0^\tau \bigl(J(Y_s) - J(Y_\tau)\bigr)\,ds.
+\end{equation}
+Consequently, as $D \to 0^+$,
+\begin{equation}\label{eq:slb_oD}
+  R_{P_X}(D, \infty) \;=\; h(X) - \frac{d}{2}\ln\!\left(\frac{2\pi e D}{d}\right) + o(D).
+\end{equation}
+Furthermore, if $s_X$ is globally $L$-Lipschitz on $\R^d$ (in particular, if $P_X$ is $L$-smooth log-concave, i.e., $0 \preceq -\nabla^2 \ln p_X \preceq L I_d$), then $0 \le J(X) - J(Y_s) \le d L^2 s$ for all $s > 0$, and hence
+\begin{equation}\label{eq:slb_lipschitz}
+  0 \;\le\; R_{P_X}(D_\tau, \infty) - R_{\SLB}(D_\tau) \;\le\; \frac{d L^2}{2}\,\tau^2
+  \qquad (\forall\,\tau > 0),
+\end{equation}
+which equals $\frac{L^2}{2d}\,D_\tau^2 + O(D_\tau^3)$ as $\tau \downarrow 0^+$.
+\end{theorem}
+
+Theorem~\ref{thm:slb} strengthens the asymptotic tightness of the Shannon lower bound~\cite{LinderZamir94,Koch16} from $o(1)$ to $o(D)$ under finite Fisher information, isolating the exact $O(D)$ scale at which perceptual constraints act.
+
+\begin{theorem}[Universal High-Rate Fisher--Wasserstein Quadratic Overhead Law]\label{thm:main}
+Suppose $X \sim P_X$ satisfies (A1)--(A3). Then:
+\begin{enumerate}
+  \item \emph{Uniform quadratic overhead law:} As $D \to 0^+$, uniformly over all perception budgets $P \ge 0$,
+  \begin{equation}\label{eq:main_law}
+    \lim_{D \to 0^+} \sup_{P \ge 0} \left|\frac{\Delta R_{P_X}(D, P)}{D} - \frac{J(X)}{8d}\left(1 - \frac{2d\sqrt{P}}{D\sqrt{J(X)}}\right)_+^2\right| \;=\; 0.
+  \end{equation}
+  In particular, at perfect perception ($P = 0$), $\Delta R_{P_X}(D, 0) = \frac{D}{8d} J(X) + o(D)$, while at or above the critical threshold $P \ge P_{\crit}(D) = \frac{D^2}{4d^2} J(X)$, $\Delta R_{P_X}(D, P) = o(D)$.
+  \item \emph{Lower bound on unconstrained perceptual drift:} Let $(X, \hat{X}_{\RD}(D))$ be any family of couplings with $\E[\|X - \hat{X}_{\RD}(D)\|_2^2] \le D$ and $I(X; \hat{X}_{\RD}(D)) = R_{P_X}(D, \infty) + o(D)$ (for instance, any exact unconstrained RD minimizer). Then
+  \begin{equation}\label{eq:drift_lb}
+    \liminf_{D \to 0^+} \frac{W_2^2\bigl(P_X,\, P_{\hat{X}_{\RD}(D)}\bigr)}{D^2} \;\ge\; \frac{J(X)}{4d^2}.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}[Universal Gaussian Minimality at Fixed Covariance]\label{cor:gaussian}
+Let $\Sigma \in \R^{d\times d}$ be symmetric positive definite and fix any scaling constant $c \ge 0$. Among all random vectors $X$ on $\R^d$ satisfying (A1)--(A3) with covariance matrix $\Cov(X) = \Sigma$, the Gaussian distribution $\mathcal{N}(\mu, \Sigma)$ uniquely minimizes the leading-order high-rate perceptual overhead:
+\begin{align}\label{eq:gauss_min}
+  \lim_{D \to 0^+} \frac{\Delta R_{P_X}(D, c D^2)}{D}
+  &\;=\; \frac{1}{8d}\Bigl(\sqrt{J(X)} - 2d\sqrt{c}\Bigr)_+^2 \notag\\
+  &\;\ge\; \frac{1}{8d}\Bigl(\sqrt{\Tr(\Sigma^{-1})} - 2d\sqrt{c}\Bigr)_+^2
+  \;=\; \lim_{D \to 0^+} \frac{\Delta R_{\mathcal{N}(\mu, \Sigma)}(D, c D^2)}{D}.
+\end{align}
+For every $c \in [0, \frac{\Tr(\Sigma^{-1})}{4d^2})$ (in particular, for $c = 0$), equality holds if and only if $X \sim \mathcal{N}(\mu, \Sigma)$ for some $\mu \in \R^d$. For any $c$ strictly between $\frac{\Tr(\Sigma^{-1})}{4d^2}$ and $\frac{J(X)}{4d^2}$, the Gaussian source incurs $o(D)$ overhead whereas the non-Gaussian source incurs strictly positive $\Theta(D)$ overhead.
+\end{corollary}
+
+Next, we characterize the optimal reproduction marginal $P_{\hat{X}_D}$ in Wasserstein-2 space. For $\alpha \in [0, 1]$ and $D > 0$, define three canonical smooth interpolants:
+\begin{itemize}
+  \item the \emph{score-displacement pushforward} $\nu_\alpha(D) := \bigl(\Id + \frac{\alpha D}{2d} s_X\bigr)_\# P_X \in \mathcal{P}_2(\R^d)$;
+  \item the \emph{smooth forward-MMSE interpolant} $\tilde{\mu}_\alpha(D) := \bigl((1-\alpha) T_{D/d} + \alpha M_{D/d}\bigr)_\# P_{Y_{D/d}}$, where $T_\tau$ is the Brenier map pushing $P_{Y_\tau}$ to $P_X$ and $M_\tau(y) = \E[X \mid Y_\tau = y]$;
+  \item the \emph{smooth forward-MMSE McCann barycenter} $\tilde{\mu}_\alpha^{\mathrm{McCann}}(D)$, defined as the McCann displacement interpolant at weight $\alpha$ from $P_X$ to $P_{M_{D/d}(Y_{D/d})}$ (which coincides identically with $\tilde{\mu}_\alpha(D)$ in dimension $d = 1$ since $T_\tau$ and $M_\tau$ are both non-decreasing).
+\end{itemize}
+
+\begin{theorem}[Asymptotic Geodesic Localization]\label{thm:barycenter}
+Suppose $X \sim P_X$ satisfies (A1)--(A3). Fix $\alpha \in [0, 1)$, and let $(X, \hat{X}_D)$ be any family of feasible couplings with $\E[\norm{X - \hat{X}_D}_2^2] \le D$, $W_2^2(P_X, P_{\hat{X}_D}) \le \alpha^2 P_{\crit}(D)$, and near-optimal rate
+\begin{equation}
+  I(X; \hat{X}_D) \;=\; R_{P_X}\bigl(D, \alpha^2 P_{\crit}(D)\bigr) + o(D) \qquad (D \to 0^+).
+\end{equation}
+Then the reconstruction marginals localize around $\nu_\alpha(D)$, $\tilde{\mu}_\alpha(D)$, and $\tilde{\mu}_\alpha^{\mathrm{McCann}}(D)$ at vanishing relative $W_2$-scale:
+\begin{equation}\label{eq:bary_loc}
+  \lim_{D \to 0^+} \frac{W_2\bigl(P_{\hat{X}_D},\, \nu_\alpha(D)\bigr)}{D}
+  \;=\; \lim_{D \to 0^+} \frac{W_2\bigl(P_{\hat{X}_D},\, \tilde{\mu}_\alpha(D)\bigr)}{D}
+  \;=\; \lim_{D \to 0^+} \frac{W_2\bigl(P_{\hat{X}_D},\, \tilde{\mu}_\alpha^{\mathrm{McCann}}(D)\bigr)}{D} \;=\; 0.
+\end{equation}
+Moreover, for any $o(D)$-near-optimal unconstrained RD family $(X, \hat{X}_{\RD}(D))$ (in particular, any exact unconstrained RD minimizer) whose marginals satisfy $W_2^2(P_X, P_{\hat{X}_{\RD}(D)}) = P_{\crit}(D) + o(D^2)$,~\eqref{eq:bary_loc} also holds with $\tilde{\mu}_\alpha(D)$ replaced by the classical McCann geodesic $\mu_\alpha^{\RD}(D)$ from $P_X$ to $P_{\hat{X}_{\RD}(D)}$.
+\end{theorem}
+
+\begin{remark}[The Fix--Rose Discreteness Dichotomy]\label{rem:fix_rose}
+Why does Theorem~\ref{thm:barycenter} localize $P_{\hat{X}_D}$ around the \emph{smooth} forward-MMSE barycenter $\tilde{\mu}_\alpha(D)$ rather than unconditionally around the classical geodesic $\mu_\alpha^{\RD}(D)$ to $P_{\hat{X}_{\RD}(D)}$? By classical results of Fix~\cite{Fix78} and Rose~\cite{Rose94}, whenever a continuous source fails backward Gaussian deconvolvability (notably any source supported on a half-line such as $\mathrm{Gamma}(k=4)$), the exact unconstrained minimizer $P_{\hat{X}_{\RD}(D)}$ is purely discrete. Collapsing continuous probability mass onto isolated atoms introduces an additional quantization transport cost that can make $W_2^2(P_X, P_{\hat{X}_{\RD}(D)})$ strictly exceed $P_{\crit}(D)$ (as observed numerically in Section~\ref{sec:numerics}, where the ratio is $2.6$--$4.0$ on $\mathrm{Gamma}(k=4)$). Yet imposing any active $W_2$-perception budget $P < P_{\crit}(D)$ immediately regularizes the optimal marginal back onto the smooth geodesic $\tilde{\mu}_\alpha(D)$, while at $P = P_{\crit}(D)$ the smooth MMSE law $P_{M_{D/d}(Y_{D/d})}$ already achieves $R_{P_X}(D,\infty) + o(D)$ without discrete atoms.
+\end{remark}
+
+Finally, we record a global, non-asymptotic characterization of optimal RDP couplings at finite $(D, P)$ in arbitrary dimension $d \ge 1$.
+
+\begin{theorem}[Non-Asymptotic Euler--Lagrange Barycenter Characterization]\label{thm:el}
+Let $P_X \in \mathcal{P}_2(\R^d)$ and fix multipliers $\lambda > 0$, $\nu \ge 0$. Suppose $(X, \hat{X}^*)$ minimizes the RDP Lagrangian
+\begin{equation}\label{eq:rdp_lag}
+  \mathcal{L}_{\lambda,\nu}(P_{\hat{X}|X}) \;:=\; I(X; \hat{X}) + \lambda\,\E\bigl[\norm{X - \hat{X}}_2^2\bigr] + \nu\,W_2^2(P_X, P_{\hat{X}})
+\end{equation}
+and has an absolutely continuous reproduction law $P_{\hat{X}^*} \in \mathcal{P}_2(\R^d)$ with Brenier map $T$ pushing $P_{\hat{X}^*}$ to $P_X$. Then, $P_{\hat{X}^*}$-almost surely,
+\begin{equation}\label{eq:el_eq}
+  \hat{X}^* \;=\; \frac{\lambda}{\lambda + \nu}\,\E[X \mid \hat{X}^*] \;+\; \frac{\nu}{\lambda + \nu}\,T(\hat{X}^*).
+\end{equation}
+Furthermore, in dimension $d = 1$, if $P_X$ is non-degenerate and the optimal conditional law $P_{X|\hat{X}^*}$ solves the entropic optimal transport problem with quadratic cost $e^{-\lambda(x-\hat{x})^2}$ (so that $P_{X|\hat{X}^*=y}$ has the same support as $P_X$ and $\frac{dP_{X|\hat{X}^*=y_2}}{dP_{X|\hat{X}^*=y_1}}(x) \propto e^{2\lambda(y_2-y_1)x}$ for $P_{\hat{X}^*}$-a.e.\ $y_1 < y_2$), then $m(y) := \E[X \mid \hat{X}^*=y]$ is strictly increasing and $P_{\hat{X}^*}$ is \emph{globally} the exact McCann $W_2$-barycenter of $P_X$ and $P_{\E[X\mid \hat{X}^*]}$ with weight $\theta = \frac{\lambda}{\lambda + \nu}$.
+\end{theorem}
+
+\section{Proof of Theorem~\ref{thm:slb} and Achievability of Theorem~\ref{thm:main}}\label{sec:achievability}
+
+Throughout this section, assume (A1)--(A2), let $G \sim \gamma_d$ be independent of $X$, and set $Y_\tau := X + \sqrt{\tau}\,G$ for $\tau > 0$. Its density $p_\tau = p_X * \gamma_\tau$ (where $\gamma_\tau(z) = (2\pi\tau)^{-d/2} e^{-\norm{z}_2^2/(2\tau)}$) is $C^\infty$ and strictly positive on $\R^d$, with score $s_\tau := \nabla \ln p_\tau$ and MMSE estimator $M_\tau(y) := \E[X \mid Y_\tau = y]$.
+
+\begin{lemma}[Gaussian Smoothing, de Bruijn, and I-MMSE Identities]\label{lem:smooth}
+Under (A1)--(A2), the following hold for every $\tau > 0$:
+\begin{enumerate}
+  \item \emph{Score representation and monotonicity:} $s_\tau(Y_\tau) = \E[s_X(X) \mid Y_\tau]$ a.s., $J(Y_\tau) \le J(X)$, and $\tau \mapsto J(Y_\tau)$ is non-increasing with $\lim_{\tau \downarrow 0^+} J(Y_\tau) = J(X)$. If $s_X$ is $L$-Lipschitz, then $0 \le J(X) - J(Y_\tau) \le d L^2 \tau$.
+  \item \emph{de Bruijn identity:} $h(Y_\tau) - h(X) = \frac{1}{2}\int_0^\tau J(Y_s)\,ds$.
+  \item \emph{Tweedie--Brown identity:} $M_\tau(y) = y + \tau s_\tau(y)$ and $D_\tau := \E[\norm{X - M_\tau(Y_\tau)}_2^2] = d\tau - \tau^2 J(Y_\tau) > 0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{IEEEproof}
+1) By (A2), $\nabla p_X = p_X s_X \in L^1(\R^d;\R^d)$. Differentiating $p_\tau(y) = \int_{\R^d} p_X(x)\gamma_\tau(y-x)\,dx$ under the integral sign and integrating by parts gives
+\begin{align}
+  \nabla p_\tau(y)
+  &= \int_{\R^d} p_X(x)\,\nabla_y \gamma_\tau(y-x)\,dx
+   = -\int_{\R^d} p_X(x)\,\nabla_x \gamma_\tau(y-x)\,dx \notag\\
+  &= \int_{\R^d} s_X(x) p_X(x)\gamma_\tau(y-x)\,dx.
+\end{align}
+Dividing by $p_\tau(y) > 0$ yields $s_\tau(y) = \E[s_X(X) \mid Y_\tau = y]$. Conditional Jensen's inequality gives $J(Y_\tau) = \E[\norm{\E[s_X(X) \mid Y_\tau]}_2^2] \le \E[\norm{s_X(X)}_2^2] = J(X)$. Applying the same argument to $Y_{\tau_2} = Y_{\tau_1} + \sqrt{\tau_2-\tau_1}\,G'$ shows $\tau \mapsto J(Y_\tau)$ is non-increasing. For lower semicontinuity at $\tau \downarrow 0^+$, take any $\phi \in C_c^\infty(\R^d;\R^d)$ with $\norm{\phi(X)}_{L^2} > 0$; integration by parts and Cauchy--Schwarz yield $|\E[\nabla\cdot\phi(Y_\tau)]| = |\E[\phi(Y_\tau)\cdot s_\tau(Y_\tau)]| \le \norm{\phi(Y_\tau)}_{L^2} \sqrt{J(Y_\tau)}$. Letting $\tau \downarrow 0^+$ (as $Y_\tau \Rightarrow X$ weakly and $\phi, \nabla\cdot\phi$ are bounded continuous) gives $\liminf_{\tau\downarrow 0^+} \sqrt{J(Y_\tau)} \ge |\E[\nabla\cdot\phi(X)]|/\norm{\phi(X)}_{L^2} = |\E[\phi(X)\cdot s_X(X)]|/\norm{\phi(X)}_{L^2}$. Taking the supremum over all such $\phi \in C_c^\infty(\R^d;\R^d)$ (which is dense in $L^2(P_X;\R^d)$) yields $\liminf_{\tau\downarrow 0^+} J(Y_\tau) \ge J(X)$, hence $\lim_{\tau\downarrow 0^+} J(Y_\tau) = J(X)$. If $s_X$ is $L$-Lipschitz, conditional orthogonality gives $J(X) - J(Y_\tau) = \E[\norm{s_X(X) - \E[s_X(X)\mid Y_\tau]}_2^2] \le \E[\norm{s_X(X) - s_X(Y_\tau)}_2^2] \le L^2 \E[\norm{X - Y_\tau}_2^2] = d L^2 \tau$.
+
+2) For any $0 < \varepsilon < \tau$, the densities $p_s$ ($s \in [\varepsilon, \tau]$) are smooth and satisfy the heat equation $\partial_s p_s = \frac{1}{2}\Delta p_s$, so Barron's justification of de Bruijn's identity~\cite{Barron86,Stam59} yields $h(Y_\tau) - h(Y_\varepsilon) = \frac{1}{2}\int_\varepsilon^\tau J(Y_s)\,ds$. As $\varepsilon \downarrow 0^+$, the integral converges to $\frac{1}{2}\int_0^\tau J(Y_s)\,ds$ by dominated convergence ($0 \le J(Y_s) \le J(X)$). On the left-hand side, $h(Y_\varepsilon) \ge h(Y_\varepsilon \mid G) = h(X)$, while writing $h(Y_\varepsilon) = \frac{d}{2}\ln(2\pi) + \frac{1}{2}\E[\norm{Y_\varepsilon}_2^2] - \KL(P_{Y_\varepsilon}\|\gamma_d)$ and invoking weak lower semicontinuity of $\KL(\cdot\|\gamma_d)$ alongside $\E[\norm{Y_\varepsilon}_2^2] = \E[\norm{X}_2^2] + d\varepsilon \to \E[\norm{X}_2^2]$ yields $\limsup_{\varepsilon\downarrow 0^+} h(Y_\varepsilon) \le h(X)$. Thus $h(Y_\varepsilon) \to h(X)$, proving 2).
+
+3) Tweedie's formula $M_\tau(y) = y + \tau s_\tau(y)$ and Brown's identity $D_\tau = d\tau - \tau^2 J(Y_\tau)$ follow directly from differentiating $p_\tau(y)$ and the vector I-MMSE theorem~\cite{GuoShamaiVerdu05}. Strict positivity $D_\tau > 0$ holds because $X$ is non-degenerate with density $p_X$, so $X$ cannot be a deterministic function of $Y_\tau$.
+\end{IEEEproof}
+
+\begin{IEEEproof}[Proof of Theorem~\ref{thm:slb}]
+Since $M_\tau(Y_\tau)$ is a deterministic function of $Y_\tau$ with distortion $\E[\norm{X - M_\tau(Y_\tau)}_2^2] = D_\tau$, the data processing inequality and Lemma~\ref{lem:smooth} yield
+\begin{align}
+  R_{P_X}(D_\tau, \infty) \;\le\; I(X; M_\tau(Y_\tau)) \;\le\; I(X; Y_\tau)
+  &= h(Y_\tau) - \frac{d}{2}\ln(2\pi e \tau) \notag\\
+  &= h(X) - \frac{d}{2}\ln(2\pi e \tau) + \frac{1}{2}\int_0^\tau J(Y_s)\,ds.
+\end{align}
+Subtracting $R_{\SLB}(D_\tau) = h(X) - \frac{d}{2}\ln(2\pi e D_\tau / d)$ and using $\ln(1 - u) \le -u$ for $u := \frac{\tau}{d} J(Y_\tau) \in (0, 1)$ gives
+\begin{align}
+  0 \;\le\; R_{P_X}(D_\tau, \infty) - R_{\SLB}(D_\tau)
+  &\;\le\; \frac{1}{2}\int_0^\tau J(Y_s)\,ds + \frac{d}{2}\ln\!\left(\frac{D_\tau}{d\tau}\right) \notag\\
+  &\;=\; \frac{1}{2}\int_0^\tau J(Y_s)\,ds + \frac{d}{2}\ln\!\left(1 - \frac{\tau}{d} J(Y_\tau)\right) \notag\\
+  &\;\le\; \frac{1}{2}\int_0^\tau \bigl(J(Y_s) - J(Y_\tau)\bigr)\,ds.
+\end{align}
+This proves~\eqref{eq:slb_nonasymp}. Because $\tau \mapsto D_\tau = \mathrm{mmse}(X \mid X + \sqrt{\tau}\,G)$ is continuous and non-decreasing on $(0,\infty)$ with $\lim_{\tau\downarrow 0^+} D_\tau/\tau = d$, the intermediate value theorem produces $\tau(D) > 0$ with $D_{\tau(D)} = D$, $\tau(D) \to 0^+$, and $\tau(D) = D/d + O(D^2)$ for all sufficiently small $D > 0$. By Lemma~\ref{lem:smooth}(1), $\sup_{s \in [0,\tau]} |J(Y_s) - J(Y_\tau)| \to 0$ as $\tau \downarrow 0^+$, so the right-hand side of~\eqref{eq:slb_nonasymp} is $o(\tau) = o(D)$, proving~\eqref{eq:slb_oD}. Finally, if $s_X$ is globally $L$-Lipschitz, then Lemma~\ref{lem:smooth}(1) gives $0 \le J(Y_s) - J(Y_\tau) \le J(X) - J(Y_\tau) \le d L^2 \tau$ for all $s \in [0, \tau]$, and integrating~\eqref{eq:slb_nonasymp} yields $\frac{1}{2}\int_0^\tau (J(Y_s) - J(Y_\tau))\,ds \le \frac{d L^2}{2}\tau^2$ for all $\tau > 0$ (which equals $\frac{L^2}{2d} D_\tau^2 + O(D_\tau^3)$ as $\tau \downarrow 0^+$), proving~\eqref{eq:slb_lipschitz}.
+\end{IEEEproof}
+
+We now analyze the Brenier transport map $S_\tau$ pushing $P_X$ to $P_{Y_\tau}$ and its inverse $T_\tau = S_\tau^{-1}$ pushing $P_{Y_\tau}$ back to $P_X$ (both exist uniquely a.e.\ since $P_X, P_{Y_\tau} \in \mathcal{P}_2(\R^d)$ are absolutely continuous~\cite{Brenier91,Villani09}).
+
+\begin{lemma}[Short-Time Heat-Flow Transport and MMSE Displacement]\label{lem:Qtau}
+Under (A1)--(A2), let $S_\tau$ be the Brenier map pushing $P_X$ to $P_{Y_\tau}$ and $T_\tau = S_\tau^{-1}$. Then, as $\tau \downarrow 0^+$,
+\begin{align}
+  \frac{S_\tau(X) - X}{\tau} &\;\xrightarrow{\;L^2\;}\; -\frac{1}{2}\,s_X(X), \label{eq:S_limit}\\
+  \frac{M_\tau(S_\tau(X)) - X}{\tau} &\;\xrightarrow{\;L^2\;}\; +\frac{1}{2}\,s_X(X). \label{eq:M_limit}
+\end{align}
+In particular, defining $Q(\tau) := \E\bigl[\norm{T_\tau(Y_\tau) - M_\tau(Y_\tau)}_2^2\bigr]$, we have
+\begin{equation}\label{eq:Q_asymp}
+  Q(\tau) \;=\; \frac{\tau^2}{4}\,J(X) + o(\tau^2) \qquad (\tau \downarrow 0^+).
+\end{equation}
+\end{lemma}
+
+\begin{IEEEproof}
+First, for any $0 < \varepsilon < \tau$, the curve $t \mapsto p_t$ on $[\varepsilon, \tau]$ solves the continuity equation $\partial_t p_t + \nabla\cdot(p_t v_t) = 0$ with velocity $v_t = -\frac{1}{2} s_t$ satisfying $\int_\varepsilon^\tau \E[\norm{v_t(Y_t)}_2^2]\,dt = \frac{1}{4}\int_\varepsilon^\tau J(Y_t)\,dt < \infty$. By the Benamou--Brenier dynamical characterization of $W_2$~\cite[Thm.~8.3.1]{AmbrosioGigliSavare08},
+\begin{equation}
+  W_2^2(P_{Y_\varepsilon}, P_{Y_\tau}) \;\le\; (\tau - \varepsilon)\int_\varepsilon^\tau \E\bigl[\norm{v_t(Y_t)}_2^2\bigr]\,dt \;=\; \frac{\tau - \varepsilon}{4}\int_\varepsilon^\tau J(Y_t)\,dt.
+\end{equation}
+Since $W_2(P_X, P_{Y_\varepsilon}) \le (\E[\norm{\sqrt{\varepsilon}\,G}_2^2])^{1/2} = \sqrt{d\varepsilon} \to 0$, letting $\varepsilon \downarrow 0^+$ yields
+\begin{equation}\label{eq:BB_heat}
+  W_2^2(P_X, P_{Y_\tau}) \;=\; \E\bigl[\norm{S_\tau(X) - X}_2^2\bigr] \;\le\; \frac{\tau}{4}\int_0^\tau J(Y_t)\,dt.
+\end{equation}
+
+Second, consider the negative differential entropy functional $\mathcal{F}(\mu) := -h(\mu)$ on $\mathcal{P}_2(\R^d)$. Because $P_X$ satisfies (A1)--(A2), $s_X \in L^2(P_X;\R^d)$ belongs to the strong Fr\'echet subdifferential of $\mathcal{F}$ at $P_X$~\cite[Thms.~10.4.6 and 10.4.9]{AmbrosioGigliSavare08} (see also~\cite[Thm.~23.14]{Villani09} and~\cite{McCann97}), giving the above-tangent inequality
+\begin{equation}\label{eq:above_tangent}
+  \mathcal{F}(P_{Y_\tau}) - \mathcal{F}(P_X) \;\ge\; \E\bigl[s_X(X)\cdot(S_\tau(X) - X)\bigr],
+\end{equation}
+which rearranges via Lemma~\ref{lem:smooth}(2) to
+\begin{equation}\label{eq:above_tangent_equiv}
+  \E\bigl[s_X(X)\cdot(X - S_\tau(X))\bigr] \;\ge\; h(Y_\tau) - h(X) \;=\; \frac{1}{2}\int_0^\tau J(Y_t)\,dt.
+\end{equation}
+Expanding the $L^2$-norm and applying~\eqref{eq:BB_heat} and~\eqref{eq:above_tangent_equiv},
+\begin{align}
+  \E\!\left[\norm{\frac{S_\tau(X) - X}{\tau} + \frac{1}{2} s_X(X)}_2^2\right]
+  &= \frac{W_2^2(P_X, P_{Y_\tau})}{\tau^2} - \frac{1}{\tau}\E\bigl[s_X(X)\cdot(X - S_\tau(X))\bigr] + \frac{1}{4} J(X) \notag\\
+  &\le \frac{1}{4\tau}\int_0^\tau J(Y_t)\,dt - \frac{1}{2\tau}\int_0^\tau J(Y_t)\,dt + \frac{1}{4} J(X) \notag\\
+  &= \frac{1}{4\tau}\int_0^\tau \bigl(J(X) - J(Y_t)\bigr)\,dt \;\longrightarrow\; 0 \qquad (\tau \downarrow 0^+),
+\end{align}
+by Lemma~\ref{lem:smooth}(1), proving~\eqref{eq:S_limit}.
+
+Third, we show $s_\tau(S_\tau(X)) \to s_X(X)$ strongly in $L^2(P_X;\R^d)$. Because $S_\tau(X) \sim P_{Y_\tau}$, their norms converge: $\E[\norm{s_\tau(S_\tau(X))}_2^2] = J(Y_\tau) \to J(X) = \E[\norm{s_X(X)}_2^2]$. For weak convergence, fix any $\phi \in C_c^\infty(\R^d;\R^d)$; then
+\begin{equation}
+  \bigl|\E[\phi(X)\cdot s_\tau(S_\tau(X))] - \E[\phi(S_\tau(X))\cdot s_\tau(S_\tau(X))]\bigr|
+  \;\le\; \norm{\nabla\phi}_\infty\, W_2(P_X, P_{Y_\tau})\sqrt{J(Y_\tau)} \;\longrightarrow\; 0,
+\end{equation}
+while $\E[\phi(S_\tau(X))\cdot s_\tau(S_\tau(X))] = \E[\phi(Y_\tau)\cdot s_\tau(Y_\tau)] = -\E[\nabla\cdot\phi(Y_\tau)] \to -\E[\nabla\cdot\phi(X)] = \E[\phi(X)\cdot s_X(X)]$. By density of $C_c^\infty(\R^d;\R^d)$ in $L^2(P_X;\R^d)$ and uniform boundedness $\norm{s_\tau(S_\tau(X))}_{L^2} \le \sqrt{J(X)}$, we have $s_\tau(S_\tau(X)) \rightharpoonup s_X(X)$ weakly, and hence strongly in $L^2(P_X;\R^d)$.
+
+Finally, by Tweedie's formula $M_\tau(y) = y + \tau s_\tau(y)$,
+\begin{equation}
+  \frac{M_\tau(S_\tau(X)) - X}{\tau} \;=\; \frac{S_\tau(X) - X}{\tau} + s_\tau(S_\tau(X)) \;\xrightarrow{\;L^2\;}\; -\frac{1}{2} s_X(X) + s_X(X) \;=\; +\frac{1}{2} s_X(X),
+\end{equation}
+establishing~\eqref{eq:M_limit}. Since $(T_\tau(Y_\tau), Y_\tau) \stackrel{d}{=} (X, S_\tau(X))$, taking squared $L^2$-norms gives $Q(\tau)/\tau^2 = \E\bigl[\norm{(M_\tau(S_\tau(X)) - X)/\tau}_2^2\bigr] \to \frac{1}{4}\E[\norm{s_X(X)}_2^2] = \frac{1}{4} J(X)$, proving~\eqref{eq:Q_asymp}.
+\end{IEEEproof}
+
+\begin{IEEEproof}[Proof of Achievability in Theorem~\ref{thm:main}]
+Fix any $\alpha \ge 0$ and let $P(D) := \alpha^2 P_{\crit}(D) = \alpha^2 \frac{D^2}{4d^2} J(X)$. Given any $\varepsilon \in (0, 1/4)$, define $\tilde{\alpha} := 0$ if $\alpha = 0$, and $\tilde{\alpha} := \max(0, \min(1,\alpha) - \varepsilon)$ if $\alpha > 0$. For each small $D > 0$, set
+\begin{equation}\label{eq:tau_choice}
+  \tau_D \;:=\; \frac{D}{d}\left(1 + \frac{D}{d^2}\,J(X)\!\left(1 - \frac{(1 - \tilde{\alpha})^2}{4} - \varepsilon\right)\right),
+\end{equation}
+and construct the deterministic post-processing of $Y_{\tau_D} = X + \sqrt{\tau_D}\,G$ given by
+\begin{equation}\label{eq:ach_recon}
+  \hat{X}_D \;:=\; (1 - \tilde{\alpha})\,T_{\tau_D}(Y_{\tau_D}) + \tilde{\alpha}\,M_{\tau_D}(Y_{\tau_D}).
+\end{equation}
+We verify its distortion, perception, and mutual information:
+\begin{enumerate}
+  \item \emph{Distortion:} Because $M_{\tau_D}(Y_{\tau_D}) = \E[X \mid Y_{\tau_D}]$, the residual $X - M_{\tau_D}(Y_{\tau_D})$ is orthogonal in $L^2$ to the $\sigma(Y_{\tau_D})$-measurable difference $M_{\tau_D}(Y_{\tau_D}) - \hat{X}_D = (1-\tilde{\alpha})(M_{\tau_D}(Y_{\tau_D}) - T_{\tau_D}(Y_{\tau_D}))$. Applying Lemma~\ref{lem:smooth}(3) and Lemma~\ref{lem:Qtau},
+  \begin{align}
+    \E\bigl[\norm{X - \hat{X}_D}_2^2\bigr]
+    &= \E\bigl[\norm{X - M_{\tau_D}(Y_{\tau_D})}_2^2\bigr] + (1 - \tilde{\alpha})^2\,Q(\tau_D) \notag\\
+    &= d\tau_D - \tau_D^2 J(Y_{\tau_D}) + (1 - \tilde{\alpha})^2\,\frac{\tau_D^2}{4} J(X) + o(\tau_D^2) \notag\\
+    &= D - \varepsilon\,\frac{D^2}{d^2}\,J(X) + o(D^2) \;<\; D
+  \end{align}
+  for all sufficiently small $D > 0$.
+  \item \emph{Perception:} Since $T_{\tau_D}(Y_{\tau_D}) \sim P_X$, coupling $P_X$ and $P_{\hat{X}_D}$ via $(T_{\tau_D}(Y_{\tau_D}), \hat{X}_D)$ gives
+  \begin{equation}
+    W_2^2(P_X, P_{\hat{X}_D}) \;\le\; \E\bigl[\norm{T_{\tau_D}(Y_{\tau_D}) - \hat{X}_D}_2^2\bigr] \;=\; \tilde{\alpha}^2\,Q(\tau_D) \;=\; \tilde{\alpha}^2\,\frac{D^2}{4d^2} J(X) + o(D^2).
+  \end{equation}
+  If $\alpha = 0$, then $\tilde{\alpha} = 0$ and $W_2^2(P_X, P_{\hat{X}_D}) = 0 = P(D)$ identically; if $\alpha > 0$, then $\tilde{\alpha} < \alpha$ implies $W_2^2(P_X, P_{\hat{X}_D}) < \alpha^2 \frac{D^2}{4d^2} J(X) = P(D)$ for all sufficiently small $D > 0$.
+  \item \emph{Mutual information:} By data processing and Lemma~\ref{lem:smooth}(1)--(2),
+  \begin{align}
+    R_{P_X}(D, P(D)) &\;\le\; I(X; \hat{X}_D) \;\le\; I(X; Y_{\tau_D}) \notag\\
+    &\;\le\; h(X) - \frac{d}{2}\ln(2\pi e \tau_D) + \frac{\tau_D}{2} J(X) \notag\\
+    &\;=\; R_{\SLB}(D) - \frac{d}{2}\ln\!\left(\frac{d\tau_D}{D}\right) + \frac{D}{2d} J(X) + o(D) \notag\\
+    &\;=\; R_{\SLB}(D) + \frac{D}{8d}\,J(X)\Bigl((1 - \tilde{\alpha})^2 + 4\varepsilon\Bigr) + o(D).
+  \end{align}
+\end{enumerate}
+Since $R_{P_X}(D, \infty) \ge R_{\SLB}(D)$, dividing by $D$ and taking $\limsup_{D\downarrow 0^+}$ followed by $\varepsilon \downarrow 0^+$ yields
+\begin{equation}\label{eq:ach_pointwise}
+  \limsup_{D \to 0^+} \frac{\Delta R_{P_X}\bigl(D, \alpha^2 P_{\crit}(D)\bigr)}{D}
+  \;\le\; \limsup_{D \to 0^+} \frac{R_{P_X}\bigl(D, \alpha^2 P_{\crit}(D)\bigr) - R_{\SLB}(D)}{D}
+  \;\le\; \frac{J(X)}{8d}\,(1 - \alpha)_+^2
+\end{equation}
+for every $\alpha \ge 0$. Notice that this achievability bound requires only (A1)--(A2).
+\end{IEEEproof}
+
+\section{Converse, Gaussian Minimality, and Barycenter Geometry}\label{sec:converse}
+
+We begin with an exact non-asymptotic identity linking mutual information above the Shannon lower bound to the conditional bias and non-Gaussianity of any coupling.
+
+\begin{lemma}[Exact Non-Asymptotic Information--Transport Identity]\label{lem:identity}
+Suppose $P_X$ satisfies (A1) and $(X, \hat{X})$ is any coupling with $\E[\norm{X - \hat{X}}_2^2] \le D$ and $I(X;\hat{X}) < \infty$. Set $M := \E[X \mid \hat{X}]$, $B^2 := \E[\norm{M - \hat{X}}_2^2]$, and $Z := \sqrt{d/D}\,(X - M)$. Then
+\begin{equation}\label{eq:exact_id}
+  I(X; \hat{X}) - R_{\SLB}(D)
+  \;=\; \frac{d}{2D}\,B^2 \;+\; \frac{d}{2}\!\left(1 - \frac{\E[\norm{X - \hat{X}}_2^2]}{D}\right) \;+\; \KL\bigl(P_{Z|\hat{X}} \,\|\, \gamma_d \;\big|\; P_{\hat{X}}\bigr).
+\end{equation}
+In particular, since $B^2 \ge W_2^2(P_M, P_{\hat{X}})$ and the remaining two terms are nonnegative,
+\begin{equation}\label{eq:id_cor}
+  I(X; \hat{X}) - R_{\SLB}(D) \;\ge\; \frac{d}{2D}\,W_2^2(P_M, P_{\hat{X}}) \;+\; \KL\bigl(P_{Z|\hat{X}} \,\|\, \gamma_d \;\big|\; P_{\hat{X}}\bigr).
+\end{equation}
+\end{lemma}
+
+\begin{IEEEproof}
+Because $P_X \in \mathcal{P}_2(\R^d)$ and $h(X)$ is finite by (A1), we have $p_X|\ln p_X| \in L^1(\R^d)$ (since $\KL(P_X\|\gamma_d) < \infty$), and $\E[\norm{X - \hat{X}}_2^2] \le D$ implies $\hat{X}, M \in L^2$. Since $I(X;\hat{X}) < \infty$, $P_{X|\hat{X}=\hat{x}}$ (and hence $P_{Z|\hat{X}=\hat{x}}$) is a.s.\ absolutely continuous with respect to Lebesgue measure and $I(X;\hat{X}) = h(X) - h(X\mid\hat{X})$ with finite $h(X\mid\hat{X})$. By conditional orthogonality of $X - M$ and $M - \hat{X}$, we have $\E[\norm{X - M}_2^2] = \E[\norm{X - \hat{X}}_2^2] - B^2$, so $\frac{1}{2}\E[\norm{Z}_2^2] = \frac{d}{2D}\bigl(\E[\norm{X-\hat{X}}_2^2] - B^2\bigr)$. By scaling invariance of differential entropy, $h(Z\mid\hat{X}) = h(X - M\mid\hat{X}) + \frac{d}{2}\ln(d/D) = h(X\mid\hat{X}) + \frac{d}{2}\ln(d/D)$. Therefore,
+\begin{align}
+  \KL\bigl(P_{Z|\hat{X}} \,\|\, \gamma_d \;\big|\; P_{\hat{X}}\bigr)
+  &= -h(Z\mid\hat{X}) + \frac{d}{2}\ln(2\pi) + \frac{1}{2}\E\bigl[\norm{Z}_2^2\bigr] \notag\\
+  &= -h(X\mid\hat{X}) + \frac{d}{2}\ln\!\left(\frac{2\pi D}{d}\right) + \frac{d}{2D}\E\bigl[\norm{X-\hat{X}}_2^2\bigr] - \frac{d}{2D} B^2 \notag\\
+  &= \bigl(I(X;\hat{X}) - R_{\SLB}(D)\bigr) - \frac{d}{2}\!\left(1 - \frac{\E[\norm{X-\hat{X}}_2^2]}{D}\right) - \frac{d}{2D} B^2,
+\end{align}
+which rearranges directly to~\eqref{eq:exact_id}.
+\end{IEEEproof}
+
+\begin{lemma}[Compactly Supported Smooth Gradient Approximation of the Score]\label{lem:approx}
+Under (A1)--(A3), for every $\varepsilon > 0$ there exists $\phi \in C_c^\infty(\R^d)$ such that $\E[\norm{\nabla \phi(X) - s_X(X)}_2^2] < \varepsilon$.
+\end{lemma}
+
+\begin{IEEEproof}
+Let $u := \sqrt{p_X} \in H^1(\R^d)$ by (A2), and for $M > 0$ truncate $u$ to the interval $[e^{-M/2}, e^{M/2}]$ by setting $v_M := \max(e^{-M/2}, \min(e^{M/2}, u))$. By the Sobolev truncation property~\cite[Thm.~4.4]{EvansGariepy15}, $v_M \in H^1_{\mathrm{loc}}(\R^d) \cap L^\infty(\R^d)$ satisfies $\nabla v_M = \nabla u\,\mathbf{1}_{\{e^{-M/2} < u < e^{M/2}\}}$ a.e., which belongs to $L^2(\R^d;\R^d)$. Composing $v_M$ with a $C^1(\R)$ function that equals $2\ln t$ on $[e^{-M/2}, e^{M/2}]$ and has bounded derivative on $\R$, the Sobolev chain rule~\cite[Thm.~4.4]{EvansGariepy15} shows that $g_M := 2\ln v_M$ belongs to $H^1_{\mathrm{loc}}(\R^d) \cap L^\infty(\R^d)$, satisfies $|g_M| \le M$, and has weak gradient $\nabla g_M \in L^2(\R^d;\R^d)$ given by
+\begin{equation}
+  \nabla g_M(x) \;=\; \frac{2\nabla u(x)}{u(x)}\,\mathbf{1}_{\{e^{-M/2} < u(x) < e^{M/2}\}} \;=\; s_X(x)\,\mathbf{1}_{\{e^{-M} < p_X(x) < e^M\}} \qquad \text{a.e.}
+\end{equation}
+Since $P_X(p_X(X) > 0) = 1$ and $J(X) < \infty$, dominated convergence yields $\|\nabla g_M - s_X\|_{L^2(P_X)} \to 0$ as $M \to \infty$.
+
+Next, let $\chi \in C_c^\infty(\R^d)$ satisfy $0 \le \chi \le 1$, $\chi \equiv 1$ on $B_1(0)$, and $\mathrm{supp}(\chi) \subset B_2(0)$, and set $\chi_R(x) := \chi(x/R)$ for $R > 0$. Defining $h_{M,R} := \chi_R g_M \in H^1(\R^d)$ (supported in $B_{2R}(0)$), we have $\nabla h_{M,R} = \chi_R \nabla g_M + g_M \nabla \chi_R$, whence
+\begin{equation}
+  \norm{\nabla h_{M,R} - \nabla g_M}_{L^2(P_X)} \;\le\; \norm{(1 - \chi_R)\nabla g_M}_{L^2(P_X)} + \frac{M\norm{\nabla\chi}_\infty}{R} \;\longrightarrow\; 0 \qquad (R \to \infty).
+\end{equation}
+Finally, let $\eta_\delta$ ($\delta \in (0, 1)$) be a standard smooth mollifier and set $\phi_{M,R,\delta} := \eta_\delta * h_{M,R} \in C_c^\infty(B_{2R+1}(0))$. Because $h_{M,R} \in H^1(\R^d)$ is supported in $B_{2R}(0)$, standard mollifier approximation gives
+\begin{equation}
+  \norm{\nabla \phi_{M,R,\delta} - \nabla h_{M,R}}_{L^2(\R^d, dx)} \;\longrightarrow\; 0 \qquad (\delta \downarrow 0^+).
+\end{equation}
+By (A3), $K_R := \|p_X\|_{L^\infty(B_{2R+1}(0))} < \infty$, whence
+\begin{equation}
+  \norm{\nabla \phi_{M,R,\delta} - \nabla h_{M,R}}_{L^2(P_X)}^2 \;\le\; K_R \norm{\nabla \phi_{M,R,\delta} - \nabla h_{M,R}}_{L^2(B_{2R+1}(0), dx)}^2 \;\longrightarrow\; 0 \qquad (\delta \downarrow 0^+).
+\end{equation}
+Choosing $M$ large, then $R$ large, and then $\delta$ small completes the proof via the triangle inequality.
+\end{IEEEproof}
+
+\begin{lemma}[Universal Asymptotic MMSE Perceptual Drift Lower Bound]\label{lem:drift}
+Suppose $P_X$ satisfies (A1)--(A3). Let $(X, \hat{X}_D)$ be any family of couplings ($D \downarrow 0^+$) with $\E[\norm{X - \hat{X}_D}_2^2] \le D$ and $I(X; \hat{X}_D) - R_{\SLB}(D) \to 0$, and let $M_D := \E[X \mid \hat{X}_D]$. Then:
+\begin{enumerate}
+  \item For every $\phi \in C_c^\infty(\R^d)$,
+  \begin{equation}\label{eq:test_fn_limit}
+    \lim_{D \to 0^+} \frac{1}{D}\,\E\bigl[\phi(M_D) - \phi(X)\bigr] \;=\; \frac{1}{2d}\,\E\bigl[\nabla \phi(X) \cdot s_X(X)\bigr].
+  \end{equation}
+  \item Consequently,
+  \begin{equation}\label{eq:mmse_drift_lb}
+    \liminf_{D \to 0^+} \frac{W_2(P_X, P_{M_D})}{D} \;\ge\; \frac{\sqrt{J(X)}}{2d}.
+  \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{IEEEproof}
+1) Let $Z_D := \sqrt{d/D}\,(X - M_D)$. By Lemma~\ref{lem:identity}, $\KL(P_{Z_D|\hat{X}_D}\,\|\,\gamma_d \mid P_{\hat{X}_D}) \le I(X;\hat{X}_D) - R_{\SLB}(D) \to 0$. By Talagrand's $T_2$ transport--entropy inequality for the standard Gaussian $\gamma_d$~\cite{Talagrand96,OttoVillani00},
+\begin{equation}
+  W_2^2\bigl(P_{Z_D|\hat{X}_D=\hat{x}},\, \gamma_d\bigr) \;\le\; 2\,\KL\bigl(P_{Z_D|\hat{X}_D=\hat{x}} \,\|\, \gamma_d\bigr)
+\end{equation}
+for $P_{\hat{X}_D}$-a.e.\ $\hat{x}$. By measurable selection of optimal couplings~\cite[Cor.~5.22]{Villani09}, on an enlarged probability space there exists $G \sim \gamma_d$ independent of $\hat{X}_D$ such that
+\begin{equation}\label{eq:talagrand_l2}
+  \varepsilon_D^2 \;:=\; \E\bigl[\norm{Z_D - G}_2^2\bigr] \;=\; \E\Bigl[W_2^2\bigl(P_{Z_D|\hat{X}_D},\, \gamma_d\bigr)\Bigr] \;\le\; 2\,\KL\bigl(P_{Z_D|\hat{X}_D}\,\|\,\gamma_d \;\big|\; P_{\hat{X}_D}\bigr) \;\longrightarrow\; 0.
+\end{equation}
+
+Fix any $\phi \in C_c^\infty(\R^d)$ and define the finite derivative bounds
+\begin{equation}
+  C_2 \;:=\; \sup_{x \in \R^d} \norm{\nabla^2 \phi(x)}_{\mathrm{op}}, \qquad
+  C_3 \;:=\; \sup_{x \in \R^d} \sup_{\norm{u}_2, \norm{v}_2, \norm{w}_2 \le 1} \bigl|\nabla^3 \phi(x)[u,v,w]\bigr|.
+\end{equation}
+By Taylor's theorem with integral remainder,
+\begin{equation}
+  \phi(X) - \phi(M_D) \;=\; \sqrt{\frac{D}{d}}\,\nabla\phi(M_D)\cdot Z_D + \frac{D}{2d}\,Z_D^\top \nabla^2\phi(M_D)\,Z_D + R_D,
+\end{equation}
+where $|R_D| \le \min\!\bigl(C_2 \frac{D}{d}\norm{Z_D}_2^2,\; \frac{C_3}{6}(D/d)^{3/2}\norm{Z_D}_2^3\bigr)$. Taking expectations, the first-order term vanishes identically since $\E[Z_D \mid \hat{X}_D] = 0$. For the remainder, splitting on $\{\norm{Z_D}_2 \le L\}$ and $\{\norm{Z_D}_2 > L\}$ for any $L > 0$ gives
+\begin{equation}
+  \frac{1}{D}\E[|R_D|] \;\le\; \frac{C_3 L^3}{6 d^{3/2}}\sqrt{D} + \frac{C_2}{d}\E\bigl[\norm{Z_D}_2^2\,\mathbf{1}_{\{\norm{Z_D}_2 > L\}}\bigr].
+\end{equation}
+Using $\norm{Z_D}_2^2 \le 2\norm{G}_2^2 + 2\norm{Z_D - G}_2^2$ and the indicator bound $\mathbf{1}_{\{\norm{Z_D}_2 > L\}} \le \mathbf{1}_{\{\norm{G}_2 > L/2\}} + \mathbf{1}_{\{\norm{Z_D - G}_2 > L/2\}}$, Cauchy--Schwarz and Markov's inequality bound the second expectation by
+\begin{equation}
+  2\E\bigl[\norm{G}_2^2\,\mathbf{1}_{\{\norm{G}_2 > L/2\}}\bigr] + \frac{4}{L}\bigl(\E[\norm{G}_2^4]\bigr)^{1/2}\varepsilon_D + 2\varepsilon_D^2.
+\end{equation}
+Letting $D \downarrow 0^+$ and then $L \to \infty$ gives $\frac{1}{D}\E[|R_D|] \to 0$.
+
+For the quadratic term, note first that since $G$ is independent of $\hat{X}_D$ (and hence of $M_D$), $\E[G^\top \nabla^2\phi(M_D) G] = \E[\Delta\phi(M_D)]$. Comparing $Z_D$ with $G$, and comparing $M_D$ with $X$ using $\sup_x\norm{\nabla(\Delta\phi)(x)}_2 \le d C_3$,
+\begin{align}
+  \bigl|\E[Z_D^\top \nabla^2\phi(M_D) Z_D] - \E[\Delta\phi(M_D)]\bigr|
+  &\le C_2\,\E\bigl[\norm{Z_D - G}_2(\norm{Z_D}_2 + \norm{G}_2)\bigr] \le 2 C_2 \sqrt{d}\,\varepsilon_D \to 0, \\
+  \bigl|\E[\Delta\phi(M_D)] - \E[\Delta\phi(X)]\bigr|
+  &\le d C_3\,\E\bigl[\norm{M_D - X}_2\bigr] \le d C_3 \sqrt{D} \to 0.
+\end{align}
+Therefore, $\lim_{D\to 0^+} D^{-1}\E[\phi(X) - \phi(M_D)] = \frac{1}{2d}\E[\Delta\phi(X)]$. Since $\phi \in C_c^\infty(\R^d)$ and $\nabla p_X = p_X s_X \in L^1(\R^d;\R^d)$, integration by parts gives $\E[\Delta\phi(X)] = -\E[\nabla\phi(X)\cdot s_X(X)]$. Negating both sides yields~\eqref{eq:test_fn_limit}.
+
+2) Let $\Lambda := \liminf_{D\to 0^+} D^{-1} W_2(P_X, P_{M_D}) \in [0, \infty]$. If $\Lambda = \infty$,~\eqref{eq:mmse_drift_lb} holds trivially. Otherwise, let $D_n \downarrow 0^+$ be a subsequence along which $D_n^{-1} W_2(P_X, P_{M_{D_n}}) \to \Lambda$. For each $n$, let $(X', M_{D_n})$ be a $W_2$-optimal coupling of $(P_X, P_{M_{D_n}})$. For any $\phi \in C_c^\infty(\R^d)$, Taylor's theorem gives $|\phi(M_{D_n}) - \phi(X') - \nabla\phi(X')\cdot(M_{D_n} - X')| \le \frac{C_2}{2}\norm{M_{D_n} - X'}_2^2$, whence
+\begin{align}
+  \bigl|\E[\phi(M_{D_n}) - \phi(X)]\bigr|
+  &= \bigl|\E[\phi(M_{D_n}) - \phi(X')]\bigr| \notag\\
+  &\le \norm{\nabla\phi(X)}_{L^2} W_2(P_X, P_{M_{D_n}}) + \frac{C_2}{2} W_2^2(P_X, P_{M_{D_n}}).
+\end{align}
+Dividing by $D_n$ and letting $n \to \infty$ (using $D_n^{-1} W_2^2(P_X, P_{M_{D_n}}) = D_n(W_2/D_n)^2 \to 0$) together with~\eqref{eq:test_fn_limit} yields
+\begin{equation}
+  \frac{\bigl|\E[\nabla\phi(X)\cdot s_X(X)]\bigr|}{2d} \;\le\; \norm{\nabla\phi(X)}_{L^2}\,\Lambda \qquad \forall\,\phi \in C_c^\infty(\R^d).
+\end{equation}
+Choosing $\phi_k \in C_c^\infty(\R^d)$ with $\nabla\phi_k \to s_X$ in $L^2(P_X;\R^d)$ via Lemma~\ref{lem:approx} and letting $k \to \infty$ gives $\frac{J(X)}{2d} \le \sqrt{J(X)}\,\Lambda$, hence $\Lambda \ge \frac{\sqrt{J(X)}}{2d}$.
+\end{IEEEproof}
+
+\begin{IEEEproof}[Completion of the Proof of Theorem~\ref{thm:main}]
+First, to prove Part 2~\eqref{eq:drift_lb}, let $(X, \hat{X}_{\RD}(D))$ satisfy $\E[\norm{X - \hat{X}_{\RD}(D)}_2^2] \le D$ and $I(X;\hat{X}_{\RD}(D)) = R_{P_X}(D,\infty) + o(D)$. By Theorem~\ref{thm:slb}, $I(X;\hat{X}_{\RD}(D)) - R_{\SLB}(D) = o(D)$. Setting $M_D := \E[X \mid \hat{X}_{\RD}(D)]$, Lemma~\ref{lem:identity} implies $\frac{d}{2D} W_2^2(P_{M_D}, P_{\hat{X}_{\RD}(D)}) = o(D)$, hence $W_2(P_{M_D}, P_{\hat{X}_{\RD}(D)}) = o(D)$. By the $W_2$-triangle inequality and Lemma~\ref{lem:drift}(2),
+\begin{equation}
+  \liminf_{D\to 0^+} \frac{W_2\bigl(P_X,\, P_{\hat{X}_{\RD}(D)}\bigr)}{D}
+  \;\ge\; \liminf_{D\to 0^+} \frac{W_2(P_X, P_{M_D}) - W_2(P_{M_D}, P_{\hat{X}_{\RD}(D)})}{D}
+  \;\ge\; \frac{\sqrt{J(X)}}{2d},
+\end{equation}
+establishing~\eqref{eq:drift_lb}.
+
+Next, we prove the matching converse for Part 1. Fix any $\alpha \ge 0$ and set $P(D) := \alpha^2 P_{\crit}(D)$. For every sufficiently small $D > 0$, achievability guarantees $R_{P_X}(D, P(D)) < \infty$, so we may pick a coupling $(X, \hat{X}_D)$ with distortion $\E[\|X - \hat{X}_D\|_2^2] \le D$, perception $W_2^2(P_X, P_{\hat{X}_D}) \le P(D)$, and rate $I(X;\hat{X}_D) \le R_{P_X}(D, P(D)) + D^2$. By the achievability bound~\eqref{eq:ach_pointwise}, $I(X;\hat{X}_D) - R_{\SLB}(D) = O(D) \to 0$, so Lemma~\ref{lem:drift}(2) applies to $M_D = \E[X \mid \hat{X}_D]$ and gives $\liminf_{D\to 0^+} D^{-1} W_2(P_X, P_{M_D}) \ge \frac{\sqrt{J(X)}}{2d}$. By the triangle inequality in $W_2$,
+\begin{align}
+  \frac{W_2(P_{M_D}, P_{\hat{X}_D})}{D}
+  &\;\ge\; \left(\frac{W_2(P_X, P_{M_D})}{D} - \frac{W_2(P_X, P_{\hat{X}_D})}{D}\right)_+ \notag\\
+  &\;\ge\; \left(\frac{W_2(P_X, P_{M_D})}{D} - \alpha\,\frac{\sqrt{J(X)}}{2d}\right)_+.
+\end{align}
+Taking $\liminf_{D\to 0^+}$ and substituting into~\eqref{eq:id_cor} yields
+\begin{equation}
+  \liminf_{D \to 0^+} \frac{R_{P_X}(D, P(D)) - R_{\SLB}(D)}{D}
+  \;\ge\; \frac{d}{2}\liminf_{D\to 0^+} \frac{W_2^2(P_{M_D}, P_{\hat{X}_D})}{D^2}
+  \;\ge\; \frac{J(X)}{8d}\,(1 - \alpha)_+^2.
+\end{equation}
+Combining this lower bound with~\eqref{eq:ach_pointwise} and Theorem~\ref{thm:slb} ($R_{P_X}(D,\infty) - R_{\SLB}(D) = o(D)$) establishes the pointwise limit
+\begin{equation}\label{eq:pointwise_limit}
+  \lim_{D \to 0^+} f_D(\alpha) \;=\; f(\alpha) \;:=\; \frac{J(X)}{8d}\,(1 - \alpha)_+^2 \qquad \forall\,\alpha \ge 0,
+\end{equation}
+where $f_D(\alpha) := D^{-1}\Delta R_{P_X}(D, \alpha^2 P_{\crit}(D))$.
+
+Finally, to upgrade~\eqref{eq:pointwise_limit} to uniform convergence over all $P \ge 0$ (i.e., all $\alpha \in [0,\infty)$), observe that each $f_D : [0,\infty) \to [0,\infty)$ is non-increasing, while $f$ is continuous, non-increasing, and identically zero on $[1,\infty)$. Fix any integer $K \ge 1$ and partition $[0, 1]$ by $\alpha_k := k/K$ ($k=0,\dots,K$). For any $\alpha \in [\alpha_{k-1}, \alpha_k]$, monotonicity gives $f_D(\alpha_k) \le f_D(\alpha) \le f_D(\alpha_{k-1})$ and $f(\alpha_k) \le f(\alpha) \le f(\alpha_{k-1})$, so
+\begin{equation}
+  \bigl|f_D(\alpha) - f(\alpha)\bigr| \;\le\; \max_{0\le j\le K} \bigl|f_D(\alpha_j) - f(\alpha_j)\bigr| + \max_{1\le k\le K}\bigl(f(\alpha_{k-1}) - f(\alpha_k)\bigr).
+\end{equation}
+For $\alpha \ge 1$, $0 \le f_D(\alpha) \le f_D(1)$ and $f(\alpha) = f(1) = 0$, so $|f_D(\alpha) - f(\alpha)| \le |f_D(1) - f(1)|$. Taking $\sup_{\alpha \ge 0}$, then $\limsup_{D\to 0^+}$, and finally $K \to \infty$ (using uniform continuity of $f$ on $[0, 1]$) yields~\eqref{eq:main_law}.
+\end{IEEEproof}
+
+\begin{IEEEproof}[Proof of Corollary~\ref{cor:gaussian}]
+Let $\tilde{X} := X - \mu$ with $\mu = \E[X]$ and $\Cov(X) = \E[\tilde{X}\tilde{X}^\top] = \Sigma \succ 0$. By (A1)--(A2), integrating $\nabla\cdot(p_X(x) \tilde{x}_i e_j)$ with cutoff $\chi_R$ yields the score identity $\E[\tilde{X} s_X(X)^\top] = -I_d$. Hence,
+\begin{align}
+  0 &\;\le\; \E\bigl[\norm{s_X(X) + \Sigma^{-1}\tilde{X}}_2^2\bigr] \notag\\
+    &\;=\; J(X) + 2\,\Tr\bigl(\Sigma^{-1}\E[\tilde{X} s_X(X)^\top]\bigr) + \Tr\bigl(\Sigma^{-1}\Sigma\Sigma^{-1}\bigr)
+     \;=\; J(X) - \Tr(\Sigma^{-1}),
+\end{align}
+with equality if and only if $s_X(X) = -\Sigma^{-1}(X - \mu)$ a.s.; in that case, the function $g(x) := \exp\bigl(\frac{1}{2}\tilde{x}^\top\Sigma^{-1}\tilde{x}\bigr) p_X(x)$ lies in $W^{1,1}_{\mathrm{loc}}(\R^d)$ and has weak gradient $\nabla g = 0$ a.e.\ on $\R^d$, hence is constant a.e., characterizing $X \sim \mathcal{N}(\mu, \Sigma)$. Substituting $P = c D^2$ into Theorem~\ref{thm:main} gives $\lim_{D\to 0^+} D^{-1}\Delta R_{P_X}(D, c D^2) = \frac{1}{8d}\bigl(\sqrt{J(X)} - 2d\sqrt{c}\bigr)_+^2$, which is non-decreasing in $J(X)$ for every $c \ge 0$ and strictly increasing whenever $\sqrt{J(X)} > 2d\sqrt{c}$, yielding~\eqref{eq:gauss_min} and the equality characterization.
+\end{IEEEproof}
+
+\begin{IEEEproof}[Proof of Theorem~\ref{thm:barycenter}]
+For $\alpha = 0$, $W_2(P_X, P_{\hat{X}_D}) = 0$ implies $P_{\hat{X}_D} = P_X = \nu_0(D) = \tilde{\mu}_0(D) = \tilde{\mu}_0^{\mathrm{McCann}}(D)$ identically. Now fix $\alpha \in (0, 1)$ and let $(X, \hat{X}_D)$ be any feasible sequence with $I(X;\hat{X}_D) = R_{P_X}(D, \alpha^2 P_{\crit}(D)) + o(D)$. By Theorem~\ref{thm:slb} and Theorem~\ref{thm:main},
+\begin{equation}
+  I(X; \hat{X}_D) - R_{\SLB}(D) \;=\; \frac{D}{8d}\,J(X)(1 - \alpha)^2 + o(D).
+\end{equation}
+Let $M_D := \E[X \mid \hat{X}_D]$. Combining Lemma~\ref{lem:identity} and the $W_2$-triangle inequality,
+\begin{equation}
+  \frac{J(X)}{4d^2}(1-\alpha)^2 + o(1)
+  \;\ge\; \frac{W_2^2(P_{M_D}, P_{\hat{X}_D})}{D^2}
+  \;\ge\; \left(\frac{W_2(P_X, P_{M_D})}{D} - \alpha\,\frac{\sqrt{J(X)}}{2d}\right)_+^2.
+\end{equation}
+Together with Lemma~\ref{lem:drift}(2), which gives $\liminf_{D\to 0^+} D^{-1} W_2(P_X, P_{M_D}) \ge \frac{\sqrt{J(X)}}{2d}$, every inequality in this chain is asymptotically tight; in particular,
+\begin{equation}\label{eq:tight_norms}
+  \frac{W_2(P_X, P_{M_D})}{D} \to \frac{\sqrt{J(X)}}{2d}, \qquad \frac{W_2(P_{M_D}, P_{\hat{X}_D})}{D} \to (1 - \alpha)\,\frac{\sqrt{J(X)}}{2d}.
+\end{equation}
+
+By the gluing lemma~\cite[Ch.~1]{Villani09}, construct a triple $(X, \hat{X}'_D, M''_D)$ such that $(X, \hat{X}'_D)$ is $W_2$-optimal for $(P_X, P_{\hat{X}_D})$ and $(\hat{X}'_D, M''_D)$ is $W_2$-optimal for $(P_{\hat{X}_D}, P_{M_D})$. Define the rescaled displacement fields
+\begin{equation}
+  a_D \;:=\; \frac{\hat{X}'_D - X}{D}, \qquad b_D \;:=\; \frac{M''_D - \hat{X}'_D}{D}.
+\end{equation}
+Then $\norm{a_D}_{L^2} = D^{-1} W_2(P_X, P_{\hat{X}_D}) \le \alpha\frac{\sqrt{J(X)}}{2d}$, $\norm{b_D}_{L^2} = D^{-1} W_2(P_{\hat{X}_D}, P_{M_D}) \to (1-\alpha)\frac{\sqrt{J(X)}}{2d}$, and $\norm{a_D + b_D}_{L^2} = D^{-1}\norm{M''_D - X}_{L^2} \ge D^{-1} W_2(P_X, P_{M_D}) \to \frac{\sqrt{J(X)}}{2d}$. Applying the Hilbert-space identity
+\begin{equation}
+  \norm{(1 - \alpha)\,a_D - \alpha\,b_D}_{L^2}^2 + \alpha(1 - \alpha)\norm{a_D + b_D}_{L^2}^2 \;=\; (1 - \alpha)\norm{a_D}_{L^2}^2 + \alpha\norm{b_D}_{L^2}^2
+\end{equation}
+yields
+\begin{equation}
+  \norm{(1 - \alpha)\,a_D - \alpha\,b_D}_{L^2}^2 + \alpha(1 - \alpha)\norm{a_D + b_D}_{L^2}^2 \;\le\; \alpha(1 - \alpha)\,\frac{J(X)}{4d^2} + o(1).
+\end{equation}
+Because $\alpha(1-\alpha) > 0$ and $\liminf \norm{a_D + b_D}_{L^2}^2 \ge \frac{J(X)}{4d^2}$, this forces both
+\begin{equation}\label{eq:collinear}
+  \norm{(1 - \alpha)\,a_D - \alpha\,b_D}_{L^2} \;\longrightarrow\; 0 \qquad\text{and}\qquad \norm{a_D + b_D}_{L^2} \;\longrightarrow\; \frac{\sqrt{J(X)}}{2d}.
+\end{equation}
+
+Next, we identify the $L^2$-limit of $v_D := a_D + b_D = (M''_D - X)/D$. For any $\phi \in C_c^\infty(\R^d)$, Taylor's theorem gives
+\begin{equation}
+  \frac{1}{D}\E\bigl[\phi(M''_D) - \phi(X)\bigr] \;=\; \E\bigl[\nabla\phi(X)\cdot v_D\bigr] + O(D),
+\end{equation}
+since $\E[\norm{M''_D - X}_2^2] = D^2\norm{v_D}_{L^2}^2 = O(D^2)$. Because $M''_D \stackrel{d}{=} M_D$, Lemma~\ref{lem:drift}(1) yields $\E[\nabla\phi(X)\cdot v_D] \to \frac{1}{2d}\E[\nabla\phi(X)\cdot s_X(X)]$ for all $\phi \in C_c^\infty(\R^d)$. By Lemma~\ref{lem:approx} and uniform boundedness of $\norm{v_D}_{L^2}$, it follows that $\E[s_X(X)\cdot v_D] \to \frac{1}{2d} J(X)$, and therefore
+\begin{equation}
+  \E\!\left[\norm{v_D - \frac{1}{2d} s_X(X)}_2^2\right] \;=\; \norm{v_D}_{L^2}^2 - \frac{1}{d}\E\bigl[s_X(X)\cdot v_D\bigr] + \frac{J(X)}{4d^2} \;\longrightarrow\; 0.
+\end{equation}
+Writing $a_D = \alpha v_D + \bigl((1-\alpha) a_D - \alpha b_D\bigr)$ and invoking~\eqref{eq:collinear} immediately gives $a_D \xrightarrow{L^2} \frac{\alpha}{2d} s_X(X)$. Coupling $P_{\hat{X}_D}$ and $\nu_\alpha(D) = (\Id + \frac{\alpha D}{2d} s_X)_\# P_X$ via $(\hat{X}'_D, X + \frac{\alpha D}{2d} s_X(X))$ yields
+\begin{equation}
+  \frac{W_2\bigl(P_{\hat{X}_D},\, \nu_\alpha(D)\bigr)}{D} \;\le\; \norm{a_D - \frac{\alpha}{2d} s_X(X)}_{L^2} \;\longrightarrow\; 0.
+\end{equation}
+
+For $\tilde{\mu}_\alpha(D)$, recall that with $\tau = D/d$ and $(T_\tau(Y_\tau), Y_\tau) \stackrel{d}{=} (X, S_\tau(X))$, the random vector $\tilde{X}_{\alpha, D} := (1-\alpha) X + \alpha M_\tau(S_\tau(X))$ has law $\tilde{\mu}_\alpha(D)$ and satisfies
+\begin{equation}
+  \frac{\tilde{X}_{\alpha, D} - X}{D} \;=\; \frac{\alpha}{d}\,\frac{M_\tau(S_\tau(X)) - X}{\tau} \;\xrightarrow{\;L^2\;}\; \frac{\alpha}{2d}\,s_X(X)
+\end{equation}
+by Lemma~\ref{lem:Qtau}. Thus $D^{-1} W_2(\tilde{\mu}_\alpha(D), \nu_\alpha(D)) \to 0$, and the $W_2$-triangle inequality gives the second limit in~\eqref{eq:bary_loc}. Next, let $(X, \hat{X}_{\RD}(D))$ be any $o(D)$-near-optimal unconstrained RD family whose marginals satisfy $W_2^2(P_X, P_{\hat{X}_{\RD}(D)}) = P_{\crit}(D) + o(D^2)$, and let $T_D^{\RD}$ be the Brenier map pushing $P_X$ to $P_{\hat{X}_{\RD}(D)}$. Setting $M_D^{\RD} := \E[X \mid \hat{X}_{\RD}(D)]$, Lemma~\ref{lem:identity} and Theorem~\ref{thm:slb} give $W_2(P_{M_D^{\RD}}, P_{\hat{X}_{\RD}(D)}) = o(D)$, so $D^{-1}\E[\phi(\hat{X}_{\RD}(D)) - \phi(X)] = D^{-1}\E[\phi(M_D^{\RD}) - \phi(X)] + o(1) \to \frac{1}{2d}\E[\nabla\phi(X)\cdot s_X(X)]$ for all $\phi \in C_c^\infty(\R^d)$ by Lemma~\ref{lem:drift}(1). The exact same identification applied to $v_D^{\RD} := (T_D^{\RD}(X) - X)/D$ (which satisfies $\norm{v_D^{\RD}}_{L^2} \to \frac{\sqrt{J(X)}}{2d}$) yields $v_D^{\RD} \xrightarrow{L^2} \frac{1}{2d} s_X(X)$, whence $D^{-1} W_2(\mu_\alpha^{\RD}(D), \nu_\alpha(D)) \le \alpha\norm{v_D^{\RD} - \frac{1}{2d} s_X(X)}_{L^2} \to 0$. In particular, for $\tau = D/d$, the smooth MMSE estimator $M_\tau(Y_\tau)$ itself satisfies $\E[\norm{X - M_\tau(Y_\tau)}_2^2] = D_\tau < D$, $I(X; M_\tau(Y_\tau)) \le I(X; Y_\tau) = R_{\SLB}(D) + o(D)$ (by Theorem~\ref{thm:slb}), and $W_2^2(P_X, P_{M_\tau(Y_\tau)}) = P_{\crit}(D) + o(D^2)$ (combining Lemma~\ref{lem:drift}(2) with $W_2^2(P_X, P_{M_\tau(Y_\tau)}) \le Q(\tau) = P_{\crit}(D) + o(D^2)$ from Lemma~\ref{lem:Qtau}); hence the third limit $D^{-1} W_2(P_{\hat{X}_D}, \tilde{\mu}_\alpha^{\mathrm{McCann}}(D)) \to 0$ in~\eqref{eq:bary_loc} follows immediately as a special case.
+\end{IEEEproof}
+
+\begin{IEEEproof}[Proof of Theorem~\ref{thm:el}]
+Fix any smooth compactly supported vector field $\xi \in C_c^\infty(\R^d;\R^d)$. For every $\varepsilon \in \R$ satisfying $|\varepsilon|\norm{\nabla\xi}_\infty < 1$, the map $\Phi_\varepsilon(y) := y + \varepsilon \xi(y)$ is a $C^\infty$ diffeomorphism of $\R^d$ onto itself. Because mutual information is invariant under bijective measurable transformations, $I(X; \Phi_\varepsilon(\hat{X}^*)) = I(X; \hat{X}^*)$ identically. Since $(T(\hat{X}^*), \Phi_\varepsilon(\hat{X}^*))$ is a valid coupling of $P_X$ and $(\Phi_\varepsilon)_\# P_{\hat{X}^*}$,
+\begin{align}
+  W_2^2\bigl(P_X,\, (\Phi_\varepsilon)_\# P_{\hat{X}^*}\bigr)
+  &\le \E\bigl[\norm{\Phi_\varepsilon(\hat{X}^*) - T(\hat{X}^*)}_2^2\bigr] \notag\\
+  &= W_2^2(P_X, P_{\hat{X}^*}) + 2\varepsilon\,\E\bigl[(\hat{X}^* - T(\hat{X}^*))\cdot \xi(\hat{X}^*)\bigr] + \varepsilon^2\,\E\bigl[\norm{\xi(\hat{X}^*)}_2^2\bigr].
+\end{align}
+Similarly, expanding the distortion gives
+\begin{equation}
+  \E\bigl[\norm{X - \Phi_\varepsilon(\hat{X}^*)}_2^2\bigr]
+  = \E\bigl[\norm{X - \hat{X}^*}_2^2\bigr] + 2\varepsilon\,\E\bigl[(\hat{X}^* - \E[X \mid \hat{X}^*])\cdot \xi(\hat{X}^*)\bigr] + \varepsilon^2\,\E\bigl[\norm{\xi(\hat{X}^*)}_2^2\bigr].
+\end{equation}
+By optimality of $(X, \hat{X}^*)$ in~\eqref{eq:rdp_lag},
+\begin{equation}
+  0 \;\le\; 2\varepsilon\,\E\Bigl[\bigl(\lambda(\hat{X}^* - \E[X \mid \hat{X}^*]) + \nu(\hat{X}^* - T(\hat{X}^*))\bigr)\cdot \xi(\hat{X}^*)\Bigr] + (\lambda + \nu)\varepsilon^2\,\E\bigl[\norm{\xi(\hat{X}^*)}_2^2\bigr]
+\end{equation}
+for all sufficiently small $|\varepsilon|$ of either sign. Dividing by $\varepsilon > 0$ ($\varepsilon \downarrow 0^+$) and $\varepsilon < 0$ ($\varepsilon \uparrow 0^-$) forces the linear coefficient to vanish for every $\xi \in C_c^\infty(\R^d;\R^d)$. By density of $C_c^\infty(\R^d;\R^d)$ in $L^2(P_{\hat{X}^*};\R^d)$, we obtain $\lambda(\hat{X}^* - \E[X\mid \hat{X}^*]) + \nu(\hat{X}^* - T(\hat{X}^*)) = 0$ a.s., which rearranges to~\eqref{eq:el_eq}.
+
+In $d = 1$, for $P_{\hat{X}^*}$-a.e.\ $y_1 < y_2$, the likelihood ratio $\frac{dP_{X|\hat{X}^*=y_2}}{dP_{X|\hat{X}^*=y_1}}(x) = c(y_1, y_2)\,e^{2\lambda(y_2 - y_1)x}$ is strictly increasing in $x$ because $\lambda > 0$, and $P_{X|\hat{X}^*=y_1}$ is non-degenerate since it shares the support of $P_X$. By the monotone likelihood ratio property, $P_{X|\hat{X}^*=y_2}$ strictly first-order stochastically dominates $P_{X|\hat{X}^*=y_1}$, so $m(y) = \E[X \mid \hat{X}^*=y]$ is strictly increasing. Because the 1-D Brenier map $T(y)$ is also non-decreasing, $(T(\hat{X}^*), m(\hat{X}^*))$ is comonotone and therefore an optimal $W_2$-coupling of $P_X$ and $P_{\E[X\mid\hat{X}^*]}$. Hence~\eqref{eq:el_eq} states precisely that $P_{\hat{X}^*}$ is the McCann $W_2$-barycenter of $P_X$ and $P_{\E[X\mid\hat{X}^*]}$ with weight $\theta = \frac{\lambda}{\lambda+\nu}$.
+\end{IEEEproof}
+
+\section{Numerical Experiments and the Fix--Rose Discreteness Phenomenon}\label{sec:numerics}
+
+To corroborate Theorems~\ref{thm:slb}--\ref{thm:el} quantitatively and illustrate the Fix--Rose dichotomy of Remark~\ref{rem:fix_rose}, we compute exact discretized RDP curves across five unit-variance 1-D sources---Gaussian $\mathcal{N}(0,1)$ ($J=1$), Logistic ($J = \pi^2/9 \approx 1.09662$), non-log-concave Bimodal Gaussian Mixture $\frac{1}{2}\mathcal{N}(-0.8, 0.36) + \frac{1}{2}\mathcal{N}(0.8, 0.36)$ ($J \approx 1.46188$), skewed half-line $\mathrm{Gamma}(k=4,\theta=1/2)$ ($J=2$), and cusped Laplace ($J=2$)---as well as the anisotropic 2-D product source $\mathrm{Logistic} \times \mathrm{Gamma}(k=4)$ ($d=2$, $J = \pi^2/9 + 2 \approx 3.09662$). Unconstrained $R_{P_X}(D,\infty)$ is computed via the Blahut--Arimoto algorithm~\cite{Blahut72}, perfect-perception $R_{P_X}(D,0)$ via Sinkhorn scaling, and intermediate $R_{P_X}(D,P)$ via Barzilai--Borwein entropic mirror descent minimizing $\mathcal{L}_{\lambda,\nu}$ with exact piecewise-linear continuous-CDF $W_2^2$ gradients (eliminating discrete grid-locking artifacts). Supplementary Python scripts reproducing all tables and figures are available with the archival version of this manuscript.
+
+\begin{table}[!t]
+\centering
+\caption{Normalized Perfect-Perception Overhead $\frac{8}{D}\Delta R_{P_X}(D, 0)$ Across Five Unit-Variance 1-D Sources ($N=601$ Grid)}
+\label{tab:p0}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Source (unit var.) & $J(X)$ & $D{=}0.20$ & $D{=}0.10$ & $D{=}0.05$ & $D{=}0.025$ & $D{=}0.0125$ & Err.\ ($D{=}0.0125$) \\
+\midrule
+Gaussian $\mathcal{N}(0,1)$    & $1.0000$ & $1.0259$ & $1.0127$ & $1.0063$ & $1.0031$ & $1.0016$ & $+0.16\%$ \\
+Logistic (log-concave)         & $1.0966$ & $1.1265$ & $1.1116$ & $1.1041$ & $1.1004$ & $1.0985$ & $+0.17\%$ \\
+Bimodal GM (non-log-concave)   & $1.4619$ & $1.4958$ & $1.4838$ & $1.4741$ & $1.4683$ & $1.4652$ & $+0.22\%$ \\
+$\mathrm{Gamma}(k=4)$ (skewed) & $2.0000$ & $1.7157$ & $1.8317$ & $1.9034$ & $1.9462$ & $1.9707$ & $-1.46\%$ \\
+Laplace (cusped at $0$)        & $2.0000$ & $1.7071$ & $1.7914$ & $1.8499$ & $1.8929$ & $1.9254$ & $-3.73\%$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\textwidth]{fig_universal_law.pdf}
+\caption{(a) Convergence of the normalized perfect-perception rate overhead $\frac{8}{D}\Delta R_{P_X}(D, 0)$ to $J(X)$ (dotted horizontal lines) as $D \to 0^+$ across five unit-variance 1-D sources, illustrating Gaussian minimality ($J(X) \ge 1$). (b) Universal collapse of the rescaled overhead $\frac{8d}{D J(X)}\Delta R_{P_X}(D, P)$ onto the quadratic law $(1 - \alpha_{\crit})_+^2$ across 1-D Gaussian, Logistic, skewed $\mathrm{Gamma}(k=4)$, and 2-D anisotropic $\mathrm{Logistic}\times\mathrm{Gamma}(k=4)$ sources.}
+\label{fig:universal}
+\end{figure}
+
+\subsection{Perfect Perception, Intermediate Budgets, and 2-D Anisotropy}
+Table~\ref{tab:p0} and Fig.~\ref{fig:universal}(a) confirm Theorem~\ref{thm:main} at $P = 0$ across all five sources: the smooth densities (Gaussian, Logistic, and non-log-concave Bimodal GM) converge to $J(X)$ at an $O(D)$ relative rate, achieving $0.16\%$--$0.22\%$ accuracy at $D=0.0125$, while skewed $\mathrm{Gamma}(k=4)$ ($-1.46\%$) and cusped Laplace ($-3.73\%$) converge monotonically from below (with Laplace exhibiting an $O(\sqrt{D})$ cusp remainder arising from $J(X) - J(Y_\tau) = \Theta(\sqrt{\tau})$). Crucially, the non-log-concave bimodal mixture and cusped Laplace both obey the exact same law, confirming that neither log-concavity nor $C^2$ smoothness is required.
+
+\begin{table}[!t]
+\centering
+\caption{Intermediate-Perception Verification ($\alpha_{\crit} \approx 0.50$, With $J(1-\alpha_{\crit})^2$ Evaluated at the Achieved Operating Point) and Barycenter Localization ($N=361$ Grid)}
+\label{tab:inter}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Source & $D$ & $\frac{8d}{D}\Delta R$ & $J(1-\alpha_{\crit})^2$ & $\frac{W_2^2(P_X,q_{\RD})}{P_{\crit}}$ & $\frac{W_2(q^*,\tilde{\mu}_{0.5})}{\sqrt{P_{\crit}}}$ & $\frac{W_2(q^*,\mu_{0.5}^{\RD})}{\sqrt{P_{\crit}}}$ \\
+\midrule
+Logistic ($d{=}1$, $J{=}1.0966$)      & $0.100$ & $0.3006$ & $0.2742$ & $1.074$ & $0.0302$ & $0.0144$ \\
+                                      & $0.050$ & $0.2810$ & $0.2743$ & $1.035$ & $0.0204$ & $0.0198$ \\
+                                      & $0.025$ & $0.2775$ & $0.2743$ & $1.017$ & $0.0209$ & $0.0177$ \\
+\midrule
+$\mathrm{Gamma}(k{=}4)$ ($d{=}1$, $J{=}2.000$) & $0.100$ & $0.5637$ & $0.5002$ & $3.981$ & $0.1196$ & $0.3884$ \\
+                                      & $0.050$ & $0.5507$ & $0.4997$ & $3.272$ & $0.1042$ & $0.3811$ \\
+                                      & $0.025$ & $0.5351$ & $0.5000$ & $2.590$ & $0.0853$ & $0.3617$ \\
+\midrule
+2D Log.$\times$Gam.\ ($d{=}2$, $J{=}3.0966$) & $0.200$ & $0.8593$ & $0.7745$ & --- & \multicolumn{2}{c}{$(\alpha_{1,\crit}, \alpha_{2,\crit}) = (0.525, 0.487)$} \\
+                                      & $0.100$ & $0.8297$ & $0.7743$ & --- & \multicolumn{2}{c}{$(\alpha_{1,\crit}, \alpha_{2,\crit}) = (0.517, 0.491)$} \\
+                                      & $0.050$ & $0.8116$ & $0.7741$ & --- & \multicolumn{2}{c}{$(\alpha_{1,\crit}, \alpha_{2,\crit}) = (0.511, 0.494)$} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Figure~\ref{fig:universal}(b) and Table~\ref{tab:inter} verify the full intermediate-perception curve across $\alpha_{\crit} \in [0, 1]$ on 1-D Logistic, 1-D skewed $\mathrm{Gamma}(k=4)$, and 2-D anisotropic $\mathrm{Logistic}\times\mathrm{Gamma}(k=4)$. All four curves collapse tightly onto the universal parabola $(1 - \alpha_{\crit})_+^2$. In the 2-D anisotropic experiment, the optimal perception allocation across the two disparate coordinates ($J_1 \approx 1.097$ vs.\ $J_2 = 2.0$) automatically equalizes their normalized budgets $(\alpha_{1,\crit}, \alpha_{2,\crit}) = (0.511, 0.494)$ at $D=0.05$, directly confirming the multivariate Cauchy--Schwarz mechanism of Theorem~\ref{thm:main}.
+
+\subsection{The Fix--Rose Dichotomy and Smooth Barycenter Localization}
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\textwidth]{fig_fix_rose_barycenter.pdf}
+\caption{(a) On skewed half-line $\mathrm{Gamma}(k=4)$ at $D=0.05$, the unconstrained RD minimizer $q_{\RD}$ develops sharp Fix--Rose discrete spikes, whereas the optimal RDP marginal $q^*$ at $\alpha_{\crit}=0.5$ is completely smooth and visually indistinguishable from the forward-MMSE barycenter $\tilde{\mu}_{0.5}$. (b) Relative $W_2$-error $W_2(q^*,\mu)/\sqrt{P_{\crit}(D)}$ vs.\ $D$ across $\alpha_{\crit} \in \{0.25, 0.50, 0.75\}$: the smooth barycenter $\tilde{\mu}_\alpha$ converges monotonically toward $q^*$, whereas naive interpolation $\mu_\alpha^{\RD}$ with the discrete $q_{\RD}$ incurs $3\times$--$4\times$ larger error.}
+\label{fig:fixrose}
+\end{figure}
+
+Table~\ref{tab:inter} and Fig.~\ref{fig:fixrose} highlight the Fix--Rose phenomenon on skewed $\mathrm{Gamma}(k=4)$:
+\begin{itemize}
+  \item Because $\mathrm{Gamma}(k=4)$ is supported on $(0,\infty)$, its unconstrained minimizer $q_{\RD}$ exhibits pronounced discrete spikes near $x=0$ (Fig.~\ref{fig:fixrose}(a)), inflating $W_2^2(P_X, q_{\RD}) / P_{\crit}(D)$ to $3.98, 3.27, 2.59$ at $D = 0.1, 0.05, 0.025$.
+  \item Nevertheless, at $P = P_{\crit}(D)$ ($\alpha_{\crit} = 1$), the normalized overhead $\frac{8}{D}\Delta R(D, P_{\crit})$ already drops to $0.062, 0.038, 0.021 \to 0$, confirming that $P_{\crit}(D)$---not $W_2^2(P_X, q_{\RD})$---is the universal zero-overhead threshold.
+  \item As predicted by Theorem~\ref{thm:barycenter}, adding an active $W_2$-constraint immediately smooths $q^*$, whose relative $W_2$-distance to the smooth MMSE barycenter $\tilde{\mu}_\alpha$ shrinks monotonically ($0.120 \to 0.104 \to 0.085$ at $\alpha_{\crit}=0.5$), whereas the naive geodesic $\mu_\alpha^{\RD}$ to the discrete $q_{\RD}$ suffers persistent error ($0.36$--$0.56$; Fig.~\ref{fig:fixrose}(b)).
+\end{itemize}
+
+\section{Conclusion and Open Problems}\label{sec:conclusion}
+
+We have established the universal high-rate Fisher--Wasserstein quadratic overhead law for the RDP tradeoff under squared-error distortion and squared $2$-Wasserstein perception, proved Gaussian minimality at fixed covariance, and characterized optimal reconstruction laws both asymptotically (via smooth score-displacement barycenters) and non-asymptotically (via an exact Euler--Lagrange barycenter identity).
+
+Three natural open problems emerge from this work:
+\begin{enumerate}
+  \item \emph{Global curvature cap for $L$-smooth log-concave sources:} For an isotropic Gaussian $\mathcal{N}(0,\sigma^2 I_d)$ with $L = \sigma^{-2}$, the exact identity $\Delta R(D,0) = -\frac{d}{2}\ln\bigl(1 - \frac{L D}{4d}\bigr)$ holds for all $D \in (0, d/L]$ (and remains a strict upper bound for $D \in (d/L, 2d/L)$, where $R(D,\infty) = 0$). Numerical tests on Logistic ($L = \pi^2/6$) confirm that $\Delta R_{P_X}(D, 0) \le -\frac{d}{2}\ln\bigl(1 - \frac{L D}{4d}\bigr)$ holds across $D \in [0.025, 0.8]$, with ratio decreasing monotonically from $J/L = 2/3$ to $0.602$. Proving or refuting this global cap for all $L$-smooth log-concave densities remains open.
+  \item \emph{Sharp remainder rates under cusped or heavy-tailed regularity:} Theorem~\ref{thm:slb} yields an explicit $O(D^2)$ SLB remainder for Lipschitz scores, while our numerics indicate an $O(D^{3/2})$ overhead remainder for cusped Laplace sources. Characterizing the exact next-order term in $\Delta R_{P_X}(D,P)$ as a function of Besov or score smoothness is a promising next step.
+  \item \emph{Second-order finite-blocklength RDP dispersion:} Extending our Euler--Lagrange and barycenter analysis to the finite-blocklength dispersion of operational RDP coding---distinguishing unlimited common randomness (channel simulation) from fixed-length deterministic or limited-randomness codes---remains an important open problem.
+\end{enumerate}
+
+\section*{Acknowledgment}
+This manuscript was drafted and checked with AI assistance; independent human author verification and approval are pending prior to journal submission.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

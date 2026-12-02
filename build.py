@@ -554,6 +554,7 @@ PAPER_PROBLEMS = {
     "n4-courtade-kumar": ["courtade-kumar"],
     "perfect-hashing-four-capacity": ["perfect-hashing-four-capacity"],
     "qsc-two-valued-hypercontractivity": ["hypercontractivity-ribbon-discrete"],
+    "rdp-fisher-wasserstein-law": ["non-asymptotic-lossy-dispersion", "variable-length-rd-infinite-dmax", "channel-simulation-permutation-invariant"],
     "sdpi-hypercontractivity-separation": ["sdpi-kl-vs-chisq-equality"],
     "witsenhausen-forest-subadditivity": ["graph-entropy-subadditivity"],
     "wyner-ziv-second-order-dispersion": ["non-asymptotic-lossy-dispersion"],
