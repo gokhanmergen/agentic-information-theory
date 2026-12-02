@@ -2,7 +2,7 @@
 id: von-neumann-noisy-circuit-threshold
 title: Exact Noise Threshold for Reliable Computation by General 3-Input Boolean Circuits
 summary: Every Boolean gate flips its output independently with probability delta. For tree formulas of 3-input gates, reliable computation is possible if and only if delta is below 1/6. For general circuits allowing arbitrary fan-out, does the exact noise threshold remain 1/6?
-status: open
+status: attempted
 category: statistical-info-theory
 posed_by: John von Neumann; Nicholas Pippenger; William Evans and Leonard J. Schulman
 posed_year: 1956

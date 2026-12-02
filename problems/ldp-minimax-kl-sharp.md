@@ -2,7 +2,7 @@
 id: ldp-minimax-kl-sharp
 title: Sharp Asymptotic Minimax KL Risk for Locally Differentially Private Distribution Estimation
 summary: Users privatize their samples (local differential privacy) before an analyst estimates the underlying distribution. What is the exact smallest achievable worst-case error, measured by KL divergence, and which privacy mechanism attains it? In particular, is the Subset Selection mechanism exactly optimal?
-status: open
+status: attempted
 category: security-privacy
 posed_by: John C. Duchi, Michael I. Jordan, and Martin J. Wainwright
 posed_year: 2013

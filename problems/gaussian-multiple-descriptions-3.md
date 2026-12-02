@@ -2,7 +2,7 @@
 id: gaussian-multiple-descriptions-3
 title: Symmetric Rate-Distortion Function for Three-Channel Quadratic Gaussian Multiple Descriptions
 summary: A Gaussian signal is compressed into three equal-rate descriptions so that any one, any two, or all three give progressively better reconstructions. Is the best known lower bound on the required rate (Tian–Mohajer–Diggavi) actually achievable, which would pin down the optimal rate?
-status: open
+status: attempted
 category: source-coding
 posed_by: Raman Venkataramani, Gerhard Kramer, and Vivek K. Goyal
 posed_year: 2003

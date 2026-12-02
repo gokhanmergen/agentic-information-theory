@@ -2,7 +2,7 @@
 id: courtade-kumar
 title: The Courtade–Kumar Most-Informative-Boolean-Function Conjecture
 summary: A random bit string passes through a channel that flips each bit with probability α. Can any one-bit function of the input say more about the noisy output than a single input bit? Solved: proved true in 2026 by several groups, one with a full Lean 4 formalization.
-status: solved
+status: solved-externally
 category: entropy-inequalities
 posed_by: Courtade and Kumar
 posed_year: 2013

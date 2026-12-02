@@ -2,7 +2,7 @@
 id: renyi-entropy-power-sharp
 title: Sharp Constant in the Rényi Entropy Power Inequality for Order α > 1
 summary: The entropy power inequality bounds how randomness grows when independent random vectors are added. For Rényi entropies of order above 1, what is the best constant in its linear form? Ram and Sason's 2016 constant turns out to be sharp in the high-dimension limit, settling the question.
-status: solved
+status: solved-externally
 formal_status: statement-true
 formal_status_note: "Statement = Ram–Sason (IEEE TIT 2016) Thm 1 with n = 2 (sharpRenyiConst = c_α^{(2)}, machine-checked identity); c_* is sharp via uniform balls, d → ∞. Retarget review 2026-12-01: no posed, open, faithfully formalizable replacement; entry retired as solved. No Lean proof (needs sharp Young)"
 category: entropy-inequalities

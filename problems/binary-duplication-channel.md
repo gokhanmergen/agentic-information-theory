@@ -2,7 +2,7 @@
 id: binary-duplication-channel
 title: Capacity and Optimal Input Support of the Geometric Binary Duplication Channel
 summary: Each transmitted bit is independently repeated a random, geometrically distributed number of times. What is this channel's capacity (maximum reliable data rate), and is it convex in the duplication probability? No closed form is known for any parameter value.
-status: open
+status: attempted
 category: channel-capacity
 posed_by: Michael Mitzenmacher; Noam Kirshner and Farzad Farnoud
 posed_year: 2008

@@ -2,7 +2,7 @@
 id: ingleton-odd-order-groups
 title: Do Groups of Odd Order Satisfy the Ingleton Inequality?
 summary: Random variables built from cosets of subgroups of a finite group can approximate every achievable pattern of joint entropies. Abelian groups always obey the Ingleton inequality of linear network codes, and some groups, the smallest being S5, break it. Can a group of odd order break it?
-status: open
+status: attempted
 category: entropy-inequalities
 posed_by: David A. Craven
 posed_year: 2025

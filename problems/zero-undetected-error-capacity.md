@@ -2,7 +2,7 @@
 id: zero-undetected-error-capacity
 title: Zero-Undetected-Error Capacity of Discrete Memoryless Channels
 summary: When a decoder may declare an erasure instead of guessing, it can eliminate undetected decoding errors completely. Determining the highest communication rate achievable with strictly zero undetected error and vanishing erasure probability remains open for general discrete memoryless channels, sitting between zero-error capacity and Shannon capacity.
-status: open
+status: attempted
 category: channel-capacity
 posed_by: G. David Forney Jr.; M. S. Pinsker and A. Yu. Ševerdjaev; Imre Csiszár and János Körner
 posed_year: 1968

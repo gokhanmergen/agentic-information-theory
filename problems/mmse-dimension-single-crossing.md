@@ -2,7 +2,7 @@
 id: mmse-dimension-single-crossing
 title: Matrix-SNR Single-Crossing Inequality and MMSE Dimension for Non-Gaussian Vectors
 summary: Compare the estimation error for a non-Gaussian vector signal in Gaussian noise with a Gaussian reference. If the non-Gaussian error is smaller at one matrix signal-to-noise ratio, does that persist at every larger one? Yes: a short known argument settles the formalized version.
-status: solved
+status: solved-externally
 formal_status: statement-true
 formal_status_note: "Statement = Reeves–Pfister–Dytso (ISIT 2018) Thm 2 / Lemma 5 (K_X(S) = E_X(S)^{-1} − S is Loewner-nondecreasing) when Cov(X) ≻ 0, which answers the open question of Bustin–Payaró–Palomar–Shamai (arXiv:1203.5638, Sec. VI); degenerate inputs by smoothing X + √δ W. Derivative formula: Payaró–Palomar 2009. Checked 2026-12-01 against the RPD18 accepted manuscript and BPPS arXiv v1. No faithful open retarget exists (see Catalog note). No Lean proof"
 category: statistical-info-theory

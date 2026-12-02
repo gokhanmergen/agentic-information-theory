@@ -2,7 +2,7 @@
 id: broadcast-channel-three-receivers
 title: Capacity Region of the Three-Receiver Broadcast Channel
 summary: One transmitter sends separate messages to three receivers over a shared noisy channel. Is the best known coding scheme built from unstructured random codes (Padakandla–Pradhan) optimal? Experts suspect not: structured codes beat it on examples with input costs, and the question contains the open two-receiver case.
-status: open
+status: attempted
 category: network-info-theory
 posed_by: Thomas Cover
 posed_year: 1972

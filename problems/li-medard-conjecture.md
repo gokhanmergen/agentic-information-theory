@@ -2,7 +2,7 @@
 id: li-medard-conjecture
 title: The Li–Médard Conjecture on Noisy Boolean Functions
 summary: Li and Médard conjectured that, among balanced Boolean functions of uniform random bits, dictators (functions of one bit) maximize the q-th moment of the function's estimate from a noisy copy of the bits, for 1 < q ≤ 2. A recent unrefereed preprint claims a proof.
-status: open
+status: attempted
 category: entropy-inequalities
 posed_by: Jiange Li and Muriel Médard
 posed_year: 2018

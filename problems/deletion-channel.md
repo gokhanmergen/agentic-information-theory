@@ -2,7 +2,7 @@
 id: deletion-channel
 title: Capacity of the Binary Deletion Channel
 summary: Bits sent over a channel are randomly deleted without the receiver knowing where. How fast can information be sent reliably? Despite decades of work, the exact answer is unknown for every deletion rate.
-status: open
+status: attempted
 category: channel-capacity
 posed_by: folklore since Dobrushin
 posed_year: 1967

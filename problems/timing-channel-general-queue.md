@@ -2,7 +2,7 @@
 id: timing-channel-general-queue
 title: Feedback Capacity Gain of the General Single-Server Queue Timing Channel
 summary: Information can be sent through the timing of packets entering a queue. For non-exponential random service times, does feeding back departure times strictly increase capacity? This Anantharam–Verdú conjecture is proved for bounded service times and open for unbounded ones.
-status: partially-solved
+status: attempted
 category: channel-capacity
 posed_by: Venkat Anantharam and Sergio Verdú
 posed_year: 1996

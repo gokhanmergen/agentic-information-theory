@@ -2,7 +2,7 @@
 id: normality-binary-linear-codes
 title: Are All Binary Linear Codes Normal?
 summary: A binary code is normal if one coordinate splits it into two halves that together cover every word almost as tightly as the whole code. Normality drives the main construction of good covering codes. Every binary linear code checked so far is normal, but no proof is known.
-status: open
+status: attempted
 category: coding-theory
 posed_by: Ronald L. Graham and N. J. A. Sloane
 posed_year: 1985

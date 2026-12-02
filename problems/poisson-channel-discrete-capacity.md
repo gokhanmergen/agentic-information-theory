@@ -2,7 +2,7 @@
 id: poisson-channel-discrete-capacity
 title: Optimal Support Size and Capacity of the Discrete-Time Poisson Channel
 summary: In the discrete-time Poisson channel, a model of photon-counting optical communication, the best input under peak amplitude A uses finitely many intensity levels. How fast does their number grow with A? Is it polynomially smaller than A? Known bounds lie between √A and A log² A.
-status: open
+status: attempted
 category: channel-capacity
 posed_by: Shlomo Shamai (Shitz); Amos Lapidoth and Stefan M. Moser; Mahdi Cheraghchi and João Ribeiro
 posed_year: 1990

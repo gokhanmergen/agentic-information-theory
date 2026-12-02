@@ -2,7 +2,7 @@
 id: union-closed-sets-conjecture
 title: Frankl's Union-Closed Sets Conjecture
 summary: In any finite collection of sets closed under pairwise unions and containing at least two sets, must some element appear in at least half of all sets in the collection? Entropy methods yielded the first constant-fraction breakthrough in 2022, leaving the sharp half threshold open.
-status: open
+status: attempted
 category: entropy-inequalities
 posed_by: Péter Frankl
 posed_year: 1979

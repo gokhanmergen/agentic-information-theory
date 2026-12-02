@@ -50,14 +50,18 @@ GITHUB_BLOB = f"https://github.com/gokhanmergen/information-theory-problems/blob
 
 STATUS_LABELS = {
     "open": "open",
+    "attempted": "attempted",
     "partially-solved": "partially solved",
     "solved": "solved",
+    "solved-externally": "solved externally",
 }
 
 STATUS_DESCRIPTIONS = {
-    "open": "Nobody has solved this yet.",
-    "partially-solved": "Important special cases are settled, but the full question is still open.",
-    "solved": "This problem has been solved; it stays in the catalog for reference.",
+    "open": "Open problem with no attempts logged yet.",
+    "attempted": "Open problem with attempts logged, but no validated significant partial result yet.",
+    "partially-solved": "Attempted here with a validated significant partial result (a Lean subproblem proof/disproof or audited manuscript result); the full stated problem remains open.",
+    "solved": "Attempted here with a validated full Lean 4 resolution of the original stated problem.",
+    "solved-externally": "Previously cataloged here, then found to be already settled in prior literature or resolved independently outside this project.",
 }
 
 # key -> (badge label, plain-language explanation shown in tooltips, banners and the guide)
@@ -1006,7 +1010,8 @@ mathematics, summarizes what is known, links to related classical theorems and p
 attempts, and pairs the problem with a frozen Lean 4 specification.</li>
 <li><a href="solved/index.html"><strong>Solved theorems</strong></a>: foundational textbook theorems
 (Shannon coding theorems, entropy inequalities, capacity regions, coding bounds, quantum primitives)
-proved end-to-end in Lean 4 and cross-linked to the open problems that extend them.</li>
+proved end-to-end in Lean 4, alongside previously cataloged problems found to be resolved externally in
+the literature.</li>
 <li><a href="hypotheses/index.html"><strong>Theories</strong></a>: an incubator for original hypotheses,
 unifying frameworks, and unexpected mathematical bridges proposed for follow-up researchers and AI agents
 to stress-test, prove, or refute. Every proposal is scored transparently on a 100-point rubric so weak
@@ -1597,6 +1602,13 @@ def main():
                 fail(f"{f}: missing frontmatter key {key!r}")
         if meta["id"] != f.stem:
             fail(f"{f}: id {meta['id']!r} != filename stem")
+        if meta["status"] not in STATUS_LABELS:
+            fail(f"{f}: unknown status {meta['status']!r}; expected one of {sorted(STATUS_LABELS)}")
+        attempts = load_attempts(meta["id"])
+        if meta["status"] == "open" and attempts:
+            fail(f"{f}: status is 'open' (not attempted), but {len(attempts)} attempt(s) exist; use 'attempted', 'partially-solved', or 'solved'")
+        if meta["status"] in ("attempted", "partially-solved", "solved") and not attempts:
+            fail(f"{f}: status is {meta['status']!r}, which requires at least one logged attempt")
         lean_info = load_lean_info(meta)
         upd_paths = [f"problems/{meta['id']}.md"]
         if lean_info:
@@ -1604,7 +1616,7 @@ def main():
             if lean_info["cert"]:
                 upd_paths.append(lean_info["cert"]["file"])
         meta["_updated"] = last_updated(dates, upd_paths, prefixes=(f"attempts/{meta['id']}/",))
-        rec = (meta, body, load_attempts(meta["id"]), lean_info)
+        rec = (meta, body, attempts, lean_info)
         problems.append(rec)
         problems_by_id[meta["id"]] = rec
 
@@ -1652,13 +1664,22 @@ def main():
     (SITE / "solved").mkdir(parents=True)
     shutil.copy(ROOT / "static" / "style.css", SITE / "style.css")
 
+    # Partition active catalog problems vs. previously cataloged problems resolved externally
+    active_problems = [rec for rec in problems if rec[0]["status"] != "solved-externally"]
+    external_solved = [rec for rec in problems if rec[0]["status"] == "solved-externally"]
+
     # Stats
     n_total = len(problems)
-    n_open = sum(1 for m, _, _, _ in problems if m["status"] in ("open", "partially-solved"))
-    n_solved_open_cat = sum(1 for m, _, _, _ in problems if m["status"] == "solved")
-    n_lean = sum(1 for _, _, _, l in problems if l is not None)
+    n_active = len(active_problems)
+    n_external = len(external_solved)
+    n_open = sum(1 for m, _, _, _ in active_problems if m["status"] in ("open", "attempted", "partially-solved"))
+    n_strict_open = sum(1 for m, _, _, _ in active_problems if m["status"] == "open")
+    n_attempted = sum(1 for m, _, _, _ in active_problems if m["status"] == "attempted")
+    n_partial = sum(1 for m, _, _, _ in active_problems if m["status"] == "partially-solved")
+    n_solved_open_cat = sum(1 for m, _, _, _ in active_problems if m["status"] == "solved")
+    n_lean = sum(1 for _, _, _, l in active_problems if l is not None)
     n_certified = sum(
-        1 for _, _, _, l in problems
+        1 for _, _, _, l in active_problems
         if l is not None and l["cert"] is not None and l["cert"]["settled_kind"] is None
     )
     n_classical = len(solved_entries)
@@ -1666,12 +1687,12 @@ def main():
 
     # ------------------------------------------------------------ Open Problems Index
     cat_counts = {}
-    for m, _, _, _ in problems:
+    for m, _, _, _ in active_problems:
         c = m.get("category", "uncategorized")
         cat_counts[c] = cat_counts.get(c, 0) + 1
 
     rows = []
-    for meta, _, attempts, lean_info in problems:
+    for meta, _, attempts, lean_info in active_problems:
         cat = meta.get("category", "uncategorized")
         cat_label = CATEGORY_LABELS.get(cat, cat)
         posed = meta.get("posed_year", "")
@@ -1706,15 +1727,14 @@ def main():
             + f'<div class="card-meta">{" · ".join(meta_bits)}</div></a>'
         )
 
-    cat_options = [f'<option value="all">All topics ({n_total})</option>'] + [
+    cat_options = [f'<option value="all">All topics ({n_active})</option>'] + [
         f'<option value="{html.escape(k)}">{html.escape(v)} ({cat_counts[k]})</option>'
         for k, v in CATEGORY_LABELS.items() if k in cat_counts
     ]
-    n_partial = sum(1 for m, _, _, _ in problems if m["status"] == "partially-solved")
-    n_strict_open = sum(1 for m, _, _, _ in problems if m["status"] == "open")
     status_pills = (
         '<button class="pill active" aria-pressed="true" data-filter-status="all">All</button>'
         f'<button class="pill" aria-pressed="false" data-filter-status="open">Open ({n_strict_open})</button>'
+        f'<button class="pill" aria-pressed="false" data-filter-status="attempted">Attempted ({n_attempted})</button>'
         f'<button class="pill" aria-pressed="false" data-filter-status="partially-solved">Partially solved ({n_partial})</button>'
         f'<button class="pill" aria-pressed="false" data-filter-status="solved">Solved ({n_solved_open_cat})</button>'
     )
@@ -1726,16 +1746,17 @@ def main():
         "inference, communication networks, cryptography, and quantum information—each paired with a precise "
         "<a href=\"about.html#lean\">Lean 4</a> formal statement, machine-checked known bounds, and a transparent "
         'attempt log, in the spirit of <a href="https://www.erdosproblems.com/">erdosproblems.com</a>.</p>'
-        '<div class="callout"><strong>Explore the platform:</strong> Browse unsolved problems below, inspect '
-        'computer-checked <a href="solved/index.html">solved theorems</a>, test or propose original ideas in '
-        '<a href="hypotheses/index.html">Theories</a>, read peer-reviewed standalone <a href="papers/index.html">Papers</a>, '
-        'or review the <a href="about.html">Guide</a>.</div>'
+        '<div class="callout"><strong>Explore the platform:</strong> Track problems from <em>Open</em> → '
+        '<em>Attempted</em> → <em>Partially solved</em> → <em>Solved</em> below, inspect '
+        f'<a href="solved/index.html">solved theorems &amp; {n_external} externally resolved problems</a>, '
+        'test or propose original ideas in <a href="hypotheses/index.html">Theories</a>, read standalone '
+        '<a href="papers/index.html">Papers</a>, or review the <a href="about.html">Guide</a>.</div>'
         "</section>"
         '<div class="stats">'
-        + stat(n_open, "open or partly solved", "Problems whose status is open or partially solved")
-        + stat(n_lean, "stated in Lean 4", "Problems with a frozen, machine-readable Lean statement")
-        + stat(n_certified, "with certified bounds", "Problems whose quoted known bounds are proved in Lean")
-        + stat(n_attempts, "attempts logged", "Write-ups of partial progress, evidence and dead ends")
+        + stat(n_open, "open / in progress", "Unresolved catalog problems (open, attempted, or partially solved)")
+        + stat(n_solved_open_cat, "solved here", "Catalog problems resolved here with a validated Lean 4 proof or disproof")
+        + stat(n_lean, "stated in Lean 4", "Active problems with a frozen, machine-readable Lean statement")
+        + stat(n_attempts, "attempts logged", "Write-ups of partial progress, evidence, proofs and dead ends")
         + "</div>"
         + '<div class="controls" role="search">'
         '<label class="visually-hidden" for="search">Search problems</label>'
@@ -1771,12 +1792,18 @@ def main():
     # ------------------------------------------------------------ Open Problem Pages
     for meta, body, attempts, lean_info in problems:
         has_cert = bool(lean_info and lean_info["cert"])
+        is_external = meta["status"] == "solved-externally"
         badges = []
         if meta.get("formal_status"):
             badges.append(formal_status_badge(meta["formal_status"]))
         badges.append(badge(meta["status"]))
+        crumb = (
+            '<p class="breadcrumb"><a href="../solved/index.html#external">← Solved theorems &amp; externally resolved problems</a></p>'
+            if is_external
+            else '<p class="breadcrumb"><a href="../index.html">← All open problems</a></p>'
+        )
         parts = [
-            '<p class="breadcrumb"><a href="../index.html">← All open problems</a></p>',
+            crumb,
             f'<div class="page-head"><h1>{html.escape(meta["title"])}</h1>'
             f'<div class="badges">{"".join(badges)}</div></div>',
         ]
@@ -1961,7 +1988,7 @@ def main():
         parts.extend(tail)
         (SITE / "problems" / f'{meta["id"]}.html').write_text(
             page(f'{meta["title"]} · Open Problems in Information Theory', "\n".join(parts), depth=1,
-                 active="open", description=meta.get("summary", "")),
+                 active="solved" if is_external else "open", description=meta.get("summary", "")),
             encoding="utf-8",
         )
 
@@ -2002,8 +2029,35 @@ def main():
         for k, v in SOLVED_CATEGORY_LABELS.items() if k in solved_cat_counts
     ]
 
+    external_cards = []
+    for meta, _, attempts, _ in external_solved:
+        cat = meta.get("category", "uncategorized")
+        cat_label = CATEGORY_LABELS.get(cat, cat)
+        posed = meta.get("posed_year", "")
+        summary = meta.get("summary", "")
+        emeta = [html.escape(cat_label)]
+        if posed:
+            emeta.append(f"posed {html.escape(posed)}")
+        if attempts:
+            emeta.append(plural(len(attempts), "note"))
+        external_cards.append(
+            f'<a class="card" href="../problems/{html.escape(meta["id"])}.html">'
+            f'<div class="card-top"><h2>{html.escape(meta["title"])}</h2>'
+            f'<div class="badges">{badge("solved-externally")}</div></div>'
+            + (f'<p class="card-summary">{html.escape(summary)}</p>' if summary else "")
+            + f'<div class="card-meta">{" · ".join(emeta)}</div></a>'
+        )
+
+    external_section = (
+        f'<h2 id="external">Previously Cataloged Problems Resolved Externally ({n_external})</h2>'
+        '<p class="muted">Problems originally added to the open-problems catalog that were subsequently found to '
+        'be already settled in the literature or resolved independently outside this project. They are kept here '
+        'for reference without a <code>proved in Lean</code> label.</p>'
+        + "\n".join(external_cards)
+    )
+
     cert_cards = []
-    for meta, _, _, lean_info in problems:
+    for meta, _, _, lean_info in active_problems:
         if lean_info and lean_info["cert"] and lean_info["cert"]["settled_kind"] is None:
             cert = lean_info["cert"]
             cert_url = f'{GITHUB_BLOB}/{cert["file"]}'
@@ -2019,20 +2073,21 @@ def main():
 
     solved_intro = (
         '<section class="hero">'
-        "<h1>Solved theorems, checked by computer</h1>"
+        "<h1>Solved Theorems &amp; Externally Resolved Problems</h1>"
         "<p class='lede'>Foundational results of information theory—Shannon coding theorems, entropy "
         "inequalities, capacity regions, coding bounds, and quantum primitives from standard texts such as "
         "Cover &amp; Thomas and El Gamal &amp; Kim—proved end-to-end in Lean 4 and cross-linked to the "
-        '<a href="../index.html">open problems</a> that build on them.</p>'
-        '<div class="callout"><strong>Verification standard:</strong> Every theorem in this library compiles '
-        "with zero <code>sorry</code>, relies exclusively on Lean's three standard axioms, and passes independent "
+        '<a href="../index.html">open problems</a> that build on them, together with '
+        f'<a href="#external">{n_external} previously cataloged problems</a> resolved in the external literature.</p>'
+        '<div class="callout"><strong>Verification standard:</strong> Entries badged <em>proved in Lean</em> '
+        "compile with zero <code>sorry</code>, rely exclusively on Lean's three standard axioms, and pass independent "
         'kernel replay via <code>leanchecker</code>. <a href="../about.html#lean">How verification works</a>.</div>'
         "</section>"
         '<div class="stats">'
-        + stat(n_classical, "classical theorems")
+        + stat(n_classical, "classical Lean theorems")
+        + stat(n_external, "resolved externally", "Previously cataloged problems settled in external literature")
         + stat(n_proved_decls, "Lean theorems proved")
-        + stat(n_proof_files, "Lean proof files")
-        + stat(f"{n_certified}/{n_total}", "open problems with certified bounds")
+        + stat(f"{n_certified}/{n_active}", "active problems with certified bounds")
         + "</div>"
         '<div class="controls" role="search">'
         '<label class="visually-hidden" for="search">Search theorems</label>'
@@ -2052,8 +2107,8 @@ def main():
     )
 
     cert_section = (
-        f'<h2 id="certified">Certified known bounds on open problems ({n_certified}/{n_total})</h2>'
-        '<p class="muted">For these open problems, the partial results quoted on the problem page (for example, '
+        f'<h2 id="certified">Certified known bounds on active problems ({n_certified}/{n_active})</h2>'
+        '<p class="muted">For these active catalog problems, the partial results quoted on the problem page (for example, '
         '"the answer lies between A and B") are themselves proved in Lean, about exactly the objects in the frozen statement. '
         'This checks that each formal statement is meaningful; it does not solve the problem.</p>'
         f'<div class="crosslink-grid">{"".join(cert_cards)}</div>'
@@ -2061,9 +2116,10 @@ def main():
 
     (SITE / "solved" / "index.html").write_text(
         page(
-            "Solved Theorems in Information Theory, Checked in Lean 4",
+            "Solved Theorems & Externally Resolved Problems",
             solved_intro + '<div id="card-list">' + "\n".join(solved_rows) + "</div>"
             '<p id="no-results" class="muted" hidden>No theorems match. Try another search or press Reset.</p>'
+            + external_section
             + cert_section,
             depth=1,
             active="solved",
@@ -2159,8 +2215,9 @@ def main():
             fail(f"local path / file:// leak detected in rendered HTML: {html_file}")
 
     print(
-        f"built site/ — {n_total} open-catalog problems ({n_open} open/partial, {n_solved_open_cat} solved, "
-        f"{n_lean} Lean 4 formalized, {n_certified} certified), "
+        f"built site/ — {n_active} active catalog problems "
+        f"({n_strict_open} open, {n_attempted} attempted, {n_partial} partially solved, {n_solved_open_cat} solved here), "
+        f"{n_external} solved externally, {n_lean} Lean 4 formalized, {n_certified} certified; "
         f"{n_classical} classical solved theorems ({n_proved_decls} source-level theorem/lemma declarations across {n_proof_files} modules), "
         f"{n_attempts} attempts, {len(hypotheses)} hypotheses, {len(papers)} papers"
         + ("" if dates else " [no git history: dates omitted]")

@@ -2,7 +2,7 @@
 id: marton-inner-bound-tightness
 title: Tightness of Marton's Inner Bound with a Common Message
 summary: A transmitter broadcasts a common message and two private messages to two receivers. Is Marton's coding scheme optimal for every such channel? A 2026 unrefereed preprint claims a counterexample showing it is not; AI agents have checked it, but human review is pending.
-status: open
+status: attempted
 category: network-info-theory
 posed_by: Katalin Marton
 posed_year: 1979

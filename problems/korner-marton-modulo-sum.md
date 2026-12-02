@@ -2,7 +2,7 @@
 id: korner-marton-modulo-sum
 title: Körner–Marton Modulo-Two Sum Problem for General Binary Sources
 summary: Two separated encoders observe correlated binary sequences and compress them so a decoder can recover only their bitwise XOR without loss. Linear codes beat Slepian–Wolf on symmetric sources, but the optimal rate region and minimum sum-rate for general asymmetric binary sources remain open.
-status: open
+status: attempted
 category: source-coding
 posed_by: János Körner and Katalin Marton
 posed_year: 1979

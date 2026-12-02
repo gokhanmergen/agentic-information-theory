@@ -2,7 +2,7 @@
 id: courtade-kumar-qary
 title: The q-ary Courtade–Kumar Most-Informative-Function Conjecture
 summary: A random string over a q-letter alphabet passes through a channel that randomly changes symbols. Is copying a single input symbol the most informative one-symbol summary of the input about the noisy output? The binary case was proved in 2026; q ≥ 3 is open.
-status: open
+status: attempted
 category: entropy-inequalities
 posed_by: Thomas A. Courtade and Gowtham R. Kumar
 posed_year: 2014

@@ -2,7 +2,7 @@
 id: gray-wyner-lossy
 title: Rate-Distortion Region of the Lossy Gray–Wyner Network with Decoder Side Information
 summary: One encoder describes two correlated sources over a shared link and two private links to two decoders, each with its own side information and allowed distortion. Does the best known single-letter scheme give the exact optimal rates? Without side information, Gray and Wyner solved it.
-status: open
+status: attempted
 category: source-coding
 posed_by: Robert M. Gray and Aaron D. Wyner (with Heegard–Berger / Kaspi)
 posed_year: 1985

@@ -2,7 +2,7 @@
 id: quantum-entropy-cone-four-party
 title: New Unconstrained Inequalities for Four-Party von Neumann Entropy
 summary: The entropies of the parts of any quantum state obey strong subadditivity and weak monotonicity. For three parties these rules are complete. For four parties, is there any further linear inequality that holds for every state? Only conditional ones are known; the question has been open since 2003.
-status: open
+status: attempted
 category: quantum-info
 posed_by: Nicholas Pippenger; Noah Linden and Andreas Winter
 posed_year: 2003

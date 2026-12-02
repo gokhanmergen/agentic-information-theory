@@ -2,7 +2,7 @@
 id: list-decoding-capacity-binary-linear
 title: Optimal List Size of Binary Linear Codes Approaching List-Decoding Capacity
 summary: List decoding lets a decoder output a short list of candidate messages. Near list-decoding capacity, random binary linear codes need lists of about h(p)/ε. Can any binary linear code do substantially better, or is this list size optimal among all linear codes?
-status: partially-solved
+status: attempted
 category: coding-theory
 posed_by: Peter Elias; Venkatesan Guruswami, Johan Håstad, and Swastik Kopparty
 posed_year: 1957

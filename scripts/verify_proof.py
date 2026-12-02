@@ -194,7 +194,7 @@ def check_catalog() -> int:
     open_count = 0
 
     for pid, (md, meta) in catalog.items():
-        if meta.get("status") in ("open", "partially-solved"):
+        if meta.get("status") in ("open", "attempted", "partially-solved"):
             open_count += 1
         lean_mod = meta.get("lean_module")
         lean_file = meta.get("lean_file")
@@ -238,7 +238,7 @@ def check_catalog() -> int:
 
     print(
         f"CATALOG CHECK PASSED: {len(catalog)} total problems "
-        f"({open_count} open/partially-solved), all Lean Core & Problem statements clean."
+        f"({open_count} open/attempted/partially-solved), all Lean Core & Problem statements clean."
     )
     return 0
 

@@ -2,7 +2,7 @@
 id: awgn-feedback-error-exponent
 title: Reliability Function of the Peak-Energy-Constrained AWGN Channel with Feedback
 summary: For a Gaussian-noise channel with perfect feedback and a hard energy cap on every codeword, how fast can the error probability fall as blocks get longer? Solved: Pinsker showed in 1968 that feedback reaches Shannon's sphere-packing exponent at every rate below capacity.
-status: solved
+status: solved-externally
 formal_status: statement-true
 formal_status_note: "Settled by Pinsker (Probl. Peredachi Inf. 4(4):3-19, 1968), Sec. 3, Theorem 2, eq. (43): with full feedback and the per-realization energy constraint, the optimal error probability is within a constant factor (independent of the blocklength) of Shannon's 1959 sphere-packing lower bound for every rate 0 < R < C, so E_fb = E_sp at all rates. Theorem statement, constraint (3) and exponent (39)-(41) checked against the Russian original 2026-11-28; the proof was not re-checked; no Lean proof"
 category: channel-capacity

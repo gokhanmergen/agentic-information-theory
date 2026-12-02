@@ -2,7 +2,7 @@
 id: undirected-network-coding-li-li
 title: The Li–Li Conjecture for Undirected Multiple-Unicast Network Coding
 summary: In undirected networks with many sender–receiver pairs, can mixing data at relay nodes (network coding) beat simple routing? The 2004 Li–Li conjecture said never. Three recent unrefereed preprints claim counterexamples, one of which was independently re-checked here.
-status: open
+status: attempted
 category: network-coding
 posed_by: Zongpeng Li and Baochun Li
 posed_year: 2004

@@ -2,7 +2,7 @@
 id: bernoulli-capacity-prior-atoms
 title: Asymptotic Number of Atoms of the Capacity-Achieving Prior for i.i.d. Bernoulli Samples
 summary: For n independent coin flips with unknown bias, the prior distribution that maximizes mutual information between the bias and the sample is always discrete with finitely many atoms. Does the minimum number of atoms grow as n to the power 2/3?
-status: open
+status: attempted
 category: source-coding
 posed_by: Henry H. Mattingly, Mark K. Transtrum, Michael C. Abbott, and Benjamin B. Machta; Yury Polyanskiy and Yihong Wu
 posed_year: 2018

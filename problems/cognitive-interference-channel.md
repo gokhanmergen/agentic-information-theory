@@ -2,7 +2,7 @@
 id: cognitive-interference-channel
 title: Capacity Region of the Discrete Memoryless Cognitive Interference Channel
 summary: Two transmitter–receiver pairs share a channel, and one transmitter (a cognitive radio) also knows the other's message in advance. Is a specific best-known coding scheme always optimal? A 2026 unrefereed preprint on broadcast channels, a special case, claims the answer is no.
-status: open
+status: attempted
 category: network-info-theory
 posed_by: Natasha Devroye, Patrick Mitran, and Vahid Tarokh
 posed_year: 2006

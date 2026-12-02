@@ -2,7 +2,7 @@
 id: gaussian-mac-feedback-linear-optimality
 title: Optimality of Linear Feedback for the Symmetric K-User Gaussian MAC with Feedback
 summary: Several equal-power senders share a Gaussian noise channel to one receiver and see its output through perfect feedback. With three or more senders, can simple linear feedback schemes achieve every possible combination of rates? This is known for two senders and for the maximum total rate.
-status: open
+status: attempted
 category: network-info-theory
 posed_by: Gerhard Kramer; Ardestanizadeh, Wigger, Kim and Javidi; Sula, Gastpar and Kramer
 posed_year: 2002

@@ -2,7 +2,7 @@
 id: gaussian-interference-channel
 title: Exact Capacity Region of the Two-User Gaussian Interference Channel
 summary: Two transmitter–receiver pairs share a Gaussian noise channel, so each receiver also hears the other pair's signal as interference. Which combinations of data rates can both pairs reliably achieve at once? It is known only in special regimes, and to within one bit in general.
-status: partially-solved
+status: attempted
 category: network-info-theory
 posed_by: Ahlswede; Carleial
 posed_year: 1974

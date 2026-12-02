@@ -1,6 +1,6 @@
 /* Open Problems in Information Theory: site stylesheet.
    Palette: cool neutral surfaces, one blue accent for links/actions, and a fixed status hue
-   for each label (amber = open, teal = partially solved, green = solved/proved, violet = Lean). */
+   for each label (amber = open, blue = attempted, teal = partially solved, green = solved/proved, slate = solved externally, violet = Lean). */
 :root {
   --bg: #f5f7fa;
   --surface: #ffffff;
@@ -16,8 +16,10 @@
   --header-fg: #c9d3e3;
   --header-active: #ffffff;
   --open-bg: #fff2dc; --open-fg: #8f4b00;
+  --attempted-bg: #e6effd; --attempted-fg: #1f4fa3;
   --partial-bg: #dcf3f0; --partial-fg: #0b675f;
   --solved-bg: #e1f4e6; --solved-fg: #1b6d33;
+  --external-bg: #e8ecf2; --external-fg: #3f4b5e;
   --lean-bg: #eee9fd; --lean-fg: #5636b8;
   --warn-bg: #fff7e6; --warn-line: #e5a63a;
   --code-bg: #f4f6fa;
@@ -35,8 +37,10 @@
     --accent: #84a6ff; --accent-hover: #a9c1ff; --accent-soft: #1b2643;
     --header-bg: #0a0d14; --header-fg: #a9b4c6; --header-active: #ffffff;
     --open-bg: #3a2a0f; --open-fg: #f3bd6a;
+    --attempted-bg: #162440; --attempted-fg: #93b7ff;
     --partial-bg: #0f3330; --partial-fg: #6fd6c9;
     --solved-bg: #123020; --solved-fg: #7fd59a;
+    --external-bg: #232b38; --external-fg: #b6c2d4;
     --lean-bg: #251d45; --lean-fg: #b9a5ff;
     --warn-bg: #2d240f; --warn-line: #b8862e;
     --code-bg: #121721;
@@ -185,8 +189,10 @@ p.provenance { color: var(--muted); font-size: 0.9rem; margin: 0 0 1rem; }
   background: var(--surface-2); color: var(--fg-soft); cursor: help;
 }
 .badge-open { background: var(--open-bg); color: var(--open-fg); }
+.badge-attempted { background: var(--attempted-bg); color: var(--attempted-fg); }
 .badge-partially-solved { background: var(--partial-bg); color: var(--partial-fg); }
 .badge-solved, .badge-certified, .badge-lean-verified { background: var(--solved-bg); color: var(--solved-fg); }
+.badge-solved-externally { background: var(--external-bg); color: var(--external-fg); }
 .badge-lean { background: var(--lean-bg); color: var(--lean-fg); }
 .badge-formal-statement-false { background: #fde4e3; color: #a01c1c; }
 .badge-formal-statement-true { background: #def4ec; color: #0f6b4b; }

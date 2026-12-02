@@ -2,7 +2,7 @@
 id: edit-distance-code-capacity
 title: Zero-Rate Threshold and Capacity of Binary Adversarial Deletion Codes
 summary: What is the largest fraction of adversarially deleted bits that binary codes with positive rate can still correct? The answer lies between √2 − 1 ≈ 0.414 and just under 1/2; can codes beat √2 − 1? The full rate-versus-deletions tradeoff is also unknown.
-status: partially-solved
+status: open
 category: coding-theory
 posed_by: Vladimir I. Levenshtein; Boris Bukh, Venkatesan Guruswami, and Johan Håstad
 posed_year: 1966

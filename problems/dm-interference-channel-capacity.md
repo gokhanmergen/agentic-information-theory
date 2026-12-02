@@ -2,7 +2,7 @@
 id: dm-interference-channel-capacity
 title: Capacity Region of the General Discrete Memoryless Interference Channel
 summary: Two sender–receiver pairs share a channel and interfere with each other. Which rate pairs are achievable? The classic Han–Kobayashi scheme is known to fall short; the question is whether applying it to blocks of some finite length always reaches capacity.
-status: open
+status: attempted
 category: network-info-theory
 posed_by: Rudolf Ahlswede
 posed_year: 1974

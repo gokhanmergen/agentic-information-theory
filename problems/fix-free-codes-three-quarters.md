@@ -2,7 +2,7 @@
 id: fix-free-codes-three-quarters
 title: The 3/4 Conjecture for Binary Fix-Free Codes
 summary: A fix-free code can be decoded in both directions because no codeword starts or ends another. The conjecture says any codeword lengths with Kraft sum at most 3/4 are achievable by such a code. It is proved up to Kraft sum 5/8 and for three distinct lengths.
-status: open
+status: attempted
 category: coding-theory
 posed_by: Rudolf Ahlswede, Bernhard Balkenhol and Levon Khachatrian
 posed_year: 1996

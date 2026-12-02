@@ -2,7 +2,7 @@
 id: regenerating-codes-exact-repair
 title: Exact Storage–Bandwidth Tradeoff for Exact-Repair Regenerating Codes
 summary: Distributed storage codes must rebuild a failed node exactly from data sent by helper nodes. What is the best tradeoff between storage per node and repair traffic? The two extremes and a few small cases are solved; whether standard entropy inequalities always give the answer is open.
-status: partially-solved
+status: attempted
 category: network-coding
 posed_by: Alexandros G. Dimakis, P. Brighten Godfrey, Yunnan Wu, Martin J. Wainwright, and Kannan Ramchandran; Chao Tian
 posed_year: 2010

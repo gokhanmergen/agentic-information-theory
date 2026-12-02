@@ -2,7 +2,7 @@
 id: binary-skew-symmetric-bc
 title: Sum-Rate Capacity of the Binary Skew-Symmetric Broadcast Channel
 summary: One bit is sent to two receivers through mirror-image noisy Z-channels. Is the best total rate equal to what Marton's coding scheme achieves (about 0.3616 bits per use)? This is the standard test case for the broadcast problem; certified bounds leave a gap under 0.008 bits.
-status: open
+status: attempted
 category: network-info-theory
 posed_by: Bruce Hajek and Michael Pursley
 posed_year: 1979

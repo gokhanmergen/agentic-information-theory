@@ -2,7 +2,7 @@
 id: entropic-doubling-constant
 title: Sharp Constant in the Entropic Polynomial Freiman–Ruzsa Inequality
 summary: The Polynomial Freiman–Ruzsa theorem shows that a random binary vector whose sum with an independent copy gains little entropy is close to uniform on a subspace. What is the optimal constant? Conjectured: 2. Published bounds give about 1.17 to 5; newer unrefereed work claims about 3.14.
-status: partially-solved
+status: attempted
 category: entropy-inequalities
 posed_by: Katalin Marton; Terence Tao
 posed_year: 2023

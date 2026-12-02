@@ -2,7 +2,7 @@
 id: less-noisy-bc-four-receivers
 title: Capacity Region of the Four-Receiver Less-Noisy Broadcast Channel
 summary: A single transmitter sends four independent private messages over a discrete memoryless broadcast channel whose four receivers form a less-noisy chain. Layered superposition coding achieves capacity for two and three less-noisy receivers, yet whether four-level superposition coding achieves the full capacity region remains open.
-status: open
+status: attempted
 category: network-info-theory
 posed_by: Abbas El Gamal and Young-Han Kim; Chandra Nair and Zizhou Vincent Wang
 posed_year: 2010

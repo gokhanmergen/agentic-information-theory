@@ -2,7 +2,7 @@
 id: trace-reconstruction-worst-case
 title: Sample Complexity of Worst-Case Binary Trace Reconstruction
 summary: An unknown n-bit string is copied many times, each copy losing each bit independently with probability 1/2. Can every string be recovered from polynomially many copies? A recent unrefereed preprint claims no; the exact number of copies needed remains open.
-status: open
+status: attempted
 category: coding-theory
 posed_by: Tugkan Batu, Sampath Kannan, Sanjeev Khanna, and Andrew McGregor
 posed_year: 2004

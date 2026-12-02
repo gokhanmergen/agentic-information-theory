@@ -2,7 +2,7 @@
 id: orbital-codes-capacity
 title: Can Codes Formed by a Single Orbit of a Permutation Group Achieve Capacity?
 summary: A 1-orbital code is the set of all rearrangements of one word under a group of coordinate permutations. Ahlswede asked whether such codes can reach Shannon capacity and conjectured that they cannot. It is open even for the binary symmetric channel, where positive rates are reachable.
-status: open
+status: attempted
 category: coding-theory
 posed_by: Rudolf Ahlswede
 posed_year: 1987
