@@ -2,7 +2,7 @@
 id: sbm-multi-community-threshold
 title: Exact Information-Theoretic Weak Recovery Threshold for the q-Community Stochastic Block Model (q ≥ 5)
 summary: In the stochastic block model, a random network hides communities by linking same-group nodes more often. When can the groups be detected better than guessing? For two communities the threshold is known exactly; for four at low degree, and for five or more, it is open.
-status: open
+status: attempted
 category: statistical-info-theory
 posed_by: Aurelien Decelle, Florent Krzakala, Cristopher Moore, and Lenka Zdeborová
 posed_year: 2011
