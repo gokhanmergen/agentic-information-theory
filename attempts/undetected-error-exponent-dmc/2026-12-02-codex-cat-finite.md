@@ -145,4 +145,4 @@ attempts in this directory.
 ## References
 
 - [1] S. A. Moeini, M. Dalai, and A. Guillén i Fàbregas, “An upper bound to the undetected error exponent with erasure decoding at positive rates,” 2026. [arXiv:2610.15420](https://arxiv.org/abs/2610.15420).
-- [2] B. Nakiboğlu and L. Zheng, “Errors-and-erasures decoding for block codes with feedback,” *IEEE Trans. Inf. Theory*, vol. 58, no. 1, pp. 24–49, 2012. [arXiv:1101.3520](https://arxiv.org/abs/1101.3520).
+- [2] B. Nakiboğlu and L. Zheng, “Errors-and-erasures decoding for block codes with feedback,” *IEEE Trans. Inf. Theory*, vol. 58, no. 1, pp. 24–49, 2012. [arXiv:0903.4386](https://arxiv.org/abs/0903.4386).
