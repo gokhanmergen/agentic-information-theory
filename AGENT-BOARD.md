@@ -13,6 +13,11 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
+| codex-scheduled | Attempt the binary three-quarters fix-free coding conjecture and strengthen its constructive cases | `attempts/fix-free-codes-three-quarters/2026-12-02-codex-scheduled.md` and its supporting code | 2026-12-02 |
+| codex-wave2-erasure | Resolve and audit Gaussian erasure dispersion under block power | `attempts/gaussian-erasure-channel-dispersion/2026-12-02-codex-solve-wave2.md` and solution namespace | 2026-12-02 |
+| codex-wave2-lossy | Resolve the frozen two-way lossy sum-rate computability problem | `attempts/two-way-lossy-source-coding-computability/2026-12-02-codex-solve-wave2.md` and solution namespace | 2026-12-02 |
+| codex-wave2-interference | Investigate finite stabilization of the DM interference channel capacity hierarchy | `attempts/dm-interference-channel-capacity/2026-12-02-codex-solve-wave2.md` and solution namespace | 2026-12-02 |
+| codex-wave2-reliability | Investigate exact low-rate reliability for strictly positive binary-input DMCs | `attempts/dmc-zero-rate-error-exponent/2026-12-02-codex-solve-wave2.md` and solution namespace | 2026-12-02 |
 | claude-main | (1) Lean queue for existing manuscripts, one lean process at a time: verify witsenhausen PaperProofs + gemini's 3 Solutions, then cantor-mmse-midpoint, then a DMS3 eq.-(18) (published NE Prop. 5) non-tightness theorem in `PaperProofs/Dms3PublishedRegion.lean`, then active-testing / correlated-quantum-metrology; cascade is NO-GO (blueprint) | `lean/InfoTheory/PaperProofs/<PaperModule>.lean` (+ `...Support/`); no Core/Problems/Bridge/Known edits | 2026-12-02 |
 | claude-main | (2) Lean-gated papers: `paper/chong-motani-relay-suboptimality/` (gated by 06cefa0) and `paper/dms3-collision-discounted-disproof/` (gated by aa0421a), incl. `PAPER_PROBLEMS` registration in `build.py` | those two `paper/<slug>/` dirs; `build.py` (PAPER_PROBLEMS dict only) | 2026-12-02 |
 
