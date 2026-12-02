@@ -13,6 +13,7 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
+| codex-scheduled | Attempt Bayes predictive KL consistency or sharpen a sufficient condition | `attempts/bayes-predictive-kl-consistency/2026-12-02-codex-scheduled.md` | 2026-12-02 |
 | codex-wave3-kl | Formalize the Lipschitz density KL-risk upper bound, and audit the analytic result | `attempts/nonparametric-holder-kl-risk-log-gap/2026-12-02-codex-solve-wave3.md`, `lean/InfoTheory/Solutions/NonparametricHolderKlRiskLogGap*.lean` and its support modules | 2026-12-02 |
 | codex-wave3-bsc | Attempt exact BSC reliability via the low-rate matched-affinity reduction | `attempts/bsc-reliability-function/2026-12-02-codex-solve-wave3.md` and supporting code | 2026-12-02 |
 | codex-wave3-deletion | Attempt exact binary deletion capacity or sharpen a consequential bound | `attempts/deletion-channel/2026-12-02-codex-solve-wave3.md` and supporting code | 2026-12-02 |
