@@ -2,7 +2,7 @@
 id: network-coding-capacity-decidability
 title: Decidability of the Asymptotic Multi-Source Network Coding Capacity Region
 summary: Given a network with several sources and demands, can an algorithm compute its network coding capacity (best achievable symmetric rate) to any desired precision? Related exact questions, such as zero-error solvability, are known to be undecidable, but this one is open.
-status: open
+status: attempted
 category: network-coding
 posed_by: X. Yan, Raymond W. Yeung, and Zhen Zhang
 posed_year: 2007
