@@ -16,6 +16,8 @@
 #include <unordered_set>
 #include <vector>
 
+#include "canonical_repair_mask.h"
+
 using u32 = uint32_t;
 using u64 = uint64_t;
 
@@ -43,7 +45,7 @@ struct HybridSystem {
             E_cap[t] = ec[t];
             if (ec[t] >= t) T_max = t;
         }
-        full_mask = (1ULL << nvars) - 1ULL;
+        full_mask = nvars == 64 ? UINT64_MAX : (1ULL << nvars) - 1ULL;
         node_bits = (1ULL << n) - 1ULL;
         for (int i = 0; i < 8; ++i) {
             out_mask[i] = in_mask[i] = 0;
@@ -154,18 +156,20 @@ struct HybridSystem {
         }
         auto it = canon_cache.find(closed_mask);
         if (it != canon_cache.end()) return it->second;
-        int nm = (int)(closed_mask & node_bits);
-        u64 std_m = apply_perm(closed_mask, node_to_std_perm[nm]);
+        const int nm = static_cast<int>(closed_mask & node_bits);
+        const u64 std_m = n == 8 ? canonical_repair_mask(closed_mask, n, edge_idx, out_mask)
+                                  : apply_perm(closed_mask, node_to_std_perm[nm]);
         auto it2 = canon_cache.find(std_m);
         if (it2 != canon_cache.end()) {
             canon_cache[closed_mask] = it2->second;
             return it2->second;
         }
-        int u = __builtin_popcount(nm);
         u64 best = std_m;
-        for (const auto& vm : sub_perms[u]) {
-            u64 pm = apply_perm(std_m, vm);
-            if (pm < best) best = pm;
+        if (n < 8) {
+            const int u = __builtin_popcount(nm);
+            for (const auto& vm : sub_perms[u]) {
+                best = std::min(best, apply_perm(std_m, vm));
+            }
         }
         auto it3 = orbit_id.find(best);
         int oid;
@@ -362,6 +366,10 @@ int main(int argc, char** argv) {
     int ec[6] = {0, std::atoi(argv[3]), std::atoi(argv[4]), std::atoi(argv[5]), std::atoi(argv[6]), std::atoi(argv[7])};
     std::string prefix = argv[8];
     int mupe = (argc >= 10) ? std::atoi(argv[9]) : 99;
+    if (n < 2 || n > 8 || k < 1 || k >= n) {
+        std::cerr << "Expected 2 <= n <= 8 and 1 <= k < n\n";
+        return 1;
+    }
     HybridSystem sys(n, k, ec, mupe);
     sys.build(prefix);
     return 0;

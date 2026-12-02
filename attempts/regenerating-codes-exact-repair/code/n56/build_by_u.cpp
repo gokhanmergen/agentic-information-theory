@@ -1,5 +1,5 @@
 // Per-u edge-capped S_n-symmetrized Shannon LP builder for (n, k, d = n-1).
-// Usage: ./build_by_u <n> <k> <T_max> <E0> <E1> <E2> <E3> <E4> <out_prefix>
+// Usage: ./build_by_u <n> <k> <T_max> <E0> <E1> <E2> <E3> <E4> <out_prefix> [E5=0]
 // Includes every closed set X with u nodes (0 <= u < k), active targets <= T_max,
 // and non-forced edges <= E_u[u]. (Plus full_mask.)
 
@@ -13,6 +13,8 @@
 #include <unordered_map>
 #include <unordered_set>
 #include <vector>
+
+#include "canonical_repair_mask.h"
 
 using u32 = uint32_t;
 using u64 = uint64_t;
@@ -31,11 +33,11 @@ struct ByUSystem {
     std::unordered_map<u64, int> orbit_id;
     std::unordered_map<u64, int> canon_cache;
 
-    ByUSystem(int n_, int k_, int T_, const int eu[5])
+    ByUSystem(int n_, int k_, int T_, const int eu[6])
         : n(n_), k(k_), T_max(T_), nvars(n_ * n_) {
         for (int u = 0; u < 8; ++u) E_u[u] = 0;
-        for (int u = 0; u < 5; ++u) E_u[u] = eu[u];
-        full_mask = (1ULL << nvars) - 1ULL;
+        for (int u = 0; u < 6; ++u) E_u[u] = eu[u];
+        full_mask = nvars == 64 ? UINT64_MAX : (1ULL << nvars) - 1ULL;
         node_bits = (1ULL << n) - 1ULL;
         for (int i = 0; i < 8; ++i) {
             out_mask[i] = in_mask[i] = 0;
@@ -148,18 +150,20 @@ struct ByUSystem {
         }
         auto it = canon_cache.find(closed_mask);
         if (it != canon_cache.end()) return it->second;
-        int nm = (int)(closed_mask & node_bits);
-        u64 std_m = apply_perm(closed_mask, node_to_std_perm[nm]);
+        const int nm = static_cast<int>(closed_mask & node_bits);
+        const u64 std_m = n == 8 ? canonical_repair_mask(closed_mask, n, edge_idx, out_mask)
+                                  : apply_perm(closed_mask, node_to_std_perm[nm]);
         auto it2 = canon_cache.find(std_m);
         if (it2 != canon_cache.end()) {
             canon_cache[closed_mask] = it2->second;
             return it2->second;
         }
-        int u = __builtin_popcount(nm);
         u64 best = std_m;
-        for (const auto& vm : sub_perms[u]) {
-            u64 pm = apply_perm(std_m, vm);
-            if (pm < best) best = pm;
+        if (n < 8) {
+            const int u = __builtin_popcount(nm);
+            for (const auto& vm : sub_perms[u]) {
+                best = std::min(best, apply_perm(std_m, vm));
+            }
         }
         auto it3 = orbit_id.find(best);
         int oid;
@@ -236,7 +240,9 @@ struct ByUSystem {
         int n_orbits = (int)orbits.size();
         auto t1 = std::chrono::steady_clock::now();
         std::cout << "(" << n << "," << k << "," << (n - 1) << ") by_u T=" << T_max
-                  << " E=[" << E_u[0] << "," << E_u[1] << "," << E_u[2] << "," << E_u[3] << "," << E_u[4] << "]: "
+                  << " E=[" << E_u[0] << "," << E_u[1] << "," << E_u[2] << "," << E_u[3] << "," << E_u[4];
+        if (k > 5) std::cout << "," << E_u[5];
+        std::cout << "]: "
                   << n_orbits << " orbits in "
                   << std::chrono::duration<double>(t1 - t0).count() << "s\n" << std::flush;
 
@@ -345,12 +351,17 @@ struct ByUSystem {
 
 int main(int argc, char** argv) {
     if (argc < 10) {
-        std::cerr << "Usage: " << argv[0] << " <n> <k> <T_max> <E0> <E1> <E2> <E3> <E4> <prefix>\n";
+        std::cerr << "Usage: " << argv[0] << " <n> <k> <T_max> <E0> <E1> <E2> <E3> <E4> <prefix> [E5=0]\n";
         return 1;
     }
     int n = std::atoi(argv[1]), k = std::atoi(argv[2]), T = std::atoi(argv[3]);
-    int eu[5] = {std::atoi(argv[4]), std::atoi(argv[5]), std::atoi(argv[6]), std::atoi(argv[7]), std::atoi(argv[8])};
+    int eu[6] = {std::atoi(argv[4]), std::atoi(argv[5]), std::atoi(argv[6]),
+                 std::atoi(argv[7]), std::atoi(argv[8]), argc >= 11 ? std::atoi(argv[10]) : 0};
     std::string prefix = argv[9];
+    if (n < 2 || n > 8 || k < 1 || k >= n) {
+        std::cerr << "Expected 2 <= n <= 8 and 1 <= k < n\n";
+        return 1;
+    }
     ByUSystem sys(n, k, T, eu);
     sys.build(prefix);
     return 0;
