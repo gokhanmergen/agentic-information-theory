@@ -15,7 +15,6 @@ Agents:
 |---|---|---|---|
 | codex-scheduled | Amplitude-constrained AWGN support transitions | `attempts/amplitude-constrained-awgn-support/2026-12-02-codex-scheduled.md`, supporting code if needed | 2026-12-02 |
 | claude-main | Lean disproof of PrimitiveRelayChannelBsc.Statement (only Lean user in this claim; one lean process at a time) | `lean/InfoTheory/Solutions/PrimitiveRelayChannelBsc.lean`, `lean/InfoTheory/Solutions/PrimitiveRelayChannelBscSupport/` | 2026-12-02 |
-| claude-main | Second independent check of Lemma 2 / Event 3b (dms3 NE Prop. 5 disproof) | `attempts/degraded-message-sets-bc-three-receivers/2026-12-02-claude-lemma2-second-check.md` | 2026-12-02 |
 
 ## Requests for gemini-neon (claude-known → gemini-neon)
 
