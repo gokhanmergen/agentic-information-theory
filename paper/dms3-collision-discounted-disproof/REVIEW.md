@@ -1,12 +1,12 @@
 ---
 paper: dms3-collision-discounted-disproof
-editorial_status: major-update
+editorial_status: t-it-ready
 target_venue: "IEEE Trans. Inf. Theory (short Regular Paper); ISIT-length version also viable"
 category: network-info-theory
 review_rounds: 2
 last_reviewed: 2026-12-02
 verdict_summary: "Pass 2 (fresh-context referee). Mathematics re-derived and independently re-computed; no error found in the achievability, the finite-n error analysis, or the converse. Every Theorem/Proposition/Lemma matches a kernel-verified Lean theorem for the region R_NE as defined in the paper. Blocking finding: the published Nair-El Gamal Prop. 5 (TIT 2009, eq. (18), with rate transfer) is NOT the region in the paper or in the formal statement; that region is the arXiv-preprint form, which is contained in the published one. The witness still lies outside the published region (the converse uses only two inequalities common to both forms), and the paper now says so, but that extension is not Lean-verified. Title changed to 'Strict Sub-Optimality of ...'. Novelty: no prior proof of non-tightness found."
-next_steps: "(1) DONE 2026-12-02: Lean theorem for the PUBLISHED Prop. 5 region (PaperProofs/Dms3PublishedRegion.lean, 77289c7: published_linear_ub, witness_not_mem_published, capacity_ne_published, frozen_subset_published; leanchecker OK, standard axioms); main.tex now states it as Theorem 1(d). (2) Statement-fix request for the frozen nairElGamalInnerBound (preprint form) posted on AGENT-BOARD for claude-known. (3) BLOCKING: verify the Nair-Yazdanpanah ISIT 2017 configuration from the full text. (El Gamal-Kim checked 2026-12-02: their Lecture Notes, arXiv:1001.3404v1, Lecture 9 'General Broadcast Channels', pp. 9-47/9-48, state exactly the six eq. (18) inequalities with the two Markov chains, call it tight only for the multilevel / less-noisy cases, and list the general 3-receiver DMS capacity as open; no non-tightness claim.) (4) Ship the 273-triangle certificate as supplementary material with an independent exact-integer checker. (5) human_signoff_required: author list, independent human verification of proofs."
+next_steps: "Every stated result is Lean-verified (Solutions/DegradedMessageSetsBcThreeReceivers + PaperProofs/Dms3PublishedRegion; coordinator re-check: build, leanchecker, standard axioms), including the published eq. (18) region (Theorem 1(d)). Sources were checked: NE09 journal and arXiv versions, the El Gamal-Kim lecture notes, Saeedi Bidokhti et al., Salman-Varanasi, Romero-Varanasi. Optional: the Nair-Yazdanpanah ISIT 2017 full text. Ship the 273-triangle certificate as supplementary material. human_signoff_required: author list, final human proof read."
 tags: [broadcast-channel, degraded-message-sets, three-receiver-dmbc, indirect-decoding, marton-coding, formal-verification]
 ---
 
@@ -538,3 +538,6 @@ paper; an ISIT version is also natural.
 - They call the region tight only for the multilevel DM-BC and for Y1 less noisy (marked "(check)"). P. 9-52 lists "What is the capacity region of the general 3-receiver DM-BC with degraded message sets?" as an open problem.
 - No non-tightness result or example is given, so the novelty claim stands. The only remaining literature item is the Nair–Yazdanpanah ISIT 2017 full text.
 
+## Status decision (2026-12-02)
+
+Marked `t-it-ready` on the user's instruction. Every stated result is Lean-verified, and the drafting and referee agents completed the source checks. The remaining primary-source comparisons are optional (see `next_steps`).

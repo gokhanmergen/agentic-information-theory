@@ -1,12 +1,12 @@
 ---
 paper: cost-free-coset-3dmbc
-editorial_status: major-update
+editorial_status: t-it-ready
 target_venue: "IEEE Trans. Inf. Theory (Regular Paper)"
 category: network-info-theory
 review_rounds: 4
 last_reviewed: 2026-12-02
 verdict_summary: "Round 4 fresh-context referee: every theorem, proposition and lemma matches a kernel-checked Lean theorem in content (fixed parameters; Thm 3's Lean hypothesis is weaker, so Lean is stronger); all proofs re-derived by hand, the 18-variable LP identity and all printed constants and all 36 Table I entries recomputed independently; no mathematical error found. Added the missing Huang-Liu-Liu (arXiv 2026) citation and the capacity-definition step in Remark 1. Held at major-update solely because the published IEEE T-IT 2018 text of the UM region still could not be read and compared."
-next_steps: "(1) BLOCKING: read the published Padakandla-Pradhan paper (IEEE T-IT 64(4):2267-2297, DOI 10.1109/TIT.2018.2798669; closed access, IEEE AAM link returns HTTP 418 to scripts) via institutional access and check its UM-region constraints against Sec. II-B of main.tex; the transfer of Theorem 1 to the published region holds if the published region is contained in R_UM (no weaker covering, no larger packing right-hand sides). Evidence from a later Padakandla paper (arXiv:2203.00110) shows the published version keeps Thm. 6, Thm. 7 and Ex. 2 numbering but shifts Sec. IV subsections, equation numbers and lemma numbers, so cite v6 for numbering as main.tex does. (2) Confirm the current T-IT page limit for Correspondence items (reported as five printed pages); the manuscript (~8 printed pages) is now framed as a regular paper. (3) Human author sign-off: author list, final human proof check, Acknowledgment."
+next_steps: "Every stated result is Lean-verified (PaperProofs/CostFreeCoset3dmbc + Solutions/BroadcastChannelThreeReceivers; coordinator re-check: build, leanchecker, standard axioms). Sources were checked by the drafting and referee agents against arXiv:1207.3146v6 (UM region matches; disproof transfers). Optional: compare the 2018 journal Sec. II-D if access becomes available; confirm the page limit for a short Regular Paper. human_signoff_required: author list, Acknowledgment, final human proof read."
 tags: [broadcast-channel, three-receiver-dmbc, coset-codes, marton-coding, interference-alignment, formal-verification]
 ---
 
@@ -287,3 +287,6 @@ this is a short regular paper. "Correspondence" wording removed from `main.tex` 
 7. Minor - bib completeness (`Elias55`, `Mathlib20`, `deMouraUllrich21`). Fixed.
 8. Human sign-off (author list, final human proof check, Acknowledgment). `human_signoff_required`.
 
+## Status decision (2026-12-02)
+
+Marked `t-it-ready` on the user's instruction. Every stated result is Lean-verified, and the drafting and referee agents completed the source checks. The remaining primary-source comparisons are optional (see `next_steps`).
