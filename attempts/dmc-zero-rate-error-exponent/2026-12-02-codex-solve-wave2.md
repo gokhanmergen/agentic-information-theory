@@ -13,7 +13,7 @@ At sufficiently small positive rates, the optimal error exponent of any strictly
 
 ## Approach
 
-The frozen [Lean statement](../../lean/InfoTheory/Problems/DmcZeroRateErrorExponent.lean) concerns the liminf exponent and asks for equality to the larger of the random-coding and expurgated exponents on the full interval $0<R<C(W)$. To try to prove that equality, I first sought a converse using the full distance distribution in place of the previous closest-pair argument. The resulting estimate expresses the optimal exponent at small positive rates as a binary-code optimization. Evaluating that optimization at the expurgated bound is the unresolved step.
+The frozen [Lean statement](https://github.com/gokhanmergen/information-theory-problems/blob/main/lean/InfoTheory/Problems/DmcZeroRateErrorExponent.lean) concerns the liminf exponent and asks for equality to the larger of the random-coding and expurgated exponents on the full interval $0<R<C(W)$. To try to prove that equality, I first sought a converse using the full distance distribution in place of the previous closest-pair argument. The resulting estimate expresses the optimal exponent at small positive rates as a binary-code optimization. Evaluating that optimization at the expurgated bound is the unresolved step.
 
 For binary inputs, the product overlap of three codewords depends on how many coordinates have a unique minority bit. That number is half the sum of the three Hamming distances. A strict single-letter inequality gives an exponential gap between the triple overlap and the pair overlap of the closest pair in the triple. The gap makes the pair sum accurate for codes with sufficiently large minimum distance relative to their rate.
 
@@ -64,7 +64,8 @@ $$
  2^{-3t_Wd_{ij}/2}=z^{d_{ij}}2^{-\gamma_W d_{ij}}
  \le z^{d_{ij}}2^{-\gamma_W d_*}.
 $$
-Hölder gives $A_{1/3}\le z^{2/3}$ by writing it as the sum of $P_0^{1/3}(\sqrt{P_0P_1})^{2/3}$, and likewise for $A_{2/3}$. Thus $\gamma_W\ge0$, with strictness for positive unequal rows, where proportionality in Hölder is impossible. Each pair receives at most $M-2$ triples, giving Claim 1. Also $z\le\sqrt{A_{1/3}A_{2/3}}$ by Cauchy–Schwarz, so $t_W\le b$ and $\gamma_W\le b/2$. For $\mathsf{BEC}(z)$ both $A_s$ values equal $z$.
+Hölder gives $A_{1/3}\le z^{2/3}$ by writing it as the sum of $P_0^{1/3}(\sqrt{P_0P_1})^{2/3}$, and likewise for $A_{2/3}$. Thus $\gamma_W\ge0$, with strictness for positive unequal rows, where proportionality in Hölder is impossible. Each pair receives at most $M-2$ triples, giving Claim 1. Also $z\le\sqrt{A_{1/3}A_{2/3}}$ by Cauchy–Schwarz, so $t_W\le b$ and $\gamma_W\le b/2$. For $\mathsf{BEC}(z)$ both $A_s$ values equal $z$ and the pair overlap
+equals $z^d$.
 
 ### 2. Optimization over codes
 
@@ -85,11 +86,23 @@ Both limit conventions give $F_\pm(r)\ge E_\pm(W,R)$.
 
 For the passage $r\uparrow R$, the energy is left-continuous on $(0,1)$ for both limit conventions. Indeed, start with an optimal length-$m$ codebook at rate $r$ with $mr\ge nR$ and $m\ge n$. Keep $\lceil 2^{nR}\rceil$ indices of energy at most the original energy using the subset argument, then puncture $m-n$ coordinates. Each affinity can grow by at most $z^{-(m-n)}$, including when words collide. It follows that $F_n(R)\ge(m/n)F_m(r)-b(m/n-1)$. For the liminf use $m=\lceil nR/r\rceil$ for every $n$. For the limsup let $m$ follow a subsequence attaining $F_+(r)$ and set $n=\lfloor mr/R\rfloor$. Both prove $F_\pm(R)\ge (R/r)F_\pm(r)-b(R/r-1)$. Both functions are nonincreasing by the subset argument and finite since $(M-1)z^n/2\le S_z(C)\le(M-1)/2$. These facts give left continuity, which suffices here. Consequently $F_\pm(R)\ge E_\pm(W,R)$. The pair upper bound always gives the reverse inequality, and gives $E_\pm(V,R)\ge F_\pm(R)$ for any $V$ with coefficient $z$. This proves the claimed comparisons.
 
+The low-rate hypothesis implies $e_z(R)>0$ and therefore $R<a_z$,
+where $a_z=-\log_2((1+z)/2)$. Indeed, the expression
+$-\log_2((1+z^{1/\rho})/2)$ decreases for $\rho\ge1$ and equals
+$a_z$ at $1$. Also $a_z<1-z$ by strict concavity of $\log_2(1+z)$.
+Thus the rate falls below the capacity of the matched BEC. For a
+general matched $V$, the $\rho=1$ construction at any intermediate
+rate between $R$ and $a_z$, followed by Fano, puts $R$ below $C(V)$.
+
 ### 3. The lower bound in the frozen statement
 
 For any input prior and $0\le\rho\le1$, Gallager's $E_0(\rho)$ is at most its value at $1$. The sum inside its negative logarithm comprises weighted power means of the rows of order $1/(1+\rho)$, which decrease as $\rho$ increases. The maximum over priors of $E_0(1)$ is $a_z=-\log_2((1+z)/2)$, by the same quadratic objective at $\rho=1$. Thus $E_r(W,R)\le a_z$, also for the matched BSC, and the two conjectured right-hand sides reduce to the same $e_z(R)$ if $e_z(R)\ge a_z$. For $0<z<1$ the strict arithmetic-geometric mean inequality gives $a_z<b/2=e_z(0^+)$. This proves Claim 3.
 
 ## Verification
+
+A second Codex agent independently checked the pair and triple
+overlaps, the comparison with the matched erasure channel,
+expurgation, puncturing, and both limit conventions.
 
 I checked the sign and strictness of the affinity gap, repeated codewords after puncturing, ties in ML decoding, and the separate subsequence arguments for the two limit conventions. The energy formulation avoids assuming beforehand that the optimal exponent has a limit. This proof is mathematical and has no Lean verification.
 
@@ -101,7 +114,7 @@ A converse using only the closest pair still leaves the unknown binary minimum-d
 
 ## References
 
-- Earlier attempts [2026-12-02-codex-cat-reliability.md](2026-12-02-codex-cat-reliability.md) and [2026-12-02-codex-open-entropy.md](2026-12-02-codex-open-entropy.md). The distance-function obstruction is also treated in the [BSC attempt](../bsc-reliability-function/2026-12-02-codex-cat-reliability.md).
+- Earlier attempts [2026-12-02-codex-cat-reliability.md](https://github.com/gokhanmergen/information-theory-problems/blob/main/attempts/dmc-zero-rate-error-exponent/2026-12-02-codex-cat-reliability.md) and [2026-12-02-codex-open-entropy.md](https://github.com/gokhanmergen/information-theory-problems/blob/main/attempts/dmc-zero-rate-error-exponent/2026-12-02-codex-open-entropy.md). The distance-function obstruction is also treated in the [BSC attempt](https://github.com/gokhanmergen/information-theory-problems/blob/main/attempts/bsc-reliability-function/2026-12-02-codex-cat-reliability.md).
 - A. Barg and A. McGregor, “Distance distribution of binary codes and the error probability of decoding,” *IEEE Trans. Inf. Theory*, 2005. [Author copy](https://people.cs.umass.edu/~mcgregor/papers/05-ieeetrans.pdf).
 - M. V. Burnashev, “Code spectrum and reliability function: Binary symmetric channel,” *Probl. Inf. Transm.*, 2006. [arXiv:cs/0612032](https://arxiv.org/abs/cs/0612032).
 - M. V. Burnashev, “On the BSC reliability function: Expanding the region where it is known exactly,” *Probl. Inf. Transm.*, 2015. [arXiv:1603.04564](https://arxiv.org/abs/1603.04564).

@@ -131,6 +131,11 @@ Here is a conversion that keeps the raw input layout of the frozen tape and uses
 
 ## Verification
 
+A second Codex agent independently checked the dummy-symbol entropy
+modulus, polynomial majorants, exact-zero repair, the fixed-round
+region match, and the simulation of the frozen tape. The audit found
+no mathematical gap in those steps.
+
 I checked the earlier attempt's fixed-round projection, reference-zero leaves, exact boundary convergence, rational kernel support preservation, signs in the polynomial certificate, and comparison at both promise edges. This reconstruction replaces the earlier compactness proof of exact-zero closure with the explicit finite repair (2)–(3). It also makes the certificate checker finite without requiring quantifier elimination. The reference calculation remains valid when one source alphabet is a singleton, the relevant Hessian block is then empty, and both flags and reveal rates are interpreted on the actual finite alphabets. Both-zero thresholds can include off-diagonal zeros, so the direct repair deliberately works with the actual distortion tables.
 
 The first missing Lean result is the fixed-round operational characterization for the frozen deterministic block encoders and rational finite distortions. A formal proof would next define finite stochastic auxiliary trees and their padding, prove the one-letter/operational closure equality, and formalize the reference posterior and finite repair. The lower-certificate module would prove the separate-concavity envelope, the rational grid checker and its density. A final module would realize the verified enumerator on the frozen two-symbol machine and prove its termination and midpoint comparison. This attempt does not include a Lean proof declaration.
@@ -141,7 +146,7 @@ Testing the change in successive alternating concavification iterates does not b
 
 ## References and novelty check
 
-- The earlier [2026-12-02-codex-open-quantum.md](2026-12-02-codex-open-quantum.md) proves the least-majorant framework with a qualitative zero-face argument and uses real-algebraic tests. This reconstruction adds the finite repair, its modulus (4), an elementary finite certificate checker, and an explicit match to the frozen tape conventions.
+- The earlier [2026-12-02-codex-open-quantum.md](https://github.com/gokhanmergen/information-theory-problems/blob/main/attempts/two-way-lossy-source-coding-computability/2026-12-02-codex-open-quantum.md) proves the least-majorant framework with a qualitative zero-face argument and uses real-algebraic tests. This reconstruction adds the finite repair, its modulus (4), an elementary finite certificate checker, and an explicit match to the frozen tape conventions.
 - A. H. Kaspi derives the fixed-round operational region. A. El Gamal and Y.-H. Kim give the fixed-round theorem in Lecture 21. [Kaspi, IEEE Trans. Inf. Theory, 1985](https://doi.org/10.1109/TIT.1985.1057118) · [El Gamal and Kim, Lecture 21](https://arxiv.org/abs/1001.3404v1)
 - N. Ma and P. Ishwar's Theorem 5 is the infinite-message lossy envelope characterization. Their Section VII-D proposes iteration until the increment is small. It does not give a bound on the remaining error in terms of this increment. The certificate here gives such a stopping guarantee by bounding the optimum from both sides. [Ma and Ishwar, IEEE Trans. Inf. Theory, 2013](https://arxiv.org/abs/0908.3512)
 - M. Braverman and J. Schneider give an effective protocol-size approximation for zero-error Boolean function information complexity, with a stronger complexity bound in that setting. M. Braverman's ICM survey asks about information complexity with a specified error and a given prior in Problem 4.1. These overlap conceptually with this proof's use of information cost and interactive trees. [Braverman and Schneider, ICALP 2016](https://doi.org/10.4230/LIPIcs.ICALP.2016.87) · [Braverman, ICM 2014](https://mbraverm.princeton.edu/files/ICM-2014-Braverman.pdf#page=23)
