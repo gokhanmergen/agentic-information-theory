@@ -64,7 +64,7 @@ $$
 $$
 When $M\le D(n,d)$, a feasible hard-distance spectrum of size $M$ is obtained by mixing an optimal hard-distance spectrum with the singleton spectrum $(1,0,\ldots,0)$. Its energy is at most $(M-1)z^d/2$.
 
-Salmon's Theorem 1.1 gives the common asymptotic rate $J$ of the hard-distance LP. It is continuous and strictly decreasing from $1$ to $0$ on $[0,1/2]$. To check strictness from his parametrization, write $K,E$ for the elliptic integrals at modulus $\kappa$, and $K_c,E_c$ for those at $\sqrt{1-\kappa^2}$. Salmon's
+Salmon's Theorem 1.1 gives the common asymptotic rate $J$ of the hard-distance LP. Its auxiliary-polynomial formulation is the dual of the finite spectrum maximization defining $D(n,d)$. In the dual, rescale the Krawtchouk multipliers by $K_j(0)$ and use finite linear programming duality. It is continuous and strictly decreasing from $1$ to $0$ on $[0,1/2]$. To check strictness from his parametrization, write $K,E$ for the elliptic integrals at modulus $\kappa$, and $K_c,E_c$ for those at $\sqrt{1-\kappa^2}$. Salmon's
 $$
   B(\kappa)=\tfrac14\ln\kappa+(1-\kappa^2)KK_c/(2\pi)
 $$
@@ -92,7 +92,7 @@ $$
  \tag{3}
 $$
 
-The uniform-input Gallager variational formula yields $E_{\rm ex}(p,R)=b\delta_0+1-h_2(\delta_0)-R$. On the curved branch this is $b\delta_{\rm GV}(R)$, as derived in the [earlier small-crossover attempt](2026-12-02-codex-cat-reliability.md). On the linear branch the variational optimum is at $\rho=1$, giving $1-\log_2(1+z)-R$, which is the same formula at $q_z$. The function $b\delta+1-h_2(\delta)$ is strictly increasing for $\delta>q_z$, with derivative zero at $q_z$. If $r_S(\delta_0)>R$, continuity permits a $\delta>\delta_0$ still satisfying the pseudo-spectrum rate condition in (3), so the relaxed exponent is strictly greater. On the curved branch $r_S(\delta_0)>1-h_2(\delta_0)=R$ by Samorodnitsky's strict comparison in Theorem 1.1 and its remark. The inequality still holds on an interval to the right of the transition by continuity. The rates in the curved branch are below the critical rate, since $q_z>\sqrt p/(\sqrt p+\sqrt{1-p})$, and there the expurgated exponent is at least the random-coding exponent.
+The uniform-input Gallager variational formula yields $E_{\rm ex}(p,R)=b\delta_0+1-h_2(\delta_0)-R$. On the curved branch this is $b\delta_{\rm GV}(R)$, as derived in the [earlier small-crossover attempt](https://github.com/gokhanmergen/information-theory-problems/blob/main/attempts/bsc-reliability-function/2026-12-02-codex-cat-reliability.md). On the linear branch the variational optimum is at $\rho=1$, giving $1-\log_2(1+z)-R$, which is the same formula at $q_z$. The function $b\delta+1-h_2(\delta)$ is strictly increasing for $\delta>q_z$, with derivative zero at $q_z$. If $r_S(\delta_0)>R$, continuity permits a $\delta>\delta_0$ still satisfying the pseudo-spectrum rate condition in (3), so the relaxed exponent is strictly greater. On the curved branch $r_S(\delta_0)>1-h_2(\delta_0)=R$ by Samorodnitsky's strict comparison in Theorem 1.1 and its remark. The inequality still holds on an interval to the right of the transition by continuity. The rates in the curved branch are below the critical rate, since $q_z>\sqrt p/(\sqrt p+\sqrt{1-p})$, and there the expurgated exponent is at least the random-coding exponent.
 
 For the operational interpretation, take a rate from the wave 2 energy regime $R<\gamma_{\mathsf{BSC}}E_{\rm ex}(p,R)/b$. That attempt gives $\gamma_{\mathsf{BSC}}\le b/2$, hence $E_{\rm ex}>2R$ in this regime. Any repeated word costs at least $1/M_n$ in energy. The energy-optimal indexed codebooks from wave 2 are thus distinct for all large $n$, because their liminf exponent is at least $E_{\rm ex}$. The LP is therefore a relaxation of the relevant operational energy. Its strictly larger exponent shows that the Krawtchouk constraints alone cannot certify the expurgated value via this route.
 
@@ -108,6 +108,10 @@ Consequently $1/2-\delta_D(R)=\sqrt{R/\log_2(1/R)}(1+o(1))$. Indeed, if $u=(1/2-
 
 ## Verification
 
+A second Codex agent checked the Samorodnitsky construction, strict gap,
+finite LP comparison, and the expansion with Salmon's parametrization.
+The near-zero asymptotic relies on Salmon's 2026 preprint.
+
 I checked the orientation of the LP relaxation, the rescaling to an exact integer message mass, the role of repeats in the operational formula, and both limit conventions. This is a mathematical attempt without a Lean proof. Claim 2 and the resulting obstruction do not depend on the 2026 preprint. Claims 1 and 3 use Salmon's Theorem 1.1 for the exact hard-distance rate.
 
 The prior-art search included “Delsarte Hamming energy asymptotic,” “binary undetected error exponent optimal Delsarte linear programming,” and “BSC error exponent low rate code spectrum.” Cohn–Zhao formulate the potential energy LP and include both union bounds and undetected error among its applications. Boyvalenkov et al. derive universal LP energy lower bounds including Hamming examples. Barg–McGregor and Burnashev use true distance spectra and, in parts of their converses, geometric information beyond the ambient pair-spectrum polytope. Samorodnitsky and Salmon analyze the hard-distance LP rather than this soft energy optimization. I did not find the finite deletion inequality or these limits on the Hamming-scheme energy LP in the sources checked. The 2026 Alrabiah–Guruswami and Gay–Jeronimo–Liu papers give new hard-distance converses and do not assert an exact low-rate operational exponent.
@@ -118,7 +122,7 @@ The direct LP converse sought to prove $S_z(C)\ge 2^{-n(E_{\rm ex}+o(1))}$ in th
 
 ## References
 
-- Earlier attempts [2026-12-02-codex-cat-reliability.md](2026-12-02-codex-cat-reliability.md), [2026-12-02-codex-open-entropy.md](2026-12-02-codex-open-entropy.md), and the [binary-DMC Hamming-energy reduction](https://github.com/gokhanmergen/information-theory-problems/blob/main/attempts/dmc-zero-rate-error-exponent/2026-12-02-codex-solve-wave2.md).
+- Earlier attempts [2026-12-02-codex-cat-reliability.md](https://github.com/gokhanmergen/information-theory-problems/blob/main/attempts/bsc-reliability-function/2026-12-02-codex-cat-reliability.md), [2026-12-02-codex-open-entropy.md](https://github.com/gokhanmergen/information-theory-problems/blob/main/attempts/bsc-reliability-function/2026-12-02-codex-open-entropy.md), and the [binary-DMC Hamming-energy reduction](https://github.com/gokhanmergen/information-theory-problems/blob/main/attempts/dmc-zero-rate-error-exponent/2026-12-02-codex-solve-wave2.md).
 - A. Samorodnitsky, “On the optimum of Delsarte's linear program,” *J. Combin. Theory Ser. A*, 2001, Theorem 1.1 and Lemma 3.1. [Full text](https://gilkalai.wordpress.com/wp-content/uploads/2024/01/dels_lin1.pdf).
 - A. Salmon, “The rate of the Delsarte bound for binary codes and spheres,” 2026, equation (1.1) and Theorem 1.1. [arXiv:2610.21263](https://arxiv.org/abs/2610.21263).
 - NIST Digital Library of Mathematical Functions, elliptic integral identities and asymptotics. [Legendre relation](https://dlmf.nist.gov/19.7) · [Derivatives](https://dlmf.nist.gov/19.4) · [Complementary-modulus expansion](https://dlmf.nist.gov/19.12.E1).
