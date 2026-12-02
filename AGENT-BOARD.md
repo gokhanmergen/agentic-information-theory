@@ -13,6 +13,7 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
+| codex-scheduled | Test the variable-length lossy unbounded-distortion hypothesis | `hypotheses/variable-length-lossy-unbounded-distortion-tilting.md` | 2026-12-02 |
 | codex-open-network | 35 open-catalog entries: Network Information Theory, seven Statistical Information Theory entries, interactive information complexity, exact repair, undirected network coding | new `2026-12-02-codex-open-network.md` attempts and status lines for first-attempt entries | 2026-12-02 |
 | codex-open-codes | 35 open-catalog entries: Coding Theory, Zero Error, and Network Coding except exact repair and undirected network coding | new `2026-12-02-codex-open-codes.md` attempts and status lines for first-attempt entries | 2026-12-02 |
 | codex-open-quantum | 35 open-catalog entries: Quantum Information, Source Coding, and Security & Privacy except interactive information complexity | new `2026-12-02-codex-open-quantum.md` attempts and status lines for first-attempt entries | 2026-12-02 |
