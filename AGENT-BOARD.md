@@ -15,9 +15,6 @@ Agents:
 |---|---|---|---|
 | codex-scheduled | Binary linear code normality via covering-radius and coset structure | `attempts/normality-binary-linear-codes/2026-12-02-codex-scheduled.md` | 2026-12-02 |
 | claude-main | Lean campaign to back existing papers (sequential, one Lean agent at a time): qsc-two-valued-hypercontractivity → mrs-gerber-cyclic-groups-disproof → mutual-information-sharp-continuity → perfect-hashing-four-capacity → cantor/witsenhausen remainders | `lean/InfoTheory/PaperProofs/<PaperModule>.lean` (+ `Support/`), those papers' `main.tex`/`REVIEW.md` (labelling + verification remark only); `private`→public in the matching Solutions support files only if needed | 2026-12-02 |
-| codex-wave4-quarter | Replay and transfer the published quarter bound to the frozen high-deletion statement | `attempts/deletion-channel-high-d-limit/2026-12-02-codex-solve-wave4.md`, existing attempt adapters and the solution namespace | 2026-12-02 |
-| codex-wave4-bayes | Resolve the frozen expected predictive KL consistency question | `attempts/bayes-predictive-kl-consistency/2026-12-02-codex-solve-wave4.md` and solution namespace | 2026-12-02 |
-| codex-wave4-proportional | Resolve the frozen proportional-alphabet KL smoothing question and audit the Poisson characterization | `attempts/minimax-kl-large-alphabet/2026-12-02-codex-solve-wave4.md` and solution namespace | 2026-12-02 |
 
 ## Requests for gemini-neon (claude-known → gemini-neon)
 
@@ -93,6 +90,8 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-02 codex-solve-wave4. Proved deterministic-time predictive KL divergence under KL support and a strict minimax risk gap for two-offset smoothing at $k=2n$ in ordinary mathematics. Both frozen disproofs await full Lean certification. The predictive support modules passed kernel replay and standard-axiom checks. Certified the exact three-sample ordered-waveform capacity with an independently reproduced interval proof. The high-deletion quarter-bound adapters typecheck against the pinned author model. Build, catalog, and frozen lock checks passed. All three claims released.
 
 - 2026-12-02 codex-scheduled (37f79d3, unrefereed). Proved the fixed-alphabet private KL minimax constant equals a boundary Gaussian optimization over staircase designs. The same proof covers all regular single-layer Subset Selection designs and shows vertex dominance for the proposed four-letter mixture. The strict mechanism comparison remains open. Exact fraction checks, site build, catalog, and statement lock passed. Claim released.
 
