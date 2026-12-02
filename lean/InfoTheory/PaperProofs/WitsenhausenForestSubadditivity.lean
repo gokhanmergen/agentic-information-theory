@@ -28,6 +28,7 @@ against the repository's frozen definitions `strongPower`, `indepNumber`, `IsInd
 | Cor 2, instances `χ(F)θ(F) = |V|`, `P` uniform, `G` arbitrary | `corollary2_uniform_instance` |
 | Cor 2, cluster graphs `s·K_a` (instances of the frozen `Statement`) | `statement_instance_cluster`, `hbar_cluster_uniform` |
 | Cor 2, balanced complete multipartite graphs | `statement_instance_multipartite`, `hbar_multipartite_uniform` |
+| Cor 2 proof, parenthetical claim (**false**): counterexample `C₅`, `{(0,0),(1,2)}` | `corollary2_proof_claim_counterexample` |
 
 `H(F, P)` here is `kornerOpEntropy`, Körner's 1973 operational definition (typical-set colourings
 of co-normal powers `F^{∨t}`); its equality with the `min I(X;W)` formula is Körner's theorem,
@@ -209,6 +210,17 @@ theorem statement_instance_multipartite {s a : ℕ} (hs : 0 < s) (ha : 0 < a)
         complementaryGraphEntropy G ProbDist.uniform :=
   statement_multipartiteGraph_left hs ha G
 
+open InfoTheory.Known in
+/-- **The parenthetical claim in the proof of Corollary 2 is false.** It asserts that every
+independent set of `F^{⊠K}` meets every independent set of `F̄^{⊠K}` in at most one vertex.
+For `F = C₅`, `K = 2`, the two-element set `{(0,0), (1,2)}` is independent in both `C₅^{⊠2}` and
+`(C₅ᶜ)^{⊠2}`. (Corollary 2 itself is not refuted; only this justification.) -/
+theorem corollary2_proof_claim_counterexample :
+    IsIndepSet (strongPower (cycleGraph 5) 2) {![0, 0], ![1, 2]} ∧
+    IsIndepSet (strongPower (cycleGraph 5)ᶜ 2) {![0, 0], ![1, 2]} ∧
+    ({![0, 0], ![1, 2]} : Finset (Fin 2 → ZMod 5)).card = 2 := by
+  decide
+
 end InfoTheory.PaperProofs.WitsenhausenForestSubadditivity
 
 -- Fail the build if any headline result depends on a non-standard axiom.
@@ -234,7 +246,8 @@ run_cmd do
       ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.hbar_cluster_uniform,
       ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.hbar_multipartite_uniform,
       ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.statement_instance_cluster,
-      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.statement_instance_multipartite] do
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.statement_instance_multipartite,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.corollary2_proof_claim_counterexample] do
     let axioms ← Lean.collectAxioms result
     let extra := axioms.filter fun ax => !#[``propext, ``Classical.choice, ``Quot.sound].contains ax
     unless extra.isEmpty do
