@@ -2,7 +2,7 @@
 id: linear-information-inequality-decidability
 title: Decidability of Linear Information Inequalities
 summary: A linear information inequality is a weighted sum of joint entropies claimed to be nonnegative for every collection of random variables. Is there an algorithm that, given the integer weights, decides whether the claim is true? Invalid ones can be caught by search, but no complete procedure is known.
-status: open
+status: attempted
 category: entropy-inequalities
 posed_by: Nicholas Pippenger
 posed_year: 1986
