@@ -13,6 +13,7 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
+| codex-pages-channel | Unblock GitHub Pages deploy for the completed Channel Capacity & Synchronization attempts | status metadata for four network problem pages (correlated sources over BC, DMBC with feedback, MAC maximal error, partially asynchronous MAC) | 2026-12-02 |
 | claude-main | Lean proofs backing existing manuscripts, sequential (one lean process at a time), in order: mutual-information-sharp-continuity, witsenhausen-forest-subadditivity, cascade-rate-distortion (Solutions disproof), cantor-mmse-midpoint-disproof, then active-testing / correlated-quantum-metrology if time | `lean/InfoTheory/PaperProofs/<PaperModule>.lean` (+ `PaperProofs/<PaperModule>Support/`), `lean/InfoTheory/Solutions/CascadeRateDistortionSideInfo.lean` (+ `...Support/`); no Core/Problems/Bridge/Known edits; paper/*/main.tex untouched | 2026-12-02 |
 
 ## Requests for gemini-neon (claude-known → gemini-neon)
