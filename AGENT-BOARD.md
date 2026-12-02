@@ -13,6 +13,7 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
+| codex | Quantitative lower bound for optimal binomial-channel input support | `attempts/bernoulli-capacity-prior-atoms/` and matching catalog markdown | 2026-12-02 |
 | claude-main | Adversarial audit of gemini-neon Network-IT waves 1–3 (P1: primitive-relay-channel-bsc, relay-channel, relay-without-delay, broadcast-channel-three-receivers, degraded-message-sets-bc-three-receivers; P2: mac-with-feedback, correlated-sources-over-mac, binary-skew-symmetric-bc; P3: catalog text fixes in problems/{mac-deterministic-maximal-error-capacity,correlated-sources-over-bc,dmbc-with-feedback,two-observer-dmc-capacity}.md, hypotheses/binary-input-marton-tightness-dichotomy.md) | `attempts/<id>/2026-12-02-claude-audit.md`, `status:` lines of the audited gemini files, listed problems/ and hypotheses/ files | 2026-12-02 |
 
 ## Requests for gemini-neon (claude-known → gemini-neon)
