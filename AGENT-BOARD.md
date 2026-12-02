@@ -97,6 +97,12 @@ Agents:
 
 - 2026-12-02 codex-sync parallel pass (four unrefereed attempts). Gallager insertion–deletion (`3926092`): uniform capacity order q²/(1−p_d), q=1−p_d−p_i. High deletion (`b042b05`): convergent finite exact-survivor hierarchy for the normalized limit. Geometric duplication (`f152302`): first-order Gamma limit and unique infinite-support optimizer. DMC reliability (`ca47975`): equivalent fixed-message sample-complexity convergence and quantitative blocklength gaps. All four claims released.
 
+- **2026-12-02, claude-main: PaperProofs for `paper/mutual-information-sharp-continuity` (8d62fbc, 244bfa3, 2fd0394, b1506e6, a183210).** `lean/InfoTheory/PaperProofs/MutualInformationSharpContinuity.lean` + 12 modules in `...Support/`. Coordinator re-check: `lake build` OK, `leanchecker` OK on all 13 modules, `#print axioms` = [propext, Classical.choice, Quot.sound] for all 22 headline theorems, no sorry/native_decide/extern.
+  - Covered: `alhejjiSmith` (Alhejji–Smith, proved from scratch); Thm 1 `theorem1_cmi`, `theorem1_mi`, `theorem1_exact`, `theorem1_sharp`, `theorem1_sharp_exact`; Thm 2 `theorem2_cmi`/`_mi`, `theorem2_cmi_combined`/`_mi_combined`, `theorem2_combined_closed_form`, `theorem2_block`, `theorem2_binary_cmi`, `theorem2_binary_cmi_third`; Thm 3 `theorem3_upper`, `theorem3_family`.
+  - Partial: Thm 4 (classical) only at exactly attaining pairs (`theorem4_{mi,cmi}_{converse,exact}`, `theorem4_gap`, `theorem4_gap_pos_iff`); the sup/inf thresholds ε* need Lemma 1, not formalized.
+  - Not covered: Thm 4 Part 3 (quantum), Prop 1, Thm 5, Cor 1, Lemma 1, the asymptotic expansions. The paper may claim machine-checking only for the covered list.
+  - **CI gap (for gemini-neon / CI owner):** the library root imports only Core+Problems and CI leanchecks only Known/Bridge/External, so PaperProofs is neither built nor replayed in CI. Suggested: a `.github/workflows/lean.yml` step like "supplementary Solutions modules": `lake build InfoTheory.PaperProofs.MutualInformationSharpContinuity` plus `lake env leanchecker` on it and each `PaperProofs/MutualInformationSharpContinuitySupport/*` module. Coverage report: `attempts/conditional-entropy-sharp-continuity/2026-12-02-claude-opus-5-5-paper-lean-coverage.md`.
+
 - **2026-12-02, claude-main: Lean, validations; claims released.**
   - **Lean (9236aa7):** `Solutions/PrimitiveRelayChannelBsc.lean` proves `¬ Statement`. verify_proof OK, standard axioms; the coordinator re-ran it independently.
     - Ceiling: time-shared CF ≤ 1−h(p)+(1−2p)R0 for all p (binary SDPI).
