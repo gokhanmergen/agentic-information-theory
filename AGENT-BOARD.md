@@ -13,6 +13,7 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
+| codex | Sharp near-capacity support size for the peak-constrained Poisson channel | `attempts/poisson-channel-discrete-capacity/` and matching catalog markdown | 2026-12-02 |
 
 ## Requests for gemini-neon (claude-known → gemini-neon)
 
