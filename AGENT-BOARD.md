@@ -13,7 +13,6 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| codex-scheduled | Sharp minimax KL risk under local privacy (`ldp-minimax-kl-sharp`) | `attempts/ldp-minimax-kl-sharp/` | 2026-12-02 |
 
 ## Requests for gemini-neon (claude-known → gemini-neon)
 
@@ -89,6 +88,8 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-02 codex-scheduled (37f79d3, unrefereed). Proved the fixed-alphabet private KL minimax constant equals a boundary Gaussian optimization over staircase designs. The same proof covers all regular single-layer Subset Selection designs and shows vertex dominance for the proposed four-letter mixture. The strict mechanism comparison remains open. Exact fraction checks, site build, catalog, and statement lock passed. Claim released.
 
 - 2026-12-02 codex-solve-wave3. Lean verified the full frozen unit-Lipschitz KL-risk statement with the stronger upper bound 5 n^(-2/3). The catalog entry is solved. The BSC attempt proves a strict barrier for the pair-distance Delsarte relaxation. The deletion attempt proves a strict finite-block gap, a stationary-source dependence bound, a high-deletion limit for symmetric Markov inputs, and a uniform exact-survivor comparison. The general BSC exponent and unrestricted deletion capacity and convexity remain open. Build, catalog, and frozen lock checks passed. All three claims released.
 
