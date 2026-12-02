@@ -39,7 +39,7 @@
 \title{Suboptimality of the Unstructured Marton Region for a Cost-Free Three-Receiver Broadcast Channel}
 
 \author{{\it Open Problems in Information Theory} Collaborators%
-\thanks{Draft Correspondence prepared for the \emph{IEEE Transactions on Information Theory}.
+\thanks{Draft manuscript prepared for the \emph{IEEE Transactions on Information Theory}.
 Prepared and reviewed with AI assistance; independent human author verification and
 sign-off are required prior to submission.}}
 
@@ -64,9 +64,9 @@ Our outer bound on the UM region combines an exact nine-constraint linear-progra
 reduction that eliminates the time-sharing, public, and semi-private auxiliaries without loss
 or cardinality bounds, two single-letter bounds via maximum a posteriori estimators (an
 analytic binary dirty-paper bound and an additive conditioning identity), and a compact
-twelve-strip one-dimensional rational certificate. All results are stated and proved for one
-explicit choice of the channel and coding parameters, and their proofs have also been checked
-in the Lean~4 proof assistant.
+twelve-strip one-dimensional rational certificate. The main results are stated and proved for
+one explicit choice of the channel and coding parameters, and their proofs have also been
+checked in the Lean~4 proof assistant.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -106,7 +106,7 @@ Their non-additive example (\cite[Example~2]{PadakandlaPradhanArxiv}) likewise i
 cost constraints.
 
 This left open whether an explicit input cost constraint is necessary for structured coset
-codes to strictly beat the UM region on a finite-alphabet 3-DMBC. In this Correspondence, we
+codes to strictly beat the UM region on a finite-alphabet 3-DMBC. In this paper, we
 show that it is not. Our key observation on the achievability side is that the input bit
 $X_1$ can be removed altogether: on the four-input, three-binary-output cost-free channel
 $W_{\delta_1,\delta_2}$ defined on $X = (X_2, X_3) \in \{0,1\}^2$ by
@@ -124,7 +124,10 @@ at Receiver~1. Notably, every two-receiver marginal $(Y_i, Y_j)$ of $W_{\delta_1
 equivalent via a bijection on $\F_2^2$ to two independent parallel binary symmetric channels
 ($\BSC$s), whose capacity region is trivially achieved by unstructured coding; hence our
 separation is genuinely a three-receiver phenomenon, completely decoupled from whether
-two-receiver Marton coding is tight.
+two-receiver Marton coding is tight. This distinction matters because Huang, Liu, and
+Liu~\cite{HuangLiuLiu26} have recently claimed, in a preprint, that Marton's inner bound is
+strictly suboptimal for some two-receiver DMBCs; a gap of that kind is not a structured-coding
+gain, and it plays no role in the separation established here.
 
 Proving an outer bound on $\cR_{\UM}(W_{\delta_1,\delta_2})$ without an input cost constraint
 is the main technical challenge. Because all four input pairs $(X_2, X_3) \in \{0,1\}^2$ are
@@ -157,7 +160,7 @@ numerical search applies. Instead, we develop a three-stage outer-bounding metho
   $(\delta_1, \delta_2, \tau, M) = (3/100, 13/100, 1/10, 10)$ (Theorem~\ref{thm:main}).
 \end{enumerate}
 
-The remainder of this Correspondence is organized as follows. Section~\ref{sec:prelim}
+The remainder of this paper is organized as follows. Section~\ref{sec:prelim}
 defines the 3-DMBC capacity region, the UM region, the cost-free channel
 $W_{\delta_1,\delta_2}$, and states our main separation result (Theorem~\ref{thm:main}).
 Section~\ref{sec:achievability} proves nested linear coset-code achievability
@@ -305,7 +308,11 @@ Consequently, $(R_1^*, R_2^*, R_3^*) \in \cC_3(W_{\delta_1, \delta_2}) \setminus
 Since the cost-free UM region of~\cite[Thm.~2]{PadakandlaPradhanArxiv} is contained in
 $\cR_{\UM}(W_{\delta_1, \delta_2})$ (Section~\ref{sec:prelim}-B), the point
 $(R_1^*, R_2^*, R_3^*)$ lies outside it as well; that region is therefore strictly contained in
-$\cC_3(W_{\delta_1, \delta_2})$.
+$\cC_3(W_{\delta_1, \delta_2})$. (It is contained in $\cC_3(W_{\delta_1, \delta_2})$
+by~\cite[Thm.~2]{PadakandlaPradhanArxiv}: the capacity region defined there, which asks for at
+least $2^{n(R_j - \eta)}$ messages for user~$j$, has the same closure as $\cC_3$, because
+restricting each message set to a suitably chosen subset of size
+$\max(1, \lfloor 2^{n(R_j - 2\eta)} \rfloor)$ does not increase the average error probability.)
 \end{remark}
 
 \begin{remark}[Formal Verification]\label{rem:formal}
@@ -313,7 +320,8 @@ Theorems~\ref{thm:main}--\ref{thm:single-letter}, Lemmas~\ref{lem:y2}
 and~\ref{lem:contraction}, Propositions~\ref{prop:psihat} and~\ref{prop:cert}, and
 inequality~\eqref{eq:atanh-enc}, each as stated, have been checked in
 Lean~4~\cite{deMouraUllrich21} with Mathlib~\cite{Mathlib20}, using only the standard axioms
-of Lean. The formal check does not cover Remarks~\ref{rem:pp-region}
+of Lean; the formal statements use the input alphabet $\{0,1\}^2$ relabelled as a
+four-letter alphabet, which changes neither $\cC_3$ nor $\cR_{\UM}$. The formal check does not cover Remarks~\ref{rem:pp-region}
 and~\ref{rem:general-ach}--\ref{rem:general-sl}, the observation on the two-receiver marginals in
 Section~\ref{sec:prelim}-C, or the four-decimal entries of Table~\ref{tab:strips} (only the bound $2.035$ on each
 entry is used and checked). The verification code will be made available as a supplementary

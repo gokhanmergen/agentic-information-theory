@@ -5,7 +5,7 @@ transmitter sends three private messages simultaneously to three receivers. Pada
 Pradhan previously showed that algebraic nested coset codes can strictly outperform the
 largest known unstructured single-letter coding scheme—the three-layer unstructured Marton
 (UM) region—when the channel input is subject to an explicit Hamming cost constraint. This
-Correspondence proves that an input cost constraint is not needed: on an explicit cost-free
+paper proves that an input cost constraint is not needed: on an explicit cost-free
 four-input, three-binary-output additive channel in which every pair of receivers sees two
 independent parallel binary symmetric channels, nested binary linear codes perturbed by a
 sparse Bernoulli codebook achieve a rate triple strictly outside the closed convex hull of
@@ -18,7 +18,7 @@ checked in Lean 4; extensions to general parameters are noted as unverified rema
 
 ## Files
 
-- `main.tex` — Standalone *IEEE Transactions on Information Theory* Correspondence source.
+- `main.tex` — Standalone *IEEE Transactions on Information Theory* manuscript source.
 - `references.bib` — Complete IEEE-formatted BibTeX bibliography.
 - `main.pdf` — Compiled PDF (`tectonic -X compile main.tex`).
 - `REVIEW.md` — Peer-review ledger and editorial readiness status.

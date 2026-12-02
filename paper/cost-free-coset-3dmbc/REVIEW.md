@@ -1,12 +1,12 @@
 ---
 paper: cost-free-coset-3dmbc
 editorial_status: major-update
-target_venue: "IEEE Trans. Inf. Theory (Correspondence)"
+target_venue: "IEEE Trans. Inf. Theory (Regular Paper)"
 category: network-info-theory
-review_rounds: 3
+review_rounds: 4
 last_reviewed: 2026-12-02
-verdict_summary: "Strong, novel cost-free separation (UM region != capacity on an explicit 4-input, 3-binary-output channel). After the 2026-12-02 Lean-gate restriction every theorem, proposition and lemma is stated at the fixed parameters (3/100, 13/100, 1/10, 10) and has a kernel-checked Lean counterpart (Solutions disproof + PaperProofs/CostFreeCoset3dmbc.lean); general-parameter forms are demoted to unverified remarks. Clean Tectonic build, zero leakage. Held at major-update pending the published-version source check and a fresh-context referee pass."
-next_steps: "(1) BLOCKING source check: the region was compared constraint-by-constraint only with arXiv:1207.3146v6 (Sec. II-D, eqs. (1)-(11), Thm. 2; Example 1, Thm. 3), which is what main.tex now cites for all numbering; the published IEEE T-IT 64(4) 2018 text (DOI 10.1109/TIT.2018.2798669) was not accessible and its section list shows a restructured paper (no Sec. VII Proof of Theorem 3), so its theorem/example numbers and constraints (1)-(11) must still be checked against the frozen umRegion (transfer holds iff the published region is contained in it). (2) Fresh-context adversarial referee pass on the restated Thms 2-4, Lemma 1, new Remarks 2-5 and Table I caption; decide t-it-ready. (3) Human author sign-off."
+verdict_summary: "Round 4 fresh-context referee: every theorem, proposition and lemma matches a kernel-checked Lean theorem in content (fixed parameters; Thm 3's Lean hypothesis is weaker, so Lean is stronger); all proofs re-derived by hand, the 18-variable LP identity and all printed constants and all 36 Table I entries recomputed independently; no mathematical error found. Added the missing Huang-Liu-Liu (arXiv 2026) citation and the capacity-definition step in Remark 1. Held at major-update solely because the published IEEE T-IT 2018 text of the UM region still could not be read and compared."
+next_steps: "(1) BLOCKING: read the published Padakandla-Pradhan paper (IEEE T-IT 64(4):2267-2297, DOI 10.1109/TIT.2018.2798669; closed access, IEEE AAM link returns HTTP 418 to scripts) via institutional access and check its UM-region constraints against Sec. II-B of main.tex; the transfer of Theorem 1 to the published region holds if the published region is contained in R_UM (no weaker covering, no larger packing right-hand sides). Evidence from a later Padakandla paper (arXiv:2203.00110) shows the published version keeps Thm. 6, Thm. 7 and Ex. 2 numbering but shifts Sec. IV subsections, equation numbers and lemma numbers, so cite v6 for numbering as main.tex does. (2) Confirm the current T-IT page limit for Correspondence items (reported as five printed pages); the manuscript (~8 printed pages) is now framed as a regular paper. (3) Human author sign-off: author list, final human proof check, Acknowledgment."
 tags: [broadcast-channel, three-receiver-dmbc, coset-codes, marton-coding, interference-alignment, formal-verification]
 ---
 
@@ -14,8 +14,8 @@ tags: [broadcast-channel, three-receiver-dmbc, coset-codes, marton-coding, inter
 
 ## Editorial Verdict
 
-- **Status:** `major-update` *(Lean-gate restriction applied 2026-12-02; blocking: published-version source check and a fresh-context referee pass; see the last section)*
-- **Target venue:** IEEE Trans. Inf. Theory (Correspondence)
+- **Status:** `major-update` *(Round 4 fresh-context referee done 2026-12-02; sole blocking item: the published-version source check; see Round 4)*
+- **Target venue:** IEEE Trans. Inf. Theory (Regular Paper; see Round 4 on the Correspondence page limit)
 - **Standalone compliance:** Zero codebase/catalog leakage verified (`main.tex` + `references.bib` automated grep 0 hits; 14/14 BibTeX entries cited, 0 uncited, 0 missing, all bibliographic metadata verified)
 - **Build check:** `tectonic -X compile main.tex` — 0 errors, 0 undefined refs/citations, 0 hyperref bookmark warnings, 0 BibTeX warnings, 0 overfull/underfull hboxes (`main.pdf`, 163 KiB, 21 double-spaced review pages)
 
@@ -141,3 +141,149 @@ section list. Not accessible: the published full text (Xplore paywall/fetch refu
 
 **Build:** `tectonic -X compile main.tex`: 0 errors, 0 undefined references/citations,
 0 overfull hboxes in the final pass, 15/15 BibTeX entries cited.
+
+## Round 4 (fresh-context referee, 2026-12-02)
+
+Independent referee pass with no access to earlier session context. Read the Manuscript
+Protocol, `MANUSCRIPT_STANDARDS.md`, `main.tex`, `references.bib`, the frozen definitions
+(`umRegion`, `umCoveringConstraints`, `umDecodingConstraints`, `IsBC3Achievable`,
+`bc3CapacityRegion`), `PaperProofs/CostFreeCoset3dmbc.lean`, the Solutions disproof and the
+definitions in its six support modules (`W3`, `bit2`/`bit3`, `sepFun`, `M_wt`, `C₁`, `C₂`,
+`R*star`, `PhiM`, `jointW3`, `mapEst`, `minProb`, `probNe`, `psiHat`, `t₀`, `L₁`, `c₀`, `η₁`,
+`L₂`, `L₁''`, `fFun`, `B1_a`, `B1_x`, `B1`, `F_env`, `B2A`) and Core `binaryEntropy`,
+`binaryConv`, `log2`, `condEntropy`, `condMutualInfo`. Lean was read as text only; the build
+was not run in this round (the coordinator verifies it separately).
+
+**Verdict: `major-update`.** No mathematical error and no Lean/paper content mismatch. The only
+blocking item is the published-version source check, which could not be done (below).
+
+### 1. Lean faithfulness (paper result -> Lean theorem, definitions unfolded)
+
+| paper | Lean | match |
+|---|---|---|
+| Thm 1 (1)(2) + consequence | `theorem1`, `theorem1_capacity_ne_um` | exact; `sepFun r = r.1/C₁ + 10·(r.2.1/C₂) + r.2.2/C₂` is (eq:sepFun) |
+| Thm 2 (1)(2) | `theorem2_interior`, `theorem2_corner` | exact; same seven hypotheses; `IsBC3Achievable` matches Sec. II-A (incl. `M_j = max(1, floor 2^{nR_j})`, average joint error, `R ≥ 0`) |
+| Thm 3 | `theorem3` | Lean hypothesis only over `Fin k` alphabets, so Lean is stronger than printed |
+| Lemma 1 | `lemma1` | exact (`a = minProb A`, `q₂ = probNe X₂ A`, any `M ≥ 0`) |
+| Thm 4 | `theorem4` | exact; `mapEst` = `decide (1/2 ≤ P(X₂=1 given V₂=v₂))`, i.e. ties towards 1; `x₃ = minProb X₃`; `B1`, `B2A`, `F_env` match (eq:B1-def), (eq:B2A-def) |
+| Lemma 2 | `lemma2_deriv`, `lemma2_entropy` | exact, all `δ ∈ (0,1/2)` |
+| ψ̂ properties (prose) | `psiHat_properties` | matches; continuity is `psiHat_continuousOn` in the support module (not a numbered result) |
+| Prop 1 (1)(2)(3) | `prop1_part1..3` | exact, same hypotheses |
+| Prop 2 (1)-(5) | `prop2_part1..5` | exact, every printed constant appears |
+| eq. (atanh-enc) | `atanh_enclosure` | exact |
+
+`PhiM` was unfolded term by term against (eq:PhiM) (indices `z.1.2.1 = V₂`, `z.1.2.2.1 = V₃`,
+`condEntropy (Y, V) = H(Y given V)`): exact. The frozen `umRegion` was compared constraint by
+constraint with Sec. II-B: rate split `R_i = T_i + K_{ij} + L_{ki} + K_i` is the frozen
+`T i + Ks i + L (i+2) + K i`; (cov2)-(cov6), (dec7)-(dec11), Γ_U, Γ_V, J_i all match.
+One unformalized identification, now stated in Remark 2: Lean's channel `W3` has input alphabet
+`Fin 4` (bits `bit2`, `bit3`), the paper's has `{0,1}²`; both regions are invariant under this
+relabelling.
+
+### 2. Mathematics
+
+Re-derived by hand: Thm 2 (margins, Hamming-ball volume, exact uniformity, coset Step 1 bound
+`2·2^{-n(1-R₂-h(τ⋆δ₁+γ₁))}`, Step 2), Thm 3 (LP identity, Steps 1-5 including the Han-type
+identity `-I(A;C|B) - I(B;AC)` and the final collection into `E_Z Φ_M`), Lemma 1, Thm 4 (both
+bounds, including the constant collection to `B₁` and the `E f(T₃)` collection to `B₂A`),
+Lemma 2, Prop 1 (Cases 1a/1b, the cubic-vs-square reduction behind the degree-5 inequality,
+Parts 2-3), the strip reduction (monotonicity of `B₂A` in `a`, of `B₁,ₓ` in `x₃`, tangent/chord
+directions). All correct.
+
+Independent computations (`.venv/bin/python`, mpmath 40 digits; exact `Fraction` arithmetic for
+the LP):
+- LP identity of Thm 3: coefficient-by-coefficient equality on all 18 variables for 5 random
+  rational `(w₁, w₂, M)`: holds.
+- `h(δ₁) = 0.19439186`, `C₁ = 0.80560814`; `h(δ₂) = 0.55743819`, `C₂ = 0.44256181`
+  (inside all printed intervals).
+- `R₁* = 0.34635862 ≥ 0.346357`, `R₃* = 0.27014368 ≥ 0.270142`,
+  `J(R*) = 11.0403433`; printed lower bound evaluates to `11.0403354 > 11.04033`.
+- `h(31/250) = 0.54075048 ≥ 0.540750`, `h(51/250) = 0.72985632 ≤ 0.729858`.
+- `L₁ = 2.79289993`, `L₂ = 2.02945280`, `L₁'' = 4.71405332`; conditions `5.75967 < 5.760`,
+  `13.47026 < 13.471`; `(1-2δ₂)²/C₂ = 1.237341 < 1.2374`, `1/C₁ = 1.241298 > 1.2412`;
+  `c₀ = 6.8035e-5 ≤ 7.0563e-5`, `c₀/C₁ = 8.445e-5 < 8.76e-5`; `p_max = 961/9400`.
+- `max f = -1.21922 ≤ -1.218`, `max (f - h/4) = -1.25957 ≤ -1.257` (attained at `t = 0`).
+- Table I: all 36 strip bounds recomputed from the stated relaxation; every printed entry is
+  an upward rounding of the recomputed value; worst entry `2.033992` (strip 9,
+  `B̂₂A(x₀)`) `< 2.035`. Direct grid maximum of `min(B₁, B₂A)` on `[0,1/2]²` (101×101):
+  `2.02056`.
+Every printed upper bound is rounded up and every printed lower bound down.
+
+### 3. Source faithfulness
+
+- **v6 (arXiv:1207.3146v6) re-read** from the TeX: Sec. II-D constraints (1)-(11), region
+  `α_U = cocl(∪ α_U(p))`, Thm. 2, Example 1, Thm. 3, Cor. 1, Example 2 (per-user costs). The
+  Remark 1 argument is correct: v6 has strict inequalities and `S_i > 0`, which imply the
+  non-strict ones; per-auxiliary finite alphabets embed into a common alphabet by
+  zero-probability padding; the closure of the convex hull is taken in both. Hence v6's
+  cost-free region is contained in `R_UM`. The containment of v6's region in `C₃` needs PP's
+  Thm. 2 plus the equivalence of PP's capacity definition (at least `2^{n(R-η)}` messages)
+  with Sec. II-A's (exactly `max(1, floor 2^{nR})`); this step was missing and is now one
+  sentence in Remark 1 (random sub-message-set argument).
+- **Published IEEE T-IT 64(4) 2018 version: NOT accessed.** Tried: Crossref metadata (confirms
+  title, authors, 64(4):2267-2297, Apr. 2018, and lists an IEEE AAM PDF link
+  `ieeexplore.ieee.org/ielaam/18/8318403/8270716-aam.pdf`); that link returns HTTP 418 to
+  scripted access, and the Xplore document page returns no content; OpenAlex reports the work
+  closed access with no repository full text; Semantic Scholar has no record; Padakandla's
+  thesis on Deep Blue returns HTTP 403. (A script with a browser user-agent was not used.)
+- **Indirect evidence about the published numbering** from Gouiaa-Padakandla, arXiv:2203.00110,
+  which cites the T-IT paper as [10]: "[10, Sec. III]" holds the detailed proof of
+  sub-optimality (v6 puts it in Sec. VII), "[10, Ex. 2]" is the non-additive example (as in
+  v6), "[10, Thm. 6 in Sec. IV.C]" and "[10, Thm. 7 in Sec. IV.D]" (v6: Sec. IV-B and IV-C),
+  "[10, Bnds. (45), (46)]" and "(72)" are PCC-region bounds and "[10, App. A, Proof of Lemma 8]"
+  is an encoder-error lemma (v6's (45), (46), (72) and Lemma 8 are different objects). So the
+  published version keeps theorem/example numbers for Thms 6-7 and Ex. 2 but renumbers
+  equations, lemmas and Sec. IV subsections. `main.tex` cites v6 for every number, which is
+  correct. Nothing found restates the published UM constraints, so the content check remains
+  open. **Blocking.**
+
+### 4. Novelty and literature
+
+Searched (web): PP's later work (arXiv:1502.04367 / ISIT 2015 non-additive channels: all 3-BC
+and 3-IC examples have Hamming costs; read the TeX), Padakandla-Sahebi-Pradhan 3-IC (costed
+examples), Gouiaa-Padakandla CQ broadcast (2022/2025), Pradhan-Padakandla-Shirani monograph
+(FnT 2021, not read in full), Heidari-Shirani-Pradhan quasi-structured codes (no 3-BC cost-free
+separation found), recent arXiv. No prior cost-free coset-code-vs-UM separation found.
+**Gap fixed:** Huang-Liu-Liu, arXiv:2608.19869 (Aug. 2026, v1, unrefereed, not withdrawn) claim
+two-receiver Marton is strictly suboptimal. With a useless third receiver this would bear on
+"UM = capacity" without costs, so it had to be cited. Added `HuangLiuLiu26` and one sentence in
+Sec. I: such a gap is not a structured-coding gain and plays no role here (every two-receiver
+marginal of the present channel is a pair of parallel BSCs). The abstract's open-question
+sentence concerns the coset-code separation and remains accurate.
+
+### 5. Standards
+
+- `\documentclass[12pt,draftclsnofoot,onecolumn,journal]{IEEEtran}` + `newtxtext`, no `amsthm`,
+  no `\tableofcontents`, `\IEEEPARstart`, `IEEEkeywords`, `\bibliographystyle{IEEEtran}`.
+- Abstract: one paragraph, 200 words, no displays, cites or refs. Changed "All results are
+  stated ... for one explicit choice" to "The main results ..." (Lemma 2 is general).
+- Leakage grep (catalog, frozen, InfoTheory, Solutions/, attempts/, problems/, REVIEW,
+  verify_proof, leanchecker, trustLevel, agent names, repository, commit, PR): 0 hits. One
+  human-style Lean remark (Remark 2).
+- Bib: 16/16 entries cited, none missing. Fixed `Elias55` volume (`3, pt. 4`), added publisher
+  and address to `Mathlib20` and `deMouraUllrich21`, added `HuangLiuLiu26`.
+- `tectonic -X compile main.tex`: 0 errors, 0 undefined references/citations, 0 overfull
+  hboxes, 23 pages. (The `TU/ptm` font-shape warnings are substitutions to TeX Gyre Termes X,
+  which `pdffonts` shows embedded.)
+
+### 6. Significance and venue
+
+A clean, explicit answer to the cost question left open by PP, with a genuinely three-receiver
+separation and a lossless LP reduction; the result is worth publishing. The ITSoc notice
+reported by search limits T-IT Correspondence items to five printed pages; at ~8 printed pages
+this is a short regular paper. "Correspondence" wording removed from `main.tex` and `README.md`;
+`target_venue` changed accordingly (to be re-checked against current Information for Authors).
+
+### Issues (severity, location, status)
+
+1. Blocking - source: published 2018 UM constraints not compared (Sec. II-B, Remark 1). Open.
+2. Major - literature: Huang-Liu-Liu 2026 preprint uncited (Sec. I). Fixed.
+3. Minor - proof gap in a remark: containment of PP's region in `C₃` needs equivalence of the
+   capacity definitions (Remark 1). Fixed (one sentence; remark stays unverified).
+4. Minor - Lean scope: `{0,1}²` vs `Fin 4` relabelling unstated (Remark 2). Fixed.
+5. Minor - abstract overstated "All results ... one explicit choice" (Lemma 2 is general). Fixed.
+6. Minor - venue: Correspondence page limit (title-page footnote, Sec. I, README). Fixed wording;
+   limit to be confirmed by a human.
+7. Minor - bib completeness (`Elias55`, `Mathlib20`, `deMouraUllrich21`). Fixed.
+8. Human sign-off (author list, final human proof check, Acknowledgment). `human_signoff_required`.
+
