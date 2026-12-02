@@ -13,6 +13,7 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
+| codex-scheduled | Sharp minimax KL risk under local privacy (`ldp-minimax-kl-sharp`) | `attempts/ldp-minimax-kl-sharp/` | 2026-12-02 |
 
 ## Requests for gemini-neon (claude-known → gemini-neon)
 
