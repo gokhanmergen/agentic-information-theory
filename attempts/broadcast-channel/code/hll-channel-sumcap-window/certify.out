@@ -1,0 +1,28 @@
+python-flint Arb, precision 160 bits; natural logs (nats)
+PASS channel/p* identical to marton-inner-bound-tightness/code/hll_check.py
+PASS weights (32) and M identical to lifting/lifted_instance_arb.py
+PASS quoted two-letter / one-letter / M* / C values present in lifted_instance_arb.out
+PASS {"nodes": 1249, "leaves": 937, "max_depth": 21, "worst_leaf_upper": -1.0881907837719162e-13, "job": "B1:0", "seconds": 0.1, "certified": true}
+PASS {"nodes": 1241, "leaves": 931, "max_depth": 18, "worst_leaf_upper": -2.1203235225155747e-11, "job": "U1:0", "seconds": 0.1, "certified": true}
+PASS {"nodes": 921, "leaves": 691, "max_depth": 18, "worst_leaf_upper": -3.9399523532843885e-11, "job": "U2:0", "seconds": 0.1, "certified": true}
+PASS {"nodes": 9273, "leaves": 6955, "max_depth": 17, "worst_leaf_upper": -1.3769967271822188e-12, "job": "J3:0", "seconds": 0.5, "certified": true}
+PASS {"nodes": 6321, "leaves": 4741, "max_depth": 21, "worst_leaf_upper": -2.029619022187339e-12, "job": "J4:0", "seconds": 0.3, "certified": true}
+PASS  524 inner-plane majorisation jobs (J1: 297, J2: 227); max nodes 3781, max depth 18, worst leaf upper -2.678e-15
+   total B&B nodes 1237409, wall 12.1s
+
+base T: achievable sum rate I(X;Y) at p_e = (0, 60870928501945969/125000000000000000, 1-.) : [0.25931914414147223545 +/- 3.71e-21]
+        C_sum(T) <= max_p [I2 + l](p) <= [0.25931914414247268422 +/- 2.30e-22]   (supergradient term [1.0602e-19 +/- 4.11e-25])
+        => C1 <= C_sum(T) <= C1 + 0.000000000001001, with C1 = max_p I(X;Y) in [0.259319144141472, 0.259319144142473] nats
+
+UV:  Phi_UV(p_e) = [0.30454912462740302665 +/- 7.82e-22],  supergradient term = [2.6862e-9 +/- 3.23e-14]
+     C_sum(T~) <= max Phi_UV <= [0.30454912731357082747 +/- 2.64e-21]   [outward-rounded: <= 0.304549127314]
+J :  Phi_J(p_e)  = [0.30410839681565961272 +/- 9.75e-22],  supergradient term = [7.7215e-10 +/- 2.60e-15]
+     C_sum(T~) <= max Phi_J  <= [0.30410839758781220853 +/- 4.57e-21]   [outward-rounded: <= 0.304108397588]
+
+recomputed (52) from quoted M* >= 0.18330459432780758988873, C <= 0.0092647350296779100317:  M_{T~x2} >= [0.6016862422970873920420 +/- 3.64e-24]
+
+quoted (lifting-verification attempt): M_T~ <= [0.3008413661002684696681 +/- 3.08e-23] ; M_{T~x2}/2 >= [0.3008431211485436960210 +/- 1.13e-23]
+certified window for C_sum(T~):  [0.300843121148, 0.304108397588] nats   width <= 0.003265277
+one-letter Marton gap  C_sum(T~) - M_T~ >= 0.000001755048275 nats
+UV-only window width <= 0.003706007 ; J-bound improvement over UV >= 0.000440729
+ALL CHECKS PASSED

@@ -1,0 +1,5 @@
+PASS  B1-  refused, as required (depth budget exhausted (inequality may be false or too tight))
+PASS  U1-  refused, as required (depth budget exhausted (inequality may be false or too tight))
+PASS  J1-  refused, as required (depth budget exhausted (inequality may be false or too tight))
+PASS  J3-  refused, as required (depth budget exhausted (inequality may be false or too tight))
+ALL NEGATIVE CONTROLS BEHAVED

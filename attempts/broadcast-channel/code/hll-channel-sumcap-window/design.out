@@ -1,0 +1,12 @@
+grid UV (min form) max = 0.3045471108 at [0.57       0.23666667 0.19333333]
+theta = 999999/1000000, grid UV (theta form) max = 0.3045471114
+UV planes raised by 3.423e-07, 7.996e-07
+UV certificate design: Phi_UV max = 0.304549124627 at [0.58433414 0.22792221 0.18774366]
+grid J-bound max = 0.3041044815 at [0.58333333 0.23       0.18666667]
+J1: 297 inner planes
+J1: outer plane raised by 1.616e-09
+J2: 227 inner planes
+J2: outer plane raised by 1.489e-07
+J certificate design: Phi_J max = 0.304108396816 at [0.60041179 0.22125217 0.17833604]
+base: I1 maximiser on face p0=0 at t=0.486967428015568, I1=0.259319144141472; tangent plane raised by 4.372e-16
+wrote certificate_params.json

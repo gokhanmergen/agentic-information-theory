@@ -1,0 +1,37 @@
+== fixedp
+base T at p*: UV sum functional 0.09399984 ; J-bound functional (certified J) 0.09388015
+compare: one-letter Marton at p* <= 0.09165038339 (HLL/independent cert, T12); two-letter/2 >= 0.0916522972
+== lmin
+L = 1000          certified-gap lower bound = -0.00043640157
+L = 10000         certified-gap lower bound = -4.0181428e-5
+L = 100000        certified-gap lower bound = -5.7321482e-7
+L = 120000        certified-gap lower bound = 1.6024698e-7
+L = 1e+06         certified-gap lower bound = 3.3874687e-6
+L = 1.38629e+06   certified-gap lower bound = 3.5100966e-6
+zero crossing L_min = 114975.9988 nats  (N = e^L = 2^165875.3)
+== moreCap
+I(X;Y) - I(X;Z) ranges over [-0.031646 (at [0.503 0.    0.497]), 0.040784 (at [0.498 0.502 0.   ])]
+== marton-base
+alpha=0.00  dual value 0.259306744 at p=[0.     0.4833 0.5167]
+alpha=0.05  dual value 0.259306744 at p=[0.     0.4833 0.5167]
+alpha=0.10  dual value 0.259306744 at p=[0.     0.4833 0.5167]
+alpha=0.15  dual value 0.259306744 at p=[0.     0.4833 0.5167]
+alpha=0.20  dual value 0.259306744 at p=[0.     0.4833 0.5167]
+alpha=0.25  dual value 0.259306744 at p=[0.     0.4833 0.5167]
+alpha=0.30  dual value 0.259306744 at p=[0.     0.4833 0.5167]
+alpha=0.35  dual value 0.259306744 at p=[0.     0.4833 0.5167]
+alpha=0.40  dual value 0.259306744 at p=[0.     0.4833 0.5167]
+alpha=0.45  dual value 0.259306744 at p=[0.     0.4833 0.5167]
+alpha=0.50  dual value 0.259306744 at p=[0.     0.4833 0.5167]
+alpha=0.55  dual value 0.259306744 at p=[0.     0.4833 0.5167]
+alpha=0.60  dual value 0.259308667 at p=[0.     0.4833 0.5167]
+alpha=0.65  dual value 0.259322591 at p=[0.     0.4917 0.5083]
+alpha=0.70  dual value 0.259348594 at p=[0.     0.4917 0.5083]
+alpha=0.75  dual value 0.259390740 at p=[0.     0.4917 0.5083]
+alpha=0.80  dual value 0.259457793 at p=[0.     0.4917 0.5083]
+alpha=0.85  dual value 0.259565302 at p=[0.     0.4917 0.5083]
+alpha=0.90  dual value 0.259745749 at p=[0.     0.4917 0.5083]
+alpha=0.95  dual value 0.260093335 at p=[0.     0.4917 0.5083]
+alpha=1.00  dual value 0.260936797 at p=[0.     0.4917 0.5083]
+one-letter Marton sum rate of T (grid dual, an estimate) ~ 0.259306744 ; C1 = max I(X;Y) ~ 0.259306744
+UV sum rate of T (grid 300) ~ 0.259319059233 at [0.         0.48666667 0.51333333] ; max I(X;Y) on grid 0.259319059233
