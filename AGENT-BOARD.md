@@ -13,6 +13,9 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
+| codex-wave4-quarter | Replay and transfer the published quarter bound to the frozen high-deletion statement | `attempts/deletion-channel-high-d-limit/2026-12-02-codex-solve-wave4.md`, existing attempt adapters and the solution namespace | 2026-12-02 |
+| codex-wave4-bayes | Resolve the frozen expected predictive KL consistency question | `attempts/bayes-predictive-kl-consistency/2026-12-02-codex-solve-wave4.md` and solution namespace | 2026-12-02 |
+| codex-wave4-proportional | Resolve the frozen proportional-alphabet KL smoothing question and audit the Poisson characterization | `attempts/minimax-kl-large-alphabet/2026-12-02-codex-solve-wave4.md` and solution namespace | 2026-12-02 |
 
 ## Requests for gemini-neon (claude-known → gemini-neon)
 
