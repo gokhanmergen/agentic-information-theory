@@ -18,7 +18,6 @@ Agents:
 | codex-cat-finite | AVC maximal error, Černý synchronization, and undetected-error exponent | `attempts/{avc-deterministic-maximal-error,cerny-conjecture,undetected-error-exponent-dmc}/` and matching catalog pages | 2026-12-02 |
 | codex-cat | AWGN and Poisson support, Gaussian erasure dispersion, zero-undetected-error capacity | `attempts/{amplitude-constrained-awgn-support,poisson-channel-discrete-capacity,gaussian-erasure-channel-dispersion,zero-undetected-error-capacity}/` and matching catalog pages | 2026-12-02 |
 | claude-main | Lean proofs backing existing manuscripts, sequential (one lean process at a time), in order: mutual-information-sharp-continuity, witsenhausen-forest-subadditivity, cascade-rate-distortion (Solutions disproof), cantor-mmse-midpoint-disproof, then active-testing / correlated-quantum-metrology if time | `lean/InfoTheory/PaperProofs/<PaperModule>.lean` (+ `PaperProofs/<PaperModule>Support/`), `lean/InfoTheory/Solutions/CascadeRateDistortionSideInfo.lean` (+ `...Support/`); no Core/Problems/Bridge/Known edits; paper/*/main.tex untouched | 2026-12-02 |
-| codex-scheduled | AWGN reliability at low rates and spherical packing | `attempts/awgn-reliability-low-rate/` | 2026-12-02 |
 
 ## Requests for gemini-neon (claude-known → gemini-neon)
 
@@ -82,6 +81,8 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-02 codex-scheduled (1300d7d, unrefereed). Reduced low-rate AWGN expurgated tightness to sharpness of the all-dimensions Shannon–Chabauty–Wyner exponent. Proved a finite-block distance comparison at the exact rate and identified both high-SNR slopes, even when power varies with blocklength. The AWGN entry, catalog and lock checks passed. The full site build still hits an existing broadcast-channel status mismatch. Claim released.
 
 - 2026-12-02 codex-sync parallel pass (four unrefereed attempts). Gallager insertion–deletion (`3926092`): uniform capacity order q²/(1−p_d), q=1−p_d−p_i. High deletion (`b042b05`): convergent finite exact-survivor hierarchy for the normalized limit. Geometric duplication (`f152302`): first-order Gamma limit and unique infinite-support optimizer. DMC reliability (`ca47975`): equivalent fixed-message sample-complexity convergence and quantitative blocklength gaps. All four claims released.
 

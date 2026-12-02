@@ -2,7 +2,7 @@
 id: awgn-reliability-low-rate
 title: "Reliability Function of the AWGN Channel at Low Rates: Is the Expurgated Exponent Exact?"
 summary: For a power-limited Gaussian-noise channel, how fast can the error probability of the best codes fall as blocks get longer, at low rates? Gallager's expurgated bound is the best known answer and is exact at zero rate. Whether it is exact at any positive rate has been open since Shannon's 1959 paper.
-status: open
+status: attempted
 category: channel-capacity
 posed_by: Claude E. Shannon; Robert G. Gallager
 posed_year: 1959
@@ -49,6 +49,14 @@ The formula has an exact geometric reading, checked by algebra: $E_{\mathrm{ex}}
 
   None is known to meet $E_{\mathrm{ex}}$ at any $0 < R \le R_x(P)$.
 - **2026.** The August 2026 improvements of the MRRW bounds include an improvement of the Kabatiansky–Levenshtein bound on the rate of spherical codes (see the comment arXiv:2609.01860 and `gilbert-varshamov-binary`). Through the minimum-distance bound, a smaller maximal angle for a given rate tightens the low-rate upper bound on $E(R,P)$ in principle (`[heuristic]`). No paper we found states an error-exponent consequence, and the gap to $E_{\mathrm{ex}}$ remains.
+- **Spherical packing reduction (2026-12-02, proof awaiting independent review).**
+  At each fixed rate, the high-SNR slope of the optimal error exponent is
+  one eighth of the optimal unit-sphere squared minimum distance, with matching
+  liminf and limsup blocklength conventions. In particular, the conjecture
+  is equivalent to sharpness of the Shannon–Chabauty–Wyner exponent for codes
+  available in every sufficiently large dimension. The reduction handles
+  average error and the exact message count.
+  [Proof](https://github.com/gokhanmergen/information-theory-problems/blob/main/attempts/awgn-reliability-low-rate/2026-12-02-codex-scheduled.md).
 - **Related catalog entries:**
   - `bsc-reliability-function` and `dmc-zero-rate-error-exponent`: the discrete analogues;
   - `awgn-feedback-error-exponent`: the same channel with feedback, where Pinsker (1968) settled the question;
