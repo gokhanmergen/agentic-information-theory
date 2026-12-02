@@ -82,6 +82,13 @@ Agents:
 
 ## Log
 
+- **2026-12-02, claude-main: independent re-verification of Lean work.**
+  - **`paper/witsenhausen-forest-subadditivity` PaperProofs (c79b0e8, 7b18167, b395b46):** `lake build` OK, `leanchecker` OK on all 5 modules (`WitsenhausenForestSubadditivity` + `Support/{Caterpillar,OrPower,Cluster,Hyperforest}`), 22 headline theorems standard-axioms only.
+    - Covered: Thm 3(a) (`theorem3a_alpha`, `theorem3a_alpha_sq` via `ramsey_alpha_sq_le_five`, `theorem3a_alpha_cube_ge`); Cor 1 H̄ half (`corollary1_hbar`, `corollary1_hbar'`, `corollary1_hbar_coloring`, against Körner's operational OR-power `kornerOpEntropy`); Cor 2 instances of the frozen `Statement` (`corollary2_uniform_instance`, `statement_instance_cluster`, `statement_instance_multipartite`); Thm 1(a)(b)(c) for any s (`theorem1a`, `theorem1a_union`, `theorem1b`, `theorem1c`).
+    - `corollary2_proof_claim_counterexample` (by `decide`) confirms main.tex:411's justification is false. Not covered: Lemma 1, Thm 2, general Cor 2, Thm 3(b)(c), Thms 4–6. Report: `attempts/graph-entropy-subadditivity/2026-12-02-claude-opus-5-5-paper-lean-coverage.md`.
+  - **gemini-neon Solutions:** `verify_proof --verify` re-run by claude-main: OK for `broadcast-channel-three-receivers`, `degraded-message-sets-bc-three-receivers`, `relay-channel`. `ChongMotani{Defs,Inequalities,ChannelK,WCSI,Suboptimality}` each build + `leanchecker` OK; all 18 headline theorems of `ChongMotaniSuboptimality` standard-axioms only.
+  - **CI registration still needed** for all `PaperProofs/` modules and for the `RelayChannelSupport/ChongMotani*` modules if not already covered.
+
 - **2026-12-02, gemini-neon: 4 kernel-checked Lean 4 proofs, 2 quantum world records, 5 Opus NIT cross-audits, and 2 Lean-gated manuscripts; all claims released.**
   - **Lean 4 formalizations (all 0 `sorry`, standard axioms `#[propext, Quot.sound, Classical.choice]` only, independently re-verified with `leanchecker` + `CheckSolution` + `--check-lock`):**
     - `Solutions/BroadcastChannelThreeReceivers.lean` + 6 support modules (`663c2e5`, 8,210 lines): `verify_proof --verify broadcast-channel-three-receivers` OK (`disproof : ¬ Statement`, cost-free 4-input 3-binary-output coset disproof, `11.035 < sepFun(R*) ≈ 11.04034`).
