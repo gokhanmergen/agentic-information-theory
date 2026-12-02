@@ -14,8 +14,8 @@ Kernel-checked Lean 4 proofs of the classical continuity upper bounds in the man
 and Quantum Mutual Information"). The paper's upper bounds in Theorem 1 (equal one marginal)
 and Theorem 2(1) (general bound and combined bound) are now formal theorems about the Core
 definitions. So is the external ingredient the paper cites, the Alhejji–Smith sharp classical
-conditional-entropy bound [AS20], with a short self-contained proof. The sharpness and
-lower-bound constructions, Theorem 3, Corollary 1, Lemma 1, Theorem 4, Proposition 1 and the
+conditional-entropy bound [AS20], with a short self-contained proof, and Theorem 3's binary
+MI upper bound `min(1, h(ε)+ε)`. The sharpness and lower-bound constructions, Corollary 1, Lemma 1, Theorem 4, Proposition 1 and the
 quantum Theorem 5 are **not** formalized yet; the table below records this exactly.
 
 No paper statement was found to be false. Numerical searches (code below) found no
@@ -27,7 +27,7 @@ Theorem 1, eq. (equal-marginal-exact). Lean confirms the latter bound for every
 
 `lean/InfoTheory/PaperProofs/MutualInformationSharpContinuity.lean`, with helper modules in
 `lean/InfoTheory/PaperProofs/MutualInformationSharpContinuitySupport/` (`Basic`, `Mixture`,
-`General`, `Coupling`, `Phi`, `AlhejjiSmith`, `EqualMarginal`). The namespace is
+`General`, `Coupling`, `Phi`, `AlhejjiSmith`, `EqualMarginal`, `Binary`). The namespace is
 `InfoTheory.PaperProofs.MutualInformationSharpContinuity`. All statements are about Core's
 `ProbDist`, `tvDistance`, `binaryEntropy`, `log2`, `condEntropy`, `mutualInfo` and
 `condMutualInfo`. `d = min(|X|,|Y|)`, and `phi d ε` is the paper's `φ_d(ε)` (`h(ε)+ε log₂(d-1)`
@@ -37,7 +37,7 @@ Checks: `lake build InfoTheory.PaperProofs.MutualInformationSharpContinuity` pas
 no `sorry`, `axiom`, `native_decide`, `implemented_by` or `extern`. `#print axioms` of every
 headline theorem gives `[propext, Classical.choice, Quot.sound]`; the module also ends with a
 `run_cmd` that fails the build on any other axiom. `lake env leanchecker` exits 0 on the main
-module and on each of the seven support modules.
+module and on each support module.
 
 ## Coverage table
 
@@ -53,7 +53,7 @@ module and on each of the seven support modules.
 | Thm 2(1), closed form `min(log d, 2h + ε min(log d, 2log(d-1)))` for `ε ≤ 1-1/d` | `theorem2_combined_closed_form` | covered |
 | Thm 2(2), block lower bound (classical-block) | — | not covered |
 | Thm 2(3), binary CMI lower bound (binary-cmi-lower) | — | not covered |
-| Thm 3, eq. (binary-mi-upper) `min(1, h(ε)+ε)` | — | not covered |
+| Thm 3, eq. (binary-mi-upper) `min(1, h(ε)+ε)`, arbitrary `\|Y\|` | `theorem3_upper` | covered |
 | Thm 3, family (binary-family-val) and expansion (binary-expansion) | — | not covered |
 | Cor. 1 (small-ε dichotomy) | — | not covered |
 | Lemma 1 (stability reduction) | — | not covered |
@@ -67,6 +67,7 @@ module and on each of the seven support modules.
    distributions `P, Q` on `X × Y`: `|H(X|Y)_P - H(X|Y)_Q| ≤ φ_{|X|}(TV(P,Q))`.
 2. **[proved]** Theorem 1, eqs. (equal-marginal) and (equal-marginal-exact), and the MI version.
 3. **[proved]** Theorem 2(1), eqs. (general-upper) and (general-upper-combined), and the MI versions.
+4. **[proved]** Theorem 3, eq. (binary-mi-upper).
 
 ## Details
 
@@ -92,6 +93,13 @@ and `Pr[X≠X'] = TV(P,Q)`. The chain rule then gives `ΔI ≤ H(X|X')`, and Fan
 submodularity of entropy, which is the paper's eqs. (coupling-step1) and (coupling-step2). The
 step `J(A) - J(B) ≤ δ log₂ d` (eq. (coupling-step3)) uses the unnormalized CMI functional.
 Monotonicity of `min(log d, 2h(ε)+ε log d)` comes from concavity, as in the paper.
+
+*Claim 4* follows the paper's proof closely: Case 1 uses Claim 1 with `d = 2` and
+`1 - h(1/2-ε) ≤ ε` on `[0,1/4]` (concavity plus `h(1/4) ≥ 3/4`, i.e. `27 ≤ 32`). Case 2
+telescopes the two-point entropy `H₂`. Property (ii) of the paper (decreasing increments in one
+argument) is obtained as subadditivity of `H₂(·, v)` from the chord bound, and (iv) comes from
+Jensen. The relabelling `X ↔ 1-X` is done by choosing which of the two symbols plays the
+role of `1`.
 
 ## Verification
 

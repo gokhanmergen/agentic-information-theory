@@ -1,4 +1,4 @@
-import InfoTheory.PaperProofs.MutualInformationSharpContinuitySupport.EqualMarginal
+import InfoTheory.PaperProofs.MutualInformationSharpContinuitySupport.Binary
 
 /-!
 # Lean proofs for "Sharp Continuity Phenomena for Classical and Quantum Mutual Information"
@@ -18,8 +18,9 @@ definitions (`ProbDist`, `tvDistance`, `binaryEntropy`, `log2`, `mutualInfo`,
 | Thm 2(1), eq. (general-upper), CMI and MI | `theorem2_cmi`, `theorem2_mi` |
 | Thm 2(1), eq. (general-upper-combined), CMI and MI | `theorem2_cmi_combined`, `theorem2_mi_combined` |
 | Thm 2(1), closed form for `ε ≤ 1 - 1/d` | `theorem2_combined_closed_form` |
+| Thm 3, eq. (binary-mi-upper) | `theorem3_upper` |
 
-The sharpness / lower-bound constructions, Theorem 3, Theorem 4, Proposition 1, Lemma 1 and
+The sharpness / lower-bound constructions, Theorem 4, Proposition 1, Lemma 1 and
 Theorem 5 are not formalized here; see the coverage report in
 `attempts/conditional-entropy-sharp-continuity/`.
 
@@ -116,6 +117,14 @@ theorem theorem2_combined_closed_form {d : ℕ} (hd : 2 ≤ d) {ε : ℝ} (hε0 
         (2 * binaryEntropy ε + ε * min (log2 (d : ℝ)) (2 * log2 ((d : ℝ) - 1))) :=
   combined_closed_form hd hε0 hε
 
+/-- **Theorem 3, eq. (binary-mi-upper)**: if `min(|X|,|Y|) = 2` and `TV(P, Q) ≤ ε ≤ 1`, then
+`|I(X;Y)_P - I(X;Y)_Q| ≤ min(1, h(ε) + ε)` (for arbitrary `|Y|`). -/
+theorem theorem3_upper {α β : Type*} [Fintype α] [Fintype β] (P Q : ProbDist (α × β))
+    (hd : min (Fintype.card α) (Fintype.card β) = 2) {ε : ℝ} (hε : tvDistance P Q ≤ ε)
+    (hε1 : ε ≤ 1) :
+    |mutualInfo P - mutualInfo Q| ≤ min 1 (binaryEntropy ε + ε) :=
+  binary_mi P Q hd hε hε1
+
 end InfoTheory.PaperProofs.MutualInformationSharpContinuity
 
 -- Fail the build if any headline result depends on a non-standard axiom.
@@ -129,7 +138,8 @@ run_cmd do
       ``InfoTheory.PaperProofs.MutualInformationSharpContinuity.theorem2_mi,
       ``InfoTheory.PaperProofs.MutualInformationSharpContinuity.theorem2_cmi_combined,
       ``InfoTheory.PaperProofs.MutualInformationSharpContinuity.theorem2_mi_combined,
-      ``InfoTheory.PaperProofs.MutualInformationSharpContinuity.theorem2_combined_closed_form] do
+      ``InfoTheory.PaperProofs.MutualInformationSharpContinuity.theorem2_combined_closed_form,
+      ``InfoTheory.PaperProofs.MutualInformationSharpContinuity.theorem3_upper] do
     let axioms ← Lean.collectAxioms result
     let extra := axioms.filter fun ax => !#[``propext, ``Classical.choice, ``Quot.sound].contains ax
     unless extra.isEmpty do
