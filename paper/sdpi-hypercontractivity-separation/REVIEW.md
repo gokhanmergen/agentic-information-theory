@@ -3,12 +3,13 @@ paper: sdpi-hypercontractivity-separation
 editorial_status: major-update
 target_venue: "IEEE Trans. Inf. Theory (Correspondence)"
 category: statistical-info-theory
-review_rounds: 3
+review_rounds: 5
 last_reviewed: 2026-12-01
-verdict_summary: "Sound standalone Correspondence separating two-sided SDPI equality from Bonami-Beckner hypercontractivity via a 4x4 continuous-time-embeddable circulant channel plus 3rd/4th-order spectral laws (Theorem 3 algebra repaired and verified in Pass 2); requires 4th-order LSI literature check."
-next_steps: "Perform a dedicated check of continuous-time LSI quartic-stability literature (Rothaus, Bobkov-Tetali) for Theorem 3's kurtosis bound and quadratic ribbon law, decide whether to include the 3-state non-uniform example, and complete human author verification."
+verdict_summary: "All mathematics re-verified (exact certificates, 4th-order formulas checked numerically on the circulant and on a random 6-state kernel; fresh referee found no errors) and Theorem 1 appears new, but Corollary 1 is already due to Gu-Polyanskiy (CMP 2023, now credited) and the novelty of Theorem 3 Parts 1-2 against the continuous-time log-Sobolev literature (Rothaus 1985, Bakry-Gentil-Ledoux Sec. 5.7) is still unverified."
+next_steps: "Blocking: read Rothaus, J. Funct. Anal. 64(2):296-313 (1985), doi 10.1016/0022-1236(85)90079-5, Rothaus 1981 (JFA 42), Bakry-Gentil-Ledoux (2014) Sec. 5.7, and Saloff-Coste's St-Flour lectures (LNM 1665) for third/fourth-moment (kurtosis <= 3) conditions under alpha = lambda/2, and position Theorem 3 accordingly (claim novelty only for what survives, likely Parts 3-4 and the SDPI/ribbon setting). Then human author verification and sign-off."
 tags: [strong-data-processing, hypercontractivity, bonami-beckner, circulant-channels, spectral-analysis]
 ---
+
 
 # Editorial Review Ledger — Two-Sided SDPI Equality vs. Bonami–Beckner Hypercontractivity
 
@@ -27,8 +28,78 @@ All mathematical, framing, and bibliographic issues identified in review have be
 - **Theorem 2 & Corollary 1 (third-order necessary condition & $q$-ary symmetric channels):** Independently re-derived; discrete-time SDPI counterpart of Rothaus's third-moment remark (cited via Chen–Liu–Saloff-Coste 2008 and Rothaus 1981).
 - **Theorem 3 (fourth-order kurtosis bound & exact quadratic ribbon law):** Independently re-derived and numerically cross-checked across $s \in \{0.5, 1, 4, 10\}$; algebraic typo in Part 3 and cubic-term justification in Part 2 both fixed in Pass 1.
 
-## Remaining `major-update` Requirements Prior to Journal Submission
+## Earlier requirements list (rounds 1–3; superseded by Rounds 4–5 below)
 
 1. **Dedicated literature audit of continuous-time LSI quartic-stability results:** Perform a focused check of the continuous-time logarithmic Sobolev inequality quartic-stability literature (in particular Rothaus 1980/1981, Diaconis–Saloff-Coste 1996, Bobkov–Tetali 2006, and related Markov-semigroup perturbation papers) to establish exact novelty boundaries for Theorem 3's universal kurtosis bound $\kappa \le 3$ and exact quadratic ribbon law $C_{\mathrm{HC}}^*(s)$.
 2. **Editorial scope decision on minimal alphabet size:** Decide prior to submission whether to keep the Correspondence focused solely on the symmetric, uniform-stationary, continuous-time-embeddable $4\times 4$ circulant construction, or whether to coordinate/include an explicit three-state non-uniform reversible example to close the non-uniform $|\mathcal{X}| = 3$ question in Section VI.
 3. **Human author verification and sign-off:** Independent human expert line-by-line review of all proofs and authorship sign-off are required prior to submission.
+
+## Round 4 (2026-12-01, claude-opus-5-5 editor, Pass 1) — literature audit and revision
+
+**Literature audit.** Done with a delegated literature agent plus my own reading of the downloaded texts.
+
+- **Corollary 1 is NOT new.** Gu–Polyanskiy, "Non-linear log-Sobolev inequalities for the Potts semigroup…", Comm. Math. Phys. 404(2):769–831 (2023), doi 10.1007/s00220-023-04851-1.
+  - The remark after Lemma 27 in arXiv:2005.05444v2 (§3.2) reads: "For Potts channels PC_λ with λ ∈ [−1/(k−1),0) ∪ (0,1) and k ≥ 3, s_λ is strictly convex near 0 by proof of Proposition 25. So (28) is strict for Potts channels." Here (28) is η_KL(W,Q) ≥ η_χ²(W,Q). This is exactly the range of Corollary 1.
+  - The Corollary is now credited to GP23. Our third-order proof is kept as a short alternative.
+  - The old claim that strict separation was "commonly cited for q ≥ 4 via the vertex test [PW17]" is not in the PW17 IMA chapter, and was removed.
+- **Theorem 2 (third order).** This is the discrete SDPI analogue of Chen–Liu–Saloff-Coste 2008, Thm. 1.1, p. 241: "One always has α ⩽ λ/2. Moreover, the inequality is strict if the spectral gap λ admits an eigenfunction φ … such that µ(φ³) ≠ 0". CLSC credit this to Rothaus. It is presented as such.
+- **Theorem 3.**
+  - No prior statement was found in: CLSC 2008; Diaconis–Saloff-Coste 1996 (Lemma 3.1 and App. A; no third or fourth moment); AGKN arXiv:1304.6133 (Thm. 4, second order only); Polyanskiy–Wu IMA 2017 (Thm. 2, second order) and their 2024 book §33.6; Makur–Zheng; Beigi–Gohari; Raginsky 2016; Kamath–Anantharam 2016; Nair–Wang 2016; Gu–Polyanskiy; and web searches for 2017–2026.
+  - **However**, Rothaus 1981/1985/1986, Bakry–Gentil–Ledoux and Saloff-Coste's St-Flour notes could not be accessed (paywall).
+  - The Pass-2 referee indicates that Rothaus (JFA 64, 1985) and BGL §5.7 treat third- and fourth-moment (kurtosis ≤ 3) conditions when the LSI constant equals the spectral gap. That would make Parts 1–2 the discrete-time SDPI counterpart of known continuous-time facts.
+  - The manuscript now says explicitly that Parts 1–2 are discrete-time counterparts of the classical continuous-time perturbative approach, and that it does not claim their continuous-time analogues are new. Whether Parts 3–4 (the local quadratic ribbon law) and the SDPI-side Parts 1–2 are new remains **blocking** until those sources are read.
+- **Theorem 1.** No prior example of two-sided s_KL = ρ² with a ribbon strictly smaller than the Bonami–Beckner region was found.
+  - Related results are now cited accurately. Kamath–Anantharam 2016, Cor. 3, shows that ρ_m = min{√s*(X;Y), √s*(Y;X)} implies ribbon-monotonicity of ρ_m. Their Thm. 1 is the maximal-correlation bound.
+  - Nair–Wang ISIT 2016, Thm. 3 and Remark 1: the BEC with uniform input has the Bonami–Beckner ribbon iff ε ≤ 1/2. For ε > 1/2 it fails only near λ₂ → 1, i.e. q → ∞. Their convention is (λ₁,λ₂) = (p, q/(q−1)).
+  - Endpoint slopes: AGKN Thm. 1(d),(e) and KA16 Thm. 2 / Cor. 2.
+- **Introduction rewrites.**
+  - The unsupported claims about "canonical channels: two-sided equality iff ribbon = BB", and about BSC biased input forcing uniformity, were replaced by the verified statements above.
+  - The sentence on the modified LSI of K_q was removed (not verified).
+  - The phrase "Cauchy mean value theorem [CKZ98]" was removed. Cohen–Kemperman–Zbăganu could not be verified, so its entry was dropped. η_KL = η_χ² is now credited to Ahlswede–Gács and PW17 Thm. 3, which I read.
+
+**Bibliography.**
+- Added DOIs, Crossref-confirmed: Beckner, Bobkov–Tetali, Bonami, DSC96, Gross, KA16, OP22, PW17, Rothaus81 and Lean 4.
+- PW17: added the editors (Carlen, Madiman, Werner). IMA vol. 161 was confirmed via the publisher listing.
+- Added GuPolyanskiy2023.
+- Removed the unverified IZS'14 page numbers (44–47). The paper is listed on Nair's site, but no proceedings page was confirmed.
+
+**Mathematics and numerics, all independently re-run (scripts in the session scratchpad, ws4b/code).**
+- Exact sympy checks: 10976H and its Bernstein form; the (II) rational form; P_red = (421654016/9)·(4RH − …); the degree-5 Bernstein identity; 56g = (72527, 51884, 42497, 51884); the 27-digit integer inequality and its margin; C*_KL = −7/5632, B = 9/5632, C_HC*(4) = 1/256; roots (72 ± 20√11)/7; the cosh form.
+- L = −ln W entries and rates.
+- 60-digit numerical check of the ε⁴ coefficients C*_KL and C*_HC(s), for s = 1, 4, 10 on the circulant and for s = 1/ρ, 2, 7 on a random 6-state reversible kernel with four secondary eigenvalues. The general formulas agree to O(ε).
+- Global ribbon boundary by multistart BFGS plus bisection: excess (p*−1)/(q−1) − 1/16 = 4.58e-4 (q=3), 9.13e-4 (q=5), 3.44e-4 (q=10), and ≈ 0 at q = 1.5 and q = 25. This matches Fig. 2(b).
+- Table I: the values are now truncated, not rounded up (3.941468e-4 and 9.161390e-4). The caption defines both columns.
+
+## Round 5 (2026-12-01, independent fresh-context referee, Pass 2)
+
+- **Result:** no BLOCKING mathematical issues. Every proof was re-derived in sympy/mpmath.
+  - The KL ribbon convention is consistent with ‖Tf‖_q ≤ ‖f‖_p and with the endpoint slopes. Under AGKN's convention the paper's ribbon is R_{Y;X}.
+  - A random search over 2×10⁵ inputs gives a maximum s_KL ratio of 0.06249 < 1/16.
+  - The BEC behaviour matches Nair–Wang.
+  - Standards and leakage checks are clean.
+- **MAJOR items:**
+  1. Novelty of Theorem 3 vs. Rothaus 1985 / BGL §5.7. Partially addressed in the text; still **blocking** (see next_steps).
+  2. "Exact quadratic law governing the entire curve" was an overclaim. Resolved: it now reads "fourth-order (local) law" in the abstract, the theorem title and the text.
+- **MINOR items, resolved:**
+  - BEC wording, with a convention map to Nair–Wang.
+  - Gross cited for the Gaussian case.
+  - "spectrum-independent".
+  - λ^crit removed.
+  - "antipodal" jump rate.
+  - η_χ² is now defined as a sup over all inputs (P_ev is not full-support).
+  - Bernstein wording ("every coefficient positive").
+  - The Table I column is renamed.
+  - "four-line" removed.
+  - Notation clashes: s → m in the parity lemma, q := PW → P̃, g := Wf → φ, A → A₀.
+- **MINOR items, not done:**
+  - Remaining symbol reuse (λ for noise level vs. eigenvalues; e_j). It is local and unambiguous in context.
+  - The redundant hypothesis in Theorem 2.
+- **Recommendation:** major-update. Adopted.
+
+**Build.** tectonic gives 0 errors, 0 undefined refs/cites, 0 overfull hboxes and no bookmark warnings. All 19 bib entries are cited.
+
+## Remaining requirements
+
+1. **Blocking:** read Rothaus 1985 (JFA 64(2):296–313), Rothaus 1981, Bakry–Gentil–Ledoux §5.7 and Saloff-Coste (LNM 1665). Then state precisely which parts of Theorem 3 are new, citing the continuous-time fourth-moment results if they exist.
+2. Optional: decide on the three-state example (Section VI open question).
+3. Human author verification and sign-off.

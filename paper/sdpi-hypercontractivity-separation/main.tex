@@ -45,7 +45,7 @@
 \maketitle
 
 \begin{abstract}
-For a finite full-support bipartite source $(X,Y)\sim Q_X\times W = Q_Y\times W^*$, the input-dependent Kullback--Leibler (KL) strong data processing inequality (SDPI) constants $\sKL(Q_X,W)$ and $\sKL(Q_Y,W^*)$ dominate the Pearson $\chi^2$ contraction constant $\schi(Q_X,W)=\rho_m^2(X;Y)$ and govern the two extremal slopes ($q\to 1^+$ and $q\to\infty$) of the hypercontractivity ribbon. In canonical channels such as binary symmetric, binary erasure, and Gaussian channels, two-sided equality $\sKL(Q_X,W)=\sKL(Q_Y,W^*)=\rho_m^2(X;Y)$ holds if and only if the entire ribbon coincides with the Bonami--Beckner hyperbola $\frac{p-1}{q-1}\ge\rho_m^2(X;Y)$. We prove that this equivalence fails in general, even for strictly positive, symmetric, continuous-time-embeddable ($W=e^{-L}$) channels with uniform stationary law. Specifically, the $4\times 4$ circulant channel $W=\circmat(\frac{23}{56},\frac{12}{56},\frac{9}{56},\frac{12}{56})$ at $U_4$ satisfies $\sKL(U_4,W)=\sKL(U_4,W^*)=\schi(U_4,W)=\frac{1}{16}$ (proved via a parity decomposition and a degree-$5$ positive Bernstein polynomial), yet violates Nair's hypercontractivity inequality at the self-dual point $(p,q)=(\frac{5}{4},5)$. To explain this phenomenon, we derive general third- and fourth-order spectral conditions: a discrete-time counterpart of Rothaus's third-moment criterion showing $\sKL(U_q,W_\lambda)>(1-\lambda)^2$ for all $q\ge 3$ symmetric channels, a universal kurtosis bound $\kappa\le 3$, and an exact self-dual quadratic ribbon law characterizing the interior bulge.
+For a finite full-support bipartite source $(X,Y)\sim Q_X\times W = Q_Y\times W^*$, the input-dependent Kullback--Leibler (KL) strong data processing inequality (SDPI) constants $\sKL(Q_X,W)$ and $\sKL(Q_Y,W^*)$ dominate the Pearson $\chi^2$ contraction constant $\schi(Q_X,W)=\rho_m^2(X;Y)$ and govern the two extremal slopes ($q\to 1^+$ and $q\to\infty$) of the hypercontractivity ribbon. For the doubly symmetric binary source, jointly Gaussian sources, and the binary erasure channel with uniform input and erasure probability at most one half, both slopes equal $\rho_m^2(X;Y)$ and the entire ribbon is the Bonami--Beckner region $\frac{p-1}{q-1}\ge\rho_m^2(X;Y)$. We prove that two-sided equality $\sKL(Q_X,W)=\sKL(Q_Y,W^*)=\rho_m^2(X;Y)$ does not force this in general, even for strictly positive, symmetric, continuous-time-embeddable ($W=e^{-L}$) channels with uniform stationary law. Specifically, the $4\times 4$ circulant channel $W=\circmat(\frac{23}{56},\frac{12}{56},\frac{9}{56},\frac{12}{56})$ at $U_4$ satisfies $\sKL(U_4,W)=\sKL(U_4,W^*)=\schi(U_4,W)=\frac{1}{16}$ (proved via a parity decomposition and a degree-$5$ positive Bernstein polynomial), yet violates Nair's hypercontractivity inequality at the self-dual point $(p,q)=(\frac{5}{4},5)$. To explain this phenomenon, we derive general third- and fourth-order spectral conditions: a discrete-time counterpart of Rothaus's third-moment criterion, which yields a short proof of the known strict inequality $\sKL(U_q,W_\lambda)>(1-\lambda)^2$ for $q$-ary symmetric channels with $q\ge 3$, a spectrum-independent kurtosis bound $\kappa\le 3$, and and a fourth-order local law, quadratic in $q-1$ and symmetric about a self-dual point, that describes the interior bulge.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -66,30 +66,30 @@ At the \emph{channel} level---taking the supremum over all input distributions--
 \[
   \etaKL(W) := \sup_{Q_X}\sKL(Q_X,W) = \sup_{Q_X}\schi(Q_X,W) =: \etachi(W),
 \]
-a fundamental theorem established via Cauchy's mean value theorem~\cite{CohenKempermanZbaganu1998,Raginsky2016,PolyanskiyWu2017}, and recently shown to be attained by binary-input subchannels~\cite{OrdentlichPolyanskiy2022}. At the \emph{input-dependent} (bipartite-source) level, however, second-order expansion around $P=Q_X$ gives the universal inequality
+a fact going back to Ahlswede and G\'acs~\cite{AhlswedeGacs1976} (see~\cite[Thm.~3]{PolyanskiyWu2017} for a self-contained proof), and recently shown to be attained by binary-input subchannels~\cite{OrdentlichPolyanskiy2022}. At the \emph{input-dependent} (bipartite-source) level, however, second-order expansion around $P=Q_X$ gives the universal inequality
 \begin{equation}\label{eq:universal-ineq}
   \rho_m^2(X;Y) = \schi(Q_X,W) \le \sKL(Q_X,W) \le \etachi(W),
 \end{equation}
-and strict inequality $\sKL(Q_X,W) > \schi(Q_X,W)$ is generic---occurring already for the binary symmetric channel $\BSC(\delta)$ at every biased input $Q_X\ne\Unif\{0,1\}$~\cite{AhlswedeGacs1976,AnantharamGohariKamathNair2013} and for the $q$-ary symmetric channel ($q\ge 4$) at uniform input in the high-noise regime~\cite{PolyanskiyWu2017}.
+and the inequality $\sKL(Q_X,W) \ge \schi(Q_X,W)$ is frequently strict~\cite{AhlswedeGacs1976,AnantharamGohariKamathNair2013,PolyanskiyWu2017}; for instance, Gu and Polyanskiy~\cite{GuPolyanskiy2023} showed that it is strict for every $q$-ary symmetric (Potts) channel with $q\ge 3$ at uniform input and every non-trivial noise level.
 
-A central companion object is the \emph{hypercontractivity ribbon} $\mathcal{R}(P_{XY})$~\cite{AhlswedeGacs1976,AnantharamGohariKamathNair2013,Nair2014,KamathAnantharam2016,BeigiGohari2018}, consisting of all pairs $(p,q)$ with $1\le p\le q$ such that the conditional expectation operator $(Tf)(y):=\E[f(X)\mid Y=y]$ satisfies $\|Tf\|_{L^q(Q_Y)}\le\|f\|_{L^p(Q_X)}$ for all functions $f:\mathcal{X}\to\R$, or equivalently, in Nair's exact KL formulation~\cite{Nair2014}:
+A central companion object is the \emph{hypercontractivity ribbon} $\mathcal{R}(P_{XY})$~\cite{AhlswedeGacs1976,AnantharamGohariKamathNair2013,Nair2014,KamathAnantharam2016,BeigiGohari2018}, consisting of all pairs $(p,q)$ with $1\le p\le q$ such that the conditional expectation operator $(Tf)(y):=\E[f(X)\mid Y=y]$ satisfies $\|Tf\|_{L^q(Q_Y)}\le\|f\|_{L^p(Q_X)}$ for all functions $f:\mathcal{X}\to\R$, or equivalently, in the KL formulation of Nair~\cite{Nair2014} (see also~\cite[Thm.~1]{NairWang2016}):
 \begin{equation}\label{eq:nair-ribbon}
   \frac{1}{p}\DKL(Q'_X\|Q_X) + \left(1-\frac{1}{q}\right)\DKL(Q'_Y\|Q_Y) \le \DKL(Q'_{XY}\|P_{XY})
   \qquad \forall\, Q'_{XY}\ll P_{XY}.
 \end{equation}
-Every pair $(p,q)\in\mathcal{R}(P_{XY})$ with $1<p\le q$ necessarily satisfies the Bonami--Beckner bound
+Every pair $(p,q)\in\mathcal{R}(P_{XY})$ with $1<p\le q$ necessarily satisfies the maximal-correlation (Bonami--Beckner) bound~\cite{AhlswedeGacs1976},~\cite[Thm.~1]{KamathAnantharam2016}
 \begin{equation}\label{eq:bb-hyperbola}
   \frac{p-1}{q-1} \ge \rho_m^2(X;Y),
 \end{equation}
-with equality across the entire region $1<p\le q$ for canonical extremal sources such as the doubly symmetric binary source ($\BSC$ at uniform input)~\cite{Bonami1970,Beckner1975,Gross1975}, jointly Gaussian sources, and the binary erasure channel $\BEC(\varepsilon)$ for $\varepsilon\le\frac{1}{2}$~\cite{NairWang2016}.
+with equality across the entire region $1<p\le q$ for canonical extremal sources such as the doubly symmetric binary source ($\BSC$ at uniform input)~\cite{Bonami1970,Beckner1975}, jointly Gaussian sources~\cite{Gross1975}, and the binary erasure channel $\BEC(\varepsilon)$ with uniform input for $\varepsilon\le\frac{1}{2}$~\cite[Thm.~3 and Remark~1]{NairWang2016}.
 
-Moreover, the two extremal asymptotic slopes of the ribbon boundary $p^*(q):=\inf\{p\ge 1:(p,q)\in\mathcal{R}(P_{XY})\}$ are governed precisely by the two-sided KL SDPI constants~\cite{AnantharamGohariKamathNair2013,Nair2014}:
+Moreover, the two extremal asymptotic slopes of the ribbon boundary $p^*(q):=\inf\{p\ge 1:(p,q)\in\mathcal{R}(P_{XY})\}$ are governed precisely by the two-sided KL SDPI constants~\cite[Thm.~1]{AnantharamGohariKamathNair2013},~\cite[Thm.~2 and Cor.~2]{KamathAnantharam2016}:
 \[
   \lim_{q\to 1^+} \frac{p^*(q)-1}{q-1} = \sKL(Q_X,W),
   \qquad
   \lim_{q\to\infty} \frac{p^*(q)-1}{q-1} = \sKL(Q_Y,W^*),
 \]
-where $W^*$ is the reverse channel $Y\to X$ satisfying detailed balance $Q_X(x)W(x,y)=Q_Y(y)W^*(y,x)$. Since $\sKL(Q_X,W)$ and $\sKL(Q_Y,W^*)$ govern the two extremal boundary slopes of $\mathcal{R}(P_{XY})$---and in every canonical channel ($\BSC$, $\BEC$, and jointly Gaussian sources~\cite{AhlswedeGacs1976,AnantharamGohariKamathNair2013,Nair2014,NairWang2016}) matching the spectral-gap slope at both endpoints is equivalent to the entire ribbon coinciding with the Bonami--Beckner hyperbola---a natural structural question arises:
+where $W^*$ is the reverse channel $Y\to X$ satisfying detailed balance $Q_X(x)W(x,y)=Q_Y(y)W^*(y,x)$. Since $\sKL(Q_X,W)$ and $\sKL(Q_Y,W^*)$ govern the two extremal boundary slopes of $\mathcal{R}(P_{XY})$, and since in the standard examples above both slopes equal $\rho_m^2(X;Y)$ and the ribbon is the full Bonami--Beckner region, a natural structural question arises:
 \begin{quote}
 \emph{If a finite full-support bipartite source $(X,Y)\sim Q_X\times W = Q_Y\times W^*$ satisfies two-sided KL/$\chi^2$ SDPI equality,
 \[
@@ -100,7 +100,7 @@ where $W^*$ is the reverse channel $Y\to X$ satisfying detailed balance $Q_X(x)W
 does its entire hypercontractivity ribbon $\mathcal{R}(P_{XY})$ necessarily coincide with the Bonami--Beckner hyperbola $\frac{p-1}{q-1}\ge\rho_m^2(X;Y)$?}
 \end{quote}
 
-Notice why this question is delicate. For every binary-input channel (including $\BSC$ and $\BEC$), the answer is \emph{yes}: for $\BSC$, two-sided equality forces $Q_X=\Unif\{0,1\}$ where Bonami--Beckner holds~\cite{AhlswedeGacs1976}; for $\BEC(\varepsilon)$ with uniform input, $\sKL(Q_Y,W^*)=\schi(Q_Y,W^*)=1-\varepsilon$ holds precisely for $\varepsilon\le\frac{1}{2}$, which is also the exact threshold where $\mathcal{R}(P_{XY})$ equals the Bonami--Beckner hyperbola~\cite{NairWang2016}. In continuous time, Bobkov and Tetali~\cite{BobkovTetali2006} and Raginsky~\cite{Raginsky2016} noted separations between modified logarithmic Sobolev inequalities (infinitesimal relative-entropy decay) and standard logarithmic Sobolev inequalities (infinitesimal $L^2$-hypercontractivity) for Markov semigroups, without resolving whether \emph{two-sided} global equality $\sKL=\schi$ at the spectral-gap value $\rho_m^2$ can coexist with a strict interior violation of~\eqref{eq:bb-hyperbola} for a single discrete, symmetric, continuous-time-embeddable bipartite source at uniform stationary law.
+The question is natural for several reasons. Kamath and Anantharam~\cite[Cor.~3]{KamathAnantharam2016} showed that the weaker condition $\rho_m(X;Y)=\min\{\sqrt{s^*(X;Y)},\sqrt{s^*(Y;X)}\}$ already makes $\rho_m$ monotone under inclusion of hypercontractivity ribbons, and the binary erasure channel illustrates how the endpoints can control the whole ribbon: with uniform input, the ribbon of $\BEC(\varepsilon)$ is the full Bonami--Beckner region when $\varepsilon\le\frac{1}{2}$, whereas for $\varepsilon>\frac{1}{2}$ the ribbon is strictly smaller than that region, the difference occurring only near the endpoint $q\to\infty$~\cite[Thm.~3]{NairWang2016} (in the notation of~\cite{NairWang2016}, $(\lambda_1,\lambda_2)=(p,\frac{q}{q-1})$). On the functional-analytic side, Raginsky~\cite{Raginsky2016} related SDPI constants of discrete channels to $\Phi$-Sobolev inequalities, whose continuous-time counterparts are the logarithmic and modified logarithmic Sobolev inequalities of Markov semigroups~\cite{Gross1975,DiaconisSaloffCoste1996,BobkovTetali2006}; we are not aware of a result deciding whether two-sided equality $\sKL=\schi$ at the value $\rho_m^2$ can coexist with a strict interior violation of~\eqref{eq:bb-hyperbola}.
 
 \subsection{Main Contributions}
 
@@ -133,9 +133,9 @@ Then:
 \end{enumerate}
 \end{theorem}
 
-The proof of Theorem~\ref{thm:counterexample} is completely elementary and self-contained, requiring neither computer-assisted interval arithmetic nor numerical optimization. Part~2 exploits a $\Z_4$ parity chain-rule decomposition of $\Dnat(P\|U_4)$ and $\Dnat(PW\|U_4)$, an exact logarithmic lower bound on binary relative entropy $g(y)\ge -\frac{3}{2}\ln(1-y^2/3)$, a Pad\'e bound $\ln(1+u)\ge \frac{2u}{2+u}$, and a reduction to a univariate degree-$5$ integer polynomial whose six Bernstein coefficients on $[0,1]$ are all strictly positive. Part~3 reduces directly to a single exact integer inequality $\|Wf\|_5^5 > \|f\|_{5/4}^5$ for $f=(7^4,5^4,4^4,5^4)$, converted to the Nair violation via a four-line Gibbs inequality.
+The proof of Theorem~\ref{thm:counterexample} is completely elementary and self-contained, requiring neither computer-assisted interval arithmetic nor numerical optimization. Part~2 exploits a $\Z_4$ parity chain-rule decomposition of $\Dnat(P\|U_4)$ and $\Dnat(PW\|U_4)$, an exact logarithmic lower bound on binary relative entropy $g(y)\ge -\frac{3}{2}\ln(1-y^2/3)$, a Pad\'e bound $\ln(1+u)\ge \frac{2u}{2+u}$, and a reduction to a univariate degree-$5$ integer polynomial whose six Bernstein coefficients on $[0,1]$ are all strictly positive. Part~3 reduces directly to a single exact integer inequality $\|Wf\|_5^5 > \|f\|_{5/4}^5$ for $f=(7^4,5^4,4^4,5^4)$, converted into a violation of~\eqref{eq:nair-ribbon} by a short Gibbs-inequality argument.
 
-To understand \emph{why} no simpler symmetric channel (such as a $q$-ary symmetric channel) can satisfy $\sKL=\schi$, and how the interior bulge arises systematically, we establish two general perturbation theorems for arbitrary finite bipartite sources. Theorem~\ref{thm:third-order} is the discrete-time SDPI counterpart of Rothaus's classical third-moment remark for continuous-time logarithmic Sobolev constants (see Chen, Liu, and Saloff-Coste~\cite[Thm.~1.1]{ChenLiuSaloffCoste2008}, citing Rothaus~\cite{Rothaus1981}), which uses the same $1+\epsilon u$ expansion to show that $\alpha<\lambda_1/2$ strictly whenever a spectral-gap eigenfunction has nonzero third moment.
+To understand why simpler symmetric channels (such as $q$-ary symmetric channels) cannot satisfy $\sKL=\schi$, and how the interior bulge arises systematically, we establish two general perturbation theorems for arbitrary finite bipartite sources. Theorem~\ref{thm:third-order} is the discrete-time SDPI counterpart of Rothaus's classical third-moment remark for continuous-time logarithmic Sobolev constants (see Chen, Liu, and Saloff-Coste~\cite[Thm.~1.1]{ChenLiuSaloffCoste2008}, citing Rothaus~\cite{Rothaus1981}), which uses the same $1+\epsilon u$ expansion to show that $\alpha<\lambda_1/2$ strictly whenever a spectral-gap eigenfunction has nonzero third moment.
 
 \begin{theorem}[Third-order necessary condition and $q$-ary symmetric channels; cf.~\cite{ChenLiuSaloffCoste2008,Rothaus1981}]\label{thm:third-order}
 Let $(X,Y)\sim Q_X\times W$ be a finite bipartite source with full-support marginals $Q_X,Q_Y$ and maximal correlation $\rho=\rho_m(X;Y)\in(0,1)$. If $\sKL(Q_X,W)=\schi(Q_X,W)=\rho^2$, then for every nonzero $u\in L^2(Q_X)$ with $\E_{Q_X}[u]=0$ and $v:=Tu$ satisfying $\E_{Q_Y}[v^2]=\rho^2\E_{Q_X}[u^2]$, one must have
@@ -144,18 +144,18 @@ Let $(X,Y)\sim Q_X\times W$ be a finite bipartite source with full-support margi
 \end{equation}
 \end{theorem}
 
-\begin{corollary}[Strict KL/$\chi^2$ separation for all $q\ge 3$ $q$-ary symmetric channels]\label{cor:qsc}
+\begin{corollary}[Strict KL/$\chi^2$ separation for $q$-ary symmetric channels~\cite{GuPolyanskiy2023}]\label{cor:qsc}
 For every integer $q\ge 3$ and every $\lambda\in(0,\frac{q}{q-1}]\setminus\{1\}$, the $q$-ary symmetric channel $W_\lambda=(1-\lambda)I+\frac{\lambda}{q}J$ with uniform input $U_q$ satisfies
 \[
   \sKL(U_q,W_\lambda) > (1-\lambda)^2 = \schi(U_q,W_\lambda).
 \]
 \end{corollary}
 
-Previously, strict separation for $W_\lambda$ at uniform input was commonly cited for $q\ge 4$ and $\lambda$ near $1$ via the vertex test $P=e_1$ (where $\DKL(e_1 W_\lambda\|U_q)/\DKL(e_1\|U_q)\approx \frac{q-1}{2\ln q}(1-\lambda)^2 > (1-\lambda)^2$ for $q\ge 4$, while $\frac{3-1}{2\ln 3}\approx 0.9102<1$ fails for $q=3$)~\cite{PolyanskiyWu2017}; Corollary~\ref{cor:qsc} extends strict separation to \emph{all} $q\ge 3$ and \emph{all} non-trivial noise levels in five lines.
+Corollary~\ref{cor:qsc} is due to Gu and Polyanskiy~\cite{GuPolyanskiy2023}, who obtained it, together with an exact expression for $\sKL(U_q,W_\lambda)$, from a strict-convexity analysis of the Potts channel near the uniform distribution. We include it because Theorem~\ref{thm:third-order} gives a short self-contained proof and because it explains why symmetric channels with a skewed top eigenvector are excluded from our construction. (The simple vertex test $P=e_1$ is not enough here: for $q=3$ and $\lambda$ close to $1$ it gives the ratio $\approx\frac{q-1}{2\ln q}(1-\lambda)^2<(1-\lambda)^2$.)
 
-When the third-order obstruction vanishes, fourth-order perturbation theory uncovers an exact structural law governing the entire Bonami--Beckner curve.
+When the third-order obstruction vanishes, fourth-order perturbation theory gives an explicit local law along the whole Bonami--Beckner curve. Perturbative analyses of this kind are classical for the continuous-time logarithmic Sobolev constant, where the question whether it equals half the spectral gap is studied through expansions of $1+\epsilon u$ around constants~\cite{Rothaus1981,ChenLiuSaloffCoste2008}; Parts~1 and~2 below are discrete-time SDPI counterparts of this approach, and we do not claim that their continuous-time analogues are new.
 
-\begin{theorem}[Fourth-order orthogonality, kurtosis bound, and exact quadratic ribbon law]\label{thm:fourth-order}
+\begin{theorem}[Fourth-order orthogonality, kurtosis bound, and local quadratic ribbon law]\label{thm:fourth-order}
 Let $W$ be a finite reversible Markov kernel with full-support stationary distribution $Q$, maximal correlation $\rho\in(0,1)$, and a unit-variance eigenvector $u\in L^2(Q)$ with $Wu=\sigma\rho u$ ($\sigma\in\{+1,-1\}$). Let $E_{\pm\rho}:=\ker(W\mp\rho I)$.
 \begin{enumerate}
   \item \emph{(Necessary orthogonality.)} If $\sKL(Q,W)=\rho^2$, then $\E_Q[u^2 v]=0$ for every $v\in E_\rho\oplus E_{-\rho}$ (in particular $\E_Q[u^3]=0$).
@@ -164,16 +164,16 @@ Let $W$ be a finite reversible Markov kernel with full-support stationary distri
     \Dnat(PW\|Q) - \rho^2 \Dnat(P\|Q) &= C_{\mathrm{KL}}^* \epsilon^4 + O(\epsilon^5), \nonumber\\
     C_{\mathrm{KL}}^* &:= \frac{\rho^2}{24}\!\left[3\sum_{j\in J}\frac{\rho^2(1-\lambda_j)^2}{\rho^2-\lambda_j^2}c_j^2 - 2(1-\rho^2)\kappa\right].
   \end{align}
-  In particular, $C_{\mathrm{KL}}^*\le 0$ is necessary for $\sKL(Q,W)=\rho^2$, and since $\frac{\rho^2(1-\lambda)^2}{\rho^2-\lambda^2}\ge 1-\rho^2$ for all $|\lambda|<\rho$, the spectral-independent kurtosis inequality
+  In particular, $C_{\mathrm{KL}}^*\le 0$ is necessary for $\sKL(Q,W)=\rho^2$, and since $\frac{\rho^2(1-\lambda)^2}{\rho^2-\lambda^2}\ge 1-\rho^2$ for all $|\lambda|<\rho$, the spectrum-independent kurtosis inequality
   \begin{equation}\label{eq:kurtosis}
     \kappa = \E_Q[u^4] \le 3
   \end{equation}
   is necessary for $C_{\mathrm{KL}}^*\le 0$ (and hence for $\sKL(Q,W)=\rho^2$).
-  \item \emph{(Exact quadratic hypercontractivity law.)} Under the same assumptions, along the Bonami--Beckner curve $p-1=\rho^2(q-1)$ parameterized by $s:=q-1>0$, optimizing $f=1+\epsilon u+\epsilon^2 w$ over $w\in\ind^\perp$ yields
+  \item \emph{(Fourth-order hypercontractivity law.)} Under the same assumptions, along the Bonami--Beckner curve $p-1=\rho^2(q-1)$ parameterized by $s:=q-1>0$, optimizing $f=1+\epsilon u+\epsilon^2 w$ over $w\in\ind^\perp$ yields
   \begin{equation}\label{eq:CHC-star}
     \frac{1}{q-1}\bigl(\ln\|Wf\|_{L^q(Q)} - \ln\|f\|_{L^p(Q)}\bigr) = C_{\mathrm{HC}}^*(s)\,\epsilon^4 + O(\epsilon^5),
   \end{equation}
-  where $C_{\mathrm{HC}}^*(s)$ is the exact quadratic
+  where the optimal fourth-order coefficient $C_{\mathrm{HC}}^*(s)$ is the quadratic
   \begin{equation}\label{eq:quadratic-law}
     C_{\mathrm{HC}}^*(s) = \rho^2 C_{\mathrm{KL}}^*\, s^2 + B\, s + C_{\mathrm{KL}}^*,
     \qquad
@@ -187,7 +187,7 @@ Let $W$ be a finite reversible Markov kernel with full-support stationary distri
 \end{enumerate}
 \end{theorem}
 
-Equation~\eqref{eq:cosh-form} immediately explains the design of our counterexample: on a reversible kernel, any secondary eigenvalue $\lambda_j=\rho^2$ (as in a product of $\BSC$s) forces $B=0$ and $C_{\mathrm{HC}}^*(s)=C_{\mathrm{KL}}^*(\rho^2 s^2+1)$, making interior separation impossible at fourth order; pushing $\lambda_j$ into an open window $(\rho^2,\lambda^{\mathrm{crit}})$ preserves $C_{\mathrm{KL}}^*<0$ while driving $B>2\rho|C_{\mathrm{KL}}^*|$, causing the ribbon to bulge strictly inside the Bonami--Beckner hyperbola around $(1+\rho,1+1/\rho)$ while clinging to the hyperbola at both ends.
+Equation~\eqref{eq:cosh-form} immediately explains the design of our counterexample: on a reversible kernel, if every eigenvalue $\lambda_j$ with $c_j\ne 0$ equals $\rho^2$ (as in a product of $\BSC$s), then $B=0$ and $C_{\mathrm{HC}}^*(s)=C_{\mathrm{KL}}^*(\rho^2 s^2+1)$, so no interior separation is visible at fourth order; moving such a $\lambda_j$ above $\rho^2$, while keeping it small enough that $C_{\mathrm{KL}}^*<0$, can make $B>2\rho|C_{\mathrm{KL}}^*|$ (Remark~\ref{rem:design}), causing the ribbon to bulge strictly inside the Bonami--Beckner hyperbola around $(1+\rho,1+1/\rho)$ while clinging to the hyperbola at both ends.
 
 \emph{Organization.} Section~\ref{sec:prelim} fixes notation. Section~\ref{sec:third-order} proves Theorem~\ref{thm:third-order} and Corollary~\ref{cor:qsc}, and Section~\ref{sec:fourth-order} proves Theorem~\ref{thm:fourth-order}. Section~\ref{sec:proof-thm1} proves Theorem~\ref{thm:counterexample} in three steps: the spectral facts about $W$ (Section~\ref{subsec:spectral}), the global equality $\sKL=\frac{1}{16}$ (Section~\ref{subsec:global-skl}), and the integer witness violating Nair's inequality (Section~\ref{subsec:nair-viol}). Section~\ref{sec:geometry} illustrates the interior bulge, and Section~\ref{sec:discussion} lists open questions.
 
@@ -215,7 +215,7 @@ and its adjoint $T^*:L^2(Q_Y)\to L^2(Q_X)$ is $(T^*v)(x)=\E[v(Y)\mid X=x]=\sum_y
 \]
 When $\mathcal{X}=\mathcal{Y}$, $Q_X=Q_Y=Q$, and $W$ is reversible ($Q(x)W(x,y)=Q(y)W(y,x)$), we have $W^*=W$, $T=T^*$ is self-adjoint on $L^2(Q)$ with $(Wf)(x):=\sum_y W(x,y)f(y)$, and for any $P(x)=Q(x)f(x)$ the pushforward satisfies $(PW)(y)=Q(y)(Wf)(y)$.
 
-For $r>0$ and $f:\mathcal{X}\to[0,\infty)$, we write $\|f\|_{L^r(Q)}:=(\sum_x Q(x)f(x)^r)^{1/r}$. By Nair's equivalence~\cite{Nair2014}, for $1<p\le q$ the KL ribbon condition~\eqref{eq:nair-ribbon} holds if and only if $\|Tf\|_{L^q(Q_Y)}\le\|f\|_{L^p(Q_X)}$ for all $f\ge 0$. In Section~\ref{sec:proof-thm1}, we do not even need the general equivalence theorem: we prove the implication $\|Wf\|_{L^5(U_4)}>\|f\|_{L^{5/4}(U_4)}\implies \neg\eqref{eq:nair-ribbon}$ directly in four lines via Gibbs' inequality.
+For $r>0$ and $f:\mathcal{X}\to[0,\infty)$, we write $\|f\|_{L^r(Q)}:=(\sum_x Q(x)f(x)^r)^{1/r}$. By Nair's equivalence~\cite{Nair2014}, for $1<p\le q$ the KL ribbon condition~\eqref{eq:nair-ribbon} holds if and only if $\|Tf\|_{L^q(Q_Y)}\le\|f\|_{L^p(Q_X)}$ for all $f\ge 0$. In Section~\ref{sec:proof-thm1}, we do not even need the general equivalence theorem: we prove the implication $\|Wf\|_{L^5(U_4)}>\|f\|_{L^{5/4}(U_4)}\implies \neg\eqref{eq:nair-ribbon}$ directly via Gibbs' inequality.
 
 \section{Third-Order Necessary Condition and \texorpdfstring{$q$}{q}-ary Symmetric Channels}\label{sec:third-order}
 
@@ -264,7 +264,7 @@ since $\rho_{\mathrm{eig}}\ne 0$ and $\rho_{\mathrm{eig}}<1$. By Theorem~\ref{th
 \end{IEEEproof}
 
 \begin{remark}[Relation to Rothaus's third-moment remark and continuous-time MLSI]
-In continuous time, Rothaus's classical third-moment remark---see Chen, Liu, and Saloff-Coste~\cite[Thm.~1.1]{ChenLiuSaloffCoste2008} (citing Rothaus~\cite{Rothaus1981})---applies the same $1+\epsilon u$ perturbation to show that the logarithmic Sobolev constant $\alpha$ of a reversible Markov chain satisfies $\alpha<\lambda_1/2$ strictly whenever the spectral-gap eigenspace contains an eigenfunction with $\E_Q[u^3]\ne 0$. Theorem~\ref{thm:third-order} is the discrete-time SDPI analogue of this mechanism for the global divergence ratio $\Dnat(PW\|Q_Y)/\Dnat(P\|Q_X)$. In particular, writing $\lambda=1-e^{-t}$ ($t>0$), $W_\lambda=e^{-t L}$ is the continuous-time Markov semigroup on the complete graph $K_q$ with generator $L=I-\frac{1}{q}J$ and spectral gap $\lambda_1=1$; letting $t\to 0^+$ in Corollary~\ref{cor:qsc} reflects the classical fact that the modified logarithmic Sobolev constant of $K_q$ ($q\ge 3$) is strictly less than $2\lambda_1$~\cite{BobkovTetali2006,DiaconisSaloffCoste1996}. Corollary~\ref{cor:qsc} shows that in discrete time the strict gap $\sKL(U_q,W_\lambda)>\schi(U_q,W_\lambda)$ persists for \emph{every} non-trivial $\lambda$, including negative eigenvalues $\lambda\in(1,\frac{q}{q-1}]$ and the ternary case $q=3$ where the vertex test $P=e_1$ fails near $\lambda=1$~\cite{PolyanskiyWu2017}.
+In continuous time, Rothaus's classical third-moment remark---see Chen, Liu, and Saloff-Coste~\cite[Thm.~1.1]{ChenLiuSaloffCoste2008} (citing Rothaus~\cite{Rothaus1981})---applies the same $1+\epsilon u$ perturbation to show that the logarithmic Sobolev constant $\alpha$ of a reversible Markov chain satisfies $\alpha<\lambda_1/2$ strictly whenever the spectral-gap eigenspace contains an eigenfunction with $\E_Q[u^3]\ne 0$. Theorem~\ref{thm:third-order} is the discrete-time SDPI analogue of this mechanism for the global divergence ratio $\Dnat(PW\|Q_Y)/\Dnat(P\|Q_X)$. For instance, writing $\lambda=1-e^{-t}$ ($t>0$), $W_\lambda=e^{-t L}$ is the continuous-time Markov semigroup on the complete graph $K_q$ with generator $L=I-\frac{1}{q}J$, and Corollary~\ref{cor:qsc} applies at every time $t>0$, as well as to the negative-eigenvalue range $\lambda\in(1,\frac{q}{q-1}]$, which is not of the form $e^{-tL}$.
 \end{remark}
 
 \section{Fourth-Order Quadratic Ribbon Law and Kurtosis Bound}\label{sec:fourth-order}
@@ -416,8 +416,8 @@ Two structural properties of $W$ are noteworthy:
   \[
     L = \circmat\!\left(\frac{2\ln 4+\ln 7}{4},\; -\frac{\ln 7}{4},\; -\frac{\ln(16/7)}{4},\; -\frac{\ln 7}{4}\right).
   \]
-  Because all off-diagonal entries of $L$ are strictly negative, $-L$ is a valid continuous-time reversible Markov generator on $\Z_4$ with nearest-neighbor jump rate $\frac{1}{4}\ln 7\approx 0.4865$ and diagonal jump rate $\frac{1}{4}\ln\frac{16}{7}\approx 0.2067$, satisfying $W=e^{-L}$.
-  \item \emph{Non-concave regime ($\etachi(W)>\schi(U_4,W)$):} Restricting to the $2$-point even-parity input $P_{\mathrm{ev}}=(\frac{1}{2},0,\frac{1}{2},0)$ gives output $P_{\mathrm{ev}}W=(\frac{2}{7},\frac{3}{14},\frac{2}{7},\frac{3}{14})$. Taking $f=(1,0,-1,0)$ (mean zero, unit variance under $P_{\mathrm{ev}}$) gives $\chi^2((P_{\mathrm{ev}}+\epsilon(\frac{1}{2},0,-\frac{1}{2},0))W\|P_{\mathrm{ev}}W) = \frac{7}{64}\epsilon^2$, whereas $\chi^2(P_{\mathrm{ev}}+\epsilon(\frac{1}{2},0,-\frac{1}{2},0)\|P_{\mathrm{ev}})=\epsilon^2$; hence
+  Because all off-diagonal entries of $L$ are strictly negative, $-L$ is a valid continuous-time reversible Markov generator on $\Z_4$ with nearest-neighbor jump rate $\frac{1}{4}\ln 7\approx 0.4865$ and antipodal jump rate $\frac{1}{4}\ln\frac{16}{7}\approx 0.2067$, satisfying $W=e^{-L}$.
+  \item \emph{Non-concave regime ($\etachi(W)>\schi(U_4,W)$, where $\etachi(W)$ is the supremum over all input distributions):} Restricting to the $2$-point even-parity input $P_{\mathrm{ev}}=(\frac{1}{2},0,\frac{1}{2},0)$ gives output $P_{\mathrm{ev}}W=(\frac{2}{7},\frac{3}{14},\frac{2}{7},\frac{3}{14})$. Taking $f=(1,0,-1,0)$ (mean zero, unit variance under $P_{\mathrm{ev}}$) gives $\chi^2((P_{\mathrm{ev}}+\epsilon(\frac{1}{2},0,-\frac{1}{2},0))W\|P_{\mathrm{ev}}W) = \frac{7}{64}\epsilon^2$, whereas $\chi^2(P_{\mathrm{ev}}+\epsilon(\frac{1}{2},0,-\frac{1}{2},0)\|P_{\mathrm{ev}})=\epsilon^2$; hence
   \[
     \etachi(W) \ge \schi(P_{\mathrm{ev}},W) = \frac{2\rho^2}{1+\lambda_2} = \frac{7}{64} > \frac{1}{16} = \schi(U_4,W).
   \]
@@ -442,7 +442,7 @@ where the power series converges uniformly and absolutely on $[-1,1]$ (including
 \emph{Upper bound ($\sKL(U_4,W)\le\frac{1}{16}$):} We establish $\Dnat(PW\|U_4)\le\frac{1}{16}\Dnat(P\|U_4)$ for every $P=(p_0,p_1,p_2,p_3)\in\Delta(\Z_4)$ in three self-contained lemmas.
 
 \begin{lemma}[$\Z_4$ parity chain-rule decomposition]\label{lem:parity}
-For any $P=(p_0,p_1,p_2,p_3)\in\Delta(\Z_4)$, set $s:=p_0+p_2\in[0,1]$ and $x:=2s-1\in[-1,1]$. By cyclic shift invariance of $W$ and $U_4$, assume without loss of generality that $x\in[0,1]$ (so $s=\frac{1+x}{2}\ge\frac{1}{2}$). Define $y:=\frac{p_0-p_2}{s}\in[-1,1]$, and define $z:=\frac{p_1-p_3}{1-s}\in[-1,1]$ if $x<1$ and $z:=0$ if $x=1$. Setting
+For any $P=(p_0,p_1,p_2,p_3)\in\Delta(\Z_4)$, set $m:=p_0+p_2\in[0,1]$ and $x:=2m-1\in[-1,1]$. By cyclic shift invariance of $W$ and $U_4$, assume without loss of generality that $x\in[0,1]$ (so $m=\frac{1+x}{2}\ge\frac{1}{2}$). Define $y:=\frac{p_0-p_2}{m}\in[-1,1]$, and define $z:=\frac{p_1-p_3}{1-m}\in[-1,1]$ if $x<1$ and $z:=0$ if $x=1$. Setting
 \begin{equation}\label{eq:c-def}
   c(u) := \frac{\rho(1+u)}{1+\lambda_2 u} = \frac{7(1+u)}{4(7+u)} \qquad (u\in[-1,1]),
 \end{equation}
@@ -462,14 +462,14 @@ For all $x\in[0,1]$, we have $p_0=\frac{1+x}{2}\frac{1+y}{2}$, $p_2=\frac{1+x}{2
 \]
 which holds identically at $x=1$ (where $p_1=p_3=0$ and $\frac{1-x}{2}g(0)=0$) and at $y,z=\pm 1$ (by $0\ln 0=0$ and $g(\pm 1)=\ln 2$).
 
-Now let $q:=PW$. Using $w_0+w_2=\frac{1+\lambda_2}{2}$, $w_1+w_3=\frac{1-\lambda_2}{2}$, and $w_0-w_2=\rho$, direct algebra gives:
+Now let $\tilde{P}:=PW$. Using $w_0+w_2=\frac{1+\lambda_2}{2}$, $w_1+w_3=\frac{1-\lambda_2}{2}$, and $w_0-w_2=\rho$, direct algebra gives:
 \begin{align*}
-  q_0+q_2 &= \frac{1+\lambda_2}{2}s + \frac{1-\lambda_2}{2}(1-s) = \frac{1+\lambda_2 x}{2}, &
-  q_1+q_3 &= \frac{1-\lambda_2 x}{2}, \\
-  q_0-q_2 &= \rho(p_0-p_2) = \frac{1+\lambda_2 x}{2}c(x)y, &
-  q_1-q_3 &= \rho(p_1-p_3) = \frac{1-\lambda_2 x}{2}c(-x)z.
+  \tilde{p}_0+\tilde{p}_2 &= \frac{1+\lambda_2}{2}m + \frac{1-\lambda_2}{2}(1-m) = \frac{1+\lambda_2 x}{2}, &
+  \tilde{p}_1+\tilde{p}_3 &= \frac{1-\lambda_2 x}{2}, \\
+  \tilde{p}_0-\tilde{p}_2 &= \rho(p_0-p_2) = \frac{1+\lambda_2 x}{2}c(x)y, &
+  \tilde{p}_1-\tilde{p}_3 &= \rho(p_1-p_3) = \frac{1-\lambda_2 x}{2}c(-x)z.
 \end{align*}
-Notice that $c'(u)=\frac{21}{2(7+u)^2}>0$, so $c$ is strictly increasing on $[-1,1]$ with $c([-1,0])=[0,\frac{1}{4}]$ and $c([0,1])=[\frac{1}{4},\frac{7}{16}]\subset(0,1)$. In particular, $|c(x)y|\le\frac{7}{16}<1$ and $|c(-x)z|\le\frac{1}{4}<1$, and at $x=1$ we have $c(-1)=0$ and $q_1-q_3=0$. Applying the same parity chain rule to $q=PW$ and subtracting $\rho^2\Dnat(P\|U_4)$ yields~\eqref{eq:parity-decomp}.
+Notice that $c'(u)=\frac{21}{2(7+u)^2}>0$, so $c$ is strictly increasing on $[-1,1]$ with $c([-1,0])=[0,\frac{1}{4}]$ and $c([0,1])=[\frac{1}{4},\frac{7}{16}]\subset(0,1)$. In particular, $|c(x)y|\le\frac{7}{16}<1$ and $|c(-x)z|\le\frac{1}{4}<1$, and at $x=1$ we have $c(-1)=0$ and $\tilde{p}_1-\tilde{p}_3=0$. Applying the same parity chain rule to $\tilde{P}=PW$ and subtracting $\rho^2\Dnat(P\|U_4)$ yields~\eqref{eq:parity-decomp}.
 \end{IEEEproof}
 
 \begin{lemma}[Elementary rational envelope for terms (II) and (III)]\label{lem:envelope}
@@ -504,7 +504,7 @@ By induction, $2n-1\le 3^{n-1}$ for all integers $n\ge 1$ (equality holds at $n=
   = \frac{3}{2}\sum_{n=2}^{\infty}\frac{(t/3)^n}{n}
   = -\frac{3}{2}\ln\!\left(1-\frac{t}{3}\right) - \frac{t}{2}.
 \]
-Setting $A:=\frac{c-\rho}{2}\ge 0$, $B_0:=\rho-c^3>0$, and $\alpha:=\frac{A}{B_0}\ge 0$, it follows that
+Setting $A_0:=\frac{c-\rho}{2}\ge 0$, $B_0:=\rho-c^3>0$, and $\alpha:=\frac{A_0}{B_0}\ge 0$, it follows that
 \[
   \phi(y) \le B_0\, h(t),
   \qquad
@@ -567,7 +567,7 @@ Direct binomial expansion verifies the exact Bernstein identity
   &= 235298(1-x)^5 + 653072 x(1-x)^4 + 475741 x^2(1-x)^3 \nonumber\\
   &\quad + 86142 x^3(1-x)^2 + 179004 x^4(1-x) + 126184 x^5.
 \end{align}
-Every Bernstein coefficient in~\eqref{eq:bernstein-P} is a strictly positive integer; hence $P_{\mathrm{red}}(x)>0$ for every $x\in[0,1]$. Therefore $\Dnat(PW\|U_4)\le\frac{1}{16}\Dnat(P\|U_4)$ for all $P\in\Delta(\Z_4)$, proving $\sKL(U_4,W)=\sKL(U_4,W^*)=\frac{1}{16}$.
+Every coefficient in~\eqref{eq:bernstein-P} is a positive integer, and each basis polynomial $x^k(1-x)^{5-k}$ is nonnegative on $[0,1]$ (and the first and last are positive at $x=0$ and $x=1$, respectively); hence $P_{\mathrm{red}}(x)>0$ for every $x\in[0,1]$. Therefore $\Dnat(PW\|U_4)\le\frac{1}{16}\Dnat(P\|U_4)$ for all $P\in\Delta(\Z_4)$, proving $\sKL(U_4,W)=\sKL(U_4,W^*)=\frac{1}{16}$.
 \end{IEEEproof}
 
 \subsection{Exact Integer Violation of Nair's Hypercontractivity Ribbon at \texorpdfstring{$(p,q)=(\frac{5}{4},5)$}{(p,q)=(5/4,5)}}\label{subsec:nair-viol}
@@ -578,46 +578,46 @@ Consider the strictly positive integer vector
 \[
   f = (7^4,5^4,4^4,5^4) = (2401,625,256,625),
 \]
-and set $g:=Wf$. Multiplying by $56$ gives the exact integer vector
+and set $\varphi:=Wf$. Multiplying by $56$ gives the exact integer vector
 \[
-  56g = (72527, 51884, 42497, 51884),
+  56\varphi = (72527, 51884, 42497, 51884),
 \]
 while $\sum_{x=0}^3 f(x)^{5/4} = 7^5 + 2\cdot 5^5 + 4^5 = 16807 + 6250 + 1024 = 24081$. Hence
 \[
-  \|g\|_{L^5(U_4)}^5 = \frac{1}{4\cdot 56^5}\sum_{y=0}^3 (56g_y)^5,
+  \|\varphi\|_{L^5(U_4)}^5 = \frac{1}{4\cdot 56^5}\sum_{y=0}^3 (56\varphi_y)^5,
   \qquad
   \|f\|_{L^{5/4}(U_4)}^5 = \left(\frac{1}{4}\sum_{x=0}^3 f(x)^{5/4}\right)^4 = \frac{24081^4}{4^4},
 \]
-so $\|g\|_{L^5(U_4)}^5 > \|f\|_{L^{5/4}(U_4)}^5$ is equivalent to the exact integer inequality
+so $\|\varphi\|_{L^5(U_4)}^5 > \|f\|_{L^{5/4}(U_4)}^5$ is equivalent to the exact integer inequality
 \begin{align}\label{eq:exact-int}
-  64\sum_{y=0}^3 (56 g_y)^5
+  64\sum_{y=0}^3 (56 \varphi_y)^5
   &= 185{,}430{,}259{,}219{,}106{,}927{,}283{,}872{,}768 \nonumber\\
   &> 185{,}198{,}815{,}984{,}129{,}520{,}168{,}042{,}496
   = 56^5\cdot 24081^4,
 \end{align}
 with exact positive margin $231{,}443{,}234{,}977{,}407{,}115{,}830{,}272 > 0$.
 
-We convert~\eqref{eq:exact-int} directly into a violation of Nair's inequality~\eqref{eq:nair-ribbon} in four lines. Define the strictly positive rational joint distribution $Q'_{XY}\in\Delta(\Z_4\times\Z_4)$ by
+We convert~\eqref{eq:exact-int} directly into a violation of~\eqref{eq:nair-ribbon}. Define the strictly positive rational joint distribution $Q'_{XY}\in\Delta(\Z_4\times\Z_4)$ by
 \[
-  Q'_{XY}(x,y) := \frac{P_{XY}(x,y)\, f(x)\, g(y)^4}{Z},
+  Q'_{XY}(x,y) := \frac{P_{XY}(x,y)\, f(x)\, \varphi(y)^4}{Z},
   \qquad
-  Z := \sum_{x,y} P_{XY}(x,y)\, f(x)\, g(y)^4,
+  Z := \sum_{x,y} P_{XY}(x,y)\, f(x)\, \varphi(y)^4,
 \]
-where $P_{XY}(x,y)=\frac{1}{4}W(x,y)>0$ (so $Q'_{XY}\ll P_{XY}$ automatically). Since $W$ is symmetric, summing over $x$ gives $\sum_x P_{XY}(x,y)f(x)=\frac{1}{4}(Wf)(y)=\frac{1}{4}g(y)$, and hence
+where $P_{XY}(x,y)=\frac{1}{4}W(x,y)>0$ (so $Q'_{XY}\ll P_{XY}$ automatically). Since $W$ is symmetric, summing over $x$ gives $\sum_x P_{XY}(x,y)f(x)=\frac{1}{4}(Wf)(y)=\frac{1}{4}\varphi(y)$, and hence
 \[
-  Z = \frac{1}{4}\sum_{y=0}^3 g(y)^5 = \|g\|_{L^5(U_4)}^5,
+  Z = \frac{1}{4}\sum_{y=0}^3 \varphi(y)^5 = \|\varphi\|_{L^5(U_4)}^5,
   \qquad
-  Q'_Y(y) = \sum_{x=0}^3 Q'_{XY}(x,y) = \frac{\frac{1}{4}g(y)^5}{Z}.
+  Q'_Y(y) = \sum_{x=0}^3 Q'_{XY}(x,y) = \frac{\frac{1}{4}\varphi(y)^5}{Z}.
 \]
 Therefore, for every $(x,y)\in\Z_4\times\Z_4$,
 \[
   \ln\frac{Q'_{XY}(x,y)}{P_{XY}(x,y)} - \frac{4}{5}\ln\frac{Q'_Y(y)}{U_4(y)}
-  = \bigl(\ln f(x) + 4\ln g(y) - \ln Z\bigr) - \frac{4}{5}\bigl(5\ln g(y) - \ln Z\bigr)
+  = \bigl(\ln f(x) + 4\ln \varphi(y) - \ln Z\bigr) - \frac{4}{5}\bigl(5\ln \varphi(y) - \ln Z\bigr)
   = \ln f(x) - \frac{1}{5}\ln Z.
 \]
 Taking expectation under $Q'_{XY}$ yields
 \begin{equation}\label{eq:gibbs-step1}
-  \Dnat(Q'_{XY}\|P_{XY}) - \frac{4}{5}\Dnat(Q'_Y\|U_4) = \E_{Q'_X}[\ln f(X)] - \ln\|g\|_{L^5(U_4)}.
+  \Dnat(Q'_{XY}\|P_{XY}) - \frac{4}{5}\Dnat(Q'_Y\|U_4) = \E_{Q'_X}[\ln f(X)] - \ln\|\varphi\|_{L^5(U_4)}.
 \end{equation}
 Finally, define $R_X(x):=\frac{\frac{1}{4}f(x)^{5/4}}{\|f\|_{L^{5/4}(U_4)}^{5/4}}\in\Delta(\Z_4)$. By Gibbs' inequality $\Dnat(Q'_X\|R_X)\ge 0$,
 \[
@@ -627,11 +627,11 @@ Finally, define $R_X(x):=\frac{\frac{1}{4}f(x)^{5/4}}{\|f\|_{L^{5/4}(U_4)}^{5/4}
 so $\E_{Q'_X}[\ln f(X)] \le \frac{4}{5}\Dnat(Q'_X\|U_4) + \ln\|f\|_{L^{5/4}(U_4)}$. Combining this with~\eqref{eq:gibbs-step1} and~\eqref{eq:exact-int} yields
 \[
   \Dnat(Q'_{XY}\|P_{XY}) - \frac{4}{5}\Dnat(Q'_X\|U_4) - \frac{4}{5}\Dnat(Q'_Y\|U_4)
-  \le \ln\frac{\|f\|_{L^{5/4}(U_4)}}{\|g\|_{L^5(U_4)}} < 0.
+  \le \ln\frac{\|f\|_{L^{5/4}(U_4)}}{\|\varphi\|_{L^5(U_4)}} < 0.
 \]
 Dividing by $\ln 2>0$ contradicts~\eqref{eq:nair-ribbon} at $(p,q)=(\frac{5}{4},5)$, completing the proof of Theorem~\ref{thm:counterexample}.\quad\IEEEQEDclosed
 
-Table~\ref{tab:witnesses} summarizes two explicit integer witnesses of the form $f=(a^4,b^4,c^4,b^4)$ verified to $50$-digit precision.
+Table~\ref{tab:witnesses} summarizes two explicit integer witnesses of the form $f=(a^4,b^4,c^4,b^4)$, evaluated in $50$-digit arithmetic; the Gibbs lower bound is $\log_2(\|Wf\|_{L^5(U_4)}/\|f\|_{L^{5/4}(U_4)})$, the last column is the left-hand side minus the right-hand side of the violated inequality evaluated at $Q'_{XY}$, and both are truncated (rounded down) to the digits shown.
 
 \begin{table}[t]
 \centering
@@ -639,10 +639,10 @@ Table~\ref{tab:witnesses} summarizes two explicit integer witnesses of the form 
 \label{tab:witnesses}
 \begin{tabular}{@{}ccccc@{}}
 \toprule
-$(a,b,c)$ & $f=(a^4,b^4,c^4,b^4)$ & $\sum_x f(x)^{5/4}$ & Gibbs lower bound (bits) & Exact Nair violation (bits) \\
+$(a,b,c)$ & $f=(a^4,b^4,c^4,b^4)$ & $\sum_x f(x)^{5/4}$ & Gibbs lower bound (bits) & Violation at $Q'_{XY}$ (bits) \\
 \midrule
-$(7,5,4)$ & $(2401,625,256,625)$ & $24{,}081$ & $+3.603625\times 10^{-4}$ & $+3.941469\times 10^{-4}$ \\
-$(8,6,5)$ & $(4096,1296,625,1296)$ & $51{,}445$ & $+9.133001\times 10^{-4}$ & $+9.161391\times 10^{-4}$ \\
+$(7,5,4)$ & $(2401,625,256,625)$ & $24{,}081$ & $+3.603625\times 10^{-4}$ & $+3.941468\times 10^{-4}$ \\
+$(8,6,5)$ & $(4096,1296,625,1296)$ & $51{,}445$ & $+9.133001\times 10^{-4}$ & $+9.161390\times 10^{-4}$ \\
 \bottomrule
 \end{tabular}
 \end{table}

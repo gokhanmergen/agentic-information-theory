@@ -67,8 +67,8 @@ $X, Z$ on $\Z/2\Z$ with $H(Z) = h_2(\alpha)$, the function
 $u \mapsto h_2\bigl(h_2^{-1}(u) \star \alpha\bigr)$ is convex on $[0, 1]$,
 where $h_2(p) := -p\log_2 p - (1-p)\log_2(1-p)$ is the binary entropy function
 and $p \star q := p(1-q) + (1-p)q$ denotes binary convolution. By the chain
-rule and data processing, convexity of this single-letter trade-off immediately
-tensorizes to the sharp $n$-letter inequality
+rule, monotonicity, and Jensen's inequality, convexity of this single-letter
+trade-off tensorizes to the sharp $n$-letter inequality
 \begin{equation}\label{eq:mgl-nletter}
 \frac{1}{n} H(X^n \oplus Z^n)
 \;\ge\;
@@ -76,44 +76,59 @@ h_2\!\left(h_2^{-1}\!\left(\frac{1}{n} H(X^n)\right) \star \alpha\right)
 \end{equation}
 for arbitrary $X^n$ independent of i.i.d.\ noise $Z^n \sim \mathrm{Bern}(\alpha)^{\otimes n}$.
 MGL serves as the canonical discrete counterpart of Shannon's Entropy Power
-Inequality (EPI) and is a workhorse of multiuser information theory, appearing
-in degraded broadcast channels, Wyner--Ziv source coding, wiretap channels, and
-cryptographic masking~\cite{WynerZiv73,NairElGamal09,Beguinot23}.
+Inequality (EPI); it was introduced to prove the converse for the binary
+symmetric broadcast channel~\cite{WynerZiv73} and continues to find new uses,
+for instance in the leakage analysis of masked cryptographic
+implementations~\cite{Beguinot23}.
 
-Extending MGL beyond $\Z/2\Z$ has been a long-standing problem. Shortly after
-Wyner and Ziv's paper, Witsenhausen~\cite{Witsenhausen74} showed that for
-general non-binary discrete channels, the fixed-channel minimum output-entropy
-curve $u \mapsto \inf_{H(X) \ge u} H(Y)$ can fail to be convex (cf.~\cite{JogAnantharam14}),
-ruling out a naive fixed-channel generalization. Chayat and Shamai~\cite{ChayatShamai89}
-extended MGL convexity to all binary-input memoryless symmetric channels.
-Subsequent work on entropy inequalities for sums in prime cyclic groups was
-developed by Madiman, Wang, and Woo~\cite{MadimanWangWoo21}, while in the
-context of $q$-ary polar coding Goldin and Burshtein~\cite{GoldinBurshtein18}
-reported numerical evidence of non-convexity on $\Z/3\Z$. For
-higher-order groups, Jog and Anantharam~\cite{JogAnantharam14} introduced the
-intrinsic two-variable extremal function for a finite abelian group $G$:
+Extending MGL beyond $\Z/2\Z$ has been a long-standing problem. For a fixed
+non-binary discrete channel, the minimum output entropy as a function of the
+input entropy can fail to be convex, so a naive fixed-channel generalization is
+not available; Witsenhausen~\cite{Witsenhausen74} instead worked with its lower
+convex envelope (see the summary in~\cite[Sec.~1]{JogAnantharam12}). Chayat and
+Shamai~\cite{ChayatShamai89} extended MGL convexity to all binary-input
+memoryless symmetric channels, and Madiman, Wang, and Woo~\cite{MadimanWangWoo21}
+developed entropy inequalities for sums in prime cyclic groups. Jog and
+Anantharam~\cite{JogAnantharam12,JogAnantharam14} introduced the intrinsic
+two-variable extremal function of a finite abelian group $G$, in which neither
+summand is fixed. We use it in two forms:
 \begin{equation}\label{eq:fq-def}
 f_G(u, v) \;:=\; \inf \bigl\{\, H(X + Y) \;\big|\;
   X, Y \text{ independent on } G,\; H(X) \ge u,\; H(Y) \ge v \,\bigr\},
 \end{equation}
-together with its equality-constrained variant
+and the equality-constrained function of~\cite[eq.~(3)]{JogAnantharam12},
 \begin{equation}\label{eq:fq-tilde-def}
 \tilde{f}_G(u, v) \;:=\; \min \bigl\{\, H(X + Y) \;\big|\;
   X, Y \text{ independent on } G,\; H(X) = u,\; H(Y) = v \,\bigr\},
 \end{equation}
-where all entropies are measured in bits (base $2$). We write
-$f_q := f_{\Z/q\Z}$ and $\tilde{f}_q := \tilde{f}_{\Z/q\Z}$. Jog and
-Anantharam~\cite{JogAnantharam14} explicitly determined $\tilde{f}_G(u, v)$
-(which agrees with $f_G(u, v)$ there by coordinatewise monotonicity) for every
-finite abelian group $G$ of order $2^n$---characterizing the extremal
-distributions via nested subgroup mixtures---and proved that
-$u \mapsto \tilde{f}_G(u, v)$ is convex on $[0, n]$ for every fixed
-$v \in [0, n]$, showing in~\cite[Sec.~VI]{JogAnantharam14} that convexity of
-this single-letter function \emph{implies} an $n$-letter tensorized MGL and
-discrete EPI on $G^n$ (without claiming the converse). They further conjectured
-that for every finite abelian group $G$, $u \mapsto \tilde{f}_G(u, v)$ is
-convex in $u$ for every fixed $v$ (and symmetrically in $v$ for fixed $u$),
-covering in particular every cyclic group $\Z/q\Z$ ($q \ge 2$).
+where all entropies are measured in bits (base $2$); the base of the logarithm
+is immaterial for convexity. We write $f_q := f_{\Z/q\Z}$ and
+$\tilde{f}_q := \tilde{f}_{\Z/q\Z}$. In~\cite[p.~3]{JogAnantharam12}, Jog and
+Anantharam stated the following conjecture for $\tilde{f}_G$ (their $f_G$ is our $\tilde{f}_G$):
+\emph{``Conjecture~1 (Generalized MGL). If $G$ is a finite abelian group, then
+$f_G(x, y)$ is convex in $x$ for a fixed $y$, and by symmetry convex in $y$ for
+a fixed $x$,''} reported that simulations for $\Z_3$ and $\Z_5$ appeared to
+support it, and proved it for every abelian group of order $2^n$ by determining
+$\tilde{f}_G$ explicitly; the journal version~\cite{JogAnantharam14} contains
+the proof for groups of order $2^n$. They also showed~\cite[Sec.~6,
+Claims~6.1 and~6.2]{JogAnantharam12} that convexity in the first argument yields
+scalar and $k$-letter MGL-type bounds on $G$, which is the main operational
+motivation for the conjecture. Conjecture~1 covers in particular every cyclic
+group $\Z/q\Z$ ($q \ge 2$).
+
+The ternary case had already been probed numerically from a different angle.
+Studying the polarization of ternary polar codes, Goldin and
+Burshtein~\cite{GoldinBurshtein15} considered (with entropies in base $3$) the
+function $g(G_1, G_2) = 1 - \tilde{f}_3\bigl((1 - G_1)\log_2 3, (1 - G_2)\log_2 3\bigr)/\log_2 3$,
+whose concavity in $G_1$ is equivalent to convexity of $\tilde{f}_3$ in its first
+argument. Their numerical second-derivative estimates (Fig.~3 and Property~1
+of~\cite{GoldinBurshtein15}) indicate that $g$ is concave in $G_1$ \emph{except}
+for small $G_1, G_2$, that is, that convexity of $\tilde{f}_3$ fails close to the
+uniform distribution. A machine-checked (not peer-reviewed) proof that $f_3$ and $\tilde{f}_3$ are
+not convex has recently been deposited by MacEachern~\cite{MacEachern26}; we
+discuss it in Section~\ref{sec:discussion}. The present paper is independent of
+that work and concerns a different mechanism, present in every group whose
+order has two incomparable divisors that are close in ratio.
 
 \subsection{Main results}
 
@@ -149,7 +164,7 @@ is convex on $[0, \log_2 6]$.
 \end{theorem}
 
 The proof of Theorem~\ref{thm:z6} is completely elementary and self-contained:
-it uses zero computer assistance, relying only on one-variable calculus,
+it requires no computer assistance, relying only on one-variable calculus,
 Jensen's inequality, and explicit rational bounds on $\ln 2$, $\ln(3/2)$, and
 $\log_2 3$.
 
@@ -179,8 +194,19 @@ Then both $f_G$ and $\tilde{f}_G$ satisfy the exact second-order limit
 \end{equation}
 \end{theorem}
 
+For $d = |G|$ the threshold $\log_2 d$ is the maximal entropy, and
+Theorem~\ref{thm:general} describes $f_G$ near the uniform distribution. In
+this special case with $G = \Z/3\Z$, the constant $c(3) = \ln 2$ agrees with the
+near-uniform second-order expansion obtained by Goldin and
+Burshtein~\cite[Lemma~5]{GoldinBurshtein15} (in their normalization,
+$g(G_1, G_2) \approx (\ln 3)\, G_1 G_2$ for small $G_1, G_2$). The new content of
+Theorem~\ref{thm:general} is that the limit exists, is rigorous, and holds at
+\emph{every} subgroup threshold $d \mid |G|$, uniformly in the isomorphism type of
+the subgroup; the thresholds with $d < |G|$ are what drive
+Corollary~\ref{cor:composite}.
+
 \begin{corollary}[Infinite family of non-convex finite abelian and cyclic groups]\label{cor:composite}
-Let $G$ be a finite abelian group whose order $|G| \ge 6$ admits two divisors
+Let $G$ be a finite abelian group whose order admits two divisors
 $d_1, d_2 \mid |G|$ with $2 \le d_1 < d_2$ satisfying
 \begin{equation}\label{eq:ratio-cond}
 \frac{d_2}{d_1} \;<\; \begin{cases}
@@ -214,7 +240,7 @@ Why does convexity hold for every abelian group of order $2^n$ yet fail on
 $\Z/6\Z$? On an abelian $2$-group, all subgroups have orders $1, 2, 4, \dots, 2^n$,
 and for any $k < \ell$ there exists a nested pair $H_{2^k} \subset H_{2^\ell}$;
 the extremal distributions interpolate smoothly between nested subgroups without
-competition~\cite{JogAnantharam14}. On $\Z/6\Z$, by contrast, the two proper
+competition~\cite{JogAnantharam12}. On $\Z/6\Z$, by contrast, the two proper
 nontrivial subgroups $H_2 = \{0, 3\} \cong \Z/2\Z$ and
 $H_3 = \{0, 2, 4\} \cong \Z/3\Z$ are \emph{incomparable}. For any fixed
 $v \in (1, \log_2 3)$:
@@ -265,8 +291,8 @@ Theorem~\ref{thm:general} and Corollary~\ref{cor:composite} for arbitrary
 finite abelian groups (with cyclic groups $\Z/q\Z$ as the primary case).
 Section~\ref{sec:numerics} reports illustrative numerical profiles
 (Fig.~\ref{fig:z6-profile}, Table~\ref{tab:composite}), and
-Section~\ref{sec:discussion} discusses independent contemporaneous work on
-$\Z/3\Z$ and the surviving odd-prime-power frontier ($p \ge 5$).
+Section~\ref{sec:discussion} discusses the ternary case and the groups for
+which the question remains open.
 
 \section{Preliminaries and Subgroup Endpoint Bounds}\label{sec:prelim}
 
@@ -322,7 +348,7 @@ $\varepsilon$, $\lambda$ & distance below a threshold $\log_2 d$, and the secant
 \end{table}
 
 \begin{proposition}[Subgroup endpoint bounds and secant line]\label{prop:endpoints}
-Let $G$ be a finite abelian group of order $|G| \ge 6$, and let
+Let $G$ be a finite abelian group, and let
 $d_1, d_2 \mid |G|$ be divisors with $2 \le d_1 < d_2$. For any
 $v \in (\log_2 d_1, \log_2 d_2)$:
 \begin{enumerate}
@@ -388,9 +414,11 @@ In this section we prove Theorem~\ref{thm:z6} completely from scratch. We first
 record three elementary rational inequalities verified by hand:
 \begin{itemize}
 \item From $\ln 2 = 2\operatorname{artanh}(\tfrac{1}{3}) = 2\sum_{k=0}^{\infty} \frac{1}{(2k+1)3^{2k+1}}$,
-  truncating after $k = 1$ (with the $k = 2$ term included in the lower bound
-  $\frac{842}{1215}$, and bounding the remaining geometric tail $k \ge 2$ by
-  $\frac{9}{8}$ times the $k = 2$ term) gives
+  keeping the terms $k = 0, 1, 2$ gives the lower bound $\frac{842}{1215}$;
+  since consecutive terms decrease by a factor smaller than $\frac{1}{9}$, the
+  tail $\sum_{k \ge 2}$ is at most $\frac{9}{8}$ times the $k = 2$ term, which
+  together with the terms $k = 0, 1$ gives the upper bound $\frac{1123}{1620}$.
+  Hence
   \begin{equation}\label{eq:ln2-bounds}
   \frac{842}{1215} \;<\; \ln 2 \;<\; \frac{1123}{1620} \;<\; \frac{7}{10},
   \qquad\text{in particular } 0.693 < \ln 2 < 0.7.
@@ -773,9 +801,10 @@ Combining~\eqref{eq:z6-secant} and~\eqref{eq:thm1-mid} yields~\eqref{eq:thm1-vio
 Numerically, at $\varepsilon = \frac{1}{100}$ we have
 $\log_2 3 - \frac{9}{8\ln 2}\varepsilon^2 \approx 1.58480020$ versus the secant
 bound $\log_2 3 - \frac{\varepsilon^2}{\log_2 3 - 1} \approx 1.58479155$, a
-certified margin of $+8.6479 \times 10^{-6}$ bits (while numerical optimization
-places $f_6(v, v) \approx 1.58488978$, a true margin of
-$+9.8233 \times 10^{-5}$ bits).
+certified margin of more than $8.647 \times 10^{-6}$ bits. Local numerical
+optimization finds feasible pairs with $H(X+Y) \approx 1.58488978$, so the
+actual margin is at most about $9.82 \times 10^{-5}$ bits (local optimization
+only gives upper estimates of $f_6$).
 
 \begin{remark}[Machine-checked formalization of Theorem~\ref{thm:z6}]\label{rem:lean}
 As an independent check on all finite-$\varepsilon$ rational enclosures and
@@ -1207,8 +1236,9 @@ together with their theoretical status under Theorem~\ref{thm:z6} and
 Corollary~\ref{cor:composite}. Notably, even on $\Z/14\Z$---where the only
 nontrivial divisors are $d_1 = 2$ and $d_2 = 7$, with $d_2/d_1 = 3.5 > e$
 falling outside Corollary~\ref{cor:composite}'s $\varepsilon \to 0^+$
-regime---a smaller midpoint violation ($+0.00295$ bits at $v = 2.15$) still
-persists, suggesting that non-convexity may hold for \emph{every} cyclic group
+regime---numerical optimization still finds a smaller midpoint excess over the secant
+($+0.00295$ bits at $v = 2.15$; an upper estimate, since local optimization
+only bounds $f_{14}$ from above), suggesting that non-convexity may hold for \emph{every} cyclic group
 whose order has at least two distinct prime factors.
 
 \begin{table}[t]
@@ -1216,7 +1246,8 @@ whose order has at least two distinct prime factors.
 \caption{Non-convexity on composite cyclic groups $\Z/q\Z$ at the midpoint
 $u = \frac{1}{2}(\log_2 d_1 + \log_2 d_2)$ between incomparable subgroups
 $H_{d_1}$ and $H_{d_2}$. Numerical values are SLSQP upper-bound estimates;
-the final column indicates rigorous proof status.}
+the final column indicates which result proves that convexity fails for the
+group (near $v = \log_2 d_2$, not at the tabulated $v$).}
 \label{tab:composite}
 \small
 \setlength{\tabcolsep}{4.5pt}
@@ -1235,43 +1266,44 @@ $\Z/15\Z$ & $(H_3, H_5)$ & $1.67 < e$        & $1.9534$ & $2.05$ & $2.259068$ & 
 
 \section{Discussion and Open Frontier}\label{sec:discussion}
 
-Our results, together with independent contemporaneous work on $\Z/3\Z$, clarify
-the landscape of the generalized Mrs.\ Gerber's Lemma conjecture on finite
-abelian groups:
+We summarize the status of Conjecture~1 of~\cite{JogAnantharam12} in light of
+the results above and of recent work on $\Z/3\Z$.
 \begin{enumerate}
 \item \textbf{Composite abelian and cyclic groups:} Whenever a finite abelian
   group $G$ has divisors $2 \le d_1 < d_2$ of $|G|$ satisfying
   \eqref{eq:ratio-cond}, convexity of $u \mapsto f_G(u, v)$ and
-  $u \mapsto \tilde{f}_G(u, v)$ provably fails (Theorem~\ref{thm:z6} and
-  Corollary~\ref{cor:composite}), and numerical evidence on $\Z/14\Z$ suggests
-  that non-convexity may hold for \emph{every} non-prime-power order (i.e.,
-  every $|G|$ with at least two distinct prime factors). Operationally, since
-  Jog and Anantharam~\cite[Sec.~VI]{JogAnantharam14} derive their $n$-letter
-  tensorized MGL from convexity of the single-letter curve (without claiming
-  the converse), the failure of convexity removes that direct tensorization
-  route for composite groups; obtaining general $n$-letter bounds instead
-  requires passing to the lower convex envelope (cf.\
-  Witsenhausen~\cite{Witsenhausen74} for fixed non-binary channels).
-\item \textbf{Prime-power cyclic groups $\Z/p^k\Z$ and contemporaneous
-  $\Z/3\Z$ results:} When $q = p^k$ is a prime power, the subgroup lattice of
-  $\Z/p^k\Z$ is \emph{totally ordered}
+  $u \mapsto \tilde{f}_G(u, v)$ fails (Theorem~\ref{thm:z6} and
+  Corollary~\ref{cor:composite}). The numerical evidence on $\Z/14\Z$ suggests
+  that non-convexity may hold for \emph{every} order with at least two distinct
+  prime factors. Operationally, Jog and
+  Anantharam~\cite[Sec.~6]{JogAnantharam12} derive their scalar and $k$-letter
+  MGL-type bounds from convexity of the single-letter function (without claiming
+  the converse); for the groups covered here that route is unavailable, and
+  bounds of this type must instead be based on the lower convex envelope in the
+  first argument, in the spirit of Witsenhausen~\cite{Witsenhausen74} for fixed
+  channels.
+\item \textbf{Prime-power groups and the ternary case:} When $q = p^k$ is a
+  prime power, the subgroup lattice of $\Z/p^k\Z$ is \emph{totally ordered}
   ($\{0\} \subset H_p \subset H_{p^2} \subset \dots \subset H_{p^k}$), so the
   competing-subgroup obstruction of Theorem~\ref{thm:z6} and
-  Corollary~\ref{cor:composite} disappears completely. For $p = 2$, convexity
-  holds for all $k \ge 1$ (and all abelian $2$-groups) by Jog and
-  Anantharam~\cite{JogAnantharam14}. Crucially, however, the absence of
-  incomparable subgroups is \emph{not} sufficient for convexity on odd prime
-  powers: following earlier numerical evidence of non-convexity on $\Z/3\Z$ by
-  Goldin and Burshtein~\cite{GoldinBurshtein18}, independent contemporaneous
-  work by MacEachern~\cite{MacEachern26} rigorously disproved convexity of both
-  $f_3$ and $\tilde{f}_3$ on the prime cyclic group $\Z/3\Z$ via a separate
-  mechanism contrasting a far-endpoint witness against a near-uniform
-  entropy-deficit bound at $v = \log_2 3 - \frac{1}{3}$.
-\item \textbf{Surviving open frontier:} Together, the composite-group
-  obstruction established here and the ternary counterexample
-  of~\cite{MacEachern26} narrow the surviving open frontier for cyclic groups
-  to odd prime powers $\Z/p^k\Z$ with $p \ge 5$---beginning with $\Z/5\Z$---as
-  well as composite orders outside~\eqref{eq:ratio-cond} such as $\Z/14\Z$.
+  Corollary~\ref{cor:composite} is absent. For $p = 2$, convexity holds for all
+  $k \ge 1$ (and all abelian $2$-groups)~\cite{JogAnantharam12,JogAnantharam14}.
+  The absence of incomparable subgroups is nevertheless \emph{not} sufficient
+  for convexity: the numerical observations of Goldin and
+  Burshtein~\cite{GoldinBurshtein15} already pointed to a failure of convexity of
+  $\tilde{f}_3$ near the uniform distribution, and MacEachern's archive~\cite{MacEachern26} reports a machine-checked
+  (not peer-reviewed) proof that $f_3$ and $\tilde{f}_3$ are not
+  convex, by comparing the endpoint pair $X, Y \sim (\frac{2}{3}, \frac{1}{6},
+  \frac{1}{6})$ at $v = \log_2 3 - \frac{1}{3}$ with a near-uniform lower bound on
+  the sum entropy. That argument does not rely on the subgroup competition
+  exploited here.
+\item \textbf{Open cases:} Convexity remains open for the prime cyclic groups
+  $\Z/p\Z$ with $p \ge 5$ (beginning with $\Z/5\Z$), for the odd prime powers
+  $\Z/p^k\Z$ with $k \ge 2$ (including $\Z/9\Z$) and the other abelian $p$-groups
+  with $p$ odd, and for composite orders outside~\eqref{eq:ratio-cond} such as
+  $14$. A natural question is whether a near-uniform analysis in the spirit of
+  Theorem~\ref{thm:general}, applied at a single subgroup threshold rather than
+  between two competing ones, settles the prime case in general.
 \end{enumerate}
 
 \section*{Acknowledgment}

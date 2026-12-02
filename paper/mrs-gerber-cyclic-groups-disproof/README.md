@@ -1,6 +1,6 @@
 # Disproof of the Generalized Mrs. Gerber's Lemma Conjecture for Composite Cyclic and Finite Abelian Groups
 
-**Plain-language summary:** Mrs. Gerber's Lemma gives a sharp lower bound on the entropy of the sum of two independent binary random variables via a convex function. Jog and Anantharam (2014) conjectured that the analogous function remains convex for arbitrary finite cyclic groups. This paper disproves the conjecture elementarily on $\mathbb{Z}/6\mathbb{Z}$ via competing subgroup obstructions (with an independent Lean 4 formalization) and establishes an exact second-order subgroup-threshold asymptotic proving non-convexity across an infinite positive-density family of composite cyclic and finite abelian groups. All proofs passed independent review; direct verification of the published 2014 IEEE T-IT PDF and human sign-off remain before submission (see `REVIEW.md`).
+**Plain-language summary:** Mrs. Gerber's Lemma gives a sharp lower bound on the entropy of a sum of two independent binary random variables through a convex function. In a 2012 preprint, Jog and Anantharam conjectured that the analogous minimum sum-entropy function is convex for every finite abelian group, and they proved this for groups of order 2^n. This paper gives an elementary proof that the conjecture fails on the integers mod 6, where two incomparable subgroups (of orders 2 and 3) compete. A Lean 4 formalization double-checks the proof. The paper also gives an exact second-order law for the minimum sum entropy just below every subgroup entropy threshold, which shows that convexity fails for an infinite family of composite cyclic and finite abelian groups. Independent work on the integers mod 3 (2015 numerics, and a 2026 machine-checked archive) is credited. An independent referee pass found no errors. Human author sign-off remains before submission (see `REVIEW.md`).
 
 ## Overview
 
@@ -25,4 +25,4 @@ From `paper/mrs-gerber-cyclic-groups-disproof/`:
 
 ## Editorial Status
 
-See `REVIEW.md` for the current editorial status (`major-update`), verification summary, and remaining pre-submission requirements.
+See `REVIEW.md` for the current editorial status (`t-it-ready`, pending human sign-off), verification summary, and remaining pre-submission requirements.
