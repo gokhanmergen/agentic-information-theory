@@ -1,4 +1,3 @@
-import InfoTheory.Bridge.Coding
 import InfoTheory.Bridge.ContinuityAndShearer
 import InfoTheory.Solutions.IntrinsicVsSecretKeyGap
 
@@ -103,14 +102,6 @@ theorem tvDistance_condIndepDist_le (P Q : ProbDist (X × Y × Z))
   rw [hsum, hsum]
   have hbound := Finset.sum_le_sum (fun z (_ : z ∈ Finset.univ) => hslice z)
   rw [← Finset.mul_sum] at hbound
-  linarith
-
-/-- Pinsker's inequality for the distance from the law to its conditional product. -/
-theorem tvDistance_le_sqrt_condMutualInfo (P : ProbDist (X × Y × Z)) :
-    tvDistance P (condIndepDist P) ≤ Real.sqrt (Real.log 2 * condMutualInfo P / 2) := by
-  apply Real.le_sqrt_of_sq_le
-  have h := pinsker_inequality P (condIndepDist P) (absCont_condIndepDist P)
-  rw [← condMutualInfo_eq_klDivergence] at h
   linarith
 
 end InfoTheory.Solutions.SecretKeyCapacityPublicDiscussion

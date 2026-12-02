@@ -73,13 +73,6 @@ theorem auxOrder_tv_le (P Q : ProbDist (U × (X × Y) × Z)) :
   tvDistance_map_le _ _ _
 
 
-private theorem probDist_ext_pmf {A : Type*} [Fintype A] {P Q : ProbDist A}
-    (h : ∀ a, P.pmf a = Q.pmf a) : P = Q := by
-  cases P
-  cases Q
-  congr
-  exact funext h
-
 private theorem map_pmf_equiv_apply {A B : Type*} [Fintype A] [Fintype B]
     (P : ProbDist A) (e : A ≃ B) (a : A) :
     (P.map e).pmf (e a) = P.pmf a := by
@@ -110,7 +103,7 @@ private theorem combineSide_pmf (P : ProbDist (U × (X × Y) × Z))
 private theorem condIndepDist_map_first_third (P : ProbDist (U × (X × Y) × Z)) :
     (condIndepDist P).map (fun t => (t.1, t.2.2)) = P.map (fun t => (t.1, t.2.2)) := by
   classical
-  refine probDist_ext_pmf fun uz => ?_
+  refine InfoTheory.Known.Operational.probDist_eq_of_pmf fun uz => ?_
   obtain ⟨u, z⟩ := uz
   rw [ivsk_map_xz, ivsk_map_xz]
   let m := ∑ a : U, ∑ b : X × Y, P.pmf (a, b, z)
@@ -140,7 +133,7 @@ theorem degrade_markov_third_eq (Q : ProbDist ((X × Y × Z) × U))
     (W : DMC (Z × U) J) :
     (degrade (combineSide (auxOrder Q)) W).map (fun t => t.2.2) =
       (degrade (combineSide (condIndepDist (auxOrder Q))) W).map (fun t => t.2.2) := by
-  refine probDist_ext_pmf fun j => ?_
+  refine InfoTheory.Known.Operational.probDist_eq_of_pmf fun j => ?_
   rw [degrade_third, degrade_third, combineSide_third, combineSide_third,
     condIndepDist_map_first_third]
 

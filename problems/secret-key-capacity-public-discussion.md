@@ -1,14 +1,16 @@
 ---
 id: secret-key-capacity-public-discussion
 title: Single-Letter Characterization of Secret Key Capacity with Unlimited Public Discussion
-summary: Alice and Bob observe correlated random data that an eavesdropper partly sees, and may talk freely over a public channel. How fast can they generate a shared secret key? No general computable formula is known. A counterexample to the entropy-penalty equality is recorded as an unverified mathematical claim.
-status: attempted
+summary: Alice and Bob observe correlated random data that an eavesdropper partly sees, and may talk freely over a public channel. How fast can they generate a shared secret key? Lean verifies a counterexample to the Gohari–Anantharam entropy-penalty equality. The general single-letter characterization remains open.
+status: partially-solved
 category: security-privacy
 posed_by: Ueli M. Maurer; Rudolf Ahlswede and Imre Csiszár
 posed_year: 1993
 tags: [information-theoretic-security, secret-key-agreement, public-discussion, single-letterization]
 lean_module: InfoTheory.Problems.SecretKeyCapacityPublicDiscussion
 lean_file: lean/InfoTheory/Problems/SecretKeyCapacityPublicDiscussion.lean
+formal_status: disproved
+formal_status_note: "Lean verified the frozen entropy-penalty equality is false. The Pauwels–Gisin–Renner source has zero key rate and a bound of at least 1/(58320 ln 2) bits. The general capacity characterization remains open."
 ---
 
 ## Statement
@@ -40,7 +42,7 @@ Despite more than thirty years of intensive work, no single-letter characterizat
   - **Intrinsic information** (Maurer–Wolf 1999): $S(X; Y \mathbin{\|} Z) \le I(X; Y \downarrow Z) := \inf_{P_{\bar{Z}|Z}} I(X; Y \mid \bar{Z})$, shown strictly loose in general by Renner and Wolf (2003).
   - **Reduced intrinsic information** (Renner–Wolf 2003): $S(X; Y \mathbin{\|} Z) \le I(X; Y \downarrow\downarrow Z) := \inf_{P_{U|XYZ}} [I(X; Y \downarrow ZU) + H(U)]$, classical analogue of squashed entanglement.
   - **Gohari–Anantharam upper bound** (2010): $S(X; Y \mathbin{\|} Z) \le \inf_{P_{U|XYZ}} [I(X; Y \downarrow ZU) + I(U; X, Y \mid Z)]$, which sharpens $I(X;Y\downarrow\downarrow Z)$.
-  - **Counterexample to the entropy-penalty equality (unverified local disproof claim).** The bound displayed here equals $\inf_J[I(X;Y\mid J)+I(XY;J\mid Z)]$ by conditional data processing. Ribeiro’s Theorem 4.19 gives that this quantity is zero exactly when intrinsic information is zero on finite alphabets. The Pauwels–Gisin–Renner source therefore has zero key rate and a strictly positive bound. The companion entry has a kernel-checked proof of zero rate and positive intrinsic information. The attempt gives a positive gap of at least $2^{-40}$ bits for the exact expression here. [Ribeiro thesis](https://jmlribeiro.github.io/msc-thesis-eth.pdf), [Pauwels–Gisin–Renner](https://arxiv.org/html/2607.25838v2), [attempt](https://github.com/gokhanmergen/information-theory-problems/blob/main/attempts/secret-key-capacity-public-discussion/2026-12-02-codex-open-quantum.md).
+  - **Counterexample to the entropy-penalty equality.** Lean verifies that on the Pauwels–Gisin–Renner source the operational key rate is zero and the displayed entropy-penalty bound is at least $1/(58320\ln 2)$ bits. The lower bound is uniform over the sizes of both auxiliaries. Ribeiro’s Theorem 4.19 gives the qualitative route using the equivalent one-auxiliary expression $\inf_J[I(X;Y\mid J)+I(XY;J\mid Z)]$. [Lean disproof](https://github.com/gokhanmergen/information-theory-problems/blob/main/lean/InfoTheory/Solutions/SecretKeyCapacityPublicDiscussion.lean), [Ribeiro thesis](https://jmlribeiro.github.io/msc-thesis-eth.pdf#page=83), [Pauwels–Gisin–Renner](https://arxiv.org/html/2607.25838v2).
   - **Stronger bound.** Gohari–Anantharam also give an upper bound with the one-way secret-key rate $S_{\to}(XY;J\|Z)$ in place of $I(XY;J\mid Z)$. The one-way penalty vanishes when $Z$ dominates $J$ in the less-noisy order. This distinction accounts for the comparison in the Pauwels–Gisin–Renner outlook. The general single-letter characterization remains open.
 
 ## References

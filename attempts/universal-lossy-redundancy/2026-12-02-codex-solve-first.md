@@ -163,7 +163,7 @@ For $n\ge2$, divide the two-sided bound by $\log_2 n$. Given $\varepsilon>0$, ch
 
 ## Verification
 
-I checked the mathematical proof for the binary and nonbinary cases, both binary distance parities, repeated centers, nonintegral $nD$, unused messages and the infimum over all codes. The binary converse needs linear center-letter counts only on a nonempty slab. The dimension-zero lattice case constructs exactly one joint type. The achievability selects one deterministic code before the choice of $P$.
+I checked the mathematical proof for the binary and nonbinary cases, both binary distance parities, repeated centers, nonintegral $nD$, unused messages and the infimum over all codes. The binary converse needs linear center-letter counts only on a nonempty slab. The dimension-zero lattice case constructs exactly one joint type. The achievability selects one deterministic code before the choice of $P$. A second Codex agent checked the uniform covering probability, simultaneous book selection, entropy-slab count, and final infimum against the frozen model and found no gap in those steps.
 
 ### Lean formalization plan
 
