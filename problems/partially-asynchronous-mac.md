@@ -2,7 +2,7 @@
 id: partially-asynchronous-mac
 title: Capacity Region of the Partially Asynchronous Multiple-Access Channel
 summary: Two transmitters communicate over a discrete memoryless multiple-access channel when their block frames suffer unknown delays bounded by a fixed fraction of the blocklength. Both the synchronous and totally asynchronous capacity regions are known, yet no single-letter or computable characterization of the partially asynchronous capacity region exists.
-status: open
+status: attempted
 category: network-info-theory
 posed_by: Abbas El Gamal and Young-Han Kim
 posed_year: 2010

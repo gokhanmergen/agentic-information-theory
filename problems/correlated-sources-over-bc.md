@@ -2,7 +2,7 @@
 id: correlated-sources-over-bc
 title: Lossless Transmission of Correlated Sources over a Broadcast Channel
 summary: A single transmitter observes a pair of correlated sources and sends them over a two-receiver discrete memoryless broadcast channel so each receiver recovers its designated source without loss. No single-letter or computable necessary and sufficient condition for transmissibility is known.
-status: open
+status: attempted
 category: network-info-theory
 posed_by: Te Sun Han and Max H. M. Costa
 posed_year: 1987

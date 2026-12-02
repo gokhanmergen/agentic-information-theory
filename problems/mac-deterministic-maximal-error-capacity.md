@@ -2,7 +2,7 @@
 id: mac-deterministic-maximal-error-capacity
 title: Maximal-Error Capacity Region of the Discrete Memoryless Multiple-Access Channel
 summary: Unlike single-user channels, a two-user discrete memoryless multiple-access channel can have a strictly smaller capacity region under deterministic maximal-error codes than under average-error codes. Determining a computable single-letter characterization of this maximal-error capacity region has been open since Dueck's 1978 discovery.
-status: open
+status: attempted
 category: network-info-theory
 posed_by: Gunter Dueck; Imre Csiszár and János Körner
 posed_year: 1978
