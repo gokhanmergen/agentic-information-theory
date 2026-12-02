@@ -3,10 +3,10 @@ paper: chong-motani-relay-suboptimality
 editorial_status: major-update
 target_venue: "IEEE Trans. Inf. Theory (Correspondence)"
 category: network-info-theory
-review_rounds: 1
+review_rounds: 2
 last_reviewed: 2026-12-02
-verdict_summary: "Pass 1 draft: every stated result maps to a kernel-checked Lean theorem (CM > Theorem 7 on channel K, C(K) <= R_CM(K) < cut-set gap, and C > R_CM on the lifted masked erasure channel for all eps in [4/5,1)); framed as non-tightness of an achievable rate, not a disproof. Blocked on a fresh-context Pass-2 referee and on reading Chong-Motani 2011 itself."
-next_steps: "(1) Fresh-context Pass-2 adversarial referee. (2) Obtain Chong-Motani 2011 (IEEE TIT 57(3)) and check the rate transcription, its own theorem numbering and Remark 6 wording; the draft cites the EGN ITW 2021 restatement. (3) Human decision on how to credit the external Lean contribution that introduced channel K. (4) Human verification of all proofs and final author list."
+verdict_summary: "After the Pass-2 fresh-context referee, the mathematics checks out line by line, and every stated result matches a kernel-checked Lean theorem; Lemma 3 was weakened to the min-identity that Lean actually proves. Framing as non-tightness of an achievable rate is correct. Correspondence-length contribution: the first DM separation R_7 < R_CM (settling the Chong-Motani-Garg conjecture), C(K) <= R_CM(K), and C > R_CM on a lifted relay-without-delay channel. Still blocked on reading Chong-Motani 2011 in the primary source; its Lemma 2 and Remark 6 citations are currently taken via El Gamal-Gohari-Nair."
+next_steps: "(1) BLOCKING: obtain Chong-Motani 2011 (IEEE TIT 57(3):1249-1266) and Chong-Motani-Garg 2007, and confirm Lemma 2, Remark 6 and the conjecture wording cited via EGN ITW 2021; adjust the citations if needed. (2) Add pages to the EGN ITW 2021 BibTeX entry. (3) human_signoff_required: decide the final credit form for the external Lean contribution [Takahashi26] (a merged GitHub pull request written with AI assistance). (4) human_signoff_required: independent human verification of all proofs and the final author list. Once (1) is done with no changes to the stated results, the paper can move to t-it-ready."
 tags: [relay-channel, chong-motani, decode-forward, compress-forward, relay-without-delay, shannon-strategy, cutset-bound, formal-verification]
 ---
 
@@ -14,7 +14,7 @@ tags: [relay-channel, chong-motani, decode-forward, compress-forward, relay-with
 
 ## Editorial Verdict
 
-- **Status:** `major-update` (Pass 1 only; awaits the fresh-context Pass-2 referee and a primary-source check of CM11).
+- **Status:** `major-update` (after Pass 2). The only remaining blocker is the primary-source check of CM11 (and CMG07); see Pass 2 below.
 - **Target venue:** IEEE Trans. Inf. Theory (Correspondence).
 - **Standalone compliance:** grep of `main.tex` and `references.bib` for catalog, Lean-path, repo-process and agent terms gives 0 hits. The only hit for "agents" is the URL of the external, public GitHub registry cited as [Takahashi26], which is legitimate prior-art credit.
 - **Build check:** `tectonic -X compile main.tex` gives 0 errors, 0 undefined references or citations, 0 overfull hboxes, 0 BibTeX warnings. The PDF has 15 pages. The abstract has 241 words, no citations and no displayed equations. All 13 BibTeX entries are cited.
@@ -209,3 +209,142 @@ correspondence-length.
    variant of $K$.
 5. Independent human expert verification of all proofs and code, and final author attribution,
    before external submission.
+
+
+### Round 2 (2026-12-02): Pass 2 (fresh-context referee)
+
+This was an independent adversarial pass. I did not rely on the Pass-1 table. I re-located every
+Lean theorem and unfolded the definitions myself (`thm7Joint`, `thm7MinRate`, `chongMotaniJoint`,
+`chongMotaniMinRate`, `chongMotaniOrigMinRate`, `IsRelayAchievable`, `relayCapacity`,
+`relayCutsetBound`, `RwdRelay`, `IsRwdAchievable`, `channelK`, `liftRWD`, `twoUseDMC`, `wcsiW1`,
+`wcsiW2`, `overrideF1`, `overrideF2`, `antiCorrInput`, `qAff`, `R_override`, `binaryEntropy`,
+`negPLogP`). I did not run lake, lean or leanchecker.
+
+#### Lean faithfulness
+
+| Paper result | Lean | Verdict |
+|---|---|---|
+| Prop. 1 | `chongMotaniOrigRate_eq_chongMotaniRate` | exact. `chongMotaniOrigMinRate` has `I(X_r;Y\|U,W,Q)` in c₃ and otherwise equals `thm7MinRate`. |
+| Prop. 2 | `coverElGamalTheorem7Rate_le_chongMotaniRate` | exact |
+| Lemma 1(a,b,c) | `binaryEntropy_le_two_sqrt`, `four_mul_le_binaryEntropy`, `binaryEntropy_le_linear_var` | exact, with p ∈ [0,1] and h in bits |
+| Lemma 2 | `indep_bernoulli_sum_entropy_le` | exact |
+| **Lemma 3** | `channelK_chongMotani_eval` | **MISMATCH, fixed.** The paper stated the three values c₁, c₂, c₃ separately. Lean proves only `min{c₁,c₂,c₃} = min{H(B+R), H(B\|S)+1, H(B\|S)+H(R\|S)}`. The lemma now states the min identity, and the individual values appear only inside the proof. Downstream uses (Thm. 1(b), 1(c)) need only the min. |
+| Thm. 1(a)–(d) | `coverElGamalTheorem7Rate_channelK_le`, `chongMotaniRate_channelK_gt`, `relayCapacity_channelK_le_chongMotaniRate`, `relayCapacity_channelK_le_strict_bound` + `f1_nine_twentyfifths_lt_log2_three` + `linear_nine_twentyfifths_lt_log2_three` + `log2_three_le_relayCutsetBound_channelK` | exact. The `channelK` kernel matches the paper (Y=(B+R, M⊕N), Y_r=(B,N), N fair). |
+| Cor. 1 | `chongMotani_remark6_resolution` | exact. Alphabet sizes read from the types: 4, 2, 6, 4. |
+| Lemma 4(a,b) | `isRwdAchievable_iff_isRelayAchievable_lift`, `rwdCapacity_eq_relayCapacity_lift`, `liftRWD_zero_self_feedback` | exact. Relay without delay uses y₁^i, as in `RwdRelay`. |
+| Lemma 5 | `twoUseDMC_mutualInfo_div_two_le_{relay,rwd}Capacity` | Lean adds `[Nonempty X] [Nonempty X₁]`. These are implied by the existence of P and of a DMC W₁. Harmless. |
+| Thm. 2 | `chongMotaniRate_liftWCSI_le` | exact (4/5 ≤ ε ≤ 1, k > 0) |
+| Lemma 6 | `twoUseDMC_wcsi6_mutualInfo`, `R_override_zero`, `hasDerivAt_R_override` | exact. `overrideF2` matches f₂*. `antiCorrInput` matches P_δ. `qAff` matches Table I entry by entry. |
+| Thm. 3, Cor. 2 | `chongMotaniRate_lt_relayCapacity_liftWCSI`, `chongMotaniRate_lt_rwdCapacity_wcsi6`, `exists_*`, `not_forall_*` | exact (ε ∈ [4/5,1)). Alphabet sizes 12, 2^18, 36, 18 from the types. |
+
+No other stated result lacks a Lean counterpart. Several claims are not Lean-backed, and all of
+them sit in remarks or in prose: Remark 1 (needs CM11 achievability), Remark 2, the numerical
+value 1.58268… in the contributions list, and "deterministic codes entail no loss".
+
+#### Mathematics (re-derived independently)
+
+- **Propositions 1–2.** Both embeddings are correct, including the penalty identity (3) and the
+  conditional independence of W from (X,Y,Y_r,V) given (U,X_r,Q).
+- **Lemma 1.**
+  - (a): I recomputed f'' = g⁻¹(1/ln2 − 1/(2√g)).
+  - (b): the series bound is correct.
+  - (c): γ' = (2/ln2)·artanh(t)/t, with tangent at v₀ = 3/16: γ(v₀) = 2 − ¾Λ and γ'(v₀) = 2Λ.
+    This gives exactly 2 − (9/8)Λ + 2Λv.
+- **Lemma 2 and Lemma 3.** Correct.
+- **Theorem 1(a).** a₃ ≤ H(B+R\|T) ≤ 3/2 is correct.
+- **Theorem 1(c).** Claims (i)–(iii), the time-sharing variable S = (Q, B^{Q−1}) and the
+  reduction to Lemma 3 (via H(R\|S) ≤ 1) are correct.
+- **Theorem 1(d).** The identity p p̄ + q q̄ = p q̄ + p̄ q − (p−q)² is correct. The case split at
+  α = 9/25 is valid because 9/25 ≥ 1/3.
+- **Theorem 2.** The coefficient (5ε−4)/4, the erasure identity and B ⊥ R given (S,U,E=1) are
+  correct.
+- **Lemma 6 / Table I.** I re-enumerated all four tables exactly, with rational arithmetic over
+  (B,B',N,N'). They match. The derivative contributions are 0, 0, 0 and 2/3.
+- **Lemma 5.** Pairing, padding and expurgation are correct.
+- **Numerical certificates** (mpmath, 40 digits):
+
+  | Quantity | Value | Comment |
+  |---|---|---|
+  | 3¹² vs 2¹⁹ | 531441 > 524288 | holds |
+  | 5⁵⁰/(2⁴⁸3⁴³) | 0.9613 < 1 | holds |
+  | 2h(19/80) | 1.58171618… | printed as 1.5817161…, a lower truncation (correct direction) |
+  | h(1159/3200) + 2041/3200 | 1.58229650… | printed as 1.5822965…, also correct |
+  | h(9/25) + 16/25 | 1.58268318… | printed as < 1.58269, an upper rounding (correct direction) |
+  | 4 − 1.53Λ | 1.5750… | |
+  | Φ₀.₈(0) | 1.5169925 | |
+  | Φ₀.₈(0.01375) | 1.5173571 | gap 3.646×10⁻⁴ |
+  | h(1/3) + 1 | 1.918 > Λ | |
+
+  P(B+R=1) = 1159/3200 and P(B+R=0) = 2041/6400 are exact.
+
+#### Framing and attribution
+
+- **Theorem numbering.** "Theorem 2" is EGN's numbering. EGN writes "Theorem 2 ([CM11])". The
+  paper correctly says "as restated in [EGN, Thm. 2]" and never calls it "CM11 Theorem 2".
+- **Conjecture attribution, fixed.** I extracted the EGN ITW preprint text from the CUHK copy.
+  It reads: "Supported by some numerical simulations for Gaussian relay channels, Chong, Motani and
+  Garg conjectured that their bound can be strictly larger than the bound in Theorem 7 [CMG07,
+  Remark 6], [CM11, Remark 6]."
+  - The abstract wrongly said "Chong and Motani conjectured". It now says Chong, Motani and Garg.
+  - The intro cited only [CM11, Remark 6]. It now cites [CMG07, Remark 6] and [CM11, Remark 6],
+    "as summarized in [EGN, Sec. 1]".
+  - I added one sentence. CMG07's abstract (via library records), and EGN22 citing [CMG07,
+    Remark 6], show strict improvement only when both rates are evaluated with jointly Gaussian
+    inputs, which does not settle the comparison of the optimized rates.
+  - The orthogonal-components equality is now cited as [EGN, Thm. 3].
+- **Non-tightness framing.** Achievability is never denied, and no "disproof" wording appears.
+  Correct.
+
+#### Literature and novelty
+
+- **Searches (2026-12-02).**
+  - Chong–Motani versus Theorem 7 with a DM example.
+  - Multi-letter or two-letter DM relay schemes beating single-letter rates.
+  - CM non-tightness.
+
+  None found prior art for R₇ < R_CM on a DM channel, for C(K) ≤ R_CM(K), or for C > R_CM on any
+  finite DM-RC.
+- **Unavailable sources.** CM11 is not on arXiv. The IEEE copy is paywalled, and the CORE thesis
+  copy returns 403. I could not read CM11 either. Under MANUSCRIPT_STANDARDS §1.3, quoting
+  [CM11, Lemma 2] and [CM11, Remark 6] without reading the source is a **blocking item**.
+- **Takahashi26.** I checked it with `gh`: PR 40259 is **merged** (not merely closed) on
+  2026-11-28, author YOHSUKE-TAKAHASHI, title "itp-relay-channel". The BibTeX title invented a
+  descriptive subtitle. It is fixed to the real title, and the merge date is in `howpublished`.
+  The paper's description of that contribution is accurate: T₇(K) ≤ 3/2 and T₇ of the two-letter
+  channel ≥ 3.022 > 3, hence non-tightness of Theorem 7.
+- **BibTeX.** 13 entries, all cited, none withdrawn. I added DOIs to the Lean 4 and Mathlib
+  entries. The EGN ITW entry still lacks pages; it is not blocking.
+
+#### Notation and typography (fixed)
+
+- **Channel symbol.** W denoted both the DM-RC and the cloud-center auxiliary in (1), and
+  I(X_r;Y\|W,Q) appeared next to R₇(W). The channel is now $\mathcal{W}$, with an explicit note.
+- **Adder sums.** Lemma 6 and Table I used (S,S') for the adder sums, which clashes with the
+  auxiliary S. They are renamed (A,A'). The two-use channel's summation variables are renamed
+  from s,s' to y₁,y₁'.
+- **Abstract.** "verified in Lean 4" is replaced by "machine-checked in a proof assistant", to
+  avoid tool jargon.
+
+#### Standards compliance
+
+- **Abstract.** 248 words, one paragraph, no equations, no `\cite` or `\ref`.
+- **Class options.** `IEEEtran [12pt,draftclsnofoot,onecolumn,journal]` + newtxtext; no amsthm.
+- **Leakage.** None. The only hits are the AI-disclosure footnote and the GitHub URL of the
+  external prior-art citation.
+- **Lean remark.** There is one human-style formal-verification remark.
+- **Compile.** `tectonic -X compile main.tex` gives 0 errors, 0 undefined references or
+  citations, 0 overfull hboxes and 0 BibTeX warnings.
+
+#### Significance
+
+Part (i) answers a conjecture that has stood since CMG07/CM11 on a 4×2→6×4 channel, and adds a
+tight multi-letter converse. Part (ii) shows that the strongest classical single-letter rate is
+not capacity, but only on an artificial lifted channel with a 2¹⁸-letter relay alphabet and a
+≈3.6×10⁻⁴-bit gap. The techniques are elementary. My assessment is that this is
+**publishable as a T-IT Correspondence / short paper**, not a Regular Paper.
+
+#### Verdict
+
+The status stays `major-update`. The mathematics and the Lean gate are now clean. The one
+remaining blocker is the CM11/CMG07 primary-source check (§1.3). Author list and credit wording
+are `human_signoff_required` items.

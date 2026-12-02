@@ -33,6 +33,7 @@
 \newcommand{\Z}{\mathbb{Z}}
 \newcommand{\er}{\mathsf{e}}
 \newcommand{\Lt}{\Lambda}
+\newcommand{\Wch}{\mathcal{W}}
 
 \title{Strict Separations for the Chong--Motani Achievable Rate of the Discrete Memoryless Relay Channel}
 
@@ -52,9 +53,9 @@ The achievable rate of Chong and Motani for the discrete memoryless relay channe
 strengthens the combined partial decode-forward and compress-forward rate of Cover and
 El Gamal (their Theorem~7) by conditioning one mutual-information term on the cloud-center
 auxiliary variable. It is among the strongest known single-letter lower bounds on relay
-capacity. Chong and Motani conjectured, from Gaussian numerical evidence, that their rate can
-be strictly larger than the Theorem~7 rate, and it has not been known whether their rate is
-the capacity of every discrete memoryless relay channel. We establish two separations on
+capacity. Supported by numerical evidence for Gaussian relay channels, Chong, Motani and Garg
+conjectured that their rate can be strictly larger than the Theorem~7 rate, and it has not been
+known whether their rate is the capacity of every discrete memoryless relay channel. We establish two separations on
 explicit finite channels. First, on a masked binary-adder relay channel the Theorem~7 rate is
 at most 1.5 bits while the Chong--Motani rate exceeds 1.5817 bits. On this channel a
 multi-letter converse shows that capacity is at most the Chong--Motani rate, and an
@@ -65,7 +66,8 @@ bounded by the rate of instantaneous relaying. A deterministic two-use relaying 
 combined with point-to-point random coding then strictly exceeds this rate for every erasure
 probability in the interval from four fifths to one. Hence the Chong--Motani rate, while
 achievable, is not the capacity of every finite discrete memoryless relay channel, even one
-without relay self-feedback. All stated results have also been verified in Lean~4.
+without relay self-feedback. All stated results have also been machine-checked in a proof
+assistant.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -85,10 +87,13 @@ only in that the term $I(X_r;Y\mid W,Q)$ is replaced by $I(X_r;Y\mid U,W,Q)$. Si
 $X_r$ are conditionally independent given $(W,Q)$, the new rate is never smaller than the
 Theorem~7 rate~\cite[Remark~6]{ChongMotani11}. Supported by numerical simulations for
 Gaussian relay channels, Chong, Motani and Garg conjectured that it can be strictly
-larger~\cite[Remark~6]{ChongMotani11}; see also~\cite{ElGamalGohariNair21ITW}. El Gamal,
-Gohari and Nair proved that the two rates coincide for relay channels with orthogonal
-receiver components and gave a simplified equivalent form of the Chong--Motani
-rate~\cite[Remark~1]{ElGamalGohariNair21ITW}. On the upper-bound side, the cut-set
+larger~\cite[Remark~6]{ChongMotaniGarg07}, \cite[Remark~6]{ChongMotani11}, as summarized
+in~\cite[Sec.~1]{ElGamalGohariNair21ITW}. When both rates are evaluated with jointly Gaussian
+inputs, the Chong--Motani--Garg rate is larger for some channel
+gains~\cite{ChongMotaniGarg07}; this does not settle the comparison of the two optimized rates.
+El Gamal, Gohari and Nair proved that the two rates coincide for relay channels with orthogonal
+receiver components~\cite[Thm.~3]{ElGamalGohariNair21ITW} and gave a simplified equivalent
+form of the Chong--Motani rate~\cite[Remark~1]{ElGamalGohariNair21ITW}. On the upper-bound side, the cut-set
 bound~\cite{CoverElGamal79} is known not to be tight in general; see~\cite{ElGamalGohariNair22}
 and the references therein.
 
@@ -101,8 +106,8 @@ exceeds twice its one-letter value, so that the Theorem~7 rate is not the capaci
 DM-RC. That argument does not concern the Chong--Motani rate.
 
 \subsection{Main Contributions}
-We denote the Theorem~7 rate by $\Rseven(W)$, the Chong--Motani rate by $\Rcm(W)$ and the
-capacity by $C(W)$. Our results concern only the \emph{tightness} of the Chong--Motani rate
+We denote the Theorem~7 rate by $\Rseven(\Wch)$, the Chong--Motani rate by $\Rcm(\Wch)$ and the
+capacity by $C(\Wch)$. Our results concern only the \emph{tightness} of the Chong--Motani rate
 expression. Its achievability~\cite{ChongMotani11} is not in question and is not used in any
 of our theorems.
 \begin{itemize}
@@ -145,17 +150,17 @@ $(\bar p\bar q,\ p\bar q+\bar pq,\ pq)$ on $\{0,1,2\}$. All alphabets are finite
 the cyclic group of order $k$, identified with $\{0,\dots,k-1\}$.
 
 \subsection{Relay Channels, Codes and Capacity}
-A DM-RC $W=p(y,y_r\mid x,x_r)$ has source input $x\in\cX$, relay input $x_r\in\cX_r$,
+A DM-RC $\Wch=p(y,y_r\mid x,x_r)$ has source input $x\in\cX$, relay input $x_r\in\cX_r$,
 destination output $y\in\cY$ and relay output $y_r\in\cY_r$. An $(n,M)$ code consists of an
 encoder $x^n(j)$, $j\in[1:M]$, relay maps $x_{r,i}=\varphi_i(y_r^{i-1})$, $i\in[1:n]$, and a
 decoder $\hat j(y^n)$; the message $J$ is uniform on $[1:M]$ and the error criterion is the
 average probability of error. A rate $R\ge0$ is achievable if for every $\eta>0$ there is
 $N$ such that for every $n\ge N$ there is an $(n,\max\{1,\lfloor 2^{nR}\rfloor\})$ code with
-average error probability at most $\eta$. The capacity $C(W)$ is the supremum of achievable
+average error probability at most $\eta$. The capacity $C(\Wch)$ is the supremum of achievable
 rates. Deterministic encoders and relay maps entail no loss for this criterion. The
 cut-set bound~\cite{CoverElGamal79} is
 \[
-\Ccs(W)=\max_{p(x,x_r)}\min\{I(X;Y,Y_r\mid X_r),\ I(X,X_r;Y)\}.
+\Ccs(\Wch)=\max_{p(x,x_r)}\min\{I(X;Y,Y_r\mid X_r),\ I(X,X_r;Y)\}.
 \]
 
 \subsection{The Theorem~7 and Chong--Motani Rates}
@@ -171,9 +176,9 @@ a_2&=I(X;V,Y\mid U,X_r,Q)+I(U;Y_r\mid W,X_r,Q),\\
 a_3&=a_2+I(X_r;Y\mid W,Q)-I(Y_r;V\mid U,X_r,Y,Q),\\
 a_3'&=a_2+I(X_r;Y\mid U,W,Q)-I(Y_r;V\mid U,X_r,Y,Q).
 \end{align*}
-The Theorem~7 rate $\Rseven(W)$ is the supremum of $\min\{a_1,a_2,a_3\}$ over all laws
+(The auxiliary $W$ is unrelated to the channel $\Wch$.) The Theorem~7 rate $\Rseven(\Wch)$ is the supremum of $\min\{a_1,a_2,a_3\}$ over all laws
 \eqref{eq:law7}. The Chong--Motani rate in its original form~\cite{ChongMotani11}, as
-restated in~\cite[Thm.~2]{ElGamalGohariNair21ITW}, is the supremum $\Rcmo(W)$ of
+restated in~\cite[Thm.~2]{ElGamalGohariNair21ITW}, is the supremum $\Rcmo(\Wch)$ of
 $\min\{a_1,a_2,a_3'\}$ over the same laws. Following~\cite[Remark~1]{ElGamalGohariNair21ITW},
 the simplified form uses laws
 \begin{equation}\label{eq:lawcm}
@@ -187,9 +192,9 @@ c_3&=I(X;Y\mid S,U,X_r)+I(U;Y_r\mid S,X_r)+I(X_r;Y\mid S,U)\\
 &\quad-I(Y_r;V\mid S,U,X,X_r,Y).
 \end{align*}
 The variable $S$ plays the role of $W$ in~\cite{ElGamalGohariNair21ITW}. We define
-$\Rcm(W)$ as the supremum of $\min\{c_1,c_2,c_3\}$ over all laws~\eqref{eq:lawcm} with finite
+$\Rcm(\Wch)$ as the supremum of $\min\{c_1,c_2,c_3\}$ over all laws~\eqref{eq:lawcm} with finite
 auxiliary alphabets for $(S,U,V)$. By~\cite{CoverElGamal79,ChongMotani11},
-$\Rseven(W)\le C(W)$ and $\Rcmo(W)\le C(W)$; we never use these achievability results in the
+$\Rseven(\Wch)\le C(\Wch)$ and $\Rcmo(\Wch)\le C(\Wch)$; we never use these achievability results in the
 proofs of our theorems, only in remarks.
 
 \subsection{Relay Without Delay and the Shannon-Strategy Lift}
@@ -209,7 +214,7 @@ without delay was pointed out by Willems~\cite[Remark~2 after Thm.~2]{ElGamalHas
 \section{Two Structural Facts}\label{sec:struct}
 
 \begin{proposition}\label{prop:equiv}
-For every DM-RC $W$, $\Rcmo(W)=\Rcm(W)$.
+For every DM-RC $\Wch$, $\Rcmo(\Wch)=\Rcm(\Wch)$.
 \end{proposition}
 
 \begin{IEEEproof}
@@ -234,13 +239,13 @@ the form~\eqref{eq:law7}, and $a_1=c_1$, $a_2=c_2$ follow directly. Applying~\eq
 \end{IEEEproof}
 
 \begin{proposition}\label{prop:dominance}
-For every DM-RC $W$, $\Rseven(W)\le\Rcm(W)$.
+For every DM-RC $\Wch$, $\Rseven(\Wch)\le\Rcm(\Wch)$.
 \end{proposition}
 
 \begin{IEEEproof}
 Under~\eqref{eq:law7}, $U$ and $X_r$ are conditionally independent given $(W,Q)$, so
 $I(X_r;Y\mid W,Q)\le I(X_r;Y,U\mid W,Q)=I(X_r;Y\mid U,W,Q)$. Hence $a_3\le a_3'$ on every law,
-so $\Rseven(W)\le\Rcmo(W)=\Rcm(W)$ by Proposition~\ref{prop:equiv}.
+so $\Rseven(\Wch)\le\Rcmo(\Wch)=\Rcm(\Wch)$ by Proposition~\ref{prop:equiv}.
 \end{IEEEproof}
 
 \section{Binary-Entropy Inequalities}\label{sec:entropy}
@@ -313,11 +318,12 @@ Let $\cS$ be finite and let $p(s)p(b\mid s)p(r\mid s)$ be a law on $\cS\times\{0
 $U=B$, $M\sim\Bern(1/2)$ independent of $(S,B,R)$, $X_r=R$ and $V=Y_r$. This is a law of the
 form~\eqref{eq:lawcm} for $K$, and for it
 \[
-c_1=H(B+R),\qquad c_2=1+H(B\mid S),\qquad c_3=H(B\mid S)+H(R\mid S).
+\min\{c_1,c_2,c_3\}=\min\{H(B+R),\ 1+H(B\mid S),\ H(B\mid S)+H(R\mid S)\}.
 \]
 \end{lemma}
 
 \begin{IEEEproof}
+We show that, in fact, $c_1=H(B+R)$, $c_2=1+H(B\mid S)$ and $c_3=H(B\mid S)+H(R\mid S)$.
 Given $(X,R,Y)$ the relay output $Y_r=(B,N)$ is determined, since $N=M\oplus(M\oplus N)$, so
 every compression penalty vanishes. The bit $M\oplus N$ is uniform and independent of
 $(S,B,R,M)$. Hence $I(X,R;Y)=H(B+R)+1-1$. Given $(S,B,R)$, the pair $(N,M\oplus N)$ determines
@@ -356,7 +362,8 @@ $H(B+R\mid T)\le 3/2$. Hence
 $\min\{a_1,a_2,a_3\}\le3/2$ on every law.
 
 (b) In Lemma~\ref{lem:Keval} take $S\sim\Bern(1/2)$ and let $B$ and $R$ be conditionally
-independent given $S$ with $\Pr\{B=S\mid S\}=\Pr\{R=S\mid S\}=61/80$. Then
+independent given $S$ with $\Pr\{B=S\mid S\}=\Pr\{R=S\mid S\}=61/80$. By the proof of
+Lemma~\ref{lem:Keval}, $c_1=H(B+R)$, $c_2=1+H(B\mid S)$ and $c_3=H(B\mid S)+H(R\mid S)$. Then
 $H(B\mid S)=H(R\mid S)=h(19/80)$, $\Pr\{B+R=1\}=1159/3200$ and
 $\Pr\{B+R=0\}=\Pr\{B+R=2\}=2041/6400$. Therefore
 \begin{align*}
@@ -476,8 +483,8 @@ over $y$.
 For $f_1:\cY_1\to\cX_1$ and $f_2:\cY_1\times\cY_1\to\cX_1$, define the two-use channel
 $W^{(2)}_{f_1,f_2}$ from $\cX^2$ to $\cY^2$ by
 \[
-W^{(2)}_{f_1,f_2}(y,y'\mid x,x')=\sum_{s,s'}W_1(s\mid x)W_2(y\mid x,f_1(s),s)\,
-W_1(s'\mid x')W_2(y'\mid x',f_2(s,s'),s').
+W^{(2)}_{f_1,f_2}(y,y'\mid x,x')=\sum_{y_1,y_1'}W_1(y_1\mid x)W_2(y\mid x,f_1(y_1),y_1)\,
+W_1(y_1'\mid x')W_2(y'\mid x',f_2(y_1,y_1'),y_1').
 \]
 
 \begin{lemma}\label{lem:twouse}
@@ -556,8 +563,8 @@ $\Pr\{B=B'\}=\tfrac12-2\delta$, with $(B,B')$ uniform on each of the events $\{B
 $\{B\ne B'\}$.
 
 \begin{table}[!t]
-\caption{Conditional laws $q^{e e'}_\delta(s,s')$ of the two sums $(S,S')=(B+X_1,B'+X_1')$
-given the erasure pattern $(E,E')=(e,e')$; rows are indexed by $s$ and columns by $s'$}
+\caption{Conditional laws $q^{e e'}_\delta(a,a')$ of the two sums $(A,A')=(B+X_1,B'+X_1')$
+given the erasure pattern $(E,E')=(e,e')$; rows are indexed by $a$ and columns by $a'$}
 \label{tab:q}
 \centering
 \renewcommand{\arraystretch}{1.25}
@@ -592,17 +599,17 @@ at $0$ with $\Phi_\epsilon'(0)=\epsilon(1-\epsilon)/3$.
 \end{lemma}
 
 \begin{IEEEproof}
-Write each output as $(S,Z,E)$ with $Z=M+N$. Given the input pair, the output pair is an
+Write each output as $(A,Z,E)$ with $Z=M+N$. Given the input pair, the output pair is an
 injective function of $(E,N,E',N')$, so $H(Y,Y'\mid X,X')=2h(\epsilon)+2\log6$. Under
-$P_\delta$, $(Z,Z')$ is uniform and independent of $(S,S',E,E')$, and $(E,E')$ are i.i.d.\
-with law $\pi$; hence $\tfrac12I=\tfrac12H(S,S'\mid E,E')$. The entries of Table~\ref{tab:q}
-follow by direct enumeration. For example, if $(e,e')=(0,1)$ and $S=1$, the relay sends
-$X_1'=1-B$, so $S'=B'+1-B$, and $S'=1$ if and only if $B=B'$. Since $S=1$ has probability $1/3$
+$P_\delta$, $(Z,Z')$ is uniform and independent of $(A,A',E,E')$, and $(E,E')$ are i.i.d.\
+with law $\pi$; hence $\tfrac12I=\tfrac12H(A,A'\mid E,E')$. The entries of Table~\ref{tab:q}
+follow by direct enumeration. For example, if $(e,e')=(0,1)$ and $A=1$, the relay sends
+$X_1'=1-B$, so $A'=B'+1-B$, and $A'=1$ if and only if $B=B'$. Since $A=1$ has probability $1/3$
 given either value of $B$, we get $q^{01}_\delta(1,1)=\tfrac13(\tfrac12-2\delta)$. At
 $\delta=0$ the four tables are product laws with entropies $2\Lt$, $\Lt+\tfrac32$, $3$ and
 $\Lt+\tfrac32$, which gives $\Phi_\epsilon(0)$. All entries are positive near $\delta=0$, and
 the perturbations sum to zero in each table, so
-$\tfrac{d}{d\delta}H(q^{ee'}_\delta)|_{\delta=0}=-\sum_{s,s'}\dot q(s,s')\log q^{ee'}_0(s,s')$.
+$\tfrac{d}{d\delta}H(q^{ee'}_\delta)|_{\delta=0}=-\sum_{a,a'}\dot q(a,a')\log q^{ee'}_0(a,a')$.
 In the first three tables each perturbed entry is paired with an entry of the same base value
 and opposite perturbation, so the derivative is $0$. In the table for $(0,1)$ the sum equals
 $-\bigl[\tfrac23\log\tfrac1{12}-\tfrac23\log\tfrac16\bigr]=\tfrac23$. Hence
@@ -630,18 +637,18 @@ The equality with $\Crwd$ is Lemma~\ref{lem:lift}(a).
 \end{IEEEproof}
 
 \begin{corollary}\label{cor:exists}
-There is a finite DM-RC $W$ without relay self-feedback, with $|\cX|=12$, $|\cX_r|=2^{18}$,
-$|\cY|=36$ and $|\cY_r|=18$, such that $\Rcmo(W)=\Rcm(W)<C(W)$. In particular, neither form of
+There is a finite DM-RC $\Wch$ without relay self-feedback, with $|\cX|=12$, $|\cX_r|=2^{18}$,
+$|\cY|=36$ and $|\cY_r|=18$, such that $\Rcmo(\Wch)=\Rcm(\Wch)<C(\Wch)$. In particular, neither form of
 the Chong--Motani rate equals the capacity of every finite DM-RC.
 \end{corollary}
 
 \begin{IEEEproof}
-Take $W=\Lift(G_{4/5,6})$ and apply Theorem~\ref{thm:strict}, Proposition~\ref{prop:equiv}
+Take $\Wch=\Lift(G_{4/5,6})$ and apply Theorem~\ref{thm:strict}, Proposition~\ref{prop:equiv}
 and Lemma~\ref{lem:lift}(b).
 \end{IEEEproof}
 
 \begin{remark}\label{rem:csi}
-(1) The relay input alphabet of $W$ is large because each relay letter is a complete
+(1) The relay input alphabet of $\Wch$ is large because each relay letter is a complete
 instantaneous strategy, and the destination observes the erasure pattern and the masked
 symbol $M+N$; the latter makes the relay's use of $N$ as private randomization costless.
 These features are artificial, and Corollary~\ref{cor:exists} should be read as a
