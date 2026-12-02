@@ -861,7 +861,7 @@ def page(title, body_html, depth=0, active="open", extra_js="", description=""):
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="header-inner">
-    <a class="brand" href="{rel}index.html"><span class="brand-mark" aria-hidden="true">H(X)</span><span>Information Theory Problems</span></a>
+    <a class="brand" href="{rel}index.html"><span>Information Theory Problems</span></a>
     <nav class="header-nav" aria-label="Main">{nav}</nav>
   </div>
 </header>
