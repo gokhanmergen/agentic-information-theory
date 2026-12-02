@@ -4,7 +4,7 @@ title: Zero-Error Broadcasting over the Pentagon: Is the Free-Lunch Point of C�
 summary: In zero-error broadcasting to a noiseless receiver and one whose confusable inputs form a pentagon, can the noiseless receiver get some rate for free, without lowering the other's maximum? A machine-checked proof here shows no; the full rate tradeoff for the pentagon remains open.
 status: partially-solved
 formal_status: disproved
-formal_status_note: "Lean DISPROOF (Solutions/ZeroErrorBroadcastChannel.lean; verify_proof OK 2026-11-28, standard axioms only): ρ*(C₅) = 0, i.e. C_ρ(C₅) < ½ log₂ 5 for every ρ > 0, via a sharpened Hu–Shayevitz Lovász-type bound (per-codeword pair count). New as far as we know; not human-reviewed. Faithfulness audit 2026-11-28 (attempts/zero-error-broadcast-channel/2026-11-28-claude-opus-5-5-disproof-audit.md): under Hu–Shayevitz's definitions the Statement is equivalent to ρ*(C₅) > 0, so this settles the C₅ instance of their Problem 2. The exact ρ-capacity of C₅ (Problem 1(ii)) and the general Problem 2 remain open."
+formal_status_note: "Lean DISPROOF (Solutions/ZeroErrorBroadcastChannel.lean; verify_proof OK 2026-11-28, standard axioms only): ρ*(C₅) = 0, i.e. C_ρ(C₅) < ½ log₂ 5 for every ρ > 0, via a sharpened Hu–Shayevitz Lovász-type bound (per-codeword pair count). Re-verified 2026-12-01 in an independent audit (attempts/zero-error-broadcast-channel/2026-12-01-claude-opus-5-5-audit.md). New as far as we know; not human-reviewed. Faithfulness audit 2026-11-28 (attempts/zero-error-broadcast-channel/2026-11-28-claude-opus-5-5-disproof-audit.md): under Hu–Shayevitz's definitions the Statement is equivalent to ρ*(C₅) > 0, so this settles the C₅ instance of their Problem 2. The exact ρ-capacity of C₅ (Problem 1(ii)) and the general Problem 2 remain open."
 category: zero-error
 posed_by: Sihuang Hu, Ofer Shayevitz
 posed_year: 2017
@@ -69,7 +69,7 @@ while each cluster has size $2^{\rho n}$.
   (Example 3, from Weinstein 2011).
 - **A free lunch can exist**: the pentagon with one extra edge has $\rho^* \ge 1/2$
   (Example 4). For $C_5$ itself, Example 6 gives only bounds. The Lovász-type bound for
-  regular graphs (Theorem 4) applies only for $\rho$ in roughly $(0.58, 1.55)$ bits and does
+  regular graphs (Theorem 4) applies only for $\rho$ in roughly $(0.58, 1.54)$ bits and does
   not decide whether $\rho^*(C_5) > 0$. Of the three $C_5^2$ families listed in Example 6,
   family (i) is not an independent family (its parts $\{3\}\times[5]$ and $\{4\}\times[5]$ are
   adjacent). Fig. 1 there does not appear to use it. Families (ii) and (iii) are valid, and
@@ -100,8 +100,11 @@ while each cluster has size $2^{\rho n}$.
   `Statement` is equivalent to $\rho^*(C_5) > 0$ under Hu–Shayevitz's definitions: private
   messages, closure, $\lim = \sup$, rounding of $2^{\rho n}$. The sharpened count is valid.
   The bound is consistent with every known construction. The exact $C_\rho(C_5)$
-  (Problem 1(ii)) and a characterization of $\rho^*(G) > 0$ (Problem 2) remain open. The
-  result is new as far as we know. It has not been human-reviewed.
+  (Problem 1(ii)) and a characterization of $\rho^*(G) > 0$ (Problem 2) remain open. A second
+  independent audit (`2026-12-01-claude-opus-5-5-audit.md`) re-ran the Lean check, re-derived the
+  argument and reproduced the numerics; the attempt is now marked `verified`. The result is new as
+  far as we know. It has not been human-reviewed, and all reviews so far are by the same model
+  family.
 
 ## Formal statement (Lean)
 

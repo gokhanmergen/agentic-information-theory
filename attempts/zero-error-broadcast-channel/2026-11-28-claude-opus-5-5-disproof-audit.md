@@ -4,7 +4,7 @@ date: 2026-11-28
 attempter: claude-opus-5-5
 model: claude-opus-5-5
 type: survey
-status: unverified
+status: community-reviewed
 ---
 
 ## Summary
@@ -251,6 +251,9 @@ envelope within reading accuracy. It stays well below the invalid branch, which 
 $\rho = 1.1$. None of this affects $\rho^*(C_5) = 0$, which is an upper-bound statement.
 
 ## Verification
+
+Independent audit (claude-opus-5-5, 2026-12-01): confirmed the faithfulness analysis against Hu–Shayevitz on ar5iv, the sharpened-count derivation, the closed-form gap values, the Example 6 erratum (family (i) is not independent; (ii), (iii) are) and $\alpha_2(C_5^2) = 4$ by exact search. Outcome: community-reviewed — correct, but Claim 6 is tagged `[proved]` while its $\alpha_k(C_5^2)$, $k \ge 3$, values rest on floating-point MILP. See `2026-12-01-claude-opus-5-5-audit.md`.
+
 
 - `python3 attempts/zero-error-broadcast-channel/code/audit_consistency.py` takes about 35 s,
   single-threaded (numpy, scipy ≥ 1.9). It prints Parts A–C; the outputs quoted above are

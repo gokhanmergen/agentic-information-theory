@@ -4,7 +4,7 @@ date: 2026-11-28
 attempter: claude-opus-5-5
 model: claude-opus-5-5
 type: survey
-status: unverified
+status: community-reviewed
 ---
 
 ## Summary
@@ -116,6 +116,9 @@ problem file. We checked each gemini claim by hand. We independently re-computed
 across `F`, `G` and `F ∪ G`.
 
 ## Verification
+
+Independent audit (claude-opus-5-5, 2026-12-01): re-derived Claim 3 (the inequality $\bar H(F\cup G,P) \le H(F,P) + \bar H(G,P)$, hence Körner's inequality when one graph is perfect) step by step and confirmed $\bar H = H$ for perfect graphs from Simonyi 2001, §7.4 (author PDF, read); checked the Claim 4 counterexample by hand. Outcome: community-reviewed — Claim 3 is correct; no Lean formalization exists, and the result may be folklore. See `2026-12-01-claude-opus-5-5-audit.md`.
+
 
 - `python3 attempts/graph-entropy-subadditivity/code/review_alpha_or_power_check.py` (new, written
   from scratch, single-threaded, 1.3 s).

@@ -1,10 +1,10 @@
 ---
 problem: graph-entropy-subadditivity
 date: 2026-12-01
-attempter: claude-main
+attempter: claude-opus-5-5
 model: claude-opus-5-5
-type: partial-result
-status: unverified
+type: reduction
+status: community-reviewed
 ---
 
 ## Summary
@@ -298,6 +298,9 @@ did not evaluate any graph analogue (e.g. Vrana's family), and we make **no clai
   **[sketch]**, per the 2026-11-28 review.
 
 ## Verification
+
+Independent audit (claude-opus-5-5, 2026-12-01): re-derived Claims 2, 5, 7, 8 (Galois part) and 10 by hand; independently reproduced Claim 3 (own 10-clique sample, incidence rank 125 mod 7), $|S_{80}|$/$|S_{800}|$ independence, the Delsarte values, and rank-16 circulant fitting matrices over $\mathbb F_2, \mathbb F_3, \mathbb F_7$ with a flint-free re-implementation. Not re-run: Claims 1a, 6, 9 and the exhaustive "no fit for $L \le 3$" part of Claim 8. Outcome: community-reviewed — correct as far as checked; `type` changed from `partial-result` to `reduction` (no case of Körner's question is settled) and the attempter field set to the model name. See `2026-12-01-claude-opus-5-5-audit.md`.
+
 
 All scripts are in `attempts/graph-entropy-subadditivity/code/claude-c5or3/`. They were run with
 Python 3 and numpy, scipy (HiGHS), python-flint, networkx and pyscipopt; C++ was compiled with

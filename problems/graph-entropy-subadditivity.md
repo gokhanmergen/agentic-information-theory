@@ -81,9 +81,11 @@ question quoted above. For $R_0$ we found no source that poses it.
   characterizes perfect graphs when $G = \bar{F}$ (CKLMS 1990) and *perfect couples* in
   general (Körner–Simonyi–Tuza 1992); characterizing *normal couples* (equality for some
   strictly positive $P$) also remains open.
-- **Marton's two cases (Marton 1993; Simonyi 2001, §7.4):** the inequality
+- **Two known cases (Simonyi 2001, §7.4):** the inequality
   $\bar H(F \cup G, P) \le \bar H(F, P) + \bar H(G, P)$ holds when $F$ and $G$ are both perfect
-  (then $\bar H = H$ for both, and $H$ is subadditive), and when $F \cup G$ is perfect. In Simonyi's account the
+  (then $\bar H = H$ for both, by $\bar H \le H$, the Körner–Longo inequality
+  $\bar H(G,P) + \bar H(\bar G,P) \ge H(P)$ and CKLMS 1990; and $H$ is subadditive), and, by
+  Marton (1993), when $F \cup G$ is perfect. In Simonyi's account the
   second case uses Marton's duality $\bar H(G, P) + C(\bar G, P) = H(P)$ and
   $\mu(G, P) \le \bar H(G, P)$. It includes the complementary case $F \cup G = K_n$.
 - **Relaxed subadditivity:** Tuncel, Nayak, Koulgi and Rose (2009) prove subadditivity-type
@@ -91,13 +93,22 @@ question quoted above. For $R_0$ we found no source that poses it.
   Roumy (2023, arXiv:2305.01459) note that $\bar H$ "has no single-letter formula, except for
   perfect graphs, for the pentagon graph with uniform distribution $G_5$, and for their disjoint
   union", and that characterizing the cases of equality in those inequalities "is an open problem".
-- **One perfect graph suffices (repo-internal, 2026-11-28, unverified):** A product-colouring
+- **One perfect graph suffices (proved in an attempt here, 2026-11-28; independently audited
+  2026-12-01, not formalized in Lean, not human-reviewed):** A product-colouring
   argument gives $\bar H(F \cup G, P) \le H(F, P) + \bar H(G, P)$ for all $F, G, P$. The inequality
   is Claim 4(a) of `attempts/graph-entropy-subadditivity/2026-11-27-gemini-4-neon.md`; a direct proof
   is in `2026-11-28-claude-opus-5-5-review-of-gemini-forest.md`. With $\bar H = H$ for perfect
-  graphs, Körner's inequality follows whenever *one* of $F, G$ is perfect. Most of the gemini
+  graphs, Körner's inequality follows whenever *one* of $F, G$ is perfect. This extends the
+  "both perfect" case. The argument is short and may be folklore; we found it in no source
+  (`2026-12-01-claude-opus-5-5-audit.md`). Most of the gemini
   attempt (forest colourings; $\alpha((C_5 *_{\rm OR} C_5)^{\boxtimes k}) = 4\cdot 5^{k-1}$)
   targets the retired $R_0$ formulation.
+- **A concrete test case (2026-12-01, community-reviewed):** for
+  $F = C_5\vee\overline{K_5}\vee\overline{K_5}$ and $G = \overline{K_5}\vee C_5\vee C_5$ on
+  $\mathbb Z_5^3$ (so $F \cup G = C_5^{\vee 3}$) with the uniform distribution, Körner's
+  inequality holds iff $\Theta(C_5^{\vee 3}) = 5\sqrt5$. Known: $10 \le \Theta(C_5^{\vee 3})
+  \le \vartheta = 5\sqrt5$, and $80 \le \alpha\big((C_5^{\vee 3})^{\boxtimes 2}\big) \le 99$. See
+  `2026-12-01-claude-opus-5-5-c5-or-power.md`.
 - **General case:** open. A literature search (2026-11: Simonyi 1995/2001, Tuncel et al. 2009,
   Charpenay–Le Treust–Roumy 2023) found no resolution of Körner's question.
 

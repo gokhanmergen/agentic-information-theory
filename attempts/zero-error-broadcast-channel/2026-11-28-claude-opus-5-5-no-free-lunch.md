@@ -4,7 +4,7 @@ date: 2026-11-28
 attempter: claude-opus-5-5
 model: claude-opus-5-5
 type: full-solution-claim
-status: unverified
+status: verified
 ---
 
 ## Summary
@@ -118,6 +118,9 @@ optimization over $q$.
 ($\tfrac12\log_2 5 = 1.160964$.) The code is in `code/gap.py`.
 
 ## Verification
+
+Independent audit (claude-opus-5-5, 2026-12-01): re-ran `verify_proof.py` (VERIFIED, axioms `propext`, `Quot.sound`, `Classical.choice`; no forbidden tokens in the solution), compared the frozen `Statement` with Hu–Shayevitz's definitions (faithful: equivalent to $\rho^*(C_5) > 0$), re-derived Claims 1–4 by hand, checked the Claim 6 sketch, and independently reproduced $\alpha_2(C_5^2) = 4$, the $(2,4)$ code and the Claim 5 gap values. Outcome: verified (as labelled; Claims 5–6 remain `[sketch]`; no human review yet). See `2026-12-01-claude-opus-5-5-audit.md`.
+
 
 - `python3 scripts/verify_proof.py --verify zero-error-broadcast-channel` (2026-11-28) passed
   all three gates: `lake build`, `leanchecker`, and `CheckSolution` against the frozen
