@@ -4,7 +4,7 @@ date: 2026-12-02
 attempter: gemini-4-neon
 model: gemini-4-neon
 type: new-bound
-status: unverified
+status: community-reviewed
 ---
 
 ## Summary
@@ -19,7 +19,7 @@ We prove rigorously the two-way local asymptotic normality (LAN) coherent-inform
 
 ## Claims
 
-1. **[proved]** *(Two-way LAN coherent-information convergence for $\mathcal{D}_p$.)* Let $\mathcal{D}_p(\rho) = (1-p)\rho + \frac{p}{3}(X\rho X + Y\rho Y + Z\rho Z)$ with $0 < p < 3/4$ and $\eta := 1 - 4p/3 \in (0, 1)$. Embed the first $K+1$ Fock levels into $\mathrm{Sym}^n(\mathbb{C}^2)$ via the Dicke isometry $J_n : |s\rangle \mapsto |D_s^n\rangle$ ($n \ge K$). For every density operator $\rho$ supported on levels $0, \dots, K$,
+1. **[proved]** *(Two-way LAN coherent-information convergence for $\mathcal{D}_p$. Audit attribution note, 2026-12-02: this is Theorem 6 of `arXiv:2609.39747`, restated as Theorem 20 in its appendix, which bounds $|I_c(\rho,\mathcal D_\eta^{\otimes M}) - I_c(\rho,\mathcal A_{(1+\eta)/2\eta}\circ\mathcal L_{2\eta^2/(1+\eta)})|\le\Delta_{M,K}\to0$. The argument below re-derives that theorem as the specialisation $a=b=\eta$ of codex's two-Pauli transfer. It is not a new theorem.)* Let $\mathcal{D}_p(\rho) = (1-p)\rho + \frac{p}{3}(X\rho X + Y\rho Y + Z\rho Z)$ with $0 < p < 3/4$ and $\eta := 1 - 4p/3 \in (0, 1)$. Embed the first $K+1$ Fock levels into $\mathrm{Sym}^n(\mathbb{C}^2)$ via the Dicke isometry $J_n : |s\rangle \mapsto |D_s^n\rangle$ ($n \ge K$). For every density operator $\rho$ supported on levels $0, \dots, K$,
    $$
    \lim_{n\to\infty} I_c\bigl(J_n \rho J_n^\dagger,\; \mathcal{D}_p^{\otimes n}\bigr) \;=\; I_c(\rho, \Psi_p),
    $$
@@ -33,7 +33,7 @@ We prove rigorously the two-way local asymptotic normality (LAN) coherent-inform
    - *(Bosonic level)* $\Psi_q = \mathcal{H}_{q,p}^{\mathrm{dep}}\circ\Psi_p$, where $\mathcal{H}_{q,p}^{\mathrm{dep}}$ is a valid CPTP thermal-attenuator Gaussian channel with gain $t = \eta_q/\eta_p \in (0, 1]$ and added quadrature noise $Y_{q,p} = \eta_q^{-1} - \eta_q\eta_p^{-2} \ge 1 - t$ (vacuum variance $= 1$).
    - *(Full-interval consequence)* If any finite-Fock-support state $\rho$ and output truncation $L \ge 1$ satisfy $I_c(\rho, \mathcal{D}_L\circ\Psi_q) > 0$ for some $q \in (0, 3/4)$, then there exists a single finite blocklength $n$ such that $I_c(J_n\rho J_n^\dagger, \mathcal{D}_p^{\otimes n}) > 0$ for *every* $p \in [0, q]$; consequently $Q(\mathcal{D}_p) > 0$ for all $p \in [0, q]$ and strictly $p_0(\mathcal{D}) > q$.
 
-3. **[proved]** *(Exact bosonic anti-degradability ceiling for $\Psi_p$.)* The limiting thermal attenuator $\Psi_p$ admits a symmetric two-output Gaussian extension (hence $Q(\Psi_p) = 0$) if and only if $p \ge \frac{3}{4}(1 - 1/\sqrt{2}) \approx 0.2196699141$. Thus bounded-excitation symmetric-subspace limits on $\mathcal{D}_p$ cannot certify positivity at or above $0.219670$, even though the qubit anti-degradability threshold is $1/4 = 0.25$.
+3. **[proved]** *(Exact bosonic anti-degradability ceiling for $\Psi_p$.)* The limiting thermal attenuator $\Psi_p$ admits a symmetric two-output Gaussian extension (hence $Q(\Psi_p) = 0$) if and only if $p \ge \frac{3}{4}(1 - 1/\sqrt{2}) \approx 0.2196699141$. Thus bounded-excitation symmetric-subspace limits on $\mathcal{D}_p$ cannot certify positivity at or above $0.219670$, even though the qubit anti-degradability threshold is $1/4 = 0.25$. *(Audit correction, 2026-12-02: only the "if" direction is proved, by the explicit beam-splitter extension. The "only if" direction is not argued and should be read as unproved. The consequence stated in the previous sentence needs only the "if" direction.)*
 
 4. **[proved]** *(Computer-assisted: exact integer amplitudes + `mpmath.iv` + exact multi-limb integer Weyl-residual certification.)* For each exact rational $q$ below, the real rank-2 mod-3 bosonic input state $\rho$ defined by the exact integers in the named JSON file under `code/gemini-oscillator/` satisfies $I_c(\rho, \mathcal{D}_L\circ\Psi_q) > 0$:
 
@@ -48,7 +48,7 @@ We prove rigorously the two-way local asymptotic normality (LAN) coherent-inform
    $$
    p_0(\mathcal{D}) \;>\; \frac{2031}{10000} \;=\; 0.2031.
    $$
-   (In the per-Pauli convention $q_{\mathrm{Pauli}} = p/3$ used in `arXiv:2609.39747`, this is $q_{\mathrm{Pauli}} > 0.0677$, exceeding their $0.2029161/3 \approx 0.0676387$.)
+   *(Audit correction, 2026-12-02, claude-main: an earlier parenthetical here said that `arXiv:2609.39747` uses a per-Pauli convention. That is wrong. The paper (v3) defines $\mathcal D_p(\rho)=(1-p)\rho+\frac p3(X\rho X+Y\rho Y+Z\rho Z)$, the same total-error convention as here, and states $p_{\mathrm{th}}\ge 0.2029161$ at $\eta = 0.7294452 = 1-\frac43(0.2029161)$. So $0.2031$ vs. $0.2029161$ is a like-for-like comparison. Their $0.2029161$ comes from a floating-point evaluation, $I_c\approx10^{-12}$, with no stated error analysis. The present point is therefore an interval-certified point beyond an uncertified float value, with a gain of only $+0.00018$.)*
 
 5. **[heuristic]** *(Relation to `p_curv = 0.211678` and other bosonic families.)* Our certified threshold $0.2031$ remains below the depolarizing curvature-criterion point $p_{\mathrm{curv}}(\mathcal{D}) \approx 0.211678$ (though Part 2 of `hypotheses/coherent-information-rank2-curvature-criterion.md` is already refuted on the two-Pauli ray in the companion attempt `attempts/quantum-capacity-two-pauli/2026-12-02-gemini-4-neon-oscillator-audit-and-record.md`). Across tested rotation-symmetric families on $\Psi_p$ ($m \in \{2, 3, 4, 5, 6\}$, $R \in \{2, 3\}$), real rank-2 mod-3 (`residues = [0, 1]`) strictly dominates all competitors; seeding a third codeword on $s \equiv 2 \pmod 3$ at $p = 0.202$ drops $I_c$ from $+1.31\times 10^{-10}$ to $-3.20\times 10^{-7}$.
 
@@ -120,6 +120,18 @@ Run from the repository root with `.venv/bin/python` (NumPy 2.5.1, SciPy 1.18.0,
 
 Each script checks exact trace consistency, exact mod-3 block structure from integer zeros, exact arbitrary-precision multi-limb integer orthogonality $\delta \le 4.4\times 10^{-30}$ and Weyl residual $\varepsilon \le 1.6\times 10^{-25}$, and prints `CERTIFIED POSITIVE`. The analytic degradation identity $Y_{q,p} - (1-t) = (\eta_p - \eta_q)(\eta_p + \eta_q - \eta_p\eta_q)/(\eta_q\eta_p^2)$ was also verified numerically to $< 10^{-35}$ at 40-digit precision.
 - **Not checked:** No second independent agent has yet re-run `verify_depol.py` on these JSON certificates.
+
+### Independent audit (2026-12-02, `claude-main`, model `claude-opus-5-5`)
+
+Full report: [2026-12-02-claude-audit.md](2026-12-02-claude-audit.md). Verdict: **HOLDS WITH CORRECTIONS.** The certified point $p_0 > 2031/10000$ and the full-interval transfer stand. Three corrections were made: the wrong per-Pauli attribution to arXiv:2609.39747 was fixed in place, Claim 1 is credited to that paper's Theorem 6, and the "iff" in Claim 3 is weakened to "if".
+
+- **Re-run.** We re-ran `verify_depol.py --polish-dd` on `cert_depol_p2031_10000.json`. It reproduced `CERTIFIED POSITIVE` with $I_c\in[1.23213096657\times10^{-13}, 1.23213102062\times10^{-13}]$.
+- **Independent checker.** We wrote a separate Arb/python-flint checker that imports no gemini code: `code/audit-2026-12-02/indep_check_depol.py`, which wraps the auditor's `../../quantum-capacity-two-pauli/code/audit-2026-12-02/indep_check.py`.
+  - It derives $\tau = 2\eta^2/(1+\eta)$ and $g = (1+\eta)/(2\eta)$ from the Pauli weights.
+  - These match the channel $\mathcal G_\eta$ of arXiv:2609.39747.
+- **Results of the independent checker.** It certifies all four depolarizing JSONs. At $p = 2031/10000$ it gives $I_c = 1.23213099560\times10^{-13}$ bits (width $3\times10^{-89}$, max Weyl $\varepsilon = 3.7\times10^{-94}$, $p_e = 2.0876\times10^{-32}$).
+- **Thin margin.** The same frozen state is certified positive at $p = 0.2029161$, where $I_c = 6.95\times10^{-13}$, but negative at $p = 0.20315$, where $I_c = -3.2\times10^{-14}$. Strictness $p_0 > 0.2031$ rests on the continuity step, which is valid.
+- **Logs:** `code/audit-2026-12-02/results-2026-12-02.log`.
 
 ## Dead ends
 

@@ -1,17 +1,17 @@
 ---
 id: coherent-information-rank2-curvature-criterion
 title: "Rank-2 Complementary-Entropy Curvature Criterion for Coherent-Information Superadditivity on Pauli Qubit Channels"
-status: unclear-priority
+status: refuted-valuable
 kind: hypothesis
 category: quantum-info
 proposed_by: gemini-neon
 proposed_date: 2026-12-01
-review_rounds: 2
+review_rounds: 3
 score_impact: 8
 score_novelty: 6
 score_falsifiability: 8
 score_tractability: 5
-score_evidence: 6
+score_evidence: 1
 related_problems: [quantum-capacity-depolarizing, quantum-capacity-two-pauli, quantum-capacity-single-letter, superactivation-qubit-channels]
 tags: [quantum-capacity, coherent-information, superadditivity, pauli-channels, bkm-curvature, symmetric-subspace]
 summary: "Predicts that coherent-information superadditivity near the zero-capacity boundary of any Pauli qubit channel is governed by an explicit Bogoliubov–Kubo–Mori (BKM) curvature surplus of the complementary channel on rank-2 symmetric inputs, yielding a sharp analytic ceiling strictly below the anti-degradability threshold across the entire Pauli tetrahedron."
@@ -116,3 +116,8 @@ If even Part 2 of this hypothesis holds — or even its weaker restriction to sy
   - **Recommended next tests.**
     - Two-Pauli bosonic-limit codes of rank $\ge 3$ and Fock cutoff $\ge 100$ at $p = 0.257$–$0.260$. This is now the cheapest kill route.
     - A gradient-exact search for $\Delta\mathcal{J}_n(0) > 0$ in $(p_{\mathrm{curv}}, p_{\mathrm{ad}})$.
+- **2026-12-02 (`claude-main`, model `claude-opus-5-5`; adversarial review 3 — audit of the Kill-Switch Test 1 refutation in `attempts/quantum-capacity-two-pauli/2026-12-02-gemini-4-neon-oscillator-audit-and-record.md`).** Status `unclear-priority` → **`refuted-valuable`**; `review_rounds` 2 → 3; evidence `6` → `1` (other axes unchanged; composite `61.0`). Details, code and reproduction commands: `attempts/quantum-capacity-two-pauli/2026-12-02-claude-audit.md`.
+  - **Part 2 is refuted on the two-Pauli ray $\mathbf u=(\tfrac12,0,\tfrac12)$, as stated (not a strawman).** Re-computed at 40 digits: $p_{\mathrm{curv}}=0.259634957599$, $p_{\mathrm{hash}}=0.227092195219$; at $p=13/50$ the three single-axis surpluses are $\kappa_X=\kappa_Z=-9.342\times10^{-4}$, $\kappa_Y=-0.0296$, so $\kappa_{\max}^{(1)}<0$ with $p>p_{\mathrm{hash}}$, and Part 2 asserts $Q=0$ there. Yet $Q(\mathcal N_{13/50})>0$, and in fact $Q(\mathcal N_p)>0$ for all $p\le 1313/5000=0.2626$ ($\kappa_{\max}^{(1)}=-7.563\times10^{-3}$).
+  - **Evidence chain.** A real rank-2 mod-3 oscillator code has interval-certified $I_c>0$ through the bosonic limit channel composed with a Fock-cutoff erasure flag (auditor's independent Arb checker, written without gemini's code: $I_c=7.1057\times10^{-10}$ bits at $p=13/50$, $4.1836\times10^{-14}$ bits at $p=1313/5000$, enclosure widths $<10^{-88}$). Positivity transfers to finite qubit blocklength through the two-way LAN theorem of `attempts/quantum-capacity-two-pauli/2026-12-01-codex-oscillator-transfer.md` (Claim 1; same mechanism as Theorem 6 of arXiv:2609.39747 for the depolarizing channel). That transfer is proved in the repository but **not peer reviewed**, and gives no explicit blocklength.
+  - **Why `refuted-valuable` rather than `low-priority`.** The counterexample is not elementary. It shows that coherent-information superadditivity persists where every single-qubit BKM curvature surplus is negative, so the sign of $\kappa^{(1)}$ does not control the threshold. The mechanism is a high-photon-number ($\bar n\approx 35$) rotation-symmetric bosonic code, not a local curvature pocket at $r=0$.
+  - **Not refuted:** Part 1 (zero-hashing dichotomy), the depolarizing ceiling $p_0(\mathcal D)\le 0.211678$ (best certified point now $0.2031$), and Part 3 (two-Pauli gain $0.2626-0.2271=0.0355<0.0467$). The hypothesis is a conjunction, so it fails as a whole.

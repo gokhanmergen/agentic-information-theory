@@ -1,0 +1,127 @@
+##### i2p_1313
+cert=attempts/quantum-capacity-two-pauli/code/gemini-oscillator/cert_2p_p1313_5000.json
+channel=twopauli p=1313/5000 (0.2626000000)  L=360  rank=2 input_levels=241
+Bloch multipliers {'X': '3687/5000', 'Y': '1187/2500', 'Z': '3687/5000'}; pole=Y; a=3687/5000 b=1187/2500
+G=13593969/11870000 (1.145237489469)  Y=11406031/11870000 (0.960912468408)  tau=3687/5000  g=3687/2374
+  channel check: (0, np.float64(1.0), np.float64(0.5530749789385003), 0.5530749789385005)
+  channel check: (1, np.float64(0.9999999999999999), np.float64(1.6983124684077504), 1.6983124684077509)
+  channel check: (5, np.float64(1.0000000000000016), np.float64(6.27926242628476), 6.2792624262847525)
+  channel check: (40, np.float64(1.0), np.float64(46.36257455770853), 46.36257455770851)
+  channel check: ('first-moment ratio', np.float64(1.0701576937392232), np.float64(1.0701576937392219))
+  reverse-order (Loss o Amp) float cross-check (tau', g', worst rel diff): (0.5921625105307498, 1.9339918841582602, 9.323019924831879e-14)
+built RB entries: 153600 in 3.4s
+Hermiticity violations: 0
+erasure prob p_e = [4.41079745633e-15 +/- 1.70e-27]
+RB components sizes: [240, 240, 240] (count 3); B components sizes: [120, 120, 120] (count 3)
+max Weyl eps = [2.424e-94 +/- 2.91e-98]
+S(B)  in [[4.3758673116395344531 +/- 3.21e-20], [4.3758673116395344531 +/- 3.21e-20]]
+S(RB) in [[4.3758673116394926172 +/- 3.51e-20], [4.3758673116394926172 +/- 3.51e-20]]
+I_c (bits) in [[4.18358329718315e-14 +/- 4.74e-29], [4.18358329718315e-14 +/- 4.74e-29]]   width [1.25e-89 +/- 3.94e-92]
+elapsed 66.9s
+CERTIFIED POSITIVE
+##### i_cert_2p_p523_2000
+cert=attempts/quantum-capacity-two-pauli/code/gemini-oscillator/cert_2p_p523_2000.json
+channel=twopauli p=523/2000 (0.2615000000)  L=330  rank=2 input_levels=211
+Bloch multipliers {'X': '1477/2000', 'Y': '477/1000', 'Z': '1477/2000'}; pole=Y; a=1477/2000 b=477/1000
+G=2181529/1908000 (1.143359014675)  Y=606157/636000 (0.953077044025)  tau=1477/2000  g=1477/954
+built RB entries: 126000 in 2.3s
+Hermiticity violations: 0
+erasure prob p_e = [3.04247189540e-14 +/- 1.78e-26]
+RB components sizes: [220, 220, 220] (count 3); B components sizes: [110, 110, 110] (count 3)
+max Weyl eps = [2.117e-94 +/- 3.14e-98]
+S(B)  in [[3.9951912071733143955 +/- 1.38e-21], [3.9951912071733143955 +/- 1.38e-21]]
+S(RB) in [[3.9951912071542457785 +/- 4.57e-20], [3.9951912071542457785 +/- 4.57e-20]]
+I_c (bits) in [[1.90686170443041e-11 +/- 3.40e-26], [1.90686170443041e-11 +/- 3.40e-26]]   width [1.03e-89 +/- 1.08e-93]
+elapsed 53.6s
+CERTIFIED POSITIVE
+##### i_cert_2p_p131_500
+cert=attempts/quantum-capacity-two-pauli/code/gemini-oscillator/cert_2p_p131_500.json
+channel=twopauli p=131/500 (0.2620000000)  L=360  rank=2 input_levels=241
+Bloch multipliers {'X': '369/500', 'Y': '119/250', 'Z': '369/500'}; pole=Y; a=369/500 b=119/250
+G=136161/119000 (1.144210084034)  Y=113839/119000 (0.956630252101)  tau=369/500  g=369/238
+built RB entries: 153600 in 3.2s
+Hermiticity violations: 0
+erasure prob p_e = [3.34042253167e-13 +/- 2.51e-25]
+RB components sizes: [240, 240, 240] (count 3); B components sizes: [120, 120, 120] (count 3)
+max Weyl eps = [2.386e-94 +/- 1.40e-98]
+S(B)  in [[4.3088541990826195642 +/- 3.61e-20], [4.3088541990826195642 +/- 3.61e-20]]
+S(RB) in [[4.3088541990806129954 +/- 7.00e-21], [4.3088541990806129954 +/- 7.00e-21]]
+I_c (bits) in [[2.00656875693281e-12 +/- 3.33e-27], [2.00656875693281e-12 +/- 3.33e-27]]   width [1.12e-89 +/- 4.30e-92]
+elapsed 70.0s
+CERTIFIED POSITIVE
+##### i_cert_2p_p1311_5000
+cert=attempts/quantum-capacity-two-pauli/code/gemini-oscillator/cert_2p_p1311_5000.json
+channel=twopauli p=1311/5000 (0.2622000000)  L=360  rank=2 input_levels=241
+Bloch multipliers {'X': '3689/5000', 'Y': '1189/2500', 'Z': '3689/5000'}; pole=Y; a=3689/5000 b=1189/2500
+G=13608721/11890000 (1.144551808242)  Y=11391279/11890000 (0.958055424727)  tau=3689/5000  g=3689/2378
+built RB entries: 153600 in 3.3s
+Hermiticity violations: 0
+erasure prob p_e = [9.53505595209e-14 +/- 4.65e-26]
+RB components sizes: [240, 240, 240] (count 3); B components sizes: [120, 120, 120] (count 3)
+max Weyl eps = [2.397e-94 +/- 2.90e-98]
+S(B)  in [[4.3175855253928608433 +/- 4.52e-20], [4.3175855253928608433 +/- 4.52e-20]]
+S(RB) in [[4.3175855253923948439 +/- 4.22e-20], [4.3175855253923948439 +/- 4.22e-20]]
+I_c (bits) in [[4.65999402961366e-13 +/- 3.20e-28], [4.65999402961366e-13 +/- 3.20e-28]]   width [1.14e-89 +/- 7.49e-93]
+elapsed 68.7s
+CERTIFIED POSITIVE
+##### i_cert_2p_p164_625
+cert=attempts/quantum-capacity-two-pauli/code/gemini-oscillator/cert_2p_p164_625.json
+channel=twopauli p=164/625 (0.2624000000)  L=360  rank=2 input_levels=241
+Bloch multipliers {'X': '461/625', 'Y': '297/625', 'Z': '461/625'}; pole=Y; a=461/625 b=297/625
+G=212521/185625 (1.144894276094)  Y=59368/61875 (0.959482828283)  tau=461/625  g=461/297
+built RB entries: 153600 in 3.2s
+Hermiticity violations: 0
+erasure prob p_e = [6.56557000337e-15 +/- 1.78e-27]
+RB components sizes: [240, 240, 240] (count 3); B components sizes: [120, 120, 120] (count 3)
+max Weyl eps = [2.419e-94 +/- 2.86e-98]
+S(B)  in [[4.3470276442346742652 +/- 1.49e-20], [4.3470276442346742652 +/- 1.49e-20]]
+S(RB) in [[4.3470276442340926367 +/- 2.31e-20], [4.3470276442340926367 +/- 2.31e-20]]
+I_c (bits) in [[5.81628462067169e-13 +/- 2.73e-28], [5.81628462067169e-13 +/- 2.73e-28]]   width [1.22e-89 +/- 2.71e-92]
+elapsed 66.9s
+CERTIFIED POSITIVE
+##### o_2p_2627
+cert=attempts/quantum-capacity-two-pauli/code/gemini-oscillator/cert_2p_p1313_5000.json
+channel=twopauli p=2627/10000 (0.2627000000)  L=360  rank=2 input_levels=241
+Bloch multipliers {'X': '7373/10000', 'Y': '2373/5000', 'Z': '7373/10000'}; pole=Y; a=7373/10000 b=2373/5000
+G=54361129/47460000 (1.145409376317)  Y=15212957/15820000 (0.961628128951)  tau=7373/10000  g=7373/4746
+built RB entries: 153600 in 3.2s
+Hermiticity violations: 0
+erasure prob p_e = [4.53234098602e-15 +/- 1.82e-27]
+RB components sizes: [240, 240, 240] (count 3); B components sizes: [120, 120, 120] (count 3)
+max Weyl eps = [2.428e-94 +/- 5.74e-100]
+S(B)  in [[4.3765111416652346595 +/- 2.06e-20], [4.3765111416652346595 +/- 2.06e-20]]
+S(RB) in [[4.3765111416655299553 +/- 3.14e-20], [4.3765111416655299553 +/- 3.14e-20]]
+I_c (bits) in [[-2.95295851844855e-13 +/- 4.47e-29], [-2.95295851844855e-13 +/- 4.47e-29]]   width [1.25e-89 +/- 2.84e-92]
+elapsed 69.7s
+CERTIFIED NEGATIVE
+##### o_2p_2630
+cert=attempts/quantum-capacity-two-pauli/code/gemini-oscillator/cert_2p_p1313_5000.json
+channel=twopauli p=263/1000 (0.2630000000)  L=360  rank=2 input_levels=241
+Bloch multipliers {'X': '737/1000', 'Y': '237/500', 'Z': '737/1000'}; pole=Y; a=737/1000 b=237/500
+G=543169/474000 (1.145926160338)  Y=152277/158000 (0.963778481013)  tau=737/1000  g=737/474
+built RB entries: 153600 in 3.3s
+Hermiticity violations: 0
+erasure prob p_e = [4.91715364509e-15 +/- 5.21e-28]
+RB components sizes: [240, 240, 240] (count 3); B components sizes: [120, 120, 120] (count 3)
+max Weyl eps = [2.425e-94 +/- 1.28e-98]
+S(B)  in [[4.3784434698731405954 +/- 4.44e-20], [4.3784434698731405954 +/- 4.44e-20]]
+S(RB) in [[4.3784434698744473813 +/- 4.46e-20], [4.3784434698744473813 +/- 4.46e-20]]
+I_c (bits) in [[-1.30678589977874e-12 +/- 5.98e-28], [-1.30678589977874e-12 +/- 5.98e-28]]   width [1.25e-89 +/- 2.79e-94]
+elapsed 70.1s
+CERTIFIED NEGATIVE
+##### gemini verify_iv.py re-run (cert_2p_p1313_5000)
+Certificate: attempts/quantum-capacity-two-pauli/code/gemini-oscillator/cert_2p_p1313_5000.json
+Channel: twopauli, p = 1313/5000 = 0.2626000000, rank = 2, input_levels = 241, output_levels = 360
+Exact symmetry detected: is_real=True, mod_m=3, residues=[0, 1]
+mpmath.iv dps = 45, polish_dps = 0, build = 58.93s, total = 66.78s
+Max Weyl eps <= 7.696e-30, max orthogonality delta <= 4.889e-30
+Erasure probability: [4.4107974563283e-15, 4.4107974563283e-15]
+I_c (bits) in [4.18358329715790083e-14, 4.1835832972084075e-14]
+Enclosure width: 5.0507e-25
+CERTIFIED POSITIVE
+.venv/bin/python   --channel twopauli --dps 45 --polish-dd  66.08s user 0.45s system 99% cpu 1:06.88 total
+##### codex oscillator-cert/verify.py (python-flint 0.9.0) on p513_2000.json
+p=513/2000, retained levels=90, precision=160 bits
+Erasure probability: [4.45486704871e-10 +/- 1.22e-22]
+Coherent information (bits): [4.148729648546657500272172e-8 +/- 1.74e-33]
+CERTIFIED POSITIVE

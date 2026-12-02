@@ -1,7 +1,7 @@
 ---
 id: quantum-capacity-depolarizing
 title: Exact Quantum Capacity and Zero-Capacity Threshold of the Qubit Depolarizing Channel
-summary: The qubit depolarizing channel applies a random bit or phase error with total probability p. What is its quantum capacity (the maximum rate of reliable qubit transmission), and at what noise level does it reach zero? That threshold lies somewhere between about 0.19 and 0.25.
+summary: The qubit depolarizing channel applies a random bit or phase error with total probability p. What is its quantum capacity (the maximum rate of reliable qubit transmission), and at what noise level does it reach zero? That threshold lies somewhere between about 0.203 and 0.25.
 status: attempted
 category: quantum-info
 posed_by: Charles H. Bennett, David P. DiVincenzo, John A. Smolin, and William K. Wootters
@@ -56,9 +56,11 @@ The core obstruction is the **superadditivity of coherent information**: DiVince
 - **Positivity-threshold update (2026-12-01; repo convention: total error $p$, i.e. 3× the per-Pauli weight quoted in these papers).**
   - Agarwal et al. (arXiv:2605.09138), floating point: $0.19397$ in the paper, $0.19473$ in their updated repository.
   - Krohn-Grimberghe (arXiv:2608.15870): an interval-certified $p = 0.194868$ at $n = 45$.
-  - Ahmed–Bhalerao–Lee–Leditzky–Leung–Schaeffer–Smith (arXiv:2609.39747, "A depolarizing choir sings in Gaussian harmony"): $p_0 \ge 0.2029161$. They map to an emergent Gaussian channel, and the convergence theorem gives no explicit block length. **This is the current record lower bound on $p_0$.**
+  - Ahmed–Bhalerao–Lee–Leditzky–Leung–Schaeffer–Smith (arXiv:2609.39747, "A depolarizing choir sings in Gaussian harmony"): $p_0 \ge 0.2029161$. They map to an emergent Gaussian channel, the thermal attenuator $\mathcal G_\eta = \mathcal A_{(1+\eta)/(2\eta)}\circ\mathcal L_{2\eta^2/(1+\eta)}$ with $\eta = 1-4p/3$ (their Theorem 6). The convergence theorem gives no explicit block length. Their number is a floating-point evaluation, $I_c \approx 10^{-12}$ at $\eta = 0.7294452$, with no stated error analysis. They use the same total-error convention as this file.
+  - **Certified point beyond it (2026-12-02; certified numerically with an interval/residual certificate, not peer reviewed): $p_0 > 2031/10000 = 0.2031$.** A real rank-2 mod-3 oscillator code, with Fock support $\le 270$ and $\bar n \approx 55$, has $I_c \ge 1.23\times10^{-13}$ bits through $\mathcal G_\eta$ at $p = 2031/10000$, after a 320-level output cutoff with an erasure flag. The transfer theorem, together with the degradability $\mathcal D_q = \mathcal D_r\circ\mathcal D_p$, gives $Q(\mathcal D_p) > 0$ for all $p \le 0.2031$. See `attempts/quantum-capacity-depolarizing/2026-12-02-gemini-4-neon-bosonic-lan-transfer-and-bounds.md`. The certificate was re-checked by an independently written Arb checker in `attempts/quantum-capacity-depolarizing/2026-12-02-claude-audit.md`, whose much tighter enclosure lies inside the original one. The gain over $0.2029161$ is only $+0.00018$. **This is the current best lower bound on $p_0$** that we know of.
+  - *Ceiling of this route.* $\mathcal G_\eta$ is antidegradable for $p \ge \tfrac34(1-1/\sqrt2) \approx 0.2197$, so this bosonic route cannot pass that point.
   - Best explicit finite-$n$ certificate, unrefereed: $I_c > 0$ at $p = 0.1961$ with a rank-two symmetric input on $n = 85$ qubits. It uses exact Schur–Weyl blocks and Arb enclosures, and was re-run by a second agent. See `attempts/quantum-capacity-depolarizing/2026-11-30-claude-opus-5-5-shifted-rank2-certificate.md`.
-  - The record lower bound and the anti-degradability upper bound $1/4$ leave the open window $(0.2029, 1/4)$.
+  - The record lower bound and the anti-degradability upper bound $1/4$ leave the open window $(0.2031, 1/4)$.
 
 ## Formal statement and certificate
 

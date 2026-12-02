@@ -1,0 +1,107 @@
+##### idep_2031
+cert=attempts/quantum-capacity-depolarizing/code/gemini-oscillator/cert_depol_p2031_10000.json
+channel=depol p=2031/10000 (0.2031000000)  L=320  rank=2 input_levels=271
+Bloch multipliers {'X': '1823/2500', 'Y': '1823/2500', 'Z': '1823/2500'}; pole=X; a=1823/2500 b=1823/2500
+G=1823/2500 (0.729200000000)  Y=2926671/4557500 (0.642165880417)  tau=3323329/5403750  g=4323/3646
+  channel check: (0, np.float64(1.0), np.float64(0.18568294020844764), 0.18568294020844767)
+  channel check: (1, np.float64(0.9999999999999999), np.float64(0.9148829402084477), 0.9148829402084476)
+  channel check: (5, np.float64(1.0000000000000013), np.float64(3.831682940208454), 3.831682940208448)
+  channel check: (40, np.float64(0.999999999999994), np.float64(29.35368294020827), 29.353682940208447)
+  channel check: ('first-moment ratio', np.float64(0.8539320816083684), np.float64(0.8539320816083678))
+  reverse-order (Loss o Amp) float cross-check (tau', g', worst rel diff): (0.5435170597915524, 1.3416322208536746, 1.1160631523141465e-13)
+built RB entries: 133200 in 3.3s
+Hermiticity violations: 0
+erasure prob p_e = [2.08761920319e-32 +/- 2.37e-45]
+RB components sizes: [213, 213, 214] (count 3); B components sizes: [106, 107, 107] (count 3)
+max Weyl eps = [3.743e-94 +/- 4.18e-98]
+S(B)  in [[2.8644802352417545843 +/- 3.69e-22], [2.8644802352417545843 +/- 3.69e-22]]
+S(RB) in [[2.8644802352416313712 +/- 8.09e-22], [2.8644802352416313712 +/- 8.09e-22]]
+I_c (bits) in [[1.23213099560487e-13 +/- 4.04e-28], [1.23213099560487e-13 +/- 4.04e-28]]   width [3.25e-89 +/- 1.07e-92]
+elapsed 52.5s
+CERTIFIED POSITIVE
+##### i_cert_depol_p507_2500
+cert=attempts/quantum-capacity-depolarizing/code/gemini-oscillator/cert_depol_p507_2500.json
+channel=depol p=507/2500 (0.2028000000)  L=340  rank=2 input_levels=271
+Bloch multipliers {'X': '456/625', 'Y': '456/625', 'Z': '456/625'}; pole=X; a=456/625 b=456/625
+G=456/625 (0.729600000000)  Y=182689/285000 (0.641014035088)  tau=415872/675625  g=1081/912
+built RB entries: 147600 in 3.4s
+Hermiticity violations: 0
+erasure prob p_e = [1.61151977660e-39 +/- 2.84e-51]
+RB components sizes: [226, 227, 227] (count 3); B components sizes: [113, 113, 114] (count 3)
+max Weyl eps = [3.646e-94 +/- 1.86e-98]
+S(B)  in [[2.8464832184287843909 +/- 4.75e-20], [2.8464832184287843909 +/- 4.75e-20]]
+S(RB) in [[2.8464832184280090813 +/- 2.09e-20], [2.8464832184280090813 +/- 2.09e-20]]
+I_c (bits) in [[7.75309626585139e-13 +/- 1.84e-28], [7.75309626585139e-13 +/- 1.84e-28]]   width [3.61e-89 +/- 3.14e-93]
+elapsed 60.8s
+CERTIFIED POSITIVE
+##### i_cert_depol_p203_1000
+cert=attempts/quantum-capacity-depolarizing/code/gemini-oscillator/cert_depol_p203_1000.json
+channel=depol p=203/1000 (0.2030000000)  L=320  rank=2 input_levels=271
+Bloch multipliers {'X': '547/750', 'Y': '547/750', 'Z': '547/750'}; pole=X; a=547/750 b=547/750
+G=547/750 (0.729333333333)  Y=263291/410250 (0.641781840341)  tau=299209/486375  g=1297/1094
+built RB entries: 133200 in 3.0s
+Hermiticity violations: 0
+erasure prob p_e = [8.15635622600e-34 +/- 4.80e-47]
+RB components sizes: [213, 213, 214] (count 3); B components sizes: [106, 107, 107] (count 3)
+max Weyl eps = [3.674e-94 +/- 3.69e-98]
+S(B)  in [[2.8576904029434955244 +/- 9.61e-21], [2.8576904029434955244 +/- 9.61e-21]]
+S(RB) in [[2.8576904029434399488 +/- 4.81e-21], [2.8576904029434399488 +/- 4.81e-21]]
+I_c (bits) in [[5.55755855908170e-14 +/- 2.80e-29], [5.55755855908170e-14 +/- 2.80e-29]]   width [3.47e-89 +/- 2.16e-92]
+elapsed 50.5s
+CERTIFIED POSITIVE
+##### i_cert_depol_p4061_20000
+cert=attempts/quantum-capacity-depolarizing/code/gemini-oscillator/cert_depol_p4061_20000.json
+channel=depol p=4061/20000 (0.2030500000)  L=320  rank=2 input_levels=271
+Bloch multipliers {'X': '10939/15000', 'Y': '10939/15000', 'Z': '10939/15000'}; pole=X; a=10939/15000 b=10939/15000
+G=10939/15000 (0.729266666667)  Y=105338279/164085000 (0.641973848920)  tau=119661721/194542500  g=25939/21878
+built RB entries: 133200 in 3.1s
+Hermiticity violations: 0
+erasure prob p_e = [1.08262190896e-33 +/- 1.06e-45]
+RB components sizes: [213, 213, 214] (count 3); B components sizes: [106, 107, 107] (count 3)
+max Weyl eps = [3.737e-94 +/- 1.74e-98]
+S(B)  in [[2.8657801922406391563 +/- 4.18e-21], [2.8657801922406391563 +/- 4.18e-21]]
+S(RB) in [[2.8657801922405768279 +/- 9.31e-21], [2.8657801922405768279 +/- 9.31e-21]]
+I_c (bits) in [[6.23283865246065e-14 +/- 1.50e-29], [6.23283865246065e-14 +/- 1.50e-29]]   width [3.46e-89 +/- 2.04e-92]
+elapsed 50.9s
+CERTIFIED POSITIVE
+##### o_d_2029161
+cert=attempts/quantum-capacity-depolarizing/code/gemini-oscillator/cert_depol_p2031_10000.json
+channel=depol p=2029161/10000000 (0.2029161000)  L=320  rank=2 input_levels=271
+Bloch multipliers {'X': '1823613/2500000', 'Y': '1823613/2500000', 'Z': '1823613/2500000'}; pole=X; a=1823613/2500000 b=1823613/2500000
+G=1823613/2500000 (0.729445200000)  Y=2924435626231/4559032500000 (0.641459701424)  tau=3325564373769/5404516250000  g=4323613/3647226
+built RB entries: 133200 in 3.2s
+Hermiticity violations: 0
+erasure prob p_e = [2.08729949519e-32 +/- 3.59e-44]
+RB components sizes: [213, 213, 214] (count 3); B components sizes: [106, 107, 107] (count 3)
+max Weyl eps = [3.742e-94 +/- 6.18e-100]
+S(B)  in [[2.8639260834126940090 +/- 4.21e-20], [2.8639260834126940090 +/- 4.21e-20]]
+S(RB) in [[2.8639260834119992710 +/- 3.36e-20], [2.8639260834119992710 +/- 3.36e-20]]
+I_c (bits) in [[6.94737924431862e-13 +/- 3.02e-28], [6.94737924431862e-13 +/- 3.02e-28]]   width [3.25e-89 +/- 1.16e-92]
+elapsed 52.9s
+CERTIFIED POSITIVE
+##### o_d_20315
+cert=attempts/quantum-capacity-depolarizing/code/gemini-oscillator/cert_depol_p2031_10000.json
+channel=depol p=4063/20000 (0.2031500000)  L=320  rank=2 input_levels=271
+Bloch multipliers {'X': '10937/15000', 'Y': '10937/15000', 'Z': '10937/15000'}; pole=X; a=10937/15000 b=10937/15000
+G=10937/15000 (0.729133333333)  Y=105382031/164055000 (0.642357934839)  tau=119617969/194527500  g=25937/21874
+built RB entries: 133200 in 3.2s
+Hermiticity violations: 0
+erasure prob p_e = [2.08770086309e-32 +/- 1.64e-44]
+RB components sizes: [213, 213, 214] (count 3); B components sizes: [106, 107, 107] (count 3)
+max Weyl eps = [3.746e-94 +/- 2.00e-98]
+S(B)  in [[2.8646308442648385641 +/- 1.59e-20], [2.8646308442648385641 +/- 1.59e-20]]
+S(RB) in [[2.8646308442648707133 +/- 1.27e-21], [2.8646308442648707133 +/- 1.27e-21]]
+I_c (bits) in [[-3.21492170685197e-14 +/- 3.11e-31], [-3.21492170685197e-14 +/- 3.11e-31]]   width [3.25e-89 +/- 6.84e-94]
+elapsed 54.1s
+CERTIFIED NEGATIVE
+##### gemini verify_depol.py re-run (cert_depol_p2031_10000)
+Certificate: attempts/quantum-capacity-depolarizing/code/gemini-oscillator/cert_depol_p2031_10000.json
+Channel: depol, p = 2031/10000 = 0.2031000000, rank = 2, input_levels = 271, output_levels = 320
+Exact symmetry detected: is_real=True, mod_m=3, residues=[0, 1]
+mpmath.iv dps = 45, polish_dps = 0, build = 56.00s, total = 62.32s
+Max Weyl eps <= 1.037e-25, max orthogonality delta <= 4.369e-30
+Erasure probability: [2.0876192031848e-32, 2.087619203195e-32]
+I_c (bits) in [1.23213096656729995e-13, 1.23213102062105816e-13]
+Enclosure width: 5.40538e-21
+CERTIFIED POSITIVE
+.venv/bin/python   --dps 45 --polish-dd  61.67s user 0.41s system 99% cpu 1:02.43 total
