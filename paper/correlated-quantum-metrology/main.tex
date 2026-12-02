@@ -1,0 +1,1244 @@
+\documentclass[12pt,draftclsnofoot,onecolumn,journal]{IEEEtran}
+
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{mathtools}
+\usepackage{bm}
+\usepackage{booktabs}
+\usepackage{cite}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+\newtheorem{example}{Example}
+
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\kerop}{\operatorname{ker}}
+\newcommand{\col}{\operatorname{col}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\Fvar}{\mathcal{F}_{\mathrm{var}}^*}
+\newcommand{\Fadapt}{\mathcal{F}_{\mathrm{adapt}}^*}
+\newcommand{\LamSH}{\Lambda_{\mathrm{SH}}}
+\newcommand{\LamThreeP}{\Lambda_{\mathrm{3P}}}
+\newcommand{\Snh}{\mathcal{S}_N^{\mathrm{H}}}
+\newcommand{\Fqanc}{F_Q^{\mathrm{anc}}}
+\newcommand{\Fqpar}{F_Q^{\mathrm{par}}}
+\newcommand{\ket}[1]{\lvert #1 \rangle}
+\newcommand{\bra}[1]{\langle #1 \rvert}
+\newcommand{\braket}[2]{\langle #1 \vert #2 \rangle}
+\newcommand{\ketbra}[2]{\lvert #1 \rangle\langle #2 \rvert}
+
+\title{Exact Box-Constrained Variational Quantum Fisher Information and Schur--Hadamard Criterion for Correlated-Noise Quantum Metrology}
+
+\author{[Author list to be finalized prior to submission]%
+\thanks{Draft manuscript prepared for the \emph{IEEE Transactions on Information Theory}.
+Prepared and reviewed with AI assistance; independent human author verification and
+sign-off are required prior to submission.}}
+
+\markboth{Variational QFI and Schur--Hadamard Criterion for Correlated-Noise Metrology}%
+{Variational QFI and Schur--Hadamard Criterion for Correlated-Noise Metrology}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We determine the fundamental precision limits of frequency estimation across $N$ qubit
+probes evolving under spatially correlated Markovian Pauli noise with arbitrary noiseless
+ancillas, adaptive control, and fast quantum error correction (QEC). For correlated
+dephasing with an arbitrary positive semidefinite correlation matrix $\Sigma_N$ and
+additive local Hamiltonian $H_N = \sum_{j=1}^N g_j Z_j$, we prove that the optimal
+ancilla- and QEC-assisted quantum Fisher information (QFI) is sandwiched uniformly across
+all $(N, t, \gamma, \Sigma_N, g)$ within universal constants by the $\ell_\infty$-box
+variational functional $\mathcal{F}_{\mathrm{var}}^*(N,t,\gamma;\Sigma_N,g) =
+\max_{w \in [-1,1]^N} 4 t^2 (g^\top w)^2 / (1 + 4\gamma t\, w^\top \Sigma_N w)$,
+specifically $e^{-1}\mathcal{F}_{\mathrm{var}}^* \le F_Q^{\mathrm{anc}} \le
+\mathcal{F}_{\mathrm{adapt}}^* \le 2\mathcal{F}_{\mathrm{var}}^*$, with unit asymptotic
+ratio in both short-time and long-time limits. The converse uses an exact Gaussian
+Stinespring dilation and Sion's minimax theorem, collapsing the exponential-dimensional
+channel-extension semidefinite program (SDP) to an $N$-variable convex program;
+achievability uses an explicit single-ancilla QEC code realizing arbitrary interior
+weights $w \in [-1,1]^N$ combined with time-sliced raised-cosine spin squeezing. For
+general three-axis correlated Pauli noise $(\Sigma^{(X)},\Sigma^{(Y)},\Sigma^{(Z)})$, we
+prove that the exact asymptotic Heisenberg coefficient is governed by the Schur--Hadamard
+$\ell_\infty$-box linear program $\Lambda_{\mathrm{3P}} = \max\{g^\top w : w \in [-1,1]^N,
+\gamma_Z \Sigma^{(Z)} w = 0, \gamma_X \gamma_Y (\Sigma^{(X)} \odot \Sigma^{(Y)}) w = 0\}$,
+which collapses the $2^N$-dimensional operator-norm distance SDP exactly and predicts
+full-strength Heisenberg restoration whenever the signal escapes the Schur--Hadamard
+column space.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Quantum metrology, quantum Fisher information, correlated Markovian noise, quantum error
+correction, Schur--Hadamard product, minimax duality, Heisenberg limit.
+\end{IEEEkeywords}
+
+\section{Introduction}
+
+\IEEEPARstart{E}{stimating} an unknown physical parameter encoded in the Hamiltonian
+evolution of a quantum sensor array is a central problem in quantum estimation theory and
+quantum information processing~\cite{BraunsteinCaves1994,Escher2011,DemkowiczDobrzanski2012}.
+In the absence of environmental decoherence, preparing $N$ qubit probes in an entangled
+Greenberger--Horne--Zeilinger (GHZ) state yields a quantum Fisher information (QFI) scaling
+quadratically in both probe number $N$ and interrogation time $t$, $F_Q = \Theta(N^2 t^2)$,
+achieving the Heisenberg limit and outperforming the classical standard quantum limit
+(SQL) $F_Q = \Theta(N t)$ dictated by the quantum Cram\'er--Rao
+bound~\cite{BraunsteinCaves1994}. Under independent and identically distributed (i.i.d.)
+Markovian noise, however, entanglement advantages typically collapse to a constant-factor
+improvement over the SQL~\cite{Escher2011,DemkowiczDobrzanski2012,DemkowiczDobrzanskiMaccone2014},
+unless the signal Hamiltonian escapes the span of the Lindblad jump operators and their
+pairwise products---the celebrated Hamiltonian-not-in-Lindblad-span (HNLS) condition for
+error-corrected metrology~\cite{DemkowiczDobrzanski2017,Zhou2018,ZhouJiang2021}.
+
+Physical quantum sensor platforms---including trapped-ion chains, nitrogen-vacancy center
+ensembles, neutral-atom arrays, and optical lattice clocks---rarely experience strictly
+i.i.d.\ noise; instead, environmental fluctuations induce nontrivial \emph{spatial
+correlations} across the $N$ probes~\cite{JeskeColeHuelga2014,LaydenCappellaro2018,LaydenZhou2019,Chabuda2020}.
+While spatial noise correlations can either catastrophically degrade precision (as in
+collective dephasing, where QFI saturates to $O(t)$ independent of $N$) or restore
+Heisenberg scaling via decoherence-free subspaces (DFS) and spatial noise-filtering
+QEC codes~\cite{JeskeColeHuelga2014,LaydenCappellaro2018,LaydenZhou2019}, a unified
+closed-form characterization of the ultimate QFI across \emph{arbitrary} $N$-probe
+correlation matrices---simultaneously valid at finite interrogation time $t$, for
+inhomogeneous non-Toeplitz arrays, and for multi-axis noncommuting Pauli noise---has
+remained elusive. In particular, the general channel-extension semidefinite programming
+(SDP) bounds for adaptive Markovian metrology~\cite{FujiwaraImai2008,DemkowiczDobrzanski2017,ZhouJiang2021,WanLasenby2022,Kurdzialek2023}
+require optimizing over operators on the full $2^N$-dimensional Hilbert space, obscuring
+both the exact scaling dependence on the correlation matrices and the minimal QEC
+constructions achieving optimality.
+
+\subsection{Main Contributions}
+
+This paper establishes two exact structural theorems characterizing the optimal ancilla-,
+control-, and fast-QEC-assisted QFI $\Fqanc(\Lambda_{\omega,t}^{(N)})$ of an $N$-qubit
+array evolving under spatially correlated Markovian Pauli noise with local signal
+Hamiltonian $H_N = \sum_{j=1}^N g_j Z_j$ ($g \in \mathbb{R}^N$):
+
+\begin{enumerate}
+\item \emph{Exact Box-Constrained Variational Law for Correlated Dephasing
+(Theorem~\ref{thm:dephasing}):}
+For arbitrary positive semidefinite correlation matrix $\Sigma_N \in \mathbb{R}^{N\times N}_{\succeq 0}$,
+dephasing rate $\gamma \ge 0$, interrogation time $t > 0$, and couplings $g \in \mathbb{R}^N$,
+we define the $\ell_\infty$-box variational functionals
+\begin{align}\label{eq:intro-fvar}
+\Fvar(N,t,\gamma;\Sigma_N,g)
+&:= \max_{w \in [-1,1]^N} \frac{4 t^2 (g^\top w)^2}{1 + 4\gamma t\, w^\top \Sigma_N w}, \nonumber\\
+\Fadapt(N,t,\gamma;\Sigma_N,g)
+&:= \max_{\substack{w \in [-1,1]^N \\ 4\gamma t\, w^\top \Sigma_N w \le 1}} 4 t^2 (g^\top w)^2,
+\end{align}
+which satisfy $\Fvar \le \Fadapt \le 2\Fvar$ everywhere. We prove that
+\begin{equation}\label{eq:intro-sandwich}
+e^{-1}\Fvar(N,t,\gamma;\Sigma_N,g)
+\le \Fqanc\bigl(\Lambda_{\omega,t}^{(N)}\bigr)
+\le \Fadapt(N,t,\gamma;\Sigma_N,g)
+\le 2\Fvar(N,t,\gamma;\Sigma_N,g)
+\end{equation}
+unconditionally for every $(N,t,\gamma,\Sigma_N,g)$, with exact unit asymptotic ratio
+$\Fqanc/\Fvar \to 1$ in both the short-time ($t \to 0^+$) and long-time ($t \to \infty$)
+limits. The upper bound follows from a self-contained orthogonal-splitting adaptive
+Stinespring bound (Lemma~\ref{lem:adaptive-stinespring}), an exact Gaussian random-unitary
+dilation with zero time-discretization error, and Sion's minimax theorem~\cite{Sion1958}.
+Furthermore, spin-flip parity symmetry proves that $\Fadapt$ (and $\Fvar$ for parallel
+protocols) equals the \emph{exact} optimum of the full $2^N$-dimensional continuous-time
+channel-extension SDP~\cite{DemkowiczDobrzanski2017,ZhouJiang2021,WanLasenby2022},
+collapsing exponential dimension to an $N$-variable convex program. For achievability,
+we construct an explicit $2$-dimensional QEC code requiring only \emph{one} noiseless
+ancilla qubit that realizes \emph{every} fractional interior weight $w \in [-1,1]^N$ as
+an exact single-qubit logical dephasing channel with signal $g^\top w$ and noise rate
+$\gamma w^\top \Sigma_N w$; sequential reset-and-measure blocks prove the universal
+$e^{-1}$ lower bound, while time-sliced coupling to memory ancillas in a raised-cosine
+spin-squeezed state achieves unit asymptotic ratio in the long-time limit.
+Proposition~\ref{prop:regimes} shows that~\eqref{eq:intro-fvar} simultaneously recovers
+all five physical regimes---noiseless/DFS, uncorrelated SQL, collective saturation,
+translation-invariant critical super-SQL, and inhomogeneous block localization---while
+avoiding the unphysical $\ell_2$ blowup of unconstrained matrix-inverse formulas.
+
+\item \emph{Exact $\ell_\infty$-Box Schur--Hadamard Theorem for Multi-Axis Correlated
+Pauli Noise (Theorem~\ref{thm:multiaxis}):}
+Under general three-axis correlated Pauli noise with rates $\gamma_X,\gamma_Y,\gamma_Z \ge 0$
+and correlation matrices $\Sigma^{(X)},\Sigma^{(Y)},\Sigma^{(Z)} \succeq 0$, two-body
+cross-terms vanish identically in the commutator $[L_\alpha^{(X)}, L_\beta^{(Y)}]$,
+so the one-body $Z$-subspace of the Hermitian Lindblad span $\Snh$ coincides with
+$\col(\gamma_Z\Sigma^{(Z)}) + \col(\gamma_X\gamma_Y(\Sigma^{(X)}\odot\Sigma^{(Y)}))$,
+where $\odot$ denotes the entrywise Schur--Hadamard product~\cite{HornJohnson2012}.
+Defining the $\ell_\infty$-box linear program
+\begin{equation}\label{eq:intro-l3p}
+\LamThreeP := \max\Bigl\{ g^\top w : w \in [-1,1]^N,\;
+\gamma_Z \Sigma^{(Z)} w = 0,\;
+\gamma_X\gamma_Y\bigl(\Sigma^{(X)}\odot\Sigma^{(Y)}\bigr)w = 0 \Bigr\},
+\end{equation}
+we prove that the full $2^N$-dimensional operator-norm distance SDP collapses \emph{exactly}
+to $\min_{S \in \Snh} \|H_N - S\| = \LamThreeP$, and that
+\begin{equation}\label{eq:intro-hl}
+\Fqanc\bigl(\Lambda_{\omega,t}^{(N)}\bigr) \;\ge\; 4\,\LamThreeP^2\, t^2 \quad (\forall t > 0),
+\qquad
+\lim_{t \to \infty} \frac{\Fqanc\bigl(\Lambda_{\omega,t}^{(N)}\bigr)}{t^2} \;=\; 4\,\LamThreeP^2.
+\end{equation}
+Achievability is established constructively via an explicit product-purification plus
+tag-ancilla QEC code satisfying all Knill--Laflamme conditions~\cite{KnillLaflamme1997}
+for every feasible $w \in [-1,1]^N$ (and reducing to an ancilla-free GHZ code whenever
+$w \in \{-1,+1\}^N$ and $N \ge 3$). In particular, under full-strength correlated
+two-Pauli noise ($\Sigma^{(X)}_{jj} = \Sigma^{(Y)}_{jj} = 1$ for every qubit, where
+single-probe HNLS fails at every site), exact Heisenberg scaling $4 N^2 t^2$ is restored
+whenever $\one \in \ker(\Sigma^{(X)}\odot\Sigma^{(Y)})$, as in collective $X$-noise paired
+with staggered $Y$-noise. Finally, Proposition~\ref{prop:spiky} exhibits an explicit
+unit-diagonal family where the Euclidean kernel projection $\frac{1}{N}\|\Pi_{\ker}\one\|_2^2 \to 2/3$
+remains macroscopic yet $\LamSH = 1 + \sqrt{2N - 3} = \Theta(\sqrt{N})$, proving that the
+$\ell_\infty$-box criterion cannot be replaced by an $\ell_2$ projection condition.
+\end{enumerate}
+
+\subsection{Organization}
+
+Section~\ref{sec:prelim} defines the correlated Lindblad metrology model, formalizes
+$\Fqanc$, and proves the self-contained adaptive Stinespring QFI upper bound
+(Lemma~\ref{lem:adaptive-stinespring}). Section~\ref{sec:dephasing} states and proves
+Theorem~\ref{thm:dephasing} and Proposition~\ref{prop:regimes} for correlated dephasing.
+Section~\ref{sec:multiaxis} states and proves Theorem~\ref{thm:multiaxis},
+Corollary~\ref{cor:asymptotic-hl}, and Proposition~\ref{prop:spiky} for multi-axis
+correlated Pauli noise. Section~\ref{sec:numerics} presents numerical SDP and Lindblad--QEC
+simulations confirming all theoretical predictions. Section~\ref{sec:conclusion} concludes
+with open problems.
+
+\section{Preliminaries and Problem Formulation}\label{sec:prelim}
+
+\subsection{Notation and Correlated Pauli Master Equation}
+
+Let $\mathcal{H}_P = (\mathbb{C}^2)^{\otimes N}$ denote the Hilbert space of $N \ge 1$
+qubit probes, and let $X_j, Y_j, Z_j$ denote the Pauli operators acting on probe
+$j \in \{1,\dots,N\}$ and the identity $I$ on all remaining qubits. For vectors
+$u, v \in \mathbb{R}^N$, write $\|u\|_1 = \sum_{j=1}^N |u_j|$,
+$\|u\|_2 = (\sum_{j=1}^N u_j^2)^{1/2}$, $\|u\|_\infty = \max_j |u_j|$, and let
+$u \odot v \in \mathbb{R}^N$ denote the entrywise (Schur--Hadamard) product
+$(u \odot v)_j = u_j v_j$. Similarly, for $M, M' \in \mathbb{R}^{N\times N}$, let
+$(M \odot M')_{jk} = M_{jk} M'_{jk}$. By the Schur product theorem~\cite{HornJohnson2012},
+if $M, M' \in \mathbb{R}^{N\times N}_{\succeq 0}$ are real symmetric positive semidefinite
+(PSD), then $M \odot M' \in \mathbb{R}^{N\times N}_{\succeq 0}$. For any operator $A$ on a
+finite-dimensional Hilbert space, $\|A\|$ denotes the operator (spectral) norm and
+$\|A\|_1 = \Tr\sqrt{A^\dagger A}$ denotes the trace norm.
+
+Consider estimating an unknown scalar frequency $\omega \in \mathbb{R}$ encoded by an
+additive local Hamiltonian
+\begin{equation}\label{eq:hamiltonian}
+H_N = \sum_{j=1}^N g_j Z_j, \qquad g = (g_1,\dots,g_N)^\top \in \mathbb{R}^N,
+\end{equation}
+with uniform sensing corresponding to $g = \one := (1,\dots,1)^\top$. The probes evolve
+over total interrogation time $t > 0$ according to the Markovian Gorini--Kossakowski--Sudarshan--Lindblad
+master equation $\dot{\rho} = \mathcal{G}_{\omega}(\rho) := -i\omega[H_N,\rho] + \mathcal{L}_N(\rho)$,
+with spatially correlated three-axis Pauli dissipator
+\begin{equation}\label{eq:lindbladian}
+\mathcal{L}_N(\rho)
+= \sum_{a \in \{X,Y,Z\}} \gamma_a \sum_{j,k=1}^N \Sigma^{(a)}_{jk}
+\left(P_j^{(a)} \rho P_k^{(a)} - \frac{1}{2}\bigl\{P_k^{(a)} P_j^{(a)},\,\rho\bigr\}\right),
+\end{equation}
+where $P_j^{(X)} = X_j$, $P_j^{(Y)} = Y_j$, $P_j^{(Z)} = Z_j$, $\gamma_a \ge 0$ are noise
+rates, and each $\Sigma^{(a)} \in \mathbb{R}^{N\times N}_{\succeq 0}$ is a real symmetric
+PSD spatial correlation matrix (physically normalized to $\Sigma^{(a)}_{jj} = 1$, though
+our theorems hold for all $\Sigma^{(a)} \succeq 0$ without requiring unit diagonals).
+Factoring $\Sigma^{(a)} = A^{(a)} (A^{(a)})^\top$ with $A^{(a)} \in \mathbb{R}^{N\times r_a}$
+($r_a = \operatorname{rank}(\Sigma^{(a)})$) rewrites~\eqref{eq:lindbladian} in canonical
+Lindblad form $\mathcal{L}_N(\rho) = \sum_{\mu} \bigl(L_\mu \rho L_\mu^\dagger - \frac{1}{2}\{L_\mu^\dagger L_\mu,\rho\}\bigr)$
+with Hermitian jump operators
+\begin{equation}\label{eq:jumps}
+L_{\alpha}^{(a)} = \sqrt{\gamma_a}\sum_{j=1}^N A^{(a)}_{j\alpha} P_j^{(a)},
+\qquad a \in \{X,Y,Z\},\quad \alpha \in \{1,\dots,r_a\}.
+\end{equation}
+We denote the quantum channel generated over duration $\tau > 0$ by
+$\Lambda_{\omega,\tau}^{(N)} := \exp(\tau \mathcal{G}_\omega)$.
+
+\subsection{Ancilla- and Fast-Control-Assisted Quantum Fisher Information}
+
+For a smooth family of density matrices $\rho(\omega)$, the quantum Fisher information
+at $\omega$ is $F_Q(\rho(\omega)) = \Tr[\rho(\omega) L_{\mathrm{SLD}}^2]$, where the
+symmetric logarithmic derivative $L_{\mathrm{SLD}} = L_{\mathrm{SLD}}^\dagger$ satisfies
+$\partial_\omega \rho(\omega) = \frac{1}{2}\{\rho(\omega), L_{\mathrm{SLD}}\}$~\cite{BraunsteinCaves1994}.
+For any unbiased estimator $\hat{\omega}$ based on an arbitrary positive operator-valued
+measure (POVM) on $\rho(\omega)$, the quantum Cram\'er--Rao bound states
+$\Var(\hat{\omega}) \ge [F_Q(\rho(\omega))]^{-1}$, and for any Hermitian observable $O$
+the error-propagation inequality gives
+\begin{equation}\label{eq:err-prop}
+F_Q\bigl(\rho(\omega)\bigr)
+\;\ge\; \frac{\bigl(\partial_\omega \Tr[\rho(\omega) O]\bigr)^2}{\Var_{\rho(\omega)}(O)}.
+\end{equation}
+
+In the continuous-time adaptive control and fast-QEC paradigm~\cite{DemkowiczDobrzanski2017,Zhou2018,ZhouJiang2021,WanLasenby2022},
+the probes may be entangled with an arbitrary finite-dimensional noiseless ancilla system
+$\mathcal{H}_A$, and arbitrary noiseless completely positive trace-preserving (CPTP)
+control or QEC operations $\mathcal{C}_1,\dots,\mathcal{C}_{M-1}$ on $\mathcal{H}_P \otimes \mathcal{H}_A$
+may be interleaved between $M$ evolution steps of duration $\delta t = t/M$, producing
+the output state
+\begin{equation}\label{eq:adaptive-state}
+\rho_t^{(M)}(\omega) =
+\Bigl(\bigl(\Lambda_{\omega, t/M}^{(N)} \otimes \mathrm{id}_A\bigr) \circ \mathcal{C}_{M-1}
+\circ \cdots \circ \mathcal{C}_1 \circ
+\bigl(\Lambda_{\omega, t/M}^{(N)} \otimes \mathrm{id}_A\bigr)\Bigr)(\rho_0).
+\end{equation}
+We define the optimal ancilla- and fast-QEC-assisted QFI as
+\begin{equation}\label{eq:fq-anc-def}
+\Fqanc\bigl(\Lambda_{\omega,t}^{(N)}\bigr)
+:= \sup_{M \ge 1}\, \sup_{\mathcal{H}_A,\, \rho_0,\, \mathcal{C}_1,\dots,\mathcal{C}_{M-1}}
+F_Q\bigl(\rho_t^{(M)}(\omega)\bigr).
+\end{equation}
+Restricting to $M = 1$ (no intermediate controls) yields the parallel ancilla-assisted QFI
+$\Fqpar(\Lambda_{\omega,t}^{(N)})$. Because $\mathcal{G}_\omega$ is covariant with respect
+to $\omega$ (shifting $\omega \mapsto \omega + \omega_0$ is compensated by a known
+noiseless unitary rotation $e^{i\omega_0 t H_N}$ in the commuting case, or by local frame
+tracking in the general control model), $\Fqanc$ is independent of the operating point
+$\omega$ for correlated dephasing; for general multi-axis noise, all upper and lower bounds
+below hold uniformly at every operating point $\omega \in \mathbb{R}$.
+
+\subsection{Self-Contained Adaptive Stinespring Upper Bound}
+
+The following elementary lemma provides a self-contained finite-$M$ upper bound on adaptive
+channel estimation valid for any separable environment Hilbert space $\mathcal{H}_E$
+(including continuous Gaussian environments). It matches the continuous-time adaptive bound
+structure of~\cite{WanLasenby2022,Kurdzialek2023}.
+
+\begin{lemma}[Adaptive Stinespring QFI Bound]\label{lem:adaptive-stinespring}
+Let $\mathcal{E}_\omega(\rho) = \Tr_E[V_\omega \rho V_\omega^\dagger]$ be a smooth
+one-parameter family of quantum channels on $\mathcal{H}_P$ admitting an isometric
+Stinespring dilation $V_\omega : \mathcal{H}_P \to \mathcal{H}_P \otimes \mathcal{H}_E$
+($V_\omega^\dagger V_\omega = I_P$) that is strongly differentiable at $\omega$, with
+derivative $\dot{V}_\omega = \partial_\omega V_\omega$. Define the bounded Hermitian
+operators on $\mathcal{H}_P$:
+\begin{equation}\label{eq:alpha-beta-stinespring}
+\alpha := \dot{V}_\omega^\dagger \dot{V}_\omega, \qquad
+\beta := i \dot{V}_\omega^\dagger V_\omega.
+\end{equation}
+Then for any $M \ge 1$, any ancilla space $\mathcal{H}_A$, any initial state $\rho_0$ on
+$\mathcal{H}_P \otimes \mathcal{H}_A$, and any intermediate CPTP maps
+$\mathcal{C}_1,\dots,\mathcal{C}_{M-1}$, the $M$-step adaptive output state $\rho^{(M)}(\omega)$
+satisfies
+\begin{equation}\label{eq:lem-adapt}
+F_Q\bigl(\rho^{(M)}(\omega)\bigr)
+\;\le\; 4\Bigl(\sqrt{M \|\alpha - \beta^2\|} + M \|\beta\|\Bigr)^2.
+\end{equation}
+Moreover, for $M$ independent parallel uses $\mathcal{E}_\omega^{\otimes M}$ (with arbitrary
+entangled probe--ancilla input and no intermediate controls),
+\begin{equation}\label{eq:lem-par}
+F_Q^{\mathrm{par}}\bigl(\mathcal{E}_\omega^{\otimes M}\bigr)
+\;\le\; 4 M \|\alpha\| + 4 M (M - 1) \|\beta\|^2.
+\end{equation}
+\end{lemma}
+
+\begin{IEEEproof}
+Differentiating $V_\omega^\dagger V_\omega = I_P$ gives $\dot{V}_\omega^\dagger V_\omega + V_\omega^\dagger \dot{V}_\omega = 0$,
+so $\beta = i \dot{V}_\omega^\dagger V_\omega$ is Hermitian and $V_\omega^\dagger \dot{V}_\omega = i\beta$.
+Decompose $\dot{V}_\omega$ orthogonally relative to the range projector $V_\omega V_\omega^\dagger$:
+\begin{equation*}
+\dot{V}_\omega = V_\omega (i\beta) + \dot{V}_\perp,
+\qquad
+\dot{V}_\perp := (I - V_\omega V_\omega^\dagger)\dot{V}_\omega.
+\end{equation*}
+Then $V_\omega^\dagger \dot{V}_\perp = 0$ and
+$\dot{V}_\perp^\dagger \dot{V}_\perp = \dot{V}_\omega^\dagger (I - V_\omega V_\omega^\dagger)\dot{V}_\omega = \alpha - \beta^2 \succeq 0$.
+
+By convexity and data-processing monotonicity of QFI under partial trace, purifying
+$\rho_0$ to a pure state $\ket{\psi_0}$ and dilating each intermediate CPTP map
+$\mathcal{C}_m$ to a unitary $U_m$ on an enlarged noiseless ancilla space $\mathcal{H}_{A'}$
+does not decrease the QFI. Introducing $M$ fresh environment registers
+$\mathcal{H}_{E_1},\dots,\mathcal{H}_{E_M}$, the global purified state
+\begin{equation*}
+\ket{\Psi_M(\omega)} :=
+(V_\omega^{(M)} \otimes I) U_{M-1} \cdots U_1 (V_\omega^{(1)} \otimes I)\ket{\psi_0}
+\end{equation*}
+satisfies $\Tr_{E_1\dots E_M}\ketbra{\Psi_M(\omega)}{\Psi_M(\omega)} = \rho_{\mathrm{ext}}^{(M)}(\omega)$,
+and therefore
+\begin{equation*}
+F_Q\bigl(\rho^{(M)}(\omega)\bigr)
+\le F_Q\bigl(\ket{\Psi_M(\omega)}\bigr)
+= 4\bigl(\|\partial_\omega\ket{\Psi_M}\|^2 - |\braket{\Psi_M}{\partial_\omega\Psi_M}|^2\bigr)
+\le 4 \|\partial_\omega\ket{\Psi_M(\omega)}\|^2.
+\end{equation*}
+By the product rule and the orthogonal decomposition of $\dot{V}_\omega$,
+$\partial_\omega\ket{\Psi_M(\omega)} = \sum_{m=1}^M \ket{\Phi_m^\perp} + \sum_{m=1}^M \ket{\Phi_m^\parallel}$,
+where $\ket{\Phi_m^\perp}$ (respectively $\ket{\Phi_m^\parallel}$) replaces $V_\omega^{(m)}$
+by $\dot{V}_\perp^{(m)}$ (respectively $V_\omega^{(m)}(i\beta)$). For any $1 \le m < n \le M$,
+all operators acting after step $n$ are isometries and cancel in the inner product
+$\braket{\Phi_m^\perp}{\Phi_n^\perp}$; contracting over the fresh register $\mathcal{H}_{E_n}$
+leaves $V_\omega^{(n)\dagger}\dot{V}_\perp^{(n)} = 0$, hence $\braket{\Phi_m^\perp}{\Phi_n^\perp} = 0$
+for all $m \neq n$. By Pythagoras' theorem, letting $\ket{\psi_{m-1}}$ denote the normalized global state
+immediately preceding step $m$,
+\begin{equation*}
+\left\|\sum_{m=1}^M \ket{\Phi_m^\perp}\right\|^2
+= \sum_{m=1}^M \|\ket{\Phi_m^\perp}\|^2
+= \sum_{m=1}^M \bra{\psi_{m-1}} (\dot{V}_\perp^\dagger \dot{V}_\perp \otimes I)\ket{\psi_{m-1}}
+\le M \|\alpha - \beta^2\|.
+\end{equation*}
+Meanwhile, each $\|\ket{\Phi_m^\parallel}\| = \|(\beta \otimes I)\ket{\psi_{m-1}}\| \le \|\beta\|$,
+so the triangle inequality yields
+\begin{equation*}
+\|\partial_\omega\ket{\Psi_M(\omega)}\|
+\le \left\|\sum_{m=1}^M \ket{\Phi_m^\perp}\right\| + \sum_{m=1}^M \|\ket{\Phi_m^\parallel}\|
+\le \sqrt{M \|\alpha - \beta^2\|} + M\|\beta\|,
+\end{equation*}
+which proves~\eqref{eq:lem-adapt}. For parallel uses $\mathcal{E}_\omega^{\otimes M}$
+(where $V_\omega^{(m)}$ acts on the $m$-th distinct probe Hilbert space), all cross-terms
+$\braket{\Phi_m^\perp}{\Phi_n^\parallel}$ also vanish because $V_\omega^{(m)\dagger}\dot{V}_\perp^{(m)} = 0$
+on register $\mathcal{H}_{E_m}$ and operators on distinct probes commute. Expanding
+$\|\sum_m \ket{\Phi_m^\perp} + \sum_m \ket{\Phi_m^\parallel}\|^2$ before taking operator norms
+cancels the diagonal $\beta^2$ terms:
+\begin{align*}
+\|\partial_\omega\ket{\Psi_M(\omega)}\|^2
+&= \sum_{m=1}^M \bra{\psi_0}(\alpha - \beta^2)^{(m)}\ket{\psi_0}
++ \bra{\psi_0}\Bigl(\sum_{m=1}^M \beta^{(m)}\Bigr)^2\ket{\psi_0} \\
+&= \sum_{m=1}^M \bra{\psi_0}\alpha^{(m)}\ket{\psi_0}
++ \sum_{m \neq n} \bra{\psi_0}\beta^{(m)}\beta^{(n)}\ket{\psi_0}
+\;\le\; M\|\alpha\| + M(M-1)\|\beta\|^2,
+\end{align*}
+recovering~\eqref{eq:lem-par}~\cite{FujiwaraImai2008,DemkowiczDobrzanskiMaccone2014}.
+\end{IEEEproof}
+
+\section{Exact Variational QFI Law for Correlated Dephasing}\label{sec:dephasing}
+
+We now specialize to spatially correlated Markovian dephasing: $\gamma_Z = \gamma \ge 0$,
+$\gamma_X = \gamma_Y = 0$, and $\Sigma_N := \Sigma^{(Z)} \in \mathbb{R}^{N\times N}_{\succeq 0}$
+with factorization $\Sigma_N = A A^\top$, $A \in \mathbb{R}^{N\times r}$.
+
+\begin{theorem}[Exact Box-Constrained Variational Law for Correlated Dephasing]\label{thm:dephasing}
+Let $N \ge 1$, $t > 0$, $\gamma \ge 0$, $g \in \mathbb{R}^N$, and
+$\Sigma_N = A A^\top \in \mathbb{R}^{N\times N}_{\succeq 0}$ ($A \in \mathbb{R}^{N\times r}$).
+Recall $\Fvar(N,t,\gamma;\Sigma_N,g)$ and $\Fadapt(N,t,\gamma;\Sigma_N,g)$ from~\eqref{eq:intro-fvar}.
+Then:
+\begin{enumerate}
+\item[(a)] \emph{Exact Minimax Duality and Converse:} Both functionals admit exact convex duals
+\begin{align}
+\Fvar(N,t,\gamma;\Sigma_N,g)
+&= \min_{\alpha \in \mathbb{R}^r}
+\Bigl( t \|\alpha\|_2^2 + 4 t^2 \|g - \sqrt{\gamma} A\alpha\|_1^2 \Bigr), \label{eq:sion-var}\\
+\Fadapt(N,t,\gamma;\Sigma_N,g)
+&= \min_{\alpha \in \mathbb{R}^r}
+\Bigl( \sqrt{t}\,\|\alpha\|_2 + 2 t \|g - \sqrt{\gamma} A\alpha\|_1 \Bigr)^2, \label{eq:sion-adapt}
+\end{align}
+satisfy $\Fvar \le \Fadapt \le 2\Fvar$, and bound the optimal QFI unconditionally:
+\begin{equation}\label{eq:thm1-ub}
+\Fqpar\bigl(\Lambda_{\omega,t}^{(N)}\bigr) \;\le\; \Fvar(N,t,\gamma;\Sigma_N,g),
+\qquad
+\Fqanc\bigl(\Lambda_{\omega,t}^{(N)}\bigr) \;\le\; \Fadapt(N,t,\gamma;\Sigma_N,g).
+\end{equation}
+Moreover, $\Fadapt$ equals the exact optimum of the full $2^N$-dimensional continuous-time
+adaptive channel-extension SDP over all $(h_0, \alpha, \eta) \in \mathbb{R} \times \mathbb{C}^r \times \mathrm{Herm}(r)$~\cite{DemkowiczDobrzanski2017,ZhouJiang2021,WanLasenby2022}.
+
+\item[(b)] \emph{Universal Single-Ancilla QEC Achievability:} For every $w \in [-1,1]^N$,
+there exists an explicit $2$-dimensional code $\mathcal{C}_w \subset \mathcal{H}_P \otimes \mathbb{C}^2$
+using only \emph{one} noiseless ancilla qubit and a CPTP recovery map $\mathcal{R}_w$ under
+which fast QEC projects $\Lambda_{\omega,t}^{(N)}$ onto exact single-qubit logical dephasing
+with Hamiltonian $(g^\top w) Z_L$ and dephasing rate $\gamma (w^\top \Sigma_N w)$.
+Partitioning $[0,t]$ into $m = \max(1, \lceil 4\gamma t\, w^\top \Sigma_N w \rceil)$
+sequential blocks achieves
+\begin{equation}\label{eq:thm1-lb-1anc}
+\Fqanc\bigl(\Lambda_{\omega,t}^{(N)}\bigr)
+\;\ge\; \frac{1}{e}\,\Fvar(N,t,\gamma;\Sigma_N,g).
+\end{equation}
+In particular, for the unscaled functional
+\begin{equation*}
+\mathcal{F}_{\mathrm{var}}(N,t,\gamma;\Sigma_N,g)
+:= \max_{w\in[-1,1]^N} \frac{t^2(g^\top w)^2}{1 + \gamma t\, w^\top \Sigma_N w},
+\end{equation*}
+we obtain $e^{-1}\mathcal{F}_{\mathrm{var}} \le \Fqanc(\Lambda_{\omega,t}^{(N)}) \le 8\mathcal{F}_{\mathrm{var}}$.
+
+\item[(c)] \emph{Time-Sliced Spin Squeezing and Unit Asymptotic Sharpness:}
+For every $w \in [-1,1]^N$, writing $\Omega := g^\top w$, $\Gamma := \gamma w^\top \Sigma_N w$,
+and $x := 4\Gamma t$, time-sliced coupling of $\mathcal{C}_w$ to $K \to \infty$ noiseless
+memory ancillas initialized in a symmetric raised-cosine state achieves
+\begin{equation}\label{eq:thm1-lb-ss}
+\Fqanc\bigl(\Lambda_{\omega,t}^{(N)}\bigr)
+\;\ge\; 4\Omega^2 t^2 \cdot \max\left\{
+\max_{m \in \mathbb{Z}_{\ge 1}} \frac{e^{-x/m}}{m},\;
+\sup_{L \in \mathbb{Z}_{\ge 2}} \frac{\cos^2\!\bigl(\frac{\pi}{2L}\bigr)}{4\Delta_L^2 + x}
+\right\},
+\end{equation}
+where $\Delta_L^2 := \frac{1}{L}\sum_{m=-L+1}^{L-1} m^2 \cos^2\!\bigl(\frac{\pi m}{2L}\bigr) < L^2$.
+Consequently, for every fixed $N \ge 1$, $\gamma > 0$, $\Sigma_N \succeq 0$, and $g \neq 0$,
+\begin{equation}\label{eq:thm1-exact-limits}
+\lim_{t \to 0^+} \frac{\Fqanc\bigl(\Lambda_{\omega,t}^{(N)}\bigr)}{\Fvar(N,t,\gamma;\Sigma_N,g)} = 1,
+\qquad
+\lim_{t \to \infty} \frac{\Fqanc\bigl(\Lambda_{\omega,t}^{(N)}\bigr)}{\Fvar(N,t,\gamma;\Sigma_N,g)} = 1.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{IEEEproof}
+If $\gamma = 0$ or $\Sigma_N = 0$ (so $r = 0$), then $\Fvar = \Fadapt = 4 t^2 \|g\|_1^2$,
+achieved identically by the noiseless GHZ state $\frac{1}{\sqrt{2}}(\ket{s^*} + \ket{-s^*})$
+with $s^*_j = \operatorname{sgn}(g_j) \in \{-1,+1\}^N$ (setting $\operatorname{sgn}(0) = 1$).
+Assume henceforth $\gamma > 0$ and $r \ge 1$.
+
+\emph{Proof of (a).}
+First establish the Sion minimax identities~\eqref{eq:sion-var} and~\eqref{eq:sion-adapt}.
+Define the continuous bilinear function $\Phi(\alpha; w, z) := 2 t\, w^\top(g - \sqrt{\gamma} A\alpha) + \sqrt{t}\, z^\top \alpha$
+for $\alpha \in \mathbb{R}^r$ and $(w,z) \in \mathbb{R}^N \times \mathbb{R}^r$.
+For~\eqref{eq:sion-adapt}, let $Y := [-1,1]^N \times \{z \in \mathbb{R}^r : \|z\|_2 \le 1\}$,
+which is compact and convex. By Sion's minimax theorem~\cite{Sion1958},
+\begin{equation*}
+\inf_{\alpha \in \mathbb{R}^r} \max_{(w,z)\in Y} \Phi(\alpha; w, z)
+= \max_{(w,z)\in Y} \inf_{\alpha \in \mathbb{R}^r} \Phi(\alpha; w, z).
+\end{equation*}
+On the left-hand side, $\max_{w\in[-1,1]^N} w^\top(g - \sqrt{\gamma}A\alpha) = \|g - \sqrt{\gamma}A\alpha\|_1$
+and $\max_{\|z\|_2\le 1} z^\top\alpha = \|\alpha\|_2$, yielding
+$\inf_{\alpha\in\mathbb{R}^r}(\sqrt{t}\|\alpha\|_2 + 2 t \|g - \sqrt{\gamma}A\alpha\|_1)$
+(attained since the objective is continuous and coercive as $\|\alpha\|_2 \to \infty$).
+On the right-hand side, $\inf_{\alpha\in\mathbb{R}^r}[2 t g^\top w + \alpha^\top(\sqrt{t}z - 2 t \sqrt{\gamma} A^\top w)]$
+equals $2 t g^\top w$ if $z = 2\sqrt{\gamma t}\,A^\top w$ and $-\infty$ otherwise.
+The constraint $\|z\|_2 \le 1$ is equivalent to $\|2\sqrt{\gamma t}\,A^\top w\|_2^2 = 4\gamma t\, w^\top \Sigma_N w \le 1$.
+Because $w = 0$ is feasible, both sides are nonnegative; squaring yields~\eqref{eq:sion-adapt}.
+
+For~\eqref{eq:sion-var}, replace $Y$ by the compact convex set
+$\mathcal{K} := \{(w,z) \in \mathbb{R}^N \times \mathbb{R}^r : \|w\|_\infty^2 + \|z\|_2^2 \le 1\}$.
+For fixed $\alpha$, setting $p = \|w\|_\infty$ and $q = \|z\|_2$ ($p^2 + q^2 \le 1$, $p,q \ge 0$)
+and applying Cauchy--Schwarz gives
+\begin{equation*}
+\max_{(w,z)\in\mathcal{K}} \Phi(\alpha; w, z)
+= \max_{p^2 + q^2 \le 1}\bigl(2 t p \|g - \sqrt{\gamma}A\alpha\|_1 + \sqrt{t}\, q \|\alpha\|_2\bigr)
+= \sqrt{4 t^2 \|g - \sqrt{\gamma}A\alpha\|_1^2 + t \|\alpha\|_2^2}.
+\end{equation*}
+By Sion's minimax theorem, the minimum over $\alpha$ equals
+$\max\{2 t g^\top w : \|w\|_\infty^2 + 4\gamma t\, w^\top \Sigma_N w \le 1\}$.
+Squaring, any nonzero $w$ in this feasible set can be rescaled to $\hat{w} := w/\|w\|_\infty \in [-1,1]^N$,
+giving $4 t^2 (g^\top w)^2 \le 4 t^2 (g^\top w)^2 / (\|w\|_\infty^2 + 4\gamma t\, w^\top \Sigma_N w) = 4 t^2 (g^\top \hat{w})^2 / (1 + 4\gamma t\, \hat{w}^\top \Sigma_N \hat{w})$;
+conversely, any $\hat{w} \in [-1,1]^N$ maps via $w := \hat{w}/\sqrt{1 + 4\gamma t\, \hat{w}^\top \Sigma_N \hat{w}}$
+into $\{\|w\|_\infty^2 + 4\gamma t\, w^\top \Sigma_N w \le 1\}$ with the exact same objective value.
+This proves~\eqref{eq:sion-var}. Because $\max(a,b) \le a + b \le 2\max(a,b)$ for all $a,b \ge 0$,
+comparing $\max(\|w\|_\infty^2, 4\gamma t\, w^\top \Sigma_N w) \le 1$ against
+$\|w\|_\infty^2 + 4\gamma t\, w^\top \Sigma_N w \le 1$ immediately yields $\Fvar \le \Fadapt \le 2\Fvar$.
+
+Next we prove~\eqref{eq:thm1-ub} with zero discretization error. Fix any $M \ge 1$ and set
+$\delta t := t/M$. Because $H_N$ and $L_1,\dots,L_r$ are mutually commuting Hermitian operators
+diagonal in the computational basis $\{\ket{s} : s \in \{-1,+1\}^N\}$, the exact finite-step
+channel $\Lambda_{\omega,\delta t}^{(N)}$ acts on matrix elements as
+\begin{equation*}
+\Lambda_{\omega,\delta t}^{(N)}(\ketbra{s}{s'})
+= \exp\!\left(-i\omega\delta t\bigl(H_N(s) - H_N(s')\bigr)
+- \frac{\delta t}{2}\sum_{k=1}^r \bigl(L_k(s) - L_k(s')\bigr)^2\right)\ketbra{s}{s'}.
+\end{equation*}
+Hence $\Lambda_{\omega,\delta t}^{(N)}$ admits the exact Gaussian random-unitary representation
+\begin{equation*}
+\Lambda_{\omega,\delta t}^{(N)}(\rho)
+= \int_{\mathbb{R}^r} p(\xi)\, U(\omega,\xi)\,\rho\, U(\omega,\xi)^\dagger\, d\xi,
+\qquad
+U(\omega,\xi) := \exp\!\left(-i\omega\delta t\, H_N - i\sqrt{\delta t}\sum_{k=1}^r \xi_k L_k\right),
+\end{equation*}
+where $p(\xi) = (2\pi)^{-r/2} e^{-\|\xi\|_2^2/2}$. Fix an operating point $\omega_0 \in \mathbb{R}$
+and any gauge vector $\alpha \in \mathbb{R}^r$. By translation invariance of Lebesgue measure,
+shifting $\xi \mapsto \xi - \sqrt{\delta t}\,(\omega - \omega_0)\alpha$ defines an exact
+isometric Stinespring dilation $V_\omega : \mathcal{H}_P \to \mathcal{H}_P \otimes L^2(\mathbb{R}^r)$
+of $\Lambda_{\omega,\delta t}^{(N)}$:
+\begin{equation*}
+\bigl(V_\omega \ket{\psi}\bigr)(\xi)
+:= \sqrt{p\bigl(\xi - \sqrt{\delta t}\,(\omega - \omega_0)\alpha\bigr)}\,
+U\bigl(\omega,\; \xi - \sqrt{\delta t}\,(\omega - \omega_0)\alpha\bigr)\ket{\psi}.
+\end{equation*}
+Differentiating at $\omega = \omega_0$ and writing $\tilde{H}_\alpha := H_N - \sum_{k=1}^r \alpha_k L_k = \sum_{j=1}^N (g_j - \sqrt{\gamma}(A\alpha)_j) Z_j$ gives
+\begin{equation*}
+\bigl(\dot{V}_{\omega_0}\ket{\psi}\bigr)(\xi)
+= \left[\frac{\sqrt{\delta t}}{2}(\alpha^\top \xi) I - i\delta t\,\tilde{H}_\alpha\right]
+\bigl(V_{\omega_0}\ket{\psi}\bigr)(\xi).
+\end{equation*}
+Since $\int \xi\, p(\xi)\,d\xi = 0$ and $\int (\alpha^\top \xi)^2 p(\xi)\,d\xi = \|\alpha\|_2^2$,
+the operators~\eqref{eq:alpha-beta-stinespring} evaluate \emph{identically} to
+\begin{equation*}
+\alpha_{\mathrm{op}} = \dot{V}_{\omega_0}^\dagger \dot{V}_{\omega_0}
+= \frac{\delta t}{4}\|\alpha\|_2^2\, I + (\delta t)^2 \tilde{H}_\alpha^2,
+\qquad
+\beta_{\mathrm{op}} = i \dot{V}_{\omega_0}^\dagger V_{\omega_0}
+= -\delta t\,\tilde{H}_\alpha.
+\end{equation*}
+Crucially, $\alpha_{\mathrm{op}} - \beta_{\mathrm{op}}^2 = \frac{\delta t}{4}\|\alpha\|_2^2\,I$,
+and $\|\tilde{H}_\alpha\| = \max_{s\in\{\pm 1\}^N} |\sum_j (g_j - \sqrt{\gamma}(A\alpha)_j)s_j| = \|g - \sqrt{\gamma}A\alpha\|_1$.
+Applying Lemma~\ref{lem:adaptive-stinespring} with $M\delta t = t$:
+\begin{itemize}
+\item From~\eqref{eq:lem-adapt}, $F_Q(\rho_t^{(M)}(\omega_0)) \le 4\bigl(\sqrt{M \frac{\delta t}{4}\|\alpha\|_2^2} + M\delta t \|\tilde{H}_\alpha\|\bigr)^2 = (\sqrt{t}\|\alpha\|_2 + 2 t \|g - \sqrt{\gamma}A\alpha\|_1)^2$ for every $M \ge 1$ and every $\alpha \in \mathbb{R}^r$. Taking the supremum over $M$ and all protocols, then minimizing over $\alpha \in \mathbb{R}^r$ via~\eqref{eq:sion-adapt}, proves $\Fqanc(\Lambda_{\omega,t}^{(N)}) \le \Fadapt(N,t,\gamma;\Sigma_N,g)$.
+\item For $M = 1$ (parallel protocols),~\eqref{eq:lem-par} gives $\Fqpar(\Lambda_{\omega,t}^{(N)}) \le 4\|\alpha_{\mathrm{op}}\| = t\|\alpha\|_2^2 + 4 t^2 \|g - \sqrt{\gamma}A\alpha\|_1^2$; minimizing over $\alpha$ via~\eqref{eq:sion-var} proves $\Fqpar(\Lambda_{\omega,t}^{(N)}) \le \Fvar(N,t,\gamma;\Sigma_N,g)$.
+\end{itemize}
+
+To verify exact collapse of the full $2^N$-dimensional continuous-time adaptive SDP
+\begin{equation*}
+\inf_{h_0 \in \mathbb{R},\, \tilde{\alpha} \in \mathbb{C}^r,\, \eta = \eta^\dagger}
+4\bigl(\sqrt{t\|\mathcal{A}\|} + t\|\mathcal{B}\|\bigr)^2,
+\end{equation*}
+where $\mathcal{A} = \sum_{k=1}^r (\tilde{\alpha}_k I + \sum_l \eta_{kl} L_l)^\dagger(\tilde{\alpha}_k I + \sum_l \eta_{kl} L_l)$
+and $\mathcal{B} = H_N + h_0 I + \sum_k (\tilde{\alpha}_k + \tilde{\alpha}_k^*) L_k + \sum_{k,l} \eta_{kl} L_k L_l$~\cite{DemkowiczDobrzanski2017,ZhouJiang2021,WanLasenby2022},
+observe that $L_k(-s) = -L_k(s)$ and $H_N(-s) = -H_N(s)$ are odd under global spin flip
+$s \mapsto -s$, whereas $h_0 I$ and $L_k L_l$ are even. Setting $f_k(s) := \sum_l \eta_{kl} L_l(s)$
+(which is odd in $s$), averaging over $s$ and $-s$ gives
+\begin{equation*}
+\|\mathcal{A}\| = \max_{s\in\{\pm 1\}^N} \sum_{k=1}^r |\tilde{\alpha}_k + f_k(s)|^2
+\ge \max_s \frac{1}{2}\sum_{k=1}^r \bigl(|\tilde{\alpha}_k + f_k(s)|^2 + |\tilde{\alpha}_k - f_k(s)|^2\bigr)
+\ge \sum_{k=1}^r (\re\tilde{\alpha}_k)^2,
+\end{equation*}
+and similarly $\mathcal{B}(s) = \mathcal{B}_{\mathrm{odd}}(s) + \mathcal{B}_{\mathrm{even}}(s)$
+satisfies $\|\mathcal{B}\| \ge \max_s \frac{1}{2}|\mathcal{B}(s) - \mathcal{B}(-s)| = \|\mathcal{B}_{\mathrm{odd}}\| = \|g + 2\sqrt{\gamma}A(\re\tilde{\alpha})\|_1$.
+Setting $\alpha := -2\re\tilde{\alpha} \in \mathbb{R}^r$ shows that $h_0 = 0$, $\eta = 0$,
+and $\im\tilde{\alpha} = 0$ are globally optimal in the full $2^N$-dimensional SDP,
+whose value therefore equals $\Fadapt$ identically.
+
+\emph{Proof of (b).}
+Fix any $w \in [-1,1]^N$, and construct the product probe state
+\begin{equation*}
+\ket{\phi}_P := \bigotimes_{j=1}^N \left(\sqrt{\frac{1+w_j}{2}}\ket{0} + \sqrt{\frac{1-w_j}{2}}\ket{1}\right),
+\qquad
+\ket{\bar{\phi}}_P := X^{\otimes N}\ket{\phi}_P.
+\end{equation*}
+Adjoining a \emph{single} noiseless ancilla qubit $\mathcal{H}_A = \mathbb{C}^2$, define the
+orthonormal logical basis states
+\begin{equation}\label{eq:1anc-code}
+\ket{0_L} := \ket{\phi}_P \otimes \ket{0}_A,
+\qquad
+\ket{1_L} := \ket{\bar{\phi}}_P \otimes \ket{1}_A,
+\end{equation}
+code subspace $\mathcal{C}_w := \spn\{\ket{0_L},\ket{1_L}\}$, projector
+$P_{\mathcal{C}} = \ketbra{0_L}{0_L} + \ketbra{1_L}{1_L}$, and logical Pauli operator
+$Z_L = \ketbra{0_L}{0_L} - \ketbra{1_L}{1_L}$.
+Because $\braket{0}{1}_A = 0$, every probe operator $O \otimes I_A$ has zero off-diagonal
+element $\bra{0_L}(O\otimes I_A)\ket{1_L} = 0$. Moreover, $X^{\otimes N} Z_j X^{\otimes N} = -Z_j$
+implies $\bra{\bar{\phi}}Z_j\ket{\bar{\phi}} = -\bra{\phi}Z_j\ket{\phi} = -w_j$ and
+$\bra{\bar{\phi}}Z_j Z_m\ket{\bar{\phi}} = \bra{\phi}Z_j Z_m\ket{\phi}$. Consequently,
+\begin{equation*}
+P_{\mathcal{C}}(H_N \otimes I_A)P_{\mathcal{C}} = (g^\top w) Z_L,
+\qquad
+P_{\mathcal{C}}(L_k \otimes I_A)P_{\mathcal{C}} = \lambda_k Z_L,
+\qquad
+\lambda_k := \sqrt{\gamma}(A^\top w)_k.
+\end{equation*}
+Decompose $(L_k \otimes I_A) P_{\mathcal{C}} = \lambda_k Z_L + E_k$, where the off-code
+error operator $E_k := (I - P_{\mathcal{C}})(L_k \otimes I_A)P_{\mathcal{C}}$ acts as
+\begin{equation*}
+E_k \ket{0_L} = \ket{\psi_k}_P \otimes \ket{0}_A,
+\qquad
+E_k \ket{1_L} = -\bigl(X^{\otimes N}\ket{\psi_k}_P\bigr) \otimes \ket{1}_A,
+\end{equation*}
+with $\ket{\psi_k}_P := (L_k - \lambda_k I)\ket{\phi}_P \perp \ket{\phi}_P$ (here we used
+$(L_k + \lambda_k I)X^{\otimes N} = -X^{\otimes N}(L_k - \lambda_k I)$).
+Let $\{\ket{e_\nu}_P\}_{\nu=1}^d$ be an orthonormal basis of $\spn\{\ket{\psi_k}_P : 1 \le k \le r\}$
+(empty if all $\ket{\psi_k}_P = 0$) and set $\ket{\bar{e}_\nu}_P := X^{\otimes N}\ket{e_\nu}_P \perp \ket{\bar{\phi}}_P$.
+Define the Kraus operators
+\begin{equation*}
+R_0 := P_{\mathcal{C}}, \qquad
+R_\nu := \ket{0_L}\bra{e_\nu, 0} - \ket{1_L}\bra{\bar{e}_\nu, 1} \quad (\nu = 1,\dots,d).
+\end{equation*}
+The vectors $\{\ket{0_L},\ket{1_L},\ket{e_\nu,0},\ket{\bar{e}_\nu,1}\}$ are mutually
+orthonormal, so $Q := I - P_{\mathcal{C}} - \sum_{\nu=1}^d R_\nu^\dagger R_\nu$ is an
+orthogonal projector. Choosing an orthonormal basis $\{\ket{f_\mu}\}$ of $\ran(Q)$ and
+setting $R_{\mathrm{rst},\mu} := \ket{0_L}\bra{f_\mu}$ yields a CPTP recovery channel
+$\mathcal{R}_w(\sigma) := P_{\mathcal{C}}\sigma P_{\mathcal{C}} + \sum_\nu R_\nu \sigma R_\nu^\dagger + \sum_\mu R_{\mathrm{rst},\mu}\sigma R_{\mathrm{rst},\mu}^\dagger$
+mapping every density matrix strictly into $\mathcal{B}(\mathcal{C}_w)$.
+
+We compute the action of $\mathcal{T}_{\delta t}(\omega) := \mathcal{R}_w \circ (\Lambda_{\omega,\delta t}^{(N)} \otimes \mathrm{id}_A)$
+on any $\rho \in \mathcal{B}(\mathcal{C}_w)$. Because $R_\nu P_{\mathcal{C}} = 0$ and
+$R_{\mathrm{rst},\mu} P_{\mathcal{C}} = 0$, the Hamiltonian term contributes only through
+$P_{\mathcal{C}}(-i\omega[H_N\otimes I_A,\rho])P_{\mathcal{C}} = -i\omega(g^\top w)[Z_L,\rho]$.
+For the dissipator, $R_\nu E_k \ket{0_L} = \braket{e_\nu}{\psi_k}\ket{0_L}$ and
+$R_\nu E_k \ket{1_L} = (-1)(-1)\braket{\bar{e}_\nu}{X^{\otimes N}\psi_k}\ket{1_L} = \braket{e_\nu}{\psi_k}\ket{1_L}$
+carry the \emph{same} scalar factor $c_{\nu k} := \braket{e_\nu}{\psi_k}$ on both logical states,
+while $R_{\mathrm{rst},\mu} E_k = 0$. Therefore
+\begin{equation*}
+\sum_{\nu=1}^d R_\nu\left(\sum_{k=1}^r E_k \rho E_k^\dagger\right)R_\nu^\dagger
+= \left(\sum_{k=1}^r \sum_{\nu=1}^d |c_{\nu k}|^2\right)\rho
+= \left(\sum_{k=1}^r \|\ket{\psi_k}_P\|^2\right)\rho.
+\end{equation*}
+Meanwhile, $P_{\mathcal{C}} (L_k^2 \otimes I_A) P_{\mathcal{C}} = (\lambda_k^2 + \|\ket{\psi_k}_P\|^2) P_{\mathcal{C}}$,
+so the $-\|\ket{\psi_k}_P\|^2\rho$ anticommutator loss cancels $+\|\ket{\psi_k}_P\|^2\rho$
+identically, leaving
+\begin{equation*}
+\mathcal{T}_{\delta t}(\omega)(\rho)
+= \rho + \delta t\,\mathcal{L}_{\mathrm{eff},\omega}(\rho) + O(\delta t^2),
+\end{equation*}
+where the effective logical Lindbladian on $\mathcal{B}(\mathcal{C}_w)$ is pure single-qubit dephasing:
+\begin{equation}\label{eq:eff-lindblad}
+\mathcal{L}_{\mathrm{eff},\omega}(\rho_L)
+:= -i\omega\Omega [Z_L,\rho_L] + \Gamma (Z_L \rho_L Z_L - \rho_L),
+\qquad
+\Omega := g^\top w,\quad \Gamma := \sum_{k=1}^r \lambda_k^2 = \gamma\, w^\top \Sigma_N w.
+\end{equation}
+Because $\mathcal{T}_{t/M}(\omega)$ acts as a smooth $4\times 4$ linear map on the
+invariant subspace $\mathcal{B}(\mathcal{C}_w)$ with $\mathcal{T}_{t/M}(\omega) = \mathrm{id} + \frac{t}{M}\mathcal{L}_{\mathrm{eff},\omega} + O(M^{-2})$
+and $\partial_\omega \mathcal{T}_{t/M}(\omega) = \frac{t}{M}(-i\Omega[Z_L,\cdot]) + O(M^{-2})$,
+standard finite-dimensional semigroup convergence implies that both
+$\rho_L^{(M)}(\omega) := \mathcal{T}_{t/M}(\omega)^M(\rho_0)$ and
+$\partial_\omega\rho_L^{(M)}(\omega)$ converge uniformly to $e^{t\mathcal{L}_{\mathrm{eff},\omega}}(\rho_0)$
+and its $\omega$-derivative at rate $O(1/M)$.
+
+Initializing in $\ket{+_L} = \frac{1}{\sqrt{2}}(\ket{0_L} + \ket{1_L})$, evolving for time
+$\tau > 0$ under~\eqref{eq:eff-lindblad}, and measuring the fixed rotated observable
+$O_{\omega_0} := e^{-i\omega_0\Omega\tau Z_L} Y_L e^{i\omega_0\Omega\tau Z_L}$ at the
+operating point $\omega = \omega_0$ gives $\Tr[\rho_L(\omega_0) O_{\omega_0}] = 0$,
+$\Var_{\rho_L(\omega_0)}(O_{\omega_0}) = 1$, and
+$\bigl|\partial_\omega \Tr[\rho_L(\omega) O_{\omega_0}]\big|_{\omega=\omega_0}\bigr| = 2\Omega\tau e^{-2\Gamma\tau}$.
+By~\eqref{eq:err-prop} and the $M \to \infty$ limit, a single interrogation of duration $\tau$
+achieves QFI $4\Omega^2\tau^2 e^{-4\Gamma\tau}$. Dividing $[0,t]$ into $m \in \mathbb{Z}_{\ge 1}$
+independent sequential reset-and-measure blocks of duration $\tau = t/m$ (reusing the single
+quantum ancilla qubit when mid-circuit measurement and classical storage are allowed, or
+equivalently recording each block's outcome bit into an ancilla register via a CPTP
+measure-and-reset step within~\eqref{eq:fq-anc-def}) yields by additivity of Fisher information
+\begin{equation}\label{eq:m-block-lb}
+\Fqanc\bigl(\Lambda_{\omega,t}^{(N)}\bigr)
+\;\ge\; m \cdot 4\Omega^2 \left(\frac{t}{m}\right)^2 e^{-4\Gamma t/m}
+= \frac{4\Omega^2 t^2}{m}\, e^{-x/m},
+\qquad x := 4\Gamma t.
+\end{equation}
+Choose $w^*$ attaining $\Fvar(N,t,\gamma;\Sigma_N,g) = 4\Omega^2 t^2 / (1 + x)$ and set
+$m = \max(1, \lceil x \rceil)$:
+\begin{itemize}
+\item If $x \le 1$, then $m = 1$ and $(1 + x)e^{-x} \ge 2 e^{-1} > e^{-1}$ (since $(1+x)e^{-x}$ is strictly decreasing on $[0,\infty)$).
+\item If $x > 1$, then $x \le m < x + 1$, so $(1+x)/m > 1$ and $e^{-x/m} \ge e^{-1}$, hence $\frac{1+x}{m}e^{-x/m} > e^{-1}$.
+\end{itemize}
+Therefore $\Fqanc(\Lambda_{\omega,t}^{(N)}) \ge e^{-1}\Fvar(N,t,\gamma;\Sigma_N,g)$ for all
+$(N,t,\gamma,\Sigma_N,g)$, proving~\eqref{eq:thm1-lb-1anc}. Since
+$\mathcal{F}_{\mathrm{var}} \le \Fvar \le 4\mathcal{F}_{\mathrm{var}}$ and
+$\Fadapt \le 2\Fvar$, the unscaled sandwich $e^{-1}\mathcal{F}_{\mathrm{var}} \le \Fqanc \le 8\mathcal{F}_{\mathrm{var}}$
+follows immediately.
+
+\emph{Proof of (c).}
+Adjoin $K \ge 2$ noiseless memory ancilla qubits $A_1,\dots,A_K$ initialized in a pure
+state $\ket{\Psi_K}$ in the symmetric spin-$j$ subspace ($j = K/2$). Divide $[0,t]$ into
+$K$ slices of duration $\tau = t/K$; in slice $a \in \{1,\dots,K\}$, swap memory qubit $A_a$
+with the logical qubit $\mathcal{C}_w$ via a fast noiseless unitary, run the fast-QEC
+evolution~\eqref{eq:eff-lindblad} on $\mathcal{C}_w$ for duration $\tau$, and swap back.
+In the fast-QEC limit, the resulting state of $A_1\dots A_K$ is
+$\rho_K(\omega) = \mathcal{D}_{\omega\Omega\tau,\Gamma\tau}^{\otimes K}(\ketbra{\Psi_K}{\Psi_K})$,
+where $\mathcal{D}_{\phi,\gamma'}(\sigma) = \exp(-i\phi[Z,\cdot] + \gamma'(Z\cdot Z - \cdot))(\sigma)$
+is single-qubit dephasing with coherence factor $\eta := e^{-2\Gamma\tau}$.
+
+Let $J_x = \frac{1}{2}\sum_{a=1}^K X_a$ and $J_y = \frac{1}{2}\sum_{a=1}^K Y_a$ be collective
+spin operators on $A_1\dots A_K$, and apply the known frame rotation $e^{2i\omega_0 \Omega \tau J_z}$
+so we evaluate at $\omega = 0$. For any state $\ket{\Psi_K}$ with $\bra{\Psi_K}J_y\ket{\Psi_K} = 0$,
+the dual channel acts as $\mathcal{D}_{0,\Gamma\tau}^\dagger(Y_a) = \eta Y_a$ and
+$\mathcal{D}_{0,\Gamma\tau}^\dagger(Y_a Y_b) = \eta^2 Y_a Y_b$ ($a \neq b$), so
+\begin{equation*}
+\Var_{\rho_K(0)}(J_y)
+= \frac{K}{4} + \eta^2\left(\bra{\Psi_K}J_y^2\ket{\Psi_K} - \frac{K}{4}\right)
+= \eta^2 \Delta^2 J_y + (1 - \eta^2)\frac{K}{4},
+\end{equation*}
+where $\Delta^2 J_y := \bra{\Psi_K}J_y^2\ket{\Psi_K}$. Meanwhile,
+$\bigl|\partial_\omega \Tr[\rho_K(\omega) J_y]\big|_{\omega=0}\bigr| = 2\Omega\tau\eta \bra{\Psi_K}J_x\ket{\Psi_K}$.
+By~\eqref{eq:err-prop} and $\tau = t/K$,
+\begin{equation}\label{eq:finite-K-ss}
+F_Q\bigl(\rho_K(0)\bigr)
+\;\ge\; \frac{4\Omega^2\tau^2\eta^2 \bra{\Psi_K}J_x\ket{\Psi_K}^2}{\eta^2 \Delta^2 J_y + (1-\eta^2)\frac{K}{4}}
+\;=\; \frac{4\Omega^2 t^2 \bigl(\bra{\Psi_K}J_x\ket{\Psi_K} / (K/2)\bigr)^2}{4\Delta^2 J_y + K(\eta^{-2} - 1)}.
+\end{equation}
+Fix any integer $L \ge 2$ and assume $K > 2L$ is even. Let $\{\ket{m}_y : m = -j,\dots,j\}$
+be the symmetric eigenstates of $J_y$, ordered so that
+$\bra{m+1}_y J_x \ket{m}_y = \frac{1}{2}\sqrt{(j-m)(j+m+1)}$, and choose the raised-cosine state
+\begin{equation*}
+\ket{\Psi_{K,L}} := \sum_{m=-L+1}^{L-1} c_m \ket{m}_y,
+\qquad
+c_m := \frac{1}{\sqrt{L}}\cos\!\left(\frac{\pi m}{2L}\right).
+\end{equation*}
+Elementary trigonometric summation gives
+$\sum_{m=-L+1}^{L-1} c_m^2 = \frac{1}{2L}\sum_{m=-L+1}^{L-1}(1 + \cos\frac{\pi m}{L}) = 1$,
+and since $c_{\pm L} = 0$ and $\frac{1}{2}(c_{m+1} + c_{m-1}) = \cos(\frac{\pi}{2L}) c_m$,
+we obtain $\sum_{m=-L+1}^{L-2} c_m c_{m+1} = \cos(\frac{\pi}{2L})$.
+Moreover, $\bra{\Psi_{K,L}}J_y\ket{\Psi_{K,L}} = 0$ by parity, $\Delta^2 J_y = \Delta_L^2 < L^2$,
+and for $|m| \le L - 1$, $\frac{2}{K}\sqrt{(j-m)(j+m+1)} \ge \sqrt{1 - 4L^2/K^2} \to 1$ as $K \to \infty$.
+Since $K(\eta^{-2} - 1) = K(e^{4\Gamma t/K} - 1) \to 4\Gamma t = x$ as $K \to \infty$,
+taking $K \to \infty$ in~\eqref{eq:finite-K-ss} and combining with~\eqref{eq:m-block-lb}
+establishes~\eqref{eq:thm1-lb-ss}.
+
+Finally, we prove the exact asymptotic limits~\eqref{eq:thm1-exact-limits}.
+As $t \to 0^+$, $\Fadapt \le 4 t^2 \|g\|_1^2$ (setting $\alpha = 0$ in~\eqref{eq:sion-adapt}),
+while choosing $w_j = \operatorname{sgn}(g_j)$ and $m = 1$ in~\eqref{eq:m-block-lb} gives
+$\Fqanc \ge 4 t^2 \|g\|_1^2 e^{-O(t)}$, yielding $\lim_{t\to 0^+} \Fqanc/\Fvar = 1$.
+For $t \to \infty$, consider two exhaustive cases:
+\begin{itemize}
+\item \emph{Case 1 ($g \notin \col(\Sigma_N)$):}
+Then $\Lambda_0 := \max_{w\in[-1,1]^N \cap \kerop(\Sigma_N)} g^\top w > 0$ (attained at some $w_0$).
+At $w_0$, $\Gamma = 0$, so~\eqref{eq:m-block-lb} with $m = 1$ gives $\Fqanc \ge 4\Lambda_0^2 t^2$ for all $t > 0$.
+In~\eqref{eq:sion-adapt}, selecting $\alpha^*$ attaining $\min_{\alpha\in\mathbb{R}^r}\|g - \sqrt{\gamma}A\alpha\|_1 = \Lambda_0$
+(by $\ell_1/\ell_\infty$ LP duality, since $\col(A)^\perp = \kerop(\Sigma_N)$) gives
+$\Fadapt \le (\sqrt{t}\|\alpha^*\|_2 + 2 t \Lambda_0)^2 = 4\Lambda_0^2 t^2(1 + O(t^{-1/2}))$.
+Hence $\lim_{t\to\infty}\Fqanc/\Fvar = 1$.
+\item \emph{Case 2 ($g \in \col(\Sigma_N)$, $g \neq 0$):}
+Let $v := \Sigma_N^+ g \neq 0$, where $\Sigma_N^+$ is the Moore--Penrose pseudoinverse.
+Setting $\alpha = \gamma^{-1/2} A^+ g$ in~\eqref{eq:sion-adapt} makes $g - \sqrt{\gamma}A\alpha = 0$,
+yielding $\Fadapt \le t\|\alpha\|_2^2 = \frac{t}{\gamma} g^\top \Sigma_N^+ g$.
+Conversely, choosing $w := v/\|v\|_\infty \in [-1,1]^N$ gives $\Omega = g^\top\Sigma_N^+ g / \|v\|_\infty > 0$
+and $\Gamma = \gamma g^\top \Sigma_N^+ g / \|v\|_\infty^2 > 0$, so $\Omega^2/\Gamma = g^\top \Sigma_N^+ g / \gamma$
+and $x = 4\Gamma t \to \infty$. Setting $L = \lceil x^{1/4} \rceil$ in~\eqref{eq:thm1-lb-ss}
+gives $\cos^2(\frac{\pi}{2L}) = 1 - O(x^{-1/2})$ and $4\Delta_L^2 < 4 L^2 = O(x^{1/2})$,
+hence $\Fqanc \ge \frac{4\Omega^2 t^2}{x}(1 - O(x^{-1/2})) = \frac{t}{\gamma}(g^\top \Sigma_N^+ g)(1 - O(t^{-1/2}))$.
+Combining upper and lower bounds yields $\lim_{t\to\infty}\Fqanc/\Fvar = 1$.
+\end{itemize}
+This completes the proof of Theorem~\ref{thm:dephasing}.
+\end{IEEEproof}
+
+\begin{remark}[Universal Constant Strengthening]
+While the elementary single-ancilla protocol~\eqref{eq:thm1-lb-1anc} already guarantees the
+clean closed-form constant $e^{-1} > 0.3678$, evaluating the full combined bound~\eqref{eq:thm1-lb-ss}
+uniformly over all $x \ge 0$ improves the worst-case universal constant to $\ge 0.4481$
+(attained at $x \approx 4.4428$, or $\ge 0.4070$ when restricting sequential blocks to
+$m \in \{1,2\}$), and numerically optimizing the symmetric wavefunction $(c_m)$ reaches
+$\ge 0.4897$ (at $x \approx 3.0175$), while approaching $1$ in both extreme regimes
+$x \to 0^+$ and $x \to \infty$.
+\end{remark}
+
+We now show that the single variational law $\Fvar$ unifies all five canonical physical
+regimes of correlated dephasing.
+
+\begin{proposition}[Unification of Five Physical Regimes]\label{prop:regimes}
+For uniform couplings $g = \one$ and $\gamma > 0$, $\Fvar(N,t,\gamma;\Sigma_N,\one)$
+evaluates as follows:
+\begin{enumerate}
+\item \emph{Decoherence-free subspace ($\one \in \kerop(\Sigma_N)$):}
+$\Fvar = 4 N^2 t^2$ (attained at $w = \one$).
+\item \emph{Uncorrelated SQL ($\Sigma_N = I_N$):}
+$\Fvar = \frac{4 N^2 t^2}{1 + 4 N \gamma t} \to \frac{N t}{\gamma}$ as $t \to \infty$.
+\item \emph{Collective saturation ($\Sigma_N = \one\one^\top$):}
+$\Fvar = \frac{4 N^2 t^2}{1 + 4 N^2 \gamma t} \to \frac{t}{\gamma}$ as $t \to \infty$.
+\item \emph{Translation-invariant / constant-row-sum $\Sigma_N$ ($\Sigma_N \one = \lambda_0 \one$):}
+$\Fvar = \frac{4 N^2 t^2}{1 + 4 N \gamma \lambda_0 t}$ identically, capturing critical
+super-SQL scaling $\Theta\bigl(\min(N^2 t^2, \frac{t}{\gamma} N^{1+\beta})\bigr)$ whenever
+the zero-momentum spectral density scales as $\lambda_0 = \Theta(N^{-\beta})$, $\beta \in [0,1]$.
+\item \emph{Inhomogeneous block localization:} For $N \ge 3$ and
+$\Sigma_N = \begin{psmallmatrix} 1 & -1 \\ -1 & 1 \end{psmallmatrix} \oplus \one_{N-2}\one_{N-2}^\top$,
+whenever $8\gamma t(N-2) \ge 1$,
+\begin{equation}\label{eq:block-exact}
+\Fvar(N,t,\gamma;\Sigma_N,\one) \;=\; 16 t^2 + \frac{t}{\gamma},
+\end{equation}
+attained at the fractional vector $w^* = (1, 1, c^*, \dots, c^*)^\top$
+with $c^* = [8\gamma t(N-2)]^{-1} \in (0,1]$ (strictly interior whenever $8\gamma t(N-2) > 1$),
+matching the exact sum of the $2$-qubit DFS
+bound ($16 t^2$) and the $(N-2)$-qubit collective bound ($t/\gamma$). By contrast, the
+unconstrained $\ell_2$ spectral surrogate $4 t\, \one^\top(4\gamma\Sigma_N + (Nt)^{-1}I_N)^{-1}\one$
+diverges spuriously as $\ge 8 N t^2$.
+\end{enumerate}
+\end{proposition}
+
+\begin{IEEEproof}
+Items 1--3 are special cases of Item 4 with $\lambda_0 = 0, 1, N$, respectively. To prove
+Item 4, let $\Sigma_N \one = \lambda_0 \one$ ($\lambda_0 \ge 0$). For any $w \in [-1,1]^N$,
+define $\bar{w} := (\frac{1}{N}\one^\top w)\one \in [-1,1]^N$. Since $w - \bar{w} \perp \one$
+and $\Sigma_N \bar{w} \propto \one$, orthogonality yields
+$w^\top \Sigma_N w = \bar{w}^\top \Sigma_N \bar{w} + (w - \bar{w})^\top \Sigma_N (w - \bar{w}) \ge \bar{w}^\top \Sigma_N \bar{w}$
+while $\one^\top \bar{w} = \one^\top w$. Thus an optimizer of the form $w = c\one$
+($c \in [-1,1]$) exists, and $\frac{4 t^2 N^2 c^2}{1 + 4\gamma t N \lambda_0 c^2}$ is
+strictly increasing in $c^2$, attaining its maximum at $c = 1$.
+
+For Item 5, the two-qubit block has $(w_1,w_2)\Sigma_{\mathrm{blk}}(w_1,w_2)^\top = (w_1 - w_2)^2$,
+minimized at $w_1 = w_2 = 1$ (maximizing $w_1 + w_2 = 2$ with zero noise). For the remaining
+$N-2$ coordinates, writing $y := \sum_{j=3}^N w_j \in [-(N-2), N-2]$ gives objective
+$4 t^2 (2 + y)^2 / (1 + 4\gamma t y^2)$. By Cauchy--Schwarz,
+\begin{equation*}
+(2 + y)^2 = \left(2 \cdot 1 + \frac{1}{2\sqrt{\gamma t}} \cdot 2\sqrt{\gamma t}\, y\right)^2
+\le \left(4 + \frac{1}{4\gamma t}\right)(1 + 4\gamma t y^2),
+\end{equation*}
+with equality at $y^* = (8\gamma t)^{-1}$, which is feasible inside $[-(N-2), N-2]$
+whenever $8\gamma t(N-2) \ge 1$ (realized symmetrically by $w_j^* = y^*/(N-2) = c^*$).
+Multiplying by $4 t^2$ gives~\eqref{eq:block-exact}. On the same matrix,
+$v_0 := (1,1,0,\dots,0)^\top \in \kerop(\Sigma_N)$ yields
+$4 t\, \one^\top(4\gamma\Sigma_N + (Nt)^{-1}I_N)^{-1}\one \ge 4 t\, \frac{(\one^\top v_0)^2}{\|v_0\|_2^2 (Nt)^{-1}} = 8 N t^2$,
+which grows linearly with $N$ despite the $O(1)$ true precision.
+\end{IEEEproof}
+
+\section{Exact Schur--Hadamard Criterion for Multi-Axis Correlated Pauli Noise}\label{sec:multiaxis}
+
+We now analyze the full three-axis correlated Pauli master equation~\eqref{eq:lindbladian}
+with arbitrary $\gamma_X,\gamma_Y,\gamma_Z \ge 0$, arbitrary PSD correlation matrices
+$\Sigma^{(X)},\Sigma^{(Y)},\Sigma^{(Z)} \in \mathbb{R}^{N\times N}_{\succeq 0}$, and
+local Hamiltonian $H_N = \sum_{j=1}^N g_j Z_j$ ($g \in \mathbb{R}^N$).
+
+Let $\{L_\mu\}$ denote the complete set of Hermitian jump operators~\eqref{eq:jumps} across
+all active axes ($\gamma_a > 0$), and define the Hermitian Lindblad operator span
+\begin{equation}\label{eq:lindblad-span}
+\Snh := \spn_{\mathbb{C}}\bigl\{I,\, L_\mu,\, L_\mu L_\nu\bigr\} \cap \mathrm{Herm}(\mathcal{H}_P).
+\end{equation}
+Recall the $\ell_\infty$-box linear program $\LamThreeP$ from~\eqref{eq:intro-l3p}:
+\begin{multline}\label{eq:l3p-def}
+\LamThreeP\bigl(\gamma_X\Sigma^{(X)},\gamma_Y\Sigma^{(Y)},\gamma_Z\Sigma^{(Z)}; g\bigr) \\
+:= \max\Bigl\{ g^\top w : w \in [-1,1]^N,\;
+\gamma_Z\Sigma^{(Z)} w = 0,\;
+\gamma_X\gamma_Y\bigl(\Sigma^{(X)}\odot\Sigma^{(Y)}\bigr)w = 0 \Bigr\},
+\end{multline}
+which reduces in the correlated two-Pauli case ($\gamma_X,\gamma_Y > 0$, $\gamma_Z = 0$) to
+the \emph{Schur--Hadamard amplitude}
+\begin{equation}\label{eq:lsh-def}
+\LamSH\bigl(\Sigma^{(X)},\Sigma^{(Y)}; g\bigr)
+:= \max_{w \in [-1,1]^N \cap \kerop(\Sigma^{(X)}\odot\Sigma^{(Y)})} g^\top w.
+\end{equation}
+
+\begin{theorem}[Exact Schur--Hadamard Theorem for Multi-Axis Correlated Pauli Noise]\label{thm:multiaxis}
+For every $N \ge 1$, all $\gamma_X,\gamma_Y,\gamma_Z \ge 0$, all PSD matrices
+$\Sigma^{(X)},\Sigma^{(Y)},\Sigma^{(Z)} \in \mathbb{R}^{N\times N}_{\succeq 0}$, and every
+$g \in \mathbb{R}^N$:
+\begin{enumerate}
+\item[(a)] \emph{Exact Operator-Norm Distance and LP Collapse:}
+\begin{equation}\label{eq:sdp-lp-exact}
+\min_{S \in \Snh} \|H_N - S\| \;=\; \LamThreeP.
+\end{equation}
+\item[(b)] \emph{Exact Asymptotic Heisenberg Rate:}
+\begin{equation}\label{eq:thm2-asympt}
+\Fqanc\bigl(\Lambda_{\omega,t}^{(N)}\bigr) \;\ge\; 4\,\LamThreeP^2\, t^2 \quad (\forall t > 0),
+\qquad
+\lim_{t \to \infty} \frac{\Fqanc\bigl(\Lambda_{\omega,t}^{(N)}\bigr)}{t^2} \;=\; 4\,\LamThreeP^2.
+\end{equation}
+Furthermore, $\LamThreeP = 0$ if and only if
+$g \in \col(\gamma_Z\Sigma^{(Z)}) + \col(\gamma_X\gamma_Y(\Sigma^{(X)}\odot\Sigma^{(Y)}))$,
+in which case $\Fqanc(\Lambda_{\omega,t}^{(N)}) = O_N(t)$ (SQL in time).
+\item[(c)] \emph{Explicit Product-Purification QEC Code and Hybrid Finite-$t$ Bound:}
+For every $w \in [-1,1]^N$ satisfying $\gamma_X\gamma_Y(\Sigma^{(X)}\odot\Sigma^{(Y)})w = 0$,
+the explicit product-purification plus tag-ancilla code $\mathcal{C}_w$ (requiring at most
+$|\{j : |w_j| < 1\}| + 1 \le N + 1$ noiseless ancilla qubits, and zero ancillas if
+$w \in \{-1,+1\}^N$ and $N \ge 3$) satisfies all Knill--Laflamme conditions for all $X$- and
+$Y$-jump operators, eliminating all transverse noise completely and reducing
+$\Lambda_{\omega,t}^{(N)}$ to pure logical dephasing with signal $g^\top w$ and rate
+$\gamma_Z w^\top \Sigma^{(Z)} w$. Consequently, for all $t > 0$,
+\begin{equation}\label{eq:hybrid-3p}
+\Fqanc\bigl(\Lambda_{\omega,t}^{(N)}\bigr)
+\;\ge\; \frac{1}{e}\, \max_{\substack{w \in [-1,1]^N \\ \gamma_X\gamma_Y(\Sigma^{(X)}\odot\Sigma^{(Y)})w = 0}}
+\frac{4 t^2 (g^\top w)^2}{1 + 4\gamma_Z t\, w^\top \Sigma^{(Z)} w}.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{IEEEproof}
+Let $V := \col(\gamma_Z\Sigma^{(Z)}) + \col(\gamma_X\gamma_Y(\Sigma^{(X)}\odot\Sigma^{(Y)})) \subseteq \mathbb{R}^N$.
+Because $\gamma_Z\Sigma^{(Z)}$ and $\gamma_X\gamma_Y(\Sigma^{(X)}\odot\Sigma^{(Y)})$ are real
+symmetric PSD,
+\begin{equation*}
+V^\perp = \kerop\bigl(\gamma_Z\Sigma^{(Z)}\bigr) \cap \kerop\bigl(\gamma_X\gamma_Y(\Sigma^{(X)}\odot\Sigma^{(Y)})\bigr).
+\end{equation*}
+
+\emph{Step 1: Upper bound on $\min_{S\in\Snh}\|H_N - S\|$ via commutator cancellation.}
+Write $\Sigma^{(X)} = U U^\top$, $\Sigma^{(Y)} = V_Y V_Y^\top$, and $\Sigma^{(Z)} = A A^\top$
+with column vectors $\{u_\alpha\}$, $\{v_\beta\}$, and $\{a_k\}$.
+If $\gamma_Z > 0$, then $L_k^{(Z)} = \sqrt{\gamma_Z}\sum_j a_{k,j} Z_j \in \Snh$, so
+$\sum_{j=1}^N y_j Z_j \in \Snh$ for every $y \in \col(\gamma_Z\Sigma^{(Z)})$.
+If $\gamma_X > 0$ and $\gamma_Y > 0$, compute the commutator of any $X$-jump and $Y$-jump:
+because $[X_j, Y_k] = 2i\delta_{jk} Z_j$ vanishes identically for all $j \neq k$,
+\begin{equation}\label{eq:commutator-cancel}
+\frac{1}{2i\sqrt{\gamma_X\gamma_Y}}\bigl[L_\alpha^{(X)}, L_\beta^{(Y)}\bigr]
+= \sum_{j=1}^N (u_{\alpha,j} v_{\beta,j}) Z_j
+= \sum_{j=1}^N (u_\alpha \odot v_\beta)_j Z_j \;\in\; \Snh.
+\end{equation}
+Let $W$ be the $N \times (r_X r_Y)$ matrix whose columns are $u_\alpha \odot v_\beta$.
+Since $(\Sigma^{(X)}\odot\Sigma^{(Y)})_{jk} = (\sum_\alpha u_{\alpha,j} u_{\alpha,k})(\sum_\beta v_{\beta,j} v_{\beta,k}) = \sum_{\alpha,\beta} (u_{\alpha,j} v_{\beta,j})(u_{\alpha,k} v_{\beta,k}) = (W W^\top)_{jk}$,
+we have $\spn\{u_\alpha \odot v_\beta\} = \col(W) = \col(W W^\top) = \col(\Sigma^{(X)}\odot\Sigma^{(Y)})$.
+Therefore, for \emph{every} $y \in V$, the pure one-body operator $S_y := \sum_{j=1}^N y_j Z_j$
+belongs to $\Snh$. Consequently,
+\begin{equation*}
+\min_{S \in \Snh} \|H_N - S\|
+\;\le\; \min_{y \in V} \left\|\sum_{j=1}^N (g_j - y_j) Z_j\right\|
+\;=\; \min_{y \in V} \|g - y\|_1.
+\end{equation*}
+By elementary linear programming ($\ell_1$/$\ell_\infty$) duality,
+\begin{equation*}
+\min_{y \in V} \|g - y\|_1
+= \min_{y \in V} \max_{w \in [-1,1]^N} w^\top(g - y)
+= \max_{w \in [-1,1]^N} \inf_{y \in V} w^\top(g - y)
+= \max_{w \in [-1,1]^N \cap V^\perp} g^\top w
+= \LamThreeP,
+\end{equation*}
+proving $\min_{S\in\Snh}\|H_N - S\| \le \LamThreeP$.
+
+\emph{Step 2: Matching lower bound on $\min_{S\in\Snh}\|H_N - S\|$ and explicit QEC code.}
+Fix any $w \in [-1,1]^N$ satisfying $\gamma_X\gamma_Y(\Sigma^{(X)}\odot\Sigma^{(Y)})w = 0$.
+Define two diagonal product density matrices on $\mathcal{H}_P$:
+\begin{equation}\label{eq:rho0-rho1}
+\rho_0 := \bigotimes_{j=1}^N \frac{I + w_j Z_j}{2},
+\qquad
+\rho_1 := \bigotimes_{j=1}^N \frac{I - w_j Z_j}{2} = X^{\otimes N}\rho_0 X^{\otimes N}.
+\end{equation}
+Set $\Delta := \frac{1}{2}(\rho_0 - \rho_1)$, which satisfies $\|\Delta\|_1 \le \frac{1}{2}(\|\rho_0\|_1 + \|\rho_1\|_1) = 1$
+and $\Tr(H_N \Delta) = g^\top w$. We check $\Tr(\Delta E)$ on every generator of $\Snh$:
+\begin{itemize}
+\item $E = I$: $\Tr(\rho_0) = \Tr(\rho_1) = 1$, so $\Tr(\Delta I) = 0$.
+\item $E = L_\alpha^{(X)}$ or $L_\beta^{(Y)}$: since $\rho_0, \rho_1$ are diagonal in the
+$Z$-eigenbasis, $\Tr(\rho_0 X_j) = \Tr(\rho_1 X_j) = \Tr(\rho_0 Y_j) = \Tr(\rho_1 Y_j) = 0$.
+\item $E = L_\alpha^{(X)} L_{\alpha'}^{(X)}$ or $L_\beta^{(Y)} L_{\beta'}^{(Y)}$:
+diagonal terms $j = k$ give $X_j^2 = Y_j^2 = I$ (equal trace on $\rho_0,\rho_1$), while
+off-diagonal terms $j \neq k$ ($X_j X_k$, $Y_j Y_k$) are strictly off-diagonal in the
+$Z$-basis and have zero trace against both $\rho_0$ and $\rho_1$.
+\item $E = \{L_\alpha^{(X)}, L_\beta^{(Y)}\}$: $\{X_j, Y_j\} = 0$, while $X_j Y_k$ ($j\neq k$)
+is off-diagonal in the $Z$-basis, giving zero trace on both $\rho_0$ and $\rho_1$.
+\item $E = i[L_\alpha^{(X)}, L_\beta^{(Y)}]$: by~\eqref{eq:commutator-cancel},
+$\Tr(\Delta E) = -2\sqrt{\gamma_X\gamma_Y}\,(u_\alpha \odot v_\beta)^\top w = 0$ because
+$\gamma_X\gamma_Y(\Sigma^{(X)}\odot\Sigma^{(Y)})w = 0$.
+\item $E = L_\alpha^{(X)} L_k^{(Z)}$ or $L_\beta^{(Y)} L_k^{(Z)}$: every term $X_j Z_m$ or
+$Y_j Z_m$ (whether $j = m$ or $j \neq m$) is off-diagonal in the $Z$-basis, giving zero trace.
+\item $E = L_k^{(Z)} L_l^{(Z)}$: since $X^{\otimes N}(Z_j Z_m)X^{\otimes N} = (-Z_j)(-Z_m) = Z_j Z_m$
+and $\rho_1 = X^{\otimes N}\rho_0 X^{\otimes N}$, $\Tr(\rho_0 Z_j Z_m) = \Tr(\rho_1 Z_j Z_m)$
+identically, so $\Tr(\Delta L_k^{(Z)} L_l^{(Z)}) = 0$.
+\item $E = L_k^{(Z)}$: $\Tr(\rho_0 L_k^{(Z)}) = -\Tr(\rho_1 L_k^{(Z)}) = \sqrt{\gamma_Z}(A^\top w)_k$,
+which vanishes whenever $w \in \kerop(\gamma_Z\Sigma^{(Z)})$.
+\end{itemize}
+In particular, if $w \in [-1,1]^N \cap V^\perp$, then $\Tr(\Delta E) = 0$ for every $E \in \Snh$.
+Hence for every $S \in \Snh$,
+\begin{equation*}
+\|H_N - S\| \;\ge\; \Tr\bigl((H_N - S)\Delta\bigr) \;=\; \Tr(H_N \Delta) \;=\; g^\top w.
+\end{equation*}
+Maximizing over $w \in [-1,1]^N \cap V^\perp$ gives $\min_{S\in\Snh}\|H_N - S\| \ge \LamThreeP$,
+establishing the exact equality~\eqref{eq:sdp-lp-exact}.
+
+Now construct the explicit QEC code $\mathcal{C}_w$ for any $w \in [-1,1]^N$ satisfying
+$\gamma_X\gamma_Y(\Sigma^{(X)}\odot\Sigma^{(Y)})w = 0$. Let
+$J_{\mathrm{frac}} := \{j \in \{1,\dots,N\} : |w_j| < 1\}$ (cardinality $k \le N$).
+Introduce one purifying ancilla qubit $A_j$ for each $j \in J_{\mathrm{frac}}$ plus one tag
+ancilla qubit $A_0$ (total $k + 1 \le N + 1$ ancillas). Define the purifications of $\rho_0$
+and $\rho_1$:
+\begin{align*}
+\ket{\psi_0^{(j)}} &:= \sqrt{\frac{1+w_j}{2}}\ket{0}_{P_j}\ket{0}_{A_j} + \sqrt{\frac{1-w_j}{2}}\ket{1}_{P_j}\ket{1}_{A_j}
+\quad (j \in J_{\mathrm{frac}}), \\
+\ket{\psi_1^{(j)}} &:= (X_{P_j}\otimes I_{A_j})\ket{\psi_0^{(j)}} \quad (j \in J_{\mathrm{frac}}),
+\end{align*}
+while for $j \notin J_{\mathrm{frac}}$ set $\ket{\psi_0^{(j)}} := \ket{0}_{P_j}$ if $w_j = 1$
+($\ket{1}_{P_j}$ if $w_j = -1$) and $\ket{\psi_1^{(j)}} := X_{P_j}\ket{\psi_0^{(j)}}$ (no
+purifying ancilla needed). Set
+\begin{equation}\label{eq:prod-pur-code}
+\ket{0_L} := \left(\bigotimes_{j=1}^N \ket{\psi_0^{(j)}}\right) \otimes \ket{0}_{A_0},
+\qquad
+\ket{1_L} := \left(\bigotimes_{j=1}^N \ket{\psi_1^{(j)}}\right) \otimes \ket{1}_{A_0}.
+\end{equation}
+(Note that if $J_{\mathrm{frac}} = \emptyset$ and $N \ge 3$, every operator in $\Snh$ has
+Pauli weight at most $2 < N$, so $\bra{\psi_0}E\ket{\psi_1} = 0$ already holds without the
+tag ancilla $A_0$, yielding an ancilla-free GHZ code.)
+Because $\braket{0}{1}_{A_0} = 0$, $\bra{0_L}(E\otimes I_A)\ket{1_L} = 0$ for every probe
+operator $E$, while $\bra{0_L}(E\otimes I_A)\ket{0_L} = \Tr(\rho_0 E)$ and
+$\bra{1_L}(E\otimes I_A)\ket{1_L} = \Tr(\rho_1 E)$. By the trace computations above,
+letting $P_{\mathcal{C}} = \ketbra{0_L}{0_L} + \ketbra{1_L}{1_L}$ and
+$Z_L = \ketbra{0_L}{0_L} - \ketbra{1_L}{1_L}$:
+\begin{align*}
+P_{\mathcal{C}}(H_N \otimes I_A)P_{\mathcal{C}} &= (g^\top w) Z_L, \\
+P_{\mathcal{C}}(L_\mu \otimes I_A)P_{\mathcal{C}} &= \lambda_\mu Z_L
+\quad (\text{with } \lambda_\mu = 0 \text{ for } \mu \in X \cup Y,\; \lambda_k = \sqrt{\gamma_Z}(A^\top w)_k \text{ for } Z), \\
+P_{\mathcal{C}}(L_\mu^\dagger L_\nu \otimes I_A)P_{\mathcal{C}} &= c_{\mu\nu} P_{\mathcal{C}}
+\quad \forall \mu,\nu.
+\end{align*}
+Write $(L_\mu \otimes I_A)P_{\mathcal{C}} = \lambda_\mu Z_L + E_\mu$ with
+$E_\mu := (I - P_{\mathcal{C}})(L_\mu \otimes I_A)P_{\mathcal{C}}$. Because
+$Z_L^2 = P_{\mathcal{C}}$, the off-code errors satisfy the exact Knill--Laflamme conditions
+\begin{equation*}
+P_{\mathcal{C}} E_\mu^\dagger E_\nu P_{\mathcal{C}}
+= P_{\mathcal{C}}(L_\mu^\dagger L_\nu \otimes I_A)P_{\mathcal{C}} - \lambda_\mu \lambda_\nu P_{\mathcal{C}}
+= (c_{\mu\nu} - \lambda_\mu \lambda_\nu) P_{\mathcal{C}}
+\qquad \forall \mu,\nu.
+\end{equation*}
+By the Knill--Laflamme recovery theorem~\cite{KnillLaflamme1997}, diagonalizing the PSD
+matrix $\tilde{C}_{\mu\nu} := c_{\mu\nu} - \lambda_\mu\lambda_\nu$ produces a CPTP recovery
+channel $\mathcal{R}_w$ mapping into $\mathcal{B}(\mathcal{C}_w)$ whose Kraus operators
+$R_\kappa$ ($R_\kappa P_{\mathcal{C}} = 0$) invert all off-code errors $\{E_\mu\}$ back
+onto $\mathcal{C}_w$ without disturbing logical coherence, canceling $-\frac{1}{2}\sum_\mu \{P_{\mathcal{C}} E_\mu^\dagger E_\mu P_{\mathcal{C}},\rho\}$
+identically. Hence fast QEC projects $\Lambda_{\omega,t}^{(N)}$ onto the exact single-qubit
+logical dephasing Lindbladian~\eqref{eq:eff-lindblad} with $\Omega = g^\top w$ and
+$\Gamma = \gamma_Z w^\top \Sigma^{(Z)} w$.
+\begin{itemize}
+\item When $w \in [-1,1]^N \cap V^\perp$, we have $\Gamma = 0$, so the logical evolution is
+completely noiseless ($\dot{\rho}_L = -i\omega(g^\top w)[Z_L,\rho_L]$) and achieves
+$\Fqanc(\Lambda_{\omega,t}^{(N)}) \ge 4(g^\top w)^2 t^2$ for all $t > 0$. Maximizing over
+$w$ proves the lower bound in~\eqref{eq:thm2-asympt}.
+\item For general $w \in [-1,1]^N$ with $\gamma_X\gamma_Y(\Sigma^{(X)}\odot\Sigma^{(Y)})w = 0$
+(even if $\Gamma > 0$), applying the $m$-block sequential protocol~\eqref{eq:m-block-lb}
+with $m = \max(1, \lceil 4\Gamma t \rceil)$ proves~\eqref{eq:hybrid-3p}.
+\end{itemize}
+
+\emph{Step 3: Matching asymptotic converse.}
+By the continuous-time adaptive Lindblad QFI upper bound~\cite{DemkowiczDobrzanski2017,ZhouJiang2021,WanLasenby2022}
+(equivalently, applying Lemma~\ref{lem:adaptive-stinespring} to the $O(\delta t)$ Kraus
+representation of $\Lambda_{\omega,\delta t}^{(N)}$ with generator gauge $(h_0,\alpha,\eta)$
+and taking $M = t/\delta t \to \infty$), for every Hermitian operator $S \in \Snh$ there
+exists a finite constant $C_S := \|\mathcal{A}(S)\| < \infty$ (independent of $t$)
+such that
+\begin{equation}\label{eq:thm2-converse}
+\Fqanc\bigl(\Lambda_{\omega,t}^{(N)}\bigr)
+\;\le\; 4\Bigl(\sqrt{t\, C_S} + t \|H_N - S\|\Bigr)^2
+\qquad \forall t > 0.
+\end{equation}
+Dividing~\eqref{eq:thm2-converse} by $t^2$, taking $\limsup_{t\to\infty}$, and minimizing
+over $S \in \Snh$ yields
+\begin{equation*}
+\limsup_{t\to\infty} \frac{\Fqanc\bigl(\Lambda_{\omega,t}^{(N)}\bigr)}{t^2}
+\;\le\; 4\min_{S\in\Snh}\|H_N - S\|^2 \;=\; 4\LamThreeP^2.
+\end{equation*}
+Combining this upper bound with $\Fqanc(\Lambda_{\omega,t}^{(N)}) \ge 4\LamThreeP^2 t^2$
+establishes the exact limit~\eqref{eq:thm2-asympt}. Finally, $\LamThreeP = 0$ holds if and
+only if $g^\top w = 0$ for all $w \in V^\perp$, i.e., $g \in (V^\perp)^\perp = V$; in that
+case $H_N \in \Snh$, so choosing $S = H_N$ in~\eqref{eq:thm2-converse} yields
+$\Fqanc(\Lambda_{\omega,t}^{(N)}) \le 4 t\, C_{H_N} = O_N(t)$.
+\end{IEEEproof}
+
+\begin{corollary}[Asymptotic $N$-Probe Heisenberg Criterion for Correlated Two-Pauli Noise]\label{cor:asymptotic-hl}
+Consider a sequence of $N$-qubit correlated two-Pauli noise models ($\gamma_X,\gamma_Y > 0$,
+$\gamma_Z = 0$, $g = \one$) with correlation matrices $(\Sigma_N^{(X)}, \Sigma_N^{(Y)})$.
+Asymptotic Heisenberg scaling in both $N$ and $t$,
+$\liminf_{N\to\infty} \lim_{t\to\infty} \Fqanc(\Lambda_{\omega,t}^{(N)})/(N^2 t^2) > 0$,
+holds if and only if
+\begin{equation}\label{eq:asympt-hl-iff}
+\liminf_{N\to\infty} \frac{1}{N}\,\LamSH\bigl(\Sigma_N^{(X)},\Sigma_N^{(Y)};\one\bigr) \;>\; 0.
+\end{equation}
+In particular, for even $N \ge 4$, collective $X$-noise $\Sigma_N^{(X)} = \one\one^\top$
+paired with staggered $Y$-noise $\Sigma_N^{(Y)} = v v^\top$ ($v_j = (-1)^j$) has unit
+diagonal $\Sigma_{N,jj}^{(X)} = \Sigma_{N,jj}^{(Y)} = 1$ at every qubit (violating the
+single-probe HNLS condition everywhere), yet $\Sigma_N^{(X)}\odot\Sigma_N^{(Y)} = v v^\top$
+satisfies $\one \in \kerop(v v^\top)$, giving $\LamSH = N$ and achieving the exact noiseless
+Heisenberg limit $4 N^2 t^2$ via the bare ancilla-free $N$-qubit GHZ state.
+\end{corollary}
+
+A natural question is whether the $\ell_\infty$-box condition~\eqref{eq:asympt-hl-iff}
+could be simplified to an unconstrained Euclidean ($\ell_2$) projection criterion
+$\liminf_{N\to\infty} \frac{1}{N}\|\Pi_{\kerop(\Sigma_N^{(X)}\odot\Sigma_N^{(Y)})}\one\|_2^2 > 0$.
+The following proposition proves that the $\ell_2$ criterion is strictly too weak: a
+unit-diagonal correlation family can maintain an $\Omega(1)$ normalized $\ell_2$ projection
+while losing Heisenberg scaling in $N$.
+
+\begin{proposition}[Sharpness of $\ell_\infty$ over $\ell_2$: Spiky-Kernel Family]\label{prop:spiky}
+For every $N \ge 3$, define the unit vector
+$u = \bigl(\frac{1}{\sqrt{2}}, \frac{1}{\sqrt{2(N-1)}}, \dots, \frac{1}{\sqrt{2(N-1)}}\bigr)^\top \in \mathbb{R}^N$,
+set $M_0 := I_N - u u^\top \succeq 0$, and let $D := \diag((M_0)_{jj}^{-1/2})$.
+Consider the unit-diagonal PSD correlation pair $\Sigma_N^{(X)} := \one\one^\top$ and
+$\Sigma_N^{(Y)} := D M_0 D$. Then:
+\begin{enumerate}
+\item The normalized Euclidean projection onto $\kerop(\Sigma_N^{(X)}\odot\Sigma_N^{(Y)})$
+remains bounded strictly away from zero:
+\begin{equation*}
+\frac{1}{N}\bigl\|\Pi_{\kerop(\Sigma_N^{(X)}\odot\Sigma_N^{(Y)})}\one\bigr\|_2^2
+= \frac{(N-1)(1 + \sqrt{2N-3})^2}{N(3N-4)}
+\;\xrightarrow{N\to\infty}\; \frac{2}{3} \;>\; 0.
+\end{equation*}
+\item Yet the exact Schur--Hadamard amplitude and asymptotic Heisenberg coefficient grow
+only as $\Theta(\sqrt{N})$ and $\Theta(N)$, respectively:
+\begin{align*}
+\LamSH\bigl(\Sigma_N^{(X)},\Sigma_N^{(Y)};\one\bigr) &= 1 + \sqrt{2N - 3}, \\
+\lim_{t\to\infty} \frac{\Fqanc\bigl(\Lambda_{\omega,t}^{(N)}\bigr)}{t^2}
+&= 4\bigl(1 + \sqrt{2N - 3}\bigr)^2 = 8 N + O(\sqrt{N}) = o(N^2).
+\end{align*}
+\end{enumerate}
+\end{proposition}
+
+\begin{IEEEproof}
+Because $(M_0)_{11} = \frac{1}{2}$ and $(M_0)_{jj} = 1 - \frac{1}{2(N-1)} > 0$ for
+$j \ge 2$, $D$ is well-defined and $\Sigma_N^{(Y)} = D M_0 D \succeq 0$ has unit diagonal.
+Moreover, $M := \Sigma_N^{(X)}\odot\Sigma_N^{(Y)} = \Sigma_N^{(Y)} = D M_0 D$ has rank $N - 1$,
+with one-dimensional kernel spanned by $w_0 := D^{-1} u$, whose entries are
+$(w_0)_1 = \frac{1}{2}$ and $(w_0)_j = \frac{\sqrt{2N-3}}{2(N-1)}$ for $j = 2,\dots,N$.
+Direct summation gives
+\begin{equation*}
+\one^\top w_0 = \frac{1 + \sqrt{2N-3}}{2},
+\qquad
+\|w_0\|_2^2 = \frac{1}{4} + \frac{2N-3}{4(N-1)} = \frac{3N-4}{4(N-1)},
+\end{equation*}
+so $\frac{1}{N}\|\Pi_{\kerop(M)}\one\|_2^2 = \frac{(\one^\top w_0)^2}{N\|w_0\|_2^2} = \frac{(N-1)(1+\sqrt{2N-3})^2}{N(3N-4)} \to \frac{2}{3}$.
+On the other hand, for every $N \ge 3$ we have $(w_0)_1 = \frac{1}{2} \ge \frac{\sqrt{2N-3}}{2(N-1)} = (w_0)_j$,
+so $\|w_0\|_\infty = \frac{1}{2}$. Because $\kerop(M) = \spn\{w_0\}$,
+$\LamSH = \max_{w\in[-1,1]^N\cap\spn\{w_0\}} \one^\top w = (\one^\top w_0)/\|w_0\|_\infty = 1 + \sqrt{2N - 3}$.
+Applying Theorem~\ref{thm:multiaxis}(b) completes the proof.
+\end{IEEEproof}
+
+\section{Numerical Verification}\label{sec:numerics}
+
+To independently verify both the exact SDP collapse theorems and the explicit finite-rate
+QEC constructions, we implemented a reproducible Python/CVXPY verification suite
+(supplementary verification code available as an archival artifact). All convex programs
+were solved with the interior-point solver Clarabel, and all Lindblad evolutions were
+simulated directly on the full probe-ancilla Hilbert space $\mathcal{H}_P \otimes \mathcal{H}_A$.
+
+\begin{table}[!t]
+\centering
+\caption{Theorem~\ref{thm:dephasing}: Full $2^N$-Dimensional Adaptive SDP vs.\ $N$-Variable Variational Functionals ($N=4$, $\gamma=1$, $g=\one$)}
+\label{tab:thm1-sdp}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Correlation Matrix $\Sigma_4$ & $t$ & $\Fvar$ & $\Fadapt$ & Full $2^N$ SDP & $1$-Anc.\ LB / $\Fvar$ \\
+\midrule
+Identity $I_4$ & $1.0$ & $3.7647$ & $4.0000$ & $4.0000$ ($9.2\times 10^{-10}$) & $0.3909$ \\
+Collective $\one_4\one_4^\top$ & $1.0$ & $0.9846$ & $1.0000$ & $1.0000$ ($1.8\times 10^{-10}$) & $0.3736$ \\
+Staggered DFS $v_4 v_4^\top$ & $1.0$ & $64.0000$ & $64.0000$ & $64.0000$ ($3.2\times 10^{-7}$) & $1.0000$ \\
+Block $(2+2)$ & $1.0$ & $17.0000$ & $25.0000$ & $25.0000$ ($2.3\times 10^{-8}$) & $0.9981$ \\
+Toeplitz $(-0.9)^{|j-k|}$ & $5.0$ & $223.4724$ & $290.0000$ & $290.0000$ ($6.3\times 10^{-7}$) & $0.4682$ \\
+Random PSD ($N=4$) & $2.0$ & $61.5239$ & $113.0703$ & $113.0703$ ($3.3\times 10^{-7}$) & $0.9070$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:thm1-sdp} reports the verification of Theorem~\ref{thm:dephasing}(a)--(b)
+for $N = 4$ across six correlation models, including the inhomogeneous block-localized
+matrix $\begin{psmallmatrix}1 & -1 \\ -1 & 1\end{psmallmatrix} \oplus \one_2\one_2^\top$
+(where $\Fvar = 17.0000$ matches Proposition~\ref{prop:regimes}, Item 5 identically),
+an anti-correlated Kac--Murdock--Szeg\H{o} Toeplitz matrix, and a normalized random PSD
+correlation matrix. In every instance, the Sion dual matches its primal to $< 10^{-6}$,
+the full $2^N$-dimensional adaptive SDP agrees with $\Fadapt$ to $10^{-7}$--$10^{-10}$
+(parenthetical column values show $|\Fadapt - F_{\mathrm{SDP}}|$), and the elementary
+single-ancilla sequential-block lower bound exceeds $e^{-1}\Fvar \approx 0.3679\,\Fvar$.
+Direct Trotterized simulation ($1000$ QEC cycles, $t = 0.5$, $\omega = 0.3$) of the
+$2^5$-dimensional probe-plus-ancilla Lindblad master equation with strictly fractional
+interior weights---such as $w = (0.73, -0.41, 0.19, 0.92)^\top$ on the random PSD
+matrix---confirms projected Hamiltonian and jump-operator identities to $< 4 \times 10^{-16}$
+and matches the exact logical coherence $\frac{1}{2}\exp(-2i\omega(\one^\top w)t - 2\gamma(w^\top\Sigma_4 w)t)$
+within $1.9 \times 10^{-5}$ to $1.6 \times 10^{-4}$ (Trotter discretization error $O(1/n_{\mathrm{steps}})$).
+
+\begin{table}[!t]
+\centering
+\caption{Theorem~\ref{thm:multiaxis}: Full $2^N$-Dimensional Operator-Norm Distance SDP vs.\ $N$-Variable LP $\LamThreeP$ ($g=\one$)}
+\label{tab:thm2-sdp}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Multi-Axis Model ($\gamma_a \in \{0,1\}$) & $N$ & Full $2^N$ SDP & LP $\LamThreeP$ & $|\text{SDP} - \LamThreeP|$ \\
+\midrule
+2P Frac.\ kernel $w^* = (0.5, 1, 1)$ & $3$ & $2.50000$ & $2.50000$ & $2.3\times 10^{-10}$ \\
+2P Both rank-2 $w^* = (1, 0, 1)$ & $3$ & $2.00000$ & $2.00000$ & $1.5\times 10^{-10}$ \\
+3P Aligned kernel $w^* = (0.5, 1, 1)$ & $3$ & $2.50000$ & $2.50000$ & $6.2\times 10^{-9}$ \\
+3P Shared kernel $w^* = (1, 0, 1)$ & $3$ & $2.00000$ & $2.00000$ & $3.1\times 10^{-12}$ \\
+3P Disjoint kernels & $3$ & $0.00000$ & $0.00000$ & $1.3\times 10^{-15}$ \\
+2P Collective-$X$ / Staggered-$Y$ & $4$ & $4.00000$ & $4.00000$ & $2.2\times 10^{-9}$ \\
+2P Collective-$X$ / Collective-$Y$ & $4$ & $0.00000$ & $0.00000$ & $1.8\times 10^{-15}$ \\
+2P Spiky kernel (Prop.~\ref{prop:spiky}) & $4$ & $3.23607$ & $3.23607$ & $3.2\times 10^{-8}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:thm2-sdp} verifies Theorem~\ref{thm:multiaxis}(a) across eight two-Pauli (2P)
+and three-axis Pauli (3P) models, including a unit-diagonal $N=3$ instance whose unique
+kernel maximizer is strictly fractional, $w^* = (0.5, 1, 1)^\top$ (constructed from three
+unit vectors in $\mathbb{R}^2$ satisfying $0.5 a_1 + a_2 + a_3 = 0$), a both-rank-2 instance
+with $w^* = (1,0,1)^\top$, and the $N=4$ spiky-kernel instance ($\LamSH = 1 + \sqrt{5} \approx 3.23607$).
+In all eight cases, the full $2^N$-dimensional operator-norm SDP matches the $N$-variable LP
+$\LamThreeP$ to $10^{-8}$--$10^{-15}$. Direct Trotterized Lindblad simulations ($1000$ QEC cycles)
+of the product-purification code~\eqref{eq:prod-pur-code} on the fractional $N=3$ 2P and 3P
+models ($2$ ancillas) and the $N=4$ collective-$X$/staggered-$Y$ model ($1$ ancilla) verify
+all Knill--Laflamme equations to $< 2\times 10^{-15}$ and confirm coherence preservation
+$|\bra{0_L}\rho(t)\ket{1_L}| \in [0.476, 0.490]$ (approaching the noiseless value $0.5$ as
+$n_{\mathrm{steps}}\to\infty$). Finally, evaluating Proposition~\ref{prop:spiky} at
+$N \in \{10, 50, 200, 1000\}$ confirms $\frac{1}{N}\|\Pi_{\kerop}\one\|_2^2 \in \{0.9085, 0.7900, 0.7310, 0.6960\} \to 2/3$
+while $\LamSH/N \in \{0.5123, 0.2170, 0.1046, 0.0457\} = \Theta(N^{-1/2}) \to 0$.
+
+\section{Conclusion}\label{sec:conclusion}
+
+We have established a complete, closed-form variational theory of ancilla- and
+fast-QEC-assisted quantum metrology under spatially correlated Markovian Pauli noise.
+For correlated dephasing, the $\ell_\infty$-box functional $\Fvar$ captures the exact
+optimal QFI across all finite times, system sizes, and correlation geometries up to a
+universal constant factor ($e^{-1}$ to $2$, and $1$ in both asymptotic time limits),
+collapsing the exponential-dimensional channel-extension SDP to an $N$-variable convex
+program and requiring only a single ancilla qubit for universal achievability. For
+multi-axis correlated Pauli noise, the exact asymptotic Heisenberg rate is governed by
+the $\ell_\infty$-box Schur--Hadamard linear program $\LamThreeP$, revealing that spatial
+anti-correlations between noncommuting noise axes can restore full Heisenberg scaling
+even when every individual qubit violates the single-probe HNLS condition.
+
+Several compelling open directions remain. First, for correlated dephasing at finite $t$,
+it remains open whether the factor-$2$ gap between the parallel bound $\Fvar$ and the
+adaptive bound $\Fadapt$ can be closed to $\Fqanc \le \Fvar$ universally, or whether
+genuinely adaptive feedback can surpass $\Fvar$ at intermediate times. Second, in the
+finite-control discrete-time setting (where QEC is restricted to fixed intervals $\Delta t > 0$
+rather than the continuous-time limit $\Delta t \to 0$), determining the exact noise
+threshold separating $O(m)$ SQL scaling from $\Theta(m^2)$ Heisenberg scaling in the number
+of rounds $m$ connects error-corrected metrology directly to the zero-capacity threshold
+of correlated Pauli channels. Third, extending the box-constrained variational framework
+to continuous-variable bosonic interferometry under correlated additive Gaussian noise
+presents a natural arena for combining quantum entropy power inequalities with spatial
+noise correlations.
+
+\section*{Acknowledgment}
+This manuscript was drafted and checked with AI assistance; independent human author
+verification and approval are pending prior to journal submission.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}
