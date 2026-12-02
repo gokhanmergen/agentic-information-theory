@@ -2,7 +2,7 @@
 id: bayes-predictive-kl-consistency
 title: Are Bayes Predictive Densities Consistent in Relative Entropy?
 summary: A Bayesian predicts the next observation by averaging its models over the posterior. If the prior puts positive weight near the truth in relative entropy, the excess code length per step, averaged over time, vanishes. Barron asked whether the excess at each single step also vanishes.
-status: open
+status: attempted
 category: statistical-info-theory
 posed_by: Andrew R. Barron
 posed_year: 1987
