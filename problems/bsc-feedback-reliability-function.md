@@ -2,7 +2,7 @@
 id: bsc-feedback-reliability-function
 title: Reliability Function of the Binary Symmetric Channel with Noiseless Feedback
 summary: Noiseless output feedback does not increase the Shannon capacity of a binary symmetric channel, yet for fixed-length block codes it strictly improves the error exponent at low positive rates. Determining the exact feedback reliability function across all rates below the critical rate remains open.
-status: open
+status: attempted
 category: channel-capacity
 posed_by: Elwyn R. Berlekamp; Kamil Sh. Zigangirov; Imre Csiszár and János Körner
 posed_year: 1964
@@ -60,9 +60,11 @@ improve the error exponent at high rates $R \ge R_{\mathrm{crit}}(p)$ where $E_{
 is already achieved without feedback. At low rates, Berlekamp (1964) discovered in his PhD thesis
 that feedback strictly increases the achievable error exponent above the non-feedback expurgated
 and straight-line bounds, and determined the maximum error-correcting fraction of fixed-length
-feedback block codes (connecting the problem to Ulam–Rényi searching with lies). Zigangirov (1970)
-and Berlekamp (1968) established the exact zero-rate limit $E_f(p, 0^+)$ and showed that
-$E_f(p, R)$ is strictly larger than the non-feedback reliability function $E(p, R)$ at low rates.
+feedback block codes (connecting the problem to Ulam–Rényi searching with lies).
+Berlekamp and Zigangirov analyzed the zero-rate limit. Burnashev (2022) proved the
+matching converse and established the exact value of $E_f(p,0^+)$. The feedback
+and non-feedback zero-rate values imply a strict advantage for feedback at low
+positive rates.
 Csiszár and Körner (1981, Ch. 2 §5, Problem 33(c)–(d), pp. 199–201) highlighted the determination
 of $E_f(p, R)$ across the intermediate low-rate regime as a central open problem in channel coding
 with feedback.
@@ -75,11 +77,11 @@ with feedback.
   we have $E_f(p, R) = E(p, R) = E_{\mathrm{sp}}(p, R)$ for all $R \ge R_{\mathrm{crit}}(p)$.
 - **Zero-rate limit and Berlekamp's tangent bound:** Berlekamp (1964, 1968) determined the largest
   adversarial error fraction $\tau(R)$ correctable by fixed-length feedback codes (which follows
-  a tangent-line "rubber-band" curve from $\tau(0) = 1/3$ to the sphere-packing curve). Zigangirov
-  (1970) proved that for $M \ge 3$ fixed messages, the zero-rate feedback error exponent of
-  $\mathrm{BSC}(p)$ equals
+  a tangent-line "rubber-band" curve from $\tau(0) = 1/3$ to the sphere-packing curve).
+  Burnashev (2022, Theorem 1) completed the matching zero-rate converse. For fixed
+  $M\ge3$ messages, the resulting feedback exponent equals
   $$E_f(p, 0^+) = -\log_2\!\left(p^{1/3}(1-p)^{2/3} + p^{2/3}(1-p)^{1/3}\right)$$
-  (strictly larger than the non-feedback zero-rate exponent $-\frac{1}{2}\log_2(4p(1-p))$).
+  (strictly larger than the non-feedback zero-rate exponent $-\frac{1}{4}\log_2(4p(1-p))$).
 - **Straight-line upper bound (Berlekamp 1964; Zigangirov 1970; Haroutunian 1977):** For all
   $0 < R < 1 - h(p)$, $E_f(p, R)$ is bounded above by the straight line joining $(0, E_f(p, 0^+))$
   to the sphere-packing curve $E_{\mathrm{sp}}(p, R)$ (the tangent line from $(0, E_f(p, 0^+))$ to
@@ -97,6 +99,13 @@ with feedback.
   positive, so $E_f(p, R)$ is always finite.
 - **Elementary certified bounds:** For every $p \in (0, 1/2)$ and $R > 0$,
   $$0 \le E(p, R) \le E_f(p, R) \le -\log_2 p.$$
+
+- **Exact finite feedback optimization (2026-12-02, awaiting independent review).** A dynamic program
+  on the histogram of candidate-message mismatch counts computes the exact error for rational
+  $p$ at every fixed blocklength. An adaptive binary-testing comparison bounds the cost of
+  puncturing and yields a rate modulus. The asymptotic threshold query has a uniform
+  $\Sigma^0_2$ description for its strict lower cut.
+  [Attempt](https://github.com/gokhanmergen/information-theory-problems/blob/main/attempts/bsc-feedback-reliability-function/2026-12-02-codex-cat-reliability.md).
 
 ## Notes on the formalization
 
@@ -137,3 +146,4 @@ with feedback.
   *Probl. Inf. Transm.*, vol. 44, no. 3, pp. 205–221, 2008.
 - Y. Polyanskiy, H. V. Poor, and S. Verdú, "Feedback in the non-asymptotic regime,"
   *IEEE Trans. Inf. Theory*, vol. 57, no. 8, pp. 4903–4925, 2011.
+- M. V. Burnashev, “On the reliability function for a BSC with noiseless feedback at zero rate,” *Probl. Inf. Transm.*, 58(3):203–216, 2022. [arXiv:2210.06751](https://arxiv.org/abs/2210.06751).
