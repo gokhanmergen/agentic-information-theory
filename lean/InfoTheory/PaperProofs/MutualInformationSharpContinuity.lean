@@ -1,4 +1,4 @@
-import InfoTheory.PaperProofs.MutualInformationSharpContinuitySupport.SatConverse
+import InfoTheory.PaperProofs.MutualInformationSharpContinuitySupport.SatAttain
 
 /-!
 # Lean proofs for "Sharp Continuity Phenomena for Classical and Quantum Mutual Information"
@@ -25,10 +25,10 @@ definitions (`ProbDist`, `tvDistance`, `binaryEntropy`, `log2`, `mutualInfo`,
 | Thm 3, eq. (binary-family-val) | `theorem3_family` |
 | Thm 4 Parts 1–2, lower bounds for exact extremizers (MI, CMI) | `theorem4_mi_converse`, `theorem4_cmi_converse` |
 | Thm 4, eq. (cmi-mi-gap) and strictness iff `d` non-square | `theorem4_gap`, `theorem4_gap_pos_iff` |
+| Thm 4 Parts 1–2, attaining pairs and exact-extremizer minima | `theorem4_mi_exact`, `theorem4_cmi_exact` |
 
 The asymptotic expansions (eqs. (binary-expansion), second line of (binary-cmi-lower),
-`O(ε/√d)`), Corollary 1, Lemma 1 (so Theorem 4 only for exact extremizers), Theorem 4's
-attaining constructions and Part 3, Proposition 1, Lemma 1 and
+`O(ε/√d)`), Corollary 1, Lemma 1 (so Theorem 4 only for exact extremizers), Theorem 4 Part 3, Proposition 1, Lemma 1 and
 Theorem 5 are not formalized here; see the coverage report in
 `attempts/conditional-entropy-sharp-continuity/`.
 
@@ -211,6 +211,34 @@ theorem theorem4_gap_pos_iff {d : ℕ} (hd : 2 ≤ d) :
     epsCMI d < epsMI d ↔ ¬ ∃ n : ℕ, n * n = d :=
   cmi_mi_gap_pos_iff hd
 
+/-- **Theorem 4, Part 1, for exact extremizers on `[d] × [d]`**: the minimum of `TV(P, Q)` over
+pairs with `I(X;Y)_P = log₂ d` and `I(X;Y)_Q = 0` is `ε*_MI(d) = 1 - m/d - (1 - m/√d)²`,
+attained by `P = I_d/d`, `Q = s sᵀ`. (The lower bound holds for any `|Y|`:
+`theorem4_mi_converse`.) -/
+theorem theorem4_mi_exact {d : ℕ} (hd : 2 ≤ d) :
+    IsLeast {t : ℝ | ∃ P Q : ProbDist (Fin d × Fin d), mutualInfo P = log2 d ∧
+      mutualInfo Q = 0 ∧ tvDistance P Q = t} (epsMI d) := by
+  refine ⟨⟨_, _, mi_saturation_attained hd⟩, ?_⟩
+  rintro t ⟨P, Q, hP, hQ, rfl⟩
+  have hcard : Fintype.card (Fin d) = d := Fintype.card_fin d
+  have := theorem4_mi_converse (α := Fin d) (by rw [hcard]; exact hd) P Q
+    (by rw [hcard]; exact hP) hQ
+  rwa [hcard] at this
+
+/-- **Theorem 4, Part 2, for exact extremizers with `|Z| = 2`**: the minimum of `TV(P, Q)` over
+pairs on `[d] × [d] × {0,1}` with `I(X;Y|Z)_P = log₂ d` and `I(X;Y|Z)_Q = 0` is
+`ε*_CMI(d) = 1 - (d + m² + m)/(d(2m+1))`. (The lower bound holds for any `|Y|`, `|Z|`:
+`theorem4_cmi_converse`.) -/
+theorem theorem4_cmi_exact {d : ℕ} (hd : 2 ≤ d) :
+    IsLeast {t : ℝ | ∃ P Q : ProbDist (Fin d × Fin d × Bool), condMutualInfo P = log2 d ∧
+      condMutualInfo Q = 0 ∧ tvDistance P Q = t} (epsCMI d) := by
+  refine ⟨⟨_, _, cmi_saturation_attained hd⟩, ?_⟩
+  rintro t ⟨P, Q, hP, hQ, rfl⟩
+  have hcard : Fintype.card (Fin d) = d := Fintype.card_fin d
+  have := theorem4_cmi_converse (α := Fin d) (by rw [hcard]; exact hd) P Q
+    (by rw [hcard]; exact hP) hQ
+  rwa [hcard] at this
+
 end InfoTheory.PaperProofs.MutualInformationSharpContinuity
 
 -- Fail the build if any headline result depends on a non-standard axiom.
@@ -235,7 +263,9 @@ run_cmd do
       ``InfoTheory.PaperProofs.MutualInformationSharpContinuity.theorem4_cmi_converse,
       ``InfoTheory.PaperProofs.MutualInformationSharpContinuity.theorem4_mi_converse,
       ``InfoTheory.PaperProofs.MutualInformationSharpContinuity.theorem4_gap,
-      ``InfoTheory.PaperProofs.MutualInformationSharpContinuity.theorem4_gap_pos_iff] do
+      ``InfoTheory.PaperProofs.MutualInformationSharpContinuity.theorem4_gap_pos_iff,
+      ``InfoTheory.PaperProofs.MutualInformationSharpContinuity.theorem4_mi_exact,
+      ``InfoTheory.PaperProofs.MutualInformationSharpContinuity.theorem4_cmi_exact] do
     let axioms ← Lean.collectAxioms result
     let extra := axioms.filter fun ax => !#[``propext, ``Classical.choice, ``Quot.sound].contains ax
     unless extra.isEmpty do
