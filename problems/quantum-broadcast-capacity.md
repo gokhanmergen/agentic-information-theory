@@ -48,7 +48,7 @@ Because classical discrete memoryless broadcast channels embed as diagonal c-q b
   `min{I(W;B₁), I(W;B₂)}` term; the statement-level text above shows the `W`-free version).
   Conditional states with `p(w) = 0` are guarded, and `matEntropy` is only applied to Hermitian
   combinations. The diagonal embedding transfers the classical preprint claim above.
-  The separation awaits independent human review and has no Lean certificate.
+  The separation awaits independent verification (no Lean certificate yet).
 - **Certificate:** `lean/InfoTheory/Known/Certificates/QuantumBroadcastCapacity.lean`
   (namespace `InfoTheory.Known.Certificates.QuantumBroadcastCapacity`, fully proved, kernel-replayed
   with `leanchecker`; axioms `propext`, `Classical.choice`, `Quot.sound` only). It certifies, about

@@ -18,7 +18,7 @@ beat time-shared single-letter CF.
 
 ## Files
 
-- `main.tex` — Standalone *IEEE Transactions on Information Theory* manuscript source.
+- `main.tex` — Standalone manuscript source (*Transactions on Information Theory*-quality, `IEEEtran` format).
 - `references.bib` — Complete IEEE-formatted BibTeX bibliography.
 - `main.pdf` — Compiled PDF (`tectonic -X compile main.tex`).
 - `REVIEW.md` — Peer-review ledger and editorial readiness status.

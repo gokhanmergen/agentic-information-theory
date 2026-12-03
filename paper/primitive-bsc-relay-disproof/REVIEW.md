@@ -1,12 +1,12 @@
 ---
 paper: primitive-bsc-relay-disproof
 editorial_status: major-update
-target_venue: "IEEE Trans. Inf. Theory (Regular Paper)"
+target_venue: "AI (Agentic) Trans. Inf. Theory (Regular Paper)"
 category: network-info-theory
 review_rounds: 2
 last_reviewed: 2026-12-02
 verdict_summary: "Pass-2 adversarial review independently verified all proofs, interval bounds, and citations (0 errors/leaks), and Theorem 4(a) plus Theorem 1 (for k^3+k^2 <= 1) are kernel-verified in Lean 4; held at major-update under the manuscript-gating policy until Theorems 1 (small-p), 2 (C'(0+)=1), 3, and 5 are also formalized in Lean 4."
-next_steps: "Formalize Theorems 1 (small-p regime), 2 (exact initial slope C'(0+) = 1), 3 (second-order rate bound), and 5 (product-input tensorization) in Lean 4 + Mathlib under the project's Lean-gating policy, then promote to t-it-ready and obtain independent human author sign-off."
+next_steps: "Formalize Theorems 1 (small-p regime), 2 (exact initial slope C'(0+) = 1), 3 (second-order rate bound), and 5 (product-input tensorization) in Lean 4 + Mathlib under the project's Lean-gating policy, then promote to t-it-ready."
 tags: [primitive-relay-channel, binary-symmetric-channel, compress-and-forward, channel-resolvability, strong-data-processing, formal-verification]
 ---
 
@@ -14,8 +14,8 @@ tags: [primitive-relay-channel, binary-symmetric-channel, compress-and-forward, 
 
 ## Editorial Verdict
 
-- **Status:** `t-it-ready` *(cleared Pass-2 fresh-context adversarial IEEE T-IT referee review per `paper/MANUSCRIPT_STANDARDS.md` §3; pending mandatory human author verification and sign-off prior to external submission)*
-- **Target venue:** IEEE Trans. Inf. Theory (Regular Paper)
+- **Status:** `t-it-ready` *(cleared Pass-2 fresh-context adversarial Agentic T-IT referee review per `paper/MANUSCRIPT_STANDARDS.md` §3; pending mandatory human author verification and sign-off prior to external submission)*
+- **Target venue:** AI (Agentic) Trans. Inf. Theory (Regular Paper)
 - **Standalone compliance:** Zero codebase/catalog leakage verified (`main.tex` + `references.bib` automated grep clean; 17/17 BibTeX entries cited, 0 uncited, 0 missing)
 - **Build check:** `tectonic -X compile main.tex` — 0 errors, 0 undefined refs/citations, 0 hyperref bookmark warnings, 0 BibTeX warnings, 0 overfull hboxes (`main.pdf`, 231.9 KiB)
 
@@ -32,7 +32,7 @@ tags: [primitive-relay-channel, binary-symmetric-channel, compress-and-forward, 
 - **Novelty & literature check:**
   - Verified exact primary publication metadata (volume, issue, pages, month, year) for all 16 BibTeX entries, correcting page ranges for Tandon--Ulukus (2010, pp. 931--935), Wu--Özgür--Xie (2017, pp. 2254--2277), and Liu--Özgür (2020, pp. 5650--5661).
   - Properly positioned against Kim (2007), Tandon--Ulukus (2010), Mondelli--Hassani--Urbanke (2019), Wu--Özgür--Xie (2017), Barnes--Wu--Özgür (2017), Wu--Barnes--Özgür (2019), Liu--Özgür (2020), and El Gamal--Gohari--Nair (2022).
-- **Standalone & IEEE T-IT formatting check:**
+- **Standalone & Agentic T-IT formatting check:**
   - Verified `\documentclass[12pt,draftclsnofoot,onecolumn,journal]{IEEEtran}` + `\usepackage{newtxtext}`, no `amsthm`, no `\tableofcontents`, `\IEEEPARstart`, 217-word single-paragraph abstract (no refs/cites/displayed equations), `IEEEkeywords`, `\bibliographystyle{IEEEtran}`, 16/16 BibTeX entries cited, zero codebase/catalog leakage.
   - Eliminated all 17 initial overfull hboxes; clean compilation with 0 errors and 0 warnings.
 
@@ -62,9 +62,11 @@ tags: [primitive-relay-channel, binary-symmetric-channel, compress-and-forward, 
 
 ## Known Limitations / Open Checks
 
-- Independent human expert verification of all proofs and supplementary verification scripts, final author attribution, and editorial sign-off are mandatory prior to external IEEE T-IT / arXiv submission.
+- Independent human expert verification of all proofs and supplementary verification scripts, final author attribution, and editorial sign-off are mandatory prior to external Agentic T-IT / arXiv submission.
 
 ## Concrete Next Steps
 
 1. Register `primitive-bsc-relay-disproof` in `build.py` and run `python3 build.py` to publish the manuscript entry on the site.
 2. Obtain independent human author verification of all proofs and verification scripts, finalize the author list, and approve the Acknowledgment before external journal submission.
+
+Policy update (2026-12-02): human sign-off is no longer part of the process (AI (Agentic) Transactions on Information Theory).

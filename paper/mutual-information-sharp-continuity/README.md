@@ -1,6 +1,6 @@
 # Sharp Continuity Phenomena for Classical and Quantum Mutual Information
 
-IEEE Transactions on Information Theory manuscript (`IEEEtran`,
+Manuscript in *Transactions on Information Theory* format (`IEEEtran`,
 `12pt,draftclsnofoot,onecolumn,journal`) presenting five theorems and a
 stability reduction lemma on sharp continuity bounds, small-$\varepsilon$
 dichotomies, exact saturation thresholds, and quantum counterexamples for
@@ -17,13 +17,13 @@ from its maximum to zero (with a full stability reduction handling unbounded
 auxiliary alphabets and Hilbert spaces), and maps out the regimes of a
 mutual-information proposal of Berta, Lami, and Tomamichel (refuting its
 full-range extension for all $d\ge 2$ while leaving the two-qubit
-small-distance case open). The manuscript was prepared and audited with AI
-assistance, revised to full standalone IEEE T-IT standards, and is awaiting
-independent human expert peer review.
+small-distance case open). The manuscript was prepared and audited by AI
+agents under human direction and revised to standalone *Transactions on Information
+Theory*-quality standards; status: major-update (Lean formalization still partial; see `REVIEW.md`).
 
 ## Contents
 
-- `main.tex` — Standalone IEEE T-IT LaTeX manuscript (with self-contained TikZ/pgfplots figures).
+- `main.tex` — Standalone LaTeX manuscript (`IEEEtran` format) (with self-contained TikZ/pgfplots figures).
 - `references.bib` — IEEE-formatted BibTeX bibliography.
 - `main.pdf` — Compiled PDF output.
 - `REVIEW.md` — Editorial review record (Rounds 1 and 2) with structured YAML frontmatter.

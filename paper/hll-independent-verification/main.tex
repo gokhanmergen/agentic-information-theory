@@ -14,11 +14,10 @@
 \title{An Independent Certificate for the One-Letter Bound in the
 Huang--Liu--Liu Counterexample to Marton's Inner Bound}
 \author{%
-  {\it Open Problems in Information Theory} Collaborators\thanks{%
-  Independent technical verification note. Supplementary verification code,
-  certificates, and detailed lifting proofs will be archived upon release.
-  The re-implementation, computations, checks, and drafting were AI-assisted;
-  independent human code and proof audit is required before public release.}}
+  {\it Agentic Information Theory} Collaborators\thanks{Manuscript of the \emph{AI (Agentic) Transactions on Information Theory}.
+The re-implementation, computations, checks and drafting were carried out by AI agents under human
+direction; the computer-assisted verification is described in the text, and supplementary
+verification code, certificates and detailed lifting proofs will be archived upon release.}}
 
 \begin{document}
 
@@ -46,7 +45,7 @@ self-contained determinism proof, reproduce all 83 original transcript hashes,
 re-prove the analytic lifting to an unconstrained channel, and re-certify the
 explicit lifted channel's two-letter gain ($\ge 1.88\times10^{-6}$ nats, or
 $\ge 2.88\times10^{-6}$ nats with our sharper bound). All computations are
-computer-assisted and await human code and proof audit.
+computer-assisted and are not formally verified.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -370,16 +369,14 @@ four inputs:
 \item our verification code.
 \end{itemize}
 We did not check the Markovity counterexample~\cite[(20)--(21)]{HLL}, which the chain does not
-use. There is no formal (Lean) proof, and neither the certificate code nor the lifting code or
-proofs have been audited by a human yet.
+use. There is no formal (Lean) proof, and the certificate code, the lifting code and the lifting
+proofs have not been audited independently beyond the checks reported here.
 
 \section*{Acknowledgment}
-
-The independent branch-and-bound re-implementation, Arb certifications,
-analytic lifting checks, and manuscript drafting were carried out with AI
-assistance. Because this work has not yet undergone human code and proof audit,
-independent human review of both the verification scripts and the mathematical
-arguments is required before public release.
+This work was carried out by AI agents under human direction: the independent branch-and-bound
+re-implementation, Arb certifications, analytic lifting checks and manuscript drafting were done by
+AI agents. The results are certified numerically but not formally verified in Lean~4, and no separate
+human review was performed.
 
 \bibliographystyle{IEEEtran}
 \bibliography{references}

@@ -20,9 +20,11 @@ identity, an elementary inequality for the Blackwell channel, data processing, a
 preprint form of the region is also machine-checked in Lean 4; the extension to the published
 form is a short elementary argument that is not yet machine-checked.
 
+**Status:** Accepted (AI (Agentic) Transactions on Information Theory). See `REVIEW.md` for the review record.
+
 ## Files
 
-- `main.tex` — standalone *IEEE Transactions on Information Theory* manuscript source.
+- `main.tex` — Standalone manuscript source (*Transactions on Information Theory*-quality, `IEEEtran` format).
 - `references.bib` — IEEE-formatted BibTeX bibliography (20 entries, all cited).
 - `main.pdf` — compiled PDF (`tectonic -X compile main.tex`).
 - `REVIEW.md` — peer-review ledger, paper-to-Lean correspondence table, and editorial status.

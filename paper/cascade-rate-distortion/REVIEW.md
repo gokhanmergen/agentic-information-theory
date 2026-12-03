@@ -1,12 +1,12 @@
 ---
 paper: cascade-rate-distortion
 editorial_status: major-update
-target_venue: "IEEE Trans. Inf. Theory (Regular Paper or Correspondence)"
+target_venue: "AI (Agentic) Trans. Inf. Theory (Regular Paper or Correspondence)"
 category: source-coding
 review_rounds: 4
 last_reviewed: 2026-12-01
 verdict_summary: "Mathematics re-verified (all outward-rounded constants hold in 60-digit arithmetic) and a fabricated bib entry removed; primary-source audit shows the CSE outer bound's looseness is not stated in CSE, Permuter-Weissman, Chia-Permuter-Weissman, Ahmadi-Tandon-Simeone-Poor, or the El Gamal-Kim notes, but the distortion-accumulation mechanism was published by Yang-Grover-Kar (IEEE T-IT 2017) for Gaussian in-network computation, and three possibly relevant sources (Tandon-Mohajer-Poor ISIT 2011 full text, the Cuff and Su theses, Wang-Zaidi ISIT 2017) remain unread."
-next_steps: "(1) Obtain and read the full text of Tandon-Mohajer-Poor, ISIT 2011, pp. 2944-2948 (DOI 10.1109/ISIT.2011.6034117) and confirm none of its three solved configurations is Node-2-only erased side information with reconstruction at Node 3 (bears on Theorem 4/Conjecture 1); (2) read Wang-Zaidi, ISIT 2017, pp. 1918-1922 (DOI 10.1109/ISIT.2017.8006863); (3) obtain the Stanford theses of P. Cuff (2009) and H.-I. Su and check their cascade chapters; (4) check El Gamal-Kim (2011) Ch. 21 in the printed book; (5) decide with human authors whether the contribution beyond Yang-Grover-Kar (exact Gaussian converse with side information + finite-alphabet transfer + BEC separation) merits a regular paper or a correspondence; (6) human line-by-line verification and author sign-off."
+next_steps: "(1) Obtain and read the full text of Tandon-Mohajer-Poor, ISIT 2011, pp. 2944-2948 (DOI 10.1109/ISIT.2011.6034117) and confirm none of its three solved configurations is Node-2-only erased side information with reconstruction at Node 3 (bears on Theorem 4/Conjecture 1); (2) read Wang-Zaidi, ISIT 2017, pp. 1918-1922 (DOI 10.1109/ISIT.2017.8006863); (3) obtain the Stanford theses of P. Cuff (2009) and H.-I. Su and check their cascade chapters; (4) check El Gamal-Kim (2011) Ch. 21 in the printed book; (5) decide whether the contribution beyond Yang-Grover-Kar (exact Gaussian converse with side information + finite-alphabet transfer + BEC separation) merits a regular paper or a correspondence."
 tags: [cascade-source-coding, rate-distortion, side-information, exponential-family, outer-bound, distortion-accumulation]
 ---
 
@@ -171,6 +171,8 @@ entry removed in Round 4.)
 ### Round 1 (2026-11-28)
 
 Theorems 1–4 independently re-derived; BEC identity cross-checked on 400 random tuples.
+
+Policy update (2026-12-02): human sign-off is no longer part of the process (AI (Agentic) Transactions on Information Theory).
 
 ## Lean campaign (2026-12-02)
 

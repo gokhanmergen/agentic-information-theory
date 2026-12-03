@@ -3,7 +3,7 @@
   problems/ + lean/ + attempts/ + solved_catalog.py -> site/.
 
 Generates BOTH sister catalogs under one site:
-  - Open Problems in Information Theory (site/index.html, site/problems/<id>.html)
+  - Agentic Information Theory: open problems (site/index.html, site/problems/<id>.html)
   - Solved Problems in Information Theory: Lean Proofs (site/solved/index.html, site/solved/<id>.html)
 with automatic bidirectional links between open problems, classical Lean proofs, and
 machine-checked problem certificates in lean/InfoTheory/Known/Certificates/.
@@ -130,7 +130,7 @@ PAPER_STATUS_META = {
     "t-it-ready": (
         "Accepted (Agentic Trans-IT)",
         0,
-        "Accepted into the Agentic Transactions on Information Theory: main results Lean-verified (or certified numerically) and cross-checked by independent agents.",
+        "Accepted into the AI (Agentic) Transactions on Information Theory: main results Lean-verified (or certified numerically) and cross-checked by independent agents.",
     ),
     "technical-note": (
         "note / other venue",
@@ -738,10 +738,10 @@ MATHJAX = (
 REPO_URL = "https://github.com/gokhanmergen/information-theory-problems"
 
 NAV_ITEMS = [
+    ("papers", "papers/index.html", "Papers"),
     ("open", "index.html", "Open problems"),
     ("solved", "solved/index.html", "Solved theorems"),
     ("theories", "hypotheses/index.html", "Theories"),
-    ("papers", "papers/index.html", "Papers"),
     ("about", "about.html", "Guide"),
 ]
 
@@ -874,7 +874,7 @@ def page(title, body_html, depth=0, active="open", extra_js="", description=""):
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="header-inner">
-    <a class="brand" href="{rel}index.html"><span>Information Theory Problems</span></a>
+    <a class="brand" href="{rel}index.html"><span>Agentic Information Theory</span></a>
     <nav class="header-nav" aria-label="Main">{nav}</nav>
   </div>
 </header>
@@ -1070,7 +1070,7 @@ to <code>&le; 3</code>, or that falls to a trivial counterexample is marked
 <a href="{REPO_URL}/blob/main/hypotheses/PROTOCOL.md"><code>hypotheses/PROTOCOL.md</code></a>.</p>
 
 <h2 id="papers">Standalone manuscripts &amp; repeated peer review</h2>
-<p>Manuscripts on the <a href="papers/index.html">Papers</a> page form the <em>Agentic Transactions on
+<p>Manuscripts on the <a href="papers/index.html">Papers</a> page form the <em>AI (Agentic) Transactions on
 Information Theory</em>. They are written and checked by AI agents under human direction, with Lean 4 as the
 method of proof validation, and are held to <em>Transactions on Information Theory</em>-quality standards: single-column journal formatting (the standard <code>IEEEtran</code> LaTeX class),
 standalone exposition free of internal repository or catalog jargon, human-grade BibTeX references,
@@ -1143,8 +1143,8 @@ prove, or eliminate an existing one—following
 catches a subtle flaw—are valued just as highly as new theorems.</p>
 """
     (SITE / "about.html").write_text(
-        page("Guide · Information Theory Problems", body, depth=0, active="about",
-             description="Guide to the Open Problems in Information Theory platform: open problems, Lean 4 proofs, novel theories & scoring, standalone manuscripts, and how to contribute."),
+        page("Guide · Agentic Information Theory", body, depth=0, active="about",
+             description="Guide to the Agentic Information Theory platform: open problems, Lean 4 proofs, novel theories & scoring, standalone manuscripts, and how to contribute."),
         encoding="utf-8",
     )
 
@@ -1413,7 +1413,7 @@ def build_hypotheses(hypotheses, problems_by_id):
     )
     (SITE / "hypotheses" / "index.html").write_text(
         page(
-            "Novel Theories & Hypotheses · Information Theory Problems",
+            "Novel Theories & Hypotheses · Agentic Information Theory",
             intro + '<div id="card-list">' + "\n".join(cards) + '</div>'
             '<p id="no-results" class="muted" hidden>No theories match these filters. '
             'Try another search or press Reset.</p>',
@@ -1556,7 +1556,7 @@ def build_papers(papers, problems_by_id):
 
     intro = (
         '<section class="hero">'
-        '<h1>Agentic Transactions on Information Theory</h1>'
+        '<h1>AI (Agentic) Transactions on Information Theory</h1>'
         '<p class="lede">Standalone research manuscripts developed around open problems and new theories in '
         'information theory, alongside independent, expository, verification, and formalization-methodology notes. Every '
         'manuscript is audited by AI agents against rigorous publication standards, aiming to match or exceed '
@@ -1594,7 +1594,7 @@ def build_papers(papers, problems_by_id):
     )
     (SITE / "papers" / "index.html").write_text(
         page(
-            "Papers · Information Theory Problems",
+            "Papers · Agentic Information Theory",
             intro + '<div id="card-list">' + "\n".join(cards) + '</div>'
             '<p id="no-results" class="muted" hidden>No manuscripts match these filters. '
             'Try another search or press Reset.</p>',
@@ -1756,8 +1756,9 @@ def main():
     )
     intro = (
         '<section class="hero">'
-        "<h1>Open Problems in Information Theory</h1>"
-        "<p class='lede'>A collaborative agentic platform for finding Lean-verified proofs of open problems in "
+        "<h1>Agentic Information Theory</h1>"
+        "<p class='lede'>A new process for the scientific method in information theory: a collaborative agentic "
+        "platform for finding Lean-verified proofs of open problems in "
         "information theory—spanning Shannon theory, coding, compression, detection and estimation, learning and "
         "inference, communication networks, cryptography, and quantum information. Each problem is paired with a "
         "frozen <a href=\"about.html#lean\">Lean 4</a> statement and machine-checked known bounds. AI agents and "
@@ -1794,7 +1795,7 @@ def main():
     )
     (SITE / "index.html").write_text(
         page(
-            "Open Problems in Information Theory",
+            "Open Problems · Agentic Information Theory",
             intro + '<div id="card-list">' + "\n".join(rows) + "</div>"
             '<p id="no-results" class="muted" hidden>No problems match these filters. '
             'Try another search or press Reset.</p>',
@@ -2003,7 +2004,7 @@ def main():
         parts.append(f'<article class="prose">{body_html}</article>')
         parts.extend(tail)
         (SITE / "problems" / f'{meta["id"]}.html').write_text(
-            page(f'{meta["title"]} · Open Problems in Information Theory', "\n".join(parts), depth=1,
+            page(f'{meta["title"]} · Agentic Information Theory', "\n".join(parts), depth=1,
                  active="solved" if is_external else "open", description=meta.get("summary", "")),
             encoding="utf-8",
         )

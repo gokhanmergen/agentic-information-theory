@@ -1,12 +1,12 @@
 ---
 paper: chong-motani-relay-suboptimality
 editorial_status: t-it-ready
-target_venue: "IEEE Trans. Inf. Theory (Correspondence)"
+target_venue: "AI (Agentic) Trans. Inf. Theory (Correspondence)"
 category: network-info-theory
 review_rounds: 2
 last_reviewed: 2026-12-02
 verdict_summary: "After the Pass-2 fresh-context referee, the mathematics checks out line by line, and every stated result matches a kernel-checked Lean theorem; Lemma 3 was weakened to the min-identity that Lean actually proves. Framing as non-tightness of an achievable rate is correct. Correspondence-length contribution: the first DM separation R_7 < R_CM (settling the Chong-Motani-Garg conjecture), C(K) <= R_CM(K), and C > R_CM on a lifted relay-without-delay channel. Still blocked on reading Chong-Motani 2011 in the primary source; its Lemma 2 and Remark 6 citations are currently taken via El Gamal-Gohari-Nair."
-next_steps: "Every stated result is Lean-verified (Solutions/RelayChannelSupport/ChongMotani*; coordinator re-check: build, leanchecker, standard axioms). Sources were checked via El Gamal-Gohari-Nair (ITW 2021) and El Gamal-Hassanpour-Mammen. Optional: confirm the [CM11]/[CMG07] lemma and remark numbers in the originals if access becomes available; add page numbers to the EGN ITW entry. human_signoff_required: credit wording for Takahashi26, author list, final human proof read."
+next_steps: "Accepted. Every stated result is Lean-verified (Solutions/RelayChannelSupport/ChongMotani*; coordinator re-check: build, leanchecker, standard axioms). Sources were checked via El Gamal-Gohari-Nair (ITW 2021) and El Gamal-Hassanpour-Mammen. Optional: confirm the [CM11]/[CMG07] lemma and remark numbers in the originals if access becomes available; add page numbers to the EGN ITW entry; review the credit wording for Takahashi26."
 tags: [relay-channel, chong-motani, decode-forward, compress-forward, relay-without-delay, shannon-strategy, cutset-bound, formal-verification]
 ---
 
@@ -15,7 +15,7 @@ tags: [relay-channel, chong-motani, decode-forward, compress-forward, relay-with
 ## Editorial Verdict
 
 - **Status:** `major-update` (after Pass 2). The only remaining blocker is the primary-source check of CM11 (and CMG07); see Pass 2 below.
-- **Target venue:** IEEE Trans. Inf. Theory (Correspondence).
+- **Target venue:** AI (Agentic) Trans. Inf. Theory (Correspondence).
 - **Standalone compliance:** grep of `main.tex` and `references.bib` for catalog, Lean-path, repo-process and agent terms gives 0 hits. The only hit for "agents" is the URL of the external, public GitHub registry cited as [Takahashi26], which is legitimate prior-art credit.
 - **Build check:** `tectonic -X compile main.tex` gives 0 errors, 0 undefined references or citations, 0 overfull hboxes, 0 BibTeX warnings. The PDF has 15 pages. The abstract has 241 words, no citations and no displayed equations. All 13 BibTeX entries are cited.
 
@@ -198,7 +198,7 @@ correspondence-length.
 
 ## Concrete Next Steps
 
-1. Fresh-context Pass-2 adversarial IEEE T-IT referee (coordinator), including an
+1. Fresh-context Pass-2 adversarial Agentic T-IT referee (coordinator), including an
    independent re-derivation of Theorem 1(a), 1(c), Theorem 2 and Table I.
 2. Obtain CM11 (IEEE TIT 57(3):1249–1266). Confirm its own numbering of the improved bound, the
    exact constraint set and the wording of Remark 6. Adjust the citations if needed.
@@ -352,3 +352,5 @@ are `human_signoff_required` items.
 ## Status decision (2026-12-02)
 
 Marked `t-it-ready` on the user's instruction. Every stated result is Lean-verified, and the drafting and referee agents completed the source checks. The remaining primary-source comparisons are optional (see `next_steps`).
+
+Policy update (2026-12-02): human sign-off is no longer part of the process (AI (Agentic) Transactions on Information Theory).

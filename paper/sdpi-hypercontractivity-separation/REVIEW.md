@@ -1,12 +1,12 @@
 ---
 paper: sdpi-hypercontractivity-separation
 editorial_status: major-update
-target_venue: "IEEE Trans. Inf. Theory (Correspondence)"
+target_venue: "AI (Agentic) Trans. Inf. Theory (Correspondence)"
 category: statistical-info-theory
 review_rounds: 5
 last_reviewed: 2026-12-01
 verdict_summary: "All mathematics re-verified (exact certificates, 4th-order formulas checked numerically on the circulant and on a random 6-state kernel; fresh referee found no errors) and Theorem 1 appears new, but Corollary 1 is already due to Gu-Polyanskiy (CMP 2023, now credited) and the novelty of Theorem 3 Parts 1-2 against the continuous-time log-Sobolev literature (Rothaus 1985, Bakry-Gentil-Ledoux Sec. 5.7) is still unverified."
-next_steps: "Blocking: read Rothaus, J. Funct. Anal. 64(2):296-313 (1985), doi 10.1016/0022-1236(85)90079-5, Rothaus 1981 (JFA 42), Bakry-Gentil-Ledoux (2014) Sec. 5.7, and Saloff-Coste's St-Flour lectures (LNM 1665) for third/fourth-moment (kurtosis <= 3) conditions under alpha = lambda/2, and position Theorem 3 accordingly (claim novelty only for what survives, likely Parts 3-4 and the SDPI/ribbon setting). Then human author verification and sign-off."
+next_steps: "Blocking: read Rothaus, J. Funct. Anal. 64(2):296-313 (1985), doi 10.1016/0022-1236(85)90079-5, Rothaus 1981 (JFA 42), Bakry-Gentil-Ledoux (2014) Sec. 5.7, and Saloff-Coste's St-Flour lectures (LNM 1665) for third/fourth-moment (kurtosis <= 3) conditions under alpha = lambda/2, and position Theorem 3 accordingly (claim novelty only for what survives, likely Parts 3-4 and the SDPI/ribbon setting)."
 tags: [strong-data-processing, hypercontractivity, bonami-beckner, circulant-channels, spectral-analysis]
 ---
 
@@ -19,7 +19,7 @@ All mathematical, framing, and bibliographic issues identified in review have be
 
 1. **Fixed algebraic error in Theorem 3, Part 3 proof (Section IV):** Corrected the $-\frac{1}{2}X^2/r$ contribution from $-\frac{q(q-1)\rho^4 - \rho^2 p(p-1)}{8s}$ to the exact $-\frac{q(q-1)^2\rho^4 - p(p-1)^2}{8s}$ and corrected the corresponding polynomial identity to $q(q-1)^2\rho^4 - p(p-1)^2 = \rho^4 s^2(q - p) = \rho^4(1 - \rho^2)s^3$, which divides by $8s$ to yield the exact $-\frac{\rho^4(1 - \rho^2)s^2}{8}$ term used in the simplification.
 2. **Closed minor perturbation gap in Theorem 3, Part 2 proof (Section IV):** Added explicit justification showing why the cubic reparameterization correction $\tilde\epsilon^3 z$ with $z = -2a(w_0 + w_\perp)$ drops out of all $\tilde\epsilon^4$ coefficients: $\mathbb{E}_Q[uz] = 0$ (since $w_0 + w_\perp \in \{u\}^\perp$) and $\mathbb{E}_Q[(Wu)(Wz)] = \rho^2 \mathbb{E}_Q[uz] = 0$ by self-adjointness of $W$ on the $\rho$-eigenspace.
-3. **Standalone IEEE T-IT Correspondence reframing:** Removed all internal catalog, repository, CI/slot-swap, and unpublished three-state note references. Motivated the problem cleanly from the published SDPI and hypercontractivity literature (Ahlswede–Gács 1976, Anantharam–Gohari–Kamath–Nair 2013, Nair 2014, Nair–Wang 2016, Raginsky 2016, Polyanskiy–Wu 2017). Condensed the abstract to a single paragraph ($\le 200$ words), removed Section VII and Table II (replacing them with a concise 3-sentence Remark noting the independent Lean 4 + Mathlib formalization of Theorem 1), removed non-standard prose blocks, and replaced the AI-use section with a standard `Acknowledgment`.
+3. **Standalone Agentic T-IT Correspondence reframing:** Removed all internal catalog, repository, CI/slot-swap, and unpublished three-state note references. Motivated the problem cleanly from the published SDPI and hypercontractivity literature (Ahlswede–Gács 1976, Anantharam–Gohari–Kamath–Nair 2013, Nair 2014, Nair–Wang 2016, Raginsky 2016, Polyanskiy–Wu 2017). Condensed the abstract to a single paragraph ($\le 200$ words), removed Section VII and Table II (replacing them with a concise 3-sentence Remark noting the independent Lean 4 + Mathlib formalization of Theorem 1), removed non-standard prose blocks, and replaced the AI-use section with a standard `Acknowledgment`.
 4. **Bibliography cleanup (`references.bib`):** Fixed `Mathlib2020` pages to `367--381`, removed uncited `MakurPolyanskiy2018`, converted `AnantharamGohariKamathNair2013` from `@article` to `@misc` (`arXiv:1304.6133`), added pages `44--47` and address `Zurich, Switzerland` to `Nair2014`, abbreviated all journal/conference titles to IEEE style, and verified 19/19 citations matched with 0 errors, 0 undefined references/citations, and 0 overfull hboxes.
 
 ## Verification Summary
@@ -103,3 +103,5 @@ All mathematical, framing, and bibliographic issues identified in review have be
 1. **Blocking:** read Rothaus 1985 (JFA 64(2):296–313), Rothaus 1981, Bakry–Gentil–Ledoux §5.7 and Saloff-Coste (LNM 1665). Then state precisely which parts of Theorem 3 are new, citing the continuous-time fourth-moment results if they exist.
 2. Optional: decide on the three-state example (Section VI open question).
 3. Human author verification and sign-off.
+
+Policy update (2026-12-02): human sign-off is no longer part of the process (AI (Agentic) Transactions on Information Theory).

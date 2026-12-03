@@ -1,12 +1,12 @@
 ---
 paper: mrs-gerber-cyclic-groups-disproof
 editorial_status: t-it-ready
-target_venue: "IEEE Trans. Inf. Theory (Correspondence)"
+target_venue: "AI (Agentic) Trans. Inf. Theory (Correspondence)"
 category: entropy-inequalities
 review_rounds: 7
 last_reviewed: 2026-12-02
 verdict_summary: "Sound and new for even and composite orders: an elementary Z/6Z counterexample to Jog-Anantharam's Conjecture 1 (equality-constrained f_G, arXiv:1207.6355v1 p. 3) and the exact subgroup-threshold constant c(d) for every finite abelian group. A fresh-context referee (2026-12-02) unfolded the Lean definitions and matched every stated result (Thms 1-2, Cor 1 and its examples, Prop 1, Lemmas 1-7, Remark 1, printed enclosures and margin) with identical content. The JA encoding is faithful. Contemporaneous unrefereed Z/3 and odd-multiple-of-3 disproofs (MacEachern 2026, Cao 2026) are now cited and do not cover even orders. Lemma 6 is credited to Tao 2010."
-next_steps: "(1) Coordinator re-run of lake build, leanchecker and #print axioms on InfoTheory.PaperProofs.MrsGerberCyclicGroups (required by MANUSCRIPT_STANDARDS 1.6 before submission). (2) Human author line-by-line verification and sign-off; finalize authors and Acknowledgment. (3) Optional: read the 2014 journal text of JA and the CPC 2010 version of Tao (theorem number taken from arXiv v5). Watch for refereed versions of Cao 2026 and MacEachern 2026. (4) Catalog (not this paper): statement-fix for the frozen >=-form MrsGerberGeneral."
+next_steps: "Accepted. (1) Coordinator re-run of lake build, leanchecker and #print axioms on InfoTheory.PaperProofs.MrsGerberCyclicGroups (required by MANUSCRIPT_STANDARDS 1.6). (2) Optional: read the 2014 journal text of JA and the CPC 2010 version of Tao (theorem number taken from arXiv v5). Watch for refereed versions of Cao 2026 and MacEachern 2026. (3) Catalog (not this paper): statement-fix for the frozen >=-form MrsGerberGeneral."
 tags: [mrs-gerber, cyclic-groups, finite-abelian-groups, entropy-inequalities, polar-codes]
 ---
 
@@ -20,7 +20,7 @@ All technical and editorial issues identified in review have been resolved in `m
 1. **Promoted finite abelian group extension directly into Theorem 2 & Corollary 1:** Upgraded Proposition 1, Lemma 6 (character-group quadratic Fourier expansion on arbitrary finite abelian $K$), Theorem 2, and Corollary 1 from cyclic groups $\mathbb{Z}/q\mathbb{Z}$ directly to arbitrary finite abelian groups $G$ (highlighting cyclic groups as the immediate primary case). Removed the redundant $\chi^2 \ne \chi_0$ alongside $\chi \ne \bar{\chi}$, and updated the manuscript title accordingly.
 2. **Fixed rational-bound wording (Section III):** Clarified the $\operatorname{artanh}(1/3)$ truncation wording so it accurately states truncation after $k = 1$ with the $k = 2$ term included in the lower bound $842/1215$ and the remaining geometric tail $k \ge 2$ bounded by $\frac{9}{8}$ times the $k = 2$ term, yielding $842/1215 < \ln 2 < 1123/1620$.
 3. **Added missing literature & standardized BibTeX:** Added `GoldinBurshtein18` (*IEEE Trans. Inf. Theory* 2018, prior numerical evidence of non-convexity on $\mathbb{Z}/3\mathbb{Z}$), `MadimanWangWoo21` (*SIAM J. Discrete Math.* 2021), and `MacEachern26` (Zenodo 2026, independent contemporaneous $\mathbb{Z}/3\mathbb{Z}$ counterexample). Abbreviated all journal/proceedings titles to IEEE style, removed Footnote 1, and confirmed 12/12 citations matched with 0 uncited entries.
-4. **Standalone IEEE T-IT formatting:** Removed Section VI (Lean harness/table), Table III, `\tableofcontents`, `\IEEEpeerreviewmaketitle`, non-standard prose blocks, and all internal codebase/PR/catalog references; replaced Section VI with a concise one-paragraph Remark (Remark 2) noting the independent Lean 4 + Mathlib formalization of Theorem 1. Condensed the abstract to a single paragraph ($\le 220$ words), added `IEEEkeywords`, compacted Table II, and verified 0 errors, 0 undefined references/citations, and 0 overfull hboxes.
+4. **Standalone Agentic T-IT formatting:** Removed Section VI (Lean harness/table), Table III, `\tableofcontents`, `\IEEEpeerreviewmaketitle`, non-standard prose blocks, and all internal codebase/PR/catalog references; replaced Section VI with a concise one-paragraph Remark (Remark 2) noting the independent Lean 4 + Mathlib formalization of Theorem 1. Condensed the abstract to a single paragraph ($\le 220$ words), added `IEEEkeywords`, compacted Table II, and verified 0 errors, 0 undefined references/citations, and 0 overfull hboxes.
 
 ## Verification Summary
 
@@ -277,7 +277,7 @@ I re-derived every proof line by line.
 
 ### 5. Significance and venue
 
-The Z/6 proof is elementary and short. Theorem 2 is a clean, general second-order law with a parity-dependent constant, and it explains the composite-order failures. With the Z/3 case now handled elsewhere (unrefereed), the contribution is the competing-subgroup mechanism plus c(d), which fits an IEEE T-IT Correspondence. Novelty is adequate.
+The Z/6 proof is elementary and short. Theorem 2 is a clean, general second-order law with a parity-dependent constant, and it explains the composite-order failures. With the Z/3 case now handled elsewhere (unrefereed), the contribution is the competing-subgroup mechanism plus c(d), which fits an Agentic T-IT Correspondence. Novelty is adequate.
 
 ### Issues
 
@@ -291,3 +291,5 @@ The Z/6 proof is elementary and short. Theorem 2 is a clean, general second-orde
 | 6 | INFO | JA 2014 journal text and CPC numbering of Tao were not read | Optional |
 
 **Lean/paper mismatches:** none found.
+
+Policy update (2026-12-02): human sign-off is no longer part of the process (AI (Agentic) Transactions on Information Theory).
