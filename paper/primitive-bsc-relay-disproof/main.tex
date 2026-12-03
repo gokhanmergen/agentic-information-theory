@@ -218,15 +218,18 @@ symmetric primitive relay channel with conditionally independent components $\BS
 and $\BSC(p_2)$ to $Z$, we write $C_{\BSC}(p_1, p_2, R_0)$.
 \end{definition}
 
-For any discrete memoryless primitive relay channel $W(y, z \mid x)$, the single-letter CF
-rate~\cite{CoverElGamal79,Kim07,ElGamalKim11} at relay link rate $R_0 \ge 0$ is
+For any discrete memoryless primitive relay channel $W(y, z \mid x)$, we use the
+single-letter rate at relay link rate $R_0 \ge 0$ from Kim's extended hash-and-forward
+formulation~\cite[Proposition~4]{Kim07} of compress-and-forward~\cite{CoverElGamal79,ElGamalKim11},
+which has the form
 \begin{equation}\label{eq:rcf-def}
   R_{\CF}(W, R_0) := \sup_{P_X,\, P_{U \mid Z}} \min\Big\{I(X; Y, U),\;
   I(X; Y) + R_0 - I(U; Z \mid X, Y)\Big\},
 \end{equation}
 where the supremum ranges over all input distributions $P_X$ on $\mathcal{X}$ and all
 finite-alphabet auxiliaries $U$ satisfying $U - Z - (X, Y)$. Its \emph{time-shared} (upper
-concave envelope) rate is
+concave envelope) rate, which also results from time-sharing the original Wyner--Ziv
+formulation~\cite[Proposition~3 and Fig.~6]{Kim07}, is
 \begin{equation}\label{eq:rcf-bar-def}
   \overline{R}_{\CF}(W, R_0) := \sup\left\{\sum_{j=1}^m \alpha_j R_{\CF}(W, R_{0,j}) :
   m \ge 1,\; \alpha_j \ge 0,\; \sum_{j=1}^m \alpha_j = 1,\;
@@ -575,11 +578,16 @@ Setting $R_0(\xi) := I(U; Z \mid Y) \to 0^+$ yields
   \ge \lim_{\xi \to 0^+} \frac{I(U; X \mid Y)}{I(U; Z \mid Y)}
   = \frac{k^2(1 - k^2)}{1 - k^4} = s_p.
 \]
-Combined with~\eqref{eq:cf-linear-ceiling}, this establishes
+The function $R_0(\xi)$ is continuous, vanishes at $\xi=0$, and is positive for
+$0<\xi<1$ by strict monotonicity of $h$ on $(0,1/2)$. For each sufficiently small
+$\xi_0>0$, the intermediate value theorem covers all rates in $(0,R_0(\xi_0))$
+using parameters in $(0,\xi_0)$. The lower bound therefore applies to the full
+right limit. Combined with~\eqref{eq:cf-linear-ceiling}, this establishes
 $\overline{R}'_{\CF}(p, 0^+) = R'_{\CF}(p, p, 0^+) = s_p$.
 \end{IEEEproof}
 
 \begin{remark}[Elementary Dobrushin Ceiling]\label{rem:dobrushin}
+This argument has not been formally verified.
 An even shorter bound suffices to deduce suboptimality of $\overline{R}_{\CF}$ from
 Theorem~\ref{thm:slope-one} below. For any $p_1, p_2 \in (0, 1/2)$ and any $P_X$, conditioned
 on $Y = y$, the backward binary-input channel $Z \mapsto X \mid (Y = y)$ has two rows whose
@@ -595,11 +603,20 @@ $\overline{R}_{\CF}$ from any scheme with slope $1$.
 \end{remark}
 
 \begin{remark}[Sub-Threshold Exceedance of the Conditional SDPI Ratio]\label{rem:subthreshold}
+This argument has not been formally verified.
 Although~\eqref{eq:cond-sdpi} holds for all $p \ge p_0 \approx 0.122561$, it actually
 \emph{fails} for sufficiently small $p$: expanding $G(\mu + \tau)$ to fourth order in
 $(\delta, \tau)$ around $(\delta, \tau) = (0, 0)$ shows that $G$ takes strictly positive values
 for small $\delta > 0$ whenever $z = k^2$ exceeds the unique root $z^* \in (0, 1)$ of
 $z^3 - 3z^2 - 3z + 3 = 0$, i.e., for all $p < p^* := (1 - \sqrt{z^*})/2 \approx 0.093760$.
+To convert a point $\theta_*$ with $G(\theta_*)>0$ into a binary test channel, give
+$\theta_*$ probability $\varepsilon$ and the posterior
+$\theta_\varepsilon=(\mu-\varepsilon\theta_*)/(1-\varepsilon)$ probability
+$1-\varepsilon$. These two posteriors lie in $[0,1]$ for sufficiently small
+$\varepsilon>0$ and average to $\mu$, so they specify a coupling with the required
+$Z$ marginal. Since $G(\mu)=G'(\mu)=0$, we have
+$G(\theta_\varepsilon)=O(\varepsilon^2)$, and the expectation in
+\eqref{eq:cf-G-identity} is positive for sufficiently small $\varepsilon$.
 Retaining the direct-link deficit $d(\mu \| \tfrac{1}{2})$ in~\eqref{eq:cf-L-identity} is
 therefore essential to establish~\eqref{eq:cf-lagrangian-bound} throughout $p \in (0, p_0)$.
 \end{remark}
@@ -628,7 +645,7 @@ Consequently, for every $p \in (0, 1/2)$ there exists $\varepsilon(p) > 0$ such 
 \end{theorem}
 
 \begin{IEEEproof}
-By the cut-set bound $C_{\BSC}(p, p, R_0) \le 1 - h(p) + R_0$, we have
+By the cut-set bound~\cite[Proposition~1]{Kim07} $C_{\BSC}(p, p, R_0) \le 1 - h(p) + R_0$, we have
 $C'_{\BSC}(p, p, 0^+) \le 1$. Fix $p \in (0, 1/2)$ and $\delta > 0$ such that
 \[
   t_0 := p - \frac{\delta}{c} \in \left(\frac{p^2}{p^2 + (1 - p)^2},\; p\right),
@@ -871,17 +888,20 @@ $0.40$ & $(0.01,\; 15,\; 5000)$  & $0.392737$ & $0.038462$ & $8.125 \times 10^{-
 \end{tabular}
 \end{table}
 
-Evaluating the exact non-asymptotic bounds of the proof in $50$-digit outward-rounded interval
-arithmetic---specifically retaining $\log_2 M - n(1 - h(p))$ in $H(U \mid Y^n, \mathcal{C}, B = 1)$
-and the exact union bound $q_f := M \cdot 2^{-n} \sum_{w=0}^{w_n} \binom{n}{w}$ for
+The bounds in Table~\ref{tab:slope-finite-n} are numerically proved by a
+$50$-digit outward-rounded interval computation. For each row, choose an integer
+$M \le 2^{n R_c}$ and retain the corresponding $\log_2 M - n(1 - h(p))$
+in $H(U \mid Y^n, \mathcal{C}, B = 1)$. The computation uses the union bound
+$q_f := M \cdot 2^{-n} \sum_{w=0}^{w_n} \binom{n}{w}$ for
 $\Pr(A_{\mathrm{false}})$ in~\eqref{eq:T1}, \eqref{eq:T3b}, and~\eqref{eq:T3c}, together
-with~\eqref{eq:T2}---yields explicit finite-$n$ certificates of
+with~\eqref{eq:T2}. This gives explicit finite-$n$ certificates of
 $C_{\BSC}(p, p, R_0) > \overline{R}_{\CF}(p, R_0)$ on explicit intervals $(0, R_0^{\min}]$ (via
 $R_0(\mathcal{C}^*) \ge \mu_{s_p} / ((1 - s_p) n)$ whenever
 $\mu_{s_p} := \text{Term 1}_{\mathrm{lb}} - \text{Term 2}_{\mathrm{ub}} - s_p \text{Term 3}_{\mathrm{ub}} > 0$),
 summarized in Table~\ref{tab:slope-finite-n}.
 
 \begin{remark}[Reconciliation with Published Converses and Kim's Question]\label{rem:converses}
+This discussion has not been formally verified.
 Theorem~\ref{thm:slope-one} resolves why every published converse beyond the cut-set
 bound~\cite{WuOzgurXie17,BarnesWuOzgur17,LiuOzgur20,ElGamalGohariNair22} exhibits right-derivative
 $1$ at $R_0 = 0$: no converse can possess a smaller initial slope because slope $1$ is
@@ -1044,6 +1064,7 @@ $R_0 = 2^{-C_4 / \delta^2}$ and yields~\eqref{eq:second-order}.
 \end{IEEEproof}
 
 \begin{remark}[Sharper Second-Order Scaling]\label{rem:sharper-second-order}
+This argument has not been formally verified.
 Retaining the geometric-series lower bound $p_{\mathrm{hit}} = \Theta(b(w_0)/\delta)$ in Step~1
 of Theorem~\ref{thm:second-order} reduces the required blocklength from $n = \Theta(\delta^{-4})$
 to $n = \Theta(\delta^{-3})$, sharpening the remainder in~\eqref{eq:second-order} to
@@ -1072,7 +1093,8 @@ a larger rate separation.
     \ge \frac{k_{\maj}^2}{3(1 + k_{\maj}^2)\ln 2},
   \end{equation}
   where $q := 3 p^2 (1 - p) + p^3$ and $k_{\maj} := 1 - 2q = \frac{k(3 - k^2)}{2}$. As
-  $k = 1 - 2p \to 0^+$, the excess over $1 - h(p) + \frac{1}{3} s_p$ is
+  $k = 1 - 2p \to 0^+$, the exhibited rate in~\eqref{eq:maj3-rate} exceeds
+  $1 - h(p) + \frac{1}{3} s_p$ by
   $\frac{3 - 4\ln 2}{12\ln 2} k^2 + O(k^4) > 0$. Concretely, at $p = 19/40$ ($k = 1/20$,
   $s_p = 1/401$, $q = 14801/32000$), purely rational arithmetic yields
   \begin{equation}\label{eq:maj3-gap}
@@ -1080,7 +1102,8 @@ a larger rate separation.
     - \overline{R}_{\CF}\!\left(\tfrac{19}{40}, \tfrac{1}{3}\right)
     > 6.012 \times 10^{-5} > 0
   \end{equation}
-  (with a purely rational-arithmetic lower bound exceeding $3.997 \times 10^{-5}$ bits).
+  The displayed bound is numerically proved by a certified exact-rational enclosure.
+  The analytic lower bound also exceeds $3.997 \times 10^{-5}$ bits.
 
   \item[(b)] \emph{(Minimal $2$-letter witness with tie-broken majority.)} Let $n = 2$,
   $X \sim \Bern(1/2)$, $X^2 = (X, X) \in \{00, 11\}$, and let $J \in \{0, 1\}$ satisfy
@@ -1174,9 +1197,9 @@ Multiplying by $\ln 2 > 0$ and applying~\eqref{eq:quartic-ub} together with $\ln
 \end{align*}
 The difference of these two rationals is $\frac{1848743585199}{66068785920640000} > 2.7982 \times 10^{-5}$;
 dividing by $\ln 2 < 7/10$ certifies an excess exceeding $3.997 \times 10^{-5}$ bits purely from
-rational arithmetic, while direct evaluation of~\eqref{eq:maj3-rate} minus
-$1 - h(\frac{19}{40}) + \frac{1}{1203}$ yields $6.0121\ldots \times 10^{-5}$ bits,
-establishing~\eqref{eq:maj3-gap}. The asymptotic excess as $k \to 0^+$ follows from
+rational arithmetic, A certified exact-rational evaluation of~\eqref{eq:maj3-rate} minus
+$1 - h(\frac{19}{40}) + \frac{1}{1203}$ gives a lower endpoint exceeding
+$6.012 \times 10^{-5}$ bits, establishing~\eqref{eq:maj3-gap}. The asymptotic excess as $k \to 0^+$ follows from
 $k_{\maj}^2 / (3(1 + k_{\maj}^2)\ln 2) = \frac{3}{4\ln 2} k^2 + O(k^4)$ minus
 $(\frac{1}{2\ln 2} + \frac{1}{3}) k^2 + O(k^4) = \frac{3 - 4\ln 2}{12\ln 2} k^2 + O(k^4)$.
 
@@ -1216,18 +1239,19 @@ cancellation of $1 + k^2$, yielding~\eqref{eq:rep2-asymp}. Finally, at $p = 2/5$
 $k = 1/5$, $k^3 + k^2 = 6/125 \le 1$, $s_{2/5} = 1/26$, $p_{3,0} = 7/25$, $p^3 / p_{3,0} = 8/35$,
 $3 p(1 - p) = 18/25$, $p_{2,0} = 13/25$, and $p(1 - p)/p_{2,0} = 6/13$. Substituting these into
 $R(2/5) - (1 - h(2/5) + \frac{1}{26} R_0(2/5))$ gives the exact rational-entropy combination
-in~\eqref{eq:rep2-gap}, whose value in $50$-digit interval arithmetic is
-$0.002879333791\ldots > 0.002879333$.
+in~\eqref{eq:rep2-gap}. The lower bound $0.002879333$ is numerically proved by a
+certified exact-rational enclosure of this entropy expression.
 \end{IEEEproof}
 
 \begin{remark}[Formal Machine Verification]\label{rem:formal}
-Theorem~\ref{thm:cf-ceiling}(b) (the integral-free linear CF ceiling for all $p \in (0, 1/2)$
-with $k^3 + k^2 \le 1$) and Theorem~\ref{thm:minimal-witnesses}(a) (the zero-binning
-$3$-repetition majority disproof at $p = 19/40$ and $R_0 = 1/3$, including the explicit
-block-to-base operational channel-coding reduction and rational binary-entropy separation) have
-also been formally verified in the Lean~4 proof assistant~\cite{MouraUllrich21} using
-Mathlib~\cite{Mathlib20}, depending only on standard foundational axioms. Supplementary
-verification code and interval-arithmetic scripts are available as an archival artifact.
+Lean~4~\cite{MouraUllrich21} with Mathlib~\cite{Mathlib20} verifies the
+single-letter and time-shared rate ceilings in Theorem~\ref{thm:cf-ceiling}(c) when
+$k^3+k^2\le 1$, and the three-repetition coding reduction, rate inequalities, and
+rational separation in Theorem~\ref{thm:minimal-witnesses}(a). The two printed
+majority-witness entropy evaluations have exact-rational certificates. The
+remaining arguments, including the right derivatives, asymptotic expansions,
+two-repetition rate identities, and tensorization, await formal verification.
+Supplementary proofs and arithmetic certificates are available as an archival artifact.
 \end{remark}
 
 \section{Exact Product-Input Tensorization Dichotomy}\label{sec:tensorization}
@@ -1318,15 +1342,16 @@ $U := S^n$. Then $\widetilde{X}^n$ has i.i.d.\ uniform coordinates,
 $U - \widetilde{Z}^n - (\widetilde{X}^n, \widetilde{Y}^n)$, and direct expansion gives
 $I(U; \widetilde{X}^n \mid \widetilde{Y}^n) - \lambda I(U; \widetilde{Z}^n \mid \widetilde{Y}^n)
 = (1 - \lambda) H(Y^n) + \lambda H(Z^n) - H(X^n)$. Applying Steps~1--3 of
-Theorem~\ref{thm:tensorization} decomposes this quantity into a sum of $n$ single-letter terms
+Theorem~\ref{thm:tensorization} bounds this quantity above by a sum of $n$ single-letter terms
 with uniform input $\widetilde{X}_i \sim \Bern(1/2)$, each bounded by
 $\max_{q \in [0, 1/2]} [(1 - \lambda) h(q \star p_2 \star p_1) + \lambda h(q) - h(q \star p_2)]$.
 \end{IEEEproof}
 
 Together, Theorems~\ref{thm:slope-one}, \ref{thm:minimal-witnesses}, and~\ref{thm:tensorization}
-establish a complete structural dichotomy: \emph{coded (non-product) input correlation across
-channel uses is both strictly necessary and strictly sufficient to beat time-shared
-single-letter compress-and-forward.}
+give a structural dichotomy. Any multi-letter test beating time-shared single-letter
+compress-and-forward must use a non-product input. For every symmetric BSC
+crossover in $(0,1/2)$, some correlated input and relay test achieve a strict
+improvement.
 
 \section{Short Linear-Code Witnesses and Extensions}\label{sec:linear-codes}
 
