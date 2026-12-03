@@ -1,5 +1,7 @@
 import InfoTheory.PaperProofs.PrimitiveBscRelaySupport.Majority
-import InfoTheory.PaperProofs.PrimitiveBscRelaySupport.SymmetricCfSlope
+import InfoTheory.PaperProofs.PrimitiveBscRelaySupport.SlopeCalculus
+import InfoTheory.PaperProofs.PrimitiveBscRelaySupport.SuperLetterCf
+import InfoTheory.PaperProofs.PrimitiveBscRelaySupport.RareEventBasics
 import InfoTheory.PaperProofs.PrimitiveBscRelaySupport.DestinationCut
 import InfoTheory.PaperProofs.PrimitiveBscRelaySupport.TwoRepetition
 
@@ -33,7 +35,17 @@ run_cmd do
       ``InfoTheory.PaperProofs.PrimitiveBscRelay.cf_initial_slopes,
       ``InfoTheory.PaperProofs.PrimitiveBscRelay.primitiveBscRelayCapacity_le_destinationCut,
       ``InfoTheory.PaperProofs.PrimitiveBscRelay.primitiveBscRelayCapacity_mono,
-      ``InfoTheory.PaperProofs.PrimitiveBscRelay.twoRepetition_rate_identity] do
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.twoRepetition_rate_identity,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.primitiveAchievable_bsc_iff,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.primitiveCapacity_bsc_eq,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.primitiveAchievable_of_superLetter,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.primitiveAchievable_of_superLetterCf,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.primitiveBscRelayCapacity_ge_superLetterCf,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.binaryRelativeEntropy_hasDerivAt_diagonal,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.operationalSlope_ratio_limit,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.strict_cf_gap_of_operational_slope,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.false_alarm_weight_comparison,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.slope_codebook_rate_lt_one] do
     let axioms ← Lean.collectAxioms result
     let extra := axioms.filter fun ax => !#[``propext, ``Classical.choice, ``Quot.sound].contains ax
     unless extra.isEmpty do
