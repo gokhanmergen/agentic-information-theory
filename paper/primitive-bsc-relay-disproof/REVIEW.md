@@ -69,7 +69,7 @@ package for AI (Agentic) Transactions on Information Theory.
 ## Current Lean coverage (2026-12-03)
 
 One of the seven stated results is MATCH and six are NONE. The current
-`PrimitiveBscRelay` guard covers 34 declarations. The table of verified
+`PrimitiveBscRelay` guard covers 39 declarations. The table of verified
 components records narrower claims and certified finite evaluations.
 
 | Manuscript result | Lean theorem or certificate | Verdict |
@@ -95,6 +95,7 @@ components records narrower claims and certified finite evaluations.
 | Theorem 2, binomial-mass arithmetic and codebook alphabet size in the false-alarm calculation | `false_alarm_weight_comparison` and `slope_codebook_rate_lt_one` verify the upper-bound comparison of sums and the strict codebook rate ceiling. The arithmetic combines with the exact ensemble bound below. | MATCH |
 | Theorem 2, Eq. `F1` and the weighted false-alarm bound | `bsc_codebook_false_alarm_probability_le` proves the printed bound for the actual uniform-message, i.i.d.-codebook law. `bsc_codebook_false_alarm_exponent` also proves the estimate with an arbitrary nonnegative weight on the selected word's noise. | MATCH |
 | Theorem 2, finite Eq. `T2` | `conditionalCodebook_log_bound`, `iidCodebook_output_kl_le`, `bsc_codebook_resolvability_bound` | MATCH |
+| Theorem 2, finite geometric bounds on the sum in Eq. `T2` and on the actual ensemble divergence | `bernoulliWeight_succ_mul`, `bernoulliWeight_lower_tail_geometric`, `bernoulliWeight_upper_tail_geometric`, `bsc_resolvability_sum_le_binomial_weight`, `bsc_codebook_resolvability_le_binomial_weight` | MATCH |
 | Theorem 2, limit of the parameterized rate bound and implication from the operational slope to strict small-budget separation | `operationalSlope_ratio_limit` proves the scalar limit on the right of the slope bound. `strict_cf_gap_of_operational_slope` supplies the implication once the operational limit is proved. | MATCH |
 | Theorem 2, finite-block Table I arithmetic | `attempts/primitive-relay-channel-bsc/code/certify_printed_slope_table.py` compares the six rows with certified endpoints. The analytic probability bounds remain open in Lean. | NUMERIC |
 | Theorem 4(a), two rate inequalities at $R_0=1/3$ for every $0<p<1/2$ | `majority_three_rate` | MATCH |
@@ -187,9 +188,10 @@ form actually used.
    pipe cost. Choose the sign to preserve or increase the achieved rate and
    stop when a weight vanishes. Iteration reaches the published bound.
 2. **Theorems 2 and 3, 1,200–2,200 Lean lines following Lemma 1.**
-   The finite ensemble likelihood bound and false-alarm probability estimate
-   are now verified. Prove the binomial tail comparison uniformly in blocklength
-   and thresholds approaching $p$. Formalize the threshold-erasure decoder,
+   The finite false-alarm and resolvability estimates, including the sums of
+   both geometric tails, are verified. Prove the eventual upper ratio and the
+   fixed-shift lower comparison, including the explicit parameters needed for
+   Theorem 3. Formalize the threshold-erasure decoder,
    the flags, and the conditional chain rules and Fano bounds for Terms 1 and 3.
    The hardest steps are the uniform tail comparison and the conditioning
    identities for those entropy bounds.
@@ -400,3 +402,78 @@ The 169-statement frozen lock, temporary site build, and source scan passed.
 Tectonic reported zero errors, undefined references or citations, overfull
 boxes, and bookmark warnings. The two majority endpoint comparisons and all
 six finite-block Table I rows replayed successfully.
+
+### Round 4 geometric control of resolvability (2026-12-03)
+
+`bernoulliWeight_succ_mul` is the adjacent-weight identity after clearing
+its denominators. The lower and likelihood-weighted upper pointwise bounds
+follow by iterating that identity. `bsc_resolvability_sum_le_binomial_weight`
+uses the two floor inequalities for $w_0$, the half-floor lower bound on $M$,
+and the upper ratio constraint with its positive denominator cleared. It
+proves the two exact log estimates before summing the lower arithmetic–
+geometric series and upper geometric series. It obtains the factor
+
+$$
+C_2=\frac{2+c}{1-\rho_1}+\frac{c\rho_1}{(1-\rho_1)^2}
+    +\frac{2^{1+c}\rho_2}{(1-\rho_2)\ln 2},
+\qquad \rho_1=\frac{t_0(1-p)}{(1-t_0)p}.
+$$
+
+`bsc_codebook_resolvability_le_binomial_weight` applies the certified finite
+Eq. `T2` to the actual ensemble and bounds its divergence by $b(w_0)C_2$.
+For fixed $t_0,K$, the remaining step to Eq. `L-T2` is to choose a uniform
+$\rho_2<1$ and prove $b(w_0-K)\ge(\rho_1^K/2)b(w_0)$ eventually.
+The first follows by bounding $n-w_0<n(1-t_0)+1$ and $w_0+1>nt_0$,
+then absorbing the constant using the positive margin
+$\rho_2 t_0(1-p)^2-(1-t_0)p^2$. For the second, choose
+$\beta=\rho_1(1-1/(2(K+1)))$, bound the $K$ backward adjacent ratios
+below by $\beta$ using the floor inequalities and the positive margin
+$t_0(1-p)-\beta(1-t_0)p$, then use Bernoulli's inequality to obtain
+$\beta^K\ge\rho_1^K/2$. Combine with $p_{\mathrm{hit}}\ge b(w_0-K)$.
+For Theorem 3, make the thresholds uniform at its explicit $n(\delta)$.
+The new bounds use no literature premise.
+
+**Exact finite dependencies for Terms 1 and 3.** Use the joint law of the
+independent i.i.d. codebook $\mathcal C$, uniform label $U$, and two product
+BSC outputs given $\mathcal C(U)$. Let $J$ be `some m` on the unique
+within-radius label $m$ and `none` otherwise. Set $B$ to the true-hit flag
+and $E$ to `J.isSome`. Prove that $B$ is independent of
+$(U,Y^n,\mathcal C)$ by the binary weight law and the factorization of the
+product BSC rows. If there is no competing hit, $J$ is `some U` exactly
+when $B=1$. The weighted false-alarm theorem with weights $1$, $B$, and
+$1-B$ gives the three error estimates needed for conditioning.
+
+Write $D=(Y^n,\mathcal C)$, $a=\Pr(B=1)$, $\eta=2^{-cK}$,
+$e=\Pr(B\ne E)$, $f=\Pr(J\ne\text{some }U\mid B=1)$, and
+$g=\Pr(E=1\mid B=0)$. Under $0<a<1$ and $\eta\le1/2$ the estimates
+are $e\le\eta a$, $f\le\eta$, and $g\le\eta a$. The remaining
+finite identities and inequalities can be formalized in this order.
+
+1. For each fixed codebook, the destination row entropy is $nh(p)$ and
+   the output entropy is $n-D(P_{Y^n\mid\mathcal C}\|U_n)$. Averaging gives
+   $H(U\mid D)=\log_2 M-n(1-h(p))+\mathbb E D(P_{Y^n\mid\mathcal C}\|U_n)$.
+   Establish the mutual-information decomposition by treating the selected
+   word as a deterministic function of $(\mathcal C,U)$ and $J$ as a
+   deterministic function of $(\mathcal C,Z^n)$.
+2. For Term 1, expand $I(U;J,B\mid D)$ in both orders. The contribution
+   from $I(U;B\mid D)$ is zero by independence. Use Fano on $B$ with
+   estimator `J.isSome` and on $U$ with estimator from $J$ on the hit branch.
+   This gives $I(U;J\mid D)\ge a[H(U\mid D)-h(f)-f\log_2 M]-h(e)$.
+3. For Term 3, adjoin $B$ to $J$ before conditioning. On $B=1$, use the
+   entropy chain rule and Fano with `some U` as an estimator of $J$.
+   The resulting bound $H(U\mid D)+h(f)+f\log_2 M$ implies the printed
+   one with $\log_2(M+1)$. On $B=0$, use the constant estimator `none`,
+   which gives $h(g)+g\log_2 M$. Average the two bounds using $a$ and
+   $1-a$, add $h(a)$, and use the monotonicity of $h$ on $[0,1/2]$.
+
+This requires normalized positive-mass branch laws and their conditional
+entropy averaging identities. The probability bounds alone do not supply
+those entropy steps. The full result table remains at one MATCH and six NONE.
+
+**Verification.** The scoped Lake build completed 6,851 jobs. Kernel replay
+exited zero for `PrimitiveBscRelaySupport.RareEventBinomialTail` and the main
+module. The 39 explicit axiom prints contained only standard axioms. The
+169-statement lock, temporary site build, and source scan passed. Tectonic
+reported zero errors, undefined references or citations, overfull boxes, and
+bookmark warnings. The numeric scripts and claims are unchanged from the
+verified random-codebook package.
