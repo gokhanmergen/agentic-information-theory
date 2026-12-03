@@ -1,5 +1,7 @@
 import InfoTheory.PaperProofs.PrimitiveBscRelaySupport.Majority
 import InfoTheory.PaperProofs.PrimitiveBscRelaySupport.SymmetricCfSlope
+import InfoTheory.PaperProofs.PrimitiveBscRelaySupport.DestinationCut
+import InfoTheory.PaperProofs.PrimitiveBscRelaySupport.TwoRepetition
 
 /-!
 # Results of the symmetric primitive BSC relay manuscript
@@ -28,7 +30,10 @@ run_cmd do
       ``InfoTheory.PaperProofs.PrimitiveBscRelay.cf_rates_universal_ceiling,
       ``InfoTheory.PaperProofs.PrimitiveBscRelay.symmetricCf_witness,
       ``InfoTheory.PaperProofs.PrimitiveBscRelay.symmetricCf_gain_budget_limit,
-      ``InfoTheory.PaperProofs.PrimitiveBscRelay.cf_initial_slopes] do
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.cf_initial_slopes,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.primitiveBscRelayCapacity_le_destinationCut,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.primitiveBscRelayCapacity_mono,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.twoRepetition_rate_identity] do
     let axioms ← Lean.collectAxioms result
     let extra := axioms.filter fun ax => !#[``propext, ``Classical.choice, ``Quot.sound].contains ax
     unless extra.isEmpty do

@@ -1,3 +1,6 @@
+import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.SLDSpectral
+import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.SLDProduct
+import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.RamseySLD
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Algebra.Order.Star.Real
 import Mathlib.LinearAlgebra.Matrix.PosDef
@@ -448,7 +451,15 @@ run_cmd do
       ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.lambdaBox_zero_iff_in_column_sum,
       ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.localized_block_scalar,
       ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.variational_constant_row_sum,
-      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.staggered_corollary_matrices] do
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.staggered_corollary_matrices,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.sld_variational,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.sld_information_unique,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.sld_information_convex,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.sld_error_propagation,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.exists_sld_of_zero_eigenblock,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.product_is_sld,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.product_sld_information,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.ramsey_sld_information] do
     let axioms ← Lean.collectAxioms result
     let extra := axioms.filter fun ax => !#[``propext, ``Classical.choice, ``Quot.sound].contains ax
     unless extra.isEmpty do
