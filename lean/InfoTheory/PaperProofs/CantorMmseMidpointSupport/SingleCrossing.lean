@@ -9,7 +9,8 @@ namespace InfoTheory.PaperProofs.CantorMmseMidpoint
 
 /-- The no-downward-crossing clause of Guo, Wu, Shamai and Verdú,
 *Estimation in Gaussian Noise*, IEEE Trans. Inf. Theory 57(4), 2011,
-Proposition 16(2), with Gaussian variance `V > 0`. -/
+p. 2378, Proposition 16(2) and the sentence following (82), with Gaussian
+variance `V > 0`. -/
 def GaussianSingleCrossing (m : ℝ → ℝ) : Prop :=
   ∀ ⦃V a b : ℝ⦄, 0 < V → 0 ≤ a → a < b →
     V / (1 + a * V) = m a → m b ≤ V / (1 + b * V)

@@ -158,3 +158,76 @@ the statement lock for all 169 frozen files, and the site build with a
 temporary output destination passed. Tectonic reported zero errors,
 undefined references or citations, and overfull boxes. The revised
 manuscript contains no repository references.
+
+## Lean campaign round 2 (2026-12-02)
+
+| Stated result | Lean theorem, certificate, or publication | Verdict |
+|---|---|---|
+| Theorem 1, including both large-base rates and the midpoint-discrepancy limit | See the verified components below | NONE |
+| Theorem 2, including the dimension conclusions for M = 3 and M = 4 | See the separate finite certified inputs below | NONE |
+| Proposition 1, both cluster and fine-tail truncation estimates and the cluster limit | See the verified components below | NONE |
+| Lemma 1, exact Rademacher formula and lower bound | `rademacher_identity_and_bound`, `cstar_lb_sqrt_two` | MATCH |
+| Lemma 2, interval comparison for arbitrary nonconstant square-integrable input | The comparison in `single_crossing_interval_bound` uses strict scaled-MMSE bounds as hypotheses | NONE |
+| Lemma 3, exact derivative and symmetric quadrature with tails | The finite integrand's smoothness and exact derivative are proved below | NONE |
+| Finite inequalities used for Theorem 2 and the printed Riemann lower bound in Theorem 1 | `paper/cantor-mmse-midpoint-disproof/certify_cantor_interval.py` and `c3_certificate_partition.txt` | NUMERIC |
+| Previously published Gaussian log-average identity and normalized profile limit used in Proposition 1 | Wu and Verdú (2011), Theorem 16 and Appendix F, Lemma 9 | CITED |
+
+**Cited hypotheses audit**
+
+| Hypothesis | Source inspected | Faithful | Action |
+|---|---|---|---|
+| `WuVerduGaussianProfile` | Wu and Verdú, *IEEE Trans. Inf. Theory* 57(8), 2011, Theorems 4 and 16, Eqs. (25)–(26), (127), (129)–(132), and Appendix F, Lemma 9 and Eqs. (312)–(317), published pp. 4866–4867 and 4875 ([journal PDF](https://www.stat.yale.edu/~yw562/reprints/mmse_dim.pdf)) | Yes. Restrict the published i.i.d. base-M digits to 0 and M−1 with weight 1/2 each, independent unit Gaussian noise and M ≥ 3. The published continuous-SNR log variable has period 2 ln M. Appendix F converts uniformity on [0,1] to uniformity on [0,2 ln M]. The profile takes values in [0,1]. The dimension labels follow the defining liminf and limsup in (25)–(26). The base-M information dimension is the digit entropy / ln M by (127). | Kept explicit with no assertion that the profile equals the independently defined cluster limit. |
+| Positive-SNR continuity in the profile theorem | Guo, Wu, Shamai, and Verdú, *IEEE Trans. Inf. Theory* 57(4), 2011, Proposition 7, pp. 2374–2375 ([journal PDF](https://www.stat.yale.edu/~yw562/reprints/mmse_analyticity.pdf#page=4)) | Yes. It uses only the positive-SNR clause of smoothness for the fixed scalar input in independent standard Gaussian noise. The requirements for derivatives at zero do not apply. | Kept as the named published input. The separate smoothness of the finite integrand as a function of observation is proved. |
+| `GaussianSingleCrossing` | Guo, Wu, Shamai, and Verdú, *IEEE Trans. Inf. Theory* 57(4), 2011, Proposition 16(2) and the sentence extending (82) to arbitrary comparator variance, p. 2378 ([journal PDF](https://www.stat.yale.edu/~yw562/reprints/mmse_analyticity.pdf#page=8)) | Yes. At nonnegative a, an equality with V/(1+aV) for V > 0 forces the true MMSE at any b > a to lie below or on the same comparator. No strict inequality is imported. | Kept explicit. |
+| `hscaled` in `single_crossing_interval_bound` | The paper's own preliminary inequalities in Lemma 2. Guo, Wu, Shamai, and Verdú (2011), Proposition 15, Eq. (81), p. 2378 gives the upper bound at finite input variance ([journal PDF](https://www.stat.yale.edu/~yw562/reprints/mmse_analyticity.pdf#page=8)). | No as an imported combined result. Proposition 15 implies the strict upper bound by multiplying by positive SNR. The posterior-variance argument gives the separate strict lower bound. | Excluded from published coverage. The full Lemma 2 remains NONE until these steps are connected to its exact input law. |
+
+**Verified components of unfinished statements.**
+
+- Theorem 1 has the uniform upper-dimension bound,
+  strict two-sided oscillation for M ≥ 5 using the audited inputs, and
+  strict midpoint failure for M ≥ 19 and M ≥ 22. See the round 1 table
+  for the exact Lean theorem names and the conditional-mean formulations.
+- Proposition 1 has `mmse_map_affine` for every positive affine scale and
+  nonnegative SNR, `mmse_le_independentSum` for independent input and
+  added signal at arbitrary SNR, and `scaled_cantorMap_split` for the
+  exact deterministic law of the rescaled digits before introducing
+  random blocks. The affine and genie inequalities follow by changing
+  each measurable estimator under the corresponding product measure.
+  The upper cluster estimator and the fine-tail cross-term analysis
+  still need formalization.
+- Lemma 3 has `gaussianPosteriorMoment_hasDerivAt`,
+  `finiteMMSEIntegrand_smooth`, and `finiteMMSEIntegrand_secondDerivative`.
+  The last theorem proves the displayed second derivative for every
+  real observation and gain s, every nonempty finite atom list, and
+  positive weights including the Gaussian normalization. The normalized
+  moments divide by the zeroth unnormalized Gaussian moment. The second,
+  third, and fourth cumulants in this proof are their raw-moment
+  polynomials. For the paper, set s = √γ and w = 1/(N√(2π)).
+  The symmetry of the particular atom list and the two composite
+  quadrature inequalities still need to be proved.
+
+**Next dependencies.** Establish the product-measure split into the
+prefix, remainder, and additional fine digits using the deterministic
+split. Then formalize the measurable nearest-cluster selector and its
+Gaussian tail risk, including the audit of uniformity as the blocks
+grow. For the fine-tail estimate, use the normalized-moment derivative
+at order one, prove the posterior estimator's residual orthogonality
+with respect to the shifted observation, and apply the mean value
+theorem and variance bounds. For Lemma 3, prove reflection by the
+complement involution on the finite digits, obtain the one-cell
+quadrature enclosure, and sum it with the Gaussian tail bound.
+These results and the scalar crossing bridge give the missing
+end-to-end dimension deductions for the certified numbers. The
+outer cluster selection and uniform tail limit remain the hardest
+part, approximately 350–550 further lines after the probability
+block split. The earlier detailed line estimates remain applicable
+to the other steps.
+
+**Verification.** `lake build InfoTheory.PaperProofs.CantorMmseMidpoint`
+passed with 18,273 jobs. Individual `lake env leanchecker` runs passed
+for `Truncation`, `Posterior`, `Profile`, `SingleCrossing`, and the main
+module. All 28 headline `#print axioms` checks reported only standard
+Lean axioms. The statement lock passed for 169 files and the temporary
+site build passed. Tectonic reported zero errors, undefined references
+or citations, and overfull boxes. The round 1 interval script and
+partition are unchanged.

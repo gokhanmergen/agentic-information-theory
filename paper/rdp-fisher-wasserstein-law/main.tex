@@ -193,7 +193,7 @@ For every $c \in [0, \frac{\Tr(\Sigma^{-1})}{4d^2})$ (in particular, for $c = 0$
 \end{corollary}
 
 \begin{remark}[Formal verification]
-Supplementary Lean~4 proofs verify the scalar comparison and equality range in Corollary~\ref{cor:gaussian}, as well as its fixed-budget limit conditional on the uniform overhead law. The analytic hypotheses underlying these results and the other theorem and lemma statements are not formally verified.
+Supplementary Lean~4 proofs establish the passage from the pointwise expansion to uniformity over the perception budget in Theorem~\ref{thm:main}. They also verify the integrated square and the almost-sure linear-score condition from the covariance and score moments, and the scalar comparison in Corollary~\ref{cor:gaussian}. The pointwise expansion, the weak-score integration-by-parts step, the Gaussian equality characterization from the score, and the remaining theorem and lemma statements are not formally verified.
 \end{remark}
 
 Next, we characterize the optimal reproduction marginal $P_{\hat{X}_D}$ in Wasserstein-2 space. For $\alpha \in [0, 1]$ and $D > 0$, define three canonical smooth interpolants:

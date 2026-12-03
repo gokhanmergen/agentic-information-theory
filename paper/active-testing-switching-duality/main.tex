@@ -460,7 +460,7 @@ On $\mathcal{E}_{\mathrm{win}}$, write $\tilde{\theta}_2(s) = \bigl(x_2 + W_2(t_
 \begin{equation*}
   \Prb\!\left[\max_{t_1 \le s \le t_0 + R} |W_2(s) - W_2(t_1)| > \Delta\right] \;\le\; \frac{2\sigma_2^2 R}{\Delta^2} \;\le\; 2\sigma_2^2\, t_0^{-1/8} \;=\; O\bigl(m^{-1/8}\bigr).
 \end{equation*}
-For the second event, applying the Berry--Esseen theorem~\cite{Shevtsova2011} (absolute constant $C_{\mathrm{BE}} \le 0.4748$) to the i.i.d.\ sum $W_2(t_1)$ of variance $\sigma_2^2 t_1$ gives, uniformly in $x_2 \in \R$,
+For the second event, applying the Berry--Esseen theorem~\cite[Corollary 1]{Shevtsova2011} (absolute constant $C_{\mathrm{BE}} \le 0.4748$) to the i.i.d.\ sum $W_2(t_1)$ of variance $\sigma_2^2 t_1$ gives, uniformly in $x_2 \in \R$,
 \begin{equation*}
   \Prb\bigl[|x_2 + W_2(t_1)| \le h + \Delta\bigr] \;\le\; \frac{2(h + \Delta)}{\sqrt{2\pi}\,\sigma_2 \sqrt{t_1}} + \frac{2 C_{\mathrm{BE}} \rho_2}{\sigma_2^3 \sqrt{t_1}} \;\le\; \frac{2\sqrt{6}}{\sqrt{2\pi}\,\sigma_2}\frac{h}{\sqrt{m}} + O\bigl(t_0^{-1/16}\bigr).
 \end{equation*}
@@ -621,13 +621,12 @@ Notice that the converse~\eqref{eq:part2_lb} uses only finite third moments $\E_
 \end{remark}
 
 \begin{remark}[Formal verification]
-The fixed-topology dwell-time duality, leaf count and single-node shortcut of
-Lemma~\ref{lem:pruning} were verified in Lean~4. The oracle, Bayesian and
-minimax values in Proposition~\ref{prop:separation} were also verified,
-including the derivation of the KL matrix from the observation laws using
-the cited marginal formulas. The depth bound and global attainment in
-Lemma~\ref{lem:pruning}, the other lemmas and the asymptotic theorems
-await formal verification.
+Lemma~\ref{lem:pruning} and Proposition~\ref{prop:separation} were verified
+in Lean~4, including the global tree optimum, the dwell-time duality and
+the Gaussian and exponential marginal KL formulas. For Lemma~\ref{lem:deficit},
+the stopped-event likelihood identity from fixed-time densities and the
+scalar exponential-deficit inequality were also verified. The full
+probability lemmas and the asymptotic theorems await formal verification.
 \end{remark}
 
 \section{Numerical Verification and Structural Illustrations}\label{sec:numerics}

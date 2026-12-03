@@ -13,7 +13,7 @@ noncomputable def logSnrMmse (mmseReal : ℝ → ℝ) (u : ℝ) : ℝ :=
   Real.exp u * mmseReal (Real.exp u)
 
 /-- Wu and Verdú, *MMSE Dimension*, IEEE Trans. Inf. Theory 57(8), 2011,
-Theorem 16, (129)–(132), and Appendix F, Lemma 9, specialized to unit Gaussian
+Theorem 16, (129)–(132), Appendix F, Lemma 9, and (127) with Theorem 4, specialized to unit Gaussian
 noise and the equally likely digits 0 and M−1. The interval parameter in
 Appendix F is scaled by 2 ln M. The labels of the lower and upper dimensions
 follow their definitions (25)–(26) and the infimum/supremum, respectively. -/
