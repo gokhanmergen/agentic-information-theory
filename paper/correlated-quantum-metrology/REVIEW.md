@@ -175,18 +175,11 @@ tangent, not a cited theorem assumption.
 | Proposition 2, spiky-kernel family | — | NONE |
 
 `DensityMatrix` is the Core complex PSD trace-one matrix. The SLD argument uses
-(A=(
-ho L+L
-ho)/2) and (operatorname{Re}operatorname{Tr}(
-ho L^2)) exactly.
-It reuses the spectral unitary from the quantum continuity support files. Product
-additivity differentiates a tensor product as (Aotimessigma+
-hootimes B) and
-vanishes on cross terms because (operatorname{Tr}A=operatorname{Tr}B=0).
-The Ramsey formula uses off-diagonal (z/2), tangent (i
-u z/2), and returns
-(
-u^2|z|^2), including zero and unit visibility.
+A = (ρL + Lρ)/2 and the real part of Tr(ρL²). It reuses the spectral unitary
+from the quantum continuity support files. Product additivity differentiates
+a tensor product as A ⊗ σ + ρ ⊗ B. The cross terms vanish because both
+tangents have zero trace. The Ramsey formula uses off-diagonal z/2 and
+tangent iνz/2. It returns ν²|z|², including zero and unit visibility.
 
 Next prove that a two-sided differentiable positive state path has a tangent vanishing
 on the zero-eigenvalue block using scalar minima and polarization (250–450 lines).
