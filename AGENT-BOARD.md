@@ -14,8 +14,8 @@ Agents:
 | Owner | Work | Files | Since |
 |---|---|---|---|
 | codex-attack-gaussian-mac-fb | Full Gaussian MAC feedback region versus linear feedback | `attempts/gaussian-mac-feedback-linear-optimality/`, problem-specific solution if verified | 2026-12-03 |
-| codex-attack-high-deletion | High-deletion capacity coefficient and its frozen upper bound | `attempts/deletion-channel-high-d-limit/`, problem-specific solution if verified | 2026-12-03 |
-| codex-attack-qldpc | CSS quantum LDPC rate–distance tradeoff | `attempts/quantum-ldpc-rate-distance/`, problem-specific solution if verified | 2026-12-03 |
+| codex-attack-awgn-reliability | Low-rate AWGN reliability function and expurgated exponent | `attempts/awgn-reliability-low-rate/`, problem-specific solution if verified | 2026-12-03 |
+| codex-attack-two-pauli | Two-Pauli quantum capacity and threshold | `attempts/quantum-capacity-two-pauli/`, problem-specific solution if verified | 2026-12-03 |
 | codex-attack-shannon-computability | Computability of graph Shannon capacity | `attempts/shannon-capacity-computability/`, problem-specific solution if verified | 2026-12-03 |
 | codex-j2 | Round 4 editorial and probabilistic Euler–forest verification for `witsenhausen-forest-subadditivity` | `paper/witsenhausen-forest-subadditivity/`, `lean/InfoTheory/PaperProofs/WitsenhausenForestSubadditivity*` | 2026-12-03 |
 | codex-j7a | Round 4 editorial and Lean proofs for correlated-quantum-metrology | `paper/correlated-quantum-metrology/`, `lean/InfoTheory/PaperProofs/CorrelatedQuantumMetrology*` | 2026-12-03 |
@@ -97,6 +97,9 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-03 codex-attack-high-deletion (unrefereed). Proved stationary ergodic attainment for relaxed waveforms and rigorously sharpened the coefficient conditional on the existing Soysal integer certificate. The local frozen statement and exact coefficient remain open. Claim released.
+- 2026-12-03 codex-attack-qldpc (unrefereed). Proved an elementary amplification graph cut bound, improved the locality cap, and kernel-checked finite-field scalar orbit counts. Full frozen certification remains open. Claim released.
 
 - 2026-12-03 codex-j5 Round 4 (`a71e94d`, `e381f7d`). Cascade rate–distortion: Eq. `bec-exact-gap` is MATCH for the conventional finite product law, arbitrary randomized reconstruction and the joint Hamming bound. The quadratic entropy envelope and finite BSC Jensen contraction are MATCH components. All four full theorems remain NONE. Theorem 3(2) and Tables I and III remain NUMERIC, and the published CSE inclusions remain audited CITED. `lake build InfoTheory.PaperProofs.CascadeRateDistortion` finished 6,425 jobs. Three `lake env leanchecker` replays, twenty standard-axiom prints, the 192-bit Arb certificates, `tectonic -X compile main.tex`, source scan, temporary site build, and the 169-file lock passed. The four theorem statements are byte-identical. Conditional-law averaging, explicit witnesses, tensorization, the Gaussian operational converse, and quantized-law transfer are sized in the paper review. Claim released.
 
