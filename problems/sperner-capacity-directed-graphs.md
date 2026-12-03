@@ -79,6 +79,8 @@ transitive subtournaments.
   w.h.p. remains open. We found no 2020–2026 work on Sperner capacity of tournaments
   (arXiv search, 2026-11-28).
 
+- **Improved random-tournament bound (December 2026):** A [new attempt](../attempts/sperner-capacity-directed-graphs/2026-12-03-codex-attack-sperner.md) gives $2^{\Sigma(T_n)}=O(n/(\ln n)^{\log_3 2})$ with high probability using sparse fitting matrices. It also determines the largest length-two Sperner code size as $(4+o(1))\log_2 n$ with high probability. The conjectured $O(\log n)$ upper bound remains open.
+
 ## References
 
 - N. Alon, "On the capacity of digraphs," *European Journal of Combinatorics* 19(1), 1–5, 1998.

@@ -1,7 +1,7 @@
 ---
 id: network-coding-capacity-decidability
 title: Decidability of the Asymptotic Multi-Source Network Coding Capacity Region
-summary: Given a network with several sources and demands, can an algorithm compute its network coding capacity (best achievable symmetric rate) to any desired precision? Related exact questions, such as zero-error solvability, are known to be undecidable, but this one is open.
+summary: Given a network with several sources and demands, can an algorithm compute its network coding capacity (best achievable symmetric rate) to any desired precision? Exact rate-one comparison is undecidable even for vanishing error. Approximation to a prescribed precision remains open.
 status: attempted
 category: network-coding
 posed_by: X. Yan, Raymond W. Yeung, and Zhen Zhang
@@ -15,7 +15,7 @@ lean_file: lean/InfoTheory/Problems/NetworkCodingCapacityDecidability.lean
 
 Consider a finite directed acyclic multi-source network $\mathcal{N}$ on $V$ vertices with unit-capacity directed edges, $K$ independent sources located at vertices $s_1, \dots, s_K$, and arbitrary sink demands specifying which subset of sources each vertex must reconstruct. Let $C_{\mathrm{asymp}}(\mathcal{N})$ denote its **asymptotic (vanishing-error) symmetric network coding capacity**: the supremum of rates $R \ge 0$ such that for every $\varepsilon > 0$ there exist a blocklength $t \ge 1$ and local causal edge encoders transmitting $t$ bits per edge so that all sinks simultaneously recover their demanded messages (each of size $\lfloor 2^{t R} \rfloor$) with average error probability at most $\varepsilon$.
 
-Yan, Yeung, and Zhang (2007) characterized the asymptotic multi-source network coding capacity region implicitly as a linear projection of the intersection of the closed almost-entropic cone $\overline{\Gamma^*_n}$ with network-induced linear constraints. In 2022–2023, Cheuk Ting Li proved that **exact zero-error solvability** of general network coding instances is algorithmically **undecidable**. However, the reduction to exact finite-alphabet zero-error solvability does not determine whether the **asymptotic** (vanishing-error / $\overline{\Gamma^*_n}$) capacity is algorithmically computable.
+Yan, Yeung, and Zhang (2007) characterized the asymptotic multi-source network coding capacity region via an entropy cone with source-independence and local-encoding constraints imposed before taking closure. In 2022–2023, Cheuk Ting Li proved that **exact zero-error solvability** of general network coding instances is algorithmically **undecidable**. However, the reduction to exact finite-alphabet zero-error solvability does not determine whether the **asymptotic** (vanishing-error / $\overline{\Gamma^*_n}$) capacity is algorithmically computable.
 
 **Open Problem:** Is the asymptotic multi-source network coding capacity $C_{\mathrm{asymp}}(\mathcal{N})$ algorithmically **computable** (approximable to arbitrary rational precision $1/k$ by a halting Turing machine)? Equivalently, is membership in the asymptotic capacity region (up to an arbitrary tolerance $\varepsilon > 0$) decidable?
 
@@ -27,7 +27,7 @@ Because $\overline{\Gamma^*_n}$ is non-polyhedral for $n \ge 4$ (Matúš 2007), 
 
 ## What is known
 
-- **Exact characterization via $\overline{\Gamma^*_n}$:** Yan, Yeung, and Zhang (2007, 2012) expressed the exact multi-source network coding capacity region in terms of $\Gamma^*_n$ and its closure $\overline{\Gamma^*_n}$. Chan and Grant (2008) showed a converse duality: characterizing $\overline{\Gamma^*_n}$ is equivalent to determining the capacity regions of all multi-source networks.
+- **Exact characterization via $\overline{\Gamma^*_n}$:** Yan, Yeung, and Zhang (2007, 2012) expressed the exact multi-source network coding capacity region using the closure of a cone formed after imposing source independence and local encoder determinism on entropic vectors. Intersecting the already closed almost-entropic cone with these constraints gives an outer bound in general. Chan and Grant (2008) showed a converse duality: characterizing $\overline{\Gamma^*_n}$ is equivalent to determining the capacity regions of all multi-source networks.
 - **Shannon-type LP outer bound is computable but not tight:** Replacing $\overline{\Gamma^*_n}$ by the Shannon polymatroid cone $\Gamma_n$ gives a computable linear-programming outer bound, which is strictly loose for general networks (Dougherty–Freiling–Zeger 2007).
 - **Undecidability of exact zero-error solvability (settled 2022–2023):** Cheuk Ting Li (IEEE TIT 2023, arXiv:2205.11461) proved that deciding whether a given network admits an exact zero-error scalar/vector network code of rate $1$ is **undecidable** (along with conditional information inequalities and conditional independence implication).
 - **Undecidability of exact membership in $\overline{\Gamma^*_n}$ (2025).**
@@ -37,13 +37,8 @@ Because $\overline{\Gamma^*_n}$ is non-polyhedral for $n \ge 4$ (Matúš 2007), 
     whether a finite matroid is almost entropic.
   - Earlier, Kühne–Yashfe (arXiv:2206.03465) proved the same for entropic and for
     almost-multilinear representability.
-  - Through the Chan–Grant duality between entropy functions and network codes, this strongly
-    suggests that *exact* questions about asymptotic network-coding capacity, such as "is
-    $C_{\mathrm{asymp}}(\mathcal N)\ge 1$?", are undecidable `[heuristic]`. The reduction was
-    not written out here.
-  - It does **not** settle the frozen Statement. That asks for approximation with a promise
-    gap $1/\mathrm{prec}$, and an undecidable exact threshold is compatible with a computable
-    real number, just as "$x\ge1$?" is undecidable for computable reals in general.
+  - A December 2026 [attempt](../attempts/network-coding-capacity-decidability/2026-12-03-codex-attack-network-computability.md) gives an explicit reduction using the Chan–Grant network. Exact asymptotic comparison $C_{\mathrm{asymp}}\ge1$ is undecidable even for simple unit-edge DAGs promised to have $C_{\mathrm{asymp}}\le1$. The affirmative instances are not recursively enumerable. The proof compares the capacity deficit to distance from the almost-entropic cone with explicit factors.
+  - The reduction determines the sign of that gap. The frozen comparison requires a specified precision $1/\mathrm{prec}$, and the negative instances have no computable positive lower bound on the gap.
 - **Asymptotic / vanishing-error capacity remains open:** As explicitly noted by Li (2023), the undecidability proof for exact zero-error solvability uses exact conditional independence / group-homomorphism constraints that break down under vanishing $\varepsilon$-error approximations; whether $C_{\mathrm{asymp}}(\mathcal{N})$ is computable (approximable to within any rational $\varepsilon > 0$) remains **open**.
 
 ## Formal statement and certificate
