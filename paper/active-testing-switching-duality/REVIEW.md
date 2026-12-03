@@ -295,3 +295,172 @@ reported only `propext`, `Classical.choice`, and `Quot.sound`.
 The exact rational certificate and the 169-statement lock passed. Tectonic
 reported no errors, undefined references or citations, or overfull boxes.
 The temporary site build also passed.
+
+
+## Lean campaign round 3 (2026-12-02)
+
+Codex-j6 (GPT-6). The manuscript keeps the original result statements and
+updates its formal-verification remark.
+
+| Stated result | Lean theorem or certificate | Verdict |
+|---|---|---|
+| Lemma 1, tree pruning, depth, global attainment and fixed-topology LP duality | `tree_pruning_and_attainment` | MATCH |
+| Theorem 1, macroscopic switching-tree duality | — | NONE |
+| Proposition 1, exact exploration gap and minimax randomization separation | `separation_observation_optima`, `separation_observation_kl`, `separation_randomized_lower` | MATCH |
+| Proposition 1, printed exponential rate, reverse divergence and reciprocal | `code/certify_exponential_constants.py` | NUMERIC |
+| Lemma 2, exponential-deficit change-of-measure reduction | — | NONE |
+| Lemma 3, pathwise one-epoch square-root floor | — | NONE |
+| Theorem 2, transverse-noise digraph dichotomy | — | NONE |
+| Theorem 3, exact constant for two-action cores | — | NONE |
+
+### Cited hypotheses audit
+
+| Hypothesis | Primary source inspected | Faithful and reason | Action |
+|---|---|---|---|
+| `ShevtsovaBerryEsseen` | I. Shevtsova, arXiv:1111.6554v1, November 2011, Eq. (1) and Corollary 1 | Yes. The bounds use the left-continuous distribution functions, a nonzero natural sample size, i.i.d. zero-mean real summands of variance one and finite absolute third moment, and constant 0.4748. | Kept as a named proposition for completing Lemma 3. |
+| Gaussian and exponential marginal KL formulas | Cappé, Garivier, Maillard, Munos, and Stoltz, *Ann. Statist.* 41(3), 2013, Examples 4–5 and Eq. (11) | Yes. Example 4 gives unit Gaussian variance. Gamma shape one in Example 5 gives exponential rates with positive parameters. | Formulas remain proved directly and absent from Proposition 1's hypotheses. |
+
+The audit uses the same [published Cappé et al. paper](https://chercheurs.lille.inria.fr/~munos/papers/files/klucb2013_AOS.pdf#page=11)
+and [Shevtsova author preprint, v1](https://arxiv.org/pdf/1111.6554v1) as round 2.
+
+### Verified components of unfinished results
+
+- `CausalTrace.HasCausalLaw.map_atTime` unfolds the common seed law and
+  one-sample conditional law into the iterated kernel law. The selected action
+  is a measurable function of the preceding history. The initial seed can
+  hold all the auxiliary randomization draws. Their early availability in the
+  lifted history does not affect any policy that uses them at their original
+  times.
+- `CausalPolicy.actionLogRatio_eq_llr` identifies the action-indexed
+  measurable representative with the usual Radon–Nikodym log ratio almost
+  everywhere under that action. `CausalPolicy.historyLaw_withDensity` gives
+  the factor `exp(-S_ij(n))` for the law under the rival hypothesis relative
+  to the true one at every finite sample count. `CausalTrace.stopped_causal_likelihood`
+  proves the event identity on a measurable integer-time stop by summing
+  its slices. No finite-time likelihood formula is assumed.
+- `integral_stoppedSum` proves integrability and the exchange with the
+  survival-weighted series of expected increments under a finite expected
+  sample count. `CausalTrace.stopped_causal_reward_mean` derives each
+  predictable conditional mean from the observation kernel and proves the
+  corresponding stopped-expectation equality. The uniform moment bound
+  controls the integral of the absolute increment on every survival event.
+- `expected_llr_deficit` and `CausalTrace.stopped_causal_llr_deficit`
+  yield the per-rival lower bound
+  `E_i[S_ij(τ)−L] ≥ E_i[1{Ĥ=H_i}|L−S_ij(τ)|]−(1+3αL)`.
+  The proof uses finite actions with an integrable log ratio for each action.
+  Both error directions follow from alpha reliability, and the exponential
+  integrability and event identity follow from the stopped causal likelihood
+  theorem. The Lean proof uses the elementary tangent bound for the
+  exponential on the error event in place of conditional Jensen. It keeps
+  the paper's stated constant.
+
+### Remaining proof order
+
+1. **Lemma 2 (200–400 lines).** Apply the stopped reward theorem to
+   sampled cost minus off-support drift penalty minus dual-weighted LLR.
+   The dual equalities give its exact zero action-wise mean. Derive the
+   weighted shortfall comparison using the induced matrix one-norm,
+   handle the empty off-support case via the zero off-support count, then
+   add switching cost. The per-rival probabilistic estimate is complete.
+2. **Theorem 1 (1,300–2,700 lines).** Use the causal likelihood and stopped
+   reward identities to prove the conditional change of measure on each
+   stopped dwell epoch, including its truncation and integration over
+   histories. Follow with the capped Bellman induction, its error bounds
+   and its limit. The conditional estimate is the main dependency.
+3. **Lemma 3 (450–900 lines).** Standardize the sums and extend the left-CDF
+   interval estimate to every closed interval by taking decreasing
+   half-open intervals. Use the Mathlib nonnegative submartingale maximal
+   inequality on the squared centered walk and compute its expectation,
+   then formalize the far-time dyadic shells, the window and the two
+   off-center starting cases.
+4. **Theorems 2–3 (2,500–5,000 lines after repairing Phase A).** After the
+   deficit and one-epoch bounds, construct the predictable within-epoch
+   observation coupling, graph peeling, directed cycle-cost decomposition,
+   and the upper and lower scale recurrences and probability limits.
+
+**Phase A proof gap.** The stated landing interval does not follow from
+the stopping rule. At epoch entry with other coordinates positive and
+maximum `M > u_*`, an active coordinate already equal to
+`γ(M)/4` satisfies the normal stopping inequality at time zero. It stays
+below the stated lower endpoint without any overshoot. The asserted
+normal-exit bound on the maximum positive coordinate also cannot by itself
+control the maximum absolute coordinate used in the subsequent cleanup
+estimate. The claimed conditional probabilities in terms of
+`u_{m-r}^{−12}` require a lower comparison between realized and
+deterministic scales, whereas the displayed recursion supplies upper
+bounds. The asymptotic achievability conclusion still needs a proof of
+these estimates.
+
+**Proposed deterministic-stage repair.** At stage scale `u`, start all
+core coordinates in `[u/4,u]` and take `γ(u)≤u/16`. At the first stage,
+use the smaller positive lower fraction supplied by the initial
+allocation. Visit all `r` coordinates in tour order and run each action
+to its first crossing of `γ(u)`, with a local cap `⌈2u⌉`. Control the
+maximum cumulative centered increment of every core coordinate in each
+epoch by `γ(u)/(16r)`. Conditional maximal Bernstein over the cap gives
+stage failure probability `O(u^{−p})` for any fixed desired `p` after
+choosing the margin constant. On the good event, each active coordinate
+starts above the margin and crosses by the cap. Its overshoot is at most
+one plus twice the centered-increment bound, and subsequent inactive
+excursions sum to at most `γ(u)/16`. All coordinates thus finish in
+`[γ(u)/2,2γ(u)]`, providing the next entry invariant at scale
+`u'=2γ(u)`.
+
+Start the next stage on the previous stage's last action, which remains
+active across their boundary. The combined action sequence then follows
+the same directed tour and each stage requires exactly `r−1` new tour
+transitions. For the number of stages, write `y=log u`, so
+`y'=y/2+(log y)/2+log(2C)`. At sufficiently large `y` we have
+`y'≥y/2`. The function `z(y)=y−log y−2 log(4C)` is positive and
+increasing above a fixed cutoff and satisfies `z(y')≤z(y)/2`, by
+`log y'≥log y−log 2`. This proves the needed `log₂ log L+O(1)`
+stage count without a realized-to-deterministic scale comparison.
+
+To complete the replacement proof, trigger abort at the first deviation,
+cap failure or excessive negative overshoot. The capped-stage second
+moment of the maximum absolute exit-coordinate size is `O(u²)`, since
+there are at most `r⌈2u⌉` increments of uniformly bounded second moment.
+Cauchy–Schwarz then bounds the expected abort cleanup cost by
+`O(u^{1−p/2})` at that stage. The stages contract at least geometrically
+above a fixed cutoff, making that bound summable for `p>2`. The main
+remaining estimates are the interaction with the global cap and fallback
+after abort, the inactive non-core coordinates over the whole capped run,
+and the final active and inactive competitor threshold checks. A
+simultaneous maximal MGF bound at a fixed small linear tolerance
+`εL` should control the centered coordinates until the global cap.
+Before a non-core action's first cleanup sample, its sample count is
+only the probe count, so this tolerance keeps its coordinate positive.
+On successful paths the final active shortfall vector forces all counts
+above `x_a^*L−εL+O(1)`, which suffices by strict slack for the
+inactive competitors. For cap control, separate aborts at scales
+comparable to `L`, whose total probability is polynomially small, from
+later aborts, where the initial cleanup state and the maximal deviation
+leave ample time before the cap. The remaining cap and overshoot bounds
+must be proved before claiming a repair of the upper bound.
+
+A self-contained fallback is to identify a candidate with `O(log L)`
+round-robin samples, take one deterministic block per action for that
+candidate's Chernoff allocation with a margin of order `L^{3/4}`, and
+check the likelihood thresholds. With the correct candidate the
+threshold-failure probability is exponentially small in `√L`, and
+strict identifiability gives a polynomially small probability of the
+wrong candidate. If the threshold check fails, restart with all actions
+in cyclic order and check thresholds after complete cycles. Under each
+hypothesis the cycle LLR has a positive mean against every competitor,
+giving expected duration `O(L)` for the restart. Separate threshold
+error budgets give alpha reliability. This avoids introducing an
+unverified first-order block-Chernoff hypothesis when encoding the
+fallback.
+
+**Verification.** The scoped Lake build passed with 7,801 jobs.
+`lake env leanchecker` exited zero for each of
+`ActiveTestingSwitchingDualitySupport.CausalLikelihood`,
+`ActiveTestingSwitchingDualitySupport.CausalTrace`,
+`ActiveTestingSwitchingDualitySupport.StoppedMean`,
+`ActiveTestingSwitchingDualitySupport.Deficit`, and
+`ActiveTestingSwitchingDuality` under `InfoTheory.PaperProofs`.
+The 37 distinct guarded theorem prints reported only standard axioms.
+The exact rational certificate and all 169 frozen statement hashes
+passed. Tectonic reported zero errors, undefined references or citations,
+and overfull boxes. The standalone-manuscript check and temporary site
+build also passed.
