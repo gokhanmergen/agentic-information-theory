@@ -324,4 +324,121 @@ theorem bsc_codebook_resolvability_le_binomial_weight {p t ρ₂ : ℝ}
     (bsc_resolvability_sum_le_binomial_weight hp₀ hp₁ ht₀ ht₁ hM₀ hM
       hfloor hfloor' hρ₂ hρ₂' hratio)
 
+/-- The upper weighted binomial tail has a single geometric ratio below one
+for all sufficiently large blocklengths at any fixed admissible threshold. -/
+theorem eventually_bsc_upper_ratio_lt_one {p t : ℝ}
+    (hp : 0 < p) (hp' : p < 1) (ht : 0 < t) (ht1 : t < 1)
+    (htail : p^2/(p^2+(1-p)^2) < t) :
+    ∃ ρ : ℝ, 0 < ρ ∧ ρ < 1 ∧
+      ∀ᶠ n : ℕ in Filter.atTop,
+        ((n:ℝ)-((⌊(n:ℝ)*t⌋₊ : ℕ):ℝ))*p^2 ≤
+          ρ*(((⌊(n:ℝ)*t⌋₊ : ℕ):ℝ)+1)*(1-p)^2 := by
+  let q := 1-p
+  have hq : 0 < q := sub_pos.mpr hp'
+  have hden : 0 < p^2+q^2 := by positivity
+  have hpart : (1-t)*p^2 < t*q^2 := by
+    have h := (div_lt_iff₀ hden).mp htail
+    nlinarith only [h]
+  obtain ⟨ρ, hlo, hhi⟩ := exists_between ((div_lt_one (mul_pos ht (sq_pos_of_pos hq))).2 hpart)
+  have hρ : 0 < ρ := by
+    exact (div_pos (mul_pos (sub_pos.mpr ht1) (sq_pos_of_pos hp))
+      (mul_pos ht (sq_pos_of_pos hq))).trans hlo
+  have hmargin : 0 < ρ*t*q^2 - (1-t)*p^2 := by
+    have h := (div_lt_iff₀ (mul_pos ht (sq_pos_of_pos hq))).mp hlo
+    nlinarith only [h]
+  obtain ⟨N, hN⟩ := exists_nat_gt (p^2/(ρ*t*q^2 - (1-t)*p^2))
+  refine ⟨ρ, hρ, hhi, Filter.eventually_atTop.2 ⟨N, fun n hn => ?_⟩⟩
+  let w := ⌊(n:ℝ)*t⌋₊
+  have hw : (n:ℝ)*t < (w:ℝ)+1 := Nat.lt_floor_add_one _
+  have hn' : (N:ℝ) ≤ n := by exact_mod_cast hn
+  have hN' := (div_le_iff₀ hmargin).mp (hN.le.trans hn')
+  change ((n:ℝ)-(w:ℝ))*p^2 ≤ ρ*((w:ℝ)+1)*q^2
+  calc
+    _ ≤ (((n:ℝ)*(1-t)+1))*p^2 :=
+      mul_le_mul_of_nonneg_right (by linarith only [hw]) (sq_nonneg p)
+    _ ≤ (n:ℝ)*ρ*t*q^2 := by nlinarith only [hN']
+    _ ≤ _ := by
+      have h := mul_le_mul_of_nonneg_right hw.le (mul_nonneg hρ.le (sq_nonneg q))
+      convert h using 1 <;> ring
+
+/-- The fixed `K`-shifted hit mass retains half of the exact limiting geometric
+factor. The proof uses a uniform lower bound for the intervening adjacent ratios. -/
+theorem eventually_bernoulliWeight_shift_lower {p t : ℝ}
+    (hp : 0 < p) (hp' : p < 1) (ht : 0 < t) (ht' : t < p) (K : ℕ) :
+    let ρ := t*(1-p)/((1-t)*p)
+    ∀ᶠ n : ℕ in Filter.atTop,
+      let w := ⌊(n:ℝ)*t⌋₊
+      (1/2:ℝ)*ρ^K*bernoulliWeight p n w ≤ bernoulliWeight p n (w-K) := by
+  dsimp only
+  let q := 1-p
+  let ρ := t*q/((1-t)*p)
+  let e := 1/(2*((K:ℝ)+1))
+  let β := ρ*(1-e)
+  have hq : 0 < q := sub_pos.mpr hp'
+  have ht1 : 0 < 1-t := sub_pos.mpr (ht'.trans hp')
+  have hρ : 0 < ρ := div_pos (mul_pos ht hq) (mul_pos ht1 hp)
+  have he : 0 < e := by dsimp [e]; positivity
+  have he2 : e ≤ 1/2 := by
+    dsimp only [e]
+    apply (div_le_iff₀ (by positivity)).mpr
+    linarith [show 0 ≤ (K:ℝ) by positivity]
+  have hβ : 0 < β := mul_pos hρ (by linarith)
+  have hβ' : β < ρ := by dsimp [β]; nlinarith only [mul_pos hρ he]
+  have hD : 0 < t*q - β*(1-t)*p := by
+    have h := (lt_div_iff₀ (mul_pos ht1 hp)).mp hβ'
+    nlinarith only [h]
+  let D := t*q - β*(1-t)*p
+  let C := (K:ℝ)*q + β*((K:ℝ)+1)*p
+  obtain ⟨N, hN⟩ := exists_nat_gt (max ((K:ℝ)/t) (C/D))
+  have hpow : (1/2:ℝ)*ρ^K ≤ β^K := by
+    have hbern := one_add_mul_sub_le_pow (a := 1-e) (by linarith [he2]) K
+    have hk : (K:ℝ)*e ≤ 1/2 := by
+      dsimp only [e]
+      rw [← mul_div_assoc, mul_one]
+      exact (div_le_iff₀ (by positivity)).mpr (by ring_nf; linarith)
+    have hhalf : (1/2:ℝ) ≤ (1-e)^K := by linarith only [hbern, hk]
+    dsimp only [β]
+    rw [mul_pow, mul_comm (ρ^K)]
+    exact mul_le_mul_of_nonneg_right hhalf (pow_nonneg hρ.le K)
+  filter_upwards [Filter.eventually_ge_atTop N] with n hn
+  let w := ⌊(n:ℝ)*t⌋₊
+  have hnn : (N:ℝ) ≤ n := by exact_mod_cast hn
+  have hm := hN.le.trans hnn
+  have hK : K ≤ w := Nat.le_floor ((div_le_iff₀ ht).mp ((le_max_left _ _).trans hm))
+  have hmargin : C ≤ (n:ℝ)*D := (div_le_iff₀ hD).mp ((le_max_right _ _).trans hm)
+  have hw₁ : (n:ℝ)*t < (w:ℝ)+1 := Nat.lt_floor_add_one _
+  have hwn : w ≤ n := by
+    have h := (Nat.floor_le (mul_nonneg (Nat.cast_nonneg n) ht.le)).trans
+      (mul_le_of_le_one_right (Nat.cast_nonneg n) (ht'.trans hp').le)
+    exact_mod_cast h
+  have hstep (i : ℕ) (hi₀ : w-K ≤ i) (hi₁ : i+1 ≤ w) :
+      β*bernoulliWeight p n (i+1) ≤ bernoulliWeight p n i := by
+    have hi : i < n := by omega
+    have hwi : (w:ℝ) ≤ (i:ℝ)+K := by exact_mod_cast (show w ≤ i+K by omega)
+    have hcoef : β*((n:ℝ)-i)*p ≤ ((i:ℝ)+1)*q := by
+      calc
+        _ ≤ β*((n:ℝ)*(1-t)+(K:ℝ)+1)*p :=
+          mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left (by linarith only [hw₁, hwi]) hβ.le) hp.le
+        _ ≤ ((n:ℝ)*t-K)*q := by
+          dsimp only [C, D] at hmargin
+          nlinarith only [hmargin]
+        _ ≤ _ := mul_le_mul_of_nonneg_right (by linarith only [hw₁, hwi]) hq.le
+    apply (mul_le_mul_iff_right₀ (mul_pos (sub_pos.mpr (show (i : ℝ) < n by exact_mod_cast hi)) hp)).mp
+    have h := bernoulliWeight_succ_mul p hi
+    have hh := mul_le_mul_of_nonneg_left hcoef (bernoulliWeight_nonnegative hp.le hp'.le n (i+1))
+    nlinarith only [h, hh]
+  have hpower (r : ℕ) (hr : r ≤ K) : β^r*bernoulliWeight p n w ≤ bernoulliWeight p n (w-r) := by
+    induction r with
+    | zero => simp
+    | succ r ih =>
+      have hs := hstep (w-(r+1)) (by omega) (by omega)
+      have hs' : w-(r+1)+1 = w-r := by omega
+      rw [hs'] at hs
+      calc
+        _ = β*(β^r*bernoulliWeight p n w) := by rw [pow_succ]; ring
+        _ ≤ β*bernoulliWeight p n (w-r) := mul_le_mul_of_nonneg_left (ih (by omega)) hβ.le
+        _ ≤ _ := hs
+  exact (mul_le_mul_of_nonneg_right hpow (bernoulliWeight_nonnegative hp.le hp'.le n w)).trans
+    (hpower K le_rfl)
+
 end InfoTheory.PaperProofs.PrimitiveBscRelay
