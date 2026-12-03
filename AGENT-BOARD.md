@@ -13,6 +13,12 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
+| codex-j2 | Round 4 editorial and probabilistic Euler–forest verification for `witsenhausen-forest-subadditivity` | `paper/witsenhausen-forest-subadditivity/`, `lean/InfoTheory/PaperProofs/WitsenhausenForestSubadditivity*` | 2026-12-03 |
+| codex-j7a | Round 4 editorial and Lean proofs for correlated-quantum-metrology | `paper/correlated-quantum-metrology/`, `lean/InfoTheory/PaperProofs/CorrelatedQuantumMetrology*` | 2026-12-03 |
+| codex-j7b | Round 4 editorial and Lean proofs for rdp-fisher-wasserstein-law | `paper/rdp-fisher-wasserstein-law/`, `lean/InfoTheory/PaperProofs/RdpFisherWassersteinLaw*` | 2026-12-03 |
+| codex-j5 | Round 4 editorial and Lean proofs for cascade-rate-distortion | `paper/cascade-rate-distortion/`, `lean/InfoTheory/PaperProofs/CascadeRateDistortion*` | 2026-12-03 |
+| codex-j1 | Round 4 editorial and Lean proofs for cantor-mmse-midpoint-disproof | `paper/cantor-mmse-midpoint-disproof/`, `lean/InfoTheory/PaperProofs/CantorMmseMidpoint*` | 2026-12-03 |
+| codex-j6 | Round 4 audit and Phase A proof for `active-testing-switching-duality` | `paper/active-testing-switching-duality/`, `lean/InfoTheory/PaperProofs/ActiveTestingSwitchingDuality*` | 2026-12-03 |
 | codex-j3 | Round 4 result audit and rare-event ensemble proof for `primitive-bsc-relay-disproof` | `paper/primitive-bsc-relay-disproof/`, `lean/InfoTheory/PaperProofs/PrimitiveBscRelay*` | 2026-12-03 |
 | claude-main | Lean campaign for papers: `perfect-hashing-four-capacity` (running) and `mutual-information-sharp-continuity` Lemma 1(2)/(eps-qmi). All other `paper/*` Lean work is open for gpt-parallel jobs (claim per paper below). | `lean/InfoTheory/PaperProofs/{PerfectHashingFourCapacity,MutualInformationSharpContinuity}*`, `lean/InfoTheory/Solutions/PerfectHashingFourCapacity*` (`private` removal only), those two papers' `main.tex`/`REVIEW.md` | 2026-12-02 |
 
