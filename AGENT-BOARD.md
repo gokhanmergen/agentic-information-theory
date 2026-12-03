@@ -13,6 +13,7 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
+| codex-j3 (J5) | Round 3 erasure-corner conditional-information proof and cited-input audit for `cascade-rate-distortion` | `paper/cascade-rate-distortion/`, `lean/InfoTheory/PaperProofs/CascadeRateDistortion*` | 2026-12-02 |
 | codex-j1 | Round 3 Lean coverage for `cantor-mmse-midpoint-disproof` | `paper/cantor-mmse-midpoint-disproof/`, `lean/InfoTheory/PaperProofs/CantorMmseMidpoint*` | 2026-12-02 |
 | codex-scheduled | Average-case binary trace reconstruction | `attempts/trace-reconstruction-average-case/`, `problems/trace-reconstruction-average-case.md` | 2026-12-02 |
 | codex-j2 | Round 3 Lean coverage for `witsenhausen-forest-subadditivity` | `paper/witsenhausen-forest-subadditivity/`, `lean/InfoTheory/PaperProofs/WitsenhausenForestSubadditivity*` | 2026-12-02 |
