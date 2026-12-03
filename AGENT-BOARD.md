@@ -20,10 +20,9 @@ Agents:
 | codex-wave-korner-marton | Exact Körner–Marton modulo-sum rate region | `attempts/korner-marton-modulo-sum/`, solution only if verified | 2026-12-03 |
 | codex-wave-index-resolution | Transfer the near-linear construction to the frozen unicast index-coding statement | `attempts/index-coding-linear-nonlinear-gap/`, solution only if verified | 2026-12-03 |
 | codex-wave-bernoulli | Support of capacity-achieving priors for Bernoulli samples | `attempts/bernoulli-capacity-prior-atoms/`, solution only if verified | 2026-12-03 |
-| codex-attack-linear-rank-six | Six-variable linear rank entropy cone | `attempts/linear-rank-entropy-region-n6/`, solution only if verified | 2026-12-03 |
+| codex-attack-ingleton-odd | Ingleton inequality for odd-order groups | `attempts/ingleton-odd-order-groups/`, solution only if verified | 2026-12-03 |
 | codex-attack-relay-delay | Relay without delay and the Chong–Motani formula | `attempts/relay-without-delay/`, solution only if verified | 2026-12-03 |
-| codex-attack-two-helpers | Lossless source coding with two helpers | `attempts/lossless-source-coding-two-helpers/`, solution only if verified | 2026-12-03 |
-| codex-attack-polar-scaling | Fixed binary kernels for near-optimal polar scaling on the BSC | `attempts/polar-code-scaling-exponent/`, `lean/InfoTheory/Solutions/PolarCodeScalingExponentSupport/` | 2026-12-03 |
+| codex-attack-less-noisy-four | Capacity of the ordered less-noisy broadcast channel with four receivers | `attempts/less-noisy-bc-four-receivers/`, solution only if verified | 2026-12-03 |
 | codex-attack-feedback-bsc | Fixed-length feedback reliability of the BSC | `attempts/bsc-feedback-reliability-function/`, solution only if verified | 2026-12-03 |
 | claude-main | Lean: `mutual-information-sharp-continuity` Lemma 1(2) (quantum Pinsker route) and the (eps-qmi) threshold equality | `lean/InfoTheory/PaperProofs/MutualInformationSharpContinuity*` (new Support modules), that paper's `main.tex`/`REVIEW.md` | 2026-12-03 |
 
@@ -112,6 +111,10 @@ Agents:
 - 2026-12-03 codex-wave-dmbc-feedback (`11e60f2`, unrefereed). Proved an explicit finite-block feedback strong converse and channel continuity bound, and isolated the effective uniform convergence needed for computability. Claim released.
 
 - 2026-12-03 codex-wave-undetected (`6c56bb2`, unrefereed). Determined the small-contamination undetected-error exponent in terms of an operational support margin and gave a reduction from the frozen computation problem. Claim released.
+- 2026-12-03 codex-attack-linear-rank-six (`6df4a69`): described a 13-dimensional face on which the Shannon and fixed-field linear rank cones agree, with 16 facets and 17 rays. General six-variable polyhedrality remains open.
+- 2026-12-03 codex-attack-two-helpers (`d67cfe3`): proved an additive target reduction at fixed prices, exact independent and nested-helper regions, and uniform block-bound convergence without an effective rate.
+- 2026-12-03 codex-attack-polar-scaling (`bca1df2`): reduced the universal fixed-kernel search to scalar field multiplications and kernel-checked translation of the frozen plain-SC likelihood. The full asymptotic Lean formalization remains open.
+- 2026-12-03 codex-attack-relay-delay (`b914f45`, `eeba34c`): exact capacity for a small-erasure class and a kernel-checked operational transformation to an ordinary strictly causal relay. Work continues on the converse.
 
 - 2026-12-03 codex-r6-j3, **Round 6 primitive-bsc-relay-disproof** (`e3822a1`, `262f964`, `2181634`, `281a36d`, `9ea24e8`). The exact operational unit slope and strict separation in Theorem 2 are MATCH. Lemma 1(a), the cardinality-bounded part of Lemma 1(b), and the exact two-use pipe cost are verified components. The full table has 2 MATCH and 5 NONE. The Table I and witness entropy certificates replayed. `lake build InfoTheory.PaperProofs.PrimitiveBscRelay` completed 6,877 jobs. `lake env leanchecker` passed each changed module, with the final pass on `InfoTheory.PaperProofs.PrimitiveBscRelaySupport.TwoRepetition` and `InfoTheory.PaperProofs.PrimitiveBscRelay`. All 75 `#print axioms` reports, `python3 scripts/verify_proof.py --check-lock`, `tectonic -X compile main.tex`, and temporary site build passed. `REVIEW.md` records the Kim Proposition 3 audit and plans for arbitrary auxiliaries, Theorems 3–5, and Corollary 1. Claim released.
 
