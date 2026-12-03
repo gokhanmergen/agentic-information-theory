@@ -66,7 +66,7 @@ information since the count can be recovered from $T$ and the jitter is
 independent of the input given the count. Write $W_r$ for the conditional
 law of $T$ and $h_0=\tfrac12\ln(2\pi e)$. For $d(r)=\min(r,L-r)$,
 equations (1)–(2) and the capacity and mixture estimates in Part 2 of the
-[earlier arcsine support attempt](https://github.com/gokhanmergen/information-theory-problems/blob/3b63ce8/attempts/bernoulli-capacity-prior-atoms/2026-12-02-codex-arcsine-support.md)
+[earlier arcsine support attempt](https://github.com/gokhanmergen/agentic-information-theory/blob/3b63ce8/attempts/bernoulli-capacity-prior-atoms/2026-12-02-codex-arcsine-support.md)
 give
 $$
 \begin{gathered}
@@ -99,7 +99,7 @@ $$
 Fix $M_0$ large enough that $(e-1)c'(1+2b)/M_0\le 1/4$.
 Then $p\le 2D(P_T\|Q_L)=O(\tau_n)$.
 This is the removal step of the
-[Poisson grid attempt](https://github.com/gokhanmergen/information-theory-problems/blob/967bc53/attempts/poisson-channel-discrete-capacity/2026-12-02-codex-near-capacity-grid.md)
+[Poisson grid attempt](https://github.com/gokhanmergen/agentic-information-theory/blob/967bc53/attempts/poisson-channel-discrete-capacity/2026-12-02-codex-near-capacity-grid.md)
 applied here with two endpoints.
 
 Let $\rho'$ be $\rho$ conditioned on the retained cells, which have

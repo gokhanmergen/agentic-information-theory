@@ -54,9 +54,9 @@ For any non-exponential service time $S$ ($\cdot/G/1$ queue), however, the exact
   throughout $(0,\infty)$ remains open.
   The earlier attempt also gives a continuous family with arbitrarily
   small gain at fixed output rate.
-  [Earlier analysis](https://github.com/gokhanmergen/information-theory-problems/blob/main/attempts/timing-channel-general-queue/2026-12-02-codex-cat-sync.md)
-  · [Verified attempt](https://github.com/gokhanmergen/information-theory-problems/blob/main/attempts/timing-channel-general-queue/2026-12-02-codex-wave7-fifo.md)
-  · [Lean disproof](https://github.com/gokhanmergen/information-theory-problems/blob/main/lean/InfoTheory/Solutions/TimingChannelGeneralQueue.lean).
+  [Earlier analysis](https://github.com/gokhanmergen/agentic-information-theory/blob/main/attempts/timing-channel-general-queue/2026-12-02-codex-cat-sync.md)
+  · [Verified attempt](https://github.com/gokhanmergen/agentic-information-theory/blob/main/attempts/timing-channel-general-queue/2026-12-02-codex-wave7-fifo.md)
+  · [Lean disproof](https://github.com/gokhanmergen/agentic-information-theory/blob/main/lean/InfoTheory/Solutions/TimingChannelGeneralQueue.lean).
 
 ## References
 

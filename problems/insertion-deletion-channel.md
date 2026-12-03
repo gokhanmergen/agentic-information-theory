@@ -58,7 +58,7 @@ Beyond determining exact capacity values, even the basic global **convexity** of
   universal positive constant multiples of $q^2/\rho$ for $q>0$.
   This gives quadratic vanishing near the zero-capacity edge away
   from the deletion vertex and linear order when $p_i=O(q)$.
-  [Attempt](https://github.com/gokhanmergen/information-theory-problems/blob/main/attempts/insertion-deletion-channel/2026-12-02-codex-sync.md).
+  [Attempt](https://github.com/gokhanmergen/agentic-information-theory/blob/main/attempts/insertion-deletion-channel/2026-12-02-codex-sync.md).
 
 ## References
 

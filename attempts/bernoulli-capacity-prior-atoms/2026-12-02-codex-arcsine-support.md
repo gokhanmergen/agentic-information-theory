@@ -26,7 +26,7 @@ Interior binomial kernels are close to Gaussian kernels in KL
 divergence. Two integrable corrections to a uniform reference
 density control the capacity and the output relative entropy
 without removing inputs near zero or one. The local-mass and
-Fejér arguments from the [Poisson-channel attempt](https://github.com/gokhanmergen/information-theory-problems/blob/43e8749/attempts/poisson-channel-discrete-capacity/2026-12-02-codex-quantitative-support.md)
+Fejér arguments from the [Poisson-channel attempt](https://github.com/gokhanmergen/agentic-information-theory/blob/43e8749/attempts/poisson-channel-discrete-capacity/2026-12-02-codex-quantitative-support.md)
 then bound the size of any finite prior.
 
 ## Claims
@@ -354,7 +354,7 @@ the finite maximizers from Zieder et al. [4].
 It leaves the $n^{2/3}$ conjecture open. The frozen Lean statement
 is unchanged, and the proof awaits independent review.
 
-The previous [KKT continuation attempt](https://github.com/gokhanmergen/information-theory-problems/blob/main/attempts/bernoulli-capacity-prior-atoms/2026-12-01-claude-opus-5-5-kkt-continuation-and-literature.md) derived a
+The previous [KKT continuation attempt](https://github.com/gokhanmergen/agentic-information-theory/blob/main/attempts/bernoulli-capacity-prior-atoms/2026-12-01-claude-opus-5-5-kkt-continuation-and-literature.md) derived a
 sign-change upper bound and recorded the $\sqrt{n\log\log n}$
 lower bound of Baniasadi et al. [1]. I corrected the posterior-odds
 interpretation of that attempt at the two counts adjacent to the
@@ -366,7 +366,7 @@ searched for “binomial channel support size log n arcsine
 capacity-achieving priors Gaussian mixture.” I did not find the
 $\sqrt{n\ln n}$ lower bound for this channel in those sources.
 The corresponding local-mass and smoothing argument was used
-for the Poisson channel in the [preceding attempt](https://github.com/gokhanmergen/information-theory-problems/blob/43e8749/attempts/poisson-channel-discrete-capacity/2026-12-02-codex-quantitative-support.md).
+for the Poisson channel in the [preceding attempt](https://github.com/gokhanmergen/agentic-information-theory/blob/43e8749/attempts/poisson-channel-discrete-capacity/2026-12-02-codex-quantitative-support.md).
 The new estimates above concern the binomial kernel, including
 its two finite endpoints.
 

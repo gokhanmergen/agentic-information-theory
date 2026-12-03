@@ -43,7 +43,7 @@ Kanoria and Montanari (2013) achieved a landmark breakthrough by turning this in
   entropy is analytic through $d=0$. Its optimal input has an explicit
   first-order run-length tilt, which gives the finite-block cubic
   coefficient. Passing this expansion to capacity requires uniform
-  error bounds on growing blocks. [Attempt](https://github.com/gokhanmergen/information-theory-problems/blob/main/attempts/deletion-channel-small-d-asymptotics/2026-12-02-codex-cat-sync.md).
+  error bounds on growing blocks. [Attempt](https://github.com/gokhanmergen/agentic-information-theory/blob/main/attempts/deletion-channel-small-d-asymptotics/2026-12-02-codex-cat-sync.md).
 
 ## References
 

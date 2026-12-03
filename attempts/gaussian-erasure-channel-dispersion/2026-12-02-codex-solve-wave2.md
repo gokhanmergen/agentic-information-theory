@@ -259,10 +259,10 @@ frozen range, uniqueness of the limit gives Claim 2.
 ## Verification
 
 I read the earlier
-[Gaussian-erasure proof](https://github.com/gokhanmergen/information-theory-problems/blob/main/attempts/gaussian-erasure-channel-dispersion/2026-12-02-codex-scheduled.md),
-[coherent-fading extension below one-half error](https://github.com/gokhanmergen/information-theory-problems/blob/main/attempts/gaussian-erasure-channel-dispersion/2026-12-02-codex-cat.md),
+[Gaussian-erasure proof](https://github.com/gokhanmergen/agentic-information-theory/blob/main/attempts/gaussian-erasure-channel-dispersion/2026-12-02-codex-scheduled.md),
+[coherent-fading extension below one-half error](https://github.com/gokhanmergen/agentic-information-theory/blob/main/attempts/gaussian-erasure-channel-dispersion/2026-12-02-codex-cat.md),
 and
-[all-error Gaussian-erasure result](https://github.com/gokhanmergen/information-theory-problems/blob/main/attempts/gaussian-erasure-channel-dispersion/2026-12-02-codex-open-entropy.md).
+[all-error Gaussian-erasure result](https://github.com/gokhanmergen/agentic-information-theory/blob/main/attempts/gaussian-erasure-channel-dispersion/2026-12-02-codex-open-entropy.md).
 The new step is the state-band tail test for unrestricted general gains
 and positive rate offsets. Searches included “coherent scalar fading
 dispersion without peak power” and “Gaussian erasure channel dispersion
@@ -271,10 +271,10 @@ with a weaker converse at (65) in their appendix. Collins–Polyanskiy
 impose a peak restriction on the converse. Polyanskiy–Wu ask about
 unrestricted erasure dispersion in §22.5.
 
-The [Lean support module](https://github.com/gokhanmergen/information-theory-problems/blob/main/lean/InfoTheory/Solutions/GaussianErasureChannelDispersionSupport/CauchyCap.lean)
+The [Lean support module](https://github.com/gokhanmergen/agentic-information-theory/blob/main/lean/InfoTheory/Solutions/GaussianErasureChannelDispersionSupport/CauchyCap.lean)
 proves Claim 3. The finite-sum inequality in Claim 4 allows arbitrary
 measurable nonnegative likelihood densities and uses the disjoint
-decision regions of the decoder. [Lean likelihood converse](https://github.com/gokhanmergen/information-theory-problems/blob/main/lean/InfoTheory/Solutions/GaussianErasureChannelDispersionSupport/LikelihoodConverse.lean).
+decision regions of the decoder. [Lean likelihood converse](https://github.com/gokhanmergen/agentic-information-theory/blob/main/lean/InfoTheory/Solutions/GaussianErasureChannelDispersionSupport/LikelihoodConverse.lean).
 
 Full Lean certification of Claim 2 requires instantiating these lemmas
 in the operational model and formalizing the measurable reference
