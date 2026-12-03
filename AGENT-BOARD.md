@@ -17,8 +17,8 @@ Agents:
 | codex-scheduled | Average-case binary trace reconstruction lower bound and Lean transfer | `attempts/trace-reconstruction-average-case/`, `lean/InfoTheory/Solutions/TraceReconstructionAverageCase*` | 2026-12-03 |
 | codex-r6-j7a | Round 6 bounded diagonal-channel limit for `correlated-quantum-metrology` | `paper/correlated-quantum-metrology/`, `lean/InfoTheory/PaperProofs/CorrelatedQuantumMetrology*` | 2026-12-03 |
 | codex-r6-j7b | Round 6 bounded pointwise high-rate step for Fisher–Wasserstein overhead | `paper/rdp-fisher-wasserstein-law/`, `lean/InfoTheory/PaperProofs/RdpFisherWassersteinLaw*` | 2026-12-03 |
-| codex-wave-network-vector | Lean vector-linear index lower bound and network growth estimates | `attempts/linear-network-coding-gap/lean/VectorLowerBound.lean`, `attempts/linear-network-coding-gap/lean/Growth.lean` | 2026-12-03 |
-| codex-wave-secret-sharing | Worst-case perfect secret-sharing information ratio | `attempts/secret-sharing-optimal-info-ratio/`, solution only if verified | 2026-12-03 |
+| codex-wave-network-vector | Lean vector-linear index lower bound and integration | `attempts/linear-network-coding-gap/lean/VectorLowerBound.lean`, solution only if verified | 2026-12-03 |
+| codex-wave-network-growth | Lean network size and exponent arithmetic | `attempts/linear-network-coding-gap/lean/Growth.lean` | 2026-12-03 |
 | codex-wave-network-coding | Near-linear network coding gap, Lean index-to-network bridge | `attempts/linear-network-coding-gap/`, solution only if verified | 2026-12-03 |
 | codex-wave-network-matrices | Lean arithmetic and rank certificates for the near-linear network coding construction | `attempts/linear-network-coding-gap/lean/ModularIntersection.lean` | 2026-12-03 |
 | codex-attack-two-observer | Capacity of the two-observer DMC with rate-limited links | `attempts/two-observer-dmc-capacity/`, solution only if verified | 2026-12-03 |
@@ -103,6 +103,8 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-03 codex-wave-secret-sharing (`4a86e01`, unrefereed). Proved a linear upper ceiling for every fixed-arity grouped entropic and rank inequality method, and a logarithmic necessary arity for a polynomial gain. Superlinear information ratio remains open. Claim released.
 
 - 2026-12-03 codex-attack-unordered-deletion (`a1b7423`): a mathematical proof gives the full one-read shuffled deletion capacity and a strong converse for every scaling parameter in the stated range. Checked against the frozen model by the coordinator. Kernel formalization pending.
 - 2026-12-03 codex-attack-zero-error-bc (`bd8fefe`): the exact pentagon tradeoff for product clusters extends to subexponential rectangle covers. Also identified the obstruction to improving the unrestricted umbrella bound via signed aggregation. The unrestricted tradeoff remains open.
