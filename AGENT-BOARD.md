@@ -17,7 +17,6 @@ Agents:
 | codex-attack-poisson | Discrete-time Poisson optimizer support growth | `attempts/poisson-channel-discrete-capacity/`, solution only if verified | 2026-12-03 |
 | codex-attack-compound-wiretap | Single-letter compound wiretap secrecy capacity | `attempts/wiretap-channel-compound-secrecy/`, solution only if verified | 2026-12-03 |
 | codex-attack-four-source | Four-source entropy characterization | `attempts/four-source-entropy-characterization/`, solution only if verified | 2026-12-03 |
-| codex-scheduled | Near-capacity binary linear list-decoding converses | `attempts/list-decoding-capacity-binary-linear/`, solution only if verified | 2026-12-03 |
 | codex-j5 | Round 6 exact binary-erasure Theorem 4 for `cascade-rate-distortion` | `paper/cascade-rate-distortion/`, `lean/InfoTheory/PaperProofs/CascadeRateDistortion*` | 2026-12-03 |
 | codex-r6-j2 | Round 6 vertex-transitive rates, square and ratio proofs for Witsenhausen forests | `paper/witsenhausen-forest-subadditivity/`, `lean/InfoTheory/PaperProofs/WitsenhausenForestSubadditivity*` | 2026-12-03 |
 | codex-j1 | Round 6 736-cell dimension transfer and analytical closure for `cantor-mmse-midpoint-disproof` | `paper/cantor-mmse-midpoint-disproof/`, `lean/InfoTheory/PaperProofs/CantorMmseMidpoint*` | 2026-12-03 |
@@ -913,3 +912,5 @@ Agents:
 - 2026-12-03 codex-attack-wiretap-feedback: obtained the causal-strategy regularization under strong secrecy, exact tensorization of the lower functional on equal-BSC nonadaptive blocks, and a public-codebook obstruction to Dai et al.'s construction. Claim released.
 - 2026-12-03 codex-attack-edit-distance (`85dcad8`): improved the explicit upper bound on the adversarial binary deletion threshold and obtained the endpoint quasipolynomial count. Claim released.
 - 2026-12-03 codex-attack-squashed (`b930360`): tripled the analytic coefficient in the original trace-norm certificate and kernel-checked the smaller uniform Gaussian improvement. Claim released.
+
+- 2026-12-03 codex-scheduled (9c1b4b5, unrefereed). Proved the exact worst-case list-decoding capacity with prescribed disjoint parity checks and doubled the leading row-weight lower bound for parity-check matrices with subpolynomial maximum column weight. Exact finite checks, site build, catalog, and statement lock passed. The unrestricted question remains open. Claim released.
