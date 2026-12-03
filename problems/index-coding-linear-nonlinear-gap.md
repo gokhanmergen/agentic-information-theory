@@ -1,8 +1,10 @@
 ---
 id: index-coding-linear-nonlinear-gap
 title: Optimal Asymptotic Separation Between Linear and Nonlinear Index Coding Rates
-summary: In index coding, a sender broadcasts to n receivers that each already know some other receivers' messages. How much worse can the best linear code be than the best nonlinear one? Gaps growing like n^c for a small c are known; can the gap approach n?
-status: attempted
+summary: Undirected unicast instances have a near-linear gap between unrestricted and arbitrary-field vector-linear broadcast rates. Lean verifies a separation at every exponent below one.
+status: solved
+formal_status: proved
+formal_status_note: "Kernel-checked proof for the exact frozen Statement over all finite fields and positive message blocklengths."
 category: network-coding
 posed_by: Erez Lubetzky and Uri Stav; Anna Blasiak, Robert Kleinberg, and Eyal Lubetzky
 posed_year: 2009
@@ -15,48 +17,37 @@ lean_file: lean/InfoTheory/Problems/IndexCodingLinearNonlinearGap.lean
 
 For an $n$-vertex directed side-information graph $G$, let $\beta(G)$ denote the optimal (possibly nonlinear, vector) index coding broadcast rate, and let $\beta_{\mathrm{lin}}(G) = \inf_{\mathbb{F}_q} \beta_{\mathrm{lin}, q}(G)$ denote the optimal **field-independent vector linear** index coding rate (infimum over *all* finite fields $\mathbb{F}_q$ and *all* message vector lengths $t \ge 1$). For every $n$-vertex graph, $1 \le \beta(G) \le \beta_{\mathrm{lin}}(G) \le n$, so the multiplicative gap $\beta_{\mathrm{lin}}(G) / \beta(G)$ is at most $n$.
 
-For a **fixed** finite field (such as $\mathbb{F}_2$), Lubetzky and Stav (2009) proved an almost-linear separation of $n^{1 - 2\varepsilon}$ (scalar linear over $\mathbb{F}_2$ requires $\ge n^{1 - \varepsilon}$ while a code linear over a different field achieves $\le n^\varepsilon$). For **arbitrary-field** vector linear index coding vs. nonlinear index coding, Blasiak, Kleinberg, and Lubetzky (2011, 2013) proved a polynomial gap $\beta_{\mathrm{lin}}(G) / \beta(G) = \Omega(n^c)$ for a small positive constant $c > 0$.
+Determine the optimal asymptotic exponent $\gamma \in (0, 1]$ such that $\max_{|V(G)| = n} \beta_{\mathrm{lin}}(G) / \beta(G) = n^{\gamma - o(1)}$. In particular, can the field-independent vector-linear vs. nonlinear index coding gap reach $\Omega(n^{1 - \varepsilon})$ for every $\varepsilon > 0$?
 
-**Open Problem:** Determine the optimal asymptotic exponent $\gamma \in (0, 1]$ such that $\max_{|V(G)| = n} \beta_{\mathrm{lin}}(G) / \beta(G) = n^{\gamma - o(1)}$. In particular, **can the field-independent vector-linear vs. nonlinear index coding gap reach $\Omega(n^{1 - \varepsilon})$** for every $\varepsilon > 0$?
+The optimal exponent is $\gamma=1$, already for undirected side-information graphs.
 
 ## Background
 
 Bar-Yossef, Birk, Jayram, and Kol (2006, 2011) proved that scalar linear index coding over $\mathbb{F}_q$ is governed by $\mathrm{minrk}_q(G)$ and conjectured that linear coding is always optimal for index coding. Lubetzky and Stav (2007, 2009) dramatically disproved this conjecture for any fixed finite field $\mathbb{F}_q$ by constructing $n$-vertex Ramsey-type graphs (variants of Frankl–Wilson graphs) where $\mathrm{minrk}_q(G) \ge n^{1 - \varepsilon}$ yet a scalar linear code over another field $\mathbb{F}_{q'}$ achieves rate $n^\varepsilon$.
 
-Because Lubetzky and Stav's "nonlinear" code was still linear over a *different* finite field, the deeper question of separating **all finite-field vector linear index codes** from genuinely nonlinear index codes remained open until Blasiak, Kleinberg, and Lubetzky (2011, 2013) combined matroidal non-representability (Dougherty–Freiling–Zeger) with hypergraph lexicographic products to establish a polynomial gap $n^c$. Determining how large the exponent $c$ can be—whether it reaches $1$ as in the fixed-field case or is strictly bounded away from $1$—remains wide open.
-
 ## What is known
 
 - **Fixed-field scalar linear vs. nonlinear (Lubetzky–Stav 2009):** For every fixed finite field $\mathbb{F}_q$ and every $\varepsilon > 0$, there exist $n$-vertex graphs with $\mathrm{minrk}_q(G) \ge \Omega(n^{1 - \varepsilon})$ and $\beta(G) \le O(n^\varepsilon)$, giving a gap of $\Omega(n^{1 - 2\varepsilon})$.
 - **Fixed-field vector linear vs. scalar linear:** Haviv and Langberg (2012) and Alon, Hassidim, Lubetzky, Stav, and Weinstein (2008) showed strict separations between scalar and vector linear index coding, and studied broadcast rate behavior under graph powers.
+- **All-field vector gap from Shannon capacity:** Theorem 1.2 and §3.1 of Lubetzky–Stav give $\beta\le n^{o(1)}$ and Shannon capacity at least $\sqrt n$ for the same unicast graphs. Theorem 1 of Bukh–Cox and block fitting for vector-linear codes give $\beta_{\rm lin}\ge\sqrt n$.
 - **Groupcast separation (Blasiak–Kleinberg–Lubetzky 2011, 2013):** Lexicographic products of matroidal groupcast instances give a constant $c>0$ and instances with
   $$\frac{\inf_{\mathbb{F}_q} \beta_{\mathrm{lin}, q}(G)}{\beta(G)} = \Omega(n^c).$$
-- **Unicast separation (December 2026):** By proving a uniform blocklength-independent rank gap for the 36-user seed of Sharififar, Sadeghi, and Aboutorab, and amplifying a 40-user variant, the [new attempt](../attempts/index-coding-linear-nonlinear-gap/2026-12-03-codex-attack-index-gap.md) obtains $\beta_{\mathrm{lin}}(G)/\beta(G)\ge (48/49)n^{\log_{40}(49/48)}$ for every $n\ge40$. It gives a mathematical proof. The near-linear exponent remains open.
-- **Upper bound:** Since $\beta(G) \ge 1$ and $\beta_{\mathrm{lin}}(G) \le n$ (and in fact $\beta_{\mathrm{lin}}(G) \le \chi_f(\overline{G}) \le n$), the ratio is trivially at most $n$ (and $O(n / \log n)$ via basic graph-theoretic bounds on graphs with small $\beta(G)$). Pinpointing the exact maximum exponent $\gamma \in (0, 1]$ remains open.
+- **Finite unicast examples:** Sharififar, Sadeghi, and Aboutorab give a 36-user example. The [quantitative seed analysis](../attempts/index-coding-linear-nonlinear-gap/2026-12-03-codex-attack-index-gap.md) obtains $\beta_{\mathrm{lin}}/\beta\ge49/48$ on a 40-user variant and amplifies this bound by graph powers.
+- **Near-linear separation (2026-12-03):** The modular-intersection construction gives $\beta_{\mathrm{lin}}/\beta\ge n\exp[-O(\sqrt{\ln n\,\ln\ln n})]$ for every sufficiently large $n$. It combines binary and ternary codes with low-rank complement certificates for all other characteristics. [Mathematical proof](../attempts/index-coding-linear-nonlinear-gap/2026-12-03-codex-wave-index-resolution.md).
+- **Upper bound:** The elementary bound is $\beta_{\mathrm{lin}}/\beta\le n$. Chawin and Haviv's clique-cover constructions give $O(n/\log n)$ for digraphs and $O(n/\log^2 n)$ for undirected graphs, since each clique uses one linear broadcast symbol.
 
-## Formal statement and certificate
+## Formal resolution and certificate
 
-- **Adversarial check (2026-11-27): Statement is faithful, with one caveat about scope.** The
-  Lean `Statement` quantifies over *unicast* instances (a side-information digraph, where receiver
-  `i` wants `x_i`). Both `β = indexCodingBroadcastRate` and `β_lin = fieldLinearIndexCodingRate`
-  are `sInf`s over nonempty sets with values in `[1, n]` (certified), so the inequality cannot hold
-  through a junk zero.
-- **Scope of prior results.** The Blasiak–Kleinberg–Lubetzky polynomial result is for
-  groupcast. Sharififar, Sadeghi, and Aboutorab give a strict finite-threshold
-  obstruction on a 36-user unicast instance. The December 2026 attempt makes
-  that obstruction quantitative uniformly over fields and blocklengths.
-- **Certificate** (`Known/Certificates/IndexCodingLinearNonlinearGap.lean`):
-  - `1 ≤ β(G) ≤ n` and `1 ≤ β_lin(G) ≤ n` for every instance with `n ≥ 1`;
-  - regressions on perfect graphs: complete side information gives `β = β_lin = 1`, and no side
-    information gives `β = β_lin = n`;
-  - complete graphs never witness the Statement inequality.
-- **Results still awaiting Lean certification:** `β ≤ β_lin` in general, and the Lubetzky–Stav and BKL separations.
+- The [Lean solution](../lean/InfoTheory/Solutions/IndexCodingLinearNonlinearGap.lean) establishes $n^{1-\varepsilon}\beta(G)\le\beta_{\mathrm{lin}}(G)$ for every $\varepsilon>0$ and every requested minimum size. It constructs binary decoders and bounds every linear encoder across all finite fields and positive blocklengths.
+- The [known certificate](../lean/InfoTheory/Known/Certificates/IndexCodingLinearNonlinearGap.lean) verifies both infima are over nonempty sets and take values in $[1,n]$ when $n\ge1$. Complete and edgeless side information give the respective endpoints.
 
 ## References
 
 - Z. Bar-Yossef, Y. Birk, T. S. Jayram, and T. Kol, "Index coding with side information," *IEEE Trans. Inf. Theory*, 57(3):1479–1494, 2011 (FOCS 2006).
 - N. Alon, A. Hassidim, E. Lubetzky, U. Stav, and A. Weinstein, "Broadcasting with side information," *Proc. 49th IEEE FOCS*, pp. 823–832, 2008.
 - E. Lubetzky and U. Stav, "Nonlinear index coding outperforming the linear optimum," *IEEE Trans. Inf. Theory*, 55(8):3544–3551, 2009 (FOCS 2007).
+- B. Bukh and C. Cox, "On a fractional version of Haemers’ bound," *IEEE Trans. Inf. Theory*, 65(6):3340–3348, 2019.
 - A. Blasiak, R. Kleinberg, and E. Lubetzky, "Lexicographic products and the power of non-linear network coding," *Proc. 52nd IEEE FOCS*, pp. 609–618, 2011.
 - A. Blasiak, R. Kleinberg, and E. Lubetzky, "Broadcasting with side information: Bounding and approximating the broadcast rate," *IEEE Trans. Inf. Theory*, 59(9):5811–5823, 2013.
 - I. Haviv and M. Langberg, "On linear index coding for random graphs," *Proc. IEEE ISIT*, pp. 2231–2235, 2012.
+- D. Chawin and I. Haviv, "Improved approximation algorithms for index coding," *IEEE Trans. Inf. Theory*, 70(11):8266–8275, 2024. [Author version](https://arxiv.org/abs/2408.08382).

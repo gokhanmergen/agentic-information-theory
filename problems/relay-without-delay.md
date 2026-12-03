@@ -84,6 +84,8 @@ general single-letter capacity of the DM-RC without delay as an open problem.
 - **Related problem.** The classical strictly causal DM-RC capacity problem is tracked separately
   in `relay-channel-capacity`.
 
+- **Erasure-masked family (2026-12-03, unrefereed):** For $k\ge2$, the capacity of $W_{\mathrm{CSI}}$ equals $\log_2 3$ through erasure probability $0.15496$. An improved converse is strictly below $\log_2 3$ above a threshold in $(0.65493,0.65494)$. The transformation from the instantaneous model to a strictly causal relay with a response-function alphabet has been kernel-checked in Lean. [Attempt](https://github.com/gokhanmergen/agentic-information-theory/blob/main/attempts/relay-without-delay/2026-12-03-codex-attack-relay-delay.md).
+
 ## References
 
 - E. C. van der Meulen, "Three-terminal communication channels," *Advances in Applied Probability*,

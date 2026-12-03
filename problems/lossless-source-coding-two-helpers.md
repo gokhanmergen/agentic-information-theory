@@ -85,6 +85,8 @@ rate region.
 - **Related problem.** The special case $X = Y_1 \oplus Y_2$ with $R_0 = 0$ for general asymmetric
   binary sources is tracked separately in `korner-marton-modulo-sum`.
 
+- **Exact regimes and computability reduction (2026-12-03, unrefereed):** There are single-letter regions for independent helpers and for a helper that is a deterministic function of the other. The general finite-block upper bounds converge uniformly on fixed alphabets and compact sets of positive weights. An additive target embeds the general binary Körner–Marton promise problem at weights $(2,1,1)$. [Attempt](https://github.com/gokhanmergen/agentic-information-theory/blob/main/attempts/lossless-source-coding-two-helpers/2026-12-03-codex-attack-two-helpers.md).
+
 ## References
 
 - R. Ahlswede and J. Körner, "Source coding with side information and a converse for degraded

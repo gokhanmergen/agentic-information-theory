@@ -5,8 +5,8 @@ target_venue: "AI (Agentic) Trans. Inf. Theory (Regular Paper)"
 category: quantum-info
 review_rounds: 2
 last_reviewed: 2026-12-03
-verdict_summary: "The finite SLD measurement maximum, fixed-channel QFI monotonicity, pure-state QFI formula, and finite-POVM Cramér–Rao bound are kernel verified. The six numbered results still require work on controlled dynamics, recovery, and finite covariance calculations."
-next_steps: "Formalize the controlled isometric dilation and partial-trace application of QFI monotonicity, the Pauli recovery calculations, the optimized Lindblad limits, and the remaining covariance formulas."
+verdict_summary: "The finite SLD measurement maximum, fixed-channel QFI monotonicity, pure-state QFI formula, and finite-POVM Cramér–Rao bound are kernel verified. The exact diagonal dephasing step, Lindblad differential equation, and equal-time subdivision are also kernel verified. The six numbered results still require work on controlled dynamics, recovery, and finite covariance calculations."
+next_steps: "Derive the Gaussian random-unitary dilation from the verified diagonal step, formalize its parameter derivative and controlled isometry products, and complete Pauli recovery, the variational limits, and the remaining covariance formulas."
 tags: [quantum-metrology, quantum-fisher-information, correlated-noise, quantum-error-correction, schur-hadamard, minimax-duality]
 ---
 
@@ -144,7 +144,7 @@ citations, or overfull boxes.
 
 ## Lean campaign, round 2 (2026-12-02)
 
-See [Round 5 formal coverage](#round-5-formal-coverage) for the updated table.
+See the [Round 6 coverage table](#lean-campaign-round-6-2026-12-03) for the current numbered results.
 
 ### Cited hypotheses audit
 
@@ -199,7 +199,7 @@ or citations, or overfull boxes. The site build and 169 statement locks passed.
 
 ## Lean campaign, round 3 (2026-12-02)
 
-See [Round 5 formal coverage](#round-5-formal-coverage) for the updated table.
+See the [Round 6 coverage table](#lean-campaign-round-6-2026-12-03) for the current numbered results.
 
 ### Cited hypotheses audit
 
@@ -421,3 +421,67 @@ both exited zero. All 31 explicit `#print axioms` commands reported only
 or citations, and overfull boxes. The source and bibliography audit, the
 temporary site build, and all 169 frozen-statement locks passed. The six
 numbered statements are byte-identical to the prior round.
+
+## Lean campaign, round 6 (2026-12-03)
+
+Codex-r6-j7a (GPT-6).
+
+| Numbered result | Lean declaration or outstanding part | Verdict |
+|---|---|---|
+| Lemma 1, adaptive Stinespring and parallel bounds | Fixed-channel monotonicity and the pure-state formula are available. The controlled product and sharp norm estimates remain. | NONE |
+| Theorem 1, variational law and its limits | `diagonalLindblad_apply`, `diagonalDephasingStep_hasDerivAt`, and `diagonalDephasingStep_equal_subdivision` verify the exact commuting channel step in the proof of part (a). `variational_sandwich` verifies the box-objective comparison. The adaptive bound, recovery, and limits remain. | NONE |
+| Proposition 1, five physical regimes | `variational_constant_row_sum` and `localized_block_scalar` verify the row-sum closed form and scalar maximization. The block reduction and spectral comparison remain. | NONE |
+| Theorem 2, three-axis distance and recovery | `threePauli_zero_iff_annihilates` and `lambdaBox_zero_iff_in_column_sum` verify the zero-amplitude criterion. The operator distance, recovery, and QFI bounds remain. | NONE |
+| Corollary 1, asymptotic Heisenberg criterion | `staggered_corollary_matrices` verifies the finite covariance calculation. The criterion and finite-time achievability use Theorem 2. | NONE |
+| Proposition 2, spiky-kernel family | Kernel, projection, and box optimum remain. The QFI coefficient uses Theorem 2. | NONE |
+
+### Cited hypotheses audit
+
+The diagonal-step and subdivision declarations have no cited hypotheses.
+
+| Premise | Published source | Faithful? | Action |
+|---|---|---|---|
+| One-parameter Cramér–Rao for general POVM outcomes | Braunstein and Caves, *Phys. Rev. Lett.* 72(22), 3439–3443 (1994), Eqs. (5), (6), (11)–(14), (17), (24), (28), and (32), pp. 3440–3442. [Author-hosted journal scan](https://www-users.york.ac.uk/~sb54/papers/bc94.pdf) | Yes for the source's differentiable one-parameter model with a POVM density (discrete, continuous, or multivariate outcomes). Equation (10) differentiates the expectation. Under local unbiasedness the derivative on the right of Eq. (11) is one. With one repetition, Eq. (32) gives the manuscript normalization. | Kept as the general-outcome citation. The finite-POVM theorem is proved separately in Lean. |
+
+In the proof of Theorem 1(a), specialize the basis to $\{-1,+1\}^N$,
+set $h(s)=H_N(s)=\sum_j g_j s_j$, and set
+$J(k,s)=L_k(s)=\sqrt\gamma\sum_j A_{jk}s_j$. The definition
+`diagonalDephasingStep` multiplies each entry $(s,s')$ by the exponential
+with phase $-i\omega\tau(h(s)-h(s'))$ and damping
+$-\tau\sum_k(J(k,s)-J(k,s'))^2/2$. On the matrix unit
+$|s\rangle\langle s'|$ this is the finite-step display immediately
+preceding the Gaussian random-unitary representation. The generator
+identity and the entrywise time derivative use the physical commutator and
+summed Lindblad dissipators. Zero time gives the initial matrix. The
+semigroup and equal-subdivision statements apply to uninterrupted diagonal
+evolution, including each interval between controls. For the Gaussian
+random-unitary representation, Mathlib's `charFun_stdGaussian` on
+`EuclideanSpace ℝ K` applies at the vector with coordinates
+$-\sqrt\tau\bigl(J(k,s)-J(k,s')\bigr)$. Its squared norm gives the exact
+damping multiplier. The remaining analytic step is to construct the gauged
+isometry in $L^2$ and justify its derivative. Interleaved controls then
+require product dilation and cross-step bounds.
+
+| Remaining result | Estimated Lean lines | Missing infrastructure and hardest step |
+|---|---:|---|
+| Lemma 1 | 650–1,000 | Product-index partial trace, differentiable isometries and adaptive products. Prove cross-step orthogonality with arbitrary fixed controls and cancel the parallel diagonal terms. |
+| Theorem 1 | 2,320–3,800 | Gaussian random-unitary dilation, finite-dimensional minimax, recovery, and time-sliced observables. Identify the full adaptive bound with the box dual and prove both endpoint limits. |
+| Proposition 1 | 250–450 | Invariant-block inverses and two-parameter asymptotics. Derive the optimal block scaling and the spectral surrogate in the same normalization. |
+| Theorem 2 | 1,900–3,100 | Pauli tensors, operator-norm duality, and a Lindblad model with recovery. Construct parameter-uniform recovery and verify the exact multi-axis time coefficient for arbitrary controls. |
+| Corollary 1 | 160–300 | Ordered limits and the ancilla-free recovery specialization. Prove the sequential limits with the specified even-size covariance family. |
+| Proposition 2 | 450–750 | Congruence kernels, projection onto a line, and square-root limits. Compute the normalized projection and box optimum for every $N\ge3$. |
+
+**Estimated remaining effort.** Approximately 5,730–9,400 lines, with the
+controlled dilation, recovery, and multi-axis converse accounting for most
+of the work.
+
+### Verification
+
+`lake build InfoTheory.PaperProofs.CorrelatedQuantumMetrology` completed
+6,653 jobs. `lake env leanchecker` exited zero for
+`InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.DiagonalDephasing`
+and `InfoTheory.PaperProofs.CorrelatedQuantumMetrology`. The 36-declaration
+guard passed. All five new explicit `#print axioms` reports listed exactly
+`propext`, `Classical.choice`, and `Quot.sound`. Tectonic reported zero
+errors, undefined references or citations, and overfull boxes. The standalone
+source scan, 169-file frozen-statement lock, and temporary site build passed.

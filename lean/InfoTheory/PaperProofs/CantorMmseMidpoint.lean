@@ -1,3 +1,5 @@
+import InfoTheory.PaperProofs.CantorMmseMidpointSupport.GeneralStrictRisk
+import InfoTheory.PaperProofs.CantorMmseMidpointSupport.LargeBase
 import InfoTheory.PaperProofs.CantorMmseMidpointSupport.C3Quantitative
 import InfoTheory.PaperProofs.CantorMmseMidpointSupport.DimensionTransfer
 import InfoTheory.PaperProofs.CantorMmseMidpointSupport.StrictRisk
@@ -66,8 +68,8 @@ The paper's
 interval evaluation.
 -/
 
-open MeasureTheory ProbabilityTheory Real Set
-open scoped ENNReal NNReal
+open Filter MeasureTheory ProbabilityTheory Real Set
+open scoped ENNReal NNReal Topology Asymptotics
 
 namespace InfoTheory.PaperProofs.CantorMmseMidpoint
 
@@ -305,6 +307,53 @@ theorem theorem1_part3_midpoint_fails_19 {M : ℕ} (hM : 19 ≤ M) :
     _ ≤ (lowerMmseDim (cantorLaw M) + upperMmseDim (cantorLaw M)) / 2 := by
         gcongr; exact le_add_self
 
+/-- The quantitative rates in Theorem 1 and the corresponding positive
+limit of the midpoint discrepancy. -/
+theorem theorem1_large_base_rates_and_midpoint_limit
+    (hp : ∀ M : ℕ, 3 ≤ M → ∃ ψ,
+      WuVerduGaussianProfile M (fun γ => (mmse (cantorLaw M) γ).toReal)
+        (lowerMmseDim (cantorLaw M)) (upperMmseDim (cantorLaw M)) ψ) :
+    (fun M : ℕ => (lowerMmseDim (cantorLaw M)).toReal) =O[atTop]
+      (fun M => Real.log (M : ℝ)/(M : ℝ)^2) ∧
+    (fun M : ℕ => (upperMmseDim (cantorLaw M)).toReal-cStar.toReal) =O[atTop]
+      (fun M => (Real.log (M : ℝ))^3/(M : ℝ)^2) ∧
+    Tendsto (fun M : ℕ => ((lowerMmseDim (cantorLaw M)).toReal +
+      (upperMmseDim (cantorLaw M)).toReal)/2 - Real.log 2/Real.log (M : ℝ))
+      atTop (𝓝 (cStar.toReal/2)) ∧ 0 < cStar.toReal/2 := by
+  have hfin : cStar ≠ ⊤ := ne_top_of_le_ne_top ENNReal.one_ne_top
+    ((theorem1_part2_upper_ge_cstar (M := 3) (by decide)).trans
+      (cantor_dims_le_one (M := 3) (by decide)).2)
+  have hC : 5/16 ≤ cStar.toReal := by
+    have h := ENNReal.toReal_mono hfin cstar_gt.le
+    rw [ENNReal.toReal_ofReal (by norm_num)] at h
+    linarith only [h]
+  have hR s (hs : 0 < s) :
+      ENNReal.ofReal s*mmse rademacher s ≤ ENNReal.ofReal cStar.toReal := by
+    rw [ENNReal.ofReal_toReal hfin]
+    exact le_iSup₂ (f := fun (s : ℝ) (_ : 0 < s) => ENNReal.ofReal s*mmse rademacher s) s hs
+  have hU M (hM : 3 ≤ M) : cStar.toReal ≤ (upperMmseDim (cantorLaw M)).toReal :=
+    ENNReal.toReal_mono (ne_top_of_le_ne_top ENNReal.one_ne_top
+      (cantor_dims_le_one (by omega : 2 ≤ M)).2)
+      (theorem1_part2_upper_ge_cstar (by omega : 2 ≤ M))
+  obtain ⟨hl,hu,h⟩ := cantor_large_base_rates_and_midpoint_limit hp hC hR hU
+  exact ⟨hl,hu,h,by linarith only [hC]⟩
+
+/-- The 1,000-cell Riemann lower bound in the manuscript reduces to the
+finite interval comparison for the same grid and SNR. -/
+theorem cstar_ge_published_riemann
+    (hcert : (0.4772483159 : ℝ) ≤
+      (3/2)*(2*(1/125))*∑ k ∈ Finset.range 1000,
+        sechDensity (3/2) ((k+1)*(1/125))) :
+    ENNReal.ofReal 0.4772483159 ≤ cStar := by
+  have hsum := mmse_rademacher_ge_riemann (3/2) (by norm_num) (h := 1/125)
+    (by norm_num) 1000
+  have hc : ENNReal.ofReal (3/2)*mmse rademacher (3/2) ≤ cStar :=
+    le_iSup₂ (f := fun (s : ℝ) (_ : 0 < s) => ENNReal.ofReal s*mmse rademacher s)
+      (3/2) (by norm_num)
+  refine (ENNReal.ofReal_le_ofReal hcert).trans ?_
+  rw [mul_assoc, ENNReal.ofReal_mul (by norm_num : 0 ≤ (3/2 : ℝ))]
+  exact (mul_le_mul' le_rfl hsum).trans hc
+
 /-! ### The same statements for the paper's conditional-mean MMSE -/
 
 section CondMean
@@ -373,6 +422,16 @@ end InfoTheory.PaperProofs.CantorMmseMidpoint
 -- Fail the build if any headline result depends on a non-standard axiom.
 run_cmd do
   for result in [
+      ``InfoTheory.PaperProofs.CantorMmseMidpoint.mmse_pos_of_variance_pos,
+      ``InfoTheory.PaperProofs.CantorMmseMidpoint.mmse_lt_inv_of_memLp,
+      ``InfoTheory.PaperProofs.CantorMmseMidpoint.single_crossing_interval_of_variance_pos,
+      ``InfoTheory.PaperProofs.CantorMmseMidpoint.scaled_clusterRiskTail_eq,
+      ``InfoTheory.PaperProofs.CantorMmseMidpoint.cantor_profile_coordinates,
+      ``InfoTheory.PaperProofs.CantorMmseMidpoint.finiteCantorAtom_diameter,
+      ``InfoTheory.PaperProofs.CantorMmseMidpoint.cantor_dimension_large_base_estimates,
+      ``InfoTheory.PaperProofs.CantorMmseMidpoint.cantor_large_base_rates_and_midpoint_limit,
+      ``InfoTheory.PaperProofs.CantorMmseMidpoint.theorem1_large_base_rates_and_midpoint_limit,
+      ``InfoTheory.PaperProofs.CantorMmseMidpoint.cstar_ge_published_riemann,
       ``InfoTheory.PaperProofs.CantorMmseMidpoint.lemma3_rad_lb,
       ``InfoTheory.PaperProofs.CantorMmseMidpoint.rademacher_identity_and_bound,
       ``InfoTheory.PaperProofs.CantorMmseMidpoint.mmse_rademacher_eq_gaussian_sech,
