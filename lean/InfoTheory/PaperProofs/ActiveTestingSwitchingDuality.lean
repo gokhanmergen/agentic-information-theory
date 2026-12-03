@@ -4,6 +4,7 @@ public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.Observ
 public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.Attainment
 public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.BerryEsseen
 public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.Deficit
+public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.PhaseA
 
 /-!
 # Lean proofs for "Two-Regime Chernoff--KL Duality and the Exact Double-Logarithmic
@@ -12,7 +13,8 @@ public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.Defici
 The support modules prove Lemma 1 and the exact finite tree optima for the
 three-hypothesis observation laws in Proposition 1, including the marginal
 KL formulas. They also prove the causal likelihood and expectation
-identities and the per-rival stopped LLR bound used in Lemma 2.
+identities and the per-rival stopped LLR bound used in Lemma 2, and the
+deterministic crossing, landing, and log-scale bounds for Phase A.
 -/
 
 run_cmd do
@@ -53,6 +55,9 @@ run_cmd do
       ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalTrace.stopped_causal_reward_mean,
       ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.expected_llr_deficit,
       ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalTrace.stopped_causal_llr_deficit,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.phaseA_epoch_landing,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.phaseA_stage_landing,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.phaseA_log_scale_contract,
       ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.adaptive_tree_shortcut] do
     let axioms ← Lean.collectAxioms result
     let extra := axioms.filter fun ax => !#[``propext, ``Classical.choice, ``Quot.sound].contains ax

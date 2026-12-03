@@ -582,38 +582,263 @@ Thus $X(\omega) \ge \mu^*(\Score) K - |\Score| w_{\max}$ on all of $\calG$. By L
 \end{equation*}
 Since $(1 - \Prb_i[\calG]) K = O\bigl(\frac{\ln\ln L}{(\ln\ln L)^2}\bigr) = o(1)$, substituting~\eqref{eq:K_lb} proves~\eqref{eq:part2_lb}.
 
-\emph{Step 2: Proof of~\eqref{eq:part2_ub} (Cyclic achievability) and Part~(1) (Acyclic achievability).}
-Let $L_{\mathrm{thr}} := \ln(M/\alpha) = L + \ln M$ so that stopping whenever $\min_{j \neq \hat{H}} S_{\hat{H}, j}(\tau) \ge L_{\mathrm{thr}}$ guarantees $\alpha$-reliability by Wald's identity. Throughout Step~2 we shift the shortfall origin to $r_j(t) := L_{\mathrm{thr}} - S_{ij}(t)$ and $\theta(t) := D_{S,J}^{-\top} r_J(t)$ (so $\theta(0) = L_{\mathrm{thr}} x_S^*$), which shifts $L / D_s^*(i)$ by only $(\ln M)/D_s^*(i) = O(1)$.
+\emph{Step 2. Proof of~\eqref{eq:part2_ub} (cyclic achievability) and Part~(1) (acyclic achievability).}
+Fix the target hypothesis $H_i$ and let $L_{\mathrm{thr}}=\ln(2M/\alpha)$.
+Until the fallback, use only actions in $S$ and declare $H_i$ only if
+$S_{ij}\ge L_{\mathrm{thr}}$ for all $j\ne i$.
+Use the shifted shortfall $r_j(t)=L_{\mathrm{thr}}-S_{ij}(t)$ in
+\eqref{eq:theta_def}, so $\theta(0)=L_{\mathrm{thr}}x_S^*$.
+Include the probe in the deterministic sample cap
+\[
+T_{\max}=\left\lceil 2L\sum_{a\in S}x_a^*+L^{3/4}\right\rceil .
+\]
+Going to the fallback ends this first test. Its decision event therefore
+has false-alarm probability at most $\alpha/2$ under every rival, by
+change of measure at the capped stop.
 
-\emph{Initial zero-excess $S$-probe and global step cap:} At the start of the test, visit each action $a \in S$ once for $t_{\mathrm{probe}} := \lceil (3 / C_{\min}) \ln(L + e) \rceil$ samples (paying at most $k w_{\max} = O(1)$ switching cost). Because $S$ separates $H_i$ from every $H_j$ ($j \neq i$) by $\sum_{a \in S} x_a^* \DKL(P_i^a \| P_j^a) \ge 1$, the pairwise likelihood-ratio test checking $\min_{j \neq i} S_{ij}^{\mathrm{probe}} > 0$ on these $k t_{\mathrm{probe}}$ samples identifies whether $H_i$ is true with error probability at most $M L^{-3}$ under every hypothesis. If $H_i$ is rejected (or if the total sample count during Phases~A--B ever reaches the global cap $T_{\max} := \lceil 2(\sum_{a \in S} x_a^*) L + L^{3/4} \rceil$), the policy switches to a standard block-Chernoff policy (block size $\lceil \sqrt{L} \rceil$), achieving $(1+o(1)) L / D_s^*(j)$ under every $H_j$ ($j \neq i$)---even on the $O(L^{-3})$ mis-entry event, which is capped at $O(L^{-3} \cdot T_{\max}) = O(L^{-2}) = o(1)$---while contributing $O(M L^{-3} \cdot L) + e^{-\Omega(L)} O(L) = o(1)$ to $\E_i[C_\tau]$. Crucially, under $H_i$, all $k t_{\mathrm{probe}} = O(\ln L) \ll x_a^* L$ probing samples are \emph{productive} (they directly advance $\theta_a(t)$ on $S$), incurring \emph{zero} excess sampling cost.
+\emph{Probe and concentration up to the cap.}
+Visit each action in $S$ for $\lceil B\ln(L+e)\rceil$ samples, where $B$
+is a sufficiently large fixed constant. Continue with the first test
+if all the probe LLRs for $H_i$ against its rivals are positive.
+For each rival at least one action in $S$ has distinct laws under the
+two hypotheses. The mean log likelihood under either hypothesis,
+oriented in favor of that hypothesis and summed over a complete probe
+round, is then strictly positive. A Chernoff bound gives probability
+$O(L^{-4})$ of probe rejection under $H_i$ and of probe acceptance
+under any rival.
 
-\emph{Phase A (Iterated safety-margin rebalancing on $\Score$):} If $\Score = \emptyset$, skip directly to Phase~B. Otherwise let $r := |\Score| \ge 2$ and order $\Score = (c_1, c_2, \dots, c_r)$ along a minimum-weight directed Hamiltonian tour of weight $\WTSP(\Score)$. By Assumption~(A2) (finite MGF in a neighborhood of $0$), Bernstein's inequality yields constants $c_1', c_2' > 0$ such that for any $a \in S$, $b \in S \setminus \{a\}$, $n \ge 1$, and $y \le c_1' n$, $\Prb_i[\max_{1 \le s \le n} |W_{b|a}(s)| \ge y] \le 2 \exp(-c_2' y^2 / n)$. Fix $C > 0$ sufficiently large ($c_2' C^2 / (64 r^2) \ge 12$) and a base scale $u_* = O(1)$ sufficiently large, and define the safety margin $\gamma(u) := C \sqrt{u \ln u}$ for $u \ge u_*$.
+Write $N_a(t)$ for the pull count of action $a$. Until the first test
+ends, the centered coordinate and likelihood processes under $H_i$ are
+\begin{align*}
+  U_a(t)&=\theta_a(t)-x_a^*L_{\mathrm{thr}}+N_a(t),\\
+  V_j(t)&=S_{ij}(t)-\sum_{a\in S}N_a(t)\DKL(P_i^a\|P_j^a).
+\end{align*}
+They have conditionally centered increments. The moment assumption and
+finiteness of the action and coordinate sets give constants $b,K>0$
+such that each increment $X$ satisfies
+$\E_i[e^{tX}\mid\calF_{n-1}]\le e^{K t^2}$ for $|t|\le b$,
+where $n$ is the step of the increment. This also applies to the fixed
+linear combinations defining $U_a$, by H\"older's inequality and a
+Taylor bound near zero. The exponential supermartingale inequality
+with either sign gives, for $y>0$ and any cap $N$,
+\[
+ \Prb_i\big[\max_{0\le n\le N}|W(n)|>y\big]
+ \le 2\exp(-t y+Kt^2N),\qquad 0<t\le b ,
+\]
+for each such centered process $W$. Indeed, at a positive crossing
+the exponential supermartingale is at least $\exp(t y-Kt^2N)$,
+and the expected value at the bounded crossing time is at most one.
+Apply the same argument to $-W$. We may extend the first test
+through $T_{\max}$ with any action in $S$ after it ends.
+For fixed sufficiently small $\varepsilon>0$, take $y=\varepsilon L$
+and choose $t>0$ small and fixed. The event $\calG_L$ that all $U_a,V_j$
+stay within $\varepsilon L$ through $T_{\max}$ has complement probability
+$O(e^{-cL})$ for some $c>0$.
 
-Starting from the post-probe state $\theta$ (with $\theta_a = x_a^* L_{\mathrm{thr}} - O(\ln L) = \Theta(L)$ for all $a \in S$), cycle round-robin through $c_1 \to c_2 \to \dots \to c_r \to c_1 \to \dots$ as follows. In epoch $m$ (active action $c_{m \bmod r}$, written $c_m$):
-\begin{itemize}
-  \item Compute $M_m := \max_{b \in \Score \setminus \{c_m\}} \max(\theta_b(\tau_{m-1}), u_*)$, the largest remaining coordinate among the other $r - 1$ core actions.
-  \item Run action $c_m$ until the first time $\theta_{c_m}(t) \le \gamma(M_m)$, or until an \emph{emergency abort} triggers (some inactive core coordinate $\theta_b$ drops below $0$ or exceeds $2 M_m$, or the epoch duration exceeds $4 \theta_{c_m}(\tau_{m-1}) + u_*$).
-  \item Terminate Phase~A once $\max_{a \in \Score} \theta_a \le u_*$ (normal exit) or upon an emergency abort, proceeding immediately to Phase~B in either case.
-\end{itemize}
-We track the coordinate scales along the normal (non-aborted) trajectory. At the start of epoch $m$, suppose the $r - 1$ most recently set coordinates $(c_{m-1}, \dots, c_{m-(r-1)})$ have scales bounded by $u_{m-1}, \dots, u_{m-(r-1)}$ and the active coordinate $c_m$ has scale $u_{m-r}$ (with $u_0 = u_{-1} = \dots = u_{-(r-1)} = c_{\mathrm{init}} L$). Each inactive coordinate $b = c_{m'}$ ($m' \in \{m-(r-1), \dots, m-1\}$) was set at epoch $m'$ using $M_{m'} \ge \theta_{c_m}(\tau_{m'-1})$, so during epoch $m$ the active duration satisfies $n_m \le 2\theta_{c_m}(\tau_{m-1}) \le 4 M_{m'}$ (except with probability $\le u_{m-r}^{-12}$). Over $n_m \le 4 M_{m'}$ steps, $\theta_b$ fluctuates by at most $\frac{1}{4r}\gamma(M_{m'})$ with probability $\ge 1 - 2 M_{m'}^{-12}$; summing across the $r - 1$ epochs during which $b$ is inactive keeps $\theta_b \in [\frac{1}{4}\gamma(M_{m'}), \frac{5}{4}\gamma(M_{m'})] \subset (0, 2 M_m)$ with probability $\ge 1 - O(u_{m-r}^{-12})$. At the end of epoch $m$, $\theta_{c_m}$ lands in $[\frac{1}{2}\gamma(M_m), \gamma(M_m)]$ (except with single-step overshoot probability $e^{-\Omega(\sqrt{M_m \ln M_m})}$), where $M_m \le 2 \max(u_{m-1}, \dots, u_{m-(r-1)}) = 2 u_{m-(r-1)}$. Hence the sequence of scales obeys the $(r-1)$-step delay recursion
+\emph{Phase A (deterministic stages on the core).}
+Skip this phase if the core is empty. Otherwise write $r=|\Score|\ge 2$
+and choose a minimum-weight directed Hamiltonian tour of the core.
+Set $u_0=K_0 L$ with $K_0>\max_{a\in S} x_a^*$ fixed.
+Choose a fixed $\lambda>0$ small enough that the post-probe core
+coordinates all belong to $[\lambda u_0,u_0]$ on $\calG_L$, for small
+$\varepsilon$ and large $L$. This follows from the formula for $U_a$
+and the $O(\ln L)$ probe counts. Check this entry condition explicitly.
+If it fails, go to the fallback.
+
+Define
+\[
+ g(u)=C\sqrt{u\ln u},\qquad u_{q+1}=2g(u_q).
+\]
+Use only stages with $u_q\ge u_*$ for a sufficiently large fixed cutoff
+$u_*$. Choose $C$ large enough for the conditional probability bound
+below, and then choose $u_*$ so that $g(u)\ge4$, $g(u)\le u/16$, and
+$u_{q+1}\le u_q/2$ above the cutoff. For the initial stage also take $L$
+large enough that $g(u_0)\le\lambda u_0/4$. The intended entry interval
+after the first stage is $[u_q/4,u_q]$.
+
+At scale $u$, visit each of the $r$ core actions once in tour order.
+In its epoch hold action $a$ until its own coordinate first reaches
+$\theta_a\le g(u)$. Use the local cap $n_u=\lceil2u\rceil$ and put
+$d_u=g(u)/(16r)$. Abort this stage at the first sample for which some
+centered core increment sum since this epoch's entry exceeds $d_u$ in
+absolute value. For the active coordinate subtract its drift $-1$ per
+sample when computing that sum. Abort also if the crossing has not
+occurred by the local cap. The global cap remains in force.
+
+Condition on reaching an epoch. To bound its failure probability, use
+the observation sequence for its fixed action up to $n_u$ draws,
+extending the unused part after exit by fresh draws. Call the event
+that every centered core sum in this comparison stays within $d_u$
+through $n_u$ the good event of that epoch. The preceding maximal
+bound with $t=d_u/(2Kn_u)$, which lies below $b$ for large $u_*$,
+and a union bound over the core coordinates bound the conditional
+probability of its complement by $O(u^{-12})$ after choosing $C$
+large enough.
+
+Here are the pathwise estimates on the good events of a stage. Before
+its turn, a coordinate changes by at most $(r-1)d_u$ in absolute value.
+If $l$ is the stage's lower entry bound, then $g(u)\le l/4$ and hence the
+active coordinate starts strictly above $g(u)$. By $n_u$ samples it
+would be at most $u+(r-1)d_u-n_u+d_u <g(u)$, so it crosses in a positive
+number of samples. Immediately before the crossing it exceeds $g(u)$,
+and its decrement at the crossing is at most $1+2d_u$. The landing
+value is therefore strictly above $g(u)-1-2d_u$ and at most $g(u)$. Its subsequent inactive
+excursions total at most $(r-1)d_u$. Since $g(u)\ge4$ and $r\ge2$, all
+core coordinates at stage exit belong to $[g(u)/2,2g(u)]$. This is
+the next stage's entry interval. These estimates also show that
+the conditional stage abort probability is $O(u^{-12})$ unless the
+global cap intervenes.
+
+Start each new stage on the last action of the preceding stage and
+then follow the same tour. The common action across the stage boundary
+requires no switch. Each complete stage thus contributes $r-1$ tour
+transitions and an interrupted stage only a prefix of those
+transitions. To bound the number of stages, write $y=\ln u$ and
+$y'=y/2+(\ln y)/2+\ln(2C)$. For large fixed $u_*$, $y'\ge y/2$, and
+$z(y)=y-\ln y-2\ln(4C)$ is positive and increasing above $\ln u_*$.
+Using $\ln y'\ge\ln y-\ln 2$ gives $z(y')\le z(y)/2$. Every stage
+above the cutoff therefore halves this positive quantity at least,
+and there are at most $\log_2\ln L+O(1)$ stages. The directed tour
+cost over Phase A is bounded by
 \begin{equation}\label{eq:delay_rec}
-  u_m \;\le\; 2 C \sqrt{u_{m-(r-1)} \ln u_{m-(r-1)}} \qquad (m \ge 1),
+ \frac{r-1}{r}\frac{\WTSP(\Score)}{\ln 2}\ln\ln L+O(1).
 \end{equation}
-with $u_0 = \dots = u_{-(r-2)} = c_{\mathrm{init}} L$. Taking $y_m := \ln u_m$ gives $y_m \le \frac{1}{2} y_{m-(r-1)} + \frac{1}{2}\ln y_{m-(r-1)} + \ln(2C)$ along each of the $r - 1$ residue classes modulo $r - 1$. As each step by $r - 1$ halves $y_m$ up to $O(\ln y_m)$ (whose geometric error series $\sum_j j 2^{-j}$ converges), $y_m$ reaches $\le \ln u_*$ after at most
-\begin{equation*}
-  K_{\mathrm{ub}} \;\le\; (r - 1)\,\log_2 \ln L + O(1)
-\end{equation*}
-epochs. Because the epochs traverse the Hamiltonian tour of $\Score$ cyclically, each full cycle of $r$ epochs costs $\WTSP(\Score)$, so $K_{\mathrm{ub}}$ epochs incur switching cost at most
-\begin{equation*}
-  \frac{K_{\mathrm{ub}}}{r}\,\WTSP(\Score) + O(1) \;\le\; \frac{r - 1}{r}\,\frac{\WTSP(\Score)}{\ln 2}\,\ln\ln L + O(1).
-\end{equation*}
 
-\emph{Phase B (Core round-robin cleanup, topological cleanup of $S \setminus \Score$, and stopping):} Order $S \setminus \Score = (v_1, \dots, v_{k-r})$ in \emph{topological order} (reverse peeling order) of the DAG $G_i[S \setminus \Score]$, so that no $v_q$ has an outgoing edge to any earlier $v_p$ ($p < q$) or to any vertex in $\Score$ (equivalently, $\Delta\theta_a \equiv 0$ a.s.\ for all $a \in \Score \cup \{v_1, \dots, v_{q-1}\}$ while running $v_q$).
-\begin{itemize}
-  \item \emph{Core cleanup:} If $\Score \neq \emptyset$, cycle round-robin through $(c_1, \dots, c_r)$ taking \emph{one sample per action per cycle} until $\max_{a \in \Score} \theta_a \le 0$. Because every full cycle of $r$ steps exerts mean drift $-1$ on \emph{every} core coordinate simultaneously (with finite MGF), the hitting time of $(-\infty, 0]^r$, the switching cost, and the terminal core overshoot $\sum_{a \in \Score} (-\theta_a)_+$ all have conditional expectation $O(\max_{a \in \Score} |\theta_a(\tau_{\mathrm{A}})| + 1)$ given the Phase~A exit state $\theta(\tau_{\mathrm{A}})$. On a normal exit ($\max_{a \in \Score} \theta_a \le u_*$), this adds $O(u_*) = O(1)$ expected switching and overshoot cost; on an emergency abort at epoch $m$, Cauchy--Schwarz yields $\E_i[\mathbf{1}\{\text{abort at } m\}(\max_{a \in \Score} |\theta_a(\tau_{\mathrm{A}})| + 1)] \le O(u_{m-r}^{-6} \cdot u_{m-r}) = O(u_{m-r}^{-5})$, which sums across $m = 1, \dots, K_{\mathrm{ub}}$ to $O(u_*^{-5}) = O(1)$.
-  \item \emph{Non-core topological cleanup:} Next, for $q = 1, \dots, k - r$, switch to $v_q$ and run $v_q$ until $\theta_{v_q} \le 0$. Because $v_q$ injects \emph{zero} drift and \emph{zero} noise into every previously cleared coordinate in $\Score \cup \{v_1, \dots, v_{q-1}\}$, all previously cleared coordinates remain $\le 0$ identically. By renewal theory (and $e^{-\Omega(L)}$ probability that $\theta_{v_q}$ is already negative upon entry), each $v_q$ terminates in at most one switch with $O(1)$ expected overshoot.
-\end{itemize}
-At the end of Phase~B, $\theta_a(\tau) \le 0$ for \emph{every} $a \in S$; since every entry of $D_{S,J}$ is nonnegative, $r_J(\tau) = D_{S,J}^\top \theta(\tau) \le 0$, i.e., $S_{ij}(\tau) \ge L_{\mathrm{thr}}$ for all active competitors $j \in J$. Because the pull counts on $S$ concentrate within $o(L)$ of $x_S^* L_{\mathrm{thr}}$ with probability $1 - e^{-\Omega(L)}$ and all non-active competitors $j \notin J \cup \{i\}$ have strict primal slack $\sum_{a \in S} x_a^* \DKL(P_i^a \| P_j^a) \ge 1 + \eta_{\mathrm{slack}}$, Bernstein's inequality guarantees that $S_{ij}(\tau) \ge L_{\mathrm{thr}}$ already holds simultaneously for all $j \notin J \cup \{i\}$ with probability $1 - e^{-\Omega(L)}$ (if not, the block-Chernoff fallback costs $O(L)$ with probability $e^{-\Omega(L)}$, contributing $o(1)$). Finally, by the exact martingale identity~\eqref{eq:mart_exact}, since $\E_i[N_{\notin S}(\tau)] = O(L^{-3} \cdot L) = o(1)$ and $\E_i[S_{ij}(\tau) - L] = \ln M + \E_i[-r_j(\tau)] = O(1)$ for all $j \in J$, the total expected excess cost satisfies~\eqref{eq:part2_ub} when $\Score \neq \emptyset$, and equals $O(1)$ when $\Score = \emptyset$ (Part~(1)).
+Fix a small $d>0$. Abort at scale $u>dL$ by switching directly to the
+fallback. The first stage is the only possible such stage for large
+$L$, since $u_1=O(\sqrt{L\ln L})$. Its conditional abort probability
+apart from the global cap is $O(L^{-12})$.
+After a later abort go to Phase B. The conditional second moment of
+$1+\max_{a\in\Score}|\theta_a|$ at any stage exit is $O(u^2)$,
+given its entry history. Indeed, the entry norm is at most $u$ and
+there are at most $r n_u=O(u)$ increments of uniformly bounded
+conditional second moment. Cauchy--Schwarz bounds the contribution
+from aborts at this scale to the expected exit norm by $O(u^{-5})$.
+The scales decrease by at least a factor of two before the cutoff, so
+these contributions sum to $O(1)$. At a normal Phase A exit the
+absolute core norm is bounded by $u_*$.
+
+\emph{Phase B (core cleanup, topological cleanup, and stopping).}
+For a nonempty core, cycle through its actions, taking one sample
+per action, until all its coordinates are nonpositive at a cycle
+boundary. Each complete cycle gives expected drift $-1$ in every
+core coordinate, and the centered cycle increments have finite MGFs.
+From a core entry vector $x$, the conditional probability that more
+than $n$ cycles are needed is at most $O(e^{-c'n})$ for
+$n\ge 2\max(1,\max_a x_a)$, by a union bound over the coordinates
+at cycle $n$. The conditional expected cycle count is thus
+$O(1+\max_a|x_a|)$. The expected terminal overshoot, summed across the
+core, has the same bound by summing the absolute increments up to that
+stop. The global cap can only shorten the incurred cleanup cost.
+The stage estimates consequently give $O(1)$ expected cleanup
+switching cost and $O(1)$ expected core overshoot on successful paths.
+
+Next visit the actions in $S\setminus\Score$ in topological order.
+Each is held until its own coordinate is nonpositive. Such an action
+has zero drift and zero variance in previously cleared coordinates
+by the peeling property and the order. Those coordinates therefore
+stay fixed almost surely. This uses at most one switch per action.
+
+For completeness, the expected overshoot in a non-core epoch with
+positive entry is bounded uniformly in the entry value. Let $S_n^0$
+be the cumulative negatives of the active coordinate increments.
+They are i.i.d.\ with mean one and a finite MGF near zero. The expected
+number of visits of $S_n^0$ to any interval of length one is bounded
+uniformly, since after the first visit the probability of another visit
+$n$ steps later is at most $\Prb_i(S_n^0\le 1)$, summable by a Chernoff
+bound. For entry $x>0$, put $\eta=\inf\{n:S_n^0\ge x\}$ and
+$h(z)=\E_i[(S_1^0-z)_+]$. Conditioning at step $n<\eta$ and summing
+over the unique crossing gives
+$\E_i[S_\eta^0-x]=\sum_{n\ge0}\E_i[\mathbf{1}\{\eta>n\}h(x-S_n^0)]$.
+Partitioning $x-S_n^0$ into unit intervals bounds the sum by a constant
+times $\sum_{j\ge0}h(j)$, finite by the second moment.
+
+\emph{The global cap and the terminal check.}
+On $\calG_L$ a non-core coordinate before its own cleanup is positive,
+since its own count then consists only of the probe samples.
+Every nonprobe sample outside core cleanup is taken with its own
+coordinate positive. At the last such sample of action $a$ the
+pre-sample expression for $U_a$ consequently bounds its count,
+including that sample, by $x_a^*L_{\mathrm{thr}}+\varepsilon L+1$.
+The bound also covers an action that had only probe samples.
+
+On a normal Phase A exit the core starts cleanup in a fixed bounded
+region. If it aborted at $u\le dL$, the maximum positive core coordinate
+at exit is at most $dL+2\varepsilon L$ on $\calG_L$. This follows
+from its upper bound $u$ at stage entry, the nonpositive coordinate
+drifts and the change in $U_a$. During the ensuing core cleanup every
+full cycle subtracts one from the drift of every core coordinate,
+and $U_a$ changes by at most $2\varepsilon L$ on $\calG_L$.
+Through the first possible cap hit, the number of core cleanup cycles taken,
+including a partially completed one, is thus at most
+$(d+4\varepsilon)L+O(1)$. The total count at any such time is bounded by
+\[
+ L_{\mathrm{thr}}\sum_{a\in S}x_a^*
+     +[k\varepsilon+r(d+4\varepsilon)]L+O(1).
+\]
+Choose $d,\varepsilon$ so that the bracket is less than
+$\frac12\sum_{a\in S}x_a^*$, with $r=0$ in the acyclic case.
+This bound rules out reaching $T_{\max}$ on $\calG_L$.
+
+After Phase B the vector $\theta$ is nonpositive. Multiplication by the
+nonnegative $D_{S,J}^{\top}$ verifies the active LLR thresholds.
+On $\calG_L$, the same terminal condition gives
+$N_a\ge x_a^*L_{\mathrm{thr}}-\varepsilon L$ for all $a\in S$.
+The strict primal slack and $V_j\ge-\varepsilon L$ verify the inactive
+thresholds as well for small enough $\varepsilon$.
+If any threshold fails, go to the fallback. These bounds, the initial
+probe bound and the first-stage abort bound give probability $O(L^{-4})$
+of entering the fallback under $H_i$.
+
+If a non-core epoch starts at a negative coordinate, it requires no
+samples. The expected absolute contribution of such negative entries
+on successful paths is $o(1)$ on account of $\calG_L$ and the cap.
+Indeed the squared norm at any capped time has expectation $O(L^2)$ by
+the uniform second-moment bound on increments, and $\Prb_i(\calG_L^c)$
+is exponentially small. With the positive-entry overshoot bound this
+gives $O(1)$ expected terminal overshoot across all coordinates on
+successful paths.
+
+\emph{Fresh fallback and total cost.}
+For the fallback, probe every action on fresh observations for
+$\lceil B'\ln(L+e)\rceil$ samples, with $B'$ sufficiently large.
+Select a hypothesis with positive LLRs against all rivals, using a
+fixed choice if there is no such hypothesis.
+As above, the selected hypothesis differs from the true one with
+probability $O(L^{-4})$. For the selected hypothesis $H_j$ choose an
+optimal vector in~\eqref{eq:chernoff_lp}, and take a fresh deterministic
+block for each positive component $x_a$, of length
+$\lceil x_a(L_{\mathrm{thr}}+L^{3/4})\rceil$. Declare $H_j$ if these blocks
+alone pass all the thresholds $\ln(4M/\alpha)$.
+When the selection is correct, their mean LLR margin is of order
+$L^{3/4}$, and the probability of any threshold failure is
+$O(e^{-c''\sqrt{L}})$. The sampling cost in that case is
+$L/D_s^*(j)+O(L^{3/4})$ and there are only finitely many switches.
+If the thresholds fail, restart with fresh complete cycles of all
+actions until a hypothesis meets all its thresholds $\ln(4M/\alpha)$
+at a cycle boundary. Under each true hypothesis every LLR against a
+rival has positive mean per cycle. The probability of needing more
+than $n$ cycles decays exponentially in $n$ for $n$ above a sufficiently
+large constant times $L$. This gives conditional expected restart cost
+$O(L)$ uniformly in the previous history. Each of the two fallback
+decision rules uses at most $\alpha/4$ of the error budget by change of
+measure, so the combined test is $\alpha$-reliable.
+
+The finite first-test prefix uses only $S$. The stopped cost identity
+\eqref{eq:mart_exact} applies to its sampling cost. On success the
+active LLR surplus has bounded first moment by the terminal overshoot
+bounds. On fallback paths the expected absolute contribution of the
+prefix LLR shortfalls is $O(L)\sqrt{O(L^{-4})}=o(1)$ by the cap and
+Cauchy--Schwarz. Thus the expected sampling cost of the prefix under
+$H_i$ is $L/D_s^*(i)+O(1)$, and its conditional fallback cost contributes
+$o(1)$ in expectation. The probe and Phase B add $O(1)$ expected
+switching cost to~\eqref{eq:delay_rec}, which proves the cyclic upper
+bound. In the acyclic case the same proof skips Phase A. The lower
+bound $\Delta_i(\alpha)\ge -O(1)$ follows from Lemma~\ref{lem:deficit}.
+Under a rival the probe enters the capped first test only with
+probability $O(L^{-4})$. Thus the fallback's first-order cost applies
+under every rival, with an $o(L)$ contribution from the probe and any
+wrongly entered first test.
 \end{IEEEproof}
 
 \begin{remark}[Finite-Moment Robustness and Rank-$1$ Noise, not formally verified]
@@ -626,9 +851,10 @@ in Lean~4, including the global tree optimum, the dwell-time duality and
 the Gaussian and exponential marginal KL formulas. For Lemma~\ref{lem:deficit},
 the causal likelihood factorization, the stopped likelihood and reward
 identities, and the per-competitor expected shortfall bound were also
-verified. The weighted conclusion of Lemma~\ref{lem:deficit},
-Lemma~\ref{lem:one_epoch}, and the three asymptotic theorems await formal
-verification.
+verified. For the cyclic achievability proof, Lean also checks the
+deterministic Phase~A crossing and landing estimates and the logarithmic
+scale inequality. The full deficit and one-epoch lemmas and the three
+asymptotic theorems await formal verification.
 \end{remark}
 
 \section{Numerical Verification and Structural Illustrations}\label{sec:numerics}

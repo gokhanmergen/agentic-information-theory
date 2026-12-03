@@ -6,7 +6,7 @@ category: statistical-info-theory
 review_rounds: 2
 last_reviewed: 2026-12-03
 verdict_summary: "The full tree-pruning and attainment lemma and the Gaussian–exponential example are formalized. The asymptotic theorems and two probability lemmas continue to require proof work."
-next_steps: "Formalize the weighted deficit and one-epoch bounds, repair Phase A, and then formalize both switching asymptotics."
+next_steps: "Complete the weighted deficit and one-epoch bounds, the probabilistic estimates for the repaired Phase A policy, and both switching asymptotics."
 tags: [active-hypothesis-testing, sequential-detection, chernoff-bound, switching-costs, impulse-control, second-order-asymptotics]
 ---
 
@@ -23,7 +23,7 @@ tags: [active-hypothesis-testing, sequential-detection, chernoff-bound, switchin
 ## Current formal coverage (2026-12-03)
 
 Lean declarations are under `InfoTheory.PaperProofs.ActiveTestingSwitchingDuality`.
-The axiom guard checks 37 distinct names.
+The axiom guard checks 40 distinct names.
 
 | Stated result | Lean theorem or certificate | Verdict |
 |---|---|---|
@@ -63,6 +63,60 @@ maximal-inequality and time-window steps of Lemma 3.
 `InfoTheory.PaperProofs`. Each of the 37 distinct axiom prints used only
 standard Lean axioms. The exponential-constant certificate, 169-file
 statement lock, and temporary site build passed.
+
+### Round 4 Phase A proof repair
+
+The cyclic achievability proof now uses deterministic scales
+`u' = 2 C √(u ln u)`. A stage starts with a positive lower
+entry bound. The initial bound follows from the probe counts and the
+global concentration event. In a later stage the lower entry bound is
+`u/4`. At each reached epoch the good event bounds all centered
+coordinate sums through the deterministic local cap. It gives a
+positive-duration crossing and controls the landing and the remaining
+inactive fluctuations. The next stage starts on the previous stage's
+last action, giving `r−1` new tour transitions per complete stage.
+The corrected logarithmic potential bounds the number of stages.
+
+At a stage abort the capped second moment and conditional abort rate
+give a summable expected exit norm. Early aborts go to a fresh fallback
+and have polynomially small probability. On the fixed linear
+concentration event, positive-coordinate pulls and late-abort cleanup
+leave slack under the global cap. Terminal counts then give the
+inactive LLR thresholds by strict primal slack. The proof bounds
+non-core overshoots by the uniform expected visit count to a unit
+interval of a drift-one walk. Its fresh fallback uses a deterministic
+Chernoff allocation after a probe and a cyclic restart, with separate
+likelihood thresholds for the two error budgets. This replaces the
+Phase A argument flagged in round 3.
+
+The verified deterministic components are `phaseA_epoch_landing`,
+`phaseA_stage_landing`, and `phaseA_log_scale_contract`. The first
+proves `0<t` and the landing inequality in terms of the centered
+walk's bound `d`. The stage theorem uses a permutation of `Fin r`,
+`2u≤N`, the entry interval, and the actual first-crossing or cap
+rule. Its good event is exactly the pathwise hypothesis that all
+centered coordinate walks stay within `g/(16r)` through the cap.
+It gives a positive crossing time for each epoch and the final
+interval `[g/2,2g]`. The scale theorem proves the displayed
+logarithmic contraction from `y'≥y/2`.
+
+The remaining Lean dependencies are the conditional maximal
+exponential bound and its stage union, the cleanup and fallback
+estimates and reliability, and the policy-to-asymptotic integration.
+The weighted deficit identity and the one-epoch bound remain open
+as full Lean statements. The rate and switching coefficient in the
+manuscript's theorem statements are unchanged.
+
+**Verification.** The scoped Lake build passed with 7,803 jobs.
+`lake env leanchecker` exited zero for both
+`InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.PhaseA`
+and `InfoTheory.PaperProofs.ActiveTestingSwitchingDuality`. All 40
+distinct axiom prints used only standard Lean axioms. The three
+new signatures were elaborated. The exact rational certificate,
+169-file statement lock, and temporary site build passed. Tectonic
+reported zero errors, undefined references or citations, and
+overfull boxes. All seven result environments are byte-for-byte
+identical to the preceding version.
 
 ## Round-by-Round Review Log
 
@@ -396,7 +450,7 @@ and [Shevtsova author preprint, v1](https://arxiv.org/pdf/1111.6554v1) as round 
    observation coupling, graph peeling, directed cycle-cost decomposition,
    and the upper and lower scale recurrences and probability limits.
 
-**Phase A proof gap.** The stated landing interval does not follow from
+**Phase A proof gap in round 3, superseded by the round 4 proof.** The stated landing interval does not follow from
 the stopping rule. At epoch entry with other coordinates positive and
 maximum `M > u_*`, an active coordinate already equal to
 `γ(M)/4` satisfies the normal stopping inequality at time zero. It stays
