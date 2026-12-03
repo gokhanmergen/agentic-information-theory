@@ -88,7 +88,9 @@ def divide_power(box, x, degree):
     return (box[0]*factor//denominator,-((-box[1]*factor)//denominator))
 
 
-def verify_capacity_ratio(q, information_limit):
+def verify_capacity_ratio(q, information_limit, retention=(0, SCALE)):
+    retention_lo, retention_hi = retention
+    assert 0 <= retention_lo < retention_hi <= SCALE
     a=q-1
 
     @lru_cache(maxsize=300000)
@@ -116,7 +118,7 @@ def verify_capacity_ratio(q, information_limit):
         value=divide_power(cap,mid,2)[0]
         return value + min(mul((lo-mid,hi-mid),derivative)[0],0)
 
-    pending=[(0,SCALE,0,SCALE,0)]
+    pending=[(retention_lo,retention_hi,0,SCALE,0)]
     success=[]
     checked=0
     while pending:

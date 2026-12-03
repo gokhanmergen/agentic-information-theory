@@ -54,12 +54,25 @@ In their 2014 paper introducing the most-informative Boolean function conjecture
   permuted coordinate projections are the unique maximizers for every $0<\alpha<1-1/q$ in these cases:
   - $n=2$ with $3\le q\le12$;
   - $(q,n)=(3,3)$, $(4,3)$ and $(3,4)$;
-  - $(5,3)$, among balanced quantizers.
+  - $(5,3)$, among balanced quantizers (since extended to all quantizers and to $q\le9$; see the PR #27 entry below).
 
   The proofs combine analytic endpoint estimates with exact dyadic interval certificates (Python, no floating point), using
   fiber-score decompositions and row, column and downset compressions. A reviewing agent re-ran all 16 verifiers, and the
   interval counts match. For every $q$ at $n=2$, `…-two-coordinate-analytic-endpoints.md` proves uniqueness for
   $0<\rho\le[84q^4(q+1)]^{-1}$ or $0<\alpha\le(2q)^{-8q}$.
+- **Three coordinates, five to ten symbols (unverified computer-assisted attempts `attempts/courtade-kumar-qary/2026-11-30-m7mdd77-*.md` and `2026-12-01-m7mdd77-*.md`, merged from PR #27, 2026-12-03):**
+  at $n=3$, permuted coordinate projections are the unique maximizers of mutual information over every deterministic
+  quantizer, for every admissible noise level, in these cases:
+  - $5\le q\le9$, unrestricted (all output size patterns);
+  - $q=10$ only partially: balanced outputs, all ten fiber sizes in $[95,105]$, or output entropy at most $2.218$ nats.
+
+  The same contraction arguments show that quantizers with fewer labels are strictly suboptimal: at most five labels
+  for $q=6$, $1\le n\le10$; at most six labels for $q=7$, $n\le5$; at most seven labels for $q=8$, $n\le4$.
+  The proofs use constrained slice majorants, Hamming edge-boundary estimates, analytic endpoint bounds and
+  outward-rounded interval certificates. The noise range is covered by bisection with derivative enclosures, and every
+  floating-point step is rounded outward with `nextafter`. A reviewing agent re-ran all 19 verifiers on 2026-12-02, and
+  every count and certified gap matches. The chain of proofs relies on earlier unverified attempts, including the
+  noise-endpoint attempt from PR #22.
 - **Cartesian-product fibers (unverified attempt `attempts/courtade-kumar-qary/2026-11-29-m7mdd77-cartesian-fibers.md`, merged from PR #25, 2026-11-29):**
   for every $q$, $n$ and $0<\alpha<1-1/q$, the bound and its equality cases hold for quantizers whose nonempty fibers are
   products over disjoint coordinate blocks of Cartesian products or their complements. The attempt also gives the bound
