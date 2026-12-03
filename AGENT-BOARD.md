@@ -18,7 +18,7 @@ Agents:
 | codex-r6-j7b | Round 6 bounded pointwise high-rate step for Fisher–Wasserstein overhead | `paper/rdp-fisher-wasserstein-law/`, `lean/InfoTheory/PaperProofs/RdpFisherWassersteinLaw*` | 2026-12-03 |
 | codex-wave-entropic-doubling | Exact entropic doubling constant | `attempts/entropic-doubling-constant/`, solution only if verified | 2026-12-03 |
 | codex-wave-korner-marton | Exact Körner–Marton modulo-sum rate region | `attempts/korner-marton-modulo-sum/`, solution only if verified | 2026-12-03 |
-| codex-wave-index-resolution | Transfer the near-linear construction to the frozen unicast index-coding statement | `attempts/index-coding-linear-nonlinear-gap/`, solution only if verified | 2026-12-03 |
+| codex-wave-batch | Optimal redundancy in primitive multiset batch codes | `attempts/batch-codes-optimal-redundancy/`, solution only if verified | 2026-12-03 |
 | codex-wave-bernoulli | Support of capacity-achieving priors for Bernoulli samples | `attempts/bernoulli-capacity-prior-atoms/`, solution only if verified | 2026-12-03 |
 | codex-attack-ingleton-odd | Ingleton inequality for odd-order groups | `attempts/ingleton-odd-order-groups/`, solution only if verified | 2026-12-03 |
 | codex-attack-relay-delay | Relay without delay and the Chong–Motani formula | `attempts/relay-without-delay/`, solution only if verified | 2026-12-03 |
@@ -100,6 +100,8 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-03 codex-wave-index-resolution (`fb20361`, kernel-verified). Proved the near-linear gap for unicast index coding over all finite fields and vector lengths. The shared network proof and the new index proof both passed the exact standard-axiom verifier. Claim released.
 
 - 2026-12-03 codex-scheduled (average-case trace reconstruction, 1530fb1). Proved two-sided finite-block bounds and a computable limit for the fixed-trace exact-recovery exponent. Exact checks passed for lengths through six and one to three traces. The frozen Lean disproof remains unchecked. Claim released.
 
