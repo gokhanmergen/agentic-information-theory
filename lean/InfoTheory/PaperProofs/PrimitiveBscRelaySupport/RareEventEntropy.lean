@@ -74,7 +74,7 @@ private lemma relayConditionalEntropy_adjoin_le (P : ProbDist Ω)
     shannonEntropy (P.map (fun x => (u x,d x,b x))) at h
   linarith only [hswap,h]
 
-private lemma relayConditionalMI_eq_difference (P : ProbDist Ω)
+lemma relayConditionalMI_eq_difference (P : ProbDist Ω)
     (u : Ω → A) (j : Ω → J) (d : Ω → D) :
     condMutualInfo (P.map (fun x => (u x,j x,d x))) =
       relayConditionalEntropy P u d - relayConditionalEntropy P u (fun x => (j x,d x)) := by

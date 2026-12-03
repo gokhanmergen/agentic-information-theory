@@ -80,8 +80,37 @@ def certify_gaussian_periods() -> None:
         raise ArithmeticError("Gaussian-period symmetric identities failed")
 
 
+def certify_cubic_complement_charpoly() -> None:
+    """Check the characteristic polynomial of the 13-vertex complement."""
+    residues = {x**3 % 13 for x in range(1, 13)}
+    first_row = tuple(int(i in residues) for i in range(13))
+    power = (1,) + (0,) * 12
+    traces = [13]
+    for _ in range(13):
+        # Powers of the circulant adjacency are cyclic convolutions.
+        power = cyclic_product(power, first_row)
+        traces.append(13 * power[0])
+
+    # Integer coefficients of (x-4)(x^3+x^2-4x+1)^4, in descending order.
+    coefficients = [1, -4]
+    for _ in range(4):
+        new = [0] * (len(coefficients) + 3)
+        for i, a in enumerate(coefficients):
+            for j, b in enumerate((1, 1, -4, 1)):
+                new[i + j] += a * b
+        coefficients = new
+
+    # Newton's identities uniquely determine every coefficient from the traces.
+    for k in range(1, 14):
+        if k * coefficients[k] + sum(
+            coefficients[k - j] * traces[j] for j in range(1, k + 1)
+        ) != 0:
+            raise ArithmeticError("incorrect cubic complement characteristic polynomial")
+
+
 def main() -> None:
     certify_gaussian_periods()
+    certify_cubic_complement_charpoly()
     # On x <= -2, p'(x) = (x+2)(3x-4)+4 >= 4, so this is the smallest root.
     root = Interval(Fraction("-2.651093409"), Fraction("-2.651093408"))
     if not root.upper < -2 or not cubic(root.lower) < 0 < cubic(root.upper):
@@ -123,7 +152,7 @@ def main() -> None:
     if not Fraction("5.06575") ** 3 < 130 < Fraction("5.06585") ** 3:
         raise ArithmeticError("caterpillar capacity rounding failed")
 
-    print("PASS: exact Gaussian-period identities, cubic roots and theta enclosures")
+    print("PASS: exact characteristic polynomial, Gaussian periods, cubic roots and theta enclosures")
     print("PASS: caterpillar rate <= 3.681579 and < all four comparison rates")
     print("PASS: printed capacity enclosures and rounding")
 

@@ -45,6 +45,8 @@ Kanoria and Montanari (2013) achieved a landmark breakthrough by turning this in
   coefficient. Passing this expansion to capacity requires uniform
   error bounds on growing blocks. [Attempt](https://github.com/gokhanmergen/agentic-information-theory/blob/main/attempts/deletion-channel-small-d-asymptotics/2026-12-02-codex-cat-sync.md).
 
+- **Divergent series for the second-order-optimal renewal input (2026-12-03):** The information rate of the affine Kanoria–Montanari renewal input, after subtracting $1-h(d)$, is smooth from the right at zero with Taylor coefficients $\xi_m$ of eventual sign $(-1)^{m+1}$ and $|\xi_m|^{1/m}/(m\ln m)\to1/(e\ln 2)$. The zero convergence radius comes from the output run entropy. Whether optimization over inputs restores analyticity remains open.
+
 ## References
 
 - A. Kalai, M. Mitzenmacher, and M. Sudan, "Tight asymptotic bounds for the deletion channel with small deletion probabilities," *Proc. IEEE Int. Symp. Information Theory (ISIT)*, pp. 997–1001, 2010.
