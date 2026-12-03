@@ -1,8 +1,10 @@
 ---
 id: dna-storage-unordered-channel
 title: Capacity of the Shuffled Noisy-Draws DNA Storage Channel with Deletion Noise
-summary: In DNA storage, data is written on many short strands that are read back in random order, here with random deletions inside each strand. Is capacity just the deletion channel's capacity minus the cost of lost ordering? Known for noiseless and bit-flip noise, open for deletions.
-status: attempted
+summary: An unrefereed mathematical proof gives the capacity when each binary strand is read once with independent deletions and the traces arrive in random order. The formula subtracts the indexing cost from the ordered deletion capacity and takes the positive part.
+status: partially-solved
+formal_status: claimed-resolved
+formal_status_note: "Mathematical proof of the one-read deletion formula for all beta > 1 and a strong converse. The frozen statement awaits Lean verification."
 category: network-coding
 posed_by: Ilan Shomorony and Reinhard Heckel; Nir Weinberger and Neri Merhav
 posed_year: 2021
@@ -24,7 +26,7 @@ $$C_{\mathrm{shuf\text{-}del}}(d, \beta) = C_{\mathrm{del}}(d) - \frac{1}{\beta}
 
 In DNA data storage, information is synthesized onto millions of short DNA molecules stored together in a pool, losing all spatial ordering, and read via random sampling (PCR amplification and shotgun sequencing) accompanied by substitution, insertion, and deletion errors. Heckel, Shomorony, Ramchandran, and Tse (2017) and Shomorony and Heckel (2021) introduced the **noisy shuffling** and **shuffling-sampling** channel models to capture the fundamental storage density limits of this architecture.
 
-For **noiseless** shuffling and for **memoryless substitution channels** (such as $\mathrm{BSC}(p)$ and general DMCs), Shomorony–Heckel (2021) and Weinberger–Merhav (2022) established exact capacity characterizations: in the noiseless case $C(\beta) = 1 - 1/\beta$ (where $1/\beta$ is the exact rate penalty of indexing unordered strands), and for $\mathrm{BSC}(p)$ at sufficiently large $\beta$, $C_{\mathrm{shuf\text{-}BSC}}(p, \beta) = 1 - h(p) - 1/\beta$. However, when the per-molecule channel has **synchronization noise** (deletions or insertions), the lack of a single-letter capacity formula and tight error-exponent bounds for $\mathrm{Del}_d$ leaves both the exact capacity and even the separation law $C_{\mathrm{shuf\text{-}del}}(d, \beta) = C_{\mathrm{del}}(d) - 1/\beta$ open.
+For **noiseless** shuffling and for **memoryless substitution channels** (such as $\mathrm{BSC}(p)$ and general DMCs), Shomorony–Heckel (2021) and Weinberger–Merhav (2022) established exact capacity characterizations in several regimes. In the noiseless one-read case, $C(\beta) = 1 - 1/\beta$ for $\beta>1$. With deletion noise, the ordered channel capacity itself has no known closed form. The question is whether its relationship to shuffled capacity can still be determined exactly.
 
 ## What is known
 
@@ -35,14 +37,14 @@ For **noiseless** shuffling and for **memoryless substitution channels** (such a
   - Shomorony and Heckel (2021) proved $C_{\mathrm{shuf\text{-}BSC}}(p, \beta) \le 1 - h(p) - 1/\beta$ and showed equality $C_{\mathrm{shuf\text{-}BSC}}(p, \beta) = 1 - h(p) - 1/\beta$ holds whenever $p < 1/4$ and $\beta > \frac{2}{-\log_2(1 - 2p(1-p))}$ (sufficiently large $\beta$), while also showing that for smaller $\beta$ / higher noise, index errors prevent naive index separation.
   - Weinberger and Merhav (2022) derived exact capacity characterizations and error-exponent bounds for the shuffled-sampling DNA storage channel over **arbitrary memoryless substitution DMCs** in the $L = \beta \log_2 M$ regime, using multi-draw mutual information and Poissonized coverage analysis.
   - **BSC case closed for all parameters (2026, unrefereed).** Liu and Raviv, "The Capacity of the Noisy Torn Paper Channel and the Noisy Shuffling Channel" (arXiv:2610.19300v1, 13 Oct 2026, Thm 2), prove the converse $\limsup \frac1n \sup I(X;Y) \le (1-h(p)-\alpha)^+$ for the noisy shuffling channel with $\mathrm{BSC}(p)$, $p\in(0,1/2)$, where $\alpha = \lim \log n/\ell$ ($=1/\beta$ in this file's normalization). Liu–Raviv say Shomorony–Heckel's index-based scheme achieves every rate below $1-h(p)-1/\beta$, and that the gap left by [Shomorony–Heckel] in part of the parameter range was on the converse side; that is the side their Theorem 2 supplies. Together these give capacity $(1-h(p)-1/\beta)^+$ for every $p$ and $\beta$. (So the general upper bound attributed to Shomorony–Heckel in the bullet above should be read as holding only in their parameter range; not re-checked against SH 2021.) Their discussion (Sec. V) lists insertions and deletions, where the noise also changes the fragment lengths, as an open extension. So the deletion question below is still open as of Oct 2026, and the BSC analogue of the frozen law holds at every $\beta$, not only for large $\beta$.
-- **Deletion / indel noise (open):**
+- **Deletion and insertion–deletion noise:**
   - Lenz, Siegel, Wachter-Zeh, and Yaakobi (2019, 2020) constructed explicit coding schemes and derived bounds for unordered sets of strings under substitutions and deletions.
-  - Exact capacity of the shuffled-noisy-draws channel with $\mathrm{Del}_d$ (or general insertion–deletion) noise remains **open**—both because $C_{\mathrm{del}}(d)$ itself is unknown and because proving the exact $1/\beta$ shuffling-penalty identity $C_{\mathrm{shuf\text{-}del}}(d, \beta) = C_{\mathrm{del}}(d) - 1/\beta$ for large $\beta$ requires controlling finite-blocklength error exponents of $\mathrm{Del}_d$ at logarithmic strand length $L = \beta \log_2 M$.
+  - **One read per strand with independent deletions (2026-12-03, unrefereed):** A mathematical proof gives $C_{\mathrm{shuf\text{-}del}}(d,\beta)=(C_{\mathrm{del}}(d)-1/\beta)^+$ for all $0<d<1$ and $\beta>1$. The proof also shows that success probability tends to zero at every rate strictly above this capacity. The converse uses uniform likelihood bounds for fixed input blocks before shuffling, while the achievability argument uses indexing and an outer code. General insertion–deletion noise and other coverage depths remain outside the result. [Attempt](https://github.com/gokhanmergen/agentic-information-theory/blob/main/attempts/dna-storage-unordered-channel/2026-12-03-codex-attack-unordered-deletion.md).
 
 ## Formal statement and certificate
 
-Adversarial audit (2026-11-27): the Lean `Statement` is faithful to the open question, though it
-covers the shuffling channel without sampling (each strand is read exactly once).
+Adversarial audit (2026-11-27): the Lean `Statement` covers the shuffling channel with exactly
+one independent trace of each input strand. The 2026-12-03 mathematical proof applies to this model.
 - The noiseless (`1 - 1/β`) and BSC (`1 - h(p) - 1/β`, large β) laws are proved results
   (Shomorony–Heckel 2021).
 - A search (2026-11-28) found no 2024–2026 result for deletion noise. The closest is Liu–Raviv
