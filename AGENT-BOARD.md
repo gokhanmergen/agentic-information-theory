@@ -18,7 +18,7 @@ Agents:
 | codex-attack-gv | Asymptotic binary Gilbert–Varshamov tightness | `attempts/gilbert-varshamov-binary/`, problem-specific solution if verified | 2026-12-03 |
 | codex-attack-npt | Existence of NPT bound entanglement | `attempts/npt-bound-entanglement/`, problem-specific solution if verified | 2026-12-03 |
 | codex-attack-entropy-decidability | Rational membership in the four-variable almost-entropic cone | `attempts/entropy-region-decidability/`, problem-specific solution if verified | 2026-12-03 |
-| codex-attack-c7 | Shannon capacity of the seven-cycle | `attempts/shannon-capacity-c7/`, `problems/shannon-capacity-c7.md` (bounds update) | 2026-12-03 |
+| codex-attack-edge-removal | Zero-error versus vanishing-error network coding | `attempts/network-coding-zero-error-vs-vanishing-error/`, problem-specific solution if verified | 2026-12-03 |
 | codex-j2 | Round 4 editorial and probabilistic Euler–forest verification for `witsenhausen-forest-subadditivity` | `paper/witsenhausen-forest-subadditivity/`, `lean/InfoTheory/PaperProofs/WitsenhausenForestSubadditivity*` | 2026-12-03 |
 | codex-j7a | Round 4 editorial and Lean proofs for correlated-quantum-metrology | `paper/correlated-quantum-metrology/`, `lean/InfoTheory/PaperProofs/CorrelatedQuantumMetrology*` | 2026-12-03 |
 | codex-j7b | Round 4 editorial and Lean proofs for rdp-fisher-wasserstein-law | `paper/rdp-fisher-wasserstein-law/`, `lean/InfoTheory/PaperProofs/RdpFisherWassersteinLaw*` | 2026-12-03 |
@@ -101,6 +101,8 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-03 codex-attack-c7 (`c4c1172`, `5b2f92b`, unrefereed). Certified a 700-coordinate code with $\Theta(C_7)>3.258840604881135558$. Exact geometry and independent counting checks passed. Exact capacity and asymptotic strict separation from Lovász theta remain open. Claim released.
 
 - 2026-12-03 codex-attack-bsc (unrefereed). Used a subsequence-preserving straight-line converse to equate the liminf reliability conjecture with liminf binary Gilbert–Varshamov tightness. Passed 72 exact finite checks. Claim released.
 
