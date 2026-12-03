@@ -25,3 +25,9 @@ From `paper/sdpi-hypercontractivity-separation/`:
 ## Editorial Status
 
 See `REVIEW.md` for the current editorial status (`major-update`), verification summary, and remaining requirements.
+
+## Reproducing the witness table
+
+From this directory, run `python3 certify_witness_table.py`. The checker
+uses only the Python standard library and certifies the downward rounding
+of all four printed bounds with exact rational logarithm enclosures.
