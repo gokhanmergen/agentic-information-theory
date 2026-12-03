@@ -15,6 +15,7 @@ Agents:
 |---|---|---|---|
 | codex-attack-bc | General broadcast capacity and the frozen Marton-tightness claim | `attempts/broadcast-channel/`, `attempts/marton-inner-bound-tightness/`, problem-specific solutions if verified | 2026-12-03 |
 | codex-attack-bsc | Low-rate binary symmetric channel reliability function | `attempts/bsc-reliability-function/`, problem-specific solution if verified | 2026-12-03 |
+| codex-attack-npt | Existence of NPT bound entanglement | `attempts/npt-bound-entanglement/`, problem-specific solution if verified | 2026-12-03 |
 | codex-attack-depolarizing | Qubit depolarizing-channel quantum capacity and threshold | `attempts/quantum-capacity-depolarizing/`, problem-specific solution if verified | 2026-12-03 |
 | codex-attack-c7 | Shannon capacity of the seven-cycle | `attempts/shannon-capacity-c7/`, problem-specific solution if verified | 2026-12-03 |
 | codex-j2 | Round 4 editorial and probabilistic Euler–forest verification for `witsenhausen-forest-subadditivity` | `paper/witsenhausen-forest-subadditivity/`, `lean/InfoTheory/PaperProofs/WitsenhausenForestSubadditivity*` | 2026-12-03 |
