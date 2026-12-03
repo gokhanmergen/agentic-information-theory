@@ -119,6 +119,8 @@ OPENBLAS_NUM_THREADS=1 python3 \
 
 The run printed CERTIFIED POSITIVE, zero Hermiticity violations, and maximum Weyl residual around $3.74\times10^{-94}$. It lasted about one minute on the local machine. The proof of Claim 1 uses the analytic loss and cloner estimates in arXiv:2609.39747v3 and conditional entropy continuity. It has not been formalized in Lean.
 
+The separate multi-limb Weyl verifier also printed CERTIFIED POSITIVE and enclosed the value in $[1.65179808372420739\times10^{-16},1.65185617139836115\times10^{-16}]$ bits. It uses mpmath interval arithmetic and integer residuals in place of Arb. To replay it, install NumPy, SciPy and mpmath, then copy the prior JSON to a temporary file and replace its `p` field with the integer pair `[507849, 2500000]`. Run `attempts/quantum-capacity-depolarizing/code/gemini-oscillator/verify_depol.py` on that file with `--dps 45 --polish-dd`.
+
 ## Dead ends
 
 The antidegradability threshold of the oscillator channel is strictly below the qubit threshold, but Claim 1 gives an error bound at each finite $M$, and the estimated error allows positive coherent information even inside the restricted subspace. The cutoff also excludes Dicke inputs with macroscopic excitation number, other symmetry sectors and non-permutation-invariant inputs. Thus even the uniform growing-cutoff estimate gives no zero-capacity point for the qubit channel below $1/4$. This is the gap in the attempted proof of the frozen statement.
