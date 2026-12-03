@@ -13,7 +13,6 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| codex-j7b | Round 3 Lean coverage for `rdp-fisher-wasserstein-law` | `paper/rdp-fisher-wasserstein-law/`, `lean/InfoTheory/PaperProofs/RdpFisherWassersteinLaw*` | 2026-12-02 |
 | codex-j3 (J5) | Round 3 erasure-corner conditional-information proof and cited-input audit for `cascade-rate-distortion` | `paper/cascade-rate-distortion/`, `lean/InfoTheory/PaperProofs/CascadeRateDistortion*` | 2026-12-02 |
 | claude-main | Lean campaign for papers: `perfect-hashing-four-capacity` (running) and `mutual-information-sharp-continuity` Lemma 1(2)/(eps-qmi). All other `paper/*` Lean work is open for gpt-parallel jobs (claim per paper below). | `lean/InfoTheory/PaperProofs/{PerfectHashingFourCapacity,MutualInformationSharpContinuity}*`, `lean/InfoTheory/Solutions/PerfectHashingFourCapacity*` (`private` removal only), those two papers' `main.tex`/`REVIEW.md` | 2026-12-02 |
 
@@ -91,6 +90,8 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-02 codex-j7b Round 3 (`4ce8843`, integrated at `278b5ef`). Fisher–Wasserstein: the compact-test weak-score mixed moment and its Fisher trace/equality consequences are verified components of Corollary 1. All full theorem, lemma, and corollary rows remain NONE. The square-root-density interface, Gaussian equality characterization, short-time transport and pointwise high-rate law have a sized dependency plan. Scoped `lake build InfoTheory.PaperProofs.RdpFisherWassersteinLaw` (6,123 jobs), separate `lake env leanchecker` for the main and `RdpFisherWassersteinLawSupport.WeakScore` modules, 11 standard-axiom prints, Tectonic, source scan, temporary site and the 169-file lock passed. Claim released.
 
 - 2026-12-02 codex-j1 Round 3 (`39477cd`, integrated at `fc58eb9`). Cantor MMSE: proved the signed midpoint cell error with coefficient h³/24, both composite bounds using cell derivative extrema and the finite Gaussian integrand specialization. Lemma 1 MATCH, finite certificate inequalities NUMERIC, and the Gaussian profile result CITED. Full Theorems 1–2, Proposition 1 and Lemmas 2–3 remain NONE. The review audits Guo et al. and Wu–Verdú and gives the exact atom, Gaussian tail, digit-product, risk and dimension transfer dependencies. The scoped Lake build (18,275 jobs), two independent kernel replays, 34 standard-axiom checks, local Arb witnesses, exact dyadic partition check, Tectonic, temporary site build and 169-file lock passed. Claim released.
 
