@@ -73,19 +73,23 @@ Take any trace-zero Hermitian $E$ on $A\otimes B$ with $\|E\|_2\le t\sqrt{D/(D-1
 $$
 r=\frac{t}{D-m}\sqrt{\frac{D}{D-1}}.
 $$
+For example, take $A=\mathbb C^6$ split into two three-dimensional subspaces, $B=\mathbb C^3$, and let each $\varphi_i$ be maximally entangled on $A_i\otimes B$. With the stated qutrit seed we get $t=625/20583153$, since $25H_i$ has eigenvalues $-1061$ and $-2147$ with multiplicities six and three. Here $r=(625/(16\cdot20583153))\sqrt{18/17}>1.95\times10^{-6}$. This case allows the two vectors to share the whole Bob support.
+
 For any two density matrices their Hilbert–Schmidt distance is at most $\sqrt2$, since each has purity at most one and their cross trace is nonnegative. This puts $(1-\epsilon)\pi+\epsilon\sigma$ in the stated ball when $\epsilon\le r/\sqrt2$. For a vector $v\in\operatorname{ran}P$, $\pi^\Gamma v=0$, so its partial-transpose expectation on that ray is $\epsilon\langle v,\sigma^\Gamma v\rangle$. This proves Claim 3.
 
 ## Verification
 
 The $8\times8$ certificate replay uses [NPTEnt commit a389bc0](https://github.com/LionSR/NPTEnt/tree/a389bc04faa419705c00e30897b3fdb9835a8c00) and the [v1 arXiv source](https://arxiv.org/src/2611.34921v1). Extract the source's `paper.tex` into `Papers/2611.34921/source/` in a clone of NPTEnt, then run `python3 scripts/check_certificate.py`. The checker reconstructs the three $4096\times4096$ forms from the source's exact integers, checks the $262144$ entries of the kernel identity, and tests all connected components with exact rational LDL and entrywise reconstruction. The run printed ALL CHECKS PASS. The ranks of $J+Q$, $J-Q$ and $Q^{\Gamma_{\mathrm{in}}}$ were $4096$, $4032$ and $4096$.
 
-The external Lean result is `NPTEnt.Main.partialTransposeBob_bipartiteCopies_rho_schmidtRankLE_two_nonneg`, with the negative partial transpose and the density axioms in `NPTEnt.Werner.rho_state_npt`. The local statement lock was preserved. I did not establish a proof against the frozen statement with the local verifier. The external formalization uses QICLean and Mathlib at Lean 4.36.0-rc1. The frozen repository uses only Mathlib at Lean 4.36.0.
+The qutrit seed was also checked by replaying Faisal v2's own exact arithmetic verifier. Extract the [v2 arXiv source](https://arxiv.org/src/2611.34921v2), enter its `code` directory, and run `python3 verify.py certificates/d3.json`. The run passed all 139 direct and 145 output-transpose blocks and reproduced the stated Werner ratio $543/1579$. This is a replay of the author's implementation.
+
+The external Lean result is `NPTEnt.Main.partialTransposeBob_bipartiteCopies_rho_schmidtRankLE_two_nonneg`, with the negative partial transpose and the density axioms in `NPTEnt.Werner.rho_state_npt`. The local [party-major bridge](lean/PartyMajor.lean) proves the implication from those matrix properties to the frozen proposition for arbitrary finite local dimensions. It uses only standard Lean axioms and passes kernel replay. The bridge leaves the external matrix properties as hypotheses. Its source can be checked with `lake env lean ../attempts/npt-bound-entanglement/lean/PartyMajor.lean` from `lean/`.
 
 ## Dead ends
 
 A finite-copy margin at the boundary state $\pi$ can decay exponentially in the copy number. A product vector in the support of $\pi^\Gamma$ has expectation $(D-m)^{-n}$ on its $n$th tensor power. Thus this margin bound gives no uniform radius by ordinary norm continuity. The separable reserve proof constructs the whole perturbed state as the output of the common seed.
 
-The direct port of the external proof needs substantive library integration. Following the imports of its full main module yields 191 NPTEnt/QICLean modules, including operational distillation results. The dependency on two-qubit distillation enters even when keeping only the finite-copy theorem. The reindexing itself is described above. I left the frozen toolchain and dependency manifest in place.
+The direct port of the external proof needs substantive library integration. Following the imports of its full main module yields 191 NPTEnt/QICLean modules, including operational distillation results. The dependency on two-qubit distillation enters even when keeping only the finite-copy theorem. A 100-module trimmed replay on the local final-4.36.0 toolchain stopped at matrix elaboration failures in QICLean. The bridge compiles on the frozen toolchain. Completing the full import with the local verifier requires porting or replacing the upstream proof chain.
 
 ## References
 
