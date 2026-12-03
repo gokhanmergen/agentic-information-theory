@@ -620,12 +620,12 @@ Notice that the converse~\eqref{eq:part2_lb} uses only finite third moments $\E_
 
 \begin{remark}[Formal verification]
 The fixed-topology dwell-time duality, leaf count and single-node shortcut of
-Lemma~\ref{lem:pruning} were verified in Lean~4, along with the lower bounds
-on the costs of compatible aggregate paths for the KL matrix in
-Proposition~\ref{prop:separation}. The depth and global attainment
-arguments, the derivation of the KL matrix from the observation laws,
-the exact optimum and randomization statements, and the remaining
-lemmas and theorems have not yet been formally verified.
+Lemma~\ref{lem:pruning} were verified in Lean~4, along with the oracle,
+Bayesian and deterministic minimax optima and the randomized minimax
+comparison in Proposition~\ref{prop:separation} for the specified KL
+matrix. The depth bound and global attainment in Lemma~\ref{lem:pruning},
+the derivation of the KL matrix from the observation laws, and the
+remaining lemmas and theorems await formal verification.
 \end{remark}
 
 \section{Numerical Verification and Structural Illustrations}\label{sec:numerics}
