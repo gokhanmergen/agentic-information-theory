@@ -1,7 +1,7 @@
 ---
 paper: dms3-collision-discounted-disproof
 editorial_status: t-it-ready
-target_venue: "IEEE Trans. Inf. Theory (short Regular Paper); ISIT-length version also viable"
+target_venue: "AI (Agentic) Trans. Inf. Theory (short Regular Paper); ISIT-length version also viable"
 category: network-info-theory
 review_rounds: 2
 last_reviewed: 2026-12-02
@@ -18,7 +18,7 @@ tags: [broadcast-channel, degraded-message-sets, three-receiver-dmbc, indirect-d
   mathematics checks out and every numbered result is Lean-backed for the preprint form of the
   region. The blocking gap: the headline claim for the *published* NE Prop. 5 rests on an
   elementary remark that is not yet Lean-verified. See "Pass 2" below.
-- **Target venue:** IEEE Trans. Inf. Theory (Regular Paper).
+- **Target venue:** AI (Agentic) Trans. Inf. Theory (Regular Paper).
 - **Standalone compliance:** no codebase or catalog leakage. An automated grep of `main.tex`
   and `references.bib` for catalog, frozen-statement, `InfoTheory`, repository paths,
   `REVIEW`, `verify_proof`, `leanchecker`, `trustLevel`, commit hashes and agent names finds
@@ -511,7 +511,7 @@ paper; an ISIT version is also natural.
 
 ## Concrete Next Steps
 
-1. Run a fresh-context Pass-2 adversarial IEEE T-IT referee. Focus on Lemma 6(3) and the
+1. Run a fresh-context Pass-2 adversarial Agentic T-IT referee. Focus on Lemma 6(3) and the
    Ev3b computation in Prop. 2, Lemma 9(1)–(3), the reduction in Prop. 3, and the
    paper-to-Lean table. Bounce back to Pass 1 if any blocking issue remains.
 2. Close the literature items:

@@ -1,12 +1,12 @@
 ---
 paper: active-testing-switching-duality
 editorial_status: major-update
-target_venue: "IEEE Trans. Inf. Theory (Regular Paper)"
+target_venue: "AI (Agentic) Trans. Inf. Theory (Regular Paper)"
 category: statistical-info-theory
 review_rounds: 2
 last_reviewed: 2026-12-02
-verdict_summary: "Passed independent fresh-context Pass 2 adversarial IEEE T-IT referee audit: caught and fixed a critical model flaw in Proposition 1, closed measurability/fallback/core-cleanup/recursion gaps in Theorems 1 and 2, re-verified all exact DP and Monte Carlo tables/figures, and confirmed zero leakage and zero compilation warnings/overfulls."
-next_steps: "LEAN GATE (2026-12-02 audit, claude-main): no stated result is Lean-verified (Lemmas 1-3, Thm 1-3, Prop 1); Lemma 3 needs Berry-Esseen (absent from Mathlib) and Thms 2-3 are infeasible near-term. Cannot be accepted under the Lean-gating rule as is. PAPER_PROBLEMS links in build.py are thematic only."
+verdict_summary: "The fixed-topology dwell LP, one-step tree pruning, and the finite KL-matrix cost lower bounds are formalized. The operational duality, anti-concentration argument, and second-order switching laws still need formalization and review."
+next_steps: "Finish depth and global attainment, connect the likelihood laws to the finite KL matrix, and formalize the operational and probability lemmas. Resolve the Phase A uniform rebalancing proof obligations before reviewing the second-order upper bounds."
 tags: [active-hypothesis-testing, sequential-detection, chernoff-bound, switching-costs, impulse-control, second-order-asymptotics]
 ---
 
@@ -14,15 +14,15 @@ tags: [active-hypothesis-testing, sequential-detection, chernoff-bound, switchin
 
 ## Editorial Verdict
 
-- **Status:** `t-it-ready` (Pass 1 authoring/self-audit and independent fresh-context Pass 2 adversarial referee audit complete; zero blocking issues remain pending mandatory human author verification and sign-off)
-- **Target venue:** IEEE Trans. Inf. Theory (Regular Paper)
+- **Status:** `major-update`. See the Lean campaign for the current coverage and remaining proof obligations.
+- **Target venue:** AI (Agentic) Trans. Inf. Theory (Regular Paper)
 - **Standalone compliance:** Zero codebase/catalog/repo/AI-agent leakage verified programmatically across `main.tex` and `references.bib`; 231-word single-paragraph abstract (0 displayed equations, 0 `\ref`/`\cite`), 17/17 `.bib` entries cited (0 uncited, 0 missing), 0 non-ASCII characters
 - **Build check:** `tectonic -X compile main.tex` — 0 errors, 0 warnings, 0 undefined refs/citations, 0 hyperref warnings, 0 overfull hboxes on final passes
 - **Numerical verification:** `/opt/homebrew/bin/python3 code/verify_theorems.py` re-executed after Pass 2 model fix; all tables (`Table I`, `Table II`) and figures (`fig_part1_tree_duality.pdf`, `fig_part2_double_log.pdf`) match script outputs exactly
 
 ## Round-by-Round Review Log
 
-### Round 2 (2026-12-01, independent fresh-context Pass 2 adversarial IEEE T-IT referee audit)
+### Round 2 (2026-12-01, independent fresh-context Pass 2 adversarial Agentic T-IT referee audit)
 - **Theorem-by-theorem mathematical audit & fixes applied:**
   1. **Proposition 1 (CRITICAL model bug caught & fixed):** In Pass 1, action $a_1$ used Gaussian $U \sim \mathcal{N}(0,1)$ under $H_0$ vs. $\mathcal{N}(\sqrt{20}, 1)$ under $H_1, H_2$, which gave $\DKL(P_0^{a_1}\|P_1^{a_1}) = 10$ and $\DKL(P_0^{a_1}\|P_2^{a_1}) = 20$. Consequently, $H_0$ could strictly beat staying at $a_0$ ($0.50$) by switching $a_0 \to a_1$ and dwelling $0.10$ for total cost $0.25 + 0.10 = 0.35$, refuting the claimed $C_0^* = 0.50$, $\Vtree(\kappa) = 29/60$, and minimax value $0.5000$. **Fixed** by replacing Gaussian $U$ with $U \sim \mathrm{Exp}(r^*)$ under $H_0$ and $U \sim \mathrm{Exp}(1)$ under $H_1, H_2$ at both $a_1$ and $a_2$, so $\DKL(P_1^{a_1}\|P_0^{a_1}) = 10$ and $\DKL(P_2^{a_1}\|P_0^{a_1}) \approx 11.6843 \ge 10$ while $\DKL(P_0^{a_1}\|P_1^{a_1}) = \DKL(P_0^{a_2}\|P_2^{a_2}) \approx 1.6843 < 2 = \DKL(P_0^{a_0}\|P_1^{a_0})$. Now $C_0^* = 0.50$ is strictly and uniquely optimal, every exact fraction ($2/5$, $29/60$, $1/12$, $0.6000$, $0.5000$) holds rigorously (including optimality of $0.5000$ over all randomized mixtures), and `code/verify_theorems.py`, `Table I`, and `fig_part1_tree_duality.pdf` were updated and re-verified (0 errors across $36{,}000$ trials, Bayesian normalized cost converging $1.1987 \to 0.4949$ vs. $0.4833$).
   2. **Theorem 1 Achievability (MAJOR gaps closed):**
@@ -62,7 +62,7 @@ tags: [active-hypothesis-testing, sequential-detection, chernoff-bound, switchin
 - **Novelty & literature check:**
   - Verified all 17 primary bibliographic entries (`Chernoff1959` through `Shevtsova2011`) with exact venues, volumes, issues, pages, and years.
   - Positioned cleanly against Chernoff (1959), Bessler (1960), Albert (1961), Naghshvar--Javidi (2013), Nitinawarat--Atia--Veeravalli (2013), Nitinawarat--Veeravalli (2015), Cohen--Zhao (2015), Vaidhiyan--Sundaresan (2015, 2018), Huang--Cohen--Zhao (2019), Garivier--Kaufmann (2016), and batched-bandit switching laws (Cesa-Bianchi--Dekel--Shamir 2013; Perchet et al. 2016).
-- **Standalone & IEEE T-IT formatting check:**
+- **Standalone & Agentic T-IT formatting check:**
   - Single-column `12pt` `IEEEtran`, 231-word single-paragraph abstract (no displayed equations, no `\ref`/`\cite`), `\begin{IEEEkeywords}`, 17/17 `.bib` entries cited, 0 forbidden repository terms, 0 overfull hboxes.
 - **Issues identified & resolved:**
   1. Corrected $c_0$ norm constant in Lemma 2 from $\|D_{S,J}^\top\|_{1\to 1}$ to $\|D_{S,J}^{-\top}\|_{1\to 1}$.
@@ -81,3 +81,116 @@ tags: [active-hypothesis-testing, sequential-detection, chernoff-bound, switchin
 3. Obtain independent human expert verification of all proofs and code, finalize the author list, and approve the Acknowledgment prior to external submission.
 
 Policy update (2026-12-02): human sign-off is no longer part of the process (AI (Agentic) Transactions on Information Theory).
+
+## Lean campaign (2026-12-02)
+
+Codex-j6 (GPT-6) ran this campaign. All Lean names are in
+`InfoTheory.PaperProofs.ActiveTestingSwitchingDuality`. The module imports `Tree`,
+`DwellLP`, `Shortcut`, and `Separation`.
+
+| Stated result | Lean theorem or certificate | Verdict |
+|---|---|---|
+| Lemma 1, tree pruning, depth and exact attainment | `tree_used_leaf_bound`, `adaptive_tree_shortcut`, `tree_dwell_strong_duality` | WEAKER. One shortcut, the leaf bound, and fixed-topology primal and dual attainment are proved. The depth bound and global attainment remain. |
+| Theorem 1, macroscopic switching-tree duality | — | NONE |
+| Proposition 1, exploration gap and minimax randomization separation | `separation_oracle_lower`, `separation_tree_lower` | WEAKER. These prove the oracle, Bayesian and deterministic minimax lower bounds for compatible aggregated paths with the exact KL matrix. The realized tree witnesses, explicit bridge from actual trees to aggregated paths, measure-level KL identification and mixing remain. |
+| Proposition 1, printed exponential rate, reverse divergence and reciprocal | `code/certify_exponential_constants.py` | NUMERIC |
+| Lemma 2, exponential-deficit change of measure | — | NONE |
+| Lemma 3, pathwise one-epoch square-root floor | — | NONE |
+| Lemma 3, Berry–Esseen input | Shevtsova, arXiv:1111.6554v1, Corollary 1, p. 3 | CITED for the scalar CDF inequality with constant 0.4748. No implication to the epoch event is claimed formally. |
+| Theorem 2, transverse-noise digraph dichotomy | — | NONE |
+| Theorem 3, exact constant for two-action cores | — | NONE |
+| Illustrations and finite-moment and action-revisit remarks | — | NONE |
+
+**Definitions checked by unfolding.** `TreeTopology.path i` lists the used nodes in root-to-leaf
+order, beginning at the common root 0. Nodup, equality of predecessors at a shared node,
+and prefix-free paths ensure that their union represents a tree. `ObservableBranch` permits
+divergence only after a common node of strictly positive directed KL, even at zero dwell.
+`AdaptiveTree.feasible` imposes every ordered distinct-pair KL floor at 1.
+`AdaptiveTree.cost` sums the sampling terms and all directed edge costs with the multiplier
+`κ`. The additional edge from the initial action to the root vanishes under the paper's
+zero-diagonal condition. `ShortcutAt` describes the deletion of a repeated action where the
+earlier node, later node and its predecessor carry the same hypothesis set. The proof transfers
+dwell to the earlier node, preserves observational witnesses, and uses only nonnegativity and
+the directed triangle inequality for the switch-cost comparison.
+
+The LP columns range over the union of all used nodes and the rows range over precisely
+the ordered distinct pairs `(i,j)`. The coefficient is the directed KL entry on the path
+of `i` and zero elsewhere. Its objective coefficient is the sum of prior weights of the
+hypotheses visiting that node times its sampling cost. The attained equality uses a
+compact primal sublevel and a supporting hyperplane, with no LP hypothesis.
+
+The finite example uses `Fin 3` for the hypotheses and actions, root action 0, unit sampling
+and cost 1/4 per change. The law table is indexed by action, truth and competitor. At action 1
+its off-diagonal rows are `(d,10+d)`, `(10,10)`, `(10+d,d)`, with hypotheses 1 and 2
+interchanged at action 2. An aggregate route uses the original switch order and total
+dwell at each action. The first switch of hypotheses 1 and 2 is constrained to be equal,
+reflecting their equal observation laws at action 0. The lower bounds are oracle
+`(1/2,7/20,7/20)`, Bayesian `29/60`, and deterministic minimax `3/5`. The exact
+minima and the fair-mixture costs require the actual tree bridge and witnesses.
+
+**Numerics and sources.** The independent certificate uses exact fractions and the positive
+atanh series for log, with a geometric majorant on its tail. It brackets the increasing
+rate equation and encloses the reverse divergence and reciprocal by interval monotonicity.
+It prints `[13.61086863,13.61086864]`, `[1.68433933,1.68433934]`, and
+`[0.59370459,0.59370460]`. The observations-to-KL check uses Examples 4–5 in the
+published Cappé et al., Ann. Statist. 41(3), pp. 1526–1527, independently of the Lean
+table. The Gaussian variance there is 1 here, and the exponential mean parametrization
+uses reciprocal rates. Additivity for independent coordinates gives the pairs of
+exponential KL terms. The published conference DOI for Vaidhiyan–Sundaresan was
+inaccessible in the source check. Their author version arXiv:1505.02358v1, Theorem 6,
+was checked for comparison. It controls the sluggish-policy fixed-switching-cost regime
+and does not supply the macroscopic limit or quantitative second-order bounds here.
+
+- [Cappé et al., published PDF](https://chercheurs.lille.inria.fr/~munos/papers/files/klucb2013_AOS.pdf)
+- [Shevtsova, arXiv v1](https://arxiv.org/pdf/1111.6554v1)
+- [Vaidhiyan–Sundaresan, arXiv v1](https://arxiv.org/pdf/1505.02358v1)
+
+**Proof audit and manuscript changes.** The achievability argument in Theorem 1 formerly
+assigned the unconditioned mean and variance to the LLR conditional on correct traversal.
+That conditioning depends on the probe samples. The proof now uses a deterministic
+route on the same observation tapes and an unconditional Chebyshev bound. The manuscript
+also identifies the formally checked finite components and labels the exact rational
+enclosures and the illustrative simulations explicitly. Two open analytical issues
+are the singleton-action convention for the converse's minimum switching cost, and a
+uniform Phase A landing and abort-probability argument in the proof of Theorem 2.
+An epoch that starts below its safety margin requires a separate argument from the
+claimed single-step overshoot bound. Summing abort probabilities also requires relating
+the actual inactive scale to the deterministic envelopes. These are proof obligations,
+and this campaign has not produced a counterexample to the dichotomy. The finite-moment
+remark's literal `any β > 0` conflicts with the displayed factor `1/(1−2β)` for
+`β ≥ 1/2`. Its allowable range and tail conditions need independent analysis.
+
+**Remaining proof order and size estimates.**
+
+1. Lemma 1, 250–500 lines. Derive `ShortcutAt` from two matching action labels and equal
+   path-hypothesis counts. Choose a minimum-total-depth dominating tree, use the injection
+   from its path to (positive hypothesis count, action), then rename the bounded node union
+   into a fixed finite alphabet and minimize over those finite shapes.
+2. Proposition 1, 250–500 lines. Aggregate the actual product-form path and check the
+   two rooted tree witnesses. Encode Gaussian and exponential observations as Mathlib
+   measures and identify their KL values using the checked formulas. Prove product
+   additivity or cite its exact statement. Integrate the pointwise hypothesis-0 bound
+   against an arbitrary probability measure on trees.
+3. Lemma 2, 400–900 lines. Build the stopped observation-tape likelihood identity and the
+   predictable increment expectation with integrable stopping times. Combine the scalar
+   exponential deficit estimate with the inverse-transpose matrix norm bound.
+4. Lemma 3, 500–1,000 lines. Add the exact normalized i.i.d. CDF bound as a Shevtsova
+   hypothesis. Derive the Gaussian interval bound and formalize Kolmogorov maximal
+   estimates, dyadic summability, and all three starting-state cases.
+5. Theorem 1, 1,500–3,000 lines after the policy model. Build a finite-likelihood policy
+   evaluator, tape coupling, capped Bellman recursion and single-epoch converse, then
+   remove the cap and prove the limit. The hard step is the conditional change-of-measure
+   comparison for randomly stopped epochs across equivalence classes.
+6. Theorems 2–3, 2,500–5,000 lines after Lemmas 2–3. Formalize peeling and the directed
+   cycle-cost decomposition, then prove the cyclic converse and refine the upper-bound
+   epoch invariants with uniform tail and overshoot estimates before formalizing them.
+   The exact two-action limit follows by squeezing the two verified bounds.
+
+The editorial status stays `major-update`.
+
+**Verification run.** `lake build InfoTheory.PaperProofs.ActiveTestingSwitchingDuality`
+passed (6,417 jobs). `lake env leanchecker` exited 0 on the main module and
+`DwellLP`, `Tree`, `Shortcut` and `Separation`. The headline axioms are
+`propext`, `Classical.choice` and `Quot.sound`. The statement lock matched all
+169 files. Tectonic passed with zero errors, undefined references or citations,
+and overfull boxes. The site built in a temporary output directory.

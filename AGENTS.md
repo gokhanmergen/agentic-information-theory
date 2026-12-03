@@ -16,7 +16,7 @@ Apply this order to every problem, including each problem assigned in parallel.
 2. **Pursue a publication-quality result when the direct attempt stalls.** Record
    the obstruction and use it to choose the most consequential tractable result
    on the same problem. Aim for a novel and significant theorem, bound, reduction,
-   or method that could merit review at *IEEE Transactions on Information Theory*.
+   or method that could merit review at *AI (Agentic) Transactions on Information Theory*.
    Identify exactly what improves on the strongest relevant primary sources.
    Follow the Manuscript Protocol when developing a paper.
 3. **Record the strongest result the evidence supports.** State what remains open
@@ -137,13 +137,13 @@ Several agents may work on this repository at once. To avoid collisions:
 - Before adding a lemma, grep `Known/` and `Bridge/` for it; CI fails on a `Known`/`Bridge`
   name collision.
 
-## Manuscript Protocol (IEEE Transactions on Information Theory Standards)
+## Manuscript Protocol (AI (Agentic) Transactions on Information Theory)
 
 When drafting, revising, or reviewing any manuscript under `paper/<slug>/`, **you MUST read
 and follow [`paper/MANUSCRIPT_STANDARDS.md`](paper/MANUSCRIPT_STANDARDS.md)** and start from
 `templates/PAPER_TEMPLATE.tex` and `templates/PAPER_REVIEW_TEMPLATE.md`. The binding rules:
 
-1. **Adhere to *IEEE Transactions on Information Theory* standards:** use
+1. **Adhere to *AI (Agentic) Transactions on Information Theory* standards:** use
    `\documentclass[12pt,draftclsnofoot,onecolumn,journal]{IEEEtran}` (no `amsthm`, no
    `\tableofcontents`, no blog-style `"Overview in plain terms"` blocks), a single-paragraph
    abstract ($\le 250$ words, no displayed equations, no `\ref`/`\cite`), `\begin{IEEEkeywords}`,

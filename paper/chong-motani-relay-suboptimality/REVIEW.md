@@ -1,7 +1,7 @@
 ---
 paper: chong-motani-relay-suboptimality
 editorial_status: t-it-ready
-target_venue: "IEEE Trans. Inf. Theory (Correspondence)"
+target_venue: "AI (Agentic) Trans. Inf. Theory (Correspondence)"
 category: network-info-theory
 review_rounds: 2
 last_reviewed: 2026-12-02
@@ -15,7 +15,7 @@ tags: [relay-channel, chong-motani, decode-forward, compress-forward, relay-with
 ## Editorial Verdict
 
 - **Status:** `major-update` (after Pass 2). The only remaining blocker is the primary-source check of CM11 (and CMG07); see Pass 2 below.
-- **Target venue:** IEEE Trans. Inf. Theory (Correspondence).
+- **Target venue:** AI (Agentic) Trans. Inf. Theory (Correspondence).
 - **Standalone compliance:** grep of `main.tex` and `references.bib` for catalog, Lean-path, repo-process and agent terms gives 0 hits. The only hit for "agents" is the URL of the external, public GitHub registry cited as [Takahashi26], which is legitimate prior-art credit.
 - **Build check:** `tectonic -X compile main.tex` gives 0 errors, 0 undefined references or citations, 0 overfull hboxes, 0 BibTeX warnings. The PDF has 15 pages. The abstract has 241 words, no citations and no displayed equations. All 13 BibTeX entries are cited.
 
@@ -198,7 +198,7 @@ correspondence-length.
 
 ## Concrete Next Steps
 
-1. Fresh-context Pass-2 adversarial IEEE T-IT referee (coordinator), including an
+1. Fresh-context Pass-2 adversarial Agentic T-IT referee (coordinator), including an
    independent re-derivation of Theorem 1(a), 1(c), Theorem 2 and Table I.
 2. Obtain CM11 (IEEE TIT 57(3):1249–1266). Confirm its own numbering of the improved bound, the
    exact constraint set and the wording of Remark 6. Adjust the citations if needed.

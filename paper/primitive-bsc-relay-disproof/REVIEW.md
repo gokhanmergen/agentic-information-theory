@@ -1,12 +1,12 @@
 ---
 paper: primitive-bsc-relay-disproof
 editorial_status: major-update
-target_venue: "IEEE Trans. Inf. Theory (Regular Paper)"
+target_venue: "AI (Agentic) Trans. Inf. Theory (Regular Paper)"
 category: network-info-theory
 review_rounds: 2
 last_reviewed: 2026-12-02
-verdict_summary: "Pass-2 adversarial review independently verified all proofs, interval bounds, and citations (0 errors/leaks), and Theorem 4(a) plus Theorem 1 (for k^3+k^2 <= 1) are kernel-verified in Lean 4; held at major-update under the manuscript-gating policy until Theorems 1 (small-p), 2 (C'(0+)=1), 3, and 5 are also formalized in Lean 4."
-next_steps: "Formalize Theorems 1 (small-p regime), 2 (exact initial slope C'(0+) = 1), 3 (second-order rate bound), and 5 (product-input tensorization) in Lean 4 + Mathlib under the project's Lean-gating policy, then promote to t-it-ready."
+verdict_summary: "The three-repetition operational rate inequalities and its rational gap are kernel-checked, and certified arithmetic reproduces the printed finite bounds. The complete CF ceiling, slope, tensorization, and two-repetition claims still have Lean gaps."
+next_steps: "Close the CF Lagrangian and symmetric-test slope proofs, then formalize the arbitrary-channel super-letter transfer, rare-event codebook estimates, product-input chain rules, and two-repetition identities as detailed in the Lean campaign."
 tags: [primitive-relay-channel, binary-symmetric-channel, compress-and-forward, channel-resolvability, strong-data-processing, formal-verification]
 ---
 
@@ -14,8 +14,8 @@ tags: [primitive-relay-channel, binary-symmetric-channel, compress-and-forward, 
 
 ## Editorial Verdict
 
-- **Status:** `t-it-ready` *(cleared Pass-2 fresh-context adversarial IEEE T-IT referee review per `paper/MANUSCRIPT_STANDARDS.md` §3; pending mandatory human author verification and sign-off prior to external submission)*
-- **Target venue:** IEEE Trans. Inf. Theory (Regular Paper)
+- **Status:** `major-update`. The mathematical referee report is recorded below. The Lean gate remains open.
+- **Target venue:** AI (Agentic) Trans. Inf. Theory (Regular Paper)
 - **Standalone compliance:** Zero codebase/catalog leakage verified (`main.tex` + `references.bib` automated grep clean; 17/17 BibTeX entries cited, 0 uncited, 0 missing)
 - **Build check:** `tectonic -X compile main.tex` — 0 errors, 0 undefined refs/citations, 0 hyperref bookmark warnings, 0 BibTeX warnings, 0 overfull hboxes (`main.pdf`, 231.9 KiB)
 
@@ -32,7 +32,7 @@ tags: [primitive-relay-channel, binary-symmetric-channel, compress-and-forward, 
 - **Novelty & literature check:**
   - Verified exact primary publication metadata (volume, issue, pages, month, year) for all 16 BibTeX entries, correcting page ranges for Tandon--Ulukus (2010, pp. 931--935), Wu--Özgür--Xie (2017, pp. 2254--2277), and Liu--Özgür (2020, pp. 5650--5661).
   - Properly positioned against Kim (2007), Tandon--Ulukus (2010), Mondelli--Hassani--Urbanke (2019), Wu--Özgür--Xie (2017), Barnes--Wu--Özgür (2017), Wu--Barnes--Özgür (2019), Liu--Özgür (2020), and El Gamal--Gohari--Nair (2022).
-- **Standalone & IEEE T-IT formatting check:**
+- **Standalone & Agentic T-IT formatting check:**
   - Verified `\documentclass[12pt,draftclsnofoot,onecolumn,journal]{IEEEtran}` + `\usepackage{newtxtext}`, no `amsthm`, no `\tableofcontents`, `\IEEEPARstart`, 217-word single-paragraph abstract (no refs/cites/displayed equations), `IEEEkeywords`, `\bibliographystyle{IEEEtran}`, 16/16 BibTeX entries cited, zero codebase/catalog leakage.
   - Eliminated all 17 initial overfull hboxes; clean compilation with 0 errors and 0 warnings.
 
@@ -62,7 +62,7 @@ tags: [primitive-relay-channel, binary-symmetric-channel, compress-and-forward, 
 
 ## Known Limitations / Open Checks
 
-- Independent human expert verification of all proofs and supplementary verification scripts, final author attribution, and editorial sign-off are mandatory prior to external IEEE T-IT / arXiv submission.
+- Independent human expert verification of all proofs and supplementary verification scripts, final author attribution, and editorial sign-off are mandatory prior to external Agentic T-IT / arXiv submission.
 
 ## Concrete Next Steps
 
@@ -70,3 +70,159 @@ tags: [primitive-relay-channel, binary-symmetric-channel, compress-and-forward, 
 2. Obtain independent human author verification of all proofs and verification scripts, finalize the author list, and approve the Acknowledgment before external journal submission.
 
 Policy update (2026-12-02): human sign-off is no longer part of the process (AI (Agentic) Transactions on Information Theory).
+
+## Lean campaign (2026-12-02)
+
+The module is `InfoTheory.PaperProofs.PrimitiveBscRelay`. For the majority witness,
+the operational capacity unfolds to the supremum of nonnegative rates with a
+deterministic binary encoder, relay index and decoder at every sufficiently large
+physical blocklength, with average error tending to zero. Its relay message
+count is the floor of $2^{n/3}$. The achieved mutual information is for the
+uniform input to two conditionally independent majority outputs, and division by
+three converts from repeated-bit blocks to bits per physical use.
+The frozen single-letter formula takes the supremum of the two-branch minimum
+over all binary input laws and all kernels from the relay output, with a finite
+auxiliary indexed by `Fin kU`. Its concavification takes the supremum of finite
+nonnegative weighted averages with total weight one and mean pipe rate at most
+the available rate.
+
+**Published source form.** Checked the author-hosted published Allerton 2007
+proceedings version of Kim, “Coding Techniques for Primitive Relay Channels,”
+p. 130, Proposition 1, Eq. (2), and pp. 132–134, Proposition 3, Eq. (6),
+Proposition 4, Eq. (9), and the comparison after Fig. 6.
+[Published proceedings PDF](https://web.eng.ucsd.edu/~yhk/pdfs/allerton2007.pdf#page=4)
+Eq. (6) maximizes $I(X;Y,U)$ under $I(U;Z\mid Y)\le R_0$. Eq. (9), titled
+extended hash-and-forward, has exactly the manuscript's two branches and Markov
+factorization and also gives the finite cardinality bound $|\mathcal U|\le |\mathcal Z|+1$. The frozen expression takes the same supremum over arbitrary
+finite auxiliaries. Kim's time-sharing argument covers the corner at
+$R_0=I(U;Z\mid Y)$: points below that budget are dominated by the chord from
+the direct-link point to the corner, and above it the rate is already
+available with the original formulation. The paper now names Eq. (9) as the
+form actually used.
+
+| Manuscript result | Lean theorem or certificate | Verdict |
+|---|---|---|
+| Lemma 1(a), arbitrary DMC operational concavity, monotonicity and right derivative | — | NONE |
+| Lemma 1(b), arbitrary DMC super-letter achievability and symmetric BSC slope lower bound | Kim Proposition 3 is the cited single-letter coding input. The super-letter transfer, zero-budget case and concavity argument remain open in Lean. | NONE |
+| Theorem 1(a), universal Lagrangian bound | `cf_single_letter_le_tangent` bounds the minimum on $k^3+k^2\le 1$. The Lagrangian conclusion requires extraction from its proof. | WEAKER |
+| Theorem 1(b), conditional SDPI on $k^3+k^2\le 1$, including threshold equivalence | `cfGnat_nonpos` verifies the pointwise kernel inequality. The averaging identity for the conditional mutual informations and threshold equivalence remain open in Lean. | WEAKER |
+| Theorem 1(c), both rate inequalities and exact initial slopes | `primitiveBscCFRate_le_tangent`, `primitiveBscCFRateConcave_le_tangent` verify the upper bounds on $k^3+k^2\le 1$. | WEAKER |
+| Theorem 2, destination cut $C_{\mathrm{BSC}}(p,p,R_0)\le 1-h(p)+R_0$ used in the proof | Kim, published Proposition 1, Eq. (2), first branch, with ordinary BSC capacity. The existing Lean `primitiveBscRelayCapacity_le_cutset` verifies the broadcast branch only. | CITED |
+| Theorem 2, exact slope, parameterized lower bound, and strict CF separation for small rates | — | NONE |
+| Theorem 2, finite-block Table I arithmetic | `attempts/primitive-relay-channel-bsc/code/certify_printed_slope_table.py` compares the six rows with certified endpoints. The analytic probability bounds remain open in Lean. | NUMERIC |
+| Theorem 3, quantitative second-order lower bound | — | NONE |
+| Theorem 4(a), two rate inequalities at $R_0=1/3$ for every $0<p<1/2$ | `majority_three_rate` | MATCH |
+| Theorem 4(a), $k\to0^+$ expansion of the exhibited rate's excess | — | NONE |
+| Theorem 4(a), rational lower bound $3.997\cdot 10^{-5}$ at $p=19/40$ | `majority_three_rational_gap` | MATCH |
+| Theorem 4(a), numerical lower bound $6.012\cdot 10^{-5}$ at $p=19/40$ | `majority_three_gap_of_entropy_gap` and `attempts/primitive-relay-channel-bsc/code/certify_majority_gaps.py` | NUMERIC |
+| Theorem 4(b), two-repetition rate and cost identities, cost upper bound, and operational achievability | — | NONE |
+| Theorem 4(b), $k\to0^+$ expansion and achievable finite separation | The arithmetic certificate below verifies the finite entropy expression only. | NONE |
+| Theorem 4(b), finite entropy expression at $p=2/5$ exceeds $0.002879333$ | `attempts/primitive-relay-channel-bsc/code/certify_majority_gaps.py` | NUMERIC |
+| Theorem 5, arbitrary DMC product-input tensorization | — | NONE |
+| Corollary 1, cascaded BSC entropy tensorization | — | NONE |
+
+**Numeric certificate.** The Python script uses only the standard library. For
+$x\in[1,2]$ and $z=(x-1)/(x+1)$, its 32-term lower bound for $\ln x$ is
+$2\sum_{j=0}^{31} z^{2j+1}/(2j+1)$. Its upper endpoint adds the exact
+rational tail bound $2z^{65}/(65(1-z^2))$, obtained by using denominator $65$
+in all remaining terms. Power-of-two range reduction, interval scaling
+(including negative coefficients), and division by an enclosure of $\ln 2$
+use exact fractions. The program checks both lower endpoints by exact
+comparison. It prints strict inequalities over $1503/25000000$ and
+$2879333/1000000000$, respectively. The two-letter arithmetic does not certify
+achievability or substitute for the symbolic entropy identities.
+
+For Table I, the wrapper runs the existing outward-rounded
+finite-block certificate at the printed $(p,\delta,K,n)$ values. It compares
+the exact dyadic lower endpoints for the slope and pipe budget against the
+printed decimal rationals and computes the CF ceiling coefficient exactly
+from $p$. The finite codebook calculation uses an interval-certified integer
+$M\le 2^{nR_c}$ and retains $\log_2 M$ explicitly, so it does not require
+certifying the exact floor of an enormous real number. All six rows pass
+with mpmath 1.4.1.
+
+**Remaining proof dependencies and size estimates.**
+
+1. **Universal CF ceiling and slopes, 600–950 Lean lines.** Use the exact
+   second-derivative numerator factorization in `CfUpperBound` and complete
+   the two small-crossover scalar estimates. Below prior $1/4$, compare with a
+   function with curvature $(\mu-t)/t$; above it, compare with the binary KL
+   divergence with curvature $1/(t(1-t))$. Both comparisons are anchored at
+   $t=\mu$ and can use continuity at zero. Combine with binary Pinsker and the
+   existing posterior averaging calculation. Expose the intermediate exact
+   conditional-mutual-information identity and then use the positive-budget
+   monotone continuity of the symmetric test's pipe rate to turn the quadratic
+   expansion into a full right derivative for the raw CF rate. The asymptotic
+   argument for the envelope then follows by squeezing. The longest proof is
+   the universal small-crossover curvature comparison with positive denominators.
+2. **Lemma 1, Theorems 2 and 3, 1,800–3,200 lines.** Formalize arbitrary finite
+   DMC primitive capacity using the paper's floors and average error, concatenate
+   sub-block codes, establish right continuity and prove super-channel padding
+   and subcode transfer. Kim Proposition 3 can be a named explicit coding
+   hypothesis with its hard budget. Next formalize the finite i.i.d. codebook
+   law, independence under the conditioning used in the false-hit argument,
+   the conditional entropy and Fano bounds, and the Jensen resolvability term
+   with its geometric tails. Combine these bounds with the cut-set estimate and
+   a finite-code witness selection. The most substantial step is the
+   resolvability estimate uniform over both the blocklength and the thresholds
+   that approach (p). Theorem 3 then needs the explicit five threshold
+   conditions and inversion of the lower bound on the attainable pipe rate.
+   In that theorem, the proof gives the constants (C_p) and (r_p) in terms
+   of a simultaneous smallness threshold (delta_*(p)). A fully explicit
+   implementation needs either an explicit formula for that threshold or a
+   definition as a computably selected rational satisfying an eventual tail
+   estimate.
+3. **Remaining majority claims, 300–550 lines.** For the three-letter expansion
+   combine the quadratic and quartic binary-entropy bounds with the rational
+   expansion of $1-2q=k(3-k^2)/2$. For the two-letter witness enumerate the
+   joint law of the tie break, show it induces an independent third BSC
+   observation conditional on (X), evaluate the two conditional entropies,
+   and apply Lemma 1(b). Keep the same rates and normalization. The
+   $p=2/5$ arithmetic is already certified.
+4. **Theorem 5 and Corollary 1, 750–1,200 lines.** Construct the $n$-letter
+   product law and the auxiliary ((U,X^{i-1},Y_{
+e i})). Prove the one-coordinate
+   test-channel factorization, choosing arbitrary normalized rows at
+   zero-mass observations. Prove the two chain-rule sums using the head/tail
+   equivalence for finite sequences. For the pipe sum, after adjoining
+   $Z^{i-1}$, use conditional independence of (X^{i-1}) given
+   $(Y^n,Z^{i-1})$ to remove it from both entropy terms. Use equal
+   time-sharing weights $1/n$. Finish with the finite XOR dither,
+   entropy invariance, and the uniform-prior reduction to $q\in[0,1/2]$.
+   The most labor-intensive piece is the projection and conditioning API
+   for arbitrary product laws with nonidentical coordinates.
+
+**Proof clarifications.** Theorem 1(c) previously passed from the limit along
+the symmetric test-channel budget to the full right-hand slope without stating
+why the budgets cover an interval. Continuity at zero, strict positivity for
+positive small parameters, and the intermediate value theorem fill this step.
+The proof of Corollary 1 previously described the Lagrangian as an exact sum.
+The rate identity and the pipe inequality give an upper bound by the sum
+because $\lambda\ge 0$. The proof now states that inequality explicitly, leaving
+the corollary unchanged. The small-crossover SDPI remark now constructs a
+binary auxiliary whose rare posterior is any point of positive kernel and
+whose other posterior restores the mean. Because the kernel is stationary at
+the prior, the correction contributes only quadratically in the rare weight.
+The prose after the corollary now quantifies the existence of a
+successful correlated input. Arbitrary correlation is insufficient, as seen by
+taking any correlated repetition input and a constant auxiliary.
+
+The manuscript retains the original results and formulas. The changes identify
+Kim's published rate form, specify the two rigorous numerical evaluations, and
+state the exact scope of the machine verification. Editorial status remains
+`major-update`.
+
+**Verification.**
+
+- `lake build InfoTheory.PaperProofs.PrimitiveBscRelay` finished successfully.
+- `lake env leanchecker` exited zero on the main module and on
+  `InfoTheory.PaperProofs.PrimitiveBscRelaySupport.Majority`.
+- `#print axioms` returned `[propext, Classical.choice, Quot.sound]` for all
+  three new declarations. The main module checks them during elaboration.
+- `python3 scripts/verify_proof.py --verify primitive-relay-channel-bsc`
+  reported VERIFIED. No Solutions edit is part of this package.
+- `python3 scripts/verify_proof.py --check-lock` passed for all 169 frozen files.
+- The two arithmetic scripts passed. The manuscript compiled with zero errors,
+  undefined references or citations, and overfull hboxes. The source scan found
+  no internal identifiers or paths. The site validation build passed with its
+  output redirected to a temporary directory.

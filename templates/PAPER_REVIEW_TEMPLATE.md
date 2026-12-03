@@ -1,7 +1,7 @@
 ---
 paper: <slug>
 editorial_status: major-update        # t-it-ready | major-update | technical-note | archive-or-delete
-target_venue: "IEEE Trans. Inf. Theory (Regular Paper)"
+target_venue: "AI (Agentic) Trans. Inf. Theory (Regular Paper)"
 category: entropy-inequalities        # matches CATEGORY_LABELS in build.py, or methodology
 review_rounds: 1
 last_reviewed: YYYY-MM-DD
@@ -15,7 +15,7 @@ tags: [keyword-1, keyword-2]
 ## Editorial Verdict
 
 - **Status:** `<t-it-ready | major-update | technical-note | archive-or-delete>`
-- **Target venue:** `<IEEE Trans. Inf. Theory (Regular Paper / Correspondence) | Expository/Technical Note | Formal Methods (ITP/CPP/JAR) | Archive/Delete>`
+- **Target venue:** `<AI (Agentic) Trans. Inf. Theory (Regular Paper / Correspondence) | Expository/Technical Note | Formal Methods (ITP/CPP/JAR) | Archive/Delete>`
 - **Standalone compliance:** `<Zero codebase/catalog leakage verified | Pending>`
 - **Build check:** `tectonic -X compile main.tex` — `<0 errors, 0 undefined refs/citations, 0 overfull hboxes>`
 
@@ -24,7 +24,7 @@ tags: [keyword-1, keyword-2]
 ### Round 1 (YYYY-MM-DD, `<reviewer>`)
 - **Mathematical correctness:** Every theorem, lemma, proof step, edge case, and constant checked.
 - **Novelty & literature check:** Sources checked and overlap/positioning assessment.
-- **Standalone & IEEE T-IT formatting check:** Codebase leakage, abstract length, `IEEEkeywords`, BibTeX quality.
+- **Standalone & Agentic T-IT formatting check:** Codebase leakage, abstract length, `IEEEkeywords`, BibTeX quality.
 - **Issues identified & resolved:**
   1. ...
 

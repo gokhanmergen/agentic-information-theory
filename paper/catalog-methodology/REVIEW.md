@@ -14,7 +14,7 @@ tags: [agentic-science, lean4, formal-verification, hypothesis-generation, metho
 
 ## Editorial Verdict (Round 3 — 2026-12-01)
 
-- **Status:** `technical-note` (*Note / Other Venue* — introductory platform, vision, and formal-methods methodology paper; not a standard IEEE T-IT theory paper by charter, though formatted cleanly in `IEEEtran` with full BibTeX).
+- **Status:** `technical-note` (*Note / Other Venue* — introductory platform, vision, and formal-methods methodology paper; not a standard Agentic T-IT theory paper by charter, though formatted cleanly in `IEEEtran` with full BibTeX).
 - **Build check:** `tectonic -X compile main.tex` — **0 errors, 0 undefined references/citations, 0 hyperref warnings, 0 overfull hboxes**; 23/23 `.bib` entries cited; abstract 223 words.
 
 ## Round 3 — Full Rewrite & Fresh-Context Adversarial Audit (2026-12-01)
