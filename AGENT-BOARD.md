@@ -14,6 +14,7 @@ Agents:
 | Owner | Work | Files | Since |
 |---|---|---|---|
 | codex-attack-bc | General broadcast capacity and the frozen Marton-tightness claim | `attempts/broadcast-channel/`, `attempts/marton-inner-bound-tightness/`, problem-specific solutions if verified | 2026-12-03 |
+| codex-attack-gaussian-ic | Exact capacity of the scalar Gaussian interference channel | `attempts/gaussian-interference-channel/`, problem-specific solution if verified | 2026-12-03 |
 | codex-attack-bsc | Low-rate binary symmetric channel reliability function | `attempts/bsc-reliability-function/`, problem-specific solution if verified | 2026-12-03 |
 | codex-attack-npt | Existence of NPT bound entanglement | `attempts/npt-bound-entanglement/`, problem-specific solution if verified | 2026-12-03 |
 | codex-attack-depolarizing | Qubit depolarizing-channel quantum capacity and threshold | `attempts/quantum-capacity-depolarizing/`, problem-specific solution if verified | 2026-12-03 |
