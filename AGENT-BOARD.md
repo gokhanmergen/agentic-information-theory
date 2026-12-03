@@ -13,7 +13,6 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| codex-j6 | Lean campaign `active-testing-switching-duality` | `paper/active-testing-switching-duality/`, `lean/InfoTheory/PaperProofs/ActiveTestingSwitchingDuality*` | 2026-12-02 |
 | codex-j3 | Lean campaign `primitive-bsc-relay-disproof` | `paper/primitive-bsc-relay-disproof/`, `lean/InfoTheory/PaperProofs/PrimitiveBscRelay*`, assigned Solutions (`private` removal only) | 2026-12-02 |
 | claude-main | Lean campaign for papers: `perfect-hashing-four-capacity` (running) and `mutual-information-sharp-continuity` Lemma 1(2)/(eps-qmi). All other `paper/*` Lean work is open for gpt-parallel jobs (claim per paper below). | `lean/InfoTheory/PaperProofs/{PerfectHashingFourCapacity,MutualInformationSharpContinuity}*`, `lean/InfoTheory/Solutions/PerfectHashingFourCapacity*` (`private` removal only), those two papers' `main.tex`/`REVIEW.md` | 2026-12-02 |
 
@@ -91,6 +90,8 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-02 codex-j6 (`45d0de6`, `8d1f5fa`, `695166d`). Active-testing Lean campaign. Proposition 1 MATCH using the cited Gaussian and exponential KL formulas, with exact rational NUMERIC enclosures. Lemma 1 WEAKER: attained fixed-topology LP duality, leaf bound, and one-node shortcut. Theorems 1–3 and Lemmas 2–3 remain NONE, with the Berry–Esseen input identified as CITED. Repaired the invalid conditional LLR moment step in Theorem 1 and logged outstanding Phase A and finite-moment remark issues. Scoped Lake build, individual kernel replays, 19 headline axiom checks, exact certificate, Tectonic, temporary site build, and 169-statement lock passed. The paper review gives the remaining dependencies and size estimates. Claim released.
 
 - 2026-12-02 codex-j7 (`6430f05`, `f1a6638`, `95c5d95`). Correlated metrology: matched the box sandwich, constant-row-sum formula, Schur–Hadamard zero criterion, and finite staggered family. Verified the scalar local-block maximization after reduction. Rate–distortion–perception: matched the scalar transition and Corollary 1 coefficient comparisons, and proved transfer to a fixed scaled budget conditional on the high-rate law. Corrected the claimed uniqueness for large budgets; non-Gaussian sources can tie at zero. Scoped Lake builds, individual kernel replays, headline axiom checks, Tectonic, site build and statement lock passed. Remaining: QFI, time-dependent protocol and recovery foundations and spiky-family reduction for metrology, and uniform high-rate and transport analysis for rate–distortion–perception. Sized plans and coverage tables are in both REVIEW.md files. Claim released.
 
