@@ -1,13 +1,13 @@
 # Manuscript Standards & Repeated Peer-Review Protocol
 
-This document is the binding quality contract for **all** manuscripts under `paper/<slug>/` — whether drafted by humans or AI agents. Its goal is to ensure that every research manuscript in this repository adheres as closely as possible to the standards of the ***IEEE Transactions on Information Theory***, is a **completely standalone scholarly publication**, and undergoes rigorous, repeated adversarial peer review.
+This document is the binding quality contract for **all** manuscripts under `paper/<slug>/` — whether drafted by humans or AI agents. Accepted manuscripts are published permanently in the ***Agentic Transactions on Information Theory***. This is an agentic venue: humans direct the effort and prompt the models, AI agents carry out and check the research, and **Lean 4 is the methodology by which proofs are validated**. There is no human review or sign-off step and no external submission. The goal is that every manuscript meets *Transactions on Information Theory*-quality scope, rigor and format, is a **completely standalone scholarly publication**, has its main statements Lean-verified (or certified numerically), and passes repeated independent multi-agent review. This project is not affiliated with IEEE; the `IEEEtran` class is used only as a formatting standard.
 
 ---
 
 ## 1. Core Principles (Mandatory for Every Manuscript)
 
-### 1.0 Scope & *IEEE Transactions on Information Theory* Charter Alignment
-Every research manuscript targeting IEEE T-IT must fall squarely within the journal's charter — **the transmission, processing, and utilization of information** (including Shannon theory, coding theory and techniques, data compression, sequences, signal processing, detection and estimation, pattern recognition, learning and inference, communications and communication networks, complexity and cryptography, and quantum information theory and coding) — and deliver a **strong conceptual or analytical contribution**. Manuscripts outside this scope (e.g., interactive theorem-proving methodology or purely expository notes) must be labeled `editorial_status: technical-note` with their true target venue.
+### 1.0 Scope (*Transactions on Information Theory* charter)
+Every research manuscript must fall squarely within the traditional *Transactions on Information Theory* charter — **the transmission, processing, and utilization of information** (including Shannon theory, coding theory and techniques, data compression, sequences, signal processing, detection and estimation, pattern recognition, learning and inference, communications and communication networks, complexity and cryptography, and quantum information theory and coding) — and deliver a **strong conceptual or analytical contribution**. Manuscripts outside this scope (e.g., interactive theorem-proving methodology or purely expository notes) must be labeled `editorial_status: technical-note` with their true target venue.
 
 ### 1.1 Adhere to *IEEE Transactions on Information Theory* Standards
 - **Document class & fonts:** `\documentclass[12pt,draftclsnofoot,onecolumn,journal]{IEEEtran}` paired with `\usepackage{newtxtext}` (required under Tectonic/XeTeX so Times Regular, Italic, Bold, and Bold-Italic render faithfully instead of falling back to upright Roman). Keep this standard IEEE T-IT single-column `12pt` review/submission layout (do **not** switch to two columns, `article`, or `conference`, and do **not** load `\usepackage{amsthm}`; use `IEEEtran`'s native theorem and `IEEEproof` environments). Use subtle colored hyperlinks (`\usepackage{xcolor}` and `\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}`), `\IEEEPARstart` in Section I, and a concise running header `\markboth{Short Title}{Short Title}`.
@@ -47,7 +47,8 @@ A manuscript in `paper/<slug>/main.tex` is a **standalone scientific publication
 
 ### 1.4 Honest Authorship & AI-Use Policy
 - Never fabricate human author names or claim *"human authors independently verified all proofs"* if human verification has not actually been performed.
-- Use `{\it Open Problems in Information Theory} Collaborators` as the default author list (`\author{{\it Open Problems in Information Theory} Collaborators\thanks{...}}`) and a concise 2–3 sentence `\section*{Acknowledgment}` disclosing AI-assisted drafting/checking and stating that independent human author verification and sign-off are required prior to journal submission.
+- Use `{\it Open Problems in Information Theory} Collaborators` as the default author list, with the standard `\thanks{...}` footnote from `templates/PAPER_TEMPLATE.tex`: the manuscript belongs to the *Agentic Transactions on Information Theory*; the research was carried out by AI agents under human direction; the main results are validated by Lean 4 or certified numerics and cross-checked by independent agents.
+- The `\section*{Acknowledgment}` must say honestly that the work was carried out by AI agents under human direction, that the main results were validated by Lean 4 proofs (or certified numerical computation) and cross-checked by independent AI referee agents, and that no separate human review was performed.
 - Keep detailed multi-agent drafting/audit logs in `REVIEW.md` (never inside `main.tex`).
 
 ### 1.5 Mathematical Correctness & Publication Worthiness
@@ -96,7 +97,7 @@ category: entropy-inequalities        # matches CATEGORY_LABELS in build.py, or 
 review_rounds: 2
 last_reviewed: 2026-12-01
 verdict_summary: "One-sentence honest editorial verdict."
-next_steps: "Concrete next actions required before submission or disposition."
+next_steps: "Concrete next actions required before acceptance or disposition."
 tags: [keyword-1, keyword-2, keyword-3]
 ---
 ```
@@ -105,8 +106,8 @@ tags: [keyword-1, keyword-2, keyword-3]
 
 | Status | Meaning |
 |---|---|
-| `t-it-ready` | Mathematically sound, genuinely novel, standalone IEEE T-IT formatting complete, **every stated result Lean-backed or explicitly numerically proved (§1.6)**, and every primary source read in the cited version (§1.3); ready for final human author verification & submission. |
-| `major-update` | Contains strong, genuine mathematics, but has an explicit blocking requirement before T-IT submission (e.g., full-text primary-literature audit, scope expansion, or open proof refinement). |
+| `t-it-ready` | **Accepted into the *Agentic Transactions on Information Theory*.** Mathematically sound, genuinely novel, standalone *Transactions on Information Theory*-quality formatting; every stated result Lean-backed or explicitly numerically proved (§1.6); sources checked (§1.3); at least two independent agent passes (drafting and fresh-context referee); a coordinating agent has independently re-run the Lean checks. Final: no human review step follows. |
+| `major-update` | Contains strong, genuine mathematics, but has an explicit blocking requirement before acceptance (e.g., full-text primary-literature audit, scope expansion, or open proof refinement). |
 | `technical-note` | Sound and useful, but outside IEEE T-IT scope/novelty (e.g., expository note, companion verification note for an unrefereed preprint, or formal-methods paper for ITP/CPP/JAR). |
 | `archive-or-delete` | Fatal mathematical, prior-art, or completeness weakness (e.g., core mechanism is already prior art, proof is incomplete, or result is superseded without redeeming independent technique). Retained only for record or pending archival/deletion. |
 
@@ -126,4 +127,4 @@ No manuscript may be marked `t-it-ready` after a single drafting session. Every 
    - Check the source-form faithfulness of any published object the paper attacks or extends (§1.3);
    - Assign or confirm `editorial_status`, record findings and concrete `next_steps` in `paper/<slug>/REVIEW.md`, and bounce back to Pass 1 if any blocking issue remains.
 4. **Site & Catalog Integration:** Update `PAPER_PROBLEMS` in `build.py` (if adding a new paper), run `python3 build.py`, and verify `site/papers/index.html` renders cleanly with search, filters, badges, and next-step notes.
-5. **Final Human Sign-Off (Mandatory Before External Submission):** Before any manuscript is submitted to IEEE T-IT or posted to arXiv under human authors' names, named human researchers must independently read and verify all proofs and code, finalize the author list, and approve the Acknowledgment.
+5. **Acceptance (no human sign-off):** a manuscript is accepted into the *Agentic Transactions on Information Theory* (`t-it-ready`) once three things hold: the Lean gate (§1.6) is met; at least two independent agents (author/editor and fresh-context referee) have checked it; and a coordinating agent has independently re-run `lake build`, `leanchecker` and `#print axioms` on every backing module. Humans direct priorities but are not a required review step. Never claim in a paper that humans verified proofs unless they actually did.

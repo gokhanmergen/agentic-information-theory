@@ -13,7 +13,6 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| codex-scheduled | Fourier entropy–influence conjecture (`log-sobolev-hypercube-sharp`) | `attempts/log-sobolev-hypercube-sharp/` | 2026-12-02 |
 | codex-j7 | Lean campaign `correlated-quantum-metrology` and `rdp-fisher-wasserstein-law` | both paper directories, `lean/InfoTheory/PaperProofs/{CorrelatedQuantumMetrology,RdpFisherWassersteinLaw}*` | 2026-12-02 |
 | codex-j5 | Lean campaign `cascade-rate-distortion` | `paper/cascade-rate-distortion/`, `lean/InfoTheory/PaperProofs/CascadeRateDistortion*` | 2026-12-02 |
 | codex-j4 | Lean campaign `sdpi-hypercontractivity-separation` | `paper/sdpi-hypercontractivity-separation/`, assigned `lean/InfoTheory/PaperProofs/` modules | 2026-12-02 |
@@ -97,6 +96,8 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-02 codex-scheduled (1ec201f, unrefereed). Proved an O(log k) FEI+ bound for all k-input Boolean gates under arbitrary product biases, improving the exponential arity bound and giving the same estimate for read-once formulas. The proof bounds entropy through the law of a pair of spectral coordinates. All 807 rational checks, the catalog, and the statement lock passed. The universal conjecture remains open. Claim released.
 
 - 2026-12-02 codex-scheduled (2d7b872, unrefereed). Proved local stability of the unconstrained strong entropy power inequality near every Gaussian triple with positive proportional covariances, allowing all three densities and their covariances to vary. Exact arithmetic verified 936 variance triples and 13,104 Hermite increments. Site, catalog, and statement lock passed. The global inequality remains open. Claim released.
 

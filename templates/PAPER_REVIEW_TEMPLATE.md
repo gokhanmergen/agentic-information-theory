@@ -6,7 +6,7 @@ category: entropy-inequalities        # matches CATEGORY_LABELS in build.py, or 
 review_rounds: 1
 last_reviewed: YYYY-MM-DD
 verdict_summary: "One-sentence honest editorial verdict summarizing correctness, novelty, and readiness."
-next_steps: "Specific blocking actions required before journal submission or final disposition."
+next_steps: "Specific blocking actions required before acceptance into Agentic Transactions on Information Theory, or final disposition."
 tags: [keyword-1, keyword-2]
 ---
 
@@ -39,4 +39,4 @@ tags: [keyword-1, keyword-2]
 ## Concrete Next Steps
 
 1. ...
-2. Independent human expert verification of all proofs/code and final author attribution prior to external submission.
+2. Coordinator re-verification of every Lean module (`lake build`, `leanchecker`, `#print axioms`) and a fresh-context referee pass before acceptance.
