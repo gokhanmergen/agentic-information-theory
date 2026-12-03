@@ -171,3 +171,92 @@ entry removed in Round 4.)
 ### Round 1 (2026-11-28)
 
 Theorems 1–4 independently re-derived; BEC identity cross-checked on 400 random tuples.
+
+## Lean campaign (2026-12-02)
+
+Codex-j5 (GPT-6) ran this campaign. The Lean namespace is
+`InfoTheory.PaperProofs.CascadeRateDistortion`. The support modules are
+`CascadeRateDistortionSupport.FiniteWitness` and `CascadeRateDistortionSupport.Scalar`.
+
+| Stated result | Lean theorem or certificate | Verdict |
+|---|---|---|
+| Theorem 1, tensorization and multi-letter operational characterization | — | NONE |
+| Theorem 2, Gaussian operational converse, EPI sharpening and outer-bound witness | `gaussian_witness_variance_algebra` | WEAKER. The scalar posterior and conditional reconstruction variances are checked. The law and mutual-information identifications, both operational bounds and their endpoint consequence remain. |
+| Theorem 3, finite-alphabet suboptimality and unbounded rate gap | `finite_witness_in_outer` and `verification/certify_closed_form_bounds.py` | WEAKER for the theorem. The product-form validity is verified for an arbitrary finite source, test channel and deterministic reconstruction, and the numerical subclaim has separate coverage below. The actual quantized laws, rate/distortion transfer and asymptotic gap remain. |
+| Theorem 3(2), evaluations of the closed-form bounds at `Δ=1/200`, `L=9` | `verification/certify_closed_form_bounds.py` | NUMERIC. This proves the finite evaluations conditional on the analytic formulas. |
+| Theorem 4, binary-erasure Wyner–Ziv corner | `bec_relay_strict`, `bec_gap_from_component_bounds` | WEAKER. Strict pure-relay inequality and the exact universal-bound coefficient comparison are checked. The joint-law witness calculations, corner equality conditions, information identity and time-sharing step remain. |
+| Table I, six grid rows | `verification/certify_closed_form_bounds.py` | NUMERIC for nearest five-place rounding of the closed-form formulas. |
+| Table III, four binary-erasure rows | `verification/certify_closed_form_bounds.py` | NUMERIC for nearest five-place rounding of the rates and downward rounding of the universal bounds. |
+| CSE inner and outer region definitions | Cuff, Su and El Gamal, ISIT 2009, eqs. (3)–(4), Theorems 3.1 and 4.1 | CITED. This row is independent of the proof of the new theorems. |
+| Discussion conjecture and illustrative Lloyd and degraded-hybrid sweeps | — | NONE |
+
+**Unfolding and source check.** The finite witness law is
+`P(x,y) · W(x)(u) · 1[x̂=g(u,y)]` with an arbitrary positive-size finite auxiliary.
+The marginal is exactly `P`. Both ordered conditional mutual informations giving
+the Markov constraints vanish, the distortion is the expected value under the
+witness law, and the two attained rates are precisely `I(X;U|Y)` and
+`I(X,Y;X̂)` in bits. This proof is promoted and adapted from the earlier attempt's
+`Cascade/Glue.lean`. The published CSE paper was checked in the author-hosted
+conference PDF, pp. 1199–1203, especially p. 1201. Equation (4) is the product-form
+outer region with weak inequalities. Equation (3) uses strict inequalities and
+uses `U` for the forwarded index. The manuscript swaps `U,V` and works with the
+closed inner region. The manuscript's distortion is the specialization of
+CSE's more general `d(x,y,z)` to `d(x,z)`. [Published version](https://isl.stanford.edu/~abbas/papers/Cascade%20Multiterminal%20Source%20Coding.pdf#page=3).
+
+The Gaussian scalar module uses the positive noise variance `n = σ_N²`,
+`v = n/(1+n)`, `0 < D < v`, and `w = Dv/(v-D)`. Its two identities are
+`(1 + 1/n + 1/w)⁻¹ = D` and `D²/w = D(1-D/v)`. It does not encode a Gaussian
+measure. The BEC module uses the Core binary entropy in bits, exactly
+`0 < ε < 1` and `0 < q < 1/2`. In the final bound comparison, `A = I(X;V)`
+and `B = I(X;U|V)`. The hypotheses are the exact two part-3 lower bounds and
+their sum identity, with the desired positive bound coefficient fully proved.
+
+**Numerical certificate.** Run `python3 verification/certify_closed_form_bounds.py` from the
+paper directory with `python-flint==0.8.0`. Arb real-ball arithmetic was run
+at 192 bits using exact rational inputs. For the Gaussian tail use
+`Φ(-t) = erfc(t/√2)/2` without subtraction from one. The script checks that entire
+balls lie on the requisite side of each printed bound. In particular it verifies
+`R₂^ub < 1.29534`, elementary lower bound `> 1.45337`, EPI lower bound
+`> 1.74457`, and margins `> 0.15803` and `> 0.44924`.
+Each of the six rows in Table I is additionally checked against exact
+half-unit rounding thresholds. Table III uses the same method for the rates and
+checks the directed floor interval for each universal lower bound. The earlier 60-digit check remains as an
+independent numerical reproduction.
+
+**Remaining proof order and size estimates.**
+
+1. Theorem 1, 900–1,700 lines. Define the finite block outer regions, prove the
+   mutual-information chain rule tensorization direction with `(U,Y^{−i})`,
+   prove the independent product expansion and time sharing, and obtain
+   the cardinality cap using the supporting-hyperplane argument.
+   Then connect the deterministic block code to `IsCascadeAchievable`.
+   Support reduction with all preserved quantities and operational
+   achievability through block coding are the largest steps.
+2. Theorem 2, 3,500–7,000 lines. Promote the measure-level block model, verify
+   the posterior-density and `v₀` Gibbs identities, then prove differentiability,
+   covariance Jacobian, injectivity and change of variables for the posterior
+   mean map. Finish with the entropy-power and Jensen algebra.
+   The global posterior-mean Jacobian step is the hardest.
+3. Theorem 3, 1,500–3,000 lines after Theorem 2. Instantiate the finite witness
+   with the actual quantizer and Gaussian test channel, formalize second-moment
+   error bounds and limiting truncation, then combine them with rate/distortion
+   transfer and the already certified scalar comparisons. Finish the unbounded
+   rate gap by controlling the explicit tail terms as the grid spacing shrinks.
+4. Theorem 4, 800–1,600 lines independent of Theorem 2. Encode the erased bit
+   and BSC witnesses, prove each information identity by chain rule, derive
+   the conditional reverse BSC equality at the corner, apply the Pinsker and
+   strong data-processing estimates, then lift the exact corner to time sharing.
+   The equality characterization for arbitrary randomized reconstructions
+   and all finite auxiliary alphabets is central.
+
+The manuscript keeps the existing theorem statements. Its verification remark
+lists the covered subclaims, its three other remarks are labelled, and the
+explicit interval evaluations are identified in the proof. The editorial
+status stays `major-update`. The prior-art checks in the existing review remain open.
+
+**Verification run.** `lake build InfoTheory.PaperProofs.CascadeRateDistortion`
+passed (6,417 jobs). Kernel replay exited 0 on the main module, `FiniteWitness`
+and `Scalar`. All four headline declarations show only `propext`, `Classical.choice`
+and `Quot.sound`. The statement lock matched all 169 files. Tectonic passed with
+zero errors, undefined references or citations, and overfull boxes. The site
+built in a temporary output directory.

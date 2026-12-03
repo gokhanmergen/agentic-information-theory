@@ -49,6 +49,8 @@
 % Allow a little extra inter-word stretch to avoid lines running into the margin.
 \setlength{\emergencystretch}{2em}
 
+\setlength{\emergencystretch}{3em}
+
 \begin{document}
 
 \markboth{Looseness of the Cuff--Su--El Gamal Outer Bound for Cascade Rate--Distortion}{Looseness of the Cuff--Su--El Gamal Outer Bound for Cascade Rate--Distortion}
@@ -496,7 +498,7 @@ distortion is at most
 for all sufficiently large $n'$. Hence $(R_1, R_2) \in \Rop(P_{X,Y}, d, D)$.
 \end{IEEEproof}
 
-\begin{remark}[The local-randomness obstruction]\label{rem:local-rand}
+\begin{remark}[The local-randomness obstruction, not formally verified]\label{rem:local-rand}
 Because $\Rout$ tensorizes (Theorem~\ref{thm:tensor}, Part~1), an $n$-letter
 witness $(U^{(n)}, \Xhat^n)$ in $\Rout$ satisfies
 $\frac{1}{n}I(X^n; U^{(n)} \mid Y^n) \le R_1$ and
@@ -883,7 +885,7 @@ which divides by $\ln 2$ to give~\eqref{eq:conv-basic}. Replacing
 $\frac{1}{2}\log_2(1 + \sigma_N^{-2} 2^{-2 R_1})$, yielding~\eqref{eq:conv-epi}.
 \end{IEEEproof}
 
-\begin{remark}[Common randomness at Nodes~1 and~2]\label{rem:common-rand}
+\begin{remark}[Common randomness at Nodes~1 and~2, not formally verified]\label{rem:common-rand}
 Theorem~\ref{thm:gauss-conv} remains valid if Nodes~1 and~2 share a random
 variable $K$ independent of $(X^n, Y^n)$ (unavailable to Node~3) and use maps
 $\tilde{f}_1(\cdot, K)$, $\tilde{f}_2(\cdot, \cdot, K)$ with the same message
@@ -901,7 +903,7 @@ $D \mapsto (\sqrt{D} + \eta_X)^2$, after which the argument above applies. (An a
 coordination is~\cite[Thm.~2]{CPC10}.)
 \end{remark}
 
-\begin{remark}[Geometric intuition]
+\begin{remark}[Geometric intuition, not formally verified]
 Why does $R_2$ blow up as $R_1 \downarrow \RWZ(D_G)$? Approaching the
 Wyner--Ziv rate forces the conditional error $\|X^n - T^n\|^2/n$ close to its
 floor $v_0$, leaving virtually no MSE budget ($D_G - v_0 \to 0$) for the second
@@ -1148,7 +1150,8 @@ R_2 - R_2^*(\delta)
 \]
 proving~\eqref{eq:unbounded-gap}.
 
-\emph{Proof of Part~2.} Evaluating the closed-form expressions
+\emph{Proof of Part~2.} The numerical inequalities in this part are
+numerically proved by certified interval arithmetic. Evaluating the closed-form expressions
 \eqref{eq:R1-ub}--\eqref{eq:R2-ub} and~\eqref{eq:finite-lb} (with $\gamma \to 0$)
 at $\Delta = 5 \times 10^{-3}$ and $L = 9.0$ ($M = 1800$, $K = 3601$), all
 Gaussian tail terms $T(\cdot)$ are below $2 \times 10^{-8}$ (specifically
@@ -1159,7 +1162,7 @@ outward-rounded bounds $\eta_X \le 2.50001 \times 10^{-3}$,
 $\eta_Y \le 2.50334 \times 10^{-3}$, and
 $\eta_{\Xhat} \le 2.50021 \times 10^{-3}$. Evaluating~\eqref{eq:R1-ub}--\eqref{eq:R2-ub}
 and~\eqref{eq:finite-lb} directly from these exact closed-form expressions
-(in 60-significant-digit arithmetic, rounding each reported bound outward) gives $R_1^{\mathrm{ub}} \le 0.50383$,
+with outward-rounded interval bounds gives $R_1^{\mathrm{ub}} \le 0.50383$,
 $D_G^{\mathrm{ub}} \le 0.25693$, $v_0^{\mathrm{lb}} \ge 0.24867$,
 $D_G^{\mathrm{ub}} - v_0^{\mathrm{lb}} \le 0.00825$,
 $R_2^{\mathrm{ub}} \le 1.29534$~bits, and
@@ -1175,8 +1178,9 @@ EPI lower bound of at least $1.74457$~bits). Choosing $\delta > 0$ sufficiently
 small (and $L_\delta$ sufficiently large) preserves the strict inequality.
 \end{IEEEproof}
 
-Table~\ref{tab:analytical} records the purely analytical bounds across grid
-spacings $\Delta \in [10^{-4}, 10^{-2}]$.
+Table~\ref{tab:analytical} records the analytical bound formulas across grid
+spacings $\Delta \in [10^{-4}, 10^{-2}]$. Certified intervals determine
+each displayed rounding.
 
 \begin{table}[t]
 \centering
@@ -1471,7 +1475,8 @@ Table~\ref{tab:bec} compares the outer bound~\eqref{eq:bec-outer}, pure
 relaying~\eqref{eq:bec-relay}, pure recompression, a numerical sweep over
 degraded hybrids $X - U - V$ (which attains its minimum at pure relaying
 $\alpha = 0$ in all tested cases), and the universal lower
-bound~\eqref{eq:bec-univ-lb}.
+bound~\eqref{eq:bec-univ-lb}. The displayed roundings of the closed-form
+rates and gaps are numerically proved by certified interval arithmetic.
 
 \begin{table}[t]
 \centering
@@ -1505,6 +1510,16 @@ at the Wyner--Ziv corner; making this rigorous requires a stability version of
 the Wyner--Ziv converse, which we do not pursue. Proving
 $\frac{1}{n}I(\Xhat^n; E^n) = \Omega(1)$ for arbitrary deterministic vector
 quantizers would be a discrete analog of Theorem~\ref{thm:gauss-conv}.
+
+\begin{remark}[Formal verification]
+The finite product-form outer-bound membership argument in
+Theorem~\ref{thm:finite}, the scalar variance identities in the Gaussian
+witness of Theorem~\ref{thm:gauss-conv}, and the strict pure-relay inequality
+and final bound comparison of Theorem~\ref{thm:bec} were verified in Lean~4.
+The tensorization and operational claims, the Gaussian distribution
+calculations, the finite-alphabet rate transfer, and the remaining
+binary-erasure information identities await formal verification.
+\end{remark}
 
 \section{Discussion and Open Problems}\label{sec:discussion}
 
