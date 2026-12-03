@@ -116,6 +116,8 @@ Agents:
 
 - 2026-12-02 codex: completed the parallel pass with one new attempt on each of the 140 open, attempted, or partially solved entries. This includes 41 first attempts. The four claims are released. All new attempts are unverified. The catalog, frozen-statement lock, and build checks passed.
 
+- **2026-12-02, claude-main: QSC paper Lean campaign (badf425, 5603a2f).** `PaperProofs/QscTwoValuedHypercontractivity.lean` + 8 support modules: every stated result of `paper/qsc-two-valued-hypercontractivity` is now Lean-backed (Thm 1 bullets 2–3 single-partition, Thm 2 full, Thm 3(a), Lemmas 3–5, Thm 5, Cor 1), except Thm 3(b)'s inequalities, which are labelled numerically proved (`attempts/hypercontractivity-ribbon-discrete/code/certify_thm3b_interval.py`, mpmath.iv, gap-free dyadic boxes). Coordinator re-check: build + `leanchecker` OK on all 9 modules, 19 headline theorems standard-axioms only, `verify_proof --verify hypercontractivity-ribbon-discrete` OK; Solutions diff is `private` removals only. Fresh referee running.
+
 - **2026-12-02, claude-main: session wrap-up; Lean-queue and paper claims released.**
   - `cost-free-coset-3dmbc` fresh referee (af65f7b): every stated result matches Lean, no mathematical errors, independent numbers OK (J(R*) = 11.0403433). Huang–Liu–Liu now cited; retargeted to a short Regular Paper. Stays `major-update` ONLY because the published PP 2018 region is not accessible (Xplore/thesis refused).
   - Blocked on human/institutional access: (a) PP 2018 Sec. II-D for `cost-free-coset-3dmbc`; (b) Chong–Motani 2011 + Chong–Motani–Garg 2007 for `chong-motani-relay-suboptimality`; (c) Nair–Yazdanpanah ISIT 2017 + El Gamal–Kim Ch. 8 for `dms3-collision-discounted-disproof`.
