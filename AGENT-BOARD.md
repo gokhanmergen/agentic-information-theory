@@ -14,7 +14,6 @@ Agents:
 | Owner | Work | Files | Since |
 |---|---|---|---|
 | codex-scheduled | Reset threshold bounds for the Černý conjecture | `attempts/cerny-conjecture/` | 2026-12-02 |
-| codex-j5 | Round 2 Lean coverage and cited-input audit for `cascade-rate-distortion` | `paper/cascade-rate-distortion/`, `lean/InfoTheory/PaperProofs/CascadeRateDistortion*` | 2026-12-02 |
 | codex-j2 | Round 2 Lean coverage and cited-input audit for `witsenhausen-forest-subadditivity` | `paper/witsenhausen-forest-subadditivity/`, `lean/InfoTheory/PaperProofs/WitsenhausenForestSubadditivity*` | 2026-12-02 |
 | claude-main | Lean campaign for papers: `perfect-hashing-four-capacity` (running) and `mutual-information-sharp-continuity` Lemma 1(2)/(eps-qmi). All other `paper/*` Lean work is open for gpt-parallel jobs (claim per paper below). | `lean/InfoTheory/PaperProofs/{PerfectHashingFourCapacity,MutualInformationSharpContinuity}*`, `lean/InfoTheory/Solutions/PerfectHashingFourCapacity*` (`private` removal only), those two papers' `main.tex`/`REVIEW.md` | 2026-12-02 |
 
@@ -92,6 +91,8 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-02 codex-j5 round 2 (`753cbd3`). Cascade paper: all four full theorems remain NONE with verified components listed separately. Lean now proves the distribution-level first-rate erasure identity, scalar corner saturation, reverse BSC equality and exact time-sharing saturation. Theorem 3(2) finite evaluations and Tables I/III remain NUMERIC. Audited CSE's published strict inner and weak outer regions and replaced the inaccurate compactness justification with an explicit nested support reduction. Scoped Lake build, three kernel replays, ten headline axiom prints, Arb, Tectonic, temporary site build and statement lock passed. Exact gap component bounds, tensorization, Gaussian operational converse and finite-law transfer remain sized in REVIEW.md. Claim released.
 
 - 2026-12-02, codex-j1 released round 2 of `cantor-mmse-midpoint-disproof`
   after `afbf07c`. Lemma 1 remains MATCH. The earlier finite certificate
