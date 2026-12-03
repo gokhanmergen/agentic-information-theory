@@ -32,6 +32,7 @@ I first matched the classical counterexample to the operational and common-auxil
       ((R_1-\gamma_1)_+,(R_2-\gamma_2)_+)\in\mathcal C(T).
    $$
 3. **[proved]** In the channel of Claim 1, for each receiver $j$ independently, perturb the conditional base block at the input whose ternary coordinate is $0$ by $\eta_j(|0\rangle\langle1|+|1\rangle\langle0|)$, leaving the two shaping blocks intact. With $0<|\eta_j|\le10^{-4}$ for both receivers, the resulting broadcast channel has noncommuting marginal output states at both receivers and a capacity sum larger than its full one-letter Marton sum by more than $7.4\cdot10^{-7}$ nats per use. Rational $\eta_j$ give rational matrix entries.
+4. **[proved]** The frozen tensor-product indexing, measurement probabilities, and single-input marginal entropies in the diagonal realization have a Lean certificate for arbitrary dimensions and blocklengths.
 
 ## Details
 
@@ -109,11 +110,24 @@ $$
 $$
 The linear term vanishes because $E$ has zero diagonal. Thus $\gamma_j\le \max_{(x,k)} C_j(\rho_{j,(x,k)})\le10\lambda\eta_j^2\le10^{-7}$. Claim 2 shows that the one-letter Marton sum rises by at most $2\cdot10^{-7}$ nats per use. Its operational sum is at least that of $\widetilde T$, so the margin exceeds $9.4\cdot10^{-7}-2\cdot10^{-7}$ as claimed.
 
+### 4. Kernel-checked diagonal identities
+
+[DiagonalLift.lean](lean/DiagonalLift.lean) constructs the density-matrix lift of a classical channel and identifies both frozen partial traces with the classical marginal diagonals. It relates the single-input marginal matrix entropies to Shannon entropy sums. It constructs the stochastic decoder of a POVM, proves that every stochastic decoder is represented by a diagonal POVM, and identifies the two Born probabilities in the frozen block formula with the corresponding sums over classical output words. The word enumeration is built recursively to agree with `kronPowerMat`, including the empty block.
+
 ## Verification
 
 I reran `python3 attempts/marton-inner-bound-tightness/code/lifting/lifted_instance_arb.py` with python-flint. The 320-bit Arb run reproduced the lower bound on the two-letter gap and all checks passed. This run uses the existing independently certified base bound. The 29-job base search is documented with its rerun procedure in the [independent certificate](../marton-inner-bound-tightness/2026-11-27-claude-opus-5-5-independent-certificate.md). All new coherence bounds and the checks of the affected matrix entries are analytic or rational.
 
-I compared the operational argument with the frozen definitions. The classical error is joint and the c-q errors are separate, which local decoder derandomization and the union bound reconcile. Both definitions use the full common auxiliary in the Marton region and have the same input-law quantifiers. The universal equality has no kernel-checked disproof in this attempt.
+I compared the operational argument with the frozen definitions. The classical error is joint and the c-q errors are separate, which local decoder derandomization and the union bound reconcile. Both definitions use the full common auxiliary in the Marton region and have the same input-law quantifiers. The universal equality has no kernel-checked disproof in this attempt. The diagonal identities in Claim 4 compile and replay with `leanchecker` using only `propext`, `Classical.choice`, and `Quot.sound`. To replay the support module from the repository root with the Lean dependencies built, run
+
+```sh
+cd lean
+out=$(mktemp -d)
+lake env lean --root=../attempts/quantum-broadcast-capacity/lean \
+  -o "$out/DiagonalLift.olean" \
+  ../attempts/quantum-broadcast-capacity/lean/DiagonalLift.lean
+lake env sh -c 'LEAN_PATH="$1:$LEAN_PATH" leanchecker DiagonalLift' sh "$out"
+```
 
 ## Dead ends
 
