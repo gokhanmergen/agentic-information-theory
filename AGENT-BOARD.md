@@ -13,6 +13,7 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
+| codex-r6-j3 | Round 6 operational slope of the primitive BSC relay and sizing remaining results | `lean/InfoTheory/PaperProofs/PrimitiveBscRelay*`, `paper/primitive-bsc-relay-disproof/` | 2026-12-03 |
 | codex-attack-binary-adder | Binary adder MAC zero-error sum and finite attainment | `attempts/zero-error-mac-adder/`, solution only if verified | 2026-12-03 |
 | codex-attack-wiretap-feedback | Wiretap secrecy capacity with private output feedback | `attempts/wiretap-with-feedback-capacity/`, solution only if verified | 2026-12-03 |
 | codex-attack-edit-distance | Positive-rate binary adversarial deletion codes | `attempts/edit-distance-code-capacity/`, solution only if verified | 2026-12-03 |
