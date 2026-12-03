@@ -1,3 +1,4 @@
+import InfoTheory.PaperProofs.RdpFisherWassersteinLawSupport.ConditionalDistortion
 import InfoTheory.PaperProofs.RdpFisherWassersteinLawSupport.GaussianScoreEquality
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Algebra.Order.Floor.Semiring
@@ -12,7 +13,9 @@ The profile estimates here apply to `J = E[‖s_X(X)‖²]` and
 `K = Tr(Σ⁻¹)` once the analytic inequality `K ≤ J` and the
 high-rate law for the source are available. They isolate the scalar
 monotonicity, equality range, and the two distinct critical budgets
-in Corollary 1.
+in Corollary 1. `ConditionalDistortion` proves the posterior energy
+splitting, the normalized residual moment, and the quadratic transport
+upper bound used in Lemma 3 and the pointwise converse.
 -/
 
 open Filter Set
@@ -275,6 +278,10 @@ end InfoTheory.PaperProofs.RdpFisherWassersteinLaw
 
 run_cmd do
   for result in [
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.conditional_distortion_decomposition,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.reconstruction_distortion_decomposition,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.scaled_reconstruction_residual_moment,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.squaredWassersteinCost_le_reconstruction_bias,
       ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.ae_constant_of_zero_weak_gradient,
       ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.density_eq_normalized_exp_of_weak_score,
       ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.gaussian_density_of_linear_weak_score,
