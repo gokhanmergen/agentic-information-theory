@@ -9,7 +9,7 @@ status: unverified
 
 ## Summary
 
-The normalized Cheraghchi–Ribeiro dual law is attainable for every geometric duplication probability \(0<p\le1/4\). This gives an exact capacity formula and determines the unique capacity-achieving run-length distribution, including its exponential decay rate and polynomial prefactor order. The inverse has an explicit finite test for attainability up to a unique threshold in \((1/4,1/2)\). Above the threshold it eventually has negative mass at every even run length and the upper bound is strict.
+The normalized Cheraghchi–Ribeiro dual law is attainable exactly up to a unique geometric duplication threshold \(421/1000<p_*<211/500\). This gives an exact capacity formula and determines the unique capacity-achieving run-length distribution on \(0<p\le p_*\), including its exponential decay rate and polynomial prefactor order. The proof is analytic for \(p\le1/4\) and uses a uniform interval-arithmetic certificate to cover the rest of the attainable range. Above the threshold the upper bound is strict.
 
 ## Approach
 
@@ -58,6 +58,8 @@ This is the logarithmic-binomial expectation inverse of Cheraghchi and Ribeiro [
 3. **[proved]** If \(\rho<2p\), then \(B_r<0\) for every sufficiently large even \(r\), and \(C_{\mathrm{dup}}(p)<-\ln\rho/(q\ln2)\). This applies for all \(1/2\le p<1\).
 
 4. **[proved]** There is a unique \(p_*\in(1/4,1/2)\) with \(\rho(p_*)=2p_*\), and \(\rho(p)\ge2p\) exactly when \(p\le p_*\). For each such \(p\) the inverse masses are eventually all positive, including at \(p_*\). The explicit cutoff in (10) reduces dual attainability to the signs of finitely many even-indexed \(B_r\). Whenever the bound is attained in this regime, its optimizer has the tail in (5).
+
+5. **[proved]** The dual law is attainable for every \(p\le p_*\), with strictly positive mass at every input run length. Thus (4) and (5) hold on the entire interval \(0<p\le p_*\). A rigorous interval-arithmetic calculation gives \(421/1000<p_*<211/500\). The certificate covers closed parameter intervals and includes exact attainment at \(p_*\).
 
 ## Details
 
@@ -212,15 +214,56 @@ The integrand factor \((1-p^2t^2)^{-2}\) is at most \(1+[(1-p^2)^{-2}-1]t^2\) by
 
 By (2), \(\rho(p)\ge2p\) if and only if \(\Psi(p)\le1\) in this range. Hence there is a unique \(p_*\) with \(\Psi(p_*)=1\), and §2 puts \(p_*>1/4\). For \(p\ge1/2\), \(\rho<2p\) directly. This finishes the proof of Claim 4.
 
+### 5. Positivity throughout the attainable range
+
+Consider \(1/4\le p\le1/2\) with \(a=p/\rho\le1/2\), and retain the notation of §4. The numerical certificate proves uniformly on the full interval \(1/4\le p\le1/2\) that
+\[
+    J<3,\qquad L_0<7/25,\qquad
+    \mathbb E[(T-1/2)^3]>9/500.
+\tag{11}
+\]
+For \(k=1\), \(g(2)-g(1)>0\) by the positive quadratic term in its expansion in §2, and \(h\le\ln2\), giving \(\mathbb E T>1/2\). For \(k=3\), \((t-a)^3\ge(t-1/2)^3\) pointwise, so (11) gives positivity. For odd \(k\ge5\), on \(0<t<1/2\) use
+\[
+\frac{t(1-2t)^k}{1-t}
+ \le t(1-2t)^{k-1}
+ \le \frac1{2k}(1-1/k)^{k-1}
+ \le \frac{e^{-4/5}}{2k}.
+\]
+The maximum in the middle inequality is at \(t=1/(2k)\). It follows that \(\mathbb E[(X_-/\lambda)^k] \le (J-1)e^{-4/5}/(2k)<e^{-4/5}/k\). The positive part is bounded below in §4 by \(c_0/\sqrt{k}-e^{-\gamma k}\), where \(c_0>e^{-39/50}/2\) by (11). The certificate checks \(\sqrt5\, e^{-39/50}/2>e^{-4/5}+5(3/4)^{20}\). Since \(ke^{-\gamma k}\) decreases for \(k\ge5\), this proves positivity for every remaining odd \(k\). With Claims 2 and 3, this determines the exact parameter range.
+
+For the first two estimates in (11), the code partitions \(p\in[1/4,1/2]\) into intervals of width \(1/64\) and bounds the integrands by monotone Riemann sums within each interval. Below \(x=1/(1+p)\), put \(u=-\ln x\), \(v=-\ln d(x)\). The function \(A=1/u-1/v\) is increasing in \(p\) because \(d(x)\) decreases in \(p\). It increases in \(x\) since \(v=\int_x^1dt/[t(1-pt)]\ge u/(1-px)\), so
+\[
+\frac{d}{dx}(1/u-1/v)=\frac1{xu^2}-\frac1{x(1-px)v^2}\ge0.
+\]
+The program extends this lower branch up to \(1/(1+p_{\mathrm{lower}})\) for each parameter interval and takes upper endpoints in \(p\) and each \(x\)-cell. On the first cell, \(A\le\ell/[u(u+\ell)]\), where \(\ell=-\ln(1-p_{\mathrm{upper}})\), since \(0\le v-u\le \ell\). This integrates exactly with \(dx/x\). The first cell has \(A<1/2\) and contributes zero to \(L_0\). On the other cells \(dx/x\) and \(dx/(1-x)\) are integrated against constant upper bounds.
+
+Above \(x=1/(1+p)\), change variables to \(z=(1-x)/(px)\in(0,1)\). Put \(G(y)=1/y-1/(-\ln(1-y))\), extended by \(G(0)=1/2\) and \(G(1)=1\). It is increasing and convex, from the integral representation
+\[
+G(y)=\int_0^1\int_0^1 v(1-t y)^{v-1}\,dt\,dv
+\]
+for \(0<y<1\). In these variables \(A=G(pz/(q+pz))+G(z)-G(pz/(1+pz))\ge1/2\). The integration weights for \(\ln J\) and \(L_0\) are \(p\,dz/(1+pz)\) and \(dz/[z(1+pz)]\), respectively. The code bounds \(A\) by monotonicity of the separate terms in \(p,z\) and integrates upper bounds for these weights. On the first cell, \(0\le A-1/2\le z\), using the chord \(G(y)\le(1+y)/2\) and \(pz/(q+pz)\le z\), so the \(1/z\) factor is integrable. Each branch uses 256 cells. These estimates bound the integrals for every \(p\) in each closed parameter interval.
+
+For the cubic estimate and the threshold bracket the code evaluates a power series for \(g(s)\). The coefficient of \(p\) in (1) is \(s\ln s\). For \(k\ge2\) the coefficient of \(p^k\) is
+\[
+ \binom{s+k-1}{k}\left[(-1)^{k+1}J_{k,1}-J_{k,s}\right],
+\quad
+ J_{k,s}=\int_0^1\frac{(1-u)^{k-1}u^{s-1}}{-\ln u}\,du.
+\]
+This follows from the binomial expansion in \(pt\) under (1). Order one is integrated as a combined difference, and all higher orders are individually integrable and dominated by the corresponding convergent series with \(J_{k,s}\le\ln2\). The recurrence \(J_{k+1,s}=J_{k,s}-J_{k,s+1}\) starts at \(J_{2,s}=\ln(s+1)-\ln s\). The absolute tail is bounded by twice the first omitted binomial term divided by one minus an upper bound on the ratios of successive binomial terms, using \(p\le p_{\mathrm{upper}}\). The cubic comparison uses degrees through 64 for \(1\le s\le4\) and all 256 parameter intervals of width \(1/1024\). The threshold check sums \(s\le80\), using degrees through 320, and bounds the remaining summands by \(\sum_{s>80}(2p)^s\) since \(e^{g_p(s)-h(p)s}\le1\). It proves \(\Psi(421/1000)<1<\Psi(211/500)\). All real evaluations in these bounds use 512-bit Arb balls.
+
 ## Verification
 
-The result is analytical. I checked the three Jacobians separately, the convergence of the separated integrals after taking differences, the closed-interval direction in the weak-limit argument, and nonnegative normalization at exact equality. For the explicit interval I checked both displayed integer inequalities in exact arithmetic. I also checked the equal-endpoint case in (10), where the inverse first moment gives the needed polynomial separation. The formula applies to the run channel and mean cost of the frozen Lean model. Its global convexity proposition remains open, and this attempt has no Lean certificate.
+Claims 1–4 are analytical. Claim 5 uses a reproducible interval-arithmetic certificate. I checked the three Jacobians separately, the convergence of the separated integrals after taking differences, the closed-interval direction in the weak-limit argument, and nonnegative normalization at exact equality. For the explicit interval I checked both displayed integer inequalities in exact arithmetic. I also checked the equal-endpoint case in (10), where the inverse first moment gives the needed polynomial separation. The formula applies to the run channel and mean cost of the frozen Lean model. Its global convexity proposition remains open, and this attempt has no Lean certificate. Reproduce all bounds of Claim 5 from the repository root with Python and python-flint 0.9.0.
+
+```sh
+python3 attempts/binary-duplication-channel/code/dup_dual_exactness.py
+```
 
 I checked Mitzenmacher [1, §§II, IV–VI], the published Cheraghchi–Ribeiro paper [2, §III and conclusion] via its public author-posted copy, and the equivalent author preprint equations used here. [2] supplies the dual family and identifies actual channel-output attainability as the missing step. I also checked Iyengar–Siegel–Wolf [3, Corollary 24], the survey [4], and the exact-capacity results on other sticky models in [5, 6]. Searches for “geometric sticky channel exact capacity Cheraghchi Ribeiro binomial inverse,” “geometric sticky channel Hausdorff geometric mixture,” and “geometric sticky Cheraghchi mixture exact capacity small duplication” found no earlier attainability proof for the geometric repeat law in (4). Related known exact capacities concern other repetition laws or additive noise on whole runs. The [earlier small-duplication attempt](2026-12-02-codex-scheduled.md) proves an exponentially small gap to the same upper bound, and the [optimizer attempt](2026-12-02-codex-sync-duplication.md) proves a universal exponential upper envelope with exponent \(U\) at equality. Equation (5) determines the actual exponential rate and prefactor order in the solved interval.
 
 ## Dead ends
 
-Diagonal dominance of the inverse only controls finitely many run lengths. It also leaves open whether a very late inverse sign first obstructs equality. The moment representation resolves every sign up to \(p=1/4\) and the asymptotic sign on either side of \(p_*\). For \(1/4<p\le p_*\), the finite test leaves open which parameters have a negative coefficient among the remaining even indices. Outside the exact regime, differentiating the dual value does not settle the convexity of the capacity. The capacity can depart strictly from the dual value, as Claim 3 shows.
+Diagonal dominance of the inverse only controls finitely many run lengths. It also leaves open whether a very late inverse sign first obstructs equality. The moment representation gives all signs up to \(p=1/4\) and the asymptotic sign on either side of \(p_*\). The certificate completes the signs for \(1/4<p\le p_*\). Outside the exact regime, differentiating the dual value does not settle the convexity of the capacity. The capacity can depart strictly from the dual value, as Claim 3 shows.
 
 ## References
 
