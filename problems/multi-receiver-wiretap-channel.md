@@ -88,6 +88,8 @@ leaving the general secrecy capacity open.
   eavesdropper $Z$ and two legitimate receivers $Y_1, Y_2$, however, no computable single-letter
   formula for $C_s(W)$ is known.
 
+- **Generic Eve reduction and parallel exactness (2026-12-03):** When Eve’s likelihood columns span the symmetric-matrix space after taking outer products, the published Chia–El Gamal bound needs at most one active private layer per cloud. Computability reduces effectively to positive rational channels with this span. For parallel legitimate channels with Eve conditionally independent across streams given her fresh observed state, the capacity is the minimum of the individual wiretap capacities. A separate binary-input example has zero common-prefix bound and positive capacity. General computability remains open.
+
 ## References
 
 - A. D. Wyner, "The wire-tap channel," *Bell Syst. Tech. J.*, vol. 54, no. 8, pp. 1355–1387, 1975.
@@ -99,7 +101,7 @@ leaving the general secrecy capacity open.
   Jan. 2010, Lecture 23, pp. 23–21 to 23–25.
 - A. El Gamal and Y.-H. Kim, *Network Information Theory*, Cambridge Univ. Press, 2011, Ch. 22.
 - Y.-K. Chia and A. El Gamal, "Three-receiver broadcast channels with common and confidential
-  messages," *IEEE Trans. Inf. Theory*, vol. 58, no. 5, pp. 2838–2849, 2012 (arXiv:0910.1407).
+  messages," *IEEE Trans. Inf. Theory*, vol. 58, no. 5, pp. 2748–2765, 2012 (arXiv:0910.1407).
 - I. Bjelaković, H. Boche, and J. Sommerfeld, "Secrecy results for compound wiretap channels,"
   *Probl. Inf. Transm.*, vol. 49, no. 1, pp. 73–98, 2013.
 - E. Ekrem and S. Ulukus, "The secrecy capacity region of the Gaussian MIMO multi-receiver wiretap
