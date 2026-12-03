@@ -1,4 +1,4 @@
-import InfoTheory.PaperProofs.RdpFisherWassersteinLawSupport.WeakScore
+import InfoTheory.PaperProofs.RdpFisherWassersteinLawSupport.SobolevScore
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Algebra.Order.Floor.Semiring
 import Mathlib.Order.Filter.Finite
@@ -285,7 +285,15 @@ run_cmd do
       ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.weak_score_mixed_moment,
       ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.fisher_trace_square_of_weak_score,
       ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.coefficient_between_thresholds,
-      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.coefficient_eq_zero_of_above] do
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.coefficient_eq_zero_of_above,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.weak_square_rule_of_L2_approximation,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.weak_score_of_L2_approximation,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.weak_score_of_sobolev_gradient,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.square_root_score_memLp,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.weak_score_of_sqrt_density,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.square_root_score_energy,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.square_root_score_energy_of_weak_gradient,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.fisher_trace_square_of_sqrt_density] do
     let axioms ← Lean.collectAxioms result
     let extra := axioms.filter fun ax => !#[``propext, ``Classical.choice, ``Quot.sound].contains ax
     unless extra.isEmpty do

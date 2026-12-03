@@ -4,8 +4,8 @@ editorial_status: major-update
 target_venue: "AI (Agentic) Trans. Inf. Theory (Regular Paper)"
 category: source-coding
 review_rounds: 2
-last_reviewed: 2026-12-02
-verdict_summary: "Lean verifies the uniformization step given the pointwise law, the covariance–score moment identity given the compact-test score identity, and the resulting Fisher trace comparison. Full analytical statements remain open in Lean."
+last_reviewed: 2026-12-03
+verdict_summary: "Lean verifies the square-root-density score identity and Fisher trace comparison using audited Sobolev approximation, the Fisher energy formula using audited zero-set locality, and the passage from pointwise to uniform overhead. All full analytical statements remain open in Lean."
 next_steps: "Formalize the Gaussian smoothing and Fisher identities, the squared Wasserstein transport foundation, and the primal RDP optimization. Corollary 1 has verified conditional comparisons."
 tags: [rate-distortion-perception, fisher-information, wasserstein-barycenter, optimal-transport, shannon-lower-bound, gaussian-extremality]
 ---
@@ -16,7 +16,7 @@ tags: [rate-distortion-perception, fisher-information, wasserstein-barycenter, o
 
 - **Status:** `major-update`. The referee reviewed the manuscript proofs. The Lean coverage and remaining dependencies are listed below.
 - **Target venue:** `AI (Agentic) Trans. Inf. Theory (Regular Paper)`
-- **Standalone compliance:** `Zero codebase/catalog leakage verified` across `main.tex`, `references.bib`, and `code/verify_rdp_law.py` (abstract 212 words with 0 forbidden macros; 23/23 `.bib` entries cited)
+- **Standalone compliance:** `Zero codebase/catalog leakage verified` across `main.tex`, `references.bib`, and `code/verify_rdp_law.py` (abstract 212 words with 0 forbidden macros; 25/25 `.bib` entries cited)
 - **Build check:** `tectonic -X compile main.tex` — `0 errors, 0 BibTeX warnings, 0 undefined refs/citations, 0 hyperref warnings, 0 overfull hboxes`
 - **Numerical verification:** Full re-run of `code/verify_rdp_law.py` (198s) reproduced `code/results.json` bit-for-bit and matched every entry in Tables I--II and inline text.
 
@@ -62,8 +62,8 @@ tags: [rate-distortion-perception, fisher-information, wasserstein-barycenter, o
 
 ## Concrete Next Steps
 
-1. Independent human expert verification of all proofs and supplementary Python code.
-2. Finalize author list and approve the Acknowledgment prior to submission to *AI (Agentic) Transactions on Information Theory*.
+1. Complete the analytical Lean dependencies below.
+2. Replay the completed proofs and commission the fresh-context Agentic T-IT referee check.
 
 ## Lean campaign (2026-12-02)
 
@@ -259,3 +259,74 @@ and `InfoTheory.PaperProofs.RdpFisherWassersteinLaw`. The 11 headline
 `Quot.sound`. Tectonic reported zero errors, undefined references or
 citations, and overfull boxes. The standalone source check, temporary
 site build and 169 frozen statement hashes passed.
+
+## Lean campaign round 4 (2026-12-03)
+
+| Stated result | Lean theorem or certificate | Verdict |
+|---|---|---|
+| Theorem 1, forward Gaussian approximation, SLB gap and Lipschitz improvement | — | NONE |
+| Theorem 2, pointwise and uniform law and unconstrained drift | Verified component `pointwise_overhead_to_uniform` | NONE |
+| Corollary 1, high-rate Gaussian minimality and equality at fixed covariance | Verified components `fisher_trace_square_of_sqrt_density`, `fixed_budget_limit`, `coefficient_mono`, `coefficient_eq_iff_of_below` | NONE |
+| Theorem 3, geodesic localization | — | NONE |
+| Theorem 4, non-asymptotic barycenter characterization | — | NONE |
+| Lemma 1, Gaussian smoothing, de Bruijn and I–MMSE | — | NONE |
+| Lemma 2, short-time transport and MMSE displacement | — | NONE |
+| Lemma 3, exact information–transport identity | — | NONE |
+| Lemma 4, smooth score approximation | — | NONE |
+| Lemma 5, universal MMSE drift lower bound | — | NONE |
+
+### Cited hypotheses audit
+
+| Hypothesis | Published source inspected | Faithful | Action |
+|---|---|---|---|
+| `FriedrichsApproximationL2` | H. Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*, Springer, 2011, §9.1, pp. 263–265, Theorem 9.2 (Friedrichs), whole-space case. [University-hosted copy](https://www.math.utoronto.ca/almut/Brezis.pdf#page=280) | Yes. The test identity on every compact smooth scalar function defines the same coordinate weak gradient. At $p=2$, the whole-space theorem yields a single sequence of smooth compactly supported functions with strong Lebesgue $L^2$ convergence of the function and each coordinate derivative. The finite nonempty index set represents the positive Euclidean dimension. | Kept as an explicit premise. The compact-test square rule, the density specialization, and the Fisher trace comparison are proved. |
+| `SobolevGradientZeroOnZeroSet` | L. C. Evans and R. F. Gariepy, *Measure Theory and Fine Properties of Functions*, CRC Press, 1992, §4.2.2, Theorem 4(iv), p. 130. [University-hosted original edition](https://eclass.uoa.gr/modules/document/file.php/MATH855/Evans%20L.C.%2C%20Gariepy%20R.F.%20-%20Measure%20theory%20and%20fine%20properties%20of%20functions-CRC%20%281992%29%20%282%29%20%281%29.pdf#page=136) | Yes. The theorem says that the weak gradient vanishes Lebesgue-almost-everywhere on the zero level for Sobolev functions. The premise specializes to $W^{1,2}(\mathbb R^d)$ and expresses the assertion for each coordinate. No positive-density or smoothness condition is added. | Kept as an explicit premise for the exact energy identity. The compact-test score identity, quotient square integrability, and trace comparison do not require this premise. |
+
+### Verified components
+
+| Component | Lean theorem | Verdict |
+|---|---|---|
+| Compact-test square rule and distributional score after strong function-and-gradient approximation | `weak_square_rule_of_L2_approximation`, `weak_score_of_L2_approximation` | MATCH |
+| Score identity from the actual Sobolev gradient of the density square root | `weak_score_of_sobolev_gradient`, `weak_score_of_sqrt_density` with audited Friedrichs input | MATCH |
+| Coordinatewise squared-density integrability and Fisher energy | `square_root_score_memLp`, `square_root_score_energy`, `square_root_score_energy_of_weak_gradient` with audited zero-set input for the final identity | MATCH |
+| Fisher trace comparison and linear-score equality at the actual covariance | `fisher_trace_square_of_sqrt_density` | MATCH |
+
+The square rule passes smooth integration by parts to the limit using
+Hölder multiplication $L^2\times L^2\to L^1$ and the $L^1$–$L^\infty$
+pairing for the compact test and its derivative. It requires no local
+boundedness or strict positivity of the square root. Under the squared
+measure density, the weighted square of each score coordinate is exactly
+$4g_i^2$ where the square root is nonzero and vanishes elsewhere. Zero-set
+locality therefore gives the whole-space Fisher energy. The trace comparison
+uses the actual centered second moments and requires the square-root
+approximation premise. The manuscript retains its original statements
+and `major-update` status. The numerical figures and tables remain
+illustrations.
+
+### Remaining dependencies
+
+- Corollary 1, about 250–450 lines for the Gaussian equality step. Multiply
+  the density by the smooth exponential of its precision quadratic form on
+  compact tests to show that the weighted density has zero weak gradient.
+  Prove distributional constancy by local mollification and normalize the
+  resulting Gaussian density. The hardest step is global identification
+  from the compact-test statement. The high-rate comparison also needs
+  the pointwise leading law below.
+- Lemmas 1–2, about 1,200–2,000 lines. Construct the Gaussian convolution
+  and posterior mean and prove the score, de Bruijn and I–MMSE interfaces,
+  then the short-time transport displacement in the source-based $L^2$ norm.
+- Lemmas 3–5 and Theorems 1–2, about 2,000–3,500 lines after transport.
+  Formalize the nats-based rate infima, exact conditional KL decomposition,
+  smooth-score truncation and MMSE drift. Combine the two pointwise rate
+  inequalities and discharge the premise of the verified uniformization.
+- Theorems 3–4, about 900–1,600 lines after transport and the rate model.
+  Prove geodesic stability and the separate finite-distortion variational
+  and monotonicity statements.
+
+**Verification.** The scoped Lake build completed 6,201 jobs. Kernel replay
+exited zero for `RdpFisherWassersteinLawSupport.SobolevScore` and the main
+module. All 19 explicit headline axiom prints used only standard axioms.
+The 169-statement lock and temporary site build passed. Tectonic reported
+zero errors, undefined references or citations, overfull boxes, and bookmark
+warnings. The source scan found zero leakage, one verification remark, and
+25 of 25 bibliography entries cited.

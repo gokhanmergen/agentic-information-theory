@@ -195,13 +195,14 @@ For every $c \in [0, \frac{\Tr(\Sigma^{-1})}{4d^2})$ (in particular, for $c = 0$
 \begin{remark}[Formal verification]
 Supplementary Lean~4 proofs establish the passage from the pointwise
 expansion to uniformity over the perception budget in
-Theorem~\ref{thm:main}. For Corollary~\ref{cor:gaussian}, they verify
-the covariance--score mixed moment from the distributional integration-by-parts
-identity, the integrated square and its almost-sure linear-score equality
-condition, and the scalar comparison. The pointwise expansion, the derivation
-of the distributional identity from the square-root density, the Gaussian
-characterization from the score, and the other theorem and lemma statements
-are not formally verified.
+Theorem~\ref{thm:main}. Using smooth Sobolev
+approximation~\cite[Thm.~9.2]{Brezis11}, they derive the distributional
+score identity from the square-root density and verify the integrated
+square, its linear-score equality condition, and the scalar comparison in
+Corollary~\ref{cor:gaussian}. The Fisher energy identity uses the
+zero-set locality of the weak gradient~\cite[Sec.~4.2.2, Thm.~4]{EvansGariepy92}.
+The Gaussian characterization from the score, the pointwise expansion,
+and the other full theorem and lemma statements await formal verification.
 \end{remark}
 
 Next, we characterize the optimal reproduction marginal $P_{\hat{X}_D}$ in Wasserstein-2 space. For $\alpha \in [0, 1]$ and $D > 0$, define three canonical smooth interpolants:
