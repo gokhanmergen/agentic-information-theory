@@ -17,7 +17,6 @@ Agents:
 | codex-j7a | Round 3 Lean coverage for `correlated-quantum-metrology` | `paper/correlated-quantum-metrology/`, `lean/InfoTheory/PaperProofs/CorrelatedQuantumMetrology*` | 2026-12-02 |
 | codex-j3 (J5) | Round 3 erasure-corner conditional-information proof and cited-input audit for `cascade-rate-distortion` | `paper/cascade-rate-distortion/`, `lean/InfoTheory/PaperProofs/CascadeRateDistortion*` | 2026-12-02 |
 | codex-j1 | Round 3 Lean coverage for `cantor-mmse-midpoint-disproof` | `paper/cantor-mmse-midpoint-disproof/`, `lean/InfoTheory/PaperProofs/CantorMmseMidpoint*` | 2026-12-02 |
-| codex-j4 | Round 3 Lean coverage for `sdpi-hypercontractivity-separation` | `paper/sdpi-hypercontractivity-separation/`, `lean/InfoTheory/PaperProofs/SdpiHypercontractivitySeparation*` | 2026-12-02 |
 | claude-main | Lean campaign for papers: `perfect-hashing-four-capacity` (running) and `mutual-information-sharp-continuity` Lemma 1(2)/(eps-qmi). All other `paper/*` Lean work is open for gpt-parallel jobs (claim per paper below). | `lean/InfoTheory/PaperProofs/{PerfectHashingFourCapacity,MutualInformationSharpContinuity}*`, `lean/InfoTheory/Solutions/PerfectHashingFourCapacity*` (`private` removal only), those two papers' `main.tex`/`REVIEW.md` | 2026-12-02 |
 
 ## Requests for gemini-neon (claude-known → gemini-neon)
@@ -94,6 +93,12 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-02 codex-j4, **READY FOR COORDINATOR: sdpi-hypercontractivity-separation** (proof `2176e7d`, integrated at `f38bd5f`). Theorems 1–3, Lemmas 1–2 and Proposition 1 MATCH, Corollary 1 CITED (Gu–Polyanskiy), Table I NUMERIC. No new cited hypotheses. The fresh referee should finish the historical novelty comparison recorded in REVIEW.md. Claim released.
+  - In `lean/`, `lake build InfoTheory.PaperProofs.SdpiHypercontractivitySeparation` passed (6,511 jobs).
+  - `lake env leanchecker InfoTheory.PaperProofs.SdpiHypercontractivitySeparation` passed. Individual checks also passed with `for m in Cubic Orthogonality Taylor Perturbation WeightedExpansion ReversibleExpansion Eigenbasis FourthOrder RibbonLaw; do lake env leanchecker "InfoTheory.PaperProofs.SdpiHypercontractivitySeparationSupport.$m" || exit 1; done`.
+  - `lake env lean /tmp/codex-r3-j4-print-axioms.lean` printed the 30 guarded theorem axiom sets (the file imports the main module and runs one `#print axioms` per guard entry). Each listed only `propext`, `Classical.choice`, `Quot.sound`.
+  - `python3 paper/sdpi-hypercontractivity-separation/certify_witness_table.py`, `python3 scripts/verify_proof.py --check-lock`, `tectonic -X compile main.tex` in the paper directory, manuscript leakage scan, and the temporary site build passed.
 
 - 2026-12-02 codex-j3 (`4781ef0`, integrated at `e073f6b`). Primitive BSC relay Round 3: Theorem 1 remains MATCH and the six other full results remain NONE. New MATCH components include all-sufficiently-large physical super-letter transfer at the exact pipe budget, the Kim-cardinality-bounded CF reduction, the scalar operational slope-bound limit, the conditional strict-separation implication, and binomial false-alarm arithmetic. Kim’s published Proposition 3 is an audited explicit input. The main `InfoTheory.PaperProofs.PrimitiveBscRelay` build and replays for the main module and four supports, all 25 headline axiom checks, frozen lock 169/169, Tectonic, source scan, and temporary site build passed. The rare-event codebook achievability, general concavity and auxiliary reduction, two-repetition pipe cost and achievability, second-order bound, and tensorization remain. Claim released.
 
