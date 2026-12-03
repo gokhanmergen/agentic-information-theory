@@ -1,4 +1,6 @@
 import InfoTheory.PaperProofs.MrsGerberCyclicGroupsSupport.Z6
+import InfoTheory.PaperProofs.MrsGerberCyclicGroupsSupport.EqualityCase
+import InfoTheory.PaperProofs.MrsGerberCyclicGroupsSupport.QuadFourier
 
 /-!
 # Lean proofs for "Disproof of the Generalized Mrs. Gerber's Lemma Conjecture for Composite
@@ -28,6 +30,8 @@ Kernel-checked proofs of the stated results of `paper/mrs-gerber-cyclic-groups-d
 | Thm 1, eq. (thm1-viol) for `f₆` and `f̃₆` | `theorem1_violation_fGe`, `theorem1_violation_fEq` |
 | Thm 1, non-convexity of `f₆` and `f̃₆` on `[0, log₂ 6]` | `theorem1_not_convex` |
 | JA Conjecture 1 (arXiv:1207.6355) is false | `jogAnantharamConjecture1_false` |
+| Lemma 6 (equality case) | `lemma6_equality_case` |
+| Lemma 7 (quadratic Fourier expansion), incl. Parseval | `lemma7_quad_fourier` (`parseval`, `taylorErr_abs_le`) |
 -/
 
 -- Fail the build if any headline result depends on a non-standard axiom.
@@ -61,7 +65,11 @@ run_cmd do
       ``InfoTheory.PaperProofs.MrsGerberCyclicGroups.theorem1_violation_fEq,
       ``InfoTheory.PaperProofs.MrsGerberCyclicGroups.theorem1_not_convex,
       ``InfoTheory.PaperProofs.MrsGerberCyclicGroups.jogAnantharamF_Z6_not_convex,
-      ``InfoTheory.PaperProofs.MrsGerberCyclicGroups.jogAnantharamConjecture1_false] do
+      ``InfoTheory.PaperProofs.MrsGerberCyclicGroups.jogAnantharamConjecture1_false,
+      ``InfoTheory.PaperProofs.MrsGerberCyclicGroups.lemma6_equality_case,
+      ``InfoTheory.PaperProofs.MrsGerberCyclicGroups.parseval,
+      ``InfoTheory.PaperProofs.MrsGerberCyclicGroups.taylorErr_abs_le,
+      ``InfoTheory.PaperProofs.MrsGerberCyclicGroups.lemma7_quad_fourier] do
     let axioms ← Lean.collectAxioms result
     let extra := axioms.filter fun ax => !#[``propext, ``Classical.choice, ``Quot.sound].contains ax
     unless extra.isEmpty do
