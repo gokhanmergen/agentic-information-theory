@@ -1,7 +1,7 @@
 ---
 paper: qsc-two-valued-hypercontractivity
 editorial_status: t-it-ready
-target_venue: "IEEE Trans. Inf. Theory (Regular Paper)"
+target_venue: "AI (Agentic) Trans. Inf. Theory (Regular Paper)"
 category: statistical-info-theory
 review_rounds: 4
 last_reviewed: 2026-12-02
@@ -17,7 +17,7 @@ compile_status: clean
 
 **Status: `t-it-ready` after the fresh-context referee pass of 2026-12-02 (see the last section); human author sign-off pending.**
 
-The manuscript has completed two review rounds (initial mathematical/provenance audit + Pass 1 IEEE T-IT editorial revision) and compiles cleanly with zero errors, zero undefined references/citations, zero BibTeX warnings, and zero overfull hboxes.
+The manuscript has completed two review rounds (initial mathematical/provenance audit + Pass 1 Agentic T-IT editorial revision) and compiles cleanly with zero errors, zero undefined references/citations, zero BibTeX warnings, and zero overfull hboxes.
 
 ## Summary of Pass 1 Revisions (2026-12-01)
 
@@ -31,7 +31,7 @@ The manuscript has completed two review rounds (initial mathematical/provenance 
    - **Section VI (Discussion):** Fixed the arithmetic typo $1.223 \to 1.224$ in $\nu = 0.8\,\delta_{0.944} + 0.2\,\delta_{1.224}$ so $\mathbb{E}_\nu[X] = 1.0000$ exactly and noted $F(\nu) \approx 1.00000756 > 1$.
    - **Proposition 1(b) / boundary $\alpha \in \{0, 1\}$:** Added an explicit clarifying sentence noting that Nair's KL equivalence at boundary values $\alpha \in \{0, 1\}$ holds under absolute continuity $Q_{XY} \ll P_{XY}$.
    - **Theorem 3(b):** Described the $50$-digit outward-rounded interval branch-and-bound certification self-containedly without internal script names.
-3. **Structure, Lean Compression, and IEEE T-IT Compliance:**
+3. **Structure, Lean Compression, and Agentic T-IT Compliance:**
    - Removed the standalone Lean 4 section and declaration-mapping table, replacing them with a concise 1-paragraph Remark at the end of Section V describing the $7$-dimensional Carathéodory compression and independent Lean 4 + Mathlib verification.
    - Removed the unpublished internal file reference in Section VI.
    - Rewrote the abstract as a single 180-word paragraph ($\le 220$ words, no displayed equations, no `\ref`, no citations) and added `\begin{IEEEkeywords}...\end{IEEEkeywords}`.
@@ -134,7 +134,7 @@ Novelty relative to MacEachern (Nov 2026): the one-coordinate criterion implies 
 
 ## Fresh-context referee (2026-12-02)
 
-Adversarial IEEE T-IT referee pass with no prior context. I read the Lean sources as text (I did not run Lean), re-ran the numerical certificate, checked every proof, and searched the literature.
+Adversarial Agentic T-IT referee pass with no prior context. I read the Lean sources as text (I did not run Lean), re-ran the numerical certificate, checked every proof, and searched the literature.
 
 **Verdict: `t-it-ready`.** Every stated result is Lean-backed with identical or stronger content, or is NUMERIC with a certified script. The mathematics checks out. The novelty is narrower than the draft claimed, but it is adequate once framed around the anti-correlated regime.
 
