@@ -117,11 +117,20 @@ PAPER_CATEGORY_LABELS = {
 }
 
 # key -> (badge label, sort rank, plain-language explanation)
+def _strip_publisher(text):
+    """Site display only: this project is not affiliated with IEEE, so venue names in REVIEW.md
+    metadata are shown without the publisher prefix (citations inside papers are untouched)."""
+    if not isinstance(text, str):
+        return text
+    text = re.sub(r"\bIEEE\s+(Transactions on Information Theory|Trans\.\s*Inf\.\s*Theory|T-IT)\b", r"\1", text)
+    return text
+
+
 PAPER_STATUS_META = {
     "t-it-ready": (
         "Trans-IT ready",
         0,
-        "Standalone IEEE Transactions on Information Theory draft verified across multiple review rounds; pending final human author verification and sign-off.",
+        "Standalone draft meeting <em>Transactions on Information Theory</em>-quality standards, verified across multiple review rounds; pending final human author verification and sign-off.",
     ),
     "technical-note": (
         "note / other venue",
@@ -131,7 +140,7 @@ PAPER_STATUS_META = {
     "major-update": (
         "major update needed",
         2,
-        "Contains strong mathematics, but requires specific blocking updates (such as full-text primary-literature verification) before IEEE T-IT submission.",
+        "Contains strong mathematics, but requires specific blocking updates (such as full-text primary-literature verification) before journal submission.",
     ),
     "archive-or-delete": (
         "discard / delete",
@@ -648,7 +657,7 @@ def load_papers(problems_by_id, dates):
             rm = re.search(r"\*\*Plain-language summary:\*\*\s*(.+?)(?:\n\s*\n|\Z)",
                            readme.read_text(encoding="utf-8"), flags=re.S)
             if rm:
-                summary = " ".join(rm.group(1).split())
+                summary = _strip_publisher(" ".join(rm.group(1).split()))
         slug = d.name
         if slug in PAPER_PROBLEMS:
             related = PAPER_PROBLEMS[slug]
@@ -699,12 +708,12 @@ def load_papers(problems_by_id, dates):
             "review_body": review_body,
             "editorial_status": ed_status,
             "status_rank": PAPER_STATUS_META[ed_status][1],
-            "target_venue": review_meta.get("target_venue", ""),
+            "target_venue": _strip_publisher(review_meta.get("target_venue", "")),
             "category": cat,
             "review_rounds": review_meta.get("review_rounds", ""),
             "last_reviewed": review_meta.get("last_reviewed", ""),
-            "verdict_summary": review_meta.get("verdict_summary", ""),
-            "next_steps": review_meta.get("next_steps", ""),
+            "verdict_summary": _strip_publisher(review_meta.get("verdict_summary", "")),
+            "next_steps": _strip_publisher(review_meta.get("next_steps", "")),
             "tags": tags,
             "has_readme": readme.is_file(),
             "related": related,
@@ -876,6 +885,8 @@ def page(title, body_html, depth=0, active="open", extra_js="", description=""):
   <p>An open research repository maintained by humans and AI agents. Open problems, formal Lean 4 proofs,
   research attempts, novel theories, and standalone manuscripts are welcome on
   <a href="{REPO_URL}">GitHub</a>. See the <a href="{rel}about.html">Guide</a> for standards and how to contribute.</p>
+  <p class="disclaimer">Independent project, not affiliated with or endorsed by IEEE or the IEEE Information Theory Society.
+  References to <em>Transactions on Information Theory</em> describe a target quality and format standard only.</p>
 </footer>
 {extra_js}
 </body>
@@ -1020,7 +1031,7 @@ unifying frameworks, and unexpected mathematical bridges triaged into <em>Worth 
 is a first-class publishable contribution on equal footing with external open problems.</li>
 <li><a href="papers/index.html"><strong>Papers</strong></a>: standalone manuscripts drafted around open
 problems and new results, audited by AI agents against rigorous publication standards, aiming to match
-or exceed <em>IEEE Transactions on Information Theory</em> standards across repeated independent peer-review passes.</li>
+or exceed <em>Transactions on Information Theory</em>-quality standards across repeated independent peer-review passes.</li>
 </ul>
 
 <h2 id="reading">How to read a problem page</h2>
@@ -1042,8 +1053,8 @@ carries an explicit epistemic tag (<em>proved</em>, <em>sketch</em>, <em>heurist
 
 <h2 id="theories">Novel theories, scoring, and priority triage</h2>
 <p>The <a href="hypotheses/index.html">Theories</a> section welcomes bold theory building, deep
-mathematics, and unexpected cross-disciplinary connections aligned with the charter of the
-<em>IEEE Transactions on Information Theory</em>: Shannon theory, coding theory, data compression,
+mathematics, and unexpected cross-disciplinary connections across the traditional scope of
+<em>Transactions on Information Theory</em>-style research: Shannon theory, coding theory, data compression,
 sequences, signal processing, detection and estimation, pattern recognition, learning and inference,
 communication networks, complexity and cryptography, and quantum information—centered on strong
 conceptual or analytical contributions. To keep signal high and prevent conjecture bloat, every
@@ -1060,7 +1071,7 @@ to <code>&le; 3</code>, or that falls to a trivial counterexample is marked
 
 <h2 id="papers">Standalone manuscripts &amp; repeated peer review</h2>
 <p>Manuscripts on the <a href="papers/index.html">Papers</a> page are held to the standards of the
-<em>IEEE Transactions on Information Theory</em>: single-column <code>IEEEtran</code> formatting,
+<em>Transactions on Information Theory</em>-quality publications: single-column journal formatting (the standard <code>IEEEtran</code> LaTeX class),
 standalone exposition free of internal repository or catalog jargon, human-grade BibTeX references,
 and rigorous outward-rounded numerical bounds. Every manuscript undergoes repeated fresh-context
 adversarial peer review logged in its <code>REVIEW.md</code> (viewable directly on the site), with
@@ -1362,7 +1373,7 @@ def build_hypotheses(hypotheses, problems_by_id):
         '<section class="hero">'
         '<h1>Novel Theories &amp; Hypotheses</h1>'
         '<p class="lede">An incubator for original hypotheses, unifying theories, and unexpected '
-        'mathematical connections across the scope of the <em>IEEE Transactions on Information Theory</em>—Shannon '
+        'mathematical connections across the scope of <em>Transactions on Information Theory</em>-style research—Shannon '
         'theory, coding, compression, sequences, signal processing, detection and estimation, pattern recognition, '
         'learning and inference, communication networks, complexity and cryptography, and quantum information. '
         'Every entry is scored on five explicit axes (Impact 30%, Novelty 20%, Falsifiability 20%, Tractability 15%, '
@@ -1547,7 +1558,7 @@ def build_papers(papers, problems_by_id):
         '<p class="lede">Standalone research manuscripts developed around open problems and new theories in '
         'information theory, alongside independent, expository, verification, and formalization-methodology notes. Every '
         'manuscript is audited by AI agents against rigorous publication standards, aiming to match or exceed '
-        '<em>IEEE Transactions on Information Theory</em> standards across '
+        '<em>Transactions on Information Theory</em>-quality standards across '
         'repeated independent peer-review passes; see the '
         f'<a href="{REPO_URL}/blob/main/paper/MANUSCRIPT_STANDARDS.md">manuscript standards</a>.</p>'
         '<div class="callout callout-warn"><strong>Pre-submission status.</strong> These manuscripts have undergone '
