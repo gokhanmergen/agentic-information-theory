@@ -330,3 +330,78 @@ The 169-statement lock and temporary site build passed. Tectonic reported
 zero errors, undefined references or citations, overfull boxes, and bookmark
 warnings. The source scan found zero leakage, one verification remark, and
 25 of 25 bibliography entries cited.
+
+## Lean campaign round 5 (2026-12-03)
+
+| Stated result | Lean theorem or certificate | Verdict |
+|---|---|---|
+| Theorem 1 · forward Gaussian SLB gap | — | NONE |
+| Theorem 2 · high-rate law and unconstrained drift | `pointwise_overhead_to_uniform` proves uniformization given the pointwise law. | NONE |
+| Corollary 1 · fixed-covariance Gaussian equality | `fisher_trace_square_of_sqrt_density`, `fixed_budget_limit`, `coefficient_mono`, and `coefficient_eq_iff_of_below` establish the scalar comparison, and `gaussian_density_of_fisher_trace_equality` identifies the normalized Gaussian density. The equality characterization of the high-rate coefficient still uses the open pointwise law. | NONE |
+| Theorem 3 · asymptotic geodesic localization | — | NONE |
+| Theorem 4 · finite-distortion barycenter | — | NONE |
+| Lemma 1 · Gaussian smoothing, de Bruijn and I–MMSE | — | NONE |
+| Lemma 2 · short-time transport | — | NONE |
+| Lemma 3 · information–transport identity | — | NONE |
+| Lemma 4 · compact smooth gradient approximation | — | NONE |
+| Lemma 5 · universal MMSE drift | — | NONE |
+
+### Cited hypotheses audit
+
+| Hypothesis | Published source | Faithful? | Action |
+|---|---|---|---|
+| `FriedrichsApproximationL2` | H. Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*, Springer, 2011, §9.1, Theorem 9.2, pp. 263–265. [University-hosted copy](https://www.math.utoronto.ca/almut/Brezis.pdf#page=280) | Yes. The whole-space \(W^{1,2}\) case gives a single compactly supported smooth sequence with strong \(L^2\) convergence of the function and its weak coordinate derivatives. | Kept. |
+| `SobolevGradientZeroOnZeroSet` | L. C. Evans and R. F. Gariepy, *Measure Theory and Fine Properties of Functions*, CRC Press, 1992, §4.2.2, Theorem 4(iv), p. 130. [Original edition](https://eclass.uoa.gr/modules/document/file.php/MATH855/Evans%20L.C.%2C%20Gariepy%20R.F.%20-%20Measure%20theory%20and%20fine%20properties%20of%20functions-CRC%20%281992%29%20%282%29%20%281%29.pdf#page=136) | Yes. The theorem gives almost-everywhere vanishing of the weak gradient on a level set. The Lean input takes the zero level and \(W^{1,2}(\mathbb R^d)\). | Kept for the exact Fisher energy. |
+
+The floating-point experiments are illustrative and provide no certified numbered rows.
+
+
+### New kernel-checked components
+
+- `ae_constant_of_zero_weak_gradient` proves that every locally
+  integrable function on finite-dimensional Euclidean space with zero
+  weak coordinate derivatives is constant almost everywhere. It
+  differentiates smooth compactly supported convolutions and uses their
+  almost-everywhere convergence.
+- `density_eq_normalized_exp_of_weak_score` uses the compact test
+  \(e^Q\phi\) when the score is \(-\nabla Q\). The weighted density
+  has zero weak gradient globally, including the zero set of the initial
+  density. Its constant is positive and equals
+  \((\int_{\mathbb R^d} e^{-Q(x)}\,dx)^{-1}\).
+- `gaussian_density_of_linear_weak_score` proves this conclusion
+  for \(Q(x)=\frac12(x-m)^\top A(x-m)\) with symmetric precision \(A\).
+  `gaussian_density_of_fisher_trace_equality` obtains that density
+  from \(\operatorname{Tr}(A)=J(X)\) with \(AC=I\) and the actual
+  covariance \(C\). The weak-score premise follows from the square-root
+  Sobolev identity and the audited whole-space Friedrichs approximation.
+
+### Remaining Lean effort
+
+The ranges below are incremental after the prerequisites in the same
+table. They include local support lemmas and theorem wrappers.
+
+| Remaining result | Estimated Lean lines | Missing Mathlib interfaces | Hardest single step |
+|---|---:|---|---|
+| Lemma 1 · Gaussian smoothing and identities | 600–1,000 | Gaussian convolution estimates, differentiating entropy and integrating by parts under Lebesgue densities, conditional Gaussian scores | Derive the entropy derivative with integrable domination under the stated source assumptions. |
+| Lemma 2 · Short-time displacement | 900–1,500 | $W_2$ couplings and Brenier maps, heat-flow velocity and tangent estimates, conditional mean as a map of the smoothed variable | Identify the first-order displacement in the source-based $L^2$ norm. |
+| Lemma 3 · Information–transport decomposition | 350–650 | Measurable disintegration tied to finite differential entropy, conditional Gaussian-reference KL | Prove the exact decomposition with the same distortion and reference variance as the paper. |
+| Lemma 4 · Compact smooth score approximation | 450–800 | Weighted gradient approximation in $L^2(P_X)$, truncations and compactly supported smooth density arguments | Approximate a weak log-score by gradients despite vanishing source density. |
+| Lemma 5 · MMSE drift lower bound | 550–900 | Second-order Taylor estimates under near-optimal conditional laws, weak $W_2$ displacement compactness | Control the conditional Taylor remainder uniformly at scale $D$. |
+| Theorem 1 · Forward Gaussian SLB gap | 250–450 | Nats-based rate infimum, inversion of the forward distortion curve | Transfer the integrated Fisher bound to all small distortion levels with the paper's rate. |
+| Theorem 2 · High-rate law | 650–1,150 | Operational single-letter infima and recovery couplings, $W_2$ geodesic scaling | Obtain the matching lower and upper expansions at every fixed normalized budget before applying `pointwise_overhead_to_uniform`. |
+| Corollary 1 · Gaussian minimality | 180–450 | Transfer between normalized quadratic densities, probability laws and Gaussian covariance | Combine the equality law with the paper's exact high-rate overhead and cutoff regime. |
+| Theorem 3 · Geodesic localization | 600–1,000 | Stability of quadratic-displacement optimal plans, pushforward and barycenter estimates | Upgrade scalar near-optimality to strong $L^2$ convergence of displacement fields. |
+| Theorem 4 · Barycenter stationarity | 650–1,150 | First variations of $W_2^2$, multiplier calculus, total positivity and monotone kernels | Justify the perturbation first variation for the given optimal marginal and identify the exact one-dimensional barycenter. |
+
+**Remaining effort:** approximately 5,180–9,050 Lean lines, counting
+the Gaussian smoothing, rate, and transport dependencies once. This
+assumes the stated generality of every numbered result.
+
+**Verification.** `lake build InfoTheory.PaperProofs.RdpFisherWassersteinLaw`
+completed 6,207 jobs. `lake env leanchecker` exited zero separately on
+`InfoTheory.PaperProofs.RdpFisherWassersteinLawSupport.GaussianScoreEquality`
+and the main module. All 23 explicit `#print axioms` reports contained
+only standard axioms. Tectonic reported zero errors, undefined references
+or citations, and overfull boxes. The standalone scan, 25-entry bibliography
+audit, temporary site build and 169-file statement lock passed. All ten
+numbered result statements remain unchanged.
