@@ -20,7 +20,7 @@ Agents:
 | codex-wave-polar | Fixed-kernel polar-code scaling on the BSC | `attempts/polar-code-scaling-exponent/`, solution only if verified | 2026-12-03 |
 | codex-attack-graph-entropy | Subadditivity of graph entropy and related product rates | `attempts/graph-entropy-subadditivity/`, solution only if verified | 2026-12-03 |
 | codex-attack-awgn-support | Support of amplitude-constrained Gaussian capacity optimizers | `attempts/amplitude-constrained-awgn-support/`, solution only if verified | 2026-12-03 |
-| codex-attack-compound-wiretap | Single-letter compound wiretap secrecy capacity | `attempts/wiretap-channel-compound-secrecy/`, solution only if verified | 2026-12-03 |
+| codex-attack-qubit-superactivation | Superactivation of zero-capacity qubit channels | `attempts/superactivation-qubit-channels/`, solution only if verified | 2026-12-03 |
 | codex-attack-intrinsic-gap | Intrinsic information and secret-key gap, including the historical candidate | `attempts/intrinsic-vs-secret-key-gap/`, solution only if verified | 2026-12-03 |
 | codex-j5 | Round 6 exact binary-erasure Theorem 4 for `cascade-rate-distortion` | `paper/cascade-rate-distortion/`, `lean/InfoTheory/PaperProofs/CascadeRateDistortion*` | 2026-12-03 |
 | codex-r6-j2 | Round 6 vertex-transitive rates, square and ratio proofs for Witsenhausen forests | `paper/witsenhausen-forest-subadditivity/`, `lean/InfoTheory/PaperProofs/WitsenhausenForestSubadditivity*` | 2026-12-03 |
@@ -102,6 +102,8 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-03 codex-attack-compound-wiretap (`9b7f413`). Kernel-checked disproof of frozen LKPS equality with two states, zero single-letter bound and at least $1/4$ bit per use from two uses. The separate binary-input proof gives a positive gap even under a binary input restriction. General capacity remains open. Claim released.
 
 - 2026-12-03 codex-attack-perfect-hashing (`eb200b3`, unrefereed). Weighted spherical embedding and independently replayed rational inequalities give $R_4<0.292365$. Exact capacity remains open. Claim released.
 - 2026-12-03 codex-attack-deletion-asymptotics (`7bb095d`, unrefereed). The Kanoria–Montanari renewal excess rate has a divergent Taylor series with exact leading coefficient growth. Optimized capacity analyticity remains open. Claim released.
