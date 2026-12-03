@@ -1,3 +1,4 @@
+import InfoTheory.PaperProofs.WitsenhausenForestSubadditivitySupport.PaleyBounds
 import InfoTheory.PaperProofs.WitsenhausenForestSubadditivitySupport.Schrijver
 import InfoTheory.PaperProofs.WitsenhausenForestSubadditivitySupport.TransitiveRatio
 import InfoTheory.PaperProofs.WitsenhausenForestSubadditivitySupport.OneSided
@@ -37,7 +38,7 @@ against the repository's frozen definitions `strongPower`, `indepNumber`, `IsInd
 | Lemma 1, complementary graph entropy as a strong-power infimum and limit | `complementaryGraphEntropy_eq_kornerStrongRateInf` |
 | Proposition 1, universal theta and minrank bounds | `theta_compl_union_barriers`, `haemersMinrank_compl_union_le` |
 | Thm 6(c), exact Schrijver theta and three-factor ceiling | `pentagon_orPower_schrijverTheta`, `pentagon_orCube_strongSquare_bound` |
-| Thm 5, fractional and integral ratio bounds | `theorem5_fractional_ratio`, `theorem5_integral_ratio` |
+| Thm 5, exact denominators, finite-block ratios, and asymptotic bound | `theorem5_fractional_ratio`, `theorem5_integral_ratio`, `theorem5_paley_asymptotic_ratios`, `theorem5_paley101` |
 | Thm 6(a), universal coordinate-factorized ceiling | `theorem6a_card`, `coordinateFactorized_cover_lower`, `coordinateFactorized_rpow_le` |
 | Vertex-transitive fractional quotient and rate identity | `fractionalChromatic_eq_card_div_indepNumber`, `transitiveRateIdentity_proved` |
 | Corollary 3 and Theorem 5, even powers of a self-complementary vertex-transitive graph | `self_complementary_transitive_powers`, `fractionalChromatic_even_self_complementary` |
@@ -340,6 +341,12 @@ run_cmd do
       ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.square_tight_isomorphicCopies,
       ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.square_tight_indepBlowup,
       ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.paleyGraph_vertexTransitive,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.paleyGraph_additive_complement,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.theorem5_paley_integral_ratio,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.theorem5_paley_prime_asymptotic,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.theorem5_paley_asymptotic_ratios,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.paleyGraph_fractional_over_asymptotic,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.theorem5_paley101,
       ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.paleyGraph_self_complementary,
       ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.square_tight_paley,
       ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.square_tight_pentagon,

@@ -167,9 +167,9 @@ theorem paleyGraph_vertexTransitive {K : Type*} [Field K] [Fintype K]
   change x + (y - x) = y
   ring
 
-theorem paleyGraph_self_complementary {K : Type*} [Field K] [Fintype K]
+theorem paleyGraph_additive_complement {K : Type*} [Field K] [Fintype K]
     (hq : Fintype.card K % 4 = 1) :
-    Nonempty (paleyGraph K hq ≃g (paleyGraph K hq)ᶜ) := by
+    ∃ π : K ≃+ K, ∀ a b, (paleyGraph K hq)ᶜ.Adj (π a) (π b) ↔ (paleyGraph K hq).Adj a b := by
   classical
   have hchar : ringChar K ≠ 2 := by
     intro h
@@ -181,7 +181,8 @@ theorem paleyGraph_self_complementary {K : Type*} [Field K] [Fintype K]
     rw [h, quadraticChar_zero] at hd
     norm_num at hd
   let e := Equiv.mulLeft₀ d hd0
-  refine ⟨⟨e, ?_⟩⟩
+  let π : K ≃+ K := ⟨e, by intro a b; change d * (a+b) = d*a+d*b; ring⟩
+  refine ⟨π, ?_⟩
   intro a b
   rw [SimpleGraph.compl_adj]
   by_cases hab : a = b
@@ -196,6 +197,12 @@ theorem paleyGraph_self_complementary {K : Type*} [Field K] [Fintype K]
   rw [← quadraticChar_one_iff_isSquare ht,
     ← quadraticChar_one_iff_isSquare (sub_ne_zero.mpr hab), map_mul, hd]
   rcases quadraticChar_dichotomy (sub_ne_zero.mpr hab) with h | h <;> norm_num [h]
+
+theorem paleyGraph_self_complementary {K : Type*} [Field K] [Fintype K]
+    (hq : Fintype.card K % 4 = 1) :
+    Nonempty (paleyGraph K hq ≃g (paleyGraph K hq)ᶜ) := by
+  obtain ⟨π, hπ⟩ := paleyGraph_additive_complement hq
+  exact ⟨⟨π.toEquiv, fun {x y} => hπ x y⟩⟩
 
 theorem square_tight_paley {K : Type*} [Field K] [Fintype K]
     (hq : Fintype.card K % 4 = 1) (lovasz : LovaszTransitive K) :
