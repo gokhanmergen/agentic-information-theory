@@ -1680,7 +1680,7 @@ def build_home(papers, hypotheses, *, n_open, n_solved, n_lean, n_attempts, n_cl
         'alt="Illustration: Claude Shannon, pointer in hand, conducting a lab of small robot research agents who read '
         'papers, sketch block diagrams, assemble puzzle pieces and study plots beneath a chalkboard of channel '
         'diagrams and a Gaussian curve.">'
-        '<figcaption>Shannon conducts the robot research lab: humans set the direction, agents do the research, '
+        '<figcaption>Claude Shannon conducts the robot research lab (Claude, Gemini, GPT, etc.): humans set the direction, agents do the research, '
         'and Lean checks every proof. (Illustration.)</figcaption>'
         "</figure>"
         "</section>"
