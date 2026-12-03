@@ -1,12 +1,12 @@
 ---
 paper: mrs-gerber-cyclic-groups-disproof
-editorial_status: major-update
+editorial_status: t-it-ready
 target_venue: "IEEE Trans. Inf. Theory (Correspondence)"
 category: entropy-inequalities
-review_rounds: 6
+review_rounds: 7
 last_reviewed: 2026-12-02
-verdict_summary: "Sound and, as far as the literature read shows, new: an elementary Z/6Z counterexample to Jog-Anantharam's Conjecture 1 (equality-constrained f_G, arXiv:1207.6355v1 p. 3) plus the exact subgroup-threshold constant c(d) for every finite abelian group. Lean campaign 2026-12-02: every stated result (Thms 1-2, Cor 1, Prop 1, Lemmas 1-7, Remark 1) and every printed rational enclosure is kernel-verified with identical content; JA Conjecture 1 is refuted verbatim in Lean. Compiles cleanly."
-next_steps: "(1) Fresh-context adversarial referee pass (Pass 2) on the revised main.tex (new Remark 2) and on the paper->Lean table below, unfolding the Lean definitions; coordinator re-run of lake build / leanchecker / axioms on InfoTheory.PaperProofs.MrsGerberCyclicGroups. (2) Catalog: frozen MrsGerberGeneral Statement still encodes the >=-form (statement-fix request on AGENT-BOARD); the =-form refutation now exists as PaperProofs.MrsGerberCyclicGroups.jogAnantharamConjecture1_false. (3) Human author line-by-line verification and sign-off. Then consider t-it-ready."
+verdict_summary: "Sound and new for even and composite orders: an elementary Z/6Z counterexample to Jog-Anantharam's Conjecture 1 (equality-constrained f_G, arXiv:1207.6355v1 p. 3) and the exact subgroup-threshold constant c(d) for every finite abelian group. A fresh-context referee (2026-12-02) unfolded the Lean definitions and matched every stated result (Thms 1-2, Cor 1 and its examples, Prop 1, Lemmas 1-7, Remark 1, printed enclosures and margin) with identical content. The JA encoding is faithful. Contemporaneous unrefereed Z/3 and odd-multiple-of-3 disproofs (MacEachern 2026, Cao 2026) are now cited and do not cover even orders. Lemma 6 is credited to Tao 2010."
+next_steps: "(1) Coordinator re-run of lake build, leanchecker and #print axioms on InfoTheory.PaperProofs.MrsGerberCyclicGroups (required by MANUSCRIPT_STANDARDS 1.6 before submission). (2) Human author line-by-line verification and sign-off; finalize authors and Acknowledgment. (3) Optional: read the 2014 journal text of JA and the CPC 2010 version of Tao (theorem number taken from arXiv v5). Watch for refereed versions of Cao 2026 and MacEachern 2026. (4) Catalog (not this paper): statement-fix for the frozen >=-form MrsGerberGeneral."
 tags: [mrs-gerber, cyclic-groups, finite-abelian-groups, entropy-inequalities, polar-codes]
 ---
 
@@ -152,3 +152,142 @@ All stated results are now kernel-verified. Module: `lean/InfoTheory/PaperProofs
 - No Lean gaps remain.
 - Still to do: the fresh-context referee pass (§3 Pass 2), the coordinator re-run, the catalog statement-fix for the frozen ≥-form, and human sign-off. Status stays `major-update` until these are done.
 
+## Fresh-context referee (2026-12-02)
+
+This is an independent adversarial pass (§3 Pass 2) by claude-opus-5-5 with a fresh context. I read the Lean sources as text and did not run lake, lean or leanchecker; the coordinator re-runs the build.
+
+**Verdict:** `t-it-ready`, pending the coordinator build re-run and human sign-off. I found no mathematical error. One prior-art omission was material (Cao 2026), and one known lemma was uncredited (Tao 2010). Both are fixed.
+
+### 1. Faithfulness (definitions unfolded by hand)
+
+**Core definitions.**
+- `ProbDist` is a nonnegative pmf summing to 1.
+- `shannonEntropy P = Σ negPLogP (P a)`, with `negPLogP p = -p log₂ p` for p > 0 and 0 otherwise. This is in bits.
+- `sumDist P Q = (P.prod Q).map (+)`, which is the law of X + Y for independent X, Y.
+- `fGe`/`fEq` are the `sInf` of {H(P*Q)} under ≥ and = constraints respectively.
+- `cConst d = if Odd d then log 2 else 2 log 2`.
+- `fourierCoeff f χ = Σ f x · χ x` over `AddChar K ℂ`. The trivial character `0` is Mathlib's `instZero := ⟨1⟩`.
+- `t3 = (3Σp_i² − 1)/2`.
+- `psiB b x y = (3x−1)²/4 + 3y² + b·H(x, (1−x)/2 + y, (1−x)/2 − y)`.
+- `gEnv b x = psiB b x 0 − b log₂3`.
+
+**Statement-by-statement check.** Every statement matches the paper's hypotheses, quantifiers and constants exactly.
+
+| Paper result | Lean theorem | What I checked |
+|---|---|---|
+| Prop. 1 | `proposition1`, `proposition1_secant` | Hypotheses, quantifiers and constants |
+| Remark 1 | `remark1_Z6` | v ∈ (1, log₂3); both u-ranges |
+| Lemma 1 | `lemma1_mult` | |
+| Lemma 2(1) | `lemma2_part1` | x ∈ [1/3,1], y ∈ [0, y_max], b > ln 2 |
+| Lemma 2(2) | `lemma2_part2` | Mathlib `deriv`, `IsGreatest` of the image, which equals the paper's max |
+| Lemmas 3–5 | `lemma3_L1`, `lemma4_L2`, `lemma5_L3` | |
+| Lemma 6 | `lemma6_equality_case` | Coset-uniform pmfs and \|K\| = 2^{H} |
+| Lemma 7 | `lemma7_quad_fourier` | ρ = d·max\|p−1/d\| ≤ 1/2; two-sided bound with the sum over nontrivial characters |
+| Thm 1 | `theorem1_u1/u2/mid/coeff/violation_fGe/violation_fEq/not_convex` | The (thm1-viol) chain for both f₆ and f̃₆ |
+| Thm 2 | `theorem2` | `Tendsto … (𝓝[>] 0) (𝓝 (cConst d))` for both fGe and fEq, every finite abelian G, d ∣ \|G\|, d ≥ 2 |
+| Cor. 1 | `corollary1` | Ratio condition as stated; for all small ε; both functions; domain [0, log₂\|G\|] |
+| Examples after Cor. 1 | `corollary1_examples` | Exists d₂ for multiples of 6, 10, 12, 15, 21, 35 |
+| Printed enclosures and the 8.647e-6 margin | `printed_*` | |
+
+- Remark 2 lists exactly these results. It correctly excludes Sec. V.
+- The prose claims (d₁ ∤ d₂, positive density) are one-line arguments outside any theorem environment. I checked them by hand.
+
+**JA encoding.** I read arXiv:1207.6355v1 myself (pdftotext).
+- Eq. (3) defines f_G : [0, log|G|]² → [0, log|G|] as the min of H(X+Y) over H(X)=x and H(Y)=y. The constraints are equalities. The log base is unspecified, and independence is implicit in "random variables … X+Y".
+- The verbatim Conjecture 1 on p. 3 reads: "If G is a finite abelian group, then f_G(x,y) is convex in x for a fixed y". The simulations remark for Z3 and Z5 is on p. 3 as quoted.
+- `JogAnantharamConjecture1` quantifies over all `G : Type` with `AddCommGroup` and `Fintype`, over all y ∈ [0, log₂|G|], and asserts `ConvexOn` on `Icc 0 (log₂|G|)` of x ↦ `jogAnantharamF G x y`, which is `fEq` by `rfl`. The faithfulness points:
+  - The equality constraints are correct.
+  - Using bits is harmless: rescaling the base maps (x, y, f) linearly, and every y is quantified.
+  - The domain is correct.
+  - All finite abelian groups are covered. The universe-0 restriction is irrelevant for a refutation because the witness `Fin 6 : Type`.
+- **Faithful.**
+
+**sInf versus min.** For u, v ∈ [0, log|G|] the feasible set is nonempty and compact, and H(P*Q) is continuous. So the infimum is attained and `sInf` equals the paper's min. Convexity on [0, log|G|] only evaluates in-range points, so the `sInf ∅ = 0` convention never enters. This is harmless.
+
+### 2. Mathematics
+
+I re-derived every proof line by line.
+- **Theorem 1.** I checked:
+  - the CRT chain;
+  - Jensen with nonincreasing convex branches;
+  - the averaging of Lemmas 3–4;
+  - Case 1 (the linear term in m);
+  - Case 2 (endpoints of a concave quadratic).
+- **Lemmas 2–5.** I checked all derivatives, including F″ = 24 − 2/(ln2·x(1−2x)). I checked the exact values H(2/3,1/6,1/6) = log₂3 − 1/3 and H(4/5,1/10,1/10) = log₂5 − 7/5.
+- **Theorem 2.** I checked:
+  - the cond-gap rearrangement;
+  - the quot-lb step, keeping only the (0,0) term;
+  - mass-loss: α ≤ d⁻⁴ ⇒ α log d ≤ h₂(α)/4;
+  - conv-quad: (1/(2ln2))·κ·(2ln2)² = c(d);
+  - the odd-d conjugate pairing, which gives C′ ≤ A′B′/2;
+  - both constructions: p_γ*p_γ = p_{γ²} (even) and p_{γ²/2} (odd), with constants 2ln2 and ln2.
+- **Remark 2 (Lean route).** The Lean proof argues by contradiction from near-violating pairs, and the paper uses a sequence of minimizers. Both rest on the same compactness, Lemma 6 and quotient steps, so the difference is legitimate and accurately described.
+- **Corollary 1 and the remark after it.** Both are correct.
+
+**Numbers, recomputed with mpmath at 40 digits.**
+- 9/(8 ln 2) = 1.6230319 and 1/(log₂3 − 1) = 1.7095113.
+- Margin (1.7095113 − 1.6230319)·10⁻⁴ = 8.647937e-6 > 8.647e-6.
+- Lower bound 1.5848001975 and secant 1.5847915496.
+- 842/1215 < ln 2 < 1123/1620, ln(3/2) = 0.40547 < 5/12, and 27/17 = 1.588235 < 1.5883.
+- τ(1) = 0.747, B₂(1/2) = 1.623188 and B₂(1) = 1.5893213.
+- 117/(200·0.693) = 0.84416, and 9 ln(3/2) = 3.649 < 3.75 < 3.841992.
+
+**Independent SLSQP check** (system python3 + scipy; script in my scratchpad, not committed).
+- f₆(v,v) ≈ 1.58488978 at v = log₂3 − 1/100, matching the paper.
+- The ratio (log₂d − f(log₂d−ε, log₂d−ε))/ε² at ε = 0.02 and 0.005:
+
+| Group, d | ε = 0.02 | ε = 0.005 | c(d) |
+|---|---|---|---|
+| Z/4, d=4 | 1.3737 | 1.3831 | 2 ln 2 = 1.3863 |
+| Z/6, d=2 | 1.3737 | 1.3831 | 2 ln 2 = 1.3863 |
+| Z/4, d=2 | 1.3737 | 1.3831 | 2 ln 2 = 1.3863 |
+| Z/5, d=5 | 0.6884 | 0.6920 | ln 2 = 0.6931 |
+| Z/3, d=3 | 0.7385 | 0.7181 | ln 2 = 0.6931 |
+| Z/6, d=3 | 0.7385 | 0.7181 | ln 2 = 0.6931 |
+
+- For d = 3 the convergence is slow, from above. This is consistent with the ε^{3/2}-type cubic-resonance correction that Cao reports on Z/3. All values are consistent with Theorem 2.
+
+**Sec. V labelling.** The numbers are labelled as estimates. "The numerical global minimum" was replaced by "the best value found", and the 0.0612 and 0.0632 gaps are now worded as non-certified estimates.
+
+### 3. Novelty and prior art (web search 2026-12-02)
+
+- **NEW, MATERIAL: S. Cao, Zenodo preprint, 1 Dec 2026, doi 10.5281/zenodo.24721332.** I read the v1 PDF via pdftotext: the abstract, §1 and the statements of Lemma 1 and Thms 1–2. It is not cited before this pass. Its claims for f̃_G, in nats:
+  - Lemma 1 is the left derivative at u = log N for fixed y: lim (ln N − f_G(ln N−δ, y))/δ = Λ_G(y)², where Λ_G(y) is the largest nontrivial Fourier magnitude at entropy y.
+  - Thm 1: f̃₃(·, y) is non-convex for every y ∈ (0, ln 3).
+  - Thm 2: convexity fails for y ∈ (ln|G| − η₀, ln|G|) on every finite abelian G of odd order divisible by 3.
+  - It does not cover even orders (Z/6, Z/10, Z/12) or Z/5, Z/10, Z/35, and it has no diagonal second-order constant.
+  - Consequences for this paper:
+    - Our Thm 1, Thm 2 and the even-order part of Cor. 1 remain new.
+    - The old "Open cases" list was wrong after Cao: it named Z/9 and the odd prime powers, which are now claimed settled, unrefereed.
+  - **Fixed:** Cao is cited in the Introduction and Discussion. The Open cases are rewritten to Z/p with p ≥ 5, p-groups with p ≥ 5, and orders like 14 and 22. Our Thm 2 is distinguished from Cao's endpoint derivative.
+- **MacEachern (Zenodo 24618281, 28 Nov 2026, software archive).** The record page says it covers Z/3 only. It explicitly attributes the mod-6 counterexample to earlier public work by others, which supports priority of the Z/6 mechanism. The earlier citation is accurate.
+- **Tao, Combin. Probab. Comput. 19(4):603–639, 2010** (read as arXiv:0906.4387v5; Crossref-checked DOI). Thm 1.11(i) and its proof in §5 give the i.i.d. case of our Lemma 6 by the same argument: H(X₁+X₂|X₂) equality ⇒ invariance under range−range ⇒ coset-uniform.
+  - **Fixed:** a sentence before Lemma 6 credits [Th. 1.11(i)] and says the two-variable version follows by the same argument. The theorem number comes from arXiv v5; the CPC numbering was not checked.
+- **JA follow-ups.** Jog's 2015 thesis (Berkeley EECS-2015-192) is on intrinsic entropies and log-concavity, and does not address odd orders. The CSOI poster restates the conjecture. I found no further JA work on the conjecture.
+- **Entropy of sums on groups.** Madiman–Wang–Woo 2021 (cited), Abbe–Li–Madiman (Entropy 2017, sum versus difference entropies on Z/qZ), Haghighatshoar–Abbe–Telatar (EPI on Z) and Kontoyiannis–Madiman (differential sumsets) all address different questions. None gives near-threshold second-order constants like c(d) or a convexity counterexample.
+- **Goldin–Burshtein Lemma 5.** The conversion g ≈ ln3·G₁G₂ ⇔ c(3) = ln 2 checks out: ln 2 · log₂3 = ln 3.
+- **Title.** Still accurate. The conjecture fails on Z/3 by other (unrefereed) work, and this paper's scope and new content are composite and even orders plus c(d).
+
+### 4. Standards
+
+- Abstract: 186 words, one paragraph, no display, `\cite` or `\ref`.
+- The leakage grep is clean.
+- Bib: 14 entries, all cited, none missing. Tao10 and Cao26 were added. Cao is labelled a preprint and is not presented as refereed.
+- `tectonic -X compile main.tex`: 0 errors, 0 undefined references/citations, 0 overfull or underfull boxes. The only warnings are the standard ptm font-shape substitutions.
+
+### 5. Significance and venue
+
+The Z/6 proof is elementary and short. Theorem 2 is a clean, general second-order law with a parity-dependent constant, and it explains the composite-order failures. With the Z/3 case now handled elsewhere (unrefereed), the contribution is the competing-subgroup mechanism plus c(d), which fits an IEEE T-IT Correspondence. Novelty is adequate.
+
+### Issues
+
+| # | Severity | Issue | Status |
+|---|---|---|---|
+| 1 | MAJOR | Cao 2026 (odd orders divisible by 3) was uncited; the Open-cases list wrongly named Z/9 and the odd prime powers as open | Fixed |
+| 2 | MINOR | Lemma 6 is a two-variable form of Tao 2010 Thm 1.11(i), which was uncredited | Fixed |
+| 3 | MINOR | Sec. V said "numerical global minimum" and stated gaps without an estimate label | Fixed |
+| 4 | INFO | Coordinator re-run of the Lean build/axioms (§1.6) | Open, coordinator |
+| 5 | INFO | Human sign-off | Open, human |
+| 6 | INFO | JA 2014 journal text and CPC numbering of Tao were not read | Optional |
+
+**Lean/paper mismatches:** none found.
