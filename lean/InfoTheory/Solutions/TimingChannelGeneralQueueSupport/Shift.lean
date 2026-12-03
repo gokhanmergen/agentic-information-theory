@@ -405,4 +405,75 @@ theorem not_statement_of_shift_equal (S T : ServiceDensity) (c lam lam₀ : ℝ)
     hNo.trans ((congrArg (fun r => r / lam₀) hequal).trans hFb.symm)
   exact (ne_of_lt ((div_lt_div_iff_of_pos_right hlam).mpr hlt)) heq
 
+private theorem integrable_sub_const {f : ℝ → ℝ} (hf : Integrable f volume) (c : ℝ) :
+    Integrable (fun x => f (x - c)) volume := by
+  have h := (measurePreserving_add_right (volume : Measure ℝ) (-c)).integrable_comp_emb
+    (MeasurableEquiv.addRight (-c)).measurableEmbedding (g := f)
+  simp only [sub_eq_add_neg]
+  change Integrable (f ∘ fun x => x + -c) volume
+  exact h.mpr hf
+
+/-- The service-density structure is closed under nonnegative shifts. -/
+noncomputable def shiftedServiceDensity (T : ServiceDensity) (c : ℝ) (hc : 0 ≤ c) :
+    ServiceDensity where
+  pdf x := T.pdf (x - c)
+  nonneg x := T.nonneg (x - c)
+  pos_support x hx := T.pos_support _ (by linarith)
+  integrable := integrable_sub_const T.integrable c
+  integral_one := by
+    simp_rw [sub_eq_add_neg, integral_add_right_eq_self, T.integral_one]
+  finite_entropy := integrable_sub_const T.finite_entropy c
+  mean := T.mean + c
+  mean_pos := add_pos_of_pos_of_nonneg T.mean_pos hc
+  mean_eq := by
+    have hmoment : Integrable (fun x : ℝ => x * T.pdf x) volume := by
+      by_contra h
+      have he := T.mean_eq
+      rw [integral_undef h] at he
+      exact T.mean_pos.ne' he.symm
+    calc
+      (∫ x : ℝ, x * T.pdf (x - c)) =
+          ∫ x : ℝ, (x + c) * T.pdf x := by
+        rw [← integral_add_right_eq_self (fun x : ℝ => x * T.pdf (x - c)) c]
+        simp only [add_sub_cancel_right]
+      _ = (∫ x : ℝ, x * T.pdf x) + c * ∫ x : ℝ, T.pdf x := by
+        simp_rw [add_mul]
+        rw [integral_add hmoment (T.integrable.const_mul c), integral_const_mul]
+      _ = T.mean + c := by rw [T.mean_eq, T.integral_one, mul_one]
+
+/-- The frozen strict-gain statement implies strict gain even for exponential
+service, by translating the service law. -/
+theorem statement_iff_all_strict :
+    Statement ↔ ∀ (T : ServiceDensity) (lam₀ : ℝ), 0 < lam₀ → lam₀ < 1 / T.mean →
+      queueNoFeedbackCapacity T lam₀ < queueFeedbackCapacity T lam₀ := by
+  refine ⟨?_, fun h T _ lam₀ hlam₀ hMean => h T lam₀ hlam₀ hMean⟩
+  intro h T lam₀ hlam₀ hlamMean
+  let S := shiftedServiceDensity T 1 zero_le_one
+  let lam := 1 / (1 / lam₀ + 1)
+  have hlamPos : 0 < 1 / lam₀ + 1 := by positivity
+  have hlam : 0 < lam := one_div_pos.mpr hlamPos
+  have hmean : S.mean = T.mean + 1 := rfl
+  have hpdf (x : ℝ) : S.pdf (x + 1) = T.pdf x := by
+    change T.pdf (x + 1 - 1) = T.pdf x
+    rw [add_sub_cancel_right]
+  have hrate : 1 / lam = 1 / lam₀ + 1 := by simp [lam]
+  have hsubcritical : lam < 1 / S.mean := by
+    have hbase : T.mean < 1 / lam₀ := by
+      simpa using one_div_lt_one_div_of_lt hlam₀ hlamMean
+    rw [hmean]
+    exact one_div_lt_one_div_of_lt (by linarith [T.mean_pos]) (by linarith)
+  have hlt := h S (not_isExponential_of_shift S T 1 zero_lt_one hpdf) lam hlam hsubcritical
+  apply (div_lt_div_iff_of_pos_right hlam₀).mp
+  rw [← queueNoFeedbackCapacity_perPacket_shift S T 1 lam lam₀ zero_le_one hlam hlam₀ hpdf hrate,
+    ← queueFeedbackCapacity_perPacket_shift S T 1 lam lam₀ hlam.ne' hlam₀.ne' hpdf hmean hrate]
+  exact (div_lt_div_iff_of_pos_right hlam).mpr hlt
+
+/-- An equal-capacity base instance at any subcritical rate would disprove
+the frozen strict-gain statement. -/
+theorem not_statement_of_equal (T : ServiceDensity) (lam₀ : ℝ)
+    (hlam₀ : 0 < lam₀) (hlamMean : lam₀ < 1 / T.mean)
+    (hequal : queueNoFeedbackCapacity T lam₀ = queueFeedbackCapacity T lam₀) :
+    ¬ Statement :=
+  fun h => (ne_of_lt (statement_iff_all_strict.mp h T lam₀ hlam₀ hlamMean)) hequal
+
 end InfoTheory.Solutions.TimingChannelGeneralQueueSupport
