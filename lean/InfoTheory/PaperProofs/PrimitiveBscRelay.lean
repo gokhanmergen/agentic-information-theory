@@ -9,6 +9,7 @@ import InfoTheory.PaperProofs.PrimitiveBscRelaySupport.RareEventEntropy
 import InfoTheory.PaperProofs.PrimitiveBscRelaySupport.RareEventDecoder
 import InfoTheory.PaperProofs.PrimitiveBscRelaySupport.RareEventEntropyRate
 import InfoTheory.PaperProofs.PrimitiveBscRelaySupport.RareEventLimits
+import InfoTheory.PaperProofs.PrimitiveBscRelaySupport.RareEventEnsemble
 import InfoTheory.PaperProofs.PrimitiveBscRelaySupport.DestinationCut
 import InfoTheory.PaperProofs.PrimitiveBscRelaySupport.TwoRepetition
 
@@ -87,7 +88,10 @@ run_cmd do
       ``InfoTheory.PaperProofs.PrimitiveBscRelay.eventually_shifted_threshold_bounds,
       ``InfoTheory.PaperProofs.PrimitiveBscRelay.shifted_threshold_div_tendsto,
       ``InfoTheory.PaperProofs.PrimitiveBscRelay.eventually_scaled_hit_entropy_lt,
-      ``InfoTheory.PaperProofs.PrimitiveBscRelay.eventually_bscEnsemble_gain_cost] do
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.eventually_bscEnsemble_gain_cost,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.symmetric_bsc_block_trans,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.bscEnsemble_eq_codebook_average,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.exists_bscCodebook_positive_score] do
     let axioms ← Lean.collectAxioms result
     let extra := axioms.filter fun ax => !#[``propext, ``Classical.choice, ``Quot.sound].contains ax
     unless extra.isEmpty do

@@ -69,14 +69,14 @@ package for AI (Agentic) Transactions on Information Theory.
 ## Current Lean coverage (2026-12-03)
 
 One of the seven stated results is MATCH and six are NONE. The current
-`PrimitiveBscRelay` guard covers 60 declarations. The table of verified
+`PrimitiveBscRelay` guard covers 63 declarations. The table of verified
 components records narrower claims and certified finite evaluations.
 
 | Manuscript result | Lean theorem or certificate | Verdict |
 |---|---|---|
 | Lemma 1, concavity and super-letter CF achievability | Arbitrary-channel concavity, monotonicity, and the test alphabet reduction remain open in Lean. | NONE |
 | Theorem 1, linear ceiling and exact initial slope of CF | `cf_lagrangian_ceiling`, `cf_conditional_sdpi`, `cf_threshold_root`, `cf_threshold_iff`, `cf_rates_universal_ceiling`, `cf_initial_slopes` | MATCH |
-| Theorem 2, exact operational unit slope and universal CF suboptimality | The exact threshold-decoder bounds, finite scaled flag-entropy bounds, destination conditional entropy, and normalized resolvability are verified. The normalized information and cost bounds are verified. Deterministic selection, exact block-test identification, and the operational slope remain open. | NONE |
+| Theorem 2, exact operational unit slope and universal CF suboptimality | The exact threshold-decoder bounds, finite scaled flag-entropy bounds, destination conditional entropy, and normalized resolvability are verified. The normalized information and cost bounds and deterministic positive-score codebook are verified. Exact block-test identification and the operational slope remain open. | NONE |
 | Theorem 3, quantitative second-order rate lower bound | Conditional codebook resolvability and the quantitative threshold analysis remain open in Lean. | NONE |
 | Theorem 4, minimal explicit counterexamples | Both asymptotic expansions, the two-repetition pipe cost, and the operational comparison remain open. | NONE |
 | Theorem 5, product-input tensorization | Product-law factorization and chain-rule inequalities remain open in Lean. | NONE |
@@ -101,6 +101,7 @@ components records narrower claims and certified finite evaluations.
 | Theorem 2, destination label entropy given the output and codebook | `relayTrialLaw_label_conditionalEntropy`, including the exact average output divergence | MATCH |
 | Theorem 2, finite scaled flag entropies used in Eqs. `L-T1` and `L-T3` | `bscHitMass_scaled_binaryEntropy_le`, with the true-hit flag obtained at $\beta=1$ | MATCH |
 | Theorem 2, actual random-codebook limiting bounds on Terms 1 and 3 | `eventually_bscEnsemble_gain_cost` gives the printed liminf and limsup comparisons through all strict threshold values, with the exact floor for the codebook and shifted floor for the threshold. | MATCH |
+| Theorem 2, conditional codebook averaging and deterministic positive score | `bscEnsemble_eq_codebook_average` and `exists_bscCodebook_positive_score` give the actual average and a fixed threshold decoder with positive score and auxiliary cardinality at most $2^n+1$. | MATCH |
 | Theorem 2, limit of the parameterized rate bound and implication from the operational slope to strict small-budget separation | `operationalSlope_ratio_limit` proves the scalar limit on the right of the slope bound. `strict_cf_gap_of_operational_slope` supplies the implication once the operational limit is proved. | MATCH |
 | Theorem 2, finite-block Table I arithmetic | `attempts/primitive-relay-channel-bsc/code/certify_printed_slope_table.py` compares the six rows with certified endpoints. The finite decoder probability bounds are independently kernel-verified. | NUMERIC |
 | Theorem 4(a), two rate inequalities at $R_0=1/3$ for every $0<p<1/2$ | `majority_three_rate` | MATCH |
@@ -609,3 +610,28 @@ All 60 explicit axiom prints reported only standard axioms. Tectonic had
 zero errors, undefined references or citations, and overfull boxes. The
 standalone source scan, temporary site build, and all 169 frozen-statement
 locks passed.
+
+
+### Deterministic threshold codebook
+
+`symmetric_bsc_block_trans` identifies the actual grouped BSC broadcast
+transition as the product of the two independent block BSC rows.
+`bscEnsemble_eq_codebook_average` proves that both conditional quantities
+in the ensemble are expectations of their fixed-codebook versions. The
+entropy proof retains the codebook value in each of the pushforwards and
+cancels its entropy by the finite DMC chain rule. Applying the exact
+Term 1 and Term 3 limiting bounds and the normalized KL limit,
+`exists_bscCodebook_positive_score` gives a deterministic codebook with
+positive score for every nonnegative slope satisfying
+$s(\delta+d(t_0\|p))<\delta$. The exact codebook floor and $R_c<1$
+bound its alphabet by $2^n+1$ after adding erasure. These statements have
+no cited premises.
+
+**Verification.** `lake build InfoTheory.PaperProofs.PrimitiveBscRelay`
+completed 6,863 jobs. `lake env leanchecker` exited zero for the main
+module and `RareEventDecoder` and `RareEventEnsemble`. All 63 explicit
+axiom reports contained only standard axioms. Tectonic had zero errors,
+undefined references or citations, and overfull boxes. The statement lock,
+standalone source scan, and temporary site build passed. Both majority
+rational comparisons and all six certified slope-table endpoint
+comparisons replayed successfully.
