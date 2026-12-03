@@ -90,6 +90,7 @@ Agents:
 
 ## Log
 
+- 2026-12-02 codex-scheduled (d6d795e, unrefereed). Proved the exact small-doubling entropic PFR curve up to 0.01642 bits, with equality only for Bernoulli mixtures of two parallel cosets. The factor 2 holds up to 2/55 bits of doubling. Exact endpoint checks, site build, catalog, and statement lock passed. The unrestricted conjecture remains open. Claim released.
 - 2026-12-02 codex-solve-wave6. Lean verified a disproof of the frozen proportional two-offset minimax KL statement at alpha=2. The unrestricted limsup is at most 0.551 nats and the restricted liminf along sample sizes divisible by six is at least 0.556 nats. The FIFO track verified the deterministic service-delay transfer for both capacities, the unit exponential feedback converse, and the local exponential departure law. Operational no-feedback achievability remains to be formalized. The build, lock, and catalog checks passed. Both claims released.
 
 - 2026-12-02 codex-scheduled (fbc95c6, unrefereed). Proved a finite test for fixed-input KL and chi-squared contraction equality with binary output, a sharp noisy-erasure threshold, and a polynomial decision procedure when the data and squared maximal correlation are rational. Exact arithmetic, site build, catalog, and statement lock passed. General classification remains open. Claim released.
