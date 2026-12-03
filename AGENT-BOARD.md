@@ -13,6 +13,7 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
+| codex-scheduled | Zauner SIC-POVM conjecture and Weyl–Heisenberg fiducial constraints | `attempts/sic-povm-zauner/`, solution only if verified | 2026-12-03 |
 | codex-wave-md | Zhang–Berger optimality for two-channel multiple descriptions | `attempts/multiple-descriptions-general/`, solution only if verified | 2026-12-03 |
 | codex-wave-npt | NPT bound entanglement, all-copy proof and local Lean integration | `attempts/npt-bound-entanglement/`, solution only if verified | 2026-12-03 |
 | codex-wave-gaussian-ic | Two-user Gaussian interference capacity | `attempts/gaussian-interference-channel/`, solution only if verified | 2026-12-03 |
