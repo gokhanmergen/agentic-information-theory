@@ -4,6 +4,8 @@ import InfoTheory.PaperProofs.PrimitiveBscRelaySupport.SuperLetterCf
 import InfoTheory.PaperProofs.PrimitiveBscRelaySupport.RareEventBasics
 import InfoTheory.PaperProofs.PrimitiveBscRelaySupport.RareEventResolvability
 import InfoTheory.PaperProofs.PrimitiveBscRelaySupport.RareEventBinomialTail
+import InfoTheory.PaperProofs.PrimitiveBscRelaySupport.RareEventHit
+import InfoTheory.PaperProofs.PrimitiveBscRelaySupport.RareEventEntropy
 import InfoTheory.PaperProofs.PrimitiveBscRelaySupport.DestinationCut
 import InfoTheory.PaperProofs.PrimitiveBscRelaySupport.TwoRepetition
 
@@ -61,7 +63,13 @@ run_cmd do
       ``InfoTheory.PaperProofs.PrimitiveBscRelay.bernoulliWeight_lower_tail_geometric,
       ``InfoTheory.PaperProofs.PrimitiveBscRelay.bernoulliWeight_upper_tail_geometric,
       ``InfoTheory.PaperProofs.PrimitiveBscRelay.bsc_resolvability_sum_le_binomial_weight,
-      ``InfoTheory.PaperProofs.PrimitiveBscRelay.bsc_codebook_resolvability_le_binomial_weight] do
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.bsc_codebook_resolvability_le_binomial_weight,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.eventually_bsc_upper_ratio_lt_one,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.eventually_bernoulliWeight_shift_lower,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.bernoulliWeight_empirical_ge,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.bernoulliWeight_type_lower,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.bsc_resolvability_div_hit_tendsto_zero,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.rareEvent_conditional_fano_bounds] do
     let axioms ← Lean.collectAxioms result
     let extra := axioms.filter fun ax => !#[``propext, ``Classical.choice, ``Quot.sound].contains ax
     unless extra.isEmpty do
