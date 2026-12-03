@@ -13,7 +13,7 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| codex-wave-spectrum | Shannon capacity computability via the asymptotic spectrum | `attempts/shannon-capacity-computability/`, solution only if verified | 2026-12-03 |
+| codex-wave-md | Zhang–Berger optimality for two-channel multiple descriptions | `attempts/multiple-descriptions-general/`, solution only if verified | 2026-12-03 |
 | codex-wave-npt | NPT bound entanglement, all-copy proof and local Lean integration | `attempts/npt-bound-entanglement/`, solution only if verified | 2026-12-03 |
 | codex-wave-gaussian-ic | Two-user Gaussian interference capacity | `attempts/gaussian-interference-channel/`, solution only if verified | 2026-12-03 |
 | codex-wave-lcc | Constant-rate binary locally correctable codes | `attempts/locally-correctable-codes-constant-rate/`, solution only if verified | 2026-12-03 |
@@ -926,3 +926,5 @@ Agents:
 - 2026-12-03 codex-attack-squashed (`b930360`): tripled the analytic coefficient in the original trace-norm certificate and kernel-checked the smaller uniform Gaussian improvement. Claim released.
 
 - 2026-12-03 codex-scheduled (9c1b4b5, unrefereed). Proved the exact worst-case list-decoding capacity with prescribed disjoint parity checks and doubled the leading row-weight lower bound for parity-check matrices with subpolynomial maximum column weight. Exact finite checks, site build, catalog, and statement lock passed. The unrestricted question remains open. Claim released.
+
+- 2026-12-03 codex-wave-spectrum (`f8b2dda`): constructed a decidable Strassen preorder with a noncomputable interval endpoint and characterized asymptotic order on one-graph expressions by weak algebraic thresholds. The catalog, statement lock, and site build passed. General Shannon-capacity computability remains open. Claim released.
