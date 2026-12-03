@@ -2,6 +2,7 @@ import InfoTheory.PaperProofs.WitsenhausenForestSubadditivitySupport.Caterpillar
 import InfoTheory.PaperProofs.WitsenhausenForestSubadditivitySupport.Cluster
 import InfoTheory.PaperProofs.WitsenhausenForestSubadditivitySupport.Hyperforest
 import InfoTheory.PaperProofs.WitsenhausenForestSubadditivitySupport.Perfect
+import InfoTheory.PaperProofs.WitsenhausenForestSubadditivitySupport.Pentagon
 
 /-!
 # Lean proofs for "Witsenhausen forest subadditivity" (`paper/witsenhausen-forest-subadditivity`)
@@ -253,6 +254,13 @@ run_cmd do
       ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.hbar_multipartite_uniform,
       ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.statement_instance_cluster,
       ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.statement_instance_multipartite,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.strongPower_blowup_chromatic_eq,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.strongPower_blowup_fractional_eq,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.orProd_rate_le_of_union_subadd,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.indepNumber_strongProd_le_fractional,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.orProd_indepNumber,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.theorem4_indepNumber,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.theorem4_shannonCapacity,
       ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.corollary2_proof_claim_counterexample] do
     let axioms ← Lean.collectAxioms result
     let extra := axioms.filter fun ax => !#[``propext, ``Classical.choice, ``Quot.sound].contains ax

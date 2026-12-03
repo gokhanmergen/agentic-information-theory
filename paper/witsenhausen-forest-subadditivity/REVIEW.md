@@ -87,7 +87,8 @@ The strong-square upper bound in Theorem 3(a) now uses the checked Ramsey argume
 |---|---|---|
 | Lemma 1, strong-power regularization of graph entropy | — | NONE |
 | Proposition 1, theta, minrank, and strict gap implication | — | NONE |
-| Proposition 2, blowup invariance and OR-product reductions | — | NONE |
+| Proposition 2, integral and fractional strong-power blowup identities | strongPower_blowup_chromatic_eq, strongPower_blowup_fractional_eq | MATCH |
+| Proposition 2, OR-product reductions | orProd_rate_le_of_union_subadd, the equivalent log-rate inequality | WEAKER (capacity conclusion pending) |
 | Theorem 1(a), (b), (c), universal independence and Euler count | theorem1a, theorem1b, theorem1c | MATCH |
 | Lemma 2, bipartite forest realization | — | NONE |
 | Theorem 2(a), (b), (c), Euler–forest bounds | — | NONE |
@@ -97,10 +98,14 @@ The strong-square upper bound in Theorem 3(a) now uses the checked Ramsey argume
 | Corollary 2, entropy-tight or perfect graph on either side, arbitrary $P$ | corollary2, using KornerCoding, KoulgiLowerBound, CKLMSSplitting | MATCH |
 | Corollary 3, strong-square bounds and consequences | — | NONE |
 | Theorem 3(a), three independence-number bounds | theorem3a_alpha, theorem3a_alpha_sq, theorem3a_alpha_cube_ge | MATCH |
-| Theorem 3(b), theta and rate for the cubic graph | — | NONE |
-| Theorem 3(c), strict caterpillar comparison | — | NONE |
-| Lemma 3, fractional clique-slice | Rosenfeld (1967), Hales (1973), as credited in the manuscript | CITED |
-| Theorem 4, exact powers and Shannon and chromatic capacities | — | NONE |
+| Theorem 3(b), analytic theta and rate identity for the cubic graph | — | NONE |
+| Theorem 3(b), smallest-root bracket and decimal theta enclosure | code/certify_caterpillar.py | NUMERIC |
+| Theorem 3(c), analytic caterpillar construction and exact rate identities | — | NONE |
+| Theorem 3(c), numerical strict separation, upper rate 3.681579, and Table I bounds | code/certify_caterpillar.py, conditional on the stated analytic inputs | NUMERIC |
+| Lemma 3, strong-product fractional clique-slice inequality | indepNumber_strongProd_le_fractional | MATCH |
+| Lemma 3, iterated powers | Rosenfeld (1967), Hales (1973), as credited in the manuscript | CITED |
+| Theorem 4, all positive powers and Shannon capacity | theorem4_indepNumber, theorem4_shannonCapacity | MATCH |
+| Theorem 4, asymptotic chromatic number | — | NONE |
 | Theorem 5, finite-block ratios and asymptotic and Paley examples | — | NONE |
 | Theorem 6(a), (b), (c), coordinate-factorized ceiling and square bound | — | NONE |
 | Non-attainment and blowup-projection remarks | — | NONE |
@@ -115,7 +120,33 @@ definitions give the same outer limit by comparison at two different error toler
 The perfect-graph predicate quantifies over all induced vertex subsets and compares
 chromatic number to maximum clique size.
 
+In GraphProducts, a fractional cover is a finite list of independent sets with nonnegative
+weights and at least unit weight at every vertex. Aggregating repeats gives the same
+feasible costs as the LP on all independent sets. The blowup is the comap along the
+first projection. That projection and a fixed-fiber section both preserve adjacency
+at every positive strong power. The fractional clique-slice bound applies to the
+ordinary strong product and all finite alphabets, including the empty case.
+
+In Pentagon, the OR graph is on pairs of vertices in Z/5Z with adjacency in either
+component. For the upper bound, the five classes of the map (a,b) ↦ b−2a are cliques.
+The proof slices off the first coordinate and injects every slice into the remaining
+independent suffix. For the lower bound, the code writes (2uᵢ,uᵢ₊₁) for each coordinate,
+with the first boundary letter drawn from {0,1}, the last from {0,2}, and all internal
+letters free. This uniform orientation is equivalent to swapping factors in alternate
+coordinates of the manuscript's staggered construction. Under strong adjacency, a
+pentagon edge at any boundary propagates forward to the terminal boundary, where an
+edge is impossible. The code is injective and the root sequence tends to 5.
+
 Published source checks:
+
+- Koulgi, Tuncel, Regunathan and Rose, *Graph-Entropic Characterization of Optimal
+  Zero-Error Coding with Side Information*, Canadian Workshop on Information
+  Theory, Vancouver, June 2001, pp. 44–47. Section III, equations (7)–(8),
+  already states both the mixed bound and the one-perfect-graph consequence.
+  We cite the conference paper and remove the earlier novelty claims. The
+  Lean proofs still verify the statements using the independent argument.
+  The abstract now includes the private-edge hypothesis for necessity in
+  Theorem 1. [Author-hosted proceedings paper](https://scl.ece.ucsb.edu/sites/default/files/publications/d01_8_0.pdf)
 
 - Koulgi, Tuncel, Regunathan and Rose, published IEEE T-IT 49(1), 2003, pp. 103–105,
   Definition 2, Definition 5, and Lemma 3, equation (20). The bars in (20) were
@@ -125,6 +156,24 @@ Published source checks:
   pp. 29–30 and 34, equation (3), Theorem 2, and Lemma 8. Page 29 describes
   Körner's OR-power coding characterization used in the Lean hypothesis, as does
   the paragraph following (18) in the published Koulgi et al. paper. [Journal PDF](https://www.renyi.hu/~simonyi/csklms.pdf)
+
+The rational caterpillar certificate is reproduced with
+python3 paper/witsenhausen-forest-subadditivity/code/certify_caterpillar.py.
+It uses fractions throughout, brackets the negative root between
+−2.651093409 and −2.651093408, and uses 32 terms of the nonnegative
+atanh expansion for natural log after reducing inputs to [1,2].
+The omitted series is bounded above by a geometric tail, and division
+by the positive lower/upper bounds for ln 2 is directed. Cubing rational
+endpoints verifies the printed rounding of 130^(1/3). The certificate
+checks inequality directions and strictness against all four comparison
+rates. It assumes the algebraic formula for theta and the combinatorial
+rate identities used in the manuscript. Three rounded table entries now
+display upper-bound signs.
+
+Verification. Both campaign packages pass the scoped Lake build, kernel replay of the
+changed modules, and \`#print axioms\` on the added headline theorems (standard axioms only).
+The manuscript compiles with no errors, unresolved references or citations, or overfull
+boxes. The statement lock and site build pass.
 
 Remaining proof order:
 

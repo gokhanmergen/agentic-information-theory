@@ -34,7 +34,7 @@
 \maketitle
 
 \begin{abstract}
-Whether Witsenhausen's zero-error rate $R_0(G)=\inf_{k\ge 1}\frac{1}{k}\log_2\chi(G^{\boxtimes k})$ and K\"orner's complementary graph entropy $\bar{H}(G,P)$ are subadditive under graph edge union $F\cup G$ has remained open because $(F\cup G)^{\boxtimes k}$ strictly contains $F^{\boxtimes k}\cup G^{\boxtimes k}$ for $k\ge 2$. We develop a combinatorial theory of block-factorized independent sets and colorings for strong powers of graph unions. First, we prove an exact characterization: a block-factorized family indexed by coordinate partitions of $[K]$ is universally independent in $(G_1\cup\dots\cup G_s)^{\boxtimes K}$ if and only if its incidence bipartite graph is acyclic (a Berge hyperforest). Second, combining a constructive bipartite forest realization lemma with $S_K$-averaging, we derive a general Euler--forest coloring bound holding uniformly for both $R_0(F\cup G)$ and $\bar{H}(F\cup G,P)$, plus a Shannon-capacity lower bound for OR-products $G\OR H$. One-sided specialization proves $\bar{H}(F\cup G,P)\le\bar{H}(F,P)+\bar{H}(G,P)$ whenever at least one graph is perfect; strong-square specialization resolves $R_0$-subadditivity for all self-complementary vertex-transitive pairs; and a mixed caterpillar forest strictly improves over all pure bounds on $\Cay(\mathbb{Z}_{13},H_1\cup H_2)\OR C_5$. Conversely, we determine $\alpha((C_5\OR C_5)^{\boxtimes k})=4\cdot 5^{k-1}$ for all $k\ge 1$, prove systematic finite-block submultiplicativity violations, and cap coordinate-factorized forest bounds on $C_5^{\vee s}$ at $5\cdot 2^{s-2}$, isolating $\Theta(C_5^{\vee 3})$ as a sharp test case.
+Whether Witsenhausen's zero-error rate $R_0(G)=\inf_{k\ge 1}\frac{1}{k}\log_2\chi(G^{\boxtimes k})$ and K\"orner's complementary graph entropy $\bar{H}(G,P)$ are subadditive under graph edge union $F\cup G$ has remained open because $(F\cup G)^{\boxtimes k}$ can strictly contain $F^{\boxtimes k}\cup G^{\boxtimes k}$ for $k\ge 2$. We develop a combinatorial theory of block-factorized independent sets and colorings for strong powers of graph unions. First, for graphs with private edges, a block-factorized family indexed by coordinate partitions of $[K]$ is universally independent in $(G_1\cup\dots\cup G_s)^{\boxtimes K}$ if and only if its incidence bipartite graph is acyclic (a Berge hyperforest). Second, combining a constructive bipartite forest realization lemma with $S_K$-averaging, we derive a general Euler--forest coloring bound holding uniformly for both $R_0(F\cup G)$ and $\bar{H}(F\cup G,P)$, plus a Shannon-capacity lower bound for OR-products $G\OR H$. One-sided specialization recovers $\bar{H}(F\cup G,P)\le\bar{H}(F,P)+\bar{H}(G,P)$ whenever at least one graph is perfect; strong-square specialization resolves $R_0$-subadditivity for all self-complementary vertex-transitive pairs; and a mixed caterpillar forest strictly improves over all pure bounds on $\Cay(\mathbb{Z}_{13},H_1\cup H_2)\OR C_5$. Conversely, we determine $\alpha((C_5\OR C_5)^{\boxtimes k})=4\cdot 5^{k-1}$ for all $k\ge 1$, prove systematic finite-block submultiplicativity violations, and cap coordinate-factorized forest bounds on $C_5^{\vee s}$ at $5\cdot 2^{s-2}$, isolating $\Theta(C_5^{\vee 3})$ as a sharp test case.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -93,8 +93,8 @@ and for arbitrary (not necessarily vertex-transitive) graphs $G, H$,
 \Theta(G \OR H) \;\ge\; \prod_{m \ge 1} \alpha(G^{\boxtimes m})^{\alpha_m / m} \cdot \prod_{\ell \ge 1} \alpha(H^{\boxtimes \ell})^{\beta_\ell / \ell}.
 \]
 
-\item \textbf{New subadditive families for $R_0$ and $\bar{H}$, and strict caterpillar separation (Section~\ref{sec:corollaries}).}
-Specializing Theorem~\ref{thm:euler-forest} to $(\delta_1, \delta_\ell)$ yields elementary one-sided bounds (Corollary~\ref{cor:one-sided}, which also admit a direct product-coloring proof): $R_0(F \cup G) \le \log_2 \chi_f(F) + R_0(G)$ (resolving $R_0$-subadditivity whenever \emph{at least one} graph satisfies $R_0 = \log_2 \chi_f$, e.g., perfect graphs or Kneser graphs $KG(n, k)$) and $\bar{H}(F \cup G, P) \le H(F, P) + \bar{H}(G, P)$. Combining the latter with $\bar{H}(F, P) = H(F, P)$ for perfect graphs proves \emph{K\"orner's subadditivity $\bar{H}(F \cup G, P) \le \bar{H}(F, P) + \bar{H}(G, P)$ for every $P$ whenever at least one of $F, G$ is perfect} (Corollary~\ref{cor:one-sided-perfect}), strictly extending Marton's~\cite{Marton93} ``both perfect'' case~\cite[\S 7.4]{Simonyi01}. Specializing Theorem~\ref{thm:euler-forest} to $(\delta_2, \delta_2)$ via an interlaced path forest yields \emph{strong-square subadditivity} (Corollary~\ref{cor:square}):
+\item \textbf{Subadditive families for $R_0$ and $\bar{H}$, and strict caterpillar separation (Section~\ref{sec:corollaries}).}
+Specializing Theorem~\ref{thm:euler-forest} to $(\delta_1, \delta_\ell)$ yields elementary one-sided bounds (Corollary~\ref{cor:one-sided}, which also admit a direct product-coloring proof): $R_0(F \cup G) \le \log_2 \chi_f(F) + R_0(G)$ (resolving $R_0$-subadditivity whenever \emph{at least one} graph satisfies $R_0 = \log_2 \chi_f$, e.g., perfect graphs or Kneser graphs $KG(n, k)$) and $\bar{H}(F \cup G, P) \le H(F, P) + \bar{H}(G, P)$. Combining the latter with $\bar{H}(F, P) = H(F, P)$ for perfect graphs recovers \emph{K\"orner's subadditivity $\bar{H}(F \cup G, P) \le \bar{H}(F, P) + \bar{H}(G, P)$ for every $P$ whenever at least one of $F, G$ is perfect} (Corollary~\ref{cor:one-sided-perfect}), as established by Koulgi et al.~\cite[(7)--(8)]{KoulgiTRR01}. Specializing Theorem~\ref{thm:euler-forest} to $(\delta_2, \delta_2)$ via an interlaced path forest yields \emph{strong-square subadditivity} (Corollary~\ref{cor:square}):
 \[
 \chi_\infty(F \cup G) \;\le\; \chi_f(F^{\boxtimes 2})^{1/2}\,\chi_f(G^{\boxtimes 2})^{1/2},
 \qquad
@@ -381,7 +381,7 @@ S \;=\; \Big(\prod_{r=1}^p I_r\Big) \times \Big(\prod_{s=1}^q J_s\Big) \;\subset
 is an independent set of $(G \OR H)^{\boxtimes K}$ of cardinality $\prod_{m=1}^M \alpha(G^{\boxtimes m})^{p_m} \prod_{\ell=1}^M \alpha(H^{\boxtimes \ell})^{q_\ell}$. Taking $K$-th roots gives~\eqref{eq:euler-theta}.
 \end{IEEEproof}
 
-\section{New Subadditive Families and Strict Caterpillar Separation}\label{sec:corollaries}
+\section{Subadditive Families and Strict Caterpillar Separation}\label{sec:corollaries}
 
 \begin{corollary}[One-sided $\chi_f$- and $H$-tightness]\label{cor:one-sided}
 For all finite simple graphs $F, G$ on $V$ and all $P \in \Delta(V)$,
@@ -398,7 +398,7 @@ Apply Theorem~\ref{thm:euler-forest} to $\alpha = \delta_1$, $\beta = \delta_\el
 Alternatively, \eqref{eq:one-sided-r0}--\eqref{eq:one-sided-hbar} are elementary and admit a direct product-coloring proof from the typical-set definition~\eqref{eq:hbar-typ} without appealing to~\eqref{eq:hbar-chi} or Lemma~\ref{lem:hbar-inf}: for any $\varepsilon \in (0, \tfrac{1}{2})$ and $K \ge 1$, if $c_F$ properly colors $F^{\vee K}[U'_K]$ ($P^{\otimes K}(U'_K) \ge 1 - \varepsilon$) and $c_G$ properly colors $G^{\boxtimes K}[U_K]$ ($P^{\otimes K}(U_K) \ge 1 - \varepsilon$), then the pair $(c_F, c_G)$ properly colors $(F \cup G)^{\boxtimes K}[U_K \cap U'_K]$ on a set of probability at least $1 - 2\varepsilon$ (since $c_F(\mathbf{u}) = c_F(\mathbf{v})$ excludes any $F$-edge coordinate, forcing $\mathbf{u} \sim_{G^{\boxtimes K}} \mathbf{v}$ and hence $c_G(\mathbf{u}) \neq c_G(\mathbf{v})$). Taking $\frac{1}{K}\log_2$, $\limsup_{K \to \infty}$, and $\varepsilon \to 0^+$ via K\"orner's coding theorem~\cite{Korner73} gives $\bar{H}(F \cup G, P) \le H(F, P) + \bar{H}(G, P)$ directly.
 \end{IEEEproof}
 
-Combining~\eqref{eq:one-sided-hbar} with the equality $\bar{H}(F, P) = H(F, P)$ for perfect graphs yields a direct new consequence for K\"orner's probabilistic complementary graph entropy question~\cite[\S 7.4]{Simonyi01}, strictly extending Marton's~\cite{Marton93} ``both graphs perfect'' result.
+Koulgi et al.~\cite[(7)--(8)]{KoulgiTRR01} established the mixed bound~\eqref{eq:one-sided-hbar} and deduced subadditivity when either graph is perfect. We recover the same conclusion whenever either graph has equal single-letter and complementary graph entropies at the specified law.
 
 \begin{corollary}[One-sided perfect-graph subadditivity for K\"orner's $\bar{H}$]\label{cor:one-sided-perfect}
 Let $F, G$ be finite simple graphs on a common vertex set $V$ and let $P \in \Delta(V)$. Whenever \emph{at least one} of $F, G$ satisfies $\bar{H}(\cdot, P) = H(\cdot, P)$---and in particular whenever \emph{at least one} of $F, G$ is a perfect graph---K\"orner's complementary graph entropy is subadditive:
@@ -459,7 +459,7 @@ strictly improving over all three pure bounds of Corollaries~\ref{cor:one-sided}
 \]
 The nontrivial eigenvalues of $A_{\overline{F}}$ are the three Gaussian periods $\eta_j = \sum_{g \in H_j} e^{2\pi i g / 13}$ ($j = 0, 1, 2$), which satisfy $\sum \eta_j = -1$, $\sum_{i < j} \eta_i \eta_j = -4$, and $\eta_0\eta_1\eta_2 = -1$ (i.e., the roots of $x^3 + x^2 - 4x + 1 = 0$: approximately $1.377203$, $0.273891$, and $-2.651093$). Substituting $\lambda_{\min}(\overline{F}) \approx -2.6510934$ gives $\vartheta(F) \approx 2.5088114$ and $R_0(F) \ge \log_2(13/\vartheta(F)) \approx 2.373436$.
 
-\textbf{(c)} Using $r_1(F) = \log_2(13/2) \approx 2.700440$, $r_2(F) = \frac{1}{2}\log_2(169/5) \approx 2.539476$, $r_1(C_5) = \log_2(5/2) \approx 1.321928$, and $r_2(C_5) = R_0(C_5) = \frac{1}{2}\log_2 5 \approx 1.160964$, Table~\ref{tab:caterpillar} compares all four bounds and confirms the strict separation.
+\textbf{(c)} Using $r_1(F) = \log_2(13/2) \approx 2.700440$, $r_2(F) = \frac{1}{2}\log_2(169/5) \approx 2.539476$, $r_1(C_5) = \log_2(5/2) \approx 1.321928$, and $r_2(C_5) = R_0(C_5) = \frac{1}{2}\log_2 5 \approx 1.160964$, Table~\ref{tab:caterpillar} compares the bounds. The decimal enclosure for $\vartheta(F)$ and the strict numerical comparisons are numerically proved by exact rational arithmetic. The computation brackets the smallest root of the cubic and bounds the logarithms by a convergent series with a geometric tail estimate. The supplementary certificate records the rational endpoints.
 \end{IEEEproof}
 
 \begin{figure}[t]
@@ -509,10 +509,10 @@ The nontrivial eigenvalues of $A_{\overline{F}}$ are the three Gaussian periods 
 \textbf{Bound type} & \textbf{Forest distributions} & \textbf{Upper bound on} & \textbf{Implied lower bound} \\
  & $(\alpha, \beta)$ & $R_0(F \OR C_5)$ & \textbf{on $\Theta(F \OR C_5)$} \\
 \midrule
-Trivial fractional & $(\delta_1, \delta_1)$ & $r_1(F) + r_1(C_5) = 4.022368$ & $4.0000$ \\
-One-sided (Cor.~\ref{cor:one-sided}) & $(\delta_1, \delta_2)$ & $r_1(F) + R_0(C_5) = 3.861404$ & $4.4721$ \\
+Trivial fractional & $(\delta_1, \delta_1)$ & $r_1(F) + r_1(C_5) \le 4.022368$ & $4.0000$ \\
+One-sided (Cor.~\ref{cor:one-sided}) & $(\delta_1, \delta_2)$ & $r_1(F) + R_0(C_5) \le 3.861404$ & $4.4721$ \\
 One-sided (Cor.~\ref{cor:one-sided}) & $(\delta_\infty, \delta_1)$ & $R_0(F) + r_1(C_5) \ge 3.695363$ & $\le 5.0177$ \\
-Strong-square (Cor.~\ref{cor:square}) & $(\delta_2, \delta_2)$ & $r_2(F) + r_2(C_5) = 3.700440$ & $5.0000$ \\
+Strong-square (Cor.~\ref{cor:square}) & $(\delta_2, \delta_2)$ & $r_2(F) + r_2(C_5) \le 3.700440$ & $5.0000$ \\
 \textbf{Caterpillar (Thm.~\ref{thm:caterpillar})} & $(\delta_3,\; \frac{1}{3}\delta_1 + \frac{2}{3}\delta_2)$ & $\mathbf{\le 3.681579}$ & $\mathbf{\ge 130^{1/3} \approx 5.0658}$ \\
 \bottomrule
 \end{tabular}
@@ -722,7 +722,7 @@ since $\sum_m \alpha_m/m + \sum_\ell \beta_\ell/\ell \ge 1$ and $5/4 > 1$.
 \end{figure}
 
 \begin{remark}[Formal verification]
-Supplementary Lean~4 proofs cover Theorem~\ref{thm:hyperforest}, the three independence-number bounds in Theorem~\ref{thm:caterpillar}(a), and the probabilistic bound in Corollary~\ref{cor:one-sided}. The proof of Corollary~\ref{cor:one-sided-perfect} uses the published entropy-splitting theorem and mixed-entropy bound as hypotheses, with the published coding characterization identifying the two forms of graph entropy. The remaining statements and the numerical tables are not formally verified.
+Supplementary Lean~4 proofs cover Theorem~\ref{thm:hyperforest}, the three independence-number bounds in Theorem~\ref{thm:caterpillar}(a), and the probabilistic bound in Corollary~\ref{cor:one-sided}. The proof of Corollary~\ref{cor:one-sided-perfect} uses the published entropy-splitting theorem and mixed-entropy bound as hypotheses, with the published coding characterization identifying the two forms of graph entropy. The verification also covers both chromatic blowup identities in Proposition~\ref{prop:or-reduction}, the fractional clique-slice inequality, and the independence numbers and Shannon capacity in Theorem~\ref{thm:c5-exact}. The caterpillar table's numerical comparisons have a separate rational certificate. The remaining statements and numerical examples are not formally verified.
 \end{remark}
 
 \section{Discussion and Open Frontier}\label{sec:discussion}
