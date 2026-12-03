@@ -1,3 +1,6 @@
+import InfoTheory.PaperProofs.WitsenhausenForestSubadditivitySupport.Schrijver
+import InfoTheory.PaperProofs.WitsenhausenForestSubadditivitySupport.TransitiveRatio
+import InfoTheory.PaperProofs.WitsenhausenForestSubadditivitySupport.OneSided
 import InfoTheory.PaperProofs.WitsenhausenForestSubadditivitySupport.StrongSquare
 import InfoTheory.PaperProofs.WitsenhausenForestSubadditivitySupport.CaterpillarRate
 import InfoTheory.PaperProofs.WitsenhausenForestSubadditivitySupport.CubicSpectrum
@@ -33,6 +36,8 @@ against the repository's frozen definitions `strongPower`, `indepNumber`, `IsInd
 | Thm 1(c), eq. (euler-budget) | `theorem1c` |
 | Lemma 1, complementary graph entropy as a strong-power infimum and limit | `complementaryGraphEntropy_eq_kornerStrongRateInf` |
 | Proposition 1, universal theta and minrank bounds | `theta_compl_union_barriers`, `haemersMinrank_compl_union_le` |
+| Thm 6(c), exact Schrijver theta and three-factor ceiling | `pentagon_orPower_schrijverTheta`, `pentagon_orCube_strongSquare_bound` |
+| Thm 5, fractional and integral ratio bounds | `theorem5_fractional_ratio`, `theorem5_integral_ratio` |
 | Thm 6(a), universal coordinate-factorized ceiling | `theorem6a_card`, `coordinateFactorized_cover_lower`, `coordinateFactorized_rpow_le` |
 | Vertex-transitive fractional quotient and rate identity | `fractionalChromatic_eq_card_div_indepNumber`, `transitiveRateIdentity_proved` |
 | Corollary 3 and Theorem 5, even powers of a self-complementary vertex-transitive graph | `self_complementary_transitive_powers`, `fractionalChromatic_even_self_complementary` |
@@ -50,6 +55,7 @@ against the repository's frozen definitions `strongPower`, `indepNumber`, `IsInd
 | Cor 1, colouring form `H̄(F ∪ G) ≤ log₂ m + H̄(G)` | `corollary1_hbar_coloring` |
 | `H̄(G, P) ≤ H(G, P)` (used in the proof of Cor 2) | `hbar_le_korner` |
 | Cor 3, strong-square bounds and consequences | `corollary3_chromatic`, `corollary3_entropy`, `corollary3_capacity`, `corollary3_self_complementary_capacity` |
+| Cor 1, one-sided unweighted bound and tightness instances | `corollary1_rate`, `corollary1_rate_of_tight`, `rate_tight_of_perfect`, `rate_tight_of_bipartite`, `rate_tight_of_kneser` |
 | Cor 1, eq. (one-sided-hbar), single-letter entropy | `corollary1_singleLetter` |
 | Cor 2, all graphs and input distributions in the statement | `corollary2` |
 | Cor 2, instances `χ(F)θ(F) = |V|`, `P` uniform, `G` arbitrary | `corollary2_uniform_instance` |
@@ -304,6 +310,25 @@ run_cmd do
       ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.hbar_multipartite_uniform,
       ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.statement_instance_cluster,
       ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.statement_instance_multipartite,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.orPower_vertexTransitive,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.fractionalChromatic_relabel,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.indepNumber_relabel,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.indepNumber_orPower,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.pentagonSchrijverMatrix_feasible,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.pentagonSchrijverTensor_feasible,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.pentagon_orPower_schrijverTheta,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.pentagon_orCube_strongSquare_bound,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.pentagon_orPower_capacity_of_union_subadd,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.theorem5_fractional_ratio,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.cayley_strongSquare_coloring,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.theorem5_integral_ratio,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.corollary1_rate,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.corollary1_rate_of_tight,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.vertexTransitive_tight_of_capacity,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.rate_tight_of_perfect,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.rate_tight_of_bipartite,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.kneser_vertexTransitive,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.rate_tight_of_kneser,
       ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.corollary3_rate,
       ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.corollary3_chromatic,
       ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.corollary3_entropy,

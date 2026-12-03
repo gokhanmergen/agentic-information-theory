@@ -490,7 +490,7 @@ and the final bound at `k = 1` is equality.
 | Theorem 1, universal independence and Euler count | `theorem1a`, `theorem1b`, `theorem1c` | MATCH |
 | Lemma 2, bipartite forest realization | `lemma2_bipartite_forest` | MATCH |
 | Theorem 2, all three Euler–forest bounds | `theorem2a_euler_rate`, `theorem2b_euler_entropy` with the two audited coding and packing inputs, `theorem2c_euler_capacity` | MATCH |
-| Corollary 1, full one-sided tightness result | `corollary1_singleLetter` and `corollary1_or_capacity` verify two components | NONE |
+| Corollary 1, full one-sided tightness result | `corollary1_rate`, `corollary1_rate_of_tight`, `rate_tight_of_perfect`, `rate_tight_of_bipartite`, `rate_tight_of_kneser`, `corollary1_singleLetter`, and `corollary1_or_capacity` | MATCH |
 | Corollary 2, complementary-entropy subadditivity | `corollary2` with the audited coding and entropy-splitting inputs | MATCH |
 | Corollary 3, strong-square bounds and consequences | Parts (a)–(c) of Theorem 2 supply the bounds via point laws at two | NONE |
 | Theorem 3, analytic caterpillar separation | The three independence claims in (a), `cubic_theta_eq` for (b), and `theorem3_caterpillar_separation` for (c). The spectral identities use audited Lovász Theorems 8–9. The finite characteristic polynomial and scalar comparisons are certified below. | MATCH |
@@ -574,7 +574,7 @@ the temporary site build, and all 169 statement locks passed.
 | Theorem 1, universal independence and Euler count | `theorem1a`, `theorem1b`, `theorem1c` | MATCH |
 | Lemma 2, bipartite forest realization | `lemma2_bipartite_forest` | MATCH |
 | Theorem 2, all three Euler–forest bounds | `theorem2a_euler_rate`, `theorem2b_euler_entropy` with the two audited coding and packing inputs, `theorem2c_euler_capacity` | MATCH |
-| Corollary 1, full one-sided tightness result | `corollary1_singleLetter` and `corollary1_or_capacity` verify two components | NONE |
+| Corollary 1, full one-sided tightness result | `corollary1_rate`, `corollary1_rate_of_tight`, `rate_tight_of_perfect`, `rate_tight_of_bipartite`, `rate_tight_of_kneser`, `corollary1_singleLetter`, and `corollary1_or_capacity` | MATCH |
 | Corollary 2, complementary-entropy subadditivity | `corollary2` with the audited coding and entropy-splitting inputs | MATCH |
 | Corollary 3, strong-square bounds and consequences | Parts (a)–(c) of Theorem 2 supply the bounds via point laws at two | NONE |
 | Theorem 3, analytic caterpillar separation | The three independence claims in (a), `cubic_theta_eq` for (b), and `theorem3_caterpillar_separation` for (c). The spectral identities use audited Lovász Theorems 8–9. The finite characteristic polynomial and scalar comparisons are certified below. | MATCH |
@@ -583,7 +583,8 @@ the temporary site build, and all 169 statement locks passed.
 | Theorem 4, all powers, capacity and asymptotic chromatic number | `theorem4_indepNumber`, `theorem4_shannonCapacity`, `theorem4_asymptoticChromatic` with the audited vertex-transitive identity | MATCH |
 | Theorem 5, general finite-block ratio and asymptotic lower bound | `orSquare_fractional_lower` proves the fractional chromatic numerator bound before the vertex-transitive specialization | NONE |
 | Finite Paley checks in Theorem 5 | `code/certify_paley.py` | NUMERIC |
-| Theorem 6, ceiling and three-factor comparison | `theorem6a_card`, `coordinateFactorized_cover_lower`, and `coordinateFactorized_rpow_le` verify the forest ceiling in (a). `theorem6b` verifies (b). | NONE |
+| Theorem 6, ceiling and three-factor comparison | `theorem6a_card`, `coordinateFactorized_cover_lower`, `coordinateFactorized_rpow_le`, `pentagon_orPower_capacity_of_union_subadd`, `theorem6b`, `pentagon_orPower_schrijverTheta`, and `pentagon_orCube_strongSquare_bound`. The last uses the finite strong-cube computation below. | MATCH |
+| Strong-cube independence in Theorem 6(c) | `code/certify_pentagon_cube.py` | NUMERIC |
 
 ### Cited hypotheses audit
 
@@ -714,16 +715,17 @@ locks, the source scan, and the temporary site build passed.
 | Theorem 1, universal independence and Euler count | `theorem1a`, `theorem1b`, `theorem1c` | MATCH |
 | Lemma 2, bipartite forest realization | `lemma2_bipartite_forest` | MATCH |
 | Theorem 2, all three Euler–forest bounds | `theorem2a_euler_rate`, `theorem2b_euler_entropy` with the two audited coding and packing inputs, `theorem2c_euler_capacity` | MATCH |
-| Corollary 1, full one-sided tightness result | `corollary1_singleLetter` and `corollary1_or_capacity` verify two components | NONE |
+| Corollary 1, full one-sided tightness result | `corollary1_rate`, `corollary1_rate_of_tight`, `rate_tight_of_perfect`, `rate_tight_of_bipartite`, `rate_tight_of_kneser`, `corollary1_singleLetter`, and `corollary1_or_capacity` | MATCH |
 | Corollary 2, complementary-entropy subadditivity | `corollary2` with the audited coding and entropy-splitting inputs | MATCH |
 | Corollary 3, strong-square bounds and consequences | `corollary3_chromatic`, `corollary3_entropy`, `corollary3_capacity`, `corollary3_rate_of_tight`, `corollary3_entropy_of_tight`, `entropy_tight_at_m_le_two`, `corollary3_self_complementary_capacity`, and the checked Paley, pentagon, blowup and disjoint-copy instances | MATCH |
 | Theorem 3, analytic caterpillar separation | The three independence claims in (a), `cubic_theta_eq` for (b), and `theorem3_caterpillar_separation` for (c). The spectral identities use audited Lovász Theorems 8–9. The finite characteristic polynomial and scalar comparisons are certified below. | MATCH |
 | Finite cubic-period and caterpillar comparisons in Theorem 3 | `code/certify_caterpillar.py`, also certifies the full 13-vertex adjacency characteristic polynomial by integer arithmetic | NUMERIC |
 | Lemma 3, two-factor and iterated fractional clique-slice bounds | `indepNumber_strongProd_le_fractional`, `strongPower_cliqueSlice_one_step`, `strongPower_cliqueSlice_iterate` | MATCH |
 | Theorem 4, all powers, capacity and asymptotic chromatic number | `theorem4_indepNumber`, `theorem4_shannonCapacity`, `theorem4_asymptoticChromatic_proved` | MATCH |
-| Theorem 5, general finite-block ratio and asymptotic lower bound | `orSquare_fractional_lower` proves the general numerator bound. `fractionalChromatic_even_self_complementary` gives the unblown even-block denominators. | NONE |
+| Theorem 5, general finite-block ratio and asymptotic lower bound | `theorem5_fractional_ratio` and `theorem5_integral_ratio` establish both general ratios with exact denominators. The additive Paley specialization and prime-size limit remain. | NONE |
 | Finite Paley checks in Theorem 5 | `code/certify_paley.py` | NUMERIC |
-| Theorem 6, ceiling and three-factor comparison | `theorem6a_card`, `coordinateFactorized_cover_lower`, and `coordinateFactorized_rpow_le` verify the forest ceiling in (a). `theorem6b` verifies (b). | NONE |
+| Theorem 6, ceiling and three-factor comparison | `theorem6a_card`, `coordinateFactorized_cover_lower`, `coordinateFactorized_rpow_le`, `pentagon_orPower_capacity_of_union_subadd`, `theorem6b`, `pentagon_orPower_schrijverTheta`, and `pentagon_orCube_strongSquare_bound`. The last uses the finite strong-cube computation below. | MATCH |
+| Strong-cube independence in Theorem 6(c) | `code/certify_pentagon_cube.py` | NUMERIC |
 
 ### Cited hypotheses audit
 
@@ -732,6 +734,9 @@ locks, the source scan, and the temporary site build passed.
 | `TransitiveRateIdentity` | P. Koulgi, E. Tuncel, S. L. Regunathan and K. Rose, Proc. Canadian Workshop on Information Theory, 2001, Sec. III, eq. (12). | Yes. For a finite nonempty vertex-transitive graph it gives the exact product of the exponentiated zero-error rate and strong-power Shannon capacity. | Proved as `transitiveRateIdentity_proved`. The coverage theorems for Proposition 2 and Theorem 4 use that proof. |
 | `LovaszTransitive` | L. Lovász, *IEEE Trans. Inf. Theory* 25(1), 1979, p. 5, Theorem 8. [Published PDF](https://people.orie.cornell.edu/miketodd/cornellonly/or637/lovshannon.pdf#page=5) | Yes. Finite vertex-transitive graphs have the product of their ordinary theta values with their complements equal to the vertex count. The orthonormal representation and handle definition agree with the source. | Kept for the self-complementary even powers. |
 | `LovaszRegularSpectral` | L. Lovász, *IEEE Trans. Inf. Theory* 25(1), 1979, p. 5, Theorem 9. [Published PDF](https://people.orie.cornell.edu/miketodd/cornellonly/or637/lovshannon.pdf#page=5) | Yes. The quantified endpoints are actual least and greatest adjacency eigenvalues. The degree premise is regularity, and equality assumes transitivity on unordered edges. The strict endpoint ordering is the domain of the displayed quotient. | Kept. The degree and edge-transitivity for the specific graph are proved. |
+| `LovaszSDP` | L. Lovász, *IEEE Trans. Inf. Theory* 25(1), 1979, p. 3, Theorem 4, equations (3)–(4). [Published PDF](https://people.orie.cornell.edu/miketodd/cornellonly/or637/lovshannon.pdf#page=3) | Yes. The feasible matrices are real symmetric positive semidefinite, have trace one, and vanish on edges. The sum of entries equals the stated trace objective. | Kept. |
+| `schrijverTheta` (definition) | A. Schrijver, *IEEE Trans. Inf. Theory* 25(4), 1979, p. 428, equation (23). [Published PDF](https://ir.cwi.nl/pub/9904/9904D.pdf#page=4) | Yes. The feasible set adds precisely the entrywise nonnegativity constraints. The Lean proof exhibits a maximizer for every OR power in the theorem. | Used as a definition. |
+| `LovaszKneserCapacity` | L. Lovász, *IEEE Trans. Inf. Theory* 25(1), 1979, p. 6, Theorem 13 and Corollary 7. [Published PDF](https://people.orie.cornell.edu/miketodd/cornellonly/or637/lovshannon.pdf#page=6) | Yes. The two cited conclusions are bundled. Both use disjointness adjacency on the nonempty k-subsets and n ≥ 2k. The separate zero-subset and edgeless cases are proved. | Kept. |
 | `KornerCoding`, `CKLMSPacking`, `CKLMSSplitting`, `KnuthOrProduct` | Exact source, numbering, and equivalence are given in the Round 5 audit. | Yes, with the same scopes and definitions. | Kept. |
 
 ### Vertex-transitive fractional coloring
@@ -818,3 +823,42 @@ The thirteen headline axiom reports list only `propext`,
 `Classical.choice`, and `Quot.sound`. Tectonic reported zero errors,
 undefined references or citations, and overfull boxes. Both exact
 arithmetic scripts, the source scan, and all 169 statement locks passed.
+
+### One-sided bounds, Schrijver witness, and finite-block ratios
+
+`OneSided` applies the Euler–forest bound with the two point masses
+at lengths one and (k) and takes the verified fractional-rate limit.
+For a perfect graph, the full induced subgraph has a coloring using
+the size of a largest clique. Bipartite graphs reduce to an edge or an
+edgeless graph. Permutations of the ground set give exact Kneser
+vertex transitivity. The published capacity and independence formulas
+then give rate tightness when n ≥ 2k > 0.
+
+`Schrijver` constructs the printed pentagon matrix and proves its
+positive semidefiniteness by a Gram decomposition. Its Kronecker
+powers preserve the SDP constraints and attain the product
+objective. The ordinary theta upper bound follows from Knuth's
+product formula and the checked five-cycle value. The strong-cube
+calculation first appeared in Baumert et al., *Computers in Algebra
+and Number Theory*, AMS, 1971, p. 102, Theorem 4.
+The exact script reproduces it by translating one word to zero and
+exhausting increasing independent completions in the 125-vertex graph.
+
+`TransitiveRatio` uses the explicit isomorphism from the complement
+of the OR-square to the strong square, followed by the fractional
+clique-slice estimate. The abelian coloring assigns to each coordinate
+pair the second letter minus the image of the first. The integral
+palette therefore has exactly the fractional denominator size.
+The Paley table caption now identifies the displayed q/α²
+values as lower bounds on the chromatic ratios. An integral
+chromatic number need not attain that rational bound. The
+stated inequality and every table value are preserved.
+
+The scoped build completed 6,951 jobs. The main module,
+`Schrijver`, `TransitiveRatio`, and `OneSided` passed separate kernel
+replays. All thirteen headline axiom reports list only `propext`,
+`Classical.choice`, and `Quot.sound`. Tectonic reported zero errors,
+undefined references or citations, and overfull boxes. The 125-vertex
+cube script verified the ten-word witness and exhausted all possible
+size-eleven completions. The source scan, temporary site build, and
+all 169 statement locks passed.
