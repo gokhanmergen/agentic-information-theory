@@ -40,7 +40,7 @@
 \maketitle
 
 \begin{abstract}
-We determine the structure of extremizers for the forward hypercontractivity ribbon and the $L^p\to L^q$ operator norm of the uniform-input $m$-ary symmetric channel $\QSC(m,\alpha)$ ($m\ge 3$, $\alpha\in[0,1]$, $1<p\le q$), whose self-adjoint Markov operator $T_\lambda f=\lambda f+(1-\lambda)\bar f$ has eigenvalue $\lambda=1-\frac{m}{m-1}\alpha\in[-\frac{1}{m-1},1]$. Whereas two-valued extremality in the positive-correlation regime $\lambda\in[0,1]$ follows from a theorem of Wolff, his convexity argument breaks down in the anti-correlated regime $\lambda=-\mu<0$, where $T_\lambda$ is not embeddable in any continuous-time Markov semigroup. We uncover a sharp structural dichotomy between the hypercontractivity ribbon ($\|T_\lambda\|_{p\to q}\le 1$) and the general operator norm ($\|T_\lambda\|_{p\to q}>1$). Outside the quadrant $\{\lambda<0,\,1<p<2<q\}$, every global operator-norm maximizer is strictly positive and two-valued. Inside $\{\lambda<0,\,1<p<2<q\}$, global maximizers can take three distinct values (with the middle value having multiplicity at most one), and we certify explicit strictly three-valued maximizers via outward-rounded interval arithmetic. Nevertheless, two-valued testing still decides ribbon membership across the entire parameter range, and inside the anti-correlated quadrant a single partition with a single orientation suffices. Our proof combines a weighted AM--GM self-dual contraction $\|T_{-\mu}f\|_{1+1/\mu}\le\|f\|_{1+\mu}$ with a constrained finite-dimensional relaxation and a $[0,1]$-concavity weight-transfer lemma, which also shows that for $\lambda\in(0,1)$ and $1<p\le 2\le q$ the single orientation $(t,\dots,t,1)$, $t\in[0,1]$, of the one-vs-rest test suffices.
+We determine the structure of extremizers for the forward hypercontractivity ribbon and the $L^p\to L^q$ operator norm of the uniform-input $m$-ary symmetric channel $\QSC(m,\alpha)$ ($m\ge 3$, $\alpha\in[0,1]$, $1<p\le q$), whose self-adjoint Markov operator $T_\lambda f=\lambda f+(1-\lambda)\bar f$ has eigenvalue $\lambda=1-\frac{m}{m-1}\alpha\in[-\frac{1}{m-1},1]$. In the positive-correlation regime $\lambda\in[0,1]$ the extremal structure is governed by two-valued functions (Wolff) carrying their high level on a single atom, but these convexity arguments break down in the anti-correlated regime $\lambda=-\mu<0$, where $T_\lambda$ is not embeddable in any continuous-time Markov semigroup. We uncover a sharp structural dichotomy between the hypercontractivity ribbon ($\|T_\lambda\|_{p\to q}\le 1$) and the general operator norm. Outside the quadrant $\{\lambda<0,\,1<p<2<q\}$, the operator norm is attained by two-valued functions, and for $\lambda\notin\{0,1\}$ and $p<q$ every global maximizer is strictly positive and two-valued. Inside $\{\lambda<0,\,1<p<2<q\}$, global maximizers take at most three distinct values (the middle one on at most one symbol), and we certify explicit strictly three-valued maximizers via outward-rounded interval arithmetic. Nevertheless, two-valued testing still decides ribbon membership across the entire parameter range, in agreement with a recent one-coordinate criterion, and inside the anti-correlated quadrant a single partition in a single orientation suffices. Our proof combines a weighted AM--GM self-dual contraction $\|T_{-\mu}f\|_{1+1/\mu}\le\|f\|_{1+\mu}$ with a constrained finite-dimensional relaxation and a $[0,1]$-concavity weight-transfer lemma; for $\lambda\in(0,1)$ and $1<p\le 2\le q$ the same lemma gives an independent proof that the single orientation $(t,\dots,t,1)$, $t\in[0,1]$, of the one-vs-rest test suffices.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -87,7 +87,7 @@ $f\ge 0$ (or all couplings $Q_{XY}\ll P_{XY}$). Exact ribbons are known in
 closed form only for a handful of canonical sources: the doubly symmetric
 binary source $\BSC(\alpha)$~\cite{Bonami70,Beckner75}, the bivariate
 Gaussian source~\cite{Nelson73,Borell82}, and the binary erasure source
-$\mathsf{BEC}(\varepsilon)$~\cite{Nair14,PolyanskiyWu17}. Even for the
+$\mathsf{BEC}(\varepsilon)$~\cite{NairWang16}. Even for the
 simplest non-binary symmetric channel---the uniform-input $m$-ary symmetric
 channel $\QSC(m,\alpha)$ with $m\ge 3$ and crossover probability
 $\alpha\in[0,1]$---the transition kernel is
@@ -143,37 +143,49 @@ entire positive-correlation regime $\alpha\in[0,\frac{m-1}{m}]$
 ($\lambda\in[0,1]$) already admits two-valued ribbon testing via
 Wolff~\cite[Thm.~3.1]{Wolff07}. Recently, Cao, Fan, Han, Qiu, and
 Wang~\cite[Thm.~1.2]{CFHQW26} solved the $m=3$, $\lambda\in[0,1]$ case
-completely in closed form, determining the exact hypercontractive constant
+explicitly, determining the exact hypercontractive constant
 $r_{p,q}(\mathbb{Z}_3)$ (equivalently the $\QSC(3,\alpha)$ ribbon boundary
-for $\alpha\in[0,\frac{2}{3}]$) for all $1<p<q$ via an explicit algebraic
-two-equation system. For general finite probability spaces (and in particular
-uniform measures on $m\ge 4$ points), Cao--Fan--Han--Qiu--Wang~\cite{CFHQW26}
-also conjectured that the minimal-atom (one-vs-rest) two-point space matching
-the least atom already determines the hypercontractive constant for all
-$1<p<q$ and $\lambda\in[0,1]$. MacEachern~\cite{MacEachern26} proved, for
-$\QSC(m,\alpha)$ with $m\ge 3$, every $\alpha\in[0,1]$ (both signs of
-$\lambda$) and all $1<p\le q$, that $(p,q)\in\cR(P_{XY})$ holds if and only if
-$\|T_\lambda f\|_q\le\|f\|_p$ for every nonnegative $f$ that is constant off one
-fixed symbol. Since such $f$ take both orientations $(t,\dots,t,1)$ and
-$(t',1,\dots,1)$, this settles the uniform-measure case of the minimal-atom
-conjecture and, a fortiori, implies that two-valued testing decides the ribbon.
+for $\alpha\in[0,\frac{2}{3}]$) for all $1<p<q$ via an algebraic
+two-equation system. For general finite probability spaces,
+Cao--Fan--Han--Qiu--Wang~\cite{CFHQW26} conjectured that the two-point space
+whose small atom matches the least atom (the one-vs-rest partition) already
+determines the hypercontractive constant for all $1<p<q$, and proved this for
+conjugate exponents $q=p/(p-1)$~\cite[Cor.~1.7]{CFHQW26}. Kripner,
+Rozho\v{n}, \v{S}\'amal, \v{S}indel\'a\v{r}, and
+Z\'ame\v{c}n\'ik~\cite[Thm.~6.1]{KRSSZ26} have since announced a proof of this
+conjecture in a stronger form: for $\lambda\in[0,1]$ and all $1<p<q$, the full
+operator norm $\|T_\lambda\|_{p\to q}$ on a finite probability space equals
+that on the least-atom two-point space, and for $\lambda\in(0,1)$ every
+nonconstant nonnegative extremizer is two-valued with its \emph{high} level on a
+single least atom. On the uniform space $[m]$ this means that, for
+$\lambda\in[0,1]$, the single orientation $f=(t,\dots,t,1)$, $t\in[0,1]$, of the
+one-vs-rest test computes $\|T_\lambda\|_{p\to q}$. Independently,
+MacEachern~\cite{MacEachern26} proved, for $\QSC(m,\alpha)$ with $m\ge 3$, every
+$\alpha\in[0,1]$ (both signs of $\lambda$) and all $1<p\le q$, that
+$(p,q)\in\cR(P_{XY})$ holds if and only if $\|T_\lambda f\|_q\le\|f\|_p$ for
+every nonnegative $f$ that is constant off one fixed symbol; such $f$ take both
+orientations $(t,\dots,t,1)$ and $(t',1,\dots,1)$. A fortiori, two-valued
+testing decides the ribbon for every $\alpha\in[0,1]$.
 
 By contrast, Wolff's convexity argument for bounding the number of distinct
 values of an extremizer breaks down completely in the \emph{negative-correlation}
 (anti-correlated) regime $\alpha\in(\frac{m-1}{m},1]$, where
 $\lambda=-\mu\in[-\frac{1}{m-1},0)$ and $T_\lambda$ is not embeddable in any
 continuous-time Markov semigroup: the coefficient $\lambda$ of $u^{q-1}$ in
-the Euler--Lagrange equation flips sign. Neither Wolff~\cite{Wolff07} nor
-Cao--Fan--Han--Qiu--Wang~\cite{CFHQW26} treats $\lambda<0$. Our main
-contributions address this anti-correlated regime and the minimal-atom
-reduction:
+the Euler--Lagrange equation flips sign. None of
+Wolff~\cite{Wolff07}, Cao--Fan--Han--Qiu--Wang~\cite{CFHQW26}, or
+Kripner~et~al.~\cite{KRSSZ26} treats $\lambda<0$, and the one-coordinate
+criterion of~\cite{MacEachern26} concerns the ribbon, not the operator norm
+and its maximizers. Our main contributions address this anti-correlated
+regime:
 \begin{enumerate}
-\item[(i)] a complete analysis of the \emph{negative-correlation regime}
+\item[(i)] an analysis of the \emph{negative-correlation regime}
 $\alpha\in(\frac{m-1}{m},1]$ ($\lambda<0$), establishing two-valued
-operator-norm extremality for $p\ge 2$ or $q\le 2$ and single-partition
-ribbon sufficiency throughout $1<p<2<q$ (alongside an elementary,
-self-contained re-proof of Wolff's uniform-measure $\lambda\in[0,1]$ case
-within the same unified Euler--Lagrange framework);
+operator-norm extremality for $p\ge 2$ or $q\le 2$ and single-partition,
+single-orientation ribbon sufficiency throughout $1<p<2<q$ (alongside an
+elementary, self-contained re-proof of the uniform-measure
+$\lambda\in[0,1]$ case of Wolff's two-valuedness theorem within the same
+Euler--Lagrange framework);
 \item[(ii)] a \emph{sharp operator-norm vs.\ hypercontractivity-ribbon
 dichotomy} in $\{\lambda<0,\;1<p<2<q\}$, where certified strict three-valued
 operator-norm maximizers beat all two-valued functions yet single-partition
@@ -181,10 +193,12 @@ two-valued testing still decides the ribbon $\|T_\lambda\|_{p\to q}\le 1$;
 \item[(iii)] an elementary weighted AM--GM proof of the universal self-dual
 contraction $\|T_{-\mu}f\|_{1+1/\mu}\le\|f\|_{1+\mu}$ at the unique self-dual
 spectral point $(1+\mu,1+1/\mu)$; and
-\item[(iv)] a single-orientation refinement, for $\lambda\in(0,1)$ in the
-mixed-exponent quadrant $1<p\le 2\le q$, of the one-vs-rest reduction
-of~\cite{MacEachern26}: only $f=(t,\dots,t,1)$ with $t\in[0,1]$ needs to be
-tested (Theorem~\ref{thm:pos-single}).
+\item[(iv)] an independent proof, via the same weight-transfer lemma, that
+for $\lambda\in(0,1)$ in the mixed-exponent quadrant $1<p\le 2\le q$ only
+$f=(t,\dots,t,1)$ with $t\in[0,1]$ needs to be tested
+(Theorem~\ref{thm:pos-single}); this is the ribbon version, on the uniform
+space and in a restricted exponent range, of the least-atom norm identity
+of~\cite[Thm.~6.1]{KRSSZ26}.
 \end{enumerate}
 
 \subsection{Main contributions}
@@ -194,10 +208,11 @@ $\cR(\QSC(m,\alpha))$ via two-valued functions across all alphabet sizes
 $m\ge 3$, all crossover probabilities $\alpha\in[0,1]$, and all exponents
 $1<p\le q$ (recovering Wolff~\cite[Thm.~3.1]{Wolff07} for
 $\alpha\in[0,\frac{m-1}{m}]$). The main equivalence is also implied by the
-one-coordinate criterion of~\cite{MacEachern26}; what is new in
-Theorem~\ref{thm:main} is the self-dual rectangle and the single-orientation
-statements in the negative-correlation quadrant, which our proof obtains from
-the operator-norm structure of Sections~\ref{sec:opnorm}--\ref{sec:quadrant}.
+one-coordinate criterion of~\cite{MacEachern26} (and, for $\lambda\in[0,1]$,
+by~\cite[Thm.~6.1]{KRSSZ26}); what is new in Theorem~\ref{thm:main} is the
+self-dual rectangle and the single-orientation statements in the
+negative-correlation quadrant, which our proof obtains from the operator-norm
+structure of Sections~\ref{sec:opnorm}--\ref{sec:quadrant}.
 
 \begin{theorem}[Two-valued characterization of the QSC ribbon]\label{thm:main}
 Let $m\ge 3$, $\alpha\in[0,1]$, and $1<p\le q$, and let
@@ -211,11 +226,12 @@ Moreover, in the negative-correlation quadrant $\alpha\in(\frac{m-1}{m},1]$
 \begin{itemize}
 \item if $1+\mu\le p<2$ and $2<q\le 1+1/\mu$, then $(p,q)\in\cR(P_{XY})$ holds
 unconditionally;
-\item if $1<p<1+\mu$ and $q>2$, then testing \emph{only} the single two-valued
-partition $k=m-1$ (functions $f=(t,\dots,t,1)$ with $t\in[0,1]$) suffices;
-\item if $1+\mu\le p<2$ and $q>1+1/\mu$, then testing \emph{only} the single
-two-valued partition $k=1$ (functions $f=(t,1,\dots,1)$ with $t\in[0,1]$)
-suffices.
+\item if $1<p<1+\mu$ and $q>2$, then $(p,q)\in\cR(P_{XY})$ if and only if
+$\|T_\lambda f\|_q\le\|f\|_p$ for the single two-valued partition $k=m-1$ in a
+single orientation, namely all $f=(t,\dots,t,1)$ with $t\in[0,1]$;
+\item if $1+\mu\le p<2$ and $q>1+1/\mu$, then $(p,q)\in\cR(P_{XY})$ if and only
+if $\|T_\lambda f\|_q\le\|f\|_p$ for the single two-valued partition $k=1$ in a
+single orientation, namely all $f=(t,1,\dots,1)$ with $t\in[0,1]$.
 \end{itemize}
 \end{theorem}
 
@@ -228,7 +244,8 @@ Table~\ref{tab:regimes} and illustrated in Fig.~\ref{fig:phase}):
 $\{\lambda<0,\;1<p<2<q\}$ (Theorem~\ref{thm:opnorm-2val}):} For all
 $\alpha\in[0,\frac{m-1}{m}]$ ($\lambda\in[0,1]$, all $1<p\le q$, providing
 an elementary self-contained re-proof of Wolff~\cite[Thm.~3.1]{Wolff07} on
-the uniform space via a log-derivative root count) and all
+the uniform space via a log-derivative root count; cf.\ also the sharper
+least-atom form~\cite[Thm.~6.1]{KRSSZ26}) and all
 $\alpha\in(\frac{m-1}{m},1]$ ($\lambda<0$) with either $p\ge 2$ or $q\le 2$,
 \[
 \|T_\lambda\|_{p\to q}
@@ -266,10 +283,10 @@ rectangle $1<p\le q$ with $p\ge 1+\mu$ and $q\le 1+1/\mu$.
 correlation in $1<p\le 2\le q$ (Theorem~\ref{thm:pos-single}):} For
 $\lambda\in(0,1)$ and $1<p\le 2\le q$, testing only the single extremal
 two-valued partition $k=m-1$ ($f=(t,\dots,t,1)$, $t\in[0,1]$) suffices to
-certify $(p,q)\in\cR(\QSC(m,\alpha))$; this refines to a single orientation
-the one-vs-rest reduction of~\cite{MacEachern26}, which settles the
-uniform-measure minimal-atom conjecture of
-Cao--Fan--Han--Qiu--Wang~\cite{CFHQW26}.
+certify $(p,q)\in\cR(\QSC(m,\alpha))$. This also follows, for all $1<p<q$,
+from the least-atom norm identity of~\cite[Thm.~6.1]{KRSSZ26}; our proof is
+independent and uses only the weight-transfer lemma of
+Section~\ref{sec:resolution}.
 \end{enumerate}
 
 As an immediate consequence, Theorem~\ref{thm:main} yields an explicit,
@@ -298,20 +315,23 @@ Table~\ref{tab:regimes} and Fig.~\ref{fig:phase} summarize the regimes.
 \footnotesize
 \caption{Complete $(p,q,\lambda)$ structural classification for
 $\QSC(m,\alpha)$ ($m\ge 3$, $\lambda=1-\frac{m}{m-1}\alpha$, $1<p<q$).
-The positive-correlation two-valuedness ($\lambda\in(0,1)$) recovers
-Wolff~\cite[Thm.~3.1]{Wolff07}; the negative-correlation classification and
-single-partition reductions are new.}
+The positive-correlation rows ($\lambda\in(0,1)$) recover
+Wolff~\cite[Thm.~3.1]{Wolff07} and, for the ribbon, are contained
+in~\cite[Thm.~6.1]{KRSSZ26}; the negative-correlation operator-norm and
+single-orientation entries are new. ``Ribbon test'' lists the two-valued
+inputs that decide $(p,q)\in\cR$: partition $k$ means $t$ on $k$ coordinates
+and $1$ elsewhere, $t\in[0,1]$.}
 \label{tab:regimes}
 \begin{tabular}{@{}llll@{}}
 \toprule
-\textbf{Regime} & \textbf{Op.\ norm $\|T_\lambda\|_{p\to q}$} & \textbf{Ribbon $\cR$ ($\|T_\lambda\|_{p\to q}\le 1$)} & \textbf{Result}\\
+\textbf{Regime} & \textbf{Op.\ norm $\|T_\lambda\|_{p\to q}$} & \textbf{Ribbon test} & \textbf{Result}\\
 \midrule
-$\lambda\in(0,1)$, $1<p\le 2\le q$ & All max.\ 2-valued & Single $k=m-1$ suffices & \cite{Wolff07}; Thms.~\ref{thm:opnorm-2val}, \ref{thm:pos-single}\\
-$\lambda\in(0,1)$, $q<2$ or $p>2$ & All max.\ 2-valued & All 2-valued ($1\le k<m$) & \cite{Wolff07}; Thm.~\ref{thm:opnorm-2val}\\
-$\lambda=-\mu<0$, $p\ge 2$ or $q\le 2$ & All max.\ 2-valued & All 2-valued ($1\le k<m$) & Thm.~\ref{thm:opnorm-2val}\\
-$\lambda=-\mu<0$, $1{+}\mu\le p<2<q\le 1{+}1/\mu$ & $\le 1$ ($\one$ achieves $1$) & Unconditionally in $\cR$ & Thm.~\ref{thm:selfdual}\\
-$\lambda=-\mu<0$, $1<p<1+\mu$, $q>2$ & \emph{3-valued max.\ exist} & Single $k=m-1$ suffices & Thms.~\ref{thm:main}, \ref{thm:3val}\\
-$\lambda=-\mu<0$, $1+\mu\le p<2$, $q>1+1/\mu$ & \emph{3-valued max.\ exist} & Single $k=1$ suffices & Thms.~\ref{thm:main}, \ref{thm:3val}\\
+$\lambda\in(0,1)$, $1<p\le 2\le q$ & All max.\ 2-valued & $k{=}m{-}1$ & \cite{Wolff07,KRSSZ26}; Thms.~\ref{thm:opnorm-2val}, \ref{thm:pos-single}\\
+$\lambda\in(0,1)$, $q<2$ or $p>2$ & All max.\ 2-valued & $k{=}m{-}1$ & \cite{Wolff07,KRSSZ26}; Thm.~\ref{thm:opnorm-2val}\\
+$\lambda=-\mu<0$, $p\ge 2$ or $q\le 2$ & All max.\ 2-valued & $k\in\{1,m{-}1\}$ & Thm.~\ref{thm:opnorm-2val}; \cite{MacEachern26}\\
+$\lambda=-\mu<0$, $1{+}\mu\le p<2<q\le 1{+}1/\mu$ & $\le 1$ ($\one$ achieves $1$) & none (always in $\cR$) & Thm.~\ref{thm:selfdual}\\
+$\lambda=-\mu<0$, $1<p<1+\mu$, $q>2$ & $\le 3$ values; 3 occur & $k{=}m{-}1$ & Thms.~\ref{thm:main}, \ref{thm:3val}\\
+$\lambda=-\mu<0$, $1+\mu\le p<2$, $q>1+1/\mu$ & $\le 3$ values & $k{=}1$ & Thms.~\ref{thm:main}, \ref{thm:3val}(a)\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -422,11 +442,12 @@ structural boundaries are rigorous). (a)~For positive correlation
 $1<p<q$, and the single partition $k=m-1$ suffices on $1<p\le 2\le q$.
 (b)~For negative correlation ($\lambda=-\mu=-1/2$), two-valued operator-norm
 extremality holds on $q\le 2$ and $p\ge 2$, whereas strict three-valued
-operator-norm maximizers arise inside $\{1<p<2<q\}\cap\{q>q^*(p)\}$ (such as
+operator-norm maximizers can arise inside $\{1<p<2<q\}\cap\{q>q^*(p)\}$ (such as
 the certified Case~A witness at $(1.45,3.22)$). Nevertheless, the ribbon
-boundary $q^*(p)$ is tangent to the spectral line at the self-dual point
-$(1+\mu,1+1/\mu)=(1.5,3)$ (Theorem~\ref{thm:selfdual}), switching single-partition
-sufficiency from $k=m-1$ ($p<1+\mu$) to $k=1$ ($p\ge 1+\mu,q>1+1/\mu$).}
+boundary $q^*(p)$ meets the spectral line at the self-dual point
+$(1+\mu,1+1/\mu)=(1.5,3)$ (Theorem~\ref{thm:selfdual} and
+Remark~\ref{rem:tangency}), where single-partition sufficiency switches from
+$k=m-1$ ($p<1+\mu$) to $k=1$ ($p\ge 1+\mu,q>1+1/\mu$).}
 \label{fig:phase}
 \end{figure}
 
@@ -860,7 +881,8 @@ interval arithmetic and bisect every subinterval $[a,b]\subseteq[0,1]$ whose
 enclosure is not strictly below a target threshold. All bisection points are
 exact dyadic rationals (depth at most $40$, exactly representable at $50$
 digits), so the accepted subintervals cover $[0,1]$ without gaps; $18{,}052$
-and $3{,}976$ subintervals suffice for Cases~A and~B. The lower bounds are
+and $3{,}976$ interval evaluations (over $k=1,2$, including bisected
+subintervals) suffice for Cases~A and~B. The lower bounds are
 outward-rounded interval evaluations of $\Phi(f^*)$ at the rational witnesses
 (with $\lambda$, $p$, $q$ entered as exact rational enclosures). Printed lower
 bounds are rounded down and printed upper bounds are rounded up, and the
@@ -949,14 +971,15 @@ $([m],\Unif)$ yields
 $\|T_{-\mu}f\|_q\le\|T_{-\mu}f\|_{q_0}\le\|f\|_{p_0}\le\|f\|_p$.
 \end{IEEEproof}
 
-\begin{remark}[Self-dual tangency; informal, not formally verified]
+\begin{remark}[Self-dual tangency; informal, not formally verified]\label{rem:tangency}
 The exponent pair $(p_0,q_0)=(1+\mu,1+1/\mu)$ satisfies both $q_0=p_0'$ and
 $(q_0-1)\mu^2=p_0-1$; it is the unique self-dual point on the spectral line
 $q_{\mathrm{spec}}(p)=1+(p-1)/\mu^2$. Because $(p_0,q_0)\in\cR(\QSC(m,\alpha))$
 by Theorem~\ref{thm:selfdual} while $(q-1)\mu^2\le p-1$ is necessary for
 $\cR(\QSC(m,\alpha))$ (Lemma~\ref{lem:spectral} below), the ribbon boundary
-$q^*(p)$ is tangent to the spectral line at $(1+\mu,1+1/\mu)$, as seen in
-Fig.~\ref{fig:phase}(b).
+satisfies $q^*(p)\le q_{\mathrm{spec}}(p)$ with equality at $p=1+\mu$; hence,
+wherever $q^*$ is differentiable at $1+\mu$, it is tangent to the spectral
+line there, as seen in Fig.~\ref{fig:phase}(b).
 \end{remark}
 
 \section{Proof of Two-Valued Ribbon Sufficiency and Single-Partition Reductions}\label{sec:resolution}
@@ -1174,7 +1197,7 @@ weight $w_0=\frac{m-1}{m}$ to every smaller weight $w^*\in(0,w_0]$ via an
 elementary concavity lemma on $[0,1]$.
 
 \begin{lemma}[Weight transfer via {$[0,1]$}-concavity]\label{lem:weight-transfer}
-Let $\lambda\in[-\frac{1}{m-1},1)\setminus\{0\}$ and $1<p<q$ satisfy
+Let $m\ge 3$, $\lambda\in[-\frac{1}{m-1},1)\setminus\{0\}$, and $1<p<q$ satisfy
 $(q-1)\lambda^2\le p-1$. Suppose either:
 \begin{enumerate}
 \item[(a)] $\lambda=-\mu\in[-\frac{1}{m-1},0)$, $1<p<1+\mu$, and $q>2$; or
@@ -1322,10 +1345,11 @@ $\|T_{-\mu}\|_{p\to q}=\|T_{-\mu}\|_{q'\to p'}\le 1$ by H\"older duality.
 This completes the proof.
 \end{IEEEproof}
 
-The exact same concavity mechanism immediately gives single-partition
-(one-vs-rest) sufficiency in the central quadrant for positive correlation,
-partially resolving the uniform-measure minimal-atom conjecture of
-Cao--Fan--Han--Qiu--Wang~\cite{CFHQW26}.
+The same concavity mechanism gives single-orientation, single-partition
+(one-vs-rest) sufficiency in the central quadrant for positive correlation.
+For $\lambda\in(0,1)$ this is a special case of the least-atom norm identity
+of Kripner~et~al.~\cite[Thm.~6.1]{KRSSZ26}, which holds for all $1<p<q$; we
+include it because the proof is short and independent.
 
 \begin{theorem}[Single-partition sufficiency for $\lambda\in(0,1)$, $1<p\le 2\le q$]\label{thm:pos-single}
 Let $m\ge 3$, $\alpha\in(0,\frac{m-1}{m})$ ($\lambda\in(0,1)$), and
@@ -1412,21 +1436,24 @@ $\nu(\{\max\supp(\nu)\})\ge 1/m$ in $\cK_m$ removes this obstruction.
 For positive correlation $\lambda\in[0,1]$, Wolff's
 theorem~\cite[Thm.~3.1]{Wolff07} reduces hypercontractivity on any finite
 probability space to two-valued functions, and Cao, Fan, Han, Qiu, and
-Wang~\cite[Thm.~1.2]{CFHQW26} determined the resulting $m=3$ ribbon explicitly
-in closed form; they conjectured that the minimal-atom (one-vs-rest)
-two-point space suffices for all $1<p<q$ and $\lambda\in[0,1]$. For the
-uniform measure on $[m]$ this one-vs-rest sufficiency was proved by
-MacEachern~\cite{MacEachern26}, for every $\lambda\in[-\frac{1}{m-1},1]$ and
-all $1<p\le q$, with inputs constant off one fixed symbol in \emph{both}
-orientations $(t,\dots,t,1)$ and $(t',1,\dots,1)$. Our
-Theorem~\ref{thm:pos-single} and Theorem~\ref{thm:main} sharpen this to a
-\emph{single} orientation in the regimes $\{\lambda\in(0,1),\,1<p\le 2\le q\}$
-(orientation $k=m-1$) and $\{\lambda<0,\,1<p<2<q\}$ (orientation $k=m-1$ for
-$p<1+\mu$, and $k=1$ for $p\ge 1+\mu$, $q>1+1/\mu$). Whether a single
-orientation suffices in the remaining sub-regimes ($p>2$ or $q<2$), where
-$\Psi_c''$ can change sign on $(0,1]$, whether one-vs-rest sufficiency holds
-on general non-uniform finite probability spaces, and explicit closed-form
-ribbon boundaries for $\QSC(m,\alpha)$ with $m\ge 4$ remain open problems.
+Wang~\cite[Thm.~1.2]{CFHQW26} determined the resulting $m=3$ ribbon
+explicitly; they conjectured that the least-atom (one-vs-rest) two-point space
+suffices for all $1<p<q$, and Kripner~et~al.~\cite[Thm.~6.1]{KRSSZ26} have
+announced a proof, with the high level of every nonconstant extremizer on a
+single least atom. On the uniform space this already gives single-orientation
+($k=m-1$) sufficiency for every $\lambda\in[0,1]$ and $1<p<q$, of which
+Theorem~\ref{thm:pos-single} is the case $1<p\le 2\le q$. For the ribbon of
+$\QSC(m,\alpha)$ with \emph{any} sign of $\lambda$,
+MacEachern~\cite{MacEachern26} proved one-vs-rest sufficiency with inputs
+constant off one fixed symbol in \emph{both} orientations $(t,\dots,t,1)$ and
+$(t',1,\dots,1)$. Theorem~\ref{thm:main} sharpens this to a \emph{single}
+orientation in the anti-correlated quadrant $\{\lambda<0,\,1<p<2<q\}$
+(orientation $k=m-1$ for $p<1+\mu$, and $k=1$ for $p\ge 1+\mu$,
+$q>1+1/\mu$), precisely where the operator-norm maximizers may fail to be
+two-valued. Whether a single orientation suffices for $\lambda<0$ when $p\ge 2$
+or $q\le 2$, whether a least-atom principle holds for $\lambda<0$ on
+non-uniform finite probability spaces, and explicit ribbon boundaries for
+$\QSC(m,\alpha)$ with $m\ge 4$ remain open problems.
 
 \paragraph{General discrete sources}
 The broader open question of finding a tractable characterization of

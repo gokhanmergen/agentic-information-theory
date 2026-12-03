@@ -1,12 +1,12 @@
 ---
 paper: qsc-two-valued-hypercontractivity
-editorial_status: major-update
+editorial_status: t-it-ready
 target_venue: "IEEE Trans. Inf. Theory (Regular Paper)"
 category: statistical-info-theory
-review_rounds: 3
+review_rounds: 4
 last_reviewed: 2026-12-02
-verdict_summary: "Standalone IEEE T-IT Regular Paper establishing the anti-correlated QSC operator-norm (3-valued) vs. hypercontractivity-ribbon (2-valued) dichotomy, AM-GM self-dual contraction, and partial resolution of CFHQW (2026); Pass 2 caught and fixed a 1-digit outward-rounding slip in Case B (1.01776158607707)."
-next_steps: "LEAN CAMPAIGN (2026-12-02): every stated result now has a Lean theorem of identical or stronger content in InfoTheory.PaperProofs.QscTwoValuedHypercontractivity (Lemma 4 restated in the finite K_m form that Lean proves); the numerical inequalities of Thm 3(b) are NUMERIC (certified mpmath.iv script). Coordinator: re-run lake build / leanchecker / axioms, then a fresh-context referee pass, including novelty relative to MacEachern (Zenodo, Nov 2026), whose one-coordinate criterion implies the Thm 1 main equivalence."
+verdict_summary: "Anti-correlated QSC(m, alpha) hypercontractivity: two-valued operator-norm extremality for p >= 2 or q <= 2, certified three-valued maximizers in 1 < p < 2 < q, a weighted AM-GM self-dual contraction, and single-orientation ribbon tests; every stated result is Lean-backed (MATCH) or NUMERIC (re-run, certified). The fresh referee pass found and fixed uncited prior art (Kripner et al., Hexagon 2611.00051, Thm 6.1, which contains Thm 5 and the lambda >= 0 single-orientation statement); novelty now rests on the lambda < 0 results."
+next_steps: "Human items only: author list and sign-off; a final proof read; confirm Wolff (2007) Thm 3.1, Nair-Wang (ISIT 2016) and Kripner et al. Thm 6.1 against the originals; coordinator re-runs lake build / leanchecker / axioms before submission."
 tags: [hypercontractivity, q-ary-symmetric-channel, operator-norm, anti-correlated, bonami-beckner]
 compile_status: clean
 human_signoff_required: true
@@ -16,7 +16,7 @@ human_signoff_required: true
 
 ## Editorial Verdict
 
-**Status: Ready for human author sign-off and IEEE T-IT Regular Paper submission (`t-it-ready`).**
+**Status: `t-it-ready` after the fresh-context referee pass of 2026-12-02 (see the last section); human author sign-off pending.**
 
 The manuscript has completed two review rounds (initial mathematical/provenance audit + Pass 1 IEEE T-IT editorial revision) and compiles cleanly with zero errors, zero undefined references/citations, zero BibTeX warnings, and zero overfull hboxes.
 
@@ -74,17 +74,17 @@ The bridge lemmas `qscApply_eq_Tlam` and `uniformNorm_eq_normR` identify the cha
 | Thm 1, bullet 1 | `theorem1_bullet1` | MATCH |
 | Thm 1, bullet 2 (only `k = m-1`) | `theorem1_bullet2` (iff, any fixed coordinate `i`) | MATCH |
 | Thm 1, bullet 3 (only `k = 1`) | `theorem1_bullet3` (iff, any fixed coordinate `i`) | MATCH |
-| Lemma (positivity, `lem:positivity`) | `lemma2_positivity` | MATCH |
+| Lemma 1 (positivity, `lem:positivity`) | `lemma2_positivity` | MATCH |
 | Thm 2: sup equality, attainment, every maximizer positive and two-valued | `theorem2` (`opNorm`, `twoValuedSup`, `IsGlobalMax`; Case (iii) by duality for maximizers) | MATCH |
 | Thm 3(a): ≤ 3 values in `(0,(1+μ)/μ)`, `h'` signs, middle value at most once | `theorem3a` (also: every repeated value has `h' ≥ 0`) | MATCH |
 | Eq. (2val-reduction) | `twoValued_reduction`, `Rw_eq_Phi`, `Phi_twoValued_le_of_Rw_le` | MATCH |
 | Thm 3(b): logical consequence (no two-valued maximizer; exactly 3 values) | `theorem3b_of_bounds` (takes the numerical bounds as hypotheses) | MATCH |
 | Thm 3(b): numerical inequalities, Cases A and B (Table II) | `attempts/hypercontractivity-ribbon-discrete/code/certify_thm3b_interval.py` | NUMERIC |
 | Thm 4 (self-dual contraction + rectangle ⊂ ribbon) | `theorem4` | MATCH |
-| Lemma (spectral, `lem:spectral`; `λ ≠ 0` dropped) | `lemma3` (one-sided expansion, only `(t,…,t,1)`) | MATCH (stronger) |
+| Lemma 2 (spectral, `lem:spectral`; `λ ≠ 0` dropped) | `lemma3` (one-sided expansion, only `(t,…,t,1)`; Lean needs only `m ≥ 2`) | MATCH (stronger) |
 | Eq. (Kdom) + embedding of `S` | `finite_mix_le_max_Km` (Solutions), `lemma4_embedding` | MATCH |
-| Lemma (two-point support in `K_m`, `lem:Dm`), finite form | `lemma4` (includes support in `{y₁, b*}` and the mass of `y₁`) | MATCH |
-| Lemma (weight transfer, `lem:weight-transfer`), cases (a) and (b) | `lemma5` (single-partition hypothesis, `1-λ+λb* ≥ 0`, no `b* < m`) | MATCH |
+| Lemma 3 (two-point support in `K_m`, `lem:Dm`), finite form | `lemma4` (includes support in `{y₁, b*}` and the mass of `y₁`) | MATCH |
+| Lemma 4 (weight transfer, `lem:weight-transfer`), cases (a) and (b) | `lemma5` (single-partition hypothesis, `1-λ+λb* ≥ 0`, no `b* < m`) | MATCH |
 | Thm 5 | `theorem5` (iff) | MATCH |
 | Cor 1, parts 1–3 | `corollary1_part1`, `corollary1_part2`, `corollary1_part3` | MATCH |
 | Remarks (m ≥ 3 sharpness, geometric origin, self-dual tangency), continuous-time note, Discussion example, Fig. 1 curves | — (labelled "not formally verified" in the text) | NONE (not results) |
@@ -132,3 +132,144 @@ Novelty relative to MacEachern (Nov 2026): the one-coordinate criterion implies 
 - the operator-norm results (Thm 2 Case (ii)/(iii), and Thm 3).
 
 `editorial_status` stays `major-update`.
+
+## Fresh-context referee (2026-12-02)
+
+Adversarial IEEE T-IT referee pass with no prior context. I read the Lean sources as text (I did not run Lean), re-ran the numerical certificate, checked every proof, and searched the literature.
+
+**Verdict: `t-it-ready`.** Every stated result is Lean-backed with identical or stronger content, or is NUMERIC with a certified script. The mathematics checks out. The novelty is narrower than the draft claimed, but it is adequate once framed around the anti-correlated regime.
+
+### Numbering note
+
+In the compiled PDF the lemmas are numbered 1–4:
+- Lemma 1 is positivity;
+- Lemma 2 is spectral;
+- Lemma 3 is two-point support in `K_m`;
+- Lemma 4 is weight transfer.
+
+The Lean names `lemma2_positivity`, `lemma3`, `lemma4` and `lemma5` are therefore off by one, and the docstrings of `PaperProofs/QscTwoValuedHypercontractivity.lean` use the old numbering. The table above now uses the paper's numbering. The Lean names are unchanged; renaming them is optional.
+
+### Lean faithfulness
+
+I unfolded the definitions myself and confirmed:
+- `qscJoint` is the frozen `(qarySC m _ α _ _).joint ProbDist.uniform`;
+- `qscLam m α = 1 - m α/(m-1)`;
+- `Tlam λ f = λ f + (1-λ) avg f`;
+- `normR r f = ((1/m) Σ f^r)^(1/r)`;
+- `Phi = normR q (Tlam f) / normR p f`;
+- `simplex = {f ≥ 0, avg f = 1}`;
+- `topOne i t = single i 1 t = (t,…,t,1)` and `botOne i t = (t,1,…,1)`;
+- `TestTop` and `TestBot` are the primal norm tests for `t ∈ [0,1]`;
+- `opNorm`/`twoValuedSup` are the `sSup` of `Phi` over nonzero nonnegative vectors (all, or two-valued only);
+- `IsGlobalMax` is maximality over all nonzero nonnegative vectors;
+- `Rw` is eq. (Rw) verbatim;
+- `Km`, `mixB`, `mixC` and `mixF` are eq. (Km) and `F`;
+- `elH'` is `h'`, eq. (hprime).
+
+Statement by statement:
+- **Prop 1, Thm 1 (main equivalence and the three bullets), Lemma 1, Thm 2, Thm 3(a), Thm 4, Lemmas 2–4, Thm 5, Cor 1:** MATCH. Lemma 2 is stronger in Lean (`m ≥ 2`).
+- **(Kdom):** matches `finite_mix_le_max_Km`. Every finite `n`-point admissible mixture with `b ∈ [1,m]` is at most `mixF` at a `K_m` maximizer.
+- **Embedding of `S`:** matches `embed_simplex_le_Km`.
+- **Lemma 3's conclusion:** Lean's "support in `{y₁,b*}` + moment identities + `w* = ((m-1)/m)·mass(y₁)`" is exactly "ν* is the two-point law `w*δ_{y₁}+(1-w*)δ_{b*}`".
+- **Thm 3(b), logical part:** `theorem3b_of_bounds` takes `R_{k/m} ≤ U` for all `k ∈ [1,m-1]`, `t ∈ [0,1]`, together with `1 ≤ U < Φ(f*)`. These are exactly the certified facts, with `U` equal to the certified upper bound (≥ 1).
+- **Axioms:** no `sorry`, `axiom`, `native_decide` or `implemented_by` in any of the files read. The end-of-file `run_cmd` guard covers the 21 headline names.
+
+I found no Lean/paper mismatch.
+
+### Numeric re-run
+
+Command: `.venv/bin/python attempts/hypercontractivity-ribbon-discrete/code/certify_thm3b_interval.py` (mpmath 1.4.1). It printed `CERTIFIED` in about 3.3 s.
+
+| Case | `Φ(f*) ≥` | sup over two-valued `≤` | Boxes |
+|---|---|---|---|
+| A | 1.00725554567145 | 1.00723999983733 | 18052 |
+| B | 1.01776158607707 | 1.01772999414284 | 3976 |
+
+These match the paper and Table II, and the Table II gaps (1.554e-5, 3.159e-5) are rounded down.
+
+Rigor checks:
+- `mpi_pow` is `exp(t·log s)` with directed rounding, and a base interval containing 0 gives the correct `[0, …]`.
+- The affine coefficient `a1` is 0 for `k=1`, `λ=-1/2`. This is harmless, because interval multiplication is sign-safe.
+- Clipping is applied only to quantities whose exact values are nonnegative.
+- Dyadic splits are asserted exact, and the final comparisons are exact `Fraction`s.
+- The dependency-free affine forms are algebraically identical to Lean's `Rw`.
+
+I also re-checked the floating-point items in the remarks, the figure and the Discussion. The Fig. 1 curves `q*(p)` at p = 1.05, 1.2, 1.5, 2, 2.5 for λ = ±1/2 agree. So do 1.008148 at `w ≈ 0.50` and `F(ν) ≈ 1.0000076`.
+
+### Mathematics
+
+I checked every proof step. All of the following hold:
+- Lemma 1, including the first-variation algebra `(1-(m-1)μ)/m·(1+μ)^{q-1}`.
+- Thm 2: the factorisation of `h'`, all three root-count cases, and the duality in case (iii).
+- Thm 3(a): the root positions, and the second variation, which is even in ε, so the remainder is `O(ε⁴)`.
+- Thm 4: the AM–GM exponent `(1-μ²)/μ`.
+- Lemma 2: the coefficient `(m-1)/2`.
+- Lemma 3:
+  - the concave-envelope step;
+  - the `L''` factorisation and `K* > 0`;
+  - `x₀ > 1`;
+  - the three sign patterns of `L''`;
+  - the `b* → b*-ε` perturbation, whose derivative equals `-L'(b*)/m`.
+- Lemma 4: `Ψ_c''`, `(1+μ-p)(1+1/μ)`, and the identity `w₀θ = (1-w₀)w*/(1-w*)`.
+- The corner duality in the proof of Thm 1, including `A ≥ 0` from `μ(m-1) ≤ 1`.
+
+None of these are errors, but I fixed the following:
+1. **Abstract.** It said "every global operator-norm maximizer is strictly positive" outside the quadrant. This is false at `λ=1`, `p<q` (`e₁` is a maximizer). It now mirrors Thm 2: the norm is attained by a two-valued function, and for `λ ∉ {0,1}`, `p<q`, every maximizer is positive and two-valued.
+2. **Table I** claimed "3-valued max. exist" in the upper corner `1+μ ≤ p < 2`, `q > 1+1/μ`. Both certified cases have `p < 1+μ`, and their duals stay in the lower corner. The upper-corner row now says "≤ 3 values (Thm 3(a))".
+3. **Fig. 1 caption** attributed the tangency of `q*` to Thm 4. It now says "meets the spectral line (Thm 4 and Remark 3)". Remark 3 now says tangency holds only where `q*` is differentiable.
+4. **Thm 1 bullets 2–3** now state the iff with the explicit primal test, which is exactly `theorem1_bullet2/3`.
+5. **Lemma 4** now states `m ≥ 3`.
+6. **Thm 3(b) proof:** the 18,052 and 3,976 counts are interval evaluations, including bisected boxes, not "subintervals".
+
+### Novelty and prior art (major finding, fixed)
+
+**Kripner–Rozhoň–Šámal–Šindelář–Zámečník.** "Least-atom extremizers for resampling noise," Hexagon preprint `hexagon:2611.00051v1`, Nov. 2026. I read the full text. It was produced with AI systems and has "limited human checking". It was not cited in the draft.
+
+Its Thm 6.1 states that for every finite law, `λ ∈ [0,1]` and all `1<p<q`, `‖T_λ‖_{p→q}` equals the least-atom two-point norm. For `λ ∈ (0,1)`, every nonconstant extremizer is `1-s+(s/m)1_{a}` with `a` a least atom. On `[m]` this means the single orientation `(t,…,t,1)` decides the ribbon, and computes the norm, for all `p<q`. Consequences for this paper:
+- **Thm 5 (`1<p≤2≤q`)** is a special case.
+- **Thm 2(i)**'s "all maximizers two-valued" is contained in it.
+- **The old Discussion question** ("single orientation for `λ>0` when `p>2` or `q<2`?") is answered.
+- **The draft's claims** that Thm 5 "partially resolves" the CFHQW conjecture and is a "refinement" of MacEachern were wrong.
+
+**MacEachern.** Zenodo record `10.5281/zenodo.24618301`, v1, 28 Nov 2026; I checked the record. It is a software and proof archive whose one-coordinate criterion uses both orientations and covers both signs of λ. It implies the Thm 1 main equivalence, as the draft already said.
+
+**CFHQW.** I verified Cor. 1.7 (the conjecture for `q = p'`) and added it.
+
+**BEC ribbon.** The draft cited Nair14 and Polyanskiy–Wu. I replaced these with Nair–Wang, ISIT 2016, pp. 570–574 (`doi:10.1109/ISIT.2016.7541363`), where the BEC condition `1-ε ≤ (p-1)/(q-1)` is proved.
+
+**Other searches.** Searches on q-ary symmetric or anti-correlated hypercontractivity found no treatment of `λ < 0` operator-norm structure, three-valued maximizers, or the self-dual contraction. The searches covered:
+- Mossel–Oleszkiewicz–Sen;
+- Nair–Wang;
+- Anantharam et al.;
+- Polyanskiy–Samorodnitsky;
+- Abawonse–Hązła–O'Donnell;
+- the Z_n constants of CFHQW and of Yao.
+
+**Edits made.**
+- Abstract, background, contributions (i) and (iv), the four-theorem list, Table I, the Thm 5 lead-in and the Discussion now credit Kripner et al. and MacEachern accurately.
+- Thm 5 is kept, since it is Lean-backed, but is presented as an independent short proof of a special case.
+- `references.bib` gains `KRSSZ26` and `NairWang16`, and the MacEachern entry is labelled as a Zenodo software/proof record.
+- README updated to match.
+
+**What is genuinely new.**
+- Thm 2 cases (ii)/(iii): two-valued operator-norm extremality for `λ<0`.
+- Thm 3: at most three values with a unique middle value; certified strict three-valued maximizers.
+- Thm 4: the self-dual contraction `‖T_{-μ}‖_{1+μ→1+1/μ} ≤ 1`, i.e. the binary constant `|λ| = √((p-1)/(q-1))` is attained on the line `q = p'` for anti-correlated m-ary noise.
+- Thm 1 bullets 1–3: single orientation in the anti-correlated quadrant, exactly where the norm maximizers stop being two-valued.
+
+This is a focused but genuine contribution to channel hypercontractivity: an operator-norm vs ribbon dichotomy with no positive-correlation analogue. It is adequate for a T-IT Regular Paper. The title remains accurate.
+
+### Standards and compile
+
+- **Abstract:** one paragraph, about 230 words, no displays, `\cite` or `\ref`.
+- **Leakage:** none. The author line is the standard placeholder.
+- **Remarks:** unverified remarks are labelled. The formal-verification remark lists exactly what is verified.
+- **Compile:** `tectonic -X compile main.tex` gives 0 errors, 0 undefined references or citations, 0 BibTeX warnings and 0 overfull hboxes. The Table I overfull box introduced while editing was fixed by shortening the column.
+- **Bibliography:** every entry is cited.
+
+### Remaining human items (non-blocking)
+
+- Author list and sign-off.
+- A final proof read.
+- Read Wolff (2007) Thm 3.1 in print. It is used only for attribution; its content is corroborated by CFHQW and Kripner et al.
+- Since Kripner et al. and MacEachern are unrefereed, update their citations if published versions appear.
