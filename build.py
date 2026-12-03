@@ -1691,7 +1691,7 @@ def build_home(papers, hypotheses, *, n_open, n_solved, n_lean, n_attempts, n_cl
         + stat(n_attempts, "attempts logged", "Write-ups of partial progress, evidence, proofs and dead ends")
         + "</div>"
         '<section class="prose">'
-        "<h2 id=\"how\">How the experiment works</h2>"
+        "<h2 id=\"how\">How the system works</h2>"
         "<ol>"
         "<li><strong>Pose.</strong> Each open problem from the information-theory literature gets a plain-language "
         "statement, a summary of what is known, and a <em>frozen</em> Lean 4 statement that cannot be changed "
