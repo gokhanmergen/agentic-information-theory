@@ -211,7 +211,9 @@ midpoint quadrature in outward-rounded interval arithmetic, we settle both.
 
 \begin{theorem}[Interval-Arithmetic Refutation at $M=3$ and Universal Non-Existence]
 \label{thm:c3-cert}
-Validated outward-rounded interval arithmetic certifies the following:
+The finite inequalities below are numerically proved by a certified interval
+computation. The dimension statements follow from the analytical reductions
+below.
 \begin{enumerate}
   \item \emph{(Middle-thirds Cantor distribution $C_3$.)}
     \begin{align}
@@ -235,6 +237,18 @@ Validated outward-rounded interval arithmetic certifies the following:
     fails to exist for \emph{every} integer $M \ge 3$.
 \end{enumerate}
 \end{theorem}
+
+\begin{remark}[Formal verification]
+The supplementary Lean~4 proofs establish the Rademacher identity and bound,
+the lower bound on $\overline D(C_M)$, and midpoint failure for $M\ge 22$
+and $M\ge 19$, using the published value $d_R(C_M)=\ln 2/\ln M$. Strict oscillation for $M\ge 5$
+uses the published profile and MMSE continuity. The interval comparison
+uses the scalar single-crossing property and strict scaled-MMSE bounds.
+The interval certificate checks the finite inequalities in
+Theorem~\ref{thm:c3-cert} and the printed Riemann bound for $M\ge 19$.
+The truncation estimates, asymptotic rates and limit, analytical quadrature
+bounds, and illustrative floating-point estimates are not formally verified.
+\end{remark}
 
 High-precision non-certified floating-point evaluations (Section~\ref{sec:c3})
 refine Wu and Verd\'u's six-digit values upward by $\approx +1.2 \times 10^{-5}$
@@ -388,14 +402,17 @@ H(\lfloor n C_M \rfloor) + \ln 2$. For any integer $n \ge M$, setting
 $k := \lfloor \ln n / \ln M \rfloor$ gives $M^k \le n < M^{k+1}$ and thus
 $(k-1)\ln 2 \le H(\lfloor n C_M \rfloor) \le (k+2)\ln 2$; dividing by
 $\ln n \in [k\ln M, (k+1)\ln M)$ and letting $n \to \infty$ confirms
-$d_R(C_M) = \frac{\ln 2}{\ln M}$ (cf.~\cite[Prop.~2]{WuVerdu10}).
+$d_R(C_M) = \frac{\ln 2}{\ln M}$ (cf.~\cite[Prop.~2]{WuVerdu10} and~\cite[eq.~(127)]{WuVerdu11}).
 
-Finally, set $\psi(u) := e^u\,\mmse(C_M, e^u)$ for $u \ge 0$. Because every
+The logarithmic average and uniform convergence also follow from
+Wu and Verd\'u~\cite[Thm.~16, eq.~(132) and App.~F, Lemma~9]{WuVerdu11}.
+For completeness, set $\psi(u) := e^u\,\mmse(C_M, e^u)$ for $u \ge 0$. Because every
 $u \ge 0$ writes as $e^u = M^{2k}\gamma_0$ with $\gamma_0 \in [1, M^2]$ and
 $k = \lfloor u/(2\ln M) \rfloor \to \infty$ as $u \to \infty$, the uniform
 convergence on $[1, M^2]$ implies $\lim_{u\to\infty}(\psi(u) - \Phi_M(e^u)) = 0$.
 Since $\frac{1}{\ln\gamma}\int_0^1 \mmse(C_M, s)\,ds \le \frac{\Var(C_M)}{\ln\gamma} \to 0$,
-substituting $s = e^u$ in~\cite[Thm.~8]{WuVerdu11} and applying Ces\`aro
+substituting $s = e^u$ in the integral form of~\eqref{eq:immse}, using the
+high-SNR limit~\cite[Thm.~6]{WuVerdu11}, and applying Ces\`aro
 averaging to the continuous $(2\ln M)$-periodic function $u \mapsto \Phi_M(e^u)$
 yields
 \begin{align*}
@@ -435,7 +452,8 @@ expectations, and multiplying by $\gamma_0$ yields~\eqref{eq:fine-tail}.
 \end{IEEEproof}
 
 \begin{remark}[Closed-form Gaussian tail moments]\label{rem:tail-moments}
-For $Z \sim \mathcal{N}(0,1)$ and $a, c > 0$, the right-hand side
+These formulas are not formally verified. For $Z \sim \mathcal{N}(0,1)$ and
+$a, c > 0$, the right-hand side
 of~\eqref{eq:upper-cluster} with $a = \frac{1}{2}\sqrt{\gamma_0}(M-2)M^m$ and
 $c = \sqrt{\gamma_0} M^m$ evaluates in closed form to
 $4 m_2(a) + 4 c m_1(a) + c^2 p_0(a)$, where
@@ -594,8 +612,8 @@ the half-line integral:
   c_* \ge \frac{3}{2}\,e^{-3/4}\sqrt{\frac{2}{\pi}}
   \sum_{k=1}^{1000} h\,\sech\!\left(\sqrt{\tfrac{3}{2}}\,k h\right)e^{-(k h)^2/2}.
 \]
-Evaluating this finite sum in $30$-digit outward-rounded interval
-arithmetic~\cite{Tucker11} certifies
+This finite bound is numerically proved by certified outward-rounded interval
+arithmetic~\cite{Tucker11}, which gives
 $c_* \ge 0.4772483159 > 0.4708178268 \ge \frac{2\ln 2}{\ln 19}$,
 whence $\frac{1}{2}(\underline{D}(C_M)+\overline{D}(C_M)) \ge \frac{c_*}{2} >
 d_R(C_M)$ for every $M \ge 19$.
@@ -716,21 +734,20 @@ $\int_{-\infty}^{-L_{\mathrm{eff}}} p_Y(y)\,dy = \Prob(s A + Z \le -L_{\mathrm{e
 
 \subsection{Proof of Theorem~\ref{thm:c3-cert} (Interval-Arithmetic Certification)}
 
-All interval evaluations below are executed in outward-rounded arbitrary-precision
-interval arithmetic (\texttt{mpmath.iv} at $15$--$30$ decimal digits of working
-precision~\cite{Tucker11}; verification scripts are available as supplementary
-material). To prevent exponential underflow while preserving strict
-enclosures, on each cell $I_k$ we factor out an exact scalar shift $m_0$, and
-whenever the upper endpoint of $m_0 - \frac{1}{2}(y - s a_i)^2$ lies below
-$-40$, we replace $\exp(\cdot)$ by the exact enclosure $[0, 2^{-57}]$ (valid
-since $e^{-40} < 2^{-57}$); no atom is dropped. All reported certified decimal
-bounds are rounded outward.
+The supplementary certificate uses Arb ball arithmetic at $128$ bits of
+working precision to enclose each quadrature term with outward rounding.
+Atoms, SNR endpoints, and step sizes are specified as exact rationals. On
+each observation cell, the observation and the atoms are translated by
+compatible amounts before evaluating the Gaussian weights and posterior
+central moments. This leaves the moments, integrand, and derivative
+unchanged. All atom weights are retained, and the printed decimal bounds
+are rounded outward.
 
 \begin{enumerate}
   \item \emph{Lower bound on $\overline{D}(C_3)$.} Evaluating~\eqref{eq:midpoint-cert-lo}
     at the single rational point $\gamma_{\max} = \frac{11412365}{10000000}$ with
     $M = 3$, $(m, r) = (2, 5)$ ($N = 128$ atoms), $h = 1/70$, $L_{\mathrm{pad}} = 5.5$,
-    and $18$-digit interval precision certifies
+    and $128$-bit interval precision gives
     \[
       \overline{D}(C_3) \ge \Phi_3(\gamma_{\max}) \ge \Phi_3^{(2,5)}(\gamma_{\max})
       \ge L_{\mathrm{hi}} := 0.640861973342.
@@ -754,7 +771,7 @@ bounds are rounded outward.
     with $(2,4,32)$, $467$ with $(2,4,48)$, and $105$ near $\gamma_{\min}$ with
     $(2,4,56)$). On each subinterval $[g_{j-1}, g_j]$, we
     evaluate~\eqref{eq:midpoint-cert-lo} at the right endpoint $g_j$ in
-    \texttt{mpmath.iv} to obtain a certified lower bound
+    Arb to obtain a certified lower bound
     $v_j \le \Phi_3^{(m_j, r_j)}(g_j)$, and apply Lemma~\ref{lem:sc-interval}
     with exact rational ratio $g_j/g_{j-1}$ to certify
     \[
@@ -762,14 +779,14 @@ bounds are rounded outward.
       \ge \inf_{\gamma \in [g_{j-1}, g_j]} \Phi_3^{(m_j, r_j)}(\gamma)
       \ge \frac{v_j}{v_j + (g_j/g_{j-1})(1 - v_j)}.
     \]
-    Taking the minimum over all $736$ subintervals (attained on
-    $[\frac{905}{256}, \frac{3621}{1024}]$) certifies
+    The smallest certified bound among the $736$ subintervals comes from
+    $[439/128,\,3513/1024]$ and gives
     \[
       \underline{D}(C_3) = \inf_{\gamma \in [1,9]} \Phi_3(\gamma)
       \ge L_{\mathrm{lo}} := 0.621017740525.
     \]
-  \item \emph{Certified midpoint discrepancy at $M=3$.} In $25$-digit
-    \texttt{mpmath.iv} (with outward downward rounding),
+  \item \emph{Certified midpoint discrepancy at $M=3$.} Using the exact printed endpoint bounds and an outward-rounded
+    interval for $\ln 2/\ln 3$ gives
     \[
       \frac{L_{\mathrm{lo}} + L_{\mathrm{hi}}}{2}
       \ge 0.630939856933,
@@ -783,7 +800,7 @@ bounds are rounded outward.
     $\{(96 a_0 + 24 b_1 + 6 b_2 + 1)/32 : a_0, b_1, b_2 \in \{0,1\}\} \subset [0,4]$
     symmetric about $y_{\mathrm{mid}} = 2$. Evaluating~\eqref{eq:midpoint-cert-lo}
     at $\gamma = 1$ on $[-4, 2]$ with $K = 240$ subintervals of width
-    $h = 1/40$ in $30$-digit \texttt{mpmath.iv} certifies
+    $h = 1/40$ in Arb gives
     \[
       \overline{D}(C_4) \ge \Phi_4(1) \ge \Phi_4^{(1,2)}(1) \ge 0.53637197433
       > \frac{1}{2} = d_R(C_4).

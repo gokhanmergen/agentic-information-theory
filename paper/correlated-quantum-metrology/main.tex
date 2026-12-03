@@ -49,6 +49,8 @@ and numerical computations were cross-checked by independent agents but are not 
 \markboth{Variational QFI and Schur--Hadamard Criterion for Correlated-Noise Metrology}%
 {Variational QFI and Schur--Hadamard Criterion for Correlated-Noise Metrology}
 
+\setlength{\emergencystretch}{4em}
+
 \begin{document}
 \maketitle
 
@@ -143,7 +145,7 @@ e^{-1}\Fvar(N,t,\gamma;\Sigma_N,g)
 \le \Fadapt(N,t,\gamma;\Sigma_N,g)
 \le 2\Fvar(N,t,\gamma;\Sigma_N,g)
 \end{equation}
-unconditionally for every $(N,t,\gamma,\Sigma_N,g)$, with exact unit asymptotic ratio
+unconditionally for every $(N,t,\gamma,\Sigma_N,g)$, with exact unit asymptotic ratio for $g\ne 0$
 $\Fqanc/\Fvar \to 1$ in both the short-time ($t \to 0^+$) and long-time ($t \to \infty$)
 limits. The upper bound follows from a self-contained orthogonal-splitting adaptive
 Stinespring bound (Lemma~\ref{lem:adaptive-stinespring}), an exact Gaussian random-unitary
@@ -772,7 +774,7 @@ This completes the proof of Theorem~\ref{thm:dephasing}.
 \end{IEEEproof}
 
 \begin{remark}[Universal Constant Strengthening]
-While the elementary single-ancilla protocol~\eqref{eq:thm1-lb-1anc} already guarantees the
+\emph{Not formally verified.} While the elementary single-ancilla protocol~\eqref{eq:thm1-lb-1anc} already guarantees the
 clean closed-form constant $e^{-1} > 0.3678$, evaluating the full combined bound~\eqref{eq:thm1-lb-ss}
 uniformly over all $x \ge 0$ improves the worst-case universal constant to $\ge 0.4481$
 (attained at $x \approx 4.4428$, or $\ge 0.4070$ when restricting sequential blocks to
@@ -1193,7 +1195,7 @@ Multi-Axis Model ($\gamma_a \in \{0,1\}$) & $N$ & Full $2^N$ SDP & LP $\LamThree
 \end{tabular}
 \end{table}
 
-Table~\ref{tab:thm2-sdp} verifies Theorem~\ref{thm:multiaxis}(a) across eight two-Pauli (2P)
+Table~\ref{tab:thm2-sdp} illustrates Theorem~\ref{thm:multiaxis}(a) across eight two-Pauli (2P)
 and three-axis Pauli (3P) models, including a unit-diagonal $N=3$ instance whose unique
 kernel maximizer is strictly fractional, $w^* = (0.5, 1, 1)^\top$ (constructed from three
 unit vectors in $\mathbb{R}^2$ satisfying $0.5 a_1 + a_2 + a_3 = 0$), a both-rank-2 instance
@@ -1201,12 +1203,17 @@ with $w^* = (1,0,1)^\top$, and the $N=4$ spiky-kernel instance ($\LamSH = 1 + \s
 In all eight cases, the full $2^N$-dimensional operator-norm SDP matches the $N$-variable LP
 $\LamThreeP$ to $10^{-8}$--$10^{-15}$. Direct Trotterized Lindblad simulations ($1000$ QEC cycles)
 of the product-purification code~\eqref{eq:prod-pur-code} on the fractional $N=3$ 2P and 3P
-models ($2$ ancillas) and the $N=4$ collective-$X$/staggered-$Y$ model ($1$ ancilla) verify
-all Knill--Laflamme equations to $< 2\times 10^{-15}$ and confirm coherence preservation
+models ($2$ ancillas) and the $N=4$ collective-$X$/staggered-$Y$ model ($1$ ancilla) satisfy
+all Knill--Laflamme equations in floating-point arithmetic to $< 2\times 10^{-15}$ and confirm coherence preservation
 $|\bra{0_L}\rho(t)\ket{1_L}| \in [0.476, 0.490]$ (approaching the noiseless value $0.5$ as
 $n_{\mathrm{steps}}\to\infty$). Finally, evaluating Proposition~\ref{prop:spiky} at
-$N \in \{10, 50, 200, 1000\}$ confirms $\frac{1}{N}\|\Pi_{\kerop}\one\|_2^2 \in \{0.9085, 0.7900, 0.7310, 0.6960\} \to 2/3$
-while $\LamSH/N \in \{0.5123, 0.2170, 0.1046, 0.0457\} = \Theta(N^{-1/2}) \to 0$.
+$N=10,50,200,1000$ gives the rounded normalized squared projections
+$0.9085,0.7900,0.7310,0.6960$ and the rounded ratios $\LamSH/N$
+$0.5123,0.2170,0.1046,0.0457$, respectively.
+
+\begin{remark}[Formal verification]
+Supplementary Lean~4 proofs establish the comparison between the two box objectives in Theorem~\ref{thm:dephasing}(a), the constant-row-sum variational formula and the scalar maximization in Proposition~\ref{prop:regimes}, and the zero-amplitude column-space criterion in Theorem~\ref{thm:multiaxis}(b). The channel-extension, quantum error-correction, and asymptotic quantum Fisher information claims, and the floating-point simulations, are not formally verified.
+\end{remark}
 
 \section{Conclusion}\label{sec:conclusion}
 
