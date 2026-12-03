@@ -396,7 +396,7 @@ theorem bsc_threshold_relay_fano {p δ : ℝ} (hp : 0 < p) (hp' : p < 1/2)
   rw [hj] at hsplit
   exact hsplit
 
-private lemma bsc_power_row_entropy {p : ℝ} (hp : 0 < p) (hp' : p < 1)
+lemma bsc_power_row_entropy {p : ℝ} (hp : 0 < p) (hp' : p < 1)
     {n : ℕ} (x : RelayWord n) :
     shannonEntropy (dmcRow ((bsc p hp.le hp'.le).power n) x) = n * binaryEntropy p := by
   let W := bsc p hp.le hp'.le

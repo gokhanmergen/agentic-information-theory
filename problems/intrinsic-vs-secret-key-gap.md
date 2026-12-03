@@ -48,6 +48,8 @@ Renner and Wolf (2003) proved that $S(X; Y \mathbin{\|} Z)$ can be smaller than 
   - *Prior art.* No earlier result implies existence. Renner–Wolf 2003 is about ratios. Multipartite bound information (Acín–Cirac–Masanes 2004; Masanes–Acín 2006) needs three or more honest parties. Khesin–Tung–Vedula (arXiv:2308.09031, 2023) still list bound secrecy as an open conjecture. PGR's result was the first claimed resolution.
 - **Consequence for $I(X; Y \downarrow\downarrow Z)$.** Khesin, Tung and Vedula (2023) proved that $I(X; Y \downarrow\downarrow Z) = 0$ if and only if $I(X; Y \downarrow Z) = 0$. The PGR source therefore has $S = 0 < I(X; Y \downarrow\downarrow Z)$, so the conjecture $S = I(X; Y \downarrow\downarrow Z)$ is false (PGR footnote 1). This is not formalized, since $I(X; Y \downarrow\downarrow Z)$ is not a Core definition. Characterizing $S$ is therefore harder than either intrinsic quantity suggests.
 
+- **Full gap classification for the latent erasure family (2026-12-03):** Write $q$ for Eve’s latent reveal probability and $\tau=1-2\delta$ in the notation of Pauwels–Gisin–Renner Appendix G. Equality holds at $q=0$ and for $q\ge\tau$. The gap is strict throughout $0<q<\tau$, with positive key exactly for $q<\tau^2$. The same attempt gives a median test for vanishing intrinsic information in a general binary latent model. It also rules out all Cartesian product filters beyond the known positivity range of the separate historical Renner–Wolf candidate without settling that candidate.
+
 ## Formal statement and certificate
 
 - **Lean statement** (`Problems/IntrinsicVsSecretKeyGap.lean`) is existential: some finite

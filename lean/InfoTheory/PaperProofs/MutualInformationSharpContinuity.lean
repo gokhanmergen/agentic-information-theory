@@ -1,4 +1,4 @@
-import InfoTheory.PaperProofs.MutualInformationSharpContinuitySupport.QuantumExtremizer
+import InfoTheory.PaperProofs.MutualInformationSharpContinuitySupport.QuantumPinsker
 
 /-!
 # Lean proofs for "Sharp Continuity Phenomena for Classical and Quantum Mutual Information"
@@ -38,6 +38,7 @@ definitions (`ProbDist`, `tvDistance`, `binaryEntropy`, `log2`, `mutualInfo`,
 | Thm 4(3), minimum of `T` over exact extremizers on `ℂ^d ⊗ ℂ^d` is `√(1 - 1/d)` (attained by `(Φ_d, |00⟩)`) | `theorem4_qmi_exact` |
 | Thm 5(2), eqs. (quantum-block-states), (quantum-block-val): `T = ε` and the MI gap | `theorem5_block` |
 | Thm 5(2), eq. (quantum-block-asymp), `k = max(2, ⌊d^{1/3}⌋)`, `d ≥ 8`, remainder in `[-27ε/d, 0]` | `theorem5_block_asymp` |
+| Lemma 1(2) ingredient: quantum Pinsker `2T(ρ,τ)² ≤ D(ρ‖τ)` (nats); `2T(ρ, ρ_A⊗ρ_B)² ≤ (ln 2) I(A;B)_ρ`; against `(I/d)⊗diag μ` | `pinsker_basis`, `pinsker_qMI`, `pinsker_omega` |
 
 The moduli `M_d(ε)`, `M_d^c(ε)` are `miModulus`, `cmiModulus` (suprema over all finite alphabets
 `α β γ : Type` with `min(|α|,|β|) = d`) and the thresholds are `epsStarMI`, `epsStarCMI`
@@ -505,7 +506,10 @@ run_cmd do
       ``InfoTheory.PaperProofs.MutualInformationSharpContinuity.theorem5_block,
       ``InfoTheory.PaperProofs.MutualInformationSharpContinuity.theorem5_block_asymp,
       ``InfoTheory.PaperProofs.MutualInformationSharpContinuity.theorem4_qmi_converse,
-      ``InfoTheory.PaperProofs.MutualInformationSharpContinuity.theorem4_qmi_exact] do
+      ``InfoTheory.PaperProofs.MutualInformationSharpContinuity.theorem4_qmi_exact,
+      ``InfoTheory.PaperProofs.MutualInformationSharpContinuity.pinsker_basis,
+      ``InfoTheory.PaperProofs.MutualInformationSharpContinuity.pinsker_qMI,
+      ``InfoTheory.PaperProofs.MutualInformationSharpContinuity.pinsker_omega] do
     let axioms ← Lean.collectAxioms result
     let extra := axioms.filter fun ax => !#[``propext, ``Classical.choice, ``Quot.sound].contains ax
     unless extra.isEmpty do

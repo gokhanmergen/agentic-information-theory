@@ -156,7 +156,7 @@ noncomputable def bscCodebookMeanOutputKL {p : ℝ} (hp : 0 < p) (hp' : p < 1/2)
   ∑ C : Fin M → Fin n → Bool, (iidDist Q M).pmf C *
     klDivergence ((dmcPrecomp W C).joint ProbDist.uniform).snd Q
 
-private lemma bscCodebookMeanOutputKL_nonneg {p : ℝ} (hp : 0 < p) (hp' : p < 1/2)
+lemma bscCodebookMeanOutputKL_nonneg {p : ℝ} (hp : 0 < p) (hp' : p < 1/2)
     (n M : ℕ) [Nonempty (Fin M)] :
     0 ≤ bscCodebookMeanOutputKL hp hp' n M := by
   unfold bscCodebookMeanOutputKL
