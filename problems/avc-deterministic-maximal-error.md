@@ -103,7 +103,7 @@ $\Theta(G)$!
   and $C_{\mathrm{det,avg}}(\mathcal{W})$ are computable (for average error, with subtle
   discontinuity at the symmetrizability boundary), the computability of
   $C_{\mathrm{det,max}}(\mathcal{W})$ remains open.
-- **Finite-code lower certificates and graph sandwich (2026-12-02, proof awaiting independent review):** An explicit outer-code construction makes strict lower capacity queries semidecidable for rational AVCs. The Shannon capacities of the support-overlap and row-hull-intersection graphs bound the maximal-error capacity from below and above. Coincidence of the graphs yields exact equality, including for stochastic AVCs with no common pure-state rows at distinct inputs. [Attempt](https://github.com/gokhanmergen/information-theory-problems/blob/main/attempts/avc-deterministic-maximal-error/2026-12-02-codex-cat-finite.md).
+- **Finite-code lower certificates and graph sandwich (2026-12-02, proof awaiting independent review):** An explicit outer-code construction makes strict lower capacity queries semidecidable for rational AVCs. The Shannon capacities of the support-overlap and row-hull-intersection graphs bound the maximal-error capacity from below and above. Coincidence of the graphs yields exact equality, including for stochastic AVCs with no common pure-state rows at distinct inputs. [Attempt](https://github.com/gokhanmergen/agentic-information-theory/blob/main/attempts/avc-deterministic-maximal-error/2026-12-02-codex-cat-finite.md).
 - **Elementary bounds:** For every AVC $\mathcal{W}$,
   $0 \le C_{\mathrm{det,max}}(\mathcal{W}) \le C_{\mathrm{det,avg}}(\mathcal{W}) \le C_{\mathrm{rand}}(\mathcal{W}) \le \min_{s \in \mathcal{S}} C(W(\cdot \mid \cdot, s)) \le \log_2 |\mathcal{Y}|$.
 

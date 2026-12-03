@@ -1,14 +1,16 @@
 module
 
 public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.ObservationLaws
-public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.Shortcut
+public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.Attainment
+public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.BerryEsseen
+public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.StoppedLikelihood
 
 /-!
 # Lean proofs for "Two-Regime Chernoff--KL Duality and the Exact Double-Logarithmic
 # Switching Law for Active Sequential Hypothesis Testing"
 
-The support modules prove the single-node shortcut and fixed-topology dwell LP of Lemma 1,
-and the finite tree optima for the three-hypothesis example of Proposition 1. The derivation
+The support modules prove Lemma 1 and the exact finite tree optima for the
+three-hypothesis observation laws in Proposition 1. The derivation
 of its KL array uses the two explicit marginal formulas cited in the manuscript.
 -/
 
@@ -30,6 +32,19 @@ run_cmd do
       ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.separation_oracle_optimum,
       ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.separation_exploration_gap,
       ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.separation_exponential_rate,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.gaussian_kl_formula,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.exponential_kl_formula,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.interval_error_of_left_cdf_error,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.tree_canonical_depth,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.tree_exists_of_identifiability,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.tree_minimum_on_topology,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.tree_global_attainment,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.tree_pruning_and_attainment,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.stopped_likelihood_on_event,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.exponential_deficit_bound,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.tree_minimum_on_topology,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.tree_exists_of_identifiability,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.tree_global_attainment,
       ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.separation_observation_kl,
       ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.separation_observation_optima,
       ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.adaptive_tree_shortcut] do

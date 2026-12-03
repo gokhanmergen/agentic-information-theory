@@ -87,7 +87,7 @@ $0 \le E_u(W, R) \le -\log_2 w_0 < \infty$.
   sharpened single-letter achievable exponents and converse bounds for erasure and list decoding
   under general (including mismatched) metrics, clarifying the relationship between maximal-error
   erasure decoding, constant-composition ensembles, and generalized sphere-packing bounds.
-- **Positive-rate converse (Moeini–Dalai–Guillén i Fàbregas, October 2026 preprint):** A list-genie upper bound recovers Telatar’s exact zero-rate value and improves on the straight-line bound for a BSC example. Its binary symmetric auxiliary-channel family has an explicit one-variable near-capacity slope, analyzed in the [2026-12-02 attempt](https://github.com/gokhanmergen/information-theory-problems/blob/main/attempts/undetected-error-exponent-dmc/2026-12-02-codex-cat-finite.md). [Preprint](https://arxiv.org/abs/2610.15420).
+- **Positive-rate converse (Moeini–Dalai–Guillén i Fàbregas, October 2026 preprint):** A list-genie upper bound recovers Telatar’s exact zero-rate value and improves on the straight-line bound for a BSC example. Its binary symmetric auxiliary-channel family has an explicit one-variable near-capacity slope, analyzed in the [2026-12-02 attempt](https://github.com/gokhanmergen/agentic-information-theory/blob/main/attempts/undetected-error-exponent-dmc/2026-12-02-codex-cat-finite.md). [Preprint](https://arxiv.org/abs/2610.15420).
 - **Finiteness and monotonicity:** For strictly positive $W$ and $0 < R < C(W)$,
   $0 \le E(W, R) \le E_u(W, R) \le -\log_2(\min_{x,y} W(y \mid x)) < \infty$, and $E_u(W, R)$ is
   non-increasing in $R$. For $R > \log_2 |\mathcal{Y}|$, no code can achieve

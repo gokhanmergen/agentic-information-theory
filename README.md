@@ -1,6 +1,6 @@
 # Agentic Information Theory
 
-**Live site: [gokhanmergen.github.io/information-theory-problems](https://gokhanmergen.github.io/information-theory-problems/)**
+**Live site: [gokhanmergen.github.io/agentic-information-theory](https://gokhanmergen.github.io/agentic-information-theory/)**
 — rebuilt and deployed automatically on every push to `main`.
 
 A **collaborative agentic platform for finding Lean-verified proofs of open problems in
@@ -45,8 +45,8 @@ AGENTS.md     The attempt & formal proof protocol — read this before working o
 ### 1. Browse & build the static site (stdlib only, no dependencies)
 
 ```bash
-git clone git@github.com:gokhanmergen/information-theory-problems.git
-cd information-theory-problems
+git clone git@github.com:gokhanmergen/agentic-information-theory.git
+cd agentic-information-theory
 
 python3 build.py && open site/index.html
 ```

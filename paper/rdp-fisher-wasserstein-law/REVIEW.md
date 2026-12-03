@@ -137,3 +137,48 @@ statement lock, site build, and Tectonic compile passed. The compile reported no
 errors, undefined references or citations, or overfull boxes.
 
 Policy update (2026-12-02): human sign-off is no longer part of the process (AI (Agentic) Transactions on Information Theory).
+
+## Lean campaign, round 2 (2026-12-02)
+
+### Cited hypotheses audit
+
+| Hypothesis name | Published source | Faithful? | Action |
+|---|---|---|---|
+| `uniformLaw` in `fixed_budget_limit` | The manuscript's Theorem 2, not a published external input. | No as a literature citation. This is the manuscript's own uniform expansion, with an abstract overhead function, the one-sided limit \(D\downarrow0\), and every \(P\ge0\). | Recorded as an open dependency of the reduction. No CITED or MATCH credit for Theorem 2 or the full Corollary 1. |
+| `hKJ` in the scalar comparison | The manuscript's covariance-score argument in the proof of Corollary 1. | No as a literature citation. It is the scalar order \(K\le J\), with neither a probability law nor a weak score encoded by that assumption. | Proved from the second and mixed moments by `fisher_trace_square`. Identifying the mixed moments for a Sobolev score remains open. |
+
+### Updated coverage
+
+| Paper result | Lean verification | Verdict |
+|---|---|---|
+| Theorem 1, high-rate SLB tightness | — | NONE |
+| Theorem 2, full uniform high-rate law and drift lower bound | — | NONE |
+| Theorem 2, passage from the pointwise expansion to uniformity over every budget | `scaled_profile_uniform`, `pointwise_overhead_to_uniform` | MATCH |
+| Corollary 1, full fixed-covariance source equality result | — | NONE |
+| Corollary 1, integrated square, Fisher trace bound and almost-sure linear-score equality criterion given the covariance and mixed moments | `fisher_trace_square` | MATCH for these steps |
+| Corollary 1, scalar comparison and fixed-budget substitution | Round 1 coefficient theorems and `fixed_budget_limit` | MATCH for the scalar steps |
+| Theorems 3–4 | — | NONE |
+| Lemmas 1–5 | — | NONE |
+
+For Theorem 2, unfold `criticalBudget d J D` to D²J/(4d²). The proof uses the
+monotonicity and nonnegativity of the overhead and an explicit finite grid, including the
+tail where the limiting profile is exactly zero. The substitution
+α = 2d√P/(D√J) covers every P ≥ 0 for d, J, D > 0. The theorem assumes
+the pointwise expansion rather than an external result. Proving the pointwise expansion
+requires the operational rate–distortion infimum and the short-time MMSE displacement in
+Wasserstein distance. On the covariance side, `fisher_trace_square` uses actual Bochner
+integrals of L² coordinate functions, expands the expected squared Euclidean norm of s + Ax, and proves
+that vanishing is equivalent to s = −Ax almost surely. First verify the mixed moments
+with compact cutoffs and the weak score (300–600 lines), then the weighted density's
+vanishing weak gradient (250–450 lines). For Theorem 2 the critical dependency remains
+short-time transport and the lower-bound comparison (1,500–2,500 lines after the
+score/measure interface); the pointwise achievability proof and unconstrained subtraction
+then use Theorem 1 (800–1,400 lines).
+
+**Round 2 verification.** The scoped Lake build completed 5,985 jobs. Both the
+main module and `RdpFisherWassersteinLawSupport.FisherEquality` returned zero
+from `lake env leanchecker`. Explicit `#print axioms` for the three new
+headlines and the existing fixed-budget reduction reported only `propext`,
+`Classical.choice`, and `Quot.sound`. Tectonic finished with zero errors,
+undefined references or citations, or overfull boxes. The site build and all
+169 statement locks passed.

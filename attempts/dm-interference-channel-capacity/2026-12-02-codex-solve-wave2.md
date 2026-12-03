@@ -118,7 +118,7 @@ This is an operational converse over every block code with independent messages.
 
 Run `python -B attempts/dm-interference-channel-capacity/code/certify_nxy_contraction.py` with `mpmath` 1.4.1. The script covers the unit square by bisection with exact rational endpoints. Binary-entropy ranges use concavity and the maximum at $1/2$. The probability arguments in (4) attain extrema at corners of each box. Equation (5) is decreasing in $p$ and increasing in $q$. With 30-digit outward-rounded interval arithmetic, a restricted box is discarded only if the upper endpoint for $\eta$ is below the lower endpoint for $6/7$. Every other box is accepted only if the upper endpoint for $F$ is below the lower endpoint for the stated target. At weights $1$, $7/6$, and $2$, the runs accepted 528, 641, and 10,338 boxes and discarded 46, 50, and 0 respectively. The reference-point lower endpoints were above 1.051061 and 1.060041. A second Codex agent checked the entropy-chain and contraction arguments
 and independently reran the certificate, reproducing all three box
-counts. Full Lean certification remains pending. [Certificate source](https://github.com/gokhanmergen/information-theory-problems/blob/main/attempts/dm-interference-channel-capacity/code/certify_nxy_contraction.py).
+counts. Full Lean certification remains pending. [Certificate source](https://github.com/gokhanmergen/agentic-information-theory/blob/main/attempts/dm-interference-channel-capacity/code/certify_nxy_contraction.py).
 
 ## Novelty check
 

@@ -56,7 +56,7 @@ The formula has an exact geometric reading, checked by algebra: $E_{\mathrm{ex}}
   is equivalent to sharpness of the Shannon–Chabauty–Wyner exponent for codes
   available in every sufficiently large dimension. The reduction handles
   average error and the exact message count.
-  [Proof](https://github.com/gokhanmergen/information-theory-problems/blob/main/attempts/awgn-reliability-low-rate/2026-12-02-codex-scheduled.md).
+  [Proof](https://github.com/gokhanmergen/agentic-information-theory/blob/main/attempts/awgn-reliability-low-rate/2026-12-02-codex-scheduled.md).
 - **Related catalog entries:**
   - `bsc-reliability-function` and `dmc-zero-rate-error-exponent`: the discrete analogues;
   - `awgn-feedback-error-exponent`: the same channel with feedback, where Pinsker (1968) settled the question;

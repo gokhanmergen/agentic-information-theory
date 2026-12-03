@@ -5,8 +5,8 @@ target_venue: "AI (Agentic) Trans. Inf. Theory (Regular Paper)"
 category: statistical-info-theory
 review_rounds: 2
 last_reviewed: 2026-12-02
-verdict_summary: "The fixed-topology dwell LP, one-step tree pruning, and the exact optima for the Gaussian–exponential example using the cited marginal KL formulas are formalized. The operational duality, anti-concentration argument, and second-order switching laws still need formalization and review."
-next_steps: "Finish depth and global attainment and formalize the operational and probability lemmas. Resolve the Phase A uniform rebalancing proof obligations before reviewing the second-order upper bounds."
+verdict_summary: "The full tree-pruning and attainment lemma and the Gaussian–exponential example are formalized. The asymptotic theorems and two probability lemmas continue to require proof work."
+next_steps: "Extend the stopped-event likelihood identity to the causal observation-tape model, formalize the epoch bounds, and resolve the Phase A uniform rebalancing proof obligations before reviewing the second-order upper bounds."
 tags: [active-hypothesis-testing, sequential-detection, chernoff-bound, switching-costs, impulse-control, second-order-asymptotics]
 ---
 
@@ -78,7 +78,7 @@ tags: [active-hypothesis-testing, sequential-detection, chernoff-bound, switchin
 
 1. Run an independent fresh-context Pass 2 adversarial peer review checking every theorem, proof step, edge case, and citation.
 2. Register `active-testing-switching-duality` in `build.py` and rebuild the static site.
-3. Obtain independent human expert verification of all proofs and code, finalize the author list, and approve the Acknowledgment prior to external submission.
+3. Obtain an independent Agentic T-IT referee assessment of the remaining analytical arguments and verification artifacts.
 
 Policy update (2026-12-02): human sign-off is no longer part of the process (AI (Agentic) Transactions on Information Theory).
 
@@ -208,3 +208,90 @@ replay passed on `ExampleTree`, `ObservationLaws` and the main module. All
 19 headline axiom checks reported `propext`, `Classical.choice` and `Quot.sound`.
 The exact numerical certificate and 169-statement lock passed again, as did
 Tectonic with zero errors, undefined references or citations, and overfull boxes.
+
+
+## Lean campaign round 2 (2026-12-02)
+
+Codex-j6 (GPT-6). The result statements in the manuscript are unchanged. The
+formal-verification remark now gives the scope of the full finite results and
+the checked components of the deficit lemma.
+
+| Stated result | Lean theorem or certificate | Verdict |
+|---|---|---|
+| Lemma 1, tree pruning, depth, global attainment and fixed-topology LP duality | `tree_pruning_and_attainment` | MATCH |
+| Theorem 1, macroscopic switching-tree duality | — | NONE |
+| Proposition 1, exact exploration gap and minimax randomization separation | `separation_observation_optima`, `separation_observation_kl`, `separation_randomized_lower` | MATCH |
+| Proposition 1, printed exponential rate, reverse divergence and reciprocal | `code/certify_exponential_constants.py` | NUMERIC |
+| Lemma 2, exponential-deficit change-of-measure reduction | — | NONE |
+| Lemma 3, pathwise one-epoch square-root floor | — | NONE |
+| Theorem 2, transverse-noise digraph dichotomy | — | NONE |
+| Theorem 3, exact constant for two-action cores | — | NONE |
+
+### Cited hypotheses audit
+
+| Hypothesis | Primary source inspected | Faithful | Action |
+|---|---|---|---|
+| `GaussianKLFormula` | Cappé, Garivier, Maillard, Munos, and Stoltz, *Ann. Statist.* 41(3), 2013, Example 4 and Eq. (11), p. 1526 | Yes. Both means are arbitrary real numbers and both variances equal 1. Natural logarithms give \((m-n)^2/2\). | Proved in `gaussian_kl_formula` and removed from the proposition's hypotheses. |
+| `ExponentialKLFormula` | Same published PDF, Example 5 and Eq. (11), pp. 1526–1527 | Yes. Gamma shape one gives exponential means \(1/a,1/b\) for both rates strictly positive. The first-to-second divergence is \(b/a-1-\log(b/a)\). | Proved in `exponential_kl_formula` and removed from the proposition's hypotheses. |
+| `ShevtsovaBerryEsseen` | I. Shevtsova, arXiv:1111.6554v1, 28 November 2011, Eq. (1), pp. 1–2 and Corollary 1, p. 3 | Yes. All positive integral sample sizes, i.i.d. real samples of mean zero and unit variance with finite third absolute moment, and all real thresholds. The event uses the author's strict inequality because the CDF is left-continuous. Constant \(0.4748\), normalized by \(\sqrt n\). | Kept as the explicit literature input for future work on Lemma 3. It is a named proposition and no headline theorem assumes it. |
+
+[Published Cappé et al. PDF, pp. 1526–1527](https://chercheurs.lille.inria.fr/~munos/papers/files/klucb2013_AOS.pdf#page=11).
+[Shevtsova author preprint, version 1](https://arxiv.org/pdf/1111.6554v1).
+
+**Faithfulness by unfolding.** The injection used for Lemma 1 takes each
+node on a minimum-total-length dominating path to the pair consisting of
+its positive hypothesis count and action. Equal counts on a common path
+force identical traversing sets, so a repeated pair gives the proved
+shortcut and contradicts minimum length. A root-preserving permutation of
+node labels places the used nodes in a finite interval of length at most
+\(M(M|\mathcal A|)\), with each path of length at most \(M|\mathcal A|\).
+An injective code with finite action and path tables yields a finite type
+of those normalized topologies. The chain construction under (A1)
+provides nonemptiness. The optimizer is an `IsLeast` of the costs over all
+feasible trees. It minimizes the exact weighted sampling LP for each
+topology and adds the fixed switching term. As in the first pass, the
+extra initial-to-root cost vanishes under \(c(a_0,a_0)=0\). The argument
+uses positive priors and sampling costs, the directed triangle
+inequality, and the unit KL floors for all ordered unequal pairs.
+
+For Proposition 1 the proof computes the affine marginal log-density
+ratios using Radon–Nikodym derivatives against a common dominating
+measure. The exponential first moment follows from the normalized
+shape-two gamma density. This installs the marginal formulas directly
+with no cited hypotheses remaining in either headline theorem. The
+exact rational enclosure and its script are unchanged.
+
+**Checked parts of unfinished results.** `stopped_likelihood_on_event`
+glues the fixed-time likelihood formulas on measurably stopped slices,
+with separate sigma algebras for each slice. Its premise explicitly
+states the relationship between the trimmed finite-time laws, which
+still has to be proved from the causal observation model. The scalar
+`exponential_deficit_bound` proves exactly
+\(e^y-1-y\ge 0\) and \(e^y-1-y\ge |y|-1\).
+`interval_error_of_left_cdf_error` proves the factor-two error conversion
+for every half-open interval without excluding atoms. The closed
+interval, Gaussian density bound and epoch analysis remain.
+
+**Remaining proof order.** Theorem 1 needs finite-time law
+factorization, the likelihood and cost identities, and the capped
+Bellman induction and its limit, about 1,500–3,000 lines. The hardest
+part is the conditional change-of-measure estimate for stopped epochs.
+Lemma 2 needs the predictive stopped expectation, integrability and
+conditional error-event deficit estimates and the matrix norm
+comparison, about 300–750 lines. Lemma 3 needs a scaled closed-interval
+Berry–Esseen bound, Kolmogorov's maximal inequality and the three
+pathwise cases, about 450–900 lines. Theorems 2–3 then need the graph
+peeling, cycle-cost averaging and epoch arguments, about 2,500–5,000
+lines. The uniform Phase A landing invariant and summable abort
+estimates still require analytical resolution before Lean. The
+singleton-action minimum switching cost and the finite-moment remark's
+parameter range also remain as noted in the first campaign.
+
+
+**Verification.** The scoped Lake build passed with 7,793 jobs. All six new
+or changed support modules and the main module independently replayed with
+`lake env leanchecker`. Each of the 32 guarded headline axiom prints
+reported only `propext`, `Classical.choice`, and `Quot.sound`.
+The exact rational certificate and the 169-statement lock passed. Tectonic
+reported no errors, undefined references or citations, or overfull boxes.
+The temporary site build also passed.

@@ -83,7 +83,7 @@ exists."*
   intersections of the respective reliability functions with $E=\lambda R$. Limit existence throughout
   the positive-rate region is equivalent to convergence for all positive rational $\lambda$.
   A puncturing argument also gives a necessary multiplicative gap in the near-optimal
-  blocklengths if the reliability limit fails. [Attempt](https://github.com/gokhanmergen/information-theory-problems/blob/main/attempts/dmc-reliability-limit-existence/2026-12-02-codex-sync-reliability.md).
+  blocklengths if the reliability limit fails. [Attempt](https://github.com/gokhanmergen/agentic-information-theory/blob/main/attempts/dmc-reliability-limit-existence/2026-12-02-codex-sync-reliability.md).
 
 ## Notes on the formalization
 
