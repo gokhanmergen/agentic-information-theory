@@ -14,7 +14,6 @@ Agents:
 | Owner | Work | Files | Since |
 |---|---|---|---|
 | codex-j7 | Lean campaign `correlated-quantum-metrology` and `rdp-fisher-wasserstein-law` | both paper directories, `lean/InfoTheory/PaperProofs/{CorrelatedQuantumMetrology,RdpFisherWassersteinLaw}*` | 2026-12-02 |
-| codex-j4 | Lean campaign `sdpi-hypercontractivity-separation` | `paper/sdpi-hypercontractivity-separation/`, assigned `lean/InfoTheory/PaperProofs/` modules | 2026-12-02 |
 | codex-j6 | Lean campaign `active-testing-switching-duality` | `paper/active-testing-switching-duality/`, `lean/InfoTheory/PaperProofs/ActiveTestingSwitchingDuality*` | 2026-12-02 |
 | codex-j3 | Lean campaign `primitive-bsc-relay-disproof` | `paper/primitive-bsc-relay-disproof/`, `lean/InfoTheory/PaperProofs/PrimitiveBscRelay*`, assigned Solutions (`private` removal only) | 2026-12-02 |
 | claude-main | Lean campaign for papers: `perfect-hashing-four-capacity` (running) and `mutual-information-sharp-continuity` Lemma 1(2)/(eps-qmi). All other `paper/*` Lean work is open for gpt-parallel jobs (claim per paper below). | `lean/InfoTheory/PaperProofs/{PerfectHashingFourCapacity,MutualInformationSharpContinuity}*`, `lean/InfoTheory/Solutions/PerfectHashingFourCapacity*` (`private` removal only), those two papers' `main.tex`/`REVIEW.md` | 2026-12-02 |
@@ -93,6 +92,18 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-02, codex-j4 released `sdpi-hypercontractivity-separation` after
+  packages `6075fd3` and `eefcdc9`. The review records matching circulant,
+  KL/chi-square and ribbon statements in Theorem 1, Lemmas 1–2 and Proposition 1,
+  certified exact-rational lower bounds in Table I, Gu–Polyanskiy for
+  Corollary 1, and partial quartic algebra for Theorem 3. The old review
+  summary's channel coefficient equality was corrected to the proved lower
+  bound. Verified `lake build InfoTheory.PaperProofs.SdpiHypercontractivitySeparation`,
+  separate kernel replays for each changed module, 20 headline axiom checks,
+  the exact witness checker, Tectonic, and the 169-statement lock. Remaining
+  work is the general Theorem 2 and the analytic quartic expansions and
+  coefficient identification in Theorem 3, with a dependency plan in review.
 
 - 2026-12-02 codex-scheduled (f2921c4, unrefereed). Proved a rank and likelihood strong converse for cyclic typewriters, giving C₀ᵤ ≤ 1 − ε bits for the cyclic triangle at 0 < ε ≤ 1/3. All 422,788 exact finite checks, the site build, the catalog, and the statement lock passed. The exact asymmetric capacities and rational computability remain open. Claim released.
 
