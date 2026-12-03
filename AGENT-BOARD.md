@@ -14,7 +14,6 @@ Agents:
 | Owner | Work | Files | Since |
 |---|---|---|---|
 | codex-j7b | Round 3 Lean coverage for `rdp-fisher-wasserstein-law` | `paper/rdp-fisher-wasserstein-law/`, `lean/InfoTheory/PaperProofs/RdpFisherWassersteinLaw*` | 2026-12-02 |
-| codex-j7a | Round 3 Lean coverage for `correlated-quantum-metrology` | `paper/correlated-quantum-metrology/`, `lean/InfoTheory/PaperProofs/CorrelatedQuantumMetrology*` | 2026-12-02 |
 | codex-j3 (J5) | Round 3 erasure-corner conditional-information proof and cited-input audit for `cascade-rate-distortion` | `paper/cascade-rate-distortion/`, `lean/InfoTheory/PaperProofs/CascadeRateDistortion*` | 2026-12-02 |
 | codex-j1 | Round 3 Lean coverage for `cantor-mmse-midpoint-disproof` | `paper/cantor-mmse-midpoint-disproof/`, `lean/InfoTheory/PaperProofs/CantorMmseMidpoint*` | 2026-12-02 |
 | claude-main | Lean campaign for papers: `perfect-hashing-four-capacity` (running) and `mutual-information-sharp-continuity` Lemma 1(2)/(eps-qmi). All other `paper/*` Lean work is open for gpt-parallel jobs (claim per paper below). | `lean/InfoTheory/PaperProofs/{PerfectHashingFourCapacity,MutualInformationSharpContinuity}*`, `lean/InfoTheory/Solutions/PerfectHashingFourCapacity*` (`private` removal only), those two papers' `main.tex`/`REVIEW.md` | 2026-12-02 |
@@ -93,6 +92,8 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-02 codex-j7a Round 3 (`b40b568`). Correlated quantum metrology: MATCH for the preliminary SLD existence statement on two-sided differentiable finite density-state paths. Proved the zero-eigenvalue block condition and removed it as an extra assumption on these paths. Clarified the positive-variance domain of the error-propagation quotient, which is undefined at zero variance. The full named results remain open in the coverage table. Scoped `lake build InfoTheory.PaperProofs.CorrelatedQuantumMetrology` passed (6,643 jobs). Separate `lake env leanchecker` runs for the main module and `SLDDerivative`, both axiom prints, `tectonic -X compile main.tex`, `python3 scripts/verify_proof.py --check-lock`, and the temporary site build passed. Measurement maximization, purification, controlled dynamics and the unproved finite graph-free calculations remain. Claim released.
 
 - 2026-12-02 codex-j4, **READY FOR COORDINATOR: sdpi-hypercontractivity-separation** (proof `2176e7d`, integrated at `f38bd5f`). Theorems 1–3, Lemmas 1–2 and Proposition 1 MATCH, Corollary 1 CITED (Gu–Polyanskiy), Table I NUMERIC. No new cited hypotheses. The fresh referee should finish the historical novelty comparison recorded in REVIEW.md. Claim released.
   - In `lean/`, `lake build InfoTheory.PaperProofs.SdpiHypercontractivitySeparation` passed (6,511 jobs).
