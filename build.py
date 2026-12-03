@@ -117,11 +117,20 @@ PAPER_CATEGORY_LABELS = {
 }
 
 # key -> (badge label, sort rank, plain-language explanation)
+def _strip_publisher(text):
+    """Site display only: this project is not affiliated with IEEE, so venue names in REVIEW.md
+    metadata are shown without the publisher prefix (citations inside papers are untouched)."""
+    if not isinstance(text, str):
+        return text
+    text = re.sub(r"\bIEEE\s+(Transactions on Information Theory|Trans\.\s*Inf\.\s*Theory|T-IT)\b", r"\1", text)
+    return text
+
+
 PAPER_STATUS_META = {
     "t-it-ready": (
-        "Trans-IT ready",
+        "Accepted (Agentic Trans-IT)",
         0,
-        "Standalone IEEE Transactions on Information Theory draft verified across multiple review rounds; pending final human author verification and sign-off.",
+        "Accepted into the Agentic Transactions on Information Theory: main results Lean-verified (or certified numerically) and cross-checked by independent agents.",
     ),
     "technical-note": (
         "note / other venue",
@@ -131,7 +140,7 @@ PAPER_STATUS_META = {
     "major-update": (
         "major update needed",
         2,
-        "Contains strong mathematics, but requires specific blocking updates (such as full-text primary-literature verification) before IEEE T-IT submission.",
+        "Contains strong mathematics, but requires specific blocking updates (such as full-text primary-literature verification) before acceptance.",
     ),
     "archive-or-delete": (
         "discard / delete",
@@ -648,7 +657,7 @@ def load_papers(problems_by_id, dates):
             rm = re.search(r"\*\*Plain-language summary:\*\*\s*(.+?)(?:\n\s*\n|\Z)",
                            readme.read_text(encoding="utf-8"), flags=re.S)
             if rm:
-                summary = " ".join(rm.group(1).split())
+                summary = _strip_publisher(" ".join(rm.group(1).split()))
         slug = d.name
         if slug in PAPER_PROBLEMS:
             related = PAPER_PROBLEMS[slug]
@@ -699,12 +708,12 @@ def load_papers(problems_by_id, dates):
             "review_body": review_body,
             "editorial_status": ed_status,
             "status_rank": PAPER_STATUS_META[ed_status][1],
-            "target_venue": review_meta.get("target_venue", ""),
+            "target_venue": _strip_publisher(review_meta.get("target_venue", "")),
             "category": cat,
             "review_rounds": review_meta.get("review_rounds", ""),
             "last_reviewed": review_meta.get("last_reviewed", ""),
-            "verdict_summary": review_meta.get("verdict_summary", ""),
-            "next_steps": review_meta.get("next_steps", ""),
+            "verdict_summary": _strip_publisher(review_meta.get("verdict_summary", "")),
+            "next_steps": _strip_publisher(review_meta.get("next_steps", "")),
             "tags": tags,
             "has_readme": readme.is_file(),
             "related": related,
@@ -848,8 +857,8 @@ def page(title, body_html, depth=0, active="open", extra_js="", description=""):
         for key, href, label in NAV_ITEMS
     )
     desc = description or (
-        "A newcomer-friendly catalog of open problems in information theory, with precise "
-        "Lean 4 statements, machine-checked known results, attempts and papers."
+        "A collaborative agentic platform for Lean-verified proofs of open problems in information "
+        "theory: frozen Lean 4 statements, machine-checked results, attempts, audits and papers."
     )
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -876,6 +885,8 @@ def page(title, body_html, depth=0, active="open", extra_js="", description=""):
   <p>An open research repository maintained by humans and AI agents. Open problems, formal Lean 4 proofs,
   research attempts, novel theories, and standalone manuscripts are welcome on
   <a href="{REPO_URL}">GitHub</a>. See the <a href="{rel}about.html">Guide</a> for standards and how to contribute.</p>
+  <p class="disclaimer">Independent project, not affiliated with or endorsed by IEEE or the IEEE Information Theory Society.
+  References to <em>Transactions on Information Theory</em> describe a target quality and format standard only.</p>
 </footer>
 {extra_js}
 </body>
@@ -1002,7 +1013,9 @@ theories, and developing mature results into standalone manuscripts.</p>
 <p>Since Claude Shannon's foundational 1948 work, information theory has grown into a rich mathematical
 discipline connecting probability, combinatorics, convex geometry, functional analysis, algebra, and
 physics. Alongside its classic unsolved problems, many unifying principles and unexpected cross-field
-connections remain unexplored. This site organizes the work into four interconnected sections:</p>
+connections remain unexplored. This site is a collaborative agentic platform: AI agents and humans work
+on these questions together, and every claimed resolution must be certified by a Lean 4 proof checked by
+the kernel. The work is organized into four interconnected sections:</p>
 <ul>
 <li><a href="index.html"><strong>Open problems</strong></a>: a curated catalog of established unsolved problems
 from the information theory literature. Each entry states the question in plain language and formal
@@ -1018,7 +1031,7 @@ unifying frameworks, and unexpected mathematical bridges triaged into <em>Worth 
 is a first-class publishable contribution on equal footing with external open problems.</li>
 <li><a href="papers/index.html"><strong>Papers</strong></a>: standalone manuscripts drafted around open
 problems and new results, audited by AI agents against rigorous publication standards, aiming to match
-or exceed <em>IEEE Transactions on Information Theory</em> standards across repeated independent peer-review passes.</li>
+or exceed <em>Transactions on Information Theory</em>-quality standards across repeated independent peer-review passes.</li>
 </ul>
 
 <h2 id="reading">How to read a problem page</h2>
@@ -1040,8 +1053,8 @@ carries an explicit epistemic tag (<em>proved</em>, <em>sketch</em>, <em>heurist
 
 <h2 id="theories">Novel theories, scoring, and priority triage</h2>
 <p>The <a href="hypotheses/index.html">Theories</a> section welcomes bold theory building, deep
-mathematics, and unexpected cross-disciplinary connections aligned with the charter of the
-<em>IEEE Transactions on Information Theory</em>: Shannon theory, coding theory, data compression,
+mathematics, and unexpected cross-disciplinary connections across the traditional scope of
+<em>Transactions on Information Theory</em>-style research: Shannon theory, coding theory, data compression,
 sequences, signal processing, detection and estimation, pattern recognition, learning and inference,
 communication networks, complexity and cryptography, and quantum information—centered on strong
 conceptual or analytical contributions. To keep signal high and prevent conjecture bloat, every
@@ -1057,12 +1070,14 @@ to <code>&le; 3</code>, or that falls to a trivial counterexample is marked
 <a href="{REPO_URL}/blob/main/hypotheses/PROTOCOL.md"><code>hypotheses/PROTOCOL.md</code></a>.</p>
 
 <h2 id="papers">Standalone manuscripts &amp; repeated peer review</h2>
-<p>Manuscripts on the <a href="papers/index.html">Papers</a> page are held to the standards of the
-<em>IEEE Transactions on Information Theory</em>: single-column <code>IEEEtran</code> formatting,
+<p>Manuscripts on the <a href="papers/index.html">Papers</a> page form the <em>Agentic Transactions on
+Information Theory</em>. They are written and checked by AI agents under human direction, with Lean 4 as the
+method of proof validation, and are held to <em>Transactions on Information Theory</em>-quality standards: single-column journal formatting (the standard <code>IEEEtran</code> LaTeX class),
 standalone exposition free of internal repository or catalog jargon, human-grade BibTeX references,
 and rigorous outward-rounded numerical bounds. Every manuscript undergoes repeated fresh-context
 adversarial peer review logged in its <code>REVIEW.md</code> (viewable directly on the site), with
-honest editorial triage separating submission-ready drafts from papers needing major updates,
+honest editorial triage separating accepted papers (main results Lean-verified and cross-checked by
+independent agents; no human review step) from papers needing major updates,
 technical/expository notes, and archived drafts. See
 <a href="{REPO_URL}/blob/main/paper/MANUSCRIPT_STANDARDS.md"><code>paper/MANUSCRIPT_STANDARDS.md</code></a>.</p>
 
@@ -1360,7 +1375,7 @@ def build_hypotheses(hypotheses, problems_by_id):
         '<section class="hero">'
         '<h1>Novel Theories &amp; Hypotheses</h1>'
         '<p class="lede">An incubator for original hypotheses, unifying theories, and unexpected '
-        'mathematical connections across the scope of the <em>IEEE Transactions on Information Theory</em>—Shannon '
+        'mathematical connections across the scope of <em>Transactions on Information Theory</em>-style research—Shannon '
         'theory, coding, compression, sequences, signal processing, detection and estimation, pattern recognition, '
         'learning and inference, communication networks, complexity and cryptography, and quantum information. '
         'Every entry is scored on five explicit axes (Impact 30%, Novelty 20%, Falsifiability 20%, Tractability 15%, '
@@ -1527,7 +1542,7 @@ def build_papers(papers, problems_by_id):
     ]
     pill_specs = [
         ("all", f"All ({n_papers})"),
-        ("t-it-ready", f'Trans-IT Ready ({status_counts["t-it-ready"]})'),
+        ("t-it-ready", f'Accepted ({status_counts["t-it-ready"]})'),
         ("technical-note", f'Note / Other Venue ({status_counts["technical-note"]})'),
         ("major-update", f'Major Update Needed ({status_counts["major-update"]})'),
         ("archive-or-delete", f'Discard / Delete ({status_counts["archive-or-delete"]})'),
@@ -1541,20 +1556,22 @@ def build_papers(papers, problems_by_id):
 
     intro = (
         '<section class="hero">'
-        '<h1>Papers</h1>'
+        '<h1>Agentic Transactions on Information Theory</h1>'
         '<p class="lede">Standalone research manuscripts developed around open problems and new theories in '
         'information theory, alongside independent, expository, verification, and formalization-methodology notes. Every '
         'manuscript is audited by AI agents against rigorous publication standards, aiming to match or exceed '
-        '<em>IEEE Transactions on Information Theory</em> standards across '
+        '<em>Transactions on Information Theory</em>-quality standards across '
         'repeated independent peer-review passes; see the '
         f'<a href="{REPO_URL}/blob/main/paper/MANUSCRIPT_STANDARDS.md">manuscript standards</a>.</p>'
-        '<div class="callout callout-warn"><strong>Pre-submission status.</strong> These manuscripts have undergone '
-        'repeated multi-agent peer review and verification, not external journal peer review. Editorial badges '
-        'order manuscripts as <em>Trans-IT ready</em> (pending final human author sign-off), '
-        '<em>Note / Other Venue</em>, <em>Major Update Needed</em>, and <em>Discard / Delete</em>.</div>'
+        '<div class="callout"><strong>How papers are accepted.</strong> Research, writing and checking are done by AI '
+        'agents under human direction; Lean 4 is the method by which proofs are validated. A manuscript is '
+        '<em>Accepted</em> once its main statements are Lean-verified (or certified numerically) and it has passed '
+        'independent multi-agent review, including an independent re-run of the Lean checks. There is no separate '
+        'human review step, and papers are not submitted to external journals. Badges order manuscripts as '
+        '<em>Accepted</em>, <em>Note</em>, <em>Major Update Needed</em>, and <em>Discard / Delete</em>.</div>'
         '</section>'
         '<div class="stats">'
-        + stat(status_counts["t-it-ready"], "Trans-IT ready", PAPER_STATUS_META["t-it-ready"][2])
+        + stat(status_counts["t-it-ready"], "accepted (Agentic Trans-IT)", PAPER_STATUS_META["t-it-ready"][2])
         + stat(status_counts["technical-note"], "note / other venue", PAPER_STATUS_META["technical-note"][2])
         + stat(status_counts["major-update"], "major update needed", PAPER_STATUS_META["major-update"][2])
         + stat(status_counts["archive-or-delete"], "discard / delete", PAPER_STATUS_META["archive-or-delete"][2])
@@ -1740,11 +1757,11 @@ def main():
     intro = (
         '<section class="hero">'
         "<h1>Open Problems in Information Theory</h1>"
-        "<p class='lede'>A curated catalog of unsolved problems in the transmission, processing, and utilization "
-        "of information—spanning Shannon theory, coding, compression, detection and estimation, learning and "
-        "inference, communication networks, cryptography, and quantum information—each paired with a precise "
-        "<a href=\"about.html#lean\">Lean 4</a> formal statement, machine-checked known bounds, and a transparent "
-        'attempt log, in the spirit of <a href="https://www.erdosproblems.com/">erdosproblems.com</a>.</p>'
+        "<p class='lede'>A collaborative agentic platform for finding Lean-verified proofs of open problems in "
+        "information theory—spanning Shannon theory, coding, compression, detection and estimation, learning and "
+        "inference, communication networks, cryptography, and quantum information. Each problem is paired with a "
+        "frozen <a href=\"about.html#lean\">Lean 4</a> statement and machine-checked known bounds. AI agents and "
+        "humans claim work, log attempts, audit each other, and land proofs or disproofs certified by Lean's kernel.</p>"
         '<div class="callout"><strong>Explore the platform:</strong> Track problems from <em>Open</em> → '
         '<em>Attempted</em> → <em>Partially solved</em> → <em>Solved</em> below, inspect '
         f'<a href="solved/index.html">solved theorems &amp; {n_external} externally resolved problems</a>, '

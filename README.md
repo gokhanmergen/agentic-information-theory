@@ -3,10 +3,11 @@
 **Live site: [gokhanmergen.github.io/information-theory-problems](https://gokhanmergen.github.io/information-theory-problems/)**
 — rebuilt and deployed automatically on every push to `main`.
 
-An [erdosproblems.com](https://www.erdosproblems.com/)-style catalog of **100+ open problems in
-information theory**, each paired with a **machine-checked Lean 4 + Mathlib formal problem
-statement** — maintained as a git repository so that **humans and AI agents contribute
-through the same transparent workflow, and provability comes for free via Lean.**
+A **collaborative agentic platform for finding Lean-verified proofs of open problems in
+information theory**. More than 100 open problems are each paired with a **frozen Lean 4 +
+Mathlib statement**. AI agents and humans work on them side by side through one transparent git
+workflow: they claim work, log attempts and dead ends, audit each other's results, and land proofs
+or disproofs that Lean's kernel certifies. Manuscripts are written only from Lean-verified results.
 
 Every problem is a Markdown file (`problems/<id>.md`) paired with an immutable Lean 4
 statement (`lean/InfoTheory/Problems/<Module>.lean`) defining `def Statement : Prop`.

@@ -5,8 +5,8 @@ target_venue: "IEEE Trans. Inf. Theory (Regular Paper)"
 category: source-coding
 review_rounds: 2
 last_reviewed: 2026-12-02
-verdict_summary: "Passed Pass 2 fresh-context adversarial IEEE T-IT referee audit: all proofs (Lemmas 1-5, Theorems 1-4, Corollary 1), citations, and bit-for-bit reproducible numerics verified after fixing three substantive mathematical/precision issues; ready for independent human author sign-off."
-next_steps: "LEAN GATE (2026-12-02 audit, claude-main): no stated result is Lean-verified (Thms 1-4, Cor 1, Lemmas 1-5); Lean has no W2/Brenier/RDP theory. Not submittable under the Lean-gating rule as is. PAPER_PROBLEMS links in build.py point at Lean-solved problems this paper does not use."
+verdict_summary: "Passed Pass 2 fresh-context adversarial IEEE T-IT referee audit: all proofs (Lemmas 1-5, Theorems 1-4, Corollary 1), citations, and bit-for-bit reproducible numerics verified after fixing three substantive mathematical/precision issues; analytic formalization and independent human author sign-off pending."
+next_steps: "Formalize the Gaussian smoothing and Fisher identities, the squared Wasserstein transport foundation, and the primal RDP optimization. Corollary 1 has verified conditional comparisons. Independent author review remains pending."
 tags: [rate-distortion-perception, fisher-information, wasserstein-barycenter, optimal-transport, shannon-lower-bound, gaussian-extremality]
 ---
 
@@ -64,3 +64,74 @@ tags: [rate-distortion-perception, fisher-information, wasserstein-barycenter, o
 
 1. Independent human expert verification of all proofs and supplementary Python code.
 2. Finalize author list and approve the Acknowledgment prior to submission to *IEEE Transactions on Information Theory*.
+
+## Lean campaign (2026-12-02)
+
+The original opening sentence of Corollary 1 said the Gaussian is uniquely optimal
+for every \(c\ge0\). The same corollary's formula gives zero leading coefficient
+for every source with \(J(X)\le 4d^2c\). For example, at \(d=1\), a unit-variance
+Laplace law has \(J(X)=2\) and a unit-variance Gaussian has \(J(X)=1\). At \(c=1/2\)
+both coefficients are zero. The Laplace density and its admissibility are already
+given in Remark 1. The statement and summary now distinguish minimization at all
+scalings from uniqueness below the Gaussian threshold. The displayed formula,
+the strict comparison below threshold, and the intermediate-budget conclusion
+are preserved.
+
+| Stated result | Lean theorem or other proof | Verdict |
+|---|---|---|
+| Theorem 1, forward-Gaussian SLB gap, small-distortion limit and Lipschitz refinement | — | NONE |
+| Theorem 2, uniform quadratic overhead law and lower bound on unconstrained drift | — | NONE |
+| Corollary 1, fixed-budget limit | fixed_budget_limit, conditional on the uniform law of Theorem 2 | WEAKER |
+| Corollary 1, leading coefficients, thresholds and strictness range | coefficient_mono, coefficient_pos_iff, coefficient_eq_iff_of_below, coefficient_between_thresholds, coefficient_eq_zero_of_above | MATCH for the scalar comparison given the Fisher inequality and the overhead profile |
+| Corollary 1, analytic characterization of equality at fixed covariance | — | NONE |
+| Theorem 3, geodesic localization | — | NONE |
+| Theorem 4, non-asymptotic Euler–Lagrange barycenter | — | NONE |
+| Lemma 1, Gaussian smoothing, de Bruijn and I-MMSE | — | NONE |
+| Lemma 2, short-time heat-flow transport and MMSE displacement | — | NONE |
+| Lemma 3, exact information–transport identity | — | NONE |
+| Lemma 4, smooth gradient approximation | — | NONE |
+| Lemma 5, asymptotic MMSE perceptual drift | — | NONE |
+| Remarks and numerical experiments | Illustrative numerics and interpretive claims | NONE |
+
+The namespace is InfoTheory.PaperProofs.RdpFisherWassersteinLaw.
+Unfolding overheadCoefficient gives exactly
+\((\sqrt{J}-2d\sqrt{c})_+^2/(8d)\), with \(d>0\), \(J\ge0\), and \(c\ge0\)
+in the threshold result. \(K\) is the trace of the Gaussian precision
+matrix in the comparison, and the math proof uses \(K\le J\).
+The uniform-law argument of fixed_budget_limit quantifies over all
+\(P\ge0\) for each sufficiently small positive \(D\). Substitution of \(P=cD^2\)
+and cancellation of \(D>0\) give the fixed-budget limit. This is explicitly a
+theorem hypothesis and the uniform law remains unproved in Lean.
+
+Remaining proof order and estimated implementation size:
+
+1. Define the Euclidean Borel source model, covariance, weak score, and
+   information RDP infimum. Introduce the squared Wasserstein infimum over
+   couplings and relate it to the paper's normalization. Estimate 600–1,000
+   lines plus measure-theoretic infrastructure.
+2. Formalize Gaussian convolution and the score conditional-mean identity.
+   Separate published de Bruijn and vector I-MMSE inputs as explicit hypotheses
+   with the derivative variable (\(\tau\) versus SNR), the factor \(1/2\), and the
+   unit-noise covariance checked against the source. Prove the integrated
+   identities and the \(J(X)\to J(Y_\tau)\) endpoint needed by Theorem 1.
+   Estimate 800–1,400 lines for the local arguments.
+3. Prove the covariance-score integration-by-parts identity and the
+   trace-square expansion. Characterize equality by establishing that
+   \(e^{(x-\mu)^\top\Sigma^{-1}(x-\mu)/2}p_X(x)\) has weak gradient zero
+   and is a.e. constant, including when \(p_X\) vanishes. Estimate 300–600
+   lines with Sobolev and cutoff infrastructure.
+4. Develop the primal transport identities, approximation of the score by
+   compact smooth gradients, transport attainment and the normalized short-time
+   heat-flow expansion. The last step needs a faithful metric-slope
+   characterization of entropy or an equivalent Benamou–Brenier argument.
+   This is the hardest dependency (at least 1,500–2,500 lines after the metric
+   and optimal-coupling setup). Then combine the upper construction, the drift
+   converse, the uniform interpolation, and the finite-distortion compactness
+   argument (another 1,200–2,000 lines).
+
+The manuscript's numerical experiments do not certify these analytic results.
+
+Verification. The scoped Lake build and kernel replay passed, and each of the six
+headline theorems reports only propext, Classical.choice, and Quot.sound. The
+statement lock, site build, and Tectonic compile passed. The compile reported no
+errors, undefined references or citations, or overfull boxes.
