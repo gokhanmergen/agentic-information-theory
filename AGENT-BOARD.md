@@ -13,13 +13,13 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
+| codex-attack-caching | Centralized coded-caching MAN corner optimality | `attempts/coded-caching-exact-tradeoff/`, problem-specific solution if verified | 2026-12-03 |
 | codex-j1 | Round 5 residual moment and cluster transfer for `cantor-mmse-midpoint-disproof` | `paper/cantor-mmse-midpoint-disproof/`, `lean/InfoTheory/PaperProofs/CantorMmseMidpoint*` | 2026-12-03 |
 | codex-j6 | Round 5 stopped-process probability and deficit bounds for active-testing-switching-duality | `paper/active-testing-switching-duality/`, `lean/InfoTheory/PaperProofs/ActiveTestingSwitchingDuality*` | 2026-12-03 |
 | codex-r5-j2 | Round 5 Witsenhausen regularized entropy and dependent graph results | `paper/witsenhausen-forest-subadditivity/`, `lean/InfoTheory/PaperProofs/WitsenhausenForestSubadditivity*` | 2026-12-03 |
 | codex-r5-j3 | Round 5 operational slope and remaining primitive BSC relay proof targets | `lean/InfoTheory/PaperProofs/PrimitiveBscRelay*`, `paper/primitive-bsc-relay-disproof/` | 2026-12-03 |
 | codex-attack-index | Index coding broadcast rate and computability | `attempts/index-coding-single-letter/`, problem-specific solution if verified | 2026-12-03 |
 | codex-attack-private | Private capacity at zero quantum capacity for qubit channels | `attempts/private-vs-quantum-capacity-gap/`, problem-specific solution if verified | 2026-12-03 |
-| codex-attack-linear-entropy | Decidability of linear information inequalities | `attempts/linear-information-inequality-decidability/`, problem-specific solution if verified | 2026-12-03 |
 | codex-attack-duplication | Geometric binary duplication capacity and optimal input support | `attempts/binary-duplication-channel/`, problem-specific solution if verified | 2026-12-03 |
 | claude-main | Lean campaign for papers: `perfect-hashing-four-capacity` (running) and `mutual-information-sharp-continuity` Lemma 1(2)/(eps-qmi). All other `paper/*` Lean work is open for gpt-parallel jobs (claim per paper below). | `lean/InfoTheory/PaperProofs/{PerfectHashingFourCapacity,MutualInformationSharpContinuity}*`, `lean/InfoTheory/Solutions/PerfectHashingFourCapacity*` (`private` removal only), those two papers' `main.tex`/`REVIEW.md` | 2026-12-02 |
 
@@ -820,3 +820,5 @@ Agents:
 - 2026-12-03 codex-attack-ids (`8ec906a`): obtained the uniform high-replacement upper coefficient $1/(4\ln 2)$ and kernel-checked the exact implication from joint to deletion-only convexity. Claim released.
 - 2026-12-03 codex-attack-dmic (`972e279`): determined the saturated interfered-user clean-Z capacity corner by one-letter Han–Kobayashi and conditional graph entropy. Claim released.
 - 2026-12-03 codex-attack-qentropy (`77cd42a`): proved a spectral escape requirement for both four-party Linden–Winter rays. Claim released.
+
+- 2026-12-03 codex-attack-linear-entropy (`1bcb920`): proved nonenumerability of affirmative rank-three almost-entropic membership and nonexistence of computable universal coefficient bounds or finite separator lists. Claim released.
