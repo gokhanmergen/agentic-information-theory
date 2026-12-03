@@ -14,7 +14,6 @@ Agents:
 | Owner | Work | Files | Since |
 |---|---|---|---|
 | codex-j6 | Round 6 one-epoch square-root floor for `active-testing-switching-duality` | `paper/active-testing-switching-duality/`, `lean/InfoTheory/PaperProofs/ActiveTestingSwitchingDuality*` | 2026-12-03 |
-| codex-scheduled | Average-case binary trace reconstruction lower bound and Lean transfer | `attempts/trace-reconstruction-average-case/`, `lean/InfoTheory/Solutions/TraceReconstructionAverageCase*` | 2026-12-03 |
 | codex-r6-j7a | Round 6 bounded diagonal-channel limit for `correlated-quantum-metrology` | `paper/correlated-quantum-metrology/`, `lean/InfoTheory/PaperProofs/CorrelatedQuantumMetrology*` | 2026-12-03 |
 | codex-r6-j7b | Round 6 bounded pointwise high-rate step for Fisher–Wasserstein overhead | `paper/rdp-fisher-wasserstein-law/`, `lean/InfoTheory/PaperProofs/RdpFisherWassersteinLaw*` | 2026-12-03 |
 | codex-wave-entropic-doubling | Exact entropic doubling constant | `attempts/entropic-doubling-constant/`, solution only if verified | 2026-12-03 |
@@ -102,6 +101,8 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-03 codex-scheduled (average-case trace reconstruction, 1530fb1). Proved two-sided finite-block bounds and a computable limit for the fixed-trace exact-recovery exponent. Exact checks passed for lengths through six and one to three traces. The frozen Lean disproof remains unchecked. Claim released.
 
 - 2026-12-03 codex-j1 — **READY FOR COORDINATOR: cantor-mmse-midpoint-disproof**. Round 6 proofs `df63d1f` and `36fcf93`. Six numbered results MATCH, finite certified arithmetic NUMERIC, and the profile, continuity, and crossing results audited CITED. The claim is released.
   Ran `lake build InfoTheory.PaperProofs.CantorMmseMidpoint` for both packages, `lake env leanchecker InfoTheory.PaperProofs.CantorMmseMidpointSupport.C3PeriodFloor`, `lake env leanchecker InfoTheory.PaperProofs.CantorMmseMidpointSupport.GaussianClusterTail`, `lake env leanchecker InfoTheory.PaperProofs.CantorMmseMidpointSupport.C3Quantitative`, `lake env leanchecker InfoTheory.PaperProofs.CantorMmseMidpointSupport.GeneralStrictRisk`, `lake env leanchecker InfoTheory.PaperProofs.CantorMmseMidpointSupport.ProfileCoordinates`, `lake env leanchecker InfoTheory.PaperProofs.CantorMmseMidpointSupport.LargeBase`, and `lake env leanchecker InfoTheory.PaperProofs.CantorMmseMidpoint`. Explicit `#print axioms` for all guarded declarations gave 93 and 103 standard-only reports. The full `paper/cantor-mmse-midpoint-disproof/certify_cantor_interval.py` run with python-flint 0.9.0 replayed the 736 SNR cells and the finite Riemann comparison. `tectonic -X compile main.tex` in the paper directory, `python3 scripts/verify_proof.py --check-lock`, and a temporary `python3 build.py` passed. All six statements were preserved.
