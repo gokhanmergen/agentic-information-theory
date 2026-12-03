@@ -11,31 +11,31 @@ namespace InfoTheory.HypercontractivityRibbonDiscreteSupport
 noncomputable def oneOutlierMoment (w r k t : ℝ) : ℝ :=
   ((1 + k * t) ^ r + w * (1 + (-k / w) * t) ^ r) / (1 + w)
 
-private noncomputable def oneOutlierMomentDeriv (w r k t : ℝ) : ℝ :=
+noncomputable def oneOutlierMomentDeriv (w r k t : ℝ) : ℝ :=
   (k * r * (1 + k * t) ^ (r - 1) +
     w * ((-k / w) * r * (1 + (-k / w) * t) ^ (r - 1))) / (1 + w)
 
-private theorem affineDeriv (k t : ℝ) :
+theorem affineDeriv (k t : ℝ) :
     HasDerivAt (fun s : ℝ => 1 + k * s) k t := by
   simpa using ((hasDerivAt_id t).const_mul k).const_add 1
 
-private theorem hasDerivAt_oneOutlierMoment {w r k t : ℝ} (hr : 1 ≤ r) :
+theorem hasDerivAt_oneOutlierMoment {w r k t : ℝ} (hr : 1 ≤ r) :
     HasDerivAt (oneOutlierMoment w r k) (oneOutlierMomentDeriv w r k t) t := by
   have h := (affineDeriv k t).rpow_const (p := r) (Or.inr hr)
   have h' := (affineDeriv (-k / w) t).rpow_const (p := r) (Or.inr hr)
   exact (h.add (h'.const_mul w)).div_const (1 + w)
 
-private theorem oneOutlierMoment_zero {w r k : ℝ} (hw : 0 < w) :
+theorem oneOutlierMoment_zero {w r k : ℝ} (hw : 0 < w) :
     oneOutlierMoment w r k 0 = 1 := by
   simp [oneOutlierMoment, (by linarith : 1 + w ≠ 0)]
 
-private theorem oneOutlierMomentDeriv_zero {w r k : ℝ} (hw : 0 < w) :
+theorem oneOutlierMomentDeriv_zero {w r k : ℝ} (hw : 0 < w) :
     oneOutlierMomentDeriv w r k 0 = 0 := by
   simp only [oneOutlierMomentDeriv, mul_zero, add_zero, Real.one_rpow, mul_one]
   field_simp [hw.ne']
   ring
 
-private theorem hasDerivAt_oneOutlierMomentDeriv_zero {w r k : ℝ} (hw : 0 < w) :
+theorem hasDerivAt_oneOutlierMomentDeriv_zero {w r k : ℝ} (hw : 0 < w) :
     HasDerivAt (oneOutlierMomentDeriv w r k) (k ^ 2 * r * (r - 1) / w) 0 := by
   have h := (affineDeriv k 0).rpow_const (p := r - 1) (Or.inl (by simp))
   have h' := (affineDeriv (-k / w) 0).rpow_const (p := r - 1) (Or.inl (by simp))
@@ -47,7 +47,7 @@ private theorem hasDerivAt_oneOutlierMomentDeriv_zero {w r k : ℝ} (hw : 0 < w)
   field_simp
   ring
 
-private theorem secondDeriv_nonneg_of_localMin {f g : ℝ → ℝ} {d : ℝ}
+theorem secondDeriv_nonneg_of_localMin {f g : ℝ → ℝ} {d : ℝ}
     (hf : ∀ t, HasDerivAt f (g t) t) (hg : HasDerivAt g d 0) (hg0 : g 0 = 0)
     (hmin : ∀ᶠ t in 𝓝 (0 : ℝ), f 0 ≤ f t) :
     0 ≤ d := by

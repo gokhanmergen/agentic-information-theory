@@ -6,7 +6,7 @@ namespace InfoTheory.HypercontractivityRibbonDiscreteSupport
 
 variable {m : ℕ} [Nonempty (Fin m)]
 
-private theorem uniformNorm_scale {r c : ℝ} (hr : 0 < r) (hc : 0 ≤ c)
+theorem uniformNorm_scale {r c : ℝ} (hr : 0 < r) (hc : 0 ≤ c)
     (f : Fin m → ℝ) (hf : ∀ i, 0 ≤ f i) :
     uniformNorm r (fun i => c * f i) = c * uniformNorm r f := by
   simp only [uniformNorm]

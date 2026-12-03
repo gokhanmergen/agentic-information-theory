@@ -52,18 +52,18 @@ noncomputable section
 
 /-! ### Section 1: Elementary Real-Analysis, Power, Hölder, and Jensen Helpers -/
 
-private lemma log_two_pos : (0 : ℝ) < Real.log 2 :=
+lemma log_two_pos : (0 : ℝ) < Real.log 2 :=
   Real.log_pos (by norm_num)
 
 /-- Hölder conjugate `r' = r / (r - 1)` for `r > 1`. -/
-private def conjExp (r : ℝ) : ℝ := r / (r - 1)
+def conjExp (r : ℝ) : ℝ := r / (r - 1)
 
-private lemma conjExp_gt_one {r : ℝ} (hr : 1 < r) : 1 < conjExp r := by
+lemma conjExp_gt_one {r : ℝ} (hr : 1 < r) : 1 < conjExp r := by
   unfold conjExp
   rw [one_lt_div (by linarith)]
   linarith
 
-private lemma conjExp_inv_add {r : ℝ} (hr : 1 < r) :
+lemma conjExp_inv_add {r : ℝ} (hr : 1 < r) :
     1 / r + 1 / conjExp r = 1 := by
   unfold conjExp
   have hr0 : r ≠ 0 := by linarith
@@ -71,13 +71,13 @@ private lemma conjExp_inv_add {r : ℝ} (hr : 1 < r) :
   field_simp [hr0, hr1]
   ring
 
-private lemma conjExp_sub_one_mul {r : ℝ} (hr : 1 < r) :
+lemma conjExp_sub_one_mul {r : ℝ} (hr : 1 < r) :
     (r - 1) * conjExp r = r := by
   unfold conjExp
   have hr1 : r - 1 ≠ 0 := by linarith
   field_simp [hr1]
 
-private lemma conjExp_conjExp {r : ℝ} (hr : 1 < r) :
+lemma conjExp_conjExp {r : ℝ} (hr : 1 < r) :
     conjExp (conjExp r) = r := by
   unfold conjExp
   have hr1 : r - 1 ≠ 0 := by linarith
@@ -86,7 +86,7 @@ private lemma conjExp_conjExp {r : ℝ} (hr : 1 < r) :
   rw [hden]
   field_simp [hr1]
 
-private lemma conjExp_le_conjExp {p q : ℝ} (hp : 1 < p) (hpq : p ≤ q) :
+lemma conjExp_le_conjExp {p q : ℝ} (hp : 1 < p) (hpq : p ≤ q) :
     conjExp q ≤ conjExp p := by
   unfold conjExp
   have hp1 : 0 < p - 1 := by linarith
@@ -94,7 +94,7 @@ private lemma conjExp_le_conjExp {p q : ℝ} (hp : 1 < p) (hpq : p ≤ q) :
   rw [div_le_div_iff₀ hq1 hp1]
   nlinarith
 
-private lemma conjExp_lt_conjExp {p q : ℝ} (hp : 1 < p) (hpq : p < q) :
+lemma conjExp_lt_conjExp {p q : ℝ} (hp : 1 < p) (hpq : p < q) :
     conjExp q < conjExp p := by
   unfold conjExp
   have hp1 : 0 < p - 1 := by linarith
@@ -104,7 +104,7 @@ private lemma conjExp_lt_conjExp {p q : ℝ} (hp : 1 < p) (hpq : p < q) :
 
 /-- Tangent-line lower bound for convex power `s ↦ s ^ α` (`α ≥ 1`) at `c > 0`:
     `c ^ α + α * c ^ (α - 1) * (s - c) ≤ s ^ α` for all `s ≥ 0`. -/
-private lemma rpow_tangent_le {α c s : ℝ} (hα : 1 ≤ α) (hc : 0 < c) (hs : 0 ≤ s) :
+lemma rpow_tangent_le {α c s : ℝ} (hα : 1 ≤ α) (hc : 0 < c) (hs : 0 ≤ s) :
     c ^ α + α * c ^ (α - 1) * (s - c) ≤ s ^ α := by
   rcases eq_or_lt_of_le hα with rfl | hα1
   · simp [Real.rpow_one, Real.rpow_zero]
@@ -140,34 +140,34 @@ private lemma rpow_tangent_le {α c s : ℝ} (hα : 1 ≤ α) (hc : 0 < c) (hs :
     linarith
 
 /-- Uniform average of a function on `Fin m`. -/
-private def avg {m : ℕ} (f : Fin m → ℝ) : ℝ :=
+def avg {m : ℕ} (f : Fin m → ℝ) : ℝ :=
   (1 / (m : ℝ)) * ∑ i : Fin m, f i
 
 /-- Uniform `r`-th power mean `(1/m) ∑ (f i)^r`. -/
-private def meanPow {m : ℕ} (r : ℝ) (f : Fin m → ℝ) : ℝ :=
+def meanPow {m : ℕ} (r : ℝ) (f : Fin m → ℝ) : ℝ :=
   (1 / (m : ℝ)) * ∑ i : Fin m, (f i) ^ r
 
 /-- Uniform `L^r` norm `((1/m) ∑ (f i)^r)^(1/r)` for nonnegative functions. -/
-private def normR {m : ℕ} (r : ℝ) (f : Fin m → ℝ) : ℝ :=
+def normR {m : ℕ} (r : ℝ) (f : Fin m → ℝ) : ℝ :=
   (meanPow r f) ^ (1 / r)
 
-private lemma avg_nonneg {m : ℕ} {f : Fin m → ℝ} (hf : ∀ i, 0 ≤ f i) : 0 ≤ avg f :=
+lemma avg_nonneg {m : ℕ} {f : Fin m → ℝ} (hf : ∀ i, 0 ≤ f i) : 0 ≤ avg f :=
   mul_nonneg (by positivity) (Finset.sum_nonneg fun i _ => hf i)
 
-private lemma meanPow_nonneg {m : ℕ} {r : ℝ} {f : Fin m → ℝ} (hf : ∀ i, 0 ≤ f i) :
+lemma meanPow_nonneg {m : ℕ} {r : ℝ} {f : Fin m → ℝ} (hf : ∀ i, 0 ≤ f i) :
     0 ≤ meanPow r f :=
   mul_nonneg (by positivity) (Finset.sum_nonneg fun i _ => Real.rpow_nonneg (hf i) r)
 
-private lemma normR_nonneg {m : ℕ} {r : ℝ} {f : Fin m → ℝ} (hf : ∀ i, 0 ≤ f i) :
+lemma normR_nonneg {m : ℕ} {r : ℝ} {f : Fin m → ℝ} (hf : ∀ i, 0 ≤ f i) :
     0 ≤ normR r f :=
   Real.rpow_nonneg (meanPow_nonneg hf) _
 
-private lemma normR_rpow {m : ℕ} {r : ℝ} (hr : 0 < r) {f : Fin m → ℝ} (hf : ∀ i, 0 ≤ f i) :
+lemma normR_rpow {m : ℕ} {r : ℝ} (hr : 0 < r) {f : Fin m → ℝ} (hf : ∀ i, 0 ≤ f i) :
     (normR r f) ^ r = meanPow r f := by
   unfold normR
   rw [← Real.rpow_mul (meanPow_nonneg hf), one_div_mul_cancel (ne_of_gt hr), Real.rpow_one]
 
-private lemma normR_eq_zero_iff {m : ℕ} (hm : 0 < m) {r : ℝ} (hr : 0 < r)
+lemma normR_eq_zero_iff {m : ℕ} (hm : 0 < m) {r : ℝ} (hr : 0 < r)
     {f : Fin m → ℝ} (hf : ∀ i, 0 ≤ f i) :
     normR r f = 0 ↔ ∀ i, f i = 0 := by
   have hm0 : (0 : ℝ) < (m : ℝ) := Nat.cast_pos.mpr hm
@@ -192,25 +192,25 @@ private lemma normR_eq_zero_iff {m : ℕ} (hm : 0 < m) {r : ℝ} (hr : 0 < r)
     simp only [h, Real.zero_rpow (ne_of_gt hr), Finset.sum_const_zero, mul_zero,
       Real.zero_rpow (ne_of_gt (one_div_pos.mpr hr))]
 
-private lemma avg_const {m : ℕ} (hm : 0 < m) (c : ℝ) : avg (fun _ : Fin m => c) = c := by
+lemma avg_const {m : ℕ} (hm : 0 < m) (c : ℝ) : avg (fun _ : Fin m => c) = c := by
   have hm0 : (m : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.ne_of_gt hm)
   unfold avg
   rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
   field_simp [hm0]
 
-private lemma meanPow_const {m : ℕ} (hm : 0 < m) (r c : ℝ) :
+lemma meanPow_const {m : ℕ} (hm : 0 < m) (r c : ℝ) :
     meanPow r (fun _ : Fin m => c) = c ^ r := by
   have hm0 : (m : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.ne_of_gt hm)
   unfold meanPow
   rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
   field_simp [hm0]
 
-private lemma normR_const {m : ℕ} (hm : 0 < m) {r : ℝ} (hr : 0 < r) {c : ℝ} (hc : 0 ≤ c) :
+lemma normR_const {m : ℕ} (hm : 0 < m) {r : ℝ} (hr : 0 < r) {c : ℝ} (hc : 0 ≤ c) :
     normR r (fun _ : Fin m => c) = c := by
   unfold normR
   rw [meanPow_const hm, ← Real.rpow_mul hc, mul_one_div_cancel (ne_of_gt hr), Real.rpow_one]
 
-private lemma normR_smul {m : ℕ} {r : ℝ} (hr : 0 < r) {c : ℝ} (hc : 0 ≤ c)
+lemma normR_smul {m : ℕ} {r : ℝ} (hr : 0 < r) {c : ℝ} (hc : 0 ≤ c)
     {f : Fin m → ℝ} (hf : ∀ i, 0 ≤ f i) :
     normR r (fun i => c * f i) = c * normR r f := by
   have hmp : meanPow r (fun i => c * f i) = c ^ r * meanPow r f := by
@@ -224,7 +224,7 @@ private lemma normR_smul {m : ℕ} {r : ℝ} (hr : 0 < r) {c : ℝ} (hc : 0 ≤ 
     ← Real.rpow_mul hc, mul_one_div_cancel (ne_of_gt hr), Real.rpow_one]
 
 /-- Jensen's inequality for `x ↦ x ^ r` (`r ≥ 1`) on uniform averages over `Fin m`. -/
-private lemma avg_rpow_le_meanPow {m : ℕ} (hm : 0 < m) {r : ℝ} (hr : 1 ≤ r)
+lemma avg_rpow_le_meanPow {m : ℕ} (hm : 0 < m) {r : ℝ} (hr : 1 ≤ r)
     {f : Fin m → ℝ} (hf : ∀ i, 0 ≤ f i) :
     (avg f) ^ r ≤ meanPow r f := by
   have hm0 : (0 : ℝ) < (m : ℝ) := Nat.cast_pos.mpr hm
@@ -237,7 +237,7 @@ private lemma avg_rpow_le_meanPow {m : ℕ} (hm : 0 < m) {r : ℝ} (hr : 1 ≤ r
   have hj := hconv.map_sum_le hw0 hw1 hmem
   simpa only [avg, meanPow, smul_eq_mul, Finset.mul_sum] using hj
 
-private lemma avg_le_normR {m : ℕ} (hm : 0 < m) {r : ℝ} (hr : 1 ≤ r)
+lemma avg_le_normR {m : ℕ} (hm : 0 < m) {r : ℝ} (hr : 1 ≤ r)
     {f : Fin m → ℝ} (hf : ∀ i, 0 ≤ f i) :
     avg f ≤ normR r f := by
   have hrpos : 0 < r := by linarith
@@ -247,7 +247,7 @@ private lemma avg_le_normR {m : ℕ} (hm : 0 < m) {r : ℝ} (hr : 1 ≤ r)
   exact h
 
 /-- Monotonicity of uniform `L^r` norms: `‖f‖_{r₁} ≤ ‖f‖_{r₂}` for `0 < r₁ ≤ r₂`. -/
-private lemma normR_mono {m : ℕ} (hm : 0 < m) {r₁ r₂ : ℝ} (hr₁ : 0 < r₁) (hle : r₁ ≤ r₂)
+lemma normR_mono {m : ℕ} (hm : 0 < m) {r₁ r₂ : ℝ} (hr₁ : 0 < r₁) (hle : r₁ ≤ r₂)
     {f : Fin m → ℝ} (hf : ∀ i, 0 ≤ f i) :
     normR r₁ f ≤ normR r₂ f := by
   have hr₂ : 0 < r₂ := lt_of_lt_of_le hr₁ hle
@@ -270,7 +270,7 @@ private lemma normR_mono {m : ℕ} (hm : 0 < m) {r₁ r₂ : ℝ} (hr₁ : 0 < r
   exact hpow
 
 /-- Discrete Hölder's inequality for uniform averages on `Fin m`. -/
-private lemma holder_avg {m : ℕ} (hm : 0 < m) {r : ℝ} (hr : 1 < r)
+lemma holder_avg {m : ℕ} (hm : 0 < m) {r : ℝ} (hr : 1 < r)
     {f g : Fin m → ℝ} (hf : ∀ i, 0 ≤ f i) (hg : ∀ i, 0 ≤ g i) :
     avg (fun i => f i * g i) ≤ normR r f * normR (conjExp r) g := by
   have hr' : 1 < conjExp r := conjExp_gt_one hr
@@ -336,10 +336,10 @@ private lemma holder_avg {m : ℕ} (hm : 0 < m) {r : ℝ} (hr : 1 < r)
 /-! ### Section 2: QSC Markov Operator `Tlam` and Proposition 1 -/
 
 /-- Self-adjoint QSC Markov operator `(T_λ f)(y) = λ f(y) + (1 - λ) f̄`. -/
-private def Tlam {m : ℕ} (lam : ℝ) (f : Fin m → ℝ) (y : Fin m) : ℝ :=
+def Tlam {m : ℕ} (lam : ℝ) (f : Fin m → ℝ) (y : Fin m) : ℝ :=
   lam * f y + (1 - lam) * avg f
 
-private lemma qsc_trans_eq_lam {m : ℕ} (hm : 2 ≤ m) (α : ℝ) (h0 : 0 ≤ α) (h1 : α ≤ 1)
+lemma qsc_trans_eq_lam {m : ℕ} (hm : 2 ≤ m) (α : ℝ) (h0 : 0 ≤ α) (h1 : α ≤ 1)
     (x y : Fin m) :
     let lam := 1 - (m : ℝ) / ((m : ℝ) - 1) * α
     (qarySC m hm α h0 h1).trans x y = (if y = x then lam else 0) + (1 - lam) / (m : ℝ) := by
@@ -353,7 +353,7 @@ private lemma qsc_trans_eq_lam {m : ℕ} (hm : 2 ≤ m) (α : ℝ) (h0 : 0 ≤ �
   · dsimp only [lam]; field_simp [hm0, hm1]; ring
   · dsimp only [lam]; field_simp [hm0, hm1]; ring
 
-private lemma Tlam_eq_sum_trans {m : ℕ} (hm : 2 ≤ m) (α : ℝ) (h0 : 0 ≤ α) (h1 : α ≤ 1)
+lemma Tlam_eq_sum_trans {m : ℕ} (hm : 2 ≤ m) (α : ℝ) (h0 : 0 ≤ α) (h1 : α ≤ 1)
     (f : Fin m → ℝ) (y : Fin m) :
     let lam := 1 - (m : ℝ) / ((m : ℝ) - 1) * α
     Tlam lam f y = ∑ x : Fin m, (qarySC m hm α h0 h1).trans x y * f x := by
@@ -371,7 +371,7 @@ private lemma Tlam_eq_sum_trans {m : ℕ} (hm : 2 ≤ m) (α : ℝ) (h0 : 0 ≤ 
     unfold avg; ring
   rw [h1s, h2s]; rfl
 
-private lemma Tlam_nonneg {m : ℕ} (hm : 2 ≤ m) {lam : ℝ}
+lemma Tlam_nonneg {m : ℕ} (hm : 2 ≤ m) {lam : ℝ}
     (hlo : -(1 / ((m : ℝ) - 1)) ≤ lam) (hhi : lam ≤ 1)
     {f : Fin m → ℝ} (hf : ∀ i, 0 ≤ f i) (y : Fin m) :
     0 ≤ Tlam lam f y := by
@@ -398,7 +398,7 @@ private lemma Tlam_nonneg {m : ℕ} (hm : 2 ≤ m) {lam : ℝ}
   rw [hrew]
   exact add_nonneg (mul_nonneg hcoeff (hf y)) (mul_nonneg h1m hrest)
 
-private lemma Tlam_avg {m : ℕ} (hm : 0 < m) (lam : ℝ) (f : Fin m → ℝ) :
+lemma Tlam_avg {m : ℕ} (hm : 0 < m) (lam : ℝ) (f : Fin m → ℝ) :
     avg (Tlam lam f) = avg f := by
   have hm0 : (m : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.ne_of_gt hm)
   unfold avg Tlam
@@ -409,7 +409,7 @@ private lemma Tlam_avg {m : ℕ} (hm : 0 < m) (lam : ℝ) (f : Fin m → ℝ) :
   field_simp [hm0]
   ring
 
-private lemma Tlam_self_adjoint {m : ℕ} (lam : ℝ) (f g : Fin m → ℝ) :
+lemma Tlam_self_adjoint {m : ℕ} (lam : ℝ) (f g : Fin m → ℝ) :
     avg (fun y => Tlam lam f y * g y) = avg (fun x => f x * Tlam lam g x) := by
   unfold avg Tlam
   have hlhs : ∑ y : Fin m, (lam * f y + (1 - lam) * avg f) * g y =
@@ -430,7 +430,7 @@ private lemma Tlam_self_adjoint {m : ℕ} (lam : ℝ) (f g : Fin m → ℝ) :
   dsimp only
   rw [hlhs, hrhs]
 
-private lemma Tlam_twoValued {m : ℕ} (lam : ℝ) {f : Fin m → ℝ} (hf : IsTwoValued f) :
+lemma Tlam_twoValued {m : ℕ} (lam : ℝ) {f : Fin m → ℝ} (hf : IsTwoValued f) :
     IsTwoValued (Tlam lam f) := by
   obtain ⟨a, b, hab⟩ := hf
   refine ⟨lam * a + (1 - lam) * avg f, lam * b + (1 - lam) * avg f, fun x => ?_⟩
@@ -438,7 +438,7 @@ private lemma Tlam_twoValued {m : ℕ} (lam : ℝ) {f : Fin m → ℝ} (hf : IsT
   · left; simp [Tlam, h]
   · right; simp [Tlam, h]
 
-private lemma rpow_twoValued {α : Type*} (r : ℝ) {f : α → ℝ} (hf : IsTwoValued f) :
+lemma rpow_twoValued {α : Type*} (r : ℝ) {f : α → ℝ} (hf : IsTwoValued f) :
     IsTwoValued (fun x => (f x) ^ r) := by
   obtain ⟨a, b, hab⟩ := hf
   refine ⟨a ^ r, b ^ r, fun x => ?_⟩
@@ -446,7 +446,7 @@ private lemma rpow_twoValued {α : Type*} (r : ℝ) {f : α → ℝ} (hf : IsTwo
   · left; simp [h]
   · right; simp [h]
 
-private lemma qsc_joint_marginals {m : ℕ} (hm : 2 ≤ m) (α : ℝ) (h0 : 0 ≤ α) (h1 : α ≤ 1) :
+lemma qsc_joint_marginals {m : ℕ} (hm : 2 ≤ m) (α : ℝ) (h0 : 0 ≤ α) (h1 : α ≤ 1) :
     haveI : Nonempty (Fin m) := ⟨⟨0, by omega⟩⟩
     let P := (qarySC m hm α h0 h1).joint ProbDist.uniform
     (∀ x, P.fst.pmf x = 1 / (m : ℝ)) ∧ (∀ y, P.snd.pmf y = 1 / (m : ℝ)) := by
@@ -463,7 +463,7 @@ private lemma qsc_joint_marginals {m : ℕ} (hm : 2 ≤ m) (α : ℝ) (h0 : 0 �
       intro x; simp only [qarySC]; by_cases h : y = x <;> simp [h, eq_comm]
     simp_rw [hsymm, (qarySC m hm α h0 h1).sum_one, mul_one]
 
-private lemma qsc_joint_bilinear {m : ℕ} (hm : 2 ≤ m) (α : ℝ) (h0 : 0 ≤ α) (h1 : α ≤ 1)
+lemma qsc_joint_bilinear {m : ℕ} (hm : 2 ≤ m) (α : ℝ) (h0 : 0 ≤ α) (h1 : α ≤ 1)
     (f g : Fin m → ℝ) :
     haveI : Nonempty (Fin m) := ⟨⟨0, by omega⟩⟩
     let P := (qarySC m hm α h0 h1).joint ProbDist.uniform
@@ -482,7 +482,7 @@ private lemma qsc_joint_bilinear {m : ℕ} (hm : 2 ≤ m) (α : ℝ) (h0 : 0 ≤
 
 /-- Proposition 1(a), primal direction:
     `passesTwoValuedHCTest P p q` implies `‖T_λ f‖_q ≤ ‖f‖_p` for all two-valued `f ≥ 0`. -/
-private lemma twoValued_primal_of_test {m : ℕ} (hm : 2 ≤ m) (α : ℝ) (h0 : 0 ≤ α) (h1 : α ≤ 1)
+lemma twoValued_primal_of_test {m : ℕ} (hm : 2 ≤ m) (α : ℝ) (h0 : 0 ≤ α) (h1 : α ≤ 1)
     {p q : ℝ} (hp : 1 < p) (hpq : p ≤ q) :
     haveI : Nonempty (Fin m) := ⟨⟨0, by omega⟩⟩
     let P := (qarySC m hm α h0 h1).joint ProbDist.uniform
@@ -562,7 +562,7 @@ private lemma twoValued_primal_of_test {m : ℕ} (hm : 2 ≤ m) (α : ℝ) (h0 :
 
 /-- Proposition 1(a), dual direction:
     `passesTwoValuedHCTest P p q` implies `‖T_λ g‖_{p'} ≤ ‖g‖_{q'}` for all two-valued `g ≥ 0`. -/
-private lemma twoValued_dual_of_test {m : ℕ} (hm : 2 ≤ m) (α : ℝ) (h0 : 0 ≤ α) (h1 : α ≤ 1)
+lemma twoValued_dual_of_test {m : ℕ} (hm : 2 ≤ m) (α : ℝ) (h0 : 0 ≤ α) (h1 : α ≤ 1)
     {p q : ℝ} (hp : 1 < p) (hpq : p ≤ q) :
     haveI : Nonempty (Fin m) := ⟨⟨0, by omega⟩⟩
     let P := (qarySC m hm α h0 h1).joint ProbDist.uniform
@@ -644,7 +644,7 @@ private lemma twoValued_dual_of_test {m : ℕ} (hm : 2 ≤ m) (α : ℝ) (h0 : 0
     exact le_of_mul_le_mul_left hspec (Real.rpow_pos_of_pos hposn _)
 
 /-- Full Hölder duality for `Tlam`: dual operator norm `≤ 1` implies primal operator norm `≤ 1`. -/
-private lemma primal_of_dual {m : ℕ} (hm : 2 ≤ m) {lam : ℝ}
+lemma primal_of_dual {m : ℕ} (hm : 2 ≤ m) {lam : ℝ}
     (hlo : -(1 / ((m : ℝ) - 1)) ≤ lam) (hhi : lam ≤ 1)
     {p q : ℝ} (hp : 1 < p) (hpq : p ≤ q)
     (hdual : ∀ g : Fin m → ℝ, (∀ i, 0 ≤ g i) →
@@ -699,7 +699,7 @@ private lemma primal_of_dual {m : ℕ} (hm : 2 ≤ m) {lam : ℝ}
 
 /-- Proposition 1(b): Full operator bound `‖T_λ f‖_q ≤ ‖f‖_p` for all `f ≥ 0` implies
     Nair's KL hypercontractivity ribbon inequality `inFullHypercontractivityRibbon P p q`. -/
-private lemma ribbon_of_opnorm_le_one {m : ℕ} (hm : 2 ≤ m) (α : ℝ) (h0 : 0 ≤ α) (h1 : α ≤ 1)
+lemma ribbon_of_opnorm_le_one {m : ℕ} (hm : 2 ≤ m) (α : ℝ) (h0 : 0 ≤ α) (h1 : α ≤ 1)
     {p q : ℝ} (hp : 1 < p) (hpq : p ≤ q) :
     haveI : Nonempty (Fin m) := ⟨⟨0, by omega⟩⟩
     let P := (qarySC m hm α h0 h1).joint ProbDist.uniform
@@ -902,7 +902,7 @@ private lemma ribbon_of_opnorm_le_one {m : ℕ} (hm : 2 ≤ m) (α : ℝ) (h0 : 
 /-! ### Section 3: Boundary Cases (`p = q`, `λ = 0`, `λ = 1`) -/
 
 /-- Boundary case `p = q`: doubly stochastic Jensen gives `‖T_λ f‖_p ≤ ‖f‖_p`. -/
-private lemma opnorm_p_eq_q {m : ℕ} (hm : 2 ≤ m) (α : ℝ) (h0 : 0 ≤ α) (h1 : α ≤ 1)
+lemma opnorm_p_eq_q {m : ℕ} (hm : 2 ≤ m) (α : ℝ) (h0 : 0 ≤ α) (h1 : α ≤ 1)
     {p : ℝ} (hp : 1 < p) (f : Fin m → ℝ) (hf : ∀ i, 0 ≤ f i) :
     let lam := 1 - (m : ℝ) / ((m : ℝ) - 1) * α
     normR p (Tlam lam f) ≤ normR p f := by
@@ -938,7 +938,7 @@ private lemma opnorm_p_eq_q {m : ℕ} (hm : 2 ≤ m) (α : ℝ) (h0 : 0 ≤ α) 
     hmp (le_of_lt (one_div_pos.mpr hp0))
 
 /-- Boundary case `λ = 0`: `T_0 f` is constant equal to `avg f`, so `‖T_0 f‖_q ≤ ‖f‖_p`. -/
-private lemma opnorm_lam_zero {m : ℕ} (hm : 0 < m) {p q : ℝ} (hp : 1 < p) (hpq : p ≤ q)
+lemma opnorm_lam_zero {m : ℕ} (hm : 0 < m) {p q : ℝ} (hp : 1 < p) (hpq : p ≤ q)
     (f : Fin m → ℝ) (hf : ∀ i, 0 ≤ f i) :
     normR q (Tlam 0 f) ≤ normR p f := by
   have hq0 : 0 < q := by linarith
@@ -948,7 +948,7 @@ private lemma opnorm_lam_zero {m : ℕ} (hm : 0 < m) {p q : ℝ} (hp : 1 < p) (h
   exact avg_le_normR hm (le_of_lt hp) hf
 
 /-- Boundary case `λ = 1` with `p < q` contradicts the two-valued test on `e_0`. -/
-private lemma false_of_lam_one_lt {m : ℕ} (hm : 3 ≤ m) {p q : ℝ} (hp : 1 < p) (hpq : p < q)
+lemma false_of_lam_one_lt {m : ℕ} (hm : 3 ≤ m) {p q : ℝ} (hp : 1 < p) (hpq : p < q)
     (h2v : ∀ f : Fin m → ℝ, (∀ i, 0 ≤ f i) → IsTwoValued f → normR q (Tlam 1 f) ≤ normR p f) :
     False := by
   have hm0 : 0 < m := by omega
@@ -983,13 +983,13 @@ private lemma false_of_lam_one_lt {m : ℕ} (hm : 3 ≤ m) {p q : ℝ} (hp : 1 <
 /-! ### Section 4: Compact Simplex, Strict Positivity (Lemma 1), and Euler–Lagrange Equation -/
 
 /-- The normalized nonnegative simplex `S = {f ∈ ℝ_{\ge 0}^m : avg f = 1}`. -/
-private def simplex (m : ℕ) : Set (Fin m → ℝ) :=
+def simplex (m : ℕ) : Set (Fin m → ℝ) :=
   {f | (∀ i, 0 ≤ f i) ∧ avg f = 1}
 
-private lemma one_mem_simplex {m : ℕ} (hm : 0 < m) : (fun _ : Fin m => (1 : ℝ)) ∈ simplex m :=
+lemma one_mem_simplex {m : ℕ} (hm : 0 < m) : (fun _ : Fin m => (1 : ℝ)) ∈ simplex m :=
   ⟨fun _ => by norm_num, avg_const hm 1⟩
 
-private lemma continuous_avg {m : ℕ} : Continuous (avg (m := m)) := by
+lemma continuous_avg {m : ℕ} : Continuous (avg (m := m)) := by
   unfold avg
   have hsum : Continuous (fun f : Fin m → ℝ => ∑ i : Fin m, f i) := by
     refine Finset.induction_on (Finset.univ : Finset (Fin m)) (by simpa using continuous_const) ?_
@@ -998,7 +998,7 @@ private lemma continuous_avg {m : ℕ} : Continuous (avg (m := m)) := by
     exact (continuous_apply a).add hs
   exact continuous_const.mul hsum
 
-private lemma isCompact_simplex {m : ℕ} (hm : 0 < m) : IsCompact (simplex m) := by
+lemma isCompact_simplex {m : ℕ} (hm : 0 < m) : IsCompact (simplex m) := by
   have hm0 : (0 : ℝ) < (m : ℝ) := Nat.cast_pos.mpr hm
   have hbox : IsCompact (Set.pi Set.univ (fun _ : Fin m => Set.Icc (0 : ℝ) (m : ℝ))) :=
     isCompact_univ_pi fun _ => isCompact_Icc
@@ -1024,10 +1024,10 @@ private lemma isCompact_simplex {m : ℕ} (hm : 0 < m) : IsCompact (simplex m) :
   exact hbox.inter_right hclosed
 
 /-- Scale-invariant operator ratio `Φ(f) = ‖T_λ f‖_q / ‖f‖_p`. -/
-private def Phi {m : ℕ} (lam p q : ℝ) (f : Fin m → ℝ) : ℝ :=
+def Phi {m : ℕ} (lam p q : ℝ) (f : Fin m → ℝ) : ℝ :=
   normR q (Tlam lam f) / normR p f
 
-private lemma Phi_smul {m : ℕ} (hm : 2 ≤ m) {lam p q : ℝ}
+lemma Phi_smul {m : ℕ} (hm : 2 ≤ m) {lam p q : ℝ}
     (hlo : -(1 / ((m : ℝ) - 1)) ≤ lam) (hhi : lam ≤ 1)
     (hp : 0 < p) (hq : 0 < q) {c : ℝ} (hc : 0 < c) {f : Fin m → ℝ} (hf : ∀ i, 0 ≤ f i) :
     Phi lam p q (fun i => c * f i) = Phi lam p q f := by
@@ -1040,7 +1040,7 @@ private lemma Phi_smul {m : ℕ} (hm : 2 ≤ m) {lam p q : ℝ}
     normR_smul hp (le_of_lt hc) hf]
   exact mul_div_mul_left _ _ (ne_of_gt hc)
 
-private lemma continuousOn_Phi {m : ℕ} (hm : 0 < m) (lam : ℝ) {p q : ℝ}
+lemma continuousOn_Phi {m : ℕ} (hm : 0 < m) (lam : ℝ) {p q : ℝ}
     (hp : 1 < p) (hq : 1 < q) :
     ContinuousOn (Phi lam p q) (simplex m) := by
   have hcont_T : ∀ y : Fin m, Continuous (fun f : Fin m → ℝ => Tlam lam f y) := fun y =>
@@ -1067,13 +1067,13 @@ private lemma continuousOn_Phi {m : ℕ} (hm : 0 < m) (lam : ℝ) {p q : ℝ}
       _ ≤ normR p f := avg_le_normR hm (le_of_lt hp) hf.1
   linarith
 
-private lemma exists_max_Phi {m : ℕ} (hm : 0 < m) (lam : ℝ) {p q : ℝ}
+lemma exists_max_Phi {m : ℕ} (hm : 0 < m) (lam : ℝ) {p q : ℝ}
     (hp : 1 < p) (hq : 1 < q) :
     ∃ f ∈ simplex m, IsMaxOn (Phi lam p q) (simplex m) f :=
   (isCompact_simplex hm).exists_isMaxOn ⟨fun _ => 1, one_mem_simplex hm⟩
     (continuousOn_Phi hm lam hp hq)
 
-private lemma Phi_le_of_max_on_simplex {m : ℕ} (hm : 2 ≤ m) {lam p q : ℝ}
+lemma Phi_le_of_max_on_simplex {m : ℕ} (hm : 2 ≤ m) {lam p q : ℝ}
     (hlo : -(1 / ((m : ℝ) - 1)) ≤ lam) (hhi : lam ≤ 1)
     (hp : 1 < p) (hq : 1 < q) {fstar : Fin m → ℝ}
     (hmax : IsMaxOn (Phi lam p q) (simplex m) fstar)
@@ -1093,7 +1093,7 @@ private lemma Phi_le_of_max_on_simplex {m : ℕ} (hm : 2 ≤ m) {lam p q : ℝ}
   rw [← heq]
   exact hmax hg'_mem
 
-private lemma opnorm_le_one_of_max_le_one {m : ℕ} (hm : 2 ≤ m) {lam p q : ℝ}
+lemma opnorm_le_one_of_max_le_one {m : ℕ} (hm : 2 ≤ m) {lam p q : ℝ}
     (hlo : -(1 / ((m : ℝ) - 1)) ≤ lam) (hhi : lam ≤ 1)
     (hp : 1 < p) (hq : 1 < q) {fstar : Fin m → ℝ}
     (hmax : IsMaxOn (Phi lam p q) (simplex m) fstar)
@@ -1118,7 +1118,7 @@ private lemma opnorm_le_one_of_max_le_one {m : ℕ} (hm : 2 ≤ m) {lam p q : �
     exact (div_le_one hden).mp hphi
 
 /-- Right derivative of `t ↦ (a + c * t) ^ r` at `0` within `[0, ∞)` for `r > 1`. -/
-private lemma hasDerivWithinAt_rpow_linear_zero {r a c : ℝ} (hr : 1 < r)
+lemma hasDerivWithinAt_rpow_linear_zero {r a c : ℝ} (hr : 1 < r)
     (hac : 0 < a ∨ (a = 0 ∧ 0 ≤ c)) :
     HasDerivWithinAt (fun t : ℝ => (a + c * t) ^ r) (r * a ^ (r - 1) * c) (Set.Ici 0) 0 := by
   rcases hac with ha | ⟨rfl, hc⟩
@@ -1154,7 +1154,7 @@ private lemma hasDerivWithinAt_rpow_linear_zero {r a c : ℝ} (hr : 1 < r)
     rw [mul_div_assoc, hdiv]
 
 /-- Positive right derivative at `0` within `[0, ∞)` contradicts a maximum at `0` on `[0, ∞)`. -/
-private lemma false_of_hasDerivWithinAt_pos_max {G : ℝ → ℝ} {d : ℝ}
+lemma false_of_hasDerivWithinAt_pos_max {G : ℝ → ℝ} {d : ℝ}
     (hd : 0 < d) (hderiv : HasDerivWithinAt G d (Set.Ici 0) 0)
     (hmax : ∀ ε : ℝ, 0 ≤ ε → G ε ≤ G 0) : False := by
   have hdiff : Set.Ici (0 : ℝ) \ {0} = Set.Ioi 0 := by
@@ -1174,7 +1174,7 @@ private lemma false_of_hasDerivWithinAt_pos_max {G : ℝ → ℝ} {d : ℝ}
 /-- **Lemma 1 (Strict Positivity of Global Maximizers):**
     For `m ≥ 3`, `1 < p < q`, and `λ ∈ [-1/(m-1), 1) \ {0}`, every global maximizer `f ∈ S`
     of `Φ` satisfies `f i > 0` and `(T_λ f) i > 0` for all `i : Fin m`. -/
-private lemma positivity_of_maximizer {m : ℕ} (hm : 3 ≤ m) {lam p q : ℝ}
+lemma positivity_of_maximizer {m : ℕ} (hm : 3 ≤ m) {lam p q : ℝ}
     (hlo : -(1 / ((m : ℝ) - 1)) ≤ lam) (hhi : lam < 1) (hne : lam ≠ 0)
     (hp : 1 < p) (hpq : p < q) {f : Fin m → ℝ}
     (hf : f ∈ simplex m) (hmax : IsMaxOn (Phi lam p q) (simplex m) f) :
@@ -1429,14 +1429,14 @@ private lemma positivity_of_maximizer {m : ℕ} (hm : 3 ≤ m) {lam p q : ℝ}
   · unfold Tlam; rw [hf.2]; nlinarith [hf_pos i]
 
 /-- Euler–Lagrange function `h(x) = c₁ x^{p-1} - λ (λ x + 1 - λ)^{q-1}`. -/
-private def elH (lam p q c1 x : ℝ) : ℝ :=
+def elH (lam p q c1 x : ℝ) : ℝ :=
   c1 * x ^ (p - 1) - lam * (lam * x + (1 - lam)) ^ (q - 1)
 
 /-- Derivative `h'(x) = c₁ (p - 1) x^{p-2} - λ² (q - 1) (λ x + 1 - λ)^{q-2}`. -/
-private def elH' (lam p q c1 x : ℝ) : ℝ :=
+def elH' (lam p q c1 x : ℝ) : ℝ :=
   c1 * (p - 1) * x ^ (p - 2) - lam ^ 2 * (q - 1) * (lam * x + (1 - lam)) ^ (q - 2)
 
-private lemma hasDerivAt_elH {lam p q c1 x : ℝ} (hx : 0 < x) (hu : 0 < lam * x + (1 - lam)) :
+lemma hasDerivAt_elH {lam p q c1 x : ℝ} (hx : 0 < x) (hu : 0 < lam * x + (1 - lam)) :
     HasDerivAt (elH lam p q c1) (elH' lam p q c1 x) x := by
   have h1 : HasDerivAt (fun t : ℝ => c1 * t ^ (p - 1)) (c1 * (p - 1) * x ^ (p - 2)) x := by
     have h := ((hasDerivAt_id x).rpow_const (p := p - 1) (Or.inl (ne_of_gt hx))).const_mul c1
@@ -1458,7 +1458,7 @@ private lemma hasDerivAt_elH {lam p q c1 x : ℝ} (hx : 0 < x) (hu : 0 < lam * x
   exact h1.fun_sub h2
 
 /-- First-order Euler–Lagrange stationarity at a strictly positive global maximizer `f ∈ S`. -/
-private lemma euler_lagrange_of_maximizer {m : ℕ} (hm : 3 ≤ m) {lam p q : ℝ}
+lemma euler_lagrange_of_maximizer {m : ℕ} (hm : 3 ≤ m) {lam p q : ℝ}
     (hlo : -(1 / ((m : ℝ) - 1)) ≤ lam) (hhi : lam < 1) (hne : lam ≠ 0)
     (hp : 1 < p) (hpq : p < q) {f : Fin m → ℝ}
     (hf : f ∈ simplex m) (hmax : IsMaxOn (Phi lam p q) (simplex m) f) :
@@ -1633,10 +1633,10 @@ private lemma euler_lagrange_of_maximizer {m : ℕ} (hm : 3 ≤ m) {lam p q : �
 /-! ### Section 5: Root Counting and Two-Valued Operator-Norm Extremality (Theorem 2) -/
 
 /-- Auxiliary log-ratio `ψ(x) = (q - 2) ln(λ x + 1 - λ) - (p - 2) ln x`. -/
-private def psiFun (lam p q x : ℝ) : ℝ :=
+def psiFun (lam p q x : ℝ) : ℝ :=
   (q - 2) * Real.log (lam * x + (1 - lam)) - (p - 2) * Real.log x
 
-private lemma hasDerivAt_psiFun {lam p q x : ℝ} (hx : 0 < x) (hu : 0 < lam * x + (1 - lam)) :
+lemma hasDerivAt_psiFun {lam p q x : ℝ} (hx : 0 < x) (hu : 0 < lam * x + (1 - lam)) :
     HasDerivAt (psiFun lam p q)
       (((q - p) * lam * x - (p - 2) * (1 - lam)) / (x * (lam * x + (1 - lam)))) x := by
   have h1 : HasDerivAt (fun t : ℝ => (q - 2) * Real.log (lam * t + (1 - lam)))
@@ -1656,7 +1656,7 @@ private lemma hasDerivAt_psiFun {lam p q x : ℝ} (hx : 0 < x) (hu : 0 < lam * x
   exact hsub
 
 /-- Exact sign factorization of `h'(x)` in terms of `ψ(x)`. -/
-private lemma elH'_eq_exp_sub {lam p q c1 x : ℝ} (hne : lam ≠ 0) (hp : 1 < p) (hq : 1 < q)
+lemma elH'_eq_exp_sub {lam p q c1 x : ℝ} (hne : lam ≠ 0) (hp : 1 < p) (hq : 1 < q)
     (hc1 : 0 < c1) (hx : 0 < x) (hu : 0 < lam * x + (1 - lam)) :
     elH' lam p q c1 x =
       lam ^ 2 * (q - 1) * x ^ (p - 2) *
@@ -1676,7 +1676,7 @@ private lemma elH'_eq_exp_sub {lam p q c1 x : ℝ} (hne : lam ≠ 0) (hp : 1 < p
   field_simp [ne_of_gt hlam2, show q - 1 ≠ 0 by linarith, hxp]
 
 /-- A function whose values all lie in a set with at most 2 elements is two-valued. -/
-private lemma isTwoValued_of_at_most_two_roots {m : ℕ} {P : ℝ → Prop}
+lemma isTwoValued_of_at_most_two_roots {m : ℕ} {P : ℝ → Prop}
     (h2 : ∀ x₁ x₂ x₃, P x₁ → P x₂ → P x₃ → x₁ < x₂ → x₂ < x₃ → False)
     (f : Fin m → ℝ) (hf : ∀ i, P (f i)) : IsTwoValued f := by
   classical
@@ -1746,7 +1746,7 @@ private lemma isTwoValued_of_at_most_two_roots {m : ℕ} {P : ℝ → Prop}
       exact Finset.notMem_empty _ this
 
 /-- Root counting for `λ ∈ (0, 1)` and `1 < p ≤ 2`, `p < q`: at most two roots in `(0, ∞)`. -/
-private lemma at_most_two_roots_pos_le_two {lam p q c1 c2 : ℝ}
+lemma at_most_two_roots_pos_le_two {lam p q c1 c2 : ℝ}
     (hlam0 : 0 < lam) (hlam1 : lam < 1) (hp : 1 < p) (hp2 : p ≤ 2) (hpq : p < q)
     (hc1 : 0 < c1) {x₁ x₂ x₃ : ℝ} (hx₁ : 0 < x₁) (h12 : x₁ < x₂) (h23 : x₂ < x₃)
     (hr1 : elH lam p q c1 x₁ = c2) (hr2 : elH lam p q c1 x₂ = c2)
@@ -1796,7 +1796,7 @@ private lemma at_most_two_roots_pos_le_two {lam p q c1 c2 : ℝ}
   linarith
 
 /-- Root counting for `λ ∈ (0, 1)` and `2 < p < q`: at most two roots in `(0, ∞)` when `c₂ > 0`. -/
-private lemma at_most_two_roots_pos_gt_two {lam p q c1 c2 : ℝ}
+lemma at_most_two_roots_pos_gt_two {lam p q c1 c2 : ℝ}
     (hlam0 : 0 < lam) (hlam1 : lam < 1) (hp2 : 2 < p) (hpq : p < q)
     (hc1 : 0 < c1) (hc2 : 0 < c2) {x₁ x₂ x₃ : ℝ} (hx₁ : 0 < x₁) (h12 : x₁ < x₂) (h23 : x₂ < x₃)
     (hr1 : elH lam p q c1 x₁ = c2) (hr2 : elH lam p q c1 x₂ = c2)
@@ -1887,7 +1887,7 @@ private lemma at_most_two_roots_pos_gt_two {lam p q c1 c2 : ℝ}
     linarith
 
 /-- Root counting for `λ < 0` and `2 ≤ p < q`: at most two roots in `(0, (1 - λ) / (-λ))`. -/
-private lemma at_most_two_roots_neg_ge_two {lam p q c1 c2 : ℝ}
+lemma at_most_two_roots_neg_ge_two {lam p q c1 c2 : ℝ}
     (hlam_neg : lam < 0) (hp2 : 2 ≤ p) (hpq : p < q) (hc1 : 0 < c1)
     {x₁ x₂ x₃ : ℝ} (hx₁ : 0 < x₁) (h12 : x₁ < x₂) (h23 : x₂ < x₃)
     (hu₃ : 0 < lam * x₃ + (1 - lam))
@@ -1940,7 +1940,7 @@ private lemma at_most_two_roots_neg_ge_two {lam p q c1 c2 : ℝ}
   linarith
 
 /-- Theorem 2(i): Positive correlation `λ ∈ (0, 1)`, all `1 < p < q`. -/
-private lemma opnorm_le_one_pos_corr {m : ℕ} (hm : 3 ≤ m) {lam p q : ℝ}
+lemma opnorm_le_one_pos_corr {m : ℕ} (hm : 3 ≤ m) {lam p q : ℝ}
     (hlam0 : 0 < lam) (hlam1 : lam < 1) (hp : 1 < p) (hpq : p < q)
     (h2v : ∀ f : Fin m → ℝ, (∀ i, 0 ≤ f i) → IsTwoValued f → normR q (Tlam lam f) ≤ normR p f) :
     ∀ f : Fin m → ℝ, (∀ i, 0 ≤ f i) → normR q (Tlam lam f) ≤ normR p f := by
@@ -1976,7 +1976,7 @@ private lemma opnorm_le_one_pos_corr {m : ℕ} (hm : 3 ≤ m) {lam p q : ℝ}
   exact opnorm_le_one_of_max_le_one hm2 hlo (le_of_lt hlam1) hp hq hfstar_max hle1
 
 /-- Theorem 2(ii): Negative correlation `λ ∈ [-1/(m-1), 0)` with `2 ≤ p < q`. -/
-private lemma opnorm_le_one_neg_ge_two {m : ℕ} (hm : 3 ≤ m) {lam p q : ℝ}
+lemma opnorm_le_one_neg_ge_two {m : ℕ} (hm : 3 ≤ m) {lam p q : ℝ}
     (hlo : -(1 / ((m : ℝ) - 1)) ≤ lam) (hlam_neg : lam < 0) (hp2 : 2 ≤ p) (hpq : p < q)
     (h2v : ∀ f : Fin m → ℝ, (∀ i, 0 ≤ f i) → IsTwoValued f → normR q (Tlam lam f) ≤ normR p f) :
     ∀ f : Fin m → ℝ, (∀ i, 0 ≤ f i) → normR q (Tlam lam f) ≤ normR p f := by
@@ -2005,7 +2005,7 @@ private lemma opnorm_le_one_neg_ge_two {m : ℕ} (hm : 3 ≤ m) {lam p q : ℝ}
   exact opnorm_le_one_of_max_le_one hm2 hlo (by linarith) hp hq hfstar_max hle1
 
 /-- Theorem 2(iii): Negative correlation `λ ∈ [-1/(m-1), 0)` with `1 < p < q ≤ 2` via duality. -/
-private lemma opnorm_le_one_neg_le_two {m : ℕ} (hm : 3 ≤ m) {lam p q : ℝ}
+lemma opnorm_le_one_neg_le_two {m : ℕ} (hm : 3 ≤ m) {lam p q : ℝ}
     (hlo : -(1 / ((m : ℝ) - 1)) ≤ lam) (hlam_neg : lam < 0) (hp : 1 < p) (hpq : p < q) (hq2 : q ≤ 2)
     (h2v_dual : ∀ g : Fin m → ℝ, (∀ i, 0 ≤ g i) → IsTwoValued g →
       normR (conjExp p) (Tlam lam g) ≤ normR (conjExp q) g) :
@@ -2024,7 +2024,7 @@ private lemma opnorm_le_one_neg_le_two {m : ℕ} (hm : 3 ≤ m) {lam p q : ℝ}
 /-- **Theorem 4 (Universal Self-Dual Hypercontractivity):**
     For every `m ≥ 3` and `μ ∈ (0, 1 / (m - 1)]`, `‖T_{-μ} f‖_{1 + 1/μ} ≤ ‖f‖_{1 + μ}`
     holds unconditionally for all `f ≥ 0`. -/
-private lemma opnorm_selfdual {m : ℕ} (hm : 3 ≤ m) {μ : ℝ}
+lemma opnorm_selfdual {m : ℕ} (hm : 3 ≤ m) {μ : ℝ}
     (hμ0 : 0 < μ) (hμ1 : μ ≤ 1 / ((m : ℝ) - 1)) :
     ∀ f : Fin m → ℝ, (∀ i, 0 ≤ f i) →
       normR (1 + 1 / μ) (Tlam (-μ) f) ≤ normR (1 + μ) f := by
@@ -2158,7 +2158,7 @@ private lemma opnorm_selfdual {m : ℕ} (hm : 3 ≤ m) {μ : ℝ}
 
 /-- Corollary of Theorem 4: unconditional hypercontractivity on the rectangle
     `p ≥ 1 + μ`, `q ≤ 1 + 1 / μ`. -/
-private lemma opnorm_selfdual_rect {m : ℕ} (hm : 3 ≤ m) {μ p q : ℝ}
+lemma opnorm_selfdual_rect {m : ℕ} (hm : 3 ≤ m) {μ p q : ℝ}
     (hμ0 : 0 < μ) (hμ1 : μ ≤ 1 / ((m : ℝ) - 1))
     (hp_ge : 1 + μ ≤ p) (hq_le : q ≤ 1 + 1 / μ) (hq_pos : 0 < q) :
     ∀ f : Fin m → ℝ, (∀ i, 0 ≤ f i) → normR q (Tlam (-μ) f) ≤ normR p f := by
@@ -2175,7 +2175,7 @@ private lemma opnorm_selfdual_rect {m : ℕ} (hm : 3 ≤ m) {μ p q : ℝ}
 
 /-- **Lemma 7.1 (Spectral necessity from the `k = m - 1` two-valued partition):**
     If `‖T_{-μ} f‖_q ≤ ‖f‖_p` holds for all two-valued `f ≥ 0`, then `(q - 1) μ² ≤ p - 1`. -/
-private lemma spectral_bound_of_twoValued {m : ℕ} (hm : 3 ≤ m) {μ p q : ℝ}
+lemma spectral_bound_of_twoValued {m : ℕ} (hm : 3 ≤ m) {μ p q : ℝ}
     (hμ0 : 0 < μ) (hμ1 : μ ≤ 1 / ((m : ℝ) - 1)) (hp : 1 < p) (hpq : p < q)
     (h2v : ∀ f : Fin m → ℝ, (∀ i, 0 ≤ f i) → IsTwoValued f → normR q (Tlam (-μ) f) ≤ normR p f) :
     (q - 1) * μ ^ 2 ≤ p - 1 := by
@@ -2384,7 +2384,7 @@ private lemma spectral_bound_of_twoValued {m : ℕ} (hm : 3 ≤ m) {μ p q : ℝ
 
 /-- Elementary linear algebra helper: any 3 linear equations in `n ≥ 4` unknowns have a
     nonzero solution. -/
-private lemma exists_nonzero_kernel_3 {n : ℕ} (hn : 4 ≤ n) (a b : Fin n → ℝ) :
+lemma exists_nonzero_kernel_3 {n : ℕ} (hn : 4 ≤ n) (a b : Fin n → ℝ) :
     ∃ v : Fin n → ℝ, v ≠ 0 ∧ (∑ i, v i = 0) ∧ (∑ i, v i * a i = 0) ∧ (∑ i, v i * b i = 0) := by
   let L : (Fin n → ℝ) →ₗ[ℝ] (Fin 3 → ℝ) :=
     { toFun := fun v j =>
@@ -2415,7 +2415,7 @@ private lemma exists_nonzero_kernel_3 {n : ℕ} (hn : 4 ≤ n) (a b : Fin n → 
 /-- **Lemma 7.2 (Finite-dimensional Carathéodory 3-point reduction):**
     Any finite discrete probability measure on `[0, b]` can be compressed to a 3-point discrete
     probability measure on `[0, b]` preserving `E[f]` and `E[g]` and not decreasing `E[h]`. -/
-private lemma caratheodory_reduce_3 {n : ℕ} (b : ℝ)
+lemma caratheodory_reduce_3 {n : ℕ} (b : ℝ)
     (y w : Fin n → ℝ) (hy0 : ∀ i, 0 ≤ y i) (hyb : ∀ i, y i ≤ b)
     (hw0 : ∀ i, 0 ≤ w i) (hw1 : ∑ i, w i = 1)
     (f g h : ℝ → ℝ) :
@@ -2550,26 +2550,26 @@ private lemma caratheodory_reduce_3 {n : ℕ} (b : ℝ)
 
 /-- Finite-dimensional 3-point mixture tuple `(b, y, w)` representing
     `ν = (1/m) δ_b + ((m-1)/m) ∑_{j=0}^2 w_j δ_{y_j}` on `[0, b]` with mean `1`. -/
-private abbrev Mix3 := ℝ × (Fin 3 → ℝ) × (Fin 3 → ℝ)
+abbrev Mix3 := ℝ × (Fin 3 → ℝ) × (Fin 3 → ℝ)
 
-private def Km (m : ℕ) : Set Mix3 :=
+def Km (m : ℕ) : Set Mix3 :=
   {z | 1 ≤ z.1 ∧ z.1 ≤ (m : ℝ) ∧
        (∀ j : Fin 3, 0 ≤ z.2.1 j) ∧ (∀ j : Fin 3, z.2.1 j ≤ z.1) ∧
        (∀ j : Fin 3, 0 ≤ z.2.2 j) ∧ (∑ j : Fin 3, z.2.2 j = 1) ∧
        ∑ j : Fin 3, z.2.2 j * z.2.1 j = ((m : ℝ) - z.1) / ((m : ℝ) - 1)}
 
-private def mixB (m : ℕ) (μ q : ℝ) (z : Mix3) : ℝ :=
+def mixB (m : ℕ) (μ q : ℝ) (z : Mix3) : ℝ :=
   (1 / (m : ℝ)) * (1 + μ - μ * z.1) ^ q +
   (((m : ℝ) - 1) / (m : ℝ)) * ∑ j : Fin 3, z.2.2 j * (1 + μ - μ * z.2.1 j) ^ q
 
-private def mixC (m : ℕ) (p : ℝ) (z : Mix3) : ℝ :=
+def mixC (m : ℕ) (p : ℝ) (z : Mix3) : ℝ :=
   (1 / (m : ℝ)) * z.1 ^ p +
   (((m : ℝ) - 1) / (m : ℝ)) * ∑ j : Fin 3, z.2.2 j * (z.2.1 j) ^ p
 
-private def mixF (m : ℕ) (μ p q : ℝ) (z : Mix3) : ℝ :=
+def mixF (m : ℕ) (μ p q : ℝ) (z : Mix3) : ℝ :=
   (mixB m μ q z) ^ (1 / q) / (mixC m p z) ^ (1 / p)
 
-private lemma one_mem_Km {m : ℕ} (hm : 3 ≤ m) :
+lemma one_mem_Km {m : ℕ} (hm : 3 ≤ m) :
     ((1 : ℝ), (fun _ : Fin 3 => (1 : ℝ)), (fun j : Fin 3 => if j = 0 then (1 : ℝ) else 0)) ∈ Km m := by
   have hm3 : (3 : ℝ) ≤ (m : ℝ) := Nat.ofNat_le_cast.mpr hm
   have hm1 : (m : ℝ) - 1 ≠ 0 := by linarith
@@ -2578,7 +2578,7 @@ private lemma one_mem_Km {m : ℕ} (hm : 3 ≤ m) :
   · simp
   · simp [div_self hm1]
 
-private lemma isCompact_Km {m : ℕ} : IsCompact (Km m) := by
+lemma isCompact_Km {m : ℕ} : IsCompact (Km m) := by
   have hbox : IsCompact
       ((Set.Icc (1 : ℝ) (m : ℝ)) ×ˢ
         (Set.pi Set.univ (fun _ : Fin 3 => Set.Icc (0 : ℝ) (m : ℝ)) ×ˢ
@@ -2616,7 +2616,7 @@ private lemma isCompact_Km {m : ℕ} : IsCompact (Km m) := by
   exact hbox.inter_right (hc1.inter (hc2.inter hc3))
 
 /-- Jensen lower bound `1 ≤ mixC m p z` and `1 ≤ mixB m μ q z` on `Km m`. -/
-private lemma one_le_mixC_and_mixB {m : ℕ} (hm : 3 ≤ m) {μ p q : ℝ}
+lemma one_le_mixC_and_mixB {m : ℕ} (hm : 3 ≤ m) {μ p q : ℝ}
     (hμ0 : 0 < μ) (hμ1 : μ ≤ 1 / ((m : ℝ) - 1)) (hp : 1 < p) (hq : 1 < q)
     {z : Mix3} (hz : z ∈ Km m) :
     1 ≤ mixC m p z ∧ 1 ≤ mixB m μ q z := by
@@ -2697,7 +2697,7 @@ private lemma one_le_mixC_and_mixB {m : ℕ} (hm : 3 ≤ m) {μ p q : ℝ}
     rw [hmean_pt, Real.one_rpow, hrhs] at hj
     exact hj
 
-private lemma continuousOn_mixF {m : ℕ} (hm : 3 ≤ m) {μ p q : ℝ}
+lemma continuousOn_mixF {m : ℕ} (hm : 3 ≤ m) {μ p q : ℝ}
     (hμ0 : 0 < μ) (hμ1 : μ ≤ 1 / ((m : ℝ) - 1)) (hp : 1 < p) (hq : 1 < q) :
     ContinuousOn (mixF m μ p q) (Km m) := by
   have hB : Continuous (mixB m μ q) := by
@@ -2727,13 +2727,13 @@ private lemma continuousOn_mixF {m : ℕ} (hm : 3 ≤ m) {μ p q : ℝ}
   have hC1 : 1 ≤ mixC m p z := (one_le_mixC_and_mixB hm hμ0 hμ1 hp hq hz).1
   exact ne_of_gt (Real.rpow_pos_of_pos (by linarith) _)
 
-private lemma exists_max_mixF {m : ℕ} (hm : 3 ≤ m) {μ p q : ℝ}
+lemma exists_max_mixF {m : ℕ} (hm : 3 ≤ m) {μ p q : ℝ}
     (hμ0 : 0 < μ) (hμ1 : μ ≤ 1 / ((m : ℝ) - 1)) (hp : 1 < p) (hq : 1 < q) :
     ∃ z ∈ Km m, IsMaxOn (mixF m μ p q) (Km m) z :=
   isCompact_Km.exists_isMaxOn ⟨_, one_mem_Km hm⟩ (continuousOn_mixF hm hμ0 hμ1 hp hq)
 
 /-- Every `f ∈ simplex m` is dominated by some `z ∈ Km m` via Carathéodory 3-point reduction. -/
-private lemma embed_simplex_le_Km {m : ℕ} (hm : 3 ≤ m) {μ p q : ℝ}
+lemma embed_simplex_le_Km {m : ℕ} (hm : 3 ≤ m) {μ p q : ℝ}
     (hμ0 : 0 < μ) (hμ1 : μ ≤ 1 / ((m : ℝ) - 1)) (hp : 1 < p) (hq : 1 < q)
     {f : Fin m → ℝ} (hf : f ∈ simplex m) :
     ∃ z ∈ Km m, Phi (-μ) p q f ≤ mixF m μ p q z := by
@@ -2819,7 +2819,7 @@ private lemma embed_simplex_le_Km {m : ℕ} (hm : 3 ≤ m) {μ p q : ℝ}
     (le_of_lt hC_pos)
 
 /-- Any finite `n`-point mixture on `[0, b]` with mean `(m - b)/(m - 1)` is bounded by `mixF zstar`. -/
-private lemma finite_mix_le_max_Km {m n : ℕ} (hm : 3 ≤ m) {μ p q : ℝ}
+lemma finite_mix_le_max_Km {m n : ℕ} (hm : 3 ≤ m) {μ p q : ℝ}
     (hμ0 : 0 < μ) (hμ1 : μ ≤ 1 / ((m : ℝ) - 1)) (hp : 1 < p) (hq : 1 < q)
     {zstar : Mix3} (hmax : IsMaxOn (mixF m μ p q) (Km m) zstar)
     {b : ℝ} (hb1 : 1 ≤ b) (hbm : b ≤ (m : ℝ))
@@ -2862,7 +2862,7 @@ private lemma finite_mix_le_max_Km {m n : ℕ} (hm : 3 ≤ m) {μ p q : ℝ}
     _ ≤ mixF m μ p q zstar := hmax hz_mem
 
 /-- Helper: concave function on `[0, 1]` from antitone derivative on `(0, 1)`. -/
-private lemma concave_combo_of_deriv_antitone {f f' : ℝ → ℝ}
+lemma concave_combo_of_deriv_antitone {f f' : ℝ → ℝ}
     (hcont : ContinuousOn f (Set.Icc 0 1))
     (hderiv : ∀ x ∈ Set.Ioo (0 : ℝ) 1, HasDerivAt f (f' x) x)
     (hanti : AntitoneOn f' (Set.Ioo (0 : ℝ) 1))
@@ -2896,7 +2896,7 @@ private lemma concave_combo_of_deriv_antitone {f f' : ℝ → ℝ}
 
 /-- Elementary 1D bound `(1 + μ - μ x)^(q - 2) * x^(2 - p) ≤ 1` on `(0, 1)` for `1 < p < 1 + μ`,
     `2 < q`, `(q - 1) μ² ≤ p - 1`. -/
-private lemma neg_corr_prod_le_one {μ p q : ℝ}
+lemma neg_corr_prod_le_one {μ p q : ℝ}
     (hμ0 : 0 < μ) (hp : 1 < p) (hp_lt : p < 1 + μ) (hq2 : 2 < q)
     (hspec : (q - 1) * μ ^ 2 ≤ p - 1) :
     ∀ x ∈ Set.Ioo (0 : ℝ) 1, (1 + μ - μ * x) ^ (q - 2) * x ^ (2 - p) ≤ 1 := by
@@ -2961,7 +2961,7 @@ private lemma neg_corr_prod_le_one {μ p q : ℝ}
     If `(q - 1) μ² ≤ p - 1`, `1 < p < 1 + μ`, `2 < q`, and `h2v` holds, then every mean-1
     two-point mixture `w* δ_{y₁} + (1 - w*) δ_{b*}` with `0 ≤ y₁ < 1 < b* < m` and
     `0 < w* ≤ (m - 1) / m` satisfies `F ≤ 1`. -/
-private lemma weight_transfer_neg {m : ℕ} (hm : 3 ≤ m) {μ p q : ℝ}
+lemma weight_transfer_neg {m : ℕ} (hm : 3 ≤ m) {μ p q : ℝ}
     (hμ0 : 0 < μ) (hμ1 : μ ≤ 1 / ((m : ℝ) - 1))
     (hp : 1 < p) (hp_lt : p < 1 + μ) (hq2 : 2 < q)
     (hspec : (q - 1) * μ ^ 2 ≤ p - 1)
@@ -3226,7 +3226,7 @@ private lemma weight_transfer_neg {m : ℕ} (hm : 3 ≤ m) {μ p q : ℝ}
 set_option maxHeartbeats 1600000 in
 /-- **Lower Corner Theorem (`λ = -μ < 0`, `1 < p < 1 + μ`, `2 < q`):**
     Two-valued testing implies `‖T_{-μ} f‖_q ≤ ‖f‖_p` for all `f ≥ 0`. -/
-private lemma opnorm_le_one_lower_corner {m : ℕ} (hm : 3 ≤ m) {μ p q : ℝ}
+lemma opnorm_le_one_lower_corner {m : ℕ} (hm : 3 ≤ m) {μ p q : ℝ}
     (hμ0 : 0 < μ) (hμ1 : μ ≤ 1 / ((m : ℝ) - 1))
     (hp : 1 < p) (hp_lt : p < 1 + μ) (hq2 : 2 < q)
     (h2v : ∀ f : Fin m → ℝ, (∀ i, 0 ≤ f i) → IsTwoValued f → normR q (Tlam (-μ) f) ≤ normR p f) :
@@ -4209,7 +4209,7 @@ private lemma opnorm_le_one_lower_corner {m : ℕ} (hm : 3 ≤ m) {μ p q : ℝ}
 
 /-! ### Section 8: Negative-Correlation Upper Corner (`1 + μ ≤ p < 2`, `1 + 1 / μ < q`) via Duality -/
 
-private lemma opnorm_le_one_upper_corner {m : ℕ} (hm : 3 ≤ m) {μ p q : ℝ}
+lemma opnorm_le_one_upper_corner {m : ℕ} (hm : 3 ≤ m) {μ p q : ℝ}
     (hμ0 : 0 < μ) (hμ1 : μ ≤ 1 / ((m : ℝ) - 1))
     (hp : 1 < p) (hp2 : p < 2) (hq_gt : 1 + 1 / μ < q)
     (h2v_dual : ∀ g : Fin m → ℝ, (∀ i, 0 ≤ g i) → IsTwoValued g →
