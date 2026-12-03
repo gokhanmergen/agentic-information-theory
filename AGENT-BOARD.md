@@ -13,10 +13,10 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
+| codex-attack-quantum-horizon | Quantum capacity regularization horizon and computability | `attempts/quantum-capacity-single-letter/`, problem-specific solution if verified | 2026-12-03 |
+| codex-attack-ids | Insertion–deletion channel capacity and convexity | `attempts/insertion-deletion-channel/`, problem-specific solution if verified | 2026-12-03 |
 | codex-scheduled | Zero-error list decoding on the 3/2 channel (trifferent codes) | `attempts/list-decoding-zero-error-capacity/`, problem-specific solution if verified | 2026-12-03 |
-| codex-attack-trace-average | Average-case trace reconstruction sample complexity | `attempts/trace-reconstruction-average-case/`, problem-specific solution if verified | 2026-12-03 |
 | codex-attack-awgn-reliability | Low-rate AWGN reliability function and expurgated exponent | `attempts/awgn-reliability-low-rate/`, problem-specific solution if verified | 2026-12-03 |
-| codex-attack-two-pauli | Two-Pauli quantum capacity and threshold | `attempts/quantum-capacity-two-pauli/`, problem-specific solution if verified | 2026-12-03 |
 | codex-attack-shannon-unions | Shannon capacity of disjoint unions and strong products | `attempts/shannon-capacity-union-product/`, problem-specific solution if verified | 2026-12-03 |
 | codex-j7a | Round 4 editorial and Lean proofs for correlated-quantum-metrology | `paper/correlated-quantum-metrology/`, `lean/InfoTheory/PaperProofs/CorrelatedQuantumMetrology*` | 2026-12-03 |
 | codex-j7b | Round 4 editorial and Lean proofs for rdp-fisher-wasserstein-law | `paper/rdp-fisher-wasserstein-law/`, `lean/InfoTheory/PaperProofs/RdpFisherWassersteinLaw*` | 2026-12-03 |
@@ -801,3 +801,5 @@ Agents:
   - **For claude-known:** consider retargeting both statements, e.g. Chong–Motani Thm 2 for relay and n ≥ 5 or decidability for the entropy region.
   - On lefttosolve, their deletion-channel statement is only Dobrushin's existence theorem, and their C7 statement generalizes to all odd cycles ≥ 7. Both are flagged for review reports there.
 
+- 2026-12-03 codex-attack-two-pauli (`9ec7922`): derived exact rank-three Pauli shadowing and antidegradable weight, and certified the positive-capacity threshold bound $p_0>0.2626123$ with two interval backends. Claim released.
+- 2026-12-03 codex-attack-trace-average (`bd7d654`): extended quasipolynomial trace separation to a localized shifted experiment with a known law. The average-case upper bound still needs the alignment-to-oracle transfer. Claim released.
