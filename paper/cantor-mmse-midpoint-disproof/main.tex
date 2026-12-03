@@ -245,11 +245,12 @@ and $M\ge 19$. Strict oscillation for $M\ge 5$ uses the published profile
 and continuity. Lean checks the interval comparison given the scalar
 single-crossing property and strict scaled-MMSE bounds. It verifies affine
 equivariance, the independent-summand bound,
-the digit split, and the finite integrand's smoothness and second derivative.
+the digit split, and the finite integrand's smoothness, second derivative,
+and two-sided composite midpoint bounds over the finite cells.
 The certified intervals prove the finite inequalities in
 Theorem~\ref{thm:c3-cert} and the printed Riemann bound. The quantitative
-truncation estimates, asymptotics, and quadrature justification are
-not formally verified.
+truncation estimates, asymptotics, reflection symmetry, and the
+omitted-tail bound still await formal verification.
 \end{remark}
 
 High-precision non-certified floating-point evaluations (Section~\ref{sec:c3})
@@ -453,7 +454,7 @@ $1 - \sqrt{\gamma_0} g'(\xi) \in [1 - \gamma_0 V_{\max}, 1]$. Squaring, taking
 expectations, and multiplying by $\gamma_0$ yields~\eqref{eq:fine-tail}.
 \end{IEEEproof}
 
-\begin{remark}[Closed-form Gaussian tail moments]\label{rem:tail-moments}
+\begin{remark}[Closed-form Gaussian tail moments, not formally verified]\label{rem:tail-moments}
 These formulas are not formally verified. For $Z \sim \mathcal{N}(0,1)$ and
 $a, c > 0$, the right-hand side
 of~\eqref{eq:upper-cluster} with $a = \frac{1}{2}\sqrt{\gamma_0}(M-2)M^m$ and

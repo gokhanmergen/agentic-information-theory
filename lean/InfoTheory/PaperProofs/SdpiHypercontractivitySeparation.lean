@@ -1,6 +1,6 @@
 import InfoTheory.PaperProofs.SdpiHypercontractivitySeparationSupport.Spectral
-import InfoTheory.PaperProofs.SdpiHypercontractivitySeparationSupport.Quartic
-import InfoTheory.PaperProofs.SdpiHypercontractivitySeparationSupport.Cubic
+import InfoTheory.PaperProofs.SdpiHypercontractivitySeparationSupport.RibbonLaw
+import InfoTheory.PaperProofs.SdpiHypercontractivitySeparationSupport.Orthogonality
 
 /-!
 # Two-sided SDPI equality and Bonami–Beckner hypercontractivity
@@ -13,6 +13,9 @@ diagonalization are explicit, as is the chi-square witness on the
 even-parity face. Quartic contains the finite-sum optimization, kurtosis
 comparison, self-dual rewriting and root factorization used in Theorem 3.
 Cubic proves the exact general third-moment necessity in Theorem 2.
+Orthogonality polarizes that identity in both maximal eigenspaces.
+RibbonLaw proves the optimized expansions and the neighborhood of strict
+norm violations from the scalar remainders and reversible spectral coordinates.
 -/
 
 run_cmd do
@@ -34,6 +37,14 @@ run_cmd do
       ``InfoTheory.PaperProofs.SdpiHypercontractivitySeparation.circulant_channel_chiSq_lower,
       ``InfoTheory.PaperProofs.SdpiHypercontractivitySeparation.third_moment_of_kl_perturbations,
       ``InfoTheory.PaperProofs.SdpiHypercontractivitySeparation.third_order_necessary,
+      ``InfoTheory.PaperProofs.SdpiHypercontractivitySeparation.maximal_eigenfunction_mixed_orthogonality,
+      ``InfoTheory.PaperProofs.SdpiHypercontractivitySeparation.SecondaryEigenbasis.expand_centered_square,
+      ``InfoTheory.PaperProofs.SdpiHypercontractivitySeparation.reversibleKLGap_eq_divergence,
+      ``InfoTheory.PaperProofs.SdpiHypercontractivitySeparation.reversibleKLGap_fourth,
+      ``InfoTheory.PaperProofs.SdpiHypercontractivitySeparation.reversibleHCGap_fourth,
+      ``InfoTheory.PaperProofs.SdpiHypercontractivitySeparation.fourth_order_kl_criterion,
+      ``InfoTheory.PaperProofs.SdpiHypercontractivitySeparation.fourth_order_ribbon_law,
+      ``InfoTheory.PaperProofs.SdpiHypercontractivitySeparation.fourth_order_interior_bulge,
       ``InfoTheory.PaperProofs.SdpiHypercontractivitySeparation.spectral_identity,
       ``InfoTheory.PaperProofs.SdpiHypercontractivitySeparation.quadratic_sum_max,
       ``InfoTheory.PaperProofs.SdpiHypercontractivitySeparation.kurtosis_of_kl_quartic_nonpos,

@@ -1,4 +1,4 @@
-import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.SLDSpectral
+import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.SLDDerivative
 import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.SLDProduct
 import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.RamseySLD
 import Mathlib.Analysis.Real.Sqrt
@@ -457,6 +457,8 @@ run_cmd do
       ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.sld_information_convex,
       ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.sld_error_propagation,
       ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.exists_sld_of_zero_eigenblock,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.tangent_zero_eigenblock_of_densityPath,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.exists_sld_of_density_derivative,
       ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.product_is_sld,
       ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.product_sld_information,
       ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.ramsey_sld_information] do

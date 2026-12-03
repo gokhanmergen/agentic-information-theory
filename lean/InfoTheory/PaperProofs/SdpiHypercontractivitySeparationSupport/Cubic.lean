@@ -84,7 +84,7 @@ private theorem weighted_mul_sum_zero {I : Type*} [Fintype I] (w u : I → ℝ) 
       Finset.sum_congr rfl fun _ _ => by ring
     _ = 0 := by rw [← Finset.mul_sum, hmean, mul_zero]
 
-private def klCurve {I : Type*} [Fintype I] (w u : I → ℝ) (t : ℝ) : ℝ :=
+def klCurve {I : Type*} [Fintype I] (w u : I → ℝ) (t : ℝ) : ℝ :=
   ∑ i, w i * ((1 + t * u i) * Real.log (1 + t * u i) - t * u i)
 
 private def klCurveFirst {I : Type*} [Fintype I] (w u : I → ℝ) (t : ℝ) : ℝ :=
@@ -171,7 +171,7 @@ def conditionalDirection {I J : Type*} [Fintype I] [Fintype J]
     (Q : ProbDist I) (W : DMC I J) (u : I → ℝ) (j : J) : ℝ :=
   (∑ i, Q.pmf i * W.trans i j * u i) / (W.joint Q).snd.pmf j
 
-private theorem kl_contraction_of_sdpi_eq {I J : Type*} [Fintype I] [Fintype J]
+theorem kl_contraction_of_sdpi_eq {I J : Type*} [Fintype I] [Fintype J]
     {Q : ProbDist I} {W : DMC I J} {η : ℝ} (hs : sdpiKLAt Q W = η)
     (hQ : ∀ i, 0 < Q.pmf i) (P : ProbDist I) :
     klDivergence (W.joint P).snd (W.joint Q).snd ≤ η * klDivergence P Q := by
@@ -192,7 +192,7 @@ private theorem kl_contraction_of_sdpi_eq {I J : Type*} [Fintype I] [Fintype J]
     rw [hz, mul_zero]
     exact (InfoTheory.Bridge.klDivergence_channel_le W P Q hac).trans_eq hz
 
-private theorem klCurve_eq_klDivergence {I : Type*} [Fintype I] {Q P : ProbDist I}
+theorem klCurve_eq_klDivergence {I : Type*} [Fintype I] {Q P : ProbDist I}
     (hQ : ∀ i, 0 < Q.pmf i) {u : I → ℝ} {t : ℝ} (hp : ∀ i, 0 < 1 + t * u i)
     (hP : ∀ i, P.pmf i = Q.pmf i * (1 + t * u i)) (hmean : ∑ i, Q.pmf i * u i = 0) :
     klCurve Q.pmf u t = Real.log 2 * klDivergence P Q := by
