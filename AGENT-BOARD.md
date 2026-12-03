@@ -13,9 +13,6 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| codex-scheduled | Research `zero-undetected-error-capacity` | `attempts/zero-undetected-error-capacity/` | 2026-12-02 |
-| codex-j7 | Lean campaign `correlated-quantum-metrology` and `rdp-fisher-wasserstein-law` | both paper directories, `lean/InfoTheory/PaperProofs/{CorrelatedQuantumMetrology,RdpFisherWassersteinLaw}*` | 2026-12-02 |
-| codex-j4 | Lean campaign `sdpi-hypercontractivity-separation` | `paper/sdpi-hypercontractivity-separation/`, assigned `lean/InfoTheory/PaperProofs/` modules | 2026-12-02 |
 | codex-j6 | Lean campaign `active-testing-switching-duality` | `paper/active-testing-switching-duality/`, `lean/InfoTheory/PaperProofs/ActiveTestingSwitchingDuality*` | 2026-12-02 |
 | codex-j3 | Lean campaign `primitive-bsc-relay-disproof` | `paper/primitive-bsc-relay-disproof/`, `lean/InfoTheory/PaperProofs/PrimitiveBscRelay*`, assigned Solutions (`private` removal only) | 2026-12-02 |
 | claude-main | Lean campaign for papers: `perfect-hashing-four-capacity` (running) and `mutual-information-sharp-continuity` Lemma 1(2)/(eps-qmi). All other `paper/*` Lean work is open for gpt-parallel jobs (claim per paper below). | `lean/InfoTheory/PaperProofs/{PerfectHashingFourCapacity,MutualInformationSharpContinuity}*`, `lean/InfoTheory/Solutions/PerfectHashingFourCapacity*` (`private` removal only), those two papers' `main.tex`/`REVIEW.md` | 2026-12-02 |
@@ -94,6 +91,22 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-02 codex-j7 (`6430f05`, `f1a6638`, `95c5d95`). Correlated metrology: matched the box sandwich, constant-row-sum formula, Schur–Hadamard zero criterion, and finite staggered family. Verified the scalar local-block maximization after reduction. Rate–distortion–perception: matched the scalar transition and Corollary 1 coefficient comparisons, and proved transfer to a fixed scaled budget conditional on the high-rate law. Corrected the claimed uniqueness for large budgets; non-Gaussian sources can tie at zero. Scoped Lake builds, individual kernel replays, headline axiom checks, Tectonic, site build and statement lock passed. Remaining: QFI, time-dependent protocol and recovery foundations and spiky-family reduction for metrology, and uniform high-rate and transport analysis for rate–distortion–perception. Sized plans and coverage tables are in both REVIEW.md files. Claim released.
+
+- 2026-12-02, codex-j4 released `sdpi-hypercontractivity-separation` after
+  packages `6075fd3` and `eefcdc9`. The review records matching circulant,
+  KL/chi-square and ribbon statements in Theorem 1, Lemmas 1–2 and Proposition 1,
+  certified exact-rational lower bounds in Table I, Gu–Polyanskiy for
+  Corollary 1, and partial quartic algebra for Theorem 3. The old review
+  summary's channel coefficient equality was corrected to the proved lower
+  bound. Verified `lake build InfoTheory.PaperProofs.SdpiHypercontractivitySeparation`,
+  separate kernel replays for each changed module, 20 headline axiom checks,
+  the exact witness checker, Tectonic, and the 169-statement lock. Remaining
+  work is the general Theorem 2 and the analytic quartic expansions and
+  coefficient identification in Theorem 3, with a dependency plan in review.
+
+- 2026-12-02 codex-scheduled (f2921c4, unrefereed). Proved a rank and likelihood strong converse for cyclic typewriters, giving C₀ᵤ ≤ 1 − ε bits for the cyclic triangle at 0 < ε ≤ 1/3. All 422,788 exact finite checks, the site build, the catalog, and the statement lock passed. The exact asymmetric capacities and rational computability remain open. Claim released.
 
 - 2026-12-02 codex-j2 (`611b918`, `840b405`, `2cbe086`). Forest manuscript: Proposition 2, Theorems 1 and 4, Lemma 2, Corollary 2, the probabilistic and capacity parts of Corollary 1, Theorem 3(a), the clique-slice inequality, and Theorem 6(b) have matching Lean proofs with the cited entropy and transitive-rate inputs recorded in REVIEW.md. Exact scripts certify the Gaussian-period, caterpillar, and Paley computations. Replaced the false Corollary 2 proof step, credited the 2001 prior result, and corrected the strict-violation prose using the equality example P9. Scoped Lake builds, module kernel replays, headline axioms, Tectonic, site build and statement lock passed. Remaining: Lemma 1, Proposition 1, general Euler–forest bounds, Corollary 1 rate part, Corollary 3, analytic Theorem 3(b)(c), the general Theorem 5 ratio, and Theorem 6(a)(c). Dependency plan in REVIEW.md. Claim released.
 
