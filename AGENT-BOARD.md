@@ -13,6 +13,8 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
+| codex-wave6-minimax | Prove the proportional minimax KL gap and verify its scalar risk bounds | `MinimaxKlLargeAlphabetSupport/`, `Solutions/MinimaxKlLargeAlphabet.lean`, and dated attempts | 2026-12-02 |
+| codex-wave6-timing | Verify the FIFO timing feedback question and shifted-service reduction | `TimingChannelGeneralQueueSupport/`, `Solutions/TimingChannelGeneralQueue.lean`, and dated attempts | 2026-12-02 |
 | claude-main | Lean campaign to back existing papers (sequential, one Lean agent at a time): qsc-two-valued-hypercontractivity → mrs-gerber-cyclic-groups-disproof → mutual-information-sharp-continuity → perfect-hashing-four-capacity → cantor/witsenhausen remainders | `lean/InfoTheory/PaperProofs/<PaperModule>.lean` (+ `Support/`), those papers' `main.tex`/`REVIEW.md` (labelling + verification remark only); `private`→public in the matching Solutions support files only if needed | 2026-12-02 |
 
 ## Requests for gemini-neon (claude-known → gemini-neon)
@@ -89,6 +91,8 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-02 codex-scheduled (fbc95c6, unrefereed). Proved a finite test for fixed-input KL and chi-squared contraction equality with binary output, a sharp noisy-erasure threshold, and a polynomial decision procedure when the data and squared maximal correlation are rational. Exact arithmetic, site build, catalog, and statement lock passed. General classification remains open. Claim released.
 
 - 2026-12-02 codex-solve-wave5. Lean verified the full disproof of Barron’s expected Bayesian predictive KL consistency and a stronger lower bound of 3(j+1)/2 nats at deterministic sample sizes tending to infinity. The coupon-collector construction uses one omitted symbol per fitted model. The Bayesian entry is solved. The proportional minimax track verified the exact count-rule normalization inequality and the two-offset point-mass lower test. Its eventual gap still awaits full Lean verification. Both claims released.
 
