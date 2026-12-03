@@ -24,7 +24,7 @@ All mathematical, framing, and bibliographic issues identified in review have be
 
 ## Verification Summary
 
-- **Theorem 1 ($4\times 4$ circulant counterexample):** Independently audited mathematically and numerically (eigenvalues $(1, 1/4, 1/4, 1/7)$, exact integer witness, $s_{\mathrm{KL}} = 1/16$, $\eta_{\chi^2} = 7/64$, continuous-time generator $-L$ with positive rates), and independently machine-verified in Lean 4 + Mathlib (standard axioms only).
+- **Theorem 1 ($4\times 4$ circulant counterexample):** Independently audited mathematically and numerically (eigenvalues $(1, 1/4, 1/4, 1/7)$, exact integer witness, $s_{\mathrm{KL}} = 1/16$, $\eta_{\chi^2} \ge 7/64$, continuous-time generator $-L$ with positive rates), and independently machine-verified in Lean 4 + Mathlib (standard axioms only).
 - **Theorem 2 & Corollary 1 (third-order necessary condition & $q$-ary symmetric channels):** Independently re-derived; discrete-time SDPI counterpart of Rothaus's third-moment remark (cited via Chen–Liu–Saloff-Coste 2008 and Rothaus 1981).
 - **Theorem 3 (fourth-order kurtosis bound & exact quadratic ribbon law):** Independently re-derived and numerically cross-checked across $s \in \{0.5, 1, 4, 10\}$; algebraic typo in Part 3 and cubic-term justification in Part 2 both fixed in Pass 1.
 
@@ -115,17 +115,17 @@ solution was not used as a substitute for the manuscript's four-state example.
 
 | Paper statement | Lean theorem, publication or script | Verdict |
 |---|---|---|
-| Theorem 1(1): symmetric positive circulant, detailed balance, fixed-uniform χ² coefficient 1/16 | `Wcirc_pos`, `Wcirc_symm`, `Wcirc_detailed_balance`, `sdpiChiSqAt_Wcirc` | MATCH for these parts |
-| Theorem 1(1): eigenvalue list with multiplicities, continuous-time embedding | — | NONE |
+| Theorem 1(1): symmetric positive circulant, detailed balance, fixed-uniform χ² coefficient 1/16 | `Wcirc_pos`, `Wcirc_symm`, `Wcirc_detailed_balance`, `sdpiChiSqAt_Wcirc` | MATCH |
+| Theorem 1(1): eigenvalue list with multiplicities and continuous-time embedding | `circulant_diagonalization`, `circulant_embedding` | MATCH |
 | Theorem 1(2): fixed-uniform KL coefficients in both directions equal 1/16 | `sdpiKLAt_Wcirc`, `sdpiChiSqAt_Wcirc`, `Wcirc_detailed_balance` | MATCH |
-| Theorem 1(2): channel-level χ² lower bound 7/64 | — | NONE |
+| Theorem 1(2): channel-level χ² lower bound 7/64 | `even_face_chi_square_witness`, `circulant_channel_chiSq_lower` | MATCH |
 | Theorem 1(3): exact tilted witness for p=5/4, q=5 | `Qwit`, `Qwit_pos`, `witness_violates_bits`, `not_inNairRibbon_Wcirc` | MATCH |
 | Theorem 2: discrete-time third-moment condition on the maximal-correlation subspace | — | NONE |
 | Corollary 1: strict KL/χ² inequality for every stated QSC parameter | Gu–Polyanskiy (2023), Prop. 26 and discussion following Lemma 29, p. 799 | CITED |
 | Theorem 3(1): necessary mixed orthogonality | — | NONE |
-| Theorem 3(2): optimized fourth-order KL expansion and the necessary kurtosis bound | — | NONE |
-| Theorem 3(3): optimized fourth-order hypercontractivity expansion and the self-dual formula | — | NONE |
-| Theorem 3(4): strict local violations over the nonempty interval with reciprocal roots | — | NONE |
+| Theorem 3(2): optimized fourth-order KL expansion and the necessary kurtosis bound | `spectral_identity`, `quadratic_sum_max`, `kurtosis_of_kl_quartic_nonpos` | WEAKER. The fourth-order coefficient and its sign are hypotheses. |
+| Theorem 3(3): optimized fourth-order hypercontractivity expansion and the self-dual formula | `quadratic_sum_max`, `quadratic_self_dual` | WEAKER. The norm expansion and coefficient identification remain open. |
+| Theorem 3(4): strict local violations over the nonempty interval with reciprocal roots | `quadratic_positive_interval` | WEAKER. The algebra assumes the sign hypotheses on the coefficients. |
 | Lemma 1: parity decomposition including the faces of the simplex | `parity_decomposition` | MATCH. The Lean result also handles negative parity bias. |
 | Lemma 2: exact envelopes for (II) and (III) | `termII_envelope`, `termIII_nonpos` | MATCH |
 | Proposition 1: all parity excesses on the specified parameter domain and the global KL bound | `parityExcess_nonpos_of_nonneg`, `klNat_contraction` | MATCH |
@@ -140,10 +140,9 @@ solution was not used as a substitute for the manuscript's four-state example.
 
 **Remaining dependency order.**
 
-1. Close the spectral and embedding coverage by packaging the explicit four-column eigenbasis, its rational inverse and matrix exponential conjugation. Certify the $7/64$ witness on the even-parity face and connect it to the channel-level supremum with the correct support convention. Approximately 120–230 lines.
-2. Establish the local cubic Taylor remainder for $(1+t)\ln(1+t)-t$, prove it is stable under a finite weighted sum, and express perturbation of a `ProbDist` and its output in terms of the conditional expectation operator. Transfer the supremum hypothesis to each finite perturbation and use both signs of the parameter. Approximately 300–500 lines for Theorem 2.
-3. Extend the scalar Taylor library through degree four and prove the transformation of mixed moments under a reversible channel, including the $\pm\rho$ maximal-correlation eigenspaces. Polarize the fourth-order excess in the maximal eigenspace to obtain mixed orthogonality. Approximately 400–700 lines. This is the hardest analytical step.
-4. Formalize the logarithm of the weighted $L^r$ norm expansion and identify the secondary spectral coefficients. Then complete the coordinatewise maximizations, the kurtosis bound, the identity relating the $\lambda$-dependent sums, and the factorization showing the open interval. Approximately 400–700 lines. Keep the distinction between an asymptotic optimization over fixed perturbation directions and a pointwise supremum over directions depending on the small parameter.
+1. Establish the local cubic Taylor remainder for $(1+t)\ln(1+t)-t$, prove it is stable under a finite weighted sum, and express perturbation of a `ProbDist` and its output in terms of the conditional expectation operator. Transfer the supremum hypothesis to each finite perturbation and use both signs of the parameter. Approximately 300–500 lines for Theorem 2.
+2. Extend the scalar Taylor library through degree four and prove the transformation of mixed moments under a reversible channel, including the $\pm\rho$ maximal-correlation eigenspaces. Polarize the fourth-order excess in the maximal eigenspace to obtain mixed orthogonality. Approximately 400–700 lines. This is the hardest analytical step.
+3. Formalize the logarithm of the weighted $L^r$ norm expansion and identify the secondary spectral coefficients. Connect the verified coordinatewise maximization and root factorization to the norm expansion, and prove the identity relating the $\lambda$-dependent sums. Approximately 400–700 lines. Keep the distinction between an asymptotic optimization over fixed perturbation directions and a pointwise supremum over directions depending on the small parameter.
 
 **Verification.** `lake build InfoTheory.PaperProofs.SdpiHypercontractivitySeparation`
 passed with 6,031 jobs. Separate `lake env leanchecker` runs passed for the main
@@ -153,3 +152,22 @@ The exact arithmetic checker passed both table rows. Tectonic reported zero
 errors, undefined citations or references, and overfull boxes. The manuscript
 contains no codebase paths and the site build passed using a temporary output
 destination. The statement lock passed for all 169 frozen files.
+
+**Spectral and quartic package.** `circMatrix` uses the channel transition
+matrix itself. `circEigenbasis` has the four printed eigenvectors as columns
+and an exact inverse, so conjugation by it establishes the spectrum with
+multiplicity. `circGenerator` is the negative of the printed $L$, with
+the antipodal rate written as $(2\log 4-\log 7)/4$. The proof checks matrix
+exponentiation, zero row sums, symmetry and positive off-diagonal entries.
+`channelChiSq` takes a supremum over all absolutely continuous pairs with
+positive input chi-square divergence, including reference laws on simplex
+faces. Its codomain is the nonnegative extended reals, with the ordinary
+order on finite ratios. The proof uses the paper's even-parity reference
+and the point-mass test at 0, whose input and output divergences equal 1
+and 7/64. The quartic module formalizes algebraic consequences of the
+displayed coefficients alone.
+
+The expanded target built with 6,041 jobs. Individual kernel replays exited
+zero for `Support.Spectral`, `Support.Quartic`, and the main module. All 20
+headline axiom checks reported only the standard Lean axioms. The rational
+table certificate, statement lock, and Tectonic checks passed again.
