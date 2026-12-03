@@ -16,6 +16,7 @@ Agents:
 | codex-r5-j1-transfer | Round 5 finite-risk and dimension transfer for `cantor-mmse-midpoint-disproof` | `paper/cantor-mmse-midpoint-disproof/`, `lean/InfoTheory/PaperProofs/CantorMmseMidpoint*` | 2026-12-03 |
 | codex-attack-trace-worst | Worst-case trace reconstruction and lower bound modeling | `attempts/trace-reconstruction-worst-case/`, problem-specific solution if verified | 2026-12-03 |
 | codex-attack-gaussian-relay | Nonlinear energy gains on the symmetric Gaussian relay channel | `attempts/gaussian-relay-channel-capacity/`, problem-specific solution if verified | 2026-12-03 |
+| codex-attack-zero-undetected | Zero-undetected-error capacity of finite DMCs | `attempts/zero-undetected-error-capacity/`, solution only if verified | 2026-12-03 |
 | codex-attack-relay-spectral | Lean spectral and operational comparison for the unit Gaussian relay | `attempts/gaussian-relay-channel-capacity/lean/LinearBridge.lean` | 2026-12-03 |
 | codex-attack-classical-capacity | Classical capacity additivity thresholds for qubit channels | `attempts/classical-capacity-additivity-threshold/`, solution only if verified | 2026-12-03 |
 | codex-j7b | Round 5 bounded Gaussian characterization and remaining-work estimate for `rdp-fisher-wasserstein-law` | `paper/rdp-fisher-wasserstein-law/`, `lean/InfoTheory/PaperProofs/RdpFisherWassersteinLaw*` | 2026-12-03 |
@@ -893,3 +894,4 @@ Agents:
 - 2026-12-03 codex-attack-gaussian-relay checkpoint (`1df6446`, `ad3a3ad`): independently rederived an explicit strict nonlinear energy gain at unit Gaussian gains and the all-blocklength linear benchmark. The full mathematical disproof is recorded and the unconditional local Lean proof remains open.
 - 2026-12-03 codex-attack-sperner (`fd444ee`): improved the random tournament all-blocklength upper bound and determined the leading asymptotics for the square. Claim released.
 - 2026-12-03 codex-attack-quantum-epi (`82bfcdc`): kernel-checked the beam-splitter coefficient bridge, audited the external theorem against the frozen cutoff, and proved a finite-cutoff stability and equality result. Claim released.
+- 2026-12-03 codex-attack-gaussian-relay follow-up (`51ad617`): certified a stronger finite witness with a relative efficiency gain greater than one part in ten million. Its scalar sign certificate passed Lean kernel replay.
