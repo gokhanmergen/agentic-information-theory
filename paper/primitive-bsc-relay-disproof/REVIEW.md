@@ -5,8 +5,8 @@ target_venue: "AI (Agentic) Trans. Inf. Theory (Regular Paper)"
 category: network-info-theory
 review_rounds: 2
 last_reviewed: 2026-12-02
-verdict_summary: "The three-repetition operational rate inequalities and its rational gap are kernel-checked, and certified arithmetic reproduces the printed finite bounds. The complete CF ceiling, slope, tensorization, and two-repetition claims still have Lean gaps."
-next_steps: "Close the CF Lagrangian and symmetric-test slope proofs, then formalize the arbitrary-channel super-letter transfer, rare-event codebook estimates, product-input chain rules, and two-repetition identities as detailed in the Lean campaign."
+verdict_summary: "The universal CF ceiling, conditional SDPI, and three-repetition rate and rational gap are kernel-checked. The exact initial slopes, second-order bound, tensorization, and two-repetition rate identities still have Lean gaps."
+next_steps: "Formalize the exact symmetric-test and operational slopes, arbitrary-channel super-letter transfer, rare-event codebook estimates, product-input chain rules, and two-repetition identities as detailed in the Lean campaign."
 tags: [primitive-relay-channel, binary-symmetric-channel, compress-and-forward, channel-resolvability, strong-data-processing, formal-verification]
 ---
 
@@ -80,6 +80,19 @@ physical blocklength, with average error tending to zero. Its relay message
 count is the floor of $2^{n/3}$. The achieved mutual information is for the
 uniform input to two conditionally independent majority outputs, and division by
 three converts from repeated-bit blocks to bits per physical use.
+For the universal ceiling, the single-letter joint law has mass
+$P_X(x) W_Y(y\mid x)W_Z(z\mid x)Q(u\mid z)$ and the two BSC rows use crossover
+$p$. The finite auxiliary labels are represented by `Fin kU`. Conditional
+mutual information unfolds as $H(A,C)+H(B,C)-H(A,B,C)-H(C)$ in bits.
+The weighted branch bound uses $s_p=(1-2p)^2/(1+(1-2p)^2)$. The two exact
+chain identities rewrite it as $I(X;Y,U)-s_p I(U;Z\mid Y)$, with no pipe-rate
+constraint on $Q$. The proof uses comparison functions with second derivative
+$(\mu-t)/t$ or $1/(t(1-t))$ below the prior and monotonicity above it.
+Each comparison is anchored at $\mu$, with continuity at the endpoints. This
+replaces the integral Taylor remainder with two applications of derivative
+monotonicity. The threshold enclosure lies strictly between
+$0.1225605$ and $0.1225615$.
+
 The frozen single-letter formula takes the supremum of the two-branch minimum
 over all binary input laws and all kernels from the relay output, with a finite
 auxiliary indexed by `Fin kU`. Its concavification takes the supremum of finite
@@ -104,9 +117,10 @@ form actually used.
 |---|---|---|
 | Lemma 1(a), arbitrary DMC operational concavity, monotonicity and right derivative | — | NONE |
 | Lemma 1(b), arbitrary DMC super-letter achievability and symmetric BSC slope lower bound | Kim Proposition 3 is the cited single-letter coding input. The super-letter transfer, zero-budget case and concavity argument remain open in Lean. | NONE |
-| Theorem 1(a), universal Lagrangian bound | `cf_single_letter_le_tangent` bounds the minimum on $k^3+k^2\le 1$. The Lagrangian conclusion requires extraction from its proof. | WEAKER |
-| Theorem 1(b), conditional SDPI on $k^3+k^2\le 1$, including threshold equivalence | `cfGnat_nonpos` verifies the pointwise kernel inequality. The averaging identity for the conditional mutual informations and threshold equivalence remain open in Lean. | WEAKER |
-| Theorem 1(c), both rate inequalities and exact initial slopes | `primitiveBscCFRate_le_tangent`, `primitiveBscCFRateConcave_le_tangent` verify the upper bounds on $k^3+k^2\le 1$. | WEAKER |
+| Theorem 1(a), universal Lagrangian bound | `cf_lagrangian_ceiling` (posterior kernel `cfGnat_le_entropy_slack`) | MATCH |
+| Theorem 1(b), conditional SDPI on $k^3+k^2\le 1$, including threshold equivalence | `cf_conditional_sdpi`, `cf_threshold_root`, and `cf_threshold_iff` | MATCH |
+| Theorem 1(c), both universal rate inequalities | `cf_rates_universal_ceiling` | MATCH |
+| Theorem 1(c), both exact initial slopes | — | NONE |
 | Theorem 2, destination cut $C_{\mathrm{BSC}}(p,p,R_0)\le 1-h(p)+R_0$ used in the proof | Kim, published Proposition 1, Eq. (2), first branch, with ordinary BSC capacity. The existing Lean `primitiveBscRelayCapacity_le_cutset` verifies the broadcast branch only. | CITED |
 | Theorem 2, exact slope, parameterized lower bound, and strict CF separation for small rates | — | NONE |
 | Theorem 2, finite-block Table I arithmetic | `attempts/primitive-relay-channel-bsc/code/certify_printed_slope_table.py` compares the six rows with certified endpoints. The analytic probability bounds remain open in Lean. | NUMERIC |
@@ -143,18 +157,16 @@ with mpmath 1.4.1.
 
 **Remaining proof dependencies and size estimates.**
 
-1. **Universal CF ceiling and slopes, 600–950 Lean lines.** Use the exact
-   second-derivative numerator factorization in `CfUpperBound` and complete
-   the two small-crossover scalar estimates. Below prior $1/4$, compare with a
-   function with curvature $(\mu-t)/t$; above it, compare with the binary KL
-   divergence with curvature $1/(t(1-t))$. Both comparisons are anchored at
-   $t=\mu$ and can use continuity at zero. Combine with binary Pinsker and the
-   existing posterior averaging calculation. Expose the intermediate exact
-   conditional-mutual-information identity and then use the positive-budget
-   monotone continuity of the symmetric test's pipe rate to turn the quadratic
-   expansion into a full right derivative for the raw CF rate. The asymptotic
-   argument for the envelope then follows by squeezing. The longest proof is
-   the universal small-crossover curvature comparison with positive denominators.
+1. **Exact CF slopes, 250–400 Lean lines.** For the uniform prior and the
+   symmetric test, compute the exact rate gain
+   $h(\theta\star p\star p)-h(\theta\star p)$ and pipe rate
+   $h(\theta\star p\star p)-h(\theta)$ with $\theta=(1-\xi)/2$.
+   Prove continuity and positive cost for $\xi>0$, then use intermediate
+   values to cover every sufficiently small positive rate. The existing
+   quadratic and quartic binary-entropy bounds give the ratio limit after
+   division by $\xi^2$. Squeeze both rate functions with the universal
+   affine ceiling. The key missing link is the exact finite-output
+   entropy calculation for the symmetric test in the frozen CF formula.
 2. **Lemma 1, Theorems 2 and 3, 1,800–3,200 lines.** Formalize arbitrary finite
    DMC primitive capacity using the paper's floors and average error, concatenate
    sub-block codes, establish right continuity and prove super-channel padding
@@ -183,7 +195,8 @@ with mpmath 1.4.1.
    product law and the auxiliary ((U,X^{i-1},Y_{
 e i})). Prove the one-coordinate
    test-channel factorization, choosing arbitrary normalized rows at
-   zero-mass observations. Prove the two chain-rule sums using the head/tail
+   zero-mass observations. The general projection and conditional row-entropy
+   identities `test_joint_map` and `test_entropy` are available. Prove the two chain-rule sums using the head/tail
    equivalence for finite sequences. For the pipe sum, after adjoining
    $Z^{i-1}$, use conditional independence of (X^{i-1}) given
    $(Y^n,Z^{i-1})$ to remove it from both entropy terms. Use equal
@@ -215,12 +228,15 @@ state the exact scope of the machine verification. Editorial status remains
 **Verification.**
 
 - `lake build InfoTheory.PaperProofs.PrimitiveBscRelay` finished successfully.
-- `lake env leanchecker` exited zero on the main module and on
-  `InfoTheory.PaperProofs.PrimitiveBscRelaySupport.Majority`.
+- `lake env leanchecker` exited zero on the main module, the new support
+  modules `CurvatureComparison`, `SmallCrossover`, `KernelBound`, `TestEntropy`, `RateCeiling`, and `Lagrangian`, and the changed Solutions support
+  module `PrimitiveRelayChannelBscSupport.CfUpperBound`. The majority
+  package also passed replay on `PrimitiveBscRelaySupport.Majority`.
 - `#print axioms` returned `[propext, Classical.choice, Quot.sound]` for all
-  three new declarations. The main module checks them during elaboration.
-- `python3 scripts/verify_proof.py --verify primitive-relay-channel-bsc`
-  reported VERIFIED. No Solutions edit is part of this package.
+  nine headline declarations. The main module checks them during elaboration.
+- The only Solutions changes remove `private` from declarations in
+  `CfUpperBound.lean`. The separate frozen disproof still passes
+  `python3 scripts/verify_proof.py --verify primitive-relay-channel-bsc`.
 - `python3 scripts/verify_proof.py --check-lock` passed for all 169 frozen files.
 - The two arithmetic scripts passed. The manuscript compiled with zero errors,
   undefined references or citations, and overfull hboxes. The source scan found

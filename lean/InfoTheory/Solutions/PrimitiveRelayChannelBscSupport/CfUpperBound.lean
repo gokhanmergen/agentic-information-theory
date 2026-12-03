@@ -24,7 +24,7 @@ open InfoTheory.Known.Certificates.PrimitiveRelayChannelBsc
 
 namespace InfoTheory.Solutions.PrimitiveRelayChannelBscSupport
 
-private lemma probDist_ext {α : Type*} [Fintype α] {P Q : ProbDist α}
+lemma probDist_ext {α : Type*} [Fintype α] {P Q : ProbDist α}
     (h : ∀ a, P.pmf a = Q.pmf a) : P = Q := by
   cases P; cases Q
   congr
@@ -115,7 +115,7 @@ private lemma cfGnat_poly_cleared (k δ u : ℝ) :
   ring
 
 /-- Exact rational identity for the numerator `N(μ - u)` of the second derivative of `cfGnat`. -/
-private lemma cfGnat_poly_identity {k δ u w vμ α q vt vx vy : ℝ}
+lemma cfGnat_poly_identity {k δ u w vμ α q vt vx vy : ℝ}
     (hw : w = (1 - k ^ 2) / 4) (hvμ : vμ = (1 / 4 : ℝ) - k ^ 2 * δ ^ 2)
     (hα : α = ((1 / 4 : ℝ) - δ ^ 2) / vμ) (hq : q = 1 - 2 * k * δ * u / vμ)
     (hvt : vt = vμ * q - u ^ 2) (hvx : vx = w * α * q + k ^ 2 * α ^ 2 * vt)
@@ -615,7 +615,7 @@ private lemma binaryEntropy_eq_neg_div_log2 {x : ℝ} (hx0 : 0 ≤ x) (hx1 : x �
   rw [negPLogP_eq_neg_mul_log hx0, negPLogP_eq_neg_mul_log (by linarith)]
   ring
 
-private lemma binaryEntropy_sub_weighted_eq_klNat {ι : Type*} [Fintype ι]
+lemma binaryEntropy_sub_weighted_eq_klNat {ι : Type*} [Fintype ι]
     (w r : ι → ℝ) (b : ℝ) (hw1 : ∑ i : ι, w i = 1)
     (hr0 : ∀ i, 0 ≤ r i) (hr1 : ∀ i, r i ≤ 1) (hb0 : 0 < b) (hb1 : b < 1)
     (hmean : ∑ i : ι, w i * r i = b) :
@@ -651,7 +651,7 @@ private lemma binaryEntropy_sub_weighted_eq_klNat {ι : Type*} [Fintype ι]
   field_simp [hlog2]
   ring
 
-private lemma shannonEntropy_bool_pair_sub {ι : Type*} [Fintype ι]
+lemma shannonEntropy_bool_pair_sub {ι : Type*} [Fintype ι]
     (P : ProbDist (Bool × ι)) (r : ι → ℝ)
     (hr0 : ∀ u, 0 ≤ r u) (hr1 : ∀ u, r u ≤ 1)
     (hpmf_true : ∀ u, P.pmf (true, u) = P.snd.pmf u * r u)
@@ -672,7 +672,7 @@ private lemma shannonEntropy_bool_pair_sub {ι : Type*} [Fintype ι]
     simp_rw [hterm, Finset.sum_add_distrib]
   linarith
 
-private lemma map_fst_eq {α β γ : Type*} [Fintype α] [Fintype β] [Fintype γ]
+lemma map_fst_eq {α β γ : Type*} [Fintype α] [Fintype β] [Fintype γ]
     (P : ProbDist α) (f : α → β) (g : α → γ) :
     (P.map (fun a => (f a, g a))).fst = P.map f := by
   classical
@@ -684,7 +684,7 @@ private lemma map_fst_eq {α β γ : Type*} [Fintype α] [Fintype β] [Fintype �
   · simp [hb]
   · simp [hb]
 
-private lemma map_snd_eq {α β γ : Type*} [Fintype α] [Fintype β] [Fintype γ]
+lemma map_snd_eq {α β γ : Type*} [Fintype α] [Fintype β] [Fintype γ]
     (P : ProbDist α) (f : α → β) (g : α → γ) :
     (P.map (fun a => (f a, g a))).snd = P.map g := by
   classical
@@ -699,7 +699,7 @@ private lemma map_snd_eq {α β γ : Type*} [Fintype α] [Fintype β] [Fintype �
 /-! ### 5. CF joint distribution helpers (split for fast elaboration) -/
 
 /-- The single-letter CF joint distribution on `Bool × (Bool × Bool) × Fin kU`. -/
-private def cfJoint (p : ℝ) (hp0 : 0 ≤ p) (hp1 : p ≤ 1)
+def cfJoint (p : ℝ) (hp0 : 0 ≤ p) (hp1 : p ≤ 1)
     {kU : ℕ} (Px : ProbDist Bool) (Q : DMC Bool (Fin kU)) :
     ProbDist (Bool × (Bool × Bool) × Fin kU) where
   pmf := fun t =>
@@ -715,7 +715,7 @@ private def cfJoint (p : ℝ) (hp0 : 0 ≤ p) (hp1 : p ≤ 1)
       rw [← Fintype.sum_prod_type]; exact W.sum_one x
     simp_rw [← Finset.mul_sum, hW, mul_one, Px.sum_one]
 
-private lemma cfJoint_map_x {p : ℝ} (hp0 : 0 ≤ p) (hp1 : p ≤ 1)
+lemma cfJoint_map_x {p : ℝ} (hp0 : 0 ≤ p) (hp1 : p ≤ 1)
     {kU : ℕ} (Px : ProbDist Bool) (Q : DMC Bool (Fin kU)) :
     (cfJoint p hp0 hp1 Px Q).map (fun t => t.1) = Px := by
   classical
@@ -724,7 +724,7 @@ private lemma cfJoint_map_x {p : ℝ} (hp0 : 0 ≤ p) (hp1 : p ≤ 1)
   have hQ := Q.sum_one
   cases x <;> simp [bscRelayBroadcast, ← Finset.mul_sum, hQ] <;> ring
 
-private lemma cfJoint_map_y_pmf {p : ℝ} (hp0 : 0 ≤ p) (hp1 : p ≤ 1)
+lemma cfJoint_map_y_pmf {p : ℝ} (hp0 : 0 ≤ p) (hp1 : p ≤ 1)
     {kU : ℕ} (Px : ProbDist Bool) (Q : DMC Bool (Fin kU)) (y : Bool) :
     ((cfJoint p hp0 hp1 Px Q).map (fun t => t.2.1.1)).pmf y =
       if y then p + (1 - 2 * p) * Px.pmf true else 1 - (p + (1 - 2 * p) * Px.pmf true) := by
@@ -735,7 +735,7 @@ private lemma cfJoint_map_y_pmf {p : ℝ} (hp0 : 0 ≤ p) (hp1 : p ≤ 1)
   have hQ := Q.sum_one
   cases y <;> simp [bscRelayBroadcast, ← Finset.mul_sum, hQ, hfalse] <;> ring
 
-private lemma cfJoint_map_yr_pmf {p : ℝ} (hp0 : 0 ≤ p) (hp1 : p ≤ 1)
+lemma cfJoint_map_yr_pmf {p : ℝ} (hp0 : 0 ≤ p) (hp1 : p ≤ 1)
     {kU : ℕ} (Px : ProbDist Bool) (Q : DMC Bool (Fin kU)) (yr : Bool) :
     ((cfJoint p hp0 hp1 Px Q).map (fun t => t.2.1.2)).pmf yr =
       if yr then p + (1 - 2 * p) * Px.pmf true else 1 - (p + (1 - 2 * p) * Px.pmf true) := by
@@ -746,7 +746,7 @@ private lemma cfJoint_map_yr_pmf {p : ℝ} (hp0 : 0 ≤ p) (hp1 : p ≤ 1)
   have hQ := Q.sum_one
   cases yr <;> simp [bscRelayBroadcast, ← Finset.mul_sum, hQ, hfalse] <;> ring
 
-private lemma cfJoint_map_yru_pmf {p : ℝ} (hp0 : 0 ≤ p) (hp1 : p ≤ 1)
+lemma cfJoint_map_yru_pmf {p : ℝ} (hp0 : 0 ≤ p) (hp1 : p ≤ 1)
     {kU : ℕ} (Px : ProbDist Bool) (Q : DMC Bool (Fin kU)) (yr : Bool) (u : Fin kU) :
     ((cfJoint p hp0 hp1 Px Q).map (fun t => (t.2.1.2, t.2.2))).pmf (yr, u) =
       (if yr then p + (1 - 2 * p) * Px.pmf true else 1 - (p + (1 - 2 * p) * Px.pmf true)) *
@@ -770,7 +770,7 @@ private lemma cfJoint_map_yru_pmf {p : ℝ} (hp0 : 0 ≤ p) (hp1 : p ≤ 1)
   simp_rw [hcol]
   cases yr <;> simp [bscRelayBroadcast, hfalse] <;> ring
 
-private lemma cfJoint_map_xu_pmf {p : ℝ} (hp0 : 0 ≤ p) (hp1 : p ≤ 1)
+lemma cfJoint_map_xu_pmf {p : ℝ} (hp0 : 0 ≤ p) (hp1 : p ≤ 1)
     {kU : ℕ} (Px : ProbDist Bool) (Q : DMC Bool (Fin kU)) (x : Bool) (u : Fin kU) :
     ((cfJoint p hp0 hp1 Px Q).map (fun t => (t.1, t.2.2))).pmf (x, u) =
       Px.pmf x * ((if x = false then 1 - p else p) * Q.trans false u +
@@ -792,7 +792,7 @@ private lemma cfJoint_map_xu_pmf {p : ℝ} (hp0 : 0 ≤ p) (hp1 : p ≤ 1)
   simp_rw [hcol]
   cases x <;> simp [bscRelayBroadcast] <;> ring
 
-private lemma cfJoint_map_yu_pmf {p : ℝ} (hp0 : 0 ≤ p) (hp1 : p ≤ 1)
+lemma cfJoint_map_yu_pmf {p : ℝ} (hp0 : 0 ≤ p) (hp1 : p ≤ 1)
     {kU : ℕ} (Px : ProbDist Bool) (Q : DMC Bool (Fin kU)) (u : Fin kU) :
     ((cfJoint p hp0 hp1 Px Q).map (fun t => (t.2.1.1, t.2.2))).pmf (true, u) =
       p * ((cfJoint p hp0 hp1 Px Q).map (fun t => (t.1, t.2.2))).pmf (false, u) +
@@ -816,7 +816,7 @@ private lemma cfJoint_map_yu_pmf {p : ℝ} (hp0 : 0 ≤ p) (hp1 : p ≤ 1)
   simp [bscRelayBroadcast]
   ring
 
-private lemma cfJoint_markov_Q {p : ℝ} (hp0 : 0 ≤ p) (hp1 : p ≤ 1)
+lemma cfJoint_markov_Q {p : ℝ} (hp0 : 0 ≤ p) (hp1 : p ≤ 1)
     {kU : ℕ} (Px : ProbDist Bool) (Q : DMC Bool (Fin kU)) :
     let J := cfJoint p hp0 hp1 Px Q
     let PUYrXY := J.map (fun t => (t.2.2, t.2.1.2, (t.1, t.2.1.1)))
@@ -916,7 +916,7 @@ private lemma cfJoint_markov_Q {p : ℝ} (hp0 : 0 ≤ p) (hp1 : p ≤ 1)
   rw [hsum_eq]
   ring
 
-private lemma cfJoint_H_PXYU {p : ℝ} (hp0 : 0 ≤ p) (hp1 : p ≤ 1)
+lemma cfJoint_H_PXYU {p : ℝ} (hp0 : 0 ≤ p) (hp1 : p ≤ 1)
     {kU : ℕ} (Px : ProbDist Bool) (Q : DMC Bool (Fin kU)) :
     let J := cfJoint p hp0 hp1 Px Q
     shannonEntropy (J.map (fun t => (t.1, (t.2.1.1, t.2.2)))) =

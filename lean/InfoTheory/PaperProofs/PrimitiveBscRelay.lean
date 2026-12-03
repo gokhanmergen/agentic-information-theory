@@ -1,4 +1,5 @@
 import InfoTheory.PaperProofs.PrimitiveBscRelaySupport.Majority
+import InfoTheory.PaperProofs.PrimitiveBscRelaySupport.Lagrangian
 
 /-!
 # Results of the symmetric primitive BSC relay manuscript
@@ -6,6 +7,10 @@ import InfoTheory.PaperProofs.PrimitiveBscRelaySupport.Majority
 The three-repetition majority witness is stated using the operational capacity with an
 all-sufficiently-large-blocklength achievability quantifier, deterministic encoders,
 deterministic relay and decoder, and the physical bit-pipe rate `1 / 3`.
+
+The universal CF ceiling uses the frozen single-letter two-branch minimum and its
+time-shared envelope. The bound on the posterior kernel is in nats, and averaging
+divides by `Real.log 2` to obtain the rate inequalities in bits.
 -/
 
 -- Fail the build if any headline result depends on a non-standard axiom.
@@ -13,7 +18,13 @@ run_cmd do
   for result in [
       ``InfoTheory.PaperProofs.PrimitiveBscRelay.majority_three_rate,
       ``InfoTheory.PaperProofs.PrimitiveBscRelay.majority_three_gap_of_entropy_gap,
-      ``InfoTheory.PaperProofs.PrimitiveBscRelay.majority_three_rational_gap] do
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.majority_three_rational_gap,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.cfGnat_le_entropy_slack,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.cf_lagrangian_ceiling,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.cf_conditional_sdpi,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.cf_threshold_root,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.cf_threshold_iff,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.cf_rates_universal_ceiling] do
     let axioms ← Lean.collectAxioms result
     let extra := axioms.filter fun ax => !#[``propext, ``Classical.choice, ``Quot.sound].contains ax
     unless extra.isEmpty do
