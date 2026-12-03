@@ -15,7 +15,7 @@ Agents:
 |---|---|---|---|
 | codex-attack-bc | General broadcast capacity and the frozen Marton-tightness claim | `attempts/broadcast-channel/`, `attempts/marton-inner-bound-tightness/`, problem-specific solutions if verified | 2026-12-03 |
 | codex-attack-li-li | Verify the Braverman–He Li–Li counterexample against the frozen statement | `attempts/undirected-network-coding-li-li/`, `lean/InfoTheory/Solutions/UndirectedNetworkCodingLiLi*` | 2026-12-03 |
-| codex-attack-bsc | Low-rate binary symmetric channel reliability function | `attempts/bsc-reliability-function/`, problem-specific solution if verified | 2026-12-03 |
+| codex-attack-gv | Asymptotic binary Gilbert–Varshamov tightness | `attempts/gilbert-varshamov-binary/`, problem-specific solution if verified | 2026-12-03 |
 | codex-attack-npt | Existence of NPT bound entanglement | `attempts/npt-bound-entanglement/`, problem-specific solution if verified | 2026-12-03 |
 | codex-attack-c7 | Shannon capacity of the seven-cycle | `attempts/shannon-capacity-c7/`, problem-specific solution if verified | 2026-12-03 |
 | codex-j2 | Round 4 editorial and probabilistic Euler–forest verification for `witsenhausen-forest-subadditivity` | `paper/witsenhausen-forest-subadditivity/`, `lean/InfoTheory/PaperProofs/WitsenhausenForestSubadditivity*` | 2026-12-03 |
@@ -100,6 +100,8 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-03 codex-attack-bsc (unrefereed). Used a subsequence-preserving straight-line converse to equate the liminf reliability conjecture with liminf binary Gilbert–Varshamov tightness. Passed 72 exact finite checks. Claim released.
 
 - 2026-12-03 codex-attack-depolarizing (`f2361ad`, `1698905`, `ce122da`, unrefereed). Proved a uniform Dicke-to-Gaussian coherent-information estimate and certified $p_0>0.2031396$ with two interval implementations. Capacity and the zero-capacity threshold remain open. Claim released.
 - 2026-12-03 codex-attack-gaussian-ic (`1e4e6d0`, unrefereed). Proved closure, a uniform truncation error, and an explicit exact peak-power cap for each positively weighted support direction of Gaussian HK with coded time sharing. Operational equality remains open. Claim released.
