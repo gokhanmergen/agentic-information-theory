@@ -205,6 +205,134 @@ theorem bec_entropy_deficit_quadratic {q p : ℝ} (hq : 0 < q) (hq' : q < 1 / 2)
       dsimp only [c]
       field_simp [hq.ne', (sub_pos.mpr hq₁).ne', hl.ne']
 
+private theorem convexOn_neg_binEntropy_sub_sq :
+    ConvexOn ℝ (Icc (0 : ℝ) 1) (fun u => -Real.binEntropy u - 2*u^2) := by
+  let f (u : ℝ) := -Real.binEntropy u - 2*u^2
+  let f₁ (u : ℝ) := -(Real.log (1-u) - Real.log u)-4*u
+  let f₂ (u : ℝ) := 1/(u*(1-u))-4
+  have hcont : Continuous f := Real.binEntropy_continuous.neg.sub (continuous_const.mul (continuous_id.pow 2))
+  have h₁ (u : ℝ) (hu : u ∈ Ioo (0 : ℝ) 1) : HasDerivAt f (f₁ u) u := by
+    have h := (Real.hasDerivAt_binEntropy hu.1.ne' hu.2.ne).neg.sub
+      (((hasDerivAt_id u).pow 2).const_mul 2)
+    convert h using 1
+    · rfl
+    · simp [f₁]
+      ring
+  have h₂ (u : ℝ) (hu : u ∈ Ioo (0 : ℝ) 1) : HasDerivAt f₁ (f₂ u) u := by
+    have h := (logRatio_hasDerivAt hu.1 hu.2).neg.sub ((hasDerivAt_id u).const_mul 4)
+    convert h using 1
+    · rfl
+    · change 1/(u*(1-u))-4 = -(-1/(u*(1-u)))-4*1
+      ring
+  refine convexOn_of_hasDerivWithinAt2_nonneg (convex_Icc _ _) hcont.continuousOn
+    (f' := f₁) (f'' := f₂) ?_ ?_ ?_
+  · intro u hu
+    rw [interior_Icc] at hu
+    exact (h₁ u hu).hasDerivWithinAt
+  · intro u hu
+    rw [interior_Icc] at hu
+    exact (h₂ u hu).hasDerivWithinAt
+  · intro u hu
+    rw [interior_Icc] at hu
+    have hpos : 0 < u * (1-u) := mul_pos hu.1 (sub_pos.mpr hu.2)
+    exact sub_nonneg.mpr ((le_div_iff₀ hpos).mpr (by nlinarith [sq_nonneg (2*u-1)]))
+
+/-- The entropy gain of mixing two Bernoulli laws, with the bit-normalized
+quadratic constant from the manuscript's flag-information bound. -/
+theorem bec_bernoulli_mixing_gain {ε p r : ℝ} (he₀ : 0 ≤ ε) (he₁ : ε ≤ 1)
+    (hp : p ∈ Icc (0 : ℝ) 1) (hr : r ∈ Icc (0 : ℝ) 1) :
+    2*ε*(1-ε)*(r-p)^2/Real.log 2 ≤
+      binaryEntropy ((1-ε)*p+ε*r) - (1-ε)*binaryEntropy p - ε*binaryEntropy r := by
+  have he : 0 ≤ 1-ε := sub_nonneg.mpr he₁
+  have hs : (1-ε)+ε = 1 := by ring
+  have hm : (1-ε)*p+ε*r ∈ Icc (0 : ℝ) 1 := by
+    exact (convex_Icc _ _ hp hr he he₀ hs)
+  have hj := convexOn_neg_binEntropy_sub_sq.2 hp hr he he₀ hs
+  simp only [smul_eq_mul] at hj
+  rw [InfoTheory.Known.binaryEntropy_eq_binEntropy hm.1 hm.2,
+    InfoTheory.Known.binaryEntropy_eq_binEntropy hp.1 hp.2,
+    InfoTheory.Known.binaryEntropy_eq_binEntropy hr.1 hr.2]
+  have hl : 0 < Real.log 2 := Real.log_pos (by norm_num)
+  have hright :
+      Real.binEntropy ((1-ε)*p+ε*r) / Real.log 2 -
+        (1-ε)*(Real.binEntropy p / Real.log 2) - ε*(Real.binEntropy r / Real.log 2) =
+      (Real.binEntropy ((1-ε)*p+ε*r) - (1-ε)*Real.binEntropy p - ε*Real.binEntropy r) /
+        Real.log 2 := by ring
+  rw [hright]
+  refine div_le_div_of_nonneg_right ?_ hl.le
+  nlinarith only [hj]
+
+/-- The per-fiber flag-information lower bound with the paper's exact
+coefficient. Here r is the erased reconstruction parameter and
+p is the source parameter certified by the reverse BSC identity. -/
+theorem bec_flag_information_lower {ε q r : ℝ} (he₀ : 0 ≤ ε) (he₁ : ε ≤ 1)
+    (hq : 0 < q) (hq' : q < 1/2) (hr : r ∈ Icc (0 : ℝ) 1) :
+    let p := becNoise q r
+    becGapCoefficient ε q * (1-binaryEntropy p) ≤
+      binaryEntropy ((1-ε)*p+ε*r) - (1-ε)*binaryEntropy p - ε*binaryEntropy r := by
+  dsimp only
+  let p := becNoise q r
+  let t := 1-2*q
+  have ht : 0 < t := by dsimp [t]; linarith
+  have hp₀ : q ≤ p := le_add_of_nonneg_right (mul_nonneg ht.le hr.1)
+  have hp₁ : p ≤ 1-q := by
+    have h := mul_le_mul_of_nonneg_left hr.2 ht.le
+    dsimp only [p, t, becNoise] at h ⊢
+    linarith
+  have hdef := bec_entropy_deficit_quadratic hq hq' ⟨hp₀,hp₁⟩
+  have hln : 0 < Real.log 2 := Real.log_pos (by norm_num)
+  have hq'1 : 0 < 1-q := by linarith
+  have hden : 0 < 2*q*(1-q)*Real.log 2 := by positivity
+  have hdef' := (le_div_iff₀ hden).mp hdef
+  have he := sub_nonneg.mpr he₁
+  have hpos : 0 ≤ 8*ε*(1-ε)*q^2/(t^2*Real.log 2) := by positivity
+  have hJ := bec_bernoulli_mixing_gain he₀ he₁ ⟨hq.le.trans hp₀,hp₁.trans (by linarith)⟩ hr
+  have hd : r-p = (2*q/t)*(p-1/2) := by
+    rw [div_mul_eq_mul_div]
+    apply (eq_div_iff ht.ne').mpr
+    dsimp only [t, p, becNoise]
+    ring
+  apply le_trans _ hJ
+  calc
+    _ = (8*ε*(1-ε)*q^2/(t^2*Real.log 2)) * ((1-binaryEntropy p)*(2*q*(1-q)*Real.log 2)) := by
+      unfold becGapCoefficient
+      dsimp only [t]
+      field_simp [ht.ne',hln.ne']
+      ring
+    _ ≤ (8*ε*(1-ε)*q^2/(t^2*Real.log 2))*(p-1/2)^2 :=
+      mul_le_mul_of_nonneg_left hdef' hpos
+    _ = _ := by rw [hd]; field_simp [ht.ne',hln.ne']; ring
+
+/-- Average the exact first component bound with arbitrary finite mixing
+weights, using the posterior affine relation in each fiber. -/
+theorem bec_flag_information_average {V : Type*} [Fintype V] {ε q : ℝ}
+    (w : ProbDist V) (r : V → ℝ) (he₀ : 0 ≤ ε) (he₁ : ε ≤ 1)
+    (hq : 0 < q) (hq' : q < 1/2) (hr : ∀ v, r v ∈ Icc (0 : ℝ) 1) :
+    let p := fun v => becNoise q (r v)
+    becGapCoefficient ε q * (∑ v, w.pmf v * (1-binaryEntropy (p v))) ≤
+      ∑ v, w.pmf v * (binaryEntropy ((1-ε)*p v+ε*r v) -
+        (1-ε)*binaryEntropy (p v) - ε*binaryEntropy (r v)) := by
+  dsimp only
+  rw [Finset.mul_sum]
+  refine Finset.sum_le_sum fun v _ => ?_
+  rw [mul_left_comm (becGapCoefficient ε q)]
+  exact mul_le_mul_of_nonneg_left
+    (bec_flag_information_lower he₀ he₁ hq hq' (hr v)) (w.nonneg v)
+
+/-- Average the erased-branch BSC contraction over the forward alphabet,
+with separate probability weights on every recompression fiber. -/
+theorem bec_bsc_entropy_contraction_average {U V : Type*} [Fintype U] [Fintype V]
+    {q : ℝ} (hq : 0 < q) (hq' : q < 1/2) (w : ProbDist V)
+    (s : V → ProbDist U) (r : V → U → ℝ) (hr : ∀ v u, r v u ∈ Icc (0 : ℝ) 1) :
+    (∑ v, w.pmf v * (binaryEntropy (∑ u, (s v).pmf u * becNoise q (r v u)) -
+      ∑ u, (s v).pmf u * binaryEntropy (becNoise q (r v u)))) ≤
+    (1-2*q)^2 * (∑ v, w.pmf v * (binaryEntropy (∑ u, (s v).pmf u * r v u) -
+      ∑ u, (s v).pmf u * binaryEntropy (r v u))) := by
+  rw [Finset.mul_sum]
+  refine Finset.sum_le_sum fun v _ => ?_
+  rw [mul_left_comm ((1-2*q)^2)]
+  exact mul_le_mul_of_nonneg_left (bec_bsc_entropy_contraction hq hq' (s v) (r v) (hr v)) (w.nonneg v)
+
 end
 
 end InfoTheory.PaperProofs.CascadeRateDistortion

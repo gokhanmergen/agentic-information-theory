@@ -12,7 +12,7 @@ noncomputable section
 
 variable {A B C X W : Type*} [Fintype A] [Fintype B] [Fintype C] [Fintype X] [Fintype W]
 
-private theorem probability_dist_ext {U V : ProbDist A}
+theorem probability_dist_ext {U V : ProbDist A}
     (h : ∀ t, U.pmf t = V.pmf t) : U = V := by
   cases U
   cases V
@@ -114,7 +114,7 @@ private theorem erasure_joint_project (P : ProbDist (X × W)) (f : X × W → B)
   exact projection_map_pmf P Prod.fst ε he₀ he₁ f
 
 
-private theorem entropy_injective_projection (P : ProbDist A) (f : A → B)
+theorem entropy_injective_projection (P : ProbDist A) (f : A → B)
     (hf : Function.Injective f) : shannonEntropy (P.map f) = shannonEntropy P := by
   classical
   unfold shannonEntropy
@@ -133,7 +133,7 @@ private theorem entropy_injective_projection (P : ProbDist A) (f : A → B)
       rw [Finset.sum_image hf.injOn]
       simp only [map_pmf_apply_of_injective P hf]
 
-private theorem project_fst (P : ProbDist (X × W)) : P.map Prod.fst = P.fst := by
+theorem project_fst (P : ProbDist (X × W)) : P.map Prod.fst = P.fst := by
   classical
   have h (x : X) : (P.map Prod.fst).pmf x = P.fst.pmf x := by
     rw [map_pmf_apply, Fintype.sum_prod_type, Finset.sum_eq_single x]
@@ -143,7 +143,7 @@ private theorem project_fst (P : ProbDist (X × W)) : P.map Prod.fst = P.fst := 
     · simp
   exact probability_dist_ext h
 
-private theorem project_snd (P : ProbDist (X × W)) : P.map Prod.snd = P.snd := by
+theorem project_snd (P : ProbDist (X × W)) : P.map Prod.snd = P.snd := by
   classical
   have h (w : W) : (P.map Prod.snd).pmf w = P.snd.pmf w := by
     rw [map_pmf_apply, Fintype.sum_prod_type, Finset.sum_comm, Finset.sum_eq_single w]
@@ -623,7 +623,7 @@ theorem erasure_corner_information_gap_of_bounds
     hsource hforward ha hb
 
 
-private theorem hamming_error_of_projection (P : ProbDist A) (x z : A → Bool) :
+theorem hamming_error_of_projection (P : ProbDist A) (x z : A → Bool) :
     estErrorProb (P.map (fun a => (x a,z a))) id =
       ∑ a, if z a ≠ x a then P.pmf a else 0 := by
   classical

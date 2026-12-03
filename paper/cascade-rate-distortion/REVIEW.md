@@ -5,8 +5,8 @@ target_venue: "AI (Agentic) Trans. Inf. Theory (Regular Paper or Correspondence)
 category: source-coding
 review_rounds: 4
 last_reviewed: 2026-12-03
-verdict_summary: "The exact erasure-corner gap now follows directly from the product-form law and joint Hamming constraint in Lean. The scalar entropy bounds and certified finite formula evaluations are checked. The four full theorem proofs still require Lean work."
-next_steps: "Lift the verified scalar entropy bounds to conditional information and compute the explicit erasure witnesses. The other gaps are tensorization, the Gaussian operational converse, quantized-law transfer, and the prior-art checks recorded in Round 4."
+verdict_summary: "Lean verifies erasure-corner outer membership, the explicit witness rates, the exact gap identity, and the averaged conditional-law estimates. The inner-region assembly and the other three full theorems still require Lean work."
+next_steps: "Derive the posterior hypotheses at the saturated erasure corner and assemble the universal inner-region bound. The other gaps are tensorization, the Gaussian operational converse, quantized-law transfer, and the prior-art checks recorded in Round 4."
 tags: [cascade-source-coding, rate-distortion, side-information, exponential-family, outer-bound, distortion-accumulation]
 ---
 
@@ -528,3 +528,94 @@ manuscript has one formal-verification remark, passed the standalone
 source scan, and retains all four theorem statements byte-for-byte.
 The temporary site build passed. The 192-bit Arb certificate reproduced
 the finite evaluation and all six Table I and four Table III rows.
+
+## Lean campaign (2026-12-03), Round 5
+
+### Current formal coverage
+
+| Paper result | Lean theorem or source | Verdict |
+|---|---|---|
+| Theorem 1, outer-region tensorization and finite-alphabet operational characterization | — | NONE |
+| Theorem 2, quadratic-Gaussian operational converse and witness | — | NONE |
+| Theorem 3, finite-alphabet suboptimality and unbounded gap | — | NONE |
+| Theorem 4, binary-erasure Wyner–Ziv corner | — | NONE |
+| Theorem 3(2), finite evaluations at \(\Delta=1/200\), \(L=9\) | `verification/certify_closed_form_bounds.py` | NUMERIC |
+| Table I, six Gaussian grid rows | `verification/certify_closed_form_bounds.py` | NUMERIC |
+| Table III, four erasure rows | `verification/certify_closed_form_bounds.py` | NUMERIC |
+| Published CSE inner and outer inclusions | Cuff, Su, and El Gamal, IEEE ISIT 2009, Eqs. (3)–(4), Theorems 3.1 and 4.1 | CITED |
+
+| Checked component of Theorem 4 | Lean theorem | Verdict |
+|---|---|---|
+| Part 1, binary-erasure outer membership at the stated \(R_1,R_2,D\) | `bec_corner_outer_membership` | MATCH |
+| Part 2, exact first rate, Hamming distortion and the two second-rate objectives | `bec_corner_witness_rates`, `bec_relay_strict` | MATCH |
+| Part 3, exact information-gap identity for the full product law | `erasure_corner_information_gap_of_product_form` | MATCH |
+| Conditional entropy and conditional information as averages over positive-mass fibers | `corner_condEntropy_eq_slice_sum`, `corner_condMutualInfo_eq_slice_sum` | MATCH |
+| First gap component for a shared forwarded marginal and a reverse-BSC posterior relation | `bec_flag_information_of_conditional_laws` | MATCH |
+| Erased-branch BSC conditional-information contraction for the actual two projected laws | `bec_bsc_contraction_of_conditional_laws` | MATCH |
+| From entropy and Hamming-error equality to exact reverse BSC factorization and the affine posterior after coarsening | `bec_reverse_bsc_factor_of_entropy_eq`, `bec_posterior_map_of_reverse_bsc` | MATCH |
+
+Unfolding the witness law gives the mass
+\(\frac12\operatorname{BSC}_q(b\mid x)\operatorname{BEC}_\varepsilon(y\mid x)\).
+The reconstruction returns \(y\) when present and \(b\) on erasure. The
+finite-alphabet outer-membership theorem reindexes the same bit by
+\(\mathrm{Fin}(2)\) and proves both Markov conditions through the
+product witness. The verified second-rate calculations use
+\(R_2=1\) for recompression and
+\(R_2=1-h_2(q)+h_2((1-\varepsilon)q)\) for relaying.
+The first component bound has the manuscript's coefficient and uses
+the actual flag, forwarded and reconstructed law. The contraction
+uses the common \((U,V)\) marginal and the exact coefficient
+\((1-2q)^2\). Positive-mass denominators are explicit and null rows
+carry zero weight.
+
+### Cited hypotheses audit
+
+| Source input | Published source | Faithfulness | Action |
+|---|---|---|---|
+| CSE inner inclusion | P. Cuff, H.-I. Su, and A. El Gamal, *Proc. IEEE ISIT* 2009, p. 1201, Theorem 3.1 and Eq. (3). [Published proceedings PDF](https://isl.stanford.edu/~abbas/papers/Cascade%20Multiterminal%20Source%20Coding.pdf#page=3) | Yes. The published region uses strict constraints and \(p_0(x,y)p(u,v\mid x)p(z\mid y,u,v)\). The manuscript calls the forwarded auxiliary \(V\), corresponding to the published \(U\). | Retained as manuscript provenance. No operational premise enters a new Lean theorem. |
+| CSE outer inclusion | Same proceedings, p. 1201, Eq. (4) and Theorem 4.1. [Published proceedings PDF](https://isl.stanford.edu/~abbas/papers/Cascade%20Multiterminal%20Source%20Coding.pdf#page=3) | Yes. Weak inequalities under \(p_0(x,y)p(u\mid x)p(z\mid y,u)\) for the published excess-distortion model. | Retained as manuscript provenance. Membership of the explicit witness follows from the product-form region definition. |
+| Wyner–Ziv characterization | A. D. Wyner and J. Ziv, *IEEE Trans. Inf. Theory* 22(1), 1976, Theorem 1 and Eqs. (12)–(16). [Published PDF](https://www.mit.edu/~6.454/www_fall_2001/kusuma/wynerziv.pdf) | Yes for the finite-alphabet decoder-side-information expected-distortion setting. | Retained as provenance. The finite witness rates and conditional estimates are proved directly in Lean. |
+| Strong data processing background | R. Ahlswede and P. Gács, *Ann. Probab.* 4(6), 1976, Eq. (2.8) and Theorem 5(a). [Published PDF](https://cs-web.bu.edu/faculty/gacs/papers/spreading.pdf) | Yes as provenance for contraction coefficients. | Retained as background. The stated BSC contraction is proved directly. |
+
+### Remaining effort by NONE row
+
+| Result | New Lean | Infrastructure and hardest step |
+|---|---:|---|
+| Theorem 1 | 900–1,700 lines | Add finite-block coordinate marginals and rate/distortion sums. Encode the expected-distortion operational conventions and the concatenation/time-sharing limit. The hardest step is preserving the relay Markov condition while deriving both finite-block rate inequalities and the regularized operational identity. |
+| Theorem 2 | 3,500–7,000 lines | Add finite-messaging conditional Gaussian densities, differentiable vector posterior means, positive Jacobian and change of variables, and the needed differential-entropy identities. The hardest step is proving global injectivity of the conditional posterior-mean map on every relevant message cell and applying change of variables under the exact measurability and integrability hypotheses. |
+| Theorem 3 | 1,500–3,000 lines after Theorem 2 | Formalize finite quantizers, tail-moment and distortion transfer, explicit outer witnesses, and the operational lifting of codes between finite and continuous laws. The hardest step is constructing the lifting with uniform error terms sufficient for both the strict example and the unbounded-gap sequence. The finite arithmetic is separately certified. |
+| Theorem 4 | 300–700 lines | Feed actual projected conditional laws into the verified estimates. First express the saturated conditional entropy and reconstruction error on the \((U,V,\widehat X)\) fibers. The verified reverse-factor and coarsening theorems then identify the posteriors. Derive the erased-branch residual-information bound by the chain rule, apply the final coefficient comparison, and instantiate the extreme inner witnesses and finite time-sharing inequality. The hardest step is preserving the correct rate and Hamming constraints through the inner-region representation. |
+
+**Remaining effort:** about 6,200–12,400 new Lean lines, with the Gaussian
+converse dominating. The erasure-corner completion is independent of it.
+
+Theorem 4 can be finished in four dependent steps. First, derive the
+saturated erased-law entropy \(H(X\mid U,V,\widehat X)=h_2(q)\) from the
+first-rate equality and the forward Markov identity, and rewrite the
+error \(q\) as the Hamming error of the \(\widehat X\) projection
+(60–120 lines). Next, apply the verified reverse-BSC factorization and
+coarsen the conditioning tuple to \((U,V)\) and \(V\). Transport the
+nonerased law via its zero Hamming error and apply both conditional-law
+estimates (70–170 lines). Expand the erased-branch chain rule using the
+reverse Markov equality, then apply `bec_gap_from_component_bounds`
+(45–100 lines). Finally, form the two singleton-auxiliary inner witnesses
+and lift the universal bound to admissible finite mixtures. Positive
+components must first satisfy the published corner at equality, using
+`bec_corner_time_sharing` and the erased-branch Wyner–Ziv inequality
+(125–310 lines).
+
+### Verification
+
+`lake build InfoTheory.PaperProofs.CascadeRateDistortion` passed with
+6,435 jobs. `lake env leanchecker` exited zero independently on
+`InfoTheory.PaperProofs.CascadeRateDistortion` and its five changed
+support modules `ErasureInformation`, `ErasureComponentBounds`,
+`ErasureAveraging`, `ErasureConditionalBounds`, and `ErasureWitnessRates`.
+The 33 distinct `#print axioms` reports showed only `propext`,
+`Classical.choice`, and `Quot.sound`. The 192-bit Arb certificate under
+`python-flint==0.8.0` reproduced the finite inequality and all six Table I
+and four Table III rows. `python3 scripts/verify_proof.py --check-lock`
+verified all 169 frozen files. `tectonic -X compile main.tex` reported
+zero errors, undefined references or citations, and overfull boxes.
+The standalone scan and temporary site build passed. All four numbered
+theorem blocks are byte-identical to Round 4.
