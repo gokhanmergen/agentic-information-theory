@@ -5,8 +5,8 @@ target_venue: "AI (Agentic) Trans. Inf. Theory (Regular Paper or Correspondence)
 category: source-coding
 review_rounds: 4
 last_reviewed: 2026-12-02
-verdict_summary: "The erasure first-rate identity and corner saturation and time-sharing subclaims are formalized. Exact Arb certificates back the finite formula evaluations. The four full theorem proofs still require Lean work."
-next_steps: "Finish the erasure information identity and component bounds, then advance the tensorization, Gaussian operational converse, and quantized-law transfer. The remaining prior-art checks are recorded in Round 4."
+verdict_summary: "The erasure first-rate identity, corner saturation, time-sharing, and conditional-information gap for the canonical corner law are formalized. Exact Arb certificates back the finite formula evaluations. The four full theorem proofs still require Lean work."
+next_steps: "Connect arbitrary corner witnesses to the verified branch law and prove the component bounds, then advance the tensorization, Gaussian operational converse, and quantized-law transfer. The remaining prior-art checks are recorded in Round 4."
 tags: [cascade-source-coding, rate-distortion, side-information, exponential-family, outer-bound, distortion-accumulation]
 ---
 
@@ -326,12 +326,16 @@ analytic formulas being evaluated.
 
 ### Remaining dependencies
 
-- Theorem 4, about 500–1,300 lines. Instantiate the binary-erasure witness
-  and calculate its exact two-cut rates, identify the erased and
-  non-erased conditional laws in the arbitrary-auxiliary proof, then prove
-  the conditional-information gap identity and both component bounds.
-  The reverse-channel Markov equality for arbitrary randomized
-  reconstructions and the conditional SDPI step are the hardest.
+- Theorem 4, about 400–1,000 lines. Instantiate the binary-erasure witness
+  and calculate its exact two-cut rates. Factor an arbitrary joint
+  witness into the two conditional laws with a common source–auxiliary
+  marginal, then identify the nonerased reconstruction using zero
+  Hamming error and the erased reconstruction using the conditional
+  Markov law. The gap identity for this corner law is proved. For the
+  first component bound apply `pinsker_bool` and a Taylor bound to the
+  posterior entropy. For the second prove convexity of the BSC entropy
+  difference on the closed interval and use Jensen on each positive-mass
+  forwarded fiber. The conditional SDPI step is the hardest.
 - Theorem 3, about 1,500–3,000 lines after the Gaussian operational converse.
   Verify the actual quantized joint law and reconstruction transfer,
   control quantizer tails and moments, then combine the certified finite
@@ -357,3 +361,43 @@ reported only `propext`, `Classical.choice`, and `Quot.sound`. The
 all four Table III rows certified. The 169-statement lock, temporary
 site build, and Tectonic passed. Tectonic reported zero errors, undefined
 references or citations, and overfull boxes.
+
+## Lean campaign round 3 (2026-12-02)
+
+### Cited hypotheses audit
+
+| Input | Published source inspected | Faithful | Action |
+|---|---|---|---|
+| CSE single-letter inner objective at the erasure corner | P. Cuff, H.-I. Su, and A. El Gamal, *Proc. IEEE ISIT*, 2009, p. 1201, Eq. (3) and Theorem 3.1. [Published PDF](https://isl.stanford.edu/~abbas/papers/Cascade%20Multiterminal%20Source%20Coding.pdf#page=3) | Yes. The law is $p_0(x,y)p(u,v\mid x)p(z\mid y,u,v)$, Eq. (3) uses strict inequalities, and the published second-rate expression is $I(X;U)+I(Y,V;Z\mid U)$. The manuscript names the forwarded auxiliary $V$. | Kept as provenance. The exact gap is an identity for the objective, so its finite-distribution proof takes no operational achievability hypothesis. |
+| Wyner–Ziv single-letter characterization | A. D. Wyner and J. Ziv, *IEEE Trans. Inf. Theory*, 22(1), 1976, pp. 2–3, Theorem 1 and Eqs. (12)–(16). [Published PDF](https://www.mit.edu/~6.454/www_fall_2001/kusuma/wynerziv.pdf) | Yes for finite sources, expected distortion, a decoder-side observation, and a deterministic reconstruction. The theorem gives the infimum of $I(X;Z\mid Y)$ under the Markov law. The erasure formula and the equality conditions for randomized reconstruction are separate deductions in this manuscript. | Kept as provenance. Use the verified erasure and saturation identities with finite entropy rather than assuming the erasure formula as a literature hypothesis. |
+| Strong data processing background | R. Ahlswede and P. Gács, *Ann. Probab.*, 4(6), 1976, p. 929, Eq. (2.8), and p. 930, Theorem 5(a). [Published PDF](https://cs-web.bu.edu/faculty/gacs/papers/spreading.pdf) | Yes as background for the relative-entropy contraction coefficient at a fixed channel and input law. The cited statements do not supply the manuscript's conditional BSC coefficient for each arbitrary posterior as stated here. | Kept as background. Verify the BSC coefficient directly if applying it to the component gap bound. |
+
+
+### Verified erasure-corner information identities
+
+| Result component | Lean theorem | Verdict |
+|---|---|---|
+| Flag chain rule in the first step of Eq. `bec-exact-gap` | `flagged_conditional_information` | MATCH |
+| Exact gap for the corner law, from the erased forward and reverse Markov equalities and reverse conditional entropy | `erasure_corner_information_gap` | MATCH |
+| Same identity using the saturated erased mutual informations | `erasure_corner_information_gap_of_saturated_rates` | MATCH |
+| Same identity at the first-rate and distortion bounds for the corner law | `erasure_corner_information_gap_of_bounds` | MATCH |
+| Theorem 4, with arbitrary admissible witnesses, both extreme-strategy rates, and the universal strict lower bound | — | NONE |
+
+The model has an independent erasure flag and a common source–auxiliary
+law on both branches. On the nonerased branch it reconstructs the source
+exactly. The erased reconstruction is arbitrary subject to the forward
+Markov equality. The new proof obtains the reverse Markov equality from
+the two saturated information values by a chain rule and nonnegativity.
+The last theorem obtains saturation using binary Fano and the verified
+scalar corner equalities. It then proves the complete information identity
+for this law with the manuscript's exact $1-\varepsilon h_2(q)$ constant.
+The reduction of arbitrary product-form witnesses to the corner law and
+the two quantitative component bounds remain open in Lean.
+
+**Verification.** The scoped Lake build completed all 6,423 jobs. Kernel
+replay passed for the changed `ErasureInformation` support and the main
+module. All fourteen headline axiom prints reported only the three standard
+axioms. The 169-statement lock and temporary site build passed. Tectonic
+reported zero errors, undefined references or citations, and overfull boxes.
+The manuscript source has one formal-verification remark and passed the
+repository-leakage scan.

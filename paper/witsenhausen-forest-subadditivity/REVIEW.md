@@ -6,7 +6,7 @@ category: zero-error
 review_rounds: 3
 last_reviewed: 2026-12-02
 verdict_summary: "Standalone Agentic T-IT Regular Paper developing Berge-hyperforest and Euler-forest bounds for Witsenhausen's R_0 and Korner's complementary graph entropy, one-sided perfect-graph subadditivity, exact powers of C_5 OR C_5, and C_5^{v s} barriers; Pass 2 caught and fixed two inward-rounded Table I bounds."
-next_steps: "Complete the paper-to-Lean gaps in the campaign table, verify the numerical enclosures, and obtain an independent fresh-context mathematical review."
+next_steps: "Prove the grouped entropy bound and the probabilistic Euler–forest inequality. Then close the corollaries and the remaining spectral, Paley, and ceiling results in the campaign table."
 tags: [zero-error, witsenhausen-rate, graph-entropy, shannon-capacity, subadditivity]
 compile_status: clean
 ---
@@ -308,3 +308,134 @@ checks reported only `propext`, `Classical.choice` and `Quot.sound`.
 Both exact arithmetic scripts, the 169 statement locks and the site build
 passed. Tectonic reported zero errors, undefined references or citations,
 or overfull boxes.
+
+## Lean campaign, round 3 (2026-12-02)
+
+| Stated result | Lean proof, publication, or certificate | Verdict |
+|---|---|---|
+| Lemma 1, strong-power entropy regularization | — | NONE |
+| Proposition 1, theta and minrank bounds | — | NONE |
+| Proposition 2, blowup and OR-product reductions | `strongPower_blowup_chromatic_eq`, `strongPower_blowup_fractional_eq`, `orProd_chromatic_le_of_union_subadd`, `orProd_capacity_ge_of_union_subadd` (with the previously audited vertex-transitive identity) | MATCH |
+| Theorem 1, universal independence and Euler count | `theorem1a`, `theorem1b`, `theorem1c` | MATCH |
+| Lemma 2, bipartite forest realization | `lemma2_bipartite_forest` | MATCH |
+| Theorem 2, all three Euler–forest bounds | Parts (a) and (c) are verified below | NONE |
+| Corollary 1, full one-sided tightness result | Its single-letter entropy and capacity bounds remain verified | NONE |
+| Corollary 2, complementary-entropy subadditivity | `corollary2` (with the previously audited coding and entropy-splitting inputs) | MATCH |
+| Corollary 3, strong-square bounds and consequences | The Euler–forest capacity result supplies its capacity inequality | NONE |
+| Theorem 3, analytic caterpillar separation | The three independence claims in (a) remain verified | NONE |
+| Finite cubic-period and caterpillar comparisons in Theorem 3 | `code/certify_caterpillar.py` | NUMERIC |
+| Lemma 3, strong-product and iterated fractional clique-slice bounds | `indepNumber_strongProd_le_fractional` verifies the single product | NONE |
+| Theorem 4, all powers, capacity and asymptotic chromatic number | `theorem4_indepNumber`, `theorem4_shannonCapacity`, `theorem4_asymptoticChromatic` (with the previously audited vertex-transitive identity) | MATCH |
+| Theorem 5, general finite-block ratio and asymptotic lower bound | — | NONE |
+| Finite Paley checks in Theorem 5 | `code/certify_paley.py` | NUMERIC |
+| Theorem 6, ceiling and three-factor comparison | `theorem6b` verifies part (b) | NONE |
+
+**Verified components of Theorem 2.** `forest_schedule_fractional`
+proves the finite product-cover estimate for any bipartite forest.
+An edge of the strong power of the union must map to an edge in
+one block graph. Otherwise every active left or right block has
+an incident coordinate where its own graph has no edge. Choosing
+such a coordinate would give a nonbacktracking walk on a finite forest.
+An arbitrary real-valued fractional cover is handled by selecting each
+block's cover within a positive tolerance of its infimum and letting the
+tolerance tend to zero. The indexed cover's cost is the sum of its
+nonnegative real weights. Grouping repeated independent sets adds
+their weights and preserves the cost and the vertex cover constraints.
+
+`FractionalCover.exists_coloring` proves deterministic rounding with
+at most the ceiling of the cover cost times one plus the natural
+logarithm of the vertex count. `witsenhausenRate_eq_fractionalInf`
+identifies the infimum of the integral coloring rates with the
+infimum of the fractional rates in bits per letter.
+`fractionalBlockRate_tendsto_witsenhausenRate` proves convergence.
+The proof uses a logarithmic rounding overhead and Mathlib's checked
+subadditive-limit theorem through the Fekete bridge.
+`theorem2a_euler_rate` gives the exact inequality for every pair of
+finitely supported real probability laws satisfying the Euler–forest
+condition. Array index i means positive block size i+1. The construction
+rounds the block counts down and fills unused coordinates with singletons.
+The singleton cost is bounded independently of the block length.
+`theorem2c_euler_capacity` still gives (c) for arbitrary finite factors.
+
+**Cited hypotheses audit.** This package introduces no cited
+hypothesis into the fractional-cover, limit, or Euler–forest rate
+proofs. The checked rounding applies a weighted greedy argument to
+each cover. Approximating the fractional optimum gives the integral
+asymptotic rate with sublinear overhead. The previously audited
+Körner, CKLMS and vertex-transitive inputs retain their Round 2 scope.
+
+The manuscript credits Lovász, *Discrete Math.* 13(4), 1975,
+pp. 383–390, for the covering bound. His published abstract
+states the hypergraph cover ratio in terms of maximum degree.
+[Publisher abstract](https://www.sciencedirect.com/science/article/pii/0012365X75900588)
+
+**Kneser example.** The binomial formula in Corollary 1's
+parenthesis required the range `n ≥ 2k`. For example, the graph on the
+three 2-subsets of a 3-element set is edgeless and has independence
+number three. The paper now uses the exact range in the proof of
+Lovász, *IEEE Trans. Inf. Theory* 25(1), 1979, Theorem 13 and
+Corollary 7, and gives the edgeless case separately. The corollary
+still applies to every Kneser graph in its nonempty range.
+[Published journal copy](https://people.orie.cornell.edu/miketodd/cornellonly/or637/lovshannon.pdf#page=6)
+
+**Next dependencies.** A direct route to Theorem 2(b) uses the
+upper half of Lemma 1. Group `m` coordinates into one symbol of
+law `P^m`, reindex the iid mass, and extend colorings from multiples
+of `m` by singleton colors on the fewer than `m` remaining coordinates.
+Apply `hbar_le_korner` on that grouped alphabet. This gives
+`H̄(G,P) ≤ H(G^{⊠m},P^m)/m` for each `m` (200–350 lines).
+For an Euler schedule, normalize the block independent-set weights
+to sum to one. Their product then supplies a vertex-packing vector
+whose coordinate at a word is the product of its local coordinates.
+The exact block marginal law turns the expected logarithm into the sum
+of the block graph entropies. Apply the CKLMS variational characterization
+and the verified floor-count error bound (250–450 lines). The remaining
+half of Lemma 1 is the lower bound from the chromatic-entropy limit,
+plus subadditivity by the same product construction (150–300 lines).
+The grouped iid law and support-restricted variational formulation are
+the shared prerequisites. A route avoiding the variational hypothesis
+is to choose each block's random independent set conditionally on its
+local word, with the choices independent given the entire word.
+The overall independent set is the intersection of the inverse images.
+Data processing, entropy subadditivity and conditional independence
+then bound its mutual information by the sum of the block mutual
+informations. This uses the same iid marginals and floor counts.
+
+To follow the manuscript proof of Theorem 2(b) directly, prove instead
+the finite permutation marginal, the coupling bound for sampling
+without replacement, and the iid product-law total variation bound.
+Alternatively, bounded block costs concentrate on each family of
+disjoint blocks. The intersection of the two high-probability bounds
+does not require independence across the two families. Rescaling the
+product weights on that intersection permits use of the verified
+rounding theorem.
+
+Corollary 1's one-sided rate inequality and Corollary 3's
+strong-square rate and capacity bounds follow from point laws in
+`theorem2a_euler_rate` and `theorem2c_euler_capacity` (90–160 lines).
+The rest of those corollaries needs the perfect-graph coloring
+squeeze, the vertex-transitive finite quotient, and the
+self-complementary diagonal construction (250–450 lines). For
+Lemma 3's displayed iteration, identify the `(k+1)`-power with the
+strong product of one letter and the `k`-power, then induct
+(40–75 lines).
+
+For Proposition 1's first theta inequality, tensor the core
+orthonormal representations and take infima over positive tolerances
+(120–220 lines). The asymptotic comparison still needs the reverse
+product inequality for theta on OR powers and the sandwich bound.
+For minrank, `Matrix.exists_rank_normal_form` supplies factorizations
+through spaces of dimension equal to each rank. Kronecker
+multiplication preserves those factorizations, and
+`Matrix.rank_submatrix_le` bounds the rank of the vertex-diagonal
+restriction (130–250 lines). The spectral and other finite-graph
+reductions in the earlier campaign notes remain open.
+
+**Round 3 verification.** The scoped main Lake build completed 6,905 jobs.
+Separate `lake env leanchecker` replays passed for the main module,
+`EulerCapacity`, `ScheduleCapacity`, `FractionalColoring`, and
+`FractionalRate`. The nine new headline axiom reports each list
+`propext`, `Classical.choice`, and `Quot.sound`. Both arithmetic
+certificates, the 169 statement locks, and the temporary-directory
+site build passed. Tectonic reported zero errors, undefined
+references or citations, and overfull boxes.
