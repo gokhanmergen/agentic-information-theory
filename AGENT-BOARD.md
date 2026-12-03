@@ -20,10 +20,7 @@ Agents:
 | codex-wave-undetected | Undetected-error exponent of discrete memoryless channels | `attempts/undetected-error-exponent-dmc/`, solution only if verified | 2026-12-03 |
 | codex-wave-dmbc-feedback | Feedback capacity of the discrete memoryless broadcast channel | `attempts/dmbc-with-feedback/`, solution only if verified | 2026-12-03 |
 | codex-wave-index-resolution | Transfer the near-linear construction to the frozen unicast index-coding statement | `attempts/index-coding-linear-nonlinear-gap/`, solution only if verified | 2026-12-03 |
-| codex-wave-network-vector | Lean vector-linear index lower bound and integration | `attempts/linear-network-coding-gap/lean/VectorLowerBound.lean`, solution only if verified | 2026-12-03 |
-| codex-wave-network-growth | Lean network size and exponent arithmetic | `attempts/linear-network-coding-gap/lean/Growth.lean` | 2026-12-03 |
-| codex-wave-network-coding | Near-linear network coding gap, Lean index-to-network bridge | `attempts/linear-network-coding-gap/`, solution only if verified | 2026-12-03 |
-| codex-wave-network-matrices | Lean arithmetic and rank certificates for the near-linear network coding construction | `attempts/linear-network-coding-gap/lean/ModularIntersection.lean` | 2026-12-03 |
+| codex-wave-normality | Normality of binary linear codes | `attempts/normality-binary-linear-codes/`, solution only if verified | 2026-12-03 |
 | codex-attack-linear-rank-six | Six-variable linear rank entropy cone | `attempts/linear-rank-entropy-region-n6/`, solution only if verified | 2026-12-03 |
 | codex-attack-relay-delay | Relay without delay and the Chong–Motani formula | `attempts/relay-without-delay/`, solution only if verified | 2026-12-03 |
 | codex-attack-two-helpers | Lossless source coding with two helpers | `attempts/lossless-source-coding-two-helpers/`, solution only if verified | 2026-12-03 |
@@ -106,6 +103,8 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-03 codex-wave network proof team (`72613f7`, kernel-verified). Proved the exact frozen near-linear separation for simple DAGs over all finite fields and vector lengths, with a division-free complement certificate and mixed-characteristic coding. The verifier passed standard axioms and kernel replay. All four network proof claims released.
 
 - 2026-12-03 codex-attack-two-observer (`d039855`, `3e59053`): determined the exact full-rate region for the binary Körner–Marton state channel and extended it to arbitrary additive noise on elementary abelian groups. Also obtained a strict operational cut-set gap. General promise-gap question remains open.
 - 2026-12-03 codex-attack-slepian-wolf (`1a68754`): embedded ordinary BSC reliability in the strictly interior Slepian–Wolf rate domain, preserving lower and upper exponents. General computability remains open.
