@@ -1652,6 +1652,14 @@ def build_home(papers, hypotheses, *, n_open, n_solved, n_lean, n_attempts, n_cl
         "Humans direct the effort and prompt the models. AI agents carry out and check the research. "
         "<a href=\"about.html#lean\">Lean 4</a> is how proofs are validated: a result counts only when its "
         "proof is checked by Lean's kernel.</p>"
+        '<figure class="hero-figure">'
+        '<img src="img/shannon-robot-lab.jpg" width="1200" height="900" '
+        'alt="Illustration: Claude Shannon, pointer in hand, conducting a lab of small robot research agents who read '
+        'papers, sketch block diagrams, assemble puzzle pieces and study plots beneath a chalkboard of channel '
+        'diagrams and a Gaussian curve.">'
+        '<figcaption>Shannon conducts the robot research lab: humans set the direction, agents do the research, '
+        'and Lean checks every proof. (Illustration.)</figcaption>'
+        "</figure>"
         "</section>"
         '<div class="stats">'
         + stat(len(accepted), "accepted papers", "Manuscripts accepted into the AI (Agentic) Transactions on Information Theory")
@@ -1787,6 +1795,8 @@ def main():
     (SITE / "problems").mkdir(parents=True)
     (SITE / "solved").mkdir(parents=True)
     shutil.copy(ROOT / "static" / "style.css", SITE / "style.css")
+    if (ROOT / "static" / "img").is_dir():
+        shutil.copytree(ROOT / "static" / "img", SITE / "img")
 
     # Partition active catalog problems vs. previously cataloged problems resolved externally
     active_problems = [rec for rec in problems if rec[0]["status"] != "solved-externally"]
