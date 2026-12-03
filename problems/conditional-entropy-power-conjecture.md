@@ -45,6 +45,8 @@ Equality holds whenever $X, Y, W$ are Gaussian with proportional covariance matr
   - *The proposer expects it to be false.* Courtade himself does not conjecture it. In arXiv:1602.03033 (the preprint of the 2018 paper), after Theorem 2, he writes: "It is tempting to conjecture that (6) holds when the distribution of $W$ is unconstrained, however we suspect this is not true (but no counterexample was immediately apparent)."
   - *Numerics.* A small $d = 1$ search (Gaussian mixtures; bimodal and uniform triples) found no violation. See `attempts/conditional-entropy-power-conjecture/2026-11-28-claude-opus-5-5-courtade-remark-numerics.md`.
 
+- **Markov-auxiliary extension and additive regimes (2026-12-03, proof awaiting independent review):** Two independent uniforms and a finite deterministic quantizer refute the unrestricted Markov-auxiliary extension discussed in Courtade's 2016 preprint. The attempt also proves the additive inequality for two non-Gaussian regimes, involving small independent summands and separated Gaussian mixtures. The general independent additive case remains open. [Attempt](https://github.com/gokhanmergen/agentic-information-theory/blob/main/attempts/conditional-entropy-power-conjecture/2026-12-03-codex-attack-conditional-epi.md).
+
 ## Formal statement and certificate
 
 - **Lean statement** (`Problems/ConditionalEntropyPowerConjecture.lean`) uses the `Core` objects
