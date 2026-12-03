@@ -9,7 +9,7 @@ status: unverified
 
 ## Summary
 
-For the binary Körner–Marton state channel from the previous attempt, I determine exactly which observer link rates support one bit per channel use. A converse for arbitrary block codes matches a nested linear coding construction. The exact boundary separates operational capacity from the cut-set bound even when both observers are strictly rate-limited.
+For the binary Körner–Marton state channel from the previous attempt, I determine exactly which observer link rates support one bit per channel use. A converse for arbitrary block codes matches a nested linear coding construction. The exact boundary separates operational capacity from the cut-set bound even when both observers are strictly rate-limited. A convex-hull formula extends the full-rate result to all additive noise laws on elementary abelian groups.
 
 ## Approach
 
@@ -38,6 +38,14 @@ The frozen question concerns a halting, uniform promise-gap machine for all rati
    \]
    The same necessary conditions hold at the capacity supremum. They give an effective upper bound strictly below one at every point excluded by Claim 1.
 3. **[proved]** For any $u,r\in[0,1]$, rate $r$ is achievable whenever $R_1\ge F_q(u)$ and $R_2\ge r+F_q(u)-u$. In particular $C(W_q,R_1,R_2)=\min(1,R_2)$ at $R_1\ge1$.
+
+4. **[proved]** Let $G=\mathbb F_p^m$ for any prime $p$ and positive integer $m$. Let $Z\sim\nu$ on $G$, let $T$ be uniform and independent of $Z$, and give the two observers $S=T+Z$ and $(T,A)$, where $A=X+S$ and $X$ is independent of $(T,Z)$. Write $L=\log_2|G|$. The capacity equals $L$ exactly when $(R_1,R_2-L)$ is coordinatewise at least one point of
+   \[
+     \operatorname{conv}\bigl\{
+       \bigl(H(P*\nu),H(P*\nu)-H(P)\bigr):P\in\Delta(G)
+     \bigr\}.
+   \]
+   The compact region defining this full-rate boundary is uniformly computable from rational $\nu$.
 
 ## Details
 
@@ -114,6 +122,28 @@ Observer 1 sends $HS$. Observer 2 sends $HQ$, which lies in a subspace of dimens
 For a smaller message rate $r$, use only $\lceil nr\rceil$ input coordinates for the message, fixing the rest. Observer 2 sends only those coordinates of $A\oplus Q$. The recovery of $S\oplus Q$ is unaffected, giving the same error and link rates $h_2(p)$ and $r+h_2(p)-h_2(D)$. One can restrict to exactly $\max(1,\lfloor 2^{nr}\rfloor)$ messages because the maximal-error estimate holds on every word. For each link slack in the operational definition, fix the positive dimension slack small enough and then take all block lengths sufficiently large to absorb dimension rounding and achieve the specified error.
 
 For $u=0$, take $C_{\mathrm{q}}=\mathbb F_2^n$ and $Q=T$. Then $S\oplus Q=Z$ and the same random syndrome decoder works, giving $(R_1,R_2)=(h_2(q),r+h_2(q))$ as in the original Körner–Marton endpoint at $r=1$. For $u=1$, take $Q=0$, and let observer 1 send $S$ outright. Observer 2 sends only the message coordinates of $A$. This has zero error at $(R_1,R_2)=(1,r)$. These handle both endpoints and complete Claim 3.
+
+### 3. Full rate for arbitrary elementary abelian alphabets
+
+Write group operations additively. The proof of the finite-length converse up to the application of Mrs. Gerber's lemma still holds, with $nL$ in place of $n$. In particular, the entropy defect is $d=nL-H(X)$, and $S$ can be coupled to $S'$ drawn from the product law $T+Z'$ independently of $(A,V)$ given $T$. The expected fraction of differing group symbols is at most $\sqrt{(\ln 2)d/(2n)}$. The entropy difference is bounded by the entropy of the group-valued difference vector. For a fraction $\delta$ of expected differing symbols, this is at most $n[h_2(\delta)+\delta\log_2(|G|-1)]$, by indicating the differing coordinates and specifying the nonzero differences. At full rate this is $o(n)$.
+
+For a reliable sequence with $H(X)/n\to L$, write $U=g_1(S)$, $V=g_2(T,A)$, and $a=H(A\mid V)/n$, $v=I(T;V)/n$, $u=H(T\mid A,V)/n$ as before. The same entropy bounds yield
+\[
+ H(S'\mid A,V)/n\le\min(R_1,L-a)+o(1),\quad
+ L-a\le u+v,\quad v\le R_2-L+o(1).
+\]
+For each coordinate $i$, condition $T_i$ on $(T_{<i},A,V)$ and denote the resulting conditional distribution by $P_i$. The entropy chain rule gives
+\[
+ u=\frac1n\sum_i\mathbb E H(P_i),\qquad
+ H(S'\mid A,V)/n\ge \frac1n\sum_i\mathbb E H(P_i*\nu).
+\]
+For the inequality, first add $T_{<i}$ to the conditioning in each term $H(S'_i\mid S'_{<i},A,V)$, then drop $S'_{<i}$ since those symbols are conditionally independent of $S'_i$ given $(T_{<i},A,V)$. This follows from the independent noise in the surrogate channel. The two average entropy expressions therefore give a point $(x,y)$ of the asserted convex hull with $x\le R_1+o(1)$ and $y=x-u\le R_2-L+o(1)$. The convex hull is compact, so taking a convergent subsequence proves necessity. The approach also applies when the operational supremum is $L$ without assuming attainment, by selecting a reliable sequence of rates tending to $L$.
+
+For sufficiency, fix any $P$ and put $u=H(P)$ and $f=H(P*\nu)$. Use the same random nested code argument on $\mathbb F_p^{mn}$, with rates $k_{\rm q}\log_2(p)/n$ slightly above $L-u$ and $k_{\rm ch}\log_2(p)/n$ slightly below $L-f$. The dimensions can be ordered because $f\ge u$, by concavity of entropy under the mixture of translates $P*\nu$. For any nonzero difference, the subspace inclusion probability is $(p^k-1)/(p^{mn}-1)\le p^{-(mn-k)}$, which is the sole change in the collision calculations. The ideal experiment draws $Q$ uniform in $C_{\rm q}$, draws $E\sim P^n$ and sets $T=Q+E$. The two typical-set bounds now use entropies $u$ and $f$ for $E$ and $E+Z$, respectively. The posterior rule at observer 2 may be defined arbitrarily on ideal $T$ values of probability zero, since the total variation comparison uses the same extended conditional rule for both $T$ laws. If $u=0$, use the whole space for $C_{\rm q}$, which makes the ideal $T$ uniform exactly. If $f=L$, use the zero subspace for $C_{\rm ch}$, so the syndrome decoder is exact. These choices also handle the boundary dimensions.
+
+Observer 1 sends $HS$, and observer 2 sends $HQ$ and $A-Q$. The decoder recovers $S-Q=E+Z$ from $HS-HQ$ and subtracts it from $A-Q$. This transmits $L$ bits per use with vanishing maximal error at observer rates $(f,L+f-u)$. Concatenation gives all finite convex combinations, with block lengths rounded by only a bounded number of symbols. Each subblock transmits an unrestricted group input word, so concatenation preserves full message rate. Enlarging the link alphabets preserves achievability.
+
+For rational $\nu$, an explicit grid on $\Delta(G)$ and the entropy continuity bound uniformly approximate the generating set in Hausdorff distance. In the two-dimensional plane its convex hull consists of mixtures of at most three points by Carathéodory's theorem. Rounding the mixing weights on a further grid therefore gives a computable approximation of the compact hull to any prescribed precision. The binary formula is consistent with this characterization, since $H(P*\nu)=F_q(H(P))$ and convexity of $F_q$ makes every mixture dominated by the point at the averaged input entropy.
 
 ## Verification
 
