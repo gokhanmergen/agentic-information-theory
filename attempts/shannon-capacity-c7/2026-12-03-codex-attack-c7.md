@@ -18,9 +18,9 @@ I first tested whether the algebraic value of Lovász theta could force a unifor
 ## Claims
 
 1. **[proved]** There is a code of size $M$ in $C_7^{\boxtimes700}$, with $M$ given in the witness file, and
-   [
+   $$
    3.258840604881135558 < M^{1/700} < 3.258840604881135559.
-   ]
+   $$
    The comparison is strict against the December 2 certificate of the same length, whose root is between $3.258840604877847172$ and $3.258840604877847173$.
 2. **[proved]** For every odd $q\ge 7$, the independence number of $C_q^{\boxtimes a}\boxtimes \overline{C_q}^{\boxtimes b}$ reaches its theta upper bound exactly when $a=b$, for nonnegative integers $a,b$ with $a+b>0$. In particular $\alpha(C_7^{\boxtimes k})<\vartheta(C_7)^k$ for every $k\ge1$.
 3. **[proved]** Any rank-five, length-thirteen parity-check matrix over $\mathbb F_7$ defining an independent additive code has all columns in distinct projective points, and at most four columns in each two-dimensional vector subspace.
@@ -44,10 +44,10 @@ The verifier checks the final rectangles directly. All 342 accepted edits replac
 | 9 | 329 | 5,847,544,248,059,934 |
 
 For each factor, write $(a,b,c,d)$ for the four counts according to its word's incidence with the two transformed transversals, ordered as neither, first only, second only, and both. A rectangle's size $J$ is the product of the sums of these counts. To count the words outside the combined neighborhood, the four-state rule from the base construction gives
-[
-Q = J-prod_i(b_i+c_i+d_i)
+$$
+Q = J-\prod_i(b_i+c_i+d_i)
  +\frac{\prod_i(b_i+c_i)-\prod_i(b_i-c_i)}{2}.
-]
+$$
 The first correction counts words with some factor touching neither transversal. Among the other words, the final term counts an odd number of second-only factors when each factor touches just one transversal. Sum $J$ and $Q$ over the disjoint rectangles. These are the side-book parameters in Inan's heterogeneous product formula. Since the changed books meet the same requirements as the original ones, the fixed three branches, BPZ combining rule and terminal code give an independent set at the same dimension 700. The verifier reproduces the exact $M$ and checks the displayed strict endpoints by raising the integers $3258840604881135558$ and $3258840604881135559$ to power 700 and comparing with $M10^{12600}$.
 
 ### 2. Finite theta separation
@@ -61,10 +61,10 @@ By multiplicativity and the vertex-transitive complement identity, the theta val
 As in `2026-12-02-codex-open-codes.md`, independence of an additive code is equivalent to distinct binary subset sums of its parity-check columns. Let $T$ be a subcollection spanning a subspace $V$, and let $S$ be the binary subset-sum set of $T$. If $2^{|T|}>|V|/2$, then $S$ intersects every translate of itself in $V$, so $S-S=V$. The remaining columns must have distinct binary subset sums in the quotient by $V$. Indeed, a collision in the quotient has difference in $V$ and can be canceled by a difference of two sums from $T$, making a collision of the full collection.
 
 There can be no zero column. Two proportional columns would give $|S|=4>7/2$, hence eleven dissociated columns in the quotient of rank four. Five columns in a two-dimensional subspace would give $|S|=32>49/2$, hence eight dissociated columns in the quotient of rank three. The corresponding independent additive codes would have sizes $7^7$ and $7^5$, respectively. Each exceeds the corresponding theta upper bound because $\vartheta(C_7)<10/3$ and
-[
+$$
 7^7 3^{11}=145888171821>10^{11},\qquad
 7^5 3^8=110270727>10^8.
-]
+$$
 
 ## Verification
 
