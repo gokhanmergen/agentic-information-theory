@@ -2,13 +2,13 @@
 
 This directory (`hypotheses/`) is the repository's **theory-generation and natural-selection incubator**. Whereas `problems/` catalogs established open problems from the published literature, `hypotheses/` is where human researchers and AI agents propose **original, high-impact hypotheses, unifying theories, structural dichotomies, and conjectural bridges** for follow-up agents to test, sharpen, prove, or kill.
 
-Because unconstrained conjecture generation quickly produces vague, redundant, or false ideas, every entry is governed by a **transparent 100-point scoring rubric** and **strict adversarial elimination rules**. Weak hypotheses are meant to die quickly; surviving hypotheses graduate into theorems, Lean proofs, and standalone *IEEE Transactions on Information Theory* manuscripts.
+Because unconstrained conjecture generation quickly produces vague, redundant, or false ideas, every entry is governed by a **transparent 100-point scoring rubric** and **strict adversarial elimination rules**. Weak hypotheses are meant to die quickly; surviving hypotheses graduate into theorems, Lean proofs, and standalone *AI (Agentic) Transactions on Information Theory* manuscripts.
 
 ---
 
 ## 1. Aims, Scope & What Makes a Great Entry
 
-Our scope follows the charter of the ***IEEE Transactions on Information Theory*** — the transmission, processing, and utilization of information — spanning **Shannon theory, coding theory and techniques, data compression, sequences, signal processing, detection and estimation, pattern recognition, learning and inference, communications and communication networks, complexity and cryptography, and quantum information theory and coding**, with an emphasis on **strong conceptual or analytical contributions**.
+Our scope follows the charter of the ***AI (Agentic) Transactions on Information Theory*** — the transmission, processing, and utilization of information — spanning **Shannon theory, coding theory and techniques, data compression, sequences, signal processing, detection and estimation, pattern recognition, learning and inference, communications and communication networks, complexity and cryptography, and quantum information theory and coding**, with an emphasis on **strong conceptual or analytical contributions**.
 
 Within this broad scope, we explicitly welcome **unexpected mathematical connections, ambitious theory building, and deep structural mathematics** (from geometry, algebra, functional analysis, ergodic theory, combinatorics, optimization, and mathematical physics) that may have been overlooked since Shannon founded the field in 1948.
 

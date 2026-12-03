@@ -1,11 +1,11 @@
 ---
 paper: mutual-information-sharp-continuity
 editorial_status: major-update
-target_venue: "IEEE Trans. Inf. Theory (Regular Paper)"
+target_venue: "AI (Agentic) Trans. Inf. Theory (Regular Paper)"
 category: entropy-inequalities
 review_rounds: 3
 last_reviewed: 2026-12-02
-verdict_summary: "Standalone IEEE T-IT Regular Paper proving sharp classical/quantum MI and CMI continuity bounds, leading-coefficient dichotomies, and exact saturation thresholds. Every classical result (Thms 1-3, Cor 1, Lemma 1(1), Thm 4 Parts 1-2 with the sup/inf thresholds, all asymptotic expansions), Thm 5(1), Thm 5(2) (with an explicit remainder) and the exact-extremizer core of Thm 4(3) (T >= sqrt(1-1/d) for every exact pair, attained) are Lean-verified (MATCH); Prop 1 and Table II are NUMERIC (exact/interval certificate); Lemma 1(2), and hence the passage to the sup/inf threshold equality (eps-qmi), is not yet formalized."
+verdict_summary: "Standalone Agentic T-IT Regular Paper proving sharp classical/quantum MI and CMI continuity bounds, leading-coefficient dichotomies, and exact saturation thresholds. Every classical result (Thms 1-3, Cor 1, Lemma 1(1), Thm 4 Parts 1-2 with the sup/inf thresholds, all asymptotic expansions), Thm 5(1), Thm 5(2) (with an explicit remainder) and the exact-extremizer core of Thm 4(3) (T >= sqrt(1-1/d) for every exact pair, attained) are Lean-verified (MATCH); Prop 1 and Table II are NUMERIC (exact/interval certificate); Lemma 1(2), and hence the passage to the sup/inf threshold equality (eps-qmi), is not yet formalized."
 next_steps: "LEAN GATE (2026-12-02 campaign, round 3): classical part, Thm 5 (both parts) and the Thm 4(3) exact-extremizer lower bound + attainment done (PaperProofs/MutualInformationSharpContinuity + 20 support modules, leanchecker OK, standard axioms); Prop 1 and Table II certified by attempts/conditional-entropy-sharp-continuity/code/certify_prop1_qcmi.py. Remaining before t-it-ready: Lemma 1(2) (needs quantum Pinsker; see 'Round 3' plan below), then (eps-qmi) by the Thresholds.lean sup/inf pattern; optionally Prop 1 in Lean; then a fresh-context referee pass."
 tags: [mutual-information, conditional-mutual-information, continuity-bounds, quantum-information, total-variation]
 ---
@@ -14,7 +14,7 @@ tags: [mutual-information, conditional-mutual-information, continuity-bounds, qu
 
 ## Round 2 — Senior Editor Pass 1 Revision (2026-12-01)
 
-**Verdict:** Ready for human author verification and submission to *IEEE Transactions on Information Theory* (Regular Paper). Every mathematical proof is complete and self-contained, all codebase/repository leakage has been removed, and `main.tex` compiles cleanly under `tectonic -X compile main.tex` with 0 errors, 0 undefined references/citations, and 0 overfull hboxes.
+**Verdict:** Ready for human author verification and submission to *AI (Agentic) Transactions on Information Theory* (Regular Paper). Every mathematical proof is complete and self-contained, all codebase/repository leakage has been removed, and `main.tex` compiles cleanly under `tectonic -X compile main.tex` with 0 errors, 0 undefined references/citations, and 0 overfull hboxes.
 
 ### Critical Mathematical Fix Closed in Round 2
 - **Theorem 4 non-compactness gap closed (new Lemma 1, *Stability Reduction to Exact Extremizers*):** Because $|\mathcal{Y}|$, $|\mathcal{Z}|$, and $d_B$ are unbounded in the suprema defining $M_d(\varepsilon)$, $M_d^{\mathrm{c}}(\varepsilon)$, and $M_d^{\mathrm{Q}}(\varepsilon)$, exact attainment at the saturation threshold could not be assumed without proof. Lemma 1 rigorously perturbs any $\eta$-near-extremizer to an exact extremizer while preserving $d$ and $|\mathcal{Z}|$:
@@ -22,10 +22,10 @@ tags: [mutual-information, conditional-mutual-information, continuity-bounds, qu
   - *Quantum:* Quantum Pinsker projects $\sigma_{AB}$ onto $\sigma_A\otimes\sigma_B$ within $\sqrt{\frac{\ln 2}{2}\eta}$; for a purification $\ket{\psi}_{ABE}$ of $\rho_{AB}$, $D(\rho_{AE}\|(I_A/d)\otimes\rho_E) = \log_2 d + S(A)_\rho - I(A;B)_\rho \le \eta$; quantum Pinsker, Fuchs--van de Graaf, and Uhlmann's theorem (with ancilla $\mathbb{C}^{d^2}$ on $B$) produce $\tilde{\rho}_{A\tilde{B}}$ with $I(A;\tilde{B})_{\tilde{\rho}} = 2\log_2 d$ within $(2\ln 2\,\eta)^{1/4}$.
   Sending $\eta \to 0^+$ rigorously reduces Theorem 4 to the exact-extremizer analysis.
 
-### Literature, Proof Polish, and Standalone IEEE T-IT Formatting Fixes
+### Literature, Proof Polish, and Standalone Agentic T-IT Formatting Fixes
 - **Bibliography (`references.bib`):** Removed withdrawn preprint `Tan, arXiv:1204.0431` from Remark 1 and cited `Zhang07` directly; corrected `HY10` DOI to `10.1109/TIT.2010.2080452`; added `HoVerdu10`, `CoverThomas06`, and `Wilde17`; cleaned `BLT25` `note` field; standardized IEEE journal abbreviations and months (19 entries, 0 uncited).
 - **Proof & theorem polish:** Added explicit TV data-processing justification in Theorem 2 proof; removed unnecessary $\varepsilon$ range restrictions in Theorem 2(2) and Theorem 5(2).
-- **Standalone IEEE T-IT compliance:** Condensed abstract to a single 208-word paragraph ($\le 220$ words, no displayed equations, no `\ref`, no arXiv IDs); added `\begin{IEEEkeywords}`; removed `\tableofcontents`, `\IEEEpeerreviewmaketitle`, `\markboth` placeholders, `\paragraph{Overview in plain terms}`, and all repository/catalog/agent/Lean paths; enlarged Fig. 1 legends to `\scriptsize`; standardized `Fig.~\ref{...}`; replaced AI-use changelog with a concise 2-sentence `\section*{Acknowledgment}`.
+- **Standalone Agentic T-IT compliance:** Condensed abstract to a single 208-word paragraph ($\le 220$ words, no displayed equations, no `\ref`, no arXiv IDs); added `\begin{IEEEkeywords}`; removed `\tableofcontents`, `\IEEEpeerreviewmaketitle`, `\markboth` placeholders, `\paragraph{Overview in plain terms}`, and all repository/catalog/agent/Lean paths; enlarged Fig. 1 legends to `\scriptsize`; standardized `Fig.~\ref{...}`; replaced AI-use changelog with a concise 2-sentence `\section*{Acknowledgment}`.
 
 ---
 
