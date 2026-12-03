@@ -244,21 +244,15 @@ below.
 \end{theorem}
 
 \begin{remark}[Formal verification]
-Supplementary Lean~4 proofs verify the Rademacher identity and bound,
-the lower bound on $\overline D(C_M)$, and midpoint failure for $M\ge19$.
-Strict oscillation for $M\ge5$ uses the published profile and
-positive-SNR continuity. The proofs verify the closed-form residual
-moment, both fine-tail comparisons, and the integrated cluster
-estimate. They identify the increasing cluster limit with the published
-log-SNR profile and establish the finite-law quadrature bounds,
-including the lower comparison with the limiting profile and the
-omitted Gaussian observation tail. The proofs also establish the finite-law
-single-crossing comparison, Gaussian truncation bound, and every
-dimension conclusion in Theorem~\ref{thm:c3-cert}, using the published
-profile and the certified finite comparisons. The $M=3,4$ interval
-inequalities and the printed Riemann bound are numerically proved by
-certified arithmetic. The general square-integrable single-crossing
-lemma and the large-base rates await formal verification.
+Supplementary Lean~4 proofs verify the cluster and fine-tail estimates,
+the continuous log-periodic limit and its average, the Rademacher bound,
+the scalar single-crossing interval comparison, and the finite-law
+quadrature bounds. They establish the large-base rates and all dimension
+conclusions of Theorems~\ref{thm:analytic-cantor} and~\ref{thm:c3-cert}.
+The verification uses the cited Gaussian profile, continuity, and
+single-crossing results. The finite inequalities for $M=3,4$ and the
+Riemann comparison for $c_*$ are numerically proved by certified interval
+arithmetic.
 \end{remark}
 
 High-precision non-certified floating-point evaluations (Section~\ref{sec:c3})

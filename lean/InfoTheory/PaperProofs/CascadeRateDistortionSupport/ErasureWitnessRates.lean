@@ -23,7 +23,7 @@ def becCornerWitnessLaw (ε q : ℝ) (he₀ : 0 ≤ ε) (he₁ : ε ≤ 1)
 auxiliary when the observation is absent. -/
 def becCornerDecode (b : Bool) (y : Option Bool) : Bool := y.getD b
 
-private theorem becCornerWitnessLaw_pmf {ε q : ℝ} (he₀ : 0 ≤ ε) (he₁ : ε ≤ 1)
+theorem becCornerWitnessLaw_pmf {ε q : ℝ} (he₀ : 0 ≤ ε) (he₁ : ε ≤ 1)
     (hq₀ : 0 ≤ q) (hq₁ : q ≤ 1) (x b : Bool) (y : Option Bool) :
     (becCornerWitnessLaw ε q he₀ he₁ hq₀ hq₁).pmf (x,b,y) =
       (1/2 : ℝ) * (bsc q hq₀ hq₁).trans x b * (bec ε he₀ he₁).trans x y := by
@@ -167,7 +167,7 @@ theorem bec_corner_witness_rates {ε q : ℝ} (he₀ : 0 < ε) (he₁ : ε < 1)
       sub_zero]
     rfl
 
-private theorem cmi_relabel_second {A B C D : Type*}
+theorem cmi_relabel_second {A B C D : Type*}
     [Fintype A] [Fintype B] [Fintype C] [Fintype D]
     (Q : ProbDist (A × B × C)) (e : B ≃ D) :
     condMutualInfo (Q.map (fun t => (t.1,e t.2.1,t.2.2))) = condMutualInfo Q := by

@@ -35,6 +35,8 @@ For $n \le 3$, all polymatroids are linearly representable ($\overline{\mathcal{
 - **$n = 6$ (Dougherty–Freiling–Zeger, 2009; Dougherty, 2014):** Dougherty's partial computations (ISIT 2014, pp. 2819–2823) found that "the number of sharp inequalities … is more than one billion", counting variable-permuted forms. Earlier, DFZ had listed a partial set of new 6-variable inequalities (including inequalities derived from common-information / Ahlswede–Körner–style subspace extensions and non-Pappus / Desarguesian matroid obstructions). Some inequalities for $n \ge 6$ even depend on the **characteristic** of the underlying field (e.g., Fano vs. non-Fano matroids at $n = 7$ and characteristic-dependent rank inequalities).
 - **Polyhedrality for $n = 6$:** It remains completely open whether $\overline{\mathcal{L}_6}$ (over $\mathbb{Q}$, or over all fields) is polyhedral or infinitely faceted.
 
+- **Exact triangular face (2026-12-03, unrefereed):** On the face with three independent axes and three edge subspaces joining the axis pairs, the Shannon and fixed-field linear rank cones coincide. The face has dimension 13, 16 facets, and 17 extreme rays. The proof includes bounded-dimensional witnesses in every characteristic and a quantitative repair bound for nearby arrangements. [Attempt](https://github.com/gokhanmergen/agentic-information-theory/blob/main/attempts/linear-rank-entropy-region-n6/2026-12-03-codex-attack-linear-rank-six.md).
+
 ## Formal statement (note, 2026-11-28)
 
 - **Fields: the `.md` and the Lean statement differ.** The Statement section above speaks of

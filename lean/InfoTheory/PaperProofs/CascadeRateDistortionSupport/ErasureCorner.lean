@@ -143,7 +143,7 @@ private theorem becEntropySlope_pos {q : ℝ} (hq : 0 < q) (hq' : q < 1 / 2) :
   have h := (lt_div_iff₀ hq).2 (show (1 : ℝ) * q < 1 - q by linarith)
   exact div_pos (Real.log_pos h) (Real.log_pos (by norm_num))
 
-private theorem bec_wz_rate_at_corner {ε q : ℝ} (he : 0 < ε) (hq : q < 1 / 2) :
+theorem bec_wz_rate_at_corner {ε q : ℝ} (he : 0 < ε) (hq : q < 1 / 2) :
     becWzRate ε (ε * q) = ε * (1 - binaryEntropy q) := by
   unfold becWzRate
   have heq : ε * q / ε = q := by field_simp

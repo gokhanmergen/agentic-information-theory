@@ -538,22 +538,22 @@ temporary site build, and 169-file statement lock passed.
 
 | Numbered result | Lean theorem or certificate | Verdict |
 |---|---|---|
-| Theorem 1, analytical disproof and quantitative large-base limits | Checked Rademacher bound, universal lower bound on the upper dimension, and all stated strict-oscillation and midpoint-failure thresholds. The large-base rates and discrepancy limit still need a Lean proof. | NONE |
+| Theorem 1, analytical disproof and quantitative large-base limits | `cantor_profile_coordinates`, `rademacher_identity_and_bound`, `cstar_lb_sqrt_two`, `theorem1_part2_upper_ge_cstar`, `theorem1_large_base_rates_and_midpoint_limit`, `theorem1_part3_strict_oscillation`, `theorem1_part3_midpoint_fails`, `cstar_ge_published_riemann`, and `theorem1_part3_midpoint_fails_19` | MATCH |
 | Theorem 2, both base-three dimension enclosures, quantitative midpoint gap, base-four chain, and all-base nonexistence | `theorem2_certified_dimensions`, with the finite directed inequalities and audited published premises below. | MATCH |
-| Proposition 1, cluster and fine-tail truncation | Exact digit comparisons, residual moment, monotone limit, and identification with the published log profile. Uniformity, continuity, and log-average wrappers in the original SNR coordinate remain open. | NONE |
+| Proposition 1, cluster and fine-tail truncation | `cantor_scaled_mmse_cluster_bounds`, `scaled_clusterRiskTail_eq`, `cantorClusterLaw_mmse_monotone`, `cantorClusterProfile_limit`, `cantorClusterProfile_le_one`, `cantor_profile_coordinates`, `cantorClusterLaw_scaled_mmse_fineTail`, and `finiteCantorAtom_diameter` | MATCH |
 | Lemma 1, Rademacher identity and lower bound | `rademacher_identity_and_bound`, `cstar_lb_sqrt_two` | MATCH |
-| Lemma 2, scalar single-crossing interval bound | `finiteCantorLaw_single_crossing_interval` proves it for nondegenerate finite Cantor inputs. Strict scaled risk for the general square-integrable input remains open. | NONE |
+| Lemma 2, scalar single-crossing interval bound | `single_crossing_interval_of_variance_pos` under Guo et al.'s published single-crossing result. Both strict risk bounds follow in Lean from the stated moment hypotheses. | MATCH |
 | Lemma 3, integrand derivative, symmetry, and both quadrature brackets | `finiteMMSEIntegrand_smooth`, `finiteMMSEIntegrand_secondDerivative`, `finiteMMSEIntegrand_reflect`, `cantorClusterProfile_midpoint_enclosure` | MATCH |
 | Theorems 1–2, finite midpoint, tail-error, logarithm and Riemann inequalities | `certify_cantor_interval.py`, 128-bit Arb with exact rational input. | NUMERIC |
 | Published log-profile and average | Wu–Verdú Theorem 16 and Appendix F, Lemma 9. | CITED |
 
 ### Cited hypotheses audit
 
-| Hypothesis | Published source and scope | Action |
-|---|---|---|
-| `WuVerduGaussianProfile` | Wu and Verdú, *IEEE Trans. Inf. Theory* 57(8), 2011, Theorems 4 and 16, Eqs. (25)–(26), (127), (129)–(132), Appendix F Lemma 9 and Eqs. (312)–(317). The equiprobable digits are \(0,M-1\), the variance is one, and the log period is \(2\ln M\). Uniform convergence is on one full period and the lower and upper dimensions are the corresponding extrema. [Journal PDF](https://www.stat.yale.edu/~yw562/reprints/mmse_dim.pdf) | Retained, exact normalized specialization. The proof transfers the certified limits to the actual extrema. |
-| Positive-SNR continuity | Guo, Wu, Shamai, and Verdú, *IEEE Trans. Inf. Theory* 57(4), 2011, Proposition 7, pp. 2374–2375. The paper's smoothness at strictly positive SNR implies the continuity used here. [Journal PDF](https://www.stat.yale.edu/~yw562/reprints/mmse_analyticity.pdf#page=4) | Retained. The dimension proof uses positive SNR only. |
-| `GaussianSingleCrossing` | Guo et al., same paper, Proposition 16(2), Eq. (82) and the extension to an arbitrary positive comparator variance on p. 2378. At equality with the Gaussian comparator the risk stays below the comparator at higher SNR. [Journal PDF](https://www.stat.yale.edu/~yw562/reprints/mmse_analyticity.pdf#page=8) | Retained, exact comparison direction and domain. |
+| Hypothesis | Published source and scope | Faithful? | Action |
+|---|---|---|---|
+| `WuVerduGaussianProfile` | Wu and Verdú, *IEEE Trans. Inf. Theory* 57(8), 2011, Theorems 4 and 16, Eqs. (25)–(26), (127), (129)–(132), Appendix F Lemma 9 and Eqs. (312)–(317). The equiprobable digits are \(0,M-1\), the variance is one, and the log period is \(2\ln M\). Uniform convergence is on one full period and the lower and upper dimensions are the corresponding extrema. [Journal PDF](https://www.stat.yale.edu/~yw562/reprints/mmse_dim.pdf) | Yes, the normalized Gaussian specialization. | Retained. Lean transfers the certified limits to the defining extrema. |
+| Positive-SNR continuity | Guo, Wu, Shamai, and Verdú, *IEEE Trans. Inf. Theory* 57(4), 2011, Proposition 7, pp. 2374–2375. The paper's smoothness at strictly positive SNR implies the continuity used here. [Journal PDF](https://www.stat.yale.edu/~yw562/reprints/mmse_analyticity.pdf#page=4) | Yes, a consequence of the published smoothness on the same open domain. | Retained. |
+| `GaussianSingleCrossing` | Guo et al., same paper, Proposition 16(2), Eq. (82) and the extension to an arbitrary positive comparator variance on p. 2378. At equality with the Gaussian comparator the risk stays below the comparator at higher SNR. [Journal PDF](https://www.stat.yale.edu/~yw562/reprints/mmse_analyticity.pdf#page=8) | Yes, the same weak inequality and comparison domain. | Retained. |
 
 No literature premise was introduced in the Gaussian tail proof. The
 zeroth tail is bounded by the existing half-line estimate. The first
@@ -577,20 +577,35 @@ errors give the finite Arb premise. The same theorem transfers that
 upper bound to the period infimum. The base-three peak and exact
 logarithm comparison yield the stated midpoint gap.
 
-### Remaining Lean work
+### Closing reductions
 
-- Lemma 2 needs the strict positive and subunit risk for arbitrary
-  nonconstant square-integrable input. An estimator-independent lower
-  bound can use two independent signal draws and the common
-  positive Gaussian likelihood at each observation. A linear
-  estimator supplies the strict upper bound.
-- Proposition 1 needs the change from the log-SNR profile to continuous
-  ordinary SNR, its uniform period limit, and integration under
-  \(\gamma=e^u\).
-- Theorem 1 needs a small-SNR cluster bound for the lower dimension and
-  a two-range upper estimate on one entire period. The Gaussian moment
-  bound proved here applies to both applications. The two asymptotic
-  estimates then yield the discrepancy limit.
+The strict positive risk in Lemma 2 follows from a uniform lower bound
+against all estimators. At each observation, the bound integrates the
+squared separation of two independent input draws against the product
+of their Gaussian likelihoods capped by one. Positive input variance
+makes this integral strictly positive. A linear estimator using the
+finite second moment proves the strict upper bound on normalized risk.
+The only comparison premise is the published single-crossing theorem.
+
+For Proposition 1, `cantor_profile_coordinates` uses the exponential and
+logarithm to carry the compact period uniform limit to \([1,M^2]\).
+The change of variables in the period integral gives the factor
+\(d\gamma/\gamma\). The fine-tail atom range has exact diameter
+\(M^m-M^{-r}\), since the all-zero and all-one digit configurations attain
+its endpoints. The positive masses make this range the finite support.
+
+Theorem 1 uses the equivalent full period \([M^{-2},1]\). For
+\(L=\ln M\ge1024\), its low-SNR comparison splits at
+\(16L/(M-2)^2\) and uses the one-digit Rademacher law below the split
+and the width-one cluster above it. The resulting universal constants
+are 96 for the lower dimension rate and 8,720 for the excess upper
+dimension rate. The squeeze limit gives the exact midpoint
+discrepancy \(c_*/2>0\). The 1,000-cell printed Riemann comparison is
+reduced to the identical finite sum used by Arb, with step \(1/125\)
+and SNR \(3/2\). The numerical illustration of \(c_*\) is an approximation.
+
+The statements use the same SNR, scaling, and lower and upper
+dimension conventions.
 
 **Verification.** `lake build InfoTheory.PaperProofs.CantorMmseMidpoint`
 completed 18,303 jobs. `lake env leanchecker` exited zero on
@@ -601,3 +616,11 @@ with zero errors, undefined references or citations, and overfull
 boxes, the standalone source and temporary site, and all 169 frozen
 statement locks passed. All six numbered result statements are
 byte-identical.
+
+The closing package completed 18,309 jobs. The independent kernel
+replays of `GeneralStrictRisk`, `ProfileCoordinates`, `LargeBase`, and
+`CantorMmseMidpoint` exited zero. All 103 explicit `#print axioms`
+reports used standard axioms only. Tectonic reported zero errors,
+undefined references or citations, and overfull boxes. The manuscript's
+six numbered statements are byte-identical, the standalone source scan
+passed, and all 169 frozen statement locks matched.

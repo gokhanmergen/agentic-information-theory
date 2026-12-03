@@ -85,6 +85,8 @@ exists."*
   A puncturing argument also gives a necessary multiplicative gap in the near-optimal
   blocklengths if the reliability limit fails. [Attempt](https://github.com/gokhanmergen/agentic-information-theory/blob/main/attempts/dmc-reliability-limit-existence/2026-12-02-codex-sync-reliability.md).
 
+- **Soft concatenation and list puncturing (2026-12-03, proof awaiting independent review):** A positive BSC inner-code family exhibits a strictly larger outer low-rate exponent with the full inner observation than with any hard guess-and-erasure output. A sharp posterior inequality also transfers list error across punctures. [Attempt](https://github.com/gokhanmergen/agentic-information-theory/blob/main/attempts/dmc-reliability-limit-existence/2026-12-03-codex-attack-dmc-reliability.md).
+
 ## Notes on the formalization
 
 - **Reuse of `Core` definitions:** The Lean statement reuses `InfoTheory.dmcMinError` and

@@ -1256,12 +1256,13 @@ rate inequalities, and rational separation in Theorem~\ref{thm:minimal-witnesses
 For Theorem~\ref{thm:slope-one}, Lean verifies the exact operational slope,
 the parameterized bound, and the strict small-budget comparison with time-shared
 compress-and-forward, using the published compress-and-forward coding
-theorem~\cite[Proposition~3]{Kim07} for the finite block channels. It also verifies the two-repetition information
-rate. The printed finite-block slope bounds and witness entropy comparisons
-have rigorous arithmetic certificates. General operational concavity, arbitrary
+theorem~\cite[Proposition~3]{Kim07} for the finite block channels. It also
+verifies the two-repetition information rate and pipe cost. The printed finite-block slope bounds and witness entropy comparisons
+have rigorous arithmetic certificates. Lean verifies the operational
+properties in Lemma~\ref{lem:super-cf}(a) for general finite channels. Arbitrary
 auxiliary alphabet reduction, the second-order bound, witness expansions,
-the two-repetition pipe cost and achievability, and tensorization await formal
-verification.
+operational achievability for the two-repetition witness, and tensorization
+await formal verification.
 Supplementary proofs and arithmetic certificates are available as an archival artifact.
 \end{remark}
 

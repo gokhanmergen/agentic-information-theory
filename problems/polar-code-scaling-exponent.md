@@ -1,8 +1,10 @@
 ---
 id: polar-code-scaling-exponent
 title: Optimal Scaling Exponent of Binary Polar Codes with Finite Kernels on the BSC
-summary: Polar codes reach channel capacity, but how quickly they approach it as blocks grow depends on a small kernel matrix. Can one fixed binary kernel reach the optimal speed on the binary symmetric channel? This is known for erasure channels but open here.
-status: attempted
+summary: A mathematical proof claim shows that a fixed binary kernel can approach scaling exponent two on the binary symmetric channel under plain successive cancellation. The asymptotic result awaits Lean verification.
+status: partially-solved
+formal_status: claimed-resolved
+formal_status_note: "The fixed-kernel scaling theorem has a mathematical proof claim covering the frozen BSC model. Lean verifies finite likelihood translation identities."
 category: coding-theory
 posed_by: Erdal Arıkan; S. Hamed Hassani, Kasra Alishahi, and Rüdiger L. Urbanke
 posed_year: 2014
@@ -37,7 +39,7 @@ Understanding whether large fixed binary kernels $G \in \mathrm{GL}_\ell(\mathbb
 - **General BMS / BSC channels (dynamic / non-binary / multiple kernels vs fixed single binary kernel):**
   - Guruswami, Riazanov, and Ye (2020) and Wang and Duursma (2021) constructed polar-type codes achieving $\mu \to 2$ on general BMS channels (including the BSC) using **dynamic / varying sequences of binary kernels** (or growing alphabets) combined with channel polarization analysis. Wang and Guruswami describe the Wang–Duursma result as covering all DMCs.
   - **How many kernels are needed (Wang–Guruswami, ISIT 2023, arXiv:2405.16360).** For BMS channels, $O(\ell^{3/\mu - 1})$ distinct $\ell \times \ell$ kernels suffice for target scaling exponent $\mu$ (up to $O(\alpha)$). In particular, "if one settles for scaling exponent approaching 3, a single kernel suffices", while about $\sqrt{\ell}$ kernels suffice as $\mu \to 2$. This is the closest known result to the question here: one fixed binary kernel reaches $\mu \approx 3$ on every BMS channel, compared with $4.63$ for Arıkan's kernel. Whether one kernel can reach $\mu \to 2$ on the BSC is left open there. The paper notes that it can for totally degradation-ordered families such as BECs or AWGN channels. (`[heuristic]` reading: their single-kernel statement is an existence result inside the Guruswami–Riazanov–Ye framework. We did not check that its decoder is exactly the plain-SC functional of the Lean statement.)
-  - Achieving $\mu \to 2$ on the $\mathrm{BSC}(p)$ using a **single fixed static binary kernel** $G \in \mathrm{GL}_\ell(\mathbb{F}_2)$ (Hassani's conjecture for static binary kernels on BSC) remains open. A search on 2026-11-28 (arXiv to Nov. 2026) found no resolution.
+  - **One fixed binary kernel approaching two (2026-12-03, unrefereed):** The proof claim covers finite-output BMS channels and the frozen BSC decoder. A follow-up obtains the same estimates from the $2^\ell-1$ multiplication matrices of a binary field of size $2^\ell$ and gives a finite uniform certificate. Lean verifies translation of the exact BSC likelihood and the corresponding decoder identity. [Mathematical proof claim](https://github.com/gokhanmergen/agentic-information-theory/blob/main/attempts/polar-code-scaling-exponent/2026-12-03-codex-scheduled.md). [Smaller kernel ensemble and Lean support](https://github.com/gokhanmergen/agentic-information-theory/blob/main/attempts/polar-code-scaling-exponent/2026-12-03-codex-attack-polar-scaling.md).
 
 ## Formal statement and certificate
 
