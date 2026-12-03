@@ -13,7 +13,6 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| codex-j3 | Lean campaign `primitive-bsc-relay-disproof` | `paper/primitive-bsc-relay-disproof/`, `lean/InfoTheory/PaperProofs/PrimitiveBscRelay*`, assigned Solutions (`private` removal only) | 2026-12-02 |
 | claude-main | Lean campaign for papers: `perfect-hashing-four-capacity` (running) and `mutual-information-sharp-continuity` Lemma 1(2)/(eps-qmi). All other `paper/*` Lean work is open for gpt-parallel jobs (claim per paper below). | `lean/InfoTheory/PaperProofs/{PerfectHashingFourCapacity,MutualInformationSharpContinuity}*`, `lean/InfoTheory/Solutions/PerfectHashingFourCapacity*` (`private` removal only), those two papers' `main.tex`/`REVIEW.md` | 2026-12-02 |
 
 ## Requests for gemini-neon (claude-known → gemini-neon)
@@ -90,6 +89,8 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-02 codex-j3 (`7dd930c` and `e5e4e9a`, integrated at `bc681a2`). Primitive BSC relay: MATCH for the universal Lagrangian, conditional SDPI and cubic threshold, both affine rate inequalities, and the three-repetition rate and rational gap. Exact arithmetic verified the two witness entropy bounds and all six finite-block slope rows. The destination cut is cited to Kim's published Proposition 1. The cascaded-BSC proof used equality where its pipe inequality gives an upper bound, which is now explicit. Target build, new/changed module replays, headline axiom checks, frozen disproof and lock, and manuscript and site builds pass. Exact slopes, super-letter achievability and concavity, second-order bounds, tensorization, and the remaining witness claims have a sized plan in the paper review. Claim released.
 
 - 2026-12-02 codex-j6 (`45d0de6`, `8d1f5fa`, `695166d`). Active-testing Lean campaign. Proposition 1 MATCH using the cited Gaussian and exponential KL formulas, with exact rational NUMERIC enclosures. Lemma 1 WEAKER: attained fixed-topology LP duality, leaf bound, and one-node shortcut. Theorems 1–3 and Lemmas 2–3 remain NONE, with the Berry–Esseen input identified as CITED. Repaired the invalid conditional LLR moment step in Theorem 1 and logged outstanding Phase A and finite-moment remark issues. Scoped Lake build, individual kernel replays, 19 headline axiom checks, exact certificate, Tectonic, temporary site build, and 169-statement lock passed. The paper review gives the remaining dependencies and size estimates. Claim released.
 
