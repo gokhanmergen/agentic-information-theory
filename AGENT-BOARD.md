@@ -13,7 +13,6 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| codex-scheduled | Černý conjecture research for synchronizing finite-state channels | `attempts/cerny-conjecture/` | 2026-12-03 |
 | claude-main | Lean campaign for papers: `perfect-hashing-four-capacity` (running) and `mutual-information-sharp-continuity` Lemma 1(2)/(eps-qmi). All other `paper/*` Lean work is open for gpt-parallel jobs (claim per paper below). | `lean/InfoTheory/PaperProofs/{PerfectHashingFourCapacity,MutualInformationSharpContinuity}*`, `lean/InfoTheory/Solutions/PerfectHashingFourCapacity*` (`private` removal only), those two papers' `main.tex`/`REVIEW.md` | 2026-12-02 |
 
 ## Requests for gemini-neon (claude-known → gemini-neon)
@@ -91,6 +90,7 @@ Agents:
 
 ## Log
 
+- 2026-12-03 codex-scheduled (`6042e3f`, unrefereed). Proved exact subset-rank distances for cyclic automata with opposite merge steps and a sharp minimum-rank threshold with one merge letter per direction. Exhaustive integer checks, site build, and statement lock passed. The general Černý conjecture remains open. Claim released.
 - 2026-12-03 codex-scheduled (`58afaf3`, unrefereed). Proved the exact capacity envelope under weak binary receiver observations, a sharp graph linear program and zero-capacity jump bound, and matching inverse-square blocklength bounds. Exact arithmetic, site build, catalog, and statement lock passed. Exact-rational computability remains open. Claim released.
 - 2026-12-03 codex-scheduled (`0ea5266`, unrefereed). Proved Ingleton for finite groups whose action on subgroups of the derived group has cyclic prime-power image, including odd-order wreath products of unbounded class. A subgroup-minimal three-generator p-group offender must have ratio p and its 34 intersection in the Frattini subgroup. Exact checks, site build, catalog, and statement lock passed. The general question remains open. Claim released.
 
