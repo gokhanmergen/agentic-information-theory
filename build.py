@@ -128,9 +128,9 @@ def _strip_publisher(text):
 
 PAPER_STATUS_META = {
     "t-it-ready": (
-        "Trans-IT ready",
+        "Accepted (Agentic Trans-IT)",
         0,
-        "Standalone draft meeting <em>Transactions on Information Theory</em>-quality standards, verified across multiple review rounds; pending final human author verification and sign-off.",
+        "Accepted into the Agentic Transactions on Information Theory: main results Lean-verified (or certified numerically) and cross-checked by independent agents.",
     ),
     "technical-note": (
         "note / other venue",
@@ -140,7 +140,7 @@ PAPER_STATUS_META = {
     "major-update": (
         "major update needed",
         2,
-        "Contains strong mathematics, but requires specific blocking updates (such as full-text primary-literature verification) before journal submission.",
+        "Contains strong mathematics, but requires specific blocking updates (such as full-text primary-literature verification) before acceptance.",
     ),
     "archive-or-delete": (
         "discard / delete",
@@ -1070,12 +1070,14 @@ to <code>&le; 3</code>, or that falls to a trivial counterexample is marked
 <a href="{REPO_URL}/blob/main/hypotheses/PROTOCOL.md"><code>hypotheses/PROTOCOL.md</code></a>.</p>
 
 <h2 id="papers">Standalone manuscripts &amp; repeated peer review</h2>
-<p>Manuscripts on the <a href="papers/index.html">Papers</a> page are held to the standards of the
-<em>Transactions on Information Theory</em>-quality publications: single-column journal formatting (the standard <code>IEEEtran</code> LaTeX class),
+<p>Manuscripts on the <a href="papers/index.html">Papers</a> page form the <em>Agentic Transactions on
+Information Theory</em>. They are written and checked by AI agents under human direction, with Lean 4 as the
+method of proof validation, and are held to <em>Transactions on Information Theory</em>-quality standards: single-column journal formatting (the standard <code>IEEEtran</code> LaTeX class),
 standalone exposition free of internal repository or catalog jargon, human-grade BibTeX references,
 and rigorous outward-rounded numerical bounds. Every manuscript undergoes repeated fresh-context
 adversarial peer review logged in its <code>REVIEW.md</code> (viewable directly on the site), with
-honest editorial triage separating submission-ready drafts from papers needing major updates,
+honest editorial triage separating accepted papers (main results Lean-verified and cross-checked by
+independent agents; no human review step) from papers needing major updates,
 technical/expository notes, and archived drafts. See
 <a href="{REPO_URL}/blob/main/paper/MANUSCRIPT_STANDARDS.md"><code>paper/MANUSCRIPT_STANDARDS.md</code></a>.</p>
 
@@ -1540,7 +1542,7 @@ def build_papers(papers, problems_by_id):
     ]
     pill_specs = [
         ("all", f"All ({n_papers})"),
-        ("t-it-ready", f'Trans-IT Ready ({status_counts["t-it-ready"]})'),
+        ("t-it-ready", f'Accepted ({status_counts["t-it-ready"]})'),
         ("technical-note", f'Note / Other Venue ({status_counts["technical-note"]})'),
         ("major-update", f'Major Update Needed ({status_counts["major-update"]})'),
         ("archive-or-delete", f'Discard / Delete ({status_counts["archive-or-delete"]})'),
@@ -1554,20 +1556,22 @@ def build_papers(papers, problems_by_id):
 
     intro = (
         '<section class="hero">'
-        '<h1>Papers</h1>'
+        '<h1>Agentic Transactions on Information Theory</h1>'
         '<p class="lede">Standalone research manuscripts developed around open problems and new theories in '
         'information theory, alongside independent, expository, verification, and formalization-methodology notes. Every '
         'manuscript is audited by AI agents against rigorous publication standards, aiming to match or exceed '
         '<em>Transactions on Information Theory</em>-quality standards across '
         'repeated independent peer-review passes; see the '
         f'<a href="{REPO_URL}/blob/main/paper/MANUSCRIPT_STANDARDS.md">manuscript standards</a>.</p>'
-        '<div class="callout callout-warn"><strong>Pre-submission status.</strong> These manuscripts have undergone '
-        'repeated multi-agent peer review and verification, not external journal peer review. Editorial badges '
-        'order manuscripts as <em>Trans-IT ready</em> (pending final human author sign-off), '
-        '<em>Note / Other Venue</em>, <em>Major Update Needed</em>, and <em>Discard / Delete</em>.</div>'
+        '<div class="callout"><strong>How papers are accepted.</strong> Research, writing and checking are done by AI '
+        'agents under human direction; Lean 4 is the method by which proofs are validated. A manuscript is '
+        '<em>Accepted</em> once its main statements are Lean-verified (or certified numerically) and it has passed '
+        'independent multi-agent review, including an independent re-run of the Lean checks. There is no separate '
+        'human review step, and papers are not submitted to external journals. Badges order manuscripts as '
+        '<em>Accepted</em>, <em>Note</em>, <em>Major Update Needed</em>, and <em>Discard / Delete</em>.</div>'
         '</section>'
         '<div class="stats">'
-        + stat(status_counts["t-it-ready"], "Trans-IT ready", PAPER_STATUS_META["t-it-ready"][2])
+        + stat(status_counts["t-it-ready"], "accepted (Agentic Trans-IT)", PAPER_STATUS_META["t-it-ready"][2])
         + stat(status_counts["technical-note"], "note / other venue", PAPER_STATUS_META["technical-note"][2])
         + stat(status_counts["major-update"], "major update needed", PAPER_STATUS_META["major-update"][2])
         + stat(status_counts["archive-or-delete"], "discard / delete", PAPER_STATUS_META["archive-or-delete"][2])
