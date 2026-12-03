@@ -5,7 +5,7 @@ target_venue: "AI (Agentic) Trans. Inf. Theory (Regular Paper)"
 category: network-info-theory
 review_rounds: 2
 last_reviewed: 2026-12-02
-verdict_summary: "The universal CF ceiling, conditional SDPI, both CF initial slopes, and three-repetition rate and rational gap are kernel-checked. The operational initial slope, second-order bound, tensorization, and two-repetition rate identities still have Lean gaps."
+verdict_summary: "The universal CF ceiling, conditional SDPI, both CF initial slopes, and three-repetition rate and rational gap are kernel-checked. The destination cut and the two-repetition information rate identity are also kernel-checked. The operational slope lower bound, second-order bound, tensorization, and two-repetition operational rate still have Lean gaps."
 next_steps: "Formalize the exact operational slope, arbitrary-channel super-letter transfer, rare-event codebook estimates, product-input chain rules, and two-repetition identities as detailed in the Lean campaign."
 tags: [primitive-relay-channel, binary-symmetric-channel, compress-and-forward, channel-resolvability, strong-data-processing, formal-verification]
 ---
@@ -60,16 +60,11 @@ tags: [primitive-relay-channel, binary-symmetric-channel, compress-and-forward, 
   - Automated audit: 217-word single-paragraph abstract (0 cites, 0 refs, 0 display equations), 17/17 BibTeX entries cited (0 uncited, 0 missing), 0 codebase/catalog leakage hits.
   - `tectonic -X compile main.tex --keep-logs` verified: 0 errors, 0 undefined refs/citations, 0 hyperref bookmark warnings, 0 BibTeX warnings (`main.blg` clean), 0 overfull hboxes; logs removed and final `main.pdf` (231.9 KiB) freshly compiled.
 
-## Known Limitations / Open Checks
+## Open Checks
 
-- Independent human expert verification of all proofs and supplementary verification scripts, final author attribution, and editorial sign-off are mandatory prior to external Agentic T-IT / arXiv submission.
-
-## Concrete Next Steps
-
-1. Register `primitive-bsc-relay-disproof` in `build.py` and run `python3 build.py` to publish the manuscript entry on the site.
-2. Obtain independent human author verification of all proofs and verification scripts, finalize the author list, and approve the Acknowledgment before external journal submission.
-
-Policy update (2026-12-02): human sign-off is no longer part of the process (AI (Agentic) Transactions on Information Theory).
+The proof gaps and implementation order are tracked in the Lean campaign
+below. The coordinator can independently replay and review each completed
+package for AI (Agentic) Transactions on Information Theory.
 
 ## Lean campaign (2026-12-02)
 
@@ -113,15 +108,29 @@ the direct-link point to the corner, and above it the rate is already
 available with the original formulation. The paper now names Eq. (9) as the
 form actually used.
 
+The whole-result verdicts follow the seven stated results. The component table
+then identifies the exact verified portions of the incomplete results.
+
 | Manuscript result | Lean theorem or certificate | Verdict |
 |---|---|---|
+| Lemma 1, concavity and super-letter CF achievability | Operational transfer and arbitrary-channel concavity remain open in Lean. | NONE |
+| Theorem 1, linear ceiling and exact initial slope of CF | `cf_lagrangian_ceiling`, `cf_conditional_sdpi`, `cf_threshold_root`, `cf_threshold_iff`, `cf_rates_universal_ceiling`, `cf_initial_slopes` | MATCH |
+| Theorem 2, exact operational unit slope and universal CF suboptimality | Rare-event lower bound and limiting argument remain open in Lean. | NONE |
+| Theorem 3, quantitative second-order rate lower bound | Conditional codebook resolvability and the quantitative threshold analysis remain open in Lean. | NONE |
+| Theorem 4, minimal explicit counterexamples | The three-repetition expansion and two-repetition operational comparison remain open in Lean. | NONE |
+| Theorem 5, product-input tensorization | Product-law factorization and chain-rule inequalities remain open in Lean. | NONE |
+| Corollary 1, cascaded BSC entropy tensorization | Depends on Theorem 5 and a finite dither symmetrization. | NONE |
+
+| Result component | Lean theorem or certificate | Verdict |
+|---|---|---|
 | Lemma 1(a), arbitrary DMC operational concavity, monotonicity and right derivative | — | NONE |
+| Lemma 1(a), monotonicity for the BSC specialization | `primitiveBscRelayCapacity_mono` | MATCH |
 | Lemma 1(b), arbitrary DMC super-letter achievability and symmetric BSC slope lower bound | Kim Proposition 3 is the cited single-letter coding input. The super-letter transfer, zero-budget case and concavity argument remain open in Lean. | NONE |
 | Theorem 1(a), universal Lagrangian bound | `cf_lagrangian_ceiling` (posterior kernel `cfGnat_le_entropy_slack`) | MATCH |
 | Theorem 1(b), conditional SDPI on $k^3+k^2\le 1$, including threshold equivalence | `cf_conditional_sdpi`, `cf_threshold_root`, and `cf_threshold_iff` | MATCH |
 | Theorem 1(c), both universal rate inequalities | `cf_rates_universal_ceiling` | MATCH |
 | Theorem 1(c), both exact initial slopes | `cf_initial_slopes`, from `symmetricCf_witness` and `symmetricCf_gain_budget_limit` | MATCH |
-| Theorem 2, destination cut $C_{\mathrm{BSC}}(p,p,R_0)\le 1-h(p)+R_0$ used in the proof | Kim, published Proposition 1, Eq. (2), first branch, with ordinary BSC capacity. The existing Lean `primitiveBscRelayCapacity_le_cutset` verifies the broadcast branch only. | CITED |
+| Theorem 2, destination cut $C_{\mathrm{BSC}}(p,p,R_0)\le 1-h(p)+R_0$ used in the proof | `primitiveBscRelayCapacity_le_destinationCut`, valid also for unequal crossover probabilities, proves the destination branch directly. | MATCH |
 | Theorem 2, exact slope, parameterized lower bound, and strict CF separation for small rates | — | NONE |
 | Theorem 2, finite-block Table I arithmetic | `attempts/primitive-relay-channel-bsc/code/certify_printed_slope_table.py` compares the six rows with certified endpoints. The analytic probability bounds remain open in Lean. | NUMERIC |
 | Theorem 3, quantitative second-order lower bound | — | NONE |
@@ -129,7 +138,8 @@ form actually used.
 | Theorem 4(a), $k\to0^+$ expansion of the exhibited rate's excess | — | NONE |
 | Theorem 4(a), rational lower bound $3.997\cdot 10^{-5}$ at $p=19/40$ | `majority_three_rational_gap` | MATCH |
 | Theorem 4(a), numerical lower bound $6.012\cdot 10^{-5}$ at $p=19/40$ | `majority_three_gap_of_entropy_gap` and `attempts/primitive-relay-channel-bsc/code/certify_majority_gaps.py` | NUMERIC |
-| Theorem 4(b), two-repetition rate and cost identities, cost upper bound, and operational achievability | — | NONE |
+| Theorem 4(b), two-repetition rate and cost identities, cost upper bound, and operational achievability | The pipe cost and operational achievability remain open in Lean. | NONE |
+| Theorem 4(b), normalized mutual-information rate in Eq. `eq:rep2-R` | `twoRepetition_rate_identity`, for the explicit fair tie-breaking test under the uniform repetition input | MATCH |
 | Theorem 4(b), $k\to0^+$ expansion and achievable finite separation | The arithmetic certificate below verifies the finite entropy expression only. | NONE |
 | Theorem 4(b), finite entropy expression at $p=2/5$ exceeds $0.002879333$ | `attempts/primitive-relay-channel-bsc/code/certify_majority_gaps.py` | NUMERIC |
 | Theorem 5, arbitrary DMC product-input tensorization | — | NONE |
@@ -157,38 +167,47 @@ with mpmath 1.4.1.
 
 **Remaining proof dependencies and size estimates.**
 
-1. **Lemma 1, Theorems 2 and 3, 1,800–3,200 lines.** Formalize arbitrary finite
-   DMC primitive capacity using the paper's floors and average error, concatenate
-   sub-block codes, establish right continuity and prove super-channel padding
-   and subcode transfer. Kim Proposition 3 can be a named explicit coding
-   hypothesis with its hard budget. Next formalize the finite i.i.d. codebook
-   law, independence under the conditioning used in the false-hit argument,
-   the conditional entropy and Fano bounds, and the Jensen resolvability term
-   with its geometric tails. Combine these bounds with the cut-set estimate and
-   a finite-code witness selection. The most substantial step is the
-   resolvability estimate uniform over both the blocklength and the thresholds
-   that approach (p). Theorem 3 then needs the explicit five threshold
-   conditions and inversion of the lower bound on the attainable pipe rate.
-   In that theorem, the proof gives the constants (C_p) and (r_p) in terms
-   of a simultaneous smallness threshold (delta_*(p)). A fully explicit
-   implementation needs either an explicit formula for that threshold or a
-   definition as a computably selected rational satisfying an eventual tail
-   estimate.
-2. **Remaining majority claims, 300–550 lines.** For the three-letter expansion
+1. **Lemma 1, super-letter transfer and exact budgets, 600–1,000 Lean lines.**
+   Define arbitrary finite-alphabet primitive capacity with the manuscript's
+   message and relay floors and average error. Generalize the existing
+   `blockEquiv`, `blockSplit`, and `block_sum` to block inputs and reuse
+   `exists_inj_avg_le` to transfer a rate with slack to every physical
+   blocklength. Concatenate two physical codes with product encoders and
+   relay labels, then remove slack with the right-limit concavity argument.
+   Use the proved direct-link capacity at zero budget. If applying Kim
+   Proposition 3 as an explicit hypothesis, retain its auxiliary bound.
+   For fixed input law, eliminate auxiliary symbols from an arbitrary
+   finite test by moving its posterior weights along a null direction
+   preserving the relay observation marginal and the average conditional
+   pipe cost. Choose the sign to preserve or increase the achieved rate and
+   stop when a weight vanishes. Iteration reaches the published bound.
+2. **Theorems 2 and 3, 1,200–2,200 Lean lines following Lemma 1.**
+   Build the finite i.i.d. codebook law, prove the conditional independence
+   under the false-hit event, and express the three entropy penalties using
+   Fano and Jensen. The hardest step is the conditional output-resolvability
+   estimate uniformly in blocklength and thresholds approaching $p$.
+   Prove the binomial mass and geometric-tail inequalities, select a
+   deterministic codebook by averaging, and combine its finite-letter gain
+   and cost with Lemma 1(b), its slope quotient lemma, and the destination
+   cut. For Theorem 3 verify the five threshold conditions simultaneously,
+   then invert the lower bound on the attainable pipe rate. Its constants
+   $C_p$ and $r_p$ need the manuscript's simultaneous smallness threshold
+   $\delta_*(p)$, obtained by an explicit formula or a certified search for
+   a rational satisfying the eventual tail bound.
+3. **Remaining majority claims, 300–550 lines.** For the three-letter expansion
    combine the quadratic and quartic binary-entropy bounds with the rational
-   expansion of $1-2q=k(3-k^2)/2$. For the two-letter witness enumerate the
-   joint law of the tie break, show it induces an independent third BSC
-   observation conditional on (X), evaluate the two conditional entropies,
-   and apply Lemma 1(b). Keep the same rates and normalization. The
-   $p=2/5$ arithmetic is already certified.
-3. **Theorem 5 and Corollary 1, 750–1,200 lines.** Construct the $n$-letter
-   product law and the auxiliary ((U,X^{i-1},Y_{
-e i})). Prove the one-coordinate
+   expansion of $1-2q=k(3-k^2)/2$. For the two-letter witness, the
+   joint law and the decoder information rate are proved. Evaluate
+   $H(J\mid Y^2)$ from the four observation patterns and apply `test_entropy`
+   to obtain $H(J\mid Z^2,Y^2)$. Subtract, divide by two, and apply
+   Lemma 1(b). The $p=2/5$ arithmetic is already certified.
+4. **Theorem 5 and Corollary 1, 750–1,200 lines.** Construct the $n$-letter
+   product law and the auxiliary $(U,X^{i-1},Y_{\ne i})$. Prove the one-coordinate
    test-channel factorization, choosing arbitrary normalized rows at
    zero-mass observations. The general projection and conditional row-entropy
    identities `test_joint_map` and `test_entropy` are available. Prove the two chain-rule sums using the head/tail
    equivalence for finite sequences. For the pipe sum, after adjoining
-   $Z^{i-1}$, use conditional independence of (X^{i-1}) given
+   $Z^{i-1}$, use conditional independence of $X^{i-1}$ given
    $(Y^n,Z^{i-1})$ to remove it from both entropy terms. Use equal
    time-sharing weights $1/n$. Finish with the finite XOR dither,
    entropy invariance, and the uniform-prior reduction to $q\in[0,1/2]$.
@@ -241,7 +260,7 @@ the statements a future operational formalization could import.
 
 | Hypothesis or input | Published source checked | Faithful | Action |
 |---|---|---|---|
-| Finite discrete memoryless primitive relay destination-cut bound in the proof of Theorem 2 | Y.-H. Kim, *Proc. 45th Allerton Conf. Commun. Control Comput.*, 2007, p. 130, Proposition 1, Eq. (2), [published PDF](https://web.eng.ucsd.edu/~yhk/pdfs/allerton2007.pdf#page=2) | Yes. The maximum is over all priors for an arbitrary joint transition law and the minimum has the exact destination branch $I(X;Y)+R_0$. Discarding the broadcast branch and maximizing the symmetric BSC direct link gives $1-h(p)+R_0$ in bits. The paper's all-sufficiently-large-blocklength code definition implies the source's sequence definition. | Kept as a published input. |
+| Finite discrete memoryless primitive relay destination-cut bound in the proof of Theorem 2 | Y.-H. Kim, *Proc. 45th Allerton Conf. Commun. Control Comput.*, 2007, p. 130, Proposition 1, Eq. (2), [published PDF](https://web.eng.ucsd.edu/~yhk/pdfs/allerton2007.pdf#page=2) | Yes. The maximum is over all priors for an arbitrary joint transition law and the minimum has the exact destination branch $I(X;Y)+R_0$. Discarding the broadcast branch and maximizing the symmetric BSC direct link gives $1-h(p)+R_0$ in bits. The paper's all-sufficiently-large-blocklength code definition implies the source's sequence definition. | Proved for the BSC case used in Theorem 2. The citation remains for the full primitive-channel cut-set bound. |
 | Single-letter CF coding input for Lemma 1(b), in its hard-budget formulation | Kim, same proceedings, p. 132, Proposition 3, Eq. (6), [published PDF](https://web.eng.ucsd.edu/~yhk/pdfs/allerton2007.pdf#page=4) | Yes with the source's auxiliary-cardinality condition. The maximization has the exact test channel $P_{\widehat Y_1\mid Y_1}$, constraint $I(Y_1;\widehat Y_1\mid Y)\le R_0$, and achieved rate $I(X;Y,\widehat Y_1)$ for arbitrary finite primitive channels. Its cardinality bound is $\lvert\widehat{\mathcal Y}_1\rvert\le \lvert\mathcal Y_1\rvert+1$. The preceding proof describes strict rate slack. | Kept as a manuscript coding input. A Lean hypothesis stating the published maximum must retain its cardinality and rate conventions. Arbitrary finite test alphabets, padding to every physical blocklength, and taking a limit at fixed budget require separate proofs. |
 | Soft-budget single-letter rate compared in Theorem 1 and Theorem 5 | Kim, same proceedings, pp. 133–134, Proposition 4, Eq. (9), and Fig. 6, [published PDF](https://web.eng.ucsd.edu/~yhk/pdfs/allerton2007.pdf#page=5) | Yes for the two mutual-information branches and Markov factorization. Equation (9) optimizes with $\lvert\widehat{\mathcal Y}_1\rvert\le \lvert\mathcal Y_1\rvert+1$. The manuscript’s defined supremum allows all finite test alphabets. Kim separately discusses equality of time-shared achievable regions. | Kept as the source of the rate form. The Lean slope proofs use the defined supremum and an explicit binary test, so they require neither a coding hypothesis nor a support-size theorem. |
 | General relay-channel CF theorem also cited in the proof of Lemma 1(b) | T. M. Cover and A. A. El Gamal, *IEEE Trans. Inf. Theory*, vol. 25, no. 5, 1979, p. 581, Theorem 6, Eqs. (76a)–(77), [published PDF](https://isl.stanford.edu/~cover/papers/transIT/0572cove.pdf#page=10) | Yes as a general-channel antecedent. It uses independent $X_1,X_2$, a finite auxiliary from $(Y_1,X_2)$, and the strict constraint $I(X_2;Y)>I(Y_1;\widehat Y_1\mid X_2,Y)$. Its statement has neither the primitive pipe model nor a super-letter padding conclusion. | Kept as background. Use Kim for the primitive coding statement and prove the operational transfer. |
@@ -272,3 +291,35 @@ small positive pipe budget. No cited hypothesis enters these proofs.
 - `tectonic -X compile main.tex` reported zero errors, undefined
   references or citations, and overfull hboxes. The source leakage
   scan and site build to a temporary directory also passed.
+- Both arithmetic scripts were replayed. Their exact comparisons
+  reproduced the two majority gaps and all six Table I rows.
+
+### Round 2 verification of the destination cut and repetition rate
+
+`primitiveBscRelayCapacity_le_destinationCut` applies Fano to the physical
+message and the pair of destination output and deterministic relay label.
+It bounds the additional information by the entropy of the relay label and
+uses the operational message and label floors. It proves the BSC destination
+cut used in Theorem 2, including the zero pipe budget and unequal crossover
+probabilities. `primitiveBscRelayCapacity_mono` embeds the smaller relay
+alphabet in the larger one and preserves the original code's error exactly.
+
+`twoRepetition_rate_identity` sums the fair tie-breaking test over both
+relay observations and obtains three conditionally independent BSC outputs
+given the uniform repeated bit. It computes the posterior entropy of the
+two all-equal and six mixed words. The injective map from the bit to the
+input pair `(X,X)` preserves mutual information, and division by two gives
+the information rate per physical channel use in Theorem 4(b).
+
+- `lake build InfoTheory.PaperProofs.PrimitiveBscRelay` succeeded.
+- `lake env leanchecker` exited zero on `PrimitiveBscRelay`,
+  `PrimitiveBscRelaySupport.DestinationCut`, and
+  `PrimitiveBscRelaySupport.TwoRepetition` in the
+  `InfoTheory.PaperProofs` namespace.
+- All fifteen headline `#print axioms` checks reported only
+  `[propext, Classical.choice, Quot.sound]`.
+- `python3 scripts/verify_proof.py --check-lock` passed for all 169
+  frozen files. No Solutions files changed in this package.
+- `tectonic -X compile main.tex` had zero errors, undefined references or
+  citations, and overfull hboxes. The source leakage scan and site build
+  into a temporary directory also passed.
