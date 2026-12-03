@@ -1,8 +1,10 @@
 ---
 id: minimax-kl-large-alphabet
 title: Exact Leading Constant of Minimax KL Risk for Large-Alphabet Distribution Estimation
-summary: Estimate a discrete distribution under expected KL loss when the alphabet and sample sizes grow proportionally. A proof attempt gives an exact scalar Poisson formula for the limiting risk and a positive gap for two-parameter count smoothing.
-status: attempted
+summary: Lean disproves asymptotic optimality of the two-offset count family at alphabet size twice the sample size. An earlier mathematical attempt gives a scalar Poisson formula for the general limiting risk.
+status: partially-solved
+formal_status: disproved
+formal_status_note: "Lean verifies a proportional-risk gap at alpha=2. In nats, the unrestricted limsup is at most 0.551 and the two-offset liminf along sample sizes divisible by six is at least 0.556."
 category: statistical-info-theory
 posed_by: Dietrich Braess and Thomas Sauer; Sudeep Kamath, Alon Orlitsky, Dheeraj Pichapati, and Ananda Theertha Suresh
 posed_year: 2004
@@ -67,6 +69,8 @@ does not determine the limiting risk.
   [Proof](https://github.com/gokhanmergen/information-theory-problems/tree/main/attempts/minimax-kl-large-alphabet).
 
 ## Formal statement and certificate
+
+- **Verified disproof.** At $\alpha=2$ and along $n=6m$, a count estimator outside the frozen family gives the unrestricted upper bound $0.551+o(1)$ nats. A point-mass test and a uniform-support test give the restricted lower bound $0.556$ nats for all large $m$. The general leading-constant calculation is treated in the mathematical Poisson variational attempt. [Lean disproof](https://github.com/gokhanmergen/information-theory-problems/blob/main/lean/InfoTheory/Solutions/MinimaxKlLargeAlphabet.lean).
 
 - **Provenance (2026-11-28): no source found.** We found no paper that asks whether the
   two-parameter Braess–Sauer family is asymptotically minimax for `k/n → α`. The formal question
