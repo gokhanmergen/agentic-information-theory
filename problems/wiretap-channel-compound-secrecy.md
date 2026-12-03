@@ -2,7 +2,7 @@
 id: wiretap-channel-compound-secrecy
 title: Single-Letter Secrecy Capacity of the Compound Discrete Memoryless Wiretap Channel
 summary: A sender must communicate reliably and secretly when the channels to the receiver and eavesdropper are one of several possibilities, unknown in advance. A formula over long blocks is known; is there a simple single-letter formula, in particular the Liang–Kramer–Poor–Shamai bound?
-status: claimed-resolved
+status: partially-solved
 category: security-privacy
 posed_by: Yingbin Liang, Gerhard Kramer, H. Vincent Poor, and Shlomo Shamai (Shitz)
 posed_year: 2009
