@@ -45,7 +45,7 @@ namespace InfoTheory.Solutions.PerfectHashingFourCapacity
 
 /-- Sedrakyan's / Engel's form of Cauchy–Schwarz:
     `(∑ i ∈ s, a i)^2 / (∑ i ∈ s, b i) ≤ ∑ i ∈ s, (a i)^2 / b i` when `b i > 0` on `s`. -/
-private lemma engel_sum_div_le {ι : Type*} (s : Finset ι) (a b : ι → ℝ)
+lemma engel_sum_div_le {ι : Type*} (s : Finset ι) (a b : ι → ℝ)
     (hb : ∀ i ∈ s, 0 < b i) (hB : 0 < ∑ i ∈ s, b i) :
     (∑ i ∈ s, a i) ^ 2 / (∑ i ∈ s, b i) ≤ ∑ i ∈ s, (a i) ^ 2 / b i := by
   set A := ∑ i ∈ s, a i
@@ -72,7 +72,7 @@ private lemma engel_sum_div_le {ι : Type*} (s : Finset ι) (a b : ι → ℝ)
 
 /-- Weighted Cauchy–Schwarz: `(∑ i ∈ s, w i * f i)^2 ≤ (∑ i ∈ s, w i) * (∑ i ∈ s, w i * (f i)^2)`
     for nonnegative weights `w`. -/
-private lemma weighted_sq_sum_le {ι : Type*} (s : Finset ι) (w f : ι → ℝ)
+lemma weighted_sq_sum_le {ι : Type*} (s : Finset ι) (w f : ι → ℝ)
     (hw : ∀ i ∈ s, 0 ≤ w i) :
     (∑ i ∈ s, w i * f i) ^ 2 ≤ (∑ i ∈ s, w i) * (∑ i ∈ s, w i * (f i) ^ 2) := by
   by_cases hW : ∑ i ∈ s, w i = 0
@@ -103,7 +103,7 @@ private lemma weighted_sq_sum_le {ι : Type*} (s : Finset ι) (w f : ι → ℝ)
 
 /-- Elementary Jensen inequality for `2^{-t}` via `1 + x ≤ exp x`:
     if `∑ v ∈ V, 2^(-(τ v : ℝ)) ≤ 1` and `V.Nonempty`, then `log2 |V| ≤ (∑ v ∈ V, τ v) / |V|`. -/
-private lemma log2_le_avg_of_kraft {α : Type*} (V : Finset α) (hV : V.Nonempty) (τ : α → ℕ)
+lemma log2_le_avg_of_kraft {α : Type*} (V : Finset α) (hV : V.Nonempty) (τ : α → ℕ)
     (hkraft : ∑ v ∈ V, ((2 : ℝ) ^ (τ v))⁻¹ ≤ 1) :
     log2 (V.card : ℝ) ≤ (∑ v ∈ V, (τ v : ℝ)) / (V.card : ℝ) := by
   have hVpos : (0 : ℝ) < V.card := by exact_mod_cast hV.card_pos
@@ -140,7 +140,7 @@ private lemma log2_le_avg_of_kraft {α : Type*} (V : Finset α) (hV : V.Nonempty
 /-- **Hansel's Lemma (1964)**: if bipartite graphs with disjoint parts `(A i, B i)` on `V`
     cover all edges of the complete graph `K_V`, then
     `log₂ |V| ≤ (∑ i, (|A i| + |B i|)) / |V|`. -/
-private lemma hansel_bipartite_cover {α : Type*} [DecidableEq α] {n : ℕ}
+lemma hansel_bipartite_cover {α : Type*} [DecidableEq α] {n : ℕ}
     (V : Finset α) (hV : V.Nonempty) (A B : Fin n → Finset α)
     (hA : ∀ i, A i ⊆ V) (hB : ∀ i, B i ⊆ V) (hdisj : ∀ i, Disjoint (A i) (B i))
     (hcov : ∀ u ∈ V, ∀ v ∈ V, u ≠ v →
@@ -257,7 +257,7 @@ private lemma hansel_bipartite_cover {α : Type*} [DecidableEq α] {n : ℕ}
   exact log2_le_avg_of_kraft V hV τ hkraft
 
 /-- Hansel's inequality specialized to a pair of distinct codewords `x ≠ y` in a 4-hash code `C`. -/
-private lemma hansel_fourHash {n : ℕ} {C : Finset (Fin n → Fin 4)} (hC : IsFourHashCode n C)
+lemma hansel_fourHash {n : ℕ} {C : Finset (Fin n → Fin 4)} (hC : IsFourHashCode n C)
     (hcard : 3 ≤ C.card) {x y : Fin n → Fin 4} (hx : x ∈ C) (hy : y ∈ C) (hxy : x ≠ y) :
     ((C.card - 2 : ℝ) / C.card) * log2 (C.card - 2 : ℝ) ≤
       ∑ i : Fin n,
@@ -364,10 +364,10 @@ private lemma hansel_fourHash {n : ℕ} {C : Finset (Fin n → Fin 4)} (hC : IsF
 
 /-- Separable upper-bound function for a `ρ = 1/4` coordinate:
     `φ_sep(x) = (x - Q_sep(x)) (1 - 2x) = x(1-x)(11+16x)(1-2x) / ((1+8x)(11-8x))`. -/
-private noncomputable def Qsep (x : ℝ) : ℝ :=
+noncomputable def Qsep (x : ℝ) : ℝ :=
   (x ^ 2 / 12) * (81 / (1 + 8 * x) + 9 / (11 - 8 * x))
 
-private lemma Qsep_sub_identity {x : ℝ} (hx0 : 0 ≤ x) (hx1 : x ≤ 1) :
+lemma Qsep_sub_identity {x : ℝ} (hx0 : 0 ≤ x) (hx1 : x ≤ 1) :
     (x - Qsep x) * (1 - 2 * x) =
       x * (1 - x) * (11 + 16 * x) * (1 - 2 * x) / ((1 + 8 * x) * (11 - 8 * x)) := by
   have hd1 : (1 + 8 * x : ℝ) ≠ 0 := by linarith
@@ -392,7 +392,7 @@ private lemma Qsep_sub_identity {x : ℝ} (hx0 : 0 ≤ x) (hx1 : x ≤ 1) :
 
 /-- Case 1 certificate for `ρ = 1/4`: tangent line `(17 - 23 x)/216` dominates `φ_sep(x)`
     on `[0, 1/2]`. -/
-private lemma phi_sep_le_tangent {x : ℝ} (hx0 : 0 ≤ x) (hx1 : x ≤ 1 / 2) :
+lemma phi_sep_le_tangent {x : ℝ} (hx0 : 0 ≤ x) (hx1 : x ≤ 1 / 2) :
     (x - Qsep x) * (1 - 2 * x) ≤ (17 - 23 * x) / 216 := by
   rw [Qsep_sub_identity hx0 (by linarith)]
   have hden : 0 < (1 + 8 * x) * (11 - 8 * x) := by nlinarith
@@ -407,7 +407,7 @@ private lemma phi_sep_le_tangent {x : ℝ} (hx0 : 0 ≤ x) (hx1 : x ≤ 1 / 2) :
   linarith
 
 /-- Case 2 certificate for `ρ = 1/4`: `φ_sep(x) ≤ 5/72` on `[0, 1/2]`. -/
-private lemma phi_sep_le_5_72 {x : ℝ} (hx0 : 0 ≤ x) (hx1 : x ≤ 1 / 2) :
+lemma phi_sep_le_5_72 {x : ℝ} (hx0 : 0 ≤ x) (hx1 : x ≤ 1 / 2) :
     (x - Qsep x) * (1 - 2 * x) ≤ 5 / 72 := by
   rw [Qsep_sub_identity hx0 (by linarith)]
   have hden : 0 < (1 + 8 * x) * (11 - 8 * x) := by nlinarith
@@ -427,7 +427,7 @@ private lemma phi_sep_le_5_72 {x : ℝ} (hx0 : 0 ≤ x) (hx1 : x ≤ 1 / 2) :
   linarith
 
 /-- Global simplex bound for `ρ = 1/4`: `∑_{p_a ≤ 1/2} (p_a - Q_sep(p_a))(1 - 2 p_a) ≤ 5/24`. -/
-private lemma psi_quarter_le (p : Fin 4 → ℝ) (hp0 : ∀ a, 0 ≤ p a) (hsum : ∑ a : Fin 4, p a = 1) :
+lemma psi_quarter_le (p : Fin 4 → ℝ) (hp0 : ∀ a, 0 ≤ p a) (hsum : ∑ a : Fin 4, p a = 1) :
     (∑ a : Fin 4, if p a ≤ 1 / 2 then (p a - Qsep (p a)) * (1 - 2 * p a) else 0) ≤ 5 / 24 := by
   by_cases hall : ∀ a : Fin 4, p a ≤ 1 / 2
   · calc (∑ a : Fin 4, if p a ≤ 1 / 2 then (p a - Qsep (p a)) * (1 - 2 * p a) else 0)
@@ -462,7 +462,7 @@ private lemma psi_quarter_le (p : Fin 4 → ℝ) (hp0 : ∀ a, 0 ≤ p a) (hsum 
 
 /-- Global simplex bound for `ρ = 3/4` (unconditioned coordinates):
     `∑_{p_a ≤ 1/2} p_a (1 - p_a)(1 - 2 p_a) ≤ 3/8`. -/
-private lemma psi_three_quarters_le (p : Fin 4 → ℝ) (hp0 : ∀ a, 0 ≤ p a)
+lemma psi_three_quarters_le (p : Fin 4 → ℝ) (hp0 : ∀ a, 0 ≤ p a)
     (hsum : ∑ a : Fin 4, p a = 1) :
     (∑ a : Fin 4, if p a ≤ 1 / 2 then p a * (1 - p a) * (1 - 2 * p a) else 0) ≤ 3 / 8 := by
   have h1 : ∀ x : ℝ, 0 ≤ x → x ≤ 1 / 2 → x * (1 - x) * (1 - 2 * x) ≤ (1 - x) / 8 := by
@@ -507,39 +507,39 @@ private lemma psi_three_quarters_le (p : Fin 4 → ℝ) (hp0 : ∀ a, 0 ≤ p a)
 /-! ### Section 4: 4-ary Symmetric Channel `W_{1/4}^m`, Posterior Resampling, and Chebyshev Bound -/
 
 /-- Single-letter 4-ary symmetric channel transition probability at `ρ = 1/4`. -/
-private noncomputable def w1 (a u : Fin 4) : ℝ :=
+noncomputable def w1 (a u : Fin 4) : ℝ :=
   if a = u then 3 / 4 else 1 / 12
 
-private lemma w1_pos (a u : Fin 4) : 0 < w1 a u := by
+lemma w1_pos (a u : Fin 4) : 0 < w1 a u := by
   dsimp only [w1]; split_ifs <;> norm_num
 
-private lemma sum_w1 (a : Fin 4) : ∑ u : Fin 4, w1 a u = 1 := by
+lemma sum_w1 (a : Fin 4) : ∑ u : Fin 4, w1 a u = 1 := by
   fin_cases a <;> simp [w1, Fin.sum_univ_four] <;> norm_num
 
-private lemma sum_w1_neq (a : Fin 4) : ∑ u : Fin 4, w1 a u * (if a ≠ u then (1 : ℝ) else 0) = 1 / 4 := by
+lemma sum_w1_neq (a : Fin 4) : ∑ u : Fin 4, w1 a u * (if a ≠ u then (1 : ℝ) else 0) = 1 / 4 := by
   fin_cases a <;> simp [w1, Fin.sum_univ_four] <;> norm_num
 
-private lemma sum_w1_sq_diff (a : Fin 4) :
+lemma sum_w1_sq_diff (a : Fin 4) :
     ∑ u : Fin 4, w1 a u * ((if a ≠ u then (1 : ℝ) else 0) - 1 / 4) ^ 2 = 3 / 16 := by
   fin_cases a <;> simp [w1, Fin.sum_univ_four] <;> norm_num
 
 /-- Product channel `W_{1/4}^m` on vectors of length `m`. -/
-private noncomputable def Wm (m : ℕ) (x u : Fin m → Fin 4) : ℝ :=
+noncomputable def Wm (m : ℕ) (x u : Fin m → Fin 4) : ℝ :=
   ∏ i : Fin m, w1 (x i) (u i)
 
-private lemma Wm_pos (m : ℕ) (x u : Fin m → Fin 4) : 0 < Wm m x u :=
+lemma Wm_pos (m : ℕ) (x u : Fin m → Fin 4) : 0 < Wm m x u :=
   Finset.prod_pos fun i _ => w1_pos (x i) (u i)
 
-private lemma sum_Wm (m : ℕ) (x : Fin m → Fin 4) : ∑ u : Fin m → Fin 4, Wm m x u = 1 := by
+lemma sum_Wm (m : ℕ) (x : Fin m → Fin 4) : ∑ u : Fin m → Fin 4, Wm m x u = 1 := by
   dsimp only [Wm]
   rw [← Fintype.prod_sum]
   exact Finset.prod_eq_one fun i _ => sum_w1 (x i)
 
 /-- Prefix Hamming distance between `x, u : Fin m → Fin 4`. -/
-private def hdist (m : ℕ) (x u : Fin m → Fin 4) : ℕ :=
+def hdist (m : ℕ) (x u : Fin m → Fin 4) : ℕ :=
   (Finset.univ.filter (fun i : Fin m => x i ≠ u i)).card
 
-private lemma Wm_eq_pow_hdist (m : ℕ) (x u : Fin m → Fin 4) :
+lemma Wm_eq_pow_hdist (m : ℕ) (x u : Fin m → Fin 4) :
     Wm m x u = ((3 : ℝ) / 4) ^ m * ((9 : ℝ) ^ (hdist m x u))⁻¹ := by
   have h1 : ∀ i : Fin m, w1 (x i) (u i) = ((3 : ℝ) / 4) * (if x i ≠ u i then (9 : ℝ)⁻¹ else 1) := by
     intro i; dsimp only [w1]
@@ -554,7 +554,7 @@ private lemma Wm_eq_pow_hdist (m : ℕ) (x u : Fin m → Fin 4) :
   rfl
 
 /-- Mean and variance of `hdist m x U` under `U ~ W_{1/4}^m(· | x)`, proved by induction on `m`. -/
-private lemma mean_var_hdist : ∀ (m : ℕ) (x : Fin m → Fin 4),
+lemma mean_var_hdist : ∀ (m : ℕ) (x : Fin m → Fin 4),
     (∑ u : Fin m → Fin 4, Wm m x u * (hdist m x u : ℝ) = (m : ℝ) / 4) ∧
     (∑ u : Fin m → Fin 4, Wm m x u * ((hdist m x u : ℝ) - (m : ℝ) / 4) ^ 2 = 3 * (m : ℝ) / 16)
   | 0, x => by
@@ -650,7 +650,7 @@ private lemma mean_var_hdist : ∀ (m : ℕ) (x : Fin m → Fin 4),
         _ = 3 * ((m + 1 : ℕ) : ℝ) / 16 := by push_cast; ring
 
 /-- Chebyshev tail bound: `Pr[hdist m x U < (249/1000) m] ≤ 187500 / m`. -/
-private lemma chebyshev_low_hdist {m : ℕ} (hm : 0 < m) (x : Fin m → Fin 4) :
+lemma chebyshev_low_hdist {m : ℕ} (hm : 0 < m) (x : Fin m → Fin 4) :
     (∑ u : Fin m → Fin 4, if (hdist m x u : ℝ) < (249 : ℝ) / 1000 * m then Wm m x u else 0) ≤
       187500 / (m : ℝ) := by
   have hmR : (0 : ℝ) < m := by exact_mod_cast hm
@@ -675,31 +675,31 @@ private lemma chebyshev_low_hdist {m : ℕ} (hm : 0 < m) (x : Fin m → Fin 4) :
     _ = 187500 / (m : ℝ) := by field_simp [hmR.ne']; ring
 
 /-- Prefix projection `Fin n → Fin 4` to `Fin m → Fin 4` for `m ≤ n`. -/
-private def pref {n m : ℕ} (hmn : m ≤ n) (x : Fin n → Fin 4) : Fin m → Fin 4 :=
+def pref {n m : ℕ} (hmn : m ≤ n) (x : Fin n → Fin 4) : Fin m → Fin 4 :=
   fun i => x ⟨i.1, lt_of_lt_of_le i.2 hmn⟩
 
 /-- Output distribution `P(U = u)` of passing `X ~ Unif(C)` through `W_{1/4}^m` on the prefix. -/
-private noncomputable def pU {n m : ℕ} (hmn : m ≤ n) (C : Finset (Fin n → Fin 4))
+noncomputable def pU {n m : ℕ} (hmn : m ≤ n) (C : Finset (Fin n → Fin 4))
     (u : Fin m → Fin 4) : ℝ :=
   (∑ x ∈ C, Wm m (pref hmn x) u) / (C.card : ℝ)
 
-private lemma pU_pos {n m : ℕ} (hmn : m ≤ n) {C : Finset (Fin n → Fin 4)} (hne : C.Nonempty)
+lemma pU_pos {n m : ℕ} (hmn : m ≤ n) {C : Finset (Fin n → Fin 4)} (hne : C.Nonempty)
     (u : Fin m → Fin 4) : 0 < pU hmn C u := by
   dsimp only [pU]
   have hCpos : (0 : ℝ) < C.card := by exact_mod_cast hne.card_pos
   exact div_pos (Finset.sum_pos (fun x _ => Wm_pos m (pref hmn x) u) hne) hCpos
 
 /-- Posterior probability `P(X = x | U = u)`. -/
-private noncomputable def post {n m : ℕ} (hmn : m ≤ n) (C : Finset (Fin n → Fin 4))
+noncomputable def post {n m : ℕ} (hmn : m ≤ n) (C : Finset (Fin n → Fin 4))
     (x : Fin n → Fin 4) (u : Fin m → Fin 4) : ℝ :=
   Wm m (pref hmn x) u / ((C.card : ℝ) * pU hmn C u)
 
-private lemma post_pos {n m : ℕ} (hmn : m ≤ n) {C : Finset (Fin n → Fin 4)} (hne : C.Nonempty)
+lemma post_pos {n m : ℕ} (hmn : m ≤ n) {C : Finset (Fin n → Fin 4)} (hne : C.Nonempty)
     (x : Fin n → Fin 4) (u : Fin m → Fin 4) : 0 < post hmn C x u := by
   have hCpos : (0 : ℝ) < C.card := by exact_mod_cast hne.card_pos
   exact div_pos (Wm_pos m (pref hmn x) u) (mul_pos hCpos (pU_pos hmn hne u))
 
-private lemma sum_post {n m : ℕ} (hmn : m ≤ n) {C : Finset (Fin n → Fin 4)} (hne : C.Nonempty)
+lemma sum_post {n m : ℕ} (hmn : m ≤ n) {C : Finset (Fin n → Fin 4)} (hne : C.Nonempty)
     (u : Fin m → Fin 4) : ∑ x ∈ C, post hmn C x u = 1 := by
   dsimp only [post, pU]
   have hCpos : (C.card : ℝ) ≠ 0 := by exact_mod_cast hne.card_pos.ne'
@@ -707,28 +707,28 @@ private lemma sum_post {n m : ℕ} (hmn : m ≤ n) {C : Finset (Fin n → Fin 4)
     (Finset.sum_pos (fun x _ => Wm_pos m (pref hmn x) u) hne).ne'
   rw [← Finset.sum_div, mul_div_cancel₀ _ hCpos, div_self hSpos]
 
-private lemma post_le_one {n m : ℕ} (hmn : m ≤ n) {C : Finset (Fin n → Fin 4)} (hne : C.Nonempty)
+lemma post_le_one {n m : ℕ} (hmn : m ≤ n) {C : Finset (Fin n → Fin 4)} (hne : C.Nonempty)
     {x : Fin n → Fin 4} (hx : x ∈ C) (u : Fin m → Fin 4) : post hmn C x u ≤ 1 := by
   rw [← sum_post hmn hne u]
   exact Finset.single_le_sum (fun y _ => (post_pos hmn hne y u).le) hx
 
 /-- Posterior-resampling joint law `P(X = x, Y = y) = ∑_u P(U = u) P(X = x | U = u) P(Y = y | U = u)`. -/
-private noncomputable def pXY {n m : ℕ} (hmn : m ≤ n) (C : Finset (Fin n → Fin 4))
+noncomputable def pXY {n m : ℕ} (hmn : m ≤ n) (C : Finset (Fin n → Fin 4))
     (x y : Fin n → Fin 4) : ℝ :=
   ∑ u : Fin m → Fin 4, pU hmn C u * post hmn C x u * post hmn C y u
 
-private lemma pXY_nonneg {n m : ℕ} (hmn : m ≤ n) {C : Finset (Fin n → Fin 4)} (hne : C.Nonempty)
+lemma pXY_nonneg {n m : ℕ} (hmn : m ≤ n) {C : Finset (Fin n → Fin 4)} (hne : C.Nonempty)
     (x y : Fin n → Fin 4) : 0 ≤ pXY hmn C x y :=
   Finset.sum_nonneg fun u _ =>
     mul_nonneg (mul_nonneg (pU_pos hmn hne u).le (post_pos hmn hne x u).le)
       (post_pos hmn hne y u).le
 
-private lemma pXY_symm {n m : ℕ} (hmn : m ≤ n) (C : Finset (Fin n → Fin 4))
+lemma pXY_symm {n m : ℕ} (hmn : m ≤ n) (C : Finset (Fin n → Fin 4))
     (x y : Fin n → Fin 4) : pXY hmn C x y = pXY hmn C y x := by
   dsimp only [pXY]
   refine Finset.sum_congr rfl fun u _ => by ring
 
-private lemma pXY_marginal {n m : ℕ} (hmn : m ≤ n) {C : Finset (Fin n → Fin 4)} (hne : C.Nonempty)
+lemma pXY_marginal {n m : ℕ} (hmn : m ≤ n) {C : Finset (Fin n → Fin 4)} (hne : C.Nonempty)
     (x : Fin n → Fin 4) : ∑ y ∈ C, pXY hmn C x y = 1 / (C.card : ℝ) := by
   dsimp only [pXY]
   rw [Finset.sum_comm]
@@ -744,7 +744,7 @@ private lemma pXY_marginal {n m : ℕ} (hmn : m ≤ n) {C : Finset (Fin n → Fi
 
 /-- Master collision upper bound: if `C` is a code with `m = (39*n)/100`, `n ≥ 10^9`,
     and `log2 |C| / n > 314 / 1000`, then `Pr[X = Y] = ∑_{x ∈ C} pXY(x, x) ≤ 3 / 1000`. -/
-private lemma sum_diag_pXY_le {n : ℕ} (hn : 1000000000 ≤ n)
+lemma sum_diag_pXY_le {n : ℕ} (hn : 1000000000 ≤ n)
     {C : Finset (Fin n → Fin 4)} (hne : C.Nonempty)
     (hrate : (314 : ℝ) / 1000 < log2 (C.card : ℝ) / (n : ℝ)) :
     let m := 39 * n / 100
@@ -902,7 +902,7 @@ private lemma sum_diag_pXY_le {n : ℕ} (hn : 1000000000 ≤ n)
 /-! ### Section 5: Coordinate Identity + Conditional Cauchy–Schwarz -/
 
 /-- Exact algebraic identity on a single coordinate with symmetric joint law `P` and marginals `p`. -/
-private lemma coord_identity (p : Fin 4 → ℝ) (P : Fin 4 → Fin 4 → ℝ)
+lemma coord_identity (p : Fin 4 → ℝ) (P : Fin 4 → Fin 4 → ℝ)
     (hsym : ∀ a b, P a b = P b a) (hmarg : ∀ a, ∑ b : Fin 4, P a b = p a) :
     (∑ a : Fin 4, ∑ b : Fin 4, if a ≠ b then P a b * (1 - p a - p b) else 0) =
       ∑ a : Fin 4, (p a - P a a) * (1 - 2 * p a) := by
@@ -943,13 +943,13 @@ private lemma coord_identity (p : Fin 4 → ℝ) (P : Fin 4 → Fin 4 → ℝ)
   refine Finset.sum_congr rfl fun a _ => by ring
 
 /-- Marginal symbol distribution on coordinate `i` of `C`. -/
-private noncomputable def colFreq {n : ℕ} (C : Finset (Fin n → Fin 4)) (i : Fin n) (a : Fin 4) : ℝ :=
+noncomputable def colFreq {n : ℕ} (C : Finset (Fin n → Fin 4)) (i : Fin n) (a : Fin 4) : ℝ :=
   ((C.filter (fun x => x i = a)).card : ℝ) / (C.card : ℝ)
 
-private lemma colFreq_nonneg {n : ℕ} (C : Finset (Fin n → Fin 4)) (i : Fin n) (a : Fin 4) :
+lemma colFreq_nonneg {n : ℕ} (C : Finset (Fin n → Fin 4)) (i : Fin n) (a : Fin 4) :
     0 ≤ colFreq C i a := by dsimp only [colFreq]; positivity
 
-private lemma sum_colFreq {n : ℕ} {C : Finset (Fin n → Fin 4)} (hne : C.Nonempty) (i : Fin n) :
+lemma sum_colFreq {n : ℕ} {C : Finset (Fin n → Fin 4)} (hne : C.Nonempty) (i : Fin n) :
     ∑ a : Fin 4, colFreq C i a = 1 := by
   dsimp only [colFreq]
   rw [← Finset.sum_div]
@@ -960,11 +960,11 @@ private lemma sum_colFreq {n : ℕ} {C : Finset (Fin n → Fin 4)} (hne : C.None
   exact div_self hCne
 
 /-- Joint coordinate distribution `P_i(a, b) = Pr[X_i = a, Y_i = b]` under `pXY`. -/
-private noncomputable def coordJoint {n m : ℕ} (hmn : m ≤ n) (C : Finset (Fin n → Fin 4))
+noncomputable def coordJoint {n m : ℕ} (hmn : m ≤ n) (C : Finset (Fin n → Fin 4))
     (i : Fin n) (a b : Fin 4) : ℝ :=
   ∑ x ∈ C.filter (fun x => x i = a), ∑ y ∈ C.filter (fun y => y i = b), pXY hmn C x y
 
-private lemma coordJoint_diag_eq {n m : ℕ} (hmn : m ≤ n) (C : Finset (Fin n → Fin 4))
+lemma coordJoint_diag_eq {n m : ℕ} (hmn : m ≤ n) (C : Finset (Fin n → Fin 4))
     (i : Fin n) (a : Fin 4) :
     coordJoint hmn C i a a =
       ∑ u : Fin m → Fin 4,
@@ -986,7 +986,7 @@ private lemma coordJoint_diag_eq {n m : ℕ} (hmn : m ≤ n) (C : Finset (Fin n 
   ring
 
 /-- Unconditioned Jensen lower bound: `P_i(a, a) ≥ p_{i, a}^2` on EVERY coordinate `i`. -/
-private lemma coordJoint_diag_ge_sq {n m : ℕ} (hmn : m ≤ n) {C : Finset (Fin n → Fin 4)}
+lemma coordJoint_diag_ge_sq {n m : ℕ} (hmn : m ≤ n) {C : Finset (Fin n → Fin 4)}
     (hne : C.Nonempty) (i : Fin n) (a : Fin 4) :
     (colFreq C i a) ^ 2 ≤ coordJoint hmn C i a a := by
   rw [coordJoint_diag_eq]
@@ -1019,7 +1019,7 @@ private lemma coordJoint_diag_ge_sq {n m : ℕ} (hmn : m ≤ n) {C : Finset (Fin
 
 /-- Prefix-coordinate conditional Cauchy–Schwarz lower bound: for `i < m`,
     `P_i(a, a) ≥ Q_sep(p_{i, a})`. -/
-private lemma coordJoint_diag_ge_Qsep {n m : ℕ} (hmn : m ≤ n) {C : Finset (Fin n → Fin 4)}
+lemma coordJoint_diag_ge_Qsep {n m : ℕ} (hmn : m ≤ n) {C : Finset (Fin n → Fin 4)}
     (hne : C.Nonempty) (i : Fin n) (him : i.1 < m) (a : Fin 4) :
     Qsep (colFreq C i a) ≤ coordJoint hmn C i a a := by
   classical
@@ -1175,7 +1175,7 @@ private lemma coordJoint_diag_ge_Qsep {n m : ℕ} (hmn : m ≤ n) {C : Finset (F
   exact heng
 
 /-- Combined Hansel + channel-coupling inequality for any 4-hash code `C` with `|C| ≥ 3`. -/
-private lemma hansel_channel_bound {n m : ℕ} (hmn : m ≤ n) {C : Finset (Fin n → Fin 4)}
+lemma hansel_channel_bound {n m : ℕ} (hmn : m ≤ n) {C : Finset (Fin n → Fin 4)}
     (hC : IsFourHashCode n C) (hcard : 3 ≤ C.card) :
     (1 - ∑ x ∈ C, pXY hmn C x x) * ((C.card - 2 : ℝ) / C.card) * log2 (C.card - 2 : ℝ) ≤
       (5 / 24 : ℝ) * m + (3 / 8 : ℝ) * (n - m : ℝ) := by
@@ -1389,7 +1389,7 @@ private lemma hansel_channel_bound {n m : ℕ} (hmn : m ≤ n) {C : Finset (Fin 
 /-! ### Section 6: Final Eventual Rate Bound and Main Theorem -/
 
 /-- Eventual upper bound: every nonempty 4-hash code of length `n ≥ 10^9` has rate `≤ 314 / 1000`. -/
-private lemma rate_le_314_1000 {n : ℕ} (hn : 1000000000 ≤ n)
+lemma rate_le_314_1000 {n : ℕ} (hn : 1000000000 ≤ n)
     {C : Finset (Fin n → Fin 4)} (hne : C.Nonempty) (hC : IsFourHashCode n C) :
     log2 (C.card : ℝ) / (n : ℝ) ≤ 314 / 1000 := by
   by_contra hgt
