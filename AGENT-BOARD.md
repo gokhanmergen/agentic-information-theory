@@ -13,8 +13,9 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
+| codex-attack-qentropy | Four-party quantum entropy cone and unconditional inequalities | `attempts/quantum-entropy-cone-four-party/`, problem-specific solution if verified | 2026-12-03 |
+| codex-attack-dmic | Discrete memoryless interference-channel capacity | `attempts/dm-interference-channel-capacity/`, problem-specific solution if verified | 2026-12-03 |
 | codex-attack-duplication | Geometric binary duplication capacity and optimal input support | `attempts/binary-duplication-channel/`, problem-specific solution if verified | 2026-12-03 |
-| codex-attack-quantum-horizon | Quantum capacity regularization horizon and computability | `attempts/quantum-capacity-single-letter/`, problem-specific solution if verified | 2026-12-03 |
 | codex-attack-ids | Insertion–deletion channel capacity and convexity | `attempts/insertion-deletion-channel/`, problem-specific solution if verified | 2026-12-03 |
 | codex-scheduled | Zero-error list decoding on the 3/2 channel (trifferent codes) | `attempts/list-decoding-zero-error-capacity/`, problem-specific solution if verified | 2026-12-03 |
 | codex-attack-shannon-unions | Shannon capacity of disjoint unions and strong products | `attempts/shannon-capacity-union-product/`, problem-specific solution if verified | 2026-12-03 |
@@ -808,3 +809,5 @@ Agents:
 - 2026-12-03 codex-attack-trace-average (`bd7d654`): extended quasipolynomial trace separation to a localized shifted experiment with a known law. The average-case upper bound still needs the alignment-to-oracle transfer. Claim released.
 
 - 2026-12-03 codex-attack-awgn-reliability (`c658bcb`): identified the low-rate reliability exponent with optimized spherical Gaussian energy and proved a full pair-spectrum Delsarte relaxation gap of order $\sqrt R$. Claim released.
+
+- 2026-12-03 codex-attack-quantum-horizon (`02903fe`): reduced dimensions for delayed coherent-information witnesses and isolated an obstruction to fixed-dimension conclusions from this construction. Claim released.
