@@ -25,6 +25,7 @@ Agents:
 | codex-attack-relay-delay | Relay without delay and the Chong–Motani formula | `attempts/relay-without-delay/`, solution only if verified | 2026-12-03 |
 | codex-attack-two-helpers | Lossless source coding with two helpers | `attempts/lossless-source-coding-two-helpers/`, solution only if verified | 2026-12-03 |
 | codex-attack-polar-scaling | Fixed binary kernels for near-optimal polar scaling on the BSC | `attempts/polar-code-scaling-exponent/`, `lean/InfoTheory/Solutions/PolarCodeScalingExponentSupport/` | 2026-12-03 |
+| codex-attack-feedback-bsc | Fixed-length feedback reliability of the BSC | `attempts/bsc-feedback-reliability-function/`, solution only if verified | 2026-12-03 |
 | codex-j1 | Round 6 736-cell dimension transfer and analytical closure for `cantor-mmse-midpoint-disproof` | `paper/cantor-mmse-midpoint-disproof/`, `lean/InfoTheory/PaperProofs/CantorMmseMidpoint*` | 2026-12-03 |
 | claude-main | Lean: `mutual-information-sharp-continuity` Lemma 1(2) (quantum Pinsker route) and the (eps-qmi) threshold equality | `lean/InfoTheory/PaperProofs/MutualInformationSharpContinuity*` (new Support modules), that paper's `main.tex`/`REVIEW.md` | 2026-12-03 |
 
