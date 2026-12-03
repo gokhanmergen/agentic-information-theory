@@ -151,10 +151,10 @@ noncomputable def poissonCountMass (x : ℝ) (j : ℕ) : ℝ :=
 noncomputable def poissonScalarRisk (f : ℕ → ℝ) (x : ℝ) : ℝ :=
   ∑' j, poissonCountMass x j * scalarLoss x (f j)
 
-private theorem poissonCountMass_nonneg {x : ℝ} (hx : 0 ≤ x) (j : ℕ) :
+theorem poissonCountMass_nonneg {x : ℝ} (hx : 0 ≤ x) (j : ℕ) :
     0 ≤ poissonCountMass x j := by unfold poissonCountMass; positivity
 
-private theorem poissonCountMass_hasSum {x : ℝ} (hx : 0 ≤ x) :
+theorem poissonCountMass_hasSum {x : ℝ} (hx : 0 ≤ x) :
     HasSum (poissonCountMass x) 1 :=
   ProbabilityTheory.hasSum_one_poissonMeasure ⟨x, hx⟩
 
@@ -164,7 +164,7 @@ private theorem poissonCountMass_succ (x : ℝ) (j : ℕ) :
   rw [Nat.factorial_succ, Nat.cast_mul, Nat.cast_succ, pow_succ]
   field_simp
 
-private theorem poissonCountMass_hasSum_mean {x : ℝ} (hx : 0 ≤ x) :
+theorem poissonCountMass_hasSum_mean {x : ℝ} (hx : 0 ≤ x) :
     HasSum (fun j => poissonCountMass x j * (j : ℝ)) x := by
   have hs : HasSum (fun j => poissonCountMass x (j + 1) * ((j : ℝ) + 1)) x := by
     simpa only [poissonCountMass_succ, mul_one] using (poissonCountMass_hasSum hx).mul_left x
@@ -316,5 +316,161 @@ theorem poissonScalarRisk_le_from_cutoff {M : ℕ} {f : ℕ → ℝ} (hf : ∀ j
     _ ≤ c * (r * poissonCountMass r j) := mul_le_mul_of_nonneg_left
       (mul_poissonCountMass_le hr hx j hjr) hc
     _ = _ := by ring
+
+/-- The fixed-sample binomial count risk at intensity `x = n * p`. -/
+noncomputable def binomialScalarRisk (f : ℕ → ℝ) (n : ℕ) (x : ℝ) : ℝ :=
+  binomialCountAverage n (x / n) (fun j => scalarLoss x (f j))
+
+/-- A one-sided Poisson comparison valid even at (x=0) and (x=n). -/
+theorem binomialCountMass_le_exp_mul_poisson {n j : ℕ} {x : ℝ}
+    (hn : 0 < n) (hj : j ≤ n) (hx : 0 ≤ x) (hxn : x ≤ n) :
+    binomialCountMass n (x / n) j ≤
+      Real.exp ((j : ℝ) * (x / n)) * poissonCountMass x j := by
+  have hn' : (0 : ℝ) < n := by exact_mod_cast hn
+  have hp : 0 ≤ x / (n : ℝ) := div_nonneg hx hn'.le
+  have hp' : x / (n : ℝ) ≤ 1 := (div_le_iff₀ hn').2 (by simpa)
+  have hchoose : (n.choose j : ℝ) * (x / n)^j ≤ x^j / (j.factorial : ℝ) := by
+    calc
+      _ ≤ ((n : ℝ)^j / (j.factorial : ℝ)) * (x / n)^j :=
+        mul_le_mul_of_nonneg_right (Nat.choose_le_pow_div j n) (pow_nonneg hp _)
+      _ = _ := by
+        rw [div_pow]
+        field_simp
+  have hbase : 1 - x / (n : ℝ) ≤ Real.exp (-(x / n)) := by
+    simpa only [sub_eq_add_neg, add_comm] using Real.add_one_le_exp (-(x / (n : ℝ)))
+  have hpower : (1 - x / (n : ℝ))^(n - j) ≤ Real.exp ((j : ℝ) * (x / n) - x) := by
+    calc
+      _ ≤ Real.exp (-(x / (n : ℝ)))^(n - j) :=
+        pow_le_pow_left₀ (sub_nonneg.mpr hp') hbase _
+      _ = _ := by
+        rw [← Real.exp_nat_mul, Nat.cast_sub hj]
+        congr 1
+        field_simp
+        ring
+  unfold binomialCountMass poissonCountMass
+  calc
+    _ ≤ (x^j / (j.factorial : ℝ)) * Real.exp ((j : ℝ) * (x / n) - x) :=
+      mul_le_mul hchoose hpower (pow_nonneg (sub_nonneg.mpr hp') _) (by positivity)
+    _ = _ := by rw [sub_eq_add_neg, Real.exp_add]; ring
+
+private theorem poissonCountMass_tilt (x t : ℝ) (j : ℕ) :
+    Real.exp ((j : ℝ) * t) * poissonCountMass x j =
+      Real.exp (x * Real.exp t - x) * poissonCountMass (x * Real.exp t) j := by
+  have hexp : Real.exp (x * Real.exp t - x) * Real.exp (-(x * Real.exp t)) =
+      Real.exp (-x) := by
+    rw [← Real.exp_add]
+    congr 1
+    ring
+  unfold poissonCountMass
+  rw [mul_pow, ← Real.exp_nat_mul]
+  calc
+    _ = (Real.exp (-x) * x ^ j * Real.exp ((j : ℝ) * t)) / (j.factorial : ℝ) := by ring
+    _ = _ := by rw [← hexp]; ring
+
+private theorem scalarLoss_mul_intensity_le {t y a : ℝ} (ht : 0 < t) (ht' : t ≤ 1)
+    (hy : 0 ≤ y) (ha : 0 < a) :
+    scalarLoss (t * y) a ≤ scalarLoss y a + (1 - t) * a := by
+  rcases eq_or_lt_of_le hy with rfl | hy'
+  · simpa only [mul_zero, scalarLoss, zero_mul, zero_add, sub_zero] using
+      le_add_of_nonneg_right (mul_nonneg (sub_nonneg.mpr ht') ha.le)
+  have heq : scalarLoss (t * y) a =
+      t * scalarLoss y a + (1 - t) * a + (t * y) * Real.log t := by
+    unfold scalarLoss
+    rw [show t * y / a = t * (y / a) by ring,
+      Real.log_mul ht.ne' (div_pos hy' ha).ne']
+    ring
+  rw [heq]
+  have h1 := mul_le_of_le_one_left (scalarLoss_nonneg hy ha) ht'
+  have h2 := mul_nonpos_of_nonneg_of_nonpos (mul_nonneg ht.le hy)
+    (Real.log_nonpos ht.le ht')
+  linarith only [h1, h2]
+
+theorem poissonScalarRisk_summable {M : ℕ} {f : ℕ → ℝ} (hf : ∀ j, 0 < f j)
+    (hmod : ∀ j, M ≤ j → f j = (j : ℝ) + 1) {x : ℝ} (hx : 0 ≤ x) :
+    Summable (fun j => poissonCountMass x j * scalarLoss x (f j)) := by
+  have hs : Summable (fun j => poissonCountMass x j * actionChange f x j) :=
+    summable_of_ne_finset_zero (s := Finset.range M) fun j hj => by
+      rw [actionChange_eq_zero (hmod j (Nat.le_of_not_gt (fun h => hj (Finset.mem_range.mpr h)))),
+        mul_zero]
+  exact ((poissonAddOne_summable_and_le hx).1.add hs).congr fun j => by
+    rw [scalarLoss_eq_add_one_add_change hf hx, mul_add]
+
+private theorem finite_add_one_action_bound {M : ℕ} {f : ℕ → ℝ}
+    (hf : ∀ j, 0 < f j) (hmod : ∀ j, M ≤ j → f j = (j : ℝ) + 1) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ j, f j ≤ (j : ℝ) + C := by
+  let C := 1 + ∑ i ∈ Finset.range M, f i
+  have hC : 1 ≤ C := le_add_of_nonneg_right (Finset.sum_nonneg fun i _ => (hf i).le)
+  refine ⟨C, by linarith, fun j => ?_⟩
+  by_cases hj : j < M
+  · have hh := Finset.single_le_sum (fun i _ => (hf i).le) (Finset.mem_range.mpr hj)
+    dsimp [C]
+    linarith only [hh, (Nat.cast_nonneg j : (0 : ℝ) ≤ j)]
+  · rw [hmod j (Nat.le_of_not_gt hj)]
+    exact add_le_add le_rfl hC
+
+private theorem poissonAverage_action_le {f : ℕ → ℝ} {x C : ℝ} (hx : 0 ≤ x)
+    (hf : ∀ j, 0 < f j) (hC : ∀ j, f j ≤ (j : ℝ) + C) :
+    Summable (fun j => poissonCountMass x j * f j) ∧
+      (∑' j, poissonCountMass x j * f j) ≤ x + C := by
+  have hmajor : HasSum (fun j => poissonCountMass x j * ((j : ℝ) + C)) (x + C) := by
+    simpa only [mul_add, one_mul] using
+      (poissonCountMass_hasSum_mean hx).add ((poissonCountMass_hasSum hx).mul_right C)
+  have hle (j : ℕ) : poissonCountMass x j * f j ≤
+      poissonCountMass x j * ((j : ℝ) + C) :=
+    mul_le_mul_of_nonneg_left (hC j) (poissonCountMass_nonneg hx j)
+  have hs := hmajor.summable.of_nonneg_of_le
+    (fun j => mul_nonneg (poissonCountMass_nonneg hx j) (hf j).le) hle
+  exact ⟨hs, (hs.tsum_le_tsum hle hmajor.summable).trans_eq hmajor.tsum_eq⟩
+
+/-- A Poisson bound transfers to a fixed sample after a small upward shift of
+the intensity, plus an explicit action-moment correction. -/
+theorem binomialScalarRisk_le_tilt {M n : ℕ} {f : ℕ → ℝ} (hf : ∀ j, 0 < f j)
+    (hmod : ∀ j, M ≤ j → f j = (j : ℝ) + 1) {x C : ℝ} (hC : ∀ j, f j ≤ (j : ℝ) + C)
+    (hn : 0 < n) (hx : 0 ≤ x) (hxn : x ≤ n) :
+    let y := x * Real.exp (x / n)
+    binomialScalarRisk f n x ≤ Real.exp (y - x) *
+      (poissonScalarRisk f y + (1 - Real.exp (-(x / n))) * (y + C)) := by
+  let y := x * Real.exp (x / n)
+  let t := Real.exp (-(x / n))
+  change binomialScalarRisk f n x ≤ Real.exp (y - x) *
+    (poissonScalarRisk f y + (1 - t) * (y + C))
+  have hy : 0 ≤ y := mul_nonneg hx (Real.exp_nonneg _)
+  have ht : 0 < t := Real.exp_pos _
+  have ht' : t ≤ 1 := Real.exp_le_one_iff.mpr (neg_nonpos.mpr (div_nonneg hx (Nat.cast_nonneg _)))
+  have heq : t * y = x := by
+    dsimp only [t, y]
+    rw [mul_left_comm, ← Real.exp_add, neg_add_cancel, Real.exp_zero, mul_one]
+  have hsumLoss := poissonScalarRisk_summable hf hmod hy
+  obtain ⟨hsumAction, hAction⟩ := poissonAverage_action_le hy hf hC
+  have hsum : Summable (fun j => poissonCountMass y j *
+      (scalarLoss y (f j) + (1 - t) * f j)) := by
+    simpa only [mul_add, mul_left_comm] using hsumLoss.add (hsumAction.mul_left (1 - t))
+  unfold binomialScalarRisk binomialCountAverage
+  calc
+    _ ≤ ∑ j ∈ Finset.range (n + 1), (Real.exp (y - x) * poissonCountMass y j) *
+        (scalarLoss y (f j) + (1 - t) * f j) := by
+      refine Finset.sum_le_sum fun j hj => ?_
+      have hmass := binomialCountMass_le_exp_mul_poisson hn
+        (Nat.le_of_lt_succ (Finset.mem_range.mp hj)) hx hxn
+      rw [poissonCountMass_tilt] at hmass
+      have hsc := scalarLoss_mul_intensity_le ht ht' hy (hf j)
+      rw [heq] at hsc
+      exact mul_le_mul hmass hsc (scalarLoss_nonneg hx (hf j))
+        (mul_nonneg (Real.exp_nonneg _) (poissonCountMass_nonneg hy j))
+    _ ≤ Real.exp (y - x) * ∑' j, poissonCountMass y j *
+        (scalarLoss y (f j) + (1 - t) * f j) := by
+      simp only [mul_assoc, ← Finset.mul_sum]
+      exact mul_le_mul_of_nonneg_left (hsum.sum_le_tsum _ (fun j _ =>
+        mul_nonneg (poissonCountMass_nonneg hy j) (add_nonneg (scalarLoss_nonneg hy (hf j))
+          (mul_nonneg (sub_nonneg.mpr ht') (hf j).le)))) (Real.exp_nonneg _)
+    _ = Real.exp (y - x) * (poissonScalarRisk f y +
+        (1 - t) * (∑' j, poissonCountMass y j * f j)) := by
+      congr 1
+      simp_rw [mul_add, mul_left_comm (poissonCountMass y _)]
+      rw [hsumLoss.tsum_add (hsumAction.mul_left (1 - t)), tsum_mul_left]
+      rfl
+    _ ≤ _ := mul_le_mul_of_nonneg_left
+      (add_le_add le_rfl (mul_le_mul_of_nonneg_left hAction (sub_nonneg.mpr ht')))
+      (Real.exp_nonneg _)
 
 end InfoTheory.Solutions.MinimaxKlLargeAlphabetSupport
