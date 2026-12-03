@@ -1657,7 +1657,7 @@ def build_home(papers, hypotheses, *, n_open, n_solved, n_lean, n_attempts, n_cl
             ("problems/index.html", "Browse open problems",
              f"{n_open} unresolved problems, each with a frozen Lean 4 statement, what is known, and every "
              "attempt and dead end logged so far."),
-            ("solved/index.html", "See what is solved",
+            ("solved/index.html", "Lean proofs for classical results",
              f"{n_solved} catalog problems resolved here in Lean, plus {n_classical} textbook theorems of "
              "information theory proved end-to-end in Lean 4."),
             ("hypotheses/index.html", "Propose new theories",
