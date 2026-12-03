@@ -13,6 +13,7 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
+| codex-r6-j3 | Round 6 witness expansions for `primitive-bsc-relay-disproof` | `lean/InfoTheory/PaperProofs/PrimitiveBscRelay*`, `paper/primitive-bsc-relay-disproof/` | 2026-12-03 |
 | codex-j6 | Round 6 one-epoch square-root floor for `active-testing-switching-duality` | `paper/active-testing-switching-duality/`, `lean/InfoTheory/PaperProofs/ActiveTestingSwitchingDuality*` | 2026-12-03 |
 | codex-wave-entropic-doubling | Exact entropic doubling constant | `attempts/entropic-doubling-constant/`, solution only if verified | 2026-12-03 |
 | codex-wave-korner-marton | Exact Körner–Marton modulo-sum rate region | `attempts/korner-marton-modulo-sum/`, solution only if verified | 2026-12-03 |
