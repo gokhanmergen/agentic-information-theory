@@ -1,4 +1,4 @@
-import InfoTheory.PaperProofs.PerfectHashingFourCapacitySupport.Thm1B4
+import InfoTheory.PaperProofs.PerfectHashingFourCapacitySupport.Thm3
 
 /-!
 # Lean proofs for "Improved Upper and Lower Bounds on the Zero-Error List-of-3 Capacity of the
@@ -17,6 +17,11 @@ The coupling machinery (channel `W_{1/4}^{⊗ m}` on the prefix `{0, …, m-1}`,
 | Lemma 3 at `b = 4`: identity, (1), (2) | `lemma3_identity`, `lemma3_ind`, `lemma3_sep` |
 | Lemma 4 at `b = 4` (+ equality at `u₄`) | `lemma4_ind`, `lemma4_sep`, `lemma4_uniform` |
 | Thm 1 at `b = 4`: `R₄ ≤ 9 log₂3/(8(3 log₂3+1)) < 0.309838 < 6/19` | `theorem1_b4`, `theorem1_b4_numeric` |
+| Lemma 5 (`Δ(C)` via `topTwo p = max_{a≠b}(p_a+p_b) = p_(1)+p_(2)`) | `lemma5` (+ `excess_mem`) |
+| Aaltonen's `q = 4` MRRW1 bound (cited, eq. (mrrw1)) | hypothesis `MRRW1Bound4` |
+| Thm 3: `R₄ ≤ 0.309011` (given `MRRW1Bound4`) | `theorem3` |
+| Thm 3 numerics: `R_MRRW1(δ₀) < 0.30900909`, `λ`, `g₀(Δ₀) < 0.30901065` | `theorem3_numerics` |
+| Thm 3 coordinate Lagrangian bound on `Δ₄` | `lagrangian_bound` |
 -/
 
 namespace InfoTheory.PaperProofs.PerfectHashingFourCapacity
@@ -35,7 +40,12 @@ run_cmd do
       ``InfoTheory.PaperProofs.PerfectHashingFourCapacity.lemma4_uniform,
       ``InfoTheory.PaperProofs.PerfectHashingFourCapacity.hansel_coupling_psi,
       ``InfoTheory.PaperProofs.PerfectHashingFourCapacity.theorem1_b4,
-      ``InfoTheory.PaperProofs.PerfectHashingFourCapacity.theorem1_b4_numeric] do
+      ``InfoTheory.PaperProofs.PerfectHashingFourCapacity.theorem1_b4_numeric,
+      ``InfoTheory.PaperProofs.PerfectHashingFourCapacity.lemma5,
+      ``InfoTheory.PaperProofs.PerfectHashingFourCapacity.excess_mem,
+      ``InfoTheory.PaperProofs.PerfectHashingFourCapacity.lagrangian_bound,
+      ``InfoTheory.PaperProofs.PerfectHashingFourCapacity.theorem3,
+      ``InfoTheory.PaperProofs.PerfectHashingFourCapacity.theorem3_numerics] do
     let axioms ← Lean.collectAxioms result
     let extra := axioms.filter fun ax => !#[``propext, ``Classical.choice, ``Quot.sound].contains ax
     unless extra.isEmpty do
