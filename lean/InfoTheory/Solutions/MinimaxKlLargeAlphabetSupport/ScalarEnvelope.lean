@@ -1,10 +1,13 @@
 import InfoTheory.Solutions.MinimaxKlLargeAlphabetSupport.RationalEnclosures
+import InfoTheory.Solutions.MinimaxKlLargeAlphabetSupport.PoissonTransfer
 import Mathlib.Analysis.Convex.SpecificFunctions.Basic
 
 open scoped BigOperators
 open Finset
 
 namespace InfoTheory.Solutions.MinimaxKlLargeAlphabet
+
+open InfoTheory.Solutions.MinimaxKlLargeAlphabetSupport
 
 /-- A count rule with nine exceptional actions and an add-one tail. -/
 def certifiedActionQ (j : ℕ) : ℚ :=
@@ -17,11 +20,13 @@ private def logUpperQ (x : ℚ) : ℚ := (rationalLogBounds x).2
 
 /-- Coefficients of the upper polynomial after factoring out exp(-x).
 Logarithms after count 40 can be dropped since their contribution is negative. -/
+private def actionDeltaQ (j : ℕ) : ℚ :=
+  if j < 9 then (certifiedActionQ j - (j+1 : ℕ)) / j.factorial else 0
+
 private def upperCoeffQ (j : ℕ) : ℚ :=
-  let correction := if j < 9 then (certifiedActionQ j - (j+1 : ℕ)) / j.factorial else 0
   match j with
-  | 0 => correction
-  | k+1 => correction - logLowerQ (certifiedActionQ k) / k.factorial
+  | 0 => actionDeltaQ 0
+  | k+1 => actionDeltaQ (k+1) - logLowerQ (certifiedActionQ k) / k.factorial
 
 private def polyQ (x : ℚ) : ℚ :=
   ∑ j ∈ range 42, upperCoeffQ j * x^j
@@ -176,5 +181,172 @@ theorem scalarCorrectionUpper_envelope {x : ℝ} (hx : 0 ≤ x) (hx' : x ≤ 16)
     scalarCorrectionUpper x ≤ (0.173 + 0.205*x - 1 - x * Real.log x) * Real.exp x :=
   checkCover_sound 12 (by norm_num) (by norm_num) (by norm_num)
     checkedCoverCertificate (by exact_mod_cast hx) (by exact_mod_cast hx')
+
+
+theorem certifiedAction_tail {j : ℕ} (hj : 9 ≤ j) : certifiedAction j = (j : ℝ)+1 := by
+  unfold certifiedAction certifiedActionQ
+  rw [List.getElem?_eq_none (by simpa using hj), Option.getD_none, Rat.cast_natCast]
+  push_cast
+  rfl
+
+theorem certifiedAction_positive (j : ℕ) : 0 < certifiedAction j := by
+  by_cases hj : j < 9
+  · have h : ∀ i : Fin 9, 0 < certifiedActionQ i.val := by decide +kernel
+    change 0 < (certifiedActionQ j : ℝ)
+    exact_mod_cast h ⟨j,hj⟩
+  · rw [certifiedAction_tail (by omega)]
+    positivity
+
+private theorem certifiedAction_le_add_one {j : ℕ} (hj : j < 9) :
+    certifiedAction j ≤ j + 1 := by
+  have h : ∀ i : Fin 9, certifiedActionQ i.val ≤ (i.val+1 : ℕ) := by decide +kernel
+  change (certifiedActionQ j : ℝ) ≤ j+1
+  exact_mod_cast h ⟨j,hj⟩
+
+private theorem certifiedAction_log_ratio {j : ℕ} (hj : j < 9) :
+    Real.log (((j : ℝ)+1)/certifiedAction j) ≤ 2 := by
+  have h : ∀ i : Fin 9, ((rationalLogBounds ((i.val+1 : ℕ)/certifiedActionQ i.val)).2 : ℚ) ≤ 2 :=
+    by decide +kernel
+  have hq : (0 : ℚ) < (j+1 : ℕ)/certifiedActionQ j := by
+    have hpos : (0 : ℚ) < certifiedActionQ j := by
+      exact_mod_cast (show (0 : ℝ) < (certifiedActionQ j : ℝ) from certifiedAction_positive j)
+    positivity
+  have hb := (rationalLogBounds_correct _ hq).2
+  have htwo : ((rationalLogBounds ((j+1 : ℕ)/certifiedActionQ j)).2 : ℝ) ≤ 2 := by
+    exact_mod_cast h ⟨j,hj⟩
+  simpa [certifiedAction] using hb.trans htwo
+
+private noncomputable def deltaPoly (x : ℝ) : ℝ :=
+  ∑ j ∈ range 42, (actionDeltaQ j : ℝ) * x^j
+
+private noncomputable def logPoly (x : ℝ) : ℝ :=
+  ∑ j ∈ range 41, ((logLowerQ (certifiedActionQ j) : ℚ) : ℝ) / j.factorial * x^j
+
+private theorem scalarCorrectionUpper_eq (x : ℝ) :
+    scalarCorrectionUpper x = deltaPoly x - x * logPoly x := by
+  unfold scalarCorrectionUpper deltaPoly logPoly
+  rw [sum_range_succ', sum_range_succ' (f := fun j => (actionDeltaQ j : ℝ) * x^j),
+    mul_sum]
+  have h : (∑ j ∈ range 41, upperCoeff (j+1) * x^(j+1)) =
+      (∑ j ∈ range 41, (actionDeltaQ (j+1) : ℝ) * x^(j+1)) -
+        (∑ j ∈ range 41, x * ((logLowerQ (certifiedActionQ j) : ℝ) / j.factorial * x^j)) := by
+    rw [← sum_sub_distrib]
+    refine sum_congr rfl fun j _ => ?_
+    simp only [upperCoeff, upperCoeffQ, Rat.cast_sub, Rat.cast_div, Rat.cast_natCast, pow_succ]
+    ring
+  rw [h]
+  simp only [upperCoeff, upperCoeffQ, pow_zero]
+  ring
+
+private noncomputable def truncLog (j : ℕ) : ℝ :=
+  if j < 41 then (logLowerQ (certifiedActionQ j) : ℝ) else 0
+
+private theorem truncLog_le_log (j : ℕ) : truncLog j ≤ Real.log (certifiedAction j) := by
+  unfold truncLog
+  split_ifs with hj
+  · have h : (0 : ℚ) < certifiedActionQ j := by exact_mod_cast (show (0 : ℝ) < (certifiedActionQ j : ℝ) from certifiedAction_positive j)
+    exact (rationalLogBounds_correct _ h).1
+  · rw [certifiedAction_tail (by omega)]
+    exact Real.log_nonneg (by linarith [Nat.cast_nonneg (α := ℝ) j])
+
+private theorem deltaCoeff (j : ℕ) :
+    (actionDeltaQ j : ℝ) * (j.factorial : ℝ) = certifiedAction j - ((j : ℝ)+1) := by
+  by_cases hj : j < 9
+  · simp [actionDeltaQ, hj, certifiedAction,
+      show (j.factorial : ℝ) ≠ 0 by positivity]
+  · simp [actionDeltaQ, hj, certifiedAction_tail (by omega : 9 ≤ j)]
+
+private theorem scalarRisk_le_correction {x : ℝ} (hx : 0 ≤ x) :
+    poissonScalarRisk certifiedAction x ≤
+      1 + x * Real.log x + Real.exp (-x) * scalarCorrectionUpper x := by
+  let mass := poissonCountMass x
+  let base := fun j => mass j * (x * Real.log x + ((j : ℝ) + 1) - x)
+  let delta := fun j => (actionDeltaQ j : ℝ) * x^j
+  let logs := fun j => truncLog j / j.factorial * x^j
+  have hbase : HasSum base (1+x*Real.log x) := by
+    have h₀ := (poissonCountMass_hasSum hx).mul_right (1+x*Real.log x-x)
+    have h₁ := poissonCountMass_hasSum_mean hx
+    convert h₀.add h₁ using 1
+    · funext j
+      dsimp [base,mass]
+      ring
+    · ring
+  have hdelta : HasSum delta (deltaPoly x) := by
+    refine hasSum_sum_of_ne_finset_zero fun j hj => ?_
+    have hj' : ¬ j < 9 := by simp only [mem_range, not_lt] at hj; omega
+    simp [delta, actionDeltaQ, hj']
+  have hlogs : HasSum logs (logPoly x) := by
+    have h : HasSum logs (∑ j ∈ range 41, logs j) :=
+      hasSum_sum_of_ne_finset_zero fun j hj => by
+        simp [logs, truncLog, show ¬ j < 41 by simpa only [mem_range] using hj]
+    convert h using 1
+    exact sum_congr rfl fun j hj => by simp [logs, truncLog, mem_range.mp hj]
+  have hsum := hbase.add ((hdelta.sub (hlogs.mul_left x)).mul_left (Real.exp (-x)))
+  have hpoint (j : ℕ) : mass j * scalarLoss x (certifiedAction j) ≤
+      base j + Real.exp (-x) * (delta j - x * logs j) := by
+    have hlog : x * Real.log (x/certifiedAction j) =
+        x * Real.log x - x * Real.log (certifiedAction j) := by
+      rcases hx.eq_or_lt with hzero | hpos
+      · simp [← hzero]
+      · rw [Real.log_div hpos.ne' (certifiedAction_positive j).ne']
+        ring
+    have hD : certifiedAction j - ((j : ℝ)+1) =
+        (actionDeltaQ j : ℝ) * j.factorial := (deltaCoeff j).symm
+    have hF : (j.factorial : ℝ) ≠ 0 := by positivity
+    have hineq := mul_le_mul_of_nonneg_left (truncLog_le_log j) hx
+    have hm : 0 ≤ mass j := poissonCountMass_nonneg hx j
+    calc
+      _ ≤ mass j * (x * Real.log x - x * truncLog j + certifiedAction j - x) := by
+        rw [scalarLoss, hlog]
+        exact mul_le_mul_of_nonneg_left (by linarith) hm
+      _ = _ := by
+        dsimp only [base, delta, logs, mass]
+        rw [poissonCountMass]
+        have hD' : certifiedAction j = (actionDeltaQ j : ℝ) * j.factorial + j + 1 := by linarith
+        rw [hD']
+        field_simp
+        ring
+  have hmajor := (poissonScalarRisk_summable certifiedAction_positive
+    (fun _ h => certifiedAction_tail h) hx).tsum_le_tsum hpoint hsum.summable
+  unfold poissonScalarRisk
+  rw [hsum.tsum_eq] at hmajor
+  rw [scalarCorrectionUpper_eq]
+  exact hmajor
+
+private theorem cutoff_numeric :
+    1 + 2 * 16 * ∑ j ∈ range 9, poissonCountMass 16 j ≤ (0.173 : ℝ) + 0.205*16 := by
+  have hExp : (3000000 : ℝ) ≤ Real.exp 16 := by
+    refine le_trans ?_ (Real.sum_le_exp_of_nonneg (by norm_num : (0:ℝ) ≤ 16) 15)
+    norm_num [Finset.sum_range_succ, Nat.factorial_succ]
+  have hsum : (∑ j ∈ range 9, (16 : ℝ)^j / (j.factorial : ℝ)) ≤ 200000 := by
+    norm_num [Finset.sum_range_succ, Nat.factorial_succ]
+  have hinv : Real.exp (-16) ≤ 1 / (3000000 : ℝ) := by
+    rw [Real.exp_neg, ← one_div]
+    exact one_div_le_one_div_of_le (by norm_num) hExp
+  have hprod : (∑ j ∈ range 9, poissonCountMass 16 j) ≤ (200000 / 3000000 : ℝ) := by
+    simp_rw [poissonCountMass, mul_div_assoc]
+    rw [← mul_sum, div_eq_mul_inv, mul_comm (200000 : ℝ)]
+    exact mul_le_mul (by simpa only [one_div] using hinv) hsum (by positivity) (by positivity)
+  linarith
+
+/-- Exact kernel-checked affine majorant of the scalar Poisson risk. -/
+theorem certifiedAction_poisson_upper {x : ℝ} (hx : 0 ≤ x) :
+    poissonScalarRisk certifiedAction x ≤ 0.173 + 0.205*x := by
+  by_cases hb : x ≤ 16
+  · have h := mul_le_mul_of_nonneg_left (scalarCorrectionUpper_envelope hx hb)
+      (Real.exp_nonneg (-x))
+    have he : Real.exp (-x) * Real.exp x = 1 := by
+      rw [← Real.exp_add, neg_add_cancel, Real.exp_zero]
+    have hs : Real.exp (-x) * ((0.173 + 0.205*x - 1 - x * Real.log x) * Real.exp x) =
+        0.173 + 0.205*x - 1 - x * Real.log x := by
+      rw [mul_left_comm, he, mul_one]
+    rw [hs] at h
+    have hr := scalarRisk_le_correction hx
+    linarith
+  · have hr := poissonScalarRisk_le_from_cutoff certifiedAction_positive
+      (fun _ h => certifiedAction_tail h) (by norm_num : (0:ℝ)≤2) (by norm_num : (0:ℝ)<16)
+      (by norm_num : (9:ℝ) ≤ 16) (le_of_not_ge hb) (fun _ hj => certifiedAction_le_add_one hj)
+      (fun _ hj => certifiedAction_log_ratio hj)
+    exact hr.trans (cutoff_numeric.trans (by linarith [le_of_not_ge hb]))
 
 end InfoTheory.Solutions.MinimaxKlLargeAlphabet
