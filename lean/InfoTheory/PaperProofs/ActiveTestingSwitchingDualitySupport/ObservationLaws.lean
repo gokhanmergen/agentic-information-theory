@@ -3,8 +3,7 @@ module
 public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.ExampleTree
 public import Mathlib.InformationTheory.KullbackLeibler.ChainRule
 public import Mathlib.InformationTheory.KullbackLeibler.DataProcessing
-public import Mathlib.Probability.Distributions.Exponential
-public import Mathlib.Probability.Distributions.Gaussian.Real
+public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.MarginalKL
 
 @[expose] public section
 
@@ -14,19 +13,6 @@ open scoped ENNReal
 namespace InfoTheory.PaperProofs.ActiveTestingSwitchingDuality
 
 noncomputable section
-
-/-- Cappé, Garivier, Maillard, Munos, and Stoltz, Ann. Statist. 41 (2013),
-Example 4, specialized to variance one and expressed in nats. -/
-def GaussianKLFormula : Prop :=
-  ∀ m n : ℝ, klDiv (gaussianReal m 1) (gaussianReal n 1) =
-    ENNReal.ofReal ((m - n) ^ 2 / 2)
-
-/-- Cappé, Garivier, Maillard, Munos, and Stoltz, Ann. Statist. 41 (2013),
-Example 5, at shape one. Their means are the reciprocals of the rates used here. -/
-def ExponentialKLFormula : Prop :=
-  ∀ a b : ℝ, 0 < a → 0 < b →
-    klDiv (expMeasure a) (expMeasure b) =
-      ENNReal.ofReal (b / a - 1 - Real.log (b / a))
 
 def initialObservation (i : Fin 3) : Measure ℝ :=
   gaussianReal (![0, 2, 2] i) 1
@@ -77,12 +63,13 @@ private theorem switched_kl (r : ℝ) (hr : 0 < r) (k i j : Fin 3) :
   exact product_kl_add _ _ _ _
 
 /-- The independent observation laws of Proposition 1 give exactly its KL
-matrix, using the two explicitly cited marginal formulas. -/
-theorem separation_observation_kl (hG : GaussianKLFormula) (hE : ExponentialKLFormula)
-    {r : ℝ} (hr : 0 < r) (he : r - 1 - Real.log r = 10)
+matrix using the proved marginal formulas. -/
+theorem separation_observation_kl {r : ℝ} (hr : 0 < r) (he : r - 1 - Real.log r = 10)
     (hd : 0 ≤ 1 / r - 1 + Real.log r) :
     ∀ a i j, observationKL r a i j =
       ENNReal.ofReal (separationKL (1 / r - 1 + Real.log r) a i j) := by
+  have hG := gaussian_kl_formula
+  have hE := exponential_kl_formula
   let d := 1 / r - 1 + Real.log r
   have hforward : klDiv (expMeasure 1) (expMeasure r) = ENNReal.ofReal 10 := by
     simpa [he] using hE 1 r (by norm_num) hr
@@ -114,9 +101,8 @@ theorem separation_observation_kl (hG : GaussianKLFormula) (hE : ExponentialKLFo
     fin_cases i <;> fin_cases j <;> norm_num [separationKL, hforward, hreverse, hrr, h11, hsum, hsum']
 
 /-- The oracle, Bayesian, deterministic minimax and fair-mixture values for
-the actual observation laws. The only external inputs are the two marginal
-KL formulas from Cappé et al., Ann. Statist. 41 (2013), Examples 4 and 5. -/
-theorem separation_observation_optima (hG : GaussianKLFormula) (hE : ExponentialKLFormula) :
+the actual observation laws, with the marginal KL formulas checked in Lean. -/
+theorem separation_observation_optima :
     ∃ r ∈ Set.Icc (13 : ℝ) 14, r - 1 - Real.log r = 10 ∧
       let d := 1 / r - 1 + Real.log r
       let K := fun a i j => (observationKL r a i j).toReal
@@ -131,7 +117,7 @@ theorem separation_observation_optima (hG : GaussianKLFormula) (hE : Exponential
       29 / 60 - bayesianCost oracleCost = (1 / 4) / 3 ∧
       29 / 60 - bayesianCost oracleCost = 1 / 12 := by
   obtain ⟨r, hr, hroot, hpos, hlt⟩ := separation_exponential_rate
-  have hK := separation_observation_kl hG hE (by linarith [hr.1]) hroot hpos.le
+  have hK := separation_observation_kl (by linarith [hr.1]) hroot hpos.le
   have hM : (fun a i j => (observationKL r a i j).toReal) =
       separationKL (1 / r - 1 + Real.log r) := by
     funext a i j
