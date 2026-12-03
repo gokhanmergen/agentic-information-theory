@@ -328,7 +328,7 @@ boxes. The manuscript contains no repository references.
 |---|---|---|
 | Theorem 1, full statement including the two large-base rates and midpoint-discrepancy limit | Rademacher bound and digit genie prove the upper dimension lower bound and strict midpoint failure for all \(M\ge19\). The strict oscillation uses the named published profile and positive-SNR regularity. The rates and discrepancy limit remain open in Lean. | NONE |
 | Theorem 2, conclusions about the MMSE dimensions for \(M=3,4\) | `finiteCantorLaw_midpoint_enclosure` produces the analytical quadrature bounds for the actual finite law. The transfer to the infinite-law dimensions is still open. | NONE |
-| Proposition 1, cluster truncation, monotonicity, periodic cluster limit, and fine-tail estimate | `mmse_map_affine`, `mmse_le_independentSum`, `scaled_cantorMap_split`, and `mmse_finiteAtomicLaw_independentSum_le` prove component estimates. | NONE |
+| Proposition 1, cluster truncation, monotonicity, periodic cluster limit, and fine-tail estimate | `mmse_map_affine`, `mmse_le_independentSum`, `scaled_cantorMap_split`, `mmse_finiteAtomicLaw_independentSum_le`, and `cantorClusterLaw_mmse_fineTail_bounds` prove the fine-tail comparison with the residual second moment written as an integral. Selection and pointwise errors for the cluster step are verified. | NONE |
 | Lemma 1, Rademacher identity and lower bound | `rademacher_identity_and_bound` | MATCH |
 | Lemma 2, interval lower bound for arbitrary nonconstant square-integrable input | `single_crossing_interval_bound` uses the named published single-crossing principle and assumes the strict scaled-MMSE bounds. | NONE |
 | Lemma 3, second derivative and quadrature with the omitted tail | `finiteMMSEIntegrand_secondDerivative`, `finiteCantorLaw_midpoint_enclosure`. The separate lower bound by the infinite-law profile at the start of the lower bracket still needs the digit-law comparison. | NONE |
@@ -363,25 +363,35 @@ boxes. The manuscript contains no repository references.
   `mmse_finiteAtomicLaw_independentSum_le` integrates the conditional
   completed square over any independent residual with a probability
   law. It uses the residual's actual second moment and the supplied
-  posterior variance ceiling. The Cantor residual identification and
-  its exact second moment are subsequent specialization steps.
+  posterior variance ceiling.
+- `cantor_digit_prefix_suffix_law` is an exact product law for the fair
+  finite prefix and the infinite shifted suffix.
+  `finiteCantorLaw_eq_digit_pushforward` preserves the masses of all
+  digit pairs when mapping to atoms. `cantorClusterLaw_eq_finite_add_residual`
+  identifies the exact independent decomposition for every \(M\ge2\).
+  `cantorClusterLaw_mmse_fineTail_bounds` proves both MMSE comparisons
+  with the actual residual moment and the supremum of the finite
+  posterior variance, which is at most \((M^m-M^{-r})^2/4\).
+- `exists_measurable_nearest_cluster` constructs a measurable
+  finite cluster selector. `nearest_cluster_identification_and_error`
+  proves identification below half the inter-cluster gap and the exact
+  error bound \(M^m+2|Z|/\sqrt{\gamma}\) after substituting the displacement
+  \(Z/\sqrt{\gamma}\).
 
 ### Remaining proof dependencies
 
-1. **Digit law and fine-tail specialization (180–320 lines).** Prove
-   independence of the prefix and the infinite suffix using
-   `iIndepFun.indepFun_set`, and identify both marginals with
-   `Measure.map_infinitePi_infinitePi_of_inj`. Reapply the split at the
-   fine scale and push the uniform finite digit law to the atoms. Compute
-   the residual's second moment and use the minimum and maximum atoms to
-   bound the supremum of the posterior variance by one quarter of the
-   squared diameter. Apply the verified independent-shift upper estimate
-   and independent-summand lower estimate. The lower estimate also
-   supplies the missing comparison in Lemma 3.
+1. **Exact residual moment (80–150 lines).** Use the verified prefix law at
+   one digit and compute the first and second moments from its two
+   Bernoulli branches. Rescale the centered second moment by \(M^{-2r}\)
+   to recover the closed form in Proposition 1. The fine-tail MMSE
+   comparison already uses the actual residual law. Prove the minimum
+   and maximum atom endpoints are attained by all-zero and all-one
+   digits to identify the support diameter exactly.
 2. **Cluster estimate and profile identification (250–450 lines).**
-   Derive the coarse-prefix gap, select a nearest cluster by a finite
-   measurable minimum, and prove the on-event and off-event risk
-   estimates with their exact constants. Dominate the scaled Gaussian
+   Derive the coarse-prefix gap and use the verified measurable selector
+   and pointwise estimates. Integrate the two event contributions under
+   the independent Gaussian law. Use a clipped near-minimizing estimator
+   for the on-event first term. Dominate the scaled Gaussian
    tail uniformly on compact positive SNR intervals. Pass from the
    increasing finite-cluster risks to their limit and identify the
    published profile with that limit. The measurable estimator and
@@ -409,3 +419,11 @@ Tectonic reported zero errors, undefined references or citations, and
 overfull boxes. The 169-file statement lock, temporary site build, and
 manuscript standalone scan passed. The six result environments are
 byte-identical to their previous versions.
+
+The follow-up scoped build completed 18,285 jobs. The separate kernel
+replays of `CantorMmseMidpointSupport.CantorTruncationLaw` and
+`CantorMmseMidpoint` exited zero, and the expanded guard's 54 axiom
+reports were all standard-only. The 169-file lock, temporary site, and
+standalone source scans passed. Tectonic reported zero errors, undefined
+references or citations, and overfull boxes. All six result statements
+are byte-identical.

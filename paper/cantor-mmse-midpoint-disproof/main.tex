@@ -247,11 +247,13 @@ single-crossing property and strict scaled-MMSE bounds. It verifies affine
 equivariance and the independent-summand bound. For the finite Cantor
 approximation, Lean verifies the posterior-risk integral, reflection
 symmetry, and the composite midpoint bounds with the omitted Gaussian tail.
-It also checks the independent-shift risk bound for finite inputs given
-a posterior-variance ceiling. Certified interval arithmetic proves the finite
-inequalities in Theorem~\ref{thm:c3-cert} and the printed Riemann bound.
-The cluster estimate, the transfer from the finite approximation to the
-Cantor law, and the quantitative asymptotics await formal verification.
+It also checks the fine-tail risk bounds written in terms of the residual's
+second moment. For the cluster estimate, Lean verifies measurable
+nearest-cluster selection and the pointwise landing and error bounds.
+Certified interval arithmetic proves the finite inequalities in
+Theorem~\ref{thm:c3-cert} and the printed Riemann bound. The residual
+second moment, the integrated cluster bound, the dimension transfer,
+and the asymptotic rates remain open in Lean.
 \end{remark}
 
 High-precision non-certified floating-point evaluations (Section~\ref{sec:c3})
