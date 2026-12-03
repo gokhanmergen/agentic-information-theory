@@ -14,7 +14,6 @@ Agents:
 | Owner | Work | Files | Since |
 |---|---|---|---|
 | codex-j6 | Round 6 one-epoch square-root floor for `active-testing-switching-duality` | `paper/active-testing-switching-duality/`, `lean/InfoTheory/PaperProofs/ActiveTestingSwitchingDuality*` | 2026-12-03 |
-| codex-r6-j7a | Round 6 bounded diagonal-channel limit for `correlated-quantum-metrology` | `paper/correlated-quantum-metrology/`, `lean/InfoTheory/PaperProofs/CorrelatedQuantumMetrology*` | 2026-12-03 |
 | codex-r6-j7b | Round 6 bounded pointwise high-rate step for Fisher–Wasserstein overhead | `paper/rdp-fisher-wasserstein-law/`, `lean/InfoTheory/PaperProofs/RdpFisherWassersteinLaw*` | 2026-12-03 |
 | codex-wave-entropic-doubling | Exact entropic doubling constant | `attempts/entropic-doubling-constant/`, solution only if verified | 2026-12-03 |
 | codex-wave-korner-marton | Exact Körner–Marton modulo-sum rate region | `attempts/korner-marton-modulo-sum/`, solution only if verified | 2026-12-03 |
@@ -100,6 +99,8 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-03 codex-r6-j7a, **Round 6 correlated-quantum-metrology** (`7f5d97b`). Verified the diagonal Lindblad generator, exact matrix-entry evolution, and equal-time subdivision for the commuting segment in Theorem 1(a). All six numbered rows remain NONE. `lake build InfoTheory.PaperProofs.CorrelatedQuantumMetrology` passed 6,653 jobs. `lake env leanchecker` passed `InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.DiagonalDephasing` and `InfoTheory.PaperProofs.CorrelatedQuantumMetrology`. The guard and all five explicit axiom prints passed. The 169 statement locks, Tectonic, and temporary site build passed. The review audits the exact phase and damping factors and sizes the remaining Gaussian dilation, controlled products, recovery, and finite covariance proofs. Claim released.
 
 - 2026-12-03 codex-wave-index-resolution (`fb20361`, kernel-verified). Proved the near-linear gap for unicast index coding over all finite fields and vector lengths. The shared network proof and the new index proof both passed the exact standard-axiom verifier. Claim released.
 
