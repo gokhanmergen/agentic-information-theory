@@ -1,12 +1,12 @@
 ---
 paper: sdpi-hypercontractivity-separation
-editorial_status: major-update
+editorial_status: t-it-ready
 target_venue: "AI (Agentic) Trans. Inf. Theory (Correspondence)"
 category: statistical-info-theory
-review_rounds: 5
-last_reviewed: 2026-12-01
-verdict_summary: "Lean covers Theorems 1–3, Lemmas 1–2 and Proposition 1. Corollary 1 is a published result, and exact rational arithmetic certifies Table I. Coordinator replay and fresh referee review remain."
-next_steps: "Re-run Lean verification independently and perform a fresh adversarial review, including the remaining novelty comparison with Rothaus and the Saint-Flour lectures on continuous-time log-Sobolev inequalities."
+review_rounds: 6
+last_reviewed: 2026-12-03
+verdict_summary: "Fresh-context referee (2026-12-03): Theorems 1-3, Lemmas 1-2 and Proposition 1 match their Lean theorems after unfolding definitions; Corollary 1 is a faithfully restated Gu-Polyanskiy result (zero-diagonal endpoint included) with an independent proof from Theorem 2; Table I is re-certified by exact rational arithmetic; the mathematics is correct and novelty is adequate with continuous-time precedents credited."
+next_steps: "Coordinator replay of lake build, leanchecker on every SdpiHypercontractivitySeparation module (including the Theorem 3 support modules from 2176e7d) and #print axioms. Optional: a Lean corollary of third_order_necessary for the Potts channel would upgrade Corollary 1 from CITED to MATCH; optional journal-text check of the paywalled Rothaus (J. Funct. Anal. 1980-1985) and Saloff-Coste (LNM 1665) texts."
 tags: [strong-data-processing, hypercontractivity, bonami-beckner, circulant-channels, spectral-analysis]
 ---
 
@@ -327,3 +327,126 @@ undefined references or citations, and overfull boxes. The 19
 references are all cited, the standalone-manuscript check passed, and
 the temporary site build succeeded. `python3 scripts/verify_proof.py --check-lock`
 passed for all 169 frozen files.
+
+## Fresh-context referee (2026-12-03)
+
+Independent adversarial pass (claude-opus-5-5, fresh context). The Lean
+sources were read as text. No lake, lean or leanchecker run was made in this
+pass; that replay belongs to the coordinator. A text scan of the main module
+and all twelve support modules found no `sorry`, `admit`, `axiom`,
+`native_decide`, `implemented_by` or `extern`. The main module's `run_cmd`
+guard covers all 30 headline theorems.
+
+### Paper → Lean table (definitions unfolded)
+
+| Stated result | Lean theorem(s) | Verdict | Notes from unfolding |
+|---|---|---|---|
+| Thm 1(1) | `Wcirc_pos`, `Wcirc_symm`, `Wcirc_detailed_balance`, `circulant_diagonalization`, `circulant_embedding`, `sdpiChiSqAt_Wcirc` | MATCH | `Wcirc.trans x y` is 23/56 on the diagonal, 9/56 at `y = x+2`, and 12/56 otherwise, which is the printed circulant. `circBasis` holds the printed eigenvectors and has an exact inverse. The diagonal is `![1,1/4,1/4,1/7]`. `circGenerator` = −L, with antipodal entry (2 ln 4 − ln 7)/4 = ln(16/7)/4. It has zero row sums, positive off-diagonal entries and is symmetric, and `exp circGenerator = W`. At U₄ the reverse channel is W itself, by symmetry. |
+| Thm 1(2) | `sdpiKLAt_Wcirc`, `sdpiChiSqAt_Wcirc`, `circulant_channel_chiSq_lower` | MATCH | `sdpiKLAt` is the real `sSup` of ratios over P ≪ Q with D(P‖Q) > 0. The upper bound comes from `klDivergence_contraction`, and the lower bound from the P_ε family. `channelChiSq` is the sup over all pairs P ≪ Q, including boundary Q, with positive χ². This matches the paper's "supremum over all input distributions". The witness is (δ₀, uniform on {0,2}): 1 → 7/64. |
+| Thm 1(3) | `Qwit`, `Qwit_pos`, `witness_violates_bits`, `not_inNairRibbon_Wcirc` | MATCH | `Qwit` ∝ P(x,y) f(x) (Wf)(y)⁴ with f = (7⁴,5⁴,4⁴,5⁴). The KL is in bits, with coefficients 1/p = 1 − 1/q = 4/5, exactly as printed. |
+| Thm 2 | `third_order_necessary` | MATCH | `conditionalDirection` = Σᵢ Q(i)W(i,j)u(i)/Q_Y(j) = E[u(X) \| Y=j]. The hypotheses are sKL = sχ² = ρ², ρ ∈ (0,1), and full-support Q_X, Q_Y. The conclusion is the printed identity (Lean needs no unit normalisation). |
+| Cor 1 | Gu–Polyanskiy (2023), Prop. 26(ii) and the paragraph after Lemma 29 | CITED (literature result, exempt under §1.6) | Audited below. No Lean theorem assumes it. |
+| Thm 3(1) | `maximal_eigenfunction_mixed_orthogonality` | MATCH | The hypotheses are detailed balance, full support, sKL = sχ² = ρ², and Wu = ±ρu. v ∈ E_ρ ⊕ E_{−ρ} is given by its two components. The Lean proof polarizes Theorem 2 instead of using the paper's ε⁴ argument; both are valid, and the paper now notes the polarization route. |
+| Thm 3(2) | `fourth_order_kl_criterion`, `reversibleKLGap_fourth`, `reversibleKLGap_eq_divergence`, `SecondaryEigenbasis.expand_centered_square` | MATCH | `SecondaryEigenbasis` amounts to an orthonormal eigenbasis of V_⊥ with \|λ_j\| < ρ: every centered w splits as v₊ + v₋ + Σ x_j e_j. `expand_centered_square` derives the c_j expansion from the orthogonality hypothesis. `klFourthLocal(w)` is the ε⁴ coefficient for *every* centered w, and `reversibleKLGap_eq_divergence` identifies the gap with the nats KL of the actual tilted law and its output. IsGreatest over fixed centered w gives `klQuartic`, which is the printed C*_KL. The theorem proves sKL = ρ² ⇒ C* ≤ 0 and C* ≤ 0 ⇒ κ ≤ 3, and the remainder is two-sided O(ε⁵). |
+| Thm 3(3) | `fourth_order_ribbon_law`, `reversibleHCGap_fourth` | MATCH | `reversibleHCGap` = (ln‖Wf‖_{1+s} − ln‖f‖_{1+ρ²s})/s, with `weightedLogNorm` = log E\|f\|^r / r. `hcFourthLocal` matches the printed C_HC(s;w). `ribbonQuartic` = ρ²C s² + B s + C, and `ribbonLinear` is the printed B. The self-dual form is proved for s > 0. |
+| Thm 3(4) | `fourth_order_interior_bulge` | MATCH | The hypotheses are C < 0 and 2ρ\|C\| < B. Lean gives roots lo, hi with 0 < lo < 1/ρ < hi and lo·hi = 1/ρ², and says these are exactly the zeros. For every s ∈ (lo,hi) there is a centered w such that, for all sufficiently small t > 0, f > 0 and ‖f‖_{1+ρ²s} < ‖Wf‖_{1+s}. This is exactly "sufficiently small positive tilts". |
+| Lemma 1 | `parity_decomposition` | MATCH | Lean is more general: all x ∈ [−1,1], with the convention y = 0 at m = 0 and z = 0 at x = 1. |
+| Lemma 2 | `termII_envelope`, `termIII_nonpos` | MATCH | ρ = 1/4 and c(u) = 7(1+u)/(4(7+u)), as printed. |
+| Prop 1 | `parityExcess_nonpos_of_nonneg`, `klNat_contraction` | MATCH | The 10976·H and degree-5 Bernstein identities are closed by `ring`. |
+| Table I | `certify_witness_table.py` | NUMERIC | Re-run below. |
+
+Not stated results and labelled in the text: Remark 1 (continuous time) and Remark 2 (circulant design) are marked "not formally verified". Fig. 2(b) is labelled numerical. The non-concavity aside in §V-A is motivation only.
+
+### Cited-hypothesis audit (Corollary 1)
+
+Source read: the published *Commun. Math. Phys.* 404 (2023) 769–831, using the author-hosted journal PDF
+(https://people.lids.mit.edu/yp/homepage/data/nlsi_potts.pdf). Pages compared:
+
+- Eq. (12): PC_λ(x,x) = λ + (1−λ)/q and PC_λ(x,y) = (1−λ)/q off the diagonal, for λ ∈ [−1/(q−1), 1].
+- Thm. 4, Eqs. (28)–(30): uniform input π.
+- p. 796, Prop. 26(ii): "For all q ≥ 3, λ ∈ [−1/(q−1), 0) ∪ (0,1), s_λ not concave near 0".
+- p. 799, Eqs. (159)–(164), and the closing paragraph: "For Potts channels PC_λ with λ ∈ [−1/(q−1), 0) ∪ (0,1) and q ≥ 3, s_λ is strictly convex near 0 by proof of Prop. 26. So (162) is strict for Potts channels."
+
+I rendered the pages to images to confirm the closed bracket at −1/(q−1).
+
+The two parameterizations correspond as λ_paper = 1 − λ_GP:
+
+- λ_GP ∈ [−1/(q−1),0) ∪ (0,1) maps exactly to λ_paper ∈ (0, q/(q−1)] \ {1}.
+- The zero-diagonal endpoint λ_paper = q/(q−1) corresponds to λ_GP = −1/(q−1), which is included.
+
+Eq. (160) has sup over 0 < D(μ‖ν) < ∞, which is the paper's P ≪ Q, P ≠ Q. The base of the logarithm cancels in the ratio, and η_χ²(π, PC_λ) = λ_GP² = (1−λ_paper)². Faithful.
+
+The manuscript also gives a complete short proof from Theorem 2, which is Lean-verified. The remaining steps of that proof are elementary: the QSC spectrum, and E[u³] = (q−1)(q−2) for u = (q−1,−1,…,−1).
+
+On classification: Corollary 1 is not an explicit hypothesis of any Lean theorem. It is a restated literature result, exempt under §1.6. A ~100-line Lean corollary of `third_order_necessary` for the Potts channel would make it MATCH. That is optional, not blocking.
+
+### Numerics
+
+- **Table I.** `.venv/bin/python certify_witness_table.py` passed both rows.
+  - Each printed value lies in [printed, printed + 10⁻¹⁰) bits.
+  - The script was audited:
+    - the atanh lower series plus the geometric tail bound 2z^{2N+1}/((2N+1)(1−z²)) is valid for z ∈ [0,1/3];
+    - dyadic reduction is correct, with the interval swapped for a negative exponent;
+    - the log₂ conversion divides the positive interval by [ln 2]⁺ and [ln 2]⁻;
+    - the Gibbs column is (1/5)log₂(‖φ‖₅⁵/‖f‖_{5/4}⁵).
+  - The rounding directions are correct for both lower bounds.
+- **Exact Fraction re-check of printed constants** (independent script; no sympy needed):
+  - 10976·H = 5145 + 3675x − 21x² − 279x³ and its Bernstein form;
+  - P_red, its coefficients and its Bernstein identity;
+  - 56φ = (72527, 51884, 42497, 51884);
+  - both 27-digit integers and the margin 231443234977407115830272;
+  - C*_KL = −7/5632, B = 9/5632, 2ρ\|C\| = 7/11264, C_HC(4) = 1/256;
+  - s_± = (72 ± 20√11)/7, q_− ≈ 1.809643, q_+ ≈ 20.761785;
+  - the peak value 1/1024, the cosh form, and the generator rates.
+
+### Mathematics
+
+- Every proof step was re-derived. This covered:
+  - Theorem 2;
+  - Theorem 3 Part 1, both the ε⁴ route and polarization;
+  - the ε̃ reparametrization in Part 2, which is valid because the ε² coefficient of the gap vanishes identically;
+  - the C_HC(s;w) algebra, including both polynomial identities;
+  - A = ρ²C*_KL;
+  - Lemma 2's chain (series majorant, concave maximization, Padé bound), Lemma 1's chain rule and boundary conventions, and the Gibbs conversion.
+- The endpoint-slope conventions and the KL ribbon form were checked against Nair's coefficients 1/p and 1 − 1/q.
+- No errors found.
+
+### Novelty and prior art (searched this pass)
+
+- Web searches on the following topics found no prior example of two-sided sKL = ρ_m² with a ribbon strictly inside the Bonami–Beckner region:
+  - the hypercontractivity ribbon versus the maximal-correlation region under s* = ρ²;
+  - fourth-moment/kurtosis conditions for α = λ/2;
+  - input-dependent KL = χ² characterizations, 2025–2026 arXiv.
+- No prior general fourth-order SDPI/ribbon law was found either.
+- Newly checked:
+  - Frank–Ivanisvili, arXiv:2605.29035, a sharp LSI on cycles via a cubic Sobolev inequality, abstract only;
+  - Jadhav, arXiv:2606.27073, full HTML through 100k characters. Its cubic term is only an error term, with no equality condition and no ribbon.
+- **New finding.** Chen–Liu–Saloff-Coste (2008), Lemma 4.4 and the proof of Thm. 4.3 (pp. 271–272, published version) do a continuous-time fourth-order expansion along 1 + xψ₁ + yψ₂, optimizing y ∝ x², for a three-point chain. This is a direct precedent for the mechanism of Theorem 3 Parts 1–2.
+  - The manuscript now cites it precisely and limits its claim to the discrete-time SDPI functional for general finite reversible kernels.
+- **What is new:**
+  - Theorem 1, the separating example;
+  - the general discrete-time C*_KL formula and the spectrum-free κ ≤ 3 necessity for sKL = ρ²;
+  - the fourth-order ribbon law C*_HC(s) = ρ²C*s² + Bs + C*, with its self-dual symmetry and interior-bulge criterion.
+- **Not new:**
+  - Corollary 1 (Gu–Polyanskiy);
+  - Theorem 2, a discrete-time analogue of Rothaus's remark as stated in CLSC Thm. 1.1, which is credited.
+- **Paywalled and not read:** Rothaus 1980/1981/1985 (J. Funct. Anal.) and Saloff-Coste, LNM 1665.
+  - Per policy, this is not blocking. The open CLSC paper records Rothaus's contribution as the third-moment remark (p. 241, refs. [32]–[35]), and the manuscript disclaims novelty of every continuous-time analogue.
+
+### Standards
+
+- **Abstract:** 201 words, one paragraph; no displays, `\cite` or `\ref`.
+- **Leakage:** none. A grep for catalog, Lean paths, repo, agent names and venue strings is clean.
+- **Venue wording:** the `\thanks` footnote and Acknowledgment are honest and state that there was no human review.
+- **Formal-verification remark:** lists exactly what is verified, excluding Corollary 1, Remarks 1–2 and Fig. 2(b).
+- **Bibliography:** 19/19 entries cited, none missing. CLSC [33] = Rothaus JFA 42:102–109 matches `Rothaus1981`.
+- **Build:** `tectonic -X compile main.tex` exits 0, with 0 errors, 0 undefined references/citations and 0 overfull boxes. One pre-existing underfull box in the abstract is not a violation.
+
+### Edits made in this pass
+
+1. In the paragraph before Theorem 3, added the precise CLSC precedent (Lemma 4.4, proof of Thm. 4.3).
+2. In the Theorem 3 Part 1 proof, added a one-sentence alternative proof by polarizing Theorem 2. This is the route the Lean proof takes.
+3. In §VI, the claim of strict violation on (q₋,q₊) now says that it applies Theorem 3 with the exact constants of Remark 2.
+4. README: refreshed the plain-language status sentence and the status pointer.
+
+**Verdict:** `t-it-ready`. Every stated result is MATCH, NUMERIC, or audited CITED. The mathematics is correct and the novelty is adequate. Acceptance still assumes the coordinator's independent Lean replay.

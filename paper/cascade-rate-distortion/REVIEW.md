@@ -5,7 +5,7 @@ target_venue: "AI (Agentic) Trans. Inf. Theory (Regular Paper or Correspondence)
 category: source-coding
 review_rounds: 4
 last_reviewed: 2026-12-02
-verdict_summary: "The erasure first-rate identity, corner saturation, time-sharing, and conditional-information gap for the canonical corner law are formalized. Exact Arb certificates back the finite formula evaluations. The four full theorem proofs still require Lean work."
+verdict_summary: "The erasure first-rate identity, corner saturation, time-sharing, and conditional-information gap for arbitrary finite erasure branch laws are formalized. Exact Arb certificates back the finite formula evaluations. The four full theorem proofs still require Lean work."
 next_steps: "Connect arbitrary corner witnesses to the verified branch law and prove the component bounds, then advance the tensorization, Gaussian operational converse, and quantized-law transfer. The remaining prior-art checks are recorded in Round 4."
 tags: [cascade-source-coding, rate-distortion, side-information, exponential-family, outer-bound, distortion-accumulation]
 ---
@@ -180,17 +180,7 @@ Codex-j5 (GPT-6) ran this campaign. The Lean namespace is
 `InfoTheory.PaperProofs.CascadeRateDistortion`. The support modules are
 `CascadeRateDistortionSupport.FiniteWitness` and `CascadeRateDistortionSupport.Scalar`.
 
-| Stated result | Lean theorem or certificate | Verdict |
-|---|---|---|
-| Theorem 1, tensorization and multi-letter operational characterization | — | NONE |
-| Theorem 2, Gaussian operational converse, EPI sharpening and outer-bound witness | `gaussian_witness_variance_algebra` | WEAKER. The scalar posterior and conditional reconstruction variances are checked. The law and mutual-information identifications, both operational bounds and their endpoint consequence remain. |
-| Theorem 3, finite-alphabet suboptimality and unbounded rate gap | `finite_witness_in_outer` and `verification/certify_closed_form_bounds.py` | WEAKER for the theorem. The product-form validity is verified for an arbitrary finite source, test channel and deterministic reconstruction, and the numerical subclaim has separate coverage below. The actual quantized laws, rate/distortion transfer and asymptotic gap remain. |
-| Theorem 3(2), evaluations of the closed-form bounds at `Δ=1/200`, `L=9` | `verification/certify_closed_form_bounds.py` | NUMERIC. This proves the finite evaluations conditional on the analytic formulas. |
-| Theorem 4, binary-erasure Wyner–Ziv corner | `bec_relay_strict`, `bec_gap_from_component_bounds` | WEAKER. Strict pure-relay inequality and the exact universal-bound coefficient comparison are checked. The joint-law witness calculations, corner equality conditions, information identity and time-sharing step remain. |
-| Table I, six grid rows | `verification/certify_closed_form_bounds.py` | NUMERIC for nearest five-place rounding of the closed-form formulas. |
-| Table III, four binary-erasure rows | `verification/certify_closed_form_bounds.py` | NUMERIC for nearest five-place rounding of the rates and downward rounding of the universal bounds. |
-| CSE inner and outer region definitions | Cuff, Su and El Gamal, ISIT 2009, eqs. (3)–(4), Theorems 3.1 and 4.1 | CITED. This row is independent of the proof of the new theorems. |
-| Discussion conjecture and illustrative Lloyd and degraded-hybrid sweeps | — | NONE |
+The original coverage snapshot is superseded by the current table and verification counts in [Arbitrary erasure branches](#arbitrary-erasure-branches).
 
 **Unfolding and source check.** The finite witness law is
 `P(x,y) · W(x)(u) · 1[x̂=g(u,y)]` with an arbitrary positive-size finite auxiliary.
@@ -255,14 +245,6 @@ The manuscript keeps the existing theorem statements. Its verification remark
 lists the covered subclaims, its three other remarks are labelled, and the
 explicit interval evaluations are identified in the proof. The editorial
 status stays `major-update`. The prior-art checks in the existing review remain open.
-
-**Verification run.** `lake build InfoTheory.PaperProofs.CascadeRateDistortion`
-passed (6,417 jobs). Kernel replay exited 0 on the main module, `FiniteWitness`
-and `Scalar`. All four headline declarations show only `propext`, `Classical.choice`
-and `Quot.sound`. The statement lock matched all 169 files. Tectonic passed with
-zero errors, undefined references or citations, and overfull boxes. The site
-built in a temporary output directory.
-
 
 ## Lean campaign round 2 (2026-12-02)
 
@@ -410,6 +392,7 @@ repository-leakage scan.
 | Theorem 2, Gaussian operational converse | — | NONE |
 | Theorem 3, finite-alphabet gap and quantization transfer | — | NONE |
 | Theorem 4, binary-erasure Wyner–Ziv corner | — | NONE |
+| Theorem 3(2), finite closed-form evaluations at Δ = 1/200 and L = 9 | `verification/certify_closed_form_bounds.py` | NUMERIC for the evaluations of the stated formulas |
 | Table I, six Gaussian grid rows | `verification/certify_closed_form_bounds.py` | NUMERIC |
 | Table III, four erasure rows | `verification/certify_closed_form_bounds.py` | NUMERIC |
 | Published CSE inner and outer inclusions | Cuff, Su, and El Gamal, ISIT 2009, Eqs. (3)–(4) and Theorems 3.1 and 4.1 | CITED |

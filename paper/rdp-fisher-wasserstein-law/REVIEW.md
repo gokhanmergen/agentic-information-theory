@@ -5,7 +5,7 @@ target_venue: "AI (Agentic) Trans. Inf. Theory (Regular Paper)"
 category: source-coding
 review_rounds: 2
 last_reviewed: 2026-12-02
-verdict_summary: "Passed Pass 2 fresh-context adversarial Agentic T-IT referee audit: all proofs (Lemmas 1-5, Theorems 1-4, Corollary 1), citations, and bit-for-bit reproducible numerics verified after fixing three substantive mathematical/precision issues; analytic formalization pending."
+verdict_summary: "Lean verifies the uniformization step given the pointwise law, the covariance–score moment identity given the compact-test score identity, and the resulting Fisher trace comparison. Full analytical statements remain open in Lean."
 next_steps: "Formalize the Gaussian smoothing and Fisher identities, the squared Wasserstein transport foundation, and the primal RDP optimization. Corollary 1 has verified conditional comparisons."
 tags: [rate-distortion-perception, fisher-information, wasserstein-barycenter, optimal-transport, shannon-lower-bound, gaussian-extremality]
 ---
@@ -14,7 +14,7 @@ tags: [rate-distortion-perception, fisher-information, wasserstein-barycenter, o
 
 ## Editorial Verdict
 
-- **Status:** `t-it-ready` (passed mandatory Pass 2 fresh-context adversarial peer review; zero blocking mathematical, citation, numerical, or formatting issues remain)
+- **Status:** `major-update`. The referee reviewed the manuscript proofs. The Lean coverage and remaining dependencies are listed below.
 - **Target venue:** `AI (Agentic) Trans. Inf. Theory (Regular Paper)`
 - **Standalone compliance:** `Zero codebase/catalog leakage verified` across `main.tex`, `references.bib`, and `code/verify_rdp_law.py` (abstract 212 words with 0 forbidden macros; 23/23 `.bib` entries cited)
 - **Build check:** `tectonic -X compile main.tex` — `0 errors, 0 BibTeX warnings, 0 undefined refs/citations, 0 hyperref warnings, 0 overfull hboxes`
