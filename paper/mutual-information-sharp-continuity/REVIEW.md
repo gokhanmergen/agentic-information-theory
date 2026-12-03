@@ -92,7 +92,8 @@ with `m = ⌊√d⌋₊`. The `O(·)` statements are Mathlib `Asymptotics.IsBigO
 | Thm 5(1) (pure-state refutation, all `d ≥ 2`) | `theorem5_pure_refutation` | MATCH |
 | Thm 5(1), `d = 2` classical comparison (`≤ h(ε)+ε log₂ 3` on `[0,3/4]`) | `theorem5_binary_classical` | MATCH |
 | Thm 5(1), `d = 2` decimals (1.99317) | `certify_prop1_qcmi.py` | NUMERIC |
-| Thm 5(2), eqs. (quantum-block-val), (quantum-block-asymp) | — | NONE |
+| Thm 5(2), eqs. (quantum-block-states), (quantum-block-val): `T = ε` and the MI gap, all `2 ≤ k ≤ d−1`, `ε ∈ [0,1]` | `theorem5_block` | MATCH |
+| Thm 5(2), eq. (quantum-block-asymp), `k = max(2,⌊d^{1/3}⌋)`; paper now prints the remainder in `[−27ε/d, 0]` for `d ≥ 8` | `theorem5_block_asymp` | MATCH |
 | Remarks (Exact-Distance Asymmetry, Comparison, BLT status), Figs. 1–2, Conjectures, Sec. VI numerics | — (labelled "not formally verified") | NONE (not results) |
 
 **Paper → Lean alignment edits in `main.tex`.**
@@ -138,7 +139,8 @@ Lemma DAG and size estimates:
 3. **Thm 5(1) + Thm 4(3) attaining pair — DONE in this campaign** (`QuantumPure.lean`, ~420
    lines): items 1(a), 1(b) (`sum_abs_eigenvalues_eq`, `traceDistance_pure`), the reduced states
    of `Φ_d` and `|00⟩`, and the strict Jensen inequality `fano_strict`.
-4. **Thm 5(2)** (~700 lines): `S(σ_AB)` by 2; `T(ρ,σ) = ε` by 1(a) with
+4. **Thm 5(2) — DONE in round 3** (`QuantumBlock.lean`, ~960 lines; route as planned, with the
+   entropy of `aP + bQ` by interpolating `η` on the spectrum `{0,a,b}`) (~700 lines planned): `S(σ_AB)` by 2; `T(ρ,σ) = ε` by 1(a) with
    `B = ε(Φ_{d−k} + (Π−Φ_k)/(k²−1))`; reduced states diagonal; then (quantum-block-asymp) as an
    explicit bound in the style of `block_sqrt_gap` (with `k = max(2,⌊d^{1/3}⌋)`).
 5. **Prop 1 Lean upgrade** (~400 lines): tripartite `qCMI`, block-diagonal entropies (2), trace

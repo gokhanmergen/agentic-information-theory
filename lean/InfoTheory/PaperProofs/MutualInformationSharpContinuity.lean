@@ -1,4 +1,4 @@
-import InfoTheory.PaperProofs.MutualInformationSharpContinuitySupport.QuantumPure
+import InfoTheory.PaperProofs.MutualInformationSharpContinuitySupport.QuantumBlock
 
 /-!
 # Lean proofs for "Sharp Continuity Phenomena for Classical and Quantum Mutual Information"
@@ -34,6 +34,8 @@ definitions (`ProbDist`, `tvDistance`, `binaryEntropy`, `log2`, `mutualInfo`,
 | Thm 3, eq. (binary-expansion) (`O(ε²)` expansion at `p = √ε/2`) | `theorem3_expansion` |
 | Thm 5(1) (pure-state refutation for all `d ≥ 2`) and the attaining pair of Thm 4(3) | `theorem5_pure_refutation` |
 | Thm 5(1), classical `d = 2` comparison | `theorem5_binary_classical` |
+| Thm 5(2), eqs. (quantum-block-states), (quantum-block-val): `T = ε` and the MI gap | `theorem5_block` |
+| Thm 5(2), eq. (quantum-block-asymp), `k = max(2, ⌊d^{1/3}⌋)`, `d ≥ 8`, remainder in `[-27ε/d, 0]` | `theorem5_block_asymp` |
 
 The moduli `M_d(ε)`, `M_d^c(ε)` are `miModulus`, `cmiModulus` (suprema over all finite alphabets
 `α β γ : Type` with `min(|α|,|β|) = d`) and the thresholds are `epsStarMI`, `epsStarCMI`
@@ -42,8 +44,8 @@ The moduli `M_d(ε)`, `M_d^c(ε)` are `miModulus`, `cmiModulus` (suprema over al
 Quantum objects are the Core ones (`DensityMatrix`, `vonNeumannEntropy`, `matEntropy`,
 `partialTraceA/B`, `traceDistance`); `qMutualInfo dA dB ρ = S(ρ_A) + S(ρ_B) - S(ρ_AB)`.
 Not formalized here: Lemma 1 Part 2, the threshold equality of Theorem 4 Part 3 (only its
-attaining pair is), Proposition 1 (certified separately) and Theorem 5(2); see `REVIEW.md` of
-the paper for the plan.
+attaining pair is) and Proposition 1 (certified separately); see `REVIEW.md` of the paper for
+the plan.
 
 Where the Lean statement is more general than the paper it is noted in the docstring.
 -/
@@ -398,6 +400,46 @@ theorem theorem5_binary_classical {α β : Type*} [Fintype α] [Fintype β] (P Q
     exact Real.log_le_log (by norm_num) (by norm_num)
   nlinarith
 
+/-- **Theorem 5(2), eqs. (quantum-block-states) and (quantum-block-val).** For `2 ≤ k ≤ d - 1`
+(so `d ≥ 3`) and `ε ∈ [0, 1]`, the block-isotropic states on `ℂ^d ⊗ ℂ^d`
+`ρ = (1-ε)|Φ_k⟩⟨Φ_k| + ε|Φ_{d-k}⟩⟨Φ_{d-k}|` (`blockRho`) and
+`σ = (1-ε)|Φ_k⟩⟨Φ_k| + ε (Π_{k×k} - |Φ_k⟩⟨Φ_k|)/(k²-1)` (`blockSigma`) satisfy `T(ρ, σ) = ε` and
+`I(A;B)_ρ - I(A;B)_σ = 2 h(ε) + ε log₂((k²-1)(d-k)²/k²)`. -/
+theorem theorem5_block {d k : ℕ} (hk : 2 ≤ k) (hkd : k < d) {ε : ℝ} (h0 : 0 ≤ ε) (h1 : ε ≤ 1) :
+    traceDistance (blockRho d k hk hkd ε h0 h1) (blockSigma d k hk hkd ε h0 h1) = ε ∧
+      qMutualInfo d d (blockRho d k hk hkd ε h0 h1) -
+          qMutualInfo d d (blockSigma d k hk hkd ε h0 h1) =
+        2 * binaryEntropy ε +
+          ε * log2 (((k : ℝ) ^ 2 - 1) * ((d : ℝ) - k) ^ 2 / (k : ℝ) ^ 2) :=
+  ⟨traceDistance_block hk hkd h0 h1, block_val hk hkd h0 h1⟩
+
+/-- **Theorem 5(2), eq. (quantum-block-asymp)**, with an explicit remainder: for `d ≥ 8` and
+`k = max(2, ⌊d^{1/3}⌋)` (`kCube d`), for every `ε ∈ [0, 1]`, `T(ρ, σ) = ε` and
+`I(A;B)_ρ - I(A;B)_σ = 2h(ε) + 2ε log₂ d - (3/ln 2) ε d^{-2/3} + R` with `-27ε/d ≤ R ≤ 0`
+(so `R = O(ε d⁻¹)` uniformly in `ε`). -/
+theorem theorem5_block_asymp {d : ℕ} (hd : 8 ≤ d) :
+    ∃ (hk : 2 ≤ kCube d) (hkd : kCube d < d), ∀ (ε : ℝ) (h0 : 0 ≤ ε) (h1 : ε ≤ 1),
+      traceDistance (blockRho d (kCube d) hk hkd ε h0 h1)
+          (blockSigma d (kCube d) hk hkd ε h0 h1) = ε ∧
+        2 * binaryEntropy ε + 2 * ε * log2 d -
+            3 / Real.log 2 * ε * (d : ℝ) ^ (-(2 : ℝ) / 3) - 27 * ε / d ≤
+          qMutualInfo d d (blockRho d (kCube d) hk hkd ε h0 h1) -
+            qMutualInfo d d (blockSigma d (kCube d) hk hkd ε h0 h1) ∧
+        qMutualInfo d d (blockRho d (kCube d) hk hkd ε h0 h1) -
+            qMutualInfo d d (blockSigma d (kCube d) hk hkd ε h0 h1) ≤
+          2 * binaryEntropy ε + 2 * ε * log2 d -
+            3 / Real.log 2 * ε * (d : ℝ) ^ (-(2 : ℝ) / 3) := by
+  obtain ⟨hk, hkd, hl, hu⟩ := block_cube_gap hd
+  refine ⟨hk, hkd, fun ε h0 h1 => ⟨traceDistance_block hk hkd h0 h1, ?_, ?_⟩⟩
+  · rw [block_val hk hkd h0 h1]
+    have := mul_le_mul_of_nonneg_left hl h0
+    have e : ε * -(27 / (d : ℝ)) = -(27 * ε / d) := by ring
+    rw [e] at this
+    nlinarith
+  · rw [block_val hk hkd h0 h1]
+    have := mul_le_mul_of_nonneg_left hu h0
+    nlinarith
+
 end InfoTheory.PaperProofs.MutualInformationSharpContinuity
 
 -- Fail the build if any headline result depends on a non-standard axiom.
@@ -435,7 +477,9 @@ run_cmd do
       ``InfoTheory.PaperProofs.MutualInformationSharpContinuity.theorem2_binary_cmi_expansion,
       ``InfoTheory.PaperProofs.MutualInformationSharpContinuity.theorem3_expansion,
       ``InfoTheory.PaperProofs.MutualInformationSharpContinuity.theorem5_pure_refutation,
-      ``InfoTheory.PaperProofs.MutualInformationSharpContinuity.theorem5_binary_classical] do
+      ``InfoTheory.PaperProofs.MutualInformationSharpContinuity.theorem5_binary_classical,
+      ``InfoTheory.PaperProofs.MutualInformationSharpContinuity.theorem5_block,
+      ``InfoTheory.PaperProofs.MutualInformationSharpContinuity.theorem5_block_asymp] do
     let axioms ← Lean.collectAxioms result
     let extra := axioms.filter fun ax => !#[``propext, ``Classical.choice, ``Quot.sound].contains ax
     unless extra.isEmpty do

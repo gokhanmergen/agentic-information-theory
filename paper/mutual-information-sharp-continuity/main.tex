@@ -1433,7 +1433,8 @@ In particular, choosing $k=\max(2,\lfloor d^{1/3}\rfloor)$ yields
 \begin{equation}\label{eq:quantum-block-asymp}
 I(A;B)_\rho-I(A;B)_\sigma \;=\; 2h(\varepsilon)+2\varepsilon\log_2 d-\frac{3}{\ln 2}\varepsilon d^{-2/3}+O(\varepsilon d^{-1})
 \end{equation}
-for all $\varepsilon\in[0,1]$.
+for all $\varepsilon\in[0,1]$. Explicitly, for every $d\ge 8$ the remainder
+in \eqref{eq:quantum-block-asymp} lies in $[-27\varepsilon/d,\,0]$.
 \end{enumerate}
 \end{theorem}
 
@@ -1476,15 +1477,23 @@ while $\sigma_{AB}$ has eigenvalues $1-\varepsilon$ (multiplicity $1$) and
 $\frac{\varepsilon}{k^2-1}$ (multiplicity $k^2-1$), giving
 $S(AB)_\sigma=h(\varepsilon)+\varepsilon\log_2(k^2-1)$ and
 $I(A;B)_\sigma=2\log_2 k-h(\varepsilon)-\varepsilon\log_2(k^2-1)$. Subtracting
-yields \eqref{eq:quantum-block-val}. Finally, for $d\ge 8$ and
-$k=\lfloor d^{1/3}\rfloor$, writing $k=d^{1/3}(1+O(d^{-1/3}))$ gives
+yields \eqref{eq:quantum-block-val}. Finally, let $d\ge 8$, $t\coloneqq d^{1/3}\ge 2$
+and $k=\lfloor t\rfloor$, so that $k\ge 2$, $t/2\le t-1<k\le t$, and $k<d$. With
+$x\coloneqq 1/k^2$ and $y\coloneqq k/d=k/t^3$, both in $[0,1/4]$,
 \[
 \frac{(k^2-1)(d-k)^2}{k^2 d^2}
-\;=\; \left(1-\frac{1}{k^2}\right)\left(1-\frac{k}{d}\right)^2
-\;=\; 1-\frac{1}{k^2}-\frac{2k}{d}+O(d^{-4/3})
-\;=\; 1-3d^{-2/3}+O(d^{-1}),
+\;=\; (1-x)(1-y)^2,
+\qquad
+x+2y-\frac{3}{t^2} \;=\; \frac{(t-k)^2(t+2k)}{k^2t^3}\;\in\;\Bigl[0,\frac{12}{t^4}\Bigr],
 \]
-and taking $\log_2$ yields \eqref{eq:quantum-block-asymp}.
+where the upper bound uses $(t-k)^2\le 1$, $t+2k\le 3t$ and $k^2\ge t^2/4$. The
+elementary bounds $1-1/z\le\ln z\le z-1$ give $-u-\frac{4}{3}u^2\le\ln(1-u)\le -u$
+for $u\le 1/4$, and $x^2\le 16/t^4$, $y^2\le 1/t^4$. Hence
+$L\coloneqq\ln(1-x)+2\ln(1-y)$ satisfies $-36/t^4\le L+3t^{-2}\le 0$. Since
+$t^4=t\,d\ge 2d$ and $t^{-2}=d^{-2/3}$, this reads $-18/d\le L+3d^{-2/3}\le 0$.
+Finally, $\log_2\frac{(k^2-1)(d-k)^2}{k^2}=2\log_2 d+L/\ln 2$ and $\ln 2>2/3$, so
+multiplying by $\varepsilon\ge 0$ shows that the remainder in
+\eqref{eq:quantum-block-asymp} equals $\varepsilon(L+3d^{-2/3})/\ln 2\in[-27\varepsilon/d,\,0]$.
 \end{IEEEproof}
 
 \begin{remark}[Exact Status of BLT Eq.~(106) in the Small-$\varepsilon$ Regime; not formally verified]\label{rem:blt-status}
@@ -1538,13 +1547,13 @@ Section~\ref{sec:prelim} (suprema over all finite alphabets). Some formal statem
 are slightly more general than the printed ones (e.g., Lemma~\ref{lem:stability}(1)
 needs neither $d\le|\cY|$ nor $\eta<1$). On the quantum side, with von Neumann entropy,
 partial traces and trace distance defined through the eigenvalues of finite-dimensional
-density matrices, Theorem~\ref{thm:quantum-counterexamples}(1) is formally verified,
+density matrices, Theorem~\ref{thm:quantum-counterexamples} is formally verified
+(both parts, including the explicit remainder bound for \eqref{eq:quantum-block-asymp}),
 and so is the attaining pair of Theorem~\ref{thm:saturation}, Part~3 (the values
 $I(A;B)_\rho=2\log_2 d$, $I(A;B)_\sigma=0$ and $T(\rho,\sigma)=\sqrt{1-1/d}$).
 Proposition~\ref{prop:qcmi-drop} is proved by the exact computation described in its
 proof, not in Lean. Not formally verified are Lemma~\ref{lem:stability}(2), the
-threshold equality~\eqref{eq:eps-qmi}, Theorem~\ref{thm:quantum-counterexamples}(2),
-the remarks so labelled, the figures, and the numerical observations in
+threshold equality~\eqref{eq:eps-qmi}, the remarks so labelled, the figures, and the numerical observations in
 Section~\ref{sec:open}. Supplementary formalization and certification code will be
 archived upon publication.
 \end{remark}

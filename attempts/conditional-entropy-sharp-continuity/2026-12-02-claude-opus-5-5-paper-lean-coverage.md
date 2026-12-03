@@ -28,9 +28,10 @@ statements (Theorem 2(2) with an explicit `−24ε/√d`, the `O(ε²)` expansio
 Theorem 3). Proposition 1 and Table II are certified by an exact/interval script
 (`code/certify_prop1_qcmi.py`). On the quantum side (Core `DensityMatrix`, eigenvalue-based
 `vonNeumannEntropy`/`traceDistance`, `partialTraceA/B`), Theorem 5(1) and the attaining pair of
-Theorem 4 Part 3 are formalized (`QuantumPure`). Not formalized: Lemma 1 Part 2, the threshold
-equality of Theorem 4 Part 3, Theorem 5(2); a plan is in the paper's `REVIEW.md`
-("Lean campaign (2026-12-02)").
+Theorem 4 Part 3 are formalized (`QuantumPure`). Not formalized: Lemma 1 Part 2 and the threshold
+equality of Theorem 4 Part 3; a plan is in the paper's `REVIEW.md`
+("Lean campaign (2026-12-02)"). *Third round:* Theorem 5(2) is formalized
+(`QuantumBlock`: `theorem5_block`, `theorem5_block_asymp`).
 
 No paper statement was found to be false. Numerical searches (code below) found no
 counterexample to Theorem 3's bound `min(1, h(ε)+ε)` or to the exact-distance bound of
@@ -85,7 +86,7 @@ module and on each support module.
 | Thm 4 Part 3, attaining pair `(Φ_d, \|00⟩)` | `theorem5_pure_refutation` | covered |
 | Prop. 1 (two-qubit QCMI drop) | `code/certify_prop1_qcmi.py` | certified by exact arithmetic (NUMERIC), not Lean |
 | Thm 5(1) (pure-state refutation of the full-range BLT extension, all `d ≥ 2`; `d = 2` classical comparison) | `theorem5_pure_refutation`, `theorem5_binary_classical` | covered |
-| Thm 5(2) (quantum block-isotropic family) | — | not covered |
+| Thm 5(2) (quantum block-isotropic family): `T = ε`, eq. (quantum-block-val), and eq. (quantum-block-asymp) with remainder in `[−27ε/d, 0]` for `d ≥ 8` | `theorem5_block`, `theorem5_block_asymp` | covered |
 
 ## Claims
 
