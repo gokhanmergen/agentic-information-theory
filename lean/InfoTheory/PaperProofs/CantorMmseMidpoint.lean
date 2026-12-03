@@ -1,3 +1,5 @@
+import InfoTheory.PaperProofs.CantorMmseMidpointSupport.Posterior
+import InfoTheory.PaperProofs.CantorMmseMidpointSupport.Truncation
 import InfoTheory.PaperProofs.CantorMmseMidpointSupport.Genie
 import InfoTheory.PaperProofs.CantorMmseMidpointSupport.Numerics
 import InfoTheory.PaperProofs.CantorMmseMidpointSupport.Faithfulness
@@ -298,6 +300,12 @@ run_cmd do
       ``InfoTheory.PaperProofs.CantorMmseMidpoint.theorem1_part3_strict_oscillation,
       ``InfoTheory.PaperProofs.CantorMmseMidpoint.theorem1_part3_strict_oscillation_condMean,
       ``InfoTheory.PaperProofs.CantorMmseMidpoint.single_crossing_interval_bound,
+      ``InfoTheory.PaperProofs.CantorMmseMidpoint.mmse_map_affine,
+      ``InfoTheory.PaperProofs.CantorMmseMidpoint.mmse_le_independentSum,
+      ``InfoTheory.PaperProofs.CantorMmseMidpoint.scaled_cantorMap_split,
+      ``InfoTheory.PaperProofs.CantorMmseMidpoint.gaussianPosteriorMoment_hasDerivAt,
+      ``InfoTheory.PaperProofs.CantorMmseMidpoint.finiteMMSEIntegrand_smooth,
+      ``InfoTheory.PaperProofs.CantorMmseMidpoint.finiteMMSEIntegrand_secondDerivative,
       ``InfoTheory.PaperProofs.CantorMmseMidpoint.cstar_lb_sqrt_two,
       ``InfoTheory.PaperProofs.CantorMmseMidpoint.cstar_gt,
       ``InfoTheory.PaperProofs.CantorMmseMidpoint.theorem1_part2_upper_ge_cstar,

@@ -239,15 +239,17 @@ below.
 \end{theorem}
 
 \begin{remark}[Formal verification]
-The supplementary Lean~4 proofs establish the Rademacher identity and bound,
+The supplementary Lean~4 proofs verify the Rademacher identity and bound,
 the lower bound on $\overline D(C_M)$, and midpoint failure for $M\ge 22$
-and $M\ge 19$, using the published value $d_R(C_M)=\ln 2/\ln M$. Strict oscillation for $M\ge 5$
-uses the published profile and MMSE continuity. The interval comparison
-uses the scalar single-crossing property and strict scaled-MMSE bounds.
-The interval certificate checks the finite inequalities in
-Theorem~\ref{thm:c3-cert} and the printed Riemann bound for $M\ge 19$.
-The truncation estimates, asymptotic rates and limit, analytical quadrature
-bounds, and illustrative floating-point estimates are not formally verified.
+and $M\ge 19$. Strict oscillation for $M\ge 5$ uses the published profile
+and continuity. Lean checks the interval comparison given the scalar
+single-crossing property and strict scaled-MMSE bounds. It verifies affine
+equivariance, the independent-summand bound,
+the digit split, and the finite integrand's smoothness and second derivative.
+The certified intervals prove the finite inequalities in
+Theorem~\ref{thm:c3-cert} and the printed Riemann bound. The quantitative
+truncation estimates, asymptotics, and quadrature justification are
+not formally verified.
 \end{remark}
 
 High-precision non-certified floating-point evaluations (Section~\ref{sec:c3})
