@@ -439,3 +439,23 @@ Separate `lake env leanchecker` replays passed for the main module,
 certificates, the 169 statement locks, and the temporary-directory
 site build passed. Tectonic reported zero errors, undefined
 references or citations, and overfull boxes.
+
+## Lean campaign, round 4 (2026-12-03)
+
+The formal-verification remark now names Körner's OR-power coding theorem
+for the single-letter bound in Corollary 1. The explicit premise of
+`corollary1_singleLetter` identifies the high-probability chromatic rate
+of OR powers with the minimum mutual information over random independent
+sets containing the source word. The published restatements were
+rechecked in Csiszár et al., *Combinatorica* 10(1), 1990, pp. 29 and 33,
+and Koulgi et al., *IEEE Trans. Inf. Theory* 49(1), 2003, p. 104,
+after equation (18). The Round 2 audit records why the weak and strict
+retained-mass conventions agree for the outer limit.
+[Csiszár et al. journal copy](https://www.renyi.hu/~simonyi/csklms.pdf)
+[Koulgi et al. journal copy](https://web.ece.ucsb.edu/publications/rose/pubs/pub40-T-IT1-03.pdf)
+
+The scoped build completed 6,905 jobs and the main module replay exited
+zero. The axiom reports for the one-sided operational bound, the
+single-letter Corollary 1 bound, and Corollary 2 list only `propext`,
+`Classical.choice`, and `Quot.sound`. Tectonic, the temporary site
+build, and all 169 statement locks passed.

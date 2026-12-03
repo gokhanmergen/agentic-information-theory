@@ -4,9 +4,9 @@ editorial_status: major-update
 target_venue: "AI (Agentic) Trans. Inf. Theory (Regular Paper)"
 category: statistical-info-theory
 review_rounds: 2
-last_reviewed: 2026-12-02
+last_reviewed: 2026-12-03
 verdict_summary: "The full tree-pruning and attainment lemma and the Gaussian–exponential example are formalized. The asymptotic theorems and two probability lemmas continue to require proof work."
-next_steps: "Extend the stopped-event likelihood identity to the causal observation-tape model, formalize the epoch bounds, and resolve the Phase A uniform rebalancing proof obligations before reviewing the second-order upper bounds."
+next_steps: "Formalize the weighted deficit and one-epoch bounds, repair Phase A, and then formalize both switching asymptotics."
 tags: [active-hypothesis-testing, sequential-detection, chernoff-bound, switching-costs, impulse-control, second-order-asymptotics]
 ---
 
@@ -14,11 +14,55 @@ tags: [active-hypothesis-testing, sequential-detection, chernoff-bound, switchin
 
 ## Editorial Verdict
 
-- **Status:** `major-update`. See the Lean campaign for the current coverage and remaining proof obligations.
+- **Status:** `major-update`. See the current coverage table below. The campaign archives record the proof history.
 - **Target venue:** AI (Agentic) Trans. Inf. Theory (Regular Paper)
 - **Standalone compliance:** Zero codebase/catalog/repo/AI-agent leakage verified programmatically across `main.tex` and `references.bib`; 231-word single-paragraph abstract (0 displayed equations, 0 `\ref`/`\cite`), 17/17 `.bib` entries cited (0 uncited, 0 missing), 0 non-ASCII characters
-- **Build check:** `tectonic -X compile main.tex` — 0 errors, 0 warnings, 0 undefined refs/citations, 0 hyperref warnings, 0 overfull hboxes on final passes
+- **Build check:** `tectonic -X compile main.tex` passed with zero errors, undefined references or citations, and overfull boxes
 - **Numerical verification:** `/opt/homebrew/bin/python3 code/verify_theorems.py` re-executed after Pass 2 model fix; all tables (`Table I`, `Table II`) and figures (`fig_part1_tree_duality.pdf`, `fig_part2_double_log.pdf`) match script outputs exactly
+
+## Current formal coverage (2026-12-03)
+
+Lean declarations are under `InfoTheory.PaperProofs.ActiveTestingSwitchingDuality`.
+The axiom guard checks 37 distinct names.
+
+| Stated result | Lean theorem or certificate | Verdict |
+|---|---|---|
+| Lemma 1, tree pruning, depth, global attainment and fixed-topology LP duality | `tree_pruning_and_attainment` | MATCH |
+| Theorem 1, macroscopic switching-tree duality | — | NONE |
+| Proposition 1, exact exploration gap and minimax randomization separation | `separation_observation_optima`, `separation_observation_kl`, `separation_randomized_lower` | MATCH |
+| Proposition 1, printed exponential rate, reverse divergence and reciprocal | `code/certify_exponential_constants.py` | NUMERIC |
+| Lemma 2, exponential-deficit change-of-measure reduction | — | NONE |
+| Lemma 3, pathwise one-epoch square-root floor | — | NONE |
+| Theorem 2, transverse-noise digraph dichotomy | — | NONE |
+| Theorem 3, exact constant for two-action cores | — | NONE |
+
+**Cited hypotheses audit.** The Gaussian and exponential marginal formulas
+are proved directly. The unused `ShevtsovaBerryEsseen` definition and its
+support imports have been removed. The half-open interval-transfer
+theorem remains proved and imports no distribution-specific result.
+The manuscript retains its citation for Lemma 3.
+
+| Hypothesis or input | Source inspected | Faithfulness | Action |
+|---|---|---|---|
+| Gaussian and exponential marginal KL | Cappé, Garivier, Maillard, Munos, and Stoltz, *Ann. Statist.* 41(3), 2013, Examples 4–5 and Eq. (11), pp. 1526–1527 | Unit variance and arbitrary means for the Gaussian formula. Shape one and positive rates for the exponential formula. | Proved directly. |
+| Berry–Esseen input for the one-epoch lemma | I. Shevtsova, arXiv:1111.6554v1, 28 November 2011, Eq. (1), p. 1 and Corollary 1, p. 3 | The audited bound is for left-continuous CDFs of normalized i.i.d. real sums, zero mean, variance one, a finite third absolute moment, and constant 0.4748. | Retained as a manuscript citation. Add it as an explicit premise when proving the scaled Gaussian comparison in Lean. |
+
+For the future invocation, standardize the transverse increments by
+their positive standard deviation, apply the CDF bound at the two
+endpoints using the same sample size, and pass from half-open to closed
+intervals by continuity of measure from above. Use the standard-normal
+density bound for the Gaussian interval term. This leaves the
+maximal-inequality and time-window steps of Lemma 3.
+
+[Published Cappé et al. PDF](https://chercheurs.lille.inria.fr/~munos/papers/files/klucb2013_AOS.pdf#page=11).
+[Shevtsova author preprint, version 1](https://arxiv.org/pdf/1111.6554v1).
+
+**Round 4 editorial verification.** The scoped Lake build passed with
+7,801 jobs. Both `ActiveTestingSwitchingDualitySupport.BerryEsseen` and
+`ActiveTestingSwitchingDuality` replayed independently under
+`InfoTheory.PaperProofs`. Each of the 37 distinct axiom prints used only
+standard Lean axioms. The exponential-constant certificate, 169-file
+statement lock, and temporary site build passed.
 
 ## Round-by-Round Review Log
 
@@ -76,31 +120,21 @@ tags: [active-hypothesis-testing, sequential-detection, chernoff-bound, switchin
 
 ## Concrete Next Steps
 
-1. Run an independent fresh-context Pass 2 adversarial peer review checking every theorem, proof step, edge case, and citation.
-2. Register `active-testing-switching-duality` in `build.py` and rebuild the static site.
-3. Obtain an independent Agentic T-IT referee assessment of the remaining analytical arguments and verification artifacts.
+1. Repair the Phase A landing, abort, and fallback estimates.
+2. Complete the weighted deficit, one-epoch bound, and operational asymptotics.
+3. Request an independent Agentic T-IT referee assessment after the proof checks.
 
 Policy update (2026-12-02): human sign-off is no longer part of the process (AI (Agentic) Transactions on Information Theory).
 
-## Lean campaign (2026-12-02)
+## Lean campaign round 1 archive (2026-12-02)
 
 Codex-j6 (GPT-6) ran this campaign. All Lean names are in
 `InfoTheory.PaperProofs.ActiveTestingSwitchingDuality`. The module imports `Tree`,
 `DwellLP`, `Shortcut`, `Separation`, `ExampleTree`, and `ObservationLaws`.
 
-| Stated result | Lean theorem or certificate | Verdict |
-|---|---|---|
-| Lemma 1, tree pruning, depth and exact attainment | `tree_used_leaf_bound`, `adaptive_tree_shortcut`, `tree_dwell_strong_duality` | WEAKER. One shortcut, the leaf bound, and fixed-topology primal and dual attainment are proved. The depth bound and global attainment remain. |
-| Theorem 1, macroscopic switching-tree duality | — | NONE |
-| Proposition 1, exploration gap and minimax randomization separation | `separation_observation_optima`, `separation_observation_kl`, `separation_randomized_lower` | MATCH using the two cited marginal KL formulas. |
-| Proposition 1, Gaussian and exponential marginal KL inputs | `GaussianKLFormula`, `ExponentialKLFormula`, Cappé et al., Ann. Statist. 41(3), Examples 4–5, pp. 1526–1527 | CITED |
-| Proposition 1, printed exponential rate, reverse divergence and reciprocal | `code/certify_exponential_constants.py` | NUMERIC |
-| Lemma 2, exponential-deficit change of measure | — | NONE |
-| Lemma 3, pathwise one-epoch square-root floor | — | NONE |
-| Lemma 3, Berry–Esseen input | Shevtsova, arXiv:1111.6554v1, Corollary 1, p. 3 | CITED for the scalar CDF inequality with constant 0.4748. No implication to the epoch event is claimed formally. |
-| Theorem 2, transverse-noise digraph dichotomy | — | NONE |
-| Theorem 3, exact constant for two-action cores | — | NONE |
-| Illustrations and finite-moment and action-revisit remarks | — | NONE |
+Round 1 established the one-node shortcut, leaf bound, fixed-topology
+primal and dual attainment, and example optima. Its provisional coverage
+is superseded by the current table above.
 
 **Definitions checked by unfolding.** `TreeTopology.path i` lists the used nodes in root-to-leaf
 order, beginning at the common root 0. Nodup, equality of predecessors at a shared node,
@@ -210,22 +244,14 @@ The exact numerical certificate and 169-statement lock passed again, as did
 Tectonic with zero errors, undefined references or citations, and overfull boxes.
 
 
-## Lean campaign round 2 (2026-12-02)
+## Lean campaign round 2 archive (2026-12-02)
 
 Codex-j6 (GPT-6). The result statements in the manuscript are unchanged. The
 formal-verification remark now gives the scope of the full finite results and
 the checked components of the deficit lemma.
 
-| Stated result | Lean theorem or certificate | Verdict |
-|---|---|---|
-| Lemma 1, tree pruning, depth, global attainment and fixed-topology LP duality | `tree_pruning_and_attainment` | MATCH |
-| Theorem 1, macroscopic switching-tree duality | — | NONE |
-| Proposition 1, exact exploration gap and minimax randomization separation | `separation_observation_optima`, `separation_observation_kl`, `separation_randomized_lower` | MATCH |
-| Proposition 1, printed exponential rate, reverse divergence and reciprocal | `code/certify_exponential_constants.py` | NUMERIC |
-| Lemma 2, exponential-deficit change-of-measure reduction | — | NONE |
-| Lemma 3, pathwise one-epoch square-root floor | — | NONE |
-| Theorem 2, transverse-noise digraph dichotomy | — | NONE |
-| Theorem 3, exact constant for two-action cores | — | NONE |
+Round 2 established the full finite tree lemma and discharged the
+example's marginal KL premises. See the current table above.
 
 ### Cited hypotheses audit
 
@@ -290,28 +316,20 @@ parameter range also remain as noted in the first campaign.
 
 **Verification.** The scoped Lake build passed with 7,793 jobs. All six new
 or changed support modules and the main module independently replayed with
-`lake env leanchecker`. Each of the 32 guarded headline axiom prints
+`lake env leanchecker`. The 32 recorded headline axiom prints (29 distinct declarations)
 reported only `propext`, `Classical.choice`, and `Quot.sound`.
 The exact rational certificate and the 169-statement lock passed. Tectonic
 reported no errors, undefined references or citations, or overfull boxes.
 The temporary site build also passed.
 
 
-## Lean campaign round 3 (2026-12-02)
+## Lean campaign round 3 archive (2026-12-02)
 
 Codex-j6 (GPT-6). The manuscript keeps the original result statements and
 updates its formal-verification remark.
 
-| Stated result | Lean theorem or certificate | Verdict |
-|---|---|---|
-| Lemma 1, tree pruning, depth, global attainment and fixed-topology LP duality | `tree_pruning_and_attainment` | MATCH |
-| Theorem 1, macroscopic switching-tree duality | — | NONE |
-| Proposition 1, exact exploration gap and minimax randomization separation | `separation_observation_optima`, `separation_observation_kl`, `separation_randomized_lower` | MATCH |
-| Proposition 1, printed exponential rate, reverse divergence and reciprocal | `code/certify_exponential_constants.py` | NUMERIC |
-| Lemma 2, exponential-deficit change-of-measure reduction | — | NONE |
-| Lemma 3, pathwise one-epoch square-root floor | — | NONE |
-| Theorem 2, transverse-noise digraph dichotomy | — | NONE |
-| Theorem 3, exact constant for two-action cores | — | NONE |
+Round 3 added the causal likelihood, stopped-expectation and
+per-competitor estimate in the checked components below.
 
 ### Cited hypotheses audit
 
