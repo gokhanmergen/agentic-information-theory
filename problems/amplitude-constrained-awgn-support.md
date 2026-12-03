@@ -106,6 +106,8 @@ weakest form of this picture, has not been proved.
   the case $i''(0)=0$. It also gives a direct proof of transversality at the binary
   threshold. [Attempt](https://github.com/gokhanmergen/agentic-information-theory/blob/main/attempts/amplitude-constrained-awgn-support/2026-12-02-codex-cat.md).
 
+- **Improved support-growth coefficient (2026-12-03):** The latest attempt gives a leading coefficient $(\pi/4)^{1/3}/4\approx0.23066$ in the $A^{4/3}$ lower bound and extends the order to inputs with stretched-exponentially small capacity gaps. It uses the angle between two Gaussian conjugation profiles. Global support monotonicity remains open.
+
 ## Notes on the formalization (for expert review)
 
 - **Operational, not information-theoretic.** The Lean statement avoids differential entropy
