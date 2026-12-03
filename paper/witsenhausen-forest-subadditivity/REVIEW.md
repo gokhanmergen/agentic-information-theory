@@ -4,9 +4,9 @@ editorial_status: major-update
 target_venue: "IEEE Trans. Inf. Theory (Regular Paper)"
 category: zero-error
 review_rounds: 3
-last_reviewed: 2026-12-01
+last_reviewed: 2026-12-02
 verdict_summary: "Standalone IEEE T-IT Regular Paper developing Berge-hyperforest and Euler-forest bounds for Witsenhausen's R_0 and Korner's complementary graph entropy, one-sided perfect-graph subadditivity, exact powers of C_5 OR C_5, and C_5^{v s} barriers; Pass 2 caught and fixed two inward-rounded Table I bounds."
-next_steps: "BLOCKING (2026-12-02): main.tex line 411 (proof of Corollary 2) justifies Hbar(F,P)+Hbar(Fbar,P) >= H(P) by the false claim that independent sets of F^(strong K) and Fbar^(strong K) meet in at most one vertex (counterexample: C5, the pair (0,0),(1,2) is independent in both strong squares). Repair via Hbar(F,P)+H(Fbar,P) >= H(P) (see attempts/graph-entropy-subadditivity/2026-12-02-claude-opus-5-5-lean-blueprint.md), then re-review. Optional: replace the computer search for alpha(F^2)<=5 by the Ramsey bound R(3,3)-1=5. LEAN GATE: Lean-verified (PaperProofs/WitsenhausenForestSubadditivity, 5 modules): Thm 1(a)(b)(c), Thm 3(a) (with the Ramsey bound), Cor 1 Hbar half (operational Korner entropy), Cor 2 instances (cluster/multipartite/colouring+clique-cover, uniform P), and a Lean counterexample to the line-411 claim. NOT Lean-verified: Lemma 1, Thm 2, general Cor 2, Cor 3, Thm 3(b)(c), Thms 4-6, Props 1-2, Lemma 2 - restrict stated theorems to the verified set or formalize. Then final literature sweep (Simonyi, Alon-Lubetzky) and human sign-off."
+next_steps: "Complete the paper-to-Lean gaps in the campaign table, verify the numerical enclosures, and obtain independent mathematical review and human sign-off."
 tags: [zero-error, witsenhausen-rate, graph-entropy, shannon-capacity, subadditivity]
 compile_status: clean
 human_signoff_required: true
@@ -16,7 +16,7 @@ human_signoff_required: true
 
 ## Editorial Verdict
 
-**Status: Ready for human author sign-off and IEEE T-IT Regular Paper submission (`t-it-ready`).**
+**Status: Major update.** The earlier editorial pass does not discharge the proof-coverage gaps in the campaign table.
 
 The manuscript has completed two review rounds (Round 1 mathematical audit + Round 2 / Pass 1 IEEE T-IT editorial revision) and compiles cleanly with zero errors, zero undefined references/citations, zero hyperref warnings, zero BibTeX warnings, and zero overfull hboxes.
 
@@ -73,3 +73,71 @@ coordinator re-checked it by hand.
 - **Status.** Changed `t-it-ready` → `major-update` until line 411 is repaired and re-reviewed.
   `main.tex` was **not** edited, because manuscript changes are gated on Lean backing.
 
+
+## Lean campaign (2026-12-02)
+
+The manuscript still has its original stated results. The false justification in the
+proof of Corollary 2, recorded above and refuted by
+corollary2_proof_claim_counterexample, is replaced by the mixed inequality
+$H(P)\le \bar H(F,P)+H(\overline F,P)$. Combining it with entropy splitting and
+$\bar H(F,P)\le H(F,P)$ proves equality for every perfect graph and every source law.
+The strong-square upper bound in Theorem 3(a) now uses the checked Ramsey argument.
+
+| Stated result | Lean theorem or published result | Verdict |
+|---|---|---|
+| Lemma 1, strong-power regularization of graph entropy | — | NONE |
+| Proposition 1, theta, minrank, and strict gap implication | — | NONE |
+| Proposition 2, blowup invariance and OR-product reductions | — | NONE |
+| Theorem 1(a), (b), (c), universal independence and Euler count | theorem1a, theorem1b, theorem1c | MATCH |
+| Lemma 2, bipartite forest realization | — | NONE |
+| Theorem 2(a), (b), (c), Euler–forest bounds | — | NONE |
+| Corollary 1, one-sided $R_0$ bound and tight-graph consequences | — | NONE |
+| Corollary 1, one-sided $\bar H$ bound | corollary1_singleLetter, using KornerCoding | MATCH |
+| Corollary 1, one-sided capacity product bound | — | NONE |
+| Corollary 2, entropy-tight or perfect graph on either side, arbitrary $P$ | corollary2, using KornerCoding, KoulgiLowerBound, CKLMSSplitting | MATCH |
+| Corollary 3, strong-square bounds and consequences | — | NONE |
+| Theorem 3(a), three independence-number bounds | theorem3a_alpha, theorem3a_alpha_sq, theorem3a_alpha_cube_ge | MATCH |
+| Theorem 3(b), theta and rate for the cubic graph | — | NONE |
+| Theorem 3(c), strict caterpillar comparison | — | NONE |
+| Lemma 3, fractional clique-slice | Rosenfeld (1967), Hales (1973), as credited in the manuscript | CITED |
+| Theorem 4, exact powers and Shannon and chromatic capacities | — | NONE |
+| Theorem 5, finite-block ratios and asymptotic and Paley examples | — | NONE |
+| Theorem 6(a), (b), (c), coordinate-factorized ceiling and square bound | — | NONE |
+| Non-attainment and blowup-projection remarks | — | NONE |
+
+All Lean names in the table are in InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.
+The support module Perfect uses the frozen single-letter entropy, whose feasible laws are
+joint distributions of a vertex and a finite independent set containing it almost surely
+and whose objective is their mutual information in bits. The operational entropy uses
+OR powers and the same high-probability subset convention as the strong-power
+complementary entropy. The strict versus non-strict mass cutoffs in the coding
+definitions give the same outer limit by comparison at two different error tolerances.
+The perfect-graph predicate quantifies over all induced vertex subsets and compares
+chromatic number to maximum clique size.
+
+Published source checks:
+
+- Koulgi, Tuncel, Regunathan and Rose, published IEEE T-IT 49(1), 2003, pp. 103–105,
+  Definition 2, Definition 5, and Lemma 3, equation (20). The bars in (20) were
+  checked on the journal page image. The graph argument of the single-letter
+  entropy on the right is the complement. [Journal PDF](https://web.ece.ucsb.edu/publications/rose/pubs/pub40-T-IT1-03.pdf)
+- Csiszár, Körner, Lovász, Marton and Simonyi, published *Combinatorica* 10(1), 1990,
+  pp. 29–30 and 34, equation (3), Theorem 2, and Lemma 8. Page 29 describes
+  Körner's OR-power coding characterization used in the Lean hypothesis, as does
+  the paragraph following (18) in the published Koulgi et al. paper. [Journal PDF](https://www.renyi.hu/~simonyi/csklms.pdf)
+
+Remaining proof order:
+
+1. Establish the finite weighted independent-set cover LP and its homomorphism invariance.
+   Then prove the vertex-transitive quotient formula, and import or prove the
+   Lovász cover estimate. This supplies the unweighted rate and OR-product reductions.
+2. Prove the bipartite degree-sequence realization by leaf induction. Use it to schedule
+   rational block frequencies, then pass to real frequencies. The entropy bound additionally
+   needs the vertex-packing representation and typical-set covering or an equivalent
+   chromatic-entropy argument. This is the longest dependency chain.
+3. Prove the clique-slice inequality, the staggered pentagon all-powers construction, and
+   the two-graph ceiling. Use them with the vertex-transitive rate identity for the
+   finite-block violation. Check the Paley constants separately.
+4. Certify the cubic-period polynomial and isolate its smallest root. Use the published
+   spectral theta identity for the cubic graph. Verify the table with outward rounding.
+   The general Schrijver equality needs the pentagon PSD certificate and its tensor powers.
