@@ -661,12 +661,14 @@ $(8,6,5)$ & $(4096,1296,625,1296)$ & $51{,}445$ & $+9.133001\times 10^{-4}$ & $+
 
 \begin{remark}[Formal verification]\label{rem:lean}
 The supplementary Lean~4 proofs~\cite{deMouraUllrich2021,Mathlib2020}
-verify detailed balance, the fixed-input contraction coefficients and the
-explicit ribbon violation of Theorem~\ref{thm:counterexample}, the parity
-decomposition and envelope, and the resulting global Bernstein bound.
-The supplementary rational certificate verifies the displayed lower bounds in
-Table~\ref{tab:witnesses}. The embedding, channel-level chi-square bound and
-general perturbation results have yet to be formally verified.
+verify the circulant spectrum, reversible generator, contraction bounds
+and explicit ribbon violation of Theorem~\ref{thm:counterexample}. They also
+verify the parity decomposition, envelope, and Bernstein bound. For
+Theorem~\ref{thm:fourth-order}, they check the quadratic maximization,
+kurtosis comparison, self-dual identity, and root factorization. The
+third- and fourth-order analytic expansions and their general channel
+consequences are not formally verified. The supplementary rational
+certificate checks the lower bounds in Table~\ref{tab:witnesses}.
 \end{remark}
 
 \section{Geometric Profile of the Interior Hypercontractivity Bulge}\label{sec:geometry}
