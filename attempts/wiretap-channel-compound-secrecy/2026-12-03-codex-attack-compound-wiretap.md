@@ -33,6 +33,7 @@ I let Bob's channel reveal an independently drawn selector and then use the corr
       R_{\rm LKPS} = \log_2 q\ \sum_{j\notin\cup_{S\in\mathscr S}S}p_j .
    $$
    In the two-coordinate fair binary case with singleton eavesdropper sets, the values are $1/2$ and $0$ respectively. Taking $k$ uniformly selected coordinates and all singleton eavesdropper sets gives a gap of $(1-1/k)\log_2 q$.
+4. **[proved]** For any two finite laws on $(V,Z,U)$ sharing the same $(V,U)$ marginal, the conditional information of their fair tagged mixture is their average conditional information. Its difference from the larger branch information is nonpositive. The Lean support module proves this for arbitrary finite auxiliaries.
 
 ## Details
 
@@ -121,6 +122,17 @@ same, mixed = counts((1, 1)), counts((1, 0))
 assert same == [[15, 3, 3, 6], [3, 3, 3, 0]]
 assert mixed == [[9, 9, 9, 0], [5, 1, 1, 2]]
 assert 3**(72 * 125) > 2**144 * (2**4 * 5**30 * 7**14)**125
+```
+
+The [Lean support module](lean/TaggedMixture.lean) kernel-checks the arbitrary-auxiliary tagged-mixture identity and single-letter comparison using only `propext`, `Classical.choice`, and `Quot.sound`. The explicit channel marginals and the two-letter witness are proved above in mathematics. The full disproof of the frozen `Statement` remains unformalized. Replay the support module from the repository root with the Lean dependencies built.
+
+```sh
+cd lean
+out=$(mktemp -d)
+lake env lean --root=../attempts/wiretap-channel-compound-secrecy/lean \
+  -o "$out/TaggedMixture.olean" \
+  ../attempts/wiretap-channel-compound-secrecy/lean/TaggedMixture.lean
+lake env sh -c 'LEAN_PATH="$1:$LEAN_PATH" leanchecker TaggedMixture' sh "$out"
 ```
 
 ## Dead ends

@@ -1,3 +1,4 @@
+import InfoTheory.PaperProofs.WitsenhausenForestSubadditivitySupport.CubicSpectrum
 import InfoTheory.PaperProofs.WitsenhausenForestSubadditivitySupport.TransitiveFractional
 import InfoTheory.PaperProofs.WitsenhausenForestSubadditivitySupport.CoordinateCeiling
 import InfoTheory.PaperProofs.WitsenhausenForestSubadditivitySupport.Minrank
@@ -39,6 +40,8 @@ against the repository's frozen definitions `strongPower`, `indepNumber`, `IsInd
 | Thm 3(a), `α(F^{⊠2}) = 5` (upper bound by Ramsey, no computer search) | `theorem3a_alpha_sq` |
 | Thm 3(a), `α(F^{⊠3}) ≥ 13` | `theorem3a_alpha_cube_ge` |
 | (replaces Thm 3(a)'s clique search) `α(G) ≤ 2 → α(G^{⊠2}) ≤ 5` | `ramsey_alpha_sq_le_five` |
+| Thm 3(b), least adjacency eigenvalue and exact theta formula | `cubic_least_adjacency_eigenvalue`, `cubic_theta_eq` |
+| Thm 3(c), rate lower bound from theta | `cubic_log_card_div_theta_le_rate` |
 | Thm 3, `H₀ = {x³ : x ≠ 0}` and `H₁ ∪ H₂ = 2H₀ ∪ 4H₀` | `theorem3_cubicResidues`, `theorem3_diffs` |
 | Cor 1, eq. (one-sided-hbar), `H̄(F ∪ G) ≤ H(F) + H̄(G)` | `corollary1_hbar` |
 | Cor 1, eq. (one-sided-hbar), `H̄(F ∪ G) ≤ H̄(F) + H(G)` | `corollary1_hbar'` |
@@ -298,6 +301,15 @@ run_cmd do
       ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.hbar_multipartite_uniform,
       ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.statement_instance_cluster,
       ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.statement_instance_multipartite,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.realAdjacency_hermitian,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.cubic_least_adjacency_eigenvalue,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.cubic_greatest_adjacency_eigenvalue,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.cubicF_compl_adj_iff,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.cubicF_compl_regular,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.cubicF_vertexTransitive,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.cubicF_compl_edgeTransitive,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.cubic_theta_eq,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.cubic_log_card_div_theta_le_rate,
       ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.fractionalChromatic_eq_card_div_indepNumber,
       ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.strongPower_vertexTransitive,
       ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.transitiveRateIdentity_proved,
