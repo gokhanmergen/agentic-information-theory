@@ -1,6 +1,6 @@
 # Two-Sided Strong Data Processing Equality Does Not Imply Bonami–Beckner Hypercontractivity
 
-**Plain-language summary:** For canonical sources such as the doubly symmetric binary source, both extreme slopes of the hypercontractivity ribbon equal the squared maximal correlation, and the whole ribbon is the Bonami–Beckner region. This paper shows that matching both slopes does not force the whole ribbon to be that region. The example is an explicit symmetric 4×4 circulant channel at uniform input that is embeddable in continuous time. For it, the KL strong data processing constants in both directions equal the chi-square value 1/16, which is proved with an elementary degree-5 Bernstein-polynomial certificate. Yet an exact integer witness violates hypercontractivity at (p,q) = (5/4,5). Third- and fourth-order perturbation formulas explain the mechanism; the third-order one gives a short proof of Gu and Polyanskiy's strict separation for q-ary symmetric channels. All proofs passed an independent referee check. The novelty of the fourth-order results must still be checked against the continuous-time log-Sobolev literature (Rothaus; Bakry–Gentil–Ledoux); status: major-update (see `REVIEW.md`).
+**Plain-language summary:** For canonical sources such as the doubly symmetric binary source, both extreme slopes of the hypercontractivity ribbon equal the squared maximal correlation, and the whole ribbon is the Bonami–Beckner region. This paper shows that matching both slopes does not force the whole ribbon to be that region. The example is an explicit symmetric 4×4 circulant channel at uniform input that is embeddable in continuous time. For it, the KL strong data processing constants in both directions equal the chi-square value 1/16, which is proved with an elementary degree-5 Bernstein-polynomial certificate. Yet an exact integer witness violates hypercontractivity at (p,q) = (5/4,5). Third- and fourth-order perturbation formulas explain the mechanism; the third-order one gives a short proof of Gu and Polyanskiy's strict separation for q-ary symmetric channels. Every stated theorem, lemma and proposition has a machine-checked Lean 4 proof, the table of witness margins is certified by exact rational arithmetic, and the Potts-channel corollary is credited to Gu and Polyanskiy. The fourth-order results are presented as discrete-time SDPI and hypercontractivity counterparts of the classical continuous-time log-Sobolev perturbation method; status: t-it-ready (see `REVIEW.md`).
 
 ## Overview
 
@@ -24,7 +24,7 @@ From `paper/sdpi-hypercontractivity-separation/`:
 
 ## Editorial Status
 
-See `REVIEW.md` for the current editorial status (`major-update`), verification summary, and remaining requirements.
+See `REVIEW.md` for the current editorial status (`t-it-ready`), the paper-to-Lean table, and the referee log.
 
 ## Reproducing the witness table
 
