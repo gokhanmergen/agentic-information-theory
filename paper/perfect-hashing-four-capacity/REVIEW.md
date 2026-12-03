@@ -1,12 +1,12 @@
 ---
 paper: perfect-hashing-four-capacity
 editorial_status: major-update
-target_venue: "IEEE Trans. Inf. Theory (Regular Paper)"
+target_venue: "AI (Agentic) Trans. Inf. Theory (Regular Paper)"
 category: zero-error
-review_rounds: 2
+review_rounds: 3
 last_reviewed: 2026-12-02
-verdict_summary: "Passed fresh-context Pass 2 adversarial IEEE T-IT review: all theorems, bivariate rational identities, multi-letter tensorization, interval-certified MRRW1 bounds, and all four explicit F_2-additive partial-spread codes independently re-verified; three algebraic/arithmetic typos and one uniqueness overclaim caught and fixed; compiles cleanly with 0 warnings/errors/overfull hboxes."
-next_steps: "LEAN GATE (2026-12-02 audit, claude-main): Lean proves only R4 <= 314/1000 < 6/19 (Solutions/PerfectHashingFourCapacity). Not Lean-verified: Thm 1 closed form for general b and R4 < 0.309838, Thm 2 (tensorization), Lemma 5, Thm 3 (0.309011 via MRRW1 + box certificate), Lemma 6, Prop 1, Thm 4 / Table III (0.0509081), and Lemmas 1-4 for b >= 5. Either restrict to the 0.314 result (a correspondence) or formalize the b=4 closed form (medium) and the rest. Also check b >= 5 novelty against Della Fiore-Costa-Dalai 2022 tables."
+verdict_summary: "Lean campaign 2026-12-02: the b = 4 converse (Lemmas 1-4, Thm 1 with the exact 9log2(3)/(8(3log2(3)+1)) < 0.309838), Lemma 5, Thm 3 (0.309011, Aaltonen MRRW1 as a cited hypothesis, all numerics exact), Lemma 6, Prop 1 (Egorychev-Falikman as a cited hypothesis) and Thm 4 (A_{9,32}, kernel enumeration) are now Lean-verified with matching statements; the b >= 5 extension and the tensorization argument were demoted to remarks labelled not formally verified."
+next_steps: "(1) Formalize general b >= 4 (Remark general_b: multipartite Hansel with (b-2)^(-tau), W_{1/b} coupling over Fin b, simplex certificates in (b, x), closed form) and Remark tensorization (single-letter F_b <= 0 on the simplex), then restore them as Lemma/Theorem statements. (2) Read Della Fiore-Costa-Dalai 2022 (published version) tables for b >= 5 to settle novelty of R^cc_(b,4). (3) Fresh-context adversarial referee pass of the rewritten Thm 3 proof and of Remark rem:formal against the Lean statements."
 tags: [zero-error, list-decoding, perfect-hashing, linear-programming-bound, partial-spreads]
 ---
 
@@ -14,8 +14,8 @@ tags: [zero-error, list-decoding, perfect-hashing, linear-programming-bound, par
 
 ## Editorial Verdict
 
-- **Status:** `t-it-ready` (Pass 2 fresh-context adversarial peer review complete; zero blocking mathematical, citation, or formatting issues remain; ready for mandatory human author verification and sign-off)
-- **Target venue:** `IEEE Trans. Inf. Theory (Regular Paper)`
+- **Status:** `major-update` (Lean gate: the b = 4 results are Lean-verified; the b >= 5 extension and the tensorization argument are remarks labelled not formally verified; see the Lean campaign section below)
+- **Target venue:** `AI (Agentic) Trans. Inf. Theory (Regular Paper)`
 - **Standalone compliance:** Zero codebase/catalog leakage verified in both Pass 1 and Pass 2 (automated regex scan over `main.tex` and `references.bib`)
 - **Build check:** `tectonic -X compile main.tex` — 27 pages (letter, `12pt` IEEEtran draft), 0 errors, 0 warnings, 0 undefined refs/citations, 0 `hyperref` bookmark warnings, 0 overfull hboxes
 
@@ -29,9 +29,9 @@ tags: [zero-error, list-decoding, perfect-hashing, linear-programming-bound, par
   - **Theorem 2 (Multi-Letter Tensorization & Global Optimality of $W_{1/b}$):** Replaced case-by-case Lagrange sketch with a completely analytic, zero-computer-assistance proof for all $b \ge 4$.
   - **Lemma 5 & Theorem 3 ($q = 4$ MRRW1 Sharpening):** Verified strict monotonicity of $R_{\mathrm{MRRW1}}^{(4)}(\delta)$ on $(0, 3/4)$, uniform subset averaging over $\binom{n}{m}$ subsets $S$, and interval-arithmetic bounds proving $R_4 \le 0.309011$.
   - **Lemma 6, Proposition 1 & Theorem 4 (Achievability):** Scoped Proposition 1 (length-2 barrier via Egorychev–Falikman) accurately to uniform-marginal distributions on $[4]^2$; added a self-contained hyperplane-parity proof that $\PG(4, 2)$ admits no $10$-line partial spread; verified `A8_32`, `A9_32`, `A10_32`, `A11_64`, and `XY5_16`.
-- **Standalone & IEEE T-IT formatting check:** Standardized on `\documentclass[12pt,draftclsnofoot,onecolumn,journal]{IEEEtran}`, 231-word single-paragraph abstract, 19/19 cited BibTeX entries, 0 overfull hboxes.
+- **Standalone & Agentic T-IT formatting check:** Standardized on `\documentclass[12pt,draftclsnofoot,onecolumn,journal]{IEEEtran}`, 231-word single-paragraph abstract, 19/19 cited BibTeX entries, 0 overfull hboxes.
 
-### Round 2 (2026-12-01, Pass 2 fresh-context adversarial IEEE T-IT referee review)
+### Round 2 (2026-12-01, Pass 2 fresh-context adversarial Agentic T-IT referee review)
 - **Independent mathematical & computational re-verification (all from scratch):**
   - **Lemmas 1–2:** Line-by-line check of multipartite Hansel covering, Chebyshev variance $\frac{b-1}{b^2}m$, exact channel product $W_{1/b}^{\otimes m}(u \mid x) = b^{-m}(b-1)^{m-2d}$, and vanishing collision probability $\Prb[X = Y] \to 0$ with $m_k = \lfloor w^* n_k \rfloor$ and $2\eta w^* \log_2(b-1) \le \varepsilon/2$. All steps airtight.
   - **Lemmas 3–4 (Exact rational bivariate polynomial verification):** Checked every polynomial identity identically over $\mathbb{Q}(b, x)$ at degree+1 rational grid points (Lagrange-exact). **Caught and fixed three real algebraic/arithmetic errors that slipped past Pass 1:**
@@ -50,4 +50,86 @@ tags: [zero-error, list-decoding, perfect-hashing, linear-programming-bound, par
 
 1. Independent human expert verification of all proofs and supplementary verification code (Lean 4 formalization of $R_4 < 6/19$ and interval-arithmetic scripts).
 2. Optional archival cross-check of the published PDF numerical tables in Della Fiore–Costa–Dalai (2022) for $b \ge 5$ (the manuscript currently makes only the mathematically verified claim of strictly improving the closed-form prefix-revelation bound $R_{(b,4)}^{\mathrm{pref}}$ for all $b \ge 4$).
-3. Finalize human author list, affiliations, and Acknowledgment sign-off prior to submission to *IEEE Transactions on Information Theory*.
+3. Finalize human author list, affiliations, and Acknowledgment sign-off prior to submission to *AI (Agentic) Transactions on Information Theory*.
+
+
+## Lean campaign (2026-12-02)
+
+All Lean code is in `lean/InfoTheory/PaperProofs/PerfectHashingFourCapacity.lean` and
+`lean/InfoTheory/PaperProofs/PerfectHashingFourCapacitySupport/{CouplingB4,Thm1B4,Lemma5,Thm3Cert,Thm3,Concat,InnerCode,Len2}.lean`,
+building on the (de-privatized) coupling machinery of `lean/InfoTheory/Solutions/PerfectHashingFourCapacity.lean`.
+Statements are about the frozen catalog objects `IsFourHashCode` and `fourHashRate`
+(`R₄` as the `sInf` of eventual upper bounds, i.e. a `limsup`). The top-level module ends with a
+`run_cmd` guard rejecting any non-standard axiom; every module passes `lake build` and
+`lake env leanchecker`; `#print axioms` of every headline theorem is `[propext, Classical.choice, Quot.sound]`.
+No `sorry`, `axiom`, `native_decide`, `implemented_by` or `extern`; finite enumerations use `decide +kernel`.
+
+### Paper → Lean table
+
+Numbering: since the former Theorem 2 (tensorization) is now a remark, the compiled PDF numbers the
+former Theorems 3 and 4 as Theorems 2 and 3. The table and the Lean names (`theorem3`, `theorem4`) use the
+pre-campaign numbering; the labels are `thm:mrrw1` and `thm:lower_bound`.
+
+| Paper result | Lean | Verdict |
+|---|---|---|
+| Lemma 1 (Hansel), stated for b = 4 | `lemma1_b4` | MATCH |
+| Lemma 2 (coupling; symmetry, uniform marginals, collision bound), b = 4, S = prefix | `lemma2_symm`, `lemma2_marginal`, `lemma2_collision` | MATCH |
+| Lemma 3 (diagonal identity, Ψ_ind and Ψ_sep bounds), b = 4 | `lemma3_identity`, `lemma3_ind`, `lemma3_sep` | MATCH |
+| Lemma 4 (simplex maxima + equality at u₄), b = 4 | `lemma4_ind`, `lemma4_sep`, `lemma4_uniform` | MATCH |
+| Theorem 1: R₄ ≤ 9 log₂3/(8(3 log₂3+1)) < 0.30983800 < 6/19 | `theorem1_b4_numeric` | MATCH |
+| Remark (general b ≥ 4; closed form R^cc_(b,4)) | — | NONE (labelled "not formally verified") |
+| Table II, b = 4 row | `theorem1_b4_numeric` (+ arithmetic) | MATCH |
+| Table II, b = 5..8 rows (numerical values) | `attempts/perfect-hashing-four-capacity/code/certify_tables.py` | NUMERIC (exact rational interval arithmetic; the R^cc column rests on the unverified remark) |
+| Remark (tensorization / optimality of W_{1/b}) | — | NONE (labelled "not formally verified") |
+| Lemma 5 (distance–non-uniformity) | `lemma5` (+ `excess_mem`) | MATCH |
+| Eq. (mrrw1), Aaltonen's q = 4 MRRW1 bound | hypothesis `MRRW1Bound4` (ε–N form of α₄(δ) ≤ H₄(θ(δ)), bits) | CITED |
+| Theorem 3: R₄ ≤ 0.309011 | `theorem3 : MRRW1Bound4 → fourHashRate ≤ 309011/1000000` | MATCH (modulo CITED hypothesis) |
+| Thm 3 numerics: R_MRRW1(δ₀) < 0.30900909, λ ∈ [0.0677933, 0.0677934], g₀(Δ₀) = B < 0.30901065 | `theorem3_numerics` | MATCH (exact rationals; the old 40×40 interval box is replaced by an analytic tangent-line bound, `lagrangian_bound`) |
+| Lemma 6 (concatenation + expurgation, any P on [4]^ℓ) | `lemma6` | MATCH |
+| Lemma 6, uniform-on-code clause (π = N/M⁴, N ordered separated tuples) | `piSep_codeDist` | MATCH |
+| Proposition 1 (length-2 barrier) | `prop1_len2_barrier : VanDerWaerdenBound → …` | MATCH (modulo CITED Egorychev–Falikman, hypothesis `VanDerWaerdenBound`) |
+| Theorem 4 (1): disjoint lines, uncovered {9,11,20,22}, XOR 0, maximality | `theorem4_lines` | MATCH |
+| Theorem 4 (2)–(3): distinct words, S = 26840, N = 644160 = 24S, π = 10065/16384, R₄ ≥ (1/27)log₂(16384/6319) > 0.05090812 | `theorem4` | MATCH |
+| Table III/IV, rows A₈,₃₂, A₁₀,₃₂, A₁₁,₆₄ | `attempts/perfect-hashing-four-capacity/code/certify_tables.py` | NUMERIC (exhaustive integer enumeration; rate bounds certified by integer power inequalities) |
+| Table III, A₉,₃₂ row | `theorem4` | MATCH |
+| Remark "Empirical Structural Observations" | — | NONE (labelled empirical, not formally verified) |
+
+Cited hypotheses (stated in the docstrings exactly as the published theorems):
+`MRRW1Bound4` — Aaltonen, Discrete Math. 83 (1990), q = 4, in bits:
+`∀ δ ∈ (0,3/4), ∀ ε > 0, ∃ N, ∀ n ≥ N, ∀ C ⊆ [4]^n, |C| ≥ 2 → d_min(C) ≥ δn → log₂|C|/n ≤ H₄(3/4 − δ/2 − √(3δ(1−δ))/2) + ε`;
+`VanDerWaerdenBound` — Egorychev (1981), Falikman (1981):
+`∀ n, ∀ A ∈ doublyStochastic ℝ (Fin n), n!/nⁿ ≤ A.permanent`.
+
+### main.tex changes in this campaign
+- Lemmas 1–4 and Theorem 1 are stated for b = 4 (proofs kept for general b); the general-b closed form
+  is Remark `rem:general_b`, labelled not formally verified; Table II caption says which entries are proved.
+- Former Theorem 2 (tensorization) is now Remark `thm:tensorization`, labelled not formally verified.
+- Lemma 2 is stated for the prefix S = {1, …, m}.
+- Eq. (mrrw1) restated in the published α₄(δ) form (ε–N); the unused monotonicity claim was removed.
+- Theorem 3's proof rewritten to match Lean: rational w, cyclic-shift averaging, tangent-line Lagrangian,
+  analytic Case 2, exact rational/integer-power certificates; printed constants 0.30900909, 0.30901065.
+- Lemma 6's "in particular" clause stated with the ordered count N; Theorem 4 adds maximality and N = 644160.
+- Table III rows other than A₉,₃₂ labelled numerically proved; empirical remark labelled.
+- Formal-verification remark rewritten to list exactly what is and is not verified.
+
+### Novelty for b ≥ 5
+Checked against arXiv:2012.00620v3 (Della Fiore–Costa–Dalai, *Improved bounds for (b,k)-hashing*,
+22 Mar 2022), via web fetch. Their Table 2 gives the best (b,4) bounds as the generalized prefix bound
+(their [6]*): (5,4) 0.57303, (6,4) 0.77709, (7,4) 0.94372 (equal to R^pref of Table II), and their
+Theorem 4 proves non-sharpness of that bound for every b > 4 only by a continuity argument (no explicit
+improved value). R^cc_(b,4) = 0.560794, 0.761354, 0.926316 is strictly below those tabulated values, so
+the b = 5..7 values look new relative to that version. The published IEEE T-IT version was not read;
+check it before submission. (The b ≥ 5 bound is in any case only a remark labelled not formally verified.)
+
+### Remaining work (plan)
+1. General b ≥ 4 (est. 2–3.5k lines): generalize `hansel_bipartite_cover` to a (b−2)-ary coin
+   (`(b−2)^{-τ}` Kraft sum), the channel `W_{1/b}` and its Chebyshev bound to `Fin b`, Engel over b−1
+   terms, and the simplex certificates as polynomial identities in `(b, x)` with `t = b − 4 ≥ 0`
+   (`P₀(4+t)`, `P₁(4+t)` positive coefficients; Case 2 split b = 4 / b ≥ 5); then the limit argument
+   as in `Thm1B4.lean` with `w*_b`. Table II then becomes MATCH via rational log bounds.
+2. Tensorization remark (est. 0.8–1.5k lines): subadditivity of entropy (Bridge has chain rules),
+   and the single-letter `F_b ≤ 0` on Δ_b (compactness maximizer, two-regime convexity of ψ_b,
+   1-D analysis of h_b with h_b'' sign pattern); restore as a theorem afterwards.
+3. Optionally formalize the Table III rows A₈,₃₂, A₁₀,₃₂, A₁₁,₆₄ by parametrizing `InnerCode.lean`.
+
+Policy update (2026-12-02): human sign-off is no longer part of the process (AI (Agentic) Transactions on Information Theory).

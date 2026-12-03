@@ -1,6 +1,8 @@
 import InfoTheory.PaperProofs.CantorMmseMidpointSupport.Genie
 import InfoTheory.PaperProofs.CantorMmseMidpointSupport.Numerics
 import InfoTheory.PaperProofs.CantorMmseMidpointSupport.Faithfulness
+import InfoTheory.PaperProofs.CantorMmseMidpointSupport.Profile
+import InfoTheory.PaperProofs.CantorMmseMidpointSupport.SingleCrossing
 import InfoTheory.PaperProofs.CantorMmseMidpointSupport.RademacherSharp
 import InfoTheory.PaperProofs.CantorMmseMidpointSupport.RiemannNumerics
 
@@ -28,28 +30,27 @@ law):
 | paper | Lean |
 |---|---|
 | (sanity, non-vacuity) `D̲(C_M) ≤ D̄(C_M) ≤ 1`; `mmse ≤ E[(X - E[X|Y])²]` | `cantor_dims_le_one`, `mmse_le_condMeanMse` |
-| Lemma 3 / Thm 1 Part 1, eq. `(rad-lb)`, inequality half (`s ≥ 0`) | `lemma3_rad_lb` |
+| Lemma 1 / Thm 1 Part 1, eq. `(rad-lb)` (`s ≥ 0`) | `rademacher_identity_and_bound` |
 | eq. `(cstar-lb)` / `(cstar-explicit)`: `c_* ≥ √2 e^{-1/√2}/√(1+√2)` | `cstar_lb_sqrt_two` |
 | `c_* > 48/107` (rational evaluation point `s = 7/5`, used for `M ≥ 22`) | `cstar_gt` |
 | Thm 1 Part 2, `D̄(C_M) ≥ c_*` (for every `M ≥ 2`) | `theorem1_part2_upper_ge_cstar` |
-| Thm 1 Part 3, `d_R(C_M) < D̄(C_M)` for `M ≥ 5` (upper half of the strict oscillation) | `theorem1_part3_dR_lt_upper` |
+| Thm 1 Part 3, `D̲(C_M) < d_R(C_M) < D̄(C_M)` for `M ≥ 5` | `theorem1_part3_strict_oscillation` (published profile and regularity hypotheses) |
+| Lemma 2, eq. `(sc-interval)` | `single_crossing_interval_bound` (positive/subunit scaled MMSE and published single crossing) |
 | Thm 1 Part 3, eq. `(mid-fail-M)` for every `M ≥ 22` | `theorem1_part3_midpoint_fails` |
 | `mmse(R, s) ≥ e^{-s/2} E[sech(√s Z)]` (inequality half of the identity in `(rad-lb)`) | `mmse_rademacher_ge_lintegral_sech` |
 | Riemann lower bound `c_* > 42/89 > 2 ln 2 / ln 19` (`s = 3/2`, `h = 1/40`, `[0, 3]`) | `cstar_gt_riemann` |
 | Thm 1 Part 3, eq. `(mid-fail-M)` extended to every `M ≥ 19` | `theorem1_part3_midpoint_fails_19` |
 | the same Theorem 1 statements with the paper's conditional-mean MMSE `E[(X - E[X|Y])²]` on any probability space carrying independent `X ~ C_M`, `Z ~ 𝒩(0,1)` | `theorem1_part2_condMean`, `theorem1_part3_dR_lt_upper_condMean`, `theorem1_part3_midpoint_fails_condMean`, `theorem1_part3_midpoint_fails_19_condMean` |
 
-Here `d_R(C_M)` is written out as its classical value `ln 2 / ln M` (Rényi 1959; Wu–Verdú 2010);
-the identification `d_R(C_M) = ln 2 / ln M` is not formalized. Not formalized: the uniform
-convergence to `Φ_M` and its log-average (Proposition 1, Theorem 1 preamble), the asymptotics
-`(asymptotics)` and the limit `(mid-limit)`, the lower half `D̲(C_M) < d_R(C_M)` of the strict
-oscillation (it needs the log-average identity), the identity (`=`) half of `(rad-lb)`, the
-paper's specific `N = 1000`, `[0, 8]` Riemann value `0.4772483159` (a coarser certified sum on
-`[0, 3]` with `N = 120` suffices), and Theorem 2 (interval certificates at `M = 3, 4`); see
-`attempts/mmse-dimension-single-crossing/2026-12-02-claude-opus-5-5-paper-lean-coverage.md`.
+Here `d_R(C_M)` is written out as its classical value `ln 2 / ln M` (Wu–Verdú 2011,
+Theorem 4 and eq. (127)). Their Theorem 16 and Appendix F supply the published log-coordinate
+profile used as a hypothesis in the strict lower oscillation proof. The explicit cluster and
+fine-tail bounds and their asymptotic consequences are open formalization targets. The paper's
+1,000-cell Riemann bound and finite inequalities for C3 and C4 have a separate certified
+interval evaluation.
 -/
 
-open MeasureTheory ProbabilityTheory Real
+open MeasureTheory ProbabilityTheory Real Set
 open scoped ENNReal NNReal
 
 namespace InfoTheory.PaperProofs.CantorMmseMidpoint
@@ -62,6 +63,13 @@ noncomputable def cStar : ℝ≥0∞ := ⨆ (s : ℝ) (_ : 0 < s), ENNReal.ofRea
 theorem lemma3_rad_lb (s : ℝ) (hs : 0 ≤ s) :
     ENNReal.ofReal (rexp (-s / 2) / √(1 + s)) ≤ mmse rademacher s :=
   mmse_rademacher_ge s hs
+
+/-- **Lemma 1 / Theorem 1(1), eq. (rad-lb)**, in the paper's Gaussian expectation form. -/
+theorem rademacher_identity_and_bound (s : ℝ) (hs : 0 ≤ s) :
+    mmse rademacher s =
+      ENNReal.ofReal (rexp (-s / 2) * ∫ z, (Real.cosh (√s * z))⁻¹ ∂(gaussianReal 0 1)) ∧
+    ENNReal.ofReal (rexp (-s / 2) / √(1 + s)) ≤ mmse rademacher s :=
+  ⟨mmse_rademacher_eq_gaussian_sech s hs, lemma3_rad_lb s hs⟩
 
 /-- `s e^{-s/2}/√(1+s) ≤ c_*` for every `s > 0`. -/
 lemma closedForm_le_cStar {s : ℝ} (hs : 0 < s) :
@@ -101,6 +109,18 @@ theorem theorem1_part3_dR_lt_upper {M : ℕ} (hM : 5 ≤ M) :
   refine lt_trans ?_ ((cstar_gt).trans_le (theorem1_part2_upper_ge_cstar (M := M) (by omega)))
   refine (ENNReal.ofReal_lt_ofReal_iff (by norm_num)).mpr ?_
   linarith [log_two_div_log_lt_of_5_le hM]
+
+/-- **Theorem 1(3), strict oscillation**. Wu–Verdú (2011), Theorem 16 and
+Appendix F, Lemma 9 supply the Gaussian profile. Guo–Wu–Shamai–Verdú (2011),
+Proposition 7 supplies positive-SNR continuity. -/
+theorem theorem1_part3_strict_oscillation {M : ℕ} (hM : 5 ≤ M) {ψ : ℝ → ℝ}
+    (hprofile : WuVerduGaussianProfile M (fun γ => (mmse (cantorLaw M) γ).toReal)
+      (lowerMmseDim (cantorLaw M)) (upperMmseDim (cantorLaw M)) ψ)
+    (hcontinuous : ContinuousOn (fun γ => (mmse (cantorLaw M) γ).toReal) (Ioi 0)) :
+    lowerMmseDim (cantorLaw M) < ENNReal.ofReal (Real.log 2 / Real.log M) ∧
+      ENNReal.ofReal (Real.log 2 / Real.log M) < upperMmseDim (cantorLaw M) :=
+  ⟨cantor_lower_lt_dimension_of_profile (by omega) hprofile hcontinuous
+    (theorem1_part3_dR_lt_upper hM), theorem1_part3_dR_lt_upper hM⟩
 
 /-- **Theorem 1, Part 3, eq. `(mid-fail-M)`**: for every `M ≥ 22`, the Wu–Verdú midpoint
 identity fails strictly,
@@ -223,6 +243,19 @@ theorem theorem1_part3_dR_lt_upper_condMean {M : ℕ} (hM : 5 ≤ M) (hX : Measu
     ENNReal.ofReal (Real.log 2 / Real.log M) < paperUpperMmseDim P X Z :=
   (hXlaw ▸ theorem1_part3_dR_lt_upper hM).trans_le (upperMmseDim_le_paper hX hZ hind hZlaw)
 
+/-- **Theorem 1(3)** with the conditional-mean MMSE. The explicit profile hypothesis
+is Wu–Verdú (2011), Theorem 16 and Appendix F, applied directly to the same conditional mean. -/
+theorem theorem1_part3_strict_oscillation_condMean {M : ℕ} (hM : 5 ≤ M) (hX : Measurable X)
+    (hZ : Measurable Z) (hind : IndepFun X Z P) (hXlaw : P.map X = cantorLaw M)
+    (hZlaw : P.map Z = gaussianReal 0 1) {ψ : ℝ → ℝ}
+    (hprofile : WuVerduGaussianProfile M (fun γ => (condMeanMse P X Z γ).toReal)
+      (paperLowerMmseDim P X Z) (paperUpperMmseDim P X Z) ψ)
+    (hcontinuous : ContinuousOn (fun γ => (condMeanMse P X Z γ).toReal) (Ioi 0)) :
+    paperLowerMmseDim P X Z < ENNReal.ofReal (Real.log 2 / Real.log M) ∧
+      ENNReal.ofReal (Real.log 2 / Real.log M) < paperUpperMmseDim P X Z := by
+  have hhi := theorem1_part3_dR_lt_upper_condMean hM hX hZ hind hXlaw hZlaw
+  exact ⟨cantor_lower_lt_dimension_of_profile (by omega) hprofile hcontinuous hhi, hhi⟩
+
 /-- **Theorem 1, Part 3, eq. `(mid-fail-M)`**, with the paper's conditional-mean MMSE: if
 `X ~ C_M` (`M ≥ 22`) and `Z ~ 𝒩(0,1)` are independent on `(Ω, P)`, then
 `(D̲(X) + D̄(X)) / 2 > ln 2 / ln M = d_R(C_M)`. -/
@@ -258,6 +291,13 @@ end InfoTheory.PaperProofs.CantorMmseMidpoint
 run_cmd do
   for result in [
       ``InfoTheory.PaperProofs.CantorMmseMidpoint.lemma3_rad_lb,
+      ``InfoTheory.PaperProofs.CantorMmseMidpoint.rademacher_identity_and_bound,
+      ``InfoTheory.PaperProofs.CantorMmseMidpoint.mmse_rademacher_eq_gaussian_sech,
+      ``InfoTheory.PaperProofs.CantorMmseMidpoint.profile_inf_lt_mean,
+      ``InfoTheory.PaperProofs.CantorMmseMidpoint.cantor_lower_lt_dimension_of_profile,
+      ``InfoTheory.PaperProofs.CantorMmseMidpoint.theorem1_part3_strict_oscillation,
+      ``InfoTheory.PaperProofs.CantorMmseMidpoint.theorem1_part3_strict_oscillation_condMean,
+      ``InfoTheory.PaperProofs.CantorMmseMidpoint.single_crossing_interval_bound,
       ``InfoTheory.PaperProofs.CantorMmseMidpoint.cstar_lb_sqrt_two,
       ``InfoTheory.PaperProofs.CantorMmseMidpoint.cstar_gt,
       ``InfoTheory.PaperProofs.CantorMmseMidpoint.theorem1_part2_upper_ge_cstar,

@@ -6,7 +6,7 @@ category: statistical-info-theory
 review_rounds: 3
 last_reviewed: 2026-12-02
 verdict_summary: "Standalone Agentic T-IT Correspondence disproving Wu-Verdu's Cantor midpoint conjecture analytically (M >= 22, certified M >= 19) and via interval arithmetic (M = 3, plus M = 4 non-existence); passed independent Pass 2 numerical and proof verification."
-next_steps: "LEAN GATE (2026-12-02): Lean-verified (PaperProofs/CantorMmseMidpoint, 8 modules, leanchecker OK, standard axioms): Lemma 3 (rad-lb inequality half, s>=0), cstar-lb, Thm 1 Part 2 (Dbar(C_M) >= c_* for M>=2), Dbar(C_M) > d_R for M>=5, and midpoint failure for M>=22 and M>=19 (stronger than the paper's certificate route). NOT Lean-verified: Thm 2 (M=3,4 interval certificates), Prop 1, the Phi_M preamble and log-average identity, the lower half Dbar_lower < d_R, asymptotics/limits, Lemmas 4-5, and d_R(C_M)=ln2/lnM. Either restrict the stated theorems to the Lean-verified set (moving Thm 2 to a clearly labelled numerically-certified remark) or formalize them; then fresh-context re-review. Coverage: attempts/mmse-dimension-single-crossing/2026-12-02-claude-opus-5-5-paper-lean-coverage.md."
+next_steps: "Complete the cluster and fine-tail bounds, the resulting large-base asymptotics, and the posterior-cumulant quadrature lemma in Lean. Reverify the certified numerical package and run the fresh referee pass. See the Lean campaign below for the current coverage and dependencies."
 tags: [mmse-dimension, cantor-distribution, i-mmse, interval-arithmetic, wu-verdu]
 ---
 
@@ -37,3 +37,124 @@ tags: [mmse-dimension, cantor-distribution, i-mmse, interval-arithmetic, wu-verd
 - Verified Theorem 1 analytically and flagged that old Theorem 2 (matrix-SNR single-crossing) was a re-proof of Reeves--Pfister--Dytso (ISIT 2018) not needed for the $M=3$ certificate, that $M=4$ needed direct certification for universal non-existence, and that $4 \le M \le 18$ sign-change numerics must be clearly distinguished as non-certified.
 
 Policy update (2026-12-02): human sign-off is no longer part of the process (AI (Agentic) Transactions on Information Theory).
+
+## Lean campaign (2026-12-02)
+
+The manuscript keeps every stated result. Names in the table use the namespace
+`InfoTheory.PaperProofs.CantorMmseMidpoint`. The compiled paper numbers the
+three lemmas 1–3. Earlier coverage notes used numbers 3–5.
+
+| Paper result | Lean theorem, certificate or publication | Verdict |
+|---|---|---|
+| Theorem 1 preamble: bounded periodic profile, uniform convergence and average | Wu–Verdú (2011), Theorem 16 (129), (132), Appendix F Lemma 9; positivity also follows from the paper's digit genie and Lemma 1 | CITED for the periodic-limit and average statements. The cluster-profile identification and its strict range require the paper's argument. |
+| Theorem 1(1): Rademacher identity, lower bound, and evaluation at √2 | `mmse_rademacher_eq_gaussian_sech`, `lemma3_rad_lb`, `cstar_lb_sqrt_two` | MATCH |
+| Theorem 1(2): universal upper-dimension lower bound | `theorem1_part2_upper_ge_cstar`, `theorem1_part2_condMean` | MATCH |
+| Theorem 1(2): both asymptotic rates | — | NONE |
+| Theorem 1(3): upper strict oscillation for M ≥ 5 | `theorem1_part3_dR_lt_upper`, `theorem1_part3_dR_lt_upper_condMean` | MATCH |
+| Theorem 1(3): lower strict oscillation for M ≥ 5, hence non-existence | `theorem1_part3_strict_oscillation_condMean` uses `cantor_lower_lt_dimension_of_profile`, the cited profile and SNR regularity, and the upper strict inequality above | MATCH conditional on the cited inputs |
+| Theorem 1(3): midpoint failure for M ≥ 22 and M ≥ 19 | `theorem1_part3_midpoint_fails_condMean`, `theorem1_part3_midpoint_fails_19_condMean` | MATCH |
+| Theorem 1(3): paper's specific printed Riemann bound at M ≥ 19 | `paper/cantor-mmse-midpoint-disproof/certify_cantor_interval.py` | NUMERIC |
+| Theorem 1(3): limit of midpoint discrepancy | — | NONE |
+| Theorem 2(1): three dimension inequality constants and strict midpoint margin for C3 | `paper/cantor-mmse-midpoint-disproof/certify_cantor_interval.py`, `c3_certificate_partition.txt` | NUMERIC for the finite bounds. Their interpretation uses Proposition 1 and Lemmas 2–3. |
+| Theorem 2(2): C4 finite witness 0.53637197433 | `paper/cantor-mmse-midpoint-disproof/certify_cantor_interval.py` | NUMERIC, via Proposition 1 and Lemma 3 |
+| Theorem 2(2): strict C4 oscillation and universal non-existence | `profile_inf_lt_mean` is the strictness argument; the finite C3/C4 witnesses and analytical reductions are above | WEAKER. No end-to-end Lean theorem connects the numerical witnesses to the C3/C4 dimensions. |
+| Proposition 1(1): two-sided cluster truncation, monotonicity, and profile from the cluster sequence | —. The published scale-sequence profile is cited separately. | NONE for the quantitative cluster result |
+| Proposition 1(1): periodicity, uniform convergence and log-average identity | Wu–Verdú (2011), Theorem 16, especially (132), and Appendix F Lemma 9 | CITED for the corresponding published asymptotic statements. Continuous dependence on positive SNR follows from Guo–Wu–Shamai–Verdú, Proposition 7, and uniform convergence. |
+| Proposition 1(2): two-sided fine-tail estimate including the posterior-variance factor | — | NONE |
+| Lemma 1: Rademacher formula and lower bound | `mmse_rademacher_eq_gaussian_sech`, `lemma3_rad_lb`, `cstar_lb_sqrt_two` | MATCH |
+| Lemma 2: scalar interval bound | `single_crossing_interval_bound` uses the published Gaussian comparison at exact equality and strict positive/subunit scaled MMSE | WEAKER until the strict scaled-MMSE bounds are linked to arbitrary nonconstant L² input |
+| Lemma 3: smoothness, symmetry, second derivative and one-sided quadrature | — | NONE for the analytic statements. Their finite evaluations in Theorem 2 are NUMERIC. |
+| Information dimension of the equally weighted two-digit Cantor law | Wu–Verdú (2011), Theorem 4 and (127), with entropy ln 2 | CITED. No Lean proof of the quantization-entropy limit. |
+| Gaussian tail moments remark and illustrative floating-point estimates | — | NONE |
+
+**Primary sources and definitions.** Read the journal version of [Wu and Verdú,
+*MMSE Dimension*](https://www.stat.yale.edu/~yw562/reprints/mmse_dim.pdf)
+at pp. 4857, 4862, 4866–4867 and Appendix F, pp. 4875–4876. Their MMSE is
+the infimum over Borel estimators in (1)–(4). With unit Gaussian noise, the
+variance factor in (129) is one. Their profile argument is log-SNR, so
+substituting u = ln γ gives the manuscript's dγ/γ in (132). The
+uniform convergence in Appendix F, Lemma 9, is on the unit interval in
+b = u/(2 ln M). Equation (127) applies to the digits 0 and M−1. The
+midpoint conjecture under attack is (135), with the arithmetic mean of the
+liminf and limsup. The authors' preprint of [Guo, Wu, Shamai and Verdú,
+*Estimation in Gaussian Noise*](https://arxiv.org/abs/1004.3332), PDF
+Sections III-A and V-D–E, Proposition 7, Proposition 15 and
+Proposition 16(2), gives positive-SNR smoothness, the linear upper bound,
+and the exact no-downward-crossing condition. The journal-version full
+text was unavailable through the checked author links.
+
+Unfolding the Lean definitions, `mmse μ γ` integrates squared estimation
+error against `μ.prod (gaussianReal 0 1)` with observation `√γ * x + z`
+and takes the infimum over all measurable real estimators.
+`cantorLaw M` pushes the independent fair bits forward through
+the sum with `j = 0, 1, ...` and term `(M−1) B_j / M^(j+1)`.
+`WuVerduGaussianProfile M mmseReal lower upper ψ` records (129)–(132) and the uniform limit
+as a named explicit proposition. It uses `exp u * mmseReal (exp u)`
+in the log coordinate, the infimum and supremum on `[0,2 ln M]`,
+and the normalized integral on that interval. The unconditional
+risk functional is the conditional-mean squared error in
+`theorem1_part3_strict_oscillation_condMean`. The log-coordinate theorem does
+not prove the separate identification with the finite cluster laws.
+
+**Numerical certificate.** The new certificate uses python-flint 0.9.0
+(Arb at 128 bits) and the exact run-length encoding of the 736 dyadic
+intervals. The checker reconstructs and validates the full [1,9] cover
+and the four classes of quadrature resolutions with rational arithmetic.
+It evaluates all Gaussian weights and the enclosed second derivative
+on each quadrature cell. The upper-bound tail and the two analytical
+truncation bounds are evaluated with outward rounding. The comparison
+with the printed bounds and the C3 midpoint gap uses exact decimal
+rationals in Arb. The earlier floating-point partition search and the
+plotting data are unnecessary for reproducing any certified comparison.
+
+```sh
+python -m pip install python-flint==0.9.0
+python paper/cantor-mmse-midpoint-disproof/certify_cantor_interval.py --jobs 5
+```
+
+The full run certified C3 peak ≥ 0.64086529674530, C3 trough
+≤ 0.62157342594185, global C3 floor ≥ 0.62102531047068 across all 736
+segments, and the C4 peak ≥ 0.53637663002108. These bounds imply the
+unchanged, outward-rounded constants in Theorem 2. It also certified
+the 1,000-cell Riemann bound ≥ 0.4772483159. The printed midpoint margin
+of 1.010336 × 10⁻⁵ was checked using the printed C3 endpoint constants.
+The new minimum bound occurs in [439/128, 3513/1024]. The interval proof
+and its uses still depend on the analytic reductions listed in the table.
+
+**Remaining dependency order.**
+
+1. Prove the finite-support posterior formulas (approximately 250–400 lines):
+   differentiate the Gaussian weights, normalize their finite sum, prove the
+   first three posterior cumulant derivatives, then obtain the displayed
+   second derivative. Prove reflection by the atom involution and the
+   midpoint enclosure with Taylor's integral remainder (about 150–250
+   further lines).
+2. Prove scale invariance and the two independent block splits for the
+   Cantor digit law (approximately 350–650 lines). From these, formalize
+   the nearest-cluster Borel selector, the correct-cluster event and its
+   squared risk (approximately 350–550 lines). This is the hardest
+   unresolved part because of measurable selection, product-measure
+   changes, and domination uniform in both the block count and SNR.
+3. Use finite-support posterior derivatives from step 1, the L²
+   orthogonality identity, and a deterministic Lipschitz estimate from
+   the mean value theorem to formalize fine-tail truncation
+   (approximately 200–450 lines). Derive the two asymptotic rates from
+   the explicit cluster/fine-tail errors using Gaussian moment tails and
+   real asymptotic estimates (approximately 300–500 lines). The midpoint
+   limit then follows by the squeeze theorem.
+4. Complete the arbitrary-input single-crossing lemma by the published
+   linear-MMSE estimate and Gaussian positivity. For the latter, a
+   non-point-mass law cannot make posterior variance vanish after
+   reweighting by the strictly positive Gaussian density
+   (approximately 150–300 lines). Connect the finite certificates to the
+   dimensions using steps 1–3 and the cited profile. The supplemental
+   intervals can remain externally certified.
+
+**Verification.** `lake build InfoTheory.PaperProofs.CantorMmseMidpoint`
+passed with 18,269 jobs. Separate `lake env leanchecker` invocations passed
+for the main module and `RademacherSharp`, `Profile`, and `SingleCrossing`.
+The axiom guard covers 22 headline declarations. The full Arb certificate,
+the statement lock for all 169 frozen files, and the site build with a
+temporary output destination passed. Tectonic reported zero errors,
+undefined references or citations, and overfull boxes. The revised
+manuscript contains no repository references.

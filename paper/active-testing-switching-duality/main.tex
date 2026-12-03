@@ -325,6 +325,8 @@ Then:
 \end{proposition}
 
 \begin{IEEEproof}
+The Gaussian and exponential divergences follow from the marginal formulas in~\cite[Examples 4 and 5]{CappeEtAl2013}, using means $1/r$ for exponential rates $r$. The divergence of each independent pair is the sum of its marginal divergences.
+
 Under the full-information oracle: for $H_0$, staying at $a_0$ for dwell $1/2$ yields cost $0.50$, whereas switching to $a_1$ (or $a_2$) cannot improve upon $0.50$ because $\DKL(P_0^{a_1}\|P_1^{a_1}) = \DKL(P_0^{a_2}\|P_2^{a_2}) \approx 1.6843 < 2 = \DKL(P_0^{a_0}\|P_1^{a_0})$ and visiting both $a_1$ and $a_2$ already incurs switching cost $2\kappa = 0.50$ (plus positive dwell); hence $C_0^* = 0.50$ uniquely. Under $H_1$, switching $a_0 \to a_1$ and dwelling $1/10$ achieves $C_1^* = 0.25 + 0.10 = 0.35$, and symmetrically $C_2^* = 0.35$. Averaging yields $(0.50 + 0.35 + 0.35)/3 = 2/5 = 0.40$.
 
 In any deterministic switching tree $\calT$, $H_0$ is separable from $\{H_1, H_2\}$ at $a_0$ and satisfies $J_0(\calT) \ge C_0^* = 0.50$, with equality by staying at $a_0$. Since $P_1^{a_0} = P_2^{a_0}$, $H_1$ and $H_2$ cannot diverge at $a_0$: after a shared dwell $\tau_0 \ge 0$ at $a_0$, both must transition to the same first action $b_1 \in \{a_1, a_2\}$. By symmetry take $b_1 = a_1$. At $a_1$, $H_1$ and $H_2$ become separable: $H_1$ dwells $0.10$ on $a_1$ ($J_1 = \tau_0 + 0.35$), while $H_2$ either stays on $a_1$ for dwell $1/\DKL(P_2^{a_1}\|P_1^{a_1}) \approx 0.5937$ ($J_2 \approx \tau_0 + 0.8437$) or probes $a_1$ at zero dwell and switches $a_1 \to a_2$ to dwell $0.10$ on $a_2$ ($J_2 = \tau_0 + 0.25 + 0.25 + 0.10 = \tau_0 + 0.60$). Setting $\tau_0 = 0$ strictly minimizes all costs, yielding $(J_0, J_1, J_2) = (0.50, 0.35, 0.60)$ (tree $\calT_1$) and symmetrically $(0.50, 0.60, 0.35)$ (tree $\calT_2$). Thus $\Vtree(\kappa) = (0.50 + 0.35 + 0.60)/3 = 29/60$, and $\min_{\calT} \max_i J_i = 0.60$. Finally, flipping a fair coin at $a_0$ between $\calT_1$ and $\calT_2$ produces expected costs $(0.50, 0.475, 0.475)$, reducing the minimax cost from $0.60$ to $0.50$ (which is optimal among all randomized mixtures since $J_0(\calT) \ge 0.50$ for every tree $\calT$) while keeping the Bayesian average at $29/60$.
@@ -620,12 +622,12 @@ Notice that the converse~\eqref{eq:part2_lb} uses only finite third moments $\E_
 
 \begin{remark}[Formal verification]
 The fixed-topology dwell-time duality, leaf count and single-node shortcut of
-Lemma~\ref{lem:pruning} were verified in Lean~4, along with the lower bounds
-on the costs of compatible aggregate paths for the KL matrix in
-Proposition~\ref{prop:separation}. The depth and global attainment
-arguments, the derivation of the KL matrix from the observation laws,
-the exact optimum and randomization statements, and the remaining
-lemmas and theorems have not yet been formally verified.
+Lemma~\ref{lem:pruning} were verified in Lean~4. The oracle, Bayesian and
+minimax values in Proposition~\ref{prop:separation} were also verified,
+including the derivation of the KL matrix from the observation laws using
+the cited marginal formulas. The depth bound and global attainment in
+Lemma~\ref{lem:pruning}, the other lemmas and the asymptotic theorems
+await formal verification.
 \end{remark}
 
 \section{Numerical Verification and Structural Illustrations}\label{sec:numerics}

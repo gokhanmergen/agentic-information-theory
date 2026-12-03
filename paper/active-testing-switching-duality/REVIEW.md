@@ -5,8 +5,8 @@ target_venue: "AI (Agentic) Trans. Inf. Theory (Regular Paper)"
 category: statistical-info-theory
 review_rounds: 2
 last_reviewed: 2026-12-02
-verdict_summary: "The fixed-topology dwell LP, one-step tree pruning, and the finite KL-matrix cost lower bounds are formalized. The operational duality, anti-concentration argument, and second-order switching laws still need formalization and review."
-next_steps: "Finish depth and global attainment, connect the likelihood laws to the finite KL matrix, and formalize the operational and probability lemmas. Resolve the Phase A uniform rebalancing proof obligations before reviewing the second-order upper bounds."
+verdict_summary: "The fixed-topology dwell LP, one-step tree pruning, and the exact optima for the Gaussian–exponential example using the cited marginal KL formulas are formalized. The operational duality, anti-concentration argument, and second-order switching laws still need formalization and review."
+next_steps: "Finish depth and global attainment and formalize the operational and probability lemmas. Resolve the Phase A uniform rebalancing proof obligations before reviewing the second-order upper bounds."
 tags: [active-hypothesis-testing, sequential-detection, chernoff-bound, switching-costs, impulse-control, second-order-asymptotics]
 ---
 
@@ -86,13 +86,14 @@ Policy update (2026-12-02): human sign-off is no longer part of the process (AI 
 
 Codex-j6 (GPT-6) ran this campaign. All Lean names are in
 `InfoTheory.PaperProofs.ActiveTestingSwitchingDuality`. The module imports `Tree`,
-`DwellLP`, `Shortcut`, and `Separation`.
+`DwellLP`, `Shortcut`, `Separation`, `ExampleTree`, and `ObservationLaws`.
 
 | Stated result | Lean theorem or certificate | Verdict |
 |---|---|---|
 | Lemma 1, tree pruning, depth and exact attainment | `tree_used_leaf_bound`, `adaptive_tree_shortcut`, `tree_dwell_strong_duality` | WEAKER. One shortcut, the leaf bound, and fixed-topology primal and dual attainment are proved. The depth bound and global attainment remain. |
 | Theorem 1, macroscopic switching-tree duality | — | NONE |
-| Proposition 1, exploration gap and minimax randomization separation | `separation_oracle_lower`, `separation_tree_lower` | WEAKER. These prove the oracle, Bayesian and deterministic minimax lower bounds for compatible aggregated paths with the exact KL matrix. The realized tree witnesses, explicit bridge from actual trees to aggregated paths, measure-level KL identification and mixing remain. |
+| Proposition 1, exploration gap and minimax randomization separation | `separation_observation_optima`, `separation_observation_kl`, `separation_randomized_lower` | MATCH using the two cited marginal KL formulas. |
+| Proposition 1, Gaussian and exponential marginal KL inputs | `GaussianKLFormula`, `ExponentialKLFormula`, Cappé et al., Ann. Statist. 41(3), Examples 4–5, pp. 1526–1527 | CITED |
 | Proposition 1, printed exponential rate, reverse divergence and reciprocal | `code/certify_exponential_constants.py` | NUMERIC |
 | Lemma 2, exponential-deficit change of measure | — | NONE |
 | Lemma 3, pathwise one-epoch square-root floor | — | NONE |
@@ -122,22 +123,27 @@ compact primal sublevel and a supporting hyperplane, with no LP hypothesis.
 The finite example uses `Fin 3` for the hypotheses and actions, root action 0, unit sampling
 and cost 1/4 per change. The law table is indexed by action, truth and competitor. At action 1
 its off-diagonal rows are `(d,10+d)`, `(10,10)`, `(10+d,d)`, with hypotheses 1 and 2
-interchanged at action 2. An aggregate route uses the original switch order and total
-dwell at each action. The first switch of hypotheses 1 and 2 is constrained to be equal,
-reflecting their equal observation laws at action 0. The lower bounds are oracle
-`(1/2,7/20,7/20)`, Bayesian `29/60`, and deterministic minimax `3/5`. The exact
-minima and the fair-mixture costs require the actual tree bridge and witnesses.
+interchanged at action 2. The Lean bridge preserves pathwise KL and cost under
+aggregation into switch order and total action dwell, and it derives the common
+first switch for hypotheses 1 and 2 from their observational equivalence at action 0.
+Two explicit witness topologies attain the Bayesian and deterministic minimax minima.
+The oracle costs are `(1/2,7/20,7/20)`, the Bayesian value is `29/60`, and the
+deterministic minimax value is `3/5`. The fair mixture gives
+`(1/2,19/40,19/40)` with maximum `1/2` and average `29/60`. For every probability
+measure indexing feasible trees, integrating the pointwise hypothesis-0 bound
+gives expected cost at least `1/2`, including infinite expectations.
 
 **Numerics and sources.** The independent certificate uses exact fractions and the positive
 atanh series for log, with a geometric majorant on its tail. It brackets the increasing
 rate equation and encloses the reverse divergence and reciprocal by interval monotonicity.
 It prints `[13.61086863,13.61086864]`, `[1.68433933,1.68433934]`, and
 `[0.59370459,0.59370460]`. The observations-to-KL check uses Examples 4–5 in the
-published Cappé et al., Ann. Statist. 41(3), pp. 1526–1527, independently of the Lean
-table. The Gaussian variance there is 1 here, and the exponential mean parametrization
-uses reciprocal rates. Additivity for independent coordinates gives the pairs of
-exponential KL terms. The published conference DOI for Vaidhiyan–Sundaresan was
-inaccessible in the source check. Their author version arXiv:1505.02358v1, Theorem 6,
+published Cappé et al., Ann. Statist. 41(3), pp. 1526–1527, for the observation-law
+table. These two formulas are explicit hypotheses to the Lean observation-law theorem.
+The Gaussian variance is specialized to 1, and the exponential mean parametrization
+uses reciprocal rates. Lean proves additivity for independent coordinates using
+Mathlib’s KL chain rule and measurable coordinate swap. The published conference DOI for
+Vaidhiyan–Sundaresan was inaccessible in the source check. Their author version arXiv:1505.02358v1, Theorem 6,
 was checked for comparison. It controls the sluggish-policy fixed-switching-cost regime
 and does not supply the macroscopic limit or quantitative second-order bounds here.
 
@@ -166,22 +172,17 @@ remark's literal `any β > 0` conflicts with the displayed factor `1/(1−2β)` 
    path-hypothesis counts. Choose a minimum-total-depth dominating tree, use the injection
    from its path to (positive hypothesis count, action), then rename the bounded node union
    into a fixed finite alphabet and minimize over those finite shapes.
-2. Proposition 1, 250–500 lines. Aggregate the actual product-form path and check the
-   two rooted tree witnesses. Encode Gaussian and exponential observations as Mathlib
-   measures and identify their KL values using the checked formulas. Prove product
-   additivity or cite its exact statement. Integrate the pointwise hypothesis-0 bound
-   against an arbitrary probability measure on trees.
-3. Lemma 2, 400–900 lines. Build the stopped observation-tape likelihood identity and the
+2. Lemma 2, 400–900 lines. Build the stopped observation-tape likelihood identity and the
    predictable increment expectation with integrable stopping times. Combine the scalar
    exponential deficit estimate with the inverse-transpose matrix norm bound.
-4. Lemma 3, 500–1,000 lines. Add the exact normalized i.i.d. CDF bound as a Shevtsova
+3. Lemma 3, 500–1,000 lines. Add the exact normalized i.i.d. CDF bound as a Shevtsova
    hypothesis. Derive the Gaussian interval bound and formalize Kolmogorov maximal
    estimates, dyadic summability, and all three starting-state cases.
-5. Theorem 1, 1,500–3,000 lines after the policy model. Build a finite-likelihood policy
+4. Theorem 1, 1,500–3,000 lines after the policy model. Build a finite-likelihood policy
    evaluator, tape coupling, capped Bellman recursion and single-epoch converse, then
    remove the cap and prove the limit. The hard step is the conditional change-of-measure
    comparison for randomly stopped epochs across equivalence classes.
-6. Theorems 2–3, 2,500–5,000 lines after Lemmas 2–3. Formalize peeling and the directed
+5. Theorems 2–3, 2,500–5,000 lines after Lemmas 2–3. Formalize peeling and the directed
    cycle-cost decomposition, then prove the cyclic converse and refine the upper-bound
    epoch invariants with uniform tail and overshoot estimates before formalizing them.
    The exact two-action limit follows by squeezing the two verified bounds.
@@ -194,3 +195,16 @@ passed (6,417 jobs). `lake env leanchecker` exited 0 on the main module and
 `propext`, `Classical.choice` and `Quot.sound`. The statement lock matched all
 169 files. Tectonic passed with zero errors, undefined references or citations,
 and overfull boxes. The site built in a temporary output directory.
+
+The second package adds the exact KL-matrix optima and arbitrary-mixture lower bound.
+The repeated main build passed (6,745 jobs), both the new `ExampleTree` and the updated
+main module replayed independently, all headline axiom prints remained standard, and
+the updated manuscript passed Tectonic with zero errors, undefined references or
+citations, and overfull boxes.
+
+The third package checks the Gaussian and exponential observation laws against the
+exact matrix in Proposition 1. The same main build passed (7,783 jobs). Kernel
+replay passed on `ExampleTree`, `ObservationLaws` and the main module. All
+19 headline axiom checks reported `propext`, `Classical.choice` and `Quot.sound`.
+The exact numerical certificate and 169-statement lock passed again, as did
+Tectonic with zero errors, undefined references or citations, and overfull boxes.

@@ -1,4 +1,5 @@
 import Mathlib.Analysis.Real.Sqrt
+import Mathlib.Algebra.Order.Star.Real
 import Mathlib.LinearAlgebra.Matrix.PosDef
 import Mathlib.LinearAlgebra.Matrix.Hadamard
 import Mathlib.Analysis.InnerProductSpace.Adjoint
@@ -381,6 +382,63 @@ theorem variational_constant_row_sum (hn : 0 < n) (t γ lam : ℝ) (ht : 0 < t) 
   unfold variational
   rw [hmax.csSup_eq, hnumOne, hscaledOne]
 
+def staggered (m : ℕ) : Vec (2 * m) := fun i => (-1 : ℝ) ^ i.val
+
+private theorem sum_staggered (m : ℕ) : (∑ i, staggered m i) = 0 := by
+  unfold staggered
+  rw [Fin.sum_univ_eq_sum_range]
+  induction m with
+  | zero => simp
+  | succ m ih =>
+    rw [show 2 * (m + 1) = 2 * m + 1 + 1 by omega, Finset.sum_range_succ,
+      Finset.sum_range_succ, ih]
+    have he : (-1 : ℝ) ^ (2 * m) = 1 := by rw [pow_mul]; norm_num
+    rw [pow_succ _ (2 * m), he]
+    norm_num
+
+/-- The finite matrix assertions of Corollary 1 for the collective/staggered example.
+The zero-based staggered signs give the same outer product as one-based signs. -/
+theorem staggered_corollary_matrices (m : ℕ) :
+    let v := staggered m
+    let X : Correlation (2 * m) := Matrix.vecMulVec (1 : Vec (2 * m)) 1
+    let Y := Matrix.vecMulVec v v
+    X.PosSemidef ∧ Y.PosSemidef ∧ (∀ i, X i i = 1 ∧ Y i i = 1) ∧
+      Matrix.hadamard X Y = Y ∧ Y.mulVec 1 = 0 ∧
+      lambdaBox 0 (Matrix.hadamard X Y) (1 : Vec (2 * m)) = (2 * m : ℕ) := by
+  dsimp only
+  let v := staggered m
+  let X : Correlation (2 * m) := Matrix.vecMulVec (1 : Vec (2 * m)) 1
+  let Y := Matrix.vecMulVec v v
+  change X.PosSemidef ∧ Y.PosSemidef ∧ (∀ i, X i i = 1 ∧ Y i i = 1) ∧
+    Matrix.hadamard X Y = Y ∧ Y.mulVec 1 = 0 ∧
+    lambdaBox 0 (Matrix.hadamard X Y) (1 : Vec (2 * m)) = (2 * m : ℕ)
+  have psd (a : Vec (2 * m)) : (Matrix.vecMulVec a a).PosSemidef := by
+    simpa [star_trivial] using Matrix.posSemidef_vecMulVec_self_star a
+  have hdiag i : X i i = 1 ∧ Y i i = 1 := by
+    constructor
+    · simp [X]
+    · change (-1 : ℝ) ^ i.val * (-1 : ℝ) ^ i.val = 1
+      rw [← pow_add, ← two_mul, pow_mul]
+      norm_num
+  have hHad : Matrix.hadamard X Y = Y := by
+    ext i j
+    simp [X]
+  have hker : Y.mulVec 1 = 0 := by
+    have hs : v ⬝ᵥ (1 : Vec (2 * m)) = 0 := by
+      simpa [dotProduct, v] using sum_staggered m
+    dsimp [Y]
+    rw [Matrix.vecMulVec_mulVec, hs]
+    ext i
+    simp
+  have hopt : IsGreatest {r | ∃ w : Vec (2 * m), inBox w ∧
+      (0 : Correlation (2 * m)).mulVec w = 0 ∧ Y.mulVec w = 0 ∧
+      r = signal (1 : Vec (2 * m)) w} ((2 * m : ℕ) : ℝ) := by
+    constructor
+    · exact ⟨1, by intro i; simp, by simp, hker, by simp [signal, dotProduct]⟩
+    · rintro _ ⟨w, hw, _, _, rfl⟩
+      exact (le_abs_self _).trans (by simpa using signal_abs_le (1 : Vec (2 * m)) w hw)
+  exact ⟨psd 1, psd v, hdiag, hHad, hker, by rw [hHad]; exact hopt.csSup_eq⟩
+
 end InfoTheory.PaperProofs.CorrelatedQuantumMetrology
 
 run_cmd do
@@ -389,7 +447,8 @@ run_cmd do
       ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.threePauli_zero_iff_annihilates,
       ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.lambdaBox_zero_iff_in_column_sum,
       ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.localized_block_scalar,
-      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.variational_constant_row_sum] do
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.variational_constant_row_sum,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.staggered_corollary_matrices] do
     let axioms ← Lean.collectAxioms result
     let extra := axioms.filter fun ax => !#[``propext, ``Classical.choice, ``Quot.sound].contains ax
     unless extra.isEmpty do

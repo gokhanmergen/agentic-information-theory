@@ -77,7 +77,8 @@ Policy update (2026-12-02): human sign-off is no longer part of the process (AI 
 | Theorem 2(b), vanishing Schur–Hadamard amplitude | threePauli_zero_iff_annihilates, lambdaBox_zero_iff_in_column_sum | MATCH for the column-space condition |
 | Theorem 2(b), QFI lower/upper asymptotics and SQL consequence | — | NONE |
 | Theorem 2(c), product purification, recovery and hybrid lower bound | — | NONE |
-| Corollary 1, \(N\)-probe criterion and the staggered example | — | NONE |
+| Corollary 1, \(N\)-probe criterion and QFI consequence of the staggered example | — | NONE |
+| Corollary 1, staggered example: both rank-one covariance matrices, their Schur product, and \(\Lambda_{\mathrm{SH}}=N\) | staggered_corollary_matrices | MATCH |
 | Proposition 2, spiky kernel, projection limit and QFI coefficient | — | NONE |
 | Universal-constant remark and floating-point numerical experiments | — | NONE |
 
@@ -93,6 +94,9 @@ The Schur–Hadamard result uses the two constraint matrices in equation
 (l3p-def), including their rate multipliers. The column-space theorem uses
 Hermitian matrices, with the real transpose equal to the matrix, and identifies
 the sum of column spaces with the orthogonal complement of the joint kernel.
+For the staggered example the Lean construction pairs the even and odd
+coordinates of the alternating vector, uses its zero sum to certify the
+all-ones feasible point, and bounds every feasible objective by the box size.
 
 The overview now specifies nonzero signal when discussing the asymptotic ratio,
 as already required by Theorem 1(c). The numerical discussion identifies
@@ -129,12 +133,12 @@ Remaining proof order and estimated size:
    products, the Schur–Hadamard range identities and LP duality.
    Estimate 600–1,100 lines without expanding the quantum protocol API.
 4. Encode the logical code, recovery and Knill–Laflamme identities.
-   First cover the finite tensor computations and the staggered and spiky
-   kernels (400–800 lines), then prove fast recovery, the squeezed-memory
+   First cover the remaining finite tensor computations and the spiky
+   kernel (350–700 lines), then prove fast recovery, the squeezed-memory
    protocol and the QFI limits (900–1,700 lines after the foundations).
 
 Verification. The scoped Lake build and kernel replay passed on
-CorrelatedQuantumMetrology. All five headline declarations depend only on
+CorrelatedQuantumMetrology. All six headline declarations depend only on
 propext, Classical.choice, and Quot.sound. The statement lock and site build
 passed. The manuscript compiled with no errors, undefined references or
 citations, or overfull boxes.
