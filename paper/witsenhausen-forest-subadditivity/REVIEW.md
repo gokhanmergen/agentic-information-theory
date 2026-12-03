@@ -495,9 +495,9 @@ and the final bound at `k = 1` is equality.
 | Corollary 3, strong-square bounds and consequences | Parts (a)–(c) of Theorem 2 supply the bounds via point laws at two | NONE |
 | Theorem 3, analytic caterpillar separation | The three independence claims in (a) match | NONE |
 | Finite cubic-period and caterpillar comparisons in Theorem 3 | `code/certify_caterpillar.py`, with the analytic inputs distinguished in the first campaign section | NUMERIC |
-| Lemma 3, two-factor and iterated fractional clique-slice bounds | `indepNumber_strongProd_le_fractional` verifies the two-factor bound | NONE |
+| Lemma 3, two-factor and iterated fractional clique-slice bounds | `indepNumber_strongProd_le_fractional`, `strongPower_cliqueSlice_one_step`, `strongPower_cliqueSlice_iterate` | MATCH |
 | Theorem 4, all powers, capacity and asymptotic chromatic number | `theorem4_indepNumber`, `theorem4_shannonCapacity`, `theorem4_asymptoticChromatic` with the audited vertex-transitive identity | MATCH |
-| Theorem 5, general finite-block ratio and asymptotic lower bound | — | NONE |
+| Theorem 5, general finite-block ratio and asymptotic lower bound | `orSquare_fractional_lower` proves the fractional chromatic numerator bound before the vertex-transitive specialization | NONE |
 | Finite Paley checks in Theorem 5 | `code/certify_paley.py` | NUMERIC |
 | Theorem 6, ceiling and three-factor comparison | `theorem6b` verifies part (b) | NONE |
 
@@ -539,3 +539,24 @@ headline axiom reports list only `propext`, `Classical.choice`, and
 `Quot.sound`. Tectonic reported zero errors, undefined references or
 citations, and overfull boxes. Both exact arithmetic scripts, all
 169 statement locks, and a temporary site build passed.
+
+**Clique-slice follow-up.** The one-step proof splits off the first
+letter from a word of length `k+1`, including when the remaining
+power has length zero. The iterative proof stops at the one-letter
+graph, which preserves the factor `α(H)` and exponent `k` at length
+`k+1`. The diagonal in the strong product of a graph and its complement
+is independent. Combining this observation with clique slicing bounds
+the product of the graph's fractional chromatic and independence
+numbers from below by the vertex count. The resulting lower bound for
+the OR-square numerator applies without a symmetry hypothesis.
+The rest of Theorem 5 needs the exact fractional quotient on
+vertex-transitive graphs (120–220 lines), the self-complementary
+even-power calculation (80–150 lines), and the abelian Cayley
+coloring (120–200 lines).
+
+The follow-up scoped main build completed 6,913 jobs. The main module
+and `CliqueIteration` each passed a separate kernel replay. All five
+headline axiom reports list only `propext`, `Classical.choice`, and
+`Quot.sound`. The manuscript compiled with zero errors, undefined
+references or citations, and overfull boxes. Both arithmetic scripts,
+the temporary site build, and all 169 statement locks passed.

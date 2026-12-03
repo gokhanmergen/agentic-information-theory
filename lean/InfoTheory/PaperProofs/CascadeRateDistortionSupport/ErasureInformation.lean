@@ -623,11 +623,11 @@ theorem erasure_corner_information_gap_of_bounds
     hsource hforward ha hb
 
 
-private theorem corner_estimation_error (P : ProbDist (Bool × U × V × Bool)) :
-    estErrorProb (P.map (fun a => (a.1,a.2.2.2))) id =
-      ∑ a, if a.2.2.2 ≠ a.1 then P.pmf a else 0 := by
+private theorem hamming_error_of_projection (P : ProbDist A) (x z : A → Bool) :
+    estErrorProb (P.map (fun a => (x a,z a))) id =
+      ∑ a, if z a ≠ x a then P.pmf a else 0 := by
   classical
-  let f (a : Bool × U × V × Bool) := (a.1,a.2.2.2)
+  let f (a : A) := (x a,z a)
   let g (a : Bool × Bool) : ℝ := if a.2 ≠ a.1 then 1 else 0
   unfold estErrorProb
   calc
@@ -642,6 +642,11 @@ private theorem corner_estimation_error (P : ProbDist (Bool × U × V × Bool)) 
       intro a _
       dsimp only [f, g]
       split_ifs <;> ring
+
+private theorem corner_estimation_error (P : ProbDist (Bool × U × V × Bool)) :
+    estErrorProb (P.map (fun a => (a.1,a.2.2.2))) id =
+      ∑ a, if a.2.2.2 ≠ a.1 then P.pmf a else 0 :=
+  hamming_error_of_projection P Prod.fst (fun a => a.2.2.2)
 
 private def retainSource (a : Bool × U × V × Bool) : Bool × (U × V) :=
   (a.1,a.2.1,a.2.2.1)
@@ -784,6 +789,150 @@ theorem erasure_corner_information_gap_of_arbitrary_branches
   rw [hXV, hUZ, hEZ]
   exact erasure_corner_information_gap_of_saturated_rates P₁ ε he₀.le he₁.le q
     hsource hforward haux hrec
+
+/-- The conditional branch of the binary erasure source under the product
+of a joint auxiliary kernel and a reconstruction kernel. The flag
+selects whether the reconstruction kernel sees the source bit or an erasure. -/
+def productErasureBranch (W : Bool → ProbDist (U × V))
+    (K : U × V → Option Bool → ProbDist Bool) (erased : Bool) :
+    ProbDist (Bool × U × V × Bool) where
+  pmf a := (1/2 : ℝ) * (W a.1).pmf (a.2.1,a.2.2.1) *
+    (K (a.2.1,a.2.2.1) (if erased then none else some a.1)).pmf a.2.2.2
+  nonneg a := mul_nonneg (mul_nonneg (by norm_num) ((W _).nonneg _)) ((K _ _).nonneg _)
+  sum_one := by
+    have hz (x : Bool) (u : U) (v : V) :
+        ∑ z, (1/2 : ℝ) * (W x).pmf (u,v) *
+          (K (u,v) (if erased then none else some x)).pmf z = (1/2 : ℝ) * (W x).pmf (u,v) := by
+      rw [← Finset.mul_sum, (K _ _).sum_one, mul_one]
+    have hs (x : Bool) : ∑ u : U, ∑ v : V, (W x).pmf (u,v) = 1 := by
+      rw [← Fintype.sum_prod_type', (W x).sum_one]
+    simp only [Fintype.sum_prod_type]
+    simp_rw [hz]
+    calc
+      _ = ∑ x : Bool, (1/2 : ℝ) * ∑ u : U, ∑ v : V, (W x).pmf (u,v) := by
+        apply Finset.sum_congr rfl
+        intro x _
+        simp_rw [Finset.mul_sum]
+      _ = 1 := by norm_num [hs, Fintype.sum_bool]
+
+private theorem productErasureBranch_pmf (W : Bool → ProbDist (U × V))
+    (K : U × V → Option Bool → ProbDist Bool) (erased : Bool)
+    (x : Bool) (u : U) (v : V) (z : Bool) :
+    (productErasureBranch W K erased).pmf (x,u,v,z) =
+      (1/2 : ℝ) * (W x).pmf (u,v) *
+        (K (u,v) (if erased then none else some x)).pmf z := rfl
+
+private theorem productErasureBranch_source_aux (W : Bool → ProbDist (U × V))
+    (K : U × V → Option Bool → ProbDist Bool) (e : Bool) (a : Bool × U × V) :
+    ((productErasureBranch W K e).map retainSource).pmf a = (1/2 : ℝ) * (W a.1).pmf a.2 := by
+  classical
+  obtain ⟨x,u,v⟩ := a
+  rw [map_pmf_apply, Fintype.sum_prod_type]
+  rw [Finset.sum_eq_single x]
+  · rw [Fintype.sum_prod_type, Finset.sum_eq_single u]
+    · rw [Fintype.sum_prod_type, Finset.sum_eq_single v]
+      · simp only [retainSource, ite_true, productErasureBranch_pmf,
+          ← Finset.mul_sum, (K _ _).sum_one, mul_one]
+      · intro v' _ hne
+        simp [retainSource, hne]
+      · simp
+    · intro u' _ hne
+      apply Finset.sum_eq_zero
+      intro vz _
+      simp [retainSource, hne]
+    · simp
+  · intro x' _ hne
+    apply Finset.sum_eq_zero
+    intro uvz _
+    simp [retainSource, hne]
+  · simp
+
+private theorem productErasureBranch_uniform (W : Bool → ProbDist (U × V))
+    (K : U × V → Option Bool → ProbDist Bool) :
+    shannonEntropy ((productErasureBranch W K true).map Prod.fst) = 1 := by
+  classical
+  have hp (x : Bool) : ((productErasureBranch W K true).map Prod.fst).pmf x = 1/2 := by
+    rw [show (productErasureBranch W K true).map Prod.fst =
+        ((productErasureBranch W K true).map retainSource).map Prod.fst from
+      (map_comp_eq _ retainSource Prod.fst).symm]
+    rw [map_pmf_apply, Fintype.sum_prod_type, Finset.sum_eq_single x]
+    · simp only [productErasureBranch_source_aux, ite_true, ← Finset.mul_sum,
+        (W x).sum_one, mul_one]
+    · intro x' _ hne
+      apply Finset.sum_eq_zero
+      intro uv _
+      simp [hne]
+    · simp
+  rw [← InfoTheory.Known.binaryEntropy_half]
+  simp only [shannonEntropy, hp, Fintype.sum_bool, binaryEntropy,
+    show (1 : ℝ) - 1 / 2 = 1 / 2 by norm_num]
+
+private theorem productErasureBranch_forward (W : Bool → ProbDist (U × V))
+    (K : U × V → Option Bool → ProbDist Bool) :
+    condMutualInfo ((productErasureBranch W K true).map
+      (fun a => (a.1,a.2.2.2,(a.2.1,a.2.2.1)))) = 0 := by
+  let f (a : Bool × U × V × Bool) := (a.1,a.2.2.2,(a.2.1,a.2.2.1))
+  have hinj : Function.Injective f := by
+    rintro ⟨x,u,v,z⟩ ⟨x',u',v',z'⟩ h
+    simp only [f, Prod.mk.injEq] at h ⊢
+    tauto
+  change condMutualInfo ((productErasureBranch W K true).map f) = 0
+  refine condMutualInfo_eq_zero_of_factor _
+    (fun x uv => (1/2 : ℝ) * (W x).pmf uv) (fun z uv => (K uv none).pmf z) ?_
+  rintro x z ⟨u,v⟩
+  exact map_pmf_apply_of_injective _ hinj (x,u,v,z)
+
+/-- The Hamming distortion of any two-branch erasure law is the weighted
+sum of the branch distortions, using the same reconstruction coordinate. -/
+theorem flagged_corner_distortion (P₀ P₁ : ProbDist (Bool × U × V × Bool))
+    (ε : ℝ) (he₀ : 0 ≤ ε) (he₁ : ε ≤ 1) :
+    estErrorProb ((flaggedMixture P₀ P₁ ε he₀ he₁).map
+      (fun t => (t.1.1,t.1.2.2.2))) id =
+      (1 - ε) * estErrorProb (P₀.map (fun a => (a.1,a.2.2.2))) id +
+        ε * estErrorProb (P₁.map (fun a => (a.1,a.2.2.2))) id := by
+  classical
+  rw [hamming_error_of_projection, corner_estimation_error, corner_estimation_error]
+  rw [Fintype.sum_prod_type]
+  have hflag (a : Bool × U × V × Bool) :
+      (∑ e : Bool, if a.2.2.2 ≠ a.1 then
+          (flaggedMixture P₀ P₁ ε he₀ he₁).pmf (a,e) else 0) =
+        (1-ε) * (if a.2.2.2 ≠ a.1 then P₀.pmf a else 0) +
+          ε * (if a.2.2.2 ≠ a.1 then P₁.pmf a else 0) := by
+    by_cases h : a.2.2.2 = a.1 <;>
+      simp [flaggedMixture, h, add_comm]
+  simp_rw [hflag]
+  rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum]
+
+/-- The exact information gap for the product of an arbitrary auxiliary
+kernel and an arbitrary randomized reconstruction kernel at the binary-erasure
+Wyner–Ziv corner. This is the objective of Cuff, Su, and El Gamal, IEEE ISIT
+2009, p. 1201, Eq. (3) and Theorem 3.1, with the forwarded auxiliary named `V`.
+The proof is a finite information identity and uses no achievability hypothesis. -/
+theorem erasure_corner_information_gap_of_product_form
+    (W : Bool → ProbDist (U × V)) (K : U × V → Option Bool → ProbDist Bool)
+    {ε q : ℝ} (he₀ : 0 < ε) (he₁ : ε < 1) (hq₀ : 0 < q) (hq₁ : q < 1/2)
+    (hfirst : condMutualInfo ((flaggedMixture (productErasureBranch W K false)
+      (productErasureBranch W K true) ε he₀.le he₁.le).map
+        (fun t => (t.1.1,(t.1.2.1,t.1.2.2.1),cornerObservation t))) ≤ ε*(1-binaryEntropy q))
+    (hdist : estErrorProb ((flaggedMixture (productErasureBranch W K false)
+      (productErasureBranch W K true) ε he₀.le he₁.le).map
+        (fun t => (t.1.1,t.1.2.2.2))) id ≤ ε*q) :
+    let P₀ := productErasureBranch W K false
+    let P₁ := productErasureBranch W K true
+    let J := flaggedMixture P₀ P₁ ε he₀.le he₁.le
+    mutualInfo (J.map (fun t => (t.1.1,t.1.2.2.1))) +
+      condMutualInfo (J.map (fun t => ((t.1.2.1,cornerObservation t),
+        t.1.2.2.2,t.1.2.2.1))) - becOuterRate ε q =
+      condMutualInfo (J.map (fun t => (t.2,t.1.2.2.2,t.1.2.2.1))) +
+        ε * condMutualInfo (P₁.map (fun a => (a.2.1,a.2.2.2,(a.1,a.2.2.1)))) := by
+  have hcommon : (productErasureBranch W K false).map retainSource =
+      (productErasureBranch W K true).map retainSource := by
+    apply probability_dist_ext
+    intro a
+    rw [productErasureBranch_source_aux, productErasureBranch_source_aux]
+  rw [flagged_corner_distortion] at hdist
+  exact erasure_corner_information_gap_of_arbitrary_branches _ _ he₀ he₁ hq₀ hq₁
+    hcommon (productErasureBranch_uniform W K) (productErasureBranch_forward W K) hfirst hdist
 
 end
 
