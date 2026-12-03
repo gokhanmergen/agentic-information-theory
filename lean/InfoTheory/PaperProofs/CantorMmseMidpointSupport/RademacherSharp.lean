@@ -3,8 +3,8 @@ import InfoTheory.PaperProofs.CantorMmseMidpointSupport.Rademacher
 /-!
 # The `sech` form of the Rademacher bound and a Riemann lower bound
 
-* `mmse_rademacher_ge_lintegral_sech`: `mmse(R, s) ≥ e^{-s/2} ∫ φ(y) sech(√s y) dy`
-  (the inequality half of the identity in paper eq. `(rad-lb)`).
+* `mmse_rademacher_eq_lintegral_sech`: `mmse(R, s) = e^{-s/2} ∫ φ(y) sech(√s y) dy`
+  (the identity in paper eq. `(rad-lb)`).
 * `lintegral_ge_riemann`: for `G ≥ 0` even, continuous and antitone on `[0, ∞)`,
   `∫ G ≥ 2h ∑_{k=1}^{N} G(kh)` (right-endpoint Riemann sums on both half-lines).
 * `mmse_rademacher_ge_riemann`: the combination, used for the `M ≥ 19` extension
@@ -20,16 +20,21 @@ namespace InfoTheory.PaperProofs.CantorMmseMidpoint
 noncomputable def sechDensity (s y : ℝ) : ℝ :=
   (√(2 * π))⁻¹ * rexp (-y ^ 2 / 2 - s / 2) / Real.cosh (√s * y)
 
-/-- Pointwise two-point posterior-mean inequality, `sech` form. -/
-lemma rademacher_pointwise_sech (s y g : ℝ) (hs : 0 ≤ s) :
-    sechDensity s y ≤
-      2⁻¹ * (gaussianPDFReal (√s) 1 y * (1 - g) ^ 2 +
-        gaussianPDFReal (-√s) 1 y * (-1 - g) ^ 2) := by
+/-- Posterior mean of an equally likely sign for the standard Gaussian channel. -/
+noncomputable def rademacherPosteriorMean (s y : ℝ) : ℝ :=
+  (rexp (√s * y) - rexp (-(√s * y))) / (rexp (√s * y) + rexp (-(√s * y)))
+
+/-- The pointwise two-atom squared error splits into the optimal risk and a nonnegative square. -/
+lemma rademacher_risk_decomposition (s y g : ℝ) (hs : 0 ≤ s) :
+    2⁻¹ * (gaussianPDFReal (√s) 1 y * (1 - g) ^ 2 +
+      gaussianPDFReal (-√s) 1 y * (-1 - g) ^ 2) =
+      sechDensity s y +
+        (gaussianPDFReal (√s) 1 y + gaussianPDFReal (-√s) 1 y) / 2 *
+          (g - rademacherPosteriorMean s y) ^ 2 := by
   set a := √s with ha
   have ha2 : a ^ 2 = s := Real.sq_sqrt hs
   set u := a * y with hu
   set C := (√(2 * π))⁻¹ * rexp (-y ^ 2 / 2 - s / 2) with hC
-  have hC0 : 0 ≤ C := by positivity
   have e1 : gaussianPDFReal a 1 y = C * rexp u := by
     rw [gaussianPDFReal]
     simp only [NNReal.coe_one, mul_one]
@@ -42,32 +47,34 @@ lemma rademacher_pointwise_sech (s y g : ℝ) (hs : 0 ≤ s) :
     rw [hC, mul_assoc, ← Real.exp_add]
     congr 2
     rw [← ha2]; ring
-  rw [e1, e2, sechDensity, ← hC, ← hu]
+  rw [e1, e2, sechDensity, ← hC, rademacherPosteriorMean, ← ha, ← hu, Real.cosh_eq]
   set P := rexp u
   set Q := rexp (-u)
   have hPQ : P * Q = 1 := by rw [← Real.exp_add]; simp
-  have hcosh : Real.cosh u = (P + Q) / 2 := by rw [Real.cosh_eq]
-  have hcpos : 0 < Real.cosh u := Real.cosh_pos u
-  set T := 2⁻¹ * (P * (1 - g) ^ 2 + Q * (1 + g) ^ 2) with hT
-  have hid : T * (P + Q) = 2⁻¹ * ((P * (1 - g) - Q * (1 + g)) ^ 2) + 2 := by
-    rw [hT]; linear_combination (2 : ℝ) * hPQ
-  have hTP : 2 ≤ T * (P + Q) := by rw [hid]; nlinarith [sq_nonneg (P * (1 - g) - Q * (1 + g))]
-  have hkey : 1 / Real.cosh u ≤ T := by
-    rw [div_le_iff₀ hcpos, hcosh]; linarith
-  have : 2⁻¹ * (C * P * (1 - g) ^ 2 + C * Q * (-1 - g) ^ 2) = C * T := by
-    rw [hT]; ring
-  rw [this, div_eq_mul_one_div C]
-  exact mul_le_mul_of_nonneg_left hkey hC0
+  have hsum : 0 < P + Q := add_pos (Real.exp_pos _) (Real.exp_pos _)
+  field_simp [hsum.ne']
+  linear_combination (4 * C) * hPQ
+
+lemma rademacher_pointwise_sech (s y g : ℝ) (hs : 0 ≤ s) :
+    sechDensity s y ≤
+      2⁻¹ * (gaussianPDFReal (√s) 1 y * (1 - g) ^ 2 +
+        gaussianPDFReal (-√s) 1 y * (-1 - g) ^ 2) := by
+  rw [rademacher_risk_decomposition s y g hs]
+  have hp := gaussianPDFReal_nonneg (√s) 1 y
+  have hq := gaussianPDFReal_nonneg (-√s) 1 y
+  linarith [mul_nonneg (div_nonneg (add_nonneg hp hq) (by norm_num : (0 : ℝ) ≤ 2))
+    (sq_nonneg (g - rademacherPosteriorMean s y))]
 
 lemma sechDensity_nonneg (s y : ℝ) : 0 ≤ sechDensity s y := by
   unfold sechDensity
   have := Real.cosh_pos (√s * y)
   positivity
 
-/-- `mmse(R, s) ≥ ∫ (2π)^{-1/2} e^{-y²/2 - s/2} sech(√s y) dy`. -/
-theorem mmse_rademacher_ge_lintegral_sech (s : ℝ) (hs : 0 ≤ s) :
-    ∫⁻ y, ENNReal.ofReal (sechDensity s y) ≤ mmse rademacher s := by
-  refine le_iInf₂ fun f hf => ?_
+lemma rademacher_risk_eq_lintegral (s : ℝ) {f : ℝ → ℝ} (hf : Measurable f) :
+    ∫⁻ p : ℝ × ℝ, ENNReal.ofReal ((p.1 - f (√s * p.1 + p.2)) ^ 2)
+        ∂(rademacher.prod (gaussianReal 0 1)) =
+      ∫⁻ y, ENNReal.ofReal (2⁻¹ * (gaussianPDFReal (√s) 1 y * (1 - f y) ^ 2 +
+        gaussianPDFReal (-√s) 1 y * (-1 - f y) ^ 2)) := by
   have hF : Measurable fun p : ℝ × ℝ => ENNReal.ofReal ((p.1 - f (√s * p.1 + p.2)) ^ 2) := by
     fun_prop
   rw [lintegral_rademacher_prod hF]
@@ -76,7 +83,7 @@ theorem mmse_rademacher_ge_lintegral_sech (s : ℝ) (hs : 0 ≤ s) :
   have hG2 : Measurable fun y : ℝ => ENNReal.ofReal ((-1 - f y) ^ 2) := by fun_prop
   rw [lintegral_gaussian_translate hG1, lintegral_gaussian_translate hG2,
     ← lintegral_add_left (by fun_prop), ← lintegral_const_mul' _ _ (by simp)]
-  refine lintegral_mono fun y => ?_
+  refine lintegral_congr fun y => ?_
   rw [← ENNReal.ofReal_mul (gaussianPDFReal_nonneg _ _ _),
     ← ENNReal.ofReal_mul (gaussianPDFReal_nonneg _ _ _),
     ← ENNReal.ofReal_add (mul_nonneg (gaussianPDFReal_nonneg _ _ _) (sq_nonneg _))
@@ -84,7 +91,55 @@ theorem mmse_rademacher_ge_lintegral_sech (s : ℝ) (hs : 0 ≤ s) :
   have h2 : (2⁻¹ : ℝ≥0∞) = ENNReal.ofReal 2⁻¹ := by
     rw [ENNReal.ofReal_inv_of_pos two_pos]; simp
   rw [h2, ← ENNReal.ofReal_mul (by norm_num)]
-  exact ENNReal.ofReal_le_ofReal (rademacher_pointwise_sech s y (f y) hs)
+
+/-- `mmse(R, s) ≥ ∫ (2π)^{-1/2} e^{-y²/2 - s/2} sech(√s y) dy`. -/
+theorem mmse_rademacher_ge_lintegral_sech (s : ℝ) (hs : 0 ≤ s) :
+    ∫⁻ y, ENNReal.ofReal (sechDensity s y) ≤ mmse rademacher s := by
+  refine le_iInf₂ fun f hf => ?_
+  rw [rademacher_risk_eq_lintegral s hf]
+  exact lintegral_mono fun y => ENNReal.ofReal_le_ofReal (rademacher_pointwise_sech s y (f y) hs)
+
+/-- Exact Rademacher MMSE, in density form. The closed-form posterior mean attains the infimum. -/
+theorem mmse_rademacher_eq_lintegral_sech (s : ℝ) (hs : 0 ≤ s) :
+    mmse rademacher s = ∫⁻ y, ENNReal.ofReal (sechDensity s y) := by
+  refine le_antisymm ?_ (mmse_rademacher_ge_lintegral_sech s hs)
+  have hf : Measurable (rademacherPosteriorMean s) := by
+    unfold rademacherPosteriorMean
+    fun_prop
+  refine (mmse_le_lintegral _ _ hf).trans_eq ?_
+  rw [rademacher_risk_eq_lintegral s hf]
+  refine lintegral_congr fun y => ?_
+  rw [rademacher_risk_decomposition s y _ hs]
+  simp
+
+/-- The exact identity written as the expectation of `sech` under standard Gaussian noise. -/
+theorem mmse_rademacher_eq_gaussian_sech (s : ℝ) (hs : 0 ≤ s) :
+    mmse rademacher s =
+      ENNReal.ofReal (rexp (-s / 2) *
+        ∫ z, (Real.cosh (√s * z))⁻¹ ∂(gaussianReal 0 1)) := by
+  let sech : ℝ → ℝ := fun y => (Real.cosh (√s * y))⁻¹
+  have hm : Measurable sech := by dsimp [sech]; fun_prop
+  have hnonneg (y : ℝ) : 0 ≤ sech y := inv_nonneg.mpr (Real.cosh_pos _).le
+  have hint : Integrable sech (gaussianReal 0 1) := by
+    refine (integrable_const (1 : ℝ)).mono' hm.aestronglyMeasurable ?_
+    exact Filter.Eventually.of_forall fun y => by
+      rw [Real.norm_eq_abs, abs_of_nonneg (hnonneg y)]
+      exact inv_le_one_of_one_le₀ (Real.one_le_cosh _)
+  change mmse rademacher s =
+    ENNReal.ofReal (rexp (-s / 2) * ∫ z, sech z ∂(gaussianReal 0 1))
+  rw [mmse_rademacher_eq_lintegral_sech s hs, ENNReal.ofReal_mul (Real.exp_nonneg _),
+    ofReal_integral_eq_lintegral_ofReal hint (Filter.Eventually.of_forall hnonneg)]
+  have htranslate := lintegral_gaussian_translate hm.ennreal_ofReal 0
+  simp only [zero_add] at htranslate
+  rw [htranslate, ← lintegral_const_mul _ (by fun_prop)]
+  refine lintegral_congr fun y => ?_
+  rw [← ENNReal.ofReal_mul (gaussianPDFReal_nonneg _ _ _),
+    ← ENNReal.ofReal_mul (Real.exp_nonneg _)]
+  congr 1
+  simp only [sechDensity, sech, gaussianPDFReal, NNReal.coe_one, mul_one, sub_zero,
+    div_eq_mul_inv, Real.exp_sub]
+  rw [← Real.exp_neg, neg_mul]
+  ring
 
 /-! ### Riemann lower bound -/
 

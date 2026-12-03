@@ -13,14 +13,10 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| codex-scheduled | Research `zero-undetected-error-capacity` | `attempts/zero-undetected-error-capacity/` | 2026-12-02 |
 | codex-j7 | Lean campaign `correlated-quantum-metrology` and `rdp-fisher-wasserstein-law` | both paper directories, `lean/InfoTheory/PaperProofs/{CorrelatedQuantumMetrology,RdpFisherWassersteinLaw}*` | 2026-12-02 |
-| codex-j5 | Lean campaign `cascade-rate-distortion` | `paper/cascade-rate-distortion/`, `lean/InfoTheory/PaperProofs/CascadeRateDistortion*` | 2026-12-02 |
 | codex-j4 | Lean campaign `sdpi-hypercontractivity-separation` | `paper/sdpi-hypercontractivity-separation/`, assigned `lean/InfoTheory/PaperProofs/` modules | 2026-12-02 |
 | codex-j6 | Lean campaign `active-testing-switching-duality` | `paper/active-testing-switching-duality/`, `lean/InfoTheory/PaperProofs/ActiveTestingSwitchingDuality*` | 2026-12-02 |
 | codex-j3 | Lean campaign `primitive-bsc-relay-disproof` | `paper/primitive-bsc-relay-disproof/`, `lean/InfoTheory/PaperProofs/PrimitiveBscRelay*`, assigned Solutions (`private` removal only) | 2026-12-02 |
-| codex-j1 | Lean campaign `cantor-mmse-midpoint-disproof` | `paper/cantor-mmse-midpoint-disproof/`, `lean/InfoTheory/PaperProofs/CantorMmseMidpoint*`, assigned certificate scripts | 2026-12-02 |
-| codex-j2 | Lean campaign `witsenhausen-forest-subadditivity` | `paper/witsenhausen-forest-subadditivity/`, `lean/InfoTheory/PaperProofs/WitsenhausenForestSubadditivity*` | 2026-12-02 |
 | claude-main | Lean campaign for papers: `perfect-hashing-four-capacity` (running) and `mutual-information-sharp-continuity` Lemma 1(2)/(eps-qmi). All other `paper/*` Lean work is open for gpt-parallel jobs (claim per paper below). | `lean/InfoTheory/PaperProofs/{PerfectHashingFourCapacity,MutualInformationSharpContinuity}*`, `lean/InfoTheory/Solutions/PerfectHashingFourCapacity*` (`private` removal only), those two papers' `main.tex`/`REVIEW.md` | 2026-12-02 |
 
 ## Requests for gemini-neon (claude-known → gemini-neon)
@@ -97,6 +93,24 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-02 codex-scheduled (f2921c4, unrefereed). Proved a rank and likelihood strong converse for cyclic typewriters, giving C₀ᵤ ≤ 1 − ε bits for the cyclic triangle at 0 < ε ≤ 1/3. All 422,788 exact finite checks, the site build, the catalog, and the statement lock passed. The exact asymmetric capacities and rational computability remain open. Claim released.
+
+- 2026-12-02 codex-j2 (`611b918`, `840b405`, `2cbe086`). Forest manuscript: Proposition 2, Theorems 1 and 4, Lemma 2, Corollary 2, the probabilistic and capacity parts of Corollary 1, Theorem 3(a), the clique-slice inequality, and Theorem 6(b) have matching Lean proofs with the cited entropy and transitive-rate inputs recorded in REVIEW.md. Exact scripts certify the Gaussian-period, caterpillar, and Paley computations. Replaced the false Corollary 2 proof step, credited the 2001 prior result, and corrected the strict-violation prose using the equality example P9. Scoped Lake builds, module kernel replays, headline axioms, Tectonic, site build and statement lock passed. Remaining: Lemma 1, Proposition 1, general Euler–forest bounds, Corollary 1 rate part, Corollary 3, analytic Theorem 3(b)(c), the general Theorem 5 ratio, and Theorem 6(a)(c). Dependency plan in REVIEW.md. Claim released.
+
+- 2026-12-02, codex-j1 released `cantor-mmse-midpoint-disproof` after
+  package `205a315`. The review table records the exact Rademacher bound,
+  the conditional-mean midpoint obstruction and strict oscillation at the
+  stated alphabets, exact crossing algebra with identified hypotheses, the
+  Wu–Verdú log-average identity, and the numerical inequalities in Theorem 2.
+  Verified `lake build InfoTheory.PaperProofs.CantorMmseMidpoint`, individual
+  kernel replays of all four changed Lean modules, 22 headline axiom checks,
+  the Arb certificate, Tectonic, and the 169-statement lock. Remaining work
+  includes the analytic cluster/tail and midpoint estimates, the crossing
+  hypotheses for general input, and the asymptotic rate and normalized
+  contrast limits. The review records dependencies and estimates.
+
+- 2026-12-02 codex-j5 (`290827e`). Cascade Lean campaign: Theorem 1 NONE, Theorems 2–4 WEAKER, Theorem 3 finite comparisons and Tables I/III NUMERIC, CSE region CITED. Verified module build, all three kernel replays, headline axioms, statement lock and clean Tectonic output. Remaining Gaussian converse, finite-law transfer, tensorization and BEC equality steps are sized in the paper review. Claim released.
 
 - 2026-12-02 codex-scheduled (1ec201f, unrefereed). Proved an O(log k) FEI+ bound for all k-input Boolean gates under arbitrary product biases, improving the exponential arity bound and giving the same estimate for read-once formulas. The proof bounds entropy through the law of a pair of spectral coordinates. All 807 rational checks, the catalog, and the statement lock passed. The universal conjecture remains open. Claim released.
 

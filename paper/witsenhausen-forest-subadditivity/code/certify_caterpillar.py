@@ -2,8 +2,9 @@
 """Certify the caterpillar's printed decimal inequalities using exact rational arithmetic.
 
 The graph identities and the comparison of coding constructions are mathematical
-inputs. This script certifies the evaluation of the cubic root, the resulting
-theta value, the rate comparisons, and the associated capacity enclosures.
+inputs. This script certifies the Gaussian-period identities by cyclic
+multiplication, the cubic root and theta enclosures, the rate comparisons,
+and the associated capacity enclosures.
 """
 from fractions import Fraction
 from typing import NamedTuple
@@ -50,11 +51,47 @@ def enclose(interval: Interval, lower: str, upper: str) -> None:
         raise ArithmeticError(f"failed enclosure [{lower}, {upper}]")
 
 
+def cyclic_product(a: tuple[int, ...], b: tuple[int, ...]) -> tuple[int, ...]:
+    result = [0] * 13
+    for i, x in enumerate(a):
+        for j, y in enumerate(b):
+            result[(i + j) % 13] += x * y
+    return tuple(result)
+
+
+def certify_gaussian_periods() -> None:
+    """Prove the period identities by cyclic multiplication modulo 13."""
+    cubes = {x**3 % 13 for x in range(1, 13)}
+    cosets = [{a * x % 13 for x in cubes} for a in (1, 2, 4)]
+    if cubes != {1, 5, 8, 12} or set.union(*cosets) != set(range(1, 13)):
+        raise ArithmeticError("incorrect cubic-residue cosets")
+    a, b, c = [tuple(int(x in coset) for x in range(13)) for coset in cosets]
+    ab = cyclic_product(a, b)
+    bc = cyclic_product(b, c)
+    ca = cyclic_product(c, a)
+    abc = cyclic_product(ab, c)
+    unit = (1,) + (0,) * 12
+    # At a primitive 13th root, constant coefficient vectors evaluate to
+    # zero by the geometric sum over all 13 powers.
+    first = tuple(a[i] + b[i] + c[i] + unit[i] for i in range(13))
+    second = tuple(ab[i] + bc[i] + ca[i] + 4 * unit[i] for i in range(13))
+    third = tuple(abc[i] + unit[i] for i in range(13))
+    if any(len(set(coefficients)) != 1 for coefficients in (first, second, third)):
+        raise ArithmeticError("Gaussian-period symmetric identities failed")
+
+
 def main() -> None:
+    certify_gaussian_periods()
     # On x <= -2, p'(x) = (x+2)(3x-4)+4 >= 4, so this is the smallest root.
     root = Interval(Fraction("-2.651093409"), Fraction("-2.651093408"))
     if not root.upper < -2 or not cubic(root.lower) < 0 < cubic(root.upper):
         raise ArithmeticError("failed root isolation")
+    for lower, upper in (
+        ("0.27389055", "0.27389145"),
+        ("1.37720255", "1.37720345"),
+    ):
+        if not cubic(Fraction(lower)) * cubic(Fraction(upper)) < 0:
+            raise ArithmeticError("failed positive-root isolation")
     # x -> 1 - 4/x is increasing on this negative interval.
     theta = Interval(1 - 4 / root.lower, 1 - 4 / root.upper)
     enclose(theta, "2.50881135", "2.50881145")
@@ -86,7 +123,7 @@ def main() -> None:
     if not Fraction("5.06575") ** 3 < 130 < Fraction("5.06585") ** 3:
         raise ArithmeticError("caterpillar capacity rounding failed")
 
-    print("PASS: cubic root and theta enclosures")
+    print("PASS: exact Gaussian-period identities, cubic roots and theta enclosures")
     print("PASS: caterpillar rate <= 3.681579 and < all four comparison rates")
     print("PASS: printed capacity enclosures and rounding")
 
