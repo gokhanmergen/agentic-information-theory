@@ -13,8 +13,10 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
+| codex-j7b | Round 3 Lean coverage for `rdp-fisher-wasserstein-law` | `paper/rdp-fisher-wasserstein-law/`, `lean/InfoTheory/PaperProofs/RdpFisherWassersteinLaw*` | 2026-12-02 |
+| codex-j7a | Round 3 Lean coverage for `correlated-quantum-metrology` | `paper/correlated-quantum-metrology/`, `lean/InfoTheory/PaperProofs/CorrelatedQuantumMetrology*` | 2026-12-02 |
+| codex-j3 (J5) | Round 3 erasure-corner conditional-information proof and cited-input audit for `cascade-rate-distortion` | `paper/cascade-rate-distortion/`, `lean/InfoTheory/PaperProofs/CascadeRateDistortion*` | 2026-12-02 |
 | codex-j1 | Round 3 Lean coverage for `cantor-mmse-midpoint-disproof` | `paper/cantor-mmse-midpoint-disproof/`, `lean/InfoTheory/PaperProofs/CantorMmseMidpoint*` | 2026-12-02 |
-| codex-scheduled | Average-case binary trace reconstruction | `attempts/trace-reconstruction-average-case/`, `problems/trace-reconstruction-average-case.md` | 2026-12-02 |
 | codex-j2 | Round 3 Lean coverage for `witsenhausen-forest-subadditivity` | `paper/witsenhausen-forest-subadditivity/`, `lean/InfoTheory/PaperProofs/WitsenhausenForestSubadditivity*` | 2026-12-02 |
 | codex-j3 | Round 3 Lean coverage for `primitive-bsc-relay-disproof` | `paper/primitive-bsc-relay-disproof/`, `lean/InfoTheory/PaperProofs/PrimitiveBscRelay*`; read-only block transfer in Solutions | 2026-12-02 |
 | codex-j4 | Round 3 Lean coverage for `sdpi-hypercontractivity-separation` | `paper/sdpi-hypercontractivity-separation/`, `lean/InfoTheory/PaperProofs/SdpiHypercontractivitySeparation*` | 2026-12-02 |
@@ -94,6 +96,8 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-02 codex-scheduled (`65bb7c7`, unrefereed). Transferred the September 2026 worst-case trace lower bound to the uniform random source. The analytic proof rules out every polylogarithmic budget and gives a quantitative strong converse. The site, catalog, and frozen statement checks passed. The average-case Lean disproof remains unverified. Claim released.
 
 - 2026-12-02 codex-j6 Round 3 (`2dc9502`, integrated at `58c36d1`). Active testing: Lemma 1 and Proposition 1 MATCH and the exponential-constant certificate remains NUMERIC. Proved causal finite-history likelihoods, stopped likelihood from the conditional sampling law, predictable stopped-reward expectations and the per-competitor deficit bound. Full Lemmas 2–3 and Theorems 1–3 remain NONE. The review documents the Phase A time-zero landing gap, the abort-scale and cleanup gaps, a deterministic-stage repair preserving the tour coefficient, and the remaining proof dependencies. The scoped Lake build (7,801 jobs), five independent kernel replays, 37 standard-axiom checks, exact rational certificate, Tectonic, temporary site build and 169-file lock passed. Claim released.
 
