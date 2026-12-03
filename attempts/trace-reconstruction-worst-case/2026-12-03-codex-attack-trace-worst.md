@@ -9,7 +9,7 @@ status: unverified
 
 ## Summary
 
-The later upstream Lean release contains a proof of superpolynomial one-trace indistinguishability. Its deletion-mask model matches the frozen catalog model. The construction also yields a sample lower bound for list decoders whose required success may vanish with the input length. When the logarithm of the list size divided by the required success is subpolynomial, it preserves the leading constant available from the published fixed-success bound.
+The later upstream Lean release contains a proof of superpolynomial one-trace indistinguishability. Its deletion-mask model matches the frozen catalog model. The construction also yields a sample lower bound for list decoders whose required success may vanish with the input length. When the logarithm of the list size divided by the required success is subpolynomial, it preserves the leading constant available from the preprint’s fixed-success bound.
 
 ## Approach
 
