@@ -44,6 +44,12 @@ $$
    Their minimum output entropy is $b(|\alpha|)$. The entanglement-breaking boundary is sharp at $\alpha=j/(j+1)$. For $j\ge1$ and $j/(j+1)<\alpha<1$, the channels have no pure output, are not entanglement breaking, and admit no one-coherent-operator normal form of Wu's type in any output basis.
 4. **[proved]** For $j=1$ and any $1/2<\alpha<1$, aggregate the diagonal traces of the two coherent Kraus components in the rank-two decomposition obtained from Wu's Lemma 5.1. For the pure spin input $|1,0\rangle$ the resulting scalar comparator has entropy strictly below $S_{\min}(\mathcal N_\alpha)$. Thus the scalar comparison in Wu's Theorem 5.2 cannot give the required single-channel entropy contribution by simply aggregating the traces over coherent Kraus operators.
 
+5. **[proved]** For a channel $M_d\to M_2$, output depolarization of shrinkage $\lambda$ gives a PPT channel exactly when
+   $$
+       \lambda(2d\,\lambda_{\max}(J_{\mathcal N})-1)\le1.
+   $$
+   For $d\le3$ this is also the exact entanglement-breaking threshold and hence an additivity certificate.
+
 ## Details
 
 ### 1. The Schmidt-rank restriction
@@ -111,9 +117,29 @@ The rest of each diagonal adjoint block is the corresponding residual effect. On
 
 The proposed aggregate scalar state in Wu's equation (5.10) would have those same diagonals and off-diagonal $\sqrt{r_0r_1}$ with $r_0=1/2$ and $r_1=\alpha^2/(1+\alpha)$. Its radius $\alpha\sqrt{2/(1+\alpha)}$ is strictly larger than the maximum achievable radius $\alpha$ for $0<\alpha<1$, and is strictly below one. The comparator thus has entropy below every actual single-channel output. This shows a failure of the scalar lower-bound method even for the minimum entropy, for a channel covered by Claim 3. It gives no violating pair.
 
+### 5. PPT boundary of depolarized qubit outputs
+
+For a complex $2\times2$ matrix $Z$, conjugating $Z^\top$ by the real unitary $F=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$ gives $(\operatorname{Tr}Z)I_2-Z$. Applied to each qubit block of the normalized Choi matrix, this makes its output partial transpose unitarily equivalent to
+$$
+     (\operatorname{Tr}_{\rm out}J_{\mathcal N})\otimes I_2-J_{\mathcal N}
+         =I_{2d}/d-J_{\mathcal N}.
+$$
+Thus PPT is equivalent to $\lambda_{\max}(J_{\mathcal N})\le1/d$. Under output depolarization, the largest Choi eigenvalue becomes $\lambda\lambda_{\max}(J_{\mathcal N})+(1-\lambda)/(2d)$, giving Claim 5. In dimension $2\times2$ or $3\times2$, the Horodeckis' criterion equates PPT and Choi separability, which is equivalent to entanglement breaking. The scalar output-input case $d=1$ is a replacement channel. For $d\ge4$ this calculation certifies the PPT threshold.
+
 ## Verification
 
 I read Wu's v1 statement, his Schur-weighted bound and the full fixed-input application, Kitamura's public draft, and Chang et al.'s qubit-output threshold proof. Wu gives the proofs of the two convexity lemmas underpinning his block bound in the companion Lean repository. I verified which entropy inequality is used and checked the one-coherent-operator construction independently. I did not rerun either external Lean build. The Schmidt restriction, Choi gap bound, spin-sector eigenvalues and counterexample to the aggregate comparison are exact mathematical arguments. No frozen Lean proof or disproof is asserted. For the spin-one obstruction, the rational choice $\alpha=3/4$ gives coherent row probabilities $1/2,9/28$ on the middle input and comparator radius squared $9/14$, versus maximum output radius squared $9/16$.
+
+[QubitPartialTranspose.lean](lean/QubitPartialTranspose.lean) proves the qubit block identity underlying Claim 5 and the positive-semidefinite equivalence for any matrix with scalar input marginal. Both declarations replay with Lean's standard axioms. With the local Lean dependencies available, the support module can be checked from the repository root with
+
+```sh
+cd lean
+out=$(mktemp -d)
+lake env lean --root=../attempts/classical-capacity-additivity-threshold/lean \
+  -o "$out/QubitPartialTranspose.olean" \
+  ../attempts/classical-capacity-additivity-threshold/lean/QubitPartialTranspose.lean
+lake env sh -c 'LEAN_PATH="$1:$LEAN_PATH" leanchecker QubitPartialTranspose' sh "$out"
+```
 
 ## Dead ends
 
@@ -128,6 +154,7 @@ For input dimension larger than two the projective determinant argument gives ra
 - C. King, “The capacity of the quantum depolarizing channel,” IEEE Trans. Inf. Theory, 2003. [Author version](https://arxiv.org/abs/quant-ph/0204172).
 - P. W. Shor, “Additivity of the classical capacity of entanglement-breaking quantum channels,” J. Math. Phys., 2002, Theorem 1. [Author version](https://arxiv.org/abs/quant-ph/0201149).
 - M. Fukuda, “Extending additivity from symmetric to asymmetric channels,” J. Phys. A, 2005. [Author version](https://arxiv.org/abs/quant-ph/0505022).
+- M. Horodecki, P. Horodecki, and R. Horodecki, “Separability of mixed states: Necessary and sufficient conditions,” Phys. Lett. A, 1996. [Author version](https://arxiv.org/abs/quant-ph/9605038).
 - K. M. R. Audenaert, “A sharp continuity estimate for the von Neumann entropy,” J. Phys. A, 2007. [Published paper](https://doi.org/10.1088/1751-8113/40/28/s18).
 
 The novelty check included searches for additivity of spin-to-qubit channels, minimum entropy for irreducibly covariant channels, and depolarizing precomposition. The spin-covariant parametrization and the PPT/entanglement-breaking threshold are known, and the equality case of the depolarizing factor argument is a specialization of Fukuda's precomposition method. The quantitative Choi slack formula, the explicit application of the 2026 qubit proof to the Schmidt support of a frozen witness, and the failure of the aggregate scalar comparator are the additions here.
