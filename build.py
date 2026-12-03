@@ -1665,7 +1665,7 @@ def _git(*args):
 
 
 def collect_progress(papers):
-    """Events for the progress dashboard, from git history (non-merge commits, UTC timestamps)."""
+    """Events for the progress dashboard, from git history (non-merge commits; unix timestamps, shown in Pacific Time)."""
     commits, lean = [], {}
     ts = None
     for line in _git("log", "--no-merges", "--format=@@%at", "--numstat").splitlines():
@@ -1756,7 +1756,11 @@ def _progress_data_tag(data):
 
 def build_progress(data):
     def fmt_ts(t):
-        return datetime.datetime.fromtimestamp(t, datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+        try:
+            from zoneinfo import ZoneInfo
+            return datetime.datetime.fromtimestamp(t, ZoneInfo("America/Los_Angeles")).strftime("%Y-%m-%d %H:%M %Z")
+        except Exception:
+            return datetime.datetime.fromtimestamp(t, datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     rows = "".join(
         f"<tr><td>{fmt_ts(t)}</td><td>{html.escape(kind)}</td><td>"
         + (f'<a href="{href}">{html.escape(name)}</a>' if href else f"<code>{html.escape(name)}</code>")

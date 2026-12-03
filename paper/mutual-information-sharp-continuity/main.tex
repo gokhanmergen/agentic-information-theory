@@ -55,8 +55,8 @@ one marginal agrees ($P_{XZ}=Q_{XZ}$ or $P_{YZ}=Q_{YZ}$), the exact classical
 MI and CMI continuity modulus is $h(\varepsilon)+\varepsilon\log_2(d-1)$ on
 $[0,1-1/d]$ and $\log_2 d$ otherwise; for the larger-marginal case, conditional
 maximal coupling and Fano's inequality eliminate dependence on the larger
-alphabet and establish $h(\varepsilon)+\varepsilon\log_2(d-1)$ across all
-$\varepsilon\in[0,1]$. Second, without marginal constraints, a maximal-coupling
+alphabet and establish $h(\varepsilon)+\varepsilon\log_2(d-1)$ at exact
+distance $\varepsilon$ for every $\varepsilon\in[0,1]$. Second, without marginal constraints, a maximal-coupling
 chain-rule argument proves
 $|I(X;Y\mid Z)_P-I(X;Y\mid Z)_Q|\le\min(\log_2 d,\,2h(\varepsilon)+\varepsilon\log_2 d)$,
 strictly improving the Alhejji--Smith triangle bound for all $d\ge 3$ and
@@ -153,7 +153,7 @@ results.
 \centering
 \scriptsize
 \setlength{\tabcolsep}{4pt}
-\caption{Summary of Sharp Bounds, Asymptotics, and Saturation Thresholds ($d=\min(|\cX|,|\cY|)$ or $\min(d_A,d_B)\ge 2$, $m=\lfloor\sqrt{d}\rfloor$).}
+\caption{Summary of Sharp Bounds, Asymptotics, and Saturation Thresholds ($d=\min(|\cX|,|\cY|)$ or $\min(d_A,d_B)\ge 2$, $m=\lfloor\sqrt{d}\rfloor$). The Quantum MI Small-$\varepsilon$ Entry Combines Theorem~\ref{thm:quantum-counterexamples}(2) with the Upper Bound $2\varepsilon\log_2 d+2g(\varepsilon)$ of~\cite{Shirokov17}.}
 \label{tab:summary}
 \begin{tabular}{@{}llll@{}}
 \toprule
@@ -191,7 +191,7 @@ $|I(X;Y\mid Z)_P-I(X;Y\mid Z)_Q| \le \min(\log_2 d,\,2h(\varepsilon)+\varepsilon
 for all $d\ge 2$ and $\varepsilon\in[0,1]$, strictly improving the
 Alicki--Fannes--Winter and Shirokov
 bound~\cite{Winter16,Shirokov17,Shirokov23} $2g(\varepsilon)+\varepsilon\log_2 d$,
-Z.~Zhang's classical MI bound~\cite{Zhang07}, and---for every $d\ge 3$---the
+the bound obtained by applying Z.~Zhang's sharp entropy bound~\cite{Zhang07} termwise, and---for every $d\ge 3$---the
 triangle-inequality bound $2\phi_d(\varepsilon)=2h(\varepsilon)+2\varepsilon\log_2(d-1)$
 (whereas at $d=2$, the triangle bound reduces to $2h(\varepsilon)$ for
 $\varepsilon\le\frac{1}{2}$, which is strictly tighter than $2h(\varepsilon)+\varepsilon$
@@ -365,7 +365,7 @@ and the same bound holds for $|I(X;Y)_P-I(X;Y)_Q|$ when $P_X=Q_X$ or $P_Y=Q_Y$
 $d\ge 2$ and $\varepsilon\in[0,1]$.
 
 Moreover, if $|\cX|=d\le|\cY|$ and $P_{YZ}=Q_{YZ}$ (the \emph{larger} marginal
-agrees, including both cases whenever $|\cX|=|\cY|=d$), then at \emph{exact}
+agrees), then at \emph{exact}
 distance $\delta=\TV(P_{XYZ},Q_{XYZ})\in[0,1]$, the non-monotone Fano bound
 \begin{equation}\label{eq:equal-marginal-exact}
 |I(X;Y\mid Z)_P-I(X;Y\mid Z)_Q| \;\le\; h(\delta)+\delta\log_2(d-1)
@@ -611,9 +611,14 @@ for $\varepsilon\le 1-1/d$), which \eqref{eq:general-upper-combined} strictly
 improves in both the binary-entropy prefactor ($2$ versus $3$) and the
 dimensional dependence (independent of $\max(|\cX|,|\cY|)$) for all $d\ge 2$.
 \item \emph{Alicki--Fannes--Winter and Shirokov~\cite{Winter16,Shirokov17,Shirokov23}:}
-In particular, Shirokov~\cite[\S 4.4]{Shirokov23} obtains classical MI and CMI
-continuity bounds of the form $2g(\varepsilon)+\varepsilon\log_2 d$ via the
-quasi-classical AFW technique. Our coupling bound \eqref{eq:general-upper}
+Shirokov's bound for states whose $B$ system is classical~\cite[Cor.~2]{Shirokov17},
+applied with the classical register taken to be whichever of $X,Y$ has $d$ symbols,
+gives $|I(X;Y\mid Z)_P-I(X;Y\mid Z)_Q|\le\varepsilon\log_2 d+2g(\varepsilon)$, and
+the quasi-classical AFW technique of~\cite[\S 4.4]{Shirokov23} gives a classical MI
+bound of the same form. (For quantum CMI with $\rho_{AC}=\sigma_{AC}$ or
+$\rho_{BC}=\sigma_{BC}$, \cite[Cor.~1]{Shirokov17} gives $2\varepsilon\log_2 d+g(\varepsilon)$;
+Theorem~\ref{thm:equal-marginal} sharpens the classical equal-marginal case to
+$\phi_d(\varepsilon)$.) Our coupling bound \eqref{eq:general-upper}
 strictly improves $2g(\varepsilon)+\varepsilon\log_2 d$ for all $\varepsilon>0$
 (since $2g(\varepsilon)-2h(\varepsilon)=\frac{2}{\ln 2}\varepsilon+O(\varepsilon^2)$)
 via a five-line chain-rule derivation.
@@ -1092,9 +1097,14 @@ attained by $\rho_{AB}=\ketbra{\Phi_d}{\Phi_d}$ and $\sigma_{AB}=\ketbra{00}{00}
 \end{theorem}
 
 \begin{IEEEproof}
-\emph{Parts 1 and 2 (Classical MI and CMI):} By Lemma~\ref{lem:stability}(1),
-if $M_d^{\mathrm{c}}(\varepsilon)=\log_2 d$ (resp.\ $M_d(\varepsilon)=\log_2 d$),
-then for every $\eta\in(0,1)$ there exist finite alphabets $\cX,\tilde{\cY},\cZ$
+\emph{Parts 1 and 2 (Classical MI and CMI):} Suppose
+$M_d^{\mathrm{c}}(\varepsilon)=\log_2 d$ (resp.\ $M_d(\varepsilon)=\log_2 d$) and
+fix $\eta\in(0,1)$. By the definition of the supremum there is a pair at distance
+at most $\varepsilon$ with $|I(X;Y\mid Z)_P-I(X;Y\mid Z)_Q|>\log_2 d-\eta$; as both
+values lie in $[0,\log_2 d]$, after exchanging $P$ and $Q$ if necessary we have
+$I(X;Y\mid Z)_P\ge\log_2 d-\eta$ and $I(X;Y\mid Z)_Q\le\eta$, and, since
+$I(X;Y\mid Z)$ is symmetric in $X$ and $Y$, we may relabel so that $|\cX|=d\le|\cY|$.
+By Lemma~\ref{lem:stability}(1) there exist finite alphabets $\cX,\tilde{\cY},\cZ$
 with $|\cX|=d\le|\tilde{\cY}|$ (and $|\cZ|=1$ in the MI case) and distributions
 $\tilde{P}_{XYZ},\tilde{Q}_{XYZ}$ with $I(X;Y\mid Z)_{\tilde{P}}=\log_2 d$,
 $I(X;Y\mid Z)_{\tilde{Q}}=0$, and
@@ -1174,9 +1184,13 @@ $P(\cdot\mid z)=\frac{1}{d}I_d$, $Q(\cdot\mid 0)=u_0 u_0^T$ ($u_0$ uniform on $m
 symbols), and $Q(\cdot\mid 1)=u_1 u_1^T$ ($u_1$ uniform on $m+1$ symbols; when $d$
 is non-square, $d\ge m^2+1\ge m+1$, and when $d=m^2$, $a_1=b_1=0$).
 
-\emph{Part 3 (Quantum MI):} By Lemma~\ref{lem:stability}(2), if
-$M_d^{\mathrm{Q}}(\varepsilon)=2\log_2 d$, then for every $\eta\in(0,1)$ there
-exist finite-dimensional Hilbert spaces $\cH_A,\cH_{\tilde{B}}$ with
+\emph{Part 3 (Quantum MI):} Suppose $M_d^{\mathrm{Q}}(\varepsilon)=2\log_2 d$ and
+fix $\eta\in(0,1)$. As in Parts~1 and~2, there is a pair with
+$T(\rho_{AB},\sigma_{AB})\le\varepsilon$, $\min(d_A,d_B)=d$,
+$I(A;B)_\rho\ge 2\log_2 d-\eta$ and $I(A;B)_\sigma\le\eta$ (both values lie in
+$[0,2\log_2 d]$). Exchanging the two subsystems leaves both mutual informations and
+the trace distance unchanged (it is a unitary conjugation), so we may assume
+$d=d_A\le d_B$. Lemma~\ref{lem:stability}(2) then yields finite-dimensional Hilbert spaces $\cH_A,\cH_{\tilde{B}}$ with
 $d=\dim\cH_A\le\dim\cH_{\tilde{B}}$ and states
 $\tilde{\rho}_{A\tilde{B}},\tilde{\sigma}_{A\tilde{B}}$ with
 $I(A;\tilde{B})_{\tilde{\rho}}=2\log_2 d$, $I(A;\tilde{B})_{\tilde{\sigma}}=0$,
@@ -1549,17 +1563,33 @@ needs neither $d\le|\cY|$ nor $\eta<1$). On the quantum side, with von Neumann e
 partial traces and trace distance defined through the eigenvalues of finite-dimensional
 density matrices, Theorem~\ref{thm:quantum-counterexamples} is formally verified
 (both parts, including the explicit remainder bound for \eqref{eq:quantum-block-asymp}),
-and so is the exact-extremizer core of Theorem~\ref{thm:saturation}, Part~3: every pair
-with $I(A;B)_\rho=2\log_2 d$ and $I(A;B)_\sigma=0$ satisfies $T(\rho,\sigma)\ge\sqrt{1-1/d}$,
-with equality for $(\ketbra{\Phi_d}{\Phi_d},\ketbra{00}{00})$. The formal proof of this lower
-bound uses subadditivity and the Araki--Lieb inequality with their equality cases, and then
-evaluates a single explicit test projection built from the eigenvectors of $\rho_{AB}$ and of
-$\sigma_A$, which takes the place of the recovery channel, the twirl and the interlacing
-argument of Steps~1--3.
+and so are Lemma~\ref{lem:stability}(2) and Theorem~\ref{thm:saturation}, Part~3, with
+$M_d^{\mathrm{Q}}$ and $\varepsilon^*_{\mathrm{QMI}}$ defined exactly as in
+Section~\ref{sec:prelim} (suprema over all finite dimensions); the formal version of
+Lemma~\ref{lem:stability}(2) needs neither $d\le\dim\cH_B$ nor $\eta<1$. Three steps of
+the formal proofs differ from the printed ones. First, quantum Pinsker's inequality is
+proved without matrix logarithms: for $\rho=\sum_i a_i\ketbra{u_i}{u_i}$ and
+$\tau=\sum_j b_j\ketbra{v_j}{v_j}$ with $\mathrm{supp}(\rho)\subseteq\mathrm{supp}(\tau)$,
+$(\ln 2)D(\rho\|\tau)=\sum_{i,j}|\braket{u_i}{v_j}|^2\,[a_i\ln(a_i/b_j)-a_i+b_j]$ with
+$a\ln(a/b)-a+b\ge 3(a-b)^2/(2(a+2b))$, while
+$2T(\rho,\tau)=\sum_{i,j}(a_i-b_j)\braket{u_i}{v_j}\bra{v_j}U\ket{u_i}$ for the Hermitian
+unitary $U$ with $U(\rho-\tau)=|\rho-\tau|$; the Cauchy--Schwarz inequality with weights
+$a_i+2b_j$, for which $\sum_{i,j}(a_i+2b_j)|\bra{v_j}U\ket{u_i}|^2=3$, gives
+$T(\rho,\tau)^2\le\frac{\ln 2}{2}D(\rho\|\tau)$. Second, in Lemma~\ref{lem:stability}(2)
+Uhlmann's theorem and the Fuchs--van de Graaf relation are replaced by the polar
+decomposition of the purifying matrix and the Powers--St{\o}rmer
+inequality~\cite{PowersStormer70} $\mathrm{Re}\Tr\sqrt{\rho}\sqrt{\sigma}\ge 1-T(\rho,\sigma)$,
+which give the same bound $(2\ln 2\,\eta)^{1/4}$. Third, the exact-extremizer bound in
+Part~3 uses subadditivity and the Araki--Lieb inequality with their equality cases, and
+then evaluates a single explicit test projection built from the eigenvectors of
+$\rho_{AB}$ and of $\sigma_A$, which takes the place of the recovery channel, the twirl
+and the interlacing argument of Steps~1--3; the inequality~\eqref{eq:secular-ineq} is then
+used as in Step~3.
 Proposition~\ref{prop:qcmi-drop} is proved by the exact computation described in its
-proof, not in Lean. Not formally verified are Lemma~\ref{lem:stability}(2) and hence the passage from exact
-extremizers to the threshold equality~\eqref{eq:eps-qmi}, the remarks so labelled, the figures, and the numerical observations in
-Section~\ref{sec:open}. Supplementary formalization and certification code will be
+proof, not in Lean, and the decimal values in Table~\ref{tab:thresholds} and
+Theorem~\ref{thm:quantum-counterexamples}(1) are certified by exact and interval
+arithmetic. Not formally verified are the remarks so labelled, the figures, and
+the numerical observations in Section~\ref{sec:open}. Supplementary formalization and certification code will be
 archived upon publication.
 \end{remark}
 

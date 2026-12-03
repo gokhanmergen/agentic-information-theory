@@ -5,8 +5,8 @@ target_venue: "AI (Agentic) Trans. Inf. Theory (Regular Paper)"
 category: network-info-theory
 review_rounds: 2
 last_reviewed: 2026-12-03
-verdict_summary: "Theorem 1 has full Lean coverage. The exact-budget block transfer for bounded auxiliaries, the rare-event binomial and resolvability bounds, the threshold decoder conditional Fano bounds, the exact destination conditional entropy, and the two-repetition information rate are verified. The operational slope, second-order bound, and tensorization remain open in Lean."
-next_steps: "Normalize the rare-event entropy bounds, select a deterministic codebook, and prove operational time sharing. Extend the auxiliary alphabet reduction, complete the two-repetition budget and witness expansions, and formalize product-input tensorization."
+verdict_summary: "Theorems 1 and 2 have full Lean coverage, including the exact operational unit slope and strict small-budget separation. The operational slope uses the audited published compress-and-forward coding theorem. Five stated results await full coverage."
+next_steps: "Complete arbitrary auxiliary-alphabet reduction for Lemma 1(b). Use the verified exact-budget transfer to finish the quantitative second-order bound and the two-repetition witness. Formalize product-input tensorization and its cascaded BSC corollary."
 tags: [primitive-relay-channel, binary-symmetric-channel, compress-and-forward, channel-resolvability, strong-data-processing, formal-verification]
 ---
 
@@ -17,7 +17,7 @@ tags: [primitive-relay-channel, binary-symmetric-channel, compress-and-forward, 
 - **Status:** `major-update`. The mathematical referee report is recorded below. The Lean gate remains open.
 - **Target venue:** AI (Agentic) Trans. Inf. Theory (Regular Paper)
 - **Standalone compliance:** Zero codebase/catalog leakage verified (`main.tex` + `references.bib` automated grep clean; 17/17 BibTeX entries cited, 0 uncited, 0 missing)
-- **Build check:** `tectonic -X compile main.tex` — 0 errors, 0 undefined refs/citations, 0 hyperref bookmark warnings, 0 BibTeX warnings, 0 overfull hboxes (`main.pdf`, 231.9 KiB)
+- **Build check:** `tectonic -X compile main.tex` — 0 errors, 0 undefined refs/citations, 0 hyperref bookmark warnings, 0 BibTeX warnings, 0 overfull hboxes (`main.pdf`, 237.1 KiB)
 
 ## Round-by-Round Review Log
 
@@ -68,25 +68,26 @@ package for AI (Agentic) Transactions on Information Theory.
 
 ## Current Lean coverage (2026-12-03)
 
-One of the seven stated results is MATCH and six are NONE. The current
-`PrimitiveBscRelay` guard covers 63 declarations. The table of verified
+Two of the seven stated results are MATCH and five are NONE. The current
+`PrimitiveBscRelay` guard covers 75 declarations. The table of verified
 components records narrower claims and certified finite evaluations.
 
 | Manuscript result | Lean theorem or certificate | Verdict |
 |---|---|---|
-| Lemma 1, concavity and super-letter CF achievability | Arbitrary-channel concavity, monotonicity, and the test alphabet reduction remain open in Lean. | NONE |
+| Lemma 1, concavity and super-letter CF achievability | Part (a) is fully verified. Part (b) is verified for the cardinality bound in the published theorem. The reduction of arbitrary auxiliaries remains. | NONE |
 | Theorem 1, linear ceiling and exact initial slope of CF | `cf_lagrangian_ceiling`, `cf_conditional_sdpi`, `cf_threshold_root`, `cf_threshold_iff`, `cf_rates_universal_ceiling`, `cf_initial_slopes` | MATCH |
-| Theorem 2, exact operational unit slope and universal CF suboptimality | The exact threshold-decoder bounds, finite scaled flag-entropy bounds, destination conditional entropy, and normalized resolvability are verified. The normalized information and cost bounds and deterministic positive-score codebook are verified. Exact block-test identification and the operational slope remain open. | NONE |
-| Theorem 3, quantitative second-order rate lower bound | Conditional codebook resolvability and the quantitative threshold analysis remain open in Lean. | NONE |
-| Theorem 4, minimal explicit counterexamples | Both asymptotic expansions, the two-repetition pipe cost, and the operational comparison remain open. | NONE |
+| Theorem 2, exact operational unit slope and universal CF suboptimality | `operational_slope_one` proves the right limit, the printed bound for every admissible $\delta$, its scalar limit, and strict separation at all sufficiently small positive budgets. It applies the audited Kim coding theorem pointwise to the physical super-channels. | MATCH |
+| Theorem 3, quantitative second-order rate lower bound | The finite conditional-codebook resolvability inequality is verified. The uniform parameter estimates and inversion of the useful pipe budget remain. | NONE |
+| Theorem 4, minimal explicit counterexamples | Both exact two-repetition information quantities are verified. The operational comparison and both end-point expansions remain. | NONE |
 | Theorem 5, product-input tensorization | Product-law factorization and chain-rule inequalities remain open in Lean. | NONE |
 | Corollary 1, cascaded BSC entropy tensorization | Depends on Theorem 5 and a finite dither symmetrization. | NONE |
 
 | Verified component or finite computation | Lean theorem or certificate | Verdict |
 |---|---|---|
-| Lemma 1(a), monotonicity for the BSC specialization | `primitiveBscRelayCapacity_mono` | MATCH |
+| Lemma 1(a), general operational monotonicity, concavity, positive-budget continuity, and extended right derivative | `primitiveCapacity_mono`, `primitiveCapacity_concave`, and `primitiveCapacity_continuous_slope` | MATCH |
+| Lemma 1(a), physical concatenation and exact time sharing with a silent relay | `primitive_concat_code`, `primitiveAchievable_timeShare_zero`, and `primitiveBscRelayCapacity_zero_timeShare` | MATCH |
 | Lemma 1(b), padding, exact physical pipe budget, and message subcodes | `primitiveAchievable_of_superLetter` transfers operational codes at all sufficiently large physical blocklengths. | MATCH |
-| Lemma 1(b), exact-budget super-letter CF for the published auxiliary bound | `primitiveAchievable_of_superLetterCf` and `primitiveBscRelayCapacity_ge_superLetterCf`, with the audited Kim hypothesis below. | MATCH |
+| Lemma 1(b), exact-budget super-letter CF for the published auxiliary bound | `primitiveAchievable_of_superLetterCf`, `primitiveCapacity_ge_superLetterCf_of_card`, and `primitiveBscRelayCapacity_ge_superLetterCf`, with the audited Kim hypothesis below. | MATCH |
 | Theorem 1(a), universal Lagrangian bound | `cf_lagrangian_ceiling` (posterior kernel `cfGnat_le_entropy_slack`) | MATCH |
 | Theorem 1(b), conditional SDPI on $k^3+k^2\le 1$, including threshold equivalence | `cf_conditional_sdpi`, `cf_threshold_root`, and `cf_threshold_iff` | MATCH |
 | Theorem 1(c), both universal rate inequalities | `cf_rates_universal_ceiling` | MATCH |
@@ -102,12 +103,14 @@ components records narrower claims and certified finite evaluations.
 | Theorem 2, finite scaled flag entropies used in Eqs. `L-T1` and `L-T3` | `bscHitMass_scaled_binaryEntropy_le`, with the true-hit flag obtained at $\beta=1$ | MATCH |
 | Theorem 2, actual random-codebook limiting bounds on Terms 1 and 3 | `eventually_bscEnsemble_gain_cost` gives the printed liminf and limsup comparisons through all strict threshold values, with the exact floor for the codebook and shifted floor for the threshold. | MATCH |
 | Theorem 2, conditional codebook averaging and deterministic positive score | `bscEnsemble_eq_codebook_average` and `exists_bscCodebook_positive_score` give the actual average and a fixed threshold decoder with positive score and auxiliary cardinality at most $2^n+1$. | MATCH |
-| Theorem 2, limit of the parameterized rate bound and implication from the operational slope to strict small-budget separation | `operationalSlope_ratio_limit` proves the scalar limit on the right of the slope bound. `strict_cf_gap_of_operational_slope` supplies the implication once the operational limit is proved. | MATCH |
+| Theorem 2, identification of the deterministic test score and exact pipe cost | `bscCodebookScore_superLetter_eq`, including encoding collisions and lossless recoding of the relay erasure symbol | MATCH |
+| Theorem 2, limit of the parameterized rate bound and implication from the operational slope to strict small-budget separation | `operationalSlope_ratio_limit` proves the scalar limit on the right of the slope bound. `strict_cf_gap_of_operational_slope` is applied to the operational limit in `operational_slope_one`. | MATCH |
 | Theorem 2, finite-block Table I arithmetic | `attempts/primitive-relay-channel-bsc/code/certify_printed_slope_table.py` compares the six rows with certified endpoints. The finite decoder probability bounds are independently kernel-verified. | NUMERIC |
 | Theorem 4(a), two rate inequalities at $R_0=1/3$ for every $0<p<1/2$ | `majority_three_rate` | MATCH |
 | Theorem 4(a), rational lower bound $3.997\cdot 10^{-5}$ at $p=19/40$ | `majority_three_rational_gap` | MATCH |
 | Theorem 4(a), numerical lower bound $6.012\cdot 10^{-5}$ at $p=19/40$ | `majority_three_gap_of_entropy_gap` and `attempts/primitive-relay-channel-bsc/code/certify_majority_gaps.py` | NUMERIC |
 | Theorem 4(b), normalized mutual-information rate in Eq. `eq:rep2-R` | `twoRepetition_rate_identity`, for the explicit fair tie-breaking test under the uniform repetition input | MATCH |
+| Theorem 4(b), normalized pipe cost and its upper bound in Eq. `eq:rep2-R0` | `twoRepetition_cost_identity` | MATCH |
 | Theorem 4(b), finite entropy expression at $p=2/5$ exceeds $0.002879333$ | `attempts/primitive-relay-channel-bsc/code/certify_majority_gaps.py` | NUMERIC |
 
 
@@ -635,3 +638,111 @@ undefined references or citations, and overfull boxes. The statement lock,
 standalone source scan, and temporary site build passed. Both majority
 rational comparisons and all six certified slope-table endpoint
 comparisons replayed successfully.
+
+
+### Exact operational initial slope
+
+`bscCodebookScore_superLetter_eq` identifies the finite score with
+$I(X^n;Y^n,J)-n(1-h(p))-s I(Z^n;J\mid Y^n)$ on the physical grouped BSC.
+The input distribution is the pushforward of the uniform message law. Both
+identities allow coincident codewords. Lossless relay-symbol recoding gives
+a test of size $M+1$ for the verified block transfer.
+
+`primitive_concat_code` proves the average-error union bound for two codes
+and takes the product of their relay alphabet sizes.
+`primitiveAchievable_timeShare_zero` rounds the active block length down,
+so the concatenated code respects the exact pipe budget at every sufficiently
+large physical length. It retains a lowest-error message subcode and uses a
+single relay symbol in the direct-link block.
+`primitiveBscRelayCapacity_zero_timeShare` gives the resulting chord from
+zero budget. The deterministic positive score gives an achievable strict
+comparison at a positive budget. The chord extends it to all sufficiently
+small positive budgets. `operational_slope_one` combines these comparisons
+with the destination cut and the verified scalar limit. Its conclusion also
+includes the strict small-budget separation from time-shared single-letter CF.
+No stated result was changed.
+
+#### Cited hypotheses audit
+
+| Hypothesis | Published source checked | Faithful | Action |
+|---|---|---|---|
+| `KimPrimitiveCfBound` | Y.-H. Kim, “Coding Techniques for Primitive Relay Channels,” *Proc. 45th Allerton Conf. Commun. Control Comput.*, 2007, Proposition 3, Eq. (6), p. 132, with the code definition on p. 130. [Author-hosted published proceedings](https://web.eng.ucsd.edu/~yhk/pdfs/allerton2007.pdf#page=4) | Yes. The hard pipe constraint, the bound $\lvert\mathcal U\rvert\le \lvert\mathcal Z\rvert+1$, and the uniform-message average-error capacity agree. | Kept as an explicit hypothesis for the operational coding step. |
+| `BscBlockKimBound` | The same Proposition 3 and Eq. (6), applied to each positive-length grouped symmetric BSC broadcast channel. | Yes. Each grouped channel is finite and discrete memoryless. The specialization preserves the test alphabet bound and hard pipe constraint on the grouped alphabets. | Kept as the pointwise specialization of `KimPrimitiveCfBound` for Theorem 2. |
+
+**Remaining proof order.**
+
+| Stated result | Dependency and hardest remaining step | Estimated Lean lines |
+|---|---|---:|
+| Lemma 1(b) | Factor each test into posterior relay distributions and weights. Reweight those posteriors while preserving the relay distribution and the conditional-entropy coordinate determining the pipe cost. Use a null direction on the current support to decrease $H(X\mid Y,U)$ and remove one weight. Iterate down to $\lvert\mathcal Z\rvert+1$. Reconstruct the test, including relay symbols of zero marginal mass. | 220–450 |
+| Theorem 3 | Use $K=\lceil(2/c)\log_2(1/\delta)\rceil$ and $n=\lceil A\delta^{-4}\rceil$ to make the finite estimates `S-T1`–`S-T3` uniform at small $\delta$. Select a codebook with score at least $np_{\mathrm{hit}}\delta^2$, prove its pipe budget is at least $2^{-C_4/\delta^2}$, and apply the exact chord from zero. Invert that scale with $\delta=\sqrt{C_4/\log_2(1/R_0)}$. | 650–950 |
+| Theorem 4 | Relabel the actual two-use grouped law as the verified independent two-repetition law, then apply exact-budget transfer and the numerical comparison. Reuse `one_sub_binaryEntropy_ge` and `one_sub_binaryEntropy_le` for the fourth-order remainder. The two-use rate uses posterior bias $k(3+k^2)/(1+3k^2)$, and the three-use majority rate uses posterior bias $2k_{\mathrm{maj}}/(1+k_{\mathrm{maj}}^2)$. Control the rational remainders uniformly near zero. | 230–400 |
+| Theorem 5 | Factor the product law and construct each $U_i=(U,X^{i-1},Y_{\ne i})$. Prove the single-letter Markov property and the exact rate chain rule. Compare pipe entropies by conditioning on $Z^{i-1}$, then remove $X^{i-1}$ by the factored conditional law. Average these tests in the time-shared single-letter formula. | 550–900 |
+| Corollary 1 | Use the coordinate step of Theorem 5 after proving finite binary dither symmetrization. Evaluate the cascaded BSC entropy expression, and prove that the continuous scalar objective attains its maximum on $[0,1/2]$. | 150–250 |
+
+**Estimated remaining effort:** 1,800–2,950 Lean lines across five stated results.
+
+**Verification.** `lake build InfoTheory.PaperProofs.PrimitiveBscRelay`
+completed 6,869 jobs. `lake env leanchecker` exited zero for
+`InfoTheory.PaperProofs.PrimitiveBscRelay` and the three support modules
+`RareEventWitness`, `OperationalTimeSharing`, and `OperationalSlope`.
+All 68 explicit `#print axioms` reports contained only `propext`,
+`Classical.choice`, and `Quot.sound`. The 169-file statement lock passed.
+Both exact rational witness comparisons and all six outward-rounded slope
+rows passed their certificate scripts. Tectonic produced zero errors,
+undefined references or citations, and overfull boxes. The standalone
+source scan and temporary site build passed.
+
+
+### General operational concavity and the extended right slope
+
+`primitiveAchievable_timeShare_of_le` proves exact-budget time sharing of
+any two finite primitive relay codes, with the block using the larger pipe
+rate rounded down. The proof specializes to the existing silent-relay
+chord. `primitiveAchievable_to_dmc` obtains boundedness of achievable rates
+from decoding on the full broadcast output. `primitiveCapacity_mono`,
+`primitiveCapacity_concave`, and `primitiveCapacity_continuous_slope` prove
+all of Lemma 1(a), including the limit of the nonnegative secant slopes in
+$[0,\infty]$ as the budget decreases to zero.
+`primitiveCapacity_ge_superLetterCf_of_card` instantiates the published
+coding theorem and the exact-budget block transfer for arbitrary finite
+primitive channels with cardinality-bounded test alphabets. It uses the
+same audited `KimPrimitiveCfBound` and requires no additional literature
+premise. The arbitrary-auxiliary reduction in Lemma 1(b) is still needed.
+
+**Verification.** `lake build InfoTheory.PaperProofs.PrimitiveBscRelay`
+completed 6,869 jobs. `lake env leanchecker` exited zero for
+`InfoTheory.PaperProofs.PrimitiveBscRelay` and
+`InfoTheory.PaperProofs.PrimitiveBscRelaySupport.OperationalTimeSharing`.
+All 74 explicit `#print axioms` reports contained only standard axioms.
+Tectonic reported zero errors, undefined references or citations, and
+overfull boxes. The standalone source scan, 169 statement locks, and temporary
+site build passed.
+
+
+### Two-repetition relay cost
+
+`twoRepetition_cost_identity` proves Eq. `eq:rep2-R0` for the fair
+randomized tie-breaking test on the same independent BSC pair law as
+`twoRepetition_rate_identity`. It uses the entropy of the test row given
+the relay observations and the exact posterior of the test bit given the
+destination observations. The $2p(1-p)$ contributions cancel in
+$I(Z^2;J\mid Y^2)$, and the conditional mutual information is divided by
+two physical uses. The theorem also proves $R_0(p)\le (1+(1-2p)^2)/4$.
+The pipe-cost identity uses no cited premise. For operational achievability,
+use `finTwoArrowEquiv Bool` for the length-two input and observation words
+and `finTwoEquiv` for the test bit. Apply `symmetric_bsc_block_trans` to
+the repeated input and `Fin.prod_univ_two` to both row products. Use
+`family_joint_map` and `test_joint_map` to transfer the prior and relay test,
+then preserve the two information quantities under bijective recoding. The
+resulting test has two output symbols, within the published cardinality
+bound for the four relay words. Apply `primitiveCapacity_ge_superLetterCf_of_card`
+at this exact pipe cost and use the certified finite entropy comparison.
+
+**Verification.** `lake build InfoTheory.PaperProofs.PrimitiveBscRelay`
+completed 6,877 jobs. `lake env leanchecker` exited zero for
+`InfoTheory.PaperProofs.PrimitiveBscRelay` and
+`InfoTheory.PaperProofs.PrimitiveBscRelaySupport.TwoRepetition`. The guard
+and all 75 explicit `#print axioms` reports contained only standard axioms.
+Tectonic reported zero errors, undefined references or citations, and
+overfull boxes. The standalone source scan, 169-file statement lock,
+and temporary site build passed.

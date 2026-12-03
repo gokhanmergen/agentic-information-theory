@@ -3,11 +3,12 @@
 from fractions import Fraction
 from math import isqrt
 
-# Order, independence number, decimal ratio q/alpha², decimal ratio sqrt(q)/alpha.
+# Order, independence number, q/alpha² truncated (rounded down) to four decimals,
+# sqrt(q)/alpha rounded to nearest at four decimals.
 TABLE = [
     (5, 2, "1.2500", "1.1180"),
     (13, 3, "1.4444", "1.2019"),
-    (17, 3, "1.8889", "1.3744"),
+    (17, 3, "1.8888", "1.3744"),
     (29, 4, "1.8125", "1.3463"),
     (37, 4, "2.3125", "1.5207"),
     (41, 5, "1.6400", "1.2806"),
@@ -53,8 +54,9 @@ def main() -> None:
         if not contains_independent_set(q, alpha) or contains_independent_set(q, alpha + 1):
             raise ValueError(f"incorrect independence number for q={q}")
         square_ratio = Fraction(q, alpha**2)
-        if abs(square_ratio - Fraction(ratio)) > half_unit:
-            raise ValueError(f"incorrect q/alpha² rounding for q={q}")
+        # Printed lower bounds must not exceed the exact ratio (outward rounding).
+        if not Fraction(ratio) <= square_ratio < Fraction(ratio) + Fraction(1, 10000):
+            raise ValueError(f"incorrect q/alpha² truncation for q={q}")
         center = Fraction(root_ratio)
         if not (center - half_unit) ** 2 < square_ratio < (center + half_unit) ** 2:
             raise ValueError(f"incorrect sqrt(q)/alpha rounding for q={q}")

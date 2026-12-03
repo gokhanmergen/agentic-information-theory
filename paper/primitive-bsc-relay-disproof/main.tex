@@ -588,6 +588,7 @@ $\overline{R}'_{\CF}(p, 0^+) = R'_{\CF}(p, p, 0^+) = s_p$.
 \end{IEEEproof}
 
 \begin{remark}[Elementary Dobrushin Ceiling]\label{rem:dobrushin}
+\emph{Not formally verified.}
 This argument has not been formally verified.
 An even shorter bound suffices to deduce suboptimality of $\overline{R}_{\CF}$ from
 Theorem~\ref{thm:slope-one} below. For any $p_1, p_2 \in (0, 1/2)$ and any $P_X$, conditioned
@@ -604,6 +605,7 @@ $\overline{R}_{\CF}$ from any scheme with slope $1$.
 \end{remark}
 
 \begin{remark}[Sub-Threshold Exceedance of the Conditional SDPI Ratio]\label{rem:subthreshold}
+\emph{Not formally verified.}
 This argument has not been formally verified.
 Although~\eqref{eq:cond-sdpi} holds for all $p \ge p_0 \approx 0.122561$, it actually
 \emph{fails} for sufficiently small $p$: expanding $G(\mu + \tau)$ to fourth order in
@@ -902,6 +904,7 @@ $\mu_{s_p} := \text{Term 1}_{\mathrm{lb}} - \text{Term 2}_{\mathrm{ub}} - s_p \t
 summarized in Table~\ref{tab:slope-finite-n}.
 
 \begin{remark}[Reconciliation with Published Converses and Kim's Question]\label{rem:converses}
+\emph{Not formally verified.}
 This discussion has not been formally verified.
 Theorem~\ref{thm:slope-one} resolves why every published converse beyond the cut-set
 bound~\cite{WuOzgurXie17,BarnesWuOzgur17,LiuOzgur20,ElGamalGohariNair22} exhibits right-derivative
@@ -1065,6 +1068,7 @@ $R_0 = 2^{-C_4 / \delta^2}$ and yields~\eqref{eq:second-order}.
 \end{IEEEproof}
 
 \begin{remark}[Sharper Second-Order Scaling]\label{rem:sharper-second-order}
+\emph{Not formally verified.}
 This argument has not been formally verified.
 Retaining the geometric-series lower bound $p_{\mathrm{hit}} = \Theta(b(w_0)/\delta)$ in Step~1
 of Theorem~\ref{thm:second-order} reduces the required blocklength from $n = \Theta(\delta^{-4})$
@@ -1249,21 +1253,16 @@ Lean~4~\cite{MouraUllrich21} with Mathlib~\cite{Mathlib20} verifies the
 Lagrangian bound, conditional SDPI, both rate inequalities, and both CF right derivatives in
 Theorem~\ref{thm:cf-ceiling}, together with the three-repetition coding reduction,
 rate inequalities, and rational separation in Theorem~\ref{thm:minimal-witnesses}(a).
-It also verifies physical block transfer for the auxiliary sizes in the
-published CF bound. For the binary symmetric channel it verifies pipe-rate
-monotonicity, the destination cut, the scalar limit in~\eqref{eq:slope-delta},
-the finite-codebook false-alarm and output-divergence bounds
-in~\eqref{eq:F1} and~\eqref{eq:T2}, and the vanishing normalized divergence
-in~\eqref{eq:L-T2}. Lean also verifies the binary type probability bound,
-the resulting finite bounds on the scaled flag entropies, the conditional
-Fano bounds for the actual threshold-erasure decoder, the destination
-conditional entropy identity, the normalized information and entropy bounds
-in~\eqref{eq:L-T1} and~\eqref{eq:L-T3}, the deterministic positive-score
-codebook selection, and the two-repetition information rate.
-The two printed majority-witness entropy evaluations have exact-rational
-certificates. Operational concavity, the extension to arbitrary auxiliary
-sizes, the operational initial slope, the second-order bound, witness expansions,
-the two-repetition pipe cost and achievability, and tensorization await formal verification.
+For Theorem~\ref{thm:slope-one}, Lean verifies the exact operational slope,
+the parameterized bound, and the strict small-budget comparison with time-shared
+compress-and-forward, using the published compress-and-forward coding
+theorem~\cite[Proposition~3]{Kim07} for the finite block channels. It also
+verifies the two-repetition information rate and pipe cost. The printed finite-block slope bounds and witness entropy comparisons
+have rigorous arithmetic certificates. Lean verifies the operational
+properties in Lemma~\ref{lem:super-cf}(a) for general finite channels. Arbitrary
+auxiliary alphabet reduction, the second-order bound, witness expansions,
+operational achievability for the two-repetition witness, and tensorization
+await formal verification.
 Supplementary proofs and arithmetic certificates are available as an archival artifact.
 \end{remark}
 

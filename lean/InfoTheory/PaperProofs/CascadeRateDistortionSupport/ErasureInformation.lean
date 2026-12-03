@@ -242,7 +242,7 @@ private theorem flagged_entropy (P Q : ProbDist A) (ε : ℝ) (he₀ : 0 ≤ ε)
   unfold binaryEntropy shannonEntropy
   ring
 
-private theorem flagged_map (P Q : ProbDist A) (f₀ f₁ : A → B)
+theorem flagged_map (P Q : ProbDist A) (f₀ f₁ : A → B)
     (ε : ℝ) (he₀ : 0 ≤ ε) (he₁ : ε ≤ 1) :
     (flaggedMixture P Q ε he₀ he₁).map (fun a => ((if a.2 then f₁ a.1 else f₀ a.1), a.2)) =
       flaggedMixture (P.map f₀) (Q.map f₁) ε he₀ he₁ := by
@@ -555,24 +555,17 @@ theorem erasure_corner_information_gap_of_saturated_rates
   exact erasure_corner_information_gap P ε he₀ he₁ q hsource hforward hreverse hentropy
 
 
-private theorem corner_erased_saturation
+private theorem corner_erased_information_comparison
     (P : ProbDist (Bool × U × V × Bool))
-    {ε q d₀ : ℝ} (he₀ : 0 < ε) (he₁ : ε < 1) (hq₀ : 0 < q) (hq₁ : q < 1/2)
     (hsource : shannonEntropy (P.map (fun a => a.1)) = 1)
-    (hforward : condMutualInfo (P.map (fun a => (a.1,a.2.2.2,(a.2.1,a.2.2.1)))) = 0)
-    (hfirst : condMutualInfo (erasureJoint (P.map (fun a => (a.1,(a.2.1,a.2.2.1))))
-      ε he₀.le he₁.le) ≤ ε*(1-binaryEntropy q))
-    (hd₀ : 0 ≤ d₀)
-    (hdist : (1-ε)*d₀ + ε*estErrorProb (P.map (fun a => (a.1,a.2.2.2))) id ≤ ε*q) :
-    d₀ = 0 ∧ estErrorProb (P.map (fun a => (a.1,a.2.2.2))) id = q ∧
-      mutualInfo (P.map (fun a => (a.1,(a.2.1,a.2.2.1)))) = 1-binaryEntropy q ∧
-      mutualInfo (P.map (fun a => (a.1,a.2.2.2))) = 1-binaryEntropy q := by
+    (hforward : condMutualInfo (P.map (fun a => (a.1,a.2.2.2,(a.2.1,a.2.2.1)))) = 0) :
+    let PXUV := P.map (fun a => (a.1,(a.2.1,a.2.2.1)))
+    let PXZ := P.map (fun a => (a.1,a.2.2.2))
+    mutualInfo PXZ ≤ mutualInfo PXUV ∧
+      1 - binaryEntropy (estErrorProb PXZ id) ≤ mutualInfo PXZ := by
   let PXUV := P.map (fun a => (a.1,(a.2.1,a.2.2.1)))
   let PXZ := P.map (fun a => (a.1,a.2.2.2))
   let d := estErrorProb PXZ id
-  have hfull : mutualInfo PXUV ≤ 1-binaryEntropy q := by
-    rw [erasure_conditional_mutualInfo] at hfirst
-    exact (mul_le_mul_iff_right₀ he₀).mp hfirst
   have hX : shannonEntropy PXZ.fst = 1 := by
     rw [← project_fst]
     unfold PXZ
@@ -595,6 +588,27 @@ private theorem corner_erased_saturation
       condMutualInfo_nonneg _
     change mutualInfo PXUV - mutualInfo PXZ = _ at hloss
     linarith only [hloss, ha, hb]
+  exact ⟨hdata, hrec⟩
+
+private theorem corner_erased_saturation
+    (P : ProbDist (Bool × U × V × Bool))
+    {ε q d₀ : ℝ} (he₀ : 0 < ε) (he₁ : ε < 1) (hq₀ : 0 < q) (hq₁ : q < 1/2)
+    (hsource : shannonEntropy (P.map (fun a => a.1)) = 1)
+    (hforward : condMutualInfo (P.map (fun a => (a.1,a.2.2.2,(a.2.1,a.2.2.1)))) = 0)
+    (hfirst : condMutualInfo (erasureJoint (P.map (fun a => (a.1,(a.2.1,a.2.2.1))))
+      ε he₀.le he₁.le) ≤ ε*(1-binaryEntropy q))
+    (hd₀ : 0 ≤ d₀)
+    (hdist : (1-ε)*d₀ + ε*estErrorProb (P.map (fun a => (a.1,a.2.2.2))) id ≤ ε*q) :
+    d₀ = 0 ∧ estErrorProb (P.map (fun a => (a.1,a.2.2.2))) id = q ∧
+      mutualInfo (P.map (fun a => (a.1,(a.2.1,a.2.2.1)))) = 1-binaryEntropy q ∧
+      mutualInfo (P.map (fun a => (a.1,a.2.2.2))) = 1-binaryEntropy q := by
+  let PXUV := P.map (fun a => (a.1,(a.2.1,a.2.2.1)))
+  let PXZ := P.map (fun a => (a.1,a.2.2.2))
+  let d := estErrorProb PXZ id
+  have hfull : mutualInfo PXUV ≤ 1-binaryEntropy q := by
+    rw [erasure_conditional_mutualInfo] at hfirst
+    exact (mul_le_mul_iff_right₀ he₀).mp hfirst
+  obtain ⟨hdata, hrec⟩ := corner_erased_information_comparison P hsource hforward
   exact bec_corner_distortion_and_information_eq he₀ he₁ hq₀ hq₁ hd₀
     (estErrorProb_nonneg PXZ id) hdist hfull hdata hrec
 
@@ -648,7 +662,7 @@ private theorem corner_estimation_error (P : ProbDist (Bool × U × V × Bool)) 
       ∑ a, if a.2.2.2 ≠ a.1 then P.pmf a else 0 :=
   hamming_error_of_projection P Prod.fst (fun a => a.2.2.2)
 
-private def retainSource (a : Bool × U × V × Bool) : Bool × (U × V) :=
+def retainSource (a : Bool × U × V × Bool) : Bool × (U × V) :=
   (a.1,a.2.1,a.2.2.1)
 
 private def perfectReconstruction (a : Bool × U × V) : Bool × U × V × Bool :=
@@ -815,7 +829,7 @@ def productErasureBranch (W : Bool → ProbDist (U × V))
         simp_rw [Finset.mul_sum]
       _ = 1 := by norm_num [hs, Fintype.sum_bool]
 
-private theorem productErasureBranch_pmf (W : Bool → ProbDist (U × V))
+theorem productErasureBranch_pmf (W : Bool → ProbDist (U × V))
     (K : U × V → Option Bool → ProbDist Bool) (erased : Bool)
     (x : Bool) (u : U) (v : V) (z : Bool) :
     (productErasureBranch W K erased).pmf (x,u,v,z) =
@@ -903,6 +917,15 @@ theorem flagged_corner_distortion (P₀ P₁ : ProbDist (Bool × U × V × Bool)
   simp_rw [hflag]
   rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum]
 
+/-- The erasure bit is independent of the source and both auxiliaries. -/
+theorem productErasureBranch_common (W : Bool → ProbDist (U × V))
+    (K : U × V → Option Bool → ProbDist Bool) :
+    (productErasureBranch W K false).map retainSource =
+      (productErasureBranch W K true).map retainSource := by
+  apply probability_dist_ext
+  intro a
+  rw [productErasureBranch_source_aux, productErasureBranch_source_aux]
+
 /-- The exact information gap for the product of an arbitrary auxiliary
 kernel and an arbitrary randomized reconstruction kernel at the binary-erasure
 Wyner–Ziv corner. This is the objective of Cuff, Su, and El Gamal, IEEE ISIT
@@ -925,14 +948,81 @@ theorem erasure_corner_information_gap_of_product_form
         t.1.2.2.2,t.1.2.2.1))) - becOuterRate ε q =
       condMutualInfo (J.map (fun t => (t.2,t.1.2.2.2,t.1.2.2.1))) +
         ε * condMutualInfo (P₁.map (fun a => (a.2.1,a.2.2.2,(a.1,a.2.2.1)))) := by
-  have hcommon : (productErasureBranch W K false).map retainSource =
-      (productErasureBranch W K true).map retainSource := by
-    apply probability_dist_ext
-    intro a
-    rw [productErasureBranch_source_aux, productErasureBranch_source_aux]
   rw [flagged_corner_distortion] at hdist
   exact erasure_corner_information_gap_of_arbitrary_branches _ _ he₀ he₁ hq₀ hq₁
-    hcommon (productErasureBranch_uniform W K) (productErasureBranch_forward W K) hfirst hdist
+    (productErasureBranch_common W K) (productErasureBranch_uniform W K) (productErasureBranch_forward W K) hfirst hdist
+
+/-- Equality at the corner for the conventional product law. The true
+conditional reconstruction error, first mutual information and Markov
+condition are the inputs to the reverse-channel identification. -/
+theorem erasure_corner_product_saturation
+    (W : Bool → ProbDist (U × V)) (K : U × V → Option Bool → ProbDist Bool)
+    {ε q : ℝ} (he₀ : 0 < ε) (he₁ : ε < 1) (hq₀ : 0 < q) (hq₁ : q < 1/2)
+    (hfirst : condMutualInfo ((flaggedMixture (productErasureBranch W K false)
+      (productErasureBranch W K true) ε he₀.le he₁.le).map
+        (fun t => (t.1.1,(t.1.2.1,t.1.2.2.1),cornerObservation t))) ≤ ε*(1-binaryEntropy q))
+    (hdist : estErrorProb ((flaggedMixture (productErasureBranch W K false)
+      (productErasureBranch W K true) ε he₀.le he₁.le).map
+        (fun t => (t.1.1,t.1.2.2.2))) id ≤ ε*q) :
+    let P₀ := productErasureBranch W K false
+    let P₁ := productErasureBranch W K true
+    P₀.map (fun a => (a.2.2.2,a.2.2.1)) = P₁.map (fun a => (a.1,a.2.2.1)) ∧
+    estErrorProb (P₁.map (fun a => (a.1,a.2.2.2))) id = q ∧
+    shannonEntropy (P₁.map Prod.fst) = 1 ∧
+    condMutualInfo (P₁.map (fun a => (a.1,a.2.2.2,(a.2.1,a.2.2.1)))) = 0 ∧
+    mutualInfo (P₁.map (fun a => (a.1,(a.2.1,a.2.2.1)))) = 1-binaryEntropy q := by
+  let P₀ := productErasureBranch W K false
+  let P₁ := productErasureBranch W K true
+  have hcommon := productErasureBranch_common W K
+  have hSource := productErasureBranch_uniform W K
+  have hForward := productErasureBranch_forward W K
+  rw [flagged_corner_distortion] at hdist
+  rw [corner_first_rate P₀ P₁ ε he₀.le he₁.le hcommon] at hfirst
+  obtain ⟨hNoError, hErasedError, hAux, _⟩ := corner_erased_saturation P₁ he₀ he₁ hq₀ hq₁
+    hSource hForward hfirst (estErrorProb_nonneg _ _) hdist
+  have hProj : P₀.map (fun a => (a.2.2.2,a.2.2.1)) =
+      P₁.map (fun a => (a.1,a.2.2.1)) := by
+    rw [perfect_reconstruction_marginal P₀ P₁ hcommon hNoError, map_comp_eq]
+    rfl
+  exact ⟨hProj, hErasedError, hSource, hForward, hAux⟩
+
+/-- The Wyner--Ziv first-rate lower bound for the product law at any
+distortion, including randomized reconstruction and the flat zero-rate
+part of the distortion curve. -/
+theorem bec_product_first_rate_ge
+    (W : Bool → ProbDist (U × V)) (K : U × V → Option Bool → ProbDist Bool)
+    {ε D : ℝ} (he₀ : 0 < ε) (he₁ : ε ≤ 1)
+    (hdist : estErrorProb ((flaggedMixture (productErasureBranch W K false)
+      (productErasureBranch W K true) ε he₀.le he₁).map
+        (fun t => (t.1.1,t.1.2.2.2))) id ≤ D) :
+    becWzRate ε D ≤ condMutualInfo ((flaggedMixture (productErasureBranch W K false)
+      (productErasureBranch W K true) ε he₀.le he₁).map
+        (fun t => (t.1.1,(t.1.2.1,t.1.2.2.1),cornerObservation t))) := by
+  let P₀ := productErasureBranch W K false
+  let P₁ := productErasureBranch W K true
+  let d₁ := estErrorProb (P₁.map (fun a => (a.1,a.2.2.2))) id
+  by_cases hd : D/ε ≤ 1/2
+  · rw [flagged_corner_distortion] at hdist
+    have hd₁ : d₁ ≤ D/ε := by
+      apply (le_div_iff₀ he₀).mpr
+      have hnonneg := mul_nonneg (sub_nonneg.mpr he₁)
+        (estErrorProb_nonneg (P₀.map (fun a => (a.1,a.2.2.2))) id)
+      change (1-ε)*estErrorProb (P₀.map (fun a => (a.1,a.2.2.2))) id + ε*d₁ ≤ D at hdist
+      linarith only [hdist, hnonneg]
+    have h₀ : 0 ≤ d₁ := estErrorProb_nonneg _ _
+    have hEntropy : binaryEntropy d₁ ≤ binaryEntropy (D/ε) :=
+      binaryEntropy_strictMonoOn.monotoneOn ⟨h₀,hd₁.trans hd⟩
+        ⟨h₀.trans hd₁,hd⟩ hd₁
+    obtain ⟨hdata, hrec⟩ :=
+      corner_erased_information_comparison P₁ (productErasureBranch_uniform W K)
+        (productErasureBranch_forward W K)
+    rw [corner_first_rate P₀ P₁ ε he₀.le he₁ (productErasureBranch_common W K),
+      erasure_conditional_mutualInfo, becWzRate, min_eq_left hd]
+    apply mul_le_mul_of_nonneg_left _ he₀.le
+    exact (sub_le_sub_left hEntropy _).trans (hrec.trans hdata)
+  · rw [becWzRate, min_eq_right (le_of_not_ge hd), InfoTheory.Known.binaryEntropy_half,
+      sub_self, mul_zero]
+    exact condMutualInfo_nonneg _
 
 end
 
