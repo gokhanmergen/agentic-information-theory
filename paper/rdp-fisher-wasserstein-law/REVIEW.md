@@ -160,15 +160,15 @@ Policy update (2026-12-02): human sign-off is no longer part of the process (AI 
 | Theorems 3–4 | — | NONE |
 | Lemmas 1–5 | — | NONE |
 
-For Theorem 2, unfold `criticalBudget d J D` to (D^2J/(4d^2)). The proof uses the
+For Theorem 2, unfold `criticalBudget d J D` to D²J/(4d²). The proof uses the
 monotonicity and nonnegativity of the overhead and an explicit finite grid, including the
 tail where the limiting profile is exactly zero. The substitution
-(alpha=2dsqrt P/(Dsqrt J)) covers every (Pge0) for (d,J,D>0). The theorem assumes
+α = 2d√P/(D√J) covers every P ≥ 0 for d, J, D > 0. The theorem assumes
 the pointwise expansion rather than an external result. Proving the pointwise expansion
 requires the operational rate–distortion infimum and the short-time MMSE displacement in
 Wasserstein distance. On the covariance side, `fisher_trace_square` uses actual Bochner
-integrals of (L^2) coordinate functions, expands (mathbb E|s+A x|^2), and proves
-that vanishing is equivalent to (s=-Ax) almost surely. First verify the mixed moments
+integrals of L² coordinate functions, expands the expected squared Euclidean norm of s + Ax, and proves
+that vanishing is equivalent to s = −Ax almost surely. First verify the mixed moments
 with compact cutoffs and the weak score (300–600 lines), then the weighted density's
 vanishing weak gradient (250–450 lines). For Theorem 2 the critical dependency remains
 short-time transport and the lower-bound comparison (1,500–2,500 lines after the
