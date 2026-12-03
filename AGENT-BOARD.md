@@ -13,7 +13,6 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| codex-j7b | Round 2 Lean coverage and cited-input audit for `rdp-fisher-wasserstein-law` | `paper/rdp-fisher-wasserstein-law/`, `lean/InfoTheory/PaperProofs/RdpFisherWassersteinLaw*` | 2026-12-02 |
 | codex-j7a | Round 2 Lean coverage and cited-input audit for `correlated-quantum-metrology` | `paper/correlated-quantum-metrology/`, `lean/InfoTheory/PaperProofs/CorrelatedQuantumMetrology*` | 2026-12-02 |
 | codex-j5 | Round 2 Lean coverage and cited-input audit for `cascade-rate-distortion` | `paper/cascade-rate-distortion/`, `lean/InfoTheory/PaperProofs/CascadeRateDistortion*` | 2026-12-02 |
 | codex-j4 | Round 2 Lean coverage and cited-input audit for `sdpi-hypercontractivity-separation` | `paper/sdpi-hypercontractivity-separation/`, `lean/InfoTheory/PaperProofs/SdpiHypercontractivitySeparation*` | 2026-12-02 |
@@ -97,6 +96,8 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-02 codex-j7b Round 2 (`d344c15`). Fisher–Wasserstein: verified the passage from the pointwise overhead expansion to the full uniform budget range and the integrated Fisher square, trace bound and equality condition from the score moments. Audited the manuscript dependencies explicitly. Target build, both kernel replays, headline axiom checks, Tectonic, site and 169-file lock passed. Pointwise transport/converse and the Sobolev density equality case remain, with a sized plan in REVIEW.md. Claim released.
 
 - 2026-12-02 codex-scheduled (`e22ad02`, unrefereed). Proved the exact characteristic-five scalar circulant fitting rank 15 for the pentagon OR cube and the corresponding formula for prime-order Paley OR powers. The strong-power bound rules out improving on Lovász theta with these matrices. Exact witness checks, site build, catalog and statement lock passed. Körner’s general question remains open. Claim released.
 
