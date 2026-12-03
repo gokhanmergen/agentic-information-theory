@@ -92,6 +92,11 @@ $\mmse(X,\gamma) := \E[(X - \E[X \mid \sqrt{\gamma}X + Z])^2]$ via
 \begin{equation}\label{eq:immse}
   \frac{d}{d\gamma} I(X;\sqrt{\gamma}X + Z) = \frac{1}{2}\mmse(X,\gamma).
 \end{equation}
+Equivalently, with $Y=\sqrt{\gamma}X+Z$, the MMSE is the infimum of
+$\E[(X-g(Y))^2]$ over measurable real-valued estimators $g$.
+Conditional-expectation orthogonality gives
+$\E[(X-g(Y))^2]=\mmse(X,\gamma)+\E[(\E[X\mid Y]-g(Y))^2]$
+for each estimator of finite risk, and the conditional mean attains the infimum.
 Building on~\eqref{eq:immse}, Wu and Verd\'u~\cite{WuVerdu11} introduced the
 lower and upper \emph{MMSE dimensions} of a real-valued random variable $X$:
 \begin{equation}\label{eq:mmse-dim-def}
@@ -239,21 +244,19 @@ below.
 \end{theorem}
 
 \begin{remark}[Formal verification]
-The supplementary Lean~4 proofs verify the Rademacher identity and bound,
-the lower bound on $\overline D(C_M)$, and midpoint failure for $M\ge 22$
-and $M\ge 19$. Strict oscillation for $M\ge 5$ uses the published profile
-and continuity. Lean checks the interval comparison given the scalar
-single-crossing property and strict scaled-MMSE bounds. It verifies affine
-equivariance and the independent-summand bound. For the finite Cantor
-approximation, Lean verifies the posterior-risk integral, reflection
-symmetry, and the composite midpoint bounds with the omitted Gaussian tail.
-It also checks the fine-tail risk bounds written in terms of the residual's
-second moment. For the cluster estimate, Lean verifies measurable
-nearest-cluster selection and the pointwise landing and error bounds.
-Certified interval arithmetic proves the finite inequalities in
-Theorem~\ref{thm:c3-cert} and the printed Riemann bound. The residual
-second moment, the integrated cluster bound, the dimension transfer,
-and the asymptotic rates remain open in Lean.
+Supplementary Lean~4 proofs verify the Rademacher identity and bound,
+the lower bound on $\overline D(C_M)$, and midpoint failure for $M\ge19$.
+Strict oscillation for $M\ge5$ uses the published profile and
+positive-SNR continuity. The proofs verify the closed-form residual
+moment, both fine-tail comparisons, and the integrated cluster
+estimate. They identify the increasing cluster limit with the published
+log-SNR profile and establish the finite-law quadrature bounds,
+including the lower comparison with the limiting profile and the
+omitted Gaussian observation tail. The $M=3,4$ interval inequalities
+and the printed Riemann bound are numerically proved by certified
+arithmetic. The remaining dimension transfer, strict scaled-MMSE
+bounds for the general interval comparison, and large-base rates await
+formal verification.
 \end{remark}
 
 High-precision non-certified floating-point evaluations (Section~\ref{sec:c3})

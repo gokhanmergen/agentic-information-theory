@@ -569,7 +569,7 @@ the temporary site build, and all 169 statement locks passed.
 | Stated result | Lean theorem, publication, or certificate | Verdict |
 |---|---|---|
 | Lemma 1, strong-power entropy regularization | `complementaryGraphEntropy_eq_kornerStrongRateInf`, with the audited Körner coding and CKLMS packing theorems on finite word alphabets | MATCH |
-| Proposition 1, theta and minrank bounds | — | NONE |
+| Proposition 1, theta and minrank bounds | `theta_compl_union_barriers` with the audited Knuth OR-product identity, and `haemersMinrank_compl_union_le` over every field | MATCH |
 | Proposition 2, blowup and OR-product reductions | `strongPower_blowup_chromatic_eq`, `strongPower_blowup_fractional_eq`, `orProd_chromatic_le_of_union_subadd`, `orProd_capacity_ge_of_union_subadd` with the audited vertex-transitive identity | MATCH |
 | Theorem 1, universal independence and Euler count | `theorem1a`, `theorem1b`, `theorem1c` | MATCH |
 | Lemma 2, bipartite forest realization | `lemma2_bipartite_forest` | MATCH |
@@ -583,7 +583,7 @@ the temporary site build, and all 169 statement locks passed.
 | Theorem 4, all powers, capacity and asymptotic chromatic number | `theorem4_indepNumber`, `theorem4_shannonCapacity`, `theorem4_asymptoticChromatic` with the audited vertex-transitive identity | MATCH |
 | Theorem 5, general finite-block ratio and asymptotic lower bound | `orSquare_fractional_lower` proves the fractional chromatic numerator bound before the vertex-transitive specialization | NONE |
 | Finite Paley checks in Theorem 5 | `code/certify_paley.py` | NUMERIC |
-| Theorem 6, ceiling and three-factor comparison | `theorem6b` verifies part (b) | NONE |
+| Theorem 6, ceiling and three-factor comparison | `theorem6a_card`, `coordinateFactorized_cover_lower`, and `coordinateFactorized_rpow_le` verify the forest ceiling in (a). `theorem6b` verifies (b). | NONE |
 
 ### Cited hypotheses audit
 
@@ -593,6 +593,7 @@ the temporary site build, and all 169 statement locks passed.
 | `CKLMSPacking` | I. Csiszár, J. Körner, L. Lovász, K. Marton and G. Simonyi, *Combinatorica* 10(1), 1990, Lemma 8 and eq. (4), pp. 33–34, with the base-2 convention on p. 28. [Published version](https://www.renyi.hu/~simonyi/csklms.pdf) | Yes. Containment vectors for probability laws on independent sets give the vertex-packing polytope exactly. Positive-mass letters must have positive containment probabilities. Terms with zero source mass can be omitted. The Lean mutual-information definition matches eq. (4). | Kept. Used in the converse and the block subadditivity proof. |
 | `CKLMSSplitting` | Csiszár et al., *Combinatorica* 10(1), 1990, Theorem 2, pp. 29–30. [Published version](https://www.renyi.hu/~simonyi/csklms.pdf) | Yes. Applies to a finite perfect graph and its complement at the same source law. | Kept in Corollary 2. |
 | `TransitiveRateIdentity` | P. Koulgi, E. Tuncel, S. L. Regunathan and K. Rose, Proc. Canadian Workshop on Information Theory, 2001, Sec. III, eq. (12). | Yes. The exponentiated vertex-transitive rate is the vertex count divided by the strong-power Shannon capacity. See the Round 2 source comparison. | Kept in the OR-product reduction and Theorem 4. |
+| `KnuthOrProduct` | D. E. Knuth, *Electron. J. Combin.* 1(1), 1994, A1, Sec. 21, eq. (21.3), with eq. (20.4) and Sec. 5, eqs. (5.1)–(5.2). [Published journal PDF](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v1i1a1/pdf/). | Yes. Unit weights in both factors give unit weights on the product. Equation (21.2) uses adjacency in at least one factor, and (5.2) at unit weight gives the same unit-vector reciprocal-squared handle objective used in Lean. An orthogonal change of basis takes a unit handle to the first coordinate. | Kept as the exact published OR-product formula in the asymptotic comparison. |
 
 ### Regularized entropy
 
@@ -615,9 +616,9 @@ retained-set rate and removes the error tolerance.
 two disjoint consecutive blocks with their exact iid marginals.
 Fekete's lemma gives the limit.
 
-The Corollary 1 proof described the error limit as a supremum, although
-the bound holds at every block size and both optimizations are infima.
-The text now gives the correct direction. Theorem 6(a) now explicitly
+The Corollary 1 proof now spells out which optimization applies to
+each conclusion. Each rate upper bound takes an infimum over block
+lengths. The rate lower bound for Shannon capacity takes a supremum. Theorem 6(a) now explicitly
 requires positive block length. At zero length the whole empty-word
 alphabet is a coordinate-factorized independent set of size one, while
 the former bound gives at most \(4/5\). The stated lower bound on covering
@@ -630,3 +631,74 @@ axiom reports list only `propext`, `Classical.choice`, and `Quot.sound`.
 Tectonic produced a PDF with zero errors, undefined references or
 citations, and overfull boxes. Both exact arithmetic scripts, all 169
 statement locks, and the temporary site build passed.
+
+
+### Theta and minrank
+
+`lovaszTheta_compl_union_le` takes infima of the tensor
+representation bounds, so it uses no optimization attainment premise.
+`lovaszTheta_compl_le_asymptoticChromatic` proves the complement and
+strong-power relation, converts each coloring into an orthonormal
+representation, and uses the audited OR-product identity. The
+conjunction in `theta_compl_union_barriers` gives both inequalities in
+the statement, along with the strict Lovász gap if subadditivity
+fails. `haemersMinrank_compl_union_le` uses a rank factorization through
+the range of each fitting matrix and restricts its Kronecker product
+to diagonal vertices. The definitions use any field, nonzero
+diagonal, and zeros at nonadjacent distinct vertices. They impose no
+symmetry on the fitting matrices.
+
+The references in the coding and entropy-splitting docstrings now
+point to CKLMS Lemma 8 and equation (4) for the mutual-information
+identity. CKLMS Theorem 1 concerns convex corners and is a different
+statement. Koulgi et al.'s Definition 5 and the text following
+equation (18) were checked in the [published journal PDF](https://web.ece.ucsb.edu/publications/rose/pubs/pub40-T-IT1-03.pdf).
+
+
+### Remaining work
+
+| Result | Approximate Lean lines | Missing proof infrastructure and hardest step |
+|---|---:|---|
+| Corollary 1 | 180–320 | Specialize the Euler law to point masses and use the fractional-rate infimum. Prove the clique lower bound and the perfect and bipartite specializations. Instantiate the Kneser clique and capacity comparison from the published Lovász Theorem 13 and Corollary 7 at the correct range. |
+| Corollary 3 | 250–430 after the vertex-transitive fractional quotient | Specialize both laws at two, then derive the exact powers and asymptotic value from a complement isomorphism and Lovász Theorem 8. Transport the square-tight property across disjoint copies and blowups. The main combinatorial work is the disjoint-copy equivalence and invariance. |
+| Theorem 3(b)–(c) | 450–800 after the vertex-transitive fractional quotient | Relate the least eigenvalue of the real adjacency matrix to the three periods. Mathlib has Fourier theory on `ZMod` and Hermitian eigenvalues, but no ready-made Cayley-graph diagonalization. The spectral bridge is the main step. Then instantiate the regular, edge-transitive Lovász formula, specialize the Euler laws and connect the exact-arithmetic strict comparisons. An alternate bridge is to certify the characteristic polynomial `(x-4)(x^3+x^2-4x+1)^4` by exact matrix-power traces, then apply Mathlib’s `Matrix.IsHermitian.roots_charpoly_eq_eigenvalues` to connect the existing brackets to the least eigenvalue. |
+| Theorem 5 | 350–600 | Prove the fractional quotient by averaging maximum independent sets over the finite automorphism group and counting incidences. Use it with self-complementary even powers to specialize the verified numerator bound. The other main step is formalizing the abelian Cayley coloring and linking the Paley construction to the published prime-field clique bound. |
+| Theorem 6(c) | 350–650 | Formalize the Schrijver semidefinite objective, the pentagon Gram witness and its tensor powers, and the finite triple-square bound from the clique-slice inequality. The PSD tensor witness and its connection to the theta definition are the main remaining steps. |
+
+Remaining effort is approximately 1,580–2,800 lines with the cited
+deep results taken in their published form.
+
+The Proposition 1 build completed 6,919 jobs. The main module and
+`Minrank`, `Theta`, and `Perfect` passed separate kernel replays. All
+five new axiom reports list only `propext`, `Classical.choice`, and
+`Quot.sound`. Tectonic, all 169 statement locks, the two exact
+arithmetic scripts, and the temporary site build passed.
+
+
+### Coordinate-factorized forest ceiling
+
+`theorem6a_card` uses exactly the universal independence premise of
+Theorem 6(a). Each attained block label indexes a nonempty block,
+and all time-factor coordinates are assigned to exactly one tagged
+block. The coordinate extraction map is a bijection onto the
+Cartesian product, giving the stated product cardinality. The cycle
+orientation from Theorem 1 produces two words using projections
+`(0,1)` on the assigned factor and `(0,2)` on every other factor.
+Every projected block set is independent, so a cycle contradicts
+universal independence. The Euler budget and the per-block pentagon
+estimate give the exact \(4/5\) factor. `coordinateFactorized_rpow_le`
+also gives the rate bound at every positive block length.
+
+`coordinateFactorized_cover_lower` sums every fractional-cover
+constraint, with a possibly different forest for each positive-weight
+set. Every finite partition can be represented by labels in
+`Fin K`, for example by labeling each block with its least element.
+The result has the stated \(5/4\) factor and block-length exponent.
+This package introduces no literature premises.
+
+The scoped build completed 6,921 jobs. The main module and
+`CoordinateCeiling` passed separate kernel replays. All seven new
+axiom reports list only `propext`, `Classical.choice`, and `Quot.sound`.
+Tectonic reported zero errors, undefined references or citations, and
+overfull boxes. Both exact arithmetic scripts, all 169 statement
+locks, the source scan, and the temporary site build passed.

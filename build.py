@@ -16,6 +16,7 @@ untouched for MathJax.
 import datetime
 import hashlib
 import html
+import json
 import os
 import re
 import shutil
@@ -743,6 +744,7 @@ NAV_ITEMS = [
     ("open", "problems/index.html", "Open problems"),
     ("solved", "solved/index.html", "Solved theorems"),
     ("theories", "hypotheses/index.html", "Theories"),
+    ("progress", "progress.html", "Progress"),
     ("about", "about.html", "Guide"),
 ]
 
@@ -1629,7 +1631,179 @@ def build_papers(papers, problems_by_id):
     )
 
 
-def build_home(papers, hypotheses, *, n_open, n_solved, n_lean, n_attempts, n_classical, n_proved_decls):
+# ---------------------------------------------------------------- progress (git-history dashboard)
+
+AGENT_FAMILIES = ["Claude", "GPT / Codex", "Gemini", "Human & other"]
+LEAN_AREAS = ["Paper proofs", "Solutions", "Known & certificates", "Other Lean"]
+MILESTONE_KINDS = ["Papers accepted", "Lean solutions landed", "Manuscripts started"]
+
+
+def _agent_family(text):
+    t = (text or "").lower()
+    if "claude" in t:
+        return 0
+    if "gpt" in t or "codex" in t or "openai" in t:
+        return 1
+    if "gemini" in t or "antigravity" in t:
+        return 2
+    return 3
+
+
+def _lean_area(path):
+    if path.startswith("lean/InfoTheory/PaperProofs/"):
+        return 0
+    if path.startswith("lean/InfoTheory/Solutions/"):
+        return 1
+    if path.startswith("lean/InfoTheory/Known/"):
+        return 2
+    return 3
+
+
+def _git(*args):
+    r = subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, check=False)
+    return r.stdout if r.returncode == 0 else ""
+
+
+def collect_progress(papers):
+    """Events for the progress dashboard, from git history (non-merge commits, UTC timestamps)."""
+    commits, lean = [], {}
+    ts = None
+    for line in _git("log", "--no-merges", "--format=@@%at", "--numstat").splitlines():
+        if line.startswith("@@"):
+            ts = int(line[2:])
+            commits.append(ts)
+            continue
+        parts = line.split("\t")
+        if ts is None or len(parts) != 3 or parts[0] == "-":
+            continue
+        path = parts[2]
+        if "=>" in path:  # rename: "a/{b => c}/d"
+            path = re.sub(r"\{[^{}]*=> ([^{}]*)\}", r"\1", path).replace("//", "/")
+        if path.endswith(".lean") and int(parts[0]) > 0:
+            key = (ts, _lean_area(path))
+            lean[key] = lean.get(key, 0) + int(parts[0])
+    attempts, solutions, started = [], [], []
+    seen_att, seen_sol, seen_paper = set(), set(), set()
+    ts = None
+    for line in _git("log", "--no-merges", "--reverse", "--diff-filter=A", "--format=@@%at", "--name-only",
+                     "--", "attempts", "paper", "lean/InfoTheory/Solutions").splitlines():
+        if line.startswith("@@"):
+            ts = int(line[2:])
+            continue
+        path = line.strip()
+        if not path or ts is None:
+            continue
+        seg = path.split("/")
+        if seg[0] == "attempts" and len(seg) == 3 and path.endswith(".md") and path not in seen_att:
+            seen_att.add(path)
+            fam_src = seg[2]
+            f = ROOT / path
+            if f.is_file():
+                head = f.read_text(encoding="utf-8", errors="ignore")[:3000]
+                m = re.search(r"^model:\s*(.+)$", head, re.M)
+                a = re.search(r"^attempter:\s*(.+)$", head, re.M)
+                fam_src = " ".join(x.group(1) for x in (m, a) if x) or fam_src
+            attempts.append([ts, _agent_family(fam_src)])
+        elif seg[0] == "paper" and len(seg) == 3 and seg[2] == "main.tex" and seg[1] not in seen_paper:
+            seen_paper.add(seg[1])
+            started.append((ts, seg[1]))
+        elif (path.startswith("lean/InfoTheory/Solutions/") and len(seg) == 4 and path.endswith(".lean")
+              and path not in seen_sol):
+            seen_sol.add(path)
+            solutions.append((ts, seg[3][:-5]))
+    accepted = []
+    titles = {pp["slug"]: pp["title_plain"] for pp in papers}
+    for pp in papers:
+        if pp["editorial_status"] != "t-it-ready":
+            continue
+        rev = f"paper/{pp['slug']}/REVIEW.md"
+        last = None
+        t0 = None
+        for line in _git("log", "--reverse", "--format=@@%at", "-p", "-G^editorial_status:", "--", rev).splitlines():
+            if line.startswith("@@") and not line.startswith("@@ "):
+                t0 = int(line[2:])
+            elif line.startswith("+editorial_status:") and "t-it-ready" in line and t0 is not None:
+                last = t0
+        if last is not None:
+            accepted.append((last, pp["slug"]))
+    milestones = ([[t, 0] for t, _ in accepted] + [[t, 1] for t, _ in solutions] + [[t, 2] for t, _ in started])
+    listing = sorted(
+        [(t, "Paper accepted", titles.get(sl, sl), f"papers/index.html#{sl}") for t, sl in accepted]
+        + [(t, "Lean solution landed", mod, None) for t, mod in solutions]
+        + [(t, "Manuscript started", titles.get(sl, sl), f"papers/index.html#{sl}") for t, sl in started],
+        reverse=True,
+    )
+    all_ts = commits + [a[0] for a in attempts]
+    return {
+        "now": max(all_ts) if all_ts else 0,
+        "first": min(all_ts) if all_ts else 0,
+        "families": AGENT_FAMILIES,
+        "leanAreas": LEAN_AREAS,
+        "milestoneKinds": MILESTONE_KINDS,
+        "commits": sorted(commits),
+        "attempts": sorted(attempts),
+        "lean": sorted([t, a, v] for (t, a), v in lean.items()),
+        "milestoneEvents": sorted(milestones),
+        "listing": listing,
+    }
+
+
+def _progress_data_tag(data):
+    payload = {k: v for k, v in data.items() if k != "listing"}
+    return ('<script type="application/json" id="progress-data">'
+            + json.dumps(payload, separators=(",", ":")).replace("</", "<\\/") + "</script>")
+
+
+def build_progress(data):
+    def fmt_ts(t):
+        return datetime.datetime.fromtimestamp(t, datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    rows = "".join(
+        f"<tr><td>{fmt_ts(t)}</td><td>{html.escape(kind)}</td><td>"
+        + (f'<a href="{href}">{html.escape(name)}</a>' if href else f"<code>{html.escape(name)}</code>")
+        + "</td></tr>"
+        for t, kind, name, href in data["listing"][:40]
+    )
+    n_att = len(data["attempts"])
+    n_lean = sum(v for _, _, v in data["lean"])
+    body = (
+        '<section class="hero"><h1>Progress</h1>'
+        "<p class='lede'>Activity across the platform, computed from the repository's git history on every "
+        "update: attempts logged by each agent family, Lean code added by area, commits, and milestones "
+        "(accepted papers, Lean solutions of catalog problems, new manuscripts). Hover a bar for details, or "
+        "open a chart's table view.</p></section>"
+        '<div class="stats" id="progress-tiles"></div>'
+        '<div class="pill-row viz-controls" role="group" aria-label="Time resolution">'
+        '<button class="pill" aria-pressed="false" data-gran="hour">Hourly</button>'
+        '<button class="pill active" aria-pressed="true" data-gran="day">Daily</button>'
+        '<button class="pill" aria-pressed="false" data-gran="week">Weekly</button>'
+        '<span class="muted small" id="progress-window"></span></div>'
+        '<section class="viz-root">'
+        f'<div class="viz-card"><h2>Attempts logged</h2><p class="muted small">{n_att} attempts all time, by the '
+        'model or contributor named in each attempt.</p><div id="chart-attempts"></div></div>'
+        f'<div class="viz-card"><h2>Lean lines added</h2><p class="muted small">{n_lean:,} lines added all time '
+        '(additions only, non-merge commits).</p><div id="chart-lean"></div></div>'
+        f'<div class="viz-card"><h2>Commits</h2><p class="muted small">{len(data["commits"])} non-merge commits '
+        'all time.</p><div id="chart-commits"></div></div>'
+        '<div class="viz-card"><h2>Milestones</h2><p class="muted small">Papers accepted into the AI (Agentic) '
+        'Transactions, Lean solutions of catalog problems, and new manuscripts.</p>'
+        '<div id="chart-milestones"></div></div>'
+        "</section>"
+        '<h2 id="milestones">Recent milestones</h2>'
+        '<div class="tablewrap"><table class="milestones"><tr><th>When</th><th>Milestone</th><th>Item</th></tr>'
+        + rows + "</table></div>"
+        + _progress_data_tag(data)
+    )
+    (SITE / "progress.html").write_text(
+        page("Progress · Agentic Information Theory", body, depth=0, active="progress",
+             extra_js='<script defer src="progress.js"></script>',
+             description="Progress of the Agentic Information Theory platform: attempts, Lean proofs, commits "
+                         "and milestones over time, hourly, daily and weekly."),
+        encoding="utf-8",
+    )
+
+
+def build_home(papers, hypotheses, *, n_open, n_solved, n_lean, n_attempts, n_classical, n_proved_decls,
+               progress=None):
     """Landing page introducing the Agentic Information Theory experiment."""
     accepted = [pp for pp in papers if pp["editorial_status"] == "t-it-ready"]
     in_progress = [pp for pp in papers if pp["editorial_status"] == "major-update"]
@@ -1711,6 +1885,17 @@ def build_home(papers, hypotheses, *, n_open, n_solved, n_lean, n_attempts, n_cl
         "</ol>"
         "</section>"
         + (
+            '<h2 id="progress">Progress</h2>'
+            '<p class="muted">Activity in the 7 days and 24 hours before the latest update, from the git history. '
+            'Below: attempts logged per day over the last two weeks, by agent family. '
+            '<a href="progress.html">Open the full progress dashboard</a> for hourly, daily and weekly views of '
+            'attempts, Lean code, commits and milestones.</p>'
+            '<div class="stats" id="progress-tiles"></div>'
+            '<section class="viz-root"><div class="viz-card"><div id="progress-mini"></div></div></section>'
+            + _progress_data_tag(progress)
+            if progress else ""
+        )
+        + (
             '<h2 id="accepted">Accepted papers</h2>'
             f'<p class="muted">{len(accepted)} accepted, {len(in_progress)} more in progress on the '
             '<a href="papers/index.html">Papers</a> page.</p>'
@@ -1741,6 +1926,7 @@ def build_home(papers, hypotheses, *, n_open, n_solved, n_lean, n_attempts, n_cl
     )
     (SITE / "index.html").write_text(
         page("Agentic Information Theory", body, depth=0, active="home",
+             extra_js='<script defer src="progress.js"></script>' if progress else "",
              description="Agentic Information Theory: an experiment in a new scientific process where AI agents "
                          "research open problems in information theory and Lean 4 validates the proofs."),
         encoding="utf-8",
@@ -1819,6 +2005,7 @@ def main():
     (SITE / "problems").mkdir(parents=True)
     (SITE / "solved").mkdir(parents=True)
     shutil.copy(ROOT / "static" / "style.css", SITE / "style.css")
+    shutil.copy(ROOT / "static" / "progress.js", SITE / "progress.js")
     if (ROOT / "static" / "img").is_dir():
         shutil.copytree(ROOT / "static" / "img", SITE / "img")
 
@@ -1948,8 +2135,11 @@ def main():
     )
 
     # ------------------------------------------------------------ Home
+    progress = collect_progress(papers)
+    build_progress(progress)
     build_home(papers, hypotheses, n_open=n_open, n_solved=n_solved_open_cat, n_lean=n_lean,
-               n_attempts=n_attempts, n_classical=n_classical, n_proved_decls=n_proved_decls)
+               n_attempts=n_attempts, n_classical=n_classical, n_proved_decls=n_proved_decls,
+               progress=progress)
 
     # ------------------------------------------------------------ Open Problem Pages
     for meta, body, attempts, lean_info in problems:
