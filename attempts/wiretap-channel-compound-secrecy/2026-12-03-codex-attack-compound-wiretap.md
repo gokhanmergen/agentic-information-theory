@@ -32,8 +32,8 @@ I let Bob's channel reveal an independently drawn selector and then use the corr
       \qquad
       R_{\rm LKPS} = \log_2 q\ \sum_{j\notin\cup_{S\in\mathscr S}S}p_j .
    $$
-   In the two-coordinate fair binary case with singleton eavesdropper sets, the values are $1/2$ and $0$ respectively. Taking $k$ uniformly selected coordinates and all singleton eavesdropper sets gives a gap of $(1-1/k)\log_2 q$.
-4. **[proved]** For any two finite laws on $(V,Z,U)$ sharing the same $(V,U)$ marginal, the conditional information of their fair tagged mixture is their average conditional information. Its difference from the larger branch information is nonpositive. The Lean support module proves this for arbitrary finite auxiliaries.
+   In the two-coordinate fair binary case with singleton eavesdropper sets, the values are $1/2$ and $0$ respectively. A two-letter witness already gives rate $1/4$. Taking $k$ uniformly selected coordinates and all singleton eavesdropper sets gives a gap of $(1-1/k)\log_2 q$.
+4. **[proved]** For any two finite laws on $(V,Z,U)$ sharing the same $(V,U)$ marginal, the conditional information of their fair tagged mixture is their average conditional information. Its difference from the larger branch information is nonpositive. This identity handles arbitrary finite auxiliaries in the frozen single-letter bound.
 
 ## Details
 
@@ -96,7 +96,7 @@ Before encoding, draw the stream messages $L_j\in\mathbb F_q^{m_j}$ as independe
 
 Finally, put $J_0=[k]\setminus\bigcup_{S\in\mathscr S}S$ and $p_0=\sum_{j\in J_0}p_j$. For every input law let $L=\max_S I(V;X_S\mid U)\ge0$. For every covered coordinate $j$, data processing gives $I(V;X_j\mid U)\le L$ since some $S$ contains $j$. For uncovered coordinates the information is at most $\log_2q$. Bob's information is the weighted average of these terms, so the objective is at most $p_0(\log_2q-L)\le p_0\log_2q$. Set all covered coordinates constant and let $V$ be the tuple of the uniform independent uncovered coordinates to attain this value.
 
-For a direct two-letter witness in the two-coordinate fair binary case, take independent fair bits $V,K$ and use $X_1=(K,0)$ and $X_2=(0,K\oplus V)$. Bob learns both shares with probability $1/4$ and otherwise has zero information about $V$. Each fixed-state Eve sees at most one share and has zero leakage. This already gives a per-use gap of $1/8$ without taking any limit.
+For a direct two-letter witness in the two-coordinate fair binary case, draw independent fair bits $A,B$, take $V=A\oplus B$, and send the same pair $(A,B)$ in both uses. Bob learns both coordinates when his two tags differ, with probability $1/2$. When the tags agree, he learns one coordinate, which is independent of $V$. Each fixed-state Eve sees a repeated copy of one coordinate and has zero leakage. This gives rate $1/4$ per use at blocklength two.
 
 ## Verification
 
@@ -124,15 +124,10 @@ assert mixed == [[9, 9, 9, 0], [5, 1, 1, 2]]
 assert 3**(72 * 125) > 2**144 * (2**4 * 5**30 * 7**14)**125
 ```
 
-The [Lean support module](lean/TaggedMixture.lean) kernel-checks the arbitrary-auxiliary tagged-mixture identity and single-letter comparison using only `propext`, `Classical.choice`, and `Quot.sound`. The explicit channel marginals and the two-letter witness are proved above in mathematics. The full disproof of the frozen `Statement` remains unformalized. Replay the support module from the repository root with the Lean dependencies built.
+The [Lean disproof](../../lean/InfoTheory/Solutions/WiretapChannelCompoundSecrecy.lean) uses the two-coordinate instance of Claim 3. It proves a nonpositive frozen LKPS bound for every auxiliary law, verifies the two-use channel factorization against `DMC.power`, computes Bob’s decoded parity-erasure distribution and Eve’s independent marginal by exact finite counts, and derives frozen compound secrecy capacity at least $1/4$. The binary-input example and the general selector family are established by the mathematical arguments above. To replay the Lean disproof, run
 
 ```sh
-cd lean
-out=$(mktemp -d)
-lake env lean --root=../attempts/wiretap-channel-compound-secrecy/lean \
-  -o "$out/TaggedMixture.olean" \
-  ../attempts/wiretap-channel-compound-secrecy/lean/TaggedMixture.lean
-lake env sh -c 'LEAN_PATH="$1:$LEAN_PATH" leanchecker TaggedMixture' sh "$out"
+python3 scripts/verify_proof.py --verify wiretap-channel-compound-secrecy
 ```
 
 ## Dead ends

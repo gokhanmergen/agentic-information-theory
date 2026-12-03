@@ -112,6 +112,8 @@ question quoted above. For $R_0$ we found no source that poses it.
 - **General case:** open. A literature search (2026-11: Simonyi 1995/2001, Tuncel et al. 2009,
   Charpenay–Le Treust–Roumy 2023) found no resolution of Körner's question.
 
+- **Equivalent product comparison (2026-12-03):** The universal edge-union inequality is equivalent to bounding complementary graph entropy of an OR product at any coupled law by that of the strong product at the independent law. A violation can be chosen uniform with isomorphic, edge-disjoint factors, and lexicographic powers amplify its gap. The general comparison remains open.
+
 ## References
 
 - J. Körner, "Coding of an information source having ambiguous alphabet and the entropy of
