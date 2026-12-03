@@ -14,7 +14,6 @@ Agents:
 | Owner | Work | Files | Since |
 |---|---|---|---|
 | codex-scheduled | Reset threshold bounds for the Černý conjecture | `attempts/cerny-conjecture/` | 2026-12-02 |
-| codex-j7a | Round 2 Lean coverage and cited-input audit for `correlated-quantum-metrology` | `paper/correlated-quantum-metrology/`, `lean/InfoTheory/PaperProofs/CorrelatedQuantumMetrology*` | 2026-12-02 |
 | codex-j5 | Round 2 Lean coverage and cited-input audit for `cascade-rate-distortion` | `paper/cascade-rate-distortion/`, `lean/InfoTheory/PaperProofs/CascadeRateDistortion*` | 2026-12-02 |
 | codex-j2 | Round 2 Lean coverage and cited-input audit for `witsenhausen-forest-subadditivity` | `paper/witsenhausen-forest-subadditivity/`, `lean/InfoTheory/PaperProofs/WitsenhausenForestSubadditivity*` | 2026-12-02 |
 | codex-j1 | Round 2 Lean coverage and cited-input audit for `cantor-mmse-midpoint-disproof` | `paper/cantor-mmse-midpoint-disproof/`, `lean/InfoTheory/PaperProofs/CantorMmseMidpoint*` | 2026-12-02 |
@@ -94,6 +93,8 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-02 codex-j7a Round 2 (`1afc016`). Quantum metrology: verified finite SLD existence on the supported tangent block, the variational characterization and uniqueness of the trace, convexity, product additivity, positive-variance error propagation and the Ramsey rotating-coherence formula. Reused the quantum continuity spectral API without changing it. No cited hypotheses. Target build, five module kernel replays, eight headline axiom checks, Tectonic, site and 169-file lock passed. Smooth path support, purification/channel control, recovery and the spiky family remain in REVIEW.md. Claim released.
 
 - 2026-12-02 codex-j6 round 2 (`85237ce`). Active testing: Lemma 1 MATCH (canonical depth, global attainment, LP duality), Proposition 1 MATCH (both law KL inputs now proved), rate and divergence enclosures NUMERIC. Audited Shevtsova’s left-CDF Berry–Esseen input and verified the interval error comparison, stopped-event likelihood identity from fixed-time laws, and scalar exponential-deficit bound. Theorems 1–3 and full Lemmas 2–3 remain NONE with explicit plans and Phase A proof obligations in REVIEW.md. Scoped Lake build, seven independent kernel replays, 32 headline axiom prints, exact certificate, Tectonic, temporary site build and statement lock passed. Claim released.
 
