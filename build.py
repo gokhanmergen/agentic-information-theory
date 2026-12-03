@@ -851,6 +851,11 @@ def make_filter_js(noun="problems", default_sort="updated", default_status="all"
 </script>"""
 
 
+SITE_URL = "https://www.gokhanmergen.com/agentic-information-theory/"
+SOCIAL_IMAGE = SITE_URL + "img/social-card.jpg"
+SOCIAL_IMAGE_ALT = ("Illustration: Claude Shannon conducting a lab of small robot research agents in front of a "
+                    "chalkboard of channel diagrams.")
+
 CSS_VERSION = hashlib.sha256((ROOT / "static" / "style.css").read_bytes()).hexdigest()[:10]
 
 
@@ -871,6 +876,19 @@ def page(title, body_html, depth=0, active="open", extra_js="", description=""):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(desc)}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Agentic Information Theory">
+<meta property="og:title" content="{html.escape(title)}">
+<meta property="og:description" content="{html.escape(desc)}">
+<meta property="og:image" content="{SOCIAL_IMAGE}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{html.escape(SOCIAL_IMAGE_ALT)}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{html.escape(title)}">
+<meta name="twitter:description" content="{html.escape(desc)}">
+<meta name="twitter:image" content="{SOCIAL_IMAGE}">
+<meta name="twitter:image:alt" content="{html.escape(SOCIAL_IMAGE_ALT)}">
 <link rel="stylesheet" href="{rel}style.css?v={CSS_VERSION}">
 {MATHJAX}
 </head>
