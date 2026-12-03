@@ -401,3 +401,51 @@ axioms. The 169-statement lock and temporary site build passed. Tectonic
 reported zero errors, undefined references or citations, and overfull boxes.
 The manuscript source has one formal-verification remark and passed the
 repository-leakage scan.
+
+### Arbitrary erasure branches
+
+| Full paper result | Lean theorem or certificate | Verdict |
+|---|---|---|
+| Theorem 1, outer-region tensorization and finite-alphabet operational characterization | — | NONE |
+| Theorem 2, Gaussian operational converse | — | NONE |
+| Theorem 3, finite-alphabet gap and quantization transfer | — | NONE |
+| Theorem 4, binary-erasure Wyner–Ziv corner | — | NONE |
+| Table I, six Gaussian grid rows | `verification/certify_closed_form_bounds.py` | NUMERIC |
+| Table III, four erasure rows | `verification/certify_closed_form_bounds.py` | NUMERIC |
+| Published CSE inner and outer inclusions | Cuff, Su, and El Gamal, ISIT 2009, Eqs. (3)–(4) and Theorems 3.1 and 4.1 | CITED |
+
+| Checked component | Lean theorem | Verdict |
+|---|---|---|
+| Eq. `bec-exact-gap` for arbitrary conditional laws on both erasure branches under the common source–auxiliary marginal, forward Markov property, and actual first-rate and distortion bounds | `erasure_corner_information_gap_of_arbitrary_branches` | MATCH |
+
+The branch law is the weighted mixture of two arbitrary finite joint laws
+for $(X,U,V,\widehat X)$, with a common $(X,U,V)$ marginal. The observation is
+$Y=X$ on the first branch and the erasure symbol on the second. The proof
+shows the actual first rate equals the independently erased first rate and
+uses binary Fano with the weighted distortion inequality to force zero error
+on the first branch. Exact equality of the two resulting probability laws
+then transfers every information term in `bec-exact-gap` without any
+restriction on randomization or the finite auxiliary alphabets. The new
+proof uses no literature hypothesis.
+
+To complete Theorem 4, first package the conventional cascade factorization
+as the two branch distributions and their common marginal (roughly 60–120
+lines). Next instantiate the explicit outer and two extreme-strategy
+witnesses and compute their cut rates (roughly 150–250 lines). For Eq.
+`bec-term1`, express the conditional information as weighted binary
+relative entropies, apply `pinsker_bool`, and add the uniform quadratic
+upper bound on $1-h_2$ (roughly 200–400 lines). For Eq. `bec-term2`, prove the
+BSC entropy difference is convex on $[0,1]$, apply Jensen at each conditional
+fiber, use the reverse Markov equality, then average over $V$ (roughly
+200–450 lines). Combine the component estimates via the verified
+`bec_gap_from_component_bounds` and time-sharing argument. The conditional
+PMF normalization and entropy averaging are the most substantial remaining
+steps. The editorial status stays `major-update`.
+
+**Verification.** The scoped Lake build completed all 6,423 jobs. Kernel
+replay exited zero on `CascadeRateDistortionSupport.ErasureInformation` and
+`CascadeRateDistortion`, and all fifteen headline axiom prints used only
+standard axioms. The 169-statement lock and temporary site build passed.
+Tectonic reported zero errors, undefined references or citations, and
+overfull boxes. The source leakage scan passed. The 192-bit Arb certificate
+reproduced all six Table I rows and all four Table III rows.

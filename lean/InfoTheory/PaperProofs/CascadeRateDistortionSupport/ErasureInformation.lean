@@ -555,23 +555,18 @@ theorem erasure_corner_information_gap_of_saturated_rates
   exact erasure_corner_information_gap P ε he₀ he₁ q hsource hforward hreverse hentropy
 
 
-/-- Once the nonerased branch is exact, the first-rate and distortion inequalities
-force saturation and give the erasure-corner gap for arbitrary (including
-randomized) erased reconstruction laws with the forward Markov property. -/
-theorem erasure_corner_information_gap_of_bounds
+private theorem corner_erased_saturation
     (P : ProbDist (Bool × U × V × Bool))
-    {ε q : ℝ} (he₀ : 0 < ε) (he₁ : ε < 1) (hq₀ : 0 < q) (hq₁ : q < 1/2)
+    {ε q d₀ : ℝ} (he₀ : 0 < ε) (he₁ : ε < 1) (hq₀ : 0 < q) (hq₁ : q < 1/2)
     (hsource : shannonEntropy (P.map (fun a => a.1)) = 1)
     (hforward : condMutualInfo (P.map (fun a => (a.1,a.2.2.2,(a.2.1,a.2.2.1)))) = 0)
     (hfirst : condMutualInfo (erasureJoint (P.map (fun a => (a.1,(a.2.1,a.2.2.1))))
       ε he₀.le he₁.le) ≤ ε*(1-binaryEntropy q))
-    (hdist : estErrorProb (P.map (fun a => (a.1,a.2.2.2))) id ≤ q) :
-    let J := flaggedMixture P P ε he₀.le he₁.le
-    mutualInfo (J.map (fun t => (t.1.1,t.1.2.2.1))) +
-      condMutualInfo (J.map (fun t => ((t.1.2.1,cornerObservation t),
-        cornerReconstruction t,t.1.2.2.1))) - becOuterRate ε q =
-      condMutualInfo (J.map (fun t => (t.2,cornerReconstruction t,t.1.2.2.1))) +
-        ε * condMutualInfo (P.map (fun a => (a.2.1,a.2.2.2,(a.1,a.2.2.1)))) := by
+    (hd₀ : 0 ≤ d₀)
+    (hdist : (1-ε)*d₀ + ε*estErrorProb (P.map (fun a => (a.1,a.2.2.2))) id ≤ ε*q) :
+    d₀ = 0 ∧ estErrorProb (P.map (fun a => (a.1,a.2.2.2))) id = q ∧
+      mutualInfo (P.map (fun a => (a.1,(a.2.1,a.2.2.1)))) = 1-binaryEntropy q ∧
+      mutualInfo (P.map (fun a => (a.1,a.2.2.2))) = 1-binaryEntropy q := by
   let PXUV := P.map (fun a => (a.1,(a.2.1,a.2.2.1)))
   let PXZ := P.map (fun a => (a.1,a.2.2.2))
   let d := estErrorProb PXZ id
@@ -600,12 +595,195 @@ theorem erasure_corner_information_gap_of_bounds
       condMutualInfo_nonneg _
     change mutualInfo PXUV - mutualInfo PXZ = _ at hloss
     linarith only [hloss, ha, hb]
-  have hD : (1-ε)*0 + ε*d ≤ ε*q := by
+  exact bec_corner_distortion_and_information_eq he₀ he₁ hq₀ hq₁ hd₀
+    (estErrorProb_nonneg PXZ id) hdist hfull hdata hrec
+
+/-- Once the nonerased branch is exact, the first-rate and distortion inequalities
+force saturation and give the erasure-corner gap for arbitrary (including
+randomized) erased reconstruction laws with the forward Markov property. -/
+theorem erasure_corner_information_gap_of_bounds
+    (P : ProbDist (Bool × U × V × Bool))
+    {ε q : ℝ} (he₀ : 0 < ε) (he₁ : ε < 1) (hq₀ : 0 < q) (hq₁ : q < 1/2)
+    (hsource : shannonEntropy (P.map (fun a => a.1)) = 1)
+    (hforward : condMutualInfo (P.map (fun a => (a.1,a.2.2.2,(a.2.1,a.2.2.1)))) = 0)
+    (hfirst : condMutualInfo (erasureJoint (P.map (fun a => (a.1,(a.2.1,a.2.2.1))))
+      ε he₀.le he₁.le) ≤ ε*(1-binaryEntropy q))
+    (hdist : estErrorProb (P.map (fun a => (a.1,a.2.2.2))) id ≤ q) :
+    let J := flaggedMixture P P ε he₀.le he₁.le
+    mutualInfo (J.map (fun t => (t.1.1,t.1.2.2.1))) +
+      condMutualInfo (J.map (fun t => ((t.1.2.1,cornerObservation t),
+        cornerReconstruction t,t.1.2.2.1))) - becOuterRate ε q =
+      condMutualInfo (J.map (fun t => (t.2,cornerReconstruction t,t.1.2.2.1))) +
+        ε * condMutualInfo (P.map (fun a => (a.2.1,a.2.2.2,(a.1,a.2.2.1)))) := by
+  have hD : (1-ε)*0 + ε*estErrorProb (P.map (fun a => (a.1,a.2.2.2))) id ≤ ε*q := by
     simpa only [mul_zero, zero_add] using mul_le_mul_of_nonneg_left hdist he₀.le
-  obtain ⟨_, _, ha, hb⟩ := bec_corner_distortion_and_information_eq he₀ he₁ hq₀ hq₁
-    (show (0:ℝ) ≤ 0 from le_rfl) (estErrorProb_nonneg PXZ id) hD hfull hdata hrec
+  obtain ⟨_, _, ha, hb⟩ := corner_erased_saturation P he₀ he₁ hq₀ hq₁
+    hsource hforward hfirst le_rfl hD
   exact erasure_corner_information_gap_of_saturated_rates P ε he₀.le he₁.le q
     hsource hforward ha hb
+
+
+private theorem corner_estimation_error (P : ProbDist (Bool × U × V × Bool)) :
+    estErrorProb (P.map (fun a => (a.1,a.2.2.2))) id =
+      ∑ a, if a.2.2.2 ≠ a.1 then P.pmf a else 0 := by
+  classical
+  let f (a : Bool × U × V × Bool) := (a.1,a.2.2.2)
+  let g (a : Bool × Bool) : ℝ := if a.2 ≠ a.1 then 1 else 0
+  unfold estErrorProb
+  calc
+    _ = ∑ b, (P.map f).pmf b * g b := by
+      apply Finset.sum_congr rfl
+      intro b _
+      dsimp only [id_eq, g, f]
+      split_ifs <;> ring
+    _ = ∑ a, P.pmf a * g (f a) := (sum_pmf_mul_comp P f g).symm
+    _ = _ := by
+      apply Finset.sum_congr rfl
+      intro a _
+      dsimp only [f, g]
+      split_ifs <;> ring
+
+private def retainSource (a : Bool × U × V × Bool) : Bool × (U × V) :=
+  (a.1,a.2.1,a.2.2.1)
+
+private def perfectReconstruction (a : Bool × U × V) : Bool × U × V × Bool :=
+  (a.1,a.2.1,a.2.2,a.1)
+
+private theorem perfect_reconstruction_marginal (P₀ P₁ : ProbDist (Bool × U × V × Bool))
+    (hCommon : P₀.map retainSource = P₁.map retainSource)
+    (hzero : estErrorProb (P₀.map (fun a => (a.1,a.2.2.2))) id = 0) :
+    P₀ = P₁.map (perfectReconstruction ∘ retainSource) := by
+  classical
+  rw [corner_estimation_error] at hzero
+  let restore := (perfectReconstruction ∘ retainSource : (Bool × U × V × Bool) → _)
+  have hbad (a : Bool × U × V × Bool) (h : a.2.2.2 ≠ a.1) : P₀.pmf a = 0 := by
+    have hle := Finset.single_le_sum
+      (f := fun a => if a.2.2.2 ≠ a.1 then P₀.pmf a else 0)
+      (fun a _ => by
+        split_ifs
+        · exact P₀.nonneg a
+        · exact le_rfl) (Finset.mem_univ a)
+    rw [hzero, ite_eq_left h] at hle
+    exact le_antisymm hle (P₀.nonneg a)
+  have hgood (a : Bool × U × V × Bool) (h : a.2.2.2 = a.1) : restore a = a := by
+    rcases a with ⟨x,u,v,z⟩
+    change z = x at h
+    change (x,u,v,x) = (x,u,v,z)
+    rw [h]
+  have hfixed : P₀.map restore = P₀ := by
+    apply probability_dist_ext
+    intro b
+    rw [map_pmf_apply]
+    calc
+      _ = ∑ a, if a = b then P₀.pmf a else 0 := by
+        apply Finset.sum_congr rfl
+        intro a _
+        by_cases h : a.2.2.2 = a.1
+        · rw [hgood a h]
+        · simp [hbad a h]
+      _ = _ := by simp
+  calc
+    P₀ = P₀.map restore := hfixed.symm
+    _ = (P₀.map retainSource).map perfectReconstruction :=
+      (map_comp_eq P₀ retainSource perfectReconstruction).symm
+    _ = (P₁.map retainSource).map perfectReconstruction := by rw [hCommon]
+    _ = _ := map_comp_eq P₁ retainSource perfectReconstruction
+
+private theorem corner_first_rate (P₀ P₁ : ProbDist (Bool × U × V × Bool))
+    (ε : ℝ) (he₀ : 0 ≤ ε) (he₁ : ε ≤ 1)
+    (hCommon : P₀.map retainSource = P₁.map retainSource) :
+    (flaggedMixture P₀ P₁ ε he₀ he₁).map
+        (fun t => (t.1.1,(t.1.2.1,t.1.2.2.1),cornerObservation t)) =
+      erasureJoint (P₁.map retainSource) ε he₀ he₁ := by
+  classical
+  let P := P₁.map retainSource
+  let obs (t : (Bool × U × V) × Bool) :
+      (Bool × U × V) × Option Bool :=
+    (t.1, if t.2 then none else some t.1.1)
+  have htag : (flaggedMixture P₀ P₁ ε he₀ he₁).map
+      (fun t => (retainSource t.1,t.2)) = flaggedMixture P P ε he₀ he₁ := by
+    have h := flagged_map P₀ P₁ retainSource retainSource ε he₀ he₁
+    have hf : (fun t : (Bool × U × V × Bool) × Bool =>
+        ((if t.2 then retainSource t.1 else retainSource t.1),t.2)) =
+        fun t => (retainSource t.1,t.2) := by
+      funext t
+      simp
+    rw [hf, hCommon] at h
+    exact h
+  have ho : (flaggedMixture P P ε he₀ he₁).map obs =
+      erasureProjection P id Prod.fst ε he₀ he₁ := by
+    apply probability_dist_ext
+    rintro ⟨b, _ | x⟩ <;>
+      simp [obs, map_pmf_apply, Fintype.sum_prod_type, Fintype.sum_bool,
+        flaggedMixture, erasureProjection, mul_ite, Finset.mul_sum, mul_add]
+  unfold erasureJoint
+  rw [← ho, ← htag, map_comp_eq, map_comp_eq]
+  rfl
+
+/-- The conditional-information gap for arbitrary two-branch corner witnesses.
+The conditional laws share the source–auxiliary marginal because the erasure is
+independent of those variables. The nonerased branch is relabeled to the
+canonical law only after the distortion and first-rate bounds force zero error. -/
+theorem erasure_corner_information_gap_of_arbitrary_branches
+    (P₀ P₁ : ProbDist (Bool × U × V × Bool))
+    {ε q : ℝ} (he₀ : 0 < ε) (he₁ : ε < 1) (hq₀ : 0 < q) (hq₁ : q < 1/2)
+    (hCommon : P₀.map (fun a => (a.1,a.2.1,a.2.2.1)) =
+       P₁.map (fun a => (a.1,a.2.1,a.2.2.1)))
+    (hsource : shannonEntropy (P₁.map (fun a => a.1)) = 1)
+    (hforward : condMutualInfo (P₁.map (fun a => (a.1,a.2.2.2,(a.2.1,a.2.2.1)))) = 0)
+    (hfirst : condMutualInfo ((flaggedMixture P₀ P₁ ε he₀.le he₁.le).map
+        (fun t => (t.1.1,(t.1.2.1,t.1.2.2.1),cornerObservation t))) ≤ ε*(1-binaryEntropy q))
+    (hdist : (1-ε)*estErrorProb (P₀.map (fun a => (a.1,a.2.2.2))) id +
+      ε*estErrorProb (P₁.map (fun a => (a.1,a.2.2.2))) id ≤ ε*q) :
+    let J := flaggedMixture P₀ P₁ ε he₀.le he₁.le
+    mutualInfo (J.map (fun t => (t.1.1,t.1.2.2.1))) +
+      condMutualInfo (J.map (fun t => ((t.1.2.1,cornerObservation t),
+        t.1.2.2.2,t.1.2.2.1))) - becOuterRate ε q =
+      condMutualInfo (J.map (fun t => (t.2,t.1.2.2.2,t.1.2.2.1))) +
+        ε * condMutualInfo (P₁.map (fun a => (a.2.1,a.2.2.2,(a.1,a.2.2.1)))) := by
+  change P₀.map retainSource = P₁.map retainSource at hCommon
+  rw [corner_first_rate P₀ P₁ ε he₀.le he₁.le hCommon] at hfirst
+  obtain ⟨hzero, _, haux, hrec⟩ := corner_erased_saturation P₁ he₀ he₁ hq₀ hq₁
+    hsource hforward hfirst (estErrorProb_nonneg _ _) hdist
+  let J₀ := flaggedMixture P₀ P₁ ε he₀.le he₁.le
+  let J₁ := flaggedMixture P₁ P₁ ε he₀.le he₁.le
+  let restore := (perfectReconstruction ∘ retainSource : (Bool × U × V × Bool) → _)
+  let lift (t : (Bool × U × V × Bool) × Bool) :=
+    ((if t.2 then t.1 else restore t.1),t.2)
+  have hrest : P₀ = P₁.map restore := perfect_reconstruction_marginal P₀ P₁ hCommon hzero
+  have hPid : P₁.map id = P₁ :=
+    probability_dist_ext (map_pmf_apply_of_injective P₁ Function.injective_id)
+  have hlift : J₁.map lift = J₀ := by
+    change (flaggedMixture P₁ P₁ ε he₀.le he₁.le).map _
+      = flaggedMixture P₀ P₁ ε he₀.le he₁.le
+    change (flaggedMixture P₁ P₁ ε he₀.le he₁.le).map
+      (fun t => ((if t.2 then id t.1 else restore t.1),t.2)) = _
+    rw [flagged_map P₁ P₁ restore id ε he₀.le he₁.le, ← hrest, hPid]
+  have hXV : J₀.map (fun t => (t.1.1,t.1.2.2.1)) =
+      J₁.map (fun t => (t.1.1,t.1.2.2.1)) := by
+    rw [← hlift, map_comp_eq]
+    congr 1
+    funext t
+    rcases t with ⟨a, _ | _⟩ <;> rfl
+  have hUZ : J₀.map (fun t => ((t.1.2.1,cornerObservation t),t.1.2.2.2,t.1.2.2.1)) =
+      J₁.map (fun t => ((t.1.2.1,cornerObservation t),cornerReconstruction t,t.1.2.2.1)) := by
+    rw [← hlift, map_comp_eq]
+    congr 1
+    funext t
+    rcases t with ⟨a, _ | _⟩ <;> rfl
+  have hEZ : J₀.map (fun t => (t.2,t.1.2.2.2,t.1.2.2.1)) =
+      J₁.map (fun t => (t.2,cornerReconstruction t,t.1.2.2.1)) := by
+    rw [← hlift, map_comp_eq]
+    congr 1
+    funext t
+    rcases t with ⟨a, _ | _⟩ <;> rfl
+  change mutualInfo (J₀.map (fun t => (t.1.1,t.1.2.2.1))) +
+      condMutualInfo (J₀.map (fun t => ((t.1.2.1,cornerObservation t),
+        t.1.2.2.2,t.1.2.2.1))) - becOuterRate ε q =
+      condMutualInfo (J₀.map (fun t => (t.2,t.1.2.2.2,t.1.2.2.1))) + _
+  rw [hXV, hUZ, hEZ]
+  exact erasure_corner_information_gap_of_saturated_rates P₁ ε he₀.le he₁.le q
+    hsource hforward haux hrec
 
 end
 
