@@ -47,6 +47,7 @@ run_cmd do
       ``InfoTheory.PaperProofs.PrimitiveBscRelay.primitiveBscRelayCapacity_le_destinationCut,
       ``InfoTheory.PaperProofs.PrimitiveBscRelay.primitiveBscRelayCapacity_mono,
       ``InfoTheory.PaperProofs.PrimitiveBscRelay.twoRepetition_rate_identity,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.twoRepetition_cost_identity,
       ``InfoTheory.PaperProofs.PrimitiveBscRelay.primitiveAchievable_bsc_iff,
       ``InfoTheory.PaperProofs.PrimitiveBscRelay.primitiveCapacity_bsc_eq,
       ``InfoTheory.PaperProofs.PrimitiveBscRelay.primitiveAchievable_of_superLetter,
