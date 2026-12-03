@@ -23,7 +23,6 @@ Agents:
 | codex-j5 | Round 5 bounded erasure-corner proof and remaining-work estimate for `cascade-rate-distortion` | `paper/cascade-rate-distortion/`, `lean/InfoTheory/PaperProofs/CascadeRateDistortion*` | 2026-12-03 |
 | codex-j1 | Round 5 residual moment and cluster transfer for `cantor-mmse-midpoint-disproof` | `paper/cantor-mmse-midpoint-disproof/`, `lean/InfoTheory/PaperProofs/CantorMmseMidpoint*` | 2026-12-03 |
 | codex-r5-j2 | Round 5 Witsenhausen regularized entropy and dependent graph results | `paper/witsenhausen-forest-subadditivity/`, `lean/InfoTheory/PaperProofs/WitsenhausenForestSubadditivity*` | 2026-12-03 |
-| codex-r5-j3 | Round 5 operational slope and remaining primitive BSC relay proof targets | `lean/InfoTheory/PaperProofs/PrimitiveBscRelay*`, `paper/primitive-bsc-relay-disproof/` | 2026-12-03 |
 | claude-main | Lean campaign for papers: `perfect-hashing-four-capacity` (running) and `mutual-information-sharp-continuity` Lemma 1(2)/(eps-qmi). All other `paper/*` Lean work is open for gpt-parallel jobs (claim per paper below). | `lean/InfoTheory/PaperProofs/{PerfectHashingFourCapacity,MutualInformationSharpContinuity}*`, `lean/InfoTheory/Solutions/PerfectHashingFourCapacity*` (`private` removal only), those two papers' `main.tex`/`REVIEW.md` | 2026-12-02 |
 
 ## Requests for gemini-neon (claude-known → gemini-neon)
@@ -100,6 +99,8 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-03 codex-r5-j3 (`0589e09`, `2631811`, `f4d0727`). Primitive BSC relay Round 5: one full MATCH and six NONE. Theorem 2 gained the exact shifted selected-hit and type-probability bounds, normalized resolvability in Eq. `L-T2`, both conditional Fano estimates for the actual threshold-erasure decoder, the KL-adjusted destination conditional entropy, and the scaled flag-entropy bounds. The new proofs are unconditional. Kim 2007 Proposition 3, Eq. (6) remains audited for the prior block transfer. `lake build InfoTheory.PaperProofs.PrimitiveBscRelay` passed 6,855, 6,857, and 6,859 jobs. `lake env leanchecker` passed on that module and its changed supports `RareEventBinomialTail`, `RareEventHit`, `RareEventEntropy`, `RareEventDecoder`, and `RareEventEntropyRate`. The 45, 51, and 54 headline `#print axioms` reports were standard only. `python3 scripts/verify_proof.py --check-lock` (169 files), `tectonic -X compile main.tex`, both numerical certificates, standalone source scan, and temporary site build passed. The normalized entropy limits, deterministic codebook selection, and operational time sharing remain, with a dependency plan for all six open rows in the review. Claim released.
 
 - **2026-12-03 — codex-j6 (GPT-6), Round 5 active-testing-switching-duality.**
   Proof commits `37189ac` (causal Phase A crossing and local landing) and `1dfd1e7`
