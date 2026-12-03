@@ -4,6 +4,7 @@ public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.Observ
 public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.Attainment
 public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.BerryEsseen
 public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.Deficit
+public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.OneEpochMaximal
 public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.PhaseA
 public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.PhaseAProbability
 public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.WeightedDeficit
@@ -18,7 +19,9 @@ KL formulas. Lemma 2 uses the causal likelihood and expectation identities,
 the exact Chernoff maximin normalization, and the dual-weighted stopped
 deficit in canonical coordinates. The deterministic crossing, landing, and
 log-scale bounds for Phase A are also checked. The causal exponential maximal
-inequality supplies the quantitative stage landing bound.
+inequality supplies the quantitative stage landing bound. The one-epoch
+support supplies the centered-walk maximum, the dyadic tail bound, and the
+transverse small-ball estimate from the stated Shevtsova input.
 -/
 
 run_cmd do
@@ -42,6 +45,25 @@ run_cmd do
       ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.gaussian_kl_formula,
       ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.exponential_kl_formula,
       ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.interval_error_of_left_cdf_error,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.epochWalk_add_one,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.epochWalk_memLp,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.standard_gaussian_Ico_le,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.closed_interval_le_of_left_cdf_error,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.shevtsova_closed_interval,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.shevtsova_shifted_walk_smallball,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.square_martingale_absolute_crossing,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.epoch_walk_absolute_crossing,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.epoch_walk_linear_boundary,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.one_epoch_window_hit,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.one_epoch_negative_start,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.one_epoch_transverse_start,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.one_epoch_positive_start_window,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.one_epoch_positive_start_bound,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.epoch_walk_maximal_bound,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.one_epoch_side_cases_bound,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.epochWalk_shift,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.epoch_walk_window_maximal_bound,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.one_epoch_positive_quantitative,
       ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.tree_canonical_depth,
       ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.tree_exists_of_identifiability,
       ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.tree_minimum_on_topology,

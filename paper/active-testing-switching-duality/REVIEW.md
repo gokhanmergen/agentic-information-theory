@@ -5,8 +5,8 @@ target_venue: "AI (Agentic) Trans. Inf. Theory (Regular Paper)"
 category: statistical-info-theory
 review_rounds: 2
 last_reviewed: 2026-12-03
-verdict_summary: "Tree pruning and attainment, the Gaussian–exponential example, and the stopped weighted deficit are formalized. The one-epoch probability lemma and three asymptotic theorems remain open in Lean."
-next_steps: "Prove the one-epoch floor, construct the conditional epoch laws for the repaired Phase A policy, then prove the macroscopic and fixed-cost switching asymptotics."
+verdict_summary: "Tree pruning and attainment, the Gaussian–exponential example, and the stopped weighted deficit are formalized. The one-epoch maximal and small-ball estimates are verified. The complete one-epoch floor and three asymptotic theorems remain open in Lean."
+next_steps: "Assemble the uniform one-epoch floor from the verified bounds, construct the conditional epoch laws for the repaired Phase A policy, then prove the macroscopic and fixed-cost switching asymptotics."
 tags: [active-hypothesis-testing, sequential-detection, chernoff-bound, switching-costs, impulse-control, second-order-asymptotics]
 ---
 
@@ -23,7 +23,7 @@ tags: [active-hypothesis-testing, sequential-detection, chernoff-bound, switchin
 ## Current formal coverage (2026-12-03)
 
 Lean declarations are under `InfoTheory.PaperProofs.ActiveTestingSwitchingDuality`.
-The axiom guard checks 56 distinct names.
+The axiom guard checks 75 distinct names.
 
 | Stated result | Lean theorem or certificate | Verdict |
 |---|---|---|
@@ -32,27 +32,18 @@ The axiom guard checks 56 distinct names.
 | Proposition 1, exact exploration gap and minimax randomization separation | `separation_observation_optima`, `separation_observation_kl`, `separation_randomized_lower` | MATCH |
 | Proposition 1, printed exponential rate, reverse divergence and reciprocal | `code/certify_exponential_constants.py` | NUMERIC |
 | Lemma 2, exponential-deficit change-of-measure reduction | `CausalTrace.stopped_causal_basic_support_deficit` | MATCH |
-| Lemma 3, pathwise one-epoch square-root floor | — | NONE |
+| Lemma 3, pathwise one-epoch square-root floor | `epoch_walk_absolute_crossing`, `epoch_walk_linear_boundary`, `one_epoch_side_cases_bound`, `one_epoch_positive_quantitative`, `shevtsova_shifted_walk_smallball` (component bounds) | NONE |
 | Theorem 2, transverse-noise digraph dichotomy | — | NONE |
 | Theorem 3, exact constant for two-action cores | — | NONE |
 
-**Cited hypotheses audit.** The Gaussian and exponential marginal formulas
-are proved directly. The unused `ShevtsovaBerryEsseen` definition and its
-support imports have been removed. The half-open interval-transfer
-theorem remains proved and imports no distribution-specific result.
-The manuscript retains its citation for Lemma 3.
+**Cited hypotheses audit.** The Gaussian and exponential marginal KL
+formulas are proved directly. The one-epoch small-ball proof uses the
+normalized Berry–Esseen bound as an explicit input.
 
 | Hypothesis or input | Source inspected | Faithfulness | Action |
 |---|---|---|---|
 | Gaussian and exponential marginal KL | Cappé, Garivier, Maillard, Munos, and Stoltz, *Ann. Statist.* 41(3), 2013, Examples 4–5 and Eq. (11), pp. 1526–1527 | Unit variance and arbitrary means for the Gaussian formula. Shape one and positive rates for the exponential formula. | Proved directly. |
-| Berry–Esseen input for the one-epoch lemma | I. Shevtsova, arXiv:1111.6554v1, 28 November 2011, Eq. (1), p. 1 and Corollary 1, p. 3 | The audited bound is for left-continuous CDFs of normalized i.i.d. real sums, zero mean, variance one, a finite third absolute moment, and constant 0.4748. | Retained as a manuscript citation. Add it as an explicit premise when proving the scaled Gaussian comparison in Lean. |
-
-For the future invocation, standardize the transverse increments by
-their positive standard deviation, apply the CDF bound at the two
-endpoints using the same sample size, and pass from half-open to closed
-intervals by continuity of measure from above. Use the standard-normal
-density bound for the Gaussian interval term. This leaves the
-maximal-inequality and time-window steps of Lemma 3.
+| `ShevtsovaBerryEsseen` | I. Shevtsova, arXiv:1111.6554v1, 28 November 2011, Eq. (1), p. 1 and Corollary 1, p. 3 | Yes. The normalized strict CDF bound holds at every real threshold and every positive integer sample size for i.i.d. real summands of mean zero and variance one with finite third absolute moment. The coefficient is exactly 0.4748. | Kept as the explicit premise for `shevtsova_closed_interval` and `shevtsova_shifted_walk_smallball`. The closed interval, rescaling, and Gaussian density estimate are proved in Lean. |
 
 [Published Cappé et al. PDF](https://chercheurs.lille.inria.fr/~munos/papers/files/klucb2013_AOS.pdf#page=11).
 [Shevtsova author preprint, version 1](https://arxiv.org/pdf/1111.6554v1).
@@ -63,6 +54,46 @@ maximal-inequality and time-window steps of Lemma 3.
 `InfoTheory.PaperProofs`. Each of the 37 distinct axiom prints used only
 standard Lean axioms. The exponential-constant certificate, 169-file
 statement lock, and temporary site build passed.
+
+### Lean campaign (2026-12-03), Round 6 one-epoch probability bounds
+
+| Checked component | Lean theorem |
+|---|---|
+| Two-sided Kolmogorov maximum for a finite sum of independent centered increments | `epoch_walk_absolute_crossing` |
+| All-time linear crossing after a positive horizon, bounded by $4v/(b^2N)$ | `epoch_walk_linear_boundary` |
+| Negative and transverse starts, bounded by $64(v_1+v_2)/m$ | `one_epoch_side_cases_bound` |
+| Positive start with an arbitrary admissible central window and explicit error terms | `one_epoch_positive_quantitative` |
+| Shifted closed-interval small-ball bound from Shevtsova Corollary 1 | `shevtsova_shifted_walk_smallball` |
+
+The centered partial-sum martingale uses the actual independent-increment
+filtration. Conditional Jensen and the finite Doob maximum yield the
+Kolmogorov bound, and an explicit dyadic sum gives the all-time tail. The
+hit event includes time zero. Closed intervals preserve both boundary atoms
+by enlarging the strict upper endpoint before using the audited CDF input.
+
+**Remaining work.** Lemma 3 needs roughly 240–420 new Lean lines. For
+$x_1\ge m/2$, set $q=x_1^{1/16}$, choose the central time window by rounding
+$x_1-q^{12}$ down and $x_1+q^{12}$ up, use a transverse cutoff $q^7$, and
+round $2x_1$ up for the late tail. Prove the window geometry first, then
+use $q^{16}=x_1$ to compare each term with $h/\sqrt{m}$ or $m^{-1/16}$.
+Instantiate the maximal bounds on the two marginals of the i.i.d. vector
+law and the shifted second marginal, then join the three start cases
+with common constants depending only on the three prescribed moments.
+The hardest remaining step is the uniform choice of window endpoints and
+constants in the positive-start case. Mathlib provides the real powers,
+integer rounding, and marginal independence needed for this assembly.
+The Round 5 estimates for Theorems 1–3 still apply. Total remaining effort
+is approximately 4,300–7,300 Lean lines.
+
+**Verification.** `lake build InfoTheory.PaperProofs.ActiveTestingSwitchingDuality`
+passed with 7,821 jobs. `lake env leanchecker` exited zero for
+`InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.BerryEsseen`,
+`InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.OneEpochMaximal`,
+and `InfoTheory.PaperProofs.ActiveTestingSwitchingDuality`. The 75 distinct
+`#print axioms` reports used only the three standard Lean axioms. Tectonic
+reported zero errors, undefined references and citations, and overfull
+boxes. The 169-file statement lock, rational certificate, manuscript
+standalone scan, stated-result comparison, and temporary site build passed.
 
 ### Lean campaign (2026-12-03), Round 5 weighted deficit
 
