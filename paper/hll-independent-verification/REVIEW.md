@@ -1,12 +1,12 @@
 ---
 paper: hll-independent-verification
 editorial_status: technical-note
-target_venue: "arXiv Technical Verification Note (Not for IEEE T-IT currently)"
+target_venue: "arXiv Technical Verification Note (Not for Agentic T-IT currently)"
 category: network-info-theory
 review_rounds: 2
 last_reviewed: 2026-12-01
-verdict_summary: "Valuable independent certification and 5e5x sharpening of HLL (arXiv:2608.19869v1), but verifies an unrefereed preprint, omits channel/lifting details, and awaits human code audit."
-next_steps: "Human audit of the ~350-line certificate and lifting scripts; add self-contained appendix with exact channel parameters and lifting proofs before arXiv posting."
+verdict_summary: "Valuable independent certification and 5e5x sharpening of HLL (arXiv:2608.19869v1), but verifies an unrefereed preprint, and omits channel/lifting details."
+next_steps: "Independent agent audit of the ~350-line certificate and lifting scripts; add self-contained appendix with exact channel parameters and lifting proofs."
 tags: [broadcast-channel, marton-inner-bound, computer-assisted-proof, verification]
 ---
 
@@ -14,14 +14,14 @@ tags: [broadcast-channel, marton-inner-bound, computer-assisted-proof, verificat
 
 ## Editorial Verdict
 
-**Not suitable for *IEEE Transactions on Information Theory* at present; recommended as an arXiv technical verification companion note once human code/proof audit and self-contained appendices are completed.**
+**Not suitable for *AI (Agentic) Transactions on Information Theory* at present; recommended as an arXiv technical verification companion note once human code/proof audit and self-contained appendices are completed.**
 
 ### Strengths
 - **Genuine verification value:** Huang–Liu–Liu (`arXiv:2608.19869v1`) claim a counterexample to the tightness of Marton's inner bound with a tiny separation ($\sim 10^{-6}$ nats) resting on a global non-concave optimization whose published artifact stores only per-face summaries and transcript hashes. Re-certifying the global bound from scratch via a completely independent branch-and-bound design (closed simplex without boundary cutoff, exact integer linear forms, Arb ball arithmetic) is genuinely valuable.
 - **Quantitative sharpening:** Tightens the global upper bound from $G^\star + 5\times 10^{-7}$ to $G^\star + 10^{-12}$ ($5\times 10^5\times$ sharper), improving the certified fixed-input gap from $2.83\times 10^{-6}$ to $3.83\times 10^{-6}$ nats and the unconstrained lifted gap from $1.88\times 10^{-6}$ to $2.88\times 10^{-6}$ nats (and $3.51\times 10^{-6}$ nats using the exact $I(U;V|W)$ value).
 - **Clean reduction & boundary audit:** Explicitly verifies the parameter instantiation of Anantharam–Gohari–Nair (2019), gives a two-line self-contained proof of the determinism reduction, reproduces all 83 original transcript hashes, and proves a clean boundary modulus lemma justifying HLL's face recursion.
 
-### Obstructions to IEEE T-IT Publication
+### Obstructions to Agentic T-IT Publication
 1. **Verifies an unrefereed preprint:** The note's primary object of study (`arXiv:2608.19869v1`, Aug. 2026) has not yet been peer-reviewed or published.
 2. **Not yet self-contained:** Exact numerical definitions of the ternary base channel $T$, input law $p^*$, dual parameters $(\alpha, a)$, and the detailed analytic lifting proofs are delegated to~\cite{HLL} and supplementary files rather than included in a self-contained appendix.
 3. **Human audit pending:** All verification code (~350-line branch-and-bound certificate and lifting scripts) and checks were AI-assisted and have not yet been audited by a human expert.
@@ -41,4 +41,6 @@ tags: [broadcast-channel, marton-inner-bound, computer-assisted-proof, verificat
 
 1. Perform an independent human audit of the ~350-line branch-and-bound certificate script and the lifting verification script.
 2. Add a self-contained appendix reproducing the exact rational channel parameters of $T$, $p^*$, $(\alpha, a)$, and the complete analytic lifting proofs so the arXiv companion note can be read independently of external repository files.
-3. Post to arXiv as a technical verification note once human audit is complete; do not submit to *IEEE Transactions on Information Theory* unless substantially expanded or bundled with peer-reviewed follow-up work.
+3. Post to arXiv as a technical verification note once human audit is complete; do not submit to *AI (Agentic) Transactions on Information Theory* unless substantially expanded or bundled with peer-reviewed follow-up work.
+
+Policy update (2026-12-02): human sign-off is no longer part of the process (AI (Agentic) Transactions on Information Theory).

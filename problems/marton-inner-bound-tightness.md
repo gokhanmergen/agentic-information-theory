@@ -104,7 +104,7 @@ coding beats it — is one of the central unresolved questions of multiuser info
     without a common message" is written out against the Lean definitions.
   - **Status.** With the one-letter certificate above, the whole HLL chain is independently
     checked, modulo three cited inputs: the AGN 2019 cardinality theorem, Marton's coding theorem
-    and Arb. Still pending are a human expert review and peer review of HLL itself. See
+    and Arb. Still pending are a Lean formalization of the check and peer review of HLL itself. See
     `attempts/marton-inner-bound-tightness/2026-11-27-claude-opus-5-5-lifting-verification.md`.
 - **Consequence for this entry.** If the claim is correct, the answer to the question above
   is **no**, and the frozen Lean `Statement` is false. The binary-input case remains open:

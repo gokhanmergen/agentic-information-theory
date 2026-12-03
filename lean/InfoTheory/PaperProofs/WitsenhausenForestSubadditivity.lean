@@ -1,6 +1,8 @@
 import InfoTheory.PaperProofs.WitsenhausenForestSubadditivitySupport.Caterpillar
 import InfoTheory.PaperProofs.WitsenhausenForestSubadditivitySupport.Cluster
 import InfoTheory.PaperProofs.WitsenhausenForestSubadditivitySupport.Hyperforest
+import InfoTheory.PaperProofs.WitsenhausenForestSubadditivitySupport.Perfect
+import InfoTheory.PaperProofs.WitsenhausenForestSubadditivitySupport.Pentagon
 
 /-!
 # Lean proofs for "Witsenhausen forest subadditivity" (`paper/witsenhausen-forest-subadditivity`)
@@ -25,6 +27,8 @@ against the repository's frozen definitions `strongPower`, `indepNumber`, `IsInd
 | Cor 1, eq. (one-sided-hbar), `H̄(F ∪ G) ≤ H̄(F) + H(G)` | `corollary1_hbar'` |
 | Cor 1, colouring form `H̄(F ∪ G) ≤ log₂ m + H̄(G)` | `corollary1_hbar_coloring` |
 | `H̄(G, P) ≤ H(G, P)` (used in the proof of Cor 2) | `hbar_le_korner` |
+| Cor 1, eq. (one-sided-hbar), single-letter entropy | `corollary1_singleLetter` |
+| Cor 2, all graphs and input distributions in the statement | `corollary2` |
 | Cor 2, instances `χ(F)θ(F) = |V|`, `P` uniform, `G` arbitrary | `corollary2_uniform_instance` |
 | Cor 2, cluster graphs `s·K_a` (instances of the frozen `Statement`) | `statement_instance_cluster`, `hbar_cluster_uniform` |
 | Cor 2, balanced complete multipartite graphs | `statement_instance_multipartite`, `hbar_multipartite_uniform` |
@@ -32,11 +36,11 @@ against the repository's frozen definitions `strongPower`, `indepNumber`, `IsInd
 
 `H(F, P)` here is `kornerOpEntropy`, Körner's 1973 operational definition (typical-set colourings
 of co-normal powers `F^{∨t}`); its equality with the `min I(X;W)` formula is Körner's theorem,
-which the paper cites and which is not formalized. Corollary 2 is formalized only for the stated
-special family, by an argument that does not use the paper's (false) claim that independent sets
-of `F^{⊠K}` and `F̄^{⊠K}` meet in at most one vertex. In Theorem 1 the partitions `𝒫ⱼ` are the
-fibres of labellings `b j : Fin K → ι` and `𝓘(𝓗)` is `incGraph b`. Theorems 2, 3(b)(c), 4–6, Lemmas 1–2,
-Propositions 1–2 and Corollary 3 are not formalized; see the coverage report
+represented as an explicit cited hypothesis in `corollary1_singleLetter` and `corollary2`.
+`corollary2` also uses Koulgi et al.'s mixed-entropy bound and CKLMS entropy splitting as
+explicit cited hypotheses. The original proof's false parenthetical is separately refuted. In Theorem 1 the partitions `𝒫ⱼ` are the
+fibres of labellings `b j : Fin K → ι` and `𝓘(𝓗)` is `incGraph b`. Theorems 2, 3(b)(c), 4–6, Lemmas 1–2 and Corollary 3,
+Propositions 1–2 are not formalized; see the coverage report
 `attempts/graph-entropy-subadditivity/2026-12-02-claude-opus-5-5-paper-lean-coverage.md`.
 -/
 
@@ -242,11 +246,21 @@ run_cmd do
       ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.corollary1_hbar',
       ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.corollary1_hbar_coloring,
       ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.hbar_le_korner,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.corollary1_singleLetter,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.corollary2,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.coEntropy_eq_korner_of_perfect,
       ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.corollary2_uniform_instance,
       ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.hbar_cluster_uniform,
       ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.hbar_multipartite_uniform,
       ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.statement_instance_cluster,
       ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.statement_instance_multipartite,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.strongPower_blowup_chromatic_eq,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.strongPower_blowup_fractional_eq,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.orProd_rate_le_of_union_subadd,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.indepNumber_strongProd_le_fractional,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.orProd_indepNumber,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.theorem4_indepNumber,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.theorem4_shannonCapacity,
       ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.corollary2_proof_claim_counterexample] do
     let axioms ← Lean.collectAxioms result
     let extra := axioms.filter fun ax => !#[``propext, ``Classical.choice, ``Quot.sound].contains ax

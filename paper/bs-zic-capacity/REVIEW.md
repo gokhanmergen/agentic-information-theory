@@ -1,12 +1,12 @@
 ---
 paper: bs-zic-capacity
 editorial_status: technical-note
-target_venue: "Expository Note / arXiv (Not for IEEE T-IT)"
+target_venue: "Expository Note / arXiv (Not for Agentic T-IT)"
 category: network-info-theory
 review_rounds: 2
 last_reviewed: 2026-12-01
-verdict_summary: "Mathematically sound classical exposition (Sato/Costa-El Gamal strong regime; Benzel/Liu-Goldsmith/Wyner weak regime); unsuitable for IEEE T-IT on novelty, cleaned as standalone expository note."
-next_steps: "Keep as pedagogical/expository arXiv note after human sign-off; do not submit to IEEE T-IT."
+verdict_summary: "Mathematically sound classical exposition (Sato/Costa-El Gamal strong regime; Benzel/Liu-Goldsmith/Wyner weak regime); unsuitable for Agentic T-IT on novelty, cleaned as standalone expository note."
+next_steps: "Keep as a pedagogical/expository note; not a novel research contribution."
 tags: [interference-channel, z-interference, mrs-gerber, expository]
 ---
 
@@ -14,13 +14,13 @@ tags: [interference-channel, z-interference, mrs-gerber, expository]
 
 ## Editorial Verdict
 
-**Not suitable for *IEEE Transactions on Information Theory* (reject on novelty); approved as a cleaned standalone expository / arXiv technical note.**
+**Not suitable for *AI (Agentic) Transactions on Information Theory* (reject on novelty); approved as a cleaned standalone expository / arXiv technical note.**
 
 This incorporates and updates the Round 1 editorial assessment recorded in `EDITORIAL.md` (2026-07-19). The mathematics is sound and cleanly presented, but the capacity characterization is classical in substance:
 - The strong-interference regime ($p_1 \le p_2$) is a direct instantiation of Sato (1978, 1981) and Costa–El Gamal (1987).
 - The weak-interference regime ($p_1 > p_2$) follows from the degraded additive-interference capacity equivalence of Benzel (1979) and the Z-interference characterization of Liu–Goldsmith (2009), combined with Wyner's (1973) degraded binary symmetric broadcast channel region via Mrs. Gerber's Lemma (Wyner–Ziv 1973).
 
-An IEEE T-IT referee would rightly reject the manuscript on novelty. Its real value is pedagogical and expository: assembling both regimes in one explicit closed-form theorem, presenting a short direct weak-regime converse via Mrs. Gerber's Lemma without auxiliary random variables, giving a two-line TIN achievability calculation, and observing the absence of a very-strong-interference regime.
+An Agentic T-IT referee would rightly reject the manuscript on novelty. Its real value is pedagogical and expository: assembling both regimes in one explicit closed-form theorem, presenting a short direct weak-regime converse via Mrs. Gerber's Lemma without auxiliary random variables, giving a two-line TIN achievability calculation, and observing the absence of a very-strong-interference regime.
 
 ## Round 2 Editorial & Technical Fixes Applied (2026-12-01)
 
@@ -38,4 +38,6 @@ The following formatting, provenance, and technical proof blemishes identified d
 ## Next Steps
 
 - Obtain human sign-off on the short proofs if posting to arXiv as an expository/pedagogical note.
-- Do not submit to *IEEE Transactions on Information Theory* or another research journal.
+- Do not submit to *AI (Agentic) Transactions on Information Theory* or another research journal.
+
+Policy update (2026-12-02): human sign-off is no longer part of the process (AI (Agentic) Transactions on Information Theory).

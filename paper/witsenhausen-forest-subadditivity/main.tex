@@ -25,7 +25,10 @@
 
 \title{Forest-Factorized Colorings, Subadditivity, and Exact OR-Power Barriers for Witsenhausen's Zero-Error Rate and Complementary Graph Entropy}
 
-\author{{\it Open Problems in Information Theory} Collaborators\thanks{Draft manuscript prepared for the \emph{IEEE Transactions on Information Theory}. Prepared and reviewed with AI assistance; human author verification and sign-off are required prior to submission.}}
+\author{{\it Agentic Information Theory} Collaborators\thanks{Manuscript of the \emph{AI (Agentic) Transactions on Information Theory}.
+The research, drafting and checking were carried out by AI agents under human direction; the results
+identified in the text as formally verified are validated by Lean~4 proofs, and all proofs and
+numerical certificates were cross-checked by independent agents.}}
 
 \begin{document}
 
@@ -34,7 +37,7 @@
 \maketitle
 
 \begin{abstract}
-Whether Witsenhausen's zero-error rate $R_0(G)=\inf_{k\ge 1}\frac{1}{k}\log_2\chi(G^{\boxtimes k})$ and K\"orner's complementary graph entropy $\bar{H}(G,P)$ are subadditive under graph edge union $F\cup G$ has remained open because $(F\cup G)^{\boxtimes k}$ strictly contains $F^{\boxtimes k}\cup G^{\boxtimes k}$ for $k\ge 2$. We develop a combinatorial theory of block-factorized independent sets and colorings for strong powers of graph unions. First, we prove an exact characterization: a block-factorized family indexed by coordinate partitions of $[K]$ is universally independent in $(G_1\cup\dots\cup G_s)^{\boxtimes K}$ if and only if its incidence bipartite graph is acyclic (a Berge hyperforest). Second, combining a constructive bipartite forest realization lemma with $S_K$-averaging, we derive a general Euler--forest coloring bound holding uniformly for both $R_0(F\cup G)$ and $\bar{H}(F\cup G,P)$, plus a Shannon-capacity lower bound for OR-products $G\OR H$. One-sided specialization proves $\bar{H}(F\cup G,P)\le\bar{H}(F,P)+\bar{H}(G,P)$ whenever at least one graph is perfect; strong-square specialization resolves $R_0$-subadditivity for all self-complementary vertex-transitive pairs; and a mixed caterpillar forest strictly improves over all pure bounds on $\Cay(\mathbb{Z}_{13},H_1\cup H_2)\OR C_5$. Conversely, we determine $\alpha((C_5\OR C_5)^{\boxtimes k})=4\cdot 5^{k-1}$ for all $k\ge 1$, prove systematic finite-block submultiplicativity violations, and cap coordinate-factorized forest bounds on $C_5^{\vee s}$ at $5\cdot 2^{s-2}$, isolating $\Theta(C_5^{\vee 3})$ as a sharp test case.
+Whether Witsenhausen's zero-error rate $R_0(G)=\inf_{k\ge 1}\frac{1}{k}\log_2\chi(G^{\boxtimes k})$ and K\"orner's complementary graph entropy $\bar{H}(G,P)$ are subadditive under graph edge union $F\cup G$ has remained open because $(F\cup G)^{\boxtimes k}$ can strictly contain $F^{\boxtimes k}\cup G^{\boxtimes k}$ for $k\ge 2$. We develop a combinatorial theory of block-factorized independent sets and colorings for strong powers of graph unions. First, for graphs with private edges, a block-factorized family indexed by coordinate partitions of $[K]$ is universally independent in $(G_1\cup\dots\cup G_s)^{\boxtimes K}$ if and only if its incidence bipartite graph is acyclic (a Berge hyperforest). Second, combining a constructive bipartite forest realization lemma with $S_K$-averaging, we derive a general Euler--forest coloring bound holding uniformly for both $R_0(F\cup G)$ and $\bar{H}(F\cup G,P)$, plus a Shannon-capacity lower bound for OR-products $G\OR H$. One-sided specialization recovers $\bar{H}(F\cup G,P)\le\bar{H}(F,P)+\bar{H}(G,P)$ whenever at least one graph is perfect; strong-square specialization resolves $R_0$-subadditivity for all self-complementary vertex-transitive pairs; and a mixed caterpillar forest strictly improves over all pure bounds on $\Cay(\mathbb{Z}_{13},H_1\cup H_2)\OR C_5$. Conversely, we determine $\alpha((C_5\OR C_5)^{\boxtimes k})=4\cdot 5^{k-1}$ for all $k\ge 1$, prove systematic finite-block submultiplicativity violations, and cap coordinate-factorized forest bounds on $C_5^{\vee s}$ at $5\cdot 2^{s-2}$, isolating $\Theta(C_5^{\vee 3})$ as a sharp test case.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -93,8 +96,8 @@ and for arbitrary (not necessarily vertex-transitive) graphs $G, H$,
 \Theta(G \OR H) \;\ge\; \prod_{m \ge 1} \alpha(G^{\boxtimes m})^{\alpha_m / m} \cdot \prod_{\ell \ge 1} \alpha(H^{\boxtimes \ell})^{\beta_\ell / \ell}.
 \]
 
-\item \textbf{New subadditive families for $R_0$ and $\bar{H}$, and strict caterpillar separation (Section~\ref{sec:corollaries}).}
-Specializing Theorem~\ref{thm:euler-forest} to $(\delta_1, \delta_\ell)$ yields elementary one-sided bounds (Corollary~\ref{cor:one-sided}, which also admit a direct product-coloring proof): $R_0(F \cup G) \le \log_2 \chi_f(F) + R_0(G)$ (resolving $R_0$-subadditivity whenever \emph{at least one} graph satisfies $R_0 = \log_2 \chi_f$, e.g., perfect graphs or Kneser graphs $KG(n, k)$) and $\bar{H}(F \cup G, P) \le H(F, P) + \bar{H}(G, P)$. Combining the latter with $\bar{H}(F, P) = H(F, P)$ for perfect graphs proves \emph{K\"orner's subadditivity $\bar{H}(F \cup G, P) \le \bar{H}(F, P) + \bar{H}(G, P)$ for every $P$ whenever at least one of $F, G$ is perfect} (Corollary~\ref{cor:one-sided-perfect}), strictly extending Marton's~\cite{Marton93} ``both perfect'' case~\cite[\S 7.4]{Simonyi01}. Specializing Theorem~\ref{thm:euler-forest} to $(\delta_2, \delta_2)$ via an interlaced path forest yields \emph{strong-square subadditivity} (Corollary~\ref{cor:square}):
+\item \textbf{Subadditive families for $R_0$ and $\bar{H}$, and strict caterpillar separation (Section~\ref{sec:corollaries}).}
+Specializing Theorem~\ref{thm:euler-forest} to $(\delta_1, \delta_\ell)$ yields elementary one-sided bounds (Corollary~\ref{cor:one-sided}, which also admit a direct product-coloring proof): $R_0(F \cup G) \le \log_2 \chi_f(F) + R_0(G)$ (resolving $R_0$-subadditivity whenever \emph{at least one} graph satisfies $R_0 = \log_2 \chi_f$, e.g., perfect graphs or Kneser graphs $KG(n, k)$) and $\bar{H}(F \cup G, P) \le H(F, P) + \bar{H}(G, P)$. Combining the latter with $\bar{H}(F, P) = H(F, P)$ for perfect graphs recovers \emph{K\"orner's subadditivity $\bar{H}(F \cup G, P) \le \bar{H}(F, P) + \bar{H}(G, P)$ for every $P$ whenever at least one of $F, G$ is perfect} (Corollary~\ref{cor:one-sided-perfect}), as established by Koulgi et al.~\cite[(7)--(8)]{KoulgiTRR01}. Specializing Theorem~\ref{thm:euler-forest} to $(\delta_2, \delta_2)$ via an interlaced path forest yields \emph{strong-square subadditivity} (Corollary~\ref{cor:square}):
 \[
 \chi_\infty(F \cup G) \;\le\; \chi_f(F^{\boxtimes 2})^{1/2}\,\chi_f(G^{\boxtimes 2})^{1/2},
 \qquad
@@ -381,7 +384,7 @@ S \;=\; \Big(\prod_{r=1}^p I_r\Big) \times \Big(\prod_{s=1}^q J_s\Big) \;\subset
 is an independent set of $(G \OR H)^{\boxtimes K}$ of cardinality $\prod_{m=1}^M \alpha(G^{\boxtimes m})^{p_m} \prod_{\ell=1}^M \alpha(H^{\boxtimes \ell})^{q_\ell}$. Taking $K$-th roots gives~\eqref{eq:euler-theta}.
 \end{IEEEproof}
 
-\section{New Subadditive Families and Strict Caterpillar Separation}\label{sec:corollaries}
+\section{Subadditive Families and Strict Caterpillar Separation}\label{sec:corollaries}
 
 \begin{corollary}[One-sided $\chi_f$- and $H$-tightness]\label{cor:one-sided}
 For all finite simple graphs $F, G$ on $V$ and all $P \in \Delta(V)$,
@@ -398,7 +401,7 @@ Apply Theorem~\ref{thm:euler-forest} to $\alpha = \delta_1$, $\beta = \delta_\el
 Alternatively, \eqref{eq:one-sided-r0}--\eqref{eq:one-sided-hbar} are elementary and admit a direct product-coloring proof from the typical-set definition~\eqref{eq:hbar-typ} without appealing to~\eqref{eq:hbar-chi} or Lemma~\ref{lem:hbar-inf}: for any $\varepsilon \in (0, \tfrac{1}{2})$ and $K \ge 1$, if $c_F$ properly colors $F^{\vee K}[U'_K]$ ($P^{\otimes K}(U'_K) \ge 1 - \varepsilon$) and $c_G$ properly colors $G^{\boxtimes K}[U_K]$ ($P^{\otimes K}(U_K) \ge 1 - \varepsilon$), then the pair $(c_F, c_G)$ properly colors $(F \cup G)^{\boxtimes K}[U_K \cap U'_K]$ on a set of probability at least $1 - 2\varepsilon$ (since $c_F(\mathbf{u}) = c_F(\mathbf{v})$ excludes any $F$-edge coordinate, forcing $\mathbf{u} \sim_{G^{\boxtimes K}} \mathbf{v}$ and hence $c_G(\mathbf{u}) \neq c_G(\mathbf{v})$). Taking $\frac{1}{K}\log_2$, $\limsup_{K \to \infty}$, and $\varepsilon \to 0^+$ via K\"orner's coding theorem~\cite{Korner73} gives $\bar{H}(F \cup G, P) \le H(F, P) + \bar{H}(G, P)$ directly.
 \end{IEEEproof}
 
-Combining~\eqref{eq:one-sided-hbar} with the equality $\bar{H}(F, P) = H(F, P)$ for perfect graphs yields a direct new consequence for K\"orner's probabilistic complementary graph entropy question~\cite[\S 7.4]{Simonyi01}, strictly extending Marton's~\cite{Marton93} ``both graphs perfect'' result.
+Koulgi et al.~\cite[(7)--(8)]{KoulgiTRR01} established the mixed bound~\eqref{eq:one-sided-hbar} and deduced subadditivity when either graph is perfect. We recover the same conclusion whenever either graph has equal single-letter and complementary graph entropies at the specified law.
 
 \begin{corollary}[One-sided perfect-graph subadditivity for K\"orner's $\bar{H}$]\label{cor:one-sided-perfect}
 Let $F, G$ be finite simple graphs on a common vertex set $V$ and let $P \in \Delta(V)$. Whenever \emph{at least one} of $F, G$ satisfies $\bar{H}(\cdot, P) = H(\cdot, P)$---and in particular whenever \emph{at least one} of $F, G$ is a perfect graph---K\"orner's complementary graph entropy is subadditive:
@@ -408,7 +411,7 @@ Let $F, G$ be finite simple graphs on a common vertex set $V$ and let $P \in \De
 \end{corollary}
 
 \begin{IEEEproof}
-By symmetry, suppose $F$ is perfect. For every graph $F$, $\bar{H}(F, P) \le H(F, P)$, $\bar{H}(\overline{F}, P) \le H(\overline{F}, P)$, and $\bar{H}(F, P) + \bar{H}(\overline{F}, P) \ge H(P)$~\cite{Marton93,Simonyi01} (as every independent set of $F^{\boxtimes K}$ meets every independent set of $\overline{F}^{\boxtimes K}$ in at most one vertex). Because $F$ is perfect, the entropy-splitting theorem of Csisz\'ar--K\"orner--Lov\'asz--Marton--Simonyi~\cite{CKLMS90} gives $H(F, P) + H(\overline{F}, P) = H(P)$, forcing $\bar{H}(F, P) = H(F, P)$. Substituting into~\eqref{eq:one-sided-hbar} yields $\bar{H}(F \cup G, P) \le H(F, P) + \bar{H}(G, P) = \bar{H}(F, P) + \bar{H}(G, P)$.
+If $\bar{H}(F,P)=H(F,P)$ or $\bar{H}(G,P)=H(G,P)$, the result follows from~\eqref{eq:one-sided-hbar}. For the perfect-graph case, suppose by symmetry that $F$ is perfect. The mixed-entropy bound~\cite[Lemma~3, Eq.~(20)]{KoulgiTRR03} gives $\bar{H}(F,P)+H(\overline{F},P)\ge H(P)$. The perfect-graph entropy-splitting theorem~\cite[Thm.~2]{CKLMS90} gives $H(F,P)+H(\overline{F},P)=H(P)$. Together with $\bar{H}(F,P)\le H(F,P)$, these imply $\bar{H}(F,P)=H(F,P)$.
 \end{IEEEproof}
 
 \begin{corollary}[Strong-square subadditivity, $m = \ell = 2$]\label{cor:square}
@@ -449,7 +452,7 @@ strictly improving over all three pure bounds of Corollaries~\ref{cor:one-sided}
 \end{theorem}
 
 \begin{IEEEproof}
-\textbf{(a)} Non-edges of $F$ correspond to differences in the multiplicative subgroup $H_0 = \{1, 5, 8, 12\} \le \mathbb{Z}_{13}^*$. If $\{u, v, w\} \subseteq \mathbb{Z}_{13}$ were an independent set of size $3$ in $F$, translating by $-u$ would give $\{0, a, b\} \in \mathcal{I}(F)$ with $a, b, b - a \in H_0$; multiplying by $a^{-1} \in H_0$ then yields $b' := b a^{-1} \in H_0$ and $b' - 1 = (b - a)a^{-1} \in H_0$, which is impossible since $(H_0 - 1) \cap H_0 = \{0, 4, 7, 11\} \cap \{1, 5, 8, 12\} = \emptyset$. Thus $\alpha(F) = 2$ (attained by $\{0, 1\}$). For the strong square $F^{\boxtimes 2}$, part~(b) below yields the analytic upper bound $\alpha(F^{\boxtimes 2}) \le \lfloor \vartheta(F)^2 \rfloor = 6$, and an exact maximum-clique search on the $169$-vertex complement $\overline{F^{\boxtimes 2}}$ (verified by branch-and-bound both with and without pivoting) rules out any independent set of size $6$ while finding size $5$, confirming $\alpha(F^{\boxtimes 2}) = 5$. In $F^{\boxtimes 3}$, the additive subgroup $L := \{(c, 2c, 4c) \bmod 13 : c \in \mathbb{Z}_{13}\}$ has size $13$; for any $c \in \mathbb{Z}_{13}^*$, the three nonzero coordinates $\{c, 2c, 4c\}$ hit each of the three cosets $H_0, H_1, H_2$ exactly once, so one coordinate lies in $H_0$ and hence $L \in \mathcal{I}(F^{\boxtimes 3})$. Thus $\alpha(F^{\boxtimes 3}) \ge 13$ and $r_3(F) \le \frac{1}{3}\log_2(13^3/13) = \frac{2}{3}\log_2 13 \approx 2.466960$.
+\textbf{(a)} Non-edges of $F$ correspond to differences in the multiplicative subgroup $H_0 = \{1, 5, 8, 12\} \le \mathbb{Z}_{13}^*$. If $\{u, v, w\} \subseteq \mathbb{Z}_{13}$ were an independent set of size $3$ in $F$, translating by $-u$ would give $\{0, a, b\} \in \mathcal{I}(F)$ with $a, b, b - a \in H_0$; multiplying by $a^{-1} \in H_0$ then yields $b' := b a^{-1} \in H_0$ and $b' - 1 = (b - a)a^{-1} \in H_0$, which is impossible since $(H_0 - 1) \cap H_0 = \{0, 4, 7, 11\} \cap \{1, 5, 8, 12\} = \emptyset$. Thus $\alpha(F) = 2$ (attained by $\{0, 1\}$). In an independent set of $F^{\boxtimes 2}$, color each pair of distinct words red if their first coordinates are distinct and nonadjacent in $F$, and blue otherwise. A blue pair must have distinct, nonadjacent second coordinates. A monochromatic triangle would therefore give an independent triple in $F$, so $R(3,3)=6$ bounds the size by $5$. The five words $(0,0),(1,2),(2,5),(3,1),(8,10)$ are independent by direct inspection modulo $13$, so $\alpha(F^{\boxtimes 2})=5$. In $F^{\boxtimes 3}$, the additive subgroup $L := \{(c, 2c, 4c) \bmod 13 : c \in \mathbb{Z}_{13}\}$ has size $13$; for any $c \in \mathbb{Z}_{13}^*$, the three nonzero coordinates $\{c, 2c, 4c\}$ hit each of the three cosets $H_0, H_1, H_2$ exactly once, so one coordinate lies in $H_0$ and hence $L \in \mathcal{I}(F^{\boxtimes 3})$. Thus $\alpha(F^{\boxtimes 3}) \ge 13$ and $r_3(F) \le \frac{1}{3}\log_2(13^3/13) = \frac{2}{3}\log_2 13 \approx 2.466960$.
 
 \textbf{(b)} The complement $\overline{F} = \Cay(\mathbb{Z}_{13}, H_0)$ is $4$-regular, vertex-transitive, and edge-transitive: multiplication by $H_0$ fixes $0$ and acts transitively on its neighborhood $H_0$. By Lov\'asz's formula for vertex- and edge-transitive graphs~\cite[Thms.~8--9]{Lovasz79},
 \[
@@ -459,7 +462,7 @@ strictly improving over all three pure bounds of Corollaries~\ref{cor:one-sided}
 \]
 The nontrivial eigenvalues of $A_{\overline{F}}$ are the three Gaussian periods $\eta_j = \sum_{g \in H_j} e^{2\pi i g / 13}$ ($j = 0, 1, 2$), which satisfy $\sum \eta_j = -1$, $\sum_{i < j} \eta_i \eta_j = -4$, and $\eta_0\eta_1\eta_2 = -1$ (i.e., the roots of $x^3 + x^2 - 4x + 1 = 0$: approximately $1.377203$, $0.273891$, and $-2.651093$). Substituting $\lambda_{\min}(\overline{F}) \approx -2.6510934$ gives $\vartheta(F) \approx 2.5088114$ and $R_0(F) \ge \log_2(13/\vartheta(F)) \approx 2.373436$.
 
-\textbf{(c)} Using $r_1(F) = \log_2(13/2) \approx 2.700440$, $r_2(F) = \frac{1}{2}\log_2(169/5) \approx 2.539476$, $r_1(C_5) = \log_2(5/2) \approx 1.321928$, and $r_2(C_5) = R_0(C_5) = \frac{1}{2}\log_2 5 \approx 1.160964$, Table~\ref{tab:caterpillar} compares all four bounds and confirms the strict separation.
+\textbf{(c)} Using $r_1(F) = \log_2(13/2) \approx 2.700440$, $r_2(F) = \frac{1}{2}\log_2(169/5) \approx 2.539476$, $r_1(C_5) = \log_2(5/2) \approx 1.321928$, and $r_2(C_5) = R_0(C_5) = \frac{1}{2}\log_2 5 \approx 1.160964$, Table~\ref{tab:caterpillar} compares the bounds. The decimal enclosure for $\vartheta(F)$ and the strict numerical comparisons are numerically proved by exact rational arithmetic. The computation brackets the smallest root of the cubic and bounds the logarithms by a convergent series with a geometric tail estimate. The supplementary certificate records the rational endpoints.
 \end{IEEEproof}
 
 \begin{figure}[t]
@@ -509,10 +512,10 @@ The nontrivial eigenvalues of $A_{\overline{F}}$ are the three Gaussian periods 
 \textbf{Bound type} & \textbf{Forest distributions} & \textbf{Upper bound on} & \textbf{Implied lower bound} \\
  & $(\alpha, \beta)$ & $R_0(F \OR C_5)$ & \textbf{on $\Theta(F \OR C_5)$} \\
 \midrule
-Trivial fractional & $(\delta_1, \delta_1)$ & $r_1(F) + r_1(C_5) = 4.022368$ & $4.0000$ \\
-One-sided (Cor.~\ref{cor:one-sided}) & $(\delta_1, \delta_2)$ & $r_1(F) + R_0(C_5) = 3.861404$ & $4.4721$ \\
+Trivial fractional & $(\delta_1, \delta_1)$ & $r_1(F) + r_1(C_5) \le 4.022368$ & $4.0000$ \\
+One-sided (Cor.~\ref{cor:one-sided}) & $(\delta_1, \delta_2)$ & $r_1(F) + R_0(C_5) \le 3.861404$ & $4.4721$ \\
 One-sided (Cor.~\ref{cor:one-sided}) & $(\delta_\infty, \delta_1)$ & $R_0(F) + r_1(C_5) \ge 3.695363$ & $\le 5.0177$ \\
-Strong-square (Cor.~\ref{cor:square}) & $(\delta_2, \delta_2)$ & $r_2(F) + r_2(C_5) = 3.700440$ & $5.0000$ \\
+Strong-square (Cor.~\ref{cor:square}) & $(\delta_2, \delta_2)$ & $r_2(F) + r_2(C_5) \le 3.700440$ & $5.0000$ \\
 \textbf{Caterpillar (Thm.~\ref{thm:caterpillar})} & $(\delta_3,\; \frac{1}{3}\delta_1 + \frac{2}{3}\delta_2)$ & $\mathbf{\le 3.681579}$ & $\mathbf{\ge 130^{1/3} \approx 5.0658}$ \\
 \bottomrule
 \end{tabular}
@@ -563,7 +566,7 @@ Taking $k$-th roots and letting $k \to \infty$ gives $\Theta(H) = 5$ and $\chi_\
 \end{IEEEproof}
 
 \begin{remark}[Non-attainment of Shannon capacity at all finite powers]
-Alon~\cite{Alon98} proved that the Shannon capacity of a graph need not be attained at any finite strong power, and Alon and Lubetzky~\cite{AlonLubetzky06} showed that the sequence $\alpha(G^{\boxtimes k})^{1/k}$ can exhibit rich non-monotone behavior across powers. Theorem~\ref{thm:c5-exact} gives a particularly transparent $25$-vertex example whose entire independence sequence is known in closed form: $\alpha((C_5 \OR C_5)^{\boxtimes k})^{1/k} = 5\,(4/5)^{1/k} < 5$ for every $k \ge 1$, converging to $\Theta(C_5 \OR C_5) = 5$ only in the limit.
+\emph{Not formally verified.} Alon~\cite{Alon98} proved that the Shannon capacity of a graph need not be attained at any finite strong power, and Alon and Lubetzky~\cite{AlonLubetzky06} showed that the sequence $\alpha(G^{\boxtimes k})^{1/k}$ can exhibit rich non-monotone behavior across powers. Theorem~\ref{thm:c5-exact} gives a particularly transparent $25$-vertex example whose entire independence sequence is known in closed form: $\alpha((C_5 \OR C_5)^{\boxtimes k})^{1/k} = 5\,(4/5)^{1/k} < 5$ for every $k \ge 1$, converging to $\Theta(C_5 \OR C_5) = 5$ only in the limit.
 \end{remark}
 
 \begin{theorem}[Finite-block violation of submultiplicativity]\label{thm:paley-violation}
@@ -666,7 +669,7 @@ since $\sum_m \alpha_m/m + \sum_\ell \beta_\ell/\ell \ge 1$ and $5/4 > 1$.
 \end{IEEEproof}
 
 \begin{remark}[Necessity of the coordinate-factorized hypothesis in Theorem~\ref{thm:c5-barrier}(a)]\label{rem:blowup-counterexample}
-If one instead permits arbitrary \emph{cross-factor} independent sets $I_{j, B} \in \mathcal{I}(G_j^{\boxtimes |B|})$ of the blown-up graphs $G_j = C_5[\overline{K_{5^{s-1}}}]$, then $I_{j, B}$ need \emph{not} project onto an independent set of $C_5^{\boxtimes |B|}$, so the naive factor-projection bound $|S| \le \prod_{j, B}\alpha(C_5^{\boxtimes |B|})$ fails at the projection step. Indeed, already for $s = 2$ and $|B| = 2$, the two vertices $\mathbf{w} = ((0, 0), (0, 0))$ and $\mathbf{w}' = ((0, 1), (1, 0))$ in $(\mathbb{Z}_5^2)^2$ are non-adjacent in $G_1^{\boxtimes 2}$ (in block coordinate $1$, $(0,0) \neq (0,1)$ share the same first $C_5$-coordinate $0$, hence are non-adjacent in $G_1$), so $\{\mathbf{w}, \mathbf{w}'\} \in \mathcal{I}(G_1^{\boxtimes 2})$, yet its first-factor projection $\{(0, 0), (0, 1)\}$ is an edge of $C_5^{\boxtimes 2}$. For $s = 2$, the ceiling $|S| \le \frac{4}{5}\cdot 5^K$ nevertheless holds unconditionally for \emph{all} independent sets of $(C_5 \OR C_5)^{\boxtimes K}$ by Theorem~\ref{thm:c5-exact}; for $s = 3$, Theorem~\ref{thm:c5-barrier}(b) unconditionally caps every $2$-graph Euler--forest bound on $(C_5 \OR C_5) \OR C_5$ at $10$. Whether cross-factor blown-up $s$-partite forest intersections for $s \ge 3$ can ever beat $5 \cdot 2^{s-2}$ remains an intriguing open question.
+\emph{Not formally verified.} If one instead permits arbitrary \emph{cross-factor} independent sets $I_{j, B} \in \mathcal{I}(G_j^{\boxtimes |B|})$ of the blown-up graphs $G_j = C_5[\overline{K_{5^{s-1}}}]$, then $I_{j, B}$ need \emph{not} project onto an independent set of $C_5^{\boxtimes |B|}$, so the naive factor-projection bound $|S| \le \prod_{j, B}\alpha(C_5^{\boxtimes |B|})$ fails at the projection step. Indeed, already for $s = 2$ and $|B| = 2$, the two vertices $\mathbf{w} = ((0, 0), (0, 0))$ and $\mathbf{w}' = ((0, 1), (1, 0))$ in $(\mathbb{Z}_5^2)^2$ are non-adjacent in $G_1^{\boxtimes 2}$ (in block coordinate $1$, $(0,0) \neq (0,1)$ share the same first $C_5$-coordinate $0$, hence are non-adjacent in $G_1$), so $\{\mathbf{w}, \mathbf{w}'\} \in \mathcal{I}(G_1^{\boxtimes 2})$, yet its first-factor projection $\{(0, 0), (0, 1)\}$ is an edge of $C_5^{\boxtimes 2}$. For $s = 2$, the ceiling $|S| \le \frac{4}{5}\cdot 5^K$ nevertheless holds unconditionally for \emph{all} independent sets of $(C_5 \OR C_5)^{\boxtimes K}$ by Theorem~\ref{thm:c5-exact}; for $s = 3$, Theorem~\ref{thm:c5-barrier}(b) unconditionally caps every $2$-graph Euler--forest bound on $(C_5 \OR C_5) \OR C_5$ at $10$. Whether cross-factor blown-up $s$-partite forest intersections for $s \ge 3$ can ever beat $5 \cdot 2^{s-2}$ remains an intriguing open question.
 \end{remark}
 
 \begin{figure}[t]
@@ -721,6 +724,10 @@ If one instead permits arbitrary \emph{cross-factor} independent sets $I_{j, B} 
 \label{fig:c5-gap}
 \end{figure}
 
+\begin{remark}[Formal verification]
+Supplementary Lean~4 proofs cover Theorem~\ref{thm:hyperforest}, the three independence-number bounds in Theorem~\ref{thm:caterpillar}(a), and the probabilistic bound in Corollary~\ref{cor:one-sided}. The proof of Corollary~\ref{cor:one-sided-perfect} uses the published entropy-splitting theorem and mixed-entropy bound as hypotheses, with the published coding characterization identifying the two forms of graph entropy. The verification also covers both chromatic blowup identities in Proposition~\ref{prop:or-reduction}, the fractional clique-slice inequality, and the independence numbers and Shannon capacity in Theorem~\ref{thm:c5-exact}. The caterpillar table's numerical comparisons have a separate rational certificate. The remaining statements and numerical examples are not formally verified.
+\end{remark}
+
 \section{Discussion and Open Frontier}\label{sec:discussion}
 
 Our results map out the exact reach of block-factorized coloring architectures for both Witsenhausen's unweighted rate $R_0(F \cup G)$ and K\"orner's probabilistic complementary graph entropy $\bar{H}(F \cup G, P)$~\cite[\S 7.4]{Simonyi01} under graph union. Whenever a graph pair $(F, G)$ can be scheduled along an acyclic bipartite incidence graph---covering all one-sided $\chi_f$-tight pairs for $R_0$, all pairs with at least one perfect graph for K\"orner's $\bar{H}$ (Corollary~\ref{cor:one-sided-perfect}), all strong-square-tight pairs for $R_0$ (including every self-complementary vertex-transitive pair), and nontrivial mixed-block pairings such as the cubic-residue caterpillar of Theorem~\ref{thm:caterpillar}---the Euler--forest theorem (Theorem~\ref{thm:euler-forest}) yields rigorous bounds for $R_0$, $\bar{H}$, and $\Theta$.
@@ -732,8 +739,11 @@ Conversely, Theorem~\ref{thm:hyperforest} proves that \emph{any} resolution of s
 A strict inequality $\Theta(C_5^{\vee 3}) < 5\sqrt{5}$ would immediately refute Witsenhausen-rate subadditivity $R_0(F \cup G) \le R_0(F) + R_0(G)$ (Proposition~\ref{prop:or-reduction}). By Theorem~\ref{thm:c5-barrier}(c), neither Lov\'asz $\vartheta$ nor Schrijver $\vartheta'$ can certify such a refutation; a promising algebraic avenue is Haemers's minrank over finite fields, where finding a fitting matrix for $C_5^{\vee 3}$ of rank at most $11$ over any field $\mathbb{F}$ would suffice. Conversely, proving $\Theta(C_5^{\vee 3}) > 10$ (and ultimately $5\sqrt{5}$) requires genuinely \emph{coupled, non-factorized} independent sets in $(C_5^{\vee 3})^{\boxtimes K}$ that exploit the specific cyclic structure of $C_5$ to break both the coordinate-factorized Berge-hyperforest barrier of Theorem~\ref{thm:c5-barrier}(a) and the unconditional $2$-graph Euler--forest ceiling of Theorem~\ref{thm:c5-barrier}(b). In our computational checks on $(C_5^{\vee 3})^{\boxtimes 2}$, the product independent set $S_{80} = \{0,2\}^2 \times \{0,2\}^2 \times I_2$ of size $80$ is a strongly rigid local maximum (every outside vertex conflicts with at least $18$ elements of $S_{80}$), suggesting that breaking $10$---if possible at all---will require novel coupled coding mechanisms at block length $K \ge 3$ or non-abelian constructions. Meanwhile, for K\"orner's probabilistic question $\bar{H}(F \cup G, P) \le \bar{H}(F, P) + \bar{H}(G, P)$~\cite[\S 7.4]{Simonyi01}, Corollary~\ref{cor:one-sided-perfect} reduces the search for potential counterexamples to pairs $(F, G)$ in which \emph{neither} graph is perfect.
 
 \section*{Acknowledgment}
-
-This manuscript was prepared and reviewed with the assistance of AI tools in accordance with IEEE publishing guidelines. Independent verification of all proofs, finite computational checks, and bibliographic entries by human authors is required and pending prior to journal submission. Supplementary verification code will be archived upon publication.
+This work was carried out by AI agents under human direction. The results marked as formally verified
+were validated by machine-checked Lean~4 proofs; these and the remaining proofs and numerical
+certificates were cross-checked by independent AI referee agents; no separate human review was
+performed.
+Supplementary verification code will be archived upon publication.
 
 \bibliographystyle{IEEEtran}
 \bibliography{references}

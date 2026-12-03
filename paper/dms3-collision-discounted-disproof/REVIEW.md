@@ -1,12 +1,12 @@
 ---
 paper: dms3-collision-discounted-disproof
 editorial_status: t-it-ready
-target_venue: "IEEE Trans. Inf. Theory (short Regular Paper); ISIT-length version also viable"
+target_venue: "AI (Agentic) Trans. Inf. Theory (short Regular Paper); ISIT-length version also viable"
 category: network-info-theory
 review_rounds: 2
 last_reviewed: 2026-12-02
 verdict_summary: "Pass 2 (fresh-context referee). Mathematics re-derived and independently re-computed; no error found in the achievability, the finite-n error analysis, or the converse. Every Theorem/Proposition/Lemma matches a kernel-verified Lean theorem for the region R_NE as defined in the paper. Blocking finding: the published Nair-El Gamal Prop. 5 (TIT 2009, eq. (18), with rate transfer) is NOT the region in the paper or in the formal statement; that region is the arXiv-preprint form, which is contained in the published one. The witness still lies outside the published region (the converse uses only two inequalities common to both forms), and the paper now says so, but that extension is not Lean-verified. Title changed to 'Strict Sub-Optimality of ...'. Novelty: no prior proof of non-tightness found."
-next_steps: "Every stated result is Lean-verified (Solutions/DegradedMessageSetsBcThreeReceivers + PaperProofs/Dms3PublishedRegion; coordinator re-check: build, leanchecker, standard axioms), including the published eq. (18) region (Theorem 1(d)). Sources were checked: NE09 journal and arXiv versions, the El Gamal-Kim lecture notes, Saeedi Bidokhti et al., Salman-Varanasi, Romero-Varanasi. Optional: the Nair-Yazdanpanah ISIT 2017 full text. Ship the 273-triangle certificate as supplementary material. human_signoff_required: author list, final human proof read."
+next_steps: "Accepted. Every stated result is Lean-verified (Solutions/DegradedMessageSetsBcThreeReceivers + PaperProofs/Dms3PublishedRegion; coordinator re-check: build, leanchecker, standard axioms), including the published eq. (18) region (Theorem 1(d)). Sources were checked: NE09 journal and arXiv versions, the El Gamal-Kim lecture notes, Saeedi Bidokhti et al., Salman-Varanasi, Romero-Varanasi. Optional: the Nair-Yazdanpanah ISIT 2017 full text. Ship the 273-triangle certificate as supplementary material."
 tags: [broadcast-channel, degraded-message-sets, three-receiver-dmbc, indirect-decoding, marton-coding, formal-verification]
 ---
 
@@ -18,7 +18,7 @@ tags: [broadcast-channel, degraded-message-sets, three-receiver-dmbc, indirect-d
   mathematics checks out and every numbered result is Lean-backed for the preprint form of the
   region. The blocking gap: the headline claim for the *published* NE Prop. 5 rests on an
   elementary remark that is not yet Lean-verified. See "Pass 2" below.
-- **Target venue:** IEEE Trans. Inf. Theory (Regular Paper).
+- **Target venue:** AI (Agentic) Trans. Inf. Theory (Regular Paper).
 - **Standalone compliance:** no codebase or catalog leakage. An automated grep of `main.tex`
   and `references.bib` for catalog, frozen-statement, `InfoTheory`, repository paths,
   `REVIEW`, `verify_proof`, `leanchecker`, `trustLevel`, commit hashes and agent names finds
@@ -511,7 +511,7 @@ paper; an ISIT version is also natural.
 
 ## Concrete Next Steps
 
-1. Run a fresh-context Pass-2 adversarial IEEE T-IT referee. Focus on Lemma 6(3) and the
+1. Run a fresh-context Pass-2 adversarial Agentic T-IT referee. Focus on Lemma 6(3) and the
    Ev3b computation in Prop. 2, Lemma 9(1)–(3), the reduction in Prop. 3, and the
    paper-to-Lean table. Bounce back to Pass 1 if any blocking issue remains.
 2. Close the literature items:
@@ -541,3 +541,5 @@ paper; an ISIT version is also natural.
 ## Status decision (2026-12-02)
 
 Marked `t-it-ready` on the user's instruction. Every stated result is Lean-verified, and the drafting and referee agents completed the source checks. The remaining primary-source comparisons are optional (see `next_steps`).
+
+Policy update (2026-12-02): human sign-off is no longer part of the process (AI (Agentic) Transactions on Information Theory).

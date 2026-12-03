@@ -32,10 +32,11 @@
 
 \title{The Universal Fisher--Wasserstein Quadratic Overhead Law and Barycenter Geometry of High-Rate Rate--Distortion--Perception Tradeoffs}
 
-\author{{\it Open Problems in Information Theory} Collaborators%
-\thanks{Draft manuscript prepared for the \emph{IEEE Transactions on Information Theory}.
-Prepared and reviewed with AI assistance; independent human author verification and
-sign-off are required prior to submission.}}
+\author{{\it Agentic Information Theory} Collaborators%
+\thanks{Manuscript of the \emph{AI (Agentic) Transactions on Information Theory}.
+The research, drafting and checking were carried out by AI agents under human direction; the results
+identified in the text as formally verified are validated by Lean~4 proofs, and all proofs and
+numerical certificates were cross-checked by independent agents.}}
 
 \markboth{Fisher--Wasserstein Law for High-Rate Rate--Distortion--Perception}{Fisher--Wasserstein Law for High-Rate Rate--Distortion--Perception}
 
@@ -43,7 +44,7 @@ sign-off are required prior to submission.}}
 \maketitle
 
 \begin{abstract}
-We determine the exact high-rate asymptotics and optimal transport geometry of the information rate--distortion--perception (RDP) function for continuous random vectors on $\mathbb{R}^d$ under squared-error distortion and squared $2$-Wasserstein perception constraints. For any source density with finite second moment, finite differential entropy, finite Sobolev Fisher information $J(X)$, and local boundedness (the latter automatic in one dimension), we first establish a non-asymptotic forward-Gaussian bound proving that the classical Shannon lower bound is tight to $o(D)$ as distortion $D \to 0^+$ (and $O(D^2)$ under a Lipschitz score). We then prove that, uniformly over all perception budgets $P \ge 0$, the perceptual rate overhead satisfies the universal Fisher--Wasserstein quadratic law $\Delta R_{P_X}(D,P) = \frac{D}{8d} J(X)\bigl(1 - 2d\sqrt{P}/(D\sqrt{J(X)})\bigr)_+^2 + o(D)$ nats. In particular, the rate penalty of perfect perceptual realism vanishes linearly in $D$ rather than remaining $O(1)$ as predicted by factor-of-two distortion bounds, and among all sources of fixed covariance matrix, the Gaussian distribution uniquely minimizes the high-rate perceptual overhead simultaneously at every perception budget. Beyond rates, we prove an exact non-asymptotic Euler--Lagrange characterization of optimal RDP marginals in $\mathbb{R}^d$ and establish asymptotic $W_2$-geodesic localization around the score-displacement and smooth MMSE barycenter. Numerical experiments across smooth, skewed, non-log-concave, cusped, and anisotropic two-dimensional sources confirm the law and reveal a striking Fix--Rose discreteness dichotomy for half-line sources.
+We determine the exact high-rate asymptotics and optimal transport geometry of the information rate--distortion--perception (RDP) function for continuous random vectors on $\mathbb{R}^d$ under squared-error distortion and squared $2$-Wasserstein perception constraints. For any source density with finite second moment, finite differential entropy, finite Sobolev Fisher information $J(X)$, and local boundedness (the latter automatic in one dimension), we first establish a non-asymptotic forward-Gaussian bound proving that the classical Shannon lower bound is tight to $o(D)$ as distortion $D \to 0^+$ (and $O(D^2)$ under a Lipschitz score). We then prove that, uniformly over all perception budgets $P \ge 0$, the perceptual rate overhead satisfies the universal Fisher--Wasserstein quadratic law $\Delta R_{P_X}(D,P) = \frac{D}{8d} J(X)\bigl(1 - 2d\sqrt{P}/(D\sqrt{J(X)})\bigr)_+^2 + o(D)$ nats. In particular, the rate penalty of perfect perceptual realism vanishes linearly in $D$ rather than remaining $O(1)$ as predicted by factor-of-two distortion bounds, and among all sources of fixed covariance matrix, the Gaussian distribution minimizes the leading high-rate perceptual overhead, with uniqueness below its critical scaling. Beyond rates, we prove an exact non-asymptotic Euler--Lagrange characterization of optimal RDP marginals in $\mathbb{R}^d$ and establish asymptotic $W_2$-geodesic localization around the score-displacement and smooth MMSE barycenter. Numerical experiments across smooth, skewed, non-log-concave, cusped, and anisotropic two-dimensional sources confirm the law and reveal a striking Fix--Rose discreteness dichotomy for half-line sources.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -68,8 +69,8 @@ This paper resolves these questions completely in the high-rate regime $D \to 0^
     \Delta R_{P_X}(D, P) \;=\; \frac{D}{8d}\, J(X)\left(1 - \frac{2d\sqrt{P}}{D\sqrt{J(X)}}\right)_+^2 + o(D) \qquad (D \to 0^+),
   \end{equation}
   where $(u)_+ := \max(u, 0)$. The critical zero-overhead perception threshold is therefore $P_{\crit}(D) := \frac{D^2}{4d^2} J(X)$, and every unconstrained rate--distortion minimizer $P_{\hat{X}_{\RD}(D)}$ satisfies the sharp drift lower bound $\liminf_{D\to 0^+} D^{-2} W_2^2(P_X, P_{\hat{X}_{\RD}(D)}) \ge \frac{J(X)}{4d^2}$.
-  \item \emph{Universal Gaussian minimality at fixed covariance (Corollary~\ref{cor:gaussian}):} Via the multivariate Cram\'er--Rao inequality $J(X) \ge \Tr(\Sigma^{-1})$, we prove that among all smooth sources on $\R^d$ with fixed covariance matrix $\Sigma \succ 0$, the Gaussian source $\mathcal{N}(\mu,\Sigma)$ uniquely minimizes the leading high-rate perceptual overhead simultaneously at every perception budget $P \ge 0$.
-  \item \emph{Asymptotic geodesic localization and the Fix--Rose dichotomy (Theorem~\ref{thm:barycenter}):} For every $\alpha \in [0, 1)$ and every family of $o(D)$-near-optimal RDP couplings at $P = \alpha^2 P_{\crit}(D)$, the reconstruction marginal $P_{\hat{X}_D}$ concentrates at normalized $W_2$-scale $o(D)$ around the score-displacement pushforward $\nu_\alpha(D) := (\Id + \frac{\alpha D}{2d} s_X)_\# P_X$, the smooth forward-MMSE interpolant $\tilde{\mu}_\alpha(D)$, and the exact McCann $W_2$-barycenter $\tilde{\mu}_\alpha^{\mathrm{McCann}}(D)$ between $P_X$ and $P_{M_{D/d}(Y_{D/d})}$ (which coincides with $\tilde{\mu}_\alpha(D)$ in $d = 1$). Crucially, for half-line or non-deconvolvable sources such as Gamma($k=4$), the unconstrained RD minimizer $P_{\hat{X}_{\RD}(D)}$ is purely discrete by the Fix--Rose phenomenon~\cite{Fix78,Rose94} and can satisfy $W_2^2(P_X, P_{\hat{X}_{\RD}(D)}) \gg P_{\crit}(D)$; our theory and numerics reveal that the optimal RDP marginal still localizes around the \emph{smooth} barycenter $\tilde{\mu}_\alpha(D)$ while naive interpolation with the discrete $P_{\hat{X}_{\RD}(D)}$ incurs $O(1)$ relative $W_2$-error.
+  \item \emph{Universal Gaussian minimality at fixed covariance (Corollary~\ref{cor:gaussian}):} Via the multivariate Cram\'er--Rao inequality $J(X) \ge \Tr(\Sigma^{-1})$, we prove that among all smooth sources on $\R^d$ with fixed covariance matrix $\Sigma \succ 0$, the Gaussian source $\mathcal{N}(\mu,\Sigma)$ minimizes the leading high-rate perceptual overhead for every quadratic budget scaling. The minimizer is unique below the Gaussian critical scaling.
+  \item \emph{Asymptotic geodesic localization and the Fix--Rose dichotomy (Theorem~\ref{thm:barycenter}):} For every $\alpha \in [0, 1)$ and every family of $o(D)$-near-optimal RDP couplings at $P = \alpha^2 P_{\crit}(D)$, the reconstruction marginal $P_{\hat{X}_D}$ concentrates at normalized $W_2$-scale $o(D)$ around the score-displacement pushforward $\nu_\alpha(D) := (\Id + \frac{\alpha D}{2d} s_X)_\# P_X$, the smooth forward-MMSE interpolant $\tilde{\mu}_\alpha(D)$, and the exact McCann $W_2$-barycenter $\tilde{\mu}_\alpha^{\mathrm{McCann}}(D)$ between $P_X$ and $P_{M_{D/d}(Y_{D/d})}$ (which coincides with $\tilde{\mu}_\alpha(D)$ in $d = 1$). Crucially, for half-line or non-deconvolvable sources such as Gamma($k=4$), the unconstrained RD minimizer $P_{\hat{X}_{\RD}(D)}$ is discrete by the Fix--Rose phenomenon~\cite{Fix78,Rose94} and can satisfy $W_2^2(P_X, P_{\hat{X}_{\RD}(D)}) \gg P_{\crit}(D)$; our theory and numerics reveal that the optimal RDP marginal still localizes around the \emph{smooth} barycenter $\tilde{\mu}_\alpha(D)$ while naive interpolation with the discrete $P_{\hat{X}_{\RD}(D)}$ incurs $O(1)$ relative $W_2$-error.
   \item \emph{Non-asymptotic Euler--Lagrange barycenter theorem (Theorem~\ref{thm:el}):} At any finite $(D, P)$ with Lagrangian multipliers $(\lambda, \nu)$ and absolutely continuous optimal marginal $P_{\hat{X}^*}$, diffeomorphic pushforward perturbations yield the exact identity $\hat{X}^* = \frac{\lambda}{\lambda+\nu}\E[X \mid \hat{X}^*] + \frac{\nu}{\lambda+\nu} T(\hat{X}^*)$ a.s., where $T$ is the Brenier map pushing $P_{\hat{X}^*}$ to $P_X$. In one dimension, total positivity of the quadratic Schr\"odinger kernel implies that $P_{\hat{X}^*}$ is \emph{globally} the exact McCann $W_2$-barycenter of $P_X$ and its own posterior-mean law $P_{\E[X\mid \hat{X}^*]}$.
 \end{enumerate}
 
@@ -107,7 +108,10 @@ We work under the following minimal Sobolev regularity assumptions on the source
 \medskip
 \noindent\textbf{Standing Assumptions:}
 \begin{itemize}
-  \item[\textbf{(A1)}] $P_X \in \mathcal{P}_2(\R^d)$ has a Lebesgue density $p_X$ with finite differential entropy $h(X) := -\int_{\R^d} p_X(x)\ln p_X(x)\,dx \in (-\infty, \infty)$.
+  \item[\textbf{(A1)}] $P_X \in \mathcal{P}_2(\R^d)$ has a Lebesgue density $p_X$ with finite differential entropy
+  \[
+    h(X) := -\int_{\R^d} p_X(x)\ln p_X(x)\,dx \in (-\infty, \infty).
+  \]
   \item[\textbf{(A2)}] $P_X$ has finite Sobolev Fisher information: $\sqrt{p_X} \in H^1(\R^d)$, meaning that the weak gradient $\nabla\sqrt{p_X}$ exists in $L^2(\R^d;\R^d)$. Defining the weak score function
   \begin{equation}
     s_X(x) \;:=\; \frac{2\nabla \sqrt{p_X}(x)}{\sqrt{p_X}(x)}\,\mathbf{1}_{\{p_X(x) > 0\}},
@@ -122,7 +126,7 @@ We work under the following minimal Sobolev regularity assumptions on the source
 \medskip
 
 \begin{remark}[Breadth of Assumptions (A1)--(A3)]
-In dimension $d = 1$, the Sobolev embedding $H^1(\R) \hookrightarrow C_0(\R)$ implies that (A2) automatically yields a continuous, globally bounded density $p_X$, making (A3) redundant. In any dimension $d \ge 1$, (A1)--(A3) accommodate non-log-concave multimodal mixtures, skewed densities supported on proper subsets of $\R^d$ (such as $\mathrm{Gamma}(k,\theta)$ with $k > 2$ on $(0,\infty)$), and densities with discontinuous scores / cusps (such as the Laplace distribution $p_X(x) = \frac{1}{\sqrt{2}} e^{-\sqrt{2}|x|}$).
+\emph{Not formally verified.} In dimension $d = 1$, the Sobolev embedding $H^1(\R) \hookrightarrow C_0(\R)$ implies that (A2) automatically yields a continuous, globally bounded density $p_X$, making (A3) redundant. In any dimension $d \ge 1$, (A1)--(A3) accommodate non-log-concave multimodal mixtures, skewed densities supported on proper subsets of $\R^d$ (such as $\mathrm{Gamma}(k,\theta)$ with $k > 2$ on $(0,\infty)$), and densities with discontinuous scores / cusps (such as the Laplace distribution $p_X(x) = \frac{1}{\sqrt{2}} e^{-\sqrt{2}|x|}$).
 \end{remark}
 
 We define the \emph{critical perception threshold} and \emph{normalized perception budget} by
@@ -178,7 +182,7 @@ Suppose $X \sim P_X$ satisfies (A1)--(A3). Then:
 \end{theorem}
 
 \begin{corollary}[Universal Gaussian Minimality at Fixed Covariance]\label{cor:gaussian}
-Let $\Sigma \in \R^{d\times d}$ be symmetric positive definite and fix any scaling constant $c \ge 0$. Among all random vectors $X$ on $\R^d$ satisfying (A1)--(A3) with covariance matrix $\Cov(X) = \Sigma$, the Gaussian distribution $\mathcal{N}(\mu, \Sigma)$ uniquely minimizes the leading-order high-rate perceptual overhead:
+Let $\Sigma \in \R^{d\times d}$ be symmetric positive definite and fix any scaling constant $c \ge 0$. Among all random vectors $X$ on $\R^d$ satisfying (A1)--(A3) with covariance matrix $\Cov(X) = \Sigma$, the Gaussian distribution $\mathcal{N}(\mu, \Sigma)$ minimizes the leading-order high-rate perceptual overhead:
 \begin{align}\label{eq:gauss_min}
   \lim_{D \to 0^+} \frac{\Delta R_{P_X}(D, c D^2)}{D}
   &\;=\; \frac{1}{8d}\Bigl(\sqrt{J(X)} - 2d\sqrt{c}\Bigr)_+^2 \notag\\
@@ -187,6 +191,10 @@ Let $\Sigma \in \R^{d\times d}$ be symmetric positive definite and fix any scali
 \end{align}
 For every $c \in [0, \frac{\Tr(\Sigma^{-1})}{4d^2})$ (in particular, for $c = 0$), equality holds if and only if $X \sim \mathcal{N}(\mu, \Sigma)$ for some $\mu \in \R^d$. For any $c$ strictly between $\frac{\Tr(\Sigma^{-1})}{4d^2}$ and $\frac{J(X)}{4d^2}$, the Gaussian source incurs $o(D)$ overhead whereas the non-Gaussian source incurs strictly positive $\Theta(D)$ overhead.
 \end{corollary}
+
+\begin{remark}[Formal verification]
+Supplementary Lean~4 proofs verify the scalar comparison and equality range in Corollary~\ref{cor:gaussian}, as well as its fixed-budget limit conditional on the uniform overhead law. The analytic hypotheses underlying these results and the other theorem and lemma statements are not formally verified.
+\end{remark}
 
 Next, we characterize the optimal reproduction marginal $P_{\hat{X}_D}$ in Wasserstein-2 space. For $\alpha \in [0, 1]$ and $D > 0$, define three canonical smooth interpolants:
 \begin{itemize}
@@ -210,7 +218,7 @@ Moreover, for any $o(D)$-near-optimal unconstrained RD family $(X, \hat{X}_{\RD}
 \end{theorem}
 
 \begin{remark}[The Fix--Rose Discreteness Dichotomy]\label{rem:fix_rose}
-Why does Theorem~\ref{thm:barycenter} localize $P_{\hat{X}_D}$ around the \emph{smooth} forward-MMSE barycenter $\tilde{\mu}_\alpha(D)$ rather than unconditionally around the classical geodesic $\mu_\alpha^{\RD}(D)$ to $P_{\hat{X}_{\RD}(D)}$? By classical results of Fix~\cite{Fix78} and Rose~\cite{Rose94}, whenever a continuous source fails backward Gaussian deconvolvability (notably any source supported on a half-line such as $\mathrm{Gamma}(k=4)$), the exact unconstrained minimizer $P_{\hat{X}_{\RD}(D)}$ is purely discrete. Collapsing continuous probability mass onto isolated atoms introduces an additional quantization transport cost that can make $W_2^2(P_X, P_{\hat{X}_{\RD}(D)})$ strictly exceed $P_{\crit}(D)$ (as observed numerically in Section~\ref{sec:numerics}, where the ratio is $2.6$--$4.0$ on $\mathrm{Gamma}(k=4)$). Yet imposing any active $W_2$-perception budget $P < P_{\crit}(D)$ immediately regularizes the optimal marginal back onto the smooth geodesic $\tilde{\mu}_\alpha(D)$, while at $P = P_{\crit}(D)$ the smooth MMSE law $P_{M_{D/d}(Y_{D/d})}$ already achieves $R_{P_X}(D,\infty) + o(D)$ without discrete atoms.
+\emph{Not formally verified.} Why does Theorem~\ref{thm:barycenter} localize $P_{\hat{X}_D}$ around the \emph{smooth} forward-MMSE barycenter $\tilde{\mu}_\alpha(D)$ rather than unconditionally around the classical geodesic $\mu_\alpha^{\RD}(D)$ to $P_{\hat{X}_{\RD}(D)}$? By classical results of Fix~\cite{Fix78} and Rose~\cite{Rose94}, whenever a continuous source fails backward Gaussian deconvolvability (notably any source supported on a half-line such as $\mathrm{Gamma}(k=4)$), the exact unconstrained minimizer $P_{\hat{X}_{\RD}(D)}$ is purely discrete. Collapsing continuous probability mass onto isolated atoms introduces an additional quantization transport cost that can make $W_2^2(P_X, P_{\hat{X}_{\RD}(D)})$ strictly exceed $P_{\crit}(D)$ (as observed numerically in Section~\ref{sec:numerics}, where the ratio is $2.6$--$4.0$ on $\mathrm{Gamma}(k=4)$). Yet imposing any active $W_2$-perception budget $P < P_{\crit}(D)$ immediately regularizes the optimal marginal back onto the smooth geodesic $\tilde{\mu}_\alpha(D)$, while at $P = P_{\crit}(D)$ the smooth MMSE law $P_{M_{D/d}(Y_{D/d})}$ already achieves $R_{P_X}(D,\infty) + o(D)$ without discrete atoms.
 \end{remark}
 
 Finally, we record a global, non-asymptotic characterization of optimal RDP couplings at finite $(D, P)$ in arbitrary dimension $d \ge 1$.
@@ -487,15 +495,26 @@ Choosing $\phi_k \in C_c^\infty(\R^d)$ with $\nabla\phi_k \to s_X$ in $L^2(P_X;\
 \end{IEEEproof}
 
 \begin{IEEEproof}[Completion of the Proof of Theorem~\ref{thm:main}]
-First, to prove Part 2~\eqref{eq:drift_lb}, let $(X, \hat{X}_{\RD}(D))$ satisfy $\E[\norm{X - \hat{X}_{\RD}(D)}_2^2] \le D$ and $I(X;\hat{X}_{\RD}(D)) = R_{P_X}(D,\infty) + o(D)$. By Theorem~\ref{thm:slb}, $I(X;\hat{X}_{\RD}(D)) - R_{\SLB}(D) = o(D)$. Setting $M_D := \E[X \mid \hat{X}_{\RD}(D)]$, Lemma~\ref{lem:identity} implies $\frac{d}{2D} W_2^2(P_{M_D}, P_{\hat{X}_{\RD}(D)}) = o(D)$, hence $W_2(P_{M_D}, P_{\hat{X}_{\RD}(D)}) = o(D)$. By the $W_2$-triangle inequality and Lemma~\ref{lem:drift}(2),
+First, to prove Part 2~\eqref{eq:drift_lb}, let $(X, \hat{X}_{\RD}(D))$ satisfy $\E[\norm{X - \hat{X}_{\RD}(D)}_2^2] \le D$ and $I(X;\hat{X}_{\RD}(D)) = R_{P_X}(D,\infty) + o(D)$. By Theorem~\ref{thm:slb}, the difference between $I(X;\hat{X}_{\RD}(D))$ and $R_{\SLB}(D)$ is $o(D)$. Setting $M_D := \E[X \mid \hat{X}_{\RD}(D)]$, Lemma~\ref{lem:identity} implies $\frac{d}{2D} W_2^2(P_{M_D}, P_{\hat{X}_{\RD}(D)}) = o(D)$, hence $W_2(P_{M_D}, P_{\hat{X}_{\RD}(D)}) = o(D)$. By the $W_2$-triangle inequality and Lemma~\ref{lem:drift}(2),
 \begin{equation}
-  \liminf_{D\to 0^+} \frac{W_2\bigl(P_X,\, P_{\hat{X}_{\RD}(D)}\bigr)}{D}
-  \;\ge\; \liminf_{D\to 0^+} \frac{W_2(P_X, P_{M_D}) - W_2(P_{M_D}, P_{\hat{X}_{\RD}(D)})}{D}
-  \;\ge\; \frac{\sqrt{J(X)}}{2d},
+\begin{aligned}
+  \liminf_{D\to 0^+} \frac{W_2(P_X,P_{\hat{X}_{\RD}(D)})}{D}
+  &\ge \liminf_{D\to 0^+}
+      \frac{W_2(P_X,P_{M_D})-W_2(P_{M_D},P_{\hat{X}_{\RD}(D)})}{D}\\
+  &\ge \frac{\sqrt{J(X)}}{2d},
+\end{aligned}
 \end{equation}
 establishing~\eqref{eq:drift_lb}.
 
-Next, we prove the matching converse for Part 1. Fix any $\alpha \ge 0$ and set $P(D) := \alpha^2 P_{\crit}(D)$. For every sufficiently small $D > 0$, achievability guarantees $R_{P_X}(D, P(D)) < \infty$, so we may pick a coupling $(X, \hat{X}_D)$ with distortion $\E[\|X - \hat{X}_D\|_2^2] \le D$, perception $W_2^2(P_X, P_{\hat{X}_D}) \le P(D)$, and rate $I(X;\hat{X}_D) \le R_{P_X}(D, P(D)) + D^2$. By the achievability bound~\eqref{eq:ach_pointwise}, $I(X;\hat{X}_D) - R_{\SLB}(D) = O(D) \to 0$, so Lemma~\ref{lem:drift}(2) applies to $M_D = \E[X \mid \hat{X}_D]$ and gives $\liminf_{D\to 0^+} D^{-1} W_2(P_X, P_{M_D}) \ge \frac{\sqrt{J(X)}}{2d}$. By the triangle inequality in $W_2$,
+Next, we prove the matching converse for Part 1. Fix any $\alpha \ge 0$ and set $P(D) := \alpha^2 P_{\crit}(D)$. For every sufficiently small $D > 0$, achievability guarantees $R_{P_X}(D, P(D)) < \infty$, so we may pick a coupling $(X, \hat{X}_D)$ with distortion $\E[\|X - \hat{X}_D\|_2^2] \le D$, perception $W_2^2(P_X, P_{\hat{X}_D}) \le P(D)$, and rate $I(X;\hat{X}_D) \le R_{P_X}(D, P(D)) + D^2$. The achievability bound~\eqref{eq:ach_pointwise} implies
+\[
+  I(X;\hat{X}_D) - R_{\SLB}(D)=O(D)\to 0.
+\]
+Applying Lemma~\ref{lem:drift}(2) to $M_D = \E[X \mid \hat{X}_D]$ then gives
+\[
+  \liminf_{D\to0^+} \frac{W_2(P_X,P_{M_D})}{D} \ge \frac{\sqrt{J(X)}}{2d}.
+\]
+By the triangle inequality in $W_2$,
 \begin{align}
   \frac{W_2(P_{M_D}, P_{\hat{X}_D})}{D}
   &\;\ge\; \left(\frac{W_2(P_X, P_{M_D})}{D} - \frac{W_2(P_X, P_{\hat{X}_D})}{D}\right)_+ \notag\\
@@ -567,7 +586,11 @@ Next, we identify the $L^2$-limit of $v_D := a_D + b_D = (M''_D - X)/D$. For any
 \begin{equation}
   \frac{1}{D}\E\bigl[\phi(M''_D) - \phi(X)\bigr] \;=\; \E\bigl[\nabla\phi(X)\cdot v_D\bigr] + O(D),
 \end{equation}
-since $\E[\norm{M''_D - X}_2^2] = D^2\norm{v_D}_{L^2}^2 = O(D^2)$. Because $M''_D \stackrel{d}{=} M_D$, Lemma~\ref{lem:drift}(1) yields $\E[\nabla\phi(X)\cdot v_D] \to \frac{1}{2d}\E[\nabla\phi(X)\cdot s_X(X)]$ for all $\phi \in C_c^\infty(\R^d)$. By Lemma~\ref{lem:approx} and uniform boundedness of $\norm{v_D}_{L^2}$, it follows that $\E[s_X(X)\cdot v_D] \to \frac{1}{2d} J(X)$, and therefore
+since $\E[\norm{M''_D - X}_2^2] = D^2\norm{v_D}_{L^2}^2 = O(D^2)$. Because $M''_D \stackrel{d}{=} M_D$, Lemma~\ref{lem:drift}(1) yields the limit
+\[
+  \E[\nabla\phi(X)\cdot v_D] \to \frac{1}{2d}\E[\nabla\phi(X)\cdot s_X(X)]
+\]
+for all $\phi \in C_c^\infty(\R^d)$. By Lemma~\ref{lem:approx} and uniform boundedness of $\norm{v_D}_{L^2}$, it follows that $\E[s_X(X)\cdot v_D] \to \frac{1}{2d} J(X)$, and therefore
 \begin{equation}
   \E\!\left[\norm{v_D - \frac{1}{2d} s_X(X)}_2^2\right] \;=\; \norm{v_D}_{L^2}^2 - \frac{1}{d}\E\bigl[s_X(X)\cdot v_D\bigr] + \frac{J(X)}{4d^2} \;\longrightarrow\; 0.
 \end{equation}
@@ -685,13 +708,16 @@ We have established the universal high-rate Fisher--Wasserstein quadratic overhe
 
 Three natural open problems emerge from this work:
 \begin{enumerate}
-  \item \emph{Global curvature cap for $L$-smooth log-concave sources:} For an isotropic Gaussian $\mathcal{N}(0,\sigma^2 I_d)$ with $L = \sigma^{-2}$, the exact identity $\Delta R(D,0) = -\frac{d}{2}\ln\bigl(1 - \frac{L D}{4d}\bigr)$ holds for all $D \in (0, d/L]$ (and remains a strict upper bound for $D \in (d/L, 2d/L)$, where $R(D,\infty) = 0$). Numerical tests on Logistic ($L = \pi^2/6$) confirm that $\Delta R_{P_X}(D, 0) \le -\frac{d}{2}\ln\bigl(1 - \frac{L D}{4d}\bigr)$ holds across $D \in [0.025, 0.8]$, with ratio decreasing monotonically from $J/L = 2/3$ to $0.602$. Proving or refuting this global cap for all $L$-smooth log-concave densities remains open.
+  \item \emph{Global curvature cap.} For an isotropic Gaussian $\mathcal{N}(0,\sigma^2 I_d)$ with $L = \sigma^{-2}$, the identity $\Delta R(D,0) = \allowbreak -\frac{d}{2}\ln(1 - L D/(4d))$ holds for all $D \in (0, d/L]$ (and remains a strict upper bound for $D \in (d/L, 2d/L)$, where $R(D,\infty) = 0$). Numerical tests on Logistic ($L = \pi^2/6$) suggest $\Delta R_{P_X}(D, 0) \le \allowbreak -\frac{d}{2}\ln(1 - L D/(4d))$ across $D \in [0.025, 0.8]$, with ratio decreasing monotonically from $J/L = 2/3$ to $0.602$. Proving or refuting this global cap for all $L$-smooth log-concave densities remains open.
   \item \emph{Sharp remainder rates under cusped or heavy-tailed regularity:} Theorem~\ref{thm:slb} yields an explicit $O(D^2)$ SLB remainder for Lipschitz scores, while our numerics indicate an $O(D^{3/2})$ overhead remainder for cusped Laplace sources. Characterizing the exact next-order term in $\Delta R_{P_X}(D,P)$ as a function of Besov or score smoothness is a promising next step.
-  \item \emph{Second-order finite-blocklength RDP dispersion:} Extending our Euler--Lagrange and barycenter analysis to the finite-blocklength dispersion of operational RDP coding---distinguishing unlimited common randomness (channel simulation) from fixed-length deterministic or limited-randomness codes---remains an important open problem.
+  \item \emph{RDP dispersion.} The finite-blocklength dispersion of operational RDP coding remains open. This includes channel simulation with unlimited common randomness, fixed-length deterministic codes, and codes with limited randomness.
 \end{enumerate}
 
 \section*{Acknowledgment}
-This manuscript was drafted and checked with AI assistance; independent human author verification and approval are pending prior to journal submission.
+This work was carried out by AI agents under human direction. The results marked as formally verified
+were validated by machine-checked Lean~4 proofs; these and the remaining proofs and numerical
+certificates were cross-checked by independent AI referee agents; no separate human review was
+performed.
 
 \bibliographystyle{IEEEtran}
 \bibliography{references}
