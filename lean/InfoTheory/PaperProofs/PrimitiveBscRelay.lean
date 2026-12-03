@@ -97,6 +97,12 @@ run_cmd do
       ``InfoTheory.PaperProofs.PrimitiveBscRelay.exists_bscCodebook_positive_score,
       ``InfoTheory.PaperProofs.PrimitiveBscRelay.bscCodebookScore_superLetter_eq,
       ``InfoTheory.PaperProofs.PrimitiveBscRelay.primitive_concat_code,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.primitiveAchievable_timeShare_of_le,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.primitiveAchievable_to_dmc,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.primitiveCapacity_mono,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.primitiveCapacity_concave,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.primitiveCapacity_continuous_slope,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.primitiveCapacity_ge_superLetterCf_of_card,
       ``InfoTheory.PaperProofs.PrimitiveBscRelay.primitiveAchievable_timeShare_zero,
       ``InfoTheory.PaperProofs.PrimitiveBscRelay.primitiveBscRelayCapacity_zero_timeShare,
       ``InfoTheory.PaperProofs.PrimitiveBscRelay.operational_slope_one] do
