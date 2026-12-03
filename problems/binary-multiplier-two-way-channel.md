@@ -117,6 +117,8 @@ remains unknown, pinned between $0.63072$ and $0.64628$ bits per channel use.
 - Closing the $0.0156$-bit gap $[0.63072, 0.64628]$, either by achieving the
   Hekstra–Willems bound or by proving a strictly tighter converse, remains wide open.
 
+- **One-way corner (2026-12-03, unrefereed):** At reverse rate $1-d$, the Hekstra–Willems forward boundary is $h_2(d)/2+d^{3/2}/\ln 2+o(d^{3/2})$. The expansion sharpens the operational upper bound near the corner. Independent signaling attains a correction of order $d^2\log(1/d)$. [Attempt](https://github.com/gokhanmergen/agentic-information-theory/blob/main/attempts/binary-multiplier-two-way-channel/2026-12-03-codex-attack-binary-multiplier.md).
+
 ## References
 
 - C. E. Shannon, "Two-way communication channels," *Proc. 4th Berkeley Symp. Math. Statist.
