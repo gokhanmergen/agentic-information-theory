@@ -1,4 +1,4 @@
-import InfoTheory.PaperProofs.MutualInformationSharpContinuitySupport.QuantumBlock
+import InfoTheory.PaperProofs.MutualInformationSharpContinuitySupport.QuantumSubadd
 
 /-!
 # Lean proofs for "Sharp Continuity Phenomena for Classical and Quantum Mutual Information"
