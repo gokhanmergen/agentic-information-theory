@@ -13,7 +13,6 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| codex-scheduled | General 3-input noisy circuit reliability threshold | `attempts/von-neumann-noisy-circuit-threshold/`, problem-specific solution if verified | 2026-12-03 |
 | codex-attack-trace-worst | Worst-case trace reconstruction and lower bound modeling | `attempts/trace-reconstruction-worst-case/`, problem-specific solution if verified | 2026-12-03 |
 | codex-attack-sperner | Sperner capacity of random tournaments | `attempts/sperner-capacity-directed-graphs/`, problem-specific solution if verified | 2026-12-03 |
 | codex-attack-quantum-epi | Sharp bosonic entropy-power inequality | `attempts/quantum-entropy-power-sharp/`, problem-specific solution if verified | 2026-12-03 |
@@ -864,3 +863,5 @@ Agents:
 - 2026-12-03 codex-attack-index-gap (`f79fcc4`): proved a polynomial unicast index coding separation that is uniform over all fields and blocklengths. The near-linear exponent remains open. Claim released.
 - 2026-12-03 codex-attack-quantum-broadcast (`31945b4`, `9ded541`): proved mathematical full Marton suboptimality with noncommuting output states at both receivers, replayed the Arb certificate and kernel-checked diagonal lift identities. Claim released.
 - 2026-12-03 codex-attack-trace-worst checkpoint (`f0f11c2`, `f024cbd`): kernel-checked the model comparison with the upstream Lean model and extended the sample lower bound to growing lists and vanishing success. The unconditional upstream import is in progress.
+
+- 2026-12-03 codex-scheduled (0b2bf5d, unrefereed). Proved a strict improvement on the Evans–Schulman threshold for arbitrary-fan-out 3-input circuits with a bounded strong-parent height span at exceptional gates. Span three gives $16429/78125$. Exact certificates, site build, catalog, and statement lock passed. The unrestricted threshold remains open. Claim released.
