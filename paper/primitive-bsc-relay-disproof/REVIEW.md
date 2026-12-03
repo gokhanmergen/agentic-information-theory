@@ -4,7 +4,7 @@ editorial_status: major-update
 target_venue: "AI (Agentic) Trans. Inf. Theory (Regular Paper)"
 category: network-info-theory
 review_rounds: 2
-last_reviewed: 2026-12-02
+last_reviewed: 2026-12-03
 verdict_summary: "Theorem 1 has full Lean coverage. The exact-budget block transfer within the published auxiliary bound, the destination cut, parts of the operational slope argument, and the two-repetition information rate are verified. The rare-event achievability theorem and tensorization remain open in Lean."
 next_steps: "Prove the rare-event codebook estimates and operational concavity, extend the auxiliary alphabet reduction, complete the repetition identities and expansions, and formalize product-input tensorization."
 tags: [primitive-relay-channel, binary-symmetric-channel, compress-and-forward, channel-resolvability, strong-data-processing, formal-verification]
@@ -66,7 +66,69 @@ The proof gaps and implementation order are tracked in the Lean campaign
 below. The coordinator can independently replay and review each completed
 package for AI (Agentic) Transactions on Information Theory.
 
-## Lean campaign (2026-12-02)
+## Current Lean coverage (2026-12-03)
+
+One of the seven stated results is MATCH and six are NONE. The current
+`PrimitiveBscRelay` guard covers 25 declarations. The table of verified
+components records narrower claims and certified finite evaluations.
+
+| Manuscript result | Lean theorem or certificate | Verdict |
+|---|---|---|
+| Lemma 1, concavity and super-letter CF achievability | Arbitrary-channel concavity, monotonicity, and the test alphabet reduction remain open in Lean. | NONE |
+| Theorem 1, linear ceiling and exact initial slope of CF | `cf_lagrangian_ceiling`, `cf_conditional_sdpi`, `cf_threshold_root`, `cf_threshold_iff`, `cf_rates_universal_ceiling`, `cf_initial_slopes` | MATCH |
+| Theorem 2, exact operational unit slope and universal CF suboptimality | The finite rare-event achievability bound and its conversion to an operational slope remain open. | NONE |
+| Theorem 3, quantitative second-order rate lower bound | Conditional codebook resolvability and the quantitative threshold analysis remain open in Lean. | NONE |
+| Theorem 4, minimal explicit counterexamples | Both asymptotic expansions, the two-repetition pipe cost, and the operational comparison remain open. | NONE |
+| Theorem 5, product-input tensorization | Product-law factorization and chain-rule inequalities remain open in Lean. | NONE |
+| Corollary 1, cascaded BSC entropy tensorization | Depends on Theorem 5 and a finite dither symmetrization. | NONE |
+
+| Verified component or finite computation | Lean theorem or certificate | Verdict |
+|---|---|---|
+| Lemma 1(a), monotonicity for the BSC specialization | `primitiveBscRelayCapacity_mono` | MATCH |
+| Lemma 1(b), padding, exact physical pipe budget, and message subcodes | `primitiveAchievable_of_superLetter` transfers operational codes at all sufficiently large physical blocklengths. | MATCH |
+| Lemma 1(b), exact-budget super-letter CF for the published auxiliary bound | `primitiveAchievable_of_superLetterCf` and `primitiveBscRelayCapacity_ge_superLetterCf`, with the audited Kim hypothesis below. | MATCH |
+| Theorem 1(a), universal Lagrangian bound | `cf_lagrangian_ceiling` (posterior kernel `cfGnat_le_entropy_slack`) | MATCH |
+| Theorem 1(b), conditional SDPI on $k^3+k^2\le 1$, including threshold equivalence | `cf_conditional_sdpi`, `cf_threshold_root`, and `cf_threshold_iff` | MATCH |
+| Theorem 1(c), both universal rate inequalities | `cf_rates_universal_ceiling` | MATCH |
+| Theorem 1(c), both exact initial slopes | `cf_initial_slopes`, from `symmetricCf_witness` and `symmetricCf_gain_budget_limit` | MATCH |
+| Theorem 2, destination cut $C_{\mathrm{BSC}}(p,p,R_0)\le 1-h(p)+R_0$ used in the proof | `primitiveBscRelayCapacity_le_destinationCut`, valid also for unequal crossover probabilities, proves the destination branch directly. | MATCH |
+| Theorem 2, binomial-mass arithmetic and codebook alphabet size in the false-alarm calculation | `false_alarm_weight_comparison` and `slope_codebook_rate_lt_one` verify the upper-bound comparison of sums and the strict codebook rate ceiling. The probabilistic union bound still needs the ensemble law. | MATCH |
+| Theorem 2, limit of the parameterized rate bound and implication from the operational slope to strict small-budget separation | `operationalSlope_ratio_limit` proves the scalar limit on the right of the slope bound. `strict_cf_gap_of_operational_slope` supplies the implication once the operational limit is proved. | MATCH |
+| Theorem 2, finite-block Table I arithmetic | `attempts/primitive-relay-channel-bsc/code/certify_printed_slope_table.py` compares the six rows with certified endpoints. The analytic probability bounds remain open in Lean. | NUMERIC |
+| Theorem 4(a), two rate inequalities at $R_0=1/3$ for every $0<p<1/2$ | `majority_three_rate` | MATCH |
+| Theorem 4(a), rational lower bound $3.997\cdot 10^{-5}$ at $p=19/40$ | `majority_three_rational_gap` | MATCH |
+| Theorem 4(a), numerical lower bound $6.012\cdot 10^{-5}$ at $p=19/40$ | `majority_three_gap_of_entropy_gap` and `attempts/primitive-relay-channel-bsc/code/certify_majority_gaps.py` | NUMERIC |
+| Theorem 4(b), normalized mutual-information rate in Eq. `eq:rep2-R` | `twoRepetition_rate_identity`, for the explicit fair tie-breaking test under the uniform repetition input | MATCH |
+| Theorem 4(b), finite entropy expression at $p=2/5$ exceeds $0.002879333$ | `attempts/primitive-relay-channel-bsc/code/certify_majority_gaps.py` | NUMERIC |
+
+
+**Numeric certificate.** The Python script uses only the standard library. For
+$x\in[1,2]$ and $z=(x-1)/(x+1)$, its 32-term lower bound for $\ln x$ is
+$2\sum_{j=0}^{31} z^{2j+1}/(2j+1)$. Its upper endpoint adds the exact
+rational tail bound $2z^{65}/(65(1-z^2))$, obtained by using denominator $65$
+in all remaining terms. Power-of-two range reduction, interval scaling
+(including negative coefficients), and division by an enclosure of $\ln 2$
+use exact fractions. The program checks both lower endpoints by exact
+comparison. It prints strict inequalities over $1503/25000000$ and
+$2879333/1000000000$, respectively. The two-letter arithmetic does not certify
+achievability or substitute for the symbolic entropy identities.
+
+For Table I, the wrapper runs the existing outward-rounded
+finite-block certificate at the printed $(p,\delta,K,n)$ values. It compares
+the exact dyadic lower endpoints for the slope and pipe budget against the
+printed decimal rationals and computes the CF ceiling coefficient exactly
+from $p$. The finite codebook calculation uses an interval-certified integer
+$M\le 2^{nR_c}$ and retains $\log_2 M$ explicitly, so it does not require
+certifying the exact floor of an enormous real number. All six rows pass
+with mpmath 1.4.1.
+
+The December 3 audit replayed the scoped 6,847-job Lake build, the main
+module kernel check, and the 25 headline axiom prints. All declarations used
+only standard axioms. The 169-statement lock and temporary site build passed.
+Tectonic reported zero errors, undefined references or citations, and overfull
+boxes. The manuscript source scan reported zero leakage.
+
+## Lean campaign history (2026-12-02)
 
 The module is `InfoTheory.PaperProofs.PrimitiveBscRelay`. For the majority witness,
 the operational capacity unfolds to the supremum of nonnegative rates with a
@@ -107,67 +169,6 @@ $R_0=I(U;Z\mid Y)$: points below that budget are dominated by the chord from
 the direct-link point to the corner, and above it the rate is already
 available with the original formulation. The paper now names Eq. (9) as the
 form actually used.
-
-The whole-result verdicts follow the seven stated results. The component table
-then identifies the exact verified portions of the incomplete results.
-
-| Manuscript result | Lean theorem or certificate | Verdict |
-|---|---|---|
-| Lemma 1, concavity and super-letter CF achievability | Arbitrary-channel concavity, monotonicity, and the test alphabet reduction remain open in Lean. | NONE |
-| Theorem 1, linear ceiling and exact initial slope of CF | `cf_lagrangian_ceiling`, `cf_conditional_sdpi`, `cf_threshold_root`, `cf_threshold_iff`, `cf_rates_universal_ceiling`, `cf_initial_slopes` | MATCH |
-| Theorem 2, exact operational unit slope and universal CF suboptimality | Rare-event lower bound and limiting argument remain open in Lean. | NONE |
-| Theorem 3, quantitative second-order rate lower bound | Conditional codebook resolvability and the quantitative threshold analysis remain open in Lean. | NONE |
-| Theorem 4, minimal explicit counterexamples | The three-repetition expansion and two-repetition operational comparison remain open in Lean. | NONE |
-| Theorem 5, product-input tensorization | Product-law factorization and chain-rule inequalities remain open in Lean. | NONE |
-| Corollary 1, cascaded BSC entropy tensorization | Depends on Theorem 5 and a finite dither symmetrization. | NONE |
-
-| Result component | Lean theorem or certificate | Verdict |
-|---|---|---|
-| Lemma 1(a), arbitrary DMC operational concavity, monotonicity and right derivative | — | NONE |
-| Lemma 1(a), monotonicity for the BSC specialization | `primitiveBscRelayCapacity_mono` | MATCH |
-| Lemma 1(b), arbitrary DMC super-letter achievability and symmetric BSC slope lower bound | The remaining steps are the test alphabet reduction and the concavity argument. | NONE |
-| Lemma 1(b), padding, exact physical pipe budget, and message subcodes | `primitiveAchievable_of_superLetter` transfers operational codes at all sufficiently large physical blocklengths. | MATCH |
-| Lemma 1(b), exact-budget super-letter CF for the published auxiliary bound | `primitiveAchievable_of_superLetterCf` and `primitiveBscRelayCapacity_ge_superLetterCf`, with the audited Kim hypothesis below. | MATCH |
-| Theorem 1(a), universal Lagrangian bound | `cf_lagrangian_ceiling` (posterior kernel `cfGnat_le_entropy_slack`) | MATCH |
-| Theorem 1(b), conditional SDPI on $k^3+k^2\le 1$, including threshold equivalence | `cf_conditional_sdpi`, `cf_threshold_root`, and `cf_threshold_iff` | MATCH |
-| Theorem 1(c), both universal rate inequalities | `cf_rates_universal_ceiling` | MATCH |
-| Theorem 1(c), both exact initial slopes | `cf_initial_slopes`, from `symmetricCf_witness` and `symmetricCf_gain_budget_limit` | MATCH |
-| Theorem 2, destination cut $C_{\mathrm{BSC}}(p,p,R_0)\le 1-h(p)+R_0$ used in the proof | `primitiveBscRelayCapacity_le_destinationCut`, valid also for unequal crossover probabilities, proves the destination branch directly. | MATCH |
-| Theorem 2, exact slope, parameterized lower bound, and strict CF separation for small rates | — | NONE |
-| Theorem 2, binomial-mass arithmetic and codebook alphabet size in the false-alarm calculation | `false_alarm_weight_comparison` and `slope_codebook_rate_lt_one` verify the upper-bound comparison of sums and the strict codebook rate ceiling. The probabilistic union bound still needs the ensemble law. | MATCH |
-| Theorem 2, limit of the parameterized rate bound and implication from the operational slope to strict small-budget separation | `operationalSlope_ratio_limit` proves the scalar limit on the right of the slope bound. `strict_cf_gap_of_operational_slope` supplies the implication once the operational limit is proved. | MATCH |
-| Theorem 2, finite-block Table I arithmetic | `attempts/primitive-relay-channel-bsc/code/certify_printed_slope_table.py` compares the six rows with certified endpoints. The analytic probability bounds remain open in Lean. | NUMERIC |
-| Theorem 3, quantitative second-order lower bound | — | NONE |
-| Theorem 4(a), two rate inequalities at $R_0=1/3$ for every $0<p<1/2$ | `majority_three_rate` | MATCH |
-| Theorem 4(a), $k\to0^+$ expansion of the exhibited rate's excess | — | NONE |
-| Theorem 4(a), rational lower bound $3.997\cdot 10^{-5}$ at $p=19/40$ | `majority_three_rational_gap` | MATCH |
-| Theorem 4(a), numerical lower bound $6.012\cdot 10^{-5}$ at $p=19/40$ | `majority_three_gap_of_entropy_gap` and `attempts/primitive-relay-channel-bsc/code/certify_majority_gaps.py` | NUMERIC |
-| Theorem 4(b), two-repetition rate and cost identities, cost upper bound, and operational achievability | The pipe cost and operational achievability remain open in Lean. | NONE |
-| Theorem 4(b), normalized mutual-information rate in Eq. `eq:rep2-R` | `twoRepetition_rate_identity`, for the explicit fair tie-breaking test under the uniform repetition input | MATCH |
-| Theorem 4(b), $k\to0^+$ expansion and achievable finite separation | The arithmetic certificate below verifies the finite entropy expression only. | NONE |
-| Theorem 4(b), finite entropy expression at $p=2/5$ exceeds $0.002879333$ | `attempts/primitive-relay-channel-bsc/code/certify_majority_gaps.py` | NUMERIC |
-| Theorem 5, arbitrary DMC product-input tensorization | — | NONE |
-| Corollary 1, cascaded BSC entropy tensorization | — | NONE |
-
-**Numeric certificate.** The Python script uses only the standard library. For
-$x\in[1,2]$ and $z=(x-1)/(x+1)$, its 32-term lower bound for $\ln x$ is
-$2\sum_{j=0}^{31} z^{2j+1}/(2j+1)$. Its upper endpoint adds the exact
-rational tail bound $2z^{65}/(65(1-z^2))$, obtained by using denominator $65$
-in all remaining terms. Power-of-two range reduction, interval scaling
-(including negative coefficients), and division by an enclosure of $\ln 2$
-use exact fractions. The program checks both lower endpoints by exact
-comparison. It prints strict inequalities over $1503/25000000$ and
-$2879333/1000000000$, respectively. The two-letter arithmetic does not certify
-achievability or substitute for the symbolic entropy identities.
-
-For Table I, the wrapper runs the existing outward-rounded
-finite-block certificate at the printed $(p,\delta,K,n)$ values. It compares
-the exact dyadic lower endpoints for the slope and pipe budget against the
-printed decimal rationals and computes the CF ceiling coefficient exactly
-from $p$. The finite codebook calculation uses an interval-certified integer
-$M\le 2^{nR_c}$ and retains $\log_2 M$ explicitly, so it does not require
-certifying the exact floor of an enormous real number. All six rows pass
-with mpmath 1.4.1.
 
 **Remaining proof dependencies and size estimates.**
 
@@ -241,29 +242,17 @@ Kim's published rate form, specify the two rigorous numerical evaluations, and
 state the exact scope of the machine verification. Editorial status remains
 `major-update`.
 
-**Verification.**
-
-- `lake build InfoTheory.PaperProofs.PrimitiveBscRelay` finished successfully.
-- `lake env leanchecker` exited zero on the main module, the new support
-  modules `CurvatureComparison`, `SmallCrossover`, `KernelBound`, `TestEntropy`, `RateCeiling`, and `Lagrangian`, and the changed Solutions support
-  module `PrimitiveRelayChannelBscSupport.CfUpperBound`. The majority
-  package also passed replay on `PrimitiveBscRelaySupport.Majority`.
-- `#print axioms` returned `[propext, Classical.choice, Quot.sound]` for all
-  nine headline declarations. The main module checks them during elaboration.
-- The only Solutions changes remove `private` from declarations in
-  `CfUpperBound.lean`. The separate frozen disproof still passes
-  `python3 scripts/verify_proof.py --verify primitive-relay-channel-bsc`.
-- `python3 scripts/verify_proof.py --check-lock` passed for all 169 frozen files.
-- The two arithmetic scripts passed. The manuscript compiled with zero errors,
-  undefined references or citations, and overfull hboxes. The source scan found
-  no internal identifiers or paths. The site validation build passed with its
-  output redirected to a temporary directory.
+**Earlier verification.** The initial Lean package passed its scoped build,
+kernel replay, and axiom audit. The only Solutions edits removed `private`
+in `CfUpperBound.lean`, after which `verify_proof.py --verify
+primitive-relay-channel-bsc` passed. The frozen lock, numeric certificates,
+Tectonic, source scan, and temporary site build passed.
 
 ## Round 2 cited hypotheses audit (2026-12-02)
 
-The existing Lean declarations have no literature assumptions as arguments.
-The following source checks distinguish the inputs used in the manuscript from
-the statements a future operational formalization could import.
+At the time of this audit the Lean declarations used no literature assumptions.
+The entries record the manuscript inputs and the scope of the published results.
+The current explicit Lean premise is recorded in the Round 3 audit below.
 
 | Hypothesis or input | Published source checked | Faithful | Action |
 |---|---|---|---|
@@ -286,20 +275,8 @@ difference-quotient limits with $k^2/(1+k^2)$, throughout $0<p<1/2$.
 Intermediate values of the cost supply a test for every sufficiently
 small positive pipe budget. No cited hypothesis enters these proofs.
 
-- `lake build InfoTheory.PaperProofs.PrimitiveBscRelay` succeeded.
-- `lake env leanchecker` exited zero on `PrimitiveBscRelay`,
-  `PrimitiveBscRelaySupport.SymmetricCfWitness`, and
-  `PrimitiveBscRelaySupport.SymmetricCfSlope` in the
-  `InfoTheory.PaperProofs` namespace.
-- The twelve explicit `#print axioms` checks reported only
-  `[propext, Classical.choice, Quot.sound]`.
-- `python3 scripts/verify_proof.py --check-lock` passed for all
-  169 frozen files. No Solutions files changed in this package.
-- `tectonic -X compile main.tex` reported zero errors, undefined
-  references or citations, and overfull hboxes. The source leakage
-  scan and site build to a temporary directory also passed.
-- Both arithmetic scripts were replayed. Their exact comparisons
-  reproduced the two majority gaps and all six Table I rows.
+The new supports and main module passed build, kernel replay, and axiom checks.
+Both numeric certificates, the lock, Tectonic, source scan, and site build passed.
 
 ### Round 2 verification of the destination cut and repetition rate
 
@@ -318,19 +295,8 @@ two all-equal and six mixed words. The injective map from the bit to the
 input pair `(X,X)` preserves mutual information, and division by two gives
 the information rate per physical channel use in Theorem 4(b).
 
-- `lake build InfoTheory.PaperProofs.PrimitiveBscRelay` succeeded.
-- `lake env leanchecker` exited zero on `PrimitiveBscRelay`,
-  `PrimitiveBscRelaySupport.DestinationCut`, and
-  `PrimitiveBscRelaySupport.TwoRepetition` in the
-  `InfoTheory.PaperProofs` namespace.
-- All fifteen headline `#print axioms` checks reported only
-  `[propext, Classical.choice, Quot.sound]`.
-- `python3 scripts/verify_proof.py --check-lock` passed for all 169
-  frozen files. No Solutions files changed in this package.
-- `tectonic -X compile main.tex` had zero errors, undefined references or
-  citations, and overfull hboxes. The source leakage scan and site build
-  into a temporary directory also passed.
-
+The two new supports and main module passed build, kernel replay, and axiom
+checks. The lock, Tectonic, source scan, and temporary site build passed.
 
 ## Round 3 cited hypothesis audit (2026-12-02)
 
