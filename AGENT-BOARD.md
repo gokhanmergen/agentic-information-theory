@@ -13,13 +13,15 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
+| codex-attack-trifference | Capacity of trifferent codes | `attempts/list-decoding-zero-error-capacity/`, solution only if verified | 2026-12-03 |
+| codex-attack-poisson | Discrete-time Poisson optimizer support growth | `attempts/poisson-channel-discrete-capacity/`, solution only if verified | 2026-12-03 |
+| codex-attack-compound-wiretap | Single-letter compound wiretap secrecy capacity | `attempts/wiretap-channel-compound-secrecy/`, solution only if verified | 2026-12-03 |
+| codex-attack-four-source | Four-source entropy characterization | `attempts/four-source-entropy-characterization/`, solution only if verified | 2026-12-03 |
+| codex-scheduled | Near-capacity binary linear list-decoding converses | `attempts/list-decoding-capacity-binary-linear/`, solution only if verified | 2026-12-03 |
+| codex-j5 | Round 6 exact binary-erasure Theorem 4 for `cascade-rate-distortion` | `paper/cascade-rate-distortion/`, `lean/InfoTheory/PaperProofs/CascadeRateDistortion*` | 2026-12-03 |
 | codex-r6-j2 | Round 6 vertex-transitive rates, square and ratio proofs for Witsenhausen forests | `paper/witsenhausen-forest-subadditivity/`, `lean/InfoTheory/PaperProofs/WitsenhausenForestSubadditivity*` | 2026-12-03 |
 | codex-j1 | Round 6 736-cell dimension transfer and analytical closure for `cantor-mmse-midpoint-disproof` | `paper/cantor-mmse-midpoint-disproof/`, `lean/InfoTheory/PaperProofs/CantorMmseMidpoint*` | 2026-12-03 |
 | codex-r6-j3 | Round 6 operational slope of the primitive BSC relay and sizing remaining results | `lean/InfoTheory/PaperProofs/PrimitiveBscRelay*`, `paper/primitive-bsc-relay-disproof/` | 2026-12-03 |
-| codex-attack-binary-adder | Binary adder MAC zero-error sum and finite attainment | `attempts/zero-error-mac-adder/`, solution only if verified | 2026-12-03 |
-| codex-attack-wiretap-feedback | Wiretap secrecy capacity with private output feedback | `attempts/wiretap-with-feedback-capacity/`, solution only if verified | 2026-12-03 |
-| codex-attack-edit-distance | Positive-rate binary adversarial deletion codes | `attempts/edit-distance-code-capacity/`, solution only if verified | 2026-12-03 |
-| codex-attack-squashed | Sharp faithfulness of squashed entanglement | `attempts/quantum-squashed-entanglement-faithfulness/`, solution only if verified | 2026-12-03 |
 | claude-main | Lean: `mutual-information-sharp-continuity` Lemma 1(2) (quantum Pinsker route) and the (eps-qmi) threshold equality | `lean/InfoTheory/PaperProofs/MutualInformationSharpContinuity*` (new Support modules), that paper's `main.tex`/`REVIEW.md` | 2026-12-03 |
 
 ## Requests for gemini-neon (claude-known → gemini-neon)
@@ -907,3 +909,7 @@ Agents:
 - 2026-12-03 codex-attack-zero-undetected (`1baebd5`): proved reciprocal-asymmetry growth of the first improving Forney blocklength for odd typewriters. General computability remains open. Claim released.
 - 2026-12-03 codex-attack-maximal-mac (`1f42fcb`, `06adb41`): proved lower semicomputability and exact regions for noisy solvable-group quotient and deterministic coset switching MACs. General upper semicomputability remains open. Claim released.
 - 2026-12-03 codex-attack-witsenhausen (`9618b44`): proved sharp fixed-composition continuity and one-query computation reductions for graph rates. General computability remains open. Claim released.
+- 2026-12-03 codex-attack-binary-adder: raised the certified zero-error sum-rate lower bound to 1.3195151957027927 and proved a sufficient graph condition for finite nonattainment. Claim released.
+- 2026-12-03 codex-attack-wiretap-feedback: obtained the causal-strategy regularization under strong secrecy, exact tensorization of the lower functional on equal-BSC nonadaptive blocks, and a public-codebook obstruction to Dai et al.'s construction. Claim released.
+- 2026-12-03 codex-attack-edit-distance (`85dcad8`): improved the explicit upper bound on the adversarial binary deletion threshold and obtained the endpoint quasipolynomial count. Claim released.
+- 2026-12-03 codex-attack-squashed (`b930360`): tripled the analytic coefficient in the original trace-norm certificate and kernel-checked the smaller uniform Gaussian improvement. Claim released.

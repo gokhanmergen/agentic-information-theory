@@ -66,6 +66,8 @@ Brandão, Christandl, and Yard (2011) resolved faithfulness in the affirmative v
   for its `[proved]` claim. The lower side $\alpha \ge 1$ (antisymmetric state) is cited, not formalized. See
   `attempts/quantum-squashed-entanglement-faithfulness/2026-12-01-claude-opus-5-5-audit.md`.
 
+- **Sharper coefficients (December 2026):** The [new attempt](../attempts/quantum-squashed-entanglement-faithfulness/2026-12-03-codex-attack-squashed.md) proves the mathematical bound $E_{\mathrm{sq}}\ge T^2/(2d\ln2)$ via a sharp spherical estimator moment and relative-entropy control. Lean separately verifies $T^2/[2(2d+1)\ln2]$, with the dimension-uniform coefficient $1/(5\ln2)$. The stronger spherical estimate awaits formalization.
+
 ## Formal statement and certificate
 
 The Lean `Statement` asks for the sharp exponent `α = 1` (a universal `c > 0` and, for each `ρ`, a separable `σ` with `(c / min(d_A, d_B)) · T(ρ, σ)² ≤ E_sq(ρ)`). It does **not** ask for qualitative faithfulness, which is the Brandão–Christandl–Yard theorem. Adversarial re-check (2026-11-27): the marginals inside `squashedEntanglement` were checked index by index; the existential `σ` matches `dist₁(ρ, SEP)` because SEP is compact. The statement was then still open; it is now proved (see above). The certificate `InfoTheory.Known.Certificates.QuantumSquashedEntanglementFaithfulness` proves `kron_isSeparable` (product states are separable), `traceDistance_self`, `traceDistance_nonneg`, `matEntropy_cast`, `cmi_dim_one`, and `squashedEntanglement_dim_one` (`E_sq = 0` on `ℂ¹ ⊗ ℂ¹`, which checks the index juggling and rules out `sInf` junk).

@@ -32,6 +32,7 @@ For decades, even the zero-rate threshold $\delta^*$ for binary deletion codes w
 - **Zero-rate threshold bounds:**
   - **Lower bound:** Schulman and Zuckerman (1999) constructed the first asymptotically good binary deletion codes (correcting a small constant fraction of deletions). Kash, Mitzenmacher, Thaler, and Ullman (2011) proved $\delta^* > 0.17$ via random codes. Bukh, Guruswami, and Håstad (2017) proved $\delta^* \ge \sqrt{2} - 1 \approx 0.41421$ using spans of carefully chosen periodic/oscillating patterns (and $1 - \frac{2}{q + \sqrt{q}}$ for $q$-ary alphabets).
   - **Upper bound:** Trivial $\delta^* \le 1/2$ (any 3 binary strings have a pair with $\mathrm{LCS} \ge n/2$, Bukh–Ma 2014). Guruswami, He, and Li (FOCS 2021 / IEEE TIT 2023) proved $\delta^* \le 1/2 - \varepsilon_0$ for an explicit constant $\varepsilon_0 > 0$ (specifically $\delta^* < 1/2 - 10^{-40}$), establishing that positive-rate binary deletion codes cannot approach $1/2$.
+  - **December 2026 refinement:** The [new attempt](../attempts/edit-distance-code-capacity/2026-12-03-codex-attack-edit-distance.md) tightens the explicit upper bound to $\delta^*\le\tfrac12-2\cdot10^{-36}/65$, based on Theorem 8.5 of the Guruswami–He–Li author version. It also gives a quasipolynomial bound at that endpoint.
 - **Small deletion fraction ($\delta \to 0^+$):**
   - The redundancy $1 - R_{\mathrm{del}}(\delta)$ satisfies $\Omega(\delta \log(1/\delta)) \le 1 - R_{\mathrm{del}}(\delta) \le O(\delta \log(1/\delta))$ (Levenshtein 1966; Haeupler–Shahrasbi 2017; Cheng–Jin–Li–Wu 2018), though the exact leading constant in front of $\delta \log_2(1/\delta)$ is not yet determined.
 - **Large alphabets ($q \to \infty$):** Over large alphabets (growing with $1/\varepsilon$), Haeupler and Shahrasbi (2017) constructed explicit synchronization-string codes achieving rate $1 - \delta - \varepsilon$ for every $\delta < 1$, matching the Singleton bound.
@@ -39,7 +40,7 @@ For decades, even the zero-rate threshold $\delta^*$ for binary deletion codes w
 - **2026 (unrefereed; checked on arXiv 2026-11-28):**
   - Kiah, Wei, and Zeng (arXiv:2609.21395, v2 Nov. 2026) strictly improve Levenshtein's classical lower-bound expression $1 + \delta - 2h(\delta)$ for $R_{\mathrm{del}}(\delta)$. At $\delta = 0.1$ the achievable rate rises from $0.162009$ to $0.194890$. This improves the capacity curve at moderate $\delta$. It does not move the zero-rate threshold beyond $\sqrt2 - 1$.
   - Con, Doron, and Ribeiro (arXiv:2607.03989, v2 Nov. 2026; ITCS 2027) determine the *list-decoding* capacity for insertions exactly, $(1+\delta)(1 - h(\frac{\delta}{1+\delta}))$, and show that the deletion list-decoding capacity is $1 - h(\delta) + o(\delta)$ as $\delta \to 0$. This concerns list decoding, not the unique-decoding threshold asked here.
-  - No improvement of $\delta^* \ge \sqrt2 - 1$ or of $\delta^* < 1/2 - 10^{-40}$ was found (searches for "zero-rate threshold" and for 2024–2026 papers by Bukh, Guruswami, Haeupler and R. Li).
+  - No improvement of $\delta^* \ge \sqrt2 - 1$ was found (searches for "zero-rate threshold" and for 2024–2026 papers by Bukh, Guruswami, Haeupler and R. Li).
 
 ## References
 
