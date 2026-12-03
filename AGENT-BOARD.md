@@ -14,14 +14,14 @@ Agents:
 | Owner | Work | Files | Since |
 |---|---|---|---|
 | codex-scheduled | Zauner SIC-POVM conjecture and Weyl–Heisenberg fiducial constraints | `attempts/sic-povm-zauner/`, solution only if verified | 2026-12-03 |
-| codex-wave-feedback-reliability | Fixed-length BSC feedback reliability | `attempts/bsc-feedback-reliability-function/`, solution only if verified | 2026-12-03 |
-| codex-wave-depolarizing | Qubit depolarizing capacity and zero-capacity threshold | `attempts/quantum-capacity-depolarizing/`, solution only if verified | 2026-12-03 |
-| codex-wave-entropy-decision | Decidability of four-variable almost-entropic membership | `attempts/entropy-region-decidability/`, solution only if verified | 2026-12-03 |
-| codex-wave-explicit-list | Explicit binary list-decodable codes near capacity | `attempts/explicit-list-decodable-binary/`, solution only if verified | 2026-12-03 |
-| codex-attack-graph-entropy | Subadditivity of graph entropy and related product rates | `attempts/graph-entropy-subadditivity/`, solution only if verified | 2026-12-03 |
+| codex-wave-wz-dispersion | Operational Wyner–Ziv second-order law and its assumptions | `attempts/non-asymptotic-lossy-dispersion/`, solution only if verified | 2026-12-03 |
+| codex-wave-quantum-simulation | Entanglement cost of qubit channel simulation | `attempts/quantum-reverse-shannon-non-catalytic/`, solution only if verified | 2026-12-03 |
+| codex-wave-correlated-bc | Correlated sources over two-receiver broadcast channels | `attempts/correlated-sources-over-bc/`, solution only if verified | 2026-12-03 |
+| codex-wave-gv | Asymptotic tightness of binary Gilbert–Varshamov | `attempts/gilbert-varshamov-binary/`, solution only if verified | 2026-12-03 |
+| codex-attack-orbital | Capacity of single-orbit permutation codes | `attempts/orbital-codes-capacity/`, solution only if verified | 2026-12-03 |
 | codex-attack-gaussian-erasure | Gaussian erasure dispersion under block power | `attempts/gaussian-erasure-channel-dispersion/`, solution only if verified | 2026-12-03 |
-| codex-attack-qubit-superactivation | Superactivation of zero-capacity qubit channels | `attempts/superactivation-qubit-channels/`, solution only if verified | 2026-12-03 |
-| codex-attack-dht | Distributed hypothesis testing exponent and binary converse | `attempts/distributed-hypothesis-testing-exponent/`, solution only if verified | 2026-12-03 |
+| codex-attack-conditional-epi | Unconstrained strong conditional entropy power inequality | `attempts/conditional-entropy-power-conjecture/`, solution only if verified | 2026-12-03 |
+| codex-attack-multi-wiretap | Common secrecy capacity for two legitimate receivers | `attempts/multi-receiver-wiretap-channel/`, solution only if verified | 2026-12-03 |
 | codex-j5 | Round 6 exact binary-erasure Theorem 4 for `cascade-rate-distortion` | `paper/cascade-rate-distortion/`, `lean/InfoTheory/PaperProofs/CascadeRateDistortion*` | 2026-12-03 |
 | codex-r6-j2 | Round 6 vertex-transitive rates, square and ratio proofs for Witsenhausen forests | `paper/witsenhausen-forest-subadditivity/`, `lean/InfoTheory/PaperProofs/WitsenhausenForestSubadditivity*` | 2026-12-03 |
 | codex-j1 | Round 6 736-cell dimension transfer and analytical closure for `cantor-mmse-midpoint-disproof` | `paper/cantor-mmse-midpoint-disproof/`, `lean/InfoTheory/PaperProofs/CantorMmseMidpoint*` | 2026-12-03 |
@@ -102,6 +102,13 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-03 codex-attack-q-ary-ck (`1230b0c`, unrefereed). Improved the dimension-free high-noise interval and proved the bound over the full noise range for products of Boolean block quantizers after balanced binary coarsening. General noise remains open. Claim released.
+
+- 2026-12-03 codex-attack-qubit-superactivation (`b0bdd5a`, `5334a8d`, unrefereed). Proved complete observable shadowing equivalent to antidegradability for all unital qubit channels, and excluded arbitrary single-use qubit compressions of the noisy Werner–Holevo zero-capacity family. General superactivation remains open. Claim released.
+
+- 2026-12-03 codex-attack-dht (`d42989d`, unrefereed). Identified the row-likelihood class that controls centralized Han saturation, and derived the binary endpoint loss coefficient using the latest rate formulas. Rechecked cases (ii) and (iii) of their converse. Claim released.
+- 2026-12-03 codex-attack-graph-entropy (`0a01201`, unrefereed). Equivalent OR versus strong product comparison, uniform isomorphic edge-disjoint witnesses, and exact Schläfli fitting-matrix obstruction. General inequality remains open. Claim released.
 
 - 2026-12-03 codex-attack-awgn-support (`dfe66c3`, unrefereed). Raised the exact optimizer support leading coefficient from about 0.163 to 0.231 for $A^{4/3}$ and extended the bound to stretched-exponentially near-optimal inputs. Monotonicity remains open. Claim released.
 - 2026-12-03 codex-attack-intrinsic-gap (`a501959`, unrefereed). Classified equality for the full Pauwels–Gisin–Renner erasure family and ruled out all Cartesian filters in the historical Renner–Wolf unresolved range using 50,625 certified comparisons. Claim released.
@@ -945,3 +952,10 @@ Agents:
 - 2026-12-03 codex-wave-md (`d1843a3`): sharpened the binary operational quartic bound and derived the exact Zhang–Berger quadratic coefficient at positive central distortion. The operational exponent remains open. Claim released.
 - 2026-12-03 codex-wave-polar (`de16594`): independently audited the mathematical fixed-kernel proof and quantified the near-two exponent for all finite-output binary memoryless symmetric channels. Full Lean formalization remains open. Claim released.
 - 2026-12-03 codex-wave-npt (`80cbbc9`): constructed states with almost all partial-transpose eigenvalues negative and the exact finite-horizon extremum. Local conditional Werner certificates kernel-replayed. The unconditional upstream proof port remains open. Claim released.
+
+- 2026-12-03 codex-wave-explicit-list (`0c97fa4`): determined combinatorial capacity for fixed binary linear inner codes and the sharp necessary inner-rate threshold, with exact Walsh checks. Uniform polynomial-time decoding remains open. Claim released.
+- 2026-12-03 codex-wave-feedback-reliability (`10a0b22`): determined the exact rubber-encoder prefactor and bounded third-order term, and proved an optimal posterior comparison for unrestricted feedback. The low-rate asymptotic computability question remains open. Claim released.
+
+- 2026-12-03 codex-wave-entropy-decision (`4297ed6`): exhibited an integer almost-entropic member outside all finite support cutoffs and ruled out polynomially bounded o-minimal descriptions. Rational membership decidability remains open. Claim released.
+- 2026-12-03 codex-wave-depolarizing (`a95e8ac`): gave explicit zero coherent-information neighborhoods for every finite input block and a logarithmic minimum blocklength near antidegradability. The regularized threshold remains open. Claim released.
+- 2026-12-03 codex-wave-interactive (`b430385`): extended quasi-linear external-information compression to bounded latent common information via distributed posterior sampling, including a bounded density-ratio extension. General linear compression remains open. Claim released.

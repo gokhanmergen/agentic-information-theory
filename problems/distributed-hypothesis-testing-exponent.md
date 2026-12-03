@@ -45,6 +45,8 @@ Posed by Ahlswede and Csiszár (1986) as the multiterminal generalization of the
   - *Independent second opinion (2026-11-28).* It agrees that the scope matches: closed, exhaustive cases; every positive binary pair; every $R > 0$; the Stein regime; and each formula is at most the Lean `shaInnerBound`. It re-derived the excess-rate converse (Thm 2.4) and the case (i) reduction (Lemma A.1, Thm 3.5(i)) without finding a gap. It did not check the converses for cases (ii) and (iii) or the binary Lemma B.2. See `2026-11-28-claude-opus-5-5-second-opinion.md`.
 - **Improved converses and open gap:** Watanabe (2022) and Weinberger–Kochman / Rahman–Wagner developed stronger outer bounds and second-order analyses, yet for general positive-rate pairs $(P_{XY}, Q_{XY})$ beyond conditional independence, whether $E^*(R, P, Q) = E_{\mathrm{SHA}}(R, P, Q)$ holds in general remains open.
 
+- **Centralized-exponent threshold and approach to saturation (2026-12-03):** The Han projection reaches the centralized exponent exactly when the auxiliary determines the equivalence class of the encoder letter under row log-likelihood differences that are constant over the decoder alphabet. Applying the Wen–Gohari–Wigger binary curves gives the exact first saturation rate and a deficit proportional to $\delta/\log_2(1/\delta)$ within rate $\delta$ of it, with an explicit relative-entropy coefficient. The follow-up also re-derived the load-bearing binary case (ii) and (iii) steps. Full Lean formalization remains open.
+
 ## Formal statement and certificate
 
 - **Adversarial check (2026-11-27): Statement is faithful.**

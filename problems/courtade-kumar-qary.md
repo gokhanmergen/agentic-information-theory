@@ -82,6 +82,8 @@ In their 2014 paper introducing the most-informative Boolean function conjecture
   certificate lowers this to $q\ge3,4,5,7,8,9$ for $m=2,\dots,7$. The same contraction bound excludes quantizers with small
   $I(Z;X)$. For deterministic quantizers at $(5,3)$ it rules out $86{,}172$ of the $91{,}606$ five-label size patterns.
 
+- **Wider dimension-independent high-noise interval (2026-12-03):** The conjecture and uniqueness hold for $0<\rho\le\max(2^{-42}q^{-21/4},2^{-48}q^{-5})$ independently of blocklength, improving the earlier $2^{-68}q^{-11}$ cutoff. A product-space stability inequality supplies an absolute constant. The same attempt proves the full noise bound for products of arbitrary Boolean quantizers on disjoint balanced-binary-coarsened blocks of an even alphabet.
+
 ## Formal statement and certificate
 
 **Provenance check (2026-11-28): posing unverified.**

@@ -1,3 +1,4 @@
+import InfoTheory.PaperProofs.CantorMmseMidpointSupport.C3Quantitative
 import InfoTheory.PaperProofs.CantorMmseMidpointSupport.DimensionTransfer
 import InfoTheory.PaperProofs.CantorMmseMidpointSupport.StrictRisk
 import InfoTheory.PaperProofs.CantorMmseMidpointSupport.ClusterProfile
@@ -166,6 +167,43 @@ theorem theorem2_dimension_nonexistence {M : ℕ} (hM : 3 ≤ M) {ψ : ℝ → �
   have hlt := hosc.1.trans hosc.2
   rw [lowerMmseDim, upperMmseDim, hl.liminf_eq, hl.limsup_eq] at hlt
   exact (lt_irrefl l) hlt
+
+/-- Theorem 2. The analytic reductions take only the finite directed
+Arb comparisons and the published Gaussian profile, regularity, and
+single-crossing premises documented by the component theorems. -/
+theorem theorem2_certified_dimensions
+    (hp : ∀ M : ℕ, 3 ≤ M → ∃ ψ,
+      WuVerduGaussianProfile M (fun γ => (mmse (cantorLaw M) γ).toReal)
+        (lowerMmseDim (cantorLaw M)) (upperMmseDim (cantorLaw M)) ψ)
+    (hc : ∀ M : ℕ, 3 ≤ M → ContinuousOn (fun γ => (mmse (cantorLaw M) γ).toReal) (Ioi 0))
+    (hx : ∀ m r, GaussianSingleCrossing (fun γ => (mmse (finiteCantorLaw 3 m r) γ).toReal))
+    (hf : C3PeriodMidpointCertificate) (ht : C3TroughCertificate)
+    (h3 : (0.640861973342 : ℝ) ≤
+      finiteCantorMidpointLower 3 2 5 (11412365/10000000) (1/70) 722)
+    (h4 : (0.53637197433 : ℝ) ≤ finiteCantorMidpointLower 4 1 2 1 (1/40) 240)
+    (hlog : (0.621017740525+0.640861973342)/2 - Real.log 2/Real.log 3 ≥ 1.010336e-5) :
+    let l := (lowerMmseDim (cantorLaw 3)).toReal
+    let u := (upperMmseDim (cantorLaw 3)).toReal
+    let q := ENNReal.ofReal 1 * mmse (finiteCantorLaw 4 1 2) 1
+    let d := ENNReal.ofReal (Real.log 2/Real.log 4)
+    (0.621017740525 ≤ l ∧ l ≤ 0.621592728651 ∧ 0.640861973342 ≤ u ∧
+      1.010336e-5 ≤ (l+u)/2 - Real.log 2/Real.log 3) ∧
+    (cantorClusterProfile 4 1 ≤ upperMmseDim (cantorLaw 4) ∧
+      q ≤ cantorClusterProfile 4 1 ∧ ENNReal.ofReal 0.53637197433 ≤ q ∧
+      d = ENNReal.ofReal (1/2) ∧ d < ENNReal.ofReal 0.53637197433) ∧
+    ∀ M : ℕ, 3 ≤ M →
+      let dim := ENNReal.ofReal (Real.log 2/Real.log M)
+      lowerMmseDim (cantorLaw M) < dim ∧ dim < upperMmseDim (cantorLaw M) ∧
+        ¬ ∃ l : ℝ≥0∞, Filter.Tendsto (fun γ : ℝ => ENNReal.ofReal γ*mmse (cantorLaw M) γ)
+          Filter.atTop (nhds l) := by
+  obtain ⟨ψ₃,hp₃⟩ := hp 3 (by decide)
+  obtain ⟨ψ₄,hp₄⟩ := hp 4 (by decide)
+  obtain ⟨ha,hb,hd,he,hf',_,_⟩ := theorem2_base4 hp₄ (hc 4 (by decide)) h4
+  refine ⟨theorem2_base3_quantitative hp₃ hx hf ht h3 hlog,
+    ⟨ha,hb,hd,he,hf'⟩,fun M hM => ?_⟩
+  obtain ⟨ψ,hpM⟩ := hp M hM
+  have hs : Real.log 2/Real.log 3 < 0.640861973342 := by linarith only [hlog]
+  exact theorem2_dimension_nonexistence hM hpM (hc M hM) h3 hs h4
 
 /-- **Theorem 1, Part 3, eq. `(mid-fail-M)`**: for every `M ≥ 22`, the Wu–Verdú midpoint
 identity fails strictly,
@@ -351,6 +389,14 @@ run_cmd do
       ``InfoTheory.PaperProofs.CantorMmseMidpoint.finiteCantorLaw_single_crossing_interval,
       ``InfoTheory.PaperProofs.CantorMmseMidpoint.cantorClusterProfile_le_upper_at,
       ``InfoTheory.PaperProofs.CantorMmseMidpoint.finiteCantorMidpointLower_le_scaledMmse,
+      ``InfoTheory.PaperProofs.CantorMmseMidpoint.c3_partition_size_and_end,
+      ``InfoTheory.PaperProofs.CantorMmseMidpoint.c3_partition_covers,
+      ``InfoTheory.PaperProofs.CantorMmseMidpoint.cantor3_profile_floor,
+      ``InfoTheory.PaperProofs.CantorMmseMidpoint.cantor3_lower_dimension_floor,
+      ``InfoTheory.PaperProofs.CantorMmseMidpoint.scaled_clusterRiskTail_le,
+      ``InfoTheory.PaperProofs.CantorMmseMidpoint.cantor3_profile_trough,
+      ``InfoTheory.PaperProofs.CantorMmseMidpoint.theorem2_base3_quantitative,
+      ``InfoTheory.PaperProofs.CantorMmseMidpoint.theorem2_certified_dimensions,
       ``InfoTheory.PaperProofs.CantorMmseMidpoint.theorem2_base3_peak,
       ``InfoTheory.PaperProofs.CantorMmseMidpoint.theorem2_base3_strict_oscillation,
       ``InfoTheory.PaperProofs.CantorMmseMidpoint.theorem2_dimension_nonexistence,
