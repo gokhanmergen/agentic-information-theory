@@ -275,7 +275,7 @@ The exact rational entropy comparisons are reproducible with Python 3.
 For \(0<a<b\), \(b h(a/b)=\log_2[b^b/(a^a(b-a)^{b-a})]\),
 so these tests use integer powers alone.
 
-~~~python
+```python
 def cmp_entropy(a, b, c, d):
     """Compare binary entropy h(a/b) with c/d."""
     left = b ** (b * d)
@@ -292,7 +292,7 @@ assert cmp_entropy(2, 7, 7, 8) < 0
 assert cmp_entropy(20, 49, 21, 22) > 0
 assert cmp_entropy(1, 10, 1, 2) < 0
 assert cmp_entropy(9, 50, 5, 8) > 0
-~~~
+```
 
 All ten comparisons passed. The analytic proof awaits independent review
 and does not require any of the recent conjectural or unrefereed constants.
