@@ -19,9 +19,15 @@ MI upper bound `min(1, h(ε)+ε)`. The explicit constructions are formalized as 
 sharpness, the Theorem 2(2) block family, the Theorem 2(3) binary CMI example and the Theorem 3
 family, each as exact identities. For Theorem 4 (Parts 1–2), formalized are the lower bounds for exact extremizers, the
 attaining pairs (so the minimum TV over exact extremizers equals `ε*_MI(d)`, resp.
-`ε*_CMI(d)`), and the gap identity (cmi-mi-gap). Not formalized: the asymptotic
-expansions, Corollary 1, Lemma 1, Theorem 4, Proposition 1 and the
-quantum Theorem 5 are **not** formalized yet; the table below records this exactly.
+`ε*_CMI(d)`), and the gap identity (cmi-mi-gap).
+
+*Update (same day, second campaign).* Also formalized now: Lemma 1, Part 1 (classical
+stability reduction, with the paper's constant), Theorem 4 Parts 1–2 as the paper states them
+(`ε*` defined by sup/inf over all finite alphabets), Corollary 1, and all classical asymptotic
+statements (Theorem 2(2) with an explicit `−24ε/√d`, the `O(ε²)` expansions in Theorem 2(3) and
+Theorem 3). Proposition 1 and Table II are certified by an exact/interval script
+(`code/certify_prop1_qcmi.py`). Not formalized: the quantum results (Lemma 1 Part 2,
+Theorem 4 Part 3, Theorem 5); a plan is in the paper's `REVIEW.md` ("Lean campaign (2026-12-02)").
 
 No paper statement was found to be false. Numerical searches (code below) found no
 counterexample to Theorem 3's bound `min(1, h(ε)+ε)` or to the exact-distance bound of
@@ -33,7 +39,8 @@ Theorem 1, eq. (equal-marginal-exact). Lean confirms the latter bound for every
 `lean/InfoTheory/PaperProofs/MutualInformationSharpContinuity.lean`, with helper modules in
 `lean/InfoTheory/PaperProofs/MutualInformationSharpContinuitySupport/` (`Basic`, `Mixture`,
 `General`, `Coupling`, `Phi`, `AlhejjiSmith`, `EqualMarginal`, `Binary`, `Sharpness`,
-`SatAlgebra`, `SatConverse`, `SatAttain`). The namespace is
+`SatAlgebra`, `SatConverse`, `SatAttain`, and, from the second campaign, `Stability`,
+`Thresholds`, `Dichotomy`, `Asymptotics`). The namespace is
 `InfoTheory.PaperProofs.MutualInformationSharpContinuity`. All statements are about Core's
 `ProbDist`, `tvDistance`, `binaryEntropy`, `log2`, `condEntropy`, `mutualInfo` and
 `condMutualInfo`. `d = min(|X|,|Y|)`, and `phi d ε` is the paper's `φ_d(ε)` (`h(ε)+ε log₂(d-1)`
@@ -57,18 +64,22 @@ module and on each support module.
 | Thm 2(1), eq. (general-upper), CMI and MI | `theorem2_cmi`, `theorem2_mi` | covered (Lean version holds for `d ≥ 1`) |
 | Thm 2(1), eq. (general-upper-combined), CMI and MI | `theorem2_cmi_combined`, `theorem2_mi_combined` | covered |
 | Thm 2(1), closed form `min(log d, 2h + ε min(log d, 2log(d-1)))` for `ε ≤ 1-1/d` | `theorem2_combined_closed_form` | covered |
-| Thm 2(2), block lower bound (classical-block) | `theorem2_block` | covered (alphabet `Fin k ⊕ Fin (d-k)` of size `d`; the `O(ε/√d)` remark is not formalized) |
-| Thm 2(3), binary CMI lower bound (binary-cmi-lower), exact identity and value 1 at `ε = 1/3` | `theorem2_binary_cmi`, `theorem2_binary_cmi_third` | partial: the identity is proved for all `ε ∈ [0,1]` (the paper states `[0,1/3]`); the expansion `2ε log(1/ε) + (2/ln2 - 3)ε + O(ε²)` is not formalized |
+| Thm 2(2), block lower bound (classical-block) | `theorem2_block` | covered (alphabet `Fin k ⊕ Fin (d-k)` of size `d`) |
+| Thm 2(2), `k = max(2,⌊√d⌋)`, `≥ 2h(ε) + ε log₂ d − 24ε/√d` (paper's `O(ε/√d)`, now printed with the constant) | `theorem2_block_sqrt` | covered |
+| Thm 2(3), binary CMI lower bound (binary-cmi-lower), exact identity and value 1 at `ε = 1/3` | `theorem2_binary_cmi`, `theorem2_binary_cmi_third` | covered (identity for all `ε ∈ [0,1]`; the paper states `[0,1/3]`) |
+| Thm 2(3), expansion `2ε log(1/ε) + (2/ln2 - 3)ε + O(ε²)` | `theorem2_binary_cmi_expansion` (`IsBigO` along `𝓝[>] 0`) | covered |
 | Thm 3, eq. (binary-mi-upper) `min(1, h(ε)+ε)`, arbitrary `\|Y\|` | `theorem3_upper` | covered |
 | Thm 3, family (binary-family-val) | `theorem3_family` | covered, for all `0 < ε ≤ p ≤ 1` |
-| Thm 3, expansion (binary-expansion) | — | not covered |
-| Cor. 1 (small-ε dichotomy) | — | not covered |
-| Lemma 1 (stability reduction) | — | not covered |
-| Thm 4 Parts 1–2, lower bounds `TV ≥ ε*_MI(d)`, `TV ≥ ε*_CMI(d)` for **exact** extremizers (`I_P = log₂ d`, `I_Q = 0`, `\|X\| = d`) | `theorem4_mi_converse`, `theorem4_cmi_converse` | partial: the paper's extremizer analysis is fully formalized, but the reduction of the sup/inf thresholds to exact extremizers (Lemma 1) is not, so eqs. (eps-mi)/(eps-cmi) as statements about `ε*` are not covered |
+| Thm 3, expansion (binary-expansion) | `theorem3_expansion` | covered |
+| Cor. 1 (small-ε dichotomy) | `cor1_mi_two`, `cor1_mi_ge3`, `cor1_cmi` | covered (`M_d`, `M_d^c` = `miModulus`, `cmiModulus`: suprema over all finite alphabets) |
+| Lemma 1, Part 1 (classical stability reduction) | `lemma1_classical` | covered (no `d ≤ \|Y\|`, any `η ≥ 0`) |
+| Lemma 1, Part 2 (quantum) | — | not covered |
+| Thm 4 Parts 1–2, lower bounds `TV ≥ ε*_MI(d)`, `TV ≥ ε*_CMI(d)` for **exact** extremizers (`I_P = log₂ d`, `I_Q = 0`, `\|X\| = d`) | `theorem4_mi_converse`, `theorem4_cmi_converse` | covered |
+| Thm 4 Parts 1–2, eqs. (eps-mi), (eps-cmi) for the sup/inf thresholds | `theorem4_mi_threshold`, `theorem4_cmi_threshold` | covered |
 | Thm 4, attaining constructions (`P = I/d`, `Q = ssᵀ`; the `\|Z\| = 2` pair) and exact-extremizer minima | `theorem4_mi_exact`, `theorem4_cmi_exact` (`IsLeast` over pairs on `[d]×[d]`, resp. `[d]×[d]×{0,1}`) | covered for exact extremizers |
 | Thm 4, eq. (cmi-mi-gap); strict separation iff `d` non-square | `theorem4_gap`, `theorem4_gap_pos_iff` | covered (as identities about the closed forms) |
 | Thm 4 Part 3, eq. (eps-qmi) (quantum) | — | not covered |
-| Prop. 1 (two-qubit QCMI drop) | — | not covered |
+| Prop. 1 (two-qubit QCMI drop) | `code/certify_prop1_qcmi.py` | certified by exact arithmetic (NUMERIC), not Lean |
 | Thm 5 (quantum block-isotropic constructions, BLT regimes) | — | not covered |
 
 ## Claims
@@ -85,6 +96,11 @@ module and on each support module.
    `I(X;Y|Z)_Q = 0`, then `TV(P,Q) ≥ 1 - (d+m²+m)/(d(2m+1))` with `m = ⌊√d⌋`. For MI,
    `TV ≥ 1 - m/d - (1-m/√d)²`. Both bounds are attained (`IsLeast`). Also eq. (cmi-mi-gap),
    and strictness iff `d` is not a square.
+7. **[proved]** (Lemma 1, Part 1.) If `|X| = d ≥ 2`, `η ≥ 0`, `I(X;Y|Z)_P ≥ log₂ d − η` and
+   `I(X;Y|Z)_Q ≤ η`, there are `P̃, Q̃` on `X × (Y ⊔ X) × Z` with `I_{P̃} = log₂ d`, `I_{Q̃} = 0`,
+   `TV(P̃, Q̃) ≤ TV(P,Q) + 2(ln 2)η + √(2(ln 2)η)`. Consequently (Theorem 4, Parts 1–2) the
+   sup/inf thresholds equal `1 − m/d − (1 − m/√d)²` and `1 − (d+m²+m)/(d(2m+1))`.
+8. **[proved]** Corollary 1 and the expansions of Theorems 2(2), 2(3) and 3.
 
 ## Details
 
@@ -152,7 +168,7 @@ lived in a scratch directory; they establish nothing beyond the sampled configur
 To build and kernel-replay these proofs in CI, add a step to `.github/workflows/lean.yml`
 analogous to the "supplementary Solutions modules" step:
 `lake build InfoTheory.PaperProofs.MutualInformationSharpContinuity` followed by
-`lake env leanchecker` on the main module and on each of the 12 modules in
+`lake env leanchecker` on the main module and on each of the 16 modules in
 `InfoTheory/PaperProofs/MutualInformationSharpContinuitySupport/`. The main module already ends
 with a `run_cmd` axiom check. No edit to the root import file is needed.
 

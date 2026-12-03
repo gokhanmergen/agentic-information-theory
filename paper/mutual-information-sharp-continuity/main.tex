@@ -16,6 +16,8 @@
 \newtheorem{conjecture}{Conjecture}
 \newtheorem{remark}{Remark}
 
+\setlength{\emergencystretch}{2em}
+
 \newcommand{\TV}{\mathrm{TV}}
 \newcommand{\Tr}{\mathrm{Tr}}
 \newcommand{\diag}{\mathrm{diag}}
@@ -94,8 +96,8 @@ $h(\varepsilon)=-\varepsilon\log_2\varepsilon-(1-\varepsilon)\log_2(1-\varepsilo
 is the binary Shannon entropy.
 
 For \emph{conditional} entropy, Alicki and Fannes~\cite{AF04} and
-Winter~\cite{Winter16} established dimension-independent-in-$B$ bounds via
-almost-affinity (further developed by Shirokov~\cite{Shirokov17,Shirokov23} and
+Winter~\cite{Winter16} established bounds that do not depend on the dimension
+of~$B$, via almost-affinity (further developed by Shirokov~\cite{Shirokov17,Shirokov23} and
 Bluhm \emph{et al.}~\cite{BCGP23}), incurring the auxiliary entropy penalty
 $g(\varepsilon)=(1+\varepsilon)h(\frac{\varepsilon}{1+\varepsilon})>h(\varepsilon)$.
 Alhejji and Smith~\cite{AS20} resolved the classical conditional entropy problem
@@ -187,7 +189,8 @@ stronger exact-distance bound $h(\varepsilon)+\varepsilon\log_2(d-1)$ for
 A self-contained five-line maximal-coupling proof shows that
 $|I(X;Y\mid Z)_P-I(X;Y\mid Z)_Q| \le \min(\log_2 d,\,2h(\varepsilon)+\varepsilon\log_2 d)$
 for all $d\ge 2$ and $\varepsilon\in[0,1]$, strictly improving the
-Alicki--Fannes--Winter and Shirokov bound $2g(\varepsilon)+\varepsilon\log_2 d$~\cite{Winter16,Shirokov17,Shirokov23},
+Alicki--Fannes--Winter and Shirokov
+bound~\cite{Winter16,Shirokov17,Shirokov23} $2g(\varepsilon)+\varepsilon\log_2 d$,
 Z.~Zhang's classical MI bound~\cite{Zhang07}, and---for every $d\ge 3$---the
 triangle-inequality bound $2\phi_d(\varepsilon)=2h(\varepsilon)+2\varepsilon\log_2(d-1)$
 (whereas at $d=2$, the triangle bound reduces to $2h(\varepsilon)$ for
@@ -423,7 +426,7 @@ taking $\delta=\min(\varepsilon,1-1/d)$ (so $\TV(P,Q_\delta)\le\varepsilon$)
 establishes sharpness of \eqref{eq:equal-marginal} for all $\varepsilon\in[0,1]$.
 \end{IEEEproof}
 
-\begin{remark}[Exact-Distance Asymmetry for $\delta>1-1/d$]
+\begin{remark}[Exact-Distance Asymmetry for $\delta>1-1/d$; not formally verified]
 The exact-distance phenomenon in \eqref{eq:equal-marginal-exact} is genuinely
 asymmetric between Cases~1 and~2 when $|\cY|>d$. For $d=2$, $|\cY|=3$, and
 $\delta=1$, taking $P(0,0)=P(1,1)=\frac{1}{2}$ and $Q(0,2)=Q(1,2)=\frac{1}{2}$
@@ -465,8 +468,8 @@ $P_{XY},Q_{XY}$ on $[d]\times[d]$ with $\TV(P_{XY},Q_{XY})=\varepsilon$ and
 I(X;Y)_P-I(X;Y)_Q \;=\; 2h(\varepsilon)+\varepsilon\log_2\!\left(\frac{(k-1)(d-k)}{k}\right).
 \end{equation}
 In particular, choosing $k=\max(2,\lfloor\sqrt{d}\rfloor)$ yields
-$2h(\varepsilon)+\varepsilon\log_2 d-O(\varepsilon/\sqrt{d})$ for all
-$\varepsilon\in[0,1]$.
+$I(X;Y)_P-I(X;Y)_Q\ge 2h(\varepsilon)+\varepsilon\log_2 d-24\,\varepsilon/\sqrt{d}$
+for all $\varepsilon\in[0,1]$.
 \item \emph{(Binary CMI lower bound for $d=2,|\cZ|=2$)} For every
 $\varepsilon\in[0,1/3]$, there exist $P_{XYZ},Q_{XYZ}$ on $\{0,1\}^3$ with
 $\TV(P_{XYZ},Q_{XYZ})=\varepsilon$ and
@@ -547,13 +550,20 @@ $I(X;Y)_P=H(X)_P=h(\varepsilon)+(1-\varepsilon)\log_2 k+\varepsilon\log_2(d-k)$.
 For $Q$, both marginals are uniform on $\{1,\dots,k\}$, giving $H(X)_Q=\log_2 k$
 and $H(X\mid Y)_Q=h(\varepsilon)+\varepsilon\log_2(k-1)$, hence
 $I(X;Y)_Q=\log_2 k-h(\varepsilon)-\varepsilon\log_2(k-1)$. Subtracting gives
-\eqref{eq:classical-block}. For $d\ge 4$ and $k=\lfloor\sqrt{d}\rfloor\in[2,d-1]$,
-we have $\sqrt{d}-1<k\le\sqrt{d}$, whence
+\eqref{eq:classical-block}. Now let $k=\max(2,\lfloor\sqrt{d}\rfloor)$, so that
+$2\le k\le d-1$, and put $r\coloneqq\frac{(k-1)(d-k)}{kd}\in(0,1)$. Since
+$\ln r\ge 1-1/r$,
 \[
-\frac{(k-1)(d-k)}{k} \;=\; d+1-\left(k+\frac{d}{k}\right) \;\ge\; d-2\sqrt{d}
+\log_2 d-\log_2\frac{(k-1)(d-k)}{k}=\frac{-\ln r}{\ln 2}
+\le\frac{1}{\ln 2}\Bigl(\frac{1}{r}-1\Bigr)
+=\frac{1}{\ln 2}\cdot\frac{k^2-k+d}{(k-1)(d-k)}.
 \]
-(since $k+d/k\le(\sqrt{d}-1)+\frac{d}{\sqrt{d}-1}=2\sqrt{d}+\frac{1}{\sqrt{d}-1}\le 2\sqrt{d}+1$),
-which gives $\log_2\frac{(k-1)(d-k)}{k}=\log_2 d-O(d^{-1/2})$.
+We claim $(k^2-k+d)\sqrt{d}\le 16(k-1)(d-k)$. If $\lfloor\sqrt{d}\rfloor\le 2$, then
+$k=2$, $3\le d\le 8$ and $\sqrt{d}<3$, so $(d+2)\sqrt{d}<3(d+2)\le 16(d-2)$. Otherwise
+$k=\lfloor\sqrt{d}\rfloor\ge 2$, so $k^2\le d$, $\sqrt{d}<k+1\le 2k$, $k-1\ge k/2$ and
+$d-k\ge d/2$; hence $(k^2-k+d)\sqrt{d}\le 2d\cdot 2k\le 16(k-1)(d-k)$. Since
+$16/\ln 2<24$, we obtain $\log_2\frac{(k-1)(d-k)}{k}\ge\log_2 d-24/\sqrt{d}$, which
+gives the stated bound.
 
 \emph{3) Binary CMI lower bound ($d=2,|\cZ|=2$):} For $\varepsilon\in[0,1/3]$,
 define $P_{XYZ},Q_{XYZ}$ on $\{0,1\}^3$ by
@@ -577,7 +587,7 @@ At $\varepsilon=1/3$, this equals $\frac{4}{3}h(1/2)-\frac{1}{3}=1$. Expanding
 as $\varepsilon\to 0^+$ yields $2\varepsilon\log_2(1/\varepsilon)+(\frac{2}{\ln 2}-3)\varepsilon+O(\varepsilon^2)$.
 \end{IEEEproof}
 
-\begin{remark}[Comparison with Prior Bounds]
+\begin{remark}[Comparison with Prior Bounds; not formally verified]
 We compare \eqref{eq:general-upper}--\eqref{eq:general-upper-combined} with three
 prior classical bounds:
 \begin{itemize}
@@ -751,6 +761,28 @@ For every integer $d\ge 2$,
 \]
 \end{corollary}
 
+\begin{IEEEproof}
+Write $L\coloneqq\log_2(1/\varepsilon)$. For $\varepsilon\in(0,1)$,
+$h(\varepsilon)=\varepsilon L-(1-\varepsilon)\log_2(1-\varepsilon)$ and
+$0\le-(1-\varepsilon)\ln(1-\varepsilon)\le\varepsilon$ (from
+$\ln u\ge 1-1/u$), so $\varepsilon L\le h(\varepsilon)\le\varepsilon L+\varepsilon/\ln 2$.
+It therefore suffices to show $c\,\varepsilon L-K\varepsilon\le M(\varepsilon)\le
+c\,\varepsilon L+K\varepsilon$ for small $\varepsilon>0$ and a constant $K$ depending
+only on $d$, since $1/L\to 0$. Upper bounds: for $d=2$, Theorem~\ref{thm:binary-mi}
+gives $M_2(\varepsilon)\le h(\varepsilon)+\varepsilon$; for all $d\ge 2$,
+Theorem~\ref{thm:general-classical}(1) gives $M_d(\varepsilon),M_d^{\mathrm{c}}(\varepsilon)
+\le 2h(\varepsilon)+\varepsilon\log_2 d$. Lower bounds: for $d=2$ the sharpness pair of
+Theorem~\ref{thm:equal-marginal} gives $M_2(\varepsilon)\ge\phi_2(\varepsilon)=h(\varepsilon)$
+for $\varepsilon\le\frac{1}{2}$; for $d\ge 3$ the $k=2$ pair of
+Theorem~\ref{thm:general-classical}(2) gives $M_d(\varepsilon)\ge 2h(\varepsilon)+
+\varepsilon\log_2\frac{d-2}{2}$, and the same pair with trivial $Z$ bounds
+$M_d^{\mathrm{c}}(\varepsilon)$; for $d=2$ the pair of
+Theorem~\ref{thm:general-classical}(3) gives $M_2^{\mathrm{c}}(\varepsilon)\ge
+(1+\varepsilon)h(\frac{2\varepsilon}{1+\varepsilon})-\varepsilon\ge 2\varepsilon L-3\varepsilon$,
+because $(1+\varepsilon)h(u)\ge-(1+\varepsilon)u\log_2 u=2\varepsilon L-2\varepsilon+
+2\varepsilon\log_2(1+\varepsilon)$ for $u=\frac{2\varepsilon}{1+\varepsilon}$.
+\end{IEEEproof}
+
 \begin{figure}[t]
 \centering
 \begin{tikzpicture}
@@ -917,10 +949,10 @@ satisfying $I(X;Y\mid Z)_{\tilde{P}}=\log_2 d$, $I(X;Y\mid Z)_{\tilde{Q}}=0$, an
 \end{equation}
 \item \emph{(Quantum MI)} Let $\rho_{AB},\sigma_{AB}\in\cD(\cH_A\otimes\cH_B)$
 with $\dim\cH_A=d\le\dim\cH_B$, $I(A;B)_\rho\ge 2\log_2 d-\eta$, and
-$I(A;B)_\sigma\le\eta$. Then on $\cH_A\otimes\cH_{\tilde{B}}$ with
-$\cH_{\tilde{B}}\coloneqq\cH_B\otimes\mathbb{C}^{d^2}$ (so
-$\min(\dim\cH_A,\dim\cH_{\tilde{B}})=d$), there exist states
-$\tilde{\rho}_{A\tilde{B}},\tilde{\sigma}_{A\tilde{B}}$ satisfying
+$I(A;B)_\sigma\le\eta$. Let $\cH_{\tilde{B}}\coloneqq\cH_B\otimes\mathbb{C}^{d^2}$,
+so that $\min(\dim\cH_A,\dim\cH_{\tilde{B}})=d$. Then there exist states
+$\tilde{\rho}_{A\tilde{B}}$ and $\tilde{\sigma}_{A\tilde{B}}$ on
+$\cH_A\otimes\cH_{\tilde{B}}$ satisfying
 $I(A;\tilde{B})_{\tilde{\rho}}=2\log_2 d$, $I(A;\tilde{B})_{\tilde{\sigma}}=0$, and
 \begin{equation}\label{eq:stab-quantum}
 T(\tilde{\rho}_{A\tilde{B}},\tilde{\sigma}_{A\tilde{B}}) \;\le\; T(\rho_{AB},\sigma_{AB}) + (2\ln 2\,\eta)^{1/4} + \sqrt{\frac{\ln 2}{2}\eta}.
@@ -1175,10 +1207,14 @@ $T(\rho_{AB},\sigma_A\otimes\sigma_B)\ge T(\ketbra{\Phi_d}{\Phi_d},\sigma_A\otim
 \emph{Step 2 (Diagonalization and twirling):} Diagonalize
 $\sigma_A=U^\dagger\diag(p_1,\dots,p_d)U$ with $U$ unitary. Since
 $(U\otimes U^*)\ket{\Phi_d}=\ket{\Phi_d}$, unitary invariance gives
-$T(\ketbra{\Phi_d}{\Phi_d},\sigma_A\otimes\tilde{\sigma}_B)=T(\ketbra{\Phi_d}{\Phi_d},\diag(p)\otimes\hat{\sigma}_B)$,
+\[
+T(\ketbra{\Phi_d}{\Phi_d},\sigma_A\otimes\tilde{\sigma}_B)=T(\ketbra{\Phi_d}{\Phi_d},\diag(p)\otimes\hat{\sigma}_B),
+\]
 where $\hat{\sigma}_B=U^*\tilde{\sigma}_B(U^*)^\dagger$. Now apply the CPTP
 diagonal twirling channel
-$\mathcal{T}(X)\coloneqq\int_{[0,2\pi)^d}(D_\theta\otimes D_\theta^*)X(D_\theta\otimes D_\theta^*)^\dagger\,\frac{d\theta}{(2\pi)^d}$,
+\[
+\mathcal{T}(X)\coloneqq\int_{[0,2\pi)^d}(D_\theta\otimes D_\theta^*)X(D_\theta\otimes D_\theta^*)^\dagger\,\frac{d\theta}{(2\pi)^d},
+\]
 where $D_\theta=\diag(e^{i\theta_1},\dots,e^{i\theta_d})$. Then
 $\mathcal{T}(\ketbra{\Phi_d}{\Phi_d})=\ketbra{\Phi_d}{\Phi_d}$, while
 $D_\theta$ commutes with $\diag(p)$ and dephases $\hat{\sigma}_B$ to its
@@ -1238,6 +1274,7 @@ $T(\rho,\sigma)=\sqrt{1-|\braket{\Phi_d}{00}|^2}=\sqrt{1-1/d}$.
 \end{IEEEproof}
 
 \begin{proposition}[Strict Saturation Drop for Two-Qubit Classical-$C$ QCMI]\label{prop:qcmi-drop}
+(Numerically proved by an exact computer-algebra computation; see the proof.)
 For $d_A=d_B=2$ and a classical conditioning bit $C\in\{0,1\}$, there exist
 classical-conditioned states $\rho_{ABC},\sigma_{ABC}$ with
 $I(A;B\mid C)_\rho=2$, $I(A;B\mid C)_\sigma=0$, and
@@ -1260,7 +1297,13 @@ whose eigenvalues are $\frac{3}{14}(1\pm\sqrt{5})$, contributing
 $\frac{1}{2}\cdot\frac{6\sqrt{5}}{14}=\frac{3\sqrt{5}}{14}$ to the trace
 distance. On the $C=1$ block, $\frac{1}{7}(\ketbra{\Phi_2}{\Phi_2}-I_4)$ has
 eigenvalues $0$ (multiplicity $1$) and $-\frac{1}{7}$ (multiplicity $3$),
-contributing $\frac{3}{14}$. Summing yields $\frac{3\sqrt{5}+3}{14}$.
+contributing $\frac{3}{14}$. Summing yields $\frac{3\sqrt{5}+3}{14}$, and
+$\frac{3\sqrt{5}+3}{14}<\frac{1}{\sqrt{2}}$ because $(3\sqrt{5}+3)^2=54+18\sqrt{5}<98$,
+i.e., $1620<44^2$. All of these values (the four entropies entering each
+conditional mutual information, the eight eigenvalues of $\rho_{ABC}-\sigma_{ABC}$,
+and the final comparison) were also checked by an exact computer-algebra
+computation in $\mathbb{Q}(\sqrt{5})$, with logarithms of rationals simplified
+symbolically; no floating-point arithmetic is involved.
 \end{IEEEproof}
 
 \begin{table}[t]
@@ -1444,7 +1487,7 @@ $k=\lfloor d^{1/3}\rfloor$, writing $k=d^{1/3}(1+O(d^{-1/3}))$ gives
 and taking $\log_2$ yields \eqref{eq:quantum-block-asymp}.
 \end{IEEEproof}
 
-\begin{remark}[Exact Status of BLT Eq.~(106) in the Small-$\varepsilon$ Regime]\label{rem:blt-status}
+\begin{remark}[Exact Status of BLT Eq.~(106) in the Small-$\varepsilon$ Regime; not formally verified]\label{rem:blt-status}
 In~\cite[Conclusion, p.~20]{BLT25}, Berta, Lami, and Tomamichel proposed
 \eqref{eq:blt106} only for sufficiently small $\varepsilon$ (noting in a footnote
 that they had not intensively tested it numerically), not on the full interval
@@ -1477,6 +1520,29 @@ acting as a numerical local maximum. Thus \eqref{eq:blt106} may in fact be true
 and tight for two qubits at sufficiently small $\varepsilon$, failing only at
 large $\varepsilon$ (by $\varepsilon=1/\sqrt{2}$).
 \end{itemize}
+\end{remark}
+
+\begin{remark}[Formal verification]\label{rem:formal}
+The classical results have been formalized and kernel-checked in Lean~4 with
+Mathlib~\cite{MouraUllrich21,Mathlib20}, using only the standard axioms
+(propositional extensionality, choice, quotient soundness): the Alhejji--Smith
+bound~\eqref{eq:alhejji-smith} (reproved, not assumed),
+Theorem~\ref{thm:equal-marginal} including sharpness,
+Theorem~\ref{thm:general-classical} (all three parts, including the bound
+$-24\varepsilon/\sqrt{d}$ and the $O(\varepsilon^2)$ expansion in
+\eqref{eq:binary-cmi-lower}), Theorem~\ref{thm:binary-mi} including the expansion
+\eqref{eq:binary-expansion}, Corollary~\ref{cor:dichotomy},
+Lemma~\ref{lem:stability}(1), and Theorem~\ref{thm:saturation}, Parts~1 and~2, with
+$M_d$, $M_d^{\mathrm{c}}$ and the thresholds defined exactly as in
+Section~\ref{sec:prelim} (suprema over all finite alphabets). Some formal statements
+are slightly more general than the printed ones (e.g., Lemma~\ref{lem:stability}(1)
+needs neither $d\le|\cY|$ nor $\eta<1$). Proposition~\ref{prop:qcmi-drop} is proved by
+the exact computation described in its proof, not in Lean. The quantum results,
+namely Lemma~\ref{lem:stability}(2), Theorem~\ref{thm:saturation}, Part~3, and
+Theorem~\ref{thm:quantum-counterexamples}, are not formally verified, and neither are
+the remarks so labelled, the figures, or the numerical observations in
+Section~\ref{sec:open}. Supplementary formalization and certification code will be
+archived upon publication.
 \end{remark}
 
 \section{Open Problems and Numerical Conjectures}\label{sec:open}

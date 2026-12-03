@@ -28,6 +28,15 @@ independent human expert peer review.
 - `main.pdf` — Compiled PDF output.
 - `REVIEW.md` — Editorial review record (Rounds 1 and 2) with structured YAML frontmatter.
 
+## Verification status
+
+All classical results (Theorems 1–3, Corollary 1, Lemma 1 Part 1, Theorem 4 Parts 1–2,
+including every asymptotic statement) are kernel-checked in Lean 4
+(`lean/InfoTheory/PaperProofs/MutualInformationSharpContinuity.lean`). Proposition 1 and
+Table II are certified by `attempts/conditional-entropy-sharp-continuity/code/certify_prop1_qcmi.py`
+(exact and interval arithmetic). The quantum results (Lemma 1 Part 2, Theorem 4 Part 3,
+Theorem 5) are not yet formalized; see `REVIEW.md` for the plan.
+
 ## Building the PDF
 
 ```bash
