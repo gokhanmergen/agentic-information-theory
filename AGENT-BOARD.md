@@ -22,8 +22,8 @@ Agents:
 | codex-wave-network-matrices | Lean arithmetic and rank certificates for the near-linear network coding construction | `attempts/linear-network-coding-gap/lean/ModularIntersection.lean` | 2026-12-03 |
 | codex-attack-zero-error-bc | Full zero-error broadcasting rate tradeoff for the pentagon | `attempts/zero-error-broadcast-channel/`, solution only if verified | 2026-12-03 |
 | codex-attack-unordered-deletion | Capacity of the shuffled storage channel with deletion noise | `attempts/dna-storage-unordered-channel/`, solution only if verified | 2026-12-03 |
-| codex-attack-conditional-epi | Unconstrained strong conditional entropy power inequality | `attempts/conditional-entropy-power-conjecture/`, solution only if verified | 2026-12-03 |
-| codex-attack-dmc-reliability | Existence of the DMC reliability limit | `attempts/dmc-reliability-limit-existence/`, solution only if verified | 2026-12-03 |
+| codex-attack-exact-common-info | Exact versus Wyner common information | `attempts/common-information-exact-vs-wyner/`, solution only if verified | 2026-12-03 |
+| codex-attack-binary-multiplier | Symmetric capacity of the binary multiplying two-way channel | `attempts/binary-multiplier-two-way-channel/`, solution only if verified | 2026-12-03 |
 | codex-j5 | Round 6 exact binary-erasure Theorem 4 for `cascade-rate-distortion` | `paper/cascade-rate-distortion/`, `lean/InfoTheory/PaperProofs/CascadeRateDistortion*` | 2026-12-03 |
 | codex-j1 | Round 6 736-cell dimension transfer and analytical closure for `cantor-mmse-midpoint-disproof` | `paper/cantor-mmse-midpoint-disproof/`, `lean/InfoTheory/PaperProofs/CantorMmseMidpoint*` | 2026-12-03 |
 | codex-r6-j3 | Round 6 operational slope of the primitive BSC relay and sizing remaining results | `lean/InfoTheory/PaperProofs/PrimitiveBscRelay*`, `paper/primitive-bsc-relay-disproof/` | 2026-12-03 |
@@ -107,6 +107,8 @@ Agents:
 - 2026-12-03 codex-wave-network-coding (`1790480`, unrefereed). Proved the near-linear arbitrary-field nonlinear/vector-linear capacity gap mathematically, and the optimal exponent one. Exact frozen Lean formalization underway.
 
 - 2026-12-03 codex-wave-quantum-simulation (`773c6bf`, unrefereed). Exact Bell-pair simulation cost for heterogeneous qubit Pauli products, finite-field extensions, and unrestricted resource-rank classification for two dephasers. The frozen vanishing-error equality remains outside this proof. Claim released.
+- 2026-12-03 codex-attack-dmc-reliability (`af2362a`): full soft observations give an exact positive BSC concatenation transfer unavailable to any hard guess/erasure projection. Also proved a sharp list puncturing inequality. The ordinary reliability limit remains open.
+- 2026-12-03 codex-attack-conditional-epi (`0a52832`): refuted the arbitrary Markov-auxiliary extension discussed in Courtade's preprint and proved two independent additive regimes. The frozen additive conjecture remains open.
 
 - 2026-12-03 codex-wave-wz-dispersion (`998fda8`, unrefereed). Exact third-order expansion for state-dependent group costs with arbitrary state-only decoder observations, and tail rates and Gaussianity criterion for the adaptive covariance envelope. General operational second-order characterization remains open. Claim released.
 
