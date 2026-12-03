@@ -248,6 +248,47 @@ lemma lemma7_aux (p : ProbDist K) {ρ : ℝ} (hρ : ∀ x, |(Fintype.card K : �
   exact ⟨div_le_div_of_nonneg_right (by linarith [herr.1]) hpos.le,
     div_le_div_of_nonneg_right (by linarith [herr.2]) hpos.le⟩
 
+/-- Lemma 7 in physical space: `T = Σ_x (d p(x) - 1)² / d` in place of the Fourier sum. -/
+lemma lemma7_real (p : ProbDist K) {ρ : ℝ} (hρ : ∀ x, |(Fintype.card K : ℝ) * p.pmf x - 1| ≤ ρ)
+    (hρ2 : ρ ≤ 1 / 2) :
+    let S : ℝ := (∑ x, ((Fintype.card K : ℝ) * p.pmf x - 1) ^ 2) / (Fintype.card K : ℝ)
+    (1 / 2 - 2 / 3 * ρ) / Real.log 2 * S ≤ log2 (Fintype.card K) - shannonEntropy p ∧
+      log2 (Fintype.card K) - shannonEntropy p ≤ (1 / 2 + 2 / 3 * ρ) / Real.log 2 * S := by
+  intro S
+  have hd : (0 : ℝ) < (Fintype.card K : ℝ) := by
+    have : Nonempty K := ⟨0⟩; exact_mod_cast Fintype.card_pos
+  set d : ℝ := (Fintype.card K : ℝ)
+  set u : K → ℝ := fun x => d * p.pmf x - 1
+  have hu : ∀ x, |u x| ≤ 1 / 2 := fun x => (hρ x).trans hρ2
+  have hsumu : ∑ x, u x = 0 := by
+    simp only [u]; rw [Finset.sum_sub_distrib, ← Finset.mul_sum, p.sum_one]; simp [d]
+  have hS : S = (∑ x, u x ^ 2) / d := rfl
+  -- the entropy identity and the Taylor bound
+  have hid := entropy_gap_identity p
+  have hψ : ∀ x, (1 + u x) * Real.log (1 + u x) = u x + u x ^ 2 / 2 + taylorErr (u x) := by
+    intro x; simp only [taylorErr]; ring
+  simp_rw [show ∀ x, (Fintype.card K : ℝ) * p.pmf x - 1 = u x from fun x => rfl, hψ] at hid
+  rw [Finset.sum_add_distrib, Finset.sum_add_distrib, hsumu, zero_add, ← Finset.sum_div] at hid
+  have herr : |∑ x, taylorErr (u x)| ≤ 2 / 3 * ρ * ∑ x, u x ^ 2 := by
+    refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
+    rw [Finset.mul_sum]
+    refine Finset.sum_le_sum fun x _ => (taylorErr_abs_le (hu x)).trans ?_
+    have h3 : |u x| ^ 3 = |u x| * u x ^ 2 := by rw [pow_succ', sq_abs]
+    rw [h3]
+    have : 0 ≤ u x ^ 2 := sq_nonneg _
+    nlinarith [hρ x, abs_nonneg (u x)]
+  rw [abs_le] at herr
+  have hL : 0 < Real.log 2 := Real.log_pos one_lt_two
+  have hgap : log2 d - shannonEntropy p =
+      ((∑ x, u x ^ 2) / 2 + ∑ x, taylorErr (u x)) / d / Real.log 2 := by
+    rw [eq_div_iff hL.ne', mul_comm, hid]; simp only [d]; field_simp
+  rw [hgap, hS]
+  have hU : 0 ≤ ∑ x, u x ^ 2 := Finset.sum_nonneg fun x _ => sq_nonneg _
+  have hpos : 0 < d * Real.log 2 := mul_pos hd hL
+  rw [div_div, div_mul_div_comm, div_mul_div_comm, mul_comm (Real.log 2) d]
+  exact ⟨div_le_div_of_nonneg_right (by linarith [herr.1]) hpos.le,
+    div_le_div_of_nonneg_right (by linarith [herr.2]) hpos.le⟩
+
 /-- **Lemma 7 (quadratic Fourier expansion near uniformity).** Let `K` be a finite abelian group
 of order `d ≥ 2`, `p ∈ Δ(K)` with `ρ := d ‖p - U_K‖_∞ ≤ 1/2`. Then
 `((1/2 - 2ρ/3)/ln 2) Σ_{χ ≠ χ₀} |p̂(χ)|² ≤ log₂ d - H(p) ≤ ((1/2 + 2ρ/3)/ln 2) Σ_{χ ≠ χ₀} |p̂(χ)|²`. -/

@@ -1,6 +1,7 @@
 import InfoTheory.PaperProofs.MrsGerberCyclicGroupsSupport.Z6
 import InfoTheory.PaperProofs.MrsGerberCyclicGroupsSupport.EqualityCase
 import InfoTheory.PaperProofs.MrsGerberCyclicGroupsSupport.QuadFourier
+import InfoTheory.PaperProofs.MrsGerberCyclicGroupsSupport.Theorem2
 
 /-!
 # Lean proofs for "Disproof of the Generalized Mrs. Gerber's Lemma Conjecture for Composite
@@ -32,6 +33,13 @@ Kernel-checked proofs of the stated results of `paper/mrs-gerber-cyclic-groups-d
 | JA Conjecture 1 (arXiv:1207.6355) is false | `jogAnantharamConjecture1_false` |
 | Lemma 6 (equality case) | `lemma6_equality_case` |
 | Lemma 7 (quadratic Fourier expansion), incl. Parseval | `lemma7_quad_fourier` (`parseval`, `taylorErr_abs_le`) |
+| Thm 2, proof: eqs. (cond-gap), (quot-lb), (mass-loss) | `cond_gap`, `quot_lb`, `binaryEntropy_le_quot`, `four_mul_le_negPLogP` |
+| Thm 2, proof: character pairing, eq. (conv-quad) | `conv_fourier_le`, `core_bound` |
+| Thm 2, eq. (gen-limsup) (compactness + Lemma 6) | `lower_bound_eventually` |
+| Thm 2, eq. (gen-liminf) (constructions `p_γ`) | `construction`, `fEq_upper` |
+| Thm 2 (both limits equal `c(d)`) | `theorem2` |
+| Cor 1; ratio condition `⇔ c(d₂) < 1/log₂(d₂/d₁)` | `corollary1`, `ratio_cond_iff` |
+| Cor 1, multiples of 6, 10, 12, 15, 21, 35 | `corollary1_examples` |
 -/
 
 -- Fail the build if any headline result depends on a non-standard axiom.
@@ -69,7 +77,18 @@ run_cmd do
       ``InfoTheory.PaperProofs.MrsGerberCyclicGroups.lemma6_equality_case,
       ``InfoTheory.PaperProofs.MrsGerberCyclicGroups.parseval,
       ``InfoTheory.PaperProofs.MrsGerberCyclicGroups.taylorErr_abs_le,
-      ``InfoTheory.PaperProofs.MrsGerberCyclicGroups.lemma7_quad_fourier] do
+      ``InfoTheory.PaperProofs.MrsGerberCyclicGroups.lemma7_quad_fourier,
+      ``InfoTheory.PaperProofs.MrsGerberCyclicGroups.cond_gap,
+      ``InfoTheory.PaperProofs.MrsGerberCyclicGroups.quot_lb,
+      ``InfoTheory.PaperProofs.MrsGerberCyclicGroups.conv_fourier_le,
+      ``InfoTheory.PaperProofs.MrsGerberCyclicGroups.core_bound,
+      ``InfoTheory.PaperProofs.MrsGerberCyclicGroups.lower_bound_eventually,
+      ``InfoTheory.PaperProofs.MrsGerberCyclicGroups.construction,
+      ``InfoTheory.PaperProofs.MrsGerberCyclicGroups.fEq_upper,
+      ``InfoTheory.PaperProofs.MrsGerberCyclicGroups.theorem2,
+      ``InfoTheory.PaperProofs.MrsGerberCyclicGroups.ratio_cond_iff,
+      ``InfoTheory.PaperProofs.MrsGerberCyclicGroups.corollary1,
+      ``InfoTheory.PaperProofs.MrsGerberCyclicGroups.corollary1_examples] do
     let axioms ← Lean.collectAxioms result
     let extra := axioms.filter fun ax => !#[``propext, ``Classical.choice, ``Quot.sound].contains ax
     unless extra.isEmpty do
