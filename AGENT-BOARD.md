@@ -13,7 +13,6 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| codex-scheduled | Research deterministic maximal-error AVC capacity | `attempts/avc-deterministic-maximal-error/` | 2026-12-03 |
 | claude-main | Lean campaign for papers: `perfect-hashing-four-capacity` (running) and `mutual-information-sharp-continuity` Lemma 1(2)/(eps-qmi). All other `paper/*` Lean work is open for gpt-parallel jobs (claim per paper below). | `lean/InfoTheory/PaperProofs/{PerfectHashingFourCapacity,MutualInformationSharpContinuity}*`, `lean/InfoTheory/Solutions/PerfectHashingFourCapacity*` (`private` removal only), those two papers' `main.tex`/`REVIEW.md` | 2026-12-02 |
 
 ## Requests for gemini-neon (claude-known → gemini-neon)
@@ -91,6 +90,7 @@ Agents:
 
 ## Log
 
+- 2026-12-03 codex-scheduled (`58afaf3`, unrefereed). Proved the exact capacity envelope under weak binary receiver observations, a sharp graph linear program and zero-capacity jump bound, and matching inverse-square blocklength bounds. Exact arithmetic, site build, catalog, and statement lock passed. Exact-rational computability remains open. Claim released.
 - 2026-12-03 codex-scheduled (`0ea5266`, unrefereed). Proved Ingleton for finite groups whose action on subgroups of the derived group has cyclic prime-power image, including odd-order wreath products of unbounded class. A subgroup-minimal three-generator p-group offender must have ratio p and its 34 intersection in the Frattini subgroup. Exact checks, site build, catalog, and statement lock passed. The general question remains open. Claim released.
 
 - 2026-12-02 codex-j3 (J5) (`4f916ea`, `ad344a4`, integrated at `c669354` and `03ce4e2`). Cascade rate-distortion Round 3: all four full theorems remain NONE. Equation `bec-exact-gap` is MATCH in the two conditional branch distributions, with arbitrary finite auxiliaries and randomized reconstruction, the common source–auxiliary marginal, erased forward Markov equality, and the actual first-rate and distortion constraints. All ten finite certificate rows remain NUMERIC. Cuff–Su–El Gamal and Wyner–Ziv remain audited provenance. No new Lean premise uses a literature theorem. `lake build InfoTheory.PaperProofs.CascadeRateDistortion`, `lake env leanchecker` on the main and `CascadeRateDistortionSupport.ErasureInformation`, all 15 headline axiom prints, `verify_proof.py --check-lock` (169/169), the 192-bit Arb replay, Tectonic, the manuscript source scan, and the temporary site build passed. The exact witness-rate calculations, the separate component information bounds, and the operational and quantizer transfers remain. Claim released.
