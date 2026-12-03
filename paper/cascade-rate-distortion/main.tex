@@ -1526,16 +1526,13 @@ $\frac{1}{n}I(\Xhat^n; E^n) = \Omega(1)$ for arbitrary deterministic vector
 quantizers would be a discrete analog of Theorem~\ref{thm:gauss-conv}.
 
 \begin{remark}[Formal verification]
-Lean~4 verifies the finite product-form outer-bound argument in
-Theorem~\ref{thm:finite} and the scalar variance identities in
-Theorem~\ref{thm:gauss-conv}. For Theorem~\ref{thm:bec}, it verifies
-outer-bound membership, the two explicit strategies' rate calculations,
-the exact information gap for arbitrary finite product-form kernels, and
-the conditional entropy averages and binary symmetric channel estimates
-used in the gap proof. The proof connecting equality at the corner
-to the posterior hypotheses in both estimates, the inner-region
-assembly, and the operational and transfer arguments await
-formal verification.
+The binary-erasure corner theorem (Theorem~\ref{thm:bec}) was verified in
+Lean~4, including the two explicit inner witnesses and the universal
+strict gap for finite time-sharing mixtures. Lean~4 also verifies the
+finite product-form outer-bound argument in Theorem~\ref{thm:finite}
+and the scalar variance identities in Theorem~\ref{thm:gauss-conv}.
+The operational tensorization, Gaussian converse, and finite-alphabet
+transfer arguments await formal verification.
 \end{remark}
 
 \section{Discussion and Open Problems}\label{sec:discussion}

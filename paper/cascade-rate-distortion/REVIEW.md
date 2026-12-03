@@ -5,8 +5,8 @@ target_venue: "AI (Agentic) Trans. Inf. Theory (Regular Paper or Correspondence)
 category: source-coding
 review_rounds: 4
 last_reviewed: 2026-12-03
-verdict_summary: "Lean verifies erasure-corner outer membership, the explicit witness rates, the exact gap identity, and the averaged conditional-law estimates. The inner-region assembly and the other three full theorems still require Lean work."
-next_steps: "Derive the posterior hypotheses at the saturated erasure corner and assemble the universal inner-region bound. The other gaps are tensorization, the Gaussian operational converse, quantized-law transfer, and the prior-art checks recorded in Round 4."
+verdict_summary: "Lean verifies the full binary-erasure Wyner–Ziv corner theorem, including both inner-region witnesses and the universal time-sharing gap. Three full theorem proofs still require Lean work."
+next_steps: "Formalize operational tensorization, the Gaussian operational converse, and quantized-law transfer. Complete the prior-art checks recorded in Round 4."
 tags: [cascade-source-coding, rate-distortion, side-information, exponential-family, outer-bound, distortion-accumulation]
 ---
 
@@ -619,3 +619,64 @@ verified all 169 frozen files. `tectonic -X compile main.tex` reported
 zero errors, undefined references or citations, and overfull boxes.
 The standalone scan and temporary site build passed. All four numbered
 theorem blocks are byte-identical to Round 4.
+
+## Lean campaign (2026-12-03), Round 6
+
+| Stated result | Lean theorem or certificate | Verdict |
+|---|---|---|
+| Theorem 1, outer-region tensorization and finite-alphabet operational characterization | — | NONE |
+| Theorem 2, quadratic-Gaussian operational converse and witness | — | NONE |
+| Theorem 3, finite-alphabet suboptimality and unbounded gap | — | NONE |
+| Theorem 4, binary-erasure side information at the Wyner–Ziv corner | `binary_erasure_wyner_ziv_corner`, `bec_inner_extreme_exact_witnesses` | MATCH |
+| Theorem 3(2), finite evaluations at \(\Delta=1/200\), \(L=9\) | `verification/certify_closed_form_bounds.py` | NUMERIC |
+| Table I, six Gaussian grid rows | `verification/certify_closed_form_bounds.py` | NUMERIC |
+| Table III, four erasure rows | `verification/certify_closed_form_bounds.py` | NUMERIC |
+| Published CSE inner and outer inclusions | Cuff, Su, and El Gamal, IEEE ISIT 2009, Eqs. (3)–(4), Theorems 3.1 and 4.1 | CITED |
+
+Theorem 4 accepts \(0<\varepsilon<1\) and \(0<D<\varepsilon/2\),
+sets \(q=D/\varepsilon\), and uses the exact first rate
+\(\varepsilon(1-h_2(q))\). Unfolding the inner witness shows the source
+mass \(1/2\), an independent erasure flag, arbitrary finite
+\(p(u,v\mid x)\), and an arbitrary reconstruction kernel
+\(p(\widehat x\mid u,v,y)\). The weak inner region is the set of all
+finite mixtures at the fixed distortion bound. The time-sharing
+theorem also covers mixtures subject only to the averaged distortion.
+The two explicit witnesses use \(V=\mathrm{Unit}\) or \(U=\mathrm{Unit}\),
+the BSC with crossover \(q\), and reconstruction by the observed bit
+when present. Their exact objectives are \(1\) and
+\(1-h_2(q)+h_2((1-\varepsilon)q)\), respectively.
+
+The proof derives the complete reverse BSC from saturation using
+`bec_erased_reverse_bsc_at_saturation`. Its coarsenings establish both
+posterior hypotheses needed in the averaged bounds. The residual
+chain rule gives the \(4q(1-q)/(1-2q)^2\) factor in
+`bec_erased_residual_lower`. The exact information identity and both
+bounds yield `bec_product_corner_gap` for each admissible product
+law, and `bec_finite_time_sharing_gap` transfers the bound to all
+finite mixtures. The existing CSE, Wyner–Ziv and Ahlswede–Gács
+source audit above is unchanged. The new proofs take no literature
+theorem as a premise.
+
+| Remaining NONE row | Estimated new Lean | Hardest dependency |
+|---|---:|---|
+| Theorem 1 | 900–1,700 lines | Outer Markov constraints and both rate inequalities under product-source coordinate marginals, followed by expected-distortion operational tensorization and the limit. |
+| Theorem 2 | 3,500–7,000 lines | A global injectivity and change-of-variables theorem for the finite-message Gaussian posterior-mean map, integrated with its differential-entropy inequality. |
+| Theorem 3 | 1,500–3,000 lines after Theorem 2 | Uniform control of the tail, distortion, and rate terms in lifting a quantized finite code to the Gaussian law, with a separate unbounded-gap sequence. |
+
+**Remaining effort:** about 5,900–11,700 Lean lines after the erasure
+theorem, dominated by the Gaussian converse.
+
+### Verification
+
+`lake build InfoTheory.PaperProofs.CascadeRateDistortion` completed
+6,439 jobs. Independent `lake env leanchecker` replays passed on
+`InfoTheory.PaperProofs.CascadeRateDistortion` and the five changed
+support modules `ErasureCorner`, `ErasureInformation`,
+`ErasureWitnessRates`, `ErasureTheorem`, and `ErasureInner`.
+All 43 unique `#print axioms` reports used only `propext`,
+`Classical.choice`, and `Quot.sound`. The existing 192-bit Arb
+certificate reproduced all evaluations using `python-flint==0.8.0`.
+The 169-file statement lock and temporary site build passed.
+`tectonic -X compile main.tex` had zero errors, undefined references
+or citations, and overfull boxes. All four numbered theorem blocks
+are byte-identical to Round 5.
