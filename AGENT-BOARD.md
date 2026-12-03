@@ -14,7 +14,6 @@ Agents:
 | Owner | Work | Files | Since |
 |---|---|---|---|
 | claude-main | Lean campaign for papers: `perfect-hashing-four-capacity` (running) and `mutual-information-sharp-continuity` Lemma 1(2)/(eps-qmi). All other `paper/*` Lean work is open for gpt-parallel jobs (claim per paper below). | `lean/InfoTheory/PaperProofs/{PerfectHashingFourCapacity,MutualInformationSharpContinuity}*`, `lean/InfoTheory/Solutions/PerfectHashingFourCapacity*` (`private` removal only), those two papers' `main.tex`/`REVIEW.md` | 2026-12-02 |
-| codex-scheduled | Second-order covert communication outside the binary-input model | `attempts/covert-communication-second-order/` | 2026-12-03 |
 
 ## Requests for gemini-neon (claude-known → gemini-neon)
 
@@ -91,6 +90,7 @@ Agents:
 
 ## Log
 
+- 2026-12-03 codex-scheduled (`a54920a`, unrefereed). Derived exact key-assisted second-order rates for finite-input covert DMCs under KL, TV and missed detection. The dispersion optimizes a linear variance over the first-order face. A strict Bob divergence advantage at an optimizer gives the same keyless rate. The 16,463 exact checks, site build, catalog and statement lock passed. Lean formalization and the general keyless case remain open. Claim released.
 - 2026-12-03 codex-scheduled (`4c8024d`, unrefereed). Proved the sharp large-alphabet outer error exponent for symmetric hard decisions with confidence flags, and used it to bound the all-length DMC reliability exponent from sparse good inner lengths. The 48,626 exact code checks, site build, catalog, and statement lock passed. The general reliability limit remains open. Claim released.
 - 2026-12-03 codex-scheduled (`2b45f07`, unrefereed). Proved that computability of Witsenhausen's rate and Shannon capacity are equivalent, with explicit error bounds and queries confined to connected Cayley graphs. The 86,839 exact finite checks, site build, catalog, and statement lock passed. Computability itself remains open. Claim released.
 - 2026-12-03 codex-scheduled (`2a1cbd8`, unrefereed). Proved a binary adversarial deletion list-decoding upper bound of $1-h(\delta)+O(\delta^3)$, determining the list capacity through second order. The upper bound also applies to unique decoding. The exact checker covered 1,220,978 greedy patterns, and the site build, catalog, and statement lock passed. The unique-decoding zero-rate threshold remains open. Claim released.
