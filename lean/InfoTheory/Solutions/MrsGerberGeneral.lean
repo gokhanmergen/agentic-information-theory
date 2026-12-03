@@ -41,14 +41,14 @@ noncomputable section
 
 /-! ### Section 1: Elementary Bounds on `ln 2`, `ln(3/2)`, `log₂ 3`, and `log₂ 6` -/
 
-private lemma log_two_pos : (0 : ℝ) < Real.log 2 :=
+lemma log_two_pos : (0 : ℝ) < Real.log 2 :=
   Real.log_pos (by norm_num)
 
-private lemma log_two_ne_zero : Real.log 2 ≠ 0 :=
+lemma log_two_ne_zero : Real.log 2 ≠ 0 :=
   ne_of_gt log_two_pos
 
 /-- Derivative of `L(x) = ln((1 + x)/(1 - x))` on `[0, 1)` is `2 / (1 - x²)`. -/
-private lemma hasDerivAt_log_ratio {x : ℝ} (hx0 : -1 < x) (hx1 : x < 1) :
+lemma hasDerivAt_log_ratio {x : ℝ} (hx0 : -1 < x) (hx1 : x < 1) :
     HasDerivAt (fun t : ℝ => Real.log ((1 + t) / (1 - t))) (2 / (1 - x ^ 2)) x := by
   have hp : 0 < 1 + x := by linarith
   have hm : 0 < 1 - x := by linarith
@@ -66,7 +66,7 @@ private lemma hasDerivAt_log_ratio {x : ℝ} (hx0 : -1 < x) (hx1 : x < 1) :
   ring
 
 /-- Lower bound `2(x + x³/3 + x⁵/5) ≤ ln((1 + x)/(1 - x))` for `x ∈ [0, 1)`. -/
-private lemma log_ratio_lower {x : ℝ} (hx0 : 0 ≤ x) (hx1 : x < 1) :
+lemma log_ratio_lower {x : ℝ} (hx0 : 0 ≤ x) (hx1 : x < 1) :
     2 * (x + x ^ 3 / 3 + x ^ 5 / 5) ≤ Real.log ((1 + x) / (1 - x)) := by
   let ψ : ℝ → ℝ := fun t => Real.log ((1 + t) / (1 - t)) - 2 * (t + t ^ 3 / 3 + t ^ 5 / 5)
   have hderiv : ∀ t ∈ Set.Icc (0 : ℝ) x,
@@ -105,7 +105,7 @@ private lemma log_ratio_lower {x : ℝ} (hx0 : 0 ≤ x) (hx1 : x < 1) :
   linarith
 
 /-- Upper bound `ln((1 + r)/(1 - r)) ≤ 2(r + r³ / (3(1 - r²)))` for `r ∈ [0, 1)`. -/
-private lemma log_ratio_upper {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r < 1) :
+lemma log_ratio_upper {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r < 1) :
     Real.log ((1 + r) / (1 - r)) ≤ 2 * (r + r ^ 3 / (3 * (1 - r ^ 2))) := by
   have h1mr2 : 0 < 1 - r ^ 2 := by nlinarith
   let c : ℝ := 1 / (1 - r ^ 2)
@@ -151,45 +151,45 @@ private lemma log_ratio_upper {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r < 1) :
     field_simp [ne_of_gt h1mr2]
   linarith
 
-private lemma log_two_ge : (842 : ℝ) / 1215 ≤ Real.log 2 := by
+lemma log_two_ge : (842 : ℝ) / 1215 ≤ Real.log 2 := by
   have h := log_ratio_lower (x := (1 : ℝ) / 3) (by norm_num) (by norm_num)
   have hrat : (1 + (1 : ℝ) / 3) / (1 - 1 / 3) = 2 := by norm_num
   rw [hrat] at h
   linarith
 
-private lemma log_two_le : Real.log 2 ≤ 25 / 36 := by
+lemma log_two_le : Real.log 2 ≤ 25 / 36 := by
   have h := log_ratio_upper (r := (1 : ℝ) / 3) (by norm_num) (by norm_num)
   have hrat : (1 + (1 : ℝ) / 3) / (1 - 1 / 3) = 2 := by norm_num
   rw [hrat] at h
   linarith
 
-private lemma log_three_halves_ge : (2 : ℝ) / 5 ≤ Real.log (3 / 2) := by
+lemma log_three_halves_ge : (2 : ℝ) / 5 ≤ Real.log (3 / 2) := by
   have h := log_ratio_lower (x := (1 : ℝ) / 5) (by norm_num) (by norm_num)
   have hrat : (1 + (1 : ℝ) / 5) / (1 - 1 / 5) = 3 / 2 := by norm_num
   rw [hrat] at h
   linarith
 
-private lemma log_three_halves_le : Real.log (3 / 2) ≤ 73 / 180 := by
+lemma log_three_halves_le : Real.log (3 / 2) ≤ 73 / 180 := by
   have h := log_ratio_upper (r := (1 : ℝ) / 5) (by norm_num) (by norm_num)
   have hrat : (1 + (1 : ℝ) / 5) / (1 - 1 / 5) = 3 / 2 := by norm_num
   rw [hrat] at h
   linarith
 
-private lemma log2_three_eq : log2 3 = 1 + Real.log (3 / 2) / Real.log 2 := by
+lemma log2_three_eq : log2 3 = 1 + Real.log (3 / 2) / Real.log 2 := by
   unfold log2
   rw [show Real.log 3 = Real.log (2 * (3 / 2)) by norm_num,
     Real.log_mul (by norm_num) (by norm_num), add_div, div_self log_two_ne_zero]
 
-private lemma log2_six_eq : log2 6 = 1 + log2 3 := by
+lemma log2_six_eq : log2 6 = 1 + log2 3 := by
   unfold log2
   have h6 : (6 : ℝ) = 2 * 3 := by norm_num
   rw [h6, Real.log_mul (by norm_num) (by norm_num), add_div, div_self log_two_ne_zero]
 
-private lemma log2_two : log2 2 = 1 := by
+lemma log2_two : log2 2 = 1 := by
   unfold log2
   exact div_self log_two_ne_zero
 
-private lemma log2_three_ge : (197 : ℝ) / 125 ≤ log2 3 := by
+lemma log2_three_ge : (197 : ℝ) / 125 ≤ log2 3 := by
   rw [log2_three_eq]
   have h1 : (2 : ℝ) / 5 / (25 / 36) ≤ Real.log (3 / 2) / Real.log 2 := by
     calc (2 : ℝ) / 5 / (25 / 36)
@@ -199,7 +199,7 @@ private lemma log2_three_ge : (197 : ℝ) / 125 ≤ log2 3 := by
           div_le_div_of_nonneg_left (by linarith [log_three_halves_ge]) log_two_pos log_two_le
   linarith
 
-private lemma log2_three_le : log2 3 ≤ 1586 / 1000 := by
+lemma log2_three_le : log2 3 ≤ 1586 / 1000 := by
   rw [log2_three_eq]
   have h1 : Real.log (3 / 2) / Real.log 2 ≤ (73 / 180) / (842 / 1215) := by
     calc Real.log (3 / 2) / Real.log 2
@@ -210,7 +210,7 @@ private lemma log2_three_le : log2 3 ≤ 1586 / 1000 := by
   linarith
 
 /-- Key asymptotic-coefficient inequality: `9 / (8 ln 2) < 1 / (log₂ 3 - 1)`. -/
-private lemma key_coeff_ineq : 9 / (8 * Real.log 2) < 1 / (log2 3 - 1) := by
+lemma key_coeff_ineq : 9 / (8 * Real.log 2) < 1 / (log2 3 - 1) := by
   have hsub : log2 3 - 1 = Real.log (3 / 2) / Real.log 2 := by
     linarith [log2_three_eq]
   have hpos32 : 0 < Real.log (3 / 2) := by linarith [log_three_halves_ge]
@@ -232,7 +232,7 @@ private lemma key_coeff_ineq : 9 / (8 * Real.log 2) < 1 / (log2 3 - 1) := by
 
 /-- If `f` is continuous on `[a, b]`, `f' = deriv f` on `[a, b)`, `f'' ≤ 0` on `[a, b)`,
     and `f'(a) = 0`, then `f` is antitone on `[a, b]`. -/
-private lemma antitoneOn_of_deriv2_nonpos_Icc {a b : ℝ} (f f' : ℝ → ℝ)
+lemma antitoneOn_of_deriv2_nonpos_Icc {a b : ℝ} (f f' : ℝ → ℝ)
     (hab : a < b)
     (hf_cont : ContinuousOn f (Set.Icc a b))
     (hf_deriv : ∀ x ∈ Set.Ico a b, HasDerivAt f (f' x) x)
@@ -269,7 +269,7 @@ private lemma antitoneOn_of_deriv2_nonpos_Icc {a b : ℝ} (f f' : ℝ → ℝ)
 
 /-- Endpoint maximum principle: if `f` is continuous on `[a, b]` and has a monotone derivative
     `f'` on `(a, b)`, then `f(x) ≤ max (f a) (f b)` for all `x ∈ [a, b]`. -/
-private lemma le_max_endpoints_of_deriv_monotoneOn {a b : ℝ} (f f' : ℝ → ℝ)
+lemma le_max_endpoints_of_deriv_monotoneOn {a b : ℝ} (f f' : ℝ → ℝ)
     (hf_cont : ContinuousOn f (Set.Icc a b))
     (hf_deriv : ∀ x ∈ Set.Ioo a b, HasDerivAt f (f' x) x)
     (hf'_mono : MonotoneOn f' (Set.Ioo a b)) :
@@ -300,7 +300,7 @@ private lemma le_max_endpoints_of_deriv_monotoneOn {a b : ℝ} (f f' : ℝ → �
 
 /-- Endpoint minimum principle: if `f` is continuous on `[a, b]` and has an antitone derivative
     `f'` on `(a, b)`, then `min (f a) (f b) ≤ f(x)` for all `x ∈ [a, b]`. -/
-private lemma min_endpoints_le_of_deriv_antitoneOn {a b : ℝ} (f f' : ℝ → ℝ)
+lemma min_endpoints_le_of_deriv_antitoneOn {a b : ℝ} (f f' : ℝ → ℝ)
     (hf_cont : ContinuousOn f (Set.Icc a b))
     (hf_deriv : ∀ x ∈ Set.Ioo a b, HasDerivAt f (f' x) x)
     (hf'_anti : AntitoneOn f' (Set.Ioo a b)) :
@@ -316,13 +316,13 @@ private lemma min_endpoints_le_of_deriv_antitoneOn {a b : ℝ} (f f' : ℝ → �
   linarith
 
 /-- `negPLogP` is continuous on `[0, ∞)`. -/
-private lemma continuousOn_negPLogP : ContinuousOn negPLogP (Set.Ici 0) := by
+lemma continuousOn_negPLogP : ContinuousOn negPLogP (Set.Ici 0) := by
   have hcont : Continuous (fun p : ℝ => Real.negMulLog p / Real.log 2) :=
     Real.continuous_negMulLog.div_const (Real.log 2)
   exact hcont.continuousOn.congr (fun p hp => negPLogP_eq_negMulLog hp)
 
 /-- Derivative of `negPLogP` on `(0, ∞)` is `-(ln p + 1) / ln 2`. -/
-private lemma hasDerivAt_negPLogP {p : ℝ} (hp : 0 < p) :
+lemma hasDerivAt_negPLogP {p : ℝ} (hp : 0 < p) :
     HasDerivAt negPLogP (-(Real.log p + 1) / Real.log 2) p := by
   have h1 : HasDerivAt (fun t : ℝ => -t * Real.log t / Real.log 2)
       (-(Real.log p + 1) / Real.log 2) p := by
@@ -342,17 +342,17 @@ private lemma hasDerivAt_negPLogP {p : ℝ} (hp : 0 < p) :
 
 /-- Normalized squared Fourier coefficient on `ℤ/3ℤ`:
     `t(p) = (3 (p₀² + p₁² + p₂²) - 1) / 2`. -/
-private def t3 (p : ProbDist (Fin 3)) : ℝ :=
+def t3 (p : ProbDist (Fin 3)) : ℝ :=
   (3 * (p.pmf 0 ^ 2 + p.pmf 1 ^ 2 + p.pmf 2 ^ 2) - 1) / 2
 
-private lemma t3_nonneg (p : ProbDist (Fin 3)) : 0 ≤ t3 p := by
+lemma t3_nonneg (p : ProbDist (Fin 3)) : 0 ≤ t3 p := by
   unfold t3
   have hs : p.pmf 0 + p.pmf 1 + p.pmf 2 = 1 := by
     simpa [Fin.sum_univ_three] using p.sum_one
   nlinarith [sq_nonneg (p.pmf 0 - p.pmf 1), sq_nonneg (p.pmf 1 - p.pmf 2),
     sq_nonneg (p.pmf 2 - p.pmf 0)]
 
-private lemma t3_le_one (p : ProbDist (Fin 3)) : t3 p ≤ 1 := by
+lemma t3_le_one (p : ProbDist (Fin 3)) : t3 p ≤ 1 := by
   unfold t3
   have hs : p.pmf 0 + p.pmf 1 + p.pmf 2 = 1 := by
     simpa [Fin.sum_univ_three] using p.sum_one
@@ -360,14 +360,14 @@ private lemma t3_le_one (p : ProbDist (Fin 3)) : t3 p ≤ 1 := by
   nlinarith [mul_nonneg h0 h1, mul_nonneg h1 h2, mul_nonneg h2 h0]
 
 /-- Addition modulo `3` on `Fin 3`. -/
-private def add3 (xy : Fin 3 × Fin 3) : Fin 3 :=
+def add3 (xy : Fin 3 × Fin 3) : Fin 3 :=
   ⟨(xy.1.1 + xy.2.1) % 3, Nat.mod_lt _ (by omega)⟩
 
 /-- Cyclic convolution on `ℤ/3ℤ`. -/
-private def conv3 (p q : ProbDist (Fin 3)) : ProbDist (Fin 3) :=
+def conv3 (p q : ProbDist (Fin 3)) : ProbDist (Fin 3) :=
   (p.prod q).map add3
 
-private lemma conv3_pmf (p q : ProbDist (Fin 3)) :
+lemma conv3_pmf (p q : ProbDist (Fin 3)) :
     (conv3 p q).pmf 0 = p.pmf 0 * q.pmf 0 + p.pmf 1 * q.pmf 2 + p.pmf 2 * q.pmf 1 ∧
     (conv3 p q).pmf 1 = p.pmf 0 * q.pmf 1 + p.pmf 1 * q.pmf 0 + p.pmf 2 * q.pmf 2 ∧
     (conv3 p q).pmf 2 = p.pmf 0 * q.pmf 2 + p.pmf 1 * q.pmf 1 + p.pmf 2 * q.pmf 0 := by
@@ -379,7 +379,7 @@ private lemma conv3_pmf (p q : ProbDist (Fin 3)) :
     norm_num
 
 /-- **Lemma 0 (Fourier multiplicativity on `ℤ/3ℤ`)**: `t(p * q) = t(p) t(q)`. -/
-private lemma t3_conv3 (p q : ProbDist (Fin 3)) :
+lemma t3_conv3 (p q : ProbDist (Fin 3)) :
     t3 (conv3 p q) = t3 p * t3 q := by
   unfold t3
   obtain ⟨h0, h1, h2⟩ := conv3_pmf p q
@@ -393,7 +393,7 @@ private lemma t3_conv3 (p q : ProbDist (Fin 3)) :
 
 /-- **Lemma 3a (Rényi-2 lower bound on `Δ₃`)**:
     `log₂ 3 - log₂(1 + 2 t(p)) ≤ H(p)`. -/
-private lemma lemma3a (p : ProbDist (Fin 3)) :
+lemma lemma3a (p : ProbDist (Fin 3)) :
     log2 3 - log2 (1 + 2 * t3 p) ≤ shannonEntropy p := by
   set S : ℝ := p.pmf 0 ^ 2 + p.pmf 1 ^ 2 + p.pmf 2 ^ 2
   have hs : p.pmf 0 + p.pmf 1 + p.pmf 2 = 1 := by simpa [Fin.sum_univ_three] using p.sum_one
@@ -433,13 +433,13 @@ private lemma lemma3a (p : ProbDist (Fin 3)) :
   linarith
 
 /-- Parametrized functional `Ψ_b(x, y) = t(x, y) + b H(x, y)` on the ordered 2-simplex. -/
-private def psiB (b x y : ℝ) : ℝ :=
+def psiB (b x y : ℝ) : ℝ :=
   (3 * x - 1) ^ 2 / 4 + 3 * y ^ 2 +
     b * (negPLogP x + negPLogP ((1 - x) / 2 + y) + negPLogP ((1 - x) / 2 - y))
 
 /-- Unified `y`-concavity monotonicity (eq. (2)–(3) of the proof):
     for any `b > ln 2` and `x ∈ [1/3, 1)`, `y ↦ Ψ_b(x, y)` is antitone on `[0, (1 - x) / 2]`. -/
-private lemma psiB_antitone_y {b x : ℝ} (hb : Real.log 2 < b)
+lemma psiB_antitone_y {b x : ℝ} (hb : Real.log 2 < b)
     (hxlo : 1 / 3 ≤ x) (hxhi : x < 1) :
     AntitoneOn (psiB b x) (Set.Icc 0 ((1 - x) / 2)) := by
   set r : ℝ := (1 - x) / 2
@@ -517,14 +517,14 @@ private lemma psiB_antitone_y {b x : ℝ} (hb : Real.log 2 < b)
       linarith
 
 /-- One-variable upper envelope `g_b(x) = Ψ_b(x, 0) - b log₂ 3` on `[1/3, 1]`. -/
-private def gEnv (b x : ℝ) : ℝ :=
+def gEnv (b x : ℝ) : ℝ :=
   psiB b x 0 - b * log2 3
 
 /-- Derivative `g_b'(x) = (3/2)(3x - 1) - b log₂(2x / (1 - x))` on `(1/3, 1)`. -/
-private def gEnv' (b x : ℝ) : ℝ :=
+def gEnv' (b x : ℝ) : ℝ :=
   (3 / 2 : ℝ) * (3 * x - 1) - b * Real.log (2 * x / (1 - x)) / Real.log 2
 
-private lemma gEnv_third (b : ℝ) : gEnv b (1 / 3) = 0 := by
+lemma gEnv_third (b : ℝ) : gEnv b (1 / 3) = 0 := by
   unfold gEnv psiB negPLogP log2
   have h13 : ¬ ((1 : ℝ) / 3 ≤ 0) := by norm_num
   have h13' : (1 - (1 : ℝ) / 3) / 2 + 0 = 1 / 3 := by norm_num
@@ -535,13 +535,13 @@ private lemma gEnv_third (b : ℝ) : gEnv b (1 / 3) = 0 := by
   field_simp [log_two_ne_zero]
   ring
 
-private lemma gEnv'_third (b : ℝ) : gEnv' b (1 / 3) = 0 := by
+lemma gEnv'_third (b : ℝ) : gEnv' b (1 / 3) = 0 := by
   unfold gEnv'
   have h : 2 * ((1 : ℝ) / 3) / (1 - 1 / 3) = 1 := by norm_num
   rw [h, Real.log_one]
   ring
 
-private lemma hasDerivAt_gEnv {b x : ℝ} (hx0 : 0 < x) (hx1 : x < 1) :
+lemma hasDerivAt_gEnv {b x : ℝ} (hx0 : 0 < x) (hx1 : x < 1) :
     HasDerivAt (gEnv b) (gEnv' b x) x := by
   have h1mx : 0 < 1 - x := by linarith
   have hr : 0 < (1 - x) / 2 := by linarith
@@ -584,7 +584,7 @@ private lemma hasDerivAt_gEnv {b x : ℝ} (hx0 : 0 < x) (hx1 : x < 1) :
   field_simp [log_two_ne_zero]
   ring
 
-private lemma hasDerivAt_gEnv' {b x : ℝ} (hx0 : 0 < x) (hx1 : x < 1) :
+lemma hasDerivAt_gEnv' {b x : ℝ} (hx0 : 0 < x) (hx1 : x < 1) :
     HasDerivAt (gEnv' b) (9 / 2 - b / (Real.log 2 * x * (1 - x))) x := by
   have h1mx : 0 < 1 - x := by linarith
   have hfrac_pos : 0 < 2 * x / (1 - x) := div_pos (by linarith) h1mx
@@ -609,7 +609,7 @@ private lemma hasDerivAt_gEnv' {b x : ℝ} (hx0 : 0 < x) (hx1 : x < 1) :
 /-- Unified upper-envelope maximization (eq. (4) of the proof):
     if `ln 2 < b < (9/8) ln 2` and `x* ∈ [2/3, 1)` satisfies `g_b'(x*) = 0`, then
     `g_b(x) ≤ max 0 (g_b(x*))` for all `x ∈ [1/3, 1]`. -/
-private lemma gEnv_le_max_zero_peak {b xstar : ℝ}
+lemma gEnv_le_max_zero_peak {b xstar : ℝ}
     (hb_lo : Real.log 2 < b) (hb_hi : b < (9 / 8) * Real.log 2)
     (hxs_lo : 2 / 3 ≤ xstar) (hxs_hi : xstar < 1)
     (hxs_crit : gEnv' b xstar = 0) :
@@ -757,7 +757,7 @@ private lemma gEnv_le_max_zero_peak {b xstar : ℝ}
       · exact le_trans (hI3b x ⟨le_of_not_ge h3, hx.2⟩) (le_max_right _ _)
 
 /-- Reduction of symmetric `Δ₃` inequalities to ordered triples `a ≥ b ≥ c ≥ 0`. -/
-private lemma ordered_triple_of_probDist (p : ProbDist (Fin 3)) :
+lemma ordered_triple_of_probDist (p : ProbDist (Fin 3)) :
     ∃ x y : ℝ, 1 / 3 ≤ x ∧ x ≤ 1 ∧ 0 ≤ y ∧ y ≤ (1 - x) / 2 ∧ y ≤ (3 * x - 1) / 2 ∧
       t3 p = (3 * x - 1) ^ 2 / 4 + 3 * y ^ 2 ∧
       shannonEntropy p = negPLogP x + negPLogP ((1 - x) / 2 + y) + negPLogP ((1 - x) / 2 - y) := by
@@ -795,7 +795,7 @@ private lemma ordered_triple_of_probDist (p : ProbDist (Fin 3)) :
     rw [hv, hw]
 
 /-- **Lemma 1**: For every `p ∈ Δ₃`, `t(p) ≤ (3/4) (log₂ 3 - H(p))`. -/
-private lemma lemma1 (p : ProbDist (Fin 3)) :
+lemma lemma1 (p : ProbDist (Fin 3)) :
     t3 p ≤ (3 / 4 : ℝ) * (log2 3 - shannonEntropy p) := by
   obtain ⟨x, y, hxlo, hxhi, hy0, hymax1, _, ht, hH⟩ := ordered_triple_of_probDist p
   have hpsi_eq : t3 p + (3 / 4 : ℝ) * shannonEntropy p = psiB (3 / 4) x y := by
@@ -837,7 +837,7 @@ private lemma lemma1 (p : ProbDist (Fin 3)) :
   linarith
 
 /-- **Lemma 2**: For every `p ∈ Δ₃`, `t(p) ≤ 1/25 + (7/10) (log₂ 3 - H(p))`. -/
-private lemma lemma2 (p : ProbDist (Fin 3)) :
+lemma lemma2 (p : ProbDist (Fin 3)) :
     t3 p ≤ 1 / 25 + (7 / 10 : ℝ) * (log2 3 - shannonEntropy p) := by
   obtain ⟨x, y, hxlo, hxhi, hy0, hymax1, _, ht, hH⟩ := ordered_triple_of_probDist p
   have hpsi_eq : t3 p + (7 / 10 : ℝ) * shannonEntropy p = psiB (7 / 10) x y := by
@@ -897,7 +897,7 @@ private lemma lemma2 (p : ProbDist (Fin 3)) :
   linarith
 
 /-- Boundary Segment 1 of Lemma 3b: `4x(1 - x) ≤ h₂(x)` on `[1/2, 1]`. -/
-private lemma binaryEntropy_ge_four_mul {x : ℝ} (hx0 : 1 / 2 ≤ x) (hx1 : x ≤ 1) :
+lemma binaryEntropy_ge_four_mul {x : ℝ} (hx0 : 1 / 2 ≤ x) (hx1 : x ≤ 1) :
     4 * x * (1 - x) ≤ binaryEntropy x := by
   let φ : ℝ → ℝ := fun t => binaryEntropy t - 4 * t * (1 - t)
   let φ' : ℝ → ℝ := fun t => (Real.log (1 - t) - Real.log t) / Real.log 2 - 4 + 8 * t
@@ -1039,7 +1039,7 @@ private lemma binaryEntropy_ge_four_mul {x : ℝ} (hx0 : 1 / 2 ≤ x) (hx1 : x �
 
 /-- Boundary Segment 2 of Lemma 3b:
     `4/3 ≤ 2 negPLogP x + negPLogP (1 - 2x) + (4/3)(3x - 1)²` on `[1/3, 1/2]`. -/
-private lemma seg2_lower {x : ℝ} (hx0 : 1 / 3 ≤ x) (hx1 : x ≤ 1 / 2) :
+lemma seg2_lower {x : ℝ} (hx0 : 1 / 3 ≤ x) (hx1 : x ≤ 1 / 2) :
     (4 : ℝ) / 3 ≤ 2 * negPLogP x + negPLogP (1 - 2 * x) + (4 / 3 : ℝ) * (3 * x - 1) ^ 2 := by
   let F : ℝ → ℝ := fun t => 2 * negPLogP t + negPLogP (1 - 2 * t) + (4 / 3 : ℝ) * (3 * t - 1) ^ 2
   let F' : ℝ → ℝ := fun t => 2 * (Real.log (1 - 2 * t) - Real.log t) / Real.log 2 + 8 * (3 * t - 1)
@@ -1125,7 +1125,7 @@ private lemma seg2_lower {x : ℝ} (hx0 : 1 / 3 ≤ x) (hx1 : x ≤ 1 / 2) :
   exact hle
 
 /-- **Lemma 3b**: For every `p ∈ Δ₃`, `(4/3) (1 - t(p)) ≤ H(p)`. -/
-private lemma lemma3b (p : ProbDist (Fin 3)) :
+lemma lemma3b (p : ProbDist (Fin 3)) :
     (4 / 3 : ℝ) * (1 - t3 p) ≤ shannonEntropy p := by
   obtain ⟨x, y, hxlo, hxhi, hy0, hymax1, hymax2, ht, hH⟩ := ordered_triple_of_probDist p
   have hpsi_eq : t3 p + (3 / 4 : ℝ) * shannonEntropy p = psiB (3 / 4) x y := by
@@ -1169,27 +1169,27 @@ private lemma lemma3b (p : ProbDist (Fin 3)) :
 /-! ### Section 4: CRT Factoring on `ℤ/6ℤ ≃ ℤ/2ℤ × ℤ/3ℤ` and Global Lower Bound -/
 
 /-- Addition modulo `6` on `Fin 6`. -/
-private def add6 (xy : Fin 6 × Fin 6) : Fin 6 :=
+def add6 (xy : Fin 6 × Fin 6) : Fin 6 :=
   ⟨(xy.1.1 + xy.2.1) % 6, Nat.mod_lt _ (by omega)⟩
 
 /-- Addition modulo `2` on `Fin 2`. -/
-private def add2 (xy : Fin 2 × Fin 2) : Fin 2 :=
+def add2 (xy : Fin 2 × Fin 2) : Fin 2 :=
   ⟨(xy.1.1 + xy.2.1) % 2, Nat.mod_lt _ (by omega)⟩
 
 /-- Chinese Remainder Theorem isomorphism `ℤ/6ℤ ≃ ℤ/2ℤ × ℤ/3ℤ`. -/
-private def crtEquiv : Fin 6 ≃ Fin 2 × Fin 3 where
+def crtEquiv : Fin 6 ≃ Fin 2 × Fin 3 where
   toFun k := (⟨k.1 % 2, Nat.mod_lt _ (by omega)⟩, ⟨k.1 % 3, Nat.mod_lt _ (by omega)⟩)
   invFun ab := ⟨(3 * ab.1.1 + 4 * ab.2.1) % 6, Nat.mod_lt _ (by omega)⟩
   left_inv k := by fin_cases k <;> decide
   right_inv ab := by rcases ab with ⟨a, b⟩; fin_cases a <;> fin_cases b <;> decide
 
-private lemma crtEquiv_add6 (x y : Fin 6) :
+lemma crtEquiv_add6 (x y : Fin 6) :
     crtEquiv (add6 (x, y)) =
       (add2 ((crtEquiv x).1, (crtEquiv y).1), add3 ((crtEquiv x).2, (crtEquiv y).2)) := by
   fin_cases x <;> fin_cases y <;> decide
 
 /-- Scaling law for `negPLogP`: `-w r log₂(w r) = w (-r log₂ r) + r (-w log₂ w)` for `w, r ≥ 0`. -/
-private lemma negPLogP_mul {w r : ℝ} (hw : 0 ≤ w) (hr : 0 ≤ r) :
+lemma negPLogP_mul {w r : ℝ} (hw : 0 ≤ w) (hr : 0 ≤ r) :
     negPLogP (w * r) = w * negPLogP r + r * negPLogP w := by
   rcases hw.eq_or_lt with rfl | hwpos
   · simp [negPLogP]
@@ -1204,7 +1204,7 @@ private lemma negPLogP_mul {w r : ℝ} (hw : 0 ≤ w) (hr : 0 ≤ r) :
   ring
 
 /-- Conditional entropy expansion `H(A | I) = ∑ i, P_I(i) H(W_i)` whenever `P(a, i) = P_I(i) W_i(a)`. -/
-private lemma condEntropy_eq_sum_cond {α ι : Type*} [Fintype α] [Fintype ι]
+lemma condEntropy_eq_sum_cond {α ι : Type*} [Fintype α] [Fintype ι]
     (M : ProbDist (α × ι)) (W : ι → ProbDist α)
     (hW : ∀ i a, M.pmf (a, i) = M.snd.pmf i * (W i).pmf a) :
     condEntropy M = ∑ i : ι, M.snd.pmf i * shannonEntropy (W i) := by
@@ -1227,7 +1227,7 @@ private lemma condEntropy_eq_sum_cond {α ι : Type*} [Fintype α] [Fintype ι]
   ring
 
 /-- Conditional law of the second coordinate of `P : ProbDist (Fin 2 × Fin 3)` given `a : Fin 2`. -/
-private def condLaw3 (P : ProbDist (Fin 2 × Fin 3)) (a : Fin 2) : ProbDist (Fin 3) :=
+def condLaw3 (P : ProbDist (Fin 2 × Fin 3)) (a : Fin 2) : ProbDist (Fin 3) :=
   if h : P.fst.pmf a = 0 then ProbDist.uniform
   else
     { pmf := fun b => P.pmf (a, b) / P.fst.pmf a
@@ -1236,7 +1236,7 @@ private def condLaw3 (P : ProbDist (Fin 2 × Fin 3)) (a : Fin 2) : ProbDist (Fin
         rw [← Finset.sum_div]
         exact div_self h }
 
-private lemma condLaw3_mul (P : ProbDist (Fin 2 × Fin 3)) (a : Fin 2) (b : Fin 3) :
+lemma condLaw3_mul (P : ProbDist (Fin 2 × Fin 3)) (a : Fin 2) (b : Fin 3) :
     P.pmf (a, b) = P.fst.pmf a * (condLaw3 P a).pmf b := by
   unfold condLaw3
   split_ifs with h
@@ -1247,7 +1247,7 @@ private lemma condLaw3_mul (P : ProbDist (Fin 2 × Fin 3)) (a : Fin 2) (b : Fin 
     field_simp [h]
 
 /-- Clean pushforward pmf formula using the standard `[DecidableEq β]` instance. -/
-private lemma pmf_map_apply {α β : Type*} [Fintype α] [Fintype β] [DecidableEq β]
+lemma pmf_map_apply {α β : Type*} [Fintype α] [Fintype β] [DecidableEq β]
     (f : α → β) (P : ProbDist α) (b : β) :
     (P.map f).pmf b = ∑ a : α, if f a = b then P.pmf a else 0 := by
   unfold ProbDist.map
@@ -1257,7 +1257,7 @@ private lemma pmf_map_apply {α β : Type*} [Fintype α] [Fintype β] [Decidable
 
 /-- On `ℤ/2ℤ`, adding an independent random variable cannot decrease entropy:
     `max (H(X)) (H(Y)) ≤ H(X + Y)`. -/
-private lemma entropy_add2_ge_max (X Y : ProbDist (Fin 2)) :
+lemma entropy_add2_ge_max (X Y : ProbDist (Fin 2)) :
     max (shannonEntropy X) (shannonEntropy Y) ≤ shannonEntropy ((X.prod Y).map add2) := by
   have h1 : shannonEntropy X ≤ shannonEntropy ((X.prod Y).map add2) := by
     let e : Fin 2 × Fin 2 ≃ Fin 2 × Fin 2 :=
@@ -1352,7 +1352,7 @@ private lemma entropy_add2_ge_max (X Y : ProbDist (Fin 2)) :
   exact max_le h1 h2
 
 /-- Elementary Jensen inequality for `z ↦ -log₂(1 + 2z)` via `ln(u) ≤ u - 1`. -/
-private lemma jensen_log2_one_add_two {ι : Type*} [Fintype ι]
+lemma jensen_log2_one_add_two {ι : Type*} [Fintype ι]
     (w z : ι → ℝ) (hw : ∀ i, 0 ≤ w i) (hw1 : ∑ i : ι, w i = 1) (hz : ∀ i, 0 ≤ z i) :
     log2 3 - log2 (1 + 2 * ∑ i : ι, w i * z i) ≤
       ∑ i : ι, w i * (log2 3 - log2 (1 + 2 * z i)) := by
@@ -1393,7 +1393,7 @@ private lemma jensen_log2_one_add_two {ι : Type*} [Fintype ι]
   linarith
 
 /-- Concave quadratic lower bound on `[1/2, 1]` used in Case 2 of `global_lower_bound`. -/
-private lemma B2_ge {m : ℝ} (h1 : 1 / 2 ≤ m) (h2 : m ≤ 1) :
+lemma B2_ge {m : ℝ} (h1 : 1 / 2 ≤ m) (h2 : m ≤ 1) :
     (1586 : ℝ) / 1000 ≤
       m + (4 / 3 : ℝ) * (1 - (1 / 25 + (7 / 10 : ℝ) * (1 / 100 + m)) ^ 2) := by
   have hq : 0 ≤ (m - 1 / 2) * (1 - m) := mul_nonneg (by linarith) (by linarith)
@@ -1408,7 +1408,7 @@ private lemma B2_ge {m : ℝ} (h1 : 1 / 2 ≤ m) (h2 : m ≤ 1) :
     for any independent `P, Q : ProbDist (Fin 6)` with `H(P) ≥ log₂ 3 - 1/100`
     and `H(Q) ≥ log₂ 3 - 1/100`,
     `H(P * Q) ≥ log₂ 3 - (9 / (8 ln 2)) · (1/100)²`. -/
-private lemma global_lower_bound (P Q : ProbDist (Fin 6))
+lemma global_lower_bound (P Q : ProbDist (Fin 6))
     (hP : log2 3 - 1 / 100 ≤ shannonEntropy P)
     (hQ : log2 3 - 1 / 100 ≤ shannonEntropy Q) :
     log2 3 - 9 / (8 * Real.log 2) * (1 / 100 : ℝ) ^ 2 ≤
@@ -1786,14 +1786,14 @@ private lemma global_lower_bound (P Q : ProbDist (Fin 6))
 
 /-! ### Section 5: Endpoint Upper Bounds `f₆(1, v) ≤ v` and `f₆(log₂ 3, v) ≤ log₂ 3` -/
 
-private lemma minCyclicSumEntropy_bddBelow (u v : ℝ) :
+lemma minCyclicSumEntropy_bddBelow (u v : ℝ) :
     BddBelow { r : ℝ | ∃ (P Q : ProbDist (Fin 6)),
       u ≤ shannonEntropy P ∧ v ≤ shannonEntropy Q ∧
       r = shannonEntropy ((P.prod Q).map add6) } :=
   ⟨0, by rintro r ⟨P, Q, _, _, rfl⟩; exact shannonEntropy_nonneg _⟩
 
 /-- Upper bound `f₆(1, v) ≤ v` for `v = log₂ 3 - 1/100` using an `H₂`-invariant pair. -/
-private lemma upper_bound_u1 :
+lemma upper_bound_u1 :
     minCyclicSumEntropy 6 (by omega) 1 (log2 3 - 1 / 100) ≤ log2 3 - 1 / 100 := by
   set v : ℝ := log2 3 - 1 / 100
   have hv_lo : 1 ≤ v := by dsimp only [v]; linarith [log2_three_ge]
@@ -1867,7 +1867,7 @@ private lemma upper_bound_u1 :
   exact csInf_le (minCyclicSumEntropy_bddBelow 1 v) hmem_set
 
 /-- Upper bound `f₆(log₂ 3, v) ≤ log₂ 3` for `v = log₂ 3 - 1/100` using an `H₃`-supported pair. -/
-private lemma upper_bound_u2 :
+lemma upper_bound_u2 :
     minCyclicSumEntropy 6 (by omega) (log2 3) (log2 3 - 1 / 100) ≤ log2 3 := by
   set v : ℝ := log2 3 - 1 / 100
   have hv_lo : 0 ≤ v := by dsimp only [v]; linarith [log2_three_ge]
