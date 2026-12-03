@@ -1,3 +1,4 @@
+import InfoTheory.PaperProofs.WitsenhausenForestSubadditivitySupport.RegularizedEntropy
 import InfoTheory.PaperProofs.WitsenhausenForestSubadditivitySupport.CliqueIteration
 import InfoTheory.PaperProofs.WitsenhausenForestSubadditivitySupport.EulerCapacity
 import InfoTheory.PaperProofs.WitsenhausenForestSubadditivitySupport.ScheduleCapacity
@@ -23,6 +24,7 @@ against the repository's frozen definitions `strongPower`, `indepNumber`, `IsInd
 | Thm 1(a), pairwise form; `s = 2` with `graphUnion` | `theorem1a_pair`, `theorem1a_union` |
 | Thm 1(b), any `s` (set form; pairwise form) | `theorem1b`, `theorem1b_pair` |
 | Thm 1(c), eq. (euler-budget) | `theorem1c` |
+| Lemma 1, complementary graph entropy as a strong-power infimum and limit | `complementaryGraphEntropy_eq_kornerStrongRateInf` |
 | Eq. (r0-frac), fractional-rate infimum and limit | `witsenhausenRate_eq_fractionalInf`, `fractionalBlockRate_tendsto_witsenhausenRate` |
 | Thm 2(a), arbitrary finite-support laws | `theorem2a_euler_rate` |
 | Thm 3(a), `α(F) = 2` | `theorem3a_alpha` |
@@ -237,6 +239,11 @@ end InfoTheory.PaperProofs.WitsenhausenForestSubadditivity
 -- Fail the build if any headline result depends on a non-standard axiom.
 run_cmd do
   for result in [
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.complementaryGraphEntropy_eq_kornerStrongRateInf,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.kornerGraphEntropy_le_retained_coloring,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.kornerBlockRate_le_powBlock_add,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.kornerStrongRateInf_le_complementary,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.kornerStrongEntropy_add_le,
       ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.theorem1a,
       ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.forest_schedule_independence,
       ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.euler_schedule_independence,

@@ -9,7 +9,7 @@ status: unverified
 
 ## Summary
 
-The normalized Cheraghchi–Ribeiro dual law is attainable for every geometric duplication probability \(0<p\le3/16\). This gives an exact capacity formula and determines the unique capacity-achieving run-length distribution, including its exponential decay rate and polynomial prefactor order. When the dual law's exponential parameter is less than \(2p\), its triangular inverse eventually has negative mass at every even run length and the upper bound is strict.
+The normalized Cheraghchi–Ribeiro dual law is attainable exactly up to a unique geometric duplication threshold \(421/1000<p_*<211/500\). This gives an exact capacity formula and determines the unique capacity-achieving run-length distribution on \(0<p\le p_*\), including its exponential decay rate and polynomial prefactor order. The proof is analytic for \(p\le1/4\) and uses a uniform interval-arithmetic certificate to cover the rest of the attainable range. Above the threshold the upper bound is strict.
 
 ## Approach
 
@@ -43,7 +43,7 @@ This is the logarithmic-binomial expectation inverse of Cheraghchi and Ribeiro [
    \]
    The Cheraghchi–Ribeiro zero-intercept upper bound is exact if and only if every \(B_r\ge0\).
 
-2. **[proved]** Whenever \(\rho\mathbb E T>2p\), every \(B_r>0\). This holds for every \(0<p\le3/16\). On that interval the capacity in bits per input bit is
+2. **[proved]** Whenever \(\rho\mathbb E T>2p\), every \(B_r>0\). This holds for every \(0<p\le1/4\). On that interval the capacity in bits per input bit is
    \[
    C_{\mathrm{dup}}(p)=\frac{-\ln\rho(p)}{(1-p)\ln2}.
    \tag{4}
@@ -56,6 +56,10 @@ This is the logarithmic-binomial expectation inverse of Cheraghchi and Ribeiro [
    In particular its exponential decay rate \(-\ln\lambda\) is strictly larger than the capacity in nats.
 
 3. **[proved]** If \(\rho<2p\), then \(B_r<0\) for every sufficiently large even \(r\), and \(C_{\mathrm{dup}}(p)<-\ln\rho/(q\ln2)\). This applies for all \(1/2\le p<1\).
+
+4. **[proved]** There is a unique \(p_*\in(1/4,1/2)\) with \(\rho(p_*)=2p_*\), and \(\rho(p)\ge2p\) exactly when \(p\le p_*\). For each such \(p\) the inverse masses are eventually all positive, including at \(p_*\). The explicit cutoff in (10) reduces dual attainability to the signs of finitely many even-indexed \(B_r\). Whenever the bound is attained in this regime, its optimizer has the tail in (5).
+
+5. **[proved]** The dual law is attainable for every \(p\le p_*\), with strictly positive mass at every input run length. Thus (4) and (5) hold on the entire interval \(0<p\le p_*\). A rigorous interval-arithmetic calculation gives \(421/1000<p_*<211/500\). The certificate covers closed parameter intervals and includes exact attainment at \(p_*\).
 
 ## Details
 
@@ -123,18 +127,26 @@ Put \(X=(\rho T-p)/q\). If \(\rho\mathbb E T>2p\), then \(\mathbb E X_+ \ge \mat
 \]
 The even moments are positive as well, so (3) and (8) give capacity.
 
-Here is an explicit range of the sufficient condition. At \(s=1\) the integrand numerator in (1) is \(-2(pt)^2/(1-(pt)^2)\), so \(g(1)\le0\). Because \(\mathbb E T^{s-1}\le1\), the normalizer satisfies
+To prove \(\rho\mathbb E T>2p\) throughout \(0<p\le1/4\), write \(m_1=\mathbb E T\) and \(A_1=e^{g(1)-h}\). The moment representation and the normalizer give
 \[
-1\le \frac{Q^*(1)}{1-\rho}
-   =\frac{e^{g(1)-h}\rho}{1-\rho},
-\qquad
-\rho\ge\frac1{1+e^{-h}} .
+1=A_1\rho\,\mathbb E\frac1{1-\rho T}
+  \le A_1\rho\left(1+\frac{\rho m_1}{1-\rho}\right),
+\tag{9}
 \]
-For \(p\le1/2\), the integral for \(g(2)-g(1)\) has numerator \(p(1+pt)^{-2}+q(1-pt)^{-2}-1\) over the positive denominator \(-\ln(1-t)\). It is nonnegative by convexity and monotonic decrease of \(z^{-2}\), since \(p(1+pt)+q(1-pt)\le1\). Therefore \(\mathbb E T=e^{g(2)-g(1)-h}\ge e^{-h}\). On \(0<p\le3/16\), \(h\le h(3/16)\) and \(e^{h(3/16)}<5/3\), the latter equivalent to \(48^{16}<5^{16}3^3 13^{13}\). Consequently
+using the chord bound for \(t\mapsto(1-\rho t)^{-1}\) on \([0,1]\). At \(s=1\), the numerator in (1) is \(-2(pt)^2/(1-(pt)^2)\), giving \(g(1)\le-2p^2\ln 2\). In the integral for \(g(2)-g(1)\), the numerator over the positive denominator \(-\ln(1-t)\) is \(p(1+pt)^{-2}+q(1-pt)^{-2}-1\). Its power series in \(pt\) has nonnegative coefficients for \(p\le1/2\). Integrating the first two powers gives
 \[
-\rho\mathbb E T\ge\frac1{1+e^{h}}>\frac38\ge 2p.
+ g(2)-g(1)\ge f(p):=2p(1-2p)\ln2+3p^2\ln(4/3).
 \]
-This proves (4) with every input mass strictly positive.
+The logarithms follow by substituting \(u=1-t\) and using
+\(\int_0^1 (u^{a-1}-u^{b-1})/(-\ln u)\,du=\ln(b/a)\). The identity holds by integrating \(u^{x-1}\) from \(a\) to \(b\).
+
+Define \(V(p)=2p e^{h-f(p)}\) and \(W(p)=2p e^{-2p^2\ln2-f(p)}\). They bound \(2p/m_1\) and \(A_1(2p/m_1)\) above, respectively. Both increase on \(0<p\le1/4\). For \(V\) the logarithmic derivative is \(1/p+h'-f'\), with \(h'>0\) and \(f'\le 2\ln 2+(3/2)\ln(4/3)<4\). For \(W\) it is \(1/p-2(1-2p)\ln 2-6p\ln(4/3)>0\), since the subtracted terms sum to less than \(4\). The endpoint comparisons are
+\[
+ V(1/4)=\frac{2^{3/8}}{3^{9/16}}<\frac7{10},
+ \qquad
+ W(1/4)=\frac{3^{3/16}}{2^{7/4}}<\frac38,
+\]
+equivalent to \(2^6 10^{16}<3^9 7^{16}\) and \(2^{20}<3^{13}\). If \(\rho m_1\le2p\), then \(\rho\le 2p/m_1\le V(p)<7/10\) and \(A_1\rho\le W(p)\). The right side of (9) is strictly less than \((3/8)(1+(1/2)/(3/10))=1\), a contradiction. This proves (4) with every input mass strictly positive.
 
 For the tail, Lemma 7 of [2] and Claim 1 give \(\mathbb E T^k=\Theta_p(k^{-1/2})\). Since \(\rho>2p\) on the solved interval, \(\lambda=(\rho-p)/q>p/q\). Write \(a=p/\rho<1/2\) and \(t_0=(1+a)/2<1\). Then \(X_+/\lambda=(T-a)_+/(1-a)\le T\). For \(T\ge t_0\),
 \[
@@ -152,15 +164,106 @@ The normalized negative part contributes at most \((p/(\rho-p))^k\), which decay
 
 If \(\rho<2p\), choose \(\delta>0\) so small that \(p-\rho\delta>\max\{0,\rho-p\}\). On \(T\le\delta\), which has a strictly positive probability, \(X_-\ge(p-\rho\delta)/q\), whereas \(X_+\le\max\{0,\rho-p\}/q\) everywhere. Thus the negative part dominates \(\mathbb E X^k\) for every sufficiently large odd \(k\). This proves the asserted inverse signs and the strict capacity gap by Claim 1.
 
+### 4. A finite inverse test and the unique tail threshold
+
+If \(\rho\ge2p\), set \(\lambda=(\rho-p)/q>0\) and \(a=p/\rho\le1/2\). I give an explicit cutoff for all remaining odd moments, including when \(\rho=2p\) and the positive and negative endpoints of \(X=(\rho T-p)/q\) have the same magnitude. Let \(A(x)\) be as in (6) and put
+\[
+ L_0=\int_0^1\frac{(A(x)-1/2)_+}{1-x}\,dx,\quad
+ J=\exp\!\left(\int_0^1\frac{A(x)}x\,dx\right),\quad
+ c_0=\frac{e^{-L_0-1/2}}2,\quad \gamma=4\ln(4/3).
+\]
+These integrals converge. At \(x\uparrow1\), the expansion \(L(1-y)=1/y-1/2+O(y)\) and the two substitutions in (6) give \(A(x)=1/2+O_p(1-x)\). At \(x\downarrow0\), the last term of \(A\) is absent. For \(u=-\ln x\) and \(v=-\ln d(x)\), we have \(0\le v-u\le-\ln q\), so \(A(x)=(v-u)/(u v)=O_p(1/(\ln x)^2)\). In the finite-cutoff Poisson construction, the inverse first moment is \(\exp(\int_{x\le1-\epsilon}(x^{-1}-1)d\nu)\). Taking the weak limit gives \(\mathbb E[T^{-1}]\le J\) by lower semicontinuity, since \((x^{-1}-1)d\nu=A(x)\,dx/x\).
+
+Equation (7) also gives \(\mathbb E T^m\ge \exp(-L_0-\tfrac12 H_m)\), with \(H_m=\sum_{j=1}^m1/j\le1+\ln m\). The positive-part comparison from §2 now gives
+\[
+\mathbb E[(X_+/\lambda)^k]\ge\mathbb E T^{4k}-(3/4)^{4k}
+ \ge \frac{c_0}{\sqrt{k}}-e^{-\gamma k}.
+\]
+In fact for \(T\ge3/4\) the comparison in §2 gives \(X_+/\lambda\ge T^{2/(1-a)}\ge T^4\). For the negative part use \((a-T)_+/(1-a)\le(1-2T)_+\le e^{-2T}\), so
+\[
+\mathbb E[(X_-/\lambda)^k]\le \mathbb E e^{-2kT}
+ \le J/(2ek).
+\]
+The last inequality uses \(t e^{-2kt}\le1/(2ek)\) for \(t\ge0\). Since \(e^{-\gamma k}\le1/(e\gamma k)\), the normalized odd moments are strictly positive for every
+\[
+ k>\left(\frac{1/(e\gamma)+J/(2e)}{c_0}\right)^2.
+\tag{10}
+\]
+The even moments, including zero, are positive from (7) and the existence of \(T\) with positive probability arbitrarily close to one. Thus (10) gives a finite inverse test for every \(\rho\ge2p\). The positive moments are \(O_p(k^{-1/2})\) after normalizing by \(\lambda^k\), by the upper comparison with \(\mathbb E T^k\) in §2. The displayed lower bound and the \(O(1/k)\) negative-part estimate yield the matching order for odd moments, so (5) holds also at the threshold if the bound is attainable there.
+
+To prove uniqueness of the threshold, for \(0<p<1/2\) put
+\[
+\Psi(p)=\sum_{s\ge1} e^{g_p(s)-h(p)s}(2p)^s.
+\]
+It is continuous by local uniform convergence, since the moment representation gives \(e^{g_p(s)-h(p)s}\le e^{g_p(1)-h(p)}\le1\). The series tends to zero as \(p\downarrow0\), and tends to infinity as \(p\uparrow1/2\). For the latter claim, each fixed coefficient is continuous up to \(p=1/2\) by dominated convergence in (1). At that point \(2p=1\) and the coefficients are \(\Theta(s^{-1/2})\) by Lemma 7 of [2].
+
+Every term of \(\Psi\) increases strictly. To see this, differentiate (1) at fixed \(s\), using dominated convergence on any compact \(p\)-interval inside \((0,1)\). The derivative integrand has a numerator vanishing to first order in \(t\) at zero and an integrable bound at one. With \(u=1-t\),
+\[
+\frac{g_p'(s)}s
+=\int_0^1
+  \frac{(1+pt)^{-s-1}-u^{s-1}(1-pt)^{-s-1}}{-\ln u}\,dt
+\ge g_p'(1)
+\]
+for \(p\le1/2\). Indeed \(u/(1-pt)\le1/(1+pt)\), so the numerator is bounded below by \((1+pt)^{-s+1}[(1+pt)^{-2}-(1-pt)^{-2}]\), which is at least the bracket because the bracket is nonpositive. The identity for \(g_p(1)\) gives
+\[
+  -g_p'(1)=4p\int_0^1
+       \frac{t}{(1-p^2t^2)^2(-\ln(1-t))}\,dt
+  \le 2\left(\ln 2+\frac79\ln(32/27)\right)<2.
+\]
+The integrand factor \((1-p^2t^2)^{-2}\) is at most \(1+[(1-p^2)^{-2}-1]t^2\) by the chord bound as a function of \(t^2\), and the integrals for \(t\) and \(t^3\) give the stated logarithms. The final strict inequality follows from \(\ln 2<7/10\) and \(\ln(32/27)<5/27\). Finally \(1/p-h'(p)\ge2\), since its derivative is \((2p-1)/(p^2 q)\le0\) and its value at \(1/2\) is \(2\). The logarithmic derivative of the \(s\)-th term, divided by \(s\), is therefore strictly positive. This proves the monotonicity of \(\Psi\).
+
+By (2), \(\rho(p)\ge2p\) if and only if \(\Psi(p)\le1\) in this range. Hence there is a unique \(p_*\) with \(\Psi(p_*)=1\), and §2 puts \(p_*>1/4\). For \(p\ge1/2\), \(\rho<2p\) directly. This finishes the proof of Claim 4.
+
+### 5. Positivity throughout the attainable range
+
+Consider \(1/4\le p\le1/2\) with \(a=p/\rho\le1/2\), and retain the notation of §4. The numerical certificate proves uniformly on the full interval \(1/4\le p\le1/2\) that
+\[
+    J<3,\qquad L_0<7/25,\qquad
+    \mathbb E[(T-1/2)^3]>9/500.
+\tag{11}
+\]
+For \(k=1\), \(g(2)-g(1)>0\) by the positive quadratic term in its expansion in §2, and \(h\le\ln2\), giving \(\mathbb E T>1/2\). For \(k=3\), \((t-a)^3\ge(t-1/2)^3\) pointwise, so (11) gives positivity. For odd \(k\ge5\), on \(0<t<1/2\) use
+\[
+\frac{t(1-2t)^k}{1-t}
+ \le t(1-2t)^{k-1}
+ \le \frac1{2k}(1-1/k)^{k-1}
+ \le \frac{e^{-4/5}}{2k}.
+\]
+The maximum in the middle inequality is at \(t=1/(2k)\). It follows that \(\mathbb E[(X_-/\lambda)^k] \le (J-1)e^{-4/5}/(2k)<e^{-4/5}/k\). The positive part is bounded below in §4 by \(c_0/\sqrt{k}-e^{-\gamma k}\), where \(c_0>e^{-39/50}/2\) by (11). The certificate checks \(\sqrt5\, e^{-39/50}/2>e^{-4/5}+5(3/4)^{20}\). Since \(ke^{-\gamma k}\) decreases for \(k\ge5\), this proves positivity for every remaining odd \(k\). With Claims 2 and 3, this determines the exact parameter range.
+
+For the first two estimates in (11), the code partitions \(p\in[1/4,1/2]\) into intervals of width \(1/64\) and bounds the integrands by monotone Riemann sums within each interval. Below \(x=1/(1+p)\), put \(u=-\ln x\), \(v=-\ln d(x)\). The function \(A=1/u-1/v\) is increasing in \(p\) because \(d(x)\) decreases in \(p\). It increases in \(x\) since \(v=\int_x^1dt/[t(1-pt)]\ge u/(1-px)\), so
+\[
+\frac{d}{dx}(1/u-1/v)=\frac1{xu^2}-\frac1{x(1-px)v^2}\ge0.
+\]
+The program extends this lower branch up to \(1/(1+p_{\mathrm{lower}})\) for each parameter interval and takes upper endpoints in \(p\) and each \(x\)-cell. On the first cell, \(A\le\ell/[u(u+\ell)]\), where \(\ell=-\ln(1-p_{\mathrm{upper}})\), since \(0\le v-u\le \ell\). This integrates exactly with \(dx/x\). The first cell has \(A<1/2\) and contributes zero to \(L_0\). On the other cells \(dx/x\) and \(dx/(1-x)\) are integrated against constant upper bounds.
+
+Above \(x=1/(1+p)\), change variables to \(z=(1-x)/(px)\in(0,1)\). Put \(G(y)=1/y-1/(-\ln(1-y))\), extended by \(G(0)=1/2\) and \(G(1)=1\). It is increasing and convex, from the integral representation
+\[
+G(y)=\int_0^1\int_0^1 v(1-t y)^{v-1}\,dt\,dv
+\]
+for \(0<y<1\). In these variables \(A=G(pz/(q+pz))+G(z)-G(pz/(1+pz))\ge1/2\). The integration weights for \(\ln J\) and \(L_0\) are \(p\,dz/(1+pz)\) and \(dz/[z(1+pz)]\), respectively. The code bounds \(A\) by monotonicity of the separate terms in \(p,z\) and integrates upper bounds for these weights. On the first cell, \(0\le A-1/2\le z\), using the chord \(G(y)\le(1+y)/2\) and \(pz/(q+pz)\le z\), so the \(1/z\) factor is integrable. Each branch uses 256 cells. These estimates bound the integrals for every \(p\) in each closed parameter interval.
+
+For the cubic estimate and the threshold bracket the code evaluates a power series for \(g(s)\). The coefficient of \(p\) in (1) is \(s\ln s\). For \(k\ge2\) the coefficient of \(p^k\) is
+\[
+ \binom{s+k-1}{k}\left[(-1)^{k+1}J_{k,1}-J_{k,s}\right],
+\quad
+ J_{k,s}=\int_0^1\frac{(1-u)^{k-1}u^{s-1}}{-\ln u}\,du.
+\]
+This follows from the binomial expansion in \(pt\) under (1). Order one is integrated as a combined difference, and all higher orders are individually integrable and dominated by the corresponding convergent series with \(J_{k,s}\le\ln2\). The recurrence \(J_{k+1,s}=J_{k,s}-J_{k,s+1}\) starts at \(J_{2,s}=\ln(s+1)-\ln s\). The absolute tail is bounded by twice the first omitted binomial term divided by one minus an upper bound on the ratios of successive binomial terms, using \(p\le p_{\mathrm{upper}}\). The cubic comparison uses degrees through 64 for \(1\le s\le4\) and all 256 parameter intervals of width \(1/1024\). The threshold check sums \(s\le80\), using degrees through 320, and bounds the remaining summands by \(\sum_{s>80}(2p)^s\) since \(e^{g_p(s)-h(p)s}\le1\). It proves \(\Psi(421/1000)<1<\Psi(211/500)\). All real evaluations in these bounds use 512-bit Arb balls.
+
 ## Verification
 
-The result is analytical. I checked the three Jacobians separately, the convergence of the separated integrals after taking differences, the closed-interval direction in the weak-limit argument, and nonnegative normalization at exact equality. For the explicit interval the only finite arithmetic comparison is the integer inequality written above. The formula applies to the run channel and mean cost of the frozen Lean model. Its global convexity proposition remains open, and this attempt has no Lean certificate.
+Claims 1–4 are analytical. Claim 5 uses a reproducible interval-arithmetic certificate. I checked the three Jacobians separately, the convergence of the separated integrals after taking differences, the closed-interval direction in the weak-limit argument, and nonnegative normalization at exact equality. For the explicit interval I checked both displayed integer inequalities in exact arithmetic. I also checked the equal-endpoint case in (10), where the inverse first moment gives the needed polynomial separation. The formula applies to the run channel and mean cost of the frozen Lean model. Its global convexity proposition remains open, and this attempt has no Lean certificate. Reproduce all bounds of Claim 5 from the repository root with Python and python-flint 0.9.0.
+
+```sh
+python3 attempts/binary-duplication-channel/code/dup_dual_exactness.py
+```
 
 I checked Mitzenmacher [1, §§II, IV–VI], the published Cheraghchi–Ribeiro paper [2, §III and conclusion] via its public author-posted copy, and the equivalent author preprint equations used here. [2] supplies the dual family and identifies actual channel-output attainability as the missing step. I also checked Iyengar–Siegel–Wolf [3, Corollary 24], the survey [4], and the exact-capacity results on other sticky models in [5, 6]. Searches for “geometric sticky channel exact capacity Cheraghchi Ribeiro binomial inverse,” “geometric sticky channel Hausdorff geometric mixture,” and “geometric sticky Cheraghchi mixture exact capacity small duplication” found no earlier attainability proof for the geometric repeat law in (4). Related known exact capacities concern other repetition laws or additive noise on whole runs. The [earlier small-duplication attempt](2026-12-02-codex-scheduled.md) proves an exponentially small gap to the same upper bound, and the [optimizer attempt](2026-12-02-codex-sync-duplication.md) proves a universal exponential upper envelope with exponent \(U\) at equality. Equation (5) determines the actual exponential rate and prefactor order in the solved interval.
 
 ## Dead ends
 
-Diagonal dominance of the inverse only controls finitely many run lengths. It also leaves open whether a very late inverse sign first obstructs equality. The moment representation resolves the signs in the two regimes of Claims 2 and 3. In the intermediate regime \(\rho\ge2p\) and \(\rho\mathbb E T\le2p\), the positive endpoint by itself does not control every odd moment, and the Jensen bound does not certify their signs. Outside the exact regime, differentiating the dual value does not settle the convexity of the capacity. The capacity can depart strictly from the dual value, as Claim 3 shows.
+Diagonal dominance of the inverse only controls finitely many run lengths. It also leaves open whether a very late inverse sign first obstructs equality. The moment representation gives all signs up to \(p=1/4\) and the asymptotic sign on either side of \(p_*\). The certificate completes the signs for \(1/4<p\le p_*\). Outside the exact regime, differentiating the dual value does not settle the convexity of the capacity. The capacity can depart strictly from the dual value, as Claim 3 shows.
 
 ## References
 
