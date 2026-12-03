@@ -87,26 +87,28 @@ The strong-square upper bound in Theorem 3(a) now uses the checked Ramsey argume
 | Lemma 1, strong-power regularization of graph entropy | — | NONE |
 | Proposition 1, theta, minrank, and strict gap implication | — | NONE |
 | Proposition 2, integral and fractional strong-power blowup identities | strongPower_blowup_chromatic_eq, strongPower_blowup_fractional_eq | MATCH |
-| Proposition 2, OR-product reductions | orProd_rate_le_of_union_subadd, the equivalent log-rate inequality | WEAKER (capacity conclusion pending) |
+| Proposition 2, OR-product reductions | orProd_chromatic_le_of_union_subadd, orProd_capacity_ge_of_union_subadd with TransitiveRateIdentity | MATCH |
 | Theorem 1(a), (b), (c), universal independence and Euler count | theorem1a, theorem1b, theorem1c | MATCH |
-| Lemma 2, bipartite forest realization | — | NONE |
+| Lemma 2, bipartite forest realization | lemma2_bipartite_forest | MATCH |
 | Theorem 2(a), (b), (c), Euler–forest bounds | — | NONE |
 | Corollary 1, one-sided $R_0$ bound and tight-graph consequences | — | NONE |
 | Corollary 1, one-sided $\bar H$ bound | corollary1_singleLetter, using KornerCoding | MATCH |
-| Corollary 1, one-sided capacity product bound | — | NONE |
+| Corollary 1, one-sided capacity product bound | corollary1_or_capacity | MATCH |
 | Corollary 2, entropy-tight or perfect graph on either side, arbitrary $P$ | corollary2, using KornerCoding, KoulgiLowerBound, CKLMSSplitting | MATCH |
 | Corollary 3, strong-square bounds and consequences | — | NONE |
 | Theorem 3(a), three independence-number bounds | theorem3a_alpha, theorem3a_alpha_sq, theorem3a_alpha_cube_ge | MATCH |
 | Theorem 3(b), analytic theta and rate identity for the cubic graph | — | NONE |
-| Theorem 3(b), smallest-root bracket and decimal theta enclosure | code/certify_caterpillar.py | NUMERIC |
+| Theorem 3(b), Gaussian-period identities, root brackets, and decimal theta enclosure | code/certify_caterpillar.py | NUMERIC |
 | Theorem 3(c), analytic caterpillar construction and exact rate identities | — | NONE |
 | Theorem 3(c), numerical strict separation, upper rate 3.681579, and Table I bounds | code/certify_caterpillar.py, conditional on the stated analytic inputs | NUMERIC |
 | Lemma 3, strong-product fractional clique-slice inequality | indepNumber_strongProd_le_fractional | MATCH |
 | Lemma 3, iterated powers | Rosenfeld (1967), Hales (1973), as credited in the manuscript | CITED |
 | Theorem 4, all positive powers and Shannon capacity | theorem4_indepNumber, theorem4_shannonCapacity | MATCH |
-| Theorem 4, asymptotic chromatic number | — | NONE |
-| Theorem 5, finite-block ratios and asymptotic and Paley examples | — | NONE |
-| Theorem 6(a), (b), (c), coordinate-factorized ceiling and square bound | — | NONE |
+| Theorem 4, asymptotic chromatic number | theorem4_asymptoticChromatic with TransitiveRateIdentity | MATCH |
+| Theorem 5, general finite-block ratio and asymptotic Paley lower bound | — | NONE |
+| Theorem 5, Paley independence numbers through 101 and the exact lower bound for P101 | code/certify_paley.py | NUMERIC |
+| Theorem 6(a), (c), coordinate-factorized ceiling, Schrijver equality, and square bound | — | NONE |
+| Theorem 6(b), bound for every pair of finite block-size distributions | theorem6b, pentagon_block_bound | MATCH |
 | Non-attainment and blowup-projection remarks | — | NONE |
 
 All Lean names in the table are in InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.
@@ -158,7 +160,7 @@ Published source checks:
 
 The rational caterpillar certificate is reproduced with
 python3 paper/witsenhausen-forest-subadditivity/code/certify_caterpillar.py.
-It uses fractions throughout, brackets the negative root between
+Cyclic integer convolution modulo 13 checks the three symmetric polynomial identities at a primitive root. Exact fractions bracket the negative root between
 −2.651093409 and −2.651093408, and uses 32 terms of the nonnegative
 atanh expansion for natural log after reducing inputs to [1,2].
 The omitted series is bounded above by a geometric tail, and division
@@ -169,25 +171,70 @@ rates. It assumes the algebraic formula for theta and the combinatorial
 rate identities used in the manuscript. Three rounded table entries now
 display upper-bound signs.
 
-Verification. Both campaign packages pass the scoped Lake build, kernel replay of the
-changed modules, and \`#print axioms\` on the added headline theorems (standard axioms only).
+An additional exact finite certificate, code/certify_paley.py, verifies all
+twelve independence numbers in Table II by a bitset search over increasing
+tuples. Translation reduces the search to independent sets containing zero.
+The pruning rule removes a branch only if it has too few remaining vertices.
+Exact fractions and squaring positive rational endpoints certify the displayed
+rounding. For P101 the lower bound is exactly 101/25.
+
+The earlier prose implied strict failure for every self-complementary
+vertex-transitive graph and could be read as claiming that the P101 ratio
+attains the lower bound. The proof only establishes a lower bound, strict
+when the independence number is strictly below the square root of the order.
+P9 is the rook graph and gives equality in both ratios. The manuscript retains
+the original inequality and labels the finite P101 value as a lower bound.
+The published Hanson–Petridis article's abstract confirms the cited
+prime-field clique-number bound, with the prime restriction also in the
+open author version. [Published article](https://doi.org/10.1112/plms.12322)
+[Author version](https://arxiv.org/abs/1905.09134)
+
+Verification. The campaign packages pass the scoped Lake build, kernel replay of the
+changed modules, and `#print axioms` on the added headline theorems (standard axioms only).
 The manuscript compiles with no errors, unresolved references or citations, or overfull
 boxes. The statement lock and site build pass.
 
-Remaining proof order:
+For Lemma 2, the Lean witness is a finite set of pairs of labeled vertices, one
+from each side. The graph only has the listed cross-edges, and the set has
+exactly \(K\) elements. Both degrees count the relevant fibers. The induction
+permits zero degrees, decrements one positive entry on each side, and uses
+a degree-one endpoint to ensure the added edge joins previously unreachable
+vertices. It covers the manuscript's positive sequences without adding a
+condition. In Transitive, the cited identity is the exponential form of
+equation (12) in the 2001 Koulgi et al. paper. The capacity inequality in
+Corollary 1 instead uses a coordinatewise independent alphabet in one factor
+and a maximum independent set in a strong power of the other factor.
+In Theorem 6(b), the block sizes are \(i+1\) and \(j+1\), with finite initial
+segments and explicit normalization and Euler inequalities. Zero padding
+represents every finitely supported distribution in the statement.
 
-1. Establish the finite weighted independent-set cover LP and its homomorphism invariance.
-   Then prove the vertex-transitive quotient formula, and import or prove the
-   Lovász cover estimate. This supplies the unweighted rate and OR-product reductions.
-2. Prove the bipartite degree-sequence realization by leaf induction. Use it to schedule
-   rational block frequencies, then pass to real frequencies. The entropy bound additionally
-   needs the vertex-packing representation and typical-set covering or an equivalent
-   chromatic-entropy argument. This is the longest dependency chain.
-3. Prove the clique-slice inequality, the staggered pentagon all-powers construction, and
-   the two-graph ceiling. Use them with the vertex-transitive rate identity for the
-   finite-block violation. Check the Paley constants separately.
-4. Certify the cubic-period polynomial and isolate its smallest root. Use the published
-   spectral theta identity for the cubic graph. Verify the table with outward rounding.
-   The general Schrijver equality needs the pentagon PSD certificate and its tensor powers.
+Remaining proof order and estimated implementation size:
+
+1. Finish the fractional chromatic theory through the vertex-transitive
+   finite quotient, the Lovász cover estimate, and the infimum/asymptotic
+   formula (400–700 lines). Use orthogonal-representation tensoring and
+   the rank of a Kronecker product for Proposition 1 (300–500 lines).
+2. For Lemma 1, encode minimum chromatic entropy and identify its strong-power
+   normalized limit using the published coding theorem. Then add
+   unconditional finite product subadditivity and the subadditive limit
+   for the regularized graph entropy (500–900 lines).
+3. Use Lemma 2 and rational approximation at the Euler boundary to realize
+   the schedules in Theorem 2. The probabilistic averaging/typical-set
+   argument is the hardest step. Estimate 900–1,600 lines with previously
+   formalized block equivalences. Corollary 3 reduces to its square
+   specialization and the published vertex-transitive identities.
+4. For Theorem 3, derive the cubic Gaussian-period polynomial by exact
+   cyclotomic algebra and apply the published spectral theta identity.
+   Verify the caterpillar graph bound through the established schedule
+   theorem (400–750 lines after Step 3).
+5. For Theorem 5, iterate clique slicing, derive the exact self-complementary
+   even-power quantities, and implement the Cayley coset coloring.
+   Use Hanson–Petridis's published prime-field bound at the last step
+   (450–750 lines after Step 1).
+6. For Theorem 6(a), prove the private-edge construction respects the
+   coordinate-factorized class. Use the existing Euler count and the
+   per-block bound to conclude. For part (c), build the pentagon
+   Schrijver PSD certificate and tensor it, then combine the triple-power
+   independence input with the fractional slice lemma (650–1,000 lines).
 
 Policy update (2026-12-02): human sign-off is no longer part of the process (AI (Agentic) Transactions on Information Theory).
