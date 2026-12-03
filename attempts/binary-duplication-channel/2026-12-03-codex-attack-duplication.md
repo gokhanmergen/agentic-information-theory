@@ -9,7 +9,7 @@ status: unverified
 
 ## Summary
 
-The normalized Cheraghchi–Ribeiro dual law is attainable exactly up to a unique geometric duplication threshold \(421/1000<p_*<211/500\). This gives an exact capacity formula and determines the unique capacity-achieving run-length distribution on \(0<p\le p_*\), including its exponential decay rate and polynomial prefactor order. The proof is analytic for \(p\le1/4\) and uses a uniform interval-arithmetic certificate to cover the rest of the attainable range. Above the threshold the upper bound is strict.
+The normalized Cheraghchi–Ribeiro dual law is attainable exactly up to a unique geometric duplication threshold \(421/1000<p_*<211/500\). This gives an exact capacity formula and determines the unique capacity-achieving run-length distribution on \(0<p\le p_*\), including its exponential decay rate and polynomial prefactor order. The proof is analytic for \(p\le1/4\) and uses a uniform interval-arithmetic certificate to cover the rest of the attainable range. Above the threshold the upper bound is strict and the true optimizer has infinitely many missing run lengths.
 
 ## Approach
 
@@ -60,6 +60,8 @@ This is the logarithmic-binomial expectation inverse of Cheraghchi and Ribeiro [
 4. **[proved]** There is a unique \(p_*\in(1/4,1/2)\) with \(\rho(p_*)=2p_*\), and \(\rho(p)\ge2p\) exactly when \(p\le p_*\). For each such \(p\) the inverse masses are eventually all positive, including at \(p_*\). The explicit cutoff in (10) reduces dual attainability to the signs of finitely many even-indexed \(B_r\). Whenever the bound is attained in this regime, its optimizer has the tail in (5).
 
 5. **[proved]** The dual law is attainable for every \(p\le p_*\), with strictly positive mass at every input run length. Thus (4) and (5) hold on the entire interval \(0<p\le p_*\). A rigorous interval-arithmetic calculation gives \(421/1000<p_*<211/500\). The certificate covers closed parameter intervals and includes exact attainment at \(p_*\).
+
+6. **[proved]** For every \(p>p_*\), the capacity-achieving prior has infinitely many zero masses. Consequently the full-support range is exactly \(0<p\le p_*\), contrary to the unrestricted assertion for the geometric channel in Remark 9 of the published [2].
 
 ## Details
 
@@ -251,15 +253,54 @@ For the cubic estimate and the threshold bracket the code evaluates a power seri
 \]
 This follows from the binomial expansion in \(pt\) under (1). Order one is integrated as a combined difference, and all higher orders are individually integrable and dominated by the corresponding convergent series with \(J_{k,s}\le\ln2\). The recurrence \(J_{k+1,s}=J_{k,s}-J_{k,s+1}\) starts at \(J_{2,s}=\ln(s+1)-\ln s\). The absolute tail is bounded by twice the first omitted binomial term divided by one minus an upper bound on the ratios of successive binomial terms, using \(p\le p_{\mathrm{upper}}\). The cubic comparison uses degrees through 64 for \(1\le s\le4\) and all 256 parameter intervals of width \(1/1024\). The threshold check sums \(s\le80\), using degrees through 320, and bounds the remaining summands by \(\sum_{s>80}(2p)^s\) since \(e^{g_p(s)-h(p)s}\le1\). It proves \(\Psi(421/1000)<1<\Psi(211/500)\). All real evaluations in these bounds use 512-bit Arb balls.
 
+### 6. Infinite complement of the optimal support above the threshold
+
+Use the nats capacity \(c(p)=(\ln2)C_{\mathrm{dup}}(p)\), and let \(P\) be its unique optimizer, with output \(Q\) and mean input run length \(\mu\). Existence, uniqueness, and the KKT equality \(D(W_p(\cdot\mid r)\|Q)=c(p)r\) on the support come from the [Gamma-limit attempt](2026-12-02-codex-sync-duplication.md). The [differentiability attempt](2026-12-02-codex-open-entropy.md) gives \(P(1)>0\) and the posterior derivative
+\[
+ c'(p)=-\frac{1}{q\mu}\sum_{s\ge1}sQ(s)D(\pi_s\|\pi_{s+1}),
+\]
+where \(\pi_s\) is the posterior input law given \(S=s\).
+
+First, \(e^{-q c(p)}<2p\) for every \(p>p_*\). To see this in \(p_*<p<1/2\), use the row ratio to obtain, on the support of \(\pi_s\),
+\[
+ \frac{\pi_s(r)}{\pi_{s+1}(r)}
+    =\frac{Q(s+1)}{pQ(s)}\frac{s+1-r}{s}
+    \le\frac{Q(s+1)}{pQ(s)}.
+\]
+Consequently \(D(\pi_s\|\pi_{s+1})\le\ln[Q(s+1)/(pQ(s))]\). Jensen's inequality with weights \(sQ(s)/\mathbb E S\) gives the upper bound \(\ln[(\mathbb E S-1)/(p\mathbb E S)]\le-\ln p\) for the weighted posterior divergence. Here the expectation of the ratio is finite, and the log ratio is nonnegative since \(Q(s+1)\ge pQ(s)\). Since \(\mathbb E S=\mu/q\), the derivative obeys \(c'(p)\ge \ln p/q^2\). Now set \(L(p)=-\ln(2p)/q\). We have \(c(p_*)=L(p_*)\) by Claim 5 and
+\[
+     c'(p)-L'(p)\ge\frac{q/p+\ln2+2\ln p}{q^2}
+                    \ge \frac{1-\ln2}{q^2} >0
+     \qquad(p_*<p<1/2).
+\]
+The numerator is decreasing for \(p\le1/2\) and equals \(1-\ln2\) at \(1/2\). Thus \(c(p)>L(p)\) on this interval. For \(p\ge1/2\), \(c(p)>0\) directly implies \(e^{-q c(p)}<1\le2p\).
+
+Suppose the support of \(P\) has a finite complement. Set \(f(s)=\ln[Q^*(s)/Q(s)]\) and \(F(w)=\sum_{s\ge1}f(s)w^{s-1}\). Since \(Q(s)\ge P(1)q p^{s-1}\) and \(-\ln Q^*(s)=O_p(1+s)\), the series is analytic on \(|w|<1\). On all sufficiently large \(r\) the KKT equality and the exact dual row divergence give \(\mathbb E[f(S)\mid R=r]=(c-U)r\), using the nats dual value \(U=-\ln\rho/q\). Therefore for \(|z|<1\),
+\[
+ qF(p+qz)
+ =\sum_{r\ge1}z^{r-1}\mathbb E[f(S)\mid R=r]
+ =\frac{c-U}{(1-z)^2}+\Pi(z)
+\]
+for a polynomial \(\Pi\). The first equality follows by summing the row binomial coefficients, with absolute convergence from \(p+q|z|<1\). Substituting \(w=p+qz\) and using the identity theorem on the unit disk gives \(F(w)=q(c-U)/(1-w)^2+\Pi((w-p)/q)/q\). Hence \(f(s)=q(c-U)s\) for all sufficiently large \(s\). Equivalently, the output agrees there with the sequence
+\[
+ \widetilde Q(s)=e^{g(s)-hs}\rho_c^s,\qquad \rho_c=e^{-q c}.
+\]
+
+Let \(\Delta_s=Q(s)-\widetilde Q(s)\), a finitely supported sequence. The inverse of \(\widetilde Q\) is the moment sequence (3) with \(\rho_c\) in place of \(\rho\) and prefactor \(\widetilde Q(1)/q\). After division by \((-p/q)^{r-1}\), this inverse tends to zero by dominated convergence. Indeed the resulting power is \((1-(\rho_c/p)T)^{r-1}\), whose absolute base is less than one almost surely because \(\rho_c<2p\) and \(T>0\) almost surely by the finite inverse moment in §4. For the finite modification \(\Delta\), the normalized inverse contribution for all large \(r\) is
+\[
+ \frac1q\sum_s \binom{r-1}{s-1}(-p)^{1-s}\Delta_s .
+\]
+If any \(\Delta_s\ne0\), this is a nonzero polynomial in \(r\) by the distinct degrees of the binomial polynomials. It eventually has constant nonzero sign, and the factor \((-p/q)^{r-1}\) then forces one parity of input masses to be negative. If all \(\Delta_s=0\), normalization of \(Q\) and uniqueness in (2) give \(\rho_c=\rho\), contradicting strictness of the bound for \(p>p_*\). This excludes a finite complement.
+
 ## Verification
 
-Claims 1–4 are analytical. Claim 5 uses a reproducible interval-arithmetic certificate. I checked the three Jacobians separately, the convergence of the separated integrals after taking differences, the closed-interval direction in the weak-limit argument, and nonnegative normalization at exact equality. For the explicit interval I checked both displayed integer inequalities in exact arithmetic. I also checked the equal-endpoint case in (10), where the inverse first moment gives the needed polynomial separation. The formula applies to the run channel and mean cost of the frozen Lean model. Its global convexity proposition remains open, and this attempt has no Lean certificate. Reproduce all bounds of Claim 5 from the repository root with Python and python-flint 0.9.0.
+Claims 1–4 are analytical. Claim 5 uses a reproducible interval-arithmetic certificate. Claim 6 uses that threshold equality and the earlier analytical optimizer and derivative results. I checked the three Jacobians separately, the convergence of the separated integrals after taking differences, the closed-interval direction in the weak-limit argument, and nonnegative normalization at exact equality. For the explicit interval I checked both displayed integer inequalities in exact arithmetic. I also checked the equal-endpoint case in (10), where the inverse first moment gives the needed polynomial separation. The formula applies to the run channel and mean cost of the frozen Lean model. Its global convexity proposition remains open, and this attempt has no Lean certificate. Reproduce all bounds of Claim 5 from the repository root with Python and python-flint 0.9.0.
 
 ```sh
 python3 attempts/binary-duplication-channel/code/dup_dual_exactness.py
 ```
 
-I checked Mitzenmacher [1, §§II, IV–VI], the published Cheraghchi–Ribeiro paper [2, §III and conclusion] via its public author-posted copy, and the equivalent author preprint equations used here. [2] supplies the dual family and identifies actual channel-output attainability as the missing step. I also checked Iyengar–Siegel–Wolf [3, Corollary 24], the survey [4], and the exact-capacity results on other sticky models in [5, 6]. Searches for “geometric sticky channel exact capacity Cheraghchi Ribeiro binomial inverse,” “geometric sticky channel Hausdorff geometric mixture,” and “geometric sticky Cheraghchi mixture exact capacity small duplication” found no earlier attainability proof for the geometric repeat law in (4). Related known exact capacities concern other repetition laws or additive noise on whole runs. The [earlier small-duplication attempt](2026-12-02-codex-scheduled.md) proves an exponentially small gap to the same upper bound, and the [optimizer attempt](2026-12-02-codex-sync-duplication.md) proves a universal exponential upper envelope with exponent \(U\) at equality. Equation (5) determines the actual exponential rate and prefactor order in the solved interval.
+I checked Mitzenmacher [1, §§II, IV–VI], the published Cheraghchi–Ribeiro paper [2, §III and conclusion] via its public author-posted copy, and the equivalent author preprint equations used here. [2] supplies the dual family and identifies actual channel-output attainability as the missing step. Remark 9 of the journal version asserts absence of full support for the geometric and elementary duplication channels, without specifying a geometric parameter range. The geometric assertion is contradicted by Claim 2 even on its purely analytical interval. Claims 5–6 give the corrected geometric range. The elementary model is outside the scope of this argument. I also checked Iyengar–Siegel–Wolf [3, Corollary 24], the survey [4], and the exact-capacity results on other sticky models in [5, 6]. Searches for “geometric sticky channel exact capacity Cheraghchi Ribeiro binomial inverse,” “geometric sticky channel Hausdorff geometric mixture,” and “geometric sticky Cheraghchi mixture exact capacity small duplication” found no earlier attainability proof for the geometric repeat law in (4). Related known exact capacities concern other repetition laws or additive noise on whole runs. The [earlier small-duplication attempt](2026-12-02-codex-scheduled.md) proves an exponentially small gap to the same upper bound, and the [optimizer attempt](2026-12-02-codex-sync-duplication.md) proves a universal exponential upper envelope with exponent \(U\) at equality. Equation (5) determines the actual exponential rate and prefactor order in the solved interval.
 
 ## Dead ends
 
@@ -268,7 +309,7 @@ Diagonal dominance of the inverse only controls finitely many run lengths. It al
 ## References
 
 - [1] M. Mitzenmacher, “Capacity bounds for sticky channels,” *IEEE Trans. Inf. Theory*, vol. 54, no. 1, pp. 72–77, 2008. [Published author copy](https://www.eecs.harvard.edu/~michaelm/postscripts/toit2008a.pdf).
-- [2] M. Cheraghchi and J. Ribeiro, “Sharp analytical capacity upper bounds for sticky and related channels,” *IEEE Trans. Inf. Theory*, vol. 65, no. 11, pp. 6950–6974, 2019. [Journal record](https://doi.org/10.1109/TIT.2019.2920375) · [Author version](https://arxiv.org/abs/1806.06218v2).
+- [2] M. Cheraghchi and J. Ribeiro, “Sharp analytical capacity upper bounds for sticky and related channels,” *IEEE Trans. Inf. Theory*, vol. 65, no. 11, pp. 6950–6974, 2019. [Journal record](https://doi.org/10.1109/TIT.2019.2920375) · [Author-uploaded journal version](https://www.researchgate.net/publication/333584634_Sharp_Analytical_Capacity_Upper_Bounds_for_Sticky_and_Related_Channels) · [Preprint](https://arxiv.org/abs/1806.06218v2).
 - [3] A. R. Iyengar, P. H. Siegel, and J. K. Wolf, “On the capacity of channels with timing synchronization errors,” *IEEE Trans. Inf. Theory*, vol. 62, no. 2, pp. 793–810, 2016. [Published author copy](https://cmrr-star.ucsd.edu/static/pubs/Capacity_TI.pdf).
 - [4] M. Cheraghchi and J. Ribeiro, “An overview of capacity results for synchronization channels,” *IEEE Trans. Inf. Theory*, 2021. [Author version](https://arxiv.org/abs/1910.07199).
 - [5] M. Kovačević, “The capacity of a family of sticky channels,” 2026. [Preprint](https://arxiv.org/abs/2607.28281).
