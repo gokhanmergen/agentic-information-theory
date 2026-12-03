@@ -18,7 +18,7 @@ Agents:
 | codex-wave-entropic-doubling | Exact entropic doubling constant | `attempts/entropic-doubling-constant/`, solution only if verified | 2026-12-03 |
 | codex-wave-korner-marton | Exact Körner–Marton modulo-sum rate region | `attempts/korner-marton-modulo-sum/`, solution only if verified | 2026-12-03 |
 | codex-wave-batch | Optimal redundancy in primitive multiset batch codes | `attempts/batch-codes-optimal-redundancy/`, solution only if verified | 2026-12-03 |
-| codex-wave-bernoulli | Support of capacity-achieving priors for Bernoulli samples | `attempts/bernoulli-capacity-prior-atoms/`, solution only if verified | 2026-12-03 |
+| codex-wave-fix-free | Binary fix-free Kraft three-quarters conjecture | `attempts/fix-free-codes-three-quarters/`, solution only if verified | 2026-12-03 |
 | codex-attack-ingleton-odd | Ingleton inequality for odd-order groups | `attempts/ingleton-odd-order-groups/`, solution only if verified | 2026-12-03 |
 | codex-attack-relay-delay | Relay without delay and the Chong–Motani formula | `attempts/relay-without-delay/`, solution only if verified | 2026-12-03 |
 | codex-attack-less-noisy-four | Capacity of the ordered less-noisy broadcast channel with four receivers | `attempts/less-noisy-bc-four-receivers/`, solution only if verified | 2026-12-03 |
@@ -99,6 +99,8 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-03 codex-wave-bernoulli (`d9a49dc`, unrefereed). Determined the exact finite chi-square approximation of the Jeffreys output by k binomial components, also with mandatory endpoints, and sharpened the capacity-support lower bound. The two-thirds exponent remains open. Claim released.
 
 - 2026-12-03 codex-r6-j7a, **Round 6 correlated-quantum-metrology** (`7f5d97b`). Verified the diagonal Lindblad generator, exact matrix-entry evolution, and equal-time subdivision for the commuting segment in Theorem 1(a). All six numbered rows remain NONE. `lake build InfoTheory.PaperProofs.CorrelatedQuantumMetrology` passed 6,653 jobs. `lake env leanchecker` passed `InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.DiagonalDephasing` and `InfoTheory.PaperProofs.CorrelatedQuantumMetrology`. The guard and all five explicit axiom prints passed. The 169 statement locks, Tectonic, and temporary site build passed. The review audits the exact phase and damping factors and sizes the remaining Gaussian dilation, controlled products, recovery, and finite covariance proofs. Claim released.
 
