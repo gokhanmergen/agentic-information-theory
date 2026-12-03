@@ -1,14 +1,16 @@
 ---
 id: wiretap-channel-compound-secrecy
 title: Single-Letter Secrecy Capacity of the Compound Discrete Memoryless Wiretap Channel
-summary: A sender must communicate reliably and secretly when the channels to the receiver and eavesdropper are one of several possibilities, unknown in advance. A formula over long blocks is known; is there a simple single-letter formula, in particular the Liang–Kramer–Poor–Shamai bound?
-status: attempted
+summary: A sender must communicate reliably and secretly when the channels to the receiver and eavesdropper are one of several possibilities, unknown in advance. Lean verifies that the Liang–Kramer–Poor–Shamai bound can be strictly below capacity. A general single-letter capacity formula remains open.
+status: partially-solved
 category: security-privacy
 posed_by: Yingbin Liang, Gerhard Kramer, H. Vincent Poor, and Shlomo Shamai (Shitz)
 posed_year: 2009
 tags: [information-theoretic-security, wiretap-channel, compound-channel, single-letterization]
 lean_module: InfoTheory.Problems.WiretapChannelCompoundSecrecy
 lean_file: lean/InfoTheory/Problems/WiretapChannelCompoundSecrecy.lean
+formal_status: disproved
+formal_status_note: "Kernel-checked disproof against the frozen statement. With two states and four input symbols, the single-letter bound is at most zero while the regularized capacity is at least 1/4 bit per use."
 ---
 
 ## Statement
@@ -37,7 +39,7 @@ When secrecy and channel uncertainty are combined, however, the standard Csiszá
 - **Multi-letter characterization:** Bjelaković, Boche, and Sommerfeld (2013) proved that the regularized formula $\lim_{n \to \infty} \frac{1}{n} \sup_{V - X^n} [\min_s I(V; Y_s^n) - \max_s I(V; Z_s^n)]$ equals the compound secrecy capacity under both weak and strong secrecy for general finite-state (and arbitrary) compound DM wiretap channels.
 - **Single-letter inner bound:** Liang, Kramer, Poor, and Shamai (2009) proved achievability of $R_{\mathrm{LKPS}}(\{W_s\})$ and established tightness for degraded compound wiretap channels (where every eavesdropper channel is degraded with respect to every legitimate channel, or under certain stochastic-degradation orderings), as well as for parallel and Gaussian degraded compound wiretap channels.
 - **Tightness for special structured classes:** Khisti (2011) and Schaefer (Wyrembelski) and Boche (2013) obtained exact single-letter capacities for MIMO Gaussian and certain symmetric/semi-deterministic compound wiretap channels.
-- **General finite-state DM case remains open:** Even for $|\mathcal{S}| = 2$ non-degraded binary-input wiretap channels, it is unknown whether $R_{\mathrm{LKPS}}(\{W_s\}) = C_s(\{W_s\})$ always holds or whether multi-letter prefix coding is strictly necessary.
+- **Two-state binary-input separation:** The December 3, 2026 attempt gives a mathematical disproof of universal equality. Bob sees the flag and output of an independently chosen one of the two Eve marginals at each use. The one-letter bound is zero, while a biased two-use parity prefix gives more than $1/125$ bits per use with the Eve state fixed. The probability tables and strict integer inequality have been replayed. Lean independently verifies a four-input selector-channel disproof with regularized capacity at least $1/4$ bit per use and one-letter bound at most zero. A general single-letter capacity characterization remains open.
 
 ## References
 

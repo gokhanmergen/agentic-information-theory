@@ -1,4 +1,4 @@
-import InfoTheory.PaperProofs.MutualInformationSharpContinuitySupport.QuantumExtremizer
+import InfoTheory.PaperProofs.MutualInformationSharpContinuitySupport.QuantumStability
 
 /-!
 # Lean proofs for "Sharp Continuity Phenomena for Classical and Quantum Mutual Information"
@@ -38,16 +38,20 @@ definitions (`ProbDist`, `tvDistance`, `binaryEntropy`, `log2`, `mutualInfo`,
 | Thm 4(3), minimum of `T` over exact extremizers on `ℂ^d ⊗ ℂ^d` is `√(1 - 1/d)` (attained by `(Φ_d, |00⟩)`) | `theorem4_qmi_exact` |
 | Thm 5(2), eqs. (quantum-block-states), (quantum-block-val): `T = ε` and the MI gap | `theorem5_block` |
 | Thm 5(2), eq. (quantum-block-asymp), `k = max(2, ⌊d^{1/3}⌋)`, `d ≥ 8`, remainder in `[-27ε/d, 0]` | `theorem5_block_asymp` |
+| Lemma 1(2) ingredient: quantum Pinsker `2T(ρ,τ)² ≤ D(ρ‖τ)` (nats); `2T(ρ, ρ_A⊗ρ_B)² ≤ (ln 2) I(A;B)_ρ`; against `(I/d)⊗diag μ` | `pinsker_basis`, `pinsker_qMI`, `pinsker_omega` |
+| Lemma 1(2) ingredients: Powers–Størmer `Re tr √ρ√σ ≥ 1 - T`; square polar decomposition; the `ρ`-side purification step | `powers_stormer`, `exists_polar`, `rho_side` |
+| Lemma 1(2), eq. (stab-quantum) (no `d ≤ d_B`, any `η`; `B̃ = ℂ^{d_B} ⊗ ℂ^{d²}`, index `b·d² + c`) | `lemma1_quantum` |
+| Thm 4(3), eq. (eps-qmi): `ε*_QMI(d) = √(1 - 1/d)` with `M_d^Q`, `ε*_QMI` the sup/inf over all finite dimensions (`qmiModulus`, `epsStarQMI`), saturated at the threshold | `theorem4_qmi_threshold` |
 
 The moduli `M_d(ε)`, `M_d^c(ε)` are `miModulus`, `cmiModulus` (suprema over all finite alphabets
 `α β γ : Type` with `min(|α|,|β|) = d`) and the thresholds are `epsStarMI`, `epsStarCMI`
-(infima of `{ε ∈ [0,1] : M = log₂ d}`), exactly as in the paper's Section II.
+(infima of `{ε ∈ [0,1] : M = log₂ d}`), exactly as in the paper's Section II. The quantum
+modulus `M_d^Q(ε)` is `qmiModulus` (supremum over all `d_A, d_B : ℕ` with `min(d_A, d_B) = d`)
+and `ε*_QMI` is `epsStarQMI` (infimum of `{ε ∈ [0,1] : M_d^Q(ε) = 2 log₂ d}`).
 
 Quantum objects are the Core ones (`DensityMatrix`, `vonNeumannEntropy`, `matEntropy`,
 `partialTraceA/B`, `traceDistance`); `qMutualInfo dA dB ρ = S(ρ_A) + S(ρ_B) - S(ρ_AB)`.
-Not formalized here: Lemma 1 Part 2 and hence the sup/inf threshold equality (eps-qmi) of
-Theorem 4 Part 3 (its exact-extremizer core, lower bound and attainment, is formalized), and
-Proposition 1 (certified separately); see `REVIEW.md` of the paper for the plan.
+Not formalized here: Proposition 1 and Table II (certified separately by exact computation).
 
 Where the Lean statement is more general than the paper it is noted in the docstring.
 -/
@@ -464,6 +468,17 @@ theorem theorem4_qmi_exact {d : ℕ} (hd : 2 ≤ d) :
   rintro t ⟨ρ, σ, hρ, hσ, rfl⟩
   exact theorem4_qmi_converse hd ρ σ hρ hσ
 
+/-- **Theorem 4(3), eq. (eps-qmi).** Over all finite-dimensional systems `ℂ^{d_A} ⊗ ℂ^{d_B}` with
+`min(d_A, d_B) = d ≥ 2` (`qmiModulus`, a supremum over all `d_A, d_B : ℕ`),
+`ε*_QMI(d) = inf {ε ∈ [0,1] : M_d^Q(ε) = 2 log₂ d} = √(1 - 1/d)`, and the modulus is saturated at
+the threshold itself (by `(|Φ_d⟩⟨Φ_d|, |00⟩⟨00|)`, see `theorem4_qmi_exact`). The lower bound
+goes through Lemma 1(2) (`lemma1_quantum`) and the exact-extremizer bound
+(`theorem4_qmi_converse`), with `η → 0`. -/
+theorem theorem4_qmi_threshold {d : ℕ} (hd : 2 ≤ d) :
+    epsStarQMI d = Real.sqrt (1 - 1 / d) ∧
+      qmiModulus d (Real.sqrt (1 - 1 / d)) = 2 * log2 d :=
+  ⟨epsStarQMI_eq hd, qmiModulus_eq_of_ge hd le_rfl⟩
+
 end InfoTheory.PaperProofs.MutualInformationSharpContinuity
 
 -- Fail the build if any headline result depends on a non-standard axiom.
@@ -505,7 +520,16 @@ run_cmd do
       ``InfoTheory.PaperProofs.MutualInformationSharpContinuity.theorem5_block,
       ``InfoTheory.PaperProofs.MutualInformationSharpContinuity.theorem5_block_asymp,
       ``InfoTheory.PaperProofs.MutualInformationSharpContinuity.theorem4_qmi_converse,
-      ``InfoTheory.PaperProofs.MutualInformationSharpContinuity.theorem4_qmi_exact] do
+      ``InfoTheory.PaperProofs.MutualInformationSharpContinuity.theorem4_qmi_exact,
+      ``InfoTheory.PaperProofs.MutualInformationSharpContinuity.pinsker_basis,
+      ``InfoTheory.PaperProofs.MutualInformationSharpContinuity.pinsker_qMI,
+      ``InfoTheory.PaperProofs.MutualInformationSharpContinuity.pinsker_omega,
+      ``InfoTheory.PaperProofs.MutualInformationSharpContinuity.powers_stormer,
+      ``InfoTheory.PaperProofs.MutualInformationSharpContinuity.exists_polar,
+      ``InfoTheory.PaperProofs.MutualInformationSharpContinuity.rho_side,
+      ``InfoTheory.PaperProofs.MutualInformationSharpContinuity.lemma1_quantum,
+      ``InfoTheory.PaperProofs.MutualInformationSharpContinuity.epsStarQMI_eq,
+      ``InfoTheory.PaperProofs.MutualInformationSharpContinuity.theorem4_qmi_threshold] do
     let axioms ← Lean.collectAxioms result
     let extra := axioms.filter fun ax => !#[``propext, ``Classical.choice, ``Quot.sound].contains ax
     unless extra.isEmpty do

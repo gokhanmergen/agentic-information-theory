@@ -1549,17 +1549,30 @@ needs neither $d\le|\cY|$ nor $\eta<1$). On the quantum side, with von Neumann e
 partial traces and trace distance defined through the eigenvalues of finite-dimensional
 density matrices, Theorem~\ref{thm:quantum-counterexamples} is formally verified
 (both parts, including the explicit remainder bound for \eqref{eq:quantum-block-asymp}),
-and so is the exact-extremizer core of Theorem~\ref{thm:saturation}, Part~3: every pair
-with $I(A;B)_\rho=2\log_2 d$ and $I(A;B)_\sigma=0$ satisfies $T(\rho,\sigma)\ge\sqrt{1-1/d}$,
-with equality for $(\ketbra{\Phi_d}{\Phi_d},\ketbra{00}{00})$. The formal proof of this lower
-bound uses subadditivity and the Araki--Lieb inequality with their equality cases, and then
-evaluates a single explicit test projection built from the eigenvectors of $\rho_{AB}$ and of
-$\sigma_A$, which takes the place of the recovery channel, the twirl and the interlacing
-argument of Steps~1--3.
+and so are Lemma~\ref{lem:stability}(2) and Theorem~\ref{thm:saturation}, Part~3, with
+$M_d^{\mathrm{Q}}$ and $\varepsilon^*_{\mathrm{QMI}}$ defined exactly as in
+Section~\ref{sec:prelim} (suprema over all finite dimensions); the formal version of
+Lemma~\ref{lem:stability}(2) needs neither $d\le\dim\cH_B$ nor $\eta<1$. Three steps of
+the formal proofs differ from the printed ones. First, quantum Pinsker's inequality is
+proved without matrix logarithms: for $\rho=\sum_i a_i\ketbra{u_i}{u_i}$ and
+$\tau=\sum_j b_j\ketbra{v_j}{v_j}$ with $\mathrm{supp}(\rho)\subseteq\mathrm{supp}(\tau)$,
+$(\ln 2)D(\rho\|\tau)=\sum_{i,j}|\braket{u_i}{v_j}|^2\,[a_i\ln(a_i/b_j)-a_i+b_j]$ with
+$a\ln(a/b)-a+b\ge 3(a-b)^2/(2(a+2b))$, while
+$2T(\rho,\tau)=\sum_{i,j}(a_i-b_j)\braket{u_i}{v_j}\bra{v_j}U\ket{u_i}$ for the Hermitian
+unitary $U$ with $U(\rho-\tau)=|\rho-\tau|$; the Cauchy--Schwarz inequality with weights
+$a_i+2b_j$, for which $\sum_{i,j}(a_i+2b_j)|\bra{v_j}U\ket{u_i}|^2=3$, gives
+$T(\rho,\tau)^2\le\frac{\ln 2}{2}D(\rho\|\tau)$. Second, in Lemma~\ref{lem:stability}(2)
+Uhlmann's theorem and the Fuchs--van de Graaf relation are replaced by the polar
+decomposition of the purifying matrix and the Powers--St{\o}rmer
+inequality~\cite{PowersStormer70} $\mathrm{Re}\Tr\sqrt{\rho}\sqrt{\sigma}\ge 1-T(\rho,\sigma)$,
+which give the same bound $(2\ln 2\,\eta)^{1/4}$. Third, the exact-extremizer bound in
+Part~3 uses subadditivity and the Araki--Lieb inequality with their equality cases, and
+then evaluates a single explicit test projection built from the eigenvectors of
+$\rho_{AB}$ and of $\sigma_A$, which takes the place of the recovery channel, the twirl
+and the interlacing argument of Steps~1--3.
 Proposition~\ref{prop:qcmi-drop} is proved by the exact computation described in its
-proof, not in Lean. Not formally verified are Lemma~\ref{lem:stability}(2) and hence the passage from exact
-extremizers to the threshold equality~\eqref{eq:eps-qmi}, the remarks so labelled, the figures, and the numerical observations in
-Section~\ref{sec:open}. Supplementary formalization and certification code will be
+proof, not in Lean. Not formally verified are the remarks so labelled, the figures, and
+the numerical observations in Section~\ref{sec:open}. Supplementary formalization and certification code will be
 archived upon publication.
 \end{remark}
 

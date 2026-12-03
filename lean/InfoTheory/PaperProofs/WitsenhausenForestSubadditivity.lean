@@ -1,3 +1,11 @@
+import InfoTheory.PaperProofs.WitsenhausenForestSubadditivitySupport.PaleyBounds
+import InfoTheory.PaperProofs.WitsenhausenForestSubadditivitySupport.Schrijver
+import InfoTheory.PaperProofs.WitsenhausenForestSubadditivitySupport.TransitiveRatio
+import InfoTheory.PaperProofs.WitsenhausenForestSubadditivitySupport.OneSided
+import InfoTheory.PaperProofs.WitsenhausenForestSubadditivitySupport.StrongSquare
+import InfoTheory.PaperProofs.WitsenhausenForestSubadditivitySupport.CaterpillarRate
+import InfoTheory.PaperProofs.WitsenhausenForestSubadditivitySupport.CubicSpectrum
+import InfoTheory.PaperProofs.WitsenhausenForestSubadditivitySupport.TransitiveFractional
 import InfoTheory.PaperProofs.WitsenhausenForestSubadditivitySupport.CoordinateCeiling
 import InfoTheory.PaperProofs.WitsenhausenForestSubadditivitySupport.Minrank
 import InfoTheory.PaperProofs.WitsenhausenForestSubadditivitySupport.Theta
@@ -29,18 +37,26 @@ against the repository's frozen definitions `strongPower`, `indepNumber`, `IsInd
 | Thm 1(c), eq. (euler-budget) | `theorem1c` |
 | Lemma 1, complementary graph entropy as a strong-power infimum and limit | `complementaryGraphEntropy_eq_kornerStrongRateInf` |
 | Proposition 1, universal theta and minrank bounds | `theta_compl_union_barriers`, `haemersMinrank_compl_union_le` |
+| Thm 6(c), exact Schrijver theta and three-factor ceiling | `pentagon_orPower_schrijverTheta`, `pentagon_orCube_strongSquare_bound` |
+| Thm 5, exact denominators, finite-block ratios, and asymptotic bound | `theorem5_fractional_ratio`, `theorem5_integral_ratio`, `theorem5_paley_asymptotic_ratios`, `theorem5_paley101` |
 | Thm 6(a), universal coordinate-factorized ceiling | `theorem6a_card`, `coordinateFactorized_cover_lower`, `coordinateFactorized_rpow_le` |
+| Vertex-transitive fractional quotient and rate identity | `fractionalChromatic_eq_card_div_indepNumber`, `transitiveRateIdentity_proved` |
+| Corollary 3 and Theorem 5, even powers of a self-complementary vertex-transitive graph | `self_complementary_transitive_powers`, `fractionalChromatic_even_self_complementary` |
 | Eq. (r0-frac), fractional-rate infimum and limit | `witsenhausenRate_eq_fractionalInf`, `fractionalBlockRate_tendsto_witsenhausenRate` |
 | Thm 2(a), arbitrary finite-support laws | `theorem2a_euler_rate` |
 | Thm 3(a), `α(F) = 2` | `theorem3a_alpha` |
 | Thm 3(a), `α(F^{⊠2}) = 5` (upper bound by Ramsey, no computer search) | `theorem3a_alpha_sq` |
 | Thm 3(a), `α(F^{⊠3}) ≥ 13` | `theorem3a_alpha_cube_ge` |
 | (replaces Thm 3(a)'s clique search) `α(G) ≤ 2 → α(G^{⊠2}) ≤ 5` | `ramsey_alpha_sq_le_five` |
+| Thm 3(b), least adjacency eigenvalue and exact theta formula | `cubic_least_adjacency_eigenvalue`, `cubic_theta_eq` |
+| Thm 3(c), strict caterpillar separation | `theorem3_caterpillar_separation`, `cubic_log_card_div_theta_le_rate` |
 | Thm 3, `H₀ = {x³ : x ≠ 0}` and `H₁ ∪ H₂ = 2H₀ ∪ 4H₀` | `theorem3_cubicResidues`, `theorem3_diffs` |
 | Cor 1, eq. (one-sided-hbar), `H̄(F ∪ G) ≤ H(F) + H̄(G)` | `corollary1_hbar` |
 | Cor 1, eq. (one-sided-hbar), `H̄(F ∪ G) ≤ H̄(F) + H(G)` | `corollary1_hbar'` |
 | Cor 1, colouring form `H̄(F ∪ G) ≤ log₂ m + H̄(G)` | `corollary1_hbar_coloring` |
 | `H̄(G, P) ≤ H(G, P)` (used in the proof of Cor 2) | `hbar_le_korner` |
+| Cor 3, strong-square bounds and consequences | `corollary3_chromatic`, `corollary3_entropy`, `corollary3_capacity`, `corollary3_self_complementary_capacity` |
+| Cor 1, one-sided unweighted bound and tightness instances | `corollary1_rate`, `corollary1_rate_of_tight`, `rate_tight_of_perfect`, `rate_tight_of_bipartite`, `rate_tight_of_kneser` |
 | Cor 1, eq. (one-sided-hbar), single-letter entropy | `corollary1_singleLetter` |
 | Cor 2, all graphs and input distributions in the statement | `corollary2` |
 | Cor 2, instances `χ(F)θ(F) = |V|`, `P` uniform, `G` arbitrary | `corollary2_uniform_instance` |
@@ -295,6 +311,66 @@ run_cmd do
       ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.hbar_multipartite_uniform,
       ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.statement_instance_cluster,
       ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.statement_instance_multipartite,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.orPower_vertexTransitive,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.fractionalChromatic_relabel,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.indepNumber_relabel,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.indepNumber_orPower,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.pentagonSchrijverMatrix_feasible,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.pentagonSchrijverTensor_feasible,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.pentagon_orPower_schrijverTheta,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.pentagon_orCube_strongSquare_bound,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.pentagon_orPower_capacity_of_union_subadd,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.theorem5_fractional_ratio,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.cayley_strongSquare_coloring,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.theorem5_integral_ratio,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.corollary1_rate,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.corollary1_rate_of_tight,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.vertexTransitive_tight_of_capacity,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.rate_tight_of_perfect,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.rate_tight_of_bipartite,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.kneser_vertexTransitive,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.rate_tight_of_kneser,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.corollary3_rate,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.corollary3_chromatic,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.corollary3_entropy,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.corollary3_capacity,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.corollary3_rate_of_tight,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.corollary3_entropy_of_tight,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.self_complementary_transitive_square_tight,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.corollary3_self_complementary_capacity,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.square_tight_isomorphicCopies,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.square_tight_indepBlowup,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.paleyGraph_vertexTransitive,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.paleyGraph_additive_complement,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.theorem5_paley_integral_ratio,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.theorem5_paley_prime_asymptotic,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.theorem5_paley_asymptotic_ratios,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.paleyGraph_fractional_over_asymptotic,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.theorem5_paley101,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.paleyGraph_self_complementary,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.square_tight_paley,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.square_tight_pentagon,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.graphEntropyBlockRate_two_le_one,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.entropy_tight_at_m_le_two,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.fractionalBlockRate_comap_snd,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.caterpillar_euler_rate,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.theorem3_caterpillar_separation,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.realAdjacency_hermitian,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.cubic_least_adjacency_eigenvalue,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.cubic_greatest_adjacency_eigenvalue,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.cubicF_compl_adj_iff,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.cubicF_compl_regular,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.cubicF_vertexTransitive,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.cubicF_compl_edgeTransitive,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.cubic_theta_eq,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.cubic_log_card_div_theta_le_rate,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.fractionalChromatic_eq_card_div_indepNumber,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.strongPower_vertexTransitive,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.transitiveRateIdentity_proved,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.self_complementary_transitive_powers,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.fractionalChromatic_even_self_complementary,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.theorem4_asymptoticChromatic_proved,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.orProd_capacity_ge_of_union_subadd_proved,
       ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.lovaszTheta_relabel,
       ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.lovaszTheta_compl_union_le,
       ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.lovaszTheta_compl_le_asymptoticChromatic,
