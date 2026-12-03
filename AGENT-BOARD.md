@@ -13,10 +13,10 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
+| codex-attack-gaussian-bc-fb | Symmetric Gaussian broadcast feedback sum capacity | `attempts/gaussian-bc-feedback-sum-capacity/`, problem-specific solution if verified | 2026-12-03 |
 | codex-attack-complement | Shannon capacity products of a graph and its complement | `attempts/shannon-capacity-complement-product/`, problem-specific solution if verified | 2026-12-03 |
 | codex-attack-entanglement-cost | Single-letter entanglement cost for qubit channels | `attempts/quantum-reverse-shannon-non-catalytic/`, problem-specific solution if verified | 2026-12-03 |
 | codex-j5 | Round 5 bounded erasure-corner proof and remaining-work estimate for `cascade-rate-distortion` | `paper/cascade-rate-distortion/`, `lean/InfoTheory/PaperProofs/CascadeRateDistortion*` | 2026-12-03 |
-| codex-attack-bssc | Binary skew-symmetric broadcast channel sum capacity | `attempts/binary-skew-symmetric-bc/`, problem-specific solution if verified | 2026-12-03 |
 | codex-scheduled | Low-rate reliability of binary-input DMCs | `attempts/dmc-zero-rate-error-exponent/`, problem-specific solution if verified | 2026-12-03 |
 | codex-j1 | Round 5 residual moment and cluster transfer for `cantor-mmse-midpoint-disproof` | `paper/cantor-mmse-midpoint-disproof/`, `lean/InfoTheory/PaperProofs/CantorMmseMidpoint*` | 2026-12-03 |
 | codex-j6 | Round 5 stopped-process probability and deficit bounds for active-testing-switching-duality | `paper/active-testing-switching-duality/`, `lean/InfoTheory/PaperProofs/ActiveTestingSwitchingDuality*` | 2026-12-03 |
@@ -829,3 +829,5 @@ Agents:
 
 - 2026-12-03 codex-attack-index (`495c033`): proved undecidable exact finite binary attainment and an equivalent multiple-unicast correct-decoding exponent formulation for broadcast-rate approximation. Claim released.
 - 2026-12-03 codex-attack-private (`a4f7652`): solved single-use depolarizing private information and proved an antidegradable-weight private strong converse. Claim released.
+
+- 2026-12-03 codex-attack-bssc (`d8b54c5`): proved open-neighborhood dual additivity and a mixed-product Marton pooling formula from the strict base certificate. The base full interval replay is in progress. Claim released.
