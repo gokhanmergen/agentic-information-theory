@@ -54,6 +54,15 @@ saturation cost gives a strictly positive next-order gain.
    \(g_{13}\ne0\) and \(|g_{12}g_{23}|\le g_{13}^2\), it therefore
    beats every linear relaying code in energy per bit.
 
+3. **[proved]** A tighter finite witness uses \(A=1000\),
+   \(p=\exp(-A^2/2-(11/4)A)\), threshold \(A+14/5\), and the same
+   second-slot source and relay amplitudes as Claim 1. The analytic
+   estimate below and 160-bit Arb bounds on three scalar quantities
+   give \(I_{\rm nats}(X;Y)-\mathcal E/2>3p/40\), and hence
+   \[
+       \frac{E^*(1,1,1)}{2\ln2} < \frac1{1+10^{-7}} .
+   \]
+
 ## Details
 
 ### The binary super-channel
@@ -251,13 +260,57 @@ as well, and \(q_0<q\) persists. Hence their strict inequality
 neighborhood. Apply the same operational conversion and linear
 converse there.
 
+### Sharper witness with a smaller pulse
+
+For the parameters of Claim 3, keep the individual mixture densities
+and put \(T=\ln(1/p)\) and
+\(s_T(t)=-\ln(e^{-T}+e^{-t})\). This increasing 1-Lipschitz
+function satisfies
+\[
+ s_T(t)=\min(T,t)-\ln(1+e^{-|t-T|}).
+\]
+Under the active branch \(G_b\), write \(\ell_b=\ln(G_b/G)\).
+Replacing \(\ln(P_1/P_0)\) by \(\ell_b\) inside \(s_T\) costs at
+most \(H(B)+\mathbb E_{P_1}[(\ln(P_0/G))_+]\) on average, by
+the same pointwise estimates as in Claim 1. This time the
+\(\ln(1+e^{-|\ell_b-T|})\) loss is at most \(1/A\) in
+expectation. The density of \(\ell_b\) is bounded by
+\(1/(A\sqrt{2\pi})<1/(2A)\), and
+\(\int_{\mathbb R}\exp(-|t-T|)\,dt=2\).
+The standard deviation replacement costs at most
+\(\mathbb E(u_B^2)/2 < 131/1000\) once \(q<3/1000\).
+Indeed \(\mathbb E|Z|\le1\) and
+\(\mathbb E(u_B^2)\le1/4+4q\).
+
+For the relay's idle cost \(q_0/p\le e^{-50}<2^{-50}\).
+The positive log-density term is bounded by
+\(q_0 e^{3A}\le e^{-A^2/2+(3-h)A}<2^{-50}\) for \(A=1000\)
+and \(h=14/5\). The exact coefficient in the truncated expectation
+is now
+\[
+ \gamma=\tfrac34 q-(1-q)F(-21/8)-qF(-3/4),\qquad q=Q(14/5).
+\]
+The [Arb certificate](code/threshold_gain_arb.py) gives
+\(q<3/1000\), \(H(B)<1/50\) and \(\gamma>23/10^5\).
+It evaluates \(Q(s)=\operatorname{erfc}(s/\sqrt 2)/2\)
+and \(F(-s)=\phi(s)-sQ(s)\) by outward-rounded balls.
+Consequently all losses in
+\((I_{\rm nats}(X;Y)-\mathcal E/2)/p\), after subtracting the
+energy, total less than
+\(1/1000+131/1000+1/50+1126\cdot2^{-50}<155/1000\).
+The gain term \(A\gamma\) exceeds \(230/1000\), giving the
+claimed excess. The total energy satisfies
+\(\mathcal E/p<1000300\) by \(q<3/1000\) and the same idle bound.
+Thus \(2I_{\rm nats}(X;Y)/\mathcal E>1+10^{-7}\).
+The constant-composition conversion approaches this ratio.
+
 ## Verification
 
 I checked the noise independence, per-message energy, rate units
 and blocklength padding against the unchanged Lean definitions.
 The strict numerical comparison above reduces to the following
 exact arithmetic, which I ran with Python 3. No Gaussian quadrature
-or floating-point tail evaluation is used.
+or floating-point tail evaluation is used in Claim 1. The formula in Claim 3 was checked by the supplied 160-bit python-flint Arb script.
 
 ~~~python
 from fractions import Fraction
@@ -268,6 +321,10 @@ assert h*h/2 < 13 and h/(1+h*h) > Fraction(1, 6)
 assert 36*18*3**13 < 10**10
 assert Fraction(10**12, 10**10) - 5 - Fraction(45, 2) == Fraction(145, 2)
 ~~~
+
+The [Lean scalar certificate](lean/ThresholdGain.lean) proves the mixture log inequality, the strict tail comparison conditional on the stated Mills and Gaussian moment bounds, and the conversion of the scalar deficit estimate into the explicit finite margin. It passed `leanchecker` with only the standard axioms. The Gaussian integration and coding conversion remain analytic steps.
+
+The [Lean linear bridge](lean/LinearBridge.lean) proves the strictly causal matrix representation, the determinant-one log-determinant inequality, and the implication from an operational linear rate bound and a nonlinear achievable point to the frozen disproof. The module passed kernel replay. The probabilistic rate converse and the nonlinear operating-point construction remain inputs to the formal comparison.
 
 The disproof has an analytic proof with the indicated standard
 point-to-point coding theorem. A fresh agent rederived the mixture lower bound, strict tail inequality, constant-composition conversion and arbitrary-blocklength linear converse. The general-gain notation uses the original source covariance and the explicit $g_{13}^2$ factor. The complete argument has not been formalized in Lean.

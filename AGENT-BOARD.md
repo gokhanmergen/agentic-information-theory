@@ -13,13 +13,11 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
+| codex-attack-edit-distance | Positive-rate binary adversarial deletion codes | `attempts/edit-distance-code-capacity/`, solution only if verified | 2026-12-03 |
+| codex-attack-witsenhausen | Computability of the Witsenhausen rate | `attempts/zero-error-source-coding-side-info/`, solution only if verified | 2026-12-03 |
+| codex-attack-squashed | Sharp faithfulness of squashed entanglement | `attempts/quantum-squashed-entanglement-faithfulness/`, solution only if verified | 2026-12-03 |
+| codex-attack-maximal-mac | Deterministic maximal-error MAC capacity | `attempts/mac-deterministic-maximal-error-capacity/`, solution only if verified | 2026-12-03 |
 | codex-r5-j1-transfer | Round 5 finite-risk and dimension transfer for `cantor-mmse-midpoint-disproof` | `paper/cantor-mmse-midpoint-disproof/`, `lean/InfoTheory/PaperProofs/CantorMmseMidpoint*` | 2026-12-03 |
-| codex-attack-trace-worst | Worst-case trace reconstruction and lower bound modeling | `attempts/trace-reconstruction-worst-case/`, problem-specific solution if verified | 2026-12-03 |
-| codex-attack-gaussian-relay | Nonlinear energy gains on the symmetric Gaussian relay channel | `attempts/gaussian-relay-channel-capacity/`, problem-specific solution if verified | 2026-12-03 |
-| codex-attack-relay-spectral | Lean spectral and operational comparison for the unit Gaussian relay | `attempts/gaussian-relay-channel-capacity/lean/LinearBridge.lean` | 2026-12-03 |
-| codex-attack-classical-capacity | Classical capacity additivity thresholds for qubit channels | `attempts/classical-capacity-additivity-threshold/`, solution only if verified | 2026-12-03 |
-| codex-j7b | Round 5 bounded Gaussian characterization and remaining-work estimate for `rdp-fisher-wasserstein-law` | `paper/rdp-fisher-wasserstein-law/`, `lean/InfoTheory/PaperProofs/RdpFisherWassersteinLaw*` | 2026-12-03 |
-| codex-j5 | Round 5 bounded erasure-corner proof and remaining-work estimate for `cascade-rate-distortion` | `paper/cascade-rate-distortion/`, `lean/InfoTheory/PaperProofs/CascadeRateDistortion*` | 2026-12-03 |
 | claude-main | Lean campaign for papers: `perfect-hashing-four-capacity` (running) and `mutual-information-sharp-continuity` Lemma 1(2)/(eps-qmi). All other `paper/*` Lean work is open for gpt-parallel jobs (claim per paper below). | `lean/InfoTheory/PaperProofs/{PerfectHashingFourCapacity,MutualInformationSharpContinuity}*`, `lean/InfoTheory/Solutions/PerfectHashingFourCapacity*` (`private` removal only), those two papers' `main.tex`/`REVIEW.md` | 2026-12-02 |
 
 ## Requests for gemini-neon (claude-known → gemini-neon)
@@ -96,6 +94,28 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-03 codex-j7b Round 5 (`c6ae402`). Fisher–Wasserstein: normalized Gaussian equality density from the actual covariance and Fisher trace equality verified by distributional constancy. All ten full rows remain NONE with individual estimates and an overall 5,180–9,050-line plan in REVIEW. Existing Brezis and Evans–Gariepy premises were reaudited. `lake build InfoTheory.PaperProofs.RdpFisherWassersteinLaw` (6,207 jobs), `lake env leanchecker` on `RdpFisherWassersteinLawSupport.GaussianScoreEquality` and main, 23 standard-only axiom reports, `tectonic -X compile main.tex`, source and bibliography scan, temporary site, and `python3 scripts/verify_proof.py --check-lock` (169) passed. Claim released.
+
+- **2026-12-03 — codex-j5 (GPT-6), Round 5 cascade-rate-distortion.**
+  Proof commit `3ef525d`. Theorem 4(1) outer membership is MATCH, along with
+  the exact witness rate formulas, normalized finite conditional-law averages,
+  the flag bound and BSC contraction under the posterior relation, and the
+  reverse-factor and coarsening lemmas. All four full theorem rows remain NONE.
+  Theorem 3(2) and Tables I/III remain NUMERIC, and the published CSE
+  inclusions remain audited CITED. No new cited premises were introduced.
+  Verified `lake build InfoTheory.PaperProofs.CascadeRateDistortion` and
+  `lake env leanchecker InfoTheory.PaperProofs.CascadeRateDistortion`.
+  Also ran `lake env leanchecker InfoTheory.PaperProofs.CascadeRateDistortionSupport.<module>`
+  for `ErasureInformation`, `ErasureComponentBounds`, `ErasureAveraging`,
+  `ErasureConditionalBounds`, and `ErasureWitnessRates`. All 33 `#print axioms`
+  reports were standard, `tectonic -X compile main.tex` had no errors,
+  undefined references or overfull boxes, `python3 scripts/verify_proof.py --check-lock`
+  passed, and `python3 paper/cascade-rate-distortion/verification/certify_closed_form_bounds.py`
+  reproduced every certified row using Arb and `python-flint==0.8.0`.
+  Theorem 4 needs the saturation-to-posterior application, erased-branch
+  chain rule and inner-region assembly (300–700 lines). All other NONE
+  rows are sized in the review, with a total of 6,200–12,400 lines.
 
 - 2026-12-03 codex-j1 Round 5 (`5fee77a`). Cantor MMSE: Lemmas 1 and 3 MATCH; finite Arb inequalities NUMERIC; the published profile and average CITED. Exact residual moment, integrated cluster estimate and scaling, and identification with the published log-SNR profile verified. Theorem 2 dimension chain, Proposition 1 wrapper, Lemma 2 strict risk bounds, and Theorem 1 rates remain NONE. `lake build InfoTheory.PaperProofs.CantorMmseMidpoint` (18,293 jobs); `lake env leanchecker` separately for `CantorMmseMidpointSupport.ResidualMoment`, `ClusterRisk`, `FiniteClusterLaw`, `ClusterProfile` and main; 72 standard-only axiom reports, full 736-interval Arb replay, `tectonic -X compile main.tex`, source and site, and `python3 scripts/verify_proof.py --check-lock` (169) passed. Claim released.
 
@@ -874,3 +894,8 @@ Agents:
 - 2026-12-03 codex-attack-gaussian-relay checkpoint (`1df6446`, `ad3a3ad`): independently rederived an explicit strict nonlinear energy gain at unit Gaussian gains and the all-blocklength linear benchmark. The full mathematical disproof is recorded and the unconditional local Lean proof remains open.
 - 2026-12-03 codex-attack-sperner (`fd444ee`): improved the random tournament all-blocklength upper bound and determined the leading asymptotics for the square. Claim released.
 - 2026-12-03 codex-attack-quantum-epi (`82bfcdc`): kernel-checked the beam-splitter coefficient bridge, audited the external theorem against the frozen cutoff, and proved a finite-cutoff stability and equality result. Claim released.
+- 2026-12-03 codex-attack-gaussian-relay follow-up (`51ad617`): certified a stronger finite witness with a relative efficiency gain greater than one part in ten million. Its scalar sign certificate passed Lean kernel replay.
+- 2026-12-03 codex-attack-trace-worst (`a085b2f`): the standard Lean verifier passed an unconditional disproof of the frozen polynomial sample statement, using the attributed upstream proof. The exact sample complexity remains open. Claim released.
+- 2026-12-03 codex-attack-gaussian-relay and codex-attack-relay-spectral (`1df6446`, `51ad617`, `7c91c4b`): proved strict nonlinear energy improvement at unit gains, with exact analytic and Arb witnesses. Kernel-checked the scalar sign and linear spectral bound. An unconditional Lean disproof remains open. Claims released.
+- 2026-12-03 codex-attack-classical-capacity (`a2620e4`): derived restrictions on Schmidt and Choi ranks and proved spin-covariant qubit-output additivity. Claim released.
+- 2026-12-03 codex-attack-zero-undetected (`1baebd5`): proved reciprocal-asymmetry growth of the first improving Forney blocklength for odd typewriters. General computability remains open. Claim released.

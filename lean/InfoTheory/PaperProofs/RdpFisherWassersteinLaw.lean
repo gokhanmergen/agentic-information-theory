@@ -1,4 +1,4 @@
-import InfoTheory.PaperProofs.RdpFisherWassersteinLawSupport.SobolevScore
+import InfoTheory.PaperProofs.RdpFisherWassersteinLawSupport.GaussianScoreEquality
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Algebra.Order.Floor.Semiring
 import Mathlib.Order.Filter.Finite
@@ -275,6 +275,10 @@ end InfoTheory.PaperProofs.RdpFisherWassersteinLaw
 
 run_cmd do
   for result in [
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.ae_constant_of_zero_weak_gradient,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.density_eq_normalized_exp_of_weak_score,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.gaussian_density_of_linear_weak_score,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.gaussian_density_of_fisher_trace_equality,
       ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.coefficient_pos_iff,
       ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.coefficient_mono,
       ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.coefficient_eq_iff_of_below,

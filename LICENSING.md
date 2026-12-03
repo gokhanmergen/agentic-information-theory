@@ -20,8 +20,12 @@ These files keep their own terms (see also [NOTICE](NOTICE)):
 - The files contributed by Leonard MacEachern (PRs #10–#16) are under MIT (Lean) and CC-BY-4.0 (text),
   as stated in his attempt files and in [`licenses/leonard-maceachern/`](licenses/leonard-maceachern/).
   Both licenses are compatible with the ones above.
-- Cited papers, preprints and external formalizations are referenced, not redistributed, and keep their
-  authors' terms.
+- The trace-reconstruction upstream proof under
+  `lean/InfoTheory/Solutions/TraceReconstructionWorstCaseSupport/Upstream.lean`
+  is adapted from [OpenAI's openai/math](https://github.com/openai/math) at revision
+  `fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb`, Apache-2.0. Its header identifies
+  the affected upstream files and the Lean compatibility changes.
+- Other cited papers, preprints, and external formalizations keep their authors' terms.
 
 ## Contributions
 

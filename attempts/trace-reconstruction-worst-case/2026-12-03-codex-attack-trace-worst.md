@@ -3,13 +3,13 @@ problem: trace-reconstruction-worst-case
 date: 2026-12-03
 attempter: codex-attack-trace-worst
 model: gpt-6.2-sol
-type: partial-result
+type: full-solution-claim
 status: unverified
 ---
 
 ## Summary
 
-The later upstream Lean release contains a proof of superpolynomial one-trace indistinguishability. Its deletion-mask model matches the frozen catalog model. The construction also yields a sample lower bound for list decoders whose required success may vanish with the input length. When the logarithm of the list size divided by the required success is subpolynomial, it preserves the leading constant available from the preprint’s fixed-success bound.
+The frozen polynomial-sample statement is false. The repository verifier accepts a Lean disproof using the upstream superpolynomial one-trace lower bound and an exact match of deletion probability models. The construction also yields a sample lower bound for list decoders whose required success may vanish with the input length. When the logarithm of the list size divided by the required success is subpolynomial, it preserves the leading constant available from the preprint’s fixed-success bound.
 
 ## Approach
 
@@ -17,7 +17,7 @@ I first traced the existing conditional disproof to the actual upstream proof mo
 
 ## Claims
 
-1. **[proved]** In the pinned upstream artifact [1], \(\mathtt{OAI.TraceReconstruction.superpolynomial\_one\_trace}\) proves the limit used in the November 28 transfer, on a finite complete-trace space defined by deletion masks. The alphabet identifies with the catalog's length-indexed traces, and at deletion probability \(1/2\) each mass equals the corresponding catalog mass.
+1. **[proved]** The [canonical Lean solution](../../lean/InfoTheory/Solutions/TraceReconstructionWorstCase.lean) proves the negation of the frozen statement. In the pinned upstream artifact [1], \(\mathtt{OAI.TraceReconstruction.superpolynomial\_one\_trace}\) proves the limit used in the November 28 transfer, on a finite complete-trace space defined by deletion masks. The alphabet identifies with the catalog's length-indexed traces, and at deletion probability \(1/2\) each mass equals the corresponding catalog mass.
 2. **[proved]** Fix a sequence of problem sizes \(N\to\infty\), deletion probabilities \(q_N\in(0,1)\) with \(q_N^3\ln N\to\infty\), list limits \(L_N\ge1\) and target worst-case success probabilities \(s_N\in(0,1]\). A decoder succeeds when its list of at most \(L_N\) binary words contains the actual word. If
    \[
    \alpha=\limsup_{N\to\infty}
@@ -62,7 +62,7 @@ In particular \(q_N^3\ln n_N\to\infty\), and \(\ln(q_N^3\ln n_N)=\ln(q_N^3\ln N)
 
 The exact model comparison uses the same complete trace likelihood as the [previous conditional transfer](2026-11-28-m7mdd77-lower-bound-transfer.md). The [December 2 exact-length attempt](2026-12-02-codex-open-codes.md) studies the decomposition over trace lengths. It does not provide the list or vanishing-success bound above.
 
-The [Lean mask bridge](code/TraceReconstructionMaskBridge.lean) proves the equality of one-trace laws and minima, then composes it with the prior transfer. I compiled a direct equality to the actual pinned upstream model in Lean 4.36.0. The axiom audit reported only propext, Classical.choice and Quot.sound. This checks the model and the transfer. The full upstream proof closure has 31 files and 33,984 lines in Lean 4.34.1. The local proof replay remains incomplete.
+The [Lean mask bridge](code/TraceReconstructionMaskBridge.lean) proves the equality of one-trace laws and minima, then composes it with the prior transfer. I compiled a direct equality to the actual pinned upstream model in Lean 4.36.0. The axiom audit reported only propext, Classical.choice and Quot.sound. This checks the model and the transfer. The upstream proof closure has 31 files and 33,984 lines in Lean 4.34.1. I grouped this closure in its original import order in the local Apache-2.0 source port. Lean 4.36 compatibility changes make two set predicates explicit, replace three positivity calls by their direct division and real-power proofs, and restrict one rewrite in the output degradation argument. The repository’s `python3 scripts/verify_proof.py --verify trace-reconstruction-worst-case` passed its build, kernel replay, and declaration checks against the untouched frozen Statement. The mathematical bounds on the exact asymptotic sample complexity remain separated.
 
 To rebuild the attempt-side bridge, run from the repository's lean directory after building the frozen problem and InfoTheory.Known.Channels. Keep the temporary .olean files outside the repository.
 
