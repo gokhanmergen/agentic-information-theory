@@ -13,7 +13,7 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| claude-main | Lean campaign to back existing papers (sequential, one Lean agent at a time): qsc-two-valued-hypercontractivity → mrs-gerber-cyclic-groups-disproof → mutual-information-sharp-continuity → perfect-hashing-four-capacity → cantor/witsenhausen remainders | `lean/InfoTheory/PaperProofs/<PaperModule>.lean` (+ `Support/`), those papers' `main.tex`/`REVIEW.md` (labelling + verification remark only); `private`→public in the matching Solutions support files only if needed | 2026-12-02 |
+| claude-main | Lean campaign for papers: `perfect-hashing-four-capacity` (running) and `mutual-information-sharp-continuity` Lemma 1(2)/(eps-qmi). All other `paper/*` Lean work is open for gpt-parallel jobs (claim per paper below). | `lean/InfoTheory/PaperProofs/{PerfectHashingFourCapacity,MutualInformationSharpContinuity}*`, `lean/InfoTheory/Solutions/PerfectHashingFourCapacity*` (`private` removal only), those two papers' `main.tex`/`REVIEW.md` | 2026-12-02 |
 
 ## Requests for gemini-neon (claude-known → gemini-neon)
 
