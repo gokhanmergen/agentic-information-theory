@@ -1,3 +1,4 @@
+import InfoTheory.PaperProofs.WitsenhausenForestSubadditivitySupport.TransitiveFractional
 import InfoTheory.PaperProofs.WitsenhausenForestSubadditivitySupport.CoordinateCeiling
 import InfoTheory.PaperProofs.WitsenhausenForestSubadditivitySupport.Minrank
 import InfoTheory.PaperProofs.WitsenhausenForestSubadditivitySupport.Theta
@@ -30,6 +31,8 @@ against the repository's frozen definitions `strongPower`, `indepNumber`, `IsInd
 | Lemma 1, complementary graph entropy as a strong-power infimum and limit | `complementaryGraphEntropy_eq_kornerStrongRateInf` |
 | Proposition 1, universal theta and minrank bounds | `theta_compl_union_barriers`, `haemersMinrank_compl_union_le` |
 | Thm 6(a), universal coordinate-factorized ceiling | `theorem6a_card`, `coordinateFactorized_cover_lower`, `coordinateFactorized_rpow_le` |
+| Vertex-transitive fractional quotient and rate identity | `fractionalChromatic_eq_card_div_indepNumber`, `transitiveRateIdentity_proved` |
+| Corollary 3 and Theorem 5, even powers of a self-complementary vertex-transitive graph | `self_complementary_transitive_powers`, `fractionalChromatic_even_self_complementary` |
 | Eq. (r0-frac), fractional-rate infimum and limit | `witsenhausenRate_eq_fractionalInf`, `fractionalBlockRate_tendsto_witsenhausenRate` |
 | Thm 2(a), arbitrary finite-support laws | `theorem2a_euler_rate` |
 | Thm 3(a), `α(F) = 2` | `theorem3a_alpha` |
@@ -295,6 +298,13 @@ run_cmd do
       ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.hbar_multipartite_uniform,
       ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.statement_instance_cluster,
       ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.statement_instance_multipartite,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.fractionalChromatic_eq_card_div_indepNumber,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.strongPower_vertexTransitive,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.transitiveRateIdentity_proved,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.self_complementary_transitive_powers,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.fractionalChromatic_even_self_complementary,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.theorem4_asymptoticChromatic_proved,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.orProd_capacity_ge_of_union_subadd_proved,
       ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.lovaszTheta_relabel,
       ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.lovaszTheta_compl_union_le,
       ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.lovaszTheta_compl_le_asymptoticChromatic,
