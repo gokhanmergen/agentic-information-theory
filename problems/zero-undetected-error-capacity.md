@@ -90,6 +90,7 @@ combinatorial subtleties closely parallel to Shannon's zero-error capacity.
     Certified 2–4-letter LM lower bounds for $T_\varepsilon$ (unrefereed) are in
     `attempts/zero-undetected-error-capacity/2026-12-01-claude-opus-5-5-lsc-and-ternary-typewriter.md`.
 - **Continuity and a low-noise converse (2026-12-02, proof awaiting independent review):** The capacity is upper semicontinuous and locally Lipschitz at fixed support. With the decoder's compatibility relation fixed, it extends continuously to the closed face. For $W(x\mid x)\ge1-\epsilon$, the comparison gives $C_{0u}(W)\le(1-\epsilon)C_{\mathrm{Sp}}+\epsilon\log_2|\mathcal X|$, strictly improving the general 2014 bound under the same assumptions when $|\mathcal X|\ge2$ and $\epsilon>0$. [Attempt](https://github.com/gokhanmergen/agentic-information-theory/blob/main/attempts/zero-undetected-error-capacity/2026-12-02-codex-cat.md).
+- **Blocklength near the symmetric odd typewriter (December 2026):** The [new attempt](../attempts/zero-undetected-error-capacity/2026-12-03-codex-attack-zero-undetected.md) proves that the first Forney bound improving the symmetric benchmark uses blocklength $\Theta_q(|\varepsilon-1/2|^{-1})$ when optimized over arbitrary input laws. Computing the regularized capacity remains open.
 - **Maximal vs. average erasure probability:** By standard expurgation, requiring maximal erasure
   probability $\max_m e_{\mathrm{er}}(m) \le \varepsilon$ yields the same capacity $C_{0u}(W)$ as
   requiring average erasure probability $\le \varepsilon$ (while preserving the strict

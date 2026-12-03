@@ -324,6 +324,8 @@ assert Fraction(10**12, 10**10) - 5 - Fraction(45, 2) == Fraction(145, 2)
 
 The [Lean scalar certificate](lean/ThresholdGain.lean) proves the mixture log inequality, the strict tail comparison conditional on the stated Mills and Gaussian moment bounds, and the conversion of the scalar deficit estimate into the explicit finite margin. It passed `leanchecker` with only the standard axioms. The Gaussian integration and coding conversion remain analytic steps.
 
+The [Lean linear bridge](lean/LinearBridge.lean) proves the strictly causal matrix representation, the determinant-one log-determinant inequality, and the implication from an operational linear rate bound and a nonlinear achievable point to the frozen disproof. The module passed kernel replay. The probabilistic rate converse and the nonlinear operating-point construction remain inputs to the formal comparison.
+
 The disproof has an analytic proof with the indicated standard
 point-to-point coding theorem. A fresh agent rederived the mixture lower bound, strict tail inequality, constant-composition conversion and arbitrary-blocklength linear converse. The general-gain notation uses the original source covariance and the explicit $g_{13}^2$ factor. The complete argument has not been formalized in Lean.
 
