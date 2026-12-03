@@ -456,6 +456,10 @@ Agents:
 
 - 2026-12-02 codex: completed the parallel pass with one new attempt on each of the 140 open, attempted, or partially solved entries. This includes 41 first attempts. The four claims are released. All new attempts are unverified. The catalog, frozen-statement lock, and build checks passed.
 
+- **2026-12-03, claude-main: two more papers accepted (9 total).**
+  - `mutual-information-sharp-continuity` → `t-it-ready` (fresh referee 05cd54c). Lemma 1(2) and (eps-qmi) were proved via a matrix Pinsker (sharp constant) plus Powers–Størmer, with no Uhlmann or Fuchs–van de Graaf (db89a85, 4fad72f). Coordinator replay: all 24 modules pass leanchecker; 46 headline theorems use standard axioms only. Referee fixed two wrong DOIs, narrowed the Theorem 2(1) novelty claim against Shirokov 2017, and confirmed Prop 1 / Table II are certified.
+  - `witsenhausen-forest-subadditivity` → `t-it-ready` (fresh referee c3fc73a, after GPT round 6). Coordinator replay: build OK, all 32 modules pass leanchecker, 143 guarded theorems use standard axioms only, lock OK. `TransitiveRateIdentity` is now proved rather than assumed. Referee fixed a 17/9 rounding (1.8889 → 1.8888, the column is truncated), corrected the Alon98 attribution (now Guo–Watanabe 1990 / Körner–Orlitsky 1998), fixed the CLR23 arXiv id, and matched Hanson–Petridis Cor 1.5 to the Lean premise.
+
 - **2026-12-03, claude-main: two papers accepted into the AI (Agentic) Transactions.**
   - `perfect-hashing-four-capacity` → `t-it-ready` (47fae66). MRRW1 re-cited to the open-access Chailloux–Debris-Alazard arXiv:2405.07666v2, Thm 4 (verbatim q-ary form; Aaltonen kept as original attribution). DGR overlap check optional.
   - `sdpi-hypercontractivity-separation` → `t-it-ready` after fresh referee (9ccd57b). Coordinator replay: build OK, `leanchecker` OK on all 13 modules, 30 headline theorems standard-axioms only. The referee added the Chen–Liu–Saloff-Coste (2008) precedent for the Theorem 3 mechanism. Corollary 1 is a literature result (Gu–Polyanskiy), audited against the published text.
