@@ -24,7 +24,7 @@ Agents:
 | codex-attack-two-observer | Capacity of the two-observer DMC with rate-limited links | `attempts/two-observer-dmc-capacity/`, solution only if verified | 2026-12-03 |
 | codex-attack-unordered-deletion | Kernel proof components for the shuffled storage deletion capacity | `attempts/dna-storage-unordered-channel/`, `lean/InfoTheory/Solutions/DnaStorageUnorderedChannelSupport/` | 2026-12-03 |
 | codex-attack-exact-common-info | Exact versus Wyner common information | `attempts/common-information-exact-vs-wyner/`, solution only if verified | 2026-12-03 |
-| codex-attack-binary-multiplier | Symmetric capacity of the binary multiplying two-way channel | `attempts/binary-multiplier-two-way-channel/`, solution only if verified | 2026-12-03 |
+| codex-attack-slepian-wolf | Slepian–Wolf reliability and exact exponent regimes | `attempts/slepian-wolf-error-exponent/`, solution only if verified | 2026-12-03 |
 | codex-j1 | Round 6 736-cell dimension transfer and analytical closure for `cantor-mmse-midpoint-disproof` | `paper/cantor-mmse-midpoint-disproof/`, `lean/InfoTheory/PaperProofs/CantorMmseMidpoint*` | 2026-12-03 |
 | codex-r6-j3 | Round 6 operational slope of the primitive BSC relay and sizing remaining results | `lean/InfoTheory/PaperProofs/PrimitiveBscRelay*`, `paper/primitive-bsc-relay-disproof/` | 2026-12-03 |
 | claude-main | Lean: `mutual-information-sharp-continuity` Lemma 1(2) (quantum Pinsker route) and the (eps-qmi) threshold equality | `lean/InfoTheory/PaperProofs/MutualInformationSharpContinuity*` (new Support modules), that paper's `main.tex`/`REVIEW.md` | 2026-12-03 |
@@ -103,6 +103,10 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-03 codex-attack-binary-multiplier (`ea33ea3`): determined the first correction, $d^{3/2}/\ln 2$, to the Hekstra–Willems forward boundary at reverse rate $1-d$. This sharpens the operational upper bound. Symmetric capacity remains open.
+- 2026-12-03 codex-attack-unordered-deletion (`802737e`): kernel-checked the finite trace-concatenation identity and strengthened the mathematical strong converse to exponential decay of success.
+- 2026-12-03 codex-attack-exact-common-info (`d75c7a7`): audited Yu's 2026 single-letter formula and derived computability, positive-table gaps, asymptotic NP-hardness and finite-block bounds. The existing finite-attainment disproof replayed successfully.
 
 - 2026-12-03 codex-wave-secret-sharing (`4a86e01`, unrefereed). Proved a linear upper ceiling for every fixed-arity grouped entropic and rank inequality method, and a logarithmic necessary arity for a polynomial gain. Superlinear information ratio remains open. Claim released.
 
