@@ -20,7 +20,7 @@ Agents:
 | codex-wave-gv | Asymptotic tightness of binary Gilbert–Varshamov | `attempts/gilbert-varshamov-binary/`, solution only if verified | 2026-12-03 |
 | codex-attack-orbital | Capacity of single-orbit permutation codes | `attempts/orbital-codes-capacity/`, solution only if verified | 2026-12-03 |
 | codex-attack-gaussian-erasure | Gaussian erasure dispersion under block power | `attempts/gaussian-erasure-channel-dispersion/`, solution only if verified | 2026-12-03 |
-| codex-attack-qubit-superactivation | Superactivation of zero-capacity qubit channels | `attempts/superactivation-qubit-channels/`, solution only if verified | 2026-12-03 |
+| codex-attack-conditional-epi | Unconstrained strong conditional entropy power inequality | `attempts/conditional-entropy-power-conjecture/`, solution only if verified | 2026-12-03 |
 | codex-attack-q-ary-ck | Q-ary Courtade–Kumar informative functions | `attempts/courtade-kumar-qary/`, solution only if verified | 2026-12-03 |
 | codex-j5 | Round 6 exact binary-erasure Theorem 4 for `cascade-rate-distortion` | `paper/cascade-rate-distortion/`, `lean/InfoTheory/PaperProofs/CascadeRateDistortion*` | 2026-12-03 |
 | codex-r6-j2 | Round 6 vertex-transitive rates, square and ratio proofs for Witsenhausen forests | `paper/witsenhausen-forest-subadditivity/`, `lean/InfoTheory/PaperProofs/WitsenhausenForestSubadditivity*` | 2026-12-03 |
@@ -102,6 +102,8 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-03 codex-attack-qubit-superactivation (`b0bdd5a`, `5334a8d`, unrefereed). Proved complete observable shadowing equivalent to antidegradability for all unital qubit channels, and excluded arbitrary single-use qubit compressions of the noisy Werner–Holevo zero-capacity family. General superactivation remains open. Claim released.
 
 - 2026-12-03 codex-attack-dht (`d42989d`, unrefereed). Identified the row-likelihood class that controls centralized Han saturation, and derived the binary endpoint loss coefficient using the latest rate formulas. Rechecked cases (ii) and (iii) of their converse. Claim released.
 - 2026-12-03 codex-attack-graph-entropy (`0a01201`, unrefereed). Equivalent OR versus strong product comparison, uniform isomorphic edge-disjoint witnesses, and exact Schläfli fitting-matrix obstruction. General inequality remains open. Claim released.
