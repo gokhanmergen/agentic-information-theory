@@ -56,7 +56,7 @@ The measurement and preparation in Claim 2 give $E(K)\ge E_F(A:B)$ by LOCC monot
 
 For the one-use channel objective, every normalized pure input $|\psi\rangle$ on the input and its qubit reference has the form $(F\otimes I)|\Phi_2\rangle$, with $\operatorname{Tr}(F^\dagger F)=2$. Its output is $(F\otimes I)J_{\mathcal N}(F^\dagger\otimes I)$, normalized because $\operatorname{Tr}_B J_{\mathcal N}=I/2$. The concurrence factorization law of Konrad et al. gives
 $$
-C((\operatorname{id}\otimes\mathcal N)(\psi))=|\det F|, C(J_{\mathcal N})\le C(J_{\mathcal N}).
+C((\operatorname{id}\otimes\mathcal N)(\psi))=|\det F|\, C(J_{\mathcal N})\le C(J_{\mathcal N}).
 $$
 For completeness, for an invertible $F$ the unnormalized convex roof of pure-state concurrence scales by $|\det F|$: applying the filter bijects the subnormalized pure decompositions of the two states, and each summand's homogeneous concurrence is twice the modulus of its coefficient matrix determinant. If $F$ is singular, the filtered state has a one-dimensional first-party support and is separable. The bound on the determinant is the arithmetic-geometric mean inequality for the two squared singular values. By Wootters' increasing formula for $E_F$, all pure inputs obey the Choi upper bound. Mixed inputs obey it by convexity and the Bell input attains it.
 
@@ -64,7 +64,7 @@ For $n$ uses, the product of input Bell pairs, with all references grouped toget
 $$
 J_{\mathcal N}(r,b;s,c)=\tfrac12\sum_\alpha K_\alpha(b,r)\overline{K_\alpha(c,s)} .
 $$
-The product Kraus label $\boldsymbol\alpha$ and the block normalization $2^{-n}$ give a product of these entries after distributing the independent sums. The grouping is a local relabelling across the reference/output entanglement cut. Thus $E_F(\mathcal N^{\otimes n})/n\ge E_F(J_{\mathcal N})$. The term $n=1$ gives the matching upper bound on the infimum. This proves the exact frozen mathematical formula independently of the operational definition, Fang's Theorem 1 gives a pure resource of entropy $E_F(J_{\mathcal N})$ for one exact use. Tensoring the simulator and placing input and reference initially at the sender gives $E_F(\mathcal N^{\otimes n})\le nE_F(J_{\mathcal N})$ by LOCC monotonicity, proving the claimed block equality. The same source gives the matching sequential cost.
+The product Kraus label $\boldsymbol\alpha$ and the block normalization $2^{-n}$ give a product of these entries after distributing the independent sums. The grouping is a local relabelling across the reference/output entanglement cut. Thus $E_F(\mathcal N^{\otimes n})/n\ge E_F(J_{\mathcal N})$. The term $n=1$ gives the matching upper bound on the infimum. This proves the exact frozen mathematical formula independently of the operational definition. Fang's Theorem 1 gives a pure resource of entropy $E_F(J_{\mathcal N})$ for one exact use. Tensoring the simulator and placing input and reference initially at the sender gives $E_F(\mathcal N^{\otimes n})\le nE_F(J_{\mathcal N})$ by LOCC monotonicity, proving the claimed block equality. The same source gives the matching sequential cost.
 
 If $w$ is the largest of the four Bell probabilities of a Pauli Choi state, $C(J_{\mathcal N})=[2w-1]_+$. For generalized amplitude damping with decay $\gamma$ and bath parameter $q$, the Choi coherence between $00$ and $11$ has modulus $\sqrt{1-\gamma}/2$. The other two diagonal weights are $\gamma q/2$ and $\gamma(1-q)/2$. Its concurrence is $[\sqrt{1-\gamma}-\gamma\sqrt{q(1-q)}]_+$, so the same formula also covers the finite-temperature case.
 
