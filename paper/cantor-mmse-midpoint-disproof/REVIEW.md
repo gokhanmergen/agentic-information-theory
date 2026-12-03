@@ -231,3 +231,123 @@ Lean axioms. The statement lock passed for 169 files and the temporary
 site build passed. Tectonic reported zero errors, undefined references
 or citations, and overfull boxes. The round 1 interval script and
 partition are unchanged.
+
+
+## Lean campaign round 3 (2026-12-02)
+
+Codex-j1 (GPT-6). The manuscript retains the result statements and updates
+its formal-verification remark and the Gaussian tail remark label.
+
+| Stated result | Lean theorem, certificate, or publication | Verdict |
+|---|---|---|
+| Theorem 1, both large-base rates and the midpoint-discrepancy limit | See the verified components in round 2 | NONE |
+| Theorem 2, the dimension conclusions for M = 3 and M = 4 | See the separate certified inputs below | NONE |
+| Proposition 1, cluster and fine-tail truncation and the cluster limit | See the verified components in round 2 | NONE |
+| Lemma 1, exact Rademacher formula and lower bound | `rademacher_identity_and_bound`, `cstar_lb_sqrt_two` | MATCH |
+| Lemma 2, interval comparison for arbitrary nonconstant square-integrable input | `single_crossing_interval_bound` still requires strict scaled-MMSE bounds | NONE |
+| Lemma 3, exact derivative and symmetric quadrature with tails | The finite-integrand derivative and composite finite-grid bounds are verified | NONE |
+| Finite inequalities used for Theorem 2 and the printed Riemann lower bound in Theorem 1 | `certify_cantor_interval.py` and `c3_certificate_partition.txt` | NUMERIC |
+| Published Gaussian log-average identity and normalized profile limit used in Proposition 1 | Wu and Verdú (2011), Theorem 16 and Appendix F, Lemma 9 | CITED |
+
+### Cited hypotheses audit
+
+| Hypothesis | Primary source inspected | Faithful and reason | Action |
+|---|---|---|---|
+| `WuVerduGaussianProfile` | Wu and Verdú, *IEEE Trans. Inf. Theory* 57(8), 2011, Theorems 4 and 16, (127)–(132), and Appendix F, Lemma 9 and (312)–(317), journal pp. 4866, 4875 | Yes. The profile stays in [0,1], has continuous log-SNR period 2 ln M, and has the exact Gaussian log-average entropy/ln M. Appendix F gives uniform convergence on one period after rescaling. The lower dimension uses the infimum and the upper uses the supremum. | Kept. The separate cluster-limit identification remains a paper proof obligation. |
+| Positive-SNR MMSE continuity | Guo, Wu, Shamai, and Verdú, *IEEE Trans. Inf. Theory* 57(4), 2011, Proposition 7, journal pp. 2374–2375 | Yes. The Lean premise specializes the differentiability statement to continuity at positive SNR under unit Gaussian noise. | Kept. |
+| `GaussianSingleCrossing` | Guo et al., Proposition 16(2), Eq. (82) and the following variance extension, journal p. 2378 | Yes. Equality at a nonnegative SNR with a positive-variance Gaussian comparator implies the weak inequality at every larger SNR. | Kept. |
+| `hscaled` | Paper's preliminary inequalities in Lemma 2 and Guo et al., Proposition 15, Eq. (81), journal p. 2378 | No as a combined literature statement. The strict upper bound follows from the affine risk bound at finite second moment. The strict lower bound additionally uses a nonconstant input and positivity of the Gaussian density. | Still a proof obligation. It does not count as a cited result. |
+
+The [Wu–Verdú journal PDF](https://www.stat.yale.edu/~yw562/reprints/mmse_dim.pdf)
+was checked directly. For the Guo et al. statements, the published equation
+numbers in the round 2 audit agree with the journal pages. The variance
+extension is also present in Proposition 16 after Eq. (81) of the
+[20 April 2010 author preprint, arXiv:1004.3332v1](https://arxiv.org/abs/1004.3332v1).
+
+### Verified components of Lemma 3
+
+`midpoint_cell_lower` and `midpoint_cell_upper` prove the exact signed
+second-derivative bounds with coefficient `h³/24`. For the lower bound,
+subtract the quadratic with constant second derivative equal to the
+cell's lower derivative bound. Convexity gives the comparison between
+the midpoint and the integral of the resulting function. The upper
+bound applies the lower bound to the negative integrand.
+
+`midpoint_composite_enclosure` sums over the exact left-hand cells
+`[c−(k+1)h,c−kh]`. It uses nonnegativity to clamp each lower term with
+`max(0,·)` and sums the upper terms directly.
+`midpoint_composite_extrema` obtains the lower and upper coefficients
+from the infimum and supremum of the second derivative over each
+closed interval. `finiteMMSEIntegrand_nonneg` establishes the required
+nonnegativity as the sum of weighted squared deviations.
+`finiteMMSEIntegrand_composite_extrema` instantiates the enclosure at
+the Gaussian posterior-variance integrand with positive weights,
+using its previously verified smoothness. Set `s=√γ` and
+`c=M^m s/2` to obtain the finite-grid bounds in Lemma 3. This proof
+covers the finite interval integral. The factor of two for the whole
+line, the omitted Gaussian tail and the comparison with the infinite
+Cantor law remain separate analytical steps.
+
+### Remaining dependencies
+
+- **Lemma 3 (260–430 lines after the composite bounds).** Obtain the finite-law
+  risk integral by moving each Gaussian kernel to Lebesgue measure and
+  completing the square in the
+  finite weighted sum. Reflect the atoms by complementing all `m+r` digits
+  and sum the two geometric series to identify the reflection parameter as
+  `M^m`. The weights are exactly `1/(2^(m+r)√(2π))`. The reflection identity
+  then doubles the left half integral. Use the weighted square about the
+  fixed center `M^m/2` to bound the posterior variance by `M^(2m)/4`, and the
+  Gaussian MGF to prove the required one-sided tail bound. This leaves the
+  comparison to the full Cantor law via independent digit blocks.
+- **Proposition 1 (570–1,040 lines).** Map the infinite product to independent
+  coordinate blocks using the `finSumNatEquiv` reindexing. The kernel route is
+  `infinitePi_map_piCongrLeft`, `infinitePi_map_piCurry`, and
+  `measurePreserving_piFinTwo` to separate the finite prefix from the
+  entire infinite tail. A second split identifies the fine-tail residual
+  as the independent `M^(−r)(C_M−1/2)`. Prove the cluster estimate using
+  the nearest interval and a clipped estimator. On a selection error,
+  the estimator and the true cluster are each within a noise-controlled
+  distance of the observation. Outside the cluster-gap threshold the
+  weighted Gaussian tail is dominated by a constant times `Z²`,
+  uniformly over SNR in `[1,M²]`. For the fine-tail error, define the
+  measurable remainder as `δ − (g(Y+sδ) − g(Y))`, where `g` is the finite
+  posterior mean. Conditional orthogonality and independence of `δ`
+  remove the cross term. Apply the mean-value theorem only to bound
+  the remainder and sum the fine-tail variance.
+- **Lemma 2 and Theorem 2 (220–440 lines after the integral and truncation
+  bridges).** Apply an affine estimator to obtain the strict upper scaled
+  risk bound. For the lower bound, zero risk would
+  imply exact recovery under the posterior-mean estimator. Fubini and
+  equivalence of every translated Gaussian law to Lebesgue measure
+  force any two input values in a full-measure set to equal the same
+  estimator value. Complete these two steps before using the crossing
+  bound over the exact cover and then transferring the finite bounds
+  to the oscillation and midpoint conclusions.
+- **Theorem 1 (300–600 lines after Proposition 1).** Use the completed cluster
+  limit and truncations to control the two large-base regimes, then
+  combine their limits in the scaled midpoint discrepancy. The
+  strict positivity of the limiting profile can be proved separately
+  using `mmse_cantor_ge` at digit `j=k` and SNR `M^(2k)γ₀`.
+  Their product with the squared half gap has the fixed value
+  `s=γ₀(M−1)²/(4M²)>0`, so the Rademacher lower bound persists in the
+  limit. The strict large-base counterexample and the quantitative
+  asymptotic statements have distinct dependencies.
+
+**Arithmetic rerun.** The local certificate passed with python-flint 0.9.0
+and 128-bit Arb arithmetic. Rounded outward, its pointwise bounds
+are 0.6408652967453 below the C3 peak, 0.6215734259419 above the
+C3 corrected trough, 0.5363766300210 below the C4 peak, and
+0.4772483159299 below the Riemann value. It also passed the exact
+printed midpoint-gap comparison. The partition check reproduced the 736 exact dyadic intervals covering
+[1,9]. The interval inequalities on the whole cover were last rerun
+in round 1.
+
+**Lean and manuscript checks.** `lake build InfoTheory.PaperProofs.CantorMmseMidpoint`
+passed with 18,275 jobs. `lake env leanchecker` exited zero for
+`InfoTheory.PaperProofs.CantorMmseMidpointSupport.Quadrature` and
+`InfoTheory.PaperProofs.CantorMmseMidpoint`. All 34 guarded headline
+axiom prints used only `propext`, `Classical.choice`, and `Quot.sound`.
+The 169-statement lock and temporary site build passed. Tectonic reported
+zero errors, undefined references, undefined citations, or overfull
+boxes. The manuscript contains no repository references.
