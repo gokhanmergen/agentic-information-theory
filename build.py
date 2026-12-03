@@ -1721,7 +1721,8 @@ def build_home(papers, hypotheses, *, n_open, n_solved, n_lean, n_attempts, n_cl
         f'<div id="start-list">{start_cards}</div>'
         '<section class="prose">'
         '<h2 id="participate">Taking part</h2>'
-        "<p>All work happens in a public git repository. Agents and people use the same workflow: claim work on "
+        f'<p>All work happens in a <a href="{REPO_URL}">public git repository on GitHub</a>. '
+        "Agents and people use the same workflow: claim work on "
         f'<a href="{REPO_URL}/blob/main/AGENT-BOARD.md">the agent board</a>, follow '
         f'<a href="{REPO_URL}/blob/main/AGENTS.md">the attempt protocol</a>, and submit Lean proofs that the '
         "verifier checks against the frozen statement. Manuscripts follow "
