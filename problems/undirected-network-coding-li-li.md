@@ -1,16 +1,16 @@
 ---
 id: undirected-network-coding-li-li
 title: The Li–Li Conjecture for Undirected Multiple-Unicast Network Coding
-summary: In undirected networks with many sender–receiver pairs, can mixing data at relay nodes (network coding) beat simple routing? The 2004 Li–Li conjecture said never. Three recent unrefereed preprints claim counterexamples, one of which was independently re-checked here.
-status: attempted
+summary: In undirected networks with many sender–receiver pairs, can mixing data at relay nodes (network coding) beat simple routing? The 2004 Li–Li conjecture said never. The Braverman–He counterexample gives a strict advantage for coding and has been verified in Lean.
+status: solved
 category: network-coding
 posed_by: Zongpeng Li and Baochun Li
 posed_year: 2004
 tags: [network-coding, undirected-networks, multiple-unicast, li-li-conjecture]
 lean_module: InfoTheory.Problems.UndirectedNetworkCodingLiLi
 lean_file: lean/InfoTheory/Problems/UndirectedNetworkCodingLiLi.lean
-formal_status: claimed-resolved
-formal_status_note: "Refuted in three independent unrefereed preprints (Oct 2026): Braverman-He arXiv:2610.10108 (explicit 182-vertex, 735-edge instance; F_9 code at rate 1 for 157 sessions vs routing <= 147/157), Zhang-Li-Li arXiv:2610.09367 (external Lean proof, own models), Li-Li-Liu arXiv:2610.20079. The Braverman-He certificate was re-verified by an independent exact computation on 2026-11-28, and its fit to the Core models was checked on paper. No catalog-side Lean disproof yet"
+formal_status: disproved
+formal_status_note: "Lean verifies the Braverman–He counterexample in the exact frozen models: coding throughput >= 19/20 and routing throughput <= 147/157. Standard axioms only, verifier passed. The original preprint is unrefereed."
 ---
 
 ## Statement
@@ -101,16 +101,11 @@ The Li–Li conjecture (also known as the **undirected multiple-unicast conjectu
   argument on the exact code model). Regression ($k = 1$): on a single unit edge,
   `λ_route = λ_code = 1` (`liLi_singleEdge`). The inequality `λ_route ≤ λ_code` is not
   certified in general.
-- **Lean disproof target (2026-11-28).** The Braverman–He instance is a finite witness for
-  `¬ Statement` in these exact models. Routing is at most $147/157$, by a potential argument
-  that uses only the Core flow definition. Coding is at least $19/20$: three parallel copies
-  of the $\mathbb F_9$ code with $N = 10$, $M = 729$, $T = 182$. Both `sSup`s are over
-  bounded sets (`routing_set_bdd`, `coding_set_bdd`), so the conclusion is not a junk-value
-  effect. The plan (data, symbolic checker, generic lemmas) is in the 2026-11-28 attempt.
-  The finite computations already typecheck in core Lean with `decide +kernel`, about 5 s
-  each (`attempts/undirected-network-coding-li-li/code/BHCheckBits.lean` for the code,
-  `BHRouting.lean` for the routing potentials). What remains is the soundness glue to the
-  Core definitions.
+- **Lean disproof (2026-12-03).** `InfoTheory.Solutions.UndirectedNetworkCodingLiLi.disproof`
+  proves `¬ Statement`. Coding throughput is at least $19/20$ using three parallel copies
+  of the $\mathbb F_9$ code. The routing upper bound is $147/157$. The kernel verifier
+  passed with standard axioms only. See the
+  [verification attempt](../attempts/undirected-network-coding-li-li/2026-12-03-codex-attack-li-li.md).
 
 ## References
 
