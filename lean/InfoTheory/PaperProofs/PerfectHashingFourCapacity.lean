@@ -2,6 +2,7 @@ import InfoTheory.PaperProofs.PerfectHashingFourCapacitySupport.Thm3
 import InfoTheory.PaperProofs.PerfectHashingFourCapacitySupport.InnerCode
 import InfoTheory.PaperProofs.PerfectHashingFourCapacitySupport.Len2
 import InfoTheory.PaperProofs.PerfectHashingFourCapacitySupport.Tensorization
+import InfoTheory.PaperProofs.PerfectHashingFourCapacitySupport.Thm1B
 
 /-!
 # Lean proofs for "Improved Upper and Lower Bounds on the Zero-Error List-of-3 Capacity of the
@@ -13,12 +14,22 @@ the `sInf` of eventual upper bounds) of `InfoTheory.Problems.PerfectHashingFourC
 The coupling machinery (channel `W_{1/4}^{⊗ m}` on the prefix `{0, …, m-1}`, posterior law
 `pXY`, column frequencies `colFreq`) is that of `InfoTheory.Solutions.PerfectHashingFourCapacity`.
 
-Not formalized: the general-`b ≥ 5` extension (Remark `rem:general_b`); see
-`paper/perfect-hashing-four-capacity/REVIEW.md`.  Paper theorem numbers below are the paper's
+Lemmas 1–4 and Theorem 1 are proved for every integer `b ≥ 4` (`(b, 4)`-hash codes
+`IsB4HashCode`, rate `b4HashRate`, which are the catalog objects at `b = 4` by `rfl`); the original
+`b = 4` proofs on the catalog objects are kept.  Paper theorem numbers below are the paper's
 (Thm 2 = label `thm:tensorization`, Thm 3 = label `thm:mrrw1`, Thm 4 = label `thm:lower_bound`).
 
 | paper | Lean |
 |---|---|
+| `(b,4)`-hash codes and `R_(b,4)`; equal to the catalog objects at `b = 4` | `IsB4HashCode`, `b4HashRate`, `isB4HashCode_four`, `b4HashRate_four` |
+| Lemma 1, every `b ≥ 4` | `lemma1` |
+| Lemma 2, every `b ≥ 4` (prefix `S`): (1), (2) | `GenB.lemma2B_symm`, `GenB.lemma2B_marginal`, `GenB.lemma2B_collision` |
+| Lemma 3, every `b ≥ 4`: identity, (1), (2) | `GenB.lemma3B_identity`, `GenB.lemma3B_ind`, `GenB.lemma3B_sep` |
+| Lemma 3 proof: identity `(x - Q_{sep,b}(x))(1-2x) = φ_{sep,b}(x)` | `GenB.QsepB_sub_identity` |
+| Lemma 4, every `b ≥ 4` (+ equality at `u_b`) | `GenB.lemma4B_ind`, `GenB.lemma4B_sep`, `GenB.lemma4B_uniform` |
+| Lemma 4 proof: eq. (bivariate_tangent), `P₀(4+t)`, `P₁(4+t)` | `GenB.phiSepB_tangent_identity`, `GenB.P0_shift`, `GenB.P1_shift` |
+| Thm 1, every `b ≥ 4`: `R_(b,4) ≤ R^cc_(b,4)`; `R^cc_(4,4) = 9 log₂3/(8(3 log₂3+1))` | `GenB.theorem1B`, `GenB.rccB_four` |
+| Table II, column `R^cc_(b,4)`, `b = 4..8` | `GenB.table2_rcc` |
 | Lemma 1 at `b = 4` | `lemma1_b4` |
 | Lemma 2 at `b = 4` (prefix `S`), parts (1), (2) | `lemma2_symm`, `lemma2_marginal`, `lemma2_collision` |
 | Lemma 3 at `b = 4`: identity, (1), (2) | `lemma3_identity`, `lemma3_ind`, `lemma3_sep` |
@@ -59,6 +70,24 @@ run_cmd do
       ``InfoTheory.PaperProofs.PerfectHashingFourCapacity.theorem1_b4,
       ``InfoTheory.PaperProofs.PerfectHashingFourCapacity.theorem1_b4_numeric,
       ``InfoTheory.PaperProofs.PerfectHashingFourCapacity.Tensorization.hT_nonpos,
+      ``InfoTheory.PaperProofs.PerfectHashingFourCapacity.isB4HashCode_four,
+      ``InfoTheory.PaperProofs.PerfectHashingFourCapacity.b4HashRate_four,
+      ``InfoTheory.PaperProofs.PerfectHashingFourCapacity.lemma1,
+      ``InfoTheory.PaperProofs.PerfectHashingFourCapacity.GenB.lemma2B_symm,
+      ``InfoTheory.PaperProofs.PerfectHashingFourCapacity.GenB.lemma2B_marginal,
+      ``InfoTheory.PaperProofs.PerfectHashingFourCapacity.GenB.lemma2B_collision,
+      ``InfoTheory.PaperProofs.PerfectHashingFourCapacity.GenB.lemma3B_identity,
+      ``InfoTheory.PaperProofs.PerfectHashingFourCapacity.GenB.lemma3B_ind,
+      ``InfoTheory.PaperProofs.PerfectHashingFourCapacity.GenB.lemma3B_sep,
+      ``InfoTheory.PaperProofs.PerfectHashingFourCapacity.GenB.QsepB_sub_identity,
+      ``InfoTheory.PaperProofs.PerfectHashingFourCapacity.GenB.lemma4B_ind,
+      ``InfoTheory.PaperProofs.PerfectHashingFourCapacity.GenB.lemma4B_sep,
+      ``InfoTheory.PaperProofs.PerfectHashingFourCapacity.GenB.lemma4B_uniform,
+      ``InfoTheory.PaperProofs.PerfectHashingFourCapacity.GenB.phiSepB_tangent_identity,
+      ``InfoTheory.PaperProofs.PerfectHashingFourCapacity.GenB.hansel_coupling_psiB,
+      ``InfoTheory.PaperProofs.PerfectHashingFourCapacity.GenB.theorem1B,
+      ``InfoTheory.PaperProofs.PerfectHashingFourCapacity.GenB.rccB_four,
+      ``InfoTheory.PaperProofs.PerfectHashingFourCapacity.GenB.table2_rcc,
       ``InfoTheory.PaperProofs.PerfectHashingFourCapacity.Tensorization.single_letter,
       ``InfoTheory.PaperProofs.PerfectHashingFourCapacity.Tensorization.entropy_subadditive,
       ``InfoTheory.PaperProofs.PerfectHashingFourCapacity.tensorization_ineq,

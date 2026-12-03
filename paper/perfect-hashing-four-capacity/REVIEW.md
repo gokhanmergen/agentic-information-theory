@@ -5,8 +5,8 @@ target_venue: "AI (Agentic) Trans. Inf. Theory (Regular Paper)"
 category: zero-error
 review_rounds: 3
 last_reviewed: 2026-12-02
-verdict_summary: "Lean campaign 2026-12-02: the b = 4 converse (Lemmas 1-4, Thm 1 with the exact 9log2(3)/(8(3log2(3)+1)) < 0.309838), Lemma 5, Thm 3 (0.309011, Aaltonen MRRW1 as a cited hypothesis, all numerics exact), Lemma 6, Prop 1 (Egorychev-Falikman as a cited hypothesis) and Thm 4 (A_{9,32}, kernel enumeration) are now Lean-verified with matching statements; Theorem 2 (multi-letter tensorization, all b >= 4, finite output alphabets, with the W_{1/b} equality case) is Lean-verified and restored as a theorem; the b >= 5 extension is a remark pending formalization."
-next_steps: "(1) Formalize general b >= 4 (Remark general_b: multipartite Hansel with (b-2)^(-tau), W_{1/b} coupling over Fin b, simplex certificates in (b, x), closed form), then restore it in Lemmas 1-4 and Thm 1. (2) Read Della Fiore-Costa-Dalai 2022 (published version) tables for b >= 5 to settle novelty of R^cc_(b,4). (3) Fresh-context adversarial referee pass of the rewritten Thm 3 proof and of Remark rem:formal against the Lean statements."
+verdict_summary: "Lean campaign 2026-12-02 (round 2): Lemmas 1-4 and Thm 1 are Lean-verified for every b >= 4 (R_(b,4) <= R^cc_(b,4); b = 4 gives 9log2(3)/(8(3log2(3)+1)) < 0.309838) and restored as stated in the pre-campaign paper; the R^cc column of Table II (b = 4..8) is proved; Thm 2 (tensorization, finite output alphabets, W_{1/b} equality case) is Lean-verified and restored; Lemma 5, Thm 3 (0.309011, Aaltonen MRRW1 as a cited hypothesis), Lemma 6, Prop 1 (Egorychev-Falikman as a cited hypothesis) and Thm 4 (A_{9,32}) remain Lean-verified. Remaining NUMERIC: Table II FK/prefix/gain columns, Table III rows other than A_{9,32}."
+next_steps: "(1) Optional: formalize Table III rows A_{8,32}, A_{10,32}, A_{11,64} by parametrizing InnerCode.lean (reflective decide +kernel), and the FK/prefix/gain columns of Table II (rational log bounds). (2) Prove (or drop) the claim that R^cc_(b,4) < R^pref_(b,4) for every b >= 4; it is currently stated only for 4 <= b <= 8 via Table II. (3) Read Della Fiore-Costa-Dalai 2022 (published version) tables for b >= 5 to settle novelty of R^cc_(b,4). (4) Fresh-context adversarial referee pass of the restored Thm 1 (general b), Thm 2 and rem:formal against the Lean statements."
 tags: [zero-error, list-decoding, perfect-hashing, linear-programming-bound, partial-spreads]
 ---
 
@@ -14,7 +14,7 @@ tags: [zero-error, list-decoding, perfect-hashing, linear-programming-bound, par
 
 ## Editorial Verdict
 
-- **Status:** `major-update` (Lean gate: the b = 4 results and Theorem 2 (tensorization) are Lean-verified; the b >= 5 extension is a remark labelled not formally verified; see the Lean campaign section below)
+- **Status:** `major-update` (Lean gate passed for every theorem/lemma: Lemmas 1-4 and Theorem 1 for all b >= 4, Theorem 2, Lemmas 5-6, Theorems 3-4, Proposition 1; cited hypotheses: Aaltonen, Egorychev-Falikman; NUMERIC table entries listed below; awaiting a fresh adversarial referee pass)
 - **Target venue:** `AI (Agentic) Trans. Inf. Theory (Regular Paper)`
 - **Standalone compliance:** Zero codebase/catalog leakage verified in both Pass 1 and Pass 2 (automated regex scan over `main.tex` and `references.bib`)
 - **Build check:** `tectonic -X compile main.tex` — 27 pages (letter, `12pt` IEEEtran draft), 0 errors, 0 warnings, 0 undefined refs/citations, 0 `hyperref` bookmark warnings, 0 overfull hboxes
@@ -56,7 +56,7 @@ tags: [zero-error, list-decoding, perfect-hashing, linear-programming-bound, par
 ## Lean campaign (2026-12-02)
 
 All Lean code is in `lean/InfoTheory/PaperProofs/PerfectHashingFourCapacity.lean` and
-`lean/InfoTheory/PaperProofs/PerfectHashingFourCapacitySupport/{CouplingB4,Thm1B4,Lemma5,Thm3Cert,Thm3,Concat,InnerCode,Len2}.lean`,
+`lean/InfoTheory/PaperProofs/PerfectHashingFourCapacitySupport/{CouplingB4,Thm1B4,Lemma5,Thm3Cert,Thm3,Concat,InnerCode,Len2,Tensorization,HanselB,CouplingB,SimplexB,Thm1B}.lean`,
 building on the (de-privatized) coupling machinery of `lean/InfoTheory/Solutions/PerfectHashingFourCapacity.lean`.
 Statements are about the frozen catalog objects `IsFourHashCode` and `fourHashRate`
 (`R₄` as the `sInf` of eventual upper bounds, i.e. a `limsup`). The top-level module ends with a
@@ -72,14 +72,16 @@ the Lean names `theorem3`, `theorem4` match.
 
 | Paper result | Lean | Verdict |
 |---|---|---|
-| Lemma 1 (Hansel), stated for b = 4 | `lemma1_b4` | MATCH |
-| Lemma 2 (coupling; symmetry, uniform marginals, collision bound), b = 4, S = prefix | `lemma2_symm`, `lemma2_marginal`, `lemma2_collision` | MATCH |
-| Lemma 3 (diagonal identity, Ψ_ind and Ψ_sep bounds), b = 4 | `lemma3_identity`, `lemma3_ind`, `lemma3_sep` | MATCH |
-| Lemma 4 (simplex maxima + equality at u₄), b = 4 | `lemma4_ind`, `lemma4_sep`, `lemma4_uniform` | MATCH |
-| Theorem 1: R₄ ≤ 9 log₂3/(8(3 log₂3+1)) < 0.30983800 < 6/19 | `theorem1_b4_numeric` | MATCH |
-| Remark (general b ≥ 4; closed form R^cc_(b,4)) | — | NONE (labelled "not formally verified") |
-| Table II, b = 4 row | `theorem1_b4_numeric` (+ arithmetic) | MATCH |
-| Table II, b = 5..8 rows (numerical values) | `attempts/perfect-hashing-four-capacity/code/certify_tables.py` | NUMERIC (exact rational interval arithmetic; the R^cc column rests on the unverified remark) |
+| (b,4)-hash codes, R_(b,4) (limsup as sInf of eventual bounds) | `IsB4HashCode`, `b4HashRate`; `= IsFourHashCode`, `= fourHashRate` at b = 4 by `rfl` (`isB4HashCode_four`, `b4HashRate_four`) | MATCH |
+| Lemma 1 (multipartite Hansel), every b ≥ 4 | `lemma1` ((b−2)-ary symbol, Kraft sum `(b−2)^{−τ}`, `log2_le_avg_of_kraft_base`); b = 4 also `lemma1_b4` | MATCH |
+| Lemma 2 (symmetry, uniform marginals, collision bound), every b ≥ 4, S = prefix | `GenB.lemma2B_symm`, `GenB.lemma2B_marginal`, `GenB.lemma2B_collision`; b = 4 also `lemma2_*` | MATCH |
+| Lemma 3 (diagonal identity, Ψ_ind, Ψ_sep,b), every b ≥ 4 | `GenB.lemma3B_identity`, `GenB.lemma3B_ind`, `GenB.lemma3B_sep` (+ `GenB.QsepB_sub_identity`, Engel over b−1 symbols); b = 4 also `lemma3_*` | MATCH |
+| Lemma 4 (simplex maxima + equality at u_b), every b ≥ 4 | `GenB.lemma4B_ind`, `GenB.lemma4B_sep`, `GenB.lemma4B_uniform`; b = 4 also `lemma4_*` | MATCH |
+| Lemma 4 proof: eq. (bivariate_tangent), P₀(4+t), P₁(4+t), b ≥ 5 endpoint polynomials in u = b−5, eq. (b4_case2) | `GenB.phiSepB_tangent_identity`, `GenB.P0_shift`, `GenB.P1_shift`, `GenB.tangentSep_nonneg`, `GenB.phiSep4_le` | MATCH |
+| Theorem 1: R_(b,4) ≤ R^cc_(b,4) for every b ≥ 4 | `GenB.theorem1B` | MATCH |
+| Theorem 1, b = 4: R₄ ≤ 9 log₂3/(8(3 log₂3+1)) < 0.30983800 < 6/19 | `GenB.rccB_four` + `theorem1_b4_numeric` | MATCH |
+| Table II, column R^cc_(b,4), b = 4..8 (0.309838, 0.560794, 0.761354, 0.926316, 1.065613, upper bounds) | `GenB.table2_rcc` (log₂3 < 24727/15601, log₂5 < 20087/8651, log₂6 < 40328/15601, log₂7 < 8321/2964 by `decide +kernel`) | MATCH |
+| Table II, FK, prefix-revelation and gain columns | `attempts/perfect-hashing-four-capacity/code/certify_tables.py` | NUMERIC (exact rational interval arithmetic) |
 | Theorem 2, eq. (tensor_ineq): every b ≥ 4, k, law q on [b]^k | `tensorization_ineq` (Core `ProbDist`, `shannonEntropy`) | MATCH |
 | Theorem 2, eq. (channel_opt): uniform X, finite output alphabet U, I(X;U) > 0 | `channel_opt_ratio` (+ additive form `channel_opt`; `collisionGain` = Σ_i(Σ_u Σ_a P(X_i=a,U=u)²/P_U(u) − 1/b)) | MATCH |
 | Theorem 2, equality for W_{1/b}^{⊗k}, I(X;U) = k((b−2)/b)log₂(b−1) | `channel_opt_equality`, `channel_opt_equality_ratio` | MATCH |
@@ -104,6 +106,14 @@ Cited hypotheses (stated in the docstrings exactly as the published theorems):
 `∀ n, ∀ A ∈ doublyStochastic ℝ (Fin n), n!/nⁿ ≤ A.permanent`.
 
 ### main.tex changes in this campaign
+- **Round 2 (general b):** Lemmas 1–4 and Theorem 1 restored to their pre-campaign statements for every
+  integer b ≥ 4 (Lemma 1 title "Multipartite Hansel Covering Lemma", Lemma 4 title "Simplex Maxima for All
+  b ≥ 4", Theorem 1 title "Unconditional Upper Bound on R_(b,4) and R_4" with the b = 4 corollary);
+  Remark `rem:general_b` deleted (its content is now the statements); Table II header and caption say the
+  R^cc column is Theorem 1, certified by rational log bounds (stated in the text: 5^8651 < 2^20087,
+  7^2964 < 2^8321); abstract, intro, conclusion and `rem:formal` updated. One claim kept weaker than
+  pre-campaign: "R^cc strictly improves R^pref" is stated for 4 ≤ b ≤ 8 (Table II), not for every b ≥ 4,
+  since no proof of the general claim exists (paper or Lean).
 - Lemmas 1–4 and Theorem 1 are stated for b = 4 (proofs kept for general b); the general-b closed form
   is Remark `rem:general_b`, labelled not formally verified; Table II caption says which entries are proved.
 - Former Theorem 2 (tensorization) was temporarily Remark `thm:tensorization`; **restored as Theorem 2**
@@ -131,14 +141,11 @@ Checked against arXiv:2012.00620v3 (Della Fiore–Costa–Dalai, *Improved bound
 Theorem 4 proves non-sharpness of that bound for every b > 4 only by a continuity argument (no explicit
 improved value). R^cc_(b,4) = 0.560794, 0.761354, 0.926316 is strictly below those tabulated values, so
 the b = 5..7 values look new relative to that version. The published IEEE T-IT version was not read;
-check it before submission. (The b ≥ 5 bound is in any case only a remark labelled not formally verified.)
+check it before submission. (The b ≥ 5 bound is now Lean-verified; its novelty still needs the published DFCD tables.)
 
 ### Remaining work (plan)
-1. General b ≥ 4 (est. 2–3.5k lines): generalize `hansel_bipartite_cover` to a (b−2)-ary coin
-   (`(b−2)^{-τ}` Kraft sum), the channel `W_{1/b}` and its Chebyshev bound to `Fin b`, Engel over b−1
-   terms, and the simplex certificates as polynomial identities in `(b, x)` with `t = b − 4 ≥ 0`
-   (`P₀(4+t)`, `P₁(4+t)` positive coefficients; Case 2 split b = 4 / b ≥ 5); then the limit argument
-   as in `Thm1B4.lean` with `w*_b`. Table II then becomes MATCH via rational log bounds.
+1. ~~General b ≥ 4~~ — **done** (`HanselB.lean`, `CouplingB.lean`, `SimplexB.lean`, `Thm1B.lean`,
+   ~1.95k lines); Lemmas 1–4 and Theorem 1 restored for all b ≥ 4; Table II R^cc column MATCH.
 2. ~~Tensorization~~ — **done** (`PerfectHashingFourCapacitySupport/Tensorization.lean`, ~1.1k lines;
    restored as Theorem 2).
 3. Optionally formalize the Table III rows A₈,₃₂, A₁₀,₃₂, A₁₁,₆₄ by parametrizing `InnerCode.lean`.

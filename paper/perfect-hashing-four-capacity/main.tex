@@ -42,7 +42,7 @@ numerical computation and cross-checked by independent agents.}}
 \maketitle
 
 \begin{abstract}
-Determining the largest asymptotic rate $R_4$ of a perfect $4$-hash code---equivalently, the zero-error list-of-$3$ capacity of Elias's $4/3$ channel---is a long-standing open problem in zero-error information theory and combinatorics. Previously, the best known bounds were $0.049586 < R_4 \le 6/19 \approx 0.315789$. We tighten both bounds. On the converse side, we replace noiseless prefix revelation by a posterior-resampling coupling $X \to U \to Y$ through the memoryless $4$-ary symmetric channel at noise level $1/4$; combined with Hansel's covering lemma, conditional Cauchy--Schwarz, and exact rational tangent certificates on the probability simplex, this yields the elementary bound $R_4 \le \frac{9\log_2 3}{8(3\log_2 3 + 1)} < 0.309838 < 6/19$. Combining the coupling with Aaltonen's $4$-ary first linear programming bound via a non-uniformity excess trade-off sharpens this to $R_4 \le 0.309011$. On the achievability side, replacing the $[5, 2]_4$ Reed--Solomon inner code of Xing and Yuan with a $32$-word, length-$9$ $\mathbb{F}_2$-additive code arising from a maximal partial line spread of $\mathrm{PG}(4, 2)$ improves the lower bound to $R_4 \ge \frac{1}{27}\log_2\frac{16384}{6319} > 0.0509081$, and a permanent argument shows that length-$2$ inner distributions with uniform marginals cannot beat single-letter random coding. We also prove a multi-letter tensorization theorem: for every $b \ge 4$, the memoryless $b$-ary symmetric channel at noise level $1/b$ maximizes the collision gain per bit of mutual information over all block channels with uniform input, and we discuss the extension of the coupling bound to $(b, 4)$-hashing for $b \ge 5$.
+Determining the largest asymptotic rate $R_4$ of a perfect $4$-hash code---equivalently, the zero-error list-of-$3$ capacity of Elias's $4/3$ channel---is a long-standing open problem in zero-error information theory and combinatorics. Previously, the best known bounds were $0.049586 < R_4 \le 6/19 \approx 0.315789$. We tighten both bounds. On the converse side, we replace noiseless prefix revelation by a posterior-resampling coupling $X \to U \to Y$ through the memoryless $b$-ary symmetric channel at noise level $1/b$; combined with a multipartite Hansel covering lemma, conditional Cauchy--Schwarz, and exact bivariate rational tangent certificates on the $b$-simplex, this yields an explicit closed-form upper bound on the $(b, 4)$-hashing rate for every $b \ge 4$ and, at $b = 4$, the elementary bound $R_4 \le \frac{9\log_2 3}{8(3\log_2 3 + 1)} < 0.309838 < 6/19$. Combining the coupling with Aaltonen's $4$-ary first linear programming bound via a non-uniformity excess trade-off sharpens this to $R_4 \le 0.309011$. On the achievability side, replacing the $[5, 2]_4$ Reed--Solomon inner code of Xing and Yuan with a $32$-word, length-$9$ $\mathbb{F}_2$-additive code arising from a maximal partial line spread of $\mathrm{PG}(4, 2)$ improves the lower bound to $R_4 \ge \frac{1}{27}\log_2\frac{16384}{6319} > 0.0509081$, and a permanent argument shows that length-$2$ inner distributions with uniform marginals cannot beat single-letter random coding. We also prove a multi-letter tensorization theorem: for every $b \ge 4$, the memoryless $b$-ary symmetric channel at noise level $1/b$ maximizes the collision gain per bit of mutual information over all block channels with uniform input.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -65,7 +65,7 @@ On the achievability side, random coding with expurgation yields the classical p
 
 \subsection{Main Contributions}
 
-This paper narrows the interval for $R_4$ from both sides, and the converse argument extends to a closed-form bound for $(b, 4)$-hash codes with $b \ge 5$ (Remark~\ref{rem:general_b}). Our main results are summarized in Table~\ref{tab:history} and itemized below:
+This paper narrows the interval for $R_4$ from both sides, and the converse argument gives a closed-form bound for $(b, 4)$-hash codes for every $b \ge 4$ (Theorem~\ref{thm:b4_closed_form}). Our main results are summarized in Table~\ref{tab:history} and itemized below:
 
 \begin{table}[!t]
 \centering
@@ -90,11 +90,15 @@ Lower & \textbf{0.0509081} & $\dfrac{1}{27}\log_2\dfrac{16384}{6319}$ & \textbf{
 \end{table}
 
 \begin{enumerate}
-  \item \emph{Noisy-channel posterior-resampling converse for all $(b, 4)$-hashing (Theorem~\ref{thm:b4_closed_form}):} Viewing prefix conditioning as passing a uniform codeword $X \sim \Unif(C)$ through a noiseless-or-erased channel and resampling $Y \sim P_{X \mid U}$, we replace noiseless symbol revelation with a memoryless $b$-ary symmetric channel $W_\rho$ at the analytic optimum $\rho^* = 1/b$. Through a diagonal Hansel identity, conditional Cauchy--Schwarz (Engel's inequality), and exact rational tangent factorizations on the simplex, we prove for perfect $4$-hashing the elementary closed-form bound
+  \item \emph{Noisy-channel posterior-resampling converse for all $(b, 4)$-hashing (Theorem~\ref{thm:b4_closed_form}):} Viewing prefix conditioning as passing a uniform codeword $X \sim \Unif(C)$ through a noiseless-or-erased channel and resampling $Y \sim P_{X \mid U}$, we replace noiseless symbol revelation with a memoryless $b$-ary symmetric channel $W_\rho$ at the analytic optimum $\rho^* = 1/b$. Through a diagonal Hansel identity, conditional Cauchy--Schwarz (Engel's inequality), and exact bivariate rational tangent factorizations on the $b$-simplex $\Delta_b$, we prove unconditionally for every integer $b \ge 4$ that
+  \begin{equation}
+    R_{(b, 4)} \;\le\; \frac{(b-1)^2 (b-2) \log_2(b-1)\log_2(b-2)}{b\Bigl(b(b-1)\log_2(b-1) + (b-2)^2 \log_2(b-2)\Bigr)}.
+  \end{equation}
+  At $b = 4$, this yields the elementary closed-form bound
   \begin{equation}
     R_4 \;\le\; \frac{9\log_2 3}{8(3\log_2 3 + 1)} \;<\; 0.30983800 \;<\; \frac{6}{19},
   \end{equation}
-  improving $6/19$ by $0.005951$ bits per coordinate without invoking any external coding-theory bounds. The same argument, written for general $b$, gives the closed form $R_{(b,4)} \le R^{\mathrm{cc}}_{(b,4)}$ of~\eqref{eq:rcc_def} for every $b \ge 4$, which strictly improves the prefix-revelation bound of~\cite{DellaFioreCostaDalai2022}; this extension is recorded in Remark~\ref{rem:general_b} and is not formally verified.
+  improving $6/19$ by $0.005951$ bits per coordinate without invoking any external coding-theory bounds, and strictly improving the prefix-revelation bound of~\cite{DellaFioreCostaDalai2022} for every $4 \le b \le 8$ (Table~\ref{tab:b4_bounds}).
 
   \item \emph{Multi-letter tensorization and optimality of $W_{1/b}$ (Theorem~\ref{thm:tensorization}):} We prove that for every $b \ge 4$, every block length $k \ge 1$, and every channel $W : [b]^k \to \mathcal{U}$ with finite output alphabet, the collision-gain-per-bit efficiency $\sum_{i=1}^k (\|q_{u,i}\|_2^2 - 1/b) / (k\log_2 b - H(q_u))$ of each posterior $q_u$ is bounded above by $\frac{b-2}{(b-1)\log_2(b-1)}$, and so is the averaged efficiency of the channel, with equality attained by $W_{1/b}^{\otimes k}$. Thus Theorem~\ref{thm:b4_closed_form} represents the limit of channel-coupling plus Hansel bounds at uniform marginals.
 
@@ -140,10 +144,10 @@ and for any $m \ge 1$ and $x, u \in [b]^m$ at Hamming distance $d = d_H(x, u)$, 
   \;=\; b^{-m}\,(b-1)^{m - 2d}.
 \end{equation}
 
-Our converse proofs build on the following form of Hansel's covering lemma~\cite{Hansel1964,Korner1986,DalaiGuruswamiRadhakrishnan2020}, for which we include a short self-contained probabilistic proof. Lemmas~\ref{lem:hansel}--\ref{lem:simplex} and Theorem~\ref{thm:b4_closed_form} are stated for $b = 4$; their proofs are written for a general alphabet size $b \ge 4$ and are used in Remark~\ref{rem:general_b}.
+Our converse proofs build on the following multipartite extension of Hansel's covering lemma; see~\cite{Hansel1964,Korner1986,DalaiGuruswamiRadhakrishnan2020} for the bipartite version. We include a short self-contained probabilistic proof.
 
-\begin{lemma}[Hansel Covering Lemma]\label{lem:hansel}
-Let $b = 4$ and let $C \subseteq [b]^n$ be a $(b, 4)$-hash code of cardinality $M = |C| \ge 3$. For every pair of distinct codewords $x, y \in C$,
+\begin{lemma}[Multipartite Hansel Covering Lemma]\label{lem:hansel}
+Let $b \ge 4$ and let $C \subseteq [b]^n$ be a $(b, 4)$-hash code of cardinality $M = |C| \ge 3$. For every pair of distinct codewords $x, y \in C$,
 \begin{equation}\label{eq:hansel_pointwise}
   \frac{M - 2}{M}\log_2(M - 2)
   \;\le\; \log_2(b - 2)\sum_{i=1}^n \Prb_{Z \sim \Unif(C)}\!\bigl[x_i \neq y_i \text{ and } Z_i \notin \{x_i, y_i\}\bigr].
@@ -251,7 +255,7 @@ Fig.~\ref{fig:efficiency} illustrates $\eta_4(\rho)$ on $[0, 3/4)$. Crucially, p
 \subsection{Coupling Construction, Vanishing Collisions, and Separable Bounds}
 
 \begin{lemma}[Posterior-Resampling Coupling and Collision Bound]\label{lem:collision}
-Let $b = 4$, let $C \subseteq [b]^n$ be any nonempty code of size $M = |C|$, and let $S = \{1, \dots, m\} \subseteq [n]$ with $m \ge 1$ (any other $m$-subset of coordinates is reduced to this one by permuting coordinates). Draw $X \sim \Unif(C)$, pass its restriction $X_S \in [b]^m$ through $W_{1/b}^{\otimes m}$ to obtain $U \in [b]^m$, and draw $Y \sim P_{X \mid U}(\cdot \mid U)$ conditionally independently of $X$ given $U$. Then:
+Let $b \ge 4$, let $C \subseteq [b]^n$ be any nonempty code of size $M = |C|$, and let $S = \{1, \dots, m\} \subseteq [n]$ with $m \ge 1$ (any other $m$-subset of coordinates is reduced to this one by permuting coordinates). Draw $X \sim \Unif(C)$, pass its restriction $X_S \in [b]^m$ through $W_{1/b}^{\otimes m}$ to obtain $U \in [b]^m$, and draw $Y \sim P_{X \mid U}(\cdot \mid U)$ conditionally independently of $X$ given $U$. Then:
 \begin{enumerate}
   \item The joint distribution $P_{X,Y}$ is symmetric ($P_{X,Y}(x, y) = P_{X,Y}(y, x)$) and satisfies $X \sim \Unif(C)$ and $Y \sim \Unif(C)$.
   \item For every $\eta \in (0, 1/b)$,
@@ -365,10 +369,10 @@ Multiplying $(x - Q_{\mathrm{sep}, b}(x))$ by $(1 - 2x)$ gives $\phi_{\mathrm{se
 
 \subsection{Exact Simplex Maximization via Bivariate Rational Certificates}
 
-Remarkably, both separable functionals $\Psi_{\mathrm{ind}}(p)$ and $\Psi_{\mathrm{sep}, b}(p)$ attain their global maxima over the simplex $\Delta_b$ at the uniform distribution $u_b = (1/b, \dots, 1/b)$. We state this for $b = 4$; the proof below is written for every integer $b \ge 4$.
+Remarkably, both separable functionals $\Psi_{\mathrm{ind}}(p)$ and $\Psi_{\mathrm{sep}, b}(p)$ attain their global maxima over the entire $b$-simplex $\Delta_b$ at the uniform distribution $u_b = (1/b, \dots, 1/b)$ for every integer $b \ge 4$.
 
-\begin{lemma}[Simplex Maxima]\label{lem:simplex}
-For $b = 4$ and every probability vector $p \in \Delta_b$,
+\begin{lemma}[Simplex Maxima for All $b \ge 4$]\label{lem:simplex}
+For every integer $b \ge 4$ and every probability vector $p \in \Delta_b$,
 \begin{equation}\label{eq:simplex_bounds}
   \Psi_{\mathrm{ind}}(p) \;\le\; \frac{(b - 1)(b - 2)}{b^2},
   \qquad
@@ -463,15 +467,15 @@ For an integer $b \ge 4$ define
   R_{(b, 4)}^{\mathrm{cc}} \;\triangleq\; \frac{(b - 1)^2 (b - 2)\log_2(b - 1)\log_2(b - 2)}{b\Bigl(b(b - 1)\log_2(b - 1) + (b - 2)^2 \log_2(b - 2)\Bigr)}.
 \end{equation}
 
-\begin{theorem}[Unconditional Upper Bound on $R_4$]\label{thm:b4_closed_form}
-For perfect $4$-hashing,
+\begin{theorem}[Unconditional Upper Bound on $R_{(b, 4)}$ and $R_4$]\label{thm:b4_closed_form}
+For every integer $b \ge 4$, the $(b, 4)$-hashing rate satisfies $R_{(b, 4)} \le R_{(b, 4)}^{\mathrm{cc}}$, with $R_{(b, 4)}^{\mathrm{cc}}$ defined in~\eqref{eq:rcc_def}. In particular, for perfect $4$-hashing ($b = 4$),
 \begin{equation}\label{eq:r4_closed_form}
   R_4 \;\le\; \frac{9\log_2 3}{8(3\log_2 3 + 1)} \;<\; 0.30983800 \;<\; \frac{6}{19}.
 \end{equation}
 \end{theorem}
 
 \begin{IEEEproof}
-We write the proof for general $b \ge 4$ (it is used in Remark~\ref{rem:general_b}); for Theorem~\ref{thm:b4_closed_form} set $b = 4$, where $R_{(4,4)}^{\mathrm{cc}} = \frac{9\log_2 3}{8(3\log_2 3 + 1)}$. Define the balancing prefix fraction
+Define the balancing prefix fraction
 \begin{equation}
   w^* \;\triangleq\; \frac{(b - 1)^2 \log_2(b - 2)}{b(b - 1)\log_2(b - 1) + (b - 2)^2 \log_2(b - 2)} \;\in\; (0, 1).
 \end{equation}
@@ -507,26 +511,23 @@ Letting $k \to \infty$, we have $\Prb[X \neq Y] \to 1$, $\frac{M_k - 2}{M_k}\fra
 \begin{equation}
   R_{(b, 4)}^{\mathrm{cc}} + \varepsilon \;\le\; \limsup_{k \to \infty} R(C_k) \;\le\; R_{(b, 4)}^{\mathrm{cc}},
 \end{equation}
-a contradiction. Finally, $\frac{9\log_2 3}{8(3\log_2 3 + 1)}$ is increasing in $\log_2 3$, and $3^{15601} < 2^{24727}$ gives $\log_2 3 < \frac{24727}{15601}$, whence $\frac{9\log_2 3}{8(3\log_2 3 + 1)} < \frac{9 \cdot 24727}{8(3 \cdot 24727 + 15601)} < 0.30983800 < 6/19$.
+a contradiction. Finally, at $b = 4$ we have $\log_2(b-2) = 1$ and $R_{(4,4)}^{\mathrm{cc}} = \frac{9\log_2 3}{8(3\log_2 3 + 1)}$, which is increasing in $\log_2 3$, and $3^{15601} < 2^{24727}$ gives $\log_2 3 < \frac{24727}{15601}$, whence $\frac{9\log_2 3}{8(3\log_2 3 + 1)} < \frac{9 \cdot 24727}{8(3 \cdot 24727 + 15601)} < 0.30983800 < 6/19$.
 \end{IEEEproof}
 
-\begin{remark}[General $b \ge 4$; not formally verified]\label{rem:general_b}
-The proofs of Lemmas~\ref{lem:hansel}--\ref{lem:simplex} and Theorem~\ref{thm:b4_closed_form} use only $b \ge 4$. Read verbatim for an integer $b \ge 4$, they give Lemmas~\ref{lem:hansel}--\ref{lem:simplex} for $(b, 4)$-hash codes (with $\log_2(b-2)$ in~\eqref{eq:hansel_pointwise}) and the closed-form bound $R_{(b, 4)} \le R_{(b, 4)}^{\mathrm{cc}}$ of~\eqref{eq:rcc_def}. Unlike the case $b = 4$, this extension to $b \ge 5$ has not been formally verified.
-\end{remark}
 
-Table~\ref{tab:b4_bounds} evaluates $R_{(b,4)}^{\mathrm{cc}}$ (Theorem~\ref{thm:b4_closed_form} for $b = 4$, Remark~\ref{rem:general_b} for $b \ge 5$) for $4 \le b \le 8$ alongside the Fredman--Koml\'os bound $\frac{(b-1)(b-2)}{b^2}\log_2(b-2)$ and the prefix-revelation bound for $(b, 4)$-hashing~\cite{DalaiGuruswamiRadhakrishnan2020,DellaFioreCostaDalai2022},
+Table~\ref{tab:b4_bounds} evaluates Theorem~\ref{thm:b4_closed_form} for $4 \le b \le 8$; since $R^{\mathrm{cc}}_{(b,4)}$ is increasing in $\log_2(b-1)$ and $\log_2(b-2)$, its printed values follow from $\log_2 3 < \frac{24727}{15601}$ and from $\log_2 5 < \frac{20087}{8651}$ and $\log_2 7 < \frac{8321}{2964}$, which hold because $5^{8651} < 2^{20087}$ and $7^{2964} < 2^{8321}$. The table compares it with the Fredman--Koml\'os bound $\frac{(b-1)(b-2)}{b^2}\log_2(b-2)$ and with the prefix-revelation bound for $(b, 4)$-hashing~\cite{DalaiGuruswamiRadhakrishnan2020,DellaFioreCostaDalai2022},
 \begin{equation}
   R_{(b, 4)}^{\mathrm{pref}} \;=\; \frac{(b - 1)(b - 2)\log_2 b\,\log_2(b - 2)}{b^2 \log_2 b + (b - 1)(b - 2)\log_2(b - 2)}.
 \end{equation}
-While Della Fiore, Costa, and Dalai~\cite{DellaFioreCostaDalai2022} established non-sharpness of $R_{(b, 4)}^{\mathrm{pref}}$ for $b \ge 5$ (and left $b = 4$ open), Theorem~\ref{thm:b4_closed_form} provides an explicit closed-form strict improvement over $R_{(4, 4)}^{\mathrm{pref}} = 6/19$, and Remark~\ref{rem:general_b} indicates the same for $5 \le b \le 8$ (Table~\ref{tab:b4_bounds}).
+While Della Fiore, Costa, and Dalai~\cite{DellaFioreCostaDalai2022} established non-sharpness of $R_{(b, 4)}^{\mathrm{pref}}$ for $b \ge 5$ (and left $b = 4$ open), Theorem~\ref{thm:b4_closed_form} provides an explicit, unconditional closed-form strict improvement over $R_{(b, 4)}^{\mathrm{pref}}$ for every $4 \le b \le 8$ (Table~\ref{tab:b4_bounds}).
 
 \begin{table}[!t]
 \centering
-\caption{Comparison of Closed-Form Upper Bounds on $R_{(b, 4)}$ for $4 \le b \le 8$ (Bits per Coordinate, Outward-Rounded Up; Gains Rounded Down). All Entries Are Numerically Proved in Exact Rational Interval Arithmetic; the Column $R^{\mathrm{cc}}_{(b,4)}$ Is a Proved Bound for $b = 4$ (Theorem~\ref{thm:b4_closed_form}) and Rests on Remark~\ref{rem:general_b} (Not Formally Verified) for $b \ge 5$}
+\caption{Comparison of Closed-Form Upper Bounds on $R_{(b, 4)}$ for $4 \le b \le 8$ (Bits per Coordinate, Outward-Rounded Up; Gains Rounded Down). The Column $R^{\mathrm{cc}}_{(b,4)}$ Is the Bound of Theorem~\ref{thm:b4_closed_form}, Its Printed Values Being Certified by Rational Upper Bounds on $\log_2 3$, $\log_2 5$, $\log_2 7$; the Other Columns Are Certified in Exact Rational Interval Arithmetic}
 \label{tab:b4_bounds}
 \begin{tabular}{@{}ccccc@{}}
 \toprule
-$b$ & Fredman--Koml\'os~\cite{FredmanKomlos1984} & Prefix Revelation~\cite{DellaFioreCostaDalai2022} & $R^{\mathrm{cc}}_{(b,4)}$ ($W_{1/b}$) & Gain over $R_{(b, 4)}^{\mathrm{pref}}$ \\
+$b$ & Fredman--Koml\'os~\cite{FredmanKomlos1984} & Prefix Revelation~\cite{DellaFioreCostaDalai2022} & Theorem~\ref{thm:b4_closed_form} ($W_{1/b}$) & Gain over $R_{(b, 4)}^{\mathrm{pref}}$ \\
 \midrule
 $4$ & $0.375000$ & $0.315790$ ($6/19$) & $\mathbf{0.309838}$ & $0.005951$ \\
 $5$ & $0.760783$ & $0.573029$ & $\mathbf{0.560794}$ & $0.012234$ \\
@@ -600,7 +601,7 @@ Finally, for $W_{1/b}^{\otimes k}$ with uniform input, $U$ is uniform on $[b]^k$
 \begin{remark}[Scope of Channel Couplings and Formal Verification]\label{rem:formal}
 Theorem~\ref{thm:tensorization} implies that at uniform coordinate marginals, no choice of coupling channel $W : [b]^k \to \mathcal{U}$ can improve upon the bound of Theorem~\ref{thm:b4_closed_form} within the Hansel framework; moreover, introducing a degraded channel $X \to U \to V$ to draw $Z \sim P_{X \mid V}$ subtracts $I(X; V)$ from the conditional entropy $H(Z \mid V)$ and empirically offers no improvement over $V = \perp$. To move past $0.309838$ at $b = 4$, one must invoke an additional global distance constraint, which we carry out in Section~\ref{sec:mrrw1}.
 
-Supplementary material accompanying this manuscript contains a Lean~4 formalization~\cite{deMouraUllrich2021}, checked by the Lean kernel using only the standard axioms, of the following results exactly as stated here: Lemmas~\ref{lem:hansel}--\ref{lem:simplex} and Theorem~\ref{thm:b4_closed_form} for $b = 4$ (with $S$ a prefix in Lemma~\ref{lem:collision}); Theorem~\ref{thm:tensorization}, with the inequality $h_b \le 0$, the logarithm bounds~\eqref{eq:log_bounds}, and the equality case for $W_{1/b}^{\otimes k}$; Lemma~\ref{lem:distance_excess}; Theorem~\ref{thm:mrrw1}, with Aaltonen's bound~\eqref{eq:mrrw1} entering as an explicit hypothesis; Lemma~\ref{lem:xy_concat}; Proposition~\ref{prop:len2_barrier}, with the Egorychev--Falikman theorem entering as an explicit hypothesis; and Theorem~\ref{thm:lower_bound}, whose finite enumerations are carried out by the kernel. All numerical constants in these statements are proved in exact rational arithmetic. Not formally verified are Remark~\ref{rem:general_b} (the extension to $b \ge 5$) and the entries of Tables~\ref{tab:b4_bounds} and~\ref{tab:additive_codes} other than those for $b = 4$ and for $A_{9,32}$; these table entries are numerically proved by exact integer and rational interval arithmetic in a supplementary script.
+Supplementary material accompanying this manuscript contains a Lean~4 formalization~\cite{deMouraUllrich2021}, checked by the Lean kernel using only the standard axioms, of the following results exactly as stated here: Lemmas~\ref{lem:hansel}--\ref{lem:simplex} and Theorem~\ref{thm:b4_closed_form} for every integer $b \ge 4$ (with $S$ a prefix in Lemma~\ref{lem:collision}), including the polynomial identities~\eqref{eq:bivariate_tangent} and~\eqref{eq:b4_case2} and the expansions of $P_0(4+t)$ and $P_1(4+t)$, together with the column $R^{\mathrm{cc}}_{(b,4)}$ of Table~\ref{tab:b4_bounds}; Theorem~\ref{thm:tensorization}, with the inequality $h_b \le 0$, the logarithm bounds~\eqref{eq:log_bounds}, and the equality case for $W_{1/b}^{\otimes k}$; Lemma~\ref{lem:distance_excess}; Theorem~\ref{thm:mrrw1}, with Aaltonen's bound~\eqref{eq:mrrw1} entering as an explicit hypothesis; Lemma~\ref{lem:xy_concat}; Proposition~\ref{prop:len2_barrier}, with the Egorychev--Falikman theorem entering as an explicit hypothesis; and Theorem~\ref{thm:lower_bound}, whose finite enumerations are carried out by the kernel. All numerical constants in these statements are proved in exact rational arithmetic. Not formally verified are the Fredman--Koml\'os, prefix-revelation, and gain columns of Table~\ref{tab:b4_bounds} and the entries of Table~\ref{tab:additive_codes} other than those for $A_{9,32}$; these table entries are numerically proved by exact integer and rational interval arithmetic in a supplementary script.
 \end{remark}
 
 \section{Sharpened Upper Bound via Aaltonen's \texorpdfstring{$q = 4$}{q = 4} Linear Programming Bound}\label{sec:mrrw1}
@@ -839,7 +840,7 @@ We have tightened the asymptotic bounds on the zero-error list-of-$3$ capacity o
 \begin{equation}
   0.0509081 \;<\; R_4 \;\le\; 0.309011,
 \end{equation}
-via a noisy-channel posterior-resampling coupling at $\rho^* = 1/4$, whose noise level is optimal among all block channels at uniform marginals (Theorem~\ref{thm:tensorization}) and whose extension to $R_{(b, 4)} \le R_{(b, 4)}^{\mathrm{cc}}$ for $b \ge 5$ (Remark~\ref{rem:general_b}) awaits formal verification, and by $\F_2$-additive partial-spread inner codes on the achievability side.
+via a noisy-channel posterior-resampling coupling at $\rho^* = 1/4$, which yields $R_{(b, 4)} \le R_{(b, 4)}^{\mathrm{cc}}$ for every $b \ge 4$ (Theorem~\ref{thm:b4_closed_form}) and whose noise level is optimal among all block channels at uniform marginals (Theorem~\ref{thm:tensorization}), and by $\F_2$-additive partial-spread inner codes on the achievability side.
 
 Three natural open problems emerge directly from this work:
 \begin{enumerate}
