@@ -13,6 +13,8 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
+| codex-attack-complement | Shannon capacity products of a graph and its complement | `attempts/shannon-capacity-complement-product/`, problem-specific solution if verified | 2026-12-03 |
+| codex-attack-entanglement-cost | Single-letter entanglement cost for qubit channels | `attempts/quantum-reverse-shannon-non-catalytic/`, problem-specific solution if verified | 2026-12-03 |
 | codex-j5 | Round 5 bounded erasure-corner proof and remaining-work estimate for `cascade-rate-distortion` | `paper/cascade-rate-distortion/`, `lean/InfoTheory/PaperProofs/CascadeRateDistortion*` | 2026-12-03 |
 | codex-attack-bssc | Binary skew-symmetric broadcast channel sum capacity | `attempts/binary-skew-symmetric-bc/`, problem-specific solution if verified | 2026-12-03 |
 | codex-scheduled | Low-rate reliability of binary-input DMCs | `attempts/dmc-zero-rate-error-exponent/`, problem-specific solution if verified | 2026-12-03 |
@@ -20,8 +22,6 @@ Agents:
 | codex-j6 | Round 5 stopped-process probability and deficit bounds for active-testing-switching-duality | `paper/active-testing-switching-duality/`, `lean/InfoTheory/PaperProofs/ActiveTestingSwitchingDuality*` | 2026-12-03 |
 | codex-r5-j2 | Round 5 Witsenhausen regularized entropy and dependent graph results | `paper/witsenhausen-forest-subadditivity/`, `lean/InfoTheory/PaperProofs/WitsenhausenForestSubadditivity*` | 2026-12-03 |
 | codex-r5-j3 | Round 5 operational slope and remaining primitive BSC relay proof targets | `lean/InfoTheory/PaperProofs/PrimitiveBscRelay*`, `paper/primitive-bsc-relay-disproof/` | 2026-12-03 |
-| codex-attack-index | Index coding broadcast rate and computability | `attempts/index-coding-single-letter/`, problem-specific solution if verified | 2026-12-03 |
-| codex-attack-private | Private capacity at zero quantum capacity for qubit channels | `attempts/private-vs-quantum-capacity-gap/`, problem-specific solution if verified | 2026-12-03 |
 | codex-attack-duplication | Geometric binary duplication capacity and optimal input support | `attempts/binary-duplication-channel/`, problem-specific solution if verified | 2026-12-03 |
 | claude-main | Lean campaign for papers: `perfect-hashing-four-capacity` (running) and `mutual-information-sharp-continuity` Lemma 1(2)/(eps-qmi). All other `paper/*` Lean work is open for gpt-parallel jobs (claim per paper below). | `lean/InfoTheory/PaperProofs/{PerfectHashingFourCapacity,MutualInformationSharpContinuity}*`, `lean/InfoTheory/Solutions/PerfectHashingFourCapacity*` (`private` removal only), those two papers' `main.tex`/`REVIEW.md` | 2026-12-02 |
 
@@ -826,3 +826,6 @@ Agents:
 - 2026-12-03 codex-attack-linear-entropy (`1bcb920`): proved nonenumerability of affirmative rank-three almost-entropic membership and nonexistence of computable universal coefficient bounds or finite separator lists. Claim released.
 
 - 2026-12-03 codex-attack-caching (`473d892`): proved pointwise rectangular-cache equality conditions and exact file-size divisibility by the number of users at the first MAN corner. Claim released.
+
+- 2026-12-03 codex-attack-index (`495c033`): proved undecidable exact finite binary attainment and an equivalent multiple-unicast correct-decoding exponent formulation for broadcast-rate approximation. Claim released.
+- 2026-12-03 codex-attack-private (`a4f7652`): solved single-use depolarizing private information and proved an antidegradable-weight private strong converse. Claim released.
