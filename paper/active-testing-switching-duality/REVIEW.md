@@ -64,6 +64,45 @@ maximal-inequality and time-window steps of Lemma 3.
 standard Lean axioms. The exponential-constant certificate, 169-file
 statement lock, and temporary site build passed.
 
+### Round 5 Phase A probability bounds
+
+The finite-horizon maximal and local stage estimates are now checked in
+Lean. No result changed scope. The seven manuscript theorem, lemma and
+proposition blocks are byte-identical to their Round 4 versions.
+
+| Checked component | Lean theorem | Verdict |
+|---|---|---|
+| Nonnegative supermartingale stopped at the first threshold crossing or the deterministic cap | `bounded_supermartingale_crossing` | MATCH |
+| Causal reward maximum with the two-sided exponential bound and horizon \(N\) | `CausalTrace.causal_reward_absolute_crossing` | MATCH |
+| Optimized exponential factor at \(d=g/(16r)\), \(t=d/(2KN)\) | `phaseA_optimized_exponential` | MATCH |
+| Bad landing at a stage under the causal epoch comparison laws, on paths without global-cap interruption | `phaseA_stage_bad_landing_probability` | MATCH |
+
+The proof uses the filtration of causal histories. Integrating the
+normalized exponential against each single-action kernel gives a
+one-step supermartingale inequality and proves integrability by
+induction. The bounded stopping argument is valid for adaptive action
+selection. The union bound uses at most \(r^2\) epoch and coordinate
+pairs, and the optimized exponent gives the explicit bound
+\(2r^2u^{-12}\) with \(N=\lceil2u
+ceil\) and
+\(C^2\ge144K(16r)^2\). The theorem states the comparison-law and
+path update hypotheses separately. Constructing these laws from the
+actual policy at random epoch entry, and deriving the uniform
+small-parameter moment bound from the manuscript's centered MGF
+assumptions, remain to be wired into the complete asymptotic theorem.
+The global-cap, cleanup, and switching arguments are still open in
+Lean. The full coverage table above remains applicable.
+
+The concentration results use no cited theorem as a Lean premise.
+The manuscript's Shevtsova citation remains arXiv:1111.6554v1,
+Corollary 1 and the left-continuous CDF convention in Eq. (1).
+
+Verification passed for the 7,807-job scoped Lake build, separate
+`lake env leanchecker` replays of the main and probability modules,
+and all 47 headline axiom reports. Tectonic reported zero errors,
+undefined references or citations, and overfull boxes. The 169-file
+statement lock, temporary site build, and standalone scan passed.
+
 ### Round 4 Phase A proof repair
 
 The cyclic achievability proof now uses deterministic scales
