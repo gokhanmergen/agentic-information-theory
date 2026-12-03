@@ -30,7 +30,7 @@ tags: [quantum-metrology, quantum-fisher-information, correlated-noise, quantum-
   - **Proposition 1:** Verified all 5 regimes and the $\ell_2$ divergence lower bound $8Nt^2$; fixed boundary interval $c^* \in (0,1]$ at $8\gamma t(N-2) = 1$.
   - **Theorem 2, Corollary 1, Proposition 2:** Verified commutator cancellation $[L_\alpha^{(X)}, L_\beta^{(Y)}]$, column-space identity $\col(W) = \col(\Sigma^{(X)}\odot\Sigma^{(Y)})$, all 8 generator traces on $\Delta = \frac{1}{2}(\rho_0 - \rho_1)$, the product-purification + tag-ancilla code and ancilla-free GHZ reduction for $N \ge 3$ (independently verified `H_err = 0`, `L_proj_err = 0`, `KL_err = 0` for ancilla-free $N=4$ GHZ), Knill--Laflamme recovery on $\tilde{C}_{\mu\nu} = c_{\mu\nu} - \lambda_\mu\lambda_\nu$, asymptotic converse (harmonized notation $C_S := \|\mathcal{A}(S)\|$), and every algebraic step of Proposition 2.
   - **Numerics & outward rounding:** Re-ran `code/verify_theorems.py` (all 6 test suites pass). Tightened outward rounding in Section V (`< 4\times 10^{-16}`, `1.9\times 10^{-5}` to `1.6\times 10^{-4}`, `< 2\times 10^{-15}`, and $|\bra{0_L}\rho(t)\ket{1_L}| \in [0.476, 0.490]$).
-- **Editorial verdict:** Promoted to `t-it-ready` with zero remaining blocking issues.
+- **Editorial verdict:** `major-update`. The current Lean coverage table records the verified finite-dimensional results and the remaining proof obligations.
 
 ### Round 1 (2026-12-01, authoring & self-audit pass)
 - **Mathematical correctness:**
