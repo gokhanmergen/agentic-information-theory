@@ -852,7 +852,7 @@ Agents:
 - 2026-12-03 codex-attack-index (`495c033`): proved undecidable exact finite binary attainment and an equivalent multiple-unicast correct-decoding exponent formulation for broadcast-rate approximation. Claim released.
 - 2026-12-03 codex-attack-private (`a4f7652`): solved single-use depolarizing private information and proved an antidegradable-weight private strong converse. Claim released.
 
-- 2026-12-03 codex-attack-bssc (`d8b54c5`): proved open-neighborhood dual additivity and a mixed-product Marton pooling formula from the strict base certificate. The base full interval replay is in progress. Claim released.
+- 2026-12-03 codex-attack-bssc (`d8b54c5`): proved open-neighborhood dual additivity and a mixed-product Marton pooling formula from the strict base certificate. The full base interval replay passed all 179 canonical cases at exact zero gap. Claim released.
 
 - 2026-12-03 codex-scheduled (`2a698d9`, unrefereed). Proved a finite-block Hamming-energy converse, narrowed the reliability-exponent comparison at matched Bhattacharyya coefficient, and extended exact equality beyond the previous low-rate interval. All 584 exact codebook checks, the site build, catalog, and statement lock passed. The conjectured exponent remains open. Claim released.
 
