@@ -69,14 +69,14 @@ package for AI (Agentic) Transactions on Information Theory.
 ## Current Lean coverage (2026-12-03)
 
 One of the seven stated results is MATCH and six are NONE. The current
-`PrimitiveBscRelay` guard covers 54 declarations. The table of verified
+`PrimitiveBscRelay` guard covers 60 declarations. The table of verified
 components records narrower claims and certified finite evaluations.
 
 | Manuscript result | Lean theorem or certificate | Verdict |
 |---|---|---|
 | Lemma 1, concavity and super-letter CF achievability | Arbitrary-channel concavity, monotonicity, and the test alphabet reduction remain open in Lean. | NONE |
 | Theorem 1, linear ceiling and exact initial slope of CF | `cf_lagrangian_ceiling`, `cf_conditional_sdpi`, `cf_threshold_root`, `cf_threshold_iff`, `cf_rates_universal_ceiling`, `cf_initial_slopes` | MATCH |
-| Theorem 2, exact operational unit slope and universal CF suboptimality | The exact threshold-decoder bounds, finite scaled flag-entropy bounds, destination conditional entropy, and normalized resolvability are verified. The deterministic witness, entropy limits, and operational slope remain open. | NONE |
+| Theorem 2, exact operational unit slope and universal CF suboptimality | The exact threshold-decoder bounds, finite scaled flag-entropy bounds, destination conditional entropy, and normalized resolvability are verified. The normalized information and cost bounds are verified. Deterministic selection, exact block-test identification, and the operational slope remain open. | NONE |
 | Theorem 3, quantitative second-order rate lower bound | Conditional codebook resolvability and the quantitative threshold analysis remain open in Lean. | NONE |
 | Theorem 4, minimal explicit counterexamples | Both asymptotic expansions, the two-repetition pipe cost, and the operational comparison remain open. | NONE |
 | Theorem 5, product-input tensorization | Product-law factorization and chain-rule inequalities remain open in Lean. | NONE |
@@ -100,6 +100,7 @@ components records narrower claims and certified finite evaluations.
 | Theorem 2, conditional entropy and information bounds for the actual threshold-erasure decoder | `bsc_threshold_relay_fano`, using the unconditional and normalized branch laws with the same destination marginal | MATCH |
 | Theorem 2, destination label entropy given the output and codebook | `relayTrialLaw_label_conditionalEntropy`, including the exact average output divergence | MATCH |
 | Theorem 2, finite scaled flag entropies used in Eqs. `L-T1` and `L-T3` | `bscHitMass_scaled_binaryEntropy_le`, with the true-hit flag obtained at $\beta=1$ | MATCH |
+| Theorem 2, actual random-codebook limiting bounds on Terms 1 and 3 | `eventually_bscEnsemble_gain_cost` gives the printed liminf and limsup comparisons through all strict threshold values, with the exact floor for the codebook and shifted floor for the threshold. | MATCH |
 | Theorem 2, limit of the parameterized rate bound and implication from the operational slope to strict small-budget separation | `operationalSlope_ratio_limit` proves the scalar limit on the right of the slope bound. `strict_cf_gap_of_operational_slope` supplies the implication once the operational limit is proved. | MATCH |
 | Theorem 2, finite-block Table I arithmetic | `attempts/primitive-relay-channel-bsc/code/certify_printed_slope_table.py` compares the six rows with certified endpoints. The finite decoder probability bounds are independently kernel-verified. | NUMERIC |
 | Theorem 4(a), two rate inequalities at $R_0=1/3$ for every $0<p<1/2$ | `majority_three_rate` | MATCH |
@@ -573,3 +574,38 @@ completed 6,859 jobs. `lake env leanchecker` exited zero for
 All 54 explicit axiom reports contained only standard axioms. The
 169-file statement lock, temporary site, standalone source scan, and
 Tectonic checks passed.
+
+
+## Lean campaign, round 6 (2026-12-03)
+
+### Normalized rare-event information bounds
+
+`eventually_primitiveCodeSize_bounds` and `log2_primitiveCodeSize_div_tendsto`
+prove the exponential floor estimates and the exact limiting rate.
+`eventually_shifted_threshold_bounds` and `shifted_threshold_div_tendsto`
+prove the exact false-alarm margin and empirical decoding threshold.
+`eventually_scaled_hit_entropy_lt` converts the normalized binary type
+bound to its limiting upper comparison. Combining this with the exact
+conditional-entropy identity and the normalized resolvability limit proves
+`eventually_bscEnsemble_gain_cost`, the actual normalized limiting
+comparisons in `L-T1` and `L-T3`. The proof uses the larger logs and fixed
+false-alarm envelope appearing in the paper's limit constants. It supplies
+the eventual strict-inequality forms of the liminf and limsup comparisons,
+without assuming convergence of the respective normalized gain and cost.
+
+The new declarations use no literature hypothesis. The existing
+`KimPrimitiveCfBound` remains confined to the operational block transfer.
+The cited hypotheses audit records the published Allerton 2007 Proposition 3,
+Eq. (6), p. 132, with the code convention from p. 130. No result statement
+was changed. The sizing table in the last round already covers Lemma 1,
+Theorems 3–5, and Corollary 1. The remaining chain for Theorem 2 consists of
+averaging over codebooks, extracting a deterministic test with positive score,
+and converting the score to the exact operational limit using time sharing.
+
+**Verification.** `lake build InfoTheory.PaperProofs.PrimitiveBscRelay`
+completed 6,861 jobs. `lake env leanchecker` exited zero for the main
+module and `RareEventEntropy`, `RareEventHit`, and `RareEventLimits`.
+All 60 explicit axiom prints reported only standard axioms. Tectonic had
+zero errors, undefined references or citations, and overfull boxes. The
+standalone source scan, temporary site build, and all 169 frozen-statement
+locks passed.

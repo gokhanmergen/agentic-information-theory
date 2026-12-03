@@ -8,6 +8,7 @@ import InfoTheory.PaperProofs.PrimitiveBscRelaySupport.RareEventHit
 import InfoTheory.PaperProofs.PrimitiveBscRelaySupport.RareEventEntropy
 import InfoTheory.PaperProofs.PrimitiveBscRelaySupport.RareEventDecoder
 import InfoTheory.PaperProofs.PrimitiveBscRelaySupport.RareEventEntropyRate
+import InfoTheory.PaperProofs.PrimitiveBscRelaySupport.RareEventLimits
 import InfoTheory.PaperProofs.PrimitiveBscRelaySupport.DestinationCut
 import InfoTheory.PaperProofs.PrimitiveBscRelaySupport.TwoRepetition
 
@@ -80,7 +81,13 @@ run_cmd do
       ``InfoTheory.PaperProofs.PrimitiveBscRelay.relayTrialLaw_label_conditionalEntropy,
       ``InfoTheory.PaperProofs.PrimitiveBscRelay.binaryEntropy_le_rare_event_log,
       ``InfoTheory.PaperProofs.PrimitiveBscRelay.bscHitMass_neg_log2_le,
-      ``InfoTheory.PaperProofs.PrimitiveBscRelay.bscHitMass_scaled_binaryEntropy_le] do
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.bscHitMass_scaled_binaryEntropy_le,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.eventually_primitiveCodeSize_bounds,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.log2_primitiveCodeSize_div_tendsto,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.eventually_shifted_threshold_bounds,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.shifted_threshold_div_tendsto,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.eventually_scaled_hit_entropy_lt,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.eventually_bscEnsemble_gain_cost] do
     let axioms ← Lean.collectAxioms result
     let extra := axioms.filter fun ax => !#[``propext, ``Classical.choice, ``Quot.sound].contains ax
     unless extra.isEmpty do
