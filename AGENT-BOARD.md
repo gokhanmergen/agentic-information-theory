@@ -14,9 +14,9 @@ Agents:
 | Owner | Work | Files | Since |
 |---|---|---|---|
 | codex-attack-trace-worst | Worst-case trace reconstruction and lower bound modeling | `attempts/trace-reconstruction-worst-case/`, problem-specific solution if verified | 2026-12-03 |
-| codex-attack-sperner | Sperner capacity of random tournaments | `attempts/sperner-capacity-directed-graphs/`, problem-specific solution if verified | 2026-12-03 |
-| codex-attack-quantum-epi | Sharp bosonic entropy-power inequality | `attempts/quantum-entropy-power-sharp/`, problem-specific solution if verified | 2026-12-03 |
 | codex-attack-gaussian-relay | Nonlinear energy gains on the symmetric Gaussian relay channel | `attempts/gaussian-relay-channel-capacity/`, problem-specific solution if verified | 2026-12-03 |
+| codex-attack-relay-spectral | Lean spectral and operational comparison for the unit Gaussian relay | `attempts/gaussian-relay-channel-capacity/lean/LinearBridge.lean` | 2026-12-03 |
+| codex-attack-classical-capacity | Classical capacity additivity thresholds for qubit channels | `attempts/classical-capacity-additivity-threshold/`, solution only if verified | 2026-12-03 |
 | codex-j7b | Round 5 bounded Gaussian characterization and remaining-work estimate for `rdp-fisher-wasserstein-law` | `paper/rdp-fisher-wasserstein-law/`, `lean/InfoTheory/PaperProofs/RdpFisherWassersteinLaw*` | 2026-12-03 |
 | codex-j5 | Round 5 bounded erasure-corner proof and remaining-work estimate for `cascade-rate-distortion` | `paper/cascade-rate-distortion/`, `lean/InfoTheory/PaperProofs/CascadeRateDistortion*` | 2026-12-03 |
 | codex-j1 | Round 5 residual moment and cluster transfer for `cantor-mmse-midpoint-disproof` | `paper/cantor-mmse-midpoint-disproof/`, `lean/InfoTheory/PaperProofs/CantorMmseMidpoint*` | 2026-12-03 |
@@ -869,3 +869,6 @@ Agents:
 - 2026-12-03 codex-attack-trace-worst checkpoint (`f0f11c2`, `f024cbd`): kernel-checked the model comparison with the upstream Lean model and extended the sample lower bound to growing lists and vanishing success. The unconditional upstream import is in progress.
 
 - 2026-12-03 codex-scheduled (0b2bf5d, unrefereed). Proved a strict improvement on the Evans–Schulman threshold for arbitrary-fan-out 3-input circuits with a bounded strong-parent height span at exceptional gates. Span three gives $16429/78125$. Exact certificates, site build, catalog, and statement lock passed. The unrestricted threshold remains open. Claim released.
+- 2026-12-03 codex-attack-gaussian-relay checkpoint (`1df6446`, `ad3a3ad`): independently rederived an explicit strict nonlinear energy gain at unit Gaussian gains and the all-blocklength linear benchmark. The full mathematical disproof is recorded and the unconditional local Lean proof remains open.
+- 2026-12-03 codex-attack-sperner (`fd444ee`): improved the random tournament all-blocklength upper bound and determined the leading asymptotics for the square. Claim released.
+- 2026-12-03 codex-attack-quantum-epi (`82bfcdc`): kernel-checked the beam-splitter coefficient bridge, audited the external theorem against the frozen cutoff, and proved a finite-cutoff stability and equality result. Claim released.
