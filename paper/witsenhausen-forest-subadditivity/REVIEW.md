@@ -493,7 +493,7 @@ and the final bound at `k = 1` is equality.
 | Corollary 1, full one-sided tightness result | `corollary1_singleLetter` and `corollary1_or_capacity` verify two components | NONE |
 | Corollary 2, complementary-entropy subadditivity | `corollary2` with the audited coding and entropy-splitting inputs | MATCH |
 | Corollary 3, strong-square bounds and consequences | Parts (a)–(c) of Theorem 2 supply the bounds via point laws at two | NONE |
-| Theorem 3, analytic caterpillar separation | The three independence claims in (a) match. `cubic_theta_eq` proves the exact identity in (b) from the finite polynomial certificate and the audited Lovász Theorems 8–9. `cubic_log_card_div_theta_le_rate` proves the rate lower bound used in (c). The mixed-rate specialization in (c) remains. | NONE |
+| Theorem 3, analytic caterpillar separation | The three independence claims in (a), `cubic_theta_eq` for (b), and `theorem3_caterpillar_separation` for (c). The spectral identities use audited Lovász Theorems 8–9. The finite characteristic polynomial and scalar comparisons are certified below. | MATCH |
 | Finite cubic-period and caterpillar comparisons in Theorem 3 | `code/certify_caterpillar.py`, also certifies the full 13-vertex adjacency characteristic polynomial by integer arithmetic | NUMERIC |
 | Lemma 3, two-factor and iterated fractional clique-slice bounds | `indepNumber_strongProd_le_fractional`, `strongPower_cliqueSlice_one_step`, `strongPower_cliqueSlice_iterate` | MATCH |
 | Theorem 4, all powers, capacity and asymptotic chromatic number | `theorem4_indepNumber`, `theorem4_shannonCapacity`, `theorem4_asymptoticChromatic` with the audited vertex-transitive identity | MATCH |
@@ -577,7 +577,7 @@ the temporary site build, and all 169 statement locks passed.
 | Corollary 1, full one-sided tightness result | `corollary1_singleLetter` and `corollary1_or_capacity` verify two components | NONE |
 | Corollary 2, complementary-entropy subadditivity | `corollary2` with the audited coding and entropy-splitting inputs | MATCH |
 | Corollary 3, strong-square bounds and consequences | Parts (a)–(c) of Theorem 2 supply the bounds via point laws at two | NONE |
-| Theorem 3, analytic caterpillar separation | The three independence claims in (a) match. `cubic_theta_eq` proves the exact identity in (b) from the finite polynomial certificate and the audited Lovász Theorems 8–9. `cubic_log_card_div_theta_le_rate` proves the rate lower bound used in (c). The mixed-rate specialization in (c) remains. | NONE |
+| Theorem 3, analytic caterpillar separation | The three independence claims in (a), `cubic_theta_eq` for (b), and `theorem3_caterpillar_separation` for (c). The spectral identities use audited Lovász Theorems 8–9. The finite characteristic polynomial and scalar comparisons are certified below. | MATCH |
 | Finite cubic-period and caterpillar comparisons in Theorem 3 | `code/certify_caterpillar.py`, also certifies the full 13-vertex adjacency characteristic polynomial by integer arithmetic | NUMERIC |
 | Lemma 3, two-factor and iterated fractional clique-slice bounds | `indepNumber_strongProd_le_fractional`, `strongPower_cliqueSlice_one_step`, `strongPower_cliqueSlice_iterate` | MATCH |
 | Theorem 4, all powers, capacity and asymptotic chromatic number | `theorem4_indepNumber`, `theorem4_shannonCapacity`, `theorem4_asymptoticChromatic` with the audited vertex-transitive identity | MATCH |
@@ -716,8 +716,8 @@ locks, the source scan, and the temporary site build passed.
 | Theorem 2, all three Euler–forest bounds | `theorem2a_euler_rate`, `theorem2b_euler_entropy` with the two audited coding and packing inputs, `theorem2c_euler_capacity` | MATCH |
 | Corollary 1, full one-sided tightness result | `corollary1_singleLetter` and `corollary1_or_capacity` verify two components | NONE |
 | Corollary 2, complementary-entropy subadditivity | `corollary2` with the audited coding and entropy-splitting inputs | MATCH |
-| Corollary 3, strong-square bounds and consequences | Theorem 2 supplies the point-law bounds, and `self_complementary_transitive_powers` proves the exact self-complementary capacity and even-block independence numbers | NONE |
-| Theorem 3, analytic caterpillar separation | The three independence claims in (a) match. `cubic_theta_eq` proves the exact identity in (b) from the finite polynomial certificate and the audited Lovász Theorems 8–9. `cubic_log_card_div_theta_le_rate` proves the rate lower bound used in (c). The mixed-rate specialization in (c) remains. | NONE |
+| Corollary 3, strong-square bounds and consequences | `corollary3_chromatic`, `corollary3_entropy`, `corollary3_capacity`, `corollary3_rate_of_tight`, `corollary3_entropy_of_tight`, `entropy_tight_at_m_le_two`, `corollary3_self_complementary_capacity`, and the checked Paley, pentagon, blowup and disjoint-copy instances | MATCH |
+| Theorem 3, analytic caterpillar separation | The three independence claims in (a), `cubic_theta_eq` for (b), and `theorem3_caterpillar_separation` for (c). The spectral identities use audited Lovász Theorems 8–9. The finite characteristic polynomial and scalar comparisons are certified below. | MATCH |
 | Finite cubic-period and caterpillar comparisons in Theorem 3 | `code/certify_caterpillar.py`, also certifies the full 13-vertex adjacency characteristic polynomial by integer arithmetic | NUMERIC |
 | Lemma 3, two-factor and iterated fractional clique-slice bounds | `indepNumber_strongProd_le_fractional`, `strongPower_cliqueSlice_one_step`, `strongPower_cliqueSlice_iterate` | MATCH |
 | Theorem 4, all powers, capacity and asymptotic chromatic number | `theorem4_indepNumber`, `theorem4_shannonCapacity`, `theorem4_asymptoticChromatic_proved` | MATCH |
@@ -789,3 +789,32 @@ axiom reports list only `propext`, `Classical.choice`, and `Quot.sound`.
 Tectonic reported zero errors, undefined references or citations, and
 overfull boxes. The statement lock, source scan, and caterpillar
 certificate passed.
+
+### Strong squares and caterpillar separation
+
+`StrongSquare` specializes each Euler–forest theorem to the point mass
+at block length two. The entropy proof at a possible block length of
+one uses the two iid coordinate marginals to give the block entropy
+inequality needed to attain the same rate at length two. Projection
+and inclusion graph homomorphisms preserve the rates and fractional
+costs of independent blowups and disjoint copies. Multiplication by
+a quadratic nonresidue is a complement isomorphism on each finite-field
+Paley graph, and translations give vertex transitivity. Lovász's
+complement formula and Knuth's OR-product identity finish the exact
+two-factor capacity assertion.
+
+`CaterpillarRate` specializes the rate bound to the exact weights
+`(0,0,1)` and `(1/3,2/3)` and transports both block rates along the
+coordinate blowups. The independence numbers and vertex-transitive
+fractional formula give the precise log arguments. The theorem derives
+the analytic inequalities from exactly the scalar comparisons in
+`CubicCaterpillarArithmetic`. These comparisons are established by
+the certificate's rational root enclosure and logarithm intervals
+with an explicit geometric error bound.
+
+The scoped build completed 6,941 jobs. The main module,
+`StrongSquare`, and `CaterpillarRate` passed separate kernel replays.
+The thirteen headline axiom reports list only `propext`,
+`Classical.choice`, and `Quot.sound`. Tectonic reported zero errors,
+undefined references or citations, and overfull boxes. Both exact
+arithmetic scripts, the source scan, and all 169 statement locks passed.

@@ -1,3 +1,5 @@
+import InfoTheory.PaperProofs.WitsenhausenForestSubadditivitySupport.StrongSquare
+import InfoTheory.PaperProofs.WitsenhausenForestSubadditivitySupport.CaterpillarRate
 import InfoTheory.PaperProofs.WitsenhausenForestSubadditivitySupport.CubicSpectrum
 import InfoTheory.PaperProofs.WitsenhausenForestSubadditivitySupport.TransitiveFractional
 import InfoTheory.PaperProofs.WitsenhausenForestSubadditivitySupport.CoordinateCeiling
@@ -41,12 +43,13 @@ against the repository's frozen definitions `strongPower`, `indepNumber`, `IsInd
 | Thm 3(a), `α(F^{⊠3}) ≥ 13` | `theorem3a_alpha_cube_ge` |
 | (replaces Thm 3(a)'s clique search) `α(G) ≤ 2 → α(G^{⊠2}) ≤ 5` | `ramsey_alpha_sq_le_five` |
 | Thm 3(b), least adjacency eigenvalue and exact theta formula | `cubic_least_adjacency_eigenvalue`, `cubic_theta_eq` |
-| Thm 3(c), rate lower bound from theta | `cubic_log_card_div_theta_le_rate` |
+| Thm 3(c), strict caterpillar separation | `theorem3_caterpillar_separation`, `cubic_log_card_div_theta_le_rate` |
 | Thm 3, `H₀ = {x³ : x ≠ 0}` and `H₁ ∪ H₂ = 2H₀ ∪ 4H₀` | `theorem3_cubicResidues`, `theorem3_diffs` |
 | Cor 1, eq. (one-sided-hbar), `H̄(F ∪ G) ≤ H(F) + H̄(G)` | `corollary1_hbar` |
 | Cor 1, eq. (one-sided-hbar), `H̄(F ∪ G) ≤ H̄(F) + H(G)` | `corollary1_hbar'` |
 | Cor 1, colouring form `H̄(F ∪ G) ≤ log₂ m + H̄(G)` | `corollary1_hbar_coloring` |
 | `H̄(G, P) ≤ H(G, P)` (used in the proof of Cor 2) | `hbar_le_korner` |
+| Cor 3, strong-square bounds and consequences | `corollary3_chromatic`, `corollary3_entropy`, `corollary3_capacity`, `corollary3_self_complementary_capacity` |
 | Cor 1, eq. (one-sided-hbar), single-letter entropy | `corollary1_singleLetter` |
 | Cor 2, all graphs and input distributions in the statement | `corollary2` |
 | Cor 2, instances `χ(F)θ(F) = |V|`, `P` uniform, `G` arbitrary | `corollary2_uniform_instance` |
@@ -301,6 +304,25 @@ run_cmd do
       ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.hbar_multipartite_uniform,
       ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.statement_instance_cluster,
       ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.statement_instance_multipartite,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.corollary3_rate,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.corollary3_chromatic,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.corollary3_entropy,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.corollary3_capacity,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.corollary3_rate_of_tight,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.corollary3_entropy_of_tight,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.self_complementary_transitive_square_tight,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.corollary3_self_complementary_capacity,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.square_tight_isomorphicCopies,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.square_tight_indepBlowup,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.paleyGraph_vertexTransitive,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.paleyGraph_self_complementary,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.square_tight_paley,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.square_tight_pentagon,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.graphEntropyBlockRate_two_le_one,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.entropy_tight_at_m_le_two,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.fractionalBlockRate_comap_snd,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.caterpillar_euler_rate,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.theorem3_caterpillar_separation,
       ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.realAdjacency_hermitian,
       ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.cubic_least_adjacency_eigenvalue,
       ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.cubic_greatest_adjacency_eigenvalue,
