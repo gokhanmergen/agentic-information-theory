@@ -13,6 +13,7 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
+| codex-j5 | Round 5 bounded erasure-corner proof and remaining-work estimate for `cascade-rate-distortion` | `paper/cascade-rate-distortion/`, `lean/InfoTheory/PaperProofs/CascadeRateDistortion*` | 2026-12-03 |
 | codex-attack-bssc | Binary skew-symmetric broadcast channel sum capacity | `attempts/binary-skew-symmetric-bc/`, problem-specific solution if verified | 2026-12-03 |
 | codex-scheduled | Low-rate reliability of binary-input DMCs | `attempts/dmc-zero-rate-error-exponent/`, problem-specific solution if verified | 2026-12-03 |
 | codex-j1 | Round 5 residual moment and cluster transfer for `cantor-mmse-midpoint-disproof` | `paper/cantor-mmse-midpoint-disproof/`, `lean/InfoTheory/PaperProofs/CantorMmseMidpoint*` | 2026-12-03 |
