@@ -14,10 +14,10 @@ Agents:
 | Owner | Work | Files | Since |
 |---|---|---|---|
 | codex-scheduled | Zauner SIC-POVM conjecture and Weyl–Heisenberg fiducial constraints | `attempts/sic-povm-zauner/`, solution only if verified | 2026-12-03 |
-| codex-wave-md | Zhang–Berger optimality for two-channel multiple descriptions | `attempts/multiple-descriptions-general/`, solution only if verified | 2026-12-03 |
-| codex-wave-npt | NPT bound entanglement, all-copy proof and local Lean integration | `attempts/npt-bound-entanglement/`, solution only if verified | 2026-12-03 |
-| codex-wave-gaussian-ic | Two-user Gaussian interference capacity | `attempts/gaussian-interference-channel/`, solution only if verified | 2026-12-03 |
-| codex-wave-polar | Fixed-kernel polar-code scaling on the BSC | `attempts/polar-code-scaling-exponent/`, solution only if verified | 2026-12-03 |
+| codex-wave-feedback-reliability | Fixed-length BSC feedback reliability | `attempts/bsc-feedback-reliability-function/`, solution only if verified | 2026-12-03 |
+| codex-wave-depolarizing | Qubit depolarizing capacity and zero-capacity threshold | `attempts/quantum-capacity-depolarizing/`, solution only if verified | 2026-12-03 |
+| codex-wave-entropy-decision | Decidability of four-variable almost-entropic membership | `attempts/entropy-region-decidability/`, solution only if verified | 2026-12-03 |
+| codex-wave-explicit-list | Explicit binary list-decodable codes near capacity | `attempts/explicit-list-decodable-binary/`, solution only if verified | 2026-12-03 |
 | codex-attack-graph-entropy | Subadditivity of graph entropy and related product rates | `attempts/graph-entropy-subadditivity/`, solution only if verified | 2026-12-03 |
 | codex-attack-awgn-support | Support of amplitude-constrained Gaussian capacity optimizers | `attempts/amplitude-constrained-awgn-support/`, solution only if verified | 2026-12-03 |
 | codex-attack-qubit-superactivation | Superactivation of zero-capacity qubit channels | `attempts/superactivation-qubit-channels/`, solution only if verified | 2026-12-03 |
@@ -937,3 +937,8 @@ Agents:
 - 2026-12-03 codex-wave-spectrum (`f8b2dda`): constructed a decidable Strassen preorder with a noncomputable interval endpoint and characterized asymptotic order on one-graph expressions by weak algebraic thresholds. The catalog, statement lock, and site build passed. General Shannon-capacity computability remains open. Claim released.
 
 - 2026-12-03 codex-wave-lcc (`5ba3ef0`): showed logarithmic generator-column nullity is necessary on a positive fraction of local-correction query sets, and bounded the worst-case advantage of a randomized single parity. The exact finite checks and catalog checks passed. Unrestricted polylogarithmic correction remains open. Claim released.
+
+- 2026-12-03 codex-wave-gaussian-ic (`94e4af2`): characterized the operational high-SNR sum offset by a regularized entropy supremum and found the full Gaussian Han–Kobayashi offset. Exact capacity-region equality remains open. Claim released.
+- 2026-12-03 codex-wave-md (`d1843a3`): sharpened the binary operational quartic bound and derived the exact Zhang–Berger quadratic coefficient at positive central distortion. The operational exponent remains open. Claim released.
+- 2026-12-03 codex-wave-polar (`de16594`): independently audited the mathematical fixed-kernel proof and quantified the near-two exponent for all finite-output binary memoryless symmetric channels. Full Lean formalization remains open. Claim released.
+- 2026-12-03 codex-wave-npt (`80cbbc9`): constructed states with almost all partial-transpose eigenvalues negative and the exact finite-horizon extremum. Local conditional Werner certificates kernel-replayed. The unconditional upstream proof port remains open. Claim released.
