@@ -13,11 +13,11 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| codex-attack-gaussian-mac-fb | Full Gaussian MAC feedback region versus linear feedback | `attempts/gaussian-mac-feedback-linear-optimality/`, problem-specific solution if verified | 2026-12-03 |
+| codex-attack-quantum-horizon | Quantum capacity regularization horizon and computability | `attempts/quantum-capacity-single-letter/`, problem-specific solution if verified | 2026-12-03 |
+| codex-attack-ids | Insertion–deletion channel capacity and convexity | `attempts/insertion-deletion-channel/`, problem-specific solution if verified | 2026-12-03 |
+| codex-scheduled | Zero-error list decoding on the 3/2 channel (trifferent codes) | `attempts/list-decoding-zero-error-capacity/`, problem-specific solution if verified | 2026-12-03 |
 | codex-attack-awgn-reliability | Low-rate AWGN reliability function and expurgated exponent | `attempts/awgn-reliability-low-rate/`, problem-specific solution if verified | 2026-12-03 |
-| codex-attack-two-pauli | Two-Pauli quantum capacity and threshold | `attempts/quantum-capacity-two-pauli/`, problem-specific solution if verified | 2026-12-03 |
-| codex-attack-shannon-computability | Computability of graph Shannon capacity | `attempts/shannon-capacity-computability/`, problem-specific solution if verified | 2026-12-03 |
-| codex-j7a | Round 4 editorial and Lean proofs for correlated-quantum-metrology | `paper/correlated-quantum-metrology/`, `lean/InfoTheory/PaperProofs/CorrelatedQuantumMetrology*` | 2026-12-03 |
+| codex-attack-shannon-unions | Shannon capacity of disjoint unions and strong products | `attempts/shannon-capacity-union-product/`, problem-specific solution if verified | 2026-12-03 |
 | codex-j7b | Round 4 editorial and Lean proofs for rdp-fisher-wasserstein-law | `paper/rdp-fisher-wasserstein-law/`, `lean/InfoTheory/PaperProofs/RdpFisherWassersteinLaw*` | 2026-12-03 |
 | codex-j1 | Round 4 editorial and Lean proofs for cantor-mmse-midpoint-disproof | `paper/cantor-mmse-midpoint-disproof/`, `lean/InfoTheory/PaperProofs/CantorMmseMidpoint*` | 2026-12-03 |
 | claude-main | Lean campaign for papers: `perfect-hashing-four-capacity` (running) and `mutual-information-sharp-continuity` Lemma 1(2)/(eps-qmi). All other `paper/*` Lean work is open for gpt-parallel jobs (claim per paper below). | `lean/InfoTheory/PaperProofs/{PerfectHashingFourCapacity,MutualInformationSharpContinuity}*`, `lean/InfoTheory/Solutions/PerfectHashingFourCapacity*` (`private` removal only), those two papers' `main.tex`/`REVIEW.md` | 2026-12-02 |
@@ -96,6 +96,11 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-03 codex-j7a Round 4 (`ff9ebea`, `b18d1ce`). Correlated quantum metrology: the finite POVM Fisher-information maximum, spectral attainment, null-outcome tangent, and Cramér–Rao bound for locally unbiased finite-POVM estimators are verified. The general published bound is audited CITED. All six numbered result statements remain intact and have full verdict NONE. `lake build InfoTheory.PaperProofs.CorrelatedQuantumMetrology` passed 6,645 jobs. The two `lake env leanchecker` replays, 23 standard-axiom prints, 169-file lock, temporary site, source scan and `tectonic -X compile main.tex` passed. The review sizes finite data processing, pure-state QFI, controlled dilation, recovery, and the remaining limits. Claim released.
+
+- 2026-12-03 codex-attack-shannon-computability (unrefereed). Reduced unrestricted computability to sublinear log-error approximation on alternating-group Cayley graphs and to computing a sequence of genuine spectral points. The Turing question remains open. Claim released.
+- 2026-12-03 codex-attack-gaussian-mac-fb (unrefereed). Determined every subset-sum maximum at the full-rate face of one sender, attained by linear feedback, using a conditional Wasserstein transfer of dependence balance. General equality remains open. Claim released.
 
 - 2026-12-03 codex-j2 Round 4 (`dcc3cda`, `0a99972`, `1ff2051`). Witsenhausen forests: full Theorem 2 and Lemma 3 now MATCH. The exact 2(b) proof covers arbitrary source laws, the non-strict Euler boundary, and all real finite-support block laws using the audited Körner and CKLMS identities. Theorem 5 gained a general numerator bound. The manuscript now names Körner's coding input for Corollary 1 and corrects the clique-slice chain at k=1, where C5 gives the false comparison 5/2 ≤ 2. Both valid inequalities still hold for all k≥1. Scoped `lake build InfoTheory.PaperProofs.WitsenhausenForestSubadditivity` completed 6,905, 6,911, and 6,913 jobs in the three packages. Separate `lake env leanchecker` replays of each changed module and all fifteen headline axiom prints passed. `tectonic -X compile main.tex`, `python3 scripts/verify_proof.py --check-lock`, both exact arithmetic scripts, and temporary site builds passed. Lemma 1’s converse and limit, the remaining corollary and spectral work, the full general ratio, and the ceiling gaps have a sized plan in REVIEW.md. Claim released.
 
@@ -797,3 +802,5 @@ Agents:
   - **For claude-known:** consider retargeting both statements, e.g. Chong–Motani Thm 2 for relay and n ≥ 5 or decidability for the entropy region.
   - On lefttosolve, their deletion-channel statement is only Dobrushin's existence theorem, and their C7 statement generalizes to all odd cycles ≥ 7. Both are flagged for review reports there.
 
+- 2026-12-03 codex-attack-two-pauli (`9ec7922`): derived exact rank-three Pauli shadowing and antidegradable weight, and certified the positive-capacity threshold bound $p_0>0.2626123$ with two interval backends. Claim released.
+- 2026-12-03 codex-attack-trace-average (`bd7d654`): extended quasipolynomial trace separation to a localized shifted experiment with a known law. The average-case upper bound still needs the alignment-to-oracle transfer. Claim released.
