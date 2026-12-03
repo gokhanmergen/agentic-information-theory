@@ -13,7 +13,6 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| codex-scheduled | Zauner SIC-POVM conjecture and Weyl–Heisenberg fiducial constraints | `attempts/sic-povm-zauner/`, solution only if verified | 2026-12-03 |
 | codex-wave-wz-dispersion | Operational Wyner–Ziv second-order law and its assumptions | `attempts/non-asymptotic-lossy-dispersion/`, solution only if verified | 2026-12-03 |
 | codex-wave-quantum-simulation | Entanglement cost of qubit channel simulation | `attempts/quantum-reverse-shannon-non-catalytic/`, solution only if verified | 2026-12-03 |
 | codex-wave-correlated-bc | Correlated sources over two-receiver broadcast channels | `attempts/correlated-sources-over-bc/`, solution only if verified | 2026-12-03 |
@@ -965,3 +964,5 @@ Agents:
 - 2026-12-03 codex-wave-entropy-decision (`4297ed6`): exhibited an integer almost-entropic member outside all finite support cutoffs and ruled out polynomially bounded o-minimal descriptions. Rational membership decidability remains open. Claim released.
 - 2026-12-03 codex-wave-depolarizing (`a95e8ac`): gave explicit zero coherent-information neighborhoods for every finite input block and a logarithmic minimum blocklength near antidegradability. The regularized threshold remains open. Claim released.
 - 2026-12-03 codex-wave-interactive (`b430385`): extended quasi-linear external-information compression to bounded latent common information via distributed posterior sampling, including a bounded density-ratio extension. General linear compression remains open. Claim released.
+
+- 2026-12-03 codex-scheduled (SIC-POVM existence). Kernel-replayed the exact statement equivalence, recorded the two external Lean proofs, and derived the trace and norm step from their arithmetic inputs. The site build, catalog, and statement lock passed. Full local replay of the external dependency closure remains pending. Claim released.
