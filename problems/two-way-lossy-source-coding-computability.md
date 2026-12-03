@@ -103,6 +103,8 @@ within $\varepsilon$ of $R_{\mathrm{sum}}^*$ is known.
   alternating convex-envelope fixed point is known in general, the algorithmic computability of
   $R_{\mathrm{sum}}^*(P, d_1, d_2, D_1, D_2)$ remains open.
 
+- **Mathematical computability and a fixed-alphabet complexity bound:** The December 2, 2026 attempts give two-sided rate certificates with a halting guarantee. The December 3 follow-up bounds the needed polynomial degree explicitly and estimates the penalized envelope by rational linear programming. For fixed source alphabets it yields a polynomial-time decision algorithm under the frozen unary encoding. The Lean proof remains open.
+
 ## References
 
 - A. H. Kaspi, "Two-way source coding with a fidelity criterion," *IEEE Trans. Inf. Theory*,
