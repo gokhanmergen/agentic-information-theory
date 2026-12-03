@@ -1,3 +1,4 @@
+import InfoTheory.PaperProofs.WitsenhausenForestSubadditivitySupport.CliqueIteration
 import InfoTheory.PaperProofs.WitsenhausenForestSubadditivitySupport.EulerCapacity
 import InfoTheory.PaperProofs.WitsenhausenForestSubadditivitySupport.ScheduleCapacity
 import InfoTheory.PaperProofs.WitsenhausenForestSubadditivitySupport.Caterpillar
@@ -248,6 +249,13 @@ run_cmd do
       ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.forest_schedule_fractional,
       ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.euler_schedule_fractional,
       ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.theorem2a_euler_rate,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.iidDist_map_restriction,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.iidDist_map_groupedPrefix,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.coEntropy_le_grouped_operational,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.coEntropy_le_grouped_korner,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.kornerGraphEntropy_le_sum_of_block_maps,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.forest_schedule_kornerGraphEntropy,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.theorem2b_euler_entropy,
       ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.theorem2c_euler_capacity,
       ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.shannonEntropy_le_complete_coEntropy,
       ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.mixed_entropy_operational,
@@ -279,6 +287,11 @@ run_cmd do
       ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.strongPower_blowup_fractional_eq,
       ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.orProd_rate_le_of_union_subadd,
       ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.indepNumber_strongProd_le_fractional,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.strongPower_cliqueSlice_one_step,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.strongPower_cliqueSlice_iterate,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.card_le_fractionalChromatic_mul_indepNumber,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.strongPower_fractional_mass_bound,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.orSquare_fractional_lower,
       ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.orProd_indepNumber,
       ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.theorem4_indepNumber,
       ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.theorem4_shannonCapacity,

@@ -4,9 +4,9 @@ editorial_status: major-update
 target_venue: "AI (Agentic) Trans. Inf. Theory (Regular Paper or Correspondence)"
 category: source-coding
 review_rounds: 4
-last_reviewed: 2026-12-02
-verdict_summary: "The erasure first-rate identity, corner saturation, time-sharing, and conditional-information gap for arbitrary finite erasure branch laws are formalized. Exact Arb certificates back the finite formula evaluations. The four full theorem proofs still require Lean work."
-next_steps: "Connect arbitrary corner witnesses to the verified branch law and prove the component bounds, then advance the tensorization, Gaussian operational converse, and quantized-law transfer. The remaining prior-art checks are recorded in Round 4."
+last_reviewed: 2026-12-03
+verdict_summary: "The exact erasure-corner gap now follows directly from the product-form law and joint Hamming constraint in Lean. The scalar entropy bounds and certified finite formula evaluations are checked. The four full theorem proofs still require Lean work."
+next_steps: "Lift the verified scalar entropy bounds to conditional information and compute the explicit erasure witnesses. The other gaps are tensorization, the Gaussian operational converse, quantized-law transfer, and the prior-art checks recorded in Round 4."
 tags: [cascade-source-coding, rate-distortion, side-information, exponential-family, outer-bound, distortion-accumulation]
 ---
 
@@ -180,7 +180,7 @@ Codex-j5 (GPT-6) ran this campaign. The Lean namespace is
 `InfoTheory.PaperProofs.CascadeRateDistortion`. The support modules are
 `CascadeRateDistortionSupport.FiniteWitness` and `CascadeRateDistortionSupport.Scalar`.
 
-The original coverage snapshot is superseded by the current table and verification counts in [Arbitrary erasure branches](#arbitrary-erasure-branches).
+The historical campaign tables are superseded by the [current formal coverage](#current-formal-coverage).
 
 **Unfolding and source check.** The finite witness law is
 `P(x,y) · W(x)(u) · 1[x̂=g(u,y)]` with an arbitrary positive-size finite auxiliary.
@@ -386,6 +386,8 @@ repository-leakage scan.
 
 ### Arbitrary erasure branches
 
+This is a historical coverage snapshot. See [current formal coverage](#current-formal-coverage).
+
 | Full paper result | Lean theorem or certificate | Verdict |
 |---|---|---|
 | Theorem 1, outer-region tensorization and finite-alphabet operational characterization | — | NONE |
@@ -432,3 +434,97 @@ standard axioms. The 169-statement lock and temporary site build passed.
 Tectonic reported zero errors, undefined references or citations, and
 overfull boxes. The source leakage scan passed. The 192-bit Arb certificate
 reproduced all six Table I rows and all four Table III rows.
+
+## Lean campaign round 4 (2026-12-03)
+
+Codex-j5 (GPT-6). The four numbered theorem statements are unchanged.
+
+### Current formal coverage
+
+| Full paper result or certified evaluation | Lean theorem or source | Verdict |
+|---|---|---|
+| Theorem 1, outer-region tensorization and finite-alphabet operational characterization | — | NONE |
+| Theorem 2, quadratic-Gaussian operational converse and witness | — | NONE |
+| Theorem 3, finite-alphabet suboptimality and unbounded gap | — | NONE |
+| Theorem 4, binary-erasure Wyner–Ziv corner | — | NONE |
+| Theorem 3(2), finite closed-form evaluations at $\Delta=1/200$, $L=9$ | `verification/certify_closed_form_bounds.py` | NUMERIC |
+| Table I, six Gaussian grid rows | `verification/certify_closed_form_bounds.py` | NUMERIC |
+| Table III, four erasure rows | `verification/certify_closed_form_bounds.py` | NUMERIC |
+| Published CSE inner and outer inclusions | Cuff, Su, and El Gamal, IEEE ISIT 2009, p. 1201, Eqs. (3)–(4), Theorems 3.1 and 4.1 | CITED |
+
+| Verified component | Lean theorem | Verdict |
+|---|---|---|
+| Finite product-form outer membership in Theorem 3 | `finite_witness_in_outer` | MATCH |
+| Scalar Gaussian posterior and reconstruction variances in Theorem 2 | `gaussian_witness_variance_algebra` | MATCH |
+| Erasure entropy and first-rate identities, saturation, reverse BSC equality case, and scalar time-sharing step in Theorem 4 | `erasure_projection_entropy`, `erasure_conditional_mutualInfo`, `bec_corner_distortion_and_information_eq`, `bec_reverse_bsc_from_entropy_eq`, `bec_corner_time_sharing` | MATCH |
+| Pure-relay strict inequality and final scalar coefficient comparison in Theorem 4 | `bec_relay_strict`, `bec_gap_from_component_bounds` | MATCH |
+| Joint Hamming error as the weighted sum of branch Hamming errors | `flagged_corner_distortion` | MATCH |
+| Eq. `bec-exact-gap` for the full binary-erasure product-form family with the first-rate and joint distortion constraints | `erasure_corner_information_gap_of_product_form` | MATCH |
+| Scalar quadratic upper bound for $1-h_2$ in the proof of Eq. `bec-term1` | `bec_entropy_deficit_quadratic` | MATCH |
+| Scalar binary symmetric entropy-difference convexity and its Jensen inequality in the proof of Eq. `bec-term2` | `bec_entropy_difference_convex`, `bec_bsc_entropy_contraction` | MATCH |
+
+The product law uses the source mass $1/2$ and arbitrary finite joint
+auxiliary and stochastic reconstruction kernels. Unfolding the branch
+probability at $(x,u,v,z)$ gives $\tfrac12 W_x(u,v)K_{(u,v),y}(z)$ with
+$y=x$ on the nonerased branch and the erasure symbol on the erased branch.
+The flag weights are $1-\varepsilon$ and $\varepsilon$. The Lean hypotheses
+are the first-rate information bound and the joint Hamming error bound,
+for $0<\varepsilon<1$ and $0<q<1/2$. The proof derives the common
+source–auxiliary law, source entropy one, and erased forward Markov equality.
+The scalar estimates use bit entropy on the closed intervals in the paper.
+The contraction has coefficient $(1-2q)^2$ and holds for every finite
+probability mixture of the Bernoulli parameters.
+
+### Cited hypotheses audit
+
+| Source input | Published source | Faithful scope | Action |
+|---|---|---|---|
+| CSE inclusions and product laws | P. Cuff, H.-I. Su, and A. El Gamal, *Proc. IEEE ISIT*, 2009, p. 1201, Eqs. (3)–(4), Theorems 3.1 and 4.1. [Published PDF](https://isl.stanford.edu/~abbas/papers/Cascade%20Multiterminal%20Source%20Coding.pdf#page=3) | Yes. The inner constraints are strict, use bits and the product law $p_0(x,y)p(u,v\mid x)p(z\mid y,u,v)$, with published $U$ forwarded. The outer constraints are weak under $p_0(x,y)p(u\mid x)p(z\mid y,u)$ in the published excess-distortion model. | Kept as provenance. The manuscript calls the forwarded auxiliary $V$. The exact-gap wrapper proves the identity from the product law and accepts no operational or closure hypothesis. |
+| Wyner–Ziv characterization | A. D. Wyner and J. Ziv, *IEEE Trans. Inf. Theory*, 22(1), 1976, pp. 2–3, Theorem 1 and Eqs. (12)–(16). [Published PDF](https://www.mit.edu/~6.454/www_fall_2001/kusuma/wynerziv.pdf) | Yes, for finite sources with expected distortion and decoder side information. | Kept as provenance. The finite corner calculations use the product law and finite entropy directly. |
+| Strong data processing background | R. Ahlswede and P. Gács, *Ann. Probab.*, 4(6), 1976, pp. 929–930, Eq. (2.8) and Theorem 5(a). [Published PDF](https://cs-web.bu.edu/faculty/gacs/papers/spreading.pdf) | Yes as provenance for contraction coefficients. The scalar bound needed here is proved directly with its exact coefficient. | Retained as background. The Lean convexity and contraction use no external hypothesis. |
+
+### Remaining proof plan
+
+1. Define conditional laws of finite fibers, with normalization on
+   positive-mass fibers and zero contribution on null fibers. Prove finite
+   conditional-entropy and conditional-information averaging (150–275 lines).
+   The private normalized-slice proofs in `Bridge/WiretapCoding.lean` show
+   the needed finite sum and pushforward identities.
+2. For Eq. `bec-term1`, disintegrate the reverse BSC equality to derive the
+   posterior affine relation, use `pinsker_bool` on the Bernoulli mixture,
+   and combine with `bec_entropy_deficit_quadratic` before averaging
+   (125–250 lines after step 1). For Eq. `bec-term2`, use the reverse BSC
+   equality in each fiber, apply `bec_bsc_entropy_contraction`, average,
+   and use the information chain rule (100–200 lines after step 1).
+3. Build the outer and the two extreme-strategy witnesses using the uniform
+   input BSC and a deterministic reconstruction that selects the observed
+   bit when available. `flagged_corner_distortion` reduces the error to
+   $\varepsilon q$. For the outer cut, $H(\widehat X)=1$ and the flagged
+   conditional entropy is $\varepsilon h_2(q)$. For relaying, the error
+   relative to the forwarded bit has law $\operatorname{Bern}((1-\varepsilon)q)$
+   in every forwarded-bit fiber. Compute the mutual informations before
+   invoking outer membership. Use `bec_gap_from_component_bounds`
+   and `bec_corner_time_sharing` to obtain the universal gap (200–350
+   lines). The conditional-law averaging and normalization in step 1
+   are the main dependency for both information estimates.
+4. Carry out the operational tensorization and finite-block definitions
+   for Theorem 1 (900–1,700 lines), the finite-message Gaussian density,
+   global injectivity and change of variables for Theorem 2 (3,500–7,000
+   lines), and the quantization and rate/distortion transfer for Theorem 3
+   (1,500–3,000 lines after Theorem 2). The full Gaussian operational
+   converse remains the largest dependency. The numerical script checks
+   the finite formula evaluations at 192-bit precision using Arb.
+
+### Verification
+
+`lake build InfoTheory.PaperProofs.CascadeRateDistortion` completed all 6,425 jobs. `lake env leanchecker` exited
+zero on the main module and both changed support modules,
+`ErasureInformation` and `ErasureComponentBounds`.
+The twenty distinct declaration prints list only `propext`,
+`Classical.choice`, and `Quot.sound`. `python3 scripts/verify_proof.py --check-lock`
+matched all 169 frozen files. `tectonic -X compile main.tex` reported zero
+errors, undefined references or citations, and overfull boxes. The
+manuscript has one formal-verification remark, passed the standalone
+source scan, and retains all four theorem statements byte-for-byte.
+The temporary site build passed. The 192-bit Arb certificate reproduced
+the finite evaluation and all six Table I and four Table III rows.

@@ -63,6 +63,10 @@ combinatorial question that has been open for nearly seventy years.
   Lean docstring still quotes $367^{1/5}$, which is a valid but no longer best lower bound. The
   `Statement` ($\Theta(C_7) < \vartheta(C_7)$) is unaffected. Survey:
   `attempts/shannon-capacity-c7/2026-11-28-claude-opus-5-5-lower-bound-survey.md`.
+  - Codex (December 3, 2026): a 700-coordinate code with 342 occurrence-specific factor
+    edits gives $\Theta(C_7)>3.258840604881135558$. The exact integer certificate and
+    independent geometry replay are described in
+    `attempts/shannon-capacity-c7/2026-12-03-codex-attack-c7.md`.
 - Fractional relaxations, Haemers' rank bound, and known SDP hierarchies have not
   closed the gap; it is not even known whether $\Theta(C_7)$ is achieved by
   $\alpha(C_7^{\boxtimes k})^{1/k}$ at any finite $k$, nor whether $\Theta$ is in

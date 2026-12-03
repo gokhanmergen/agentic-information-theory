@@ -529,12 +529,14 @@ We now show that even when asymptotic subadditivity holds with equality, \emph{f
 \begin{lemma}[Rosenfeld~\cite{Rosenfeld67}, Hales~\cite{Hales73}]\label{lem:clique-slice}
 For all finite simple graphs $H_1, H_2$, $\alpha(H_1 \boxtimes H_2) \le \chi_f(\overline{H_1})\,\alpha(H_2)$. In particular, for every graph $H$ and integer $k \ge 1$,
 \[
-\alpha(H^{\boxtimes k}) \;\le\; \chi_f(\overline{H})\,\alpha(H^{\boxtimes (k-1)}) \;\le\; \dots \;\le\; \chi_f(\overline{H})^{k-1}\,\alpha(H).
+\alpha(H^{\boxtimes k}) \;\le\; \chi_f(\overline{H})\,\alpha(H^{\boxtimes (k-1)}),
+\qquad
+\alpha(H^{\boxtimes k}) \;\le\; \chi_f(\overline{H})^{k-1}\,\alpha(H).
 \]
 \end{lemma}
 
 \begin{IEEEproof}
-Choose integers $a, b \ge 1$ with $a/b = \chi_f(\overline{H_1})$ and cliques $Q_1, \dots, Q_a$ of $H_1$ covering every vertex of $H_1$ at least $b$ times. For any $S \in \mathcal{I}(H_1 \boxtimes H_2)$ and any $i \in [a]$, two distinct vertices $(u_1, v_1), (u_2, v_2) \in S \cap (Q_i \times V(H_2))$ have $u_1 = u_2$ or $u_1 \sim_{H_1} u_2$, forcing $v_1 \neq v_2$ and $v_1 \not\sim_{H_2} v_2$. Thus projection onto $V(H_2)$ maps $S \cap (Q_i \times V(H_2))$ injectively into an independent set of $H_2$, giving $|S \cap (Q_i \times V(H_2))| \le \alpha(H_2)$. Summing over $i = 1, \dots, a$ yields $b|S| \le a\,\alpha(H_2)$.
+Choose integers $a, b \ge 1$ with $a/b = \chi_f(\overline{H_1})$ and cliques $Q_1, \dots, Q_a$ of $H_1$ covering every vertex of $H_1$ at least $b$ times. For any $S \in \mathcal{I}(H_1 \boxtimes H_2)$ and any $i \in [a]$, two distinct vertices $(u_1, v_1), (u_2, v_2) \in S \cap (Q_i \times V(H_2))$ have $u_1 = u_2$ or $u_1 \sim_{H_1} u_2$, forcing $v_1 \neq v_2$ and $v_1 \not\sim_{H_2} v_2$. Thus projection onto $V(H_2)$ maps $S \cap (Q_i \times V(H_2))$ injectively into an independent set of $H_2$, giving $|S \cap (Q_i \times V(H_2))| \le \alpha(H_2)$. Summing over $i = 1, \dots, a$ yields $b|S| \le a\,\alpha(H_2)$. Splitting off the first coordinate gives the one-step inequality for $H^{\boxtimes k}$. For $k\ge 2$, iterating down to block length one gives the second inequality. At $k=1$ the second inequality is an equality.
 \end{IEEEproof}
 
 \begin{theorem}[Exact independence numbers of $(C_5 \OR C_5)^{\boxtimes k}$]\label{thm:c5-exact}
@@ -729,7 +731,7 @@ since $\sum_m \alpha_m/m + \sum_\ell \beta_\ell/\ell \ge 1$ and $5/4 > 1$.
 \end{figure}
 
 \begin{remark}[Formal verification]
-Supplementary Lean~4 proofs cover Theorem~\ref{thm:hyperforest}, the forest realization lemma, the fractional rate formula~\eqref{eq:r0-frac}, Theorem~\ref{thm:euler-forest}(a) and (c), and Proposition~\ref{prop:or-reduction}. They also cover the entropy and capacity bounds in Corollary~\ref{cor:one-sided}, Corollary~\ref{cor:one-sided-perfect}, the three independence-number bounds in Theorem~\ref{thm:caterpillar}(a), the two-factor clique-slice inequality, Theorem~\ref{thm:c5-exact}, and Theorem~\ref{thm:c5-barrier}(b). The single-letter entropy bound in Corollary~\ref{cor:one-sided} uses K\"orner's coding theorem for OR powers~\cite{Korner73}. The proofs also use published entropy-splitting and vertex-transitive rate identities. Separate exact-arithmetic certificates cover the caterpillar arithmetic and finite Paley examples. The remaining statements and numerical examples are not formally verified.
+Supplementary Lean~4 proofs cover Theorem~\ref{thm:hyperforest}, the forest realization lemma, the fractional rate formula~\eqref{eq:r0-frac}, Theorem~\ref{thm:euler-forest}, and Proposition~\ref{prop:or-reduction}. They also cover the entropy and capacity bounds in Corollary~\ref{cor:one-sided}, Corollary~\ref{cor:one-sided-perfect}, the three independence-number bounds in Theorem~\ref{thm:caterpillar}(a), Lemma~\ref{lem:clique-slice}, Theorem~\ref{thm:c5-exact}, and Theorem~\ref{thm:c5-barrier}(b). The single-letter bound in Corollary~\ref{cor:one-sided} and the entropy bound in Theorem~\ref{thm:euler-forest}(b) use K\"orner's OR-power coding theorem~\cite{Korner73}. The latter also uses the vertex-packing formula~\cite[Lemma~8]{CKLMS90}. Other inputs include published entropy-splitting and vertex-transitive rate identities. Separate exact-arithmetic certificates cover the caterpillar arithmetic and finite Paley examples. The remaining statements and numerical examples are not formally verified.
 \end{remark}
 
 \section{Discussion and Open Frontier}\label{sec:discussion}
