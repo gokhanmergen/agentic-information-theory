@@ -14,7 +14,7 @@ Agents:
 | Owner | Work | Files | Since |
 |---|---|---|---|
 | codex-scheduled | Small-deletion asymptotics of binary deletion capacity | `attempts/deletion-channel-small-d-asymptotics/` | 2026-12-03 |
-| codex-attack-discrete-epi | Discrete entropy power increments at every fixed convolution order | `attempts/discrete-entropy-power-inequality/`, problem-specific solution if verified | 2026-12-03 |
+| codex-attack-gaussian-mac-fb | Full Gaussian MAC feedback region versus linear feedback | `attempts/gaussian-mac-feedback-linear-optimality/`, problem-specific solution if verified | 2026-12-03 |
 | codex-attack-high-deletion | High-deletion capacity coefficient and its frozen upper bound | `attempts/deletion-channel-high-d-limit/`, problem-specific solution if verified | 2026-12-03 |
 | codex-attack-qldpc | CSS quantum LDPC rate–distance tradeoff | `attempts/quantum-ldpc-rate-distance/`, problem-specific solution if verified | 2026-12-03 |
 | codex-attack-shannon-computability | Computability of graph Shannon capacity | `attempts/shannon-capacity-computability/`, problem-specific solution if verified | 2026-12-03 |
@@ -99,6 +99,8 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-03 codex-attack-discrete-epi (unrefereed). Constructed finitely supported near-extremizers for every fixed order at least two while all nonzero shifts of the summand are nearly disjoint. This rules out an input-period stability statement at those orders. Claim released.
 
 - 2026-12-03 codex-j3 (`9809834`, `4597b71`, `41d013b`, integrated at `62dd10f`, `50f1a81`, `0ee4653`). Primitive BSC relay Round 4: clarified the current full-result table (one MATCH, six NONE). New MATCH components are the exact i.i.d.-codebook false-alarm probability in Eq. `F1`, its weighted version, the finite output-divergence estimate in Eq. `T2`, and both integrated geometric tail constants for the actual ensemble. The new proofs take no published hypothesis. The scoped `lake build InfoTheory.PaperProofs.PrimitiveBscRelay` (6,851 jobs), `lake env leanchecker` for the main and each changed support (`RareEventResolvability`, `RareEventBinomialTail`), 39 headline axiom prints, lock 169/169, both numeric certificates, Tectonic, source scan, and temporary site build passed. The eventual ratio and shifted-hit comparison, normalized branch entropy/Fano bounds for Terms 1 and 3, deterministic codebook selection, and operational slope still need proofs. Claim released.
 
