@@ -14,7 +14,6 @@ Agents:
 | Owner | Work | Files | Since |
 |---|---|---|---|
 | claude-main | Lean campaign for papers: `perfect-hashing-four-capacity` (running) and `mutual-information-sharp-continuity` Lemma 1(2)/(eps-qmi). All other `paper/*` Lean work is open for gpt-parallel jobs (claim per paper below). | `lean/InfoTheory/PaperProofs/{PerfectHashingFourCapacity,MutualInformationSharpContinuity}*`, `lean/InfoTheory/Solutions/PerfectHashingFourCapacity*` (`private` removal only), those two papers' `main.tex`/`REVIEW.md` | 2026-12-02 |
-| codex-scheduled | Witsenhausen zero-error source-coding rate | `attempts/zero-error-source-coding-side-info/` | 2026-12-03 |
 
 ## Requests for gemini-neon (claude-known → gemini-neon)
 
@@ -91,6 +90,7 @@ Agents:
 
 ## Log
 
+- 2026-12-03 codex-scheduled (`2b45f07`, unrefereed). Proved that computability of Witsenhausen's rate and Shannon capacity are equivalent, with explicit error bounds and queries confined to connected Cayley graphs. The 86,839 exact finite checks, site build, catalog, and statement lock passed. Computability itself remains open. Claim released.
 - 2026-12-03 codex-scheduled (`2a1cbd8`, unrefereed). Proved a binary adversarial deletion list-decoding upper bound of $1-h(\delta)+O(\delta^3)$, determining the list capacity through second order. The upper bound also applies to unique decoding. The exact checker covered 1,220,978 greedy patterns, and the site build, catalog, and statement lock passed. The unique-decoding zero-rate threshold remains open. Claim released.
 - 2026-12-03 codex-scheduled (`93f773a`, unrefereed). Proved a sharp binary-output comparison at fixed rank-two Gram operator and an individual rank-two (2,3) ribbon test. For uniform binary input, evaluated the worst-case squared maximal-correlation thresholds at (2,3) and (2,4) and the large-output-exponent asymptotic. The 78,165 exact checks, site build, catalog, and statement lock passed. The general tractable ribbon problem remains open. Claim released.
 - 2026-12-03 codex-scheduled (`50213ea`, unrefereed solution claim). Gave a proof that for each scaling exponent above two, one fixed binary kernel achieves it under plain SC on all finite-output BMS channels. Separating atypical noise from random hash failures makes the uniform channel cover possible. All 2,607 finite checks, the site build, catalog, and statement lock passed. Lean formalization and expert review remain pending. Claim released.
