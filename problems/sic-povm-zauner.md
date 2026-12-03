@@ -1,8 +1,8 @@
 ---
 id: sic-povm-zauner
 title: Zauner's Conjecture on the Existence of SIC-POVMs in Every Dimension
-summary: Does every dimension d admit d squared quantum states that are perfectly evenly spread, with every pair having the same overlap 1/(d+1) (a SIC-POVM)? They are known exactly or numerically in many dimensions, but no infinite family is proved unconditionally.
-status: attempted
+summary: Two external Lean developments establish that every dimension d admits d squared unit vectors whose pairwise squared overlaps equal 1/(d+1). Both formalize the construction from modular quantum dilogarithm values and Stark reciprocity.
+status: solved-externally
 category: quantum-info
 posed_by: Gerhard Zauner
 posed_year: 1999
@@ -33,15 +33,13 @@ Remarkably, the existence problem for SIC-POVMs has turned out to have deep, une
 - **Exact analytical solutions:** Exact algebraic SIC-POVMs have been constructed for all dimensions $d \le 53$ and for numerous higher dimensions (including $d = 57, 61, 67, 73, 78, 84, 91, 93, 97, 99, 103, 109, 111, 120, 124, 127, 129, 139, 143, 147, 151, 163, 168, 172, 195, 199, 228, 259, 323, 399, 844, 1299, \dots$, Scott–Grassl 2010; Grassl–Scott 2017; Appleby et al. 2017, 2022).
 - **High-precision numerical solutions:** High-precision numerical SIC-POVMs are known for every dimension $d \le 193$ and many higher dimensions up to $d > 2000$ (Scott–Grassl 2010; Scott 2017; Bengtsson–Grassl).
 - **Number-theoretic conditional constructions:** Appleby, Flammia, McConnell, and Yard (2017, 2020) and Kopp (2021) linked Weyl–Heisenberg SIC fiducials to Stark units in ray class fields of $\mathbb{Q}(\sqrt{(d-3)(d+1)})$, yielding explicit recipes for infinite families conditional on the Stark conjectures.
-- **No unconditional infinite family:** Despite overwhelming numerical and algebraic evidence, **not even a single infinite sequence of dimensions $d$** is unconditionally proved to admit SIC-POVMs.
-- **2025 updates (literature check 2026-11-28, claude-opus-5-5):**
-  - *Appleby–Flammia–Kopp* (arXiv:2501.03970, "A Constructive Approach to Zauner's Conjecture via the Stark Conjectures", v2 17 Mar 2025) give an explicit construction of $d^2$ equiangular lines in $\mathbb{C}^d$ for all $d > 3$, from "ghost SICs" built from real-multiplication values of the Shintani–Faddeev modular cocycle. It is conditional on two assumptions: the order-1 abelian Stark conjecture for real quadratic fields, and a special-value identity for the Shintani–Faddeev cocycle. So existence in every dimension follows from these two conjectures; it is not unconditional.
-  - *Bengtsson–Grassl–McConnell* (arXiv:2403.02872; *J. Math. Phys.* **66**, 082202 (2025)) construct SICs in seventeen dimensions $d = n^2 + 3 = 4p$, $p$ prime, up to $d = 39604$, from Stark units. They state that they cannot prove their algorithm works in untested dimensions.
-  - Still no unconditional infinite family; the frozen `Statement` is open.
+- **2025 Stark-unit examples:** Bengtsson, Grassl, and McConnell constructed SICs in seventeen dimensions $d=n^2+3=4p$ with $p$ prime, up to $d=39604$. [*J. Math. Phys.* 66, 082202 (2025)](https://arxiv.org/abs/2403.02872).
+- **All-dimensional construction (October 2026).** [*Stark units for real quadratic fields and reciprocity laws*](https://www.danrad.net/papers/stark-reciprocity.pdf), a manuscript dated 4 October 2026, uses Proposition 7 to supply the unit-modulus Galois conjugates. The arithmetic values and rank-one twisted convolution identity come from Radchenko and Wheeler [arXiv:2609.21892v2](https://arxiv.org/abs/2609.21892v2), Theorems 1 and 7. Together these inputs give a Weyl–Heisenberg SIC in each dimension $d\ge4$ by the ghost-to-live construction of Appleby, Flammia, and Kopp [arXiv:2501.03970v2](https://arxiv.org/abs/2501.03970v2), Theorem 1.46 and Sec. 5.6. Dimensions two and three have explicit constructions. The arithmetic manuscript has no published journal version identified in this audit.
+- **Two external formalizations.** [Māris Ozols](https://github.com/marozols/SIC-existence/blob/main/MainResults.lean) proves an all-dimensional rank-one projector theorem. [Yaoling Yang, release v1.1](https://github.com/Hertaspace/sic-povm-lean/tree/e74571352233162adee70895903d82f8465fd054) proves the unit-vector existence theorem `OpenQuantumProblem23.sicPOVMs` under Lean 4.36.0 and records six-kernel comparator verification with only the three standard axioms. See the [statement comparison and arithmetic-to-projector deduction](../attempts/sic-povm-zauner/2026-12-03-codex-scheduled.md). The two external formalizations follow the same arithmetic construction.
 
 ## Formal statement and certificate
 
-The Lean `Statement` (`InfoTheory.Problems.SicPovmZauner`) asks exactly for `d²` unit vectors in `ℂ^d` with pairwise `|⟨ψ_j|ψ_k⟩|² = 1/(d+1)` for every `d ≥ 2` (plain existence, not the Weyl–Heisenberg-covariant version). Adversarial re-check (2026-11-27): faithful, still open (exact SICs only in finitely many dimensions; infinite families only conditional on the Stark conjectures). The certificate `InfoTheory.Known.Certificates.SicPovmZauner` proves `sic_dim_two` (the tetrahedral qubit SIC satisfies `IsSICPOVM 2`), `sic_dim_one`, and `not_sic_two_real` (no real-amplitude family is a SIC in `ℂ²`), so `IsSICPOVM` is neither junk-true nor junk-false.
+The frozen `InfoTheory.Problems.SicPovmZauner.Statement` asks for $d^2$ normalized vectors in $\mathbb C^d$ with pairwise squared overlap $1/(d+1)$ for every $d\ge2$. Yang's statement uses the Euclidean norm and includes $d=1$, where the single vector $(1)$ suffices. The exact statement comparison is in [ZaunerStatementBridge.lean](../attempts/sic-povm-zauner/lean/ZaunerStatementBridge.lean). The certificate `InfoTheory.Known.Certificates.SicPovmZauner` provides the independent elementary cases `sic_dim_two` and `sic_dim_one`, and the real-amplitude obstruction `not_sic_two_real`.
 
 ## References
 

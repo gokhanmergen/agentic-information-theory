@@ -10,6 +10,7 @@ import InfoTheory.PaperProofs.PrimitiveBscRelaySupport.RareEventDecoder
 import InfoTheory.PaperProofs.PrimitiveBscRelaySupport.RareEventEntropyRate
 import InfoTheory.PaperProofs.PrimitiveBscRelaySupport.RareEventLimits
 import InfoTheory.PaperProofs.PrimitiveBscRelaySupport.RareEventEnsemble
+import InfoTheory.PaperProofs.PrimitiveBscRelaySupport.OperationalSlope
 import InfoTheory.PaperProofs.PrimitiveBscRelaySupport.DestinationCut
 import InfoTheory.PaperProofs.PrimitiveBscRelaySupport.TwoRepetition
 
@@ -23,7 +24,9 @@ deterministic relay and decoder, and the physical bit-pipe rate `1 / 3`.
 The universal CF ceiling uses the frozen single-letter two-branch minimum and its
 time-shared envelope. The bound on the posterior kernel is in nats, and averaging
 divides by `Real.log 2` to obtain the rate inequalities in bits. A symmetric
-binary test attains both right derivatives of the rates at zero pipe budget.
+binary test attains both right derivatives of the CF rates at zero pipe budget. The
+operational capacity has unit right derivative by an opportunistic block code and
+exact-budget time sharing with the direct link.
 -/
 
 -- Fail the build if any headline result depends on a non-standard axiom.
@@ -91,7 +94,12 @@ run_cmd do
       ``InfoTheory.PaperProofs.PrimitiveBscRelay.eventually_bscEnsemble_gain_cost,
       ``InfoTheory.PaperProofs.PrimitiveBscRelay.symmetric_bsc_block_trans,
       ``InfoTheory.PaperProofs.PrimitiveBscRelay.bscEnsemble_eq_codebook_average,
-      ``InfoTheory.PaperProofs.PrimitiveBscRelay.exists_bscCodebook_positive_score] do
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.exists_bscCodebook_positive_score,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.bscCodebookScore_superLetter_eq,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.primitive_concat_code,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.primitiveAchievable_timeShare_zero,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.primitiveBscRelayCapacity_zero_timeShare,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.operational_slope_one] do
     let axioms ← Lean.collectAxioms result
     let extra := axioms.filter fun ax => !#[``propext, ``Classical.choice, ``Quot.sound].contains ax
     unless extra.isEmpty do

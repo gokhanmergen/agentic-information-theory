@@ -379,8 +379,8 @@ $$
 $$
 
 The conditioned output is dominated by $R^{\otimes n}/p_n$
-as measures. Therefore its information density against
-the conditional input row is at least $T_n+\ln p_n$.
+as measures. Therefore the log likelihood of the channel
+row against the conditioned output is at least $T_n+\ln p_n$.
 Draw independent codewords from the conditional input
 law and decode against this output law with threshold
 $\ln M+\tfrac12\ln n$ and a fixed measurable default
@@ -459,6 +459,26 @@ the prior converse. The independent non-identically
 distributed Berry–Esseen bound and the measurable
 Gaussian reference-law construction are still needed
 to connect the support lemmas to the frozen proposition.
+
+A smaller formal disproof would fix $P=1$ and
+$\varepsilon=\Phi(-1)$ and choose $d$ strictly between
+$\sqrt{V_{\rm cat}(1)}$ and $\sqrt{V(1)}$. Only a
+converse at threshold $nC-d\sqrt n$ is needed. A single
+fixed negative quartic tilt suffices for words whose
+truncated likelihood variance is below a fixed intermediate
+value between $nd^2$ and $nV(1)$, since the linear mean loss
+then dominates the fluctuation. For the remaining words,
+a smooth lower approximation to the CDF and a
+third-order Taylor replacement of summands by
+variance-matched Gaussian summands would suffice for the
+strict tail gap. That route avoids formalizing the sharp
+logarithmic rate and the coding achievability. The Cauchy
+component can also be replaced by a broad Gaussian:
+if $v=1+nP$, the active likelihood ratio between
+$N(x,1)$ and $N(0,v)$ at $x+z$ is at most
+$\sqrt v \exp(x^2/(2(v-1)))\le\sqrt{ev}$ by completing
+the square. Mixing in this Gaussian with weight $n^{-2}$
+still caps the per-coordinate log likelihood by $O(\ln n)$.
 
 ## References
 
