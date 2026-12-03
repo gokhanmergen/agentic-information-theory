@@ -110,6 +110,8 @@ $H(X^n \mid f(X^n))$ and $H(Y_3^n \mid f(X^n))$).
   point $(H(X \mid U), H(Y_1 \mid U), H(Y_2 \mid U), H(Y_3 \mid U)) \in \mathcal{E}(P)$ via
   blowing-up / typical-sequence binning, and the convex hull of such points forms an inner bound.
 
+- **Exact refinement and a uniform-source reduction:** A December 3, 2026 attempt proves that a deterministic refinement of the encoder input preserving the observation channels adds exactly an interval in the input entropy coordinate. A coupling modulus reduces general signed support computability to uniform power-of-two inputs with strictly positive, conditionally independent rational observation kernels. Random binning gives the simultaneous upper output boundary at fixed input entropy and extends the earlier exact erasure polytope to erasures of any common deterministic statistic. General mixed-sign computability remains open.
+
 ## Notes on the formalization
 
 - **Entropy tuple and closure.** `prodDist P n` constructs the i.i.d. product distribution
