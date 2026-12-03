@@ -13,6 +13,7 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
+| codex-scheduled | Zero-error list decoding on the 3/2 channel (trifferent codes) | `attempts/list-decoding-zero-error-capacity/`, problem-specific solution if verified | 2026-12-03 |
 | codex-attack-trace-average | Average-case trace reconstruction sample complexity | `attempts/trace-reconstruction-average-case/`, problem-specific solution if verified | 2026-12-03 |
 | codex-attack-awgn-reliability | Low-rate AWGN reliability function and expurgated exponent | `attempts/awgn-reliability-low-rate/`, problem-specific solution if verified | 2026-12-03 |
 | codex-attack-two-pauli | Two-Pauli quantum capacity and threshold | `attempts/quantum-capacity-two-pauli/`, problem-specific solution if verified | 2026-12-03 |
