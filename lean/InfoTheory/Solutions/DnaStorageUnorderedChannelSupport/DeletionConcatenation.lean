@@ -1,11 +1,13 @@
 import InfoTheory.Known.Channels
 
 /-!
-# Splitting a finite binary deletion trace at an input boundary
+# Finite binary deletion rows
 
 The exact transition row for two concatenated inputs is the convolution of the
 two transition rows. The sum includes every possible location of the input
-boundary in the untagged output.
+boundary in the untagged output. The same row recurrence establishes
+normalization, giving a DMC with the exact frozen mutual information and
+block capacity.
 -/
 
 open scoped BigOperators
@@ -129,10 +131,71 @@ theorem deletionProb_append (d : ℝ) (x x' y : List Bool) :
         deletionProb d x (y.take i) * deletionProb d x' (y.drop i) := by
   rw [← convolution_deletionProb, convolution_eq_sum]
 
+
+private lemma sum_prependMass (a : Bool) (f : List Bool → ℝ) (n : ℕ) :
+    (∑ y : Σ k : Fin (n + 2), Fin k.val → Bool, prependMass a f (List.ofFn y.2)) =
+      ∑ y : Σ k : Fin (n + 1), Fin k.val → Bool, f (List.ofFn y.2) := by
+  rw [Fintype.sum_sigma, Fintype.sum_sigma, Fin.sum_univ_succ]
+  simp only [Fin.val_zero, List.ofFn_zero, prependMass, Finset.sum_const_zero, zero_add]
+  apply Finset.sum_congr rfl
+  intro k _
+  change (∑ v : Fin (k.val + 1) → Bool, prependMass a f (List.ofFn v)) = _
+  rw [← (Fin.consEquiv (fun _ : Fin (k.val + 1) => Bool)).sum_comp, Fintype.sum_prod_type]
+  change (∑ b : Bool, ∑ v : Fin k.val → Bool, prependMass a f (List.ofFn (Fin.cons b v))) = _
+  simp only [List.ofFn_cons, prependMass]
+  rw [Finset.sum_comm]
+  cases a <;> simp
+
+/-- The frozen deletion row sums to one over all traces of length at most any
+bound at least as large as its input length. -/
+theorem deletionProb_sum_one (d : ℝ) (x : List Bool) (n : ℕ) (hn : x.length ≤ n) :
+    (∑ y : Σ k : Fin (n + 1), Fin k.val → Bool, deletionProb d x (List.ofFn y.2)) = 1 := by
+  induction x generalizing n with
+  | nil =>
+      have hzero : (∑ v : Fin 0 → Bool, deletionProb d [] (List.ofFn v)) = 1 := by
+        rw [Fintype.sum_unique]
+        simp [deletionProb, subseqCount]
+      rw [Fintype.sum_sigma, Fin.sum_univ_succ]
+      change (∑ v : Fin 0 → Bool, deletionProb d [] (List.ofFn v)) + _ = 1
+      rw [hzero]
+      simp [deletionProb]
+  | cons a x ih =>
+      cases n with
+      | zero => simp at hn
+      | succ n =>
+          have hx : x.length ≤ n := by simpa using hn
+          simp_rw [deletionProb_cons d a x]
+          rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum, sum_prependMass,
+            ih n.succ (by omega), ih n hx]
+          ring
+
+/-- The binary deletion channel on the exact output alphabet used in the
+frozen achievability predicate. -/
+noncomputable def deletionDMC (d : ℝ) (hd₀ : 0 ≤ d) (hd₁ : d ≤ 1) (n : ℕ) :
+    DMC (Fin n → Bool) (Σ k : Fin (n + 1), Fin k.val → Bool) where
+  trans x y := deletionProb d (List.ofFn x) (List.ofFn y.2)
+  nonneg x y := by
+    rw [deletionProb_eq_count]
+    positivity
+  sum_one x := deletionProb_sum_one d (List.ofFn x) n (by simp)
+
+theorem deletionDMC_mutualInfo (d : ℝ) (hd₀ : 0 ≤ d) (hd₁ : d ≤ 1) (n : ℕ)
+    (P : ProbDist (Fin n → Bool)) :
+    (deletionDMC d hd₀ hd₁ n).mutualInfo P = deletionChannelMI d n P := by
+  rw [Known.mutualInfo_eq_entropy_output_sub]
+  simp only [shannonEntropy, Known.joint_snd_pmf, deletionDMC, deletionChannelMI]
+
+theorem deletionDMC_capacity (d : ℝ) (hd₀ : 0 ≤ d) (hd₁ : d ≤ 1) (n : ℕ) :
+    (deletionDMC d hd₀ hd₁ n).capacity = binaryDeletionMaxMI d n := by
+  unfold DMC.capacity binaryDeletionMaxMI
+  simp_rw [deletionDMC_mutualInfo]
+
 run_cmd do
-  let axioms ← Lean.collectAxioms ``deletionProb_append
-  let extra := axioms.filter fun ax => !#[``propext, ``Classical.choice, ``Quot.sound].contains ax
-  unless extra.isEmpty do
-    throwError "deletionProb_append depends on disallowed axioms: {extra}"
+  for decl in [``deletionProb_append, ``deletionProb_sum_one, ``deletionDMC,
+      ``deletionDMC_mutualInfo, ``deletionDMC_capacity] do
+    let axioms ← Lean.collectAxioms decl
+    let extra := axioms.filter fun ax => !#[``propext, ``Classical.choice, ``Quot.sound].contains ax
+    unless extra.isEmpty do
+      throwError "{decl} depends on disallowed axioms: {extra}"
 
 end InfoTheory.Solutions.DnaStorageUnorderedChannel

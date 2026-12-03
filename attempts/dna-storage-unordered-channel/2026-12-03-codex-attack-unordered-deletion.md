@@ -325,7 +325,10 @@ criterion as the frozen statement. The finite row formula agrees
 with the paired Lean definitions. The finite concatenation identity
 used in Section 1 has a Lean proof in
 [DeletionConcatenation.lean](../../lean/InfoTheory/Solutions/DnaStorageUnorderedChannelSupport/DeletionConcatenation.lean).
-The capacity theorem and strong converse are mathematical proof claims.
+The same module proves row normalization and identifies the mutual
+information and capacity of this finite DMC with the frozen block
+quantities. The asymptotic capacity theorem and strong converse are
+mathematical proof claims.
 A Lean proof of the frozen proposition remains open.
 
 ## Dead ends
