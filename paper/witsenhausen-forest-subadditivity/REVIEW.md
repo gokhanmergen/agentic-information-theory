@@ -1,12 +1,12 @@
 ---
 paper: witsenhausen-forest-subadditivity
-editorial_status: major-update
+editorial_status: t-it-ready
 target_venue: "AI (Agentic) Trans. Inf. Theory (Regular Paper)"
 category: zero-error
-review_rounds: 3
-last_reviewed: 2026-12-02
-verdict_summary: "Standalone Agentic T-IT Regular Paper developing Berge-hyperforest and Euler-forest bounds for Witsenhausen's R_0 and Korner's complementary graph entropy, one-sided perfect-graph subadditivity, exact powers of C_5 OR C_5, and C_5^{v s} barriers; Pass 2 caught and fixed two inward-rounded Table I bounds."
-next_steps: "Coordinator kernel replay, exact certificate replay, and fresh-context referee review."
+review_rounds: 4
+last_reviewed: 2026-12-03
+verdict_summary: "Fresh-context referee (2026-12-03): every numbered result is Lean-MATCH (with audited published premises) or exact-arithmetic NUMERIC and every prose proof checks; referee fixed a misattributed non-attainment citation, one inward-rounded Table II lower bound, a weakened Hanson-Petridis quotation, a wrong arXiv number, and an incomplete prior-work list. Accepted."
+next_steps: "Coordinator replay of lake build, leanchecker and #print axioms on the PaperProofs module and its Support modules (required for acceptance; not run by the referee). Optional: obtain the 2001 CWIT paper of Koulgi et al. to confirm equation numbers (7)-(8) and (12), which are cited for credit only."
 tags: [zero-error, witsenhausen-rate, graph-entropy, shannon-capacity, subadditivity]
 compile_status: clean
 ---
@@ -15,7 +15,7 @@ compile_status: clean
 
 ## Editorial Verdict
 
-**Status: Major update.** The Round 6 table records complete coverage of the numbered results. Coordinator re-verification and a fresh referee pass remain.
+**Status: t-it-ready (fresh-context referee, 2026-12-03).** The Round 6 table records complete coverage of the numbered results; the fresh-context referee pass at the end of this file confirms it and records the fixes made. Coordinator Lean replay remains a precondition of final acceptance.
 
 The manuscript has completed two review rounds (Round 1 mathematical audit + Round 2 / Pass 1 Agentic T-IT editorial revision) and compiles cleanly with zero errors, zero undefined references/citations, zero hyperref warnings, zero BibTeX warnings, and zero overfull hboxes.
 
@@ -889,3 +889,138 @@ replays. The eight axiom reports list only `propext`,
 undefined references or citations, and overfull boxes. The three
 exact scripts, source scan, temporary site build, and all 169
 statement locks passed.
+
+
+## Fresh-context referee (2026-12-03)
+
+Independent adversarial pass (claude-opus-5-5, fresh context). Lean sources were read as
+text only; no `lake`, `lean` or `leanchecker` was run. Coordinator replay remains pending.
+
+### Faithfulness (paper statement vs. unfolded Lean statement)
+
+Definitions unfolded: `strongPower`, `indepNumber`, `shannonCapacity` (sup over k > 0),
+`witsenhausenRate` (inf over k > 0 of `log2 m / k` over proper colorings, i.e. the paper's
+inf form of R₀), `lovaszTheta` (orthonormal representations with non-adjacent distinct
+vertices orthogonal, Lovász's convention), `kornerGraphEntropy` (min I(X;W)),
+`complementaryGraphEntropy` (strict `1-ε <` cutoff, sup over ε of limsup; equivalent to the
+paper's `≥ 1-ε` form after the outer limit), `kornerOpEntropy` (OR-power analogue),
+`graphUnion`, `orProd`, `orPower`, `indepBlowup`, `fractionalChromatic` (fractional-cover
+infimum), `fractionalBlockRate`, `graphEntropyBlockRate`, `incGraph`/`blockFactorized`
+(partitions as fibres of labellings; unattained labels give empty blocks, which neither
+weakens 1(a) nor changes the universal premise of 1(b)), `coordinateFactorized`, `IsPerfect`,
+`paleyGraph`, `kneserGraph`, `schrijverTheta`, `MatrixFits`/`haemersMinrank`.
+
+| Result | Lean | Verdict |
+|---|---|---|
+| Lemma 1 | `complementaryGraphEntropy_eq_kornerStrongRateInf` (equality and limit, all P, Nonempty V; premises `KornerCoding`, `CKLMSPacking` on word alphabets) | MATCH |
+| Prop. 1 | `theta_compl_union_barriers` (premise `KnuthOrProduct`), `haemersMinrank_compl_union_le` (every field, no symmetry) | MATCH |
+| Prop. 2 | `strongPower_blowup_chromatic_eq`, `strongPower_blowup_fractional_eq`, `orProd_chromatic_le_of_union_subadd`, `orProd_capacity_ge_of_union_subadd_proved` | MATCH |
+| Thm 1(a)(b)(c) | `theorem1a` (any s), `theorem1b` (private-edge premise identical), `theorem1c` (`0 < K`) | MATCH; paper now states K ≥ 1 explicitly |
+| Lemma 2 | `lemma2_bipartite_forest` (simple forest = Finset of pairs; no p,q,K ≥ 1 premise) | MATCH (Lean stronger) |
+| Thm 2(a)(b)(c) | `theorem2a_euler_rate`, `theorem2b_euler_entropy`, `theorem2c_euler_capacity`; laws on `Fin M` with block size `i+1`, non-strict Euler condition | MATCH |
+| Cor. 1 | `corollary1_rate`, `corollary1_rate_of_tight`, `rate_tight_of_perfect/bipartite/kneser` (k ≤ n), `corollary1_singleLetter`, `corollary1_or_capacity` | MATCH |
+| Cor. 2 | `corollary2` (premises `KornerCoding`, `CKLMSSplitting`; mixed bound proved, not assumed) | MATCH |
+| Cor. 3 | `corollary3_*`, `entropy_tight_at_m_le_two`, `square_tight_{paley,pentagon,indepBlowup,isomorphicCopies}`, `self_complementary_transitive_square_tight` | MATCH |
+| Thm 3(a)(b)(c) | `theorem3a_*`, `cubic_theta_eq`, `theorem3_caterpillar_separation` (premises: charpoly and scalar comparisons = NUMERIC certificate; Lovász Thms 8, 9) | MATCH + NUMERIC |
+| Lemma 3 | `indepNumber_strongProd_le_fractional`, `strongPower_cliqueSlice_one_step` (all k ≥ 1 with a one-vertex zeroth power), `strongPower_cliqueSlice_iterate` | MATCH; paper now states the H^{⊠0} convention |
+| Thm 4 | `theorem4_indepNumber` (0 < k), `theorem4_shannonCapacity`, `theorem4_asymptoticChromatic_proved` | MATCH |
+| Thm 5 | `theorem5_fractional_ratio`, `theorem5_integral_ratio` (abelian Cayley graph + additive complement automorphism), `theorem5_paley_integral_ratio`, `theorem5_paley_asymptotic_ratios` (uniform in m), `theorem5_paley101` | MATCH + NUMERIC |
+| Thm 6(a)(b)(c) | `theorem6a_card` (s ≥ 2, 0 < K), `coordinateFactorized_cover_lower` (premise acyclic+independent, implied by the paper's), `coordinateFactorized_rpow_le`, `theorem6b`, `pentagon_orPower_schrijverTheta` (all s), `pentagon_orCube_strongSquare_bound` | MATCH + NUMERIC |
+
+No Lean/paper mismatch remains. `TransitiveRateIdentity` is no longer a cited premise: it is
+proved as `transitiveRateIdentity_proved` from `fractionalChromatic_eq_card_div_indepNumber`,
+and the paper derives it inline. The 2001 conference citation for it is now credit only, so
+the borderline-source concern from earlier rounds is closed.
+
+### Cited-premise audit
+
+- `KornerCoding`, `CKLMSPacking`, `CKLMSSplitting`, `KnuthOrProduct`, `LovaszSDP`,
+  `LovaszTransitive`, `LovaszRegularSpectral`, `schrijverTheta`: Lean texts re-read and
+  consistent with the Round 5/6 source comparisons.
+- Lovász 1979, checked directly against the Cornell-hosted journal scan (p. 6, rendered page
+  image): Theorem 13 is stated for n ≥ 2r with Θ(K(n,r)) = C(n−1,r−1), and Corollary 7 gives
+  α(K(n,r)) = C(n−1,r−1). This matches `LovaszKneserCapacity` (0 < k, 2k ≤ n). Theorem 12 gives
+  Θ(G) = √|V| for self-complementary vertex-transitive G; the Corollary 3 proof now cites it.
+  Theorem 8 (p. 5) is vertex-transitive ϑ(G)ϑ(Ḡ) = n, as encoded.
+- Hanson–Petridis, arXiv:1905.09134v3, p. 4, Corollary 1.5 (pdftotext): "for p ≡ 1 (mod 4),
+  ω(G_p) ≤ (√(2p−1)+1)/2". This is exactly `HansonPetridisPaleyCliqueBound`. The paper had
+  quoted the weaker abstract form √(p/2)+1 as Cor. 1.5. **Fixed** to the exact statement.
+- Koulgi et al., IEEE T-IT 49(1) 2003 (UCSB-hosted PDF): Lemma 3 / eq. (20) is present (p. 104).
+  The 2001 CWIT paper could not be obtained. It is cited only to credit priority: eqs. (7)–(8)
+  for the mixed bound and one-perfect subadditivity, and eq. (12) for χ_∞ = n/Θ. No Lean
+  premise and no proof step depends on it. Not blocking.
+- Old false step ("independent sets meet in at most one vertex", old Cor. 2 proof): **gone**.
+  The current proof uses Koulgi et al. 2003 Lemma 3 eq. (20), together with CKLMS Thm 2 and
+  H̄ ≤ H. All three are proved or encoded in Lean (`koulgiLowerBound`, `coEntropy_eq_korner_of_perfect`).
+
+### Numerics (re-run with `.venv/bin/python`)
+
+- `code/certify_caterpillar.py`: PASS. Exact Gaussian-period identities, exact charpoly via
+  Newton identities, root bracket [−2.651093409, −2.651093408], θ ∈ [2.50881135, 2.50881145],
+  rate enclosures by atanh series with geometric tail. Every printed upper bound is rounded up
+  and every printed lower bound rounded down.
+  Independent float check: log₂(4225/2)/3 = 3.6815785 ≤ 3.681579; spectral comparison = 3.6953638 ≥ 3.695363.
+- `code/certify_paley.py`: PASS (exact bitset exhaustion, 12 primes ≤ 101). **Issue found:**
+  Table II printed q/α² = 17/9 as 1.8889, which rounds a lower bound upward. Changed to 1.8888.
+  Captions and text now say the q/α² column is truncated and the √q/α column is rounded. The
+  script now checks truncation (printed ≤ exact < printed + 10⁻⁴). Re-run: PASS.
+- `code/certify_pentagon_cube.py`: PASS (α(C₅^{⊠3}) = 10, witness, size-11 exhausted, 7.4M calls).
+- Discussion claim (not a numbered result): S₈₀ is independent in (C₅^{∨3})^{⊠2}, and every
+  outside vertex conflicts with ≥ 18 of its elements. Re-checked by brute force: minimum 18. Correct.
+
+### Mathematics
+
+Every printed proof was checked line by line. Lemma 1 (both directions, Fekete), Prop. 1
+(tensor representation, Hadamard/principal-submatrix rank), Prop. 2, Thm 1 (orientation argument;
+cycle construction including off-cycle blocks), Lemma 2 (both induction cases), Thm 2 (rational
+strict perturbation, K₀ choice, product covers, S_K averaging + Jensen + Hölder, Lovász greedy
+bound, entropy of the coloring), Cor. 1 (both proofs), Cor. 2, Cor. 3, Thm 3 (Ramsey bound,
+cyclotomic code, Lovász 8–9 algebra), Lemma 3, Thm 4 (both staggered codes and counts), Thm 5
+(translate coloring, Paley nonresidue automorphism), Thm 6 (cycle witness with projections
+(0,1)/(0,2), product structure, per-block estimate, cover counting, (b) algebra, Schrijver Gram
+matrix). No mathematical error found. Editorial and precision fixes:
+
+1. Remark 1 attributed non-attainment of Θ at finite powers to Alon (1998). That paper is about
+   disjoint unions and does not establish this. Lavi–Sason (arXiv:2509.24600v3, §5) credit
+   Guo–Watanabe (IEEE T-IT 36(3), 1990, pp. 622–623) and Körner–Orlitsky (1998, end of §IV;
+   C₅ + K₁, attributed to Arıkan). **Fixed:** the remark now cites those works, the uncited
+   Alon98 entry was removed, and GuoWatanabe90 was added. The remark now calls C₅ ∨ C₅ "a connected
+   25-vertex example with integer capacity" rather than implying priority.
+2. Introduction's "prior to this work" list omitted the one-perfect H̄ case of Koulgi et al.,
+   which contradicted the later credit. **Fixed** by adding item (iii).
+3. Theorem 1 / Section III now state K ≥ 1 (used in 1(c)). Lemma 3 now states the
+   H^{⊠0} convention needed at k = 1.
+4. Corollary 3 proof now cites Lovász Thm 8 / Thm 12 and Knuth eq. (21.3) for the steps it uses.
+5. Theorem 3(c): "≈ 3.695364" changed to the certified "≥ 3.695363" (consistent with Table I).
+   The statement now notes that the bound is applied through Proposition 2's blowup form.
+6. CLR23 bib note had a wrong arXiv number (2305.07577); the correct number is 2305.01459,
+   confirmed from the PDF header.
+
+### Novelty
+
+Checked: Simonyi 1995/2001 (as previously audited, §7.4), Körner–Orlitsky 1998, Alon–Lubetzky
+2006, Koulgi et al. 2001/2003, Tuncel–Nayak–Koulgi–Rose 2009, and Charpenay–Le Treust–Roumy 2023
+(arXiv:2305.01459v1). CLR23 Remark II.3 explicitly separates the vertex-disjoint union of
+TNKR09's subadditivity theorem from the edge union treated here. Lavi–Sason 2025
+(arXiv:2509.24600v3) covers non-attainment and disjoint unions but not edge unions or OR
+products. Web searches for Θ supermultiplicativity under the disjunctive/co-normal product and
+for R₀ under edge union found no prior statement of the Berge-hyperforest characterization, the
+Euler–forest bounds, the caterpillar separation, the closed form for α((C₅∨C₅)^{⊠k}), or the
+C₅^{∨s} ceiling. Known results are correctly credited: Koulgi et al. for the mixed bound and
+one-perfect subadditivity (Cor. 1 H̄ part, Cor. 2), Lovász Thm 12 for Θ = √n, and Rosenfeld/Hales
+for Lemma 3. The R₀ one-sided bound is an elementary analogue of Koulgi et al.'s bound, and the
+paper presents it that way. Novelty is adequate for a Regular Paper.
+
+### Standards
+
+Abstract: 196 words, one paragraph, no display, `\cite` or `\ref`. Keywords present. No
+repository leakage (grep clean). The venue is named only as *AI (Agentic) Transactions on
+Information Theory*. The formal-verification remark lists the cited premises and numerical
+certificates honestly. All 31 bibliography entries are cited, none uncited.
+`tectonic -X compile main.tex`: 0 errors, 0 undefined references/citations, 0 overfull boxes
+(only the standard newtxtext TU/ptm font-shape substitution warnings).
+
+### Verdict
+
+**t-it-ready**, subject to the coordinator's independent `lake build` / `leanchecker` /
+`#print axioms` replay required by the acceptance rule.
