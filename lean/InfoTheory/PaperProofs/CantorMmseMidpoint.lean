@@ -1,5 +1,7 @@
 import InfoTheory.PaperProofs.CantorMmseMidpointSupport.Posterior
 import InfoTheory.PaperProofs.CantorMmseMidpointSupport.Quadrature
+import InfoTheory.PaperProofs.CantorMmseMidpointSupport.FiniteCantorLaw
+import InfoTheory.PaperProofs.CantorMmseMidpointSupport.FineTailRisk
 import InfoTheory.PaperProofs.CantorMmseMidpointSupport.Truncation
 import InfoTheory.PaperProofs.CantorMmseMidpointSupport.Genie
 import InfoTheory.PaperProofs.CantorMmseMidpointSupport.Numerics
@@ -47,10 +49,11 @@ law):
 
 Here `d_R(C_M)` is written out as its classical value `ln 2 / ln M` (Wu–Verdú 2011,
 Theorem 4 and eq. (127)). Their Theorem 16 and Appendix F supply the published log-coordinate
-profile used as a hypothesis in the strict lower oscillation proof. The explicit cluster and
-fine-tail bounds and their asymptotic consequences are open formalization targets.
-The finite Gaussian integrand has two-sided composite midpoint bounds on the
-left-hand grid, with the exact remainder coefficient and the cell extrema.
+profile used as a hypothesis in the strict lower oscillation proof. The Gaussian infimum for the exact finite Cantor law equals the reflected
+posterior-variance integral. The midpoint bounds include the infinite Gaussian
+observation tail. A general finite-input independent-shift theorem proves the
+variance-dependent MMSE increment. The Cantor digit-factorization bridge,
+cluster bound and asymptotic rates remain open.
 The paper's
 1,000-cell Riemann bound and finite inequalities for C3 and C4 have a separate certified
 interval evaluation.
@@ -316,6 +319,16 @@ run_cmd do
       ``InfoTheory.PaperProofs.CantorMmseMidpoint.midpoint_composite_extrema,
       ``InfoTheory.PaperProofs.CantorMmseMidpoint.finiteMMSEIntegrand_nonneg,
       ``InfoTheory.PaperProofs.CantorMmseMidpoint.finiteMMSEIntegrand_composite_extrema,
+      ``InfoTheory.PaperProofs.CantorMmseMidpoint.finiteGaussianRiskDensity_eq,
+      ``InfoTheory.PaperProofs.CantorMmseMidpoint.mmse_finiteAtomicLaw_eq_integral,
+      ``InfoTheory.PaperProofs.CantorMmseMidpoint.finiteMMSEIntegrand_reflect,
+      ``InfoTheory.PaperProofs.CantorMmseMidpoint.standard_gaussian_pdf_Iic_le,
+      ``InfoTheory.PaperProofs.CantorMmseMidpoint.finiteMMSEIntegrand_Iic_le_gaussian_tail,
+      ``InfoTheory.PaperProofs.CantorMmseMidpoint.finiteCantorAtom_reflect,
+      ``InfoTheory.PaperProofs.CantorMmseMidpoint.mmse_finiteCantorLaw_eq_twice_Iic,
+      ``InfoTheory.PaperProofs.CantorMmseMidpoint.finiteCantorLaw_midpoint_enclosure,
+      ``InfoTheory.PaperProofs.CantorMmseMidpoint.posterior_shift_error_sq_le,
+      ``InfoTheory.PaperProofs.CantorMmseMidpoint.mmse_finiteAtomicLaw_independentSum_le,
       ``InfoTheory.PaperProofs.CantorMmseMidpoint.cstar_lb_sqrt_two,
       ``InfoTheory.PaperProofs.CantorMmseMidpoint.cstar_gt,
       ``InfoTheory.PaperProofs.CantorMmseMidpoint.theorem1_part2_upper_ge_cstar,

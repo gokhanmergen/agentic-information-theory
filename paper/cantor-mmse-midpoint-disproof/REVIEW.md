@@ -321,3 +321,91 @@ axiom prints used only `propext`, `Classical.choice`, and `Quot.sound`.
 The 169-statement lock and temporary site build passed. Tectonic reported
 zero errors, undefined references, undefined citations, or overfull
 boxes. The manuscript contains no repository references.
+
+## Lean campaign round 4 (2026-12-03)
+
+| Paper result | Lean theorem or certified input | Verdict |
+|---|---|---|
+| Theorem 1, full statement including the two large-base rates and midpoint-discrepancy limit | Rademacher bound and digit genie prove the upper dimension lower bound and strict midpoint failure for all \(M\ge19\). The strict oscillation uses the named published profile and positive-SNR regularity. The rates and discrepancy limit remain open in Lean. | NONE |
+| Theorem 2, conclusions about the MMSE dimensions for \(M=3,4\) | `finiteCantorLaw_midpoint_enclosure` produces the analytical quadrature bounds for the actual finite law. The transfer to the infinite-law dimensions is still open. | NONE |
+| Proposition 1, cluster truncation, monotonicity, periodic cluster limit, and fine-tail estimate | `mmse_map_affine`, `mmse_le_independentSum`, `scaled_cantorMap_split`, and `mmse_finiteAtomicLaw_independentSum_le` prove component estimates. | NONE |
+| Lemma 1, Rademacher identity and lower bound | `rademacher_identity_and_bound` | MATCH |
+| Lemma 2, interval lower bound for arbitrary nonconstant square-integrable input | `single_crossing_interval_bound` uses the named published single-crossing principle and assumes the strict scaled-MMSE bounds. | NONE |
+| Lemma 3, second derivative and quadrature with the omitted tail | `finiteMMSEIntegrand_secondDerivative`, `finiteCantorLaw_midpoint_enclosure`. The separate lower bound by the infinite-law profile at the start of the lower bracket still needs the digit-law comparison. | NONE |
+| Point evaluations, corrected \(M=3\) trough bound, the 736-cell lower certificate and printed Riemann comparison | `certify_cantor_interval.py` uses 128-bit Arb arithmetic, exact rational parameters, and directed comparisons. | NUMERIC |
+| Published Gaussian log-profile and log-average identity | Wu and Verdú (2011), Theorem 16 and Appendix F, Lemma 9, normalized as below. | CITED |
+
+### Cited hypotheses audit
+
+| Hypothesis | Published source | Faithful? | Action |
+|---|---|---|---|
+| `WuVerduGaussianProfile` | Wu and Verdú, *IEEE Trans. Inf. Theory* 57(8), 2011, pp. 4866–4867, 4875, Theorems 4 and 16, (25)–(26), (127), (129)–(132), and Appendix F, Lemma 9 and (312)–(317). [Journal PDF](https://www.stat.yale.edu/~yw562/reprints/mmse_dim.pdf) | Yes for the published profile facts used here. The equal-weight digits are \(0,M-1\), the noise is standard Gaussian, the log-SNR period is \(2\ln M\), and the Appendix F uniform approximation is restricted to one such period. The profile's lower and upper extrema use the defining liminf and limsup. | Kept. Its identification with the separately defined cluster limit stays in Proposition 1's open proof. |
+| Positive-SNR MMSE regularity used for continuity | Guo, Wu, Shamai, and Verdú, *IEEE Trans. Inf. Theory* 57(4), 2011, Proposition 7, pp. 2374–2375. [Journal PDF](https://www.stat.yale.edu/~yw562/reprints/mmse_analyticity.pdf#page=4) | Yes. The use is continuity on positive SNR, a direct consequence of the stated positive-SNR smoothness. Conditions for derivatives at zero play no role. | Kept. The new finite-law results take no regularity premise from this source. |
+| `GaussianSingleCrossing` | Guo et al., same article, Proposition 16(2), Eq. (82) and the following extension to arbitrary positive comparator variance, p. 2378. [Journal PDF](https://www.stat.yale.edu/~yw562/reprints/mmse_analyticity.pdf#page=8) | Yes. Equality with the Gaussian comparator at nonnegative SNR implies the weak upper comparison at every strictly larger SNR. | Kept. |
+
+### New kernel-checked components
+
+- `finiteGaussianRiskDensity_eq` completes the square around the finite
+  posterior mean for every observation and every real estimate.
+  `mmse_finiteAtomicLaw_eq_integral` integrates that identity for the
+  infimum over measurable estimators under the atomic input law and
+  independent unit Gaussian noise.
+- `finiteCantorAtom_reflect` complements both digit blocks and proves
+  atom reflection about \(M^m/2\) at unchanged mass.
+  `mmse_finiteCantorLaw_eq_twice_Iic` gives the half-line integral
+  including the exact factor of two, and
+  `finiteCantorLaw_midpoint_enclosure` gives both finite
+  brackets with coefficient \(h^3/24\). The upper proof uses
+  `standard_gaussian_pdf_Iic_le` and
+  `finiteMMSEIntegrand_Iic_le_gaussian_tail`.
+- `posterior_shift_error_sq_le` proves the displacement bound with
+  \(\max(1,(\gamma V-1)^2)\) at \(s=\sqrt\gamma\).
+  `mmse_finiteAtomicLaw_independentSum_le` integrates the conditional
+  completed square over any independent residual with a probability
+  law. It uses the residual's actual second moment and the supplied
+  posterior variance ceiling. The Cantor residual identification and
+  its exact second moment are subsequent specialization steps.
+
+### Remaining proof dependencies
+
+1. **Digit law and fine-tail specialization (180–320 lines).** Prove
+   independence of the prefix and the infinite suffix using
+   `iIndepFun.indepFun_set`, and identify both marginals with
+   `Measure.map_infinitePi_infinitePi_of_inj`. Reapply the split at the
+   fine scale and push the uniform finite digit law to the atoms. Compute
+   the residual's second moment and use the minimum and maximum atoms to
+   bound the supremum of the posterior variance by one quarter of the
+   squared diameter. Apply the verified independent-shift upper estimate
+   and independent-summand lower estimate. The lower estimate also
+   supplies the missing comparison in Lemma 3.
+2. **Cluster estimate and profile identification (250–450 lines).**
+   Derive the coarse-prefix gap, select a nearest cluster by a finite
+   measurable minimum, and prove the on-event and off-event risk
+   estimates with their exact constants. Dominate the scaled Gaussian
+   tail uniformly on compact positive SNR intervals. Pass from the
+   increasing finite-cluster risks to their limit and identify the
+   published profile with that limit. The measurable estimator and
+   integrated off-event estimate are the main proof dependencies.
+3. **Certified dimension claims and asymptotics (400–700 lines).**
+   Derive strict scaled-MMSE positivity and the strict affine upper
+   bound for Lemma 2, then apply single crossing over the exact interval
+   cover. Transfer the peak and trough inequalities through the profile
+   extremum identities. For Theorem 1, apply the cluster estimates in
+   each large-base regime and take their joint discrepancy limit.
+
+The complete Arb rerun covered all 736 exact dyadic SNR intervals without
+gaps. The minimum certified period lower bound is at least
+`0.62102531047068`, rounded downward from the enclosing Arb ball. The
+local peak, trough, Riemann, and exact printed midpoint-gap comparisons
+passed in the same run.
+
+**Verification.** `lake build InfoTheory.PaperProofs.CantorMmseMidpoint`
+completed 18,283 jobs. Separate `lake env leanchecker` replays exited zero
+for `CantorMmseMidpointSupport.FiniteGaussianRisk`, `GaussianRiskSymmetry`,
+`FiniteCantorLaw`, `FineTailRisk`, and the main module. All 44 guarded
+`#print axioms` reports used only standard axioms. The complete command
+`python certify_cantor_interval.py --jobs 1` passed with python-flint 0.9.0.
+Tectonic reported zero errors, undefined references or citations, and
+overfull boxes. The 169-file statement lock, temporary site build, and
+manuscript standalone scan passed. The six result environments are
+byte-identical to their previous versions.

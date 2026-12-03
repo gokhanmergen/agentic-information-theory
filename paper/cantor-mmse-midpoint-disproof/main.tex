@@ -244,13 +244,14 @@ the lower bound on $\overline D(C_M)$, and midpoint failure for $M\ge 22$
 and $M\ge 19$. Strict oscillation for $M\ge 5$ uses the published profile
 and continuity. Lean checks the interval comparison given the scalar
 single-crossing property and strict scaled-MMSE bounds. It verifies affine
-equivariance, the independent-summand bound,
-the digit split, and the finite integrand's smoothness, second derivative,
-and two-sided composite midpoint bounds over the finite cells.
-The certified intervals prove the finite inequalities in
-Theorem~\ref{thm:c3-cert} and the printed Riemann bound. The quantitative
-truncation estimates, asymptotics, reflection symmetry, and the
-omitted-tail bound still await formal verification.
+equivariance and the independent-summand bound. For the finite Cantor
+approximation, Lean verifies the posterior-risk integral, reflection
+symmetry, and the composite midpoint bounds with the omitted Gaussian tail.
+It also checks the independent-shift risk bound for finite inputs given
+a posterior-variance ceiling. Certified interval arithmetic proves the finite
+inequalities in Theorem~\ref{thm:c3-cert} and the printed Riemann bound.
+The cluster estimate, the transfer from the finite approximation to the
+Cantor law, and the quantitative asymptotics await formal verification.
 \end{remark}
 
 High-precision non-certified floating-point evaluations (Section~\ref{sec:c3})
