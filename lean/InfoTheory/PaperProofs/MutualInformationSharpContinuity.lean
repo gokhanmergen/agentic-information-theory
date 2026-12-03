@@ -1,9 +1,9 @@
-import InfoTheory.PaperProofs.MutualInformationSharpContinuitySupport.SatAttain
+import InfoTheory.PaperProofs.MutualInformationSharpContinuitySupport.Asymptotics
 
 /-!
 # Lean proofs for "Sharp Continuity Phenomena for Classical and Quantum Mutual Information"
 
-Kernel-checked proofs of the classical continuity *upper bounds* of the manuscript
+Kernel-checked proofs of the classical results of the manuscript
 `paper/mutual-information-sharp-continuity/main.tex`, stated for the repository's Core
 definitions (`ProbDist`, `tvDistance`, `binaryEntropy`, `log2`, `mutualInfo`,
 `condMutualInfo`, `condEntropy`). Here `d = min(|X|, |Y|)` and
@@ -26,11 +26,19 @@ definitions (`ProbDist`, `tvDistance`, `binaryEntropy`, `log2`, `mutualInfo`,
 | Thm 4 Parts 1–2, lower bounds for exact extremizers (MI, CMI) | `theorem4_mi_converse`, `theorem4_cmi_converse` |
 | Thm 4, eq. (cmi-mi-gap) and strictness iff `d` non-square | `theorem4_gap`, `theorem4_gap_pos_iff` |
 | Thm 4 Parts 1–2, attaining pairs and exact-extremizer minima | `theorem4_mi_exact`, `theorem4_cmi_exact` |
+| Lemma 1, Part 1 (classical stability reduction), eq. (stab-classical) | `lemma1_classical` |
+| Thm 4 Parts 1–2, eqs. (eps-mi), (eps-cmi): `ε*` defined by sup/inf over all finite alphabets | `theorem4_mi_threshold`, `theorem4_cmi_threshold` |
+| Cor 1 (small-`ε` dichotomy for `M_d` and `M_d^c`) | `cor1_mi_two`, `cor1_mi_ge3`, `cor1_cmi` |
+| Thm 2(2), `k = max(2, ⌊√d⌋)`: `≥ 2h(ε) + ε log₂ d - 24ε/√d` | `theorem2_block_sqrt` |
+| Thm 2(3), second line of eq. (binary-cmi-lower) (`O(ε²)` expansion) | `theorem2_binary_cmi_expansion` |
+| Thm 3, eq. (binary-expansion) (`O(ε²)` expansion at `p = √ε/2`) | `theorem3_expansion` |
 
-The asymptotic expansions (eqs. (binary-expansion), second line of (binary-cmi-lower),
-`O(ε/√d)`), Corollary 1, Lemma 1 (so Theorem 4 only for exact extremizers), Theorem 4 Part 3, Proposition 1, Lemma 1 and
-Theorem 5 are not formalized here; see the coverage report in
-`attempts/conditional-entropy-sharp-continuity/`.
+The moduli `M_d(ε)`, `M_d^c(ε)` are `miModulus`, `cmiModulus` (suprema over all finite alphabets
+`α β γ : Type` with `min(|α|,|β|) = d`) and the thresholds are `epsStarMI`, `epsStarCMI`
+(infima of `{ε ∈ [0,1] : M = log₂ d}`), exactly as in the paper's Section II.
+
+Not formalized here: the quantum statements (Lemma 1 Part 2, Theorem 4 Part 3,
+Proposition 1, Theorem 5); see `REVIEW.md` of the paper for the plan.
 
 Where the Lean statement is more general than the paper it is noted in the docstring.
 -/
@@ -239,6 +247,100 @@ theorem theorem4_cmi_exact {d : ℕ} (hd : 2 ≤ d) :
     (by rw [hcard]; exact hP) hQ
   rwa [hcard] at this
 
+/-- **Lemma 1, Part 1 (classical stability reduction)**: if `|X| = d ≥ 2`, `η ≥ 0`,
+`I(X;Y|Z)_P ≥ log₂ d - η` and `I(X;Y|Z)_Q ≤ η`, then on the augmented alphabet
+`X × (Y ⊔ X) × Z` (fresh symbols `y*_x = inr x`; `|Z|` unchanged) there are `P̃, Q̃` with
+`I(X;Y|Z)_{P̃} = log₂ d`, `I(X;Y|Z)_{Q̃} = 0` and
+`TV(P̃, Q̃) ≤ TV(P, Q) + 2 (ln 2) η + √(2 (ln 2) η)`.
+(The paper assumes `d ≤ |Y|` and `η ∈ (0,1)`; neither is needed.) -/
+theorem lemma1_classical {α β γ : Type*} [Fintype α] [Fintype β] [Fintype γ]
+    (hd : 2 ≤ Fintype.card α) {η : ℝ} (hη : 0 ≤ η) (P Q : ProbDist (α × β × γ))
+    (hP : log2 (Fintype.card α : ℝ) - η ≤ condMutualInfo P) (hQ : condMutualInfo Q ≤ η) :
+    ∃ P' Q' : ProbDist (α × (β ⊕ α) × γ),
+      condMutualInfo P' = log2 (Fintype.card α : ℝ) ∧ condMutualInfo Q' = 0 ∧
+      tvDistance P' Q' ≤
+        tvDistance P Q + 2 * Real.log 2 * η + Real.sqrt (2 * Real.log 2 * η) :=
+  stability_classical hd hη P Q hP hQ
+
+/-- **Theorem 4, Part 1, eq. (eps-mi)**: with `M_d(ε)` the supremum over all finite alphabets
+with `min(|X|,|Y|) = d` and `ε*_MI(d) = inf { ε ∈ [0,1] : M_d(ε) = log₂ d }`,
+`ε*_MI(d) = 1 - m/d - (1 - m/√d)²`, `m = ⌊√d⌋`, for every `d ≥ 2`. -/
+theorem theorem4_mi_threshold {d : ℕ} (hd : 2 ≤ d) :
+    epsStarMI d =
+      1 - (⌊Real.sqrt d⌋₊ : ℝ) / d - (1 - (⌊Real.sqrt d⌋₊ : ℝ) / Real.sqrt d) ^ 2 :=
+  epsStarMI_eq hd
+
+/-- **Theorem 4, Part 2, eq. (eps-cmi)**: with `M_d^c(ε)` the supremum over all finite alphabets
+(arbitrary finite `Z`) and `ε*_CMI(d) = inf { ε ∈ [0,1] : M_d^c(ε) = log₂ d }`,
+`ε*_CMI(d) = 1 - (d + m² + m)/(d(2m+1))`, `m = ⌊√d⌋`, for every `d ≥ 2`
+(attained with `|Z| = 2`: `theorem4_cmi_exact`). -/
+theorem theorem4_cmi_threshold {d : ℕ} (hd : 2 ≤ d) :
+    epsStarCMI d =
+      1 - ((d : ℝ) + (⌊Real.sqrt d⌋₊ : ℝ) ^ 2 + ⌊Real.sqrt d⌋₊) /
+        ((d : ℝ) * (2 * ⌊Real.sqrt d⌋₊ + 1)) :=
+  epsStarCMI_eq hd
+
+/-- **Corollary 1** (`d = 2`): `M_2(ε) / (ε log₂(1/ε)) → 1` as `ε → 0⁺`. -/
+theorem cor1_mi_two :
+    Filter.Tendsto (fun ε => miModulus 2 ε / (ε * log2 (1 / ε)))
+      (nhdsWithin 0 (Set.Ioi 0)) (nhds 1) :=
+  dichotomy_mi_two
+
+/-- **Corollary 1** (`d ≥ 3`): `M_d(ε) / (ε log₂(1/ε)) → 2` as `ε → 0⁺`. -/
+theorem cor1_mi_ge3 {d : ℕ} (hd : 3 ≤ d) :
+    Filter.Tendsto (fun ε => miModulus d ε / (ε * log2 (1 / ε)))
+      (nhdsWithin 0 (Set.Ioi 0)) (nhds 2) :=
+  dichotomy_mi_ge3 hd
+
+/-- **Corollary 1** (CMI): `M_d^c(ε) / (ε log₂(1/ε)) → 2` as `ε → 0⁺`, for every `d ≥ 2`. -/
+theorem cor1_cmi {d : ℕ} (hd : 2 ≤ d) :
+    Filter.Tendsto (fun ε => cmiModulus d ε / (ε * log2 (1 / ε)))
+      (nhdsWithin 0 (Set.Ioi 0)) (nhds 2) :=
+  dichotomy_cmi hd
+
+/-- **Theorem 2(2), `k = max(2, ⌊√d⌋)`**: for every `d ≥ 3` and `ε ∈ [0,1]` there are `P, Q` on a
+`d × d` alphabet with `TV(P, Q) = ε` and `I_P - I_Q ≥ 2h(ε) + ε log₂ d - 24 ε / √d`. -/
+theorem theorem2_block_sqrt {d : ℕ} (hd : 3 ≤ d) {ε : ℝ} (h0 : 0 ≤ ε) (h1 : ε ≤ 1) :
+    ∃ P Q : ProbDist ((Fin (max 2 ⌊Real.sqrt d⌋₊) ⊕ Fin (d - max 2 ⌊Real.sqrt d⌋₊)) ×
+        (Fin (max 2 ⌊Real.sqrt d⌋₊) ⊕ Fin (d - max 2 ⌊Real.sqrt d⌋₊))),
+      Fintype.card (Fin (max 2 ⌊Real.sqrt d⌋₊) ⊕ Fin (d - max 2 ⌊Real.sqrt d⌋₊)) = d ∧
+      tvDistance P Q = ε ∧
+      2 * binaryEntropy ε + ε * log2 d - 24 * ε / Real.sqrt d ≤ mutualInfo P - mutualInfo Q :=
+  block_sqrt_lower hd h0 h1
+
+/-- **Theorem 2(3), second line of eq. (binary-cmi-lower)**:
+`(1+ε) h(2ε/(1+ε)) - ε = 2ε log₂(1/ε) + (2/ln 2 - 3) ε + O(ε²)` as `ε → 0⁺`. -/
+theorem theorem2_binary_cmi_expansion :
+    Asymptotics.IsBigO (nhdsWithin 0 (Set.Ioi 0))
+      (fun ε : ℝ => ((1 + ε) * binaryEntropy (2 * ε / (1 + ε)) - ε) -
+        (2 * ε * log2 (1 / ε) + (2 / Real.log 2 - 3) * ε)) (fun ε => ε ^ 2) :=
+  binaryCmi_expansion
+
+/-- **Theorem 3, eq. (binary-expansion)**: for `0 < ε ≤ 1/4` the family (binary-family) with
+`p = √ε/2` is valid (`TV = ε`, value (binary-family-val)), and its value is
+`h(ε) + ε - ε^{3/2}/ln 2 + O(ε²)` as `ε → 0⁺` (`ε^{3/2}` written `ε √ε`). -/
+theorem theorem3_expansion :
+    (∀ ε : ℝ, 0 < ε → ε ≤ 1 / 4 →
+      ∃ P Q : ProbDist (Fin 2 × Fin 2), tvDistance P Q = ε ∧
+        mutualInfo P - mutualInfo Q =
+          2 * (binaryEntropy (Real.sqrt ε / 2) - binaryEntropy (Real.sqrt ε / 2 - ε / 2)) +
+            (Real.sqrt ε / 2) * binaryEntropy (ε / (Real.sqrt ε / 2)) + ε) ∧
+    Asymptotics.IsBigO (nhdsWithin 0 (Set.Ioi 0))
+      (fun ε : ℝ => (2 * (binaryEntropy (Real.sqrt ε / 2) -
+          binaryEntropy (Real.sqrt ε / 2 - ε / 2)) +
+          (Real.sqrt ε / 2) * binaryEntropy (ε / (Real.sqrt ε / 2)) + ε) -
+        (binaryEntropy ε + ε - ε * Real.sqrt ε / Real.log 2)) (fun ε => ε ^ 2) := by
+  refine ⟨fun ε h0 h1 => ?_, binaryFamily_expansion⟩
+  have hs : Real.sqrt ε ≤ 1 / 2 := by
+    rw [show (1 : ℝ) / 2 = Real.sqrt (1 / 4) by
+      rw [show (1 : ℝ) / 4 = (1 / 2) ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]]
+    exact Real.sqrt_le_sqrt h1
+  have hεp : ε ≤ Real.sqrt ε / 2 := by
+    have h := Real.sq_sqrt h0.le
+    nlinarith [Real.sqrt_nonneg ε]
+  obtain ⟨P, Q, _, _, htv, hval⟩ := theorem3_family h0 hεp (by linarith)
+  exact ⟨P, Q, htv, hval⟩
+
 end InfoTheory.PaperProofs.MutualInformationSharpContinuity
 
 -- Fail the build if any headline result depends on a non-standard axiom.
@@ -265,7 +367,16 @@ run_cmd do
       ``InfoTheory.PaperProofs.MutualInformationSharpContinuity.theorem4_gap,
       ``InfoTheory.PaperProofs.MutualInformationSharpContinuity.theorem4_gap_pos_iff,
       ``InfoTheory.PaperProofs.MutualInformationSharpContinuity.theorem4_mi_exact,
-      ``InfoTheory.PaperProofs.MutualInformationSharpContinuity.theorem4_cmi_exact] do
+      ``InfoTheory.PaperProofs.MutualInformationSharpContinuity.theorem4_cmi_exact,
+      ``InfoTheory.PaperProofs.MutualInformationSharpContinuity.lemma1_classical,
+      ``InfoTheory.PaperProofs.MutualInformationSharpContinuity.theorem4_mi_threshold,
+      ``InfoTheory.PaperProofs.MutualInformationSharpContinuity.theorem4_cmi_threshold,
+      ``InfoTheory.PaperProofs.MutualInformationSharpContinuity.cor1_mi_two,
+      ``InfoTheory.PaperProofs.MutualInformationSharpContinuity.cor1_mi_ge3,
+      ``InfoTheory.PaperProofs.MutualInformationSharpContinuity.cor1_cmi,
+      ``InfoTheory.PaperProofs.MutualInformationSharpContinuity.theorem2_block_sqrt,
+      ``InfoTheory.PaperProofs.MutualInformationSharpContinuity.theorem2_binary_cmi_expansion,
+      ``InfoTheory.PaperProofs.MutualInformationSharpContinuity.theorem3_expansion] do
     let axioms ← Lean.collectAxioms result
     let extra := axioms.filter fun ax => !#[``propext, ``Classical.choice, ``Quot.sound].contains ax
     unless extra.isEmpty do
