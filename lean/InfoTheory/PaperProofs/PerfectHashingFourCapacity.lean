@@ -1,5 +1,6 @@
 import InfoTheory.PaperProofs.PerfectHashingFourCapacitySupport.Thm3
 import InfoTheory.PaperProofs.PerfectHashingFourCapacitySupport.InnerCode
+import InfoTheory.PaperProofs.PerfectHashingFourCapacitySupport.Len2
 
 /-!
 # Lean proofs for "Improved Upper and Lower Bounds on the Zero-Error List-of-3 Capacity of the
@@ -10,6 +11,10 @@ the frozen catalog objects `IsFourHashCode` and `fourHashRate` (`R₄` as a `lim
 the `sInf` of eventual upper bounds) of `InfoTheory.Problems.PerfectHashingFourCapacity`.
 The coupling machinery (channel `W_{1/4}^{⊗ m}` on the prefix `{0, …, m-1}`, posterior law
 `pXY`, column frequencies `colFreq`) is that of `InfoTheory.Solutions.PerfectHashingFourCapacity`.
+
+Not formalized: the general-`b ≥ 5` extension (Remark `rem:general_b`) and the tensorization
+remark; see `paper/perfect-hashing-four-capacity/REVIEW.md`.  Paper theorem numbers below are the
+pre-campaign ones (Thm 3 = label `thm:mrrw1`, Thm 4 = label `thm:lower_bound`).
 
 | paper | Lean |
 |---|---|
@@ -25,6 +30,8 @@ The coupling machinery (channel `W_{1/4}^{⊗ m}` on the prefix `{0, …, m-1}`,
 | Thm 3 coordinate Lagrangian bound on `Δ₄` | `lagrangian_bound` |
 | Lemma 6 (any distribution `P` on `[4]^ℓ`): `π(P) < 1`, `R₄ ≥ (1/(3ℓ)) log₂(1/(1-π(P)))` | `lemma6` |
 | Lemma 6, uniform `P` on a code: `π = #(ordered separated 4-tuples)/M⁴` | `piSep_codeDist` |
+| Egorychev–Falikman (van der Waerden) theorem (cited) | hypothesis `VanDerWaerdenBound` |
+| Prop 1 (length-2 barrier, uniform marginals) | `prop1_len2_barrier` |
 | Thm 4 (1): the nine lines form a maximal partial spread missing `{9,11,20,22}` | `theorem4_lines` |
 | Thm 4 (2), (3): distinct codewords, `S = 26840`, `24 S` ordered, `π = 10065/16384`, `R₄ ≥ (1/27) log₂(16384/6319) > 0.05090812` | `theorem4` |
 -/
@@ -54,7 +61,8 @@ run_cmd do
       ``InfoTheory.PaperProofs.PerfectHashingFourCapacity.lemma6,
       ``InfoTheory.PaperProofs.PerfectHashingFourCapacity.piSep_codeDist,
       ``InfoTheory.PaperProofs.PerfectHashingFourCapacity.theorem4_lines,
-      ``InfoTheory.PaperProofs.PerfectHashingFourCapacity.theorem4] do
+      ``InfoTheory.PaperProofs.PerfectHashingFourCapacity.theorem4,
+      ``InfoTheory.PaperProofs.PerfectHashingFourCapacity.prop1_len2_barrier] do
     let axioms ← Lean.collectAxioms result
     let extra := axioms.filter fun ax => !#[``propext, ``Classical.choice, ``Quot.sound].contains ax
     unless extra.isEmpty do

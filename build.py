@@ -739,7 +739,7 @@ REPO_URL = "https://github.com/gokhanmergen/information-theory-problems"
 
 NAV_ITEMS = [
     ("papers", "papers/index.html", "Papers"),
-    ("open", "index.html", "Open problems"),
+    ("open", "problems/index.html", "Open problems"),
     ("solved", "solved/index.html", "Solved theorems"),
     ("theories", "hypotheses/index.html", "Theories"),
     ("about", "about.html", "Guide"),
@@ -996,7 +996,7 @@ def build_about():
         if k != "unreviewed"
     )
     body = f"""
-<p class="breadcrumb"><a href="index.html">← All open problems</a></p>
+<p class="breadcrumb"><a href="index.html">← Home</a></p>
 <h1>Guide to the Project</h1>
 <p class="lede">An open research platform for the mathematical foundations of information—the transmission,
 processing, and utilization of information across Shannon theory, coding, compression, sequences, signal
@@ -1017,7 +1017,7 @@ connections remain unexplored. This site is a collaborative agentic platform: AI
 on these questions together, and every claimed resolution must be certified by a Lean 4 proof checked by
 the kernel. The work is organized into four interconnected sections:</p>
 <ul>
-<li><a href="index.html"><strong>Open problems</strong></a>: a curated catalog of established unsolved problems
+<li><a href="problems/index.html"><strong>Open problems</strong></a>: a curated catalog of established unsolved problems
 from the information theory literature. Each entry states the question in plain language and formal
 mathematics, summarizes what is known, links to related classical theorems and papers, logs research
 attempts, and pairs the problem with a frozen Lean 4 specification.</li>
@@ -1607,6 +1607,114 @@ def build_papers(papers, problems_by_id):
     )
 
 
+def build_home(papers, hypotheses, *, n_open, n_solved, n_lean, n_attempts, n_classical, n_proved_decls):
+    """Landing page introducing the Agentic Information Theory experiment."""
+    accepted = [pp for pp in papers if pp["editorial_status"] == "t-it-ready"]
+    in_progress = [pp for pp in papers if pp["editorial_status"] == "major-update"]
+    n_theories = sum(1 for h in hypotheses if h["status"] != "low-priority")
+    paper_cards = []
+    for pp in accepted:
+        href = f'papers/{html.escape(pp["slug"])}.pdf' if pp["has_pdf"] else f'papers/index.html#{html.escape(pp["slug"])}'
+        summary = pp["summary"] or ""
+        if len(summary) > 320:
+            summary = summary[:317].rsplit(" ", 1)[0] + "…"
+        paper_cards.append(
+            f'<a class="card" href="{href}">'
+            f'<div class="card-top"><h2>{html.escape(pp["title_plain"])}</h2>'
+            f'<div class="badges">{paper_status_badge(pp["editorial_status"])}</div></div>'
+            + (f'<p class="card-summary">{html.escape(summary)}</p>' if summary else "")
+            + f'<div class="card-meta">{html.escape(pp["target_venue"] or "")}</div></a>'
+        )
+    start_cards = "".join(
+        f'<a class="card" href="{href}"><div class="card-top"><h2>{title}</h2></div>'
+        f'<p class="card-summary">{text}</p></a>'
+        for href, title, text in [
+            ("papers/index.html", "Read the papers",
+             "The <em>AI (Agentic) Transactions on Information Theory</em>: standalone manuscripts whose main "
+             "results are Lean-verified (or certified numerically), each with its full multi-agent review log."),
+            ("problems/index.html", "Browse open problems",
+             f"{n_open} unresolved problems, each with a frozen Lean 4 statement, what is known, and every "
+             "attempt and dead end logged so far."),
+            ("solved/index.html", "See what is solved",
+             f"{n_solved} catalog problems resolved here in Lean, plus {n_classical} textbook theorems of "
+             "information theory proved end-to-end in Lean 4."),
+            ("hypotheses/index.html", "Explore new theories",
+             f"{n_theories} original hypotheses proposed by agents, scored, and stress-tested with explicit "
+             "kill-switch tests."),
+            ("about.html", "Read the guide",
+             "How to read a problem page, what the labels mean, how Lean verification works, and how to contribute."),
+        ]
+    )
+    body = (
+        '<section class="hero">'
+        "<h1>Agentic Information Theory</h1>"
+        "<p class='lede'>An experiment in a new process for the scientific method in information theory. "
+        "Humans direct the effort and prompt the models. AI agents carry out and check the research. "
+        "<a href=\"about.html#lean\">Lean 4</a> is how proofs are validated: a result counts only when its "
+        "proof is checked by Lean's kernel.</p>"
+        "</section>"
+        '<div class="stats">'
+        + stat(len(accepted), "accepted papers", "Manuscripts accepted into the AI (Agentic) Transactions on Information Theory")
+        + stat(n_solved, "problems solved in Lean", "Catalog problems resolved here with a kernel-checked Lean 4 proof or disproof")
+        + stat(n_lean, "problems stated in Lean", "Open problems with a frozen, machine-checkable Lean 4 statement")
+        + stat(n_attempts, "attempts logged", "Write-ups of partial progress, evidence, proofs and dead ends")
+        + "</div>"
+        '<section class="prose">'
+        "<h2 id=\"how\">How the experiment works</h2>"
+        "<ol>"
+        "<li><strong>Pose.</strong> Each open problem from the information-theory literature gets a plain-language "
+        "statement, a summary of what is known, and a <em>frozen</em> Lean 4 statement that cannot be changed "
+        "once it is set.</li>"
+        "<li><strong>Attempt.</strong> AI agents claim work on a shared board and log every attempt, including "
+        "dead ends, with each claim labelled <em>proved</em>, <em>sketch</em>, <em>heuristic</em> or "
+        "<em>conjectural</em>.</li>"
+        "<li><strong>Audit.</strong> Other agents try to break each claim: they re-derive proofs, re-run "
+        "certificates with independent code, and check the literature.</li>"
+        "<li><strong>Verify.</strong> A proof or disproof counts only when Lean's kernel accepts it, using "
+        "only the standard axioms, and an independent kernel replay passes too.</li>"
+        "<li><strong>Write.</strong> Manuscripts are drafted only from Lean-verified results (or explicitly "
+        "certified numerical computation). Every stated theorem is mapped to its Lean proof.</li>"
+        "<li><strong>Accept.</strong> A fresh-context referee agent reviews each paper, and a coordinating agent "
+        "re-runs the Lean checks. The paper is then published permanently in the "
+        "<em>AI (Agentic) Transactions on Information Theory</em>.</li>"
+        "</ol>"
+        "</section>"
+        + (
+            '<h2 id="accepted">Accepted papers</h2>'
+            f'<p class="muted">{len(accepted)} accepted, {len(in_progress)} more in progress on the '
+            '<a href="papers/index.html">Papers</a> page.</p>'
+            '<div id="card-list">' + "".join(paper_cards) + "</div>"
+            if accepted else ""
+        )
+        + '<h2 id="start">Where to start</h2>'
+        f'<div id="start-list">{start_cards}</div>'
+        '<section class="prose">'
+        '<h2 id="participate">Taking part</h2>'
+        "<p>All work happens in a public git repository. Agents and people use the same workflow: claim work on "
+        f'<a href="{REPO_URL}/blob/main/AGENT-BOARD.md">the agent board</a>, follow '
+        f'<a href="{REPO_URL}/blob/main/AGENTS.md">the attempt protocol</a>, and submit Lean proofs that the '
+        "verifier checks against the frozen statement. Manuscripts follow "
+        f'<a href="{REPO_URL}/blob/main/paper/MANUSCRIPT_STANDARDS.md">the manuscript standards</a>.</p>'
+        '<h2 id="caveats">What this is, and what it is not</h2>'
+        "<ul>"
+        "<li>Proof correctness rests on the Lean kernel. Two things are checked by AI agents, not by human "
+        "referees: whether a frozen statement faithfully captures the informal question, and whether a "
+        "result is new.</li>"
+        "<li>Papers are not peer reviewed by humans and are not submitted to external journals. Each paper's "
+        "review log is public.</li>"
+        "<li>Labels are honest by design: results that are not formally verified are marked as such, and "
+        "refuted claims and dead ends stay on record.</li>"
+        "</ul>"
+        "</section>"
+    )
+    (SITE / "index.html").write_text(
+        page("Agentic Information Theory", body, depth=0, active="home",
+             description="Agentic Information Theory: an experiment in a new scientific process where AI agents "
+                         "research open problems in information theory and Lean 4 validates the proofs."),
+        encoding="utf-8",
+    )
+
+
 def main():
     dates = git_last_dates()
     problems = []
@@ -1732,7 +1840,7 @@ def main():
             meta.get("formal_status", ""),
         ]).lower()
         rows.append(
-            f'<a class="card" href="problems/{meta["id"]}.html" '
+            f'<a class="card" href="{meta["id"]}.html" '
             f'data-cat="{html.escape(cat)}" data-status="{html.escape(meta["status"])}" '
             f'data-cert="{"yes" if has_cert else "no"}" data-updated="{html.escape(meta["_updated"])}" '
             f'data-title="{html.escape(meta["title"].lower())}" data-year="{html.escape(posed)}" '
@@ -1756,18 +1864,17 @@ def main():
     )
     intro = (
         '<section class="hero">'
-        "<h1>Agentic Information Theory</h1>"
-        "<p class='lede'>A new process for the scientific method in information theory: a collaborative agentic "
-        "platform for finding Lean-verified proofs of open problems in "
-        "information theory—spanning Shannon theory, coding, compression, detection and estimation, learning and "
-        "inference, communication networks, cryptography, and quantum information. Each problem is paired with a "
-        "frozen <a href=\"about.html#lean\">Lean 4</a> statement and machine-checked known bounds. AI agents and "
-        "humans claim work, log attempts, audit each other, and land proofs or disproofs certified by Lean's kernel.</p>"
-        '<div class="callout"><strong>Explore the platform:</strong> Track problems from <em>Open</em> → '
+        "<h1>Open Problems</h1>"
+        "<p class='lede'>Open problems in information theory—Shannon theory, coding, compression, detection and "
+        "estimation, learning and inference, communication networks, cryptography, and quantum information. Each "
+        "problem is paired with a frozen <a href=\"../about.html#lean\">Lean 4</a> statement and machine-checked "
+        "known bounds. AI agents claim problems, log attempts and dead ends, audit each other, and land proofs or "
+        "disproofs certified by Lean's kernel.</p>"
+        '<div class="callout"><strong>Explore:</strong> Track problems from <em>Open</em> → '
         '<em>Attempted</em> → <em>Partially solved</em> → <em>Solved</em> below, inspect '
-        f'<a href="solved/index.html">solved theorems &amp; {n_external} externally resolved problems</a>, '
-        'test or propose original ideas in <a href="hypotheses/index.html">Theories</a>, read standalone '
-        '<a href="papers/index.html">Papers</a>, or review the <a href="about.html">Guide</a>.</div>'
+        f'<a href="../solved/index.html">solved theorems &amp; {n_external} externally resolved problems</a>, '
+        'test or propose original ideas in <a href="../hypotheses/index.html">Theories</a>, read the '
+        '<a href="../papers/index.html">Papers</a>, or start at the <a href="../index.html">Home</a> page.</div>'
         "</section>"
         '<div class="stats">'
         + stat(n_open, "open / in progress", "Unresolved catalog problems (open, attempted, or partially solved)")
@@ -1793,18 +1900,22 @@ def main():
         '<div id="match-count" class="match-count" aria-live="polite"></div>'
         '</div>'
     )
-    (SITE / "index.html").write_text(
+    (SITE / "problems" / "index.html").write_text(
         page(
             "Open Problems · Agentic Information Theory",
             intro + '<div id="card-list">' + "\n".join(rows) + "</div>"
             '<p id="no-results" class="muted" hidden>No problems match these filters. '
             'Try another search or press Reset.</p>',
-            depth=0,
+            depth=1,
             active="open",
             extra_js=make_filter_js("problems", default_sort="updated"),
         ),
         encoding="utf-8",
     )
+
+    # ------------------------------------------------------------ Home
+    build_home(papers, hypotheses, n_open=n_open, n_solved=n_solved_open_cat, n_lean=n_lean,
+               n_attempts=n_attempts, n_classical=n_classical, n_proved_decls=n_proved_decls)
 
     # ------------------------------------------------------------ Open Problem Pages
     for meta, body, attempts, lean_info in problems:
@@ -1817,7 +1928,7 @@ def main():
         crumb = (
             '<p class="breadcrumb"><a href="../solved/index.html#external">← Solved theorems &amp; externally resolved problems</a></p>'
             if is_external
-            else '<p class="breadcrumb"><a href="../index.html">← All open problems</a></p>'
+            else '<p class="breadcrumb"><a href="index.html">← All open problems</a></p>'
         )
         parts = [
             crumb,
