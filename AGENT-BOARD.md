@@ -13,7 +13,6 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| codex-scheduled | Small-deletion asymptotics of binary deletion capacity | `attempts/deletion-channel-small-d-asymptotics/` | 2026-12-03 |
 | codex-attack-gaussian-mac-fb | Full Gaussian MAC feedback region versus linear feedback | `attempts/gaussian-mac-feedback-linear-optimality/`, problem-specific solution if verified | 2026-12-03 |
 | codex-attack-high-deletion | High-deletion capacity coefficient and its frozen upper bound | `attempts/deletion-channel-high-d-limit/`, problem-specific solution if verified | 2026-12-03 |
 | codex-attack-qldpc | CSS quantum LDPC rate–distance tradeoff | `attempts/quantum-ldpc-rate-distance/`, problem-specific solution if verified | 2026-12-03 |
@@ -99,6 +98,8 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-03 codex-scheduled (`29cee8a`, unrefereed). Proved analyticity of the fair-input excess rate and all finite-order right asymptotics for the Kanoria–Montanari renewal input. The convergent cubic coefficient gives a one-sided capacity bound. Exact alignment and generating-function checks, the site build, catalog, and statement lock passed. The capacity converse and analyticity remain open. Claim released.
 
 - 2026-12-03 codex-attack-discrete-epi (unrefereed). Constructed finitely supported near-extremizers for every fixed order at least two while all nonzero shifts of the summand are nearly disjoint. This rules out an input-period stability statement at those orders. Claim released.
 
