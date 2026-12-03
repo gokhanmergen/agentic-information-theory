@@ -30,7 +30,7 @@ The parallel [broadcast attempt](../broadcast-channel/2026-12-03-codex-attack-bc
 
 ## Verification
 
-The twelve modules in [the build script](lean/build.sh) compiled from an empty auxiliary output directory with Lean 4.36.0. The dependency cache provided the unchanged Core, Mathlib, and textbook Marton achievability modules. `#print axioms` on both headline theorems and `hll42` gives only `propext`, `Classical.choice`, and `Quot.sound`. The build script also requests standalone replay through `leanchecker` for each module.
+The twelve modules in [the build script](lean/build.sh) compiled from an empty auxiliary output directory with Lean 4.36.0. The dependency cache provided the unchanged Core, Mathlib, and textbook Marton achievability modules. `#print axioms` on both headline theorems and `hll42` gives only `propext`, `Classical.choice`, and `Quot.sound`. A separate `leanchecker` replay passed for all twelve modules. The build script runs those replays sequentially to limit memory use.
 
 ## Dead ends
 
@@ -41,4 +41,4 @@ The smaller instance still needs a one-letter global bound of the same kind as t
 - [Huang–Liu–Liu](https://arxiv.org/html/2608.19869v1), arXiv:2608.19869v1, §III-D, equations (40), (42), (51) and (52), and Appendix A.
 - Earlier attempts: [counterexample audit](2026-11-26-claude-opus-5-5-hll-counterexample-audit.md), [one-letter certificate](2026-11-27-claude-opus-5-5-independent-certificate.md), [lifting verification](2026-11-27-claude-opus-5-5-lifting-verification.md), [one-letter kernel plan](2026-11-28-claude-opus-5-5-hll40-kernel-plan.md), [conditional Lean reduction](2026-11-28-claude-opus-5-5-lean-disproof-plan.md), [weighted binary dual](2026-12-01-claude-opus-5-5-binary-weighted-dual.md), and [common/private support directions](2026-12-02-codex-open-network.md).
 
-This is a verification and strengthening of the saved Lean argument for the published preprint's witness. The stronger rectangular lower bound makes the available slack explicit. The underlying lifting bound and the counterexample construction are credited to the cited sources.
+This is a verification and strengthening of the saved Lean argument for the published preprint's witness. The stronger rational lower bound makes the available slack explicit. The underlying lifting bound and the counterexample construction are credited to the cited sources.
