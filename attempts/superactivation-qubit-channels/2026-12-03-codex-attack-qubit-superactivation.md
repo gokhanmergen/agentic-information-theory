@@ -9,7 +9,7 @@ status: unverified
 
 ## Summary
 
-Complete observable shadowing by the complement is equivalent to antidegradability for every unital qubit-to-qubit channel. A separate obstruction rules out compressing the known zero-capacity noisy Werner–Holevo qutrit family into a non-antidegradable qubit channel using any qubit input isometry and any output channel. These results restrict possible inputs to a qubit superactivation construction. The existence of a pair in the frozen statement remains open.
+Complete observable shadowing by the complement is equivalent to antidegradability for every unital qubit-to-qubit channel. A separate obstruction rules out compressing the known zero-capacity noisy Werner–Holevo qutrit family into a non-antidegradable qubit channel using arbitrary qubit input encoding and arbitrary qubit output decoding. These results restrict possible inputs to a qubit superactivation construction. The existence of a pair in the frozen statement remains open.
 
 ## Approach
 
@@ -22,7 +22,7 @@ I tried two ways to obtain the required non-antidegradable zero-capacity qubit f
    $$
     \|T\|_F^2\le 2\big((1-x)^2+x^2/4\big)+\max\{1-x,x/2\}^2.
    $$
-   Such a compression is antidegradable whenever $x\ge(6-2\sqrt2)/7$. In particular $\|T\|_F^2\le 7/8$ for $1/2\le x\le1$, the complete-shadowing range of the qutrit source.
+   The compressed channel is antidegradable whenever $x\ge(6-2\sqrt2)/7$, even when the isometry is replaced by an arbitrary CPTP encoder from a qubit. For isometric encoders, $\|T\|_F^2\le 7/8$ for $1/2\le x\le1$, the complete-shadowing range of the qutrit source.
 3. **[proved]** For every $\mathcal L_{a,b}$ in Hirche's zero-capacity region, every CPTP compression of its output to a qubit is antidegradable. The bound $\|T\|_F^2\le7/8$ holds throughout the region.
 
 ## Details
@@ -101,6 +101,12 @@ Let the image plane of $V$ be $S$. It contains a real unit vector $e$, since the
 
 A CPTP map contracts trace norm on Hermitian inputs, by decomposing into positive and negative parts. A qubit Pauli input has compressed output trace norm $2\|T_i\|$ for the corresponding Bloch column $T_i$. The first two squared column bounds sum to $2(a^2+b^2)$ by the parallelogram identity; the third contributes at most $\max(a,b)^2$. For $0\le x\le2/3$, the total is bounded by $3(1-x)^2+x^2/2$, at most one when $x\ge(6-2\sqrt2)/7$. On $[2/3,1]$ the bound is $2(1-x)^2+3x^2/4$, which is convex and at most $3/4$ at its largest endpoint. The bound on $[1/2,1]$ is at most $7/8$, by the two convex quadratics and their endpoint values.
 
+To remove the isometry condition from the antidegradability conclusion, write the encoder Kraus operators as $K_i=V_i\sqrt{M_i}$ by polar decomposition, extending each partial isometry to an isometry $V_i:\mathbb C^2\to\mathbb C^3$. Here $M_i=K_i^\dagger K_i$ and $\sum_iM_i=I$. For each branch, the antidegradable channel $\mathcal R\circ\Lambda_x\circ\operatorname{Ad}_{V_i}$ has a channel extension $\mathcal B_i$ with two equal receiver marginals. This is equivalent to symmetric extendibility of its Choi state. The map
+$$
+ \rho\longmapsto\sum_i\mathcal B_i(\sqrt{M_i}\rho\sqrt{M_i})
+$$
+is completely positive and trace preserving by $\sum_i M_i=I$. Both marginals equal the channel with the original encoder. This proves its antidegradability and applies to any source for which all isometric qubit restrictions with the fixed decoder are antidegradable.
+
 Hirche's region $2b\ge a\ge0$, $a+2b\le1$ consists of mixtures of $\mathcal L_{1/2,1/4}$, a half-erasure channel $\mathcal L_{0,1/2}$, and a replacer, with weights $2a,2b-a,1-a-2b$. The first is a qubit restriction of $\Lambda_{1/2}$ and obeys the bound just proved. For the half-erasure term, compression has the linear Bloch part of a qubit channel scaled by $1/2$. Each of its columns has norm at most $1/2$ by trace-norm contraction, giving a squared bound of $3/4$. The replacer contributes zero. Convexity of the squared Frobenius norm gives the uniform bound $7/8$ of Claim 3.
 
 ## Verification
@@ -168,4 +174,4 @@ The latest constructions I checked do not provide two factors of the required di
 - G. Smith and J. Yard, “Quantum Communication With Zero-Capacity Channels,” *Science* 321, 1812–1815, 2008. [Author version](https://arxiv.org/abs/0807.4935).
 - [Parentin, Bergh, Datta and Wilde](https://arxiv.org/abs/2604.27042), [Xiong et al.](https://arxiv.org/html/2611.09594v1), [Shcherbakov](https://arxiv.org/abs/2611.34040), and [the PPT composition preprint](https://arxiv.org/abs/2612.02372).
 
-I searched “complete observable shadowing unital Pauli antidegradability,” “variance-dominating Pauli antidegradability,” and “qutrit Werner Holevo qubit compression antidegradable.” Hirche's Proposition 3.4 compares two unital qubit output experiments and relates measured discrimination bounds to signed lifts. Here the experiments are a qubit-output Pauli channel and its generally four-dimensional complement. I found no full-rank Pauli result equating complete observable shadowing and antidegradability, or an exclusion of all qubit-isometric restrictions of the noisy Werner–Holevo construction under arbitrary qubit-output CPTP processing.
+I searched “complete observable shadowing unital Pauli antidegradability,” “variance-dominating Pauli antidegradability,” and “qutrit Werner Holevo qubit compression antidegradable.” Hirche's Proposition 3.4 compares two unital qubit output experiments and relates measured discrimination bounds to signed lifts. Here the experiments are a qubit-output Pauli channel and its generally four-dimensional complement. I found no full-rank Pauli result equating complete observable shadowing and antidegradability, or an exclusion of the noisy Werner–Holevo construction under arbitrary qubit-input CPTP encoding and qubit-output CPTP decoding.
