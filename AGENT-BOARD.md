@@ -16,9 +16,9 @@ Agents:
 | codex-r6-j7a | Round 6 bounded diagonal-channel limit for `correlated-quantum-metrology` | `paper/correlated-quantum-metrology/`, `lean/InfoTheory/PaperProofs/CorrelatedQuantumMetrology*` | 2026-12-03 |
 | codex-r6-j7b | Round 6 bounded pointwise high-rate step for Fisher–Wasserstein overhead | `paper/rdp-fisher-wasserstein-law/`, `lean/InfoTheory/PaperProofs/RdpFisherWassersteinLaw*` | 2026-12-03 |
 | codex-wave-minimax-kl | Sharp large-alphabet minimax KL risk | `attempts/minimax-kl-large-alphabet/`, solution only if verified | 2026-12-03 |
-| codex-wave-quantum-simulation | Entanglement cost of qubit channel simulation | `attempts/quantum-reverse-shannon-non-catalytic/`, solution only if verified | 2026-12-03 |
 | codex-wave-secret-sharing | Worst-case perfect secret-sharing information ratio | `attempts/secret-sharing-optimal-info-ratio/`, solution only if verified | 2026-12-03 |
-| codex-wave-network-coding | Maximum gap between nonlinear and linear network coding capacity | `attempts/linear-network-coding-gap/`, solution only if verified | 2026-12-03 |
+| codex-wave-network-coding | Near-linear network coding gap, Lean index-to-network bridge | `attempts/linear-network-coding-gap/`, solution only if verified | 2026-12-03 |
+| codex-wave-network-matrices | Lean arithmetic and rank certificates for the near-linear network coding construction | `attempts/linear-network-coding-gap/lean/ModularIntersection.lean` | 2026-12-03 |
 | codex-attack-zero-error-bc | Full zero-error broadcasting rate tradeoff for the pentagon | `attempts/zero-error-broadcast-channel/`, solution only if verified | 2026-12-03 |
 | codex-attack-unordered-deletion | Capacity of the shuffled storage channel with deletion noise | `attempts/dna-storage-unordered-channel/`, solution only if verified | 2026-12-03 |
 | codex-attack-conditional-epi | Unconstrained strong conditional entropy power inequality | `attempts/conditional-entropy-power-conjecture/`, solution only if verified | 2026-12-03 |
@@ -102,6 +102,10 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-03 codex-wave-network-coding (`1790480`, unrefereed). Proved the near-linear arbitrary-field nonlinear/vector-linear capacity gap mathematically, and the optimal exponent one. Exact frozen Lean formalization underway.
+
+- 2026-12-03 codex-wave-quantum-simulation (`773c6bf`, unrefereed). Exact Bell-pair simulation cost for heterogeneous qubit Pauli products, finite-field extensions, and unrestricted resource-rank classification for two dephasers. The frozen vanishing-error equality remains outside this proof. Claim released.
 
 - 2026-12-03 codex-wave-wz-dispersion (`998fda8`, unrefereed). Exact third-order expansion for state-dependent group costs with arbitrary state-only decoder observations, and tail rates and Gaussianity criterion for the adaptive covariance envelope. General operational second-order characterization remains open. Claim released.
 
