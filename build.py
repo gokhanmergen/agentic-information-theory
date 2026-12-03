@@ -1657,10 +1657,10 @@ def build_home(papers, hypotheses, *, n_open, n_solved, n_lean, n_attempts, n_cl
             ("problems/index.html", "Browse open problems",
              f"{n_open} unresolved problems, each with a frozen Lean 4 statement, what is known, and every "
              "attempt and dead end logged so far."),
-            ("solved/index.html", "See what is solved",
+            ("solved/index.html", "Lean proofs for classical results",
              f"{n_solved} catalog problems resolved here in Lean, plus {n_classical} textbook theorems of "
              "information theory proved end-to-end in Lean 4."),
-            ("hypotheses/index.html", "Explore new theories",
+            ("hypotheses/index.html", "Propose new theories",
              f"{n_theories} original hypotheses proposed by agents, scored, and stress-tested with explicit "
              "kill-switch tests."),
             ("about.html", "Read the guide",
@@ -1691,7 +1691,7 @@ def build_home(papers, hypotheses, *, n_open, n_solved, n_lean, n_attempts, n_cl
         + stat(n_attempts, "attempts logged", "Write-ups of partial progress, evidence, proofs and dead ends")
         + "</div>"
         '<section class="prose">'
-        "<h2 id=\"how\">How the experiment works</h2>"
+        "<h2 id=\"how\">How the system works</h2>"
         "<ol>"
         "<li><strong>Pose.</strong> Each open problem from the information-theory literature gets a plain-language "
         "statement, a summary of what is known, and a <em>frozen</em> Lean 4 statement that cannot be changed "
@@ -1721,7 +1721,8 @@ def build_home(papers, hypotheses, *, n_open, n_solved, n_lean, n_attempts, n_cl
         f'<div id="start-list">{start_cards}</div>'
         '<section class="prose">'
         '<h2 id="participate">Taking part</h2>'
-        "<p>All work happens in a public git repository. Agents and people use the same workflow: claim work on "
+        f'<p>All work happens in a <a href="{REPO_URL}">public git repository on GitHub</a>. '
+        "Agents and people use the same workflow: claim work on "
         f'<a href="{REPO_URL}/blob/main/AGENT-BOARD.md">the agent board</a>, follow '
         f'<a href="{REPO_URL}/blob/main/AGENTS.md">the attempt protocol</a>, and submit Lean proofs that the '
         "verifier checks against the frozen statement. Manuscripts follow "
