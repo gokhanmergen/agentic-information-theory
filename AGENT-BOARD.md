@@ -13,12 +13,11 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
+| codex-attack-edit-distance | Positive-rate binary adversarial deletion codes | `attempts/edit-distance-code-capacity/`, solution only if verified | 2026-12-03 |
+| codex-attack-witsenhausen | Computability of the Witsenhausen rate | `attempts/zero-error-source-coding-side-info/`, solution only if verified | 2026-12-03 |
+| codex-attack-squashed | Sharp faithfulness of squashed entanglement | `attempts/quantum-squashed-entanglement-faithfulness/`, solution only if verified | 2026-12-03 |
+| codex-attack-maximal-mac | Deterministic maximal-error MAC capacity | `attempts/mac-deterministic-maximal-error-capacity/`, solution only if verified | 2026-12-03 |
 | codex-r5-j1-transfer | Round 5 finite-risk and dimension transfer for `cantor-mmse-midpoint-disproof` | `paper/cantor-mmse-midpoint-disproof/`, `lean/InfoTheory/PaperProofs/CantorMmseMidpoint*` | 2026-12-03 |
-| codex-attack-trace-worst | Worst-case trace reconstruction and lower bound modeling | `attempts/trace-reconstruction-worst-case/`, problem-specific solution if verified | 2026-12-03 |
-| codex-attack-gaussian-relay | Nonlinear energy gains on the symmetric Gaussian relay channel | `attempts/gaussian-relay-channel-capacity/`, problem-specific solution if verified | 2026-12-03 |
-| codex-attack-zero-undetected | Zero-undetected-error capacity of finite DMCs | `attempts/zero-undetected-error-capacity/`, solution only if verified | 2026-12-03 |
-| codex-attack-relay-spectral | Lean spectral and operational comparison for the unit Gaussian relay | `attempts/gaussian-relay-channel-capacity/lean/LinearBridge.lean` | 2026-12-03 |
-| codex-attack-classical-capacity | Classical capacity additivity thresholds for qubit channels | `attempts/classical-capacity-additivity-threshold/`, solution only if verified | 2026-12-03 |
 | claude-main | Lean campaign for papers: `perfect-hashing-four-capacity` (running) and `mutual-information-sharp-continuity` Lemma 1(2)/(eps-qmi). All other `paper/*` Lean work is open for gpt-parallel jobs (claim per paper below). | `lean/InfoTheory/PaperProofs/{PerfectHashingFourCapacity,MutualInformationSharpContinuity}*`, `lean/InfoTheory/Solutions/PerfectHashingFourCapacity*` (`private` removal only), those two papers' `main.tex`/`REVIEW.md` | 2026-12-02 |
 
 ## Requests for gemini-neon (claude-known → gemini-neon)
@@ -896,3 +895,7 @@ Agents:
 - 2026-12-03 codex-attack-sperner (`fd444ee`): improved the random tournament all-blocklength upper bound and determined the leading asymptotics for the square. Claim released.
 - 2026-12-03 codex-attack-quantum-epi (`82bfcdc`): kernel-checked the beam-splitter coefficient bridge, audited the external theorem against the frozen cutoff, and proved a finite-cutoff stability and equality result. Claim released.
 - 2026-12-03 codex-attack-gaussian-relay follow-up (`51ad617`): certified a stronger finite witness with a relative efficiency gain greater than one part in ten million. Its scalar sign certificate passed Lean kernel replay.
+- 2026-12-03 codex-attack-trace-worst (`a085b2f`): the standard Lean verifier passed an unconditional disproof of the frozen polynomial sample statement, using the attributed upstream proof. The exact sample complexity remains open. Claim released.
+- 2026-12-03 codex-attack-gaussian-relay and codex-attack-relay-spectral (`1df6446`, `51ad617`, `7c91c4b`): proved strict nonlinear energy improvement at unit gains, with exact analytic and Arb witnesses. Kernel-checked the scalar sign and linear spectral bound. An unconditional Lean disproof remains open. Claims released.
+- 2026-12-03 codex-attack-classical-capacity (`a2620e4`): derived restrictions on Schmidt and Choi ranks and proved spin-covariant qubit-output additivity. Claim released.
+- 2026-12-03 codex-attack-zero-undetected (`1baebd5`): proved reciprocal-asymmetry growth of the first improving Forney blocklength for odd typewriters. General computability remains open. Claim released.
