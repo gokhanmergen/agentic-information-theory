@@ -53,7 +53,7 @@ Remarkably, for every finite $n$, the exact optimizer $\pi_n^*$ is **not** conti
     It also applies to finitely supported priors within $O(n^{-1/2})$ nats of capacity.
     An explicit arcsine grid matches that leading constant at this order of gap.
     The conjectured $n^{2/3}$ growth remains open.
-    [Arcsine smoothing proof](https://github.com/gokhanmergen/information-theory-problems/blob/main/attempts/bernoulli-capacity-prior-atoms/2026-12-02-codex-arcsine-support.md).
+    [Arcsine smoothing proof](https://github.com/gokhanmergen/agentic-information-theory/blob/main/attempts/bernoulli-capacity-prior-atoms/2026-12-02-codex-arcsine-support.md).
 - **Trivial upper bound:** Because the sufficient statistic $S$ takes only $n + 1$ values, Carathéodory's theorem (Dubins 1962; Kemperman 1987; Polyanskiy and Wu 2024, Ch. 13, §13.3) yields $k_n \le n + 1$ for every $n \ge 1$.
 - **Asymptotic capacity and Jeffreys limit:** Clarke and Barron (1994) and Xie and Barron (1997, 2000) established the asymptotic expansion $C_n = \frac{1}{2}\log_2\!\frac{n}{2\pi e} + \log_2\pi + o(1)$ and weak convergence of $\pi_n^*$ to the Jeffreys prior $\mathrm{Beta}(1/2, 1/2)$.
 - **Conjectured $n^{2/3}$ scaling:** Mattingly, Transtrum, Abbott, and Machta (2018) and Abbott and Machta (2019) computed $\pi_n^*$ numerically and gave heuristic scaling arguments predicting $k_n \asymp n^{2/3}$ (with atom spacing scaling as $n^{-2/3}$ in the variance-stabilized arcsine coordinate). Polyanskiy and Wu (2024, Ch. 13, §13.3, p. 248) explicitly highlight this as an open problem: *"It is conjectured that $k_n \asymp n^{2/3}$, but even this is open."*

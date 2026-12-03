@@ -45,7 +45,7 @@ $\delta_{\mathrm{GV}}(R)=h_2^{-1}(1-R)$ on $[0,1/2]$. Conversely, low-rate upper
 - **Small-crossover distance reduction (2026-12-02, awaiting independent review).** Both
   reliability branches, divided by $-\log_2(2\sqrt{p(1-p)})$, approach the corresponding
   optimal binary minimum-distance branch at each fixed rate as $p\downarrow0$.
-  [Attempt](https://github.com/gokhanmergen/information-theory-problems/blob/main/attempts/bsc-reliability-function/2026-12-02-codex-cat-reliability.md).
+  [Attempt](https://github.com/gokhanmergen/agentic-information-theory/blob/main/attempts/bsc-reliability-function/2026-12-02-codex-cat-reliability.md).
 
 ## References
 

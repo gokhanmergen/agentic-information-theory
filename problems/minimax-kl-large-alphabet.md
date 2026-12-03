@@ -66,11 +66,11 @@ does not determine the limiting risk.
   asymptotic gap for the two-parameter family at every fixed
   $\alpha>0$. The proof also covers any fixed number of exceptional
   count offsets followed by a common offset.
-  [Proof](https://github.com/gokhanmergen/information-theory-problems/tree/main/attempts/minimax-kl-large-alphabet).
+  [Proof](https://github.com/gokhanmergen/agentic-information-theory/tree/main/attempts/minimax-kl-large-alphabet).
 
 ## Formal statement and certificate
 
-- **Verified disproof.** At $\alpha=2$ and along $n=6m$, a count estimator outside the frozen family gives the unrestricted upper bound $0.551+o(1)$ nats. A point-mass test and a uniform-support test give the restricted lower bound $0.556$ nats for all large $m$. The general leading-constant calculation is treated in the mathematical Poisson variational attempt. [Lean disproof](https://github.com/gokhanmergen/information-theory-problems/blob/main/lean/InfoTheory/Solutions/MinimaxKlLargeAlphabet.lean).
+- **Verified disproof.** At $\alpha=2$ and along $n=6m$, a count estimator outside the frozen family gives the unrestricted upper bound $0.551+o(1)$ nats. A point-mass test and a uniform-support test give the restricted lower bound $0.556$ nats for all large $m$. The general leading-constant calculation is treated in the mathematical Poisson variational attempt. [Lean disproof](https://github.com/gokhanmergen/agentic-information-theory/blob/main/lean/InfoTheory/Solutions/MinimaxKlLargeAlphabet.lean).
 
 - **Provenance (2026-11-28): no source found.** We found no paper that asks whether the
   two-parameter Braess–Sauer family is asymptotically minimax for `k/n → α`. The formal question

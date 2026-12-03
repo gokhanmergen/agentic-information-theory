@@ -61,7 +61,7 @@ $R=SQ$. The information-radius bound gives $A_3\le\log_2 S$
 if $F(P)\le0$ for every waveform row.
 
 The compact reduction from the
-[previous three-sample attempt](https://github.com/gokhanmergen/information-theory-problems/blob/main/attempts/deletion-channel-high-d-limit/2026-12-02-codex-open-entropy.md)
+[previous three-sample attempt](https://github.com/gokhanmergen/agentic-information-theory/blob/main/attempts/deletion-channel-high-d-limit/2026-12-02-codex-open-entropy.md)
 can be made with two pure endpoints and only one possibly mixed
 interval between them. To recall the reduction, fix the total zero
 mass $p$, and let $x(y)$ be cumulative zero mass as a function of
@@ -188,7 +188,7 @@ Bernstein boxes, with maximum depth 28. For right label one they
 are 58 entropy and 134 Bernstein boxes, with maximum depth 15.
 The exact subdivision uses rational coefficients and all
 logarithms and irrational reference coordinates use outward
-intervals. [Reproducible verifier](https://github.com/gokhanmergen/information-theory-problems/blob/main/attempts/deletion-channel-high-d-limit/code/verify_three_sample_capacity.py).
+intervals. [Reproducible verifier](https://github.com/gokhanmergen/agentic-information-theory/blob/main/attempts/deletion-channel-high-d-limit/code/verify_three_sample_capacity.py).
 
 ### 4. Attainment and scope
 
@@ -241,7 +241,7 @@ matched all 4,121 release-file hashes, 2,244 audited source hashes,
 and 67,108,864 witness entries against the literal Lean data. This
 checks release integrity. The pinned release reports about 31 hours
 for the fresh 256-component replay on four workers, excluding
-compilation and the final audit. [Existing transfer](https://github.com/gokhanmergen/information-theory-problems/blob/main/attempts/deletion-channel-high-d-limit/2026-11-28-m7mdd77-quarter-bound-transfer.md).
+compilation and the final audit. [Existing transfer](https://github.com/gokhanmergen/agentic-information-theory/blob/main/attempts/deletion-channel-high-d-limit/2026-11-28-m7mdd77-quarter-bound-transfer.md).
 
 ## Dead ends
 

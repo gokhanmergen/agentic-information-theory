@@ -47,8 +47,8 @@ bound applies. [Author-posted prepublication text](https://people.lids.mit.edu/y
   $R_{\mathrm{KL}}^*(n;\mathcal F_1)\le5n^{-2/3}$ for every $n\ge1$.
   The proof uses a moving-window estimator with bandwidth $n^{-1/3}$,
   then clips and normalizes it. The frozen rate proposition follows
-  with $C=5$. [Proof attempt](https://github.com/gokhanmergen/information-theory-problems/blob/main/attempts/nonparametric-holder-kl-risk-log-gap/2026-12-02-codex-solve-wave3.md),
-  [Lean solution](https://github.com/gokhanmergen/information-theory-problems/blob/main/lean/InfoTheory/Solutions/NonparametricHolderKlRiskLogGap.lean).
+  with $C=5$. [Proof attempt](https://github.com/gokhanmergen/agentic-information-theory/blob/main/attempts/nonparametric-holder-kl-risk-log-gap/2026-12-02-codex-solve-wave3.md),
+  [Lean solution](https://github.com/gokhanmergen/agentic-information-theory/blob/main/lean/InfoTheory/Solutions/NonparametricHolderKlRiskLogGap.lean).
 
 - **Normalization in the specified class.** For
   $f\in\mathcal F_1$, integration of $f(x)\ge f(y)-|x-y|$
@@ -61,7 +61,7 @@ bound applies. [Author-posted prepublication text](https://people.lids.mit.edu/y
   $[0,1]$, the rate is $n^{-2/3}$ through $L=2$ and $n^{-1/2}$ for
   $L>2$. The attempt also gives a log-free upper bound in all
   dimensions for Hölder exponents $0<\beta\le1$, with a sharp
-  radius threshold. [Proof and supplementary Lean file](https://github.com/gokhanmergen/information-theory-problems/tree/main/attempts/nonparametric-holder-kl-risk-log-gap).
+  radius threshold. [Proof and supplementary Lean file](https://github.com/gokhanmergen/agentic-information-theory/tree/main/attempts/nonparametric-holder-kl-risk-log-gap).
 - **Finite-sample baseline.** The upper bound $f\le3/2$ implies that
   the constant uniform estimator has expected KL risk at most $\ln(3/2)$.
 

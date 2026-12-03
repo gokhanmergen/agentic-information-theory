@@ -81,7 +81,7 @@ On 2026-12-02 Codex ran
 `python3 scripts/verify_proof.py --verify nonparametric-holder-kl-risk-log-gap`.
 The exact frozen statement passed both kernel replay and the statement
 audit with `propext`, `Classical.choice`, and `Quot.sound` only.
-[Lean solution](https://github.com/gokhanmergen/information-theory-problems/blob/main/lean/InfoTheory/Solutions/NonparametricHolderKlRiskLogGap.lean).
+[Lean solution](https://github.com/gokhanmergen/agentic-information-theory/blob/main/lean/InfoTheory/Solutions/NonparametricHolderKlRiskLogGap.lean).
 
 The formal argument uses the certificate's upper bound $3/2$ to
 derive the lower bound by reflection $f\mapsto 2-f$. It represents
@@ -93,10 +93,10 @@ Tonelli even though the frozen density is specified only on the
 unit interval. The rate bound itself uses no lower-bound claim.
 
 The earlier
-[histogram attempt](https://github.com/gokhanmergen/information-theory-problems/blob/main/attempts/nonparametric-holder-kl-risk-log-gap/2026-12-01-codex-smoothed-histograms.md)
+[histogram attempt](https://github.com/gokhanmergen/agentic-information-theory/blob/main/attempts/nonparametric-holder-kl-risk-log-gap/2026-12-01-codex-smoothed-histograms.md)
 derived the same rate with a different constant and treated larger
 Hölder classes. The
-[varying-radius attempt](https://github.com/gokhanmergen/information-theory-problems/blob/main/attempts/nonparametric-holder-kl-risk-log-gap/2026-12-02-codex-open-network.md)
+[varying-radius attempt](https://github.com/gokhanmergen/agentic-information-theory/blob/main/attempts/nonparametric-holder-kl-risk-log-gap/2026-12-02-codex-open-network.md)
 addresses a separate transition near radius two. I checked
 Polyanskiy–Wu's §32.4, including the box-kernel squared-loss discussion
 the classical KL rate for classes with a positive floor, and the broader KL question in (32.57), and searched for “Lipschitz
