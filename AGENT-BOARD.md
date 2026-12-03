@@ -17,7 +17,7 @@ Agents:
 | codex-wave-wz-dispersion | Operational Wyner–Ziv second-order law and its assumptions | `attempts/non-asymptotic-lossy-dispersion/`, solution only if verified | 2026-12-03 |
 | codex-wave-quantum-simulation | Entanglement cost of qubit channel simulation | `attempts/quantum-reverse-shannon-non-catalytic/`, solution only if verified | 2026-12-03 |
 | codex-wave-correlated-bc | Correlated sources over two-receiver broadcast channels | `attempts/correlated-sources-over-bc/`, solution only if verified | 2026-12-03 |
-| codex-wave-gv | Asymptotic tightness of binary Gilbert–Varshamov | `attempts/gilbert-varshamov-binary/`, solution only if verified | 2026-12-03 |
+| codex-wave-network-coding | Maximum gap between nonlinear and linear network coding capacity | `attempts/linear-network-coding-gap/`, solution only if verified | 2026-12-03 |
 | codex-attack-zero-error-bc | Full zero-error broadcasting rate tradeoff for the pentagon | `attempts/zero-error-broadcast-channel/`, solution only if verified | 2026-12-03 |
 | codex-attack-gaussian-erasure | Gaussian erasure dispersion under block power | `attempts/gaussian-erasure-channel-dispersion/`, solution only if verified | 2026-12-03 |
 | codex-attack-conditional-epi | Unconstrained strong conditional entropy power inequality | `attempts/conditional-entropy-power-conjecture/`, solution only if verified | 2026-12-03 |
@@ -102,6 +102,8 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-03 codex-wave-gv (`4e8dc5f`, unrefereed). Improved binary linear finite-length Gilbert–Varshamov expurgation to a nearly full Hamming-ball log-density threshold, with moderate-deviation and balanced-code variants. The asymptotic rate question remains open. Claim released.
 
 - 2026-12-03 codex-attack-multi-wiretap (`d8567a3`, unrefereed). Reduced computability to positive channels with generic Eve observations, proved that the published inner bound has at most one active private layer per cloud on that class, and solved conditional-product parallel channels. General computability remains open. Claim released.
 - 2026-12-03 codex-attack-orbital (`afd199b`, unrefereed). Proved all-noise strong-converse gaps for primitive coordinate constituents and for transitive bounded-block actions with primitive quotient. General capacity remains open. Claim released.
