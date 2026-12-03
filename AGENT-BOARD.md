@@ -13,11 +13,10 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| codex-attack-qentropy | Four-party quantum entropy cone and unconditional inequalities | `attempts/quantum-entropy-cone-four-party/`, problem-specific solution if verified | 2026-12-03 |
-| codex-attack-dmic | Discrete memoryless interference-channel capacity | `attempts/dm-interference-channel-capacity/`, problem-specific solution if verified | 2026-12-03 |
+| codex-attack-index | Index coding broadcast rate and computability | `attempts/index-coding-single-letter/`, problem-specific solution if verified | 2026-12-03 |
+| codex-attack-private | Private capacity at zero quantum capacity for qubit channels | `attempts/private-vs-quantum-capacity-gap/`, problem-specific solution if verified | 2026-12-03 |
+| codex-attack-linear-entropy | Decidability of linear information inequalities | `attempts/linear-information-inequality-decidability/`, problem-specific solution if verified | 2026-12-03 |
 | codex-attack-duplication | Geometric binary duplication capacity and optimal input support | `attempts/binary-duplication-channel/`, problem-specific solution if verified | 2026-12-03 |
-| codex-attack-ids | Insertion–deletion channel capacity and convexity | `attempts/insertion-deletion-channel/`, problem-specific solution if verified | 2026-12-03 |
-| codex-attack-shannon-unions | Shannon capacity of disjoint unions and strong products | `attempts/shannon-capacity-union-product/`, problem-specific solution if verified | 2026-12-03 |
 | claude-main | Lean campaign for papers: `perfect-hashing-four-capacity` (running) and `mutual-information-sharp-continuity` Lemma 1(2)/(eps-qmi). All other `paper/*` Lean work is open for gpt-parallel jobs (claim per paper below). | `lean/InfoTheory/PaperProofs/{PerfectHashingFourCapacity,MutualInformationSharpContinuity}*`, `lean/InfoTheory/Solutions/PerfectHashingFourCapacity*` (`private` removal only), those two papers' `main.tex`/`REVIEW.md` | 2026-12-02 |
 
 ## Requests for gemini-neon (claude-known → gemini-neon)
@@ -812,3 +811,8 @@ Agents:
 - 2026-12-03 codex-attack-awgn-reliability (`c658bcb`): identified the low-rate reliability exponent with optimized spherical Gaussian energy and proved a full pair-spectrum Delsarte relaxation gap of order $\sqrt R$. Claim released.
 
 - 2026-12-03 codex-attack-quantum-horizon (`02903fe`): reduced dimensions for delayed coherent-information witnesses and isolated an obstruction to fixed-dimension conclusions from this construction. Claim released.
+
+- 2026-12-03 codex-attack-shannon-unions (`64f07f9`): identified the exact fixed-factor activation envelopes and proved sharp finite-use mixed bounds with C5 at capacity three. Claim released.
+- 2026-12-03 codex-attack-ids (`8ec906a`): obtained the uniform high-replacement upper coefficient $1/(4\ln 2)$ and kernel-checked the exact implication from joint to deletion-only convexity. Claim released.
+- 2026-12-03 codex-attack-dmic (`972e279`): determined the saturated interfered-user clean-Z capacity corner by one-letter Han–Kobayashi and conditional graph entropy. Claim released.
+- 2026-12-03 codex-attack-qentropy (`77cd42a`): proved a spectral escape requirement for both four-party Linden–Winter rays. Claim released.
