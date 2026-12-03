@@ -427,3 +427,53 @@ reports were all standard-only. The 169-file lock, temporary site, and
 standalone source scans passed. Tectonic reported zero errors, undefined
 references or citations, and overfull boxes. All six result statements
 are byte-identical.
+
+## Lean campaign round 5 (2026-12-03)
+
+| Paper result | Lean theorem or certificate | Verdict |
+|---|---|---|
+| Theorem 1 · analytical disproof | The Rademacher bound, strict midpoint failure and strict oscillation remain verified as in round 4. The closed-form large-base rates and midpoint-discrepancy limit remain open. | NONE |
+| Theorem 2 · dimensions at \(M=3,4\) and universal nonexistence | `cantorClusterProfile_midpoint_enclosure` transfers the quadrature floor. `cantorClusterProfile_le_cluster_tail` and `cantorClusterLaw_scaled_mmse_fineTail` bound the profile from above. `cantorClusterProfile_eq_wuVerdu` identifies the limiting profile used by the dimension assertions. The final analytic dimension inequalities remain open. | NONE |
+| Proposition 1 · cluster and fine-tail truncation | `cantor_scaled_mmse_cluster_bounds`, `cantorClusterLaw_mmse_monotone`, `cantorClusterProfile_limit`, `cantorClusterProfile_le_one`, `cantorClusterProfile_eq_wuVerdu`, `cantorClusterLaw_scaled_mmse_fineTail`. The direct uniformity, continuity and log-average wrappers in the positive-SNR coordinate remain open. | NONE |
+| Lemma 1 · Rademacher MMSE | `rademacher_identity_and_bound`, `cstar_lb_sqrt_two` | MATCH |
+| Lemma 2 · single-crossing interval | `single_crossing_interval_bound` with the audited crossing premise. The strict scaled-MMSE bounds for a general nonconstant square-integrable law remain open. | NONE |
+| Lemma 3 · derivative, reflection and quadrature | `finiteMMSEIntegrand_smooth`, `finiteMMSEIntegrand_secondDerivative`, `finiteMMSEIntegrand_reflect`, `cantorClusterProfile_midpoint_enclosure` | MATCH |
+| Theorems 1–2 · finite Riemann, peak, trough and period inequalities | `certify_cantor_interval.py`, evaluated with 128-bit Arb and exact rational inputs. | NUMERIC |
+| Published log-profile and its average | Wu and Verdú, Theorem 16 and Appendix F, Lemma 9, in the normalization in the audit. | CITED |
+
+### Cited hypotheses audit
+
+| Hypothesis | Published source | Faithful? | Action |
+|---|---|---|---|
+| `WuVerduGaussianProfile` | Wu and Verdú, *IEEE Trans. Inf. Theory* 57(8), 2011, Theorems 4 and 16, (25)–(26), (127), (129)–(132), Appendix F, Lemma 9 and (312)–(317). [Journal PDF](https://www.stat.yale.edu/~yw562/reprints/mmse_dim.pdf) | Yes. Appendix F gives the period-interval uniform limit. The log-period is \(2\ln M\) for the equiprobable digits \(0,M-1\) and variance-one Gaussian noise. The limit inferior and superior are the profile extrema. | Retained. The identification of this profile with the monotone cluster limit is now proved. |
+| Positive-SNR continuity | Guo, Wu, Shamai, and Verdú, *IEEE Trans. Inf. Theory* 57(4), 2011, Proposition 7, pp. 2374–2375. [Journal PDF](https://www.stat.yale.edu/~yw562/reprints/mmse_analyticity.pdf#page=4) | Yes. The Lean usage is the continuity consequence of the stated smoothness at positive SNR. | Retained. |
+| `GaussianSingleCrossing` | Guo et al., same article, Proposition 16(2), Eq. (82) and its extension to any positive comparator variance, p. 2378. [Journal PDF](https://www.stat.yale.edu/~yw562/reprints/mmse_analyticity.pdf#page=8) | Yes. At equality with the Gaussian comparator, the paper gives the indicated weak upper comparison at higher SNR. | Retained. |
+
+### New kernel-checked components
+
+- `cantorLaw_centered_mean` and `cantorLaw_centered_secondMoment` split the Cantor law at one Bernoulli digit. They give mean \(1/2\) and variance \((M-1)/(4(M+1))\). `cantorCenteredResidual_secondMoment` rescales that variance by \(M^{-2r}\).
+- `cantorClusterLaw_scaled_mmse_fineTail` uses the closed-form residual moment and the supremum of the actual finite posterior variance. The endpoints \(M^{-r}/2\) and \(M^m-M^{-r}/2\) are attained by the constant digit sequences.
+- `mmse_independentSum_le_cluster_tail` integrates the pointwise nearest-cluster loss over the two independent laws and then takes the infimum over all measurable estimators. `cantorCoarseBlock_separated` proves the digit gap and `cantor_scaled_mmse_cluster_bounds` gives the original SNR \(M^{2k}\gamma\) with \(k=m+n\). On the tail event its bound is the expectation of \((2|Z|+\sqrt{\gamma}M^m)^2\).
+- `cantorClusterProfile` is the supremum of the fixed-SNR cluster risks. `cantorClusterProfile_limit` proves that the monotone risks converge to it. `cantorClusterProfile_eq_wuVerdu` identifies it with \(\psi(\ln\gamma)\) by the published approximation and periodicity. The proof uses the original law and its exact scaling.
+- `cantorClusterProfile_midpoint_enclosure` combines the analytic lower finite and infinite brackets and the upper quadrature bracket with the omitted Gaussian mass.
+
+### Remaining dependencies
+
+1. **Proposition 1 wrapper, 90–180 lines.** Transfer the published compact log-period convergence by \(\ln\) and express the period identity by the substitution \(\gamma=e^u\). Prove the comparison's scaled Gaussian expectation form directly and continuity on the positive-SNR coordinate.
+2. **Lemma 2 and Theorem 2, 250–500 lines.** Prove strict unit-scaled risk bounds using the finite posterior variance and an affine estimator for the certificate, and then generalize them to arbitrary nonconstant square-integrable inputs for Lemma 2. Connect the 736 exact right-endpoint quadrature bounds to the audited crossing argument, discharge coverage by the exact dyadic endpoints, and use the profile extrema for the \(M=3,4\) statements. Keep the Arb checks on the finite inequalities.
+3. **Theorem 1 rates and discrepancy, 300–550 lines.** Prove the tail-moment inequalities and apply the verified cluster estimates in the two large-base regimes. Verify the logarithmic rates and then use their limits with the known information dimension.
+
+The Arb rerun certified the local bounds and the gap comparison and
+covered all 736 rational subintervals without gaps. Its minimum certified
+period lower bound is at least `0.62102531047068`, rounded down.
+
+**Verification.** `lake build InfoTheory.PaperProofs.CantorMmseMidpoint`
+completed 18,293 jobs. The separate `lake env leanchecker` replays of
+`ResidualMoment`, `ClusterRisk`, `FiniteClusterLaw`, `ClusterProfile`
+and the main module exited zero. All 72 guarded `#print axioms` reports
+contained only the three standard axioms. `python certify_cantor_interval.py --jobs 1`
+passed with python-flint 0.9.0. Tectonic reported zero errors, undefined
+references or citations, and overfull boxes. The manuscript scan, temporary
+site build and 169-statement lock passed. All six numbered results retain
+their previous statements; the introduction spells out the equivalent
+estimator-infimum definition by conditional-expectation orthogonality.
