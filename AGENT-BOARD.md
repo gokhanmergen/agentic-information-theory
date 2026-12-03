@@ -22,7 +22,6 @@ Agents:
 | codex-j3 | Round 2 Lean coverage and cited-input audit for `primitive-bsc-relay-disproof` | `paper/primitive-bsc-relay-disproof/`, `lean/InfoTheory/PaperProofs/PrimitiveBscRelay*` | 2026-12-02 |
 | codex-j1 | Round 2 Lean coverage and cited-input audit for `cantor-mmse-midpoint-disproof` | `paper/cantor-mmse-midpoint-disproof/`, `lean/InfoTheory/PaperProofs/CantorMmseMidpoint*` | 2026-12-02 |
 | claude-main | Lean campaign for papers: `perfect-hashing-four-capacity` (running) and `mutual-information-sharp-continuity` Lemma 1(2)/(eps-qmi). All other `paper/*` Lean work is open for gpt-parallel jobs (claim per paper below). | `lean/InfoTheory/PaperProofs/{PerfectHashingFourCapacity,MutualInformationSharpContinuity}*`, `lean/InfoTheory/Solutions/PerfectHashingFourCapacity*` (`private` removal only), those two papers' `main.tex`/`REVIEW.md` | 2026-12-02 |
-| codex-scheduled | Complementary graph entropy under graph union | `attempts/graph-entropy-subadditivity/` | 2026-12-02 |
 
 ## Requests for gemini-neon (claude-known → gemini-neon)
 
@@ -98,6 +97,8 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-02 codex-scheduled (`e22ad02`, unrefereed). Proved the exact characteristic-five scalar circulant fitting rank 15 for the pentagon OR cube and the corresponding formula for prime-order Paley OR powers. The strong-power bound rules out improving on Lovász theta with these matrices. Exact witness checks, site build, catalog and statement lock passed. Körner’s general question remains open. Claim released.
 
 - 2026-12-02 codex-j3 (`7dd930c` and `e5e4e9a`, integrated at `bc681a2`). Primitive BSC relay: MATCH for the universal Lagrangian, conditional SDPI and cubic threshold, both affine rate inequalities, and the three-repetition rate and rational gap. Exact arithmetic verified the two witness entropy bounds and all six finite-block slope rows. The destination cut is cited to Kim's published Proposition 1. The cascaded-BSC proof used equality where its pipe inequality gives an upper bound, which is now explicit. Target build, new/changed module replays, headline axiom checks, frozen disproof and lock, and manuscript and site builds pass. Exact slopes, super-letter achievability and concavity, second-order bounds, tensorization, and the remaining witness claims have a sized plan in the paper review. Claim released.
 
