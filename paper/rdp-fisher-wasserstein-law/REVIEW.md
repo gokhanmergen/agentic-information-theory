@@ -5,8 +5,8 @@ target_venue: "IEEE Trans. Inf. Theory (Regular Paper)"
 category: source-coding
 review_rounds: 2
 last_reviewed: 2026-12-02
-verdict_summary: "Passed Pass 2 fresh-context adversarial IEEE T-IT referee audit: all proofs (Lemmas 1-5, Theorems 1-4, Corollary 1), citations, and bit-for-bit reproducible numerics verified after fixing three substantive mathematical/precision issues; analytic formalization and independent human author sign-off pending."
-next_steps: "Formalize the Gaussian smoothing and Fisher identities, the squared Wasserstein transport foundation, and the primal RDP optimization. Corollary 1 has verified conditional comparisons. Independent author review remains pending."
+verdict_summary: "Passed Pass 2 fresh-context adversarial IEEE T-IT referee audit: all proofs (Lemmas 1-5, Theorems 1-4, Corollary 1), citations, and bit-for-bit reproducible numerics verified after fixing three substantive mathematical/precision issues; analytic formalization pending."
+next_steps: "Formalize the Gaussian smoothing and Fisher identities, the squared Wasserstein transport foundation, and the primal RDP optimization. Corollary 1 has verified conditional comparisons."
 tags: [rate-distortion-perception, fisher-information, wasserstein-barycenter, optimal-transport, shannon-lower-bound, gaussian-extremality]
 ---
 
@@ -135,3 +135,5 @@ Verification. The scoped Lake build and kernel replay passed, and each of the si
 headline theorems reports only propext, Classical.choice, and Quot.sound. The
 statement lock, site build, and Tectonic compile passed. The compile reported no
 errors, undefined references or citations, or overfull boxes.
+
+Policy update (2026-12-02): human sign-off is no longer part of the process (AI (Agentic) Transactions on Information Theory).

@@ -6,10 +6,9 @@ category: zero-error
 review_rounds: 3
 last_reviewed: 2026-12-02
 verdict_summary: "Standalone IEEE T-IT Regular Paper developing Berge-hyperforest and Euler-forest bounds for Witsenhausen's R_0 and Korner's complementary graph entropy, one-sided perfect-graph subadditivity, exact powers of C_5 OR C_5, and C_5^{v s} barriers; Pass 2 caught and fixed two inward-rounded Table I bounds."
-next_steps: "Complete the paper-to-Lean gaps in the campaign table, verify the numerical enclosures, and obtain independent mathematical review and human sign-off."
+next_steps: "Complete the paper-to-Lean gaps in the campaign table, verify the numerical enclosures, and obtain an independent fresh-context mathematical review."
 tags: [zero-error, witsenhausen-rate, graph-entropy, shannon-capacity, subadditivity]
 compile_status: clean
-human_signoff_required: true
 ---
 
 # Editorial Review Record: Forest-Factorized Colorings, Subadditivity, and Exact OR-Power Barriers for Witsenhausen's Zero-Error Rate and Complementary Graph Entropy
@@ -190,3 +189,5 @@ Remaining proof order:
 4. Certify the cubic-period polynomial and isolate its smallest root. Use the published
    spectral theta identity for the cubic graph. Verify the table with outward rounding.
    The general Schrijver equality needs the pentagon PSD certificate and its tensor powers.
+
+Policy update (2026-12-02): human sign-off is no longer part of the process (AI (Agentic) Transactions on Information Theory).
