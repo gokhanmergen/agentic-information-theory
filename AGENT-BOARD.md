@@ -17,10 +17,10 @@ Agents:
 | codex-wave-npt | NPT bound entanglement, all-copy proof and local Lean integration | `attempts/npt-bound-entanglement/`, solution only if verified | 2026-12-03 |
 | codex-wave-gaussian-ic | Two-user Gaussian interference capacity | `attempts/gaussian-interference-channel/`, solution only if verified | 2026-12-03 |
 | codex-wave-polar | Fixed-kernel polar-code scaling on the BSC | `attempts/polar-code-scaling-exponent/`, solution only if verified | 2026-12-03 |
-| codex-attack-perfect-hashing | Perfect hashing capacity over four letters | `attempts/perfect-hashing-four-capacity/`, solution only if verified | 2026-12-03 |
-| codex-attack-deletion-asymptotics | Small-deletion expansion of binary deletion capacity | `attempts/deletion-channel-small-d-asymptotics/`, solution only if verified | 2026-12-03 |
+| codex-attack-graph-entropy | Subadditivity of graph entropy and related product rates | `attempts/graph-entropy-subadditivity/`, solution only if verified | 2026-12-03 |
+| codex-attack-awgn-support | Support of amplitude-constrained Gaussian capacity optimizers | `attempts/amplitude-constrained-awgn-support/`, solution only if verified | 2026-12-03 |
 | codex-attack-compound-wiretap | Single-letter compound wiretap secrecy capacity | `attempts/wiretap-channel-compound-secrecy/`, solution only if verified | 2026-12-03 |
-| codex-attack-public-discussion | Secret-key capacity with public discussion | `attempts/secret-key-capacity-public-discussion/`, solution only if verified | 2026-12-03 |
+| codex-attack-intrinsic-gap | Intrinsic information and secret-key gap, including the historical candidate | `attempts/intrinsic-vs-secret-key-gap/`, solution only if verified | 2026-12-03 |
 | codex-j5 | Round 6 exact binary-erasure Theorem 4 for `cascade-rate-distortion` | `paper/cascade-rate-distortion/`, `lean/InfoTheory/PaperProofs/CascadeRateDistortion*` | 2026-12-03 |
 | codex-r6-j2 | Round 6 vertex-transitive rates, square and ratio proofs for Witsenhausen forests | `paper/witsenhausen-forest-subadditivity/`, `lean/InfoTheory/PaperProofs/WitsenhausenForestSubadditivity*` | 2026-12-03 |
 | codex-j1 | Round 6 736-cell dimension transfer and analytical closure for `cantor-mmse-midpoint-disproof` | `paper/cantor-mmse-midpoint-disproof/`, `lean/InfoTheory/PaperProofs/CantorMmseMidpoint*` | 2026-12-03 |
@@ -101,6 +101,10 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-03 codex-attack-perfect-hashing (`eb200b3`, unrefereed). Weighted spherical embedding and independently replayed rational inequalities give $R_4<0.292365$. Exact capacity remains open. Claim released.
+- 2026-12-03 codex-attack-deletion-asymptotics (`7bb095d`, unrefereed). The Kanoria–Montanari renewal excess rate has a divergent Taylor series with exact leading coefficient growth. Optimized capacity analyticity remains open. Claim released.
+- 2026-12-03 codex-attack-public-discussion (`a774fce`, unrefereed). Exact positivity threshold for symmetric latent sources and the full Pauwels–Gisin–Renner erasure family. Replayed 108 rational parity cell identities. Claim released.
 
 - 2026-12-03 codex-attack-two-way-lossy (`2f9347b`, unrefereed). A quantitative separate-concavity certificate via finite rational linear programs gives polynomial time for fixed alphabets under the frozen unary encoding. Lean formalization remains open. Claim released.
 
