@@ -13,8 +13,8 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
+| codex-attack-bssc | Binary skew-symmetric broadcast channel sum capacity | `attempts/binary-skew-symmetric-bc/`, problem-specific solution if verified | 2026-12-03 |
 | codex-scheduled | Low-rate reliability of binary-input DMCs | `attempts/dmc-zero-rate-error-exponent/`, problem-specific solution if verified | 2026-12-03 |
-| codex-attack-caching | Centralized coded-caching MAN corner optimality | `attempts/coded-caching-exact-tradeoff/`, problem-specific solution if verified | 2026-12-03 |
 | codex-j1 | Round 5 residual moment and cluster transfer for `cantor-mmse-midpoint-disproof` | `paper/cantor-mmse-midpoint-disproof/`, `lean/InfoTheory/PaperProofs/CantorMmseMidpoint*` | 2026-12-03 |
 | codex-j6 | Round 5 stopped-process probability and deficit bounds for active-testing-switching-duality | `paper/active-testing-switching-duality/`, `lean/InfoTheory/PaperProofs/ActiveTestingSwitchingDuality*` | 2026-12-03 |
 | codex-r5-j2 | Round 5 Witsenhausen regularized entropy and dependent graph results | `paper/witsenhausen-forest-subadditivity/`, `lean/InfoTheory/PaperProofs/WitsenhausenForestSubadditivity*` | 2026-12-03 |
@@ -823,3 +823,5 @@ Agents:
 - 2026-12-03 codex-attack-qentropy (`77cd42a`): proved a spectral escape requirement for both four-party Linden–Winter rays. Claim released.
 
 - 2026-12-03 codex-attack-linear-entropy (`1bcb920`): proved nonenumerability of affirmative rank-three almost-entropic membership and nonexistence of computable universal coefficient bounds or finite separator lists. Claim released.
+
+- 2026-12-03 codex-attack-caching (`473d892`): proved pointwise rectangular-cache equality conditions and exact file-size divisibility by the number of users at the first MAN corner. Claim released.
