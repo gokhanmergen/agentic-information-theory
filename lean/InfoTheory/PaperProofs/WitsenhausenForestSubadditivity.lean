@@ -1,3 +1,5 @@
+import InfoTheory.PaperProofs.WitsenhausenForestSubadditivitySupport.EulerCapacity
+import InfoTheory.PaperProofs.WitsenhausenForestSubadditivitySupport.ScheduleCapacity
 import InfoTheory.PaperProofs.WitsenhausenForestSubadditivitySupport.Caterpillar
 import InfoTheory.PaperProofs.WitsenhausenForestSubadditivitySupport.Cluster
 import InfoTheory.PaperProofs.WitsenhausenForestSubadditivitySupport.Hyperforest
@@ -39,11 +41,11 @@ against the repository's frozen definitions `strongPower`, `indepNumber`, `IsInd
 `H(F, P)` here is `kornerOpEntropy`, Körner's 1973 operational definition (typical-set colourings
 of co-normal powers `F^{∨t}`); its equality with the `min I(X;W)` formula is Körner's theorem,
 represented as an explicit cited hypothesis in `corollary1_singleLetter` and `corollary2`.
-`corollary2` also uses Koulgi et al.'s mixed-entropy bound and CKLMS entropy splitting as
-explicit cited hypotheses. The original proof's false parenthetical is separately refuted. In Theorem 1 the partitions `𝒫ⱼ` are the
-fibres of labellings `b j : Fin K → ι` and `𝓘(𝓗)` is `incGraph b`. Theorems 2, 3(b)(c), 4–6, Lemmas 1–2 and Corollary 3,
-Propositions 1–2 are not formalized; see the coverage report
-`attempts/graph-entropy-subadditivity/2026-12-02-claude-opus-5-5-paper-lean-coverage.md`.
+`corollary2` uses CKLMS entropy splitting as an explicit cited hypothesis. The mixed-entropy
+bound is proved through the complete-graph AEP converse and the coding identity. The original proof's false parenthetical is separately refuted. In Theorem 1 the partitions `𝒫ⱼ` are the
+fibres of labellings `b j : Fin K → ι` and the incidence graph is `incGraph b`.
+Theorem 2(c) uses the finite forest schedule and rounded block counts at lengths
+`K + 1`. The manuscript review records the exact coverage of all other results.
 -/
 
 open scoped BigOperators
@@ -233,6 +235,12 @@ end InfoTheory.PaperProofs.WitsenhausenForestSubadditivity
 run_cmd do
   for result in [
       ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.theorem1a,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.forest_schedule_independence,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.euler_schedule_independence,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.theorem2c_euler_capacity,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.shannonEntropy_le_complete_coEntropy,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.mixed_entropy_operational,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.koulgiLowerBound,
       ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.theorem1a_pair,
       ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.theorem1a_union,
       ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.theorem1b,

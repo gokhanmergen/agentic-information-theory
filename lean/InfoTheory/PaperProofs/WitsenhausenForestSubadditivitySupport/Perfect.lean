@@ -1,4 +1,4 @@
-import InfoTheory.PaperProofs.WitsenhausenForestSubadditivitySupport.OrPower
+import InfoTheory.PaperProofs.WitsenhausenForestSubadditivitySupport.MixedEntropy
 import Mathlib.Combinatorics.SimpleGraph.Clique
 import Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex
 
@@ -16,19 +16,27 @@ def IsPerfect (F : SimpleGraph V) : Prop :=
 /-- Körner, “Coding of an information source having ambiguous alphabet and the entropy of
 graphs,” Proc. 6th Prague Conf., 1973, pp. 411–425: the asymptotic high-probability
 chromatic rate of co-normal powers equals the minimum of `I(X; W)` over independent
-sets containing `X`. The operational formulation is also stated in CKLMS (1990), p. 29. -/
+sets containing `X`. Published formulations compared here are Csiszár–Körner–Lovász–
+Marton–Simonyi, Combinatorica 10(1), 1990, p. 29, text following equation (3), and
+Koulgi–Tuncel–Regunathan–Rose, IEEE Trans. Inf. Theory 49(1), 2003, p. 104,
+text following equation (18). The source law is arbitrary on the finite alphabet;
+strict and weak retained-mass cutoffs give the same outer limit by nesting. -/
 def KornerCoding (V : Type*) [Fintype V] [Nonempty V] [DecidableEq V] : Prop :=
   ∀ (F : SimpleGraph V) (P : ProbDist V), kornerOpEntropy F P = kornerGraphEntropy F P
 
 /-- Koulgi, Tuncel, Regunathan and Rose, IEEE Trans. Inf. Theory 49(1), 2003,
-p. 104, Lemma 3, equation (20). The complementary entropy uses strong powers, and
-the single-letter graph entropy is evaluated on the complement. -/
-def KoulgiLowerBound (V : Type*) [Fintype V] [DecidableEq V] : Prop :=
-  ∀ (F : SimpleGraph V) (P : ProbDist V),
-    shannonEntropy P - kornerGraphEntropy Fᶜ P ≤ complementaryGraphEntropy F P
+p. 104, Lemma 3, equation (20). We prove it by pairing a strong-power coloring
+with an OR-power coloring of the complement, applying the AEP on the complete
+graph, and using Körner's coding identity to pass to the single-letter entropy. -/
+theorem koulgiLowerBound (coding : KornerCoding V) (F : SimpleGraph V) (P : ProbDist V) :
+    shannonEntropy P - kornerGraphEntropy Fᶜ P ≤ complementaryGraphEntropy F P := by
+  have h := mixed_entropy_operational F P
+  rw [coding Fᶜ P] at h
+  linarith
 
 /-- Csiszár, Körner, Lovász, Marton and Simonyi, Combinatorica 10(1), 1990, pp. 29–30,
-Theorem 2 and equation (3), perfect-to-strongly-splitting direction. -/
+Theorem 2, perfect-to-strongly-splitting direction, with the graph-entropy
+identification in Theorem 1 and equation (3). -/
 def CKLMSSplitting (V : Type*) [Fintype V] [DecidableEq V] : Prop :=
   ∀ (F : SimpleGraph V), IsPerfect F → ∀ P : ProbDist V,
     shannonEntropy P = kornerGraphEntropy F P + kornerGraphEntropy Fᶜ P
@@ -46,19 +54,19 @@ theorem corollary1_singleLetter (coding : KornerCoding V) (F G : SimpleGraph V) 
 
 /-- Perfect graphs have identical complementary and single-letter graph entropy for every law. -/
 theorem coEntropy_eq_korner_of_perfect (coding : KornerCoding V)
-    (lower : KoulgiLowerBound V) (splitting : CKLMSSplitting V)
+    (splitting : CKLMSSplitting V)
     (F : SimpleGraph V) (hF : IsPerfect F) (P : ProbDist V) :
     complementaryGraphEntropy F P = kornerGraphEntropy F P := by
   apply le_antisymm
   · rw [← coding F P]
     exact coEntropy_le_kornerOp F P
-  · have h := lower F P
+  · have h := koulgiLowerBound coding F P
     rw [splitting F hF P] at h
     linarith
 
 /-- Corollary 2, including both the one-sided equality criterion and its perfect-graph case. -/
 theorem corollary2 (coding : KornerCoding V)
-    (lower : KoulgiLowerBound V) (splitting : CKLMSSplitting V)
+    (splitting : CKLMSSplitting V)
     (F G : SimpleGraph V) (P : ProbDist V)
     (h : (complementaryGraphEntropy F P = kornerGraphEntropy F P ∨
         complementaryGraphEntropy G P = kornerGraphEntropy G P) ∨
@@ -69,8 +77,8 @@ theorem corollary2 (coding : KornerCoding V)
       complementaryGraphEntropy G P = kornerGraphEntropy G P := by
     rcases h with h | (hF | hG)
     · exact h
-    · exact Or.inl (coEntropy_eq_korner_of_perfect coding lower splitting F hF P)
-    · exact Or.inr (coEntropy_eq_korner_of_perfect coding lower splitting G hG P)
+    · exact Or.inl (coEntropy_eq_korner_of_perfect coding splitting F hF P)
+    · exact Or.inr (coEntropy_eq_korner_of_perfect coding splitting G hG P)
   have hbound := corollary1_singleLetter coding F G P
   rcases htight with hF | hG
   · rw [hF]

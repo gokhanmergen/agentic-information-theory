@@ -238,3 +238,73 @@ Remaining proof order and estimated implementation size:
    independence input with the fractional slice lemma (650–1,000 lines).
 
 Policy update (2026-12-02): human sign-off is no longer part of the process (AI (Agentic) Transactions on Information Theory).
+
+## Lean campaign, round 2 (2026-12-02)
+
+### Cited hypotheses audit
+
+| Hypothesis name | Published source | Faithful? | Action |
+|---|---|---|---|
+| `KornerCoding` | J. Körner, Trans. Sixth Prague Conf. Inf. Theory (proceedings 1973), pp. 411–425. The exact operational formulation and Theorem 1 with eq. (3) are restated by Csiszár et al., *Combinatorica* 10(1), 1990, pp. 29–30. | Yes. The source and graph are arbitrary finite ones. Independent sets of the OR power are the inverse-image classes of an allowed encoder on its success set. The mass cutoff can be strict or non-strict by comparing two error tolerances before taking the outer limit. Base 2 is the bit convention. | Kept |
+| Former `KoulgiLowerBound` | Koulgi, Tuncel, Regunathan and Rose, *IEEE Trans. Inf. Theory* 49(1), 2003, Lemma 3, eq. (20), p. 104 (journal page image). | Yes. Subtracting the graph entropy of the complement preserves exactly the all-laws statement for the strong-power entropy. | Proved. `koulgiLowerBound` uses the audited Körner coding identity and the kernel-verified AEP converse and pair coloring. |
+| `CKLMSSplitting` | Csiszár, Körner, Lovász, Marton and Simonyi, *Combinatorica* 10(1), 1990, Theorems 1–2 and eq. (3), pp. 29–30. | Yes. The proof uses the perfect-to-strongly-splitting implication. Graph perfection quantifies over all induced subgraphs and strong splitting holds for every probability law, including laws with zeros. | Kept |
+| `TransitiveRateIdentity` | Koulgi, Tuncel, Regunathan and Rose, Proc. Can. Workshop Inf. Theory 2001, Sec. III, eq. (12), author-hosted published proceedings. | Yes. Both the rate and capacity use strong powers. Taking base-2 exponentials of the finite nonempty vertex-transitive assertion yields the exact product equation. | Kept |
+
+For the mixed-entropy bound, `shannonEntropy_le_complete_coEntropy` gives the
+AEP converse on a complete graph. Each code induces an injection on the
+intersection of its retained set and the weakly typical set. Its mass is at least
+1/2, so the normalized log-size is at least H(P) − δ − 1/n.
+Pairing the strong-power color on F with the OR-power color on its complement
+bounds the complete-graph entropy by their sum. The lower-bound hypothesis has
+been removed from `corollary2` and `coEntropy_eq_korner_of_perfect`.
+
+### Updated coverage
+
+| Paper result | Lean proof or certificate | Verdict |
+|---|---|---|
+| Lemma 1, strong-power regularization | — | NONE |
+| Proposition 1, theta and minrank and their strict-gap implication | — | NONE |
+| Proposition 2, blowups and OR-product reductions | `strongPower_blowup_chromatic_eq`, `strongPower_blowup_fractional_eq`, `orProd_chromatic_le_of_union_subadd`, `orProd_capacity_ge_of_union_subadd` | MATCH with the audited vertex-transitive identity |
+| Theorem 1, universal independence and Euler count | `theorem1a`, `theorem1b`, `theorem1c` | MATCH |
+| Lemma 2, bipartite forest realization | `lemma2_bipartite_forest` | MATCH |
+| Theorem 2(a), asymptotic chromatic bound | — | NONE |
+| Theorem 2(b), probabilistic complementary entropy bound | — | NONE |
+| Theorem 2(c), finite independence-number construction at integer schedules | `forest_schedule_independence`, `euler_schedule_independence` | MATCH for the finite construction |
+| Theorem 2(c), capacity bound for all finite factors and real finite-support block-size distributions | `theorem2c_euler_capacity` | MATCH |
+| Corollary 1, full one-sided tightness result | Single-letter and capacity parts verified in Round 1 | NONE |
+| Corollary 2, complementary-entropy subadditivity | `corollary2` | MATCH |
+| Corollary 3, strong-square bounds and consequences | — | NONE |
+| Theorem 3, analytic caterpillar separation | Independence numbers in (a) remain verified | NONE |
+| Theorem 3, cubic-period and caterpillar arithmetic | `code/certify_caterpillar.py` | NUMERIC |
+| Lemma 3, strong-product fractional clique-slice bound | `indepNumber_strongProd_le_fractional`, with Rosenfeld–Hales iterated-power result cited | MATCH for the single product |
+| Theorem 4, exact powers, capacity, and asymptotic chromatic number | `theorem4_indepNumber`, `theorem4_shannonCapacity`, `theorem4_asymptoticChromatic` | MATCH with the audited vertex-transitive identity |
+| Theorem 5, general ratio and asymptotic Paley lower bound | — | NONE |
+| Theorem 5, finite Paley checks through 101 | `code/certify_paley.py` | NUMERIC |
+| Theorem 6, general ceiling and the three-factor comparison | Part (b) remains verified by `theorem6b` | NONE for the full theorem |
+
+The finite theorem enumerates the edges of the constructed forest by `Fin K` and each
+left and right fiber by a finite type of cardinality equal to the prescribed degree.
+It injects the product of independent words for every block into the K-fold OR product.
+If the images of two words are adjacent, each active block has an incident coordinate
+where its own graph has no edge. On the bipartite forest, selecting such a coordinate
+at each active vertex gives an adjacent successor and never an immediate backtrack.
+This contradicts the forest property. The construction applies to arbitrary finite factors.
+
+The capacity proof rounds down the block counts Kαₘ/m and assigns unused
+coordinates to singletons at length K + 1. Together the two sides have at least K + 2 blocks
+in total. A log-product estimate loses a fixed sum of block log-independence numbers,
+so taking K arbitrarily large recovers the real-weighted capacity bound. Empty alphabets are handled
+separately because a positive weight on a positive block size gives a factor of zero.
+The same rounding can feed a finite product-cover inequality for part (a) (250–450 lines);
+the fractional-to-integral coloring rounding and limiting formula need 400–700 lines.
+Part (b) still requires uniform permutation averages over the typical set and the
+probabilistic regularization (900–1,600 lines). These estimates supersede the single
+combined schedule estimate for Theorem 2.
+
+**Round 2 verification.** The scoped Lake build completed 6,901 jobs. Separate
+`lake env leanchecker` runs on `ScheduleCapacity`, `EulerCapacity`, `MixedEntropy`,
+`Perfect` and the main module exited zero. All eight explicit headline axiom
+checks reported only `propext`, `Classical.choice` and `Quot.sound`.
+Both exact arithmetic scripts, the 169 statement locks and the site build
+passed. Tectonic reported zero errors, undefined references or citations,
+or overfull boxes.
