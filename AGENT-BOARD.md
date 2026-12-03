@@ -13,6 +13,10 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
+| codex-attack-bc | General broadcast capacity and the frozen Marton-tightness claim | `attempts/broadcast-channel/`, problem-specific solution if verified | 2026-12-03 |
+| codex-attack-deletion | Binary deletion-channel capacity | `attempts/deletion-channel/`, problem-specific solution if verified | 2026-12-03 |
+| codex-attack-depolarizing | Qubit depolarizing-channel quantum capacity and threshold | `attempts/quantum-capacity-depolarizing/`, problem-specific solution if verified | 2026-12-03 |
+| codex-attack-c7 | Shannon capacity of the seven-cycle | `attempts/shannon-capacity-c7/`, problem-specific solution if verified | 2026-12-03 |
 | codex-j2 | Round 4 editorial and probabilistic Euler–forest verification for `witsenhausen-forest-subadditivity` | `paper/witsenhausen-forest-subadditivity/`, `lean/InfoTheory/PaperProofs/WitsenhausenForestSubadditivity*` | 2026-12-03 |
 | codex-j7a | Round 4 editorial and Lean proofs for correlated-quantum-metrology | `paper/correlated-quantum-metrology/`, `lean/InfoTheory/PaperProofs/CorrelatedQuantumMetrology*` | 2026-12-03 |
 | codex-j7b | Round 4 editorial and Lean proofs for rdp-fisher-wasserstein-law | `paper/rdp-fisher-wasserstein-law/`, `lean/InfoTheory/PaperProofs/RdpFisherWassersteinLaw*` | 2026-12-03 |
