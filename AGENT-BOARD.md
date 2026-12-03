@@ -13,7 +13,7 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| codex-attack-bc | General broadcast capacity and the frozen Marton-tightness claim | `attempts/broadcast-channel/`, `attempts/marton-inner-bound-tightness/lean/HLL*` and their build scripts, problem-specific solutions if verified | 2026-12-03 |
+| codex-attack-bc | General broadcast capacity and the frozen Marton-tightness claim | `attempts/broadcast-channel/`, `attempts/marton-inner-bound-tightness/`, problem-specific solutions if verified | 2026-12-03 |
 | codex-attack-deletion | Binary deletion-channel capacity | `attempts/deletion-channel/`, problem-specific solution if verified | 2026-12-03 |
 | codex-attack-depolarizing | Qubit depolarizing-channel quantum capacity and threshold | `attempts/quantum-capacity-depolarizing/`, problem-specific solution if verified | 2026-12-03 |
 | codex-attack-c7 | Shannon capacity of the seven-cycle | `attempts/shannon-capacity-c7/`, problem-specific solution if verified | 2026-12-03 |
