@@ -19,10 +19,10 @@ private noncomputable def fiberEquiv {α : Type*} (E : Finset α) (P : α → Pr
     right_inv _ := rfl }
   exact e.trans ((Fintype.equivFin _).trans (finCongr (Fintype.card_coe _)))
 
-private noncomputable def leftFiberEquiv (E : Finset (L × R)) (i : L) :
+noncomputable def leftFiberEquiv (E : Finset (L × R)) (i : L) :
     {a : E // a.val.1 = i} ≃ Fin (leftDegree E i) := fiberEquiv E (fun a => a.1 = i)
 
-private noncomputable def rightFiberEquiv (E : Finset (L × R)) (j : R) :
+noncomputable def rightFiberEquiv (E : Finset (L × R)) (j : R) :
     {a : E // a.val.2 = j} ≃ Fin (rightDegree E j) := fiberEquiv E (fun a => a.2 = j)
 
 private theorem independent_block_witness {G : SimpleGraph V} {m : ℕ} {I : Finset (Fin m → V)}

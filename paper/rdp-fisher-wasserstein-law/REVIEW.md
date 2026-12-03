@@ -182,3 +182,80 @@ headlines and the existing fixed-budget reduction reported only `propext`,
 `Classical.choice`, and `Quot.sound`. Tectonic finished with zero errors,
 undefined references or citations, or overfull boxes. The site build and all
 169 statement locks passed.
+
+## Lean campaign round 3 (2026-12-02)
+
+| Stated result | Lean theorem or certificate | Verdict |
+|---|---|---|
+| Theorem 1, forward Gaussian approximation, SLB gap, and Lipschitz improvement | — | NONE |
+| Theorem 2, pointwise and uniform law and unconstrained drift | `pointwise_overhead_to_uniform` verifies the passage from the pointwise to the uniform law | NONE |
+| Corollary 1, high-rate Gaussian minimality and equality at fixed covariance | `fixed_budget_limit`, `coefficient_mono`, `coefficient_eq_iff_of_below` and `fisher_trace_square_of_weak_score` verify component steps | NONE |
+| Theorem 3, geodesic localization | — | NONE |
+| Theorem 4, non-asymptotic barycenter characterization | — | NONE |
+| Lemma 1, Gaussian smoothing, de Bruijn, and I-MMSE | — | NONE |
+| Lemma 2, short-time transport and MMSE displacement | — | NONE |
+| Lemma 3, exact information–transport identity | — | NONE |
+| Lemma 4, smooth score approximation | — | NONE |
+| Lemma 5, universal MMSE drift lower bound | — | NONE |
+
+### Cited hypotheses audit
+
+| Hypothesis | Published source | Faithful? | Action |
+|---|---|---|---|
+| `uniformLaw`, pointwise input to `pointwise_overhead_to_uniform` | The manuscript's Theorem 2 | No as a published theorem. The existing Lean results prove reductions from the open analytic expansion. | Keep the full theorem row NONE. |
+| `hKJ` | The manuscript's scalar comparison | Only an algebraic ordering premise. The integrated square in `fisher_trace_square` proves the ordering from actual second and mixed moments. | Keep as algebraic interface. Prove the mixed moments via the compact-test score identity. |
+| Scalar Gaussian warm-up | Qu, Chen, Yu and Xu, *IEEE Trans. Inf. Theory* 71(11), 2025, pp. 8247–8261. Read author version arXiv:2504.17236v1, Theorem 2 and Eq. (58). | Its unlimited-common-randomness case gives the distortion–rate formula. Substitution of `C = ∞` makes the perception term the squared positive part of the Gaussian standard-deviation difference minus √P. Converting bits to nats and inverting yields the scalar rate–distortion benchmark. | Background citation. The Lean expansions do not assume it. [Author version](https://arxiv.org/abs/2504.17236) [Published record](https://doi.org/10.1109/TIT.2025.3612287) |
+
+### Verified weak-score component
+
+`HasWeakScore` encodes the distributional identity on every smooth compactly
+supported test function, with the derivative in the specified coordinate direction.
+`weak_score_mixed_moment` proves the covariance–score mixed moment −δᵢⱼ for any
+center and probability measure with square-integrable affine coordinates and score.
+The proof tests an arbitrary affine coordinate against a smooth cutoff at radius
+n+1 and passes to the limit by dominated convergence. The derivative of the cutoff
+is uniformly bounded by rescaling a fixed bump and is eventually zero at each
+point. `fisher_trace_square_of_weak_score` uses that mixed moment directly and
+proves the Fisher trace inequality and the equality condition with the linear
+score from the actual second moments. The manuscript's formal-verification remark
+reflects the scope of these steps.
+
+### Remaining proof order
+
+1. **Weak score interface and equality.** Derive the compact-test
+   identity from the manuscript's square-root-density weak gradient by applying the
+   Sobolev local square rule and identifying the zero-density set. This last interface
+   takes roughly 150–300 lines once represented. To go from an almost-sure linear score
+   to a Gaussian, multiply the locally weakly differentiable density by the smooth
+   exponential of its precision quadratic form on each compact set, derive the
+   vanishing weak derivative, and prove constancy via local mollification and
+   exhaustion of the connected Euclidean space (300–500 lines).
+2. **Gaussian smoothing and short-time displacement (Lemma 1 → Lemma 2).**
+   Implement the Borel Gaussian convolution and conditional expectation, prove
+   the score conditional expectation and entropy derivative, then prove the
+   L² distributional score approximation and integrate the heat-flow velocity.
+   The key transport step requires a displacement expansion with the original
+   source as reference and a differentiable barycentric projection. After the
+   Sobolev interface, estimate 1,200–2,000 lines.
+3. **Pointwise high-rate law (Lemma 1 → Theorem 1, Lemmas 2–5 → Theorem 2).**
+   Define the single-letter conditional-law infima with nats and squared costs, prove
+   the measurable conditional mean and its Pythagorean cost identity, and construct
+   a feasible geodesic interpolation at every fixed normalized budget. Match the
+   lower bound with the entropy–transport identity and the MMSE drift estimate.
+   Discharge the pointwise hypothesis of `pointwise_overhead_to_uniform` and then the
+   uniform premise of `fixed_budget_limit`. The high-rate upper and lower bounds
+   should use the same distortion variable. Rate model, displacement converse and
+   recovery are the main open dependencies (2,000–3,500 lines after transport).
+4. **Theorems 3–4.** Control approximate geodesic optimizers at the O(D) scale,
+   and prove the separate finite-distortion stationarity condition under its stated
+   regularity. These depend on the transport interfaces and require additional
+   first-variation and uniqueness results (900–1,600 lines).
+
+**Verification.** The scoped Lake build passed with 6,123 jobs.
+`lake env leanchecker` returned zero separately for
+`InfoTheory.PaperProofs.RdpFisherWassersteinLawSupport.WeakScore`
+and `InfoTheory.PaperProofs.RdpFisherWassersteinLaw`. The 11 headline
+`#print axioms` reports list only `propext`, `Classical.choice`, and
+`Quot.sound`. Tectonic reported zero errors, undefined references or
+citations, and overfull boxes. The standalone source check, temporary
+site build and 169 frozen statement hashes passed.

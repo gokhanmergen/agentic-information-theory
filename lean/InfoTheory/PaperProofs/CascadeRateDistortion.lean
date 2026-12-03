@@ -6,7 +6,7 @@ import InfoTheory.PaperProofs.CascadeRateDistortionSupport.ErasureInformation
 # Lean proofs for the cascade rate-distortion manuscript
 
 Finite product-form witnesses for the Cuff--Su--El Gamal outer region,
-the corner equalities and quantitative separation algebra for binary erasure
+the corner equalities and exact conditional-information identities for binary erasure
 side information, and the Gaussian witness variance identities.
 -/
 
@@ -21,6 +21,11 @@ run_cmd do
       ``InfoTheory.PaperProofs.CascadeRateDistortion.bec_corner_time_sharing,
       ``InfoTheory.PaperProofs.CascadeRateDistortion.erasure_projection_entropy,
       ``InfoTheory.PaperProofs.CascadeRateDistortion.erasure_conditional_mutualInfo,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.flagged_conditional_information,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.erasure_corner_information_gap,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.erasure_corner_information_gap_of_saturated_rates,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.erasure_corner_information_gap_of_bounds,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.erasure_corner_information_gap_of_arbitrary_branches,
       ``InfoTheory.PaperProofs.CascadeRateDistortion.gaussian_witness_variance_algebra] do
     let axioms ← Lean.collectAxioms result
     let extra := axioms.filter fun ax => !#[``propext, ``Classical.choice, ``Quot.sound].contains ax

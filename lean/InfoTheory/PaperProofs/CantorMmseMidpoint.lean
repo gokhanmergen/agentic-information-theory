@@ -1,4 +1,5 @@
 import InfoTheory.PaperProofs.CantorMmseMidpointSupport.Posterior
+import InfoTheory.PaperProofs.CantorMmseMidpointSupport.Quadrature
 import InfoTheory.PaperProofs.CantorMmseMidpointSupport.Truncation
 import InfoTheory.PaperProofs.CantorMmseMidpointSupport.Genie
 import InfoTheory.PaperProofs.CantorMmseMidpointSupport.Numerics
@@ -12,7 +13,7 @@ import InfoTheory.PaperProofs.CantorMmseMidpointSupport.RiemannNumerics
 # Lean proofs for "Disproof of the Wu–Verdú midpoint conjecture for Cantor MMSE dimensions"
 (`paper/cantor-mmse-midpoint-disproof`)
 
-Kernel-checked proofs of the analytic core of Theorem 1: the Rademacher lower bound (Lemma 3),
+Kernel-checked proofs of the analytic core of Theorem 1: the Rademacher lower bound (Lemma 1),
 the universal bound `D̄(C_M) ≥ c_*`, and the strict failure of the Wu–Verdú midpoint identity
 for every `M ≥ 22` (closed form) and every `M ≥ 19` (certified Riemann sum). All objects are defined from scratch in
 `CantorMmseMidpointSupport/Defs.lean` (the repository's `Core` has no scalar MMSE of a general
@@ -47,7 +48,10 @@ law):
 Here `d_R(C_M)` is written out as its classical value `ln 2 / ln M` (Wu–Verdú 2011,
 Theorem 4 and eq. (127)). Their Theorem 16 and Appendix F supply the published log-coordinate
 profile used as a hypothesis in the strict lower oscillation proof. The explicit cluster and
-fine-tail bounds and their asymptotic consequences are open formalization targets. The paper's
+fine-tail bounds and their asymptotic consequences are open formalization targets.
+The finite Gaussian integrand has two-sided composite midpoint bounds on the
+left-hand grid, with the exact remainder coefficient and the cell extrema.
+The paper's
 1,000-cell Riemann bound and finite inequalities for C3 and C4 have a separate certified
 interval evaluation.
 -/
@@ -306,6 +310,12 @@ run_cmd do
       ``InfoTheory.PaperProofs.CantorMmseMidpoint.gaussianPosteriorMoment_hasDerivAt,
       ``InfoTheory.PaperProofs.CantorMmseMidpoint.finiteMMSEIntegrand_smooth,
       ``InfoTheory.PaperProofs.CantorMmseMidpoint.finiteMMSEIntegrand_secondDerivative,
+      ``InfoTheory.PaperProofs.CantorMmseMidpoint.midpoint_cell_lower,
+      ``InfoTheory.PaperProofs.CantorMmseMidpoint.midpoint_cell_upper,
+      ``InfoTheory.PaperProofs.CantorMmseMidpoint.midpoint_composite_enclosure,
+      ``InfoTheory.PaperProofs.CantorMmseMidpoint.midpoint_composite_extrema,
+      ``InfoTheory.PaperProofs.CantorMmseMidpoint.finiteMMSEIntegrand_nonneg,
+      ``InfoTheory.PaperProofs.CantorMmseMidpoint.finiteMMSEIntegrand_composite_extrema,
       ``InfoTheory.PaperProofs.CantorMmseMidpoint.cstar_lb_sqrt_two,
       ``InfoTheory.PaperProofs.CantorMmseMidpoint.cstar_gt,
       ``InfoTheory.PaperProofs.CantorMmseMidpoint.theorem1_part2_upper_ge_cstar,
