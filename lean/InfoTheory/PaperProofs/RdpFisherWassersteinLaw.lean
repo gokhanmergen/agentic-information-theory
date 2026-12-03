@@ -1,4 +1,4 @@
-import InfoTheory.PaperProofs.RdpFisherWassersteinLawSupport.FisherEquality
+import InfoTheory.PaperProofs.RdpFisherWassersteinLawSupport.WeakScore
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Algebra.Order.Floor.Semiring
 import Mathlib.Order.Filter.Finite
@@ -282,6 +282,8 @@ run_cmd do
       ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.scaled_profile_uniform,
       ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.pointwise_overhead_to_uniform,
       ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.fisher_trace_square,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.weak_score_mixed_moment,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.fisher_trace_square_of_weak_score,
       ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.coefficient_between_thresholds,
       ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.coefficient_eq_zero_of_above] do
     let axioms ← Lean.collectAxioms result
