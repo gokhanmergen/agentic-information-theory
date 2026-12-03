@@ -52,7 +52,7 @@ Because classical discrete memoryless broadcast channels embed as diagonal c-q b
   `cqMartonInnerBound` is the Marton region with common auxiliary `W` in the private-message
   form `R₁ ≤ I(WU;B₁)`, `R₂ ≤ I(WV;B₂)`, `R₁+R₂ ≤ I(WU;B₁) + I(V;B₂|W) − I(U;V|W)`,
   `R₁+R₂ ≤ I(U;B₁|W) + I(WV;B₂) − I(U;V|W)` (the two sum-rate constraints together give the
-  `min{I(W;B₁), I(W;B₂)}` term; the statement-level text above shows the `W`-free version).
+  `min{I(W;B₁), I(W;B₂)}` term; the statement-level text above uses their equivalent combined form).
   Conditional states with `p(w) = 0` are guarded, and `matEntropy` is only applied to Hermitian
   combinations. The diagonal embedding transfers the classical preprint claim above.
   The December 2026 audit replays the interval witness and kernel-checks diagonal partial traces, marginal entropies, and finite-block decoding probabilities. The full disproof still awaits Lean certification.
