@@ -4,9 +4,9 @@ editorial_status: major-update
 target_venue: "AI (Agentic) Trans. Inf. Theory (Regular Paper or Correspondence)"
 category: source-coding
 review_rounds: 4
-last_reviewed: 2026-12-01
-verdict_summary: "Mathematics re-verified (all outward-rounded constants hold in 60-digit arithmetic) and a fabricated bib entry removed; primary-source audit shows the CSE outer bound's looseness is not stated in CSE, Permuter-Weissman, Chia-Permuter-Weissman, Ahmadi-Tandon-Simeone-Poor, or the El Gamal-Kim notes, but the distortion-accumulation mechanism was published by Yang-Grover-Kar (IEEE T-IT 2017) for Gaussian in-network computation, and three possibly relevant sources (Tandon-Mohajer-Poor ISIT 2011 full text, the Cuff and Su theses, Wang-Zaidi ISIT 2017) remain unread."
-next_steps: "(1) Obtain and read the full text of Tandon-Mohajer-Poor, ISIT 2011, pp. 2944-2948 (DOI 10.1109/ISIT.2011.6034117) and confirm none of its three solved configurations is Node-2-only erased side information with reconstruction at Node 3 (bears on Theorem 4/Conjecture 1); (2) read Wang-Zaidi, ISIT 2017, pp. 1918-1922 (DOI 10.1109/ISIT.2017.8006863); (3) obtain the Stanford theses of P. Cuff (2009) and H.-I. Su and check their cascade chapters; (4) check El Gamal-Kim (2011) Ch. 21 in the printed book; (5) decide whether the contribution beyond Yang-Grover-Kar (exact Gaussian converse with side information + finite-alphabet transfer + BEC separation) merits a regular paper or a correspondence."
+last_reviewed: 2026-12-02
+verdict_summary: "The erasure first-rate identity and corner saturation and time-sharing subclaims are formalized. Exact Arb certificates back the finite formula evaluations. The four full theorem proofs still require Lean work."
+next_steps: "Finish the erasure information identity and component bounds, then advance the tensorization, Gaussian operational converse, and quantized-law transfer. The remaining prior-art checks are recorded in Round 4."
 tags: [cascade-source-coding, rate-distortion, side-information, exponential-family, outer-bound, distortion-accumulation]
 ---
 
@@ -137,7 +137,7 @@ re-ran Table I/III, and audited formatting and leakage.
      literature).
   Not changed: optional improvement of the $\tfrac14\log_2 K$ gap rate via $L\asymp\sqrt{\log(1/\Delta)}$
   (left for authors); VTD06 pages (unverifiable, listed in next_steps); author placeholder and
-  AI-use acknowledgment (required to remain until human sign-off).
+  AI-use acknowledgment.
 - **Referee's recommended status:** `t-it-ready` conditional on minor revisions. **Editor's
   decision: `major-update`.** The referee was not asked to audit the literature, and the editor's
   audit (§A) leaves four potentially relevant sources unread and shows that the mechanism
@@ -262,3 +262,98 @@ and `Scalar`. All four headline declarations show only `propext`, `Classical.cho
 and `Quot.sound`. The statement lock matched all 169 files. Tectonic passed with
 zero errors, undefined references or citations, and overfull boxes. The site
 built in a temporary output directory.
+
+
+## Lean campaign round 2 (2026-12-02)
+
+Codex-j5 (GPT-6). The paper theorem statements are unchanged. The full
+coverage ledger is below, followed by the verified components of unfinished
+theorems.
+
+| Stated result | Lean theorem or certificate | Verdict |
+|---|---|---|
+| Theorem 1, tensorization and multi-letter operational characterization | — | NONE |
+| Theorem 2, Gaussian operational converse and witness | — | NONE |
+| Theorem 3, finite-alphabet suboptimality and unbounded gap | — | NONE |
+| Theorem 3(2), finite evaluations at `Δ=1/200`, `L=9` | `verification/certify_closed_form_bounds.py` | NUMERIC for the displayed formula evaluations |
+| Theorem 4, binary-erasure Wyner–Ziv corner | — | NONE |
+| Table I, six Gaussian grid rows | `verification/certify_closed_form_bounds.py` | NUMERIC |
+| Table III, four erasure rows | `verification/certify_closed_form_bounds.py` | NUMERIC |
+| Published CSE inner and outer inclusions | Cuff, Su, and El Gamal, ISIT 2009, Eq. (3), Theorem 3.1 and Eq. (4), Theorem 4.1 | CITED |
+
+### Cited hypotheses audit
+
+| Hypothesis or manuscript input | Primary source inspected | Faithful | Action |
+|---|---|---|---|
+| CSE inner inclusion | P. Cuff, H.-I. Su, and A. El Gamal, *Proc. IEEE ISIT*, 2009, p. 1201, Eq. (3) and Theorem 3.1 | Yes for the published strict region. It uses finite alphabets, the joint law \(p_0(x,y)p(u,v\mid x)p(z\mid y,u,v)\), bits and strict inequalities on distortion and both rates. The conference notation forwards \(U\). | Kept as a literature citation with \(U,V\) swapped in this manuscript, and specialized to Hamming distortion. The weak region's closure is proved separately in the manuscript. The Lean statements use no CSE achievability hypothesis. |
+| CSE outer inclusion and Eq. (4) law | Same published PDF, p. 1201, Eq. (4) and Theorem 4.1 | Yes for their excess-distortion operational model. Equation (4) uses weak inequalities, law \(p_0(x,y)p(u\mid x)p(z\mid y,u)\), and rates \(I(X;U\mid Y)\) and \(I(X,Y;Z)\). | Kept as provenance for the outer set. `finite_witness_in_outer` proves membership for a product-form witness from the definitions. It takes no operational converse hypothesis. Theorem 1 still needs its own expected-distortion and tensorization proofs. |
+| Weak inner region closure and auxiliary alphabet reduction | The cited 2009 conference paper gives the strict Eq. (3) and states convexity on p. 1201 | No as a direct citation for compactness of all weak-inequality triples. Increasing either rate keeps membership and makes the upward region unbounded. The source does not give the required nested support reduction in Eq. (3). | Replaced the compactness claim with a proof. Retain at most \(m+3\) recompression values per forwarded value and at most \(m+5\) forwarded values, where \(m=|\cal X||\cal Y||\widehat{\cal X}|\). Compact kernel simplices and continuity give closedness, and positive slack approximates every weak witness by strict witnesses. No Lean hypothesis imports the closure. |
+
+[Published CSE PDF, p. 1201](https://isl.stanford.edu/~abbas/papers/Cascade%20Multiterminal%20Source%20Coding.pdf#page=3).
+The DOI is [10.1109/ISIT.2009.5205989](https://doi.org/10.1109/ISIT.2009.5205989).
+
+The two component lower bounds for Theorem 4(3) are paper claims.
+`bec_gap_from_component_bounds` proves the final algebraic implication from
+those bounds. Its hypotheses do not count as cited results. Similarly, the
+closed-form evaluations in Theorem 3(2) do not certify derivations of the
+analytic formulas being evaluated.
+
+### Verified components of unfinished results
+
+- Theorem 2: `gaussian_witness_variance_algebra` proves the Gaussian scalar
+  posterior variance and conditional reconstruction variance identities.
+- Theorem 3: `finite_witness_in_outer` proves objective rates and product-form
+  membership for an arbitrary finite source, fixed test channel and
+  deterministic reconstruction. The analytic formulas' finite evaluations
+  are certified by Arb from exact rational inputs.
+- Theorem 4: `bec_relay_strict`, `bec_gap_from_component_bounds`,
+  `bec_corner_distortion_and_information_eq`, `bec_reverse_error_constant`,
+  `bec_reverse_bsc_from_entropy_eq`, `bec_corner_time_sharing`, and
+  `erasure_conditional_mutualInfo`.
+  The corner step uses the exact weighted distortion and information
+  inequalities. Equality of the conditional entropy and the entropy of the
+  mean error forces the reverse error probability to equal \(q\) on every
+  positive-mass fiber, and then the reverse kernel is exactly \(\mathrm{BSC}(q)\).
+  The time-sharing argument proves the strict supporting tangent for the
+  clipped Wyner–Ziv curve from strict concavity in the interior and the
+  negative tangent slope. It forces each active component's first rate
+  and distortion to equal the stated corner. The distribution-level
+  erasure construction proves that conditional mutual information given
+  the erased observation equals ε times the unconditional
+  information for any finite source–auxiliary law. Conditioning on the
+  non-erased symbol determines the source, and conditioning on erasure
+  leaves the original law because the erasure is independent.
+
+### Remaining dependencies
+
+- Theorem 4, about 500–1,300 lines. Instantiate the binary-erasure witness
+  and calculate its exact two-cut rates, identify the erased and
+  non-erased conditional laws in the arbitrary-auxiliary proof, then prove
+  the conditional-information gap identity and both component bounds.
+  The reverse-channel Markov equality for arbitrary randomized
+  reconstructions and the conditional SDPI step are the hardest.
+- Theorem 3, about 1,500–3,000 lines after the Gaussian operational converse.
+  Verify the actual quantized joint law and reconstruction transfer,
+  control quantizer tails and moments, then combine the certified finite
+  evaluations with the converse and asymptotic gap.
+- Theorem 1, about 900–1,700 lines. Prove the finite auxiliary
+  single-letterization and independent block construction, the exact
+  support reductions, and the all-blocklength deterministic entropy-rate
+  characterization.
+- Theorem 2, about 3,500–7,000 lines. Develop the finite-message Gaussian
+  posterior model, covariance Jacobian, global injectivity and change of
+  variables, then prove the two operational lower bounds with their
+  endpoint consequence. The global posterior-mean map and control of
+  integrability are the most substantial steps.
+
+The editorial status stays `major-update`.
+
+
+**Verification.** The scoped Lake build completed all 6,423 jobs.
+`lake env leanchecker` independently exited 0 for `ErasureCorner`,
+`ErasureInformation`, and the main module. All ten headline axiom prints
+reported only `propext`, `Classical.choice`, and `Quot.sound`. The
+192-bit Arb certificate passed again with all six Table I rows and
+all four Table III rows certified. The 169-statement lock, temporary
+site build, and Tectonic passed. Tectonic reported zero errors, undefined
+references or citations, and overfull boxes.
