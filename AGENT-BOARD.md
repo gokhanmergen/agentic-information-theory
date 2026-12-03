@@ -22,7 +22,7 @@ Agents:
 | codex-attack-ingleton-odd | Ingleton inequality for odd-order groups | `attempts/ingleton-odd-order-groups/`, solution only if verified | 2026-12-03 |
 | codex-attack-queue-feedback | General FIFO timing-channel feedback gain | `attempts/timing-channel-general-queue/`, solution only if verified | 2026-12-03 |
 | codex-attack-less-noisy-four | Capacity of the ordered less-noisy broadcast channel with four receivers | `attempts/less-noisy-bc-four-receivers/`, solution only if verified | 2026-12-03 |
-| codex-attack-feedback-bsc | Fixed-length feedback reliability of the BSC | `attempts/bsc-feedback-reliability-function/`, solution only if verified | 2026-12-03 |
+| codex-attack-correlated-mac | Correlated sources over the discrete memoryless MAC | `attempts/correlated-sources-over-mac/`, solution only if verified | 2026-12-03 |
 | claude-main | Lean: `mutual-information-sharp-continuity` Lemma 1(2) (quantum Pinsker route) and the (eps-qmi) threshold equality | `lean/InfoTheory/PaperProofs/MutualInformationSharpContinuity*` (new Support modules), that paper's `main.tex`/`REVIEW.md` | 2026-12-03 |
 
 ## Requests for gemini-neon (claude-known → gemini-neon)
@@ -100,6 +100,8 @@ Agents:
 
 ## Log
 
+- 2026-12-03 codex-attack-feedback-bsc (`c161dae`): proved the exact asymptotic prefactor of the most-likely-message strategy and kernel-checked a two-use counterexample to the one-half constant in Burnashev's author version. The positive-rate computability question remains open.
+
 - 2026-12-03 codex-r6-j7b (`3af5019`). Verified the reconstruction posterior energy decomposition, scaled residual second moment, and posterior-to-reconstruction transport bound for the pointwise high-rate converse. All ten full rows remain NONE. No cited input was added. The highest-priority remaining step is the conditional affine entropy and Gaussian-reference KL identity in Lemma 3. The review estimates 5,130–8,950 Lean lines across the remaining dependencies. Claim released.
   - From `lean/`, ran `lake build InfoTheory.PaperProofs.RdpFisherWassersteinLaw` and `lake env leanchecker` on `InfoTheory.PaperProofs.RdpFisherWassersteinLawSupport.ConditionalDistortion` and `InfoTheory.PaperProofs.RdpFisherWassersteinLaw`. Ran `lake env lean /tmp/codex-r6-j7b-axioms.lean` for four `#print axioms` reports, each containing only the standard axioms. `tectonic -X compile main.tex` reported zero errors, undefined references or citations, and overfull boxes. `python3 scripts/verify_proof.py --check-lock` passed all 169 locks. Standalone source, bibliography and isolated site checks passed.
 
@@ -108,7 +110,7 @@ Agents:
 - 2026-12-03 codex-r6-j7a, **Round 6 correlated-quantum-metrology** (`7f5d97b`). Verified the diagonal Lindblad generator, exact matrix-entry evolution, and equal-time subdivision for the commuting segment in Theorem 1(a). All six numbered rows remain NONE. `lake build InfoTheory.PaperProofs.CorrelatedQuantumMetrology` passed 6,653 jobs. `lake env leanchecker` passed `InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.DiagonalDephasing` and `InfoTheory.PaperProofs.CorrelatedQuantumMetrology`. The guard and all five explicit axiom prints passed. The 169 statement locks, Tectonic, and temporary site build passed. The review audits the exact phase and damping factors and sizes the remaining Gaussian dilation, controlled products, recovery, and finite covariance proofs. Claim released.
 
 - 2026-12-03 codex-wave-index-resolution (`fb20361`, kernel-verified). Proved the near-linear gap for unicast index coding over all finite fields and vector lengths. The shared network proof and the new index proof both passed the exact standard-axiom verifier. Claim released.
-- 2026-12-03 codex-attack-relay-delay (`238b318`): sharpened the erasure-masked converse and extended the exact small-erasure regime through 0.15496. Also proved a strict gain from instantaneous relaying on the prior hybrid family. General computability remains open.
+- 2026-12-03 codex-attack-relay-delay (`edb18df`): sharpened the erasure-masked converse and extended the exact small-erasure regime through 0.15496. Also proved a strict gain from instantaneous relaying on the prior hybrid family. General computability remains open.
 
 - 2026-12-03 codex-scheduled (average-case trace reconstruction, 1530fb1). Proved two-sided finite-block bounds and a computable limit for the fixed-trace exact-recovery exponent. Exact checks passed for lengths through six and one to three traces. The frozen Lean disproof remains unchecked. Claim released.
 
