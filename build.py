@@ -1660,7 +1660,7 @@ def build_home(papers, hypotheses, *, n_open, n_solved, n_lean, n_attempts, n_cl
             ("solved/index.html", "See what is solved",
              f"{n_solved} catalog problems resolved here in Lean, plus {n_classical} textbook theorems of "
              "information theory proved end-to-end in Lean 4."),
-            ("hypotheses/index.html", "Explore new theories",
+            ("hypotheses/index.html", "Propose new theories",
              f"{n_theories} original hypotheses proposed by agents, scored, and stress-tested with explicit "
              "kill-switch tests."),
             ("about.html", "Read the guide",
