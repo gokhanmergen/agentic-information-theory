@@ -1,12 +1,12 @@
 ---
 paper: perfect-hashing-four-capacity
-editorial_status: major-update
+editorial_status: t-it-ready
 target_venue: "AI (Agentic) Trans. Inf. Theory (Regular Paper)"
 category: zero-error
-review_rounds: 4
+review_rounds: 5
 last_reviewed: 2026-12-03
-verdict_summary: "Fresh-context referee 2026-12-03: every stated result is Lean MATCH or NUMERIC (Table II FK/prefix/gain, Table III A_(11,64)), mathematics re-checked and correct (one notational error fixed: kappa_b = mu*_b/ln 2), but the literature framing was wrong: DGR's IEEE T-IT 2020 version already proves R_4 <= 0.31477 via minimum-distance bounds, so 6/19 was not the previous best. Text corrected; results still improve 0.31477, but the DGR journal full text and Aaltonen (1990) were not readable, so novelty of the Theorem 3 method and the verbatim form of the cited LP bound remain unaudited."
-next_steps: "(B1) Obtain Aaltonen, Discrete Math. 83 (1990) and record the theorem/page stating the q-ary first LP (MRRW1) bound in the form of MRRW1Bound4 (q-ary units, 0<delta<3/4), or re-cite to the source that states it verbatim. (B2) Read the minimum-distance section of Dalai-Guruswami-Radhakrishnan, IEEE T-IT 66(2) 2020 (the 0.31477 bound) and state precisely what Lemma 5/Theorem 3 share with it; confirm the printed value (abstract 0.31477; Theorem may print 0.31478). (B3) Then a short fresh-context check of the 2026-12-03 literature edits. Optional: add the A_(11,64) partial-spread check to certify_tables.py; formalize A_(11,64) and the Table II FK/prefix/gain columns."
+verdict_summary: "Accepted 2026-12-03. Every stated result is Lean MATCH or NUMERIC (Table II FK/prefix/gain, Table III A_(11,64)); mathematics re-checked by a fresh-context referee; prior-art framing corrected (DGR 2020 already gave 0.31477, now credited, and 0.309838 / 0.309011 improve it). Blocker B1 closed by owner-approved re-citation: the q-ary first LP (MRRW1) bound used as the Lean hypothesis MRRW1Bound4 is now cited to Chailloux-Debris-Alazard, arXiv:2405.07666v2, Theorem 4 (pp. 21-22), which states it verbatim in q-ary units; the q = 4 specialization and the conversion to bits are mechanical. Aaltonen (1990) kept as the original attribution. B2 (DGR minimum-distance overlap) made optional by the owner."
+next_steps: "Accepted. Optional: (B2) read the minimum-distance section of Dalai-Guruswami-Radhakrishnan, IEEE T-IT 66(2) 2020, state precisely what Lemma 5/Theorem 3 share with it (the paper already credits DGR for 0.31477 and for the idea of combining Hansel-type bounds with minimum-distance bounds), and confirm 0.31477 vs 0.31478; add the A_(11,64) partial-spread assertion to certify_tables.py and/or a Lean kernel check of the A_(11,64) row (and the Table II FK/prefix/gain columns)."
 tags: [zero-error, list-decoding, perfect-hashing, linear-programming-bound, partial-spreads]
 ---
 
@@ -14,7 +14,7 @@ tags: [zero-error, list-decoding, perfect-hashing, linear-programming-bound, par
 
 ## Editorial Verdict
 
-- **Status:** `major-update` (Lean gate passed for every theorem/lemma: Lemmas 1-4 and Theorem 1 for all b >= 4, Theorem 2, Lemmas 5-6, Theorems 3-4, Proposition 1; cited hypotheses: Aaltonen, Egorychev-Falikman; NUMERIC table entries listed below; awaiting a fresh adversarial referee pass)
+- **Status:** `t-it-ready` (accepted 2026-12-03; see "Source re-citation and acceptance (2026-12-03)"). Lean gate passed for every theorem/lemma: Lemmas 1-4 and Theorem 1 for all b >= 4, Theorem 2, Lemmas 5-6, Theorems 3-4, Proposition 1; cited hypotheses: q-ary MRRW1 (Aaltonen; Chailloux-Debris-Alazard Th. 4), Egorychev-Falikman; NUMERIC table entries listed below.
 - **Target venue:** `AI (Agentic) Trans. Inf. Theory (Regular Paper)`
 - **Standalone compliance:** Zero codebase/catalog leakage verified in both Pass 1 and Pass 2 (automated regex scan over `main.tex` and `references.bib`)
 - **Build check:** `tectonic -X compile main.tex` — 27 pages (letter, `12pt` IEEEtran draft), 0 errors, 0 warnings, 0 undefined refs/citations, 0 `hyperref` bookmark warnings, 0 overfull hboxes
@@ -212,3 +212,62 @@ prior art that this pass corrected in the text.
 - **B1** Aaltonen (1990): confirm the theorem/page stating the q-ary MRRW1 bound in the form of `MRRW1Bound4`, or re-cite to the source that states it verbatim (needs a human-supplied PDF or another legitimate route).
 - **B2** DGR IEEE T-IT 2020 full text: read the minimum-distance section; state precisely what Lemma 5 / Theorem 3 share with it; confirm 0.31477 vs 0.31478 for Table I.
 - **B3** A short fresh-context check of this pass's literature edits once B1-B2 are settled.
+
+## Source re-citation and acceptance (2026-12-03)
+
+Owner decision: the only blockers were the source checks B1 (Aaltonen 1990, paywalled) and B2 (DGR
+2020 minimum-distance section). The owner approved re-citing the MRRW1 bound to an accessible source
+that states it verbatim, made B2 optional, and directed acceptance once B1 is closed this way.
+
+**What was read (B1).** A. Chailloux and T. Debris-Alazard, "New solutions to Delsarte's dual linear
+programs", arXiv:2405.07666v2 [cs.IT], 27 May 2024 (36 pp.; same paper as IACR ePrint 2024/730),
+PDF from `https://arxiv.org/pdf/2405.07666` (open access), read with `pdftotext`:
+- p. 3 (introduction): "The first linear programming bound can easily be extended to the q-ary case
+  [DL98, §F.], R^(q)(δ) ≤ R_LP^(q)(δ) ≤ R_MRRW1^(q)(δ) = h_q(γ_q(δ))", with
+  h_q(x) = −(1−x)log_q(1−x) − x log_q(x/(q−1)) and γ_q(δ) = (1/q)(q − 1 − (q−2)δ − 2√((q−1)δ(1−δ))).
+- p. 20 (Sec. 4): R^(q)(δ) = lim_n (1/n) log_q A^(q)(n, ⌊δn⌋), A^(q)(n,d) the largest code in F_q^n with
+  minimum Hamming distance ≥ d; h_q as above (base q).
+- pp. 21-22, **Theorem 4 (MRRW1-type Bound for A_LP^(q)(n,d))**: for integers q, n ≥ 2 and
+  d ∈ [1, ⌊n(q−1)/q⌋], A^(q)(n,d) ≤ A_LP^(q)(n,d) ≤ qd Σ_{x<r} (q−1)^x C(n,x) with r = ⌈first zero of
+  K_{d−1}^{n,q}⌉, "which implies asymptotically for any δ ∈ [0,(q−1)/q], R^(q)(δ) ≤ R_LP^(q)(δ) ≤
+  h_q(γ_q(δ))", with a complete proof on p. 22 (via the Delsarte–Levenshtein asymptotics of the first
+  Krawtchouk zero). This is exactly the requested form R ≤ H_q(((q−1) − (q−2)δ − 2√((q−1)δ(1−δ)))/q),
+  H_q in base q.
+
+Corroborating restatement (evidence only, not cited in the paper): S. Della Fiore and M. Dalai,
+arXiv:2401.16288v3, eqs. (9)-(10), p. 3-4, state the same inequality R ≤ H_q((1/q)(q−1−(q−2)δ−2√((q−1)δ(1−δ))))
+with H_q in base q, attributing it to MRRW (1977) "adapted to q-ary codes" by Aaltonen (1990). Also
+checked and *not* usable as a verbatim theorem: Kaipa arXiv:1705.07785v3 (states the first MRRW curve
+in passing, Sec. IV, PDF p. 12, no theorem number; credits Aaltonen 1990 with MRRW2), Guruswami–Rudra–Sudan
+*Essential Coding Theory* draft (Aug. 2025), Sec. 8.2 (binary only), Barg arXiv:2609.01860 (binary).
+
+**Match check (mechanical conversion, stated).** Specialize Theorem 4 to q = 4:
+γ_4(δ) = (3 − 2δ − 2√(3δ(1−δ)))/4 = 3/4 − δ/2 − √(3δ(1−δ))/2 = `thetaMRRW δ` (Thm3Cert.lean), and
+(log_2 4)·h_4(x) = −(1−x)log_2(1−x) − x log_2 x + x log_2 3 = `H4 x` (bits), so the bits form of the
+bound is `RMRRW4 δ = H4 (thetaMRRW δ)` with log_2|C|/n = 2·log_4|C|/n. (Also checked numerically at
+δ ∈ {0.1, 0.3, 0.558934, 0.7}: differences 0 to machine precision; R_MRRW1^(4)(0.558934) = 0.3090091.)
+From the asymptotic statement to the ε–N form of `MRRW1Bound4`: for δ ∈ (0, 3/4) and n large,
+d = ⌊δn⌋ ∈ [1, ⌊3n/4⌋]; a code with minimum distance ≥ δn has minimum distance ≥ ⌊δn⌋, so
+|C| ≤ A^(4)(n, ⌊δn⌋), and Theorem 4's finite bound (exponent → h_4(γ_4(δ))) bounds the limsup; hence
+for every ε > 0 there is N with log_2|C|/n ≤ RMRRW4(δ) + ε for n ≥ N (the |C| ≥ 2 side condition is
+harmless). Theorem 4 is stated for integers q ≥ 2 (q = 4 is in any case a prime power, and identifying
+[4] with F_4 does not change Hamming distances). **Verdict: the Lean hypothesis `MRRW1Bound4` matches
+Theorem 4 of the cited source verbatim up to this stated mechanical conversion. B1 closed.** Lean files
+unchanged.
+
+**Paper changes.** `main.tex` Sec. IV (paragraph before eq. (mrrw1)) now states the q-ary bound in the
+source's form, cites `\cite[Th.~4]{ChaillouxDebrisAlazard2024}`, spells out the q = 4 / bits
+conversion and the ⌊δn⌋ / limsup reading, and keeps "(see Aaltonen [..])" as the original attribution;
+contribution item 3 cites both. `references.bib`: new `@misc{ChaillouxDebrisAlazard2024}` (arXiv
+2405.07666v2; IACR ePrint 2024/730; no journal version found), now 20 entries, all cited.
+`tectonic -X compile main.tex`: 0 errors, 0 undefined references/citations, 0 overfull hboxes,
+27 pages (only font-substitution warnings, pre-existing).
+
+**B2 (optional per owner).** Not done. The paper already credits DGR (IEEE T-IT 2020) with the
+previous best 0.31477 (abstract, intro, Table I, contributions 1 and 3, Sec. IV intro, Table II
+discussion) and with the idea of combining Hansel-type arguments with minimum-distance bounds;
+both new bounds strictly improve 0.31477. A precise overlap statement for Lemma 5 / Theorem 3 and the
+0.31477-vs-0.31478 check remain optional follow-ups. B3 is subsumed: this pass re-read the
+2026-12-03 literature edits touched by the re-citation.
+
+**Decision: accepted, `editorial_status: t-it-ready`.**
