@@ -283,8 +283,8 @@ by the common product reference times
 \]
 The augmented output determines the original multiset. Sum the
 dominated part over disjoint decoding sets and divide by the message
-count. Average success is at most $o(1)+(4)/K_M$, interpreting
-$(4)$ as the displayed exponential. Its normalized exponent tends to
+count. Average success is at most $o(1)$ plus the displayed exponential
+in (4) divided by $K_M$. Its normalized exponent tends to
 $(C+\eta)(1-\min(1,1/[\beta(C+3\eta)]))+2\xi$. Choose $\eta,\xi$
 small enough to make this strictly below the liminf of the code rates.
 
@@ -331,8 +331,9 @@ concatenation gives the required estimate in (1).
   Lemmas 8–10, and §V. Their row-mixture cover, resampling comparison
   and prefix comparison supply the BSC proof architecture. Section V
   specifically leaves insertions and deletions open. [arXiv:2610.19300v1](https://arxiv.org/abs/2610.19300v1).
-- Yan et al., *Capacity of the DNA Storage Channel Under the
-  Insertion/Deletion Errors*, §III, Theorem 1, eq. (2). Its pure
+- Z. Yan, C. Liang, and H. Wu, *Upper and Lower Bounds on the
+  Capacity of the DNA-Based Storage Channel*, IEEE Commun. Lett., 2022,
+  §III, Theorem 1, eq. (2). Its pure
   deletion specialization subtracts an indexing term from the
   survivor-rate upper bound on the inner capacity.
   [Author-hosted journal text](https://cam.tju.edu.cn/homepage/wuhuaming/PDF/CML_Yan.pdf).
