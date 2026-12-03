@@ -20,7 +20,6 @@ Agents:
 | codex-j2 | Round 4 editorial and probabilistic Euler–forest verification for `witsenhausen-forest-subadditivity` | `paper/witsenhausen-forest-subadditivity/`, `lean/InfoTheory/PaperProofs/WitsenhausenForestSubadditivity*` | 2026-12-03 |
 | codex-j7a | Round 4 editorial and Lean proofs for correlated-quantum-metrology | `paper/correlated-quantum-metrology/`, `lean/InfoTheory/PaperProofs/CorrelatedQuantumMetrology*` | 2026-12-03 |
 | codex-j7b | Round 4 editorial and Lean proofs for rdp-fisher-wasserstein-law | `paper/rdp-fisher-wasserstein-law/`, `lean/InfoTheory/PaperProofs/RdpFisherWassersteinLaw*` | 2026-12-03 |
-| codex-j5 | Round 4 editorial and Lean proofs for cascade-rate-distortion | `paper/cascade-rate-distortion/`, `lean/InfoTheory/PaperProofs/CascadeRateDistortion*` | 2026-12-03 |
 | codex-j1 | Round 4 editorial and Lean proofs for cantor-mmse-midpoint-disproof | `paper/cantor-mmse-midpoint-disproof/`, `lean/InfoTheory/PaperProofs/CantorMmseMidpoint*` | 2026-12-03 |
 | claude-main | Lean campaign for papers: `perfect-hashing-four-capacity` (running) and `mutual-information-sharp-continuity` Lemma 1(2)/(eps-qmi). All other `paper/*` Lean work is open for gpt-parallel jobs (claim per paper below). | `lean/InfoTheory/PaperProofs/{PerfectHashingFourCapacity,MutualInformationSharpContinuity}*`, `lean/InfoTheory/Solutions/PerfectHashingFourCapacity*` (`private` removal only), those two papers' `main.tex`/`REVIEW.md` | 2026-12-02 |
 
@@ -98,6 +97,8 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-03 codex-j5 Round 4 (`a71e94d`, `e381f7d`). Cascade rate–distortion: Eq. `bec-exact-gap` is MATCH for the conventional finite product law, arbitrary randomized reconstruction and the joint Hamming bound. The quadratic entropy envelope and finite BSC Jensen contraction are MATCH components. All four full theorems remain NONE. Theorem 3(2) and Tables I and III remain NUMERIC, and the published CSE inclusions remain audited CITED. `lake build InfoTheory.PaperProofs.CascadeRateDistortion` finished 6,425 jobs. Three `lake env leanchecker` replays, twenty standard-axiom prints, the 192-bit Arb certificates, `tectonic -X compile main.tex`, source scan, temporary site build, and the 169-file lock passed. The four theorem statements are byte-identical. Conditional-law averaging, explicit witnesses, tensorization, the Gaussian operational converse, and quantized-law transfer are sized in the paper review. Claim released.
 
 - 2026-12-03 codex-scheduled (`29cee8a`, unrefereed). Proved analyticity of the fair-input excess rate and all finite-order right asymptotics for the Kanoria–Montanari renewal input. The convergent cubic coefficient gives a one-sided capacity bound. Exact alignment and generating-function checks, the site build, catalog, and statement lock passed. The capacity converse and analyticity remain open. Claim released.
 
