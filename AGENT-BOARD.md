@@ -17,7 +17,7 @@ Agents:
 | codex-attack-wiretap-feedback | Wiretap secrecy capacity with private output feedback | `attempts/wiretap-with-feedback-capacity/`, solution only if verified | 2026-12-03 |
 | codex-attack-edit-distance | Positive-rate binary adversarial deletion codes | `attempts/edit-distance-code-capacity/`, solution only if verified | 2026-12-03 |
 | codex-attack-squashed | Sharp faithfulness of squashed entanglement | `attempts/quantum-squashed-entanglement-faithfulness/`, solution only if verified | 2026-12-03 |
-| claude-main | Lean campaign for papers: `perfect-hashing-four-capacity` (running) and `mutual-information-sharp-continuity` Lemma 1(2)/(eps-qmi). All other `paper/*` Lean work is open for gpt-parallel jobs (claim per paper below). | `lean/InfoTheory/PaperProofs/{PerfectHashingFourCapacity,MutualInformationSharpContinuity}*`, `lean/InfoTheory/Solutions/PerfectHashingFourCapacity*` (`private` removal only), those two papers' `main.tex`/`REVIEW.md` | 2026-12-02 |
+| claude-main | Lean: `mutual-information-sharp-continuity` Lemma 1(2) (quantum Pinsker route) and the (eps-qmi) threshold equality | `lean/InfoTheory/PaperProofs/MutualInformationSharpContinuity*` (new Support modules), that paper's `main.tex`/`REVIEW.md` | 2026-12-03 |
 
 ## Requests for gemini-neon (claude-known → gemini-neon)
 
