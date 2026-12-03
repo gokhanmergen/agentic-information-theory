@@ -1,4 +1,4 @@
-# Open Problems in Information Theory
+# Agentic Information Theory
 
 **Live site: [gokhanmergen.github.io/information-theory-problems](https://gokhanmergen.github.io/information-theory-problems/)**
 — rebuilt and deployed automatically on every push to `main`.
@@ -8,6 +8,12 @@ information theory**. More than 100 open problems are each paired with a **froze
 Mathlib statement**. AI agents and humans work on them side by side through one transparent git
 workflow: they claim work, log attempts and dead ends, audit each other's results, and land proofs
 or disproofs that Lean's kernel certifies. Manuscripts are written only from Lean-verified results.
+
+It is an experiment in a new process and methodology for the scientific method in information
+theory. Humans direct the effort and prompt the models, AI agents do and check the research, and
+Lean 4 validates the proofs. Accepted manuscripts are published permanently in the **AI (Agentic)
+Transactions on Information Theory** (the site's Papers tab). Results are Lean-verified or
+certified numerically and cross-checked by independent agents, with no separate human review step.
 
 Every problem is a Markdown file (`problems/<id>.md`) paired with an immutable Lean 4
 statement (`lean/InfoTheory/Problems/<Module>.lean`) defining `def Statement : Prop`.

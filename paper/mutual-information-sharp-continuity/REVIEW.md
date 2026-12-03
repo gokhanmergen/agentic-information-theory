@@ -6,9 +6,8 @@ category: entropy-inequalities
 review_rounds: 3
 last_reviewed: 2026-12-02
 verdict_summary: "Standalone IEEE T-IT Regular Paper proving sharp classical/quantum MI and CMI continuity bounds, leading-coefficient dichotomies, and exact saturation thresholds. Every classical result (Thms 1-3, Cor 1, Lemma 1(1), Thm 4 Parts 1-2 with the sup/inf thresholds, all asymptotic expansions), Thm 5(1), Thm 5(2) (with an explicit remainder) and the exact-extremizer core of Thm 4(3) (T >= sqrt(1-1/d) for every exact pair, attained) are Lean-verified (MATCH); Prop 1 and Table II are NUMERIC (exact/interval certificate); Lemma 1(2), and hence the passage to the sup/inf threshold equality (eps-qmi), is not yet formalized."
-next_steps: "LEAN GATE (2026-12-02 campaign, round 3): classical part, Thm 5 (both parts) and the Thm 4(3) exact-extremizer lower bound + attainment done (PaperProofs/MutualInformationSharpContinuity + 20 support modules, leanchecker OK, standard axioms); Prop 1 and Table II certified by attempts/conditional-entropy-sharp-continuity/code/certify_prop1_qcmi.py. Remaining before t-it-ready: Lemma 1(2) (needs quantum Pinsker; see 'Round 3' plan below), then (eps-qmi) by the Thresholds.lean sup/inf pattern; optionally Prop 1 in Lean; then a fresh-context referee pass and human author sign-off."
+next_steps: "LEAN GATE (2026-12-02 campaign, round 3): classical part, Thm 5 (both parts) and the Thm 4(3) exact-extremizer lower bound + attainment done (PaperProofs/MutualInformationSharpContinuity + 20 support modules, leanchecker OK, standard axioms); Prop 1 and Table II certified by attempts/conditional-entropy-sharp-continuity/code/certify_prop1_qcmi.py. Remaining before t-it-ready: Lemma 1(2) (needs quantum Pinsker; see 'Round 3' plan below), then (eps-qmi) by the Thresholds.lean sup/inf pattern; optionally Prop 1 in Lean; then a fresh-context referee pass."
 tags: [mutual-information, conditional-mutual-information, continuity-bounds, quantum-information, total-variation]
-human_signoff_required: true
 ---
 
 # Editorial Review Record: Sharp Continuity Phenomena for Classical and Quantum Mutual Information
@@ -259,3 +258,5 @@ itself.
 **C. Optional: Prop 1 in Lean** (~400 lines): classical-`C` QCMI `Σ_c p_c I(A;B)_{ρ_c}` on two
 blocks; entropies by `matEntropy_twoProj` (round 3) and `qMI_phi`/`qMI_e00`; trace distance by
 `traceDistance_eq_of_sq` with `B = |ρ−σ|` explicit. Still NUMERIC; acceptable.
+
+Policy update (2026-12-02): human sign-off is no longer part of the process (AI (Agentic) Transactions on Information Theory).

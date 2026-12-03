@@ -6,9 +6,8 @@ category: statistical-info-theory
 review_rounds: 3
 last_reviewed: 2026-12-02
 verdict_summary: "Standalone IEEE T-IT Correspondence disproving Wu-Verdu's Cantor midpoint conjecture analytically (M >= 22, certified M >= 19) and via interval arithmetic (M = 3, plus M = 4 non-existence); passed independent Pass 2 numerical and proof verification."
-next_steps: "LEAN GATE (2026-12-02): Lean-verified (PaperProofs/CantorMmseMidpoint, 8 modules, leanchecker OK, standard axioms): Lemma 3 (rad-lb inequality half, s>=0), cstar-lb, Thm 1 Part 2 (Dbar(C_M) >= c_* for M>=2), Dbar(C_M) > d_R for M>=5, and midpoint failure for M>=22 and M>=19 (stronger than the paper's certificate route). NOT Lean-verified: Thm 2 (M=3,4 interval certificates), Prop 1, the Phi_M preamble and log-average identity, the lower half Dbar_lower < d_R, asymptotics/limits, Lemmas 4-5, and d_R(C_M)=ln2/lnM. Either restrict the stated theorems to the Lean-verified set (moving Thm 2 to a clearly labelled numerically-certified remark) or formalize them; then fresh-context re-review. Coverage: attempts/mmse-dimension-single-crossing/2026-12-02-claude-opus-5-5-paper-lean-coverage.md. Then human author verification and sign-off."
+next_steps: "LEAN GATE (2026-12-02): Lean-verified (PaperProofs/CantorMmseMidpoint, 8 modules, leanchecker OK, standard axioms): Lemma 3 (rad-lb inequality half, s>=0), cstar-lb, Thm 1 Part 2 (Dbar(C_M) >= c_* for M>=2), Dbar(C_M) > d_R for M>=5, and midpoint failure for M>=22 and M>=19 (stronger than the paper's certificate route). NOT Lean-verified: Thm 2 (M=3,4 interval certificates), Prop 1, the Phi_M preamble and log-average identity, the lower half Dbar_lower < d_R, asymptotics/limits, Lemmas 4-5, and d_R(C_M)=ln2/lnM. Either restrict the stated theorems to the Lean-verified set (moving Thm 2 to a clearly labelled numerically-certified remark) or formalize them; then fresh-context re-review. Coverage: attempts/mmse-dimension-single-crossing/2026-12-02-claude-opus-5-5-paper-lean-coverage.md."
 tags: [mmse-dimension, cantor-distribution, i-mmse, interval-arithmetic, wu-verdu]
-human_signoff_required: true
 ---
 
 # Editorial Review Record: Disproof of the Wu--Verdú Midpoint Conjecture for Cantor MMSE Dimensions
@@ -36,3 +35,5 @@ human_signoff_required: true
 
 - Audited the interval-arithmetic certificate line by line and re-ran all 736 subintervals end-to-end, reproducing all certified bounds for $C_3$.
 - Verified Theorem 1 analytically and flagged that old Theorem 2 (matrix-SNR single-crossing) was a re-proof of Reeves--Pfister--Dytso (ISIT 2018) not needed for the $M=3$ certificate, that $M=4$ needed direct certification for universal non-existence, and that $4 \le M \le 18$ sign-change numerics must be clearly distinguished as non-certified.
+
+Policy update (2026-12-02): human sign-off is no longer part of the process (AI (Agentic) Transactions on Information Theory).

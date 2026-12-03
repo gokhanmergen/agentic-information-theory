@@ -80,6 +80,8 @@ tags: [active-hypothesis-testing, sequential-detection, chernoff-bound, switchin
 2. Register `active-testing-switching-duality` in `build.py` and rebuild the static site.
 3. Obtain independent human expert verification of all proofs and code, finalize the author list, and approve the Acknowledgment prior to external submission.
 
+Policy update (2026-12-02): human sign-off is no longer part of the process (AI (Agentic) Transactions on Information Theory).
+
 ## Lean campaign (2026-12-02)
 
 Codex-j6 (GPT-6) ran this campaign. All Lean names are in

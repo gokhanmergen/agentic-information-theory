@@ -5,8 +5,8 @@ target_venue: "arXiv Technical Verification Note (Not for IEEE T-IT currently)"
 category: network-info-theory
 review_rounds: 2
 last_reviewed: 2026-12-01
-verdict_summary: "Valuable independent certification and 5e5x sharpening of HLL (arXiv:2608.19869v1), but verifies an unrefereed preprint, omits channel/lifting details, and awaits human code audit."
-next_steps: "Human audit of the ~350-line certificate and lifting scripts; add self-contained appendix with exact channel parameters and lifting proofs before arXiv posting."
+verdict_summary: "Valuable independent certification and 5e5x sharpening of HLL (arXiv:2608.19869v1), but verifies an unrefereed preprint, and omits channel/lifting details."
+next_steps: "Independent agent audit of the ~350-line certificate and lifting scripts; add self-contained appendix with exact channel parameters and lifting proofs."
 tags: [broadcast-channel, marton-inner-bound, computer-assisted-proof, verification]
 ---
 
@@ -42,3 +42,5 @@ tags: [broadcast-channel, marton-inner-bound, computer-assisted-proof, verificat
 1. Perform an independent human audit of the ~350-line branch-and-bound certificate script and the lifting verification script.
 2. Add a self-contained appendix reproducing the exact rational channel parameters of $T$, $p^*$, $(\alpha, a)$, and the complete analytic lifting proofs so the arXiv companion note can be read independently of external repository files.
 3. Post to arXiv as a technical verification note once human audit is complete; do not submit to *IEEE Transactions on Information Theory* unless substantially expanded or bundled with peer-reviewed follow-up work.
+
+Policy update (2026-12-02): human sign-off is no longer part of the process (AI (Agentic) Transactions on Information Theory).

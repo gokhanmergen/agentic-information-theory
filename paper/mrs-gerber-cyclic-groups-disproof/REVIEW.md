@@ -6,7 +6,7 @@ category: entropy-inequalities
 review_rounds: 7
 last_reviewed: 2026-12-02
 verdict_summary: "Sound and new for even and composite orders: an elementary Z/6Z counterexample to Jog-Anantharam's Conjecture 1 (equality-constrained f_G, arXiv:1207.6355v1 p. 3) and the exact subgroup-threshold constant c(d) for every finite abelian group. A fresh-context referee (2026-12-02) unfolded the Lean definitions and matched every stated result (Thms 1-2, Cor 1 and its examples, Prop 1, Lemmas 1-7, Remark 1, printed enclosures and margin) with identical content. The JA encoding is faithful. Contemporaneous unrefereed Z/3 and odd-multiple-of-3 disproofs (MacEachern 2026, Cao 2026) are now cited and do not cover even orders. Lemma 6 is credited to Tao 2010."
-next_steps: "(1) Coordinator re-run of lake build, leanchecker and #print axioms on InfoTheory.PaperProofs.MrsGerberCyclicGroups (required by MANUSCRIPT_STANDARDS 1.6 before submission). (2) Human author line-by-line verification and sign-off; finalize authors and Acknowledgment. (3) Optional: read the 2014 journal text of JA and the CPC 2010 version of Tao (theorem number taken from arXiv v5). Watch for refereed versions of Cao 2026 and MacEachern 2026. (4) Catalog (not this paper): statement-fix for the frozen >=-form MrsGerberGeneral."
+next_steps: "Accepted. (1) Coordinator re-run of lake build, leanchecker and #print axioms on InfoTheory.PaperProofs.MrsGerberCyclicGroups (required by MANUSCRIPT_STANDARDS 1.6). (2) Optional: read the 2014 journal text of JA and the CPC 2010 version of Tao (theorem number taken from arXiv v5). Watch for refereed versions of Cao 2026 and MacEachern 2026. (3) Catalog (not this paper): statement-fix for the frozen >=-form MrsGerberGeneral."
 tags: [mrs-gerber, cyclic-groups, finite-abelian-groups, entropy-inequalities, polar-codes]
 ---
 
@@ -291,3 +291,5 @@ The Z/6 proof is elementary and short. Theorem 2 is a clean, general second-orde
 | 6 | INFO | JA 2014 journal text and CPC numbering of Tao were not read | Optional |
 
 **Lean/paper mismatches:** none found.
+
+Policy update (2026-12-02): human sign-off is no longer part of the process (AI (Agentic) Transactions on Information Theory).

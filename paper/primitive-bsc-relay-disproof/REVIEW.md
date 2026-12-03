@@ -6,7 +6,7 @@ category: network-info-theory
 review_rounds: 2
 last_reviewed: 2026-12-02
 verdict_summary: "Pass-2 adversarial review independently verified all proofs, interval bounds, and citations (0 errors/leaks), and Theorem 4(a) plus Theorem 1 (for k^3+k^2 <= 1) are kernel-verified in Lean 4; held at major-update under the manuscript-gating policy until Theorems 1 (small-p), 2 (C'(0+)=1), 3, and 5 are also formalized in Lean 4."
-next_steps: "Formalize Theorems 1 (small-p regime), 2 (exact initial slope C'(0+) = 1), 3 (second-order rate bound), and 5 (product-input tensorization) in Lean 4 + Mathlib under the project's Lean-gating policy, then promote to t-it-ready and obtain independent human author sign-off."
+next_steps: "Formalize Theorems 1 (small-p regime), 2 (exact initial slope C'(0+) = 1), 3 (second-order rate bound), and 5 (product-input tensorization) in Lean 4 + Mathlib under the project's Lean-gating policy, then promote to t-it-ready."
 tags: [primitive-relay-channel, binary-symmetric-channel, compress-and-forward, channel-resolvability, strong-data-processing, formal-verification]
 ---
 
@@ -68,3 +68,5 @@ tags: [primitive-relay-channel, binary-symmetric-channel, compress-and-forward, 
 
 1. Register `primitive-bsc-relay-disproof` in `build.py` and run `python3 build.py` to publish the manuscript entry on the site.
 2. Obtain independent human author verification of all proofs and verification scripts, finalize the author list, and approve the Acknowledgment before external journal submission.
+
+Policy update (2026-12-02): human sign-off is no longer part of the process (AI (Agentic) Transactions on Information Theory).

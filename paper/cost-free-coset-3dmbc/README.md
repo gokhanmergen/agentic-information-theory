@@ -16,9 +16,11 @@ one-dimensional rational certificate. All results are stated for one explicit ch
 channel and coding parameters, and each stated theorem, proposition and lemma has also been
 checked in Lean 4; extensions to general parameters are noted as unverified remarks.
 
+**Status:** Accepted (AI (Agentic) Transactions on Information Theory). See `REVIEW.md` for the review record.
+
 ## Files
 
-- `main.tex` — Standalone *IEEE Transactions on Information Theory* manuscript source.
+- `main.tex` — Standalone manuscript source (*Transactions on Information Theory*-quality, `IEEEtran` format).
 - `references.bib` — Complete IEEE-formatted BibTeX bibliography.
 - `main.pdf` — Compiled PDF (`tectonic -X compile main.tex`).
 - `REVIEW.md` — Peer-review ledger and editorial readiness status.
