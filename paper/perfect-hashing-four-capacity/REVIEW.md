@@ -5,8 +5,8 @@ target_venue: "AI (Agentic) Trans. Inf. Theory (Regular Paper)"
 category: zero-error
 review_rounds: 3
 last_reviewed: 2026-12-02
-verdict_summary: "Lean campaign 2026-12-02: the b = 4 converse (Lemmas 1-4, Thm 1 with the exact 9log2(3)/(8(3log2(3)+1)) < 0.309838), Lemma 5, Thm 3 (0.309011, Aaltonen MRRW1 as a cited hypothesis, all numerics exact), Lemma 6, Prop 1 (Egorychev-Falikman as a cited hypothesis) and Thm 4 (A_{9,32}, kernel enumeration) are now Lean-verified with matching statements; the b >= 5 extension and the tensorization argument were demoted to remarks labelled not formally verified."
-next_steps: "(1) Formalize general b >= 4 (Remark general_b: multipartite Hansel with (b-2)^(-tau), W_{1/b} coupling over Fin b, simplex certificates in (b, x), closed form) and Remark tensorization (single-letter F_b <= 0 on the simplex), then restore them as Lemma/Theorem statements. (2) Read Della Fiore-Costa-Dalai 2022 (published version) tables for b >= 5 to settle novelty of R^cc_(b,4). (3) Fresh-context adversarial referee pass of the rewritten Thm 3 proof and of Remark rem:formal against the Lean statements."
+verdict_summary: "Lean campaign 2026-12-02: the b = 4 converse (Lemmas 1-4, Thm 1 with the exact 9log2(3)/(8(3log2(3)+1)) < 0.309838), Lemma 5, Thm 3 (0.309011, Aaltonen MRRW1 as a cited hypothesis, all numerics exact), Lemma 6, Prop 1 (Egorychev-Falikman as a cited hypothesis) and Thm 4 (A_{9,32}, kernel enumeration) are now Lean-verified with matching statements; Theorem 2 (multi-letter tensorization, all b >= 4, finite output alphabets, with the W_{1/b} equality case) is Lean-verified and restored as a theorem; the b >= 5 extension is a remark pending formalization."
+next_steps: "(1) Formalize general b >= 4 (Remark general_b: multipartite Hansel with (b-2)^(-tau), W_{1/b} coupling over Fin b, simplex certificates in (b, x), closed form), then restore it in Lemmas 1-4 and Thm 1. (2) Read Della Fiore-Costa-Dalai 2022 (published version) tables for b >= 5 to settle novelty of R^cc_(b,4). (3) Fresh-context adversarial referee pass of the rewritten Thm 3 proof and of Remark rem:formal against the Lean statements."
 tags: [zero-error, list-decoding, perfect-hashing, linear-programming-bound, partial-spreads]
 ---
 
@@ -14,7 +14,7 @@ tags: [zero-error, list-decoding, perfect-hashing, linear-programming-bound, par
 
 ## Editorial Verdict
 
-- **Status:** `major-update` (Lean gate: the b = 4 results are Lean-verified; the b >= 5 extension and the tensorization argument are remarks labelled not formally verified; see the Lean campaign section below)
+- **Status:** `major-update` (Lean gate: the b = 4 results and Theorem 2 (tensorization) are Lean-verified; the b >= 5 extension is a remark labelled not formally verified; see the Lean campaign section below)
 - **Target venue:** `AI (Agentic) Trans. Inf. Theory (Regular Paper)`
 - **Standalone compliance:** Zero codebase/catalog leakage verified in both Pass 1 and Pass 2 (automated regex scan over `main.tex` and `references.bib`)
 - **Build check:** `tectonic -X compile main.tex` — 27 pages (letter, `12pt` IEEEtran draft), 0 errors, 0 warnings, 0 undefined refs/citations, 0 `hyperref` bookmark warnings, 0 overfull hboxes
@@ -66,9 +66,9 @@ No `sorry`, `axiom`, `native_decide`, `implemented_by` or `extern`; finite enume
 
 ### Paper → Lean table
 
-Numbering: since the former Theorem 2 (tensorization) is now a remark, the compiled PDF numbers the
-former Theorems 3 and 4 as Theorems 2 and 3. The table and the Lean names (`theorem3`, `theorem4`) use the
-pre-campaign numbering; the labels are `thm:mrrw1` and `thm:lower_bound`.
+Numbering: Theorem 2 (tensorization, label `thm:tensorization`) is restored, so the compiled PDF again numbers
+Theorems 1-4 as before the campaign (`thm:b4_closed_form`, `thm:tensorization`, `thm:mrrw1`, `thm:lower_bound`);
+the Lean names `theorem3`, `theorem4` match.
 
 | Paper result | Lean | Verdict |
 |---|---|---|
@@ -80,7 +80,10 @@ pre-campaign numbering; the labels are `thm:mrrw1` and `thm:lower_bound`.
 | Remark (general b ≥ 4; closed form R^cc_(b,4)) | — | NONE (labelled "not formally verified") |
 | Table II, b = 4 row | `theorem1_b4_numeric` (+ arithmetic) | MATCH |
 | Table II, b = 5..8 rows (numerical values) | `attempts/perfect-hashing-four-capacity/code/certify_tables.py` | NUMERIC (exact rational interval arithmetic; the R^cc column rests on the unverified remark) |
-| Remark (tensorization / optimality of W_{1/b}) | — | NONE (labelled "not formally verified") |
+| Theorem 2, eq. (tensor_ineq): every b ≥ 4, k, law q on [b]^k | `tensorization_ineq` (Core `ProbDist`, `shannonEntropy`) | MATCH |
+| Theorem 2, eq. (channel_opt): uniform X, finite output alphabet U, I(X;U) > 0 | `channel_opt_ratio` (+ additive form `channel_opt`; `collisionGain` = Σ_i(Σ_u Σ_a P(X_i=a,U=u)²/P_U(u) − 1/b)) | MATCH |
+| Theorem 2, equality for W_{1/b}^{⊗k}, I(X;U) = k((b−2)/b)log₂(b−1) | `channel_opt_equality`, `channel_opt_equality_ratio` | MATCH |
+| Theorem 2 proof: subadditivity, F_b ≤ 0 on Δ_b, h_b ≤ 0 on [1/b,1], eq. (log_bounds) | `Tensorization.entropy_subadditive`, `Tensorization.single_letter`, `Tensorization.hT_nonpos`, `Tensorization.two_mul_div_le_log`, `Tensorization.log_le_sq_sub_one_div` | MATCH |
 | Lemma 5 (distance–non-uniformity) | `lemma5` (+ `excess_mem`) | MATCH |
 | Eq. (mrrw1), Aaltonen's q = 4 MRRW1 bound | hypothesis `MRRW1Bound4` (ε–N form of α₄(δ) ≤ H₄(θ(δ)), bits) | CITED |
 | Theorem 3: R₄ ≤ 0.309011 | `theorem3 : MRRW1Bound4 → fourHashRate ≤ 309011/1000000` | MATCH (modulo CITED hypothesis) |
@@ -103,7 +106,16 @@ Cited hypotheses (stated in the docstrings exactly as the published theorems):
 ### main.tex changes in this campaign
 - Lemmas 1–4 and Theorem 1 are stated for b = 4 (proofs kept for general b); the general-b closed form
   is Remark `rem:general_b`, labelled not formally verified; Table II caption says which entries are proved.
-- Former Theorem 2 (tensorization) is now Remark `thm:tensorization`, labelled not formally verified.
+- Former Theorem 2 (tensorization) was temporarily Remark `thm:tensorization`; **restored as Theorem 2**
+  (Lean round 2, 2026-12-02) with its original content. Changes forced by Lean: the output alphabet
+  in (channel_opt) is stated as finite; the equality case states I(X;U) = k((b−2)/b)log₂(b−1). The proof
+  now follows the Lean route: entropy subadditivity via Gibbs, the log bounds (log_bounds) from the
+  series of ln u, a constructive smoothing argument (merge coordinates above t₀ by convexity, average the
+  rest by Jensen) replacing the compactness/maximizer argument, and a four-region analysis of h_b
+  (roots ξ₁, ξ₂ of x(1−x) = c_b) replacing the root-counting argument. The intro's unproved parenthetical
+  "uniquely, up to output relabeling and erasure mixing" was removed (it was never proved, in the paper
+  or in Lean). Abstract, intro, organization paragraph, figure caption, Remark `rem:formal` and the
+  conclusion now cite Theorem 2.
 - Lemma 2 is stated for the prefix S = {1, …, m}.
 - Eq. (mrrw1) restated in the published α₄(δ) form (ε–N); the unused monotonicity claim was removed.
 - Theorem 3's proof rewritten to match Lean: rational w, cyclic-shift averaging, tangent-line Lagrangian,
@@ -127,9 +139,8 @@ check it before submission. (The b ≥ 5 bound is in any case only a remark labe
    terms, and the simplex certificates as polynomial identities in `(b, x)` with `t = b − 4 ≥ 0`
    (`P₀(4+t)`, `P₁(4+t)` positive coefficients; Case 2 split b = 4 / b ≥ 5); then the limit argument
    as in `Thm1B4.lean` with `w*_b`. Table II then becomes MATCH via rational log bounds.
-2. Tensorization remark (est. 0.8–1.5k lines): subadditivity of entropy (Bridge has chain rules),
-   and the single-letter `F_b ≤ 0` on Δ_b (compactness maximizer, two-regime convexity of ψ_b,
-   1-D analysis of h_b with h_b'' sign pattern); restore as a theorem afterwards.
+2. ~~Tensorization~~ — **done** (`PerfectHashingFourCapacitySupport/Tensorization.lean`, ~1.1k lines;
+   restored as Theorem 2).
 3. Optionally formalize the Table III rows A₈,₃₂, A₁₀,₃₂, A₁₁,₆₄ by parametrizing `InnerCode.lean`.
 
 Policy update (2026-12-02): human sign-off is no longer part of the process (AI (Agentic) Transactions on Information Theory).

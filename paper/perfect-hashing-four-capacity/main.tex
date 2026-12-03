@@ -42,7 +42,7 @@ numerical computation and cross-checked by independent agents.}}
 \maketitle
 
 \begin{abstract}
-Determining the largest asymptotic rate $R_4$ of a perfect $4$-hash code---equivalently, the zero-error list-of-$3$ capacity of Elias's $4/3$ channel---is a long-standing open problem in zero-error information theory and combinatorics. Previously, the best known bounds were $0.049586 < R_4 \le 6/19 \approx 0.315789$. We tighten both bounds. On the converse side, we replace noiseless prefix revelation by a posterior-resampling coupling $X \to U \to Y$ through the memoryless $4$-ary symmetric channel at noise level $1/4$; combined with Hansel's covering lemma, conditional Cauchy--Schwarz, and exact rational tangent certificates on the probability simplex, this yields the elementary bound $R_4 \le \frac{9\log_2 3}{8(3\log_2 3 + 1)} < 0.309838 < 6/19$. Combining the coupling with Aaltonen's $4$-ary first linear programming bound via a non-uniformity excess trade-off sharpens this to $R_4 \le 0.309011$. On the achievability side, replacing the $[5, 2]_4$ Reed--Solomon inner code of Xing and Yuan with a $32$-word, length-$9$ $\mathbb{F}_2$-additive code arising from a maximal partial line spread of $\mathrm{PG}(4, 2)$ improves the lower bound to $R_4 \ge \frac{1}{27}\log_2\frac{16384}{6319} > 0.0509081$, and a permanent argument shows that length-$2$ inner distributions with uniform marginals cannot beat single-letter random coding. We also discuss the extension of the coupling bound to $(b, 4)$-hashing for $b \ge 5$ and a multi-letter tensorization argument for the optimality of the noise level $1/b$.
+Determining the largest asymptotic rate $R_4$ of a perfect $4$-hash code---equivalently, the zero-error list-of-$3$ capacity of Elias's $4/3$ channel---is a long-standing open problem in zero-error information theory and combinatorics. Previously, the best known bounds were $0.049586 < R_4 \le 6/19 \approx 0.315789$. We tighten both bounds. On the converse side, we replace noiseless prefix revelation by a posterior-resampling coupling $X \to U \to Y$ through the memoryless $4$-ary symmetric channel at noise level $1/4$; combined with Hansel's covering lemma, conditional Cauchy--Schwarz, and exact rational tangent certificates on the probability simplex, this yields the elementary bound $R_4 \le \frac{9\log_2 3}{8(3\log_2 3 + 1)} < 0.309838 < 6/19$. Combining the coupling with Aaltonen's $4$-ary first linear programming bound via a non-uniformity excess trade-off sharpens this to $R_4 \le 0.309011$. On the achievability side, replacing the $[5, 2]_4$ Reed--Solomon inner code of Xing and Yuan with a $32$-word, length-$9$ $\mathbb{F}_2$-additive code arising from a maximal partial line spread of $\mathrm{PG}(4, 2)$ improves the lower bound to $R_4 \ge \frac{1}{27}\log_2\frac{16384}{6319} > 0.0509081$, and a permanent argument shows that length-$2$ inner distributions with uniform marginals cannot beat single-letter random coding. We also prove a multi-letter tensorization theorem: for every $b \ge 4$, the memoryless $b$-ary symmetric channel at noise level $1/b$ maximizes the collision gain per bit of mutual information over all block channels with uniform input, and we discuss the extension of the coupling bound to $(b, 4)$-hashing for $b \ge 5$.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -96,7 +96,7 @@ Lower & \textbf{0.0509081} & $\dfrac{1}{27}\log_2\dfrac{16384}{6319}$ & \textbf{
   \end{equation}
   improving $6/19$ by $0.005951$ bits per coordinate without invoking any external coding-theory bounds. The same argument, written for general $b$, gives the closed form $R_{(b,4)} \le R^{\mathrm{cc}}_{(b,4)}$ of~\eqref{eq:rcc_def} for every $b \ge 4$, which strictly improves the prefix-revelation bound of~\cite{DellaFioreCostaDalai2022}; this extension is recorded in Remark~\ref{rem:general_b} and is not formally verified.
 
-  \item \emph{Multi-letter tensorization and optimality of $W_{1/b}$ (Remark~\ref{thm:tensorization}, not formally verified):} We give an analytic argument that for every $b \ge 4$, every block length $k \ge 1$, and every channel $W : [b]^k \to \mathcal{U}$, the collision-gain-per-bit efficiency $\sum_{i=1}^k (\|q_{u,i}\|_2^2 - 1/b) / (k\log_2 b - H(q_u))$ is bounded above by $\frac{b-2}{(b-1)\log_2(b-1)}$, with equality attained by $W_{1/b}^{\otimes k}$ (and, up to output relabeling and erasure mixing, uniquely by channels whose non-uniform posteriors are products of $W_{1/b}$ posteriors). Thus Theorem~\ref{thm:b4_closed_form} represents the limit of channel-coupling plus Hansel bounds at uniform marginals.
+  \item \emph{Multi-letter tensorization and optimality of $W_{1/b}$ (Theorem~\ref{thm:tensorization}):} We prove that for every $b \ge 4$, every block length $k \ge 1$, and every channel $W : [b]^k \to \mathcal{U}$ with finite output alphabet, the collision-gain-per-bit efficiency $\sum_{i=1}^k (\|q_{u,i}\|_2^2 - 1/b) / (k\log_2 b - H(q_u))$ of each posterior $q_u$ is bounded above by $\frac{b-2}{(b-1)\log_2(b-1)}$, and so is the averaged efficiency of the channel, with equality attained by $W_{1/b}^{\otimes k}$. Thus Theorem~\ref{thm:b4_closed_form} represents the limit of channel-coupling plus Hansel bounds at uniform marginals.
 
   \item \emph{Sharpened upper bound via Aaltonen's linear programming bound (Theorem~\ref{thm:mrrw1}):} Introducing the average coordinate non-uniformity excess $\Delta = \frac{1}{n}\sum_{i=1}^n (p_{i,(1)} + p_{i,(2)} - \frac{1}{2})$ bridges Hansel's lemma to a relative minimum distance lower bound $\delta(C) \ge 2(R - \Delta) - o(1)$. Combining Aaltonen's $4$-ary first linear programming bound~\cite{Aaltonen1990} with a shift-averaged posterior-resampling coupling and a Lagrangian relaxation certified in exact rational arithmetic yields $R_4 \le 0.309011$.
 
@@ -109,7 +109,7 @@ Lower & \textbf{0.0509081} & $\dfrac{1}{27}\log_2\dfrac{16384}{6319}$ & \textbf{
 
 \subsection{Organization}
 
-Section~\ref{sec:prelim} establishes notation, channel definitions, and Hansel's covering lemma. Section~\ref{sec:coupling} develops the posterior-resampling coupling, proves Theorem~\ref{thm:b4_closed_form}, and discusses extensions. Section~\ref{sec:mrrw1} combines the coupling with Aaltonen's $q = 4$ linear programming bound to prove Theorem~\ref{thm:mrrw1}. Section~\ref{sec:lower} presents the projective-spread construction and proves Proposition~\ref{prop:len2_barrier} and Theorem~\ref{thm:lower_bound}. Section~\ref{sec:conclusion} concludes with open problems.
+Section~\ref{sec:prelim} establishes notation, channel definitions, and Hansel's covering lemma. Section~\ref{sec:coupling} develops the posterior-resampling coupling and proves Theorems~\ref{thm:b4_closed_form} and~\ref{thm:tensorization}. Section~\ref{sec:mrrw1} combines the coupling with Aaltonen's $q = 4$ linear programming bound to prove Theorem~\ref{thm:mrrw1}. Section~\ref{sec:lower} presents the projective-spread construction and proves Proposition~\ref{prop:len2_barrier} and Theorem~\ref{thm:lower_bound}. Section~\ref{sec:conclusion} concludes with open problems.
 
 \section{Preliminaries and Notation}\label{sec:prelim}
 
@@ -244,7 +244,7 @@ Fig.~\ref{fig:efficiency} illustrates $\eta_4(\rho)$ on $[0, 3/4)$. Crucially, p
   \fill[black!70] (9.000, 0.329) circle (2.0pt);
   \node[black!75, anchor=south east, font=\small] at (8.95, 0.42) {$\frac{\ln 2}{2} \approx 0.3466$};
 \end{tikzpicture}
-\caption{Collision-gain-per-bit efficiency $\eta_4(\rho) = (\|q_\rho\|_2^2 - \frac{1}{4})/(2 - H_4(\rho))$ for the $4$-ary symmetric channel $W_\rho$ at uniform input. Replacing noiseless coordinate revelation ($\rho = 0$, efficiency $3/8 = 0.375$) by $W_{1/4}$ boosts efficiency to $\frac{2}{3\log_2 3} \approx 0.420620$, which Remark~\ref{thm:tensorization} argues is the global optimum over all $k$-letter channels.}
+\caption{Collision-gain-per-bit efficiency $\eta_4(\rho) = (\|q_\rho\|_2^2 - \frac{1}{4})/(2 - H_4(\rho))$ for the $4$-ary symmetric channel $W_\rho$ at uniform input. Replacing noiseless coordinate revelation ($\rho = 0$, efficiency $3/8 = 0.375$) by $W_{1/4}$ boosts efficiency to $\frac{2}{3\log_2 3} \approx 0.420620$, which Theorem~\ref{thm:tensorization} proves is the global optimum over all $k$-letter channels.}
 \label{fig:efficiency}
 \end{figure}
 
@@ -539,67 +539,68 @@ $8$ & $1.696382$ & $1.083632$ & $\mathbf{1.065613}$ & $0.018018$ \\
 
 \subsection{Multi-Letter Tensorization and Exact Optimality of \texorpdfstring{$W_{1/b}$}{W\_\{1/b\}}}
 
-One naturally asks whether replacing the memoryless symmetric channel $W_{1/b}$ with an asymmetric channel or a correlated $k$-letter block channel $W : [b]^k \to \mathcal{U}$ could achieve a higher collision-gain-per-bit efficiency and thereby improve Theorem~\ref{thm:b4_closed_form} at uniform frequencies. The next remark records an analytic argument that it cannot; unlike the other results of this paper, it has not been formally verified.
+One naturally asks whether replacing the memoryless symmetric channel $W_{1/b}$ with an asymmetric channel or a correlated $k$-letter block channel $W : [b]^k \to \mathcal{U}$ could achieve a higher collision-gain-per-bit efficiency and thereby improve Theorem~\ref{thm:b4_closed_form} at uniform frequencies. The next theorem proves that it cannot.
 
-\begin{remark}[Multi-Letter Tensorization and Optimality of $W_{1/b}$; Not Formally Verified]\label{thm:tensorization}
+\begin{theorem}[Multi-Letter Tensorization and Global Optimality of $W_{1/b}$]\label{thm:tensorization}
 Let $b \ge 4$ and set $\mu_b^* \triangleq \frac{b-2}{(b-1)\log_2(b-1)}$. For every block length $k \ge 1$ and every probability distribution $q \in \Delta_{b^k}$ on $[b]^k$ with single-coordinate marginals $q_1, \dots, q_k \in \Delta_b$,
 \begin{equation}\label{eq:tensor_ineq}
   \sum_{i=1}^k \left(\|q_i\|_2^2 - \frac{1}{b}\right) \;\le\; \mu_b^*\,\bigl(k\log_2 b - H(q)\bigr).
 \end{equation}
-In particular, for uniform input $X \sim \Unif([b]^k)$ and any channel $W : [b]^k \to \mathcal{U}$ with $I(X; U) > 0$,
+In particular, for uniform input $X \sim \Unif([b]^k)$ and any channel $W : [b]^k \to \mathcal{U}$ with finite output alphabet $\mathcal{U}$ and $I(X; U) > 0$,
 \begin{equation}\label{eq:channel_opt}
   \frac{\sum_{i=1}^k \left(\E_U\bigl[\|P_{X_i \mid U}(\cdot \mid U)\|_2^2\bigr] - \frac{1}{b}\right)}{I(X; U)} \;\le\; \mu_b^*,
 \end{equation}
-with equality achieved by the memoryless symmetric channel $W_{1/b}^{\otimes k}$.
-\end{remark}
+with equality achieved by the memoryless symmetric channel $W_{1/b}^{\otimes k}$, for which $I(X; U) = k\,\frac{b-2}{b}\log_2(b-1)$.
+\end{theorem}
 
 \begin{IEEEproof}
-By subadditivity of Shannon entropy, $H(q) \le \sum_{i=1}^k H(q_i)$, whence $k\log_2 b - H(q) \ge \sum_{i=1}^k (\log_2 b - H(q_i))$. Thus~\eqref{eq:tensor_ineq} follows immediately from the single-letter inequality $F_b(r) \le 0$ for all $r \in \Delta_b$, where
+By Gibbs' inequality $D(q \,\|\, q_1 \otimes \dots \otimes q_k) \ge 0$, Shannon entropy is subadditive, $H(q) \le \sum_{i=1}^k H(q_i)$, whence $k\log_2 b - H(q) \ge \sum_{i=1}^k (\log_2 b - H(q_i))$. Thus~\eqref{eq:tensor_ineq} follows from the single-letter inequality $F_b(r) \le 0$ for all $r \in \Delta_b$, where
 \begin{equation}
   F_b(r) \;\triangleq\; \|r\|_2^2 - \frac{1}{b} - \mu_b^*\,\bigl(\log_2 b - H(r)\bigr)
   \;=\; \sum_{a=0}^{b-1} \psi_b(r_a) - \frac{1}{b} - \mu_b^*\log_2 b,
 \end{equation}
-with $\psi_b(t) \triangleq t^2 - \mu_b^* t\log_2 t$ on $[0, 1]$. Taking expectation of~\eqref{eq:tensor_ineq} with $q = P_{X \mid U}(\cdot \mid U)$ and using $\E_U[k\log_2 b - H(X \mid U)] = I(X; U)$ then yields~\eqref{eq:channel_opt}.
+with $\psi_b(t) \triangleq t^2 - \mu_b^* t\log_2 t = t^2 - \kappa_b\, t\ln t$ on $[0, 1]$ and $\kappa_b \triangleq \mu_b^*\ln 2 = \frac{b-2}{(b-1)\ln(b-1)}$. For~\eqref{eq:channel_opt}, apply~\eqref{eq:tensor_ineq} to the posterior $q = P_{X \mid U}(\cdot \mid u)$ of each output $u$ with $P_U(u) > 0$; multiplying by $P_U(u)$ and summing over $u$ (outputs with $P_U(u) = 0$ contribute nothing), the left-hand sides add up to the numerator of~\eqref{eq:channel_opt}, while, since $H(X) = k\log_2 b$, the right-hand sides add up to $\mu_b^*\bigl(k\log_2 b - H(X \mid U)\bigr) = \mu_b^* I(X; U)$.
 
-It remains to prove $F_b(r) \le 0$ on the compact simplex $\Delta_b$. Let $r^* \in \Delta_b$ be any global maximizer of $F_b$. Since $\psi_b'(t) = 2t - \mu_b^*\log_2 t - \mu_b^*/\ln 2 \to +\infty$ as $t \to 0^+$, no coordinate of $r^*$ can vanish (otherwise shifting a small mass $\epsilon > 0$ from a positive entry into a zero entry strictly increases $F_b$ by $-\mu_b^* \epsilon\log_2\epsilon + O(\epsilon) > 0$). Thus $r^* \in (0, 1)^b$.
-
-Differentiating twice gives
-\begin{equation}
-  \psi_b''(t) \;=\; 2 - \frac{\mu_b^*}{t \ln 2} \;=\; 2 - \frac{b - 2}{t(b - 1)\ln(b - 1)},
+It remains to prove $F_b \le 0$ on $\Delta_b$. Comparing the series $\ln u = 2\sum_{j \ge 0} \frac{1}{2j+1}\bigl(\frac{u-1}{u+1}\bigr)^{2j+1}$ termwise with its first term and with the geometric series $2\sum_{j \ge 0} \bigl(\frac{u-1}{u+1}\bigr)^{2j+1}$ gives, for every real $u > 1$,
+\begin{equation}\label{eq:log_bounds}
+  \frac{2(u - 1)}{u + 1} \;\le\; \ln u \;\le\; \frac{u^2 - 1}{2u}.
 \end{equation}
-which has a single sign change on $(0, 1]$, from strictly negative on $(0, t_0)$ to strictly positive on $(t_0, 1]$, at $t_0 \triangleq \frac{b-2}{2(b-1)\ln(b-1)} \in (0, 1/2)$. Consequently:
-\begin{itemize}
-  \item At most one coordinate of $r^*$ lies in $(t_0, 1)$: if two coordinates satisfied $t_0 < x \le y$, then $x + y < 1$, so $t_0 < x \le y < x + y - t_0 < 1$, and strict convexity of $\psi_b$ on $[t_0, 1]$ would give $\psi_b(x) + \psi_b(y) < \psi_b(t_0) + \psi_b(x + y - t_0)$, contradicting maximality of $r^*$.
-  \item All coordinates of $r^*$ in $(0, t_0]$ must be equal: otherwise replacing any two distinct entries in $(0, t_0]$ by their average would strictly increase $F_b$ by strict concavity of $\psi_b$ on $(0, t_0]$.
-\end{itemize}
-Therefore, up to coordinate permutation, $r^*$ has the symmetric form $q(x) = \bigl(x, \frac{1-x}{b-1}, \dots, \frac{1-x}{b-1}\bigr)$ for some $x \in [1/b, 1)$ (if no coordinate exceeds $t_0$ then all $b$ coordinates equal $1/b$, while if one coordinate satisfies $x > t_0$ then $x > \frac{1-x}{b-1}$, so $x > 1/b$).
+Since $\psi_b''(t) = 2 - \kappa_b/t$, the function $\psi_b$ is concave on $[0, t_0]$ and convex on $[t_0, 1]$, where $t_0 \triangleq \kappa_b/2 = \frac{b-2}{2(b-1)\ln(b-1)}$. The right inequality in~\eqref{eq:log_bounds} with $u = b - 1$ gives $t_0 \ge 1/b$, and the left one gives $t_0 \le \frac{b}{4(b-1)} < 1$.
 
-Define $h_b(x) \triangleq F_b(q(x))$ on $[1/b, 1]$. Direct evaluation using~\eqref{eq:log_deriv_match} shows
+\emph{Reduction to one variable.} Let $r \in \Delta_b$ and $G \triangleq \{a : r_a > t_0\}$. If $G = \emptyset$, all coordinates lie in $[0, t_0]$ and Jensen's inequality for the concave $\psi_b$ gives $\sum_a \psi_b(r_a) \le b\,\psi_b(1/b) = \frac{1}{b} + \mu_b^*\log_2 b$, i.e., $F_b(r) \le 0$. Otherwise let $g \triangleq |G| \ge 1$, $s \triangleq \sum_{a \in G} r_a$, and $M \triangleq s - (g - 1)t_0$. Then $t_0 < M \le s \le 1$, and every $r_a$ with $a \in G$ lies in $[t_0, M]$. Writing $r_a = \frac{M - r_a}{M - t_0}\,t_0 + \frac{r_a - t_0}{M - t_0}\,M$ and summing the convexity inequalities over $a \in G$ gives
+\begin{equation}
+  \sum_{a \in G} \psi_b(r_a) \;\le\; \psi_b(M) + (g - 1)\,\psi_b(t_0).
+\end{equation}
+The $b - 1$ numbers formed by $r_a$ ($a \notin G$) and $g - 1$ copies of $t_0$ lie in $[0, t_0]$ and sum to $1 - M$, so Jensen's inequality gives $\sum_{a \notin G} \psi_b(r_a) + (g-1)\psi_b(t_0) \le (b-1)\,\psi_b\bigl(\frac{1-M}{b-1}\bigr)$. Hence $F_b(r) \le h_b(M)$ with $M \in [t_0, 1] \subseteq [1/b, 1]$, where $h_b(x) \triangleq F_b(q(x))$ and $q(x) \triangleq \bigl(x, \frac{1-x}{b-1}, \dots, \frac{1-x}{b-1}\bigr)$. It therefore suffices to show $h_b \le 0$ on $[1/b, 1]$.
+
+\emph{One-variable analysis.} Direct evaluation using~\eqref{eq:log_deriv_match} shows
 \begin{equation}
   h_b\!\left(\frac{1}{b}\right) = h_b\!\left(1 - \frac{1}{b}\right) = 0,
   \qquad
-  h_b'(x) = \frac{2(b x - 1)}{b - 1} - \mu_b^*\log_2\frac{(b - 1)x}{1 - x},
+  h_b'(x) = \frac{2(b x - 1)}{b - 1} - \mu_b^*\log_2\frac{(b - 1)x}{1 - x} \quad (0 < x < 1),
 \end{equation}
 so $h_b'(1/b) = 0$ and $h_b'(1 - 1/b) = \frac{2(b-2)}{b-1} - \mu_b^* \cdot 2\log_2(b-1) = 0$. Differentiating again yields
 \begin{equation}
   h_b''(x) \;=\; \frac{2b}{b - 1}\left(1 - \frac{c_b}{x(1 - x)}\right),
   \qquad
-  c_b \;\triangleq\; \frac{b - 2}{2b\ln(b - 1)}.
+  c_b \;\triangleq\; \frac{b - 2}{2b\ln(b - 1)} = \frac{(b-1)\kappa_b}{2b}.
 \end{equation}
-We verify that $\frac{b-1}{b^2} < c_b < \frac{1}{4}$ for every $b \ge 4$. Setting $u = b - 1 \ge 3$:
+By~\eqref{eq:log_bounds} with $u = b - 1$, we have $\frac{b-1}{b^2} \le c_b \le \frac{1}{4}$ (the left inequality is $\ln u \le \frac{u^2-1}{2u}$ and the right one is $\ln u \ge \frac{2(u-1)}{u+1}$). Hence the roots $\xi_{1,2} \triangleq \frac{1}{2}\bigl(1 \mp \sqrt{1 - 4c_b}\bigr)$ of $x(1-x) = c_b$ satisfy $\frac{1}{b} \le \xi_1 \le \frac{1}{2} \le \xi_2 = 1 - \xi_1 \le 1 - \frac{1}{b}$, and $h_b'' \le 0$ on $(0, \xi_1] \cup [\xi_2, 1)$, $h_b'' \ge 0$ on $[\xi_1, \xi_2]$. We conclude:
 \begin{enumerate}
-  \item $c_b < \frac{1}{4} \iff \ln u > \frac{2(u-1)}{u+1}$, which holds at $u = 3$ ($\ln 3 > 1$) and persists for all $u \ge 3$ since $\frac{d}{du}\bigl(\ln u - \frac{2(u-1)}{u+1}\bigr) = \frac{(u-1)^2}{u(u+1)^2} > 0$.
-  \item $\frac{b-1}{b^2} < c_b \iff \ln u < \frac{u^2 - 1}{2u}$, which holds at $u = 3$ ($\ln 3 < 4/3$, as $3^3 = 27 < 53 < e^4$) and persists for all $u \ge 3$ since $\frac{d}{du}\bigl(\frac{u^2-1}{2u} - \ln u\bigr) = \frac{(u-1)^2}{2u^2} > 0$.
+  \item On $[1/b, \xi_1]$, $h_b'$ is nonincreasing and vanishes at $1/b$, so $h_b' \le 0$ and $h_b(x) \le h_b(1/b) = 0$.
+  \item On $[\xi_2, 1 - 1/b]$, $h_b'$ is nonincreasing and vanishes at $1 - 1/b$, so $h_b' \ge 0$ and $h_b(x) \le h_b(1 - 1/b) = 0$.
+  \item On $[1 - 1/b, 1)$, $h_b' \le h_b'(1 - 1/b) = 0$; since $h_b$ is continuous on $[1 - 1/b, 1]$, it is nonincreasing there and $h_b(x) \le 0$.
+  \item On $[\xi_1, \xi_2]$, $h_b$ is convex, so $h_b(x) \le \max\{h_b(\xi_1), h_b(\xi_2)\} \le 0$ by items 1 and 2.
 \end{enumerate}
-Since $x(1 - x)$ is strictly concave and symmetric about $1/2$ with value $\frac{b-1}{b^2} < c_b$ at both $1/b$ and $1 - 1/b$ and value $\frac{1}{4} > c_b$ at $1/2$, the second derivative $h_b''(x)$ has exactly two roots $r_1 < r_2$ in $(1/b, 1 - 1/b)$, with $h_b'' < 0$ on $(0, r_1) \cup (r_2, 1)$ and $h_b'' > 0$ on $(r_1, r_2)$.
+Hence $h_b \le 0$ on $[1/b, 1]$, and $F_b(r) \le 0$ for all $r \in \Delta_b$.
 
-Tracking $h_b'$ on $[1/b, 1)$: since $h_b'(1/b) = 0$ and $h_b'' < 0$ on $[1/b, r_1)$, we have $h_b' < 0$ on $(1/b, r_1]$. Similarly, since $h_b'(1 - 1/b) = 0$ and $h_b'' < 0$ on $(r_2, 1)$, we have $h_b' > 0$ on $[r_2, 1 - 1/b)$ and $h_b' < 0$ on $(1 - 1/b, 1)$. Because $h_b'$ is strictly increasing on $[r_1, r_2]$, it has a unique zero $x_0 \in (r_1, r_2)$. Therefore, $h_b$ decreases strictly from $h_b(1/b) = 0$ to $h_b(x_0) < 0$, increases strictly to $h_b(1 - 1/b) = 0$, and decreases strictly on $(1 - 1/b, 1]$. Hence $h_b(x) \le 0$ on $[1/b, 1]$ with equality if and only if $x \in \{1/b, 1 - 1/b\}$. Thus $F_b(r) \le 0$ for all $r \in \Delta_b$, and $W_{1/b}^{\otimes k}$ achieves equality in~\eqref{eq:channel_opt}.
+Finally, for $W_{1/b}^{\otimes k}$ with uniform input, $U$ is uniform on $[b]^k$ and $P_{X_i \mid U}(a \mid u) = W_{1/b}(u_i \mid a)$, so by~\eqref{eq:W_1b_values} each term of the numerator of~\eqref{eq:channel_opt} equals $f_b(1/b) = \frac{(b-2)^2}{b(b-1)}$, while $I(X; U) = k\,C(W_{1/b}) = k\,\frac{b-2}{b}\log_2(b-1)$. The ratio is $\frac{b-2}{(b-1)\log_2(b-1)} = \mu_b^*$, so equality holds in~\eqref{eq:channel_opt}.
 \end{IEEEproof}
 
 \begin{remark}[Scope of Channel Couplings and Formal Verification]\label{rem:formal}
-Remark~\ref{thm:tensorization} indicates that at uniform coordinate marginals, no choice of coupling channel $W : [b]^k \to \mathcal{U}$ can improve upon the bound of Theorem~\ref{thm:b4_closed_form} within the Hansel framework; moreover, introducing a degraded channel $X \to U \to V$ to draw $Z \sim P_{X \mid V}$ subtracts $I(X; V)$ from the conditional entropy $H(Z \mid V)$ and empirically offers no improvement over $V = \perp$. To move past $0.309838$ at $b = 4$, one must invoke an additional global distance constraint, which we carry out in Section~\ref{sec:mrrw1}.
+Theorem~\ref{thm:tensorization} implies that at uniform coordinate marginals, no choice of coupling channel $W : [b]^k \to \mathcal{U}$ can improve upon the bound of Theorem~\ref{thm:b4_closed_form} within the Hansel framework; moreover, introducing a degraded channel $X \to U \to V$ to draw $Z \sim P_{X \mid V}$ subtracts $I(X; V)$ from the conditional entropy $H(Z \mid V)$ and empirically offers no improvement over $V = \perp$. To move past $0.309838$ at $b = 4$, one must invoke an additional global distance constraint, which we carry out in Section~\ref{sec:mrrw1}.
 
-Supplementary material accompanying this manuscript contains a Lean~4 formalization~\cite{deMouraUllrich2021}, checked by the Lean kernel using only the standard axioms, of the following results exactly as stated here: Lemmas~\ref{lem:hansel}--\ref{lem:simplex} and Theorem~\ref{thm:b4_closed_form} for $b = 4$ (with $S$ a prefix in Lemma~\ref{lem:collision}); Lemma~\ref{lem:distance_excess}; Theorem~\ref{thm:mrrw1}, with Aaltonen's bound~\eqref{eq:mrrw1} entering as an explicit hypothesis; Lemma~\ref{lem:xy_concat}; Proposition~\ref{prop:len2_barrier}, with the Egorychev--Falikman theorem entering as an explicit hypothesis; and Theorem~\ref{thm:lower_bound}, whose finite enumerations are carried out by the kernel. All numerical constants in these statements are proved in exact rational arithmetic. Not formally verified are Remark~\ref{rem:general_b} (the extension to $b \ge 5$), Remark~\ref{thm:tensorization}, and the entries of Tables~\ref{tab:b4_bounds} and~\ref{tab:additive_codes} other than those for $b = 4$ and for $A_{9,32}$; these table entries are numerically proved by exact integer and rational interval arithmetic in a supplementary script.
+Supplementary material accompanying this manuscript contains a Lean~4 formalization~\cite{deMouraUllrich2021}, checked by the Lean kernel using only the standard axioms, of the following results exactly as stated here: Lemmas~\ref{lem:hansel}--\ref{lem:simplex} and Theorem~\ref{thm:b4_closed_form} for $b = 4$ (with $S$ a prefix in Lemma~\ref{lem:collision}); Theorem~\ref{thm:tensorization}, with the inequality $h_b \le 0$, the logarithm bounds~\eqref{eq:log_bounds}, and the equality case for $W_{1/b}^{\otimes k}$; Lemma~\ref{lem:distance_excess}; Theorem~\ref{thm:mrrw1}, with Aaltonen's bound~\eqref{eq:mrrw1} entering as an explicit hypothesis; Lemma~\ref{lem:xy_concat}; Proposition~\ref{prop:len2_barrier}, with the Egorychev--Falikman theorem entering as an explicit hypothesis; and Theorem~\ref{thm:lower_bound}, whose finite enumerations are carried out by the kernel. All numerical constants in these statements are proved in exact rational arithmetic. Not formally verified are Remark~\ref{rem:general_b} (the extension to $b \ge 5$) and the entries of Tables~\ref{tab:b4_bounds} and~\ref{tab:additive_codes} other than those for $b = 4$ and for $A_{9,32}$; these table entries are numerically proved by exact integer and rational interval arithmetic in a supplementary script.
 \end{remark}
 
 \section{Sharpened Upper Bound via Aaltonen's \texorpdfstring{$q = 4$}{q = 4} Linear Programming Bound}\label{sec:mrrw1}
@@ -838,7 +839,7 @@ We have tightened the asymptotic bounds on the zero-error list-of-$3$ capacity o
 \begin{equation}
   0.0509081 \;<\; R_4 \;\le\; 0.309011,
 \end{equation}
-via a noisy-channel posterior-resampling coupling at $\rho^* = 1/4$ (whose extension to $R_{(b, 4)} \le R_{(b, 4)}^{\mathrm{cc}}$ for $b \ge 5$, Remark~\ref{rem:general_b}, and multi-letter optimality, Remark~\ref{thm:tensorization}, await formal verification), and by $\F_2$-additive partial-spread inner codes on the achievability side.
+via a noisy-channel posterior-resampling coupling at $\rho^* = 1/4$, whose noise level is optimal among all block channels at uniform marginals (Theorem~\ref{thm:tensorization}) and whose extension to $R_{(b, 4)} \le R_{(b, 4)}^{\mathrm{cc}}$ for $b \ge 5$ (Remark~\ref{rem:general_b}) awaits formal verification, and by $\F_2$-additive partial-spread inner codes on the achievability side.
 
 Three natural open problems emerge directly from this work:
 \begin{enumerate}

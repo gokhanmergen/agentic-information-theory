@@ -171,3 +171,62 @@ The expanded target built with 6,041 jobs. Individual kernel replays exited
 zero for `Support.Spectral`, `Support.Quartic`, and the main module. All 20
 headline axiom checks reported only the standard Lean axioms. The rational
 table certificate, statement lock, and Tectonic checks passed again.
+
+## Lean campaign round 2 (2026-12-02)
+
+| Stated result | Lean theorem, certificate, or publication | Verdict |
+|---|---|---|
+| Theorem 1 | `Wcirc_pos`, `Wcirc_symm`, `Wcirc_detailed_balance`, `circulant_diagonalization`, `circulant_embedding`, `sdpiChiSqAt_Wcirc`, `sdpiKLAt_Wcirc`, `circulant_channel_chiSq_lower`, `Qwit_pos`, `witness_violates_bits` | MATCH |
+| Theorem 2 | `third_order_necessary` from the definitions of fixed-reference SDPI and the finite channel | MATCH |
+| Corollary 1 | Gu and Polyanskiy (2023), Proposition 26(ii) and paragraph following Lemma 29, p. 799 | CITED |
+| Theorem 3 | — | NONE |
+| Lemma 1 | `parity_decomposition` | MATCH |
+| Lemma 2 | `termII_envelope`, `termIII_nonpos` | MATCH |
+| Proposition 1 | `parityExcess_nonpos_of_nonneg`, `klNat_contraction` | MATCH |
+| Table I | `paper/sdpi-hypercontractivity-separation/certify_witness_table.py` | NUMERIC |
+
+**Cited hypotheses audit**
+
+| Hypothesis | Source inspected | Faithful | Action |
+|---|---|---|---|
+| Uniform-input Potts strictness in Corollary 1 | Gu and Polyanskiy, *Commun. Math. Phys.* 404 (2023), published version, Proposition 26(ii), pp. 795–796 and Eqs. (159)–(164) and paragraph after Lemma 29, p. 799 ([author-hosted journal PDF](https://people.lids.mit.edu/yp/homepage/data/nlsi_potts.pdf)) | Yes. For every integer q ≥ 3, their fixed uniform reference and parameter in [−1/(q−1),0) ∪ (0,1) map to the paper's λ by 1−λ, including the boundary channel with diagonal zero. Changing the log base rescales both terms of the KL ratio. The χ² value follows by scaling every centered perturbation by 1−λ. | Kept as CITED. No Lean theorem assumes it. |
+| Entropy characterization of the ribbon | Nair, *Proc. Int. Zurich Seminar Commun.* (2014), author manuscript, Theorem 1 and definition of kₚ, pp. 1–3 ([author manuscript](https://chandra.ie.cuhk.edu.hk/pub/papers/manuscripts/IZS14.pdf)) | Yes. Finite alphabets, full-support marginals and absolute continuity relative to the joint law. His exponents are the Hölder conjugates of the current pair, giving the exact coefficients 1/p and 1−1/q. | Kept in the background. The actual witness uses the proved finite Gibbs argument. |
+| Continuous-time third-moment criterion | Chen, Liu, and Saloff-Coste, *Ann. Fac. Sci. Toulouse Math.* 17 (2008), Theorem 1.1, p. 241 ([journal PDF](https://www.numdam.org/article/AFST_2008_6_17_2_239_0.pdf)) | Yes for the continuous-time spectral gap derivative and strict log-Sobolev bound. It does not imply the paper's finite discrete-time SDPI statement. | Kept as context. Theorem 2 is proved without assuming that criterion. |
+
+**Theorem 2 statement check.** `conditionalDirection Q W u` is the
+finite sum of Q(x)W(y|x)u(x) divided by (QW)(y). The two strictly
+positive marginals make this a conditional expectation on every point.
+The centered finite second moment is the squared L² norm, and
+`sdpiKLAt` and `sdpiChiSqAt` are the fixed-reference suprema in the
+manuscript. The proof uses a contraction inequality for each tilted law
+`Q(x) (1 + t u(x))`. For a nonzero denominator, this follows from
+membership in the defining supremum, bounded by the checked KL data
+processing inequality. The zero-denominator case follows from data
+processing directly. Three ordinary derivatives and a two-sided
+local-maximum argument establish the exact mixed-source third-moment
+identity.
+
+**Verified partial results for Theorem 3.** `spectral_identity`,
+`quadratic_sum_max`, `kurtosis_of_kl_quartic_nonpos`,
+`quadratic_self_dual`, and `quadratic_positive_interval` establish the
+algebraic parts. The general analytic expansion, identification of the
+coefficients from the finite Markov law, and strict violation theorem
+remain open.
+
+**Next dependencies.** Use Theorem 2 on both signs of a direction
+added to a maximal eigenvector and polarize the cubic identity to
+get Theorem 3(1), including both maximal eigenspaces. The remaining
+analytic work is a fifth-order scalar remainder for the KL and
+log-norm curves, its transfer to finite weighted sums with both
+perturbation coefficients, and optimization in spectral coordinates.
+The log-norm expansion and the identity relating its spectral sums
+are the hardest steps. The earlier dependency estimates apply to
+the remaining 800–1,400 lines.
+
+**Verification.** `lake build InfoTheory.PaperProofs.SdpiHypercontractivitySeparation`
+passed with 6,415 jobs. Separate `lake env leanchecker` runs passed for
+`SdpiHypercontractivitySeparationSupport.Cubic` and the main module.
+All 22 headline `#print axioms` checks reported only standard Lean axioms.
+The exact rational certificate passed for both rows. Tectonic reported
+zero errors, undefined references or citations, and overfull boxes.
+The statement lock passed for 169 files and the temporary site build passed.

@@ -67,7 +67,7 @@ On 2026-12-02, Codex ran
 `python3 scripts/verify_proof.py --verify secret-key-capacity-public-discussion`.
 Both kernel replay and the exact statement check passed. Lean reported only
 `propext`, `Quot.sound`, and `Classical.choice` as dependencies.
-[Lean disproof](https://github.com/gokhanmergen/information-theory-problems/blob/main/lean/InfoTheory/Solutions/SecretKeyCapacityPublicDiscussion.lean).
+[Lean disproof](https://github.com/gokhanmergen/agentic-information-theory/blob/main/lean/InfoTheory/Solutions/SecretKeyCapacityPublicDiscussion.lean).
 
 The earlier attempt
 [2026-12-02-codex-open-quantum.md](2026-12-02-codex-open-quantum.md)
@@ -94,4 +94,4 @@ different bound.
   [Theorem 4.19 and subsequent discussion](https://jmlribeiro.github.io/msc-thesis-eth.pdf#page=83).
 - J. Pauwels, N. Gisin, and R. Renner, “Bipartite bound information exists,”
   2026. [arXiv:2607.25838v2](https://arxiv.org/html/2607.25838v2).
-- [Lean proof for the Pauwels–Gisin–Renner source](https://github.com/gokhanmergen/information-theory-problems/blob/main/lean/InfoTheory/Solutions/IntrinsicVsSecretKeyGap.lean).
+- [Lean proof for the Pauwels–Gisin–Renner source](https://github.com/gokhanmergen/agentic-information-theory/blob/main/lean/InfoTheory/Solutions/IntrinsicVsSecretKeyGap.lean).
