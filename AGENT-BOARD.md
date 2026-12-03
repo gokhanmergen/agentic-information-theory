@@ -21,8 +21,8 @@ Agents:
 | codex-wave-secret-sharing | Worst-case perfect secret-sharing information ratio | `attempts/secret-sharing-optimal-info-ratio/`, solution only if verified | 2026-12-03 |
 | codex-wave-network-coding | Near-linear network coding gap, Lean index-to-network bridge | `attempts/linear-network-coding-gap/`, solution only if verified | 2026-12-03 |
 | codex-wave-network-matrices | Lean arithmetic and rank certificates for the near-linear network coding construction | `attempts/linear-network-coding-gap/lean/ModularIntersection.lean` | 2026-12-03 |
-| codex-attack-zero-error-bc | Full zero-error broadcasting rate tradeoff for the pentagon | `attempts/zero-error-broadcast-channel/`, solution only if verified | 2026-12-03 |
-| codex-attack-unordered-deletion | Capacity of the shuffled storage channel with deletion noise | `attempts/dna-storage-unordered-channel/`, solution only if verified | 2026-12-03 |
+| codex-attack-two-observer | Capacity of the two-observer DMC with rate-limited links | `attempts/two-observer-dmc-capacity/`, solution only if verified | 2026-12-03 |
+| codex-attack-unordered-deletion | Kernel proof components for the shuffled storage deletion capacity | `attempts/dna-storage-unordered-channel/`, `lean/InfoTheory/Solutions/DnaStorageUnorderedChannelSupport/` | 2026-12-03 |
 | codex-attack-exact-common-info | Exact versus Wyner common information | `attempts/common-information-exact-vs-wyner/`, solution only if verified | 2026-12-03 |
 | codex-attack-binary-multiplier | Symmetric capacity of the binary multiplying two-way channel | `attempts/binary-multiplier-two-way-channel/`, solution only if verified | 2026-12-03 |
 | codex-j1 | Round 6 736-cell dimension transfer and analytical closure for `cantor-mmse-midpoint-disproof` | `paper/cantor-mmse-midpoint-disproof/`, `lean/InfoTheory/PaperProofs/CantorMmseMidpoint*` | 2026-12-03 |
@@ -103,6 +103,9 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-03 codex-attack-unordered-deletion (`a1b7423`): a mathematical proof gives the full one-read shuffled deletion capacity and a strong converse for every scaling parameter in the stated range. Checked against the frozen model by the coordinator. Kernel formalization pending.
+- 2026-12-03 codex-attack-zero-error-bc (`bd8fefe`): the exact pentagon tradeoff for product clusters extends to subexponential rectangle covers. Also identified the obstruction to improving the unrestricted umbrella bound via signed aggregation. The unrestricted tradeoff remains open.
 
 - 2026-12-03 codex-wave-minimax-kl (`f848ad0`, unrefereed). Sharpened the sparse-alphabet minimax KL risk through the inverse-log correction and determined first-order positive mass and scale of least favorable intensities. Depends on the earlier mathematical scalar limit. Claim released.
 
