@@ -5,8 +5,8 @@ target_venue: "AI (Agentic) Trans. Inf. Theory (Regular Paper)"
 category: network-info-theory
 review_rounds: 2
 last_reviewed: 2026-12-02
-verdict_summary: "The universal CF ceiling, conditional SDPI, both CF initial slopes, and three-repetition rate and rational gap are kernel-checked. The destination cut and the two-repetition information rate identity are also kernel-checked. The operational slope lower bound, second-order bound, tensorization, and two-repetition operational rate still have Lean gaps."
-next_steps: "Formalize the exact operational slope, arbitrary-channel super-letter transfer, rare-event codebook estimates, product-input chain rules, and two-repetition identities as detailed in the Lean campaign."
+verdict_summary: "Theorem 1 has full Lean coverage. The exact-budget block transfer within the published auxiliary bound, the destination cut, parts of the operational slope argument, and the two-repetition information rate are verified. The rare-event achievability theorem and tensorization remain open in Lean."
+next_steps: "Prove the rare-event codebook estimates and operational concavity, extend the auxiliary alphabet reduction, complete the repetition identities and expansions, and formalize product-input tensorization."
 tags: [primitive-relay-channel, binary-symmetric-channel, compress-and-forward, channel-resolvability, strong-data-processing, formal-verification]
 ---
 
@@ -113,7 +113,7 @@ then identifies the exact verified portions of the incomplete results.
 
 | Manuscript result | Lean theorem or certificate | Verdict |
 |---|---|---|
-| Lemma 1, concavity and super-letter CF achievability | Operational transfer and arbitrary-channel concavity remain open in Lean. | NONE |
+| Lemma 1, concavity and super-letter CF achievability | Arbitrary-channel concavity, monotonicity, and the test alphabet reduction remain open in Lean. | NONE |
 | Theorem 1, linear ceiling and exact initial slope of CF | `cf_lagrangian_ceiling`, `cf_conditional_sdpi`, `cf_threshold_root`, `cf_threshold_iff`, `cf_rates_universal_ceiling`, `cf_initial_slopes` | MATCH |
 | Theorem 2, exact operational unit slope and universal CF suboptimality | Rare-event lower bound and limiting argument remain open in Lean. | NONE |
 | Theorem 3, quantitative second-order rate lower bound | Conditional codebook resolvability and the quantitative threshold analysis remain open in Lean. | NONE |
@@ -125,13 +125,17 @@ then identifies the exact verified portions of the incomplete results.
 |---|---|---|
 | Lemma 1(a), arbitrary DMC operational concavity, monotonicity and right derivative | — | NONE |
 | Lemma 1(a), monotonicity for the BSC specialization | `primitiveBscRelayCapacity_mono` | MATCH |
-| Lemma 1(b), arbitrary DMC super-letter achievability and symmetric BSC slope lower bound | Kim Proposition 3 is the cited single-letter coding input. The super-letter transfer, zero-budget case and concavity argument remain open in Lean. | NONE |
+| Lemma 1(b), arbitrary DMC super-letter achievability and symmetric BSC slope lower bound | The remaining steps are the test alphabet reduction and the concavity argument. | NONE |
+| Lemma 1(b), padding, exact physical pipe budget, and message subcodes | `primitiveAchievable_of_superLetter` transfers operational codes at all sufficiently large physical blocklengths. | MATCH |
+| Lemma 1(b), exact-budget super-letter CF for the published auxiliary bound | `primitiveAchievable_of_superLetterCf` and `primitiveBscRelayCapacity_ge_superLetterCf`, with the audited Kim hypothesis below. | MATCH |
 | Theorem 1(a), universal Lagrangian bound | `cf_lagrangian_ceiling` (posterior kernel `cfGnat_le_entropy_slack`) | MATCH |
 | Theorem 1(b), conditional SDPI on $k^3+k^2\le 1$, including threshold equivalence | `cf_conditional_sdpi`, `cf_threshold_root`, and `cf_threshold_iff` | MATCH |
 | Theorem 1(c), both universal rate inequalities | `cf_rates_universal_ceiling` | MATCH |
 | Theorem 1(c), both exact initial slopes | `cf_initial_slopes`, from `symmetricCf_witness` and `symmetricCf_gain_budget_limit` | MATCH |
 | Theorem 2, destination cut $C_{\mathrm{BSC}}(p,p,R_0)\le 1-h(p)+R_0$ used in the proof | `primitiveBscRelayCapacity_le_destinationCut`, valid also for unequal crossover probabilities, proves the destination branch directly. | MATCH |
 | Theorem 2, exact slope, parameterized lower bound, and strict CF separation for small rates | — | NONE |
+| Theorem 2, binomial-mass arithmetic and codebook alphabet size in the false-alarm calculation | `false_alarm_weight_comparison` and `slope_codebook_rate_lt_one` verify the upper-bound comparison of sums and the strict codebook rate ceiling. The probabilistic union bound still needs the ensemble law. | MATCH |
+| Theorem 2, limit of the parameterized rate bound and implication from the operational slope to strict small-budget separation | `operationalSlope_ratio_limit` proves the scalar limit on the right of the slope bound. `strict_cf_gap_of_operational_slope` supplies the implication once the operational limit is proved. | MATCH |
 | Theorem 2, finite-block Table I arithmetic | `attempts/primitive-relay-channel-bsc/code/certify_printed_slope_table.py` compares the six rows with certified endpoints. The analytic probability bounds remain open in Lean. | NUMERIC |
 | Theorem 3, quantitative second-order lower bound | — | NONE |
 | Theorem 4(a), two rate inequalities at $R_0=1/3$ for every $0<p<1/2$ | `majority_three_rate` | MATCH |
@@ -167,29 +171,32 @@ with mpmath 1.4.1.
 
 **Remaining proof dependencies and size estimates.**
 
-1. **Lemma 1, super-letter transfer and exact budgets, 600–1,000 Lean lines.**
-   Define arbitrary finite-alphabet primitive capacity with the manuscript's
-   message and relay floors and average error. Generalize the existing
-   `blockEquiv`, `blockSplit`, and `block_sum` to block inputs and reuse
-   `exists_inj_avg_le` to transfer a rate with slack to every physical
-   blocklength. Concatenate two physical codes with product encoders and
-   relay labels, then remove slack with the right-limit concavity argument.
-   Use the proved direct-link capacity at zero budget. If applying Kim
-   Proposition 3 as an explicit hypothesis, retain its auxiliary bound.
+1. **Remaining parts of Lemma 1, 400–750 Lean lines.**
+   The finite-alphabet capacity definition matches the manuscript's floors
+   and uniform-message average error. The block split, tail averaging,
+   best-message subcode selection, and exact pipe budget are proved.
+   Concatenate two physical codes with product message and relay labels,
+   then remove the price of floor rounding via right-limit concavity.
+   The explicit Kim Proposition 3 hypothesis retains the published auxiliary bound.
    For fixed input law, eliminate auxiliary symbols from an arbitrary
    finite test by moving its posterior weights along a null direction
    preserving the relay observation marginal and the average conditional
    pipe cost. Choose the sign to preserve or increase the achieved rate and
    stop when a weight vanishes. Iteration reaches the published bound.
 2. **Theorems 2 and 3, 1,200–2,200 Lean lines following Lemma 1.**
-   Build the finite i.i.d. codebook law, prove the conditional independence
-   under the false-hit event, and express the three entropy penalties using
-   Fano and Jensen. The hardest step is the conditional output-resolvability
-   estimate uniformly in blocklength and thresholds approaching $p$.
+   Build the finite i.i.d. codebook law and prove the conditional independence
+   under the false-hit event. Project on the selected codeword and apply
+   `iidDist_sum_coord` and `iidDist_sum_two_coords` to compute the conditional
+   mean of the remaining output likelihoods for Jensen's inequality.
+   Express the two other entropy penalties using chain rules and Fano.
+   The hardest step is the output-resolvability estimate uniformly in
+   blocklength and thresholds approaching $p$.
    Prove the binomial mass and geometric-tail inequalities, select a
    deterministic codebook by averaging, and combine its finite-letter gain
    and cost with Lemma 1(b), its slope quotient lemma, and the destination
-   cut. For Theorem 3 verify the five threshold conditions simultaneously,
+   cut. The scalar binary-relative-entropy limit and the last implication
+   from the operational limit to strict separation are already proved.
+   For Theorem 3 verify the five threshold conditions simultaneously,
    then invert the lower bound on the attainable pipe rate. Its constants
    $C_p$ and $r_p$ need the manuscript's simultaneous smallness threshold
    $\delta_*(p)$, obtained by an explicit formula or a certified search for
@@ -323,3 +330,52 @@ the information rate per physical channel use in Theorem 4(b).
 - `tectonic -X compile main.tex` had zero errors, undefined references or
   citations, and overfull hboxes. The source leakage scan and site build
   into a temporary directory also passed.
+
+
+## Round 3 cited hypothesis audit (2026-12-02)
+
+| Hypothesis | Published source | Faithful | Action |
+|---|---|---|---|
+| `KimPrimitiveCfBound` | Y.-H. Kim, “Coding Techniques for Primitive Relay Channels,” *Proc. 45th Allerton Conf. Commun. Control Comput.*, 2007, p. 132, Proposition 3, Eq. (6), with the code definition and uniform-message average error on p. 130. [Published proceedings PDF](https://web.eng.ucsd.edu/~yhk/pdfs/allerton2007.pdf#page=4) | Yes. In Eq. (6) each feasible input law and relay test contributes $I(X;Y,U)$ to a maximum that lower-bounds capacity. The Lean premise retains the hard pipe constraint $I(Z;U\mid Y)\le R_0$ and $\lvert\mathcal U\rvert\le\lvert\mathcal Z\rvert+1$. The code lengths are indexed by $n$ and use the same uniform-message average error. | Kept as an explicit coding hypothesis. The kernel proof takes a strictly smaller source rate from the capacity supremum and transfers its codes to all sufficiently large physical blocklengths. The test-alphabet reduction for arbitrary auxiliaries remains separate. |
+
+### Verified Round 3 components
+
+`primitiveAchievable_of_superLetter` groups arbitrary finite-channel input
+words into physical blocks, uses a fixed symbol on the tail, and discards
+the tail at both output terminals. It reuses the existing block equivalence
+and selects a subcode with average error no larger than the super-code's.
+Strict slack in the scaled message rate absorbs the incomplete block.
+The relay label embeds into the physical pipe alphabet even when the
+scaled pipe bound is tight. `primitiveAchievable_bsc_iff` and
+`primitiveCapacity_bsc_eq` make the connection to the original BSC
+operational definitions exact.
+
+`primitiveAchievable_of_superLetterCf` applies that transfer to the
+audited single-letter capacity bound. `primitiveBscRelayCapacity_ge_superLetterCf`
+therefore proves the normalized information lower bound at the exact
+physical pipe budget for auxiliaries within the published cardinality
+bound. This step works at zero pipe budget as well. The finite-input
+cardinality reduction for arbitrary stochastic test alphabets and the
+general concavity proof remain separate steps.
+
+`operationalSlope_ratio_limit` proves the scalar limit in the parameterized
+lower bound using the zero first derivative of binary relative entropy at
+its diagonal. `strict_cf_gap_of_operational_slope` proves the final separation
+implication conditional on the unit operational limit. The finite
+false-alarm comparison proves the binomial-weight inequality with the
+printed exponent and verifies that the codebook rate lies strictly below
+one. The random-code ensemble and its information estimates are still
+needed to establish the operational slope.
+
+- `lake build InfoTheory.PaperProofs.PrimitiveBscRelay` passed with the
+  25-declaration guard.
+- `lake env leanchecker` exited zero on the main module and on
+  `PrimitiveBscRelaySupport.SuperLetter`, `SuperLetterCf`, `RareEventBasics`,
+  and `SlopeCalculus`, in the `InfoTheory.PaperProofs` namespace.
+- The 25 explicit headline `#print axioms` checks found only allowed
+  axioms from `propext`, `Classical.choice`, and `Quot.sound`.
+- `python3 scripts/verify_proof.py --check-lock` matched all 169 frozen
+  files. No Solutions file changed.
+- Tectonic reported zero errors, undefined references or citations,
+  and overfull hboxes. Source leakage checks and the temporary site
+  build passed.

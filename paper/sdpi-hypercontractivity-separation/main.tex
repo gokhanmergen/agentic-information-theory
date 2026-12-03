@@ -49,7 +49,7 @@ numerical certificates were cross-checked by independent agents.}}
 \maketitle
 
 \begin{abstract}
-For a finite full-support bipartite source $(X,Y)\sim Q_X\times W = Q_Y\times W^*$, the input-dependent Kullback--Leibler (KL) strong data processing inequality (SDPI) constants $\sKL(Q_X,W)$ and $\sKL(Q_Y,W^*)$ dominate the Pearson $\chi^2$ contraction constant $\schi(Q_X,W)=\rho_m^2(X;Y)$ and govern the two extremal slopes ($q\to 1^+$ and $q\to\infty$) of the hypercontractivity ribbon. For the doubly symmetric binary source, jointly Gaussian sources, and the binary erasure channel with uniform input and erasure probability at most one half, both slopes equal $\rho_m^2(X;Y)$ and the entire ribbon is the Bonami--Beckner region $\frac{p-1}{q-1}\ge\rho_m^2(X;Y)$. We prove that two-sided equality $\sKL(Q_X,W)=\sKL(Q_Y,W^*)=\rho_m^2(X;Y)$ does not force this in general, even for strictly positive, symmetric, continuous-time-embeddable ($W=e^{-L}$) channels with uniform stationary law. Specifically, the $4\times 4$ circulant channel $W=\circmat(\frac{23}{56},\frac{12}{56},\frac{9}{56},\frac{12}{56})$ at $U_4$ satisfies $\sKL(U_4,W)=\sKL(U_4,W^*)=\schi(U_4,W)=\frac{1}{16}$ (proved via a parity decomposition and a degree-$5$ positive Bernstein polynomial), yet violates Nair's hypercontractivity inequality at the self-dual point $(p,q)=(\frac{5}{4},5)$. To explain this phenomenon, we derive general third- and fourth-order spectral conditions: a discrete-time counterpart of Rothaus's third-moment criterion, which yields a short proof of the known strict inequality $\sKL(U_q,W_\lambda)>(1-\lambda)^2$ for $q$-ary symmetric channels with $q\ge 3$, a spectrum-independent kurtosis bound $\kappa\le 3$, and and a fourth-order local law, quadratic in $q-1$ and symmetric about a self-dual point, that describes the interior bulge.
+For a finite full-support bipartite source $(X,Y)\sim Q_X\times W = Q_Y\times W^*$, the input-dependent Kullback--Leibler (KL) strong data processing inequality (SDPI) constants $\sKL(Q_X,W)$ and $\sKL(Q_Y,W^*)$ dominate the Pearson $\chi^2$ contraction constant $\schi(Q_X,W)=\rho_m^2(X;Y)$ and govern the two extremal slopes ($q\to 1^+$ and $q\to\infty$) of the hypercontractivity ribbon. For the doubly symmetric binary source, jointly Gaussian sources, and the binary erasure channel with uniform input and erasure probability at most one half, both slopes equal $\rho_m^2(X;Y)$ and the entire ribbon is the Bonami--Beckner region $\frac{p-1}{q-1}\ge\rho_m^2(X;Y)$. We prove that two-sided equality $\sKL(Q_X,W)=\sKL(Q_Y,W^*)=\rho_m^2(X;Y)$ does not force this in general, even for strictly positive, symmetric, continuous-time-embeddable ($W=e^{-L}$) channels with uniform stationary law. Specifically, the $4\times 4$ circulant channel $W=\circmat(\frac{23}{56},\frac{12}{56},\frac{9}{56},\frac{12}{56})$ at $U_4$ satisfies $\sKL(U_4,W)=\sKL(U_4,W^*)=\schi(U_4,W)=\frac{1}{16}$ (proved via a parity decomposition and a degree-$5$ positive Bernstein polynomial), yet violates Nair's hypercontractivity inequality at the self-dual point $(p,q)=(\frac{5}{4},5)$. To explain this phenomenon, we derive general third- and fourth-order spectral conditions: a discrete-time counterpart of Rothaus's third-moment criterion, which yields a short proof of the known strict inequality $\sKL(U_q,W_\lambda)>(1-\lambda)^2$ for $q$-ary symmetric channels with $q\ge 3$, a spectrum-independent kurtosis bound $\kappa\le 3$, and a fourth-order local law, quadratic in $q-1$ and symmetric about a self-dual point, that describes the interior bulge.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -163,7 +163,8 @@ When the third-order obstruction vanishes, fourth-order perturbation theory give
 Let $W$ be a finite reversible Markov kernel with full-support stationary distribution $Q$, maximal correlation $\rho\in(0,1)$, and a unit-variance eigenvector $u\in L^2(Q)$ with $Wu=\sigma\rho u$ ($\sigma\in\{+1,-1\}$). Let $E_{\pm\rho}:=\ker(W\mp\rho I)$.
 \begin{enumerate}
   \item \emph{(Necessary orthogonality.)} If $\sKL(Q,W)=\rho^2$, then $\E_Q[u^2 v]=0$ for every $v\in E_\rho\oplus E_{-\rho}$ (in particular $\E_Q[u^3]=0$).
-  \item \emph{(Fourth-order KL criterion and kurtosis bound.)} Assume $\E_Q[u^2 v]=0$ for every $v\in E_\rho\oplus E_{-\rho}$. Let $\{e_j\}_{j\in J}$ be an orthonormal eigenbasis of $(\mathrm{span}\{\ind\}\oplus E_\rho\oplus E_{-\rho})^\perp$ in $L^2(Q)$ with eigenvalues $|\lambda_j|<\rho$, and expand $u^2-1=\sum_{j\in J}c_j e_j$ (so $\sum_{j\in J}c_j^2=\kappa-1$, where $\kappa:=\E_Q[u^4]$). Optimizing $P=Q(1+\epsilon u+\epsilon^2 w)$ over all $w\in\ind^\perp$ yields
+  \item \emph{(Fourth-order KL criterion and kurtosis bound.)} Assume $\E_Q[u^2 v]=0$ for every $v\in E_\rho\oplus E_{-\rho}$. Let $\{e_j\}_{j\in J}$ be an orthonormal eigenbasis of $(\mathrm{span}\{\ind\}\oplus E_\rho\oplus E_{-\rho})^\perp$ in $L^2(Q)$ with eigenvalues $|\lambda_j|<\rho$, and expand $u^2-1=\sum_{j\in J}c_j e_j$ (so $\sum_{j\in J}c_j^2=\kappa-1$, where $\kappa:=\E_Q[u^4]$). Optimizing $P=Q(1+\epsilon u+\epsilon^2 w)$ over all $w\in\ind^\perp$ yields the largest fourth-order coefficient among fixed
+  directions $w$:
   \begin{align}\label{eq:CKL-star}
     \Dnat(PW\|Q) - \rho^2 \Dnat(P\|Q) &= C_{\mathrm{KL}}^* \epsilon^4 + O(\epsilon^5), \nonumber\\
     C_{\mathrm{KL}}^* &:= \frac{\rho^2}{24}\!\left[3\sum_{j\in J}\frac{\rho^2(1-\lambda_j)^2}{\rho^2-\lambda_j^2}c_j^2 - 2(1-\rho^2)\kappa\right].
@@ -664,12 +665,14 @@ The supplementary Lean~4 proofs~\cite{deMouraUllrich2021,Mathlib2020}
 verify the circulant spectrum, reversible generator, contraction bounds
 and explicit ribbon violation of Theorem~\ref{thm:counterexample}. They also
 verify the parity decomposition, envelope, and Bernstein bound, and
-the third-moment obstruction of Theorem~\ref{thm:third-order}. For
-Theorem~\ref{thm:fourth-order}, they check the quadratic maximization,
-kurtosis comparison, self-dual identity, and root factorization.
-The fourth-order expansions and the remaining perturbation conclusions
-are not formally verified. The supplementary rational certificate checks
-the lower bounds in Table~\ref{tab:witnesses}.
+the third-moment obstruction of Theorem~\ref{thm:third-order}.
+The proofs also verify Theorem~\ref{thm:fourth-order}, including the
+mixed orthogonality, optimized Taylor expansions, kurtosis bound,
+self-dual identity, and strict small-perturbation violations.
+Corollary~\ref{cor:qsc} is a published result. The continuous-time
+comparison and circulant-design remarks are not formally verified.
+The supplementary rational certificate checks the lower bounds in
+Table~\ref{tab:witnesses}.
 \end{remark}
 
 \section{Geometric Profile of the Interior Hypercontractivity Bulge}\label{sec:geometry}

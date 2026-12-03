@@ -195,3 +195,59 @@ QFI estimates remain the hardest dependency (1,500–2,500 lines after the finit
 headline `#print axioms` calls returned only `propext`, `Classical.choice`,
 and `Quot.sound`. Tectonic finished with zero errors, unresolved references
 or citations, or overfull boxes. The site build and 169 statement locks passed.
+
+## Lean campaign, round 3 (2026-12-02)
+
+### Cited hypotheses audit
+
+| Hypothesis name | Published source | Faithful? | Action |
+|---|---|---|---|
+| None for the two-sided state-path theorem | Braunstein and Caves, *Phys. Rev. Lett.* 72(22), 1994, p. 3441, eqs. (15) and (21)–(23), [published journal pages hosted by the author](https://www-users.york.ac.uk/~sb54/papers/bc94.pdf) | The anticommutator averages the left and right state multiplication with factor one half. The state path and the entrywise real-parameter derivative are the only inputs to the new statement. | Prove the zero block and SLD existence directly from positivity and differentiability. |
+
+### Updated coverage
+
+| Paper result | Lean theorem or verification | Verdict |
+|---|---|---|
+| Preliminaries, SLD existence for two-sided differentiable density-state paths | `tangent_zero_eigenblock_of_densityPath`, `exists_sld_of_density_derivative` | MATCH |
+| Equation (err-prop), Hermitian observables of positive variance | `sld_error_propagation` | MATCH |
+| Lemma 1, adaptive Stinespring bounds | — | NONE |
+| Theorem 1, variational law and QFI limits | `variational_sandwich` covers the two classical objectives in (a) | NONE |
+| Proposition 1, unification of five physical regimes | `variational_constant_row_sum` and `localized_block_scalar` cover the row-sum formula and scalar maximization | NONE |
+| Theorem 2, operator distance, QFI limits and recovery | `threePauli_zero_iff_annihilates` and `lambdaBox_zero_iff_in_column_sum` cover the zero-amplitude criterion | NONE |
+| Corollary 1, asymptotic Heisenberg criterion | `staggered_corollary_matrices` covers the stated rank-one matrices and box value | NONE |
+| Proposition 2, spiky-kernel family | — | NONE |
+
+For the SLD existence statement in the preliminaries, the argument separates
+the derivative calculation from the spectral calculation. The density path
+has positive semidefinite trace-one matrices and every entry has a two-sided
+derivative at the same parameter. Derivative uniqueness applied to conjugate
+entries gives a Hermitian tangent. Each quadratic form on a vector in the
+state kernel is nonnegative along the path with value zero at the parameter.
+Its derivative is therefore zero. Compress the tangent by the projector
+onto the zero eigenspace. All quadratic forms of that compression vanish,
+so the compression is positive semidefinite and annihilates every vector.
+The existing spectral solver then produces an SLD. This does not require
+locally differentiable eigenvectors or an assumption of full rank.
+
+The displayed error-propagation quotient now states its positive-variance
+domain explicitly. A zero-variance observable such as the identity has an
+undefined quotient; the Round 2 Lean bound already required positive
+variance.
+
+The next finite-dimensional step is to define the measurement Fisher
+information with its zero-probability convention and prove the
+Braunstein–Caves maximum over measurements (250–500 lines after this
+state-path result). Apply Cauchy–Schwarz to each positive-probability
+outcome and attain equality with the SLD spectral measurement.
+The purification comparison needs a tangent lift with the chosen
+regularity at rank-changing points (400–700 lines). The channel
+extension, quantum error correction and continuous-time limits are
+separate dependencies sized in the previous rounds.
+
+**Round 3 verification.** The scoped main Lake build completed 6,643 jobs.
+Separate `lake env leanchecker` runs on the main module and
+`SLDDerivative` exited zero. Both new headline axiom reports list
+`propext`, `Classical.choice`, and `Quot.sound`. Tectonic reported
+zero errors, unresolved references or citations, and overfull boxes.
+The site rendered to a temporary directory and all 169 statement
+locks passed.
