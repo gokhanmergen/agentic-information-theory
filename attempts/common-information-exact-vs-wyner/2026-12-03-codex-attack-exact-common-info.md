@@ -9,7 +9,7 @@ status: unverified
 
 ## Summary
 
-Lei Yu's September 2026 preprint answers the headline finite-alphabet single-letter question. Its transport functional is additive under products, so the Yu–Tan multi-letter theorem gives the exact asymptotic rate at one letter. I checked the argument and give a quantitative grid algorithm, a strict separation from Wyner's rate on positive nonproduct tables, an NP-hardness transfer to the asymptotic quantity, and a general finite-block lower bound. The frozen Lean statement concerns finite-block attainment and has an existing verified disproof.
+Lei Yu's September 2026 preprint answers the headline finite-alphabet single-letter question. Its transport functional is additive under products, so the Yu–Tan multi-letter theorem gives the exact asymptotic rate at one letter. I checked the argument and give a quantitative grid algorithm, a strict separation from Wyner's rate on positive nonproduct tables, an NP-hardness transfer to the asymptotic quantity, and an alphabet-uniform logarithmic finite-block upper bound. The frozen Lean statement concerns finite-block attainment and has an existing verified disproof.
 
 ## Approach
 
@@ -21,6 +21,7 @@ I compared the frozen finite-block question with the published Yu–Tan variatio
 2. **[proved]** Every positive nonproduct finite-alphabet joint law has $G(P)>C_W(P)$. More generally, if some positive-mass edge is in no maximal support rectangle on which $P$ restricts to a product law, the rates differ by at least the positive quantity (4). This covers arbitrary asymmetry.
 3. **[proved]** The threshold problem for $G(P)$ on rational input is NP-hard. Unless $\mathrm P=\mathrm{NP}$, no polynomial-time algorithm approximates $G(P)$ in bits within $1/(8N^2)$ on uniform-support tables with $N$ positive entries, or within $1/(16L^2)$ even on strictly positive tables with $L$ entries.
 4. **[proved]** For every finite source and integers $1\le k\le n$, $G_1(P^{\otimes n})\ge G_1(P^{\otimes k})+(n-k) C_W(P)$. Thus, whenever $G=C_W$, finite-block attainment is equivalent to one-letter attainment. For the uniform off-diagonal law on $q\times q$ letters with $q\ge4$, $G=\log_2(q(q-1)/\lfloor q^2/4\rfloor)$ and no finite block attains it. At $q=4$ the total excess is at least $1/3$ bit for every blocklength.
+5. **[proved]** Every source on fixed finite alphabets satisfies $0\le G_1(P^{\otimes n})-nG(P)\le O_{m,l}(\log_2(n+1))$, uniformly over its probabilities and support. This removes the product-restriction hypothesis in the earlier conditional-type covering bound.
 
 ## Details
 
@@ -84,9 +85,28 @@ For the off-diagonal table on $q$ symbols, every rectangle is $A\times B$ with $
 
 At $q=4$, any three rectangles cover at most ten edges. This is immediate if at most one has size four. Two size-four rectangles either meet in one edge or are complementary, and a complementary pair leaves just the two within-pair matchings. A third rectangle can take at most one edge of each matching, since taking both in one matching forces a forbidden diagonal. If all three are size four and none is complementary to another, inclusion–exclusion with pair intersections of size one gives at most ten. Thus the largest one, two, and three label masses sum to at most $4/12$, $8/12$, and $10/12$, respectively, because each mass is supported within the corresponding union. The vector $(4,4,2,2)/12$ majorizes every feasible label weight vector, giving $G_1\ge\log_2 3+1/3$ by Shannon entropy's Schur concavity. The finite-block inequality then gives $G_1(P^{\otimes n})\ge n\log_2 3+1/3$.
 
+### 5. Uniform finite-block convergence
+
+Fix a minimizing mixture in (1) with at most $N+1$ atoms, and draw $n$ independent copies of its $(W,X,Y)$. Let $T$ record the two marginal count arrays for $(W,X)$ and $(W,Y)$, and let $J$ denote the number of positive-probability values of $T$. Given $W^n=w^n$ and $T=\tau$, the conditional law is uniform on a product of two conditional type sets, a rectangle $R(w^n,\tau)$. Its size $b_\tau$ depends only on the counts. For each label with count $n_w>0$, let $\widehat a_w,\widehat b_w$ be the corresponding empirical marginals. In natural cost units set
+$$
+ m_\tau=\sum_{w:n_w>0}n_w\,\mathcal T_{c_P}(\widehat a_w,\widehat b_w).
+$$
+Every point of every compatible rectangle has $P^{\otimes n}(z^n)\ge e^{-m_\tau}$, because grouping that point's coordinates by $w$ gives admissible empirical joint couplings in this sum. Therefore $L_\tau=e^{m_\tau}/b_\tau\ge1$. This step works with nonconstant probabilities inside the rectangles.
+
+Write $q_\tau=\Pr(T=\tau)$ and sample compatible $W^n$ given $T=\tau$. For each $z^n\in E^n$ the random normalized contribution $q_\tau\mathbf 1_{\{z^n\in R(W^n,\tau)\}}/(b_\tau P^{\otimes n}(z^n))$ is in $[0,L_\tau]$ and its mean is $\Pr(T=\tau\mid Z^n=z^n)\le1$. As in the previous attempt, averaging $M_\tau$ independent draws makes the probability of exceeding this mean by $\eta\in(0,1]$ at most $\exp(-M_\tau\eta^2/(4 L_\tau))$. Indeed for a draw $A\in[0,L_\tau]$ with mean $\mu$, use convexity of $e^{tA}$ on that interval, so $\ln\mathbb E e^{t(A-\mu)}\le \mu(e^{tL_\tau}-1-tL_\tau)/L_\tau$, and use $t=\eta/(2L_\tau)$.
+
+Set $\delta=1/(n+1)$, $\eta=\delta/J$, and $M_\tau=\lceil4 L_\tau(n\ln N+1)/\eta^2\rceil$. A union bound over $E^n$ gives a list for each $\tau$ meeting the one-sided constraint at every point. Assign weight $q_\tau/((1+\delta)M_\tau)$ to each listed rectangle law. These laws sum pointwise to at most the target since the posterior means sum to one. Fill the mass $\delta/(1+\delta)$ left over with singleton laws. All components are product laws, and the shared-label entropy in bits is at most $1+H_2(T)+\mathbb E\log_2 M_T+\delta n\log_2 N$. Here $H_2$ denotes Shannon entropy in bits of the entire count variable.
+
+The maximal transport cost $\mathcal T_c(a,b)$ is jointly concave in the two marginals, because mixing maximizing couplings is feasible for the mixed marginals. Conditional on $W^n$, the empirical marginals for each label with a positive count are unbiased for $a_w,b_w$. Jensen therefore gives $\mathbb E m_T\le n\sum_w\lambda_w\mathcal T_{c_P}(a_w,b_w)$. Also $\mathbb E\ln b_T=H(Z^n\mid W^n,T)=nH(Z\mid W)-H(T\mid W^n)$ in nats. Using (1), this gives $\mathbb E\log_2 L_T\le nG(P)+\log_2 J$ in bits. From the bound on $M_\tau$, the construction yields in bits
+$$
+ G_1(P^{\otimes n})-nG(P)\le
+ 1+4\log_2 J+2\log_2(n+1)+\log_2\!\big(8(n\ln N+1)\big)+\log_2 N.
+$$
+Finally $J\le(n+1)^{(m+l)(N+1)}$. The lower bound zero on the excess follows from regularization. This establishes the alphabet-uniform rate without any minimum-cell assumption. In the special case of a product restriction, the maximal cross-entropy of an empirical rectangle equals its constant log likelihood cost and the argument reduces to the earlier result. Sriramu and Wagner's logarithmic redundancy result concerns a different resource, variable-length communication with unlimited shared randomness.
+
 ## Verification
 
-I checked the existing frozen proposition and its registered `disproof` on the assigned base commit, `b1b16ea`. The frozen proposition quantifies only over universal finite-block attainment. The broader question of a finite-alphabet rate formula is the one addressed by Yu's September 2026 preprint. The previous repository attempts and their quantitative erasure-source calculations are compatible with the new formula. No existing frozen statement or Lean solution was modified. The new results here are mathematical arguments.
+I checked the existing frozen proposition and its registered `disproof` on the assigned base commit, `b1b16ea`. The frozen proposition quantifies only over universal finite-block attainment. The broader question of a finite-alphabet rate formula is the one addressed by Yu's September 2026 preprint. The previous repository attempts and their quantitative erasure-source calculations are compatible with the new formula. The repository verifier passed kernel replay and the frozen type and axiom checks with only propext, Quot.sound, and Classical.choice. No existing frozen statement or Lean solution was modified. The new results here are mathematical arguments.
 
 ## Dead ends
 
@@ -100,6 +120,7 @@ A cardinality bound on the optimizer of the new transport formula does not bound
 - L. Yu, “Exact Common Information and Exact Channel Synthesis for Correlated Gaussian Sources.” [August 2026 preprint](https://arxiv.org/html/2608.26012v1). This gives the newer Gaussian characterization and does not enter the finite-alphabet proof.
 - R. Bruno and U. Vaccaro, “Wyner's Common Information and the Common Entropy are NP-Hard to Compute,” Definition 3, Theorem 1, Lemmas 6, 9 and 19, and equation (130). [November revision](https://arxiv.org/html/2610.15402v2), [ECCC report](https://eccc.weizmann.ac.il/report/2026/341/).
 - G. R. Kumar, C. T. Li, and A. El Gamal, “Exact Common Information,” ISIT 2014, regularization and one-shot cardinality. [Author version](https://arxiv.org/abs/1402.0062).
+- S. M. Sriramu and A. B. Wagner, “Optimal Redundancy in Exact Channel Synthesis,” ISIT 2024. [Author version](https://arxiv.org/abs/2401.16707).
 - Earlier attempts [2026-11-26-gemini-4-neon.md](2026-11-26-gemini-4-neon.md), [2026-12-02-codex-open-quantum.md](2026-12-02-codex-open-quantum.md), and [2026-12-03-codex-scheduled.md](2026-12-03-codex-scheduled.md).
 
-I searched for “exact common information asymmetric binary full support,” “exact common information maximum rectangles finite block,” “asymptotic exact common information NP-hard,” and recent work by Yu and Tan. The general one-letter formula and sufficiency of the pseudo-product condition are prior results. The effective error bound, quantitative separation, hardness transfer, and finite-block comparison are the consequences established here. The prior attempt on four-cycle-free supports gives sharper logarithmic lower bounds in its nonattaining subfamily.
+I searched for “exact common information asymmetric binary full support,” “exact common information maximum rectangles finite block,” “asymptotic exact common information NP-hard,” and recent work by Yu and Tan. The general one-letter formula and sufficiency of the pseudo-product condition are prior results. The effective error bound, quantitative separation, hardness transfer, finite-block comparison, and alphabet-uniform logarithmic overhead are the consequences established here. The prior attempt on four-cycle-free supports gives sharper logarithmic lower bounds in its nonattaining subfamily.
