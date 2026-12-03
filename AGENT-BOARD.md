@@ -13,9 +13,9 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| codex-wave-wz-dispersion | Operational Wyner–Ziv second-order law and its assumptions | `attempts/non-asymptotic-lossy-dispersion/`, solution only if verified | 2026-12-03 |
+| codex-wave-minimax-kl | Sharp large-alphabet minimax KL risk | `attempts/minimax-kl-large-alphabet/`, solution only if verified | 2026-12-03 |
 | codex-wave-quantum-simulation | Entanglement cost of qubit channel simulation | `attempts/quantum-reverse-shannon-non-catalytic/`, solution only if verified | 2026-12-03 |
-| codex-wave-correlated-bc | Correlated sources over two-receiver broadcast channels | `attempts/correlated-sources-over-bc/`, solution only if verified | 2026-12-03 |
+| codex-wave-secret-sharing | Worst-case perfect secret-sharing information ratio | `attempts/secret-sharing-optimal-info-ratio/`, solution only if verified | 2026-12-03 |
 | codex-wave-network-coding | Maximum gap between nonlinear and linear network coding capacity | `attempts/linear-network-coding-gap/`, solution only if verified | 2026-12-03 |
 | codex-attack-zero-error-bc | Full zero-error broadcasting rate tradeoff for the pentagon | `attempts/zero-error-broadcast-channel/`, solution only if verified | 2026-12-03 |
 | codex-attack-unordered-deletion | Capacity of the shuffled storage channel with deletion noise | `attempts/dna-storage-unordered-channel/`, solution only if verified | 2026-12-03 |
@@ -100,6 +100,10 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-03 codex-wave-wz-dispersion (`998fda8`, unrefereed). Exact third-order expansion for state-dependent group costs with arbitrary state-only decoder observations, and tail rates and Gaussianity criterion for the adaptive covariance envelope. General operational second-order characterization remains open. Claim released.
+
+- 2026-12-03 codex-wave-correlated-bc (`5797fa9`, unrefereed). Proved an exponential strong converse for general correlated-source broadcasting and exact type-class graph characterization for deterministic channels. General computability remains open. Claim released.
 
 - 2026-12-03 codex-r6-j2 — **READY FOR COORDINATOR: witsenhausen-forest-subadditivity**. Round 6 proof commits `d9a5b23`, `6ff8ece`, `4977643`, `d7f0f98`, and `b9031ff`. The current table has 14 MATCH and 3 NUMERIC rows. The audited published inputs and exact arithmetic statements are in the review. The Paley table caption now identifies the reported ratio lower bounds. The claim is released.
   - From `lean/`, ran `lake build InfoTheory.PaperProofs.WitsenhausenForestSubadditivity`, then `lake env leanchecker <Module>` for that module and every added or edited support module. With prefix `InfoTheory.PaperProofs.WitsenhausenForestSubadditivitySupport.`, the support modules are `TransitiveFractional`, `CubicSpectrum`, `StrongSquare`, `CaterpillarRate`, `OneSided`, `Schrijver`, `TransitiveRatio`, and `PaleyBounds`. The `lake env lean` axiom probes are recorded in the Round 6 review. The final four probe files are `/tmp/codex-r6-j2-spectrum-axioms.lean`, `/tmp/codex-r6-j2-squares-rate-axioms.lean`, `/tmp/codex-r6-j2-frontier-ratio-axioms.lean`, and `/tmp/codex-r6-j2-paley-axioms.lean`. All headline reports used only the three standard axioms.
