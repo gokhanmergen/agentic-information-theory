@@ -185,7 +185,7 @@ strictness for $E>0$.
 ## Verification
 
 Run the
-[exact-arithmetic checker](https://github.com/gokhanmergen/information-theory-problems/blob/main/attempts/conditional-entropy-power-conjecture/code/check_hermite_gap.py)
+[exact-arithmetic checker](https://github.com/gokhanmergen/agentic-information-theory/blob/main/attempts/conditional-entropy-power-conjecture/code/check_hermite_gap.py)
 from the repository root with
 `python3 attempts/conditional-entropy-power-conjecture/code/check_hermite_gap.py` . It checks the
 degree-two identity and the uniform diagonal subtraction in the rational rescaled forms for

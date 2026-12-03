@@ -1,5 +1,7 @@
 import InfoTheory.PaperProofs.PrimitiveBscRelaySupport.Majority
-import InfoTheory.PaperProofs.PrimitiveBscRelaySupport.Lagrangian
+import InfoTheory.PaperProofs.PrimitiveBscRelaySupport.SymmetricCfSlope
+import InfoTheory.PaperProofs.PrimitiveBscRelaySupport.DestinationCut
+import InfoTheory.PaperProofs.PrimitiveBscRelaySupport.TwoRepetition
 
 /-!
 # Results of the symmetric primitive BSC relay manuscript
@@ -10,7 +12,8 @@ deterministic relay and decoder, and the physical bit-pipe rate `1 / 3`.
 
 The universal CF ceiling uses the frozen single-letter two-branch minimum and its
 time-shared envelope. The bound on the posterior kernel is in nats, and averaging
-divides by `Real.log 2` to obtain the rate inequalities in bits.
+divides by `Real.log 2` to obtain the rate inequalities in bits. A symmetric
+binary test attains both right derivatives of the rates at zero pipe budget.
 -/
 
 -- Fail the build if any headline result depends on a non-standard axiom.
@@ -24,7 +27,13 @@ run_cmd do
       ``InfoTheory.PaperProofs.PrimitiveBscRelay.cf_conditional_sdpi,
       ``InfoTheory.PaperProofs.PrimitiveBscRelay.cf_threshold_root,
       ``InfoTheory.PaperProofs.PrimitiveBscRelay.cf_threshold_iff,
-      ``InfoTheory.PaperProofs.PrimitiveBscRelay.cf_rates_universal_ceiling] do
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.cf_rates_universal_ceiling,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.symmetricCf_witness,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.symmetricCf_gain_budget_limit,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.cf_initial_slopes,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.primitiveBscRelayCapacity_le_destinationCut,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.primitiveBscRelayCapacity_mono,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.twoRepetition_rate_identity] do
     let axioms ← Lean.collectAxioms result
     let extra := axioms.filter fun ax => !#[``propext, ``Classical.choice, ``Quot.sound].contains ax
     unless extra.isEmpty do

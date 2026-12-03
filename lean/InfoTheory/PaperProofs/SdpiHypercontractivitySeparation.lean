@@ -1,5 +1,6 @@
 import InfoTheory.PaperProofs.SdpiHypercontractivitySeparationSupport.Spectral
 import InfoTheory.PaperProofs.SdpiHypercontractivitySeparationSupport.Quartic
+import InfoTheory.PaperProofs.SdpiHypercontractivitySeparationSupport.Cubic
 
 /-!
 # Two-sided SDPI equality and Bonami–Beckner hypercontractivity
@@ -11,6 +12,7 @@ for binary KL, and the exact polynomial certificate. The generator and
 diagonalization are explicit, as is the chi-square witness on the
 even-parity face. Quartic contains the finite-sum optimization, kurtosis
 comparison, self-dual rewriting and root factorization used in Theorem 3.
+Cubic proves the exact general third-moment necessity in Theorem 2.
 -/
 
 run_cmd do
@@ -30,6 +32,8 @@ run_cmd do
       ``InfoTheory.PaperProofs.SdpiHypercontractivitySeparation.circulant_embedding,
       ``InfoTheory.PaperProofs.SdpiHypercontractivitySeparation.even_face_chi_square_witness,
       ``InfoTheory.PaperProofs.SdpiHypercontractivitySeparation.circulant_channel_chiSq_lower,
+      ``InfoTheory.PaperProofs.SdpiHypercontractivitySeparation.third_moment_of_kl_perturbations,
+      ``InfoTheory.PaperProofs.SdpiHypercontractivitySeparation.third_order_necessary,
       ``InfoTheory.PaperProofs.SdpiHypercontractivitySeparation.spectral_identity,
       ``InfoTheory.PaperProofs.SdpiHypercontractivitySeparation.quadratic_sum_max,
       ``InfoTheory.PaperProofs.SdpiHypercontractivitySeparation.kurtosis_of_kl_quartic_nonpos,

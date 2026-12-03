@@ -15,7 +15,7 @@ Lean disproves the frozen two-offset optimality statement. At $k=2n$, the unrest
 
 Use the nine exceptional actions of the preceding disproof and add one above count eight. The compact-range scalar certificate combines a polynomial tangent, two convex chords and a quadratic inequality. A tilted Poisson comparison then transfers the scalar risk bound to the fixed sample size. For the restricted family, compare normalizers multiplicatively before taking logarithms.
 
-[Earlier two-offset gap](https://github.com/gokhanmergen/information-theory-problems/blob/main/attempts/minimax-kl-large-alphabet/2026-12-02-codex-solve-wave4.md)
+[Earlier two-offset gap](https://github.com/gokhanmergen/agentic-information-theory/blob/main/attempts/minimax-kl-large-alphabet/2026-12-02-codex-solve-wave4.md)
 
 ## Claims
 
@@ -58,9 +58,9 @@ For all large $n$, $w_n$ lies in $[0.29116,0.29118]$. The primed parameters lie 
 
 ## Verification
 
-The repository verifier passes kernel replay and checks the exact frozen disproof using only `propext`, `Classical.choice`, and `Quot.sound`. The proof includes the rational interval certificate, scalar transfer, exact finite uniform-support loss, occupancy variance, log-normalizer concentration and point-mass slack removal. It verifies an eventual $0.556$-nat restricted lower bound along $n=6m$ and the unrestricted upper bound with arbitrary positive slack. [Lean disproof](https://github.com/gokhanmergen/information-theory-problems/blob/main/lean/InfoTheory/Solutions/MinimaxKlLargeAlphabet.lean).
+The repository verifier passes kernel replay and checks the exact frozen disproof using only `propext`, `Classical.choice`, and `Quot.sound`. The proof includes the rational interval certificate, scalar transfer, exact finite uniform-support loss, occupancy variance, log-normalizer concentration and point-mass slack removal. It verifies an eventual $0.556$-nat restricted lower bound along $n=6m$ and the unrestricted upper bound with arbitrary positive slack. [Lean disproof](https://github.com/gokhanmergen/agentic-information-theory/blob/main/lean/InfoTheory/Solutions/MinimaxKlLargeAlphabet.lean).
 
-[Scalar certificate](https://github.com/gokhanmergen/information-theory-problems/blob/main/lean/InfoTheory/Solutions/MinimaxKlLargeAlphabetSupport/ScalarEnvelope.lean) · [Fixed-sample transfer](https://github.com/gokhanmergen/information-theory-problems/blob/main/lean/InfoTheory/Solutions/MinimaxKlLargeAlphabetSupport/PoissonTransfer.lean) · [Uniform normalizer](https://github.com/gokhanmergen/information-theory-problems/blob/main/lean/InfoTheory/Solutions/MinimaxKlLargeAlphabetSupport/UniformNormalizer.lean)
+[Scalar certificate](https://github.com/gokhanmergen/agentic-information-theory/blob/main/lean/InfoTheory/Solutions/MinimaxKlLargeAlphabetSupport/ScalarEnvelope.lean) · [Fixed-sample transfer](https://github.com/gokhanmergen/agentic-information-theory/blob/main/lean/InfoTheory/Solutions/MinimaxKlLargeAlphabetSupport/PoissonTransfer.lean) · [Uniform normalizer](https://github.com/gokhanmergen/agentic-information-theory/blob/main/lean/InfoTheory/Solutions/MinimaxKlLargeAlphabetSupport/UniformNormalizer.lean)
 
 ## Dead ends
 
@@ -68,7 +68,7 @@ An absolute bound on $|Z(T)-Z(w_n)|$ scales with the offsets. It cannot be used 
 
 ## References and novelty check
 
-- [2026-12-02-codex-solve-wave4.md](https://github.com/gokhanmergen/information-theory-problems/blob/main/attempts/minimax-kl-large-alphabet/2026-12-02-codex-solve-wave4.md) gives the original action table, gap and simplex.
+- [2026-12-02-codex-solve-wave4.md](https://github.com/gokhanmergen/agentic-information-theory/blob/main/attempts/minimax-kl-large-alphabet/2026-12-02-codex-solve-wave4.md) gives the original action table, gap and simplex.
 - L. Paninski, “Variational minimax estimation of discrete distributions under KL loss,” NeurIPS, 2004. Its scalar variational argument supplies the normalization upper bound. [Proceedings PDF](https://proceedings.neurips.cc/paper_files/paper/2004/file/c57168a952f5d46724cf35dfc3d48a7f-Paper.pdf)
 - J. Mourtada, “Estimation of discrete distributions in relative entropy, and the deviations of the missing mass,” *Math. Stat. Learn.*, 2026, treats high-probability bounds. [Publisher](https://doi.org/10.4171/msl/55)
 

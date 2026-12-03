@@ -1,6 +1,7 @@
 import InfoTheory.PaperProofs.PerfectHashingFourCapacitySupport.Thm3
 import InfoTheory.PaperProofs.PerfectHashingFourCapacitySupport.InnerCode
 import InfoTheory.PaperProofs.PerfectHashingFourCapacitySupport.Len2
+import InfoTheory.PaperProofs.PerfectHashingFourCapacitySupport.Tensorization
 
 /-!
 # Lean proofs for "Improved Upper and Lower Bounds on the Zero-Error List-of-3 Capacity of the
@@ -12,9 +13,9 @@ the `sInf` of eventual upper bounds) of `InfoTheory.Problems.PerfectHashingFourC
 The coupling machinery (channel `W_{1/4}^{⊗ m}` on the prefix `{0, …, m-1}`, posterior law
 `pXY`, column frequencies `colFreq`) is that of `InfoTheory.Solutions.PerfectHashingFourCapacity`.
 
-Not formalized: the general-`b ≥ 5` extension (Remark `rem:general_b`) and the tensorization
-remark; see `paper/perfect-hashing-four-capacity/REVIEW.md`.  Paper theorem numbers below are the
-pre-campaign ones (Thm 3 = label `thm:mrrw1`, Thm 4 = label `thm:lower_bound`).
+Not formalized: the general-`b ≥ 5` extension (Remark `rem:general_b`); see
+`paper/perfect-hashing-four-capacity/REVIEW.md`.  Paper theorem numbers below are the paper's
+(Thm 2 = label `thm:tensorization`, Thm 3 = label `thm:mrrw1`, Thm 4 = label `thm:lower_bound`).
 
 | paper | Lean |
 |---|---|
@@ -23,6 +24,10 @@ pre-campaign ones (Thm 3 = label `thm:mrrw1`, Thm 4 = label `thm:lower_bound`).
 | Lemma 3 at `b = 4`: identity, (1), (2) | `lemma3_identity`, `lemma3_ind`, `lemma3_sep` |
 | Lemma 4 at `b = 4` (+ equality at `u₄`) | `lemma4_ind`, `lemma4_sep`, `lemma4_uniform` |
 | Thm 1 at `b = 4`: `R₄ ≤ 9 log₂3/(8(3 log₂3+1)) < 0.309838 < 6/19` | `theorem1_b4`, `theorem1_b4_numeric` |
+| Thm 2, eq. (tensor_ineq), every `b ≥ 4`, `k`, law `q` on `[b]^k` | `tensorization_ineq` |
+| Thm 2, eq. (channel_opt) (finite `U`, uniform `X`), additive and ratio forms | `channel_opt`, `channel_opt_ratio` |
+| Thm 2, equality for `W_{1/b}^{⊗ k}` (`I = k((b-2)/b) log₂(b-1)`) | `channel_opt_equality`, `channel_opt_equality_ratio` |
+| Thm 2 proof: single-letter `F_b ≤ 0` on `Δ_b`; one-dimensional `h_b ≤ 0` on `[1/b, 1]` | `Tensorization.single_letter`, `Tensorization.hT_nonpos` |
 | Lemma 5 (`Δ(C)` via `topTwo p = max_{a≠b}(p_a+p_b) = p_(1)+p_(2)`) | `lemma5` (+ `excess_mem`) |
 | Aaltonen's `q = 4` MRRW1 bound (cited, eq. (mrrw1)) | hypothesis `MRRW1Bound4` |
 | Thm 3: `R₄ ≤ 0.309011` (given `MRRW1Bound4`) | `theorem3` |
@@ -53,6 +58,14 @@ run_cmd do
       ``InfoTheory.PaperProofs.PerfectHashingFourCapacity.hansel_coupling_psi,
       ``InfoTheory.PaperProofs.PerfectHashingFourCapacity.theorem1_b4,
       ``InfoTheory.PaperProofs.PerfectHashingFourCapacity.theorem1_b4_numeric,
+      ``InfoTheory.PaperProofs.PerfectHashingFourCapacity.Tensorization.hT_nonpos,
+      ``InfoTheory.PaperProofs.PerfectHashingFourCapacity.Tensorization.single_letter,
+      ``InfoTheory.PaperProofs.PerfectHashingFourCapacity.Tensorization.entropy_subadditive,
+      ``InfoTheory.PaperProofs.PerfectHashingFourCapacity.tensorization_ineq,
+      ``InfoTheory.PaperProofs.PerfectHashingFourCapacity.channel_opt,
+      ``InfoTheory.PaperProofs.PerfectHashingFourCapacity.channel_opt_ratio,
+      ``InfoTheory.PaperProofs.PerfectHashingFourCapacity.channel_opt_equality,
+      ``InfoTheory.PaperProofs.PerfectHashingFourCapacity.channel_opt_equality_ratio,
       ``InfoTheory.PaperProofs.PerfectHashingFourCapacity.lemma5,
       ``InfoTheory.PaperProofs.PerfectHashingFourCapacity.excess_mem,
       ``InfoTheory.PaperProofs.PerfectHashingFourCapacity.lagrangian_bound,
