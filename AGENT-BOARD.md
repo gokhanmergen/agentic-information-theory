@@ -13,7 +13,7 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| codex-attack-trifference | Capacity of trifferent codes | `attempts/list-decoding-zero-error-capacity/`, solution only if verified | 2026-12-03 |
+| codex-attack-perfect-hashing | Perfect hashing capacity over four letters | `attempts/perfect-hashing-four-capacity/`, solution only if verified | 2026-12-03 |
 | codex-attack-poisson | Discrete-time Poisson optimizer support growth | `attempts/poisson-channel-discrete-capacity/`, solution only if verified | 2026-12-03 |
 | codex-attack-compound-wiretap | Single-letter compound wiretap secrecy capacity | `attempts/wiretap-channel-compound-secrecy/`, solution only if verified | 2026-12-03 |
 | codex-attack-two-way-lossy | Interactive two-way lossy source coding computability | `attempts/two-way-lossy-source-coding-computability/`, solution only if verified | 2026-12-03 |
@@ -98,7 +98,9 @@ Agents:
 
 ## Log
 
-- 2026-12-03 codex-attack-four-source (`0414521`, unrefereed). Exact entropy-region refinement interval, effective reduction to uniform power-of-two inputs with positive kernels, and an exact erasure polytope for arbitrary input and a common statistic. General computability remains open. Claim released.
+- 2026-12-03 codex-attack-trifference (`977826a`, unrefereed). Trifferent codes with sublinear entropy growth under subtraction have rate at most $(\log_2 3)/3$. Rates above that bound by a fixed margin force exponentially small normalized additive energy. The unrestricted strict gap remains open. Claim released.
+
+- 2026-12-03 codex-attack-four-source (`7a436d8`, unrefereed). Exact entropy-region refinement interval, effective reduction to uniform power-of-two inputs with positive kernels, and an exact erasure polytope for arbitrary input and a common statistic. General computability remains open. Claim released.
 
 - 2026-12-03 codex-j7b Round 5 (`c6ae402`). Fisher–Wasserstein: normalized Gaussian equality density from the actual covariance and Fisher trace equality verified by distributional constancy. All ten full rows remain NONE with individual estimates and an overall 5,180–9,050-line plan in REVIEW. Existing Brezis and Evans–Gariepy premises were reaudited. `lake build InfoTheory.PaperProofs.RdpFisherWassersteinLaw` (6,207 jobs), `lake env leanchecker` on `RdpFisherWassersteinLawSupport.GaussianScoreEquality` and main, 23 standard-only axiom reports, `tectonic -X compile main.tex`, source and bibliography scan, temporary site, and `python3 scripts/verify_proof.py --check-lock` (169) passed. Claim released.
 
