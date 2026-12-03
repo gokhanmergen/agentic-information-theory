@@ -15,8 +15,7 @@ The maximal-error region is also determined exactly for a noiseless
 controller that selects a group quotient and a multiplicative noise law.
 The data group may be any finite solvable group. This extends the earlier
 field-based result to cyclic prime-power groups and nonabelian groups,
-with arbitrary correlations among the noise layers. Upper
-semicomputability for general rational MACs remains open.
+with arbitrary correlations among the noise layers. For deterministic switching, the proof also covers arbitrary subgroup cosets in solvable groups and normal subgroup cosets in all finite groups. Upper semicomputability for general rational MACs remains open.
 
 ## Approach
 
@@ -49,6 +48,12 @@ decoding has to account for a conjugation by previously decoded noise.
    This yields uniform ray computability in this class. For deterministic
    regular switching, it applies whenever the partitions consist of
    cosets of normal subgroups of one common finite solvable group.
+
+3. **[proved]** In the deterministic model with output \((s,xK_s)\)
+   for left cosets, the formula of Claim 2 holds with
+   \(c_s=\log_2[G:K_s]\) when \(G\) is solvable and the \(K_s\)
+   are arbitrary subgroups. It also holds when \(G\) is arbitrary
+   finite and each \(K_s\) is normal.
 
 ## Details
 
@@ -249,6 +254,55 @@ given alphabets, after relabeling used outputs with their
 observed controller and quotient indices. The rational law
 of \(N_s\) is determined by the channel row at the identity.
 
+### Deterministic cosets without the quotient hypotheses
+
+Suppose first that \(G\) is solvable, with the elementary abelian
+normal series above, and allow \(K_s\) to be nonnormal. After decoding
+the source prefix \(x_{<j}\) of a coordinate, the receiver can
+left-translate its known coset and intersect it with \(G_j\).
+The result is
+\[
+  (x_{<j}^{-1}xK_s)\cap G_j=x_{\ge j}(K_s\cap G_j).
+\]
+Its image in the elementary abelian group \(V_j\) is the coset of
+the subspace \(D_{s,j}=(K_s\cap G_j)G_{j+1}/G_{j+1}\)
+specified by the current source digit. The observable label
+thus supplies the linear quotient \(V_j\to V_j/D_{s,j}\)
+with zero noise. The layer construction above applies, and
+the output alphabet sizes telescope:
+\[
+ \prod_j |V_j/D_{s,j}|
+ =\prod_j\frac{[G_j:G_{j+1}]}{[K_s\cap G_j:K_s\cap G_{j+1}]}
+ =[G:K_s].
+\]
+This proves the first deterministic extension.
+
+For arbitrary finite \(G\) and normal \(K_s\), choose a chief series
+of \(G\), so that \(G_j/G_{j+1}\) has no nontrivial proper subgroup
+normal in \(G/G_{j+1}\). Such a series is obtained by successively
+choosing maximal proper \(G\)-normal subgroups. Each state either
+reveals the entire current factor or erases it. Indeed the kernel
+of the induced map on that factor is normal under the action of
+\(G\), so it is trivial or the whole factor. In place of a field
+structure on the factor group, fix an arbitrary bijection from its
+underlying set to the product of field alphabets given by the
+prime factorization of its cardinality. When the factor is revealed
+the receiver can invert the quotient isomorphism and learn all these
+field coordinates. In the erased positions it receives none.
+Independent random linear maps over these fields therefore give the
+same full-rate erasure construction at each layer. In more detail,
+if \(n_j\) positions reveal the factor, a linear code of dimension
+\(k<n_j\dim V\) on a field component \(V\) has a nonzero difference
+in the kernel with probability at most \(p^{k-n_j\dim V}\).
+With fixed strict rate slack the bound decays exponentially.
+A good controller word has simultaneous injectivity on every
+layer, and a single fixed data encoder works for at least half
+of the controller type by the same averaging argument. The per-state
+product of visible factor sizes is \([G:K_s]\), by applying the
+normal series to \(G/K_s\). The converse for both extensions
+uses only the number of cosets at each state and the revealed
+controller, as before.
+
 ## Verification
 
 I checked the group product and normal subgroup quantifiers,
@@ -266,8 +320,8 @@ No Lean formalization is claimed.
 The wrapper certifies that some rate is achievable from a
 finite code. It cannot certify that all longer codes lie
 below a given ray threshold. Lower and upper semicomputability
-remain different tasks. For regular partitions, the normal
-series works only with compatible quotient maps; the six-symbol
+remain different tasks. For general regular partitions, the normal
+series still requires a common group representation. The six-symbol
 example in the prior attempts has intersecting nested blocks
 of sizes two and three and can have no common group
 identification. Neither result settles that example or the
@@ -293,6 +347,7 @@ I searched for “regular semi-noisy multiple access solvable group,”
 MAC finite-code computability amplification.” The group-code literature
 addresses algebraic encoders and multilevel point-to-point coding.
 I found no statement of the solvable-quotient deterministic
-maximal-error region with the conditional conjugation step. The
+maximal-error region with the conditional conjugation step, or of
+the two deterministic subgroup-coset extensions. The
 finite-code wrapper combines standard concentration and greedy
 Hamming packing for the precise frozen rational-ray query.
