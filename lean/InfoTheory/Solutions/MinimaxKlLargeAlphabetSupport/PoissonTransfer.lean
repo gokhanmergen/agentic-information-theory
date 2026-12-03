@@ -1,11 +1,15 @@
 import InfoTheory.Solutions.MinimaxKlLargeAlphabetSupport.Normalization
-import Mathlib.Probability.Distributions.Poisson.PoissonLimitThm
+import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.Data.Nat.Choose.Bounds
+import Mathlib.Probability.Distributions.Poisson.Basic
 
 /-!
 # Fixed-sample transfer for scalar KL count rules
 
 The exact one-symbol reduction uses the generating polynomial of the
-multinomial sample. The resulting scalar expectations use binomial weights.
+multinomial sample. On bounded intensity intervals, one-sided exponential
+tilting compares binomial and Poisson scalar risk. For large intensities, a
+uniform bound on finite modifications of add-one is sufficient.
 -/
 
 open scoped BigOperators Topology
@@ -472,5 +476,226 @@ theorem binomialScalarRisk_le_tilt {M n : ℕ} {f : ℕ → ℝ} (hf : ∀ j, 0 
     _ ≤ _ := mul_le_mul_of_nonneg_left
       (add_le_add le_rfl (mul_le_mul_of_nonneg_left hAction (sub_nonneg.mpr ht')))
       (Real.exp_nonneg _)
+
+/-- The add-one fixed-sample scalar risk is bounded at all intensities. -/
+theorem binomialScalarRisk_add_one_le {n : ℕ} {x : ℝ}
+    (hn : 0 < n) (hx : 0 ≤ x) (hxn : x ≤ n) :
+    binomialScalarRisk (fun j => (j : ℝ) + 1) n x ≤ 1 := by
+  let p := x / (n : ℝ)
+  let E := binomialCountAverage n p (fun j => 1 / ((j : ℝ) + 1))
+  have hp₀ : 0 ≤ p := div_nonneg hx (Nat.cast_nonneg _)
+  have hn' : (0 : ℝ) < n := by exact_mod_cast hn
+  have hp₁ : p ≤ 1 := (div_le_iff₀ hn').2 (by simpa)
+  have hxp : (n : ℝ) * p = x := by dsimp [p]; field_simp
+  have hE₀ : 0 ≤ E := Finset.sum_nonneg fun j _ =>
+    mul_nonneg (binomialCountMass_nonneg hp₀ hp₁) (by positivity)
+  have hE : x * E ≤ 1 := by
+    calc
+      _ ≤ ((n : ℝ) + 1) * p * E := by
+        apply mul_le_mul_of_nonneg_right _ hE₀
+        linarith only [hxp, hp₀]
+      _ = 1 - (1 - p)^(n + 1) := binomialCountAverage_inv_succ n p
+      _ ≤ 1 := sub_le_self _ (pow_nonneg (sub_nonneg.mpr hp₁) _)
+  have hmean := binomialCountAverage_mean n p
+  rw [hxp] at hmean
+  have hcalc :
+      (∑ j ∈ Finset.range (n+1), binomialCountMass n p j *
+        (x*x*(1/((j:ℝ)+1)) + ((j:ℝ)+1) - 2*x)) =
+          x*x*E + binomialCountAverage n p (fun j => (j : ℝ)) + 1 - 2*x := by
+    calc
+      _ = ∑ j ∈ Finset.range (n+1), ((x*x) * (binomialCountMass n p j * (1/((j:ℝ)+1))) +
+          binomialCountMass n p j * (j : ℝ) + binomialCountMass n p j -
+          (2*x) * binomialCountMass n p j) := by
+        exact Finset.sum_congr rfl fun _ _ => by ring
+      _ = _ := by
+        simp only [Finset.sum_sub_distrib, Finset.sum_add_distrib, ← Finset.mul_sum,
+          binomialCountMass_sum, mul_one, E, binomialCountAverage]
+  unfold binomialScalarRisk binomialCountAverage
+  refine (Finset.sum_le_sum (fun j _ => mul_le_mul_of_nonneg_left
+    (scalarLoss_le_inv hx (by positivity)) (binomialCountMass_nonneg hp₀ hp₁))).trans ?_
+  rw [hcalc, hmean]
+  nlinarith only [mul_le_mul_of_nonneg_left hE hx]
+
+private theorem binomialScalarRisk_bounded {M : ℕ} {f : ℕ → ℝ}
+    (hf : ∀ j, 0 < f j) (hmod : ∀ j, M ≤ j → f j = (j : ℝ) + 1) :
+    ∃ D : ℝ, ∀ n : ℕ, 0 < n → ∀ x : ℝ, 0 ≤ x → x ≤ n → binomialScalarRisk f n x ≤ D := by
+  let cap (j : ℕ) : ℝ := |f j - ((j : ℝ) + 1)| +
+    |Real.log (((j : ℝ) + 1) / f j)| * (Real.exp j * ((j : ℝ) + 1))
+  refine ⟨1 + ∑ j ∈ Finset.range M, cap j, fun n hn x hx hxn => ?_⟩
+  let p : ℝ := x / n
+  have hp₀ : 0 ≤ p := div_nonneg hx (Nat.cast_nonneg _)
+  have hp₁ : p ≤ 1 := (div_le_iff₀ (by exact_mod_cast hn : (0:ℝ) < n)).2 (by simpa)
+  have hCap₀ (j : ℕ) : 0 ≤ cap j := by dsimp [cap]; positivity
+  have hP (j : ℕ) : poissonCountMass x j ≤ 1 := by
+    have h := poissonCountMass_hasSum hx
+    exact (h.summable.le_tsum j (fun i _ => poissonCountMass_nonneg hx i)).trans_eq h.tsum_eq
+  have hW (j : ℕ) (hj : j ≤ n) :
+      x * binomialCountMass n p j ≤ Real.exp j * ((j : ℝ) + 1) := by
+    calc
+      _ ≤ x * (Real.exp ((j : ℝ) * p) * poissonCountMass x j) :=
+        mul_le_mul_of_nonneg_left (binomialCountMass_le_exp_mul_poisson hn hj hx hxn) hx
+      _ = Real.exp ((j : ℝ) * p) * (poissonCountMass x (j+1) * ((j : ℝ) + 1)) := by
+        rw [poissonCountMass_succ]
+        ring
+      _ ≤ _ := mul_le_mul (Real.exp_le_exp.mpr (mul_le_of_le_one_right (Nat.cast_nonneg _) hp₁))
+        (mul_le_of_le_one_left (by positivity) (hP _))
+        (mul_nonneg (poissonCountMass_nonneg hx _) (by positivity)) (Real.exp_nonneg _)
+  have hBound (j : ℕ) (hj : j ≤ n) :
+      binomialCountMass n p j * actionChange f x j ≤ if j < M then cap j else 0 := by
+    split_ifs with h
+    · have hm₀ : 0 ≤ binomialCountMass n p j := binomialCountMass_nonneg hp₀ hp₁
+      have h1 : binomialCountMass n p j * (f j - ((j : ℝ) + 1)) ≤ |f j - ((j : ℝ) + 1)| :=
+        (mul_le_mul_of_nonneg_left (le_abs_self _) hm₀).trans
+          (mul_le_of_le_one_left (abs_nonneg _) (binomialCountMass_le_one hp₀ hp₁))
+      have h2 : (x * binomialCountMass n p j) * Real.log (((j : ℝ) + 1) / f j) ≤
+          (Real.exp j * ((j : ℝ) + 1)) * |Real.log (((j : ℝ) + 1) / f j)| :=
+        (mul_le_mul_of_nonneg_left (le_abs_self _) (mul_nonneg hx hm₀)).trans
+          (mul_le_mul_of_nonneg_right (hW j hj) (abs_nonneg _))
+      dsimp only [actionChange, cap]
+      nlinarith only [h1, h2]
+    · rw [actionChange_eq_zero (hmod j (Nat.le_of_not_gt h)), mul_zero]
+  have hRest :
+      (∑ j ∈ Finset.range (n+1), binomialCountMass n p j * actionChange f x j) ≤
+        ∑ j ∈ Finset.range M, cap j := by
+    refine (Finset.sum_le_sum (fun j hj => hBound j (Nat.le_of_lt_succ
+      (Finset.mem_range.mp hj)))).trans ?_
+    rw [← Finset.sum_filter]
+    exact Finset.sum_le_sum_of_subset_of_nonneg (fun j hj =>
+      Finset.mem_range.mpr (Finset.mem_filter.mp hj).2) (fun j _ _ => hCap₀ j)
+  have hBase := binomialScalarRisk_add_one_le hn hx hxn
+  unfold binomialScalarRisk binomialCountAverage at hBase ⊢
+  simp_rw [scalarLoss_eq_add_one_add_change hf hx, mul_add]
+  rw [Finset.sum_add_distrib]
+  exact add_le_add hBase hRest
+
+/-- A Poisson affine bound gives arbitrarily small additive slack on each
+bounded intensity interval for all sufficiently large fixed sample sizes. -/
+theorem eventually_binomialScalarRisk_le_on_bounded {M : ℕ} {f : ℕ → ℝ}
+    (hf : ∀ j, 0 < f j) (hmod : ∀ j, M ≤ j → f j = (j : ℝ) + 1)
+    {A B R ε : ℝ} (hB : 0 ≤ B) (hR : 0 ≤ R) (hε : 0 < ε)
+    (hPo : ∀ x : ℝ, 0 ≤ x → poissonScalarRisk f x ≤ A + B*x) :
+    ∀ᶠ n : ℕ in atTop, 0 < n ∧ ∀ x : ℝ, 0 ≤ x → x ≤ n → x ≤ R →
+      binomialScalarRisk f n x ≤ A + B*x + ε := by
+  obtain ⟨C, hC, hfC⟩ := finite_add_one_action_bound hf hmod
+  let q (n : ℕ) : ℝ := R / n
+  let d (n : ℕ) : ℝ := R * (Real.exp (q n) - 1)
+  let err (n : ℕ) : ℝ :=
+    (Real.exp (d n) - 1) * (A + B*R) +
+      Real.exp (d n) * (B*d n + q n*(R+d n+C))
+  have hq_lim : Tendsto q atTop (𝓝 0) := by
+    simpa only [q, div_eq_mul_inv, one_mul, mul_zero] using
+      (tendsto_one_div_atTop_nhds_zero_nat (𝕜 := ℝ)).const_mul R
+  have hd_lim : Tendsto d atTop (𝓝 0) := by
+    have hExp := Real.continuous_exp.continuousAt.tendsto.comp hq_lim
+    simpa only [d, Function.comp_def, Real.exp_zero, sub_self, mul_zero] using
+      (hExp.sub_const 1).const_mul R
+  have hed_lim : Tendsto (fun n => Real.exp (d n)) atTop (𝓝 1) := by
+    simpa only [Function.comp_def, Real.exp_zero] using
+      Real.continuous_exp.continuousAt.tendsto.comp hd_lim
+  have herr_lim : Tendsto err atTop (𝓝 0) := by
+    have h1 := (hed_lim.sub_const 1).mul_const (A + B*R)
+    have h2 := hed_lim.mul ((hd_lim.const_mul B).add
+      (hq_lim.mul ((hd_lim.const_add R).add_const C)))
+    simpa only [err, sub_self, zero_mul, mul_zero, zero_add, add_zero] using h1.add h2
+  filter_upwards [eventually_gt_atTop (0 : ℕ), herr_lim.eventually (gt_mem_nhds hε)]
+    with n hn herr
+  refine ⟨hn, fun x hx hxn hxR => ?_⟩
+  let y := x * Real.exp (x / n)
+  let t := Real.exp (-(x / n))
+  have hn' : (0 : ℝ) < n := by exact_mod_cast hn
+  have hy : 0 ≤ y := mul_nonneg hx (Real.exp_nonneg _)
+  have hp : 0 ≤ x / (n : ℝ) := div_nonneg hx hn'.le
+  have hpq : x / (n : ℝ) ≤ q n := div_le_div_of_nonneg_right hxR hn'.le
+  have hd0 : 0 ≤ d n := mul_nonneg hR
+    (sub_nonneg.mpr (Real.one_le_exp_iff.mpr (hp.trans hpq)))
+  have hyx : y - x ≤ d n := by
+    have hxp := mul_le_mul hxR
+      (sub_le_sub_right (Real.exp_le_exp.mpr hpq) 1)
+      (sub_nonneg.mpr (Real.one_le_exp_iff.mpr hp)) hR
+    dsimp only [y, d]
+    nlinarith only [hxp]
+  have ht0 : 0 ≤ 1 - t := sub_nonneg.mpr (Real.exp_le_one_iff.mpr (neg_nonpos.mpr hp))
+  have htq : 1 - t ≤ q n := by
+    have h := Real.add_one_le_exp (-(x / (n : ℝ)))
+    dsimp only [t]
+    linarith only [h, hpq]
+  have hLoss0 : 0 ≤ poissonScalarRisk f y := by
+    unfold poissonScalarRisk
+    exact tsum_nonneg fun j => mul_nonneg (poissonCountMass_nonneg hy j)
+      (scalarLoss_nonneg hy (hf j))
+  have hbnd : poissonScalarRisk f y + (1-t)*(y+C) ≤
+      (A+B*x) + (B*d n + q n*(R+d n+C)) := by
+    have h1 := hPo y hy
+    have h2 := mul_le_mul_of_nonneg_left hyx hB
+    have h3 : (1-t)*(y+C) ≤ q n*(R+d n+C) :=
+      mul_le_mul htq (by linarith only [hyx, hxR]) (by linarith) (hp.trans hpq)
+    linarith only [h1, h2, h3]
+  have hErr : err n < ε := herr
+  calc
+    _ ≤ Real.exp (y-x) * (poissonScalarRisk f y + (1-t)*(y+C)) :=
+      binomialScalarRisk_le_tilt hf hmod hfC hn hx hxn
+    _ ≤ Real.exp (d n) * ((A+B*x) + (B*d n + q n*(R+d n+C))) :=
+      mul_le_mul (Real.exp_le_exp.mpr hyx) hbnd
+        (add_nonneg hLoss0 (mul_nonneg ht0 (add_nonneg hy hC))) (Real.exp_nonneg _)
+    _ = A+B*x + ((Real.exp (d n)-1)*(A+B*x) +
+          Real.exp (d n)*(B*d n + q n*(R+d n+C))) := by ring
+    _ ≤ A+B*x + err n := by
+      unfold err
+      exact add_le_add le_rfl (add_le_add
+        (mul_le_mul_of_nonneg_left (add_le_add le_rfl (mul_le_mul_of_nonneg_left hxR hB))
+          (sub_nonneg.mpr (Real.one_le_exp_iff.mpr hd0))) le_rfl)
+    _ ≤ _ := add_le_add le_rfl hErr.le
+
+/-- Transfer the affine majorant on the whole fixed-sample intensity range.
+Positive slack in the slope absorbs the bounded high-intensity risk. -/
+theorem eventually_binomialScalarRisk_le_of_poisson_affine {M : ℕ} {f : ℕ → ℝ}
+    (hf : ∀ j, 0 < f j) (hmod : ∀ j, M ≤ j → f j = (j : ℝ) + 1)
+    {A B ε : ℝ} (hA : 0 ≤ A) (hB : 0 ≤ B) (hε : 0 < ε)
+    (hPo : ∀ x : ℝ, 0 ≤ x → poissonScalarRisk f x ≤ A+B*x) :
+    ∀ᶠ n : ℕ in atTop, 0 < n ∧ ∀ x : ℝ, 0 ≤ x → x ≤ n →
+      binomialScalarRisk f n x ≤ (A+ε) + (B+ε)*x := by
+  obtain ⟨D, hD⟩ := binomialScalarRisk_bounded hf hmod
+  let R := 1 + max D 0 / ε
+  have hR : 0 ≤ R := by dsimp [R]; positivity
+  have hDR : D ≤ ε * R := by
+    have h : ε * R = ε + max D 0 := by dsimp [R]; field_simp
+    rw [h]
+    linarith only [le_max_left D (0 : ℝ), hε]
+  filter_upwards [eventually_binomialScalarRisk_le_on_bounded hf hmod hB hR hε hPo]
+    with n hn
+  refine ⟨hn.1, fun x hx hxn => ?_⟩
+  by_cases hxR : x ≤ R
+  · have hp := hn.2 x hx hxn hxR
+    nlinarith only [hp, mul_nonneg hε.le hx]
+  · have h := hD n hn.1 x hx hxn
+    nlinarith only [h, hDR, mul_le_mul_of_nonneg_left (le_of_not_ge hxR) hε.le,
+      hA, hε.le, mul_nonneg hB hx]
+
+/-- Transfer an affine Poisson scalar-risk majorant to the exact frozen minimax
+risk for 2n letters, with arbitrary slack in nats. -/
+theorem eventually_minimaxKLRisk_two_le_of_poisson_affine {M : ℕ} {f : ℕ → ℝ}
+    (hf : ∀ j, 0 < f j) (hmod : ∀ j, M ≤ j → f j = (j : ℝ) + 1)
+    {A B ε : ℝ} (hA : 0 ≤ A) (hB : 0 ≤ B) (hε : 0 < ε)
+    (hPo : ∀ x : ℝ, 0 ≤ x → poissonScalarRisk f x ≤ A+B*x) :
+    ∀ᶠ n : ℕ in atTop, minimaxKLRisk (2*n) n ≤ (2*A+B+ε) / Real.log 2 := by
+  let e := ε / 3
+  have he : 0 < e := by dsimp [e]; positivity
+  filter_upwards [eventually_binomialScalarRisk_le_of_poisson_affine hf hmod hA hB he hPo]
+    with n hn
+  have hn' : (0 : ℝ) < n := by exact_mod_cast hn.1
+  have hmin := minimaxKLRisk_le_of_affine_count_risk (k := 2*n)
+    (Nat.mul_pos (by decide) hn.1) hn.1 f hf (A+e) (B+e) fun P a => by
+      have hp := P.nonneg a
+      have hp1 := InfoTheory.Bridge.pmf_le_one P a
+      rw [countOcc_average_eq_binomial P a (fun j => scalarLoss ((n : ℝ) * P.pmf a) (f j))]
+      have h := hn.2 ((n : ℝ) * P.pmf a) (mul_nonneg hn'.le hp)
+        (mul_le_of_le_one_right hn'.le hp1)
+      have hs : (n : ℝ) * P.pmf a / n = P.pmf a := by field_simp
+      simpa only [binomialScalarRisk, hs] using h
+  refine hmin.trans_eq ?_
+  push_cast
+  dsimp [e]
+  field_simp
+  ring
 
 end InfoTheory.Solutions.MinimaxKlLargeAlphabetSupport
