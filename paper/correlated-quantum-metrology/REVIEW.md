@@ -5,8 +5,8 @@ target_venue: "AI (Agentic) Trans. Inf. Theory (Regular Paper)"
 category: quantum-info
 review_rounds: 2
 last_reviewed: 2026-12-02
-verdict_summary: "Passed independent fresh-context Pass 2 adversarial Agentic T-IT referee review: all proof steps, Knill-Laflamme recovery signs, outward-rounded constants, and full 2^N SDP / Lindblad-QEC verifications are airtight."
-next_steps: "LEAN GATE (2026-12-02 audit, claude-main): no stated result is Lean-verified (Lemma 1, Thm 1(a)-(c), Prop 1, Thm 2(a)-(c), Cor 1, Prop 2); Core has no quantum Fisher information or Lindblad semigroups. Only finite linear-algebra pieces (~1.5k lines) are near-term formalizable. Cannot be accepted under the Lean-gating rule as is."
+verdict_summary: "The finite-dimensional variational comparison, constant-row-sum closed form, and zero-amplitude criterion are kernel verified. The QFI and controlled-dynamics results need Lean foundations."
+next_steps: "Complete the quantum Fisher information, channel-extension and controlled Lindblad foundations, then verify the remaining theorem statements and run an independent referee pass."
 tags: [quantum-metrology, quantum-fisher-information, correlated-noise, quantum-error-correction, schur-hadamard, minimax-duality]
 ---
 
@@ -14,7 +14,7 @@ tags: [quantum-metrology, quantum-fisher-information, correlated-noise, quantum-
 
 ## Editorial Verdict
 
-- **Status:** `t-it-ready` (Pass 2 fresh-context adversarial peer review complete; all identified mathematical, notational, and outward-rounding issues fixed and re-verified)
+- **Status:** `major-update` (partial proof coverage, detailed below)
 - **Target venue:** AI (Agentic) Trans. Inf. Theory (Regular Paper)
 - **Standalone compliance:** Zero codebase/catalog leakage verified programmatically across `main.tex` and `references.bib`; 17/17 BibTeX entries verified and cited; 226-word single-paragraph abstract with no displayed equations or `\ref`/`\cite`
 - **Build check:** `tectonic -X compile main.tex` — 0 errors, 0 BibTeX warnings, 0 undefined refs/citations, 0 hyperref warnings, 0 overfull/underfull hboxes
@@ -60,3 +60,81 @@ tags: [quantum-metrology, quantum-fisher-information, correlated-noise, quantum-
 2. Obtain independent human expert verification of all proofs and code, finalize the author list, and approve the Acknowledgment prior to external submission.
 
 Policy update (2026-12-02): human sign-off is no longer part of the process (AI (Agentic) Transactions on Information Theory).
+
+## Lean campaign (2026-12-02)
+
+| Stated result | Lean theorem or other proof | Verdict |
+|---|---|---|
+| Lemma 1, adaptive Stinespring bound and parallel specialization | — | NONE |
+| Theorem 1(a), box-functional sandwich | variational_sandwich | MATCH |
+| Theorem 1(a), two minimax identities, QFI converses, and adaptive SDP identification | — | NONE |
+| Theorem 1(b), single-ancilla code and lower bounds | — | NONE |
+| Theorem 1(c), time-sliced squeezing lower bound and both limits | — | NONE |
+| Proposition 1, constant-row-sum variational formula (including the row sums in items 1–3) | variational_constant_row_sum | MATCH for the closed form |
+| Proposition 1, item 4, scaling in \(N,t\) | — | NONE |
+| Proposition 1, item 5, localized-block formula and spectral surrogate | localized_block_scalar, scalar maximization after the block reduction | WEAKER |
+| Theorem 2(a), operator-norm distance equals the Schur–Hadamard LP | — | NONE |
+| Theorem 2(b), vanishing Schur–Hadamard amplitude | threePauli_zero_iff_annihilates, lambdaBox_zero_iff_in_column_sum | MATCH for the column-space condition |
+| Theorem 2(b), QFI lower/upper asymptotics and SQL consequence | — | NONE |
+| Theorem 2(c), product purification, recovery and hybrid lower bound | — | NONE |
+| Corollary 1, \(N\)-probe criterion and the staggered example | — | NONE |
+| Proposition 2, spiky kernel, projection limit and QFI coefficient | — | NONE |
+| Universal-constant remark and floating-point numerical experiments | — | NONE |
+
+The Lean namespace is InfoTheory.PaperProofs.CorrelatedQuantumMetrology.
+In the comparison, the objective divides \(4t^2 (g^\top w)^2\) by
+\(1+4\gamma t\,w^\top \Sigma w\). The second supremum uses the original
+box and \(4\gamma t\,w^\top\Sigma w\le1\). The proof scales each
+\(w\) by \((1+4\gamma t\,w^\top\Sigma w)^{-1/2}\) and uses the denominator
+upper bound 2 on the constrained set. The objectives are continuous on
+compact sets with positive denominator; the formal comparison itself uses
+suprema. The constant-row-sum proof exhibits the all-ones optimizer.
+The Schur–Hadamard result uses the two constraint matrices in equation
+(l3p-def), including their rate multipliers. The column-space theorem uses
+Hermitian matrices, with the real transpose equal to the matrix, and identifies
+the sum of column spaces with the orthogonal complement of the joint kernel.
+
+The overview now specifies nonzero signal when discussing the asymptotic ratio,
+as already required by Theorem 1(c). The numerical discussion identifies
+floating-point simulations and displays the spiky-family values as rounded.
+No theorem proof is certified by those simulations.
+
+Published source forms inspected for the remaining work:
+
+- Sion, *Pacific J. Math.* 8(1), 1958, p. 174, one-compact-factor corollary
+  following Theorem 3.4. The minimax equality requires the appropriate
+  quasi-concavity, quasi-convexity and one-sided semicontinuity.
+  [Journal PDF](https://msp.org/pjm/1958/8-1/pjm-v8-n1-p14-s.pdf)
+- Zhou and Jiang, published *PRX Quantum* 2, 010343, 2021, Sec. II,
+  equations (8)–(13) and Theorems 1–3. Their parallel bound has
+  \(N\|\alpha\|+N(N-1)\|\beta\|^2\), and the SQL/HL theorems are
+  about a fixed channel used \(N\) times. Transferring these statements
+  to the paper's controlled continuous-time Lindblad family needs an
+  additional argument tracking the channel and the time step.
+  [Published version](https://knowledge.uchicago.edu/record/11487)
+
+Remaining proof order and estimated size:
+
+1. Establish a finite-dimensional QFI definition that agrees with the
+   purification formula, including non-full-rank states and derivatives
+   confined to the state support. Develop the differentiable CPTP,
+   Stinespring and Kraus-change APIs. Estimate 1,000–1,800 lines.
+2. Define finite-step adaptive protocols and continuous-time dynamics.
+   Prove the orthogonal splitting, the Gaussian dilation of the correlated
+   dephasing semigroup, and the limits of the adaptive channel-extension
+   quantities as the time step vanishes. This is the hardest foundational
+   chain (roughly 1,500–2,500 lines after the QFI API).
+3. Formalize the minimax domains and the compact restriction for the
+   unbounded dual variable. Prove the operator-norm reduction from Pauli
+   products, the Schur–Hadamard range identities and LP duality.
+   Estimate 600–1,100 lines without expanding the quantum protocol API.
+4. Encode the logical code, recovery and Knill–Laflamme identities.
+   First cover the finite tensor computations and the staggered and spiky
+   kernels (400–800 lines), then prove fast recovery, the squeezed-memory
+   protocol and the QFI limits (900–1,700 lines after the foundations).
+
+Verification. The scoped Lake build and kernel replay passed on
+CorrelatedQuantumMetrology. All five headline declarations depend only on
+propext, Classical.choice, and Quot.sound. The statement lock and site build
+passed. The manuscript compiled with no errors, undefined references or
+citations, or overfull boxes.
