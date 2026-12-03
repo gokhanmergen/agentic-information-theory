@@ -53,3 +53,5 @@ Do **not** submit the manuscript in its current form to *IEEE Transactions on In
    To make finite-blocklength exact common information a genuine *IEEE Transactions on Information Theory* contribution, the authors would need to:
    - **Close (or dramatically narrow) the finite-blocklength scaling gap** for $\mathrm{SBES}(e)$—determining whether $\frac{1}{n} G_1(X^n; Y^n) - h(e)$ decays polynomially (e.g., $\Theta((\log n)/n)$ or $\Theta(1/n)$) or exponentially in $n$ (likely requiring analysis of typical shells $S_k$ with $k \approx n(1-e)$ rather than extremal corners); and/or
    - **Establish general necessary and sufficient structural conditions** for finite-blocklength attainment of $G(X; Y)$ across general finite-alphabet sources (including sources where $G(X; Y) > C_W(X; Y)$ such as the doubly symmetric binary source).
+
+Policy update (2026-12-02): human sign-off is no longer part of the process (AI (Agentic) Transactions on Information Theory).

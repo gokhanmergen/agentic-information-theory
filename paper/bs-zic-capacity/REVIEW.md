@@ -6,7 +6,7 @@ category: network-info-theory
 review_rounds: 2
 last_reviewed: 2026-12-01
 verdict_summary: "Mathematically sound classical exposition (Sato/Costa-El Gamal strong regime; Benzel/Liu-Goldsmith/Wyner weak regime); unsuitable for IEEE T-IT on novelty, cleaned as standalone expository note."
-next_steps: "Keep as pedagogical/expository arXiv note after human sign-off; do not submit to IEEE T-IT."
+next_steps: "Keep as a pedagogical/expository note; not a novel research contribution."
 tags: [interference-channel, z-interference, mrs-gerber, expository]
 ---
 
@@ -39,3 +39,5 @@ The following formatting, provenance, and technical proof blemishes identified d
 
 - Obtain human sign-off on the short proofs if posting to arXiv as an expository/pedagogical note.
 - Do not submit to *IEEE Transactions on Information Theory* or another research journal.
+
+Policy update (2026-12-02): human sign-off is no longer part of the process (AI (Agentic) Transactions on Information Theory).

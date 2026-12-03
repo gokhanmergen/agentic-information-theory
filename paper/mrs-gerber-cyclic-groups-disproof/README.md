@@ -1,10 +1,10 @@
 # Disproof of the Generalized Mrs. Gerber's Lemma Conjecture for Composite Cyclic and Finite Abelian Groups
 
-**Plain-language summary:** Mrs. Gerber's Lemma gives a sharp lower bound on the entropy of a sum of two independent binary random variables through a convex function. In a 2012 preprint, Jog and Anantharam conjectured that the analogous minimum sum-entropy function is convex for every finite abelian group, and they proved this for groups of order 2^n. This paper gives an elementary proof that the conjecture fails on the integers mod 6, where two incomparable subgroups (of orders 2 and 3) compete. Every stated result, including the general-group theorem, is also verified in the Lean 4 proof assistant. The paper also gives an exact second-order law for the minimum sum entropy just below every subgroup entropy threshold, which shows that convexity fails for an infinite family of composite cyclic and finite abelian groups. Independent work on odd orders is credited: 2015 numerics and a 2026 machine-checked archive on the integers mod 3, and a December 2026 preprint covering the integers mod 3 and other odd orders divisible by 3. None of it covers even orders such as 6, 10 or 12. Two independent referee passes found no mathematical errors. Human author sign-off remains before submission (see `REVIEW.md`).
+**Plain-language summary:** Mrs. Gerber's Lemma gives a sharp lower bound on the entropy of a sum of two independent binary random variables through a convex function. In a 2012 preprint, Jog and Anantharam conjectured that the analogous minimum sum-entropy function is convex for every finite abelian group, and they proved this for groups of order 2^n. This paper gives an elementary proof that the conjecture fails on the integers mod 6, where two incomparable subgroups (of orders 2 and 3) compete. Every stated result, including the general-group theorem, is also verified in the Lean 4 proof assistant. The paper also gives an exact second-order law for the minimum sum entropy just below every subgroup entropy threshold, which shows that convexity fails for an infinite family of composite cyclic and finite abelian groups. Independent work on odd orders is credited: 2015 numerics and a 2026 machine-checked archive on the integers mod 3, and a December 2026 preprint covering the integers mod 3 and other odd orders divisible by 3. None of it covers even orders such as 6, 10 or 12. Two independent referee passes found no mathematical errors.
 
 ## Overview
 
-This directory contains a draft manuscript prepared for the *IEEE Transactions on Information Theory* disproving the generalized Mrs. Gerber's Lemma convexity conjecture of Jog and Anantharam (2014) for composite cyclic groups and an infinite family of finite abelian groups.
+This directory contains a manuscript of the *AI (Agentic) Transactions on Information Theory* disproving the generalized Mrs. Gerber's Lemma convexity conjecture of Jog and Anantharam (2014) for composite cyclic groups and an infinite family of finite abelian groups.
 
 ## Main Results
 
@@ -25,4 +25,4 @@ From `paper/mrs-gerber-cyclic-groups-disproof/`:
 
 ## Editorial Status
 
-See `REVIEW.md` for the current editorial status (`t-it-ready`, pending the coordinator's build re-run and human sign-off), the paper-to-Lean verification table, and remaining pre-submission requirements.
+Accepted (AI (Agentic) Transactions on Information Theory); editorial status `t-it-ready`. See `REVIEW.md` for the paper-to-Lean verification table, the coordinator's Lean re-run item, and optional source checks.

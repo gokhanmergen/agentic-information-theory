@@ -6,7 +6,7 @@ category: statistical-info-theory
 review_rounds: 5
 last_reviewed: 2026-12-01
 verdict_summary: "All mathematics re-verified (exact certificates, 4th-order formulas checked numerically on the circulant and on a random 6-state kernel; fresh referee found no errors) and Theorem 1 appears new, but Corollary 1 is already due to Gu-Polyanskiy (CMP 2023, now credited) and the novelty of Theorem 3 Parts 1-2 against the continuous-time log-Sobolev literature (Rothaus 1985, Bakry-Gentil-Ledoux Sec. 5.7) is still unverified."
-next_steps: "Blocking: read Rothaus, J. Funct. Anal. 64(2):296-313 (1985), doi 10.1016/0022-1236(85)90079-5, Rothaus 1981 (JFA 42), Bakry-Gentil-Ledoux (2014) Sec. 5.7, and Saloff-Coste's St-Flour lectures (LNM 1665) for third/fourth-moment (kurtosis <= 3) conditions under alpha = lambda/2, and position Theorem 3 accordingly (claim novelty only for what survives, likely Parts 3-4 and the SDPI/ribbon setting). Then human author verification and sign-off."
+next_steps: "Blocking: read Rothaus, J. Funct. Anal. 64(2):296-313 (1985), doi 10.1016/0022-1236(85)90079-5, Rothaus 1981 (JFA 42), Bakry-Gentil-Ledoux (2014) Sec. 5.7, and Saloff-Coste's St-Flour lectures (LNM 1665) for third/fourth-moment (kurtosis <= 3) conditions under alpha = lambda/2, and position Theorem 3 accordingly (claim novelty only for what survives, likely Parts 3-4 and the SDPI/ribbon setting)."
 tags: [strong-data-processing, hypercontractivity, bonami-beckner, circulant-channels, spectral-analysis]
 ---
 
@@ -103,3 +103,5 @@ All mathematical, framing, and bibliographic issues identified in review have be
 1. **Blocking:** read Rothaus 1985 (JFA 64(2):296–313), Rothaus 1981, Bakry–Gentil–Ledoux §5.7 and Saloff-Coste (LNM 1665). Then state precisely which parts of Theorem 3 are new, citing the continuous-time fourth-moment results if they exist.
 2. Optional: decide on the three-state example (Section VI open question).
 3. Human author verification and sign-off.
+
+Policy update (2026-12-02): human sign-off is no longer part of the process (AI (Agentic) Transactions on Information Theory).

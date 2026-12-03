@@ -4,7 +4,7 @@
 
 ## Contents
 
-- `main.tex` — Standalone *IEEE Transactions on Information Theory* manuscript (`IEEEtran`, single-column `12pt` review layout).
+- `main.tex` — Standalone manuscript in *Transactions on Information Theory* format (`IEEEtran`, single-column `12pt` review layout).
 - `references.bib` — Complete IEEE-abbreviated BibTeX bibliography (17 verified references, 0 uncited).
 - `main.pdf` — Compiled manuscript (`tectonic -X compile main.tex`, 0 errors, 0 warnings, 0 overfull hboxes).
 - `code/verify_theorems.py` — Reproducible Python/CVXPY verification script checking all full $2^N$-dimensional SDPs, Sion minimax duals, Trotterized Lindblad--QEC simulations, and the spiky-kernel separation.
