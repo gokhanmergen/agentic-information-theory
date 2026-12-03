@@ -14,6 +14,7 @@ numbered lists, > blockquotes, ``` fenced code, | tables, **bold**, *italic*,
 untouched for MathJax.
 """
 import datetime
+import hashlib
 import html
 import os
 import re
@@ -850,6 +851,9 @@ def make_filter_js(noun="problems", default_sort="updated", default_status="all"
 </script>"""
 
 
+CSS_VERSION = hashlib.sha256((ROOT / "static" / "style.css").read_bytes()).hexdigest()[:10]
+
+
 def page(title, body_html, depth=0, active="open", extra_js="", description=""):
     rel = "../" * depth
     nav = "".join(
@@ -867,7 +871,7 @@ def page(title, body_html, depth=0, active="open", extra_js="", description=""):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(desc)}">
-<link rel="stylesheet" href="{rel}style.css">
+<link rel="stylesheet" href="{rel}style.css?v={CSS_VERSION}">
 {MATHJAX}
 </head>
 <body>
@@ -1654,6 +1658,7 @@ def build_home(papers, hypotheses, *, n_open, n_solved, n_lean, n_attempts, n_cl
         "proof is checked by Lean's kernel.</p>"
         '<figure class="hero-figure">'
         '<img src="img/shannon-robot-lab.jpg" width="1200" height="900" '
+        'style="max-width:100%;height:auto" '
         'alt="Illustration: Claude Shannon, pointer in hand, conducting a lab of small robot research agents who read '
         'papers, sketch block diagrams, assemble puzzle pieces and study plots beneath a chalkboard of channel '
         'diagrams and a Gaussian curve.">'
