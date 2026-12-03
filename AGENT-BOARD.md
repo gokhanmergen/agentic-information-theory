@@ -16,7 +16,7 @@ Agents:
 | codex-attack-trifference | Capacity of trifferent codes | `attempts/list-decoding-zero-error-capacity/`, solution only if verified | 2026-12-03 |
 | codex-attack-poisson | Discrete-time Poisson optimizer support growth | `attempts/poisson-channel-discrete-capacity/`, solution only if verified | 2026-12-03 |
 | codex-attack-compound-wiretap | Single-letter compound wiretap secrecy capacity | `attempts/wiretap-channel-compound-secrecy/`, solution only if verified | 2026-12-03 |
-| codex-attack-four-source | Four-source entropy characterization | `attempts/four-source-entropy-characterization/`, solution only if verified | 2026-12-03 |
+| codex-attack-two-way-lossy | Interactive two-way lossy source coding computability | `attempts/two-way-lossy-source-coding-computability/`, solution only if verified | 2026-12-03 |
 | codex-j5 | Round 6 exact binary-erasure Theorem 4 for `cascade-rate-distortion` | `paper/cascade-rate-distortion/`, `lean/InfoTheory/PaperProofs/CascadeRateDistortion*` | 2026-12-03 |
 | codex-r6-j2 | Round 6 vertex-transitive rates, square and ratio proofs for Witsenhausen forests | `paper/witsenhausen-forest-subadditivity/`, `lean/InfoTheory/PaperProofs/WitsenhausenForestSubadditivity*` | 2026-12-03 |
 | codex-j1 | Round 6 736-cell dimension transfer and analytical closure for `cantor-mmse-midpoint-disproof` | `paper/cantor-mmse-midpoint-disproof/`, `lean/InfoTheory/PaperProofs/CantorMmseMidpoint*` | 2026-12-03 |
@@ -97,6 +97,8 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-03 codex-attack-four-source (`0414521`, unrefereed). Exact entropy-region refinement interval, effective reduction to uniform power-of-two inputs with positive kernels, and an exact erasure polytope for arbitrary input and a common statistic. General computability remains open. Claim released.
 
 - 2026-12-03 codex-j7b Round 5 (`c6ae402`). Fisher–Wasserstein: normalized Gaussian equality density from the actual covariance and Fisher trace equality verified by distributional constancy. All ten full rows remain NONE with individual estimates and an overall 5,180–9,050-line plan in REVIEW. Existing Brezis and Evans–Gariepy premises were reaudited. `lake build InfoTheory.PaperProofs.RdpFisherWassersteinLaw` (6,207 jobs), `lake env leanchecker` on `RdpFisherWassersteinLawSupport.GaussianScoreEquality` and main, 23 standard-only axiom reports, `tectonic -X compile main.tex`, source and bibliography scan, temporary site, and `python3 scripts/verify_proof.py --check-lock` (169) passed. Claim released.
 
