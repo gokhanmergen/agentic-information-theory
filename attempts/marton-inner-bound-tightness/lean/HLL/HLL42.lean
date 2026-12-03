@@ -94,10 +94,10 @@ theorem hll_base_bounds :
   push_cast at l1 u1 l6 u6 l7 u7 l10 l2 l3 l4 u4 l5 u5 u8 u9
   refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> nlinarith
 
-/-- **HLL eq. (42), slackened, is true.** -/
-theorem hll42 : HLL42 := by
-  refine ⟨Fin 4 × (Fin 2 → Fin hllN), Fin 4, Fin 4, inferInstance, inferInstance, inferInstance,
-    liftLaw (N := hllN) hllPstar, ?_⟩
+/-- Explicit lower bound on the lifted Appendix-A witness, in nats. -/
+theorem hll42_witness :
+    (60168623 / 10 ^ 8 : ℝ) ≤
+      Real.log 2 * hllMarton (bcPow hllT 2) (liftLaw (N := hllN) hllPstar) := by
   have hlift := hllMarton_lift_ge (N := hllN) hllBase hllLam hllDelta Fin.castSucc
     hllLam_nonneg hllDelta_nonneg hllWeights_sum hllPstar
   have hT : bcPow (mixtureBC (N := hllN) hllBase hllLam hllDelta Fin.castSucc hllLam_nonneg
@@ -123,15 +123,21 @@ theorem hll42 : HLL42 := by
       Real.log 2 * e := by
     rw [← mul_min_of_nonneg _ _ hl2.le]
     ring
-  have hfin : (6016855 / 10 ^ 7 : ℝ) ≤ Real.log 2 * (hllLam ^ 2 * (min a b + c + d) +
+  have hfin : (60168623 / 10 ^ 8 : ℝ) ≤ Real.log 2 * (hllLam ^ 2 * (min a b + c + d) +
       2000000 * ((7544965692722250673722991439 / 25000000000000000000000000000000000 : ℚ) : ℝ) -
         e) := by
     rw [hkey, hlam]
     push_cast
     nlinarith [hmin, hc, hd, he, l2]
-  calc (6016855 / 10 ^ 7 : ℝ) ≤ _ := hfin
+  calc (60168623 / 10 ^ 8 : ℝ) ≤ _ := hfin
     _ ≤ Real.log 2 * hllMarton (bcPow hllT 2) (liftLaw hllPstar) :=
       mul_le_mul_of_nonneg_left hlift hl2.le
+
+/-- HLL eq. (42), at the threshold in the reduction. -/
+theorem hll42 : HLL42 := by
+  refine ⟨Fin 4 × (Fin 2 → Fin hllN), Fin 4, Fin 4, inferInstance, inferInstance, inferInstance,
+    liftLaw (N := hllN) hllPstar, ?_⟩
+  exact le_trans (by norm_num) hll42_witness
 
 /-- **The HLL disproof, reduced to HLL (40) alone.** -/
 theorem not_statements_of_hll40 (h40 : HLL40) :
@@ -141,5 +147,6 @@ theorem not_statements_of_hll40 (h40 : HLL40) :
 
 end InfoTheory.HLL
 
+#print axioms InfoTheory.HLL.hll42_witness
 #print axioms InfoTheory.HLL.hll42
 #print axioms InfoTheory.HLL.not_statements_of_hll40
