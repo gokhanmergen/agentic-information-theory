@@ -47,6 +47,8 @@ sign-off are required prior to submission.}}
 
 \markboth{Two-Regime Chernoff--KL Duality Under Switching Costs}{Two-Regime Chernoff--KL Duality Under Switching Costs}
 
+\setlength{\emergencystretch}{3em}
+
 \begin{document}
 \maketitle
 
@@ -181,7 +183,7 @@ Since the set of feasible canonical tree topologies (rooted trees of depth $\le 
 where $\pi(C) := \sum_{i \in C} \pi_i$. Taking the minimum over the finite set of feasible topologies establishes attainment of $\Vtree(\kappa)$.
 \end{IEEEproof}
 
-\begin{remark}
+\begin{remark}[Action revisits, not formally verified]
 Actions can genuinely be revisited \emph{across} branching nodes in an optimal tree: if $H_2, H_3$ are observationally equivalent at $a_0$ ($P_2^{a_0} = P_3^{a_0}$) and $H_2$ requires heavy dwell on $a_0$ while $H_3$ does not, an optimal tree may leave $a_0$ at zero dwell, probe $a_1$ to separate $H_2$ from $H_3$, and return to $a_0$ only along $H_2$'s branch. Hence the multiplicative bound $M|\calA|$ in Lemma~\ref{lem:pruning} is structurally tight up to constant factors, whereas an additive $M + |\calA|$ bound does not hold in general.
 \end{remark}
 
@@ -215,7 +217,7 @@ where positivity follows from $P_i^a \neq P_j^a$ and finiteness of $[M] \times \
 \end{equation*}
 so $\phi_{\varepsilon,\alpha}$ is strictly $\alpha$-reliable.
 
-\emph{Cost analysis:} Fix $i \in [M]$. For any $j \in H(u) \setminus H(v_r)$ at a branching node $u \in \calP_i(\calT^*)$, let $u^* \preceq u$ be a distinguishing ancestor ($P_i^{a(u^*)} \neq P_j^{a(u^*)}$) with Chernoff exponent minimizer $\theta^* \in (0, 1)$. Since $\int (dP_i^{a(u')})^{1-\theta^*} (dP_j^{a(u')})^{\theta^*} \le 1$ at every ancestor $u' \preceq u$ by H\"older's inequality, Markov's inequality on $\exp(-\theta^* S_{ij}^{\mathrm{probe}}(u))$ yields $\Prb_i[S_{ij}^{\mathrm{probe}}(u) \le 0] \le e^{-C_{\min} n_{\mathrm{probe}}} \le (L + e)^{-3}$. Taking a union bound over at most $M - 1$ branching nodes along $\calP_i(\calT^*)$ and at most $M - 1$ competitors gives total misbranch probability at most $M^2 (L + e)^{-3}$. Conditioned on following $\calP_i(\calT^*)$ to its leaf, the cumulative LLR against any $j \neq i$ has mean at least $(1+\varepsilon) L \sum_{u \in \calP_i} \tau^*(u) \DKL(P_i^{a(u)} \| P_j^{a(u)}) \ge (1+\varepsilon) L$ and variance $O(L)$ by~(A2). By Chebyshev's inequality, for $\alpha$ sufficiently small ($L' \le (1+\varepsilon/2) L$), leaf verification fails with probability $O(1/(\varepsilon^2 L)) = o(1)$. Upon entering the fresh-batch fallback, in each batch $r \ge 1$ the fresh LLR $\tilde{S}_{ij}^{(r)}$ has mean at least $m_0(r) d_{\min} B_\alpha \ge 2 L_r'$ and variance $O(m_0(r) B_\alpha) = O(L_r')$ by~(A2), so by Chebyshev's inequality batch $r$ fails under $H_i$ with probability $O(1/L_r') \le 1/2$ (for large $L$) independently of prior batches and of the entry state. Since batch $r$ costs $O(m_0(r) |\calA| (B_\alpha + \kappa L)) = O((L + \ln(r+1))/\varepsilon)$, the conditional expected fallback cost is at most $\sum_{r=1}^{\infty} 2^{-(r-1)} O((L + \ln(r+1))/\varepsilon) = O(L/\varepsilon)$ uniformly in the entry state. Multiplying by the $O(1/(\varepsilon^2 L))$ fallback probability gives $O(1/\varepsilon^3) = o(L)$ expected fallback cost. Meanwhile, probing adds at most $D_{\max} s_{\max} n_{\mathrm{probe}} = O(\ln L) = o(L)$ cost along $\calP_i(\calT^*)$. Hence
+\emph{Cost analysis:} Fix $i \in [M]$. For any $j \in H(u) \setminus H(v_r)$ at a branching node $u \in \calP_i(\calT^*)$, let $u^* \preceq u$ be a distinguishing ancestor ($P_i^{a(u^*)} \neq P_j^{a(u^*)}$) with Chernoff exponent minimizer $\theta^* \in (0, 1)$. Since $\int (dP_i^{a(u')})^{1-\theta^*} (dP_j^{a(u')})^{\theta^*} \le 1$ at every ancestor $u' \preceq u$ by H\"older's inequality, Markov's inequality on $\exp(-\theta^* S_{ij}^{\mathrm{probe}}(u))$ yields $\Prb_i[S_{ij}^{\mathrm{probe}}(u) \le 0] \le e^{-C_{\min} n_{\mathrm{probe}}} \le (L + e)^{-3}$. Taking a union bound over at most $M - 1$ branching nodes along $\calP_i(\calT^*)$ and at most $M - 1$ competitors gives total misbranch probability at most $M^2 (L + e)^{-3}$. Couple the traversal to a deterministic execution of $\calP_i(\calT^*)$ by assigning each node an independent observation tape under $H_i$ with the law of its action. On paths with no misbranch, the actual and deterministic leaf LLRs agree. The deterministic execution's LLR against any $j \neq i$ has mean at least $(1+\varepsilon) L \sum_{u \in \calP_i} \tau^*(u) \DKL(P_i^{a(u)} \| P_j^{a(u)}) \ge (1+\varepsilon) L$ and variance $O(L)$ by~(A2). By Chebyshev's inequality, for $\alpha$ sufficiently small ($L' \le (1+\varepsilon/2) L$), the unconditional probability of leaf verification failure along the correct path is $O(1/(\varepsilon^2 L)) = o(1)$. Upon entering the fresh-batch fallback, in each batch $r \ge 1$ the fresh LLR $\tilde{S}_{ij}^{(r)}$ has mean at least $m_0(r) d_{\min} B_\alpha \ge 2 L_r'$ and variance $O(m_0(r) B_\alpha) = O(L_r')$ by~(A2), so by Chebyshev's inequality batch $r$ fails under $H_i$ with probability $O(1/L_r') \le 1/2$ (for large $L$) independently of prior batches and of the entry state. Since batch $r$ costs $O(m_0(r) |\calA| (B_\alpha + \kappa L)) = O((L + \ln(r+1))/\varepsilon)$, the conditional expected fallback cost is at most $\sum_{r=1}^{\infty} 2^{-(r-1)} O((L + \ln(r+1))/\varepsilon) = O(L/\varepsilon)$ uniformly in the entry state. Multiplying by the $O(1/(\varepsilon^2 L))$ fallback probability gives $O(1/\varepsilon^3) = o(L)$ expected fallback cost. Meanwhile, probing adds at most $D_{\max} s_{\max} n_{\mathrm{probe}} = O(\ln L) = o(L)$ cost along $\calP_i(\calT^*)$. Hence
 \begin{align*}
   \limsup_{\alpha \to 0^+} \frac{\E_\pi[C_\tau]}{L}
   &\le \sum_{i=1}^M \pi_i \left[(1+\varepsilon)\sum_{u \in \calP_i} s(a(u))\tau^*(u)
@@ -327,6 +329,10 @@ Then:
 Under the full-information oracle: for $H_0$, staying at $a_0$ for dwell $1/2$ yields cost $0.50$, whereas switching to $a_1$ (or $a_2$) cannot improve upon $0.50$ because $\DKL(P_0^{a_1}\|P_1^{a_1}) = \DKL(P_0^{a_2}\|P_2^{a_2}) \approx 1.6843 < 2 = \DKL(P_0^{a_0}\|P_1^{a_0})$ and visiting both $a_1$ and $a_2$ already incurs switching cost $2\kappa = 0.50$ (plus positive dwell); hence $C_0^* = 0.50$ uniquely. Under $H_1$, switching $a_0 \to a_1$ and dwelling $1/10$ achieves $C_1^* = 0.25 + 0.10 = 0.35$, and symmetrically $C_2^* = 0.35$. Averaging yields $(0.50 + 0.35 + 0.35)/3 = 2/5 = 0.40$.
 
 In any deterministic switching tree $\calT$, $H_0$ is separable from $\{H_1, H_2\}$ at $a_0$ and satisfies $J_0(\calT) \ge C_0^* = 0.50$, with equality by staying at $a_0$. Since $P_1^{a_0} = P_2^{a_0}$, $H_1$ and $H_2$ cannot diverge at $a_0$: after a shared dwell $\tau_0 \ge 0$ at $a_0$, both must transition to the same first action $b_1 \in \{a_1, a_2\}$. By symmetry take $b_1 = a_1$. At $a_1$, $H_1$ and $H_2$ become separable: $H_1$ dwells $0.10$ on $a_1$ ($J_1 = \tau_0 + 0.35$), while $H_2$ either stays on $a_1$ for dwell $1/\DKL(P_2^{a_1}\|P_1^{a_1}) \approx 0.5937$ ($J_2 \approx \tau_0 + 0.8437$) or probes $a_1$ at zero dwell and switches $a_1 \to a_2$ to dwell $0.10$ on $a_2$ ($J_2 = \tau_0 + 0.25 + 0.25 + 0.10 = \tau_0 + 0.60$). Setting $\tau_0 = 0$ strictly minimizes all costs, yielding $(J_0, J_1, J_2) = (0.50, 0.35, 0.60)$ (tree $\calT_1$) and symmetrically $(0.50, 0.60, 0.35)$ (tree $\calT_2$). Thus $\Vtree(\kappa) = (0.50 + 0.35 + 0.60)/3 = 29/60$, and $\min_{\calT} \max_i J_i = 0.60$. Finally, flipping a fair coin at $a_0$ between $\calT_1$ and $\calT_2$ produces expected costs $(0.50, 0.475, 0.475)$, reducing the minimax cost from $0.60$ to $0.50$ (which is optimal among all randomized mixtures since $J_0(\calT) \ge 0.50$ for every tree $\calT$) while keeping the Bayesian average at $29/60$.
+
+The displayed approximations for $r^*$, the reverse divergence $d=1/r^*-1+\ln r^*$, and the dwell $1/d$ are numerically proved by exact rational arithmetic. The certified intervals are
+$[13.61086863,13.61086864]$, $[1.68433933,1.68433934]$, and $[0.59370459,0.59370460]$,
+respectively.
 \end{IEEEproof}
 
 \section{Regime 2: Exact Second-Order Double-Logarithmic Switching Law}\label{sec:part2}
@@ -609,13 +615,23 @@ epochs. Because the epochs traverse the Hamiltonian tour of $\Score$ cyclically,
 At the end of Phase~B, $\theta_a(\tau) \le 0$ for \emph{every} $a \in S$; since every entry of $D_{S,J}$ is nonnegative, $r_J(\tau) = D_{S,J}^\top \theta(\tau) \le 0$, i.e., $S_{ij}(\tau) \ge L_{\mathrm{thr}}$ for all active competitors $j \in J$. Because the pull counts on $S$ concentrate within $o(L)$ of $x_S^* L_{\mathrm{thr}}$ with probability $1 - e^{-\Omega(L)}$ and all non-active competitors $j \notin J \cup \{i\}$ have strict primal slack $\sum_{a \in S} x_a^* \DKL(P_i^a \| P_j^a) \ge 1 + \eta_{\mathrm{slack}}$, Bernstein's inequality guarantees that $S_{ij}(\tau) \ge L_{\mathrm{thr}}$ already holds simultaneously for all $j \notin J \cup \{i\}$ with probability $1 - e^{-\Omega(L)}$ (if not, the block-Chernoff fallback costs $O(L)$ with probability $e^{-\Omega(L)}$, contributing $o(1)$). Finally, by the exact martingale identity~\eqref{eq:mart_exact}, since $\E_i[N_{\notin S}(\tau)] = O(L^{-3} \cdot L) = o(1)$ and $\E_i[S_{ij}(\tau) - L] = \ln M + \E_i[-r_j(\tau)] = O(1)$ for all $j \in J$, the total expected excess cost satisfies~\eqref{eq:part2_ub} when $\Score \neq \emptyset$, and equals $O(1)$ when $\Score = \emptyset$ (Part~(1)).
 \end{IEEEproof}
 
-\begin{remark}[Finite-Moment Robustness and Rank-$1$ Noise]
+\begin{remark}[Finite-Moment Robustness and Rank-$1$ Noise, not formally verified]
 Notice that the converse~\eqref{eq:part2_lb} uses only finite third moments $\E_i[|Z_{ij}^a|^3] < \infty$. Under finite $p$-th moments ($p > 2$) without finite MGFs, replacing the logarithmic margin $\gamma(u) = C\sqrt{u\ln u}$ with a polynomial margin $C u^{\frac{1}{2}+\beta}$ (any $\beta > 0$) still achieves $O(\ln\ln\ln(1/\alpha))$ excess cost (with constant larger by $(1 - 2\beta)^{-1}$). Furthermore,~\eqref{eq:transverse_2x2} reveals that even a \emph{one-dimensional} Gaussian sensor $Y_t \sim \mathcal{N}(\mu_i^{(a)}, 1)$ (whose $2 \times 2$ LLR covariance matrix has rank~$1$) satisfies $\sigma_{2|1}^2 > 0$ and $\sigma_{1|2}^2 > 0$ automatically whenever $\mu_1^{(a)} \neq \mu_2^{(a)}$ and $\mu_1^{(a)}, \mu_2^{(a)} \neq \mu_0^{(a)}$, because the noise vector $(\mu_1 - \mu_0, \mu_2 - \mu_0)$ is never parallel to the quadratic KL drift vector $(\frac{1}{2}(\mu_1-\mu_0)^2, \frac{1}{2}(\mu_2-\mu_0)^2)$.
+\end{remark}
+
+\begin{remark}[Formal verification]
+The fixed-topology dwell-time duality, leaf count and single-node shortcut of
+Lemma~\ref{lem:pruning} were verified in Lean~4, along with the lower bounds
+on the costs of compatible aggregate paths for the KL matrix in
+Proposition~\ref{prop:separation}. The depth and global attainment
+arguments, the derivation of the KL matrix from the observation laws,
+the exact optimum and randomization statements, and the remaining
+lemmas and theorems have not yet been formally verified.
 \end{remark}
 
 \section{Numerical Verification and Structural Illustrations}\label{sec:numerics}
 
-All theoretical predictions in Sections~\ref{sec:part1} and~\ref{sec:part2} were verified using exact dynamic programming and Monte Carlo simulations. Supplementary verification code reproducing every table and figure is available as an archival artifact.
+Dynamic programming and Monte Carlo simulations illustrate the predictions of Sections~\ref{sec:part1} and~\ref{sec:part2}. Supplementary verification code reproducing every table and figure is available as an archival artifact.
 
 \subsection{Part 1: Macroscopic Switching-Tree Duality}
 
