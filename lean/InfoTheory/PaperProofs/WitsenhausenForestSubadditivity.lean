@@ -22,6 +22,8 @@ against the repository's frozen definitions `strongPower`, `indepNumber`, `IsInd
 | Thm 1(a), pairwise form; `s = 2` with `graphUnion` | `theorem1a_pair`, `theorem1a_union` |
 | Thm 1(b), any `s` (set form; pairwise form) | `theorem1b`, `theorem1b_pair` |
 | Thm 1(c), eq. (euler-budget) | `theorem1c` |
+| Eq. (r0-frac), fractional-rate infimum and limit | `witsenhausenRate_eq_fractionalInf`, `fractionalBlockRate_tendsto_witsenhausenRate` |
+| Thm 2(a), arbitrary finite-support laws | `theorem2a_euler_rate` |
 | Thm 3(a), `α(F) = 2` | `theorem3a_alpha` |
 | Thm 3(a), `α(F^{⊠2}) = 5` (upper bound by Ramsey, no computer search) | `theorem3a_alpha_sq` |
 | Thm 3(a), `α(F^{⊠3}) ≥ 13` | `theorem3a_alpha_cube_ge` |
@@ -237,6 +239,15 @@ run_cmd do
       ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.theorem1a,
       ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.forest_schedule_independence,
       ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.euler_schedule_independence,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.FractionalCover.exists_coloring,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.productCover_bound,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.fractionalChromatic_le_product,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.fractionalChromatic_strongPower_add_le,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.witsenhausenRate_eq_fractionalInf,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.fractionalBlockRate_tendsto_witsenhausenRate,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.forest_schedule_fractional,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.euler_schedule_fractional,
+      ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.theorem2a_euler_rate,
       ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.theorem2c_euler_capacity,
       ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.shannonEntropy_le_complete_coEntropy,
       ``InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.mixed_entropy_operational,
