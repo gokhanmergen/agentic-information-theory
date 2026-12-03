@@ -76,7 +76,7 @@ components records narrower claims and certified finite evaluations.
 |---|---|---|
 | Lemma 1, concavity and super-letter CF achievability | Arbitrary-channel concavity, monotonicity, and the test alphabet reduction remain open in Lean. | NONE |
 | Theorem 1, linear ceiling and exact initial slope of CF | `cf_lagrangian_ceiling`, `cf_conditional_sdpi`, `cf_threshold_root`, `cf_threshold_iff`, `cf_rates_universal_ceiling`, `cf_initial_slopes` | MATCH |
-| Theorem 2, exact operational unit slope and universal CF suboptimality | The finite rare-event achievability bound and its conversion to an operational slope remain open. | NONE |
+| Theorem 2, exact operational unit slope and universal CF suboptimality | The normalized resolvability limit and abstract conditional Fano bounds are verified. Their integration into an operational slope remains open. | NONE |
 | Theorem 3, quantitative second-order rate lower bound | Conditional codebook resolvability and the quantitative threshold analysis remain open in Lean. | NONE |
 | Theorem 4, minimal explicit counterexamples | Both asymptotic expansions, the two-repetition pipe cost, and the operational comparison remain open. | NONE |
 | Theorem 5, product-input tensorization | Product-law factorization and chain-rule inequalities remain open in Lean. | NONE |
@@ -477,3 +477,35 @@ module. The 39 explicit axiom prints contained only standard axioms. The
 reported zero errors, undefined references or citations, overfull boxes, and
 bookmark warnings. The numeric scripts and claims are unchanged from the
 verified random-codebook package.
+
+
+### Round 5 selected-hit probability and conditional entropy (2026-12-03)
+
+| Component of Theorem 2 | Lean declaration | Scope |
+|---|---|---|
+| Uniform upper adjacent ratio for all sufficiently large blocklengths | `eventually_bsc_upper_ratio_lt_one` | The threshold satisfies the strict lower bound used in the paper. |
+| Shifted selected-hit weight | `eventually_bernoulliWeight_shift_lower` | For fixed $K$, the bound retains the printed factor $\rho_1^K/2$. |
+| Type-counting lower bound on the hit probability | `bernoulliWeight_empirical_ge`, `bernoulliWeight_type_lower` | The binomial mass at its own empirical parameter is maximal. An exact likelihood ratio gives the factor $(n+1)^{-1}2^{-nd(w/n\Vert p)}$ for $0<w<n$. |
+| Normalized resolvability limit | `bsc_resolvability_div_hit_tendsto_zero` | Equation `L-T2` for the actual codebook ensemble. The denominator uses the exact shifted hit probability. |
+| Conditional entropy and information inequalities | `rareEvent_conditional_fano_bounds` | Two finite hit and miss laws with the same $(U,Y^n,\mathcal C)$ marginal and the three flag or label error bounds. The hit-branch pipe-cost bound uses $\log_2 M$ via sharp Fano on the erasure alphabet of size $M+1$. |
+
+The operational theorem still requires instantiating the two branch laws,
+identifying the exact destination conditional entropy, passing from the
+finite Fano bounds to their normalized limits, and selecting and
+time-sharing a deterministic codebook. The formal theorem coverage row
+stays NONE while these steps remain open.
+
+**Cited-premise check.** The new declarations take no literature premise.
+Rechecked the author-hosted published Allerton 2007 PDF, p. 132,
+Proposition 3, Eq. (6). Its bound is optimized over a test channel from
+the relay observation, uses a hard pipe-rate inequality, and admits
+at most one more test symbol than relay symbols. These are the parameters
+in the existing `KimPrimitiveCfBound`.
+
+**Verification.** `lake build InfoTheory.PaperProofs.PrimitiveBscRelay`
+completed 6,855 jobs. `lake env leanchecker` exited zero for the main
+module and its changed support modules `RareEventBinomialTail`,
+`RareEventHit`, and `RareEventEntropy`. All 45 explicit `#print axioms`
+commands reported only standard axioms. The 169-file statement lock,
+standalone manuscript source scan, temporary site build, and Tectonic
+checks passed. No Solutions module changed.
