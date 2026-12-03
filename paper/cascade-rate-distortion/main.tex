@@ -1272,12 +1272,26 @@ Recall the Cuff--Su--El~Gamal inner bound $\Rincse(P_{X,Y}, d_H, D)$~\cite{CSE09
 defined as the convex hull (all finite time-sharing mixtures) of all pairs
 $(R_1, R_2)$ satisfying~\eqref{eq:cse-inner} for some finite auxiliary alphabets
 $(\calU, \calV)$ and joint distribution with $(U, V) - X - Y$,
-$X - (U, V, Y) - \Xhat$, and $\E[d_H(X, \Xhat)] \le D$ (by standard
-Carath\'eodory cardinality bounds on $(\calU, \calV)$~\cite{CSE09,EGK11}, the
-set of achievable single-letter $(R_1, R_2, D)$ triples is compact, so its
-convex hull is already closed). Cuff, Su, and El~Gamal observe that their
-region is already convex and state it with strict inequalities; neither
-difference affects the statements below, which concern closed sets.
+$X - (U, V, Y) - \Xhat$, and $\E[d_H(X, \Xhat)] \le D$.
+Equation~(3) of~\cite{CSE09} uses strict inequalities and names the
+forwarded auxiliary $U$ rather than $V$. Adding a common positive slack
+to the rates and distortion of a weak-inequality witness gives a strict
+witness. Time sharing preserves the weak-inequality region: if $T$ is the
+independent time-sharing index, include $T$ in both auxiliaries. The
+rate and distortion expressions then average over $T$.
+
+For closure, write $m=|\calX||\calY||\widehat{\calX}|$. For each forwarded
+value $v$, Carath\'eodory's theorem retains at most $m+3$ recompression
+values $u$ while preserving the conditional law of $(X,Y,\Xhat)$ given
+$v$ and the conditional averages of $H(X\mid Y,U=u,V=v)$ and
+$H(\Xhat\mid Y,U=u,V=v)$. Across the values of $V$, a second application
+retains at most $m+5$ forwarded values while preserving the joint law
+of $(X,Y,\Xhat)$ and the four averages $H(X\mid V)$, $H(\Xhat\mid V)$,
+$H(X\mid U,Y,V)$ and $H(\Xhat\mid U,Y,V)$. The two rate expressions,
+distortion and the product form are preserved. On these fixed auxiliary
+alphabets the kernel simplices are compact and the information
+expressions are continuous. Thus the weak-inequality region is closed,
+and it equals the closure of the published strict region.
 
 \begin{theorem}[Binary erasure side information at the Wyner--Ziv corner]\label{thm:bec}
 For the binary erasure side-information source with $\varepsilon \in (0, 1)$,
@@ -1513,12 +1527,14 @@ quantizers would be a discrete analog of Theorem~\ref{thm:gauss-conv}.
 
 \begin{remark}[Formal verification]
 The finite product-form outer-bound membership argument in
-Theorem~\ref{thm:finite}, the scalar variance identities in the Gaussian
-witness of Theorem~\ref{thm:gauss-conv}, and the strict pure-relay inequality
-and final bound comparison of Theorem~\ref{thm:bec} were verified in Lean~4.
-The tensorization and operational claims, the Gaussian distribution
-calculations, the finite-alphabet rate transfer, and the remaining
-binary-erasure information identities await formal verification.
+Theorem~\ref{thm:finite} and the scalar Gaussian variance identities in
+Theorem~\ref{thm:gauss-conv} were verified in Lean~4. The verified parts of
+Theorem~\ref{thm:bec} include the first-rate identity and scalar corner
+equalities, the reverse
+binary symmetric kernel under entropy equality, the time-sharing equality,
+the strict pure-relay inequality and the final bound comparison.
+The operational and transfer arguments and the remaining distributional
+identities await formal verification.
 \end{remark}
 
 \section{Discussion and Open Problems}\label{sec:discussion}
