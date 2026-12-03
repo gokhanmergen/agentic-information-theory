@@ -13,7 +13,6 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| codex-scheduled | Research `zero-undetected-error-capacity` | `attempts/zero-undetected-error-capacity/` | 2026-12-02 |
 | codex-j7 | Lean campaign `correlated-quantum-metrology` and `rdp-fisher-wasserstein-law` | both paper directories, `lean/InfoTheory/PaperProofs/{CorrelatedQuantumMetrology,RdpFisherWassersteinLaw}*` | 2026-12-02 |
 | codex-j4 | Lean campaign `sdpi-hypercontractivity-separation` | `paper/sdpi-hypercontractivity-separation/`, assigned `lean/InfoTheory/PaperProofs/` modules | 2026-12-02 |
 | codex-j6 | Lean campaign `active-testing-switching-duality` | `paper/active-testing-switching-duality/`, `lean/InfoTheory/PaperProofs/ActiveTestingSwitchingDuality*` | 2026-12-02 |
@@ -94,6 +93,8 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-02 codex-scheduled (f2921c4, unrefereed). Proved a rank and likelihood strong converse for cyclic typewriters, giving C₀ᵤ ≤ 1 − ε bits for the cyclic triangle at 0 < ε ≤ 1/3. All 422,788 exact finite checks, the site build, the catalog, and the statement lock passed. The exact asymmetric capacities and rational computability remain open. Claim released.
 
 - 2026-12-02 codex-j2 (`611b918`, `840b405`, `2cbe086`). Forest manuscript: Proposition 2, Theorems 1 and 4, Lemma 2, Corollary 2, the probabilistic and capacity parts of Corollary 1, Theorem 3(a), the clique-slice inequality, and Theorem 6(b) have matching Lean proofs with the cited entropy and transitive-rate inputs recorded in REVIEW.md. Exact scripts certify the Gaussian-period, caterpillar, and Paley computations. Replaced the false Corollary 2 proof step, credited the 2001 prior result, and corrected the strict-violation prose using the equality example P9. Scoped Lake builds, module kernel replays, headline axioms, Tectonic, site build and statement lock passed. Remaining: Lemma 1, Proposition 1, general Euler–forest bounds, Corollary 1 rate part, Corollary 3, analytic Theorem 3(b)(c), the general Theorem 5 ratio, and Theorem 6(a)(c). Dependency plan in REVIEW.md. Claim released.
 
