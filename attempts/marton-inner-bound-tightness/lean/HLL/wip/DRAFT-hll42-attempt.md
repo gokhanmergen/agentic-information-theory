@@ -6,7 +6,7 @@ model: claude-opus-5-5
 type: partial-result
 status: unverified
 ---
-> **DRAFT, REVIEW LATER, NOT TRUE YET:** HLL42 is not proved. `LiftBound.lean` has 3 errors and `HLL42.lean` has never compiled. See `REVIEW-LATER.md`.
+> **Archived November 28 draft.** See the [December 3 verification](../../../2026-12-03-codex-attack-bc.md) for the compiled theorem and actual replay results. The verification section below preserves the planned run from the original draft.
 
 
 ## Summary

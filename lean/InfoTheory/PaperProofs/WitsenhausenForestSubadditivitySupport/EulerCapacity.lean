@@ -1,8 +1,10 @@
 import InfoTheory.PaperProofs.WitsenhausenForestSubadditivitySupport.ScheduleCapacity
 import InfoTheory.PaperProofs.WitsenhausenForestSubadditivitySupport.FractionalRate
+import InfoTheory.PaperProofs.WitsenhausenForestSubadditivitySupport.GroupedEntropy
+import InfoTheory.PaperProofs.WitsenhausenForestSubadditivitySupport.PackingEntropy
 import Mathlib.Algebra.Order.Floor.Semiring
 
-open InfoTheory InfoTheory.Known InfoTheory.Problems.GraphEntropySubadditivity
+open InfoTheory InfoTheory.Bridge InfoTheory.Known InfoTheory.Problems.GraphEntropySubadditivity
 open scoped BigOperators Classical
 
 namespace InfoTheory.PaperProofs.WitsenhausenForestSubadditivity
@@ -147,6 +149,70 @@ theorem euler_schedule_fractional (F G : SimpleGraph V) {d : L → ℕ} {e : R �
     show (∏ j, fractionalChromatic (strongPower G ((e ∘ r) j))) =
       ∏ j, fractionalChromatic (strongPower G (e j)) from Equiv.prod_comp r
         (fun j => fractionalChromatic (strongPower G (e j)))] at h
+
+
+/-- The forest product-cover estimate for finite graph entropy. The word
+on each vertex of the schedule has precisely its assigned iid block law. -/
+theorem forest_schedule_kornerGraphEntropy [DecidableEq V]
+    (packing : ∀ k : ℕ, CKLMSPacking (Fin k → V))
+    (F G : SimpleGraph V) (P : ProbDist V) (E : Finset (L × R))
+    (hE : (bipartiteGraph E).IsAcyclic) :
+    kornerGraphEntropy (strongPower (graphUnion F G) E.card) (iidDist P E.card) ≤
+      (∑ i, kornerGraphEntropy (strongPower F (leftDegree E i)) (iidDist P (leftDegree E i))) +
+        (∑ j, kornerGraphEntropy (strongPower G (rightDegree E j)) (iidDist P (rightDegree E j))) := by
+  classical
+  have hP (b : L ⊕ R) :
+      (iidDist P E.card).map (scheduleRestriction E b) = iidDist P (scheduleDegree E b) := by
+    cases b with
+    | inl i =>
+        let e : Fin (leftDegree E i) ↪ Fin E.card :=
+          ⟨fun j => edgeIndex E ((leftFiberEquiv E i).symm j).val, by
+            intro j k h
+            exact (leftFiberEquiv E i).symm.injective
+              (Subtype.ext ((edgeIndex E).injective h))⟩
+        exact iidDist_map_restriction P e
+    | inr i =>
+        let e : Fin (rightDegree E i) ↪ Fin E.card :=
+          ⟨fun j => edgeIndex E ((rightFiberEquiv E i).symm j).val, by
+            intro j k h
+            exact (rightFiberEquiv E i).symm.injective
+              (Subtype.ext ((edgeIndex E).injective h))⟩
+        exact iidDist_map_restriction P e
+  have h := kornerGraphEntropy_le_sum_of_block_maps (packing E.card)
+    (fun b => packing (scheduleDegree E b)) (strongPower (graphUnion F G) E.card)
+    (iidDist P E.card) (scheduleGraph F G E) (fun b => iidDist P (scheduleDegree E b))
+    (scheduleRestriction E) hP (fun _ _ => forest_separates_edge F G E hE)
+  rw [Fintype.sum_sum_type] at h
+  convert h using 2
+  · apply Finset.sum_congr rfl
+    intro i _
+    rfl
+  · apply Finset.sum_congr rfl
+    intro j _
+    rfl
+
+private theorem euler_schedule_kornerGraphEntropy [DecidableEq V]
+    (packing : ∀ k : ℕ, CKLMSPacking (Fin k → V))
+    (F G : SimpleGraph V) (P : ProbDist V) {d : L → ℕ} {e : R → ℕ} {K : ℕ}
+    (hdpos : ∀ i, 0 < d i) (hepos : ∀ j, 0 < e j)
+    (hd : ∑ i, d i = K) (he : ∑ j, e j = K)
+    (hbudget : K + 1 ≤ Fintype.card L + Fintype.card R) :
+    kornerGraphEntropy (strongPower (graphUnion F G) K) (iidDist P K) ≤
+      (∑ i, kornerGraphEntropy (strongPower F (d i)) (iidDist P (d i))) +
+        ∑ j, kornerGraphEntropy (strongPower G (e j)) (iidDist P (e j)) := by
+  let l := (Fintype.equivFin L).symm
+  let r := (Fintype.equivFin R).symm
+  obtain ⟨E, hcard, hE, hl, hr⟩ := lemma2_bipartite_forest (d ∘ l) (e ∘ r)
+    (fun i => hdpos (l i)) (fun i => hepos (r i)) ((Equiv.sum_comp l d).trans hd)
+    ((Equiv.sum_comp r e).trans he) hbudget
+  have h := forest_schedule_kornerGraphEntropy packing F G P E hE
+  rw [hcard, show leftDegree E = d ∘ l from funext hl, show rightDegree E = e ∘ r from funext hr] at h
+  rwa [show (∑ i, kornerGraphEntropy (strongPower F ((d ∘ l) i)) (iidDist P ((d ∘ l) i))) =
+      ∑ i, kornerGraphEntropy (strongPower F (d i)) (iidDist P (d i)) from Equiv.sum_comp l
+        (fun i => kornerGraphEntropy (strongPower F (d i)) (iidDist P (d i))),
+    show (∑ j, kornerGraphEntropy (strongPower G ((e ∘ r) j)) (iidDist P ((e ∘ r) j))) =
+      ∑ j, kornerGraphEntropy (strongPower G (e j)) (iidDist P (e j)) from Equiv.sum_comp r
+        (fun j => kornerGraphEntropy (strongPower G (e j)) (iidDist P (e j)))] at h
 
 end ForestColoring
 
@@ -495,6 +561,74 @@ theorem theorem2a_euler_rate [Nonempty V] (F G : SimpleGraph V)
       simp only [size, div_mul_eq_mul_div, mul_div_assoc] <;> rfl
   have hB : B = ∑ j, b j * fractionalBlockRate G (j.val+1) := by
     unfold B fractionalBlockRate fractionalBlockLog
+    exact Finset.sum_congr rfl fun j _ => by
+      simp only [size, div_mul_eq_mul_div, mul_div_assoc] <;> rfl
+  rwa [hA, hB] at hAB
+
+
+private noncomputable def blockGraphEntropy [DecidableEq V] (G : SimpleGraph V)
+    (P : ProbDist V) (n : ℕ) : ℝ :=
+  kornerGraphEntropy (strongPower G n) (iidDist P n)
+
+/-- The paper's distribution-dependent block rate in bits per letter. -/
+noncomputable def graphEntropyBlockRate [DecidableEq V] (G : SimpleGraph V)
+    (P : ProbDist V) (n : ℕ) : ℝ := blockGraphEntropy G P n / (n : ℝ)
+
+private theorem blockGraphEntropy_nonneg [DecidableEq V] (G : SimpleGraph V)
+    (P : ProbDist V) (n : ℕ) : 0 ≤ blockGraphEntropy G P n := by
+  unfold blockGraphEntropy kornerGraphEntropy
+  apply Real.sInf_nonneg
+  rintro _ ⟨Q, _, _, rfl⟩
+  exact mutualInfo_nonneg Q
+
+/-- Theorem 2(b), with the base-2 graph entropy of each finite strong block.
+The literature inputs are Körner's OR-power coding theorem (1973, Prague
+proceedings, pp. 411–425) and the vertex-packing formula of Csiszár, Körner,
+Lovász, Marton and Simonyi (Combinatorica 10(1), 1990, Lemma 8).
+Their complete statements are encoded by `KornerCoding` and `CKLMSPacking`
+and instantiated on finite word alphabets. -/
+theorem theorem2b_euler_entropy [Nonempty V] [DecidableEq V]
+    (coding : ∀ k : ℕ, KornerCoding (Fin k → V))
+    (packing : ∀ k : ℕ, CKLMSPacking (Fin k → V))
+    (F G : SimpleGraph V) (P : ProbDist V)
+    {M N : ℕ} (a : Fin M → ℝ) (b : Fin N → ℝ)
+    (ha : ∀ i, 0 ≤ a i) (ha₁ : ∑ i, a i = 1)
+    (hb : ∀ i, 0 ≤ b i) (hb₁ : ∑ i, b i = 1)
+    (hEuler : 1 ≤ (∑ i, a i / (i.val + 1 : ℕ)) + ∑ j, b j / (j.val + 1 : ℕ)) :
+    complementaryGraphEntropy (graphUnion F G) P ≤
+      (∑ i, a i * graphEntropyBlockRate F P (i.val+1)) +
+        ∑ j, b j * graphEntropyBlockRate G P (j.val+1) := by
+  let A := ∑ i, a i / size i * blockGraphEntropy F P (size i)
+  let B := ∑ j, b j / size j * blockGraphEntropy G P (size j)
+  let R := complementaryGraphEntropy (graphUnion F G) P
+  let E := (1 + ∑ i : Fin M, (size i : ℝ)) * blockGraphEntropy F P 1 +
+    (1 + ∑ j : Fin N, (size j : ℝ)) * blockGraphEntropy G P 1
+  have hbound (k : ℕ) : (k : ℝ) * (R - (A + B)) ≤ E - R := by
+    have hs := euler_schedule_kornerGraphEntropy packing F G P
+      (degree_pos a k) (degree_pos b k) (degree_sum k ha ha₁) (degree_sum k hb hb₁)
+      (euler_counts k ha ha₁ hb hb₁ hEuler)
+    change blockGraphEntropy (graphUnion F G) P (k+1) ≤
+      (∑ i, blockGraphEntropy F P (degree a k i)) + (∑ j, blockGraphEntropy G P (degree b k j)) at hs
+    have hA := sum_block_cost_le (blockGraphEntropy F P) (blockGraphEntropy_nonneg F P) a k ha ha₁
+    have hB := sum_block_cost_le (blockGraphEntropy G P) (blockGraphEntropy_nonneg G P) b k hb hb₁
+    have hK : (0 : ℝ) < ((k+1 : ℕ) : ℝ) := by positivity
+    have hrate₀ := coEntropy_le_grouped_korner (graphUnion F G) P (Nat.succ_pos k) (coding (k+1))
+    change R ≤ blockGraphEntropy (graphUnion F G) P (k+1) / ((k+1 : ℕ) : ℝ) at hrate₀
+    have hrate := (le_div_iff₀ hK).mp hrate₀
+    push_cast at hrate
+    dsimp [A, B, R, E]
+    linarith
+  have hAB : R ≤ A + B := by
+    by_contra! h
+    obtain ⟨k, hk⟩ := exists_nat_gt ((E-R) / (R-(A+B)))
+    have hf := (div_lt_iff₀ (sub_pos.mpr h)).mp hk
+    exact (not_lt_of_ge (hbound k)) (by simpa [mul_comm] using hf)
+  have hA : A = ∑ i, a i * graphEntropyBlockRate F P (i.val+1) := by
+    unfold A graphEntropyBlockRate blockGraphEntropy
+    exact Finset.sum_congr rfl fun i _ => by
+      simp only [size, div_mul_eq_mul_div, mul_div_assoc] <;> rfl
+  have hB : B = ∑ j, b j * graphEntropyBlockRate G P (j.val+1) := by
+    unfold B graphEntropyBlockRate blockGraphEntropy
     exact Finset.sum_congr rfl fun j _ => by
       simp only [size, div_mul_eq_mul_div, mul_div_assoc] <;> rfl
   rwa [hA, hB] at hAB

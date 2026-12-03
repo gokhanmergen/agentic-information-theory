@@ -24,25 +24,25 @@ open InfoTheory InfoTheory.Solutions.LiLi
 
 /-! ### Unpacking the kernel checks -/
 
-theorem allIdx_spec {α : Type} [Inhabited α] (f : Nat → α → Bool) :
+theorem allIdx_spec {α : Type} (f : Nat → α → Bool) (fallback : α) :
     ∀ (l : List α) (i : Nat), allIdx f i l = true →
-      ∀ j < l.length, f (i + j) (l.getD j default) = true
+      ∀ j < l.length, f (i + j) (l.getD j fallback) = true
   | [], _, _, j, hj => absurd hj (by simp)
   | a :: l, i, h, j, hj => by
     simp only [allIdx, Bool.and_eq_true] at h
     cases j with
     | zero => simpa using h.1
     | succ j =>
-      have := allIdx_spec f l (i + 1) h.2 j (by simpa using hj)
+      have := allIdx_spec f fallback l (i + 1) h.2 j (by simpa using hj)
       rw [show i + (j + 1) = i + 1 + j by omega]
       simpa using this
 
 theorem vertex_ok {v : Nat} (hv : v < 182) : checkVertex v (getV v) = true := by
-  have := allIdx_spec checkVertex vdata 0 checkVertices v (by rw [vdata_length]; exact hv)
+  have := allIdx_spec checkVertex default vdata 0 checkVertices v (by rw [vdata_length]; exact hv)
   simpa [getV] using this
 
 theorem sess_ok {q : Nat} (hq : q < 157) : checkSess q (sessOf q) = true := by
-  have := allIdx_spec checkSess sess 0 checkSessions q (by rw [sess_length]; exact hq)
+  have := allIdx_spec checkSess (0, 0, 0) sess 0 checkSessions q (by rw [sess_length]; exact hq)
   simpa [sessOf] using this
 
 theorem vertex_facts {v : Nat} (hv : v < 182) :
@@ -71,7 +71,7 @@ theorem sess_facts {q : Nat} (hq : q < 157) :
 
 theorem lip_facts {q : Nat} (hq : q < 157) {u : Nat} (hu : u < 182) :
     ∀ p ∈ (getV u).outs, lip (sessOf q).2.2 u p.1 = true := by
-  have := allIdx_spec _ vdata 0 (sess_facts hq).2.2.2.2.2.2 u (by rw [vdata_length]; exact hu)
+  have := allIdx_spec _ default vdata 0 (sess_facts hq).2.2.2.2.2.2 u (by rw [vdata_length]; exact hu)
   simpa [getV, List.all_eq_true] using this
 
 theorem isOut_iff {u w : Nat} : isOut u w = true ↔ ∃ p ∈ (getV u).outs, p.1 = w := by
@@ -127,7 +127,7 @@ theorem outR_asymm {u v : Fin 182} (h : outR u v) : ¬ outR v u :=
   fun h' => lt_asymm (outR_round h) (outR_round h')
 
 /-- The Braverman–He network: 182 vertices, 735 unit-capacity edges, 157 sessions. -/
-def bhNet : UndirectedMultipleUnicast (Fin 182) where
+abbrev bhNet : UndirectedMultipleUnicast (Fin 182) where
   cap u v := if outR u v ∨ outR v u then 1 else 0
   symm u v := by
     by_cases h1 : outR u v <;> by_cases h2 : outR v u <;> simp [h1, h2]
@@ -256,9 +256,9 @@ theorem dec9_spec (q : Fin 157) (j : Fin 157) :
     rw [hf, beq_iff_eq] at hdec
     simp only
     have h1 := congrArg (fun x => toF9 x j.val) hdec
-    simp only at h1
     rw [(unitV_spec _ _).2] at h1
     rw [hd] at h1 ⊢
+    rw [fin182_self]
     rw [← mkRule_spec (bhNet.dst q) p.2 j, ← h1]
     simp only [Fin.ext_iff]
 
@@ -284,7 +284,7 @@ theorem card_F9 : Fintype.card F9 = 9 := by
 abbrev R3 := Fin 3 → F9
 
 theorem card_R3 : Fintype.card R3 = 729 := by
-  simp [R3, Fintype.card_fun, card_F9]
+  simp [R3, card_F9]
 
 def δ : F9 →+* R3 := Pi.constRingHom (Fin 3) F9
 
@@ -327,10 +327,12 @@ theorem coding_fact : (19 / 20 : ℝ) ≤ undirectedCodingThroughput bhNet := by
   · intro q p hp
     exact liftL_valid (fun x hx => dec9_valid q x hx) p hp
   · intro q j
-    have := lift_rule δ G9 (bhNet.dst q) (dec9 q) (fun j => if j = q then (1 : F9) else 0)
+    have h := lift_rule δ G9 (bhNet.dst q) (dec9 q) (fun j => if j = q then (1 : F9) else 0)
       (dec9_spec q) j
-    rw [← this]
-    split_ifs <;> simp
+    change (if j = q then (1 : R3) else 0) =
+      ((liftL (dec9 q)).map fun p =>
+        p.2 * Item.val (fun u v i => δ (G9 u v i)) (bhNet.dst q) j p.1).sum
+    simpa only [liftL, apply_ite, map_one, map_zero] using h
   · rw [card_R3]
     have := rpow_bound
     push_cast
@@ -363,7 +365,8 @@ theorem count_any {α : Type} {n : ℕ} :
             rw [hnd.1] at this
             exact Bool.false_ne_true this
         simp [List.any_cons, hv, hno]
-      · simp [List.any_cons, hv]
+      · have hbeq : (a.1 == v.val) = false := beq_eq_false_iff_ne.mpr hv
+        rw [List.any_cons, hbeq, Bool.false_or, ite_eq_right hv, zero_add]
     rw [Finset.sum_congr rfl (fun v _ => hsplit v), Finset.sum_add_distrib, ih]
     have h1 : ∑ v : Fin n, (if a.1 = v.val then 1 else 0 : ℕ) = 1 := by
       rw [Finset.sum_eq_single ⟨a.1, ha⟩]
@@ -396,7 +399,12 @@ theorem sum_cap : ∑ u : Fin 182, ∑ v : Fin 182, (bhNet.cap u v : ℝ) = 1470
     · simp [h1, outR_asymm h1]
     · by_cases h2 : outR v u <;> simp [h1, h2]
   have hN : ∑ u : Fin 182, ∑ v : Fin 182, bhNet.cap u v = 1470 := by
-    simp only [hcap, Finset.sum_add_distrib]
+    have hsum : ∑ u : Fin 182, ∑ v : Fin 182, bhNet.cap u v =
+        ∑ u : Fin 182, ∑ v : Fin 182,
+          ((if outR u v then 1 else 0) + (if outR v u then 1 else 0)) :=
+      Finset.sum_congr rfl fun u _ => Finset.sum_congr rfl fun v _ => hcap u v
+    rw [hsum]
+    simp only [Finset.sum_add_distrib]
     rw [Finset.sum_comm (f := fun u v => if outR v u then 1 else 0)]
     simp only [sum_out_row, sum_outs]
   exact_mod_cast hN
@@ -421,14 +429,14 @@ theorem routing_fact : undirectedRoutingThroughput bhNet ≤ 147 / 157 := by
     linarith
   · intro q
     show (phi (sessOf q.val).2.2 (bhNet.src q).val : ℝ) = 0
-    rw [src_val, (sess_facts q.isLt).2.2.2.2.1]; simp
+    rw [src_val q, (sess_facts q.isLt).2.2.2.2.1]; simp
   · intro q
     show (phi (sessOf q.val).2.2 (bhNet.dst q).val : ℝ) = 5
-    rw [dst_val, (sess_facts q.isLt).2.2.2.2.2.1]; simp
+    rw [dst_val q, (sess_facts q.isLt).2.2.2.2.2.1]; simp
   · intro q u v hc
     have hc' : outR u v ∨ outR v u := by
       by_contra hn
-      exact hc (if_neg hn)
+      exact hc (ite_eq_right hn)
     show (phi (sessOf q.val).2.2 v.val : ℝ) - phi (sessOf q.val).2.2 u.val ≤ 1
     rcases hc' with h | h
     · have := (lip_le (q := q) h).1

@@ -6,7 +6,7 @@ category: zero-error
 review_rounds: 3
 last_reviewed: 2026-12-02
 verdict_summary: "Standalone Agentic T-IT Regular Paper developing Berge-hyperforest and Euler-forest bounds for Witsenhausen's R_0 and Korner's complementary graph entropy, one-sided perfect-graph subadditivity, exact powers of C_5 OR C_5, and C_5^{v s} barriers; Pass 2 caught and fixed two inward-rounded Table I bounds."
-next_steps: "Prove the grouped entropy bound and the probabilistic Euler–forest inequality. Then close the corollaries and the remaining spectral, Paley, and ceiling results in the campaign table."
+next_steps: "Prove the converse and limit in Lemma 1. Then close the corollaries and the remaining spectral, Paley, and ceiling results in the campaign table."
 tags: [zero-error, witsenhausen-rate, graph-entropy, shannon-capacity, subadditivity]
 compile_status: clean
 ---
@@ -459,3 +459,83 @@ zero. The axiom reports for the one-sided operational bound, the
 single-letter Corollary 1 bound, and Corollary 2 list only `propext`,
 `Classical.choice`, and `Quot.sound`. Tectonic, the temporary site
 build, and all 169 statement locks passed.
+
+
+**Lemma 3 endpoint.** The former displayed chain included
+`χ_f(Ḣ) α(H^{⊠0}) ≤ α(H)` at `k = 1`. The pentagon gives
+a counterexample. Its complement is a pentagon, and its five
+independent pairs with weight one half give fractional chromatic
+number at most `5/2`. Every independent set has at most two vertices,
+so summing the five unit coverage constraints gives the reverse
+bound. Thus `χ_f(Ḣ) α(H^{⊠0}) = 5/2 > 2 = α(H)`.
+The one-step and final bounds are now displayed separately for all
+`k ≥ 1`. The intervening iteration continues to hold for `k ≥ 2`,
+and the final bound at `k = 1` is equality.
+
+### Cited hypotheses audit
+
+| Hypothesis | Published source | Faithful? | Action |
+|---|---|---|---|
+| `KornerCoding` on finite word alphabets | J. Körner, Trans. Sixth Prague Conf. Inf. Theory, 1973, pp. 411–425. Published restatements in Csiszár et al., *Combinatorica* 10(1), 1990, pp. 29 and 33, and Koulgi et al., *IEEE Trans. Inf. Theory* 49(1), 2003, p. 104, after eq. (18). | Yes. The iid law is arbitrary on the word alphabet. The rate is the logarithm of the proper color count for co-normal powers on sets of retained probability approaching one. The mutual-information minimum is equation (4) of the 1990 restatement. The cutoff comparison is in the Round 2 audit. | Kept. Used to convert the grouped operational bound to graph entropy. |
+| `CKLMSPacking` | I. Csiszár, J. Körner, L. Lovász, K. Marton and G. Simonyi, *Combinatorica* 10(1), 1990, Lemma 8 and eq. (4), pp. 33–34, with the base-2 convention on p. 28. [Published version](https://www.renyi.hu/~simonyi/csklms.pdf) | Yes. Laws on independent sets give exactly the convex hull of their indicator vectors. A coordinate must be strictly positive at each positive-mass source letter for the cost to be finite. Omitting zero-mass terms gives the same objective as working on the source support. The Lean minimum is the same base-2 mutual-information quantity as equation (4). | Kept as the explicit published variational formula on finite word alphabets. |
+| `CKLMSSplitting` and `TransitiveRateIdentity` | Published sources in the Round 2 audit. | Yes, with the same quantifiers and normalizations recorded there. | Kept for the existing results. |
+
+### Updated coverage
+
+| Stated result | Lean theorem, publication, or certificate | Verdict |
+|---|---|---|
+| Lemma 1, strong-power entropy regularization | `coEntropy_le_grouped_korner` proves the upper bound at every positive block length | NONE |
+| Proposition 1, theta and minrank bounds | — | NONE |
+| Proposition 2, blowup and OR-product reductions | `strongPower_blowup_chromatic_eq`, `strongPower_blowup_fractional_eq`, `orProd_chromatic_le_of_union_subadd`, `orProd_capacity_ge_of_union_subadd` with the audited vertex-transitive identity | MATCH |
+| Theorem 1, universal independence and Euler count | `theorem1a`, `theorem1b`, `theorem1c` | MATCH |
+| Lemma 2, bipartite forest realization | `lemma2_bipartite_forest` | MATCH |
+| Theorem 2, all three Euler–forest bounds | `theorem2a_euler_rate`, `theorem2b_euler_entropy` with the two audited coding and packing inputs, `theorem2c_euler_capacity` | MATCH |
+| Corollary 1, full one-sided tightness result | `corollary1_singleLetter` and `corollary1_or_capacity` verify two components | NONE |
+| Corollary 2, complementary-entropy subadditivity | `corollary2` with the audited coding and entropy-splitting inputs | MATCH |
+| Corollary 3, strong-square bounds and consequences | Parts (a)–(c) of Theorem 2 supply the bounds via point laws at two | NONE |
+| Theorem 3, analytic caterpillar separation | The three independence claims in (a) match | NONE |
+| Finite cubic-period and caterpillar comparisons in Theorem 3 | `code/certify_caterpillar.py`, with the analytic inputs distinguished in the first campaign section | NUMERIC |
+| Lemma 3, two-factor and iterated fractional clique-slice bounds | `indepNumber_strongProd_le_fractional` verifies the two-factor bound | NONE |
+| Theorem 4, all powers, capacity and asymptotic chromatic number | `theorem4_indepNumber`, `theorem4_shannonCapacity`, `theorem4_asymptoticChromatic` with the audited vertex-transitive identity | MATCH |
+| Theorem 5, general finite-block ratio and asymptotic lower bound | — | NONE |
+| Finite Paley checks in Theorem 5 | `code/certify_paley.py` | NUMERIC |
+| Theorem 6, ceiling and three-factor comparison | `theorem6b` verifies part (b) | NONE |
+
+Theorem 2(b) uses the frozen complementary graph entropy and the
+base-2 mutual-information definition of graph entropy. The array
+index `i` denotes block size `i+1`, so finite zero padding represents
+every pair of finitely supported real probability laws satisfying the
+non-strict Euler inequality.
+
+The proof first checks that restriction to an injected block has exactly
+the corresponding iid marginal. A high-probability proper coloring of
+the OR power on `m`-letter blocks gives a strong-power coloring on
+the original alphabet. It uses distinct suffix colors for the fewer
+than `m` trailing letters, at a vanishing rate cost. This establishes
+the upper bound in Lemma 1 at every positive block length. In the finite
+forest schedule, the product law of the independent-set choices gives
+each word a containment probability equal to the product of its block
+containment probabilities. Each block has its exact iid marginal.
+Consequently the expected logarithm is the sum of the block entropies
+even though the left and right block words can overlap. The floor-count
+construction of Round 3 finishes the bound up to a fixed additive
+block cost, which disappears after normalization. This proof gives the
+same inequality as the manuscript's permutation argument.
+
+For the remainder of Lemma 1, mix the uniform law on retained color
+classes and the uniform law on singleton words, with weights one half.
+The packing objective for a code with `M` colors at length `n` is
+at most `log₂ M + 1 + ε n log₂|V|`. Pass to the retained-set
+rate and let `ε` go to zero (120–220 lines). Use the checked
+product packing estimate on the two concatenated blocks and Mathlib's
+subadditive-limit theorem to finish the equality with the limit
+(70–110 lines). The remaining dependencies for Corollaries 1 and 3,
+the spectral comparison and the ceiling results are listed above.
+
+**Theorem 2(b) verification.** The scoped main build completed 6,911
+jobs. Separate kernel replays passed for `BlockIid`, `GroupedEntropy`,
+`PackingEntropy`, `EulerCapacity`, and the main module. Seven new
+headline axiom reports list only `propext`, `Classical.choice`, and
+`Quot.sound`. Tectonic reported zero errors, undefined references or
+citations, and overfull boxes. Both exact arithmetic scripts, all
+169 statement locks, and a temporary site build passed.
