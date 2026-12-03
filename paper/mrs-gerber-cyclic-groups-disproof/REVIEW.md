@@ -3,10 +3,10 @@ paper: mrs-gerber-cyclic-groups-disproof
 editorial_status: major-update
 target_venue: "IEEE Trans. Inf. Theory (Correspondence)"
 category: entropy-inequalities
-review_rounds: 5
+review_rounds: 6
 last_reviewed: 2026-12-02
-verdict_summary: "Sound and, as far as the literature read shows, new: an elementary Z/6Z counterexample to Jog-Anantharam's Conjecture 1 (verified verbatim in arXiv:1207.6355v1, p. 3) plus a rigorous subgroup-threshold asymptotic c(d) for all finite abelian groups; prior ternary work (Goldin-Burshtein ISIT 2015 numerics and Lemma 5; MacEachern 2026 unrefereed Lean archive) is now credited accurately; compiles cleanly."
-next_steps: "LEAN GATE (2026-12-02 audit, claude-main): Lean-verified: Thm 1 for the >=-constrained envelope f6 and Lemmas 1, 3-5, Lemma 2(1). Not Lean-verified: Thm 1 for the equality-constrained f~6 (Jog-Anantharam's own function; never defined in Lean, small to add), Lemma 2(2) as stated (Lean needs x* >= 2/3), Prop 1 beyond q=6, Lemmas 6-7, Thm 2 and Cor 1 (the headline novelty). The frozen MrsGerberGeneral statement uses the >= form, not JA Conjecture 1's = form (statement-fix request on AGENT-BOARD). Remark 2's 'complete proof of Theorem 1 formalized' overclaims. Restrict or formalize; then re-review."
+verdict_summary: "Sound and, as far as the literature read shows, new: an elementary Z/6Z counterexample to Jog-Anantharam's Conjecture 1 (equality-constrained f_G, arXiv:1207.6355v1 p. 3) plus the exact subgroup-threshold constant c(d) for every finite abelian group. Lean campaign 2026-12-02: every stated result (Thms 1-2, Cor 1, Prop 1, Lemmas 1-7, Remark 1) and every printed rational enclosure is kernel-verified with identical content; JA Conjecture 1 is refuted verbatim in Lean. Compiles cleanly."
+next_steps: "(1) Fresh-context adversarial referee pass (Pass 2) on the revised main.tex (new Remark 2) and on the paper->Lean table below, unfolding the Lean definitions; coordinator re-run of lake build / leanchecker / axioms on InfoTheory.PaperProofs.MrsGerberCyclicGroups. (2) Catalog: frozen MrsGerberGeneral Statement still encodes the >=-form (statement-fix request on AGENT-BOARD); the =-form refutation now exists as PaperProofs.MrsGerberCyclicGroups.jogAnantharamConjecture1_false. (3) Human author line-by-line verification and sign-off. Then consider t-it-ready."
 tags: [mrs-gerber, cyclic-groups, finite-abelian-groups, entropy-inequalities, polar-codes]
 ---
 
@@ -24,8 +24,8 @@ All technical and editorial issues identified in review have been resolved in `m
 
 ## Verification Summary
 
-- **Theorem 1 ($\mathbb{Z}/6\mathbb{Z}$):** Elementary analytic proof independently audited and formally machine-verified in Lean 4 + Mathlib (standard axioms only).
-- **Theorem 2 & Corollary 1 (arbitrary finite abelian groups):** Complete self-contained analytic proof via compactness, the equality-case subgroup lemma (Lemma 5), quotient chain rule, and character-group Parseval expansion (Lemma 6); independent line-by-line human verification pending.
+- **Theorem 1 ($\mathbb{Z}/6\mathbb{Z}$):** Elementary analytic proof independently audited. *(Corrected 2026-12-02: until the Lean campaign below, only the $\ge$-constrained $f_6$ part was Lean-verified; since commit b623a9c both $f_6$ and $\tilde f_6$ are.)*
+- **Theorem 2 & Corollary 1 (arbitrary finite abelian groups):** Analytic proof via compactness, the equality-case subgroup lemma (Lemma 6), quotient chain rule, and character-group Parseval expansion (Lemma 7). Kernel-verified in Lean since commit 9e3c812 (see "Lean campaign (2026-12-02)"); human line-by-line verification still pending.
 
 ## Earlier requirements list (rounds 1–3; superseded by Rounds 4–5 below)
 
@@ -92,3 +92,63 @@ All technical and editorial issues identified in review have been resolved in `m
 
 1. Human author line-by-line verification and sign-off. Finalize the author list and the Acknowledgment.
 2. Optional (non-blocking): confirm Conjecture 1 in the published 2014 journal text, and add the GB18 locator if it repeats the ternary numerics.
+
+## Lean campaign (2026-12-02, claude-opus-5-5)
+
+All stated results are now kernel-verified. Module: `lean/InfoTheory/PaperProofs/MrsGerberCyclicGroups.lean`, with support files in `MrsGerberCyclicGroupsSupport/`: `Basic`, `Z6`, `EqualityCase`, `QuadFourier`, `Characters`, `Quotient`, `CoreBound`, `LowerBound`, `Upper` and `Theorem2`.
+- The module ends with a `run_cmd` guard that fails on any non-standard axiom.
+- `lake build` passes, `lake env leanchecker` exits 0 on every module, and `#print axioms` on the headline theorems gives `[propext, Classical.choice, Quot.sound]`.
+- In `Solutions/MrsGerberGeneral.lean` the only change was removing `private`. `verify_proof.py --verify mrs-gerber-general` still passes.
+- Commits: b623a9c, 2d0b5a0, 1bdaa48 and 9e3c812 (merged as a5c678f), plus the paper commit that adds this section.
+
+**Definitions, unfolded.**
+- `sumDist P Q := (P.prod Q).map (fun z => z.1 + z.2)` on any `[AddCommGroup G] [Fintype G]`.
+- `fGe G u v := sInf {H(P*Q) : u ≤ H P, v ≤ H Q}` is eq. (1).
+- `fEq G u v := sInf {H(P*Q) : H P = u, H Q = v}` is eq. (2), with `sInf` standing for the minimum, which it equals whenever the feasible set is nonempty.
+- `minCyclicSumEntropy_eq_fGe` identifies the catalog's `minCyclicSumEntropy q` with `fGe (Fin q)`.
+- `cConst d := if Odd d then log 2 else 2 log 2` is the paper's c(d).
+- In Lemma 7, `fourierCoeff p χ := Σ_x p x · χ x` for `χ : AddChar K ℂ`; the trivial character is `0`. Also ρ = `d * sup'_x |p x - 1/d|`.
+- JA's function is `jogAnantharamF G x y := sInf {H((P.prod Q).map (+)) : H P = x, H Q = y}`, which is `fEq` by `rfl`. `JogAnantharamConjecture1` is defined as ∀ finite abelian `G` (in `Type`), ∀ y ∈ [0, log₂|G|], `ConvexOn ℝ (Icc 0 (log₂|G|)) (fun x => jogAnantharamF G x y)`. Then `jogAnantharamConjecture1_false : ¬ JogAnantharamConjecture1`, with witness `Fin 6` and y = log₂3 − 1/100.
+
+| paper | Lean | verdict |
+|---|---|---|
+| eq. (3) `H(X+Y) ≥ max(H X, H Y)` | `entropy_le_sumDist_left`, `entropy_le_sumDist_right` | MATCH |
+| Prop 1, items 1–2 (all finite abelian G, d₁,d₂ ∣ \|G\|, 2 ≤ d₁ < d₂, v ∈ (log d₁, log d₂)) | `proposition1` (via `exists_addSubgroup_card_eq`) | MATCH |
+| Prop 1, λ ∈ (0,1), λ log d₁ + (1−λ) log d₂ = v, eq. (secant-ub) | `proposition1_secant` | MATCH |
+| Remark 1 (ℤ/6ℤ, exact values outside (1, log₂3)) | `remark1_Z6` (general subgroup form: `remark1_left`, `remark1_right`) | MATCH |
+| eqs. (ln2-bounds), (ln32-bound), (log23-bound) | `printed_ln2_bounds`, `printed_ln32_bound`, `printed_log23_bound` | MATCH |
+| Lemma 1 `t(p*q) = t(p)t(q)` | `lemma1_mult` | MATCH |
+| Lemma 2(1) sandwich, y ∈ [0, y_max(x)] | `lemma2_part1` | MATCH |
+| Lemma 2(2) as stated: x* ∈ (1/2,1), g′(x*) = 0, g″(x*) < 0 ⇒ max_{[1/3,1]} g_b = max(0, g_b(x*)) | `lemma2_part2` (Mathlib `deriv`, `IsGreatest`); general peak lemma `gEnv_le_max_zero_peak_general` | MATCH (GAP 2 closed; the old Lean lemma needed x* ≥ 2/3) |
+| Lemmas 3, 4, 5 | `lemma3_L1`, `lemma4_L2`, `lemma5_L3` | MATCH |
+| Thm 1, eqs. (thm1-u1), (thm1-u2), (thm1-mid), for f₆ **and** f̃₆ | `theorem1_u1`, `theorem1_u2`, `theorem1_mid` | MATCH (GAP 1 closed) |
+| Thm 1, `9/(8 ln 2) < 1/(log₂3 − 1)` and eq. (thm1-viol) for f₆ and f̃₆ | `theorem1_coeff`, `theorem1_violation_fGe`, `theorem1_violation_fEq` | MATCH |
+| Thm 1, non-convexity of f₆ and f̃₆ on [0, log₂6] | `theorem1_not_convex` | MATCH |
+| numerics in the proof of Thm 1 (τ ≤ 0.747, 117/(200·0.693) < 0.85, B₂ values, 3.75 < 3.841992) and the margin 8.647·10⁻⁶ | `printed_theorem1_numerics`, `printed_margin` | MATCH |
+| JA Conjecture 1 (equality form, verbatim) is false | `jogAnantharamConjecture1_false`, `jogAnantharamF_Z6_not_convex` | MATCH |
+| Lemma 6 (equality case, incl. \|K\| = 2^{H(X)}) | `lemma6_equality_case` | MATCH (GAP 4) |
+| Lemma 7 (ρ = d‖p−U_K‖∞ ≤ 1/2, two-sided bound) | `lemma7_quad_fourier` (+ `parseval`, `taylorErr_abs_le`) | MATCH (GAP 4) |
+| Thm 2, both limits = c(d), every finite abelian G, d ∣ \|G\|, d ≥ 2 | `theorem2` (from `lower_bound_eventually`, `fEq_upper`, `construction`, `core_bound`, `cond_gap`, `quot_lb`, `conv_fourier_le`) | MATCH (GAP 5) |
+| Cor 1 (ratio condition, all sufficiently small ε, f_G and f̃_G) | `corollary1` (+ `ratio_cond_iff`) | MATCH (GAP 5) |
+| text after Cor 1: multiples of 6, 10, 12, 15, 21, 35 | `corollary1_examples` | MATCH |
+| Sec. V (Fig. 1, Table II, ℤ/14ℤ gap) and the "≈" values after Thm 1 | none; labelled in the text as SLSQP/local-optimization estimates and excluded in Remark 2 | NONE (illustrative numerics, not stated results) |
+| prose after Cor 1 (d₁ ∤ d₂; positive natural density) | not formalized (one-line arguments in prose) | NONE (prose, no theorem environment) |
+
+**Differences of proof, not of statement.**
+- The Lean proof of eq. (gen-limsup) argues by contradiction from an arbitrary sequence of near-violating pairs, using compactness of the simplex², Lemma 6, and translation to `U_K`. The paper uses a sequence of minimizers.
+- The quantitative step is `core_bound`: H(X+Y) ≥ log₂d − C_ρ ε², with C_ρ = κ(d) ln2 (1/2 + 2ρ/3)/(1/2 − 2ρ/3)² → c(d).
+- The odd-d character inequality uses the fixed-point-free involution χ ↦ −χ on the nontrivial characters instead of an explicit choice of representatives.
+- The constructions use p_γ = (1 + γ Re χ)/d, with χ of order 2 when d is even. This gives p_γ * p_γ = p_{κγ²} and Σ_x (d p_γ − 1)²/d = κγ².
+- Remark 2 states these points without code references.
+
+**main.tex changes.**
+- Remark 2 was moved after the proof of Corollary 1 and rewritten. It now lists exactly what is verified (all stated results and printed enclosures) and says that Section V is not.
+- The Acknowledgment now says "formalization of all stated results".
+- In the introduction, the 0.061-bit gap is now worded as a local-optimization estimate.
+- A pre-existing 0.16 pt overfull line in the proof of Lemma 2 was fixed.
+- `tectonic -X compile main.tex` gives 0 errors, 0 undefined references and 0 overfull boxes.
+
+**Remaining.**
+- No Lean gaps remain.
+- Still to do: the fresh-context referee pass (§3 Pass 2), the coordinator re-run, the catalog statement-fix for the frozen ≥-form, and human sign-off. Status stays `major-update` until these are done.
+
