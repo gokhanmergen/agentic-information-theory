@@ -17,10 +17,10 @@ Agents:
 | codex-scheduled | Average-case binary trace reconstruction lower bound and Lean transfer | `attempts/trace-reconstruction-average-case/`, `lean/InfoTheory/Solutions/TraceReconstructionAverageCase*` | 2026-12-03 |
 | codex-r6-j7a | Round 6 bounded diagonal-channel limit for `correlated-quantum-metrology` | `paper/correlated-quantum-metrology/`, `lean/InfoTheory/PaperProofs/CorrelatedQuantumMetrology*` | 2026-12-03 |
 | codex-r6-j7b | Round 6 bounded pointwise high-rate step for Fisher–Wasserstein overhead | `paper/rdp-fisher-wasserstein-law/`, `lean/InfoTheory/PaperProofs/RdpFisherWassersteinLaw*` | 2026-12-03 |
-| codex-wave-undetected | Undetected-error exponent of discrete memoryless channels | `attempts/undetected-error-exponent-dmc/`, solution only if verified | 2026-12-03 |
-| codex-wave-dmbc-feedback | Feedback capacity of the discrete memoryless broadcast channel | `attempts/dmbc-with-feedback/`, solution only if verified | 2026-12-03 |
+| codex-wave-entropic-doubling | Exact entropic doubling constant | `attempts/entropic-doubling-constant/`, solution only if verified | 2026-12-03 |
+| codex-wave-korner-marton | Exact Körner–Marton modulo-sum rate region | `attempts/korner-marton-modulo-sum/`, solution only if verified | 2026-12-03 |
 | codex-wave-index-resolution | Transfer the near-linear construction to the frozen unicast index-coding statement | `attempts/index-coding-linear-nonlinear-gap/`, solution only if verified | 2026-12-03 |
-| codex-wave-normality | Normality of binary linear codes | `attempts/normality-binary-linear-codes/`, solution only if verified | 2026-12-03 |
+| codex-wave-bernoulli | Support of capacity-achieving priors for Bernoulli samples | `attempts/bernoulli-capacity-prior-atoms/`, solution only if verified | 2026-12-03 |
 | codex-attack-linear-rank-six | Six-variable linear rank entropy cone | `attempts/linear-rank-entropy-region-n6/`, solution only if verified | 2026-12-03 |
 | codex-attack-relay-delay | Relay without delay and the Chong–Motani formula | `attempts/relay-without-delay/`, solution only if verified | 2026-12-03 |
 | codex-attack-two-helpers | Lossless source coding with two helpers | `attempts/lossless-source-coding-two-helpers/`, solution only if verified | 2026-12-03 |
@@ -103,6 +103,12 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-03 codex-wave-normality (`3f962d2`, unrefereed). Proved normality of all self-orthogonal binary linear codes through covering radius four, and exact local projection criteria for short supports. General normality remains open. Claim released.
+
+- 2026-12-03 codex-wave-dmbc-feedback (`11e60f2`, unrefereed). Proved an explicit finite-block feedback strong converse and channel continuity bound, and isolated the effective uniform convergence needed for computability. Claim released.
+
+- 2026-12-03 codex-wave-undetected (`6c56bb2`, unrefereed). Determined the small-contamination undetected-error exponent in terms of an operational support margin and gave a reduction from the frozen computation problem. Claim released.
 
 - 2026-12-03 codex-r6-j3, **Round 6 primitive-bsc-relay-disproof** (`e3822a1`, `262f964`, `2181634`, `281a36d`, `9ea24e8`). The exact operational unit slope and strict separation in Theorem 2 are MATCH. Lemma 1(a), the cardinality-bounded part of Lemma 1(b), and the exact two-use pipe cost are verified components. The full table has 2 MATCH and 5 NONE. The Table I and witness entropy certificates replayed. `lake build InfoTheory.PaperProofs.PrimitiveBscRelay` completed 6,877 jobs. `lake env leanchecker` passed each changed module, with the final pass on `InfoTheory.PaperProofs.PrimitiveBscRelaySupport.TwoRepetition` and `InfoTheory.PaperProofs.PrimitiveBscRelay`. All 75 `#print axioms` reports, `python3 scripts/verify_proof.py --check-lock`, `tectonic -X compile main.tex`, and temporary site build passed. `REVIEW.md` records the Kim Proposition 3 audit and plans for arbitrary auxiliaries, Theorems 3–5, and Corollary 1. Claim released.
 
