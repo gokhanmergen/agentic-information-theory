@@ -155,7 +155,7 @@ For every integer $q\ge 3$ and every $\lambda\in(0,\frac{q}{q-1}]\setminus\{1\}$
 \]
 \end{corollary}
 
-Corollary~\ref{cor:qsc} is due to Gu and Polyanskiy~\cite{GuPolyanskiy2023}, who obtained it, together with an exact expression for $\sKL(U_q,W_\lambda)$, from a strict-convexity analysis of the Potts channel near the uniform distribution. We include it because Theorem~\ref{thm:third-order} gives a short self-contained proof and because it explains why symmetric channels with a skewed top eigenvector are excluded from our construction. (The simple vertex test $P=e_1$ is not enough here: for $q=3$ and $\lambda$ close to $1$ it gives the ratio $\approx\frac{q-1}{2\ln q}(1-\lambda)^2<(1-\lambda)^2$.)
+Corollary~\ref{cor:qsc} is due to Gu and Polyanskiy~\cite[Prop.~26 and discussion following Lemma~29]{GuPolyanskiy2023}, who obtained it, together with an exact expression for $\sKL(U_q,W_\lambda)$, from a strict-convexity analysis of the Potts channel near the uniform distribution. We include it because Theorem~\ref{thm:third-order} gives a short self-contained proof and because it explains why symmetric channels with a skewed top eigenvector are excluded from our construction. (The simple vertex test $P=e_1$ is not enough here: for $q=3$ and $\lambda$ close to $1$ it gives the ratio $\approx\frac{q-1}{2\ln q}(1-\lambda)^2<(1-\lambda)^2$.)
 
 When the third-order obstruction vanishes, fourth-order perturbation theory gives an explicit local law along the whole Bonami--Beckner curve. Perturbative analyses of this kind are classical for the continuous-time logarithmic Sobolev constant, where the question whether it equals half the spectral gap is studied through expansions of $1+\epsilon u$ around constants~\cite{Rothaus1981,ChenLiuSaloffCoste2008}; Parts~1 and~2 below are discrete-time SDPI counterparts of this approach, and we do not claim that their continuous-time analogues are new.
 
@@ -268,6 +268,7 @@ since $\rho_{\mathrm{eig}}\ne 0$ and $\rho_{\mathrm{eig}}<1$. By Theorem~\ref{th
 \end{IEEEproof}
 
 \begin{remark}[Relation to Rothaus's third-moment remark and continuous-time MLSI]
+The connections in this remark are not formally verified.
 In continuous time, Rothaus's classical third-moment remark---see Chen, Liu, and Saloff-Coste~\cite[Thm.~1.1]{ChenLiuSaloffCoste2008} (citing Rothaus~\cite{Rothaus1981})---applies the same $1+\epsilon u$ perturbation to show that the logarithmic Sobolev constant $\alpha$ of a reversible Markov chain satisfies $\alpha<\lambda_1/2$ strictly whenever the spectral-gap eigenspace contains an eigenfunction with $\E_Q[u^3]\ne 0$. Theorem~\ref{thm:third-order} is the discrete-time SDPI analogue of this mechanism for the global divergence ratio $\Dnat(PW\|Q_Y)/\Dnat(P\|Q_X)$. For instance, writing $\lambda=1-e^{-t}$ ($t>0$), $W_\lambda=e^{-t L}$ is the continuous-time Markov semigroup on the complete graph $K_q$ with generator $L=I-\frac{1}{q}J$, and Corollary~\ref{cor:qsc} applies at every time $t>0$, as well as to the negative-eigenvalue range $\lambda\in(1,\frac{q}{q-1}]$, which is not of the form $e^{-tL}$.
 \end{remark}
 
@@ -361,6 +362,7 @@ This proves~\eqref{eq:quadratic-law}, and~\eqref{eq:cosh-form} follows from $\rh
 \end{IEEEproof}
 
 \begin{remark}[Design of the $4\times 4$ circulant counterexample]\label{rem:design}
+The fourth-order calculations in this remark are not formally verified.
 Consider the symmetric $4\times 4$ circulant family $W=\circmat(w_0,w_1,w_2,w_1)$ on $\Z_4$ with stationary distribution $U_4$ and eigenvalues $(1,\rho,\rho,\lambda_2)$, where
 \[
   w_0 = \frac{1+2\rho+\lambda_2}{4},\qquad w_1 = \frac{1-\lambda_2}{4},\qquad w_2 = \frac{1-2\rho+\lambda_2}{4}.
@@ -635,11 +637,17 @@ so $\E_{Q'_X}[\ln f(X)] \le \frac{4}{5}\Dnat(Q'_X\|U_4) + \ln\|f\|_{L^{5/4}(U_4)
 \]
 Dividing by $\ln 2>0$ contradicts~\eqref{eq:nair-ribbon} at $(p,q)=(\frac{5}{4},5)$, completing the proof of Theorem~\ref{thm:counterexample}.\quad\IEEEQEDclosed
 
-Table~\ref{tab:witnesses} summarizes two explicit integer witnesses of the form $f=(a^4,b^4,c^4,b^4)$, evaluated in $50$-digit arithmetic; the Gibbs lower bound is $\log_2(\|Wf\|_{L^5(U_4)}/\|f\|_{L^{5/4}(U_4)})$, the last column is the left-hand side minus the right-hand side of the violated inequality evaluated at $Q'_{XY}$, and both are truncated (rounded down) to the digits shown.
+Table~\ref{tab:witnesses} gives two integer witnesses of the form
+$f=(a^4,b^4,c^4,b^4)$. The Gibbs lower bound is
+$\log_2(\|Wf\|_{L^5(U_4)}/\|f\|_{L^{5/4}(U_4)})$. The last column gives
+the difference between the two sides of the violated inequality at
+$Q'_{XY}$. Both columns report downward-rounded lower bounds.
 
 \begin{table}[t]
 \centering
-\caption{Exact integer witnesses violating Nair's hypercontractivity ribbon inequality at $(p,q)=(\frac{5}{4},5)$ for $W=\circmat(\frac{23}{56},\frac{12}{56},\frac{9}{56},\frac{12}{56})$.}
+\caption{Exact integer witnesses at $(p,q)=(\frac{5}{4},5)$ for the circulant
+channel~\eqref{eq:W-def}. The displayed lower bounds in bits are numerically
+proved by certified exact rational enclosures of the logarithms.}
 \label{tab:witnesses}
 \begin{tabular}{@{}ccccc@{}}
 \toprule
@@ -651,8 +659,14 @@ $(8,6,5)$ & $(4096,1296,625,1296)$ & $51{,}445$ & $+9.133001\times 10^{-4}$ & $+
 \end{tabular}
 \end{table}
 
-\begin{remark}[Machine-checked formalization of Theorem~\ref{thm:counterexample}]\label{rem:lean}
-As an independent check on all finite algebraic inequalities, boundary cases, and Bernstein certificates in Section~\ref{sec:proof-thm1}, the complete proof of Theorem~\ref{thm:counterexample} has also been formalized and machine-verified in Lean~4~\cite{deMouraUllrich2021} using Mathlib~\cite{Mathlib2020}, depending solely on Lean's standard axioms. Supplementary formalization code will be archived upon publication.
+\begin{remark}[Formal verification]\label{rem:lean}
+The supplementary Lean~4 proofs~\cite{deMouraUllrich2021,Mathlib2020}
+verify detailed balance, the fixed-input contraction coefficients and the
+explicit ribbon violation of Theorem~\ref{thm:counterexample}, the parity
+decomposition and envelope, and the resulting global Bernstein bound.
+The supplementary rational certificate verifies the displayed lower bounds in
+Table~\ref{tab:witnesses}. The embedding, channel-level chi-square bound and
+general perturbation results have yet to be formally verified.
 \end{remark}
 
 \section{Geometric Profile of the Interior Hypercontractivity Bulge}\label{sec:geometry}
