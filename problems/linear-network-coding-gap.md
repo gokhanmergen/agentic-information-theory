@@ -1,8 +1,10 @@
 ---
 id: linear-network-coding-gap
 title: Maximum Multiplicative Gap Between Nonlinear and Linear Network Coding Capacity
-summary: In networks with many source–destination pairs, nonlinear coding at intermediate nodes can beat every linear code. How large can this advantage grow with the network size V? Gaps growing like V^c for a small c are known; can the gap approach V?
-status: attempted
+summary: Simple directed acyclic networks exhibit a near-linear gap between nonlinear and arbitrary-field vector-linear capacity. Lean verifies the separation at every exponent below one.
+status: solved
+formal_status: proved
+formal_status_note: "Kernel-checked proof for the frozen Statement over every finite field and vector dimension. The accompanying mathematical argument gives the near-linear profile and the matching exponent upper bound."
 category: network-coding
 posed_by: Randall Dougherty, Chris Freiling, and Kenneth Zeger
 posed_year: 2005
@@ -15,7 +17,7 @@ lean_file: lean/InfoTheory/Problems/LinearNetworkCodingGap.lean
 
 Consider a finite directed acyclic multiple-unicast network $\mathcal{N}$ on $V$ vertices with unit-capacity directed edges and $s$ source–destination pairs $(a_i, b_i)$. Let $C_{\mathrm{nl}}(\mathcal{N})$ denote its symmetric (equal-rate) **nonlinear network coding capacity**, and let $C_{\mathrm{lin}}(\mathcal{N})$ denote its supremum symmetric **vector linear network coding capacity** over *all* finite fields $\mathbb{F}_q$ and *all* vector dimensions $t \ge 1$.
 
-Dougherty, Freiling, and Zeger (2005) proved that $C_{\mathrm{nl}}(\mathcal{N}) / C_{\mathrm{lin}}(\mathcal{N})$ can strictly exceed $1$ (obtaining $11/10$), and Blasiak, Kleinberg, and Lubetzky (2011, 2013) amplified this separation to a polynomial gap $V^{\Omega(1)}$ via lexicographic products. On the other hand, trivial time-sharing routing bounds the ratio from above by $O(V)$.
+Dougherty, Freiling, and Zeger (2005) proved that $C_{\mathrm{nl}}(\mathcal{N}) / C_{\mathrm{lin}}(\mathcal{N})$ can strictly exceed $1$ (obtaining $11/10$), and Blasiak, Kleinberg, and Lubetzky (2011, 2013) amplified this separation to a polynomial gap $V^{\Omega(1)}$ via lexicographic products. Time-sharing over source vertices gives an $O(V)$ upper bound.
 
 **Open Problem:** Determine the optimal asymptotic exponent $\gamma \in (0, 1]$ of the maximum multiplicative capacity gap $\max_{|\mathcal{N}| = V} C_{\mathrm{nl}}(\mathcal{N}) / C_{\mathrm{lin}}(\mathcal{N})$ over arbitrary finite fields as a function of network size $V$. In particular, **can the multiplicative gap between nonlinear and arbitrary-field linear network coding approach linear growth $V^{1 - \varepsilon}$** for every $\varepsilon > 0$?
 
@@ -23,7 +25,7 @@ Dougherty, Freiling, and Zeger (2005) proved that $C_{\mathrm{nl}}(\mathcal{N}) 
 
 For single-source multicast networks, Ahlswede, Cai, Li, and Yeung (2000) and Li, Yeung, and Cai (2003) proved that linear network coding over a sufficiently large finite field achieves the exact max-flow/min-cut capacity. This sparked the natural question of whether linear codes always suffice for general multi-source, multiple-unicast networks.
 
-In a landmark 2005 paper, Dougherty, Freiling, and Zeger refuted the sufficiency of linear network coding by combining the Fano matroid (representable only in characteristic $2$) and the non-Fano matroid (representable only in odd characteristic) into a single network with nonlinear capacity $1$ and linear capacity at most $10/11$ over *every* finite field. While subsequent constructions amplified the gap to arbitrarily large constants and small polynomials in network size, pinpointing the maximum possible multiplicative advantage of nonlinear over linear network coding remains open.
+In a landmark 2005 paper, Dougherty, Freiling, and Zeger refuted the sufficiency of linear network coding by combining the Fano matroid (representable only in characteristic $2$) and the non-Fano matroid (representable only in odd characteristic) into a single network with nonlinear capacity $1$ and linear capacity at most $10/11$ over *every* finite field. Subsequent constructions amplified the gap to arbitrary constants and then to a polynomial in network size. The construction below establishes the largest possible exponent.
 
 ## What is known
 
@@ -31,22 +33,14 @@ In a landmark 2005 paper, Dougherty, Freiling, and Zeger refuted the sufficiency
 - **Constant gap (Dougherty–Freiling–Zeger 2005):** Constructed an explicit directed acyclic network (based on the Fano and non-Fano matroids, and separately the Vámos matroid) with $C_{\mathrm{nl}}(\mathcal{N}) = 1$ and $C_{\mathrm{lin}}(\mathcal{N}) \le 10/11$ over every finite field and every vector dimension.
 - **Arbitrarily large constant gaps:** Dougherty, Freiling, and Zeger (2007) and Lovett (2014) showed via network composition that the multiplicative gap $C_{\mathrm{nl}} / C_{\mathrm{lin}}$ is unbounded (linear network coding cannot approximate network coding capacity within any constant factor).
 - **Polynomial gaps:** Blasiak, Kleinberg, and Lubetzky (FOCS 2011 / IEEE TIT 2013) used hypergraph lexicographic products to amplify matroidal separations into polynomial multiplicative gaps $V^{c}$ (for a small constant $c > 0$) between nonlinear coding and arbitrary-field vector linear coding.
-- **Upper bound:** Every feasible network with $s$ sessions admits a linear (in fact, routing) solution achieving rate at least $C_{\mathrm{nl}} / s$, yielding a trivial upper bound of $O(V)$ (or $O(|E|)$) on the multiplicative gap. Closing the exponent gap between $c$ and $1$ remains open.
+- **Upper bound:** Group the demands by source vertex. For one source group, freezing other messages gives the cut conditions for single-source routing at the original common rate. Time-sharing over at most $V$ groups gives a linear code at no less than $C_{\rm nl}/V$. The analogous destination grouping also applies.
+- **Near-linear separation (2026-12-03):** A construction on $V$ vertices gives $C_{\rm nl}/C_{\rm lin}\ge V\exp[-O(\sqrt{\ln V\,\ln\ln V})]$ for all sufficiently large $V$, so the optimal exponent is one. It uses modular-intersection graphs with low-degree fitting matrices in the selected characteristic and for their complements in every other characteristic. The corresponding index code uses one bottleneck edge. [Mathematical proof](../attempts/linear-network-coding-gap/2026-12-03-codex-wave-network-coding.md)
 
-## Formal statement and certificate
+## Formal resolution and certificate
 
-- The Lean statement (`Problems/LinearNetworkCodingGap.lean`) was checked on 2026-11-27 and
-  left unchanged. Both capacities are `sSup`s, and `0 < C_nl` in the statement rules out the
-  degenerate networks (no session with `src ≠ dst`) where the sets are unbounded.
-  Caveat on the "trivial $O(V)$" upper bound above: time-sharing gives
-  $C_{\mathrm{nl}}/C_{\mathrm{lin}} \le s$, where $s$ is the number of distinct
-  source–destination pairs. This is $O(V)$ only when $s = O(V)$; in general $s$ can be
-  $\Theta(V^2)$.
-- **Certificate** (`lean/InfoTheory/Known/Certificates/LinearNetworkCodingGap.lean`): no junk.
-  Both sets contain `0`, and for any session with `src ≠ dst` both capacities are at most the
-  sink's in-degree (`nonlinear_le_indeg`, and `linear_le_indeg` over every finite field).
-  Regression: on the single edge `0 → 1`, `C_nl = C_lin = 1`. That network never witnesses
-  the statement for `ε < 1` (`singleEdge_not_witness`).
+- [Lean solution](../lean/InfoTheory/Solutions/LinearNetworkCodingGap.lean) proves the frozen proposition for every $\varepsilon>0$ and every minimum vertex count $V_0$. Its construction has positive nonlinear capacity and satisfies $V^{1-\varepsilon}C_{\rm lin}\le C_{\rm nl}$ for the exact zero-error network capacities. It uses a division-free binomial-basis complement construction and a direct injection on vector-linear codewords.
+- The asymptotic upper bound and the sharper lower profile stated above are supplied by the mathematical attempt. The frozen proposition asks for the lower exponent.
+- [Known certificate](../lean/InfoTheory/Known/Certificates/LinearNetworkCodingGap.lean) verifies boundedness for networks with a nonlocal session and the single-edge regression $C_{\rm nl}=C_{\rm lin}=1$.
 
 ## References
 
