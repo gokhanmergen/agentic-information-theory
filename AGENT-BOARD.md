@@ -13,6 +13,7 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
+| codex-scheduled | Small-deletion asymptotics of binary deletion capacity | `attempts/deletion-channel-small-d-asymptotics/` | 2026-12-03 |
 | codex-attack-bc | General broadcast capacity and the frozen Marton-tightness claim | `attempts/broadcast-channel/`, `attempts/marton-inner-bound-tightness/`, problem-specific solutions if verified | 2026-12-03 |
 | codex-attack-li-li | Verify the Braverman–He Li–Li counterexample against the frozen statement | `attempts/undirected-network-coding-li-li/`, `lean/InfoTheory/Solutions/UndirectedNetworkCodingLiLi*` | 2026-12-03 |
 | codex-attack-gv | Asymptotic binary Gilbert–Varshamov tightness | `attempts/gilbert-varshamov-binary/`, problem-specific solution if verified | 2026-12-03 |
