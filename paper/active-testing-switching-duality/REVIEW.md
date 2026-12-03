@@ -89,6 +89,11 @@ Chernoff allocation after a probe and a cyclic restart, with separate
 likelihood thresholds for the two error budgets. This replaces the
 Phase A argument flagged in round 3.
 
+Figure 2(b) illustrates a block policy driven by the other coordinate,
+as implemented in `code/verify_theorems.py`. The caption and prose now
+identify that simulated policy and its estimated excess. The numerical
+data remain the existing model illustrations.
+
 The verified deterministic components are `phaseA_epoch_landing`,
 `phaseA_stage_landing`, and `phaseA_log_scale_contract`. The first
 proves `0<t` and the landing inequality in terms of the centered
@@ -103,9 +108,18 @@ logarithmic contraction from `y'≥y/2`.
 The remaining Lean dependencies are the conditional maximal
 exponential bound and its stage union, the cleanup and fallback
 estimates and reliability, and the policy-to-asymptotic integration.
-The weighted deficit identity and the one-epoch bound remain open
-as full Lean statements. The rate and switching coefficient in the
-manuscript's theorem statements are unchanged.
+The weighted deficit and the one-epoch bound remain open as full Lean
+statements. For the weighted deficit, apply the stopped reward theorem
+to sampling cost minus support penalty minus the finite sum of
+dual-weighted log ratios, using the LP equalities to show its
+action-wise mean is zero (80–140 lines). Establish the exact induced
+matrix one-norm as the maximum column sum, with a coordinate vector
+attaining it (50–100 lines). Combine the per-rival inequalities with
+this bound and the off-support count, including its empty case
+(100–180 lines). The hardest integration step is identifying all
+terms with the paper's actual stopped action and likelihood counts.
+The rate and switching coefficient in the manuscript's theorem
+statements are unchanged.
 
 **Verification.** The scoped Lake build passed with 7,803 jobs.
 `lake env leanchecker` exited zero for both
