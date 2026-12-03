@@ -6,6 +6,7 @@ public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.BerryE
 public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.Deficit
 public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.PhaseA
 public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.PhaseAProbability
+public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.WeightedDeficit
 
 /-!
 # Lean proofs for "Two-Regime Chernoff--KL Duality and the Exact Double-Logarithmic
@@ -13,10 +14,11 @@ public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.PhaseA
 
 The support modules prove Lemma 1 and the exact finite tree optima for the
 three-hypothesis observation laws in Proposition 1, including the marginal
-KL formulas. They also prove the causal likelihood and expectation
-identities and the per-rival stopped LLR bound used in Lemma 2, and the
-deterministic crossing, landing, and log-scale bounds for Phase A. The causal
-exponential maximal inequality supplies the quantitative stage landing bound.
+KL formulas. Lemma 2 uses the causal likelihood and expectation identities,
+the exact Chernoff maximin normalization, and the dual-weighted stopped
+deficit in canonical coordinates. The deterministic crossing, landing, and
+log-scale bounds for Phase A are also checked. The causal exponential maximal
+inequality supplies the quantitative stage landing bound.
 -/
 
 run_cmd do
@@ -67,6 +69,15 @@ run_cmd do
       ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.phaseA_optimized_exponential,
       ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.phaseA_stage_deviation_probability,
       ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.phaseA_stage_bad_landing_probability,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.chernoff_rate_of_equal_dual_value,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.chernoff_rate_of_active_support,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.action_time_sum_abs_le,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.actionTimeOperatorNorm_pos_of_nonzero,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.weighted_terminal_deficit,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalTrace.actionExpectedLogRatio_eq_klDiv,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalTrace.stopped_causal_weighted_cost_identity,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalTrace.stopped_causal_weighted_deficit,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalTrace.stopped_causal_basic_support_deficit,
       ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.adaptive_tree_shortcut] do
     let axioms ← Lean.collectAxioms result
     let extra := axioms.filter fun ax => !#[``propext, ``Classical.choice, ``Quot.sound].contains ax

@@ -5,8 +5,8 @@ target_venue: "AI (Agentic) Trans. Inf. Theory (Regular Paper)"
 category: statistical-info-theory
 review_rounds: 2
 last_reviewed: 2026-12-03
-verdict_summary: "The full tree-pruning and attainment lemma and the Gaussian–exponential example are formalized. The asymptotic theorems and two probability lemmas continue to require proof work."
-next_steps: "Complete the weighted deficit and one-epoch bounds, the probabilistic estimates for the repaired Phase A policy, and both switching asymptotics."
+verdict_summary: "Tree pruning and attainment, the Gaussian–exponential example, and the stopped weighted deficit are formalized. The one-epoch probability lemma and three asymptotic theorems remain open in Lean."
+next_steps: "Prove the one-epoch floor, construct the conditional epoch laws for the repaired Phase A policy, then prove the macroscopic and fixed-cost switching asymptotics."
 tags: [active-hypothesis-testing, sequential-detection, chernoff-bound, switching-costs, impulse-control, second-order-asymptotics]
 ---
 
@@ -23,7 +23,7 @@ tags: [active-hypothesis-testing, sequential-detection, chernoff-bound, switchin
 ## Current formal coverage (2026-12-03)
 
 Lean declarations are under `InfoTheory.PaperProofs.ActiveTestingSwitchingDuality`.
-The axiom guard checks 40 distinct names.
+The axiom guard checks 56 distinct names.
 
 | Stated result | Lean theorem or certificate | Verdict |
 |---|---|---|
@@ -31,7 +31,7 @@ The axiom guard checks 40 distinct names.
 | Theorem 1, macroscopic switching-tree duality | — | NONE |
 | Proposition 1, exact exploration gap and minimax randomization separation | `separation_observation_optima`, `separation_observation_kl`, `separation_randomized_lower` | MATCH |
 | Proposition 1, printed exponential rate, reverse divergence and reciprocal | `code/certify_exponential_constants.py` | NUMERIC |
-| Lemma 2, exponential-deficit change-of-measure reduction | — | NONE |
+| Lemma 2, exponential-deficit change-of-measure reduction | `CausalTrace.stopped_causal_basic_support_deficit` | MATCH |
 | Lemma 3, pathwise one-epoch square-root floor | — | NONE |
 | Theorem 2, transverse-noise digraph dichotomy | — | NONE |
 | Theorem 3, exact constant for two-action cores | — | NONE |
@@ -64,6 +64,65 @@ maximal-inequality and time-window steps of Lemma 3.
 standard Lean axioms. The exponential-constant certificate, 169-file
 statement lock, and temporary site build passed.
 
+### Lean campaign (2026-12-03), Round 5 weighted deficit
+
+The coverage table above records the complete stated-result audit.
+The weighted deficit is verified for the causal action and observation
+laws, with finite true mean stopping time and all the required error
+bounds on the decision event. The theorem takes the complementary
+slackness conditions of the strictly non-degenerate basic support.
+The finite comparison is performed over all rivals, extending the
+active dual multipliers by zero. The exact left-inverse condition
+of the transposed KL submatrix fixes the canonical coordinates and
+proves positivity of the coefficient. No literature assumptions
+were added.
+
+| Checked component | Lean theorem |
+|---|---|
+| Maximin information divided by sample cost is the reciprocal dual optimum | `chernoff_rate_of_equal_dual_value`, `chernoff_rate_of_active_support` |
+| Finite canonical one-norm inequality with the maximum absolute column sum | `action_time_sum_abs_le` |
+| Exact sampling identity, equation `eq:mart_exact` | `CausalTrace.stopped_causal_weighted_cost_identity` |
+| Equation `eq:deficit_lb` with the literal maximin benchmark and canonical coordinates | `CausalTrace.stopped_causal_basic_support_deficit` |
+
+With full action support the manuscript now explicitly gives zero
+outside-action contribution. The proof of Theorem 1 also needed
+three local corrections. The backward induction covers nonempty
+subsets of equivalence classes because the next partition is relative
+to the current class. The Jensen step keeps the \(p_0\) upper bound on
+the nonnegative log penalty, while \(p_0-\varepsilon_{\max}\) bounds
+the nonnegative requirement term from below. The continuation
+likelihood identity is restricted to the switch event and bounded by
+the unconditional error probability. The cyclic converse uses
+\(m_K\ge(\ln L)^{32}\), which follows from the stopping criterion, in
+place of an equality. These corrections preserve every numbered
+statement.
+
+**Remaining work.** Estimates count new Lean and exclude shared
+infrastructure already verified in this paper. The largest gap in the
+probability layer is restarting the adaptive history-kernel construction
+at a random time with an initial history that is a parameter.
+
+| NONE row | New Lean | Needed infrastructure and hardest step |
+|---|---:|---|
+| Lemma 3, pathwise one-epoch floor | 550–950 lines | Apply Doob's maximal inequality to squared centered sums, then prove the explicit dyadic union estimates. Formalize the audited Shevtsova Corollary 1 premise with strict CDF endpoints, the Gaussian density bound, and continuity of measure for the closed interval. The hardest step is unifying the floor/ceiling time windows and all three cases uniformly in \(m,h,x_1,x_2\). |
+| Theorem 1, macroscopic duality | 1,900–3,000 lines | Extend the causal kernels to independent tapes and continuation kernels parametrized by stopped prefixes. Use the existing tree LP, then prove the capped Bellman recursion for relative equivalence partitions, Wald's square identity, and branch, leaf and fallback estimates. The hardest step is preserving all conditional error exponents in the converse induction without assuming existence of regular conditional distributions on arbitrary observation spaces. |
+| Theorem 2, digraph dichotomy | 2,100–3,600 lines | Compile virtual epochs into the conditional i.i.d. comparison, derive the quadratic MGF envelope, and instantiate the Phase A landing bound at each random entry. Prove predictable capped outside-action counts, graph cycle decomposition, logarithmic recurrences, Phase B overshoot, and the global cap and fallback costs. The hardest step is joint control of rare early aborts and late cleanup under the same reliable policy. |
+| Theorem 3, two-action constant | 80–200 lines | Reuse both sides of Theorem 2, compute the two-action cycle mean and tour weight, and take limits with the four-logarithm error. The hardest dependency is the matching Theorem 2 upper bound. |
+
+**Remaining effort:** approximately 4,600–7,800 lines after this round.
+Theorem 3 can follow directly once the two bounds in Theorem 2 close.
+
+**Verification.** `lake build InfoTheory.PaperProofs.ActiveTestingSwitchingDuality`
+passed with 7,809 jobs. `lake env leanchecker` exited zero for
+`InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.Deficit`,
+`InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.WeightedDeficit`,
+and `InfoTheory.PaperProofs.ActiveTestingSwitchingDuality`.
+All 56 distinct `#print axioms` reports used only the three standard
+Lean axioms. The rational certificate and 169-file statement lock
+passed. Tectonic reported zero errors, undefined references or
+citations, and overfull boxes. The standalone scan and temporary site
+build passed.
+
 ### Round 5 Phase A probability bounds
 
 The finite-horizon maximal and local stage estimates are now checked in
@@ -83,8 +142,7 @@ one-step supermartingale inequality and proves integrability by
 induction. The bounded stopping argument is valid for adaptive action
 selection. The union bound uses at most \(r^2\) epoch and coordinate
 pairs, and the optimized exponent gives the explicit bound
-\(2r^2u^{-12}\) with \(N=\lceil2u
-ceil\) and
+\(2r^2u^{-12}\) with \(N=\lceil2u\rceil\) and
 \(C^2\ge144K(16r)^2\). The theorem states the comparison-law and
 path update hypotheses separately. Constructing these laws from the
 actual policy at random epoch entry, and deriving the uniform
