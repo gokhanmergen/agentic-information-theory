@@ -34,8 +34,9 @@ the original multiset by concatenation.
    $\beta_0=1+9/(1-d)$ and every $\beta\geq\beta_0$.
 2. **[proved]** In that model, for any sequence of codes with
    $\liminf_{M\to\infty}(\log_2 K_M)/(M L)$ strictly above capacity,
-   average success tends to zero, where $K_M$ is the message count
-   and $L=\lfloor\beta\log_2 M\rfloor$.
+   average success is at most $e^{-cML}$ for a constant $c>0$ and all
+   sufficiently large $M$, where $K_M$ is the message count and
+   $L=\lfloor\beta\log_2 M\rfloor$.
 
 ## Details
 
@@ -252,41 +253,65 @@ threshold $\beta_0$.
 
 ### 6. Strong converse (Claim 2)
 
-Use the same choice of $k$ and the common prefix reference in (2).
-For each row $P=P_{A\mid x}$, the expectation of the negative part of
-$\log(P/Q_A)$ is at most $\log_2 e$ by the inequality
-$t\log(1/t)\leq\log_2 e$ for $0\leq t\leq1$ summed against $Q_A$.
-The expectation of the positive part is therefore at most
-$D(P\|Q_A)+\log_2 e=o(ML)$ uniformly in $x$. Given any fixed
-$\xi>0$, restricting the prefix row to likelihood ratio at most
-$2^{\xi ML}$ retains mass $1-o(1)$ uniformly.
+Use the same choice of $k$. In Section 2 the covering pair $P=W_\rho,V$
+satisfies $\|P-V\|_1\leq e^{-ak}$ and $V(y)\geq 2^{-Bk}$ for
+some $a,B>0$ and all sufficiently large $k$. Take fixed $s>0$ with
+$sB\log_e 2<a/2$. By the mean value theorem on $[0,2^{Bk}]$, the
+power function $t^{1+s}$ is Lipschitz there with constant
+$(1+s)2^{sBk}$. Summing its deviation from the value at $1$ against
+$V$ yields
+\[
+\sum_y V(y)(P(y)/V(y))^{1+s}
+  \leq 1+(1+s)2^{sBk}\|P-V\|_1
+  \leq 1+e^{-a'k}
+\]
+for some $a'>0$. Write $A_M=M^M/M!$ and let $\overline V$
+denote the uniform mixture of product laws in Section 3 before
+sorting. The pointwise bounds $\Lambda\leq A_M P^{\otimes M}$
+and $\overline V\geq V^{\otimes M}/|\mathcal V_k|$ imply
+\[
+\Pr_\Lambda\!\left(\log\frac{\Lambda}{\overline V}>\xi ML\right)
+ \leq
+ 2^{-s\xi ML+s\log|\mathcal V_k|+(1+s)\log A_M}
+ (1+e^{-a'k})^M .
+\]
+Indeed the likelihood event implies a threshold for
+$\log(P^{\otimes M}/V^{\otimes M})$. Apply Markov's inequality to
+its order-$s$ exponential under $P^{\otimes M}$ and multiply by
+$A_M$ for the change to $\Lambda$. Since $\log|\mathcal V_k|\le kJ=o(ML)$
+and $\log A_M=O(M)$, the displayed probability is $e^{-\Omega(ML)}$
+for every fixed $\xi>0$. Restrict $\Lambda$ to the complementary
+event and sort. The resulting prefix subprobability is bounded by
+$2^{\xi ML}Q_A$ and has mass at least $1-e^{-\Omega(ML)}$ uniformly
+in the input.
 
 In the genie output, further split each suffix into full $b$-blocks
 and a remainder, reporting each tagged block trace. Use the same $b$
 and reference laws as in Section 1. Conditional on $X,A,\Pi$, the
-tagged suffix likelihood against their product reference has a log
-that is a sum of independent bounded terms, with expectation at
-most $M(L-k)(C+\eta/4)+O_b(M)$ and variance $O_b(ML)$. This
-reference is common to all prefix values, permutations and inputs.
-Chebyshev's inequality shows that restricting the tagged suffix rows
-to likelihood ratio at most
-$2^{M(L-k)(C+\eta)+O_b(M)+\xi ML}$ removes $o(1)$ mass uniformly.
-If the suffix is empty, its tagged output has just one value and
-this assertion holds with zero removed mass. Averaging the
-restricted suffix rows over $\Pi$ given $X,A$ preserves their
-domination against the common reference. Combining with the
-restricted prefix row yields a subprobability row of the full
-augmented channel of mass $1-o(1)$ uniformly in the input, dominated
-by the common product reference times
+tagged suffix log-likelihood against their product reference is a
+sum of at most $M(L+1)$ independent bounded terms. Its expectation
+is at most $M(L-k)(C+\eta/4)+O_b(M)$. The reference is common to
+all prefix values, permutations and inputs. Hoeffding shows that
+restricting the tagged suffix rows to likelihood ratio at most
+$2^{M(L-k)(C+\eta)+O_b(M)+\xi ML}$ removes at most
+$e^{-\Omega(ML)}$ mass uniformly. For an empty suffix the restriction
+removes no mass. Averaging these subprobability rows over the
+conditional law of $\Pi$ given $X,A$ preserves the common
+domination. Multiply by the restricted prefix subprobability.
+The resulting subprobability row of the augmented channel has mass
+at least $1-e^{-\Omega(ML)}$ uniformly in $X$, and is dominated by a
+common product reference times
 \[
  2^{M(L-k)(C+\eta)+O_b(M)+2\xi ML}.                       \tag{4}
 \]
 The augmented output determines the original multiset. Sum the
 dominated part over disjoint decoding sets and divide by the message
-count. Average success is at most $o(1)$ plus the displayed exponential
-in (4) divided by $K_M$. Its normalized exponent tends to
+count. Average success is bounded by $e^{-\Omega(ML)}$ plus the
+exponential in (4) divided by $K_M$. Its normalized exponent before
+division tends to
 $(C+\eta)(1-\min(1,1/[\beta(C+3\eta)]))+2\xi$. Choose $\eta,\xi$
 small enough to make this strictly below the liminf of the code rates.
+Both success terms now decay exponentially in $ML$.
 
 ## Verification
 
@@ -297,8 +322,11 @@ unaugmented observable even when the decoder cannot infer those
 boundaries. All constants in (1) and (2) are uniform over the input
 tuple. Fano and the strong converse use the same average-error
 criterion as the frozen statement. The finite row formula agrees
-with the paired Lean definitions. This is a mathematical proof
-attempt. No proof of the frozen proposition has been verified by Lean.
+with the paired Lean definitions. The finite concatenation identity
+used in Section 1 has a Lean proof in
+[DeletionConcatenation.lean](../../lean/InfoTheory/Solutions/DnaStorageUnorderedChannelSupport/DeletionConcatenation.lean).
+The capacity theorem and strong converse are mathematical proof claims.
+A Lean proof of the frozen proposition remains open.
 
 ## Dead ends
 
