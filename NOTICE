@@ -22,3 +22,8 @@ lean/InfoTheory/Solutions/RelayChannelSupport/ is adapted from lefttosolve2/open
 lean/InfoTheory/Solutions/EntropyRegionSupport/ is adapted from lefttosolve2/open-math-agents
 (Apache License 2.0): the disproof of PR #34235 (GitHub user YOHSUKE-TAKAHASHI, written with
 OpenAI Codex) and the statement of PR #25155 (GitHub user nnkostov). Changes are marked in the files.
+
+lean/InfoTheory/Solutions/TraceReconstructionWorstCaseSupport/Upstream.lean adapts
+the formal trace-reconstruction lower bound from OpenAI's openai/math repository
+(https://github.com/openai/math), revision fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb,
+under the Apache License, Version 2.0. The header records the porting changes.
