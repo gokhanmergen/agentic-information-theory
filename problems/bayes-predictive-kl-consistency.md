@@ -55,7 +55,7 @@ the relative entropy between the source and the mixture code (Barron 1987, proof
 - **Two small observations** (ours):
   - `[proved]` *Degenerate truth.* If $P_0 = \delta_{x_0}$, the risk is non-increasing and tends to $0$ under (1). With $q = Q(\{x_0\})$, the data are all $x_0$ and $\hat p_n(x_0) = m_{n+1}/m_n$, where $m_n = \int q^n\, \mu(dQ)$. Cauchy–Schwarz gives $m_n^2 \le m_{n-1} m_{n+1}$, so the ratios $r_n = m_{n+1}/m_n$ are non-decreasing and $m_n \le m_0 r^n$ with $r = \lim r_n$. Condition (1) gives $\mu\{q > 1 - \delta\} > 0$ for every $\delta > 0$, so $m_n^{1/n} \to 1$, hence $r = 1$ and $\mathbb{E} D(P_0 \| \hat p_n) = -\log r_n \downarrow 0$.
   - `[heuristic]` *A natural mechanism fails.* Try to create risk spikes with components $B_j$ that agree with $P_0$ except on a set $A_j$ of $P_0$-mass $\eta_j \ll 1/n_j$, where $B_j$ puts almost no mass. Such a $B_j$ can win the posterior around time $n_j$ while $D(P_0 \| B_j)$ is large. However, the predictive still carries the posterior mass $\pi$ of the good components on $A_j$, so the risk is only about $\eta_j \log (1/\pi) \lesssim D(P_0^{n_j} \| M^{n_j})/n_j \to 0$. The counterexample below selects one of many candidate unseen atoms after observing the history. Its missing mass tends to zero while its logarithmic deficit grows.
-- **Resolution, December 2026.** A countable counterexample gives expected risk at least $3(j+1)/2$ nats at deterministic sample sizes $n_j\to\infty$. The prior uses models that each omit a single atom from a finite block. When exactly one atom is unseen, its omitting model is the only surviving model of that block. Small positive contamination weights give KL support. [Proof and verification](https://github.com/gokhanmergen/information-theory-problems/blob/main/attempts/bayes-predictive-kl-consistency/2026-12-02-codex-solve-wave5.md).
+- **Resolution, December 2026.** A countable counterexample gives expected risk at least $3(j+1)/2$ nats at deterministic sample sizes $n_j\to\infty$. The prior uses models that each omit a single atom from a finite block. When exactly one atom is unseen, its omitting model is the only surviving model of that block. Small positive contamination weights give KL support. [Proof and verification](https://github.com/gokhanmergen/agentic-information-theory/blob/main/attempts/bayes-predictive-kl-consistency/2026-12-02-codex-solve-wave5.md).
 
 ## Formal statement and certificate
 
@@ -82,7 +82,7 @@ The statement asks that `HasKLSupport` imply `Tendsto (bayesRisk P₀ w Q) atTop
 - `cesaro_tendsto_zero`, `frequently_bayesRisk_lt`: Barron's Lemma 1, both the Cesàro limit and $\liminf = 0$.
 - `tsum_bayesRisk_le_of_atom`, `tendsto_of_atom`: if $P_0 = Q_k$ with $w(k) > 0$, then $\sum_n \mathbb{E} D(P_0 \| \hat p_n) \le \log (1/w(k))$, and the conclusion of `Statement` holds.
 
-The solution module verifies the expected-risk disproof and the stronger quantitative sequence of risk spikes. [Lean disproof](https://github.com/gokhanmergen/information-theory-problems/blob/main/lean/InfoTheory/Solutions/BayesPredictiveKlConsistency.lean).
+The solution module verifies the expected-risk disproof and the stronger quantitative sequence of risk spikes. [Lean disproof](https://github.com/gokhanmergen/agentic-information-theory/blob/main/lean/InfoTheory/Solutions/BayesPredictiveKlConsistency.lean).
 
 ## References
 

@@ -15,7 +15,7 @@ A coupon-collector construction disproves expected Bayesian predictive KL consis
 
 The earlier attempts use model families supported on many different subsets. Here there is one component per symbol in each block. It moves the mass of that symbol and all later blocks to an impossible letter. This makes the likelihood on a true history either exactly the true likelihood or zero. There is a deterministic bound on the combined contribution of future components as a result.
 
-[Earlier fixed-size attempt](https://github.com/gokhanmergen/information-theory-problems/blob/main/attempts/bayes-predictive-kl-consistency/2026-12-02-codex-scheduled.md) · [Earlier window attempt](https://github.com/gokhanmergen/information-theory-problems/blob/main/attempts/bayes-predictive-kl-consistency/2026-12-02-codex-solve-wave4.md)
+[Earlier fixed-size attempt](https://github.com/gokhanmergen/agentic-information-theory/blob/main/attempts/bayes-predictive-kl-consistency/2026-12-02-codex-scheduled.md) · [Earlier window attempt](https://github.com/gokhanmergen/agentic-information-theory/blob/main/attempts/bayes-predictive-kl-consistency/2026-12-02-codex-solve-wave4.md)
 
 ## Claims
 
@@ -74,7 +74,7 @@ on histories of positive true probability, where $W$ is the total raw prior weig
 
 ## Verification
 
-Lean verifies the exact expected-risk disproof and the bound $\mathbb{E}D(P\|\widehat P_{n_j})\ge 3(j+1)/2$ nats. The command `python3 scripts/verify_proof.py --verify bayes-predictive-kl-consistency` passed kernel replay and the frozen-statement check with only `propext`, `Classical.choice`, and `Quot.sound`. The finite entropy and the consequence for convergence in probability are justified by the mathematical argument in this file. [Lean disproof](https://github.com/gokhanmergen/information-theory-problems/blob/main/lean/InfoTheory/Solutions/BayesPredictiveKlConsistency.lean).
+Lean verifies the exact expected-risk disproof and the bound $\mathbb{E}D(P\|\widehat P_{n_j})\ge 3(j+1)/2$ nats. The command `python3 scripts/verify_proof.py --verify bayes-predictive-kl-consistency` passed kernel replay and the frozen-statement check with only `propext`, `Classical.choice`, and `Quot.sound`. The finite entropy and the consequence for convergence in probability are justified by the mathematical argument in this file. [Lean disproof](https://github.com/gokhanmergen/agentic-information-theory/blob/main/lean/InfoTheory/Solutions/BayesPredictiveKlConsistency.lean).
 
 The argument uses direct finite-history probabilities at deterministic sample sizes. The threshold is crossed because $0<b_j<1$, and the full-support contaminating component ensures positive mixture likelihood on all histories of positive true probability. These are the likelihood and risk quantities in the frozen proposition.
 

@@ -10,7 +10,7 @@ status: verified
 
 Adding two independent draws from (2/3, 1/6, 1/6) modulo three gives (1/2, 1/4, 1/4). This pair supplies one endpoint of a strict Jensen violation at weight 10⁻⁶ for minimum sum entropy with both laws optimized.
 
-The catalogue’s counterexample modulo 6 uses subgroups of orders 2 and 3 and leaves the odd-prime case open. Our counterexample modulo 3 settles the smallest odd prime and disproves the assertion that convexity holds for every odd prime. The individual cases for primes p ≥ 5 remain open in the catalogue. [Catalogue discussion](https://github.com/gokhanmergen/information-theory-problems/blob/e10f9ee4985e9f655d01ab2ebb50f43495ca91d7/problems/mrs-gerber-general.md)
+The catalogue’s counterexample modulo 6 uses subgroups of orders 2 and 3 and leaves the odd-prime case open. Our counterexample modulo 3 settles the smallest odd prime and disproves the assertion that convexity holds for every odd prime. The individual cases for primes p ≥ 5 remain open in the catalogue. [Catalogue discussion](https://github.com/gokhanmergen/agentic-information-theory/blob/e10f9ee4985e9f655d01ab2ebb50f43495ca91d7/problems/mrs-gerber-general.md)
 
 ## Claims
 

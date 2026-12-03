@@ -15,7 +15,7 @@ Lean verifies exact service-delay transfer for both frozen FIFO capacities, alon
 
 Use the packet-index shift from the earlier counterexample. Verify the translations in the operational definition, including the actual duration and error integrals. Then construct unit exponential service and reduce the remaining proof to its no-feedback lower bound.
 
-[Earlier service-shift argument](https://github.com/gokhanmergen/information-theory-problems/blob/main/attempts/timing-channel-general-queue/2026-12-02-codex-cat-sync.md)
+[Earlier service-shift argument](https://github.com/gokhanmergen/agentic-information-theory/blob/main/attempts/timing-channel-general-queue/2026-12-02-codex-cat-sync.md)
 
 ## Claims
 
@@ -40,7 +40,7 @@ Iterating that local identity with an independent exponential initial lag produc
 
 The three modules below passed Lean elaboration, kernel replay, and standard-axiom checks. The exact no-feedback and feedback capacity shift is certified. The exponential feedback converse and local departure law are certified. The frozen proposition still awaits an end-to-end disproof. A positive shift of an exponential law has a density jump at the left end of its support. The catalog's continuous-density version remains a separate open question.
 
-[Capacity shift](https://github.com/gokhanmergen/information-theory-problems/blob/main/lean/InfoTheory/Solutions/TimingChannelGeneralQueueSupport/Shift.lean) · [Feedback upper bound](https://github.com/gokhanmergen/information-theory-problems/blob/main/lean/InfoTheory/Solutions/TimingChannelGeneralQueueSupport/ExponentialUpper.lean) · [Departure law](https://github.com/gokhanmergen/information-theory-problems/blob/main/lean/InfoTheory/Solutions/TimingChannelGeneralQueueSupport/ExponentialDeparture.lean)
+[Capacity shift](https://github.com/gokhanmergen/agentic-information-theory/blob/main/lean/InfoTheory/Solutions/TimingChannelGeneralQueueSupport/Shift.lean) · [Feedback upper bound](https://github.com/gokhanmergen/agentic-information-theory/blob/main/lean/InfoTheory/Solutions/TimingChannelGeneralQueueSupport/ExponentialUpper.lean) · [Departure law](https://github.com/gokhanmergen/agentic-information-theory/blob/main/lean/InfoTheory/Solutions/TimingChannelGeneralQueueSupport/ExponentialDeparture.lean)
 
 ## Dead ends
 

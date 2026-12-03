@@ -42,7 +42,7 @@ SGB originally asked whether Gallager's expurgated bound (or its multi-letter ve
   At rate $R$, both reliability branches of any strictly positive binary-input channel
   differ from the corresponding branches of the BSC of the same coefficient by at most $R$.
   The argument selects an equal-weight subcode to balance the two orientations of pairwise
-  differing coordinates. [Attempt](https://github.com/gokhanmergen/information-theory-problems/blob/main/attempts/dmc-zero-rate-error-exponent/2026-12-02-codex-cat-reliability.md).
+  differing coordinates. [Attempt](https://github.com/gokhanmergen/agentic-information-theory/blob/main/attempts/dmc-zero-rate-error-exponent/2026-12-02-codex-cat-reliability.md).
 
 ## References
 
