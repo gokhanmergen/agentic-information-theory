@@ -493,8 +493,8 @@ and the final bound at `k = 1` is equality.
 | Corollary 1, full one-sided tightness result | `corollary1_singleLetter` and `corollary1_or_capacity` verify two components | NONE |
 | Corollary 2, complementary-entropy subadditivity | `corollary2` with the audited coding and entropy-splitting inputs | MATCH |
 | Corollary 3, strong-square bounds and consequences | Parts (a)–(c) of Theorem 2 supply the bounds via point laws at two | NONE |
-| Theorem 3, analytic caterpillar separation | The three independence claims in (a) match | NONE |
-| Finite cubic-period and caterpillar comparisons in Theorem 3 | `code/certify_caterpillar.py`, with the analytic inputs distinguished in the first campaign section | NUMERIC |
+| Theorem 3, analytic caterpillar separation | The three independence claims in (a) match. `cubic_theta_eq` proves the exact identity in (b) from the finite polynomial certificate and the audited Lovász Theorems 8–9. `cubic_log_card_div_theta_le_rate` proves the rate lower bound used in (c). The mixed-rate specialization in (c) remains. | NONE |
+| Finite cubic-period and caterpillar comparisons in Theorem 3 | `code/certify_caterpillar.py`, also certifies the full 13-vertex adjacency characteristic polynomial by integer arithmetic | NUMERIC |
 | Lemma 3, two-factor and iterated fractional clique-slice bounds | `indepNumber_strongProd_le_fractional`, `strongPower_cliqueSlice_one_step`, `strongPower_cliqueSlice_iterate` | MATCH |
 | Theorem 4, all powers, capacity and asymptotic chromatic number | `theorem4_indepNumber`, `theorem4_shannonCapacity`, `theorem4_asymptoticChromatic` with the audited vertex-transitive identity | MATCH |
 | Theorem 5, general finite-block ratio and asymptotic lower bound | `orSquare_fractional_lower` proves the fractional chromatic numerator bound before the vertex-transitive specialization | NONE |
@@ -577,8 +577,8 @@ the temporary site build, and all 169 statement locks passed.
 | Corollary 1, full one-sided tightness result | `corollary1_singleLetter` and `corollary1_or_capacity` verify two components | NONE |
 | Corollary 2, complementary-entropy subadditivity | `corollary2` with the audited coding and entropy-splitting inputs | MATCH |
 | Corollary 3, strong-square bounds and consequences | Parts (a)–(c) of Theorem 2 supply the bounds via point laws at two | NONE |
-| Theorem 3, analytic caterpillar separation | The three independence claims in (a) match | NONE |
-| Finite cubic-period and caterpillar comparisons in Theorem 3 | `code/certify_caterpillar.py`, with the analytic inputs distinguished in the first campaign section | NUMERIC |
+| Theorem 3, analytic caterpillar separation | The three independence claims in (a) match. `cubic_theta_eq` proves the exact identity in (b) from the finite polynomial certificate and the audited Lovász Theorems 8–9. `cubic_log_card_div_theta_le_rate` proves the rate lower bound used in (c). The mixed-rate specialization in (c) remains. | NONE |
+| Finite cubic-period and caterpillar comparisons in Theorem 3 | `code/certify_caterpillar.py`, also certifies the full 13-vertex adjacency characteristic polynomial by integer arithmetic | NUMERIC |
 | Lemma 3, two-factor and iterated fractional clique-slice bounds | `indepNumber_strongProd_le_fractional`, `strongPower_cliqueSlice_one_step`, `strongPower_cliqueSlice_iterate` | MATCH |
 | Theorem 4, all powers, capacity and asymptotic chromatic number | `theorem4_indepNumber`, `theorem4_shannonCapacity`, `theorem4_asymptoticChromatic` with the audited vertex-transitive identity | MATCH |
 | Theorem 5, general finite-block ratio and asymptotic lower bound | `orSquare_fractional_lower` proves the fractional chromatic numerator bound before the vertex-transitive specialization | NONE |
@@ -717,8 +717,8 @@ locks, the source scan, and the temporary site build passed.
 | Corollary 1, full one-sided tightness result | `corollary1_singleLetter` and `corollary1_or_capacity` verify two components | NONE |
 | Corollary 2, complementary-entropy subadditivity | `corollary2` with the audited coding and entropy-splitting inputs | MATCH |
 | Corollary 3, strong-square bounds and consequences | Theorem 2 supplies the point-law bounds, and `self_complementary_transitive_powers` proves the exact self-complementary capacity and even-block independence numbers | NONE |
-| Theorem 3, analytic caterpillar separation | The three independence claims in (a) match | NONE |
-| Finite cubic-period and caterpillar comparisons in Theorem 3 | `code/certify_caterpillar.py`, with the analytic inputs distinguished in the first campaign section | NUMERIC |
+| Theorem 3, analytic caterpillar separation | The three independence claims in (a) match. `cubic_theta_eq` proves the exact identity in (b) from the finite polynomial certificate and the audited Lovász Theorems 8–9. `cubic_log_card_div_theta_le_rate` proves the rate lower bound used in (c). The mixed-rate specialization in (c) remains. | NONE |
+| Finite cubic-period and caterpillar comparisons in Theorem 3 | `code/certify_caterpillar.py`, also certifies the full 13-vertex adjacency characteristic polynomial by integer arithmetic | NUMERIC |
 | Lemma 3, two-factor and iterated fractional clique-slice bounds | `indepNumber_strongProd_le_fractional`, `strongPower_cliqueSlice_one_step`, `strongPower_cliqueSlice_iterate` | MATCH |
 | Theorem 4, all powers, capacity and asymptotic chromatic number | `theorem4_indepNumber`, `theorem4_shannonCapacity`, `theorem4_asymptoticChromatic_proved` | MATCH |
 | Theorem 5, general finite-block ratio and asymptotic lower bound | `orSquare_fractional_lower` proves the general numerator bound. `fractionalChromatic_even_self_complementary` gives the unblown even-block denominators. | NONE |
@@ -731,6 +731,7 @@ locks, the source scan, and the temporary site build passed.
 |---|---|---|---|
 | `TransitiveRateIdentity` | P. Koulgi, E. Tuncel, S. L. Regunathan and K. Rose, Proc. Canadian Workshop on Information Theory, 2001, Sec. III, eq. (12). | Yes. For a finite nonempty vertex-transitive graph it gives the exact product of the exponentiated zero-error rate and strong-power Shannon capacity. | Proved as `transitiveRateIdentity_proved`. The coverage theorems for Proposition 2 and Theorem 4 use that proof. |
 | `LovaszTransitive` | L. Lovász, *IEEE Trans. Inf. Theory* 25(1), 1979, p. 5, Theorem 8. [Published PDF](https://people.orie.cornell.edu/miketodd/cornellonly/or637/lovshannon.pdf#page=5) | Yes. Finite vertex-transitive graphs have the product of their ordinary theta values with their complements equal to the vertex count. The orthonormal representation and handle definition agree with the source. | Kept for the self-complementary even powers. |
+| `LovaszRegularSpectral` | L. Lovász, *IEEE Trans. Inf. Theory* 25(1), 1979, p. 5, Theorem 9. [Published PDF](https://people.orie.cornell.edu/miketodd/cornellonly/or637/lovshannon.pdf#page=5) | Yes. The quantified endpoints are actual least and greatest adjacency eigenvalues. The degree premise is regularity, and equality assumes transitivity on unordered edges. The strict endpoint ordering is the domain of the displayed quotient. | Kept. The degree and edge-transitivity for the specific graph are proved. |
 | `KornerCoding`, `CKLMSPacking`, `CKLMSSplitting`, `KnuthOrProduct` | Exact source, numbering, and equivalence are given in the Round 5 audit. | Yes, with the same scopes and definitions. | Kept. |
 
 ### Vertex-transitive fractional coloring
@@ -760,3 +761,31 @@ The scoped build completed 6,923 jobs. The main module and
 axiom reports list only `propext`, `Classical.choice`, and `Quot.sound`.
 Tectonic reported zero errors, undefined references or citations, and
 overfull boxes. The statement lock, source scan, and Paley certificate passed.
+
+### Cubic-residue adjacency spectrum
+
+`CubicComplementCharpoly` is exactly the finite matrix equality
+checked by `code/certify_caterpillar.py`. The certificate builds the
+first row from nonzero cubes modulo thirteen, computes the traces of
+the first thirteen powers by integer cyclic convolution, and checks
+Newton's identities coefficient by coefficient. The monic polynomial
+is determined by these identities. `realAdjacency` uses the same
+complement edge predicate, characterized by `cubicF_compl_adj_iff`.
+
+`cubic_least_adjacency_eigenvalue` uses the roots of the Hermitian
+characteristic polynomial as the actual adjacency spectrum. An
+intermediate-value argument places one cubic root between minus three
+and minus two, so the minimum excludes the exceptional root four.
+Translations establish vertex transitivity of the original graph.
+Affine transformations permuting the residue class establish edge
+transitivity of the complement. Theorem 9 gives the complement theta
+value and Theorem 8 gives the manuscript's stated theta formula. The
+transitive rate identity and the capacity upper bound give the
+corresponding lower bound on the original graph's rate.
+
+The scoped build completed 6,929 jobs. The main module and
+`CubicSpectrum` passed separate kernel replays. The four headline
+axiom reports list only `propext`, `Classical.choice`, and `Quot.sound`.
+Tectonic reported zero errors, undefined references or citations, and
+overfull boxes. The statement lock, source scan, and caterpillar
+certificate passed.
