@@ -27,7 +27,7 @@ $$C(f_S, \lambda) \;<\; C_{\mathrm{fb}}(f_S, \lambda).$$
 
 ## Formal statement (Lean)
 
-`InfoTheory.Problems.TimingChannelGeneralQueue.Statement`: for every `ServiceDensity` $S$ (continuous density on $(0,\infty)$, finite positive mean, finite differential entropy) that is not exponential and every $0 < \lambda < 1/\mathbb{E}[S]$,
+`InfoTheory.Problems.TimingChannelGeneralQueue.Statement`: for every `ServiceDensity` $S$ (a density on $(0,\infty)$ with finite positive mean and finite differential entropy) that is not exponential and every $0 < \lambda < 1/\mathbb{E}[S]$,
 `queueNoFeedbackCapacity S λ < queueFeedbackCapacity S λ`, where the former is the operational capacity (nats/s) of $(n, M, n/\lambda, \varepsilon)$ codes with nondecreasing nonnegative arrivals, $\mathbb{E}[D_n] \le n/\lambda$, measurable decoders and average error $\le \varepsilon$, and the latter is $\lambda \sup \{h(W+S) - h(S) : W \text{ a service density}, \mathbb{E}[W] \le 1/\lambda - \mathbb{E}[S]\}$. Certificate: `lean/InfoTheory/Known/Certificates/TimingChannelGeneralQueue.lean` (Lindley recursion facts, back-to-back regression $D_n = \sum_i S_i$, $C \ge 0$).
 
 ## Background
@@ -44,15 +44,19 @@ For any non-exponential service time $S$ ($\cdot/G/1$ queue), however, the exact
 - **Bounded / finite-support service times (Sahasranand–Tchamkerten, 2024):** Proved the Anantharam–Verdú conjecture for **all** service-time distributions with bounded support (confirming $C(f_S, \lambda) < C_{\mathrm{fb}}(f_S, \lambda)$ whenever $\mathrm{supp}(f_S)$ is bounded).
 - **Unbounded non-exponential service times:** The conjecture remains open for general unbounded-support non-exponential service-time densities (e.g., Gamma, Weibull, log-normal, or mixtures of exponentials). A literature search on 2026-11-28 (arXiv listings and author pages, 2024–Nov 2026) found no result covering unbounded support.
 
-- **Deterministic service shifts (2026-12-02, proof awaiting independent review).**
+- **Frozen Lean statement disproved (2026-12-02).**
   If $S=c+S_0$, the epoch shifts $A_k=A'_k+(k-1)c$ and
-  $D_k=D'_k+kc$ preserve the FIFO channel at the adjusted rate
-  $\lambda_0=(1/\lambda-c)^{-1}$. For shifted exponential service,
-  the two capacities therefore coincide. The current Lean density
-  structure admits the shifted exponential despite the continuity
-  requirement in the prose. A continuous family approximating it
-  has arbitrarily small feedback gain at fixed output rate.
-  [Attempt](https://github.com/gokhanmergen/information-theory-problems/blob/main/attempts/timing-channel-general-queue/2026-12-02-codex-cat-sync.md).
+  $D_k=D'_k+kc$ transfer both capacities per packet at the adjusted rate
+  $\lambda_0=(1/\lambda-c)^{-1}$. At $c=1$, the exponential base case at
+  $\lambda_0=1/2$ yields a nonexponential counterexample to strict gain
+  at $\lambda=1/3$. The Lean density structure admits this law. Its
+  density jumps at time one, and the conjecture for densities continuous
+  throughout $(0,\infty)$ remains open.
+  The earlier attempt also gives a continuous family with arbitrarily
+  small gain at fixed output rate.
+  [Earlier analysis](https://github.com/gokhanmergen/information-theory-problems/blob/main/attempts/timing-channel-general-queue/2026-12-02-codex-cat-sync.md)
+  · [Verified attempt](https://github.com/gokhanmergen/information-theory-problems/blob/main/attempts/timing-channel-general-queue/2026-12-02-codex-wave7-fifo.md)
+  · [Lean disproof](https://github.com/gokhanmergen/information-theory-problems/blob/main/lean/InfoTheory/Solutions/TimingChannelGeneralQueue.lean).
 
 ## References
 
