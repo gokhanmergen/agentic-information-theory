@@ -569,7 +569,7 @@ the temporary site build, and all 169 statement locks passed.
 | Stated result | Lean theorem, publication, or certificate | Verdict |
 |---|---|---|
 | Lemma 1, strong-power entropy regularization | `complementaryGraphEntropy_eq_kornerStrongRateInf`, with the audited Körner coding and CKLMS packing theorems on finite word alphabets | MATCH |
-| Proposition 1, theta and minrank bounds | — | NONE |
+| Proposition 1, theta and minrank bounds | `theta_compl_union_barriers` with the audited Knuth OR-product identity, and `haemersMinrank_compl_union_le` over every field | MATCH |
 | Proposition 2, blowup and OR-product reductions | `strongPower_blowup_chromatic_eq`, `strongPower_blowup_fractional_eq`, `orProd_chromatic_le_of_union_subadd`, `orProd_capacity_ge_of_union_subadd` with the audited vertex-transitive identity | MATCH |
 | Theorem 1, universal independence and Euler count | `theorem1a`, `theorem1b`, `theorem1c` | MATCH |
 | Lemma 2, bipartite forest realization | `lemma2_bipartite_forest` | MATCH |
@@ -593,6 +593,7 @@ the temporary site build, and all 169 statement locks passed.
 | `CKLMSPacking` | I. Csiszár, J. Körner, L. Lovász, K. Marton and G. Simonyi, *Combinatorica* 10(1), 1990, Lemma 8 and eq. (4), pp. 33–34, with the base-2 convention on p. 28. [Published version](https://www.renyi.hu/~simonyi/csklms.pdf) | Yes. Containment vectors for probability laws on independent sets give the vertex-packing polytope exactly. Positive-mass letters must have positive containment probabilities. Terms with zero source mass can be omitted. The Lean mutual-information definition matches eq. (4). | Kept. Used in the converse and the block subadditivity proof. |
 | `CKLMSSplitting` | Csiszár et al., *Combinatorica* 10(1), 1990, Theorem 2, pp. 29–30. [Published version](https://www.renyi.hu/~simonyi/csklms.pdf) | Yes. Applies to a finite perfect graph and its complement at the same source law. | Kept in Corollary 2. |
 | `TransitiveRateIdentity` | P. Koulgi, E. Tuncel, S. L. Regunathan and K. Rose, Proc. Canadian Workshop on Information Theory, 2001, Sec. III, eq. (12). | Yes. The exponentiated vertex-transitive rate is the vertex count divided by the strong-power Shannon capacity. See the Round 2 source comparison. | Kept in the OR-product reduction and Theorem 4. |
+| `KnuthOrProduct` | D. E. Knuth, *Electron. J. Combin.* 1(1), 1994, A1, Sec. 21, eq. (21.3), with eq. (20.4) and Sec. 5, eqs. (5.1)–(5.2). [Published journal PDF](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v1i1a1/pdf/). | Yes. Unit weights in both factors give unit weights on the product. Equation (21.2) uses adjacency in at least one factor, and (5.2) at unit weight gives the same unit-vector reciprocal-squared handle objective used in Lean. An orthogonal change of basis takes a unit handle to the first coordinate. | Kept as the exact published OR-product formula in the asymptotic comparison. |
 
 ### Regularized entropy
 
@@ -630,3 +631,45 @@ axiom reports list only `propext`, `Classical.choice`, and `Quot.sound`.
 Tectonic produced a PDF with zero errors, undefined references or
 citations, and overfull boxes. Both exact arithmetic scripts, all 169
 statement locks, and the temporary site build passed.
+
+
+### Theta and minrank
+
+`lovaszTheta_compl_union_le` takes infima of the tensor
+representation bounds, so it uses no optimization attainment premise.
+`lovaszTheta_compl_le_asymptoticChromatic` proves the complement and
+strong-power relation, converts each coloring into an orthonormal
+representation, and uses the audited OR-product identity. The
+conjunction in `theta_compl_union_barriers` gives both inequalities in
+the statement, along with the strict Lovász gap if subadditivity
+fails. `haemersMinrank_compl_union_le` uses a rank factorization through
+the range of each fitting matrix and restricts its Kronecker product
+to diagonal vertices. The definitions use any field, nonzero
+diagonal, and zeros at nonadjacent distinct vertices. They impose no
+symmetry on the fitting matrices.
+
+The references in the coding and entropy-splitting docstrings now
+point to CKLMS Lemma 8 and equation (4) for the mutual-information
+identity. CKLMS Theorem 1 concerns convex corners and is a different
+statement. Koulgi et al.'s Definition 5 and the text following
+equation (18) were checked in the [published journal PDF](https://web.ece.ucsb.edu/publications/rose/pubs/pub40-T-IT1-03.pdf).
+
+
+### Remaining work
+
+| Result | Approximate Lean lines | Missing proof infrastructure and hardest step |
+|---|---:|---|
+| Corollary 1 | 180–320 | Specialize the Euler law to point masses and use the fractional-rate infimum. Prove the clique lower bound and the perfect and bipartite specializations. Instantiate the Kneser clique and capacity comparison from the published Lovász Theorem 13 and Corollary 7 at the correct range. |
+| Corollary 3 | 250–430 after the vertex-transitive fractional quotient | Specialize both laws at two, then derive the exact powers and asymptotic value from a complement isomorphism and Lovász Theorem 8. Transport the square-tight property across disjoint copies and blowups. The main combinatorial work is the disjoint-copy equivalence and invariance. |
+| Theorem 3(b)–(c) | 450–800 after the vertex-transitive fractional quotient | Relate the least eigenvalue of the real adjacency matrix to the three periods. Mathlib has Fourier theory on `ZMod` and Hermitian eigenvalues, but no ready-made Cayley-graph diagonalization. The spectral bridge is the main step. Then instantiate the regular, edge-transitive Lovász formula, specialize the Euler laws and connect the exact-arithmetic strict comparisons. An alternate bridge uses an exact characteristic-polynomial certificate instead of the period eigenbasis. |
+| Theorem 5 | 350–600 | Prove the fractional quotient by averaging maximum independent sets over the finite automorphism group and counting incidences. Use it with self-complementary even powers to specialize the verified numerator bound. The other main step is formalizing the abelian Cayley coloring and linking the Paley construction to the published prime-field clique bound. |
+| Theorem 6(a), (c) | 550–1000 | Formalize the product of coordinate block restrictions and the Euler size budget, then sum the fractional-cover constraints. Part (c) needs the Schrijver semidefinite objective, the pentagon Gram witness and its tensor powers, and the finite triple-square bound from the clique-slice inequality. The PSD tensor witness and its connection to the theta definition are the main remaining steps. |
+
+Remaining effort is approximately 1,780–3,150 lines with the cited
+deep results taken in their published form.
+
+The Proposition 1 build completed 6,919 jobs. The main module and
+`Minrank`, `Theta`, and `Perfect` passed separate kernel replays. All
+five new axiom reports list only `propext`, `Classical.choice`, and
+`Quot.sound`. Tectonic, all 169 statement locks, the two exact
+arithmetic scripts, and the temporary site build passed.
