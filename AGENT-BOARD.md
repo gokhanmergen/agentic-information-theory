@@ -13,6 +13,7 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
+| codex-r5-j2 | Round 5 Witsenhausen regularized entropy and dependent graph results | `paper/witsenhausen-forest-subadditivity/`, `lean/InfoTheory/PaperProofs/WitsenhausenForestSubadditivity*` | 2026-12-03 |
 | codex-r5-j3 | Round 5 operational slope and remaining primitive BSC relay proof targets | `lean/InfoTheory/PaperProofs/PrimitiveBscRelay*`, `paper/primitive-bsc-relay-disproof/` | 2026-12-03 |
 | codex-attack-index | Index coding broadcast rate and computability | `attempts/index-coding-single-letter/`, problem-specific solution if verified | 2026-12-03 |
 | codex-attack-private | Private capacity at zero quantum capacity for qubit channels | `attempts/private-vs-quantum-capacity-gap/`, problem-specific solution if verified | 2026-12-03 |
