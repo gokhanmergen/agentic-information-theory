@@ -44,28 +44,7 @@ The manuscript keeps every stated result. Names in the table use the namespace
 `InfoTheory.PaperProofs.CantorMmseMidpoint`. The compiled paper numbers the
 three lemmas 1–3. Earlier coverage notes used numbers 3–5.
 
-| Paper result | Lean theorem, certificate or publication | Verdict |
-|---|---|---|
-| Theorem 1 preamble: bounded periodic profile, uniform convergence and average | Wu–Verdú (2011), Theorem 16 (129), (132), Appendix F Lemma 9; positivity also follows from the paper's digit genie and Lemma 1 | CITED for the periodic-limit and average statements. The cluster-profile identification and its strict range require the paper's argument. |
-| Theorem 1(1): Rademacher identity, lower bound, and evaluation at √2 | `mmse_rademacher_eq_gaussian_sech`, `lemma3_rad_lb`, `cstar_lb_sqrt_two` | MATCH |
-| Theorem 1(2): universal upper-dimension lower bound | `theorem1_part2_upper_ge_cstar`, `theorem1_part2_condMean` | MATCH |
-| Theorem 1(2): both asymptotic rates | — | NONE |
-| Theorem 1(3): upper strict oscillation for M ≥ 5 | `theorem1_part3_dR_lt_upper`, `theorem1_part3_dR_lt_upper_condMean` | MATCH |
-| Theorem 1(3): lower strict oscillation for M ≥ 5, hence non-existence | `theorem1_part3_strict_oscillation_condMean` uses `cantor_lower_lt_dimension_of_profile`, the cited profile and SNR regularity, and the upper strict inequality above | MATCH conditional on the cited inputs |
-| Theorem 1(3): midpoint failure for M ≥ 22 and M ≥ 19 | `theorem1_part3_midpoint_fails_condMean`, `theorem1_part3_midpoint_fails_19_condMean` | MATCH |
-| Theorem 1(3): paper's specific printed Riemann bound at M ≥ 19 | `paper/cantor-mmse-midpoint-disproof/certify_cantor_interval.py` | NUMERIC |
-| Theorem 1(3): limit of midpoint discrepancy | — | NONE |
-| Theorem 2(1): three dimension inequality constants and strict midpoint margin for C3 | `paper/cantor-mmse-midpoint-disproof/certify_cantor_interval.py`, `c3_certificate_partition.txt` | NUMERIC for the finite bounds. Their interpretation uses Proposition 1 and Lemmas 2–3. |
-| Theorem 2(2): C4 finite witness 0.53637197433 | `paper/cantor-mmse-midpoint-disproof/certify_cantor_interval.py` | NUMERIC, via Proposition 1 and Lemma 3 |
-| Theorem 2(2): strict C4 oscillation and universal non-existence | `profile_inf_lt_mean` is the strictness argument; the finite C3/C4 witnesses and analytical reductions are above | WEAKER. No end-to-end Lean theorem connects the numerical witnesses to the C3/C4 dimensions. |
-| Proposition 1(1): two-sided cluster truncation, monotonicity, and profile from the cluster sequence | —. The published scale-sequence profile is cited separately. | NONE for the quantitative cluster result |
-| Proposition 1(1): periodicity, uniform convergence and log-average identity | Wu–Verdú (2011), Theorem 16, especially (132), and Appendix F Lemma 9 | CITED for the corresponding published asymptotic statements. Continuous dependence on positive SNR follows from Guo–Wu–Shamai–Verdú, Proposition 7, and uniform convergence. |
-| Proposition 1(2): two-sided fine-tail estimate including the posterior-variance factor | — | NONE |
-| Lemma 1: Rademacher formula and lower bound | `mmse_rademacher_eq_gaussian_sech`, `lemma3_rad_lb`, `cstar_lb_sqrt_two` | MATCH |
-| Lemma 2: scalar interval bound | `single_crossing_interval_bound` uses the published Gaussian comparison at exact equality and strict positive/subunit scaled MMSE | WEAKER until the strict scaled-MMSE bounds are linked to arbitrary nonconstant L² input |
-| Lemma 3: smoothness, symmetry, second derivative and one-sided quadrature | — | NONE for the analytic statements. Their finite evaluations in Theorem 2 are NUMERIC. |
-| Information dimension of the equally weighted two-digit Cantor law | Wu–Verdú (2011), Theorem 4 and (127), with entropy ln 2 | CITED. No Lean proof of the quantization-entropy limit. |
-| Gaussian tail moments remark and illustrative floating-point estimates | — | NONE |
+The original coverage snapshot is superseded by the current table and verification counts in [Round 3](#lean-campaign-round-3-2026-12-02).
 
 **Primary sources and definitions.** Read the journal version of [Wu and Verdú,
 *MMSE Dimension*](https://www.stat.yale.edu/~yw562/reprints/mmse_dim.pdf)
@@ -149,15 +128,6 @@ and its uses still depend on the analytic reductions listed in the table.
    (approximately 150–300 lines). Connect the finite certificates to the
    dimensions using steps 1–3 and the cited profile. The supplemental
    intervals can remain externally certified.
-
-**Verification.** `lake build InfoTheory.PaperProofs.CantorMmseMidpoint`
-passed with 18,269 jobs. Separate `lake env leanchecker` invocations passed
-for the main module and `RademacherSharp`, `Profile`, and `SingleCrossing`.
-The axiom guard covers 22 headline declarations. The full Arb certificate,
-the statement lock for all 169 frozen files, and the site build with a
-temporary output destination passed. Tectonic reported zero errors,
-undefined references or citations, and overfull boxes. The revised
-manuscript contains no repository references.
 
 ## Lean campaign round 2 (2026-12-02)
 

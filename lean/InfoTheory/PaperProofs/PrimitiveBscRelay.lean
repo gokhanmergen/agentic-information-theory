@@ -2,6 +2,7 @@ import InfoTheory.PaperProofs.PrimitiveBscRelaySupport.Majority
 import InfoTheory.PaperProofs.PrimitiveBscRelaySupport.SlopeCalculus
 import InfoTheory.PaperProofs.PrimitiveBscRelaySupport.SuperLetterCf
 import InfoTheory.PaperProofs.PrimitiveBscRelaySupport.RareEventBasics
+import InfoTheory.PaperProofs.PrimitiveBscRelaySupport.RareEventResolvability
 import InfoTheory.PaperProofs.PrimitiveBscRelaySupport.DestinationCut
 import InfoTheory.PaperProofs.PrimitiveBscRelaySupport.TwoRepetition
 
@@ -45,7 +46,16 @@ run_cmd do
       ``InfoTheory.PaperProofs.PrimitiveBscRelay.operationalSlope_ratio_limit,
       ``InfoTheory.PaperProofs.PrimitiveBscRelay.strict_cf_gap_of_operational_slope,
       ``InfoTheory.PaperProofs.PrimitiveBscRelay.false_alarm_weight_comparison,
-      ``InfoTheory.PaperProofs.PrimitiveBscRelay.slope_codebook_rate_lt_one] do
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.slope_codebook_rate_lt_one,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.conditionalCodebook_log_bound,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.iidCodebook_output_kl_le,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.bsc_block_hamming_weight_expectation,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.bsc_codebook_resolvability_bound,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.codebook_false_alarm_on_selected_fiber,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.codebook_false_alarm_weighted_le,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.bsc_codebook_false_alarm_le,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.bsc_codebook_false_alarm_exponent,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.bsc_codebook_false_alarm_probability_le] do
     let axioms ← Lean.collectAxioms result
     let extra := axioms.filter fun ax => !#[``propext, ``Classical.choice, ``Quot.sound].contains ax
     unless extra.isEmpty do

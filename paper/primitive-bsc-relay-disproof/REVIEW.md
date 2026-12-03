@@ -5,7 +5,7 @@ target_venue: "AI (Agentic) Trans. Inf. Theory (Regular Paper)"
 category: network-info-theory
 review_rounds: 2
 last_reviewed: 2026-12-03
-verdict_summary: "Theorem 1 has full Lean coverage. The exact-budget block transfer within the published auxiliary bound, the destination cut, parts of the operational slope argument, and the two-repetition information rate are verified. The rare-event achievability theorem and tensorization remain open in Lean."
+verdict_summary: "Theorem 1 has full Lean coverage. The exact-budget block transfer within the published auxiliary bound, the destination cut, the finite random-codebook false-alarm and output-divergence bounds, and the two-repetition information rate are verified. The rare-event achievability theorem and tensorization remain open in Lean."
 next_steps: "Prove the rare-event codebook estimates and operational concavity, extend the auxiliary alphabet reduction, complete the repetition identities and expansions, and formalize product-input tensorization."
 tags: [primitive-relay-channel, binary-symmetric-channel, compress-and-forward, channel-resolvability, strong-data-processing, formal-verification]
 ---
@@ -69,7 +69,7 @@ package for AI (Agentic) Transactions on Information Theory.
 ## Current Lean coverage (2026-12-03)
 
 One of the seven stated results is MATCH and six are NONE. The current
-`PrimitiveBscRelay` guard covers 25 declarations. The table of verified
+`PrimitiveBscRelay` guard covers 34 declarations. The table of verified
 components records narrower claims and certified finite evaluations.
 
 | Manuscript result | Lean theorem or certificate | Verdict |
@@ -92,7 +92,9 @@ components records narrower claims and certified finite evaluations.
 | Theorem 1(c), both universal rate inequalities | `cf_rates_universal_ceiling` | MATCH |
 | Theorem 1(c), both exact initial slopes | `cf_initial_slopes`, from `symmetricCf_witness` and `symmetricCf_gain_budget_limit` | MATCH |
 | Theorem 2, destination cut $C_{\mathrm{BSC}}(p,p,R_0)\le 1-h(p)+R_0$ used in the proof | `primitiveBscRelayCapacity_le_destinationCut`, valid also for unequal crossover probabilities, proves the destination branch directly. | MATCH |
-| Theorem 2, binomial-mass arithmetic and codebook alphabet size in the false-alarm calculation | `false_alarm_weight_comparison` and `slope_codebook_rate_lt_one` verify the upper-bound comparison of sums and the strict codebook rate ceiling. The probabilistic union bound still needs the ensemble law. | MATCH |
+| Theorem 2, binomial-mass arithmetic and codebook alphabet size in the false-alarm calculation | `false_alarm_weight_comparison` and `slope_codebook_rate_lt_one` verify the upper-bound comparison of sums and the strict codebook rate ceiling. The arithmetic combines with the exact ensemble bound below. | MATCH |
+| Theorem 2, Eq. `F1` and the weighted false-alarm bound | `bsc_codebook_false_alarm_probability_le` proves the printed bound for the actual uniform-message, i.i.d.-codebook law. `bsc_codebook_false_alarm_exponent` also proves the estimate with an arbitrary nonnegative weight on the selected word's noise. | MATCH |
+| Theorem 2, finite Eq. `T2` | `conditionalCodebook_log_bound`, `iidCodebook_output_kl_le`, `bsc_codebook_resolvability_bound` | MATCH |
 | Theorem 2, limit of the parameterized rate bound and implication from the operational slope to strict small-budget separation | `operationalSlope_ratio_limit` proves the scalar limit on the right of the slope bound. `strict_cf_gap_of_operational_slope` supplies the implication once the operational limit is proved. | MATCH |
 | Theorem 2, finite-block Table I arithmetic | `attempts/primitive-relay-channel-bsc/code/certify_printed_slope_table.py` compares the six rows with certified endpoints. The analytic probability bounds remain open in Lean. | NUMERIC |
 | Theorem 4(a), two rate inequalities at $R_0=1/3$ for every $0<p<1/2$ | `majority_three_rate` | MATCH |
@@ -122,7 +124,7 @@ $M\le 2^{nR_c}$ and retains $\log_2 M$ explicitly, so it does not require
 certifying the exact floor of an enormous real number. All six rows pass
 with mpmath 1.4.1.
 
-The December 3 audit replayed the scoped 6,847-job Lake build, the main
+The opening December 3 editorial audit replayed the scoped 6,847-job Lake build, the main
 module kernel check, and the 25 headline axiom prints. All declarations used
 only standard axioms. The 169-statement lock and temporary site build passed.
 Tectonic reported zero errors, undefined references or citations, and overfull
@@ -185,13 +187,12 @@ form actually used.
    pipe cost. Choose the sign to preserve or increase the achieved rate and
    stop when a weight vanishes. Iteration reaches the published bound.
 2. **Theorems 2 and 3, 1,200–2,200 Lean lines following Lemma 1.**
-   Build the finite i.i.d. codebook law and prove the conditional independence
-   under the false-hit event. Project on the selected codeword and apply
-   `iidDist_sum_coord` and `iidDist_sum_two_coords` to compute the conditional
-   mean of the remaining output likelihoods for Jensen's inequality.
-   Express the two other entropy penalties using chain rules and Fano.
-   The hardest step is the output-resolvability estimate uniformly in
-   blocklength and thresholds approaching $p$.
+   The finite ensemble likelihood bound and false-alarm probability estimate
+   are now verified. Prove the binomial tail comparison uniformly in blocklength
+   and thresholds approaching $p$. Formalize the threshold-erasure decoder,
+   the flags, and the conditional chain rules and Fano bounds for Terms 1 and 3.
+   The hardest steps are the uniform tail comparison and the conditioning
+   identities for those entropy bounds.
    Prove the binomial mass and geometric-tail inequalities, select a
    deterministic codebook by averaging, and combine its finite-letter gain
    and cost with Lemma 1(b), its slope quotient lemma, and the destination
@@ -345,3 +346,57 @@ needed to establish the operational slope.
 - Tectonic reported zero errors, undefined references or citations,
   and overfull hboxes. Source leakage checks and the temporary site
   build passed.
+
+### Round 4 random-codebook estimates (2026-12-03)
+
+The published inputs were rechecked before this package. Kim’s author-hosted
+Allerton proceedings, p. 130 and Proposition 3, Eq. (6), p. 132, use the
+finite primitive channel, uniform-message average error, the hard mutual
+information budget, and the auxiliary bound already recorded above.
+Proposition 4, Eq. (9), pp. 133–134, remains the source of the comparison
+formula. [Published proceedings PDF](https://web.eng.ucsd.edu/~yhk/pdfs/allerton2007.pdf#page=4)
+Cover and El Gamal’s journal Theorem 6, p. 581, retains independent inputs and
+its strict relay-channel information constraint. It remains background.
+[Published journal PDF](https://isl.stanford.edu/~cover/papers/transIT/0572cove.pdf#page=10)
+
+| Hypothesis | Source | Faithful | Action |
+|---|---|---|---|
+| `KimPrimitiveCfBound` | Y.-H. Kim, *Proc. 45th Allerton Conf. Commun. Control Comput.*, 2007, p. 130 and Proposition 3, Eq. (6), p. 132 | Yes. The hard budget, finite alphabets, cardinality bound, and average error match. | Kept in the operational transfer. The ensemble estimates use no literature premise. |
+
+The normalized fiber `C(m)=x` in an i.i.d. codebook has mass `P(x)`.
+`conditionalCodebook_log_bound` computes the off-index likelihood mean
+within that fiber and applies log concavity. `iidCodebook_output_kl_le`
+rewrites the average output KL divergence as an average over the selected
+message, output, and fiber. The sum counts each message label once and allows
+repeated words. For the BSC with uniform codewords, the output reference law
+is uniform and the fibers of the Hamming distance have exactly `n.choose w`
+words. `bsc_codebook_resolvability_bound` consequently proves the whole finite
+right-hand side of Eq. `T2` in bits for every positive $M$, including the
+manuscript's floor choice.
+
+
+`codebook_false_alarm_on_selected_fiber` proves the finite union bound over
+competing labels in a fixed codeword fiber, with the exact number $M-1$ of
+competitors. `codebook_false_alarm_weighted_le` integrates it against a
+nonnegative likelihood of the observation. The BSC specialization proves
+the uniform Hamming-ball mass, the binomial noise-weight law, and the weighted
+estimate. Combining it with the verified binomial comparison and averaging
+uniformly over the transmitted label gives the printed Eq. `F1`. The weight
+can be the true-hit indicator, giving the corresponding joint estimate
+without a separate assumption of event independence.
+
+The operational proof still needs the threshold-erasure decoder and its
+information decomposition and entropy bounds (about 400–700 lines), the
+geometric tail sums, exact type-counting prefactor, and the asymptotic
+resolvability and threshold estimates (about 300–500 lines), and the
+deterministic-book selection and operational time-sharing limit (about
+150–350 lines after concavity). The seven full-result verdicts above are
+unchanged.
+
+**Verification.** The scoped Lake build completed 6,849 jobs. Kernel replay
+exited zero for `PrimitiveBscRelaySupport.RareEventResolvability` and the main
+module. All 34 explicit headline axiom checks found only standard axioms.
+The 169-statement frozen lock, temporary site build, and source scan passed.
+Tectonic reported zero errors, undefined references or citations, overfull
+boxes, and bookmark warnings. The two majority endpoint comparisons and all
+six finite-block Table I rows replayed successfully.

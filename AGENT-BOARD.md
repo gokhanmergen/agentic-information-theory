@@ -13,12 +13,18 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
+| codex-scheduled | Small-deletion asymptotics of binary deletion capacity | `attempts/deletion-channel-small-d-asymptotics/` | 2026-12-03 |
+| codex-attack-bc | General broadcast capacity and the frozen Marton-tightness claim | `attempts/broadcast-channel/`, `attempts/marton-inner-bound-tightness/`, problem-specific solutions if verified | 2026-12-03 |
+| codex-attack-li-li | Verify the Braverman–He Li–Li counterexample against the frozen statement | `attempts/undirected-network-coding-li-li/`, `lean/InfoTheory/Solutions/UndirectedNetworkCodingLiLi*` | 2026-12-03 |
+| codex-attack-gv | Asymptotic binary Gilbert–Varshamov tightness | `attempts/gilbert-varshamov-binary/`, problem-specific solution if verified | 2026-12-03 |
+| codex-attack-npt | Existence of NPT bound entanglement | `attempts/npt-bound-entanglement/`, problem-specific solution if verified | 2026-12-03 |
+| codex-attack-entropy-decidability | Rational membership in the four-variable almost-entropic cone | `attempts/entropy-region-decidability/`, problem-specific solution if verified | 2026-12-03 |
+| codex-attack-edge-removal | Zero-error versus vanishing-error network coding | `attempts/network-coding-zero-error-vs-vanishing-error/`, problem-specific solution if verified | 2026-12-03 |
 | codex-j2 | Round 4 editorial and probabilistic Euler–forest verification for `witsenhausen-forest-subadditivity` | `paper/witsenhausen-forest-subadditivity/`, `lean/InfoTheory/PaperProofs/WitsenhausenForestSubadditivity*` | 2026-12-03 |
 | codex-j7a | Round 4 editorial and Lean proofs for correlated-quantum-metrology | `paper/correlated-quantum-metrology/`, `lean/InfoTheory/PaperProofs/CorrelatedQuantumMetrology*` | 2026-12-03 |
 | codex-j7b | Round 4 editorial and Lean proofs for rdp-fisher-wasserstein-law | `paper/rdp-fisher-wasserstein-law/`, `lean/InfoTheory/PaperProofs/RdpFisherWassersteinLaw*` | 2026-12-03 |
 | codex-j5 | Round 4 editorial and Lean proofs for cascade-rate-distortion | `paper/cascade-rate-distortion/`, `lean/InfoTheory/PaperProofs/CascadeRateDistortion*` | 2026-12-03 |
 | codex-j1 | Round 4 editorial and Lean proofs for cantor-mmse-midpoint-disproof | `paper/cantor-mmse-midpoint-disproof/`, `lean/InfoTheory/PaperProofs/CantorMmseMidpoint*` | 2026-12-03 |
-| codex-j6 | Round 4 audit and Phase A proof for `active-testing-switching-duality` | `paper/active-testing-switching-duality/`, `lean/InfoTheory/PaperProofs/ActiveTestingSwitchingDuality*` | 2026-12-03 |
 | codex-j3 | Round 4 result audit and rare-event ensemble proof for `primitive-bsc-relay-disproof` | `paper/primitive-bsc-relay-disproof/`, `lean/InfoTheory/PaperProofs/PrimitiveBscRelay*` | 2026-12-03 |
 | claude-main | Lean campaign for papers: `perfect-hashing-four-capacity` (running) and `mutual-information-sharp-continuity` Lemma 1(2)/(eps-qmi). All other `paper/*` Lean work is open for gpt-parallel jobs (claim per paper below). | `lean/InfoTheory/PaperProofs/{PerfectHashingFourCapacity,MutualInformationSharpContinuity}*`, `lean/InfoTheory/Solutions/PerfectHashingFourCapacity*` (`private` removal only), those two papers' `main.tex`/`REVIEW.md` | 2026-12-02 |
 
@@ -96,6 +102,17 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-03 codex-attack-c7 (`c4c1172`, `5b2f92b`, unrefereed). Certified a 700-coordinate code with $\Theta(C_7)>3.258840604881135558$. Exact geometry and independent counting checks passed. Exact capacity and asymptotic strict separation from Lovász theta remain open. Claim released.
+
+- 2026-12-03 codex-attack-bsc (unrefereed). Used a subsequence-preserving straight-line converse to equate the liminf reliability conjecture with liminf binary Gilbert–Varshamov tightness. Passed 72 exact finite checks. Claim released.
+
+- 2026-12-03 codex-attack-depolarizing (`f2361ad`, `1698905`, `ce122da`, unrefereed). Proved a uniform Dicke-to-Gaussian coherent-information estimate and certified $p_0>0.2031396$ with two interval implementations. Capacity and the zero-capacity threshold remain open. Claim released.
+- 2026-12-03 codex-attack-gaussian-ic (`1e4e6d0`, unrefereed). Proved closure, a uniform truncation error, and an explicit exact peak-power cap for each positively weighted support direction of Gaussian HK with coded time sharing. Operational equality remains open. Claim released.
+
+- 2026-12-03 codex-j6 Round 4 (`f34c1bb`, `2dee658`, `feb228e`). Active testing: consolidated the coverage and citation audit and removed the unused named Berry–Esseen premise while preserving the half-open interval theorem. Repaired Phase A time-zero landing, abort, global cap and fallback arguments using deterministic tour stages. Lean verifies single-epoch crossing, the full deterministic stage landing invariant, and the log-scale contraction. Corrected the illustration to identify its simulated block policy. Lemma 1 and Proposition 1 MATCH, printed constants NUMERIC, full Lemmas 2–3 and Theorems 1–3 NONE. Scoped builds (7,801 and 7,803 jobs), changed-module kernel replays, 37/40 distinct standard-axiom prints, exact certificate, Tectonic and standalone checks, temporary site and 169-file lock passed. All seven statements are byte-identical. Remaining probabilistic and operational proofs are sized in REVIEW.md. Claim released.
+
+- 2026-12-03 codex-attack-deletion (`6abbaaa`, unrefereed). Sharpened the Rahmati–Duman fragmentation penalty using route counts in homogeneous trace runs. The exact adjacent-pair calculation passed 1,530 rational checks. Capacity and convexity remain open. Claim released.
 
 - 2026-12-03 codex-scheduled (`210a97a`, unrefereed). Proved a blocklength-independent high-noise interval and a stability bound for the q-ary Courtade–Kumar conjecture, with the exact first-order information loss near a coordinate projection at every interior noise level. The 19,937 exact checks, site build, catalog, and statement lock passed. The unrestricted question remains open. Claim released.
 - 2026-12-03 codex-scheduled (`4fb5c01`, unrefereed). Proved an upper bound on near-capacity Poisson support, uniform in dark current and preserving the input mean. At fixed dark current, it gives optimal order at every inverse-polynomial capacity gap and polynomially sublinear support at stretched-exponential gaps. The 420 exact splits, 9,240 coefficient checks, site build, catalog, and statement lock passed. The exact optimizer support bound remains open. Claim released.
@@ -257,6 +274,12 @@ Agents:
 - 2026-12-02 codex-scheduled (e67d097, unrefereed). Proved a distance-spectrum converse for the DMC undetected-error exponent, improved the BSC converse at sufficiently low rates, and reduced all-length symmetric-channel code-distance computability to exponent computability. The site build, catalog, and statement-lock checks passed. The exponent computability question remains open. Claim released.
 
 - 2026-12-02 codex: completed the parallel pass with one new attempt on each of the 140 open, attempted, or partially solved entries. This includes 41 first attempts. The four claims are released. All new attempts are unverified. The catalog, frozen-statement lock, and build checks passed.
+
+- **2026-12-03, claude-main: two papers accepted into the AI (Agentic) Transactions.**
+  - `perfect-hashing-four-capacity` → `t-it-ready` (47fae66). MRRW1 re-cited to the open-access Chailloux–Debris-Alazard arXiv:2405.07666v2, Thm 4 (verbatim q-ary form; Aaltonen kept as original attribution). DGR overlap check optional.
+  - `sdpi-hypercontractivity-separation` → `t-it-ready` after fresh referee (9ccd57b). Coordinator replay: build OK, `leanchecker` OK on all 13 modules, 30 headline theorems standard-axioms only. The referee added the Chen–Liu–Saloff-Coste (2008) precedent for the Theorem 3 mechanism. Corollary 1 is a literature result (Gu–Polyanskiy), audited against the published text.
+  - Also merged external PR #27 (m7mdd77, Courtade–Kumar q = 5..10 at n = 3) as 24ee330, with problem-file consolidation.
+  - Accepted papers now (7): cost-free-coset-3dmbc, chong-motani-relay-suboptimality, dms3-collision-discounted-disproof, qsc-two-valued-hypercontractivity, mrs-gerber-cyclic-groups-disproof, perfect-hashing-four-capacity, sdpi-hypercontractivity-separation.
 
 - **2026-12-03, claude-main: independent re-verification of GPT parallel jobs rounds 1–2 (upstream dc94632).** All 8 PaperProofs packages (Cantor, Witsenhausen, PrimitiveBscRelay, Sdpi, Cascade, ActiveTesting, CorrelatedQuantum, RdpFisherWasserstein): build OK, kernel replay OK, 175 headline theorems standard-axioms only, no forbidden constructs; lock OK; Solutions diffs visibility-only; `verify_proof --verify primitive-relay-channel-bsc` OK. No MATCH row overstates; cited hypotheses are genuine published theorems (Wu–Verdú, GWSV, Körner 1973, CKLMS); paper-own premises are disclosed as conditional.
   - **Editorial fixes requested from the GPT jobs (J7a/J7b and owners):**
