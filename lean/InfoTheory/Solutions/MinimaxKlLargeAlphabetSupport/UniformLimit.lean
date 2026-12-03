@@ -1,4 +1,5 @@
 import InfoTheory.Solutions.MinimaxKlLargeAlphabetSupport.RationalEnclosures
+import InfoTheory.Solutions.MinimaxKlLargeAlphabetSupport.UniformCountLimit
 import Lean.Util.CollectAxioms
 
 /-!
@@ -9,7 +10,8 @@ A finite affine tangent suffices on that simplex because the Poisson first momen
 controls the discarded count terms.
 -/
 
-open scoped BigOperators
+open scoped BigOperators Topology
+open Filter
 
 namespace InfoTheory.Solutions.MinimaxKlLargeAlphabetSupport
 
@@ -154,6 +156,21 @@ theorem uniformLimit_logRisk_ge_tangent {p : ℕ → ℝ} {U D V M : ℝ}
       exact mul_le_mul_of_nonneg_left (by linarith [htangent j]) (hp j)
     _ ≤ _ := hsum.tsum_eq ▸ hsum.summable.sum_le_tsum _ (fun j _ => hpos j)
 
+/-- Finite-support form of the analytic tangent bound. -/
+theorem uniformLimit_logRisk_ge_tangent_finite {p : ℕ → ℝ} {U D V : ℝ} {m : ℕ}
+    (hp : ∀ j, 0 ≤ p j) (hpzero : ∀ j ≥ m, p j = 0) (hS : UniformTestSimplex U D V)
+    (ha : ∀ j, 0 < normalizedOffsetAction U D V j) :
+    uniformLimitTangent p U D V ≤
+      (∑ j ∈ Finset.range m, p j * ((j : ℝ) + 2)) -
+        ∑ j ∈ Finset.range m, p j * Real.log (normalizedOffsetAction U D V j) := by
+  have houtside (g : ℕ → ℝ) (j : ℕ) (hj : j ∉ Finset.range m) : p j * g j = 0 := by
+    rw [hpzero j (Nat.le_of_not_lt fun h => hj (Finset.mem_range.mpr h)), zero_mul]
+  have hlog : HasSum (fun j => p j * Real.log (normalizedOffsetAction U D V j))
+      (∑ j ∈ Finset.range m, p j * Real.log (normalizedOffsetAction U D V j)) :=
+    hasSum_sum_of_ne_finset_zero (houtside _)
+  simpa only [hlog.tsum_eq] using uniformLimit_logRisk_ge_tangent hp hS ha
+    (hasSum_sum_of_ne_finset_zero (houtside (fun j => (j : ℝ) + 2))) hlog.summable
+
 /-- Limiting count masses for the chosen uniform-support alternative. -/
 noncomputable def uniformTestPoisson (j : ℕ) : ℝ :=
   Real.exp (-(6 / 5)) * ((6 / 5 : ℝ) ^ j / j.factorial)
@@ -273,10 +290,100 @@ theorem uniformTest_poissonTangent_lower {U D V : ℝ} (hS : UniformTestSimplex 
   · simpa using uniformTest_checkedVertex_real h2
   · simpa using uniformTest_checkedVertex_real h3
 
+/-- A coordinatewise Lipschitz bound for the tangent as a function of the count law. -/
+noncomputable def uniformTangentWeight (j : ℕ) : ℝ :=
+  (j : ℝ) + 3 + |Real.log (tangentReference j : ℝ)| +
+    ((j : ℝ) + 2) / (tangentReference j : ℝ)
+
+theorem uniformLimitTangent_abs_sub_le (p q : ℕ → ℝ) {U D V : ℝ}
+    (hS : UniformTestSimplex U D V) :
+    |uniformLimitTangent p U D V - uniformLimitTangent q U D V| ≤
+      ∑ j ∈ Finset.range 15, |p j - q j| * uniformTangentWeight j := by
+  unfold uniformLimitTangent
+  rw [← Finset.sum_sub_distrib]
+  refine (Finset.abs_sum_le_sum_abs _ _).trans (Finset.sum_le_sum fun j _ => ?_)
+  rw [← sub_mul, abs_mul]
+  apply mul_le_mul_of_nonneg_left _ (abs_nonneg _)
+  have href : 0 < (tangentReference j : ℝ) := by exact_mod_cast tangentReference_pos j
+  have ha : 0 ≤ normalizedOffsetAction U D V j := by
+    obtain ⟨hU, hD, hV, _, _⟩ := hS
+    cases j <;> simp [normalizedOffsetAction] <;> positivity
+  have hdiv := div_nonneg ha href.le
+  have hdiv' := div_le_div_of_nonneg_right (normalizedOffsetAction_le hS j) href.le
+  have hj : 0 ≤ (j : ℝ) := by positivity
+  apply abs_le.mpr
+  unfold uniformTangentWeight
+  constructor <;>
+    linarith only [hdiv, hdiv', hj, le_abs_self (Real.log (tangentReference j : ℝ)),
+      neg_abs_le (Real.log (tangentReference j : ℝ))]
+
+/-- Pointwise convergence of the fifteen relevant masses implies a uniform
+finite-sample lower tangent bound, even for parameters that vary with the sample size. -/
+theorem uniformLimitTangent_eventually_ge {p : ℕ → ℕ → ℝ}
+    (hp : ∀ j < 15, Tendsto (fun n => p n j) atTop (𝓝 (uniformTestPoisson j)))
+    {ε : ℝ} (hε : 0 < ε) :
+    ∀ᶠ n in atTop, ∀ U D V, UniformTestSimplex U D V →
+      0.559 - Real.log (6 / 5) + 16 / 5 - ε ≤ uniformLimitTangent (p n) U D V := by
+  have hlim : Tendsto
+      (fun n => ∑ j ∈ Finset.range 15, |p n j - uniformTestPoisson j| * uniformTangentWeight j)
+      atTop (𝓝 0) := by
+    have h := tendsto_finsetSum (Finset.range 15) fun j hj =>
+      ((hp j (Finset.mem_range.mp hj)).sub
+        (tendsto_const_nhds (x := uniformTestPoisson j))).abs.mul_const
+        (uniformTangentWeight j)
+    simpa using h
+  filter_upwards [hlim.eventually_lt_const hε] with n hn U D V hS
+  have habs := uniformLimitTangent_abs_sub_le (p n) uniformTestPoisson hS
+  have hPoisson := uniformTest_poissonTangent_lower hS
+  linarith only [hPoisson, hn, habs, neg_abs_le
+    (uniformLimitTangent (p n) U D V - uniformLimitTangent uniformTestPoisson U D V)]
+
+/-- A uniform log-risk bound for the finite binomial count in the lower test. -/
+theorem uniformTest_binomial_logRisk_lower :
+    ∀ᶠ m : ℕ in atTop, ∀ U D V, UniformTestSimplex U D V →
+      (∀ j, 0 < normalizedOffsetAction U D V j) →
+      (0.558 : ℝ) ≤ Real.log (6 / 5) - binomialCountAverage (6 * m) (1 / (5 * (m : ℝ)))
+        (fun j => Real.log (normalizedOffsetAction U D V j)) := by
+  have hconv (j : ℕ) (_ : j < 15) :
+      Tendsto (fun m : ℕ => binomialCountMass (6 * m) (1 / (5 * (m : ℝ))) j)
+        atTop (𝓝 (uniformTestPoisson j)) := by
+    convert uniformTest_binomialCountMass_tendsto j using 2
+    unfold uniformTestPoisson poissonCountMass
+    ring
+  filter_upwards [uniformLimitTangent_eventually_ge hconv (ε := 0.001) (by norm_num),
+    eventually_ge_atTop 1] with m hm hpos U D V hS ha
+  let p : ℝ := 1 / (5 * (m : ℝ))
+  have hm' : (1 : ℝ) ≤ m := by exact_mod_cast hpos
+  have hppos : 0 ≤ p := by dsimp [p]; positivity
+  have hple : p ≤ 1 := by
+    exact (div_le_one (by positivity)).mpr (by linarith only [hm'])
+  have hzero (j : ℕ) (hj : j ≥ 6 * m + 1) : binomialCountMass (6 * m) p j = 0 := by
+    simp [binomialCountMass, Nat.choose_eq_zero_of_lt (by omega : 6 * m < j)]
+  have h := uniformLimit_logRisk_ge_tangent_finite
+    (fun _ => binomialCountMass_nonneg hppos hple) hzero hS ha
+  have hM : (∑ j ∈ Finset.range (6 * m + 1),
+      binomialCountMass (6 * m) p j * ((j : ℝ) + 2)) = 16 / 5 := by
+    simp only [mul_add, Finset.sum_add_distrib, ← Finset.sum_mul, binomialCountMass_sum]
+    change binomialCountAverage (6 * m) p (fun j => (j : ℝ)) + 1 * 2 = 16 / 5
+    rw [binomialCountAverage_mean]
+    have hm0 : (m : ℝ) ≠ 0 := by linarith only [hm']
+    dsimp [p]
+    push_cast
+    field_simp
+    ring
+  rw [hM] at h
+  change (0.558 : ℝ) ≤ Real.log (6 / 5) -
+    ∑ j ∈ Finset.range (6 * m + 1), binomialCountMass (6 * m) p j *
+      Real.log (normalizedOffsetAction U D V j)
+  linarith only [hm U D V hS, h]
+
 run_cmd do
   for decl in [`uniformLimitTangent_ge_of_vertices, `uniformTestSimplex_normalized,
-    `uniformLimit_logRisk_ge_tangent, `uniformTest_seenFraction_bounds,
-    `uniformTest_pointMass_cutoff, `uniformTest_poissonTangent_lower] do
+    `uniformLimit_logRisk_ge_tangent, `uniformLimit_logRisk_ge_tangent_finite,
+    `uniformTest_seenFraction_bounds,
+    `uniformTest_pointMass_cutoff, `uniformTest_poissonTangent_lower,
+    `uniformLimitTangent_abs_sub_le, `uniformLimitTangent_eventually_ge,
+    `uniformTest_binomial_logRisk_lower] do
     let axioms ← Lean.collectAxioms decl
     unless axioms.all (fun a => [`propext, `Classical.choice, `Quot.sound].contains a) do
       throwError "Nonstandard axioms in {decl}: {axioms}"
