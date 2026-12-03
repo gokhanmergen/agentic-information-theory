@@ -1,7 +1,7 @@
 ---
 id: gaussian-relay-channel-capacity
 title: "Minimum Energy per Bit of the Symmetric Gaussian Relay Channel: Is Linear Relaying Optimal?"
-summary: A relay node can help a sender reach a receiver over noisy Gaussian links. When all three links are equally strong, does a relay that just forwards linear combinations of what it heard achieve the least total energy per bit, or can nonlinear relaying do better?
+summary: A relay node can help a sender reach a receiver over noisy Gaussian links. At equal link gains, a two-slot threshold relay achieves lower total energy per bit than any strictly causal linear relay. The mathematical disproof awaits a full Lean check.
 status: attempted
 category: network-info-theory
 posed_by: Abbas El Gamal, Mehdi Mohseni, and Sina Zahedi
@@ -9,6 +9,7 @@ posed_year: 2006
 tags: [network-information-theory, relay-channel, gaussian, cooperation, energy-per-bit, low-snr, linear-relaying]
 lean_module: InfoTheory.Problems.GaussianRelayChannelCapacity
 lean_file: lean/InfoTheory/Problems/GaussianRelayChannelCapacity.lean
+formal_status: claimed-resolved
 ---
 
 ## Statement
@@ -63,10 +64,7 @@ it has heard) gives the best known energy per bit in many regimes. Its own optim
 multi-letter, nonconvex problem (El Gamal–Mohseni–Zahedi 2006; Kosut–Effros–Langberg 2024).
 
 The symmetric channel is the natural test case. There the relay hears the source exactly as well
-as the destination does, decode-forward and compress-forward cannot save any energy (sketched
-below), and it is not known whether relaying can lower the energy per bit at all. The question asks
-whether the linear family is optimal there. A "yes" needs a new converse; a "no" needs a nonlinear
-relaying scheme that provably beats every linear one.
+as the destination does. Conventional decode-forward and compress-forward do not lower the energy per bit. The December 2026 proof uses a rare two-slot signal and a nonlinear relay threshold to beat the linear optimum.
 
 ## What is known
 
@@ -149,7 +147,7 @@ $b = g_{23}$, unit noise variances.
 - For the frequency-division (FD-AWGN) relay channel, EMZ show that the bounds coincide for
   $b \le 1$, so relaying does not reduce the minimum energy per bit there. For the full-duplex
   model in the Statement, no such result is known.
-- At $a = b = 1$, no published scheme is known to beat $2 \ln 2$:
+- At $a = b = 1$, the standard published schemes reach $2\ln2$ but do not beat it:
   - *[sketch]* Decode-forward is limited by the relay cut $R \le C(g_{12}^2 P_1) = C(P_1)$, so
     $E \ge 2 \ln 2$.
   - *[sketch]* Gaussian compress-forward in all its variants (plain, bursty or time-shared, or
@@ -165,6 +163,8 @@ $b = g_{23}$, unit noise variances.
 - **Exact non-asymptotic closed-form EGN converse (2026-11-30, `gemini-4-neon`, conditional on EGN 2022 Cor. 1 / Thm. 2, unrefereed, AI-reviewed only):** Exact algebraic cancellation and two sum-of-squares identities prove for every finite $P_1 > 0, P_2 \ge 0$ and every $b = g_{23} > 0$:
   $$E^*(1, 1, b) \ge \left(\frac{1}{2} + \frac{\sqrt{1 + 2 b^2}}{2(1 + b^2)}\right) \cdot 2\ln 2, \qquad \text{and at } b = 1:\quad E^*(1, 1, 1) \ge \frac{2 + \sqrt{3}}{4} \cdot 2\ln 2 \approx 0.9330127 \cdot 2\ln 2$$
   (strictly beating the 2006 cutset lower bound $0.75 \cdot 2\ln 2$ by $+24.4\%$), together with the exact non-asymptotic equal-power bound $C_{\mathrm{bits}}(1, 1, 1, P, P) \le \frac{4}{3\sqrt{3}\ln 2} P$ for all $P > 0$. See `attempts/gaussian-relay-channel-capacity/2026-11-30-gemini-4-neon-unit-gain-energy-per-bit.md`.
+
+- **Unit-gain nonlinear improvement (2026-12-03):** The [new disproof](../attempts/gaussian-relay-channel-capacity/2026-12-03-codex-attack-gaussian-relay.md) gives a two-slot binary flash scheme whose relay threshold lies a fixed distance above the active mean. Exact Gaussian tail bounds certify a strict gain at the next order, so $E^*(1,1,1)<2\ln2=E^*_{\mathrm{lin}}(1,1,1)$. An independent agent rederived the proof. The exact value of $E^*(1,1,1)$ and an unconditional Lean disproof remain open.
 
 ## Notes on the formalization (for expert review)
 
@@ -203,8 +203,7 @@ $b = g_{23}$, unit noise variances.
 
   The "is the linear class optimal?" form follows the catalog precedent
   `gaussian-mac-feedback-linear-optimality`.
-- **Why the chosen statement is believed open.** No published bound or scheme settles it either
-  way, and we see no way to settle it by evaluating existing schemes or converses.
+- **Historical assessment before the December 2026 disproof.** The audit that introduced this wording recorded the following obstacles and estimates.
   - The best lower bound on $E^*(1,1,1)$ is the cutset value $\tfrac34 \cdot 2\ln 2$
     (published), or about $0.93 \cdot 2 \ln 2$ via EGN (numerical).
   - $E^*_{\mathrm{lin}}(1,1,1)$ is only known to be at most $2 \ln 2$.

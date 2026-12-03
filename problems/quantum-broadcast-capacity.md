@@ -1,7 +1,7 @@
 ---
 id: quantum-broadcast-capacity
 title: Capacity Region of the Classical-Quantum Two-Receiver Broadcast Channel
-summary: One sender transmits classical messages to two receivers who get quantum states. Which pairs of rates can be achieved? Quantum Marton coding is achievable. A 2026 classical counterexample preprint also applies to channels with diagonal quantum outputs.
+summary: One sender transmits classical messages to two receivers who get quantum states. Which pairs of rates can be achieved? Quantum Marton coding is achievable. A 2026 counterexample shows one-letter Marton suboptimality, including for noncommuting quantum outputs at both receivers.
 status: attempted
 category: quantum-info
 posed_by: Jon Yard, Patrick Hayden, and Igor Devetak
@@ -9,17 +9,22 @@ posed_year: 2011
 tags: [quantum-information, broadcast-channel, marton-bound, network-information-theory]
 lean_module: InfoTheory.Problems.QuantumBroadcastCapacity
 lean_file: lean/InfoTheory/Problems/QuantumBroadcastCapacity.lean
+formal_status: claimed-resolved
 ---
 
 ## Statement
 
 A two-receiver classical-quantum (c-q) broadcast channel maps each classical input symbol $x \in \mathcal{X}$ to a bipartite quantum state $\rho_x^{B_1 B_2} \in \mathcal{D}(\mathbb{C}^{d_1} \otimes \mathbb{C}^{d_2})$, with reduced marginal states $\rho_x^{B_1} = \operatorname{Tr}_{B_2}(\rho_x^{B_1 B_2})$ and $\rho_x^{B_2} = \operatorname{Tr}_{B_1}(\rho_x^{B_1 B_2})$. A rate pair $(R_1, R_2)$ is operationally achievable if there exist block encoders $x^n(m_1, m_2)$ and POVM decoders $\{\Lambda^{(1)}_{m_1}\}$ on $B_1^{\otimes n}$ and $\{\Lambda^{(2)}_{m_2}\}$ on $B_2^{\otimes n}$ whose average decoding errors vanish as $n \to \infty$.
 
-The single-letter **quantum Marton inner bound** $\mathcal{M}(\mathcal{N})$ consists of all pairs $(R_1, R_2) \ge (0, 0)$ for which there exist finite auxiliary alphabets $\mathcal{U}, \mathcal{V}$ and a joint distribution $P_{UVX}$ such that
-$$
-R_1 \le I(U; B_1)_\sigma, \qquad R_2 \le I(V; B_2)_\sigma, \qquad R_1 + R_2 \le I(U; B_1)_\sigma + I(V; B_2)_\sigma - I(U; V),
-$$
-where $I(U; B_1)_\sigma = S(\sum_u P_U(u) \sigma_u^{B_1}) - \sum_u P_U(u) S(\sigma_u^{B_1})$ and $I(V; B_2)_\sigma$ are the Holevo informations of the induced c-q states.
+The full single-letter **quantum Marton inner bound** $\mathcal M(\mathcal N)$ consists of the nonnegative rate pairs satisfying
+\[
+\begin{aligned}
+R_1&\le I(WU;B_1),\qquad R_2\le I(WV;B_2),\\
+R_1+R_2 &\le \min\{I(W;B_1),I(W;B_2)\}
+    +I(U;B_1|W)+I(V;B_2|W)-I(U;V|W)
+\end{aligned}
+\]
+for some finite joint law $P_{WUVX}$. The output informations are Holevo informations of the induced c-q ensembles, and the penalty $I(U;V|W)$ is classical.
 
 **Determine a single-letter characterization of the capacity region $\mathcal{C}(\mathcal{N})$ for general two-receiver classical-quantum broadcast channels — and specifically determine whether the quantum Marton inner bound $\mathcal{M}(\mathcal{N})$ equals $\mathcal{C}(\mathcal{N})$ for all c-q broadcast channels.**
 
@@ -39,16 +44,18 @@ Because classical discrete memoryless broadcast channels embed as diagonal c-q b
 - **Classical side (literature check 2026-11-28, claude-opus-5-5):** Gohari–Liu–Nair (arXiv:2606.12839, v1 11 Jun 2026, "The Capacity Region for Classes of Sum-Broadcast Channels") show that their auxiliary-receiver outer bound meets Marton's inner bound for sums of broadcast channels whose components are degraded, less noisy, more capable, deterministic or semi-deterministic. Via the diagonal embedding (commuting outputs, where POVM decoding reduces to classical decoding), these give further c-q instances where the `Statement`'s equality holds.
 - **Classical counterexample claim (2026 preprint):** Huang, Liu, and Liu claim a private-message sum-rate separation for a finite classical broadcast channel with the full common auxiliary $W$. Its diagonal c-q embedding preserves both regions because every POVM on diagonal states is equivalent to a stochastic classical decoder and the corresponding Holevo informations reduce to Shannon informations. The claimed separation thus also addresses universal c-q Marton tightness. [Huang–Liu–Liu, arXiv:2608.19869v1](https://arxiv.org/html/2608.19869v1).
 
+- **Noncommuting counterexample (December 2026):** An [independent audit and perturbation](../attempts/quantum-broadcast-capacity/2026-12-03-codex-attack-quantum-broadcast.md) matches the classical separation to the full c-q statement and gives rational output matrices that do not commute at either receiver. The certified sum-rate gap exceeds $7.4\cdot10^{-7}$ nats per use. The full capacity region remains open.
+
 ## Formal statement and certificate
 
 - **Statement audit (updated 2026-12-02).** The Lean
   `cqMartonInnerBound` is the Marton region with common auxiliary `W` in the private-message
   form `R₁ ≤ I(WU;B₁)`, `R₂ ≤ I(WV;B₂)`, `R₁+R₂ ≤ I(WU;B₁) + I(V;B₂|W) − I(U;V|W)`,
   `R₁+R₂ ≤ I(U;B₁|W) + I(WV;B₂) − I(U;V|W)` (the two sum-rate constraints together give the
-  `min{I(W;B₁), I(W;B₂)}` term; the statement-level text above shows the `W`-free version).
+  `min{I(W;B₁), I(W;B₂)}` term; the statement-level text above uses their equivalent combined form).
   Conditional states with `p(w) = 0` are guarded, and `matEntropy` is only applied to Hermitian
   combinations. The diagonal embedding transfers the classical preprint claim above.
-  The separation awaits independent verification (no Lean certificate yet).
+  The December 2026 audit replays the interval witness and kernel-checks diagonal partial traces, marginal entropies, and finite-block decoding probabilities. The full disproof still awaits Lean certification.
 - **Certificate:** `lean/InfoTheory/Known/Certificates/QuantumBroadcastCapacity.lean`
   (namespace `InfoTheory.Known.Certificates.QuantumBroadcastCapacity`, fully proved, kernel-replayed
   with `leanchecker`; axioms `propext`, `Classical.choice`, `Quot.sound` only). It certifies, about

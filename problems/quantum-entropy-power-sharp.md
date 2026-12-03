@@ -9,6 +9,7 @@ posed_year: 2008
 tags: [quantum-information, entropy-power-inequality, bosonic-channels]
 lean_module: InfoTheory.Problems.QuantumEntropyPowerSharp
 lean_file: lean/InfoTheory/Problems/QuantumEntropyPowerSharp.lean
+formal_status: claimed-resolved
 ---
 
 ## Statement
@@ -30,11 +31,12 @@ The bosonic quantum entropy power inequality $2^{S(\sigma_C)} \ge \lambda 2^{S(\
 - **Gaussian and passive states:** Equality holds for all thermal Gaussian states. De Palma–Mari–Giovannetti–Holevo (2015) proved the EPnI when one input is Gaussian and established strong partial results for Fock-diagonal (passive) states.
 - **Finite-energy proof claim (2026 preprint):** OpenAI’s Theorem 1.1 gives the stated inequality for two independent finite-energy inputs, allowing correlations within each port for any finite number of modes. Every single-mode finite-cutoff state meets the energy assumption. The inequality has an external Lean formalization with infinite Fock-space state and beam-splitter definitions. The local finite-matrix proposition still needs a representation bridge to use that proof. [OpenAI preprint](https://github.com/openai/math/tree/main/preprints/The-entropy-photon-number-inequality-September-24-2026), [formalization scope](https://wcook04.github.io/plectis-atlas/statements/EntropyPhotonNumber.html).
 - **Finite-entropy extension claim (2026 preprint):** Shunia uses the finite-energy theorem and a common photon-number filter to remove the energy hypothesis for inputs of finite von Neumann entropy. [Shunia preprint](https://hexagonmath.org/2611.00882v1).
+- **Finite-cutoff stability (December 2026):** The new attempt derives a quantitative lower bound on the equal-entropy deficit in terms of output correlations and proves that at interior transmissivity, equal-entropy finite-cutoff equality forces both inputs to be vacuum.
 - **Earlier vacuum-port result:** Das–Sharma–Muthukrishnan proved the inequality for several classes when one input is the vacuum. [arXiv:1107.2365](https://arxiv.org/abs/1107.2365).
 
 ## Formal statement and certificate
 
-Adversarial re-check (2026-11-27): the Lean `Statement` restricts to inputs below a Fock cutoff `M`. This is a finite-energy special case of the EPnI. The beam-splitter isometry has output cutoff `2M`, so it is exact, with no truncation error. The cutoff bridge to the external proof is pending. The certificate `InfoTheory.Known.Certificates.QuantumEntropyPowerSharp` proves:
+Adversarial re-check (2026-11-27): the Lean `Statement` restricts to inputs below a Fock cutoff `M`. This is a finite-energy special case of the EPnI. The beam-splitter isometry has output cutoff `2M`, so it is exact, with no truncation error. The [December 2026 audit](../attempts/quantum-entropy-power-sharp/2026-12-03-codex-attack-quantum-epi.md) verifies the theorem's applicability to the frozen quantifiers and kernel-checks the exact coefficient parity conversion. The operator-entropy and output bridge to the external proof is pending. The certificate `InfoTheory.Known.Certificates.QuantumEntropyPowerSharp` proves:
 - `bosonicG_zero`, `bosonicG_pos` and `log2_succ_le_bosonicG`;
 - `entropyPhotonNumber_zero` (`N(0) = 0`) and `entropyPhotonNumber_nonneg`;
 - the textbook beam-splitter amplitudes `bs_one_zero`, `bs_zero_one` and `bs_hom` (`⟨1,1|U|1,1⟩ = 2λ − 1`), including the Hong–Ou–Mandel dip `bs_hom_dip`;

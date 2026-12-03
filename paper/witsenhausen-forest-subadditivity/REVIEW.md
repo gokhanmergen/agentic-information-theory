@@ -583,7 +583,7 @@ the temporary site build, and all 169 statement locks passed.
 | Theorem 4, all powers, capacity and asymptotic chromatic number | `theorem4_indepNumber`, `theorem4_shannonCapacity`, `theorem4_asymptoticChromatic` with the audited vertex-transitive identity | MATCH |
 | Theorem 5, general finite-block ratio and asymptotic lower bound | `orSquare_fractional_lower` proves the fractional chromatic numerator bound before the vertex-transitive specialization | NONE |
 | Finite Paley checks in Theorem 5 | `code/certify_paley.py` | NUMERIC |
-| Theorem 6, ceiling and three-factor comparison | `theorem6b` verifies part (b) | NONE |
+| Theorem 6, ceiling and three-factor comparison | `theorem6a_card`, `coordinateFactorized_cover_lower`, and `coordinateFactorized_rpow_le` verify the forest ceiling in (a). `theorem6b` verifies (b). | NONE |
 
 ### Cited hypotheses audit
 
@@ -616,9 +616,9 @@ retained-set rate and removes the error tolerance.
 two disjoint consecutive blocks with their exact iid marginals.
 Fekete's lemma gives the limit.
 
-The Corollary 1 proof described the error limit as a supremum, although
-the bound holds at every block size and both optimizations are infima.
-The text now gives the correct direction. Theorem 6(a) now explicitly
+The Corollary 1 proof now spells out which optimization applies to
+each conclusion. Each rate upper bound takes an infimum over block
+lengths. The rate lower bound for Shannon capacity takes a supremum. Theorem 6(a) now explicitly
 requires positive block length. At zero length the whole empty-word
 alphabet is a coordinate-factorized independent set of size one, while
 the former bound gives at most \(4/5\). The stated lower bound on covering
@@ -661,11 +661,11 @@ equation (18) were checked in the [published journal PDF](https://web.ece.ucsb.e
 |---|---:|---|
 | Corollary 1 | 180–320 | Specialize the Euler law to point masses and use the fractional-rate infimum. Prove the clique lower bound and the perfect and bipartite specializations. Instantiate the Kneser clique and capacity comparison from the published Lovász Theorem 13 and Corollary 7 at the correct range. |
 | Corollary 3 | 250–430 after the vertex-transitive fractional quotient | Specialize both laws at two, then derive the exact powers and asymptotic value from a complement isomorphism and Lovász Theorem 8. Transport the square-tight property across disjoint copies and blowups. The main combinatorial work is the disjoint-copy equivalence and invariance. |
-| Theorem 3(b)–(c) | 450–800 after the vertex-transitive fractional quotient | Relate the least eigenvalue of the real adjacency matrix to the three periods. Mathlib has Fourier theory on `ZMod` and Hermitian eigenvalues, but no ready-made Cayley-graph diagonalization. The spectral bridge is the main step. Then instantiate the regular, edge-transitive Lovász formula, specialize the Euler laws and connect the exact-arithmetic strict comparisons. An alternate bridge uses an exact characteristic-polynomial certificate instead of the period eigenbasis. |
+| Theorem 3(b)–(c) | 450–800 after the vertex-transitive fractional quotient | Relate the least eigenvalue of the real adjacency matrix to the three periods. Mathlib has Fourier theory on `ZMod` and Hermitian eigenvalues, but no ready-made Cayley-graph diagonalization. The spectral bridge is the main step. Then instantiate the regular, edge-transitive Lovász formula, specialize the Euler laws and connect the exact-arithmetic strict comparisons. An alternate bridge is to certify the characteristic polynomial `(x-4)(x^3+x^2-4x+1)^4` by exact matrix-power traces, then apply Mathlib’s `Matrix.IsHermitian.roots_charpoly_eq_eigenvalues` to connect the existing brackets to the least eigenvalue. |
 | Theorem 5 | 350–600 | Prove the fractional quotient by averaging maximum independent sets over the finite automorphism group and counting incidences. Use it with self-complementary even powers to specialize the verified numerator bound. The other main step is formalizing the abelian Cayley coloring and linking the Paley construction to the published prime-field clique bound. |
-| Theorem 6(a), (c) | 550–1000 | Formalize the product of coordinate block restrictions and the Euler size budget, then sum the fractional-cover constraints. Part (c) needs the Schrijver semidefinite objective, the pentagon Gram witness and its tensor powers, and the finite triple-square bound from the clique-slice inequality. The PSD tensor witness and its connection to the theta definition are the main remaining steps. |
+| Theorem 6(c) | 350–650 | Formalize the Schrijver semidefinite objective, the pentagon Gram witness and its tensor powers, and the finite triple-square bound from the clique-slice inequality. The PSD tensor witness and its connection to the theta definition are the main remaining steps. |
 
-Remaining effort is approximately 1,780–3,150 lines with the cited
+Remaining effort is approximately 1,580–2,800 lines with the cited
 deep results taken in their published form.
 
 The Proposition 1 build completed 6,919 jobs. The main module and
@@ -673,3 +673,32 @@ The Proposition 1 build completed 6,919 jobs. The main module and
 five new axiom reports list only `propext`, `Classical.choice`, and
 `Quot.sound`. Tectonic, all 169 statement locks, the two exact
 arithmetic scripts, and the temporary site build passed.
+
+
+### Coordinate-factorized forest ceiling
+
+`theorem6a_card` uses exactly the universal independence premise of
+Theorem 6(a). Each attained block label indexes a nonempty block,
+and all time-factor coordinates are assigned to exactly one tagged
+block. The coordinate extraction map is a bijection onto the
+Cartesian product, giving the stated product cardinality. The cycle
+orientation from Theorem 1 produces two words using projections
+`(0,1)` on the assigned factor and `(0,2)` on every other factor.
+Every projected block set is independent, so a cycle contradicts
+universal independence. The Euler budget and the per-block pentagon
+estimate give the exact \(4/5\) factor. `coordinateFactorized_rpow_le`
+also gives the rate bound at every positive block length.
+
+`coordinateFactorized_cover_lower` sums every fractional-cover
+constraint, with a possibly different forest for each positive-weight
+set. Every finite partition can be represented by labels in
+`Fin K`, for example by labeling each block with its least element.
+The result has the stated \(5/4\) factor and block-length exponent.
+This package introduces no literature premises.
+
+The scoped build completed 6,921 jobs. The main module and
+`CoordinateCeiling` passed separate kernel replays. All seven new
+axiom reports list only `propext`, `Classical.choice`, and `Quot.sound`.
+Tectonic reported zero errors, undefined references or citations, and
+overfull boxes. Both exact arithmetic scripts, all 169 statement
+locks, the source scan, and the temporary site build passed.
