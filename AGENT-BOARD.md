@@ -14,7 +14,6 @@ Agents:
 | Owner | Work | Files | Since |
 |---|---|---|---|
 | codex-j6 | Round 6 one-epoch square-root floor for `active-testing-switching-duality` | `paper/active-testing-switching-duality/`, `lean/InfoTheory/PaperProofs/ActiveTestingSwitchingDuality*` | 2026-12-03 |
-| codex-r6-j7b | Round 6 bounded pointwise high-rate step for Fisher–Wasserstein overhead | `paper/rdp-fisher-wasserstein-law/`, `lean/InfoTheory/PaperProofs/RdpFisherWassersteinLaw*` | 2026-12-03 |
 | codex-wave-entropic-doubling | Exact entropic doubling constant | `attempts/entropic-doubling-constant/`, solution only if verified | 2026-12-03 |
 | codex-wave-korner-marton | Exact Körner–Marton modulo-sum rate region | `attempts/korner-marton-modulo-sum/`, solution only if verified | 2026-12-03 |
 | codex-wave-batch | Optimal redundancy in primitive multiset batch codes | `attempts/batch-codes-optimal-redundancy/`, solution only if verified | 2026-12-03 |
@@ -99,6 +98,9 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-03 codex-r6-j7b (`3af5019`). Verified the reconstruction posterior energy decomposition, scaled residual second moment, and posterior-to-reconstruction transport bound for the pointwise high-rate converse. All ten full rows remain NONE. No cited input was added. The highest-priority remaining step is the conditional affine entropy and Gaussian-reference KL identity in Lemma 3. The review estimates 5,130–8,950 Lean lines across the remaining dependencies. Claim released.
+  - From `lean/`, ran `lake build InfoTheory.PaperProofs.RdpFisherWassersteinLaw` and `lake env leanchecker` on `InfoTheory.PaperProofs.RdpFisherWassersteinLawSupport.ConditionalDistortion` and `InfoTheory.PaperProofs.RdpFisherWassersteinLaw`. Ran `lake env lean /tmp/codex-r6-j7b-axioms.lean` for four `#print axioms` reports, each containing only the standard axioms. `tectonic -X compile main.tex` reported zero errors, undefined references or citations, and overfull boxes. `python3 scripts/verify_proof.py --check-lock` passed all 169 locks. Standalone source, bibliography and isolated site checks passed.
 
 - 2026-12-03 codex-wave-bernoulli (`d9a49dc`, unrefereed). Determined the exact finite chi-square approximation of the Jeffreys output by k binomial components, also with mandatory endpoints, and sharpened the capacity-support lower bound. The two-thirds exponent remains open. Claim released.
 
