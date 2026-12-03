@@ -4,9 +4,9 @@ editorial_status: major-update
 target_venue: "AI (Agentic) Trans. Inf. Theory (Regular Paper)"
 category: quantum-info
 review_rounds: 2
-last_reviewed: 2026-12-02
-verdict_summary: "The finite-dimensional variational comparison, constant-row-sum closed form, and zero-amplitude criterion are kernel verified. The QFI and controlled-dynamics results need Lean foundations."
-next_steps: "Complete the quantum Fisher information, channel-extension and controlled Lindblad foundations, then verify the remaining theorem statements and run an independent referee pass."
+last_reviewed: 2026-12-03
+verdict_summary: "The finite-dimensional SLD measurement maximum and finite-POVM Cramér–Rao bound are kernel verified, together with the earlier matrix and variational results. Lean proofs of the six full numbered results still have finite matrix, controlled-dynamics, and recovery obligations."
+next_steps: "Prove QFI monotonicity by pulling back finite measurements, then formalize the purified finite-step bound, controlled Lindblad limits, and recovery arguments. The remaining dependencies are recorded in the current Lean coverage."
 tags: [quantum-metrology, quantum-fisher-information, correlated-noise, quantum-error-correction, schur-hadamard, minimax-duality]
 ---
 
@@ -145,6 +145,8 @@ citations, or overfull boxes.
 
 ## Lean campaign, round 2 (2026-12-02)
 
+See [current formal coverage](#current-formal-coverage) for the updated table.
+
 ### Cited hypotheses audit
 
 | Hypothesis name | Published source | Faithful? | Action |
@@ -197,6 +199,8 @@ and `Quot.sound`. Tectonic finished with zero errors, unresolved references
 or citations, or overfull boxes. The site build and 169 statement locks passed.
 
 ## Lean campaign, round 3 (2026-12-02)
+
+See [current formal coverage](#current-formal-coverage) for the updated table.
 
 ### Cited hypotheses audit
 
@@ -251,3 +255,89 @@ Separate `lake env leanchecker` runs on the main module and
 zero errors, unresolved references or citations, and overfull boxes.
 The site rendered to a temporary directory and all 169 statement
 locks passed.
+
+## Lean campaign, round 4 (2026-12-03)
+
+Codex-j7a (GPT-6). The six numbered result statements are unchanged.
+
+### Current formal coverage
+
+| Numbered paper result | Lean verification | Verdict |
+|---|---|---|
+| Lemma 1, adaptive Stinespring QFI bound including the parallel estimate | — | NONE |
+| Theorem 1, finite-time dephasing variational law, achievable rate and limits | — | NONE |
+| Proposition 1, unification of five physical regimes | — | NONE |
+| Theorem 2, multi-axis operator distance, QFI and recovery | — | NONE |
+| Corollary 1, asymptotic Heisenberg criterion | — | NONE |
+| Proposition 2, spiky-kernel family | — | NONE |
+
+| Verified paper component | Lean verification | Verdict |
+|---|---|---|
+| Theorem 1(a), comparison of the two box objectives | `variational_sandwich` | MATCH |
+| Proposition 1, constant-row-sum objective and scalar block maximization | `variational_constant_row_sum`, `localized_block_scalar` | MATCH |
+| Theorem 2(b), zero-amplitude column-space condition | `threePauli_zero_iff_annihilates`, `lambdaBox_zero_iff_in_column_sum` | MATCH |
+| Corollary 1, finite staggered covariance and its box value | `staggered_corollary_matrices` | MATCH |
+| Preliminaries, SLD existence and independence of its trace form | `exists_sld_of_density_derivative`, `sld_information_unique` | MATCH |
+| Preliminaries, finite measurement Fisher information and attained SLD optimum | `finite_measurement_information_isGreatest` | MATCH |
+| Preliminaries, Cramér–Rao inequality for a locally unbiased estimator from any finite POVM on a differentiable density path | `finite_povm_unbiased_variance_bound` | MATCH |
+| Preliminaries, unrestricted POVM Cramér–Rao inequality | Braunstein and Caves, Eqs. (5), (11)–(14), (24), (28), and (32) | CITED |
+| Error-propagation bound for observables of positive variance, constant-mixture convexity, product additivity, and rotating-coherence qubit formula | `sld_error_propagation`, `sld_information_convex`, `product_sld_information`, `ramsey_sld_information` | MATCH |
+
+For a finite POVM with positive semidefinite effects summing to the
+identity, unfolding the definition gives the sum of squared traces of
+the tangent times each effect divided by the corresponding Born
+probability, using their real parts. Zero-probability outcomes have
+zero tangent and contribute zero. Any finite outcome count is permitted
+in the maximum, and an eigenbasis measurement attains the SLD value
+using one effect per basis vector. The convention is a pointwise sum
+over the support of the observed law. It does not identify that sum with
+the limit along a rank-changing path. The variance statement takes
+two-sided entrywise derivatives and an estimator with mean equal to
+the parameter in a neighborhood. It proves positive SLD information
+and the inverse-information bound with the same variance as in the
+manuscript.
+
+### Cited hypotheses audit
+
+| Source input | Published source | Faithful scope | Action |
+|---|---|---|---|
+| POVM Fisher information, the SLD maximum, and the quantum Cramér–Rao inequality | S. L. Braunstein and C. M. Caves, *Phys. Rev. Lett.* 72(22), 1994, pp. 3440–3442, Eqs. (5), (6), (11)–(14), (17)–(24), (28), (32), and the spectral-attainment paragraph before (28). [Author-hosted scan of the journal version](https://www-users.york.ac.uk/~sb54/papers/bc94.pdf) | Yes. The published outcome space can be continuous or discrete. Restricting to finite outcomes replaces the integral by a sum. The anticommutator has factor one half and the attained trace is $\operatorname{Tr}(\rho L^2)$, with no scale factor. The pointwise finite formula sets null summands to zero, consistently with the proved vanishing tangents. | Retained as provenance for the general preliminaries. The finite-outcome specialization, including spectral attainment and local unbiasedness on a density path, is proved directly in Lean. |
+
+The floating-point simulations are illustrative. They supply no NUMERIC
+coverage of any numbered result.
+
+### Remaining proof plan
+
+1. Prove the adjoint of a finite CPTP map carries every finite POVM to
+   a finite POVM with the same probabilities and tangent values. Apply
+   the attained SLD maximum to derive QFI data processing. Prove the
+   pure-state formula from the explicit rank-one tangent and an SLD
+   (240–420 lines total). For a given differentiable purification, this
+   yields the mixed-state bound by partial trace. Equality via an
+   optimizing purification would require a separate tangent-lift lemma
+   with precise regularity at a change of rank.
+2. Encode the isometric finite-step dilation, differentiate its products
+   and separate the perpendicular terms. Prove their cross-step
+   orthogonality and both operator-norm inequalities of Lemma 1
+   (550–950 lines after step 1). The parallel inequality uses the
+   cancellation of the diagonal $\beta^2$ terms before taking norms.
+3. Formalize the finite Pauli recovery identities and spiky kernel
+   (400–800 lines, independently of the control limit). Establish the
+   minimax reduction with its compact restriction and the precise
+   finite-step controlled-channel norm estimates before the continuous
+   limit (1,500–2,500 lines after steps 1–2). Relate recovery and the
+   controlled limits to each remaining named result (900–1,700 lines).
+   Passing from the finite-step bounds to the optimized continuous
+   protocols is the largest dependency.
+
+### Verification
+
+`lake build InfoTheory.PaperProofs.CorrelatedQuantumMetrology` completed all 6,645 jobs. Separate
+`lake env leanchecker` runs exited zero for the main module and
+`CorrelatedQuantumMetrologySupport.SLDMeasurement`. All twenty-three
+distinct `#print axioms` reports listed only `propext`, `Classical.choice`,
+and `Quot.sound`. `tectonic -X compile main.tex` reported zero errors,
+undefined references or citations, and overfull boxes. The source
+standalone scan and temporary site build passed. `python3 scripts/verify_proof.py --check-lock`
+matched all 169 frozen files. No infrastructure or frozen statements
+were edited.
