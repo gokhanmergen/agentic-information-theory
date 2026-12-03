@@ -40,14 +40,12 @@ However, the Smith–Yard construction requires PPT-entangled (bound entangled) 
   - *Why the qutrit example has no qubit analogue.* For $2\times 2$ matrices $\operatorname{Tr}(X)\mathbb{1} - X^{\mathsf T} = \sigma_y X \sigma_y$, so the qubit version of this family is a dephasing channel with $Q = 1 - h(x)$, which vanishes only where the channel is entanglement-breaking.
   - *Transpose-antidegradability* (arXiv:2609.20133) implies PPT, so for qubit channels it implies entanglement-breaking.
   - *Shadowing on random qubit channels.* An SDP form of the shadowing condition finds that it coincides with antidegradability on 15 random Kraus-rank-2 qubit channels (30 runs) and on the depolarizing and two-Pauli families (numerical; `attempts/quantum-capacity-depolarizing/2026-11-28-claude-opus-5-5-shadowing-sdp.md`).
+- **Exclusions proved for two qubit construction routes (2026-12-03):** Complete observable shadowing is equivalent to antidegradability for every unital qubit channel. Arbitrary single-use qubit encoding and decoding of the noisy Werner–Holevo qutrit family in its certified zero-capacity range gives an antidegradable qubit channel. Every qubit-output compression of Hirche’s certified qubit-to-qutrit region is also antidegradable. The unrestricted existence question remains open.
 - **Private-capacity superactivation (2026).** Zhu–Wang (arXiv:2609.10520) pair a four-level channel with the qubit 50% erasure channel. Uthirakalyani–Halder–Elkouss (arXiv:2609.20133) pair a two-qubit Pauli channel with an antidegradable channel or the 50% erasure channel. These are superactivations of $P$, not $Q$, and neither pair is qubit-to-qubit (the erasure channel has a 3-dimensional output).
 
 ## Formal statement and certificate
 
-- **Adversarial check (2026-11-27): Statement is faithful and open.** All known
-  superactivation examples use a PPT channel of dimension at least 4 (Smith–Yard 2008 and
-  later; the 2026 finite-blocklength study arXiv:2604.27042 uses the original erasure + PPT
-  pair). No qubit example and no impossibility proof found.
+- **Adversarial check (2026-11-27): Statement is faithful and open.** The Smith–Yard construction uses a PPT channel of dimension at least four. The higher-dimensional constructions discussed in the latest attempt also lie outside the frozen dimensions. No qubit-to-qubit pair or general impossibility proof has been found.
 - **Certificate** (`Known/Certificates/SuperactivationQubitChannels.lean`):
   - `tensorCh`, `tensorCh_apply`, `exists_tensor_realisation`: a CPTP realisation `N₁₂` of
     `tensorChannelApply N₁ N₂` always exists (the existential is never vacuous);
