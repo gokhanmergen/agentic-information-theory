@@ -5,6 +5,7 @@ public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.Attain
 public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.BerryEsseen
 public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.Deficit
 public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.PhaseA
+public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.PhaseAProbability
 
 /-!
 # Lean proofs for "Two-Regime Chernoff--KL Duality and the Exact Double-Logarithmic
@@ -14,7 +15,8 @@ The support modules prove Lemma 1 and the exact finite tree optima for the
 three-hypothesis observation laws in Proposition 1, including the marginal
 KL formulas. They also prove the causal likelihood and expectation
 identities and the per-rival stopped LLR bound used in Lemma 2, and the
-deterministic crossing, landing, and log-scale bounds for Phase A.
+deterministic crossing, landing, and log-scale bounds for Phase A. The causal
+exponential maximal inequality supplies the quantitative stage landing bound.
 -/
 
 run_cmd do
@@ -58,6 +60,13 @@ run_cmd do
       ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.phaseA_epoch_landing,
       ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.phaseA_stage_landing,
       ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.phaseA_log_scale_contract,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.bounded_supermartingale_crossing,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.corrected_exponential_absolute_crossing,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalTrace.causal_corrected_exponential_supermartingale,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalTrace.causal_reward_absolute_crossing,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.phaseA_optimized_exponential,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.phaseA_stage_deviation_probability,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.phaseA_stage_bad_landing_probability,
       ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.adaptive_tree_shortcut] do
     let axioms ← Lean.collectAxioms result
     let extra := axioms.filter fun ax => !#[``propext, ``Classical.choice, ``Quot.sound].contains ax
