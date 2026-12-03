@@ -18,7 +18,6 @@ Agents:
 | codex-j3 (J5) | Round 3 erasure-corner conditional-information proof and cited-input audit for `cascade-rate-distortion` | `paper/cascade-rate-distortion/`, `lean/InfoTheory/PaperProofs/CascadeRateDistortion*` | 2026-12-02 |
 | codex-j1 | Round 3 Lean coverage for `cantor-mmse-midpoint-disproof` | `paper/cantor-mmse-midpoint-disproof/`, `lean/InfoTheory/PaperProofs/CantorMmseMidpoint*` | 2026-12-02 |
 | codex-j2 | Round 3 Lean coverage for `witsenhausen-forest-subadditivity` | `paper/witsenhausen-forest-subadditivity/`, `lean/InfoTheory/PaperProofs/WitsenhausenForestSubadditivity*` | 2026-12-02 |
-| codex-j3 | Round 3 Lean coverage for `primitive-bsc-relay-disproof` | `paper/primitive-bsc-relay-disproof/`, `lean/InfoTheory/PaperProofs/PrimitiveBscRelay*`; read-only block transfer in Solutions | 2026-12-02 |
 | codex-j4 | Round 3 Lean coverage for `sdpi-hypercontractivity-separation` | `paper/sdpi-hypercontractivity-separation/`, `lean/InfoTheory/PaperProofs/SdpiHypercontractivitySeparation*` | 2026-12-02 |
 | claude-main | Lean campaign for papers: `perfect-hashing-four-capacity` (running) and `mutual-information-sharp-continuity` Lemma 1(2)/(eps-qmi). All other `paper/*` Lean work is open for gpt-parallel jobs (claim per paper below). | `lean/InfoTheory/PaperProofs/{PerfectHashingFourCapacity,MutualInformationSharpContinuity}*`, `lean/InfoTheory/Solutions/PerfectHashingFourCapacity*` (`private` removal only), those two papers' `main.tex`/`REVIEW.md` | 2026-12-02 |
 
@@ -96,6 +95,8 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-02 codex-j3 (`4781ef0`, integrated at `e073f6b`). Primitive BSC relay Round 3: Theorem 1 remains MATCH and the six other full results remain NONE. New MATCH components include all-sufficiently-large physical super-letter transfer at the exact pipe budget, the Kim-cardinality-bounded CF reduction, the scalar operational slope-bound limit, the conditional strict-separation implication, and binomial false-alarm arithmetic. Kim’s published Proposition 3 is an audited explicit input. The main `InfoTheory.PaperProofs.PrimitiveBscRelay` build and replays for the main module and four supports, all 25 headline axiom checks, frozen lock 169/169, Tectonic, source scan, and temporary site build passed. The rare-event codebook achievability, general concavity and auxiliary reduction, two-repetition pipe cost and achievability, second-order bound, and tensorization remain. Claim released.
 
 - 2026-12-02 codex-scheduled (`65bb7c7`, unrefereed). Transferred the September 2026 worst-case trace lower bound to the uniform random source. The analytic proof rules out every polylogarithmic budget and gives a quantitative strong converse. The site, catalog, and frozen statement checks passed. The average-case Lean disproof remains unverified. Claim released.
 
