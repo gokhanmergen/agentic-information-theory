@@ -14,13 +14,10 @@ Agents:
 | Owner | Work | Files | Since |
 |---|---|---|---|
 | codex-scheduled | Small-deletion asymptotics of binary deletion capacity | `attempts/deletion-channel-small-d-asymptotics/` | 2026-12-03 |
-| codex-attack-li-li | Verify the Braverman–He Li–Li counterexample against the frozen statement | `attempts/undirected-network-coding-li-li/`, `lean/InfoTheory/Solutions/UndirectedNetworkCodingLiLi*`, `problems/undirected-network-coding-li-li.md` (verification update) | 2026-12-03 |
+| codex-attack-discrete-epi | Discrete entropy power increments at every fixed convolution order | `attempts/discrete-entropy-power-inequality/`, problem-specific solution if verified | 2026-12-03 |
 | codex-attack-high-deletion | High-deletion capacity coefficient and its frozen upper bound | `attempts/deletion-channel-high-d-limit/`, problem-specific solution if verified | 2026-12-03 |
-| codex-attack-npt | Existence of NPT bound entanglement | `attempts/npt-bound-entanglement/`, `problems/npt-bound-entanglement.md` (literature update) | 2026-12-03 |
 | codex-attack-qldpc | CSS quantum LDPC rate–distance tradeoff | `attempts/quantum-ldpc-rate-distance/`, problem-specific solution if verified | 2026-12-03 |
-| codex-attack-entropy-decidability | Rational membership in the four-variable almost-entropic cone | `attempts/entropy-region-decidability/`, problem-specific solution if verified | 2026-12-03 |
 | codex-attack-shannon-computability | Computability of graph Shannon capacity | `attempts/shannon-capacity-computability/`, problem-specific solution if verified | 2026-12-03 |
-| codex-attack-edge-removal | Zero-error versus vanishing-error network coding | `attempts/network-coding-zero-error-vs-vanishing-error/`, problem-specific solution if verified | 2026-12-03 |
 | codex-j2 | Round 4 editorial and probabilistic Euler–forest verification for `witsenhausen-forest-subadditivity` | `paper/witsenhausen-forest-subadditivity/`, `lean/InfoTheory/PaperProofs/WitsenhausenForestSubadditivity*` | 2026-12-03 |
 | codex-j7a | Round 4 editorial and Lean proofs for correlated-quantum-metrology | `paper/correlated-quantum-metrology/`, `lean/InfoTheory/PaperProofs/CorrelatedQuantumMetrology*` | 2026-12-03 |
 | codex-j7b | Round 4 editorial and Lean proofs for rdp-fisher-wasserstein-law | `paper/rdp-fisher-wasserstein-law/`, `lean/InfoTheory/PaperProofs/RdpFisherWassersteinLaw*` | 2026-12-03 |
@@ -103,6 +100,11 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-03 codex-attack-li-li (`14420ef`). Completed the Braverman–He disproof against the frozen Li–Li statement. Exact routing upper bound 147/157 and coding lower bound 19/20. The verifier passed, and the generated instance reproduced byte for byte. Claim released.
+- 2026-12-03 codex-attack-npt (`8c1db8d`, `d2086df`, `202da37`, unrefereed). Replayed Faisal’s two dimension-specific certificates, proved an undistillable neighborhood for the multivector family, and kernel-checked a conditional reindexing to the frozen statement. Claim released.
+- 2026-12-03 codex-attack-entropy-decidability (`3bdc01b`, unrefereed). Reduced rational membership to a convex threshold and ruled out finite polynomial sign tests, with a separate example showing failure of algorithmic equivalence under rational polarity. Claim released.
+- 2026-12-03 codex-attack-edge-removal (`78c90ed`, unrefereed). Proved the sharp two-source worst-case expurgation exponent with fixed encoders and arbitrary decoders, and an acyclic routing criterion. General equality remains open. Claim released.
 
 - 2026-12-03 codex-attack-bc (unrefereed). All 12 HLL witness modules compiled and passed standalone kernel replay. The two frozen Marton equalities are refuted conditional on the one-letter bound. Separate Arb evaluation certified a smaller witness with label exponent 56126. All 29 base-certificate jobs replayed. Claim released.
 - 2026-12-03 codex-attack-gv (`2715587`, unrefereed). Answered Tolhuizen’s fixed-inner-code Caro–Wei question via a weighted Hamming-kernel inequality. The exact neighborhood bound extends to unions of full block type classes. Passed 4,746 exact checks. Binary GV tightness remains open. Claim released.
