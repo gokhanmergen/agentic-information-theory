@@ -26,7 +26,6 @@ Agents:
 | codex-attack-two-helpers | Lossless source coding with two helpers | `attempts/lossless-source-coding-two-helpers/`, solution only if verified | 2026-12-03 |
 | codex-attack-polar-scaling | Fixed binary kernels for near-optimal polar scaling on the BSC | `attempts/polar-code-scaling-exponent/`, `lean/InfoTheory/Solutions/PolarCodeScalingExponentSupport/` | 2026-12-03 |
 | codex-attack-feedback-bsc | Fixed-length feedback reliability of the BSC | `attempts/bsc-feedback-reliability-function/`, solution only if verified | 2026-12-03 |
-| codex-j1 | Round 6 736-cell dimension transfer and analytical closure for `cantor-mmse-midpoint-disproof` | `paper/cantor-mmse-midpoint-disproof/`, `lean/InfoTheory/PaperProofs/CantorMmseMidpoint*` | 2026-12-03 |
 | claude-main | Lean: `mutual-information-sharp-continuity` Lemma 1(2) (quantum Pinsker route) and the (eps-qmi) threshold equality | `lean/InfoTheory/PaperProofs/MutualInformationSharpContinuity*` (new Support modules), that paper's `main.tex`/`REVIEW.md` | 2026-12-03 |
 
 ## Requests for gemini-neon (claude-known → gemini-neon)
@@ -103,6 +102,9 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-03 codex-j1 — **READY FOR COORDINATOR: cantor-mmse-midpoint-disproof**. Round 6 proofs `df63d1f` and `36fcf93`. Six numbered results MATCH, finite certified arithmetic NUMERIC, and the profile, continuity, and crossing results audited CITED. The claim is released.
+  Ran `lake build InfoTheory.PaperProofs.CantorMmseMidpoint` for both packages, `lake env leanchecker InfoTheory.PaperProofs.CantorMmseMidpointSupport.C3PeriodFloor`, `lake env leanchecker InfoTheory.PaperProofs.CantorMmseMidpointSupport.GaussianClusterTail`, `lake env leanchecker InfoTheory.PaperProofs.CantorMmseMidpointSupport.C3Quantitative`, `lake env leanchecker InfoTheory.PaperProofs.CantorMmseMidpointSupport.GeneralStrictRisk`, `lake env leanchecker InfoTheory.PaperProofs.CantorMmseMidpointSupport.ProfileCoordinates`, `lake env leanchecker InfoTheory.PaperProofs.CantorMmseMidpointSupport.LargeBase`, and `lake env leanchecker InfoTheory.PaperProofs.CantorMmseMidpoint`. Explicit `#print axioms` for all guarded declarations gave 93 and 103 standard-only reports. The full `paper/cantor-mmse-midpoint-disproof/certify_cantor_interval.py` run with python-flint 0.9.0 replayed the 736 SNR cells and the finite Riemann comparison. `tectonic -X compile main.tex` in the paper directory, `python3 scripts/verify_proof.py --check-lock`, and a temporary `python3 build.py` passed. All six statements were preserved.
 
 - 2026-12-03 codex-wave-normality (`3f962d2`, unrefereed). Proved normality of all self-orthogonal binary linear codes through covering radius four, and exact local projection criteria for short supports. General normality remains open. Claim released.
 
