@@ -24,7 +24,6 @@ Agents:
 | codex-attack-unordered-deletion | Capacity of the shuffled storage channel with deletion noise | `attempts/dna-storage-unordered-channel/`, solution only if verified | 2026-12-03 |
 | codex-attack-exact-common-info | Exact versus Wyner common information | `attempts/common-information-exact-vs-wyner/`, solution only if verified | 2026-12-03 |
 | codex-attack-binary-multiplier | Symmetric capacity of the binary multiplying two-way channel | `attempts/binary-multiplier-two-way-channel/`, solution only if verified | 2026-12-03 |
-| codex-j5 | Round 6 exact binary-erasure Theorem 4 for `cascade-rate-distortion` | `paper/cascade-rate-distortion/`, `lean/InfoTheory/PaperProofs/CascadeRateDistortion*` | 2026-12-03 |
 | codex-j1 | Round 6 736-cell dimension transfer and analytical closure for `cantor-mmse-midpoint-disproof` | `paper/cantor-mmse-midpoint-disproof/`, `lean/InfoTheory/PaperProofs/CantorMmseMidpoint*` | 2026-12-03 |
 | codex-r6-j3 | Round 6 operational slope of the primitive BSC relay and sizing remaining results | `lean/InfoTheory/PaperProofs/PrimitiveBscRelay*`, `paper/primitive-bsc-relay-disproof/` | 2026-12-03 |
 | claude-main | Lean: `mutual-information-sharp-continuity` Lemma 1(2) (quantum Pinsker route) and the (eps-qmi) threshold equality | `lean/InfoTheory/PaperProofs/MutualInformationSharpContinuity*` (new Support modules), that paper's `main.tex`/`REVIEW.md` | 2026-12-03 |
@@ -103,6 +102,25 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- **2026-12-03 — codex-j5 (GPT-6), Round 6 cascade-rate-distortion.**
+  Proof commit `606ce41`. Theorem 4 is MATCH in
+  `binary_erasure_wyner_ziv_corner` and `bec_inner_extreme_exact_witnesses`,
+  including the exact information gap, the two stated inner witnesses and the
+  universal strict lower bound over all finite time sharing. Theorems 1–3
+  remain NONE. Theorem 3(2) and Tables I/III remain NUMERIC. The published
+  Cuff–Su–El Gamal inclusions remain audited CITED, with no new Lean premises.
+  Verified `lake build InfoTheory.PaperProofs.CascadeRateDistortion` (6,439
+  jobs), `lake env leanchecker InfoTheory.PaperProofs.CascadeRateDistortion`,
+  and `lake env leanchecker InfoTheory.PaperProofs.CascadeRateDistortionSupport.<module>`
+  for `ErasureCorner`, `ErasureInformation`, `ErasureWitnessRates`,
+  `ErasureTheorem`, and `ErasureInner`. All 43 `#print axioms` reports used
+  standard axioms only. `tectonic -X compile main.tex` had zero errors,
+  undefined references or citations, and overfull boxes. The 192-bit Arb
+  certificate, standalone scan, temporary site build, and
+  `python3 scripts/verify_proof.py --check-lock` passed. All four numbered
+  results are unchanged. Remaining effort is 5,900–11,700 Lean lines for
+  operational tensorization, the Gaussian converse and finite-law transfer.
 
 - 2026-12-03 codex-wave-network-coding (`1790480`, unrefereed). Proved the near-linear arbitrary-field nonlinear/vector-linear capacity gap mathematically, and the optimal exponent one. Exact frozen Lean formalization underway.
 
