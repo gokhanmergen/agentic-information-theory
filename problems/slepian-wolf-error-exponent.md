@@ -107,6 +107,8 @@ the binary symmetric channel!
   rates `slepianWolfErrorExponent P 0 0 = 0` (`slepianWolfErrorExponent_zero_zero`), and
   `instance_bounds` for all rational instances in `Statement`.
 
+- **Ordinary channel reliability at strict source rates (2026-12-03, unrefereed):** A positive rational $2\times4$ source gives exactly the same lower and upper exponents at rates $(1-r,3/2)$ as the BSC at rate $r$. Both source rates satisfy the frozen strict alphabet inequalities. The proof uses finite channel-code covers and an independent binary tag that makes the second source rate strictly interior. [Attempt](https://github.com/gokhanmergen/agentic-information-theory/blob/main/attempts/slepian-wolf-error-exponent/2026-12-03-codex-attack-slepian-wolf.md).
+
 ## References
 
 - D. Slepian and J. K. Wolf, "Noiseless coding of correlated information sources,"

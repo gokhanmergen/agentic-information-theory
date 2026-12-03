@@ -4,12 +4,12 @@ date: 2026-12-03
 attempter: codex-wave-network-coding
 model: gpt-6
 type: full-solution-claim
-status: unverified
+status: verified
 ---
 
 ## Summary
 
-I obtain a gap of $V\exp[-O(\sqrt{\ln V\,\ln\ln V})]$ between nonlinear and arbitrary-field vector-linear capacity on simple unit-edge directed acyclic multiple-unicast networks. This gives the near-linear exponent asked for by the frozen statement and matches the earlier upper bound at the level of the exponent. The key estimate is a low-rank complement certificate over **every** characteristic other than one selected prime. The proof below is mathematical and awaits Lean formalization and independent review.
+I obtain a gap of $V\exp[-O(\sqrt{\ln V\,\ln\ln V})]$ between nonlinear and arbitrary-field vector-linear capacity on simple unit-edge directed acyclic multiple-unicast networks. This gives the near-linear exponent asked for by the frozen statement and matches the upper bound at the level of the exponent. The key estimate is a low-rank complement certificate over **every** characteristic other than one selected prime. The accompanying Lean proof verifies the exact frozen lower-exponent statement. The sharper quantitative profile and the upper bound are derived below.
 
 ## Approach
 
@@ -97,7 +97,7 @@ For a fixed destination $d$, use all demands to $d$ and an added supersource, wi
 
 ## Verification
 
-I checked the matrix support conditions in both directions, including the case of small unwanted characteristics dividing $h!$. I checked the full blocklength quantifier using the rank of the block matrix, and checked the matching $2^t$ edge-word capacity and topological order against the [frozen Lean definitions](../../lean/InfoTheory/Problems/LinearNetworkCodingGap.lean). The proof does not depend on a scalar-only lower bound, a fixed finite field, or a network with multiple edges. It has no Lean solution module yet.
+I checked the matrix support conditions in both directions, including the case of small unwanted characteristics dividing $h!$. I checked the full blocklength quantifier using the rank of the block matrix, and checked the matching $2^t$ edge-word capacity and topological order against the [frozen Lean definitions](../../lean/InfoTheory/Problems/LinearNetworkCodingGap.lean). The proof does not depend on a scalar-only lower bound, a fixed finite field, or a network with multiple edges. The frozen proposition is also verified by the [Lean solution](../../lean/InfoTheory/Solutions/LinearNetworkCodingGap.lean). The repository verifier replayed the proof with only the standard axioms. The formal construction uses the division-free variant below and a direct injection for the linear converse. The sharper quantitative profile and the upper bound are mathematical arguments in this file.
 
 The following exact finite check verifies the Newton identity, the denominator property, the desired residues, and the complement zeros after reduction in several characteristics. It tests every intersection size at $4\le k\le100$ and both selected primes. All 51,410 comparisons passed. The proof above gives these identities for arbitrary parameters.
 
@@ -148,6 +148,14 @@ print(checks)
 ```
 
 For prior art I checked Lubetzky–Stav's Proposition 2.2 and §3, Bukh–Cox's Proposition 17 and Theorem 19, the BKL journal version, and the standard index-to-network reduction of El Rouayheb–Sprintson–Georghiades. Lubetzky–Stav give an almost-linear fixed-characteristic separation and use a complementary pair for a square-root all-field scalar estimate. Bukh–Cox use the root-product certificate in large characteristics and obtain arbitrary-factor separation by a universal graph construction. The normalized polynomial in (1) gives the same low-degree complement certificate uniformly in every other characteristic on the original subset vertex set. I searched for “near-linear arbitrary-field vector linear index coding gap,” “all characteristics complement minrank Lubetzky Stav,” and “fractional Haemers every different characteristic near-linear.” I found no earlier near-linear all-field vector bound in these sources. The incidence matrices, the block product rank argument, and the network realization are standard ingredients.
+
+The formal complement certificate can be written without rational denominators. For an unwanted characteristic $q$, let $d=\lfloor k/P\rfloor$, $Q=q^d$, and choose nonnegative integers $u,b$ with $uP\equiv1\pmod Q$ and $b\equiv d-uk\pmod Q$. For all intersections $x=k-jP$ with $0\le j\le d$, the residue of $b+ux$ modulo $Q$ is $d-j$. Since $d<Q$, the degree-$d$ binomial coefficient modulo $q$ depends only on that residue. Thus $\binom{b+ux}{d}$ is one at the diagonal and zero at every needed off-diagonal size. To see the same degree bound, write
+$$
+ (1+z)^{b+ux}=(1+z)^b\sum_{j=0}^x \binom{x}{j}\big((1+z)^u-1\big)^j .
+$$
+The coefficient of $z^d$ involves only $j\le d$. This gives the required binomial-basis factorization directly.
+
+For the formal vector lower bound with $B_{ij}=\sum_\ell u_{i\ell}v_{\ell j}$, send the list of encodings of the words $(v_{\ell j}x_j)_j$ under the candidate linear encoder $A$. If two input words give the same list, let $x$ be their difference. For each $i$, the word with coordinates $B_{ij}x_j$ has zero encoding by linearity and zero side information by the complement support. Decoding at $i$ forces its $i$th coordinate to be zero, so $x_i=0$. The list map is injective, and counting its input and output dimensions gives the lower bound at every vector blocklength.
 
 ## Dead ends
 

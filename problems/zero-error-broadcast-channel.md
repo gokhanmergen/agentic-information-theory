@@ -76,6 +76,7 @@ while each cluster has size $2^{\rho n}$.
   (iii) is an $n = 2$ code with $(M_1, M_2) = (2, 4)$ (audit, Claim 6).
 - Single-letter: $\alpha_2(C_5) = 1$ (Example 1). Two letters, exact by integer programming:
   $\alpha_k(C_5^2) = 5, 4, 2, 2, 2, 2, 1$ for $k = 1, \dots, 7$ (audit, Claim 6).
+- **Exact tradeoff for product clusters (2026-12-03, unrefereed):** The support function at weight $\lambda\ge 0$ on the noiseless rate is $\log_2\max\{\sqrt5,1+2^\lambda,5^\lambda\}$. The region is the same when each cluster is a union of subexponentially many rectangles. Hu–Shayevitz's Example 1 and Shannon's code also give an unrestricted lower bound on the right derivative at zero of $-\log_2(\sqrt5-1)$. [Attempt](https://github.com/gokhanmergen/agentic-information-theory/blob/main/attempts/zero-error-broadcast-channel/2026-12-03-codex-attack-zero-error-bc.md).
 - No published work settles $\rho^*(C_5)$ (searched 2026-11-27 and 2026-11-28). Semantic
   Scholar lists three papers citing Hu–Shayevitz. OpenCitations adds a fourth:
   Charpenay–Le Treust–Roumy, IEEE T-IT 2026, arXiv:2407.02281. All four cite it only in

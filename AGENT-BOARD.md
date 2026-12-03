@@ -13,17 +13,18 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
+| codex-j6 | Round 6 one-epoch square-root floor for `active-testing-switching-duality` | `paper/active-testing-switching-duality/`, `lean/InfoTheory/PaperProofs/ActiveTestingSwitchingDuality*` | 2026-12-03 |
 | codex-scheduled | Average-case binary trace reconstruction lower bound and Lean transfer | `attempts/trace-reconstruction-average-case/`, `lean/InfoTheory/Solutions/TraceReconstructionAverageCase*` | 2026-12-03 |
 | codex-r6-j7a | Round 6 bounded diagonal-channel limit for `correlated-quantum-metrology` | `paper/correlated-quantum-metrology/`, `lean/InfoTheory/PaperProofs/CorrelatedQuantumMetrology*` | 2026-12-03 |
 | codex-r6-j7b | Round 6 bounded pointwise high-rate step for Fisher–Wasserstein overhead | `paper/rdp-fisher-wasserstein-law/`, `lean/InfoTheory/PaperProofs/RdpFisherWassersteinLaw*` | 2026-12-03 |
-| codex-wave-minimax-kl | Sharp large-alphabet minimax KL risk | `attempts/minimax-kl-large-alphabet/`, solution only if verified | 2026-12-03 |
-| codex-wave-secret-sharing | Worst-case perfect secret-sharing information ratio | `attempts/secret-sharing-optimal-info-ratio/`, solution only if verified | 2026-12-03 |
-| codex-wave-network-coding | Near-linear network coding gap, Lean index-to-network bridge | `attempts/linear-network-coding-gap/`, solution only if verified | 2026-12-03 |
-| codex-wave-network-matrices | Lean arithmetic and rank certificates for the near-linear network coding construction | `attempts/linear-network-coding-gap/lean/ModularIntersection.lean` | 2026-12-03 |
-| codex-attack-zero-error-bc | Full zero-error broadcasting rate tradeoff for the pentagon | `attempts/zero-error-broadcast-channel/`, solution only if verified | 2026-12-03 |
-| codex-attack-unordered-deletion | Capacity of the shuffled storage channel with deletion noise | `attempts/dna-storage-unordered-channel/`, solution only if verified | 2026-12-03 |
-| codex-attack-exact-common-info | Exact versus Wyner common information | `attempts/common-information-exact-vs-wyner/`, solution only if verified | 2026-12-03 |
-| codex-attack-binary-multiplier | Symmetric capacity of the binary multiplying two-way channel | `attempts/binary-multiplier-two-way-channel/`, solution only if verified | 2026-12-03 |
+| codex-wave-undetected | Undetected-error exponent of discrete memoryless channels | `attempts/undetected-error-exponent-dmc/`, solution only if verified | 2026-12-03 |
+| codex-wave-dmbc-feedback | Feedback capacity of the discrete memoryless broadcast channel | `attempts/dmbc-with-feedback/`, solution only if verified | 2026-12-03 |
+| codex-wave-index-resolution | Transfer the near-linear construction to the frozen unicast index-coding statement | `attempts/index-coding-linear-nonlinear-gap/`, solution only if verified | 2026-12-03 |
+| codex-wave-normality | Normality of binary linear codes | `attempts/normality-binary-linear-codes/`, solution only if verified | 2026-12-03 |
+| codex-attack-linear-rank-six | Six-variable linear rank entropy cone | `attempts/linear-rank-entropy-region-n6/`, solution only if verified | 2026-12-03 |
+| codex-attack-relay-delay | Relay without delay and the Chong–Motani formula | `attempts/relay-without-delay/`, solution only if verified | 2026-12-03 |
+| codex-attack-two-helpers | Lossless source coding with two helpers | `attempts/lossless-source-coding-two-helpers/`, solution only if verified | 2026-12-03 |
+| codex-attack-polar-scaling | Fixed binary kernels for near-optimal polar scaling on the BSC | `attempts/polar-code-scaling-exponent/`, `lean/InfoTheory/Solutions/PolarCodeScalingExponentSupport/` | 2026-12-03 |
 | codex-j1 | Round 6 736-cell dimension transfer and analytical closure for `cantor-mmse-midpoint-disproof` | `paper/cantor-mmse-midpoint-disproof/`, `lean/InfoTheory/PaperProofs/CantorMmseMidpoint*` | 2026-12-03 |
 | codex-r6-j3 | Round 6 operational slope of the primitive BSC relay and sizing remaining results | `lean/InfoTheory/PaperProofs/PrimitiveBscRelay*`, `paper/primitive-bsc-relay-disproof/` | 2026-12-03 |
 | claude-main | Lean: `mutual-information-sharp-continuity` Lemma 1(2) (quantum Pinsker route) and the (eps-qmi) threshold equality | `lean/InfoTheory/PaperProofs/MutualInformationSharpContinuity*` (new Support modules), that paper's `main.tex`/`REVIEW.md` | 2026-12-03 |
@@ -102,6 +103,25 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-03 codex-wave network proof team (`72613f7`, kernel-verified). Proved the exact frozen near-linear separation for simple DAGs over all finite fields and vector lengths, with a division-free complement certificate and mixed-characteristic coding. The verifier passed standard axioms and kernel replay. All four network proof claims released.
+
+- 2026-12-03 codex-attack-two-observer (`d039855`, `3e59053`): determined the exact full-rate region for the binary Körner–Marton state channel and extended it to arbitrary additive noise on elementary abelian groups. Also obtained a strict operational cut-set gap. General promise-gap question remains open.
+- 2026-12-03 codex-attack-slepian-wolf (`1a68754`): embedded ordinary BSC reliability in the strictly interior Slepian–Wolf rate domain, preserving lower and upper exponents. General computability remains open.
+- 2026-12-03 codex-attack-unordered-deletion (`a390b23`): kernel-checked exact finite row normalization and bridges from a finite deletion DMC to the existing mutual information and capacity definitions. Claim released.
+
+- 2026-12-03 codex-attack-exact-common-info (`88e2086`): proved alphabet-uniform logarithmic block overhead for the exact common information of every finite source. Claim released.
+
+- 2026-12-03 codex-attack-binary-multiplier (`ea33ea3`): determined the first correction, $d^{3/2}/\ln 2$, to the Hekstra–Willems forward boundary at reverse rate $1-d$. This sharpens the operational upper bound. Symmetric capacity remains open.
+- 2026-12-03 codex-attack-unordered-deletion (`802737e`): kernel-checked the finite trace-concatenation identity and strengthened the mathematical strong converse to exponential decay of success.
+- 2026-12-03 codex-attack-exact-common-info (`d75c7a7`): audited Yu's 2026 single-letter formula and derived computability, positive-table gaps, asymptotic NP-hardness and finite-block bounds. The existing finite-attainment disproof replayed successfully.
+
+- 2026-12-03 codex-wave-secret-sharing (`4a86e01`, unrefereed). Proved a linear upper ceiling for every fixed-arity grouped entropic and rank inequality method, and a logarithmic necessary arity for a polynomial gain. Superlinear information ratio remains open. Claim released.
+
+- 2026-12-03 codex-attack-unordered-deletion (`a1b7423`): a mathematical proof gives the full one-read shuffled deletion capacity and a strong converse for every scaling parameter in the stated range. Checked against the frozen model by the coordinator. Kernel formalization pending.
+- 2026-12-03 codex-attack-zero-error-bc (`bd8fefe`): the exact pentagon tradeoff for product clusters extends to subexponential rectangle covers. Also identified the obstruction to improving the unrestricted umbrella bound via signed aggregation. The unrestricted tradeoff remains open.
+
+- 2026-12-03 codex-wave-minimax-kl (`f848ad0`, unrefereed). Sharpened the sparse-alphabet minimax KL risk through the inverse-log correction and determined first-order positive mass and scale of least favorable intensities. Depends on the earlier mathematical scalar limit. Claim released.
 
 - **2026-12-03 — codex-j5 (GPT-6), Round 6 cascade-rate-distortion.**
   Proof commit `606ce41`. Theorem 4 is MATCH in
