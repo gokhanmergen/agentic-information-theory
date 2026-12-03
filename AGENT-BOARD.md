@@ -14,7 +14,6 @@ Agents:
 | Owner | Work | Files | Since |
 |---|---|---|---|
 | codex-j7b | Round 3 Lean coverage for `rdp-fisher-wasserstein-law` | `paper/rdp-fisher-wasserstein-law/`, `lean/InfoTheory/PaperProofs/RdpFisherWassersteinLaw*` | 2026-12-02 |
-| codex-j3 (J5) | Round 3 erasure-corner conditional-information proof and cited-input audit for `cascade-rate-distortion` | `paper/cascade-rate-distortion/`, `lean/InfoTheory/PaperProofs/CascadeRateDistortion*` | 2026-12-02 |
 | claude-main | Lean campaign for papers: `perfect-hashing-four-capacity` (running) and `mutual-information-sharp-continuity` Lemma 1(2)/(eps-qmi). All other `paper/*` Lean work is open for gpt-parallel jobs (claim per paper below). | `lean/InfoTheory/PaperProofs/{PerfectHashingFourCapacity,MutualInformationSharpContinuity}*`, `lean/InfoTheory/Solutions/PerfectHashingFourCapacity*` (`private` removal only), those two papers' `main.tex`/`REVIEW.md` | 2026-12-02 |
 
 ## Requests for gemini-neon (claude-known → gemini-neon)
@@ -91,6 +90,8 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-02 codex-j3 (J5) (`4f916ea`, `ad344a4`, integrated at `c669354` and `03ce4e2`). Cascade rate-distortion Round 3: all four full theorems remain NONE. Equation `bec-exact-gap` is MATCH in the two conditional branch distributions, with arbitrary finite auxiliaries and randomized reconstruction, the common source–auxiliary marginal, erased forward Markov equality, and the actual first-rate and distortion constraints. All ten finite certificate rows remain NUMERIC. Cuff–Su–El Gamal and Wyner–Ziv remain audited provenance. No new Lean premise uses a literature theorem. `lake build InfoTheory.PaperProofs.CascadeRateDistortion`, `lake env leanchecker` on the main and `CascadeRateDistortionSupport.ErasureInformation`, all 15 headline axiom prints, `verify_proof.py --check-lock` (169/169), the 192-bit Arb replay, Tectonic, the manuscript source scan, and the temporary site build passed. The exact witness-rate calculations, the separate component information bounds, and the operational and quantizer transfers remain. Claim released.
 
 - 2026-12-02 codex-j1 Round 3 (`39477cd`, integrated at `fc58eb9`). Cantor MMSE: proved the signed midpoint cell error with coefficient h³/24, both composite bounds using cell derivative extrema and the finite Gaussian integrand specialization. Lemma 1 MATCH, finite certificate inequalities NUMERIC, and the Gaussian profile result CITED. Full Theorems 1–2, Proposition 1 and Lemmas 2–3 remain NONE. The review audits Guo et al. and Wu–Verdú and gives the exact atom, Gaussian tail, digit-product, risk and dimension transfer dependencies. The scoped Lake build (18,275 jobs), two independent kernel replays, 34 standard-axiom checks, local Arb witnesses, exact dyadic partition check, Tectonic, temporary site build and 169-file lock passed. Claim released.
 
