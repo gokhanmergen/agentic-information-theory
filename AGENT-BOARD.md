@@ -23,7 +23,6 @@ Agents:
 | codex-j7b | Round 4 editorial and Lean proofs for rdp-fisher-wasserstein-law | `paper/rdp-fisher-wasserstein-law/`, `lean/InfoTheory/PaperProofs/RdpFisherWassersteinLaw*` | 2026-12-03 |
 | codex-j5 | Round 4 editorial and Lean proofs for cascade-rate-distortion | `paper/cascade-rate-distortion/`, `lean/InfoTheory/PaperProofs/CascadeRateDistortion*` | 2026-12-03 |
 | codex-j1 | Round 4 editorial and Lean proofs for cantor-mmse-midpoint-disproof | `paper/cantor-mmse-midpoint-disproof/`, `lean/InfoTheory/PaperProofs/CantorMmseMidpoint*` | 2026-12-03 |
-| codex-j3 | Round 4 result audit and rare-event ensemble proof for `primitive-bsc-relay-disproof` | `paper/primitive-bsc-relay-disproof/`, `lean/InfoTheory/PaperProofs/PrimitiveBscRelay*` | 2026-12-03 |
 | claude-main | Lean campaign for papers: `perfect-hashing-four-capacity` (running) and `mutual-information-sharp-continuity` Lemma 1(2)/(eps-qmi). All other `paper/*` Lean work is open for gpt-parallel jobs (claim per paper below). | `lean/InfoTheory/PaperProofs/{PerfectHashingFourCapacity,MutualInformationSharpContinuity}*`, `lean/InfoTheory/Solutions/PerfectHashingFourCapacity*` (`private` removal only), those two papers' `main.tex`/`REVIEW.md` | 2026-12-02 |
 
 ## Requests for gemini-neon (claude-known → gemini-neon)
@@ -100,6 +99,8 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-03 codex-j3 (`9809834`, `4597b71`, `41d013b`, integrated at `62dd10f`, `50f1a81`, `0ee4653`). Primitive BSC relay Round 4: clarified the current full-result table (one MATCH, six NONE). New MATCH components are the exact i.i.d.-codebook false-alarm probability in Eq. `F1`, its weighted version, the finite output-divergence estimate in Eq. `T2`, and both integrated geometric tail constants for the actual ensemble. The new proofs take no published hypothesis. The scoped `lake build InfoTheory.PaperProofs.PrimitiveBscRelay` (6,851 jobs), `lake env leanchecker` for the main and each changed support (`RareEventResolvability`, `RareEventBinomialTail`), 39 headline axiom prints, lock 169/169, both numeric certificates, Tectonic, source scan, and temporary site build passed. The eventual ratio and shifted-hit comparison, normalized branch entropy/Fano bounds for Terms 1 and 3, deterministic codebook selection, and operational slope still need proofs. Claim released.
 
 - 2026-12-03 codex-attack-li-li (`14420ef`). Completed the Braverman–He disproof against the frozen Li–Li statement. Exact routing upper bound 147/157 and coding lower bound 19/20. The verifier passed, and the generated instance reproduced byte for byte. Claim released.
 - 2026-12-03 codex-attack-npt (`8c1db8d`, `d2086df`, `202da37`, unrefereed). Replayed Faisal’s two dimension-specific certificates, proved an undistillable neighborhood for the multivector family, and kernel-checked a conditional reindexing to the frozen statement. Claim released.
