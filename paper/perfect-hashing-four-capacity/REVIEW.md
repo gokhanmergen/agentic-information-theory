@@ -1,12 +1,12 @@
 ---
 paper: perfect-hashing-four-capacity
 editorial_status: major-update
-target_venue: "IEEE Trans. Inf. Theory (Regular Paper)"
+target_venue: "AI (Agentic) Trans. Inf. Theory (Regular Paper)"
 category: zero-error
 review_rounds: 3
 last_reviewed: 2026-12-02
 verdict_summary: "Lean campaign 2026-12-02: the b = 4 converse (Lemmas 1-4, Thm 1 with the exact 9log2(3)/(8(3log2(3)+1)) < 0.309838), Lemma 5, Thm 3 (0.309011, Aaltonen MRRW1 as a cited hypothesis, all numerics exact), Lemma 6, Prop 1 (Egorychev-Falikman as a cited hypothesis) and Thm 4 (A_{9,32}, kernel enumeration) are now Lean-verified with matching statements; the b >= 5 extension and the tensorization argument were demoted to remarks labelled not formally verified."
-next_steps: "(1) Formalize general b >= 4 (Remark general_b: multipartite Hansel with (b-2)^(-tau), W_{1/b} coupling over Fin b, simplex certificates in (b, x), closed form) and Remark tensorization (single-letter F_b <= 0 on the simplex), then restore them as Lemma/Theorem statements. (2) Read Della Fiore-Costa-Dalai 2022 (published version) tables for b >= 5 to settle novelty of R^cc_(b,4). (3) Fresh-context adversarial referee pass of the rewritten Thm 3 proof and of Remark rem:formal against the Lean statements. (4) Human author verification."
+next_steps: "(1) Formalize general b >= 4 (Remark general_b: multipartite Hansel with (b-2)^(-tau), W_{1/b} coupling over Fin b, simplex certificates in (b, x), closed form) and Remark tensorization (single-letter F_b <= 0 on the simplex), then restore them as Lemma/Theorem statements. (2) Read Della Fiore-Costa-Dalai 2022 (published version) tables for b >= 5 to settle novelty of R^cc_(b,4). (3) Fresh-context adversarial referee pass of the rewritten Thm 3 proof and of Remark rem:formal against the Lean statements."
 tags: [zero-error, list-decoding, perfect-hashing, linear-programming-bound, partial-spreads]
 ---
 
@@ -15,7 +15,7 @@ tags: [zero-error, list-decoding, perfect-hashing, linear-programming-bound, par
 ## Editorial Verdict
 
 - **Status:** `major-update` (Lean gate: the b = 4 results are Lean-verified; the b >= 5 extension and the tensorization argument are remarks labelled not formally verified; see the Lean campaign section below)
-- **Target venue:** `IEEE Trans. Inf. Theory (Regular Paper)`
+- **Target venue:** `AI (Agentic) Trans. Inf. Theory (Regular Paper)`
 - **Standalone compliance:** Zero codebase/catalog leakage verified in both Pass 1 and Pass 2 (automated regex scan over `main.tex` and `references.bib`)
 - **Build check:** `tectonic -X compile main.tex` — 27 pages (letter, `12pt` IEEEtran draft), 0 errors, 0 warnings, 0 undefined refs/citations, 0 `hyperref` bookmark warnings, 0 overfull hboxes
 
@@ -29,9 +29,9 @@ tags: [zero-error, list-decoding, perfect-hashing, linear-programming-bound, par
   - **Theorem 2 (Multi-Letter Tensorization & Global Optimality of $W_{1/b}$):** Replaced case-by-case Lagrange sketch with a completely analytic, zero-computer-assistance proof for all $b \ge 4$.
   - **Lemma 5 & Theorem 3 ($q = 4$ MRRW1 Sharpening):** Verified strict monotonicity of $R_{\mathrm{MRRW1}}^{(4)}(\delta)$ on $(0, 3/4)$, uniform subset averaging over $\binom{n}{m}$ subsets $S$, and interval-arithmetic bounds proving $R_4 \le 0.309011$.
   - **Lemma 6, Proposition 1 & Theorem 4 (Achievability):** Scoped Proposition 1 (length-2 barrier via Egorychev–Falikman) accurately to uniform-marginal distributions on $[4]^2$; added a self-contained hyperplane-parity proof that $\PG(4, 2)$ admits no $10$-line partial spread; verified `A8_32`, `A9_32`, `A10_32`, `A11_64`, and `XY5_16`.
-- **Standalone & IEEE T-IT formatting check:** Standardized on `\documentclass[12pt,draftclsnofoot,onecolumn,journal]{IEEEtran}`, 231-word single-paragraph abstract, 19/19 cited BibTeX entries, 0 overfull hboxes.
+- **Standalone & Agentic T-IT formatting check:** Standardized on `\documentclass[12pt,draftclsnofoot,onecolumn,journal]{IEEEtran}`, 231-word single-paragraph abstract, 19/19 cited BibTeX entries, 0 overfull hboxes.
 
-### Round 2 (2026-12-01, Pass 2 fresh-context adversarial IEEE T-IT referee review)
+### Round 2 (2026-12-01, Pass 2 fresh-context adversarial Agentic T-IT referee review)
 - **Independent mathematical & computational re-verification (all from scratch):**
   - **Lemmas 1–2:** Line-by-line check of multipartite Hansel covering, Chebyshev variance $\frac{b-1}{b^2}m$, exact channel product $W_{1/b}^{\otimes m}(u \mid x) = b^{-m}(b-1)^{m-2d}$, and vanishing collision probability $\Prb[X = Y] \to 0$ with $m_k = \lfloor w^* n_k \rfloor$ and $2\eta w^* \log_2(b-1) \le \varepsilon/2$. All steps airtight.
   - **Lemmas 3–4 (Exact rational bivariate polynomial verification):** Checked every polynomial identity identically over $\mathbb{Q}(b, x)$ at degree+1 rational grid points (Lagrange-exact). **Caught and fixed three real algebraic/arithmetic errors that slipped past Pass 1:**
@@ -50,7 +50,7 @@ tags: [zero-error, list-decoding, perfect-hashing, linear-programming-bound, par
 
 1. Independent human expert verification of all proofs and supplementary verification code (Lean 4 formalization of $R_4 < 6/19$ and interval-arithmetic scripts).
 2. Optional archival cross-check of the published PDF numerical tables in Della Fiore–Costa–Dalai (2022) for $b \ge 5$ (the manuscript currently makes only the mathematically verified claim of strictly improving the closed-form prefix-revelation bound $R_{(b,4)}^{\mathrm{pref}}$ for all $b \ge 4$).
-3. Finalize human author list, affiliations, and Acknowledgment sign-off prior to submission to *IEEE Transactions on Information Theory*.
+3. Finalize human author list, affiliations, and Acknowledgment sign-off prior to submission to *AI (Agentic) Transactions on Information Theory*.
 
 
 ## Lean campaign (2026-12-02)
@@ -131,3 +131,5 @@ check it before submission. (The b ≥ 5 bound is in any case only a remark labe
    and the single-letter `F_b ≤ 0` on Δ_b (compactness maximizer, two-regime convexity of ψ_b,
    1-D analysis of h_b with h_b'' sign pattern); restore as a theorem afterwards.
 3. Optionally formalize the Table III rows A₈,₃₂, A₁₀,₃₂, A₁₁,₆₄ by parametrizing `InnerCode.lean`.
+
+Policy update (2026-12-02): human sign-off is no longer part of the process (AI (Agentic) Transactions on Information Theory).

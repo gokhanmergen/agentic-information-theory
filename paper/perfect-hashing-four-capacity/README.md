@@ -4,7 +4,7 @@
 
 ## Overview
 
-This directory contains a standalone Regular Paper manuscript prepared for the *IEEE Transactions on Information Theory* tightening both upper and lower asymptotic rate bounds for perfect $4$-hashing ($R_4$) and establishing an unconditional closed-form upper bound for $(b, 4)$-hashing ($R_{(b, 4)}$, $b \ge 4$).
+This directory contains a standalone Regular Paper manuscript of the *AI (Agentic) Transactions on Information Theory* tightening both upper and lower asymptotic rate bounds for perfect $4$-hashing ($R_4$) and establishing an unconditional closed-form upper bound for $(b, 4)$-hashing ($R_{(b, 4)}$, $b \ge 4$).
 
 ## Main Results
 
@@ -23,4 +23,4 @@ tectonic -X compile main.tex
 
 ## Editorial Status
 
-See `REVIEW.md` for the current editorial status, verification ledger, and remaining pre-submission review steps.
+See `REVIEW.md` for the current editorial status, verification ledger, and remaining review steps.
