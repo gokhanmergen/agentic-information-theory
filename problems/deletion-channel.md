@@ -55,7 +55,7 @@ computable one — or an exact answer at any interior $d$ would count as a solut
   For every block length $n\ge2$, the usual block-length entropy penalty
   can be reduced by $d(1-d)$ bits per block. For specified input laws,
   a correction based on runs that cross a block boundary can give
-  a larger reduction. [Attempt](https://github.com/gokhanmergen/information-theory-problems/blob/main/attempts/deletion-channel/2026-12-02-codex-cat-sync.md).
+  a larger reduction. [Attempt](https://github.com/gokhanmergen/agentic-information-theory/blob/main/attempts/deletion-channel/2026-12-02-codex-cat-sync.md).
 
 ## References
 

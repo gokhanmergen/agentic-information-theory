@@ -105,7 +105,7 @@ with feedback.
   $p$ at every fixed blocklength. An adaptive binary-testing comparison bounds the cost of
   puncturing and yields a rate modulus. The asymptotic threshold query has a uniform
   $\Sigma^0_2$ description for its strict lower cut.
-  [Attempt](https://github.com/gokhanmergen/information-theory-problems/blob/main/attempts/bsc-feedback-reliability-function/2026-12-02-codex-cat-reliability.md).
+  [Attempt](https://github.com/gokhanmergen/agentic-information-theory/blob/main/attempts/bsc-feedback-reliability-function/2026-12-02-codex-cat-reliability.md).
 
 ## Notes on the formalization
 

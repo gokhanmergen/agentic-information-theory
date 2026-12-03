@@ -142,3 +142,63 @@ CorrelatedQuantumMetrology. All six headline declarations depend only on
 propext, Classical.choice, and Quot.sound. The statement lock and site build
 passed. The manuscript compiled with no errors, undefined references or
 citations, or overfull boxes.
+
+## Lean campaign, round 2 (2026-12-02)
+
+### Cited hypotheses audit
+
+| Hypothesis name | Published source | Faithful? | Action |
+|---|---|---|---|
+| None in the existing Lean module | Sion, *Pacific J. Math.* 8(1), 1958, Cor. to Thm. 3.4, and Zhou–Jiang, *PRX Quantum* 2, 010343, 2021, Thms. 1–3 were inspected in Round 1 as possible references. | No Lean declaration uses either as a hypothesis. The algebraic hypotheses in Round 1 concern positivity, Hermitian matrices, or the row sum of the given covariance. | Kept no external hypotheses |
+
+
+The SLD convention has been checked against Braunstein and Caves, *Phys. Rev. Lett.* 72,
+1994, pp. 3441–3442, equations (15), (21)–(24), on the author-hosted copy of the published
+paper. The resulting Lean theorems are proofs about explicit matrices and have no
+literature assumptions. The zero-eigenvalue block condition is a local condition on the
+tangent, not a cited theorem assumption.
+[Published journal PDF](https://www-users.york.ac.uk/~sb54/papers/bc94.pdf)
+
+### Updated coverage
+
+| Paper result | Lean verification | Verdict |
+|---|---|---|
+| Finite-dimensional SLD definition and independence of the chosen SLD | `IsSLD`, `sld_variational`, `sld_information_unique`, `exists_sld_of_zero_eigenblock` | MATCH for the matrix formulas |
+| Equation (err-prop), Hermitian observable of positive variance | `sld_error_propagation` | MATCH |
+| Convexity for constant mixtures and additivity for product-state tangents | `sld_information_convex`, `product_is_sld`, `product_sld_information` | MATCH |
+| Qubit formula used for the Ramsey protocol | `ramsey_sld_information` | MATCH for the finite matrix and tangent |
+| Lemma 1, adaptive Stinespring bounds | — | NONE |
+| Theorem 1, finite-time metrology and limits | Round 1 box sandwich and finite objectives remain covered | NONE for the full theorem |
+| Proposition 1, five physical regimes | Round 1 row-sum formulas and scalar maximization remain covered | NONE for the full proposition |
+| Theorem 2, operator distance, QFI and recovery | Round 1 zero-amplitude column-space condition remains covered | NONE for the full theorem |
+| Corollary 1, Heisenberg criterion | Round 1 finite staggered matrix calculation remains covered | NONE for the full corollary |
+| Proposition 2, spiky-kernel family | — | NONE |
+
+`DensityMatrix` is the Core complex PSD trace-one matrix. The SLD argument uses
+(A=(
+ho L+L
+ho)/2) and (operatorname{Re}operatorname{Tr}(
+ho L^2)) exactly.
+It reuses the spectral unitary from the quantum continuity support files. Product
+additivity differentiates a tensor product as (Aotimessigma+
+hootimes B) and
+vanishes on cross terms because (operatorname{Tr}A=operatorname{Tr}B=0).
+The Ramsey formula uses off-diagonal (z/2), tangent (i
+u z/2), and returns
+(
+u^2|z|^2), including zero and unit visibility.
+
+Next prove that a two-sided differentiable positive state path has a tangent vanishing
+on the zero-eigenvalue block using scalar minima and polarization (250–450 lines).
+Then link the SLD to QFI under measurement and purification and implement the adaptive
+dilation (900–1,600 lines for finite dimensions). The rank-one spiky-family calculation
+and Knill–Laflamme matrix identities can proceed independently (400–800 lines).
+Continuous-time approximation with prescribed controls and the finite-to-asymptotic
+QFI estimates remain the hardest dependency (1,500–2,500 lines after the finite API).
+
+**Round 2 verification.** The scoped Lake build completed 6,641 jobs. Separate
+`lake env leanchecker` runs on the main module and support modules `SLD`,
+`SLDProduct`, `RamseySLD`, and `SLDSpectral` each exited zero. All eight new
+headline `#print axioms` calls returned only `propext`, `Classical.choice`,
+and `Quot.sound`. Tectonic finished with zero errors, unresolved references
+or citations, or overfull boxes. The site build and 169 statement locks passed.

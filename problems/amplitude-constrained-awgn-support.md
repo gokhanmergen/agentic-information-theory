@@ -104,7 +104,7 @@ weakest form of this picture, has not been proved.
   The resulting input achieves full capacity exactly when $i''(0)\le0$ for its KKT
   information density. The proof counts zeros of a Gaussian convolution and covers
   the case $i''(0)=0$. It also gives a direct proof of transversality at the binary
-  threshold. [Attempt](https://github.com/gokhanmergen/information-theory-problems/blob/main/attempts/amplitude-constrained-awgn-support/2026-12-02-codex-cat.md).
+  threshold. [Attempt](https://github.com/gokhanmergen/agentic-information-theory/blob/main/attempts/amplitude-constrained-awgn-support/2026-12-02-codex-cat.md).
 
 ## Notes on the formalization (for expert review)
 
