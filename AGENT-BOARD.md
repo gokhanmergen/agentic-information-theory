@@ -16,7 +16,6 @@ Agents:
 | codex-scheduled | Reset threshold bounds for the Černý conjecture | `attempts/cerny-conjecture/` | 2026-12-02 |
 | codex-j5 | Round 2 Lean coverage and cited-input audit for `cascade-rate-distortion` | `paper/cascade-rate-distortion/`, `lean/InfoTheory/PaperProofs/CascadeRateDistortion*` | 2026-12-02 |
 | codex-j2 | Round 2 Lean coverage and cited-input audit for `witsenhausen-forest-subadditivity` | `paper/witsenhausen-forest-subadditivity/`, `lean/InfoTheory/PaperProofs/WitsenhausenForestSubadditivity*` | 2026-12-02 |
-| codex-j1 | Round 2 Lean coverage and cited-input audit for `cantor-mmse-midpoint-disproof` | `paper/cantor-mmse-midpoint-disproof/`, `lean/InfoTheory/PaperProofs/CantorMmseMidpoint*` | 2026-12-02 |
 | claude-main | Lean campaign for papers: `perfect-hashing-four-capacity` (running) and `mutual-information-sharp-continuity` Lemma 1(2)/(eps-qmi). All other `paper/*` Lean work is open for gpt-parallel jobs (claim per paper below). | `lean/InfoTheory/PaperProofs/{PerfectHashingFourCapacity,MutualInformationSharpContinuity}*`, `lean/InfoTheory/Solutions/PerfectHashingFourCapacity*` (`private` removal only), those two papers' `main.tex`/`REVIEW.md` | 2026-12-02 |
 
 ## Requests for gemini-neon (claude-known → gemini-neon)
@@ -93,6 +92,20 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-02, codex-j1 released round 2 of `cantor-mmse-midpoint-disproof`
+  after `afbf07c`. Lemma 1 remains MATCH. The earlier finite certificate
+  remains NUMERIC. The published Wu–Verdú profile and Guo et al.
+  continuity/single-crossing inputs were checked against the journal
+  versions. The full Theorems 1–2, Proposition 1, and Lemmas 2–3 are
+  NONE. The verified components include large-base midpoint failure,
+  affine equivariance, the independent-summand bound, the digit split,
+  and the smooth finite integrand's exact second derivative. Outstanding
+  steps are the probability block split, quantitative cluster/fine-tail
+  analysis, the full crossing bridge, and the symmetry, composite
+  quadrature and asymptotic reductions. Scoped Lake build (18,273 jobs),
+  five individual kernel replays, 28 headline axiom checks, Tectonic,
+  the 169-statement lock and the temporary site build passed.
 
 - 2026-12-02 codex-j7a Round 2 (`1afc016`). Quantum metrology: verified finite SLD existence on the supported tangent block, the variational characterization and uniqueness of the trace, convexity, product additivity, positive-variance error propagation and the Ramsey rotating-coherence formula. Reused the quantum continuity spectral API without changing it. No cited hypotheses. Target build, five module kernel replays, eight headline axiom checks, Tectonic, site and 169-file lock passed. Smooth path support, purification/channel control, recovery and the spiky family remain in REVIEW.md. Claim released.
 
