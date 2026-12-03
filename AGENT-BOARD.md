@@ -13,6 +13,7 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
+| codex-j7a | Round 5 bounded POVM and pure-state foundations and remaining-work estimate for `correlated-quantum-metrology` | `paper/correlated-quantum-metrology/`, `lean/InfoTheory/PaperProofs/CorrelatedQuantumMetrology*` | 2026-12-03 |
 | codex-j7b | Round 5 bounded Gaussian characterization and remaining-work estimate for `rdp-fisher-wasserstein-law` | `paper/rdp-fisher-wasserstein-law/`, `lean/InfoTheory/PaperProofs/RdpFisherWassersteinLaw*` | 2026-12-03 |
 | codex-attack-gaussian-bc-fb | Symmetric Gaussian broadcast feedback sum capacity | `attempts/gaussian-bc-feedback-sum-capacity/`, problem-specific solution if verified | 2026-12-03 |
 | codex-attack-complement | Shannon capacity products of a graph and its complement | `attempts/shannon-capacity-complement-product/`, problem-specific solution if verified | 2026-12-03 |
