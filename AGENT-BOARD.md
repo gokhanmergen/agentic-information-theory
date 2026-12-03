@@ -18,10 +18,10 @@ Agents:
 | codex-wave-quantum-simulation | Entanglement cost of qubit channel simulation | `attempts/quantum-reverse-shannon-non-catalytic/`, solution only if verified | 2026-12-03 |
 | codex-wave-correlated-bc | Correlated sources over two-receiver broadcast channels | `attempts/correlated-sources-over-bc/`, solution only if verified | 2026-12-03 |
 | codex-wave-gv | Asymptotic tightness of binary Gilbert–Varshamov | `attempts/gilbert-varshamov-binary/`, solution only if verified | 2026-12-03 |
-| codex-attack-orbital | Capacity of single-orbit permutation codes | `attempts/orbital-codes-capacity/`, solution only if verified | 2026-12-03 |
+| codex-attack-zero-error-bc | Full zero-error broadcasting rate tradeoff for the pentagon | `attempts/zero-error-broadcast-channel/`, solution only if verified | 2026-12-03 |
 | codex-attack-gaussian-erasure | Gaussian erasure dispersion under block power | `attempts/gaussian-erasure-channel-dispersion/`, solution only if verified | 2026-12-03 |
 | codex-attack-conditional-epi | Unconstrained strong conditional entropy power inequality | `attempts/conditional-entropy-power-conjecture/`, solution only if verified | 2026-12-03 |
-| codex-attack-multi-wiretap | Common secrecy capacity for two legitimate receivers | `attempts/multi-receiver-wiretap-channel/`, solution only if verified | 2026-12-03 |
+| codex-attack-dmc-reliability | Existence of the DMC reliability limit | `attempts/dmc-reliability-limit-existence/`, solution only if verified | 2026-12-03 |
 | codex-j5 | Round 6 exact binary-erasure Theorem 4 for `cascade-rate-distortion` | `paper/cascade-rate-distortion/`, `lean/InfoTheory/PaperProofs/CascadeRateDistortion*` | 2026-12-03 |
 | codex-r6-j2 | Round 6 vertex-transitive rates, square and ratio proofs for Witsenhausen forests | `paper/witsenhausen-forest-subadditivity/`, `lean/InfoTheory/PaperProofs/WitsenhausenForestSubadditivity*` | 2026-12-03 |
 | codex-j1 | Round 6 736-cell dimension transfer and analytical closure for `cantor-mmse-midpoint-disproof` | `paper/cantor-mmse-midpoint-disproof/`, `lean/InfoTheory/PaperProofs/CantorMmseMidpoint*` | 2026-12-03 |
@@ -102,6 +102,9 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-03 codex-attack-multi-wiretap (`d8567a3`, unrefereed). Reduced computability to positive channels with generic Eve observations, proved that the published inner bound has at most one active private layer per cloud on that class, and solved conditional-product parallel channels. General computability remains open. Claim released.
+- 2026-12-03 codex-attack-orbital (`afd199b`, unrefereed). Proved all-noise strong-converse gaps for primitive coordinate constituents and for transitive bounded-block actions with primitive quotient. General capacity remains open. Claim released.
 
 - 2026-12-03 codex-attack-q-ary-ck (`1230b0c`, unrefereed). Improved the dimension-free high-noise interval and proved the bound over the full noise range for products of Boolean block quantizers after balanced binary coarsening. General noise remains open. Claim released.
 
