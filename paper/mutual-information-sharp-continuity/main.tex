@@ -1536,11 +1536,15 @@ Lemma~\ref{lem:stability}(1), and Theorem~\ref{thm:saturation}, Parts~1 and~2, w
 $M_d$, $M_d^{\mathrm{c}}$ and the thresholds defined exactly as in
 Section~\ref{sec:prelim} (suprema over all finite alphabets). Some formal statements
 are slightly more general than the printed ones (e.g., Lemma~\ref{lem:stability}(1)
-needs neither $d\le|\cY|$ nor $\eta<1$). Proposition~\ref{prop:qcmi-drop} is proved by
-the exact computation described in its proof, not in Lean. The quantum results,
-namely Lemma~\ref{lem:stability}(2), Theorem~\ref{thm:saturation}, Part~3, and
-Theorem~\ref{thm:quantum-counterexamples}, are not formally verified, and neither are
-the remarks so labelled, the figures, or the numerical observations in
+needs neither $d\le|\cY|$ nor $\eta<1$). On the quantum side, with von Neumann entropy,
+partial traces and trace distance defined through the eigenvalues of finite-dimensional
+density matrices, Theorem~\ref{thm:quantum-counterexamples}(1) is formally verified,
+and so is the attaining pair of Theorem~\ref{thm:saturation}, Part~3 (the values
+$I(A;B)_\rho=2\log_2 d$, $I(A;B)_\sigma=0$ and $T(\rho,\sigma)=\sqrt{1-1/d}$).
+Proposition~\ref{prop:qcmi-drop} is proved by the exact computation described in its
+proof, not in Lean. Not formally verified are Lemma~\ref{lem:stability}(2), the
+threshold equality~\eqref{eq:eps-qmi}, Theorem~\ref{thm:quantum-counterexamples}(2),
+the remarks so labelled, the figures, and the numerical observations in
 Section~\ref{sec:open}. Supplementary formalization and certification code will be
 archived upon publication.
 \end{remark}

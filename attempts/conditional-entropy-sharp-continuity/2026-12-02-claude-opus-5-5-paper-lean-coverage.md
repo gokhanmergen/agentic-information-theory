@@ -26,8 +26,11 @@ stability reduction, with the paper's constant), Theorem 4 Parts 1–2 as the pa
 (`ε*` defined by sup/inf over all finite alphabets), Corollary 1, and all classical asymptotic
 statements (Theorem 2(2) with an explicit `−24ε/√d`, the `O(ε²)` expansions in Theorem 2(3) and
 Theorem 3). Proposition 1 and Table II are certified by an exact/interval script
-(`code/certify_prop1_qcmi.py`). Not formalized: the quantum results (Lemma 1 Part 2,
-Theorem 4 Part 3, Theorem 5); a plan is in the paper's `REVIEW.md` ("Lean campaign (2026-12-02)").
+(`code/certify_prop1_qcmi.py`). On the quantum side (Core `DensityMatrix`, eigenvalue-based
+`vonNeumannEntropy`/`traceDistance`, `partialTraceA/B`), Theorem 5(1) and the attaining pair of
+Theorem 4 Part 3 are formalized (`QuantumPure`). Not formalized: Lemma 1 Part 2, the threshold
+equality of Theorem 4 Part 3, Theorem 5(2); a plan is in the paper's `REVIEW.md`
+("Lean campaign (2026-12-02)").
 
 No paper statement was found to be false. Numerical searches (code below) found no
 counterexample to Theorem 3's bound `min(1, h(ε)+ε)` or to the exact-distance bound of
@@ -40,7 +43,7 @@ Theorem 1, eq. (equal-marginal-exact). Lean confirms the latter bound for every
 `lean/InfoTheory/PaperProofs/MutualInformationSharpContinuitySupport/` (`Basic`, `Mixture`,
 `General`, `Coupling`, `Phi`, `AlhejjiSmith`, `EqualMarginal`, `Binary`, `Sharpness`,
 `SatAlgebra`, `SatConverse`, `SatAttain`, and, from the second campaign, `Stability`,
-`Thresholds`, `Dichotomy`, `Asymptotics`). The namespace is
+`Thresholds`, `Dichotomy`, `Asymptotics`, `QuantumPure`). The namespace is
 `InfoTheory.PaperProofs.MutualInformationSharpContinuity`. All statements are about Core's
 `ProbDist`, `tvDistance`, `binaryEntropy`, `log2`, `condEntropy`, `mutualInfo` and
 `condMutualInfo`. `d = min(|X|,|Y|)`, and `phi d ε` is the paper's `φ_d(ε)` (`h(ε)+ε log₂(d-1)`
@@ -78,9 +81,11 @@ module and on each support module.
 | Thm 4 Parts 1–2, eqs. (eps-mi), (eps-cmi) for the sup/inf thresholds | `theorem4_mi_threshold`, `theorem4_cmi_threshold` | covered |
 | Thm 4, attaining constructions (`P = I/d`, `Q = ssᵀ`; the `\|Z\| = 2` pair) and exact-extremizer minima | `theorem4_mi_exact`, `theorem4_cmi_exact` (`IsLeast` over pairs on `[d]×[d]`, resp. `[d]×[d]×{0,1}`) | covered for exact extremizers |
 | Thm 4, eq. (cmi-mi-gap); strict separation iff `d` non-square | `theorem4_gap`, `theorem4_gap_pos_iff` | covered (as identities about the closed forms) |
-| Thm 4 Part 3, eq. (eps-qmi) (quantum) | — | not covered |
+| Thm 4 Part 3, eq. (eps-qmi) (quantum threshold equality) | — | not covered |
+| Thm 4 Part 3, attaining pair `(Φ_d, \|00⟩)` | `theorem5_pure_refutation` | covered |
 | Prop. 1 (two-qubit QCMI drop) | `code/certify_prop1_qcmi.py` | certified by exact arithmetic (NUMERIC), not Lean |
-| Thm 5 (quantum block-isotropic constructions, BLT regimes) | — | not covered |
+| Thm 5(1) (pure-state refutation of the full-range BLT extension, all `d ≥ 2`; `d = 2` classical comparison) | `theorem5_pure_refutation`, `theorem5_binary_classical` | covered |
+| Thm 5(2) (quantum block-isotropic family) | — | not covered |
 
 ## Claims
 
@@ -101,6 +106,10 @@ module and on each support module.
    `TV(P̃, Q̃) ≤ TV(P,Q) + 2(ln 2)η + √(2(ln 2)η)`. Consequently (Theorem 4, Parts 1–2) the
    sup/inf thresholds equal `1 − m/d − (1 − m/√d)²` and `1 − (d+m²+m)/(d(2m+1))`.
 8. **[proved]** Corollary 1 and the expansions of Theorems 2(2), 2(3) and 3.
+9. **[proved]** (Theorem 5(1).) For `d ≥ 2`, `T(Φ_d, |00⟩) = √(1−1/d) < 1 − d⁻²`,
+   `I(A;B)_{Φ_d} = 2 log₂ d`, `I(A;B)_{|00⟩} = 0`, and `2 log₂ d > h(ε) + ε log₂(d²−1)` at
+   `ε = √(1−1/d)`. Route: `Σ|λᵢ(A)| = tr B` for `B ⪰ 0`, `B² = A²`; for two pure states
+   `A³ = (1−|c|²)A`, so `B = A²/√(1−|c|²)`; strict concavity of `log` for the inequality.
 
 ## Details
 
@@ -168,7 +177,7 @@ lived in a scratch directory; they establish nothing beyond the sampled configur
 To build and kernel-replay these proofs in CI, add a step to `.github/workflows/lean.yml`
 analogous to the "supplementary Solutions modules" step:
 `lake build InfoTheory.PaperProofs.MutualInformationSharpContinuity` followed by
-`lake env leanchecker` on the main module and on each of the 16 modules in
+`lake env leanchecker` on the main module and on each of the 17 modules in
 `InfoTheory/PaperProofs/MutualInformationSharpContinuitySupport/`. The main module already ends
 with a `run_cmd` axiom check. No edit to the root import file is needed.
 

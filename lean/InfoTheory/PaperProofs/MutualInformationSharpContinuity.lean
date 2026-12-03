@@ -1,4 +1,4 @@
-import InfoTheory.PaperProofs.MutualInformationSharpContinuitySupport.Asymptotics
+import InfoTheory.PaperProofs.MutualInformationSharpContinuitySupport.QuantumPure
 
 /-!
 # Lean proofs for "Sharp Continuity Phenomena for Classical and Quantum Mutual Information"
@@ -32,13 +32,18 @@ definitions (`ProbDist`, `tvDistance`, `binaryEntropy`, `log2`, `mutualInfo`,
 | Thm 2(2), `k = max(2, ⌊√d⌋)`: `≥ 2h(ε) + ε log₂ d - 24ε/√d` | `theorem2_block_sqrt` |
 | Thm 2(3), second line of eq. (binary-cmi-lower) (`O(ε²)` expansion) | `theorem2_binary_cmi_expansion` |
 | Thm 3, eq. (binary-expansion) (`O(ε²)` expansion at `p = √ε/2`) | `theorem3_expansion` |
+| Thm 5(1) (pure-state refutation for all `d ≥ 2`) and the attaining pair of Thm 4(3) | `theorem5_pure_refutation` |
+| Thm 5(1), classical `d = 2` comparison | `theorem5_binary_classical` |
 
 The moduli `M_d(ε)`, `M_d^c(ε)` are `miModulus`, `cmiModulus` (suprema over all finite alphabets
 `α β γ : Type` with `min(|α|,|β|) = d`) and the thresholds are `epsStarMI`, `epsStarCMI`
 (infima of `{ε ∈ [0,1] : M = log₂ d}`), exactly as in the paper's Section II.
 
-Not formalized here: the quantum statements (Lemma 1 Part 2, Theorem 4 Part 3,
-Proposition 1, Theorem 5); see `REVIEW.md` of the paper for the plan.
+Quantum objects are the Core ones (`DensityMatrix`, `vonNeumannEntropy`, `matEntropy`,
+`partialTraceA/B`, `traceDistance`); `qMutualInfo dA dB ρ = S(ρ_A) + S(ρ_B) - S(ρ_AB)`.
+Not formalized here: Lemma 1 Part 2, the threshold equality of Theorem 4 Part 3 (only its
+attaining pair is), Proposition 1 (certified separately) and Theorem 5(2); see `REVIEW.md` of
+the paper for the plan.
 
 Where the Lean statement is more general than the paper it is noted in the docstring.
 -/
@@ -341,6 +346,58 @@ theorem theorem3_expansion :
   obtain ⟨P, Q, _, _, htv, hval⟩ := theorem3_family h0 hεp (by linarith)
   exact ⟨P, Q, htv, hval⟩
 
+/-- **Theorem 5(1)** (and the attaining pair of Theorem 4(3)): for every `d ≥ 2`, the pure states
+`ρ = |Φ_d⟩⟨Φ_d|` and `σ = |00⟩⟨00|` on `ℂ^d ⊗ ℂ^d` satisfy `T(ρ, σ) = ε := √(1 - 1/d)`,
+`ε < 1 - d⁻²`, `I(A;B)_ρ = 2 log₂ d`, `I(A;B)_σ = 0`, and
+`|I(A;B)_ρ - I(A;B)_σ| > h(ε) + ε log₂(d² - 1)`. -/
+theorem theorem5_pure_refutation {d : ℕ} (hd : 2 ≤ d) :
+    traceDistance (pureState (phiVec d) (phiVec_norm (by omega)))
+        (pureState (e00 d) (e00_norm (by omega))) = Real.sqrt (1 - 1 / d) ∧
+      Real.sqrt (1 - 1 / (d : ℝ)) < 1 - 1 / (d : ℝ) ^ 2 ∧
+      qMutualInfo d d (pureState (phiVec d) (phiVec_norm (by omega))) = 2 * log2 d ∧
+      qMutualInfo d d (pureState (e00 d) (e00_norm (by omega))) = 0 ∧
+      binaryEntropy (Real.sqrt (1 - 1 / d)) + Real.sqrt (1 - 1 / d) * log2 ((d : ℝ) ^ 2 - 1) <
+        |qMutualInfo d d (pureState (phiVec d) (phiVec_norm (by omega))) -
+          qMutualInfo d d (pureState (e00 d) (e00_norm (by omega)))| := by
+  have hd2 : (2 : ℝ) ≤ d := by exact_mod_cast hd
+  have hd0 : (0 : ℝ) < d := by linarith
+  have hlt := sqrt_lt_one_sub_inv_sq hd
+  refine ⟨traceDistance_phi_e00 hd, hlt, qMI_phi (by omega), qMI_e00 (by omega), ?_⟩
+  rw [qMI_phi (by omega), qMI_e00 (by omega), sub_zero]
+  have hlog : 0 ≤ log2 (d : ℝ) :=
+    div_nonneg (Real.log_nonneg (by linarith)) (Real.log_nonneg (by norm_num))
+  rw [abs_of_nonneg (by linarith)]
+  set t := Real.sqrt (1 - 1 / (d : ℝ))
+  have ht0 : 0 < t := Real.sqrt_pos.mpr (by
+    have : 1 / (d : ℝ) ≤ 1 / 2 := by rw [div_le_div_iff₀ hd0 (by norm_num)]; linarith
+    linarith)
+  have hD : (2 : ℝ) ≤ (d : ℝ) ^ 2 := by nlinarith
+  have ht1 : t < 1 := by
+    have : 1 - 1 / (d : ℝ) ^ 2 < 1 := by have : 0 < 1 / (d : ℝ) ^ 2 := by positivity
+                                         linarith
+    linarith
+  have hne : t * (d : ℝ) ^ 2 ≠ (d : ℝ) ^ 2 - 1 := by
+    intro h
+    have : t = 1 - 1 / (d : ℝ) ^ 2 := by field_simp; linarith
+    linarith
+  have := fano_strict hD ht0 ht1 hne
+  have e : log2 ((d : ℝ) ^ 2) = 2 * log2 d := by
+    unfold log2; rw [Real.log_pow]; push_cast; ring
+  linarith
+
+/-- **Theorem 5(1), classical comparison at `d = 2`**: by Theorem 3, no classical pair with
+`min(|X|,|Y|) = 2` and `TV(P, Q) ≤ ε ≤ 3/4` violates `h(ε) + ε log₂ 3`. -/
+theorem theorem5_binary_classical {α β : Type*} [Fintype α] [Fintype β] (P Q : ProbDist (α × β))
+    (hd : min (Fintype.card α) (Fintype.card β) = 2) {ε : ℝ} (h0 : 0 ≤ ε) (hε : tvDistance P Q ≤ ε)
+    (h1 : ε ≤ 3 / 4) :
+    |mutualInfo P - mutualInfo Q| ≤ binaryEntropy ε + ε * log2 3 := by
+  have h := (theorem3_upper P Q hd hε (by linarith)).trans (min_le_right _ _)
+  have hl3 : 1 ≤ log2 3 := by
+    unfold log2
+    rw [le_div_iff₀ (Real.log_pos (by norm_num)), one_mul]
+    exact Real.log_le_log (by norm_num) (by norm_num)
+  nlinarith
+
 end InfoTheory.PaperProofs.MutualInformationSharpContinuity
 
 -- Fail the build if any headline result depends on a non-standard axiom.
@@ -376,7 +433,9 @@ run_cmd do
       ``InfoTheory.PaperProofs.MutualInformationSharpContinuity.cor1_cmi,
       ``InfoTheory.PaperProofs.MutualInformationSharpContinuity.theorem2_block_sqrt,
       ``InfoTheory.PaperProofs.MutualInformationSharpContinuity.theorem2_binary_cmi_expansion,
-      ``InfoTheory.PaperProofs.MutualInformationSharpContinuity.theorem3_expansion] do
+      ``InfoTheory.PaperProofs.MutualInformationSharpContinuity.theorem3_expansion,
+      ``InfoTheory.PaperProofs.MutualInformationSharpContinuity.theorem5_pure_refutation,
+      ``InfoTheory.PaperProofs.MutualInformationSharpContinuity.theorem5_binary_classical] do
     let axioms ← Lean.collectAxioms result
     let extra := axioms.filter fun ax => !#[``propext, ``Classical.choice, ``Quot.sound].contains ax
     unless extra.isEmpty do

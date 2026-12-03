@@ -5,8 +5,8 @@ target_venue: "IEEE Trans. Inf. Theory (Regular Paper)"
 category: entropy-inequalities
 review_rounds: 3
 last_reviewed: 2026-12-02
-verdict_summary: "Standalone IEEE T-IT Regular Paper proving sharp classical/quantum MI and CMI continuity bounds, leading-coefficient dichotomies, and exact saturation thresholds. Every classical result (Thms 1-3, Cor 1, Lemma 1(1), Thm 4 Parts 1-2 with the sup/inf thresholds, all asymptotic expansions) is Lean-verified (MATCH); Prop 1 and Table II are NUMERIC (exact/interval certificate); the quantum results (Lemma 1(2), Thm 4 Part 3, Thm 5) are not yet formalized."
-next_steps: "LEAN GATE (2026-12-02 campaign): classical part complete (PaperProofs/MutualInformationSharpContinuity + 16 support modules, leanchecker OK, standard axioms); Prop 1 and Table II certified by attempts/conditional-entropy-sharp-continuity/code/certify_prop1_qcmi.py. Remaining before t-it-ready: formalize the quantum results following the plan in the Lean campaign section below (Thm 5(1) and the Thm 4(3) attaining pair first, then Thm 5(2), then Thm 4(3) lower bound and Lemma 1(2)); then a fresh-context referee pass and human author sign-off."
+verdict_summary: "Standalone IEEE T-IT Regular Paper proving sharp classical/quantum MI and CMI continuity bounds, leading-coefficient dichotomies, and exact saturation thresholds. Every classical result (Thms 1-3, Cor 1, Lemma 1(1), Thm 4 Parts 1-2 with the sup/inf thresholds, all asymptotic expansions), Thm 5(1) and the Thm 4(3) attaining pair are Lean-verified (MATCH); Prop 1 and Table II are NUMERIC (exact/interval certificate); Lemma 1(2), the threshold equality (eps-qmi) and Thm 5(2) are not yet formalized."
+next_steps: "LEAN GATE (2026-12-02 campaign): classical part, Thm 5(1) and the Thm 4(3) attaining pair done (PaperProofs/MutualInformationSharpContinuity + 17 support modules, leanchecker OK, standard axioms); Prop 1 and Table II certified by attempts/conditional-entropy-sharp-continuity/code/certify_prop1_qcmi.py. Remaining before t-it-ready: formalize Thm 5(2), then the Thm 4(3) lower bound and Lemma 1(2) (plan in the Lean campaign section below; optionally upgrade Prop 1 to Lean); then a fresh-context referee pass and human author sign-off."
 tags: [mutual-information, conditional-mutual-information, continuity-bounds, quantum-information, total-variation]
 human_signoff_required: true
 ---
@@ -42,13 +42,15 @@ human_signoff_required: true
 **Scope.** Close the Lean-coverage gaps left by the first formalization pass. Modules:
 `lean/InfoTheory/PaperProofs/MutualInformationSharpContinuity.lean` (headline theorems,
 `run_cmd` axiom guard) and `lean/InfoTheory/PaperProofs/MutualInformationSharpContinuitySupport/`
-(16 modules; new in this campaign: `Stability`, `Thresholds`, `Dichotomy`, `Asymptotics`).
-All statements are about the Core definitions `ProbDist`, `tvDistance`, `binaryEntropy`, `log2`,
-`mutualInfo`, `condMutualInfo`.
+(17 modules; new in this campaign: `Stability`, `Thresholds`, `Dichotomy`, `Asymptotics`,
+`QuantumPure`). All classical statements are about the Core definitions `ProbDist`, `tvDistance`,
+`binaryEntropy`, `log2`, `mutualInfo`, `condMutualInfo`; the quantum ones about Core's
+`DensityMatrix`, `vonNeumannEntropy`, `matEntropy`, `partialTraceA/B` (index `a·dB + b`),
+`traceDistance` (½ Σ|eigenvalues of ρ−σ|), with `qMutualInfo dA dB ρ = S(tr_B ρ) + S(tr_A ρ) − S(ρ)`.
 
 **Checks.** `lake build InfoTheory.PaperProofs.MutualInformationSharpContinuity` passes;
 `lake env leanchecker` exits 0 on the main module and on `Stability`, `Thresholds`,
-`Dichotomy`, `Asymptotics`; `#print axioms` of every headline theorem is
+`Dichotomy`, `Asymptotics`, `QuantumPure`; `#print axioms` of every headline theorem is
 `[propext, Classical.choice, Quot.sound]`; no `sorry`, `axiom`, `native_decide`,
 `implemented_by` or `extern`. The NUMERIC certificate
 `attempts/conditional-entropy-sharp-continuity/code/certify_prop1_qcmi.py` (sympy 1.14, mpmath 1.3)
@@ -83,10 +85,13 @@ with `m = ⌊√d⌋₊`. The `O(·)` statements are Mathlib `Asymptotics.IsBigO
 | Thm 4(1), eq. (eps-mi) | `theorem4_mi_threshold` (+ `theorem4_mi_exact`, `theorem4_mi_converse`) | MATCH |
 | Thm 4(2), eq. (eps-cmi), attained with `|Z| = 2` | `theorem4_cmi_threshold`, `theorem4_cmi_exact` | MATCH |
 | Thm 4(2), eq. (cmi-mi-gap); strict iff `d` non-square | `theorem4_gap`, `theorem4_gap_pos_iff` | MATCH |
-| Thm 4(3), eq. (eps-qmi) | — | NONE |
+| Thm 4(3), eq. (eps-qmi) (threshold equality) | — | NONE |
+| Thm 4(3), attaining pair `(Φ_d, |00⟩)`: `I_ρ = 2 log₂ d`, `I_σ = 0`, `T = √(1−1/d)` | `theorem5_pure_refutation` | MATCH (attainment only) |
 | Prop 1 (two-qubit QCMI drop) | `attempts/conditional-entropy-sharp-continuity/code/certify_prop1_qcmi.py` (exact arithmetic in Q(√5)) | NUMERIC |
 | Table II (closed forms and decimals) | same script (exact + mpmath interval) | NUMERIC |
-| Thm 5(1) (pure-state refutation, all `d ≥ 2`) | — | NONE |
+| Thm 5(1) (pure-state refutation, all `d ≥ 2`) | `theorem5_pure_refutation` | MATCH |
+| Thm 5(1), `d = 2` classical comparison (`≤ h(ε)+ε log₂ 3` on `[0,3/4]`) | `theorem5_binary_classical` | MATCH |
+| Thm 5(1), `d = 2` decimals (1.99317) | `certify_prop1_qcmi.py` | NUMERIC |
 | Thm 5(2), eqs. (quantum-block-val), (quantum-block-asymp) | — | NONE |
 | Remarks (Exact-Distance Asymmetry, Comparison, BLT status), Figs. 1–2, Conjectures, Sec. VI numerics | — (labelled "not formally verified") | NONE (not results) |
 
@@ -100,8 +105,9 @@ with `m = ⌊√d⌋₊`. The `O(·)` statements are Mathlib `Asymptotics.IsBigO
   proof adds the exact comparison `(3√5+3)/14 < 1/√2` (`1620 < 44²`).
 - The three remarks are labelled "not formally verified".
 - New Remark (Formal verification) before Section VI lists exactly what is verified (all
-  classical results; Prop 1 by exact computation) and what is not (Lemma 1(2), Thm 4 Part 3,
-  Thm 5, remarks, figures, Sec. VI numerics). Lean/Mathlib cited (`MouraUllrich21`, `Mathlib20`).
+  classical results, Thm 5(1), the attaining pair of Thm 4(3); Prop 1 by exact computation)
+  and what is not (Lemma 1(2), the threshold equality (eps-qmi), Thm 5(2), remarks, figures,
+  Sec. VI numerics). Lean/Mathlib cited (`MouraUllrich21`, `Mathlib20`).
 - Typesetting: four pre-existing overfull boxes removed (`\emergencystretch`, two displayed
   formulas, two rephrasings). `tectonic -X compile main.tex`: 0 errors, 0 undefined, 0 overfull.
 
@@ -129,9 +135,9 @@ Lemma DAG and size estimates:
    (b) Pure states: `T(ψ, φ) = √(1 − |⟨ψ,φ⟩|²)` via `A³ = (1 − |c|²)A`, `B = A²/√(1−|c|²)`.
 2. **Entropy toolkit** (~250 lines). `S(c·I) `; `S(Σ cᵢPᵢ) = Σ rank(Pᵢ)·η(cᵢ)` for orthogonal
    projections; reduced states of `Φ_d` are `I/d`; product pure states have zero reduced entropy.
-3. **Thm 5(1) + Thm 4(3) attaining pair** (~500 lines total): 1(b) + 2 + the strict
-   Jensen inequality `h(ε) + ε log₂(d²−1) < 2 log₂ d` for `ε = √(1−1/d) ≠ 1 − 1/d²`
-   (strict concavity of `log`), and `√(1−1/d) < 1 − 1/d²`.
+3. **Thm 5(1) + Thm 4(3) attaining pair — DONE in this campaign** (`QuantumPure.lean`, ~420
+   lines): items 1(a), 1(b) (`sum_abs_eigenvalues_eq`, `traceDistance_pure`), the reduced states
+   of `Φ_d` and `|00⟩`, and the strict Jensen inequality `fano_strict`.
 4. **Thm 5(2)** (~700 lines): `S(σ_AB)` by 2; `T(ρ,σ) = ε` by 1(a) with
    `B = ε(Φ_{d−k} + (Π−Φ_k)/(k²−1))`; reduced states diagonal; then (quantum-block-asymp) as an
    explicit bound in the style of `block_sqrt_gap` (with `k = max(2,⌊d^{1/3}⌋)`).
@@ -149,4 +155,6 @@ Lemma DAG and size estimates:
    theorem; then the sup/inf argument exactly as in `Thresholds.lean`.
 
 Hardest step: (7), monotonicity of quantum relative entropy under measurement (Lieb concavity /
-operator convexity of `x log x`). Recommended order: 3, 4, 5, then 6, then 7.
+operator convexity of `x log x`). Items 1–3 are done; recommended order for the rest: 4, 5, then
+6, then 7. Item 1(a) (`sum_abs_eigenvalues_eq`) already gives the trace distances needed in 4
+and 5.
