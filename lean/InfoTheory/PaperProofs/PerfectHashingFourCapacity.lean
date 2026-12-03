@@ -1,4 +1,5 @@
 import InfoTheory.PaperProofs.PerfectHashingFourCapacitySupport.Thm3
+import InfoTheory.PaperProofs.PerfectHashingFourCapacitySupport.InnerCode
 
 /-!
 # Lean proofs for "Improved Upper and Lower Bounds on the Zero-Error List-of-3 Capacity of the
@@ -22,6 +23,10 @@ The coupling machinery (channel `W_{1/4}^{⊗ m}` on the prefix `{0, …, m-1}`,
 | Thm 3: `R₄ ≤ 0.309011` (given `MRRW1Bound4`) | `theorem3` |
 | Thm 3 numerics: `R_MRRW1(δ₀) < 0.30900909`, `λ`, `g₀(Δ₀) < 0.30901065` | `theorem3_numerics` |
 | Thm 3 coordinate Lagrangian bound on `Δ₄` | `lagrangian_bound` |
+| Lemma 6 (any distribution `P` on `[4]^ℓ`): `π(P) < 1`, `R₄ ≥ (1/(3ℓ)) log₂(1/(1-π(P)))` | `lemma6` |
+| Lemma 6, uniform `P` on a code: `π = #(ordered separated 4-tuples)/M⁴` | `piSep_codeDist` |
+| Thm 4 (1): the nine lines form a maximal partial spread missing `{9,11,20,22}` | `theorem4_lines` |
+| Thm 4 (2), (3): distinct codewords, `S = 26840`, `24 S` ordered, `π = 10065/16384`, `R₄ ≥ (1/27) log₂(16384/6319) > 0.05090812` | `theorem4` |
 -/
 
 namespace InfoTheory.PaperProofs.PerfectHashingFourCapacity
@@ -45,7 +50,11 @@ run_cmd do
       ``InfoTheory.PaperProofs.PerfectHashingFourCapacity.excess_mem,
       ``InfoTheory.PaperProofs.PerfectHashingFourCapacity.lagrangian_bound,
       ``InfoTheory.PaperProofs.PerfectHashingFourCapacity.theorem3,
-      ``InfoTheory.PaperProofs.PerfectHashingFourCapacity.theorem3_numerics] do
+      ``InfoTheory.PaperProofs.PerfectHashingFourCapacity.theorem3_numerics,
+      ``InfoTheory.PaperProofs.PerfectHashingFourCapacity.lemma6,
+      ``InfoTheory.PaperProofs.PerfectHashingFourCapacity.piSep_codeDist,
+      ``InfoTheory.PaperProofs.PerfectHashingFourCapacity.theorem4_lines,
+      ``InfoTheory.PaperProofs.PerfectHashingFourCapacity.theorem4] do
     let axioms ← Lean.collectAxioms result
     let extra := axioms.filter fun ax => !#[``propext, ``Classical.choice, ``Quot.sound].contains ax
     unless extra.isEmpty do
