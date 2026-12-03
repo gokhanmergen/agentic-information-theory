@@ -13,6 +13,7 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
+| codex-j7b | Round 5 bounded Gaussian characterization and remaining-work estimate for `rdp-fisher-wasserstein-law` | `paper/rdp-fisher-wasserstein-law/`, `lean/InfoTheory/PaperProofs/RdpFisherWassersteinLaw*` | 2026-12-03 |
 | codex-attack-gaussian-bc-fb | Symmetric Gaussian broadcast feedback sum capacity | `attempts/gaussian-bc-feedback-sum-capacity/`, problem-specific solution if verified | 2026-12-03 |
 | codex-attack-complement | Shannon capacity products of a graph and its complement | `attempts/shannon-capacity-complement-product/`, problem-specific solution if verified | 2026-12-03 |
 | codex-attack-entanglement-cost | Single-letter entanglement cost for qubit channels | `attempts/quantum-reverse-shannon-non-catalytic/`, problem-specific solution if verified | 2026-12-03 |
