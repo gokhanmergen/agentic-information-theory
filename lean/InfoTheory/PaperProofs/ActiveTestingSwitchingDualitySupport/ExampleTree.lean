@@ -135,7 +135,7 @@ theorem separationTreeRoute_compatible {d : ℝ} (t : AdaptiveTree (separationKL
   · intro i
     exact first_switch_ne_current 0 _
 
-def separationPathCost {d : ℝ} (t : AdaptiveTree (separationKL d) 0) : Fin 3 → ℝ :=
+def separationPathCost {K : Fin 3 → Fin 3 → Fin 3 → ℝ} (t : AdaptiveTree K 0) : Fin 3 → ℝ :=
   t.cost (fun _ => 1) (fun a b => if a = b then 0 else 1) (1 / 4)
 
 def largestCost (v : Fin 3 → ℝ) : ℝ := max (v 0) (max (v 1) (v 2))
