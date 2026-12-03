@@ -1,4 +1,4 @@
-import InfoTheory.PaperProofs.MutualInformationSharpContinuitySupport.QuantumSubadd
+import InfoTheory.PaperProofs.MutualInformationSharpContinuitySupport.QuantumExtremizer
 
 /-!
 # Lean proofs for "Sharp Continuity Phenomena for Classical and Quantum Mutual Information"
@@ -34,6 +34,8 @@ definitions (`ProbDist`, `tvDistance`, `binaryEntropy`, `log2`, `mutualInfo`,
 | Thm 3, eq. (binary-expansion) (`O(ε²)` expansion at `p = √ε/2`) | `theorem3_expansion` |
 | Thm 5(1) (pure-state refutation for all `d ≥ 2`) and the attaining pair of Thm 4(3) | `theorem5_pure_refutation` |
 | Thm 5(1), classical `d = 2` comparison | `theorem5_binary_classical` |
+| Thm 4(3), lower bound `T ≥ √(1 - 1/d)` for exact extremizers (`I_ρ = 2 log₂ d`, `I_σ = 0`, `d = d_A`) | `theorem4_qmi_converse` |
+| Thm 4(3), minimum of `T` over exact extremizers on `ℂ^d ⊗ ℂ^d` is `√(1 - 1/d)` (attained by `(Φ_d, |00⟩)`) | `theorem4_qmi_exact` |
 | Thm 5(2), eqs. (quantum-block-states), (quantum-block-val): `T = ε` and the MI gap | `theorem5_block` |
 | Thm 5(2), eq. (quantum-block-asymp), `k = max(2, ⌊d^{1/3}⌋)`, `d ≥ 8`, remainder in `[-27ε/d, 0]` | `theorem5_block_asymp` |
 
@@ -43,9 +45,9 @@ The moduli `M_d(ε)`, `M_d^c(ε)` are `miModulus`, `cmiModulus` (suprema over al
 
 Quantum objects are the Core ones (`DensityMatrix`, `vonNeumannEntropy`, `matEntropy`,
 `partialTraceA/B`, `traceDistance`); `qMutualInfo dA dB ρ = S(ρ_A) + S(ρ_B) - S(ρ_AB)`.
-Not formalized here: Lemma 1 Part 2, the threshold equality of Theorem 4 Part 3 (only its
-attaining pair is) and Proposition 1 (certified separately); see `REVIEW.md` of the paper for
-the plan.
+Not formalized here: Lemma 1 Part 2 and hence the sup/inf threshold equality (eps-qmi) of
+Theorem 4 Part 3 (its exact-extremizer core, lower bound and attainment, is formalized), and
+Proposition 1 (certified separately); see `REVIEW.md` of the paper for the plan.
 
 Where the Lean statement is more general than the paper it is noted in the docstring.
 -/
@@ -440,6 +442,28 @@ theorem theorem5_block_asymp {d : ℕ} (hd : 8 ≤ d) :
     have := mul_le_mul_of_nonneg_left hu h0
     nlinarith
 
+/-- **Theorem 4(3), exact extremizers (lower bound).** For states `ρ, σ` on `ℂ^d ⊗ ℂ^{d_B}`
+with `d ≥ 2`, `I(A;B)_ρ = 2 log₂ d` and `I(A;B)_σ = 0`, `T(ρ, σ) ≥ √(1 - 1/d)`.
+(The paper's `d = d_A ≤ d_B`; the Lean statement needs no relation between `d` and `d_B`.)
+Route: `σ = σ_A ⊗ σ_B` (equality in subadditivity); Araki–Lieb with equality for the Gram
+state of the canonical purification gives `ρ_A = I/d` and the eigenvector relations
+`ψₗ ψₖ† = δₖₗ I/d`; an explicit test projection then evaluates to the secular quantity. -/
+theorem theorem4_qmi_converse {d dB : ℕ} (hd : 2 ≤ d) (ρ σ : DensityMatrix (d * dB))
+    (hρ : qMutualInfo d dB ρ = 2 * log2 d) (hσ : qMutualInfo d dB σ = 0) :
+    Real.sqrt (1 - 1 / d) ≤ traceDistance ρ σ :=
+  extremizer_lower hd ρ σ hρ hσ
+
+/-- **Theorem 4(3), exact extremizers (minimum).** Over pairs of states on `ℂ^d ⊗ ℂ^d` with
+`I(A;B)_ρ = 2 log₂ d` and `I(A;B)_σ = 0`, the least trace distance is `√(1 - 1/d)`, attained by
+`(|Φ_d⟩⟨Φ_d|, |00⟩⟨00|)`. -/
+theorem theorem4_qmi_exact {d : ℕ} (hd : 2 ≤ d) :
+    IsLeast {t : ℝ | ∃ ρ σ : DensityMatrix (d * d), qMutualInfo d d ρ = 2 * log2 d ∧
+      qMutualInfo d d σ = 0 ∧ t = traceDistance ρ σ} (Real.sqrt (1 - 1 / d)) := by
+  refine ⟨⟨pureState (phiVec d) (phiVec_norm (by omega)), pureState (e00 d) (e00_norm (by omega)),
+    qMI_phi (by omega), qMI_e00 (by omega), (traceDistance_phi_e00 hd).symm⟩, ?_⟩
+  rintro t ⟨ρ, σ, hρ, hσ, rfl⟩
+  exact theorem4_qmi_converse hd ρ σ hρ hσ
+
 end InfoTheory.PaperProofs.MutualInformationSharpContinuity
 
 -- Fail the build if any headline result depends on a non-standard axiom.
@@ -479,7 +503,9 @@ run_cmd do
       ``InfoTheory.PaperProofs.MutualInformationSharpContinuity.theorem5_pure_refutation,
       ``InfoTheory.PaperProofs.MutualInformationSharpContinuity.theorem5_binary_classical,
       ``InfoTheory.PaperProofs.MutualInformationSharpContinuity.theorem5_block,
-      ``InfoTheory.PaperProofs.MutualInformationSharpContinuity.theorem5_block_asymp] do
+      ``InfoTheory.PaperProofs.MutualInformationSharpContinuity.theorem5_block_asymp,
+      ``InfoTheory.PaperProofs.MutualInformationSharpContinuity.theorem4_qmi_converse,
+      ``InfoTheory.PaperProofs.MutualInformationSharpContinuity.theorem4_qmi_exact] do
     let axioms ← Lean.collectAxioms result
     let extra := axioms.filter fun ax => !#[``propext, ``Classical.choice, ``Quot.sound].contains ax
     unless extra.isEmpty do

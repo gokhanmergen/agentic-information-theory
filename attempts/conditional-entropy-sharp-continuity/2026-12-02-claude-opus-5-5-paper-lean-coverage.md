@@ -31,7 +31,10 @@ Theorem 3). Proposition 1 and Table II are certified by an exact/interval script
 Theorem 4 Part 3 are formalized (`QuantumPure`). Not formalized: Lemma 1 Part 2 and the threshold
 equality of Theorem 4 Part 3; a plan is in the paper's `REVIEW.md`
 ("Lean campaign (2026-12-02)"). *Third round:* Theorem 5(2) is formalized
-(`QuantumBlock`: `theorem5_block`, `theorem5_block_asymp`).
+(`QuantumBlock`: `theorem5_block`, `theorem5_block_asymp`), and so is the exact-extremizer
+lower bound of Theorem 4 Part 3 (`QuantumSubadd`, `QuantumExtremizer`: `theorem4_qmi_converse`,
+`theorem4_qmi_exact`), via subadditivity and Araki–Lieb with equality cases and one explicit test
+projection instead of the paper's recovery channel, twirl and interlacing.
 
 No paper statement was found to be false. Numerical searches (code below) found no
 counterexample to Theorem 3's bound `min(1, h(ε)+ε)` or to the exact-distance bound of
@@ -82,7 +85,8 @@ module and on each support module.
 | Thm 4 Parts 1–2, eqs. (eps-mi), (eps-cmi) for the sup/inf thresholds | `theorem4_mi_threshold`, `theorem4_cmi_threshold` | covered |
 | Thm 4, attaining constructions (`P = I/d`, `Q = ssᵀ`; the `\|Z\| = 2` pair) and exact-extremizer minima | `theorem4_mi_exact`, `theorem4_cmi_exact` (`IsLeast` over pairs on `[d]×[d]`, resp. `[d]×[d]×{0,1}`) | covered for exact extremizers |
 | Thm 4, eq. (cmi-mi-gap); strict separation iff `d` non-square | `theorem4_gap`, `theorem4_gap_pos_iff` | covered (as identities about the closed forms) |
-| Thm 4 Part 3, eq. (eps-qmi) (quantum threshold equality) | — | not covered |
+| Thm 4 Part 3, lower bound `T ≥ √(1−1/d)` for exact extremizers, and the minimum over exact extremizers on `ℂ^d⊗ℂ^d` | `theorem4_qmi_converse`, `theorem4_qmi_exact` | covered (third round) |
+| Thm 4 Part 3, eq. (eps-qmi) as a sup/inf threshold | — | not covered (needs Lemma 1 Part 2) |
 | Thm 4 Part 3, attaining pair `(Φ_d, \|00⟩)` | `theorem5_pure_refutation` | covered |
 | Prop. 1 (two-qubit QCMI drop) | `code/certify_prop1_qcmi.py` | certified by exact arithmetic (NUMERIC), not Lean |
 | Thm 5(1) (pure-state refutation of the full-range BLT extension, all `d ≥ 2`; `d = 2` classical comparison) | `theorem5_pure_refutation`, `theorem5_binary_classical` | covered |
