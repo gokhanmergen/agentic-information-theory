@@ -156,7 +156,37 @@ For every finite simple graph $G$ on $V$ and every $P \in \Delta(V)$,
 \end{lemma}
 
 \begin{IEEEproof}
-For any proper coloring $c$ of $G^{\boxtimes \ell}$, setting $W = c^{-1}(c(X^\ell)) \in \mathcal{I}(G^{\boxtimes \ell})$ gives $H(G^{\boxtimes \ell}, P^{\otimes \ell}) \le I(X^\ell; W) \le H(c(X^\ell))$, so $r_\ell(G, P) \le \frac{1}{\ell}H_\chi(G^{\boxtimes \ell}, P^{\otimes \ell})$. Conversely, because $E((G^{\boxtimes \ell})^{\boxtimes t}) \subseteq E((G^{\boxtimes \ell})^{\vee t})$ for every $t \ge 1$, every proper coloring of $(G^{\boxtimes \ell})^{\vee t}[U]$ properly colors $G^{\boxtimes (\ell t)}[U]$ on any $U \subseteq V^{\ell t}$. Passing from block lengths $K = \ell t$ to arbitrary $K = \ell t + r$ ($0 \le r < \ell$) follows either from existence of the limit in~\eqref{eq:hbar-chi}~\cite{KoulgiTRR03} or directly by padding each coloring of $G^{\boxtimes (\ell t)}[U]$ with a trivial coloring on the remaining $r$ coordinates at an $O(1/K)$ rate cost. By K\"orner's coding theorem for OR-powers~\cite{Korner73}, this yields $\bar{H}(G, P) \le \frac{1}{\ell}H(G^{\boxtimes \ell}, P^{\otimes \ell}) = r_\ell(G, P)$ for all $\ell \ge 1$. Moreover, $\ell \mapsto H(G^{\boxtimes \ell}, P^{\otimes \ell})$ is subadditive via product couplings $(X_1, W_1) \times (X_2, W_2)$, so $\lim_{\ell \to \infty} r_\ell(G, P) = \inf_{\ell \ge 1} r_\ell(G, P) = \bar{H}(G, P)$.
+Let a proper coloring of \(G^{\boxtimes n}[U]\) use \(m\) colors, where
+\(P^{\otimes n}(U)\ge 1-\varepsilon\). Consider the law on independent
+sets obtained by choosing a color class of \(U\) uniformly with
+probability \(1/2\), or a singleton word uniformly with probability
+\(1/2\). The containment probability of each word is at least
+\(1/(2m)\) on \(U\) and at least \(1/(2|V|^n)\) off \(U\).
+The packing formula~\eqref{eq:vp-char} gives
+\[
+  H(G^{\boxtimes n},P^{\otimes n})
+  \le \log_2 m+1+\varepsilon n\log_2 |V|.
+\]
+Divide by \(n\), minimize over \(U\) and its coloring, and take the
+limsup followed by \(\varepsilon\to 0^+\). This bounds
+\(\inf_{\ell\ge 1}r_\ell(G,P)\) above by \(\bar H(G,P)\).
+
+For the reverse comparison, fix \(\ell\ge1\) and write \(n=\ell t+r\),
+where \(0\le r<\ell\). An OR-power coloring on a retained set of
+\(t\) blocks is a strong-power coloring on that set because a
+strong-power edge has an adjacent block. Transmit the remaining \(r\)
+letters without compression. Their extra rate is at most
+\(r\log_2 |V|/n\), and padding leaves the retained probability unchanged.
+K\"orner's coding theorem~\cite{Korner73} now gives
+\(\bar H(G,P)\le r_\ell(G,P)\) for every \(\ell\ge1\).
+
+For two blocks, choose independent random independent sets attaining
+their respective packing costs. Their Cartesian product is independent
+in the concatenated strong power and its containment probabilities
+multiply. The expected logarithm is the sum of the two block costs
+under the corresponding marginals. Hence \(\ell\mapsto
+H(G^{\boxtimes\ell},P^{\otimes\ell})\) is subadditive, and Fekete's
+lemma identifies the normalized limit with its infimum.
 \end{IEEEproof}
 
 \subsection{Classical Barriers and Reduction to OR-Products}
@@ -173,7 +203,7 @@ Consequently, any counterexample $(F, G)$ to $R_0(F \cup G) \le R_0(F) + R_0(G)$
 \end{proposition}
 
 \begin{IEEEproof}
-Let $(\{u_v\}, c_1)$ and $(\{w_v\}, c_2)$ be optimal orthonormal representations achieving $\vartheta(\overline{F})$ and $\vartheta(\overline{G})$, respectively. Define unit vectors $z_v := u_v \otimes w_v$ and unit handle $c := c_1 \otimes c_2$. Whenever $i \neq j$ and $i \not\sim_{\overline{F \cup G}} j$, we have $i \sim_{F \cup G} j$, so either $i \sim_F j$ ($\langle u_i, u_j \rangle = 0$) or $i \sim_G j$ ($\langle w_i, w_j \rangle = 0$); in either case $\langle z_i, z_j \rangle = \langle u_i, u_j \rangle \langle w_i, w_j \rangle = 0$. Thus $\{z_v\}$ is an orthonormal representation of $\overline{F \cup G}$, and $\langle c, z_v \rangle^{-2} = \langle c_1, u_v \rangle^{-2}\langle c_2, w_v \rangle^{-2} \le \vartheta(\overline{F})\vartheta(\overline{G})$ for every $v \in V$. Taking the maximum over $v$ gives the first inequality of~\eqref{eq:theta-submult}. For the second, $\overline{H^{\boxtimes k}} = (\overline{H})^{\vee k}$, and Lov\'asz's OR-product multiplicativity~\cite{Lovasz79,Knuth94} with the sandwich theorem yields $\vartheta(\overline{H})^k = \vartheta(\overline{H^{\boxtimes k}}) \le \chi(H^{\boxtimes k})$, hence $\vartheta(\overline{H}) \le \chi_\infty(H)$.
+Let $(\{u_v\}, c_1)$ and $(\{w_v\}, c_2)$ be optimal orthonormal representations achieving $\vartheta(\overline{F})$ and $\vartheta(\overline{G})$, respectively. Define unit vectors $z_v := u_v \otimes w_v$ and unit handle $c := c_1 \otimes c_2$. Whenever $i \neq j$ and $i \not\sim_{\overline{F \cup G}} j$, we have $i \sim_{F \cup G} j$, so either $i \sim_F j$ ($\langle u_i, u_j \rangle = 0$) or $i \sim_G j$ ($\langle w_i, w_j \rangle = 0$); in either case $\langle z_i, z_j \rangle = \langle u_i, u_j \rangle \langle w_i, w_j \rangle = 0$. Thus $\{z_v\}$ is an orthonormal representation of $\overline{F \cup G}$, and $\langle c, z_v \rangle^{-2} = \langle c_1, u_v \rangle^{-2}\langle c_2, w_v \rangle^{-2} \le \vartheta(\overline{F})\vartheta(\overline{G})$ for every $v \in V$. Taking the maximum over $v$ gives the first inequality of~\eqref{eq:theta-submult}. For the second, $\overline{H^{\boxtimes k}} = (\overline{H})^{\vee k}$, and OR-product multiplicativity of theta~\cite[Sec.~21, Eq.~(21.3)]{Knuth94} with the sandwich theorem yields $\vartheta(\overline{H})^k = \vartheta(\overline{H^{\boxtimes k}}) \le \chi(H^{\boxtimes k})$, hence $\vartheta(\overline{H}) \le \chi_\infty(H)$.
 
 For~\eqref{eq:minrk-submult}, if $M_1$ fits $\overline{F}$ and $M_2$ fits $\overline{G}$ over $\mathbb{F}$, their entrywise (Hadamard) product $M_1 \circ M_2$ has nonzero diagonal, vanishes on $E(F) \cup E(G) = E(F \cup G)$, and is a principal submatrix of $M_1 \otimes M_2$, so $\operatorname{rank}_{\mathbb{F}}(M_1 \circ M_2) \le \operatorname{rank}_{\mathbb{F}}(M_1)\operatorname{rank}_{\mathbb{F}}(M_2)$.
 \end{IEEEproof}
@@ -396,7 +426,7 @@ and for all $G, H$, $\Theta(G \OR H) \ge \max(\alpha(G)\Theta(H),\; \Theta(G)\al
 \end{corollary}
 
 \begin{IEEEproof}
-Apply Theorem~\ref{thm:euler-forest} to $\alpha = \delta_1$, $\beta = \delta_\ell$ (which satisfies $1 + 1/\ell > 1$ for every $\ell \ge 1$), take the infimum (respectively supremum) over $\ell \ge 1$ using~\eqref{eq:r0-frac} and Lemma~\ref{lem:hbar-inf}, and symmetrize $F \leftrightarrow G$.
+Apply Theorem~\ref{thm:euler-forest} to $\alpha = \delta_1$, $\beta = \delta_\ell$ (which satisfies $1 + 1/\ell > 1$ for every $\ell \ge 1$). For the two upper bounds, take the infimum over $\ell \ge 1$ using~\eqref{eq:r0-frac} and Lemma~\ref{lem:hbar-inf}, then exchange $F$ and~$G$. For the capacity lower bound, take the supremum over $\ell \ge 1$ in~\eqref{eq:euler-theta}, then exchange the two factors.
 For the Kneser examples with $n \ge 2k$, Lov\'asz's computation gives $\Theta = \vartheta = \alpha = \binom{n-1}{k-1}$~\cite[Theorem~13 and Corollary~7]{Lovasz79}. Vertex transitivity then yields $2^{R_0} = |V|/\Theta = |V|/\alpha = \chi_f$. When $k \le n < 2k$, the Kneser graph is edgeless and both rates vanish.
 
 Alternatively, \eqref{eq:one-sided-r0}--\eqref{eq:one-sided-hbar} are elementary and admit a direct product-coloring proof from the typical-set definition~\eqref{eq:hbar-typ} without appealing to~\eqref{eq:hbar-chi} or Lemma~\ref{lem:hbar-inf}: for any $\varepsilon \in (0, \tfrac{1}{2})$ and $K \ge 1$, if $c_F$ properly colors $F^{\vee K}[U'_K]$ ($P^{\otimes K}(U'_K) \ge 1 - \varepsilon$) and $c_G$ properly colors $G^{\boxtimes K}[U_K]$ ($P^{\otimes K}(U_K) \ge 1 - \varepsilon$), then the pair $(c_F, c_G)$ properly colors $(F \cup G)^{\boxtimes K}[U_K \cap U'_K]$ on a set of probability at least $1 - 2\varepsilon$ (since $c_F(\mathbf{u}) = c_F(\mathbf{v})$ excludes any $F$-edge coordinate, forcing $\mathbf{u} \sim_{G^{\boxtimes K}} \mathbf{v}$ and hence $c_G(\mathbf{u}) \neq c_G(\mathbf{v})$). Taking $\frac{1}{K}\log_2$, $\limsup_{K \to \infty}$, and $\varepsilon \to 0^+$ via K\"orner's coding theorem~\cite{Korner73} gives $\bar{H}(F \cup G, P) \le H(F, P) + \bar{H}(G, P)$ directly.
@@ -623,7 +653,7 @@ a \emph{coordinate-factorized} (or \emph{fiber-lifted}) $s$-partite block-factor
 \begin{theorem}[Forest ceiling on $C_5^{\vee s}$ and the $C_5^{\vee 3}$ frontier]\label{thm:c5-barrier}
 For every integer $s \ge 2$:
 \begin{enumerate}
-\item[(a)] \textbf{Coordinate-factorized $s$-partite Berge-hyperforest ceiling:} Let $\mathcal{P}_1, \dots, \mathcal{P}_s$ be partitions of $[K]$ such that $S_{\mathrm{cf}}(\{I_{j, B}\}) \in \mathcal{I}((C_5^{\vee s})^{\boxtimes K})$ for every choice of $I_{j, B} \in \mathcal{I}(C_5^{\boxtimes |B|})$ ($j \in [s]$, $B \in \mathcal{P}_j$). Then $\mathcal{I}(\mathcal{H})$ is necessarily acyclic, every resulting coordinate-factorized independent set $S = S_{\mathrm{cf}}(\{I_{j, B}\}) \subseteq (\mathbb{Z}_5^s)^K$ satisfies
+\item[(a)] \textbf{Coordinate-factorized $s$-partite Berge-hyperforest ceiling:} For a positive integer $K$, let $\mathcal{P}_1, \dots, \mathcal{P}_s$ be partitions of $[K]$ such that $S_{\mathrm{cf}}(\{I_{j, B}\}) \in \mathcal{I}((C_5^{\vee s})^{\boxtimes K})$ for every choice of $I_{j, B} \in \mathcal{I}(C_5^{\boxtimes |B|})$ ($j \in [s]$, $B \in \mathcal{P}_j$). Then $\mathcal{I}(\mathcal{H})$ is necessarily acyclic, every resulting coordinate-factorized independent set $S = S_{\mathrm{cf}}(\{I_{j, B}\}) \subseteq (\mathbb{Z}_5^s)^K$ satisfies
 \begin{equation}\label{eq:c5-s-ceiling}
 |S| \;=\; \prod_{j=1}^s \prod_{B \in \mathcal{P}_j} |I_{j, B}| \;\le\; \frac{4}{5}\big(5 \cdot 2^{s-2}\big)^K,
 \end{equation}
@@ -731,7 +761,7 @@ since $\sum_m \alpha_m/m + \sum_\ell \beta_\ell/\ell \ge 1$ and $5/4 > 1$.
 \end{figure}
 
 \begin{remark}[Formal verification]
-Supplementary Lean~4 proofs cover Theorem~\ref{thm:hyperforest}, the forest realization lemma, the fractional rate formula~\eqref{eq:r0-frac}, Theorem~\ref{thm:euler-forest}, and Proposition~\ref{prop:or-reduction}. They also cover the entropy and capacity bounds in Corollary~\ref{cor:one-sided}, Corollary~\ref{cor:one-sided-perfect}, the three independence-number bounds in Theorem~\ref{thm:caterpillar}(a), Lemma~\ref{lem:clique-slice}, Theorem~\ref{thm:c5-exact}, and Theorem~\ref{thm:c5-barrier}(b). The single-letter bound in Corollary~\ref{cor:one-sided} and the entropy bound in Theorem~\ref{thm:euler-forest}(b) use K\"orner's OR-power coding theorem~\cite{Korner73}. The latter also uses the vertex-packing formula~\cite[Lemma~8]{CKLMS90}. Other inputs include published entropy-splitting and vertex-transitive rate identities. Separate exact-arithmetic certificates cover the caterpillar arithmetic and finite Paley examples. The remaining statements and numerical examples are not formally verified.
+Supplementary Lean~4 proofs cover the entropy regularization lemma, Theorem~\ref{thm:hyperforest}, the forest realization lemma, the fractional rate formula~\eqref{eq:r0-frac}, Theorem~\ref{thm:euler-forest}, and Propositions~\ref{prop:theta-minrk} and~\ref{prop:or-reduction}. They also cover the entropy and capacity bounds in Corollary~\ref{cor:one-sided}, Corollary~\ref{cor:one-sided-perfect}, the three independence-number bounds in Theorem~\ref{thm:caterpillar}(a), Lemma~\ref{lem:clique-slice}, Theorem~\ref{thm:c5-exact}, and the coordinate-factorized and two-graph forest ceilings in Theorem~\ref{thm:c5-barrier}(a)--(b). The entropy regularization lemma, the single-letter bound in Corollary~\ref{cor:one-sided}, and Theorem~\ref{thm:euler-forest}(b) use K\"orner's OR-power coding theorem~\cite{Korner73}. The regularization lemma and Theorem~\ref{thm:euler-forest}(b) also use the vertex-packing formula~\cite[Lemma~8]{CKLMS90}. The theta comparison uses the published OR-product formula~\cite[Eq.~(21.3)]{Knuth94}. Other inputs include published entropy-splitting and vertex-transitive rate identities. Separate exact-arithmetic certificates cover the caterpillar arithmetic and finite Paley examples. The remaining statements and numerical examples are not formally verified.
 \end{remark}
 
 \section{Discussion and Open Frontier}\label{sec:discussion}

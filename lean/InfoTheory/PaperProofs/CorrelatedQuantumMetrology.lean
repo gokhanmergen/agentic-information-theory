@@ -1,4 +1,5 @@
 import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.SLDMeasurement
+import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.SLDChannel
 import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.SLDDerivative
 import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.SLDProduct
 import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.RamseySLD
@@ -469,6 +470,14 @@ run_cmd do
       ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.exists_finite_measurement_information_eq_sld,
       ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.finite_measurement_information_isGreatest,
       ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.finite_povm_unbiased_variance_bound,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.krausAdjoint_posSemidef,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.krausAdjoint_trace_duality,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.finite_povm_kraus_pullback,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.finite_measurement_information_kraus_pullback,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.sld_information_le_of_kraus,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.sld_information_le_of_kraus_density_path,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.pure_state_sld_information,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.pure_state_path_sld_information,
       ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.ramsey_sld_information] do
     let axioms ← Lean.collectAxioms result
     let extra := axioms.filter fun ax => !#[``propext, ``Classical.choice, ``Quot.sound].contains ax

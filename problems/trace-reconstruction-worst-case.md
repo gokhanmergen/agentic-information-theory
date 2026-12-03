@@ -10,7 +10,7 @@ tags: [coding-theory, trace-reconstruction, deletion-channel, sample-complexity]
 lean_module: InfoTheory.Problems.TraceReconstructionWorstCase
 lean_file: lean/InfoTheory/Problems/TraceReconstructionWorstCase.lean
 formal_status: claimed-resolved
-formal_status_note: 'unrefereed Sept 2026 OpenAI preprint claims superpolynomial lower bound; attempt-side Lean transfers it to the Statement conditionally on that preprint'
+formal_status_note: 'unrefereed Sept 2026 lower bound has an upstream Lean proof; the attempt-side Lean mask bridge identifies its model and transfers the limit to the Statement'
 ---
 
 ## Statement
@@ -36,13 +36,14 @@ The early upper and lower bounds were separated by a large gap. In 2026 the uppe
   - Nazarov and Peres (2017) and De, O'Donnell, and Servedio (2017), independently: $\exp(O(n^{1/3}))$ traces using **mean-based algorithms** (looking only at the single-bit marginals $\mathbb{E}[Y_j]$) via complex-analytic Littlewood polynomial estimates on the unit disk. Both papers also proved that $\exp(\Omega(n^{1/3}))$ is **tight** for all mean-based algorithms.
   - Chase (2021, STOC 2021): $\exp(\tilde{O}(n^{1/5}))$ traces by analyzing $k$-mer subsequence statistics and connecting them to complex analysis and the separating-words problem.
   - **Burudgunte, Valiant, and Wang (July 2026, `arXiv:2607.04073`, unrefereed):** **Quasipolynomial** upper bound $\exp(p^{-7/3} (\log_2 n)^c)$ for all retention probabilities $p \ge 1/\mathrm{polylog}(n)$, bypassing the local statistical-query barrier via global triple-product statistics and inductive zoom-out. The result is **worst-case**: the proof distinguishes any two $n$-bit strings $x \ne y$ (checked 2026-11-28 against the paper's Theorem 43). An unrefereed September 2026 preprint claims that polynomial sample complexity is impossible (see Lower bounds).
+  - **OpenAI (October 2026, unrefereed):** At fixed rational retention \(p\in(0,1)\), a uniform rational-arithmetic decoder has both sample and running-time bounds \(\exp(O_p((\ln n)^3(1+\ln\ln(2n))^6))\), including at \(p=1/2\). The [algorithm preprint](https://github.com/openai/math/tree/main/preprints/Uniform-quasipolynomial-time-trace-reconstruction-October-5-2026) uses the separation theorem in the [latest-anchor preprint](https://github.com/openai/math/tree/main/preprints/A-latest-anchor-induction-with-spectrally-compact-masks-for-worst-case-trace-reconstruction-October-5-2026).
 - **Lower bounds:**
   - Batu et al. (2004): $\Omega(\log n)$.
   - Holden and Lyons (2020): $\tilde{\Omega}(n^{5/4})$ traces.
   - Chase (2021, Ann. Inst. Henri Poincaré Probab. Stat.): $\tilde{\Omega}(n^{3/2})$ traces at $d = 1/2$.
 - **Barriers for $k$-mer / local statistical query algorithms:** Cheng, Grigorescu, Li, Sudan, and Zhu (arXiv:2308.14993, 2023) proved that any $k$-mer-based algorithm needs $\exp(\Omega(n^{1/5}))$ traces, so Chase's analysis is tight for that class. Chen, De, Lee, and Servedio (RANDOM 2024, arXiv:2407.11177) studied $\ell$-local statistical-query algorithms and proved lower bounds on the query tolerance they need. Breaking the $n^{1/5}$ barrier therefore needed non-local statistics, which is what Burudgunte–Valiant–Wang use. (Correction 2026-11-28: this bullet previously credited "Chen, De, Lee, Servedio, and Sinha" and "Mazooji–Shomorony"; the first paper has no author Sinha, and the Mazooji–Shomorony 2024 paper, arXiv:2401.14277, proves no such barrier.)
 - **Related variant:** Burudgunte, Valiant, and Wang (arXiv:2512.02412, 2025) prove an $\tilde{\Omega}(n^5)$ lower bound for *circular* trace reconstruction (traces also undergo a random cyclic shift). It does not bound the linear problem asked here.
-- **Claimed superpolynomial lower bound (OpenAI, *Quantitative lower bounds for trace reconstruction*, Sept. 24 2026, GitHub `openai/math` preprint; unrefereed):** exact worst-case reconstruction needs $n^{\Omega(\log\log n)}$ samples for each fixed deletion probability and constant success probability. Theorem 1.2 gives hard pairs whose one-trace total variation is superpolynomially small. The upstream Lean states the theorems with proof holes.
+- **Claimed superpolynomial lower bound (OpenAI, *Quantitative lower bounds for trace reconstruction*, Sept. 24 2026, GitHub `openai/math` preprint; unrefereed):** exact worst-case reconstruction needs $n^{\Omega(\log\log n)}$ samples for each fixed deletion probability and constant success probability. Theorem 1.2 gives hard pairs whose one-trace total variation is superpolynomially small. The pinned [upstream Lean proof](https://github.com/openai/math/blob/fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb/lean/OAI/Probability/TraceReconstruction.lean) is separate from the comparator target file. The [attempt-side Lean mask bridge](../attempts/trace-reconstruction-worst-case/code/TraceReconstructionMaskBridge.lean) identifies the upstream fair-deletion trace law and minimum total variation with the catalog model. The full upstream proof has yet to be replayed in the catalog toolchain.
 
 ## Formal statement and certificate
 
@@ -56,6 +57,7 @@ The early upper and lower bounds were separated by a large gap. In 2026 the uppe
   does apply to `traceReconWorstCaseSamples` (checked 2026-11-28 against the paper body; the
   earlier caveat that the abstract does not say so is resolved).
 - **Conditional transfer (merged from PR #8, attempt-side Lean, AI-reviewed only):** `attempts/trace-reconstruction-worst-case/code/TraceReconstructionLowerBound.lean` proves `¬ Statement` *from* the preprint's Theorem 1.2 limit ($n^a\cdot\min\mathrm{TV}\to0$), using the product total-variation bound $\mathrm{TV}(P^{\otimes T},Q^{\otimes T})\le T\,\mathrm{TV}(P,Q)$. The premise itself is not proved in this repository. See `attempts/trace-reconstruction-worst-case/2026-11-28-m7mdd77-lower-bound-transfer.md`.
+- **Vanishing success and list size.** The [December 3 attempt](../attempts/trace-reconstruction-worst-case/2026-12-03-codex-attack-trace-worst.md) extends the source proof's hard-block argument to growing list size and vanishing success. It retains the original leading exponent coefficient when the logarithm of their ratio is subpolynomial.
 - **Certificate** (`Known/Certificates/TraceReconstructionWorstCase.lean`):
   - `deletionProb_self`, `deletionProb_nil`: `Pr[Del_d(x) = x] = (1-d)^n`, `Pr[Del_d(x) = ε] = d^n`;
   - `fullTest_success`: one trace, test "is it the full word `x`?", success sum `≥ 2(1-d)^n + d^n`;

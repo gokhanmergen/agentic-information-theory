@@ -1,3 +1,4 @@
+import InfoTheory.PaperProofs.CantorMmseMidpointSupport.ClusterProfile
 import InfoTheory.PaperProofs.CantorMmseMidpointSupport.Posterior
 import InfoTheory.PaperProofs.CantorMmseMidpointSupport.Quadrature
 import InfoTheory.PaperProofs.CantorMmseMidpointSupport.FiniteCantorLaw
@@ -53,8 +54,8 @@ Theorem 4 and eq. (127)). Their Theorem 16 and Appendix F supply the published l
 profile used as a hypothesis in the strict lower oscillation proof. The Gaussian infimum for the exact finite Cantor law equals the reflected
 posterior-variance integral. The midpoint bounds include the infinite Gaussian
 observation tail. A general finite-input independent-shift theorem proves the
-variance-dependent MMSE increment. The Cantor digit factorization identifies the actual residual. The
-integrated cluster bound and asymptotic rates remain open.
+variance-dependent MMSE increment. The Cantor digit factorization gives the exact residual moment and the integrated cluster bound.
+The increasing cluster limit equals the published log-SNR profile.
 The paper's
 1,000-cell Riemann bound and finite inequalities for C3 and C4 have a separate certified
 interval evaluation.
@@ -338,6 +339,24 @@ run_cmd do
       ``InfoTheory.PaperProofs.CantorMmseMidpoint.mmse_finiteAtomicLaw_independentSum_bounds,
       ``InfoTheory.PaperProofs.CantorMmseMidpoint.fine_cantorAtom_mem_Icc,
       ``InfoTheory.PaperProofs.CantorMmseMidpoint.cantorClusterLaw_mmse_fineTail_bounds,
+      ``InfoTheory.PaperProofs.CantorMmseMidpoint.cantorMap_mem_Icc,
+      ``InfoTheory.PaperProofs.CantorMmseMidpoint.cantorLaw_eq_coin_prod,
+      ``InfoTheory.PaperProofs.CantorMmseMidpoint.cantorLaw_centered_mean,
+      ``InfoTheory.PaperProofs.CantorMmseMidpoint.cantorLaw_centered_secondMoment,
+      ``InfoTheory.PaperProofs.CantorMmseMidpoint.cantorCenteredResidual_secondMoment,
+      ``InfoTheory.PaperProofs.CantorMmseMidpoint.cantorClusterLaw_scaled_mmse_fineTail,
+      ``InfoTheory.PaperProofs.CantorMmseMidpoint.mmse_independentSum_le_cluster_tail,
+      ``InfoTheory.PaperProofs.CantorMmseMidpoint.cantorCoarseBlock_separated,
+      ``InfoTheory.PaperProofs.CantorMmseMidpoint.cantorClusterLaw_eq_scale_map,
+      ``InfoTheory.PaperProofs.CantorMmseMidpoint.cantorClusterLaw_mmse_monotone,
+      ``InfoTheory.PaperProofs.CantorMmseMidpoint.cantorClusterLaw_scaled_mmse_eq,
+      ``InfoTheory.PaperProofs.CantorMmseMidpoint.cantor_scaled_mmse_cluster_bounds,
+      ``InfoTheory.PaperProofs.CantorMmseMidpoint.cantorClusterProfile_limit,
+      ``InfoTheory.PaperProofs.CantorMmseMidpoint.cantorClusterProfile_le_one,
+      ``InfoTheory.PaperProofs.CantorMmseMidpoint.cantorClusterProfile_midpoint_enclosure,
+      ``InfoTheory.PaperProofs.CantorMmseMidpoint.scaled_finiteCantorLaw_le_clusterProfile,
+      ``InfoTheory.PaperProofs.CantorMmseMidpoint.cantorClusterProfile_le_cluster_tail,
+      ``InfoTheory.PaperProofs.CantorMmseMidpoint.cantorClusterProfile_eq_wuVerdu,
       ``InfoTheory.PaperProofs.CantorMmseMidpoint.nearest_cluster_identification_and_error,
       ``InfoTheory.PaperProofs.CantorMmseMidpoint.exists_measurable_nearest_cluster,
       ``InfoTheory.PaperProofs.CantorMmseMidpoint.cstar_lb_sqrt_two,
