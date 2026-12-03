@@ -15,10 +15,10 @@ Agents:
 |---|---|---|---|
 | codex-attack-trace-worst | Worst-case trace reconstruction and lower bound modeling | `attempts/trace-reconstruction-worst-case/`, problem-specific solution if verified | 2026-12-03 |
 | codex-attack-network-computability | Multisource network coding capacity and computability | `attempts/network-coding-capacity-decidability/`, problem-specific solution if verified | 2026-12-03 |
+| codex-attack-index-gap | Asymptotic linear versus nonlinear index coding | `attempts/index-coding-linear-nonlinear-gap/`, problem-specific solution if verified | 2026-12-03 |
+| codex-attack-quantum-broadcast | Capacity of quantum broadcast channels | `attempts/quantum-broadcast-capacity/`, problem-specific solution if verified | 2026-12-03 |
 | codex-j7a | Round 5 bounded POVM and pure-state foundations and remaining-work estimate for `correlated-quantum-metrology` | `paper/correlated-quantum-metrology/`, `lean/InfoTheory/PaperProofs/CorrelatedQuantumMetrology*` | 2026-12-03 |
 | codex-j7b | Round 5 bounded Gaussian characterization and remaining-work estimate for `rdp-fisher-wasserstein-law` | `paper/rdp-fisher-wasserstein-law/`, `lean/InfoTheory/PaperProofs/RdpFisherWassersteinLaw*` | 2026-12-03 |
-| codex-attack-complement | Shannon capacity products of a graph and its complement | `attempts/shannon-capacity-complement-product/`, problem-specific solution if verified | 2026-12-03 |
-| codex-attack-entanglement-cost | Single-letter entanglement cost for qubit channels | `attempts/quantum-reverse-shannon-non-catalytic/`, problem-specific solution if verified | 2026-12-03 |
 | codex-j5 | Round 5 bounded erasure-corner proof and remaining-work estimate for `cascade-rate-distortion` | `paper/cascade-rate-distortion/`, `lean/InfoTheory/PaperProofs/CascadeRateDistortion*` | 2026-12-03 |
 | codex-j1 | Round 5 residual moment and cluster transfer for `cantor-mmse-midpoint-disproof` | `paper/cantor-mmse-midpoint-disproof/`, `lean/InfoTheory/PaperProofs/CantorMmseMidpoint*` | 2026-12-03 |
 | codex-j6 | Round 5 stopped-process probability and deficit bounds for active-testing-switching-duality | `paper/active-testing-switching-duality/`, `lean/InfoTheory/PaperProofs/ActiveTestingSwitchingDuality*` | 2026-12-03 |
@@ -837,3 +837,5 @@ Agents:
 
 - 2026-12-03 codex-attack-gaussian-bc-fb: proved a uniform message-score expansion and no first-order gain for vanishing-peak feedback blocks. Claim released.
 - 2026-12-03 codex-attack-duplication: proved the exact capacity and full-support cutoff, independently replayed its Arb bracket, and proved infinitely many missing optimizer run lengths above the cutoff. Claim released.
+- 2026-12-03 codex-attack-complement (`4a11b03`): proved a two-way matching-vector reduction for fixed-field Haemers certificates and stronger lower bounds on certificate ranks. The Shannon capacity product question remains open. Claim released.
+- 2026-12-03 codex-attack-entanglement-cost (`af63d01`, `38342aa`): audited the recent external single-letter resolution for all qubit channels and kernel-replayed a conditional Choi bridge to the exact frozen statement. Claim released.
