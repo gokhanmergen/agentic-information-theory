@@ -113,6 +113,8 @@ Not certified:
 
 All certificate declarations use only `propext`, `Classical.choice` and `Quot.sound`.
 
+- **All-noise strong converses for primitive actions (2026-12-03):** A close-column pairing bound rules out BSC capacity for every crossover probability when the coordinate constituents are primitive, including mixed giant and non-giant actions. Localizing lifted three-cycles gives the same conclusion for transitive groups with bounded block sizes and primitive block quotient. The unrestricted imprimitive case remains open.
+
 ## References
 
 - R. Ahlswede, "Codes as orbits," in T. M. Cover and B. Gopinath (eds.), *Open Problems in Communication and Computation*, Springer, 1987, §3.11, p. 59 (doi:10.1007/978-1-4612-4808-8_13).

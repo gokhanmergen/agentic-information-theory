@@ -19,7 +19,7 @@ mutual-information proposal of Berta, Lami, and Tomamichel (refuting its
 full-range extension for all $d\ge 2$ while leaving the two-qubit
 small-distance case open). The manuscript was prepared and audited by AI
 agents under human direction and revised to standalone *Transactions on Information
-Theory*-quality standards; status: major-update (Lean formalization still partial; see `REVIEW.md`).
+Theory*-quality standards; status: major-update (every theorem, corollary and lemma is Lean-verified; Proposition 1 and Table II are certified by exact computation; awaiting a fresh referee pass; see `REVIEW.md`).
 
 ## Contents
 

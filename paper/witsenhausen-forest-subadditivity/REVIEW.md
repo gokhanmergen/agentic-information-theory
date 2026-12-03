@@ -6,7 +6,7 @@ category: zero-error
 review_rounds: 3
 last_reviewed: 2026-12-02
 verdict_summary: "Standalone Agentic T-IT Regular Paper developing Berge-hyperforest and Euler-forest bounds for Witsenhausen's R_0 and Korner's complementary graph entropy, one-sided perfect-graph subadditivity, exact powers of C_5 OR C_5, and C_5^{v s} barriers; Pass 2 caught and fixed two inward-rounded Table I bounds."
-next_steps: "Close the remaining corollary, spectral, Paley, and ceiling results in the campaign table."
+next_steps: "Coordinator kernel replay, exact certificate replay, and fresh-context referee review."
 tags: [zero-error, witsenhausen-rate, graph-entropy, shannon-capacity, subadditivity]
 compile_status: clean
 ---
@@ -15,7 +15,7 @@ compile_status: clean
 
 ## Editorial Verdict
 
-**Status: Major update.** The earlier editorial pass does not discharge the proof-coverage gaps in the campaign table.
+**Status: Major update.** The Round 6 table records complete coverage of the numbered results. Coordinator re-verification and a fresh referee pass remain.
 
 The manuscript has completed two review rounds (Round 1 mathematical audit + Round 2 / Pass 1 Agentic T-IT editorial revision) and compiles cleanly with zero errors, zero undefined references/citations, zero hyperref warnings, zero BibTeX warnings, and zero overfull hboxes.
 
@@ -722,7 +722,7 @@ locks, the source scan, and the temporary site build passed.
 | Finite cubic-period and caterpillar comparisons in Theorem 3 | `code/certify_caterpillar.py`, also certifies the full 13-vertex adjacency characteristic polynomial by integer arithmetic | NUMERIC |
 | Lemma 3, two-factor and iterated fractional clique-slice bounds | `indepNumber_strongProd_le_fractional`, `strongPower_cliqueSlice_one_step`, `strongPower_cliqueSlice_iterate` | MATCH |
 | Theorem 4, all powers, capacity and asymptotic chromatic number | `theorem4_indepNumber`, `theorem4_shannonCapacity`, `theorem4_asymptoticChromatic_proved` | MATCH |
-| Theorem 5, general finite-block ratio and asymptotic lower bound | `theorem5_fractional_ratio` and `theorem5_integral_ratio` establish both general ratios with exact denominators. The additive Paley specialization and prime-size limit remain. | NONE |
+| Theorem 5, general finite-block ratio and asymptotic lower bound | `theorem5_fractional_ratio`, `theorem5_integral_ratio`, `theorem5_paley_integral_ratio`, `theorem5_paley_asymptotic_ratios`, and `theorem5_paley101`. The last two use the cited clique bound and finite independence certificate, respectively. | MATCH |
 | Finite Paley checks in Theorem 5 | `code/certify_paley.py` | NUMERIC |
 | Theorem 6, ceiling and three-factor comparison | `theorem6a_card`, `coordinateFactorized_cover_lower`, `coordinateFactorized_rpow_le`, `pentagon_orPower_capacity_of_union_subadd`, `theorem6b`, `pentagon_orPower_schrijverTheta`, and `pentagon_orCube_strongSquare_bound`. The last uses the finite strong-cube computation below. | MATCH |
 | Strong-cube independence in Theorem 6(c) | `code/certify_pentagon_cube.py` | NUMERIC |
@@ -737,6 +737,7 @@ locks, the source scan, and the temporary site build passed.
 | `LovaszSDP` | L. Lovász, *IEEE Trans. Inf. Theory* 25(1), 1979, p. 3, Theorem 4, equations (3)–(4). [Published PDF](https://people.orie.cornell.edu/miketodd/cornellonly/or637/lovshannon.pdf#page=3) | Yes. The feasible matrices are real symmetric positive semidefinite, have trace one, and vanish on edges. The sum of entries equals the stated trace objective. | Kept. |
 | `schrijverTheta` (definition) | A. Schrijver, *IEEE Trans. Inf. Theory* 25(4), 1979, p. 428, equation (23). [Published PDF](https://ir.cwi.nl/pub/9904/9904D.pdf#page=4) | Yes. The feasible set adds precisely the entrywise nonnegativity constraints. The Lean proof exhibits a maximizer for every OR power in the theorem. | Used as a definition. |
 | `LovaszKneserCapacity` | L. Lovász, *IEEE Trans. Inf. Theory* 25(1), 1979, p. 6, Theorem 13 and Corollary 7. [Published PDF](https://people.orie.cornell.edu/miketodd/cornellonly/or637/lovshannon.pdf#page=6) | Yes. The two cited conclusions are bundled. Both use disjointness adjacency on the nonempty k-subsets and n ≥ 2k. The separate zero-subset and edgeless cases are proved. | Kept. |
+| `HansonPetridisPaleyCliqueBound` | B. Hanson and G. Petridis, *Proc. London Math. Soc.* (3) 122(3), 2021, pp. 353–358, Corollary 1.5. [Published record](https://doi.org/10.1112/plms.12322), [author version v3, pp. 4–5](https://arxiv.org/pdf/1905.09134v3#page=4). | Yes. This is the exact Paley clause on a prime field with p ≡ 1 (mod 4), including the bound (√(2p − 1) + 1)/2. The author version supplies the numbered text. The journal record confirms the bibliographic details. | Kept. `theorem5_paley_prime_asymptotic` derives the independent-set and ratio bounds from it. |
 | `KornerCoding`, `CKLMSPacking`, `CKLMSSplitting`, `KnuthOrProduct` | Exact source, numbering, and equivalence are given in the Round 5 audit. | Yes, with the same scopes and definitions. | Kept. |
 
 ### Vertex-transitive fractional coloring
@@ -862,3 +863,29 @@ undefined references or citations, and overfull boxes. The 125-vertex
 cube script verified the ten-word witness and exhausted all possible
 size-eleven completions. The source scan, temporary site build, and
 all 169 statement locks passed.
+
+### Paley bounds and completion
+
+Multiplication by a quadratic nonresidue is an additive automorphism
+of every finite field in the stated range. The manuscript's integral
+ratio proof therefore applies to its Paley graph. For prime fields,
+the complement isomorphism maps independent sets to cliques.
+Hanson–Petridis's precise clique inequality gives a shared explicit
+lower bound for both ratios. The normalized bound tends to two,
+uniformly over the positive even-block lengths. The 101-vertex
+arithmetic input is the single identity α(P₁₀₁) = 5 certified by the
+existing exact script. The two exact lower bounds of 4.04 follow in
+Lean, as does the square-root ratio used in the last table column.
+
+The Round 6 table has 14 MATCH rows and 3 NUMERIC rows.
+The full cited-hypotheses audit is above and in the referenced
+Round 5 audit. No numbered result remains open in this verification
+table. Coordinator replay and the fresh referee are pending.
+
+The Paley package scoped build completed 6,953 jobs. The main
+module, `StrongSquare`, and `PaleyBounds` passed separate kernel
+replays. The eight axiom reports list only `propext`,
+`Classical.choice`, and `Quot.sound`. Tectonic reported zero errors,
+undefined references or citations, and overfull boxes. The three
+exact scripts, source scan, temporary site build, and all 169
+statement locks passed.
