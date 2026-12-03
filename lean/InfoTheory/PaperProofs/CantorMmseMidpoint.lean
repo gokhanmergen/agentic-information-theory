@@ -1,3 +1,5 @@
+import InfoTheory.PaperProofs.CantorMmseMidpointSupport.DimensionTransfer
+import InfoTheory.PaperProofs.CantorMmseMidpointSupport.StrictRisk
 import InfoTheory.PaperProofs.CantorMmseMidpointSupport.ClusterProfile
 import InfoTheory.PaperProofs.CantorMmseMidpointSupport.Posterior
 import InfoTheory.PaperProofs.CantorMmseMidpointSupport.Quadrature
@@ -43,6 +45,8 @@ law):
 | Thm 1 Part 2, `D̄(C_M) ≥ c_*` (for every `M ≥ 2`) | `theorem1_part2_upper_ge_cstar` |
 | Thm 1 Part 3, `D̲(C_M) < d_R(C_M) < D̄(C_M)` for `M ≥ 5` | `theorem1_part3_strict_oscillation` (published profile and regularity hypotheses) |
 | Lemma 2, eq. `(sc-interval)` | `single_crossing_interval_bound` (positive/subunit scaled MMSE and published single crossing) |
+| Lemma 2 for every nondegenerate finite Cantor truncation | `finiteCantorLaw_single_crossing_interval` |
+| Thm 2, base-three peak, base-four dimension inequalities and all-base nonexistence | `theorem2_base3_peak`, `theorem2_base4`, `theorem2_dimension_nonexistence` |
 | Thm 1 Part 3, eq. `(mid-fail-M)` for every `M ≥ 22` | `theorem1_part3_midpoint_fails` |
 | `mmse(R, s) ≥ e^{-s/2} E[sech(√s Z)]` (inequality half of the identity in `(rad-lb)`) | `mmse_rademacher_ge_lintegral_sech` |
 | Riemann lower bound `c_* > 42/89 > 2 ln 2 / ln 19` (`s = 3/2`, `h = 1/40`, `[0, 3]`) | `cstar_gt_riemann` |
@@ -132,6 +136,36 @@ theorem theorem1_part3_strict_oscillation {M : ℕ} (hM : 5 ≤ M) {ψ : ℝ →
       ENNReal.ofReal (Real.log 2 / Real.log M) < upperMmseDim (cantorLaw M) :=
   ⟨cantor_lower_lt_dimension_of_profile (by omega) hprofile hcontinuous
     (theorem1_part3_dR_lt_upper hM), theorem1_part3_dR_lt_upper hM⟩
+
+/-- The all-base nonexistence conclusion in Theorem 2. The two peak
+comparisons refer to finite midpoint computations, and the base-three log
+comparison is certified by Arb. The log profile is Wu and Verdú (2011),
+Theorems 4 and 16 and Appendix F, Lemma 9. The positive-SNR continuity
+comes from Guo et al. (2011), Proposition 7. -/
+theorem theorem2_dimension_nonexistence {M : ℕ} (hM : 3 ≤ M) {ψ : ℝ → ℝ}
+    (hprofile : WuVerduGaussianProfile M (fun γ => (mmse (cantorLaw M) γ).toReal)
+      (lowerMmseDim (cantorLaw M)) (upperMmseDim (cantorLaw M)) ψ)
+    (hcontinuous : ContinuousOn (fun γ => (mmse (cantorLaw M) γ).toReal) (Ioi 0))
+    (h3 : (0.640861973342 : ℝ) ≤
+      finiteCantorMidpointLower 3 2 5 (11412365/10000000) (1/70) 722)
+    (h3log : Real.log 2 / Real.log 3 < 0.640861973342)
+    (h4 : (0.53637197433 : ℝ) ≤ finiteCantorMidpointLower 4 1 2 1 (1/40) 240) :
+    let d := ENNReal.ofReal (Real.log 2 / Real.log M)
+    lowerMmseDim (cantorLaw M) < d ∧ d < upperMmseDim (cantorLaw M) ∧
+      ¬ ∃ l : ℝ≥0∞, Filter.Tendsto (fun γ : ℝ => ENNReal.ofReal γ * mmse (cantorLaw M) γ)
+        Filter.atTop (nhds l) := by
+  have hosc : lowerMmseDim (cantorLaw M) < ENNReal.ofReal (Real.log 2 / Real.log M) ∧
+      ENNReal.ofReal (Real.log 2 / Real.log M) < upperMmseDim (cantorLaw M) := by
+    rcases (show M = 3 ∨ M = 4 ∨ 5 ≤ M by omega) with rfl | rfl | hm
+    · exact theorem2_base3_strict_oscillation hprofile hcontinuous h3 h3log
+    · obtain ⟨_, _, _, _, _, hlo, hhi⟩ := theorem2_base4 hprofile hcontinuous h4
+      exact ⟨hlo, hhi⟩
+    · exact theorem1_part3_strict_oscillation hm hprofile hcontinuous
+  refine ⟨hosc.1, hosc.2, ?_⟩
+  rintro ⟨l, hl⟩
+  have hlt := hosc.1.trans hosc.2
+  rw [lowerMmseDim, upperMmseDim, hl.liminf_eq, hl.limsup_eq] at hlt
+  exact (lt_irrefl l) hlt
 
 /-- **Theorem 1, Part 3, eq. `(mid-fail-M)`**: for every `M ≥ 22`, the Wu–Verdú midpoint
 identity fails strictly,
@@ -308,6 +342,19 @@ run_cmd do
       ``InfoTheory.PaperProofs.CantorMmseMidpoint.cantor_lower_lt_dimension_of_profile,
       ``InfoTheory.PaperProofs.CantorMmseMidpoint.theorem1_part3_strict_oscillation,
       ``InfoTheory.PaperProofs.CantorMmseMidpoint.theorem1_part3_strict_oscillation_condMean,
+      ``InfoTheory.PaperProofs.CantorMmseMidpoint.finiteMMSEIntegrand_pos,
+      ``InfoTheory.PaperProofs.CantorMmseMidpoint.mmse_finiteAtomicLaw_pos,
+      ``InfoTheory.PaperProofs.CantorMmseMidpoint.inverse_scale_risk,
+      ``InfoTheory.PaperProofs.CantorMmseMidpoint.mmse_finiteAtomicLaw_lt_inv,
+      ``InfoTheory.PaperProofs.CantorMmseMidpoint.finiteAtomicLaw_scaled_mmse_mem_Ioo,
+      ``InfoTheory.PaperProofs.CantorMmseMidpoint.finiteCantorAtom_exists_ne,
+      ``InfoTheory.PaperProofs.CantorMmseMidpoint.finiteCantorLaw_single_crossing_interval,
+      ``InfoTheory.PaperProofs.CantorMmseMidpoint.cantorClusterProfile_le_upper_at,
+      ``InfoTheory.PaperProofs.CantorMmseMidpoint.finiteCantorMidpointLower_le_scaledMmse,
+      ``InfoTheory.PaperProofs.CantorMmseMidpoint.theorem2_base3_peak,
+      ``InfoTheory.PaperProofs.CantorMmseMidpoint.theorem2_base3_strict_oscillation,
+      ``InfoTheory.PaperProofs.CantorMmseMidpoint.theorem2_dimension_nonexistence,
+      ``InfoTheory.PaperProofs.CantorMmseMidpoint.theorem2_base4,
       ``InfoTheory.PaperProofs.CantorMmseMidpoint.single_crossing_interval_bound,
       ``InfoTheory.PaperProofs.CantorMmseMidpoint.mmse_map_affine,
       ``InfoTheory.PaperProofs.CantorMmseMidpoint.mmse_le_independentSum,

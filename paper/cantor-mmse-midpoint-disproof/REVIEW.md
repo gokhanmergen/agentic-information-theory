@@ -6,7 +6,7 @@ category: statistical-info-theory
 review_rounds: 3
 last_reviewed: 2026-12-02
 verdict_summary: "Standalone Agentic T-IT Correspondence disproving Wu-Verdu's Cantor midpoint conjecture analytically (M >= 22, certified M >= 19) and via interval arithmetic (M = 3, plus M = 4 non-existence); passed independent Pass 2 numerical and proof verification."
-next_steps: "Complete the cluster and fine-tail bounds, the resulting large-base asymptotics, and the posterior-cumulant quadrature lemma in Lean. Reverify the certified numerical package and run the fresh referee pass. See the Lean campaign below for the current coverage and dependencies."
+next_steps: "Transfer the base-three period floor and trough enclosure, extend the strict risk proof to general square-integrable laws, close the remaining proposition wrappers and large-base rates, and run the fresh referee pass."
 tags: [mmse-dimension, cantor-distribution, i-mmse, interval-arithmetic, wu-verdu]
 ---
 
@@ -433,10 +433,10 @@ are byte-identical.
 | Paper result | Lean theorem or certificate | Verdict |
 |---|---|---|
 | Theorem 1 · analytical disproof | The Rademacher bound, strict midpoint failure and strict oscillation remain verified as in round 4. The closed-form large-base rates and midpoint-discrepancy limit remain open. | NONE |
-| Theorem 2 · dimensions at \(M=3,4\) and universal nonexistence | `cantorClusterProfile_midpoint_enclosure` transfers the quadrature floor. `cantorClusterProfile_le_cluster_tail` and `cantorClusterLaw_scaled_mmse_fineTail` bound the profile from above. `cantorClusterProfile_eq_wuVerdu` identifies the limiting profile used by the dimension assertions. The final analytic dimension inequalities remain open. | NONE |
+| Theorem 2 · dimensions at \(M=3,4\) and universal nonexistence | `cantorClusterProfile_midpoint_enclosure` transfers the quadrature floor. `cantorClusterProfile_le_cluster_tail` and `cantorClusterLaw_scaled_mmse_fineTail` bound the profile from above. `cantorClusterProfile_eq_wuVerdu` identifies the limiting profile used by the dimension assertions. The base-four dimension chain and both strict inequalities are verified by `theorem2_base4` from the certified finite 240-cell lower comparison. `theorem2_base3_peak` verifies the base-three upper-dimension lower bound from the certified finite 722-cell comparison. `theorem2_dimension_nonexistence` proves strict oscillation and nonexistence for all \(M\ge3\). The base-three two-sided lower-dimension enclosure and quantitative midpoint gap remain open. | NONE |
 | Proposition 1 · cluster and fine-tail truncation | `cantor_scaled_mmse_cluster_bounds`, `cantorClusterLaw_mmse_monotone`, `cantorClusterProfile_limit`, `cantorClusterProfile_le_one`, `cantorClusterProfile_eq_wuVerdu`, `cantorClusterLaw_scaled_mmse_fineTail`. The direct uniformity, continuity and log-average wrappers in the positive-SNR coordinate remain open. | NONE |
 | Lemma 1 · Rademacher MMSE | `rademacher_identity_and_bound`, `cstar_lb_sqrt_two` | MATCH |
-| Lemma 2 · single-crossing interval | `single_crossing_interval_bound` with the audited crossing premise. The strict scaled-MMSE bounds for a general nonconstant square-integrable law remain open. | NONE |
+| Lemma 2 · single-crossing interval | `finiteCantorLaw_single_crossing_interval` proves the interval comparison for every nondegenerate finite Cantor truncation with the audited crossing premise. The extension to all nonconstant square-integrable laws remains open. | NONE |
 | Lemma 3 · derivative, reflection and quadrature | `finiteMMSEIntegrand_smooth`, `finiteMMSEIntegrand_secondDerivative`, `finiteMMSEIntegrand_reflect`, `cantorClusterProfile_midpoint_enclosure` | MATCH |
 | Theorems 1–2 · finite Riemann, peak, trough and period inequalities | `certify_cantor_interval.py`, evaluated with 128-bit Arb and exact rational inputs. | NUMERIC |
 | Published log-profile and its average | Wu and Verdú, Theorem 16 and Appendix F, Lemma 9, in the normalization in the audit. | CITED |
@@ -460,7 +460,7 @@ are byte-identical.
 ### Remaining dependencies
 
 1. **Proposition 1 wrapper, 90–180 lines.** Transfer the published compact log-period convergence by \(\ln\) and express the period identity by the substitution \(\gamma=e^u\). Prove the comparison's scaled Gaussian expectation form directly and continuity on the positive-SNR coordinate.
-2. **Lemma 2 and Theorem 2, 250–500 lines.** Prove strict unit-scaled risk bounds using the finite posterior variance and an affine estimator for the certificate, and then generalize them to arbitrary nonconstant square-integrable inputs for Lemma 2. Connect the 736 exact right-endpoint quadrature bounds to the audited crossing argument, discharge coverage by the exact dyadic endpoints, and use the profile extrema for the \(M=3,4\) statements. Keep the Arb checks on the finite inequalities.
+2. **Lemma 2 and the rest of Theorem 2, 360–650 lines.** For Lemma 2, combine an affine estimator using the finite second moment with a strictly positive risk bound on two separated positive-mass sets (140–260 lines). For the base-three period floor, decode the exact dyadic widths in `c3_certificate_partition.txt` and prove that the adjacent cells cover the period from 1 to 9. Take each certified positive rational endpoint witness below its finite lower midpoint expression. Apply `finiteCantorLaw_single_crossing_interval` and transfer the resulting common floor to the profile infimum (90–140 lines). For the trough, bound the zero, first and second absolute Gaussian tail moments in the integrated cluster estimate, then combine the existing exact fine-tail estimate (90–170 lines). Assemble the two lower-dimension bounds and the certified logarithm comparison for the quantitative midpoint gap (40–80 lines).
 3. **Theorem 1 rates and discrepancy, 300–550 lines.** Prove the tail-moment inequalities and apply the verified cluster estimates in the two large-base regimes. Verify the logarithmic rates and then use their limits with the known information dimension.
 
 The Arb rerun certified the local bounds and the gap comparison and
@@ -477,3 +477,59 @@ references or citations, and overfull boxes. The manuscript scan, temporary
 site build and 169-statement lock passed. All six numbered results retain
 their previous statements; the introduction spells out the equivalent
 estimator-infimum definition by conditional-expectation orthogonality.
+
+
+### Finite-law strict risk and the base-three and base-four transfers
+
+The finite Gaussian posterior-variance density is positive at every
+observation when at least two atoms are distinct. The posterior mean
+cannot equal both atoms, and every Gaussian likelihood is positive.
+The upper scaled-risk comparison is strict because the posterior mean
+is at most the largest atom. On observations strictly above the largest
+signal location it differs from the estimator that divides the
+observation by the signal scale, whose normalized risk equals one.
+This yields `finiteAtomicLaw_scaled_mmse_mem_Ioo`. The all-zero atom and
+its reflection are distinct whenever the finite approximation retains
+at least one digit, so `finiteCantorLaw_single_crossing_interval` applies
+to the approximations in all 736 cells.
+
+`theorem2_base4` takes the finite input
+`0.53637197433 ≤ finiteCantorMidpointLower 4 1 2 1 (1/40) 240`.
+Unfolding the atoms gives \((96a_0+24b_1+6b_2+1)/32\) with three
+independent fair bits, exactly the eight atoms in the script. The
+midpoint grid runs from \(-4\) to \(2\). The Arb bound on this
+finite expression is outward rounded. Lean transfers it first to the
+finite scaled risk, then to the cluster profile at SNR one and the
+upper dimension. Lean also proves \(d_R(C_4)=1/2\), and the audited
+published average and continuity give the strict lower dimension
+inequality. The only literature premises used are those in the cited
+hypotheses audit.
+
+
+`theorem2_base3_peak` takes the lower comparison for exactly
+\(M=3\), \(m=2\), \(r=5\), \(\gamma=11412365/10000000\),
+\(h=1/70\), and \(K=722\), using the same real midpoint expression.
+The Arb script now explicitly checks this cell count. Lean transfers
+the lower bound \(0.640861973342\) to the profile at that SNR and to
+the upper dimension.
+
+
+The Arb-certified finite comparison
+\(\ln 2/\ln 3 < 0.640861973342\) and the base-three peak give strict
+oscillation via the published log-profile average.
+`theorem2_dimension_nonexistence` combines the base-three and
+base-four cases with Theorem 1's checked oscillation for \(M\ge 5\).
+It rules out any limit of the scaled risk by the strict inequality
+between its liminf and limsup. Theorem 2 stays NONE as a full row
+because the base-three lower-dimension enclosure and the quantitative
+midpoint gap still depend on the 736-cell transfer and the trough
+error estimate.
+
+**Follow-up verification.** `lake build InfoTheory.PaperProofs.CantorMmseMidpoint`
+completed 18,297 jobs. Separate kernel replays passed for `StrictRisk`,
+`DimensionTransfer`, and the main module. All 13 new axiom reports
+list only `propext`, `Classical.choice`, and `Quot.sound`. The full
+Arb replay with python-flint 0.9.0 passed all 736 cells and the exact
+722- and 240-cell peak counts. Tectonic reported zero errors, undefined
+references or citations, and overfull boxes. The manuscript scan,
+temporary site build, and 169-file statement lock passed.

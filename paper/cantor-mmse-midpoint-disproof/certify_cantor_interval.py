@@ -177,6 +177,7 @@ def verify_local():
     ctx.prec = PRECISION
     # The exact sample points, including the two finite Cantor bounds.
     peak, cells3 = quadrature(3, 2, 5, Fraction(11412365, 10000000), 70, Fraction(11, 2))
+    require(cells3 == 722, "C3 peak quadrature cell count")
     require(peak > exact(C3_UPPER_PEAK_LOWER), "C3 peak witness")
 
     snr = Fraction(34851219, 10000000)

@@ -252,10 +252,15 @@ moment, both fine-tail comparisons, and the integrated cluster
 estimate. They identify the increasing cluster limit with the published
 log-SNR profile and establish the finite-law quadrature bounds,
 including the lower comparison with the limiting profile and the
-omitted Gaussian observation tail. The $M=3,4$ interval inequalities
+omitted Gaussian observation tail. The proofs also establish the finite-law
+single-crossing interval comparison, the peak lower bound for $\overline D(C_3)$,
+the dimension chain at $M=4$, and non-existence at every base $M\ge3$
+from the certified finite peak bounds and the published profile.
+The $M=3,4$ interval inequalities
 and the printed Riemann bound are numerically proved by certified
-arithmetic. The remaining dimension transfer, strict scaled-MMSE
-bounds for the general interval comparison, and large-base rates await
+arithmetic. The remaining $M=3$ dimension enclosures and midpoint
+discrepancy, strict scaled-MMSE bounds for general square-integrable
+laws, and large-base rates await
 formal verification.
 \end{remark}
 
@@ -756,7 +761,7 @@ are rounded outward.
   \item \emph{Lower bound on $\overline{D}(C_3)$.} Evaluating~\eqref{eq:midpoint-cert-lo}
     at the single rational point $\gamma_{\max} = \frac{11412365}{10000000}$ with
     $M = 3$, $(m, r) = (2, 5)$ ($N = 128$ atoms), $h = 1/70$, $L_{\mathrm{pad}} = 5.5$,
-    and $128$-bit interval precision gives
+    and $128$-bit interval precision gives $K=722$ cells and
     \[
       \overline{D}(C_3) \ge \Phi_3(\gamma_{\max}) \ge \Phi_3^{(2,5)}(\gamma_{\max})
       \ge L_{\mathrm{hi}} := 0.640861973342.
