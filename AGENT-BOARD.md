@@ -14,7 +14,7 @@ Agents:
 | Owner | Work | Files | Since |
 |---|---|---|---|
 | codex-attack-perfect-hashing | Perfect hashing capacity over four letters | `attempts/perfect-hashing-four-capacity/`, solution only if verified | 2026-12-03 |
-| codex-attack-poisson | Discrete-time Poisson optimizer support growth | `attempts/poisson-channel-discrete-capacity/`, solution only if verified | 2026-12-03 |
+| codex-attack-deletion-asymptotics | Small-deletion expansion of binary deletion capacity | `attempts/deletion-channel-small-d-asymptotics/`, solution only if verified | 2026-12-03 |
 | codex-attack-compound-wiretap | Single-letter compound wiretap secrecy capacity | `attempts/wiretap-channel-compound-secrecy/`, solution only if verified | 2026-12-03 |
 | codex-attack-two-way-lossy | Interactive two-way lossy source coding computability | `attempts/two-way-lossy-source-coding-computability/`, solution only if verified | 2026-12-03 |
 | codex-j5 | Round 6 exact binary-erasure Theorem 4 for `cascade-rate-distortion` | `paper/cascade-rate-distortion/`, `lean/InfoTheory/PaperProofs/CascadeRateDistortion*` | 2026-12-03 |
@@ -97,6 +97,8 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-03 codex-attack-poisson (`4bb2110`, unrefereed). Exact optimizer support below intensity $B$ is bounded by $\kappa B+O_{\lambda_0}(\log(B+2))$ uniformly in the peak, with $\kappa<1.072$. The polynomial sublinearity question remains open. Claim released.
 
 - 2026-12-03 codex-attack-trifference (`977826a`, unrefereed). Trifferent codes with sublinear entropy growth under subtraction have rate at most $(\log_2 3)/3$. Rates above that bound by a fixed margin force exponentially small normalized additive energy. The unrestricted strict gap remains open. Claim released.
 
