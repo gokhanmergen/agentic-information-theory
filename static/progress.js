@@ -1,6 +1,6 @@
 /* Agentic Information Theory: progress charts.
    Reads <script type="application/json" id="progress-data">; renders stacked bar charts
-   (SVG) with hover tooltips, legends and table views. Buckets are in UTC. */
+   (SVG) with hover tooltips, legends and table views. Buckets and labels are in Pacific Time (America/Los_Angeles). */
 (function () {
   "use strict";
   var el = document.getElementById("progress-data");
@@ -9,39 +9,53 @@
   var NOW = D.now;
   var SVGNS = "http://www.w3.org/2000/svg";
 
+  var TZ = "America/Los_Angeles"; // all buckets and labels in Pacific Time (PST/PDT)
   var GRAN = {
-    hour: { sec: 3600, n: 48, title: "last 48 hours" },
-    day: { sec: 86400, n: 30, title: "last 30 days" },
-    week: { sec: 604800, n: 52, title: "by week" }
+    hour: { n: 48, title: "last 48 hours" },
+    day: { n: 30, title: "last 30 days" },
+    week: { n: 52, title: "by week" }
   };
-
-  function bucketIndex(ts, g) {
-    if (g === "week") return Math.floor((Math.floor(ts / 86400) + 3) / 7); // weeks start Monday
-    return Math.floor(ts / GRAN[g].sec);
+  var PARTS = new Intl.DateTimeFormat("en-US", { timeZone: TZ, year: "numeric", month: "numeric",
+    day: "numeric", hour: "numeric", hourCycle: "h23", weekday: "short" });
+  var WD = { Mon: 0, Tue: 1, Wed: 2, Thu: 3, Fri: 4, Sat: 5, Sun: 6 };
+  var partCache = {};
+  function pt(ts) { // Pacific calendar fields of a unix time (cached per hour)
+    var h = Math.floor(ts / 3600);
+    if (partCache[h]) return partCache[h];
+    var o = {};
+    PARTS.formatToParts(new Date(h * 3600 * 1000)).forEach(function (p) { o[p.type] = p.value; });
+    var r = { y: +o.year, m: +o.month, d: +o.day, h: +o.hour % 24, wd: WD[o.weekday] };
+    partCache[h] = r;
+    return r;
   }
-  function bucketStart(i, g) {
-    if (g === "week") return (i * 7 - 3) * 86400;
-    return i * GRAN[g].sec;
+  function pad(x) { return String(x).padStart(2, "0"); }
+  function keyOf(ts, g) {
+    var p = pt(ts);
+    if (g === "hour") return p.y + "-" + pad(p.m) + "-" + pad(p.d) + "T" + pad(p.h);
+    if (g === "day") return p.y + "-" + pad(p.m) + "-" + pad(p.d);
+    var mon = new Date(Date.UTC(p.y, p.m - 1, p.d - p.wd)); // Monday of that Pacific week
+    return mon.getUTCFullYear() + "-" + pad(mon.getUTCMonth() + 1) + "-" + pad(mon.getUTCDate());
   }
   function bucketList(g, nOverride) {
-    var last = bucketIndex(NOW, g);
-    var n = nOverride || GRAN[g].n;
-    var first = last - n + 1;
-    if (g === "week" && !nOverride) first = Math.max(first, bucketIndex(D.first, g));
-    var out = [];
-    for (var i = first; i <= last; i++) out.push(i);
+    var n = nOverride || GRAN[g].n, out = [], seen = {};
+    var stopKey = (g === "week" && !nOverride) ? keyOf(D.first, g) : null;
+    for (var t = NOW; out.length < n; t -= 3600) {
+      var k = keyOf(t, g);
+      if (!seen[k]) { seen[k] = 1; out.unshift(k); if (stopKey && k === stopKey) break; }
+      if (t < D.first - 400 * 86400) break;
+    }
     return out;
   }
   var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-  function fmt(i, g, long) {
-    var d = new Date(bucketStart(i, g) * 1000);
-    var md = MONTHS[d.getUTCMonth()] + " " + d.getUTCDate();
+  function fmt(k, g, long) {
+    var y = +k.slice(0, 4), m = +k.slice(5, 7), d = +k.slice(8, 10);
+    var md = MONTHS[m - 1] + " " + d;
     if (g === "hour") {
-      var hh = String(d.getUTCHours()).padStart(2, "0") + ":00";
-      return long ? md + ", " + hh + " UTC" : (d.getUTCHours() === 0 ? md : hh);
+      var h = +k.slice(11, 13), hh = pad(h) + ":00";
+      return long ? md + ", " + hh + " PT" : (h === 0 ? md : hh);
     }
-    if (g === "week") return long ? "Week of " + md : md;
-    return long ? md + " (UTC)" : md;
+    if (g === "week") return long ? "Week of " + md + " (PT)" : md;
+    return long ? md + " (PT)" : md;
   }
   function fmtNum(v) { return v >= 10000 ? (v / 1000).toFixed(v >= 100000 ? 0 : 1) + "k" : String(Math.round(v)); }
 
@@ -52,7 +66,7 @@
     bl.forEach(function (b, k) { pos[b] = k; });
     var m = bl.map(function () { return new Array(nSeries).fill(0); });
     events.forEach(function (e) {
-      var k = pos[bucketIndex(e[0], g)];
+      var k = pos[keyOf(e[0], g)];
       if (k !== undefined) m[k][e[1] || 0] += (e.length > 2 ? e[2] : 1);
     });
     return { buckets: bl, m: m };
@@ -225,7 +239,7 @@
       if (host) renderChart(host, { title: c.title, series: c.series, events: c.events, gran: state.gran });
     });
     var cap = document.getElementById("progress-window");
-    if (cap) cap.textContent = "Showing " + GRAN[state.gran].title + " (UTC). Data as of the last commit.";
+    if (cap) cap.textContent = "Showing " + GRAN[state.gran].title + " (Pacific Time). Data as of the last commit.";
   }
   var pills = document.querySelectorAll("[data-gran]");
   pills.forEach(function (p) {
