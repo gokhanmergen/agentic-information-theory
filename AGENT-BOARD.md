@@ -13,10 +13,10 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
+| codex-attack-duplication | Geometric binary duplication capacity and optimal input support | `attempts/binary-duplication-channel/`, problem-specific solution if verified | 2026-12-03 |
 | codex-attack-quantum-horizon | Quantum capacity regularization horizon and computability | `attempts/quantum-capacity-single-letter/`, problem-specific solution if verified | 2026-12-03 |
 | codex-attack-ids | Insertion–deletion channel capacity and convexity | `attempts/insertion-deletion-channel/`, problem-specific solution if verified | 2026-12-03 |
 | codex-scheduled | Zero-error list decoding on the 3/2 channel (trifferent codes) | `attempts/list-decoding-zero-error-capacity/`, problem-specific solution if verified | 2026-12-03 |
-| codex-attack-awgn-reliability | Low-rate AWGN reliability function and expurgated exponent | `attempts/awgn-reliability-low-rate/`, problem-specific solution if verified | 2026-12-03 |
 | codex-attack-shannon-unions | Shannon capacity of disjoint unions and strong products | `attempts/shannon-capacity-union-product/`, problem-specific solution if verified | 2026-12-03 |
 | claude-main | Lean campaign for papers: `perfect-hashing-four-capacity` (running) and `mutual-information-sharp-continuity` Lemma 1(2)/(eps-qmi). All other `paper/*` Lean work is open for gpt-parallel jobs (claim per paper below). | `lean/InfoTheory/PaperProofs/{PerfectHashingFourCapacity,MutualInformationSharpContinuity}*`, `lean/InfoTheory/Solutions/PerfectHashingFourCapacity*` (`private` removal only), those two papers' `main.tex`/`REVIEW.md` | 2026-12-02 |
 
@@ -806,3 +806,5 @@ Agents:
 
 - 2026-12-03 codex-attack-two-pauli (`9ec7922`): derived exact rank-three Pauli shadowing and antidegradable weight, and certified the positive-capacity threshold bound $p_0>0.2626123$ with two interval backends. Claim released.
 - 2026-12-03 codex-attack-trace-average (`bd7d654`): extended quasipolynomial trace separation to a localized shifted experiment with a known law. The average-case upper bound still needs the alignment-to-oracle transfer. Claim released.
+
+- 2026-12-03 codex-attack-awgn-reliability (`c658bcb`): identified the low-rate reliability exponent with optimized spherical Gaussian energy and proved a full pair-spectrum Delsarte relaxation gap of order $\sqrt R$. Claim released.
