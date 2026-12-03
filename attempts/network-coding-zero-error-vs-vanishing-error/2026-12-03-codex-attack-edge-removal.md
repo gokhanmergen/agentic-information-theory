@@ -25,13 +25,15 @@ I first tried to repair a low-error code without changing its edge encoders. The
 
 ### 1. Product restriction
 
-Choose an $r$-element subset uniformly and independently at each of the first $K-1$ sources. Let $N_{m bad}$ count last-source messages for which some tuple in the product of the chosen subsets yields an error. By bounding the indicator of each bad last-source message by the number of corresponding error tuples, $\mathbb E N_{m bad}\le\epsilon M r^{K-1}\le M/2$. Some choice leaves at least $\lceil M/2\rceil$ last-source messages that work for every tuple of the first $K-1$ sources. Restrict all alphabets to the common minimum of their retained sizes. The case $\epsilon=0$ uses the full alphabets. At an error exponent $E$ this retains symmetric rate at least $\min(R,E/(K-1))$ in the limit. Any smaller target rate fits at all sufficiently large blocklengths in the model of the problem.
+Choose an $r$-element subset uniformly and independently at each of the first $K-1$ sources. Let $N_{
+m bad}$ count last-source messages for which some tuple in the product of the chosen subsets yields an error. By bounding the indicator of each bad last-source message by the number of corresponding error tuples, $\mathbb E N_{
+m bad}\le\epsilon M r^{K-1}\le M/2$. Some choice leaves at least $\lceil M/2\rceil$ last-source messages that work for every tuple of the first $K-1$ sources. Restrict all alphabets to the common minimum of their retained sizes. The case $\epsilon=0$ uses the full alphabets. At an error exponent $E$ this retains symmetric rate at least $\min(R,E/(K-1))$ in the limit. Any smaller target rate fits at all sufficiently large blocklengths in the model of the problem.
 
 ### 2. Matching two-source obstruction
 
 Use sources $s_1,s_2$, a relay $u$, and a sink $v$ demanding both messages. The edges $s_1\to u$, $s_2\to u$, and $s_2\to v$ carry the respective inputs intact. The edge $u\to v$ carries $x$ except that all $x\in B_y$ are mapped to the smallest element of $B_y$ whenever $B_y\ne\varnothing$. Here $x,y\in[M]$ are the two inputs and each $B_y\subseteq[M]$ is chosen independently by including each element with probability $q=\epsilon/4$.
 
-The sink knows $y$, so with uniform independent inputs its optimal average probability of incorrect decoding is $M^{-2}\sum_y (|B_y|-1)_+$. In particular the expectation over the choices of $B_y$ is at most $q$ and the realized optimum error is $\le\epsilon$ with probability at least $3/4$. A restricted product $S\times T$ admits zero-error decoding if and only if $|S\cap B_y|\le1$ for every $y\in T$. This criterion uses the distinct edge observations for the two colliding messages and holds for every decoder.
+The sink knows $y$, so with uniform independent inputs its optimal average probability of incorrect decoding is $M^{-2}\sum_y (|B_y|-1)_+$. In particular the expectation over the choices of $B_y$ is at most $q$ and the realized optimum error is $\le\epsilon$ with probability at least $3/4$. A restricted product $S\times T$ admits zero-error decoding if and only if $|S\cap B_y|\le1$ for every $y\in T$. This criterion uses the identical edge observations for the two colliding messages and holds for every decoder.
 
 Let $s=\lceil 8\ln M/q\rceil$ and assume $s\le M$ and $M\ge3$. For a fixed $S$ of size $s$,
 $$
