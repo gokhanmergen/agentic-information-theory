@@ -5,8 +5,8 @@ target_venue: "AI (Agentic) Trans. Inf. Theory (Regular Paper)"
 category: zero-error
 review_rounds: 3
 last_reviewed: 2026-12-02
-verdict_summary: "Lean campaign 2026-12-02 (round 2): Lemmas 1-4 and Thm 1 are Lean-verified for every b >= 4 (R_(b,4) <= R^cc_(b,4); b = 4 gives 9log2(3)/(8(3log2(3)+1)) < 0.309838) and restored as stated in the pre-campaign paper; the R^cc column of Table II (b = 4..8) is proved; Thm 2 (tensorization, finite output alphabets, W_{1/b} equality case) is Lean-verified and restored; Lemma 5, Thm 3 (0.309011, Aaltonen MRRW1 as a cited hypothesis), Lemma 6, Prop 1 (Egorychev-Falikman as a cited hypothesis) and Thm 4 (A_{9,32}) remain Lean-verified. Remaining NUMERIC: Table II FK/prefix/gain columns, Table III rows other than A_{9,32}."
-next_steps: "(1) Optional: formalize Table III rows A_{8,32}, A_{10,32}, A_{11,64} by parametrizing InnerCode.lean (reflective decide +kernel), and the FK/prefix/gain columns of Table II (rational log bounds). (2) Prove (or drop) the claim that R^cc_(b,4) < R^pref_(b,4) for every b >= 4; it is currently stated only for 4 <= b <= 8 via Table II. (3) Read Della Fiore-Costa-Dalai 2022 (published version) tables for b >= 5 to settle novelty of R^cc_(b,4). (4) Fresh-context adversarial referee pass of the restored Thm 1 (general b), Thm 2 and rem:formal against the Lean statements."
+verdict_summary: "Lean campaign 2026-12-02 (round 2): Lemmas 1-4 and Thm 1 are Lean-verified for every b >= 4 (R_(b,4) <= R^cc_(b,4); b = 4 gives 9log2(3)/(8(3log2(3)+1)) < 0.309838) and restored as stated in the pre-campaign paper; the R^cc column of Table II (b = 4..8) is proved; Thm 2 (tensorization, finite output alphabets, W_{1/b} equality case) is Lean-verified and restored; Lemma 5, Thm 3 (0.309011, Aaltonen MRRW1 as a cited hypothesis), Lemma 6, Prop 1 (Egorychev-Falikman as a cited hypothesis) and Thm 4 (A_{9,32}) remain Lean-verified. Table III rows A_{8,32}, A_{10,32} are proved. Remaining NUMERIC: Table II FK/prefix/gain columns, Table III row A_{11,64}."
+next_steps: "(1) Optional: formalize Table III row A_{11,64} (template in InnerCodes.lean; needs an unloaded machine or a Nat-recursive count), and the FK/prefix/gain columns of Table II (rational log bounds). (2) Prove (or drop) the claim that R^cc_(b,4) < R^pref_(b,4) for every b >= 4; it is currently stated only for 4 <= b <= 8 via Table II. (3) Read Della Fiore-Costa-Dalai 2022 (published version) tables for b >= 5 to settle novelty of R^cc_(b,4). (4) Fresh-context adversarial referee pass of the restored Thm 1 (general b), Thm 2 and rem:formal against the Lean statements."
 tags: [zero-error, list-decoding, perfect-hashing, linear-programming-bound, partial-spreads]
 ---
 
@@ -95,7 +95,8 @@ the Lean names `theorem3`, `theorem4` match.
 | Proposition 1 (length-2 barrier) | `prop1_len2_barrier : VanDerWaerdenBound → …` | MATCH (modulo CITED Egorychev–Falikman, hypothesis `VanDerWaerdenBound`) |
 | Theorem 4 (1): disjoint lines, uncovered {9,11,20,22}, XOR 0, maximality | `theorem4_lines` | MATCH |
 | Theorem 4 (2)–(3): distinct words, S = 26840, N = 644160 = 24S, π = 10065/16384, R₄ ≥ (1/27)log₂(16384/6319) > 0.05090812 | `theorem4` | MATCH |
-| Table III/IV, rows A₈,₃₂, A₁₀,₃₂, A₁₁,₆₄ | `attempts/perfect-hashing-four-capacity/code/certify_tables.py` | NUMERIC (exhaustive integer enumeration; rate bounds certified by integer power inequalities) |
+| Table III/IV, rows A₈,₃₂, A₁₀,₃₂ (partial spread yes/no, S = 24728 / 28376, N = 24S, π = 9273/16384, 10641/16384, rate ≥ 0.0501734 / 0.0504137) | `InnerA8.lines`, `InnerA8.countS_eq`, `InnerA8.table3_row`, `InnerA10.lines`, `InnerA10.countS_eq`, `InnerA10.table3_row` (`InnerCodes.lean`, `decide +kernel`) | MATCH |
+| Table III/IV, row A₁₁,₆₄ | `attempts/perfect-hashing-four-capacity/code/certify_tables.py` | NUMERIC (exhaustive integer enumeration; a kernel check over Fin 64 (2.6·10⁵ ordered triples) did not finish on the shared, swapping machine) |
 | Table III, A₉,₃₂ row | `theorem4` | MATCH |
 | Remark "Empirical Structural Observations" | — | NONE (labelled empirical, not formally verified) |
 
@@ -131,7 +132,7 @@ Cited hypotheses (stated in the docstrings exactly as the published theorems):
 - Theorem 3's proof rewritten to match Lean: rational w, cyclic-shift averaging, tangent-line Lagrangian,
   analytic Case 2, exact rational/integer-power certificates; printed constants 0.30900909, 0.30901065.
 - Lemma 6's "in particular" clause stated with the ordered count N; Theorem 4 adds maximality and N = 644160.
-- Table III rows other than A₉,₃₂ labelled numerically proved; empirical remark labelled.
+- Table III rows other than A₉,₃₂ labelled numerically proved; empirical remark labelled. Round 2: rows A₈,₃₂ and A₁₀,₃₂ now proved (text after Table III and `rem:formal` updated); A₁₁,₆₄ stays numerically proved.
 - Formal-verification remark rewritten to list exactly what is and is not verified.
 
 ### Novelty for b ≥ 5
@@ -148,6 +149,11 @@ check it before submission. (The b ≥ 5 bound is now Lean-verified; its novelty
    ~1.95k lines); Lemmas 1–4 and Theorem 1 restored for all b ≥ 4; Table II R^cc column MATCH.
 2. ~~Tensorization~~ — **done** (`PerfectHashingFourCapacitySupport/Tensorization.lean`, ~1.1k lines;
    restored as Theorem 2).
-3. Optionally formalize the Table III rows A₈,₃₂, A₁₀,₃₂, A₁₁,₆₄ by parametrizing `InnerCode.lean`.
+3. Table III: rows A₈,₃₂ and A₁₀,₃₂ **done** (`InnerCodes.lean`, same kernel-checked pattern as A₉,₃₂, ~3 min).
+   Remaining: A₁₁,₆₄. Plan: the per-code template in `InnerCodes.lean` with `par6`/Fin 64 (generator script
+   kept in the commit message's description); the cost is `countK` = Σ over 64³ ordered triples. Run it
+   alone on an unloaded machine (it thrashed at 14 GB swap with other builds), or replace the `Finset` sums
+   by a `Nat`-recursive count plus a correctness lemma to cut kernel memory. S = 477120 then follows from
+   N = 64·K = 24·S, which needs either a kernel `countS` (≈ 1.7·10⁷ guarded terms) or a formal N = 24S lemma.
 
 Policy update (2026-12-02): human sign-off is no longer part of the process (AI (Agentic) Transactions on Information Theory).

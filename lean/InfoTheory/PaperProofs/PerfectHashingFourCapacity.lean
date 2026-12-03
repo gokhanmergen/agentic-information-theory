@@ -3,6 +3,7 @@ import InfoTheory.PaperProofs.PerfectHashingFourCapacitySupport.InnerCode
 import InfoTheory.PaperProofs.PerfectHashingFourCapacitySupport.Len2
 import InfoTheory.PaperProofs.PerfectHashingFourCapacitySupport.Tensorization
 import InfoTheory.PaperProofs.PerfectHashingFourCapacitySupport.Thm1B
+import InfoTheory.PaperProofs.PerfectHashingFourCapacitySupport.InnerCodes
 
 /-!
 # Lean proofs for "Improved Upper and Lower Bounds on the Zero-Error List-of-3 Capacity of the
@@ -49,6 +50,7 @@ Lemmas 1–4 and Theorem 1 are proved for every integer `b ≥ 4` (`(b, 4)`-hash
 | Egorychev–Falikman (van der Waerden) theorem (cited) | hypothesis `VanDerWaerdenBound` |
 | Prop 1 (length-2 barrier, uniform marginals) | `prop1_len2_barrier` |
 | Thm 4 (1): the nine lines form a maximal partial spread missing `{9,11,20,22}` | `theorem4_lines` |
+| Table III rows `A_{8,32}`, `A_{10,32}`: lines (partial spread / not), distinct codewords, `S`, `N = 24 S`, `π`, rate bound and its decimal | `InnerA8.lines`, `InnerA8.countS_eq`, `InnerA8.table3_row`, `InnerA10.lines`, `InnerA10.countS_eq`, `InnerA10.table3_row` |
 | Thm 4 (2), (3): distinct codewords, `S = 26840`, `24 S` ordered, `π = 10065/16384`, `R₄ ≥ (1/27) log₂(16384/6319) > 0.05090812` | `theorem4` |
 -/
 
@@ -88,6 +90,12 @@ run_cmd do
       ``InfoTheory.PaperProofs.PerfectHashingFourCapacity.GenB.theorem1B,
       ``InfoTheory.PaperProofs.PerfectHashingFourCapacity.GenB.rccB_four,
       ``InfoTheory.PaperProofs.PerfectHashingFourCapacity.GenB.table2_rcc,
+      ``InfoTheory.PaperProofs.PerfectHashingFourCapacity.InnerA8.lines,
+      ``InfoTheory.PaperProofs.PerfectHashingFourCapacity.InnerA8.countS_eq,
+      ``InfoTheory.PaperProofs.PerfectHashingFourCapacity.InnerA8.table3_row,
+      ``InfoTheory.PaperProofs.PerfectHashingFourCapacity.InnerA10.lines,
+      ``InfoTheory.PaperProofs.PerfectHashingFourCapacity.InnerA10.countS_eq,
+      ``InfoTheory.PaperProofs.PerfectHashingFourCapacity.InnerA10.table3_row,
       ``InfoTheory.PaperProofs.PerfectHashingFourCapacity.Tensorization.single_letter,
       ``InfoTheory.PaperProofs.PerfectHashingFourCapacity.Tensorization.entropy_subadditive,
       ``InfoTheory.PaperProofs.PerfectHashingFourCapacity.tensorization_ineq,
