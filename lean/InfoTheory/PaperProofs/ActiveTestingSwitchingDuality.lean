@@ -3,15 +3,16 @@ module
 public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.ObservationLaws
 public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.Attainment
 public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.BerryEsseen
-public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.StoppedLikelihood
+public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.Deficit
 
 /-!
 # Lean proofs for "Two-Regime Chernoff--KL Duality and the Exact Double-Logarithmic
 # Switching Law for Active Sequential Hypothesis Testing"
 
 The support modules prove Lemma 1 and the exact finite tree optima for the
-three-hypothesis observation laws in Proposition 1. The derivation
-of its KL array uses the two explicit marginal formulas cited in the manuscript.
+three-hypothesis observation laws in Proposition 1, including the marginal
+KL formulas. They also prove the causal likelihood and expectation
+identities and the per-rival stopped LLR bound used in Lemma 2.
 -/
 
 run_cmd do
@@ -47,6 +48,14 @@ run_cmd do
       ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.tree_global_attainment,
       ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.separation_observation_kl,
       ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.separation_observation_optima,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalPolicy.actionLogRatio_eq_llr,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalPolicy.historyLaw_withDensity,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalTrace.HasCausalLaw.map_atTime,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalTrace.stopped_causal_likelihood,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.integral_stoppedSum,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalTrace.stopped_causal_reward_mean,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.expected_llr_deficit,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalTrace.stopped_causal_llr_deficit,
       ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.adaptive_tree_shortcut] do
     let axioms ← Lean.collectAxioms result
     let extra := axioms.filter fun ax => !#[``propext, ``Classical.choice, ``Quot.sound].contains ax
