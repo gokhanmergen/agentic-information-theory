@@ -5,8 +5,8 @@ target_venue: "AI (Agentic) Trans. Inf. Theory (Regular Paper)"
 category: network-info-theory
 review_rounds: 2
 last_reviewed: 2026-12-03
-verdict_summary: "Theorem 1 has full Lean coverage. The exact-budget block transfer within the published auxiliary bound, the destination cut, the finite random-codebook false-alarm and output-divergence bounds, and the two-repetition information rate are verified. The rare-event achievability theorem and tensorization remain open in Lean."
-next_steps: "Prove the rare-event codebook estimates and operational concavity, extend the auxiliary alphabet reduction, complete the repetition identities and expansions, and formalize product-input tensorization."
+verdict_summary: "Theorem 1 has full Lean coverage. The exact-budget block transfer for bounded auxiliaries, the rare-event binomial and resolvability bounds, the threshold decoder conditional Fano bounds, the exact destination conditional entropy, and the two-repetition information rate are verified. The operational slope, second-order bound, and tensorization remain open in Lean."
+next_steps: "Normalize the rare-event entropy bounds, select a deterministic codebook, and prove operational time sharing. Extend the auxiliary alphabet reduction, complete the two-repetition budget and witness expansions, and formalize product-input tensorization."
 tags: [primitive-relay-channel, binary-symmetric-channel, compress-and-forward, channel-resolvability, strong-data-processing, formal-verification]
 ---
 
@@ -69,14 +69,14 @@ package for AI (Agentic) Transactions on Information Theory.
 ## Current Lean coverage (2026-12-03)
 
 One of the seven stated results is MATCH and six are NONE. The current
-`PrimitiveBscRelay` guard covers 39 declarations. The table of verified
+`PrimitiveBscRelay` guard covers 51 declarations. The table of verified
 components records narrower claims and certified finite evaluations.
 
 | Manuscript result | Lean theorem or certificate | Verdict |
 |---|---|---|
 | Lemma 1, concavity and super-letter CF achievability | Arbitrary-channel concavity, monotonicity, and the test alphabet reduction remain open in Lean. | NONE |
 | Theorem 1, linear ceiling and exact initial slope of CF | `cf_lagrangian_ceiling`, `cf_conditional_sdpi`, `cf_threshold_root`, `cf_threshold_iff`, `cf_rates_universal_ceiling`, `cf_initial_slopes` | MATCH |
-| Theorem 2, exact operational unit slope and universal CF suboptimality | The finite rare-event achievability bound and its conversion to an operational slope remain open. | NONE |
+| Theorem 2, exact operational unit slope and universal CF suboptimality | The exact threshold-decoder bounds, destination conditional entropy, and normalized resolvability are verified. The deterministic witness, entropy limits, and operational slope remain open. | NONE |
 | Theorem 3, quantitative second-order rate lower bound | Conditional codebook resolvability and the quantitative threshold analysis remain open in Lean. | NONE |
 | Theorem 4, minimal explicit counterexamples | Both asymptotic expansions, the two-repetition pipe cost, and the operational comparison remain open. | NONE |
 | Theorem 5, product-input tensorization | Product-law factorization and chain-rule inequalities remain open in Lean. | NONE |
@@ -96,8 +96,11 @@ components records narrower claims and certified finite evaluations.
 | Theorem 2, Eq. `F1` and the weighted false-alarm bound | `bsc_codebook_false_alarm_probability_le` proves the printed bound for the actual uniform-message, i.i.d.-codebook law. `bsc_codebook_false_alarm_exponent` also proves the estimate with an arbitrary nonnegative weight on the selected word's noise. | MATCH |
 | Theorem 2, finite Eq. `T2` | `conditionalCodebook_log_bound`, `iidCodebook_output_kl_le`, `bsc_codebook_resolvability_bound` | MATCH |
 | Theorem 2, finite geometric bounds on the sum in Eq. `T2` and on the actual ensemble divergence | `bernoulliWeight_succ_mul`, `bernoulliWeight_lower_tail_geometric`, `bernoulliWeight_upper_tail_geometric`, `bsc_resolvability_sum_le_binomial_weight`, `bsc_codebook_resolvability_le_binomial_weight` | MATCH |
+| Theorem 2, shifted selected-hit mass, type lower bound, and normalized output divergence in Eq. `L-T2` | `eventually_bernoulliWeight_shift_lower`, `bernoulliWeight_type_lower`, `bsc_resolvability_div_hit_tendsto_zero` | MATCH |
+| Theorem 2, conditional entropy and information bounds for the actual threshold-erasure decoder | `bsc_threshold_relay_fano`, using the unconditional and normalized branch laws with the same destination marginal | MATCH |
+| Theorem 2, destination label entropy given the output and codebook | `relayTrialLaw_label_conditionalEntropy`, including the exact average output divergence | MATCH |
 | Theorem 2, limit of the parameterized rate bound and implication from the operational slope to strict small-budget separation | `operationalSlope_ratio_limit` proves the scalar limit on the right of the slope bound. `strict_cf_gap_of_operational_slope` supplies the implication once the operational limit is proved. | MATCH |
-| Theorem 2, finite-block Table I arithmetic | `attempts/primitive-relay-channel-bsc/code/certify_printed_slope_table.py` compares the six rows with certified endpoints. The analytic probability bounds remain open in Lean. | NUMERIC |
+| Theorem 2, finite-block Table I arithmetic | `attempts/primitive-relay-channel-bsc/code/certify_printed_slope_table.py` compares the six rows with certified endpoints. The finite decoder probability bounds are independently kernel-verified. | NUMERIC |
 | Theorem 4(a), two rate inequalities at $R_0=1/3$ for every $0<p<1/2$ | `majority_three_rate` | MATCH |
 | Theorem 4(a), rational lower bound $3.997\cdot 10^{-5}$ at $p=19/40$ | `majority_three_rational_gap` | MATCH |
 | Theorem 4(a), numerical lower bound $6.012\cdot 10^{-5}$ at $p=19/40$ | `majority_three_gap_of_entropy_gap` and `attempts/primitive-relay-channel-bsc/code/certify_majority_gaps.py` | NUMERIC |
@@ -477,3 +480,75 @@ module. The 39 explicit axiom prints contained only standard axioms. The
 reported zero errors, undefined references or citations, overfull boxes, and
 bookmark warnings. The numeric scripts and claims are unchanged from the
 verified random-codebook package.
+
+
+### Round 5 selected-hit probability and conditional entropy (2026-12-03)
+
+| Component of Theorem 2 | Lean declaration | Scope |
+|---|---|---|
+| Uniform upper adjacent ratio for all sufficiently large blocklengths | `eventually_bsc_upper_ratio_lt_one` | The threshold satisfies the strict lower bound used in the paper. |
+| Shifted selected-hit weight | `eventually_bernoulliWeight_shift_lower` | For fixed $K$, the bound retains the printed factor $\rho_1^K/2$. |
+| Type-counting lower bound on the hit probability | `bernoulliWeight_empirical_ge`, `bernoulliWeight_type_lower` | The binomial mass at its own empirical parameter is maximal. An exact likelihood ratio gives the factor $(n+1)^{-1}2^{-nd(w/n\Vert p)}$ for $0<w<n$. |
+| Normalized resolvability limit | `bsc_resolvability_div_hit_tendsto_zero` | Equation `L-T2` for the actual codebook ensemble. The denominator uses the exact shifted hit probability. |
+| Conditional entropy and information inequalities | `rareEvent_conditional_fano_bounds` | Two finite hit and miss laws with the same $(U,Y^n,\mathcal C)$ marginal and the three flag or label error bounds. The hit-branch pipe-cost bound uses $\log_2 M$ via sharp Fano on the erasure alphabet of size $M+1$. |
+
+The operational theorem still requires instantiating the two branch laws,
+identifying the exact destination conditional entropy, passing from the
+finite Fano bounds to their normalized limits, and selecting and
+time-sharing a deterministic codebook. The formal theorem coverage row
+stays NONE while these steps remain open.
+
+**Cited-premise check.** The new declarations take no literature premise.
+Rechecked the author-hosted published Allerton 2007 PDF, p. 132,
+Proposition 3, Eq. (6). Its bound is optimized over a test channel from
+the relay observation, uses a hard pipe-rate inequality, and admits
+at most one more test symbol than relay symbols. These are the parameters
+in the existing `KimPrimitiveCfBound`.
+
+**Verification.** `lake build InfoTheory.PaperProofs.PrimitiveBscRelay`
+completed 6,855 jobs. `lake env leanchecker` exited zero for the main
+module and its changed support modules `RareEventBinomialTail`,
+`RareEventHit`, and `RareEventEntropy`. All 45 explicit `#print axioms`
+commands reported only standard axioms. The 169-file statement lock,
+standalone manuscript source scan, temporary site build, and Tectonic
+checks passed. No Solutions module changed.
+
+
+### Round 5 actual threshold decoding law (2026-12-03)
+
+`RareEventDecoder` defines the deterministic decoder on the codebook's
+message-label alphabet with an erasure symbol. The decoder checks uniqueness
+of the label in the relay ball, so its semantics include colliding
+codewords. `relayTrialLaw_branch_side` proves equality of the side
+marginals under the two normalized branch laws.
+`relayTrialLaw_branch_competing_mass_le` bounds the competitor probability
+by $2^{-cK}p_{\mathrm{hit}}$ on each branch, and `relayTrialLaw_flag_eq`
+identifies the joint trial and flag law with the unfactored BSC law.
+`bsc_threshold_relay_fano` therefore bounds conditional gain and pipe
+entropy for the actual decoder, with no abstract error premise. The
+destination conditional entropy identity
+`relayTrialLaw_label_conditionalEntropy` gives exactly
+$\log_2 M-n(1-h(p))+\mathbb E D(P_{Y^n\mid\mathcal C}\|U_n)$.
+
+| Hypothesis | Published source checked | Faithful | Action |
+|---|---|---|---|
+| `KimPrimitiveCfBound` | Y.-H. Kim, *Proc. 45th Allerton Conf. Commun. Control Comput.*, 2007, Proposition 3, Eq. (6), p. 132 (code definition p. 130). [Author-hosted published proceedings](https://web.eng.ucsd.edu/~yhk/pdfs/allerton2007.pdf#page=4) | Yes. Each feasible test in the published maximization has the hard pipe budget, the bound on the test alphabet, and the uniform-message average-error convention carried in Lean. | Kept only for the earlier block transfer. The true-hit law, decoder bounds, and entropy identity are unconditional. |
+
+**Remaining proof order.**
+
+| Stated result | Remaining steps and dependency | Estimated Lean lines |
+|---|---|---:|
+| Theorem 2 | Bound the scaled entropies `h(a)/(na)` and `h(ηa)/(na)` from the type inequality. Take the real-rate and threshold floor limits and derive `L-T1` and `L-T3`. Express the conditional information and pipe entropy as averages over the codebook. Select a codebook of positive score, push the uniform label prior through its possibly noninjective encoder, and apply the verified block transfer. Obtain difference quotients at all small physical budgets by operational time sharing with the direct link. | 600–950 |
+| Lemma 1 | Prove concatenation for arbitrary finite primitive channel codes, including floor bounds, subcode extraction and padding. Use right-limit regularization for exact-budget concavity and specialize at zero. Preserve both relevant mutual informations in an arbitrary-auxiliary support reduction. | 500–850 |
+| Theorem 3 | Use the conditional-codebook and entropy inequalities with varying `δ, K, n`, verify the uniform constants and floors, and invert the explicit lower bound on the useful pipe budget. Reuse the finite score and time-sharing bridge from Theorem 2. | 650–950 |
+| Theorem 4 | Prove the two-letter test's conditional pipe entropy and the equivalence between independent observations in the witness and the physical grouped BSC channel. Apply the exact-budget transfer and use the certified rational comparison. Finish both stated expansion bounds. | 300–500 |
+| Theorem 5 | Factor the independent block law, formalize the coordinate auxiliaries, and control both branches of the minimum through conditional chain rules. The hardest step is verifying the auxiliary Markov property after adjoining the other coordinates. | 550–900 |
+| Corollary 1 | Apply Theorem 5 to a uniform input and prove the finite dither symmetrization and cascaded BSC entropy algebra. | 150–250 |
+
+**Verification.** The scoped umbrella build completed 6,857 jobs. Kernel
+replay exited zero for `PrimitiveBscRelaySupport.RareEventDecoder` and
+`PrimitiveBscRelay`. The 51 explicit `#print axioms` commands reported
+only standard axioms. The 169-file statement lock and temporary site build
+passed. Tectonic reported zero errors, undefined references and citations,
+overfull boxes, and bookmark warnings. The standalone source scan passed.
+The two numerical certificates passed earlier in the same round.

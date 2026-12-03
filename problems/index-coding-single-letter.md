@@ -36,6 +36,7 @@ Consequently, characterizing $\beta(G)$ sits at the very core of network informa
   - Blasiak, Kleinberg, and Lubetzky (2013) and Sun–Jafar (2015) proved that the Shannon-type polymatroid LP bound $\beta_{\mathrm{LP}}(G)$ is strictly smaller than $\beta(G)$ on matroid-derived graphs (non-Shannon inequalities are needed!).
 - **Solved special cases:** $\beta(G)$ is known exactly for perfect graphs ($\beta(G) = \alpha(G) = \chi(\overline{G})$), odd holes and odd anti-holes (Blasiak–Kleinberg–Lubetzky 2013), all graphs with $n \le 5$ vertices (Arbabjolfaei et al. 2013), and special symmetric/planar families.
 - **Connection to network coding undecidability:** Cheuk Ting Li's (2023) proof of undecidability for exact zero-error network coding solvability does *not* immediately prove undecidability of approximating the asymptotic broadcast rate $\beta(G)$ (the infimum over all blocklengths $t \ge 1$).
+- **Exact binary blocklength attainment (2026-12-03):** The [index coding attempt](../attempts/index-coding-single-letter/2026-12-03-codex-attack-index.md) reduces Li's arbitrary-blocklength network problem to deciding whether an ordinary side-information graph admits a code at a given integer rate at any finite blocklength. This question is undecidable even for sparse bipartite instances of prescribed girth. The same attempt exhibits an integer limiting rate that no finite block attains and identifies approximation of $\beta$ with approximation of a network correct-decoding exponent.
 
 ## Formal statement and certificate
 
@@ -44,8 +45,9 @@ Consequently, characterizing $\beta(G)$ sits at the very core of network informa
   `β ≤ p/q - 1/prec` from `β ≥ p/q + 1/prec`. That is equivalent to computability of `β` as a
   real number. Self-loops in the input `adj` are ignored, and `β` takes values in `[1, n]`, so no
   junk value arises. A literature search (2026-11) found no proof of computability or
-  undecidability. C. T. Li's undecidability results (arXiv:2109.08991) concern network/index
-  coding with some *fixed-size* messages and edges, not the asymptotic rate `β`.
+  undecidability. C. T. Li's 2023 Theorem 23 covers exact network coding solvability over
+  arbitrary binary blocklengths. The undecidability of the corresponding finite-attainment
+  question leaves approximation of the limiting rate open.
 - **Certificate** (`Known/Certificates/IndexCodingSingleLetter.lean`):
   - the `sInf` defining `β` is over a nonempty set bounded below, and `1 ≤ β(G) ≤ n`;
   - regressions: `β = 1` for complete side information, `β = n` for none;
