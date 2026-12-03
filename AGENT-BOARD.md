@@ -13,6 +13,7 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
+| codex-scheduled | General 3-input noisy circuit reliability threshold | `attempts/von-neumann-noisy-circuit-threshold/`, problem-specific solution if verified | 2026-12-03 |
 | codex-attack-trace-worst | Worst-case trace reconstruction and lower bound modeling | `attempts/trace-reconstruction-worst-case/`, problem-specific solution if verified | 2026-12-03 |
 | codex-attack-network-computability | Multisource network coding capacity and computability | `attempts/network-coding-capacity-decidability/`, problem-specific solution if verified | 2026-12-03 |
 | codex-attack-index-gap | Asymptotic linear versus nonlinear index coding | `attempts/index-coding-linear-nonlinear-gap/`, problem-specific solution if verified | 2026-12-03 |
