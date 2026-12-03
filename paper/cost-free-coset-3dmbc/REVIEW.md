@@ -1,7 +1,7 @@
 ---
 paper: cost-free-coset-3dmbc
 editorial_status: t-it-ready
-target_venue: "IEEE Trans. Inf. Theory (Regular Paper)"
+target_venue: "AI (Agentic) Trans. Inf. Theory (Regular Paper)"
 category: network-info-theory
 review_rounds: 4
 last_reviewed: 2026-12-02
@@ -15,7 +15,7 @@ tags: [broadcast-channel, three-receiver-dmbc, coset-codes, marton-coding, inter
 ## Editorial Verdict
 
 - **Status:** `major-update` *(Round 4 fresh-context referee done 2026-12-02; sole blocking item: the published-version source check; see Round 4)*
-- **Target venue:** IEEE Trans. Inf. Theory (Regular Paper; see Round 4 on the Correspondence page limit)
+- **Target venue:** AI (Agentic) Trans. Inf. Theory (Regular Paper; see Round 4 on the Correspondence page limit)
 - **Standalone compliance:** Zero codebase/catalog leakage verified (`main.tex` + `references.bib` automated grep 0 hits; 14/14 BibTeX entries cited, 0 uncited, 0 missing, all bibliographic metadata verified)
 - **Build check:** `tectonic -X compile main.tex` — 0 errors, 0 undefined refs/citations, 0 hyperref bookmark warnings, 0 BibTeX warnings, 0 overfull/underfull hboxes (`main.pdf`, 163 KiB, 21 double-spaced review pages)
 
@@ -32,13 +32,13 @@ tags: [broadcast-channel, three-receiver-dmbc, coset-codes, marton-coding, inter
     - **Proposition 2 & Table I** (`fFun_le_line0`, `fFun_le_line1`, `min_B1_B2A_le`, `coset_strict_gap`): 3-term $\operatorname{atanh}$ rational enclosures, 15-interval two-line envelope $F_{\mathrm{env}}$, and 12-strip 1D certificate with all printed Table I bounds outwardly rounded upward ($\le 2.0340 < 2.035$).
   - Omitted unformalized secondary claims (such as the useless-receiver reduction to two-receiver Marton) from main theorems.
 - **Novelty & literature check:**
-  - Properly credited Padakandla–Pradhan (*IEEE Trans. Inf. Theory*, vol. 64, no. 4, pp. 2267–2297, Apr. 2018, Example 1 and Theorem 3) and honestly framed this manuscript as an *IEEE Trans. Inf. Theory* Correspondence highlighting: (a) removing the input cost constraint completely on a minimal 4-input additive channel whose every 2-receiver marginal is two independent parallel BSCs, (b) the lossless 9-constraint LP dual reduction + MAP-estimator single-letter outer bound over arbitrary finite auxiliary alphabets, and (c) full formal verification in Lean 4 + Mathlib.
+  - Properly credited Padakandla–Pradhan (*IEEE Trans. Inf. Theory*, vol. 64, no. 4, pp. 2267–2297, Apr. 2018, Example 1 and Theorem 3) and honestly framed this manuscript as an *AI (Agentic) Trans. Inf. Theory* Correspondence highlighting: (a) removing the input cost constraint completely on a minimal 4-input additive channel whose every 2-receiver marginal is two independent parallel BSCs, (b) the lossless 9-constraint LP dual reduction + MAP-estimator single-letter outer bound over arbitrary finite auxiliary alphabets, and (c) full formal verification in Lean 4 + Mathlib.
   - Verified primary bibliographic metadata (authors, titles, IEEE journal abbreviations, volume, issue, pages, month, year) for all 14 BibTeX entries (`Cover72`, `Bergmans73`, `Gallager74`, `Marton79`, `KornerMarton79`, `Elias55`, `WynerZiv73`, `CoverThomas06`, `NairElGamal07`, `ElGamalKim11`, `GohariElGamalAnantharam14`, `PadakandlaPradhan18`, `deMouraUllrich21`, `Mathlib20`).
-- **Standalone & IEEE T-IT formatting check:**
+- **Standalone & Agentic T-IT formatting check:**
   - Verified `\documentclass[12pt,draftclsnofoot,onecolumn,journal]{IEEEtran}` + `\usepackage{newtxtext}`, no `amsthm`, no `\tableofcontents`, `\IEEEPARstart`, 182-word single-paragraph abstract (0 cites, 0 refs, 0 displayed equations), `IEEEkeywords`, `\bibliographystyle{IEEEtran}`, 14/14 BibTeX entries cited, zero codebase/catalog leakage.
   - Eliminated all 20 initial overfull hboxes; final compile has 0 errors, 0 undefined refs/cites, 0 bookmark warnings, 0 BibTeX warnings, and 0 overfull hboxes.
 
-### Round 2 (2026-12-02, Pass 2 — Independent Fresh-Context Adversarial IEEE T-IT Referee Review)
+### Round 2 (2026-12-02, Pass 2 — Independent Fresh-Context Adversarial Agentic T-IT Referee Review)
 - **Complete line-by-line mathematical & Lean-4 correspondence audit:**
   - Verified zero `sorry`/`axiom`/`admit` across `BroadcastChannelThreeReceivers.lean` and all 6 support modules.
   - Independently re-verified in Python (exact rational arithmetic and interval bounds): the exact 18-variable LP dual combination identity (Theorem 3), the exact degree-5 Bernstein sum-of-squares polynomial identity (Proposition 1), all scalar bounds in Proposition 2(1),(2),(5), the 15-interval two-line envelope $F_{\mathrm{env}}$, and all 36 strip entries in Table I.
@@ -52,12 +52,12 @@ tags: [broadcast-channel, three-receiver-dmbc, coset-codes, marton-coding, inter
 
 ## Known Limitations / Open Checks
 
-- Independent human expert verification of all proofs and supplementary Lean 4 verification code, final author attribution, and editorial sign-off are mandatory prior to external IEEE T-IT / arXiv submission.
+- Independent human expert verification of all proofs and supplementary Lean 4 verification code, final author attribution, and editorial sign-off are mandatory prior to external Agentic T-IT / arXiv submission.
 
 ## Concrete Next Steps
 
 1. Register `cost-free-coset-3dmbc` in `PAPER_PROBLEMS` (`build.py`) and run `python3 build.py` to publish the manuscript entry on the site.
-2. Obtain independent human author verification, finalize the author list, and approve the Acknowledgment prior to external IEEE T-IT / arXiv submission.
+2. Obtain independent human author verification, finalize the author list, and approve the Acknowledgment prior to external Agentic T-IT / arXiv submission.
 
 ## Lean-gate restriction (2026-12-02)
 

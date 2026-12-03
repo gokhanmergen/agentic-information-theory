@@ -1,7 +1,7 @@
 ---
 paper: active-testing-switching-duality
 editorial_status: major-update
-target_venue: "IEEE Trans. Inf. Theory (Regular Paper)"
+target_venue: "AI (Agentic) Trans. Inf. Theory (Regular Paper)"
 category: statistical-info-theory
 review_rounds: 2
 last_reviewed: 2026-12-02
@@ -15,14 +15,14 @@ tags: [active-hypothesis-testing, sequential-detection, chernoff-bound, switchin
 ## Editorial Verdict
 
 - **Status:** `major-update`. See the Lean campaign for the current coverage and remaining proof obligations.
-- **Target venue:** IEEE Trans. Inf. Theory (Regular Paper)
+- **Target venue:** AI (Agentic) Trans. Inf. Theory (Regular Paper)
 - **Standalone compliance:** Zero codebase/catalog/repo/AI-agent leakage verified programmatically across `main.tex` and `references.bib`; 231-word single-paragraph abstract (0 displayed equations, 0 `\ref`/`\cite`), 17/17 `.bib` entries cited (0 uncited, 0 missing), 0 non-ASCII characters
 - **Build check:** `tectonic -X compile main.tex` — 0 errors, 0 warnings, 0 undefined refs/citations, 0 hyperref warnings, 0 overfull hboxes on final passes
 - **Numerical verification:** `/opt/homebrew/bin/python3 code/verify_theorems.py` re-executed after Pass 2 model fix; all tables (`Table I`, `Table II`) and figures (`fig_part1_tree_duality.pdf`, `fig_part2_double_log.pdf`) match script outputs exactly
 
 ## Round-by-Round Review Log
 
-### Round 2 (2026-12-01, independent fresh-context Pass 2 adversarial IEEE T-IT referee audit)
+### Round 2 (2026-12-01, independent fresh-context Pass 2 adversarial Agentic T-IT referee audit)
 - **Theorem-by-theorem mathematical audit & fixes applied:**
   1. **Proposition 1 (CRITICAL model bug caught & fixed):** In Pass 1, action $a_1$ used Gaussian $U \sim \mathcal{N}(0,1)$ under $H_0$ vs. $\mathcal{N}(\sqrt{20}, 1)$ under $H_1, H_2$, which gave $\DKL(P_0^{a_1}\|P_1^{a_1}) = 10$ and $\DKL(P_0^{a_1}\|P_2^{a_1}) = 20$. Consequently, $H_0$ could strictly beat staying at $a_0$ ($0.50$) by switching $a_0 \to a_1$ and dwelling $0.10$ for total cost $0.25 + 0.10 = 0.35$, refuting the claimed $C_0^* = 0.50$, $\Vtree(\kappa) = 29/60$, and minimax value $0.5000$. **Fixed** by replacing Gaussian $U$ with $U \sim \mathrm{Exp}(r^*)$ under $H_0$ and $U \sim \mathrm{Exp}(1)$ under $H_1, H_2$ at both $a_1$ and $a_2$, so $\DKL(P_1^{a_1}\|P_0^{a_1}) = 10$ and $\DKL(P_2^{a_1}\|P_0^{a_1}) \approx 11.6843 \ge 10$ while $\DKL(P_0^{a_1}\|P_1^{a_1}) = \DKL(P_0^{a_2}\|P_2^{a_2}) \approx 1.6843 < 2 = \DKL(P_0^{a_0}\|P_1^{a_0})$. Now $C_0^* = 0.50$ is strictly and uniquely optimal, every exact fraction ($2/5$, $29/60$, $1/12$, $0.6000$, $0.5000$) holds rigorously (including optimality of $0.5000$ over all randomized mixtures), and `code/verify_theorems.py`, `Table I`, and `fig_part1_tree_duality.pdf` were updated and re-verified (0 errors across $36{,}000$ trials, Bayesian normalized cost converging $1.1987 \to 0.4949$ vs. $0.4833$).
   2. **Theorem 1 Achievability (MAJOR gaps closed):**
@@ -62,7 +62,7 @@ tags: [active-hypothesis-testing, sequential-detection, chernoff-bound, switchin
 - **Novelty & literature check:**
   - Verified all 17 primary bibliographic entries (`Chernoff1959` through `Shevtsova2011`) with exact venues, volumes, issues, pages, and years.
   - Positioned cleanly against Chernoff (1959), Bessler (1960), Albert (1961), Naghshvar--Javidi (2013), Nitinawarat--Atia--Veeravalli (2013), Nitinawarat--Veeravalli (2015), Cohen--Zhao (2015), Vaidhiyan--Sundaresan (2015, 2018), Huang--Cohen--Zhao (2019), Garivier--Kaufmann (2016), and batched-bandit switching laws (Cesa-Bianchi--Dekel--Shamir 2013; Perchet et al. 2016).
-- **Standalone & IEEE T-IT formatting check:**
+- **Standalone & Agentic T-IT formatting check:**
   - Single-column `12pt` `IEEEtran`, 231-word single-paragraph abstract (no displayed equations, no `\ref`/`\cite`), `\begin{IEEEkeywords}`, 17/17 `.bib` entries cited, 0 forbidden repository terms, 0 overfull hboxes.
 - **Issues identified & resolved:**
   1. Corrected $c_0$ norm constant in Lemma 2 from $\|D_{S,J}^\top\|_{1\to 1}$ to $\|D_{S,J}^{-\top}\|_{1\to 1}$.

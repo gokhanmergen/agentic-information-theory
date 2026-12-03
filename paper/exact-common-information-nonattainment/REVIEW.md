@@ -1,12 +1,12 @@
 ---
 paper: exact-common-information-nonattainment
 editorial_status: technical-note
-target_venue: "Technical Note / arXiv or CPP/ITP Lean Report (Not IEEE T-IT Regular Paper currently)"
+target_venue: "Technical Note / arXiv or CPP/ITP Lean Report (Not Agentic T-IT Regular Paper currently)"
 category: source-coding
 review_rounds: 2
 last_reviewed: 2026-12-01
-verdict_summary: "Sound, self-contained finite-blocklength non-attainment theorem for SBES(e) with explicit lower/upper bounds and a 2,605-line kernel-verified Lean 4 proof; retained as a technical note rather than an IEEE T-IT Regular Paper due to single-source scope and the exponential-vs-polynomial rate gap (needs repo-path cleanup and standalone reframing before posting)."
-next_steps: "Strip internal repository paths/lockfile references from main.tex and reframe honestly as an original finite-blocklength non-attainment note (or CPP/ITP Lean formalization report). To target IEEE T-IT later, close the SBES(e) scaling gap or establish general non-attainment criteria."
+verdict_summary: "Sound, self-contained finite-blocklength non-attainment theorem for SBES(e) with explicit lower/upper bounds and a 2,605-line kernel-verified Lean 4 proof; retained as a technical note rather than an Agentic T-IT Regular Paper due to single-source scope and the exponential-vs-polynomial rate gap (needs repo-path cleanup and standalone reframing before posting)."
+next_steps: "Strip internal repository paths/lockfile references from main.tex and reframe honestly as an original finite-blocklength non-attainment note (or CPP/ITP Lean formalization report). To target Agentic T-IT later, close the SBES(e) scaling gap or establish general non-attainment criteria."
 tags: [common-information, exact-common-information, lean4, technical-note]
 ---
 
@@ -14,13 +14,13 @@ tags: [common-information, exact-common-information, lean4, technical-note]
 
 ## Editorial Verdict
 
-**Retain as `technical-note` (arXiv Technical Note / CPP or ITP Lean Formalization Report; not yet ready as an *IEEE Transactions on Information Theory* Regular Paper).**
+**Retain as `technical-note` (arXiv Technical Note / CPP or ITP Lean Formalization Report; not yet ready as an *AI (Agentic) Transactions on Information Theory* Regular Paper).**
 
 The mathematics in this manuscript is **sound and well-organized**: the strict finite-$n$ lower bound for $\mathrm{SBES}(e)$ ($e \in (1/2, 1)$) via Pinsker stability at the extremal all-zero/all-erasure corners, the elementary combinatorial shell-covering upper bound $h(e) + O((\log n)/n)$, and the 2,605-line kernel-verified Lean 4 proof at $e = 3/4$ are all technically clean. While the finite-blocklength non-attainment question originated internally rather than from an external conjecture, the theorem itself is mathematically solid; it is classified as a `technical-note` (rather than `t-it-ready`) because of its single-source scope, the exponential-vs-polynomial rate gap, and remaining repository-internal framing in `main.tex`.
 
 ---
 
-## Why It Is Unsuitable for *IEEE Transactions on Information Theory*
+## Why It Is Unsuitable for *AI (Agentic) Transactions on Information Theory*
 
 ### 1. Fatal Scope & Motivation Flaw: Refuting a Catalog Formalization Artifact
 The manuscript's primary claim is a refutation of "universal finite-blocklength attainment" of the asymptotic exact common information $G(X; Y) = \inf_{n \ge 1} \frac{1}{n} G_1(X^n; Y^n)$. However:
@@ -34,7 +34,7 @@ Even viewed purely as a finite-blocklength study of $\mathrm{SBES}(e)$ for $e \i
   $$\frac{1}{n} G_1(X^n; Y^n) - h(e) \ge \frac{c(n, e)}{n} = \Omega\!\left(\frac{(1-e)^{2n}}{n}\right).$$
 - The combinatorial shell-covering upper bound yields a **polynomially decaying** excess-rate upper bound
   $$\frac{1}{n} G_1(X^n; Y^n) - h(e) \le \frac{5 \log_2 n + 10}{n} + 2\bigl(2\sqrt{e(1-e)}\bigr)^n = O\!\left(\frac{\log n}{n}\right).$$
-Leaving an exponential-vs-polynomial gap between $\Omega((1-e)^{2n}/n)$ and $O((\log n)/n)$ on a single elementary source falls short of the quantitative sharpness expected of an *IEEE Transactions on Information Theory* paper on finite-blocklength scaling.
+Leaving an exponential-vs-polynomial gap between $\Omega((1-e)^{2n}/n)$ and $O((\log n)/n)$ on a single elementary source falls short of the quantitative sharpness expected of an *AI (Agentic) Transactions on Information Theory* paper on finite-blocklength scaling.
 
 ### 3. Single-Source Scope & Unrefereed AI-Draft Status
 The entire result concerns one parametric family ($\mathrm{SBES}(e)$) rather than general structural criteria characterizing when finite-blocklength attainment holds or fails across finite-alphabet bipartite sources. Furthermore, the manuscript retains repository-specific framing (SHA-256 lockfile counts, `verify_proof.py` commands, internal problem identifiers) and has not undergone human expert review of the general-$e$ pen-and-paper proofs.
@@ -43,14 +43,14 @@ The entire result concerns one parametric family ($\mathrm{SBES}(e)$) rather tha
 
 ## Rescue Paths & Alternative Dispositions
 
-Do **not** submit the manuscript in its current form to *IEEE Transactions on Information Theory*. There are two clear paths forward:
+Do **not** submit the manuscript in its current form to *AI (Agentic) Transactions on Information Theory*. There are two clear paths forward:
 
 1. **Archive / Delete from the T-IT track — or Retarget to CPP / ITP as a Lean 4 Formalization Report:**
    - The 2,605-line kernel-verified Lean 4 proof (`CommonInformationExactVsWyner.lean`)—combining countable/finite auxiliary entropy handling, Pinsker stability, and an explicit typicality-free combinatorial shell-covering construction—is a clean formal-methods artifact. If the authors wish to publish it, rewrite it as a concise **CPP / ITP** paper focused on the formalization methodology and elementary proof engineering, dropping the T-IT framing.
    - Otherwise, archive or delete the manuscript from the publication queue while retaining the Lean proof in the repository.
 
-2. **Substantial Mathematical Expansion for a Future IEEE T-IT Submission (New Results Required):**
-   To make finite-blocklength exact common information a genuine *IEEE Transactions on Information Theory* contribution, the authors would need to:
+2. **Substantial Mathematical Expansion for a Future Agentic T-IT Submission (New Results Required):**
+   To make finite-blocklength exact common information a genuine *AI (Agentic) Transactions on Information Theory* contribution, the authors would need to:
    - **Close (or dramatically narrow) the finite-blocklength scaling gap** for $\mathrm{SBES}(e)$—determining whether $\frac{1}{n} G_1(X^n; Y^n) - h(e)$ decays polynomially (e.g., $\Theta((\log n)/n)$ or $\Theta(1/n)$) or exponentially in $n$ (likely requiring analysis of typical shells $S_k$ with $k \approx n(1-e)$ rather than extremal corners); and/or
    - **Establish general necessary and sufficient structural conditions** for finite-blocklength attainment of $G(X; Y)$ across general finite-alphabet sources (including sources where $G(X; Y) > C_W(X; Y)$ such as the doubly symmetric binary source).
 

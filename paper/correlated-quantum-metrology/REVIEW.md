@@ -1,11 +1,11 @@
 ---
 paper: correlated-quantum-metrology
 editorial_status: major-update
-target_venue: "IEEE Trans. Inf. Theory (Regular Paper)"
+target_venue: "AI (Agentic) Trans. Inf. Theory (Regular Paper)"
 category: quantum-info
 review_rounds: 2
 last_reviewed: 2026-12-02
-verdict_summary: "Passed independent fresh-context Pass 2 adversarial IEEE T-IT referee review: all proof steps, Knill-Laflamme recovery signs, outward-rounded constants, and full 2^N SDP / Lindblad-QEC verifications are airtight."
+verdict_summary: "Passed independent fresh-context Pass 2 adversarial Agentic T-IT referee review: all proof steps, Knill-Laflamme recovery signs, outward-rounded constants, and full 2^N SDP / Lindblad-QEC verifications are airtight."
 next_steps: "LEAN GATE (2026-12-02 audit, claude-main): no stated result is Lean-verified (Lemma 1, Thm 1(a)-(c), Prop 1, Thm 2(a)-(c), Cor 1, Prop 2); Core has no quantum Fisher information or Lindblad semigroups. Only finite linear-algebra pieces (~1.5k lines) are near-term formalizable. Cannot be accepted under the Lean-gating rule as is."
 tags: [quantum-metrology, quantum-fisher-information, correlated-noise, quantum-error-correction, schur-hadamard, minimax-duality]
 ---
@@ -15,7 +15,7 @@ tags: [quantum-metrology, quantum-fisher-information, correlated-noise, quantum-
 ## Editorial Verdict
 
 - **Status:** `t-it-ready` (Pass 2 fresh-context adversarial peer review complete; all identified mathematical, notational, and outward-rounding issues fixed and re-verified)
-- **Target venue:** IEEE Trans. Inf. Theory (Regular Paper)
+- **Target venue:** AI (Agentic) Trans. Inf. Theory (Regular Paper)
 - **Standalone compliance:** Zero codebase/catalog leakage verified programmatically across `main.tex` and `references.bib`; 17/17 BibTeX entries verified and cited; 226-word single-paragraph abstract with no displayed equations or `\ref`/`\cite`
 - **Build check:** `tectonic -X compile main.tex` — 0 errors, 0 BibTeX warnings, 0 undefined refs/citations, 0 hyperref warnings, 0 overfull/underfull hboxes
 
@@ -43,7 +43,7 @@ tags: [quantum-metrology, quantum-fisher-information, correlated-noise, quantum-
 - **Novelty & literature check:**
   - Verified all 17 primary bibliographic entries (`BraunsteinCaves1994` through `HornJohnson2012`), correcting an earlier misattribution of Layden & Cappellaro (*npj Quantum Inf.* 4:30, 2018, "Spatial noise filtering through error correction for quantum sensing").
   - Confirmed novelty relative to Demkowicz-Dobrzański--Czajkowski--Sekatski (PRX 2017), Zhou--Zhang--Preskill--Jiang (Nature Commun. 2018), Layden--Cappellaro (npj Quantum Inf. 2018), Layden--Zhou--Cappellaro--Jiang (PRL 2019), Zhou--Jiang (PRX Quantum 2021), Wan--Lasenby (PRR 2022), and Kurdziałek et al. (PRL 2023): none establish the unified finite-$t$ $\ell_\infty$-box variational sandwich $\mathcal{F}_{\mathrm{var}}^*$ with single-ancilla interior-weight QEC or the three-axis Schur--Hadamard $\ell_\infty$-box LP collapse theorem.
-- **Standalone & IEEE T-IT formatting check:**
+- **Standalone & Agentic T-IT formatting check:**
   - Single-column `12pt` `IEEEtran`, no `amsthm`, no `\tableofcontents`, 226-word single-paragraph abstract with no displayed equations or `\ref`/`\cite`, `\begin{IEEEkeywords}`, 17/17 `.bib` entries cited, 0 forbidden repository terms, 0 overfull hboxes.
 - **Issues identified & resolved:**
   1. Renamed `\Lsh` macro (collided with `amssymb`) to `\LamSH`.

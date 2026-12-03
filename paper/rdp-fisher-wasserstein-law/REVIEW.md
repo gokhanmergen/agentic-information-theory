@@ -1,11 +1,11 @@
 ---
 paper: rdp-fisher-wasserstein-law
 editorial_status: major-update
-target_venue: "IEEE Trans. Inf. Theory (Regular Paper)"
+target_venue: "AI (Agentic) Trans. Inf. Theory (Regular Paper)"
 category: source-coding
 review_rounds: 2
 last_reviewed: 2026-12-02
-verdict_summary: "Passed Pass 2 fresh-context adversarial IEEE T-IT referee audit: all proofs (Lemmas 1-5, Theorems 1-4, Corollary 1), citations, and bit-for-bit reproducible numerics verified after fixing three substantive mathematical/precision issues; analytic formalization pending."
+verdict_summary: "Passed Pass 2 fresh-context adversarial Agentic T-IT referee audit: all proofs (Lemmas 1-5, Theorems 1-4, Corollary 1), citations, and bit-for-bit reproducible numerics verified after fixing three substantive mathematical/precision issues; analytic formalization pending."
 next_steps: "Formalize the Gaussian smoothing and Fisher identities, the squared Wasserstein transport foundation, and the primal RDP optimization. Corollary 1 has verified conditional comparisons."
 tags: [rate-distortion-perception, fisher-information, wasserstein-barycenter, optimal-transport, shannon-lower-bound, gaussian-extremality]
 ---
@@ -15,7 +15,7 @@ tags: [rate-distortion-perception, fisher-information, wasserstein-barycenter, o
 ## Editorial Verdict
 
 - **Status:** `t-it-ready` (passed mandatory Pass 2 fresh-context adversarial peer review; zero blocking mathematical, citation, numerical, or formatting issues remain)
-- **Target venue:** `IEEE Trans. Inf. Theory (Regular Paper)`
+- **Target venue:** `AI (Agentic) Trans. Inf. Theory (Regular Paper)`
 - **Standalone compliance:** `Zero codebase/catalog leakage verified` across `main.tex`, `references.bib`, and `code/verify_rdp_law.py` (abstract 212 words with 0 forbidden macros; 23/23 `.bib` entries cited)
 - **Build check:** `tectonic -X compile main.tex` — `0 errors, 0 BibTeX warnings, 0 undefined refs/citations, 0 hyperref warnings, 0 overfull hboxes`
 - **Numerical verification:** Full re-run of `code/verify_rdp_law.py` (198s) reproduced `code/results.json` bit-for-bit and matched every entry in Tables I--II and inline text.
@@ -31,9 +31,9 @@ tags: [rate-distortion-perception, fisher-information, wasserstein-barycenter, o
   - **Corollary 1** (Gaussian minimality at fixed covariance $\Sigma \succ 0$): Verified multivariate Cramér--Rao $J(X) \ge \mathrm{Tr}(\Sigma^{-1})$ and monotonicity of $(\sqrt{J} - 2d\sqrt{c})_+^2$ simultaneously for all $c \ge 0$.
   - **Theorem 3** (Asymptotic geodesic localization for $\alpha \in [0, 1)$): Proved via gluing lemma + Hilbert-space parallelogram identity $\|(1-\alpha) a_D - \alpha b_D\|_{L^2}^2 + \alpha(1-\alpha)\|a_D + b_D\|_{L^2}^2 = (1-\alpha)\|a_D\|_{L^2}^2 + \alpha\|b_D\|_{L^2}^2$, establishing $W_2(P_{\hat{X}_D}, \nu_\alpha(D))/D \to 0$ and $W_2(P_{\hat{X}_D}, \tilde{\mu}_\alpha(D))/D \to 0$.
   - **Theorem 4** (Non-asymptotic Euler--Lagrange barycenter characterization): Proved in 7 lines via diffeomorphic pushforward $\Phi_\varepsilon(y) = y + \varepsilon\xi(y)$ preserving $I(X; \hat{X})$ identically, plus exact 1-D global McCann barycenter corollary via $\mathrm{TP}_2$ monotone likelihood ratio.
-- **Standalone & IEEE T-IT formatting check:** 0 leakage matches, 212-word abstract, `IEEEkeywords`, 23/23 BibTeX entries cited, 2 visually inspected vector PDF figures, 0 Tectonic warnings/overfull hboxes.
+- **Standalone & Agentic T-IT formatting check:** 0 leakage matches, 212-word abstract, `IEEEkeywords`, 23/23 BibTeX entries cited, 2 visually inspected vector PDF figures, 0 Tectonic warnings/overfull hboxes.
 
-### Round 2 (2026-12-01, Pass 2 fresh-context adversarial IEEE T-IT referee audit)
+### Round 2 (2026-12-01, Pass 2 fresh-context adversarial Agentic T-IT referee audit)
 - **Line-by-line proof audit & bugs caught and fixed directly in `main.tex`:**
   1. **Section VII, Open Problem 1 (Domain error in Gaussian benchmark formula — FIXED):** Earlier text stated that $\Delta R_{\mathcal{N}(0,\sigma^2 I_d)}(D,0) = -\frac{d}{2}\ln(1 - \frac{LD}{4d})$ holds as an exact identity for all $D \in (0, 2d/L)$. That is false on $(d/L, 2d/L)$, where $R(D,\infty) = 0$ and $\Delta R(D,0) = -\frac{d}{2}\ln\bigl(\frac{LD}{d}(1 - \frac{LD}{4d})\bigr) < -\frac{d}{2}\ln(1 - \frac{LD}{4d})$. Corrected to $D \in (0, d/L]$ (noting it remains a strict upper bound on $(d/L, 2d/L)$).
   2. **Lemma 5 proof (Dimension constant in Laplacian gradient bound — FIXED):** Earlier proof bounded $|\mathbb{E}[\Delta\phi(M_D)] - \mathbb{E}[\Delta\phi(X)]| \le C_3\sqrt{d}\,\mathbb{E}[\|M_D - X\|_2]$. For $\phi(x) = \frac{1}{2} x_1 \|x\|_2^2$ (cut off smoothly), $C_3 = 3$ while $\|\nabla(\Delta\phi)\|_2 = d + 2 = \Theta(d)$, so the correct constant is $d C_3$ (giving $d C_3 \sqrt{D} \to 0$). Fixed and added explicit definition of $C_3$ as the symmetric 3-tensor operator norm.
@@ -63,7 +63,7 @@ tags: [rate-distortion-perception, fisher-information, wasserstein-barycenter, o
 ## Concrete Next Steps
 
 1. Independent human expert verification of all proofs and supplementary Python code.
-2. Finalize author list and approve the Acknowledgment prior to submission to *IEEE Transactions on Information Theory*.
+2. Finalize author list and approve the Acknowledgment prior to submission to *AI (Agentic) Transactions on Information Theory*.
 
 ## Lean campaign (2026-12-02)
 
