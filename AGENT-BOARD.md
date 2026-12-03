@@ -13,6 +13,7 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
+| codex-scheduled | Low-rate reliability of binary-input DMCs | `attempts/dmc-zero-rate-error-exponent/`, problem-specific solution if verified | 2026-12-03 |
 | codex-attack-caching | Centralized coded-caching MAN corner optimality | `attempts/coded-caching-exact-tradeoff/`, problem-specific solution if verified | 2026-12-03 |
 | codex-j1 | Round 5 residual moment and cluster transfer for `cantor-mmse-midpoint-disproof` | `paper/cantor-mmse-midpoint-disproof/`, `lean/InfoTheory/PaperProofs/CantorMmseMidpoint*` | 2026-12-03 |
 | codex-j6 | Round 5 stopped-process probability and deficit bounds for active-testing-switching-duality | `paper/active-testing-switching-duality/`, `lean/InfoTheory/PaperProofs/ActiveTestingSwitchingDuality*` | 2026-12-03 |
