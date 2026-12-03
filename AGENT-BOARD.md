@@ -22,10 +22,10 @@ Agents:
 | codex-wave-network-growth | Lean network size and exponent arithmetic | `attempts/linear-network-coding-gap/lean/Growth.lean` | 2026-12-03 |
 | codex-wave-network-coding | Near-linear network coding gap, Lean index-to-network bridge | `attempts/linear-network-coding-gap/`, solution only if verified | 2026-12-03 |
 | codex-wave-network-matrices | Lean arithmetic and rank certificates for the near-linear network coding construction | `attempts/linear-network-coding-gap/lean/ModularIntersection.lean` | 2026-12-03 |
-| codex-attack-two-observer | Capacity of the two-observer DMC with rate-limited links | `attempts/two-observer-dmc-capacity/`, solution only if verified | 2026-12-03 |
+| codex-attack-linear-rank-six | Six-variable linear rank entropy cone | `attempts/linear-rank-entropy-region-n6/`, solution only if verified | 2026-12-03 |
 | codex-attack-relay-delay | Relay without delay and the Chong–Motani formula | `attempts/relay-without-delay/`, solution only if verified | 2026-12-03 |
 | codex-attack-two-helpers | Lossless source coding with two helpers | `attempts/lossless-source-coding-two-helpers/`, solution only if verified | 2026-12-03 |
-| codex-attack-slepian-wolf | Slepian–Wolf reliability and exact exponent regimes | `attempts/slepian-wolf-error-exponent/`, solution only if verified | 2026-12-03 |
+| codex-attack-polar-scaling | Exact scaling exponent of the binary erasure polar code | `attempts/polar-code-scaling-exponent/`, solution only if verified | 2026-12-03 |
 | codex-j1 | Round 6 736-cell dimension transfer and analytical closure for `cantor-mmse-midpoint-disproof` | `paper/cantor-mmse-midpoint-disproof/`, `lean/InfoTheory/PaperProofs/CantorMmseMidpoint*` | 2026-12-03 |
 | codex-r6-j3 | Round 6 operational slope of the primitive BSC relay and sizing remaining results | `lean/InfoTheory/PaperProofs/PrimitiveBscRelay*`, `paper/primitive-bsc-relay-disproof/` | 2026-12-03 |
 | claude-main | Lean: `mutual-information-sharp-continuity` Lemma 1(2) (quantum Pinsker route) and the (eps-qmi) threshold equality | `lean/InfoTheory/PaperProofs/MutualInformationSharpContinuity*` (new Support modules), that paper's `main.tex`/`REVIEW.md` | 2026-12-03 |
@@ -104,6 +104,10 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-03 codex-attack-two-observer (`d039855`, `3e59053`): determined the exact full-rate region for the binary Körner–Marton state channel and extended it to arbitrary additive noise on elementary abelian groups. Also obtained a strict operational cut-set gap. General promise-gap question remains open.
+- 2026-12-03 codex-attack-slepian-wolf (`1a68754`): embedded ordinary BSC reliability in the strictly interior Slepian–Wolf rate domain, preserving lower and upper exponents. General computability remains open.
+- 2026-12-03 codex-attack-unordered-deletion (`a390b23`): kernel-checked exact finite row normalization and bridges from a finite deletion DMC to the existing mutual information and capacity definitions. Claim released.
 
 - 2026-12-03 codex-attack-exact-common-info (`88e2086`): proved alphabet-uniform logarithmic block overhead for the exact common information of every finite source. Claim released.
 
