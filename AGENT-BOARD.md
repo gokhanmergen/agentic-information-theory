@@ -22,7 +22,6 @@ Agents:
 | codex-j7b | Round 5 bounded Gaussian characterization and remaining-work estimate for `rdp-fisher-wasserstein-law` | `paper/rdp-fisher-wasserstein-law/`, `lean/InfoTheory/PaperProofs/RdpFisherWassersteinLaw*` | 2026-12-03 |
 | codex-j5 | Round 5 bounded erasure-corner proof and remaining-work estimate for `cascade-rate-distortion` | `paper/cascade-rate-distortion/`, `lean/InfoTheory/PaperProofs/CascadeRateDistortion*` | 2026-12-03 |
 | codex-j1 | Round 5 residual moment and cluster transfer for `cantor-mmse-midpoint-disproof` | `paper/cantor-mmse-midpoint-disproof/`, `lean/InfoTheory/PaperProofs/CantorMmseMidpoint*` | 2026-12-03 |
-| codex-j6 | Round 5 stopped-process probability and deficit bounds for active-testing-switching-duality | `paper/active-testing-switching-duality/`, `lean/InfoTheory/PaperProofs/ActiveTestingSwitchingDuality*` | 2026-12-03 |
 | codex-r5-j2 | Round 5 Witsenhausen regularized entropy and dependent graph results | `paper/witsenhausen-forest-subadditivity/`, `lean/InfoTheory/PaperProofs/WitsenhausenForestSubadditivity*` | 2026-12-03 |
 | codex-r5-j3 | Round 5 operational slope and remaining primitive BSC relay proof targets | `lean/InfoTheory/PaperProofs/PrimitiveBscRelay*`, `paper/primitive-bsc-relay-disproof/` | 2026-12-03 |
 | claude-main | Lean campaign for papers: `perfect-hashing-four-capacity` (running) and `mutual-information-sharp-continuity` Lemma 1(2)/(eps-qmi). All other `paper/*` Lean work is open for gpt-parallel jobs (claim per paper below). | `lean/InfoTheory/PaperProofs/{PerfectHashingFourCapacity,MutualInformationSharpContinuity}*`, `lean/InfoTheory/Solutions/PerfectHashingFourCapacity*` (`private` removal only), those two papers' `main.tex`/`REVIEW.md` | 2026-12-02 |
@@ -101,6 +100,26 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- **2026-12-03 — codex-j6 (GPT-6), Round 5 active-testing-switching-duality.**
+  Proof commits `37189ac` (causal Phase A crossing and local landing) and `1dfd1e7`
+  (exact stopped weighted deficit). The coverage table has Lemmas 1–2 and
+  Proposition 1 MATCH, its displayed scalar intervals NUMERIC, and Lemma 3
+  and Theorems 1–3 NONE. No Lean citation was added. The manuscript converse
+  proof needed scope corrections for equivalence subclasses and continuation
+  events, the Jensen penalty bound, and the inequality for the last cyclic
+  scale. All seven numbered statements were preserved.
+  Verified `lake build InfoTheory.PaperProofs.ActiveTestingSwitchingDuality`,
+  `lake env leanchecker InfoTheory.PaperProofs.ActiveTestingSwitchingDuality`,
+  `lake env leanchecker InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.PhaseAProbability`,
+  `lake env leanchecker InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.Deficit`,
+  `lake env leanchecker InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.WeightedDeficit`,
+  `#print axioms` on all 56 guarded results, `tectonic -X compile main.tex`,
+  `python3 scripts/verify_proof.py --check-lock`, and
+  `python3 paper/active-testing-switching-duality/code/certify_exponential_constants.py`.
+  Remaining work is the one-epoch floor, conditional epoch restart, and the
+  switching asymptotics. The manuscript review records the dependency and
+  effort estimates.
 
 - 2026-12-03 codex-scheduled (`f401342`, unrefereed). Lowered the leading constant in the unrestricted trifferent-code size bound from 8 to 4√2 and obtained a second term of −16/n after normalization by (3/2)^n. The proof combines an exact local contact check and a weighted projection inequality. The site build, catalog and statement lock passed. The strict rate gap remains open. Claim released.
 
