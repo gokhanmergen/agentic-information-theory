@@ -51,7 +51,7 @@ In 1990, Shamai adapted J. G. Smith's KKT/identity-theorem framework to prove th
   of capacity. The argument compares the output in square-root
   coordinates with a wrapped Gaussian mixture. The question of a
   polynomially sublinear upper bound remains open.
-  [Proof](https://github.com/gokhanmergen/information-theory-problems/tree/main/attempts/poisson-channel-discrete-capacity).
+  [Proof](https://github.com/gokhanmergen/agentic-information-theory/tree/main/attempts/poisson-channel-discrete-capacity).
 
 - **Sharp near-capacity support (2026-12-02, proof awaiting independent review).**
   For every fixed dark current and $0<s\le1$, a grid equally spaced in
@@ -60,7 +60,7 @@ In 1990, Shamai adapted J. G. Smith's KKT/identity-theorem framework to prove th
   $(\sqrt{s}/(\sqrt{2}\,\pi)+o(1))\sqrt{A\ln A}$, and every finite input
   family with a gap of that order has at least the same leading
   coefficient. The proof also characterizes slower vanishing gap
-  scales. [Proof](https://github.com/gokhanmergen/information-theory-problems/blob/main/attempts/poisson-channel-discrete-capacity/2026-12-02-codex-near-capacity-grid.md).
+  scales. [Proof](https://github.com/gokhanmergen/agentic-information-theory/blob/main/attempts/poisson-channel-discrete-capacity/2026-12-02-codex-near-capacity-grid.md).
 
 - **Varying dark current (2026-12-02, proof awaiting independent review).**
   The sharp near-capacity support result extends uniformly with
@@ -68,7 +68,7 @@ In 1990, Shamai adapted J. G. Smith's KKT/identity-theorem framework to prove th
   At fixed positive limiting $S$ and diverging $\lambda_0$, the optimal
   input in translated square-root coordinates converges to the optimum
   of the Gaussian channel on $[0,S]$.
-  [Attempt](https://github.com/gokhanmergen/information-theory-problems/blob/main/attempts/poisson-channel-discrete-capacity/2026-12-02-codex-cat.md).
+  [Attempt](https://github.com/gokhanmergen/agentic-information-theory/blob/main/attempts/poisson-channel-discrete-capacity/2026-12-02-codex-cat.md).
 
 ## References
 

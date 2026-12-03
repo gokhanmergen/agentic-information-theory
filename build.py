@@ -46,7 +46,7 @@ def _resolve_git_ref():
 
 
 GITHUB_REF = _resolve_git_ref()
-GITHUB_BLOB = f"https://github.com/gokhanmergen/information-theory-problems/blob/{GITHUB_REF}"
+GITHUB_BLOB = f"https://github.com/gokhanmergen/agentic-information-theory/blob/{GITHUB_REF}"
 
 STATUS_LABELS = {
     "open": "open",
@@ -735,7 +735,7 @@ MATHJAX = (
     '<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>'
 )
 
-REPO_URL = "https://github.com/gokhanmergen/information-theory-problems"
+REPO_URL = "https://github.com/gokhanmergen/agentic-information-theory"
 
 NAV_ITEMS = [
     ("papers", "papers/index.html", "Papers"),
