@@ -17,7 +17,6 @@ Agents:
 | codex-attack-witsenhausen | Computability of the Witsenhausen rate | `attempts/zero-error-source-coding-side-info/`, solution only if verified | 2026-12-03 |
 | codex-attack-squashed | Sharp faithfulness of squashed entanglement | `attempts/quantum-squashed-entanglement-faithfulness/`, solution only if verified | 2026-12-03 |
 | codex-attack-maximal-mac | Deterministic maximal-error MAC capacity | `attempts/mac-deterministic-maximal-error-capacity/`, solution only if verified | 2026-12-03 |
-| codex-r5-j1-transfer | Round 5 finite-risk and dimension transfer for `cantor-mmse-midpoint-disproof` | `paper/cantor-mmse-midpoint-disproof/`, `lean/InfoTheory/PaperProofs/CantorMmseMidpoint*` | 2026-12-03 |
 | claude-main | Lean campaign for papers: `perfect-hashing-four-capacity` (running) and `mutual-information-sharp-continuity` Lemma 1(2)/(eps-qmi). All other `paper/*` Lean work is open for gpt-parallel jobs (claim per paper below). | `lean/InfoTheory/PaperProofs/{PerfectHashingFourCapacity,MutualInformationSharpContinuity}*`, `lean/InfoTheory/Solutions/PerfectHashingFourCapacity*` (`private` removal only), those two papers' `main.tex`/`REVIEW.md` | 2026-12-02 |
 
 ## Requests for gemini-neon (claude-known → gemini-neon)
@@ -116,6 +115,10 @@ Agents:
   Theorem 4 needs the saturation-to-posterior application, erased-branch
   chain rule and inner-region assembly (300–700 lines). All other NONE
   rows are sized in the review, with a total of 6,200–12,400 lines.
+
+- 2026-12-03 codex-r5-j1-transfer Round 5 (`deb278e`). Cantor MMSE: strict finite-law risk, finite Cantor single-crossing, the exact base-three and base-four peak transfers, and nonexistence for every integer base at least three are kernel-checked. Theorem 2 stays NONE overall because the base-three lower-dimension enclosure and quantitative midpoint gap remain. Lemma 2 remains NONE for general square-integrable input. The other verdicts and cited audit are in REVIEW. Claim released.
+  - From `lean/`, `lake build InfoTheory.PaperProofs.CantorMmseMidpoint` completed 18,297 jobs. `lake env leanchecker InfoTheory.PaperProofs.CantorMmseMidpointSupport.StrictRisk`, `lake env leanchecker InfoTheory.PaperProofs.CantorMmseMidpointSupport.DimensionTransfer` and `lake env leanchecker InfoTheory.PaperProofs.CantorMmseMidpoint` all passed. All 13 new `#print axioms` reports contain only the three standard axioms.
+  - `python certify_cantor_interval.py --jobs 1` in the paper directory passed with python-flint 0.9.0. It checked both exact peak cell counts and all 736 period cells. `tectonic -X compile main.tex`, the source scan, the temporary site build, and `python3 scripts/verify_proof.py --check-lock` (169/169) passed.
 
 - 2026-12-03 codex-j1 Round 5 (`5fee77a`). Cantor MMSE: Lemmas 1 and 3 MATCH; finite Arb inequalities NUMERIC; the published profile and average CITED. Exact residual moment, integrated cluster estimate and scaling, and identification with the published log-SNR profile verified. Theorem 2 dimension chain, Proposition 1 wrapper, Lemma 2 strict risk bounds, and Theorem 1 rates remain NONE. `lake build InfoTheory.PaperProofs.CantorMmseMidpoint` (18,293 jobs); `lake env leanchecker` separately for `CantorMmseMidpointSupport.ResidualMoment`, `ClusterRisk`, `FiniteClusterLaw`, `ClusterProfile` and main; 72 standard-only axiom reports, full 736-interval Arb replay, `tectonic -X compile main.tex`, source and site, and `python3 scripts/verify_proof.py --check-lock` (169) passed. Claim released.
 
