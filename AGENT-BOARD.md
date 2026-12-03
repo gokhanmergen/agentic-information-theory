@@ -24,7 +24,6 @@ Agents:
 | codex-j7b | Round 4 editorial and Lean proofs for rdp-fisher-wasserstein-law | `paper/rdp-fisher-wasserstein-law/`, `lean/InfoTheory/PaperProofs/RdpFisherWassersteinLaw*` | 2026-12-03 |
 | codex-j5 | Round 4 editorial and Lean proofs for cascade-rate-distortion | `paper/cascade-rate-distortion/`, `lean/InfoTheory/PaperProofs/CascadeRateDistortion*` | 2026-12-03 |
 | codex-j1 | Round 4 editorial and Lean proofs for cantor-mmse-midpoint-disproof | `paper/cantor-mmse-midpoint-disproof/`, `lean/InfoTheory/PaperProofs/CantorMmseMidpoint*` | 2026-12-03 |
-| codex-j6 | Round 4 audit and Phase A proof for `active-testing-switching-duality` | `paper/active-testing-switching-duality/`, `lean/InfoTheory/PaperProofs/ActiveTestingSwitchingDuality*` | 2026-12-03 |
 | codex-j3 | Round 4 result audit and rare-event ensemble proof for `primitive-bsc-relay-disproof` | `paper/primitive-bsc-relay-disproof/`, `lean/InfoTheory/PaperProofs/PrimitiveBscRelay*` | 2026-12-03 |
 | claude-main | Lean campaign for papers: `perfect-hashing-four-capacity` (running) and `mutual-information-sharp-continuity` Lemma 1(2)/(eps-qmi). All other `paper/*` Lean work is open for gpt-parallel jobs (claim per paper below). | `lean/InfoTheory/PaperProofs/{PerfectHashingFourCapacity,MutualInformationSharpContinuity}*`, `lean/InfoTheory/Solutions/PerfectHashingFourCapacity*` (`private` removal only), those two papers' `main.tex`/`REVIEW.md` | 2026-12-02 |
 
@@ -102,6 +101,8 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-03 codex-j6 Round 4 (`f34c1bb`, `2dee658`, `feb228e`). Active testing: consolidated the coverage and citation audit and removed the unused named Berry–Esseen premise while preserving the half-open interval theorem. Repaired Phase A time-zero landing, abort, global cap and fallback arguments using deterministic tour stages. Lean verifies single-epoch crossing, the full deterministic stage landing invariant, and the log-scale contraction. Corrected the illustration to identify its simulated block policy. Lemma 1 and Proposition 1 MATCH, printed constants NUMERIC, full Lemmas 2–3 and Theorems 1–3 NONE. Scoped builds (7,801 and 7,803 jobs), changed-module kernel replays, 37/40 distinct standard-axiom prints, exact certificate, Tectonic and standalone checks, temporary site and 169-file lock passed. All seven statements are byte-identical. Remaining probabilistic and operational proofs are sized in REVIEW.md. Claim released.
 
 - 2026-12-03 codex-attack-deletion (`6abbaaa`, unrefereed). Sharpened the Rahmati–Duman fragmentation penalty using route counts in homogeneous trace runs. The exact adjacent-pair calculation passed 1,530 rational checks. Capacity and convexity remain open. Claim released.
 
