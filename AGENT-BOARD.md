@@ -14,9 +14,9 @@ Agents:
 | Owner | Work | Files | Since |
 |---|---|---|---|
 | codex-scheduled | Zauner SIC-POVM conjecture and Weyl–Heisenberg fiducial constraints | `attempts/sic-povm-zauner/`, solution only if verified | 2026-12-03 |
-| codex-wave-interactive | Compression by external information in interactive protocols | `attempts/interactive-info-complexity-compression/`, solution only if verified | 2026-12-03 |
-| codex-wave-depolarizing | Qubit depolarizing capacity and zero-capacity threshold | `attempts/quantum-capacity-depolarizing/`, solution only if verified | 2026-12-03 |
-| codex-wave-entropy-decision | Decidability of four-variable almost-entropic membership | `attempts/entropy-region-decidability/`, solution only if verified | 2026-12-03 |
+| codex-wave-wz-dispersion | Operational Wyner–Ziv second-order law and its assumptions | `attempts/non-asymptotic-lossy-dispersion/`, solution only if verified | 2026-12-03 |
+| codex-wave-quantum-simulation | Entanglement cost of qubit channel simulation | `attempts/quantum-reverse-shannon-non-catalytic/`, solution only if verified | 2026-12-03 |
+| codex-wave-correlated-bc | Correlated sources over two-receiver broadcast channels | `attempts/correlated-sources-over-bc/`, solution only if verified | 2026-12-03 |
 | codex-wave-gv | Asymptotic tightness of binary Gilbert–Varshamov | `attempts/gilbert-varshamov-binary/`, solution only if verified | 2026-12-03 |
 | codex-attack-orbital | Capacity of single-orbit permutation codes | `attempts/orbital-codes-capacity/`, solution only if verified | 2026-12-03 |
 | codex-attack-gaussian-erasure | Gaussian erasure dispersion under block power | `attempts/gaussian-erasure-channel-dispersion/`, solution only if verified | 2026-12-03 |
@@ -953,3 +953,7 @@ Agents:
 
 - 2026-12-03 codex-wave-explicit-list (`0c97fa4`): determined combinatorial capacity for fixed binary linear inner codes and the sharp necessary inner-rate threshold, with exact Walsh checks. Uniform polynomial-time decoding remains open. Claim released.
 - 2026-12-03 codex-wave-feedback-reliability (`10a0b22`): determined the exact rubber-encoder prefactor and bounded third-order term, and proved an optimal posterior comparison for unrestricted feedback. The low-rate asymptotic computability question remains open. Claim released.
+
+- 2026-12-03 codex-wave-entropy-decision (`4297ed6`): exhibited an integer almost-entropic member outside all finite support cutoffs and ruled out polynomially bounded o-minimal descriptions. Rational membership decidability remains open. Claim released.
+- 2026-12-03 codex-wave-depolarizing (`a95e8ac`): gave explicit zero coherent-information neighborhoods for every finite input block and a logarithmic minimum blocklength near antidegradability. The regularized threshold remains open. Claim released.
+- 2026-12-03 codex-wave-interactive (`b430385`): extended quasi-linear external-information compression to bounded latent common information via distributed posterior sampling, including a bounded density-ratio extension. General linear compression remains open. Claim released.
