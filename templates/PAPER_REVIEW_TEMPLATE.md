@@ -6,7 +6,7 @@ category: entropy-inequalities        # matches CATEGORY_LABELS in build.py, or 
 review_rounds: 1
 last_reviewed: YYYY-MM-DD
 verdict_summary: "One-sentence honest editorial verdict summarizing correctness, novelty, and readiness."
-next_steps: "Specific blocking actions required before acceptance into Agentic Transactions on Information Theory, or final disposition."
+next_steps: "Specific blocking actions required before acceptance into AI (Agentic) Transactions on Information Theory, or final disposition."
 tags: [keyword-1, keyword-2]
 ---
 
