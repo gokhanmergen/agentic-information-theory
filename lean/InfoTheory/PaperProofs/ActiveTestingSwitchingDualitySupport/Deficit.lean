@@ -86,7 +86,8 @@ private theorem HasCausalLaw.isProbabilityMeasure {trace : CausalTrace Ω R Y} {
     ← Measure.map_apply (trace.measurable_atTime 0) MeasurableSet.univ, h.seed_law]
   exact policy.seed_probability.measure_univ
 
-private theorem logLikelihood_eq_sum [Countable A] (trace : CausalTrace Ω R Y) (policy : CausalPolicy R Y A)
+/-- The finite-history LLR is the sum of the sampled single-action LLRs. -/
+theorem logLikelihood_eq_sum [Countable A] (trace : CausalTrace Ω R Y) (policy : CausalPolicy R Y A)
     (P Q : Kernel A Y) [IsMarkovKernel P] [IsMarkovKernel Q] (n : ℕ) (ω : Ω) :
     policy.logLikelihood P Q n (trace.atTime n ω) =
       ∑ j ∈ Finset.range n, trace.sampledReward policy (CausalPolicy.actionLogRatio P Q) j ω := by

@@ -246,13 +246,13 @@ For each integer $r \in \{0, 1, \dots, R\}$, define the $r$-capped deterministic
 \begin{equation*}
   F^{(r)}(C, a, \mathbf{g}) \;:=\; \inf_{\calT \text{ for } (C, a, \mathbf{g})} \sum_{i \in C} \pi_i\, \min\!\bigl(J_i(\calT; \kappa),\; r\,\kappa\, c_{\min}\bigr).
 \end{equation*}
-Note that $F^{(0)} \equiv 0$, while for every $\mathbf{g} \in [0, 1]^{C \times [M]}$, $F^{(R)}(C, a, \mathbf{g}) = F(C, a, \mathbf{g})$. Indeed, $F^{(R)} \le F$ is immediate from $\min(J_i, R\kappa c_{\min}) \le J_i$. Conversely, for any KL-feasible tree $\calT$ for $(C, a, \mathbf{g})$, write $J_i := J_i(\calT; \kappa)$: if $J_i \le R\kappa c_{\min}$ for all $i \in C$ then $\sum_{i \in C} \pi_i \min(J_i, R\kappa c_{\min}) = \sum_{i \in C} \pi_i J_i \ge F(C, a, \mathbf{g})$; if instead $J_{i_0} > R\kappa c_{\min}$ for some $i_0 \in C$, then~\eqref{eq:R_cap} and~(B3) yield $\sum_{i \in C} \pi_i \min(J_i, R\kappa c_{\min}) \ge \pi_{i_0} R\kappa c_{\min} \ge \pi_{\min} R\kappa c_{\min} \ge F(C, a, \mathbf{1}) \ge F(C, a, \mathbf{g})$. Moreover, $F^{(r)}$ inherits the exact capped Bellman inequality: for any $\sim_a$-equivalence class $C$, $\tau \ge 0$, and $b \in \calA \setminus \{a\}$,
+Note that $F^{(0)} \equiv 0$, while for every $\mathbf{g} \in [0, 1]^{C \times [M]}$, $F^{(R)}(C, a, \mathbf{g}) = F(C, a, \mathbf{g})$. Indeed, $F^{(R)} \le F$ is immediate from $\min(J_i, R\kappa c_{\min}) \le J_i$. Conversely, for any KL-feasible tree $\calT$ for $(C, a, \mathbf{g})$, write $J_i := J_i(\calT; \kappa)$: if $J_i \le R\kappa c_{\min}$ for all $i \in C$ then $\sum_{i \in C} \pi_i \min(J_i, R\kappa c_{\min}) = \sum_{i \in C} \pi_i J_i \ge F(C, a, \mathbf{g})$; if instead $J_{i_0} > R\kappa c_{\min}$ for some $i_0 \in C$, then~\eqref{eq:R_cap} and~(B3) yield $\sum_{i \in C} \pi_i \min(J_i, R\kappa c_{\min}) \ge \pi_{i_0} R\kappa c_{\min} \ge \pi_{\min} R\kappa c_{\min} \ge F(C, a, \mathbf{1}) \ge F(C, a, \mathbf{g})$. Moreover, $F^{(r)}$ inherits the exact capped Bellman inequality: for any nonempty subset $C$ of a $\sim_a$-equivalence class, $\tau \ge 0$, and $b \in \calA \setminus \{a\}$,
 \begin{equation}\label{eq:capped_bellman}
   \pi(C)\, s(a)\, \tau \;+\; \pi(C)\, \kappa\, c(a, b) \;+\; \sum_{C' \in \calC_b(C)} F^{(r-1)}\bigl(C', b, (\mathbf{g} - \tau\mathbf{D}^a)_+|_{C'}\bigr) \;\ge\; F^{(r)}(C, a, \mathbf{g}),
 \end{equation}
 because for every $i \in C'$, $\min(s(a)\tau + \kappa c(a, b) + J_i^{\mathrm{sub}},\, r\kappa c_{\min}) \le s(a)\tau + \kappa c(a, b) + \min(J_i^{\mathrm{sub}},\, (r-1)\kappa c_{\min})$ since $c(a, b) \ge c_{\min}$.
 
-We prove the following backward-induction claim $\mathcal{I}(r)$ for $r = 0, 1, \dots, R$: fix any $\eta \in (0, 1/(8 M^2 R))$ and $\delta \in (0, 1/(4R))$. Then for every $\sim_a$-equivalence class $C \subseteq [M]$ at action $a \in \calA$, every $\mathbf{g} \in [0, 1]^{C \times [M]}$, and every causal sequential policy $\psi$ starting at $a$ with $\sum_{i \in C} \pi_i \E_i[C_\tau(\psi)/L] \le B$ ($B \ge 1$) and error bounds $\varepsilon_i := \Prb_i[\hat{H} \neq H_i] \le \varepsilon_{\max}$ and $\beta_{ij} := \Prb_j[\hat{H} = H_i] \le \exp(-g_{ij} L + \zeta_L)$ (for all $i \in C, j \neq i$),
+We prove the following backward-induction claim $\mathcal{I}(r)$ for $r = 0, 1, \dots, R$: fix any $\eta \in (0, 1/(8 M^2 R))$ and $\delta \in (0, 1/(4R))$. Then for every nonempty subset $C$ of a $\sim_a$-equivalence class at action $a \in \calA$, every $\mathbf{g} \in [0, 1]^{C \times [M]}$, and every causal sequential policy $\psi$ starting at $a$ with $\sum_{i \in C} \pi_i \E_i[C_\tau(\psi)/L] \le B$ ($B \ge 1$) and error bounds $\varepsilon_i := \Prb_i[\hat{H} \neq H_i] \le \varepsilon_{\max}$ and $\beta_{ij} := \Prb_j[\hat{H} = H_i] \le \exp(-g_{ij} L + \zeta_L)$ for all $i \in C, j \neq i$, with $\zeta_L\ge0$,
 \begin{equation}\label{eq:ind_bound}
   \sum_{i \in C} \pi_i\, \frac{\E_i\bigl[C_{\tau}(\psi)\bigr]}{L} \;\ge\; (1 - \rho_r)\, F^{(r)}\bigl(C, a, (\mathbf{g} - 2r\delta)_+\bigr) \;-\; \xi_r(L, B, \varepsilon_{\max}, \zeta_L),
 \end{equation}
@@ -260,12 +260,15 @@ where $\rho_r := 4 M^2 r \eta$ and $\xi_r(L, B, \varepsilon_{\max}, \zeta_L) \to
 
 \emph{Base case ($r = 0$):} Since $F^{(0)} \equiv 0$ and $C_\tau(\psi) \ge 0$,~\eqref{eq:ind_bound} holds trivially with $\rho_0 = 0$ and $\xi_0 = 0$.
 
-\emph{Inductive step ($r - 1 \to r$, $r \ge 1$):} Suppose $\mathcal{I}(r-1)$ holds. Consider any policy $\psi$ starting at $a$ on a $\sim_a$-equivalence class $C$ with $\sum_{i \in C} \pi_i \E_i[C_\tau(\psi)/L] \le B$. Because $P_i^a = P_j^a =: P_C^a$ for all $i, j \in C$, the observation process and auxiliary coins $\omega$ generated during the initial run on $a$ up to the exit stopping time $\sigma$ (when $\psi$ either stops or switches to some $b(\omega) \in \calA \setminus \{a\}$) have the \emph{identical} probability law $\Prb_C$ under every $i \in C$. Let $\tau_0(\omega) := \sigma(\omega)/L$ be the normalized dwell time at $a$. Partition the sample space of $\omega$ into $A_{\mathrm{stop}} := \{b(\omega) = \mathrm{stop}\}$ and $A_{\mathrm{sw}} := \{b(\omega) \in \calA \setminus \{a\}\}$.
+\emph{Inductive step ($r - 1 \to r$, $r \ge 1$):} Suppose $\mathcal{I}(r-1)$ holds. Consider any policy $\psi$ starting at $a$ on a nonempty subset $C$ of a $\sim_a$-equivalence class with $\sum_{i \in C} \pi_i \E_i[C_\tau(\psi)/L] \le B$. Because $P_i^a = P_j^a =: P_C^a$ for all $i, j \in C$, the observation process and auxiliary coins $\omega$ generated during the initial run on $a$ up to the exit stopping time $\sigma$ (when $\psi$ either stops or switches to some $b(\omega) \in \calA \setminus \{a\}$) have the \emph{identical} probability law $\Prb_C$ under every $i \in C$. Let $\tau_0(\omega) := \sigma(\omega)/L$ be the normalized dwell time at $a$. Partition the sample space of $\omega$ into $A_{\mathrm{stop}} := \{b(\omega) = \mathrm{stop}\}$ and $A_{\mathrm{sw}} := \{b(\omega) \in \calA \setminus \{a\}\}$.
 
-\emph{Contribution of $A_{\mathrm{stop}}$:} Let $p_0 := \Prb_C[A_{\mathrm{stop}}]$. If $p_0 \le \eta$, we bound its contribution from below by $0$ (losing at most $\eta$ in probability mass). If $p_0 > \eta$, consider the event $A_i := A_{\mathrm{stop}} \cap \{\hat{H} = H_i\}$ for each $i \in C$, which satisfies $\Prb_i[A_i] \ge p_0 - \varepsilon_{\max}$. By Jensen's inequality applied to the conditional change-of-measure identity $\E_i[e^{-S_{ij}(\sigma)} \mid A_i] = \Prb_j[A_i] / \Prb_i[A_i] \le \beta_{ij} / \Prb_i[A_i]$, we obtain
-\begin{equation}\label{eq:cond_kl_stop}
-  \E_i\bigl[\mathbf{1}_{A_i} S_{ij}(\sigma)\bigr] \;\ge\; \Prb_i[A_i]\, \ln\frac{\Prb_i[A_i]}{\beta_{ij}} \;\ge\; (p_0 - \varepsilon_{\max})\bigl(g_{ij} L - \zeta_L - \ln(1/(p_0 - \varepsilon_{\max}))\bigr).
-\end{equation}
+\emph{Contribution of $A_{\mathrm{stop}}$:} Let $p_0 := \Prb_C[A_{\mathrm{stop}}]$. If $p_0 \le \eta$, we bound its contribution from below by $0$ (losing at most $\eta$ in probability mass). If $p_0 > \eta$, consider the event $A_i := A_{\mathrm{stop}} \cap \{\hat{H} = H_i\}$ for each $i \in C$, so $p_0 - \varepsilon_{\max} \le p_i := \Prb_i[A_i] \le p_0$. Take $\varepsilon_{\max} < \eta/2$. By Jensen's inequality and the conditional change-of-measure identity $\E_i[e^{-S_{ij}(\sigma)} \mid A_i] \le \beta_{ij}/p_i$,
+\begin{align}\label{eq:cond_kl_stop}
+  \E_i\bigl[\mathbf{1}_{A_i} S_{ij}(\sigma)\bigr]
+  &\ge p_i g_{ij} L - p_i\bigl(\zeta_L + \ln(1/p_i)\bigr) \notag \\
+  &\ge (p_0 - \varepsilon_{\max})g_{ij} L
+  - p_0\bigl(\zeta_L + \ln(1/(p_0 - \varepsilon_{\max}))\bigr).
+\end{align}
 Meanwhile, $M_{ij}(t) := S_{ij}(t) - t \DKL(P_i^a \| P_j^a)$ is a zero-mean martingale under $\Prb_i$ with $\E_i[M_{ij}(\sigma)^2] = \Var_{P_i^a}(Z_{ij}^a)\,\E_i[\sigma] \le \sigma_{\max}^2 B L / (\pi_{\min} s_{\min})$ by Wald's second identity and~(A2). By Cauchy--Schwarz, $\bigl|\E_i[\mathbf{1}_{A_i} M_{ij}(\sigma)]\bigr| \le \sqrt{p_0}\, \sigma_{\max} \sqrt{B L / (\pi_{\min} s_{\min})}$. Using $\E_i[\mathbf{1}_{A_{\mathrm{stop}}} \sigma] \ge \E_i[\mathbf{1}_{A_i} \sigma]$, dividing~\eqref{eq:cond_kl_stop} by $p_0 L$, and setting $\bar{\tau}_0 := \E_C[\tau_0(\omega) \mid A_{\mathrm{stop}}]$ yields
 \begin{equation*}
   \bar{\tau}_0\, \DKL(P_i^a \| P_j^a) \;\ge\; g_{ij} - \frac{\varepsilon_{\max}}{p_0} - \frac{\zeta_L + \ln(2/\eta)}{L} - O\!\left(\sqrt{\frac{B}{\eta^2 L}}\right) \;\ge\; g_{ij} - 2\delta
@@ -275,11 +278,13 @@ for all sufficiently large $L$, small $\varepsilon_{\max}$, and small $\zeta_L /
   \sum_{i \in C} \pi_i\, \E_i\bigl[\mathbf{1}_{A_{\mathrm{stop}}} s(a)\tau_0(\omega)\bigr] \;=\; p_0\, \pi(C)\, s(a)\, \bar{\tau}_0 \;\ge\; p_0\, F^{(r)}\bigl(C, a, (\mathbf{g} - 2\delta)_+\bigr).
 \end{equation}
 
-\emph{Contribution of $A_{\mathrm{sw}}$:} For each $\omega \in A_{\mathrm{sw}}$, let $b = b(\omega) \in \calA \setminus \{a\}$ and let $\psi^{(\omega)}$ denote the continuation policy after $\sigma$ (which starts at $b$ with conditional error probabilities $\varepsilon_i(\omega) := \Prb_i[\hat{H} \neq H_i \mid \omega]$ and $\beta_{ij}(\omega) := \Prb_j[\hat{H} = H_i \mid \omega]$, and conditional normalized remaining cost $B(\omega) := \sum_{i \in C} \pi_i \E_i[C_{\mathrm{rem}}/L \mid \omega]$). Since $\E_C[\varepsilon_i(\omega)] = \varepsilon_i \le \varepsilon_{\max}$, $\E_C[B(\omega)] \le B$, and by Radon--Nikodym change of measure on $\omega$,
-\begin{equation*}
-  \E_C\bigl[e^{-S_{ij}(\sigma)}\, \beta_{ij}(\omega)\bigr] \;=\; \Prb_j[\hat{H} = H_i] \;=\; \beta_{ij},
-\end{equation*}
-define the good subset $G_{\mathrm{sw}} \subseteq A_{\mathrm{sw}}$ of realizations $\omega$ on which all four conditions hold simultaneously for every $i \in C$ and $j \neq i$: (1) $\varepsilon_i(\omega) \le \sqrt{\varepsilon_{\max}}$; (2) $B(\omega) \le B / \eta$; (3) $e^{-S_{ij}(\sigma)} \beta_{ij}(\omega) \le \beta_{ij} / \eta$; and (4) $S_{ij}(\sigma) - \sigma \DKL(P_i^a \| P_j^a) \le \delta L$. By Markov's inequality on (1)--(3) and Chebyshev's inequality plus Wald's second identity on (4),
+\emph{Contribution of $A_{\mathrm{sw}}$:} For each $\omega \in A_{\mathrm{sw}}$, let $b = b(\omega) \in \calA \setminus \{a\}$ and let $\psi^{(\omega)}$ denote the continuation policy after $\sigma$ (which starts at $b$ with conditional error probabilities $\varepsilon_i(\omega) := \Prb_i[\hat{H} \neq H_i \mid \omega]$ and $\beta_{ij}(\omega) := \Prb_j[\hat{H} = H_i \mid \omega]$, and conditional normalized remaining cost $B(\omega) := \sum_{i \in C} \pi_i \E_i[C_{\mathrm{rem}}/L \mid \omega]$). We have $\E_C[\mathbf{1}_{A_{\mathrm{sw}}}\varepsilon_i(\omega)] \le \varepsilon_{\max}$ and $\E_C[\mathbf{1}_{A_{\mathrm{sw}}}B(\omega)] \le B$. Change of measure on the stopped prefix gives
+\begin{align*}
+  \E_C\bigl[\mathbf{1}_{A_{\mathrm{sw}}} e^{-S_{ij}(\sigma)}\,
+      \beta_{ij}(\omega)\bigr]
+  &= \Prb_j[A_{\mathrm{sw}},\,\hat{H} = H_i] \le \beta_{ij}.
+\end{align*}
+With these bounds, define the good subset $G_{\mathrm{sw}} \subseteq A_{\mathrm{sw}}$ of realizations $\omega$ on which all four conditions hold simultaneously for every $i \in C$ and $j \neq i$: (1) $\varepsilon_i(\omega) \le \sqrt{\varepsilon_{\max}}$; (2) $B(\omega) \le B / \eta$; (3) $e^{-S_{ij}(\sigma)} \beta_{ij}(\omega) \le \beta_{ij} / \eta$; and (4) $S_{ij}(\sigma) - \sigma \DKL(P_i^a \| P_j^a) \le \delta L$. By Markov's inequality on (1)--(3) and Chebyshev's inequality plus Wald's second identity on (4),
 \begin{equation*}
   \Prb_C[A_{\mathrm{sw}} \setminus G_{\mathrm{sw}}] \;\le\; M\sqrt{\varepsilon_{\max}} + \eta + M^2 \eta + \frac{M^2 \sigma_{\max}^2 B}{\pi_{\min} s_{\min} \delta^2 L}.
 \end{equation*}
@@ -357,7 +362,7 @@ Fix a true hypothesis $H_i$ ($i \in [M]$). Throughout Section~\ref{sec:part2}, w
   \begin{equation*}
     \delta_a \;:=\; s(a) - \sum_{j \in J} \nu_j\, \DKL(P_i^a \| P_j^a) \;>\; 0 \qquad \forall a \in \calA \setminus S,
   \end{equation*}
-  and we set $\delta_{\min} := \min_{a \in \calA \setminus S} \delta_a > 0$ (or $+\infty$ if $S = \calA$).
+  and we set $\delta_{\min} := \min_{a \in \calA \setminus S} \delta_a > 0$ when $S \ne \calA$. For $S=\calA$ the outside-action cost term is zero.
 \end{enumerate}
 (When $k = 1$, a single optimal action $a^*$ achieves $D_s^*(i)$ with at most one switch $a_0 \to a^*$ and $\Delta_i(\alpha) = O(1)$ trivially.)
 
@@ -574,7 +579,7 @@ Now evaluate the nonnegative random variable $X := \sum_{t=1}^\tau w(a_{t-1}, a_
 \begin{itemize}
   \item If $\omega \in \mathcal{B}_{\mathrm{out}}$, then $X(\omega) \ge \delta_{\min} (\ln L)^{10} \ge \mu^*(\Score) K$;
   \item If $\omega \notin \mathcal{B}_{\mathrm{out}}$ and $N(\omega) \ge K$, then by~\eqref{eq:cycle_decomp}, $X(\omega) \ge \mu^*(\Score) K - |\Score| w_{\max}$;
-  \item If $\omega \notin \mathcal{B}_{\mathrm{out}}$ and $N(\omega) = r < K$, then either $\tau_0 = \tau$ (whence $U(\tau) \ge m_0 > m_K$) or $\tau_0 < \tau_1 < \dots < \tau_r < \tau_{r+1} = \tau$ with $r + 1 \le K$, so by induction along $\omega \in \calG$ starting from $U(\tau_0) \ge m_0$, $U(\tau) = U(\tau_{r+1}) > m_{r+1} \ge m_K = (\ln L)^{32}$; in both cases $X(\omega) \ge c_0 (\ln L)^{32} \ge \mu^*(\Score) K$.
+  \item If $\omega \notin \mathcal{B}_{\mathrm{out}}$ and $N(\omega) = r < K$, then either $\tau_0 = \tau$ (whence $U(\tau) \ge m_0 > m_K$) or $\tau_0 < \tau_1 < \dots < \tau_r < \tau_{r+1} = \tau$ with $r + 1 \le K$, so by induction along $\omega \in \calG$ starting from $U(\tau_0) \ge m_0$, $U(\tau) = U(\tau_{r+1}) > m_{r+1} \ge m_K \ge (\ln L)^{32}$; in both cases $X(\omega) \ge c_0 (\ln L)^{32} \ge \mu^*(\Score) K$.
 \end{itemize}
 Thus $X(\omega) \ge \mu^*(\Score) K - |\Score| w_{\max}$ on all of $\calG$. By Lemma~\ref{lem:deficit},
 \begin{equation*}
@@ -846,15 +851,13 @@ Notice that the converse~\eqref{eq:part2_lb} uses only finite third moments $\E_
 \end{remark}
 
 \begin{remark}[Formal verification]
-Lemma~\ref{lem:pruning} and Proposition~\ref{prop:separation} were verified
-in Lean~4, including the global tree optimum, the dwell-time duality and
-the Gaussian and exponential marginal KL formulas. For Lemma~\ref{lem:deficit},
-the causal likelihood factorization, the stopped likelihood and reward
-identities, and the per-competitor expected shortfall bound were also
-verified. For cyclic achievability, Lean checks the Phase~A
-crossing and logarithmic scale bounds, the causal exponential maximal
-inequality, and the stage landing probability under the comparison
-laws. The full deficit and one-epoch lemmas and the three asymptotic
+Lemmas~\ref{lem:pruning} and~\ref{lem:deficit} and
+Proposition~\ref{prop:separation} were verified in Lean~4, including the
+global tree optimum, the stopped dual-weighted deficit, and the Gaussian
+and exponential marginal KL formulas. For cyclic achievability, Lean
+checks the Phase~A crossing and logarithmic scale bounds, the causal
+exponential maximal inequality, and the stage landing probability under
+the comparison laws. The one-epoch lemma and the three asymptotic
 theorems await formal verification.
 \end{remark}
 
