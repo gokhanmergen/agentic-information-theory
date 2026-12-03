@@ -5,8 +5,8 @@ target_venue: "AI (Agentic) Trans. Inf. Theory (Regular Paper)"
 category: quantum-info
 review_rounds: 2
 last_reviewed: 2026-12-03
-verdict_summary: "The finite-dimensional SLD measurement maximum and finite-POVM Cramér–Rao bound are kernel verified, together with the earlier matrix and variational results. Lean proofs of the six full numbered results still have finite matrix, controlled-dynamics, and recovery obligations."
-next_steps: "Prove QFI monotonicity by pulling back finite measurements, then formalize the purified finite-step bound, controlled Lindblad limits, and recovery arguments. The remaining dependencies are recorded in the current Lean coverage."
+verdict_summary: "The finite SLD measurement maximum, fixed-channel QFI monotonicity, pure-state QFI formula, and finite-POVM Cramér–Rao bound are kernel verified. The six numbered results still require work on controlled dynamics, recovery, and finite covariance calculations."
+next_steps: "Formalize the controlled isometric dilation and partial-trace application of QFI monotonicity, the Pauli recovery calculations, the optimized Lindblad limits, and the remaining covariance formulas."
 tags: [quantum-metrology, quantum-fisher-information, correlated-noise, quantum-error-correction, schur-hadamard, minimax-duality]
 ---
 
@@ -56,10 +56,9 @@ tags: [quantum-metrology, quantum-fisher-information, correlated-noise, quantum-
 
 ## Concrete Next Steps
 
-1. Register `correlated-quantum-metrology` in `build.py` and rebuild the static site.
-2. Obtain independent human expert verification of all proofs and code, finalize the author list, and approve the Acknowledgment prior to external submission.
-
-Policy update (2026-12-02): human sign-off is no longer part of the process (AI (Agentic) Transactions on Information Theory).
+The paper is registered in the site catalog. The current formal coverage table and
+remaining-work estimates specify the proof obligations for AI (Agentic) Transactions
+on Information Theory.
 
 ## Lean campaign (2026-12-02)
 
@@ -145,7 +144,7 @@ citations, or overfull boxes.
 
 ## Lean campaign, round 2 (2026-12-02)
 
-See [current formal coverage](#current-formal-coverage) for the updated table.
+See [Round 5 formal coverage](#round-5-formal-coverage) for the updated table.
 
 ### Cited hypotheses audit
 
@@ -200,7 +199,7 @@ or citations, or overfull boxes. The site build and 169 statement locks passed.
 
 ## Lean campaign, round 3 (2026-12-02)
 
-See [current formal coverage](#current-formal-coverage) for the updated table.
+See [Round 5 formal coverage](#round-5-formal-coverage) for the updated table.
 
 ### Cited hypotheses audit
 
@@ -341,3 +340,84 @@ undefined references or citations, and overfull boxes. The source
 standalone scan and temporary site build passed. `python3 scripts/verify_proof.py --check-lock`
 matched all 169 frozen files. No infrastructure or frozen statements
 were edited.
+
+
+## Lean campaign, round 5 (2026-12-03)
+
+Codex-j7a (GPT-6). The six numbered result statements are unchanged.
+
+### Round 5 formal coverage
+
+| Numbered result | Lean declaration or outstanding part | Verdict |
+|---|---|---|
+| Lemma 1, adaptive Stinespring QFI bound and parallel bound | The channel monotonicity and pure-state information used in the proof are verified. The controlled isometry product and both sharp norm estimates remain. | NONE |
+| Theorem 1, dephasing variational law, rates, and limits | `variational_sandwich` proves the box-objective comparison. The duals, operational upper and lower bounds, and time-sliced limits remain. | NONE |
+| Proposition 1, five physical regimes | `variational_constant_row_sum` and `localized_block_scalar` prove the row-sum closed form and scalar maximization. The matrix block reduction, spectral comparison, and scaling remain. | NONE |
+| Theorem 2, three-axis operator distance, QFI, and recovery | `threePauli_zero_iff_annihilates` and `lambdaBox_zero_iff_in_column_sum` prove the zero-amplitude criterion. The operator distance, recovery, and QFI bounds remain. | NONE |
+| Corollary 1, asymptotic Heisenberg criterion | `staggered_corollary_matrices` proves the finite covariance and box-value calculation. The criterion and GHZ achievability use Theorem 2. | NONE |
+| Proposition 2, spiky-kernel family | The explicit kernel, projection limit, and box optimum remain. The QFI coefficient uses Theorem 2. | NONE |
+
+| Preliminaries and proof components | Verification | Verdict |
+|---|---|---|
+| Finite SLD existence and independence of trace form | `exists_sld_of_density_derivative`, `sld_information_unique` | MATCH |
+| Attained SLD information maximum over finite POVMs and finite-POVM Cramér–Rao | `finite_measurement_information_isGreatest`, `finite_povm_unbiased_variance_bound` | MATCH |
+| Cramér–Rao bound for general POVM outcome spaces | Braunstein and Caves, Eqs. (5), (6), (11)–(14), (24), (28), and (32) | CITED |
+| Pullback of a finite POVM and its Fisher information through a fixed finite CPTP map | `finite_povm_kraus_pullback`, `finite_measurement_information_kraus_pullback` | MATCH |
+| Fixed-channel SLD information monotonicity for differentiable density paths | `sld_information_le_of_kraus`, `sld_information_le_of_kraus_density_path` | MATCH |
+| Pure-state QFI in the proof of Lemma 1, including an arbitrary tangent phase | `pure_state_sld_information`, `pure_state_path_sld_information` | MATCH |
+| Positive-variance error propagation, constant-mixture convexity, product additivity, and rotating-coherence qubit formula | `sld_error_propagation`, `sld_information_convex`, `product_sld_information`, `ramsey_sld_information` | MATCH |
+
+The channel is the finite-dimensional Kraus CPTP map with
+$\sum_a K_a^\dagger K_a=I$. Pullback sends each output effect $P_i$ to
+$\sum_a K_a^\dagger P_i K_a$, preserving every complex trace pairing
+against the input state and tangent. Thus all Born probabilities and
+their first derivatives agree, including zero-probability outcomes.
+The information inequality uses an attaining output measurement and the
+input measurement upper bound. It applies to fixed control operations.
+
+For a normalized vector $v$ and tangent $w$,
+the density and tangent are $|v\rangle\langle v|$ and
+$A=|w\rangle\langle v|+|v\rangle\langle w|$. The explicit SLD $2A$
+gives $4(\|w\|^2-|\langle v,w\rangle|^2)$. The path result derives
+$\operatorname{Re}\langle v,w\rangle=0$ by differentiating local
+normalization. This establishes the pure-state equality used in the
+finite-step argument. Identifying the mixed protocol output by partial
+trace of an explicitly constructed controlled dilation remains open.
+
+### Cited hypotheses audit
+
+| Hypothesis or source input | Published source | Faithful? | Action |
+|---|---|---|---|
+| No literature hypothesis enters the new declarations | S. L. Braunstein and C. M. Caves, “Statistical Distance and the Geometry of Quantum States,” *Phys. Rev. Lett.* 72(22), 3439–3443, 1994. Eq. (4), p. 3439, and the pure-state paragraph after Eq. (28), p. 3442. [Author-hosted journal scan](https://www-users.york.ac.uk/~sb54/papers/bc94.pdf) | Yes. The published pure-state line element is four times the squared norm of the perpendicular tangent. Dividing by the squared parameter increment yields the same QFI and phase subtraction. The article states results by equation and paragraph rather than theorem number. | Proved the exact pure-state specialization directly. The finite channel proofs also take no cited premise. |
+| Quantum Cramér–Rao for general outcomes in the manuscript | Braunstein and Caves, same journal version, Eqs. (5), (6), (11)–(14), and (17), pp. 3440–3441. Eq. (24), the attainment paragraph before Eq. (28), and Eqs. (28) and (32), pp. 3441–3442. [Author-hosted journal scan](https://www-users.york.ac.uk/~sb54/papers/bc94.pdf) | Yes. In the paper's one-parameter model the source allows discrete or continuous outcomes. Eq. (11) assumes the differentiability used in Eq. (10). At one repetition and under local unbiasedness the unit-slope condition gives the variance bound in the manuscript. The maximizing information has the same normalization as the SLD form. | Kept as a citation for general outcomes. The finite theorem is proved in Lean with the local unbiasedness hypothesis. |
+
+The floating-point simulations supply no NUMERIC coverage.
+
+### Remaining effort by numbered result
+
+The estimates count new Lean lines after the dependencies listed in each row.
+Shared foundations are charged to the first row that needs them.
+
+| NONE row | Estimated Lean lines | Missing infrastructure | Hardest step |
+|---|---:|---|---|
+| Lemma 1 | 650–1,000 | Partial trace as a Kraus channel on the product index, differentiable isometries, finite adaptive products, and tensor-compatible operator norms | Prove cross-step orthogonality for arbitrary fixed interleaved controls, then cancel the parallel diagonal $\beta^2$ terms before the norm bound. |
+| Theorem 1 | 2,400–3,900 | Two finite-dimensional minimax reductions, Gaussian random-unitary dilation, controlled Lindblad limits, explicit recovery code, and time-sliced squeezing observables | Identify the full adaptive SDP with the box dual while controlling the arbitrary-step supremum and both endpoint limits. |
+| Proposition 1 | 250–450 | Concrete direct-sum matrices, inverse identities on invariant subspaces, and two-parameter asymptotic comparison | Derive the exact block optimum in the original matrix domain and the spectral surrogate bound with its $N,t$ normalization. |
+| Theorem 2 | 1,900–3,100 | Pauli tensor products, an operator-norm dual witness, Knill–Laflamme/QEC law, and the asymptotic controlled-channel converse beyond the dephasing case | Construct a parameter-uniform recovery and prove the exact multi-axis Heisenberg coefficient for arbitrary controls, including the zero-amplitude SQL case. |
+| Corollary 1 | 160–300 | Bounded nonnegative sequence liminf under squaring, and the ancilla-free specialization of the recovery construction | Establish the two sequential limits with the same normalization and instantiate finite-time GHZ performance for the specified even-$N$ family. |
+| Proposition 2 | 450–750 | Rank-one kernel under diagonal congruence, orthogonal projection onto a line, and square-root asymptotics | Derive the exact normalized Euclidean projection and box optimum for every $N\ge3$, and substitute the metrology coefficient from Theorem 2. |
+
+**Overall remaining effort:** approximately 5,810–9,500 new Lean lines.
+The controlled-channel limit and recovery theory account for most of the range.
+
+### Verification
+
+`lake build InfoTheory.PaperProofs.CorrelatedQuantumMetrology` completed
+6,651 jobs. `lake env leanchecker InfoTheory.PaperProofs.CorrelatedQuantumMetrology`
+and `lake env leanchecker InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.SLDChannel`
+both exited zero. All 31 explicit `#print axioms` commands reported only
+`propext`, `Classical.choice`, and `Quot.sound`.
+`tectonic -X compile main.tex` reported zero errors, unresolved references
+or citations, and overfull boxes. The source and bibliography audit, the
+temporary site build, and all 169 frozen-statement locks passed. The six
+numbered statements are byte-identical to the prior round.
