@@ -1,3 +1,4 @@
+import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.DiagonalDephasing
 import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.SLDMeasurement
 import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.SLDChannel
 import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.SLDDerivative
@@ -448,6 +449,11 @@ end InfoTheory.PaperProofs.CorrelatedQuantumMetrology
 
 run_cmd do
   for result in [
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.diagonalLindblad_apply,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.diagonalDephasingStep_zero,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.diagonalDephasingStep_add,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.diagonalDephasingStep_hasDerivAt,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.diagonalDephasingStep_equal_subdivision,
       ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.variational_sandwich,
       ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.threePauli_zero_iff_annihilates,
       ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.lambdaBox_zero_iff_in_column_sum,
