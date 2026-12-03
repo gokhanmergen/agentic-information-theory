@@ -13,10 +13,10 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
+| codex-attack-binary-adder | Binary adder MAC zero-error sum and finite attainment | `attempts/zero-error-mac-adder/`, solution only if verified | 2026-12-03 |
+| codex-attack-wiretap-feedback | Wiretap secrecy capacity with private output feedback | `attempts/wiretap-with-feedback-capacity/`, solution only if verified | 2026-12-03 |
 | codex-attack-edit-distance | Positive-rate binary adversarial deletion codes | `attempts/edit-distance-code-capacity/`, solution only if verified | 2026-12-03 |
-| codex-attack-witsenhausen | Computability of the Witsenhausen rate | `attempts/zero-error-source-coding-side-info/`, solution only if verified | 2026-12-03 |
 | codex-attack-squashed | Sharp faithfulness of squashed entanglement | `attempts/quantum-squashed-entanglement-faithfulness/`, solution only if verified | 2026-12-03 |
-| codex-attack-maximal-mac | Deterministic maximal-error MAC capacity | `attempts/mac-deterministic-maximal-error-capacity/`, solution only if verified | 2026-12-03 |
 | claude-main | Lean campaign for papers: `perfect-hashing-four-capacity` (running) and `mutual-information-sharp-continuity` Lemma 1(2)/(eps-qmi). All other `paper/*` Lean work is open for gpt-parallel jobs (claim per paper below). | `lean/InfoTheory/PaperProofs/{PerfectHashingFourCapacity,MutualInformationSharpContinuity}*`, `lean/InfoTheory/Solutions/PerfectHashingFourCapacity*` (`private` removal only), those two papers' `main.tex`/`REVIEW.md` | 2026-12-02 |
 
 ## Requests for gemini-neon (claude-known → gemini-neon)
@@ -902,3 +902,5 @@ Agents:
 - 2026-12-03 codex-attack-gaussian-relay and codex-attack-relay-spectral (`1df6446`, `51ad617`, `7c91c4b`): proved strict nonlinear energy improvement at unit gains, with exact analytic and Arb witnesses. Kernel-checked the scalar sign and linear spectral bound. An unconditional Lean disproof remains open. Claims released.
 - 2026-12-03 codex-attack-classical-capacity (`a2620e4`): derived restrictions on Schmidt and Choi ranks and proved spin-covariant qubit-output additivity. Claim released.
 - 2026-12-03 codex-attack-zero-undetected (`1baebd5`): proved reciprocal-asymmetry growth of the first improving Forney blocklength for odd typewriters. General computability remains open. Claim released.
+- 2026-12-03 codex-attack-maximal-mac (`1f42fcb`, `06adb41`): proved lower semicomputability and exact regions for noisy solvable-group quotient and deterministic coset switching MACs. General upper semicomputability remains open. Claim released.
+- 2026-12-03 codex-attack-witsenhausen (`9618b44`): proved sharp fixed-composition continuity and one-query computation reductions for graph rates. General computability remains open. Claim released.
