@@ -6,7 +6,7 @@ category: zero-error
 review_rounds: 3
 last_reviewed: 2026-12-02
 verdict_summary: "Standalone Agentic T-IT Regular Paper developing Berge-hyperforest and Euler-forest bounds for Witsenhausen's R_0 and Korner's complementary graph entropy, one-sided perfect-graph subadditivity, exact powers of C_5 OR C_5, and C_5^{v s} barriers; Pass 2 caught and fixed two inward-rounded Table I bounds."
-next_steps: "Prove the converse and limit in Lemma 1. Then close the corollaries and the remaining spectral, Paley, and ceiling results in the campaign table."
+next_steps: "Close the remaining corollary, spectral, Paley, and ceiling results in the campaign table."
 tags: [zero-error, witsenhausen-rate, graph-entropy, shannon-capacity, subadditivity]
 compile_status: clean
 ---
@@ -560,3 +560,73 @@ headline axiom reports list only `propext`, `Classical.choice`, and
 `Quot.sound`. The manuscript compiled with zero errors, undefined
 references or citations, and overfull boxes. Both arithmetic scripts,
 the temporary site build, and all 169 statement locks passed.
+
+
+## Lean campaign (2026-12-03, Round 5)
+
+### Updated coverage
+
+| Stated result | Lean theorem, publication, or certificate | Verdict |
+|---|---|---|
+| Lemma 1, strong-power entropy regularization | `complementaryGraphEntropy_eq_kornerStrongRateInf`, with the audited Körner coding and CKLMS packing theorems on finite word alphabets | MATCH |
+| Proposition 1, theta and minrank bounds | — | NONE |
+| Proposition 2, blowup and OR-product reductions | `strongPower_blowup_chromatic_eq`, `strongPower_blowup_fractional_eq`, `orProd_chromatic_le_of_union_subadd`, `orProd_capacity_ge_of_union_subadd` with the audited vertex-transitive identity | MATCH |
+| Theorem 1, universal independence and Euler count | `theorem1a`, `theorem1b`, `theorem1c` | MATCH |
+| Lemma 2, bipartite forest realization | `lemma2_bipartite_forest` | MATCH |
+| Theorem 2, all three Euler–forest bounds | `theorem2a_euler_rate`, `theorem2b_euler_entropy` with the two audited coding and packing inputs, `theorem2c_euler_capacity` | MATCH |
+| Corollary 1, full one-sided tightness result | `corollary1_singleLetter` and `corollary1_or_capacity` verify two components | NONE |
+| Corollary 2, complementary-entropy subadditivity | `corollary2` with the audited coding and entropy-splitting inputs | MATCH |
+| Corollary 3, strong-square bounds and consequences | Parts (a)–(c) of Theorem 2 supply the bounds via point laws at two | NONE |
+| Theorem 3, analytic caterpillar separation | The three independence claims in (a) match | NONE |
+| Finite cubic-period and caterpillar comparisons in Theorem 3 | `code/certify_caterpillar.py`, with the analytic inputs distinguished in the first campaign section | NUMERIC |
+| Lemma 3, two-factor and iterated fractional clique-slice bounds | `indepNumber_strongProd_le_fractional`, `strongPower_cliqueSlice_one_step`, `strongPower_cliqueSlice_iterate` | MATCH |
+| Theorem 4, all powers, capacity and asymptotic chromatic number | `theorem4_indepNumber`, `theorem4_shannonCapacity`, `theorem4_asymptoticChromatic` with the audited vertex-transitive identity | MATCH |
+| Theorem 5, general finite-block ratio and asymptotic lower bound | `orSquare_fractional_lower` proves the fractional chromatic numerator bound before the vertex-transitive specialization | NONE |
+| Finite Paley checks in Theorem 5 | `code/certify_paley.py` | NUMERIC |
+| Theorem 6, ceiling and three-factor comparison | `theorem6b` verifies part (b) | NONE |
+
+### Cited hypotheses audit
+
+| Hypothesis | Published source | Faithful? | Action |
+|---|---|---|---|
+| `KornerCoding` | J. Körner, Trans. Sixth Prague Conf. Inf. Theory, 1973, pp. 411–425. The [published CKLMS restatement](https://www.renyi.hu/~simonyi/csklms.pdf), *Combinatorica* 10(1), 1990, p. 29, eq. (3) and following paragraph give the operational definition. Lemma 8 and eq. (4), p. 33, give the identification with the mutual-information minimum. | Yes. The alphabet is finite and the block law is iid with arbitrary marginal, including zero masses. A success-set encoder is exactly a proper coloring of the co-normal power induced on its success set. Comparing two fixed tolerances before the outer limit gives the same value for strict and non-strict retention cutoffs. | Kept. Used in the grouped upper bound. |
+| `CKLMSPacking` | I. Csiszár, J. Körner, L. Lovász, K. Marton and G. Simonyi, *Combinatorica* 10(1), 1990, Lemma 8 and eq. (4), pp. 33–34, with the base-2 convention on p. 28. [Published version](https://www.renyi.hu/~simonyi/csklms.pdf) | Yes. Containment vectors for probability laws on independent sets give the vertex-packing polytope exactly. Positive-mass letters must have positive containment probabilities. Terms with zero source mass can be omitted. The Lean mutual-information definition matches eq. (4). | Kept. Used in the converse and the block subadditivity proof. |
+| `CKLMSSplitting` | Csiszár et al., *Combinatorica* 10(1), 1990, Theorem 2, pp. 29–30. [Published version](https://www.renyi.hu/~simonyi/csklms.pdf) | Yes. Applies to a finite perfect graph and its complement at the same source law. | Kept in Corollary 2. |
+| `TransitiveRateIdentity` | P. Koulgi, E. Tuncel, S. L. Regunathan and K. Rose, Proc. Canadian Workshop on Information Theory, 2001, Sec. III, eq. (12). | Yes. The exponentiated vertex-transitive rate is the vertex count divided by the strong-power Shannon capacity. See the Round 2 source comparison. | Kept in the OR-product reduction and Theorem 4. |
+
+### Regularized entropy
+
+`complementaryGraphEntropy_eq_kornerStrongRateInf` proves the equality
+and the limit along all block lengths on every finite nonempty vertex
+type and every probability distribution on it. The functions on both
+sides are the catalog complementary graph entropy and the infimum of
+base-2 mutual-information graph entropies of the strong powers,
+normalized by the positive block lengths. There is no positivity
+assumption on the source masses.
+
+The converse mixes the uniform law on the retained color classes and
+the uniform law on singleton words with weights one half.
+`kornerGraphEntropy_le_retained_coloring` gives an excess of one bit
+plus the discarded probability times the logarithm of the word
+alphabet size. `kornerBlockRate_le_powBlock_add` normalizes this
+inequality. `kornerStrongRateInf_le_complementary` passes to the
+retained-set rate and removes the error tolerance.
+`kornerStrongEntropy_add_le` applies the product packing estimate to
+two disjoint consecutive blocks with their exact iid marginals.
+Fekete's lemma gives the limit.
+
+The Corollary 1 proof described the error limit as a supremum, although
+the bound holds at every block size and both optimizations are infima.
+The text now gives the correct direction. Theorem 6(a) now explicitly
+requires positive block length. At zero length the whole empty-word
+alphabet is a coordinate-factorized independent set of size one, while
+the former bound gives at most \(4/5\). The stated lower bound on covering
+weight would also fail there. All positive-length conclusions are
+preserved.
+
+The scoped build completed 6,915 jobs. The main module and
+`RegularizedEntropy` passed separate kernel replays. All five headline
+axiom reports list only `propext`, `Classical.choice`, and `Quot.sound`.
+Tectonic produced a PDF with zero errors, undefined references or
+citations, and overfull boxes. Both exact arithmetic scripts, all 169
+statement locks, and the temporary site build passed.
