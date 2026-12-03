@@ -6,6 +6,8 @@ import InfoTheory.PaperProofs.PrimitiveBscRelaySupport.RareEventResolvability
 import InfoTheory.PaperProofs.PrimitiveBscRelaySupport.RareEventBinomialTail
 import InfoTheory.PaperProofs.PrimitiveBscRelaySupport.RareEventHit
 import InfoTheory.PaperProofs.PrimitiveBscRelaySupport.RareEventEntropy
+import InfoTheory.PaperProofs.PrimitiveBscRelaySupport.RareEventDecoder
+import InfoTheory.PaperProofs.PrimitiveBscRelaySupport.RareEventEntropyRate
 import InfoTheory.PaperProofs.PrimitiveBscRelaySupport.DestinationCut
 import InfoTheory.PaperProofs.PrimitiveBscRelaySupport.TwoRepetition
 
@@ -69,7 +71,16 @@ run_cmd do
       ``InfoTheory.PaperProofs.PrimitiveBscRelay.bernoulliWeight_empirical_ge,
       ``InfoTheory.PaperProofs.PrimitiveBscRelay.bernoulliWeight_type_lower,
       ``InfoTheory.PaperProofs.PrimitiveBscRelay.bsc_resolvability_div_hit_tendsto_zero,
-      ``InfoTheory.PaperProofs.PrimitiveBscRelay.rareEvent_conditional_fano_bounds] do
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.rareEvent_conditional_fano_bounds,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.thresholdErasureDecoder_eq_if_no_competitor,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.relayTrialLaw_branch_side,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.relayTrialLaw_branch_competing_mass_le,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.relayTrialLaw_flag_eq,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.bsc_threshold_relay_fano,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.relayTrialLaw_label_conditionalEntropy,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.binaryEntropy_le_rare_event_log,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.bscHitMass_neg_log2_le,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.bscHitMass_scaled_binaryEntropy_le] do
     let axioms ← Lean.collectAxioms result
     let extra := axioms.filter fun ax => !#[``propext, ``Classical.choice, ``Quot.sound].contains ax
     unless extra.isEmpty do

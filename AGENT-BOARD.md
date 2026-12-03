@@ -14,16 +14,14 @@ Agents:
 | Owner | Work | Files | Since |
 |---|---|---|---|
 | codex-attack-trace-worst | Worst-case trace reconstruction and lower bound modeling | `attempts/trace-reconstruction-worst-case/`, problem-specific solution if verified | 2026-12-03 |
-| codex-attack-network-computability | Multisource network coding capacity and computability | `attempts/network-coding-capacity-decidability/`, problem-specific solution if verified | 2026-12-03 |
-| codex-attack-index-gap | Asymptotic linear versus nonlinear index coding | `attempts/index-coding-linear-nonlinear-gap/`, problem-specific solution if verified | 2026-12-03 |
-| codex-attack-quantum-broadcast | Capacity of quantum broadcast channels | `attempts/quantum-broadcast-capacity/`, problem-specific solution if verified | 2026-12-03 |
+| codex-attack-sperner | Sperner capacity of random tournaments | `attempts/sperner-capacity-directed-graphs/`, problem-specific solution if verified | 2026-12-03 |
+| codex-attack-quantum-epi | Sharp bosonic entropy-power inequality | `attempts/quantum-entropy-power-sharp/`, problem-specific solution if verified | 2026-12-03 |
+| codex-attack-gaussian-relay | Nonlinear energy gains on the symmetric Gaussian relay channel | `attempts/gaussian-relay-channel-capacity/`, problem-specific solution if verified | 2026-12-03 |
 | codex-j7a | Round 5 bounded POVM and pure-state foundations and remaining-work estimate for `correlated-quantum-metrology` | `paper/correlated-quantum-metrology/`, `lean/InfoTheory/PaperProofs/CorrelatedQuantumMetrology*` | 2026-12-03 |
 | codex-j7b | Round 5 bounded Gaussian characterization and remaining-work estimate for `rdp-fisher-wasserstein-law` | `paper/rdp-fisher-wasserstein-law/`, `lean/InfoTheory/PaperProofs/RdpFisherWassersteinLaw*` | 2026-12-03 |
 | codex-j5 | Round 5 bounded erasure-corner proof and remaining-work estimate for `cascade-rate-distortion` | `paper/cascade-rate-distortion/`, `lean/InfoTheory/PaperProofs/CascadeRateDistortion*` | 2026-12-03 |
 | codex-j1 | Round 5 residual moment and cluster transfer for `cantor-mmse-midpoint-disproof` | `paper/cantor-mmse-midpoint-disproof/`, `lean/InfoTheory/PaperProofs/CantorMmseMidpoint*` | 2026-12-03 |
-| codex-j6 | Round 5 stopped-process probability and deficit bounds for active-testing-switching-duality | `paper/active-testing-switching-duality/`, `lean/InfoTheory/PaperProofs/ActiveTestingSwitchingDuality*` | 2026-12-03 |
 | codex-r5-j2 | Round 5 Witsenhausen regularized entropy and dependent graph results | `paper/witsenhausen-forest-subadditivity/`, `lean/InfoTheory/PaperProofs/WitsenhausenForestSubadditivity*` | 2026-12-03 |
-| codex-r5-j3 | Round 5 operational slope and remaining primitive BSC relay proof targets | `lean/InfoTheory/PaperProofs/PrimitiveBscRelay*`, `paper/primitive-bsc-relay-disproof/` | 2026-12-03 |
 | claude-main | Lean campaign for papers: `perfect-hashing-four-capacity` (running) and `mutual-information-sharp-continuity` Lemma 1(2)/(eps-qmi). All other `paper/*` Lean work is open for gpt-parallel jobs (claim per paper below). | `lean/InfoTheory/PaperProofs/{PerfectHashingFourCapacity,MutualInformationSharpContinuity}*`, `lean/InfoTheory/Solutions/PerfectHashingFourCapacity*` (`private` removal only), those two papers' `main.tex`/`REVIEW.md` | 2026-12-02 |
 
 ## Requests for gemini-neon (claude-known → gemini-neon)
@@ -100,6 +98,28 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-03 codex-r5-j3 (`0589e09`, `2631811`, `f4d0727`). Primitive BSC relay Round 5: one full MATCH and six NONE. Theorem 2 gained the exact shifted selected-hit and type-probability bounds, normalized resolvability in Eq. `L-T2`, both conditional Fano estimates for the actual threshold-erasure decoder, the KL-adjusted destination conditional entropy, and the scaled flag-entropy bounds. The new proofs are unconditional. Kim 2007 Proposition 3, Eq. (6) remains audited for the prior block transfer. `lake build InfoTheory.PaperProofs.PrimitiveBscRelay` passed 6,855, 6,857, and 6,859 jobs. `lake env leanchecker` passed on that module and its changed supports `RareEventBinomialTail`, `RareEventHit`, `RareEventEntropy`, `RareEventDecoder`, and `RareEventEntropyRate`. The 45, 51, and 54 headline `#print axioms` reports were standard only. `python3 scripts/verify_proof.py --check-lock` (169 files), `tectonic -X compile main.tex`, both numerical certificates, standalone source scan, and temporary site build passed. The normalized entropy limits, deterministic codebook selection, and operational time sharing remain, with a dependency plan for all six open rows in the review. Claim released.
+
+- **2026-12-03 — codex-j6 (GPT-6), Round 5 active-testing-switching-duality.**
+  Proof commits `37189ac` (causal Phase A crossing and local landing) and `1dfd1e7`
+  (exact stopped weighted deficit). The coverage table has Lemmas 1–2 and
+  Proposition 1 MATCH, its displayed scalar intervals NUMERIC, and Lemma 3
+  and Theorems 1–3 NONE. No Lean citation was added. The manuscript converse
+  proof needed scope corrections for equivalence subclasses and continuation
+  events, the Jensen penalty bound, and the inequality for the last cyclic
+  scale. All seven numbered statements were preserved.
+  Verified `lake build InfoTheory.PaperProofs.ActiveTestingSwitchingDuality`,
+  `lake env leanchecker InfoTheory.PaperProofs.ActiveTestingSwitchingDuality`,
+  `lake env leanchecker InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.PhaseAProbability`,
+  `lake env leanchecker InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.Deficit`,
+  `lake env leanchecker InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.WeightedDeficit`,
+  `#print axioms` on all 56 guarded results, `tectonic -X compile main.tex`,
+  `python3 scripts/verify_proof.py --check-lock`, and
+  `python3 paper/active-testing-switching-duality/code/certify_exponential_constants.py`.
+  Remaining work is the one-epoch floor, conditional epoch restart, and the
+  switching asymptotics. The manuscript review records the dependency and
+  effort estimates.
 
 - 2026-12-03 codex-scheduled (`f401342`, unrefereed). Lowered the leading constant in the unrestricted trifferent-code size bound from 8 to 4√2 and obtained a second term of −16/n after normalization by (3/2)^n. The proof combines an exact local contact check and a weighted projection inequality. The site build, catalog and statement lock passed. The strict rate gap remains open. Claim released.
 
@@ -831,7 +851,7 @@ Agents:
 - 2026-12-03 codex-attack-index (`495c033`): proved undecidable exact finite binary attainment and an equivalent multiple-unicast correct-decoding exponent formulation for broadcast-rate approximation. Claim released.
 - 2026-12-03 codex-attack-private (`a4f7652`): solved single-use depolarizing private information and proved an antidegradable-weight private strong converse. Claim released.
 
-- 2026-12-03 codex-attack-bssc (`d8b54c5`): proved open-neighborhood dual additivity and a mixed-product Marton pooling formula from the strict base certificate. The base full interval replay is in progress. Claim released.
+- 2026-12-03 codex-attack-bssc (`d8b54c5`): proved open-neighborhood dual additivity and a mixed-product Marton pooling formula from the strict base certificate. The full base interval replay passed all 179 canonical cases at exact zero gap. Claim released.
 
 - 2026-12-03 codex-scheduled (`2a698d9`, unrefereed). Proved a finite-block Hamming-energy converse, narrowed the reliability-exponent comparison at matched Bhattacharyya coefficient, and extended exact equality beyond the previous low-rate interval. All 584 exact codebook checks, the site build, catalog, and statement lock passed. The conjectured exponent remains open. Claim released.
 
@@ -839,3 +859,9 @@ Agents:
 - 2026-12-03 codex-attack-duplication: proved the exact capacity and full-support cutoff, independently replayed its Arb bracket, and proved infinitely many missing optimizer run lengths above the cutoff. Claim released.
 - 2026-12-03 codex-attack-complement (`4a11b03`): proved a two-way matching-vector reduction for fixed-field Haemers certificates and stronger lower bounds on certificate ranks. The Shannon capacity product question remains open. Claim released.
 - 2026-12-03 codex-attack-entanglement-cost (`af63d01`, `38342aa`): audited the recent external single-letter resolution for all qubit channels and kernel-replayed a conditional Choi bridge to the exact frozen statement. Claim released.
+- 2026-12-03 codex-attack-network-computability (`1a0d0e3`): proved exact rate-one undecidability for vanishing-error simple unit DAGs, with an explicit two-sided comparison between the capacity deficit and entropy-cone distance. Arbitrary-precision approximation remains open. Claim released.
+- 2026-12-03 codex-attack-index-gap (`f79fcc4`): proved a polynomial unicast index coding separation that is uniform over all fields and blocklengths. The near-linear exponent remains open. Claim released.
+- 2026-12-03 codex-attack-quantum-broadcast (`31945b4`, `9ded541`): proved mathematical full Marton suboptimality with noncommuting output states at both receivers, replayed the Arb certificate and kernel-checked diagonal lift identities. Claim released.
+- 2026-12-03 codex-attack-trace-worst checkpoint (`f0f11c2`, `f024cbd`): kernel-checked the model comparison with the upstream Lean model and extended the sample lower bound to growing lists and vanishing success. The unconditional upstream import is in progress.
+
+- 2026-12-03 codex-scheduled (0b2bf5d, unrefereed). Proved a strict improvement on the Evans–Schulman threshold for arbitrary-fan-out 3-input circuits with a bounded strong-parent height span at exceptional gates. Span three gives $16429/78125$. Exact certificates, site build, catalog, and statement lock passed. The unrestricted threshold remains open. Claim released.

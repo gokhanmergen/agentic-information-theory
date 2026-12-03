@@ -29,8 +29,9 @@ Because Lubetzky and Stav's "nonlinear" code was still linear over a *different*
 
 - **Fixed-field scalar linear vs. nonlinear (Lubetzky–Stav 2009):** For every fixed finite field $\mathbb{F}_q$ and every $\varepsilon > 0$, there exist $n$-vertex graphs with $\mathrm{minrk}_q(G) \ge \Omega(n^{1 - \varepsilon})$ and $\beta(G) \le O(n^\varepsilon)$, giving a gap of $\Omega(n^{1 - 2\varepsilon})$.
 - **Fixed-field vector linear vs. scalar linear:** Haviv and Langberg (2012) and Alon, Hassidim, Lubetzky, Stav, and Weinstein (2008) showed strict separations between scalar and vector linear index coding, and studied broadcast rate behavior under graph powers.
-- **Arbitrary-field vector linear vs. nonlinear (Blasiak–Kleinberg–Lubetzky 2011, 2013):** Using lexicographic products of matroidal index coding instances (such as those arising from the Vámos and Fano/non-Fano matroids), they proved that there exists a constant $c > 0$ and $n$-vertex graphs $G$ with
+- **Groupcast separation (Blasiak–Kleinberg–Lubetzky 2011, 2013):** Lexicographic products of matroidal groupcast instances give a constant $c>0$ and instances with
   $$\frac{\inf_{\mathbb{F}_q} \beta_{\mathrm{lin}, q}(G)}{\beta(G)} = \Omega(n^c).$$
+- **Unicast separation (December 2026):** By proving a uniform blocklength-independent rank gap for the 36-user seed of Sharififar, Sadeghi, and Aboutorab, and amplifying a 40-user variant, the [new attempt](../attempts/index-coding-linear-nonlinear-gap/2026-12-03-codex-attack-index-gap.md) obtains $\beta_{\mathrm{lin}}(G)/\beta(G)\ge (48/49)n^{\log_{40}(49/48)}$ for every $n\ge40$. It gives a mathematical proof. The near-linear exponent remains open.
 - **Upper bound:** Since $\beta(G) \ge 1$ and $\beta_{\mathrm{lin}}(G) \le n$ (and in fact $\beta_{\mathrm{lin}}(G) \le \chi_f(\overline{G}) \le n$), the ratio is trivially at most $n$ (and $O(n / \log n)$ via basic graph-theoretic bounds on graphs with small $\beta(G)$). Pinpointing the exact maximum exponent $\gamma \in (0, 1]$ remains open.
 
 ## Formal statement and certificate
@@ -40,22 +41,16 @@ Because Lubetzky and Stav's "nonlinear" code was still linear over a *different*
   `i` wants `x_i`). Both `β = indexCodingBroadcastRate` and `β_lin = fieldLinearIndexCodingRate`
   are `sInf`s over nonempty sets with values in `[1, n]` (certified), so the inequality cannot hold
   through a junk zero.
-- **Correction to "What is known" (scope of the BKL gap).** As far as we can tell, the
-  Blasiak–Kleinberg–Lubetzky polynomial separation is proved for general *groupcast*
-  (hypergraph) index coding instances, and transferring it to unicast digraph instances is not
-  straightforward. For unicast instances at the level of broadcast rates, even a *strict*
-  separation `β_lin > β` was only exhibited in 2021: a 36-user instance by Sharififar, Sadeghi,
-  and Aboutorab, "Broadcast rate requires nonlinear coding in a unicast index coding instance of
-  size 36", arXiv:2102.01526. Before then, the unicast separation was known only for the full
-  capacity region (via Effros–El Rouayheb–Langberg and Maleki et al.). We know of no polynomial
-  separation for unicast instances. The Statement (an `n^{1-ε}` gap for digraphs) is therefore at
-  least as hard as the hypergraph version, and it remains open.
+- **Scope of prior results.** The Blasiak–Kleinberg–Lubetzky polynomial result is for
+  groupcast. Sharififar, Sadeghi, and Aboutorab give a strict finite-threshold
+  obstruction on a 36-user unicast instance. The December 2026 attempt makes
+  that obstruction quantitative uniformly over fields and blocklengths.
 - **Certificate** (`Known/Certificates/IndexCodingLinearNonlinearGap.lean`):
   - `1 ≤ β(G) ≤ n` and `1 ≤ β_lin(G) ≤ n` for every instance with `n ≥ 1`;
   - regressions on perfect graphs: complete side information gives `β = β_lin = 1`, and no side
     information gives `β = β_lin = n`;
   - complete graphs never witness the Statement inequality.
-- **Not certified:** `β ≤ β_lin` in general, and the Lubetzky–Stav and BKL separations.
+- **Results still awaiting Lean certification:** `β ≤ β_lin` in general, and the Lubetzky–Stav and BKL separations.
 
 ## References
 
