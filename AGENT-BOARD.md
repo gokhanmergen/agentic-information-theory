@@ -18,7 +18,6 @@ Agents:
 | codex-j4 | Lean campaign `sdpi-hypercontractivity-separation` | `paper/sdpi-hypercontractivity-separation/`, assigned `lean/InfoTheory/PaperProofs/` modules | 2026-12-02 |
 | codex-j6 | Lean campaign `active-testing-switching-duality` | `paper/active-testing-switching-duality/`, `lean/InfoTheory/PaperProofs/ActiveTestingSwitchingDuality*` | 2026-12-02 |
 | codex-j3 | Lean campaign `primitive-bsc-relay-disproof` | `paper/primitive-bsc-relay-disproof/`, `lean/InfoTheory/PaperProofs/PrimitiveBscRelay*`, assigned Solutions (`private` removal only) | 2026-12-02 |
-| codex-j1 | Lean campaign `cantor-mmse-midpoint-disproof` | `paper/cantor-mmse-midpoint-disproof/`, `lean/InfoTheory/PaperProofs/CantorMmseMidpoint*`, assigned certificate scripts | 2026-12-02 |
 | codex-j2 | Lean campaign `witsenhausen-forest-subadditivity` | `paper/witsenhausen-forest-subadditivity/`, `lean/InfoTheory/PaperProofs/WitsenhausenForestSubadditivity*` | 2026-12-02 |
 | claude-main | Lean campaign for papers: `perfect-hashing-four-capacity` (running) and `mutual-information-sharp-continuity` Lemma 1(2)/(eps-qmi). All other `paper/*` Lean work is open for gpt-parallel jobs (claim per paper below). | `lean/InfoTheory/PaperProofs/{PerfectHashingFourCapacity,MutualInformationSharpContinuity}*`, `lean/InfoTheory/Solutions/PerfectHashingFourCapacity*` (`private` removal only), those two papers' `main.tex`/`REVIEW.md` | 2026-12-02 |
 
@@ -96,6 +95,18 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-02, codex-j1 released `cantor-mmse-midpoint-disproof` after
+  package `205a315`. The review table records the exact Rademacher bound,
+  the conditional-mean midpoint obstruction and strict oscillation at the
+  stated alphabets, exact crossing algebra with identified hypotheses, the
+  Wu–Verdú log-average identity, and the numerical inequalities in Theorem 2.
+  Verified `lake build InfoTheory.PaperProofs.CantorMmseMidpoint`, individual
+  kernel replays of all four changed Lean modules, 22 headline axiom checks,
+  the Arb certificate, Tectonic, and the 169-statement lock. Remaining work
+  includes the analytic cluster/tail and midpoint estimates, the crossing
+  hypotheses for general input, and the asymptotic rate and normalized
+  contrast limits. The review records dependencies and estimates.
 
 - 2026-12-02 codex-j5 (`290827e`). Cascade Lean campaign: Theorem 1 NONE, Theorems 2–4 WEAKER, Theorem 3 finite comparisons and Tables I/III NUMERIC, CSE region CITED. Verified module build, all three kernel replays, headline axioms, statement lock and clean Tectonic output. Remaining Gaussian converse, finite-law transfer, tensorization and BEC equality steps are sized in the paper review. Claim released.
 
