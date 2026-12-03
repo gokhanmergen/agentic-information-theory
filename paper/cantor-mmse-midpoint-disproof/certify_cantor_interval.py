@@ -164,7 +164,12 @@ def period_cover():
 def period_lower(task):
     ctx.prec = PRECISION
     left, right, m, r, h_den = task
-    point, _ = quadrature(3, m, r, right, h_den, 5)
+    point, count = quadrature(3, m, r, right, h_den, 5)
+    floor = Fraction(C3_LOWER_TROUGH_LOWER)
+    ratio = right / left
+    required_value = floor * ratio / (1 - floor + floor * ratio)
+    require(count > 0 and point > exact(required_value),
+            f"finite midpoint comparison for [{left}, {right}]")
     v = point.lower()
     require(v > 0 and v < 1, "admissible single-crossing value")
     interval_bound = v / (v + exact(right / left) * (1 - v))
@@ -181,7 +186,8 @@ def verify_local():
     require(peak > exact(C3_UPPER_PEAK_LOWER), "C3 peak witness")
 
     snr = Fraction(34851219, 10000000)
-    trough, _ = quadrature(3, 2, 7, snr, 40, 6, upper=True)
+    trough, cells_trough = quadrature(3, 2, 7, snr, 40, 6, upper=True)
+    require(cells_trough == 577, "C3 trough quadrature cell count")
     cluster, fine = truncation_upper(snr, 2, 7)
     require(trough < exact("0.6211518482"), "C3 finite-support upper bound")
     require(cluster < exact("1.74e-13"), "C3 cluster truncation")
