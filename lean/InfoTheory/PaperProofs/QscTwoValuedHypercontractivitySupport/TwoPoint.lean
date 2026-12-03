@@ -36,7 +36,10 @@ theorem twoPoint_of_max {m : ℕ} (hm : 3 ≤ m) {μ p q : ℝ}
       0 < wstar ∧ wstar ≤ ((m : ℝ) - 1) / (m : ℝ) ∧
       wstar * y₁ + (1 - wstar) * zstar.1 = 1 ∧
       mixB m μ q zstar = wstar * (1 + μ - μ * y₁) ^ q + (1 - wstar) * (1 + μ - μ * zstar.1) ^ q ∧
-      mixC m p zstar = wstar * y₁ ^ p + (1 - wstar) * zstar.1 ^ p := by
+      mixC m p zstar = wstar * y₁ ^ p + (1 - wstar) * zstar.1 ^ p ∧
+      (∀ j : Fin 3, 0 < zstar.2.2 j → zstar.2.1 j = y₁ ∨ zstar.2.1 j = zstar.1) ∧
+      wstar = ((m : ℝ) - 1) / (m : ℝ) *
+        ∑ j ∈ (Finset.univ : Finset (Fin 3)).filter (fun j => zstar.2.1 j = y₁), zstar.2.2 j := by
   have hm0 : 0 < m := by omega
   have hm2 : 2 ≤ m := by omega
   have hm3 : (3 : ℝ) ≤ (m : ℝ) := Nat.ofNat_le_cast.mpr hm
@@ -994,7 +997,7 @@ theorem twoPoint_of_max {m : ℕ} (hm : 3 ≤ m) {μ p q : ℝ}
     dsimp only [C]; unfold mixC; rw [hsplit_any (fun x => x ^ p), h1mwstar]
     dsimp only [wstar]; ring
   exact ⟨y₁, wstar, hy0 j₁, hy1_lt1, hb_gt1, hb_ltm, hwstar_pos, hwstar_le, hmean_star,
-    hB_star, hC_star⟩
+    hB_star, hC_star, hall_y1_b, rfl⟩
 
 end
 

@@ -6,7 +6,7 @@ category: statistical-info-theory
 review_rounds: 3
 last_reviewed: 2026-12-02
 verdict_summary: "Standalone IEEE T-IT Regular Paper establishing the anti-correlated QSC operator-norm (3-valued) vs. hypercontractivity-ribbon (2-valued) dichotomy, AM-GM self-dual contraction, and partial resolution of CFHQW (2026); Pass 2 caught and fixed a 1-digit outward-rounding slip in Case B (1.01776158607707)."
-next_steps: "LEAN GATE (2026-12-02 audit, claude-main): Lean-verified: Thm 1 main equivalence and bullet 1, Prop 1(a)(b), Lemma 2, Thm 4, Cor 1 part 1, threshold form of Thm 2. Not Lean-verified or weaker in Lean: Thm 1 bullets 2-3 (single-partition corners), Thm 2 full form, Thm 3(a)(b) (the title's dichotomy), Lemmas 3, 4 (as stated), 5(a)(b), Thm 5 hypotheses, Cor 1 parts 2-3. The final Remark's 'Theorem 1 formalized' overclaims; the Discussion is stale (Lean's ribbon_iff_oneCoordinate already proves one-vs-rest sufficiency; cite its author). Restrict (and retitle) or formalize; then re-review."
+next_steps: "LEAN CAMPAIGN (2026-12-02): every stated result now has a Lean theorem of identical or stronger content in InfoTheory.PaperProofs.QscTwoValuedHypercontractivity (Lemma 4 restated in the finite K_m form that Lean proves); the numerical inequalities of Thm 3(b) are NUMERIC (certified mpmath.iv script). Coordinator: re-run lake build / leanchecker / axioms, then a fresh-context referee pass, including novelty relative to MacEachern (Zenodo, Nov 2026), whose one-coordinate criterion implies the Thm 1 main equivalence."
 tags: [hypercontractivity, q-ary-symmetric-channel, operator-norm, anti-correlated, bonami-beckner]
 compile_status: clean
 human_signoff_required: true
@@ -46,3 +46,89 @@ The manuscript has completed two review rounds (initial mathematical/provenance 
 - [x] Abstract is 1 paragraph, 180 words ($\le 220$ words), with `IEEEkeywords`.
 - [x] Zero codebase, catalog, script, or agent-name leakage in `main.tex`.
 - [ ] Independent human author mathematical verification, authorship finalization, and sign-off prior to journal submission.
+
+## Lean campaign (2026-12-02)
+
+Lean module: `lean/InfoTheory/PaperProofs/QscTwoValuedHypercontractivity.lean`, with support files in
+`lean/InfoTheory/PaperProofs/QscTwoValuedHypercontractivitySupport/` (`Basic`, `Spectral`, `WeightTransfer`,
+`TwoPoint`, `TwoValued`, `OpNorm`, `Corners`, `ThreeValued`). All names below are in the namespace
+`InfoTheory.PaperProofs.QscTwoValuedHypercontractivity`. The only Solutions edit is the removal of
+`private` in `Solutions/HypercontractivityRibbonDiscrete.lean`, `Support/LocalBound.lean` and
+`Support/Homogeneity.lean`; `verify_proof.py --verify hypercontractivity-ribbon-discrete` still passes.
+
+The definitions were checked by unfolding them:
+- `qscJoint` is the frozen `(qarySC m _ α _ _).joint ProbDist.uniform`;
+- `qscLam m α = 1 - m α/(m-1)`, `Tlam λ f = λ f + (1-λ) avg f`, `normR r f = ((1/m) Σ f^r)^(1/r)`;
+- `Phi = normR q (Tlam λ f) / normR p f`, and `simplex m = {f ≥ 0, avg f = 1}`;
+- `topOne i t = (t,…,t,1)` with the `1` at `i`; `botOne i t = (t,1,…,1)`;
+- `Rw` is eq. (Rw) verbatim;
+- `Km`/`mixB`/`mixC`/`mixF` are the paper's `K_m` and `F`, and `elH`/`elH'` are `h` and `h'` of eqs. (EL-h) and (hprime).
+
+The bridge lemmas `qscApply_eq_Tlam` and `uniformNorm_eq_normR` identify the channel operator and norms.
+
+| Paper result | Lean theorem | Verdict |
+|---|---|---|
+| Prop 1(a) (m ≥ 2) | `proposition1a` | MATCH |
+| Prop 1(b) | `proposition1b` (and `ribbon_iff_opBound`, which gives both directions) | MATCH |
+| Thm 1, main equivalence (KL ∧ bilinear ⇔ two-valued test) | `theorem1_main` | MATCH |
+| Thm 1, bullet 1 | `theorem1_bullet1` | MATCH |
+| Thm 1, bullet 2 (only `k = m-1`) | `theorem1_bullet2` (iff, any fixed coordinate `i`) | MATCH |
+| Thm 1, bullet 3 (only `k = 1`) | `theorem1_bullet3` (iff, any fixed coordinate `i`) | MATCH |
+| Lemma (positivity, `lem:positivity`) | `lemma2_positivity` | MATCH |
+| Thm 2: sup equality, attainment, every maximizer positive and two-valued | `theorem2` (`opNorm`, `twoValuedSup`, `IsGlobalMax`; Case (iii) by duality for maximizers) | MATCH |
+| Thm 3(a): ≤ 3 values in `(0,(1+μ)/μ)`, `h'` signs, middle value at most once | `theorem3a` (also: every repeated value has `h' ≥ 0`) | MATCH |
+| Eq. (2val-reduction) | `twoValued_reduction`, `Rw_eq_Phi`, `Phi_twoValued_le_of_Rw_le` | MATCH |
+| Thm 3(b): logical consequence (no two-valued maximizer; exactly 3 values) | `theorem3b_of_bounds` (takes the numerical bounds as hypotheses) | MATCH |
+| Thm 3(b): numerical inequalities, Cases A and B (Table II) | `attempts/hypercontractivity-ribbon-discrete/code/certify_thm3b_interval.py` | NUMERIC |
+| Thm 4 (self-dual contraction + rectangle ⊂ ribbon) | `theorem4` | MATCH |
+| Lemma (spectral, `lem:spectral`; `λ ≠ 0` dropped) | `lemma3` (one-sided expansion, only `(t,…,t,1)`) | MATCH (stronger) |
+| Eq. (Kdom) + embedding of `S` | `finite_mix_le_max_Km` (Solutions), `lemma4_embedding` | MATCH |
+| Lemma (two-point support in `K_m`, `lem:Dm`), finite form | `lemma4` (includes support in `{y₁, b*}` and the mass of `y₁`) | MATCH |
+| Lemma (weight transfer, `lem:weight-transfer`), cases (a) and (b) | `lemma5` (single-partition hypothesis, `1-λ+λb* ≥ 0`, no `b* < m`) | MATCH |
+| Thm 5 | `theorem5` (iff) | MATCH |
+| Cor 1, parts 1–3 | `corollary1_part1`, `corollary1_part2`, `corollary1_part3` | MATCH |
+| Remarks (m ≥ 3 sharpness, geometric origin, self-dual tangency), continuous-time note, Discussion example, Fig. 1 curves | — (labelled "not formally verified" in the text) | NONE (not results) |
+
+Paper → Lean alignment edits in `main.tex`:
+- Lemma 4 is restated on the compact finite-dimensional set `K_m`. The weak-* set `D_m` is gone, and competitors are finitely supported, dominated through (Kdom). The proof's perturbation arguments are unchanged.
+- Thm 2 now states attainment.
+- Lemma 3 drops `λ ≠ 0`.
+- Thm 3(b) carries an explicit "numerically proved by a certified interval computation" label and the Lean-proved consequence "every maximizer takes exactly three values". Its printed two-valued upper bounds are updated to the certified script output (1.00723999983733, 1.01772999414284); both are tighter than the previous values, which also remain valid.
+- The formal-verification Remark now lists exactly what is verified.
+- Remarks that are not verified are labelled.
+- The Discussion is rewritten: one-vs-rest sufficiency is credited to MacEachern [Zenodo 10.5281/zenodo.24618301, "A one-coordinate test for hypercontractivity of the uniform symmetric channel", v1, Nov 28 2026; title, author and date read from the Zenodo record], with the single-orientation refinements stated as ours.
+- The abstract, the introduction (contribution (iv) and the background) and the README are adjusted accordingly.
+
+### Theorem 3(b) certificate (NUMERIC)
+
+Script: `attempts/hypercontractivity-ribbon-discrete/code/certify_thm3b_interval.py`, run with `.venv/bin/python` and mpmath 1.4.1; it takes about 3.5 s.
+
+How it works:
+- It uses `mpmath.iv` at 50 digits, with outward rounding on every operation.
+- λ, p, q and the witness are entered as exact integer quotients.
+- `R_{k/3}` is evaluated in dependency-free affine form, with exact dyadic bisection (depth ≤ 40).
+- Negative lower endpoints of nonnegative quantities are clipped to 0.
+- Printed lower bounds are rounded down and upper bounds rounded up via `fractions.Fraction`, and the final comparisons are exact.
+
+Output:
+- Case A: Φ(f*) ≥ 1.00725554567145, and sup over two-valued ≤ 1.00723999983733 (18052 boxes); gap ≥ 1.5545834e-5.
+- Case B: Φ(f*) ≥ 1.01776158607707, and sup over two-valued ≤ 1.01772999414284 (3976 boxes); gap ≥ 3.1591934e-5.
+
+The older `certify_results.py` (same interval approach, dependent form, `nstr` printing) is superseded for the printed constants.
+
+### Verification run (this campaign)
+
+- `lake build InfoTheory.PaperProofs.QscTwoValuedHypercontractivity` succeeds.
+- `lake env leanchecker` exits 0 on the main module, on all eight support modules, and on the changed Solutions modules (main, `LocalBound`, `Homogeneity`, `OneCoordinate`).
+- `#print axioms` gives `[propext, Classical.choice, Quot.sound]` for every headline theorem. The end-of-file `run_cmd` guard enforces this over 21 headline theorems.
+- `verify_proof.py --verify hypercontractivity-ribbon-discrete` reports VERIFIED.
+- `tectonic -X compile main.tex` gives 0 errors, 0 undefined references or citations, and 0 overfull hboxes.
+
+### Open for the referee
+
+Novelty relative to MacEachern (Nov 2026): the one-coordinate criterion implies the Thm 1 main equivalence and the uniform-measure minimal-atom conjecture. What remains new:
+- the single-orientation statements (Thm 1 bullets 2–3, Thm 5);
+- the self-dual contraction (Thm 4);
+- the operator-norm results (Thm 2 Case (ii)/(iii), and Thm 3).
+
+`editorial_status` stays `major-update`.

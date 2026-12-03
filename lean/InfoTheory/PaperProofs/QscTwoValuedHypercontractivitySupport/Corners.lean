@@ -31,7 +31,10 @@ theorem lemma4_twoPoint {m : ℕ} (hm : 3 ≤ m) {μ p q : ℝ}
         0 < wstar ∧ wstar ≤ ((m : ℝ) - 1) / (m : ℝ) ∧
         wstar * y₁ + (1 - wstar) * z.1 = 1 ∧
         mixB m μ q z = wstar * (1 + μ - μ * y₁) ^ q + (1 - wstar) * (1 + μ - μ * z.1) ^ q ∧
-        mixC m p z = wstar * y₁ ^ p + (1 - wstar) * z.1 ^ p :=
+        mixC m p z = wstar * y₁ ^ p + (1 - wstar) * z.1 ^ p ∧
+        (∀ j : Fin 3, 0 < z.2.2 j → z.2.1 j = y₁ ∨ z.2.1 j = z.1) ∧
+        wstar = ((m : ℝ) - 1) / (m : ℝ) *
+          ∑ j ∈ (Finset.univ : Finset (Fin 3)).filter (fun j => z.2.1 j = y₁), z.2.2 j :=
   ⟨isCompact_Km, exists_max_mixF hm hμ0 hμ1 hp (by linarith),
     fun z hz hmax hgt => twoPoint_of_max hm hμ0 hμ1 hp hp_lt hq2 i htest z hz hmax hgt⟩
 
@@ -61,7 +64,7 @@ theorem lowerCorner_opBound {m : ℕ} (hm : 3 ≤ m) {μ p q : ℝ}
     by_contra hgt
     push Not at hgt
     obtain ⟨hC_ge1, hB_ge1⟩ := one_le_mixC_and_mixB hm hμ0 hμ1 hp hq hmem
-    obtain ⟨y₁, w, hy0, hy1, hb1, hbm, hw0, hwle, hmean, hB, hC⟩ :=
+    obtain ⟨y₁, w, hy0, hy1, hb1, hbm, hw0, hwle, hmean, hB, hC, -, -⟩ :=
       twoPoint_of_max hm hμ0 hμ1 hp hp_lt hq2 i htest zstar hmem hmax hgt
     have hbu : 0 ≤ 1 - -μ + -μ * zstar.1 := by nlinarith
     have hwt := lemma5_moment hm (lam := -μ) (by linarith) (by linarith) hp hpq hspec

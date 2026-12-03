@@ -40,7 +40,7 @@
 \maketitle
 
 \begin{abstract}
-We determine the structure of extremizers for the forward hypercontractivity ribbon and the $L^p\to L^q$ operator norm of the uniform-input $m$-ary symmetric channel $\QSC(m,\alpha)$ ($m\ge 3$, $\alpha\in[0,1]$, $1<p\le q$), whose self-adjoint Markov operator $T_\lambda f=\lambda f+(1-\lambda)\bar f$ has eigenvalue $\lambda=1-\frac{m}{m-1}\alpha\in[-\frac{1}{m-1},1]$. Whereas two-valued extremality in the positive-correlation regime $\lambda\in[0,1]$ follows from a theorem of Wolff, his convexity argument breaks down in the anti-correlated regime $\lambda=-\mu<0$, where $T_\lambda$ is not embeddable in any continuous-time Markov semigroup. We uncover a sharp structural dichotomy between the hypercontractivity ribbon ($\|T_\lambda\|_{p\to q}\le 1$) and the general operator norm ($\|T_\lambda\|_{p\to q}>1$). Outside the quadrant $\{\lambda<0,\,1<p<2<q\}$, every global operator-norm maximizer is strictly positive and two-valued. Inside $\{\lambda<0,\,1<p<2<q\}$, global maximizers can take three distinct values (with the middle value having multiplicity at most one), and we certify explicit strictly three-valued maximizers via outward-rounded interval arithmetic. Nevertheless, two-valued---and indeed single-partition---testing still completely decides ribbon membership across the entire parameter range. Our proof combines a weighted AM--GM self-dual contraction $\|T_{-\mu}f\|_{1+1/\mu}\le\|f\|_{1+\mu}$ with a constrained measure-theoretic relaxation and a $[0,1]$-concavity weight-transfer lemma, which also establishes one-vs-rest sufficiency for $\lambda\in(0,1)$ on $1<p\le 2\le q$.
+We determine the structure of extremizers for the forward hypercontractivity ribbon and the $L^p\to L^q$ operator norm of the uniform-input $m$-ary symmetric channel $\QSC(m,\alpha)$ ($m\ge 3$, $\alpha\in[0,1]$, $1<p\le q$), whose self-adjoint Markov operator $T_\lambda f=\lambda f+(1-\lambda)\bar f$ has eigenvalue $\lambda=1-\frac{m}{m-1}\alpha\in[-\frac{1}{m-1},1]$. Whereas two-valued extremality in the positive-correlation regime $\lambda\in[0,1]$ follows from a theorem of Wolff, his convexity argument breaks down in the anti-correlated regime $\lambda=-\mu<0$, where $T_\lambda$ is not embeddable in any continuous-time Markov semigroup. We uncover a sharp structural dichotomy between the hypercontractivity ribbon ($\|T_\lambda\|_{p\to q}\le 1$) and the general operator norm ($\|T_\lambda\|_{p\to q}>1$). Outside the quadrant $\{\lambda<0,\,1<p<2<q\}$, every global operator-norm maximizer is strictly positive and two-valued. Inside $\{\lambda<0,\,1<p<2<q\}$, global maximizers can take three distinct values (with the middle value having multiplicity at most one), and we certify explicit strictly three-valued maximizers via outward-rounded interval arithmetic. Nevertheless, two-valued testing still decides ribbon membership across the entire parameter range, and inside the anti-correlated quadrant a single partition with a single orientation suffices. Our proof combines a weighted AM--GM self-dual contraction $\|T_{-\mu}f\|_{1+1/\mu}\le\|f\|_{1+\mu}$ with a constrained finite-dimensional relaxation and a $[0,1]$-concavity weight-transfer lemma, which also shows that for $\lambda\in(0,1)$ and $1<p\le 2\le q$ the single orientation $(t,\dots,t,1)$, $t\in[0,1]$, of the one-vs-rest test suffices.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -150,7 +150,13 @@ two-equation system. For general finite probability spaces (and in particular
 uniform measures on $m\ge 4$ points), Cao--Fan--Han--Qiu--Wang~\cite{CFHQW26}
 also conjectured that the minimal-atom (one-vs-rest) two-point space matching
 the least atom already determines the hypercontractive constant for all
-$1<p<q$ and $\lambda\in[0,1]$.
+$1<p<q$ and $\lambda\in[0,1]$. MacEachern~\cite{MacEachern26} proved, for
+$\QSC(m,\alpha)$ with $m\ge 3$, every $\alpha\in[0,1]$ (both signs of
+$\lambda$) and all $1<p\le q$, that $(p,q)\in\cR(P_{XY})$ holds if and only if
+$\|T_\lambda f\|_q\le\|f\|_p$ for every nonnegative $f$ that is constant off one
+fixed symbol. Since such $f$ take both orientations $(t,\dots,t,1)$ and
+$(t',1,\dots,1)$, this settles the uniform-measure case of the minimal-atom
+conjecture and, a fortiori, implies that two-valued testing decides the ribbon.
 
 By contrast, Wolff's convexity argument for bounding the number of distinct
 values of an extremizer breaks down completely in the \emph{negative-correlation}
@@ -175,9 +181,10 @@ two-valued testing still decides the ribbon $\|T_\lambda\|_{p\to q}\le 1$;
 \item[(iii)] an elementary weighted AM--GM proof of the universal self-dual
 contraction $\|T_{-\mu}f\|_{1+1/\mu}\le\|f\|_{1+\mu}$ at the unique self-dual
 spectral point $(1+\mu,1+1/\mu)$; and
-\item[(iv)] a proof of the uniform-measure minimal-atom (one-vs-rest)
-conjecture of Cao--Fan--Han--Qiu--Wang~\cite{CFHQW26} for $\lambda\in(0,1)$
-in the mixed-exponent quadrant $1<p\le 2\le q$ (Theorem~\ref{thm:pos-single}).
+\item[(iv)] a single-orientation refinement, for $\lambda\in(0,1)$ in the
+mixed-exponent quadrant $1<p\le 2\le q$, of the one-vs-rest reduction
+of~\cite{MacEachern26}: only $f=(t,\dots,t,1)$ with $t\in[0,1]$ needs to be
+tested (Theorem~\ref{thm:pos-single}).
 \end{enumerate}
 
 \subsection{Main contributions}
@@ -186,8 +193,11 @@ Our primary theorem characterizes the forward hypercontractivity ribbon
 $\cR(\QSC(m,\alpha))$ via two-valued functions across all alphabet sizes
 $m\ge 3$, all crossover probabilities $\alpha\in[0,1]$, and all exponents
 $1<p\le q$ (recovering Wolff~\cite[Thm.~3.1]{Wolff07} for
-$\alpha\in[0,\frac{m-1}{m}]$ and establishing the new negative-correlation
-regime $\alpha\in(\frac{m-1}{m},1]$).
+$\alpha\in[0,\frac{m-1}{m}]$). The main equivalence is also implied by the
+one-coordinate criterion of~\cite{MacEachern26}; what is new in
+Theorem~\ref{thm:main} is the self-dual rectangle and the single-orientation
+statements in the negative-correlation quadrant, which our proof obtains from
+the operator-norm structure of Sections~\ref{sec:opnorm}--\ref{sec:quadrant}.
 
 \begin{theorem}[Two-valued characterization of the QSC ribbon]\label{thm:main}
 Let $m\ge 3$, $\alpha\in[0,1]$, and $1<p\le q$, and let
@@ -235,10 +245,11 @@ $\{\lambda<0,\;1<p<2<q\}$ (Theorem~\ref{thm:3val}):} For $\lambda=-\mu<0$ and
 $1<p<2<q$, every global maximizer of $\|T_{-\mu}f\|_q/\|f\|_p$ is strictly
 positive, takes at most \emph{three} distinct values $0<x_1<x_2<x_3$, and the
 middle value $x_2$ has multiplicity at most~$1$. Strict three-valued
-maximizers genuinely occur: using $50$-digit outward-rounded interval
-arithmetic, we certify explicit rational witnesses beating all two-valued
-functions both at $\alpha=1$ ($m=3,p=29/20,q=161/50$) and for a strictly
-positive channel $\alpha=14/15$ ($m=3,p=53/40,q=2041/500$).
+maximizers genuinely occur: by a certified interval computation
+($50$-digit outward-rounded interval arithmetic) we prove that explicit
+rational witnesses beat all two-valued functions both at $\alpha=1$
+($m=3,p=29/20,q=161/50$) and for a strictly positive channel $\alpha=14/15$
+($m=3,p=53/40,q=2041/500$).
 
 \item \textbf{Universal self-dual hypercontractivity (Theorem~\ref{thm:selfdual}):}
 For every $m\ge 3$ and every $\mu\in(0,\frac{1}{m-1}]$,
@@ -255,9 +266,10 @@ rectangle $1<p\le q$ with $p\ge 1+\mu$ and $q\le 1+1/\mu$.
 correlation in $1<p\le 2\le q$ (Theorem~\ref{thm:pos-single}):} For
 $\lambda\in(0,1)$ and $1<p\le 2\le q$, testing only the single extremal
 two-valued partition $k=m-1$ ($f=(t,\dots,t,1)$, $t\in[0,1]$) suffices to
-certify $(p,q)\in\cR(\QSC(m,\alpha))$, verifying the uniform-measure
-minimal-atom conjecture of Cao--Fan--Han--Qiu--Wang~\cite{CFHQW26} in this
-mixed-exponent quadrant.
+certify $(p,q)\in\cR(\QSC(m,\alpha))$; this refines to a single orientation
+the one-vs-rest reduction of~\cite{MacEachern26}, which settles the
+uniform-measure minimal-atom conjecture of
+Cao--Fan--Han--Qiu--Wang~\cite{CFHQW26}.
 \end{enumerate}
 
 As an immediate consequence, Theorem~\ref{thm:main} yields an explicit,
@@ -274,9 +286,10 @@ Section~\ref{sec:quadrant} analyzes that quadrant, proving the three-valued
 structure and certified operator-norm counterexamples (Theorem~\ref{thm:3val})
 and the universal self-dual contraction (Theorem~\ref{thm:selfdual}).
 Section~\ref{sec:resolution} completes the proof of Theorem~\ref{thm:main} via
-the constrained relaxation $\cD_m$ and a $[0,1]$-concavity lemma, establishes
-Theorem~\ref{thm:pos-single} and Corollary~\ref{cor:computable}, and remarks
-on a finite-dimensional Carath\'eodory reformulation formalized in Lean~4.
+the constrained finite-dimensional relaxation $\cK_m$ and a $[0,1]$-concavity
+lemma, establishes Theorem~\ref{thm:pos-single} and
+Corollary~\ref{cor:computable}, and records which results have been formally
+verified.
 Section~\ref{sec:discussion} discusses limitations and open problems.
 Table~\ref{tab:regimes} and Fig.~\ref{fig:phase} summarize the regimes.
 
@@ -596,7 +609,7 @@ $f_i<m\le\frac{1+\mu}{\mu}$, whence $(T_{-\mu}f)_i=1+\mu-\mu f_i>0$ for all
 $i\in[m]$.
 \end{IEEEproof}
 
-\begin{remark}[Sharpness of $m\ge 3$]
+\begin{remark}[Sharpness of $m\ge 3$; not formally verified]
 The hypothesis $m\ge 3$ in Lemma~\ref{lem:positivity} is sharp: when $m=2$
 and $\alpha=1$ ($\lambda=-1$, the deterministic bit-flip channel), the
 boundary vector $f=(2,0)$ has $T_{-1}f=(0,2)$ and achieves the global
@@ -624,8 +637,9 @@ then
 \|T_\lambda\|_{p\to q}
 \;=\;
 \sup_{\substack{f\in\R_{\ge 0}^m\setminus\{0\}\\ f\text{ two-valued}}}
-\frac{\|T_\lambda f\|_q}{\|f\|_p}.
+\frac{\|T_\lambda f\|_q}{\|f\|_p},
 \]
+and the supremum on the left is attained at a nonnegative two-valued function.
 Moreover, in all three cases (whenever $\alpha\notin\{0,\frac{m-1}{m}\}$ and
 $p<q$), \emph{every} global maximizer $f\in\R_{\ge 0}^m\setminus\{0\}$ of
 $\Phi$ is strictly positive and two-valued.
@@ -750,13 +764,17 @@ in~\eqref{eq:EL-h} satisfies $h'(x_1)>0$, $h'(x_2)<0$, and $h'(x_3)>0$, and
 the middle value $x_2$ occurs on \emph{at most one} coordinate of $f$.
 \item[(b)] Two-valued extremality for $\|T_{-\mu}\|_{p\to q}$ fails
 strictly, both at the boundary $\alpha=1$ and for strictly positive channels
-$\alpha\in(\frac{m-1}{m},1)$:
+$\alpha\in(\frac{m-1}{m},1)$. The following numerical inequalities are
+numerically proved by a certified interval computation (outward-rounded
+interval arithmetic); consequently, in both cases every global maximizer of
+$\Phi$ on $S$ is not two-valued and, by~(a), takes exactly three distinct
+values:
 \begin{itemize}
 \item \textbf{Case~A} ($m=3$, $\alpha=1$, $\lambda=-1/2$, $p=29/20$,
 $q=161/50$): at $f^*=(\frac{2155}{10000},\frac{5354}{10000},1)$,
 \[
 \frac{\|T_{-1/2}f^*\|_q}{\|f^*\|_p} \;\ge\; 1.00725554567145
-\;>\; 1.00723999992079 \;\ge\;
+\;>\; 1.00723999983733 \;\ge\;
 \sup_{\substack{f\in\R_{\ge 0}^3\setminus\{0\}\\ f\text{ two-valued}}}
 \frac{\|T_{-1/2}f\|_q}{\|f\|_p}.
 \]
@@ -764,7 +782,7 @@ $q=161/50$): at $f^*=(\frac{2155}{10000},\frac{5354}{10000},1)$,
 $q=2041/500$): at $f^*=(\frac{1074}{10000},\frac{5186}{10000},1)$,
 \[
 \frac{\|T_{-2/5}f^*\|_q}{\|f^*\|_p} \;\ge\; 1.01776158607707
-\;>\; 1.01772999467811 \;\ge\;
+\;>\; 1.01772999414284 \;\ge\;
 \sup_{\substack{f\in\R_{\ge 0}^3\setminus\{0\}\\ f\text{ two-valued}}}
 \frac{\|T_{-2/5}f\|_q}{\|f\|_p}.
 \]
@@ -830,22 +848,26 @@ R_w(t) \;:=\;
 \frac{\bigl(w(\lambda t+(1-\lambda)\bar t)^q+(1-w)(\lambda+(1-\lambda)\bar t)^q\bigr)^{1/q}}%
 {\bigl(w t^p + (1-w)\bigr)^{1/p}}.
 \end{equation}
-To certify the upper bounds in Table~\ref{tab:cert}, we apply adaptive dyadic
-branch-and-bound over $t\in[0,1]$ for $k\in\{1,2\}$ ($m=3$) in $50$-digit
-outward-rounded interval arithmetic (\texttt{mpmath.iv}), subdividing any
-subinterval $[a,b]$ whose interval enclosure of $R_{k/3}([a,b])$ exceeds the
-target upper threshold until all remaining intervals are certified strictly
-below the threshold (strictly below the certified lower bounds at the rational
-witnesses $f^*$). All bisection midpoints at depth $\le 35$ are exact dyadic
-rationals at $50$-digit precision ($\approx 166$ bits), so the interval
-partition of $[0,1]$ is gap-free. Moreover, rewriting the affine expressions
-in~\eqref{eq:Rw} in dependency-free form
+The upper bounds in Table~\ref{tab:cert} are numerically proved by a
+certified interval computation. Rewriting the affine expressions
+in~\eqref{eq:Rw} in dependency-free form,
 $(T_\lambda f)_1(t)=\frac{m\lambda+k(1-\lambda)}{m}t+\frac{(m-k)(1-\lambda)}{m}$
 and
 $(T_\lambda f)_0(t)=\frac{k(1-\lambda)}{m}t+\frac{m\lambda+(m-k)(1-\lambda)}{m}$
-(both having nonnegative coefficients whenever $\lambda\ge-\frac{1}{m-1}$)
-independently confirms the same enclosures with fewer subintervals ($18{,}052$
-and $3{,}976$ boxes for Cases~A and~B, respectively).
+(both with nonnegative coefficients since $\lambda\ge-\frac{1}{m-1}$), we
+enclose $R_{k/3}([a,b])$ for $k\in\{1,2\}$ in $50$-digit outward-rounded
+interval arithmetic and bisect every subinterval $[a,b]\subseteq[0,1]$ whose
+enclosure is not strictly below a target threshold. All bisection points are
+exact dyadic rationals (depth at most $40$, exactly representable at $50$
+digits), so the accepted subintervals cover $[0,1]$ without gaps; $18{,}052$
+and $3{,}976$ subintervals suffice for Cases~A and~B. The lower bounds are
+outward-rounded interval evaluations of $\Phi(f^*)$ at the rational witnesses
+(with $\lambda$, $p$, $q$ entered as exact rational enclosures). Printed lower
+bounds are rounded down and printed upper bounds are rounded up, and the
+comparisons are made in exact rational arithmetic. Combined
+with~\eqref{eq:2val-reduction}, every nonzero two-valued $f$ satisfies
+$\Phi(f)<\Phi(f^*)\le\max_S\Phi$; hence no maximizer is two-valued, and by~(a)
+every maximizer takes exactly three values.
 \end{IEEEproof}
 
 \begin{table}[t]
@@ -858,13 +880,13 @@ three-valued operator-norm maximizers on $[3]$ (Theorem~\ref{thm:3val}(b)).}
 \toprule
 \textbf{Case} & $(\alpha,\lambda)$ & $(p,q)$ & \textbf{Witness $f^*$} & \textbf{$\Phi(f^*)\ge$} & \textbf{$\sup_{\text{2-val}}\Phi\le$} & \textbf{Gap $\ge$}\\
 \midrule
-A & $(1,-\tfrac{1}{2})$ & $(\tfrac{29}{20},\tfrac{161}{50})$ & $(\tfrac{2155}{10000},\tfrac{5354}{10000},1)$ & $1.00725554567145$ & $1.00723999992079$ & $1.554\times 10^{-5}$\\
-B & $(\tfrac{14}{15},-\tfrac{2}{5})$ & $(\tfrac{53}{40},\tfrac{2041}{500})$ & $(\tfrac{1074}{10000},\tfrac{5186}{10000},1)$ & $1.01776158607707$ & $1.01772999467811$ & $3.159\times 10^{-5}$\\
+A & $(1,-\tfrac{1}{2})$ & $(\tfrac{29}{20},\tfrac{161}{50})$ & $(\tfrac{2155}{10000},\tfrac{5354}{10000},1)$ & $1.00725554567145$ & $1.00723999983733$ & $1.554\times 10^{-5}$\\
+B & $(\tfrac{14}{15},-\tfrac{2}{5})$ & $(\tfrac{53}{40},\tfrac{2041}{500})$ & $(\tfrac{1074}{10000},\tfrac{5186}{10000},1)$ & $1.01776158607707$ & $1.01772999414284$ & $3.159\times 10^{-5}$\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\begin{remark}[Geometric origin of three-valued maximizers]
+\begin{remark}[Geometric origin of three-valued maximizers; floating-point observations, not formally verified]
 In Case~A ($m=3$, $\lambda=-1/2$, $p=1.45$, $q=3.22$), the continuous
 two-point relaxation $\sup_{w\in(0,1),\,t\in[0,1]}R_w(t)$ peaks near
 $w^*\approx 0.50\in(\frac{1}{3},\frac{2}{3})$ (achieving $\approx 1.008148$),
@@ -927,7 +949,7 @@ $([m],\Unif)$ yields
 $\|T_{-\mu}f\|_q\le\|T_{-\mu}f\|_{q_0}\le\|f\|_{p_0}\le\|f\|_p$.
 \end{IEEEproof}
 
-\begin{remark}[Self-dual tangency]
+\begin{remark}[Self-dual tangency; informal, not formally verified]
 The exponent pair $(p_0,q_0)=(1+\mu,1+1/\mu)$ satisfies both $q_0=p_0'$ and
 $(q_0-1)\mu^2=p_0-1$; it is the unique self-dual point on the spectral line
 $q_{\mathrm{spec}}(p)=1+(p-1)/\mu^2$. Because $(p_0,q_0)\in\cR(\QSC(m,\alpha))$
@@ -954,7 +976,7 @@ We therefore first prove single-partition ($k=m-1$) sufficiency in the lower
 corner via three modular lemmas.
 
 \begin{lemma}[Spectral necessity from $k=m-1$]\label{lem:spectral}
-Let $m\ge 3$, $\lambda\in[-\frac{1}{m-1},1]\setminus\{0\}$, and $1<p\le q$.
+Let $m\ge 3$, $\lambda\in[-\frac{1}{m-1},1]$, and $1<p\le q$.
 If $\|T_\lambda f\|_q\le\|f\|_p$ holds for all two-valued functions of the
 form $f=(t,\dots,t,1)$ ($t\in[0,1]$), then
 \begin{equation}\label{eq:spectral}
@@ -979,35 +1001,48 @@ Dividing by $\varepsilon^2$ and letting $\varepsilon\to 0^+$
 yields~\eqref{eq:spectral}.
 \end{IEEEproof}
 
-Next, we introduce a compact measure-theoretic relaxation $\cD_m$ of the
+Next, we introduce a compact finite-dimensional relaxation $\cK_m$ of the
 discrete simplex $S$ that retains the exact constraint that the largest value
-carries probability mass at least $1/m$. Define
-\begin{equation}\label{eq:Dm}
-\cD_m \;:=\; \left\{(b,\tilde\nu)\in[1,m]\times\cP([0,m]) :
-\tilde\nu([0,b])=1,\;
-\int_{[0,m]} x\,d\tilde\nu(x) = \frac{m-b}{m-1}\right\},
-\end{equation}
-where $\cP([0,m])$ carries the weak-$*$ topology. To each
-$(b,\tilde\nu)\in\cD_m$ we associate the probability measure
-\[
-\nu(b,\tilde\nu) \;:=\; \frac{1}{m}\delta_b + \frac{m-1}{m}\tilde\nu \;\in\; \cP([0,m]),
-\]
-which satisfies $\E_{\nu}[X]=1$, and for $\mu\in(0,\frac{1}{m-1}]$ we define
+carries probability mass at least $1/m$. For $\mu\in(0,\frac{1}{m-1}]$ and a
+probability measure $\nu$ on $[0,m]$ with finite support and $\E_\nu[X]=1$, let
 \[
 F(\nu) \;:=\; \frac{\|1+\mu-\mu X\|_{L^q(\nu)}}{\|X\|_{L^p(\nu)}}.
 \]
-Every $f\in S$ embeds into $\cD_m$ by choosing $i_0\in\arg\max_i f_i$,
-setting $b:=f_{i_0}\in[1,m]$ and
-$\tilde\nu:=\frac{1}{m-1}\sum_{i\neq i_0}\delta_{f_i}$, so that
-$F(\nu(b,\tilde\nu))=\Phi(f)$ and therefore
-$\max_{f\in S}\Phi(f)\le\sup_{(b,\tilde\nu)\in\cD_m}F(\nu(b,\tilde\nu))$.
+For $b\in[1,m]$ and a finitely supported probability measure $\tilde\nu$ on
+$[0,b]$ with $\int x\,d\tilde\nu(x)=\frac{m-b}{m-1}$ we write
+\[
+\nu(b,\tilde\nu) \;:=\; \frac{1}{m}\delta_b + \frac{m-1}{m}\tilde\nu,
+\]
+which satisfies $\E_{\nu}[X]=1$. Define
+\begin{equation}\label{eq:Km}
+\cK_m \;:=\; \Bigl\{(b,y,w)\in[1,m]\times\R^3\times\R^3 :
+0\le y_j\le b,\; w_j\ge 0,\; \textstyle\sum_j w_j=1,\;
+\sum_j w_jy_j=\frac{m-b}{m-1}\Bigr\},
+\end{equation}
+and identify $(b,y,w)\in\cK_m$ with $\nu(b,\sum_j w_j\delta_{y_j})$.
+Because $F(\nu(b,\tilde\nu))$ depends on $\tilde\nu$ only through the three
+linear moments $\int d\tilde\nu$, $\int x\,d\tilde\nu$, $\int x^p\,d\tilde\nu$
+and the objective moment $\int(1+\mu-\mu x)^q\,d\tilde\nu$, a
+Carath\'eodory (rank--nullity) reduction replaces any finitely supported
+$\tilde\nu$ by a measure with at most three atoms in $[0,b]$ that preserves the
+three linear moments and does not decrease the objective moment. Hence, if
+$M^*$ denotes the maximum of $F$ on $\cK_m$,
+\begin{equation}\label{eq:Kdom}
+F(\nu(b,\tilde\nu)) \;\le\; M^*
+\quad\text{for every $b\in[1,m]$ and every admissible finitely supported $\tilde\nu$.}
+\end{equation}
+Every $f\in S$ embeds by choosing $i_0\in\arg\max_i f_i$, setting
+$b:=f_{i_0}\in[1,m]$ and $\tilde\nu:=\frac{1}{m-1}\sum_{i\neq i_0}\delta_{f_i}$,
+so that $F(\nu(b,\tilde\nu))=\Phi(f)$ and therefore
+$\max_{f\in S}\Phi(f)\le M^*$.
 
-\begin{lemma}[Two-point support in $\cD_m$]\label{lem:Dm}
+\begin{lemma}[Two-point support in $\cK_m$]\label{lem:Dm}
 Let $m\ge 3$, $\mu\in(0,\frac{1}{m-1}]$, $1<p<1+\mu$, and $q>2$. Assume
 $\|T_{-\mu}f\|_q\le\|f\|_p$ holds for all two-valued functions
-$f=(t,\dots,t,1)$ ($t\in[0,1]$). Then $\cD_m$ is compact, $F$ attains its
-global maximum $M^*$ at some $(b^*,\tilde\nu^*)\in\cD_m$, and if $M^*>1$,
-then $\nu^*:=\nu(b^*,\tilde\nu^*)$ is supported on exactly two points:
+$f=(t,\dots,t,1)$ ($t\in[0,1]$). Then $\cK_m$ is compact and $F$ attains its
+maximum $M^*$ on $\cK_m$. If $M^*>1$, then for every maximizer
+$(b^*,y^*,w^*)\in\cK_m$ the law $\nu^*:=\nu(b^*,\sum_jw^*_j\delta_{y^*_j})$ is
+supported on exactly two points:
 \[
 \nu^* \;=\; w^*\delta_{y_1} + (1-w^*)\delta_{b^*},
 \]
@@ -1016,18 +1051,14 @@ $w^*\in(0,w_0]$ where $w_0:=\frac{m-1}{m}$.
 \end{lemma}
 
 \begin{IEEEproof}
-\emph{Compactness and continuity.} The product space $[1,m]\times\cP([0,m])$
-is compact and metrizable. The mean condition
-$\int x\,d\tilde\nu=\frac{m-b}{m-1}$ defines a closed subset because
-$x\mapsto x$ is continuous on $[0,m]$. If $(b_n,\tilde\nu_n)\to(b,\tilde\nu)$
-with $\tilde\nu_n([0,b_n])=1$, then for every $\varepsilon>0$ eventually
-$\tilde\nu_n([0,\min(m,b+\varepsilon)])=1$, so the Portmanteau theorem gives
-$\tilde\nu([0,\min(m,b+\varepsilon)])=1$; letting $\varepsilon\downarrow 0$
-yields $\tilde\nu([0,b])=1$. Hence $\cD_m$ is compact. Because
-$\mu\le\frac{1}{m-1}$ ensures $1+\mu-\mu x\ge 0$ on $[0,m]$ and Jensen's
-inequality ensures $\|X\|_{L^p(\nu)}\ge 1$, the functional $F$ is continuous
-on $\cD_m$ and attains its global maximum $M^*$ at some
-$(b^*,\tilde\nu^*)\in\cD_m$.
+\emph{Compactness and continuity.} $\cK_m$ is a closed and bounded subset of
+$\R^7$, hence compact. Because $\mu\le\frac{1}{m-1}$ ensures
+$1+\mu-\mu x\ge 0$ on $[0,m]$ and Jensen's inequality ensures
+$\|X\|_{L^p(\nu)}\ge 1$, the functional $F$ is continuous on $\cK_m$ and
+attains its maximum $M^*$. Fix a maximizer, write $\tilde\nu^*$ for its
+three-point law, $b^*$ for its top atom and $\nu^*=\nu(b^*,\tilde\nu^*)$; by
+\eqref{eq:Kdom}, $F(\nu(b,\tilde\nu))\le F(\nu^*)$ for every admissible finitely
+supported pair $(b,\tilde\nu)$.
 
 \emph{Strict interiority of $b^*$.} Assume $M^*=F(\nu^*)>1$. If $b^*=1$, then
 $\tilde\nu^*([0,1])=1$ and $\int x\,d\tilde\nu^*=1$ force $\tilde\nu^*=\delta_1$
@@ -1044,9 +1075,11 @@ define on $[0,b^*]$ the continuous function
 \[
 \varphi(x) \;:=\; \frac{(1+\mu-\mu x)^q}{qB^*} - \frac{x^p}{pC^*}.
 \]
-For any $\tilde\nu\in\cP([0,b^*])$ with $\int x\,d\tilde\nu=\bar x$, setting
+For any finitely supported probability measure $\tilde\nu$ on $[0,b^*]$ with
+$\int x\,d\tilde\nu=\bar x$, the mixture
 $\tilde\nu_\varepsilon:=(1-\varepsilon)\tilde\nu^*+\varepsilon\tilde\nu$
-keeps $(b^*,\tilde\nu_\varepsilon)\in\cD_m$, and
+is admissible with top atom $b^*$, so $F(\nu(b^*,\tilde\nu_\varepsilon))\le
+F(\nu^*)$ by~\eqref{eq:Kdom}, and
 $\left.\frac{d}{d\varepsilon}\log F(\nu(b^*,\tilde\nu_\varepsilon))\right|_{\varepsilon=0^+}\le 0$
 yields $\int\varphi\,d\tilde\nu\le\int\varphi\,d\tilde\nu^*$. Thus
 $\tilde\nu^*$ attains the upper concave envelope $\hat\varphi(\bar x)$ of
@@ -1111,9 +1144,12 @@ b_\varepsilon := b^*-\varepsilon \in (1,m),
 \qquad
 \tilde\nu_\varepsilon := \tilde\nu^* + \frac{\varepsilon}{(m-1)(y_2-y_1)}(\delta_{y_2}-\delta_{y_1}).
 \]
-Then $\tilde\nu_\varepsilon\in\cP([0,b_\varepsilon])$ with
+Then $\tilde\nu_\varepsilon$ is a finitely supported probability measure on
+$[0,b_\varepsilon]$ with
 $\int x\,d\tilde\nu_\varepsilon=\bar x+\frac{\varepsilon}{m-1}=\frac{m-b_\varepsilon}{m-1}$,
-so $(b_\varepsilon,\tilde\nu_\varepsilon)\in\cD_m$. Differentiating
+so $(b_\varepsilon,\tilde\nu_\varepsilon)$ is admissible and
+$F(\nu(b_\varepsilon,\tilde\nu_\varepsilon))\le F(\nu^*)$
+by~\eqref{eq:Kdom}. Differentiating
 $\log F(\nu(b_\varepsilon,\tilde\nu_\varepsilon))$ at $\varepsilon=0^+$ and
 using $L(y_2)=L(y_1)=0$ (so $\varphi(y_2)-\varphi(y_1)=\alpha_1(y_2-y_1)$)
 gives
@@ -1256,7 +1292,7 @@ unconditionally.
 \item If $\lambda=-\mu<0$, $1<p<1+\mu$, and $q>2$, assume only that
 $\|T_{-\mu}f\|_q\le\|f\|_p$ holds for all $k=m-1$ functions
 $f=(t,\dots,t,1)$ ($t\in[0,1]$). If $\max_{f\in S}\Phi(f)>1$, then the
-maximum $M^*$ of $F$ on $\cD_m$ satisfies $M^*>1$, so Lemma~\ref{lem:Dm}
+maximum $M^*$ of $F$ on $\cK_m$ satisfies $M^*>1$, so Lemma~\ref{lem:Dm}
 produces a two-point maximizer $\nu^*=w^*\delta_{y_1}+(1-w^*)\delta_{b^*}$
 with $w^*\in(0,w_0]$; Lemma~\ref{lem:spectral} and
 Lemma~\ref{lem:weight-transfer}(a) then give $F(\nu^*)\le 1$, contradicting
@@ -1328,61 +1364,69 @@ $\{\lambda=-\mu<0,\,1+\mu\le p<2,\,q>1+1/\mu\}$, it reduces to
 $\sup_{t\in[0,1]}R_{1/m}(t)\le 1$.
 \end{corollary}
 
-Note that in the continuous-time limit $\alpha\to 0^+$ ($\lambda=e^{-t}$,
+Informally (this limit is not part of the formal verification), in the
+continuous-time limit $\alpha\to 0^+$ ($\lambda=e^{-t}$,
 $t\to 0^+$) at $p=2$, Theorem~\ref{thm:pos-single} recovers the classical
 two-valued ($k=m-1$) extremizer of the complete-graph log-Sobolev constant
 $\alpha_{\mathrm{LSI}}(K_m)=\frac{1-2/m}{\ln(m-1)}$ of Diaconis and
 Saloff-Coste~\cite{DiaconisSaloffCoste96}.
 
-\begin{remark}[Finite-dimensional Carath\'eodory reduction and formal verification]
-While Lemma~\ref{lem:Dm} is stated in the weak-$*$ compact probability space
-$\cD_m\subset[1,m]\times\cP([0,m])$, the proof admits an elementary
-measure-theory-free reformulation: because $F(\nu)$ depends on $\tilde\nu$
-only through the three linear moments $(\int d\tilde\nu,\,\int x\,d\tilde\nu,\,
-\int x^p\,d\tilde\nu)$ and the objective moment $\int(1+\mu-\mu x)^q\,d\tilde\nu$,
-rank-nullity Carath\'eodory compression reduces any finite discrete measure
-on $[0,b]$ to a $3$-point mixture without decreasing $F$, replacing $\cD_m$
-by a Heine--Borel compact $7$-dimensional space $\cK_m$ of tuples $(b,y,w)$.
-Using this finite-dimensional architecture, Theorem~\ref{thm:main} across all
-$m\ge 3$, $\alpha\in[0,1]$, and $1<p\le q$ has been independently formalized
-and kernel-verified in Lean~4 and Mathlib~\cite{MouraUllrich21,Mathlib20}
-using only standard classical axioms; supplementary formalization and
-interval-certification code will be archived upon publication.
+\begin{remark}[Formal verification]
+Proposition~\ref{prop:equiv}, Lemmas~\ref{lem:positivity}--\ref{lem:weight-transfer}
+(Lemma~\ref{lem:Dm} in the finite-dimensional form stated above, together with
+the domination~\eqref{eq:Kdom} and the embedding of $S$),
+Theorems~\ref{thm:main}, \ref{thm:opnorm-2val}, \ref{thm:selfdual}
+and~\ref{thm:pos-single}, Theorem~\ref{thm:3val}(a), the reduction
+\eqref{eq:2val-reduction} and the deduction in Theorem~\ref{thm:3val}(b) that
+no maximizer is two-valued, and Corollary~\ref{cor:computable} have been
+formalized and kernel-checked in Lean~4 with Mathlib~\cite{MouraUllrich21,Mathlib20},
+for the channel $\QSC(m,\alpha)$ with uniform input and Nair's KL form of the
+ribbon, using only the standard axioms (propositional extensionality, choice,
+quotient soundness). The single-partition hypotheses are formalized at an
+arbitrary fixed coordinate. The numerical inequalities of
+Theorem~\ref{thm:3val}(b) and Table~\ref{tab:cert} are proved by the
+certified interval computation described in its proof, not in Lean. The
+remarks marked as not formally verified, the numerical ribbon curves of
+Fig.~\ref{fig:phase}, and the numerical example in
+Section~\ref{sec:discussion} are not part of either verification.
+Supplementary formalization and interval-certification code will be archived
+upon publication.
 \end{remark}
 
 \section{Discussion and Open Problems}\label{sec:discussion}
 
-\paragraph{Why the constrained space $\cD_m$ is necessary}
+\paragraph{Why the constraint on the top atom is necessary}
 A natural first attempt in the lower corner $1<p<1+\mu,q>2$ is to relax $S$
-to \emph{all} mean-$1$ probability measures $\nu\in\cP([0,m])$. While every
-maximizer of $F$ over $\cP([0,m])$ is indeed two-point
-$\nu^*=w^*\delta_{y_1}+(1-w^*)\delta_{y_2}$, the bound $y_2\le m$ does not
-prevent $w^*$ from exceeding $\frac{m-1}{m}$ when $y_1>0$. Numerically, at
-$m=3$, $\lambda=-1/2$, $p=1.45$, and the exact discrete ribbon boundary
-$q^*\approx 2.797759$, the mean-$1$ measure
-$\nu=0.8\,\delta_{0.944}+0.2\,\delta_{1.224}\in\cP([0,3])$ satisfies
-$\E_\nu[X]=0.8(0.944)+0.2(1.224)=1$ and $F(\nu)\approx 1.00000756>1$, even
-though every discrete function on $[3]$ satisfies $\Phi\le 1$. Encoding the
-exact discrete lower bound $\nu(\{\max\supp(\nu)\})\ge 1/m$ in $\cD_m$
-eliminates this obstruction cleanly.
+to \emph{all} finitely supported mean-$1$ probability measures on $[0,m]$,
+dropping the requirement that the largest atom carry mass at least $1/m$.
+The following floating-point example (not formally verified) shows that this
+relaxation is too weak: at $m=3$, $\lambda=-1/2$, $p=1.45$, and the numerically
+computed discrete ribbon boundary $q^*\approx 2.797759$, the mean-$1$ measure
+$\nu=0.8\,\delta_{0.944}+0.2\,\delta_{1.224}$ satisfies
+$\E_\nu[X]=0.8(0.944)+0.2(1.224)=1$ and $F(\nu)\approx 1.00000756>1$, although
+the discrete problem on $[3]$ is (numerically) at its threshold $\Phi\le 1$.
+Here the large atom carries mass $0.2<1/3$. Encoding the discrete lower bound
+$\nu(\{\max\supp(\nu)\})\ge 1/m$ in $\cK_m$ removes this obstruction.
 
-\paragraph{Global single-partition sufficiency and the minimal-atom conjecture}
+\paragraph{Single-partition sufficiency and the minimal-atom conjecture}
 For positive correlation $\lambda\in[0,1]$, Wolff's
 theorem~\cite[Thm.~3.1]{Wolff07} reduces hypercontractivity on any finite
 probability space to two-valued functions, and Cao, Fan, Han, Qiu, and
 Wang~\cite[Thm.~1.2]{CFHQW26} determined the resulting $m=3$ ribbon explicitly
-in closed form. For general $m\ge 4$, Cao--Fan--Han--Qiu--Wang~\cite{CFHQW26}
-conjectured that the minimal-atom (one-vs-rest) two-point space suffices for
-all $1<p<q$ and $\lambda\in[0,1]$. Our Theorem~\ref{thm:pos-single} proves
-this one-vs-rest sufficiency for $\Unif([m])$ in the mixed-exponent quadrant
-$1<p\le 2\le q$, and Theorem~\ref{thm:main} proves single-partition
-sufficiency for $\lambda=-\mu<0$ in $1<p<2<q$ (switching from $k=m-1$ to
-$k=1$ across $p=1+\mu$). In the remaining sub-regimes ($p>2$ or $q<2$),
-$\Psi_c''$ can change sign on $(0,1]$, so direct $[0,1]$-concavity does not
-immediately apply. Establishing global single-partition (one-vs-rest)
-sufficiency across all $1<p<q$ on general non-uniform finite probability
-spaces, as well as explicit closed-form ribbon boundaries for $\QSC(m,\alpha)$
-with $m\ge 4$, remain interesting open problems.
+in closed form; they conjectured that the minimal-atom (one-vs-rest)
+two-point space suffices for all $1<p<q$ and $\lambda\in[0,1]$. For the
+uniform measure on $[m]$ this one-vs-rest sufficiency was proved by
+MacEachern~\cite{MacEachern26}, for every $\lambda\in[-\frac{1}{m-1},1]$ and
+all $1<p\le q$, with inputs constant off one fixed symbol in \emph{both}
+orientations $(t,\dots,t,1)$ and $(t',1,\dots,1)$. Our
+Theorem~\ref{thm:pos-single} and Theorem~\ref{thm:main} sharpen this to a
+\emph{single} orientation in the regimes $\{\lambda\in(0,1),\,1<p\le 2\le q\}$
+(orientation $k=m-1$) and $\{\lambda<0,\,1<p<2<q\}$ (orientation $k=m-1$ for
+$p<1+\mu$, and $k=1$ for $p\ge 1+\mu$, $q>1+1/\mu$). Whether a single
+orientation suffices in the remaining sub-regimes ($p>2$ or $q<2$), where
+$\Psi_c''$ can change sign on $(0,1]$, whether one-vs-rest sufficiency holds
+on general non-uniform finite probability spaces, and explicit closed-form
+ribbon boundaries for $\QSC(m,\alpha)$ with $m\ge 4$ remain open problems.
 
 \paragraph{General discrete sources}
 The broader open question of finding a tractable characterization of

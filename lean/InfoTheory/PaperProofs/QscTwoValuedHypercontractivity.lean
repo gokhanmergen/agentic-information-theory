@@ -266,7 +266,10 @@ theorem lemma4 {m : ℕ} (hm : 3 ≤ m) {μ p q : ℝ}
         0 < wstar ∧ wstar ≤ ((m : ℝ) - 1) / (m : ℝ) ∧
         wstar * y₁ + (1 - wstar) * z.1 = 1 ∧
         mixB m μ q z = wstar * (1 + μ - μ * y₁) ^ q + (1 - wstar) * (1 + μ - μ * z.1) ^ q ∧
-        mixC m p z = wstar * y₁ ^ p + (1 - wstar) * z.1 ^ p :=
+        mixC m p z = wstar * y₁ ^ p + (1 - wstar) * z.1 ^ p ∧
+        (∀ j : Fin 3, 0 < z.2.2 j → z.2.1 j = y₁ ∨ z.2.1 j = z.1) ∧
+        wstar = ((m : ℝ) - 1) / (m : ℝ) *
+          ∑ j ∈ (Finset.univ : Finset (Fin 3)).filter (fun j => z.2.1 j = y₁), z.2.2 j :=
   lemma4_twoPoint hm hμ0 hμ1 hp hp_lt hq2 i htest
 
 /-- Every `f ∈ S` is dominated by the maximum of `F` on `K_m` (the embedding used with
