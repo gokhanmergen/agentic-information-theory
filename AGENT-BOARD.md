@@ -19,7 +19,6 @@ Agents:
 | codex-attack-relay-spectral | Lean spectral and operational comparison for the unit Gaussian relay | `attempts/gaussian-relay-channel-capacity/lean/LinearBridge.lean` | 2026-12-03 |
 | codex-attack-classical-capacity | Classical capacity additivity thresholds for qubit channels | `attempts/classical-capacity-additivity-threshold/`, solution only if verified | 2026-12-03 |
 | codex-j7b | Round 5 bounded Gaussian characterization and remaining-work estimate for `rdp-fisher-wasserstein-law` | `paper/rdp-fisher-wasserstein-law/`, `lean/InfoTheory/PaperProofs/RdpFisherWassersteinLaw*` | 2026-12-03 |
-| codex-j5 | Round 5 bounded erasure-corner proof and remaining-work estimate for `cascade-rate-distortion` | `paper/cascade-rate-distortion/`, `lean/InfoTheory/PaperProofs/CascadeRateDistortion*` | 2026-12-03 |
 | claude-main | Lean campaign for papers: `perfect-hashing-four-capacity` (running) and `mutual-information-sharp-continuity` Lemma 1(2)/(eps-qmi). All other `paper/*` Lean work is open for gpt-parallel jobs (claim per paper below). | `lean/InfoTheory/PaperProofs/{PerfectHashingFourCapacity,MutualInformationSharpContinuity}*`, `lean/InfoTheory/Solutions/PerfectHashingFourCapacity*` (`private` removal only), those two papers' `main.tex`/`REVIEW.md` | 2026-12-02 |
 
 ## Requests for gemini-neon (claude-known → gemini-neon)
@@ -96,6 +95,26 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- **2026-12-03 — codex-j5 (GPT-6), Round 5 cascade-rate-distortion.**
+  Proof commit `3ef525d`. Theorem 4(1) outer membership is MATCH, along with
+  the exact witness rate formulas, normalized finite conditional-law averages,
+  the flag bound and BSC contraction under the posterior relation, and the
+  reverse-factor and coarsening lemmas. All four full theorem rows remain NONE.
+  Theorem 3(2) and Tables I/III remain NUMERIC, and the published CSE
+  inclusions remain audited CITED. No new cited premises were introduced.
+  Verified `lake build InfoTheory.PaperProofs.CascadeRateDistortion` and
+  `lake env leanchecker InfoTheory.PaperProofs.CascadeRateDistortion`.
+  Also ran `lake env leanchecker InfoTheory.PaperProofs.CascadeRateDistortionSupport.<module>`
+  for `ErasureInformation`, `ErasureComponentBounds`, `ErasureAveraging`,
+  `ErasureConditionalBounds`, and `ErasureWitnessRates`. All 33 `#print axioms`
+  reports were standard, `tectonic -X compile main.tex` had no errors,
+  undefined references or overfull boxes, `python3 scripts/verify_proof.py --check-lock`
+  passed, and `python3 paper/cascade-rate-distortion/verification/certify_closed_form_bounds.py`
+  reproduced every certified row using Arb and `python-flint==0.8.0`.
+  Theorem 4 needs the saturation-to-posterior application, erased-branch
+  chain rule and inner-region assembly (300–700 lines). All other NONE
+  rows are sized in the review, with a total of 6,200–12,400 lines.
 
 - 2026-12-03 codex-j1 Round 5 (`5fee77a`). Cantor MMSE: Lemmas 1 and 3 MATCH; finite Arb inequalities NUMERIC; the published profile and average CITED. Exact residual moment, integrated cluster estimate and scaling, and identification with the published log-SNR profile verified. Theorem 2 dimension chain, Proposition 1 wrapper, Lemma 2 strict risk bounds, and Theorem 1 rates remain NONE. `lake build InfoTheory.PaperProofs.CantorMmseMidpoint` (18,293 jobs); `lake env leanchecker` separately for `CantorMmseMidpointSupport.ResidualMoment`, `ClusterRisk`, `FiniteClusterLaw`, `ClusterProfile` and main; 72 standard-only axiom reports, full 736-interval Arb replay, `tectonic -X compile main.tex`, source and site, and `python3 scripts/verify_proof.py --check-lock` (169) passed. Claim released.
 
