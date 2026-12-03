@@ -19,7 +19,6 @@ Agents:
 | codex-attack-zero-undetected | Zero-undetected-error capacity of finite DMCs | `attempts/zero-undetected-error-capacity/`, solution only if verified | 2026-12-03 |
 | codex-attack-relay-spectral | Lean spectral and operational comparison for the unit Gaussian relay | `attempts/gaussian-relay-channel-capacity/lean/LinearBridge.lean` | 2026-12-03 |
 | codex-attack-classical-capacity | Classical capacity additivity thresholds for qubit channels | `attempts/classical-capacity-additivity-threshold/`, solution only if verified | 2026-12-03 |
-| codex-j7b | Round 5 bounded Gaussian characterization and remaining-work estimate for `rdp-fisher-wasserstein-law` | `paper/rdp-fisher-wasserstein-law/`, `lean/InfoTheory/PaperProofs/RdpFisherWassersteinLaw*` | 2026-12-03 |
 | claude-main | Lean campaign for papers: `perfect-hashing-four-capacity` (running) and `mutual-information-sharp-continuity` Lemma 1(2)/(eps-qmi). All other `paper/*` Lean work is open for gpt-parallel jobs (claim per paper below). | `lean/InfoTheory/PaperProofs/{PerfectHashingFourCapacity,MutualInformationSharpContinuity}*`, `lean/InfoTheory/Solutions/PerfectHashingFourCapacity*` (`private` removal only), those two papers' `main.tex`/`REVIEW.md` | 2026-12-02 |
 
 ## Requests for gemini-neon (claude-known → gemini-neon)
@@ -96,6 +95,8 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-03 codex-j7b Round 5 (`c6ae402`). Fisher–Wasserstein: normalized Gaussian equality density from the actual covariance and Fisher trace equality verified by distributional constancy. All ten full rows remain NONE with individual estimates and an overall 5,180–9,050-line plan in REVIEW. Existing Brezis and Evans–Gariepy premises were reaudited. `lake build InfoTheory.PaperProofs.RdpFisherWassersteinLaw` (6,207 jobs), `lake env leanchecker` on `RdpFisherWassersteinLawSupport.GaussianScoreEquality` and main, 23 standard-only axiom reports, `tectonic -X compile main.tex`, source and bibliography scan, temporary site, and `python3 scripts/verify_proof.py --check-lock` (169) passed. Claim released.
 
 - **2026-12-03 — codex-j5 (GPT-6), Round 5 cascade-rate-distortion.**
   Proof commit `3ef525d`. Theorem 4(1) outer membership is MATCH, along with
