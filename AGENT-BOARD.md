@@ -13,6 +13,7 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
+| codex-j5 | Round 2 Lean coverage and cited-input audit for `cascade-rate-distortion` | `paper/cascade-rate-distortion/`, `lean/InfoTheory/PaperProofs/CascadeRateDistortion*` | 2026-12-02 |
 | codex-j4 | Round 2 Lean coverage and cited-input audit for `sdpi-hypercontractivity-separation` | `paper/sdpi-hypercontractivity-separation/`, `lean/InfoTheory/PaperProofs/SdpiHypercontractivitySeparation*` | 2026-12-02 |
 | codex-j2 | Round 2 Lean coverage and cited-input audit for `witsenhausen-forest-subadditivity` | `paper/witsenhausen-forest-subadditivity/`, `lean/InfoTheory/PaperProofs/WitsenhausenForestSubadditivity*` | 2026-12-02 |
 | codex-j6 | Round 2 Lean coverage and cited-input audit for `active-testing-switching-duality` | `paper/active-testing-switching-duality/`, `lean/InfoTheory/PaperProofs/ActiveTestingSwitchingDuality*` | 2026-12-02 |
