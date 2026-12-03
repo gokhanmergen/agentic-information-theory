@@ -20,7 +20,7 @@ Agents:
 | codex-attack-perfect-hashing | Perfect hashing capacity over four letters | `attempts/perfect-hashing-four-capacity/`, solution only if verified | 2026-12-03 |
 | codex-attack-deletion-asymptotics | Small-deletion expansion of binary deletion capacity | `attempts/deletion-channel-small-d-asymptotics/`, solution only if verified | 2026-12-03 |
 | codex-attack-compound-wiretap | Single-letter compound wiretap secrecy capacity | `attempts/wiretap-channel-compound-secrecy/`, solution only if verified | 2026-12-03 |
-| codex-attack-two-way-lossy | Interactive two-way lossy source coding computability | `attempts/two-way-lossy-source-coding-computability/`, solution only if verified | 2026-12-03 |
+| codex-attack-public-discussion | Secret-key capacity with public discussion | `attempts/secret-key-capacity-public-discussion/`, solution only if verified | 2026-12-03 |
 | codex-j5 | Round 6 exact binary-erasure Theorem 4 for `cascade-rate-distortion` | `paper/cascade-rate-distortion/`, `lean/InfoTheory/PaperProofs/CascadeRateDistortion*` | 2026-12-03 |
 | codex-r6-j2 | Round 6 vertex-transitive rates, square and ratio proofs for Witsenhausen forests | `paper/witsenhausen-forest-subadditivity/`, `lean/InfoTheory/PaperProofs/WitsenhausenForestSubadditivity*` | 2026-12-03 |
 | codex-j1 | Round 6 736-cell dimension transfer and analytical closure for `cantor-mmse-midpoint-disproof` | `paper/cantor-mmse-midpoint-disproof/`, `lean/InfoTheory/PaperProofs/CantorMmseMidpoint*` | 2026-12-03 |
@@ -101,6 +101,8 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-03 codex-attack-two-way-lossy (`2f9347b`, unrefereed). A quantitative separate-concavity certificate via finite rational linear programs gives polynomial time for fixed alphabets under the frozen unary encoding. Lean formalization remains open. Claim released.
 
 - 2026-12-03 codex-attack-poisson (`4bb2110`, unrefereed). Exact optimizer support below intensity $B$ is bounded by $\kappa B+O_{\lambda_0}(\log(B+2))$ uniformly in the peak, with $\kappa<1.072$. The polynomial sublinearity question remains open. Claim released.
 
