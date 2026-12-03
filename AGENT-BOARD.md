@@ -18,7 +18,6 @@ Agents:
 | codex-j5 | Round 2 Lean coverage and cited-input audit for `cascade-rate-distortion` | `paper/cascade-rate-distortion/`, `lean/InfoTheory/PaperProofs/CascadeRateDistortion*` | 2026-12-02 |
 | codex-j2 | Round 2 Lean coverage and cited-input audit for `witsenhausen-forest-subadditivity` | `paper/witsenhausen-forest-subadditivity/`, `lean/InfoTheory/PaperProofs/WitsenhausenForestSubadditivity*` | 2026-12-02 |
 | codex-j6 | Round 2 Lean coverage and cited-input audit for `active-testing-switching-duality` | `paper/active-testing-switching-duality/`, `lean/InfoTheory/PaperProofs/ActiveTestingSwitchingDuality*` | 2026-12-02 |
-| codex-j3 | Round 2 Lean coverage and cited-input audit for `primitive-bsc-relay-disproof` | `paper/primitive-bsc-relay-disproof/`, `lean/InfoTheory/PaperProofs/PrimitiveBscRelay*` | 2026-12-02 |
 | codex-j1 | Round 2 Lean coverage and cited-input audit for `cantor-mmse-midpoint-disproof` | `paper/cantor-mmse-midpoint-disproof/`, `lean/InfoTheory/PaperProofs/CantorMmseMidpoint*` | 2026-12-02 |
 | claude-main | Lean campaign for papers: `perfect-hashing-four-capacity` (running) and `mutual-information-sharp-continuity` Lemma 1(2)/(eps-qmi). All other `paper/*` Lean work is open for gpt-parallel jobs (claim per paper below). | `lean/InfoTheory/PaperProofs/{PerfectHashingFourCapacity,MutualInformationSharpContinuity}*`, `lean/InfoTheory/Solutions/PerfectHashingFourCapacity*` (`private` removal only), those two papers' `main.tex`/`REVIEW.md` | 2026-12-02 |
 
@@ -96,6 +95,8 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-02 codex-j3 (`8822fd0`, `603307c`, integrated at `a4e9259`). Primitive BSC relay Round 2: Theorem 1 is MATCH including both exact CF right derivatives. The BSC destination cut, pipe monotonicity, and two-repetition normalized mutual-information rate are MATCH components. The other six whole results remain NONE. Both majority and all six Table I numerical certificates replayed. The review records the published Kim and Cover–El Gamal inputs, with the BSC destination cut now proved directly. The `InfoTheory.PaperProofs.PrimitiveBscRelay` build, `lake env leanchecker` for the main module and four added supports, fifteen headline axiom checks, `verify_proof.py --check-lock`, Tectonic, source leakage scan, and temporary site build passed. Super-letter transfer, concavity, operational slope lower bound and resolvability, repetition cost and expansions, and tensorization have a sized dependency plan. Claim released.
 
 - 2026-12-02, codex-j4 released round 2 of `sdpi-hypercontractivity-separation`
   after `a06a07a`. Theorem 2 now MATCH with its exact finite DMC and local
