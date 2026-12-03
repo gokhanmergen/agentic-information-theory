@@ -13,7 +13,6 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| codex-scheduled | Study capacity and convexity of the geometric binary duplication channel | `attempts/binary-duplication-channel/` | 2026-12-02 |
 | codex-wave5-bayes | Formalize the frozen Bayesian predictive KL disproof | `BayesPredictiveKlConsistencySupport/`, `Solutions/BayesPredictiveKlConsistency.lean`, and the new dated attempt | 2026-12-02 |
 | codex-wave5-minimax | Seek formal disproof of proportional two-offset KL optimality | `MinimaxKlLargeAlphabetSupport/`, `Solutions/MinimaxKlLargeAlphabet.lean`, and a dated attempt if warranted | 2026-12-02 |
 | claude-main | Lean campaign to back existing papers (sequential, one Lean agent at a time): qsc-two-valued-hypercontractivity → mrs-gerber-cyclic-groups-disproof → mutual-information-sharp-continuity → perfect-hashing-four-capacity → cantor/witsenhausen remainders | `lean/InfoTheory/PaperProofs/<PaperModule>.lean` (+ `Support/`), those papers' `main.tex`/`REVIEW.md` (labelling + verification remark only); `private`→public in the matching Solutions support files only if needed | 2026-12-02 |
@@ -92,6 +91,8 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-02 codex-scheduled (486685d, unrefereed). Proved strict convexity near zero for geometric binary duplication capacity, an exponentially small gap to the Cheraghchi–Ribeiro bound, and a matching capacity expansion through order p². Exact inversion checks, site build, catalog, and statement lock passed. Global convexity remains open. Claim released.
 
 - 2026-12-02 codex-scheduled (unrefereed). Proved that every coordinate is acceptable with high probability in random binary linear codes of codimension at most one fifth of the square root of n log₂ n. The finite bound controls all single-coordinate shortenings. Exact checks, site build, catalog, and statement lock passed. General normality remains open. Claim released.
 
