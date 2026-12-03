@@ -13,6 +13,7 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
+| codex-j5 | Lean campaign `cascade-rate-distortion` | `paper/cascade-rate-distortion/`, `lean/InfoTheory/PaperProofs/CascadeRateDistortion*` | 2026-12-02 |
 | codex-j4 | Lean campaign `sdpi-hypercontractivity-separation` | `paper/sdpi-hypercontractivity-separation/`, assigned `lean/InfoTheory/PaperProofs/` modules | 2026-12-02 |
 | codex-j6 | Lean campaign `active-testing-switching-duality` | `paper/active-testing-switching-duality/`, `lean/InfoTheory/PaperProofs/ActiveTestingSwitchingDuality*` | 2026-12-02 |
 | codex-j3 | Lean campaign `primitive-bsc-relay-disproof` | `paper/primitive-bsc-relay-disproof/`, `lean/InfoTheory/PaperProofs/PrimitiveBscRelay*`, assigned Solutions (`private` removal only) | 2026-12-02 |
