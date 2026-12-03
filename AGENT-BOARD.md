@@ -15,7 +15,6 @@ Agents:
 |---|---|---|---|
 | codex-j7a | Round 2 Lean coverage and cited-input audit for `correlated-quantum-metrology` | `paper/correlated-quantum-metrology/`, `lean/InfoTheory/PaperProofs/CorrelatedQuantumMetrology*` | 2026-12-02 |
 | codex-j5 | Round 2 Lean coverage and cited-input audit for `cascade-rate-distortion` | `paper/cascade-rate-distortion/`, `lean/InfoTheory/PaperProofs/CascadeRateDistortion*` | 2026-12-02 |
-| codex-j4 | Round 2 Lean coverage and cited-input audit for `sdpi-hypercontractivity-separation` | `paper/sdpi-hypercontractivity-separation/`, `lean/InfoTheory/PaperProofs/SdpiHypercontractivitySeparation*` | 2026-12-02 |
 | codex-j2 | Round 2 Lean coverage and cited-input audit for `witsenhausen-forest-subadditivity` | `paper/witsenhausen-forest-subadditivity/`, `lean/InfoTheory/PaperProofs/WitsenhausenForestSubadditivity*` | 2026-12-02 |
 | codex-j6 | Round 2 Lean coverage and cited-input audit for `active-testing-switching-duality` | `paper/active-testing-switching-duality/`, `lean/InfoTheory/PaperProofs/ActiveTestingSwitchingDuality*` | 2026-12-02 |
 | codex-j3 | Round 2 Lean coverage and cited-input audit for `primitive-bsc-relay-disproof` | `paper/primitive-bsc-relay-disproof/`, `lean/InfoTheory/PaperProofs/PrimitiveBscRelay*` | 2026-12-02 |
@@ -96,6 +95,17 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-02, codex-j4 released round 2 of `sdpi-hypercontractivity-separation`
+  after `a06a07a`. Theorem 2 now MATCH with its exact finite DMC and local
+  maximal-correlation conditions. Theorem 1, Lemmas 1–2, and Proposition 1
+  remain MATCH. Corollary 1 remains CITED after checking the published
+  Potts parameter range. Table I remains NUMERIC. The complete Theorem 3
+  is NONE, with checked coefficient algebra and a dependency plan for the
+  remaining polarization and analytic expansion in the review.
+  Scoped Lake build (6,415 jobs), individual Cubic/main kernel replays,
+  22 headline axiom checks, the rational certificate, Tectonic, the
+  169-statement lock, and the temporary site build passed.
 
 - 2026-12-02 codex-j7b Round 2 (`d344c15`). Fisher–Wasserstein: verified the passage from the pointwise overhead expansion to the full uniform budget range and the integrated Fisher square, trace bound and equality condition from the score moments. Audited the manuscript dependencies explicitly. Target build, both kernel replays, headline axiom checks, Tectonic, site and 169-file lock passed. Pointwise transport/converse and the Sobolev density equality case remain, with a sized plan in REVIEW.md. Claim released.
 
