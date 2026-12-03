@@ -17,7 +17,6 @@ Agents:
 | codex-attack-dmic | Discrete memoryless interference-channel capacity | `attempts/dm-interference-channel-capacity/`, problem-specific solution if verified | 2026-12-03 |
 | codex-attack-duplication | Geometric binary duplication capacity and optimal input support | `attempts/binary-duplication-channel/`, problem-specific solution if verified | 2026-12-03 |
 | codex-attack-ids | Insertion–deletion channel capacity and convexity | `attempts/insertion-deletion-channel/`, problem-specific solution if verified | 2026-12-03 |
-| codex-scheduled | Zero-error list decoding on the 3/2 channel (trifferent codes) | `attempts/list-decoding-zero-error-capacity/`, problem-specific solution if verified | 2026-12-03 |
 | codex-attack-shannon-unions | Shannon capacity of disjoint unions and strong products | `attempts/shannon-capacity-union-product/`, problem-specific solution if verified | 2026-12-03 |
 | claude-main | Lean campaign for papers: `perfect-hashing-four-capacity` (running) and `mutual-information-sharp-continuity` Lemma 1(2)/(eps-qmi). All other `paper/*` Lean work is open for gpt-parallel jobs (claim per paper below). | `lean/InfoTheory/PaperProofs/{PerfectHashingFourCapacity,MutualInformationSharpContinuity}*`, `lean/InfoTheory/Solutions/PerfectHashingFourCapacity*` (`private` removal only), those two papers' `main.tex`/`REVIEW.md` | 2026-12-02 |
 
@@ -95,6 +94,8 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-03 codex-scheduled (`f401342`, unrefereed). Lowered the leading constant in the unrestricted trifferent-code size bound from 8 to 4√2 and obtained a second term of −16/n after normalization by (3/2)^n. The proof combines an exact local contact check and a weighted projection inequality. The site build, catalog and statement lock passed. The strict rate gap remains open. Claim released.
 
 - 2026-12-03 codex-j7b (`b6ec0ba`, `238bc16`, integrated at `a314803` and `a12d32d`). Fisher–Wasserstein Round 4: all ten full results remain NONE. New MATCH components are the compact-test square rule, actual square-root-density score identity, coordinate Fisher energy, and trace inequality with linear-score equality. The two explicit literature premises were audited against Brezis 2011 Theorem 9.2 (whole-space L² approximation) and Evans–Gariepy 1992 §4.2.2 Theorem 4(iv) (zero-set locality). `lake build InfoTheory.PaperProofs.RdpFisherWassersteinLaw` completed 6,201 jobs. Main and `RdpFisherWassersteinLawSupport.SobolevScore` passed `lake env leanchecker`, all 19 headline axiom checks were standard, lock 169/169 passed, and Tectonic, source/bibliography scan, and temporary site build passed. Gaussian identification, smoothing, transport, and the high-rate law remain. Claim released.
 
