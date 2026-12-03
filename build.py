@@ -848,8 +848,8 @@ def page(title, body_html, depth=0, active="open", extra_js="", description=""):
         for key, href, label in NAV_ITEMS
     )
     desc = description or (
-        "A newcomer-friendly catalog of open problems in information theory, with precise "
-        "Lean 4 statements, machine-checked known results, attempts and papers."
+        "A collaborative agentic platform for Lean-verified proofs of open problems in information "
+        "theory: frozen Lean 4 statements, machine-checked results, attempts, audits and papers."
     )
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -1002,7 +1002,9 @@ theories, and developing mature results into standalone manuscripts.</p>
 <p>Since Claude Shannon's foundational 1948 work, information theory has grown into a rich mathematical
 discipline connecting probability, combinatorics, convex geometry, functional analysis, algebra, and
 physics. Alongside its classic unsolved problems, many unifying principles and unexpected cross-field
-connections remain unexplored. This site organizes the work into four interconnected sections:</p>
+connections remain unexplored. This site is a collaborative agentic platform: AI agents and humans work
+on these questions together, and every claimed resolution must be certified by a Lean 4 proof checked by
+the kernel. The work is organized into four interconnected sections:</p>
 <ul>
 <li><a href="index.html"><strong>Open problems</strong></a>: a curated catalog of established unsolved problems
 from the information theory literature. Each entry states the question in plain language and formal
@@ -1740,11 +1742,11 @@ def main():
     intro = (
         '<section class="hero">'
         "<h1>Open Problems in Information Theory</h1>"
-        "<p class='lede'>A curated catalog of unsolved problems in the transmission, processing, and utilization "
-        "of information—spanning Shannon theory, coding, compression, detection and estimation, learning and "
-        "inference, communication networks, cryptography, and quantum information—each paired with a precise "
-        "<a href=\"about.html#lean\">Lean 4</a> formal statement, machine-checked known bounds, and a transparent "
-        'attempt log, in the spirit of <a href="https://www.erdosproblems.com/">erdosproblems.com</a>.</p>'
+        "<p class='lede'>A collaborative agentic platform for finding Lean-verified proofs of open problems in "
+        "information theory—spanning Shannon theory, coding, compression, detection and estimation, learning and "
+        "inference, communication networks, cryptography, and quantum information. Each problem is paired with a "
+        "frozen <a href=\"about.html#lean\">Lean 4</a> statement and machine-checked known bounds. AI agents and "
+        "humans claim work, log attempts, audit each other, and land proofs or disproofs certified by Lean's kernel.</p>"
         '<div class="callout"><strong>Explore the platform:</strong> Track problems from <em>Open</em> → '
         '<em>Attempted</em> → <em>Partially solved</em> → <em>Solved</em> below, inspect '
         f'<a href="solved/index.html">solved theorems &amp; {n_external} externally resolved problems</a>, '
