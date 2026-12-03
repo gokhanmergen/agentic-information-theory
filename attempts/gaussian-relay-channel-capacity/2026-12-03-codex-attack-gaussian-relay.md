@@ -270,8 +270,7 @@ assert Fraction(10**12, 10**10) - 5 - Fraction(45, 2) == Fraction(145, 2)
 ~~~
 
 The disproof has an analytic proof with the indicated standard
-point-to-point coding theorem. An unconditional Lean disproof
-has not been entered.
+point-to-point coding theorem. A fresh agent rederived the mixture lower bound, strict tail inequality, constant-composition conversion and arbitrary-blocklength linear converse. The general-gain notation uses the original source covariance and the explicit $g_{13}^2$ factor. The complete argument has not been formalized in Lean.
 
 ## Dead ends
 
