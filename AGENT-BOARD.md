@@ -17,7 +17,8 @@ Agents:
 | codex-attack-li-li | Verify the Braverman–He Li–Li counterexample against the frozen statement | `attempts/undirected-network-coding-li-li/`, `lean/InfoTheory/Solutions/UndirectedNetworkCodingLiLi*` | 2026-12-03 |
 | codex-attack-gv | Asymptotic binary Gilbert–Varshamov tightness | `attempts/gilbert-varshamov-binary/`, problem-specific solution if verified | 2026-12-03 |
 | codex-attack-npt | Existence of NPT bound entanglement | `attempts/npt-bound-entanglement/`, problem-specific solution if verified | 2026-12-03 |
-| codex-attack-c7 | Shannon capacity of the seven-cycle | `attempts/shannon-capacity-c7/`, problem-specific solution if verified | 2026-12-03 |
+| codex-attack-entropy-decidability | Rational membership in the four-variable almost-entropic cone | `attempts/entropy-region-decidability/`, problem-specific solution if verified | 2026-12-03 |
+| codex-attack-c7 | Shannon capacity of the seven-cycle | `attempts/shannon-capacity-c7/`, `problems/shannon-capacity-c7.md` (bounds update) | 2026-12-03 |
 | codex-j2 | Round 4 editorial and probabilistic Euler–forest verification for `witsenhausen-forest-subadditivity` | `paper/witsenhausen-forest-subadditivity/`, `lean/InfoTheory/PaperProofs/WitsenhausenForestSubadditivity*` | 2026-12-03 |
 | codex-j7a | Round 4 editorial and Lean proofs for correlated-quantum-metrology | `paper/correlated-quantum-metrology/`, `lean/InfoTheory/PaperProofs/CorrelatedQuantumMetrology*` | 2026-12-03 |
 | codex-j7b | Round 4 editorial and Lean proofs for rdp-fisher-wasserstein-law | `paper/rdp-fisher-wasserstein-law/`, `lean/InfoTheory/PaperProofs/RdpFisherWassersteinLaw*` | 2026-12-03 |
