@@ -5,8 +5,8 @@ target_venue: "AI (Agentic) Trans. Inf. Theory (Correspondence)"
 category: statistical-info-theory
 review_rounds: 5
 last_reviewed: 2026-12-01
-verdict_summary: "All mathematics re-verified (exact certificates, 4th-order formulas checked numerically on the circulant and on a random 6-state kernel; fresh referee found no errors) and Theorem 1 appears new, but Corollary 1 is already due to Gu-Polyanskiy (CMP 2023, now credited) and the novelty of Theorem 3 Parts 1-2 against the continuous-time log-Sobolev literature (Rothaus 1985, Bakry-Gentil-Ledoux Sec. 5.7) is still unverified."
-next_steps: "Blocking: read Rothaus, J. Funct. Anal. 64(2):296-313 (1985), doi 10.1016/0022-1236(85)90079-5, Rothaus 1981 (JFA 42), Bakry-Gentil-Ledoux (2014) Sec. 5.7, and Saloff-Coste's St-Flour lectures (LNM 1665) for third/fourth-moment (kurtosis <= 3) conditions under alpha = lambda/2, and position Theorem 3 accordingly (claim novelty only for what survives, likely Parts 3-4 and the SDPI/ribbon setting)."
+verdict_summary: "Lean covers Theorems 1–3, Lemmas 1–2 and Proposition 1. Corollary 1 is a published result, and exact rational arithmetic certifies Table I. Coordinator replay and fresh referee review remain."
+next_steps: "Re-run Lean verification independently and perform a fresh adversarial review, including the remaining novelty comparison with Rothaus and the Saint-Flour lectures on continuous-time log-Sobolev inequalities."
 tags: [strong-data-processing, hypercontractivity, bonami-beckner, circulant-channels, spectral-analysis]
 ---
 
@@ -230,3 +230,100 @@ All 22 headline `#print axioms` checks reported only standard Lean axioms.
 The exact rational certificate passed for both rows. Tectonic reported
 zero errors, undefined references or citations, and overfull boxes.
 The statement lock passed for 169 files and the temporary site build passed.
+
+## Lean campaign round 3 (2026-12-02)
+
+The theorem names are in the namespace
+`InfoTheory.PaperProofs.SdpiHypercontractivitySeparation`.
+
+| Stated result | Lean theorem, certificate, or publication | Verdict |
+|---|---|---|
+| Theorem 1 | `Wcirc_pos`, `Wcirc_symm`, `Wcirc_detailed_balance`, `circulant_diagonalization`, `circulant_embedding`, `sdpiChiSqAt_Wcirc`, `sdpiKLAt_Wcirc`, `circulant_channel_chiSq_lower`, `Qwit_pos`, `witness_violates_bits` | MATCH |
+| Theorem 2 | `third_order_necessary` | MATCH |
+| Corollary 1 | Gu and Polyanskiy (2023), Proposition 26(ii) and the paragraph following Lemma 29 | CITED |
+| Theorem 3(1) | `maximal_eigenfunction_mixed_orthogonality` | MATCH |
+| Theorem 3(2) | `SecondaryEigenbasis.expand_centered_square`, `reversibleKLGap_eq_divergence`, `reversibleKLGap_fourth`, `fourth_order_kl_criterion` | MATCH |
+| Theorem 3(3) | `reversibleHCGap_fourth`, `fourth_order_ribbon_law` | MATCH |
+| Theorem 3(4) | `fourth_order_interior_bulge` | MATCH |
+| Lemma 1 | `parity_decomposition` | MATCH |
+| Lemma 2 | `termII_envelope`, `termIII_nonpos` | MATCH |
+| Proposition 1 | `parityExcess_nonpos_of_nonneg`, `klNat_contraction` | MATCH |
+| Table I | `paper/sdpi-hypercontractivity-separation/certify_witness_table.py` | NUMERIC |
+
+### Cited hypotheses audit
+
+| Hypothesis or cited result | Published source | Faithful? | Action |
+|---|---|---|---|
+| Corollary 1, uniform-input Potts strictness | Gu and Polyanskiy, *Commun. Math. Phys.* 404 (2023), Proposition 26(ii), Eqs. (159)–(164) and the paragraph following Lemma 29, pp. 795–799 | Yes. The Potts eigenvalue parameter covers [−1/(q−1), 0) ∪ (0, 1), for all integer q ≥ 3. Substituting 1−λ gives exactly the manuscript range and includes the boundary channel with diagonal zero. The fixed-reference Pearson ratio is the squared eigenvalue by scaling centered perturbations, and changing the KL logarithm base cancels in the ratio. | Kept as CITED in the manuscript. [Published version](https://people.lids.mit.edu/yp/homepage/data/nlsi_potts.pdf) |
+| Ribbon characterization in the preliminaries | Nair, *Proc. Int. Zurich Seminar Commun.* (2014), Theorem 1, pp. 1–3 of the author manuscript | Yes. Hölder conjugation of the exponents in the definition of kₚ gives the manuscript coefficients. | Kept as context. The Lean witness uses the finite Gibbs inequality. [Author version](https://chandra.ie.cuhk.edu.hk/pub/papers/manuscripts/IZS14.pdf) |
+| Continuous-time third-moment comparison | Chen, Liu, and Saloff-Coste, *Ann. Fac. Sci. Toulouse Math.* 17 (2008), Theorem 1.1, p. 241 | Yes. This is the continuous-time spectral-gap eigenfunction test at a nonzero third moment. | Kept as context. [Published version](https://www.numdam.org/article/AFST_2008_6_17_2_239_0.pdf) |
+| Fourth-order expansion and secondary spectral coordinate inputs | Theorem 3 and its proof | The analytic inputs are claims of this manuscript. The given orthonormal secondary eigenbasis and centered directions are the mathematical data of Theorem 3. | Proved the expansions, derived the square expansion from the stated orthogonality, and proved the optimization and sign implications without literature hypotheses. |
+
+### Statement check
+
+The arguments of the Markov operator are real functions on the finite
+alphabet. `channelOperator W f i` sums `W.trans i j * f j` and detailed
+balance makes it the same operator that transports densities. The
+Pearson coefficient hypothesis in part (1) encodes the square of the
+maximal correlation as in the manuscript's preliminary identity.
+`moment`, `innerQ`, and `mixedMoment` use the weights `Q.pmf i`.
+`SecondaryEigenbasis` encodes the orthonormal eigenvectors of the
+secondary subspace by their eigen equations, orthonormality, eigenvalues
+in (−ρ, ρ), and the decomposition of a centered vector into both maximal
+eigen-components and those secondary vectors. The square expansion
+theorem derives the input expansion used by the optimizers.
+
+`tiltedDistribution` has precisely the masses
+Q(i)(1 + εu(i) + ε²w(i)). `reversibleKLGap_eq_divergence` identifies the
+analytic difference with the two actual KL divergences in nats, using
+that output tilt and the factor log 2. The weighted log-norm gap uses
+exponents 1+ρ²s and 1+s, the weighted finite Lᵖ norm, and the printed
+factor 1/s. The two expansion remainders are two-sided O(ε⁵), and the
+greatest-coefficient statements range over all fixed centered w. The
+strict inequality is an actual weighted norm comparison for positive
+tilts at every s between the two roots. The product 1/ρ² gives the
+stated geometric center at (1+ρ, 1+1/ρ).
+
+The main text now makes the fixed-direction coefficient optimization
+explicit and updates its formal-verification remark. Its Table I label and
+exact rational checker are unchanged. The checker encloses each displayed
+lower bound and witness gap with rational endpoints of width 10⁻¹⁰ bits,
+using an explicit bound on the logarithm series remainder.
+
+### Referee handoff
+
+The mathematics coverage is ready for coordinator replay. The fresh
+referee should finish the earlier novelty check for the continuous-time
+analogues of Theorem 3. The comparison in the current manuscript credits
+the continuous-time method and limits the discrete-time claim to the
+stated SDPI and ribbon setting. The published Diaconis–Saloff-Coste
+paper, Lemma 3.1, expands the continuous-time entropy functional to
+order two to compare the log-Sobolev constant and spectral gap. The
+latest author version of Faust–Fawzi, §§3.2.1 and 6, applies scalar
+Taylor bounds to certify continuous-time log-Sobolev constants of
+specific chains. Bakry, Gentil and Ledoux's published monograph, §5.7,
+pp. 267–273, treats curvature-dimension sufficient conditions for
+diffusion log-Sobolev inequalities and the sharp interval cases. It
+uses the diffusion generator and its carré du champ. Full-text checks
+of Rothaus (1981, 1985) and Saloff-Coste's Saint-Flour lecture chapter
+remain for the referee pass. The publisher record for Rothaus (1985)
+describes the equivalence of Riemannian isoperimetric and analytic
+inequalities and their applications to Schrödinger equations.
+[Diaconis–Saloff-Coste journal version](https://doi.org/10.1214/aoap/1034968224)
+[Faust–Fawzi author version](https://arxiv.org/abs/2101.04988)
+[Bakry–Gentil–Ledoux chapter](https://doi.org/10.1007/978-3-319-00227-9_5)
+[Rothaus publication record](https://doi.org/10.1016/0022-1236(85)90079-5)
+[Saloff-Coste chapter record](https://doi.org/10.1007/BFb0092621)
+
+**Verification.** In `lean/`, `lake build InfoTheory.PaperProofs.SdpiHypercontractivitySeparation`
+passed with 6,511 jobs. Separate `lake env leanchecker` invocations
+exited 0 for the main module and each support module `Cubic`,
+`Orthogonality`, `Taylor`, `Perturbation`, `WeightedExpansion`,
+`ReversibleExpansion`, `Eigenbasis`, `FourthOrder`, and `RibbonLaw`.
+All 30 `#print axioms` commands listed only `propext`,
+`Classical.choice`, and `Quot.sound`. The two-row rational checker passed.
+`tectonic -X compile main.tex` exited 0 with zero errors,
+undefined references or citations, and overfull boxes. The 19
+references are all cited, the standalone-manuscript check passed, and
+the temporary site build succeeded. `python3 scripts/verify_proof.py --check-lock`
+passed for all 169 frozen files.
