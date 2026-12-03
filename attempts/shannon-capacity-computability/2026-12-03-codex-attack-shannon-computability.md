@@ -47,7 +47,7 @@ L c(G)\le M_c+J_n,\qquad J_n=\max_{a>0}\bigl(nh(a/n)-\log_2|T_a|\bigr).
 $$
 The elementary bound $J_n\le\log_2 D_n$ follows because type $a$ is a most probable type for law $a/n$, as proved in the preceding attempt. For a sharper bound at fixed $d$, Robbins' factorial bounds give
 $$
-|T_a|,2^{-nh(a/n)}
+|T_a|\, 2^{-nh(a/n)}
 \ge (2\pi)^{(1-d)/2}e^{-d/12}\sqrt{n/\prod_v a_v}
 \ge (2\pi)^{(1-d)/2}e^{-d/12} n^{-(d-1)/2}.
 $$
