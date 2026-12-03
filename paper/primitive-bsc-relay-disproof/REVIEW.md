@@ -69,14 +69,14 @@ package for AI (Agentic) Transactions on Information Theory.
 ## Current Lean coverage (2026-12-03)
 
 One of the seven stated results is MATCH and six are NONE. The current
-`PrimitiveBscRelay` guard covers 51 declarations. The table of verified
+`PrimitiveBscRelay` guard covers 54 declarations. The table of verified
 components records narrower claims and certified finite evaluations.
 
 | Manuscript result | Lean theorem or certificate | Verdict |
 |---|---|---|
 | Lemma 1, concavity and super-letter CF achievability | Arbitrary-channel concavity, monotonicity, and the test alphabet reduction remain open in Lean. | NONE |
 | Theorem 1, linear ceiling and exact initial slope of CF | `cf_lagrangian_ceiling`, `cf_conditional_sdpi`, `cf_threshold_root`, `cf_threshold_iff`, `cf_rates_universal_ceiling`, `cf_initial_slopes` | MATCH |
-| Theorem 2, exact operational unit slope and universal CF suboptimality | The exact threshold-decoder bounds, destination conditional entropy, and normalized resolvability are verified. The deterministic witness, entropy limits, and operational slope remain open. | NONE |
+| Theorem 2, exact operational unit slope and universal CF suboptimality | The exact threshold-decoder bounds, finite scaled flag-entropy bounds, destination conditional entropy, and normalized resolvability are verified. The deterministic witness, entropy limits, and operational slope remain open. | NONE |
 | Theorem 3, quantitative second-order rate lower bound | Conditional codebook resolvability and the quantitative threshold analysis remain open in Lean. | NONE |
 | Theorem 4, minimal explicit counterexamples | Both asymptotic expansions, the two-repetition pipe cost, and the operational comparison remain open. | NONE |
 | Theorem 5, product-input tensorization | Product-law factorization and chain-rule inequalities remain open in Lean. | NONE |
@@ -99,6 +99,7 @@ components records narrower claims and certified finite evaluations.
 | Theorem 2, shifted selected-hit mass, type lower bound, and normalized output divergence in Eq. `L-T2` | `eventually_bernoulliWeight_shift_lower`, `bernoulliWeight_type_lower`, `bsc_resolvability_div_hit_tendsto_zero` | MATCH |
 | Theorem 2, conditional entropy and information bounds for the actual threshold-erasure decoder | `bsc_threshold_relay_fano`, using the unconditional and normalized branch laws with the same destination marginal | MATCH |
 | Theorem 2, destination label entropy given the output and codebook | `relayTrialLaw_label_conditionalEntropy`, including the exact average output divergence | MATCH |
+| Theorem 2, finite scaled flag entropies used in Eqs. `L-T1` and `L-T3` | `bscHitMass_scaled_binaryEntropy_le`, with the true-hit flag obtained at $\beta=1$ | MATCH |
 | Theorem 2, limit of the parameterized rate bound and implication from the operational slope to strict small-budget separation | `operationalSlope_ratio_limit` proves the scalar limit on the right of the slope bound. `strict_cf_gap_of_operational_slope` supplies the implication once the operational limit is proved. | MATCH |
 | Theorem 2, finite-block Table I arithmetic | `attempts/primitive-relay-channel-bsc/code/certify_printed_slope_table.py` compares the six rows with certified endpoints. The finite decoder probability bounds are independently kernel-verified. | NUMERIC |
 | Theorem 4(a), two rate inequalities at $R_0=1/3$ for every $0<p<1/2$ | `majority_three_rate` | MATCH |
@@ -538,7 +539,7 @@ $\log_2 M-n(1-h(p))+\mathbb E D(P_{Y^n\mid\mathcal C}\|U_n)$.
 
 | Stated result | Remaining steps and dependency | Estimated Lean lines |
 |---|---|---:|
-| Theorem 2 | Bound the scaled entropies `h(a)/(na)` and `h(ηa)/(na)` from the type inequality. Take the real-rate and threshold floor limits and derive `L-T1` and `L-T3`. Express the conditional information and pipe entropy as averages over the codebook. Select a codebook of positive score, push the uniform label prior through its possibly noninjective encoder, and apply the verified block transfer. Obtain difference quotients at all small physical budgets by operational time sharing with the direct link. | 600–950 |
+| Theorem 2 | Apply the verified scaled flag entropies to the prescribed floor sequences. Take the real-rate and threshold floor limits and derive `L-T1` and `L-T3`. Express the conditional information and pipe entropy as averages over the codebook. Select a codebook of positive score, push the uniform label prior through its possibly noninjective encoder, and apply the verified block transfer. Obtain difference quotients at all small physical budgets by operational time sharing with the direct link. | 600–950 |
 | Lemma 1 | Prove concatenation for arbitrary finite primitive channel codes, including floor bounds, subcode extraction and padding. Use right-limit regularization for exact-budget concavity and specialize at zero. Preserve both relevant mutual informations in an arbitrary-auxiliary support reduction. | 500–850 |
 | Theorem 3 | Use the conditional-codebook and entropy inequalities with varying `δ, K, n`, verify the uniform constants and floors, and invert the explicit lower bound on the useful pipe budget. Reuse the finite score and time-sharing bridge from Theorem 2. | 650–950 |
 | Theorem 4 | Prove the two-letter test's conditional pipe entropy and the equivalence between independent observations in the witness and the physical grouped BSC channel. Apply the exact-budget transfer and use the certified rational comparison. Finish both stated expansion bounds. | 300–500 |
@@ -552,3 +553,23 @@ only standard axioms. The 169-file statement lock and temporary site build
 passed. Tectonic reported zero errors, undefined references and citations,
 overfull boxes, and bookmark warnings. The standalone source scan passed.
 The two numerical certificates passed earlier in the same round.
+
+
+### Round 5 normalized finite flag entropies (2026-12-03)
+
+`binaryEntropy_le_rare_event_log` proves the finite bound
+$h(x)\le x(1/\ln 2-\log_2 x)$ for $x\in[0,1]$.
+`bscHitMass_neg_log2_le` derives a reciprocal logarithm bound from the
+binary type probability. For $a=p_{\mathrm{hit}}$, the resulting
+`bscHitMass_scaled_binaryEntropy_le` proves
+$h(\beta a)/(na)\le\beta[d(w/n\|p)+(1/\ln 2-\log_2\beta+\log_2(n+1))/n]$
+for $0<w<n$ and $0<\beta\le1$. Setting $\beta=1$ and $\beta=2^{-cK}$
+gives the finite entropy penalties used for Terms 1 and 3. These
+declarations use no cited premise.
+
+**Verification.** `lake build InfoTheory.PaperProofs.PrimitiveBscRelay`
+completed 6,859 jobs. `lake env leanchecker` exited zero for
+`PrimitiveBscRelaySupport.RareEventEntropyRate` and the main module.
+All 54 explicit axiom reports contained only standard axioms. The
+169-file statement lock, temporary site, standalone source scan, and
+Tectonic checks passed.
