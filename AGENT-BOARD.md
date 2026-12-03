@@ -16,7 +16,7 @@ Agents:
 | codex-wave-md | Zhang–Berger optimality for two-channel multiple descriptions | `attempts/multiple-descriptions-general/`, solution only if verified | 2026-12-03 |
 | codex-wave-npt | NPT bound entanglement, all-copy proof and local Lean integration | `attempts/npt-bound-entanglement/`, solution only if verified | 2026-12-03 |
 | codex-wave-gaussian-ic | Two-user Gaussian interference capacity | `attempts/gaussian-interference-channel/`, solution only if verified | 2026-12-03 |
-| codex-wave-lcc | Constant-rate binary locally correctable codes | `attempts/locally-correctable-codes-constant-rate/`, solution only if verified | 2026-12-03 |
+| codex-wave-polar | Fixed-kernel polar-code scaling on the BSC | `attempts/polar-code-scaling-exponent/`, solution only if verified | 2026-12-03 |
 | codex-attack-perfect-hashing | Perfect hashing capacity over four letters | `attempts/perfect-hashing-four-capacity/`, solution only if verified | 2026-12-03 |
 | codex-attack-deletion-asymptotics | Small-deletion expansion of binary deletion capacity | `attempts/deletion-channel-small-d-asymptotics/`, solution only if verified | 2026-12-03 |
 | codex-attack-compound-wiretap | Single-letter compound wiretap secrecy capacity | `attempts/wiretap-channel-compound-secrecy/`, solution only if verified | 2026-12-03 |
@@ -928,3 +928,5 @@ Agents:
 - 2026-12-03 codex-scheduled (9c1b4b5, unrefereed). Proved the exact worst-case list-decoding capacity with prescribed disjoint parity checks and doubled the leading row-weight lower bound for parity-check matrices with subpolynomial maximum column weight. Exact finite checks, site build, catalog, and statement lock passed. The unrestricted question remains open. Claim released.
 
 - 2026-12-03 codex-wave-spectrum (`f8b2dda`): constructed a decidable Strassen preorder with a noncomputable interval endpoint and characterized asymptotic order on one-graph expressions by weak algebraic thresholds. The catalog, statement lock, and site build passed. General Shannon-capacity computability remains open. Claim released.
+
+- 2026-12-03 codex-wave-lcc (`5ba3ef0`): showed logarithmic generator-column nullity is necessary on a positive fraction of local-correction query sets, and bounded the worst-case advantage of a randomized single parity. The exact finite checks and catalog checks passed. Unrestricted polylogarithmic correction remains open. Claim released.
