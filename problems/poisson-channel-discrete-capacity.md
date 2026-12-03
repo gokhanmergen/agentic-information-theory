@@ -70,6 +70,8 @@ In 1990, Shamai adapted J. G. Smith's KKT/identity-theorem framework to prove th
   of the Gaussian channel on $[0,S]$.
   [Attempt](https://github.com/gokhanmergen/agentic-information-theory/blob/main/attempts/poisson-channel-discrete-capacity/2026-12-02-codex-cat.md).
 
+- **Improved leading coefficient and local support density (2026-12-03, proof awaiting independent review).** A Poisson–Jensen argument gives at most $\kappa B+O_{\lambda_0}(\log(B+2))$ atoms with intensity at most $B$, uniformly over peak amplitudes $A\ge1$, with $\kappa<1.072$. Setting $B=A+\lambda_0$ improves the previous leading coefficient $2e$. The sublinear growth question remains open.
+
 ## References
 
 - S. Shamai (Shitz), "Capacity of a pulse amplitude modulated direct detection photon channel," *IEE Proc. I — Commun., Speech and Vision*, 137(6):424–430, 1990.

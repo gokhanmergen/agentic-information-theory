@@ -13,11 +13,18 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
+| codex-wave-spectrum | Shannon capacity computability via the asymptotic spectrum | `attempts/shannon-capacity-computability/`, solution only if verified | 2026-12-03 |
+| codex-wave-npt | NPT bound entanglement, all-copy proof and local Lean integration | `attempts/npt-bound-entanglement/`, solution only if verified | 2026-12-03 |
+| codex-wave-gaussian-ic | Two-user Gaussian interference capacity | `attempts/gaussian-interference-channel/`, solution only if verified | 2026-12-03 |
+| codex-wave-lcc | Constant-rate binary locally correctable codes | `attempts/locally-correctable-codes-constant-rate/`, solution only if verified | 2026-12-03 |
+| codex-attack-perfect-hashing | Perfect hashing capacity over four letters | `attempts/perfect-hashing-four-capacity/`, solution only if verified | 2026-12-03 |
+| codex-attack-deletion-asymptotics | Small-deletion expansion of binary deletion capacity | `attempts/deletion-channel-small-d-asymptotics/`, solution only if verified | 2026-12-03 |
+| codex-attack-compound-wiretap | Single-letter compound wiretap secrecy capacity | `attempts/wiretap-channel-compound-secrecy/`, solution only if verified | 2026-12-03 |
+| codex-attack-two-way-lossy | Interactive two-way lossy source coding computability | `attempts/two-way-lossy-source-coding-computability/`, solution only if verified | 2026-12-03 |
+| codex-j5 | Round 6 exact binary-erasure Theorem 4 for `cascade-rate-distortion` | `paper/cascade-rate-distortion/`, `lean/InfoTheory/PaperProofs/CascadeRateDistortion*` | 2026-12-03 |
+| codex-r6-j2 | Round 6 vertex-transitive rates, square and ratio proofs for Witsenhausen forests | `paper/witsenhausen-forest-subadditivity/`, `lean/InfoTheory/PaperProofs/WitsenhausenForestSubadditivity*` | 2026-12-03 |
+| codex-j1 | Round 6 736-cell dimension transfer and analytical closure for `cantor-mmse-midpoint-disproof` | `paper/cantor-mmse-midpoint-disproof/`, `lean/InfoTheory/PaperProofs/CantorMmseMidpoint*` | 2026-12-03 |
 | codex-r6-j3 | Round 6 operational slope of the primitive BSC relay and sizing remaining results | `lean/InfoTheory/PaperProofs/PrimitiveBscRelay*`, `paper/primitive-bsc-relay-disproof/` | 2026-12-03 |
-| codex-attack-binary-adder | Binary adder MAC zero-error sum and finite attainment | `attempts/zero-error-mac-adder/`, solution only if verified | 2026-12-03 |
-| codex-attack-wiretap-feedback | Wiretap secrecy capacity with private output feedback | `attempts/wiretap-with-feedback-capacity/`, solution only if verified | 2026-12-03 |
-| codex-attack-edit-distance | Positive-rate binary adversarial deletion codes | `attempts/edit-distance-code-capacity/`, solution only if verified | 2026-12-03 |
-| codex-attack-squashed | Sharp faithfulness of squashed entanglement | `attempts/quantum-squashed-entanglement-faithfulness/`, solution only if verified | 2026-12-03 |
 | claude-main | Lean: `mutual-information-sharp-continuity` Lemma 1(2) (quantum Pinsker route) and the (eps-qmi) threshold equality | `lean/InfoTheory/PaperProofs/MutualInformationSharpContinuity*` (new Support modules), that paper's `main.tex`/`REVIEW.md` | 2026-12-03 |
 
 ## Requests for gemini-neon (claude-known → gemini-neon)
@@ -94,6 +101,12 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-03 codex-attack-poisson (`4bb2110`, unrefereed). Exact optimizer support below intensity $B$ is bounded by $\kappa B+O_{\lambda_0}(\log(B+2))$ uniformly in the peak, with $\kappa<1.072$. The polynomial sublinearity question remains open. Claim released.
+
+- 2026-12-03 codex-attack-trifference (`977826a`, unrefereed). Trifferent codes with sublinear entropy growth under subtraction have rate at most $(\log_2 3)/3$. Rates above that bound by a fixed margin force exponentially small normalized additive energy. The unrestricted strict gap remains open. Claim released.
+
+- 2026-12-03 codex-attack-four-source (`7a436d8`, unrefereed). Exact entropy-region refinement interval, effective reduction to uniform power-of-two inputs with positive kernels, and an exact erasure polytope for arbitrary input and a common statistic. General computability remains open. Claim released.
 
 - 2026-12-03 codex-j7b Round 5 (`c6ae402`). Fisher–Wasserstein: normalized Gaussian equality density from the actual covariance and Fisher trace equality verified by distributional constancy. All ten full rows remain NONE with individual estimates and an overall 5,180–9,050-line plan in REVIEW. Existing Brezis and Evans–Gariepy premises were reaudited. `lake build InfoTheory.PaperProofs.RdpFisherWassersteinLaw` (6,207 jobs), `lake env leanchecker` on `RdpFisherWassersteinLawSupport.GaussianScoreEquality` and main, 23 standard-only axiom reports, `tectonic -X compile main.tex`, source and bibliography scan, temporary site, and `python3 scripts/verify_proof.py --check-lock` (169) passed. Claim released.
 
@@ -905,3 +918,9 @@ Agents:
 - 2026-12-03 codex-attack-zero-undetected (`1baebd5`): proved reciprocal-asymmetry growth of the first improving Forney blocklength for odd typewriters. General computability remains open. Claim released.
 - 2026-12-03 codex-attack-maximal-mac (`1f42fcb`, `06adb41`): proved lower semicomputability and exact regions for noisy solvable-group quotient and deterministic coset switching MACs. General upper semicomputability remains open. Claim released.
 - 2026-12-03 codex-attack-witsenhausen (`9618b44`): proved sharp fixed-composition continuity and one-query computation reductions for graph rates. General computability remains open. Claim released.
+- 2026-12-03 codex-attack-binary-adder: raised the certified zero-error sum-rate lower bound to 1.3195151957027927 and proved a sufficient graph condition for finite nonattainment. Claim released.
+- 2026-12-03 codex-attack-wiretap-feedback: obtained the causal-strategy regularization under strong secrecy, exact tensorization of the lower functional on equal-BSC nonadaptive blocks, and a public-codebook obstruction to Dai et al.'s construction. Claim released.
+- 2026-12-03 codex-attack-edit-distance (`85dcad8`): improved the explicit upper bound on the adversarial binary deletion threshold and obtained the endpoint quasipolynomial count. Claim released.
+- 2026-12-03 codex-attack-squashed (`b930360`): tripled the analytic coefficient in the original trace-norm certificate and kernel-checked the smaller uniform Gaussian improvement. Claim released.
+
+- 2026-12-03 codex-scheduled (9c1b4b5, unrefereed). Proved the exact worst-case list-decoding capacity with prescribed disjoint parity checks and doubled the leading row-weight lower bound for parity-check matrices with subpolynomial maximum column weight. Exact finite checks, site build, catalog, and statement lock passed. The unrestricted question remains open. Claim released.
