@@ -1,4 +1,7 @@
+import InfoTheory.PaperProofs.RdpFisherWassersteinLawSupport.FisherEquality
 import Mathlib.Analysis.Real.Sqrt
+import Mathlib.Algebra.Order.Floor.Semiring
+import Mathlib.Order.Filter.Finite
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.FieldSimp
 
@@ -136,6 +139,138 @@ theorem fixed_budget_limit {d J c : ℝ} (hJ : 0 < J) (hc : 0 ≤ c)
   rw [budget_substitution hJ hc (show 0 < D from hD)] at h
   simpa only [Real.dist_eq] using h
 
+
+/-- The normalized profile in the fixed-scale expansion, where the budget is
+`α² Pcrit(D)`. -/
+noncomputable def scaledProfile (C α : ℝ) : ℝ := C * max (1 - α) 0 ^ 2
+
+private theorem scaledProfile_differences {C x y : ℝ} (hC : 0 ≤ C)
+    (hx : 0 ≤ x) (hxy : x ≤ y) :
+    0 ≤ scaledProfile C x - scaledProfile C y ∧
+      scaledProfile C x - scaledProfile C y ≤ 2 * C * (y - x) := by
+  let a := max (1 - x) 0
+  let b := max (1 - y) 0
+  have ha : 0 ≤ a := le_max_right _ _
+  have hb : 0 ≤ b := le_max_right _ _
+  have hab : b ≤ a := max_le_max (by linarith) le_rfl
+  have ha1 : a ≤ 1 := max_le (by linarith) (by norm_num)
+  have hab' : a - b ≤ y - x := by
+    have h : a ≤ b + (y - x) := by
+      apply max_le
+      · linarith [le_max_left (1-y) 0]
+      · exact add_nonneg hb (sub_nonneg.mpr hxy)
+    linarith
+  change 0 ≤ C * a ^ 2 - C * b ^ 2 ∧ C * a ^ 2 - C * b ^ 2 ≤ _
+  have hid : C * a ^ 2 - C * b ^ 2 = C * ((a - b) * (a + b)) := by ring
+  rw [hid]
+  exact ⟨by positivity, by
+    calc
+      C * ((a - b) * (a + b)) ≤ C * ((y - x) * 2) :=
+        mul_le_mul_of_nonneg_left
+          (mul_le_mul hab' (by linarith) (by linarith) (sub_nonneg.mpr hxy)) hC
+      _ = _ := by ring⟩
+
+/-- The uniformization step in Theorem 2. Pointwise convergence of the normalized
+overhead, its nonnegativity, and monotonicity in the scaled budget suffice for
+uniform convergence over the entire nonnegative half-line. -/
+theorem scaled_profile_uniform {ι : Type*} {l : Filter ι} {C : ℝ} (hC : 0 ≤ C)
+    (f : ι → ℝ → ℝ)
+    (hshape : ∀ᶠ d in l, (∀ x ≥ 0, 0 ≤ f d x) ∧ AntitoneOn (f d) (Ici 0))
+    (hpoint : ∀ x ≥ 0, Tendsto (fun d => f d x) l (𝓝 (scaledProfile C x))) :
+    ∀ ε > 0, ∀ᶠ d in l, ∀ x ≥ 0, |f d x - scaledProfile C x| < ε := by
+  intro ε hε
+  obtain ⟨n, hn⟩ := exists_nat_one_div_lt (show 0 < ε / (4 * (C + 1)) by positivity)
+  let k : ℕ := n + 1
+  have hk : 0 < (k : ℝ) := by dsimp [k]; positivity
+  have hstep : 2 * C * (1 / (k : ℝ)) < ε / 2 := by
+    have hn' : 1 / (k : ℝ) < ε / (4 * (C + 1)) := by simpa [k] using hn
+    have h := (lt_div_iff₀ (show 0 < 4 * (C + 1) by positivity)).mp hn'
+    nlinarith [show 0 < 1 / (k : ℝ) by positivity]
+  have hgrid : ∀ᶠ d in l, ∀ i ∈ Finset.range (k + 2),
+      |f d ((i : ℝ) / k) - scaledProfile C ((i : ℝ) / k)| < ε / 2 :=
+    (eventually_all_finset _).mpr fun i _ => by
+      have h := (Metric.tendsto_nhds.mp (hpoint ((i : ℝ) / k) (by positivity))) (ε / 2) (by positivity)
+      simpa only [Real.dist_eq] using h
+  filter_upwards [hshape, hgrid] with d hd hdgrid
+  intro x hx
+  by_cases hx1 : 1 ≤ x
+  · have hfx := hd.2 (show 1 ∈ Ici (0 : ℝ) by norm_num) hx hx1
+    have h1 := hdgrid k (Finset.mem_range.mpr (by omega))
+    rw [div_self (ne_of_gt hk)] at h1
+    simp only [scaledProfile, sub_self, max_self, zero_pow (by decide : 2 ≠ 0), mul_zero,
+      sub_zero] at h1
+    rw [scaledProfile, max_eq_right (by linarith : 1 - x ≤ 0), zero_pow (by decide : 2 ≠ 0),
+      mul_zero, sub_zero, abs_of_nonneg (hd.1 x hx)]
+    exact hfx.trans_lt ((le_abs_self _).trans_lt h1) |>.trans (by linarith)
+  · let i := ⌊x * (k : ℝ)⌋₊
+    have hi : i ≤ k := Nat.floor_le_of_le (by nlinarith [le_of_not_ge hx1])
+    let u : ℝ := (i : ℝ) / k
+    let v : ℝ := ((i + 1 : ℕ) : ℝ) / k
+    have hu : 0 ≤ u := by dsimp [u]; positivity
+    have hv : 0 ≤ v := by dsimp [v]; positivity
+    have hux : u ≤ x := (div_le_iff₀ hk).mpr (Nat.floor_le (by positivity))
+    have hxv : x ≤ v := ((lt_div_iff₀ hk).mpr (by
+      simpa [i, Nat.cast_add] using Nat.lt_floor_add_one (x * (k : ℝ)))).le
+    have hwidth : v - u = 1 / (k : ℝ) := by dsimp [u, v]; push_cast; ring
+    have hlu := abs_lt.mp (hdgrid i (Finset.mem_range.mpr (by omega)))
+    have hlv := abs_lt.mp (hdgrid (i + 1) (Finset.mem_range.mpr (by omega)))
+    have hs₁ := (scaledProfile_differences hC hu hux).2
+    have hs₂ := (scaledProfile_differences hC hx hxv).2
+    have hw₁ : 2 * C * (x - u) ≤ 2 * C * (1 / (k : ℝ)) := by
+      rw [← hwidth]
+      exact mul_le_mul_of_nonneg_left (by linarith) (by positivity)
+    have hw₂ : 2 * C * (v - x) ≤ 2 * C * (1 / (k : ℝ)) := by
+      rw [← hwidth]
+      exact mul_le_mul_of_nonneg_left (by linarith) (by positivity)
+    have hdu : f d x ≤ f d u := hd.2 hu hx hux
+    have hdv : f d v ≤ f d x := hd.2 hx hv hxv
+    change -(ε / 2) < f d u - scaledProfile C u ∧ _ at hlu
+    change -(ε / 2) < f d v - scaledProfile C v ∧ _ at hlv
+    exact abs_lt.mpr ⟨by linarith [hlv.1], by linarith [hlu.2]⟩
+
+
+/-- Unnormalized perception budget corresponding to scale one. -/
+noncomputable def criticalBudget (d J D : ℝ) : ℝ := D ^ 2 * J / (4 * d ^ 2)
+
+/-- The exact change of variable from fixed scaled perception to all budgets in
+Theorem 2. The sole asymptotic hypothesis is the manuscript's pointwise expansion.
+Nonnegativity and monotonicity are required for the actual overhead. -/
+theorem pointwise_overhead_to_uniform {d J : ℝ} (hd : 0 < d) (hJ : 0 < J)
+    (overhead : ℝ → ℝ → ℝ)
+    (hshape : ∀ᶠ D in 𝓝[>] (0 : ℝ),
+      (∀ P ≥ 0, 0 ≤ overhead D P) ∧ AntitoneOn (overhead D) (Ici 0))
+    (hpoint : ∀ α ≥ 0, Tendsto (fun D => overhead D (α ^ 2 * criticalBudget d J D) / D)
+      (𝓝[>] (0 : ℝ)) (𝓝 (scaledProfile (J / (8 * d)) α))) :
+    ∀ ε > 0, ∀ᶠ D in 𝓝[>] (0 : ℝ), ∀ P ≥ 0,
+      |overhead D P / D - J / (8 * d) *
+        max (1 - 2 * d * Real.sqrt P / (D * Real.sqrt J)) 0 ^ 2| < ε := by
+  have hD : ∀ᶠ D : ℝ in 𝓝[>] (0 : ℝ), D ∈ Ioi (0 : ℝ) := self_mem_nhdsWithin
+  have hscaled : ∀ᶠ D : ℝ in 𝓝[>] (0 : ℝ),
+      (∀ α ≥ 0, 0 ≤ overhead D (α ^ 2 * criticalBudget d J D) / D) ∧
+      AntitoneOn (fun α => overhead D (α ^ 2 * criticalBudget d J D) / D) (Ici 0) := by
+    filter_upwards [hD, hshape] with D hD₀ hm
+    have hD₀ : 0 < D := hD₀
+    have hp : 0 ≤ criticalBudget d J D := by unfold criticalBudget; positivity
+    refine ⟨fun α _ => div_nonneg (hm.1 _ (mul_nonneg (sq_nonneg α) hp)) hD₀.le, ?_⟩
+    intro a ha b hb hab
+    exact div_le_div_of_nonneg_right (hm.2 (mul_nonneg (sq_nonneg a) hp)
+      (mul_nonneg (sq_nonneg b) hp)
+      (mul_le_mul_of_nonneg_right (by nlinarith [show 0 ≤ a from ha, show 0 ≤ b from hb]) hp)) hD₀.le
+  intro ε hε
+  have hu := scaled_profile_uniform (C := J / (8 * d)) (by positivity)
+    (fun D α => overhead D (α ^ 2 * criticalBudget d J D) / D) hscaled hpoint ε hε
+  filter_upwards [hD, hu] with D hD₀ hD₁
+  intro P hP
+  have hD₀ : 0 < D := hD₀
+  let α := 2 * d * Real.sqrt P / (D * Real.sqrt J)
+  have hα : 0 ≤ α := by dsimp [α]; positivity
+  have hscale : α ^ 2 * criticalBudget d J D = P := by
+    dsimp [α, criticalBudget]
+    rw [div_pow, mul_pow (2 * d), Real.sq_sqrt hP, mul_pow D, Real.sq_sqrt hJ.le]
+    field_simp
+    <;> ring
+  simpa only [hscale, scaledProfile, α] using hD₁ α hα
+
 end InfoTheory.PaperProofs.RdpFisherWassersteinLaw
 
 run_cmd do
@@ -144,6 +279,9 @@ run_cmd do
       ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.coefficient_mono,
       ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.coefficient_eq_iff_of_below,
       ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.fixed_budget_limit,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.scaled_profile_uniform,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.pointwise_overhead_to_uniform,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.fisher_trace_square,
       ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.coefficient_between_thresholds,
       ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.coefficient_eq_zero_of_above] do
     let axioms ← Lean.collectAxioms result
