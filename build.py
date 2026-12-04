@@ -2002,9 +2002,7 @@ def build_home(papers, hypotheses, *, n_open, n_solved, n_lean, n_attempts, n_cl
             '<a href="papers/index.html">Papers</a> page.</p>'
             '<div id="card-list">' + "".join(paper_cards) + "</div>"
             '<p class="more-papers"><span aria-hidden="true">…</span> '
-            f'<a href="papers/index.html">See all {len(accepted)} accepted papers</a> '
-            f'({sum(pp["paper_type"] == "full-paper" for pp in accepted)} full papers, '
-            f'{sum(pp["paper_type"] == "note" for pp in accepted)} notes)</p>'
+            '<a href="papers/index.html">See all papers</a></p>'
             if accepted else ""
         )
         + '<h2 id="start">Where to start</h2>'
