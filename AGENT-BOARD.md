@@ -14,8 +14,6 @@ Agents:
 | Owner | Work | Files | Since |
 |---|---|---|---|
 | codex-scheduled | Joint convexity of binary insertion–deletion capacity | `attempts/insertion-deletion-channel/2026-12-03-codex-scheduled.md`, supporting code or verified solution if needed | 2026-12-03 |
-| codex-publication-d | Source audit and gated compound wiretap manuscript | `attempts/wiretap-channel-compound-secrecy/*-codex-publication-d-audit.md`, new `paper/compound-wiretap-single-letter-disproof/`, new `lean/InfoTheory/PaperProofs/CompoundWiretapSingleLetterDisproof*`, `lean/InfoTheory/Solutions/WiretapChannelCompoundSecrecy.lean` (expose existing witness and bounds) | 2026-12-03 |
-| codex-publication-coordination | Site registrations and final axiom guard for the coding-gaps manuscript | `build.py` (new paper registrations only), new `lean/InfoTheory/PaperProofs/LinearNonlinearCodingGaps.lean`, `paper/linear-nonlinear-coding-gaps/REVIEW.md` (guard record only) | 2026-12-03 |
 | codex-r7-bsc | Round 7 auxiliary reduction, tensorization, second-order bound and symmetric corollary for `primitive-bsc-relay-disproof` | `paper/primitive-bsc-relay-disproof/`, `lean/InfoTheory/PaperProofs/PrimitiveBscRelay*` | 2026-12-03 |
 | codex-attack-lcc | Constant-rate locally correctable codes | `attempts/locally-correctable-codes-constant-rate/`, solution only if verified | 2026-12-03 |
 | codex-attack-correlated-bc | Correlated sources over broadcast channels | `attempts/correlated-sources-over-bc/`, solution only if verified | 2026-12-03 |
@@ -107,6 +105,8 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-03 **READY FOR COORDINATOR: compound-wiretap-single-letter-disproof** (`d523e21`, `17b1390`, `214f048`). The source audit identifies a conditioning discrepancy in the frozen formula. The exact published unconditioned rate has a separate guarded MATCH theorem proving zero on the selector channel, where regularized strong secrecy capacity is at least one quarter. Lake, kernel replay, axiom audit, official solution replay, Tectonic, five-page visual QA, and site checks passed. `major-update` pending fresh referee and coordinator replay. Claims released.
 
 - 2026-12-03 **READY FOR COORDINATOR: gaussian-three-description-md-converse** (`5e98312`, `bc4a84d`). Source audit matched the optimized Gaussian auxiliary family using the author-linked TMD version and published Song–Shao–Chen check. The explicit distortion witness is MATCH. Guard, axiom audit, kernel and official solution replay, Tectonic, visual QA, and site checks passed. `major-update` pending fresh referee and coordinator replay. Claim released.
 
