@@ -15,17 +15,17 @@ On the normalized four-variable conditional Ingleton slice, a finite outer descr
 
 The frozen semialgebraicity question already has a kernel-checked negative answer [2]. I investigated the stronger explicit characterization from both sides of its proof. The polynomial sign argument can give a sharp degree-dependent obstruction, and the sparse integer rows of copy programs give a uniform quantitative version at degree one. For the inner construction I asked whether convex mixtures of the existing incidence family can approach the exponential copy-lemma envelope.
 
-Use base-2 logs unless indicated. Write $v=-\mathrm{Ing}_{AB}$ and $P=I(A;C|B)+I(B;C|A)+I(A;D|B)+I(B;D|A)$. Use the linear five-parameter profile $h(f,\ell,m,\delta,v)$ of [2], where $P=4\delta$. In bitmask order of subsets of $A,B,C,D$, its nonempty coordinates are specified by
+Use base-2 logs unless indicated. Write $v=-\mathrm{Ing}_{AB}$ and $P=I(A;C|B)+I(B;C|A)+I(A;D|B)+I(B;D|A)$. Use the linear five-parameter profile $h(f,\ell,m,\delta,v)$ of [2], where $P=4\delta$. Write $L=\ell+m$. In bitmask order of subsets of $A,B,C,D$, its nonempty coordinates are specified by
 
 | masks | value |
 |---|---|
-| 1, 2 | $2f+\ell$ |
-| 3 | $2f+2\ell+3\delta+v$ |
+| 1, 2 | $2f+L$ |
+| 3 | $2f+2L+3\delta+v$ |
 | 4, 8 | $f+m$ |
-| 5, 6, 9, 10 | $2f+\ell+m$ |
+| 5, 6, 9, 10 | $2f+L+m$ |
 | 12 | $2f+2m-\delta$ |
-| 13, 14 | $2f+\ell+2m-\delta$ |
-| 7, 11, 15 | $2f+2\ell+m+2\delta+v$ |
+| 13, 14 | $2f+L+2m-\delta$ |
+| 7, 11, 15 | $2f+2L+m+2\delta+v$ |
 
 Set $h_x(y)=h(1/2,1,1,xy/4,y)$. Write $B(x)$ for the supremum of $y\ge0$ for which $h_x(y)$ is almost entropic. Results from [2] used below are that $h_x(0)$ is almost entropic, every $x>0$ has $B(x)>0$, and the incidence counts yield the stated weight vector in Claim 3. The earlier copy-lemma certificate and augmentation attempts [1, 3] address different bounds.
 
