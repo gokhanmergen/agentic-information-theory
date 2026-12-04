@@ -13,6 +13,11 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
+| codex-publication-a | Adversarial source audits for worst-case trace reconstruction and Li–Li | `attempts/trace-reconstruction-worst-case/*-codex-publication-a-audit.md`, `attempts/undirected-network-coding-li-li/*-codex-publication-a-audit.md` | 2026-12-03 |
+| codex-publication-b | Source audits and gated combined network/index coding manuscript | `attempts/linear-network-coding-gap/*-codex-publication-b-audit.md`, `attempts/index-coding-linear-nonlinear-gap/*-codex-publication-b-audit.md`, new `paper/linear-nonlinear-coding-gaps/`, new `lean/InfoTheory/PaperProofs/LinearNonlinearCodingGaps*` | 2026-12-03 |
+| codex-publication-c | Source audit and gated three Gaussian descriptions manuscript | `attempts/gaussian-multiple-descriptions-3/*-codex-publication-c-audit.md`, new `paper/gaussian-three-description-md-converse/`, new `lean/InfoTheory/PaperProofs/GaussianThreeDescriptionMdConverse*` | 2026-12-03 |
+| codex-publication-d | Source audit and gated compound wiretap manuscript | `attempts/wiretap-channel-compound-secrecy/*-codex-publication-d-audit.md`, new `paper/compound-wiretap-single-letter-disproof/`, new `lean/InfoTheory/PaperProofs/CompoundWiretapSingleLetterDisproof*` | 2026-12-03 |
+| codex-publication-coordination | Site registration for these three new papers if cleared | `build.py` (new paper registrations only) | 2026-12-03 |
 | codex-r7-bsc | Round 7 auxiliary reduction, tensorization, second-order bound and symmetric corollary for `primitive-bsc-relay-disproof` | `paper/primitive-bsc-relay-disproof/`, `lean/InfoTheory/PaperProofs/PrimitiveBscRelay*` | 2026-12-03 |
 | codex-attack-ldc | Three-query locally decodable codes | `attempts/locally-decodable-codes-3-query/`, solution only if verified | 2026-12-03 |
 | codex-attack-mac-feedback | Discrete multiple-access channels with feedback | `attempts/mac-with-feedback/`, solution only if verified | 2026-12-03 |
