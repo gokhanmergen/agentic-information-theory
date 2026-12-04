@@ -1,0 +1,128 @@
+import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.SpinGaussianBounds
+import Mathlib.Algebra.BigOperators.Ring.Finset
+
+/-! The product probe state used by the tagged code realizes every
+weight vector in the unit box. -/
+
+open scoped BigOperators InnerProductSpace
+
+namespace InfoTheory.PaperProofs.CorrelatedQuantumMetrology
+
+noncomputable section
+
+variable {n : ℕ} {K : Type} [Fintype K]
+
+private def spinSign (b : Bool) : ℝ := if b then 1 else -1
+
+private def spinSiteWeight (w : ℝ) (b : Bool) : ℝ := (1+spinSign b*w)/2
+
+/-- Product computational-basis probabilities of the code's probe vector. -/
+def spinProductWeight (w : Fin n → ℝ) (s : Fin n → Bool) : ℝ :=
+  ∏ i, spinSiteWeight (w i) (s i)
+
+private theorem sum_spinSiteWeight (w : ℝ) : ∑ b, spinSiteWeight w b = 1 := by
+  simp [Fintype.sum_bool, spinSiteWeight, spinSign]
+  ring
+
+private theorem sum_spinSign_spinSiteWeight (w : ℝ) :
+    ∑ b, spinSiteWeight w b * spinSign b = w := by
+  simp [Fintype.sum_bool, spinSiteWeight, spinSign]
+  ring
+
+/-- The product weights are normalized, including deterministic
+boundary coordinates. -/
+theorem sum_spinProductWeight (w : Fin n → ℝ) : ∑ s, spinProductWeight w s = 1 := by
+  unfold spinProductWeight
+  rw [← Fintype.prod_sum]
+  simp only [sum_spinSiteWeight, Finset.prod_const_one]
+
+theorem spinProductWeight_nonneg (w : Fin n → ℝ) (hw : ∀ i, |w i| ≤ 1) (s : Fin n → Bool) :
+    0 ≤ spinProductWeight w s := by
+  unfold spinProductWeight
+  apply Finset.prod_nonneg
+  intro i _
+  obtain ⟨hl,hr⟩ := abs_le.mp (hw i)
+  unfold spinSiteWeight spinSign
+  cases s i <;> simp <;> linarith
+
+private theorem spinProductWeight_factor (w : Fin n → ℝ) (f : Fin n → Bool → ℝ) :
+    ∑ s, spinProductWeight w s * ∏ i, f i (s i) =
+      ∏ i, ∑ b, spinSiteWeight (w i) b * f i b := by
+  unfold spinProductWeight
+  simp only [← Finset.prod_mul_distrib]
+  rw [Fintype.prod_sum]
+
+private theorem spinProductWeight_coordinate (w : Fin n → ℝ) (j : Fin n) :
+    ∑ s, spinProductWeight w s * spinSign (s j) = w j := by
+  let f (i : Fin n) (b : Bool) := if i=j then spinSign b else 1
+  have hs (s : Fin n → Bool) : ∏ i, f i (s i) = spinSign (s j) := by
+    rw [Finset.prod_eq_single j]
+    · simp [f]
+    · intro i _ hi
+      simp [f,hi]
+    · simp
+  simp only [← hs, spinProductWeight_factor]
+  rw [Finset.prod_eq_single j]
+  · simp only [f, if_pos, sum_spinSign_spinSiteWeight]
+  · intro i _ hi
+    simp only [f, if_neg hi, mul_one, sum_spinSiteWeight]
+  · simp
+
+/-- Every local Z expectation equals the prescribed box weight. The
+normalization is the same as the diagonal signal operator. -/
+theorem spinProductWeight_mean_signal (w g : Fin n → ℝ) :
+    ∑ s, spinProductWeight w s * spinLinear g s = ∑ i, g i * w i := by
+  change (∑ s, spinProductWeight w s * ∑ i, spinSign (s i) * g i) = _
+  simp only [Finset.mul_sum]
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro i _
+  rw [show (∑ s, spinProductWeight w s * (spinSign (s i) * g i)) =
+      (∑ s, spinProductWeight w s * spinSign (s i)) * g i by
+    simp only [Finset.sum_mul, mul_assoc]]
+  rw [spinProductWeight_coordinate, mul_comm]
+
+/-- The normalized code probe, represented in any ordering of the
+computational basis. -/
+def spinProductProbe {d : ℕ} (e : Fin d ≃ (Fin n → Bool)) (w : Fin n → ℝ) :
+    EuclideanSpace ℂ (Fin d) :=
+  WithLp.toLp 2 (fun s => (Real.sqrt (spinProductWeight w (e s)) : ℂ))
+
+theorem spinProductProbe_probability {d : ℕ} (e : Fin d ≃ (Fin n → Bool)) (w : Fin n → ℝ)
+    (hw : ∀ i, |w i| ≤ 1) (s : Fin d) :
+    Complex.normSq (spinProductProbe e w s) = spinProductWeight w (e s) := by
+  change Complex.normSq (Real.sqrt (spinProductWeight w (e s)) : ℂ) = _
+  rw [Complex.normSq_eq_norm_sq, Complex.norm_real, Real.norm_eq_abs,
+    abs_of_nonneg (Real.sqrt_nonneg _), Real.sq_sqrt (spinProductWeight_nonneg w hw (e s))]
+
+theorem spinProductProbe_norm {d : ℕ} (e : Fin d ≃ (Fin n → Bool)) (w : Fin n → ℝ)
+    (hw : ∀ i, |w i| ≤ 1) : ‖spinProductProbe e w‖ = 1 := by
+  apply (sq_eq_sq₀ (norm_nonneg _) zero_le_one).mp
+  rw [EuclideanSpace.norm_sq_eq, one_pow]
+  simp only [← Complex.normSq_eq_norm_sq, spinProductProbe_probability e w hw]
+  rw [e.sum_comp]
+  exact sum_spinProductWeight w
+
+/-- The tagged code's projected Hamiltonian coefficient is exactly gᵀw. -/
+theorem spinProductProbe_projectedSignal {d : ℕ} (e : Fin d ≃ (Fin n → Bool)) (w g : Fin n → ℝ)
+    (hw : ∀ i, |w i| ≤ 1) :
+    ∑ s, Complex.normSq (spinProductProbe e w s) * spinGaussianSignal e g s = ∑ i, g i * w i := by
+  simp only [spinProductProbe_probability e w hw, spinGaussianSignal]
+  change (∑ s, (fun v => spinProductWeight w v * spinLinear g v) (e s)) = _
+  exact (e.sum_comp (fun v => spinProductWeight w v * spinLinear g v)).trans
+    (spinProductWeight_mean_signal w g)
+
+/-- The projected jump coefficients are √γ Aᵀw for the same code. -/
+theorem spinProductProbe_projectedJump {d : ℕ} (e : Fin d ≃ (Fin n → Bool)) (w : Fin n → ℝ)
+    (γ : ℝ) (A : Matrix (Fin n) K ℝ) (hw : ∀ i, |w i| ≤ 1) (k : K) :
+    ∑ s, Complex.normSq (spinProductProbe e w s) * spinGaussianJumps e γ A k s =
+      Real.sqrt γ * ∑ i, A i k * w i := by
+  change (∑ s, Complex.normSq (spinProductProbe e w s) *
+    spinGaussianSignal e (fun i => Real.sqrt γ * A i k) s) = _
+  rw [spinProductProbe_projectedSignal e w _ hw, Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro i _
+  ring
+
+end
+end InfoTheory.PaperProofs.CorrelatedQuantumMetrology
