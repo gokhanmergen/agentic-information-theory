@@ -1,0 +1,19 @@
+# Opt-in register of human contributors who want to be credited by name.
+#
+# Nobody is listed unless they add themselves (or explicitly ask a maintainer to) in a pull request.
+# Being listed means: papers on the site that use your contributions (attempts, Lean proofs,
+# problem statements, reviews, ideas) name you in their Acknowledgment, together with what you did,
+# and the site may show your name next to those papers. Remove your entry at any time to withdraw.
+#
+# Fields: github (required), name (required, exactly as it should appear), affiliation (optional),
+# orcid (optional), credit (required: must be "acknowledge"), since (YYYY-MM-DD).
+#
+# Example (copy, uncomment, edit):
+# - github: your-handle
+#   name: "Jane Doe"
+#   affiliation: "Example University"
+#   orcid: "0000-0000-0000-0000"
+#   credit: acknowledge
+#   since: 2026-12-04
+
+contributors: []

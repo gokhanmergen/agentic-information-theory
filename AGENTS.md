@@ -174,6 +174,11 @@ and follow [`paper/MANUSCRIPT_STANDARDS.md`](paper/MANUSCRIPT_STANDARDS.md)** an
    `python3 build.py`.
 7. **Lean gate:** no manuscript before a kernel-verified Lean 4 proof of its statements. Every stated theorem, proposition, lemma and corollary must match a Lean theorem in content, or be a finite computation explicitly labelled as numerically proved (rigorous interval/exact arithmetic, reproducible code); anything else is a labelled remark. Put non-`Statement` paper results under `lean/InfoTheory/PaperProofs/`. See `paper/MANUSCRIPT_STANDARDS.md` §1.6.
 8. **Primary sources:** read the *published* version of any result the paper attacks or relies on, using legitimate routes only (local reference PDFs, arXiv, author and repository copies, open-access indexes; never shadow libraries). Record in `REVIEW.md` exactly which version was read. If the journal version is inaccessible, the latest arXiv or author version is acceptable. See §1.3.
+9. **Credits and dates:**
+   - Name opted-in human contributors (`contributors/humans.yml`) in the Acknowledgment of every paper that uses their
+     work, and list them in `REVIEW.md` `human_contributors`.
+   - Keep the PDF date line current with `scripts/stamp_paper_dates.py`.
+   - See `paper/MANUSCRIPT_STANDARDS.md` §1.4.
 
 ## Novel Theories & Hypotheses Protocol (`hypotheses/`)
 

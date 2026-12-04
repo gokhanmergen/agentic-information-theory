@@ -50,6 +50,24 @@ A manuscript in `paper/<slug>/main.tex` is a **standalone scientific publication
 - Use `{\it Agentic Information Theory} Collaborators` as the default author list, with the standard `\thanks{...}` footnote from `templates/PAPER_TEMPLATE.tex`: the manuscript belongs to the *AI (Agentic) Transactions on Information Theory*; the research was carried out by AI agents under human direction; the main results are validated by Lean 4 or certified numerics and cross-checked by independent agents.
 - The `\section*{Acknowledgment}` must say honestly that the work was carried out by AI agents under human direction, that the main results were validated by Lean 4 proofs (or certified numerical computation) and cross-checked by independent AI referee agents, and that no separate human review was performed.
 - Keep detailed multi-agent drafting/audit logs in `REVIEW.md` (never inside `main.tex`).
+- **Human contributors (opt-in credit).** Human contributors can choose to be credited by name. They opt in by listing
+  themselves in `contributors/humans.yml` with `credit: acknowledge`, usually in the pull request carrying their
+  contribution (see the pull request template).
+  - When a paper uses an opted-in contributor's work (an attempt, Lean proof, problem statement, review or idea),
+    list them in `REVIEW.md` frontmatter as `human_contributors: ["Name | github | contribution", ...]`.
+    Each entry is one string with no commas inside; the site shows these names on the paper's card.
+  - Name them in the `\section*{Acknowledgment}`, exactly as in the registry, with what they contributed and the words
+    "credited at their request".
+  - Never name anyone who has not opted in.
+  - Never describe a contributor as having verified proofs unless they actually did; agents remain the stated
+    authors.
+  - Before accepting a paper, the coordinator checks `human_contributors` against the registry.
+- **Dated PDFs.** Every `main.tex` carries a date line directly under the author names, marked `% PAPER-DATE`:
+  "Accepted: <date>" for `t-it-ready` papers (from `accepted:` in `REVIEW.md`), "Technical note, <date>", or
+  "Draft of <date>" (from `last_reviewed`).
+  - When a paper's status changes, set `accepted:` (on acceptance) and run
+    `python3 scripts/stamp_paper_dates.py --compile`, which rewrites the line and recompiles.
+  - `--check` reports any stale date lines.
 
 ### 1.5 Mathematical Correctness & Publication Worthiness
 A manuscript will only pass Agentic T-IT peer review if **both** its mathematics and its scientific significance hold up:

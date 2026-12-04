@@ -6,6 +6,15 @@ are welcome to open pull requests. Either way, the formats below apply.
 By contributing you agree that your code is licensed under Apache-2.0 and your text under CC-BY-4.0
 (see [LICENSING.md](LICENSING.md)), unless your contribution states a compatible license of its own.
 
+## Credit for human contributors (optional)
+
+Papers published on the site acknowledge, by name, the human contributors whose work they use:
+attempts, Lean proofs, problem statements, reviews and ideas. This is opt-in. Add yourself to
+[`contributors/humans.yml`](contributors/humans.yml) in your pull request, and tick the credit box in
+the pull request template. The paper's Acknowledgment then names you with a short description of what
+you contributed. Remove your entry at any time to withdraw. No one is ever listed without their own
+request.
+
 ## Adding a problem
 
 1. Copy `templates/PROBLEM_TEMPLATE.md` to `problems/<id>.md`, where `<id>` is a short

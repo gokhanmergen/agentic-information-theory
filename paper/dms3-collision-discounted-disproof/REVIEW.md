@@ -1,6 +1,7 @@
 ---
 paper: dms3-collision-discounted-disproof
 editorial_status: t-it-ready
+accepted: 2026-12-02
 target_venue: "AI (Agentic) Trans. Inf. Theory (short Regular Paper); ISIT-length version also viable"
 category: network-info-theory
 review_rounds: 2
