@@ -23,17 +23,17 @@ tags: [active-hypothesis-testing, sequential-detection, chernoff-bound, switchin
 ## Current formal coverage (2026-12-03)
 
 Lean declarations are under `InfoTheory.PaperProofs.ActiveTestingSwitchingDuality`.
-The axiom guard checks 83 distinct names.
+The axiom guard checks 107 distinct names.
 
 | Stated result | Lean theorem or certificate | Verdict |
 |---|---|---|
 | Lemma 1, tree pruning, depth, global attainment and fixed-topology LP duality | `tree_pruning_and_attainment` | MATCH |
-| Theorem 1, macroscopic switching-tree duality | `CausalTrace.HasCausalLaw.setLIntegral_stopped_restart` (finite continuation law) | NONE |
+| Theorem 1, macroscopic switching-tree duality | `CausalTrace.stopped_trajectory_continuation_likelihood`, `CausalTrace.initialRunExit_same_law`, `CausalTrace.stopped_terminal_log_bound`, `stopped_conditional_sum_sq_le` (converse components) | NONE |
 | Proposition 1, exact exploration gap and minimax randomization separation | `separation_observation_optima`, `separation_observation_kl`, `separation_randomized_lower` | MATCH |
 | Proposition 1, printed exponential rate, reverse divergence and reciprocal | `code/certify_exponential_constants.py` | NUMERIC |
 | Lemma 2, exponential-deficit change-of-measure reduction | `CausalTrace.stopped_causal_basic_support_deficit` | MATCH |
 | Lemma 3, pathwise one-epoch square-root floor | `pathwise_one_epoch_floor` (with the audited `ShevtsovaBerryEsseen` input) | MATCH |
-| Theorem 2, transverse-noise digraph dichotomy | `CausalTrace.HasCausalLaw.map_atTime_restart_on` and `CausalTrace.HasCausalLaw.setLIntegral_stopped_restart` (finite conditional epoch law) | NONE |
+| Theorem 2, transverse-noise digraph dichotomy | `CausalTrace.HasCausalLaw.setLIntegral_stopped_trajectory_restart` (conditional epoch law) | NONE |
 | Theorem 3, exact constant for two-action cores | — | NONE |
 
 **Cited hypotheses audit.** The Gaussian and exponential marginal KL
@@ -54,6 +54,63 @@ normalized Berry–Esseen bound as an explicit input.
 `InfoTheory.PaperProofs`. Each of the 37 distinct axiom prints used only
 standard Lean axioms. The exponential-constant certificate, 169-file
 statement lock, and temporary site build passed.
+
+### Lean campaign (2026-12-03), Round 7 stopped second moment
+
+`stopped_conditional_sum_sq_le` proves the second-moment upper bound for
+conditional martingale increments and a finite-mean stopping time. The
+zero conditional mean and variance bound are required only on predictable
+survival events. Masking the increments by survival gives orthogonality
+through conditional expectation. Finite-time square sums and Fatou then give
+$\mathbb E[S_\tau^2]\le v\mathbb E[\tau]$. No cited premise was added.
+
+Theorem 1 remains NONE. Its first-run application still needs the
+conditional log-likelihood moments from the action kernel and the
+assembled bad-history estimate. The capped Bellman induction and the
+traversal and fallback upper bound remain the main dependencies.
+
+**Verification.** `lake build InfoTheory.PaperProofs.ActiveTestingSwitchingDuality`
+passed with 7,877 jobs. `lake env leanchecker` accepted
+`InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.StoppedVariance`
+and `InfoTheory.PaperProofs.ActiveTestingSwitchingDuality`. All 107 explicit
+`#print axioms` reports were standard. Tectonic, the 169-file statement
+lock, rational certificate, standalone scan, and isolated site build passed.
+
+### Lean campaign (2026-12-03), Round 7 whole-path continuation and stopped converse
+
+| Checked component | Lean theorem |
+|---|---|
+| Whole-trajectory conditional law at a random entry | `CausalTrace.HasCausalLaw.setLIntegral_stopped_trajectory_restart` |
+| Change hypothesis on the stopped prefix and evaluate the future under the changed hypothesis | `CausalTrace.stopped_trajectory_continuation_likelihood` |
+| Constant-action representation of the first run | `CausalPolicy.restrict_historyLaw_usedOnly_repeatAction` |
+| Common stopped prefix law across hypotheses equivalent at the initial action | `CausalTrace.initialRunExit_same_law` |
+| Terminal expectation inequality in equation `eq:cond_kl_stop` before the substitution of common stop mass | `CausalTrace.stopped_terminal_log_bound` |
+
+The countable Ionescu–Tulcea kernel on histories is identified with the
+actual continuation by matching its finite marginals under every
+entry-history event. This avoids a regular conditional distribution
+assumption on the observation space. The comparison-law kernel governs
+the continuation in the weighted stopped formula. The common-law theorem
+handles a switch at time zero, and the terminal inequality derives
+strictly positive comparison mass from the stopped likelihood. No new
+literature premise was added.
+
+| Remaining stated result | New Lean estimate | Hardest step |
+|---|---:|---|
+| Theorem 1, macroscopic switching-tree duality | 1,600–2,800 lines | Derive the stopped centered second-moment bound and the good-history estimates. Build the capped Bellman recursion with competing hypotheses outside the current class, then implement the traversal, fallback, and limit. |
+| Theorem 2, transverse-noise digraph dichotomy | 1,850–3,300 lines | Couple action-specific pulls with independent observation tapes at virtual epoch entry. Integrate the one-epoch and Phase A bounds with the outside-action cap, aborts, and cleanup in a single reliable policy. |
+| Theorem 3, exact constant for two-action cores | 80–200 lines | Specialize both bounds from Theorem 2 and take the four-logarithm limit. |
+
+Total remaining effort is approximately 3,500–6,300 Lean lines.
+
+**Verification.** `lake build InfoTheory.PaperProofs.ActiveTestingSwitchingDuality`
+passed with 7,875 jobs. `lake env leanchecker` independently accepted
+`ActiveTestingSwitchingDuality` and its `InfiniteEpoch`, `ConstantActionEpoch`,
+`StoppedEpochLikelihood`, and `StoppedConverse` support modules under
+`InfoTheory.PaperProofs`. All 105 `#print axioms` reports listed only the three
+standard Lean axioms. Tectonic reported no errors, undefined references or
+citations, or overfull boxes. The 169-file statement lock, rational certificate,
+standalone scan, and isolated site build passed.
 
 ### Lean campaign (2026-12-03), Round 7 finite conditional epochs
 

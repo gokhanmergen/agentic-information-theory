@@ -9,7 +9,7 @@ status: unverified
 
 ## Summary
 
-At a correlated, nondegenerate doubly symmetric binary source (DSBS), nonconstant deterministic Ahlswede–Han descriptions incur a strictly positive sum-rate penalty at every fixed blocklength. The penalty has an explicit lower bound and, in one regime, an exact value attained by the common full-block parity. The single-letter equality with Körner–Marton also holds for arbitrary stochastic auxiliaries in an explicit neighborhood of each such source. A separate consequence of the weighted Nair–Wang converse bounds the operational sum-rate gap by a product of two small mutual informations, giving fourth-order agreement with Körner–Marton near a correlated DSBS.
+At a correlated, nondegenerate doubly symmetric binary source (DSBS), nonconstant deterministic Ahlswede–Han descriptions incur a strictly positive sum-rate penalty at every fixed blocklength. The penalty has an explicit lower bound and, in one regime, an exact value attained by the common full-block parity. The single-letter equality with Körner–Marton also holds for arbitrary stochastic auxiliaries in an explicit neighborhood of each such source. On a second explicit neighborhood, Körner–Marton is optimal among arbitrary linear encoders at all blocklengths, with a bound that allows unequal encoder matrices. A consequence of the weighted Nair–Wang converse bounds the operational sum-rate gap by a product of two small mutual informations, giving fourth-order agreement with Körner–Marton near a correlated DSBS.
 
 ## Approach
 
@@ -45,6 +45,13 @@ U=f(X^m),\quad V=g(Y^m).
         I(Z;X)I(Z;Y).
    \]
    The neighborhood criterion below is decidable for full-support rational laws with strict inequalities. In particular \(2H(Z)-F(P)=O(\|P-P_*\|_{\rm TV}^4)\) as \(P\to P_*\).
+
+4. **[proved]** Write \(\rho=\mathbb E[(-1)^Z]\), \(\mu_j=\mathbb E[(-1)^X\mid Z=j]\) for \(P(Z=j)>0\), and \(\tau=\mathbb E[\mu_Z^2]/\rho^2\). Suppose \(\rho\ne0\), \(|\mu_j|\le|\rho|\) on the support, and \(2\tau\le1\). Then \(2H(Z)\) is the exact minimum sum-rate both for reliable linear encoders and for the entire multiletter Ahlswede–Han family with deterministic linear descriptions. In fact for any binary matrices \(A,B\) with \(m\) columns, let \(D\) be a basis matrix for the span of both row spaces and \(C_0\) a basis matrix for their intersection. Then
+   \[
+   m[S_m(P;A,B)-2H(Z)]
+   \ \ge\ (1-2\tau)[\operatorname{rank}D-H(C_0 Z^m)].
+   \]
+   The strict hypotheses hold on a neighborhood of every DSBS in Claim 1 and at \((41,9,11,39)/100\). The proof also covers affine descriptions because adding fixed output vectors does not affect the objective.
 
 ## Details
 
@@ -123,6 +130,40 @@ Write \(a=R_X-L_X\), \(b=R_Y-L_Y\). The inequalities become \(b+\theta_X a\ge\de
 \]
 Pinsker applied to \(P(Z\mid X)\) and \(P_Z\) gives \(\delta_Y\ge 2v_X d_X^2/\ln 2\), and \(\delta_X\ge 2v_Yd_Y^2/\ln2\). Substitute \(s_X=k/v_X,s_Y=k/v_Y\) to prove Claim 3. Since \(d_X,d_Y=O(\|P-P_*\|_{\rm TV})\) locally and the Bernoulli \(\chi^2\) upper bound gives \(\delta_X,\delta_Y=O(\|P-P_*\|_{\rm TV}^2)\), the operational deficit is fourth order. The opposite inequality follows from the standard common-syndrome achievability at \((h,h)\).
 
+### 4. All-blocklength converse for arbitrary linear encoders
+
+For \(b\in[-1,1]\), the divergence in bits of a binary law of bias \(b\) from the uniform law is \(\phi(b)=1-h_2((1-b)/2)\). The entropy power series
+\[
+\phi(b)=\frac{1}{\ln2}\sum_{\ell\ge1}\frac{b^{2\ell}}{(2\ell)(2\ell-1)}
+\]
+follows by integrating the power series of its derivative on \((-1,1)\), with endpoint values by continuity. Thus \(\phi(cb)\le c^2\phi(b)\) for \(-1\le c\le1\).
+
+Let \(Q\) be an arbitrary law on \(\mathbb F_2^m\) and \(Q'\) the law after independent bit flips with possibly different biases \(c_i\) of the flip bits. If \(\widetilde X\sim Q\) and \(\widetilde Y\sim Q'\) are coupled by these flips, the chain rule and the one-bit inequality imply
+\[
+D(Q'\|\mathrm{Unif}_{2^m})
+=\sum_i [1-H(\widetilde Y_i\mid\widetilde Y^{i-1})]
+\le\sum_i c_i^2 [1-H(\widetilde X_i\mid\widetilde X^{i-1})].
+\]
+Indeed, conditional on the preceding outputs the current flip is still independent, and \(H(\widetilde X_i\mid\widetilde Y^{i-1})\ge H(\widetilde X_i\mid\widetilde X^{i-1})\) by data processing through the past flips.
+
+Fix \(D\) of rank \(r\) as in the claim. To obtain \(Q\), draw \(D Z^m\) and then draw uniformly among the inputs with that image. This \(Q\) is invariant under translation by \(\ker D\) and \(D(Q\|\mathrm{Unif}_{2^m})=r-H(DZ^m)\) by the chain rule, since every coset has equal size. Given a value \(z\) of \(Z^m\), take \(c_i=\mu_{z_i}/\rho\). An unlifted input of law \(Z^m\) convolved with the independent flips has the same law as \(X^m\) conditional on \(Z^m=z\): the product marginals have biases \(\rho c_i=\mu_{z_i}\). Applying \(D\) to this convolution gives the same output as applying it to the convolution of the coset-uniform \(Q\) with the same flips. This uses the common \(D\)-image before adding flips and linearity of \(D\). Data processing and the preceding chain-rule estimate therefore give
+\[
+r-H(DX^m\mid Z^m=z)\le \sum_i
+ \frac{\mu_{z_i}^2}{\rho^2}[1-H(\widetilde X_i\mid\widetilde X^{i-1})].
+\]
+Average over \(z\). Each coefficient has mean \(\tau\), and the law \(Q\) of the lifted input is independent of this averaging. Thus \(r-H(DX^m\mid Z^m)\le \tau[r-H(DZ^m)]\).
+
+Now put \(U=AX^m,V=BY^m\). Given \(Z^m=z\), the pair of descriptions is a translate of the stacked linear image of \(X^m\), equivalent to \(DX^m\), so \(H(U,V\mid Z^m)=H(DX^m\mid Z^m)\). Let \(r_A,r_B,r_0\) be the ranks of \(A,B,C_0\). Choose independent output coordinates for the two descriptions. Their joint output determines \(C_0Z^m\) as the sum of the two inferred \(C_0\) images. The corresponding linear map from \(\mathbb F_2^{r_A}\times\mathbb F_2^{r_B}\) onto \(\mathbb F_2^{r_0}\) is surjective, since the \(C_0\) rows are independent within each encoder's row space. Its fibers have size \(2^{r_A+r_B-r_0}=2^r\), giving \(H(U,V)\le H(C_0Z^m)+r\). Since \(C_0 Z^m\) is also a function of \(DZ^m\),
+\[
+\begin{aligned}
+m[S_m(P;A,B)-2H(Z)]
+&=2H(U,V\mid Z^m)-H(U,V)\\
+&\ge r-H(C_0Z^m)-2\tau[r-H(DZ^m)]\\
+&\ge (1-2\tau)[r-H(C_0Z^m)].
+\end{aligned}
+\]
+For reliable linear encoders themselves, \(H(Z^m\mid U,V)/m=o(1)\) by Fano and the sum of log message alphabet sizes bounds \(H(U,V)\). The resulting converse matches common-syndrome achievability. For the linear-description Ahlswede–Han family the zero matrices attain the minimum immediately. At a correlated DSBS, \(\mu_0=\mu_1=0\) and \(\rho\ne0\), so the inequalities hold strictly nearby. At the displayed rational law the three biases are \(1/40,-1/10,3/5\) for \(\mu_0,\mu_1,\rho\). Hence the linear regime includes off-surface rational sources.
+
 ## Verification
 
 Here is an exact check of the stochastic single-letter instance from Claim 2. Factors \(\ln 2\) cancel from the strict test.
@@ -156,7 +197,7 @@ assert dx != 0 and dy != 0
 assert 2 * (C + c) * eta < c
 ~~~
 
-Claim 1 concerns the deterministic optimization at each fixed \(m\), Claim 2 concerns stochastic auxiliaries at \(m=1\), and Claim 3 concerns the operational frozen sum-rate. The rational script above, catalog check and statement-lock check passed. The attempt contains mathematical arguments without a Lean resolution.
+Claim 1 concerns the deterministic optimization at each fixed \(m\), Claim 2 concerns stochastic auxiliaries at \(m=1\), Claim 3 concerns the operational frozen sum-rate, and Claim 4 concerns linear encoders and linear descriptions at all blocklengths. The rational script above, catalog check and statement-lock check passed. The attempt contains mathematical arguments without a Lean resolution.
 
 ## Dead ends
 
@@ -175,3 +216,5 @@ I also derived the weighted inequalities in Claim 3 by applying conditional Fano
 - Y. Tsujino and S. Watanabe, “The Condition for Structured Coding to Improve Random Coding in the Binary Modulo-sum Problem,” 2026, Theorem 4 and Corollary 5. [Author version](https://arxiv.org/html/2606.25570v2)
 
 For novelty I compared the equality and neighborhood claims with Ahlswede–Han Theorem 10, Nair–Wang's weighted conditions, and the adjacent-XOR improvement analyzed by Tsujino and Watanabe. I searched for “Ahlswede Han sum rate conjecture neighborhood DSBS,” “two-sided Ahlswede Han equality binary modulo sum” and “Nair Wang modulo sum near doubly symmetric.” I did not find the finite-block rigidity estimate, the explicit open single-letter regime or the product bound on the operational deficit. The product bound uses the prior weighted converse.
+
+For Claim 4 I checked the linear-auxiliary constructions in Kakishima–Watanabe and Tsujino–Watanabe and searched for “Körner Marton arbitrary linear encoders Ahlswede Han neighborhood” and “entropy deficit linear projection cosets binary symmetric channel.” I found smoothing results for linear codes and the source-specific adjacent-XOR construction, but no all-matrices converse under the conditional-bias criterion above. [Pathegama and Barg, Smoothing of Binary Codes](https://pmc.ncbi.nlm.nih.gov/articles/PMC10670042/)

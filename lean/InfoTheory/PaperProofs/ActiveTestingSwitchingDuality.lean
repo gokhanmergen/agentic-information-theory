@@ -4,10 +4,13 @@ public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.Observ
 public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.Attainment
 public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.BerryEsseen
 public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.ConditionalEpoch
+public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.ConstantActionEpoch
 public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.Deficit
 public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.OneEpochFloor
 public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.PhaseA
 public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.PhaseAProbability
+public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.StoppedConverse
+public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.StoppedVariance
 public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.WeightedDeficit
 
 /-!
@@ -23,6 +26,9 @@ log-scale bounds for Phase A are also checked. The causal exponential maximal
 inequality supplies the quantitative stage landing bound. The pathwise
 one-epoch floor in Lemma 3 uses the centered-walk maximum, the dyadic tail
 bound, and the transverse small-ball estimate from the stated Shevtsova input.
+The causal restart kernels justify the complete continuation law, and the
+stopped prefix change of hypothesis supplies the terminal log bound and
+the stopped variance estimate controls the centered prefix fluctuations.
 -/
 
 run_cmd do
@@ -85,6 +91,30 @@ run_cmd do
       ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalTrace.HasCausalLaw.setLIntegral_restart,
       ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalTrace.HasCausalLaw.map_atTime_restart_on,
       ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalTrace.HasCausalLaw.setLIntegral_stopped_restart,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalHistory.measurable_toTrajectoryPrefix,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalHistory.toTrajectoryPrefix_last,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalPolicy.trajectoryRestart_map_entry,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalTrace.measurable_trajectory,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalTrace.HasCausalLaw.map_trajectory_restart_on,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalTrace.HasCausalLaw.setLIntegral_trajectory_restart,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalTrace.HasCausalLaw.setLIntegral_stopped_trajectory_restart,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalPolicy.measurableSet_usedOnly,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalPolicy.restrict_historyLaw_usedOnly_congr,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalPolicy.restrict_historyLaw_usedOnly_eq,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalPolicy.restrict_historyLaw_usedOnly_repeatAction,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalTrace.stopped_usedOnly_same_law,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalTrace.exists_initialRunExit,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalTrace.initialRunExit_le_stop,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalTrace.measurableSet_initialRunExit_slice,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalTrace.usedOnly_initialRunExit,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalTrace.initialRunExit_same_law,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalTrace.stopped_history_likelihood,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalTrace.stopped_finite_continuation_likelihood,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalTrace.stopped_trajectory_continuation_likelihood,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.event_score_ge_log_mass_ratio,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalTrace.stopped_terminal_log_bound,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.stopped_orthogonal_sum_sq_le,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.stopped_conditional_sum_sq_le,
       ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalTrace.stopped_causal_likelihood,
       ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.integral_stoppedSum,
       ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalTrace.stopped_causal_reward_mean,

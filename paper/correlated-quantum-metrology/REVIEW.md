@@ -485,3 +485,100 @@ guard passed. All five new explicit `#print axioms` reports listed exactly
 `propext`, `Classical.choice`, and `Quot.sound`. Tectonic reported zero
 errors, undefined references or citations, and overfull boxes. The standalone
 source scan, 169-file frozen-statement lock, and temporary site build passed.
+
+## Lean campaign, round 7 (2026-12-03)
+
+Codex-r7-j7a (GPT-6).
+
+| Numbered result | Lean declaration or outstanding part | Verdict |
+|---|---|---|
+| Lemma 1, adaptive Stinespring and parallel bounds | `stinespring_tangent_skew` differentiates the isometry identity for arbitrary Hilbert output. `stinespring_tangent_split` gives the Hermitian connection, perpendicular split, orthogonality, exact Gram identity and positivity. The controlled product, partial trace, and both norm estimates remain. | NONE |
+| Theorem 1, variational law and limits | The commuting generator and step, Gaussian expectation `diagonalGaussian_randomUnitary_apply`, gauge-preserved channel `gaugedGaussian_reduced_apply`, and strong derivative `exists_gaugedGaussianIsometry_strongDerivative` verify the evolution and dilation used in part (a). The Gaussian tangent operator moments, minimax bound, recovery and limits remain. | NONE |
+| Proposition 1, five physical regimes | `variational_constant_row_sum` and `localized_block_scalar` verify the row-sum and scalar closed forms. The block reduction and spectral comparison remain. | NONE |
+| Theorem 2, three-axis distance and recovery | `threePauli_zero_iff_annihilates` and `lambdaBox_zero_iff_in_column_sum` verify the zero-amplitude criterion. The operator distance, recovery and QFI bounds remain. | NONE |
+| Corollary 1, asymptotic Heisenberg criterion | `staggered_corollary_matrices` verifies the covariance calculation. The criterion and finite-time achievability use Theorem 2. | NONE |
+| Proposition 2, spiky-kernel family | The kernel, projection and box optimum remain. The QFI coefficient uses Theorem 2. | NONE |
+
+### Cited hypotheses audit
+
+The Gaussian representation, gauge shift, differentiation, and isometry
+tangent use no explicit literature hypothesis. The characteristic
+function, product integration, and dominated convergence theorems are
+kernel-proved Mathlib dependencies.
+
+| Premise | Published source | Faithful? | Action |
+|---|---|---|---|
+| General-outcome one-parameter quantum Cramér–Rao | Braunstein and Caves, *Phys. Rev. Lett.* 72(22), 3439–3443 (1994), Eqs. (5), (6), (11)–(14), (17), (24), (28), and (32), pp. 3440–3442. [Author-hosted journal scan](https://www-users.york.ac.uk/~sb54/papers/bc94.pdf) | Yes for the published model with a differentiable one-parameter family and POVM density, including continuous outcomes. The locally unbiased expectation derivative in Eq. (11) is one, and Eq. (32) with one repetition gives the manuscript's normalization. | Kept in the manuscript. The finite-POVM result is independently proved in Lean. |
+
+### Statement comparison
+
+Set the probe index to $S=\{-1,1\}^N$ and the noise index to the columns
+of $A$ in the factorization $\Sigma=AA^\top$. For each probe basis element
+$s$, choose $h(s)=\sum_jg_js_j$ and
+$J(k,s)=\sqrt\gamma\sum_j A_{jk}s_j$. The density in
+`diagonalGaussianDensity_formula` is
+$(1/\sqrt{2\pi})^{|K|}\exp(-\sum_k\xi_k^2/2)$ against product Lebesgue
+measure, including rank zero. The unitary entry exponent is
+$-i(\omega\tau h(s)+\sqrt\tau\sum_k\xi_kJ(k,s))$.
+`diagonalGaussian_randomUnitary_apply` integrates the product of the
+two unitary entries with the matrix entry, giving damping
+$-\tau\sum_k(J(k,s)-J(k,s'))^2/2$ and phase
+$-i\omega\tau(h(s)-h(s'))$ for every $\tau\ge0$.
+
+`gaugedGaussianIsometry` maps finite probe vectors isometrically into
+vector-valued Lebesgue $L^2$. The representative in
+`gaugedGaussianIsometry_apply_ae` shifts by
+$\sqrt\tau(\omega-\omega_0)\alpha$ and multiplies by the positive square root
+of the shifted density. The reproduced matrix entries follow by
+Lebesgue translation in `gaugedGaussian_reduced_apply`. The strong
+derivative has the representative from `gaugedGaussianTangentVector`.
+At $\omega_0$ its multiplier is $\sqrt\tau\langle\alpha,\xi\rangle/2 -
+i\tau(h(s)-\sum_k\alpha_kJ(k,s))$, since the displacement is zero there.
+For each input vector, the $L^2$ difference quotient converges by the
+mean value theorem and dominated convergence, using an envelope
+proportional to $\exp(-\sum_k\xi_k^2/16)$. The single bounded complex-linear
+derivative in `exists_gaugedGaussianIsometry_strongDerivative` follows
+from uniqueness on each input vector and finite-dimensional continuity. In Lemma 1, setting
+$W=\dot V$ gives $\beta=iW^\dagger V$ and
+$W_\perp=W-V(i\beta)$ in the general Hilbert-space tangent declarations.
+
+### Remaining effort
+
+| Result | Estimated Lean lines | Missing infrastructure and hardest step |
+|---|---:|---|
+| Lemma 1 | 560–900 | Product-index partial trace, finite products of strongly differentiable isometries, and QFI monotonicity from an infinite-dimensional purification. The hardest step is contracting different derivative insertions through arbitrary fixed controls and proving the sharp parallel coefficient. |
+| Theorem 1 | 1,950–3,300 | Exact first and second Gaussian moments and adjoint identities for the tangent, finite-dimensional minimax, control and recovery. The hardest step is identifying the optimized adaptive bound with the box dual and proving the two endpoint limits. |
+| Proposition 1 | 250–450 | Invariant-block inverses and two-parameter asymptotics. The hardest step is the spectral surrogate in the same normalization as the closed forms. |
+| Theorem 2 | 1,900–3,100 | Pauli tensors, operator-norm duality, and a Lindblad model with recovery. The hardest step is constructing parameter-uniform recovery and verifying the exact multi-axis time coefficient for arbitrary controls. |
+| Corollary 1 | 160–300 | Ordered limits and ancilla-free recovery. The hardest step is the sequential limits for the specified even-size covariance family. |
+| Proposition 2 | 450–750 | Congruence kernels, projection onto a line, and square-root limits. The hardest step is computing the normalized projection and box optimum uniformly for $N\ge3$. |
+
+**Estimated remaining effort.** Approximately 5,270–8,800 Lean lines.
+The controlled metrology converse, recovery, and multi-axis theorem
+are the largest remaining tasks.
+
+### Verification
+
+`lake build InfoTheory.PaperProofs.CorrelatedQuantumMetrology` passed
+6,815 jobs. `lake env leanchecker` exited zero for the umbrella
+`InfoTheory.PaperProofs.CorrelatedQuantumMetrology` and for each of
+`InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.GaussianChannel`,
+`InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.GaussianGauge`, and
+`InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.StinespringTangent`.
+The 51-declaration guard passed. All 15 explicit `#print axioms`
+reports listed exactly `propext`, `Classical.choice`, and `Quot.sound`.
+The single formal-verification remark now describes the scope of the
+Gaussian dilation and tangent proofs. The numbered statements are
+unchanged. `tectonic -X compile main.tex` reported zero errors, unresolved
+references or citations, and overfull boxes. The source and bibliography
+audit, temporary site build, and all 169 frozen-statement locks passed.
+
+The bounded-operator follow-up adds
+`InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.GaussianTangentOperator`.
+`lake build InfoTheory.PaperProofs.CorrelatedQuantumMetrology` passed
+6,817 jobs, and `lake env leanchecker` exited zero on the new module
+and the umbrella. The 52-declaration guard and the explicit axiom
+report for `exists_gaugedGaussianIsometry_strongDerivative` passed.
+The refreshed `main.pdf` reproduces the formal-verification remark.
+The 169-file lock, Tectonic, bibliography, source, and temporary site
+checks passed.
