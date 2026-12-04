@@ -15,7 +15,7 @@ laws other than the exponential case. This work proves the
 shape-above-one case, including every Erlang law of shape at least two,
 and covers finite sums of gamma variables, numerous phase-type laws,
 and all nonexponential Weibull laws. Finite hyperexponential laws
-also give strict gain at sufficiently low rates. Explicit discrete and
+also give strict gain at every admissible rate by a two-departure bound. Explicit discrete and
 continuous counterexamples refute the equality of the entropy
 suprema asserted in Theorem 3 of Sahasranand–Tchamkerten's arXiv v2.
 
@@ -72,6 +72,13 @@ The general continuous-density conjecture remains open.
    condition for the weak marginal entropy bound itself to be
    strictly below full feedback. For the equal mixture of
    service rates one and two, it is strict at $\lambda=1/4$.
+
+6. **[proved]** Every nontrivial finite hyperexponential law has
+   strict operational feedback gain at every admissible rate.
+   A general sufficient condition from the new two-departure
+   bound is compact support of the full-feedback optimal wait
+   when the service has essential infimum zero and unbounded
+   support.
 
 ## Details
 
@@ -532,6 +539,172 @@ rate. At $\lambda=1/3$ the same calculation gives
 $161/162<1$, so the weak entropy bound matches full feedback
 in this case. The marginal-entropy argument alone provides no
 operational equality at that rate.
+
+### 7. Two-departure bound and all-rate hyperexponential gain
+
+For a non-feedback code, two successive departure gaps have the
+form
+\[
+(Y_1,Y_2)=(U+S,(X-S)_++S')
+\]
+where $(U,X)$ is independent of the two fresh independent
+services $(S,S')$. Indeed, take $U=W_i$ and
+$X=(A_{i+1}-B_i)_+$, where $B_i$ is the start time of the
+first service in that pair. Both depend only on the message
+and services before $i$. Let $\Xi(m)$ be the supremum of
+$h(Y_1,Y_2)$ over these relaxed laws with
+$U,X\ge0$ and $\mathbb E[U+(X-S)_+]\le2m$.
+The non-feedback bound is
+\[
+C(S,\lambda)\le\frac{\lambda}{2}[\Xi(m)-2h(S)].
+\]
+To derive it, group consecutive departures into disjoint pairs
+and apply entropy subadditivity to those pairs. Mix the
+corresponding $(U,X)$ laws over a uniformly random pair.
+For $n$ packets the mixed pair's budget is at most
+$nm/\lfloor n/2\rfloor$. Entropy concavity bounds the sum of
+pair entropies by $\lfloor n/2\rfloor
+\Xi(nm/(2\lfloor n/2\rfloor))$. An omitted last packet costs
+$O(\ln n)$ as in Section 1. Subtract the conditional entropy
+$nh(S)$ and apply Fano.
+
+The pair supremum is attained and upper semicontinuous in
+positive budgets by the same argument as in Section 1.
+Uniform bounds on the separate means of $U$ and $X$ follow
+from the cost and $X\le(X-S)_++S$. The output map is continuous
+and total output mean is bounded. Use the product of two
+$(1+y)^{-2}$ reference densities to get entropy upper
+semicontinuity, since both logarithmic moment terms are
+continuous under this first-moment bound. Conditional on
+$(U,X)$ the output is a triangular translation of two
+service copies, so the previous finite entropy argument
+applies with a product exponential reference.
+
+The map $\Phi$ is strictly increasing and strictly concave on
+positive budgets. It is concave and unbounded, as witnessed by
+uniform waits on $[0,2m]$, since $h(W+S)\ge h(W)=\ln(2m)$
+for this wait. The entropy inequality follows from concavity
+over translates of the uniform density. Every supergradient
+at a positive budget must therefore be positive. Full-feedback
+optima exist by the one-dimensional compactness argument
+from Section 1, with the mean bound directly on $W$. Every
+optimal wait spends its full budget by positivity of the
+supergradient. Distinct budgets thus give distinct optimal
+output means. Strict entropy concavity when mixing these
+output laws proves strict concavity of $\Phi$ on positive
+budgets, and also across zero by using the sole feasible wait
+at zero. At one budget the output law is unique by strict
+entropy concavity, and the wait law is unique by division of
+Laplace transforms.
+
+Put $V=(X-S)_+$. By subadditivity and concavity,
+\[
+\Xi(m)\le 2 h(S)+2\Phi(m).
+\]
+Equality for an attaining pair requires independent output
+gaps, each having the full-feedback optimal output law at
+budget $m$. In fact each marginal entropy is at most
+$h(S)+\Phi$ at its own idle mean, strict concavity requires
+both idle means to be $m$, and all marginal and subadditivity
+inequalities must be equalities. In that case $U$ and $V$ each
+have the same optimal wait law. Independence of $Y_1$ and
+$Y_2=V+S'$ implies independence of $Y_1$ and $V$: for any
+event determined by $Y_1$, the corresponding finite measure
+on $Y_2$ is the convolution of its finite measure on $V$ with
+the independent service law. Divide the positive Laplace
+transform of $S'$ and use uniqueness.
+
+**Compact optimal waits.** Suppose the optimal wait is
+supported in $[0,d]$. If the service has essential infimum
+zero, $V=(X-S)_+\le d$ forces $X\le d$ almost surely by
+independence. If it also has unbounded support, the event
+$Y_1>2d$ has positive probability and implies $S>d\ge X$,
+hence $V=0$. This contradicts independence and
+$\Pr(V>0)>0$, since the optimal wait at $m>0$ spends its
+budget. Therefore a compact full-feedback optimal wait
+suffices for strict operational gain on such service laws.
+
+For a finite nontrivial hyperexponential, put
+$m_c=1/\alpha_1-b>0$ for its smallest rate $\alpha_1$.
+On $m\ge m_c$ the entropy optimum is the exponential
+branch in Section 6, including the boundary
+$\lambda=\alpha_1$ where the first residue is zero by cancellation.
+Thus the right derivative of $\Phi$ at $m_c$ is $\alpha_1$.
+At any $m<m_c$ strict concavity makes every supergradient
+$\nu>\alpha_1$. The KKT equality in Section 2 then forces the
+optimal wait to be compactly supported. Here is the
+justification even if that wait has no atom at zero.
+Its essential infimum must be zero, since subtracting a
+positive essential infimum would preserve mutual information
+and strictly decrease the optimal budget. Thus its output
+density $q$ is strictly positive on $(0,\infty)$ and is
+bounded away from zero on compact subintervals there: use
+positive mass below the subinterval and the positive smallest
+exponential component. For every positive shift the finite
+divergence and perturbation argument of Section 2 now apply,
+and at shift zero they apply if the optimal wait has an atom
+there. Averaging gives KKT equality on its support up to a
+set of wait probability zero. Moreover, for $y>w_0$, any
+fixed positive wait mass on $[0,w_0]$ gives the tail bound
+$q(y)\ge c e^{-\alpha_1y}$ for a constant $c>0$.
+It follows that $D(K_w\|q)\le\alpha_1 w+O(1)$ for $w>w_0$,
+whereas KKT equality on optimal waits has slope $\nu>\alpha_1$.
+The optimal support is bounded, giving the strict result for
+$\lambda>\alpha_1$.
+
+**Exponential optimal outputs.** For a nontrivial finite
+hyperexponential and $0<\lambda\le\alpha_1$, use the wait law
+from Section 6. Include the boundary by omitting its zero
+weight at rate $\lambda$. Write $r_0=\lambda$,
+$r_j=\gamma_j$ for $j\ge1$, and retain the positive weights
+$d_j$ at rates $r_j$. Suppose the desired independent pair
+existed. Then $Y_1$ has density $\lambda e^{-\lambda y}$ and
+$V$ is independent of $Y_1$ with survival
+$\sum_j d_j e^{-r_j v}$ at $v\ge0$. For $z>0$ let
+$G_z(du)=\Pr(U\in du,X+U>z)$. On a set of $y$ with $0<y<z$,
+the measure of $(Y_1\in dy,Y_1+V>z)$ has density
+$(f*G_z)(y)$. Indeed $Y_1+V=U+\max(S,X)$, so $Y_1<z$
+makes the event equivalent to $U+X>z$. Independence gives
+the other expression
+\[
+(f*G_z)(y)=\lambda \sum_j d_j e^{-r_jz} e^{(r_j-\lambda)y}.
+\]
+
+Causal convolution with $f$ is injective on locally finite
+measures restricted to $[0,z)$, given this output for
+$0<y<z$. To check it, for a signed difference measure with
+cumulative mass $M(y)$, the convolution is
+$f(0)M(y)+\int_0^y f'(y-u)M(u)\,du$. It is right-continuous,
+so zero almost everywhere implies zero throughout $[0,z)$.
+Bound $f'$ on finite intervals and apply Gronwall's inequality
+to get $M=0$. For each $j$, the locally finite inverse measure
+$I_j$ whose convolution equals $e^{(r_j-\lambda)y}$ has
+Laplace transform
+\[
+\frac1{(s+\lambda-r_j)\ell(s)}.
+\]
+Its polynomial part is the positive atom $1/f(0)$. Its
+residue at $s=r_j-\lambda\ge0$ is
+$1/\ell(r_j-\lambda)>0$ and those at $s=-\gamma_\ell$ are
+$[(\lambda-r_j-\gamma_\ell)\ell'(-\gamma_\ell)]^{-1}>0$.
+Partial fractions thus give a positive measure with density
+at least $e^{(r_j-\lambda)u}/\ell(r_j-\lambda)$ for $u>0$.
+All the transforms of these locally finite measures agree
+for sufficiently large positive arguments, which is sufficient
+for uniqueness after an exponential tilt.
+
+The density of $G_z$ on $(0,z)$ consequently dominates
+$\lambda\sum_j d_j e^{-r_jz}e^{(r_j-\lambda)u}/
+\ell(r_j-\lambda)$. Also $G_z\le P_U$, whose density on
+positive arguments is $\sum_j r_j d_j e^{-r_j u}$. These
+explicit densities are continuous, so their inequality holds
+pointwise for $0<u<z$. Let $z\downarrow u$ and divide by
+$e^{-\lambda u}$. Then let $u\to\infty$. The right side tends
+to $\lambda d_0$, with $d_0=0$ at the boundary, whereas the
+left is at least $\lambda d_0+
+\lambda\sum_{j\ge1}d_j/\ell(\gamma_j-\lambda)$, strictly
+larger. This rules out the independent pair and proves strict
+operational gain also for $0<\lambda\le\alpha_1$.
 
 ## Verification
 
