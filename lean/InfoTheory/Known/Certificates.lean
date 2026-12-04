@@ -103,6 +103,7 @@ import InfoTheory.Known.Certificates.PartiallyAsynchronousMac
 import InfoTheory.Known.Certificates.PerfectHashingFourCapacity
 import InfoTheory.Known.Certificates.PirCodedCollusionCapacity
 import InfoTheory.Known.Certificates.PoissonChannelDiscreteCapacity
+import InfoTheory.Known.Certificates.PoissonSupport
 import InfoTheory.Known.Certificates.PolarCodeScalingExponent
 import InfoTheory.Known.Certificates.PrimitiveRelayChannelBsc
 import InfoTheory.Known.Certificates.PrivateVsQuantumCapacityGap
