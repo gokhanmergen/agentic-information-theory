@@ -1,5 +1,5 @@
 import InfoTheory.PaperProofs.RdpFisherWassersteinLawSupport.PointwiseConverse
-import InfoTheory.PaperProofs.RdpFisherWassersteinLawSupport.PosteriorCompactTests
+import InfoTheory.PaperProofs.RdpFisherWassersteinLawSupport.SobolevPosteriorDrift
 import InfoTheory.PaperProofs.RdpFisherWassersteinLawSupport.GaussianScoreEquality
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Algebra.Order.Floor.Semiring
@@ -24,6 +24,9 @@ posterior residual against the independent Gaussian reference.
 `PosteriorTaylor` proves the compact-test Taylor bounds and cancellation.
 `GaussianPosteriorExpansion` verifies the Gaussian Hessian comparison
 and integrated posterior Taylor expansion with coefficient `1/(2d)`.
+`CompactScoreApproximation` proves the weighted gradient approximation
+of Lemma 4 with the audited Friedrichs input, and `SobolevPosteriorDrift`
+combines it with the compact-test limit and transport estimate for Lemma 5.
 -/
 
 open Filter Set
@@ -286,6 +289,21 @@ end InfoTheory.PaperProofs.RdpFisherWassersteinLaw
 
 run_cmd do
   for result in [
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.sobolev_posterior_drift,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.compact_score_gradient_approximation,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.regularized_score_weighted_sq_tendsto_zero,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.scorePrimitive_contDiff,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.scorePrimitive_hasDerivAt,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.scorePrimitiveSlope_continuous,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.scorePrimitive_bound,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.scorePrimitiveSlope_bound,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.scorePrimitiveSlope_weight_bound,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.scoreCutoff_eventually,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.scoreCutoff_derivative_bound,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.posterior_transport_drift_of_compact_score,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.abs_integral_test_sub_le_coupling,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.abs_integral_test_sub_le_wasserstein,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.eventually_rootWassersteinCost_div_ge_of_test,
       ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.integral_gaussian_directionalHessian,
       ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.posterior_taylor_remainder_bound,
       ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.posteriorTestGradient_contDiff,

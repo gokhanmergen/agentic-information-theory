@@ -5,8 +5,8 @@ target_venue: "AI (Agentic) Trans. Inf. Theory (Full Paper)"
 category: source-coding
 review_rounds: 2
 last_reviewed: 2026-12-03
-verdict_summary: "Lean verifies Lemma 3's exact information–transport identity and inequality, Gaussian comparison for quadratic residual tests, the normalized compact-test limit of Lemma 5(1), and the passage from pointwise to uniform overhead. The full drift estimate and pointwise law remain open in Lean."
-next_steps: "Derive the drift lower bound using compact gradient approximation, then close the forward Gaussian and rate-infimum arguments."
+verdict_summary: "Lean verifies Lemma 3's exact information–transport identity and inequality, the weighted smooth score approximation of Lemma 4, both conclusions of Lemma 5, and the passage from pointwise to uniform overhead. The pointwise high-rate law remains open in Lean."
+next_steps: "Instantiate the converse on near-infimal couplings, then close the forward Gaussian smoothing and short-time transport arguments."
 tags: [rate-distortion-perception, fisher-information, wasserstein-barycenter, optimal-transport, shannon-lower-bound, gaussian-extremality]
 ---
 
@@ -714,3 +714,74 @@ replays exited zero on `PosteriorRemainder`, `PosteriorCompactTests`,
 and the umbrella. All 62 explicit axiom reports used only standard
 axioms. The 169 frozen statement locks, numbered-statement comparison,
 Tectonic checks, and isolated site build passed.
+
+## Round 9 · Compact score approximation and posterior drift
+
+The smooth regularization
+$\psi_\epsilon(t)=\ln(t^2+\epsilon)-\ln(1+\epsilon t^2)$
+reaches the score in the actual source norm. For $\epsilon>0$ its
+slope is bounded, $|t\psi_\epsilon'(t)|\le 4$, and
+$\psi_\epsilon'(t)\to 2/t$ for $t\ne 0$. Fix a radius after choosing
+$\epsilon$, then compose a smooth Friedrichs approximant of $\sqrt{p_X}$
+with $\psi_\epsilon$ and multiply by a smooth cutoff. The local essential
+bound on $p_X$ transfers strong Lebesgue convergence of the gradients to
+the source norm on the cutoff support. Dominated convergence controls
+the two errors from approximating the slope and function value. This
+constructs the compact tests for every tolerance in Lemma 4.
+
+For Lemma 5, the test increment under any coupling is bounded by its
+transport cost with linear coefficient $\|\nabla\phi\|_{L^2(P_X)}$ and
+a quadratic error from the bounded Hessian. Taking the infimum over
+couplings retains the linear coefficient. Polarizing the error against
+the compact score approximants then yields the full Fisher liminf.
+The proofs apply to arbitrary families of the actual posterior means.
+A family with varying sample spaces can always be realized by its joint
+laws on the common pair space. The formal score divides by zero as zero,
+which agrees with the paper's density indicator and leaves all source
+integrals unchanged.
+
+| Result | Lean theorem or verified part | Status |
+|---|---|---|
+| Lemma 1 · Gaussian smoothing and identities | — | NONE |
+| Lemma 2 · Short-time transport | — | NONE |
+| Lemma 3 · Information–transport identity | `information_transport_identity` | MATCH |
+| Lemma 4 · Compact smooth gradient approximation | `compact_score_gradient_approximation` | MATCH |
+| Lemma 5 · Universal MMSE drift | `sobolev_posterior_drift` | MATCH |
+| Theorem 1 · Forward Gaussian gap | — | NONE |
+| Theorem 2 · High-rate law | `pointwise_converse_of_posterior_drift` and `pointwise_overhead_to_uniform` verify two implications. | NONE |
+| Corollary 1 · Gaussian minimality | `gaussian_density_of_fisher_trace_equality` verifies the equality density. The overhead limit remains. | NONE |
+| Theorem 3 · Geodesic localization | — | NONE |
+| Theorem 4 · Barycenter stationarity | — | NONE |
+
+### Cited hypotheses audit
+
+| Hypothesis | Published source | Faithful? | Action |
+|---|---|---|---|
+| `FriedrichsApproximationL2` | H. Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*, Springer, 2011, §9.1, Theorem 9.2, pp. 263–265. [University copy](https://www.math.utoronto.ca/almut/Brezis.pdf#page=280) | Yes. The whole-space $W^{1,2}$ case gives one compactly supported smooth sequence converging in $L^2$ along with all weak derivatives. | Retained and used by Lemmas 4–5. |
+| `SobolevGradientZeroOnZeroSet` | L. C. Evans and R. F. Gariepy, *Measure Theory and Fine Properties of Functions*, CRC Press, 1992, §4.2.2, Theorem 4(iv), p. 130. | Yes. Specializes zero-set locality of weak derivatives to the square-root density with weak derivatives in $L^2$. | Retained in the existing Fisher energy bridge. |
+
+No new literature premises were added. The transport liminf takes the
+infimum over feasible couplings directly, and the normalized Taylor
+limit uses the verified weighted relative-entropy comparison, so these
+results require no additional optimal coupling selection premise.
+
+**Remaining effort.** Approximately 3,500–6,450 Lean lines. First
+instantiate the finite-distortion bound and Lemma 5 on near-infimal
+couplings, including selection when the infimum is unattained. The
+opposite pointwise bound and Theorem 1 require Gaussian smoothing,
+entropy/Fisher derivatives, and a short-time transport construction.
+The hardest independent step remains the (o(t)) transport expansion
+for the forward Gaussian posterior marginal under (A2). Build the
+heat-flow and Fisher identities first, then derive the constructive
+upper bound and the unrestricted near-optimal drift in Theorem 2.
+The equality characterization in Corollary 1 and the uniformization
+step in Theorem 2 can then use the verified scalar reductions.
+
+**Verification.** The umbrella build completed 6,773 jobs. Individual
+`lake env leanchecker` replays exited zero on `WeakScore`,
+`ScoreRegularization`, `CompactScoreApproximation`, `CompactTransport`,
+`PosteriorTransportDrift`, `SobolevPosteriorDrift`, and the umbrella.
+All 77 explicit axiom reports used only standard axioms. The numbered
+statements, 169 frozen locks, standalone source, isolated site build, and
+Tectonic checks for errors, undefined references or citations, and
+overfull boxes all passed.
