@@ -815,7 +815,8 @@ We now bound $\frac{1}{n} h(Y^n \mid M_1)$ from below in two ways:
   has finite differential entropy
   $h(X^n \mid M_1 = m_1) = \E[-\ln p_{X^n}(X^n) \mid M_1 = m_1] + \ln \Pr(M_1 = m_1)$,
   and $N^n \sim \mathcal{N}(0, \sigma_N^2 I_n)$ is independent of $(X^n, M_1)$.
-  By Shannon's entropy power inequality~\cite{Shannon48,Stam59},
+  By Shannon's vector entropy power inequality~\cite{Shannon48,Stam59}
+  in its additive-Gaussian form~\cite[Prop.~2, Eq.~(8a)]{Rioul11},
   \[
   \frac{1}{n} h(Y^n \mid M_1 = m_1)
   \ge \frac{1}{2}\ln\!\left(\exp\!\left(\frac{2}{n}h(X^n \mid M_1 = m_1)\right) + 2\pi e \sigma_N^2\right).
@@ -1109,9 +1110,10 @@ $\Xhat_\Delta^{(\infty)} := Q_\Delta(Z_{\mathrm{hat}})$.
   \[
   R_2 + \varepsilon \ge \frac{1}{2}\log_2 \frac{v_0(\delta, \varepsilon)^2}{D_G(\delta, \varepsilon) - v_0(\delta, \varepsilon)}.
   \]
-  If $D_G(\delta, 0) \le v_0(\delta, 0)$, then letting $\varepsilon \to 0^+$
-  drives $D_G(\delta, \varepsilon) - v_0(\delta, \varepsilon) \downarrow 0^+$,
-  forcing $R_2 = +\infty$, a contradiction. Otherwise
+  By continuity and positivity for every $\varepsilon > 0$,
+  $D_G(\delta, 0) \ge v_0(\delta, 0)$. In the equality case the positive
+  slack tends to zero as $\varepsilon \to 0^+$, so the lower bound diverges,
+  contradicting finiteness of $R_2$. Hence
   $D_G(\delta, 0) > v_0(\delta, 0)$, and letting $\varepsilon \to 0^+$ gives
   \begin{equation}\label{eq:pullback-lb}
   R_2 \ge \frac{1}{2}\log_2 \frac{v_0(\delta, 0)^2}{D_G(\delta, 0) - v_0(\delta, 0)}.
@@ -1132,8 +1134,12 @@ $\Xhat_\Delta^{(\infty)} := Q_\Delta(Z_{\mathrm{hat}})$.
 \emph{Proof of Part~1.} Take $M := \lceil \Delta^{-2}\rceil$, so that
 $L = M\Delta \ge \Delta^{-1}$. Because $T(\sigma, L)$ is decreasing in $L$ and
 $T(\sigma, \Delta^{-1})$ decays super-polynomially as $\Delta \to 0$,
-$\eta_X, \eta_Y, \eta_{\Xhat} = \frac{\Delta}{2} + o(\Delta)$. Substituting
-into~\eqref{eq:R1-ub}--\eqref{eq:R2-ub} yields
+each of the square-root upper bounds on $\eta_X$, $\eta_Y$, and
+$\eta_{\Xhat}$ equals $\frac{\Delta}{2} + o(\Delta)$. Evaluate
+the bounds~\eqref{eq:R1-ub}--\eqref{eq:R2-ub} and the corresponding
+$D_G^{\mathrm{ub}}$ and $v_0^{\mathrm{lb}}$ with these error upper bounds.
+The resulting upper bounds on $D_G$ and the witness rates and lower
+bound on $v_0$ satisfy
 \begin{align*}
 \sqrt{D_G^{\mathrm{ub}}} &= \frac{1}{2} + \frac{3}{2}\eta_X + \frac{1}{4}\eta_Y + \eta_{\Xhat}
  = \frac{1}{2} + \frac{11}{8}\Delta + o(\Delta)
@@ -1532,19 +1538,18 @@ quantizers would be a discrete analog of Theorem~\ref{thm:gauss-conv}.
 The binary-erasure corner theorem (Theorem~\ref{thm:bec}) was verified in
 Lean~4, including the two explicit inner witnesses and the universal
 strict gap for finite time-sharing mixtures. Lean~4 also verifies the
-finite product-form outer-bound argument in Theorem~\ref{thm:finite}
-and the quadratic-distortion transfer for a finite code under source
-quantization. Lean~4 verifies Theorem~\ref{thm:tensor}, including
+finite product-form outer-bound argument and the operational pullback
+bound~\eqref{eq:pullback-lb} in Theorem~\ref{thm:finite} for a
+finite code under source quantization. Lean~4 verifies Theorem~\ref{thm:tensor}, including
 outer-region tensorization, the auxiliary cardinality bound, closedness and
 the exact multi-letter operational characterization. For
-Theorem~\ref{thm:gauss-conv}, Lean~4 verifies the scalar variance
-identities, the first-hop conditional entropy identity, the pointwise
-covariance determinant and squared-error bounds, the decoder codebook entropy
-bound, and the critical-rate limit of the scalar bound. The Gaussian posterior
-mean's smooth inverse, Jacobian and conditional entropy change of variables
-are also verified, including log-density and log-determinant integrability on
-every positive-probability encoder cell. The operational Gaussian rate bound
-and the remaining finite-alphabet transfer arguments await formal verification.
+Theorem~\ref{thm:gauss-conv}, Lean~4 verifies the elementary operational
+Gaussian bound and the sharpened bound based on the published vector
+entropy power inequality~\cite{Rioul11}. The verification includes the Gaussian posterior
+mean's smooth inverse, Jacobian and entropy change of variables, the finite
+encoder and decoder bounds, and the critical-rate limit. Lean~4 also verifies
+the witness variance identities. The continuous witness law and the remaining
+finite-alphabet transfer arguments await formal verification.
 \end{remark}
 
 \section{Discussion and Open Problems}\label{sec:discussion}
