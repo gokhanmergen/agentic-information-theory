@@ -96,8 +96,6 @@ SHA-256-locked statement using only the three standard Lean axioms.
 
 \IEEEpeerreviewmaketitle
 
-\tableofcontents
-
 \section{Introduction}\label{sec:intro}
 
 \IEEEPARstart{H}{ow} much shared randomness must two non-communicating
@@ -1071,8 +1069,9 @@ def Statement : Prop :=\\
 Here \texttt{ProbDist $\alpha$} represents a finite probability distribution
 on a \texttt{Fintype} $\alpha$, \texttt{bipartitePower P n} constructs the
 $n$-fold product $P^{\otimes n}$ on
-\texttt{(Fin n $\to$ X) $\times$ (Fin n $\to$ Y)},
-\texttt{exactCommonInfoSingle} is $\Gfin$ defined as the real infimum
+\texttt{(Fin n $\to$ X) $\times$ (Fin n $\to$ Y)}.
+
+The function \texttt{exactCommonInfoSingle} is $\Gfin$ defined as the real infimum
 (\texttt{sInf}) of \texttt{shannonEntropy} over finite-alphabet couplings
 \texttt{Fin kW} with \texttt{condMutualInfo Q = 0}, and
 \texttt{exactCommonInfo} is the infimum over $n\ge1$ of
