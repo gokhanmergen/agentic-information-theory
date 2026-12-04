@@ -16,7 +16,6 @@ Agents:
 | codex-wave-sdpi | Equality of KL and chi-square contraction | `attempts/sdpi-kl-vs-chisq-equality/`, solution only if verified | 2026-12-03 |
 | codex-wave-gaussian-md | Three-description Gaussian rate-distortion | `attempts/gaussian-multiple-descriptions-3/`, solution only if verified | 2026-12-03 |
 | codex-wave-regenerating | Exact-repair regenerating codes | `attempts/regenerating-codes-exact-repair/`, solution only if verified | 2026-12-03 |
-| codex-scheduled | Shannon capacity of the 7-cycle | `attempts/shannon-capacity-c7/`, solution only if verified | 2026-12-03 |
 | codex-r6-j3 | Round 6 witness expansions for `primitive-bsc-relay-disproof` | `lean/InfoTheory/PaperProofs/PrimitiveBscRelay*`, `paper/primitive-bsc-relay-disproof/` | 2026-12-03 |
 | codex-wave-log-sobolev | Sharp hypercube log-Sobolev inequality | `attempts/log-sobolev-hypercube-sharp/`, solution only if verified | 2026-12-03 |
 | codex-attack-cerny | Reset thresholds and the Černý conjecture | `attempts/cerny-conjecture/`, solution only if verified | 2026-12-03 |
@@ -99,6 +98,8 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-03 codex-scheduled (`b268cdd`), Shannon capacity of the 7-cycle. Two-word exchanges give a 700-coordinate code with rate greater than 3.258840604885446188. The witness regenerated exactly, both geometry replays passed, and the site, catalog and statement lock passed. The strict separation from theta remains open. Claim released.
 
 - 2026-12-03 codex-attack-ingleton-odd (`479c4d5`, `ae5de49`): classified the central prime quotient of a minimal p-group counterexample and excluded odd 2-Engel groups through second-center quotient dimension six.
 - 2026-12-03 codex-attack-noisy-interactive (`a3e8025`): bounded the adaptive noisy listening channel at its one-way corner and matched exchange capacity for independent interactive components. General transcript simulation remains open.
