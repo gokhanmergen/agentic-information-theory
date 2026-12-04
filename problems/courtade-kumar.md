@@ -90,13 +90,13 @@ state and explore it fits on a page, and numerical exploration is genuinely usef
 ## References
 
 - Z. Chen, A. Gohari, A. Javanmard, H. Lin, V. Mirrokni, C. Nair, and D. P. Woodruff,
-  "Proof of the general Courtade–Kumar conjecture," arXiv:2609.24931, Sept. 2026
+  "A proof of the most informative Boolean function conjecture," arXiv:2609.24931, Sept. 2026
   (with end-to-end Lean 4 formalization at `github.com/dpwoodru/general-courtade-kumar-lean`).
-- V. K. Ky and T. Tran, "A proof of the Courtade–Kumar conjecture," arXiv:2609.24184,
+- V. K. Ky and T. Tran, "Dictators are most informative," arXiv:2609.24184,
   Sept. 2026.
-- H. Mahdavifar and A. Beirami, "Proof of the Courtade–Kumar conjecture,"
-  arXiv:2609.26444, Sept. 2026.
-- D. Kramer and M. Sağlam, "On the Courtade–Kumar conjecture," arXiv:2611.05430,
+- H. Mahdavifar and A. Beirami, "The most informative bit and beyond: A proof of the Courtade–Kumar
+  conjecture and multibit extensions," arXiv:2609.26444, Sept. 2026.
+- D. Kramer and M. Sağlam, "On the most informative Boolean function under noise," arXiv:2611.05430,
   Nov. 2026.
 - T. A. Courtade and G. R. Kumar, "Which Boolean functions maximize mutual information
   on noisy inputs?" IEEE Trans. Inf. Theory, 2014.

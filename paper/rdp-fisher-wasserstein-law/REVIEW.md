@@ -742,7 +742,7 @@ integrals unchanged.
 
 | Result | Lean theorem or verified part | Status |
 |---|---|---|
-| Lemma 1 · Gaussian smoothing and identities | — | NONE |
+| Lemma 1 · Gaussian smoothing and identities | `forwardGaussianJoint_eq_density`, `forwardGaussianLaw_eq_density`, and `forwardGaussianDensity_deriv_coordinate` establish the densities and differentiable convolution. `forwardGaussianScore_ae_condExp` proves the weak-score representation and `forwardGaussianPosterior_ae_tweedie`, `forwardGaussianMMSE_eq`, and `forwardGaussianMMSE_pos` prove the Tweedie--Brown part. Fisher monotonicity, the endpoint limit, rate for Lipschitz scores, and integrated de Bruijn still remain. | NONE |
 | Lemma 2 · Short-time transport | — | NONE |
 | Lemma 3 · Information–transport identity | `information_transport_identity` | MATCH |
 | Lemma 4 · Compact smooth gradient approximation | `compact_score_gradient_approximation` | MATCH |
@@ -796,3 +796,90 @@ Individual `lake env leanchecker` replays exited zero on
 `SobolevPosteriorDrift`, `NearInfimalConverse`, and the umbrella. All
 79 explicit axiom reports used only standard axioms, and all 169 frozen
 locks passed.
+
+
+## Forward Gaussian formalization
+
+The independent-coordinate Gaussian model now matches the density
+in the proof of Lemma 1. The joint law of the source and its noisy
+observation is a Gaussian shear of the independent product. Tonelli
+gives the observation marginal as the convolution density. The
+coordinate derivative follows by differentiation under the source
+integral, using a Gaussian derivative bound independent of the source
+coordinate. These results hold for arbitrary probability sources,
+including singular sources.
+
+The verified formulas use the actual additive Gaussian law in all
+dimensions. The remaining work on this dependency is to identify the
+posterior and weak-score averages, verify the entropy identity, and
+prove convergence of the forward Fisher information at time zero.
+No literature premise was added in this package.
+
+**Verification.** The umbrella build completed 6,779 jobs. Individual
+kernel replays passed on the umbrella, `InformationTransport`,
+`ResidualStability`, `ForwardGaussianKernel`, and
+`ForwardGaussianDerivative`. All 89 explicit axiom reports contained
+only standard axioms. The 169 frozen locks, unchanged numbered
+statements, standalone source, Tectonic, and isolated site build passed.
+
+
+### Heat semigroup and translation continuity
+
+The product Gaussian laws compose with exact additive variances. The
+same source and one fixed standard Gaussian also realize every
+positive-time joint law by scaling the noise. The Gaussian semigroup
+uses coordinate characteristic functions, and the common-noise
+realization uses the actual product measure. An independent
+(L^1) translation-continuity proof approximates a Lebesgue integrable
+function by compactly supported continuous functions and then uses
+dominated convergence.
+
+No new literature premise is used. These are dependencies of Lemma 1,
+which still requires the entropy, posterior projection and Fisher
+identities. The remaining effort is approximately 3,000–5,800 Lean
+lines. The shortest path to Theorem 1 is the posterior projection and
+finite-time entropy bound. The transport step needed for Theorem 2 is
+to identify the first-order Gaussian posterior displacement in the
+paper's squared Wasserstein metric.
+
+The umbrella build completed 6,785 jobs. Separate kernel replays
+passed on the umbrella, `ForwardGaussianSemigroup`, and
+`ForwardGaussianL1`. The explicit axiom reports used only standard
+axioms, and all 169 frozen locks passed.
+
+
+### Gaussian posterior and channel information
+
+The Bayes formula is identified with the conditional expectation by
+integrating against every measurable test set of the actual
+observation. Differentiating its actual density gives the pointwise
+Tweedie formula, and the posterior projection identity yields the
+Brown distortion formula. The positive-time error is strictly
+positive for absolutely continuous sources in positive dimension,
+because a posterior graph of zero distortion has Lebesgue-null fibers
+and hence joint probability zero. Smooth cutoffs extend the weak
+score identity to the translated Gaussian kernel. This proves the
+actual smoothed-score conditional projection.
+
+Jensen's inequality bounds the output log-density from below by an
+integrable quadratic. The Gaussian kernel determines the conditional
+entropy exactly, and the relative-entropy chain rule gives the
+finite forward-channel mutual information. All identities use the
+variance of the Gaussian noise and nats, including the
+(d/2\) factor in the Gaussian entropy. No new literature premise
+was added.
+
+**Remaining effort.** Approximately 2,800–5,500 Lean lines. The
+shortest remaining path to Theorem 1 is to complete Fisher contraction
+and the initial-time limit, then integrate the entropy derivative and
+calibrate the Gaussian witness to arbitrary distortion. The first-order
+Wasserstein displacement needed by Theorem 2 is independent of the
+finite-time channel information calculation.
+
+**Verification.** The umbrella build completed 6,791 jobs.
+Individual kernel replays passed on the umbrella,
+`ForwardGaussianBayes`, `ForwardGaussianEntropy`, and
+`ForwardGaussianSourceScore`. The 107 explicit axiom reports used
+only standard axioms. All 169 frozen locks, the numbered-statement
+comparison, the standalone source scan, the isolated site build,
+and Tectonic checks passed.
