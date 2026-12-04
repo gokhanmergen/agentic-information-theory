@@ -685,9 +685,9 @@ are byte-identical to Round 5.
 
 | Stated result | Lean theorem or certificate | Verdict |
 |---|---|---|
-| Theorem 1, outer-region tensorization and finite-alphabet operational characterization | Coordinate reduction, cardinality, and operational characterization remain. | NONE |
+| Theorem 1, outer-region tensorization and finite-alphabet operational characterization | `cascade_achievable_entropy_witness` proves the forward implication in Part 2. The reverse implication and Part 1 remain. | NONE |
 | Theorem 2, quadratic-Gaussian operational converse and witness | The posterior law, derivative, global smooth inverse, Jacobian, conditional change of variables, finite-reconstruction residual positivity, and scalar witness variance identities are verified. The entropy-to-rate argument and full witness remain. | NONE |
-| Theorem 3, finite-alphabet suboptimality and unbounded gap | `finite_witness_in_outer`, `cascade_quadratic_pullback`, `cascade_quantized_encoders`. The Gaussian bounds and quantization limits remain. | NONE |
+| Theorem 3, finite-alphabet suboptimality and unbounded gap | `finite_witness_in_outer`, `cascade_quantized_code_pullback`, `cascade_quantized_block_law`, `cascade_quantized_block_expectation`. The Gaussian bounds and quantization limits remain. | NONE |
 | Theorem 4, binary-erasure side information at the Wyner–Ziv corner | `binary_erasure_wyner_ziv_corner`, `bec_inner_extreme_exact_witnesses` | MATCH |
 | Theorem 3(2), finite evaluations at \(\Delta=1/200\), \(L=9\) | `verification/certify_closed_form_bounds.py` | NUMERIC |
 | Table I, six Gaussian grid rows | `verification/certify_closed_form_bounds.py` | NUMERIC |
@@ -724,6 +724,20 @@ per-coordinate bound \((\sqrt D+\eta)^2\) from the two squared-error
 bounds under a common law. `cascade_quantized_encoders` precomposes both
 encoders while retaining their existing message alphabets.
 
+`cascade_quantized_code_pullback` now takes the distortion under the
+actual finite pushforward law. `cascade_quantized_block_law` proves
+that coordinatewise quantization gives the independent product of the
+one-letter grid laws. Given the grid PMF, `cascade_quantized_block_expectation`
+identifies the expectation under that product with the finite sum weighted
+by \(\prod_i P_\Delta(x_i,y_i)\). These results implement the finite-block
+law and distortion part of the transfer.
+
+`cascade_achievable_entropy_witness` takes the exact expected-distortion
+operational predicate. It composes the existing relay and decoder, bounds
+the conditional first-message entropy and reconstruction entropy by the
+logarithms of the original floored message counts, and divides by the
+positive chosen block length. This proves Theorem 1(2)'s forward implication.
+
 The abstract now specifies the codomain of the posterior diffeomorphism.
 Theorem 2 previously left the approach to the Wyner–Ziv rate unscoped.
 For \(D_G>\sigma_{X|Y}^2\) that expression is negative and cannot be
@@ -743,13 +757,25 @@ rate inequalities and the other numbered theorems retain their full scope.
 
 | Remaining NONE row | Estimated new Lean | Missing infrastructure and hardest step |
 |---|---:|---|
-| Theorem 1 | 950–1,800 lines | Coordinate-law projections, both Markov reductions and mutual-information sums, exact Fenchel–Eggleston support cardinality, and a lossless coding and Slepian–Wolf reblocking wrapper. Preserving the relay Markov structure while eliminating all noncurrent coordinates is the main dependency for the tensorization half. |
+| Theorem 1 | 900–1,750 lines | Coordinate-law projections, both Markov reductions and mutual-information sums, exact Fenchel–Eggleston support cardinality, and a lossless coding and Slepian–Wolf reblocking wrapper. Preserving the relay Markov structure while eliminating all noncurrent coordinates is the main dependency for the tensorization half. |
 | Theorem 2 | 2,500–5,500 lines | Gaussian posterior log-density integration, conditional covariance and isotropic Gaussian entropy bounds, finite-message entropy identities, and a faithful EPI interface. First establish \(h(X^n\mid M_1,Y^n)=h(X^n\mid Y^n)-H(M_1\mid Y^n)\) and the conditional entropy bounds. Use them to discharge the log-determinant hypothesis, then combine the distortion orthogonality with the finite-output entropy bound and verify both Gaussian outer rates. The hardest integration is making the conditional entropy and log-determinant terms fit one common measure for the operational code. |
-| Theorem 3 | 1,250–2,600 lines after Theorem 2 | Grid laws and their tails, two Gaussian witness rate limits, and the operational \(\varepsilon\)-to-zero transfer. Compose the verified encoder and distortion pullback with the converse. Carry uniform grid and tail errors through both the explicit example and the unbounded-gap sequence. |
+| Theorem 3 | 1,150–2,500 lines after Theorem 2 | Grid laws and their tails, two Gaussian witness rate limits, and the operational \(\varepsilon\)-to-zero transfer. Compose the verified encoder and distortion pullback with the converse. Carry uniform grid and tail errors through both the explicit example and the unbounded-gap sequence. |
 
-**Remaining effort:** about 4,700–9,900 Lean lines. The operational Gaussian
+**Remaining effort:** about 4,550–9,750 Lean lines. The operational Gaussian
 entropy inequalities are the largest dependency and the prerequisite for
 the finite-alphabet lower bound.
+
+For the strengthened converse, `InfoTheory.Bridge.entropyPower_awgnOutput_add_ge`
+provides the scalar Gaussian EPI. The vector counterpart for an arbitrary
+message cell can use the entropy chain rule and
+\(h(X_i+N_i\mid (X+N)_{<i})\ge h(X_i+N_i\mid X_{<i}, N_{<i})\),
+then the scalar EPI on each conditional law and Jensen over the conditioning
+variables and coordinates. The required disintegration, entropy integrability
+and chain rule still have to be connected. For Theorem 1(2)'s reverse
+implication, `InfoTheory.Bridge.slepian_wolf_achievability` supplies the
+compression of the first super-letter message when the side-information
+sequence is available at the relay. The fixed decoder, second-link
+compression and blocklength padding remain.
 
 ### Verification
 
@@ -766,3 +792,10 @@ six Table I and four Table III rows with `python-flint==0.8.0`.
 `tectonic -X compile main.tex` reported zero errors, undefined references
 or citations, and overfull boxes. The standalone scan and temporary site
 build passed.
+
+The transfer package then passed the same umbrella build with 6,817 jobs.
+Separate `lake env leanchecker` replays passed for the changed
+`QuantizedPullback` and the new `OperationalEntropy` under
+`InfoTheory.PaperProofs.CascadeRateDistortionSupport`, and for the
+umbrella. All 88 `#print axioms` declarations passed the standard-only
+audit. The refreshed manuscript passed the same TeX and frozen-lock checks.

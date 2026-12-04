@@ -1,5 +1,8 @@
+import InfoTheory.Bridge.ChannelCoding
 import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
+import Mathlib.Analysis.Normed.Lp.MeasurableSpace
+import Mathlib.MeasureTheory.Constructions.Pi
+import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
 import Mathlib.MeasureTheory.Function.LpSeminorm.TriangleInequality
 
 /-!
@@ -73,5 +76,94 @@ theorem cascade_quantized_encoders {X Y Xq Yq M₁ M₂ : Type*}
       (∀ x, f₁ x = enc₁ (q₁ x)) ∧ (∀ m y, f₂ (m,y) = enc₂ (m,q₂ y)) := by
   exact ⟨enc₁ ∘ q₁, fun z => enc₂ (z.1,q₂ z.2), he₁.comp hq₁,
     he₂.comp (measurable_fst.prodMk (hq₂.comp measurable_snd)), fun _ => rfl, fun _ _ => rfl⟩
+
+/-- A code for the finite pushforward source law gives measurable encoders
+with the same alphabets and reconstruction on the original joint law.
+The code's finite-law distortion enters without an extra comparison term. -/
+theorem cascade_quantized_code_pullback {X Y Xq Yq M₁ M₂ : Type*}
+    [MeasurableSpace X] [MeasurableSpace Y] [MeasurableSpace Xq] [MeasurableSpace Yq]
+    [MeasurableSpace M₁] [MeasurableSpace M₂]
+    [Finite Xq] [Finite Yq] [Finite M₁] [MeasurableSingletonClass Xq]
+    [MeasurableSingletonClass Yq] [MeasurableSingletonClass M₁]
+    {n : ℕ} (μ : Measure (X × Y)) [IsFiniteMeasure μ]
+    (x : X → EuclideanSpace ℝ (Fin n)) (xq : Xq → EuclideanSpace ℝ (Fin n))
+    (q₁ : X → Xq) (q₂ : Y → Yq) (enc₁ : Xq → M₁) (enc₂ : M₁ × Yq → M₂)
+    (dec : M₂ → EuclideanSpace ℝ (Fin n))
+    (hq₁ : Measurable q₁) (hq₂ : Measurable q₂)
+    {D η : ℝ} (hη : 0 ≤ η)
+    (hX : MemLp (fun z : X × Y => x z.1 - xq (q₁ z.1)) 2 μ)
+    (hquant : (∫ z : X × Y, ‖x z.1 - xq (q₁ z.1)‖ ^ 2 ∂μ) / n ≤ η ^ 2)
+    (hcode : (∫ z : Xq × Yq, ‖xq z.1 - dec (enc₂ (enc₁ z.1, z.2))‖ ^ 2
+              ∂(μ.map fun z => (q₁ z.1, q₂ z.2))) / n ≤ D) :
+    ∃ (f₁ : X → M₁) (f₂ : M₁ × Y → M₂), Measurable f₁ ∧ Measurable f₂ ∧
+      (∀ a, f₁ a = enc₁ (q₁ a)) ∧ (∀ m b, f₂ (m,b) = enc₂ (m,q₂ b)) ∧
+      (∫ z : X × Y, ‖x z.1 - dec (f₂ (f₁ z.1, z.2))‖ ^ 2 ∂μ) / n ≤
+        (Real.sqrt D + η) ^ 2 := by
+  obtain ⟨f₁, f₂, hf₁, hf₂, hf₁q, hf₂q⟩ := cascade_quantized_encoders q₁ q₂ enc₁ enc₂
+    hq₁ hq₂ (measurable_of_finite _) (measurable_of_finite _)
+  refine ⟨f₁, f₂, hf₁, hf₂, hf₁q, hf₂q, ?_⟩
+  let q : X × Y → Xq × Yq := fun z => (q₁ z.1, q₂ z.2)
+  let e : Xq × Yq → EuclideanSpace ℝ (Fin n) := fun z => xq z.1 - dec (enc₂ (enc₁ z.1, z.2))
+  have hq : Measurable q := (hq₁.comp measurable_fst).prodMk (hq₂.comp measurable_snd)
+  have he : StronglyMeasurable e := (measurable_of_finite _).stronglyMeasurable
+  obtain ⟨B, hB⟩ : BddAbove (Set.range fun z => ‖e z‖) := (Set.finite_range _).bddAbove
+  have hLp : MemLp (e ∘ q) 2 μ := MemLp.of_bound (he.measurable.comp hq).aestronglyMeasurable B
+    (Filter.Eventually.of_forall fun z => hB ⟨q z, rfl⟩)
+  have hd : (∫ z, ‖e (q z)‖ ^ 2 ∂μ) / n ≤ D := by
+    have he' : StronglyMeasurable (fun z => ‖e z‖ ^ 2) := (measurable_of_finite _).stronglyMeasurable
+    rw [← integral_map_of_stronglyMeasurable hq he']
+    exact hcode
+  simpa only [hf₁q, hf₂q] using cascade_quadratic_pullback
+    (fun z : X × Y => x z.1) (fun z : X × Y => xq (q₁ z.1))
+    (fun z : X × Y => dec (enc₂ (enc₁ (q₁ z.1), q₂ z.2))) hη hLp hX hd hquant
+
+/-- Quantizing each source/side-information pair preserves the iid block
+structure and gives the product of the quantized one-letter laws. -/
+theorem cascade_quantized_block_law {X Y Xq Yq : Type*}
+    [MeasurableSpace X] [MeasurableSpace Y] [MeasurableSpace Xq] [MeasurableSpace Yq]
+    (P : Measure (X × Y)) [IsFiniteMeasure P] (n : ℕ)
+    (q₁ : X → Xq) (q₂ : Y → Yq) (hq₁ : Measurable q₁) (hq₂ : Measurable q₂) :
+    (Measure.pi fun _ : Fin n => P).map (fun z i => (q₁ (z i).1, q₂ (z i).2)) =
+      Measure.pi fun _ : Fin n => P.map (fun z => (q₁ z.1, q₂ z.2)) :=
+  Measure.pi_map_pi fun _ => ((hq₁.comp measurable_fst).prodMk
+    (hq₂.comp measurable_snd)).aemeasurable
+
+private theorem cascade_measure_piProdDist {A : Type*} [Fintype A] [MeasurableSpace A]
+    [MeasurableSingletonClass A] {n : ℕ} (Q : Fin n → ProbDist A) :
+    InfoTheory.Bridge.toMeasure (InfoTheory.Bridge.piProdDist Q) =
+      Measure.pi (fun i => InfoTheory.Bridge.toMeasure (Q i)) := by
+  apply Measure.ext_of_singleton
+  intro z
+  simp only [InfoTheory.Bridge.toMeasure_singleton, Measure.pi_singleton]
+  change ENNReal.ofReal (∏ i, (Q i).pmf (z i)) = _
+  exact ENNReal.ofReal_prod_of_nonneg (s := Finset.univ) (fun i _ => (Q i).nonneg (z i))
+
+/-- A PMF identifying the one-letter quantized law gives the exact original
+finite-block expectation, computed by the product PMF on the grid. -/
+theorem cascade_quantized_block_expectation {X Y Xq Yq : Type*}
+    [MeasurableSpace X] [MeasurableSpace Y] [MeasurableSpace Xq] [MeasurableSpace Yq]
+    [Fintype Xq] [Fintype Yq] [MeasurableSingletonClass Xq] [MeasurableSingletonClass Yq]
+    (P : Measure (X × Y)) [IsFiniteMeasure P] (n : ℕ)
+    (q₁ : X → Xq) (q₂ : Y → Yq) (hq₁ : Measurable q₁) (hq₂ : Measurable q₂)
+    (Q : ProbDist (Xq × Yq))
+    (hQ : P.map (fun z => (q₁ z.1, q₂ z.2)) = InfoTheory.Bridge.toMeasure Q)
+    (f : (Fin n → Xq × Yq) → ℝ) :
+    (∫ z, f (fun i => (q₁ (z i).1, q₂ (z i).2)) ∂(Measure.pi fun _ : Fin n => P)) =
+      ∑ z, (∏ i, Q.pmf (z i)) * f z := by
+  have hm : Measurable (fun (z : Fin n → X × Y) i => (q₁ (z i).1, q₂ (z i).2)) := by
+    exact measurable_pi_iff.2 fun i =>
+      ((hq₁.comp measurable_fst).prodMk (hq₂.comp measurable_snd)).comp (measurable_pi_apply i)
+  rw [← integral_map_of_stronglyMeasurable hm (measurable_of_finite f).stronglyMeasurable,
+    cascade_quantized_block_law P n q₁ q₂ hq₁ hq₂]
+  simp_rw [hQ]
+  rw [← cascade_measure_piProdDist (fun _ : Fin n => Q)]
+  have hf : Integrable f (InfoTheory.Bridge.toMeasure (InfoTheory.Bridge.piProdDist fun _ : Fin n => Q)) := by
+    obtain ⟨B, hB⟩ : BddAbove (Set.range fun z => ‖f z‖) := (Set.finite_range _).bddAbove
+    exact Integrable.of_bound (measurable_of_finite f).aestronglyMeasurable B
+      (Filter.Eventually.of_forall fun z => hB ⟨z, rfl⟩)
+  rw [integral_fintype hf]
+  simp only [measureReal_def, InfoTheory.Bridge.toMeasure_singleton, smul_eq_mul,
+    ENNReal.toReal_ofReal ((InfoTheory.Bridge.piProdDist fun _ : Fin n => Q).nonneg _)]
+  rfl
 
 end InfoTheory.PaperProofs.CascadeRateDistortion

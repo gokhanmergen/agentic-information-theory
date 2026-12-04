@@ -4,6 +4,7 @@ import InfoTheory.PaperProofs.CascadeRateDistortionSupport.ErasureInformation
 import InfoTheory.PaperProofs.CascadeRateDistortionSupport.ErasureInner
 import InfoTheory.PaperProofs.CascadeRateDistortionSupport.GaussianCellLaw
 import InfoTheory.PaperProofs.CascadeRateDistortionSupport.QuantizedPullback
+import InfoTheory.PaperProofs.CascadeRateDistortionSupport.OperationalEntropy
 
 /-!
 # Lean proofs for the cascade rate-distortion manuscript
@@ -99,7 +100,11 @@ run_cmd do
       ``InfoTheory.PaperProofs.CascadeRateDistortion.gaussianCellMean_finite_reconstruction_sq_pos,
       ``InfoTheory.PaperProofs.CascadeRateDistortion.gaussianCellMeanLaw_entropy,
       ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_quadratic_pullback,
-      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_quantized_encoders] do
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_quantized_encoders,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_quantized_code_pullback,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_quantized_block_law,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_quantized_block_expectation,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_achievable_entropy_witness] do
     let axioms ← Lean.collectAxioms result
     let extra := axioms.filter fun ax => !#[``propext, ``Classical.choice, ``Quot.sound].contains ax
     unless extra.isEmpty do
