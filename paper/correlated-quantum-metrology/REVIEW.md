@@ -5,8 +5,8 @@ target_venue: "AI (Agentic) Trans. Inf. Theory (Full Paper)"
 category: quantum-info
 review_rounds: 2
 last_reviewed: 2026-12-04
-verdict_summary: "Lemma 1 and the complete correlated-dephasing theorem are kernel verified, including the operational squeezed lower bound and both time limits. The multi-axis Hermitian Lindblad-span distance is also kernel verified. Operational multi-axis and spectral results remain."
-next_steps: "Prove the multi-axis product purification and syndrome recovery, their differentiated limit, the controlled converse, and the spectral and spiky consequences."
+verdict_summary: "All six numbered manuscript results have matching kernel-verified Lean 4 statements. Coordinator replay and a fresh referee pass are pending."
+next_steps: "Run the coordinator kernel replay and fresh-context referee pass on the complete verification package."
 tags: [quantum-metrology, quantum-fisher-information, correlated-noise, quantum-error-correction, schur-hadamard, minimax-duality]
 ---
 
@@ -14,7 +14,7 @@ tags: [quantum-metrology, quantum-fisher-information, correlated-noise, quantum-
 
 ## Editorial Verdict
 
-- **Status:** `major-update` (partial proof coverage, detailed below)
+- **Status:** `major-update` (complete Lean coverage pending coordinator replay and fresh referee)
 - **Target venue:** AI (Agentic) Trans. Inf. Theory (Regular Paper)
 - **Standalone compliance:** Zero codebase/catalog leakage verified programmatically across `main.tex` and `references.bib`; 17/17 BibTeX entries verified and cited; 226-word single-paragraph abstract with no displayed equations or `\ref`/`\cite`
 - **Build check:** `tectonic -X compile main.tex` — 0 errors, 0 BibTeX warnings, 0 undefined refs/citations, 0 hyperref warnings, 0 overfull/underfull hboxes
@@ -1676,3 +1676,135 @@ PauliAsymptoticConverse, PauliCovarianceEvolution, and PauliHybridBound.
 All 417 explicit axiom reports and the umbrella guard used only standard
 axioms. Tectonic reported zero errors, undefined references or citations,
 and overfull boxes. The isolated site build and 169 lock checks passed.
+
+### Exact two-Pauli corollary
+
+| Numbered result | Lean statement or verified component | Verdict |
+|---|---|---|
+| Lemma 1 | The original exact adaptive and parallel Stinespring statements. | MATCH |
+| Theorem 1 | The correlated-dephasing variational law, controlled lower bound, and both time limits. | MATCH |
+| Proposition 1 | Constant-row-sum formula and localized scalar optimum. The matrix optimizer and spectral inverse and regime-rate wrappers remain. | NONE |
+| Theorem 2 | Exact Schur–Hadamard distance, operational Heisenberg limit, zero-amplitude SQL, code, and hybrid bound. | MATCH |
+| Corollary 1 | `twoPauli_corollary_liminf_iff`, `twoPauli_covariance_corollary_liminf_iff`, `staggered_corollary_matrices`, `localTransversePauli_has_longitudinal_in_span`, and `staggered_ghz_exact_adaptiveInformation`. | MATCH |
+| Proposition 2 | The spiky covariance projection, amplitude, and limiting rates remain. | NONE |
+
+The coefficient divided by the square of the number of probes is
+exactly four times the squared normalized box amplitude in the inner
+time limit. Positivity of its outer liminf is equivalent to positivity
+of the normalized amplitude liminf. The staggered example's zero-ancilla
+input and recovery are represented on the probe space. A one-dimensional
+basis factor only embeds that same physical circuit into the operational
+supremum. The uniform zero-gauge upper bound and the exact recovered
+Ramsey limit coincide at `4 * N^2 * t^2`. The local transverse jumps span
+the longitudinal operator at each site by the Pauli commutator.
+
+#### Cited hypotheses audit
+
+| Hypothesis | Published source | Faithful? | Action |
+|---|---|---|---|
+| None added | The local HNLS obstruction is the proved commutator identity. | The physical zero-ancilla QFI and both liminf scopes use the exact state paths. | No cited or numerical premise added. |
+
+**Remaining effort.** Approximately 900–1,550 Lean lines across the two
+remaining numbered propositions. Proposition 1 needs the physical
+localized covariance optimizer and inverse estimate, plus the uniform
+constant-row-sum rate wrappers. Proposition 2 needs its exact congruence
+and Euclidean projection calculations and their scalar and operational
+rate consequences. The exact localized optimizer proof remains the
+longest individual dependency.
+
+**Verification.** The umbrella build completed 7,027 jobs. Gated kernel
+replays passed for the umbrella, PauliDistance, PauliLiminf,
+PauliOperationalLiminf, and PauliBareOperational. All 426 explicit axiom
+reports and the guard used only standard axioms. Tectonic reported zero
+errors, undefined references or citations, and overfull boxes. The isolated
+site build and 169 lock checks passed.
+
+### Exact spiky covariance proposition
+
+| Numbered result | Lean statement or verified component | Verdict |
+|---|---|---|
+| Lemma 1 | The exact adaptive and parallel Stinespring statements, including general mixed input and finite ancillary memory. | MATCH |
+| Theorem 1 | The correlated-dephasing variational law, controlled lower bound, and both time limits. | MATCH |
+| Proposition 1 | Constant-row-sum formula and localized scalar optimum. The matrix optimizer, spectral inverse, and regime-rate wrappers remain. | NONE |
+| Theorem 2 | Exact Schur–Hadamard distance, operational Heisenberg limit, zero-amplitude SQL, code, and hybrid bound. | MATCH |
+| Corollary 1 | The exact nested liminf criterion, staggered instance, recovered bare-GHZ equality, and local transverse span obstruction. | MATCH |
+| Proposition 2 | `spiky_covariance_pair`, `spikyCovariance_kernel_iff`, `spiky_schurHadamard_projection`, `spikyNormalizedProjection_tendsto`, `spiky_lambdaBox`, `spiky_adaptiveHeisenberg_limit`, `spikyAmplitude_isTheta_sqrt`, `spikyHeisenberg_coefficient_asymptotic`, and `spikyHeisenberg_coefficient_rates`. | MATCH |
+
+The two explicit covariances have unit diagonal and are positive
+semidefinite. The actual Schur–Hadamard kernel is the line through the
+diagonally rescaled vector. Its normalized Euclidean projection has the
+closed form in the paper and tends to `2/3`. The box optimum uses the same
+kernel and gives `1 + sqrt (2 N - 3)`. Every physical covariance
+factorization with positive transverse rates has the stated operational
+QFI limit. The coefficient's `8 N + O(sqrt N)` expansion, both
+`Theta` statements, and its `o(N^2)` rate use the dimension `N = n+1`.
+The pointwise formulas hold already for `N >= 2`.
+
+#### Cited hypotheses audit
+
+| Hypothesis | Published source | Faithful? | Action |
+|---|---|---|---|
+| None added | The covariance congruence, Euclidean projection, box optimum, and asymptotic comparisons are proved. | The operational QFI identity uses the independently verified physical theorem. | No cited or numerical premise added. |
+
+**Remaining effort.** Approximately 250–450 Lean lines for Proposition 1
+alone. The exact localized block-noise forms and inverse action have been
+elaborated in a dedicated support module. The remaining proof connects
+them to the box maximum and gives the finite and long-time row-sum
+specializations and uniform critical scaling.
+
+**Verification.** The umbrella build completed 7,035 jobs. Gated kernel
+replays passed for the umbrella, SpikyCovariance, SpikyKernelValues,
+SpikyProjection, and SpikyScaling. All 439 explicit axiom reports and
+the umbrella guard used only standard axioms. Tectonic reported zero
+errors, undefined references or citations, or overfull boxes. The
+isolated site build and 169 lock checks passed.
+
+### Complete paper-to-Lean coverage
+
+These are all six numbered results in the manuscript. Each theorem uses the
+physical covariance and operational quantities through the same finite-dimensional
+state and tangent definitions.
+
+| Numbered result | Lean declaration or package | Verdict |
+|---|---|---|
+| Lemma 1 | `stinespringMUseAdaptive_information_le` and `parallelChannelWithAncilla_information_le`. | MATCH |
+| Theorem 1 | `spinGaussian_fullGauge_infimum_eq_box`, `spinGaussianAdaptiveInformation_unscaled_bounds`, `spinGaussianParallelInformation_le`, `spinGaussianAdaptiveInformation_squeezed_and_ramsey`, `spinGaussianAdaptiveInformation_short_time`, and `spinGaussianAdaptiveInformation_long_time`. | MATCH |
+| Proposition 1 | `variational_uniform_kernel`, `variational_uniform_independent_collective`, `variational_constant_row_sum`, `variational_uniform_row_sum_ratio`, `variational_uniform_critical_rate`, `localized_variational_exact`, and `localized_spectralSurrogate_lower`. | MATCH |
+| Theorem 2 | `threePauli_spinLindblad_distance_isLeast`, `threePauli_covarianceLindblad_distance_isLeast`, `threePauli_spin_adaptive_heisenberg`, `threePauli_covariance_adaptive_heisenberg`, `lambdaBox_zero_iff_in_column_sum`, the tagged and ancilla-free CPTP recovery declarations, and `threePauli_spin_adaptive_hybrid`. | MATCH |
+| Corollary 1 | `twoPauli_corollary_liminf_iff`, `twoPauli_covariance_corollary_liminf_iff`, `staggered_corollary_matrices`, `staggered_ghz_exact_adaptiveInformation`, and `localTransversePauli_has_longitudinal_in_span`. | MATCH |
+| Proposition 2 | `spiky_covariance_pair`, `spiky_schurHadamard_projection`, `spikyNormalizedProjection_tendsto`, `spiky_lambdaBox`, `spiky_adaptiveHeisenberg_limit`, `spikyAmplitude_isTheta_sqrt`, `spikyHeisenberg_coefficient_asymptotic`, and `spikyHeisenberg_coefficient_rates`. | MATCH |
+
+In Proposition 1 the critical-rate theorem assumes two-sided eventual
+comparisons of the row sum with the stated power of the dimension. Its
+comparison constants work uniformly for every positive time. The localized
+optimizer is a vector on the numbered probe basis with two entries equal
+to one and a constant positive fractional tail. The strict upper bound
+applies to the tail when the stated threshold is strict. The manuscript
+now makes this scope explicit. The spectral surrogate uses the actual
+matrix inverse on the same numbered basis and has the stated lower bound
+for every positive time. The collective contribution is the SQL scale
+of the row-sum regime.
+
+#### Cited hypotheses audit
+
+| Hypothesis | Published source | Faithful? | Action |
+|---|---|---|---|
+| General-outcome Cramér–Rao statement in the introduction | Braunstein and Caves, Phys. Rev. Lett. 72, 3439–3443 (1994), Eqs. (5), (6), (11)–(14), (17), (24), (28), and (32), pp. 3440–3442. | Yes, in the published differentiable model with a POVM density, local unbiasedness, and one repetition. | Retained for general outcomes. The finite-output information bound is proved in Lean. |
+| No external recovery premise | Knill and Laflamme, Phys. Rev. A 55, 900–911 (1997), authors' quant-ph/9604034v1, Thms. 3.2 and 3.5. | The cited recovery and syndrome criteria concern the specified error family. The differentiated sensing limit is separate. | Physical recovery and differentiation are proved in Lean. |
+| No external controlled-converse premise | Wan and Lasenby, Phys. Rev. Research 4, 033092 (2022), Eqs. (8), (10), and (17). | The published source bounds the continuum QFI derivative in its stated conventions. | The manuscript bound is proved from discrete Kraus gauges and the controlled state and tangent limit. |
+
+**Remaining effort.** No remaining formal proof for the six numbered
+results. The independent coordinator kernel replay and fresh referee
+pass remain. The separately labelled heuristic remark and illustrative
+floating-point benchmarks are outside the numbered coverage table.
+
+**Verification.** From `lean/`, `lake build InfoTheory.PaperProofs.CorrelatedQuantumMetrology`
+completed 7,037 jobs. The gated `lake env leanchecker` commands exited zero
+for `InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.LocalizedBlockCovariance`
+and `InfoTheory.PaperProofs.CorrelatedQuantumMetrology`. All 450 explicit
+`#print axioms` reports and the umbrella guard used only standard axioms.
+`tectonic -X compile main.tex` reported zero errors, undefined references or
+citations, and overfull boxes. The leakage check, isolated `python3 build.py`,
+and `python3 scripts/verify_proof.py --check-lock` passed. The latter checked
+169 frozen files. The editorial status remains `major-update` for
+coordinator replay and independent referee review.

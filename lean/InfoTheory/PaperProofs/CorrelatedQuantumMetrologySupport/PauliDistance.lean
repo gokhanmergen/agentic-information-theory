@@ -61,7 +61,8 @@ private theorem pauliLinear_diag_isHermitian (g : Fin n → ℝ) :
   intro s
   exact Complex.conj_ofReal _
 
-private theorem pauliLinear_diag_norm (g : Fin n → ℝ) :
+/-- The spectral norm of the longitudinal Pauli signal is the sum of the absolute local couplings. -/
+theorem pauliLinear_diag_norm (g : Fin n → ℝ) :
     ‖spinPauliJump .z g‖ = ∑ i, |g i| := by
   rw [spinPauliJump_z_eq_diagonal,Matrix.l2_opNorm_diagonal]
   change ‖fun s : LogicalBits n => (spinLinear g s : ℂ)‖ = _

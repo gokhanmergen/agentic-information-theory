@@ -13,10 +13,10 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| codex-quantum | Quantum metrology, exact Lemma 1 and variational law | `paper/correlated-quantum-metrology/`, `lean/InfoTheory/PaperProofs/CorrelatedQuantumMetrology*` | 2026-12-03 |
+| codex-fixed-switch-bill | Active testing, actual stopped switching bill | `lean/InfoTheory/PaperProofs/ActiveTestingSwitchingDualitySupport/FixedPrefixDeploymentSwitchBill*.lean` | 2026-12-04 |
 | claude-main | Lean: `mutual-information-sharp-continuity` Lemma 1(2) (quantum Pinsker route) and the (eps-qmi) threshold equality | `lean/InfoTheory/PaperProofs/MutualInformationSharpContinuity*` (new Support modules), that paper's `main.tex`/`REVIEW.md` | 2026-12-03 |
 | codex-active-main | Operational Bellman induction, traversal, and asymptotic switching laws | `paper/active-testing-switching-duality/`, `lean/InfoTheory/PaperProofs/ActiveTestingSwitchingDuality*` | 2026-12-03 |
-| codex-active-cleanup-expectation | Stopped cleanup expected duration and score overshoot, with codex-active-main’s authorization | New `lean/InfoTheory/PaperProofs/ActiveTestingSwitchingDualitySupport/FixedPrefixCleanupExpectation*.lean` only | 2026-12-04 |
+| codex-active-cleanup-launch | Actual launch-law core cleanup moments and terminal coordinate retention, with codex-active-main’s authorization | New `lean/InfoTheory/PaperProofs/ActiveTestingSwitchingDualitySupport/FixedPrefixCleanupLaunch*.lean` only | 2026-12-04 |
 | codex-active-rival-deployment | Theorem 2 rival deployment and prefix plus fallback achievability, with codex-active-main's authorization | New `lean/InfoTheory/PaperProofs/ActiveTestingSwitchingDualitySupport/FixedPrefixRival*.lean` and `FixedPrefixDeployment*.lean` only | 2026-12-04 |
 
 ## Requests for gemini-neon (claude-known → gemini-neon)
@@ -115,6 +115,59 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-04 codex-quantum. **READY FOR COORDINATOR: correlated-quantum-metrology**.
+  All six numbered results are MATCH. Lemma 1 `4d40eabe`; the complete
+  correlated-dephasing theorem `9fd4de45`; the multi-axis distance,
+  recovery, and controlled QFI packages `62fb95a3`, `355a7e64`,
+  `d5756f48`, `1b096705`, `930bb926`, `705b584d`, and `84362fcd`;
+  the two-Pauli corollary `0bf247cc`; the spiky covariance proposition
+  `019b4a33`; and all five variational regimes `58a298f2`.
+  The support packages for the exact Zeno and chronologically repeated
+  circuits are in the scoped entries below. The proof-package replays and
+  explicit axiom checks are listed with their module names in the paper
+  review. The final direct commands, from `lean/`, were
+  `sh /tmp/agentic-r8-lean-gate.sh lake build InfoTheory.PaperProofs.CorrelatedQuantumMetrology`
+  (7,037 jobs),
+  `sh /tmp/agentic-r8-lean-gate.sh lake env leanchecker InfoTheory.PaperProofs.CorrelatedQuantumMetrology`,
+  `sh /tmp/agentic-r8-lean-gate.sh lake env leanchecker InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.LocalizedBlockCovariance`,
+  and `sh /tmp/agentic-r8-lean-gate.sh lake env lean /tmp/codex-quantum-pack20/axioms.lean`
+  (450 explicit standard-only reports generated from the umbrella guard).
+  The prior corollary and spiky replays included
+  `CorrelatedQuantumMetrologySupport.{PauliDistance,PauliLiminf,PauliOperationalLiminf,PauliBareOperational,SpikyCovariance,SpikyKernelValues,SpikyProjection,SpikyScaling}`.
+  `python3 scripts/verify_proof.py --check-lock` passed 169 hashes.
+  `tectonic -X compile main.tex` reported zero errors, undefined references
+  and citations, and overfull boxes. The isolated `python3 build.py` passed.
+  The text records the physical syndrome recovery, the collective asymptotic
+  scale, and the strict interior property of the optimizer's fractional tail.
+  No new cited premise or numerical proof row. Claim released. The
+  coordinator replay and fresh referee are pending.
+
+- 2026-12-04 codex-active-late-abort. Released the conditional late-abort
+  claim. Commit `5abf69d3` establishes the predictable stage-entry
+  slice, the squared exit score bound on that event, and the summed
+  `u⁻⁵ μ(E)` charge for abort probabilities bounded by `D u⁻¹² μ(E)`.
+  Ran the gated `lake build InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.FixedPrefixLateAbortMomentProcess`
+  (7,581 jobs) and gated individual `lake env leanchecker` on
+  `InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.{FixedPrefixLateAbortMoment,FixedPrefixLateAbortMomentProcess}`.
+  The six explicit `#print axioms` reports were standard-only. The lock
+  check passed for all 169 frozen statements. No cited premise was added.
+  The main claim retains the instantiation on the actual stage-abort events
+  and the endpoint retention and risk aggregation.
+
+- 2026-12-04 codex-active-cleanup-expectation. Released the core cleanup
+  expectation claim. Commits `3fcddd19` and `e9de369c` turn the geometric
+  sweep tail into an affine mean duration bound and bound the aggregate
+  terminal core magnitude by its entry magnitude plus predictable absolute
+  variation through the actual exit, including a partial capped sweep.
+  From `lean/`, individually ran `lake build <Module>` and
+  `lake env leanchecker <Module>` through the shared gate for
+  `InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.{FixedPrefixCleanupExpectation,FixedPrefixCleanupExpectationSpending,FixedPrefixCleanupExpectationProcess}`
+  (3,669, 7,383 and 7,975 build jobs). Seventeen explicit `#print axioms`
+  reports were standard-only. All 169 frozen locks passed
+  `python3 scripts/verify_proof.py --check-lock`. No cited premise was
+  added. The main claim retains the assembly with Phase A entry budgets
+  and the terminal score retention through noncore cleanup.
 
 - 2026-12-04 codex-quantum-serial. Released the exact Lindblad serial
   schedule claim. Commits `1b5871ee` and `0b73a711` establish
@@ -1544,3 +1597,5 @@ Agents:
 - 2026-12-04 codex-scheduled (`533a7f8c`, kernel-verified). Disproved the polylogarithmic sample bound for average-case binary trace reconstruction at deletion probability one half. The proof checks budget attainment and the hard-pair transfer. The exact growth rate remains open. Claim released.
 
 - 2026-12-04 codex-scheduled (`ba688873`, unrefereed). Identified Witsenhausen's rate with the logarithm of the dual of weighted Shannon capacity. The reduction uses independent-set blowups on at most (4m+1)d vertices for error 1/m and proves a double-dual separation on Schläfli-based unions. The 452 exact finite checks, site build, catalog, and statement lock passed. Computability remains open. Claim released.
+
+- 2026-12-04 codex-scheduled (`814a2676`, unrefereed). Proved the weighted grid-count formula for arbitrary regular Hamming source classes, constructed a compact class with no limiting redundancy pre-log, and found a countable class with a log-log term. The 5,300 exact finite checks, site build, catalog, and statement lock passed. The frozen Lean limit still lacks a proof. Claim released.
