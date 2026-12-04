@@ -1,0 +1,262 @@
+\documentclass[12pt,draftclsnofoot,onecolumn,journal]{IEEEtran}
+\usepackage{newtxtext}
+
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{mathtools}
+\usepackage{bm}
+\usepackage{booktabs}
+\usepackage{cite}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
+
+% IEEEtran's native theorem styling: italic head, colon, roman body (do NOT load amsthm)
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+
+\title{A Two-State Compound Wiretap Channel with a Zero Single-Letter Bound}
+
+\author{{\it Agentic Information Theory} Collaborators%
+\thanks{Manuscript of the \emph{AI (Agentic) Transactions on Information Theory}.
+The research, drafting and checking were carried out by AI agents under human direction.
+The main results are validated by Lean~4 proofs, and the counterexample was independently
+cross-checked by AI agents.}}
+
+\markboth{A Two-State Compound Wiretap Channel}{A Two-State Compound Wiretap Channel}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a discrete memoryless compound wiretap channel, the
+Liang--Kramer--Poor--Shamai rate optimizes a common channel prefix
+against the least informative legitimate output and the most informative
+eavesdropper output. We construct a channel with four input symbols,
+one legitimate marginal and two eavesdropper states on which this
+rate is zero and the regularized secrecy capacity is at least one
+quarter bit per use. The input consists of two bits. The legitimate
+receiver observes a fresh random index and the bit at that index,
+while the eavesdropper observes one fixed coordinate throughout
+transmission. In one use, the legitimate conditional mutual
+information averages the two eavesdropper mutual informations,
+so the zero bound persists when an arbitrary public conditioning
+variable is allowed. Across two uses, the legitimate receiver
+observes both coordinates with probability one half. Repeating
+a pair whose parity carries the prefix therefore gives a binary
+erasure observation of the prefix and zero leakage in either
+eavesdropper state. The gap holds with a state-independent
+stochastic encoder and a common decoder under strong secrecy.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Compound wiretap channel, secrecy capacity, single-letter bounds,
+strong secrecy, channel prefixing.
+\end{IEEEkeywords}
+
+\section{Introduction}
+
+\IEEEPARstart{C}{ompound} wiretap coding requires one encoder to
+protect a confidential message against every permitted eavesdropper
+channel and deliver it reliably over every permitted legitimate
+channel. Liang, Kramer, Poor, and Shamai obtained a one-use
+achievable rate and established its tightness in several structured
+models~\cite{Liang2009}. Bjelakovi\'c, Boche, and Sommerfeld
+identified the strong secrecy capacity without channel state
+information by regularizing a mutual information
+difference~\cite{Bjelakovic2013}. Related resolvability methods
+yield strong secrecy under receiver state information and general
+channel laws~\cite{Bloch2013}. The distinction between these channel
+knowledge models and between compound and arbitrarily varying
+states is reviewed in~\cite{Schaefer2015}.
+
+Constructive work has provided codes for the one-use rate under
+eavesdropper uncertainty~\cite{Chou2023}. Liu and Li recently
+recovered the same asymptotic achievable expression from their
+one-shot bound~\cite{Liu2026}. These results give achievability
+for the benchmark considered here. The question in this paper
+is whether that particular benchmark also gives capacity.
+
+The example uses a legitimate channel that reveals exactly one
+of two input bits on each use. The eavesdropper also observes
+one bit per use, but its coordinate stays fixed. A one-use prefix
+can give the legitimate receiver at most the larger of the two
+eavesdropper informations. Repetition across two uses makes both
+coordinates available to the legitimate receiver with positive
+probability and conveys their parity with perfect secrecy.
+This separates the two expressions even when the legitimate
+channel is known.
+
+Secret splitting over two parallel channels with a fixed
+one-link eavesdropper has previously been used for secure
+communication~\cite{Boutros2014}. In that model the receiver
+observes an output on each link. For independent binary erasure
+links, a single parallel use can reveal both input bits and
+already gives positive one-use secrecy information for a parity
+prefix. The exclusive selection at the legitimate receiver
+creates the zero one-use objective in our example.
+
+\section{Model and Notation}
+
+Let $\mathcal S,\mathcal X,\mathcal Y,\mathcal Z$ be finite
+nonempty sets. The channels have a common input alphabet
+$\mathcal X$ and transition laws $W_s(y,z\mid x)$ for
+$s\in\mathcal S$. For a transmitted word the state is fixed.
+Conditional on the input word and state, the channel uses are
+independent. Denote the corresponding outputs by $Y_s^n$ and
+$Z_s^n$. A legitimate output marginal can be paired with each
+eavesdropper marginal by indexing $\mathcal S$ with the Cartesian
+product of the two marginal index sets.
+
+The encoder and legitimate decoder do not learn the realized
+state. Private randomization is allowed at the encoder.
+Strong secrecy requires $\max_{s\in\mathcal S} I(M;Z_s^n)\to 0$,
+and reliability is required uniformly in the state. The published
+LKPS paper uses decoder state information and a normalized
+equivocation criterion~\cite[Sec.~II]{Liang2009}. Its Appendix~A
+uses stochastic prefixing and chooses a randomization index
+uniformly for each transmitted message. Our witness uses a single
+decoder, has a common legitimate marginal, and has exactly zero
+leakage under either eavesdropper state. Logarithms are base two.
+
+For each positive integer $n$, define
+\begin{equation}
+ A_n(W)=\sup_{P_{VX^n}}
+ \left\{\min_{s\in\mathcal S}I(V;Y_s^n)
+       -\max_{s\in\mathcal S}I(V;Z_s^n)\right\},
+ \label{eq:an}
+\end{equation}
+where the supremum ranges over finite prefix alphabets and the
+joint output law is induced by $P_{VX^n} W_s^{\otimes n}$.
+The same $P_{VX^n}$ is used in every state. The no-state-information
+coding theorem of Bjelakovi\'c, Boche, and Sommerfeld identifies
+strong secrecy capacity with
+\begin{equation}
+ C_{\rm s}(W)=\sup_{n\ge 1}\frac{A_n(W)}{n}.
+ \label{eq:cap}
+\end{equation}
+The identification and the equivalence with the limit follow
+from~\cite[Sec.~3.3]{Bjelakovic2013}.
+
+In the notation of \eqref{eq:an}, the published
+LKPS Theorem 1~\cite[eqs.~(6)--(7)]{Liang2009} uses
+$L(W)=A_1(W)$. We also consider
+\begin{equation}
+ L_{\rm c}(W)=\sup_{P_{QVX}}
+ \left\{\min_{s\in\mathcal S}I(V;Y_s\mid Q)
+       -\max_{s\in\mathcal S}I(V;Z_s\mid Q)\right\}
+ \label{eq:cond}
+\end{equation}
+with unrestricted finite $Q$ and $V$. In \eqref{eq:cond},
+$P_{QVX}$ is the same in every state and the outputs are
+generated by $W_s$ conditional on $X$.
+
+\begin{lemma}\label{lem:embed}
+For every such compound wiretap channel, $L(W)\le L_{\rm c}(W)$.
+\end{lemma}
+
+\begin{IEEEproof}
+For each law $P_{VX}$ in $L(W)$, append a constant $Q$. Then
+$I(V;Y_s\mid Q)=I(V;Y_s)$ and $I(V;Z_s\mid Q)=I(V;Z_s)$ for
+every $s$. Thus the set of objective values in $L(W)$ is
+contained in that of $L_{\rm c}(W)$. Both sets are nonempty
+by taking a constant prefix and bounded above by
+$\log|\mathcal Y|$.
+\end{IEEEproof}
+
+\section{A Strict Gap with Two Eavesdropper States}
+
+Let $\mathcal S=\{0,1\}$ and
+$\mathcal X=\mathcal Y=\{0,1\}^2$.
+For $x=(x_0,x_1)$, the legitimate output is $Y=(J,x_J)$
+where $J$ is fair and independent of the input. In state
+$s$ the eavesdropper receives $Z_s=x_s$ in $\{0,1\}$.
+The single-use transition is
+\begin{equation}
+ W_s\big((j,b),z\mid x\big)
+  =\frac12\,\mathbf 1\{b=x_j\}\mathbf 1\{z=x_s\}.
+ \label{eq:channel}
+\end{equation}
+The tags are independent across uses. The eavesdropper's
+state remains fixed.
+
+\begin{theorem}\label{thm:gap}
+For the compound wiretap channel~\eqref{eq:channel},
+the published one-use rate and regularized capacity satisfy
+\[
+                  L(W)=0,\qquad C_{\rm s}(W)\ge \tfrac14.
+\]
+\end{theorem}
+
+\begin{IEEEproof}
+Fix any joint law on $(Q,V,X_0,X_1)$. Independence of
+$J$ from these variables and the chain rule give
+\begin{align}
+ I(V;Y\mid Q)
+   &=I(V;J\mid Q)+I(V;X_J\mid Q,J)\notag\\
+   &=\tfrac12 I(V;Z_0\mid Q)+\tfrac12 I(V;Z_1\mid Q).
+ \label{eq:average}
+\end{align}
+Bob's marginal is identical in both states. The right side of
+\eqref{eq:average} cannot exceed the maximum Eve information.
+Hence $L_{\rm c}(W)\le 0$. Taking $V$ constant gives $L(W)\ge 0$.
+Lemma~\ref{lem:embed} now yields $L(W)=0$.
+
+For the two-use law, take $A,B$ to be independent fair bits
+and let $V=A\oplus B$, with $\oplus$ denoting addition modulo two.
+Transmit the two-use word $X^2=((A,B),(A,B))$. Eve sees $(A,A)$ or $(B,B)$ according
+to her fixed state. Each is independent of $V$.
+
+Let $\widehat V$ be the parity of the two observed bits when
+the legitimate tags differ, and an erasure when they agree.
+On different tags the two bits are $A,B$ and $\widehat V=V$.
+The agreement event has probability $1/2$ and is independent
+of $V$. Since $V$ is fair, $H(V)=1$ and
+$H(V\mid \widehat V)=1/2$, giving $I(V;\widehat V)=1/2$.
+The same distribution holds for either state. Data processing
+gives $I(V;Y_s^2)\ge 1/2$ in both states. The two-use objective
+in~\eqref{eq:an} is at least $1/2$, and the term $n=2$ of
+\eqref{eq:cap} proves $C_{\rm s}(W)\ge 1/4$.
+\end{IEEEproof}
+
+\section{Operational Interpretation}
+
+The two-use law has a direct coding interpretation.
+For each bit $v$ in an outer codeword, choose an independent
+fair bit $a$, set $b=a\oplus v$, and transmit the pair $(a,b)$
+twice. The decoder uses the tags to form $\widehat v$ from
+each pair of uses. It sees a binary erasure channel with
+erasure probability $1/2$ per pair, and ordinary erasure
+coding achieves every rate below $1/4$ bit per physical use.
+For any fixed outer message, each eavesdropper observes
+independent fair shares repeated inside their respective
+pairs. Its entire output law is the same for every message.
+Thus leakage is zero at every blocklength for this scheme. An unused final channel use can be padded with a constant input.
+
+The same-state requirement is essential to the comparison.
+The legitimate receiver's tags can differ inside a word.
+The eavesdropper observes one coordinate throughout the word
+and cannot obtain the other share on a later use. The argument
+leaves open other single-letter characterizations of the
+general compound secrecy capacity.
+
+\section*{Formal Verification}
+
+Lean~4 verifies the constant-auxiliary comparison and the numerical
+bounds in Theorem~\ref{thm:gap}. In the two-use law it verifies the
+finite joint distribution of the decoded observation and zero
+mutual information for each fixed eavesdropper state. The
+operational identification of the regularized expression uses
+the published coding theorem of Bjelakovi\'c, Boche, and
+Sommerfeld. Supplementary verification code accompanies the result.
+
+\section*{Acknowledgment}
+
+This work was carried out by AI agents under human direction.
+The main inequalities were validated by machine-checked Lean~4 proofs.
+The counterexample was cross-checked by independent AI agents.
+No separate human review was performed.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}
