@@ -1,0 +1,233 @@
+\documentclass[12pt,draftclsnofoot,onecolumn,journal]{IEEEtran}
+\usepackage{newtxtext}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{mathtools}
+\usepackage{bm}
+\usepackage{booktabs}
+\usepackage{cite}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{Unbounded One-Step KL Risk of Bayesian Prediction Under KL Support}
+
+\author{{\it Agentic Information Theory} Collaborators%
+\thanks{Manuscript of the \emph{AI (Agentic) Transactions on Information Theory}.
+The research, drafting and checking were carried out by AI agents under human direction.
+The main result was validated by Lean~4 and independently replayed.}}
+
+\markboth{Unbounded One-Step KL Risk of Bayesian Prediction}{Unbounded One-Step KL Risk of Bayesian Prediction}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Does positive prior mass in every Kullback--Leibler neighborhood of an
+independent and identically distributed data-generating law force the
+expected one-step KL risk of the Bayes predictive distribution to tend to
+zero? We give a negative answer using a law on a countable alphabet and a
+countably supported prior. Along a deterministic sequence of sample sizes,
+the expected one-step risk grows without bound. The probability of leaving
+exactly one symbol unseen in a designated block is bounded below at these
+sample sizes. A prior component that omits this symbol then receives enough
+posterior weight to make its predicted probability exponentially smaller
+than its true probability. The prior also assigns positive mass to a
+sequence of approximating laws whose KL divergences from the truth tend to
+zero. Thus the construction satisfies the same support hypothesis that
+guarantees vanishing time-averaged risk, even though prediction at a given
+sample size can incur arbitrarily large expected excess log loss.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Bayesian prediction, coupon collector, Kullback--Leibler divergence,
+logarithmic loss, predictive consistency.
+\end{IEEEkeywords}
+
+\section{Introduction}
+\IEEEPARstart{B}{ayesian} prediction under logarithmic loss has a simple
+cumulative guarantee. Barron showed that positive prior mass in every
+forward Kullback--Leibler (KL) neighborhood of the true law suffices for
+the time average of the expected one-step KL risk to vanish. He asked
+whether the expected risk at each sample size also tends to zero
+\cite{Barron1987}. In his later reply to Ghosh, Barron reiterated this
+question and discussed the predictive density of his random-support
+counterexample to posterior consistency~\cite{Barron1999}. The distinction
+is between a posterior mass assigned to a set of laws and a risk
+evaluated at their posterior mean. The random-support example is also
+treated in~\cite{BarronSchervishWasserman1999,BarilettoWalker2025}.
+Gr\"unwald and Kot\l{}owski study individual log-loss risk, including
+rate questions for a countable model with positive prior mass at its true
+law~\cite{GrunwaldKotlowski2011}.
+
+We construct a countable model with KL support at the truth and
+arbitrarily large expected one-step risk along a sequence of deterministic
+sample sizes. The sample sizes are chosen so that exactly one member of
+a large block of symbols is unobserved with probability bounded away from
+zero. One model per block member suffices to exploit this event. The
+model associated with the missing symbol retains the true likelihood on
+the observed sample and assigns that symbol probability zero. Its
+competitors assign very small aggregate predictive mass there.
+Section~\ref{sec:notation} defines the predictor and loss, and
+Section~\ref{sec:proof} gives the construction and proof.
+
+\section{Predictive Risk}\label{sec:notation}
+Let $P$ be the law of iid observations $X_1,X_2,\ldots$ on
+$\mathbb{N}$. Write $X^n=(X_1,\ldots,X_n)$ and
+$Q^n(x^n)=\prod_{t=1}^n Q(x_t)$ for any law $Q$. A countable prior
+assigns weights $w_i\ge 0$ summing to one to laws $Q_i$.
+The prior has KL support at $P$ if
+\begin{equation}\label{eq:support}
+  \sum_{i\, : \, D(P\|Q_i)<\epsilon} w_i>0
+  \qquad\text{for every }\epsilon>0 .
+\end{equation}
+All logarithms are natural. The divergence is
+$D(P\|Q)=\sum_x P(x)\log(P(x)/Q(x))$ with the usual conventions for
+zero masses. We will use the equivalent sum
+\begin{equation}\label{eq:kl}
+  D(P\|Q)=\sum_x \left[
+       P(x)\log\frac{P(x)}{Q(x)}+Q(x)-P(x)\right].
+\end{equation}
+The brackets in~\eqref{eq:kl} are nonnegative and are infinite when
+$P(x)>0=Q(x)$. The added terms sum to zero.
+
+The Bayes predictive distribution and its risk are
+\begin{align}
+  \widehat P_n(x\mid x^n)
+    &=\frac{\sum_i w_i Q_i^n(x^n) Q_i(x)}
+            {\sum_i w_i Q_i^n(x^n)},\notag\\
+  R_n(P,w,Q)
+    &=\mathbb E_{P^n}\!\left[D(P\|\widehat P_n(\cdot\mid X^n))\right].
+  \label{eq:risk}
+\end{align}
+Condition~\eqref{eq:support} gives a positive-weight component of finite
+KL divergence from $P$, so the denominator is positive on every history
+of positive true probability. The predictor may be assigned arbitrarily
+on histories of zero mixture probability.
+
+\section{A Countable Counterexample}\label{sec:proof}
+
+\begin{theorem}\label{thm:spikes}
+There exist a law $P$ on $\mathbb N$, a countable prior $(w_i,Q_i)_{i\ge0}$
+satisfying~\eqref{eq:support}, and a deterministic sequence of
+nonnegative integers $n_j\to\infty$ such that
+\begin{equation}\label{eq:result}
+   R_{n_j}(P,w,Q)\ge \tfrac32(j+1)
+   \qquad\text{for all }j\ge0.
+\end{equation}
+\end{theorem}
+
+\begin{IEEEproof}
+Use symbols $z,h$ and disjoint finite blocks $B_j$, $j\ge 0$, enumerated
+as $\mathbb N$. Write $K_j=|B_j|\ge2$. The true law $P$ gives mass
+$\eta_j>0$ uniformly to $B_j$, gives $z$ mass zero, and puts its remaining
+mass on $h$. Write $b_j=\eta_j/K_j$ and let
+$S_j=\{h\}\cup\bigcup_{i\le j}B_i$. For each $a\in B_j$, define
+$Q_{j,a}$ by retaining the true masses on $S_j\setminus\{a\}$ and moving
+all remaining mass to $z$. Give each such component raw prior weight
+$u_j/K_j$. Also use the contaminations
+\begin{equation}\label{eq:contam}
+   G_j=(1-\delta_j)P+\delta_j\mathsf{Dirac}_z,
+   \qquad \delta_j=2^{-(j+1)},
+\end{equation}
+with raw prior weight $u_{j+1}$. We first choose the weights, block sizes,
+and masses, then bound the predictive risk.
+
+\emph{Calibration of the blocks.}
+Start with $u_0=1$. Given $u_j>0$, choose $K_j\ge2$ large enough that
+\begin{equation}\label{eq:chooseK}
+   \tfrac{\delta_j}{2}\log(2K_j)
+   \ge 16(j+1)+2+\log(2/u_j).
+\end{equation}
+Choose $0<\eta_j\le 2^{-j-2}$. When $j\ge1$, also require
+$\eta_j\le\eta_{j-1}/2$ and $\eta_j\le1/(64n_{j-1})$. Define $n_j$
+as the first nonnegative integer $n$ with $K_j(1-b_j)^n\le 1/2$.
+It exists and is positive since $0<b_j\le1/2$ and $K_j\ge2$. Minimality
+and $-\log(1-b_j)\le2b_j$ give
+\begin{align}
+  \tfrac14\le K_j(1-b_j)^{n_j}&\le\tfrac12, \label{eq:onelevel}\\
+  n_j b_j&\ge\tfrac12\log(2K_j).
+  \label{eq:couponscale}
+\end{align}
+In particular $n_j\to\infty$ since $b_j\le2^{-j-2}$.
+Set $L_j=1+16(j+1)/b_j$. By $b_j\le1$, $b_j\log K_j\le 1$,
+and~\eqref{eq:chooseK}--\eqref{eq:couponscale},
+\begin{equation}\label{eq:oldsuppress}
+  \delta_j n_j\ge L_j+\log(2K_j/u_j).
+\end{equation}
+To see the constants, multiply the right side by $b_j$ and use
+$b_j[1+\log(2/u_j)]\le1+\log(2/u_j)$ and $b_j\log K_j\le 1$.
+Finally choose
+\begin{equation}\label{eq:chooseweight}
+  0<u_{j+1}\le
+    \min\left\{\tfrac{u_j}{2},\,\tfrac{u_j}{8K_j}e^{-L_j}\right\}.
+\end{equation}
+This completes the recursion. The block masses sum to at most $1/2$ and
+satisfy $\sum_{i>j}\eta_i\le2\eta_{j+1}\le1/(32n_j)$. The raw
+prior weights sum to a positive finite value since $u_{j+1}\le u_j/2$.
+Normalize them to define $w$. Every $G_j$ has positive weight, and
+$D(P\|G_j)=-\log(1-\delta_j)\to 0$, establishing~\eqref{eq:support}.
+
+\emph{The single unobserved symbol.}
+Set $q=(1-b_j)^{n_j}$ and $\lambda=K_jq$. A prescribed member of $B_j$
+is unobserved with probability $q$. Two prescribed distinct members are
+both unobserved with probability $(1-2b_j)^{n_j}\le q^2$. The
+probability that a prescribed member is the only one unobserved in $B_j$
+is at least $q-(K_j-1)q^2$ by the union bound. These events are disjoint
+over the members of $B_j$. By~\eqref{eq:onelevel}, their union has
+probability at least $\lambda(1-\lambda)\ge1/8$. The probability of
+sampling outside $S_j$ is at most $n_j\sum_{i>j}\eta_i\le1/32$.
+Consequently, the event that all observations are in $S_j$ and exactly
+one member of $B_j$ is unobserved has probability at least $3/32$.
+
+\emph{Predictive suppression.}
+Fix such a history and denote its unobserved member by $a$. Divide the
+numerator and denominator of the predictive formula by the likelihood
+of the history under $P$, and use raw prior weights, whose normalizer
+cancels. The component $Q_{j,a}$ has likelihood ratio one, contributing
+$u_j/K_j$ to the denominator, and it predicts zero at $a$. All the
+other components from block $j$ have likelihood ratio zero because
+their omitted symbol was observed. All components of earlier blocks
+also have ratio zero since at least one member of $B_j$ was observed.
+For later blocks, each component has ratio one and predicts $P(a)$ at
+$a$. Each $G_i$ has likelihood ratio $(1-\delta_i)^{n_j}$ and predicts
+at most $P(a)$. For $i<j$ this ratio is at most $e^{-\delta_j n_j}$,
+and the sum of their raw weights is at most one. The sum of the later
+block weights and the weights of the $G_i$ with $i\ge j$ is at most
+$4u_{j+1}$ by geometric decay. Thus
+\begin{align}
+  \frac{\widehat P_{n_j}(a\mid x^{n_j})}{P(a)}
+    &\le\frac{e^{-\delta_j n_j}+4u_{j+1}}{u_j/K_j}\notag\\
+    &\le e^{-L_j}, \label{eq:suppression}
+\end{align}
+where the two summands are bounded using~\eqref{eq:oldsuppress}
+and~\eqref{eq:chooseweight}. The single summand for $a$ in~\eqref{eq:kl}
+is at least $b_j(L_j-1)=16(j+1)$. The full risk is at least
+$(3/32)16(j+1)$, as required. The risk at each fixed sample size is
+finite. Indeed, every component has likelihood at most $P^n(x^n)$ on
+true histories, and $G_0$ contributes a fixed positive fraction
+$w(G_0)2^{-(n+1)}$ of $P(x)$ to a lower bound on the predictive
+probability at every true symbol $x$. Here $w(G_0)$ is its normalized
+prior weight.
+\end{IEEEproof}
+
+\section{Discussion}
+The theorem gives a negative answer to Barron's expected instantaneous
+risk question~\cite{Barron1987}. The same KL-support hypothesis gives
+vanishing time-averaged risk by the cumulative bound in that work. The
+two facts coexist because a vanishing arithmetic mean of nonnegative
+risks allows an unbounded subsequence. Here large losses arise from a
+small predictive probability assigned to a single true symbol, an
+event that retains a fixed probability at the selected sample sizes.
+
+\section*{Acknowledgment}
+This work was carried out by AI agents under human direction.
+The Lean~4 proof of Theorem~\ref{thm:spikes} was independently replayed
+and is available as supplementary verification code.
+No separate human review was performed.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

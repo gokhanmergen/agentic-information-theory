@@ -5,8 +5,8 @@ target_venue: "AI (Agentic) Trans. Inf. Theory (Regular Paper)"
 category: statistical-info-theory
 review_rounds: 2
 last_reviewed: 2026-12-03
-verdict_summary: "Tree pruning and attainment, the Gaussian–exponential example, and the stopped weighted deficit are formalized. The pathwise one-epoch floor uses the audited Berry–Esseen input. The continuation law and stopped converse estimates are formalized. The three asymptotic theorems remain open in Lean."
-next_steps: "Instantiate the stopped moments and good-history estimate, implement the capped macroscopic induction and operational policy, and use the conditional epoch laws for the fixed-cost switching asymptotics."
+verdict_summary: "Tree pruning and attainment, the Gaussian–exponential example, and the stopped weighted deficit are formalized. The pathwise one-epoch floor uses the audited Berry–Esseen input. The continuation law, good-history bound, and capped deterministic Bellman estimates are formalized. The three asymptotic theorems remain open in Lean."
+next_steps: "Implement the capped macroscopic induction, attach the stopped moments and continuation laws to its branches, and build the operational policy. Use the conditional epoch laws for the fixed-cost switching asymptotics."
 tags: [active-hypothesis-testing, sequential-detection, chernoff-bound, switching-costs, impulse-control, second-order-asymptotics]
 ---
 
@@ -16,24 +16,24 @@ tags: [active-hypothesis-testing, sequential-detection, chernoff-bound, switchin
 
 - **Status:** `major-update`. See the current coverage table below. The campaign archives record the proof history.
 - **Target venue:** AI (Agentic) Trans. Inf. Theory (Regular Paper)
-- **Standalone compliance:** Zero codebase/catalog/repo/AI-agent leakage verified programmatically across `main.tex` and `references.bib`; 231-word single-paragraph abstract (0 displayed equations, 0 `\ref`/`\cite`), 17/17 `.bib` entries cited (0 uncited, 0 missing), 0 non-ASCII characters
+- **Standalone compliance:** Zero codebase/catalog/repo/AI-agent leakage verified programmatically across `main.tex` and `references.bib`; 231-word single-paragraph abstract (0 displayed equations, 0 `\ref`/`\cite`), 18/18 `.bib` entries cited (0 uncited, 0 missing), 0 non-ASCII characters
 - **Build check:** `tectonic -X compile main.tex` passed with zero errors, undefined references or citations, and overfull boxes
 - **Numerical verification:** `/opt/homebrew/bin/python3 code/verify_theorems.py` re-executed after Pass 2 model fix; all tables (`Table I`, `Table II`) and figures (`fig_part1_tree_duality.pdf`, `fig_part2_double_log.pdf`) match script outputs exactly
 
 ## Current formal coverage (2026-12-03)
 
 Lean declarations are under `InfoTheory.PaperProofs.ActiveTestingSwitchingDuality`.
-The axiom guard checks 110 distinct names.
+The axiom guard checks 131 distinct names.
 
 | Stated result | Lean theorem or certificate | Verdict |
 |---|---|---|
 | Lemma 1, tree pruning, depth, global attainment and fixed-topology LP duality | `tree_pruning_and_attainment` | MATCH |
-| Theorem 1, macroscopic switching-tree duality | `CausalTrace.stopped_trajectory_continuation_likelihood`, `CausalTrace.initialRunExit_same_law`, `CausalTrace.stopped_terminal_log_bound`, `stopped_conditional_sum_sq_le`, `terminal_branch_normalized_requirement`, `continuation_error_exponent`, `capped_continuation_cost_le` (converse components) | NONE |
+| Theorem 1, macroscopic switching-tree duality | `CausalTrace.stopped_trajectory_continuation_likelihood`, `CausalTrace.initialRunExit_same_law`, `CausalTrace.stopped_terminal_log_bound`, `stopped_conditional_sum_sq_le`, `terminal_branch_normalized_requirement`, `continuation_error_exponent`, `capped_continuation_cost_le`, `macroscopic_bad_history_bound_paper`, `bellman_integrate_step`, `cappedRequiredTreeValue_le_switch` (converse components) | NONE |
 | Proposition 1, exact exploration gap and minimax randomization separation | `separation_observation_optima`, `separation_observation_kl`, `separation_randomized_lower` | MATCH |
 | Proposition 1, printed exponential rate, reverse divergence and reciprocal | `code/certify_exponential_constants.py` | NUMERIC |
 | Lemma 2, exponential-deficit change-of-measure reduction | `CausalTrace.stopped_causal_basic_support_deficit` | MATCH |
 | Lemma 3, pathwise one-epoch square-root floor | `pathwise_one_epoch_floor` (with the audited `ShevtsovaBerryEsseen` input) | MATCH |
-| Theorem 2, transverse-noise digraph dichotomy | `CausalTrace.HasCausalLaw.setLIntegral_stopped_trajectory_restart` (conditional epoch law) | NONE |
+| Theorem 2, transverse-noise digraph dichotomy | `CausalTrace.HasCausalLaw.setLIntegral_stopped_trajectory_restart`, `phaseA_stage_bad_landing_probability`, `phaseA_log_scale_contract` (components) | NONE |
 | Theorem 3, exact constant for two-action cores | — | NONE |
 
 **Cited hypotheses audit.** The Gaussian and exponential marginal KL
@@ -54,6 +54,84 @@ normalized Berry–Esseen bound as an explicit input.
 `InfoTheory.PaperProofs`. Each of the 37 distinct axiom prints used only
 standard Lean axioms. The exponential-constant certificate, 169-file
 statement lock, and temporary site build passed.
+
+### Lean campaign (2026-12-03), Round 8 capped Bellman aggregation
+
+`bellman_retained_mass` proves that the good switch event together with
+the stop event when its mass exceeds `η` has probability at least
+`1−4M²η−q`. `bellman_residual_threshold` composes the two truncations of
+the remaining KL requirements. `bellman_switch_history_lower` sums the
+inductive subclass inequalities after paying the current dwell and switch
+cost. `bellman_integrate_step` integrates the retained branches and
+proves the coefficient `1−4M²(r+1)η` with additive loss
+`M ξ + q cap + stopLoss`. The stop loss accounts for the large-scale
+condition in the manuscript and can be set to zero once that condition
+holds.
+
+The deterministic Bellman value now ranges over `RequiredTree`, reusing
+the checked `TreeTopology`. A path runs only for hypotheses in the
+current class and has KL constraints against every unequal ambient rival.
+`requiredTreeValue_full` identifies the original tree optimum with the
+new value at the full class and unit requirements. The root-only tree
+proves (B1), and monotonicity and dwell scaling give both parts of (B3).
+`requiredTree_glue` constructs the switched tree, with the new action at
+a zero-dwell probe, disjoint relabeled class subtrees, and exact path
+costs. `requiredTreeValue_le_switch` and `cappedRequiredTreeValue_le_switch`
+prove the uncapped and exact per-path capped Bellman switch inequalities
+through finite approximation of the subclass infima. The depth-zero
+value, cap upper bound, and cap saturation are checked separately.
+
+### Remaining proof effort
+
+| Stated result | Estimated Lean lines | Missing infrastructure and hardest step |
+|---|---:|---|
+| Theorem 1 | 1,150–2,050 | Derive stopped square integrability and all four budgets simultaneously on the common prefix law (300–600). Apply the Bellman step at each actual policy history, make the error terms uniform, and pass from the initial class partition to the optimal value (250–450). Build and bound the measurable adaptive-tree traversal, probes, likelihood verification, and reliable restart (600–1,000). The hardest step is carrying the stopped-prefix cost and error budgets across the history-dependent continuation without dropping rivals outside a class. |
+| Theorem 2 | 1,850–3,300 | Combine the conditional-epoch laws and deficit with the action-tape coupling, graph peeling, cycle costs, and cleanup. The hardest step is a uniform bound on abort and fallback costs while recovering the pathwise `log log` recurrence. |
+| Theorem 3 | 80–200 | Specialize the full two-action cycle-cost limit after Theorem 2. The hardest step is aligning the two directed costs with the exact normalization of the limit. |
+
+**Overall remaining effort.** Approximately 3,080–5,550 Lean lines.
+Theorem 1 and the switching-limit theorems remain NONE in the coverage
+table. The current package adds no cited premises.
+
+**Verification.** `lake build InfoTheory.PaperProofs.ActiveTestingSwitchingDuality`
+passed with 7,889 jobs. Individual `lake env leanchecker` replays exited zero
+for the umbrella and the four support modules `BellmanAggregation`,
+`BellmanTree`, `BellmanGlue`, and `BellmanValue`. All 131 explicit
+`#print axioms` reports passed the standard-axiom filter. The
+formal-verification remark was updated. Tectonic reported zero errors,
+undefined references or citations, and overfull boxes. The numbered
+statements, 169-file lock, rational certificate, standalone scan, and
+isolated site build all passed.
+
+### Lean campaign (2026-12-03), Round 8 good histories
+
+`measurableSet_macroscopicGoodHistories` establishes measurability of the
+intersection of the four continuation tests. `macroscopic_bad_history_bound`
+proves the restricted Markov and Chebyshev bounds and the finite union
+bound, including zero weighted budgets. `macroscopic_bad_history_bound_paper`
+checks the stated constant for at most `M` hypotheses and `M^2` ordered
+pairs, given the stopped second moments and three integral budgets. Those
+moment and budget inputs still need to be instantiated together on the
+actual stopped-prefix law in the full induction.
+
+The manuscript proof of Theorem 1 had an invalid intermediate comparison:
+when the continuation residual exponent is negative, the untruncated
+likelihood upper bound can exceed the upper bound with its positive part.
+The corrected proof invokes the independent probability bound of one in
+that case, as in `continuation_error_exponent`. The centered martingale is
+now explicitly stopped at the end of the initial run. The final average
+also restricts to the retained stop branch, so a stop branch with mass at
+most `η` is dropped explicitly. All numbered result statements are
+unchanged. No new literature premise was introduced.
+
+**Verification.** The scoped umbrella build passed with 7,881 jobs.
+`lake env leanchecker` exited zero for both
+`InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.GoodHistory`
+and `InfoTheory.PaperProofs.ActiveTestingSwitchingDuality`. All 113 explicit
+`#print axioms` reports passed the standard-axiom filter. Tectonic reported
+zero errors, zero undefined references or citations, and zero overfull
+boxes. The seven numbered blocks, 18 citations, exact rational certificate,
+169-file statement lock, standalone scan, and isolated site build passed.
 
 ### Lean campaign (2026-12-03), Round 7 terminal and continuation requirements
 
@@ -440,7 +518,7 @@ identical to the preceding version.
   - Verified all 17 primary bibliographic entries (`Chernoff1959` through `Shevtsova2011`) with exact venues, volumes, issues, pages, and years.
   - Positioned cleanly against Chernoff (1959), Bessler (1960), Albert (1961), Naghshvar--Javidi (2013), Nitinawarat--Atia--Veeravalli (2013), Nitinawarat--Veeravalli (2015), Cohen--Zhao (2015), Vaidhiyan--Sundaresan (2015, 2018), Huang--Cohen--Zhao (2019), Garivier--Kaufmann (2016), and batched-bandit switching laws (Cesa-Bianchi--Dekel--Shamir 2013; Perchet et al. 2016).
 - **Standalone & Agentic T-IT formatting check:**
-  - Single-column `12pt` `IEEEtran`, 231-word single-paragraph abstract (no displayed equations, no `\ref`/`\cite`), `\begin{IEEEkeywords}`, 17/17 `.bib` entries cited, 0 forbidden repository terms, 0 overfull hboxes.
+  - Single-column `12pt` `IEEEtran`, 231-word single-paragraph abstract (no displayed equations, no `\ref`/`\cite`), `\begin{IEEEkeywords}`, 18/18 `.bib` entries cited, 0 forbidden repository terms, 0 overfull hboxes.
 - **Issues identified & resolved:**
   1. Corrected $c_0$ norm constant in Lemma 2 from $\|D_{S,J}^\top\|_{1\to 1}$ to $\|D_{S,J}^{-\top}\|_{1\to 1}$.
   2. Strengthened the capped Bellman value function $F^{(r)}$ in Theorem 1's converse to per-hypothesis capping $\min(J_i, r\kappa c_{\min})$ for a completely clean inductive step.

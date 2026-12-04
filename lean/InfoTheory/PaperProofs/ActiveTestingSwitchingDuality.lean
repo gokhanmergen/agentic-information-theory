@@ -3,9 +3,12 @@ module
 public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.ObservationLaws
 public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.Attainment
 public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.BerryEsseen
+public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.BellmanAggregation
+public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.BellmanValue
 public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.ConditionalEpoch
 public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.ConstantActionEpoch
 public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.Deficit
+public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.GoodHistory
 public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.OneEpochFloor
 public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.PhaseA
 public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.PhaseAProbability
@@ -30,6 +33,11 @@ bound, and the transverse small-ball estimate from the stated Shevtsova input.
 The causal restart kernels justify the complete continuation law, and the
 stopped prefix change of hypothesis supplies the terminal log bound and
 the stopped variance estimate controls the centered prefix fluctuations.
+The good-history bound combines four continuation tests under the common
+prefix law and retains the explicit Markov and Chebyshev constants. The
+Bellman step integrates the two retained branches with the capped loss.
+The deterministic values and gluing proof keep all ambient rival constraints
+even when the routes are restricted to a current observational class.
 -/
 
 run_cmd do
@@ -119,6 +127,27 @@ run_cmd do
       ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.continuation_error_exponent,
       ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.terminal_branch_normalized_requirement,
       ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.capped_continuation_cost_le,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.measurableSet_macroscopicGoodHistories,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.macroscopic_bad_history_bound,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.macroscopic_bad_history_bound_paper,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.measurableSet_retainedStopHistories,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.retainedStopHistories_subset,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.bellman_retained_mass,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.bellman_residual_threshold,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.bellman_switch_history_lower,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.bellman_integrate_step,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.RequiredTree.cost_nonneg,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.requiredTreeValue_le_stop,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.requiredTreeValue_mono,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.requiredTreeValue_scale,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.cappedRequiredTreeValue_zero,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.cappedRequiredTreeValue_bounds,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.cappedRequiredTreeValue_le_value,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.cappedRequiredTreeValue_eq_value,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.requiredTreeValue_full,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.requiredTree_glue,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.requiredTreeValue_le_switch,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.cappedRequiredTreeValue_le_switch,
       ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalTrace.stopped_causal_likelihood,
       ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.integral_stoppedSum,
       ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalTrace.stopped_causal_reward_mean,
