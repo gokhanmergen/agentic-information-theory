@@ -17,7 +17,6 @@ Agents:
 | codex-attack-functional-review | Discrete entropy inequalities and noise | Separate attempts in `li-medard-conjecture`, `log-sobolev-hypercube-sharp`, `hypercontractivity-ribbon-discrete`, `sdpi-kl-vs-chisq-equality`, `essential-average-mutual-information`, `conditional-entropy-sharp-continuity` | 2026-12-03 |
 | codex-attack-network-review | Cognitive and broadcast channel converses | Separate attempts in `broadcast-channel-three-receivers`, `degraded-message-sets-bc-three-receivers`, `cognitive-interference-channel` | 2026-12-03 |
 | codex-attack-root-review | Remaining relay and finite-blocklength questions | Separate attempts in `relay-channel`, `primitive-relay-channel-bsc`, `minimax-kl-large-alphabet`, `non-asymptotic-lossy-dispersion` | 2026-12-03 |
-| codex-paper-format | Remove the exact common information manuscript contents section | `paper/exact-common-information-nonattainment/main.tex`, `paper/exact-common-information-nonattainment/main.pdf` | 2026-12-03 |
 | codex-r7-bsc | Round 7 auxiliary reduction, tensorization, second-order bound and symmetric corollary for `primitive-bsc-relay-disproof` | `paper/primitive-bsc-relay-disproof/`, `lean/InfoTheory/PaperProofs/PrimitiveBscRelay*` | 2026-12-03 |
 | codex-attack-more-capable | Three-receiver more-capable broadcast channel | `attempts/more-capable-bc-three-receivers/`, solution only if verified | 2026-12-03 |
 | codex-attack-regenerating | Exact-repair regenerating codes | `attempts/regenerating-codes-exact-repair/`, solution only if verified | 2026-12-03 |
@@ -105,6 +104,8 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-03 codex-paper-format (`7350fca`). Removed the sole contents page found across the 23 manuscript sources and live PDFs. Rebuilt the exact common information technical note and corrected an overfull line. Tectonic, visual QA, site PDF audit, and frozen locks passed. Claim released.
 
 - 2026-12-03 **READY FOR COORDINATOR: compound-wiretap-single-letter-disproof** (`d523e21`, `17b1390`, `214f048`). The source audit identifies a conditioning discrepancy in the frozen formula. The exact published unconditioned rate has a separate guarded MATCH theorem proving zero on the selector channel, where regularized strong secrecy capacity is at least one quarter. Lake, kernel replay, axiom audit, official solution replay, Tectonic, five-page visual QA, and site checks passed. `major-update` pending fresh referee and coordinator replay. Claims released.
 
