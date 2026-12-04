@@ -219,8 +219,8 @@ theorem selector_repeated_zeroLeakage {M n : ℕ} [NeZero M]
     exact selector_repeated_eve_bit s _ _
   rw [hA,hr,hprod,selector_prod_map,selector_map_id,mutualInfo_prod]
 
-/-- The original two-use construction preserves the outer code's average
-error exactly and has exact secrecy, without a rate-loss or asymptotic premise. -/
+/-- For either fixed state, the repeated-pair construction preserves the
+outer code's average error exactly for every outer codebook. -/
 theorem selector_repeated_error {M n : ℕ} [NeZero M]
     (enc : Fin M → Fin n → Bool) (dec : (Fin n → Option Bool) → Fin M) (s : Fin 2) :
     estErrorProb ((selectorTrial (selectorRepeatedLaw enc) s).map

@@ -1,4 +1,4 @@
-import InfoTheory.PaperProofs.CompoundWiretapSingleLetterDisproofSupport.SelectorCapacity
+import InfoTheory.PaperProofs.CompoundWiretapSingleLetterDisproofSupport.SelectorProjection
 import InfoTheory.PaperProofs.CompoundWiretapSingleLetterDisproofSupport.SelectorRepetition
 
 /-!
@@ -154,6 +154,29 @@ theorem selector_conditioned_zero : lkpsSingleLetterBound selectorChannel = 0 :=
   le_antisymm selectorWitnessBounds.1
     ((selector_gap.1.ge).trans (published_le_conditioned (by decide) selectorChannel))
 
+/-- On any nonempty input alphabet, observing a fair tagged choice of the
+two fixed binary eavesdropper projections forces both one-use bounds to zero. -/
+theorem projected_selector_one_use_zero {A : Type*} [Fintype A] [Nonempty A]
+    (a b : A → Fin 2) :
+    publishedSingleLetterBound (projectedSelector a b) = 0 ∧
+      lkpsSingleLetterBound (projectedSelector a b) = 0 := by
+  have hlo := published_nonneg (by decide) (projectedSelector a b)
+  have hcmp := published_le_conditioned (by decide) (projectedSelector a b)
+  have hhi := projected_selector_conditioned_le_zero a b
+  exact ⟨le_antisymm (hcmp.trans hhi) hlo,le_antisymm hhi (hlo.trans hcmp)⟩
+
+/-- A jointly surjective pair of binary projections has the exact selector
+gap, irrespective of the size of the physical input alphabet. -/
+theorem projected_selector_gap {A : Type*} [Fintype A]
+    (a b : A → Fin 2) (h : Function.Surjective (fun x => (a x,b x))) :
+    publishedSingleLetterBound (projectedSelector a b) = 0 ∧
+      lkpsSingleLetterBound (projectedSelector a b) = 0 ∧
+      compoundSecrecyCapacity (projectedSelector a b) = (1:ℝ)/2 := by
+  obtain ⟨x,-⟩ := h (0,0)
+  letI : Nonempty A := ⟨x⟩
+  obtain ⟨h1,h2⟩ := projected_selector_one_use_zero a b
+  exact ⟨h1,h2,(projected_selector_values a b h).1⟩
+
 end InfoTheory.PaperProofs.CompoundWiretapSingleLetterDisproof
 
 run_cmd do
@@ -172,7 +195,11 @@ run_cmd do
       ``InfoTheory.PaperProofs.CompoundWiretapSingleLetterDisproof.selector_repeated_bob_outerLaw,
       ``InfoTheory.PaperProofs.CompoundWiretapSingleLetterDisproof.selector_repeated_zeroLeakage,
       ``InfoTheory.PaperProofs.CompoundWiretapSingleLetterDisproof.selector_repeated_error,
-      ``InfoTheory.PaperProofs.CompoundWiretapSingleLetterDisproof.selector_repeated_achievable] do
+      ``InfoTheory.PaperProofs.CompoundWiretapSingleLetterDisproof.selector_repeated_achievable,
+      ``InfoTheory.PaperProofs.CompoundWiretapSingleLetterDisproof.selector_precompose_values,
+      ``InfoTheory.PaperProofs.CompoundWiretapSingleLetterDisproof.projected_selector_values,
+      ``InfoTheory.PaperProofs.CompoundWiretapSingleLetterDisproof.projected_selector_one_use_zero,
+      ``InfoTheory.PaperProofs.CompoundWiretapSingleLetterDisproof.projected_selector_gap] do
     let axioms ← Lean.collectAxioms result
     let extra := axioms.filter fun ax =>
       !#[``propext, ``Classical.choice, ``Quot.sound].contains ax

@@ -6,7 +6,7 @@ category: security-privacy
 review_rounds: 2
 last_reviewed: 2026-12-04
 verdict_summary: "Both LKPS one-use rates are zero and Lean proves the selector has exactly one half bit of regularized secrecy capacity per use. Two parallel erasure codes carry complementary shares and give perfect secrecy at every length. Chia and El Gamal established the general separation earlier under legitimate-channel uncertainty."
-next_steps: "Coordinator kernel replay and a fresh referee pass on exact capacity, the operational coding claims, and their relation to Chia–El Gamal and parallel secret splitting."
+next_steps: "Coordinator kernel replay and a fresh referee pass on exact capacity, the operational coding claims, the binary-projection corollary, and their relation to Chia–El Gamal and parallel secret splitting."
 tags: [compound-wiretap, strong-secrecy, multiletter, channel-prefixing, verified-counterexample]
 ---
 
@@ -28,6 +28,7 @@ tags: [compound-wiretap, strong-secrecy, multiletter, channel-prefixing, verifie
 | Eq. (5) and Theorem 1 proof, conditioned optimum $L_{\rm c}(W)=0$ | `selector_conditioned_zero`, via the tagged conditional mutual-information identity and the constant-prefix embedding | MATCH |
 | Sec. IV, repeated pair plus an arbitrary erasure code gives the exact half-erasure channel, unchanged average error and zero leakage at every even length | `selector_repeated_bob_outerLaw`, `selector_repeated_error`, `selector_repeated_zeroLeakage`, `selector_repeated_achievable` | MATCH |
 | Theorem 2, $C_{\rm s}(W)=1/2$ under (2) | `selector_capacity_exact`, `selector_trial_score_le`, `selector_parallel_achievable` | MATCH |
+| Corollary 1, all binary-projection selectors have $L=L_{\rm c}=0$, and jointly surjective ones have $C_{\rm s}=1/2$ | `projected_selector_one_use_zero`, `projected_selector_gap` | MATCH |
 | Eq. (2), operational interpretation of the regularized expression | Bjelaković–Boche–Sommerfeld, 2013, journal Lemma 5, Proposition 1 and Remark 2 | CITED |
 
 All listed Lean names are in `InfoTheory.PaperProofs.CompoundWiretapSingleLetterDisproof`.
@@ -97,7 +98,7 @@ Every printed proof re-checked. Eq. (5): `I(V;J|Q)=0` since `J` is independent o
 
 - **Prior art found (not cited in the submitted draft):** Y.-K. Chia and A. El Gamal, "Three-receiver broadcast channels with common and confidential messages," IEEE Trans. Inf. Theory 58(5):2748-2765, 2012 (read arXiv:0910.1407v4, Sec. I eq. (1), Sec. IV eq. (6), Example (Fig. 2), App. II). For two legitimate receivers and one eavesdropper — a compound wiretap channel in the LKPS sense, as LKPS themselves state (multicast with multiple eavesdroppers) — they prove `R_CK < 5/6` while the secrecy capacity is `5/6`, where `R_CK` is LKPS's one-use rate **with** time-sharing `Q`. With the standard weak-secrecy multi-letter converse and BBS, this already separates both the published LKPS rate and the frozen time-shared variant from the compound secrecy capacity. So the headline "the single-letter compound-wiretap expression is not the capacity" is known since 2009/2012.
 - **Also checked:** Khisti-Tchamkerten-Wornell, "Secure broadcasting," arXiv:cs/0702093v1, Sec. III-E (single-codebook rate (28) with `V=X` smaller than capacity for reversely degraded parallel channels; not a full LKPS separation). Goldfeld-Cuff-Permuter, GLOBECOM 2016 (AVWTC with type-constrained states), Sec. I and Remarks 6, 8: describes compound-WTC single-letterization as open and the worst-main/best-eavesdropper mismatch as the obstacle; no eavesdropper-only example. BBS Sec. 4.2 (CSI vs no-CSI gap, different phenomenon). Chia-El Gamal Sec. V (1 receiver, 2 eavesdroppers) treats separate equivocation rates and gives no strict gap of this kind. Searches: "compound wiretap one legitimate receiver multiple eavesdroppers single-letter strictly suboptimal", "one-receiver two-eavesdropper ... straightforward extension Csiszar-Korner strictly suboptimal", plus the previous round's searches.
-- **What is new:** the gap is driven by eavesdropper uncertainty alone with a single legitimate channel (so Chia-El Gamal's receiver-side indirect decoding cannot apply), both one-use rates are exactly zero while capacity is >= 1/4, and the example is minimal (two states, four inputs) and machine-checked. This is a genuine but modest increment; no capacity value, no upper bound, and no structural theorem accompany it. Hence `technical-note`.
+- **What is new:** the gap is driven by eavesdropper uncertainty alone with a single legitimate channel (so Chia-El Gamal's receiver-side indirect decoding cannot apply), both one-use rates are exactly zero while capacity is >= 1/4, and the four-input example is machine-checked. The referee's original four-input minimality claim is corrected in the Round 8 entry below. This is a genuine but modest increment; no capacity value, no upper bound, and no structural theorem accompany it. Hence `technical-note`.
 
 ### Fixes applied in this pass
 
@@ -118,14 +119,19 @@ Every printed proof re-checked. Eq. (5): `I(V;J|Q)=0` since `J` is independent o
 
 ## Lean campaign (2026-12-04, Round 8)
 
-The current paper-to-Lean map above supersedes the earlier maps. Every numbered statement from the referee revision is unchanged. New Theorem 2 determines the selector capacity. The two-use parity construction stays in Sections III and IV and now has a verified operational code law. The Section V code sends two erasure-code words simultaneously and subtracts the decoded shares. Both decoders are state independent.
+The current paper-to-Lean map above supersedes the earlier maps. Every numbered statement from the referee revision is unchanged. New Theorem 2 determines the selector capacity. The two-use parity construction stays in Sections III and IV and now has a verified operational code law. The Section V code sends two erasure-code words simultaneously and subtracts the decoded shares. Both decoders are state independent. Corollary 1 proves vanishing of the one-use bounds for arbitrary binary projections and transfers the exact capacity when all four pairs are realized.
 
 ### Faithfulness
 
 - Unfolding `selectorTrial` and `selectorTrial_pmf` gives the product of the physical rows in Eq. (4), on every block length and for any finite prefix law. Independently fair tags are drawn across uses. The eavesdropper state is fixed throughout the word. `pairCode` merely relabels pairs of binary digits and tagged outputs with `Fin 4`.
 - `selector_trial_score_le` bounds each fixed-state mutual information difference by $n/2$. Taking a minimum over legitimate outputs and a maximum over eavesdropper outputs can only decrease that bound. `selector_capacity_exact` uses the positive block lengths in Eq. (2).
 - `selector_parallel_achievable` uses a fresh key uniform modulo the actual message alphabet size. For every nonnegative rate below one half and every positive tolerance it gives a single encoder and decoder with the prescribed floor message count at every sufficiently large blocklength. The error is average over the uniform message. The leakage is zero separately in each fixed state. The capacity lower bound uses the resulting prefix with finite Fano, so the operational capacity identification still uses the cited coding theorem.
-- `selector_repeated_achievable` uses physical length $2n$ and the message count at physical rate $R$, namely $\max\{1,\lfloor2^{2nR}\rfloor\}$. The exact channel and leakage laws hold for any outer codebook. Padding one final use at odd lengths has a fixed eavesdropper observation and is an elementary consequence.
+- `selector_repeated_achievable` uses physical length $2n$ and the message count at physical rate $R$, namely $\max\{1,\lfloor2^{2nR}\rfloor\}$. The exact channel and leakage laws hold for any outer codebook. The manuscript also explains the constant-input padding step for odd lengths. This step is outside the Lean statements.
+- `projectedSelector` composes the physical input with the pair of binary maps and uses exactly the same channel row. `projected_selector_one_use_zero` only requires a finite nonempty alphabet. For `projected_selector_gap`, joint surjectivity lifts every possible pair word and hence the entire block objective, including the common auxiliary law.
+
+### Correction to the earlier referee report
+
+The original four-input minimality assertion was false and appeared only in this ledger. Restricting the selector to the three inputs $(0,0),(1,0),(0,1)$ still gives a strict gap. The verified one-use argument applies to any restriction. For a positive rate, send the first share codeword only in odd uses with the second coordinate fixed to zero, and send the second share codeword only in even uses with the first coordinate fixed to zero. Each receiver stream is a half-erasure channel. A fixed eavesdropper sees one full share codeword and zeros in the other slots. The parallel-share argument with this allocation achieves every rate below one quarter. This example corrects the historical claim and is outside the manuscript's numbered results.
 
 ### Cited hypotheses audit
 
@@ -141,10 +147,10 @@ I checked the [published BBS original](https://www.mathnet.ru/eng/ppi2104) and t
 
 ### Verification
 
-- Scoped umbrella build: 6,835 jobs passed. Separate `lake env leanchecker` calls passed on the umbrella, `SelectorModel`, `SelectorConverse`, `SelectorCoding`, `SelectorCapacity`, `SelectorRepetition`, and `InfoTheory.Solutions.WiretapChannelCompoundSecrecy`.
-- All fifteen headline `#print axioms` reports list only `propext`, `Classical.choice`, and `Quot.sound`. The guard covers those fifteen declarations. The only Solutions changes expose `pairCode`, `coord`, and `bob`. The official solution verifier passed both kernel replay and the exact frozen type check.
-- Tectonic compiled seven pages with zero errors, undefined references or citations, overfull boxes, and bookmark warnings. All 169 frozen statements match the lock.
+- Scoped umbrella build: 6,837 jobs passed. Separate `lake env leanchecker` calls passed on the umbrella, `SelectorModel`, `SelectorConverse`, `SelectorCoding`, `SelectorCapacity`, `SelectorRepetition`, `SelectorProjection`, and `InfoTheory.Solutions.WiretapChannelCompoundSecrecy`.
+- All nineteen headline `#print axioms` reports list only `propext`, `Classical.choice`, and `Quot.sound`. The guard covers those nineteen declarations. The only Solutions changes expose `pairCode`, `coord`, and `bob`. The official solution verifier passed both kernel replay and the exact frozen type check.
+- Tectonic compiled seven pages with zero errors, undefined references or citations, overfull boxes, and bookmark warnings. All 169 frozen statements match the lock. The source, bibliography, and isolated site builds passed.
 
 ### Remaining effort
 
-All numbered rows are MATCH or CITED. The coordinator replay and fresh referee pass remain.
+All numbered rows are MATCH or CITED. The coordinator replay and fresh referee pass remain. A separate Lean proof of the three-input example would take about 200–350 lines, mostly the odd/even word reindexing and lifting the complementary-share code through the restricted selector.

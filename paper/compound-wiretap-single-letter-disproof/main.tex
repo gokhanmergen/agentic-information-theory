@@ -13,6 +13,7 @@
 % IEEEtran's native theorem styling: italic head, colon, roman body (do NOT load amsthm)
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
 
 \title{A Two-State Compound Wiretap Channel with a Zero Single-Letter Bound}
 
@@ -335,11 +336,40 @@ and $\delta$ to zero gives $C_{\rm s}(W)\ge R$. Taking
 $R$ up to $1/2$ proves the equality.
 \end{IEEEproof}
 
+\section{Binary Projection Selectors}\label{sec:projection}
+
+\begin{corollary}\label{cor:projection}
+Let $\xi_0,\xi_1\colon\mathcal X\to\{0,1\}$ be any two functions
+on a finite nonempty input alphabet. Suppose the legitimate
+output is $(J,\xi_J(X))$ for a fresh independent fair tag $J$,
+and the eavesdropper observes $\xi_s(X)$ in fixed state $s$.
+Then $L=L_{\rm c}=0$. If $x\mapsto(\xi_0(x),\xi_1(x))$ is
+surjective onto $\{0,1\}^2$, then $C_{\rm s}=1/2$ bit per use.
+\end{corollary}
+
+\begin{IEEEproof}
+For any prefix or public conditioning law, push its input
+through the pair of projections. This leaves the joint law
+of the auxiliary variables and both outputs unchanged and
+gives the selector law~\eqref{eq:channel}. Hence every
+conditioned one-use objective is at most zero. A constant
+prefix and Lemma~\ref{lem:embed} give both zero optima.
+
+Likewise, applying the pair of projections at each input
+position preserves every block objective. Under
+surjectivity, choose one physical input for each of the four
+pairs. Applying these choices at every position lifts any
+selector input law, with the same auxiliaries and output laws.
+Thus $A_n$ agrees with that of~\eqref{eq:channel} for every
+$n$. Theorem~\ref{thm:exact} gives the capacity.
+\end{IEEEproof}
+
 \section*{Formal Verification}
 
 Lean~4 verifies Lemma~\ref{lem:embed}, the vanishing
 conditioned bound, and Theorems~\ref{thm:gap} and~\ref{thm:exact}
-for the regularized expression. It checks the code laws,
+for the regularized expression, and Corollary~\ref{cor:projection}.
+It checks the code laws,
 leakage, and reliability of the repeated-pair construction at
 even lengths and the parallel-share construction. The
 operational identification of the regularized expression uses
