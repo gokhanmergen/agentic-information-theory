@@ -13,10 +13,10 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| codex-wave-cascade | Cascade rate-distortion with side information | `attempts/cascade-rate-distortion-side-info/`, solution only if verified | 2026-12-03 |
+| codex-wave-li-medard | Balanced Boolean Li–Médard noise stability | `attempts/li-medard-conjecture/`, solution only if verified | 2026-12-03 |
+| codex-wave-mds | MDS length conjecture over non-prime fields | `attempts/mds-conjecture/`, solution only if verified | 2026-12-03 |
 | codex-wave-sbm | Multi-community stochastic block thresholds | `attempts/sbm-multi-community-threshold/`, solution only if verified | 2026-12-03 |
 | codex-wave-gaussian-md | Three-description Gaussian rate-distortion | `attempts/gaussian-multiple-descriptions-3/`, solution only if verified | 2026-12-03 |
-| codex-wave-regenerating | Exact-repair regenerating codes | `attempts/regenerating-codes-exact-repair/`, solution only if verified | 2026-12-03 |
 | codex-attack-interactive-compression | Linear external information compression | `attempts/interactive-info-complexity-compression/`, solution only if verified | 2026-12-03 |
 | codex-attack-async-mac | Partially asynchronous MAC capacity | `attempts/partially-asynchronous-mac/`, solution only if verified | 2026-12-03 |
 | codex-attack-noisy-circuits | Noisy circuit computation threshold | `attempts/von-neumann-noisy-circuit-threshold/`, solution only if verified | 2026-12-03 |
@@ -97,6 +97,10 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-03 codex-wave-cascade (`50d3396`, unrefereed). Optimized the full hybrid Cuff–Su–El Gamal inner bound at the erasure Wyner–Ziv corner and proved stability near it. Operational erasure tightness remains open. Claim released.
+
+- 2026-12-03 codex-wave-regenerating (`047b19f`, unrefereed). Generalized the conditional-copy converse to k below d and sharpened the bound for k=7,d=8. Shannon sufficiency remains open. Claim released.
 
 - 2026-12-03 codex-wave-union-closed (`b6bb3c3`, unrefereed). Characterized finite-copy coupled union laws and upward type classes by stochastic order, with an explicit denominator-free weighted reduction. Frankl’s half-frequency statement remains open. Claim released.
 
