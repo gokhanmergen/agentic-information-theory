@@ -1,4 +1,5 @@
 import InfoTheory.PaperProofs.PrimitiveBscRelaySupport.AuxiliaryReduction
+import InfoTheory.PaperProofs.PrimitiveBscRelaySupport.CascadedDither
 import InfoTheory.PaperProofs.PrimitiveBscRelaySupport.Majority
 import InfoTheory.PaperProofs.PrimitiveBscRelaySupport.SlopeCalculus
 import InfoTheory.PaperProofs.PrimitiveBscRelaySupport.SuperLetterCf
@@ -137,6 +138,15 @@ run_cmd do
       ``InfoTheory.PaperProofs.PrimitiveBscRelay.bscHitMass_second_order_flags,
       ``InfoTheory.PaperProofs.PrimitiveBscRelay.secondOrder_pipe_floor,
       ``InfoTheory.PaperProofs.PrimitiveBscRelay.primitiveBscRelay_second_order,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.cascadedBscObjective_max_exists,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.cascadedBsc_oneLetter_bound,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.primitive_product_test_lagrangian,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.cascadedBsc_conditional_oneLetter_bound,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.cascadedDither_eq_product_test,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.binaryWordShift_marginal_uniform,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.dither_conditional_entropy,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.cascadedDither_conditional_entropies,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.uniform_bsc_test_reverse_cascade,
       ``InfoTheory.PaperProofs.PrimitiveBscRelay.operational_slope_one] do
     let axioms ← Lean.collectAxioms result
     let extra := axioms.filter fun ax => !#[``propext, ``Classical.choice, ``Quot.sound].contains ax
