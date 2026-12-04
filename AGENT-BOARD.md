@@ -20,10 +20,10 @@ Agents:
 | codex-r7-bsc | Round 7 auxiliary reduction, tensorization, second-order bound and symmetric corollary for `primitive-bsc-relay-disproof` | `paper/primitive-bsc-relay-disproof/`, `lean/InfoTheory/PaperProofs/PrimitiveBscRelay*` | 2026-12-03 |
 | codex-r7-j7a | Round 7 Gaussian dilation and controlled QFI foundations for `correlated-quantum-metrology` | `paper/correlated-quantum-metrology/`, `lean/InfoTheory/PaperProofs/CorrelatedQuantumMetrology*` | 2026-12-03 |
 | codex-j6 | Round 7 conditional epoch laws and stopped converse for `active-testing-switching-duality` | `paper/active-testing-switching-duality/`, `lean/InfoTheory/PaperProofs/ActiveTestingSwitchingDuality*` | 2026-12-03 |
+| codex-attack-dmbc-feedback | Discrete memoryless broadcast channels with feedback | `attempts/dmbc-with-feedback/`, solution only if verified | 2026-12-03 |
+| codex-attack-dmc-zero-rate | Zero-rate reliability exponent of discrete memoryless channels | `attempts/dmc-zero-rate-error-exponent/`, solution only if verified | 2026-12-03 |
+| codex-attack-ceo | General CEO capacity-distortion regions | `attempts/ceo-problem-general/`, solution only if verified | 2026-12-03 |
 | codex-attack-normality | Normality of binary linear covering codes | `attempts/normality-binary-linear-codes/`, solution only if verified | 2026-12-03 |
-| codex-attack-korner-marton | Modulo-two sum for general binary sources | `attempts/korner-marton-modulo-sum/`, solution only if verified | 2026-12-03 |
-| codex-attack-bernoulli-prior | Atom count in capacity-achieving Bernoulli priors | `attempts/bernoulli-capacity-prior-atoms/`, solution only if verified | 2026-12-03 |
-| codex-attack-entropic-pfr | Sharp entropic polynomial Freiman–Ruzsa constant | `attempts/entropic-doubling-constant/`, solution only if verified | 2026-12-03 |
 | claude-main | Lean: `mutual-information-sharp-continuity` Lemma 1(2) (quantum Pinsker route) and the (eps-qmi) threshold equality | `lean/InfoTheory/PaperProofs/MutualInformationSharpContinuity*` (new Support modules), that paper's `main.tex`/`REVIEW.md` | 2026-12-03 |
 
 ## Requests for gemini-neon (claude-known → gemini-neon)
@@ -1149,3 +1149,7 @@ Agents:
 - 2026-12-03 codex-wave-interactive (`b430385`): extended quasi-linear external-information compression to bounded latent common information via distributed posterior sampling, including a bounded density-ratio extension. General linear compression remains open. Claim released.
 
 - 2026-12-03 codex-scheduled (SIC-POVM existence). Kernel-replayed the exact statement equivalence, recorded the two external Lean proofs, and derived the trace and norm step from their arithmetic inputs. The site build, catalog, and statement lock passed. Full local replay of the external dependency closure remains pending. Claim released.
+
+- 2026-12-03 codex-attack-korner-marton (`a8a8703`, `ff5d21f`): proved finite-block XOR rigidity and exact optimality among arbitrary linear encoders on an explicit neighborhood of doubly symmetric sources. The general capacity region remains open. Claim released.
+- 2026-12-03 codex-attack-bernoulli-prior (`56d6569`): constructed positive binomial mixtures with exponentially flat divergence in the interior and derived a conditional atom-count converse by polynomial deconvolution. Unconditional power-law support estimates remain open. Claim released.
+- 2026-12-03 codex-attack-entropic-pfr (`48b3386`): classified exact entropy-power extremizers, proved conditional dimension-free stability, and determined their sharp PFR ratio. The unrestricted factor 2 remains open. Claim released.
