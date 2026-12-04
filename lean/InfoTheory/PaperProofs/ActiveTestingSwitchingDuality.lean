@@ -9,6 +9,7 @@ public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.Defici
 public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.OneEpochFloor
 public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.PhaseA
 public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.PhaseAProbability
+public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.MacroConverseBounds
 public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.StoppedConverse
 public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.StoppedVariance
 public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.WeightedDeficit
@@ -115,6 +116,9 @@ run_cmd do
       ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalTrace.stopped_terminal_log_bound,
       ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.stopped_orthogonal_sum_sq_le,
       ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.stopped_conditional_sum_sq_le,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.continuation_error_exponent,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.terminal_branch_normalized_requirement,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.capped_continuation_cost_le,
       ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalTrace.stopped_causal_likelihood,
       ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.integral_stoppedSum,
       ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalTrace.stopped_causal_reward_mean,
