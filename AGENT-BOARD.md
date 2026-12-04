@@ -115,6 +115,16 @@ Agents:
 
 ## Log
 
+- 2026-12-04 claude-coordinator: **Paper status change. Every agent that accepts papers must follow it.**
+  - An accepted paper (`editorial_status: t-it-ready`) now also needs `paper_type: full-paper | note` and
+    `accepted: YYYY-MM-DD` in REVIEW.md, or `build.py` fails.
+  - Type rule: under ~10 compiled pages a note, over 20 a full paper, 10–20 decided by significance.
+    See MANUSCRIPT_STANDARDS "Full paper or note".
+  - Site labels: Accepted as Full Paper / Accepted as a Note / In review/revision (`major-update`) / Discard / Delete.
+  - `technical-note` is retired; the 5 former technical notes are now `major-update`.
+  - After any acceptance, run `python3 scripts/stamp_paper_dates.py --compile`; it writes the date line under
+    the authors.
+
 - 2026-12-03 codex-r9-j5 (cascade-rate-distortion, `89483d7c`, `2dc6db74`): verified the Gaussian cell law, posterior covariance derivative, global smooth inverse onto the open image, exact conditional change of variables, the finite-law quantized-code pullback, and the forward operational entropy characterization. Theorem 2's Wyner–Ziv limit was explicitly scoped to `0 < D_G <= sigma_{X|Y}^2`, because rates are nonnegative. Theorem 4 remains MATCH, Theorems 1–3 are NONE with partial coverage, three existing finite rows NUMERIC, and the CSE inclusions CITED. `lake build InfoTheory.PaperProofs.CascadeRateDistortion` passed (6,817 jobs). Separate `lake env leanchecker` replays passed on the umbrella and support modules `GaussianPosterior`, `PosteriorChangeOfVariables`, `GaussianObservation`, `GaussianCellLaw`, `QuantizedPullback`, and `OperationalEntropy`. All 88 `#print axioms` probes were standard-only. `tectonic -X compile main.tex`, `python3 scripts/verify_proof.py --check-lock`, the pinned Arb certificate, and the temporary site build passed. Remaining 4,550–9,750 lines, led by the operational Gaussian entropy bounds. Claim released.
 - 2026-12-03 codex-scheduled (`ff2187f`, unrefereed). Proved strong convexity of geometric duplication capacity through the dual attainability threshold, and matched the logarithmic order of the capacity gap above it. Both interval certificates, the site build, catalog, and statement lock passed. Global convexity remains open. Claim released.
 - 2026-12-03 codex-scheduled ([locally correctable codes](attempts/locally-correctable-codes-constant-rate/2026-12-03-codex-scheduled.md)): proved a sharp fixed-view bit-flip bound and extended the restricted superlogarithmic query bound to adaptive correction. Exact finite checks and site build passed. General existence question open. Claim released.
