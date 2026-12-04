@@ -5,8 +5,8 @@ target_venue: "AI (Agentic) Trans. Inf. Theory (Full Paper)"
 category: quantum-info
 review_rounds: 2
 last_reviewed: 2026-12-03
-verdict_summary: "Both bounds of the adaptive Stinespring lemma are kernel verified for the physical channels on mixed inputs with retained noiseless ancillas. The variational optimization, recovery, limits, and spectral results remain."
-next_steps: "Specialize the verified physical bounds to Gaussian dephasing, evaluate the two variational duals, and prove the recovery and endpoint limits."
+verdict_summary: "Both physical bounds of the adaptive Stinespring lemma, both fixed-gauge Gaussian QFI bounds, and the Ramsey block choice are kernel verified. Variational optimization, recovery, limits, and spectral results remain."
+next_steps: "Evaluate the two variational duals, identify the physical tagged recovery with its logical coherence, and prove the endpoint limits."
 tags: [quantum-metrology, quantum-fisher-information, correlated-noise, quantum-error-correction, schur-hadamard, minimax-duality]
 ---
 
@@ -836,3 +836,51 @@ The Lean invocations ran through the shared machine-wide gate.
 `tectonic -X compile main.tex` had no errors, unresolved references
 or citations, or overfull boxes. The source, bibliography, isolated
 site build and all 169 frozen-statement locks passed.
+
+### Physical Gaussian bounds and Ramsey rounding
+
+The continuation establishes `gaugedGaussianRows_marginalMap` and
+`gaugedGaussianRows_channelWithAncilla`, identifying the actual Gaussian
+matrix channel on every retained block. `gaugedGaussianProtocol_eq_diagonalControlledOutput`
+then identifies every controlled step. The frequency derivatives have
+the original Gaussian operator moments because the coordinate
+`Lp` row map is an isometry. `norm_shiftedSpinGaussianSignal` uses all
+spin configurations in any chosen order and gives the exact norm
+of the shifted Hamiltonian.
+
+| Numbered result | Current Lean coverage | Verdict |
+|---|---|---|
+| Lemma 1 | `stinespringMUseAdaptive_information_le`, `parallelChannelWithAncilla_information_le`. | MATCH |
+| Theorem 1 | `spinGaussianAdaptive_information_le` and `spinGaussianSingleInterrogation_information_le` prove the gauge-wise physical converses. `ramseyBlockCount_information_lower_bound` proves the exact ceiling choice in the Ramsey calculation. The full dual optimization, code and recovery, spin-squeezing lower bound, and endpoint limits remain. | NONE |
+| Proposition 1 | Row-sum and scalar reductions verified. Invariant-block reduction and spectral comparison remain. | NONE |
+| Theorem 2 | Zero-amplitude criterion verified. Operator distance, physical recovery and QFI bounds remain. | NONE |
+| Corollary 1 | Staggered covariance verified. The criterion and achievability use Theorem 2. | NONE |
+| Proposition 2 | Congruence kernel, line projection, box optimum and QFI coefficient remain. | NONE |
+
+The adaptive bound controls the SLD information of each finite retained
+output at total time $t=M\tau$, for arbitrary parameter-independent CPTP
+controls and arbitrary mixed input, by
+$(\sqrt{t\sum_k\alpha_k^2}+2t\sum_i|g_i-\sqrt\gamma(A\alpha)_i|)^2$.
+The single-interrogation bound is
+$t\sum_k\alpha_k^2+4t^2(\sum_i|g_i-\sqrt\gamma(A\alpha)_i|)^2$.
+The Ramsey theorem takes $x=4\Gamma t\ge0$ and the exact
+$m=\max(1,\lceil x\rceil)$, and proves
+$4\Omega^2t^2 e^{-x/m}/m\ge e^{-1}4\Omega^2t^2/(1+x)$.
+No additional published assumption enters these declarations. The
+general-outcome Braunstein–Caves citation remains as audited above.
+
+**Updated remaining effort.** Theorem 1 is approximately 1,200–2,250
+Lean lines. The total is approximately 3,960–6,850. The next dependencies
+are the two attained box-dual identities and the physical tagged CPTP
+recovery. The frequency derivative through repeated recovery and the
+raised-cosine memory-state calculation remain the hardest steps of
+Theorem 1.
+
+`lake build InfoTheory.PaperProofs.CorrelatedQuantumMetrology` completed
+6,849 jobs. `lake env leanchecker` exited zero for the umbrella and for
+`CorrelatedQuantumMetrologySupport.GaussianProtocol`,
+`.SpinGaussianBounds`, and `.RamseyBlocks`, each through the shared
+gate. All 119 explicit axiom reports and the guard were standard-only.
+Tectonic recorded zero errors, undefined references or citations, and
+overfull boxes. The 17-entry bibliography, source, isolated site build,
+and all 169 frozen-statement locks passed.

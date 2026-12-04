@@ -3,10 +3,10 @@ paper: exact-common-information-nonattainment
 editorial_status: major-update
 target_venue: "AI (Agentic) Trans. Inf. Theory (Note, in review)"
 category: source-coding
-review_rounds: 2
-last_reviewed: 2026-12-01
-verdict_summary: "Round 4 (2026-12-03): restructured as a ~10-page note whose stated results are exactly the Lean-verified SBES(3/4) theorems; general-e extensions, a sharper chain-rule lower bound and the rate form are labelled remarks (not formally verified). Mathematically sound, but significance is modest: non-attainment also follows in a few lines from published one-letter values plus an elementary chain inequality (Remark 2)."
-next_steps: "Fresh-context referee pass on the Round 4 note (check the gate map below, Remark 2, and the significance question); coordinator replay of lake build / leanchecker / #print axioms for InfoTheory.Solutions.CommonInformationExactVsWyner (the module has no trailing run_cmd axiom guard; adding one is outside the paper directory); then decide note acceptance and restamp the date line."
+review_rounds: 3
+last_reviewed: 2026-12-03
+verdict_summary: "Round 5 (2026-12-03): revised after a fresh-context referee (MAJOR REVISION on significance, no math errors). The main Lean-verified theorem is now the uniform chain bound G1(P^n) >= G1(P) + (n-1)h(3/4) for SBES(3/4); with the Lean-verified one-letter gap G1(P) >= h(3/4) + 1/(512 ln 2), the total excess is >= 0.0028 bits at every n (>= 0.188 with the cited KLE value), bracketed against the O(log n) shell-covering achievability. 11-page note; every numbered result maps to a Lean declaration or a citation."
+next_steps: "Fresh-context referee pass on the Round 5 revision (check the new gate map, Theorem 1 Step 2, Lemma 4 at n=1, and whether a constant-vs-log-n bracket suffices for a note); coordinator replay of lake build / leanchecker / #print axioms for InfoTheory.PaperProofs.ExactCommonInformationNonattainment and InfoTheory.Solutions.CommonInformationExactVsWyner (both now end in run_cmd axiom guards); then decide note acceptance."
 tags: [common-information, exact-common-information, lean4, finite-blocklength, note]
 ---
 
@@ -137,3 +137,133 @@ Unrefereed internal attempts (2026-12-02 and 2026-12-03) claim stronger, not-yet
 1. The Solutions module has no trailing `run_cmd` axiom guard, which MANUSCRIPT_STANDARDS §1.6 requires. The verifier's axiom audit covers it, but adding the guard is outside this paper directory.
 2. Significance judgment. Given Remark 2, the referee should decide whether the formally verified Pinsker route, together with the explicit achievability bound, is enough for a note.
 3. The `% PAPER-DATE` line still reads "Draft of December 1, 2026" (left untouched as instructed). Restamp it after the status decision.
+
+## Round 5 — Uniform excess bound (2026-12-03)
+
+Author/editor pass (Claude Opus 5.5), responding to a fresh-context referee report on the Round 4 note. That report found no mathematical errors but returned MAJOR REVISION on significance: the Lean headline (old Theorem 1, $\frac1nG_1(P^{\otimes n})>h(3/4)$ with an exponentially vanishing gap $c(n)$) was weaker than a few-line chain argument. This round formalizes the chain argument and makes it the main theorem. `editorial_status` is unchanged.
+
+### The conditional-independence step (referee's step (ii)) — checked before formalizing
+
+Claim: for a finite coupling $Q$ of $P^{\otimes n}$ and a tail value $z=(x',y')$ with $Q_Z(z)>0$, the conditional law $R_z$ of $(X_1,Y_1,W)$ given $Z=z$ is a coupling of $P$. It holds, and it does not need the product structure for the conditional-independence part. By $I(X^n;Y^n\mid W)=0$, $Q(x,y,w)=f(x,w)g(y,w)$; hence $R_z(a,b,w)=[f((a,x'),w)/Q_Z(z)]\cdot g((b,y'),w)$ factorizes in $(a,b)$ for each $w$, so $X_1\perp Y_1\mid W$ under $R_z$ (this is weak union for the conditional-independence relation). The product structure is used only for the marginal: $\sum_wR_z(a,b,w)=P^{\otimes n}((a,x'),(b,y'))/P^{\otimes m}(z)=P(a,b)$. Marginalizing the tail (referee's step (i)) factorizes the same way: $Q_{ZW}(x',y',w)=(\sum_af((a,x'),w))(\sum_bg((b,y'),w))$. Both are now Lean theorems (`tailTriple_condMutualInfo`, `firstGiven_condMutualInfo`), so no claim was weakened.
+
+### What changed
+
+**Lean.**
+- New paper module `lean/InfoTheory/PaperProofs/ExactCommonInformationNonattainment.lean`, namespace `InfoTheory.PaperProofs.ExactCommonInformationNonattainment`, ending in a `run_cmd` axiom guard over 21 declarations. No `sorry`, `admit`, `axiom` or `native_decide`. Before adding lemmas I grepped `Known/` and `Bridge/`. Reused: `condMutualInfo_eq_zero_iff` and `condIndepDist` (Bridge), and `map_xz_pmf`, `map_yz_pmf` and `map_z_pmf` (Known). There was no factorization criterion for `condMutualInfo = 0`, no `(X,Y)`-marginal pmf lemma for triples and no first-letter split of `bipartitePower`; these are added locally under the paper namespace, so there are no `Known`/`Bridge` name collisions.
+- `lean/InfoTheory/Solutions/CommonInformationExactVsWyner.lean`:
+  - Made the helpers the paper module needs public: `probDist_ext`, `condDist`, `condEntropy_eq_sum_condDist`, `exactCommonInfoSingle_set_nonempty`, `exactCommonInfoSingle_nonneg`, `sbesPmf`, `sbes`, `sbes_support_cond`, `sbes_pmf_of_mem`, `shannonEntropy_sbes`, `shannonEntropy_bipartitePower`, `sbes_cond_entropy_le_n`, `sbes_finite_n_strict_lower_bound`, `sbes_exactCommonInfoSingle_le` and `sbes_exactCommonInfo_le`.
+  - Exposed the internal constant: new `sbesPinskerConst n` (the former `let c`) and `sbes_finite_n_lower_bound_explicit` ($0<c(n)$ and $n\,h(3/4)+c(n)\le G_1(P^{\otimes n})$). `sbes_finite_n_strict_lower_bound` is now a three-line corollary. The proof body is otherwise unchanged.
+  - Added a trailing `run_cmd` axiom guard. This resolves Round 4 open item 1.
+  - The frozen `Problems/` file, Core, Bridge and Known are untouched.
+- `PaperProofs` modules are not registered in any aggregator: `lean/InfoTheory.lean` does not import them, and CI builds only `Solutions` via `verify_proof.py` plus an explicit list of supplementary Solutions modules. The new module follows the existing PaperProofs convention (stand-alone, built by name).
+
+**Manuscript** (`main.tex`, 11 pages):
+- Title: "Exact Common Information Need Not Be Attained at Any Finite Blocklength".
+- Main theorem (Theorem 1) is now the uniform chain bound $G_1(P^{\otimes n})\ge G_1(P)+(n-1)h(\frac34)$, proved in three steps that mirror the Lean proof.
+- The Pinsker argument is kept only at $n=1$, as Lemma 4: $G_1(P)\ge h(\frac34)+1/(512\ln2)$, with $1/(512\ln 2)>1/355>0.0028$. The blocklength-$n$ version with its exponentially small $c(n)$ is mentioned in one sentence; it is also in Lean.
+- Corollary 1 gives the uniform excess, at least $0.0028$ bits for every $n$, and its per-letter form.
+- Corollary 2: $G(P)=h(\frac34)<\frac1nG_1(P^{\otimes n})$. The value $G=h(3/4)$ is now a Lean-backed statement (`sbes_exactCommonInfo_eq`). It replaces the old unbacked sentence "Theorem 1 also gives $G\ge h(3/4)$".
+- New Lemma 1: $I(A;B\mid C)=0$ if and only if the pmf factorizes. It is used in Theorem 1.
+- The open question is restated as a constant-versus-$\Theta(\log n)$ bracket on the total excess. The lower end is $1/(512\ln2)$ (Lean) or $1-h(\frac34)>0.188$ (Remark 1, from KLE's $G_1=1$, not formally verified). The upper end is $5\log n+10+2n(7/8)^n$ (Remark 3, from Theorem 2 with $\delta=1/n$, not formally verified). The Discussion notes that $5\log n+10$ does not depend on $e$.
+- Intro endpoint fixed: KLE's strict $G_1>C_W$ holds for $e\in(\frac12,1)$, since equality holds at $e=1$.
+- Remarks:
+  - Old Remarks 1 and 2 are merged into Remark 2 (general $e$, not formally verified). It now notes $H(P_e)=1+h(e)$ and that the chain proof of Theorem 1 transfers to all $e$, and it keeps the general $G_1(X^n;Y^n)\ge G_1+(n-1)C_W$ via Wyner tensorization.
+  - New Remark 1: the KLE constant.
+  - Old Remark 3 is now in total-excess form.
+- Citations:
+  - KLE is cited as the arXiv extended version (`KLE2014arxiv`, arXiv:1402.0062v1) wherever its numbering is used: Example 1, Prop. 3, Theorem 1, Prop. 5, App. A and App. B.
+  - The ISIT entry is kept because the introduction cites it.
+  - I downloaded and re-checked the numbering in v1 this round: App. A "Computing $G(X;Y)$ for SBES", App. B "Subadditivity of $G(X^n;Y^n)$", Prop. 3 $G\ge J$, Prop. 5 cardinality $|\mathcal W|\le|\mathcal X||\mathcal Y|$, Example 1 $G=\min\{1,H(p)+1-p\}$ and the $J$ values, Theorem 1 $G=J$ for SBES.
+- Abstract: rewritten, 238 words, with no displays or citations.
+- The `% PAPER-DATE` line now reads "Draft of December 3, 2026", matching `last_reviewed`.
+- No repository, path or agent-log references appear in `main.tex`.
+
+### Paper → Lean gate map (Round 5)
+
+PaperProofs names are in `InfoTheory.PaperProofs.ExactCommonInformationNonattainment`, and Solutions names are in `InfoTheory.Solutions.CommonInformationExactVsWyner`. Definitions were unfolded against `Core/SourceCoding.lean`: `exactCommonInfoSingle` is the `sInf` over `Fin kW` couplings with `condMutualInfo = 0`, and `exactCommonInfo` is the `sInf` over $n>0$ of $G_1(P^{\otimes n})/n$.
+
+| Paper item | Lean declaration(s) | Verdict |
+|---|---|---|
+| Lemma 1: $I(A;B\mid C)=0$ iff $Q=f(a,c)g(b,c)$, with $f,g$ real | PaperProofs `condMutualInfo_eq_zero_of_factor`, `factor_of_condMutualInfo_eq_zero` | MATCH |
+| Lemma 2: $H(P)=1+h(3/4)$ and $H(P^{\otimes n})=nH(P)$ | Solutions `shannonEntropy_sbes`, `shannonEntropy_bipartitePower` | MATCH |
+| Lemma 3: per-atom $H(X^n,Y^n\mid W=w)\le n$ for $n\ge0$, and the averaged form | Solutions `sbes_cond_entropy_le_n`; PaperProofs `sbes_condEntropy_le_n` | MATCH |
+| **Theorem 1**: $G_1(P^{\otimes n})\ge G_1(P)+(n-1)h(3/4)$ for $n\ge1$ | PaperProofs `sbes_uniform_excess` (via `sbes_chain_lower_bound`) | MATCH |
+| Thm 1, Step 1 (tail is a coupling of $P^{\otimes m}$; $H(Z\mid W)\le m$; $H(Z)=m(1+h)$) | `tailW_fst`, `tailTriple_marginal`, `tailTriple_condMutualInfo`, `sbes_condEntropy_le_n` | MATCH |
+| Thm 1, Step 2 ($R_z$ is a coupling of $P$; $H(W\mid Z)\ge G_1(P)$) | `firstGiven_marginal`, `firstGiven_condMutualInfo`, `firstGiven_map_w`, `condEntropy_wTail_ge` | MATCH |
+| Thm 1, Step 3 (chain identity) | `chain_entropy_bound` | MATCH |
+| Lemma 4: $G_1(P)\ge h(3/4)+1/(512\ln2)$, and $1/(512\ln2)>1/355>0.0028$ | `sbes_single_letter_lower_bound`, from Solutions `sbes_finite_n_lower_bound_explicit` at $n=1$, `sbesPinskerConst_one_ge` and `exactCommonInfoSingle_bipartitePower_one_le` (relabelling $P^{\otimes1}\cong P$); `sbes_const_gt`, `sbes_const_gt_decimal` | MATCH |
+| Sentence after Lemma 4 (blocklength-$n$ Pinsker bound with explicit $c(n)>0$) | Solutions `sbes_finite_n_lower_bound_explicit`, `sbesPinskerConst` | MATCH ("decays exponentially" is an unnumbered observation: $c(n)\le(1/8)^{2n}/(8\ln2)$) |
+| Corollary 1: $G_1(P^{\otimes n})-nh\ge G_1(P)-h\ge1/(512\ln2)>0.0028$, and $\frac1nG_1\ge h+1/(512n\ln2)$ | `sbes_uniform_excess`, `sbes_single_letter_lower_bound`, `sbes_excess_ge_const`, `sbes_uniform_excess_pos`, `sbes_per_letter_excess`, `sbes_const_gt_decimal` | MATCH |
+| Shell facts $\lvert S_k\rvert=\binom nk2^n\le4^n$, shell pmf, eq. (9) | Solutions `card_shell`, `card_shell_le_four_pow`, `bipartitePower_sbes_pmf_of_mem_shell` | MATCH (text facts) |
+| Rectangle counts, eqs. (10)–(11) | Solutions `card_rectIndex`, `card_rectA`, `card_rectB`, `card_covering_rects`, `choose_mul_symm`, `central_choose_lower`, `rectProb` | MATCH (text facts) |
+| Lemma 5 (MGF covering, $M_k\ge1$) | Solutions `exists_good_rect_covering` (with `rectCount`) | MATCH |
+| Lemma 6 (shell product-mixture decomposition) | Solutions `exists_shell_decomposition` | MATCH |
+| Lemma 7 ($\E\log\binom nK\le nh(3/4)$, $\Pr(2K>n)\le(7/8)^n$) | Solutions `binDist_expect_log2_choose`, `binDist_tail_le` | MATCH |
+| Theorem 2 (finite-$n$ upper bound) | Solutions `sbes_exactCommonInfoSingle_le` | MATCH |
+| Corollary 2: $G=h(3/4)<\frac1nG_1$ for all $n\ge1$ (non-attainment) | PaperProofs `sbes_exactCommonInfo_eq`, `sbes_per_letter_excess`; Solutions `sbes_exactCommonInfo_le`, `sbes_finite_n_strict_lower_bound`, `disproof` | MATCH |
+| Eq. (5): $C_W$, $G_1$ and $G$ of SBES($e$) | KLE arXiv:1402.0062v1, Example 1, Prop. 3, Theorem 1, App. A | CITED |
+| Cardinality bound / min = inf; subadditivity | KLE v1 Prop. 5; App. B | CITED |
+| Pinsker (eq. (6)) | Cover–Thomas Lemma 11.6.1 | CITED |
+| Remark 1 (constant $1-h(3/4)>0.188$ from KLE's $G_1(P)=1$) | Theorem 1 + cited eq. (5) | REMARK (explicitly says it rests on the cited computation and is not formally verified) |
+| Remark 2 (general $e$; $G_1+(n-1)C_W$; attainment for $e\le\frac12$ and $e=1$) | — | REMARK (labelled not formally verified) |
+| Remark 3 ($G_1-nh\le5\log n+10+2n(7/8)^n$) | — | REMARK (labelled not formally verified) |
+| Discussion bracket | Corollary 1 + Remarks 1–3 | REMARK-level text |
+
+No NUMERIC items. No stated result is stronger than its Lean counterpart.
+
+### Commands run and outputs
+
+Lean jobs ran one at a time through the shared lane gate (`/tmp/agentic-r8-lean-gate.sh`), with `export PATH=$HOME/.elan/bin:$PATH`, from `lean/` unless noted.
+
+```
+$ lake build InfoTheory.Solutions.CommonInformationExactVsWyner
+✔ [6416/6417] Built InfoTheory.Solutions.CommonInformationExactVsWyner (19s)
+Build completed successfully (6417 jobs).
+
+$ lake build InfoTheory.PaperProofs.ExactCommonInformationNonattainment
+⚠ [6420/6421] Built InfoTheory.PaperProofs.ExactCommonInformationNonattainment (21s)
+Build completed successfully (6421 jobs).
+# the only warning for this module is the generic Mathlib "designed for use with the module
+# system" import notice that every module in the repo gets; 0 diagnostics at
+# ExactCommonInformationNonattainment.lean:<line>.
+
+$ lake env leanchecker InfoTheory.PaperProofs.ExactCommonInformationNonattainment
+(exit 0, no output)
+$ lake env leanchecker InfoTheory.Solutions.CommonInformationExactVsWyner
+(exit 0, no output)
+
+$ lake env lean Axioms.lean        # #print axioms on the declarations below
+sbes_uniform_excess, sbes_chain_lower_bound, sbes_condEntropy_le_n,
+condMutualInfo_eq_zero_of_factor, factor_of_condMutualInfo_eq_zero,
+exactCommonInfoSingle_bipartitePower_one_le, sbes_single_letter_lower_bound,
+sbes_single_letter_gt, sbes_excess_ge_const, sbes_uniform_excess_pos,
+sbes_per_letter_excess, sbes_exactCommonInfo_eq, sbes_const_gt, sbes_const_gt_decimal,
+Solutions.sbes_finite_n_lower_bound_explicit, Solutions.disproof
+  -> each: depends on axioms: [propext, Classical.choice, Quot.sound]   (no sorryAx)
+
+# repo root
+$ python3 scripts/verify_proof.py --verify common-information-exact-vs-wyner
+VERIFIED common-information-exact-vs-wyner: OK disproof of InfoTheory.Problems.CommonInformationExactVsWyner.Statement; axioms: #[propext, Quot.sound, Classical.choice] (leanchecker + CheckSolution passed)
+$ python3 scripts/verify_proof.py --check-lock
+STATEMENT LOCK CHECK PASSED: 169 frozen files match SHA-256 hashes.
+
+# paper directory
+$ tectonic -X compile main.tex
+exit 0; 0 errors, 0 undefined references/citations, 0 overfull hboxes; 11 pages.
+All 13 .bib entries are cited. Auxiliary files removed.
+```
+
+Both modules also end in `run_cmd` guards, so `lake build` itself fails if any non-standard axiom appears.
+
+### Significance after this round
+
+- The headline result is now a uniform-in-$n$ excess, $G_1(P^{\otimes n})-nG(P)\ge1/(512\ln2)$, which is fully machine-checked.
+- With the published one-letter value, the lower end is $1-h(3/4)\approx0.1887$. Against the explicit $O(\log n)$ achievability, this brackets the finite-blocklength overhead between a constant and $O(\log n)$.
+- The chain inequality and its general-source form $G_1(X^n;Y^n)\ge G_1+(n-1)C_W$ are elementary. Their value is in settling the attainment question cleanly and in the reduction "attainment iff $G_1=C_W$" for sources with $G=C_W$ (Remark 2, not formally verified).
+- Whether this suffices for a note is for the next referee and the coordinator.
+
+### Open items for the coordinator/referee
+
+1. Fresh referee pass on Theorem 1 (especially Step 2) and on Lemma 4 at $n=1$, plus independent replay of the commands above.
+2. Remark 2's general-$e$ and general-source statements remain unformalized. Formalizing the general-source chain inequality would need Wyner tensorization in Lean, which is not available in `Bridge/`.
+3. The stronger constant $1-h(3/4)$ would follow from a Lean proof of $G_1(P)=1$ (the KLE App. A case analysis). It was not attempted this round; Lemma 4 is the formal substitute.
