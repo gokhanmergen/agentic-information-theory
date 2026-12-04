@@ -12,7 +12,8 @@ status: unverified
 I checked the unconditional existence statements in the two external Lean
 developments against the catalog proposition and the scope of the
 arithmetic manuscript. I also extended the sparse-support obstruction to
-dimensions $15,19,23,27,35$ by an exact finite enumeration.
+dimensions $15,19,23,27,31,35$ by an exact finite enumeration and
+integer elimination on phase congruences.
 
 ## Approach
 
@@ -31,10 +32,11 @@ that can be tested without choosing any complex phases.
    frozen proposition, as does Ozols's projector theorem. The arithmetic
    route in [3, §9.2] asserts Weyl–Heisenberg SIC existence, which implies
    the same proposition.
-2. **[proved]** In each dimension $d\in\{15,19,23,27,35\}$, a cyclic
+2. **[proved]** In each dimension $d\in\{15,19,23,27,31,35\}$, a cyclic
    Weyl–Heisenberg SIC fiducial must have at least $(d+3)/2$ nonzero
    coordinates in the standard shift-and-modulation basis. The proof
-   uses exhaustive integer checks of the finite support patterns.
+   uses exhaustive support checks and, in dimension $31$, integer
+   elimination on necessary phase constraints.
 
 ## Details
 
@@ -109,6 +111,20 @@ Replacing $u$ by $-u$ does not change an intersection count.
 Also, $A\cap(A-a)$ translates to $A\cap(A+a)$, so the checked
 $a$ exhaust the possible distinct tests.
 
+In dimension $31$, write $\psi_x=|\psi_x|e^{i\pi\theta_x}$ for
+$x\in A$. If the autocorrelation at $(a,u)$ has exactly two nonzero
+terms, at indices $x,y$, the terms have equal magnitude by support
+saturation. Their phases must differ by $\pi$ modulo $2\pi$.
+The term at $x$ has phase divided by $\pi$ equal to
+$$
+ g_x=-\theta_x+\theta_{x-a}+\theta_{x-u}-\theta_{x-u-a}.
+$$
+Thus $g_x-g_y\equiv1\pmod{2}$. These are linear congruences on
+the real phases with integer coefficient rows. An integer linear
+combination yielding a zero coefficient row with odd right-hand
+side is an exact contradiction. The second check below finds
+such a row for every one of the $96$ remaining supports.
+
 ## Verification
 
 I compared the theorem declarations to the frozen Lean source and read
@@ -162,11 +178,66 @@ int main() {
                         break;
                     }
             }
-            if (passes) ++survivors;
+            if (passes) {
+                ++survivors;
+                if (d == 31)
+                    std::fprintf(stderr, "%llu\n", static_cast<unsigned long long>(support));
+            }
         }
         std::printf("%d %u %u\n", d, difference_sets, survivors);
     }
 }
+```
+
+Compile the program with `c++ -std=c++20 -O3 check.cpp -o check`
+and run `./check 2> sic31-supports.txt` to obtain the table and
+the $96$ support masks for the next test. Save the following as
+`phase.py` and run `python3 phase.py sic31-supports.txt`.
+It returns `96`. Each elimination step subtracts an integer
+multiple of one row from another or exchanges their order, so
+it preserves every necessary congruence. No numerical phase
+approximation is used.
+
+```python
+from pathlib import Path
+import sys
+
+d = 31
+support_masks = [int(line) for line in Path(sys.argv[1]).read_text().splitlines()]
+assert len(set(support_masks)) == len(support_masks) == 96
+rejected = 0
+for mask in support_masks:
+    support = [x for x in range(d) if (mask >> x) & 1]
+    indices = {x: j for j, x in enumerate(support)}
+    rows = []
+    for a in range(1, d // 2 + 1):
+        overlap = {x for x in support if (x - a) % d in indices}
+        for u in range(1, d // 2 + 1):
+            positions = sorted(x for x in overlap if (x - u) % d in overlap)
+            if len(positions) != 2:
+                continue
+            row = [0] * len(support) + [1]
+            for x, sign in zip(positions, (1, -1)):
+                for offset, coefficient in ((0, -1), (a, 1), (u, 1), (a + u, -1)):
+                    row[indices[(x - offset) % d]] += sign * coefficient
+            rows.append(row)
+
+    pivot = 0
+    for col in range(len(support)):
+        first_nonzero = next((i for i in range(pivot, len(rows)) if rows[i][col]), None)
+        if first_nonzero is None:
+            continue
+        rows[pivot], rows[first_nonzero] = rows[first_nonzero], rows[pivot]
+        for i in range(pivot + 1, len(rows)):
+            while rows[i][col]:
+                quotient = rows[pivot][col] // rows[i][col]
+                rows[pivot] = [a - quotient * b for a, b in zip(rows[pivot], rows[i])]
+                rows[pivot], rows[i] = rows[i], rows[pivot]
+        pivot += 1
+    assert all(not any(row[:-1]) for row in rows[pivot:])
+    assert any(row[-1] % 2 for row in rows[pivot:])
+    rejected += 1
+print(rejected)
 ```
 
 I checked the Weyl–Heisenberg overlap formulation in [1] and searched
@@ -181,9 +252,8 @@ primary sources consulted.
 
 The difference-set condition alone allows equality in dimensions
 $15,19,23,31,35$. In dimension $31$, some candidates survive the
-unique-difference test as well. Their translate autocorrelations
-have several possibly cancelling terms, and this check leaves
-their phase feasibility unresolved.
+unique-difference test as well. The autocorrelations with two nonzero terms
+force incompatible phase congruences and exclude all of those supports.
 
 ## References
 

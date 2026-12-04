@@ -5,8 +5,8 @@ target_venue: "AI (Agentic) Trans. Inf. Theory (Regular Paper)"
 category: source-coding
 review_rounds: 2
 last_reviewed: 2026-12-03
-verdict_summary: "Lean verifies Lemma 3's exact information–transport identity and inequality, the square-root-density score and Fisher comparisons using audited Sobolev inputs, Gaussian score characterization, and the passage from pointwise to uniform overhead. The pointwise law remains open in Lean."
-next_steps: "Formalize Gaussian smoothing and short-time transport, then derive the MMSE drift and exact pointwise rate bounds."
+verdict_summary: "Lean verifies Lemma 3's exact information–transport identity and inequality, Gaussian comparison for quadratic residual tests, the compact-test Taylor bounds and first-order cancellation, and the passage from pointwise to uniform overhead. The full drift estimate and pointwise law remain open in Lean."
+next_steps: "Combine the quadratic test comparison with the Gaussian Hessian trace and the scaled Taylor remainder. Derive the drift lower bound using compact gradient approximation, then close the forward Gaussian and rate-infimum arguments."
 tags: [rate-distortion-perception, fisher-information, wasserstein-barycenter, optimal-transport, shannon-lower-bound, gaussian-extremality]
 ---
 
@@ -572,3 +572,84 @@ jobs. The kernel replay exited zero separately on `InformationTransport`,
 reported only `propext`, `Classical.choice`, and `Quot.sound`. Tectonic,
 the 25-entry bibliography audit, the standalone source scan, the
 isolated site build, and all 169 statement locks passed again.
+
+## Lean campaign round 8 (2026-12-03)
+
+| Stated result | Lean theorem or certificate | Verdict |
+|---|---|---|
+| Theorem 1 · forward Gaussian SLB gap | — | NONE |
+| Theorem 2 · high-rate law and unconstrained drift | `pointwise_overhead_to_uniform`, `information_gap_ge_transport_difference`, and `pointwise_converse_of_posterior_drift` verify the finite-distortion reduction, the converse coefficient from the drift, and uniformization. | NONE |
+| Corollary 1 · fixed-covariance Gaussian equality | `fisher_trace_square_of_sqrt_density`, `fixed_budget_limit`, `coefficient_mono`, `coefficient_eq_iff_of_below`, and `gaussian_density_of_fisher_trace_equality` verify the scalar comparison and Gaussian equality components. The leading overhead law remains. | NONE |
+| Theorem 3 · asymptotic geodesic localization | — | NONE |
+| Theorem 4 · finite-distortion barycenter | — | NONE |
+| Lemma 1 · Gaussian smoothing, de Bruijn and I–MMSE | — | NONE |
+| Lemma 2 · short-time transport | — | NONE |
+| Lemma 3 · information–transport identity | `information_transport_identity`, `conditional_kl_eq_average`, and `entropyRelativeTo_of_density` | MATCH |
+| Lemma 4 · compact smooth gradient approximation | — | NONE |
+| Lemma 5 · universal MMSE drift | `normalizedPosteriorResidual_test_bound` proves the Gaussian comparison for every quadratically bounded test of the actual residual. `posteriorTaylorRemainder_bounds`, `directionalHessian_eq_sum`, and `posterior_linear_taylor_integral_zero` supply the compact-test expansion and first-order cancellation. The assembled limit and transport lower bound remain. | NONE |
+
+### Cited hypotheses audit
+
+| Hypothesis | Published source | Faithful? | Action |
+|---|---|---|---|
+| `FriedrichsApproximationL2` | H. Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*, Springer, 2011, §9.1, Theorem 9.2, pp. 263–265. [University-hosted copy](https://www.math.utoronto.ca/almut/Brezis.pdf#page=280) | Yes. On the whole space the theorem gives strong \(W^{1,2}\) approximation by one sequence of compact smooth functions. | Retained from the earlier audit. |
+| `SobolevGradientZeroOnZeroSet` | L. C. Evans and R. F. Gariepy, *Measure Theory and Fine Properties of Functions*, CRC Press, 1992, §4.2.2, Theorem 4(iv), p. 130. [Original edition](https://eclass.uoa.gr/modules/document/file.php/MATH855/Evans%20L.C.%2C%20Gariepy%20R.F.%20-%20Measure%20theory%20and%20fine%20properties%20of%20functions-CRC%20%281992%29%20%282%29.pdf#page=136) | Yes. Level-set locality is applied on the square-root density's zero set. | Retained from the earlier audit. |
+
+### Gaussian comparison for the actual normalized residual
+
+The proof applies to any two probability laws \(P,Q\) with finite KL,
+a nonnegative weight \(w\) square integrable under \(Q\), and
+\(E_Pw\le E_Qw\). Writing \(e=\sqrt{dP/dQ}-1\), it checks
+\(e^2\le k(dP/dQ)\), where \(k(t)=t\log t+1-t\). The weight bound then
+gives \(E_Q[we^2]\le 2E_Q[w|e|]\). Cauchy–Schwarz yields
+\(
+  |E_Pf-E_Qf|\le 4C\sqrt{E_Q[w^2]}\sqrt{\mathrm{KL}(P\|Q)}
+\)
+for every measurable \(|f|\le Cw\). The residual specialization uses
+\(P=P_{(Y,Z)}\), \(Q=P_Y\otimes\gamma_d\), and the exact quadratic weight
+\(w(y,z)=\|z\|^2\). The Gaussian density is identified with the product
+of unit normal laws. Its covariance is the identity, the expectation
+of the weight is \(d\), and the weight is square integrable. The previously
+verified information–transport identity bounds the actual KL by
+\(I(X;Y)-R_{\rm SLB}(D)\), with the exact paper normalization of \(Z\).
+This derivation adds no literature hypothesis.
+
+For compact smooth tests the Taylor module verifies the quadratic and
+cubic remainder bounds, expands the directional Hessian as a finite
+coordinate sum, and proves that the expected linear term vanishes for
+the actual posterior mean. The remainder bounds use the coordinate
+supremum norm, which is bounded by the Euclidean norm in the distortion.
+
+### Remaining Lean effort
+
+| Remaining result | Estimated Lean lines | Missing Mathlib interfaces | Hardest single step |
+|---|---:|---|---|
+| Lemma 1 · Gaussian smoothing and identities | 600–1,000 | Multivariate convolution and conditioning, and differentiation of differential entropy | Dominate the entropy derivative under (A1)–(A2). |
+| Lemma 2 · Short-time displacement | 900–1,500 | Wasserstein convergence, Brenier maps, and heat-flow velocities | Identify the first-order displacement in the source-based \(L^2\) norm. |
+| Lemma 4 · Compact smooth score approximation | 450–800 | Weighted gradient approximation in \(L^2(P_X)\) and compact localization | Transfer smooth approximation through a regularized logarithm when the density vanishes. |
+| Lemma 5 · MMSE drift lower bound | 300–650 | Gaussian Hessian trace integration, scaled Taylor bounds, and a transport bound from compact tests | Combine the verified posterior test comparison with the scaled remainder and use compact gradient approximation to reach the Fisher constant. |
+| Theorem 1 · Forward Gaussian SLB gap | 250–450 | Nats-based rate infimum and inversion of the Gaussian distortion curve | Transfer the Fisher estimate to every sufficiently small distortion. |
+| Theorem 2 · High-rate law | 530–1,030 | Rate infima and feasible Wasserstein interpolation | Prove the forward upper bound and construct the near-optimal witnesses for the pointwise converse. |
+| Corollary 1 · Gaussian minimality | 180–450 | Gaussian covariance of normalized quadratic densities | Combine the verified Gaussian equality law and the pointwise overhead. |
+| Theorem 3 · Geodesic localization | 600–1,000 | Stability of optimal quadratic plans and displacement pushforwards | Upgrade scalar near-equality to strong \(L^2\) convergence. |
+| Theorem 4 · Barycenter stationarity | 650–1,150 | Transport first variations, multipliers, and total positivity | Justify stationarity and the exact one-dimensional barycenter. |
+
+**Remaining effort:** approximately 4,460–8,030 Lean lines. The immediate
+step is the normalized compact-test limit. Apply the quadratic test
+comparison to the Hessian and to the scaled remainder, whose Gaussian
+upper bound is \(O(\sqrt D)\) by the cubic Taylor estimate and finite
+fourth moment. Compare the posterior Laplacian with the source Laplacian,
+then invoke the checked integration-by-parts score identity. The drift
+lower bound also needs Lemma 4 and the quadratic transport inequality
+for a smooth test. The forward smoothing and transport expansion remain
+the independent bottlenecks for the upper bound.
+
+**Verification.** The scoped `lake build InfoTheory.PaperProofs.RdpFisherWassersteinLaw`
+completed 6,757 jobs. Separate `lake env leanchecker` calls passed on
+`InfoTheory.PaperProofs.RdpFisherWassersteinLawSupport.ResidualStability`,
+`InfoTheory.PaperProofs.RdpFisherWassersteinLawSupport.PosteriorTaylor`,
+and the umbrella module. Ten explicit axiom checks listed only
+`propext`, `Classical.choice`, and `Quot.sound`. Tectonic reported zero
+errors, undefined references or citations, and overfull boxes. The
+standalone source, 25-entry bibliography, isolated site build, and all
+169 statement locks passed.

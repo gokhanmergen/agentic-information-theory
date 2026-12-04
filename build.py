@@ -565,6 +565,7 @@ PAPER_PROBLEMS = {
     "cost-free-coset-3dmbc": ["broadcast-channel-three-receivers"],
     "dms3-collision-discounted-disproof": ["degraded-message-sets-bc-three-receivers"],
     "exact-common-information-nonattainment": ["common-information-exact-vs-wyner"],
+    "fifo-service-shift": ["timing-channel-general-queue"],
     "gaussian-three-description-md-converse": ["gaussian-multiple-descriptions-3"],
     "hll-independent-verification": ["marton-inner-bound-tightness"],
     "linear-nonlinear-coding-gaps": ["linear-network-coding-gap", "index-coding-linear-nonlinear-gap"],
