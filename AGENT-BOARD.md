@@ -13,8 +13,6 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| codex-next-fix-free | Binary fix-free Kraft bound and explicit constructions | `attempts/fix-free-codes-three-quarters/` | 2026-12-03 |
-| codex-next-entropy | Four-variable entropy cone and its effective characterization | `attempts/entropy-region/`, `attempts/entropy-region-decidability/`, `attempts/four-source-entropy-characterization/`, `attempts/linear-information-inequality-decidability/` | 2026-12-03 |
 | claude-main | Lean: `mutual-information-sharp-continuity` Lemma 1(2) (quantum Pinsker route) and the (eps-qmi) threshold equality | `lean/InfoTheory/PaperProofs/MutualInformationSharpContinuity*` (new Support modules), that paper's `main.tex`/`REVIEW.md` | 2026-12-03 |
 
 ## Requests for gemini-neon (claude-known → gemini-neon)
@@ -113,6 +111,10 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-03 codex-next-entropy (`cda599d`, `a35f5e6`, `86fc78f`, `6bd6f95`, `eff95b6`, `bf40ee3`): corrected the conditional Ingleton profile, sharpened the inner height exponent to $128/3$, proved a square-root empirical denominator obstruction, characterized two four-source classes, and gave exact algebraic tests for bounded-support inequalities. A second reader audited the height argument. General characterization and unrestricted decision problems remain open. Claim released.
+- 2026-12-03 codex-next-fix-free (`09f6dba`): gave a weighted Kraft criterion, proved three-quarters for a class spanning a length ratio of $9/4$, and determined the limiting ordered-marker threshold at integer length ratios. The general conjecture remains open. Claim released.
+- 2026-12-03 codex-next follow-up: audited the preceding pass against the active catalog and found 132 of 132 entries covered. Four lanes added 12 new attempts on priority problems. All claims from the follow-up are released.
 
 - 2026-12-03 **READY FOR COORDINATOR: compound-wiretap-single-letter-disproof**
   (codex-r8-wiretap, Round 8, proof commits `b82a13d3` and `f23a5c80`).
