@@ -10,6 +10,7 @@ import InfoTheory.PaperProofs.CascadeRateDistortionSupport.OuterOperational
 import InfoTheory.PaperProofs.CascadeRateDistortionSupport.GaussianDeterminantIntegrability
 import InfoTheory.PaperProofs.CascadeRateDistortionSupport.GaussianFiniteOutput
 import InfoTheory.PaperProofs.CascadeRateDistortionSupport.GaussianRateAlgebra
+import InfoTheory.PaperProofs.CascadeRateDistortionSupport.GaussianOperationalConverse
 
 /-!
 # Lean proofs for the cascade rate-distortion manuscript
@@ -18,7 +19,7 @@ Finite product-form witnesses for the Cuff--Su--El Gamal outer region,
 the exact binary-erasure Wyner--Ziv corner theorem, including its finite
 inner-region mixtures, the finite-alphabet tensorization and operational
 characterization, the Gaussian posterior geometry and change of
-variables, Gaussian entropy and distortion bounds, and the quadratic-distortion
+variables, Gaussian operational converse, and the quadratic-distortion
 pullback for quantized codes.
 -/
 
@@ -242,7 +243,27 @@ run_cmd do
       ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_gaussian_cell_conditional_residual_integrable,
       ``InfoTheory.PaperProofs.CascadeRateDistortion.continuous_gaussian_cell_covariance_det,
       ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_gaussian_cell_logdet_integrable,
-      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_gaussian_posterior_mean_entropy] do
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_gaussian_posterior_mean_entropy,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_gaussian_encoder_mass_sum,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_gaussian_encoder_integral_sum,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_gaussian_message_charge,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_gaussian_joint_probability,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_gaussian_finite_reconstruction_integrable,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_gaussian_cell_operational_distortion,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_gaussian_cell_codebook,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_gaussian_codebook_average,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_gaussian_cell_entropy_tangent,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_gaussian_encoder_residual_floor,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_gaussian_prior_cell_probability,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_gaussian_prior_cell_density,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_gaussian_prior_cell_integrability,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_gaussian_cell_convolution,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_gaussian_prior_cell_entropy,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_gaussian_prior_encoder_entropy,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_gaussian_cell_entropy_power,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_gaussian_observation_entropy_rate,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_gaussian_operational_rate,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_gaussian_operational_converse] do
     let axioms ← Lean.collectAxioms result
     let extra := axioms.filter fun ax => !#[``propext, ``Classical.choice, ``Quot.sound].contains ax
     unless extra.isEmpty do
