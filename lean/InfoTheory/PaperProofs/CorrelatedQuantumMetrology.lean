@@ -1,3 +1,4 @@
+import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.PauliGram
 import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.DiagonalDephasing
 import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.GaussianChannel
 import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.GaussianGauge
@@ -1304,12 +1305,61 @@ theorem spinGaussian_fullGauge_infimum_eq_box {d : ℕ} {K : Type} [Fintype K]
   rw [funext he]
   exact (adaptive_spinDual_isLeast t γ ht hγ A g).csInf_eq
 
+open scoped Matrix.Norms.L2Operator in
+/-- The exact attained distance in Theorem 2(a), for every choice of
+real covariance factors and nonnegative physical rates. -/
+theorem threePauli_spinLindblad_distance_isLeast
+    {KX KY KZ : Type*} [Fintype KX] [Fintype KY] [Fintype KZ]
+    (X : Matrix (Fin n) KX ℝ) (Y : Matrix (Fin n) KY ℝ) (Z : Matrix (Fin n) KZ ℝ)
+    (γX γY γZ : ℝ) (hX : 0 ≤ γX) (hY : 0 ≤ γY) (hZ : 0 ≤ γZ) (g : Vec n) :
+    IsLeast {r : ℝ | ∃ S : LogicalOperator n, S ∈ pauliLindbladSpan
+      (physicalPauliJumps (Real.sqrt γX • X) (Real.sqrt γY • Y) (Real.sqrt γZ • Z)) ∧
+      S.IsHermitian ∧ r = ‖spinPauliJump .z g - S‖}
+      (lambdaBox (γZ • (Z*Zᵀ)) ((γX*γY) • Matrix.hadamard (X*Xᵀ) (Y*Yᵀ)) g) := by
+  have H := pauliLindbladDistance_isLeast (Real.sqrt γX • X) (Real.sqrt γY • Y) (Real.sqrt γZ • Z) g
+  simpa only [lambdaBox,pauliOddColumns_scaled_zero_iff X Y Z γX γY γZ hX hY hZ,
+    inBox_iff_norm_le,signal,dotProduct,spinDotFunctional_apply,and_assoc] using H
+
+open scoped Matrix.Norms.L2Operator in
+/-- Every real PSD covariance triple in Theorem 2(a) has finite physical
+jump factors that attain the claimed Schur–Hadamard LP distance. -/
+theorem threePauli_covarianceLindblad_distance_isLeast
+    (σX σY σZ : Correlation n) (hσX : σX.PosSemidef) (hσY : σY.PosSemidef) (hσZ : σZ.PosSemidef)
+    (γX γY γZ : ℝ) (hX : 0 ≤ γX) (hY : 0 ≤ γY) (hZ : 0 ≤ γZ) (g : Vec n) :
+    ∃ X Y Z : Correlation n, σX = X*Xᵀ ∧ σY = Y*Yᵀ ∧ σZ = Z*Zᵀ ∧
+      IsLeast {r : ℝ | ∃ S : LogicalOperator n, S ∈ pauliLindbladSpan
+        (physicalPauliJumps (Real.sqrt γX • X) (Real.sqrt γY • Y) (Real.sqrt γZ • Z)) ∧
+        S.IsHermitian ∧ r = ‖spinPauliJump .z g - S‖}
+        (lambdaBox (γZ • σZ) ((γX*γY) • Matrix.hadamard σX σY) g) := by
+  obtain ⟨X,rfl⟩ := realCovariance_has_factor σX hσX
+  obtain ⟨Y,rfl⟩ := realCovariance_has_factor σY hσY
+  obtain ⟨Z,rfl⟩ := realCovariance_has_factor σZ hσZ
+  exact ⟨X,Y,Z,rfl,rfl,rfl,threePauli_spinLindblad_distance_isLeast X Y Z γX γY γZ hX hY hZ g⟩
+
 end SpinDual
 
 end InfoTheory.PaperProofs.CorrelatedQuantumMetrology
 
 run_cmd do
   for result in [
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.threePauli_spinLindblad_distance_isLeast,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.threePauli_covarianceLindblad_distance_isLeast,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.spinPauli_z,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.oddSpinDiagonal_pauli,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.oddSpinDiagonal_pauli_mul,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.spinPauli_xy_commutator,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.oddSpinDiagonal_pauliJump,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.oddSpinDiagonal_pauliJump_mul,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.spinPauliJump_xy_commutator,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.spinPauliJump_z_eq_diagonal,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.pauliLindbladDistance_isLeast,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.pauliMixedColumns_gram,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.pauliOddColumns_zero_iff,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.realCovariance_has_factor,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.pauliOddColumns_scaled_zero_iff,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.spinPauli_x,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.spinPauli_y,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.oddSpinDiagonal_one,
       ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.spinGaussianAdaptiveInformation_squeezed,
       ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.spinGaussianAdaptiveInformation_squeezed_and_ramsey,
       ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.spinGaussianAdaptiveInformation_long_time,
