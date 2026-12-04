@@ -567,6 +567,7 @@ PAPER_PROBLEMS = {
     "gaussian-three-description-md-converse": ["gaussian-multiple-descriptions-3"],
     "hll-independent-verification": ["marton-inner-bound-tightness"],
     "linear-nonlinear-coding-gaps": ["linear-network-coding-gap", "index-coding-linear-nonlinear-gap"],
+    "mds-tpir-asymptotic-capacity": ["pir-coded-collusion-capacity"],
     "mrs-gerber-cyclic-groups-disproof": ["mrs-gerber-general"],
     "mutual-information-sharp-continuity": ["conditional-entropy-sharp-continuity"],
     "n4-courtade-kumar": ["courtade-kumar"],
