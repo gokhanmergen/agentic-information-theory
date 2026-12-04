@@ -5,8 +5,8 @@ target_venue: "AI (Agentic) Trans. Inf. Theory (Full Paper)"
 category: statistical-info-theory
 review_rounds: 2
 last_reviewed: 2026-12-03
-verdict_summary: "Tree pruning and attainment, the Gaussian–exponential example, and the stopped weighted deficit are formalized. The pathwise one-epoch floor uses the audited Berry–Esseen input. The causal restart policy, stopped likelihood moments, all four good-history tests under the common prefix law, the retained stop branch, restarted decisions, the initial cost split, the first erroneous traversal branch, and the capped deterministic Bellman estimates are formalized. The three asymptotic theorems remain open in Lean."
-next_steps: "Use almost-sure restart termination to transport continuation costs and apply the capped induction. Build the measurable traversal, leaf verification and fallback. Use the conditional epoch laws for the fixed-cost switching asymptotics."
+verdict_summary: "Tree pruning and attainment, the Gaussian–exponential example, and the stopped weighted deficit are formalized. The pathwise one-epoch floor uses the audited Berry–Esseen input. The causal restart policy, stopped likelihood moments, all four good-history tests under the common prefix law, the retained stop branch, operational restarts, their report and cost identities, the initial cost split, the first erroneous traversal branch, and the capped deterministic Bellman estimates are formalized. The three asymptotic theorems remain open in Lean."
+next_steps: "Use the operational restarts and continuation cost identities to apply the full capped induction and pass to its limit. Build the measurable traversal, leaf verification and fallback. Use the conditional epoch laws for the fixed-cost switching asymptotics."
 tags: [active-hypothesis-testing, sequential-detection, chernoff-bound, switching-costs, impulse-control, second-order-asymptotics]
 ---
 
@@ -23,12 +23,12 @@ tags: [active-hypothesis-testing, sequential-detection, chernoff-bound, switchin
 ## Current formal coverage (2026-12-03)
 
 Lean declarations are under `InfoTheory.PaperProofs.ActiveTestingSwitchingDuality`.
-The axiom guard checks 173 distinct names.
+The axiom guard checks 193 distinct names.
 
 | Stated result | Lean theorem or certificate | Verdict |
 |---|---|---|
 | Lemma 1, tree pruning, depth, global attainment and fixed-topology LP duality | `tree_pruning_and_attainment` | MATCH |
-| Theorem 1, macroscopic switching-tree duality | `CausalTrace.stopped_trajectory_continuation_likelihood`, `CausalTrace.initialRunExit_same_law`, `CausalTrace.initialRunExit_terminal_dwell`, `CausalTrace.initialRunExit_llr_memLp`, `CausalTrace.initialRunExit_bad_history_bound`, `CausalPolicy.restartAt_hasCausalLaw`, `terminal_branch_normalized_requirement`, `continuation_error_exponent`, `capped_continuation_cost_le`, `macroscopic_bad_history_bound_paper`, `bellman_integrate_step`, `cappedRequiredTreeValue_le_switch` (converse components), `CausalTrace.ae_initialRunExit_restart_terminates`, `CausalTrace.policyCost_initialRunExit`, `cappedRequiredTreeValue_initial_partition_ge`, `CausalPolicy.historyLaw_scheduled_branch_error_le_pow` (restart, root and traversal components) | NONE |
+| Theorem 1, macroscopic switching-tree duality | `CausalTrace.stopped_trajectory_continuation_likelihood`, `CausalTrace.initialRunExit_same_law`, `CausalTrace.initialRunExit_terminal_dwell`, `CausalTrace.initialRunExit_llr_memLp`, `CausalTrace.initialRunExit_bad_history_bound`, `CausalPolicy.restartAt_hasCausalLaw`, `terminal_branch_normalized_requirement`, `continuation_error_exponent`, `capped_continuation_cost_le`, `macroscopic_bad_history_bound_paper`, `bellman_integrate_step`, `cappedRequiredTreeValue_le_switch` (converse components), `CausalTrace.ae_initialRunExit_operational_restart`, `CausalTrace.initialRunExit_weighted_report_probability`, `CausalTrace.initialRunExit_tailCost_lintegral`, `CausalTrace.policyCost_initialRunExit`, `cappedRequiredTreeValue_initial_partition_ge`, `CausalPolicy.historyLaw_scheduled_branch_error_le_pow` (restart, root and traversal components) | NONE |
 | Proposition 1, exact exploration gap and minimax randomization separation | `separation_observation_optima`, `separation_observation_kl`, `separation_randomized_lower` | MATCH |
 | Proposition 1, printed exponential rate, reverse divergence and reciprocal | `code/certify_exponential_constants.py` | NUMERIC |
 | Lemma 2, exponential-deficit change-of-measure reduction | `CausalTrace.stopped_causal_basic_support_deficit` | MATCH |
@@ -147,6 +147,35 @@ All 173 explicit axiom reports passed. Tectonic produced the revised
 PDF with zero errors, undefined references or citations, and overfull
 boxes. The rational certificate, 169-file statement lock, numbered
 statement comparison, and isolated site build passed.
+
+### Lean campaign (2026-12-03), Round 9 operational restarts
+
+For almost every stopped common prefix, one subtype of terminating
+trajectories carries the restarted causal law under all hypotheses. The
+actual first announcement gives a finite stopping time and an adapted
+decision on this subtype. Under each restart law, the report event has
+the same probability as the stopped decision, and the whole-trajectory
+cost integrand has exactly the restarted policy's cost expectation.
+The first switch is outside that expectation. The likelihood-weighted
+report identity and the tail-cost integral identity now take these
+actual announcement and cost functions.
+
+**Cited hypotheses.** The new results introduce no cited or numeric
+premise. The Shevtsova audit above continues to apply.
+
+| Remaining result | Estimated Lean lines | Missing proof |
+|---|---:|---|
+| Theorem 1 | 650–1,300 | Apply the capped induction on operational restarts, prove its uniform error and lower limit, and combine with the measurable traversal, leaf verification, and fallback (the longest dependency). |
+| Theorem 2 | 1,850–3,300 | Assemble a single reliable stopped policy with the epoch cutoff and cleanup estimates, and prove the matching graph-dependent asymptotics. |
+| Theorem 3 | 80–200 | Apply the switching law to the two-action core with the exact normalization. |
+
+Overall remaining effort is 2,580–4,800 Lean lines.
+
+**Verification.** The scoped umbrella build, two separate kernel
+replays, 193 standard-only axiom reports, 169-file statement lock,
+rational certificate, Tectonic with zero errors, undefined references
+or citations, and overfull boxes, and an isolated site build passed.
+The seven numbered statements were compared with the preceding version.
 
 ### Lean campaign (2026-12-03), Round 8 capped Bellman aggregation
 
