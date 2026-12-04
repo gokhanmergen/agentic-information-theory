@@ -1,0 +1,104 @@
+---
+problem: dmbc-with-feedback
+date: 2026-12-03
+attempter: codex-attack-dmbc-feedback
+model: gpt-6.2-sol
+type: partial-result
+status: unverified
+---
+
+## Summary
+
+For generalized Dueck broadcast channels over finite groups, feedback strictly increases sum-capacity exactly when the common component has positive capacity and the private noises have positive conditional mutual information given the common noise. This classification holds for arbitrary correlations among the three noises. Describing a sufficient statistic of either private noise gives an exact sum-capacity threshold and a larger exact capacity-region regime. A common deterministic component of the private noises supplies a second exact regime. A full-support binary noise example falls outside Shayevitz–Wigger's entropy condition.
+
+## Approach
+
+I first examined whether the existing finite-strategy formula and quantitative strong converse give a computable upper approximation to the feedback sum-capacity. Dividing a long feedback strategy into blocks introduces a message-dependent feedback history at every block boundary. Conditioning on that history changes both the private-message law and the receiver side information, so an upper bound based on the existing independent-auxiliary block formula requires an additional argument.
+
+I then studied the additive generalized Dueck model. Both receivers learn the common noise after decoding the common component's input sequence. Delayed descriptions can use that noise as decoder side information. A sufficient statistic can retain all predictive information about the other private noise at a lower description rate than that of the private noise itself.
+
+## Claims
+
+Fix finite abelian groups \(G_0,G_1,G_2\), and let \(Z=(Z_0,Z_1,Z_2)\) have an arbitrary joint law, sampled independently at each use and independently of the current input. For input \((X_0,X_1,X_2)\in G_0\times G_1\times G_2\), both receivers observe \(Y_0=X_0+Z_0\) and receiver \(i\) also observes \(Y_i=X_i+Z_i\), \(i=1,2\). The transmitter has strictly causal noiseless feedback of both receivers' outputs. There are two private messages. Write, in bits,
+\[
+c=\log_2|G_0|-H(Z_0),\qquad B_i=\log_2|G_i|-H(Z_i\mid Z_0),\qquad J=I(Z_1;Z_2\mid Z_0).
+\]
+For \(b_1,b_2,d\ge0\) let \(\mathcal P(b_1,b_2,d)\) consist of nonnegative rate pairs dominated by some \((b_1+s_1,b_2+s_2)\) with \(s_1,s_2\ge0\) and \(s_1+s_2\le d\).
+
+1. **[proved]** The no-feedback region is \(\mathcal P(B_1,B_2,c)\). The feedback region obeys the individual bounds \(R_i\le B_i+c\) and the sum bound \(R_1+R_2\le B_1+B_2+c+J\). For any finite deterministic description \(T=f(Z_0,Z_1,Z_2)\), put \(h=H(T\mid Z_0)\) and \(g_i=I(T;Z_i\mid Z_0)\). Whenever \(0\le a\le1\) and \(ah\le c\), the feedback region contains
+   \[
+   \mathcal P(B_1+ag_1,B_2+ag_2,c-ah).
+   \]
+
+2. **[proved]** For \(i\ne j\), let \(T_i\) be the conditional probability vector \(P_{Z_j\mid Z_i,Z_0}(\cdot\mid Z_i,Z_0)\), and \(t_i=H(T_i\mid Z_0)\). Put \(t=\min(t_1,t_2)\). If \(J>0\), then
+   \[
+   J\min(1,c/t)\ \le\ C_{\rm FB,sum}-C_{\rm NF,sum}\ \le\ \min(c,J).
+   \]
+   Consequently there is a strict gain exactly when \(c>0\) and \(J>0\). If \(c\ge t\), the cooperative sum bound is attained. If \(c\ge\max(t_1,t_2)\), the individual and cooperative sum bounds in Claim 1 give the entire feedback region.
+
+3. **[proved]** Suppose \(K=k_1(Z_0,Z_1)=k_2(Z_0,Z_2)\) almost surely, and write \(k=H(K\mid Z_0)\). When \(c\le k\), the feedback region is the rectangle \(0\le R_i\le B_i+c\). If additionally \(Z_1,Z_2\) are conditionally independent given \((Z_0,K)\), then the cut bounds give the entire region for every \(c\), and the feedback sum gain is exactly \(\min(c,k)\).
+
+4. **[proved]** In the binary model, let \(\Pr(Z_0=1)=1/8\). Given \(Z_0=0\), take independent fair \(Z_1,Z_2\). Given \(Z_0=1\), take a doubly symmetric binary pair with disagreement probability \(1/4\). All eight noise atoms are positive. The exact feedback region is the cut region in Claim 1, and the exact sum-capacity is \(1-h_2(1/8)+(1-h_2(1/4))/8\) bits. The no-feedback sum is \(1-h_2(1/8)\). Both joint noise entropies \(H(Z_0,Z_i)\) exceed one, so the entropy condition of Shayevitz–Wigger's binary capacity theorem fails.
+
+## Details
+
+### 1. Cut bounds and causal coding with conditional descriptions
+
+For an individual cut, Fano and the entropy chain rule bound \(nR_i\), up to \(o(n)\), by \(n(\log_2|G_0|+\log_2|G_i|-H(Z_0,Z_i))\). In the entropy conditioned on the messages, also condition on both receivers' past outputs. This determines the current channel input from the messages and the deterministic feedback encoder, leaving the fresh noise entropy exactly \(H(Z_0,Z_i)\). The cooperative sum cut uses all three observations at each use and the same reasoning, giving \(R_1+R_2\le\log_2|G_0G_1G_2|-H(Z_0,Z_1,Z_2)\). The two expressions are exactly the asserted bounds.
+
+Without feedback, replace the joint law of the two private noises given \(Z_0\) by the product of their original conditional marginals. This preserves each receiver's channel law and each individual error probability for any no-feedback code. Vanishing joint error is equivalent to vanishing individual errors via the union bound. The cooperative cut on the modified channel bounds the original no-feedback sum by \(B_1+B_2+c\). The individual cuts are unchanged.
+
+For achievability of the general feedback family, take a fixed number \(L\) of data blocks of length \(n\), followed by one block to deliver the last description. In each data block mark a scheduled fraction tending to \(a\) of the positions. Receiver \(i\)'s private component carries its fresh message using point-to-point codes on the marked and unmarked sets. These codes ignore feedback. The encoder learns the entire noise triple of the block from the outputs and its own inputs, using group subtraction. It compresses the marked data block's \(T\)-sequence conditional on the corresponding \(Z_0\)-sequence at rate arbitrarily close to \(ah\) per use of the original block. A typical set conditional on the side-information sequence gives a fixed-length conditional source code with probability of overflow tending to zero. The encoder and both decoders share this same side information once the latter decode the common component's input.
+
+In the next block, a point-to-point code on the common component carries the description index along with the chosen extra parts of the two private messages, of total rate strictly below \(c\). Its maximal index error can tend to zero by expurgation at arbitrarily small rate slack. This handles the potentially nonuniform description index. The common codeword in each block is selected using messages and past noise only, so its current channel noise has the prescribed memoryless marginal. Both receivers see the identical \(Y_0\), decode that codeword and obtain the block's \(Z_0\) by subtraction. Common decoding goes first and needs neither a private decision nor a noise description. After decoding the next common codeword and receiving its description index, each receiver decompresses the preceding marked \(T\)-sequence using the preceding \(Z_0\).
+
+On success of these operations, a private decoder can use \(Z_0\) on unmarked positions and \((Z_0,T)\) on marked positions. With such true side information \(S\), the private channel \(X_i\mapsto(Y_i,S)\) has uniform-input mutual information \(\log_2|G_i|-H(Z_i\mid S)\) by input independence of the noise. Thus its attainable private rate averaged over the two sets of positions is \(B_i+ag_i\). Error can be bounded by the sum of the private decoding errors with the true side information, the common decoding errors, and the conditional compression error probabilities. For fixed \(L\), this sum tends to zero with \(n\). The compressor can send a distinguished index on overflow without changing the fixed common alphabet. The encoder sends this index only after the corresponding data block finishes, so the construction obeys strict causality.
+
+Taking \(L\) large absorbs the terminal-block rate loss. Strict inequalities are sufficient before closure. A side description with \(h=0\) is determined by \(Z_0\) and has \(g_i=0\); it can be omitted. If \(c=0\), use a fixed common input so that both receivers get \(Z_0\) directly, and use the two private point-to-point codes. If \(0<c=ah\), first reduce \(a\) slightly to make the source and channel slack positive and pass to the limit. For every target pair strictly inside the chosen achievable allowances, fix \(L\) with rate slack and let \(n\) tend through all integers. For an arbitrary total blocklength take \(n\) to be its length divided by \(L+1\), rounded down, and pad the remaining at most \(L\) uses. Restrict each independent message alphabet to the frozen floor-sized set. Averaging over uniformly sampled Cartesian subsets gives a restriction whose average joint error is no greater than before. Thus the argument supplies the frozen all-large-length achievability followed by closure. The case with no description, \(a=0\), also gives the no-feedback achievability.
+
+### 2. Sufficient description threshold and strict gain
+
+The posterior statistic \(T_i\) makes \(Z_i\) and \(Z_j\) conditionally independent given \((Z_0,T_i)\), by its definition. Since \(T_i\) is a function of \((Z_0,Z_i)\),
+\[
+I(T_i;Z_i\mid Z_0)=t_i,\qquad I(T_i;Z_j\mid Z_0)=J.
+\]
+Therefore \(J\le t_i\), and \(J>0\) permits the fraction \(a=\min(1,c/t_i)\). The total rates in Claim 1 then achieve \(B_1+B_2+c+aJ\). Choosing the smaller \(t_i\) proves the lower bound. The individual cuts bound the gain by \(c\) and the cooperative cut bounds it by \(J\). If \(J=0\) or \(c=0\), the whole no-feedback and feedback regions coincide by their matching cut polytopes.
+
+When \(c\ge t_i\), choose \(T_i\) and \(a=1\) and allocate all remaining common rate \(c-t_i\) to user \(i\). This gives the cut-region corner \(R_i=B_i+c,\ R_j=B_j+J\). When both choices are feasible, these two corners are the endpoints of the cooperative face since \(c\ge J\). Time sharing fills the face and closing downward gives the entire cut region. For the original binary generalized Dueck model \(t_i\le H(Z_i\mid Z_0)\), and \(c\ge H(Z_i\mid Z_0)\) is equivalent to \(H(Z_0,Z_i)\le1\). Thus the sufficient-statistic condition for the two corners includes the prior condition. Using only the cheaper corner reduces the threshold for the exact sum.
+
+### 3. Common conditional noise
+
+The common-component assumption gives \(I(K;Z_i\mid Z_0)=k\) for both \(i\) and \(J\ge k\) by data processing. For \(0<c\le k\), take \(T=K\) and \(a=c/k\). Each receiver gains \(c\) in private rate, which fills the individual cut rectangle. The cooperative cut cannot tighten that rectangle because \(c\le J\). The case \(c=0\) follows from the preceding bounds.
+
+Under conditional independence given \((Z_0,K)\) one has \(J=k\) by the mutual information chain rule and the fact that \(K\) is determined on each side. For \(c\ge k\), take \(T=K,a=1\) and allocate the leftover common rate. The resulting \(\mathcal P(B_1+k,B_2+k,c-k)\) is precisely the cut region. A statistic \(K\) of maximal entropy among the deterministic conditional common components can be obtained from the connected components of the bipartite support graph of the private pair for each \(Z_0\). Each conditional common component must be constant along the support edges and hence on each connected component.
+
+### 4. Binary example and effective calculation
+
+In Claim 4 the marginal private noise in each conditional state is fair, so \(B_i=0\). The statistics \(T_i\) are constant given \(Z_0=0\) and identify the bit \(Z_i\) given \(Z_0=1\). Therefore \(t_i=1/8\) and \(J=(1-h_2(1/4))/8>0\). Also
+\[
+h_2(1/8)=3/8+(7/8)\log_2(8/7)<3/8+7/32=19/32,
+\]
+using \((8/7)^4<2\), so \(c>13/32>t_i\). In contrast, \(H(Z_0,Z_i)=h_2(1/8)+1>1\). Claim 2 gives the stated exact rates. The conditional noise probabilities given \(Z_0=1\) are \(3/8,1/8,1/8,3/8\) in binary pair order, and the other conditional pmf is uniform.
+
+For rational additive channel data, posterior vectors and support components can be computed by rational arithmetic. Entropies of rational laws are finite rational linear combinations of logarithms of positive rationals. The comparisons in the exact subclasses, including boundary equalities, can be decided by clearing rational denominators and comparing products of rational powers with integer exponents. Once the subclass applies, the formula supplies arbitrary precision for its sum-capacity.
+
+## Verification
+
+The proof accounts for dependence of a common description index on prior noise, decoding the common noise before decompressing, zero rates, message-count rounding, and padding. The binary strict inequalities reduce to integer comparisons and strict concavity of binary entropy. The results are mathematical claims for the frozen causal model. No general algorithm or Lean proof of the frozen statement is claimed.
+
+## Dead ends
+
+Revealing a completed block's full feedback history to both receivers makes the next block's local channel easier but also gives information about both messages. Its entropy can be linear in the length of the completed block. Even for the binary erasure broadcast channel with independent erasure probability \(1/2\), the cooperative cut is \(3/4\), while the known feedback sum-capacity is \(3/5\). Revealing joint observations thus gives no vanishing block-boundary correction argument. The existing computable lower sequence and strong converse leave the general upper approximation open.
+
+I also checked the primary source behind the earlier symmetric-BSC discussion. Kramer's Section VI-B and Figure 10 use crossovers \(0.15,0.20\), one-sided feedback and an example with the second message decoded by both receivers. The displayed sum equals the stronger receiver's no-feedback capacity. This example gives neither an equal-crossover sum gain nor a matching converse for that question. The additive class here has a separate common observed component. Without such a component, the conditional-noise description uses a portion of the same resource as the private transmissions, so the private rate accounting above is unavailable.
+
+## References
+
+- All prior attempts consulted: [multiletter formula and BSC window](2026-12-02-claude-opus-5-5-left-ce-and-bsc-window.md), [symmetric BSC enhancement formula](2026-12-02-codex-open-network.md), and [causal output simulation and strong converse](2026-12-03-codex-wave-dmbc-feedback.md).
+- G. Dueck, “Partial feedback for two-way and broadcast channels,” Information and Control, 46(1), 1–15, 1980. The original shared-noise scheme is also recapitulated in Shayevitz–Wigger, Theorem 4. [Original article](https://doi.org/10.1016/S0019-9958(80)90464-7)
+- O. Shayevitz and M. Wigger, “On the capacity of the discrete memoryless broadcast channel with feedback,” IEEE Trans. Inf. Theory, 59(3), 1329–1345, 2013, Proposition 1, Theorem 5 and Corollary 1. [Primary text](https://arxiv.org/pdf/1012.6012)
+- G. Kramer, “Capacity results for the discrete memoryless network,” IEEE Trans. Inf. Theory, 49(1), 4–21, 2003, Section VI-B and Figure 10. [Published text on the author's site](https://9p.io/cm/ms/who/gkr/Papers/dmnIT03.pdf)
+- Y. Wu and M. Wigger, “Coding schemes with rate-limited feedback that improve over the nofeedback capacity for a large class of broadcast channels,” IEEE Trans. Inf. Theory, 2016. [Author version](https://arxiv.org/abs/1401.6219)
+- H. Kim, Y.-K. Chia and A. El Gamal, “A note on broadcast channels with stale state information at the transmitter,” for the relation between stale-state descriptions and the general feedback framework. [Primary record](https://arxiv.org/abs/1309.7437)
+
+I looked for “generalized Dueck feedback entropy condition,” “Dueck broadcast common noise sufficient statistic,” and “generalized Dueck conditional noise common part.” Shayevitz–Wigger give the restricted binary capacity theorem and describe the delayed noise coding idea. The criteria above use conditional sufficient statistics, and the strict gain classification and low-capacity exact regime do not assume their entropy condition. I did not find these criteria or the binary example in the sources checked.
