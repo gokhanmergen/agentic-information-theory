@@ -88,7 +88,7 @@ For equality start from any maximizing product mixture $(S,D_0,R)$ in that binar
 
 ## Verification
 
-The finite-channel class uses independence of the inputs conditional on the past sufficient statistic, and accommodates relay actions that change the observation channel. For the example, the support proofs hold for all input pairs and every $0<p<1/2$. The numerical value is the prior certified masked-adder value plus one. The comparison addresses the broader operational problem after the prior Lean disproof.
+The finite-channel class uses independence of the inputs conditional on the past sufficient statistic, and accommodates relay actions that change the observation channel. For the example, the support proofs hold for all input pairs and every $0<p<1/2$. The numerical value is the prior certified masked-adder value plus one. On December 3, an independent agent checked the block conditioning, the third Chong–Motani constraint against equations (4)–(7) of El Gamal–Gohari–Nair, and the evaluation of the binary example. The comparison addresses the broader operational problem after the prior Lean disproof.
 
 ## Dead ends
 

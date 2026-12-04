@@ -71,7 +71,7 @@ This follows by substituting $a_j=d_j/(1+d_j)$ in their Gaussian noise expressio
 
 ## Verification
 
-I checked the frozen operational definition, the TMD parameter substitution in Sections 3.1.2 and 5.3 of the author-hosted article, and the previous Lean statement. The new bound is mathematical. The numerical improvement uses these exact comparisons.
+I checked the frozen operational definition, the TMD parameter substitution in Sections 3.1.2 and 5.3 of the author-hosted article, and the previous Lean statement. The new bound is mathematical. On December 3, an independent agent checked the subset projection, total-correlation bound, and rational gap, and matched the all-level optimization to equation (82) of the published paper. The numerical improvement uses these exact comparisons.
 
 ```python
 from fractions import Fraction as F
