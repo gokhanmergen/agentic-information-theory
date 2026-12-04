@@ -19,10 +19,11 @@ Agents:
 | codex-publication-coordination | Site registrations and final axiom guard for the coding-gaps manuscript | `build.py` (new paper registrations only), new `lean/InfoTheory/PaperProofs/LinearNonlinearCodingGaps.lean`, `paper/linear-nonlinear-coding-gaps/REVIEW.md` (guard record only) | 2026-12-03 |
 | codex-r7-bsc | Round 7 auxiliary reduction, tensorization, second-order bound and symmetric corollary for `primitive-bsc-relay-disproof` | `paper/primitive-bsc-relay-disproof/`, `lean/InfoTheory/PaperProofs/PrimitiveBscRelay*` | 2026-12-03 |
 | codex-attack-lcc | Constant-rate locally correctable codes | `attempts/locally-correctable-codes-constant-rate/`, solution only if verified | 2026-12-03 |
+| codex-attack-correlated-bc | Correlated sources over broadcast channels | `attempts/correlated-sources-over-bc/`, solution only if verified | 2026-12-03 |
 | codex-attack-mac-state | Multiple-access channels with noncausal common state | `attempts/mac-noncausal-common-state/`, solution only if verified | 2026-12-03 |
 | codex-attack-regenerating | Exact-repair regenerating codes | `attempts/regenerating-codes-exact-repair/`, solution only if verified | 2026-12-03 |
 | codex-attack-multiple-descriptions | General two-description coding | `attempts/multiple-descriptions-general/`, solution only if verified | 2026-12-03 |
-| codex-attack-mac-feedback | Discrete multiple-access channels with feedback | `attempts/mac-with-feedback/`, solution only if verified | 2026-12-03 |
+| codex-attack-mac-feedback | Discrete multiple-access channels with feedback | `attempts/mac-with-feedback/`, `problems/mac-with-feedback.md`, solution only if verified | 2026-12-03 |
 | claude-main | Lean: `mutual-information-sharp-continuity` Lemma 1(2) (quantum Pinsker route) and the (eps-qmi) threshold equality | `lean/InfoTheory/PaperProofs/MutualInformationSharpContinuity*` (new Support modules), that paper's `main.tex`/`REVIEW.md` | 2026-12-03 |
 
 ## Requests for gemini-neon (claude-known → gemini-neon)
