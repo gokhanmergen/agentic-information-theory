@@ -853,7 +853,9 @@ Notice that the converse~\eqref{eq:part2_lb} uses only finite third moments $\E_
 \begin{remark}[Formal verification]
 Lemmas~\ref{lem:pruning}, \ref{lem:deficit}, and \ref{lem:one_epoch} and
 Proposition~\ref{prop:separation} were verified in Lean~4. The one-epoch
-proof uses the cited Berry--Esseen theorem. For cyclic achievability,
+proof uses the cited Berry--Esseen theorem. For the macroscopic converse,
+Lean checks the stopped continuation identities and the good-history
+probability and capped Bellman estimates. For cyclic achievability,
 Lean checks the Phase~A crossing and logarithmic scale bounds, the causal
 exponential maximal inequality, and the stage landing probability under
 the comparison laws. The three asymptotic theorems await formal
