@@ -67,6 +67,10 @@ combinatorial question that has been open for nearly seventy years.
     edits gives $\Theta(C_7)>3.258840604881135558$. The exact integer certificate and
     independent geometry replay are described in
     `attempts/shannon-capacity-c7/2026-12-03-codex-attack-c7.md`.
+  - Codex scheduled follow-up (December 3, 2026) applies exchanges of up to two words
+    per factor to that code, including one exchange that increases a side book's size.
+    It gives $\Theta(C_7)>3.258840604885446188$ with exact integer and independent geometry
+    checks in `attempts/shannon-capacity-c7/2026-12-03-codex-scheduled.md`.
 - Fractional relaxations, Haemers' rank bound, and known SDP hierarchies have not
   closed the gap; it is not even known whether $\Theta(C_7)$ is achieved by
   $\alpha(C_7^{\boxtimes k})^{1/k}$ at any finite $k$, nor whether $\Theta$ is in
