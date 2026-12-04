@@ -130,18 +130,14 @@ private theorem sum_reverse_three {α β γ : Type*} [Fintype α] [Fintype β] [
   _ = ∑ c, ∑ a, ∑ b, f a b c := Finset.sum_comm
   _ = _ := Finset.sum_congr rfl fun _ _ => Finset.sum_comm
 
-/-- Tracing out the fresh Kraus index gives the actual Euler channel on any matrix. -/
-theorem lindbladEulerIsometry_marginalMap (H : Mat) (hH : H.IsHermitian) (J : K → Mat)
-    (ω δ : ℝ) (hδ : 0 ≤ δ) (ρ : Mat) :
-    stinespringMarginalMap (lindbladEulerIsometry H hH J ω δ hδ) ρ =
-      lindbladEulerStep H J ω δ ρ := by
-  let N := lindbladEulerChannel H hH J ω δ hδ
-  rw [← lindbladEulerChannel_apply H hH J ω δ hδ ρ]
-  have hb (i a : Fin d) (k : Idx) :
-      lindbladEulerIsometry H hH J ω δ hδ (EuclideanSpace.single i (1 : ℂ)) a k =
+/-- Tracing out the finite Kraus index recovers the numbered channel on any matrix. -/
+theorem krausPurificationIsometry_marginalMap (N : QuantumChannel d d) (ρ : Mat) :
+    stinespringMarginalMap (krausPurificationIsometry (E := ℂ) N) ρ = N.applyMat ρ := by
+  have hb (i a : Fin d) (k : Fin N.numKraus) :
+      krausPurificationIsometry (E := ℂ) N (EuclideanSpace.single i (1 : ℂ)) a k =
       N.kraus k a i := by
-    rw [lindbladEulerIsometry_apply]
-    simp [N, PiLp.single_apply]
+    change (∑ j, N.kraus k a j * EuclideanSpace.single i (1 : ℂ) j) = _
+    simp [PiLp.single_apply]
   ext a b
   simp only [stinespringMarginalMap, Matrix.of_apply, PiLp.inner_apply, hb,
     RCLike.inner_apply, Finset.mul_sum, QuantumChannel.applyMat, Matrix.sum_apply, Matrix.mul_apply,
@@ -154,8 +150,16 @@ theorem lindbladEulerIsometry_marginalMap (H : Mat) (hH : H.IsHermitian) (J : K 
   simp only [Finset.sum_mul]
   apply Finset.sum_congr rfl
   intro i _
-  simp only [N, starRingEnd_apply]
+  simp only [starRingEnd_apply]
   ring
+
+/-- Tracing out the fresh Kraus index gives the actual Euler channel on any matrix. -/
+theorem lindbladEulerIsometry_marginalMap (H : Mat) (hH : H.IsHermitian) (J : K → Mat)
+    (ω δ : ℝ) (hδ : 0 ≤ δ) (ρ : Mat) :
+    stinespringMarginalMap (lindbladEulerIsometry H hH J ω δ hδ) ρ =
+      lindbladEulerStep H J ω δ ρ :=
+  (krausPurificationIsometry_marginalMap (lindbladEulerChannel H hH J ω δ hδ) ρ).trans
+    (lindbladEulerChannel_apply H hH J ω δ hδ ρ)
 
 /-- Composition of an equal-duration Euler evolution with arbitrary fixed finite CPTP
 controls on the entire retained system. -/
@@ -201,6 +205,7 @@ run_cmd do
   for result in [
       ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.lindbladEulerIsometry_hasDerivAt,
       ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.lindbladEulerIsometry_zeroGauge,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.krausPurificationIsometry_marginalMap,
       ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.lindbladEulerIsometry_marginalMap,
       ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.lindbladEulerControlledOutput_information_le] do
     let axioms ← Lean.collectAxioms result
