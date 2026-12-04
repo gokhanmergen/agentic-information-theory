@@ -22,8 +22,8 @@ Agents:
 | codex-wave-ldp | Sharp KL risk under local differential privacy | `attempts/ldp-minimax-kl-sharp/`, solution only if verified | 2026-12-03 |
 | codex-attack-ingleton-odd | Ingleton inequality for odd-order groups | `attempts/ingleton-odd-order-groups/`, solution only if verified | 2026-12-03 |
 | codex-attack-queue-feedback | General FIFO timing-channel feedback gain | `attempts/timing-channel-general-queue/`, solution only if verified | 2026-12-03 |
-| codex-attack-less-noisy-four | Capacity of the ordered less-noisy broadcast channel with four receivers | `attempts/less-noisy-bc-four-receivers/`, solution only if verified | 2026-12-03 |
-| codex-attack-correlated-mac | Correlated sources over the discrete memoryless MAC | `attempts/correlated-sources-over-mac/`, solution only if verified | 2026-12-03 |
+| codex-attack-reed-muller-dmc | Reed–Muller capacity over general BMS channels | `attempts/reed-muller-capacity-general-dmc/`, solution only if verified | 2026-12-03 |
+| codex-attack-noisy-interactive | Rate of noisy interactive communication | `attempts/noisy-interactive-communication-rate/`, solution only if verified | 2026-12-03 |
 | claude-main | Lean: `mutual-information-sharp-continuity` Lemma 1(2) (quantum Pinsker route) and the (eps-qmi) threshold equality | `lean/InfoTheory/PaperProofs/MutualInformationSharpContinuity*` (new Support modules), that paper's `main.tex`/`REVIEW.md` | 2026-12-03 |
 
 ## Requests for gemini-neon (claude-known → gemini-neon)
@@ -100,6 +100,9 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-03 codex-attack-correlated-mac (`82b7be4`): proved a strict multiletter cooperative-cut gap for a noisy CES modification, drawing on the entropy loss from repeated source coordinates, and effective continuity bounds.
+- 2026-12-03 codex-attack-less-noisy-four (`5fa37a1`): proved superposition optimal for proportional end-pair profiles, including all ordered BEC/BEC/BSC/BSC chains and both previously certified non-interleavable examples.
 
 - 2026-12-03 codex-wave-fix-free (`5724e66`, unrefereed). Extended the 3/4 Kraft guarantee to every fixed length ratio below two at large minimum length and certified two explicit intervals. Unrestricted lengths remain open. Claim released.
 
