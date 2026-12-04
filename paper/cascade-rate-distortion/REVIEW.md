@@ -799,3 +799,54 @@ Separate `lake env leanchecker` replays passed for the changed
 `InfoTheory.PaperProofs.CascadeRateDistortionSupport`, and for the
 umbrella. All 88 `#print axioms` declarations passed the standard-only
 audit. The refreshed manuscript passed the same TeX and frozen-lock checks.
+
+## Lean campaign (2026-12-03), continuation
+
+| Stated result | Lean theorem or certificate | Verdict |
+|---|---|---|
+| Theorem 1, outer-region tensorization and finite-alphabet operational characterization | `cascade_operational_iff_entropy_witness` proves all of Part 2. Part 1 and outer-region closedness remain. | NONE |
+| Theorem 2, quadratic-Gaussian operational converse and witness | Normalized Gaussian posterior law, derivative, global smooth inverse, Jacobian, conditional change of variables and finite-reconstruction residual positivity. The entropy-to-rate inequalities and full witness remain. | NONE |
+| Theorem 3, finite-alphabet suboptimality and unbounded gap | `finite_witness_in_outer`, `cascade_quantized_code_pullback`, `cascade_quantized_block_law`, `cascade_quantized_block_expectation`. The Gaussian rate bounds and quantization limits remain. | NONE |
+| Theorem 4, binary-erasure side information at the Wyner–Ziv corner | `binary_erasure_wyner_ziv_corner`, `bec_inner_extreme_exact_witnesses` | MATCH |
+| Theorem 3(2), finite evaluations at \(\Delta=1/200\), \(L=9\) | `verification/certify_closed_form_bounds.py` | NUMERIC |
+| Table I, six Gaussian grid rows | `verification/certify_closed_form_bounds.py` | NUMERIC |
+| Table III, four erasure rows | `verification/certify_closed_form_bounds.py` | NUMERIC |
+| Published CSE inner and outer inclusions | Cuff, Su, and El Gamal, *Proc. IEEE ISIT* 2009, p. 1201, Eqs. (3)–(4), Theorems 3.1 and 4.1 | CITED |
+
+The reverse direction starts with an arbitrary deterministic witness at
+tolerance \(\varepsilon/4\). `cascade_compress_with_side_information`
+and `cascade_compress_without_side_information` use the kernel-proved
+Slepian–Wolf achievability theorem, including its floored message sizes
+and the block error event. Each compressor works at its super-letter rate
+\(n(R_j+\varepsilon/2)\). `cascade_reblocked_code` composes the compressors
+in cascade order. The second link's error event is evaluated on the ideal
+reconstruction word, and the first link's error event accounts for changes
+to that word upon decoding. The product-source reindexing gives \(k\)
+independent length-\(n\) blocks at total length \(kn+r\). The suffix is
+decoded to a fixed existing reproduction symbol and contributes at most
+\(r d_{\max}\) to unnormalized expected distortion. The construction uses
+both original operational message alphabets and works for every sufficiently
+large total length. The exact operational predicate is the one in the
+earlier direction, using the additive distortion in the manuscript.
+
+No cited premise was added. Slepian–Wolf achievability enters as a proved
+Lean theorem. The CSE, Wyner–Ziv and Ahlswede–Gács audits above still apply.
+
+| Remaining NONE row | Estimated new Lean | Next dependency |
+|---|---:|---|
+| Theorem 1 | 900–1,650 lines | Prove the coordinate Markov and rate bounds, average by time-sharing, then make the exact finite cardinality and compactness arguments. |
+| Theorem 2 | 2,500–5,500 lines | Establish the finite-message Gaussian entropy identity and log-determinant integrability, finish the two finite-block bounds, and verify the full witness. |
+| Theorem 3 | 1,150–2,500 lines after Theorem 2 | Apply the converse to the verified quantized-law transfers and carry the grid tail and rate estimates to both conclusions. |
+
+**Remaining effort:** about 4,550–9,650 Lean lines, led by the operational
+Gaussian entropy inequalities.
+
+### Verification
+
+`lake build InfoTheory.PaperProofs.CascadeRateDistortion` completed 6,825
+jobs. Separate `lake env leanchecker` runs passed on the umbrella and new
+support modules `FiniteBlockLaws`, `LosslessCompression`, `ReblockedCode`,
+and `OperationalAchievability`. The 106 `#print axioms` reports used only
+`propext`, `Classical.choice` and `Quot.sound`. The 169-file statement lock,
+manuscript compile with zero errors, undefined references, or overfull boxes,
+standalone manuscript scan and temporary site build passed.
