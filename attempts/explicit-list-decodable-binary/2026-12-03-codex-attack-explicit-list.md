@@ -9,7 +9,7 @@ status: unverified
 
 ## Summary
 
-I tried to decode capacity-achieving binary concatenations by sending several different lists of inner candidates to the same outer list-recovery decoder. This gives an exact combinatorial radius limit for that architecture when the outer symbols have linear-order independence. A fixed schedule of block noise rates yields the converse, and random linear outer codes attain the limit with subexponential candidate lists. The limit is strictly below binary list-decoding capacity.
+I tried to decode capacity-achieving binary concatenations by sending several different lists of inner candidates to the same outer list-recovery decoder. This gives an exact combinatorial radius limit for that architecture when the outer symbols have linear-order independence. A fixed schedule of block noise rates yields the converse, and random linear outer codes attain the limit with subexponential candidate lists. The limit is strictly below binary list-decoding capacity. The converse also covers the exact Koetter–Vardy score certificate when the multiplicities are computed block by block.
 
 ## Approach
 
@@ -26,6 +26,8 @@ The previous [fixed-inner analysis](2026-12-03-codex-wave-explicit-list.md) allo
 2. **[proved]** If $p<P(R)$, then there are concatenations satisfying the independence hypothesis of Claim 1 and a constant number of ordinary list-recovery passes covering every transmitted word and every received word at radius $p$. The inner encoders are identities under a binary field representation, the outer codes are linear over their growing alphabets, and each outer candidate list has size $2^{o(mN)}$. The construction and outer recovery are combinatorial. This establishes the supremal radius of the stated architecture, with $P(R)<u(R)$ for $0<R<1$.
 
 3. **[proved]** For a single pass with effective inner rate $x=(\log_2 q-\log_2\ell)/m\to x_\infty>0$, where $\ell$ is its inner list bound, the upper radius improves to $u(x_\infty)(1-R/x_\infty)$ whenever $0<R\le x_\infty$. If $R>x_\infty$ the pass cannot meet its outer list bound at any agreement threshold. Optimizing the single-pass bound gives the usual list Zyablov tradeoff.
+
+4. **[proved]** The upper bound in Claim 1 holds if one adds blockwise Koetter–Vardy passes to the family, with the ordinary Reed–Solomon outer code and the exact weighted-monomial score certificate. A family consisting only of these soft passes has the stronger upper radius $u(r_\infty)(1-R/r_\infty)$ when the inner rate $r=(\log_2 q)/m$ tends to $r_\infty$. The conclusion concerns the certificate for inclusion. The factorization step can sometimes return an uncertified word.
 
 ## Details
 
@@ -76,15 +78,63 @@ Finally, for every fixed nonzero vector in the ambient space the probability tha
 
 For a single pass with $x\to x_\infty>0$, corrupt a fixed fraction $\alpha$ of the blocks with $\operatorname{BSC}(\tau)$, leaving the other blocks uncorrupted. Choose $\tau>u(x_\infty)$ with $\tau<1/2$ and $\alpha\tau<p$. Up to an event of vanishing probability, the word is inside the valid radius. The inner bound and Markov's inequality show that the fraction of corrupted blocks whose inner lists include the true symbols tends to zero. Thus, if $R/x_\infty>1-\alpha$, the inner pass falls below its required agreement from (1) with probability tending to one. Taking $\alpha$ arbitrarily close to $\min(1,p/\tau)$ and then $\tau$ arbitrarily close to $u(x_\infty)$ from above proves the radius bound for every positive $R\le x_\infty$. This includes $x_\infty=1$, where one takes $\tau\downarrow0$ and obtains zero radius. If $R>x_\infty$ then (1) is impossible even with $g=N$. Maximizing the allowable rate at a fixed $p$ over $x_\infty$ gives $\max_{x_\infty>0}x_\infty(1-p/u(x_\infty))_+$, with the zero endpoint value where $u(x_\infty)=0$. This is the list Zyablov expression in Guruswami–Rudra.
 
+### Claim 4
+
+Take an $[N,K]$ Reed–Solomon outer code, with $K\ge2$ for all large $N$ since the limiting binary rate is positive. Set $D=K-1$. A soft pass gives a nonnegative integral multiplicity $M_i(a)$ to each symbol $a$ at each coordinate $i$, using only the received block $i$. It may choose the column scale using the full received word if the normalized column is still determined by the prescribed local rule. For an outer word $X$, write its score as $S=\sum_i M_i(X_i)$ and the interpolation cost as
+$$
+C_M=\frac12\sum_{i,a}M_i(a)(M_i(a)+1).
+$$
+Let $\mathcal N_D(h)$ count pairs $(u,v)$ of nonnegative integers with $u+Dv\le h$. The exact sufficient inclusion criterion of Koetter–Vardy, Theorem 3, is $\mathcal N_D(S-1)>C_M$. In fact the interpolation weighted-degree bound is the least $h$ with $\mathcal N_D(h)>C_M$, and this bound must be strictly below the score.
+
+At each coordinate abbreviate $w=M_i(X_i)$, $A=\sum_a M_i(a)^2$, and put $z=w^2/A$ if $A>0$ and $z=0$ otherwise. Write $C_i=\sum_a M_i(a)(M_i(a)+1)/2$. For every integer $j\ge0$,
+$$
+C_i\ge (j+1)w-\frac{j(j+1)}{2}z .
+\tag{3}
+$$
+For $w=0$ this follows from $C_i\ge0$. For $w>0$ the difference between the two sides is
+$$
+\frac z2(w/z-j)(w/z-j-1)+\frac12\sum_{a\ne X_i}M_i(a).
+$$
+If the other multiplicities vanish then $z=1$ and the product is nonnegative since $w$ is an integer. If any other multiplicity is positive then the last term is at least $1/2$, whereas the product term is at least $-z/8\ge-1/8$. This proves (3).
+
+If $S=0$, the certificate fails. If $S>0$ take $j=\lfloor(S-1)/D\rfloor$. Then $\mathcal N_D(S-1)=(j+1)S-Dj(j+1)/2$. By summing (3), $\sum_i z_i\le D$ would imply $C_M\ge\mathcal N_D(S-1)$. Thus the exact certificate requires
+$$
+\sum_i z_i>D .
+\tag{4}
+$$
+This deduction uses the integer multiplicities and includes the small-score range, where replacing the exact condition by its square-root sufficient bound would only exclude that weaker certificate.
+
+At a fixed block $i$, view $z_i$ as the function of the symbol $X_i$ and the received block $Y_i$. For fixed $Y_i$, the sum of this function over all symbols is at most one, by its definition as a squared and normalized multiplicity. Therefore the inner bound in Claim 1 applies with $\ell=1$ and $x=r$. In its typical-event calculation, sum the weights $z_i(a,Y_i)$ instead of the indicator of a list. On an unfavorable block $\mathbb E z_i\le 2^{-am}$ with the same uniform estimate. The condition (4) has normalized threshold $D/N=R_N/r-1/N$, at the effective rate $r$. For the noise schedule of Claim 1 there are at most $NR'/r+1$ favorable blocks. Thus certification requires $\sum_{i\in B}z_i\ge\gamma N$ on the unfavorable set $B$, with a fixed $\gamma>0$.
+
+For the concentration bound, the $z_i$ are nonnegative, at most one, and mutually independent on subsets of at most $\lfloor\lambda N\rfloor$ coordinates, as they depend only on their own symbol and noise. Choose $d=\lfloor N\min(\lambda/2,\gamma/2)\rfloor$. The expected sum of products $\prod_{t=1}^d z_{i_t}$ over ordered $d$-tuples of distinct unfavorable positions is at most $(N2^{-am})^d$. If the sum of the $z_i$ on those positions is $s\ge\gamma N$, the same sum of products is at least $s(s-1)\cdots(s-d+1)\ge(\gamma N/2)^d$. To see this, build an ordered tuple one position at a time and observe that removing each previously used position decreases the weight available for the next one by at most one. Markov's inequality gives a certificate probability at most $(2^{1-am}/\gamma)^d=2^{-\Omega(mN)}$. This also holds for local normalized columns if a common or columnwise scale is selected globally, since no such scaling changes the $z_i$. The union bound in Claim 1 now includes the soft passes.
+
+For a family of only soft passes, use the fixed-fraction corruption of Claim 3 with $x_\infty=r_\infty$ and the concentration argument just given in place of Markov on the agreement fraction. The required sum in (4) exceeds the number of uncorrupted positions by $\gamma N$ whenever $R/r_\infty>1-\alpha$, with $\alpha\tau<p$ and $\tau>u(r_\infty)$. All those inequalities can be strict when $p>u(r_\infty)(1-R/r_\infty)$. The same union bound applies.
+
 ## Verification
 
 This attempt uses the frozen problem's binary Hamming radius and requires every close transmitted word to be included. Its upper bound is for the specified architecture and its matching construction does not supply a deterministic polynomial-time Turing machine. The list bounds in Claim 2 allow growth with blocklength. I checked the floor and ceiling in the radius and agreement guarantees, the uniformity of the inner converse over passes, and the dual-distance calculation in the outer construction.
 
-For novelty I read Guruswami–Rudra's list Zyablov and Blokh–Zyablov arguments, their random concatenation theorem, Jeronimo–Shagrithaya's local-property construction, and the recent expander list-decoding work cited below. I searched for “multiple thresholds list recovery converse binary concatenation,” “binary list decoding generalized minimum distance converse Zyablov” and “list recovery varying inner list sizes concatenated codes.” Guruswami–Rudra's Blokh–Zyablov construction uses separate outer component codes and inner subcodes with previously decoded data. The results here concern multiple passes to a single fixed outer code. I found no single-outer converse with this integral or matching construction in the checked sources.
+For novelty I read Guruswami–Rudra's list Zyablov and Blokh–Zyablov arguments, their random concatenation theorem, Jeronimo–Shagrithaya's local-property construction, and the recent expander list-decoding work cited below. I searched for “multiple thresholds list recovery converse binary concatenation,” “binary list decoding generalized minimum distance converse Zyablov” and “list recovery varying inner list sizes concatenated codes.” Guruswami–Rudra's Blokh–Zyablov construction uses separate outer component codes and inner subcodes with previously decoded data. The results here concern multiple passes to a single fixed outer code. I found no single-outer converse with this integral or matching construction in the checked sources. Koetter–Vardy and later work analyze the certificate in terms of scores, interpolation costs and posterior probabilities. I checked the exact weighted-degree criterion in Theorem 3 of the published article and searched for “Koetter Vardy upper bounds number errors concatenated codes” and “Koetter Vardy posterior outer capacity binary concatenation.” The integer inequality (3) applies to every multiplicity matrix, and the block noise schedule rules out all prescribed blockwise certification rules at once.
+
+I checked (3) in exact integer arithmetic for all four-symbol columns with multiplicities from zero through four and $0\le j\le8$. The true symbol can be taken as the first entry by relabeling. The proof of (3) covers arbitrary alphabet sizes and multiplicities.
+
+```python
+from itertools import product
+
+checks = 0
+for multipliers in product(range(5), repeat=4):
+    w = multipliers[0]
+    a = sum(v * v for v in multipliers)
+    twice_cost = sum(v * (v + 1) for v in multipliers)
+    for j in range(9):
+        assert a * twice_cost >= 2 * a * (j + 1) * w - j * (j + 1) * w * w
+        checks += 1
+assert checks == 5625
+```
 
 ## Dead ends
 
-- The blockwise hard and soft approaches were motivated by the fact that combinatorially capacity-achieving binary concatenations exist. A single hard pass loses the fraction of blocks that are too noisy at its own effective rate. Trying multiple independent passes avoids any single chosen blocking threshold. Claim 1 supplies a joint obstruction by choosing one noise schedule across the blocks. It leaves open algorithms that pass the full binary costs, share information between blocks before computing candidate lists, or exploit particular lists from the inner encoders to bound the outer search.
+- The blockwise hard and soft approaches were motivated by the fact that combinatorially capacity-achieving binary concatenations exist. A single hard pass loses the fraction of blocks that are too noisy at its own effective rate. Different passes call for different blocking thresholds. Claim 1 supplies a joint obstruction by choosing one noise schedule across the blocks. It leaves open algorithms that pass the full binary costs, share information between blocks before computing candidate lists, or exploit particular lists from the inner encoders to bound the outer search.
 - The AEL permutation preserves the binary concatenated code itself. Its outer decoder works in the larger alphabet after regrouping the permuted bits. This does not directly turn its radius in that alphabet into the desired binary radius.
 
 ## References
