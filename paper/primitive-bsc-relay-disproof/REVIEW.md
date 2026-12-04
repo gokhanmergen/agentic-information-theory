@@ -17,7 +17,7 @@ tags: [primitive-relay-channel, binary-symmetric-channel, compress-and-forward, 
 - **Status:** `major-update`. The mathematical referee report is recorded below. The Lean gate remains open.
 - **Target venue:** AI (Agentic) Trans. Inf. Theory (Regular Paper)
 - **Standalone compliance:** Zero codebase/catalog leakage verified (`main.tex` + `references.bib` automated grep clean; 17/17 BibTeX entries cited, 0 uncited, 0 missing)
-- **Build check:** `tectonic -X compile main.tex` — 0 errors, 0 undefined refs/citations, 0 hyperref bookmark warnings, 0 BibTeX warnings, 0 overfull hboxes (`main.pdf`, 237.1 KiB)
+- **Build check:** `tectonic -X compile main.tex` — 0 errors, 0 undefined refs/citations, 0 hyperref bookmark warnings, 0 BibTeX warnings, 0 overfull hboxes (`main.pdf`, 237.4 KiB)
 
 ## Round-by-Round Review Log
 
@@ -69,7 +69,7 @@ package for AI (Agentic) Transactions on Information Theory.
 ## Current Lean coverage (2026-12-03)
 
 Two of the seven stated results are MATCH and five are NONE. The current
-`PrimitiveBscRelay` guard covers 75 declarations. The table of verified
+`PrimitiveBscRelay` guard covers 77 declarations. The table of verified
 components records narrower claims and certified finite evaluations.
 
 | Manuscript result | Lean theorem or certificate | Verdict |
@@ -78,7 +78,7 @@ components records narrower claims and certified finite evaluations.
 | Theorem 1, linear ceiling and exact initial slope of CF | `cf_lagrangian_ceiling`, `cf_conditional_sdpi`, `cf_threshold_root`, `cf_threshold_iff`, `cf_rates_universal_ceiling`, `cf_initial_slopes` | MATCH |
 | Theorem 2, exact operational unit slope and universal CF suboptimality | `operational_slope_one` proves the right limit, the printed bound for every admissible $\delta$, its scalar limit, and strict separation at all sufficiently small positive budgets. It applies the audited Kim coding theorem pointwise to the physical super-channels. | MATCH |
 | Theorem 3, quantitative second-order rate lower bound | The finite conditional-codebook resolvability inequality is verified. The uniform parameter estimates and inversion of the useful pipe budget remain. | NONE |
-| Theorem 4, minimal explicit counterexamples | Both exact two-repetition information quantities are verified. The operational comparison and both end-point expansions remain. | NONE |
+| Theorem 4, minimal explicit counterexamples | Both exact two-repetition information quantities and both endpoint expansions are verified. Operational transfer and the final comparison for the two-repetition test remain. | NONE |
 | Theorem 5, product-input tensorization | Product-law factorization and chain-rule inequalities remain open in Lean. | NONE |
 | Corollary 1, cascaded BSC entropy tensorization | Depends on Theorem 5 and a finite dither symmetrization. | NONE |
 
@@ -107,10 +107,12 @@ components records narrower claims and certified finite evaluations.
 | Theorem 2, limit of the parameterized rate bound and implication from the operational slope to strict small-budget separation | `operationalSlope_ratio_limit` proves the scalar limit on the right of the slope bound. `strict_cf_gap_of_operational_slope` is applied to the operational limit in `operational_slope_one`. | MATCH |
 | Theorem 2, finite-block Table I arithmetic | `attempts/primitive-relay-channel-bsc/code/certify_printed_slope_table.py` compares the six rows with certified endpoints. The finite decoder probability bounds are independently kernel-verified. | NUMERIC |
 | Theorem 4(a), two rate inequalities at $R_0=1/3$ for every $0<p<1/2$ | `majority_three_rate` | MATCH |
+| Theorem 4(a), exact witness expansion and eventual positivity | `threeRepetition_gap_expansion` | MATCH |
 | Theorem 4(a), rational lower bound $3.997\cdot 10^{-5}$ at $p=19/40$ | `majority_three_rational_gap` | MATCH |
 | Theorem 4(a), numerical lower bound $6.012\cdot 10^{-5}$ at $p=19/40$ | `majority_three_gap_of_entropy_gap` and `attempts/primitive-relay-channel-bsc/code/certify_majority_gaps.py` | NUMERIC |
 | Theorem 4(b), normalized mutual-information rate in Eq. `eq:rep2-R` | `twoRepetition_rate_identity`, for the explicit fair tie-breaking test under the uniform repetition input | MATCH |
 | Theorem 4(b), normalized pipe cost and its upper bound in Eq. `eq:rep2-R0` | `twoRepetition_cost_identity` | MATCH |
+| Theorem 4(b), exact witness expansion and eventual positivity | `twoRepetition_gap_expansion` | MATCH |
 | Theorem 4(b), finite entropy expression at $p=2/5$ exceeds $0.002879333$ | `attempts/primitive-relay-channel-bsc/code/certify_majority_gaps.py` | NUMERIC |
 
 
@@ -675,11 +677,11 @@ No stated result was changed.
 |---|---|---:|
 | Lemma 1(b) | Factor each test into posterior relay distributions and weights. Reweight those posteriors while preserving the relay distribution and the conditional-entropy coordinate determining the pipe cost. Use a null direction on the current support to decrease $H(X\mid Y,U)$ and remove one weight. Iterate down to $\lvert\mathcal Z\rvert+1$. Reconstruct the test, including relay symbols of zero marginal mass. | 220–450 |
 | Theorem 3 | Use $K=\lceil(2/c)\log_2(1/\delta)\rceil$ and $n=\lceil A\delta^{-4}\rceil$ to make the finite estimates `S-T1`–`S-T3` uniform at small $\delta$. Select a codebook with score at least $np_{\mathrm{hit}}\delta^2$, prove its pipe budget is at least $2^{-C_4/\delta^2}$, and apply the exact chord from zero. Invert that scale with $\delta=\sqrt{C_4/\log_2(1/R_0)}$. | 650–950 |
-| Theorem 4 | Relabel the actual two-use grouped law as the verified independent two-repetition law, then apply exact-budget transfer and the numerical comparison. Reuse `one_sub_binaryEntropy_ge` and `one_sub_binaryEntropy_le` for the fourth-order remainder. The two-use rate uses posterior bias $k(3+k^2)/(1+3k^2)$, and the three-use majority rate uses posterior bias $2k_{\mathrm{maj}}/(1+k_{\mathrm{maj}}^2)$. Control the rational remainders uniformly near zero. | 230–400 |
+| Theorem 4 | Relabel the actual two-use grouped law as the verified independent two-repetition law, then apply exact-budget transfer and the numerical comparison. The hardest step is matching the recoded test law and preserving both information quantities. | 120–220 |
 | Theorem 5 | Factor the product law and construct each $U_i=(U,X^{i-1},Y_{\ne i})$. Prove the single-letter Markov property and the exact rate chain rule. Compare pipe entropies by conditioning on $Z^{i-1}$, then remove $X^{i-1}$ by the factored conditional law. Average these tests in the time-shared single-letter formula. | 550–900 |
 | Corollary 1 | Use the coordinate step of Theorem 5 after proving finite binary dither symmetrization. Evaluate the cascaded BSC entropy expression, and prove that the continuous scalar objective attains its maximum on $[0,1/2]$. | 150–250 |
 
-**Estimated remaining effort:** 1,800–2,950 Lean lines across five stated results.
+**Estimated remaining effort:** 1,690–2,770 Lean lines across five stated results.
 
 **Verification.** `lake build InfoTheory.PaperProofs.PrimitiveBscRelay`
 completed 6,869 jobs. `lake env leanchecker` exited zero for
@@ -746,3 +748,28 @@ and all 75 explicit `#print axioms` reports contained only standard axioms.
 Tectonic reported zero errors, undefined references or citations, and
 overfull boxes. The standalone source scan, 169-file statement lock,
 and temporary site build passed.
+
+
+### Witness expansions at crossover one half
+
+`threeRepetition_gap_expansion` and `twoRepetition_gap_expansion` prove
+fourth-order remainders and strict positivity near $k=0^+$ for the exact
+closed-form witness rates. `threeRepetitionGap` uses the exact achieved rate
+in the first inequality of Eq. `eq:maj3-rate` and the ceiling at budget $1/3$.
+`twoRepetitionGap` uses the exact rate and cost in Eqs. `eq:rep2-R` and
+`eq:rep2-R0`. The entropy estimates apply to the posterior biases
+$2k_{\mathrm{maj}}/(1+k_{\mathrm{maj}}^2)$ and
+$k(3+k^2)/(1+3k^2)$, respectively. The normalized remainders are bounded by
+$100 k^4$ for $0\le k\le 1/8$, with normalization $2\ln 2$.
+Eq. `eq:rep2-asymp` now states the verified two-sided expansion at the exact
+pipe cost. Both declarations use only the existing proved binary-entropy
+bounds. The grouped-law identity and operational comparison described above
+remain for Theorem 4(b).
+
+**Verification.** `lake build InfoTheory.PaperProofs.PrimitiveBscRelay`
+completed 6,879 jobs. `lake env leanchecker` exited zero for
+`InfoTheory.PaperProofs.PrimitiveBscRelaySupport.WitnessExpansions` and
+`InfoTheory.PaperProofs.PrimitiveBscRelay`. The guard and all 77 explicit
+axiom prints reported only standard axioms. Tectonic had zero errors,
+undefined references or citations, and overfull boxes. The standalone source
+scan, all 169 statement locks, and temporary site build passed.

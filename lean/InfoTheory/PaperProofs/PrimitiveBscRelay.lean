@@ -13,6 +13,7 @@ import InfoTheory.PaperProofs.PrimitiveBscRelaySupport.RareEventEnsemble
 import InfoTheory.PaperProofs.PrimitiveBscRelaySupport.OperationalSlope
 import InfoTheory.PaperProofs.PrimitiveBscRelaySupport.DestinationCut
 import InfoTheory.PaperProofs.PrimitiveBscRelaySupport.TwoRepetition
+import InfoTheory.PaperProofs.PrimitiveBscRelaySupport.WitnessExpansions
 
 /-!
 # Results of the symmetric primitive BSC relay manuscript
@@ -48,6 +49,8 @@ run_cmd do
       ``InfoTheory.PaperProofs.PrimitiveBscRelay.primitiveBscRelayCapacity_mono,
       ``InfoTheory.PaperProofs.PrimitiveBscRelay.twoRepetition_rate_identity,
       ``InfoTheory.PaperProofs.PrimitiveBscRelay.twoRepetition_cost_identity,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.threeRepetition_gap_expansion,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.twoRepetition_gap_expansion,
       ``InfoTheory.PaperProofs.PrimitiveBscRelay.primitiveAchievable_bsc_iff,
       ``InfoTheory.PaperProofs.PrimitiveBscRelay.primitiveCapacity_bsc_eq,
       ``InfoTheory.PaperProofs.PrimitiveBscRelay.primitiveAchievable_of_superLetter,
