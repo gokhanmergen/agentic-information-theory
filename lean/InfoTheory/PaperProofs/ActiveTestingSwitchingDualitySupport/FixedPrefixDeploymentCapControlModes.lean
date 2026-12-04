@@ -128,7 +128,7 @@ private theorem launchCore_has_entry_before (ω : LaunchOutcomes Y) (t : ℕ) :
       have h0 := (T).advanceMode_core_entry_index _ _ _ _ hNot hk
       exact ⟨t+1,le_rfl,h0 ▸ ((B.launchMode_succ start st q L t ω).trans hk)⟩
 
-private theorem launchMode_noncoreWithin_after (ω : LaunchOutcomes Y) (xs : List A) (n t : ℕ)
+theorem launchMode_noncoreWithin_after (ω : LaunchOutcomes Y) (xs : List A) (n t : ℕ)
     (ht : n ≤ t) (hMode : FixedPrefixPlan.noncoreWithin xs (((s) n ω).1)) :
     FixedPrefixPlan.noncoreWithin xs (((s) t ω).1) := by
   induction t, ht using Nat.le_induction with
@@ -136,6 +136,26 @@ private theorem launchMode_noncoreWithin_after (ω : LaunchOutcomes Y) (xs : Lis
   | succ t _ ih =>
     rw [B.launchMode_succ start st q L]
     exact (T).advanceMode_noncoreWithin _ _ ih
+
+/-- After entry into a non-core suffix, every subsequent observed
+pre-stop action belongs to the configured non-core list. -/
+theorem launchAction_mem_noncore_after (ω : LaunchOutcomes Y) {n k : ℕ}
+    (hnk : n ≤ k) (hk : k < (sd).time ω)
+    (hEntry : FixedPrefixPlan.noncoreWithin st.noncore (((s) n ω).1)) :
+    B.launchAction start st q L k ω ∈ st.noncore := by
+  have hMode := B.launchMode_noncoreWithin_after start st q L ω st.noncore n k hnk hEntry
+  rcases hMode with ⟨pending,front,hPending,hSuffix⟩ | ⟨b,hDone⟩
+  · have hInv := (T).controller_noncoreInvariant B.deploymentGain B.deploymentGain_measurable k
+      ((tr).atTime k ω)
+    change (T).noncoreInvariant st.noncore (((s) k ω).1) (((s) k ω).2.2.1) at hInv
+    obtain ⟨a,as,_,rfl,_,_⟩ := hInv pending hPending
+    change (T).phaseAction (((s) k ω).1) ∈ st.noncore
+    rw [hPending,hSuffix]
+    exact List.mem_append_right front List.mem_cons_self
+  · have hAnn := (p).announcement_before_stop (tr) ω k hk
+    change (T).announcement ((s) k ω) = 0 at hAnn
+    by_cases hCap : (T).globalCap ≤ ((s) k ω).2.1 <;>
+      cases b <;> simp [FixedPrefixPlan.announcement,hCap,hDone] at hAnn
 
 /-- All actual core-cleanup observations belong to the one cleanup
 interval defined by the causal entry and exit clocks. -/
@@ -267,6 +287,8 @@ run_cmd do
   let results := #[
     ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.FixedPrefixPlan.initialMode_core_index,
     ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.FixedPrefixPlan.advanceMode_core_entry_index,
+    ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.FixedChernoffBasis.launchMode_noncoreWithin_after,
+    ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.FixedChernoffBasis.launchAction_mem_noncore_after,
     ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.FixedChernoffBasis.launchCore_inside_actual_interval,
     ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.FixedChernoffBasis.launchOutside_own_positive_of_stage,
     ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.FixedChernoffBasis.eventually_launchPrefix_stops_before_cap_of_stage]
