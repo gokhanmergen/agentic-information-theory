@@ -1084,3 +1084,51 @@ umbrella and `RamseyBlocks`, `RecoveryMemory`, `RecoveryState`, and
 were standard-only. Tectonic reported no errors, undefined references
 or citations, or overfull lines. The citation crosscheck, isolated
 site build, and all 169 frozen-statement locks passed.
+
+### Finite memory spin moments and Dicke shells
+
+| Numbered result | Current Lean coverage | Verdict |
+|---|---|---|
+| Lemma 1 | `stinespringMUseAdaptive_information_le`, `parallelChannelWithAncilla_information_le`. | MATCH |
+| Theorem 1 | Parts (a) and (b), the attained integer-block branch and the short-time ratio are verified. Part (c) now has the exact finite logical-memory moments, the centered-observable QFI reduction, the dephasing variance increment limit, the raised-cosine coefficient identities, and Dicke shell normalization. The operational entangled-memory implementation, raised-cosine Dicke expectation, squeezed-memory lower branch and long-time ratio remain. | NONE |
+| Proposition 1 | Row-sum and scalar reductions verified. Invariant-block reduction and spectral comparison remain. | NONE |
+| Theorem 2 | Zero-amplitude criterion verified. Operator distance, multi-axis recovery and QFI bounds remain. | NONE |
+| Corollary 1 | Staggered covariance verified. The criterion and achievability use Theorem 2. | NONE |
+| Proposition 2 | Congruence kernel, line projection, box optimum and QFI coefficient remain. | NONE |
+
+`logicalMemoryDecay_trace_Jy` and `logicalMemoryDecay_trace_Jy_sq`
+prove the collective Y mean and second moment directly from the
+one- and two-coordinate spin transitions. The exact site-square
+correction is $(1-\eta^2)K/4$ for trace-one states. The rotating-frame
+frequency derivative gives $2\tau\Omega\eta\langle J_x\rangle$.
+Applying the proved error-propagation inequality to that derivative
+and the exact second moment yields the finite logical-memory lower
+bound of the squeezed-state argument whenever the variance is
+positive. This is a statement about the exact logical channel.
+The memory-slot physical transfer remains to be connected to the
+operational supremum. The separate scalar limit is
+$K(e^{x/K}-1)\to x$ for every real $x$.
+
+The Y-basis tensor rotation is unitary. The number of basis labels
+with $k$ positive Y modes is exactly $\binom{K}{k}$, and the uniformly
+normalized shells form an orthonormal family. No literature premise
+was added.
+
+**Updated remaining effort.** Theorem 1 needs approximately 500–1,050
+Lean lines. The total is approximately 3,250–5,650. The next lemma
+applies the tagged encoder, diagonal dephasing, and decoder to each
+spectator block of an entangled memory. Iterating over selected slots
+then gives exactly the logical frequency path and tangent constructed
+here. The central Dicke transition amplitude uses the number of
+edges between adjacent shells. Combining that transition with the
+finite spin and raised-cosine formulas gives the squeezed lower
+branch. The long-time ratio uses the two Gram range and nullspace
+cases of the attained dual.
+
+**Verification.** `lake build InfoTheory.PaperProofs.CorrelatedQuantumMetrology`
+completed 6,881 jobs. Gated `lake env leanchecker` exited zero for the
+umbrella and `RecoveryState`, `SqueezedSpinMoments`, and `SqueezedDicke`.
+The guard and all 220 explicit axiom reports were standard-only.
+Tectonic reported no errors, undefined references or citations, or
+overfull lines. The citation crosscheck, isolated site build, and
+all 169 frozen-statement locks passed.

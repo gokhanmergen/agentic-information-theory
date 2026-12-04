@@ -35,7 +35,8 @@ def diagonalDephasingDensityWithAncilla (h : Fin d → ℝ) (J : K → Fin d →
   rw [stinespringLift_cross, squareRootPurification_cross, stinespringAncilla_marginalMap,
     gaugedGaussianRows_channelWithAncilla h J τ ω ω hτ]
 
-private theorem reflectionRecoveryCode_norm (e : Fin d ≃ Fin d) (u : Probe) (hu : ‖u‖ = 1) (i : Fin 2) :
+/-- Both vectors of the tagged recovery code have unit norm. -/
+theorem reflectionRecoveryCode_norm (e : Fin d ≃ Fin d) (u : Probe) (hu : ‖u‖ = 1) (i : Fin 2) :
     ‖reflectionRecoveryCode e u i‖ = 1 := by
   unfold reflectionRecoveryCode
   split
@@ -43,7 +44,8 @@ private theorem reflectionRecoveryCode_norm (e : Fin d ≃ Fin d) (u : Probe) (h
   · change ‖LinearIsometryEquiv.piLpCongrLeft 2 ℂ ℂ e u‖ = 1
     rw [LinearIsometryEquiv.norm_map, hu]
 
-private theorem reflectionRecoveryDecoder_isometry' (e : Fin d ≃ Fin d)
+/-- Each conditional tag decoder is isometric on the probe. -/
+theorem reflectionRecoveryDecoder_isometry' (e : Fin d ≃ Fin d)
     (u : Probe) (hu : ‖u‖ = 1) (i : Fin 2) :
     (reflectionRecoveryDecoder e u i)ᴴ * reflectionRecoveryDecoder e u i = 1 := by
   unfold reflectionRecoveryDecoder
