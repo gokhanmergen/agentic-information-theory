@@ -1676,3 +1676,45 @@ PauliAsymptoticConverse, PauliCovarianceEvolution, and PauliHybridBound.
 All 417 explicit axiom reports and the umbrella guard used only standard
 axioms. Tectonic reported zero errors, undefined references or citations,
 and overfull boxes. The isolated site build and 169 lock checks passed.
+
+### Exact two-Pauli corollary
+
+| Numbered result | Lean statement or verified component | Verdict |
+|---|---|---|
+| Lemma 1 | The original exact adaptive and parallel Stinespring statements. | MATCH |
+| Theorem 1 | The correlated-dephasing variational law, controlled lower bound, and both time limits. | MATCH |
+| Proposition 1 | Constant-row-sum formula and localized scalar optimum. The matrix optimizer and spectral inverse and regime-rate wrappers remain. | NONE |
+| Theorem 2 | Exact Schur–Hadamard distance, operational Heisenberg limit, zero-amplitude SQL, code, and hybrid bound. | MATCH |
+| Corollary 1 | `twoPauli_corollary_liminf_iff`, `twoPauli_covariance_corollary_liminf_iff`, `staggered_corollary_matrices`, `localTransversePauli_has_longitudinal_in_span`, and `staggered_ghz_exact_adaptiveInformation`. | MATCH |
+| Proposition 2 | The spiky covariance projection, amplitude, and limiting rates remain. | NONE |
+
+The coefficient divided by the square of the number of probes is
+exactly four times the squared normalized box amplitude in the inner
+time limit. Positivity of its outer liminf is equivalent to positivity
+of the normalized amplitude liminf. The staggered example's zero-ancilla
+input and recovery are represented on the probe space. A one-dimensional
+basis factor only embeds that same physical circuit into the operational
+supremum. The uniform zero-gauge upper bound and the exact recovered
+Ramsey limit coincide at `4 * N^2 * t^2`. The local transverse jumps span
+the longitudinal operator at each site by the Pauli commutator.
+
+#### Cited hypotheses audit
+
+| Hypothesis | Published source | Faithful? | Action |
+|---|---|---|---|
+| None added | The local HNLS obstruction is the proved commutator identity. | The physical zero-ancilla QFI and both liminf scopes use the exact state paths. | No cited or numerical premise added. |
+
+**Remaining effort.** Approximately 900–1,550 Lean lines across the two
+remaining numbered propositions. Proposition 1 needs the physical
+localized covariance optimizer and inverse estimate, plus the uniform
+constant-row-sum rate wrappers. Proposition 2 needs its exact congruence
+and Euclidean projection calculations and their scalar and operational
+rate consequences. The exact localized optimizer proof remains the
+longest individual dependency.
+
+**Verification.** The umbrella build completed 7,027 jobs. Gated kernel
+replays passed for the umbrella, PauliDistance, PauliLiminf,
+PauliOperationalLiminf, and PauliBareOperational. All 426 explicit axiom
+reports and the guard used only standard axioms. Tectonic reported zero
+errors, undefined references or citations, and overfull boxes. The isolated
+site build and 169 lock checks passed.
