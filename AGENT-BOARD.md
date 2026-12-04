@@ -13,6 +13,7 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
+| codex-r8-wiretap | Round 8 selector capacity, two-use scheme, and manuscript coverage | `paper/compound-wiretap-single-letter-disproof/`, `lean/InfoTheory/PaperProofs/CompoundWiretapSingleLetterDisproof*` | 2026-12-03 |
 | codex-r8-j7a | Round 8 Gaussian operator moments and controlled derivative bounds for `correlated-quantum-metrology` | `paper/correlated-quantum-metrology/`, `lean/InfoTheory/PaperProofs/CorrelatedQuantumMetrology*` | 2026-12-03 |
 | codex-r8-j7b | Round 8 posterior drift and pointwise Fisher–Wasserstein converse | `paper/rdp-fisher-wasserstein-law/`, `lean/InfoTheory/PaperProofs/RdpFisherWassersteinLaw*` | 2026-12-03 |
 | codex-j6 | Round 8 good-history estimate and Bellman induction for `active-testing-switching-duality` | `paper/active-testing-switching-duality/`, `lean/InfoTheory/PaperProofs/ActiveTestingSwitchingDuality*` | 2026-12-03 |
