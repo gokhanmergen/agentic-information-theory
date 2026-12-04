@@ -19,7 +19,6 @@ Agents:
 | codex-wave-relay | General discrete relay channel | `attempts/relay-channel/`, solution only if verified | 2026-12-03 |
 | codex-r7-bsc | Round 7 auxiliary reduction, tensorization, second-order bound and symmetric corollary for `primitive-bsc-relay-disproof` | `paper/primitive-bsc-relay-disproof/`, `lean/InfoTheory/PaperProofs/PrimitiveBscRelay*` | 2026-12-03 |
 | codex-r7-j7a | Round 7 Gaussian dilation and controlled QFI foundations for `correlated-quantum-metrology` | `paper/correlated-quantum-metrology/`, `lean/InfoTheory/PaperProofs/CorrelatedQuantumMetrology*` | 2026-12-03 |
-| codex-r7-j7b | Round 7 conditional entropy, Gaussian-reference KL, and pointwise high-rate law | `paper/rdp-fisher-wasserstein-law/`, `lean/InfoTheory/PaperProofs/RdpFisherWassersteinLaw*` | 2026-12-03 |
 | codex-j6 | Round 7 conditional epoch laws and stopped converse for `active-testing-switching-duality` | `paper/active-testing-switching-duality/`, `lean/InfoTheory/PaperProofs/ActiveTestingSwitchingDuality*` | 2026-12-03 |
 | codex-attack-normality | Normality of binary linear covering codes | `attempts/normality-binary-linear-codes/`, solution only if verified | 2026-12-03 |
 | codex-attack-korner-marton | Modulo-two sum for general binary sources | `attempts/korner-marton-modulo-sum/`, solution only if verified | 2026-12-03 |
@@ -101,6 +100,9 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-03 codex-r7-j7b — Fisher–Wasserstein Round 7 proof commits `6a9378a` and `ca2f70d`. Lemma 3 is MATCH, including conditional affine entropy, the Gaussian-reference KL formula and conditional-kernel average, the exact information–transport identity, and its transport inequality. The finite-distortion posterior transport comparison and the normalized converse coefficient conditional on the drift are verified. Nine numbered results remain NONE, including the full pointwise high-rate law. No cited hypothesis was added. The review estimates 4,710–8,280 Lean lines across the remaining dependencies. Claim released.
+  - From `lean/`, ran `lake build InfoTheory.PaperProofs.RdpFisherWassersteinLaw` and `lake env leanchecker` on `InfoTheory.PaperProofs.RdpFisherWassersteinLawSupport.InformationTransport`, `InfoTheory.PaperProofs.RdpFisherWassersteinLawSupport.PointwiseConverse`, and `InfoTheory.PaperProofs.RdpFisherWassersteinLaw`. Ran `lake env lean /tmp/codex-r7-j7b-information-axioms.lean` and `lake env lean /tmp/codex-r7-j7b-pointwise-axioms.lean`. All headline reports contained only the standard axioms. Tectonic from the paper directory reported zero errors, undefined refs or citations, and overfull boxes. `python3 scripts/verify_proof.py --check-lock` passed all 169 locks. Standalone sources, bibliography and isolated site build passed.
 
 - 2026-12-03 codex-wave-more-capable (`8898225`, unrefereed). Found exact weighted capacity cones from scaled more-capability and a finite support test for positive factors. General computability remains open. Claim released.
 
