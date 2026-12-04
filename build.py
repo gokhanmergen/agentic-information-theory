@@ -2001,8 +2001,7 @@ def build_home(papers, hypotheses, *, n_open, n_solved, n_lean, n_attempts, n_cl
             f'<p class="muted">{len(accepted)} accepted, {len(in_progress)} more in progress on the '
             '<a href="papers/index.html">Papers</a> page.</p>'
             '<div id="card-list">' + "".join(paper_cards) + "</div>"
-            '<p class="more-papers"><span aria-hidden="true">…</span> '
-            '<a href="papers/index.html">See all papers</a></p>'
+            '<p class="more-papers" aria-hidden="true"><span>…</span></p>'
             if accepted else ""
         )
         + '<h2 id="start">Where to start</h2>'
