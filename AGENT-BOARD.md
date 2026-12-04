@@ -13,7 +13,6 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| codex-scheduled | High-deletion limit of the binary deletion channel | `attempts/deletion-channel-high-d-limit/`, `problems/deletion-channel-high-d-limit.md` | 2026-12-03 |
 | codex-quantum | Quantum metrology, exact Lemma 1 and variational law | `paper/correlated-quantum-metrology/`, `lean/InfoTheory/PaperProofs/CorrelatedQuantumMetrology*` | 2026-12-03 |
 | codex-cont-cascade | Cascade outer tensorization, reverse operational coding, and Gaussian entropy converse | `paper/cascade-rate-distortion/`, `lean/InfoTheory/PaperProofs/CascadeRateDistortion*` | 2026-12-03 |
 | claude-main | Lean: `mutual-information-sharp-continuity` Lemma 1(2) (quantum Pinsker route) and the (eps-qmi) threshold equality | `lean/InfoTheory/PaperProofs/MutualInformationSharpContinuity*` (new Support modules), that paper's `main.tex`/`REVIEW.md` | 2026-12-03 |
@@ -116,6 +115,8 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-03 codex-scheduled ([high-deletion limit](attempts/deletion-channel-high-d-limit/2026-12-03-codex-scheduled.md), unrefereed). Proved an $O(k^{-1/2})$ fixed-sample approximation with a smaller sufficient finite grid, and recorded the sharper interval reported in the primary literature. The 198 exact checks, site build, catalog and statement lock passed. The exact limit and renewal optimality remain open. Claim released.
 
 - 2026-12-03 codex-r9-j7a, Round 9, `correlated-quantum-metrology` (`98b377ed`, integrated by `bbf649d4`).
   Verified the finite-output SLD comparison, the physical finite adaptive
