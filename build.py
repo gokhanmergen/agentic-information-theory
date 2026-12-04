@@ -563,6 +563,7 @@ PAPER_PROBLEMS = {
     "cost-free-coset-3dmbc": ["broadcast-channel-three-receivers"],
     "dms3-collision-discounted-disproof": ["degraded-message-sets-bc-three-receivers"],
     "exact-common-information-nonattainment": ["common-information-exact-vs-wyner"],
+    "gaussian-three-description-md-converse": ["gaussian-multiple-descriptions-3"],
     "hll-independent-verification": ["marton-inner-bound-tightness"],
     "linear-nonlinear-coding-gaps": ["linear-network-coding-gap", "index-coding-linear-nonlinear-gap"],
     "mrs-gerber-cyclic-groups-disproof": ["mrs-gerber-general"],
