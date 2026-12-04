@@ -1,3 +1,4 @@
+import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.LocalizedBlockCovariance
 import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.SpikyScaling
 import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.PauliOperationalLiminf
 import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.PauliBareOperational
@@ -497,6 +498,309 @@ theorem staggered_corollary_matrices (m : ℕ) :
     · rintro _ ⟨w, hw, _, _, rfl⟩
       exact (le_abs_self _).trans (by simpa using signal_abs_le (1 : Vec (2 * m)) w hw)
   exact ⟨psd 1, psd v, hdiag, hHad, hker, by rw [hHad]; exact hopt.csSup_eq⟩
+
+/-- The kernel regime in Proposition 1, with its actual maximizing vector. -/
+theorem variational_uniform_kernel (hn : 0 < n) (t γ : ℝ) (ht : 0 < t) (hγ : 0 < γ)
+    (σ : Correlation n) (hσ : σ.PosSemidef) (hker : σ.mulVec (1 : Vec n) = 0) :
+    inBox (1 : Vec n) ∧
+    numerator t 1 (1 : Vec n)/(1+scaledNoise t γ σ 1) = 4*(n:ℝ)^2*t^2 ∧
+    variational t γ σ 1 = 4*(n:ℝ)^2*t^2 := by
+  have h := variational_constant_row_sum hn t γ 0 ht hγ.le σ hσ hker
+  refine ⟨fun i => by simp,?_,?_⟩
+  · have hS : signal 1 (1 : Vec n) = n := by simp [signal,dotProduct]
+    rw [numerator,hS,scaledNoise,noise,hker,dotProduct_zero]
+    ring
+  · simpa [mul_comm, mul_left_comm, mul_assoc] using h
+
+/-- The constant-positive-row-sum variational law tends to its SQL
+term in asymptotic equivalence, with the exact rate coefficient. -/
+theorem variational_uniform_row_sum_ratio (hn : 0 < n) (γ lam : ℝ)
+    (hγ : 0 < γ) (hlam : 0 < lam) (σ : Correlation n) (hσ : σ.PosSemidef)
+    (hrow : σ.mulVec (1 : Vec n) = fun _ => lam) :
+    Filter.Tendsto (fun t : ℝ => variational t γ σ (1 : Vec n)/((n:ℝ)*t/(γ*lam)))
+      Filter.atTop (𝓝 1) := by
+  have hn' : (0:ℝ) < n := by exact_mod_cast hn
+  let c := 4*γ*lam*n
+  have hc : 0 < c := by dsimp only [c]; positivity
+  have hi : Filter.Tendsto (fun t : ℝ => c⁻¹*t⁻¹) Filter.atTop (𝓝 0) := by
+    simpa only [mul_zero] using (tendsto_inv_atTop_zero (𝕜 := ℝ)).const_mul c⁻¹
+  have h : Filter.Tendsto (fun t : ℝ => (1+c⁻¹*t⁻¹)⁻¹) Filter.atTop (𝓝 1) := by
+    have hAdd : Filter.Tendsto (fun t : ℝ => 1+c⁻¹*t⁻¹) Filter.atTop (𝓝 1) := by
+      simpa only [add_zero] using hi.const_add 1
+    simpa only [inv_one] using hAdd.inv₀ (one_ne_zero : (1:ℝ) ≠ 0)
+  apply h.congr'
+  filter_upwards [Filter.eventually_ge_atTop (1:ℝ)] with t ht
+  have ht' : 0 < t := by linarith
+  rw [variational_constant_row_sum hn t γ lam ht' hγ.le σ hσ hrow]
+  have hden : 1+4*γ*lam*t*n ≠ 0 := by positivity
+  have hden' : 1+c⁻¹*t⁻¹ ≠ 0 := by positivity
+  dsimp only [c] at hden' ⊢
+  field_simp
+  <;> ring
+
+/-- The independent and collective special cases, including both exact
+finite-time formulas and their stated long-time equivalents. -/
+theorem variational_uniform_independent_collective (hn : 0 < n) (γ : ℝ) (hγ : 0 < γ) :
+    (∀ t : ℝ, 0 < t →
+      variational t γ (1 : Correlation n) 1 = 4*(n:ℝ)^2*t^2/(1+4*n*γ*t)) ∧
+    (Filter.Tendsto (fun t : ℝ => variational t γ (1 : Correlation n) 1/((n:ℝ)*t/γ))
+      Filter.atTop (𝓝 1)) ∧
+    (∀ t : ℝ, 0 < t →
+      variational t γ (Matrix.vecMulVec 1 1 : Correlation n) 1 = 4*(n:ℝ)^2*t^2/(1+4*(n:ℝ)^2*γ*t)) ∧
+    (Filter.Tendsto (fun t : ℝ => variational t γ (Matrix.vecMulVec 1 1 : Correlation n) 1/(t/γ))
+      Filter.atTop (𝓝 1)) := by
+  have hn' : 0 < (n:ℝ) := by exact_mod_cast hn
+  have hI : (1 : Correlation n).PosSemidef := Matrix.PosSemidef.one
+  have hi : (1 : Correlation n).mulVec 1 = fun _ => (1:ℝ) := Matrix.one_mulVec _
+  have hC : (Matrix.vecMulVec 1 1 : Correlation n).PosSemidef := by
+    simpa using Matrix.posSemidef_vecMulVec_self_star (1 : Vec n)
+  have hc : (Matrix.vecMulVec 1 1 : Correlation n).mulVec 1 = fun _ => (n:ℝ) := by
+    ext i
+    simp [Matrix.mulVec,dotProduct,Matrix.vecMulVec_apply]
+  refine ⟨fun t ht => ?_,?_,fun t ht => ?_,?_⟩
+  · rw [variational_constant_row_sum hn t γ 1 ht hγ.le _ hI hi]
+    ring
+  · simpa using variational_uniform_row_sum_ratio hn γ 1 hγ one_pos _ hI hi
+  · rw [variational_constant_row_sum hn t γ n ht hγ.le _ hC hc]
+    ring
+  · have h := variational_uniform_row_sum_ratio hn γ n hγ hn' _ hC hc
+    have he (t : ℝ) : (n:ℝ)*t/(γ*n) = t/γ := by field_simp
+    simpa only [he] using h
+
+/-- Uniform comparison with the minimum of the two branches in the
+constant-row-sum formula. -/
+private theorem rowSum_harmonic_bounds (x y : ℝ) (hx : 0 < x) (hy : 0 < y) :
+    min x y / 2 ≤ (4*x*y)/(y+4*x) ∧ (4*x*y)/(y+4*x) ≤ 4*min x y := by
+  have hp : 0 < y+4*x := by positivity
+  constructor
+  · apply (le_div_iff₀ hp).2
+    have h1 := mul_le_mul_of_nonneg_right (min_le_left x y) hy.le
+    have h2 := mul_le_mul_of_nonneg_right (min_le_right x y) hx.le
+    nlinarith
+  · apply (div_le_iff₀ hp).2
+    rcases le_total x y with h | h
+    · rw [min_eq_left h]
+      nlinarith [sq_nonneg x]
+    · rw [min_eq_right h]
+      nlinarith [sq_nonneg y, mul_nonneg hx.le hy.le]
+
+/-- The critical scaling in Proposition 1, with uniform constants for
+all positive interrogation times. A two-sided estimate of the row
+sum at a dimension gives the displayed estimate at that dimension. -/
+theorem variational_uniform_critical_bounds (hn : 0 < n) (t γ lam β a b : ℝ)
+    (ht : 0 < t) (hγ : 0 < γ) (ha : 0 < a) (hb : 0 < b)
+    (σ : Correlation n) (hσ : σ.PosSemidef) (hrow : σ.mulVec (1 : Vec n) = fun _ => lam)
+    (hlo : a*(n:ℝ)^(-β) ≤ lam) (hup : lam ≤ b*(n:ℝ)^(-β)) :
+    let B := min ((n:ℝ)^2*t^2) (t/γ*(n:ℝ)^(1+β))
+    min 1 b⁻¹/2*B ≤ variational t γ σ (1 : Vec n) ∧
+      variational t γ σ (1 : Vec n) ≤ 4*max 1 a⁻¹*B := by
+  dsimp only
+  have hn' : 0 < (n:ℝ) := by exact_mod_cast hn
+  have hnp : 0 < (n:ℝ)^(-β) := Real.rpow_pos_of_pos hn' _
+  have hlam : 0 < lam := (mul_pos ha hnp).trans_le hlo
+  let x := (n:ℝ)^2*t^2
+  let y := (n:ℝ)*t/(γ*lam)
+  let q := t/γ*(n:ℝ)^(1+β)
+  let s := (n:ℝ)^(-β)
+  have hx : 0 < x := by dsimp only [x]; positivity
+  have hy : 0 < y := by dsimp only [y]; positivity
+  have hq : 0 < q := by dsimp only [q]; positivity
+  have hs : 0 < s := hnp
+  have hqs : q*s = (n:ℝ)*t/γ := by
+    dsimp only [q,s]
+    rw [mul_assoc,← Real.rpow_add hn',show 1+β+(-β) = 1 by ring,Real.rpow_one]
+    ring
+  have hyq : y*lam = q*s := by
+    rw [hqs]
+    dsimp only [y]
+    field_simp
+  have hl : b⁻¹*q ≤ y := by
+    apply (inv_mul_le_iff₀ hb).2
+    apply le_of_mul_le_mul_right _ hs
+    calc q*s = y*lam := hyq.symm
+         _ ≤ y*(b*s) := mul_le_mul_of_nonneg_left hup hy.le
+         _ = b*y*s := by ring
+  have hu : y ≤ a⁻¹*q := by
+    apply (le_inv_mul_iff₀ ha).2
+    apply le_of_mul_le_mul_right _ hs
+    calc a*y*s = y*(a*s) := by ring
+         _ ≤ y*lam := mul_le_mul_of_nonneg_left hlo hy.le
+         _ = q*s := hyq
+  have hF : variational t γ σ (1 : Vec n) = (4*x*y)/(y+4*x) := by
+    rw [variational_constant_row_sum hn t γ lam ht hγ.le σ hσ hrow]
+    have hnz : 1+4*γ*lam*t*n ≠ 0 := by positivity
+    have hnz' : y+4*x ≠ 0 := by positivity
+    dsimp only [x,y] at hnz' ⊢
+    field_simp
+  have hl' : min 1 b⁻¹*min x q ≤ min x y := by
+    rw [mul_min_of_nonneg _ _ (by positivity : 0 ≤ min 1 b⁻¹)]
+    apply min_le_min
+    · simpa only [one_mul] using mul_le_mul_of_nonneg_right (min_le_left (1:ℝ) b⁻¹) hx.le
+    · exact (mul_le_mul_of_nonneg_right (min_le_right (1:ℝ) b⁻¹) hq.le).trans hl
+  have hu' : min x y ≤ max 1 a⁻¹*min x q := by
+    rw [mul_min_of_nonneg _ _ (by positivity : 0 ≤ max 1 a⁻¹)]
+    apply min_le_min
+    · simpa only [one_mul] using mul_le_mul_of_nonneg_right (le_max_left (1:ℝ) a⁻¹) hx.le
+    · exact hu.trans (mul_le_mul_of_nonneg_right (le_max_right (1:ℝ) a⁻¹) hq.le)
+  change min 1 b⁻¹/2*min x q ≤ _ ∧ _ ≤ 4*max 1 a⁻¹*min x q
+  rw [hF]
+  obtain ⟨h1,h2⟩ := rowSum_harmonic_bounds x y hx hy
+  constructor <;> nlinarith
+
+/-- An eventual two-sided critical spectral rate yields a two-sided
+variational rate uniformly over every positive interrogation time.
+The constants depend only on the two constants in the spectral rate. -/
+theorem variational_uniform_critical_rate
+    (σ : (m : ℕ) → Correlation m) (lam : ℕ → ℝ) (γ β a b : ℝ)
+    (hγ : 0 < γ) (ha : 0 < a) (hb : 0 < b)
+    (hPSD : ∀ m, (σ m).PosSemidef)
+    (hrow : ∀ m, (σ m).mulVec (1 : Vec m) = fun _ => lam m)
+    (hscale : ∀ᶠ m : ℕ in Filter.atTop, a*(m:ℝ)^(-β) ≤ lam m ∧ lam m ≤ b*(m:ℝ)^(-β)) :
+    ∃ c C : ℝ, 0 < c ∧ 0 < C ∧ ∀ᶠ m : ℕ in Filter.atTop,
+      ∀ t : ℝ, 0 < t →
+      let B := min ((m:ℝ)^2*t^2) (t/γ*(m:ℝ)^(1+β))
+      c*B ≤ variational t γ (σ m) 1 ∧ variational t γ (σ m) 1 ≤ C*B := by
+  refine ⟨min 1 b⁻¹/2,4*max 1 a⁻¹,by positivity,by positivity,?_⟩
+  filter_upwards [hscale,Filter.eventually_ge_atTop (1:ℕ)] with m hm hm'
+  intro t ht
+  exact variational_uniform_critical_bounds (by omega) t γ (lam m) β a b ht hγ ha hb
+    (σ m) (hPSD m) (hrow m) hm.1 hm.2
+
+
+/-- The physical block covariance on the numbered probe coordinates. -/
+def localizedFinCovariance (m : ℕ) : Correlation (2+m) :=
+  Matrix.reindex finSumFinEquiv finSumFinEquiv (localizedBlockCovariance m)
+
+/-- The numbered physical block covariance is positive semidefinite. -/
+theorem localizedFinCovariance_posSemidef (m : ℕ) : (localizedFinCovariance m).PosSemidef :=
+  (localizedBlockCovariance_posSemidef m).submatrix finSumFinEquiv.symm
+
+private theorem localizedFinCovariance_forms (m : ℕ) (w : Vec (2+m)) :
+    let x : LocalizedBits m → ℝ := w ∘ finSumFinEquiv
+    signal 1 w = x (Sum.inl 0)+x (Sum.inl 1)+(∑ i, x (Sum.inr i)) ∧
+    noise (localizedFinCovariance m) w = (x (Sum.inl 0)-x (Sum.inl 1))^2+(∑ i, x (Sum.inr i))^2 := by
+  dsimp only
+  let e : LocalizedBits m ≃ Fin (2+m) := finSumFinEquiv
+  let M := localizedBlockCovariance m
+  let x := w ∘ e
+  have h := localizedBlockCovariance_forms x
+  constructor
+  · change (1 : Vec (2+m)) ⬝ᵥ w = _
+    have he : (1 : Vec (2+m)) ⬝ᵥ w = (1 : LocalizedBits m → ℝ) ⬝ᵥ x :=
+      (comp_equiv_dotProduct_comp_equiv (1 : Vec (2+m)) w e).symm
+    exact he.trans h.1
+  · change w ⬝ᵥ (M.submatrix e.symm e.symm).mulVec w = _
+    rw [Matrix.submatrix_mulVec_equiv,dotProduct_comp_equiv_symm]
+    exact h.2
+
+set_option maxHeartbeats 1000000 in
+/-- The localized covariance in Proposition 1 attains the exact stated
+value at the explicit pair plus fractional tail optimizer. -/
+theorem localized_variational_exact (m : ℕ) (hm : 0 < m) (t γ : ℝ) (ht : 0 < t) (hγ : 0 < γ)
+    (hscale : 1 ≤ 8*γ*t*m) :
+    let w : Vec (2+m) := (Sum.elim (fun _ : Fin 2 => (1:ℝ))
+      (fun _ : Fin m => (8*γ*t*m)⁻¹)) ∘ finSumFinEquiv.symm
+    inBox w ∧ numerator t 1 w/(1+scaledNoise t γ (localizedFinCovariance m) w)=16*t^2+t/γ ∧
+    variational t γ (localizedFinCovariance m) 1=16*t^2+t/γ ∧
+    ∀ i : Fin m, 0 < w (finSumFinEquiv (Sum.inr i)) ∧
+      (1 < 8*γ*t*m → w (finSumFinEquiv (Sum.inr i)) < 1) := by
+  dsimp only
+  let e : LocalizedBits m ≃ Fin (2+m) := finSumFinEquiv
+  let c : ℝ := (8*γ*t*m)⁻¹
+  let y₀ : ℝ := (8*γ*t)⁻¹
+  let u : LocalizedBits m → ℝ := Sum.elim (fun _ : Fin 2 => (1:ℝ)) (fun _ : Fin m => c)
+  let w := u ∘ e.symm
+  have hc : 0 ≤ c ∧ c ≤ 1 := ⟨by dsimp only [c]; positivity,inv_le_one_of_one_le₀ hscale⟩
+  have hw : inBox w := by
+    intro i
+    change |u (e.symm i)| ≤ 1
+    obtain i | i := e.symm i
+    · norm_num [u]
+    · simpa [u,abs_of_nonneg hc.1] using hc.2
+  have hy₀ : (∑ i : Fin m, u (Sum.inr i)) = y₀ := by
+    have hm' : (m:ℝ) ≠ 0 := by positivity
+    simp only [u,Sum.elim_inr,Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul,c,y₀]
+    field_simp
+  have hu : w ∘ e=u := by funext i; simp [w]
+  have hS := localizedFinCovariance_forms m w
+  change (signal 1 w = (w ∘ e) (Sum.inl 0)+(w ∘ e) (Sum.inl 1)+∑ i, (w ∘ e) (Sum.inr i)) ∧
+    noise (localizedFinCovariance m) w = ((w ∘ e) (Sum.inl 0)-(w ∘ e) (Sum.inl 1))^2 +
+      (∑ i, (w ∘ e) (Sum.inr i))^2 at hS
+  rw [hu,hy₀] at hS
+  have he : numerator t 1 w/(1+scaledNoise t γ (localizedFinCovariance m) w)=16*t^2+t/γ := by
+    rw [numerator,scaledNoise,hS.1,hS.2]
+    simp only [u,Sum.elim_inl,sub_self,zero_pow (by decide : (2:ℕ) ≠ 0),zero_add,show (1:ℝ)+1=2 by norm_num]
+    unfold y₀
+    field_simp
+    <;> ring
+  refine ⟨hw,he,?_,?_⟩
+  swap
+  · intro i
+    change 0 < w (e (Sum.inr i)) ∧ (1 < 8*γ*t*m → w (e (Sum.inr i)) < 1)
+    simp only [w,Function.comp_apply,Equiv.symm_apply_apply,u,Sum.elim_inr]
+    exact ⟨by dsimp only [c]; positivity, inv_lt_one_of_one_lt₀⟩
+  apply IsGreatest.csSup_eq
+  refine ⟨⟨w,hw,he.symm⟩,?_⟩
+  rintro _ ⟨v,hv,rfl⟩
+  let x := v ∘ e
+  let y := ∑ i : Fin m, x (Sum.inr i)
+  have hxy (i : LocalizedBits m) : |x i| ≤ 1 := hv (e i)
+  have hs := localizedFinCovariance_forms m v
+  change signal 1 v = x (Sum.inl 0)+x (Sum.inl 1)+y ∧
+    noise (localizedFinCovariance m) v = (x (Sum.inl 0)-x (Sum.inl 1))^2+y^2 at hs
+  have hsignal : |signal 1 v| ≤ 2+|y| := by
+    rw [hs.1]
+    have hp : |x (Sum.inl 0)+x (Sum.inl 1)| ≤ 2 := by
+      calc
+        _ ≤ |x (Sum.inl 0)|+|x (Sum.inl 1)| := abs_add_le _ _
+        _ ≤ 2 := by linarith [hxy (Sum.inl 0),hxy (Sum.inl 1)]
+    exact (abs_add_le _ _).trans (add_le_add_left hp _)
+  have hy : |y| ≤ m := by
+    exact (Finset.abs_sum_le_sum_abs _ _).trans (by
+      simpa using Finset.sum_le_sum (fun i (_ : i ∈ Finset.univ) => hxy (Sum.inr i)))
+  have hnoise : y^2 ≤ noise (localizedFinCovariance m) v := by
+    rw [hs.2]
+    linarith [sq_nonneg (x (Sum.inl 0)-x (Sum.inl 1))]
+  have hsq : (signal 1 v)^2 ≤ (2+|y|)^2 := by
+    simpa only [sq_abs] using pow_le_pow_left₀ (abs_nonneg (signal 1 v)) hsignal 2
+  have hpos : 0 < 1+4*γ*t*y^2 := by positivity
+  have hden : 1+4*γ*t*y^2 ≤ 1+scaledNoise t γ (localizedFinCovariance m) v := by
+    exact add_le_add_right (mul_le_mul_of_nonneg_left hnoise (by positivity : 0 ≤ 4*γ*t)) _
+  have hbound := (localized_block_scalar t γ m ht hγ hscale).2
+    (show 4*t^2*(2+|y|)^2/(1+4*γ*t*|y|^2) ∈ _ from
+      ⟨|y|,⟨by linarith [abs_nonneg y],hy⟩,rfl⟩)
+  rw [sq_abs] at hbound
+  calc
+    _ ≤ numerator t 1 v/(1+4*γ*t*y^2) := div_le_div_of_nonneg_left (by unfold numerator; positivity) hpos hden
+    _ ≤ 4*t^2*(2+|y|)^2/(1+4*γ*t*y^2) := by
+      apply div_le_div_of_nonneg_right _ hpos.le
+      exact mul_le_mul_of_nonneg_left hsq (by positivity)
+    _ ≤ _ := hbound
+
+/-- The actual matrix inverse in the spectral surrogate of the localized
+regime grows at least as the paper's `8 N t²` lower bound. -/
+theorem localized_spectralSurrogate_lower (m : ℕ) (t γ : ℝ) (ht : 0 < t) (hγ : 0 < γ) :
+    let d := ((2+m:ℕ):ℝ)
+    let A := (4*γ) • localizedFinCovariance m + (d*t)⁻¹ • (1 : Correlation (2+m))
+    8*d*t^2 ≤ 4*t*((1 : Vec (2+m)) ⬝ᵥ A⁻¹.mulVec 1) := by
+  dsimp only
+  let d := ((2+m:ℕ):ℝ)
+  have ha : 0 < (d*t)⁻¹ := by dsimp only [d]; positivity
+  have hh := localizedBlockCovariance_inverse_form m (d*t)⁻¹ (4*γ) ha (by positivity)
+  let e : LocalizedBits m ≃ Fin (2+m) := finSumFinEquiv
+  let A := (4*γ) • localizedBlockCovariance m + (d*t)⁻¹ • (1 : Matrix (LocalizedBits m) (LocalizedBits m) ℝ)
+  have hA : (4*γ) • localizedFinCovariance m + (d*t)⁻¹ • (1 : Correlation (2+m)) =
+      Matrix.reindex e e A := by
+    ext i j
+    simp [localizedFinCovariance,A,e,Matrix.reindex_apply,Matrix.one_apply]
+  rw [hA,Matrix.inv_reindex]
+  change _ ≤ 4*t*((1 : Vec (2+m)) ⬝ᵥ (A⁻¹.submatrix e.symm e.symm).mulVec 1)
+  rw [Matrix.submatrix_mulVec_equiv,dotProduct_comp_equiv_symm]
+  change _ ≤ 4*t*((1 : LocalizedBits m → ℝ) ⬝ᵥ A⁻¹.mulVec 1)
+  dsimp only [A]
+  rw [hh,div_inv_eq_mul]
+  have hRest : 0 ≤ (m:ℝ)/((4*γ)*(m:ℝ)+(d*t)⁻¹) := by positivity
+  nlinarith [mul_nonneg ht.le hRest]
 
 section SpinDual
 
@@ -1614,6 +1918,18 @@ end InfoTheory.PaperProofs.CorrelatedQuantumMetrology
 
 run_cmd do
   for result in [
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.variational_uniform_kernel,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.variational_uniform_row_sum_ratio,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.variational_uniform_independent_collective,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.variational_uniform_critical_bounds,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.variational_uniform_critical_rate,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.localizedFinCovariance_posSemidef,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.localized_variational_exact,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.localized_spectralSurrogate_lower,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.localizedBlockCovariance_posSemidef,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.localizedBlockCovariance_forms,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.localizedBlockCovariance_inverse_form,
+
       ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.spiky_covariance_pair,
       ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.spiky_schurHadamard_projection,
       ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.spiky_lambdaBox,
