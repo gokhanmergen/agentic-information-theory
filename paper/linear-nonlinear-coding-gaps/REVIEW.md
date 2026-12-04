@@ -68,6 +68,6 @@ For proof steps, `M.ModularIntersection.selected_weights` handles the selected c
 ### Standalone and verification
 
 - Started from the two standard templates and used the prescribed IEEEtran review format, author attribution, IEEE keywords, and one brief formal-verification remark.
-- Both frozen solutions were independently replayed before drafting using only `propext`, `Quot.sound`, and `Classical.choice`. The two cited lemmas are in their proof dependency graph. No new Lean module is required or supplied.
+- Both frozen solutions were independently replayed before drafting using only `propext`, `Quot.sound`, and `Classical.choice`. The two cited lemmas are in their proof dependency graph. The paper-specific audit module `InfoTheory.PaperProofs.LinearNonlinearCodingGaps` imports the existing verified proofs and guards all four named declarations against other axioms. It passed `lake build` and `lake env leanchecker`. Explicit `#print axioms` returned only the three standard axioms for each declaration.
 - Catalog and all 169 frozen statement locks passed. The submission leaves frozen statements, existing manuscripts, and external pull requests untouched.
 - Tectonic compiled the final eight-page PDF with no errors, undefined citations or references, overfull hboxes, or bookmark warnings. I rendered and visually inspected all eight pages using Poppler. All five BibTeX entries are cited.
