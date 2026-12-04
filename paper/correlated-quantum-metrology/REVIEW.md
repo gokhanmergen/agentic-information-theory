@@ -994,3 +994,43 @@ umbrella and for support modules `RecoveryCoherence`, `RecoveryLogical`,
 were standard-only. Tectonic reported no errors, undefined references or
 citations, or overfull lines. The 17-entry bibliography, isolated site
 build, and all 169 frozen-statement locks passed.
+
+### Spectator controls and product output information
+
+| Numbered result | Current Lean coverage | Verdict |
+|---|---|---|
+| Lemma 1 | `stinespringMUseAdaptive_information_le`, `parallelChannelWithAncilla_information_le`. | MATCH |
+| Theorem 1 | Part (a), the single-block operational lower bound in part (b), the short-time ratio, and the finite raised-cosine coefficient identities in part (c) are verified. `controlWithSpectators_apply_blocks`, `physicalControlWithSpectators_apply_product`, `diagonalDephasingWithAncilla_apply_product`, and `repeatedPhysicalInformation` now verify the spectator operations and exact independent-product information used by the multiple-block argument. The operational schedule, squeezed-memory lower bound, and long-time ratio remain. | NONE |
+| Proposition 1 | Row-sum and scalar reductions verified. Invariant-block reduction and spectral comparison remain. | NONE |
+| Theorem 2 | Zero-amplitude criterion verified. Operator distance, multi-axis recovery and QFI bounds remain. | NONE |
+| Corollary 1 | Staggered covariance verified. The criterion and achievability use Theorem 2. | NONE |
+| Proposition 2 | Congruence kernel, line projection, box optimum and QFI coefficient remain. | NONE |
+
+The spectator extension is a fixed CPTP map whose Kraus operators are
+exactly identity on spectator memory tensor the selected control. The
+block formula also holds when the spectator is entangled with the
+selected subsystem. The dephasing and control product formulas use the
+same ancilla-first numbering as the physical channel. Exact Kraus
+composition and basis permutation give fixed operations for an
+inter-interrogation interval. The product-rule derivative and the
+sum of local SLDs give exactly $m$ times the one-copy information for
+any $m$ independent copies, including singular states and the empty
+register convention used by the induction. No literature premise
+was added.
+
+**Updated remaining effort.** Theorem 1 needs approximately 700–1,450
+Lean lines, and the paper as a whole approximately 3,450–6,050. First
+construct the single finite schedule that successively exchanges the
+active probe and tag with each prepared slot, preserving equal slice
+length and the absence of a final control. The independent output
+induction and the checked product information then give the Ramsey
+coefficient for every positive block count. Combine it with the
+verified scalar rounding bound. The harder dependency is the
+entangled-memory schedule and the physical Dicke-state moment
+calculation, followed by the long-time range and nullspace limits.
+
+**Verification.** `lake build InfoTheory.PaperProofs.CorrelatedQuantumMetrology`
+completed 6,875 jobs. Gated `lake env leanchecker` passed individually
+for `CorrelatedQuantumMetrologySupport.RecoveryMemory` and the umbrella.
+All 191 explicit axiom probes and the guard were standard-only. The
+isolated site build and all 169 frozen-statement locks passed.

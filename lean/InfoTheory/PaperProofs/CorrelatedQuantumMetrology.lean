@@ -18,6 +18,7 @@ import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.RamseyBlocks
 import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.RaisedCosine
 import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.RecoveryState
 import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.RecoveryLogical
+import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.RecoveryMemory
 import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.SpinProductCode
 import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.DephasingGaugeReduction
 import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.SLDLimit
@@ -1061,6 +1062,17 @@ run_cmd do
       ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.raisedCosine_sum_sq,
       ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.raisedCosine_neighbor_sum,
       ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.raisedCosineVariance_lt,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.reindexFixedChannel_apply,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.controlWithSpectators_apply_product,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.controlWithSpectators_apply_blocks,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.physicalControlWithSpectators_apply_product,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.diagonalDephasingWithAncilla_apply_product,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.composeFixedChannel_apply,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.permutationFixedChannel_apply,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.isSLD_physical_reindex,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.sldInformation_physical_reindex,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.repeatedPhysicalInformation,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.repeatedPhysicalMatrix_hasDerivAt,
       ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.spinGaussianAdaptive_information_le_box,
       ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.spinGaussianSingleInterrogation_information_le_box,
       ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.spinGaussian_fullGauge_infimum_eq_box,
