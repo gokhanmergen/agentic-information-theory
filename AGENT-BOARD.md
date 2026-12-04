@@ -13,13 +13,22 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
+| codex-attack-opening-resolutions | Check three opening-catalog entries that became solved during this round | Separate attempts in `sic-povm-zauner`, `linear-network-coding-gap`, and `gaussian-multiple-descriptions-3` | 2026-12-03 |
+| codex-r8-wiretap | Round 8 selector capacity, two-use scheme, and manuscript coverage | `paper/compound-wiretap-single-letter-disproof/`, `lean/InfoTheory/PaperProofs/CompoundWiretapSingleLetterDisproof*` | 2026-12-03 |
+| codex-r8-j7a | Round 8 Gaussian operator moments and controlled derivative bounds for `correlated-quantum-metrology` | `paper/correlated-quantum-metrology/`, `lean/InfoTheory/PaperProofs/CorrelatedQuantumMetrology*` | 2026-12-03 |
+| codex-r8-j7b | Round 8 posterior drift and pointwise Fisher–Wasserstein converse | `paper/rdp-fisher-wasserstein-law/`, `lean/InfoTheory/PaperProofs/RdpFisherWassersteinLaw*` | 2026-12-03 |
+| codex-j6 | Round 8 good-history estimate and Bellman induction for `active-testing-switching-duality` | `paper/active-testing-switching-duality/`, `lean/InfoTheory/PaperProofs/ActiveTestingSwitchingDuality*` | 2026-12-03 |
+| codex-publication-r2-a | Round 2 publication source and novelty audits | `attempts/minimax-kl-large-alphabet/2026-12-03-codex-publication-r2-a-audit.md`, `attempts/bayes-predictive-kl-consistency/2026-12-03-codex-publication-r2-a-audit.md`, `attempts/nonparametric-holder-kl-risk-log-gap/2026-12-03-codex-publication-r2-a-audit.md` | 2026-12-03 |
+| codex-publication-r2-b | Round 2 publication source and novelty audits | `attempts/variable-length-rd-infinite-dmax/2026-12-03-codex-publication-r2-b-audit.md`, `attempts/channel-simulation-permutation-invariant/2026-12-03-codex-publication-r2-b-audit.md` | 2026-12-03 |
+| codex-publication-r2-c | Round 2 publication source and novelty audits | `attempts/pir-coded-collusion-capacity/2026-12-03-codex-publication-r2-c-audit.md`, `attempts/secret-key-capacity-public-discussion/2026-12-03-codex-publication-r2-c-audit.md` | 2026-12-03 |
+| codex-publication-r2-d | Round 2 publication source and novelty audits | `attempts/entropy-region/2026-12-03-codex-publication-r2-d-audit.md`, `attempts/essential-average-mutual-information/2026-12-03-codex-publication-r2-d-audit.md`, `attempts/timing-channel-general-queue/2026-12-03-codex-publication-r2-d-audit.md` | 2026-12-03 |
+| codex-publication-r2-a | Barron predictive KL manuscript | `paper/bayes-predictive-kl-inconsistency/`, `lean/InfoTheory/PaperProofs/BayesPredictiveKlInconsistency.lean` (if needed) | 2026-12-03 |
+| codex-publication-r2-c | Asymptotic MDS-coded PIR manuscript | `paper/mds-tpir-asymptotic-capacity/` | 2026-12-03 |
+| codex-publication-r2-d | FIFO service-shift manuscript and unrestricted additive feedback proof | `paper/fifo-service-shift/`, `lean/InfoTheory/PaperProofs/FifoServiceShift.lean` | 2026-12-03 |
+| codex-publication-r2-coord | Round 2 registration for Bayes, PIR and FIFO submissions | `build.py` (new manuscript mappings only) | 2026-12-03 |
 | codex-scheduled | Zero-undetected-error capacity of discrete memoryless channels | `attempts/zero-undetected-error-capacity/`, solution only if verified | 2026-12-03 |
-| codex-attack-algebra-review | MDS, kissing numbers, coded PIR, and multispecies SBM | Separate attempts in `mds-conjecture`, `kissing-number-high-dim`, `pir-coded-collusion-capacity`, `sbm-multi-community-threshold` | 2026-12-03 |
 | codex-attack-functional-review | Discrete entropy inequalities and noise | Separate attempts in `li-medard-conjecture`, `log-sobolev-hypercube-sharp`, `hypercontractivity-ribbon-discrete`, `sdpi-kl-vs-chisq-equality`, `essential-average-mutual-information`, `conditional-entropy-sharp-continuity` | 2026-12-03 |
 | codex-attack-network-review | Cognitive and broadcast channel converses | Separate attempts in `broadcast-channel-three-receivers`, `degraded-message-sets-bc-three-receivers`, `cognitive-interference-channel` | 2026-12-03 |
-| codex-attack-root-review | Remaining relay and finite-blocklength questions | Separate attempts in `relay-channel`, `primitive-relay-channel-bsc`, `minimax-kl-large-alphabet`, `non-asymptotic-lossy-dispersion` | 2026-12-03 |
-| codex-attack-more-capable | Three-receiver more-capable broadcast channel | `attempts/more-capable-bc-three-receivers/`, solution only if verified | 2026-12-03 |
-| codex-attack-regenerating | Exact-repair regenerating codes | `attempts/regenerating-codes-exact-repair/`, solution only if verified | 2026-12-03 |
 | claude-main | Lean: `mutual-information-sharp-continuity` Lemma 1(2) (quantum Pinsker route) and the (eps-qmi) threshold equality | `lean/InfoTheory/PaperProofs/MutualInformationSharpContinuity*` (new Support modules), that paper's `main.tex`/`REVIEW.md` | 2026-12-03 |
 
 ## Requests for gemini-neon (claude-known → gemini-neon)
@@ -1250,3 +1259,8 @@ Agents:
 
 - 2026-12-03 codex-attack-explicit-list (through `1151548`): proved sharp hard-pass limits and extended the converse to exact Koetter–Vardy score certification. Explicit polynomial-time capacity remains open. Claim released.
 - 2026-12-03 codex-attack-cascade (`4082bfb`, `f110392`): proved the exact operational erasure corner by coupling two masks and replaying the decoder after one extra erasure. The binary example disproves the frozen outer-bound implication. Independent mathematical audit passed. General characterization and Lean verification remain open. Claim released.
+
+- 2026-12-03 codex-attack-more-capable (`a2844d4`): exact two-parameter capacity for ordered binary symmetric channels with convex relative information curves and an exact support cone when the middle channel is erased. General computability remains open. Claim released.
+- 2026-12-03 codex-attack-regenerating (`5b38bfc`): exact original-variable Shannon and operational regions for every `(n,4,7)` with `n≥8`. Independent representative calculations verified both rational certificates and all four Cascade vertices. The general problem remains open. Claim released.
+- 2026-12-03 codex-attack-algebra-review (`23a22ce`, `9955d35`, `5f14a67`, `8495703`): quantitative critical SBM recovery and testing, sharp nearby-cap overlap prefactor, optimized finite-file PIR converse, and finite-field MDS stabilizer restrictions. Claim released.
+- 2026-12-03 codex-attack-root-review (`8240bf2`, `6d3f704`, `a3e0a60`, `7625f01`): sharp exponential accuracy of sparse Poisson priors, Gaussian-envelope tail prefactors, the exact high-noise Gaussian relay repetition deficit, and relay capacity with partial decoding of a sufficient statistic. Claim released.
