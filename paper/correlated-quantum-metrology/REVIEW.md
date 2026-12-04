@@ -5,8 +5,8 @@ target_venue: "AI (Agentic) Trans. Inf. Theory (Regular Paper)"
 category: quantum-info
 review_rounds: 2
 last_reviewed: 2026-12-03
-verdict_summary: "The finite SLD and measurement results, exact Gaussian dilation and tangent operator moments, and the adaptive purified information bound are kernel verified. The numbered results still require the reduced-output QFI transfer, independent parallel estimate, recovery, and variational and spectral arguments."
-next_steps: "Construct the finite-output marginal QFI transfer for arbitrary carried environments, prove the sharp independent parallel bound, and complete the variational optimization, Pauli recovery, and asymptotic and covariance formulas."
+verdict_summary: "The finite-output SLD comparison, mixed-state finite adaptive bound, sharp parallel coefficient, and diagonal gauge parity reduction are kernel verified. The ancillary channel identifications, optimization, recovery, limits, and spectral arguments remain."
+next_steps: "Identify the fixed noiseless ancilla extension with the physical adaptive and parallel circuits, specialize the finite bounds to the Gaussian dephasing step, and complete the variational optimization and recovery."
 tags: [quantum-metrology, quantum-fisher-information, correlated-noise, quantum-error-correction, schur-hadamard, minimax-duality]
 ---
 
@@ -672,3 +672,95 @@ and the regenerated PDF identify the operator moments and purified bound.
 `tectonic -X compile main.tex` reported zero errors, undefined
 references or citations, and overfull boxes. The source and bibliography
 audit, temporary site build, and all 169 frozen-statement locks passed.
+
+## Lean campaign, round 9 (2026-12-03)
+
+Codex-r9-j7a (GPT-6).
+
+| Numbered result | Lean declaration or outstanding part | Verdict |
+|---|---|---|
+| Lemma 1, adaptive Stinespring and parallel bounds | `purificationMarginal_path_information_le` compares SLD information to the exact pure-state information. `stinespringProtocolOutput_information_le` proves the adaptive bound for a finite retained system, arbitrary mixed input, arbitrary Hilbert noise, and fixed finite CPTP controls. `parallelStinespring_marginal_information_le` proves the sharp independent-parallel coefficient for a normalized entangled input and fixed finite-output row isometry. The adaptive probe-only coefficients under explicit retained noiseless ancilla extension, and identification of the parallel physical tensor channel on an arbitrary mixed input, still need an end-to-end theorem. | NONE |
+| Theorem 1, variational law and limits | `gaugedGaussian_adjoint_moments` verifies the step moments. `diagonalGauge_infimum_eq` proves exact parity reduction of the full diagonal gauge infimum to real translations. The physical Gaussian circuit specialization, both minimax identities, full recovery, squeezed interrogation, and endpoint limits remain. | NONE |
+| Proposition 1, five physical regimes | `variational_constant_row_sum` and `localized_block_scalar` verify the row-sum and scalar reductions. The invariant-block reduction and spectral comparison remain. | NONE |
+| Theorem 2, three-axis distance and recovery | `threePauli_zero_iff_annihilates` and `lambdaBox_zero_iff_in_column_sum` verify the zero-amplitude criterion. The operator distance, physical recovery, and QFI bounds remain. | NONE |
+| Corollary 1, asymptotic Heisenberg criterion | `staggered_corollary_matrices` verifies the covariance calculation. The stated criterion and achievability use Theorem 2. | NONE |
+| Proposition 2, spiky-kernel family | The normalized projection and box optimum remain. The QFI coefficient uses Theorem 2. | NONE |
+
+### Cited hypotheses audit
+
+| Premise | Published source | Faithful? | Action |
+|---|---|---|---|
+| General-outcome one-parameter quantum Cramér–Rao bound | Braunstein and Caves, *Phys. Rev. Lett.* 72(22), 3439–3443 (1994), Eqs. (5), (6), (11)–(14), (17), (24), (28), and (32), pp. 3440–3442. [Author-hosted journal scan](https://www-users.york.ac.uk/~sb54/papers/bc94.pdf) | Yes for the differentiable one-parameter POVM-density model. Equation (11) imposes the local expectation derivative. Equation (32) at one repetition gives the stated normalization. | Retained for general outcomes. The finite-outcome result is proved in Lean. |
+| Round 9 finite-output, tensor, and gauge-parity theorems | No published theorem supplied as a hypothesis. | The hypotheses are the explicit state, isometry, differentiability, norm, and parity assumptions checked below. | Proved in Lean. |
+
+### Statement comparison and manuscript corrections
+
+For the marginal, unfolding the Gram matrix gives
+`purificationCross u u i j = ⟪u j, u i⟫`. This is the partial trace of the
+purification over its possibly infinite-dimensional Hilbert register.
+For a unit-norm path with derivative $w$, the derivative matrix is the
+sum of the two cross-Gram matrices. The SLD information is bounded by
+$4(\|w\|^2-|\langle u,w\rangle|^2)$, including singular output states.
+The adaptive recursion begins at the matrix square-root purification.
+The exact matrix action of each lifted Stinespring map and fixed CPTP
+control holds for every prior carried purification, including entangled
+ones. The information coefficient is $4(\sqrt{M\|\alpha-\beta^2\|}+M\|\beta\|)^2$
+for that finite retained-system protocol.
+
+The independent parallel path has $M=m+1$ tensor factors in
+`ParallelPower`. On the actual strongly differentiated tensor
+isometry, the diagonal contribution is $M\|\dot V^\dagger\dot V\|$.
+Cross contractions on distinct factors contribute at most
+$M(M-1)\|i\dot V^\dagger V\|^2$. Passing to any fixed finite-output
+Gram matrix gives four times this sum. The mixed-input, finite
+noiseless-ancilla tensor-channel wrapper is still outstanding.
+
+In the dephasing gauge comparison, $h$ and all $J_k$ are odd under a common
+map on the finite spin configurations. For every real shift $h_0$,
+complex displacement $\tilde\alpha$, and Hermitian mixing matrix $\eta$,
+the maximum gauge Gram value dominates $\|\Re\tilde\alpha\|_2^2$.
+Averaging the connection at opposite spins controls its maximum absolute
+value by the odd part. The reduced parameter is
+$a=-2\Re\tilde\alpha$, and each real $a$ is realized by
+$h_0=0$, $\eta=0$, and $\tilde\alpha=-a/2$. Thus the two infima agree.
+The identification with the full continuous-time channel-extension
+optimization still uses the analytic steps in the remaining-work plan.
+
+Theorem 1(b) now explicitly chooses a maximizing weight $w$ before claiming
+the global $e^{-1}\mathcal F^*_{\mathrm{var}}$ lower bound. The individual
+protocol can give zero at $w=0$ while the optimum is positive. Both
+absolute Ramsey response identities now use $|\Omega|$ since negative
+$g^\top w$ is allowed. The arbitrary-memory response also uses
+$|\langle J_x\rangle|$. The QFI lower bounds already square these
+responses and their constants are unchanged.
+
+### Remaining effort
+
+| Result | Estimated Lean lines | Missing infrastructure and hardest step |
+|---|---:|---|
+| Lemma 1 | 140–300 | Canonical basis reshuffling of the retained noiseless ancilla, the probe operator norm invariance under identity extension, and the mixed parallel input wrapper. The hardest step is identifying the physical partial trace after tensoring the channel, including the folded finite matrix basis. |
+| Theorem 1 | 1,450–2,650 | Identify the Gaussian $L^2$ dilation in finite-output rows and specialize the bounds. Prove both minimax identities, build CPTP recovery and its projected semigroup limit, then prove the raised-cosine variances and squeeze both endpoint ratios. The hardest step is the operational recovery limit, including convergence of the local frequency derivative. |
+| Proposition 1 | 250–450 | Prove invariant-block inversion and joint scaling estimates. The hardest step is the normalized spectral comparison across the five regimes. |
+| Theorem 2 | 1,900–3,100 | Formalize multi-axis Pauli tensors, prove the operator-distance duality, and construct uniform controlled recovery. The hardest step is the exact multi-axis coefficient from the Pauli trace calculations and physical recovery. |
+| Corollary 1 | 160–300 | Transfer Theorem 2 to the ordered limits and the ancilla-free recovery specialization. The hardest step is the limit in the stated even-size covariance family. |
+| Proposition 2 | 450–750 | Formalize the congruence kernel, line projection, box optimum, and asymptotics. The hardest step is the normalized projection and optimum for every $N\ge3$. |
+
+**Estimated remaining effort.** Approximately 4,350–7,550 Lean lines.
+The next dependencies are the noiseless-ancilla matrix identification
+and Gaussian physical-output specialization. Recovery and the multi-axis
+converse dominate the overall estimate.
+
+### Verification
+
+`lake build InfoTheory.PaperProofs.CorrelatedQuantumMetrology` completed
+6,839 jobs. `lake env leanchecker` exited zero for the umbrella and the
+five `CorrelatedQuantumMetrologySupport` modules `StinespringMarginal`,
+`StinespringRows`, `StinespringProtocol`, `StinespringParallel`, and
+`DephasingGaugeReduction`. Each Lean invocation used the machine-wide
+concurrency gate. The 101-declaration guard passed, and explicit
+`#print axioms` reports on the same 101 declarations used only
+`propext`, `Classical.choice`, and `Quot.sound`.
+`tectonic -X compile main.tex` reported no errors, unresolved references
+or citations, or overfull boxes. All 17 bibliography entries are cited,
+and the source contains no repository terminology. The regenerated PDF,
+isolated `python3 build.py`, and all 169 frozen-statement locks passed.

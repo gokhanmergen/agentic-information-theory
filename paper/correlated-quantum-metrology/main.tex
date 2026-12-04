@@ -437,8 +437,8 @@ there exists an explicit $2$-dimensional code $\mathcal{C}_w \subset \mathcal{H}
 using only \emph{one} noiseless ancilla qubit and a CPTP recovery map $\mathcal{R}_w$ under
 which fast QEC projects $\Lambda_{\omega,t}^{(N)}$ onto exact single-qubit logical dephasing
 with Hamiltonian $(g^\top w) Z_L$ and dephasing rate $\gamma (w^\top \Sigma_N w)$.
-Partitioning $[0,t]$ into $m = \max(1, \lceil 4\gamma t\, w^\top \Sigma_N w \rceil)$
-sequential blocks achieves
+Taking $w$ to maximize $\Fvar$ and partitioning $[0,t]$ into
+$m = \max(1, \lceil 4\gamma t\, w^\top \Sigma_N w \rceil)$ sequential blocks gives
 \begin{equation}\label{eq:thm1-lb-1anc}
 \Fqanc\bigl(\Lambda_{\omega,t}^{(N)}\bigr)
 \;\ge\; \frac{1}{e}\,\Fvar(N,t,\gamma;\Sigma_N,g).
@@ -676,7 +676,7 @@ $\tau > 0$ under~\eqref{eq:eff-lindblad}, and measuring the fixed rotated observ
 $O_{\omega_0} := e^{-i\omega_0\Omega\tau Z_L} Y_L e^{i\omega_0\Omega\tau Z_L}$ at the
 operating point $\omega = \omega_0$ gives $\Tr[\rho_L(\omega_0) O_{\omega_0}] = 0$,
 $\Var_{\rho_L(\omega_0)}(O_{\omega_0}) = 1$, and
-$\bigl|\partial_\omega \Tr[\rho_L(\omega) O_{\omega_0}]\big|_{\omega=\omega_0}\bigr| = 2\Omega\tau e^{-2\Gamma\tau}$.
+$\bigl|\partial_\omega \Tr[\rho_L(\omega) O_{\omega_0}]\big|_{\omega=\omega_0}\bigr| = 2|\Omega|\tau e^{-2\Gamma\tau}$.
 By~\eqref{eq:err-prop} and the $M \to \infty$ limit, a single interrogation of duration $\tau$
 achieves QFI $4\Omega^2\tau^2 e^{-4\Gamma\tau}$. Dividing $[0,t]$ into $m \in \mathbb{Z}_{\ge 1}$
 independent sequential reset-and-measure blocks of duration $\tau = t/m$ (reusing the single
@@ -723,7 +723,7 @@ $\mathcal{D}_{0,\Gamma\tau}^\dagger(Y_a Y_b) = \eta^2 Y_a Y_b$ ($a \neq b$), so
 = \eta^2 \Delta^2 J_y + (1 - \eta^2)\frac{K}{4},
 \end{equation*}
 where $\Delta^2 J_y := \bra{\Psi_K}J_y^2\ket{\Psi_K}$. Meanwhile,
-$\bigl|\partial_\omega \Tr[\rho_K(\omega) J_y]\big|_{\omega=0}\bigr| = 2\Omega\tau\eta \bra{\Psi_K}J_x\ket{\Psi_K}$.
+$\bigl|\partial_\omega \Tr[\rho_K(\omega) J_y]\big|_{\omega=0}\bigr| = 2|\Omega|\tau\eta \bigl|\bra{\Psi_K}J_x\ket{\Psi_K}\bigr|$.
 By~\eqref{eq:err-prop} and $\tau = t/K$,
 \begin{equation}\label{eq:finite-K-ss}
 F_Q\bigl(\rho_K(0)\bigr)
@@ -1214,7 +1214,7 @@ $0.9085,0.7900,0.7310,0.6960$ and the rounded ratios $\LamSH/N$
 $0.5123,0.2170,0.1046,0.0457$, respectively.
 
 \begin{remark}[Formal verification]
-Supplementary Lean~4 proofs establish the comparison between the two box objectives in Theorem~\ref{thm:dephasing}(a), the constant-row-sum variational formula and the scalar maximization in Proposition~\ref{prop:regimes}, the zero-amplitude column-space criterion in Theorem~\ref{thm:multiaxis}(b), and the finite staggered covariance calculation in Corollary~\ref{cor:asymptotic-hl}. The finite-dimensional proofs also cover existence of a symmetric logarithmic derivative for two-sided differentiable state paths, its attained information maximum over finite measurements, the Cramér--Rao bound for locally unbiased estimators from such measurements, the variance bound in~\eqref{eq:err-prop}, convexity and additivity, fixed-channel monotonicity through finite measurement pullback, and the pure-state and rotating-coherence qubit formulas. For correlated dephasing, the supplementary proofs establish the exact commuting evolution step, its Gaussian random-unitary representation, and strong differentiation of the translated Gaussian isometry. They establish the Gaussian tangent operator moments, the diagonal spin-signal norm, and the adaptive information bound for the purified vector under interleaved isometries in Lemma~\ref{lem:adaptive-stinespring}. The transfer to the reduced adaptive output, the sharp independent parallel bound, quantum error correction, the asymptotic metrology claims, and the floating-point simulations are not formally verified.
+Supplementary Lean~4 proofs establish the comparison between the two box objectives in Theorem~\ref{thm:dephasing}(a), the constant-row-sum variational formula and the scalar maximization in Proposition~\ref{prop:regimes}, the zero-amplitude column-space criterion in Theorem~\ref{thm:multiaxis}(b), and the finite staggered covariance calculation in Corollary~\ref{cor:asymptotic-hl}. The finite-dimensional proofs also cover existence of a symmetric logarithmic derivative for two-sided differentiable state paths, its attained information maximum over finite measurements, the Cramér--Rao bound for locally unbiased estimators from such measurements, the variance bound in~\eqref{eq:err-prop}, convexity and additivity, fixed-channel monotonicity through finite measurement pullback, and the pure-state and rotating-coherence qubit formulas. For correlated dephasing, the supplementary proofs establish the exact commuting evolution step, its Gaussian random-unitary representation, and strong differentiation of the translated Gaussian isometry. They establish the Gaussian tangent operator moments, the diagonal spin-signal norm, and the parity reduction of the diagonal gauge objective. For Lemma~\ref{lem:adaptive-stinespring}, they prove the finite-output information comparison with its Hilbert-space purification, the adaptive bound on a finite retained system with mixed input states and fixed controls, and the sharp parallel coefficient. The identification of the noiseless-ancilla extension in the physical bounds, the full variational law, quantum error correction, the asymptotic metrology claims, and the floating-point simulations are not formally verified.
 \end{remark}
 
 \section{Conclusion}\label{sec:conclusion}

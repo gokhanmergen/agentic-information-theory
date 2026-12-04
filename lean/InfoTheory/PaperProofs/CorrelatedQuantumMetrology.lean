@@ -7,6 +7,11 @@ import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.GaussianOperator
 import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.ControlledTangent
 import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.StinespringTensor
 import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.StinespringTangent
+import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.StinespringMarginal
+import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.StinespringRows
+import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.StinespringProtocol
+import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.StinespringParallel
+import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.DephasingGaugeReduction
 import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.SLDMeasurement
 import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.SLDChannel
 import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.SLDDerivative
@@ -502,6 +507,31 @@ run_cmd do
       ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.norm_tensor_control_le,
       ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.stinespring_tangent_skew,
       ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.stinespring_tangent_split,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.trace_purificationCross_mul,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.trace_purificationCross_self,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.purificationCross_self_posSemidef,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.purificationMarginal_hasDerivAt,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.purification_norm_tangent_re_zero,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.purificationMarginal_sld_information_le,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.purificationMarginal_path_information_le,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.adaptiveStinespring_marginal_information_le,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.tensorRowsIsometry,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.tensorRowsEquiv,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.squareRootPurification,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.krausPurificationIsometry,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.krausPurification_cross,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.krausPurificationMarginal,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.stinespringMarginalMap,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.stinespringLift_cross,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.stinespringProtocolOutput_purifies,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.stinespringProtocolOutput_information_le,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.parallelTangent_norm_sq_le_of_contractions,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.parallelIsometry_hasDerivAt,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.parallelStinespring_derivative_norm_sq_le,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.parallelStinespring_marginal_information_le,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.fullDiagonalGauge_dominates_reduced,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.reducedDiagonalGauge_realized,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.diagonalGauge_infimum_eq,
       ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.variational_sandwich,
       ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.threePauli_zero_iff_annihilates,
       ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.lambdaBox_zero_iff_in_column_sum,
