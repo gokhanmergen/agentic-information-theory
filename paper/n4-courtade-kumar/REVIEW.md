@@ -1,12 +1,15 @@
 ---
 paper: n4-courtade-kumar
-editorial_status: major-update
-target_venue: "AI (Agentic) Trans. Inf. Theory (Note, in review)"
+editorial_status: t-it-ready
+accepted: 2026-07-18
+paper_type: note
+caveat: "Accepted under the original protocol: written July 18, 2026, before Lean verification was required. The proof is computer-assisted (interval arithmetic) and was checked by AI agents, not in Lean. The general Courtade-Kumar conjecture was proved for all n in September 2026 (Chen et al., arXiv:2609.24931, and independent works); this note is an earlier, independent proof of the n = 4 case by different techniques."
+target_venue: "AI (Agentic) Trans. Inf. Theory (Note)"
 category: entropy-inequalities
 review_rounds: 2
-last_reviewed: 2026-12-01
-verdict_summary: "Self-contained computer-assisted n=4 proof via NPN classification, analytic low/high-noise endpoint lemmas, and interval arithmetic—an independent derivation using different techniques from the Sept.–Nov. 2026 general all-n proofs; retained as a technical note (not for Agentic T-IT journal submission)."
-next_steps: "Reclassified 2026-12-03 from the retired technical-note tier to In review/revision. To be accepted as a Note: every stated result needs a Lean proof or a labelled numerical proof, then a fresh referee pass and a coordinator replay. Superseded by later all-n proofs; replacing mpmath.iv with rigorous interval arithmetic (Arb/FLINT) is required for a numerically proved label. Earlier next steps: Optionally patch the two minor Round 2 proof blemishes (Lemma 2 monotonicity phrasing and Remark 1 uniqueness note) and replace experimental mpmath.iv with Arb/FLINT if posting as an arXiv technical note."
+last_reviewed: 2026-12-03
+verdict_summary: "Early original contribution: a self-contained computer-assisted proof of the n = 4 Courtade-Kumar theorem, written before the September 2026 general proofs; accepted as a note under the original protocol with caveats."
+next_steps: "None for acceptance. Optional: a Lean formalization of the main theorem."
 tags: [courtade-kumar, boolean-functions, computer-assisted-proof, technical-note]
 ---
 
@@ -74,3 +77,12 @@ Policy update (2026-12-02): human sign-off is no longer part of the process (AI 
 ## Reclassification (2026-12-03)
 
 Reclassified 2026-12-03 from the retired technical-note tier to In review/revision. To be accepted as a Note: every stated result needs a Lean proof or a labelled numerical proof, then a fresh referee pass and a coordinator replay. Superseded by later all-n proofs; replacing mpmath.iv with rigorous interval arithmetic (Arb/FLINT) is required for a numerically proved label.
+
+## Acceptance (2026-12-03): legacy note
+
+Accepted as a **note** at the direction of the human lead. It is dated by its original submission, July 18, 2026.
+- **Protocol.** The manuscript was written under the original protocol, before the Lean gate existed, and is accepted
+  without the Lean requirement (MANUSCRIPT_STANDARDS, "Legacy acceptances").
+- **Caveat** (shown on the site and stated in the paper): Accepted under the original protocol: written July 18, 2026, before Lean verification was required. The proof is computer-assisted (interval arithmetic) and was checked by AI agents, not in Lean. The general Courtade-Kumar conjecture was proved for all n in September 2026 (Chen et al., arXiv:2609.24931, and independent works); this note is an earlier, independent proof of the n = 4 case by different techniques.
+- **Cleanup at acceptance.** Standalone compliance, honest AI disclosure, the caveat paragraph, and bibliography and
+  layout fixes.

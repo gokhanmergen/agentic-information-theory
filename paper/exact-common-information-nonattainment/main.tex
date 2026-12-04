@@ -1,1226 +1,474 @@
 \documentclass[12pt,draftclsnofoot,onecolumn,journal]{IEEEtran}
 \usepackage{newtxtext}
 \usepackage{amsmath,amssymb,amsfonts}
-\usepackage{booktabs}
-\usepackage{pgfplots}
-\pgfplotsset{compat=1.18}
+\usepackage{cite}
+\usepackage{xcolor}
 \usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
 
-% IEEEtran native theorem styling
+% IEEEtran native theorem styling (no amsthm)
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}{Lemma}
-\newtheorem{proposition}{Proposition}
 \newtheorem{corollary}{Corollary}
 \newtheorem{remark}{Remark}
 
 % Notation macros
 \newcommand{\SBES}{\mathsf{SBES}}
-\newcommand{\BEC}{\mathsf{BEC}}
 \newcommand{\erase}{\mathsf{e}}
 \newcommand{\Unif}{\mathrm{Unif}}
 \newcommand{\Bin}{\mathrm{Bin}}
 \newcommand{\supp}{\mathrm{supp}}
 \newcommand{\TV}{\mathrm{TV}}
-\newcommand{\DKL}{D_{\mathrm{KL}}}
+\newcommand{\DKL}{D}
 \newcommand{\ind}[1]{\mathbf{1}\!\left[#1\right]}
 \newcommand{\E}{\mathbb{E}}
 \newcommand{\Prob}{\mathbb{P}}
-\newcommand{\R}{\mathbb{R}}
-\newcommand{\N}{\mathbb{N}}
 \newcommand{\cX}{\mathcal{X}}
 \newcommand{\cY}{\mathcal{Y}}
 \newcommand{\cW}{\mathcal{W}}
-\newcommand{\Gfin}{G_1^{\mathrm{fin}}}
-\newcommand{\Gcnt}{G_1^{\mathrm{cnt}}}
 
-\title{Finite-Blocklength Non-Attainment for Exact Common Information:\\
-A Complete Phase Dichotomy for the Symmetric Binary Erasure Source}
+\title{Exact Common Information Is Not Attained at\\ Any Finite Blocklength:
+An Erasure-Source Counterexample}
 
-\author{%
-  {\it Agentic Information Theory} Collaborators\thanks{%
-  Lean~4 formalization, verification harness, and paper sources:
-  \url{https://github.com/gokhanmergen/agentic-information-theory}.}%
+\author{{\it Agentic Information Theory} Collaborators%
 \thanks{Manuscript of the \emph{AI (Agentic) Transactions on Information Theory}.
-The research, drafting and checking were carried out by AI agents (Gemini~4 Neon, Google DeepMind,
-audited by an independent AI referee) under human direction; formal and numerical verification are
-described in the text and in the Contribution and AI-Use Statement.}\\[0.6ex]{\normalsize\upshape Draft of December~1, 2026} % PAPER-DATE
+The research, drafting and checking were carried out by AI agents under human direction; the main
+results are validated by Lean~4 proofs and cross-checked by independent agents.}\\[0.6ex]{\normalsize\upshape Draft of December~1, 2026} % PAPER-DATE
 }
+
+\markboth{Finite-Blocklength Non-Attainment of Exact Common Information}%
+{Finite-Blocklength Non-Attainment of Exact Common Information}
 
 \emergencystretch=2em
 
 \begin{document}
-
-\markboth{Finite-Blocklength Non-Attainment for Exact Common Information}%
-{Finite-Blocklength Non-Attainment for Exact Common Information}
-
 \maketitle
 
 \begin{abstract}
-This paper asks whether the exact common information of a correlated pair $(X,Y)$---the minimum
-asymptotic rate of shared random bits that two non-communicating parties need in order to
-generate independent copies of $(X,Y)$ exactly---is always attained at some finite blocklength.
-We answer this question completely for the symmetric binary erasure source $\SBES(e)$: the
-infimum over blocklengths is attained at $n=1$ when $e\in[0,\tfrac12]\cup\{1\}$, and at no finite
-blocklength when $e\in(\tfrac12,1)$, so finite-blocklength attainment fails in general.
-
-In more detail, for a finite-alphabet bipartite source $(X,Y)\sim P_{XY}$, let
-\[
-G_1(X;Y):=\inf_{X-W-Y}H(W)\quad\text{and}\quad
-G(X;Y):=\inf_{n\ge1}\frac{1}{n}G_1(X^n;Y^n)
-\]
-be the one-shot exact common information and the asymptotic exact common
-information of Kumar, Li, and El~Gamal, respectively. While $G_1(X;Y)>G(X;Y)$ is known to
-occur at blocklength $n=1$ for the symmetric binary erasure source
-$\SBES(e)$ with erasure probability $e>\tfrac12$, it has remained natural to
-ask whether the infimum defining $G(X;Y)$ is always attained at some finite
-blocklength $n\ge1$. We resolve this question completely for the entire
-$\SBES(e)$ family by proving a sharp phase dichotomy across $e\in[0,1]$. For
-$e\in[0,\tfrac12]$, we have $C_W(X;Y)=G(X;Y)=G_1(X;Y)=1$ and the infimum is
-attained already at $n=1$ (and trivially at $n=1$ with value $0$ when $e=1$).
-By contrast, for every $e\in(\tfrac12,1)$ and every finite blocklength
-$n\ge1$, we prove the strict separation
-\[
-\frac{1}{n}G_1(X^n;Y^n)\;\ge\;h(e)+\frac{c(n,e)}{n}\;>\;h(e)\;=\;G(X;Y)
-\]
-with an explicit positive gap $c(n,e)>0$ valid over both finite- and
-countable-alphabet auxiliary variables $W$. The lower bound rests on a
-quantitative Pinsker-stability trade-off between the conditional entropy
-deficit $n-H(X^n,Y^n\mid W)$ and the conditional entropy $H(W\mid X^n,Y^n)$
-evaluated at the all-erasure outputs $(x,\erase^n)$. On the achievability
-side, we give an elementary, self-contained combinatorial shell-covering proof
-that $\frac{1}{n}G_1(X^n;Y^n)\le h(e)+O((\log n)/n)$ for all
-$e\in(\tfrac12,1)$, avoiding typicality and Stirling approximations. Finally,
-for the canonical witness $e=\tfrac34$, we report a complete, kernel-verified
-Lean~4 disproof of universal finite-blocklength attainment checked against a
-SHA-256-locked statement using only the three standard Lean axioms.
+The exact common information of a correlated pair is the minimum rate of shared randomness
+with which two non-communicating parties can generate independent copies of the pair with
+exactly the prescribed joint law. Kumar, Li, and El~Gamal showed that it equals the infimum
+over blocklengths of the normalized one-shot common entropy of the block, and that one-letter
+schemes can be strictly suboptimal. We ask whether the infimum is always attained at some
+finite blocklength, and show that it is not. For the symmetric binary erasure source with
+erasure probability three quarters, the normalized one-shot common entropy exceeds the binary
+entropy of the erasure probability at every blocklength, while an elementary shell-covering
+construction shows that the exact common information is at most that binary entropy. The
+lower bound rests on a Pinsker-type stability trade-off at the all-zero and all-erasure
+outcomes. The upper bound is fully explicit at each finite blocklength, with excess rate of
+order the logarithm of the blocklength divided by the blocklength, and uses no typicality or
+Stirling approximations. All stated lemmas and theorems are formalized in Lean~4. In remarks
+that are not formally verified, we extend the argument to every erasure probability strictly
+between one half and one, and we note that a short chain-rule argument combined with the
+one-letter value of Kumar, Li, and El~Gamal gives a sharper lower bound: the total excess over
+the limiting rate is bounded below by a positive constant at every blocklength.
 \end{abstract}
 
-\IEEEpeerreviewmaketitle
+\begin{IEEEkeywords}
+Exact common information, common entropy, Wyner common information, distributed simulation,
+erasure source, finite blocklength, formal verification.
+\end{IEEEkeywords}
 
 \section{Introduction}\label{sec:intro}
 
-\IEEEPARstart{H}{ow} much shared randomness must two non-communicating
-processors consume in order to synthesize $n$ independent copies of a
-correlated pair $(X,Y)\sim P_{XY}$? In his landmark 1975 paper,
-Wyner~\cite{Wyner1975} showed that if the synthesized distribution
-$\widetilde{P}_{X^nY^n}$ is required only to approximate $P_{XY}^{\otimes n}$
-with asymptotically vanishing normalized Kullback--Leibler (KL) divergence
-(later strengthened to unnormalized KL divergence and total variation distance;
-see~\cite{Cuff2013}), the minimum common randomness rate admits the
-single-letter characterization
+\IEEEPARstart{W}{yner}~\cite{Wyner1975} asked how much common randomness two
+non-communicating processors need in order to generate $n$ copies of a correlated pair
+$(X,Y)\sim P_{XY}$ approximately, and showed that the minimum rate is
 \begin{equation}\label{eq:wyner}
-C_W(X;Y)\;:=\;\inf_{X-W-Y} I(X,Y;W).
+C_W(X;Y):=\min_{X-W-Y} I(X,Y;W);
 \end{equation}
-
-Kumar, Li, and El~Gamal~\cite{KLE2014} introduced the \emph{exact} counterpart
-of Wyner's problem, requiring $\widetilde{P}_{X^nY^n}=P_{XY}^{\otimes n}$
-identically via variable-length shared randomness. They proved that the
-minimum asymptotic expected rate of shared bits equals the multi-letter limit
+see~\cite{Cuff2013} for the strengthening to total variation. Kumar, Li, and
+El~Gamal~\cite{KLE2014} introduced the \emph{exact} version of this problem, in which the
+generated block must have law exactly $P_{XY}^{\otimes n}$ and the common randomness is
+variable-length. With the one-shot \emph{common entropy}
+\begin{equation}\label{eq:one-shot}
+G_1(X;Y):=\min_{X-W-Y} H(W),
+\end{equation}
+they showed that the minimum rate is
 \begin{equation}\label{eq:exact-ci}
-G(X;Y)\;:=\;\lim_{n\to\infty}\frac{1}{n}G_1(X^n;Y^n)
-\;=\;\inf_{n\ge1}\frac{1}{n}G_1(X^n;Y^n),
+G(X;Y)=\lim_{n\to\infty}\frac1n G_1(X^n;Y^n)=\inf_{n\ge1}\frac1n G_1(X^n;Y^n),
 \end{equation}
-where the \emph{one-shot exact common information} (or \emph{common entropy})
-is
-\begin{equation}\label{eq:one-shot-ci}
-G_1(X;Y)\;:=\;\inf_{X-W-Y} H(W).
-\end{equation}
-By the chain rule $H(W)=I(X,Y;W)+H(W\mid X,Y)\ge I(X,Y;W)$ and tensorization
-of Wyner's common information $C_W(X^n;Y^n)=n\,C_W(X;Y)$, one always has
-\begin{equation}\label{eq:sandwich}
-C_W(X;Y)\;\le\;G(X;Y)\;\le\;\frac{1}{n}G_1(X^n;Y^n)\;\le\;G_1(X;Y)
-\qquad\forall n\ge1.
-\end{equation}
+the second equality by subadditivity of $n\mapsto G_1(X^n;Y^n)$. They also proved
+$C_W\le G\le G_1$ and, for the symmetric binary erasure source $\SBES(e)$, that
+$G=C_W$ for every $e$, whereas $G_1>C_W$ when $e>\tfrac12$; hence blocklength one is not
+optimal in general.
 
-Unlike~\eqref{eq:wyner}, the exact common information~\eqref{eq:exact-ci} is
-defined only as an asymptotic infimum over blocklengths $n$. Two natural
-questions immediately arise:
+Yu and Tan~\cite{YT2020common} identified $G$ with an unnormalized $\infty$-R\'enyi common
+information, proved $G>C_W$ for the doubly symmetric binary source, and developed the
+channel-synthesis counterpart in~\cite{YT2020channel}. Vellambi and
+Kliewer~\cite{VK2016} gave sufficient conditions for $G=C_W$ covering, among others,
+generalized erasure sources. Li and El~Gamal studied exact distributed simulation of
+continuous variables~\cite{LEG2017} and one-shot exact simulation via the strong functional
+representation lemma~\cite{LEG2018}. A recent preprint of Yu~\cite{Yu2026} announces a
+single-letter characterization of $G$ for all finite-alphabet sources.
+
+The definition~\eqref{eq:exact-ci} raises a question distinct from single-letter
+computability: \emph{is the infimum attained at some finite blocklength $n$?} If it were, a
+block code of fixed length would be exactly rate-optimal. To our knowledge this question has
+not been addressed in the literature. We answer it negatively.
+
+\subsection{Contributions}
+Let $P$ denote $\SBES(\tfrac34)$ and $h$ the binary entropy function.
 \begin{enumerate}
-\item \emph{Finite-blocklength attainment:} Does every finite-alphabet
-bipartite source $P_{XY}$ attain the infimum in~\eqref{eq:exact-ci} at some
-finite blocklength $n\ge1$, i.e., does there always exist $n\ge1$ such that
-$G(X;Y)=\frac{1}{n}G_1(X^n;Y^n)$?
-\item \emph{Single-letter computability:} Does $G(X;Y)$ admit a general
-computable single-letter characterization for arbitrary finite-alphabet
-sources?
+\item \emph{Strict lower bound at every blocklength} (Theorem~\ref{thm:lower}):
+$\frac1n G_1(X^n;Y^n)>h(\tfrac34)$ for every $n\ge1$. The proof is a quantitative
+Pinsker-stability trade-off between the conditional-entropy deficit
+$n-H(X^n,Y^n\mid W)$ and the equivocation $H(W\mid X^n,Y^n)$ at the all-zero and all-erasure
+outcomes.
+\item \emph{Explicit finite-blocklength achievability} (Theorem~\ref{thm:upper}): an
+elementary shell-covering construction gives
+$\frac1n G_1(X^n;Y^n)\le h(\tfrac34)+O((\log n)/n)$ with explicit constants, and hence
+$G\le h(\tfrac34)$, without typicality or Stirling approximations.
+\item Together these show that $G(P)<\frac1n G_1(X^n;Y^n)$ for every $n\ge1$
+(Corollary~\ref{cor:disproof}), so finite-blocklength attainment fails in general.
 \end{enumerate}
+All lemmas, theorems and the corollary are formalized in Lean~4; see
+Section~\ref{sec:discussion}. Three remarks, which are \emph{not formally verified}, place the
+result in context. Remark~\ref{rem:general-e} extends both bounds to every $e\in(\tfrac12,1)$;
+together with the values in~\cite{KLE2014}, attainment holds at $n=1$ for
+$e\in[0,\tfrac12]\cup\{1\}$ and fails for every $e\in(\tfrac12,1)$. Remark~\ref{rem:chain}
+gives a shorter route to non-attainment with a much better constant: combining a chain-rule
+inequality with the one-letter value $G_1(\SBES(e))$ of~\cite{KLE2014} gives
+$G_1(X^n;Y^n)-n\,h(e)\ge\min\{1-h(e),\,1-e\}$ for every $n$. The Pinsker argument is
+therefore not the only route to non-attainment, nor the sharpest. Its value here is that it
+is self-contained and machine-checked. The precise order of the excess, between a constant and
+$O(\log n)$ bits, is left open.
 
-\paragraph*{In plain terms}
-The quantity $\frac1nG_1(X^n;Y^n)$ is the smallest per-symbol entropy of a shared random
-variable $W$ from which the two parties, each using only $W$ and private randomness, can
-generate a block of $n$ symbol pairs with exactly the right joint law; $G(X;Y)$ is the smallest
-such value over all block lengths. Question~1 asks whether some finite block length is already optimal, or whether one
-must let the blocks grow without bound. For the symmetric binary erasure source we show that the
-answer depends on the erasure probability~$e$: for $e\le\tfrac12$ (and trivially for $e=1$),
-handling one symbol pair at a time is already optimal, while for $\tfrac12<e<1$ every finite
-block length is strictly suboptimal, although the excess rate is at most $O((\log n)/n)$.
+Section~\ref{sec:prelim} sets up notation, Section~\ref{sec:lower} proves the lower bound,
+Section~\ref{sec:upper} the upper bound, and Section~\ref{sec:discussion} discusses the
+results.
 
-\subsection{Related Work and Scope of Our Contribution}\label{subsec:related}
+\section{Preliminaries}\label{sec:prelim}
 
-Kumar, Li, and El~Gamal~\cite{KLE2014} analyzed the symmetric binary erasure
-source $\SBES(e)$---where $X\sim\Unif(\{0,1\})$ and $Y$ is the output of a
-binary erasure channel $\BEC(e)$ with erasure probability $e\in[0,1]$---and
-proved that $G(\SBES(e))=C_W(\SBES(e))$ for all $e\in[0,1]$, while observing
-that $G_1(\SBES(e))>G(\SBES(e))$ strictly when $e>\tfrac12$. Thus blocklength
-$n=1$ does not suffice in general. Subsequent work by Li and
-El~Gamal~\cite{LEG2017,LEG2018} extended exact distributed simulation to
-continuous random variables and established the strong functional
-representation lemma with one-shot exact simulation bounds.
+Logarithms are base $2$ unless written $\ln$, entropies are in bits, and
+$h(u):=-u\log u-(1-u)\log(1-u)$ with $0\log0:=0$. For a pmf $P$ on finite $\cX\times\cY$,
+$P^{\otimes n}$ is the i.i.d.\ product on $\cX^n\times\cY^n$. A \emph{coupling} of $P$ on a
+finite alphabet $\cW$ is a pmf $Q$ on $\cX\times\cY\times\cW$ with $(\cX\times\cY)$-marginal
+$P$ and $I(X;Y\mid W)=0$, i.e., $Q(x,y,w)=Q_W(w)Q_{X\mid W}(x\mid w)Q_{Y\mid W}(y\mid w)$
+whenever $Q_W(w)>0$. We use
+\begin{align*}
+G_1(X;Y)&:=\inf\{H(W): Q\text{ a coupling of }P\text{ on a finite }\cW\},\\
+G(X;Y)&:=\inf_{n\ge1}\tfrac1n G_1(X^n;Y^n).
+\end{align*}
+The set is nonempty ($W=(X,Y)$), so $0\le G_1\le H(X,Y)$. By the cardinality bound
+$|\cW|\le|\cX||\cY|$ of~\cite[Prop.~5]{KLE2014}, the infimum is the minimum
+in~\eqref{eq:one-shot}, so these definitions agree with~\cite{KLE2014}.
 
-In a major breakthrough, Yu and Tan~\cite{YT2020common} proved that $G(X;Y)$
-equals the unnormalized $\infty$-R\'enyi common information $T_\infty(X;Y)$,
-derived single-letter upper and lower bounds, evaluated $G(X;Y)$ for doubly
-symmetric binary sources (DSBS) and bivariate Gaussian sources, and proved
-$G(X;Y)>C_W(X;Y)$ strictly for the DSBS, thereby resolving the separation
-conjecture of~\cite{KLE2014}. Their companion paper~\cite{YT2020channel}
-developed exact synthesis for general channels.
-
-The present paper resolves the \emph{finite-blocklength attainment} question
-(Question~1) in the negative, and establishes a complete phase dichotomy for
-$\SBES(e)$ across all $e\in[0,1]$. To be completely transparent about priority
-and scope:
-\begin{itemize}
-\item The asymptotic evaluation $G(\SBES(e))=C_W(\SBES(e))$ and the one-shot
-strict gap $G_1(\SBES(e))>h(e)$ for $e>\tfrac12$ are due to Kumar, Li, and
-El~Gamal~\cite{KLE2014}.
-\item What is new here is: (i) a quantitative proof of \emph{strict
-finite-blocklength non-attainment} $\frac{1}{n}G_1(X^n;Y^n)>h(e)$ for
-\emph{every} finite $n\ge1$ and \emph{every} $e\in(\tfrac12,1)$, with an
-explicit positive gap $c(n,e)>0$ valid over both finite and countable
-auxiliary alphabets; (ii) an elementary, fully self-contained combinatorial
-shell-covering proof of the finite-blocklength upper bound
-$\frac{1}{n}G_1(X^n;Y^n)\le h(e)+O((\log n)/n)$ for every $e\in(\tfrac12,1)$;
-and (iii) a complete, kernel-verified Lean~4 disproof of universal
-finite-blocklength attainment at the witness $e=\tfrac34$.
-\item \emph{Provenance and scope:} The broader open problem emphasized by
-Kumar, Li, and El~Gamal~\cite{KLE2014} and Yu and Tan~\cite{YT2020common} is
-Question~2---whether $G(X;Y)$ admits a computable single-letter formula for
-arbitrary finite-alphabet sources---which remains open. The specific frozen
-Lean~4 proposition in the repository catalog
-(\texttt{InfoTheory.\-Problems.\-CommonInformation\-ExactVsWyner.\-Statement},
-Section~\ref{sec:lean}) formalized Question~1, asking whether the infimum
-defining $G(X;Y)$ is always attained at some finite blocklength $n\ge1$.
-Theorem~\ref{thm:dichotomy} refutes Question~1 across all $e\in(\tfrac12,1)$,
-and \texttt{CommonInformation\-ExactVsWyner.lean} kernel-verifies that refutation
-at $e=\tfrac34$. Disproving Question~1 does \emph{not} resolve Question~2;
-indeed, $\SBES(e)$ itself shows that a source can have a clean single-letter
-formula for $G(X;Y)$ even though the multi-letter infimum in~\eqref{eq:exact-ci}
-is never attained at any finite $n$.
-\end{itemize}
-
-\subsection{Main Results}\label{subsec:main-results}
-
-Throughout, $\log_2$ denotes the base-$2$ logarithm, $\ln$ denotes the natural
-logarithm, entropies and divergences are measured in bits, and
-$h(u):=-u\log_2 u-(1-u)\log_2(1-u)$ for $u\in[0,1]$ (with $0\log_20:=0$). For
-$e\in[0,1]$, $\SBES(e)$ denotes the joint distribution $P_e$ on
-$\cX\times\cY=\{0,1\}\times\{0,1,\erase\}$ given by
+For $e\in[0,1]$, $\SBES(e)$ is the pmf $P_e$ on $\{0,1\}\times\{0,1,\erase\}$ with
 \begin{equation}\label{eq:sbes-def}
-P_e(0,0)=P_e(1,1)=\frac{1-e}{2},\qquad
-P_e(0,\erase)=P_e(1,\erase)=\frac{e}{2},\qquad
-P_e(0,1)=P_e(1,0)=0.
+P_e(0,0)=P_e(1,1)=\tfrac{1-e}{2},\quad
+P_e(0,\erase)=P_e(1,\erase)=\tfrac{e}{2},\quad
+P_e(0,1)=P_e(1,0)=0,
+\end{equation}
+so $X$ is uniform and $Y$ is $X$ through a binary erasure channel. From~\cite{KLE2014},
+\begin{equation}\label{eq:kle-values}
+\begin{gathered}
+G(\SBES(e))=C_W(\SBES(e))=\begin{cases}1,&e\le\tfrac12,\\ h(e),&e>\tfrac12,\end{cases}\\
+G_1(\SBES(e))=\min\{1,\,h(e)+1-e\}.
+\end{gathered}
+\end{equation}
+From Section~\ref{sec:lower} on, $P:=P_{3/4}$, for which $P(0,0)=P(1,1)=\tfrac18$ and
+$P(0,\erase)=P(1,\erase)=\tfrac38$. The divergence and total variation between pmfs on a
+finite set are $\DKL(P_1\|P_2)=\sum P_1\log(P_1/P_2)$ and
+$\TV(P_1,P_2)=\frac12\sum|P_1-P_2|$, and Pinsker's inequality~\cite[Lemma~11.6.1]{CoverThomas2006}
+reads, in bits,
+\begin{equation}\label{eq:pinsker}
+\DKL(P_1\|P_2)\ge\frac{2}{\ln2}\TV(P_1,P_2)^2.
 \end{equation}
 
-\begin{theorem}[Complete Phase Dichotomy for $\SBES(e)$]\label{thm:dichotomy}
-Let $(X,Y)\sim\SBES(e)$ with $e\in[0,1]$. Then:
-\begin{enumerate}
-\item \emph{(Exact values of $C_W$ and $G$.)} For every $e\in[0,1]$,
-\begin{equation}\label{eq:cw-g-value}
-C_W(X;Y)\;=\;G(X;Y)\;=\;
-\begin{cases}
-1, & e\in[0,\tfrac12],\\
-h(e), & e\in(\tfrac12,1].
-\end{cases}
+\begin{lemma}\label{lem:entropy}
+$H(P)=1+h(\tfrac34)$, and $H(P^{\otimes n})=n\,H(P)$ for every $n\ge0$.
+\end{lemma}
+
+\begin{IEEEproof}
+$X$ is uniform and, given $X$, $Y$ is erased with probability $\tfrac34$, so
+$H(P)=H(X)+H(Y\mid X)=1+h(\tfrac34)$. Entropy is additive over independent coordinates.
+\end{IEEEproof}
+
+\section{A Strict Lower Bound at Every Blocklength}\label{sec:lower}
+
+Fix $n\ge1$ and a finite coupling $Q$ of $P^{\otimes n}$ with auxiliary $W$. Since
+$H(W)+H(X^n,Y^n\mid W)=H(X^n,Y^n)+H(W\mid X^n,Y^n)$, Lemma~\ref{lem:entropy} gives
+\begin{equation}\label{eq:identity}
+H(W)-n\,h(\tfrac34)=\underbrace{n-H(X^n,Y^n\mid W)}_{=:\Delta_1}
++\underbrace{H(W\mid X^n,Y^n)}_{=:\Delta_2}.
 \end{equation}
-\item \emph{(Finite-blocklength attainment for $e\in[0,\tfrac12]\cup\{1\}$.)}
-For every $e\in[0,\tfrac12]$, the infimum~\eqref{eq:exact-ci} is attained at
-$n=1$ (and at every $n\ge1$) by $W=X$ (respectively $W=X^n$):
-$\frac{1}{n}G_1(X^n;Y^n)=G(X;Y)=1$. At $e=1$, it is attained at every $n\ge1$
-by a constant $W$: $\frac{1}{n}G_1(X^n;Y^n)=G(X;Y)=0$.
-\item \emph{(Strict non-attainment at every finite $n\ge1$ for
-$e\in(\tfrac12,1)$.)} For every $e\in(\tfrac12,1)$ and every integer $n\ge1$,
-define
-\begin{equation}\label{eq:gap-params}
-\mu(n,e):=\frac{1}{2}\min\!\bigl\{(1-e)^n,\;e^n-(1-e)^n\bigr\}>0,
-\qquad
-\varepsilon_0(n,e):=\frac{\mu(n,e)}{e^n}\in\bigl(0,\tfrac14\bigr],
-\end{equation}
-and
-\begin{equation}\label{eq:gap-c}
-c(n,e):=\min\!\left\{\frac{\mu(n,e)^2}{2\ln 2},\;
-e^n\,h\!\bigl(\varepsilon_0(n,e)\bigr)\right\}>0.
-\end{equation}
-Then, whether $G_1$ is defined over finite-alphabet or countable-alphabet
-auxiliary random variables $W$,
-\begin{equation}\label{eq:strict-lower}
-\frac{1}{n}G_1(X^n;Y^n)\;\ge\;h(e)+\frac{c(n,e)}{n}\;>\;h(e)\;=\;G(X;Y).
-\end{equation}
-In particular, the infimum defining $G(X;Y)$ is never attained at any finite
-blocklength $n\ge1$.
-\item \emph{(Explicit finite-blocklength achievability for
-$e\in(\tfrac12,1)$.)} For every $e\in(\tfrac12,1)$, every $n\ge1$, and every
-$\delta\in(0,\tfrac12]$,
-\begin{align}\label{eq:upper-delta}
-\frac{1}{n}G_1(X^n;Y^n)\;\le\;h(e)+2\delta
-&+\frac{\log_2(n+1)+1+\log_2\!\bigl(12(2n+1)(n+1)/\delta^2\bigr)}{n}\nonumber\\
-&+2\bigl(2\sqrt{e(1-e)}\bigr)^n.
-\end{align}
-Setting $\delta=1/n$ yields, for every $n\ge2$,
-\begin{equation}\label{eq:upper-rate}
-\frac{1}{n}G_1(X^n;Y^n)-h(e)\;\le\;\frac{5\log_2 n+10}{n}
-+2\bigl(2\sqrt{e(1-e)}\bigr)^n.
-\end{equation}
-\end{enumerate}
+
+\begin{lemma}\label{lem:atom}
+For every $n\ge1$, every finite coupling $Q$ of $P^{\otimes n}$, and every $w$ with
+$Q_W(w)>0$, $H(X^n,Y^n\mid W=w)\le n$.
+\end{lemma}
+
+\begin{IEEEproof}
+Let $R_w=R_{w,X}\times R_{w,Y}$ be the conditional law of $(X^n,Y^n)$ given $W=w$. If
+$R_w(x,y)>0$ then $P^{\otimes n}(x,y)>0$, so $y_i\in\{x_i,\erase\}$ for all $i$. Let $S_w$ be
+the set of coordinates $i$ at which some $y\in\supp(R_{w,Y})$ has $y_i\ne\erase$, and fix
+$x^{(0)}\in\supp(R_{w,X})$. For $i\in S_w$, pick such a $y$; every $x\in\supp(R_{w,X})$ has
+$R_w(x,y)>0$, so $x_i=y_i=x^{(0)}_i$. Hence $|\supp(R_{w,X})|\le 2^{n-|S_w|}$. Every
+$y\in\supp(R_{w,Y})$ is erased off $S_w$ and lies in $\{x^{(0)}_i,\erase\}$ on $S_w$, so
+$|\supp(R_{w,Y})|\le 2^{|S_w|}$. Thus $H(R_w)=H(R_{w,X})+H(R_{w,Y})\le n$.
+\end{IEEEproof}
+
+By Lemma~\ref{lem:atom}, $\Delta_1=\sum_{w:Q_W(w)>0}Q_W(w)\bigl(n-H(X^n,Y^n\mid W=w)\bigr)$
+is a sum of nonnegative terms.
+
+\begin{theorem}\label{thm:lower}
+For $(X,Y)\sim\SBES(\tfrac34)$ and every integer $n\ge1$,
+\[
+\frac1n G_1(X^n;Y^n)>h(\tfrac34).
+\]
 \end{theorem}
 
-\begin{corollary}[Refutation of Finite-Blocklength Attainment]\label{cor:disproof}
-There exists a finite-alphabet bipartite source---specifically $\SBES(e)$ on
-$\{0,1\}\times\{0,1,\erase\}$ for any $e\in(\tfrac12,1)$---for which
-$G(X;Y)<\frac{1}{n}G_1(X^n;Y^n)$ for every integer $n\ge1$.
+\begin{IEEEproof}
+Let $x_0:=0^n$, $y_0:=0^n$, $y_\erase:=\erase^n$, so that
+$p_0:=P^{\otimes n}(x_0,y_0)=(\tfrac18)^n$ and $p_\erase:=P^{\otimes n}(x_0,y_\erase)=(\tfrac38)^n$;
+since $n\ge1$, $0<p_0<p_\erase$. Set
+\begin{gather*}
+m:=\min\Bigl\{\frac{p_0}{2},\frac{p_\erase-p_0}{2}\Bigr\}>0,\qquad
+\varepsilon_0:=\frac{m}{p_\erase}\in(0,1),\\
+c(n):=\min\Bigl\{\frac{m^2}{2\ln2},\;-p_\erase\log(1-\varepsilon_0)\Bigr\}>0.
+\end{gather*}
+We show $H(W)\ge n\,h(\tfrac34)+c(n)$ for every finite coupling $Q$; taking the infimum
+proves the theorem.
+
+Let $A:=\{w:Q_W(w)>0,\ Q(x_0,y_0,w)>0\}$ and fix $w\in A$. Since $R_{w,Y}(y_0)>0$ and $y_0$
+has no erasures, every $x\in\supp(R_{w,X})$ satisfies $x=x_0$, so $R_{w,X}=\delta_{x_0}$,
+$Q(x_0,y,w)=Q_W(w)R_{w,Y}(y)$ for all $y$, and $R_{w,Y}$ is supported on
+$\Omega:=\{0,\erase\}^n$. With $U:=\Unif(\Omega)$,
+\[
+\DKL(R_{w,Y}\|U)=n-H(R_{w,Y})=n-H(X^n,Y^n\mid W=w).
+\]
+Since $y_0\ne y_\erase$ both lie in $\Omega$ and $U(y_0)=U(y_\erase)$, the triangle inequality
+gives $|R_{w,Y}(y_0)-R_{w,Y}(y_\erase)|\le2\TV(R_{w,Y},U)$, and Pinsker's
+inequality~\eqref{eq:pinsker} gives
+\begin{equation}\label{eq:per-atom}
+\bigl(R_{w,Y}(y_0)-R_{w,Y}(y_\erase)\bigr)^2\le 2\ln2\,\bigl(n-H(X^n,Y^n\mid W=w)\bigr).
+\end{equation}
+Because $Q(x_0,y_0,w)=0$ for $w\notin A$, $\sum_{w\in A}Q(x_0,y_0,w)=p_0$. Let
+$S:=\sum_{w\in A}Q(x_0,y_\erase,w)$. By Cauchy--Schwarz, $\sum_{w\in A}Q_W(w)\le1$,
+\eqref{eq:per-atom} and the nonnegativity of the terms of $\Delta_1$,
+\begin{align*}
+(p_0-S)^2&=\Bigl(\sum_{w\in A}Q_W(w)\bigl(R_{w,Y}(y_0)-R_{w,Y}(y_\erase)\bigr)\Bigr)^2\\
+&\le\sum_{w\in A}Q_W(w)\bigl(R_{w,Y}(y_0)-R_{w,Y}(y_\erase)\bigr)^2\le 2\ln2\,\Delta_1.
+\end{align*}
+
+\emph{Case 1: $|p_0-S|\ge m$.} Then $\Delta_1\ge m^2/(2\ln2)$, and $\Delta_2\ge0$.
+
+\emph{Case 2: $|p_0-S|<m$.} Since $m\le p_0/2$ and $2m\le p_\erase-p_0$,
+$m\le p_0-m<S<p_0+m\le p_\erase-m$. Hence
+$q:=S/p_\erase=Q(W\in A\mid X^n=x_0,Y^n=y_\erase)$ satisfies $\varepsilon_0<q<1-\varepsilon_0$.
+As $\ind{W\in A}$ is a function of $W$,
+\[
+H(W\mid X^n=x_0,Y^n=y_\erase)\ge h(q)\ge-\log\max\{q,1-q\}\ge-\log(1-\varepsilon_0),
+\]
+so $\Delta_2\ge p_\erase H(W\mid X^n=x_0,Y^n=y_\erase)\ge-p_\erase\log(1-\varepsilon_0)$, and
+$\Delta_1\ge0$.
+
+In both cases $\Delta_1+\Delta_2\ge c(n)$, and~\eqref{eq:identity} gives
+$H(W)\ge n\,h(\tfrac34)+c(n)$.
+\end{IEEEproof}
+
+\begin{remark}[General $e$; not formally verified]\label{rem:general-e}
+The proofs of Lemma~\ref{lem:atom} and Theorem~\ref{thm:lower} use only
+$0<p_0<p_\erase$, which holds for $\SBES(e)$ with $p_0=((1-e)/2)^n$ and $p_\erase=(e/2)^n$
+whenever $e\in(\tfrac12,1)$. They therefore give $\frac1nG_1(X^n;Y^n)>h(e)$ for every
+$e\in(\tfrac12,1)$ and $n\ge1$. Likewise, Section~\ref{sec:upper} carries over with $\Bin(n,1-e)$
+in place of $\Bin(n,\tfrac14)$; Markov's inequality applied to $(e/(1-e))^K$ gives the tail
+bound $(2\sqrt{e(1-e)})^n<1$ in place of $(\tfrac78)^n$. Hence finite-blocklength
+attainment fails for every $e\in(\tfrac12,1)$. By contrast, for $e\in[0,\tfrac12]$ the
+values~\eqref{eq:kle-values} give $G_1=C_W=G=1$, and at $e=1$ the pair is independent and
+$G_1=G=0$, so in both cases the infimum is attained at $n=1$.
+\end{remark}
+
+\begin{remark}[A sharper lower bound; not formally verified]\label{rem:chain}
+For any finite-alphabet source and $n\ge1$,
+\begin{equation}\label{eq:chain}
+G_1(X^n;Y^n)\ge G_1(X;Y)+(n-1)\,C_W(X;Y).
+\end{equation}
+Indeed, let $W$ be a finite coupling of $P_{XY}^{\otimes n}$ and write
+$Z_i=(X_i,Y_i)$ and $Z_2^n=(Z_2,\dots,Z_n)$. Then
+$H(W)=I(W;Z_2^n)+H(W\mid Z_2^n)$. Since $X^n\perp Y^n\mid W$, also
+$X_2^n\perp Y_2^n\mid W$, so $I(W;Z_2^n)\ge C_W(X_2^n;Y_2^n)=(n-1)C_W(X;Y)$ by Wyner's
+tensorization~\cite{Wyner1975}. For each $z$ with $\Prob(Z_2^n=z)>0$, the conditional law
+of $(X_1,Y_1,W)$ given $Z_2^n=z$ has $(X_1,Y_1)$-marginal $P_{XY}$ by independence of
+the coordinates. It also satisfies $X_1\perp Y_1\mid W$, because the conditional pmf of
+$(X_1,Y_1)$ given $(W,Z_2^n)$ factorizes when that of $(X^n,Y^n)$ given $W$ does. Hence
+$H(W\mid Z_2^n=z)\ge G_1(X;Y)$, which proves~\eqref{eq:chain}. For $\SBES(e)$ with
+$e\in(\tfrac12,1)$,~\eqref{eq:kle-values} and~\eqref{eq:chain} give
+\[
+G_1(X^n;Y^n)-n\,h(e)\ge G_1(X;Y)-h(e)=\min\{1-h(e),\,1-e\}>0\qquad\text{for all }n\ge1.
+\]
+At $e=\tfrac34$ this is $1-h(\tfrac34)>0.188$ bits, uniformly in $n$, whereas the constant
+$c(n)$ of Theorem~\ref{thm:lower} decays exponentially in $n$. More generally,
+\eqref{eq:chain} shows that whenever $G=C_W$, the infimum~\eqref{eq:exact-ci} is attained at
+some finite $n$ if and only if $G_1(X;Y)=C_W(X;Y)$.
+\end{remark}
+
+\section{Explicit Finite-Blocklength Achievability}\label{sec:upper}
+
+Fix $n\ge1$. For $k\in\{0,\dots,n\}$, the \emph{shell} $S_k$ is the set of
+$(x,y)\in\{0,1\}^n\times\{0,1,\erase\}^n$ with $y_i\in\{x_i,\erase\}$ for all $i$ and exactly
+$k$ non-erased coordinates $E(y):=\{i:y_i\ne\erase\}$. A pair in $S_k$ is determined by
+$E(y)$ and $x$, so $|S_k|=\binom nk2^n\le4^n$. Every $(x,y)\in S_k$ has
+$P^{\otimes n}(x,y)=(\tfrac18)^k(\tfrac38)^{n-k}$, so with
+$b_n(k):=\binom nk(\tfrac14)^k(\tfrac34)^{n-k}$,
+\begin{equation}\label{eq:shell-mixture}
+P^{\otimes n}=\sum_{k=0}^n b_n(k)\,\Unif(S_k).
+\end{equation}
+
+\emph{Rectangles.} For $2k\le n$, let $\cW_k$ be the set of pairs $(T,u)$ with
+$T\subseteq[n]$, $|T|=2k$, $u\in\{0,1\}^n$ and $u_i=0$ for $i\notin T$; thus
+$|\cW_k|=\binom n{2k}2^{2k}$. For $w=(T,u)$ let
+$A_w:=\{x:x_i=u_i\ \forall i\in T\}$ and
+$B_w:=\{y:|E(y)|=k,\ E(y)\subseteq T,\ y_i=u_i\ \forall i\in E(y)\}$. Then
+$A_w\times B_w\subseteq S_k$, $|A_w|=2^{n-2k}$ and $|B_w|=\binom{2k}k$. A pair $(x,y)\in S_k$
+lies in $A_w\times B_w$ if and only if $T=E(y)\cup T'$ for a $k$-subset
+$T'\subseteq[n]\setminus E(y)$ and $u=x$ on $T$. So each $(x,y)\in S_k$ lies in exactly
+$\binom{n-k}k$ rectangles, a fraction
+\begin{equation}\label{eq:pk}
+p_k:=\frac{\binom{n-k}k}{|\cW_k|}=\frac{\binom{2k}k}{\binom nk2^{2k}}
+\end{equation}
+by $\binom n{2k}\binom{2k}k=\binom nk\binom{n-k}k$. Since $2^{2k}\le(2k+1)\binom{2k}k$,
+\begin{equation}\label{eq:inv-pk}
+1/p_k\le(n+1)\binom nk.
+\end{equation}
+
+\begin{lemma}\label{lem:cover}
+Let $n\ge1$, $2k\le n$, $\delta\in(0,\tfrac12]$, and
+$M_k:=\lceil 6(2n+1)/(\delta^2p_k)\rceil$. Then $M_k\ge1$ and there is a list
+$(w_1,\dots,w_{M_k})\in\cW_k^{M_k}$ such that every $(x,y)\in S_k$ lies in at most
+$(1+\delta)M_kp_k$ of the rectangles $A_{w_j}\times B_{w_j}$.
+\end{lemma}
+
+\begin{IEEEproof}
+Draw $W_1,\dots,W_{M_k}$ i.i.d.\ uniform on $\cW_k$, and let $N(x,y)$ count the $j$ with
+$(x,y)\in A_{W_j}\times B_{W_j}$; it is $\Bin(M_k,p_k)$ by~\eqref{eq:pk}. Let
+$t:=\delta/2\le\tfrac14$. Since $\exp(t)\le(1-t)^{-1}$,
+\[
+\exp(t)-1-t(1+\delta)\le t\Bigl(\frac{t}{1-t}-\delta\Bigr)\le t\Bigl(\frac{2\delta}{3}-\delta\Bigr)
+=-\frac{\delta^2}{6}.
+\]
+By Markov's inequality applied to $\exp(tN)$ and $1+u\le\exp(u)$,
+\begin{align*}
+\Prob\bigl(N(x,y)>(1+\delta)M_kp_k\bigr)&\le\exp\bigl(M_kp_k(\exp(t)-1-t(1+\delta))\bigr)\\
+&\le\exp(-M_kp_k\delta^2/6)\le\exp(-(2n+1)).
+\end{align*}
+A union bound over the $|S_k|\le4^n\le\exp(2n)$ pairs gives failure probability at most
+$\exp(-1)<1$, so some realization of the list works.
+\end{IEEEproof}
+
+\begin{lemma}\label{lem:shell}
+For $n\ge1$, $k\le n$ and $\delta\in(0,\tfrac12]$, there are a finite set $\cW$, a pmf $P_W$
+on it, and pmfs $P_{X^n\mid w}$, $P_{Y^n\mid w}$ such that
+$\sum_wP_W(w)P_{X^n\mid w}(x)P_{Y^n\mid w}(y)=\Unif(S_k)(x,y)$ for all $(x,y)$, and
+\[
+H(P_W)\le\begin{cases}
+1+\log\bigl(12(2n+1)(n+1)/\delta^2\bigr)+\log\binom nk+2\delta n,&2k\le n,\\
+2n,&2k>n.
+\end{cases}
+\]
+\end{lemma}
+
+\begin{IEEEproof}
+If $2k>n$, take $W$ uniform on $S_k$ with point-mass kernels; then $H(W)=\log|S_k|\le2n$.
+If $2k\le n$, take the list of Lemma~\ref{lem:cover} and let $W$ range over
+$[M_k]\sqcup S_k$ with $P_W(j)=1/((1+\delta)M_k)$ and
+$P_W(x,y)=r(x,y):=|S_k|^{-1}\bigl(1-N(x,y)/((1+\delta)M_kp_k)\bigr)\ge0$. The kernels are
+$\Unif(A_{w_j})$ and $\Unif(B_{w_j})$ at $j$, and point masses at $(x,y)$. Double counting
+gives $\sum_{(x,y)\in S_k}N(x,y)=M_kp_k|S_k|$, so $\sum r=\delta/(1+\delta)$ and $P_W$ is a pmf.
+By~\eqref{eq:pk}, $|A_{w_j}||B_{w_j}|=p_k|S_k|$, so each $(x,y)\in S_k$ receives mass
+$N(x,y)/((1+\delta)M_kp_k|S_k|)+r(x,y)=|S_k|^{-1}$, and pairs outside $S_k$ receive none.
+By grouping,
+$H(P_W)\le h(\tfrac1{1+\delta})+\log M_k+\tfrac{\delta}{1+\delta}\log|S_k|\le1+\log M_k+2\delta n$.
+Finally $6(2n+1)/(\delta^2p_k)\ge1$, so $M_k\le12(2n+1)/(\delta^2p_k)$, and~\eqref{eq:inv-pk}
+gives $\log M_k\le\log\bigl(12(2n+1)(n+1)/\delta^2\bigr)+\log\binom nk$.
+\end{IEEEproof}
+
+\begin{lemma}\label{lem:binom}
+Let $K\sim\Bin(n,\tfrac14)$. Then $\E\bigl[\log\binom nK\bigr]\le n\,h(\tfrac34)$ and
+$\Prob(2K>n)\le(\tfrac78)^n$.
+\end{lemma}
+
+\begin{IEEEproof}
+Since $b_n(k)\le1$, $\log\binom nk\le-k\log\tfrac14-(n-k)\log\tfrac34$; averaging with
+$\E K=n/4$ gives the first claim. For the second, $\E[4^K]=(\tfrac14\cdot4+\tfrac34)^n=(\tfrac74)^n$
+and $4^K\ge2^n$ on $\{2K>n\}$, so Markov's inequality gives $(\tfrac74)^n2^{-n}=(\tfrac78)^n$.
+\end{IEEEproof}
+
+\begin{theorem}\label{thm:upper}
+For $(X,Y)\sim\SBES(\tfrac34)$, every $n\ge1$ and every $\delta\in(0,\tfrac12]$,
+\[
+\frac1nG_1(X^n;Y^n)\le h(\tfrac34)+2\delta
++\frac{\log(n+1)+1+\log\bigl(12(2n+1)(n+1)/\delta^2\bigr)}{n}+2\bigl(\tfrac78\bigr)^n.
+\]
+\end{theorem}
+
+\begin{IEEEproof}
+Draw $K\sim\Bin(n,\tfrac14)$ and, given $K=k$, use the representation of
+Lemma~\ref{lem:shell} with label $W_k$; put $W:=(K,W_K)$. By~\eqref{eq:shell-mixture},
+$(X^n,Y^n)\sim P^{\otimes n}$ and $X^n\perp Y^n\mid W$. With
+$C_n:=1+\log\bigl(12(2n+1)(n+1)/\delta^2\bigr)+2\delta n\ge0$, Lemma~\ref{lem:shell} gives
+$H(W_k)\le C_n+\log\binom nk+2n\,\ind{2k>n}$ for every $k$. Hence, by the chain rule,
+$H(K)\le\log(n+1)$ and Lemma~\ref{lem:binom},
+\[
+G_1(X^n;Y^n)\le H(K)+\E[H(W_K)]\le\log(n+1)+C_n+n\,h(\tfrac34)+2n(\tfrac78)^n,
+\]
+and dividing by $n$ proves the claim.
+\end{IEEEproof}
+
+\begin{corollary}\label{cor:disproof}
+For $(X,Y)\sim\SBES(\tfrac34)$,
+$G(X;Y)\le h(\tfrac34)<\frac1nG_1(X^n;Y^n)$ for every $n\ge1$. In particular, there is a
+finite-alphabet source for which the infimum in~\eqref{eq:exact-ci} is attained at no finite
+blocklength.
 \end{corollary}
 
-Fig.~\ref{fig:phase} illustrates the phase dichotomy of
-Theorem~\ref{thm:dichotomy} across $e\in[0,1]$.
-
-\begin{figure}[t]
-\centering
-\begin{tikzpicture}
-\begin{axis}[
-  width=0.78\textwidth,
-  height=5.8cm,
-  xlabel={Erasure probability $e$},
-  ylabel={Common information (bits)},
-  xmin=0, xmax=1,
-  ymin=0, ymax=1.18,
-  xtick={0,0.25,0.5,0.75,1},
-  xticklabels={$0$,$\tfrac14$,$\tfrac12$,$\tfrac34$,$1$},
-  ytick={0,0.25,0.5,0.75,1},
-  grid=major,
-  grid style={dashed,gray!30},
-  legend pos=south west,
-  legend style={font=\small,fill=white,fill opacity=0.9},
-  clip=false
-]
-% Shaded regimes
-\addplot[draw=none,fill=blue!8,forget plot]
-  coordinates {(0,0) (0.5,0) (0.5,1.15) (0,1.15)} \closedcycle;
-\addplot[draw=none,fill=red!7,forget plot]
-  coordinates {(0.5,0) (1,0) (1,1.15) (0.5,1.15)} \closedcycle;
-
-% Vertical phase boundary
-\addplot[dashed,thick,black!60,forget plot] coordinates {(0.5,0) (0.5,1.15)};
-
-% C_W = G on [0, 1/2]
-\addplot[very thick,blue!75!black,domain=0:0.5,samples=2] {1};
-\addlegendentry{$C_W=G=G_1=1$ (attained at $n=1$)}
-
-% C_W = G on [1/2, 1]
-\addplot[very thick,red!75!black,domain=0.5:0.9999,samples=160]
-  {-x*ln(x)/ln(2) - (1-x)*ln(1-x)/ln(2)};
-\addlegendentry{$C_W=G=h(e)<G_1(X^n;Y^n)/n\;\forall n\ge1$}
-
-% Reference h(e) on [0, 1/2]
-\addplot[dotted,thick,black!55,domain=0.0001:0.5,samples=120]
-  {-x*ln(x)/ln(2) - (1-x)*ln(1-x)/ln(2)};
-\addlegendentry{$h(e)$ (strictly below $C_W$ for $e<\tfrac12$)}
-
-% Mark e = 3/4 Lean witness
-\addplot[only marks,mark=*,mark size=2.6pt,red!80!black,forget plot]
-  coordinates {(0.75, 0.811278)};
-\node[anchor=north east,font=\scriptsize,align=right,inner sep=1pt]
-  at (axis cs:0.745,0.765) {Lean~4 witness\\$e=\tfrac34,\;h(\tfrac34)\approx 0.811$};
-
-% Regime annotations
-\node[font=\footnotesize\bfseries,blue!70!black]
-  at (axis cs:0.25,1.07) {Attainment regime ($n=1$)};
-\node[font=\footnotesize\bfseries,red!70!black]
-  at (axis cs:0.75,1.07) {Non-attainment regime ($\forall n\ge1$)};
-\end{axis}
-\end{tikzpicture}
-\caption{Complete phase dichotomy of common information for $\SBES(e)$ across
-$e\in[0,1]$. For $e\in[0,\tfrac12]$, $C_W=G=G_1=1$ is attained at $n=1$ by
-$W=X$. For $e\in(\tfrac12,1)$, $C_W=G=h(e)$, yet $\frac{1}{n}G_1(X^n;Y^n)>h(e)$
-strictly for every finite $n\ge1$; the point $e=\tfrac34$ marks the
-kernel-verified Lean~4 counterexample.}
-\label{fig:phase}
-\end{figure}
-
-The remainder of the paper is organized as follows.
-Section~\ref{sec:prelim} fixes definitions and elementary properties.
-Section~\ref{sec:attainment} proves the attainment regime
-$e\in[0,\tfrac12]\cup\{1\}$ and computes $C_W(\SBES(e))$ on $[0,1]$.
-Section~\ref{sec:lower} proves the strict finite-$n$ lower bound for every
-$e\in(\tfrac12,1)$. Section~\ref{sec:upper} presents the elementary
-shell-covering achievability proof. Section~\ref{sec:lean} documents the
-kernel-verified Lean~4 formalization, and Section~\ref{sec:discussion}
-discusses open questions. Table~\ref{tab:notation} collects the main notation.
-
-\begin{table}[t]
-\centering
-\small
-\caption{Main Notation}
-\label{tab:notation}
-\begin{tabular}{@{}ll@{}}
-\toprule
-\textbf{Symbol} & \textbf{Meaning}\\
-\midrule
-$e\in[0,1]$ & erasure probability\\
-$\erase$ & erasure symbol (sans-serif, distinct from $e$)\\
-$P_e=\SBES(e)$ & joint law of $(X,Y)$ on $\{0,1\}\times\{0,1,\erase\}$, see~\eqref{eq:sbes-def}\\
-$h(u)$ & binary entropy function in bits\\
-$C_W(X;Y)$ & Wyner's common information, see~\eqref{eq:wyner}\\
-$G_1(X;Y)$ & one-shot exact common information, see~\eqref{eq:one-shot-ci}\\
-$G(X;Y)$ & (asymptotic) exact common information, see~\eqref{eq:exact-ci}\\
-$\Gfin$, $\Gcnt$ & $G_1$ over finite / countable auxiliary alphabets, see~\eqref{eq:g1-fin}--\eqref{eq:g1-cnt}\\
-$X-W-Y$ & Markov chain $X\perp Y\mid W$; with $(X,Y)\sim P$, a \emph{coupling} (Section~\ref{sec:prelim})\\
-$y_x$, $y_\erase$ & unerased copy of $x\in\{0,1\}^n$; all-erasure string $\erase^n$, see~\eqref{eq:p0-pe}\\
-$\Delta_1$, $\Delta_2$ & $n-H(X^n,Y^n\mid W)$ and $H(W\mid X^n,Y^n)$, see~\eqref{eq:identity}\\
-$c(n,e)$ & explicit finite-$n$ gap constant, see~\eqref{eq:gap-params}--\eqref{eq:gap-c}\\
-$S_k$ & shell of pairs with exactly $k$ unerased positions (Section~\ref{sec:upper})\\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\section{Definitions and Preliminaries}\label{sec:prelim}
-
-Let $\cX$ and $\cY$ be finite nonempty alphabets and let $P$ be a probability
-mass function (pmf) on $\cX\times\cY$. For $n\ge1$, $P^{\otimes n}$ denotes
-the $n$-fold i.i.d.\ product distribution on $\cX^n\times\cY^n$,
-$P^{\otimes n}(x^n,y^n)=\prod_{i=1}^n P(x_i,y_i)$.
-
-A \emph{coupling} (or \emph{exact simulation variable}) for $P$ on a discrete
-(finite or countable) alphabet $\cW$ is a joint distribution $Q$ on
-$\cX\times\cY\times\cW$ whose $(\cX\times\cY)$-marginal is $P$ and which
-satisfies the conditional independence $X\perp Y\mid W$ (equivalently,
-$I(X;Y\mid W)=0$, or $Q(x,y,w)=Q_W(w)\,Q_{X\mid W}(x\mid w)\,Q_{Y\mid W}(y\mid w)$
-for all $w$ with $Q_W(w)>0$).
-
-To treat both the finite-alphabet convention used in our Lean~4 formalization
-and the countable-alphabet convention standard in the information-theory
-literature~\cite{KLE2014,YT2020common}, we define
-\begin{align}
-\Gfin(X;Y) &:= \inf\bigl\{H(W) : Q \text{ coupling of } P \text{ with }
-|\cW|<\infty\bigr\},\label{eq:g1-fin}\\
-\Gcnt(X;Y) &:= \inf\bigl\{H(W) : Q \text{ coupling of } P \text{ with }
-\cW \text{ countable}\bigr\},\label{eq:g1-cnt}
-\end{align}
-where $H(W):=-\sum_{w\in\cW}Q_W(w)\log_2 Q_W(w)\in[0,\infty]$. Clearly
-\begin{equation}\label{eq:cnt-le-fin}
-0\;\le\;C_W(X;Y)\;\le\;\Gcnt(X;Y)\;\le\;\Gfin(X;Y)\;\le\;H(X,Y),
-\end{equation}
-where the rightmost inequality takes $W=(X,Y)$. (In the notation
-of~\cite{KLE2014}, our $G_1$ is written $G$ and our asymptotic rate $G$ is
-written $\bar{G}$.)
-
-For either convention $G_1\in\{\Gcnt,\Gfin\}$, the sequence
-$a_n:=G_1(X^n;Y^n)$ is subadditive: given couplings $(X^m,Y^m,W_1)$ of
-$P^{\otimes m}$ and $(X^n,Y^n,W_2)$ of $P^{\otimes n}$, taking their
-independent product yields a coupling $(X^{m+n},Y^{m+n},(W_1,W_2))$ of
-$P^{\otimes(m+n)}$ with $H(W_1,W_2)=H(W_1)+H(W_2)$. By Fekete's subadditivity
-lemma, the limit $\lim_{n\to\infty}a_n/n$ exists and equals $\inf_{n\ge1}a_n/n$.
-Because we prove all lower bounds in Theorem~\ref{thm:dichotomy} for $\Gcnt$
-and all upper bounds for $\Gfin$,~\eqref{eq:cnt-le-fin} guarantees that every
-statement of Theorem~\ref{thm:dichotomy} holds identically under both
-conventions.
-
-For discrete distributions $P_1,P_2$ on a finite set $\Omega$ with
-$\supp(P_1)\subseteq\supp(P_2)$, we write
-\[
-\DKL(P_1\|P_2):=\sum_{\omega\in\Omega}P_1(\omega)\log_2\frac{P_1(\omega)}{P_2(\omega)},
-\qquad
-\TV(P_1,P_2):=\frac{1}{2}\sum_{\omega\in\Omega}|P_1(\omega)-P_2(\omega)|.
-\]
-Recall Pinsker's inequality in bits~\cite[Lemma~11.6.1]{CoverThomas2006}:
-\begin{equation}\label{eq:pinsker}
-\DKL(P_1\|P_2)\;\ge\;\frac{2}{\ln 2}\,\TV(P_1,P_2)^2.
-\end{equation}
-
-We conclude this section by recording the joint entropy of $\SBES(e)^{\otimes n}$.
-
-\begin{lemma}[Joint Entropy of $\SBES(e)^{\otimes n}$]\label{lem:sbes-entropy}
-For every $e\in[0,1]$ and every integer $n\ge0$,
-\[
-H(P_e)=1+h(e),\qquad H(P_e^{\otimes n})=n\bigl(1+h(e)\bigr).
-\]
-\end{lemma}
-
 \begin{IEEEproof}
-Under $P_e$, $X\sim\Unif(\{0,1\})$ has $H(X)=1$, and conditioned on $X=x$,
-$Y$ takes values $x$ and $\erase$ with probabilities $1-e$ and $e$, so
-$H(Y\mid X)=h(e)$. By the chain rule, $H(P_e)=H(X)+H(Y\mid X)=1+h(e)$.
-Additivity of Shannon entropy for product distributions gives
-$H(P_e^{\otimes n})=n H(P_e)=n(1+h(e))$.
+Given $\epsilon>0$, choose $\delta\le\epsilon/4$ in Theorem~\ref{thm:upper} and $n$ large
+enough that the remaining terms are at most $\epsilon/2$; then
+$G\le\frac1nG_1(X^n;Y^n)\le h(\tfrac34)+\epsilon$. The strict inequality is
+Theorem~\ref{thm:lower}.
 \end{IEEEproof}
 
-\section{The Attainment Regime \texorpdfstring{$e\in[0,\tfrac12]\cup\{1\}$}{e in [0, 1/2] U {1}} and Wyner's Common Information}\label{sec:attainment}
+Since Theorem~\ref{thm:lower} also gives $G\ge h(\tfrac34)$, Corollary~\ref{cor:disproof}
+recovers the value $G(\SBES(\tfrac34))=h(\tfrac34)$ of~\cite{KLE2014}.
 
-Before proving strict non-attainment for $e\in(\tfrac12,1)$, we determine
-$C_W(\SBES(e))$ for all $e\in[0,1]$ and establish Parts~(1) and~(2) of
-Theorem~\ref{thm:dichotomy} on $[0,\tfrac12]\cup\{1\}$.
-
-\begin{proposition}[{Wyner's Common Information and Attainment for $e\in[0,\tfrac12]\cup\{1\}$}]\label{prop:attainment}
-Let $(X,Y)\sim\SBES(e)$ with $e\in[0,1]$. Then:
-\begin{enumerate}
-\item[(a)] For every $e\in[0,1]$,
-\[
-C_W(X;Y)=
-\begin{cases}
-1, & e\in[0,\tfrac12],\\
-h(e), & e\in(\tfrac12,1].
-\end{cases}
-\]
-\item[(b)] For every $e\in[0,\tfrac12]$ and every $n\ge1$,
-$C_W(X;Y)=G(X;Y)=\frac{1}{n}\Gcnt(X^n;Y^n)=\frac{1}{n}\Gfin(X^n;Y^n)=1$,
-attained by $W=X^n$.
-\item[(c)] At $e=1$ and every $n\ge1$,
-$C_W(X;Y)=G(X;Y)=\frac{1}{n}\Gcnt(X^n;Y^n)=\frac{1}{n}\Gfin(X^n;Y^n)=0$,
-attained by a constant $W$.
-\end{enumerate}
-\end{proposition}
-
-\begin{IEEEproof}
-At $e=0$, $Y=X$ almost surely, so $I(X;Y)=1\le C_W(X;Y)\le \Gfin(X;Y)\le H(X)=1$,
-yielding~(a) and~(b). At $e=1$, $Y=\erase$ almost surely, so $X\perp Y$ and a
-constant $W$ yields $H(W)=I(X,Y;W)=0$, establishing~(a) and~(c).
-
-Now let $e\in(0,1)$ and let $(X,Y,W)$ be any countable-alphabet coupling of
-$P_e$ with $X\perp Y\mid W$. Partition $\cW_+:=\{w\in\cW:Q_W(w)>0\}$ into
-\[
-\cW_0:=\{w\in\cW_+:Q(Y=\erase\mid W=w)=1\},\qquad
-\cW_1:=\cW_+\setminus\cW_0.
-\]
-For every $w\in\cW_0$, $Y=\erase$ almost surely given $W=w$, so
-$H(X,Y\mid W=w)=H(X\mid W=w)\le\log_2|\cX|=1$.
-For every $w\in\cW_1$, there exists $b\in\{0,1\}$ with $Q(Y=b\mid W=w)>0$.
-Since $X\perp Y\mid W=w$ and $P_e(1-b,b)=0$, we must have
-$Q(X=1-b\mid W=w)=0$, so $X=b$ almost surely given $W=w$; this in turn forces
-$Q(Y=1-b\mid W=w)=0$ because $P_e(b,1-b)=0$. Thus conditioned on $W=w$, $X$ is
-deterministic and $Y\in\{b,\erase\}$, whence
-$H(X,Y\mid W=w)=H(Y\mid W=w)=h(q_w)$, where $q_w:=Q(Y=\erase\mid W=w)\in[0,1)$.
-
-Let $\alpha:=\sum_{w\in\cW_0}Q_W(w)$. Since $P_e(Y\ne\erase)=1-e>0$, we have
-$\alpha\le e<1$ and
-\[
-e=P_e(Y=\erase)=\alpha+\sum_{w\in\cW_1}Q_W(w)\,q_w
-=\alpha+(1-\alpha)\bar{q},
-\]
-where $\bar{q}:=\frac{1}{1-\alpha}\sum_{w\in\cW_1}Q_W(w)\,q_w=\frac{e-\alpha}{1-\alpha}\in[0,e]$.
-By concavity of $h$ on $[0,1]$ (Jensen's inequality),
-\begin{align}
-H(X,Y\mid W)
-&=\sum_{w\in\cW_0}Q_W(w)\,H(X\mid W=w)+\sum_{w\in\cW_1}Q_W(w)\,h(q_w)\nonumber\\
-&\le \alpha+(1-\alpha)\,h\!\left(\frac{e-\alpha}{1-\alpha}\right)
-=:f(\alpha).\label{eq:f-alpha}
-\end{align}
-Expanding $(1-\alpha)h\!\bigl(\frac{e-\alpha}{1-\alpha}\bigr)
-=(1-\alpha)\log_2(1-\alpha)-(e-\alpha)\log_2(e-\alpha)-(1-e)\log_2(1-e)$
-and differentiating on $\alpha\in(0,e)$, the constant $(\ln 2)^{-1}$ terms
-cancel, leaving
-\[
-f'(\alpha)=1+\log_2\!\left(\frac{e-\alpha}{1-\alpha}\right)
-=\log_2\!\left(2\,\frac{e-\alpha}{1-\alpha}\right).
-\]
-As $\alpha$ increases from $0$ to $e$, $u(\alpha):=\frac{e-\alpha}{1-\alpha}$
-decreases strictly from $e$ to $0$.
-
-\emph{Case 1: $e\in(0,\tfrac12]$.} For every $\alpha\in(0,e)$,
-$2u(\alpha)<2e\le1$, so $f'(\alpha)<0$. By continuity of $f$ on $[0,e]$,
-$f(\alpha)\le f(0)=h(e)$. Substituting into~\eqref{eq:f-alpha} and using
-Lemma~\ref{lem:sbes-entropy} yields
-\[
-I(X,Y;W)=H(X,Y)-H(X,Y\mid W)\ge 1+h(e)-h(e)=1.
-\]
-Hence $C_W(X;Y)\ge 1$. On the other hand, for every $n\ge1$, the coupling
-$W=X^n$ satisfies $X^n\perp Y^n\mid W$ and $H(W)=H(X^n)=n$, so
-\[
-1\;\le\;C_W(X;Y)\;\le\;G(X;Y)\;\le\;\frac{1}{n}\Gcnt(X^n;Y^n)
-\;\le\;\frac{1}{n}\Gfin(X^n;Y^n)\;\le\;1.
-\]
-This proves~(a) for $e\in(0,\tfrac12]$ and~(b).
-
-\emph{Case 2: $e\in(\tfrac12,1)$.} Now $f'(\alpha)=0$ uniquely at
-$u(\alpha^*)=\tfrac12$, i.e., $\alpha^*=2e-1\in(0,e)$, where
-$f(\alpha^*)=\alpha^*+(1-\alpha^*)h(\tfrac12)=1$. Hence
-$H(X,Y\mid W)\le 1$, so $I(X,Y;W)\ge 1+h(e)-1=h(e)$, giving
-$C_W(X;Y)\ge h(e)$. Equality is attained by the three-valued auxiliary
-$W^*\in\{0,1,\erase\}$ with $Q(W^*=\erase)=2e-1$,
-$Q(W^*=0)=Q(W^*=1)=1-e$, and conditional laws
-$Q_{X,Y\mid W^*=\erase}=\Unif(\{0,1\})\times\delta_{\erase}$,
-$Q_{X,Y\mid W^*=b}=\delta_b\times\Unif(\{b,\erase\})$ ($b\in\{0,1\}$).
-Direct verification confirms that the $(X,Y)$-marginal is $P_e$,
-$X\perp Y\mid W^*$, and $H(X,Y\mid W^*)=1$, so $I(X,Y;W^*)=h(e)$.
-\end{IEEEproof}
-
-\begin{remark}
-In Case~2 ($e\in(\tfrac12,1)$), the Wyner-optimal auxiliary $W^*$ satisfies
-$H(W^*)=h(2e-1)+2(1-e)$ and
-$H(W^*\mid X,Y)=e\,h\!\bigl(\frac{1-e}{e}\bigr)>0$, so $H(W^*)>h(e)$. The
-next section proves that no $n$-letter exact coupling can eliminate both
-$n-H(X^n,Y^n\mid W)$ and $H(W\mid X^n,Y^n)$ simultaneously.
+\begin{remark}[Rate form; not formally verified]\label{rem:rate}
+Taking $\delta=1/n$ for $n\ge2$ and using $n+1\le\tfrac32n$ and $2n+1\le\tfrac52n$,
+Theorem~\ref{thm:upper} gives
+$\frac1nG_1(X^n;Y^n)-h(\tfrac34)\le(5\log n+10)/n+2(\tfrac78)^n$.
 \end{remark}
 
-\section{Strict Finite-Blocklength Non-Attainment for \texorpdfstring{$e\in(\tfrac12,1)$}{e in (1/2, 1)}}\label{sec:lower}
+\section{Discussion}\label{sec:discussion}
 
-We now prove Part~(3) of Theorem~\ref{thm:dichotomy}. Fix $e\in(\tfrac12,1)$
-and an integer $n\ge1$. Let $Q$ be any coupling of $P_e^{\otimes n}$ on a
-finite or countable alphabet $\cW$ with $H(W)<\infty$ (if $H(W)=\infty$, the
-desired lower bound holds trivially). Since $(X^n,Y^n)$ takes finitely many
-values and $H(W)<\infty$, the chain rule gives
-$H(W)+H(X^n,Y^n\mid W)=H(X^n,Y^n)+H(W\mid X^n,Y^n)<\infty$. Combined with
-Lemma~\ref{lem:sbes-entropy} ($H(X^n,Y^n)=n(1+h(e))$), this yields the exact
-identity
-\begin{equation}\label{eq:identity}
-H(W)-n\,h(e)\;=\;\underbrace{\bigl(n-H(X^n,Y^n\mid W)\bigr)}_{=:\,\Delta_1}
-+\underbrace{H(W\mid X^n,Y^n)}_{=:\,\Delta_2}.
-\end{equation}
-
-Our first lemma shows that $\Delta_1$ is a sum of nonnegative per-atom
-deficits.
-
-\begin{lemma}[Per-Atom Conditional Entropy Bound]\label{lem:cond-ent-le-n}
-For every $e\in(0,1)$, every $n\ge1$, every countable coupling $Q$ of
-$P_e^{\otimes n}$ with $X^n\perp Y^n\mid W$, and every $w\in\cW$ with
-$Q_W(w)>0$,
-\begin{equation}\label{eq:cond-ent-le-n}
-H(X^n,Y^n\mid W=w)\;\le\;n.
-\end{equation}
-\end{lemma}
-
-\begin{IEEEproof}
-Fix $w\in\cW$ with $Q_W(w)>0$, and write $R_w:=Q_{X^n,Y^n\mid W=w}$. Because
-$X^n\perp Y^n\mid W$, we have $R_w=R_{w,X}\times R_{w,Y}$. Moreover,
-$R_w(x,y)>0$ implies $P_e^{\otimes n}(x,y)>0$, hence for every
-$i\in\{1,\dots,n\}$, either $y_i=\erase$ or $y_i=x_i$.
-
-Define the set of coordinates where $Y_i$ can be non-erased given $W=w$:
+For $\SBES(e)$ with $e\in(\tfrac12,1)$, Remarks~\ref{rem:general-e}--\ref{rem:rate} bound
+the total finite-blocklength excess as
 \[
-S_w:=\bigl\{i\in\{1,\dots,n\}:\exists y\in\cY^n\text{ with }
-R_{w,Y}(y)>0\text{ and }y_i\ne\erase\bigr\}.
+\min\{1-h(e),1-e\}\le G_1(X^n;Y^n)-n\,G(X;Y)\le5\log n+10+2n\bigl(2\sqrt{e(1-e)}\bigr)^n
+\qquad(n\ge2).
 \]
-Choose any $x^{(0)}\in\cX^n$ with $R_{w,X}(x^{(0)})>0$.
-\begin{itemize}
-\item \emph{Bound on $H(X^n\mid W=w)$:} For any $i\in S_w$, pick $y$ with
-$R_{w,Y}(y)>0$ and $y_i\ne\erase$. For every $x$ with $R_{w,X}(x)>0$, both
-$R_w(x,y)=R_{w,X}(x)R_{w,Y}(y)>0$ and $R_w(x^{(0)},y)>0$, so support
-compatibility forces $x_i=y_i=x^{(0)}_i$. Hence $x$ is fixed on $S_w$, leaving
-at most $2^{n-|S_w|}$ elements in $\supp(R_{w,X})$, and thus
-$H(R_{w,X})\le\log_2(2^{n-|S_w|})=n-|S_w|$.
-\item \emph{Bound on $H(Y^n\mid W=w)$:} For every $y$ with $R_{w,Y}(y)>0$, we
-have $y_i=\erase$ for all $i\notin S_w$ (by definition of $S_w$), while for
-$i\in S_w$, $R_w(x^{(0)},y)>0$ forces $y_i\in\{x^{(0)}_i,\erase\}$. Hence
-$|\supp(R_{w,Y})|\le 2^{|S_w|}$, and thus $H(R_{w,Y})\le |S_w|$.
-\end{itemize}
-Since $R_w=R_{w,X}\times R_{w,Y}$, we conclude
-$H(X^n,Y^n\mid W=w)=H(R_{w,X})+H(R_{w,Y})\le(n-|S_w|)+|S_w|=n$.
-\end{IEEEproof}
+Whether the excess stays bounded or grows like $\log n$ is not settled here. A sharper
+converse would have to use the typical shells, $k\approx(1-e)n$, rather than single outcomes.
+Finite-blocklength attainment is a question separate from single-letter computability: the
+erasure source has a single-letter value of $G$ but no finite blocklength attains it. The
+single-letter characterization announced in~\cite{Yu2026} concerns the limit $G$ and does not
+by itself decide attainment. By~\eqref{eq:chain}, attainment for sources with $G=C_W$ reduces
+to the one-letter test $G_1=C_W$. For sources with $G>C_W$, such as the doubly symmetric
+binary source~\cite{YT2020common}, the attainment question remains open.
 
-For each $x\in\{0,1\}^n$, let $y_x\in\{0,1\}^n\subset\cY^n$ denote the
-non-erased copy of $x$ (i.e., $(y_x)_i=x_i$ for all $i$), and let
-$y_\erase:=\erase^n\in\cY^n$ be the all-erasure vector. Since $n\ge1$,
-$y_x\ne y_\erase$. Their exact probabilities under $P_e^{\otimes n}$ are
-\begin{equation}\label{eq:p0-pe}
-p_0:=P_e^{\otimes n}(x,y_x)=\left(\frac{1-e}{2}\right)^n,
-\qquad
-p_\erase:=P_e^{\otimes n}(x,y_\erase)=\left(\frac{e}{2}\right)^n.
-\end{equation}
-Because $e\in(\tfrac12,1)$, we have $0<p_0<p_\erase$. Define for each
-$x\in\{0,1\}^n$ the set of auxiliary atoms covering $(x,y_x)$:
-\begin{equation}\label{eq:Ax}
-A_x:=\bigl\{w\in\cW : Q_W(w)>0 \text{ and } Q(x,y_x,w)>0\bigr\}.
-\end{equation}
+\emph{Formal verification.} Lemmas~\ref{lem:entropy}--\ref{lem:binom},
+Theorems~\ref{thm:lower} and~\ref{thm:upper}, and Corollary~\ref{cor:disproof} are
+formalized in Lean~4~\cite{deMouraUllrich2021} with Mathlib~\cite{mathlib2020}, for
+$e=\tfrac34$ and with $G_1$ defined over finite auxiliary alphabets as in
+Section~\ref{sec:prelim}. The proofs use only the standard axioms. The formalization also
+checks the shell and rectangle counts of Section~\ref{sec:upper}. Remarks~\ref{rem:general-e},
+\ref{rem:chain} and~\ref{rem:rate}, and the values~\eqref{eq:kle-values} cited
+from~\cite{KLE2014}, are not formally verified. The verification code is available as
+supplementary material.
 
-\begin{lemma}[Per-Atom Pinsker Stability on $A_x$]\label{lem:pinsker-Ax}
-Let $e\in(0,1)$, $n\ge1$, and $x\in\{0,1\}^n$. For every $w\in A_x$:
-\begin{enumerate}
-\item[(a)] $Q_{X^n\mid W=w}=\delta_x$, and consequently the sets
-$\{A_x\}_{x\in\{0,1\}^n}$ are pairwise disjoint and
-$\sum_{w\in A_x}Q_W(w)\le 2^{-n}$.
-\item[(b)] For every $y\in\cY^n$, $Q(x,y,w)=Q_W(w)\,Q(Y^n=y\mid W=w)$, and
-$\supp(Q_{Y^n\mid W=w})\subseteq\prod_{i=1}^n\{x_i,\erase\}$.
-\item[(c)] Writing $R_{w,Y}:=Q_{Y^n\mid W=w}$,
-\begin{equation}\label{eq:per-w-pinsker}
-\bigl(R_{w,Y}(y_x)-R_{w,Y}(y_\erase)\bigr)^2
-\;\le\;2\ln 2\cdot\bigl(n-H(X^n,Y^n\mid W=w)\bigr).
-\end{equation}
-\end{enumerate}
-\end{lemma}
-
-\begin{IEEEproof}
-Fix $w\in A_x$ and write $R_w=R_{w,X}\times R_{w,Y}$. Since $Q(x,y_x,w)>0$,
-we have $R_{w,Y}(y_x)>0$. For any $x'\in\{0,1\}^n$ with $R_{w,X}(x')>0$,
-$R_w(x',y_x)>0$ implies $(x',y_x)\in\supp(P_e^{\otimes n})$; because
-$(y_x)_i=x_i\ne\erase$ for every $i$, this forces $x'_i=x_i$ for all $i$,
-i.e., $x'=x$. Thus $R_{w,X}=\delta_x$. If $w\in A_x\cap A_{x'}$ then
-$\delta_x=R_{w,X}=\delta_{x'}$, so $x=x'$; hence $\{A_x\}$ are pairwise
-disjoint. Moreover, $Q_W(w)=Q(X^n=x,W=w)$ for $w\in A_x$, so
-$\sum_{w\in A_x}Q_W(w)=Q(X^n=x,W\in A_x)\le Q(X^n=x)=2^{-n}$, proving~(a).
-
-Since $R_{w,X}=\delta_x$, we have
-$Q(x,y,w)=Q_W(w)R_{w,X}(x)R_{w,Y}(y)=Q_W(w)R_{w,Y}(y)$ for all $y\in\cY^n$.
-If $R_{w,Y}(y)>0$, then $R_w(x,y)>0$, forcing $y_i\in\{x_i,\erase\}$ for every
-$i$, proving~(b).
-
-For~(c), set $\Omega_x:=\prod_{i=1}^n\{x_i,\erase\}$ ($|\Omega_x|=2^n$) and
-let $U_x:=\Unif(\Omega_x)$. Because $R_{w,X}=\delta_x$ has zero entropy and
-$\supp(R_{w,Y})\subseteq\Omega_x$,
-\[
-\DKL(R_{w,Y}\|U_x)=\log_2(2^n)-H(R_{w,Y})=n-H(X^n,Y^n\mid W=w).
-\]
-Since $y_x,y_\erase\in\Omega_x$ are distinct ($n\ge1$) and
-$U_x(y_x)=U_x(y_\erase)=2^{-n}$, the triangle inequality gives
-\begin{align*}
-|R_{w,Y}(y_x)-R_{w,Y}(y_\erase)|
-&\le |R_{w,Y}(y_x)-2^{-n}|+|R_{w,Y}(y_\erase)-2^{-n}|\\
-&\le \sum_{y\in\Omega_x}|R_{w,Y}(y)-U_x(y)|
-=2\,\TV(R_{w,Y},U_x).
-\end{align*}
-Squaring and applying Pinsker's inequality~\eqref{eq:pinsker} yields
-\begin{align*}
-\bigl(R_{w,Y}(y_x)-R_{w,Y}(y_\erase)\bigr)^2
-&\le 4\,\TV(R_{w,Y},U_x)^2\\
-&\le 2\ln 2\cdot\DKL(R_{w,Y}\|U_x)
-=2\ln 2\cdot\bigl(n-H(X^n,Y^n\mid W=w)\bigr),
-\end{align*}
-establishing~\eqref{eq:per-w-pinsker}.
-\end{IEEEproof}
-
-We can now prove the uniform strict finite-$n$ lower bound.
-
-\begin{theorem}[Strict Finite-$n$ Lower Bound]\label{thm:lower}
-For every $e\in(\tfrac12,1)$ and every integer $n\ge1$,
-\[
-\frac{1}{n}\Gcnt(X^n;Y^n)\;\ge\;h(e)+\frac{c(n,e)}{n}\;>\;h(e),
-\]
-where $c(n,e)>0$ is given by~\eqref{eq:gap-params}--\eqref{eq:gap-c}.
-\end{theorem}
-
-\begin{IEEEproof}
-Let $Q$ be any countable-alphabet coupling of $P_e^{\otimes n}$ with
-$H(W)<\infty$. Recall $\Delta_1=n-H(X^n,Y^n\mid W)$ and
-$\Delta_2=H(W\mid X^n,Y^n)$ from~\eqref{eq:identity}. For each
-$x\in\{0,1\}^n$, define
-\[
-\Delta_1(x):=\sum_{w\in A_x}Q_W(w)\bigl(n-H(X^n,Y^n\mid W=w)\bigr),
-\qquad
-\Delta_2(x):=p_\erase\,H(W\mid X^n=x,Y^n=y_\erase).
-\]
-By Lemma~\ref{lem:cond-ent-le-n}, every term in
-$\Delta_1=\sum_{w:Q_W(w)>0}Q_W(w)(n-H(X^n,Y^n\mid W=w))$ is nonnegative, and
-by Lemma~\ref{lem:pinsker-Ax}(a) the sets $\{A_x\}_{x\in\{0,1\}^n}$ are
-pairwise disjoint; hence $\Delta_1\ge\sum_{x\in\{0,1\}^n}\Delta_1(x)$.
-Likewise, the pairs $(x,y_\erase)$ are distinct for distinct
-$x\in\{0,1\}^n$ and every conditional entropy is nonnegative, so
-$\Delta_2\ge\sum_{x\in\{0,1\}^n}\Delta_2(x)$.
-
-Fix $x\in\{0,1\}^n$, and set $S_{A_x,\erase}:=\sum_{w\in A_x}Q(x,y_\erase,w)$.
-Because every $w\notin A_x$ satisfies $Q(x,y_x,w)=0$, we have
-$\sum_{w\in A_x}Q(x,y_x,w)=P_e^{\otimes n}(x,y_x)=p_0$. Both
-$\sum_{w\in A_x}Q_W(w)\le 2^{-n}$ and
-$\sum_{w\in A_x}Q_W(w)\bigl(R_{w,Y}(y_x)-R_{w,Y}(y_\erase)\bigr)^2
-\le 2\ln 2\cdot\Delta_1(x)<\infty$ converge, so Cauchy--Schwarz applies on the
-countable set $A_x$. Combining Lemma~\ref{lem:pinsker-Ax}(a), (b),
-and~\eqref{eq:per-w-pinsker} gives
-\begin{align}
-(p_0-S_{A_x,\erase})^2
-&=\left(\sum_{w\in A_x}\sqrt{Q_W(w)}\cdot\sqrt{Q_W(w)}\,
-\bigl(R_{w,Y}(y_x)-R_{w,Y}(y_\erase)\bigr)\right)^2\nonumber\\
-&\le\left(\sum_{w\in A_x}Q_W(w)\right)
-\left(\sum_{w\in A_x}Q_W(w)\bigl(R_{w,Y}(y_x)-R_{w,Y}(y_\erase)\bigr)^2\right)\nonumber\\
-&\le 2^{-n}\cdot 2\ln 2\cdot\Delta_1(x).\label{eq:cs-bound}
-\end{align}
-
-Let $m_e(n):=2^{-n}\mu(n,e)=\frac12\min\{p_0,\,p_\erase-p_0\}>0$, so that
-$\varepsilon_0=\varepsilon_0(n,e)=m_e(n)/p_\erase=\mu(n,e)/e^n$. Observe that
-$2\mu(n,e)=\min\{(1-e)^n,e^n-(1-e)^n\}\le\frac12((1-e)^n+(e^n-(1-e)^n))=\frac12 e^n$,
-so $\varepsilon_0\in(0,\tfrac14]$. We consider two cases for $x$:
-
-\emph{Case 1: $|p_0-S_{A_x,\erase}|\ge m_e(n)$.} By~\eqref{eq:cs-bound},
-\[
-\Delta_1(x)\;\ge\;\frac{2^n m_e(n)^2}{2\ln 2}
-\;=\;2^{-n}\frac{\mu(n,e)^2}{2\ln 2}.
-\]
-
-\emph{Case 2: $|p_0-S_{A_x,\erase}|<m_e(n)$.} Since $m_e(n)\le p_0/2$ and
-$2m_e(n)\le p_\erase-p_0$, we have
-\[
-m_e(n)\le p_0-m_e(n) < S_{A_x,\erase} < p_0+m_e(n) \le p_\erase-m_e(n).
-\]
-Dividing by $p_\erase>0$, the conditional probability
-$q_x:=S_{A_x,\erase}/p_\erase=Q(W\in A_x\mid X^n=x,Y^n=y_\erase)$ satisfies
-$\varepsilon_0<q_x<1-\varepsilon_0$. Applying the chain rule to the binary
-indicator $Z_x:=\ind{W\in A_x}$ conditioned on $(X^n,Y^n)=(x,y_\erase)$ gives
-\[
-H(W\mid X^n=x,Y^n=y_\erase)\;\ge\;H(Z_x\mid X^n=x,Y^n=y_\erase)\;=\;h(q_x).
-\]
-By concavity and symmetry of $h$ on $[0,1]$, $h(q_x)\ge h(\varepsilon_0)$ for
-all $q_x\in[\varepsilon_0,1-\varepsilon_0]$. Hence
-\[
-\Delta_2(x)\;\ge\;p_\erase\,h(\varepsilon_0)\;=\;2^{-n}\,e^n\,h(\varepsilon_0).
-\]
-
-In both cases, since $\Delta_1(x),\Delta_2(x)\ge0$, we obtain
-\[
-\Delta_1(x)+\Delta_2(x)\;\ge\;2^{-n}\,c(n,e).
-\]
-Summing over all $2^n$ vectors $x\in\{0,1\}^n$ and substituting
-into~\eqref{eq:identity} yields
-\[
-H(W)-n\,h(e)=\Delta_1+\Delta_2
-\ge\sum_{x\in\{0,1\}^n}\bigl(\Delta_1(x)+\Delta_2(x)\bigr)
-\ge 2^n\cdot 2^{-n}\,c(n,e)=c(n,e).
-\]
-Because $c(n,e)>0$ is independent of the coupling $Q$ and its alphabet size,
-taking the infimum over all countable couplings and dividing by $n$ gives
-$\frac{1}{n}\Gcnt(X^n;Y^n)\ge h(e)+c(n,e)/n>h(e)$.
-\end{IEEEproof}
-
-\begin{remark}[Geometric Meaning of the Phase Boundary $e=\tfrac12$]
-Why does the lower bound of Theorem~\ref{thm:lower} break down precisely at
-$e=\tfrac12$? Any coupling with small $\Delta_1$ must render $Y^n\mid W=w$
-nearly uniform on $\prod_{i=1}^n\{x_i,\erase\}$ for typical atoms $w\in A_x$,
-forcing the total mass that $A_x$ contributes to $(x,y_\erase)$ to match its
-mass $p_0=((1-e)/2)^n$ on $(x,y_x)$. Whenever $e>\tfrac12$, we have
-$p_\erase=(e/2)^n>p_0$, so $A_x$ cannot account for all of $(x,y_\erase)$ and
-additional atoms outside $A_x$ must share $(x,y_\erase)$, creating unavoidable
-conditional entropy $H(W\mid X^n=x,Y^n=y_\erase)>0$. At $e=\tfrac12$, however,
-$p_0=p_\erase=4^{-n}$, and the deterministic coupling $W=X^n$ puts
-$R_{x,Y}=\Unif(\prod_i\{x_i,\erase\})$ with $\Delta_1=\Delta_2=0$ identically.
-\end{remark}
-
-\section{Elementary Finite-Blocklength Achievability for \texorpdfstring{$e\in(\tfrac12,1)$}{e in (1/2, 1)}}\label{sec:upper}
-
-We now prove Part~(4) of Theorem~\ref{thm:dichotomy} (which, combined with
-Proposition~\ref{prop:attainment} and Theorem~\ref{thm:lower}, completes the
-proof of Part~(1) as well). Our construction is entirely finite and
-combinatorial: it decomposes $\supp(P_e^{\otimes n})$ into constant-erasure
-shells, covers each typical shell by random product rectangles via a
-one-sided moment-generating-function (MGF) bound, places the residual mass on
-singleton atoms, and bounds the resulting entropy without Stirling's formula
-or asymptotic typicality.
-
-Fix $e\in(\tfrac12,1)$ and $n\ge1$. For each $k\in\{0,1,\dots,n\}$, define
-the constant-erasure shell
-\[
-S_k:=\bigl\{(x,y)\in\cX^n\times\cY^n :
-\forall i,\,y_i\in\{x_i,\erase\},\text{ and }|\{i:y_i\ne\erase\}|=k\bigr\}.
-\]
-Every $(x,y)\in S_k$ is uniquely specified by the $k$-subset
-$E(y):=\{i\in[n]:y_i\ne\erase\}$ and the binary vector $x\in\{0,1\}^n$, so
-\begin{equation}\label{eq:card-Sk}
-|S_k|=\binom{n}{k}2^n\;\le\;4^n.
-\end{equation}
-Moreover, every $(x,y)\in S_k$ has identical probability under $P_e^{\otimes n}$:
-\[
-P_e^{\otimes n}(x,y)=\left(\frac{1-e}{2}\right)^k\left(\frac{e}{2}\right)^{n-k}
-=\frac{p_{\mathrm{bin}}(n,k)}{|S_k|},
-\qquad
-p_{\mathrm{bin}}(n,k):=\binom{n}{k}(1-e)^k e^{n-k}.
-\]
-Thus $P_e^{\otimes n}$ is the exact shell mixture
-\begin{equation}\label{eq:shell-mixture}
-P_e^{\otimes n}=\sum_{k=0}^n p_{\mathrm{bin}}(n,k)\,\Unif(S_k).
-\end{equation}
-
-\subsection{Product Rectangles and One-Sided MGF Covering (\texorpdfstring{$2k\le n$}{2k <= n})}
-
-When $2k\le n$, define the rectangle index set
-\[
-\cW_k:=\bigl\{(T,u): T\subseteq[n],\; |T|=2k,\; u\in\{0,1\}^n,\;
-u_i=0\text{ for all }i\notin T\bigr\},
-\]
-which has cardinality $|\cW_k|=\binom{n}{2k}2^{2k}$. For each
-$w=(T,u)\in\cW_k$, define the product rectangle $A_w\times B_w\subseteq S_k$ by
-\begin{align*}
-A_w &:=\bigl\{x\in\{0,1\}^n : x_i=u_i\;\forall i\in T\bigr\},\\
-B_w &:=\bigl\{y\in\cY^n : |E(y)|=k,\; E(y)\subseteq T,\text{ and }
-y_i=u_i\;\forall i\in E(y)\bigr\}.
-\end{align*}
-Clearly $|A_w|=2^{n-2k}$ and $|B_w|=\binom{2k}{k}$. Conversely, a given
-$(x,y)\in S_k$ belongs to $A_w\times B_w$ if and only if $T=E(y)\cup T'$ for
-some $k$-subset $T'\subseteq[n]\setminus E(y)$ and $u_i=x_i$ on $T$ (and
-$u_i=0$ off $T$). Hence every $(x,y)\in S_k$ belongs to exactly
-$\binom{n-k}{k}$ rectangles from $\cW_k$. Using the binomial identity
-$\binom{n}{2k}\binom{2k}{k}=\binom{n}{k}\binom{n-k}{k}$, the fraction of
-rectangles containing any fixed $(x,y)\in S_k$ is
-\begin{equation}\label{eq:pk}
-p_k\;:=\;\frac{\binom{n-k}{k}}{|\cW_k|}
-\;=\;\frac{\binom{2k}{k}}{\binom{n}{k}2^{2k}}
-\;=\;\frac{|A_w|\,|B_w|}{|S_k|}\;\in\;(0,1].
-\end{equation}
-Since $\binom{2k}{k}$ is the maximum of the $2k+1$ terms summing to $2^{2k}$,
-we have $2^{2k}\le(2k+1)\binom{2k}{k}\le(n+1)\binom{2k}{k}$, and therefore
-\begin{equation}\label{eq:inv-pk}
-\frac{1}{p_k}\;\le\;(n+1)\binom{n}{k}.
-\end{equation}
-
-\begin{lemma}[One-Sided MGF Covering Lemma]\label{lem:mgf-cover}
-Let $n\ge1$, $2k\le n$, and $\delta\in(0,\tfrac12]$, and set
-\begin{equation}\label{eq:Mk}
-M_k:=\left\lceil\frac{6(2n+1)}{\delta^2 p_k}\right\rceil.
-\end{equation}
-Then there exists a deterministic list $(w_1,\dots,w_{M_k})\in\cW_k^{M_k}$
-such that every $(x,y)\in S_k$ has covering multiplicity
-\[
-N(x,y):=\bigl|\{j\in\{1,\dots,M_k\}:(x,y)\in A_{w_j}\times B_{w_j}\}\bigr|
-\;\le\;(1+\delta)M_k p_k.
-\]
-\end{lemma}
-
-\begin{IEEEproof}
-Draw $W_1,\dots,W_{M_k}\stackrel{\mathrm{i.i.d.}}{\sim}\Unif(\cW_k)$, and set
-$t:=\delta/2\in(0,\tfrac14]$. (In this proof only, $e$ denotes Euler's number, not the erasure
-probability.) Since $e^{-t}\ge 1-t\ge\tfrac34>0$, we have
-$e^t\le(1-t)^{-1}$ and hence
-\[
-e^t-1-t(1+\delta)
-\;\le\;\frac{1}{1-t}-1-t(1+\delta)
-\;=\;t\left(\frac{t}{1-t}-\delta\right)
-\;\le\;t\left(\frac{\delta/2}{3/4}-\delta\right)
-\;=\;-\frac{\delta^2}{6}.
-\]
-For any fixed $(x,y)\in S_k$, the indicators
-$\ind{(x,y)\in A_{W_j}\times B_{W_j}}$ are i.i.d.\ $\mathrm{Bern}(p_k)$. By
-Markov's inequality on $e^{t N(x,y)}$ and $1+u\le e^u$,
-\begin{align*}
-\Prob\bigl(N(x,y)>(1+\delta)M_k p_k\bigr)
-&\le e^{-t(1+\delta)M_k p_k}\,\bigl(1+p_k(e^t-1)\bigr)^{M_k}\\
-&\le \exp\!\Bigl(M_k p_k\bigl(e^t-1-t(1+\delta)\bigr)\Bigr)
-\;\le\;\exp\!\left(-\frac{M_k p_k \delta^2}{6}\right).
-\end{align*}
-By~\eqref{eq:Mk}, $M_k p_k\delta^2/6\ge 2n+1$. Combining~\eqref{eq:card-Sk}
-with $4\le e^2$ gives $|S_k|\le 4^n\le e^{2n}$, so the union bound yields
-\[
-\Prob\bigl(\exists(x,y)\in S_k : N(x,y)>(1+\delta)M_k p_k\bigr)
-\;\le\;|S_k|\,e^{-(2n+1)}\;\le\;e^{-1}\;<\;1.
-\]
-Hence at least one deterministic list $(w_1,\dots,w_{M_k})\in\cW_k^{M_k}$
-satisfies the desired bound for every $(x,y)\in S_k$.
-\end{IEEEproof}
-
-\subsection{Per-Shell Product-Mixture Decomposition}
-
-\begin{lemma}[Exact Decomposition of $\Unif(S_k)$]\label{lem:shell-decomp}
-For every $n\ge1$, $k\in\{0,\dots,n\}$, and $\delta\in(0,\tfrac12]$, there
-exists a finite-alphabet coupling $(X^n,Y^n,W_k)$ with $(X^n,Y^n)\sim\Unif(S_k)$,
-$X^n\perp Y^n\mid W_k$, and
-\[
-H(W_k)\;\le\;
-\begin{cases}
-1+\log_2\!\bigl(12(2n+1)(n+1)/\delta^2\bigr)+\log_2\binom{n}{k}+2\delta n,
-& 2k\le n,\\
-2n, & 2k>n.
-\end{cases}
-\]
-\end{lemma}
-
-\begin{IEEEproof}
-\emph{Case 1: $2k\le n$.} Let $(w_1,\dots,w_{M_k})\in\cW_k^{M_k}$ be the list
-guaranteed by Lemma~\ref{lem:mgf-cover}. Define $W_k$ on the disjoint union
-$\{1,\dots,M_k\}\sqcup S_k$ with probabilities
-\begin{align*}
-P_{W_k}(j) &:= \frac{1}{(1+\delta)M_k} \qquad (j\in[M_k]),\\
-P_{W_k}(x,y) &:= r(x,y) := \frac{1}{|S_k|}\left(1-\frac{N(x,y)}{(1+\delta)M_k p_k}\right)
-\qquad \bigl((x,y)\in S_k\bigr).
-\end{align*}
-By Lemma~\ref{lem:mgf-cover}, $r(x,y)\ge0$ for all $(x,y)\in S_k$. By double
-counting and~\eqref{eq:pk},
-\[
-\sum_{(x,y)\in S_k}N(x,y)=\sum_{j=1}^{M_k}|A_{w_j}||B_{w_j}|=M_k p_k |S_k|,
-\]
-so $\sum_{(x,y)\in S_k}r(x,y)=1-\frac{1}{1+\delta}=\frac{\delta}{1+\delta}$
-and $P_{W_k}$ is a valid pmf. Set the local kernels to
-\[
-P_{X^n\mid W_k=j}=\Unif(A_{w_j}),\qquad P_{Y^n\mid W_k=j}=\Unif(B_{w_j})
-\qquad(j\in[M_k]),
-\]
-and to point masses $\delta_x,\delta_y$ for $(x,y)\in S_k$. Then
-$X^n\perp Y^n\mid W_k$, and for every $(x,y)\in S_k$, using~\eqref{eq:pk},
-\[
-\sum_{j=1}^{M_k}\frac{1}{(1+\delta)M_k}
-\frac{\ind{(x,y)\in A_{w_j}\times B_{w_j}}}{|A_{w_j}||B_{w_j}|}+r(x,y)
-=\frac{N(x,y)}{(1+\delta)M_k p_k |S_k|}+r(x,y)
-=\frac{1}{|S_k|},
-\]
-while every $(x,y)\notin S_k$ gets probability $0$. Thus
-$(X^n,Y^n)\sim\Unif(S_k)$ exactly.
-
-Writing $P_{W_k}=\frac{1}{1+\delta}\Unif([M_k])\oplus\frac{\delta}{1+\delta}R_{\mathrm{rem}}$
-where $R_{\mathrm{rem}}$ is a pmf on $S_k$, the grouping property of Shannon
-entropy and~\eqref{eq:card-Sk} yield
-\begin{align*}
-H(W_k)
-&= h\!\left(\frac{1}{1+\delta}\right)
-+\frac{1}{1+\delta}\log_2 M_k
-+\frac{\delta}{1+\delta}H(R_{\mathrm{rem}})\\
-&\le 1+\log_2 M_k+\delta\log_2(4^n)
-=1+\log_2 M_k+2\delta n.
-\end{align*}
-Since $p_k\le1$ and $\delta\le\tfrac12$, we have
-$\frac{6(2n+1)}{\delta^2 p_k}\ge 1$, so by~\eqref{eq:Mk} and~\eqref{eq:inv-pk},
-\[
-M_k\;\le\;\frac{12(2n+1)}{\delta^2 p_k}
-\;\le\;\frac{12(2n+1)(n+1)}{\delta^2}\binom{n}{k}.
-\]
-Taking $\log_2$ gives the claimed bound for $2k\le n$.
-
-\emph{Case 2: $2k>n$.} Take $W_k\sim\Unif(S_k)$ with point-mass kernels
-$\delta_x,\delta_y$. Then $(X^n,Y^n)\sim\Unif(S_k)$ with $X^n\perp Y^n\mid W_k$
-and $H(W_k)=\log_2|S_k|\le\log_2(4^n)=2n$.
-\end{IEEEproof}
-
-\subsection{Two-Line Binomial Bounds and Assembly}
-
-\begin{lemma}[Binomial Expectation and Tail Bounds]\label{lem:binom-bounds}
-Let $e\in(\tfrac12,1)$, $n\ge1$, and $K\sim\Bin(n,1-e)$. Then:
-\begin{align}
-\E\!\left[\log_2\binom{n}{K}\right] &\le n\,h(e),\label{eq:binom-exp}\\
-\Prob(2K>n) &\le \bigl(2\sqrt{e(1-e)}\bigr)^n.\label{eq:binom-tail}
-\end{align}
-\end{lemma}
-
-\begin{IEEEproof}
-For every $k\in\{0,\dots,n\}$, $\binom{n}{k}(1-e)^k e^{n-k}=p_{\mathrm{bin}}(n,k)\le 1$.
-Taking $\log_2$ gives
-$\log_2\binom{n}{k}\le -k\log_2(1-e)-(n-k)\log_2 e$.
-Taking expectations with $\E[K]=n(1-e)$ and $\E[n-K]=ne$ immediately yields
-$\E[\log_2\binom{n}{K}]\le -n(1-e)\log_2(1-e)-ne\log_2 e=n\,h(e)$,
-proving~\eqref{eq:binom-exp}.
-
-For~\eqref{eq:binom-tail}, let $t:=\frac{e}{1-e}>1$ (since $e>\tfrac12$). On
-the event $\{2K>n\}$ we have $t^K\ge t^{n/2}$, while
-\[
-\E[t^K]=\sum_{k=0}^n\binom{n}{k}(1-e)^k e^{n-k}\left(\frac{e}{1-e}\right)^k
-=\sum_{k=0}^n\binom{n}{k}e^n=(2e)^n.
-\]
-By Markov's inequality,
-$\Prob(2K>n)\le t^{-n/2}\E[t^K]=(2e)^n\bigl(\frac{1-e}{e}\bigr)^{n/2}
-=\bigl(2\sqrt{e(1-e)}\bigr)^n$.
-\end{IEEEproof}
-
-Note that $4e(1-e)=1-(2e-1)^2<1$ for every $e\in(\tfrac12,1)$, so the tail
-base $2\sqrt{e(1-e)}$ is strictly less than~$1$.
-
-\begin{theorem}[Finite-Blocklength Achievability for $e\in(\tfrac12,1)$]\label{thm:upper}
-For every $e\in(\tfrac12,1)$, every $n\ge1$, and every $\delta\in(0,\tfrac12]$,
-inequality~\eqref{eq:upper-delta} holds for $\Gfin(X^n;Y^n)$, and setting
-$\delta=1/n$ gives~\eqref{eq:upper-rate} for every $n\ge2$. Consequently,
-$G(\SBES(e))\le h(e)$.
-\end{theorem}
-
-\begin{IEEEproof}
-Draw $K\sim\Bin(n,1-e)$, and conditioned on $K=k$, generate $(X^n,Y^n,W_k)$
-from the finite coupling of Lemma~\ref{lem:shell-decomp}. Set $W:=(K,W_K)$.
-By~\eqref{eq:shell-mixture}, $(X^n,Y^n)\sim P_e^{\otimes n}$ and
-$X^n\perp Y^n\mid W$. Set
-$C_n:=1+\log_2\!\bigl(12(2n+1)(n+1)/\delta^2\bigr)+2\delta n\ge0$. Since
-$\log_2\binom{n}{k}\ge0$, Lemma~\ref{lem:shell-decomp} gives for every
-$k\in\{0,\dots,n\}$:
-\[
-H(W_k)\;\le\;C_n+\log_2\binom{n}{k}+2n\,\ind{2k>n}.
-\]
-By the chain rule $H(W)=H(K)+\E[H(W_K)]$, $H(K)\le\log_2(n+1)$, and
-Lemma~\ref{lem:binom-bounds},
-\begin{align*}
-\Gfin(X^n;Y^n)\;\le\;H(W)
-&\le \log_2(n+1)+C_n+\E\!\left[\log_2\binom{n}{K}\right]+2n\,\Prob(2K>n)\\
-&\le n\,h(e)+2\delta n+\log_2(n+1)+1\\
-&\quad +\log_2\!\left(\frac{12(2n+1)(n+1)}{\delta^2}\right)
-+2n\bigl(2\sqrt{e(1-e)}\bigr)^n.
-\end{align*}
-Dividing by $n$ proves~\eqref{eq:upper-delta}. For $n\ge2$, taking
-$\delta=1/n\le\tfrac12$ gives $n+1\le\tfrac32 n$, $2n+1\le\tfrac52 n$, and
-$12n^2(2n+1)(n+1)^2\le \tfrac{135}{2}n^5<2^7 n^5$, whence
-\[
-2\delta n+\log_2(n+1)+1+\log_2\!\bigl(12n^2(2n+1)(n+1)\bigr)
-=3+\log_2\!\bigl(12n^2(2n+1)(n+1)^2\bigr)<5\log_2 n+10,
-\]
-proving~\eqref{eq:upper-rate}. Sending $n\to\infty$ in~\eqref{eq:upper-rate}
-yields $G(\SBES(e))\le h(e)$.
-\end{IEEEproof}
-
-\begin{IEEEproof}[Proof of Theorem~\ref{thm:dichotomy}]
-Part~(2) and the $e\in[0,\tfrac12]\cup\{1\}$ cases of Part~(1) are proved in
-Proposition~\ref{prop:attainment}. For $e\in(\tfrac12,1)$,
-Proposition~\ref{prop:attainment}(a) gives $C_W(X;Y)=h(e)$,
-Theorem~\ref{thm:lower} proves Part~(3) (and hence $G(X;Y)\ge h(e)$), and
-Theorem~\ref{thm:upper} proves Part~(4) and $G(X;Y)\le h(e)$, completing
-Part~(1).
-\end{IEEEproof}
-
-\section{Kernel-Verified Lean~4 Formalization}\label{sec:lean}
-
-To place Corollary~\ref{cor:disproof} beyond any possibility of hidden edge
-cases, arithmetic slips, or unstated hypotheses, we formalized a complete,
-self-contained disproof of universal finite-blocklength attainment in
-Lean~4.36.0~\cite{deMouraUllrich2021} using Mathlib~\cite{mathlib2020}, inside
-the repository's formal open-problems catalog.
-
-\subsection{Frozen Problem Statement}
-
-In the frozen module
-\begin{center}\small\nolinkurl{lean/InfoTheory/Problems/CommonInformationExactVsWyner.lean}\end{center}
-the finite-blocklength attainment proposition is defined as:
-\begin{quote}\small\ttfamily
-def Statement : Prop :=\\
-\hspace*{1em}$\forall$ (kX kY : $\N$), 0 < kX $\to$ 0 < kY $\to$\\
-\hspace*{2em}$\forall$ (P : ProbDist (Fin kX $\times$ Fin kY)),\\
-\hspace*{3em}$\exists$ n : $\N$, 0 < n $\wedge$\\
-\hspace*{4em}exactCommonInfo P = exactCommonInfoSingle (bipartitePower P n) / (n : $\R$)
-\end{quote}
-Here \texttt{ProbDist $\alpha$} represents a finite probability distribution
-on a \texttt{Fintype} $\alpha$, \texttt{bipartitePower P n} constructs the
-$n$-fold product $P^{\otimes n}$ on
-\texttt{(Fin n $\to$ X) $\times$ (Fin n $\to$ Y)}.
-
-The function \texttt{exactCommonInfoSingle} is $\Gfin$ defined as the real infimum
-(\texttt{sInf}) of \texttt{shannonEntropy} over finite-alphabet couplings
-\texttt{Fin kW} with \texttt{condMutualInfo Q = 0}, and
-\texttt{exactCommonInfo} is the infimum over $n\ge1$ of
-\texttt{exactCommonInfoSingle (bipartitePower P n) / n}.
-
-\subsection{Proof Architecture and Paper-to-Lean Correspondence}
-
-The formal disproof resides in the 2,605-line Lean~4 file
-\begin{center}\small\nolinkurl{lean/InfoTheory/Solutions/CommonInformationExactVsWyner.lean}\end{center}
-and proves:
-\begin{quote}\small\ttfamily
-theorem disproof :\\
-\hspace*{1em}$\neg$ InfoTheory.Problems.CommonInformationExactVsWyner.Statement
-\end{quote}
-It instantiates \texttt{Statement} at \texttt{kX = 2}, \texttt{kY = 3}, and
-the witness \texttt{sbes} ($\SBES(\tfrac34)$ on \texttt{Fin 2 $\times$ Fin 3},
-with erasure symbol \texttt{2 : Fin 3}).
-
-Table~\ref{tab:lean-map} maps each component of our mathematical proof to its
-exact Lean~4 declaration. For complete transparency, three intentional
-simplifications distinguish the Lean formalization from the sharpened
-general-$e$ presentation in Sections~\ref{sec:lower}--\ref{sec:upper}:
-\begin{enumerate}
-\item \emph{Fixed witness $e=\tfrac34$:} Because refuting the universally
-quantified \texttt{Statement} requires a single source, the Lean file fixes
-$e=\tfrac34$.
-\item \emph{Single-point lower bound:} Rather than summing over all
-$2^n$ strings $x\in\{0,1\}^n$ and invoking concavity of $h$, the Lean proof
-evaluates only at $x_0=0^n$ with $\sum_{w\in A}Q_W(w)\le 1$ and uses the
-elementary bound $h(q)\ge-\log_2(1-\varepsilon_0)$ for
-$q\in[\varepsilon_0,1-\varepsilon_0]$ (which needs no convexity lemmas),
-yielding $c_{\mathrm{Lean}}(n)=\min\{m^2/(2\ln 2),\,p_\erase(-\log_2(1-\varepsilon_0))\}>0$
-with $m=\min\{p_0/2,(p_\erase-p_0)/2\}$, $p_0=(1/8)^n$, $p_\erase=(3/8)^n$.
-\item \emph{Rational tail base $\tfrac78$:} In Lemma~\ref{lem:binom-bounds},
-the Lean proof applies Markov's inequality to $4^K$ instead of $3^K$, giving
-$\E[4^K]=(\tfrac74)^n$ and $\Prob(2K>n)\le(\tfrac78)^n$, avoiding square roots
-in the tail base.
-\end{enumerate}
-None of these simplifications affects the validity or scope of the disproof;
-each is strictly more elementary to kernel-check.
-
-\begin{table}[t]
-\centering
-\scriptsize
-\caption{Correspondence between Paper Results and Lean~4 Declarations in
-\texttt{CommonInformationExactVsWyner.lean}}
-\label{tab:lean-map}
-\begin{tabular}{@{}lll@{}}
-\toprule
-\textbf{Paper Result} & \textbf{Lean~4 Declaration} & \textbf{Lines}\\
-\midrule
-$\SBES(\tfrac34)$ definition~\eqref{eq:sbes-def} & \texttt{sbes}, \texttt{sbesPmf} & 417--432\\
-Lemma~\ref{lem:sbes-entropy} ($H(P^{\otimes n})=n(1+h(\tfrac34))$) & \texttt{shannonEntropy\_sbes}, \texttt{shannonEntropy\_bipartitePower} & 442--500\\
-Lemma~\ref{lem:cond-ent-le-n} ($H(X^n,Y^n\mid W=w)\le n$) & \texttt{sbes\_cond\_entropy\_le\_n} & 508--698\\
-Lemma~\ref{lem:pinsker-Ax} \& Theorem~\ref{thm:lower} ($e=\tfrac34$) & \texttt{sbes\_finite\_n\_strict\_lower\_bound} & 702--1186\\
-Shell size~\eqref{eq:card-Sk} \& uniformity~\eqref{eq:shell-mixture} & \texttt{card\_shell}, \texttt{bipartitePower\_sbes\_pmf\_of\_mem\_shell} & 1203--1305\\
-Lemma~\ref{lem:binom-bounds} (tail $(\tfrac78)^n$, $\E[\log_2\binom{n}{K}]$) & \texttt{binDist\_tail\_le}, \texttt{binDist\_expect\_log2\_choose} & 1321--1439\\
-Rectangle counts~\eqref{eq:pk} & \texttt{card\_rectA}, \texttt{card\_rectB}, \texttt{card\_covering\_rects} & 1470--1654\\
-Lemma~\ref{lem:mgf-cover} (one-sided MGF covering) & \texttt{exists\_good\_rect\_covering} & 1694--1888\\
-Lemma~\ref{lem:shell-decomp} (shell decomposition) & \texttt{exists\_shell\_decomposition} & 1917--2284\\
-Theorem~\ref{thm:upper} (finite-$n$ \& asymptotic bound) & \texttt{sbes\_exactCommonInfoSingle\_le}, \texttt{sbes\_exactCommonInfo\_le} & 2287--2590\\
-Corollary~\ref{cor:disproof} ($\neg\texttt{Statement}$) & \texttt{disproof} & 2596--2603\\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\subsection{Two-Gate Kernel Verification and Trust Model}
-
-The Lean solution passes the repository's two-gate verification harness,
-invoked via \texttt{scripts/verify\_proof.py} with flags
-\texttt{--verify common-information-exact-vs-wyner} and
-\texttt{--check-lock}:
-\begin{enumerate}
-\item \emph{Compilation:} \texttt{lake build} elaborates and typechecks both
-the problem module and the solution module under Lean~4.36.0.
-\item \emph{Independent kernel replay:} \texttt{lake env leanchecker} replays
-every declaration in the compiled \texttt{.olean} artifact through the Lean~4
-kernel from scratch, eliminating \texttt{debug.skipKernelTC} and metaprogramming
-forgeries.
-\item \emph{Zero-trust environment audit:} \texttt{scripts/CheckSolution.lean}
-imports the compiled \texttt{.olean} with \texttt{trustLevel := 0}, verifies
-syntactic type equality between \texttt{disproof} and
-$\neg\texttt{Statement}$, checks module provenance, and walks the full
-transitive dependency closure to certify that only the three standard Lean
-axioms---\{\texttt{propext}, \texttt{Quot.sound},
-\texttt{Classical.choice}\}---are used (no \texttt{sorryAx}, no custom axioms,
-no compiler-trust escapes).
-\item \emph{Statement lockfile integrity:} \texttt{lean/STATEMENT\_LOCK.json}
-certifies by SHA-256 hashes that none of the frozen Core, Problem, toolchain,
-or checker files (127 at initial verification; 130 in the current catalog) was
-modified.
-\end{enumerate}
-
-\section{Discussion and Open Questions}\label{sec:discussion}
-
-We conclude with three natural directions suggested by Theorem~\ref{thm:dichotomy}.
-
-\paragraph{True finite-blocklength convergence rate for $\SBES(e)$}
-For fixed $e\in(\tfrac12,1)$ and all sufficiently large $n$, we have
-$(1-e)^n<e^n-(1-e)^n$, so $\mu(n,e)=\tfrac12(1-e)^n$,
-$\mu(n,e)^2/(2\ln 2)=(1-e)^{2n}/(8\ln 2)$, and
-$e^n h(\varepsilon_0(n,e))=\Theta(n(1-e)^n)$. Consequently, our lower
-bound~\eqref{eq:strict-lower} yields
-$\frac{1}{n}G_1(X^n;Y^n)-h(e)=\Omega((1-e)^{2n}/n)$, whereas our
-upper bound~\eqref{eq:upper-rate} yields $O((\log n)/n)$. Narrowing this gap
-to determine the true scaling of $\frac{1}{n}G_1(X^n;Y^n)-h(e)$ as
-$n\to\infty$---in particular, whether the excess rate decays polynomially
-(e.g., $\Theta((\log n)/n)$ or $\Theta(1/n)$) or exponentially in $n$---is an
-intriguing open problem. Improving the lower bound likely requires analyzing
-typical shells $S_k$ with $k\approx n(1-e)$ rather than the extremal all-zero
-and all-erasure corners $(x,y_x)$ and $(x,y_\erase)$.
-
-\paragraph{General single-letter characterization}
-While Theorem~\ref{thm:dichotomy} rules out finite-blocklength attainment of
-$G(X;Y)$ in general, the fundamental question of Kumar, Li, and
-El~Gamal~\cite{KLE2014} and Yu and Tan~\cite{YT2020common}---whether $G(X;Y)$
-(equivalently, the unnormalized $\infty$-R\'enyi common information
-$T_\infty(X;Y)$) admits a computable single-letter formula for arbitrary
-finite-alphabet bipartite sources---remains open.
-
-\paragraph{Further formalization}
-Extending the Lean~4 development from the witness $e=\tfrac34$ to the full
-phase dichotomy of Theorem~\ref{thm:dichotomy} across $e\in[0,1]$, and
-formalizing Yu and Tan's strict separation $G(X;Y)>C_W(X;Y)$ for the doubly
-symmetric binary source~\cite{YT2020common}, are natural next steps for the
-formal information-theory library.
-
-\section*{Contribution and AI-Use Statement}
-
-\paragraph{Generation and formalization} The strict finite-$n$ Pinsker
-stability proof, the elementary shell-covering achievability proof, the
-2,605-line Lean~4 disproof, the generalization to the full phase dichotomy
-over $e\in[0,1]$, and this manuscript were generated by an AI system
-(Gemini~4 Neon, Google DeepMind) operating on a public open-problems
-repository.
-\paragraph{Verification and audit} The Lean~4 disproof was mechanically
-verified by the Lean~4.36.0 kernel via \texttt{leanchecker} and
-\texttt{CheckSolution.lean} (\texttt{trustLevel := 0}) and independently
-audited by a separate fresh-context AI referee instance, which re-ran all
-verification gates and checked every claim and citation.
-\paragraph{Oversight and review status} The work was carried out by AI agents
-under human direction; no separate human review was performed. The
-$e=\tfrac34$ disproof is mechanically certified by the Lean~4.36.0 kernel using
-standard axioms only; the general-$e$ proofs in
-Sections~\ref{sec:attainment}--\ref{sec:upper} were audited by an independent
-AI referee and are not formally verified. Readers are invited to inspect the short elementary proofs
-in Sections~\ref{sec:attainment}--\ref{sec:upper} directly and to re-run the
-public Lean~4 verification script.
+\section*{Acknowledgment}
+This work was carried out by AI agents under human direction. The main results were validated
+by machine-checked Lean~4 proofs and were cross-checked by independent AI referee agents; no
+separate human review was performed.
 
 \bibliographystyle{IEEEtran}
 \bibliography{references}

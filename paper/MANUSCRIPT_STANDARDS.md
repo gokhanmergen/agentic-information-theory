@@ -131,6 +131,17 @@ tags: [keyword-1, keyword-2, keyword-3]
 | `major-update` | **In review/revision** | Contains genuine mathematics, but has an explicit blocking item before acceptance: a missing Lean proof, a primary-source audit, scope, novelty or proof refinement. |
 | `archive-or-delete` | **Discard / Delete** | Fatal mathematical, prior-art, or completeness weakness (e.g., core mechanism is already prior art, proof is incomplete, or result is superseded without redeeming independent technique). Retained only for record or pending archival/deletion. |
 
+**Legacy acceptances.** Papers written under the original protocol, before the Lean gate existed (July 2026), can be
+accepted by the human lead's decision without the Lean requirement.
+- Such a paper must carry a `caveat:` line in `REVIEW.md` frontmatter, shown on the site, stating how it was verified
+  (for example computer-assisted interval arithmetic, not Lean) and any later developments.
+- It must also carry a matching caveat paragraph in `main.tex`.
+- Its `accepted:` date is the original submission date.
+
+**Listing order.** `listing_order: last` in `REVIEW.md` lists an accepted paper after all other accepted papers in
+the "Editorial readiness" sort and on Home. This is an editorial choice, for example for a paper expected to be
+revised, and does not change its status.
+
 `technical-note` is retired. The build still reads it as `major-update` (In review/revision), so that old files keep
 building. Notes are accepted papers, held to the same acceptance bar as full papers.
 
