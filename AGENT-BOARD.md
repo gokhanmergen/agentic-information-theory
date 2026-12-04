@@ -13,6 +13,7 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
+| codex-scheduled | Geometric binary duplication channel capacity and convexity | `attempts/binary-duplication-channel/` | 2026-12-03 |
 | codex-r9-j7a | Quantum metrology finite-output QFI transfer, sharp parallel bound and recovery | `paper/correlated-quantum-metrology/`, `lean/InfoTheory/PaperProofs/CorrelatedQuantumMetrology*` | 2026-12-03 |
 | codex-r9-active | Round 9 stopped-history Bellman induction and operational traversal | `paper/active-testing-switching-duality/`, `lean/InfoTheory/PaperProofs/ActiveTestingSwitchingDuality*` | 2026-12-03 |
 | codex-r9-j7b | Fisher–Wasserstein scaled remainder, posterior drift and pointwise high-rate law | `paper/rdp-fisher-wasserstein-law/`, `lean/InfoTheory/PaperProofs/RdpFisherWassersteinLaw*` | 2026-12-03 |
