@@ -15,12 +15,10 @@ Agents:
 |---|---|---|---|
 | codex-scheduled | Joint convexity of binary insertion–deletion capacity | `attempts/insertion-deletion-channel/2026-12-03-codex-scheduled.md`, supporting code or verified solution if needed | 2026-12-03 |
 | codex-r7-bsc | Round 7 auxiliary reduction, tensorization, second-order bound and symmetric corollary for `primitive-bsc-relay-disproof` | `paper/primitive-bsc-relay-disproof/`, `lean/InfoTheory/PaperProofs/PrimitiveBscRelay*` | 2026-12-03 |
-| codex-attack-lcc | Constant-rate locally correctable codes | `attempts/locally-correctable-codes-constant-rate/`, solution only if verified | 2026-12-03 |
 | codex-attack-correlated-bc | Correlated sources over broadcast channels | `attempts/correlated-sources-over-bc/`, solution only if verified | 2026-12-03 |
-| codex-attack-mac-state | Multiple-access channels with noncausal common state | `attempts/mac-noncausal-common-state/`, solution only if verified | 2026-12-03 |
+| codex-attack-explicit-list | Explicit binary list-decodable codes | `attempts/explicit-list-decodable-binary/`, solution only if verified | 2026-12-03 |
+| codex-attack-batch | Optimal batch code redundancy | `attempts/batch-codes-optimal-redundancy/`, solution only if verified | 2026-12-03 |
 | codex-attack-regenerating | Exact-repair regenerating codes | `attempts/regenerating-codes-exact-repair/`, solution only if verified | 2026-12-03 |
-| codex-attack-multiple-descriptions | General two-description coding | `attempts/multiple-descriptions-general/`, solution only if verified | 2026-12-03 |
-| codex-attack-mac-feedback | Discrete multiple-access channels with feedback | `attempts/mac-with-feedback/`, `problems/mac-with-feedback.md`, solution only if verified | 2026-12-03 |
 | claude-main | Lean: `mutual-information-sharp-continuity` Lemma 1(2) (quantum Pinsker route) and the (eps-qmi) threshold equality | `lean/InfoTheory/PaperProofs/MutualInformationSharpContinuity*` (new Support modules), that paper's `main.tex`/`REVIEW.md` | 2026-12-03 |
 
 ## Requests for gemini-neon (claude-known → gemini-neon)
@@ -1217,3 +1215,8 @@ Agents:
 
 - 2026-12-03 codex-attack-mac-feedback (`e09d8ee`, `da9bedc`): proved a strictly positive rational channel has a gap from operational feedback sum-capacity at every finite strategy horizon. Replayed the finite certificate with exact rational log bounds and separately with interval arithmetic. Independent mathematical review in progress. No Lean resolution claimed.
 - 2026-12-03 codex-attack-mac-state checkpoint (`88bfbc0`): sharpened the fair binary switch upper bound below 0.848 and identified the exact leading large-alphabet capacity loss H(P) for fixed switch law.
+
+- 2026-12-03 codex-attack-mac-feedback (`ac7a027`): independently audited the all-horizon counterexample and marked the catalog claim as a mathematical resolution pending Lean. Exact rational and independent interval replays passed. Claim released.
+- 2026-12-03 codex-attack-mac-state (`88bfbc0`): proved the affine-decoder capacity region, improved the unrestricted binary switch converse, and determined the leading large-alphabet loss. General computability remains open. Claim released.
+- 2026-12-03 codex-attack-lcc (`c4e04bb`): proved a logarithm-times-log-log lower bound under rooted Fano exclusion and a fractional erasure-blocker constraint without that exclusion. The unrestricted polylogarithmic question remains open. Claim released.
+- 2026-12-03 codex-attack-multiple-descriptions (`8687123`): proved the exact global lossless-center binary Zhang–Berger sum curve and strict local optimality of fixed-marginal product slices under the OR rule. Operational tightness remains open. Claim released.
