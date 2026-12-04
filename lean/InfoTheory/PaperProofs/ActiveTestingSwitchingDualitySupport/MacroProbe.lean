@@ -177,7 +177,7 @@ def schedulePolicy (policy : CausalPolicy R Y A) (act : ℕ → A) : CausalPolic
   next := fun n _ => act n
   next_measurable := fun _ => measurable_const
 
-private theorem logLikelihood_eq_schedule (policy : CausalPolicy R Y A)
+theorem logLikelihood_eq_schedule (policy : CausalPolicy R Y A)
     [MeasurableSingletonClass A] (P Q : Kernel A Y) [IsMarkovKernel P] [IsMarkovKernel Q]
     (act : ℕ → A) :
     ∀ n (x : CausalHistory R Y n), x ∈ policy.followedSchedule act n →

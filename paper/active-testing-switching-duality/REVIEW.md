@@ -5,8 +5,8 @@ target_venue: "AI (Agentic) Trans. Inf. Theory (Full Paper)"
 category: statistical-info-theory
 review_rounds: 2
 last_reviewed: 2026-12-03
-verdict_summary: "Tree pruning and attainment, the Gaussian–exponential example, and the stopped weighted deficit are formalized. The pathwise one-epoch floor uses the audited Berry–Esseen input. The causal restart policy, stopped likelihood moments, all four good-history tests under the common prefix law, the retained stop branch, operational restarts, their report and cost identities, the initial cost split, the first erroneous traversal branch, leaf and batch reliability bounds, and the capped deterministic Bellman estimates are formalized. The three asymptotic theorems remain open in Lean."
-next_steps: "Use the operational restarts and continuation cost identities to apply the full capped induction and pass to its limit. Build the measurable traversal, leaf verification and fallback. Use the conditional epoch laws for the fixed-cost switching asymptotics."
+verdict_summary: "Tree pruning and attainment, the Gaussian–exponential example, and the stopped weighted deficit are formalized. The pathwise one-epoch floor uses the audited Berry–Esseen input. The causal restart policy, stopped likelihood moments, all four good-history tests under the common prefix law, the retained stop branch, operational restarts, their report and cost identities, the initial cost split, the scheduled first-branch error bound, leaf and batch reliability bounds, and the full operational macroscopic converse are formalized. The three asymptotic theorems remain open in Lean."
+next_steps: "Construct and bound the measurable adaptive traversal for Theorem 1. Use the conditional epoch laws for the fixed-cost switching asymptotics."
 tags: [active-hypothesis-testing, sequential-detection, chernoff-bound, switching-costs, impulse-control, second-order-asymptotics]
 ---
 
@@ -23,12 +23,12 @@ tags: [active-hypothesis-testing, sequential-detection, chernoff-bound, switchin
 ## Current formal coverage (2026-12-03)
 
 Lean declarations are under `InfoTheory.PaperProofs.ActiveTestingSwitchingDuality`.
-The axiom guard checks 198 distinct names.
+The axiom guard checks 269 distinct names.
 
 | Stated result | Lean theorem or certificate | Verdict |
 |---|---|---|
 | Lemma 1, tree pruning, depth, global attainment and fixed-topology LP duality | `tree_pruning_and_attainment` | MATCH |
-| Theorem 1, macroscopic switching-tree duality | `CausalTrace.stopped_trajectory_continuation_likelihood`, `CausalTrace.initialRunExit_same_law`, `CausalTrace.initialRunExit_terminal_dwell`, `CausalTrace.initialRunExit_llr_memLp`, `CausalTrace.initialRunExit_bad_history_bound`, `CausalPolicy.restartAt_hasCausalLaw`, `terminal_branch_normalized_requirement`, `continuation_error_exponent`, `capped_continuation_cost_le`, `macroscopic_bad_history_bound_paper`, `bellman_integrate_step`, `cappedRequiredTreeValue_le_switch` (converse components), `CausalTrace.ae_initialRunExit_operational_restart`, `CausalTrace.initialRunExit_weighted_report_probability`, `CausalTrace.initialRunExit_tailCost_lintegral`, `CausalTrace.policyCost_initialRunExit`, `cappedRequiredTreeValue_initial_partition_ge`, `CausalPolicy.historyLaw_scheduled_branch_error_le_pow`, `CausalTrace.stopped_verification_error_le`, `CausalTrace.restartKernel_fresh_verification_error_le`, `CausalTrace.traversal_verification_union_le` (restart, root and traversal components) | NONE |
+| Theorem 1, macroscopic switching-tree duality | `MacroscopicExperiment.macroscopic_lower_at_small_error` proves the operational small-error converse, with `MacroscopicExperiment.macroTreeValue_eq_tree_objective` identifying the exact objective. `CausalPolicy.historyLaw_scheduled_leaf_failure_le` and `MacroscopicExperiment.exists_fallback_policy` are achievability components. | NONE |
 | Proposition 1, exact exploration gap and minimax randomization separation | `separation_observation_optima`, `separation_observation_kl`, `separation_randomized_lower` | MATCH |
 | Proposition 1, printed exponential rate, reverse divergence and reciprocal | `code/certify_exponential_constants.py` | NUMERIC |
 | Lemma 2, exponential-deficit change-of-measure reduction | `CausalTrace.stopped_causal_basic_support_deficit` | MATCH |
@@ -203,6 +203,56 @@ Overall remaining effort is 2,530–4,750 Lean lines.
 references or citations, and overfull boxes, the rational certificate,
 169-file lock, and temporary site build passed. The numbered statements
 are identical to the previous version.
+
+### Lean campaign (2026-12-03), operational macroscopic converse
+
+The finite-depth induction now takes actual causal laws and an adapted
+stopping decision. At the first stop or switch, the Bayesian cost splits
+into one prefix charge and the expected continuation under each
+hypothesis. The four measurable switch tests give the cost and error
+budgets of the restarted policy. The induction then partitions the
+current hypotheses by the next action's observation law and keeps all
+original rival constraints. It charges the switch exactly once. The
+retained stopping histories supply a feasible dwell for the relaxed
+requirements.
+
+The uniform bounds are evaluated at the initial observational
+partition. Feasible trees from identifiability bound every class value,
+which gives a finite saturating cap. The loss recursion and the
+stop-branch margins are controlled for large log-confidence. This proves
+the converse with the actual normalized policy cost and the exact
+finite tree objective, uniformly as the allowed error tends to zero.
+The proof permits arbitrary measurable observation spaces, all strictly
+positive priors and action prices in the stated model, and a finite
+integrable cost.
+
+The achievability ingredients now include realization of each causal
+policy from its kernels, a Chebyshev bound on histories following the
+planned leaf route, and a reliable fixed-horizon fallback with
+logarithmic cost. The fallback visits each action in one contiguous
+block and uses pairwise likelihood scores. The cost argument counts one
+transition per block.
+
+**Cited hypotheses.** No new citation premise or numerical certificate.
+The Shevtsova and rational-constant audits above continue to apply. All
+seven numbered results are unchanged.
+
+| Remaining result | Estimated Lean lines | Missing proof |
+|---|---:|---|
+| Theorem 1 | 650–1,200 | Build the adaptive traversal, show that its first wrong branch has the finite scheduled-sign events, and integrate its deterministic route cost and fallback probability. |
+| Theorem 2 | 1,850–3,300 | Construct the reliable cyclic policy with cutoff and cleanup, and prove the graph-dependent asymptotic lower bound. |
+| Theorem 3 | 80–200 | Specialize the switching law to the two-action core. |
+
+Overall remaining effort is 2,580–4,700 Lean lines.
+
+**Verification.** `lake build InfoTheory.PaperProofs.ActiveTestingSwitchingDuality`
+passed with 7,941 jobs. Each of the 17 changed support modules and the
+umbrella passed its individual `lake env leanchecker` replay. The 269
+headline axiom prints reported only standard axioms. Tectonic reported
+zero errors, undefined references or citations, and overfull boxes.
+The standalone source scan, comparison of the seven numbered
+statements, exact rational certificate, 169-file statement lock, and
+isolated site build passed.
 
 ### Lean campaign (2026-12-03), Round 8 capped Bellman aggregation
 

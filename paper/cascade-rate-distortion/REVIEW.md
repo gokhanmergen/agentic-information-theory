@@ -850,3 +850,72 @@ and `OperationalAchievability`. The 106 `#print axioms` reports used only
 `propext`, `Classical.choice` and `Quot.sound`. The 169-file statement lock,
 manuscript compile with zero errors, undefined references, or overfull boxes,
 standalone manuscript scan and temporary site build passed.
+
+### Theorem 1 completed
+
+| Stated result | Lean theorem or certificate | Verdict |
+|---|---|---|
+| Theorem 1, outer-region tensorization and exact finite-alphabet operational characterization | `cascade_manuscript_theorem_one` | MATCH |
+| Theorem 2, quadratic-Gaussian operational converse and witness | Gaussian posterior law and geometry, Jacobian, conditional change of variables and finite-reconstruction residual positivity. The entropy-to-rate inequalities and full witness remain. | NONE |
+| Theorem 3, finite-alphabet suboptimality and unbounded gap | `finite_witness_in_outer`, `cascade_quantized_code_pullback`, `cascade_quantized_block_law`, `cascade_quantized_block_expectation`. The Gaussian rate bounds and quantization limits remain. | NONE |
+| Theorem 4, binary-erasure side information at the Wyner–Ziv corner | `binary_erasure_wyner_ziv_corner`, `bec_inner_extreme_exact_witnesses` | MATCH |
+| Theorem 3(2), finite evaluations at \\(\\Delta=1/200\\), \\(L=9\\) | `verification/certify_closed_form_bounds.py` | NUMERIC |
+| Table I, six Gaussian grid rows | `verification/certify_closed_form_bounds.py` | NUMERIC |
+| Table III, four erasure rows | `verification/certify_closed_form_bounds.py` | NUMERIC |
+| Published CSE inner and outer inclusions | Cuff, Su, and El Gamal, *Proc. IEEE ISIT* 2009, p. 1201, Eqs. (3)–(4), Theorems 3.1 and 4.1 | CITED |
+
+Unfolding `CascadeOuterTensorizes` gives the two original conditional
+independences, the iid input law and the same normalized distortion and
+information rates in bits. The proof conditions the coordinate law on the
+block auxiliary and the other side-information symbols. Conditional entropy
+subadditivity then gives the first rate sum, and the iid pair law gives the
+second. The tagged uniform mixture retains the source law and single-letter
+constraints. Unfolding `CascadeOuterBoundedAuxiliary` gives the original
+stochastic joint law and the exact product cardinality bound. The two
+affine constraints on a mixture atom are its total mass and the row
+proportionality imposed by the full side-information kernel. With two or
+more side-information values, these remove two probabilities, and the
+remaining probabilities and the first-rate statistic fit in affine
+dimension at most \\(|\cal X||\cal Y||\hat{\cal X}|-1\\). Ordinary
+Carathéodory reduction gives the requested support size. For singleton side
+information, taking the auxiliary to be the reconstruction preserves the
+distortion and cannot increase the first rate. Compactness of the fixed
+finite simplex proves closure in all three variables, and the original
+deterministic operational witnesses give the unconditional inclusion by
+taking the limit as the tolerance tends to zero. The final conjunct uses
+exactly the charged message sizes and the deterministic reconstruction
+entropy inequalities in Part 2.
+
+### Cited hypotheses audit for Theorem 1
+
+| Hypothesis or ingredient | Published source | Faithful? | Action |
+|---|---|---|---|
+| Cuff–Su–El Gamal inner and outer inclusions used elsewhere in the manuscript | *Proc. IEEE ISIT* 2009, p. 1201, Theorems 3.1 and 4.1, Eqs. (3)–(4) | Yes. The reviewed version states the two distinct Markov-restricted regions with the rate and distortion constraints above. | Kept as a literature result. The unconditional outer inclusion in Theorem 1 is proved directly in Lean. |
+| Finite mixture support reduction | Manuscript's Fenchel–Eggleston argument | No imported premise. Two independent affine equations yield the same support bound using a finite affine-dependence proof. | Proved. |
+| Finite-alphabet Slepian–Wolf coding in the operational implication | Kernel-proved `InfoTheory.Bridge` coding theorem used in the preceding package | Yes. The instantiated theorem covers iid finite blocks, prescribed rate excess and vanishing error with the floored alphabet. | Proved. |
+
+| Remaining NONE row | Estimated new Lean | Next dependency |
+|---|---:|---|
+| Theorem 2 | 2,500–5,500 lines | Integrate the on-cell Gaussian log-density identity across the finite encoder partition, control the posterior log determinant and complete the two rate bounds and exact witness. |
+| Theorem 3 | 1,150–2,500 lines after Theorem 2 | Combine the quantized block-law pullback with the Gaussian converse, then prove the grid tail, information and overhead estimates. |
+
+**Remaining effort:** 3,650–8,000 Lean lines across Theorems 2 and 3.
+The Gaussian-to-finite transfer uses Theorem 2's final operational inequality.
+
+
+#### Verification
+
+The command `lake build InfoTheory.PaperProofs.CascadeRateDistortion`
+completed 6,849 jobs. `lake env leanchecker` passed separately on that
+umbrella and on each module under
+`InfoTheory.PaperProofs.CascadeRateDistortionSupport` named
+`FiniteInformation`, `CoordinateLaws`, `CoordinateReduction`,
+`FiniteTimeSharing`, `OuterTensorization`, `AffineCardinality`,
+`OuterFactorization`, `OuterAtomStatistics`, `OuterCardinality`,
+`OuterClosedness` and `OuterOperational`. Explicit `#print axioms`
+reported only the permitted standard axioms across all 168 declarations in
+the umbrella guard. `python3 scripts/verify_proof.py --check-lock`
+passed for 169 frozen files. `tectonic -X compile main.tex` completed
+with zero errors, zero undefined references or citations and zero overfull
+boxes. The four theorem environments are unchanged, the standalone-text
+scan passed and `python3 build.py` passed in a temporary site build.

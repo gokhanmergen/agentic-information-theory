@@ -5,8 +5,8 @@ target_venue: "AI (Agentic) Trans. Inf. Theory (Full Paper)"
 category: quantum-info
 review_rounds: 2
 last_reviewed: 2026-12-03
-verdict_summary: "Both physical bounds of the adaptive Stinespring lemma, both fixed-gauge Gaussian QFI bounds, and the Ramsey block choice are kernel verified. Variational optimization, recovery, limits, and spectral results remain."
-next_steps: "Evaluate the two variational duals, identify the physical tagged recovery with its logical coherence, and prove the endpoint limits."
+verdict_summary: "Lemma 1 and Theorem 1(a) are kernel verified. Theorem 1(b) has a physical tagged recovery and differentiated logical coherence limit. Its operational lower bound, part (c), and the spectral and multi-axis results remain."
+next_steps: "Use the recovered logical limits to establish the operational Ramsey lower bound, then prove spin squeezing and the endpoint limits."
 tags: [quantum-metrology, quantum-fisher-information, correlated-noise, quantum-error-correction, schur-hadamard, minimax-duality]
 ---
 
@@ -884,3 +884,59 @@ gate. All 119 explicit axiom reports and the guard were standard-only.
 Tectonic recorded zero errors, undefined references or citations, and
 overfull boxes. The 17-entry bibliography, source, isolated site build,
 and all 169 frozen-statement locks passed.
+
+### Attained box duals and differentiated physical recovery
+
+| Numbered result | Current Lean coverage | Verdict |
+|---|---|---|
+| Lemma 1 | `stinespringMUseAdaptive_information_le`, `parallelChannelWithAncilla_information_le`. | MATCH |
+| Theorem 1 | Part (a) is matched by `adaptive_spinDual_isLeast`, `variational_spinDual_isLeast`, `variational_sandwich`, `spinGaussianAdaptive_information_le_box`, `spinGaussianSingleInterrogation_information_le_box`, and `spinGaussian_fullGauge_infimum_eq_box`. Part (b) has the exact single-tag product weights, CPTP reflection, logical diagonals and coherence, and differentiated recovery limit. The operational Ramsey bound and all of part (c) remain. | NONE |
+| Proposition 1 | Row-sum and scalar reductions verified. Invariant-block reduction and spectral comparison remain. | NONE |
+| Theorem 2 | Zero-amplitude criterion verified. Operator distance, multi-axis recovery and QFI bounds remain. | NONE |
+| Corollary 1 | Staggered covariance verified. The criterion and achievability use Theorem 2. | NONE |
+| Proposition 2 | Congruence kernel, line projection, box optimum and QFI coefficient remain. | NONE |
+
+`constraintDual_attained_support` proves the needed finite-dimensional
+minimization by norm-preserving Hahn–Banach extension from the
+constraint kernel. The max product and ℓ² product yield respectively
+the sum and the root-sum-square of the two dual norms. The primal graph
+uses the exact coefficient $2\sqrt{\gamma t}A^\top w$. Normalizing
+its squared support gives the same two box functionals, with
+$\Sigma_N=AA^\top$, including the zero-weight branch and the precise
+rescaling by $\sqrt{1+4\gamma t\,w^\top\Sigma_Nw}$. The upper bounds
+hold for each allowed finite protocol, hence for its optimum. The exact
+full gauge infimum uses all scalar shifts, complex displacements and
+Hermitian mixing matrices. No Sion premise enters the proofs.
+
+The recovery `reflectionRecoveryControl` uses one retained tag bit.
+After the conditional mirror it applies the reflection about the
+unmirrored probe vector on the second branch, then discards and
+re-encodes the probe. This fixes the code vector and changes the sign
+of the orthogonal error directions, implementing the same residual-sign
+cancellation as the Kraus construction in the paper.
+`reflectionRecoveryControl_iterate_encoded` identifies each finite
+physical recovery cycle. `reflectionLogicalStep_diag` preserves both
+logical populations. `reflectionLogicalStep_iterate_offdiag` gives the
+power of the exact finite coherence multiplier. Its first-order
+coefficient is $-2i\omega\Omega-2\Gamma$ because the jump second moments
+cancel, leaving the sum of the squares of the jump means.
+`recoveredCoherence_derivative_power_limit` matches the
+frequency derivative of the same logical coherence limit at each fixed
+operating point. The uniform rate in the text remains to be formalized.
+The product code checks give the exact projected signal and jumps even
+at deterministic boundary coordinates. No new published hypotheses
+enter these results.
+
+**Updated remaining effort.** Theorem 1 is approximately 800–1,500 Lean
+lines. The total is approximately 3,560–6,100. The next dependency is
+decoding the physical output to transfer the limiting Ramsey information
+as an operational lower bound, then the finite-memory raised-cosine
+bound and the two endpoint ratios.
+
+**Verification.** `lake build InfoTheory.PaperProofs.CorrelatedQuantumMetrology`
+completed 6,865 jobs. Gated `lake env leanchecker` exited zero for the
+umbrella and the seven support modules `VariationalMinimax`,
+`SpinVariationalDual`, `RecoveryCoherence`, `RecoveryKraus`,
+`RecoveryLogical`, `SpinProductCode`, and `SLDLimit`. All 153 explicit
+axiom reports and the umbrella guard were standard-only. Tectonic, the
+isolated site build, and all 169 frozen-statement locks passed.
