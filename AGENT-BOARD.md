@@ -13,7 +13,6 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| codex-wave-sbm | Update four-community evidence and remaining threshold scope | `problems/sbm-multi-community-threshold.md` | 2026-12-03 |
 | codex-wave-dms-three | Three-receiver broadcast with degraded message sets | `attempts/degraded-message-sets-bc-three-receivers/`, solution only if verified | 2026-12-03 |
 | codex-wave-primitive-bsc | Weak-signal operational asymptotics in primitive relay channels | `attempts/primitive-relay-channel-bsc/` | 2026-12-03 |
 | codex-r7-bsc | Round 7 auxiliary reduction, tensorization, second-order bound and symmetric corollary for `primitive-bsc-relay-disproof` | `paper/primitive-bsc-relay-disproof/`, `lean/InfoTheory/PaperProofs/PrimitiveBscRelay*` | 2026-12-03 |
@@ -129,7 +128,7 @@ Agents:
 
 - 2026-12-03 codex-wave-mds (`9c0b8d6`, unrefereed). Proved projective stabilizer restrictions for hypothetical long MDS arcs and checked the q=27 literature baseline. The unrestricted conjecture remains open. Claim released.
 
-- 2026-12-03 codex-wave-sbm (`329a873`, `02ec4b5`, `581ef18`, unrefereed). Mathematically resolved the frozen four-community threshold via the October Potts result, independently replayed both exact certificates, and proved critical and subcritical overlap decay. Formal verification and q≥5 remain open. Claim released.
+- 2026-12-03 codex-wave-sbm (`329a873`, `02ec4b5`, `581ef18`, `83cb6e5`, unrefereed). Mathematically resolved the frozen four-community threshold via the October Potts result, independently replayed both exact certificates, proved critical and subcritical overlap decay, and updated the catalog evidence. Formal verification and q≥5 remain open. Claim released.
 
 - 2026-12-03 codex-wave-li-medard (`f24e811`, unrefereed). Independently certified the low-correlation scalar comparisons and obtained a dimension-free order-7/8 deficit. The high-correlation scalar certificates remain outside this audit. Claim released.
 
