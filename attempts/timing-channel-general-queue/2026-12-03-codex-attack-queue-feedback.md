@@ -14,7 +14,8 @@ FIFO timing capacity at every admissible rate for all gamma service
 laws other than the exponential case. This work proves the
 shape-above-one case, including every Erlang law of shape at least two,
 and covers finite sums of gamma variables, numerous phase-type laws,
-and Weibull laws of integer shape at least two. Explicit discrete and
+and all nonexponential Weibull laws. Finite hyperexponential laws
+also give strict gain at sufficiently low rates. Explicit discrete and
 continuous counterexamples refute the equality of the entropy
 suprema asserted in Theorem 3 of Sahasranand–Tchamkerten's arXiv v2.
 
@@ -60,6 +61,17 @@ The general continuous-density conjecture remains open.
    proposed equal supremum by at least $2/864^4$ nats per packet.
    For the discrete law specified below at $\lambda=1/2$, the
    gap is at least $2(5/738)^2$ nats per packet.
+
+4. **[proved]** Weibull service of any nonunit shape has strict
+   feedback gain throughout the admissible rate range. The result
+   for noninteger shapes above one follows from a fractional
+   completion of the finite-order condition.
+5. **[proved]** Every nontrivial finite hyperexponential law has
+   strict feedback gain at sufficiently low rates. For
+   $0<\lambda<\min_i\alpha_i$, Section 6 gives an exact
+   condition for the weak marginal entropy bound itself to be
+   strictly below full feedback. For the equal mixture of
+   service rates one and two, it is strict at $\lambda=1/4$.
 
 ## Details
 
@@ -375,6 +387,151 @@ distance at least $5/738$ from the target. The geometric
 reference divergence is a lower bound on the entropy shortfall
 since the weak output also has mean at most two. Pinsker gives
 the claimed gap.
+
+### 5. Fractional origin orders and Weibull service
+
+The smooth boundary argument also applies to noninteger orders as
+follows. Let $a>1$ be noninteger, $k=\lceil a\rceil$, and suppose
+$f(y)=y^{a-1}(c_0+r(y))$ near zero with $c_0>0$ and
+$r^{(j)}(y)=O(y^{u-j})$ for $0\leq j\leq k$ and some $u>1$.
+Assume $f>0$ and $f\in C^k((0,\infty))$, with the same tail
+hypotheses on $f$ and its derivatives as in Claim 2. This density
+is bounded and tends to zero at zero, and all arguments leading to
+the affine $F$ continue to hold.
+
+Set $G\sim\mathrm{Gamma}(k-a,1)$ independent. The completed
+cross entropy $K_{1,k-a}F$ extends smoothly through zero by the
+cutoff argument in Section 3. It has the integral representation
+with $f$ replaced by $\widehat f=f*f_G$ and the same $L$.
+Making the change of variables $s=vy$ in the convolution gives
+\[
+\widehat f(y)=\frac{y^{k-1}}{\Gamma(k-a)}
+ \int_0^1 v^{a-1}(1-v)^{k-a-1}
+       (c_0+r(vy))e^{-(1-v)y}\,dv
+\]
+for small $y>0$. The $c_0$ term is $y^{k-1}$ times a smooth
+function with positive constant coefficient. Derivatives of the
+remainder of orders $j\leq k$ are $O(y^{k-1+u-j})$ by the bounds
+on $r^{(j)}$ and the integrable beta weights. In particular the
+completed density belongs to $C^k([0,\infty))$ near zero and
+its first nonzero derivative at zero has order $k-1$.
+
+The derivatives of $\widehat f$ decay at least as fast as a
+polynomial times some stretched exponential for large $y$.
+For detail, split each convolution factor by a smooth cutoff into
+a compactly supported part near zero and a part vanishing near
+zero and smooth on the whole real line after extension by zero.
+The convolution of the two compact parts vanishes for large $y$.
+For each remaining term take all derivatives on a smooth factor.
+Both the differentiated factor and the other factor have a finite
+exponential moment of some order $0<\rho'\le\min(\rho,1)$.
+Moreover the differentiated factor is bounded pointwise by a
+stretched exponential of order $\rho'$ with a sufficiently small
+rate. Since $(s+t)^{\rho'}\le s^{\rho'}+t^{\rho'}$, the convolution
+inherits a pointwise tail bound with that order and rate.
+
+Apply the $k$th-derivative boundary formula of Section 3 with
+$\widehat f$. Its left side stays bounded at zero by smooth
+extendibility. Its integral term is bounded for the same reason
+as in Section 3, using the bounds on $L$ from $f$ itself.
+The boundary term forces $L$ bounded, which is impossible.
+For Weibull of any real shape $a>1$, $r(y)$ is a constant
+multiple of $e^{-c y^a}-1$, whose derivatives have the required
+bounds with $u=a$. Integer shapes were covered in Claim 2.
+For a Weibull shape below one, $F_S(t)/t\to\infty$ so the prior
+singular-origin criterion applies at all admissible rates.
+Shape one is exponential.
+
+### 6. Positive density at zero and hyperexponential service
+
+Let $S$ be a nontrivial finite mixture of exponentials with
+positive probabilities $p_i$ and distinct increasing rates
+$\alpha_i$. Its Laplace transform is
+$\ell(s)=\sum_i p_i\alpha_i/(s+\alpha_i)$.
+Between neighboring negative poles the function is strictly
+decreasing and has opposite infinite limits at the two ends.
+Thus the zeros of its numerator are simple and are precisely
+$-\gamma_j$ with $\alpha_j<\gamma_j<\alpha_{j+1}$.
+Write $r=f(0)=\sum_i p_i\alpha_i$.
+
+For $0<\lambda<\alpha_1$, the exponential output of rate
+$\lambda$ is achievable at the full-feedback entropy optimum.
+Indeed the candidate wait transform
+$\lambda/[(s+\lambda)\ell(s)]$ has constant polynomial part
+$\lambda/r$ and positive residues
+\[
+A_0=\lambda/\ell(-\lambda)\quad\text{at }-\lambda,\qquad
+A_j=\frac{\lambda}{(\lambda-\gamma_j)\ell'(-\gamma_j)}
+       \quad\text{at }-\gamma_j .
+\]
+Both factors in each denominator for $A_j$ are negative.
+Thus the wait has an atom $\lambda/r$ at zero and exponential
+components of weights $d_0=A_0/\lambda$ and $d_j=A_j/\gamma_j$.
+These sum with the atom to one by evaluating the transform
+at zero. Its mean is the allowed $1/\lambda-b$. The
+maximum-entropy bound with an exponential reference is attained,
+so any optimizing output must be that same exponential. Its
+wait law is unique by division of Laplace transforms for
+positive real arguments.
+
+If a weak input $X$ induces this wait, the survival function of
+$W=(X-S_1)_+$ satisfies
+\[
+\Pr(W>w)=\int_0^\infty f(s)\Pr(X>w+s)\,ds,\qquad w\ge0.
+\]
+Among bounded right-continuous functions, the only function
+in place of the survival of $X$ giving the required output is
+\[
+g(w)=\frac{d_0}{\ell(\lambda)} e^{-\lambda w}
+       +\sum_j\frac{d_j}{\ell(\gamma_j)}e^{-\gamma_j w}.
+\]
+Substitution verifies the formula. To show uniqueness, let
+$H$ be a bounded right-continuous difference satisfying
+$\sum_i p_i K_{\alpha_i,1}H=0$. Each $U_i=K_{\alpha_i,1}H$
+is locally absolutely continuous with
+$U_i'=\alpha_i U_i-\alpha_i H$ almost everywhere.
+Differentiating the zero weighted sum expresses $H$ almost
+everywhere as $\sum_i p_i\alpha_i U_i/r$, a continuous
+function. Right continuity gives equality everywhere for
+positive arguments. The differential system now makes all
+these functions smooth there. Applying
+$\prod_i(1-\alpha_i^{-1}\partial_w)$ yields
+\[
+\left(\sum_i p_i\prod_{k\ne i}(1-\alpha_k^{-1}\partial_w)\right)H=0 .
+\]
+The roots of the polynomial in this equation are the distinct
+positive $\gamma_j$, by the identity with the numerator of
+$\ell(-z)$. Its solutions are linear combinations of the
+$e^{\gamma_j w}$, so boundedness implies $H=0$. Right
+continuity also fixes the value at zero.
+
+It follows that a weak input exists exactly when $g(0)\le1$.
+If the condition holds, $g$ is the survival of an exponential
+mixture with the displayed weights and an atom at zero for the
+remaining mass. It has finite mean and realizes the required
+idle law. If the condition fails, there is no weak input
+achieving the full-feedback exponential output. Attainment
+from Section 1 then makes the gap strict. The exact condition
+for strictness can be written
+\[
+\frac1{\ell(-\lambda)\ell(\lambda)}
+ +\sum_j\frac{\lambda}
+   {\gamma_j(\lambda-\gamma_j)\ell'(-\gamma_j)\ell(\gamma_j)}
+ >1 .
+\]
+As $\lambda\downarrow0$, the first term is $1+O(\lambda^2)$
+by analyticity and $\ell(0)=1$. The sum has a strictly
+positive term of order $\lambda$ for every zero. This proves
+strict gain for every such service law at sufficiently small
+positive output rates, even with arbitrary no-feedback codes.
+
+For the explicit equal mixture of rate-one and rate-two
+exponentials, $\gamma_1=4/3$. At $\lambda=1/4$ the candidate
+survival at zero is $2065/2052>1$, proving strictness at that
+rate. At $\lambda=1/3$ the same calculation gives
+$161/162<1$, so the weak entropy bound matches full feedback
+in this case. The marginal-entropy argument alone provides no
+operational equality at that rate.
 
 ## Verification
 
