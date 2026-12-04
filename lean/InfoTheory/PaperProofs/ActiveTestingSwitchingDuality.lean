@@ -106,6 +106,20 @@ public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.FixedP
 public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.FixedPrefixCleanupDrift
 public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.FixedPrefixCleanupTail
 
+public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.FixedOperationalAsymptotics
+public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.FixedPrefixStageClock
+public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.FixedPrefixStageCost
+public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.FixedPrefixStageConfiguration
+public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.FixedPrefixStageLanding
+public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.FixedPrefixStageProgress
+public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.FixedPrefixStageInvariant
+public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.FixedPrefixStageBounds
+public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.FixedPrefixStageInitial
+public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.FixedPrefixStageExit
+public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.FixedPrefixStageCleanup
+public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.FixedPrefixStageAbortBound
+public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.FixedPrefixLaunchStageBounds
+
 /-!
 # Lean proofs for "Two-Regime Chernoff--KL Duality and the Exact Double-Logarithmic
 # Switching Law for Active Sequential Hypothesis Testing"
@@ -872,6 +886,50 @@ run_cmd do
       ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.FixedPrefixPlan.cleanupEntryBelow_slice,
       ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.FixedPrefixPlan.cleanup_survival_tail,
       ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.FixedChernoffBasis.exists_launchGoodEvent_exponential,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.FixedChernoffBasis.fixedExcess_upper_of_operational_family,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.FixedChernoffBasis.fixedExcess_bounded_of_operational_family,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.FixedChernoffBasis.fixedExcess_two_action_limit_of_operational_family,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.FixedPrefixPlan.phaseAValid_initialMode,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.FixedPrefixPlan.phaseAPosition_advanceMode,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.FixedPrefixPlan.phaseAValid_observedMode,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.FixedPrefixPlan.phaseAPosition_observedMode,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.FixedPrefixPlan.epochEntry_eq_of_mode_zero,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.FixedPrefixPlan.mode_stage_before_stop,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.FixedPrefixPlan.observedMode_at_good_epochExit,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.FixedPrefixPlan.epochExit_le_stop,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.FixedPrefixPlan.epochEntry_eq_previous_exit,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.FixedPrefixPlan.monitor_good_inside_epoch,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.FixedPrefixPlan.stage_transition_cost_bound,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.exists_fixedPrefixStageConfiguration,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.exists_minimumHamiltonianList,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.FixedPrefixPlan.stageAction_mem_core,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.FixedPrefixPlan.stageAction_injOn,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.FixedPrefixPlan.stageAction_surj_core,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.FixedPrefixPlan.actual_stage_landing,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.FixedPrefixPlan.advanceMode_to_stage_succ,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.FixedPrefixPlan.advanceMode_to_later_stage_zero,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.FixedPrefixPlan.stage_position_identifies_epoch,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.FixedPrefixPlan.observedStage_has_beginning,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.FixedPrefixPlan.observedStage_time_inside_epoch,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.FixedPrefixPlan.previous_live_stage_exit,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.FixedPrefixPlan.epochMonitorGood_of_exit,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.FixedPrefixPlan.previous_epoch_in_stage,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.FixedPrefixPlan.earlier_epochs_in_stage,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.FixedPrefixPlan.previous_stage_end,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.FixedPrefixPlan.epoch_start_margins,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.FixedPrefixPlan.actual_stageStart_interval,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.FixedPrefixPlan.observedStage_active_above_target,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.FixedPrefixPlan.actual_firstStage_entry,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.FixedPrefixPlan.stageExit_le_stop,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.FixedPrefixPlan.stageEntry_le_exit,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.FixedPrefixPlan.stageExit_slice,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.FixedPrefixPlan.mode_between_stageEntry_and_exit,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.FixedPrefixPlan.epochEntry_le_stageEntry_add,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.FixedPrefixPlan.stageExit_le_stageEntry_add,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.FixedPrefixPlan.cleanupEntry_after_lateStage,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.FixedChernoffBasis.launchStageBad_probability_le,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.FixedChernoffBasis.launchPullCount_mono,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.FixedChernoffBasis.launch_stage_and_cleanupEntry_bounds,
       ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.restrict_compProd_left] do
     let axioms ← Lean.collectAxioms result
     let extra := axioms.filter fun ax => !#[``propext, ``Classical.choice, ``Quot.sound].contains ax
