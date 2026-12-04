@@ -6,7 +6,7 @@ category: source-coding
 review_rounds: 2
 last_reviewed: 2026-12-03
 verdict_summary: "Lean verifies Lemma 3's exact information–transport identity and inequality, the weighted smooth score approximation of Lemma 4, both conclusions of Lemma 5, and the passage from pointwise to uniform overhead. The pointwise high-rate law remains open in Lean."
-next_steps: "Instantiate the converse on near-infimal couplings, then close the forward Gaussian smoothing and short-time transport arguments."
+next_steps: "Prove the forward Gaussian smoothing and short-time transport upper construction, and apply the rate-infimum converse and uniformization."
 tags: [rate-distortion-perception, fisher-information, wasserstein-barycenter, optimal-transport, shannon-lower-bound, gaussian-extremality]
 ---
 
@@ -748,7 +748,7 @@ integrals unchanged.
 | Lemma 4 · Compact smooth gradient approximation | `compact_score_gradient_approximation` | MATCH |
 | Lemma 5 · Universal MMSE drift | `sobolev_posterior_drift` | MATCH |
 | Theorem 1 · Forward Gaussian gap | — | NONE |
-| Theorem 2 · High-rate law | `pointwise_converse_of_posterior_drift` and `pointwise_overhead_to_uniform` verify two implications. | NONE |
+| Theorem 2 · High-rate law | `perceptual_rate_gap_pointwise_converse` proves the pointwise lower coefficient at the actual constrained infimum once it is finite and its gap above the Shannon lower bound vanishes. `pointwise_overhead_to_uniform` gives the uniformization. | NONE |
 | Corollary 1 · Gaussian minimality | `gaussian_density_of_fisher_trace_equality` verifies the equality density. The overhead limit remains. | NONE |
 | Theorem 3 · Geodesic localization | — | NONE |
 | Theorem 4 · Barycenter stationarity | — | NONE |
@@ -765,12 +765,17 @@ infimum over feasible couplings directly, and the normalized Taylor
 limit uses the verified weighted relative-entropy comparison, so these
 results require no additional optimal coupling selection premise.
 
-**Remaining effort.** Approximately 3,500–6,450 Lean lines. First
-instantiate the finite-distortion bound and Lemma 5 on near-infimal
-couplings, including selection when the infimum is unattained. The
-opposite pointwise bound and Theorem 1 require Gaussian smoothing,
+The converse at the constrained infimum selects joint laws within
+$D^2$ of the infimum without requiring attainment. They satisfy the two
+actual budgets. The finite-distortion bound and Lemma 5 yield the lower
+coefficient after the selection error is divided by $D$. This reduction
+uses only eventual feasibility by finite-information laws and a
+vanishing unnormalized gap for the rate infimum.
+
+**Remaining effort.** Approximately 3,300–6,200 Lean lines. The
+pointwise upper bound and Theorem 1 require Gaussian smoothing,
 entropy/Fisher derivatives, and a short-time transport construction.
-The hardest independent step remains the (o(t)) transport expansion
+The hardest independent step remains the $o(t)$ transport expansion
 for the forward Gaussian posterior marginal under (A2). Build the
 heat-flow and Fisher identities first, then derive the constructive
 upper bound and the unrestricted near-optimal drift in Theorem 2.
@@ -785,3 +790,9 @@ All 77 explicit axiom reports used only standard axioms. The numbered
 statements, 169 frozen locks, standalone source, isolated site build, and
 Tectonic checks for errors, undefined references or citations, and
 overfull boxes all passed.
+
+**Rate-infimum replay.** The final umbrella build completed 6,775 jobs.
+Individual `lake env leanchecker` replays exited zero on
+`SobolevPosteriorDrift`, `NearInfimalConverse`, and the umbrella. All
+79 explicit axiom reports used only standard axioms, and all 169 frozen
+locks passed.
