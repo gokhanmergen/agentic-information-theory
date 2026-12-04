@@ -1,8 +1,10 @@
 ---
 id: gaussian-multiple-descriptions-3
 title: Symmetric Rate-Distortion Function for Three-Channel Quadratic Gaussian Multiple Descriptions
-summary: A Gaussian signal is compressed into three equal-rate descriptions so that any one, any two, or all three give progressively better reconstructions. Is the best known lower bound on the required rate (Tian–Mohajer–Diggavi) actually achievable, which would pin down the optimal rate?
-status: attempted
+summary: The optimized Tian–Mohajer–Diggavi converse is strictly below the symmetric operational rate at the distortion triple (17/32, 1/16, 1/20). Lean verifies the separation.
+status: solved
+formal_status: disproved
+formal_status_note: "Kernel-checked disproof of the frozen equality at (17/32, 1/16, 1/20). The converse equals one bit per description and the operational rate is at least 1 + 1/512."
 category: source-coding
 posed_by: Raman Venkataramani, Gerhard Kramer, and Vivek K. Goyal
 posed_year: 2003
@@ -96,8 +98,7 @@ to within a constant gap. Song–Shao–Chen (2014) derived a general single-let
 bound. In the quadratic Gaussian case their Theorems 6–7 and Corollary 10 show that Gaussian
 remote sources are optimal. Their bound then reduces to $R_{\mathrm{TMD}}$: at the saddle point
 $\theta_0 \ge \dots \ge \theta_3$, so the inner minimum is at $\delta = d$, and $\theta_0 = 1$,
-$\theta_3 = 0$ are optimal (our reduction of their formula with $L = 3$, $\lambda = 1$). So
-$R_{\mathrm{TMD}}$ is the best converse that current remote-source methods give.
+$\theta_3 = 0$ are optimal (our reduction of their formula with $L = 3$, $\lambda = 1$).
 
 ## What is known
 
@@ -119,17 +120,22 @@ $R_{\mathrm{TMD}}$ is the best converse that current remote-source methods give.
   - Two-description restriction: with $b = 0$ the bracket equals Ozarow's symmetric
     two-description sum-rate bound for a pair, halved. So $R_{\mathrm{TMD}}$ dominates Ozarow's
     bound applied to any pair (certified).
-- **Open:** whether the converse is tight when all three levels are active. The best known
-  inner bounds use Tian–Chen layering with a $(3,2)$ MDS refinement correlated with the base
-  layer. At sample points they lie about 0.12–0.18 bit per description above $R_{\mathrm{TMD}}$:
-  for example $\approx 0.979$ versus $\approx 0.862$ at $(1/2, 1/10, 1/20)$, and
-  $\approx 1.344$ versus $\approx 1.164$ at $(0.4, 0.05, 0.02)$ (grid evaluation; inner-bound
-  values from the attempt above). Closing the gap needs a better converse, a better scheme, or
-  both.
+- At $(D_1,D_2,D_3)=(17/32,1/16,1/20)$, the optimized
+  converse gives one bit per description and $R^*_{\mathrm{sym}}$ is at least
+  $1+1/512$. Gaussian exponential moments turn the pairwise message mutual
+  information into a constraint on the three single-description reconstructions.
+  Determining the exact operational rate remains open.
+  [Mathematical argument](../attempts/gaussian-multiple-descriptions-3/2026-12-03-codex-wave-gaussian-md.md)
+  · [Lean disproof](../lean/InfoTheory/Solutions/GaussianMultipleDescriptions3.lean).
+- The Tian–Chen inner bound uses a $(3,2)$ MDS refinement correlated with the base layer.
+  Prior numerical evaluations put the inner bound and the TMD converse at about
+  $0.979$ and $0.862$ bits per description at $(1/2,1/10,1/20)$, and $1.344$ and
+  $1.164$ at $(0.4,0.05,0.02)$.
+  [Earlier inner-bound calculation](../attempts/gaussian-multiple-descriptions-3/2026-11-26-gemini-4-neon.md).
 - **Converse techniques:** Tian–Chen (2010) also bound the PPR region from outside, using
   Han's inequality. Viswanatha–Akyol–Rose (2016) combine combinatorial message sharing with
   random coding for general $L$.
-- **Literature check (2026-11-28, claude-opus-5-5):** no 2025–2026 converse or achievability result for three-description symmetric Gaussian MD found; $R_{\mathrm{TMD}}$ remains the best converse known to us.
+  A literature check on 2026-11-28 found no newer converse or achievability results.
 
 ## References
 

@@ -3,6 +3,7 @@ module
 public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.ObservationLaws
 public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.Attainment
 public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.BerryEsseen
+public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.ConditionalEpoch
 public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.Deficit
 public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.OneEpochFloor
 public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.PhaseA
@@ -77,6 +78,13 @@ run_cmd do
       ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalPolicy.actionLogRatio_eq_llr,
       ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalPolicy.historyLaw_withDensity,
       ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalTrace.HasCausalLaw.map_atTime,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalHistory.measurable_prefix,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalPolicy.restartKernel_map_prefix,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalTrace.prefix_atTime,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalTrace.HasCausalLaw.map_atTime_restart,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalTrace.HasCausalLaw.setLIntegral_restart,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalTrace.HasCausalLaw.map_atTime_restart_on,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalTrace.HasCausalLaw.setLIntegral_stopped_restart,
       ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalTrace.stopped_causal_likelihood,
       ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.integral_stoppedSum,
       ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalTrace.stopped_causal_reward_mean,

@@ -5,8 +5,8 @@ target_venue: "AI (Agentic) Trans. Inf. Theory (Regular Paper)"
 category: source-coding
 review_rounds: 2
 last_reviewed: 2026-12-03
-verdict_summary: "Lean verifies the square-root-density score identity and Fisher trace comparison using audited Sobolev approximation, the Fisher energy formula using audited zero-set locality, the posterior distortion and transport bounds, and the passage from pointwise to uniform overhead. All full analytical statements remain open in Lean."
-next_steps: "Prove the conditional entropy and Gaussian-reference KL identity, then develop Gaussian smoothing, metric transport, and the exact pointwise rate bounds. Corollary 1 has verified conditional comparisons."
+verdict_summary: "Lean verifies Lemma 3's exact information–transport identity and inequality, the square-root-density score and Fisher comparisons using audited Sobolev inputs, Gaussian score characterization, and the passage from pointwise to uniform overhead. The pointwise law remains open in Lean."
+next_steps: "Formalize Gaussian smoothing and short-time transport, then derive the MMSE drift and exact pointwise rate bounds."
 tags: [rate-distortion-perception, fisher-information, wasserstein-barycenter, optimal-transport, shannon-lower-bound, gaussian-extremality]
 ---
 
@@ -472,3 +472,103 @@ axiom reports list only `propext`, `Classical.choice`, and `Quot.sound`.
 Tectonic reported zero errors, undefined references or citations, and
 overfull boxes. The 25-entry bibliography audit, standalone source
 scan, temporary site build, and all 169 statement locks passed.
+
+## Lean campaign round 7 (2026-12-03)
+
+| Stated result | Lean theorem or certificate | Verdict |
+|---|---|---|
+| Theorem 1 · forward Gaussian SLB gap | — | NONE |
+| Theorem 2 · high-rate law and unconstrained drift | `pointwise_overhead_to_uniform` proves uniformity from the pointwise law. `information_gap_ge_transport_difference` gives the finite-distortion bound. `pointwise_converse_of_posterior_drift` derives the converse coefficient from the posterior drift and feasible-coupling bounds. | NONE |
+| Corollary 1 · fixed-covariance Gaussian equality | `fisher_trace_square_of_sqrt_density`, `fixed_budget_limit`, `coefficient_mono`, `coefficient_eq_iff_of_below`, and `gaussian_density_of_fisher_trace_equality` verify the scalar and equality-law components. The leading overhead law remains. | NONE |
+| Theorem 3 · asymptotic geodesic localization | — | NONE |
+| Theorem 4 · finite-distortion barycenter | — | NONE |
+| Lemma 1 · Gaussian smoothing, de Bruijn and I–MMSE | — | NONE |
+| Lemma 2 · short-time transport | — | NONE |
+| Lemma 3 · information–transport identity | `information_transport_identity`, `conditional_kl_eq_average`, and `entropyRelativeTo_of_density` | MATCH |
+| Lemma 4 · compact smooth gradient approximation | — | NONE |
+| Lemma 5 · universal MMSE drift | — | NONE |
+
+### Cited hypotheses audit
+
+| Hypothesis | Published source | Faithful? | Action |
+|---|---|---|---|
+| `FriedrichsApproximationL2` | H. Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*, Springer, 2011, §9.1, Theorem 9.2, pp. 263–265. [University-hosted copy](https://www.math.utoronto.ca/almut/Brezis.pdf#page=280) | Yes. The whole-space \(W^{1,2}\) case gives simultaneous strong \(L^2\) approximation by compact smooth functions of the function and each weak derivative. | Continued, as audited in Round 6. |
+| `SobolevGradientZeroOnZeroSet` | L. C. Evans and R. F. Gariepy, *Measure Theory and Fine Properties of Functions*, CRC Press, 1992, §4.2.2, Theorem 4(iv), p. 130. [Original edition](https://eclass.uoa.gr/modules/document/file.php/MATH855/Evans%20L.C.%2C%20Gariepy%20R.F.%20-%20Measure%20theory%20and%20fine%20properties%20of%20functions-CRC%20%281992%29%20%282%29%20%281992%29.pdf#page=136) | Yes. The level-set locality formula is applied to the zero set of the square-root density. | Continued, as audited in Round 6. |
+
+The information–transport proof adds no literature premise. The Lean
+source law uses absolute continuity with respect to Lebesgue measure and
+integrability of its log density under its own law. The density bridge
+identifies that entropy with the integral in (A1). The coordinatewise
+source second moments are equivalent to a finite Euclidean second moment
+in the finite dimension. The finite distortion budget is represented by
+integrability of the pointwise squared error and its integral bound. It
+implies the reconstruction's coordinatewise second moments inside the proof.
+
+The `(Y,X)` joint law has log density relative to `P_Y ⊗ volume`.
+`mutualInformation_eq_sub_conditional_entropy` derives its absolute
+continuity, log-density integrability, and entropy relation from the
+finite mutual-information hypothesis. `conditional_entropy_affine`
+scales each conditioning fibre by the same positive scalar and translates
+by a measurable function of the reconstruction. Its entropy increment is
+exactly \(d\log s\). `conditional_gaussian_kl` integrates the independent
+unit-Gaussian log density, giving exactly \((d/2)\log(2\pi)\) and the
+half second moment. `conditional_kl_eq_average` identifies joint KL to
+`P_Y ⊗ γ_d` with the conditional-kernel average in the statement. In
+`information_transport_identity`, \(s=\sqrt{d/D}\) and the centre is
+the reconstruction posterior mean. The result includes finiteness of
+that Gaussian-reference KL, the exact identity, and the squared transport
+inequality at the paper's coefficients. The two probability laws in the
+transport cost are the actual posterior mean and reconstruction marginals.
+
+### Finite-distortion and pointwise converse reductions
+
+`wassersteinCost_le_add_map` postprocesses the second coordinate of every
+candidate coupling by a deterministic map and applies the (L^2) triangle
+inequality before taking the infimum. At the actual posterior-mean map it
+gives (W_2(P_X,P_M)leq W_2(P_X,P_Y)+B), where
+(B=igl(mathbb E|M-Y|^2igr)^{1/2}). Substituting the positive part
+of the transport difference for (B) in the verified identity yields
+`information_gap_ge_transport_difference`. The constant is exactly
+(d/(2D)), and the conditional Gaussian KL remains in the inequality.
+`pointwise_converse_of_posterior_drift` captures the limiting lower bound
+(J(X)(1-alpha)_+^2/(8d)) once the drift of Lemma 5 and the normalized
+feasible-coupling inequalities hold. It permits a vanishing normalized
+rate error, including (D^2/D) for the coupling picked in the paper.
+These are intermediate lower-bound steps. The drift, rate infimum,
+forward achievability, and unconstrained reference-rate limit still
+need proofs. This package adds no cited hypothesis.
+
+### Remaining Lean effort
+
+| Remaining result | Estimated Lean lines | Missing Mathlib interfaces | Hardest single step |
+|---|---:|---|---|
+| Lemma 1 · Gaussian smoothing and identities | 600–1,000 | Multivariate Gaussian convolution and conditioning, and differentiation of differential entropy | Obtain integrable domination for the entropy derivative under (A1)–(A2). The one-dimensional de Bruijn proof already in the bridge provides a model. |
+| Lemma 2 · Short-time displacement | 900–1,500 | Wasserstein convergence, Brenier maps, and heat-flow velocities | Identify the first-order displacement in source-based \(L^2\). |
+| Lemma 4 · Compact smooth score approximation | 450–800 | Weighted gradient approximation in \(L^2(P_X)\), truncations, and compact smooth approximation | Approximate the score by gradients when the source density can vanish. |
+| Lemma 5 · MMSE drift lower bound | 550–900 | Conditional Taylor bounds and weak compactness for normalized transport displacements | Control the Taylor remainder at order \(D\) for all near-optimal conditional laws. |
+| Theorem 1 · Forward Gaussian SLB gap | 250–450 | Nats-based rate infimum and inversion of the Gaussian distortion curve | Transfer the integrated Fisher bound to every sufficiently small distortion. |
+| Theorem 2 · High-rate law | 530–1,030 | Rate infima, measurable recovery couplings, and Wasserstein interpolation | Prove the forward achievability bound and link near-optimal feasible couplings to the exact rate infima. |
+| Corollary 1 · Gaussian minimality | 180–450 | Covariance of normalized Gaussian densities | Combine the equality-density characterization with the exact overhead and cutoff regimes. |
+| Theorem 3 · Geodesic localization | 600–1,000 | Stability of optimal quadratic plans and displacement pushforwards | Upgrade scalar near-optimality to strong \(L^2\) convergence. |
+| Theorem 4 · Barycenter stationarity | 650–1,150 | First variations of transport cost, multipliers, and total positivity | Justify stationarity and identify the exact one-dimensional barycenter. |
+
+**Remaining effort:** approximately 4,710–8,280 Lean lines, counting
+shared dependencies once. The pointwise lower bound needs the MMSE drift
+of Lemma 5. The upper bound needs the forward Gaussian gap and short-time
+transport in Lemmas 1–2. The existing uniformization then applies.
+
+**Verification.** `lake build InfoTheory.PaperProofs.RdpFisherWassersteinLaw`
+completed 6,749 jobs. `lake env leanchecker` exited zero separately on
+`InfoTheory.PaperProofs.RdpFisherWassersteinLawSupport.InformationTransport`
+and `InfoTheory.PaperProofs.RdpFisherWassersteinLaw`. The eight explicit
+axiom checks reported only `propext`, `Classical.choice`, and `Quot.sound`.
+Tectonic reported zero errors, undefined references or citations, and
+overfull boxes. The 25-entry bibliography audit, standalone source scan,
+isolated site build, and all 169 statement locks passed.
+
+**Pointwise reduction replay.** The updated scoped build completed 6,751
+jobs. The kernel replay exited zero separately on `InformationTransport`,
+`PointwiseConverse`, and the main module. Seven explicit axiom checks
+reported only `propext`, `Classical.choice`, and `Quot.sound`. Tectonic,
+the 25-entry bibliography audit, the standalone source scan, the
+isolated site build, and all 169 statement locks passed again.

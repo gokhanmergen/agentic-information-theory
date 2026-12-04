@@ -12,8 +12,9 @@ status: unverified
 The partially asynchronous collision MAC has an exact capacity region
 given by a time-profile optimization. The formula includes the information
 in activity masks and in payload symbols delivered without a collision.
-It gives a halting algorithm for rational ray queries on this family.
-It also shows that for every delay fraction below one half, a sufficiently
+The same characterization and a halting rational ray algorithm
+extend to noisy orthogonal payload channels with visible activities.
+The collision formula also shows that for every delay fraction below one half, a sufficiently
 large collision alphabet gives a strict gain over the totally asynchronous
 region.
 
@@ -63,6 +64,11 @@ B_2(a,b;\delta)&=\int [1-a(t)]b(t+\delta)\,dt.
    \]
    In particular, the $\alpha=1/2$ collapse to the asynchronous
    region is sharp as a universal threshold over finite DM-MACs.
+
+4. **[proved]** The exact time-profile characterization, the
+   rational ray decision procedure, and strict-rate exponential
+   achievability extend to the noisy orthogonal-payload family
+   defined in Section 5.
 
 ## Details
 
@@ -165,7 +171,7 @@ For each activity index of user $i$, draw its unmarked activity
 bits independently with the discrete profile probabilities.
 The activity masks of different indices and users are independent.
 Reserve the first $\ell=\lfloor\gamma n\rfloor$ positions for
-a common probability-one marker across messages, chosen for
+a common marker across messages, chosen for
 each user as $\ell$ independent fair bits and then fixed with
 the codebook. Here $\gamma>0$ is small relative to $1-\alpha$
 and all the rate slack. The marker itself can use idle and active
@@ -320,6 +326,161 @@ At $\alpha\ge1/2$, all relative shifts can be averaged,
 giving equality with the asynchronous region as in the prior
 converse and inner bound.
 
+### 5. Noisy orthogonal payload channels
+
+Consider finite input alphabets of pairs $X_i=(A_i,U_i)$.
+Each $\mathcal A_i$ has at least two activity letters, and
+the payload alphabet for every activity letter is nonempty.
+The output reveals both activity letters and includes
+$(Z_1,Z_2)$, where, for each activity pair $(a_1,a_2)$,
+\[
+P(z_1,z_2\mid a_1,u_1,a_2,u_2)
+ =V_{1,a_1,a_2}(z_1\mid u_1)V_{2,a_1,a_2}(z_2\mid u_2).
+\]
+The side channels may be noisy and may depend arbitrarily on
+both activity letters. Write $p_i(t)$ for a measurable profile
+of joint laws on $X_i$, $q_i(t)$ for its activity marginal, and
+$r_{i,a}(t)$ for its conditional payload law at activity $a$,
+with arbitrary choices when $q_i(t)(a)=0$. For an opposing
+activity letter $c$, let
+\[
+G_{i,c}(p)=\sum_{a}q_i(a)
+          I\bigl(r_{i,a};V_{i,(A_i=a,A_{-i}=c)}\bigr).
+\]
+The rate rectangle of the profile pair has intercepts
+\[
+\int H(q_i(t))\,dt+
+\min_{|\delta|\le\alpha}\sum_c
+  \int G_{i,c}(p_i(t))q_{-i,c}(t+\delta)\,dt,\qquad i=1,2.
+\tag{1}
+\]
+For user 2 this uses the negative of the relative shift used
+for user 1, which preserves the shift band. The collision
+channel is in this class: its noiseless split output records
+the two activities and recodes a collision as two payload
+erasures.
+
+**Converse.** At an individual coordinate with independent
+inputs, apply the chain rule to its full output conditional
+on $X_{-i}$. The activity term is $H(A_i)$ by independence.
+Given activities and $X_{-i}$, the opposing side-channel
+output has a fixed distribution independent of the target
+input and its own side-channel output. The remaining
+information is exactly $\sum_c q_{-i,c}G_{i,c}(p_i)$.
+Thus the per-delay Fano inequalities yield the discrete
+version of (1). The step-profile interpretation is valid at
+every shift between consecutive grid points because products
+of cell heights have affine overlap there.
+
+Each $G_{i,c}$ is continuous and concave on the entire
+probability simplex. Indeed its summands are the perspectives
+$q_i(a)I(r_{i,a},V_{i,a,c})$ of concave mutual information
+functions. They extend continuously at $q_i(a)=0$ by the
+boundedness of mutual information. An effective uniform
+continuity modulus can also be obtained from its identity as
+$H(Z_i\mid A_i)-H(Z_i\mid A_i,U_i)$ for a fixed opposing
+letter, using the finite-alphabet entropy modulus on the
+joint outputs and a linear row entropy term.
+
+For the weak-* limit take all coordinates of each finite
+probability vector simultaneously. The integrated payload
+term at a delay interval $I$ is a sum of terms
+$\int G_{i,c}(p_i(t))K_I q_{-i,c}(t)\,dt$.
+The second factor converges uniformly along weak-*
+convergent sequences as in Section 1, and is nonnegative
+and Lipschitz. For a fixed nonnegative Lipschitz weight $v$,
+$\int v(t)G_{i,c}(p_i(t))\,dt$ is upper semicontinuous.
+For proof replace $v$ by its averages on a fine fixed
+partition, costing at most the uniform approximation error
+times $\|G_{i,c}\|_\infty$. Jensen's inequality with the
+nonnegative cell weights allows replacing $p_i$ by its cell
+averages for an upper bound. Those averages converge under
+weak-* convergence, and their entropy and mutual information
+integrals with the weights converge to the stated limit as
+the partition is refined. This proves the required weighted
+upper semicontinuity, along with the same conclusion for the
+activity entropy. Interval constraints pass to the limit
+and then yield single-shift constraints by continuity of
+translation. The argument also proves the profile union is
+closed.
+
+**Achievability.** Approximate the profiles in $L^1$ by
+finite rational step profiles. The changes in (1) vanish
+uniformly over shifts: for the payload use uniform continuity
+of $G_{i,c}$, boundedness and the $L^1$ error on the opponent's
+translated activity weights. For a fixed finite partition the
+sampled rational profiles give uniformly accurate Riemann sums
+over all the frozen delays, as in Section 2.
+
+The same marker scheme uses any two activity letters per
+sender and the same proof handles incorrect alignments.
+Generate activity masks from their categorical product
+distributions. The self-information packing proof applies
+with an entropy loss of at most $\ell\log_2|\mathcal A_i|$
+at the marked positions. Conditional on the generated masks,
+generate an independent payload book for each activity index
+from the product of the profile's conditional payload laws for
+that mask. At marked positions choose any payload admissible
+for the marked letter. Distinct payload words within an
+activity book are independent conditional on the masks.
+
+With the actual start and activity index as a genie, decode
+one user's payload using its own $Z_i$ and the two visible
+activity streams. This is the same payload test the operational
+decoder uses when the preceding marker and activity decisions
+are correct. Discard positions meeting either user's markers.
+At each other position with activity pair $(a,c)$ and intended
+payload law $r$, use the information density
+\[
+\log_2\frac{V_{i,a,c}(z\mid u)}
+                 {\sum_{\tilde u}r(\tilde u)V_{i,a,c}(z\mid\tilde u)}.
+\]
+It is defined on the support of the reference mixture,
+which contains the true outputs. Terms with a zero numerator
+contribute a zero likelihood ratio for a competitor.
+For the true word, these scores are independent over the
+positions in the ensemble conditional on message indices and
+markers. As with the collision erasure count, distinct
+positions use distinct phase coordinates even if a neighboring
+message repeats. Each score is bounded on the true support
+uniformly in $n$, since the finitely many side channels and
+conditional profile distributions are fixed. Their expected
+sum is the per-delay payload integral times $n$, with $o(n)$
+discretization error and $O(\ell)$ loss for the discarded
+positions. A fixed threshold below this mean has exponentially
+small missed-hit probability by Hoeffding. Conditional on the
+output and actual activity masks, the exponentiated score of
+an independent payload competitor has expectation one, by
+the choice of denominator. Markov and the union bound give
+exponentially small false-hit probability below the threshold
+rate. Choose $\ell/n$ sufficiently small compared with the
+rate slack and $1-\alpha$. The same exact-message restriction
+and sum over the polynomially many delay pairs gives a
+deterministic code of exponentially small uniform average error.
+Closure yields all rectangles (1).
+
+**Effective computation.** The step-profile grid gives
+convergent lower bounds exactly as for collision. In the
+upper net, for each $c$, replacing $q_{-i,c}$ by its cell
+averages changes $K_I q_{-i,c}$ pointwise by at most $2/m$.
+For the resulting 2-Lipschitz nonnegative weight $v$, compare
+$\int vG_{i,c}(p_i)$ to $\int v G_{i,c}(P_m p_i)$.
+Replacing $v$ by its cell averages costs at most
+$2\|G_{i,c}\|_\infty/m$. With the cell-average weight, Jensen
+bounds the first expression by the second, and this second
+expression is unchanged by restoring the weight because
+$G_{i,c}(P_m p_i)$ is already constant on each cell.
+Thus the one-sided error margin, summed over $c$, can be
+taken to be $4|\mathcal A_{-i}|\log_2|\mathcal Z_i|/(m|I|)$
+for a normalized interval. The activity entropy only increases
+under coarse averaging. Compute the upper optimum with these
+margins on the same $m=t^2$ cells and bins of width $1/t$;
+the effective modulus of $G_{i,c}$ justifies finite-mesh
+optimization. The weak-* argument with weighted upper
+semicontinuity shows convergence to (1) exactly as in
+Section 3. This gives a halting ray algorithm for rational
+instances of the stated channel family, including noisy channels.
+
 ## Verification
 
 The converse and construction use the same frozen block windows
@@ -388,4 +549,7 @@ problem. The general computability proposition remains open.
   The matched contiguous-delay work above gives general converse
   or different decoder models. The capacity formula here matches
   the earlier converse for the collision family and supplies
-  effective upper as well as lower approximations.
+  effective upper as well as lower approximations. I also
+  searched for “asynchronous multiple access visible activity
+  orthogonal payload capacity” and found no profile
+  characterization for the noisy family in Section 5.

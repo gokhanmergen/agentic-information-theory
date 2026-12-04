@@ -1,4 +1,4 @@
-import InfoTheory.PaperProofs.RdpFisherWassersteinLawSupport.ConditionalDistortion
+import InfoTheory.PaperProofs.RdpFisherWassersteinLawSupport.PointwiseConverse
 import InfoTheory.PaperProofs.RdpFisherWassersteinLawSupport.GaussianScoreEquality
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Algebra.Order.Floor.Semiring
@@ -13,9 +13,11 @@ The profile estimates here apply to `J = E[‖s_X(X)‖²]` and
 `K = Tr(Σ⁻¹)` once the analytic inequality `K ≤ J` and the
 high-rate law for the source are available. They isolate the scalar
 monotonicity, equality range, and the two distinct critical budgets
-in Corollary 1. `ConditionalDistortion` proves the posterior energy
-splitting, the normalized residual moment, and the quadratic transport
-upper bound used in Lemma 3 and the pointwise converse.
+in Corollary 1. `InformationTransport` proves the conditional entropy
+and Gaussian-reference KL calculations, the exact identity in Lemma 3,
+and its quadratic transport inequality. `PointwiseConverse` uses the deterministic
+posterior map to sharpen the finite-distortion bound and derives the coefficient
+of the pointwise converse from the asymptotic posterior drift.
 -/
 
 open Filter Set
@@ -278,6 +280,20 @@ end InfoTheory.PaperProofs.RdpFisherWassersteinLaw
 
 run_cmd do
   for result in [
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.reconstruction_memLp_of_finite_distortion,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.reconstructionPosteriorMean_factors,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.wassersteinCost_le_add_map,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.rootWassersteinCost_toReal,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.information_gap_ge_transport_difference,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.pointwise_converse_of_posterior_drift,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.entropyRelativeTo_map_scale,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.conditional_entropy_affine,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.log_standardGaussianDensity,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.mutualInformation_eq_sub_conditional_entropy,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.conditional_gaussian_kl,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.conditional_kl_eq_average,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.entropyRelativeTo_of_density,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.information_transport_identity,
       ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.conditional_distortion_decomposition,
       ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.reconstruction_distortion_decomposition,
       ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.scaled_reconstruction_residual_moment,
