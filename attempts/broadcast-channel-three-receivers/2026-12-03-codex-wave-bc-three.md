@@ -24,9 +24,9 @@ $$
 \{(u,v)\ge0:u\le h(p_1\star\tau)-h(p_1),\ v\le1-h(p_3\star\tau)\}.
 $$
 
-1. **[proved]** Every achievable triple satisfies $R_2\le C_2$ and, for $b=F_{p_2}^{-1}(1-R_2)$,
-   $$\big((R_1-b)_+,(R_3-b)_+\big)\in\mathcal D_{p_1,p_3}.$$
-   In particular $R_2=C_2$ implies $(R_1,R_3)\in\mathcal D_{p_1,p_3}$. At $R_2=C_2$, $R_3=C_3$ one necessarily has $R_1=0$.
+1. **[proved]** Every achievable triple satisfies $R_2\le C_2$. For $b=F_{p_2}^{-1}(1-R_2)$, there are nonnegative $d_1,d_3$ with $d_1+d_3\le b$ such that
+   $$\big((R_1-d_1)_+,(R_3-d_3)_+\big)\in\mathcal D_{p_1,p_3}.$$
+   Equivalently, $(R_1,R_3)$ lies in the Minkowski sum of $\mathcal D_{p_1,p_3}$ and the nonnegative simplex of radius $b$ in the sum norm. In particular $R_1+R_3\le C_1+b$, and $R_2=C_2$ implies $(R_1,R_3)\in\mathcal D_{p_1,p_3}$. At $R_2=C_2$, $R_3=C_3$ one necessarily has $R_1=0$.
 2. **[proved]** Assume in addition $p_1\le p_2\le p_3$. For every $\tau\in[0,1/2]$ satisfying $p_1\star\tau\le p_2$, the triple
    $$
    \big(h(p_1\star\tau)-h(p_1),\ C_2,\ 1-h(p_3\star\tau)\big)
@@ -44,19 +44,23 @@ $$n^{-1}H(Y_2^n\mid M_2)\ge F_{p_2}(n^{-1}H(X_2^n\mid M_2)).$$
 For a finite conditioning variable this follows by applying the vector lemma in each fiber, then using convexity of $F_{p_2}$ and averaging. The function is continuous and strictly increasing with image $[h(p_2),1]$ for $p_2<1/2$. This gives $R_2\le C_2$ and
 $$\limsup_n n^{-1}H(X_2^n\mid M_2)\le b.$$
 
-Give $Z=(M_2,X_2^n)$ to receivers 1 and 3. With this information receiver 1 can read its output as $A^n=X_3^n\oplus N_1^n$, and receiver 3 reads $B^n=X_3^n\oplus N_3^n$. Couple them so $B^n=A^n\oplus E^n$, with $E_i$ independent Bernoulli of parameter $(p_3-p_1)/(1-2p_1)$, independent of $(N_1^n,X_2^n,X_3^n,M_1,M_2,M_3)$. The decoding error for each intended receiver is preserved under this coupling. Message independence and conditioning on the extra vector give
-$$
-H(M_1\mid M_3,Z)\ge\log_2|M_1|-H(X_2^n\mid M_2),\qquad
-H(M_3\mid Z)\ge\log_2|M_3|-H(X_2^n\mid M_2).
-$$
-There is no requirement that the remaining messages stay independent after the genie. Applying Fano with the enlarged conditioning and using that both input vectors are fixed by all three messages gives
+Give $Z=(M_2,X_2^n)$ to receivers 1 and 3. With this information receiver 1 can read its output as $A^n=X_3^n\oplus N_1^n$, and receiver 3 reads $B^n=X_3^n\oplus N_3^n$. Couple them so $B^n=A^n\oplus E^n$, with $E_i$ independent Bernoulli of parameter $(p_3-p_1)/(1-2p_1)$, independent of $(N_1^n,X_2^n,X_3^n,M_1,M_2,M_3)$. The decoding error for each intended receiver is preserved under this coupling. Message independence gives the following exact costs of conditioning on the extra vector:
 $$
 \begin{aligned}
-n^{-1}(\log_2|M_1|-H(X_2^n\mid M_2))&\le n^{-1}H(A^n\mid M_3,Z)-h(p_1)+o(1),\\
-n^{-1}(\log_2|M_3|-H(X_2^n\mid M_2))&\le 1-n^{-1}H(B^n\mid M_3,Z)+o(1).
+H(M_1\mid M_3,Z)&=\log_2|M_1|-n d_{1,n},&
+nd_{1,n}&=I(M_1;X_2^n\mid M_2,M_3),\\
+H(M_3\mid Z)&=\log_2|M_3|-n d_{3,n},&
+nd_{3,n}&=I(M_3;X_2^n\mid M_2).
 \end{aligned}
 $$
-Apply conditional Mrs. Gerber again from $A^n$ to $B^n$. Since $H(A^n\mid M_3,Z)/n\in[h(p_1),1]$, write it as $h(p_1\star\tau_n)$ with $\tau_n\in[0,1/2]$. The entropy of $B^n$ conditional on the same variables is then at least $n h(p_3\star\tau_n)$, by associativity of binary convolution. A convergent subsequence of $\tau_n$ now proves Claim 1, including on the closed capacity region by continuity of the bounds. At $R_3=C_3$ and $b=0$, the strict increase of $h(p_3\star\tau)$ forces $\tau=0$.
+The two nonnegative costs sum to $H(X_2^n\mid M_2)/n$ by the chain rule and determinism of the encoder. There is no requirement that the remaining messages stay independent after the genie. Applying Fano with the enlarged conditioning and using that both input vectors are fixed by all three messages gives
+$$
+\begin{aligned}
+n^{-1}\log_2|M_1|-d_{1,n}&\le n^{-1}H(A^n\mid M_3,Z)-h(p_1)+o(1),\\
+n^{-1}\log_2|M_3|-d_{3,n}&\le 1-n^{-1}H(B^n\mid M_3,Z)+o(1).
+\end{aligned}
+$$
+Apply conditional Mrs. Gerber again from $A^n$ to $B^n$. Since $H(A^n\mid M_3,Z)/n\in[h(p_1),1]$, write it as $h(p_1\star\tau_n)$ with $\tau_n\in[0,1/2]$. The entropy of $B^n$ conditional on the same variables is then at least $n h(p_3\star\tau_n)$, by associativity of binary convolution. Extract a joint convergent subsequence of $(d_{1,n},d_{3,n},\tau_n)$ in $[0,1]^2\times[0,1/2]$. Its limits satisfy the two rate inequalities and $d_1+d_3\le b$. The equivalent Minkowski form follows from the downward closure of $\mathcal D_{p_1,p_3}$. The bound stays valid on the closed capacity region by the same compactness argument and continuity. Since $h(p_1\star\tau)\le h(p_3\star\tau)$ for every $\tau$, the maximum sum on $\mathcal D_{p_1,p_3}$ is $C_1$, attained at $\tau=1/2$. At $R_3=C_3$ and $b=0$, the strict increase of $h(p_3\star\tau)$ forces $\tau=0$.
 
 ### Matching code on the specified part of the face
 
