@@ -356,7 +356,8 @@ theorem entropyRelativeTo_of_density (f : InfoTheory.Density d) (hf : Measurable
   simp_rw [g, ENNReal.toReal_ofReal (f.nonneg _), smul_eq_mul, InfoTheory.diffEntropy, hform,
     integral_neg]
 
-private theorem reconstruction_memLp_of_distortion
+/-- A finite quadratic reconstruction error transfers source square integrability to the reconstruction. -/
+theorem reconstruction_memLp_of_finite_distortion
     (μ : Measure β) (X Y : β → Fin d → ℝ) (hX : Measurable X) (hY : Measurable Y)
     (hx : ∀ i, MemLp (fun z => X z i) 2 μ)
     (hdist : Integrable (fun z => squaredError (X z) (Y z)) μ) (i : Fin d) :
@@ -372,7 +373,8 @@ private theorem reconstruction_memLp_of_distortion
   funext z
   exact (sub_add_cancel (Y z i) (X z i)).symm
 
-private theorem posterior_factors (μ : Measure β) (X Y : β → Fin d → ℝ) :
+/-- A measurable version of the coordinatewise posterior expectation as a function of the reconstruction. -/
+theorem reconstructionPosteriorMean_factors (μ : Measure β) (X Y : β → Fin d → ℝ) :
     ∃ m : (Fin d → ℝ) → Fin d → ℝ, Measurable m ∧
       reconstructionPosteriorMean μ X Y = m ∘ Y := by
   have hi (i : Fin d) : StronglyMeasurable[MeasurableSpace.comap Y inferInstance]
@@ -435,14 +437,14 @@ theorem information_transport_identity {d : ℕ} (hd : 0 < d)
   let ν := μ.map Y
   let ξ := μ.map X
   have hpm : Measurable p := hY.prodMk hX
-  have hy := reconstruction_memLp_of_distortion μ X Y hX hY hx hdist
+  have hy := reconstruction_memLp_of_finite_distortion μ X Y hX hY hx hdist
   have : IsProbabilityMeasure joint := (Measure.isProbabilityMeasure_map_iff hpm.aemeasurable).mpr inferInstance
   have : IsProbabilityMeasure ν := (Measure.isProbabilityMeasure_map_iff hY.aemeasurable).mpr inferInstance
   have : IsProbabilityMeasure ξ := (Measure.isProbabilityMeasure_map_iff hX.aemeasurable).mpr inferInstance
   have hξ : joint.map Prod.snd = ξ := Measure.map_map measurable_snd hpm
   obtain ⟨hjbase, hjent, hvent⟩ :=
     mutualInformation_eq_sub_conditional_entropy joint ν ξ hξ hac hp hinfo
-  obtain ⟨m, hm, hmcomp⟩ := posterior_factors μ X Y
+  obtain ⟨m, hm, hmcomp⟩ := reconstructionPosteriorMean_factors μ X Y
   have hM : Measurable M := by
     change Measurable (reconstructionPosteriorMean μ X Y)
     rw [hmcomp]
