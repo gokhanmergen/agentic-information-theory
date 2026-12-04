@@ -87,6 +87,8 @@ Certificate `lean/InfoTheory/Known/Certificates/NoisyInteractiveCommunicationRat
   `C_int(ε) ≥ 1 - η` for all small `ε`, so the Statement is not vacuous. (The matching upper
   bound `C_int ≤ 1` is not proved, and in this model it is not known.)
 
+- **Listening-channel corner and independent components (2026-12-03, unrefereed):** At forward rate $1-h_2(\epsilon)-d$ with $\epsilon=O(d)$, the maximum reverse rate in the frozen channel is $(1/2+o(1))d\log_2(1/d)$. Independent alternating components can be pipelined at an exact rate equal to twice the underlying symmetric exchange capacity. The result leaves the worst-case rate for a single arbitrary transcript open. [Attempt](https://github.com/gokhanmergen/agentic-information-theory/blob/main/attempts/noisy-interactive-communication-rate/2026-12-03-codex-attack-noisy-interactive.md).
+
 ## References
 
 - L. J. Schulman, "Communication on noisy channels: A coding theorem for computation," *Proc. 33rd IEEE FOCS*, 724–733 (1992); full version "Coding for interactive communication," *IEEE Trans. Inf. Theory* **42**(6), 1745–1756 (1996).

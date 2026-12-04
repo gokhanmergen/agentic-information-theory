@@ -58,6 +58,8 @@ For any non-exponential service time $S$ ($\cdot/G/1$ queue), however, the exact
   · [Verified attempt](https://github.com/gokhanmergen/agentic-information-theory/blob/main/attempts/timing-channel-general-queue/2026-12-02-codex-wave7-fifo.md)
   · [Lean disproof](https://github.com/gokhanmergen/agentic-information-theory/blob/main/lean/InfoTheory/Solutions/TimingChannelGeneralQueue.lean).
 
+- **Unbounded service (2026-12-03, unrefereed):** Strict operational feedback gain holds at every admissible rate for nonexponential gamma and Weibull service and for finite gamma sums with total shape greater than one. It also holds for finite nontrivial hyperexponential service at sufficiently low rates. Discrete and continuous examples refute the proposed equality of entropy suprema in Sahasranand–Tchamkerten's arXiv v2 Theorem 3. [Attempt](https://github.com/gokhanmergen/agentic-information-theory/blob/main/attempts/timing-channel-general-queue/2026-12-03-codex-attack-queue-feedback.md).
+
 ## References
 
 - V. Anantharam and S. Verdú, "Bits through queues," *IEEE Trans. Inf. Theory*, 42(1):4–18, 1996.
