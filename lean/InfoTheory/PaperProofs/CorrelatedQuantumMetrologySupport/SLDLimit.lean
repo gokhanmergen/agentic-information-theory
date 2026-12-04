@@ -18,6 +18,22 @@ private theorem traceMul_re_tendsto {J : Type*} {l : Filter J}
   simp only [Matrix.trace, Matrix.diag_apply, Matrix.mul_apply]
   exact tendsto_finsetSum _ (fun i _ => tendsto_finsetSum _ (fun j _ => (hr i j).mul_const (X j i)))
 
+/-- The variational objective of a fixed Hermitian observable passes
+through entrywise convergence without a rank condition on the limit. -/
+theorem sldObjective_le_of_pointwise_limit {J : Type*} {l : Filter J} [l.NeBot]
+    (ρ A : J → Matrix ι ι ℂ) (σ B X : Matrix ι ι ℂ) (hX : X.IsHermitian)
+    (hr : ∀ i j, Tendsto (fun m => ρ m i j) l (𝓝 (σ i j)))
+    (ha : ∀ i j, Tendsto (fun m => A m i j) l (𝓝 (B i j))) (c : ℝ)
+    (h : ∀ᶠ m in l, (ρ m).PosSemidef ∧
+      ∃ M, IsSLD (ρ m) (A m) M ∧ sldInformation (ρ m) M ≤ c) :
+    sldObjective σ B X ≤ c := by
+  have ht : Tendsto (fun m => sldObjective (ρ m) (A m) X) l (𝓝 (sldObjective σ B X)) :=
+    ((traceMul_re_tendsto A B X ha).const_mul 2).sub (traceMul_re_tendsto ρ σ (X*X) hr)
+  have hc : ∀ᶠ m in l, sldObjective (ρ m) (A m) X ≤ c := h.mono (by
+    rintro m ⟨hm,M,hsld,hM⟩
+    exact ((sld_variational hm hsld).2 ⟨X,hX,rfl⟩).trans hM)
+  exact le_of_tendsto ht hc
+
 /-- The QFI of a finite state and tangent limit is bounded by any
 eventually uniform upper bound on the approximating QFI values. -/
 theorem sld_information_le_of_pointwise_limit {J : Type*} {l : Filter J} [l.NeBot]
@@ -27,15 +43,10 @@ theorem sld_information_le_of_pointwise_limit {J : Type*} {l : Filter J} [l.NeBo
     (h : ∀ᶠ m in l, (ρ m).PosSemidef ∧
       ∃ M, IsSLD (ρ m) (A m) M ∧ sldInformation (ρ m) M ≤ c) :
     sldInformation σ L ≤ c := by
-  have ht : Tendsto (fun m => sldObjective (ρ m) (A m) L) l (𝓝 (sldObjective σ B L)) :=
-    ((traceMul_re_tendsto A B L ha).const_mul 2).sub (traceMul_re_tendsto ρ σ (L*L) hr)
-  have hc : ∀ᶠ m in l, sldObjective (ρ m) (A m) L ≤ c := h.mono (by
-    rintro m ⟨hm,M,hsld,hM⟩
-    exact ((sld_variational hm hsld).2 ⟨L,hb.1,rfl⟩).trans hM)
   have hz := sld_objective_gap (X := L) hb
   simp only [sub_self, sldInformation, Matrix.zero_mul, Matrix.mul_zero, Matrix.trace_zero, Complex.zero_re] at hz
   change sldInformation σ L - sldObjective σ B L = 0 at hz
   rw [sub_eq_zero.mp hz]
-  exact le_of_tendsto ht hc
+  exact sldObjective_le_of_pointwise_limit ρ A σ B L hb.1 hr ha c h
 
 end InfoTheory.PaperProofs.CorrelatedQuantumMetrology

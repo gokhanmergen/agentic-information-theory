@@ -71,7 +71,7 @@ This paper resolves these questions completely in the high-rate regime $D \to 0^
   \end{equation}
   where $(u)_+ := \max(u, 0)$. The critical zero-overhead perception threshold is therefore $P_{\crit}(D) := \frac{D^2}{4d^2} J(X)$, and every unconstrained rate--distortion minimizer $P_{\hat{X}_{\RD}(D)}$ satisfies the sharp drift lower bound $\liminf_{D\to 0^+} D^{-2} W_2^2(P_X, P_{\hat{X}_{\RD}(D)}) \ge \frac{J(X)}{4d^2}$.
   \item \emph{Universal Gaussian minimality at fixed covariance (Corollary~\ref{cor:gaussian}):} Via the multivariate Cram\'er--Rao inequality $J(X) \ge \Tr(\Sigma^{-1})$, we prove that among all smooth sources on $\R^d$ with fixed covariance matrix $\Sigma \succ 0$, the Gaussian source $\mathcal{N}(\mu,\Sigma)$ minimizes the leading high-rate perceptual overhead for every quadratic budget scaling. The minimizer is unique below the Gaussian critical scaling.
-  \item \emph{Asymptotic geodesic localization and the Fix--Rose dichotomy (Theorem~\ref{thm:barycenter}):} For every $\alpha \in [0, 1)$ and every family of $o(D)$-near-optimal RDP couplings at $P = \alpha^2 P_{\crit}(D)$, the reconstruction marginal $P_{\hat{X}_D}$ concentrates at normalized $W_2$-scale $o(D)$ around the score-displacement pushforward $\nu_\alpha(D) := (\Id + \frac{\alpha D}{2d} s_X)_\# P_X$, the smooth forward-MMSE interpolant $\tilde{\mu}_\alpha(D)$, and the exact McCann $W_2$-barycenter $\tilde{\mu}_\alpha^{\mathrm{McCann}}(D)$ between $P_X$ and $P_{M_{D/d}(Y_{D/d})}$ (which coincides with $\tilde{\mu}_\alpha(D)$ in $d = 1$). Crucially, for half-line or non-deconvolvable sources such as Gamma($k=4$), the unconstrained RD minimizer $P_{\hat{X}_{\RD}(D)}$ is discrete by the Fix--Rose phenomenon~\cite{Fix78,Rose94} and can satisfy $W_2^2(P_X, P_{\hat{X}_{\RD}(D)}) \gg P_{\crit}(D)$; our theory and numerics reveal that the optimal RDP marginal still localizes around the \emph{smooth} barycenter $\tilde{\mu}_\alpha(D)$ while naive interpolation with the discrete $P_{\hat{X}_{\RD}(D)}$ incurs $O(1)$ relative $W_2$-error.
+  \item \emph{Asymptotic geodesic localization and the Fix--Rose dichotomy (Theorem~\ref{thm:barycenter}):} For every $\alpha \in [0, 1)$ and every family of $o(D)$-near-optimal RDP couplings at $P = \alpha^2 P_{\crit}(D)$, the reconstruction marginal $P_{\hat{X}_D}$ concentrates at normalized $W_2$-scale $o(D)$ around the score-displacement pushforward $\nu_\alpha(D) := (\Id + \frac{\alpha D}{2d} s_X)_\# P_X$, the smooth forward-MMSE interpolant $\tilde{\mu}_\alpha(D)$, and the exact McCann $W_2$-barycenter $\tilde{\mu}_\alpha^{\mathrm{McCann}}(D)$ between $P_X$ and $P_{M_{D/d}(Y_{D/d})}$ (which coincides with $\tilde{\mu}_\alpha(D)$ in $d = 1$). Crucially, for scalar half-line sources such as Gamma($k=4$), the unconstrained RD minimizer $P_{\hat{X}_{\RD}(D)}$ is discrete by the Fix--Rose phenomenon~\cite{Fix78,Rose94} and can satisfy $W_2^2(P_X, P_{\hat{X}_{\RD}(D)}) \gg P_{\crit}(D)$; our theory and numerics reveal that the optimal RDP marginal still localizes around the \emph{smooth} barycenter $\tilde{\mu}_\alpha(D)$ while the experiments show a larger relative $W_2$-error for interpolation with the discrete $P_{\hat{X}_{\RD}(D)}$ over the tested range.
   \item \emph{Non-asymptotic Euler--Lagrange barycenter theorem (Theorem~\ref{thm:el}):} At any finite $(D, P)$ with Lagrangian multipliers $(\lambda, \nu)$ and absolutely continuous optimal marginal $P_{\hat{X}^*}$, diffeomorphic pushforward perturbations yield the exact identity $\hat{X}^* = \frac{\lambda}{\lambda+\nu}\E[X \mid \hat{X}^*] + \frac{\nu}{\lambda+\nu} T(\hat{X}^*)$ a.s., where $T$ is the Brenier map pushing $P_{\hat{X}^*}$ to $P_X$. In one dimension, total positivity of the quadratic Schr\"odinger kernel implies that $P_{\hat{X}^*}$ is \emph{globally} the exact McCann $W_2$-barycenter of $P_X$ and its own posterior-mean law $P_{\E[X\mid \hat{X}^*]}$.
 \end{enumerate}
 
@@ -194,15 +194,11 @@ For every $c \in [0, \frac{\Tr(\Sigma^{-1})}{4d^2})$ (in particular, for $c = 0$
 \end{corollary}
 
 \begin{remark}[Formal verification]
-Supplementary Lean~4 proofs verify Lemmas~\ref{lem:smooth}--\ref{lem:drift},
-Theorems~\ref{thm:slb} and~\ref{thm:main}, the fixed-covariance comparison
-in Corollary~\ref{cor:gaussian}, and the stationarity equation in
-Theorem~\ref{thm:el}. They use classical Sobolev approximation and zero-set
-locality~\cite{Brezis11,EvansGariepy92}, the positive-time entropy derivative
-and its endpoint~\cite{Rioul11}, and optimal-map, entropy
-subdifferential, and heat-flow results~\cite{AmbrosioGigliSavare05,MatthesMcCannSavare09}.
-Formalization remains for geodesic localization and the exact
-one-dimensional Gibbs barycenter.
+Supplementary Lean~4 proofs cover Theorems~\ref{thm:slb}--\ref{thm:el},
+Lemmas~\ref{lem:smooth}--\ref{lem:drift}, and
+Corollary~\ref{cor:gaussian}. They use classical Sobolev
+results~\cite{Brezis11,EvansGariepy92}, entropy identities~\cite{Rioul11},
+and optimal transport theorems~\cite{AmbrosioGigliSavare05,MatthesMcCannSavare09,Santambrogio15}.
 \end{remark}
 
 Next, we characterize the optimal reproduction marginal $P_{\hat{X}_D}$ in Wasserstein-2 space. For $\alpha \in [0, 1]$ and $D > 0$, define three canonical smooth interpolants:
@@ -227,7 +223,7 @@ Moreover, for any $o(D)$-near-optimal unconstrained RD family $(X, \hat{X}_{\RD}
 \end{theorem}
 
 \begin{remark}[The Fix--Rose Discreteness Dichotomy]\label{rem:fix_rose}
-\emph{Not formally verified.} Why does Theorem~\ref{thm:barycenter} localize $P_{\hat{X}_D}$ around the \emph{smooth} forward-MMSE barycenter $\tilde{\mu}_\alpha(D)$ rather than unconditionally around the classical geodesic $\mu_\alpha^{\RD}(D)$ to $P_{\hat{X}_{\RD}(D)}$? By classical results of Fix~\cite{Fix78} and Rose~\cite{Rose94}, whenever a continuous source fails backward Gaussian deconvolvability (notably any source supported on a half-line such as $\mathrm{Gamma}(k=4)$), the exact unconstrained minimizer $P_{\hat{X}_{\RD}(D)}$ is purely discrete. Collapsing continuous probability mass onto isolated atoms introduces an additional quantization transport cost that can make $W_2^2(P_X, P_{\hat{X}_{\RD}(D)})$ strictly exceed $P_{\crit}(D)$ (as observed numerically in Section~\ref{sec:numerics}, where the ratio is $2.6$--$4.0$ on $\mathrm{Gamma}(k=4)$). Yet imposing any active $W_2$-perception budget $P < P_{\crit}(D)$ immediately regularizes the optimal marginal back onto the smooth geodesic $\tilde{\mu}_\alpha(D)$, while at $P = P_{\crit}(D)$ the smooth MMSE law $P_{M_{D/d}(Y_{D/d})}$ already achieves $R_{P_X}(D,\infty) + o(D)$ without discrete atoms.
+\emph{Not formally verified.} For scalar sources, Rose~\cite[Thm.~3]{Rose94} proves that the unconstrained reproduction is purely discrete whenever the Shannon lower bound is strictly below the rate--distortion function. The earlier result of Fix~\cite{Fix78} covers half-line examples such as $\mathrm{Gamma}(k=4)$. In higher dimensions, the support obstruction in Rose's vector analysis allows non-point singularities~\cite[Sec.~V]{Rose94}. For the scalar example, transport to isolated atoms can increase $W_2^2(P_X,P_{\hat{X}_{\RD}(D)})$ above $P_{\crit}(D)$, as illustrated by the ratios $2.6$--$4.0$ in Section~\ref{sec:numerics}. At fixed $\alpha<1$, Theorem~\ref{thm:barycenter} gives $o(D)$ Wasserstein proximity to the smooth forward-MMSE reference. At $P=P_{\crit}(D)$, Theorem~\ref{thm:main} gives an $o(D)$ overhead for the constrained rate.
 \end{remark}
 
 Finally, we record a global, non-asymptotic characterization of optimal RDP couplings at finite $(D, P)$ in arbitrary dimension $d \ge 1$.
@@ -241,7 +237,7 @@ and has an absolutely continuous reproduction law $P_{\hat{X}^*} \in \mathcal{P}
 \begin{equation}\label{eq:el_eq}
   \hat{X}^* \;=\; \frac{\lambda}{\lambda + \nu}\,\E[X \mid \hat{X}^*] \;+\; \frac{\nu}{\lambda + \nu}\,T(\hat{X}^*).
 \end{equation}
-Furthermore, in dimension $d = 1$, if $P_X$ is non-degenerate and the optimal conditional law $P_{X|\hat{X}^*}$ solves the quadratic entropic optimal transport problem with Gibbs kernel $e^{-\lambda(x-\hat{x})^2}$ (so that $P_{X|\hat{X}^*=y}$ has the same support as $P_X$ and $\frac{dP_{X|\hat{X}^*=y_2}}{dP_{X|\hat{X}^*=y_1}}(x) \propto e^{2\lambda(y_2-y_1)x}$ for $P_{\hat{X}^*}$-a.e.\ $y_1 < y_2$), then $m(y) := \E[X \mid \hat{X}^*=y]$ is strictly increasing and $P_{\hat{X}^*}$ is \emph{globally} the exact McCann $W_2$-barycenter of $P_X$ and $P_{\E[X\mid \hat{X}^*]}$ with weight $\theta = \frac{\lambda}{\lambda + \nu}$.
+Furthermore, in dimension $d = 1$, if $P_X$ is non-degenerate and the optimal conditional law $P_{X|\hat{X}^*}$ solves the quadratic entropic optimal transport problem with Gibbs kernel $e^{-\lambda(x-\hat{x})^2}$ (so that $P_{X|\hat{X}^*=y}$ has the same support as $P_X$ for $P_{\hat{X}^*}$-a.e.\ $y$ and $\frac{dP_{X|\hat{X}^*=y_2}}{dP_{X|\hat{X}^*=y_1}}(x) \propto e^{2\lambda(y_2-y_1)x}$ for $P_{\hat{X}^*}$-a.e.\ $y_1 < y_2$), then $m(y) := \E[X \mid \hat{X}^*=y]$ has a version strictly increasing on a set of full reconstruction measure, and $P_{\hat{X}^*}$ is \emph{globally} the exact McCann $W_2$-barycenter of $P_X$ and $P_{\E[X\mid \hat{X}^*]}$ with weight $\theta = \frac{\lambda}{\lambda + \nu}$.
 \end{theorem}
 
 \section{Proof of Theorem~\ref{thm:slb} and Achievability of Theorem~\ref{thm:main}}\label{sec:achievability}
@@ -643,7 +639,9 @@ By optimality of $(X, \hat{X}^*)$ in~\eqref{eq:rdp_lag},
 \end{equation}
 for all sufficiently small $|\varepsilon|$ of either sign. Dividing by $\varepsilon > 0$ ($\varepsilon \downarrow 0^+$) and $\varepsilon < 0$ ($\varepsilon \uparrow 0^-$) forces the linear coefficient to vanish for every $\xi \in C_c^\infty(\R^d;\R^d)$. By density of $C_c^\infty(\R^d;\R^d)$ in $L^2(P_{\hat{X}^*};\R^d)$, we obtain $\lambda(\hat{X}^* - \E[X\mid \hat{X}^*]) + \nu(\hat{X}^* - T(\hat{X}^*)) = 0$ a.s., which rearranges to~\eqref{eq:el_eq}.
 
-In $d = 1$, for $P_{\hat{X}^*}$-a.e.\ $y_1 < y_2$, the likelihood ratio $\frac{dP_{X|\hat{X}^*=y_2}}{dP_{X|\hat{X}^*=y_1}}(x) = c(y_1, y_2)\,e^{2\lambda(y_2 - y_1)x}$ is strictly increasing in $x$ because $\lambda > 0$, and $P_{X|\hat{X}^*=y_1}$ is non-degenerate since it shares the support of $P_X$. By the monotone likelihood ratio property, $P_{X|\hat{X}^*=y_2}$ strictly first-order stochastically dominates $P_{X|\hat{X}^*=y_1}$, so $m(y) = \E[X \mid \hat{X}^*=y]$ is strictly increasing. Because the 1-D Brenier map $T(y)$ is also non-decreasing, $(T(\hat{X}^*), m(\hat{X}^*))$ is comonotone and therefore an optimal $W_2$-coupling of $P_X$ and $P_{\E[X\mid\hat{X}^*]}$. Hence~\eqref{eq:el_eq} states precisely that $P_{\hat{X}^*}$ is the McCann $W_2$-barycenter of $P_X$ and $P_{\E[X\mid\hat{X}^*]}$ with weight $\theta = \frac{\lambda}{\lambda+\nu}$.
+In $d = 1$, Fubini's theorem gives a reference point $y_0$ such that almost every posterior is an exponential tilt of $P_{X|\hat{X}^*=y_0}$ with slope $2\lambda(y-y_0)$. For $y<y_0$ this follows by inverting the positive likelihood ratio. The likelihood ratio for any two ordered points $y_1<y_2$ in this full-measure set is then $w(x)=c(y_1,y_2)e^{2\lambda(y_2-y_1)x}$ with $c(y_1,y_2)>0$. We may also restrict to points with finite conditional first moment and the same conditional support as $P_X$. Let $m_1$ denote the mean at $y_1$. The integrand $(w(x)-w(m_1))(x-m_1)$ is nonnegative and strictly positive for $x\ne m_1$. Its expectation under the non-degenerate posterior at $y_1$ equals $m(y_2)-m(y_1)>0$, since the tilt is normalized and the centered first moment at $y_1$ vanishes. Thus the posterior mean is strictly increasing on that set.
+
+The scalar optimal map $T$ is nondecreasing on a set of full reconstruction measure~\cite[Lem.~2.8 and Thm.~2.9]{Santambrogio15}. The joint law of $(T(\hat{X}^*),m(\hat{X}^*))$ is therefore supported on the closure of a monotone set, which is still monotone. The same characterization makes this law an optimal quadratic coupling. Equation~\eqref{eq:el_eq} gives its exact displacement interpolation with weight $\theta=\lambda/(\lambda+\nu)$, as claimed.
 \end{IEEEproof}
 
 \section{Numerical Experiments and the Fix--Rose Discreteness Phenomenon}\label{sec:numerics}
@@ -710,7 +708,7 @@ Figure~\ref{fig:universal}(b) and Table~\ref{tab:inter} verify the full intermed
 \begin{figure}[!t]
 \centering
 \includegraphics[width=\textwidth]{fig_fix_rose_barycenter.pdf}
-\caption{(a) On skewed half-line $\mathrm{Gamma}(k=4)$ at $D=0.05$, the unconstrained RD minimizer $q_{\RD}$ develops sharp Fix--Rose discrete spikes, whereas the optimal RDP marginal $q^*$ at $\alpha_{\crit}=0.5$ is completely smooth and visually indistinguishable from the forward-MMSE barycenter $\tilde{\mu}_{0.5}$. (b) Relative $W_2$-error $W_2(q^*,\mu)/\sqrt{P_{\crit}(D)}$ vs.\ $D$ across $\alpha_{\crit} \in \{0.25, 0.50, 0.75\}$: the smooth barycenter $\tilde{\mu}_\alpha$ converges monotonically toward $q^*$, whereas naive interpolation $\mu_\alpha^{\RD}$ with the discrete $q_{\RD}$ incurs $3\times$--$4\times$ larger error.}
+\caption{(a) On skewed half-line $\mathrm{Gamma}(k=4)$ at $D=0.05$, the unconstrained RD minimizer $q_{\RD}$ develops sharp Fix--Rose discrete spikes, whereas the optimal RDP marginal $q^*$ at $\alpha_{\crit}=0.5$ closely follows the forward-MMSE barycenter at the plotted resolution $\tilde{\mu}_{0.5}$. (b) Relative $W_2$-error $W_2(q^*,\mu)/\sqrt{P_{\crit}(D)}$ vs.\ $D$ across $\alpha_{\crit} \in \{0.25, 0.50, 0.75\}$: the relative distance to $\tilde{\mu}_\alpha$ decreases over the tested range, whereas naive interpolation $\mu_\alpha^{\RD}$ with the discrete $q_{\RD}$ incurs $3\times$--$4\times$ larger error.}
 \label{fig:fixrose}
 \end{figure}
 
@@ -718,7 +716,7 @@ Table~\ref{tab:inter} and Fig.~\ref{fig:fixrose} highlight the Fix--Rose phenome
 \begin{itemize}
   \item Because $\mathrm{Gamma}(k=4)$ is supported on $(0,\infty)$, its unconstrained minimizer $q_{\RD}$ exhibits pronounced discrete spikes near $x=0$ (Fig.~\ref{fig:fixrose}(a)), inflating $W_2^2(P_X, q_{\RD}) / P_{\crit}(D)$ to $3.98, 3.27, 2.59$ at $D = 0.1, 0.05, 0.025$.
   \item Nevertheless, at $P = P_{\crit}(D)$ ($\alpha_{\crit} = 1$), the normalized overhead $\frac{8}{D}\Delta R(D, P_{\crit})$ already drops to $0.062, 0.038, 0.021 \to 0$, confirming that $P_{\crit}(D)$---not $W_2^2(P_X, q_{\RD})$---is the universal zero-overhead threshold.
-  \item As predicted by Theorem~\ref{thm:barycenter}, adding an active $W_2$-constraint immediately smooths $q^*$, whose relative $W_2$-distance to the smooth MMSE barycenter $\tilde{\mu}_\alpha$ shrinks monotonically ($0.120 \to 0.104 \to 0.085$ at $\alpha_{\crit}=0.5$), whereas the naive geodesic $\mu_\alpha^{\RD}$ to the discrete $q_{\RD}$ suffers persistent error ($0.36$--$0.56$; Fig.~\ref{fig:fixrose}(b)).
+  \item With an active $W_2$-constraint, the computed relative $W_2$-distance from $q^*$ to the smooth MMSE barycenter $\tilde{\mu}_\alpha$ decreases across the three tested distortions ($0.120 \to 0.104 \to 0.085$ at $\alpha_{\crit}=0.5$), whereas the naive geodesic $\mu_\alpha^{\RD}$ to the discrete $q_{\RD}$ suffers persistent error ($0.36$--$0.56$; Fig.~\ref{fig:fixrose}(b)).
 \end{itemize}
 
 \section{Conclusion and Open Problems}\label{sec:conclusion}

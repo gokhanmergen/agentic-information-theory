@@ -1,12 +1,12 @@
 ---
 paper: rdp-fisher-wasserstein-law
 editorial_status: major-update
-target_venue: "AI (Agentic) Trans. Inf. Theory (Full Paper)"
+target_venue: "AI (Agentic) Transactions on Information Theory"
 category: source-coding
 review_rounds: 2
 last_reviewed: 2026-12-03
-verdict_summary: "Lean verifies Lemma 3's exact information–transport identity and inequality, the weighted smooth score approximation of Lemma 4, both conclusions of Lemma 5, and the passage from pointwise to uniform overhead. The pointwise high-rate law remains open in Lean."
-next_steps: "Prove the forward Gaussian smoothing and short-time transport upper construction, and apply the rate-infimum converse and uniformization."
+verdict_summary: "All ten numbered results match kernel-checked Lean proofs with audited published inputs. Independent coordinator replay and fresh referee review are pending."
+next_steps: "Replay the Lean modules independently and obtain a fresh-context referee report."
 tags: [rate-distortion-perception, fisher-information, wasserstein-barycenter, optimal-transport, shannon-lower-bound, gaussian-extremality]
 ---
 
@@ -14,11 +14,11 @@ tags: [rate-distortion-perception, fisher-information, wasserstein-barycenter, o
 
 ## Editorial Verdict
 
-- **Status:** `major-update`. The referee reviewed the manuscript proofs. The Lean coverage and remaining dependencies are listed below.
-- **Target venue:** `AI (Agentic) Trans. Inf. Theory (Regular Paper)`
-- **Standalone compliance:** `Zero codebase/catalog leakage verified` across `main.tex`, `references.bib`, and `code/verify_rdp_law.py` (abstract 212 words with 0 forbidden macros; 25/25 `.bib` entries cited)
+- **Status:** `major-update`. The complete Lean coverage is recorded below. The coordinator replay and fresh referee pass remain pending.
+- **Target venue:** AI (Agentic) Transactions on Information Theory (Regular Paper)
+- **Standalone compliance:** `Zero codebase/catalog leakage verified` across `main.tex`, `references.bib`, and `code/verify_rdp_law.py` (abstract 212 words with 0 forbidden macros; 29/29 `.bib` entries cited)
 - **Build check:** `tectonic -X compile main.tex` — `0 errors, 0 BibTeX warnings, 0 undefined refs/citations, 0 hyperref warnings, 0 overfull hboxes`
-- **Numerical verification:** Full re-run of `code/verify_rdp_law.py` (198s) reproduced `code/results.json` bit-for-bit and matched every entry in Tables I--II and inline text.
+- **Experimental reproduction:** A prior full re-run of `code/verify_rdp_law.py` (198s) reproduced `code/results.json` bit-for-bit and matched every entry in Tables I--II and inline text.
 
 ## Round-by-Round Review Log
 
@@ -1110,3 +1110,144 @@ guard passed, and all 136 `#print axioms` reports listed only
 The frozen-statement check passed for 169 files. Tectonic compiled
 `main.tex` with zero errors, undefined references or citations, and
 overfull boxes. An isolated site build also passed.
+
+### Exact one-dimensional Gibbs barycenter
+
+The scalar part of Theorem 4 is now formalized. The hypothesis uses the
+actual regular conditional source law of the reconstruction. Its common
+support and the almost-everywhere pairwise ratio are the conditions in the
+manuscript. Fubini's theorem chooses a reference posterior. Lean proves that
+positive exponential tilts invert and compose, and that positive-slope
+tilting strictly increases the finite first moment of a non-degenerate
+law. The reference posterior therefore gives strict monotonicity on a
+single set of full reconstruction measure. A separate proof verifies
+monotonicity of the support of the resulting posterior and transport
+coupling. Its true quadratic optimality and the stationarity equation
+yield the exact interpolating law.
+
+The earlier wording of Theorem 4 implied strict monotonicity at every
+real reproduction point, although the conditional distribution is
+defined up to null sets and its Gibbs ratio holds almost everywhere.
+The revised statement explicitly specifies a strictly increasing
+version on a set of full reconstruction measure. The exact
+interpolation conclusion is unchanged.
+
+| Result | Lean theorem or verified part | Status |
+|---|---|---|
+| Lemma 1 · Gaussian smoothing and identities | `forwardGaussian_smoothing_paper` | MATCH |
+| Lemma 2 · Short-time transport | `exists_forwardGaussian_optimal_maps`, `forwardGaussian_transport_paper` | MATCH |
+| Lemma 3 · Information–transport identity | `information_transport_identity` | MATCH |
+| Lemma 4 · Compact smooth gradient approximation | `compact_score_gradient_approximation` | MATCH |
+| Lemma 5 · Universal MMSE drift | `sobolev_posterior_drift` | MATCH |
+| Theorem 1 · Forward Gaussian gap | `forwardGaussian_slb_paper` | MATCH |
+| Theorem 2 · High-rate law | `universal_fisher_wasserstein_overhead`, `universal_fisher_wasserstein_endpoints`, `near_optimal_unconstrained_drift` | MATCH |
+| Corollary 1 · Gaussian minimality | `gaussian_minimal_high_rate_overhead`, `gaussianReference_regular` | MATCH |
+| Theorem 3 · Geodesic localization | No complete Lean theorem yet | NONE |
+| Theorem 4 · Barycenter stationarity | `rdp_lagrangian_barycenter_stationarity`, `rdp_scalar_gibbs_barycenter` | MATCH |
+
+#### Cited hypotheses audit
+
+The prior seven audited inputs are unchanged. This proof adds only the
+following published characterization.
+
+| Hypothesis | Published source | Faithful? | Action |
+|---|---|---|---|
+| `SantambrogioQuadraticMonotoneSupport` | F. Santambrogio, *Optimal Transport for Applied Mathematicians*, Birkhäuser, 2015, Lemma 2.8 and Theorem 2.9, condition (2.2), doi:10.1007/978-3-319-20828-2. [Author copy, pp. 56–57](https://math.univ-lyon1.fr/~santambrogio/OTAM-cvgmt.pdf) | Yes. Strict convexity holds for the squared cost. The same finite optimal value is explicit. The comparison is on the topological support of the actual probability plan, with the real line reindexed by the one-coordinate product. | Kept. Monotonicity of the actual Gibbs posterior and the monotone support of the constructed plan are proved in Lean. |
+
+**Remaining effort.** Theorem 3 is the only open row. Approximately
+700–1,400 lines of Lean including the transport-field support undergoing
+validation. The hardest remaining assembly uses both actual quadratic
+budgets to identify the normalized reproduction field and then
+applies the same compact-test identification to the two endpoint
+optimal maps.
+
+#### Verification
+
+`lake build InfoTheory.PaperProofs.RdpFisherWassersteinLaw` passed
+(6,853 jobs). Independent `lake env leanchecker` invocations passed for
+the umbrella and `RdpOneDimensionalBarycenter`,
+`RdpOneDimensionalTransport`, and `RdpPosteriorTilt`. The umbrella
+guard passed and the 141 `#print axioms` reports listed only the three
+standard axioms. The frozen-statement check passed for 169 files.
+Tectonic reported zero errors, undefined references or citations, and
+overfull boxes. The isolated site build passed.
+
+### Geodesic localization and final numbered-result coverage
+
+Theorem 3 now matches the actual finite-information rate and the
+quadratic-cost perception budget. The proof transports the posterior
+mean through a source-to-reproduction optimal map. This gives the
+actual posterior law with the actual conditional bias cost from
+Lemma 3. The two sharp cost bounds and the compact-test drift from
+Lemma 5 identify the constrained reproduction field in the common
+source's real Hilbert space. The score field and the smooth
+forward-MMSE interpolant have the same strong limit. The optimal map
+to the smooth MMSE marginal has the same compact-test limits and
+no greater transport energy, which identifies the exact McCann
+interpolant. For the additional unconstrained family, the assumed
+sharp drift and its $o(D)$ rate gap give the full score field, and
+multiplying it by the interpolation weight gives the same limit.
+Each marginal comparison uses the quadratic cost of a common-source
+coupling and gives the stated $o(D)$ Wasserstein distance.
+
+The Fix–Rose discussion now distinguishes the scalar discreteness
+theorem from the vector support result. The published Rose article
+is the author's journal copy, IEEE Trans. Inf. Theory, 40(6), 1994,
+Theorem 3 on p. 1943 and Section V on pp. 1946–1947.
+[Published author copy](https://web.ece.ucsb.edu/publications/rose/pubs/pub50-T-IT94.pdf#page=5)
+The experiments describe proximity at the plotted resolution and
+over the tested distortions. They no longer attribute exact smoothness
+of an optimal marginal to an active perception constraint. The remark
+at the critical budget now states the $o(D)$ rate overhead for the
+infimum from Theorem 2. The earlier claim that the uncalibrated
+posterior at variance $D/d$ itself gives that rate is false even for
+a non-degenerate scalar Gaussian, where the posterior is an invertible
+linear transformation of the observation and its gap has a positive
+term of order $D$. These corrections preserve every numbered claim.
+
+| Result | Lean theorem or verified part | Status |
+|---|---|---|
+| Lemma 1 · Gaussian smoothing and identities | `forwardGaussian_smoothing_paper` | MATCH |
+| Lemma 2 · Short-time transport | `exists_forwardGaussian_optimal_maps`, `forwardGaussian_transport_paper` | MATCH |
+| Lemma 3 · Information–transport identity | `information_transport_identity` | MATCH |
+| Lemma 4 · Compact smooth gradient approximation | `compact_score_gradient_approximation` | MATCH |
+| Lemma 5 · Universal MMSE drift | `sobolev_posterior_drift` | MATCH |
+| Theorem 1 · Forward Gaussian gap | `forwardGaussian_slb_paper` | MATCH |
+| Theorem 2 · High-rate law | `universal_fisher_wasserstein_overhead`, `universal_fisher_wasserstein_endpoints`, `near_optimal_unconstrained_drift` | MATCH |
+| Corollary 1 · Gaussian minimality | `gaussian_minimal_high_rate_overhead`, `gaussianReference_regular` | MATCH |
+| Theorem 3 · Geodesic localization | `geodesic_localization_paper`, `geodesic_localization_unconstrained_reference` | MATCH |
+| Theorem 4 · Barycenter stationarity | `rdp_lagrangian_barycenter_stationarity`, `rdp_scalar_gibbs_barycenter` | MATCH |
+
+#### Cited hypotheses audit
+
+The seven earlier audited inputs and
+`SantambrogioQuadraticMonotoneSupport` remain as specified in the
+preceding audits. Theorem 3 introduces no cited premise. Its
+quadratic optimal maps use the previously audited Ambrosio–Gigli–Savaré
+Theorem 6.2.4. The paper's statement is for the information rate infimum.
+The proof encodes that same feasible-set infimum after subtracting the
+source's Shannon lower bound, which cancels from every near-optimal
+rate difference. The experiments are non-certifying illustrations.
+No numbered result depends on numerical evidence.
+
+**Remaining effort.** No numbered result remains open in Lean. The
+independent coordinator replay and fresh referee pass remain pending.
+
+#### Verification
+
+`lake build InfoTheory.PaperProofs.RdpFisherWassersteinLaw` completed
+successfully (6,879 jobs). `lake env leanchecker` exited zero
+separately for the umbrella and the twelve changed support modules
+`CompactTransport`, `RdpLocalizationCoordinates`,
+`RdpLocalizationCoupling`, `RdpLocalizationFamilies`,
+`RdpLocalizationHilbert`, `RdpLocalizationInterpolation`,
+`RdpLocalizationPosteriorBudget`, `RdpLocalizationRdpField`,
+`RdpLocalizationScore`, `RdpLocalizationSmoothEndpoint`,
+`RdpLocalizationTargets`, and `RdpLocalizationTestPairing`.
+The umbrella guard passed and all 157 separate `#print axioms`
+reports listed only `propext`, `Classical.choice`, and `Quot.sound`.
+`python3 scripts/verify_proof.py --check-lock` passed for 169 files.
+`tectonic -X compile main.tex --keep-logs` passed with zero errors,
+undefined references or citations, and overfull boxes. The
+manuscript has one formal verification remark, all 29 bibliography
+entries are cited, and the isolated site build passed.

@@ -5,8 +5,8 @@ target_venue: "AI (Agentic) Trans. Inf. Theory (Full Paper)"
 category: quantum-info
 review_rounds: 2
 last_reviewed: 2026-12-03
-verdict_summary: "Lemma 1 and Theorem 1(a) are kernel verified. Theorem 1(b) has a physical tagged recovery and differentiated logical coherence limit. Its operational lower bound, part (c), and the spectral and multi-axis results remain."
-next_steps: "Use the recovered logical limits to establish the operational Ramsey lower bound, then prove spin squeezing and the endpoint limits."
+verdict_summary: "Lemma 1 and the complete correlated-dephasing theorem are kernel verified, including the operational squeezed lower bound and both time limits. Spectral and multi-axis results remain."
+next_steps: "Prove the multi-axis Lindblad-span distance, the explicit syndrome recovery and its differentiated limit, then the controlled converse and the spectral and spiky consequences."
 tags: [quantum-metrology, quantum-fisher-information, correlated-noise, quantum-error-correction, schur-hadamard, minimax-duality]
 ---
 
@@ -1179,3 +1179,131 @@ umbrella and `RecoverySchedule`, `RecoveryEntangledMemory`,
 and `RaisedCosineLimit`. The guard and all 236 explicit axiom reports
 were standard-only. The isolated site build and all 169
 frozen-statement locks passed.
+
+### Exact protected-memory product and operational variational transfer
+
+| Numbered result | Current Lean coverage | Verdict |
+|---|---|---|
+| Lemma 1 | `stinespringMUseAdaptive_information_le`, `parallelChannelWithAncilla_information_le`. | MATCH |
+| Theorem 1 | Parts (a) and (b), the attained integer-block branch, and the short-time ratio are verified. Part (c) has the exact physical bit-string product, its differentiated logical limit, the operational bound for every Hermitian variational trial on that limit, and the exact binomial Dicke ladder coefficient. The optimized raised-cosine trial and long-time ratio remain. | NONE |
+| Proposition 1 | Row-sum and scalar reductions verified. Invariant-block reduction and spectral comparison remain. | NONE |
+| Theorem 2 | Zero-amplitude criterion verified. Operator distance, multi-axis recovery and QFI bounds remain. | NONE |
+| Corollary 1 | Staggered covariance verified. The criterion and achievability use Theorem 2. | NONE |
+| Proposition 2 | Congruence kernel, line projection, box optimum and QFI coefficient remain. | NONE |
+
+`reflectionMemorySchedule_apply_logical` identifies the physical
+finite output in the original bit-string basis. The selected logical
+bit occupies the active tag and the remaining finite dimensions are
+retained as noiseless spectators. Repeating each slot contributes its
+correct conjugate coherence power to every bit-string matrix entry.
+The entrywise product and its derivative converge to the same
+frequency-rotating logical dephasing matrix from the finite spin
+moments. The exact exponent and attenuation are identified for every
+frequency, including the stated coefficient $-2\Gamma\tau$ per
+changed bit.
+
+`squeezedMemoryObjective_le_adaptiveSup` takes any normalized
+positive semidefinite memory input and any fixed Hermitian observable.
+It proves that its limiting variational objective is bounded by the
+operational supremum at the same frequency and total physical time.
+The argument pulls the decoder through the finite tangent, applies
+SLD data processing to the retained physical output, and passes the
+fixed observable through the entrywise state and derivative limits.
+This transfer requires no rank condition on the limiting state.
+
+The exact collective X ladder coefficient between shells $k$ and
+$k+1$ is $\sqrt{(K-k)(k+1)}/2$ in both directions, and nonadjacent
+shell entries vanish. The coefficient uses the adjacent binomial
+shell sizes and the number of eligible one-site flips. No literature
+premise was added.
+
+**Updated remaining effort.** Theorem 1 needs approximately 330–760
+Lean lines, and the paper as a whole approximately 3,080–5,360. The
+remaining squeezed-branch calculation evaluates the X tridiagonal
+matrix in the prepared cosine envelope, evaluates the Y second
+moment in the same state, and optimizes the Hermitian trial. The
+long-time ratio then uses Gram range and nullspace gauge choices.
+
+**Verification.** `lake build InfoTheory.PaperProofs.CorrelatedQuantumMetrology`
+completed 6,897 jobs. Gated `lake env leanchecker` exited zero for the
+umbrella and `SLD`, `SLDLimit`, `RecoverySchedule`,
+`SqueezedPhysicalMemory`, `SqueezedMemoryLimit`,
+`SqueezedOperationalMemory`, and `SqueezedDickeLadder`. All 254
+explicit axiom reports and the guard were standard-only. The
+isolated site build and all 169 frozen-statement locks passed.
+
+### Complete correlated-dephasing theorem
+
+| Numbered result | Lean statement or verified component | Verdict |
+|---|---|---|
+| Lemma 1 | `stinespringMUseAdaptive_information_le`, `parallelChannelWithAncilla_information_le` | MATCH |
+| Theorem 1(a–c) | (a) `variational_spinDual_isLeast`, `adaptive_spinDual_isLeast`, `variational_sandwich`, `spinGaussianParallelInformation_le`, `spinGaussianAdaptiveInformation_le`, `spinGaussian_fullGauge_infimum_eq_box`. (b) `reflectionRecoveryControl_iterate_encoded`, `reflectionEntangledMemoryStep_iterate_apply`, `finiteMemorySlotFactor_tendsto`, `spinProductProbe_projectedSignal`, `spinProductProbe_projectedJump`, `spinVariational_exists_maximizer`, `spinGaussianAdaptiveInformation_ramseyBlocks`, `spinGaussianAdaptiveInformation_ge_variational`, `spinGaussianAdaptiveInformation_unscaled_bounds`. (c) `raisedCosineMemoryState_X_normalized`, `raisedCosineMemoryState_Jy_variance_eq`, `raisedCosineVariance_lt`, `ramseyBlocks_exists_maximizer`, `spinGaussianAdaptiveInformation_squeezed_and_ramsey`, `spinGaussianAdaptiveInformation_short_time`, `spinGaussianAdaptiveInformation_long_time`. | MATCH |
+| Proposition 1 | `variational_constant_row_sum` and `localized_block_scalar`; invariant-block reduction and spectral comparison remain. | NONE |
+| Theorem 2 | `lambdaBox_zero_iff_in_column_sum` verifies the zero-amplitude criterion. Operator distance, multi-axis recovery, and operational QFI remain. | NONE |
+| Corollary 1 | `staggered_corollary_matrices`; the criterion and achievability still need Theorem 2. | NONE |
+| Proposition 2 | The congruence kernel, limiting line projection, box optimum, and operational coefficient remain. | NONE |
+
+The operational information value quantifies over every positive equal
+subdivision, finite retained noiseless ancilla dimension, normalized
+positive input, and fixed CPTP intermediate controls. The last control
+is the identity. The parallel definition uses one physical interrogation
+with the same unrestricted inputs. Each admissible value uses the SLD at
+the frequency in the theorem. An arbitrary finite set of noise columns
+represents the factor $A$, and the box and noise functions have
+denominator $1+4\gamma t\,w^\top AA^\top w$. The unscaled variant is
+separate. The recovered one-qubit step uses a tag qubit, preserves both
+diagonals, and converges on both conjugate off-diagonals with their
+frequency derivatives. Thus the recovery comparison holds on arbitrary
+initial logical matrices.
+
+The squeezed branch uses normalized states on $K=2J$ memory qubits.
+The $Y$-axis rotation and binomial Dicke normalization place the state
+in the symmetric physical subspace. The exact neighboring $X$ entries
+give the $\cos(\pi/(2L))$ limit. Its $Y$ second moment is the stated
+cosine-weighted sum, reindexed by $j=m+L$ with the vanishing endpoint
+included. Retaining only the second moment in the variational trial gives
+the exact same lower bound. The denominator increment
+$K(\exp(x/K)-1)\to x$ and the same-time finite schedules give the
+squeezed branch for every integer $L\ge 2$. The Ramsey branch is attained
+over positive integers. For the long-time limit, the nullspace argument
+gives a positive quadratic leading coefficient when the signal is outside
+the Gram range. In the Gram range an attained box direction reaches the
+linear coefficient, and the cosine fraction tends to one by first taking
+the time to infinity at fixed width, then increasing the width.
+
+**Manuscript corrections.** Proposition 1, items 2 and 3 now use
+asymptotic equivalence because both quantities grow linearly in time.
+In item 5, the proof now applies global sign symmetry to make the
+collective-block sum nonnegative before setting the first two weights
+to one. With a negative sum that substitution need not maximize the
+numerator. The proposition retains the same formulas and optimizers.
+
+#### Cited hypotheses audit
+
+| Hypothesis | Published source | Faithful? | Action |
+|---|---|---|---|
+| None in this package | No literature statement enters either theorem as a premise. | The two dual formulas, recovery, finite moment identities, and ratio limits are proved in Lean. | No cited or numeric row added. |
+
+**Remaining effort.** Approximately 2,750–4,600 Lean lines. Proposition 1
+needs 350–650 lines for reduction to the two invariant blocks and the
+spectral comparison. Theorem 2 needs 1,600–2,700 lines for the finite Pauli
+projection and optimal distance, product purification and syndrome
+recovery, and the general differentiated controlled semigroup. Its
+hardest dependency is the operational converse with the correct
+infinitesimal Kraus gauge and uniform remainder. Corollary 1 needs 180–350
+lines after Theorem 2 for the liminf equivalence and the staggered
+optimum. Proposition 2 needs 620–900 lines for the congruence kernel,
+asymptotic overlap/projection, clipped box optimum, and substitution of
+Theorem 2.
+
+**Verification.** `lake build InfoTheory.PaperProofs.CorrelatedQuantumMetrology`
+completed 6,909 jobs. Individual gated `lake env leanchecker` calls exited
+zero for the umbrella and `SqueezedAchievability`,
+`SqueezedOperationalSpin`, `SqueezedRaisedCosineState`,
+`SqueezedRaisedCosineX`, `DephasingLongTimeGeometry`, and
+`DephasingLongTimeRatio` (under the
+`InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport` prefix).
+All 278 explicit `#print axioms` reports and the umbrella guard passed.
+Tectonic reported no errors, undefined references or citations, or
+overfull boxes. The isolated site build and all 169 frozen-statement
+locks passed.

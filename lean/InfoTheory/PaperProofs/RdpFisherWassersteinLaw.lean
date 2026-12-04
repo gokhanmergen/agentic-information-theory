@@ -1,3 +1,5 @@
+import InfoTheory.PaperProofs.RdpFisherWassersteinLawSupport.RdpLocalizationTargets
+import InfoTheory.PaperProofs.RdpFisherWassersteinLawSupport.RdpOneDimensionalBarycenter
 import InfoTheory.PaperProofs.RdpFisherWassersteinLawSupport.RdpBarycenterStationarity
 import InfoTheory.PaperProofs.RdpFisherWassersteinLawSupport.GaussianReferenceSource
 import InfoTheory.PaperProofs.RdpFisherWassersteinLawSupport.ForwardGaussianTransportBias
@@ -39,8 +41,8 @@ of Lemma 4 with the audited Friedrichs input, and `SobolevPosteriorDrift`
 combines it with the compact-test limit and transport estimate for Lemma 5.
 -/
 
-open Filter Set MeasureTheory
-open scoped Topology
+open Filter Set MeasureTheory InformationTheory
+open scoped Topology ContDiff ENNReal
 
 namespace InfoTheory.PaperProofs.RdpFisherWassersteinLaw
 
@@ -485,11 +487,280 @@ theorem gaussian_minimal_high_rate_overhead {d : ℕ} (hd : 0 < d) [Nonempty (Fi
   · intro hlow hhigh
     exact coefficient_between_thresholds hd' hK hc hKJ hlow.le hhigh
 
+private theorem localization_distortion_constraints {d : ℕ}
+    (ξ : Measure (Fin d → ℝ)) (π : ℝ → Measure ((Fin d → ℝ) × (Fin d → ℝ))) (P : ℝ → ℝ)
+    (hfeas : ∀ᶠ D : ℝ in 𝓝[>] 0, π D ∈ feasiblePerceptualJointLaws ξ D (P D)) :
+    ∀ᶠ D : ℝ in 𝓝[>] 0, IsProbabilityMeasure (π D) ∧ (π D).map Prod.fst = ξ ∧
+      Integrable (fun z => squaredError z.1 z.2) (π D) ∧
+      (∫ z, squaredError z.1 z.2 ∂(π D)) ≤ D ∧
+      klDiv ((π D).map (fun z => (z.2,z.1))) (((π D).map Prod.snd).prod ξ) ≠ ⊤ :=
+  hfeas.mono fun _ h => ⟨h.1,h.2.1,h.2.2.1,h.2.2.2.1,h.2.2.2.2.1⟩
+
+/-- The near-optimal reproduction field using the paper's actual
+distortion and perception feasible laws and its actual rate infimum. -/
+theorem constrained_geodesic_field_paper {d : ℕ} (hd : 0 < d) [Nonempty (Fin d)]
+    (hF : FriedrichsApproximationL2 (Fin d))
+    (hD : RioulPositiveTimeDeBruijn d) (hE : RioulGaussianEntropyEndpoint d)
+    (hB : AGSQuadraticOptimalMap d) (hA : AGSLogEntropySubdifferential d)
+    (hV : MatthesMcCannSavareHeatEVI d)
+    (ξ : Measure (Fin d → ℝ)) [IsProbabilityMeasure ξ] (A : ForwardSobolevSource ξ)
+    (hloc : ∀ K : Set (Fin d → ℝ), IsCompact K → ∃ B : ℝ, 0 ≤ B ∧
+      ∀ᵐ x ∂volume, x ∈ K → A.u x ^ 2 ≤ B)
+    {α : ℝ} (hα : 0 ≤ α) (hα₁ : α ≤ 1)
+    (π : ℝ → Measure ((Fin d → ℝ) × (Fin d → ℝ)))
+    (hfeas : ∀ᶠ D : ℝ in 𝓝[>] 0, π D ∈ feasiblePerceptualJointLaws ξ D
+      (α^2 * criticalBudget (d : ℝ) (posteriorFisherEnergy ξ A.score) D))
+    (hnear : Tendsto (fun D => (reconstructionInformationGap (π D) Prod.fst Prod.snd D -
+      perceptualRateGap ξ D (α^2 * criticalBudget (d : ℝ) (posteriorFisherEnergy ξ A.score) D)) / D)
+      (𝓝[>] 0) (𝓝 0)) :
+    ∃ U : ℝ → (Fin d → ℝ) → Fin d → ℝ, (∀ D, Measurable (U D)) ∧
+      ∃ hU₂ : ∀ D i, MemLp (fun x => U D x i) 2 ξ,
+        (∀ᶠ D : ℝ in 𝓝[>] 0, IsQuadraticOptimalPlan ξ ((π D).map Prod.snd)
+          (ξ.map (fun x => (x,U D x)))) ∧
+        Tendsto (fun D => transportDisplacementLp ξ D (U D) A.second_moment (hU₂ D))
+          (𝓝[>] 0) (𝓝 (reconstructionBudgetDisplacement ξ A α)) := by
+  let J := posteriorFisherEnergy ξ A.score
+  let P (D : ℝ) := α^2 * criticalBudget (d : ℝ) J D
+  let c : ℝ := α^2 * (J / (4*(d : ℝ)^2))
+  have hd' : 0 < (d : ℝ) := by exact_mod_cast hd
+  have hJ : 0 < J := weakScore_energy_pos ξ A.second_moment hd A.score (A.hasWeakScore hF) A.score_memLp
+  have hc : 0 ≤ c := by dsimp [c]; positivity
+  have hCap (D : ℝ) : P D = c * D^2 := by unfold P c criticalBudget; ring
+  have hrt : Real.sqrt c = α * Real.sqrt J / (2*(d : ℝ)) := by
+    unfold c
+    rw [Real.sqrt_mul (sq_nonneg α), Real.sqrt_sq hα, Real.sqrt_div hJ.le,
+      Real.sqrt_mul (by norm_num : (0:ℝ) ≤ 4), Real.sqrt_sq hd'.le,
+      show Real.sqrt 4 = 2 by rw [show (4:ℝ) = (2:ℝ)^2 by norm_num, Real.sqrt_sq (by norm_num)]]
+    ring
+  have hcoef : overheadCoefficient (d : ℝ) J c = J / (8*(d : ℝ)) * (1-α)^2 := by
+    unfold overheadCoefficient
+    rw [hrt, show Real.sqrt J - 2 * (d : ℝ) * (α * Real.sqrt J / (2*(d : ℝ))) =
+      (1-α)*Real.sqrt J by field_simp <;> ring,
+      max_eq_left (mul_nonneg (sub_nonneg.mpr hα₁) (Real.sqrt_nonneg _)), mul_pow, Real.sq_sqrt hJ.le]
+    ring
+  have hover : Tendsto (fun D => perceptualOverhead ξ D (P D) / D)
+      (𝓝[>] 0) (𝓝 (J / (8 * (d : ℝ)) * (1-α)^2)) := by
+    have h := fixed_budget_limit hJ hc (perceptualOverhead ξ)
+      (universal_fisher_wasserstein_overhead hd hF hD hE hB hA hV ξ A hloc)
+    rw [hcoef] at h
+    exact h.congr fun D => by rw [hCap D]
+  have hslb := (forwardGaussian_slb_paper hd hF hD hE ξ A).2.1
+  have hGap : Tendsto (fun D => reconstructionInformationGap (π D) Prod.fst Prod.snd D / D)
+      (𝓝[>] 0) (𝓝 (J / (8 * (d : ℝ)) * (1-α)^2)) := by
+    have h := hnear.add (hslb.add hover)
+    simp only [zero_add] at h
+    refine h.congr fun D => ?_
+    change (reconstructionInformationGap (π D) Prod.fst Prod.snd D - perceptualRateGap ξ D (P D)) / D +
+      (unconstrainedRateGap ξ D / D + perceptualOverhead ξ D (P D) / D) = _
+    unfold perceptualOverhead
+    ring
+  have hB₀ := localization_distortion_constraints ξ π P hfeas
+  have hW (ε : ℝ) (hε : 0 < ε) : ∀ᶠ D : ℝ in 𝓝[>] 0,
+      (squaredWassersteinCost ξ ((π D).map Prod.snd)).toReal / D^2 ≤
+        α^2 * (J / (4*(d : ℝ)^2)) + ε := by
+    have hpos : ∀ᶠ D : ℝ in 𝓝[>] 0, 0 < D := self_mem_nhdsWithin
+    filter_upwards [hfeas,hpos] with D hf hD₀
+    have hreal := ENNReal.toReal_mono ENNReal.ofReal_ne_top hf.2.2.2.2.2
+    have hh : 0 ≤ P D := by unfold P criticalBudget; positivity
+    change _ ≤ (ENNReal.ofReal (P D)).toReal at hreal
+    rw [ENNReal.toReal_ofReal hh] at hreal
+    calc
+      _ ≤ P D / D^2 := div_le_div_of_nonneg_right hreal (sq_nonneg D)
+      _ = α^2 * (J / (4*(d : ℝ)^2)) := by unfold P criticalBudget; field_simp <;> ring
+      _ ≤ _ := le_add_of_nonneg_right hε.le
+  exact near_optimal_reconstruction_map_family hd hF hB ξ A hloc π hα hα₁ hB₀ hW hGap
+
+/-- The three normalized Wasserstein limits in Theorem 3. The smooth
+source-return interpolation is the actual forward-MMSE law and the
+McCann interpolation is induced by an actual quadratic optimal map. -/
+theorem geodesic_localization_paper {d : ℕ} (hd : 0 < d) [Nonempty (Fin d)]
+    (hF : FriedrichsApproximationL2 (Fin d))
+    (hD : RioulPositiveTimeDeBruijn d) (hE : RioulGaussianEntropyEndpoint d)
+    (hB : AGSQuadraticOptimalMap d) (hA : AGSLogEntropySubdifferential d)
+    (hV : MatthesMcCannSavareHeatEVI d)
+    (ξ : Measure (Fin d → ℝ)) [IsProbabilityMeasure ξ] (A : ForwardSobolevSource ξ)
+    (hloc : ∀ K : Set (Fin d → ℝ), IsCompact K → ∃ B : ℝ, 0 ≤ B ∧
+      ∀ᵐ x ∂volume, x ∈ K → A.u x ^ 2 ≤ B)
+    {α : ℝ} (hα : 0 ≤ α) (hα₁ : α < 1)
+    (π : ℝ → Measure ((Fin d → ℝ) × (Fin d → ℝ)))
+    (hfeas : ∀ᶠ D : ℝ in 𝓝[>] 0, π D ∈ feasiblePerceptualJointLaws ξ D
+      (α^2 * criticalBudget (d : ℝ) (posteriorFisherEnergy ξ A.score) D))
+    (hnear : Tendsto (fun D => (reconstructionInformationGap (π D) Prod.fst Prod.snd D -
+      perceptualRateGap ξ D (α^2 * criticalBudget (d : ℝ) (posteriorFisherEnergy ξ A.score) D)) / D)
+      (𝓝[>] 0) (𝓝 0)) :
+    ∃ S T G : ℝ → (Fin d → ℝ) → Fin d → ℝ,
+      (∀ t > 0, Measurable (S t) ∧ Measurable (T t) ∧
+        IsQuadraticOptimalPlan ξ (forwardGaussianLaw ξ t) (ξ.map (fun x => (x,S t x))) ∧
+        IsQuadraticOptimalPlan (forwardGaussianLaw ξ t) ξ
+          ((forwardGaussianLaw ξ t).map (fun y => (y,T t y)))) ∧
+      (∀ D > 0, Measurable (G D) ∧
+        IsQuadraticOptimalPlan ξ ((forwardGaussianLaw ξ (D/(d : ℝ))).map
+          (forwardGaussianPosteriorMap ξ (D/(d : ℝ)))) (ξ.map (fun x => (x,G D x)))) ∧
+      Tendsto (fun D => (rootWassersteinCost ((π D).map Prod.snd)
+        (ξ.map (scoreLocalizationMap ξ A α D))).toReal / D) (𝓝[>] 0) (𝓝 0) ∧
+      Tendsto (fun D => (rootWassersteinCost ((π D).map Prod.snd) ((forwardGaussianLaw ξ (D/(d : ℝ))).map
+        (fun y => (1-α) • T (D/(d : ℝ)) y + α • forwardGaussianPosteriorMap ξ (D/(d : ℝ)) y))).toReal / D)
+        (𝓝[>] 0) (𝓝 0) ∧
+      Tendsto (fun D => (rootWassersteinCost ((π D).map Prod.snd)
+        (ξ.map (sourceProjectionInterpolation α (G D)))).toReal / D) (𝓝[>] 0) (𝓝 0) := by
+  obtain ⟨U,hU,hU₂,hUO,hUL⟩ := constrained_geodesic_field_paper hd hF hD hE hB hA hV
+    ξ A hloc hα hα₁.le π hfeas hnear
+  obtain ⟨S,T,hST⟩ := exists_forwardGaussian_optimal_maps hB ξ A
+  have hSm (t : ℝ) (ht : 0 < t) := (hST t ht).1
+  have hTm (t : ℝ) (ht : 0 < t) := (hST t ht).2.1
+  have hSO (t : ℝ) (ht : 0 < t) := (hST t ht).2.2.1
+  have hInv (t : ℝ) (ht : 0 < t) := (hST t ht).2.2.2.2.2
+  have hSmap (t : ℝ) (ht : 0 < t) := quadraticOptimalPlan_map_targets (hSm t ht) (hSO t ht)
+  have hSL := (forwardGaussian_transport_paper hd hF hV hA hD hE ξ A S T hSm hTm hSO hInv).2.1
+  let V := smoothPosteriorOnSource ξ S
+  have hVm (D : ℝ) : Measurable (V D) := smoothPosteriorOnSource_measurable hd ξ A S hSm D
+  have hV₂ (D : ℝ) (i : Fin d) : MemLp (fun x => V D x i) 2 ξ :=
+    smoothPosteriorOnSource_memLp hd ξ A S hSm hSmap D i
+  have hVL := smoothPosteriorOnSource_displacement_limit hd ξ A S hSm hSmap hSL
+  have hν₂ (D : ℝ) (i : Fin d) : MemLp (fun y : Fin d → ℝ => y i) 2 (ξ.map (V D)) :=
+    (memLp_map_measure_iff (measurable_pi_apply i).aestronglyMeasurable (hVm D).aemeasurable).mpr (hV₂ D i)
+  haveI (D : ℝ) : IsProbabilityMeasure (ξ.map (V D)) :=
+    (Measure.isProbabilityMeasure_map_iff (hVm D).aemeasurable).mpr inferInstance
+  choose G hG hGO _ using fun D => hB ξ (ξ.map (V D)) A.ac A.second_moment (hν₂ D)
+  have hG₂ (D : ℝ) (i : Fin d) : MemLp (fun x => G D x i) 2 ξ :=
+    (hν₂ D i).comp_measurePreserving ⟨hG D,quadraticOptimalPlan_map_targets (hG D) (hGO D)⟩
+  let s := A.score
+  have hApprox : ∀ ε > 0, ∃ φ : (Fin d → ℝ) → ℝ, ContDiff ℝ ∞ φ ∧ HasCompactSupport φ ∧
+      (∫ x, squaredError (posteriorTestGradient φ x) (s x) ∂ξ) < ε := by
+    let s' (x : Fin d → ℝ) (i : Fin d) := 2*A.g x i/A.u x
+    change ∀ ε > 0, ∃ φ : (Fin d → ℝ) → ℝ, ContDiff ℝ ∞ φ ∧ HasCompactSupport φ ∧
+      (∫ x, squaredError (posteriorTestGradient φ x) (s' x) ∂ξ) < ε
+    letI : IsProbabilityMeasure (volume.withDensity (fun x => ENNReal.ofReal (A.u x^2))) :=
+      A.density_eq ▸ inferInstance
+    rw [A.density_eq]
+    exact compact_score_gradient_approximation hF A.u A.g A.root_memLp A.gradient_memLp A.weak_gradient hloc
+  have hGL := optimal_transport_same_marginal_score_limit hd ξ s A.score_memLp hApprox A.second_moment
+    V G hVm hG hV₂ hG₂ hGO hVL
+  have hUmap : ∀ᶠ D in 𝓝[>] (0 : ℝ), ξ.map (U D) = (π D).map Prod.snd :=
+    hUO.mono fun D he => quadraticOptimalPlan_map_targets (hU D) he
+  have hpos : ∀ᶠ D : ℝ in 𝓝[>] 0, 0 < D := self_mem_nhdsWithin
+  have hd' : 0 < (d : ℝ) := by exact_mod_cast hd
+  refine ⟨S,T,G,fun t ht => ⟨hSm t ht,hTm t ht,hSO t ht,(hST t ht).2.2.2.1⟩,?_,?_,?_,?_⟩
+  · intro D hD₀
+    let t := D/(d : ℝ)
+    have ht := div_pos hD₀ hd'
+    have hm : ξ.map (V D) = (forwardGaussianLaw ξ t).map (forwardGaussianPosteriorMap ξ t) := by
+      have hh (x : Fin d → ℝ) :
+        V D x = forwardGaussianPosteriorMap ξ t (S t x) := by
+        unfold V smoothPosteriorOnSource
+        simp only [if_pos hD₀,t]
+      change ξ.map (V D) = _
+      rw [funext hh, ← hSmap t ht,Measure.map_map
+        (forwardGaussianPosteriorMap_measurable ξ A.second_moment ht) (hSm t ht)]
+      rfl
+    exact ⟨hG D, hm ▸ hGO D⟩
+  · have hh := wasserstein_localization_of_common_displacement ξ A.second_moment U
+      (fun D => scoreLocalizationMap ξ A α D) (fun D => (hU D).aemeasurable)
+      (scoreLocalizationMap_aemeasurable ξ A α) hU₂ (scoreLocalizationMap_memLp ξ A α)
+      _ hUL (scoreLocalizationMap_displacement_limit ξ A α)
+    exact hh.congr' (hUmap.mono fun D he => by rw [he])
+  · have hh := wasserstein_localization_of_common_displacement ξ A.second_moment U
+      (fun D => sourceProjectionInterpolation α (V D)) (fun D => (hU D).aemeasurable)
+      (fun D => (sourceProjectionInterpolation_measurable α (hVm D)).aemeasurable) hU₂
+      (fun D => sourceProjectionInterpolation_memLp ξ α (V D) A.second_moment (hV₂ D))
+      _ hUL (sourceProjectionInterpolation_score_limit ξ A V hV₂ hVL α)
+    refine hh.congr' ?_
+    filter_upwards [hUmap,hpos] with D he hD₀
+    rw [he, smooth_interpolation_law_eq_source_map hd ξ A S T hSm hTm hSmap hInv α hD₀]
+  · have hh := wasserstein_localization_of_common_displacement ξ A.second_moment U
+      (fun D => sourceProjectionInterpolation α (G D)) (fun D => (hU D).aemeasurable)
+      (fun D => (sourceProjectionInterpolation_measurable α (hG D)).aemeasurable) hU₂
+      (fun D => sourceProjectionInterpolation_memLp ξ α (G D) A.second_moment (hG₂ D))
+      _ hUL (sourceProjectionInterpolation_score_limit ξ A G hG₂ hGL α)
+    exact hh.congr' (hUmap.mono fun D he => by rw [he])
+
+/-- The additional Theorem 3 limit for the exact McCann interpolant
+to an arbitrary near-optimal unconstrained family with sharp drift. -/
+theorem geodesic_localization_unconstrained_reference {d : ℕ} (hd : 0 < d) [Nonempty (Fin d)]
+    (hF : FriedrichsApproximationL2 (Fin d))
+    (hD : RioulPositiveTimeDeBruijn d) (hE : RioulGaussianEntropyEndpoint d)
+    (hB : AGSQuadraticOptimalMap d) (hA : AGSLogEntropySubdifferential d)
+    (hV : MatthesMcCannSavareHeatEVI d)
+    (ξ : Measure (Fin d → ℝ)) [IsProbabilityMeasure ξ] (A : ForwardSobolevSource ξ)
+    (hloc : ∀ K : Set (Fin d → ℝ), IsCompact K → ∃ B : ℝ, 0 ≤ B ∧
+      ∀ᵐ x ∂volume, x ∈ K → A.u x ^ 2 ≤ B)
+    {α : ℝ} (hα : 0 ≤ α) (hα₁ : α < 1)
+    (π ρ : ℝ → Measure ((Fin d → ℝ) × (Fin d → ℝ)))
+    (hfeas : ∀ᶠ D : ℝ in 𝓝[>] 0, π D ∈ feasiblePerceptualJointLaws ξ D
+      (α^2 * criticalBudget (d : ℝ) (posteriorFisherEnergy ξ A.score) D))
+    (hnear : Tendsto (fun D => (reconstructionInformationGap (π D) Prod.fst Prod.snd D -
+      perceptualRateGap ξ D (α^2 * criticalBudget (d : ℝ) (posteriorFisherEnergy ξ A.score) D)) / D)
+      (𝓝[>] 0) (𝓝 0))
+    (hRDfeas : ∀ᶠ D : ℝ in 𝓝[>] 0, ρ D ∈ feasiblePerceptualJointLaws ξ D D)
+    (hRDnear : Tendsto (fun D => (reconstructionInformationGap (ρ D) Prod.fst Prod.snd D -
+      unconstrainedRateGap ξ D) / D) (𝓝[>] 0) (𝓝 0))
+    (hRDdrift : Tendsto (fun D => (squaredWassersteinCost ξ ((ρ D).map Prod.snd)).toReal / D^2)
+      (𝓝[>] 0) (𝓝 (posteriorFisherEnergy ξ A.score / (4*(d : ℝ)^2)))) :
+    ∃ T : ℝ → (Fin d → ℝ) → Fin d → ℝ, (∀ D, Measurable (T D)) ∧
+      (∀ᶠ D : ℝ in 𝓝[>] 0,
+        IsQuadraticOptimalPlan ξ ((ρ D).map Prod.snd) (ξ.map (fun x => (x,T D x)))) ∧
+      Tendsto (fun D => (rootWassersteinCost ((π D).map Prod.snd)
+        (ξ.map (sourceProjectionInterpolation α (T D)))).toReal / D) (𝓝[>] 0) (𝓝 0) := by
+  obtain ⟨U,hU,hU₂,hUO,hUL⟩ := constrained_geodesic_field_paper hd hF hD hE hB hA hV
+    ξ A hloc hα hα₁.le π hfeas hnear
+  let J := posteriorFisherEnergy ξ A.score
+  have hB₀ := localization_distortion_constraints ξ ρ id hRDfeas
+  have hslb := (forwardGaussian_slb_paper hd hF hD hE ξ A).2.1
+  have hGap₀ : Tendsto (fun D => reconstructionInformationGap (ρ D) Prod.fst Prod.snd D / D)
+      (𝓝[>] 0) (𝓝 0) := by
+    have h := hRDnear.add hslb
+    rw [zero_add] at h
+    refine h.congr fun D => ?_
+    rw [← add_div, sub_add_cancel]
+  have hGap : Tendsto (fun D => reconstructionInformationGap (ρ D) Prod.fst Prod.snd D / D)
+      (𝓝[>] 0) (𝓝 (J / (8 * (d : ℝ)) * (1-(1 : ℝ))^2)) := by simpa using hGap₀
+  have hW (ε : ℝ) (hε : 0 < ε) : ∀ᶠ D : ℝ in 𝓝[>] 0,
+      (squaredWassersteinCost ξ ((ρ D).map Prod.snd)).toReal / D^2 ≤
+        (1 : ℝ)^2 * (J / (4*(d : ℝ)^2)) + ε := by
+    have hh := (tendsto_order.1 hRDdrift).2 _ (lt_add_of_pos_right (J/(4*(d : ℝ)^2)) hε)
+    refine hh.mono fun D h => ?_
+    simpa only [one_pow,one_mul] using h.le
+  obtain ⟨T,hT,hT₂,hTO,hTL⟩ := near_optimal_reconstruction_map_family hd hF hB ξ A hloc ρ
+    (α := 1) zero_le_one le_rfl hB₀ hW hGap
+  have hTlim : Tendsto (fun D => transportDisplacementLp ξ D (T D) A.second_moment (hT₂ D))
+      (𝓝[>] 0) (𝓝 (normalizedScoreDisplacement ξ A.score A.score_memLp)) := by
+    simpa only [reconstructionBudgetDisplacement,one_smul] using hTL
+  refine ⟨T,hT,hTO,?_⟩
+  have hUmap : ∀ᶠ D in 𝓝[>] (0 : ℝ), ξ.map (U D) = (π D).map Prod.snd :=
+    hUO.mono fun D he => quadraticOptimalPlan_map_targets (hU D) he
+  have hh := wasserstein_localization_of_common_displacement ξ A.second_moment U
+    (fun D => sourceProjectionInterpolation α (T D)) (fun D => (hU D).aemeasurable)
+    (fun D => (sourceProjectionInterpolation_measurable α (hT D)).aemeasurable) hU₂
+    (fun D => sourceProjectionInterpolation_memLp ξ α (T D) A.second_moment (hT₂ D))
+    _ hUL (sourceProjectionInterpolation_score_limit ξ A T hT₂ hTlim α)
+  exact hh.congr' (hUmap.mono fun D he => by rw [he])
+
 
 end InfoTheory.PaperProofs.RdpFisherWassersteinLaw
 
 run_cmd do
   for result in [
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.constrained_geodesic_field_paper,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.geodesic_localization_paper,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.geodesic_localization_unconstrained_reference,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.near_optimal_reconstruction_map_family,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.smoothPosteriorOnSource_displacement_limit,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.optimal_transport_same_marginal_score_limit,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.wasserstein_localization_of_common_displacement,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.constrained_reproduction_displacement_limit,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.posterior_bias_normalized_le_information_gap,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.posterior_pullback_law_and_bias,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.transportDisplacementLp_pairing_limit_iff,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.transport_displacement_score_limit,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.displacement_strong_limit_of_split,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.displacement_strong_limit_of_approximate_tests,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.scoreLocalizationMap_displacement_limit,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.smooth_interpolation_law_eq_source_map,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.rdp_scalar_gibbs_barycenter,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.exponential_tilt_family_reference,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.mean_lt_of_strict_exponential_tilt,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.quadraticMap_monotoneOn_ae,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.comonotone_map_hasMonotoneLineSupport,
       ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.rdp_lagrangian_barycenter_stationarity,
       ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.gaussian_minimal_high_rate_overhead,
       ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.gaussianReference_regular,
