@@ -5,8 +5,8 @@ target_venue: "AI (Agentic) Trans. Inf. Theory (Regular Paper)"
 category: statistical-info-theory
 review_rounds: 2
 last_reviewed: 2026-12-03
-verdict_summary: "Tree pruning and attainment, the Gaussian–exponential example, and the stopped weighted deficit are formalized. The one-epoch maximal and small-ball estimates are verified. The complete one-epoch floor and three asymptotic theorems remain open in Lean."
-next_steps: "Assemble the uniform one-epoch floor from the verified bounds, construct the conditional epoch laws for the repaired Phase A policy, then prove the macroscopic and fixed-cost switching asymptotics."
+verdict_summary: "Tree pruning and attainment, the Gaussian–exponential example, and the stopped weighted deficit are formalized. The pathwise one-epoch floor is formalized using the audited Berry–Esseen input. The three asymptotic theorems remain open in Lean."
+next_steps: "Construct the conditional epoch laws for the repaired Phase A policy, then prove the macroscopic and fixed-cost switching asymptotics."
 tags: [active-hypothesis-testing, sequential-detection, chernoff-bound, switching-costs, impulse-control, second-order-asymptotics]
 ---
 
@@ -23,7 +23,7 @@ tags: [active-hypothesis-testing, sequential-detection, chernoff-bound, switchin
 ## Current formal coverage (2026-12-03)
 
 Lean declarations are under `InfoTheory.PaperProofs.ActiveTestingSwitchingDuality`.
-The axiom guard checks 75 distinct names.
+The axiom guard checks 76 distinct names.
 
 | Stated result | Lean theorem or certificate | Verdict |
 |---|---|---|
@@ -32,7 +32,7 @@ The axiom guard checks 75 distinct names.
 | Proposition 1, exact exploration gap and minimax randomization separation | `separation_observation_optima`, `separation_observation_kl`, `separation_randomized_lower` | MATCH |
 | Proposition 1, printed exponential rate, reverse divergence and reciprocal | `code/certify_exponential_constants.py` | NUMERIC |
 | Lemma 2, exponential-deficit change-of-measure reduction | `CausalTrace.stopped_causal_basic_support_deficit` | MATCH |
-| Lemma 3, pathwise one-epoch square-root floor | `epoch_walk_absolute_crossing`, `epoch_walk_linear_boundary`, `one_epoch_side_cases_bound`, `one_epoch_positive_quantitative`, `shevtsova_shifted_walk_smallball` (component bounds) | NONE |
+| Lemma 3, pathwise one-epoch square-root floor | `pathwise_one_epoch_floor` (with the audited `ShevtsovaBerryEsseen` input) | MATCH |
 | Theorem 2, transverse-noise digraph dichotomy | — | NONE |
 | Theorem 3, exact constant for two-action cores | — | NONE |
 
@@ -43,7 +43,7 @@ normalized Berry–Esseen bound as an explicit input.
 | Hypothesis or input | Source inspected | Faithfulness | Action |
 |---|---|---|---|
 | Gaussian and exponential marginal KL | Cappé, Garivier, Maillard, Munos, and Stoltz, *Ann. Statist.* 41(3), 2013, Examples 4–5 and Eq. (11), pp. 1526–1527 | Unit variance and arbitrary means for the Gaussian formula. Shape one and positive rates for the exponential formula. | Proved directly. |
-| `ShevtsovaBerryEsseen` | I. Shevtsova, arXiv:1111.6554v1, 28 November 2011, Eq. (1), p. 1 and Corollary 1, p. 3 | Yes. The normalized strict CDF bound holds at every real threshold and every positive integer sample size for i.i.d. real summands of mean zero and variance one with finite third absolute moment. The coefficient is exactly 0.4748. | Kept as the explicit premise for `shevtsova_closed_interval` and `shevtsova_shifted_walk_smallball`. The closed interval, rescaling, and Gaussian density estimate are proved in Lean. |
+| `ShevtsovaBerryEsseen` | I. Shevtsova, arXiv:1111.6554v1, 28 November 2011, Eq. (1), p. 1 and Corollary 1, p. 3 | Yes. The normalized strict CDF bound holds at every real threshold and every positive integer sample size for i.i.d. real summands of mean zero and variance one with finite third absolute moment. The coefficient is exactly 0.4748. | Kept as the explicit premise for `pathwise_one_epoch_floor` through `shevtsova_shifted_walk_smallball`. The closed interval, rescaling, and Gaussian density estimate are proved in Lean. |
 
 [Published Cappé et al. PDF](https://chercheurs.lille.inria.fr/~munos/papers/files/klucb2013_AOS.pdf#page=11).
 [Shevtsova author preprint, version 1](https://arxiv.org/pdf/1111.6554v1).
@@ -54,6 +54,36 @@ normalized Berry–Esseen bound as an explicit input.
 `InfoTheory.PaperProofs`. Each of the 37 distinct axiom prints used only
 standard Lean axioms. The exponential-constant certificate, 169-file
 statement lock, and temporary site build passed.
+
+### Lean campaign (2026-12-03), Round 6 exact one-epoch floor
+
+`pathwise_one_epoch_floor` closes Lemma 3. It proves the bound for all
+nonnegative integer times, with a single choice of constants for each
+prescribed triple $(\sigma_1,\sigma_2,\rho_2)$. It allows dependence between
+the two coordinates of a single observation and derives square integrability
+of the transverse coordinate from its finite absolute third moment. The proof
+uses the audited Shevtsova input through the atom-safe closed-interval estimate.
+The Lean proof chooses a real central window radius $x_1^{3/4}$ and rounds
+its two endpoints. This gives the same uniform inequality as the manuscript's
+choice of a rounded radius. All numbered statements are preserved.
+
+| Remaining stated result | New Lean estimate | Hardest step |
+|---|---:|---|
+| Theorem 1, macroscopic switching-tree duality | 1,900–3,000 lines | Restart the causal continuation kernels at stopped prefixes and derive the capped converse induction with conditional error exponents for the relative equivalence partitions. |
+| Theorem 2, transverse-noise digraph dichotomy | 2,100–3,600 lines | Compile the all-time floor and Phase A estimates into conditional epochs, then control rare early aborts and late cleanup within the same reliable stopped policy. The reusable missing infrastructure is a predictable outside-action count and restartable history kernels. |
+| Theorem 3, exact constant for two-action cores | 80–200 lines | Establish matching bounds in Theorem 2 before specializing the cycle mean and taking the four-logarithm limit. |
+
+Total remaining effort is approximately 4,100–6,800 Lean lines.
+
+**Verification.** `lake build InfoTheory.PaperProofs.ActiveTestingSwitchingDuality`
+passed with 7,823 jobs. `lake env leanchecker` exited zero for
+`InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.OneEpochFloor`
+and `InfoTheory.PaperProofs.ActiveTestingSwitchingDuality`. All 76
+`#print axioms` reports used only the three standard Lean axioms.
+`tectonic -X compile main.tex` reported zero errors, undefined references
+and citations, and overfull boxes. The rational certificate, 169-file
+statement lock, standalone scan, comparison of all seven numbered
+statements, and temporary site build passed.
 
 ### Lean campaign (2026-12-03), Round 6 one-epoch probability bounds
 

@@ -4,7 +4,7 @@ public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.Observ
 public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.Attainment
 public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.BerryEsseen
 public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.Deficit
-public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.OneEpochMaximal
+public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.OneEpochFloor
 public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.PhaseA
 public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.PhaseAProbability
 public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.WeightedDeficit
@@ -19,9 +19,9 @@ KL formulas. Lemma 2 uses the causal likelihood and expectation identities,
 the exact Chernoff maximin normalization, and the dual-weighted stopped
 deficit in canonical coordinates. The deterministic crossing, landing, and
 log-scale bounds for Phase A are also checked. The causal exponential maximal
-inequality supplies the quantitative stage landing bound. The one-epoch
-support supplies the centered-walk maximum, the dyadic tail bound, and the
-transverse small-ball estimate from the stated Shevtsova input.
+inequality supplies the quantitative stage landing bound. The pathwise
+one-epoch floor in Lemma 3 uses the centered-walk maximum, the dyadic tail
+bound, and the transverse small-ball estimate from the stated Shevtsova input.
 -/
 
 run_cmd do
@@ -64,6 +64,7 @@ run_cmd do
       ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.epochWalk_shift,
       ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.epoch_walk_window_maximal_bound,
       ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.one_epoch_positive_quantitative,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.pathwise_one_epoch_floor,
       ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.tree_canonical_depth,
       ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.tree_exists_of_identifiability,
       ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.tree_minimum_on_topology,

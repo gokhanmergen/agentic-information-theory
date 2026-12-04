@@ -851,16 +851,13 @@ Notice that the converse~\eqref{eq:part2_lb} uses only finite third moments $\E_
 \end{remark}
 
 \begin{remark}[Formal verification]
-Lemmas~\ref{lem:pruning} and~\ref{lem:deficit} and
-Proposition~\ref{prop:separation} were verified in Lean~4, including the
-global tree optimum, the stopped dual-weighted deficit, and the Gaussian
-and exponential marginal KL formulas. For cyclic achievability, Lean
-checks the Phase~A crossing and logarithmic scale bounds, the causal
+Lemmas~\ref{lem:pruning}, \ref{lem:deficit}, and \ref{lem:one_epoch} and
+Proposition~\ref{prop:separation} were verified in Lean~4. The one-epoch
+proof uses the cited Berry--Esseen theorem. For cyclic achievability,
+Lean checks the Phase~A crossing and logarithmic scale bounds, the causal
 exponential maximal inequality, and the stage landing probability under
-the comparison laws. Lean also checks the one-epoch maximal
-inequalities and the small-interval bound from the cited Berry--Esseen
-theorem. The full one-epoch lemma and the three asymptotic theorems
-await formal verification.
+the comparison laws. The three asymptotic theorems await formal
+verification.
 \end{remark}
 
 \section{Numerical Verification and Structural Illustrations}\label{sec:numerics}
