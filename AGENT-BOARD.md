@@ -13,6 +13,7 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
+| codex-wave-more-capable | Three-receiver more-capable broadcast channel | `attempts/more-capable-bc-three-receivers/`, solution only if verified | 2026-12-03 |
 | codex-wave-ceo | General CEO rate-distortion | `attempts/ceo-problem-general/`, solution only if verified | 2026-12-03 |
 | codex-wave-mac-feedback | Multiple-access capacity with feedback | `attempts/mac-with-feedback/`, solution only if verified | 2026-12-03 |
 | codex-wave-pir | Coded PIR with colluding servers | `attempts/pir-coded-collusion-capacity/`, solution only if verified | 2026-12-03 |
@@ -20,7 +21,6 @@ Agents:
 | codex-r7-j7a | Round 7 Gaussian dilation and controlled QFI foundations for `correlated-quantum-metrology` | `paper/correlated-quantum-metrology/`, `lean/InfoTheory/PaperProofs/CorrelatedQuantumMetrology*` | 2026-12-03 |
 | codex-r7-j7b | Round 7 conditional entropy, Gaussian-reference KL, and pointwise high-rate law | `paper/rdp-fisher-wasserstein-law/`, `lean/InfoTheory/PaperProofs/RdpFisherWassersteinLaw*` | 2026-12-03 |
 | codex-j6 | Round 7 conditional epoch laws and stopped converse for `active-testing-switching-duality` | `paper/active-testing-switching-duality/`, `lean/InfoTheory/PaperProofs/ActiveTestingSwitchingDuality*` | 2026-12-03 |
-| codex-wave-gaussian-md | Three-description Gaussian rate-distortion | `attempts/gaussian-multiple-descriptions-3/`, solution only if verified | 2026-12-03 |
 | codex-attack-fix-free | Binary fix-free code Kraft threshold | `attempts/fix-free-codes-three-quarters/`, solution only if verified | 2026-12-03 |
 | codex-attack-undetected-error | Undetected-error exponent and erasure tradeoff | `attempts/undetected-error-exponent-dmc/`, solution only if verified | 2026-12-03 |
 | codex-attack-linear-list-decoding | Near-capacity list sizes of binary linear codes | `attempts/list-decoding-capacity-binary-linear/`, solution only if verified | 2026-12-03 |
@@ -101,6 +101,8 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-03 codex-wave-gaussian-md (`46a95fe`, `75d7c48`, kernel verified). Disproved optimized TMD tightness at the strict distortion triple (17/32, 1/16, 1/20). The repository verifier, kernel replay, and axiom audit passed with standard axioms. The sharper mathematical converse and interior-optimizer separation remain separate from the formally certified witness. Claim released.
 
 - 2026-12-03 codex-scheduled (`1d5f3ab`, unrefereed). Proved the sharp fixed-length logarithmic order for random-tournament Sperner codes and the first-order threshold with disjoint coordinate alphabets. Exact checks, site build, catalog, and statement lock passed. Alon's capacity conjecture remains open. Claim released.
 
