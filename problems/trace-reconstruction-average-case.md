@@ -1,10 +1,10 @@
 ---
 id: trace-reconstruction-average-case
 title: Sample Complexity of Average-Case Binary Trace Reconstruction
-summary: Recovering a random binary string from independent half-deletion traces requires more than any fixed power of log n, by a transfer from a 2026 worst-case lower bound. The exact growth rate remains open.
-status: attempted
-formal_status: claimed-resolved
-formal_status_note: "The September 2026 OpenAI worst-case lower bound implies a negative answer through a finite block reduction. The frozen average-case disproof has not been kernel-verified."
+summary: Recovering a random binary string from independent half-deletion traces requires more than any fixed power of log n, as shown by a Lean-verified transfer from a 2026 worst-case lower bound. The exact growth rate remains open.
+status: solved
+formal_status: disproved
+formal_status_note: "The repository verifier accepts the finite block transfer from the pinned September 2026 one-trace indistinguishability theorem against the frozen average-case Statement. Standard axioms only."
 category: coding-theory
 posed_by: Tugkan Batu, Sampath Kannan, Sanjeev Khanna, and Andrew McGregor
 posed_year: 2004
@@ -43,7 +43,7 @@ Historically, researchers asked whether $O(\log n)$ traces suffice in the averag
 
 ## Formal statement and certificate
 
-The analytic transfer applies to the frozen statement's uniform prior, complete traces, and fixed budget at success $2/3$. The worst-case theorem has an [upstream Lean formalization](https://github.com/openai/math/blob/main/lean/docs/122.md). The average-case disproof has not been verified against the frozen Lean statement.
+The analytic transfer applies to the frozen statement's uniform prior, complete traces, and fixed budget at success $2/3$. The worst-case theorem has an [upstream Lean formalization](https://github.com/openai/math/blob/main/lean/docs/122.md). The [Lean disproof](../lean/InfoTheory/Solutions/TraceReconstructionAverageCase.lean) verifies the hard-pair transfer at success $2/3$ against the frozen statement, including attainment of the sample minimum.
 
 The 2026 worst-case upper bound of Burudgunte–Valiant–Wang (arXiv:2607.04073) is quasipolynomial. It does not address the shifted experiment required by Rubinstein's average-case reduction. The best average-case upper bound reported here remains $\exp(\tilde O(\log^{1/5} n))$.
 
