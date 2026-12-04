@@ -117,6 +117,8 @@ necessary. A single-letter characterization has been open since then.
   `shannon-capacity-computability`. On instances where one encoder's input does not
   affect the output, $\rho^*$ has a closed form and is computable.
 
+- **Strict gap beyond one-coordinate input constraints (2026-12-03, unrefereed):** In a noisy version of the CES example with a uniform-output fourth row, the best single-coordinate input law attains the cooperative cut. Every reliable distributed code incurs a strict joint entropy loss because near-cut slots reuse source coordinates. The attempt also gives a quantitative channel continuity bound away from vanishing solo capacities. [Attempt](https://github.com/gokhanmergen/agentic-information-theory/blob/main/attempts/correlated-sources-over-mac/2026-12-03-codex-attack-correlated-mac.md).
+
 ## References
 
 - T. M. Cover, A. El Gamal, M. Salehi, "Multiple access channels with arbitrarily correlated

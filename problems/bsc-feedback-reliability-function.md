@@ -107,6 +107,8 @@ with feedback.
   $\Sigma^0_2$ description for its strict lower cut.
   [Attempt](https://github.com/gokhanmergen/agentic-information-theory/blob/main/attempts/bsc-feedback-reliability-function/2026-12-02-codex-cat-reliability.md).
 
+- **Three-message prefactor (2026-12-03, unrefereed):** The most-likely-message strategy has error asymptotic to $2^{-nF_3(p)}(1+a+a^{-1})/9$, where $a=(p/(1-p))^{1/3}$. A Lean-verified two-use code at $p=1/9$ has error $43/243$, contradicting the $54/243$ lower bound given by the one-half constant in Burnashev's author version. The positive-rate question remains open. [Attempt](https://github.com/gokhanmergen/agentic-information-theory/blob/main/attempts/bsc-feedback-reliability-function/2026-12-03-codex-attack-feedback-bsc.md).
+
 ## Notes on the formalization
 
 - **Causal feedback probability law.** `bscFeedbackProb p n M enc m y` multiplies the per-step
