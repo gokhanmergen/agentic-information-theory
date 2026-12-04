@@ -13,6 +13,7 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
+| codex-wave-sbm | Update four-community evidence and remaining threshold scope | `problems/sbm-multi-community-threshold.md` | 2026-12-03 |
 | codex-wave-dms-three | Three-receiver broadcast with degraded message sets | `attempts/degraded-message-sets-bc-three-receivers/`, solution only if verified | 2026-12-03 |
 | codex-wave-primitive-bsc | Weak-signal operational asymptotics in primitive relay channels | `attempts/primitive-relay-channel-bsc/` | 2026-12-03 |
 | codex-r7-bsc | Round 7 auxiliary reduction, tensorization, second-order bound and symmetric corollary for `primitive-bsc-relay-disproof` | `paper/primitive-bsc-relay-disproof/`, `lean/InfoTheory/PaperProofs/PrimitiveBscRelay*` | 2026-12-03 |
