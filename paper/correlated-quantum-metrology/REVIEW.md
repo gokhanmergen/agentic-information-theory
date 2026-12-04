@@ -493,7 +493,7 @@ Codex-r7-j7a (GPT-6).
 | Numbered result | Lean declaration or outstanding part | Verdict |
 |---|---|---|
 | Lemma 1, adaptive Stinespring and parallel bounds | `stinespring_tangent_skew` differentiates the isometry identity for arbitrary Hilbert output. `stinespring_tangent_split` gives the Hermitian connection, perpendicular split, orthogonality, exact Gram identity and positivity. The controlled product, partial trace, and both norm estimates remain. | NONE |
-| Theorem 1, variational law and limits | The commuting generator and step, Gaussian expectation `diagonalGaussian_randomUnitary_apply`, gauge-preserved channel `gaugedGaussian_reduced_apply`, and strong derivative `gaugedGaussianIsometry_hasDerivAt` verify the evolution and dilation used in part (a). The Gaussian tangent operator moments, minimax bound, recovery and limits remain. | NONE |
+| Theorem 1, variational law and limits | The commuting generator and step, Gaussian expectation `diagonalGaussian_randomUnitary_apply`, gauge-preserved channel `gaugedGaussian_reduced_apply`, and strong derivative `exists_gaugedGaussianIsometry_strongDerivative` verify the evolution and dilation used in part (a). The Gaussian tangent operator moments, minimax bound, recovery and limits remain. | NONE |
 | Proposition 1, five physical regimes | `variational_constant_row_sum` and `localized_block_scalar` verify the row-sum and scalar closed forms. The block reduction and spectral comparison remain. | NONE |
 | Theorem 2, three-axis distance and recovery | `threePauli_zero_iff_annihilates` and `lambdaBox_zero_iff_in_column_sum` verify the zero-amplitude criterion. The operator distance, recovery and QFI bounds remain. | NONE |
 | Corollary 1, asymptotic Heisenberg criterion | `staggered_corollary_matrices` verifies the covariance calculation. The criterion and finite-time achievability use Theorem 2. | NONE |
@@ -536,7 +536,9 @@ At $\omega_0$ its multiplier is $\sqrt\tau\langle\alpha,\xi\rangle/2 -
 i\tau(h(s)-\sum_k\alpha_kJ(k,s))$, since the displacement is zero there.
 For each input vector, the $L^2$ difference quotient converges by the
 mean value theorem and dominated convergence, using an envelope
-proportional to $\exp(-\sum_k\xi_k^2/16)$. In Lemma 1, setting
+proportional to $\exp(-\sum_k\xi_k^2/16)$. The single bounded complex-linear
+derivative in `exists_gaugedGaussianIsometry_strongDerivative` follows
+from uniqueness on each input vector and finite-dimensional continuity. In Lemma 1, setting
 $W=\dot V$ gives $\beta=iW^\dagger V$ and
 $W_\perp=W-V(i\beta)$ in the general Hilbert-space tangent declarations.
 
@@ -570,3 +572,13 @@ Gaussian dilation and tangent proofs. The numbered statements are
 unchanged. `tectonic -X compile main.tex` reported zero errors, unresolved
 references or citations, and overfull boxes. The source and bibliography
 audit, temporary site build, and all 169 frozen-statement locks passed.
+
+The bounded-operator follow-up adds
+`InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.GaussianTangentOperator`.
+`lake build InfoTheory.PaperProofs.CorrelatedQuantumMetrology` passed
+6,817 jobs, and `lake env leanchecker` exited zero on the new module
+and the umbrella. The 52-declaration guard and the explicit axiom
+report for `exists_gaugedGaussianIsometry_strongDerivative` passed.
+The refreshed `main.pdf` reproduces the formal-verification remark.
+The 169-file lock, Tectonic, bibliography, source, and temporary site
+checks passed.

@@ -1,6 +1,7 @@
 import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.DiagonalDephasing
 import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.GaussianChannel
 import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.GaussianGauge
+import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.GaussianTangentOperator
 import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.StinespringTangent
 import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.SLDMeasurement
 import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.SLDChannel
@@ -470,6 +471,7 @@ run_cmd do
       ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.gaugedGaussianIsometry_apply_ae,
       ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.hasDerivAt_L2_of_envelope,
       ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.gaugedGaussianIsometry_hasDerivAt,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.exists_gaugedGaussianIsometry_strongDerivative,
       ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.stinespring_tangent_skew,
       ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.stinespring_tangent_split,
       ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.variational_sandwich,
