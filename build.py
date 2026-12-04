@@ -738,7 +738,10 @@ def load_papers(problems_by_id, dates):
             "display_status": disp_status,
             "paper_type": review_meta.get("paper_type", "") if ed_status == "t-it-ready" else "",
             "caveat": review_meta.get("caveat", "") if isinstance(review_meta.get("caveat", ""), str) else "",
-            "status_rank": PAPER_STATUS_META[disp_status][1],
+            # `listing_order: last` in REVIEW.md lists an accepted paper after every other accepted paper
+            # (an editorial choice, e.g. a paper slated for revision); its status is unchanged.
+            "status_rank": (1.5 if review_meta.get("listing_order") == "last" and ed_status == "t-it-ready"
+                            else PAPER_STATUS_META[disp_status][1]),
             "target_venue": _strip_publisher(review_meta.get("target_venue", "")),
             "category": cat,
             "review_rounds": review_meta.get("review_rounds", ""),
@@ -1908,7 +1911,8 @@ def build_progress(data):
 def build_home(papers, hypotheses, *, n_open, n_solved, n_lean, n_attempts, n_classical, n_proved_decls,
                progress=None):
     """Landing page introducing the Agentic Information Theory experiment."""
-    accepted = [pp for pp in papers if pp["editorial_status"] == "t-it-ready"]
+    accepted = sorted((pp for pp in papers if pp["editorial_status"] == "t-it-ready"),
+                      key=lambda pp: pp["status_rank"] == 1.5)
     in_progress = [pp for pp in papers if pp["display_status"] == "in-review"]
     n_theories = sum(1 for h in hypotheses if h["status"] != "low-priority")
     paper_cards = []

@@ -138,6 +138,10 @@ accepted by the human lead's decision without the Lean requirement.
 - It must also carry a matching caveat paragraph in `main.tex`.
 - Its `accepted:` date is the original submission date.
 
+**Listing order.** `listing_order: last` in `REVIEW.md` lists an accepted paper after all other accepted papers in
+the "Editorial readiness" sort and on Home. This is an editorial choice, for example for a paper expected to be
+revised, and does not change its status.
+
 `technical-note` is retired. The build still reads it as `major-update` (In review/revision), so that old files keep
 building. Notes are accepted papers, held to the same acceptance bar as full papers.
 
