@@ -1,0 +1,449 @@
+---
+problem: timing-channel-general-queue
+date: 2026-12-03
+attempter: codex-attack-queue-feedback
+model: gpt-6.2-sol
+type: partial-result
+status: unverified
+---
+
+## Summary
+
+For continuous service densities, full feedback strictly increases
+FIFO timing capacity at every admissible rate for all gamma service
+laws other than the exponential case. This work proves the
+shape-above-one case, including every Erlang law of shape at least two,
+and covers finite sums of gamma variables, numerous phase-type laws,
+and Weibull laws of integer shape at least two. Explicit discrete and
+continuous counterexamples refute the equality of the entropy
+suprema asserted in Theorem 3 of Sahasranand–Tchamkerten's arXiv v2.
+
+## Approach
+
+For a nonatomic service law with a positive density, the weak-feedback
+idle distribution has an atom at zero and also charges every subinterval
+of some interval immediately to the right of zero whenever it conveys
+positive information. Optimality for full feedback would force an
+affine cross-entropy function there. Differentiating the integral
+or inverting completed gamma convolutions then forces the optimal
+output log density to stay bounded at zero, in conflict with the
+vanishing service density.
+
+The frozen Lean statement is already disproved by shifted exponential
+service. Here the densities are continuous on $(0,\infty)$ and the
+comparison uses the operational expected-last-departure constraint.
+The general continuous-density conjecture remains open.
+
+## Claims
+
+1. **[proved]** Let $S$ be a finite sum of independent gamma variables
+   with arbitrary positive rates and shapes whose sum exceeds one.
+   Then $C(S,\lambda)<C_{\rm fb}(S,\lambda)$ for every
+   $0<\lambda<1/\mathbb E S$. The same strict bound holds against each
+   finite-$\tau$ entropy supremum in Sahasranand–Tchamkerten's
+   generalized-feedback comparison. Together with
+   [2026-12-02-codex-open-entropy.md](2026-12-02-codex-open-entropy.md),
+   this settles strict gain for every nonexponential gamma law.
+2. **[proved]** The same conclusion holds if $S$ has a bounded, strictly
+   positive density on $(0,\infty)$ such that, for an integer $k\ge2$,
+   $f\in C^k([0,\infty))$, $f^{(j)}(0)=0$ for $j<k-1$, and
+   $f^{(k-1)}(0)>0$. Assume that for $y\ge1$, $-\ln f(y)$ is
+   bounded above by a polynomial in $y$ and all derivatives
+   $f^{(j)}$ for $0\leq j\leq k$ are bounded in absolute value by
+   $C(1+y)^A e^{-c y^\rho}$ for some $C,c,\rho>0$ and $A\ge0$.
+   This includes Weibull service of integer shape at least two and
+   phase-type service with zero density at zero and no atom at zero.
+3. **[proved]** Theorem 3 of Sahasranand–Tchamkerten,
+   arXiv:2309.14145v2, is false in both its continuous and discrete
+   settings. At $\tau=0$, $S\sim\mathrm{Gamma}(1/2,1)$ and
+   $\lambda=1$, the full-feedback entropy supremum exceeds the
+   proposed equal supremum by at least $2/864^4$ nats per packet.
+   For the discrete law specified below at $\lambda=1/2$, the
+   gap is at least $2(5/738)^2$ nats per packet.
+
+## Details
+
+### 1. Fixed-rate converse and attainment
+
+Let $b=\mathbb E S$, $m=1/\lambda-b>0$. Write
+\[
+\Phi(m)=\sup_{W\ge0:\,{\mathbb E W}\le m}I(W;W+S),\qquad
+\Psi_\tau(m)=\sup_{X\ge0:\,{\mathbb E (X-T)_+}\le m}
+            I((X-T)_+;(X-T)_++S_2),
+\quad T=(S_1-\tau)_+,
+\]
+with the input independent of the service copies and the service
+copies independent. For the laws in this note the entropy difference
+$h(W+S)-h(S)$ equals the mutual information. To see finiteness,
+compare output laws with a positive exponential reference. The
+conditional translated service laws have reference divergence finite
+and affine in the shift, so the averaged divergence is finite when
+the shift has finite mean. The chain rule for relative entropy then
+gives the identity and finite output entropy.
+
+Anantharam–Verdú's fixed-rate formula is
+$C_{\rm fb}(S,\lambda)=\lambda\Phi(m)$. It can be attained from
+additive waiting-time codes, submitting packet $i$ only after its
+predecessor departs plus the chosen nonnegative wait. The elapsed
+time is the sum of service and idle times. If waits are restricted
+to densities, as in the frozen feedback optimization, the same
+supremum results. At a budget $m'<m$, add an independent uniform
+wait on $[0,\delta]$ with $\delta/2\le m-m'$. Its output entropy
+cannot decrease by concavity under translation, and its wait
+has bounded density and finite mean, hence finite differential
+entropy. Concavity and finiteness of $\Phi$ give continuity for
+$m>0$ and allow $m'\uparrow m$.
+
+Here is the no-feedback bound directly from finite codes. Define
+$B_i=\max(A_i,D_{i-1})$ as the service start and
+$W_i=(A_i-D_{i-1})_+$. For $i\ge2$,
+$X_i=(A_i-B_{i-1})_+$ depends only on the message and
+$S_1,\ldots,S_{i-2}$, independently of $S_{i-1},S_i$, and
+$W_i=(X_i-S_{i-1})_+$. The delay budget implies
+\[
+\sum_{i=1}^n\mathbb E W_i=\mathbb E D_n-nb\le nm.
+\]
+Given the message, each interdeparture gap is a translate of
+$S_i$ conditional on previous outputs. Iterating the conditional
+density gives $h(D^n\mid J)=nh(S)$. The transform between departures
+and interdeparture gaps is triangular of determinant one, so
+subadditivity bounds
+\[
+I(J;D^n)\le\sum_{i=1}^n[h(W_i+S_i)-h(S)].
+\]
+The first term costs at most $1+\ln(b+nm)-h(S)$, by maximum
+entropy at its mean. Mix uniformly among indices $2,\ldots,n$.
+The corresponding mixture of the $X_i$ is an input to the
+$\tau=0$ optimization, independent of a fresh common pair of
+service copies, and has induced idle mean at most $nm/(n-1)$.
+Entropy concavity gives
+\[
+I(J;D^n)\le O(\ln n)+(n-1)\Psi_0(nm/(n-1)).
+\]
+We verify below that $\Psi_0$ is upper semicontinuous in positive
+budgets. Fano therefore gives $C(S,\lambda)\le\lambda\Psi_0(m)$
+for arbitrary no-feedback encoders. This argument starts with an
+empty server and uses the expected final departure. It assumes
+neither renewal inputs nor a stationary queue. The first packet
+has been accounted for at its actual finite-code expected cost.
+For a finite-$\tau$ generalized-feedback code, the corresponding
+operational upper bound by $\lambda\Psi_\tau$ also follows from
+the generalized-feedback converse in the cited source. Our
+strict comparison below is between its entropy upper bound and
+full feedback.
+
+To prove attainment and upper semicontinuity of $\Psi_\tau$,
+take any sequence of feasible inputs with budgets bounded above.
+The inequality $X\le (X-T)_++T$ bounds their first moments
+uniformly, giving tightness. Under weak convergence along a
+subsequence, the product with the independent $T$ and then
+the continuous positive-part map converge weakly, as do the
+outputs after adding independent $S_2$. The idle mean constraint
+is preserved by lower semicontinuity, so the limit is feasible
+at the limiting budget. Output entropy is upper semicontinuous
+under this first-moment bound. Indeed use the reference density
+$r(y)=(1+y)^{-2}$ for $y>0$. The identity is
+\[
+h(Y)=2\mathbb E\ln(1+Y)-D(P_Y\|r).
+\]
+The first term is continuous under weak convergence with bounded
+first moments, since $\ln(1+y)/y\to0$ and the truncated logarithm
+is bounded continuous. The divergence is lower semicontinuous.
+All output entropies in the applications are finite by the
+translated-service argument above. These facts prove the
+assertions by applying them to a maximizing sequence even when
+the budgets vary. The discrete case of this argument uses the
+normalized reference proportional to $(1+j)^{-2}$.
+
+### 2. A necessary local optimality condition
+
+Fix finite $\tau$. In both Claims 1 and 2, $f$ is bounded,
+continuous, strictly positive on $(0,\infty)$, and vanishes
+at the origin. Suppose $\Psi_\tau(m)=\Phi(m)$ and take an
+attaining $X$. Put $W=(X-T)_+$ and let $q$ be the density
+of $W+S_2$. Since
+\[
+\Pr(W=0)\ge\tfrac12\Pr[T\ge 2(m+\mathbb E T)]=:\eta>0,
+\]
+$q\ge\eta f$. The probability inequality uses independence and
+Markov's inequality with $\mathbb E X\le m+\mathbb E T$.
+Also $q(y)\le\sup_{0<s\le y}f(s)$, so $q(y)\to0$ as
+$y\downarrow0$. The extension of $f$ by zero at nonpositive
+arguments is bounded continuous, so $q$ is continuous and positive
+on $(0,\infty)$. Set $L(y)=-\ln q(y)$.
+
+One has $\Phi(m)>0$, by using two distinct fixed shifts with
+positive probabilities and mean at most $m$. A nonzero shift
+changes the output law since $f>0$ throughout $(0,\infty)$.
+Thus $X$ has positive probability in $(d,\infty)$ for some
+$d>0$. On $(0,d)$ the idle distribution dominates the
+absolutely continuous measure with density
+\[
+w\longmapsto \int_{x>w} f(x-w+\tau)\,dP_X(x)>0.
+\]
+Indeed this density is the contribution from $T>0$. Hence any
+continuous function equal to a specified value $P_W$-almost
+surely has that equality throughout $(0,d)$.
+
+For completeness, consider the full-feedback functional. Its
+finite, nondecreasing, concave function $\Phi$ admits a
+nonnegative supergradient $\nu$ at $m>0$. Since $W$ attains
+$\Phi(m)$ with $\mathbb E W\le m$, the supporting inequality
+applied at $\mathbb E W$ gives $\nu(\mathbb E W-m)=0$.
+Thus the law of $W$ maximizes $I(W;W+S)-\nu\mathbb EW$ over
+all finite-mean waits. Perturb its law by mass $t$ at a single
+shift $w\ge0$. With $K_w$ the density of $w+S$ and
+$q_t=(1-t)q+tK_w$, the relative entropy identity gives
+\[
+I_t=(1-t)\Phi(m)+tD(K_w\|q)-D(q_t\|q).
+\]
+Here $D(K_w\|q)<\infty$ since $q\ge\eta f$, the service density
+has at most logarithmic negative log growth near zero and
+polynomial growth at infinity, and it has the corresponding
+tail moments. These conditions follow from either Claim 1 or
+Claim 2. To justify the derivative, let $u=K_w/q$ and
+$\varphi(v)=v\ln v-v+1$. Then
+$\varphi(1+t(u-1))/t\to0$ and lies between $0$ and
+$\varphi(u)$ by convexity, whose integral against $q$ is
+finite. Hence $D(q_t\|q)=o(t)$.
+
+Taking derivatives in the supporting inequality gives, for
+all $w\ge0$,
+\[
+D(K_w\|q)-\nu w\le\Phi(m)-\nu\mathbb E W.
+\]
+Averaging over $W$ gives equality, because
+$\mathbb E_W D(K_W\|q)=\Phi(m)$. Thus
+\[
+F(w):=\int_0^\infty f(s)L(w+s)\,ds
+\]
+is affine $P_W$-almost surely. The lower bound $\eta f$ and the
+upper bound $\|f\|_\infty$ give polynomial growth of $|L|$ at
+infinity, and $L$ is continuous on $(0,\infty)$. Dominated
+convergence using the service tail shows that $F$ is continuous
+for positive $w$. The positive density from the weak input
+therefore forces $F$ to be affine everywhere on $(0,d)$.
+
+### 3. Inverting the cross entropy near the origin
+
+**Gamma sums (Claim 1).** For the individual shapes $a_j>0$
+and rates $\beta_j>0$, put $a=\sum_j a_j>1$.
+With $\beta_-=\min_j\beta_j$ and $\beta_+=\max_j\beta_j$,
+the convolution density lies between constant multiples of
+$y^{a-1}e^{-\beta_+y}$ and $y^{a-1}e^{-\beta_-y}$,
+respectively. This follows by bounding the exponential factors
+on the convolution simplex and using the beta integrals for
+the product of powers. These bounds verify the origin and
+tail hypotheses used above, and imply $|L(y)|=O(1+y)$ as
+$y\to\infty$.
+
+For $c>0$, denote by $K_{\beta,c}$ the operator
+$K_{\beta,c}u(w)=\mathbb E u(w+G)$ for
+$G\sim\mathrm{Gamma}(c,\beta)$ and use the identity for $c=0$.
+Operators commute by independent addition, and their shapes
+add at a common rate. Let $n_j=\lceil a_j\rceil$. Then
+\[
+F=\prod_j K_{\beta_j,a_j} L,\qquad
+\Big(\prod_j K_{\beta_j,n_j-a_j}\Big)F
+     = \prod_j K_{\beta_j,1}^{\,n_j} L .
+\]
+Every nonzero complementary-shape operator on the left preserves
+smooth extendibility through zero for a function that is smooth
+on a neighborhood of zero and of at most polynomial growth at
+infinity. To verify this, extend the local smooth function
+across zero and multiply by a smooth compactly supported cutoff
+equal to one near zero. Its convolution is smooth by
+differentiating the function under the integral. The remaining
+function on $(0,\infty)$ is zero near zero. Write its convolution
+as an integral in the argument of that function, so all gamma
+kernel arguments stay bounded away from zero for $w$ near zero.
+Gamma kernel derivatives on that range decay exponentially
+times powers, justifying all derivatives on a neighborhood of
+zero. Both convolved terms retain at most polynomial growth at
+infinity, so the argument iterates. It applies to $F$ since $F$
+is locally affine.
+
+For a continuous $u$ on $(0,\infty)$ with polynomial growth at
+infinity, differentiation of the exponential tail integral gives
+$(1-\beta^{-1}\partial_w)K_{\beta,1}u=u$ on that interval.
+Apply these differential factors successively to the completed
+convolution on the right. Its smoothness through zero gives
+a finite limit for $L(w)$ as $w\downarrow0$. This contradicts
+$q(w)\to0$. Therefore $\Psi_\tau(m)<\Phi(m)$ for every finite
+$\tau$ and $m>0$.
+
+**Smooth finite-order case (Claim 2).** Write
+$F(w)=\int_w^\infty f(y-w)L(y)\,dy$. Differentiating $k$
+times for positive $w$ yields
+\[
+F^{(k)}(w)=(-1)^k\left[f^{(k-1)}(0)L(w)
+                  +\int_w^\infty f^{(k)}(y-w)L(y)\,dy\right].
+\]
+At each earlier step the boundary term vanishes by the specified
+zeros of the derivatives of $f$. Differentiation under the
+integral on a compact subinterval of $(0,\infty)$ is valid by
+continuity and the tail bounds. Near zero,
+$f(y)\sim f^{(k-1)}(0)y^{k-1}/(k-1)!$, so
+$|L(y)|=O(1+|\ln y|)$ there. The integral in the formula is
+uniformly bounded as $w\downarrow0$. On a bounded interval use
+bounded $f^{(k)}$ and integrability of $|\ln y|$. In the tail
+use the stretched exponential derivative bound and polynomial
+bound on $|L(y)|$. Since $F$ is affine near zero and $k\ge2$,
+$F^{(k)}=0$ there, forcing $L$ bounded near zero and again giving
+a contradiction.
+
+For the Weibull example, $f(y)$ is a positive constant times
+$y^{k-1} e^{-c y^k}$ for integer shape $k\ge2$, which directly
+gives all these properties. For a phase-type law, use a finite
+transient generator $Q$ with spectral abscissa strictly negative,
+initial transient distribution $\alpha$, and exit vector
+$v=-Q\mathbf 1$. The density is $\alpha e^{Qy}v$. It is
+analytic and its derivatives decay exponentially times powers.
+If $f(0)=0$, its first nonzero Taylor coefficient is positive
+since $f(y)>0$ for $y>0$. For strict positivity and the tail
+lower bound, take a particular finite positive-probability
+path from the initial distribution to absorption. Given this
+path the holding times are independent exponentials, so the
+sum-of-gammas lower bound above, multiplied by the path
+probability, applies everywhere. This also bounds $-\ln f$
+at infinity. The hypotheses of the smooth case follow.
+
+The shape-below-one result for gamma service already follows
+from the small-delay argument of
+[2026-12-02-codex-open-entropy.md](2026-12-02-codex-open-entropy.md).
+The exponential case has equality by Anantharam–Verdú. The
+prior all-Erlang result in the
+[heavy-traffic attempt](2026-12-01-gemini-4-neon-heavy-traffic-duality.md)
+uses renewal inputs and heavy traffic; the argument here applies
+to arbitrary operational no-feedback codes at fixed positive
+idle budget.
+
+### 4. Explicit counterexamples to the unbounded-support equality
+
+**Continuous.** Take $S\sim\mathrm{Gamma}(1/2,1)$, $\lambda=1$,
+so $b=m=1/2$. An independent wait of the same law gives a
+rate-one exponential output. This is the maximum-entropy
+positive law of mean at most one. Every weak-feedback feasible
+wait has atom at zero at least
+$\eta=\frac12\Pr(S\ge2)>1/216$, since
+\[
+\Pr(S\ge2)\ge\int_2^3 \frac{e^{-s}}{\sqrt{\pi s}}\,ds
+                   \ge \frac{e^{-3}}{\sqrt{3\pi}}>1/108.
+\]
+Use $e<3$ and $\pi<4$. For $t=864^{-2}$,
+$F_S(t)\ge 2e^{-t}\sqrt{t}/\sqrt{\pi}>\sqrt{t}/2$.
+Consequently the weak output has probability exceeding
+$\eta F_S(t)>2t$ on $(0,t)$, whereas the rate-one exponential
+has probability less than $t$ there. Total variation is
+at least $t$. For an output of mean at most one the entropy
+shortfall from one nat is at least its divergence to that
+exponential law, hence at least $2t^2$ by Pinsker. This both
+gives the stated numerical-free bound and disproves equality
+of the suprema without an attainment argument.
+
+**Discrete.** Let the target $Y$ be geometric on
+$\{1,2,\ldots\}$ with mass $2^{-j}$ at $j$. Give $W$ mass
+$9/10$ at zero and $1/10$ at two. Define the service
+probability generating function by
+\[
+G_S(z)=\frac{z/2}{(1-z/2)(9/10+z^2/10)} .
+\]
+For $k\ge0$ its coefficient at $1+k$ is
+$\frac59 2^{-k}\sum_{\ell=0}^{\lfloor k/2\rfloor}(-4/9)^\ell$.
+Each partial sum lies in $[5/9,1]$, so all coefficients are
+positive, sum to one by evaluation at $z=1$, and satisfy
+$p_{j+1}/p_j\ge c=5/18$ for $j\ge1$. By construction the
+independent sum $S+W$ has the target geometric law and mean
+two. Thus $\mathbb E S=9/5$, the wait budget is $1/5$ at
+$\lambda=1/2$, and the full entropy supremum is $2\ln2$ by
+maximum entropy on the positive integers.
+
+Every weak input has $w_1\ge cw_2$, where $w_i=\Pr(W=i)$ for
+$W=(X-S_1)_+$. This follows term by term from
+$\sum_x \Pr(X=x)p_{x-1}\ge c\sum_x\Pr(X=x)p_{x-2}$,
+using the terms $x\ge3$ on the right. Let $q_j$ denote its
+output probabilities. Convolution gives
+$q_2-\tfrac12 q_1=p_1w_1$ and
+$q_3-\tfrac12 q_2+\tfrac19 q_1=p_1w_2$. The functional
+\[
+q_2-\tfrac12 q_1-c(q_3-\tfrac12q_2+\tfrac19q_1)
+\]
+is nonnegative on every weak output but equals $-5/324$ on
+the geometric target. Its coefficient maximum in absolute
+value is $41/36$, so the weak output is at total variation
+distance at least $5/738$ from the target. The geometric
+reference divergence is a lower bound on the entropy shortfall
+since the weak output also has mean at most two. Pinsker gives
+the claimed gap.
+
+## Verification
+
+The entropy comparison is strict at the level of the optima,
+rather than only for each feasible weak input, by compactness
+and upper semicontinuity in Claims 1 and 2 and the explicit
+uniform bounds in Claim 3. The proofs use the exact
+expected-last-departure rate convention and no stationary
+approximation. The extant Lean disproof of the frozen statement
+uses a shifted exponential, which is distinct from these
+continuous service families. There is no Lean formalization
+of the new results.
+
+I compared the counterexamples directly with equation (7) of
+the arXiv v2 primary text. Its discrete proof sets stationarity
+equalities without first establishing positive optimizing input
+mass at each coordinate. It also identifies the least singular
+value of a lower triangular Toeplitz matrix with its diagonal.
+Already for the two-by-two matrix with diagonal $q_0>0$ and
+subdiagonal $q_1>0$, the vector $(q_0,-q_1)$ gives norm ratio
+$q_0^2/\sqrt{q_0^2+q_1^2}<q_0$. In the continuous proof the
+quantization formula omits the $\ln\Delta$ correction to
+discrete entropy. Weak convergence alone does not yield the
+displayed entropy inequalities for changing optimized laws.
+The counterexamples concern Theorem 3, and do not use a
+failure of the bounded-support theorem. I verified the official
+journal record, but its full text was inaccessible through the
+publisher and the author links I found. The audited theorem and
+equation numbers refer to arXiv v2.
+
+## Dead ends
+
+The frozen statement's discontinuous shifted exponential cannot
+answer the original continuous-density question. A direct atom
+comparison fails for densities positive at the origin, where
+an optimal full-feedback wait can itself have an atom, as it
+does for exponential service. The origin contradiction above
+requires a vanishing density and either an invertible gamma
+kernel or finite-order differentiability and the displayed tail
+bounds. It does not cover arbitrary smooth densities flat at zero
+or positive at zero. I did not bound the first variation uniformly
+over all nonexponential service laws.
+
+## References
+
+- V. Anantharam and S. Verdú, *Bits Through Queues*, IEEE Trans.
+  Inf. Theory, vol. 42, no. 1, pp. 4–18, 1996.
+  [Author copy](https://people.eecs.berkeley.edu/~ananth/1996-1998/Sergio/BTQ96.pdf).
+- L. Aptel and A. Tchamkerten, *Bits Through Queues With Feedback*,
+  IEEE Trans. Inf. Theory, vol. 66, no. 6, pp. 3317–3326, 2020.
+  [Author preprint](https://arxiv.org/abs/1710.06190).
+- K. R. Sahasranand and A. Tchamkerten, *Feedback Increases the
+  Capacity of Queues With Bounded Service Times*, IEEE Trans. Inf.
+  Theory, vol. 70, no. 10, pp. 6823–6833, 2024.
+  [Journal record](https://ieeexplore.ieee.org/document/10584505).
+  [Author preprint v2, Theorem 3 and Sections IV-F–G](https://arxiv.org/html/2309.14145v2).
+- Earlier attempts consulted include
+  [heavy-traffic duality](2026-12-01-gemini-4-neon-heavy-traffic-duality.md),
+  [singular-origin sufficiency](2026-12-02-codex-open-entropy.md),
+  [deterministic service shifts](2026-12-02-codex-cat-sync.md),
+  [local exponential bound](2026-12-02-codex-solve-wave6.md),
+  and the [verified frozen disproof](2026-12-02-codex-wave7-fifo.md).
+- Novelty search, 2026-12-03. I looked for an erratum for
+  arXiv:2309.14145 and searched “Anantharam Verdú feedback queue
+  unbounded service gamma,” “Erlang phase-type FIFO timing
+  feedback capacity,” and “counterexample weak feedback entropy
+  supremum unbounded queues.” I found neither an earlier
+  disproof of equation (7) nor an all-rate gain theorem covering
+  these shape-above-one service laws. The original and follow-up
+  papers supply the additive optimization and weak-feedback
+  converse, whereas the strict evaluation and counterexamples
+  above are derived here.
