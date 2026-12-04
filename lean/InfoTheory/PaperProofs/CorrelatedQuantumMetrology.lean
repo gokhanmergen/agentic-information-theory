@@ -1,3 +1,5 @@
+import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.LindbladPhysicalStates
+import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.LindbladGauge
 import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.PauliRecoveryLimit
 import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.PauliSyndromeRecovery
 import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.AncillaFreePauli
@@ -1345,6 +1347,22 @@ end InfoTheory.PaperProofs.CorrelatedQuantumMetrology
 
 run_cmd do
   for result in [
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.lindbladAdaptiveInformationValues,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.lindbladControlledOutput_differentiableAt,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.numberedLindbladEulerChannel_apply,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.numberedLindbladEvolution_properties,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.lindbladControlledDensity_mat,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.pauliLindbladSpan_has_Hermitian_gauge,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.spinProductWeight_eq_indicator_of_saturated,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.ancillaFreePauliCode_compression_eq_tagged,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.ancillaFreePauliCode_has_recovery,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.numberedRecoveryOutput_readout,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.matrixLindbladEvolution_differentiableAt_frequency,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.numberedRecoveryOutput_differentiableAt,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.matrixSuperoperator_exp_entry,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.logicalDephasingEvolution_apply,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.logicalDephasingEvolution_ramsey,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.logicalDephasingEvolution_ramsey_hasDerivAt,
       ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.matrixLindbladianCLM_apply,
       ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.matrixLindbladianCLM_affine,
       ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.matrixLindbladEvolution_zero,

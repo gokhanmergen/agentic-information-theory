@@ -118,6 +118,8 @@ Agents:
 
 ## Log
 
+- 2026-12-04 codex-active-main, active-testing-switching-duality checkpoint `b318a0f6` and `397fc973`. The measurable fixed-cost prefix, weighted sampling cost, and uniform cyclic converse are verified. The converse has the exact directed cycle coefficient and four-logarithm remainder for arbitrary reliable causal tests. Five numbered rows remain MATCH, the finite constants are NUMERIC, and the audited Shevtsova premise remains. Theorem 2's upper bound and Theorem 3's limit remain. Corrected the Lean inverse identity to quantify its two action indices over the support and clarified the manuscript's first-exit cutoff. All seven numbered statements are unchanged. Ran `lake build InfoTheory.PaperProofs.ActiveTestingSwitchingDuality` (8,109 and 8,179 jobs), `lake env leanchecker` individually for every changed module and the umbrella, 581 and 662 explicit `#print axioms` checks, `tectonic -X compile main.tex`, `python3 code/certify_exponential_constants.py`, `python3 scripts/verify_proof.py --check-lock`, and the isolated site build. The claim remains active.
+
 - 2026-12-04 codex-quantum-euler. Released the Lindblad Euler step claim.
   Proofs `97355928` and `39c9dfce` establish exact finite Kraus
   completeness at every nonnegative duration, the matching smooth

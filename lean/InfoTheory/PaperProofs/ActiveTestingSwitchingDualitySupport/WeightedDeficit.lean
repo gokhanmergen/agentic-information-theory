@@ -287,7 +287,8 @@ private theorem stopped_reward_of_integrable_kernel (trace : CausalTrace Ω R Y)
     (B := ∑ a, B a) (ENNReal.sum_lt_top.mpr (fun a _ => (hZi a).2)).ne
     (fun a => Finset.single_le_sum (f := B) (fun _ _ => bot_le) (Finset.mem_univ a))
 
-private theorem integrable_stopped_action_cost (trace : CausalTrace Ω R Y)
+/-- Finite expected duration gives integrability of a finite-action running cost. -/
+theorem integrable_stopped_action_cost (trace : CausalTrace Ω R Y)
     (policy : CausalPolicy R Y A) (P : Kernel A Y) [IsMarkovKernel P]
     {μ : Measure Ω} (hμ : trace.HasCausalLaw μ policy P)
     {τ : Ω → ℕ} (hτ : Measurable τ)
@@ -385,7 +386,8 @@ noncomputable def stoppedSwitchCost (trace : CausalTrace Ω R Y) (policy : Causa
   stoppedSum τ (fun n ω => w (if n = 0 then a₀ else trace.sampleAction policy (n - 1) ω)
     (trace.sampleAction policy n ω))
 
-private theorem integrable_stoppedSwitchCost (trace : CausalTrace Ω R Y)
+/-- Finite expected duration gives integrability of the total switching charge. -/
+theorem integrable_stoppedSwitchCost (trace : CausalTrace Ω R Y)
     (policy : CausalPolicy R Y A) (a₀ : A) (w : A → A → ℝ)
     {μ : Measure Ω} {τ : Ω → ℕ} (hτ : Measurable τ)
     (hτfinite : (∫⁻ ω, (τ ω : ℝ≥0∞) ∂μ) ≠ ∞) :
@@ -567,7 +569,7 @@ theorem stopped_causal_basic_support_deficit {H : Type*} [Fintype H] [Nonempty H
     (hdual : ∀ a, (∑ j : active, (klDiv (P a) (Q j a)).toReal * ν j) ≤ s a)
     (hslack : ∀ a ∈ support, ∑ j : active, (klDiv (P a) (Q j a)).toReal * ν j = s a)
     (B : support → active → ℝ)
-    (hInv : ∀ a b, ∑ j : active, B a j * (klDiv (P b) (Q j b)).toReal =
+    (hInv : ∀ a b : support, ∑ j : active, B a j * (klDiv (P b.val) (Q j b.val)).toReal =
       if a = b then 1 else 0)
     (a₀ : A) (w : A → A → ℝ) :
     let Dstar := sSup (chernoffRateSet (fun a j => (klDiv (P a) (Q j a)).toReal) s)
