@@ -120,8 +120,11 @@ For singular continuous distributions, however, the high-SNR behavior is much
 subtler. Wu and Verd\'u~\cite{WuVerdu11} analyzed the classical middle-thirds
 Cantor distribution $C_3$ (whose base-$3$ digits are i.i.d.\ uniform on
 $\{0,2\}$ and whose information dimension is $d_R(C_3) = \frac{\ln 2}{\ln 3}
-\approx 0.630930$), demonstrating that $\gamma\,\mmse(C_3,\gamma)$ oscillates
-log-periodically with period $\ln 9$ and does not converge. In \S V-B,
+\approx 0.630930$). They proved that $\gamma\,\mmse(C_3,\gamma)$ is
+asymptotically log-periodic with period $\ln 9$~\cite[Thm.~16]{WuVerdu11},
+and their numerical evaluation showed that the periodic limit is not
+constant, so that the MMSE dimension does not exist; the non-constancy itself
+was not proved. In \S V-B,
 eqs.~(133)--(135) of~\cite{WuVerdu11}, they reported the following observation:
 \begin{quote}
   \emph{``The lower and upper MMSE dimensions of the Cantor distribution turn
@@ -198,9 +201,10 @@ logarithmic period average equals $d_R(C_M) = \frac{\ln 2}{\ln M}$. Moreover:
           = \frac{c_*}{2} \approx +0.239757985 > 0.
         \end{equation}
     \end{itemize}
-    Furthermore, a validated right-endpoint Riemann lower bound for the
-    decreasing integrand $x \mapsto \sech(\sqrt{3/2}\,x)e^{-x^2/2}$ on $[0,8]$
-    certifies $c_* \ge 0.4772483159 > 2\ln 2 / \ln 19$, which rigorously
+    Furthermore, a right-endpoint Riemann lower bound for the
+    decreasing integrand $x \mapsto \sech(\sqrt{3/2}\,x)e^{-x^2/2}$ on $[0,8]$,
+    numerically proved by certified interval arithmetic, gives
+    $c_* \ge 0.4772483159 > 2\ln 2 / \ln 19$, which rigorously
     extends~\eqref{eq:mid-fail-M} to every $M \ge 19$.
 \end{enumerate}
 \end{theorem}
@@ -248,11 +252,15 @@ Supplementary Lean~4 proofs verify the cluster and fine-tail estimates,
 the continuous log-periodic limit and its average, the Rademacher bound,
 the scalar single-crossing interval comparison, and the finite-law
 quadrature bounds. They establish the large-base rates and all dimension
-conclusions of Theorems~\ref{thm:analytic-cantor} and~\ref{thm:c3-cert}.
-The verification uses the cited Gaussian profile, continuity, and
-single-crossing results. The finite inequalities for $M=3,4$ and the
-Riemann comparison for $c_*$ are numerically proved by certified interval
-arithmetic.
+conclusions of Theorems~\ref{thm:analytic-cantor} and~\ref{thm:c3-cert}
+for the MMSE defined as an infimum over measurable estimators.
+The verification takes as hypotheses the published Gaussian log-periodic
+profile with its average $\ln 2/\ln M$~\cite[Thm.~16]{WuVerdu11},
+positive-SNR continuity~\cite[Prop.~7]{GuoWuShamaiVerdu11}, and the
+single-crossing property~\cite[Prop.~16]{GuoWuShamaiVerdu11}. The finite
+inequalities for $M=3,4$ and the printed Riemann comparison for $c_*$ are
+numerically proved by certified interval arithmetic and enter the
+verification as explicit finite premises.
 \end{remark}
 
 High-precision non-certified floating-point evaluations (Section~\ref{sec:c3})
@@ -393,8 +401,9 @@ As $m \to \infty$, the right-hand side of~\eqref{eq:upper-cluster} decays
 super-exponentially, uniformly on any compact subset of $(0,\infty)$ (in
 particular $[1, M^2]$). Taking $k \to \infty$ in~\eqref{eq:upper-cluster} gives
 $0 \le \Phi_M(\gamma_0) - \Phi_M^{(m)}(\gamma_0) \le \varepsilon_{\mathrm{up}}(M,m,\gamma_0)$,
-so $\Phi_M$ is continuous (uniform limit of continuous functions
-$\Phi_M^{(m)}$) and satisfies
+so $\Phi_M$ is continuous (uniform limit of the functions
+$\Phi_M^{(m)}$, which are continuous on $(0,\infty)$
+by~\cite[Prop.~7]{GuoWuShamaiVerdu11}) and satisfies
 $\Phi_M(M^2\gamma_0) = \lim_{k\to\infty}(M^{2(k+1)}\gamma_0)\mmse(C_M, M^{2(k+1)}\gamma_0)
 = \Phi_M(\gamma_0)$.
 
@@ -456,14 +465,15 @@ $1 - \sqrt{\gamma_0} g'(\xi) \in [1 - \gamma_0 V_{\max}, 1]$. Squaring, taking
 expectations, and multiplying by $\gamma_0$ yields~\eqref{eq:fine-tail}.
 \end{IEEEproof}
 
-\begin{remark}[Closed-form Gaussian tail moments, not formally verified]\label{rem:tail-moments}
-These formulas are not formally verified. For $Z \sim \mathcal{N}(0,1)$ and
+\begin{remark}[Closed-form Gaussian tail moments]\label{rem:tail-moments}
+For $Z \sim \mathcal{N}(0,1)$ and
 $a, c > 0$, the right-hand side
 of~\eqref{eq:upper-cluster} with $a = \frac{1}{2}\sqrt{\gamma_0}(M-2)M^m$ and
 $c = \sqrt{\gamma_0} M^m$ evaluates in closed form to
 $4 m_2(a) + 4 c m_1(a) + c^2 p_0(a)$, where
 $p_0(a) = \operatorname{erfc}(a/\sqrt{2}) \le e^{-a^2/2}$,
 $m_1(a) = \sqrt{2/\pi}\,e^{-a^2/2}$, and $m_2(a) = p_0(a) + a m_1(a)$.
+All numerical uses below replace $p_0(a)$ by its upper bound $e^{-a^2/2}$.
 \end{remark}
 
 % ==============================================================================
@@ -655,10 +665,14 @@ Because $\Var(A) > 0$ and the Gaussian kernel is strictly positive everywhere,
 $\Var(A \mid \sqrt{\gamma_b}A + Z = y) > 0$ for all $y$, giving $v_b > 0$;
 meanwhile, the linear MMSE bound gives
 $v_b \le \frac{\gamma_b \Var(A)}{1 + \gamma_b \Var(A)} < 1$, so
-$v_b \in (0,1)$ strictly. By the scalar single-crossing property of Guo, Wu,
-Shamai, and Verd\'u~\cite{GuoWuShamaiVerdu11}, the function
-$\gamma \mapsto \mmse(A,\gamma)^{-1} - \gamma$ is nondecreasing on
-$(0,\infty)$. Hence
+$v_b \in (0,1)$ strictly. Fix $\gamma \in [\gamma_a, \gamma_b)$ and set
+$\sigma^2 := (\mmse(A,\gamma)^{-1} - \gamma)^{-1} > 0$, so that
+$\sigma^2/(1+\gamma\sigma^2) = \mmse(A,\gamma)$. The single-crossing property
+of Guo, Wu, Shamai, and Verd\'u~\cite[Prop.~16(2)]{GuoWuShamaiVerdu11}, with
+comparator variance $\sigma^2$, gives
+$\mmse(A,\gamma') \le \sigma^2/(1+\gamma'\sigma^2)$ for every
+$\gamma' > \gamma$; that is, $\gamma \mapsto \mmse(A,\gamma)^{-1} - \gamma$ is
+nondecreasing on $(0,\infty)$. Hence
 $\mmse(A,\gamma)^{-1} - \gamma \le \mmse(A,\gamma_b)^{-1} - \gamma_b
 = \gamma_b(v_b^{-1} - 1)$ for all $\gamma \in [\gamma_a, \gamma_b]$.
 Rearranging and multiplying by $\gamma \ge \gamma_a$ yields
@@ -746,7 +760,14 @@ each observation cell, the observation and the atoms are translated by
 compatible amounts before evaluating the Gaussian weights and posterior
 central moments. This leaves the moments, integrand, and derivative
 unchanged. All atom weights are retained, and the printed decimal bounds
-are rounded outward.
+are rounded outward. Each cell enclosure of $f''$ in~\eqref{eq:fpp} is
+obtained by evaluating the posterior moments on the whole cell, so it
+bounds $\inf_{I_k} f''$ and $\sup_{I_k} f''$ rigorously. For a padding length
+$L_{\mathrm{pad}} > 0$, we take
+$K := \lceil (y_{\mathrm{mid}} + L_{\mathrm{pad}})/h \rceil$ cells, so that
+$L_{\mathrm{eff}} \ge L_{\mathrm{pad}}$. Below, $\varepsilon_{\mathrm{up}}$
+and $\varepsilon_{\mathrm{down}}$ denote the right-hand sides
+of~\eqref{eq:upper-cluster} and~\eqref{eq:fine-tail}, respectively.
 
 \begin{enumerate}
   \item \emph{Lower bound on $\overline{D}(C_3)$.} Evaluating~\eqref{eq:midpoint-cert-lo}
@@ -759,7 +780,7 @@ are rounded outward.
     \]
   \item \emph{Upper bound on $\underline{D}(C_3)$.} Evaluating~\eqref{eq:midpoint-cert-hi}
     at $\gamma_{\min} = \frac{34851219}{10000000}$ with $(m,r) = (2,7)$
-    ($N = 512$), $h = 1/40$, $L_{\mathrm{pad}} = 6.0$ gives
+    ($N = 512$), $h = 1/40$, $L_{\mathrm{pad}} = 6.0$ ($K = 577$ cells) gives
     $\Phi_3^{(2,7)}(\gamma_{\min}) \le 0.6211518482$. Adding the analytical
     truncation bounds of Proposition~\ref{prop:truncation} and
     Remark~\ref{rem:tail-moments} ($\varepsilon_{\mathrm{up}} \le 1.74\times 10^{-13}$,
@@ -784,11 +805,15 @@ are rounded outward.
       \ge \inf_{\gamma \in [g_{j-1}, g_j]} \Phi_3^{(m_j, r_j)}(\gamma)
       \ge \frac{v_j}{v_j + (g_j/g_{j-1})(1 - v_j)}.
     \]
-    The smallest certified bound among the $736$ subintervals comes from
-    $[439/128,\,3513/1024]$ and gives
+    Equivalently, with $L_{\mathrm{lo}} := 0.621017740525$ and
+    $\rho_j := g_j/g_{j-1}$, the computation checks the finite inequality
+    $v_j \ge L_{\mathrm{lo}}\rho_j/(1 - L_{\mathrm{lo}} + L_{\mathrm{lo}}\rho_j)$
+    on every subinterval. Every right-hand side above exceeds $L_{\mathrm{lo}}$;
+    the smallest, about $0.6210253$, comes from $[439/128,\,3513/1024]$. Since
+    $\Phi_3$ is $9$-periodic and $\underline{D}(C_3)$ is its infimum,
     \[
       \underline{D}(C_3) = \inf_{\gamma \in [1,9]} \Phi_3(\gamma)
-      \ge L_{\mathrm{lo}} := 0.621017740525.
+      \ge L_{\mathrm{lo}} = 0.621017740525.
     \]
   \item \emph{Certified midpoint discrepancy at $M=3$.} Using the exact printed endpoint bounds and an outward-rounded
     interval for $\ln 2/\ln 3$ gives
@@ -1033,7 +1058,7 @@ Our results settle Wu and Verd\'u's (2011) midpoint conjecture in the negative:
 under Gaussian noise, $d_R(X)$ is governed by the \emph{logarithmic integral
 average}~\eqref{eq:log-avg} of the asymptotic MMSE curve $\Phi_X$, not by the
 arithmetic average of its extremes $\underline{D}(X)$ and $\overline{D}(X)$.
-At $M=3$, the near-equality observed in~\cite{WuVerdu11} is an accidental
+At $M=3$, the near-equality observed in~\cite{WuVerdu11} appears to be a
 consequence of the rapid geometric decay of the Fourier harmonics of
 $\Phi_3(e^u)$ ($2|c_2| / 2|c_1| \approx 0.014$); once the base $M$ grows, the
 Rademacher peak remains bounded below by $c_* \approx 0.4795$ while both
