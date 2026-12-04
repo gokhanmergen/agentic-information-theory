@@ -919,3 +919,74 @@ passed for 169 frozen files. `tectonic -X compile main.tex` completed
 with zero errors, zero undefined references or citations and zero overfull
 boxes. The four theorem environments are unchanged, the standalone-text
 scan passed and `python3 build.py` passed in a temporary site build.
+
+### Gaussian entropy and distortion foundations
+
+| Stated result | Lean theorem or certificate | Verdict |
+|---|---|---|
+| Theorem 1, outer tensorization and exact operational characterization | `cascade_manuscript_theorem_one` | MATCH |
+| Theorem 2, quadratic-Gaussian operational converse and witness | Current components include `cascade_gaussian_first_hop_entropy`, `cascade_gaussian_cell_logdet_bounds`, `cascade_gaussian_cell_pythagorean`, `cascade_gaussian_posterior_mean_entropy`, `cascade_finite_output_entropy_bound` and `cascade_wyner_ziv_critical_limit`. The integrated rate theorem and the continuous witness law remain. | NONE |
+| Theorem 3, finite-alphabet suboptimality and unbounded gap | `finite_witness_in_outer`, `cascade_quantized_code_pullback`, `cascade_quantized_block_law`, `cascade_quantized_block_expectation`. Gaussian rate bounds, grid-tail estimates and finite witness rates remain. | NONE |
+| Theorem 4, binary-erasure side information at the Wyner–Ziv corner | `binary_erasure_wyner_ziv_corner`, `bec_inner_extreme_exact_witnesses` | MATCH |
+| Theorem 3(2), finite evaluations at \\(\\Delta=1/200\\), \\(L=9\\) | `verification/certify_closed_form_bounds.py` | NUMERIC |
+| Table I, six Gaussian grid rows | `verification/certify_closed_form_bounds.py` | NUMERIC |
+| Table III, four erasure rows | `verification/certify_closed_form_bounds.py` | NUMERIC |
+| Published CSE inner and outer inclusions | Cuff, Su, and El Gamal, *Proc. IEEE ISIT* 2009, p. 1201, Eqs. (3)–(4), Theorems 3.1 and 4.1 | CITED |
+
+Completing the square in the actual Gaussian joint density shows that the
+unconditional residual and the observation are independent, with the
+exact finite-block variances. For every finite measurable encoder,
+the conditional probabilities of all fibers sum to one at every
+observation. Integrating the on-cell log-density relation gives
+\\(h(X^n\mid M_1,Y^n)=h(X^n\mid Y^n)-H_{\mathrm{nat}}(M_1\mid Y^n)\\).
+The proof includes integrability and the finite cardinality charge.
+For the pointwise log-determinant bound, Lean integrates the directional
+second moments in an orthonormal eigenbasis and compares to the product
+Gaussian with those eigenvalues. The comparison uses the scalar log
+inequality and preserves the Euclidean normalization. The same cell
+posterior gives the exact Pythagorean squared-error formula for every
+reproduction point. Integrability of the observation log density follows
+from its Gaussian-weighted conditional cell probability. The pointwise
+entropy lower bound and posterior squared residual upper bound control the
+absolute log determinant. These results discharge the two integrability
+hypotheses in the conditional entropy change of variables for every
+positive-volume cell. The second-hop analytic inequality uses a uniform
+isotropic Gaussian mixture centered on the finite decoder codebook,
+allowing arbitrary coupling between source and reconstruction index.
+The rate algebra gives both stated logarithmic expressions from their
+entropy inequalities and the elementary bound diverges at the
+Wyner–Ziv rate from above.
+
+### Cited hypotheses audit for the Gaussian package
+
+| Hypothesis or published input | Published source | Faithful? | Action |
+|---|---|---|---|
+| Vector entropy-power inequality for independent Euclidean block laws | C. E. Shannon, *Bell Syst. Tech. J.* 27(4), 1948, Sec. 22, Theorem 15 and Appendix 6 | Yes. The published theorem uses the entropy power of the convolution and that of both independent input laws. Conditioning and averaging across encoder cells are separate manuscript steps. | Source checked. This package adds no EPI premise. [Published scan](https://academicweb.nd.edu/~powers/ame.20231/shannon1948b.pdf) |
+| Gaussian cross entropy, conditional variance and finite-message normalization | Explicit density and law proofs in the new support modules | No external premise. The product laws, evaluation at arbitrary Gaussian variances and finite-message entropy charge are proved in Lean. | Proved. |
+
+| Remaining NONE row | Estimated new Lean | Next dependency |
+|---|---:|---|
+| Theorem 2 | 1,500–3,800 lines | Integrate the conditional distortion decomposition and log-determinant bound, convert the finite-output entropy inequality into the operational rate bound, and construct the exact continuous witness law. The sharpened bound additionally uses the vector EPI on the actual truncated source laws and averages its normalized entropy power. |
+| Theorem 3 | 1,150–2,500 lines after Theorem 2 | Close the scalar grid tails and discrete witness rates, connect them to the normalized block-law transfer, and pass to the operational closure for both the explicit and arbitrarily large gaps. |
+
+**Remaining effort:** about 2,650–6,300 Lean lines. The two main dependencies
+are finite encoder averaging in the Gaussian converse and the analytic
+quantized witness rates.
+
+
+#### Verification
+
+`lake build InfoTheory.PaperProofs.CascadeRateDistortion` completed 6,879
+jobs. Individual runs of `lake env leanchecker` passed on the umbrella and
+on `GaussianAxisEntropy`, `GaussianCellDistortion`,
+`GaussianCellInformation`, `GaussianCellIntegration`, `GaussianCellMoments`,
+`GaussianCellNonnegative`, `GaussianDeterminantIntegrability`,
+`GaussianEncoderEntropy`, `GaussianEntropyBounds`, `GaussianFiniteOutput`,
+`GaussianFirstHop`, `GaussianMoments`, `GaussianPosterior`,
+`GaussianRateAlgebra` and `GaussianResidualLaw` in
+`InfoTheory.PaperProofs.CascadeRateDistortionSupport`. The 219 explicit
+`#print axioms` reports use only standard axioms. The 169-file statement
+lock, standalone text scan and site build passed. Tectonic compiled with
+zero errors, undefined references or citations, or overfull boxes. All
+four theorem environments are unchanged. The pinned Arb 0.8.0 script
+also recertified the strict finite bounds and both tables.
