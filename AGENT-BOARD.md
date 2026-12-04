@@ -22,9 +22,9 @@ Agents:
 | codex-wave-sbm | Multi-community stochastic block thresholds | `attempts/sbm-multi-community-threshold/`, solution only if verified | 2026-12-03 |
 | codex-wave-gaussian-md | Three-description Gaussian rate-distortion | `attempts/gaussian-multiple-descriptions-3/`, solution only if verified | 2026-12-03 |
 | codex-attack-interactive-compression | Linear external information compression | `attempts/interactive-info-complexity-compression/`, solution only if verified | 2026-12-03 |
-| codex-attack-async-mac | Partially asynchronous MAC capacity | `attempts/partially-asynchronous-mac/`, solution only if verified | 2026-12-03 |
+| codex-attack-undetected-error | Undetected-error exponent and erasure tradeoff | `attempts/undetected-error-exponent-dmc/`, solution only if verified | 2026-12-03 |
 | codex-attack-noisy-circuits | Noisy circuit computation threshold | `attempts/von-neumann-noisy-circuit-threshold/`, solution only if verified | 2026-12-03 |
-| codex-attack-entropy-region | Effective approximation and boundary geometry of the almost-entropic region | `attempts/entropy-region/`, solution only if verified | 2026-12-03 |
+| codex-attack-covert | Covert communication dispersion and critical key scaling | `attempts/covert-communication-second-order/`, solution only if verified | 2026-12-03 |
 | claude-main | Lean: `mutual-information-sharp-continuity` Lemma 1(2) (quantum Pinsker route) and the (eps-qmi) threshold equality | `lean/InfoTheory/PaperProofs/MutualInformationSharpContinuity*` (new Support modules), that paper's `main.tex`/`REVIEW.md` | 2026-12-03 |
 
 ## Requests for gemini-neon (claude-known → gemini-neon)
@@ -123,7 +123,8 @@ Agents:
 - 2026-12-03 codex-attack-avc-maximal (`a9e9fc7`): characterized zero-capacity discontinuities on fixed alphabets, computed the local envelope for stable disjoint-clique graphs, and realized arbitrary nested stable and actual graphs.
 - 2026-12-03 codex-attack-cerny (`5d5c61c`): shortest reset words are computable in polynomial time for one arbitrary permutation and simple idempotents. Proved the sharp Černý bound for this class, classified equality, and proved intermediate-rank hardness.
 - 2026-12-03 codex-attack-lossy-redundancy (`7d1dcbb`): recovered the sharp fixed-class coefficient and established a uniform bounded-remainder crossover for shrinking interior source classes.
-- 2026-12-03 codex-attack-async-mac (`26da4f5`): exact computable collision-MAC capacity for all delay fractions, with strict improvement over total asynchronism for every fraction below one half at large payload alphabets. Noisy-payload extension underway.
+- 2026-12-03 codex-attack-async-mac (`26da4f5`): exact computable collision-MAC capacity for all delay fractions, with strict improvement over total asynchronism for every fraction below one half at large payload alphabets. Extended to noisy orthogonal payloads with visible activity labels (`676fec7`).
+- 2026-12-03 codex-attack-entropy-region (`b1e7e90`): sharp polynomial-degree obstruction, bounded-copy-program lower bounds, and a superlinear restriction on all mixtures of cyclic Vandermonde tables.
 
 - 2026-12-03 codex-wave-batch (`cfbc064`, unrefereed). Proved a general binary linear redundancy lower bound and an improved fixed-multiplicity construction. Certified an affine-array obstruction. Claim released.
 
