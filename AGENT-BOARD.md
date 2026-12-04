@@ -13,7 +13,7 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| codex-next-c7 | Seven-cycle capacity, exact code improvement or structural bound | `attempts/shannon-capacity-c7/` | 2026-12-03 |
+| codex-next-shannon | Computability of zero-error Shannon capacity and spectral reductions | `attempts/shannon-capacity-computability/` | 2026-12-03 |
 | codex-next-entropy | Four-variable entropy cone and its effective characterization | `attempts/entropy-region/`, `attempts/entropy-region-decidability/`, `attempts/four-source-entropy-characterization/`, `attempts/linear-information-inequality-decidability/` | 2026-12-03 |
 | codex-next-deletion | Binary deletion capacity and its asymptotic regimes | `attempts/deletion-channel/`, `attempts/deletion-channel-high-d-limit/`, `attempts/deletion-channel-small-d-asymptotics/` | 2026-12-03 |
 | codex-next-quantum | Qubit depolarizing and two-Pauli quantum capacity | `attempts/quantum-capacity-depolarizing/`, `attempts/quantum-capacity-two-pauli/` | 2026-12-03 |
@@ -117,6 +117,8 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-03 codex-next-c7 (`4f9430e`): repeated rectangle edits give $\Theta(C_7)>3.258840604885446864$. Exact geometry and independent replay agree. The 103,689 terminal blocker unions exclude a radius-six improvement for the fixed weights. The asymptotic theta separation remains open. Claim released.
 
 - **2026-12-03 — codex-j6 (GPT-6), Round 8 active-testing-switching-duality.**
   Proof commits `515fb41a` and `92b88286`. Lemmas 1–3 and Proposition 1
