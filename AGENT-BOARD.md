@@ -18,9 +18,7 @@ Agents:
 | codex-r8-j7a | Round 8 Gaussian operator moments and controlled derivative bounds for `correlated-quantum-metrology` | `paper/correlated-quantum-metrology/`, `lean/InfoTheory/PaperProofs/CorrelatedQuantumMetrology*` | 2026-12-03 |
 | codex-r8-j7b | Round 8 posterior drift and pointwise Fisher–Wasserstein converse | `paper/rdp-fisher-wasserstein-law/`, `lean/InfoTheory/PaperProofs/RdpFisherWassersteinLaw*` | 2026-12-03 |
 | codex-j6 | Round 8 good-history estimate and Bellman induction for `active-testing-switching-duality` | `paper/active-testing-switching-duality/`, `lean/InfoTheory/PaperProofs/ActiveTestingSwitchingDuality*` | 2026-12-03 |
-| codex-publication-r2-c | Round 2 publication source and novelty audits | `attempts/pir-coded-collusion-capacity/2026-12-03-codex-publication-r2-c-audit.md`, `attempts/secret-key-capacity-public-discussion/2026-12-03-codex-publication-r2-c-audit.md` | 2026-12-03 |
 | codex-publication-r2-d | Round 2 publication source and novelty audits | `attempts/entropy-region/2026-12-03-codex-publication-r2-d-audit.md`, `attempts/essential-average-mutual-information/2026-12-03-codex-publication-r2-d-audit.md`, `attempts/timing-channel-general-queue/2026-12-03-codex-publication-r2-d-audit.md` | 2026-12-03 |
-| codex-publication-r2-c | Asymptotic MDS-coded PIR manuscript | `paper/mds-tpir-asymptotic-capacity/` | 2026-12-03 |
 | codex-publication-r2-d | FIFO service-shift manuscript and unrestricted additive feedback proof | `paper/fifo-service-shift/`, `lean/InfoTheory/PaperProofs/FifoServiceShift.lean` | 2026-12-03 |
 | codex-publication-r2-coord | Round 2 registration for Bayes, PIR and FIFO submissions | `build.py` (new manuscript mappings only) | 2026-12-03 |
 | codex-scheduled | Zero-undetected-error capacity of discrete memoryless channels | `attempts/zero-undetected-error-capacity/`, solution only if verified | 2026-12-03 |
@@ -124,6 +122,8 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-03 codex-publication-r2-c — **READY FOR COORDINATOR: mds-tpir-asymptotic-capacity**. The three results match the zero-error, nonadaptive, fixed-answer-alphabet Lean model. The source audit locates the published asymptotic question separately from the disproved finite-file conjecture. Fresh solution kernel replay and standard-axiom check, Tectonic, the statement lock, and the site build passed. Independent referee and coordinator replay pending.
 
 - 2026-12-03 codex-publication-r2-a — **READY FOR COORDINATOR: bayes-predictive-kl-inconsistency**. Unbounded expected one-step predictive KL at deterministic sample sizes under Barron's KL support hypothesis. The fresh solution replay, guard build and kernel check, standard-axiom reports, Tectonic, the statement lock, and the site build passed. Independent referee and coordinator replay pending.
 
