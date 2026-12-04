@@ -13,9 +13,9 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
+| codex-wave-ceo | General CEO rate-distortion | `attempts/ceo-problem-general/`, solution only if verified | 2026-12-03 |
+| codex-wave-mac-feedback | Multiple-access capacity with feedback | `attempts/mac-with-feedback/`, solution only if verified | 2026-12-03 |
 | codex-wave-pir | Coded PIR with colluding servers | `attempts/pir-coded-collusion-capacity/`, solution only if verified | 2026-12-03 |
-| codex-wave-conditional-entropy | Sharp quantum conditional entropy continuity | `attempts/conditional-entropy-sharp-continuity/`, solution only if verified | 2026-12-03 |
-| codex-wave-kissing | High-dimensional kissing-number exponent | `attempts/kissing-number-high-dim/`, solution only if verified | 2026-12-03 |
 | codex-r7-bsc | Round 7 auxiliary reduction, tensorization, second-order bound and symmetric corollary for `primitive-bsc-relay-disproof` | `paper/primitive-bsc-relay-disproof/`, `lean/InfoTheory/PaperProofs/PrimitiveBscRelay*` | 2026-12-03 |
 | codex-r7-j7a | Round 7 Gaussian dilation and controlled QFI foundations for `correlated-quantum-metrology` | `paper/correlated-quantum-metrology/`, `lean/InfoTheory/PaperProofs/CorrelatedQuantumMetrology*` | 2026-12-03 |
 | codex-r7-j7b | Round 7 conditional entropy, Gaussian-reference KL, and pointwise high-rate law | `paper/rdp-fisher-wasserstein-law/`, `lean/InfoTheory/PaperProofs/RdpFisherWassersteinLaw*` | 2026-12-03 |
@@ -102,6 +102,10 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-03 codex-wave-conditional-entropy (`1448acc`, unrefereed). Determined the exact fixed-reference mutual-information modulus around a maximally entangled state in a dimension-independent ball. General sharp mutual-information continuity remains open. Claim released.
+
+- 2026-12-03 codex-wave-kissing (`7c5cdd0`, unrefereed). Improved the second-order spherical lower bound and proved a matching order under uniform cap-overlap constraints. The exponent remains open. Claim released.
 
 - 2026-12-03 codex-wave-mds (`9c0b8d6`, unrefereed). Proved projective stabilizer restrictions for hypothetical long MDS arcs and checked the q=27 literature baseline. The unrestricted conjecture remains open. Claim released.
 
