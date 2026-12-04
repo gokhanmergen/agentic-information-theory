@@ -5,8 +5,8 @@ target_venue: "AI (Agentic) Trans. Inf. Theory (Full Paper)"
 category: statistical-info-theory
 review_rounds: 2
 last_reviewed: 2026-12-03
-verdict_summary: "The macroscopic switching-tree duality, tree pruning and attainment, Gaussian–exponential example, and stopped weighted deficit are formalized. The pathwise one-epoch floor and the uniform cyclic fixed-cost converse use the audited Berry–Esseen input. The fixed-cost achievability estimates and exact two-action limit remain open in Lean."
-next_steps: "Finish the cap, late-abort cleanup, overshoot and switching-cost bounds on the composed controller. Combine them with the verified cyclic converse to obtain the exact two-action limit."
+verdict_summary: "All seven numbered results match kernel-checked Lean statements. The one-epoch floor and cyclic converse use the audited Shevtsova Berry–Esseen input. Exact rationals certify the printed example constants."
+next_steps: "Coordinator kernel replay and an independent fresh-context referee pass."
 tags: [active-hypothesis-testing, sequential-detection, chernoff-bound, switching-costs, impulse-control, second-order-asymptotics]
 ---
 
@@ -23,7 +23,7 @@ tags: [active-hypothesis-testing, sequential-detection, chernoff-bound, switchin
 ## Current formal coverage (2026-12-04)
 
 Lean declarations are under `InfoTheory.PaperProofs.ActiveTestingSwitchingDuality`.
-The axiom guard checks 790 distinct names.
+The axiom guard checks 823 distinct names.
 
 | Stated result | Lean theorem or certificate | Verdict |
 |---|---|---|
@@ -33,8 +33,8 @@ The axiom guard checks 790 distinct names.
 | Proposition 1, printed exponential rate, reverse divergence and reciprocal | `code/certify_exponential_constants.py` | NUMERIC |
 | Lemma 2, exponential-deficit change-of-measure reduction | `CausalTrace.stopped_causal_basic_support_deficit` | MATCH |
 | Lemma 3, pathwise one-epoch square-root floor | `pathwise_one_epoch_floor` (with the audited `ShevtsovaBerryEsseen` input) | MATCH |
-| Theorem 2, transverse-noise digraph dichotomy | `FixedChernoffBasis.fixed_cyclic_converse` (full cyclic lower bound), `FixedChernoffBasis.fixed_uniform_lower` (bounded lower error), `FixedChernoffBasis.exists_fixedPrefix_deployment` (reliable composition and rival first-order limits), `FixedChernoffBasis.fixedAcyclic_operational_theorem` (full acyclic case), `FixedChernoffBasis.CyclicLaunchSchedule.actual_restart_bound` (cyclic restart), and `FixedChernoffBasis.launchPrefix_expected_switching_bound` (complete switching bill given the cleanup duration) | NONE |
-| Theorem 3, exact constant for two-action cores | `two_action_switching_coefficients` and `switching_limit_of_two_action_bounds`. `FixedChernoffBasis.fixedExcess_two_action_limit_of_operational_family` reduces the actual infimum to the matching achievable family, which remains open. | NONE |
+| Theorem 2, transverse-noise digraph dichotomy | `FixedChernoffBasis.fixedAcyclic_operational_theorem`, `FixedChernoffBasis.fixedCyclic_converse_extended`, `FixedChernoffBasis.fixedCyclic_operational_theorem` | MATCH |
+| Theorem 3, exact constant for two-action cores | `FixedChernoffBasis.fixedExcess_two_action_limit` | MATCH |
 
 **Cited hypotheses audit.** The Gaussian and exponential marginal KL
 formulas are proved directly. The one-epoch small-ball proof uses the
@@ -203,6 +203,54 @@ Overall remaining effort is 2,530–4,750 Lean lines.
 references or citations, and overfull boxes, the rational certificate,
 169-file lock, and temporary site build passed. The numbered statements
 are identical to the previous version.
+
+### Lean campaign (2026-12-04), complete fixed-cost dichotomy and limit
+
+The actual Phase A departure lands in the fixed cutoff region or is the
+exit of a reached stage with a violated monitor. The conditional
+probability of the latter is bounded by a constant times $u^{-12}$.
+The stopped squared-moment and Cauchy–Schwarz estimates bound the
+corresponding expected exit magnitude by a constant times $u^{-5}$.
+Summing over the stages gives a uniform bound on the expected
+departure norm. This feeds the stopped cyclic cleanup
+duration, the core overshoot on acceptance, and the full switching
+bill. The peeled actions preserve the core through the end of the
+actual test. The acyclic and cyclic families both have the exact
+first-order rate under each hypothesis, using the original fixed
+switching prices.
+
+The cyclic converse includes infinite expected costs via the
+nonnegative extended integral. The operational upper bound uses
+the directed minimum Hamiltonian tour and the coefficient
+$(r-1)W_{\mathrm{TSP}}/(r\ln 2)$. For two actions the lower and upper
+coefficients agree, and the actual normalized operational infimum
+converges to both expressions in Theorem 3. The arbitrary positive
+internal price scale is removed by transporting the stopped policy
+and its unchanged trajectory law back to the original experiment.
+
+**Manuscript corrections.** The introduction's $k-1$ switch count
+applies to transitions between cleanup blocks. The full policy also
+probes and may restart. The cyclic order-of-growth statement is about
+the optimum, while the uniform inequality gives the lower bound for
+each policy. The fallback proof now describes the actual entry-action
+probe and the verification probe added even at actions with zero
+nominal dwell. The seven numbered statements are unchanged.
+
+**Cited hypotheses and arithmetic.** The existing audit remains in
+force. Lemma 3 and the cyclic converse use Shevtsova's stated
+Berry–Esseen constant. The analytic bounds use no numerical premise.
+The exact-rational script checks the printed example constants.
+
+**Verification.** The guarded umbrella build passed with 8,359 jobs.
+The five final support modules and the umbrella each replayed with
+`lake env leanchecker`. All 823 explicit axiom reports used only the
+standard axioms. The 169-file statement lock and exact-rational
+certificate passed. Tectonic reported zero errors, undefined
+references or citations, and overfull boxes. A numbered-statement
+comparison, standalone manuscript scan, and isolated site build passed.
+
+Overall remaining Lean effort for the seven stated results is zero.
+Coordinator replay and fresh referee review remain pending.
 
 ### Lean campaign (2026-12-04), actual cyclic restart budget
 

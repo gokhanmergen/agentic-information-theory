@@ -77,8 +77,8 @@ This paper resolves both questions completely and establishes a unified two-regi
 
   \item \emph{Canonical Action-Time Coordinates and Digraph Dichotomy (Lemma~\ref{lem:deficit} and Theorem~\ref{thm:part2}):} In the fixed switching-cost regime ($w(a,a') = O(1)$), consider any hypothesis $H_i$ with a strictly non-degenerate basic optimal Chernoff allocation $\lambda^*$ of support $S$ ($|S|=k \ge 2$) and active competitor set $J$ ($|J|=k$). Transforming the active LLR shortfalls $r_J(t)$ into canonical action-time coordinates $\theta(t) = D_{S,J}^{-\top} r_J(t) \in \R^k$ diagonalizes the drift under every $a \in S$ ($\E_i[\Delta\theta_a] = -1$ and $\E_i[\Delta\theta_{a'}]=0$ for $a'\neq a$) and yields an exact \emph{exponential-deficit reduction} (Lemma~\ref{lem:deficit}) bounding the excess cost of \emph{every} causal $\alpha$-reliable policy (without assuming threshold stopping) from below by switching cost plus a linear terminal penalty on $\|\theta(\tau)\|_1$. Defining the \emph{transverse-noise dependency digraph} $G_i = (S, E_i)$ with $(a \to b) \in E_i$ iff $\sigma_{b|a}^2 := \Var_{P_i^a}(\Delta\theta_b) > 0$, and peeling out-degree-zero vertices to form $\Score(G_i)$, we establish a sharp dichotomy (Theorem~\ref{thm:part2}):
   \begin{itemize}
-    \item If $G_i$ is acyclic ($\Score(G_i) = \emptyset$), then $\Delta_i(\alpha) = O(1)$, attained in at most $k - 1$ switches in topological order.
-    \item If $G_i$ contains a directed cycle ($\Score(G_i) \neq \emptyset$), then every causal $\alpha$-reliable policy suffers $\Delta_i(\alpha) = \Theta(\ln\ln\ln(1/\alpha))$, with explicit asymptotic lower and upper constants $\mu^*(\Score)/\ln 2$ and $\frac{|\Score|-1}{|\Score|} \WTSP(\Score)/\ln 2$, respectively.
+    \item If $G_i$ is acyclic ($\Score(G_i) = \emptyset$), then $\Delta_i(\alpha)=O(1)$. The topological cleanup uses at most $k-1$ switches between action blocks, and probing and fallback contribute bounded expected switching cost.
+    \item If $G_i$ contains a directed cycle ($\Score(G_i) \neq \emptyset$), then the optimal excess satisfies $\Delta_i(\alpha)=\Theta(\ln\ln\ln(1/\alpha))$, with explicit asymptotic lower and upper constants $\mu^*(\Score)/\ln 2$ and $\frac{|\Score|-1}{|\Score|} \WTSP(\Score)/\ln 2$, respectively.
   \end{itemize}
 
   \item \emph{Exact Universal Constant for Two-Action Cores (Theorem~\ref{thm:exact_const}):} Whenever $|\Score(G_i)| = 2$ (say $\Score = \{a_1, a_2\}$, even inside a larger action space $|\calA| \ge 2$ and hypothesis set $M \ge 3$), our lower and upper constants coincide identically:
@@ -807,36 +807,48 @@ gives $O(1)$ expected terminal overshoot across all coordinates on
 successful paths.
 
 \emph{Fresh fallback and total cost.}
-Upon entry, discard all earlier likelihood scores and retain the
-previous action for the switching charge. Put $L_f=\ln(2/\alpha)$.
-Probe every action using $O(\ln L_f)$ consecutive observations per action
-and select a candidate from the pairwise likelihood signs. The
-probability of a wrong candidate is $O(L_f^{-4})$, by the
-half-likelihood affinity bound on a distinguishing action. For the
-selected $H_j$, use one fresh block per positive component of an
-optimal vector in~\eqref{eq:chernoff_lp}, with length
-$\lceil x_a(L_f+L_f^{3/4})\rceil$. Accept the candidate if the probe
-and these blocks give log-likelihood ratios of at least
-$\ln(4M/\alpha)$ against every rival. On the intended route the
-mean margin is of order $L_f^{3/4}$ and the variance is $O(L_f)$,
-so Chebyshev bounds the probability of a failed check by
-$O(L_f^{-1/2})$. A failed check starts a new fixed batch with
-$O(L_f)$ consecutive observations per action, using only the fresh
-pairwise likelihood signs to report. The affinity bound for this
-last batch can be made $O(e^{-2L_f})$ for each ordered pair by
-choosing the batch coefficient sufficiently large.
+At restart, discard earlier scores and retain the previous action for
+the first switching charge. Put $L_f=\ln(2/\alpha)$. Choose $q\in(0,1)$
+so that the half-likelihood affinity of every distinguishable
+action--hypothesis pair is at most $q^2$. Write
+\[
+ n_p=\left\lceil\frac{3\ln(L_f+1)}{-\ln q}\right\rceil+1,
+ \qquad
+ n_c=\left\lceil\frac{2 L_f}{-\ln q}\right\rceil+1.
+\]
+Take a block of $n_p$ samples at the entry action, then one such block
+at every action in a fixed order. Choose a candidate with strictly
+positive pairwise log-likelihood ratios against every rival, with a
+fixed default if none passes. For candidate $H_j$, take one block at
+every action $a$, of length
+$n_p+\lceil (L_f+L_f^{3/4})x_a^{(j)}\rceil$, where $x^{(j)}$ minimizes
+the sampling-cost LP for $H_j$. Accept the candidate if its cumulative
+log-likelihood ratios since restart reach
+$\ell_f=L_f+\ln(2M)$ against every rival at the end of these blocks.
+Otherwise reset the scores, sample each action $n_c$ times in a fixed
+order, and report the hypothesis with strictly positive pairwise
+scores, with a fixed default when no such hypothesis exists.
 
-The likelihood threshold contributes at most $\alpha/4$ to the
-conditional error probability. The correction batch contributes
-at most another $\alpha/4$ after the union over pairs and the
-$O(L_f)$ possible batch entry times. The two bounds hold given any
-earlier history. The whole fallback costs $O(L_f)$ on every
-path. The intended-route cost is $L_f/D_s^*(j)+O(L_f^{3/4})$
-under $H_j$, with a bounded number of switches. The rare
-alternative routes and correction batch contribute $o(L_f)$ in
-expectation. Since $L_f=L+\ln 2$, the resulting fallback is
-simultaneously first-order optimal and its error contribution
-is at most $\alpha/2$.
+Under $H_j$ the wrong-candidate probability is $O(L_f^{-4})$ by the
+affinity bound on a distinguishing probe block for each rival. Along
+the deterministic route for $H_j$ the terminal likelihood means are
+at least $L_f+L_f^{3/4}$ and their variances are $O(L_f)$.
+Chebyshev's inequality bounds the probability of a failed verification
+along this route by $O(L_f^{-1/2})$. The fixed schedule costs
+$L_f/D_s^*(j)+O(L_f^{3/4})$, with a bounded number of switches.
+The whole fallback has pathwise cost $O(L_f)$. Thus wrong routes
+and the correction batch contribute $o(L_f)$ to the expected cost.
+
+For any earlier history and true hypothesis, stopped likelihood
+change of measure bounds the probability of a wrong accepted
+candidate by $M e^{-\ell_f}=\alpha/4$. Each wrong sign in the
+correction batch has probability at most $q^{n_c}\le e^{-2L_f}$
+under the fresh causal law. Summing over rivals and over the
+$O(L_f)$ possible correction entry times gives at most $\alpha/4$
+for all sufficiently large $L_f$. The fallback therefore has
+conditional error at most $\alpha/2$ and conditional expected
+cost $L_f/D_s^*(j)+o(L_f)$ under every $H_j$, uniformly in the
+entry history and previous action.
 
 The finite first-test prefix uses only $S$. The stopped cost identity
 \eqref{eq:mart_exact} applies to its sampling cost. On success the
@@ -860,21 +872,16 @@ Notice that the converse~\eqref{eq:part2_lb} uses only finite third moments $\E_
 \end{remark}
 
 \begin{remark}[Formal verification]
-Lemmas~\ref{lem:pruning}, \ref{lem:deficit}, and \ref{lem:one_epoch} and
-Proposition~\ref{prop:separation} were verified in Lean~4. The one-epoch
-proof uses the cited Berry--Esseen theorem. Lean also verifies the
-macroscopic limit in Theorem~\ref{thm:part1}, including the converse
-for arbitrary causal policies and an attaining sequence of measurable
-adaptive traversals with one fresh finite fallback batch. For the
-fixed-cost regime, Lean checks the stopped observation law and
-one-epoch probability bounds, the graph and switching-cost estimates,
-the Phase~A landing estimate, and the cleanup tail and overshoot
-bounds. The capped initial test and its likelihood check, and the
-uniform conditional guarantee for the fresh fallback, are also
-verified. The formalization establishes the cyclic converse in
-Theorem~\ref{thm:part2} for arbitrary causal tests. The matching
-achievability bounds and the limit in Theorem~\ref{thm:exact_const}
-await formal verification.
+The supplementary Lean~4 formalization verifies
+Lemmas~\ref{lem:pruning}, \ref{lem:deficit}, and~\ref{lem:one_epoch},
+Proposition~\ref{prop:separation}, and
+Theorems~\ref{thm:part1}, \ref{thm:part2}, and~\ref{thm:exact_const}.
+It covers the cost infima over causal tests, the explicit policy
+families, and simultaneous first-order optimality in the fixed-cost
+regime. The one-epoch estimate and the cyclic converse use
+the cited Berry--Esseen bound. The decimal constants in
+Proposition~\ref{prop:separation} are certified separately by a
+supplementary exact-rational computation.
 \end{remark}
 
 \section{Numerical Verification and Structural Illustrations}\label{sec:numerics}

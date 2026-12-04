@@ -128,6 +128,13 @@ public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.FixedP
 public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.FixedPrefixLaunchStagePath
 public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.FixedPrefixCyclicDesign
 
+public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.FixedPrefixCyclicAcceptance
+public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.FixedPrefixCyclicEntryMoment
+public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.FixedPrefixCyclicCleanup
+public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.FixedPrefixCyclicUpper
+public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.FixedPrefixCyclicResult
+public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.FixedPrefixDeploymentAcyclicResult
+
 /-!
 # Lean proofs for "Two-Regime Chernoff--KL Duality and the Exact Double-Logarithmic
 # Switching Law for Active Sequential Hypothesis Testing"
@@ -971,6 +978,39 @@ run_cmd do
       ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.FixedChernoffBasis.CyclicLaunchSchedule.config_epoch_margins,
       ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.FixedChernoffBasis.CyclicLaunchSchedule.config_large_iff_zero,
       ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.FixedChernoffBasis.CyclicLaunchSchedule.actual_restart_bound,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.FixedChernoffBasis.CyclicLaunchSchedule.prefixAccept_eq_compl_restart,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.FixedChernoffBasis.CyclicLaunchSchedule.exists_cyclic_noncore_overshoot,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.FixedChernoffBasis.CyclicLaunchSchedule.measurableSet_livePhaseADeparture,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.FixedChernoffBasis.CyclicLaunchSchedule.measurable_phaseADepartureNorm,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.FixedChernoffBasis.CyclicLaunchSchedule.phaseADepartureNorm_nonneg,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.FixedChernoffBasis.CyclicLaunchSchedule.phaseADepartureNorm_eq,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.FixedChernoffBasis.CyclicLaunchSchedule.exists_phaseADepartureNorm_uniform,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.FixedChernoffBasis.CyclicLaunchSchedule.exists_cyclic_cleanup_budgets_of_route,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.FixedChernoffBasis.CyclicLaunchSchedule.tourCardPos,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.FixedChernoffBasis.CyclicLaunchSchedule.tourWeight_nonneg,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.FixedChernoffBasis.CyclicLaunchSchedule.stage_budget_exact,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.FixedChernoffBasis.CyclicLaunchSchedule.exists_expected_switch_bill_bound,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.FixedChernoffBasis.exists_cyclic_operational_upper_of_cleanup,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.FixedChernoffBasis.CyclicLaunchSchedule.actual_cleanup_route,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.FixedChernoffBasis.exists_fixedCyclic_scaleOne_family,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.FixedChernoffBasis.fixedCyclic_operational_theorem,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.FixedChernoffBasis.fixedExcess_two_action_limit,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.FixedChernoffBasis.fixedAcyclic_operational_theorem,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.FixedChernoffBasis.fixedCyclic_converse_extended,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.FixedChernoffBasis.fixedCyclic_thirdMoment_of_exp,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.FixedChernoffBasis.fixedCyclic_operational_bounds_of_scaleOne,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.FixedChernoffBasis.fixedExcess_two_action_limit_of_scaleOne,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.FixedChernoffBasis.launchPrefix_switching_bound,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.FixedChernoffBasis.launchPrefix_expected_switching_bound,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.FixedChernoffBasis.exists_launchCoreTerminal_acceptance_bound,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.FixedChernoffBasis.exists_launch_stageExit_lateAbort_charge,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.phaseA_entry_magnitude_lintegral_le_of_cover,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.FixedChernoffBasis.launch_accept_reaches_phaseA,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.FixedChernoffBasis.launch_cleanup_live_reaches_phaseA,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.FixedPrefixPlan.phaseAExit_eq_cleanupEntry_of_cleanup_live,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.FixedChernoffBasis.launchPeeled_route_after_phaseA_cleanup,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.FixedChernoffBasis.exists_launchNoncore_overshoot_all_accepts,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.FixedChernoffBasis.exists_launchPrefix_rare_restart_of_stage_route,
       ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.restrict_compProd_left] do
     let axioms ← Lean.collectAxioms result
     let extra := axioms.filter fun ax => !#[``propext, ``Classical.choice, ``Quot.sound].contains ax
