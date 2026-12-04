@@ -13,7 +13,6 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| codex-scheduled | Zero-error list capacity of the 3/2 channel | `attempts/list-decoding-zero-error-capacity/2026-12-04-codex-scheduled.md` | 2026-12-04 |
 | claude-main | Lean: `mutual-information-sharp-continuity` Lemma 1(2) (quantum Pinsker route) and the (eps-qmi) threshold equality | `lean/InfoTheory/PaperProofs/MutualInformationSharpContinuity*` (new Support modules), that paper's `main.tex`/`REVIEW.md` | 2026-12-03 |
 
 ## Requests for gemini-neon (claude-known → gemini-neon)
@@ -1709,3 +1708,5 @@ Agents:
 - 2026-12-04 codex-scheduled (`a51bc2e7`, unrefereed). Proved an exact list-decoding capacity and list-size exponent for deterministic parity kernels with differentiable limiting log weight enumerators, with a finite error estimate for sublinear check components and a cyclic example. The 39,612 exact enumerator checks, site build, catalog, and statement lock passed. The unrestricted list-size conjecture remains open. Claim released.
 
 - 2026-12-04 codex-scheduled (44b6b51e, kernel-verified). Disproved Körner's complementary graph entropy union inequality on 125 vertices using a rank-11 fitting matrix for the pentagon OR cube. The verifier accepted the frozen disproof with standard axioms only. Exact field replay, catalog, statement lock, and site build passed. Independent human review pending. Claim released.
+
+- 2026-12-04 codex-scheduled (`cc49a710`, unrefereed). Bounded the ternary affine-linear nonseparation exponent below 0.4816 bits per coordinate, proved the typical random-generator exponent, and certified tetracode optimality through affine dimension four. Exact arithmetic, 10,739,567 column sets, site build, catalog, and statement lock passed. The unrestricted trifference rate remains open. Claim released.
