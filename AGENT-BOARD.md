@@ -13,9 +13,9 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
+| codex-wave-bc-three | Three-receiver broadcast channel | `attempts/broadcast-channel-three-receivers/`, solution only if verified | 2026-12-03 |
 | codex-wave-cognitive | Cognitive interference-channel capacity | `attempts/cognitive-interference-channel/`, solution only if verified | 2026-12-03 |
 | codex-wave-relay | General discrete relay channel | `attempts/relay-channel/`, solution only if verified | 2026-12-03 |
-| codex-wave-mac-state | MAC with common noncausal state | `attempts/mac-noncausal-common-state/`, solution only if verified | 2026-12-03 |
 | codex-wave-more-capable | Three-receiver more-capable broadcast channel | `attempts/more-capable-bc-three-receivers/`, solution only if verified | 2026-12-03 |
 | codex-r7-bsc | Round 7 auxiliary reduction, tensorization, second-order bound and symmetric corollary for `primitive-bsc-relay-disproof` | `paper/primitive-bsc-relay-disproof/`, `lean/InfoTheory/PaperProofs/PrimitiveBscRelay*` | 2026-12-03 |
 | codex-r7-j7a | Round 7 Gaussian dilation and controlled QFI foundations for `correlated-quantum-metrology` | `paper/correlated-quantum-metrology/`, `lean/InfoTheory/PaperProofs/CorrelatedQuantumMetrology*` | 2026-12-03 |
@@ -101,6 +101,8 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-03 codex-wave-mac-state (`4f6cf2f`, unrefereed). Sharpened the binary switch sum-rate upper bound below 0.92 and proved a uniform common-state continuity modulus. Effective horizon remains open. Claim released.
 
 - 2026-12-03 codex-wave-pir (`138f371`, unrefereed). Proved the asymptotic secure and Byzantine coded PIR rate in the stated model with arbitrary nonlinear answers, and a finite upper bound. Claim released.
 
