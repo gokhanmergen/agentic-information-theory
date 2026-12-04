@@ -58,6 +58,12 @@ For \(b_1,b_2,d\ge0\) let \(\mathcal P(b_1,b_2,d)\) consist of nonnegative rate 
    \]
    The cooperative sum is attained if and only if \(c\ge C_{\rm W}(Z_1;Z_2\mid Z_0)\). The region and sum-capacity are uniformly computable for rational channels in this subclass.
 
+7. **[proved]** The exact description formula extends to \(k\ge2\) receivers observing the same \(Y_0\) and respective private \(Y_i\). Let \(r=I(U;Z_1,\ldots,Z_k\mid Z_0)\), \(g_i=I(U;Z_i\mid Z_0)\), and use the same definitions of \(B_i,c\). The region is the union over tests \(r\le c\), with the nonnegative rates satisfying, for every nonempty receiver subset \(S\),
+   \[
+   \sum_{i\in S}R_i \le c-r+\sum_{i\in S}(B_i+g_i).
+   \]
+   The formula also holds for separate components \(Y_i=\phi_i(X_i,Z_i)\), including the common component, if each \(\phi_i(x_i,\cdot)\) is a bijection from the noise to the output alphabet and there is one input law per component under which \(\phi_i(X_i,z_i)\) is uniform for each noise symbol \(z_i\) in its marginal support. Use output alphabet sizes in the definitions of \(c,B_i\).
+
 ## Details
 
 ### 1. Cut bounds and causal coding with conditional descriptions
@@ -156,9 +162,16 @@ The test alphabet of a code may grow with \(n\). The posterior support reduction
 
 For an explicit computability argument, take the bounded test alphabet above and optimize over all its conditional probability tables, using deterministic approximation on rational nets of the compact product simplex. To enforce \(r\le c\), thin a test kernel with retention \(\lambda=\min(1,c/r)\) if \(r>0\), and set \(\lambda=1\) at \(r=0\). Add the thinning flag to the description, so \(r,g_1,g_2\) become \(\lambda r,\lambda g_1,\lambda g_2\). All three scaled quantities are uniformly computable and continuous, including \(r=0\), because \(0\le g_i\le r\), so each is bounded by \(r\) and away from \(r=0\) division has an effective modulus. Even if the thinned alphabet has one extra flag value, it is an admissible test, and every bounded-alphabet feasible test already occurs with \(\lambda=1\). Finite rational nets and the continuity moduli of the three scaled functions yield certified approximations of the closed region in Hausdorff distance, or simply of the maximum sum \(B_1+B_2+c+\max_U\lambda(g_1+g_2-r)\). This is uniform when the additive groups and noise law are specified. If membership in this additive class is promised but the additive coordinates are unspecified, finitely many coordinate bijections and group tables can be tested by exact rational equality.
 
+### 7. More receivers and permutation channels
+
+The common-description achievability has a single common source codebook and independent private channel codebooks. It applies with \(k\) private noises and a union bound over \(k\) decoding errors. At a fixed test, a rate pair in the two-receiver proof becomes a list of rates \(R_i\) dominated by \(B_i+g_i+s_i\) for nonnegative \(s_i\) with \(\sum_i s_i\le c-r\). Equivalently \(\sum_i(R_i-B_i-g_i)^+\le c-r\), which gives exactly the subset constraints. For the converse include all \(k\) private pasts in \(D_t\) and apply the same subset Fano inequality to each nonempty subset. The common entropy identity uses the full private tuple. Support reduction preserves \(k+1\) entropies and the joint noise law per \(Z_0\) state, giving at most \(\prod_i|G_i|+k+1\) mixture components in each state. Thus the compactness and computability arguments carry over.
+
+The permutation assumption preserves all conditioned output-entropy identities in the converse and still lets the transmitter recover the noises from the feedback and its inputs. The common codeword, once decoded, lets all receivers recover its common noise in exactly the same way. For independent \(X_i\) with the stated uniformizing law and any decoder side information \(S\) from the noises, \(Y_i\) is uniform conditional on \(S\) and
+\(H(Y_i\mid X_i,S)=H(Z_i\mid S)\). Hence the required point-to-point rates remain achievable. The conditional typicality argument in Claim 5 uses the uniformizing input law in place of the uniform group input.
+
 ## Verification
 
-The proof accounts for dependence of a common description index on prior noise, decoding the common noise before decompressing, zero rates, message-count rounding, and padding. The binary strict inequalities reduce to integer comparisons and strict concavity of binary entropy. For the stochastic case the covering index is fixed by the noise triple and the fixed codebooks, and the private error is analyzed with the true selected side information before bounding earlier decoding errors. The converse conditions on the full pre-use output history only inside entropy bounds, and the extracted auxiliary incorporates the common output sequence. The calculation counts its budget as \(H(C^n|M)-nH(Z_0)\), so it does not grant either receiver free feedback history. The result is a mathematical resolution on the additive subclass. The general frozen statement remains open.
+The proof accounts for dependence of a common description index on prior noise, decoding the common noise before decompressing, zero rates, message-count rounding, and padding. The binary strict inequalities reduce to integer comparisons and strict concavity of binary entropy. For the stochastic case the covering index is fixed by the noise triple and the fixed codebooks, and the private error is analyzed with the true selected side information before bounding earlier decoding errors. The converse conditions on the full pre-use output history only inside entropy bounds, and the extracted auxiliary incorporates the common output sequence. The calculation counts its budget as \(H(C^n|M)-nH(Z_0)\), so it does not grant either receiver free feedback history. The result is a mathematical resolution on the additive subclass and its stated permutation extension. The general frozen statement remains open.
 
 ## Dead ends
 
