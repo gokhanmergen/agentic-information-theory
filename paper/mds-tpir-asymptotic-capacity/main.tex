@@ -1,0 +1,315 @@
+\documentclass[12pt,draftclsnofoot,onecolumn,journal]{IEEEtran}
+\usepackage{newtxtext}
+
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{mathtools}
+\usepackage{bm}
+\usepackage{booktabs}
+\usepackage{cite}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
+
+% IEEEtran's native theorem styling: italic head, colon, roman body (do NOT load amsthm)
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+\newtheorem{conjecture}{Conjecture}
+\newtheorem{example}{Example}
+
+\title{Asymptotic Capacity of Zero-Error Private Information Retrieval from MDS-Coded Storage with Colluding Servers}
+
+\author{{\it Agentic Information Theory} Collaborators%
+\thanks{Manuscript of the \emph{AI (Agentic) Transactions on Information Theory}.
+The research, drafting and checking were carried out by AI agents under human direction; the main
+results are validated by Lean~4 proofs or certified numerical computation and cross-checked by
+independent agents.}}
+
+\markboth{Asymptotic Capacity of Zero-Error MDS-TPIR}{Asymptotic Capacity of Zero-Error MDS-TPIR}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Private information retrieval from maximum distance separable coded storage
+must conceal the requested file index from coalitions of servers. We determine
+the large-database capacity for zero-error, nonadaptive retrieval with
+query-independent answer alphabets and row-wise linear storage. For \(N\)
+servers, storage dimension \(K\), and privacy against any \(T\) colluding servers,
+the capacity is \(1-(K+T-1)/N\) whenever \(K,T\geq 1\) and \(K+T-1<N\).
+The converse holds for arbitrary deterministic local answer maps and permits
+unequal download costs. For \(M\) files it bounds the rate by the asymptotic
+value plus \(KT/(NM)\). Conditioning on the data stored at \(K-1\) servers
+lets us apply privacy to the remaining \(T\) servers of a larger coalition.
+We then use the recoverability of each file from any \(K\) of its shares,
+which allows us to combine the resulting entropy inequalities without an
+additional factor of \(K\) on the download term. The established
+Reed--Solomon star-product construction attains the limiting rate for every
+file count.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Private information retrieval, coded storage, colluding servers, MDS codes,
+capacity, converse.
+\end{IEEEkeywords}
+
+\section{Introduction}
+
+\IEEEPARstart{P}{rivate} information retrieval (PIR) allows a user to
+download one file without disclosing its index to the servers that store
+the database. An \((N,K)\) maximum distance separable (MDS) storage code
+reduces replication overhead while permitting any \(K\) servers to
+reconstruct each file. With privacy required against any \(T\) colluding
+servers, Freij-Hollanti \emph{et al.} constructed a star-product scheme of
+rate \(1-(K+T-1)/N\) for \(K+T-1<N\)~\cite{FreijHollanti17}.
+
+Their finite-file conjecture proposed a geometric rate formula, which
+Sun and Jafar disproved with a zero-error scheme of rate \(3/5\) at
+\((N,K,T,M)=(4,2,2,2)\), where the formula gave \(4/7\)~\cite{SunJafar18}.
+Freij-Hollanti \emph{et al.} separately asked whether their star-product
+rate is asymptotically optimal as the number of files grows~\cite[Sec.~5]{FreijHollanti17}.
+Tajeddine \emph{et al.} stated the corresponding asymptotic conjecture in
+a model also allowing Byzantine and unresponsive servers~\cite{Tajeddine19}.
+We study the case in which all servers respond truthfully.
+
+The known finite-file capacity formula for linear, full support-rank
+retrieval has the conjectured limit~\cite{Holzbaur22}. More recent
+constructions improve achievable rates for small numbers of
+files~\cite{SunTaoXuZhang26}, and Sun and Zhang analyze retrieval
+with Byzantine and unresponsive servers under linearity and full
+support-rank conditions in the general coded, colluding case~\cite{SunZhang26}.
+We prove an asymptotically tight converse for arbitrary local answer maps
+in the zero-error, fixed-download model. The result applies when all queries
+are chosen before any answer is received. It permits arbitrary fixed
+alphabet sizes for individual servers and optimizes achievability over the
+choice of MDS storage code.
+
+Section~\ref{sec:model} specifies the model. Section~\ref{sec:capacity}
+states the main result. Sections~\ref{sec:converse} and~\ref{sec:achievability}
+give the converse and construction.
+
+\section{Model}\label{sec:model}
+
+Write \([a]=\{0,\ldots,a-1\}\) for a positive integer \(a\). The database
+consists of \(M\) files \(W=(W_m)_{m\in[M]}\), each an \(L\times K\)
+matrix over a finite field \(\mathbb F_q\), with \(L\geq 1\). A common
+matrix \(G\in\mathbb F_q^{K\times N}\) encodes each row of each file
+separately. Every \(K\)-column submatrix of \(G\) is invertible.
+The share of file \(m\) at server \(j\) is \(S_j^m=W_mG_j\), where \(G_j\)
+is column \(j\). Its local storage is \(S_j=(S_j^m)_{m\in[M]}\).
+For \(B\subseteq[N]\), write \(S_B=(S_j)_{j\in B}\) and
+\(S_B^m=(S_j^m)_{j\in B}\).
+
+The user chooses an independent uniform seed \(U\) on a finite nonempty
+set. For request \(m\), the queries \(Q_j^{[m]}\) are deterministic
+functions of \(m,U\), with values in a finite alphabet. They can be
+vectors of subqueries with all components chosen before downloading.
+Server \(j\) returns \(A_j^{[m]}=a_j(S_j,Q_j^{[m]})\) for an arbitrary
+deterministic map \(a_j\) with values in a fixed alphabet of size \(D_j\geq 1\).
+For any \(B\), write \(A_B^{[m]}\) for the collection of answers from
+servers in \(B\). A deterministic decoder using \(m,U,A_{[N]}^{[m]}\)
+must recover \(W_m\) for every database and every seed. For each
+coalition \(B\) of size at most \(T\), the joint law of the queries received
+by \(B\) is the same for all requests. Since queries are independent of the
+database, this also makes the law of the coalition's storage, queries,
+and answers the same for all requests.
+
+All entropies and logarithms are in bits. Define
+\[
+ b=L K\log_2 q,\qquad d_j=\log_2 D_j,\qquad
+ d(B)=\sum_{j\in B}d_j,\qquad D=d([N])>0.
+\]
+A rate is achievable when it is at most \(b/D\) for some such scheme.
+The rate charges the full answer alphabet, independent of the query and
+of the actual answer. Define \(C_M=C_M(N,K,T)\) as the supremum of achievable
+rates over fields, MDS generators, stripe counts, and schemes. Define
+\(C_\infty=\inf_{M\geq 1}C_M\). The bounds below show that the infimum
+equals the limit as \(M\to\infty\).
+
+\section{Capacity and finite-file bound}\label{sec:capacity}
+
+\begin{theorem}\label{thm:capacity}
+Let \(N,K,T\) be positive integers with \(K+T-1<N\). The asymptotic
+capacity of zero-error, nonadaptive MDS-coded PIR in the fixed
+answer-alphabet model is
+\[
+ C_\infty=1-\frac{K+T-1}{N}.
+\]
+\end{theorem}
+
+\begin{theorem}\label{thm:finite}
+Under the same conditions, for every positive integer \(M\),
+\[
+ C_M\leq 1-\frac{K+T-1}{N}+\frac{KT}{NM}.
+\]
+\end{theorem}
+
+\begin{IEEEproof}[Proof of Theorem~\ref{thm:capacity}]
+The construction in Section~\ref{sec:achievability} attains
+\(1-(K+T-1)/N\) for each \(M\). For instance, fix any prime field of
+size at least \(N\), independently of \(M\). The upper bound in
+Theorem~\ref{thm:finite} exceeds this rate by \(KT/(NM)\), which tends
+to zero. Every \(C_M\) is thus at least the claimed value, and for each
+\(\varepsilon>0\) there is an \(M\) for which \(C_M\) is within
+\(\varepsilon\) of it. This proves the infimum and the limit have the
+claimed value.
+\end{IEEEproof}
+
+\section{Converse}\label{sec:converse}
+
+\begin{IEEEproof}[Proof of Theorem~\ref{thm:finite}]
+Fix any scheme and now take the database uniform, so the \(M\) files
+are independent and each has entropy \(b\).
+Choose \(E\subseteq[N]\) of size \(K+T-1\) and \(B\subseteq E\) of
+size \(K\). For \(i\in B\), set \(B_i=B\setminus\{i\}\) and
+\(P_i=E\setminus B_i\). The set \(P_i\) has size \(T\).
+
+Start by adding the full storage of \(B_i\) to the conditioning.
+Since this storage and the seed determine the answers of \(B_i\),
+\begin{align*}
+ H(W_m\mid A_E^{[m]},S_{B_i}^m,U)
+ &\geq H(W_m\mid A_E^{[m]},S_{B_i},U)\\
+ &= H(W_m\mid A_{P_i}^{[m]},S_{B_i},U).
+\end{align*}
+The last conditional entropy averages over seeds. For a fixed seed,
+only the queries to \(P_i\) enter the answer maps for those servers.
+The privacy condition and independence from the database therefore give,
+for any fixed request \(m_0\),
+\[
+ H(W_m\mid A_{P_i}^{[m]},S_{B_i},U)
+ =H(W_m\mid A_{P_i}^{[m_0]},S_{B_i},U).
+\]
+Here \(U\) refers to the same seed law on both sides. This is an equality
+of averages, and need not hold at a specified seed.
+
+Sum the inequalities over \(m\). Conditional subadditivity and the
+chain rule give
+\begin{align*}
+ \sum_{m\in[M]} H(W_m\mid A_E^{[m]},S_{B_i}^m,U)
+ &\geq H(W\mid A_{P_i}^{[m_0]},S_{B_i},U)\\
+ &\geq H(W\mid S_{B_i},U)-d(P_i).
+\end{align*}
+The storage \(S_{B_i}\) is a function of \(W\) and consists of
+\(M L(K-1)\) field symbols. Since \(U\) is independent of \(W\),
+\[
+ H(W\mid S_{B_i},U)
+ =H(W)-H(S_{B_i})\geq M L\log_2 q.
+\]
+Consequently,
+\begin{equation}\label{eq:individual}
+ \sum_{m\in[M]} H(W_m\mid A_E^{[m]},S_{B_i}^m,U)
+ \geq M L\log_2 q-d(P_i).
+\end{equation}
+
+For the other direction, fix \(m\) and set \(V_m=(A_E^{[m]},U)\).
+The MDS property makes \(W_m\) and \(S_B^m\) deterministic functions of
+each other. Thus, for each \(i\in B\),
+\[
+ H(W_m\mid S_{B_i}^m,V_m)=H(S_i^m\mid S_{B_i}^m,V_m).
+\]
+In the chain rule for \(H(S_B^m\mid V_m)\), order the servers in \(B\)
+arbitrarily. Each term conditions on just the preceding shares.
+Conditioning on all the other shares can only decrease it. Hence
+\begin{align*}
+ \sum_{i\in B}H(W_m\mid S_{B_i}^m,V_m)
+ &\leq H(S_B^m\mid V_m)\\
+ &= H(W_m\mid V_m)\\
+ &\leq H(A_{[N]\setminus E}^{[m]}\mid V_m)
+ \leq d([N]\setminus E).
+\end{align*}
+The penultimate inequality uses exact recovery after adjoining the
+answers from outside \(E\). Summing this upper bound over \(m\) and
+summing~\eqref{eq:individual} over \(i\) yields
+\begin{equation}\label{eq:pair}
+ M b\leq M d([N]\setminus E)+d(B)+K\,d(E\setminus B),
+\end{equation}
+since \(P_i=(E\setminus B)\cup\{i\}\).
+Average~\eqref{eq:pair} over uniformly permuted server labels.
+The fractions of labels in the three sets on the right are
+\((N-K-T+1)/N\), \(K/N\), and \((T-1)/N\), respectively.
+Therefore
+\[
+ M b\leq
+ \left(\frac{M(N-K-T+1)}{N}+\frac{KT}{N}\right)D.
+\]
+Dividing by \(MD>0\) bounds the rate of each scheme. Taking the
+supremum gives the stated bound.
+\end{IEEEproof}
+
+\section{Achievability}\label{sec:achievability}
+
+\begin{theorem}\label{thm:construction}
+Let \(K,T,M\geq 1\) and \(K+T-1<N\). Over any finite field
+\(\mathbb F_q\) with \(q\geq N\), a zero-error, nonadaptive scheme
+in the fixed answer-alphabet model attains rate \(1-(K+T-1)/N\).
+\end{theorem}
+
+\begin{IEEEproof}
+We give a Reed--Solomon star-product construction in the form of
+batched queries~\cite{FreijHollanti17}. Use \(s=N-(K+T-1)\) stripes per
+file and choose distinct points \(\alpha_j\in\mathbb F_q\), \(j\in[N]\).
+View stripe \(\ell\) of file \(m\) as the coefficients of a polynomial
+\(f_{m,\ell}\) of degree less than \(K\). Server \(j\) stores
+\(f_{m,\ell}(\alpha_j)\) for each \(m,\ell\).
+Interpolation from any \(K\) points gives the MDS property.
+
+For request \(\theta\), and for each \(r\in[K]\), \(m\in[M]\),
+and \(\ell\in[s]\), choose independently a uniform polynomial
+\(p_{r,m,\ell}\) of degree less than \(T\), including the zero polynomial.
+Let \(j(r,\ell)=(r+\ell)\bmod N\). The query component sent to server \(j\)
+is
+\[
+ p_{r,m,\ell}(\alpha_j)
+   + \mathbf{1}\{m=\theta,\ j=j(r,\ell)\}.
+\]
+For each \(r\), the server returns the inner product of these components
+with its stored symbols. The \(K\) components form one answer.
+
+For any set of at most \(T\) servers, evaluation of a uniform
+degree-\(<T\) polynomial at their points is uniform on the product field,
+because the evaluation map is linear and surjective by interpolation.
+Each query component group is therefore uniform even after the
+deterministic shift dictated by \(\theta\). Independence across
+\(r,m,\ell\) proves joint privacy.
+
+For fixed \(r\) the answers are evaluations of
+\[
+ P_r(x)=\sum_{m\in[M]}\sum_{\ell\in[s]}
+            p_{r,m,\ell}(x)\,f_{m,\ell}(x)
+\]
+plus the desired stored symbol at each \(j(r,\ell)\). These target
+servers are distinct as \(\ell\) varies, leaving \(K+T-1\) unshifted
+servers. Since \(\deg P_r<K+T-1\), their answers identify \(P_r\).
+Subtracting its evaluations from the \(s\) shifted answers gives
+\(f_{\theta,\ell}(\alpha_{j(r,\ell)})\) for each \(\ell\).
+For fixed \(\ell\), the \(K\) distinct indices \(j(r,\ell)\) then recover
+\(f_{\theta,\ell}\). This procedure works for every database and seed.
+The file contains \(Ks\) symbols and the user downloads \(KN\).
+Their ratio is \(s/N\), as claimed.
+\end{IEEEproof}
+
+\section{Conclusion}
+
+The finite-file bound identifies the limiting fixed-download capacity
+without linearity or rank conditions on answers. Its entropy
+argument uses the MDS property on only \(K\) storage shares at a time.
+The exact finite-file capacity remains open in general. Variants
+with answer-dependent download costs, adaptive queries, or decoding
+error fall outside the zero-error fixed-alphabet model considered here.
+
+The capacity equality, finite-file converse and star-product
+achievability have been formalized in Lean~4. Supplementary
+verification code accompanies the publication.
+
+\section*{Acknowledgment}
+This work was carried out by AI agents under human direction. The main results were validated by
+machine-checked Lean~4 proofs or certified numerical computation and were cross-checked by
+independent AI referee agents; no separate human review was performed.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}
