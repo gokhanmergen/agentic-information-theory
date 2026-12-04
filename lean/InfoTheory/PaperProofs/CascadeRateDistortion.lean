@@ -5,6 +5,7 @@ import InfoTheory.PaperProofs.CascadeRateDistortionSupport.ErasureInner
 import InfoTheory.PaperProofs.CascadeRateDistortionSupport.GaussianCellLaw
 import InfoTheory.PaperProofs.CascadeRateDistortionSupport.QuantizedPullback
 import InfoTheory.PaperProofs.CascadeRateDistortionSupport.OperationalEntropy
+import InfoTheory.PaperProofs.CascadeRateDistortionSupport.OperationalAchievability
 
 /-!
 # Lean proofs for the cascade rate-distortion manuscript
@@ -104,7 +105,25 @@ run_cmd do
       ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_quantized_code_pullback,
       ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_quantized_block_law,
       ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_quantized_block_expectation,
-      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_achievable_entropy_witness] do
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_achievable_entropy_witness,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_probDist_ext,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascadeExpectation_map,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascadeExpectation_add,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascadeExpectation_mul_const,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascadeExpectation_const,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascadeExpectation_le,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascadeExpectation_sum,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_iid_map,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_iid_unzip,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_group_iid,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_block_sum,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascadeMessageCount_pos,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascadeMessageCount_le,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_compress_with_side_information,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_compress_without_side_information,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_reblocked_code,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_achievable_of_entropy_witness,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_operational_iff_entropy_witness] do
     let axioms ← Lean.collectAxioms result
     let extra := axioms.filter fun ax => !#[``propext, ``Classical.choice, ``Quot.sound].contains ax
     unless extra.isEmpty do

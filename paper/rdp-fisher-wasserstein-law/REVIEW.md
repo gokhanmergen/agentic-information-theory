@@ -742,7 +742,7 @@ integrals unchanged.
 
 | Result | Lean theorem or verified part | Status |
 |---|---|---|
-| Lemma 1 · Gaussian smoothing and identities | — | NONE |
+| Lemma 1 · Gaussian smoothing and identities | `forwardGaussianJoint_eq_density`, `forwardGaussianLaw_eq_density`, and `forwardGaussianDensity_deriv_coordinate` establish the actual joint and marginal densities and the differentiable convolution formula. | NONE |
 | Lemma 2 · Short-time transport | — | NONE |
 | Lemma 3 · Information–transport identity | `information_transport_identity` | MATCH |
 | Lemma 4 · Compact smooth gradient approximation | `compact_score_gradient_approximation` | MATCH |
@@ -796,3 +796,28 @@ Individual `lake env leanchecker` replays exited zero on
 `SobolevPosteriorDrift`, `NearInfimalConverse`, and the umbrella. All
 79 explicit axiom reports used only standard axioms, and all 169 frozen
 locks passed.
+
+
+## Forward Gaussian formalization
+
+The independent-coordinate Gaussian model now matches the density
+in the proof of Lemma 1. The joint law of the source and its noisy
+observation is a Gaussian shear of the independent product. Tonelli
+gives the observation marginal as the convolution density. The
+coordinate derivative follows by differentiation under the source
+integral, using a Gaussian derivative bound independent of the source
+coordinate. These results hold for arbitrary probability sources,
+including singular sources.
+
+The verified formulas use the actual additive Gaussian law in all
+dimensions. The remaining work on this dependency is to identify the
+posterior and weak-score averages, verify the entropy identity, and
+prove convergence of the forward Fisher information at time zero.
+No literature premise was added in this package.
+
+**Verification.** The umbrella build completed 6,779 jobs. Individual
+kernel replays passed on the umbrella, `InformationTransport`,
+`ResidualStability`, `ForwardGaussianKernel`, and
+`ForwardGaussianDerivative`. All 89 explicit axiom reports contained
+only standard axioms. The 169 frozen locks, unchanged numbered
+statements, standalone source, Tectonic, and isolated site build passed.

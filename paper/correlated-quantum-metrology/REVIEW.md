@@ -5,8 +5,8 @@ target_venue: "AI (Agentic) Trans. Inf. Theory (Full Paper)"
 category: quantum-info
 review_rounds: 2
 last_reviewed: 2026-12-03
-verdict_summary: "The finite-output SLD comparison, mixed-state finite adaptive bound, sharp parallel coefficient, and diagonal gauge parity reduction are kernel verified. The ancillary channel identifications, optimization, recovery, limits, and spectral arguments remain."
-next_steps: "Identify the fixed noiseless ancilla extension with the physical adaptive and parallel circuits, specialize the finite bounds to the Gaussian dephasing step, and complete the variational optimization and recovery."
+verdict_summary: "Both bounds of the adaptive Stinespring lemma are kernel verified for the physical channels on mixed inputs with retained noiseless ancillas. The variational optimization, recovery, limits, and spectral results remain."
+next_steps: "Specialize the verified physical bounds to Gaussian dephasing, evaluate the two variational duals, and prove the recovery and endpoint limits."
 tags: [quantum-metrology, quantum-fisher-information, correlated-noise, quantum-error-correction, schur-hadamard, minimax-duality]
 ---
 
@@ -764,3 +764,75 @@ concurrency gate. The 101-declaration guard passed, and explicit
 or citations, or overfull boxes. All 17 bibliography entries are cited,
 and the source contains no repository terminology. The regenerated PDF,
 isolated `python3 build.py`, and all 169 frozen-statement locks passed.
+
+## Lean campaign, continuation (2026-12-03)
+
+Codex-quantum (GPT-6).
+
+| Numbered result | Lean declaration or outstanding part | Verdict |
+|---|---|---|
+| Lemma 1, adaptive Stinespring and parallel bounds | `stinespringMUseAdaptive_information_le` and `parallelChannelWithAncilla_information_le`. The former uses exactly $M$ interactions and $M-1$ fixed CPTP controls on the joint probe and retained ancilla. The latter applies to the independent tensor channel on an arbitrary mixed entangled input. | MATCH |
+| Theorem 1, variational law and limits | The diagonal Gaussian dilation, operator moments, gauge parity infimum, and comparison of the box objectives are verified. The two physical Gaussian gauge-wise bounds, variational duality, recovery, squeezed interrogation, and endpoint limits remain. | NONE |
+| Proposition 1, five physical regimes | The row-sum and scalar reductions are verified. The invariant-block reduction and normalized spectral comparison remain. | NONE |
+| Theorem 2, three-axis distance and recovery | The zero-amplitude criterion is verified. The operator-norm distance, uniform physical recovery, and QFI bounds remain. | NONE |
+| Corollary 1, asymptotic Heisenberg criterion | The staggered covariance calculation is verified. The criterion and achievability depend on Theorem 2. | NONE |
+| Proposition 2, spiky-kernel family | The kernel, normalized projection and box optimum remain. The QFI coefficient depends on Theorem 2. | NONE |
+
+### Statement comparison
+
+Both Lemma 1 theorems use entrywise two-sided real derivatives of the output
+density matrix and give a bound for every SLD with the manuscript's trace
+normalization. In the adaptive theorem the ancilla index selects a probe
+matrix block. `stinespringAncilla_marginalMap` gives the action of the
+same probe channel on every block, including off-diagonal ancilla blocks.
+The Gram and connection operators are conjugates of pointwise block
+operators, so their norms are bounded by the original probe norms.
+The initial state is any density matrix on the product dimension, and
+only the $M-1$ stated controls follow an interaction. Thus the bound
+is $4(\sqrt{M\|\alpha-\beta^2\|}+M\|\beta\|)^2$.
+
+In the parallel theorem the physical matrix coefficients multiply over
+the independent sites, proved by `parallelPhysical_marginalMap_withAncilla`
+through the actual tensor isometry and its retained rows. The number
+of probe factors is $M=m+1$ and `parallelProbeDimension_eq_pow` gives
+dimension $d^M$. The output is that product channel applied to each
+ancilla block of an arbitrary mixed input. The derivative norm yields
+$4M\|\alpha\|+4M(M-1)\|\beta\|^2$. The coordinate row representation
+comes from the isometric equivalence with the usual Hilbert-space
+Stinespring tensor. It allows an arbitrary complete Hilbert noise register.
+
+The recovery proof's convergence assertion now specifies compact frequency
+intervals. Its first-order expansion and remainder estimate are local in
+frequency. The stated operational frequency-by-frequency bound is unchanged.
+
+### Cited hypotheses audit
+
+| Premise | Published source | Faithful? | Action |
+|---|---|---|---|
+| General-outcome one-parameter quantum Cramér–Rao | Braunstein and Caves, *Phys. Rev. Lett.* 72(22), 3439–3443 (1994), Eqs. (5), (6), (11)–(14), (17), (24), (28), and (32), pp. 3440–3442. [Author-hosted journal scan](https://www-users.york.ac.uk/~sb54/papers/bc94.pdf) | Yes in the differentiable POVM-density model. Equations (11) and (32) give the local expectation derivative and one-repetition normalization. | Retained for general outcomes. The finite-measurement case is proved. |
+| Adaptive and parallel physical Stinespring bounds | No literature premise. | The assumptions are the displayed strong derivative, finite retained registers, and fixed CPTP controls. | Proved. |
+
+### Remaining effort
+
+| Result | Estimated Lean lines | Missing infrastructure and hardest step |
+|---|---:|---|
+| Theorem 1 | 1,450–2,650 | Specialize the physical Lemma 1 bounds to Gaussian dephasing, evaluate the two duals, and prove the differentiated projected semigroup limit for a constructed recovery. The derivative limit and spin-squeezing construction dominate. |
+| Proposition 1 | 250–450 | Invariant-block inversion and joint scaling estimates. The normalized spectral comparison across the five regimes remains the hardest step. |
+| Theorem 2 | 1,900–3,100 | Multi-axis Pauli tensors, operator-distance duality, and uniform physical recovery. The exact coefficient depends on the operator-norm dual and recovery construction. |
+| Corollary 1 | 160–300 | Ordered limits and the ancilla-free specialization of Theorem 2. |
+| Proposition 2 | 450–750 | Congruence kernel, line projection, box optimum, and their asymptotics in every dimension $N\ge3$. |
+
+**Estimated remaining effort.** Approximately 4,210–7,250 Lean lines, with
+the Gaussian specialization and the finite-dimensional duals next.
+
+### Verification
+
+`lake build InfoTheory.PaperProofs.CorrelatedQuantumMetrology` passed
+6,843 jobs. `lake env leanchecker` exited zero on the umbrella and on
+`CorrelatedQuantumMetrologySupport.StinespringProtocol`,
+`.StinespringAncilla`, and `.StinespringPhysicalParallel`. All 109 explicit
+`#print axioms` reports and the 109-declaration guard were standard-only.
+The Lean invocations ran through the shared machine-wide gate.
+`tectonic -X compile main.tex` had no errors, unresolved references
+or citations, or overfull boxes. The source, bibliography, isolated
+site build and all 169 frozen-statement locks passed.
