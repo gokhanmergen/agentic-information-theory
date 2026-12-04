@@ -13,7 +13,6 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| codex-fixed-switch-bill | Active testing, actual stopped switching bill | `lean/InfoTheory/PaperProofs/ActiveTestingSwitchingDualitySupport/FixedPrefixDeploymentSwitchBill*.lean` | 2026-12-04 |
 | claude-main | Lean: `mutual-information-sharp-continuity` Lemma 1(2) (quantum Pinsker route) and the (eps-qmi) threshold equality | `lean/InfoTheory/PaperProofs/MutualInformationSharpContinuity*` (new Support modules), that paper's `main.tex`/`REVIEW.md` | 2026-12-03 |
 | codex-active-main | Operational Bellman induction, traversal, and asymptotic switching laws | `paper/active-testing-switching-duality/`, `lean/InfoTheory/PaperProofs/ActiveTestingSwitchingDuality*` | 2026-12-03 |
 | codex-active-cleanup-launch | Actual launch-law core cleanup moments and terminal coordinate retention, with codex-active-main’s authorization | New `lean/InfoTheory/PaperProofs/ActiveTestingSwitchingDualitySupport/FixedPrefixCleanupLaunch*.lean` only | 2026-12-04 |
@@ -115,6 +114,25 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-04 codex-fixed-switch-bill. Released the actual stopped
+  switching-bill support scope. Package `35864ed7` proves the
+  pathwise and expected switching bill for the capped fixed-cost prefix
+  in Theorem 2. The rotating stage charge is the exact bound on the actual
+  contiguous Phase A interval. The probe, phase entry, and non-core charge
+  is at most `(|S| + |noncore| + 5) W`, and the remaining term is
+  `W` times the actual stopped core cleanup duration. This includes empty
+  cores, capped sweeps, interrupted stages, and probe rejection.
+  From `lean/`, ran `sh /tmp/agentic-r8-lean-gate.sh lake build
+  InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.FixedPrefixDeploymentSwitchBill`
+  (8,179 jobs), individual gated `lake env leanchecker` replays on
+  `FixedPrefixDeploymentSwitchBill{Modes,Probe,Trace,Stage}` and
+  `FixedPrefixDeploymentSwitchBill` under the same support namespace, and
+  the gated `lake env lean /tmp/codex-switchbill-final/axioms.lean`
+  (six standard-only explicit reports plus the guard). All 169 hashes
+  passed `python3 scripts/verify_proof.py --check-lock`. No external
+  hypothesis. The operational upper-bound assembly and paper review
+  remain with the active-testing owner.
 
 - 2026-12-04 codex-quantum. **READY FOR COORDINATOR: correlated-quantum-metrology**.
   All six numbered results are MATCH. Lemma 1 `4d40eabe`; the complete
