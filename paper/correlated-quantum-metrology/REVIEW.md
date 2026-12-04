@@ -1567,3 +1567,54 @@ LindbladGauge, PauliLogicalRamsey, PauliRecoveryProtocol,
 LindbladOperational, and LindbladPhysicalStates. The 376 explicit
 axiom reports and the guard used only standard axioms. All 169
 frozen-statement locks passed.
+
+### Physical Ramsey information and infinitesimal gauge
+
+| Numbered result | Lean statement or verified component | Verdict |
+|---|---|---|
+| Lemma 1 | The exact adaptive and parallel bounds. | MATCH |
+| Theorem 1 | Full correlated-dephasing variational law, recovery, squeezed bound, and both time limits. | MATCH |
+| Proposition 1 | Row-sum and scalar reductions. Invariant-block and spectral comparisons remain. | NONE |
+| Theorem 2 | Part (a), the zero-amplitude criterion, both code compressions and recoveries, and the decoded physical Ramsey QFI transfer are verified. The gauged Euler coefficients have their exact limits. Operational membership of the Ramsey schedule, the gauged finite-circuit bound and its limiting converse, and the sequential-block bound remain. | NONE |
+| Corollary 1 | Staggered covariance verified. The operational coefficient uses Theorem 2(b). | NONE |
+| Proposition 2 | Congruence kernel, limiting projection, box amplitude, and operational coefficient remain. | NONE |
+
+`matrixLindbladEvolution_reindex` identifies the actual semigroup under
+arbitrary finite basis changes. `norm_withNoiselessAncilla_le` proves
+operator-norm contractivity of the probe operator tensored with a finite
+noiseless identity. `lindbladAdaptiveInformationValues_bddAbove` applies
+the ungauged controlled physical limit to the full operational set.
+`numberedRecoveryRamseyReadout_tendsto` and
+`pauliRamsey_lower_of_physical_output_bounds` pass the actual recovered
+Ramsey state and frequency tangent through SLD data processing and the
+QFI lower-semicontinuity argument.
+
+`lindbladEulerGaugedKraus_complete`, `lindbladEulerGaugedKraus_apply`,
+and `lindbladEulerGaugedKraus_hasDerivAt` give an exactly equivalent
+Euler Kraus path and its derivative. The exact derivative Gram and
+connection factor out one power of the step duration.
+`lindbladEulerGaugeScaledAlpha_tendsto` and
+`lindbladEulerGaugeScaledBeta_tendsto` identify their limits at zero
+as the noise Gram and the residual Hermitian signal, respectively.
+
+#### Cited hypotheses audit
+
+| Hypothesis | Published source | Faithful? | Action |
+|---|---|---|---|
+| None added | The finite gauge is a proved unitary change of normalized Kraus operators. The finite semigroup estimate uses the proved Euler refinement. | The coefficients use the actual frequency derivative at the operating point. | No cited or numerical premise added. |
+
+**Remaining effort.** Roughly 1,520–3,050 Lean lines. Theorem 2(b–c)
+needs roughly 370–1,150 additional lines for operational membership, the
+physical finite gauged Stinespring estimate and its asymptotic application,
+and serial replay on noiseless registers. The remaining difficult step is
+combining the physically numbered Kraus dilation with the controlled
+refinement and the retained-ancilla-independent norms. Proposition 1
+needs 350–650 lines, Corollary 1 needs 180–350, and Proposition 2 needs
+620–900.
+
+**Verification.** The umbrella build completed 6,997 jobs. Gated kernel
+replays passed for the umbrella, LindbladAncilla, LindbladNumbering,
+LindbladOperationalBounds, LindbladEulerGaugeGram, LindbladEulerGaugePath,
+LindbladEulerGaugeLimit, PauliRamseyTransfer, and PauliRamseyQFI. The 398
+explicit axiom reports and the guard used only standard axioms. All 169
+frozen-statement locks passed.

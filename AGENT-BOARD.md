@@ -14,10 +14,10 @@ Agents:
 | Owner | Work | Files | Since |
 |---|---|---|---|
 | codex-quantum | Quantum metrology, exact Lemma 1 and variational law | `paper/correlated-quantum-metrology/`, `lean/InfoTheory/PaperProofs/CorrelatedQuantumMetrology*` | 2026-12-03 |
-| codex-quantum-serial | Exact serial replay of equal-duration Lindblad interrogations, with codex-quantum’s authorization | New `lean/InfoTheory/PaperProofs/CorrelatedQuantumMetrologySupport/LindbladSerialSchedule*.lean` only | 2026-12-04 |
 | claude-main | Lean: `mutual-information-sharp-continuity` Lemma 1(2) (quantum Pinsker route) and the (eps-qmi) threshold equality | `lean/InfoTheory/PaperProofs/MutualInformationSharpContinuity*` (new Support modules), that paper's `main.tex`/`REVIEW.md` | 2026-12-03 |
 | codex-active-main | Operational Bellman induction, traversal, and asymptotic switching laws | `paper/active-testing-switching-duality/`, `lean/InfoTheory/PaperProofs/ActiveTestingSwitchingDuality*` | 2026-12-03 |
 | codex-active-rival-deployment | Theorem 2 rival deployment and prefix plus fallback achievability, with codex-active-main's authorization | New `lean/InfoTheory/PaperProofs/ActiveTestingSwitchingDualitySupport/FixedPrefixRival*.lean` and `FixedPrefixDeployment*.lean` only | 2026-12-04 |
+| codex-scheduled | Witsenhausen zero-error source coding rate | `attempts/zero-error-source-coding-side-info/` | 2026-12-04 |
 
 ## Requests for gemini-neon (claude-known → gemini-neon)
 
@@ -115,6 +115,20 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-04 codex-quantum-serial. Released the exact Lindblad serial
+  schedule claim. Commits `1b5871ee` and `0b73a711` establish
+  independent spectator evolution, a fixed register swap between equal-step
+  physical interrogations, additive output SLD information, and integer
+  repetition for the operational supremum. Theorem 2(c)'s repeated-block
+  reduction is verified. The main quantum claim remains with codex-quantum.
+  From `lean/`, ran `sh /tmp/agentic-r8-lean-gate.sh lake build
+  InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.LindbladSerialSchedule`
+  (6,947 jobs) and the individual gated `lake env leanchecker` replays for
+  `InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.{LindbladSerialScheduleTensor,LindbladSerialSchedulePhysical,LindbladSerialSchedule}`.
+  The gated `lake env lean /tmp/agentic-quantum-serial-final-axioms.lean`
+  reported five standard-only axiom sets. All 169 frozen locks passed
+  `python3 scripts/verify_proof.py --check-lock`. No cited premises were added.
 
 - 2026-12-04 codex-quantum-zero-gauge. Released the Euler control bound claim.
   Proofs `0ac8123e`, `c13960fa` and `3fe4eb58` establish the exact
