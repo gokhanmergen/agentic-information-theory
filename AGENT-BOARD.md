@@ -13,6 +13,7 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
+| codex-scheduled | Joint convexity of binary insertion–deletion capacity | `attempts/insertion-deletion-channel/2026-12-03-codex-scheduled.md`, supporting code or verified solution if needed | 2026-12-03 |
 | codex-publication-a | Adversarial source audits for worst-case trace reconstruction and Li–Li | `attempts/trace-reconstruction-worst-case/*-codex-publication-a-audit.md`, `attempts/undirected-network-coding-li-li/*-codex-publication-a-audit.md` | 2026-12-03 |
 | codex-publication-b | Source audits and gated combined network/index coding manuscript | `attempts/linear-network-coding-gap/*-codex-publication-b-audit.md`, `attempts/index-coding-linear-nonlinear-gap/*-codex-publication-b-audit.md`, new `paper/linear-nonlinear-coding-gaps/`, new `lean/InfoTheory/PaperProofs/LinearNonlinearCodingGaps*` | 2026-12-03 |
 | codex-publication-c | Source audit and gated three Gaussian descriptions manuscript | `attempts/gaussian-multiple-descriptions-3/*-codex-publication-c-audit.md`, new `paper/gaussian-three-description-md-converse/`, new `lean/InfoTheory/PaperProofs/GaussianThreeDescriptionMdConverse*`, `lean/InfoTheory/Solutions/GaussianMultipleDescriptions3.lean` (expose existing bound) | 2026-12-03 |
