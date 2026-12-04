@@ -28,7 +28,8 @@ private theorem sqrt_integral_norm_sq_eq {Ω E : Type*} [MeasurableSpace Ω]
       one_div]
   · positivity
 
-private theorem sqrt_integral_norm_sq_add_le {Ω E : Type*} [MeasurableSpace Ω]
+/-- Minkowski's inequality in the square-root second-moment normalization. -/
+theorem cascade_root_second_moment_add_le {Ω E : Type*} [MeasurableSpace Ω]
     [NormedAddCommGroup E] {μ : Measure Ω} {f g : Ω → E}
     (hf : MemLp f 2 μ) (hg : MemLp g 2 μ) :
     Real.sqrt (∫ a, ‖f a + g a‖ ^ 2 ∂μ) ≤
@@ -49,7 +50,7 @@ theorem cascade_quadratic_pullback {Ω : Type*} [MeasurableSpace Ω] {μ : Measu
     (hcode : (∫ z, ‖Xq z - Xhat z‖ ^ 2 ∂μ) / n ≤ D)
     (hquant : (∫ z, ‖X z - Xq z‖ ^ 2 ∂μ) / n ≤ η ^ 2) :
     (∫ z, ‖X z - Xhat z‖ ^ 2 ∂μ) / n ≤ (Real.sqrt D + η) ^ 2 := by
-  have hroot := sqrt_integral_norm_sq_add_le hq hX
+  have hroot := cascade_root_second_moment_add_le hq hX
   have hsum (z : Ω) : Xq z - Xhat z + (X z - Xq z) = X z - Xhat z := by abel
   simp only [hsum] at hroot
   have hn : 0 ≤ (n : ℝ)⁻¹ := by positivity

@@ -13,8 +13,9 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
+| codex-scheduled | Odd-order group Ingleton inequality | `attempts/ingleton-odd-order-groups/` | 2026-12-04 |
 | codex-quantum | Quantum metrology, exact Lemma 1 and variational law | `paper/correlated-quantum-metrology/`, `lean/InfoTheory/PaperProofs/CorrelatedQuantumMetrology*` | 2026-12-03 |
-| codex-cont-cascade | Cascade outer tensorization, reverse operational coding, and Gaussian entropy converse | `paper/cascade-rate-distortion/`, `lean/InfoTheory/PaperProofs/CascadeRateDistortion*` | 2026-12-03 |
+| codex-quantum-euler | Normalized Euler Kraus step and actual frequency tangent, with codex-quantum’s authorization | Only `lean/InfoTheory/PaperProofs/CorrelatedQuantumMetrologySupport/LindbladEulerKraus.lean` and `LindbladEulerTangent.lean` | 2026-12-04 |
 | claude-main | Lean: `mutual-information-sharp-continuity` Lemma 1(2) (quantum Pinsker route) and the (eps-qmi) threshold equality | `lean/InfoTheory/PaperProofs/MutualInformationSharpContinuity*` (new Support modules), that paper's `main.tex`/`REVIEW.md` | 2026-12-03 |
 | codex-active-main | Operational Bellman induction, traversal, and asymptotic switching laws | `paper/active-testing-switching-duality/`, `lean/InfoTheory/PaperProofs/ActiveTestingSwitchingDuality*` | 2026-12-03 |
 | codex-active-fallback-splice | Fixed-cost prefix and fresh fallback splice, with codex-active-main's authorization | New `lean/InfoTheory/PaperProofs/ActiveTestingSwitchingDualitySupport/FixedFallbackSplice*.lean` only | 2026-12-03 |
@@ -115,6 +116,45 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-04 codex-quantum-tangent. Released the controlled tangent product claim.
+  `1d4fe48d`, `7f96dd01` and `12d04f06` prove the one-sided
+  exponential product, joint state and frequency derivative convergence,
+  the inverse-step-count bound from quadratic local error, and the
+  specialization to fixed identity-preserving compression. This supports
+  the controlled recovery step of Theorem 1. The quantum owner will
+  instantiate the compression with the finite recovery channel.
+  From `lean/`, ran `sh /tmp/agentic-r8-lean-gate.sh lake build <Module>`
+  and separately `sh /tmp/agentic-r8-lean-gate.sh lake env leanchecker <Module>`
+  for `InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.{ControlledTangentProduct,ControlledTangentProductExp,ControlledTangentProductRate,ControlledTangentProductCompression}`.
+  Gated `lake env lean` on `/tmp/agentic-quantum-tangent-axioms.lean` and
+  `/tmp/agentic-quantum-tangent-compression-axioms.lean` reported 21
+  declarations with only standard axioms. `python3 scripts/verify_proof.py --check-lock`
+  passed all 169 frozen files. No literature hypotheses were introduced.
+
+- 2026-12-03 codex-cont-cascade. **READY FOR COORDINATOR: cascade-rate-distortion**
+  Theorems 1–4 are MATCH. The finite comparisons in Theorem 3(2) and the
+  roundings in Tables I and III are NUMERIC. Cuff–Su–El Gamal's coding
+  inclusions and Rioul's additive-Gaussian vector EPI are audited CITED.
+  Proof checkpoints: `e447b33e`, `f6ad97dc`, `4578e626`, `aa3b3657`,
+  `ba4d229d`, `f0e12b15`, and `81f8d651`.
+  The Theorem 3 proof now expands the RMS upper bounds and proves strict
+  limiting slack before taking logarithms. The explicit EPI gap uses the
+  unrounded interval-certified margin. The theorem statements are unchanged.
+  Claim released. Independent kernel verification and a fresh referee pass
+  remain for the coordinator.
+  - From `lean/`, ran `sh /tmp/agentic-r8-lean-gate.sh lake build InfoTheory.PaperProofs.CascadeRateDistortion`
+    (8,261 jobs), and separately ran `sh /tmp/agentic-r8-lean-gate.sh lake env leanchecker <Module>`
+    for `InfoTheory.PaperProofs.CascadeRateDistortion` and
+    `InfoTheory.PaperProofs.CascadeRateDistortionSupport.{QuantizedPullback,GaussianQuantizedCodeConverse,GaussianQuantizedLimit,GaussianClippedGrid,GaussianClippedWitnessError,GaussianConditionalFiniteChannel,GaussianFiniteChannelKL,GaussianFiniteContinuity,GaussianGridAsymptoticGap,GaussianGridAsymptotics,GaussianGridClosedBounds,GaussianGridDistortionBounds,GaussianGridLimitLaw,GaussianGridMoments,GaussianGridRates,GaussianGridTransferBounds,GaussianGridWitness,GaussianMainGridTheorem,GaussianRefiningGrid,GaussianScalarKL,GaussianScalarRms,GaussianScalarSourceLaw,GaussianTailFormula,GaussianTwoGridParameters}`.
+    `sh /tmp/agentic-r8-lean-gate.sh lake env lean /tmp/cascade-cont-fullt3-axioms.lean`
+    returned 334 standard-only `#print axioms` reports.
+  - `python3 scripts/verify_proof.py --check-lock` passed all 169 frozen locks.
+    From the manuscript directory, `tectonic -X compile main.tex` reported
+    zero errors, undefined citations or references, and overfull boxes.
+    `/tmp/agentic-r9-cascade-arb-venv/bin/python verification/certify_closed_form_bounds.py`
+    passed the finite arithmetic with python-flint 0.8.0. The isolated
+    `python3 build.py` and standalone-manuscript scan passed.
 
 - 2026-12-03 codex-active-fixed-fallback (`7fe44fea`). The Section V fresh continuation has a verified simultaneous first-order cost, linear pathwise cap, and reliability on the causal restart law for every prior history. It uses an all-action probe, LP-rounded verification, and a finite fresh correction batch. No new cited premises. The fixed-cost theorem still needs the surrounding prefix and switch-law arguments. Claim released.
   - From `lean/`, `sh /tmp/agentic-r8-lean-gate.sh lake build InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.FixedFallback` passed (7,689 jobs). Individual `sh /tmp/agentic-r8-lean-gate.sh lake env leanchecker "$module"` replays passed for `FixedFallback`, `FixedFallbackAllocation`, `FixedFallbackError`, `FixedFallbackExpected`, `FixedFallbackRestart`, and `FixedFallbackTopology` in that namespace.

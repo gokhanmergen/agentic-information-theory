@@ -5,8 +5,8 @@ target_venue: "AI (Agentic) Trans. Inf. Theory (Full Paper or Note)"
 category: source-coding
 review_rounds: 4
 last_reviewed: 2026-12-03
-verdict_summary: "Lean verifies the full binary-erasure Wyner–Ziv corner theorem, including both inner-region witnesses and the universal time-sharing gap. Three full theorem proofs still require Lean work."
-next_steps: "Formalize operational tensorization, the Gaussian operational converse, and quantized-law transfer. Complete the prior-art checks recorded in Round 4."
+verdict_summary: "All four stated theorems have Lean coverage for their analytical claims. Arb certifies the finite comparisons and displayed roundings."
+next_steps: "Run independent coordinator verification and a fresh referee pass. Revisit the literature-provenance items recorded in Round 4 during editorial review."
 tags: [cascade-source-coding, rate-distortion, side-information, exponential-family, outer-bound, distortion-accumulation]
 ---
 
@@ -1144,3 +1144,61 @@ Verification passed with `lake build InfoTheory.PaperProofs.CascadeRateDistortio
 Tectonic reported zero errors, undefined references or citations, and
 overfull boxes. The standalone scan, isolated site build, and frozen
 statement lock passed.
+
+### Complete analytical coverage and finite certification
+
+| Paper result | Lean theorem or certificate | Verdict |
+|---|---|---|
+| Theorem 1, outer-region tensorization, auxiliary bound and multi-letter operational characterization | `cascade_manuscript_theorem_one` | MATCH |
+| Theorem 2, Gaussian converse, operational critical-rate limit and exact continuous witness | `cascade_gaussian_elementary_converse`, `cascade_gaussian_operational_converse`, `cascade_gaussian_operational_critical_limit`, `cascade_gaussian_continuous_witness` | MATCH |
+| Theorem 3, finite witness, unbounded gap and explicit disproof | `cascade_gaussian_grid_witness_in_outer`, `cascade_manuscript_theorem_three_unbounded`, `cascade_manuscript_theorem_three_unbounded_exists`, `cascade_manuscript_theorem_three_explicit` | MATCH |
+| Theorem 4, binary-erasure Wyner–Ziv corner | `binary_erasure_wyner_ziv_corner`, `bec_inner_extreme_exact_witnesses` | MATCH |
+| Theorem 3(2), finite inputs of `CascadeGaussianGridNumericalCertificate` | `verification/certify_closed_form_bounds.py` | NUMERIC |
+| Table I, six Gaussian grid rows | `verification/certify_closed_form_bounds.py` | NUMERIC |
+| Table III, four binary-erasure rows | `verification/certify_closed_form_bounds.py` | NUMERIC |
+| Cited Cuff–Su–El Gamal inclusions | *Proc. IEEE ISIT*, 2009, p. 1201, Theorems 3.1 and 4.1, Eqs. (3)–(4) | CITED |
+| Cited additive-Gaussian vector EPI | Rioul, *IEEE Trans. Inf. Theory* 57(1), 2011, pp. 35–36, Proposition 2, Eq. (8a) and the additive-Gaussian form following Eq. (9) | CITED |
+
+Theorem 3 uses the actual scalar product Gaussian law and the upward-midpoint
+nearest-neighbor quantizer with integer clipping radius. The kernel proof
+identifies the exact conditional finite PMFs, proves both rate bounds via
+Gaussian-reference relative entropy, and establishes the limiting second
+rate and distortion for independently vanishing spacing and diverging
+auxiliary extent. The tail formula is derived by integration by parts and
+standardized to the exact normal survival function used by Arb. The whole
+operational transfer reuses the elementary and EPI Gaussian converses.
+The asymptotic proof fixes the primary grid size
+`ceil (Δ⁻¹)²`, proves the normalized slack limit
+`11/8 + 3*sqrt 2/16`, and obtains the stated additive gap constant
+`(1/2) log₂ (6*(22+3*sqrt 2))`. The finite witness laws use precisely
+3601 grid points in the explicit example.
+
+The proof uses the strict interval margin on the **unrounded** EPI gap
+to establish the printed `0.44924` margin after auxiliary refinement.
+The rounded individual bounds `1.74457` and `1.29534` alone give a
+difference of `0.44923`. The existing manuscript specifies the use of
+unrounded numbers. The earlier correction to Theorem 3(1) assigns the
+first-order quantizer-error expansions to the explicit RMS upper
+bounds. The pullback uses a positive limiting slack derived from the
+continuous exponentiated inequality. All four theorem statements are
+unchanged.
+
+### Cited hypotheses audit
+
+| Hypothesis or numerical input | Published source or certificate | Faithful? | Action |
+|---|---|---|---|
+| `CascadeGaussianVectorEPI` | O. Rioul, *IEEE Trans. Inf. Theory* 57(1), 2011, pp. 35–36, Proposition 2, Eq. (8a) and Eq. (9) addendum, Eq. (4) normalization | Yes. For independent vector inputs, one a positive isotropic Gaussian and the other with a finite density entropy, the inequality has the exact entropy power normalization. The sum is the pushforward of the independent product, and its entropy can be extended-valued when defined. | Explicit published premise in the sharpened bound. [Published article](https://perso.telecom-paristech.fr/rioul/publis/201101rioul.pdf) |
+| Cuff–Su–El Gamal coding inclusions | P. Cuff, H.-I. Su and A. El Gamal, *Proc. IEEE ISIT*, 2009, p. 1201, Theorems 3.1 and 4.1, Eqs. (3)–(4) | Yes. The distinct product-form regions use the published rates after relabelling auxiliaries. The unconditional converse needed in Theorem 1 is proved directly under the manuscript's operational convention. | Literature citation, no Lean hypothesis for Theorem 1. [Published version reprinted by authors](https://arxiv.org/abs/0905.1883v1) |
+| `CascadeGaussianGridNumericalCertificate` | `verification/certify_closed_form_bounds.py`, python-flint 0.8.0, 192-bit Arb | Yes. Positive slack and strict interval bounds are checked at exact `Δ=1/200`, `L=9`, including the unrounded EPI margin. | Numerically proved, with the analytic reduction and exact Gaussian tail expression proved in Lean. |
+
+**Remaining mathematical verification effort:** no open theorem rows.
+Coordinator kernel replay and fresh referee review remain.
+
+The final package passed `lake build InfoTheory.PaperProofs.CascadeRateDistortion`
+(8,261 jobs) and individual `lake env leanchecker` runs for the umbrella
+and all 24 new or changed support modules. All 334 checked declarations
+use only `propext`, `Classical.choice`, and `Quot.sound` as applicable.
+The Tectonic compile had no errors, undefined references or citations,
+or overfull boxes. The standalone manuscript and isolated site build
+checks passed. The exact rational and Arb checks passed, as did all 169
+frozen-statement hashes.

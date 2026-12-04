@@ -14,6 +14,7 @@ import InfoTheory.PaperProofs.CascadeRateDistortionSupport.GaussianOperationalCo
 import InfoTheory.PaperProofs.CascadeRateDistortionSupport.GaussianQuantizedLimit
 import InfoTheory.PaperProofs.CascadeRateDistortionSupport.GaussianContinuousWitness
 import InfoTheory.PaperProofs.CascadeRateDistortionSupport.GaussianCriticalOperational
+import InfoTheory.PaperProofs.CascadeRateDistortionSupport.GaussianMainGridTheorem
 
 /-!
 # Lean proofs for the cascade rate-distortion manuscript
@@ -23,7 +24,7 @@ the exact binary-erasure Wyner--Ziv corner theorem, including its finite
 inner-region mixtures, the finite-alphabet tensorization and operational
 characterization, the Gaussian posterior geometry and change of
 variables, the Gaussian operational converse, the exact continuous Gaussian
-witness, and the quadratic-distortion pullback for quantized codes.
+witness, and the finite-grid separation with an explicit arithmetic certificate.
 -/
 
 run_cmd do
@@ -294,7 +295,74 @@ run_cmd do
       ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_gaussian_witness_information_rates,
       ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_gaussian_witness_densities,
       ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_gaussian_continuous_witness,
-      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_gaussian_operational_critical_limit] do
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_gaussian_operational_critical_limit,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_root_second_moment_add_le,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_gaussian_quantized_code_pullback,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_gaussian_quantized_code_epi,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_gaussian_quantized_pullback_epi,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_clipped_grid_value,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_clipped_grid_measurable,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_grid_value_abs_le,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_clipped_grid_error,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_clipped_grid_tendsto,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_clipped_grid_eventual_eq,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_clipped_witness_error_pointwise,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_clipped_witness_error_rms,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_conditional_bayes_bound,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_conditional_gaussian_quantized_rate,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_toMeasure_finiteLaw,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_toMeasure_gaussianQuantizedOutput,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_gaussian_quantized_kl,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_gaussian_reference_average,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_gaussian_quantized_information_bound,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_pmf_map_tendsto,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_entropy_pmf_tendsto,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_mutualInfo_pmf_tendsto,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_finite_law_tendsto_of_eventually_eq,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_gaussian_grid_slack_tendsto,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_gaussian_grid_gap_asymptotic,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_gaussian_main_grid_radius,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_gaussian_grid_tail_scaled,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_gaussian_grid_root_error_scaled,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_gaussian_main_grid_errors,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_gaussian_grid_witness_closed_bounds,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_gaussian_grid_variance_lower,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_gaussian_grid_moment_bounds,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_integral_toMeasure_fintype,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_gaussian_grid_pair_noise_law,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_gaussian_grid_limiting_expectation,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_gaussian_tail_moment_le,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_gaussian_scalar_grid_error,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_witness_auxiliary_law,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_witness_reconstruction_law,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_gaussian_grid_first_rate,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_gaussian_grid_limiting_second_rate,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_gaussian_grid_operational_closed_bounds,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_gaussian_grid_source_law,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_gaussian_grid_witness_in_outer,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_manuscript_theorem_three_unbounded,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_manuscript_theorem_three_unbounded_exists,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_manuscript_theorem_three_explicit,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_grid_affine_noise_law,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_gaussian_grid_kernel_tendsto,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_gaussian_grid_rate_distortion_tendsto,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_gaussian_scalar_second_moment,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_gaussian_scalar_kl,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_rms_nonneg,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_rms_add,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_rms_smul,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_rms_gaussian,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_rms_gaussian_grid_error,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_gaussian_scalar_triple_xy,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_gaussian_scalar_pair_linear,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_gaussian_scalar_triple_linear,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_gaussian_scalar_triple_quantized_xy,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_gaussian_tail_formula,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_gaussian_tail_standardized,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_auxiliary_grid_spacing_right,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_auxiliary_grid_radius,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_auxiliary_grid_thresholds,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_auxiliary_grid_has_points] do
     let axioms ← Lean.collectAxioms result
     let extra := axioms.filter fun ax => !#[``propext, ``Classical.choice, ``Quot.sound].contains ax
     unless extra.isEmpty do

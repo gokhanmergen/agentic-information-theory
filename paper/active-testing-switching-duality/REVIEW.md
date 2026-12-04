@@ -6,7 +6,7 @@ category: statistical-info-theory
 review_rounds: 2
 last_reviewed: 2026-12-03
 verdict_summary: "The macroscopic switching-tree duality, tree pruning and attainment, Gaussian–exponential example, and stopped weighted deficit are formalized. The pathwise one-epoch floor uses the audited Berry–Esseen input. Fixed-cost stopped observation laws, graph and switch cost bounds, and cleanup estimates are verified. The fixed-cost asymptotic theorems remain open in Lean."
-next_steps: "Combine the stopped epoch laws with the fixed-cost converse and realize the stage-and-cleanup policy with its expected cost bounds."
+next_steps: "Combine the uniform stopped epoch estimates into the fixed-cost converse and finish the cap, overshoot and switching-cost bounds on the composed controller."
 tags: [active-hypothesis-testing, sequential-detection, chernoff-bound, switching-costs, impulse-control, second-order-asymptotics]
 ---
 
@@ -23,7 +23,7 @@ tags: [active-hypothesis-testing, sequential-detection, chernoff-bound, switchin
 ## Current formal coverage (2026-12-03)
 
 Lean declarations are under `InfoTheory.PaperProofs.ActiveTestingSwitchingDuality`.
-The axiom guard checks 506 distinct names.
+The axiom guard checks 581 distinct names.
 
 | Stated result | Lean theorem or certificate | Verdict |
 |---|---|---|
@@ -33,7 +33,7 @@ The axiom guard checks 506 distinct names.
 | Proposition 1, printed exponential rate, reverse divergence and reciprocal | `code/certify_exponential_constants.py` | NUMERIC |
 | Lemma 2, exponential-deficit change-of-measure reduction | `CausalTrace.stopped_causal_basic_support_deficit` | MATCH |
 | Lemma 3, pathwise one-epoch square-root floor | `pathwise_one_epoch_floor` (with the audited `ShevtsovaBerryEsseen` input) | MATCH |
-| Theorem 2, transverse-noise digraph dichotomy | `CausalTrace.HasCausalLaw.stopped_tape_event_bound`, `CausalPolicy.tape_virtual_epoch_floor`, `CausalPolicy.tape_virtual_epoch_side`, `CausalTrace.VirtualEpochs.converse_epoch_deficit_pathwise`, `phaseA_stage_bad_landing_probability`, `phaseA_rotation_cost`, `cleanup_cycle_duration_bound`, and `cleanup_overshoot_uniform` (components) | NONE |
+| Theorem 2, transverse-noise digraph dichotomy | `CausalTrace.HasCausalLaw.stopped_tape_event_bound`, `CausalPolicy.tape_virtual_epoch_floor`, `CausalPolicy.tape_virtual_epoch_side`, `CausalTrace.VirtualEpochs.converse_epoch_deficit_pathwise`, `phaseA_stage_bad_landing_probability`, `phaseA_rotation_cost`, `cleanup_cycle_duration_bound`, `cleanup_overshoot_uniform`, `FixedPrefixPlan.fixed_prefix_false_accept`, `CausalTrace.fixed_prefix_mean_cost_identity`, and `MacroscopicExperiment.exists_firstOrderFixedFallback` (components) | NONE |
 | Theorem 3, exact constant for two-action cores | `minimumCycleMean_two_actions` and `switching_limit_of_two_action_bounds`; the operational bounds from Theorem 2 remain open. | NONE |
 
 **Cited hypotheses audit.** The Gaussian and exponential marginal KL
@@ -203,6 +203,65 @@ Overall remaining effort is 2,530–4,750 Lean lines.
 references or citations, and overfull boxes, the rational certificate,
 169-file lock, and temporary site build passed. The numbered statements
 are identical to the previous version.
+
+### Lean campaign (2026-12-04), fixed-cost controller and canonical coordinates
+
+The initial test is a measurable finite-rank controller with the
+prescribed probe, rotating core stages, cap, core cleanup and
+ordered non-core runs. Its accumulated score is the actual causal
+log-likelihood. The first accepting announcement passes the
+terminal threshold against every rival. All sampling actions lie
+in the primal support, so the stopped dual-weighted sampling
+identity reduces its expected sampling cost to the actual
+active shortfalls. The shortfall estimate separates the success
+overshoot from the square-integrable fallback contribution.
+
+The non-degenerate Chernoff basis uses both finite matrix inverse
+identities and the strict primal and dual inequalities from the
+paper. Its rate is the exact maximin value, its coordinate drift
+is minus one in the sampled coordinate, and a peeled action
+contributes zero almost surely to each surviving coordinate.
+Finite sums of dependent rewards preserve an MGF around zero.
+Analyticity and the centered cumulant expansion give the local
+quadratic bounds used for exponential maximal estimates. The
+narrow projected tube bounds are now uniform in the policy and
+the measurable restart seed space. The minimum Hamiltonian tour
+is attained on the finite core, and the positive directed
+cycle-mean lower bound is verified.
+
+`exists_firstOrderFixedFallback` gives one controller family
+with the exact reliability and first-order performance for every
+hypothesis and all earlier histories. Commit `7fe44fea` adds the
+independent fallback proof. The manuscript now describes the
+verified finite correction batch after a failed threshold test
+and the fresh accumulated score used by the threshold. The
+prior history is discarded and the last physical action is
+retained for switching cost. A bounded correction batch gives
+the same required conditional error and expected-cost bounds.
+The seven numbered statements remain identical.
+
+**Cited hypotheses.** None added. The audited Shevtsova premise
+and the exact exponential certificate continue to apply.
+
+| Remaining result | Estimated Lean lines | Missing proof |
+|---|---:|---|
+| Theorem 2 | 1,400–3,000 | Instantiate the uniform tube test at the virtual core clock and integrate the weighted-deficit lower bound. Prove that the realized cap, stage-abort and cleanup events give the asserted expectation bounds on the composed policy. |
+| Theorem 3 | 60–150 after Theorem 2 | Apply the common two-action coefficient to the operational lower and upper bounds. |
+
+Overall remaining effort is 1,460–3,150 Lean lines.
+
+**Verification.** The guarded `lake build InfoTheory.PaperProofs.ActiveTestingSwitchingDuality`
+passed with 8,109 jobs. `lake env leanchecker` exited zero on the
+umbrella and each of the 15 changed support modules:
+`ConverseThresholdCounts`, `CoreEpochUniform`, `CoreTourOptima`,
+`EpochTubeTrajectory`, `FixedChernoffCoordinates`, `FixedCostCap`,
+`FixedPrefixAcceptance`, `FixedPrefixController`, `FixedPrefixMeanCost`,
+`FixedPrefixProbe`, `FixedPrefixState`, `LocalRewardMGF`, `MacroStopBranch`,
+`TapeCoreEpoch`, and `TapeEpochFloor`. All 581 `#print axioms` reports
+stayed within the standard three axioms. The rational certificate and
+the 169 frozen hashes passed. Tectonic reported zero errors, undefined
+references and citations, and overfull boxes. The standalone check,
+seven-statement comparison and temporary site build passed.
 
 ### Lean campaign (2026-12-03), stopped core epochs and cleanup
 

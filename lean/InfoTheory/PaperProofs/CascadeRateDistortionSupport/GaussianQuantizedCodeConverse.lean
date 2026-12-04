@@ -1,5 +1,5 @@
 import InfoTheory.PaperProofs.CascadeRateDistortionSupport.GaussianQuantizedDistortion
-import InfoTheory.PaperProofs.CascadeRateDistortionSupport.GaussianElementaryConverse
+import InfoTheory.PaperProofs.CascadeRateDistortionSupport.GaussianCriticalOperational
 import InfoTheory.Problems.CascadeRateDistortionSideInfo
 
 /-!
@@ -22,10 +22,10 @@ def cascadeRealSquaredDistortion {A C : Type*} (a : A → ℝ) (c : C → ℝ) :
   ⟨fun x y => (a x-c y)^2,fun x y => sq_nonneg _⟩
 
 set_option maxHeartbeats 1600000 in
-/-- The closed-form Gaussian cut bounds for a quantized-source code
-with strictly positive operational slack. The elementary conclusion
-holds independently of the entropy-power premise. -/
-theorem cascade_gaussian_quantized_code_basic {A B C : Type*}
+/-- An actual finite code for the quantized source is a measurable
+Gaussian code with the same cardinality limits and the Minkowski
+distortion bound. -/
+theorem cascade_gaussian_quantized_code_pullback {A B C : Type*}
     [Fintype A] [Fintype B] [Fintype C]
     [MeasurableSpace A] [MeasurableSingletonClass A] [MeasurableSpace B] [MeasurableSingletonClass B]
     {v : ℝ} (hv : 0 < v) (q₁ : ℝ → A) (q₂ : ℝ → B) (hq₁ : Measurable q₁) (hq₂ : Measurable q₂)
@@ -37,10 +37,7 @@ theorem cascade_gaussian_quantized_code_basic {A B C : Type*}
     (hErr : (∫ x : ℝ, (x-a (q₁ x))^2 ∂(gaussianReal 0 1)) ≤ η^2)
     (hCode : IsCascadeAchievable P (cascadeRealSquaredDistortion a c) R₁ R₂ D)
     {ε : ℝ} (hε : 0 < ε) :
-    let D' := (Real.sqrt (D+ε)+η)^2
-    let v₀ := (v/(1+v))*(2 : ℝ)^(-2*(R₁+ε))
-    v₀ < D' ∧ (1/2 : ℝ)*InfoTheory.log2 (v₀^2/(v*(D'-v₀))) ≤ R₂+ε := by
-  intro D' v₀
+    CascadeGaussianFiniteCodeAt v (R₁+ε) (R₂+ε) ((Real.sqrt (D+ε)+η)^2) := by
   obtain ⟨h₁,h₂,h⟩ := hCode
   obtain ⟨n,hn,H⟩ := h ε hε
   let E := Block n
@@ -101,8 +98,60 @@ theorem cascade_gaussian_quantized_code_basic {A B C : Type*}
         (2 : ℝ)^((n : ℝ)*(r+ε)) := by
     rw [Nat.cast_max]
     exact max_le (Real.one_le_rpow (by norm_num) (by positivity)) (Nat.floor_le (by positivity))
-  exact cascade_gaussian_elementary_converse hn f₁ hf₁ f₂ hf₂ out hv
-    (by simpa only [Fintype.card_fin] using hCard R₁ h₁)
-    (by simpa only [Fintype.card_fin] using hCard R₂ h₂) hD
+  exact ⟨n,m₁,m₂,hn,lt_of_lt_of_le Nat.zero_lt_one (le_max_left _ _),
+    lt_of_lt_of_le Nat.zero_lt_one (le_max_left _ _),f₁,f₂,out,hf₁,hf₂,hCard R₁ h₁,hCard R₂ h₂,hD⟩
+
+/-- The elementary Gaussian cut bound for the quantized-source code
+at each strictly positive operational slack. -/
+theorem cascade_gaussian_quantized_code_basic {A B C : Type*}
+    [Fintype A] [Fintype B] [Fintype C]
+    [MeasurableSpace A] [MeasurableSingletonClass A] [MeasurableSpace B] [MeasurableSingletonClass B]
+    {v : ℝ} (hv : 0 < v) (q₁ : ℝ → A) (q₂ : ℝ → B) (hq₁ : Measurable q₁) (hq₂ : Measurable q₂)
+    (a : A → ℝ) (c : C → ℝ) (P : ProbDist (A × B))
+    (hP : (cascadeGaussianScalarSource v).map (fun z => (q₁ z.1,q₂ z.2)) =
+      InfoTheory.Bridge.toMeasure P)
+    {R₁ R₂ D η : ℝ} (hη : 0 ≤ η)
+    (hI : Integrable (fun x : ℝ => (x-a (q₁ x))^2) (gaussianReal 0 1))
+    (hErr : (∫ x : ℝ, (x-a (q₁ x))^2 ∂(gaussianReal 0 1)) ≤ η^2)
+    (hCode : IsCascadeAchievable P (cascadeRealSquaredDistortion a c) R₁ R₂ D)
+    {ε : ℝ} (hε : 0 < ε) :
+    let D' := (Real.sqrt (D+ε)+η)^2
+    let v₀ := (v/(1+v))*(2 : ℝ)^(-2*(R₁+ε))
+    v₀ < D' ∧ (1/2 : ℝ)*InfoTheory.log2 (v₀^2/(v*(D'-v₀))) ≤ R₂+ε := by
+  intro D' v₀
+  obtain ⟨n,m₁,m₂,hn,hm₁,hm₂,f₁,f₂,g,hf₁,hf₂,h₁,h₂,hDist⟩ :=
+    cascade_gaussian_quantized_code_pullback hv q₁ q₂ hq₁ hq₂ a c P hP hη hI hErr hCode hε
+  letI : Nonempty (Fin m₁) := ⟨⟨0,hm₁⟩⟩
+  letI : Nonempty (Fin m₂) := ⟨⟨0,hm₂⟩⟩
+  exact cascade_gaussian_elementary_converse hn f₁ hf₁ f₂ hf₂ g hv
+    (by simpa only [Fintype.card_fin] using h₁) (by simpa only [Fintype.card_fin] using h₂) hDist
+
+/-- The EPI-sharpened Gaussian cut bound for the same quantized-source
+code and Minkowski distortion bound. -/
+theorem cascade_gaussian_quantized_code_epi (hEPI : CascadeGaussianVectorEPI) {A B C : Type*}
+    [Fintype A] [Fintype B] [Fintype C]
+    [MeasurableSpace A] [MeasurableSingletonClass A] [MeasurableSpace B] [MeasurableSingletonClass B]
+    {v : ℝ} (hv : 0 < v) (q₁ : ℝ → A) (q₂ : ℝ → B) (hq₁ : Measurable q₁) (hq₂ : Measurable q₂)
+    (a : A → ℝ) (c : C → ℝ) (P : ProbDist (A × B))
+    (hP : (cascadeGaussianScalarSource v).map (fun z => (q₁ z.1,q₂ z.2)) =
+      InfoTheory.Bridge.toMeasure P)
+    {R₁ R₂ D η : ℝ} (hη : 0 ≤ η)
+    (hI : Integrable (fun x : ℝ => (x-a (q₁ x))^2) (gaussianReal 0 1))
+    (hErr : (∫ x : ℝ, (x-a (q₁ x))^2 ∂(gaussianReal 0 1)) ≤ η^2)
+    (hCode : IsCascadeAchievable P (cascadeRealSquaredDistortion a c) R₁ R₂ D)
+    {ε : ℝ} (hε : 0 < ε) :
+    let D' := (Real.sqrt (D+ε)+η)^2
+    let w := (2 : ℝ)^(-2*(R₁+ε))
+    let v₀ := (v/(1+v))*w
+    v₀ < D' ∧ (1/2 : ℝ)*InfoTheory.log2 ((v+w)*v₀^2/(v^2*(D'-v₀))) ≤ R₂+ε := by
+  intro D' w v₀
+  obtain ⟨n,m₁,m₂,hn,hm₁,hm₂,f₁,f₂,g,hf₁,hf₂,h₁,h₂,hDist⟩ :=
+    cascade_gaussian_quantized_code_pullback hv q₁ q₂ hq₁ hq₂ a c P hP hη hI hErr hCode hε
+  letI : Nonempty (Fin m₁) := ⟨⟨0,hm₁⟩⟩
+  letI : Nonempty (Fin m₂) := ⟨⟨0,hm₂⟩⟩
+  have h := cascade_gaussian_operational_converse hEPI hn f₁ hf₁ f₂ hf₂ g hv
+    (add_nonneg hCode.1 hε.le) (add_nonneg hCode.2.1 hε.le)
+    (by simpa only [Fintype.card_fin] using h₁) (by simpa only [Fintype.card_fin] using h₂) hDist
+  exact ⟨h.1,h.2.2⟩
 
 end InfoTheory.PaperProofs.CascadeRateDistortion
