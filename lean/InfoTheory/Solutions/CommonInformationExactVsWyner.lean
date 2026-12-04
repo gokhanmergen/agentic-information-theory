@@ -52,7 +52,7 @@ namespace InfoTheory.Solutions.CommonInformationExactVsWyner
 
 section Helpers
 
-private lemma probDist_ext {α : Type*} [Fintype α] {P Q : ProbDist α}
+lemma probDist_ext {α : Type*} [Fintype α] {P Q : ProbDist α}
     (h : ∀ a : α, P.pmf a = Q.pmf a) : P = Q := by
   cases P; cases Q; congr; exact funext h
 
@@ -109,7 +109,7 @@ private lemma binaryEntropy_ge_neg_log2 {ε₀ q : ℝ}
   nlinarith
 
 /-- Conditional distribution `R(· | b)` for `b` with `R.snd.pmf b > 0`. -/
-private noncomputable def condDist {α β : Type*} [Fintype α] [Fintype β]
+noncomputable def condDist {α β : Type*} [Fintype α] [Fintype β]
     (R : ProbDist (α × β)) (b : β) (hb : 0 < R.snd.pmf b) : ProbDist α where
   pmf := fun a => R.pmf (a, b) / R.snd.pmf b
   nonneg := fun a => div_nonneg (R.nonneg (a, b)) (le_of_lt hb)
@@ -119,7 +119,7 @@ private noncomputable def condDist {α β : Type*} [Fintype α] [Fintype β]
     exact div_self (ne_of_gt hb)
 
 /-- Decomposition of conditional entropy `H(X | Y) = ∑_y P(y) H(X | Y = y)`. -/
-private lemma condEntropy_eq_sum_condDist {α β : Type*} [Fintype α] [Fintype β]
+lemma condEntropy_eq_sum_condDist {α β : Type*} [Fintype α] [Fintype β]
     (R : ProbDist (α × β)) :
     condEntropy R =
       ∑ b : β, if h : 0 < R.snd.pmf b then
@@ -377,7 +377,7 @@ private lemma prodMixDist_condMutualInfo {X Y W : Type*} [Fintype X] [Fintype Y]
     field_simp [hw]
 
 /-- The feasible set for `exactCommonInfoSingle P` is always nonempty (take `W = X × Y`). -/
-private lemma exactCommonInfoSingle_set_nonempty {X Y : Type*} [Fintype X] [Fintype Y]
+lemma exactCommonInfoSingle_set_nonempty {X Y : Type*} [Fintype X] [Fintype Y]
     (P : ProbDist (X × Y)) :
     ({ r : ℝ | ∃ (kW : ℕ) (Q : ProbDist (X × Y × Fin kW)),
       Q.map (fun t => (t.1, t.2.1)) = P ∧
@@ -400,7 +400,7 @@ private lemma exactCommonInfoSingle_set_nonempty {X Y : Type*} [Fintype X] [Fint
   exact ⟨shannonEntropy P, Fintype.card (X × Y), prodMixDist P PX PY, hmarg,
     prodMixDist_condMutualInfo P PX PY, (prodMixDist_shannonEntropy_w P PX PY).symm⟩
 
-private lemma exactCommonInfoSingle_nonneg {X Y : Type*} [Fintype X] [Fintype Y]
+lemma exactCommonInfoSingle_nonneg {X Y : Type*} [Fintype X] [Fintype Y]
     (P : ProbDist (X × Y)) :
     0 ≤ exactCommonInfoSingle P := by
   unfold exactCommonInfoSingle
@@ -414,14 +414,14 @@ end Helpers
 
 section SBES
 
-private noncomputable def sbesPmf : Fin 2 × Fin 3 → ℝ
+noncomputable def sbesPmf : Fin 2 × Fin 3 → ℝ
   | (0, 0) => 1 / 8
   | (1, 1) => 1 / 8
   | (0, 2) => 3 / 8
   | (1, 2) => 3 / 8
   | _ => 0
 
-private noncomputable def sbes : ProbDist (Fin 2 × Fin 3) where
+noncomputable def sbes : ProbDist (Fin 2 × Fin 3) where
   pmf := sbesPmf
   nonneg := fun xy => by
     rcases xy with ⟨x, y⟩
@@ -431,15 +431,15 @@ private noncomputable def sbes : ProbDist (Fin 2 × Fin 3) where
     simp only [Fin.sum_univ_three, sbesPmf]
     norm_num
 
-private lemma sbes_support_cond (x : Fin 2) (y : Fin 3) (h : 0 < sbes.pmf (x, y)) :
+lemma sbes_support_cond (x : Fin 2) (y : Fin 3) (h : 0 < sbes.pmf (x, y)) :
     y = 2 ∨ y.val = x.val := by
   fin_cases x <;> fin_cases y <;> simp [sbes, sbesPmf] at h ⊢
 
-private lemma sbes_pmf_of_mem (x : Fin 2) (y : Fin 3) (h : y = 2 ∨ y.val = x.val) :
+lemma sbes_pmf_of_mem (x : Fin 2) (y : Fin 3) (h : y = 2 ∨ y.val = x.val) :
     sbes.pmf (x, y) = if y = 2 then 3 / 8 else 1 / 8 := by
   fin_cases x <;> fin_cases y <;> simp [sbes, sbesPmf] at h ⊢
 
-private lemma shannonEntropy_sbes :
+lemma shannonEntropy_sbes :
     shannonEntropy sbes = 1 + binaryEntropy (3 / 4) := by
   unfold shannonEntropy binaryEntropy negPLogP
   rw [Fintype.sum_prod_type, Fin.sum_univ_two]
@@ -460,7 +460,7 @@ private lemma shannonEntropy_sbes :
   ring
 
 /-- `H(P^{⊗ n}) = n * H(P)` for any bipartite source `P`. -/
-private lemma shannonEntropy_bipartitePower {X Y : Type*} [Fintype X] [Fintype Y]
+lemma shannonEntropy_bipartitePower {X Y : Type*} [Fintype X] [Fintype Y]
     (P : ProbDist (X × Y)) :
     ∀ n : ℕ, shannonEntropy (bipartitePower P n) = (n : ℝ) * shannonEntropy P
   | 0 => by
@@ -505,7 +505,7 @@ end SBES
 
 section LowerBound
 
-private lemma sbes_cond_entropy_le_n {n kW : ℕ}
+lemma sbes_cond_entropy_le_n {n kW : ℕ}
     (Q : ProbDist ((Fin n → Fin 2) × (Fin n → Fin 3) × Fin kW))
     (hXY : Q.map (fun t => (t.1, t.2.1)) = bipartitePower sbes n)
     (hcmi : condMutualInfo Q = 0)
@@ -697,10 +697,20 @@ private lemma sbes_cond_entropy_le_n {n kW : ℕ}
     exact shannonEntropy_prod Rw.fst Rw.snd
   linarith
 
-/-- Strict finite-`n` lower bound for `SBES(3/4)`: for every `n ≥ 1`,
-    `exactCommonInfoSingle (bipartitePower sbes n) / n > binaryEntropy (3 / 4)`. -/
-private theorem sbes_finite_n_strict_lower_bound (n : ℕ) (hn : 0 < n) :
-    binaryEntropy (3 / 4) < exactCommonInfoSingle (bipartitePower sbes n) / (n : ℝ) := by
+/-- The explicit excess constant `c(n)` of the Pinsker-stability lower bound:
+    with `p₀ = (1/8)^n`, `p_e = (3/8)^n`, `m = min (p₀/2) ((p_e - p₀)/2)` and `ε₀ = m / p_e`,
+    `c(n) = min (m² / (2 ln 2)) (-p_e log₂ (1 - ε₀))`. -/
+noncomputable def sbesPinskerConst (n : ℕ) : ℝ :=
+  min ((min ((1 / 8 : ℝ) ^ n / 2) (((3 / 8 : ℝ) ^ n - (1 / 8 : ℝ) ^ n) / 2)) ^ 2 / (2 * Real.log 2))
+    ((3 / 8 : ℝ) ^ n * (-log2 (1 - min ((1 / 8 : ℝ) ^ n / 2)
+      (((3 / 8 : ℝ) ^ n - (1 / 8 : ℝ) ^ n) / 2) / (3 / 8 : ℝ) ^ n)))
+
+/-- Explicit finite-`n` lower bound for `SBES(3/4)`: for every `n ≥ 1`, `c(n) > 0` and
+    `n h(3/4) + c(n) ≤ exactCommonInfoSingle (bipartitePower sbes n)`. -/
+theorem sbes_finite_n_lower_bound_explicit (n : ℕ) (hn : 0 < n) :
+    0 < sbesPinskerConst n ∧
+      (n : ℝ) * binaryEntropy (3 / 4) + sbesPinskerConst n ≤
+        exactCommonInfoSingle (bipartitePower sbes n) := by
   classical
   let p₀ : ℝ := (1 / 8 : ℝ) ^ n
   let p_e : ℝ := (3 / 8 : ℝ) ^ n
@@ -1181,6 +1191,13 @@ private theorem sbes_finite_n_strict_lower_bound (n : ℕ) (hn : 0 < n) :
         exact le_trans hmul hsingle
       have hc_le : c ≤ c₂ := min_le_right _ _
       linarith
+  exact ⟨hc_pos, h_inf_ge⟩
+
+/-- Strict finite-`n` lower bound for `SBES(3/4)`: for every `n ≥ 1`,
+    `exactCommonInfoSingle (bipartitePower sbes n) / n > binaryEntropy (3 / 4)`. -/
+theorem sbes_finite_n_strict_lower_bound (n : ℕ) (hn : 0 < n) :
+    binaryEntropy (3 / 4) < exactCommonInfoSingle (bipartitePower sbes n) / (n : ℝ) := by
+  obtain ⟨hc_pos, h_inf_ge⟩ := sbes_finite_n_lower_bound_explicit n hn
   have hn_pos : (0 : ℝ) < (n : ℝ) := Nat.cast_pos.mpr hn
   rw [lt_div_iff₀ hn_pos]
   linarith
@@ -2284,7 +2301,7 @@ private lemma exists_shell_decomposition {n : ℕ} (hn : 0 < n) (k : Fin (n + 1)
     · rw [ite_eq_right h2k, hre_e]; exact hent0
 
 /-- Finite-`n` achievability bound combining all shells for any `n ≥ 1` and `δ ∈ (0, 1/2]`. -/
-private lemma sbes_exactCommonInfoSingle_le {n : ℕ} (hn : 0 < n)
+lemma sbes_exactCommonInfoSingle_le {n : ℕ} (hn : 0 < n)
     {δ : ℝ} (hδ0 : 0 < δ) (hδ1 : δ ≤ 1 / 2) :
     exactCommonInfoSingle (bipartitePower sbes n) / (n : ℝ) ≤
       binaryEntropy (3 / 4) + 2 * δ +
@@ -2471,7 +2488,7 @@ private lemma sbes_exactCommonInfoSingle_le {n : ℕ} (hn : 0 < n)
   linarith
 
 /-- Asymptotic upper bound `exactCommonInfo sbes ≤ binaryEntropy (3 / 4)`. -/
-private theorem sbes_exactCommonInfo_le :
+theorem sbes_exactCommonInfo_le :
     exactCommonInfo sbes ≤ binaryEntropy (3 / 4) := by
   refine le_of_forall_pos_le_add fun ε hε => ?_
   let δ : ℝ := min (ε / 4) (1 / 2)
@@ -2603,3 +2620,17 @@ theorem disproof : ¬ InfoTheory.Problems.CommonInformationExactVsWyner.Statemen
   linarith
 
 end InfoTheory.Solutions.CommonInformationExactVsWyner
+
+/-! ### Axiom guard -/
+
+run_cmd do
+  for result in [
+      ``InfoTheory.Solutions.CommonInformationExactVsWyner.disproof,
+      ``InfoTheory.Solutions.CommonInformationExactVsWyner.sbes_finite_n_lower_bound_explicit,
+      ``InfoTheory.Solutions.CommonInformationExactVsWyner.sbes_finite_n_strict_lower_bound,
+      ``InfoTheory.Solutions.CommonInformationExactVsWyner.sbes_exactCommonInfoSingle_le,
+      ``InfoTheory.Solutions.CommonInformationExactVsWyner.sbes_exactCommonInfo_le] do
+    let axioms ← Lean.collectAxioms result
+    let extra := axioms.filter fun ax => !#[``propext, ``Classical.choice, ``Quot.sound].contains ax
+    unless extra.isEmpty do
+      throwError "{result} depends on disallowed axioms: {extra}"
