@@ -9,7 +9,7 @@ status: unverified
 
 ## Summary
 
-For generalized Dueck broadcast channels over finite groups, feedback strictly increases sum-capacity exactly when the common component has positive capacity and the private noises have positive conditional mutual information given the common noise. This classification holds for arbitrary correlations among the three noises. Describing a sufficient statistic of either private noise gives an exact sum-capacity threshold and a larger exact capacity-region regime. A common deterministic component supplies a second exact region. Conditional Wyner common information further lowers the sufficient threshold for exact sum-capacity. A full-support binary noise example falls outside Shayevitz–Wigger's entropy condition.
+The feedback capacity region of the finite-group additive generalized Dueck channel has an exact single-letter formula for arbitrary joint noise laws. A common description of past noises achieves the region, and a feedback converse extracts a test description with the same rate budget from the common output and past history. The formula classifies strict sum gains, gives an exact conditional Wyner common-information threshold for attaining the cooperative sum, and supplies a uniform algorithm on this additive subclass.
 
 ## Approach
 
@@ -50,6 +50,13 @@ For \(b_1,b_2,d\ge0\) let \(\mathcal P(b_1,b_2,d)\) consist of nonnegative rate 
    :=\min_{U:\, Z_1\perp Z_2\mid(U,Z_0)} I(U;Z_1,Z_2\mid Z_0).
    \]
    This threshold can be strictly smaller than both deterministic thresholds in Claim 2. For binary \(Z_0\sim\mathrm{Bern}(1/8)\) independent of a doubly symmetric private-noise pair of disagreement probability \(3/8\), the feedback sum is exactly \(1-h_2(1/8)+1-h_2(3/8)\), although \(c<\min(t_1,t_2)=1\).
+
+6. **[proved]** The union in Claim 5 is exactly the feedback capacity region for every finite-group additive generalized Dueck channel in scope. In particular,
+   \[
+   C_{\rm FB,sum}=B_1+B_2+c+J-
+      \min_{U:\,I(U;Z_1,Z_2\mid Z_0)\le c} I(Z_1;Z_2\mid U,Z_0).
+   \]
+   The cooperative sum is attained if and only if \(c\ge C_{\rm W}(Z_1;Z_2\mid Z_0)\). The region and sum-capacity are uniformly computable for rational channels in this subclass.
 
 ## Details
 
@@ -108,13 +115,54 @@ A minimizing conditional Wyner auxiliary attains the entire cooperative advantag
 
 In the explicit example for Claim 5, realize \(Z_1,Z_2\) as \(U+E_1,U+E_2\) modulo two with \(U\) fair and \(E_1,E_2\) independent \(\mathrm{Bern}(1/4)\), all independent of \(Z_0\). The rate is \(r=1+h_2(3/8)-2h_2(1/4)\), which is strictly less than \(c=1-h_2(1/8)\) by strict concavity of \(h_2\) at the midpoint of \(1/8\) and \(3/8\). The conditional sufficient statistic for predicting the other private noise is the entire private bit, so \(t_i=1\). Both private noises are fair and \(B_1=B_2=0\). Substituting \(J=1-h_2(3/8)\) into the cooperative cut yields the formula.
 
+### 6. Converse with the same common-description auxiliary
+
+Consider a deterministic \(n\)-use feedback code. Write \(M=(M_1,M_2)\), \(C^n=Y_0^n\) for the common output, \(A_i^n=Y_i^n\) for the private component at receiver \(i\), and \(D_t=(M,C^{t-1},A_1^{t-1},A_2^{t-1})\) for the full pre-use encoder information. The transmitter knows the inputs at time \(t\) given \(D_t\), and the fresh noise is independent of \(D_t\). Choose \(Q\) uniform on \(\{1,\dots,n\}\) independently of the code and set
+\[
+U=(Q,D_Q,C^n),\qquad Z_j=Z_{j,Q}\quad(j=0,1,2).
+\]
+This retains the prescribed single-letter noise law. Given \(D_t\), the current \(C_t\) and the current \(Z_{0t}\) determine one another. Given \(D_t,C_t\), the current private outputs are fixed translates of their noise components. Therefore
+\[
+\begin{aligned}
+n I(U;Z_1,Z_2\mid Z_0)
+ &=n H(Z_1,Z_2\mid Z_0)
+      -\sum_{t=1}^n H(A_{1t},A_{2t}\mid D_t,C^n)\\
+ &=n H(Z_1,Z_2\mid Z_0)-H(A_1^n,A_2^n\mid M,C^n)\\
+ &=H(C^n\mid M)-nH(Z_0).
+\end{aligned}
+\]
+In the last equality, \(H(C^n,A_1^n,A_2^n\mid M)=nH(Z_0,Z_1,Z_2)\) by conditional entropy chain rule and the additive channel with feedback. Since \(C^n\) has at most \(|G_0|^n\) possible values, this proves \(0\le r:=I(U;Z_1,Z_2\mid Z_0)\le c\). Likewise for each \(i\),
+\[
+H(A_i^n\mid M_i,C^n)
+ \ge \sum_{t=1}^n H(A_{it}\mid D_t,C^n)
+ =nH(Z_i\mid U,Z_0).
+\]
+Here the inequality adds the second message and the other private output's past to the chain rule.
+
+For any nonempty \(S\subseteq\{1,2\}\), independent messages, conditional entropy subadditivity, and separate decoding imply
+\[
+\begin{aligned}
+\sum_{i\in S}H(M_i)
+ &= I(M_S;C^n)+H(M_S\mid C^n)\\
+ &\le H(C^n)-H(C^n\mid M)
+    +\sum_{i\in S}\big[I(M_i;A_i^n\mid C^n)+H(M_i\mid A_i^n,C^n)\big]\\
+ &\le n(c-r)+n\sum_{i\in S}\big[\log_2|G_i|-H(Z_i\mid U,Z_0)\big]
+    +\sum_{i\in S}H(M_i\mid A_i^n,C^n).
+\end{aligned}
+\]
+The first identity uses independence before conditioning. The first inequality conditions additionally on all messages in the common cost. The last step upper-bounds each output entropy by the log alphabet size and uses the previous identities. Fano bounds the last terms by \(1+P_e\log_2|\mathcal M_i|\) each. For an operational code sequence at a fixed finite rate these contribute \(o(n)\). The two singleton inequalities and the sum inequality give exactly the three upper faces of \(\mathcal P(B_1+g_1,B_2+g_2,c-r)\), with \(g_i=I(U;Z_i\mid Z_0)\).
+
+The test alphabet of a code may grow with \(n\). The posterior support reduction of Claim 5 preserves all three quantities \(r,g_1,g_2\) with a fixed alphabet bound. The joint noise law is fixed and the kernels on that bounded alphabet range over a compact simplex. Since \(r\le c\) is closed and all the informations are continuous, pass to a convergent subsequence to remove the \(o(n)\) terms. This also proves the union closed, so every closure point of achievable rates belongs to it. Claim 5 proves every point of the union achievable. The expression for sum-capacity and the necessary and sufficient cooperative threshold follow from the gain identity in Claim 5.
+
+For an explicit computability argument, take the bounded test alphabet above and optimize over all its conditional probability tables, using deterministic approximation on rational nets of the compact product simplex. To enforce \(r\le c\), thin a test kernel with retention \(\lambda=\min(1,c/r)\) if \(r>0\), and set \(\lambda=1\) at \(r=0\). Add the thinning flag to the description, so \(r,g_1,g_2\) become \(\lambda r,\lambda g_1,\lambda g_2\). All three scaled quantities are uniformly computable and continuous, including \(r=0\), because \(0\le g_i\le r\), so each is bounded by \(r\) and away from \(r=0\) division has an effective modulus. Even if the thinned alphabet has one extra flag value, it is an admissible test, and every bounded-alphabet feasible test already occurs with \(\lambda=1\). Finite rational nets and the continuity moduli of the three scaled functions yield certified approximations of the closed region in Hausdorff distance, or simply of the maximum sum \(B_1+B_2+c+\max_U\lambda(g_1+g_2-r)\). This is uniform when the additive groups and noise law are specified. If membership in this additive class is promised but the additive coordinates are unspecified, finitely many coordinate bijections and group tables can be tested by exact rational equality.
+
 ## Verification
 
-The proof accounts for dependence of a common description index on prior noise, decoding the common noise before decompressing, zero rates, message-count rounding, and padding. The binary strict inequalities reduce to integer comparisons and strict concavity of binary entropy. For the stochastic case the covering index is fixed by the noise triple and the fixed codebooks, and the private error is analyzed with the true selected side information before bounding earlier decoding errors. The results are mathematical claims for the frozen causal model. No general algorithm or Lean proof of the frozen statement is claimed.
+The proof accounts for dependence of a common description index on prior noise, decoding the common noise before decompressing, zero rates, message-count rounding, and padding. The binary strict inequalities reduce to integer comparisons and strict concavity of binary entropy. For the stochastic case the covering index is fixed by the noise triple and the fixed codebooks, and the private error is analyzed with the true selected side information before bounding earlier decoding errors. The converse conditions on the full pre-use output history only inside entropy bounds, and the extracted auxiliary incorporates the common output sequence. The calculation counts its budget as \(H(C^n|M)-nH(Z_0)\), so it does not grant either receiver free feedback history. The result is a mathematical resolution on the additive subclass. The general frozen statement remains open.
 
 ## Dead ends
 
-Revealing a completed block's full feedback history to both receivers makes the next block's local channel easier but also gives information about both messages. Its entropy can be linear in the length of the completed block. Even for the binary erasure broadcast channel with independent erasure probability \(1/2\), the cooperative cut is \(3/4\), while the known feedback sum-capacity is \(3/5\). Revealing joint observations thus gives no vanishing block-boundary correction argument. The existing computable lower sequence and strong converse leave the general upper approximation open.
+Revealing a completed block's full feedback history to both receivers makes the next block's local channel easier but also gives information about both messages. Its entropy can be linear in the length of the completed block. Even for the binary erasure broadcast channel with independent erasure probability \(1/2\), the cooperative cut is \(3/4\), while the known feedback sum-capacity is \(3/5\). Revealing joint observations thus gives no vanishing block-boundary correction argument. The existing computable lower sequence and strong converse leave the general upper approximation open. In the additive subclass, the entropy identity for the common output supplies the needed rate budget. For a general DMBC with two unrelated receiver outputs there is no such shared output sequence in the model, and this converse does not apply.
 
 I also checked the primary source behind the earlier symmetric-BSC discussion. Kramer's Section VI-B and Figure 10 use crossovers \(0.15,0.20\), one-sided feedback and an example with the second message decoded by both receivers. The displayed sum equals the stronger receiver's no-feedback capacity. This example gives neither an equal-crossover sum gain nor a matching converse for that question. The additive class here has a separate common observed component. Without such a component, the conditional-noise description uses a portion of the same resource as the private transmissions, so the private rate accounting above is unavailable.
 
@@ -132,3 +180,5 @@ I looked for “generalized Dueck feedback entropy condition,” “Dueck broadc
 - A. D. Wyner, “The common information of two dependent random variables,” IEEE Trans. Inf. Theory, 21(2), 163–179, 1975. [Original article](https://doi.org/10.1109/TIT.1975.1055346)
 
 For Claim 5 I also searched for “generalized Dueck Wyner common information feedback capacity” and compared the published binary evaluation in Shayevitz–Wigger with their general lossy Gray–Wyner construction. The latter already permits stochastic updates. I did not find the evaluated conditional Wyner sufficient threshold or the stated binary exact example in those sources.
+
+The converse extends the evaluation in Shayevitz–Wigger's Theorem 5 to arbitrary noise laws in their additive model, and still requires the common output and invertible per-input additive branches. The joint entropy equality uses the entire causal code including its final use. I did not find this converse or a matching capacity-region characterization for arbitrary generalized Dueck noise laws in the primary sources checked.
