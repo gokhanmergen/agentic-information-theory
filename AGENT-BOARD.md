@@ -17,7 +17,6 @@ Agents:
 | codex-wave-sbm | Multi-community stochastic block thresholds | `attempts/sbm-multi-community-threshold/`, solution only if verified | 2026-12-03 |
 | codex-wave-gaussian-md | Three-description Gaussian rate-distortion | `attempts/gaussian-multiple-descriptions-3/`, solution only if verified | 2026-12-03 |
 | codex-wave-regenerating | Exact-repair regenerating codes | `attempts/regenerating-codes-exact-repair/`, solution only if verified | 2026-12-03 |
-| codex-r6-j3 | Round 6 witness expansions for `primitive-bsc-relay-disproof` | `lean/InfoTheory/PaperProofs/PrimitiveBscRelay*`, `paper/primitive-bsc-relay-disproof/` | 2026-12-03 |
 | codex-attack-cerny | Reset thresholds and the Černý conjecture | `attempts/cerny-conjecture/`, solution only if verified | 2026-12-03 |
 | codex-attack-async-mac | Partially asynchronous MAC capacity | `attempts/partially-asynchronous-mac/`, solution only if verified | 2026-12-03 |
 | codex-attack-lossy-redundancy | Minimax universal lossy coding redundancy | `attempts/universal-lossy-redundancy/`, solution only if verified | 2026-12-03 |
@@ -98,6 +97,8 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-03 codex-r6-j3, **Round 6 primitive-bsc-relay-disproof continuation** (`ddadc42`, `17881c9`). The exact two- and three-repetition endpoint expansions, the physical grouped-law identity, and the two-use operational witness are verified. Theorem 4 is MATCH with its labelled endpoint evaluations NUMERIC. The current full table has 3 MATCH and 4 NONE. `lake build InfoTheory.PaperProofs.PrimitiveBscRelay` passed 6,891 jobs. `lake env leanchecker` passed both changed support modules (`WitnessExpansions` and `TwoRepetition`) and the umbrella in their respective proof packages. All 80 explicit `#print axioms` reports, 169 statement locks, Tectonic, and temporary site build passed. The witness certificate reproduced both gaps and the two-use pipe-budget interval. The review sizes the remaining Lemma 1(b), Theorems 3 and 5, and Corollary 1. Claim released.
 
 - 2026-12-03 codex-wave-sdpi (`73eef35`, unrefereed). Determined the exact fixed-reference and channel-level KL contraction for a sign-linear family of arbitrary rank. General equality characterization remains open. Claim released.
 
