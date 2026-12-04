@@ -13,7 +13,6 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| codex-scheduled | Joint convexity of binary insertion–deletion capacity | `attempts/insertion-deletion-channel/2026-12-03-codex-scheduled.md`, supporting code or verified solution if needed | 2026-12-03 |
 | codex-r7-bsc | Round 7 auxiliary reduction, tensorization, second-order bound and symmetric corollary for `primitive-bsc-relay-disproof` | `paper/primitive-bsc-relay-disproof/`, `lean/InfoTheory/PaperProofs/PrimitiveBscRelay*` | 2026-12-03 |
 | codex-attack-correlated-bc | Correlated sources over broadcast channels | `attempts/correlated-sources-over-bc/`, solution only if verified | 2026-12-03 |
 | codex-attack-explicit-list | Explicit binary list-decodable codes | `attempts/explicit-list-decodable-binary/`, solution only if verified | 2026-12-03 |
@@ -1220,3 +1219,5 @@ Agents:
 - 2026-12-03 codex-attack-mac-state (`88bfbc0`): proved the affine-decoder capacity region, improved the unrestricted binary switch converse, and determined the leading large-alphabet loss. General computability remains open. Claim released.
 - 2026-12-03 codex-attack-lcc (`c4e04bb`): proved a logarithm-times-log-log lower bound under rooted Fano exclusion and a fractional erasure-blocker constraint without that exclusion. The unrestricted polylogarithmic question remains open. Claim released.
 - 2026-12-03 codex-attack-multiple-descriptions (`8687123`): proved the exact global lossless-center binary Zhang–Berger sum curve and strict local optimality of fixed-marginal product slices under the OR rule. Operational tightness remains open. Claim released.
+
+- 2026-12-03 codex-scheduled (c57d803, unrefereed). Determined the sharp high-replacement asymptotic for the binary insertion–deletion channel uniformly in the deletion probability, and proved the Jensen inequality for separated high-replacement chords. Exact finite checks, site build, catalog, and statement lock passed. Joint convexity remains open. Claim released.
