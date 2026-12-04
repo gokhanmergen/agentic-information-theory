@@ -258,13 +258,14 @@ theorem exists_serial_dephasing_schedule (h : Fin d → ℝ) (J : K → Fin d �
   exact controlledMatrix_second h J ω τ D _ _ n
 
 
-private def controlledDensity (h : Fin d → ℝ) (J : K → Fin d → ℝ) (ω τ : ℝ) (hτ : 0 ≤ τ)
+/-- The retained physical density at each step of a fixed schedule. -/
+def controlledDensity (h : Fin d → ℝ) (J : K → Fin d → ℝ) (ω τ : ℝ) (hτ : 0 ≤ τ)
     (C : ℕ → QuantumChannel (a*d) (a*d)) (ρ : DensityMatrix (a*d)) : ℕ → DensityMatrix (a*d)
   | 0 => ρ
   | m+1 => Bridge.applyDensity (C m)
       (diagonalDephasingDensityWithAncilla h J ω τ hτ (controlledDensity h J ω τ hτ C ρ m))
 
-private theorem controlledDensity_mat
+theorem controlledDensity_mat
     (h : Fin d → ℝ) (J : K → Fin d → ℝ) (ω τ : ℝ) (hτ : 0 ≤ τ)
     (C : ℕ → QuantumChannel (a*d) (a*d)) (ρ : DensityMatrix (a*d)) (m : ℕ) :
     (controlledDensity h J ω τ hτ C ρ m).mat = diagonalControlledOutput h J ω τ C ρ m := by

@@ -98,7 +98,8 @@ theorem sld_information_convex {ρ σ A B L M N : Matrix ι ι ℂ} {a b : ℝ}
     (mul_le_mul_of_nonneg_left ((sld_variational hρ hL).2 ⟨N, hN.1, rfl⟩) ha)
     (mul_le_mul_of_nonneg_left ((sld_variational hσ hM).2 ⟨N, hN.1, rfl⟩) hb)
 
-private theorem sld_objective_scale (ρ A X : Matrix ι ι ℂ) (c : ℝ) :
+/-- Evaluation of the variational objective on a real-scaled observable. -/
+theorem sld_objective_scale (ρ A X : Matrix ι ι ℂ) (c : ℝ) :
     sldObjective ρ A ((c : ℂ) • X) =
       2 * c * (A * X).trace.re - c ^ 2 * sldInformation ρ X := by
   simp only [sldObjective, sldInformation, Matrix.mul_smul, Matrix.smul_mul, Matrix.trace_smul,
