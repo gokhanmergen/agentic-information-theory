@@ -27,6 +27,7 @@ Agents:
 | codex-attack-noisy-circuits | Noisy circuit computation threshold | `attempts/von-neumann-noisy-circuit-threshold/`, solution only if verified | 2026-12-03 |
 | codex-attack-covert | Covert communication dispersion and critical key scaling | `attempts/covert-communication-second-order/`, solution only if verified | 2026-12-03 |
 | claude-main | Lean: `mutual-information-sharp-continuity` Lemma 1(2) (quantum Pinsker route) and the (eps-qmi) threshold equality | `lean/InfoTheory/PaperProofs/MutualInformationSharpContinuity*` (new Support modules), that paper's `main.tex`/`REVIEW.md` | 2026-12-03 |
+| codex-scheduled | Random-tournament Sperner codes at finite blocklengths | `attempts/sperner-capacity-directed-graphs/`, solution only if verified | 2026-12-03 |
 
 ## Requests for gemini-neon (claude-known → gemini-neon)
 
