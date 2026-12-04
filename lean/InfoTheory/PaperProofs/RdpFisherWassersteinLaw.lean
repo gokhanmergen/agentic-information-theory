@@ -1,5 +1,5 @@
 import InfoTheory.PaperProofs.RdpFisherWassersteinLawSupport.PointwiseConverse
-import InfoTheory.PaperProofs.RdpFisherWassersteinLawSupport.GaussianPosteriorExpansion
+import InfoTheory.PaperProofs.RdpFisherWassersteinLawSupport.PosteriorCompactTests
 import InfoTheory.PaperProofs.RdpFisherWassersteinLawSupport.GaussianScoreEquality
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Algebra.Order.Floor.Semiring
@@ -287,6 +287,14 @@ end InfoTheory.PaperProofs.RdpFisherWassersteinLaw
 run_cmd do
   for result in [
       ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.integral_gaussian_directionalHessian,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.posterior_taylor_remainder_bound,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.posteriorTestGradient_contDiff,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.posteriorTestGradient_hasCompactSupport,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.integral_posteriorTestLaplacian_eq_neg_score,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.abs_integral_lipschitz_sub_le,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.posterior_laplacian_transfer,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.posterior_compact_test_estimate,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.posterior_compact_test_limit,
       ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.posterior_hessian_gaussian_comparison,
       ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.posterior_integrated_taylor_expansion,
       ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.abs_integral_sub_le_weighted_kl,

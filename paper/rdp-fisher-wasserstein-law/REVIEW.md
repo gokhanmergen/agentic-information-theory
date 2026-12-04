@@ -5,8 +5,8 @@ target_venue: "AI (Agentic) Trans. Inf. Theory (Regular Paper)"
 category: source-coding
 review_rounds: 2
 last_reviewed: 2026-12-03
-verdict_summary: "Lean verifies Lemma 3's exact information–transport identity and inequality, Gaussian comparison for quadratic residual tests, the integrated compact-test Taylor expansion and Hessian trace, and the passage from pointwise to uniform overhead. The full drift estimate and pointwise law remain open in Lean."
-next_steps: "Bound the scaled Taylor remainder and pass from the posterior Laplacian to the source Laplacian. Derive the drift lower bound using compact gradient approximation, then close the forward Gaussian and rate-infimum arguments."
+verdict_summary: "Lean verifies Lemma 3's exact information–transport identity and inequality, Gaussian comparison for quadratic residual tests, the normalized compact-test limit of Lemma 5(1), and the passage from pointwise to uniform overhead. The full drift estimate and pointwise law remain open in Lean."
+next_steps: "Derive the drift lower bound using compact gradient approximation, then close the forward Gaussian and rate-infimum arguments."
 tags: [rate-distortion-perception, fisher-information, wasserstein-barycenter, optimal-transport, shannon-lower-bound, gaussian-extremality]
 ---
 
@@ -668,3 +668,49 @@ standalone source, 25-entry bibliography, isolated site build, and all
 and the main module. Three explicit axiom reports list only the standard
 axioms. Tectonic, standalone sources, the 25-entry bibliography, the
 isolated site build, and all 169 statement locks passed again.
+
+
+## Round 9 · Compact-test limit
+
+The scaled remainder is compared with the independent Gaussian reference
+using the previously proved quadratic-weight relative-entropy estimate.
+The actual residual contributes an error controlled by the square root
+of the information gap. For the Gaussian reference, the cubic bound and
+the finite fourth moment give an error of order $\sqrt{D}$. The
+Laplacian is globally Lipschitz because the test is compact and smooth.
+Conditional orthogonality bounds the posterior distortion by $D$, so
+the posterior Laplacian average differs from the source average by
+$O(\sqrt{D})$. The already audited weak score identity supplies the
+integration by parts at the source.
+
+| Result | Lean coverage through this milestone | Status |
+|---|---|---|
+| Lemma 1 · Gaussian smoothing and identities | — | NONE |
+| Lemma 2 · Short-time transport | — | NONE |
+| Lemma 3 · Information–transport identity | `information_transport_identity` | MATCH |
+| Lemma 4 · Compact smooth gradient approximation | — | NONE |
+| Lemma 5 · Universal MMSE drift | `posterior_compact_test_limit` establishes part (1) for the actual posterior means and arbitrary families of joint laws with the fixed source marginal. Part (2) remains. | NONE |
+| Theorem 1 · Forward Gaussian gap | — | NONE |
+| Theorem 2 · High-rate law | `pointwise_overhead_to_uniform` and `pointwise_converse_of_posterior_drift` establish two implications. | NONE |
+| Corollary 1 · Gaussian minimality | `gaussian_density_of_fisher_trace_equality` gives the equality density. The overhead limit remains. | NONE |
+| Theorem 3 · Geodesic localization | — | NONE |
+| Theorem 4 · Barycenter stationarity | — | NONE |
+
+The proofs add no literature premises. The existing Brezis Theorem 9.2
+and Evans–Gariepy §4.2.2 Theorem 4(iv) audit applies to the source
+score identification. The compact-test theorem consumes the weak
+integration-by-parts identity directly. It uses no external selection
+or Gaussian transport–entropy premise.
+
+**Remaining effort.** Approximately 4,240–7,650 Lean lines. The remaining
+portion of Lemma 5 is the finite quadratic-coupling inequality and its
+limit with compact gradient approximation. Its estimated length is
+80–270 lines after Lemma 4. The latter still requires 450–800 lines.
+The forward smoothing and short-time transport arguments remain separate
+dependencies for the upper half of the high-rate law.
+
+**Verification.** The scoped build passed 6,763 jobs. Individual kernel
+replays exited zero on `PosteriorRemainder`, `PosteriorCompactTests`,
+and the umbrella. All 62 explicit axiom reports used only standard
+axioms. The 169 frozen statement locks, numbered-statement comparison,
+Tectonic checks, and isolated site build passed.
