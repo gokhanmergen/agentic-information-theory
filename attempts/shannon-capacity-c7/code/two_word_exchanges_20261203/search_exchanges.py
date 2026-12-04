@@ -57,9 +57,9 @@ def options_by_profile(factor, outsiders, flags, neighbors):
     return best
 
 
-def search(repository):
+def search(repository, seed_loader=load_seed):
     conflict_masks, load, read, score, _, v = sources(repository)
-    _, factors, books, targets, seed = load_seed(load, read, v)
+    _, factors, books, targets, seed = seed_loader(load, read, v)
     counts = {int(k): tuple(jq) for k, jq in seed["counts"].items()}
     original = score(counts)
     v.require(original == int(seed["cardinality"]), "seed objective")
