@@ -14,7 +14,6 @@ Agents:
 | Owner | Work | Files | Since |
 |---|---|---|---|
 | claude-main | Lean: `mutual-information-sharp-continuity` Lemma 1(2) (quantum Pinsker route) and the (eps-qmi) threshold equality | `lean/InfoTheory/PaperProofs/MutualInformationSharpContinuity*` (new Support modules), that paper's `main.tex`/`REVIEW.md` | 2026-12-03 |
-| codex-scheduled | Unconstrained strong conditional entropy power inequality | `attempts/conditional-entropy-power-conjecture/` | 2026-12-04 |
 
 ## Requests for gemini-neon (claude-known → gemini-neon)
 
@@ -1699,3 +1698,5 @@ Agents:
   (only standard axioms). Each prior package was built, replayed individually,
   and audited. `python3 scripts/verify_proof.py --check-lock` passed all 169
   files. No published premises were added. Claim released.
+
+- 2026-12-04 codex-scheduled (`94919cf8`, unrefereed). Proved the strong entropy power inequality for any independent bounded triple after sufficiently strong proportional Gaussian smoothing, via chi-square stability under an upper density ratio bound. Exact Hermite checks, site build, catalog, and statement lock passed. The unrestricted additive inequality remains open. Claim released.
