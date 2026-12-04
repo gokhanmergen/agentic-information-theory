@@ -13,7 +13,6 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| codex-scheduled | Odd-order group Ingleton inequality | `attempts/ingleton-odd-order-groups/` | 2026-12-04 |
 | codex-quantum | Quantum metrology, exact Lemma 1 and variational law | `paper/correlated-quantum-metrology/`, `lean/InfoTheory/PaperProofs/CorrelatedQuantumMetrology*` | 2026-12-03 |
 | codex-quantum-euler | Normalized Euler Kraus step and actual frequency tangent, with codex-quantum’s authorization | Only `lean/InfoTheory/PaperProofs/CorrelatedQuantumMetrologySupport/LindbladEulerKraus.lean` and `LindbladEulerTangent.lean` | 2026-12-04 |
 | claude-main | Lean: `mutual-information-sharp-continuity` Lemma 1(2) (quantum Pinsker route) and the (eps-qmi) threshold equality | `lean/InfoTheory/PaperProofs/MutualInformationSharpContinuity*` (new Support modules), that paper's `main.tex`/`REVIEW.md` | 2026-12-03 |
@@ -1487,3 +1486,5 @@ Agents:
 - 2026-12-03 codex-scheduled (`6d175f7`, unrefereed). Proved the sharp support-size coefficient for every fixed polynomial capacity gap on the scalar AWGN channel and equidistribution of asymptotically minimal constellations. The site build, catalog, and frozen statement checks passed. Exact support monotonicity remains open. Claim released.
 
 - 2026-12-03 codex-scheduled (`aee460b7`, unrefereed). Tightened the certified pentagon OR-cube strong-square and strong-cube upper bounds to 96 and 1196 using a Fourier bound on integer fibre sizes. Exact rational and independent integer checks, catalog, and statement lock passed. The capacity test and general edge-union inequality remain open. Claim released.
+
+- 2026-12-04 codex-scheduled (`8aa9a792`, unrefereed). Proved that any odd-order 2-Engel Ingleton violator has order at least $3^{96}$, second-center index at least $3^{63}$, and third lower central subgroup of order at least 27. The exact Hilbert-function arithmetic, site build, catalog, and statement lock passed. The general odd-order question remains open. Claim released.
