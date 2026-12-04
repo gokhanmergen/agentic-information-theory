@@ -248,7 +248,7 @@ private theorem recoveryFrequencyFactor_continuous (p h : S → ℝ) (J : K → 
   exact continuous_finsetSum _ (fun s _ => (hc s s).const_mul (p s : ℂ))
 
 set_option maxHeartbeats 700000 in
-private theorem recoveredCoherence_hasDerivAt_frequency (p h : S → ℝ) (J : K → S → ℝ) (ω τ : ℝ) :
+theorem recoveredCoherence_hasDerivAt_frequency (p h : S → ℝ) (J : K → S → ℝ) (ω τ : ℝ) :
     HasDerivAt (fun u => recoveredCoherence p h J u τ)
       ((τ : ℂ) * recoveryFrequencyFactor p h J ω τ) ω := by
   unfold recoveredCoherence recoveryFrequencyFactor

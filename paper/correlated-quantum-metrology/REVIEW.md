@@ -940,3 +940,57 @@ umbrella and the seven support modules `VariationalMinimax`,
 `RecoveryLogical`, `SpinProductCode`, and `SLDLimit`. All 153 explicit
 axiom reports and the umbrella guard were standard-only. Tectonic, the
 isolated site build, and all 169 frozen-statement locks passed.
+
+### Operational single-block Ramsey bound and the short-time ratio
+
+| Numbered result | Current Lean coverage | Verdict |
+|---|---|---|
+| Lemma 1 | `stinespringMUseAdaptive_information_le`, `parallelChannelWithAncilla_information_le`. | MATCH |
+| Theorem 1 | Part (a) is matched, including `spinGaussianAdaptiveInformation_le` on the operational supremum. Part (b) has the physical single-tag recovery and `spinGaussianAdaptiveInformation_ramsey`, the exact one-block lower bound. Part (c) has `spinGaussianAdaptiveInformation_short_time` and the three `raisedCosine` coefficient identities. The independent-block protocol, the operational squeezed-memory bound, and the long-time ratio remain. | NONE |
+| Proposition 1 | Row-sum and scalar reductions verified. Invariant-block reduction and spectral comparison remain. | NONE |
+| Theorem 2 | Zero-amplitude criterion verified. Operator distance, multi-axis recovery and QFI bounds remain. | NONE |
+| Corollary 1 | Staggered covariance verified. The criterion and achievability use Theorem 2. | NONE |
+| Proposition 2 | Congruence kernel, line projection, box optimum and QFI coefficient remain. | NONE |
+
+`reflectionPhysicalRamseyPath_eq_controlledOutput` realizes every
+finite member of the subdivided Ramsey family with the same physical
+channel used in the converse, a fixed tagged initial state, and exactly
+one reflection control between consecutive interrogations. The
+operational value set constrains the final control to identity and
+ranges over every finite ancilla size and density matrix. The decoder
+is a fixed CPTP map. It sends the retained density path and its tangent
+to the corresponding qubit path and tangent, so QFI data processing
+and the entrywise lower semicontinuity lemma lift the exact limiting
+qubit coefficient to the retained physical optimum.
+
+The spin specialization realizes every box weight, with signal
+$g^\top w$, dephasing $\gamma w^\top AA^\top w$, and coefficient
+$4t^2(g^\top w)^2e^{-4\gamma t w^\top AA^\top w}$. Taking the
+coordinatewise sign of $g$ squeezes the adaptive/variational ratio
+between $e^{-4\Gamma t}$ and $1+4\Gamma t$ for $t>0$, giving the
+one-sided short-time limit. `raisedCosine_sum_sq`,
+`raisedCosine_neighbor_sum`, and `raisedCosineVariance_lt` establish
+the exact coefficient normalization, exact overlap, and strict
+variance bound in the memory argument. Their grid index is $j=m+L$,
+with the additional zero coefficient at $j=0$. No new cited
+hypotheses enter these proofs.
+
+**Updated remaining effort.** Theorem 1 needs approximately 850–1,650
+Lean lines. The total is approximately 3,600–6,250. The immediate
+step is a spectator-preserving Kraus extension and active-slot
+selection on a finite register, then the exact reset-and-store
+iteration and additive Ramsey limit for an arbitrary number of
+blocks. The largest remaining dependency is the raised-cosine Dicke
+state in a physical memory tensor product, with explicit collective
+spin transitions, first and second tangent moments, and its
+operational transfer. The final long-time argument uses the Gram
+nullspace and range cases of the attained dual.
+
+**Verification.** `lake build InfoTheory.PaperProofs.CorrelatedQuantumMetrology`
+completed 6,873 jobs. Gated `lake env leanchecker` exited zero for the
+umbrella and for support modules `RecoveryCoherence`, `RecoveryLogical`,
+`SLDChannel`, `RaisedCosine`, `RecoveryDecode`, `RecoveryRamsey`, and
+`RecoveryState`. The 180 explicit axiom reports and the umbrella guard
+were standard-only. Tectonic reported no errors, undefined references or
+citations, or overfull lines. The 17-entry bibliography, isolated site
+build, and all 169 frozen-statement locks passed.
