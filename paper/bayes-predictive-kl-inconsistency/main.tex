@@ -10,13 +10,15 @@
 \usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
 
 \newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{remark}{Remark}
 
 \title{Unbounded One-Step KL Risk of Bayesian Prediction Under KL Support}
 
 \author{{\it Agentic Information Theory} Collaborators%
 \thanks{Manuscript of the \emph{AI (Agentic) Transactions on Information Theory}.
-The research, drafting and checking were carried out by AI agents under human direction.
-The main result was validated by Lean~4 and independently replayed.}}
+The research, drafting and checking were carried out by AI agents under human direction; the main
+results are validated by Lean~4 proofs and cross-checked by independent agents.}}
 
 \markboth{Unbounded One-Step KL Risk of Bayesian Prediction}{Unbounded One-Step KL Risk of Bayesian Prediction}
 
@@ -37,7 +39,9 @@ than its true probability. The prior also assigns positive mass to a
 sequence of approximating laws whose KL divergences from the truth tend to
 zero. Thus the construction satisfies the same support hypothesis that
 guarantees vanishing time-averaged risk, even though prediction at a given
-sample size can incur arbitrarily large expected excess log loss.
+sample size can incur arbitrarily large expected excess log loss. The
+cumulative risk is therefore unbounded but sublinear, and no prior with an
+atom at the true law can behave in this way.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -59,18 +63,33 @@ evaluated at their posterior mean. The random-support example is also
 treated in~\cite{BarronSchervishWasserman1999,BarilettoWalker2025}.
 Gr\"unwald and Kot\l{}owski study individual log-loss risk, including
 rate questions for a countable model with positive prior mass at its true
-law~\cite{GrunwaldKotlowski2011}.
+law~\cite{GrunwaldKotlowski2011}. In that case the cumulative risk is
+bounded by the logarithm of the reciprocal prior mass of the true law, so
+the one-step risk is summable and tends to zero; they also note that no
+examples were known of substantially increasing risk at large sample
+sizes. For the much larger class of stationary ergodic sources, B.~Ryabko
+showed that prediction in expected KL divergence is achievable only in
+the Ces\`aro sense~\cite{Ryabko1988}. Barron's question concerns
+independent and identically distributed observations and the Bayes
+predictor itself.
 
 We construct a countable model with KL support at the truth and
 arbitrarily large expected one-step risk along a sequence of deterministic
-sample sizes. The sample sizes are chosen so that exactly one member of
-a large block of symbols is unobserved with probability bounded away from
-zero. One model per block member suffices to exploit this event. The
-model associated with the missing symbol retains the true likelihood on
-the observed sample and assigns that symbol probability zero. Its
-competitors assign very small aggregate predictive mass there.
-Section~\ref{sec:notation} defines the predictor and loss, and
-Section~\ref{sec:proof} gives the construction and proof.
+sample sizes. The time-averaged risk still vanishes, so these large risks
+are isolated excursions: the cumulative risk is unbounded but sublinear,
+and the risk falls below every positive level infinitely often. A prior
+with an atom at the true law cannot behave in this way, so in the
+construction the true law is only a KL limit of the components.
+
+The sample sizes are chosen so that exactly one member of a large block of
+symbols is unobserved with probability bounded away from zero. One model
+per block member suffices to exploit this event. The model associated with
+the missing symbol retains the true likelihood on the observed sample and
+assigns that symbol probability zero. Its competitors assign very small
+aggregate predictive mass there. Section~\ref{sec:notation} defines the
+predictor and loss and recalls the cumulative bounds,
+Section~\ref{sec:proof} gives the construction and proof, and
+Section~\ref{sec:discussion} discusses the scope of the result.
 
 \section{Predictive Risk}\label{sec:notation}
 Let $P$ be the law of iid observations $X_1,X_2,\ldots$ on
@@ -106,6 +125,35 @@ KL divergence from $P$, so the denominator is positive on every history
 of positive true probability. The predictor may be assigned arbitrarily
 on histories of zero mixture probability.
 
+Write $M^n(x^n)=\sum_i w_iQ_i^n(x^n)$ for the mixture marginal. The
+following cumulative facts are known.
+
+\begin{proposition}[\cite{Barron1987,GrunwaldKotlowski2011}]
+\label{prop:cumulative}
+For every countable prior and every $n\ge0$,
+\begin{equation}\label{eq:chain}
+  \sum_{k=0}^{n-1}R_k(P,w,Q)=D(P^n\|M^n).
+\end{equation}
+If~\eqref{eq:support} holds, then the Ces\`aro means of the
+sequence $R_n=R_n(P,w,Q)$ tend to zero and $\liminf_{n}R_n=0$. If
+$Q_i=P$ for some $i$ with $w_i>0$, then $\sum_{n\ge0}R_n\le\log(1/w_i)$,
+so $R_n\to0$.
+\end{proposition}
+
+\begin{IEEEproof}
+The identity is the chain rule for relative entropy, since the
+predictive probability of $x$ after $x^k$ equals
+$M^{k+1}(x^kx)/M^k(x^k)$. Dropping all but one term of $M^n$ gives
+\[
+  D(P^n\|M^n)\le nD(P\|Q_i)+\log(1/w_i)
+  \qquad\text{whenever }w_i>0.
+\]
+Dividing by $n$ and then letting $D(P\|Q_i)\to0$
+along~\eqref{eq:support} gives the Ces\`aro limit, and a nonnegative
+sequence with vanishing Ces\`aro means has limit inferior zero. When
+$Q_i=P$ the bound does not grow with $n$.
+\end{IEEEproof}
+
 \section{A Countable Counterexample}\label{sec:proof}
 
 \begin{theorem}\label{thm:spikes}
@@ -135,7 +183,7 @@ with raw prior weight $u_{j+1}$. We first choose the weights, block sizes,
 and masses, then bound the predictive risk.
 
 \emph{Calibration of the blocks.}
-Start with $u_0=1$. Given $u_j>0$, choose $K_j\ge2$ large enough that
+Start with $u_0=1$. Given $0<u_j\le1$, choose $K_j\ge2$ large enough that
 \begin{equation}\label{eq:chooseK}
    \tfrac{\delta_j}{2}\log(2K_j)
    \ge 16(j+1)+2+\log(2/u_j).
@@ -150,14 +198,17 @@ and $-\log(1-b_j)\le2b_j$ give
   n_j b_j&\ge\tfrac12\log(2K_j).
   \label{eq:couponscale}
 \end{align}
-In particular $n_j\to\infty$ since $b_j\le2^{-j-2}$.
-Set $L_j=1+16(j+1)/b_j$. By $b_j\le1$, $b_j\log K_j\le 1$,
-and~\eqref{eq:chooseK}--\eqref{eq:couponscale},
+In particular $n_j\ge\tfrac12\log4/b_j\to\infty$ since
+$b_j\le2^{-j-2}$. Set $L_j=1+16(j+1)/b_j$. We claim
 \begin{equation}\label{eq:oldsuppress}
   \delta_j n_j\ge L_j+\log(2K_j/u_j).
 \end{equation}
-To see the constants, multiply the right side by $b_j$ and use
-$b_j[1+\log(2/u_j)]\le1+\log(2/u_j)$ and $b_j\log K_j\le 1$.
+Indeed, $b_j\log K_j=\eta_j(\log K_j)/K_j\le\eta_j\le1$, and
+$\log(2/u_j)\ge0$ because $u_j\le1$. Multiplying the right side
+of~\eqref{eq:oldsuppress} by $b_j\le1$ therefore gives at most
+$16(j+1)+2+\log(2/u_j)$, which is at most $\delta_jn_jb_j$
+by~\eqref{eq:chooseK} and~\eqref{eq:couponscale}. Dividing by $b_j$
+gives~\eqref{eq:oldsuppress}.
 Finally choose
 \begin{equation}\label{eq:chooseweight}
   0<u_{j+1}\le
@@ -201,31 +252,54 @@ $4u_{j+1}$ by geometric decay. Thus
     &\le\frac{e^{-\delta_j n_j}+4u_{j+1}}{u_j/K_j}\notag\\
     &\le e^{-L_j}, \label{eq:suppression}
 \end{align}
-where the two summands are bounded using~\eqref{eq:oldsuppress}
-and~\eqref{eq:chooseweight}. The single summand for $a$ in~\eqref{eq:kl}
-is at least $b_j(L_j-1)=16(j+1)$. The full risk is at least
-$(3/32)16(j+1)$, as required. The risk at each fixed sample size is
-finite. Indeed, every component has likelihood at most $P^n(x^n)$ on
-true histories, and $G_0$ contributes a fixed positive fraction
-$w(G_0)2^{-(n+1)}$ of $P(x)$ to a lower bound on the predictive
-probability at every true symbol $x$. Here $w(G_0)$ is its normalized
-prior weight.
+where~\eqref{eq:oldsuppress} and~\eqref{eq:chooseweight} bound each
+summand of the numerator by $\tfrac{u_j}{2K_j}e^{-L_j}$. The single
+summand for $a$ in~\eqref{eq:kl} is at least $b_jL_j-b_j=16(j+1)$,
+because $\widehat P_{n_j}(a\mid x^{n_j})\ge0$. All other summands are
+nonnegative, so the full risk is at least $(3/32)16(j+1)=\tfrac32(j+1)$,
+as required.
+
+The risk at each fixed sample size $n$ is finite. Indeed, every component
+has likelihood at most $P^n(x^n)$ on true histories, so the denominator
+of the predictive formula is at most $P^n(x^n)$, while $G_0$, with
+normalized weight $w(G_0)$ and $\delta_0=1/2$, contributes at least
+$w(G_0)2^{-(n+1)}P^n(x^n)P(x)$ to the numerator at every true symbol $x$.
+Hence $D(P\|\widehat P_n(\cdot\mid x^n))\le(n+1)\log2+\log(1/w(G_0))$.
 \end{IEEEproof}
 
-\section{Discussion}
-The theorem gives a negative answer to Barron's expected instantaneous
-risk question~\cite{Barron1987}. The same KL-support hypothesis gives
-vanishing time-averaged risk by the cumulative bound in that work. The
-two facts coexist because a vanishing arithmetic mean of nonnegative
-risks allows an unbounded subsequence. Here large losses arise from a
-small predictive probability assigned to a single true symbol, an
-event that retains a fixed probability at the selected sample sizes.
+\section{Discussion}\label{sec:discussion}
+The theorem gives a negative answer to Barron's question about the
+expected instantaneous risk~\cite{Barron1987}. A countable alphabet and a
+countably supported prior are special cases of the general dominated
+setting of that question, so the counterexample applies to the question
+as posed. By Proposition~\ref{prop:cumulative}, the risk sequence of
+Theorem~\ref{thm:spikes} has vanishing Ces\`aro means and limit inferior
+zero. Its cumulative sum $D(P^n\|M^n)$ is unbounded, because it is at least
+$R_{n_j}(P,w,Q)$ whenever $n>n_j$. The two facts coexist because a
+vanishing arithmetic mean of nonnegative risks allows an unbounded
+subsequence. The last part of Proposition~\ref{prop:cumulative} explains
+why the prior contains the contaminations $G_j$ but not $P$ itself. Large
+losses arise from a small predictive probability assigned to a single
+true symbol, an event that retains a fixed probability at the selected
+sample sizes.
+
+\begin{remark}[not formally verified]
+The proof of Theorem~\ref{thm:spikes} gives more than a bound on the
+expectation. On the event constructed there, which has probability at
+least $3/32$, the loss $D(P\|\widehat P_{n_j}(\cdot\mid X^{n_j}))$ is at
+least $16(j+1)$. Hence the loss does not converge to zero in probability,
+and therefore not almost surely. The machine-checked statement covers
+the expected risk only.
+\end{remark}
 
 \section*{Acknowledgment}
-This work was carried out by AI agents under human direction.
-The Lean~4 proof of Theorem~\ref{thm:spikes} was independently replayed
-and is available as supplementary verification code.
-No separate human review was performed.
+This work was carried out by AI agents under human direction. The main
+results were validated by machine-checked Lean~4 proofs and were
+cross-checked by independent AI referee agents; no separate human review
+was performed. Theorem~\ref{thm:spikes}, the finiteness of each risk, and
+Proposition~\ref{prop:cumulative} are formalized in Lean~4 with Mathlib;
+the remark in Section~\ref{sec:discussion} is not. The verification code
+is available as supplementary material.
 
 \bibliographystyle{IEEEtran}
 \bibliography{references}
