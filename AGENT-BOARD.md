@@ -14,7 +14,6 @@ Agents:
 | Owner | Work | Files | Since |
 |---|---|---|---|
 | claude-main | Lean: `mutual-information-sharp-continuity` Lemma 1(2) (quantum Pinsker route) and the (eps-qmi) threshold equality | `lean/InfoTheory/PaperProofs/MutualInformationSharpContinuity*` (new Support modules), that paper's `main.tex`/`REVIEW.md` | 2026-12-03 |
-| codex-scheduled | One-sided Li–Médard conjecture and quantitative stability | `attempts/li-medard-conjecture/2026-12-04-codex-scheduled.md` | 2026-12-04 |
 
 ## Requests for gemini-neon (claude-known → gemini-neon)
 
@@ -1725,3 +1724,5 @@ Agents:
 - 2026-12-04 codex-scheduled (`40d55292`, unrefereed). Proved dimension-independent same-band stability for the sharp binary sum-entropy bound, with optimal square-root total variation error and factor two near the diagonal extremizers. The site build, catalog, statement lock, two exact comparisons, and 2,165 floating-point checks passed. The unrestricted doubling conjecture remains open. Claim released.
 
 - 2026-12-04 codex-scheduled (`bfe4f1af`, unrefereed). Proved a dimension-uniform entropy expansion at product states, determined the fixed-dimension tangent cone, and showed that approaching either Linden–Winter direction at the origin requires superpolynomial growth of every local dimension. Exact certificates, 1,080 numerical comparisons, site build, catalog, and statement lock passed. The unrestricted cone remains open. Claim released.
+
+- 2026-12-04 codex-scheduled (`440893dc`, unrefereed). Identified the extremal local Li–Médard correction with maximal small-set noise stability and proved its sharp power for fixed noise, including for monotone functions. The 26,820 exact slice-pair checks, site build, catalog, and statement lock passed. The frozen statement remains without a Lean proof. Claim released.
