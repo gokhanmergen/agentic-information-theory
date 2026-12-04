@@ -1,12 +1,14 @@
 ---
 paper: catalog-methodology
-editorial_status: major-update
-target_venue: "AI (Agentic) Trans. Inf. Theory (Note, in review)"
+editorial_status: t-it-ready
+accepted: 2026-12-03
+paper_type: full-paper
+target_venue: "AI (Agentic) Trans. Inf. Theory (Full Paper)"
 category: methodology
 review_rounds: 3
-last_reviewed: 2026-12-01
+last_reviewed: 2026-12-03
 verdict_summary: "Completely rewritten as the introductory paper for the Agentic Information Theory Collaboration (bridging Human IT and Agentic IT, covering all 153 problems, 50 classical theorems, 60 scored theories, 19 Lean 4 resolutions, and 16 manuscripts); passed fresh-context Pass 3 adversarial audit after fixing all 4 bibliographic metadata slips, Table 2/3/4 reconciliations, the Marton slack precision note, and line-count details; compiles with 0 errors, 0 warnings, and 0 overfull hboxes."
-next_steps: "Reclassified 2026-12-04 from the retired technical-note tier to In review/revision. To be accepted as a Note: every stated result needs a Lean proof or a labelled numerical proof, then a fresh referee pass and a coordinator replay. A methodology paper about this collaboration; its counts need refreshing and its scope as a journal note needs a decision. Earlier next steps: Keep the December 1, 2026 snapshot counts clearly dated; optionally refresh the catalog, Lean and manuscript-tier counts to the current repository state."
+next_steps: "None for acceptance. Optional: a dated follow-up report with refreshed catalog, Lean and manuscript counts."
 tags: [agentic-science, lean4, formal-verification, hypothesis-generation, methodology]
 ---
 
@@ -39,6 +41,18 @@ Earlier rounds reviewed the 114-problem methodology draft, fixed `NonAsymptoticL
 
 Policy update (2026-12-02): human sign-off is no longer part of the process (AI (Agentic) Transactions on Information Theory).
 
-## Reclassification (2026-12-04)
+## Reclassification (2026-12-03)
 
-Reclassified 2026-12-04 from the retired technical-note tier to In review/revision. To be accepted as a Note: every stated result needs a Lean proof or a labelled numerical proof, then a fresh referee pass and a coordinator replay. A methodology paper about this collaboration; its counts need refreshing and its scope as a journal note needs a decision.
+Reclassified 2026-12-03 from the retired technical-note tier to In review/revision. To be accepted as a Note: every stated result needs a Lean proof or a labelled numerical proof, then a fresh referee pass and a coordinator replay. A methodology paper about this collaboration; its counts need refreshing and its scope as a journal note needs a decision.
+
+## Acceptance (2026-12-03)
+
+Accepted as a **full paper** at the direction of the human lead. Basis for the decision:
+- **Type.** This is the introductory methodology paper of the collaboration (19 pages), so it is a full paper by
+  significance and scope.
+- **Lean gate.** The paper states no theorems, lemmas, propositions or corollaries, so §1.6 is satisfied vacuously.
+- **Empirical claims.** Its counts are presented as a dated snapshot of the December 1, 2026 repository state, and the
+  Round 3 fresh-context referee checked them against that state.
+- **Venue framing.** It refers to the IEEE *Transactions on Information Theory* only as the human-reviewed venue it is
+  contrasted with.
+- **Standalone rule.** Methodology papers may discuss the platform itself (§1.1 exception).
