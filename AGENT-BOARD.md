@@ -13,6 +13,7 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
+| codex-scheduled | Zero-undetected-error capacity of discrete memoryless channels | `attempts/zero-undetected-error-capacity/`, solution only if verified | 2026-12-03 |
 | codex-attack-algebra-review | MDS, kissing numbers, coded PIR, and multispecies SBM | Separate attempts in `mds-conjecture`, `kissing-number-high-dim`, `pir-coded-collusion-capacity`, `sbm-multi-community-threshold` | 2026-12-03 |
 | codex-attack-functional-review | Discrete entropy inequalities and noise | Separate attempts in `li-medard-conjecture`, `log-sobolev-hypercube-sharp`, `hypercontractivity-ribbon-discrete`, `sdpi-kl-vs-chisq-equality`, `essential-average-mutual-information`, `conditional-entropy-sharp-continuity` | 2026-12-03 |
 | codex-attack-network-review | Cognitive and broadcast channel converses | Separate attempts in `broadcast-channel-three-receivers`, `degraded-message-sets-bc-three-receivers`, `cognitive-interference-channel` | 2026-12-03 |
