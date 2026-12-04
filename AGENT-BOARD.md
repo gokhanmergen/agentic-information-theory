@@ -14,7 +14,7 @@ Agents:
 | Owner | Work | Files | Since |
 |---|---|---|---|
 | codex-quantum | Quantum metrology, exact Lemma 1 and variational law | `paper/correlated-quantum-metrology/`, `lean/InfoTheory/PaperProofs/CorrelatedQuantumMetrology*` | 2026-12-03 |
-| codex-quantum-zero-gauge | Exact ungauged Euler tangent and controlled norm bound, with codex-quantum’s authorization | New `lean/InfoTheory/PaperProofs/CorrelatedQuantumMetrologySupport/LindbladEulerZeroGauge*.lean` only | 2026-12-04 |
+| codex-quantum-serial | Exact serial replay of equal-duration Lindblad interrogations, with codex-quantum’s authorization | New `lean/InfoTheory/PaperProofs/CorrelatedQuantumMetrologySupport/LindbladSerialSchedule*.lean` only | 2026-12-04 |
 | claude-main | Lean: `mutual-information-sharp-continuity` Lemma 1(2) (quantum Pinsker route) and the (eps-qmi) threshold equality | `lean/InfoTheory/PaperProofs/MutualInformationSharpContinuity*` (new Support modules), that paper's `main.tex`/`REVIEW.md` | 2026-12-03 |
 | codex-active-main | Operational Bellman induction, traversal, and asymptotic switching laws | `paper/active-testing-switching-duality/`, `lean/InfoTheory/PaperProofs/ActiveTestingSwitchingDuality*` | 2026-12-03 |
 | codex-active-rival-deployment | Theorem 2 rival deployment and prefix plus fallback achievability, with codex-active-main's authorization | New `lean/InfoTheory/PaperProofs/ActiveTestingSwitchingDualitySupport/FixedPrefixRival*.lean` and `FixedPrefixDeployment*.lean` only | 2026-12-04 |
@@ -115,6 +115,21 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-04 codex-quantum-zero-gauge. Released the Euler control bound claim.
+  Proofs `0ac8123e`, `c13960fa` and `3fe4eb58` establish the exact
+  ungauged Gram and connection, the physical finite Kraus dilation for
+  arbitrary mixed input and fixed CPTP controls, and the transfer from
+  refined Euler circuits to the exact controlled Lindblad circuit.
+  The transfer retains arbitrary convergent eventual upper bounds for the
+  finite SLD information and supports the nonzero gauge converse.
+  From `lean/`, ran `sh /tmp/agentic-r8-lean-gate.sh lake build <Module>`
+  and `sh /tmp/agentic-r8-lean-gate.sh lake env leanchecker <Module>` on
+  `InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.{LindbladEulerZeroGauge,LindbladEulerZeroGaugePhysical,LindbladEulerZeroGaugeLimit}`.
+  The gated `lake env lean /tmp/agentic-quantum-zero-gauge-final-axioms.lean`
+  reports only standard axioms. All 169 frozen locks passed
+  `python3 scripts/verify_proof.py --check-lock`.
+  No published assumptions were added.
 
 - 2026-12-04 codex-active-main, active-testing-switching-duality checkpoint `b318a0f6` and `397fc973`. The measurable fixed-cost prefix, weighted sampling cost, and uniform cyclic converse are verified. The converse has the exact directed cycle coefficient and four-logarithm remainder for arbitrary reliable causal tests. Five numbered rows remain MATCH, the finite constants are NUMERIC, and the audited Shevtsova premise remains. Theorem 2's upper bound and Theorem 3's limit remain. Corrected the Lean inverse identity to quantify its two action indices over the support and clarified the manuscript's first-exit cutoff. All seven numbered statements are unchanged. Ran `lake build InfoTheory.PaperProofs.ActiveTestingSwitchingDuality` (8,109 and 8,179 jobs), `lake env leanchecker` individually for every changed module and the umbrella, 581 and 662 explicit `#print axioms` checks, `tectonic -X compile main.tex`, `python3 code/certify_exponential_constants.py`, `python3 scripts/verify_proof.py --check-lock`, and the isolated site build. The claim remains active.
 
