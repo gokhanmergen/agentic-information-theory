@@ -23,17 +23,17 @@ tags: [active-hypothesis-testing, sequential-detection, chernoff-bound, switchin
 ## Current formal coverage (2026-12-03)
 
 Lean declarations are under `InfoTheory.PaperProofs.ActiveTestingSwitchingDuality`.
-The axiom guard checks 76 distinct names.
+The axiom guard checks 83 distinct names.
 
 | Stated result | Lean theorem or certificate | Verdict |
 |---|---|---|
 | Lemma 1, tree pruning, depth, global attainment and fixed-topology LP duality | `tree_pruning_and_attainment` | MATCH |
-| Theorem 1, macroscopic switching-tree duality | — | NONE |
+| Theorem 1, macroscopic switching-tree duality | `CausalTrace.HasCausalLaw.setLIntegral_stopped_restart` (finite continuation law) | NONE |
 | Proposition 1, exact exploration gap and minimax randomization separation | `separation_observation_optima`, `separation_observation_kl`, `separation_randomized_lower` | MATCH |
 | Proposition 1, printed exponential rate, reverse divergence and reciprocal | `code/certify_exponential_constants.py` | NUMERIC |
 | Lemma 2, exponential-deficit change-of-measure reduction | `CausalTrace.stopped_causal_basic_support_deficit` | MATCH |
 | Lemma 3, pathwise one-epoch square-root floor | `pathwise_one_epoch_floor` (with the audited `ShevtsovaBerryEsseen` input) | MATCH |
-| Theorem 2, transverse-noise digraph dichotomy | — | NONE |
+| Theorem 2, transverse-noise digraph dichotomy | `CausalTrace.HasCausalLaw.map_atTime_restart_on` and `CausalTrace.HasCausalLaw.setLIntegral_stopped_restart` (finite conditional epoch law) | NONE |
 | Theorem 3, exact constant for two-action cores | — | NONE |
 
 **Cited hypotheses audit.** The Gaussian and exponential marginal KL
@@ -54,6 +54,34 @@ normalized Berry–Esseen bound as an explicit input.
 `InfoTheory.PaperProofs`. Each of the 37 distinct axiom prints used only
 standard Lean axioms. The exponential-constant certificate, 169-file
 statement lock, and temporary site build passed.
+
+### Lean campaign (2026-12-03), Round 7 finite conditional epochs
+
+`ConditionalEpoch` constructs the actual continuation kernel on nested
+observation histories. `CausalPolicy.restartKernel_map_prefix` identifies
+the entry marginal. `CausalTrace.HasCausalLaw.map_atTime_restart_on` gives
+the future-history law under every entry-history event. The theorem
+`CausalTrace.HasCausalLaw.setLIntegral_stopped_restart` glues these laws on
+all slices of a random entry time and allows the measurable test to depend
+on the entry time. These statements allow arbitrary measurable observation
+and seed spaces. No literature premise was added.
+
+Theorems 1–3 remain open as full numbered results. Theorem 1 needs the
+whole-trajectory continuation, the stopped likelihood and moment estimates,
+and the capped Bellman induction (1,700–2,900 lines). Theorem 2 also needs
+the action-specific independent observation tapes, the rare-abort and
+cleanup bounds, and the switching limit (1,900–3,500 lines). Theorem 3
+needs the two-cycle specialization and exact limit (80–200 lines).
+Total remaining effort is roughly 3,700–6,600 Lean lines.
+
+**Verification.** `lake build InfoTheory.PaperProofs.ActiveTestingSwitchingDuality`
+passed with 7,825 jobs. `lake env leanchecker` exited zero for
+`InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.ConditionalEpoch`
+and `InfoTheory.PaperProofs.ActiveTestingSwitchingDuality`. The 83 distinct
+`#print axioms` reports used only the standard Lean axioms. Tectonic had no
+errors, undefined references and citations, or overfull boxes. The rational
+certificate, 169-file statement lock, standalone scan, and isolated site
+build passed.
 
 ### Lean campaign (2026-12-03), Round 6 exact one-epoch floor
 

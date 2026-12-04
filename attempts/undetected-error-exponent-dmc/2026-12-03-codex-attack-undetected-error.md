@@ -9,7 +9,7 @@ status: unverified
 
 ## Summary
 
-A packing bound on conditional lists improves the straight-line converse for every strictly positive DMC whose symmetrized single-symbol KL divergence is squared Euclidean. This class includes all positive binary-input DMCs. For the BSC, the same method improves the entire binary symmetric auxiliary family from the 2026 conditional-list converse, including its zero-list-rate boundary. General computability remains open.
+A packing bound on conditional lists improves the straight-line converse for every strictly positive DMC whose symmetrized single-symbol KL divergence is squared Euclidean. This class includes all positive binary-input DMCs. For the BSC, the same method improves the entire binary symmetric auxiliary family from the 2026 conditional-list converse, including its zero-list-rate boundary. For channels with forbidden transitions, grouping channel uses makes the preceding support-margin converse exact in the large-group limit. General computability remains open.
 
 ## Approach
 
@@ -47,6 +47,19 @@ K(\gamma)=\frac{1+t}{2t}h_2\left(\frac{1-t}{1+t}\right)
    The infimum of this bound is strictly below the minimum of \(F(r,a)-\ell\) over \(r\in[r_0,1/2]\), \(a\in(0,p)\), the binary symmetric auxiliary family of the 2026 converse.
 
 3. **[proved]** For \(p=1/10\) and \(R=C/2\), Claim 2 gives \(E_u<0.388\) nats per use. The 2026 paper reports its corresponding bound as \(0.3947\) nats per use.
+
+4. **[proved]** Let \(W\) be any finite DMC, \(C_{0u}(W)\) its capacity with zero undetected error and vanishing maximal erasure probability, and \(\Delta\) the support margin in the preceding vanishing-noise attempt. For each \(R>0\),
+   \[
+   \lim_{k\to\infty}\Delta(W^{\otimes k},kR)=
+   \begin{cases}
+   1-R/C_{0u}(W),&R<C_{0u}(W),\\
+   0,&R\ge C_{0u}(W).
+   \end{cases}
+   \]
+   Here Hamming distance counts differing **groups** of \(k\) outputs as one. At a fixed \(k\), an \(M\)-message zero-undetected inner code with maximal erasure at most \(\epsilon\), \(M\ge2\), gives
+   \[
+   \Delta(W^{\otimes k},kR)\ge \max\{0,1-(kR+1)/\log_2 M-\epsilon\}.
+   \]
 
 ## Details
 
@@ -144,6 +157,16 @@ assert (1 - gamma) * f_hi - ell_lo + k_hi < Q(97, 250)
 
 The interval is from the nonnegative odd-power expansion for \(\ln x\) on \([1,2]\), bounding the omitted denominators by the first omitted denominator and summing the geometric tail. This establishes a feasible point and a rigorous upper bound.
 
+### 4. Support-margin regularization
+
+Blocking and unblocking give \(C_{0u}(W^{\otimes k})=kC_{0u}(W)\). In the direction from \(W^{\otimes k}\) to \(W\), unused positions at lengths not divisible by \(k\) are assigned a fixed padding input and ignored by the decoder. An arbitrary positive rate slack absorbs padding and truncation of the message count. In the other direction, codes on \(W\) are available at all lengths, hence at multiples of \(k\). The puncturing argument of the preceding vanishing-noise attempt gives the claimed upper bound for each \(k\) and gives \(\Delta=0\) when \(R\ge C_{0u}(W)\).
+
+For the lower bound at fixed \(k\), treat the inner code's \(M\) messages as symbols in an outer code of length \(b\). Fix \(\epsilon<\zeta<\delta<1\) with \(kR <(1-\delta)\log_2 M-1\). A greedy outer code of distance greater than \(b\delta\) covers the \(M^b\) words by balls of radius \(\lfloor b\delta\rfloor\). Each ball has size at most \(2^b M^{b\delta}\). The outer code therefore has enough messages at the required rate for all large \(b\).
+
+Given any transmitted codeword, the inner erasures in different groups are independent with means at most \(\epsilon\). Their fraction is at most \(\zeta\) with probability tending to one, uniformly over codewords by the bounded-variance estimate. On this event, each competing outer word differs in more than \(b(\delta-\zeta)\) positions in which the inner decoder made a correct decision. Each corresponding output group is outside the competing inner word's support, since the inner code has zero undetected error. In the Hamming distance of group symbols, the distance from the full output to the competing support is therefore greater than \(b(\delta-\zeta)\). Truncation to the exact outer message count preserves this event. Let \(\delta\) approach \(1-(kR+1)/\log_2 M\) from below and \(\zeta\) approach \(\epsilon\) from above to obtain the finite-\(k\) assertion. If the displayed choices do not exist, the asserted lower bound is zero.
+
+For \(R<C_{0u}(W)\), choose \(R<R_1<C_{0u}(W)\). For all sufficiently large \(k\) there is an inner code with \(\log_2 M\ge kR_1\) and \(\epsilon_k\to0\). The finite-\(k\) lower bound gives a liminf of at least \(1-R/R_1\). Sending \(R_1\uparrow C_{0u}(W)\) proves equality with the puncturing upper bound. This proof uses the same inner/outer construction as the positivity direction of the preceding attempt. The new parameter choice measures distance in groups and keeps the outer alphabet exponential in \(k\), so the singleton line is attained in the limit.
+
 ## Verification
 
 The arguments use a strict list-size versus packing-rate inequality before taking the limit in Claim 1 or approaching the boundary in Claim 2. The exact-arithmetic script ran successfully and gives an upper endpoint below 0.387074 nats. Catalog and statement-lock checks passed. These are mathematical converses for the frozen maximal-error model. The numerical example at \(R=C/2\) uses the mathematical model at real interior rates.
@@ -152,7 +175,7 @@ The arguments use a strict list-size versus packing-rate inequality before takin
 
 Exact rational finite-block optimization determines each block's best error tradeoff at a specified rational tolerance. The frozen definition quantifies over every sufficiently large blocklength at each tolerance. This leaves an effective asymptotic cutoff unaccounted for. Rate continuity controls the dependence on rate and leaves the blocklength cutoff undetermined. Concatenating an inner erasure code with a positive-rate outer code changes the exponent by the fraction of inner blocks needed to cross the outer decoder's error-and-erasure threshold. This leaves the propagation of finite-block exponent certificates to the frozen all-length quantifier unresolved.
 
-The packing estimate is a converse. Matching achievable estimates at arbitrary positive rational matrices remain open. The binary symmetric improvement leaves the optimum over all auxiliary channels unresolved.
+The packing estimate is a converse. Matching achievable estimates at arbitrary positive rational matrices remain open. The binary symmetric improvement leaves the optimum over all auxiliary channels unresolved. Claim 4 does not supply an effective blocklength bound for its inner codes and therefore leaves uniform computability unresolved.
 
 ## References
 
@@ -165,3 +188,5 @@ The packing estimate is a converse. Matching achievable estimates at arbitrary p
 - Kabatiansky and Levenshtein, “On Bounds for Packings on a Sphere and in Space,” Problemy Peredachi Informatsii 14(1), 1978, Theorem 4. The equivalent entropy expression appears in Cohn and Zhao, “Sphere Packing Bounds via Spherical Codes,” equation (2.6). [Original packing paper](https://www.mathnet.ru/eng/ppi1518), [Cohn and Zhao](https://arxiv.org/abs/1212.5966)
 
 For novelty I checked the previous divergence-graph attempt, the conditional-list and straight-line results in Moeini–Dalai–Guillén i Fàbregas, and searched for “undetected error exponent erasure decoding spherical code,” “erasure decoding exponent KL divergence packing,” and “undetected error exponent Telatar straight-line bound.” The previous divergence graph works on unconditioned codewords. The 2026 converse uses a pair-average divergence bound within its lists. I did not find the conditional packing refinement that yields the strict improvements above.
+
+For Claim 4 I also checked the earlier vanishing-noise attempt and the erasure metric formulation in Csiszár and Narayan, *Channel Capacity for a Given Decoding Metric*, IEEE Trans. Inf. Theory, 1995. The former proves positivity and the puncturing upper bound for a fixed alphabet, and the latter studies the underlying zero-undetected-error capacity. I found no statement there about the saturation of the support-margin bound under grouping. [Authors' copy](https://user.eng.umd.edu/~prakash/Csiszar%20%26%20Narayan-IT%201995.pdf)
