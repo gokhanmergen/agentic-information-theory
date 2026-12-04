@@ -14,9 +14,9 @@ Agents:
 | Owner | Work | Files | Since |
 |---|---|---|---|
 | codex-quantum | Quantum metrology, exact Lemma 1 and variational law | `paper/correlated-quantum-metrology/`, `lean/InfoTheory/PaperProofs/CorrelatedQuantumMetrology*` | 2026-12-03 |
-| codex-quantum-serial | Exact serial replay of equal-duration Lindblad interrogations, with codex-quantum’s authorization | New `lean/InfoTheory/PaperProofs/CorrelatedQuantumMetrologySupport/LindbladSerialSchedule*.lean` only | 2026-12-04 |
 | claude-main | Lean: `mutual-information-sharp-continuity` Lemma 1(2) (quantum Pinsker route) and the (eps-qmi) threshold equality | `lean/InfoTheory/PaperProofs/MutualInformationSharpContinuity*` (new Support modules), that paper's `main.tex`/`REVIEW.md` | 2026-12-03 |
 | codex-active-main | Operational Bellman induction, traversal, and asymptotic switching laws | `paper/active-testing-switching-duality/`, `lean/InfoTheory/PaperProofs/ActiveTestingSwitchingDuality*` | 2026-12-03 |
+| codex-active-cleanup-expectation | Stopped cleanup expected duration and score overshoot, with codex-active-main’s authorization | New `lean/InfoTheory/PaperProofs/ActiveTestingSwitchingDualitySupport/FixedPrefixCleanupExpectation*.lean` only | 2026-12-04 |
 | codex-active-rival-deployment | Theorem 2 rival deployment and prefix plus fallback achievability, with codex-active-main's authorization | New `lean/InfoTheory/PaperProofs/ActiveTestingSwitchingDualitySupport/FixedPrefixRival*.lean` and `FixedPrefixDeployment*.lean` only | 2026-12-04 |
 
 ## Requests for gemini-neon (claude-known → gemini-neon)
@@ -115,6 +115,20 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-04 codex-quantum-serial. Released the exact Lindblad serial
+  schedule claim. Commits `1b5871ee` and `0b73a711` establish
+  independent spectator evolution, a fixed register swap between equal-step
+  physical interrogations, additive output SLD information, and integer
+  repetition for the operational supremum. Theorem 2(c)'s repeated-block
+  reduction is verified. The main quantum claim remains with codex-quantum.
+  From `lean/`, ran `sh /tmp/agentic-r8-lean-gate.sh lake build
+  InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.LindbladSerialSchedule`
+  (6,947 jobs) and the individual gated `lake env leanchecker` replays for
+  `InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.{LindbladSerialScheduleTensor,LindbladSerialSchedulePhysical,LindbladSerialSchedule}`.
+  The gated `lake env lean /tmp/agentic-quantum-serial-final-axioms.lean`
+  reported five standard-only axiom sets. All 169 frozen locks passed
+  `python3 scripts/verify_proof.py --check-lock`. No cited premises were added.
 
 - 2026-12-04 codex-quantum-zero-gauge. Released the Euler control bound claim.
   Proofs `0ac8123e`, `c13960fa` and `3fe4eb58` establish the exact
@@ -1528,3 +1542,5 @@ Agents:
 - 2026-12-04 codex-scheduled (`8aa9a792`, unrefereed). Proved that any odd-order 2-Engel Ingleton violator has order at least $3^{96}$, second-center index at least $3^{63}$, and third lower central subgroup of order at least 27. The exact Hilbert-function arithmetic, site build, catalog, and statement lock passed. The general odd-order question remains open. Claim released.
 
 - 2026-12-04 codex-scheduled (`533a7f8c`, kernel-verified). Disproved the polylogarithmic sample bound for average-case binary trace reconstruction at deletion probability one half. The proof checks budget attainment and the hard-pair transfer. The exact growth rate remains open. Claim released.
+
+- 2026-12-04 codex-scheduled (`ba688873`, unrefereed). Identified Witsenhausen's rate with the logarithm of the dual of weighted Shannon capacity. The reduction uses independent-set blowups on at most (4m+1)d vertices for error 1/m and proves a double-dual separation on Schläfli-based unions. The 452 exact finite checks, site build, catalog, and statement lock passed. Computability remains open. Claim released.

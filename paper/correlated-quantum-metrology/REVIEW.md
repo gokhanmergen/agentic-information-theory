@@ -1567,3 +1567,112 @@ LindbladGauge, PauliLogicalRamsey, PauliRecoveryProtocol,
 LindbladOperational, and LindbladPhysicalStates. The 376 explicit
 axiom reports and the guard used only standard axioms. All 169
 frozen-statement locks passed.
+
+### Physical Ramsey information and infinitesimal gauge
+
+| Numbered result | Lean statement or verified component | Verdict |
+|---|---|---|
+| Lemma 1 | The exact adaptive and parallel bounds. | MATCH |
+| Theorem 1 | Full correlated-dephasing variational law, recovery, squeezed bound, and both time limits. | MATCH |
+| Proposition 1 | Row-sum and scalar reductions. Invariant-block and spectral comparisons remain. | NONE |
+| Theorem 2 | Part (a), the zero-amplitude criterion, both code compressions and recoveries, and the decoded physical Ramsey QFI transfer are verified. The gauged Euler coefficients have their exact limits. Operational membership of the Ramsey schedule, the gauged finite-circuit bound and its limiting converse, and the sequential-block bound remain. | NONE |
+| Corollary 1 | Staggered covariance verified. The operational coefficient uses Theorem 2(b). | NONE |
+| Proposition 2 | Congruence kernel, limiting projection, box amplitude, and operational coefficient remain. | NONE |
+
+`matrixLindbladEvolution_reindex` identifies the actual semigroup under
+arbitrary finite basis changes. `norm_withNoiselessAncilla_le` proves
+operator-norm contractivity of the probe operator tensored with a finite
+noiseless identity. `lindbladAdaptiveInformationValues_bddAbove` applies
+the ungauged controlled physical limit to the full operational set.
+`numberedRecoveryRamseyReadout_tendsto` and
+`pauliRamsey_lower_of_physical_output_bounds` pass the actual recovered
+Ramsey state and frequency tangent through SLD data processing and the
+QFI lower-semicontinuity argument.
+
+`lindbladEulerGaugedKraus_complete`, `lindbladEulerGaugedKraus_apply`,
+and `lindbladEulerGaugedKraus_hasDerivAt` give an exactly equivalent
+Euler Kraus path and its derivative. The exact derivative Gram and
+connection factor out one power of the step duration.
+`lindbladEulerGaugeScaledAlpha_tendsto` and
+`lindbladEulerGaugeScaledBeta_tendsto` identify their limits at zero
+as the noise Gram and the residual Hermitian signal, respectively.
+
+#### Cited hypotheses audit
+
+| Hypothesis | Published source | Faithful? | Action |
+|---|---|---|---|
+| None added | The finite gauge is a proved unitary change of normalized Kraus operators. The finite semigroup estimate uses the proved Euler refinement. | The coefficients use the actual frequency derivative at the operating point. | No cited or numerical premise added. |
+
+**Remaining effort.** Roughly 1,520–3,050 Lean lines. Theorem 2(b–c)
+needs roughly 370–1,150 additional lines for operational membership, the
+physical finite gauged Stinespring estimate and its asymptotic application,
+and serial replay on noiseless registers. The remaining difficult step is
+combining the physically numbered Kraus dilation with the controlled
+refinement and the retained-ancilla-independent norms. Proposition 1
+needs 350–650 lines, Corollary 1 needs 180–350, and Proposition 2 needs
+620–900.
+
+**Verification.** The umbrella build completed 6,997 jobs. Gated kernel
+replays passed for the umbrella, LindbladAncilla, LindbladNumbering,
+LindbladOperationalBounds, LindbladEulerGaugeGram, LindbladEulerGaugePath,
+LindbladEulerGaugeLimit, PauliRamseyTransfer, and PauliRamseyQFI. The 398
+explicit axiom reports and the guard used only standard axioms. All 169
+frozen-statement locks passed.
+
+### Full multi-axis Schur–Hadamard theorem
+
+| Numbered result | Lean statement or verified component | Verdict |
+|---|---|---|
+| Lemma 1 | The exact adaptive and parallel Stinespring bounds. | MATCH |
+| Theorem 1 | Full correlated-dephasing variational law, actual recovery, squeezed bound, and both time limits. | MATCH |
+| Proposition 1 | `variational_constant_row_sum` and `localized_block_scalar`. The full localized matrix and spectral comparisons and the regime asymptotic wrappers remain. | NONE |
+| Theorem 2 | Part (a) `threePauli_spinLindblad_distance_isLeast` and `threePauli_covarianceLindblad_distance_isLeast`. Part (b) `threePauli_spin_adaptive_heisenberg`, `threePauli_covariance_adaptive_heisenberg`, and `lambdaBox_zero_iff_in_column_sum`. Part (c) `productPurificationCode_has_recovery`, `productPurificationCode_recoveredPhysicalStep_tendsto`, `ancillaFreePauliCode_has_recovery`, the tagged fractional-site ancilla count, and `threePauli_spin_adaptive_hybrid`. | MATCH |
+| Corollary 1 | The exact staggered covariance and amplitude are verified. The normalized sequence and the bare-GHZ operational wrappers remain. | NONE |
+| Proposition 2 | The congruence and kernel calculations lead to the exact projection and amplitude. Those calculations and the limiting wrappers remain. | NONE |
+
+`pauli_covariance_master_equation` identifies the factored jump path with
+the paper's covariance generator. The arbitrarily numbered physical
+Ramsey code belongs to the exact finite equal-step controlled protocol
+set. Its decoded state and tangent give the finite-time Heisenberg lower
+bound at an attained box optimizer in the joint kernel. The finite gauged
+Stinespring bound passes through Euler refinement with every fixed control
+and every mixed state. The uniform bound retains the probe operator norm
+and uses a single attained Hermitian gauge at every frequency and time.
+It gives both the exact long-time coefficient and the linear-in-time
+bound when the amplitude vanishes. Serial replay on noiseless registers
+adds the actual finite-output QFI. The integer choice using the ceiling
+of the longitudinal rate times four times the interrogation time gives
+the claimed `exp (-1)` factor, and the constrained hybrid objective attains
+its maximum.
+
+The manuscript now says explicitly that the staggered bare-GHZ example
+uses fixed syndrome recovery in the fast-recovery limit. The earlier
+phrase could be read as claiming that the GHZ preparation by itself
+reaches noiseless metrology without controls. The coefficient, time
+range, and zero retained ancilla claim are unchanged.
+
+#### Cited hypotheses audit
+
+| Hypothesis | Published source | Faithful? | Action |
+|---|---|---|---|
+| No operational converse premise | Wan and Lasenby, Phys. Rev. Research 4, 033092 (2022), Eqs. (8), (10), and (17). | The paper's cited estimate concerns the continuum QFI derivative. Lean instead proves its needed finite-output consequence from unitary Kraus gauges, Stinespring information and the actual controlled refinement limit. | Proved without an external hypothesis. |
+| No coding premise | Knill and Laflamme, Phys. Rev. A 55, 900–911 (1997), author version quant-ph/9604034v1, Thms. 3.2 and 3.5. | The exact recovery uses physical CPTP Kraus maps constructed from the proved syndrome orthogonality and Kraus completeness. | Proved without an external hypothesis. |
+
+**Remaining effort.** Roughly 1,100–1,900 Lean lines for the remaining
+three numbered rows. Corollary 1 needs 150–300 lines for the normalized
+liminf and exact ancilla-free saturation. Proposition 1 needs 350–600 lines
+for the localized covariance and inverse quadratic-form certificate and the
+row-sum asymptotic wrappers. Proposition 2 needs 600–1,000 lines for the
+spiky covariance and kernel vector, orthogonal projection formula, box
+maximum, and substitution into the operational coefficient. The hardest
+isolated remaining step is matching the paper's inverse quadratic-form
+lower bound to the localized covariance at every positive interrogation time.
+
+**Verification.** The umbrella build completed 7,021 jobs. Gated kernel
+replays passed for the umbrella, LindbladEulerGaugePhysical,
+LindbladEulerGaugeConverse, LindbladOperationalConverse,
+PauliOperationalLower, PauliAsymptoticLower, PauliOperationalScaling,
+PauliAsymptoticConverse, PauliCovarianceEvolution, and PauliHybridBound.
+All 417 explicit axiom reports and the umbrella guard used only standard
+axioms. Tectonic reported zero errors, undefined references or citations,
+and overfull boxes. The isolated site build and 169 lock checks passed.

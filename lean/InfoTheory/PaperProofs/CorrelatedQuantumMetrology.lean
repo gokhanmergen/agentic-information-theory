@@ -1,3 +1,10 @@
+import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.PauliAsymptoticConverse
+import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.PauliCovarianceEvolution
+import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.PauliHybridBound
+import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.LindbladOperationalBounds
+import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.LindbladEulerGaugeLimit
+import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.LindbladEulerGaugePath
+import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.PauliRamseyQFI
 import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.LindbladPhysicalStates
 import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.LindbladGauge
 import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.PauliRecoveryLimit
@@ -1341,12 +1348,153 @@ theorem threePauli_covarianceLindblad_distance_isLeast
   obtain ⟨Z,rfl⟩ := realCovariance_has_factor σZ hσZ
   exact ⟨X,Y,Z,rfl,rfl,rfl,threePauli_spinLindblad_distance_isLeast X Y Z γX γY γZ hX hY hZ g⟩
 
+private theorem threePauliAmplitude_eq_lambdaBox
+    {KX KY KZ : Type*} [Fintype KX] [Fintype KY] [Fintype KZ]
+    (X : Matrix (Fin n) KX ℝ) (Y : Matrix (Fin n) KY ℝ) (Z : Matrix (Fin n) KZ ℝ)
+    (γX γY γZ : ℝ) (hX : 0 ≤ γX) (hY : 0 ≤ γY) (hZ : 0 ≤ γZ) (g : Vec n) :
+    pauliHeisenbergAmplitude (Real.sqrt γX • X) (Real.sqrt γY • Y) (Real.sqrt γZ • Z) g =
+      lambdaBox (γZ • (Z*Zᵀ)) ((γX*γY) • Matrix.hadamard (X*Xᵀ) (Y*Yᵀ)) g := by
+  simp only [pauliHeisenbergAmplitude,lambdaBox,pauliOddColumns_scaled_zero_iff X Y Z γX γY γZ hX hY hZ,
+    inBox_iff_norm_le,signal,dotProduct,spinDotFunctional_apply,and_assoc]
+
+open scoped Matrix.Norms.L2Operator in
+/-- Exact finite-time lower bound, long-time coefficient, and linear
+bound at zero amplitude in Theorem 2(b), with the physical rates and
+both covariance constraints of the paper. The statements hold for
+every real covariance factorization. -/
+theorem threePauli_spin_adaptive_heisenberg
+    {KX KY KZ : Type*} [Fintype KX] [Fintype KY] [Fintype KZ]
+    (X : Matrix (Fin n) KX ℝ) (Y : Matrix (Fin n) KY ℝ) (Z : Matrix (Fin n) KZ ℝ)
+    (γX γY γZ : ℝ) (hX : 0 ≤ γX) (hY : 0 ≤ γY) (hZ : 0 ≤ γZ) (g : Vec n) :
+    let amplitude := lambdaBox (γZ • (Z*Zᵀ)) ((γX*γY) • Matrix.hadamard (X*Xᵀ) (Y*Yᵀ)) g
+    let J := physicalPauliJumps (Real.sqrt γX • X) (Real.sqrt γY • Y) (Real.sqrt γZ • Z)
+    let F := fun ω t => sSup (lindbladAdaptiveInformationValues (spinPauliJump .z g) J ω t)
+    (∀ ω t, 0 < t → 4*amplitude^2*t^2 ≤ F ω t) ∧
+    (∀ ω, Filter.Tendsto (fun t => F ω t / t^2) Filter.atTop (𝓝 (4*amplitude^2))) ∧
+    (amplitude = 0 → ∃ c : ℝ, 0 ≤ c ∧ ∀ ω t, 0 < t → F ω t ≤ c*t) := by
+  have hamplitude := threePauliAmplitude_eq_lambdaBox X Y Z γX γY γZ hX hY hZ g
+  dsimp only
+  rw [← hamplitude]
+  refine ⟨fun ω t ht => pauliHeisenberg_lower_adaptiveSup _ _ _ g ω t ht.le,
+    fun ω => pauliAdaptiveInformation_tendsto_heisenberg _ _ _ g ω,?_⟩
+  intro h
+  obtain ⟨c,hc,hu⟩ := pauliAdaptiveInformation_sql_of_zero_amplitude _ _ _ g h
+  exact ⟨c,hc,fun ω t ht => hu ω t ht.le⟩
+
+open scoped Matrix.Norms.L2Operator in
+/-- Theorem 2(b) for every PSD covariance triple, including zero
+noise rates and singular or zero covariances. -/
+theorem threePauli_covariance_adaptive_heisenberg
+    (σX σY σZ : Correlation n) (hσX : σX.PosSemidef) (hσY : σY.PosSemidef) (hσZ : σZ.PosSemidef)
+    (γX γY γZ : ℝ) (hX : 0 ≤ γX) (hY : 0 ≤ γY) (hZ : 0 ≤ γZ) (g : Vec n) :
+    ∃ X Y Z : Correlation n, σX=X*Xᵀ ∧ σY=Y*Yᵀ ∧ σZ=Z*Zᵀ ∧
+    let amplitude := lambdaBox (γZ • σZ) ((γX*γY) • Matrix.hadamard σX σY) g
+    let J := physicalPauliJumps (Real.sqrt γX • X) (Real.sqrt γY • Y) (Real.sqrt γZ • Z)
+    let F := fun ω t => sSup (lindbladAdaptiveInformationValues (spinPauliJump .z g) J ω t)
+    (∀ ω t, 0 < t → 4*amplitude^2*t^2 ≤ F ω t) ∧
+    (∀ ω, Filter.Tendsto (fun t => F ω t / t^2) Filter.atTop (𝓝 (4*amplitude^2))) ∧
+    (amplitude = 0 → ∃ c : ℝ, 0 ≤ c ∧ ∀ ω t, 0 < t → F ω t ≤ c*t) := by
+  obtain ⟨X,rfl⟩ := realCovariance_has_factor σX hσX
+  obtain ⟨Y,rfl⟩ := realCovariance_has_factor σY hσY
+  obtain ⟨Z,rfl⟩ := realCovariance_has_factor σZ hσZ
+  exact ⟨X,Y,Z,rfl,rfl,rfl,threePauli_spin_adaptive_heisenberg X Y Z γX γY γZ hX hY hZ g⟩
+
+private theorem threePauliHybridValues_eq_covariance
+    {KX KY KZ : Type*} [Fintype KX] [Fintype KY] [Fintype KZ]
+    (X : Matrix (Fin n) KX ℝ) (Y : Matrix (Fin n) KY ℝ) (Z : Matrix (Fin n) KZ ℝ)
+    (γX γY γZ : ℝ) (hX : 0 ≤ γX) (hY : 0 ≤ γY) (hZ : 0 ≤ γZ) (g : Vec n) (t : ℝ) :
+    pauliHybridValues (Real.sqrt γX • X) (Real.sqrt γY • Y) (Real.sqrt γZ • Z) g t =
+      {v | ∃ w : Vec n, inBox w ∧ ((γX*γY) • Matrix.hadamard (X*Xᵀ) (Y*Yᵀ)).mulVec w=0 ∧
+        v=4*t^2*(signal g w)^2/(1+4*γZ*t*noise (Z*Zᵀ) w)} := by
+  let U := Real.sqrt γX • X
+  let V := Real.sqrt γY • Y
+  let A := Real.sqrt γZ • Z
+  have hW (w : Vec n) : dephasingFactor (pauliMixedColumns U V) w=0 ↔
+      ((γX*γY) • Matrix.hadamard (X*Xᵀ) (Y*Yᵀ)).mulVec w=0 := by
+    rw [pauliMixed_scaled_kernel_iff_overlaps X Y γX γY hX hY w]
+    constructor
+    · intro h k l
+      have hh := congrArg (fun v : EuclideanSpace ℝ (KX × KY) => v (k,l)) h
+      simpa [pauliMixedColumns,U,V,Matrix.smul_apply,smul_eq_mul] using hh
+    · intro h
+      ext ⟨k,l⟩
+      change dephasingFactor (pauliMixedColumns U V) w (k,l) = 0
+      simpa [pauliMixedColumns,U,V,Matrix.smul_apply,smul_eq_mul] using h k l
+  have hA : A*Aᵀ=γZ • (Z*Zᵀ) := by
+    unfold A
+    rw [Matrix.transpose_smul,Matrix.smul_mul,Matrix.mul_smul,smul_smul,← pow_two,Real.sq_sqrt hZ]
+  have hQ (w : Vec n) : pauliHybridObjective A g t w=
+      4*t^2*(signal g w)^2/(1+4*γZ*t*noise (Z*Zᵀ) w) := by
+    rw [pauliHybridObjective,← noise_factor_eq A w,hA,noise,Matrix.smul_mulVec,dotProduct_smul]
+    simp only [signal,dotProduct,noise,smul_eq_mul]
+    congr 1 <;> ring
+  ext v
+  simp only [pauliHybridValues,Set.mem_setOf_eq,← inBox_iff_norm_le,hW,hQ,U,V,A]
+
+open scoped Matrix.Norms.L2Operator in
+/-- The finite-time hybrid estimate of Theorem 2(c) in the paper's
+unscaled physical covariance and noise-rate normalization. -/
+theorem threePauli_spin_adaptive_hybrid
+    {KX KY KZ : Type*} [Fintype KX] [Fintype KY] [Fintype KZ]
+    (X : Matrix (Fin n) KX ℝ) (Y : Matrix (Fin n) KY ℝ) (Z : Matrix (Fin n) KZ ℝ)
+    (γX γY γZ : ℝ) (hX : 0 ≤ γX) (hY : 0 ≤ γY) (hZ : 0 ≤ γZ) (g : Vec n) (ω t : ℝ) (ht : 0 < t) :
+    let J := physicalPauliJumps (Real.sqrt γX • X) (Real.sqrt γY • Y) (Real.sqrt γZ • Z)
+    let F := sSup (lindbladAdaptiveInformationValues (spinPauliJump .z g) J ω t)
+    let S := {v | ∃ w : Vec n, inBox w ∧ ((γX*γY) • Matrix.hadamard (X*Xᵀ) (Y*Yᵀ)).mulVec w=0 ∧
+      v=4*t^2*(signal g w)^2/(1+4*γZ*t*noise (Z*Zᵀ) w)}
+    IsGreatest S (sSup S) ∧ Real.exp (-1)*sSup S ≤ F := by
+  have he := threePauliHybridValues_eq_covariance X Y Z γX γY γZ hX hY hZ g t
+  dsimp only
+  rw [← he]
+  exact ⟨pauliHybridValues_isGreatest _ _ _ _ t ht.le,pauliHybrid_lower_adaptiveSup _ _ _ g ω t ht.le⟩
+
 end SpinDual
 
 end InfoTheory.PaperProofs.CorrelatedQuantumMetrology
 
 run_cmd do
   for result in [
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.lindbladEulerControlledOutput_gauged_information_le,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.lindbladLinearControlledEvolution_gauged_information_le,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.lindbladAdaptiveInformationSup_gauged_le,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.numberedRecoveryOutput_eq_lindbladControlledOutput,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.pauliRamsey_lower_adaptiveSup_of_bddAbove,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.pauliHeisenbergAmplitude_adaptiveLower_of_bddAbove,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.pauliRamsey_lower_adaptiveSup,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.pauliHeisenberg_lower_adaptiveSup,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.pauliAdaptiveInformation_le_distance_gauge,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.pauliAdaptiveInformation_tendsto_heisenberg,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.pauliAdaptiveInformation_sql_of_zero_amplitude,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.pauliAxisCovarianceDissipator_factor,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.pauli_covariance_master_equation,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.pauliLongitudinal_rate_eq_covariance,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.pauliHybridValues_isGreatest,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.pauliHybrid_lower_adaptiveSup,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.threePauli_spin_adaptive_heisenberg,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.threePauli_covariance_adaptive_heisenberg,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.threePauli_spin_adaptive_hybrid,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.withNoiselessAncillaHom_apply,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.norm_withNoiselessAncilla_le,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.norm_matrix_reindex_eq,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.matrixLindbladEvolution_reindex,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.numberedLindbladEvolution_eq_reindexed,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.lindbladControlledOutput_eq_linear,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.lindbladAdaptiveInformationValues_bddAbove,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.numberedRecoveryRamseyReadout_tendsto,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.pauliRamsey_lower_of_physical_output_bounds,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.lindbladEulerGaugeMatrix_isHermitian,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.lindbladEulerGaugedDerivative_eq_row,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.lindbladEulerGaugedDerivative_gram,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.lindbladEulerGaugedDerivative_connection,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.lindbladEulerGaugeScaledAlpha_tendsto,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.lindbladEulerGaugeScaledBeta_tendsto,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.eulerGaugeUnitary_self,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.eulerGaugeUnitary_unitary,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.eulerGaugeUnitary_hasDerivAt,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.lindbladEulerGaugedKraus_self,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.lindbladEulerGaugedKraus_complete,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.lindbladEulerGaugedKraus_apply,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.lindbladEulerGaugedKraus_hasDerivAt,
       ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.lindbladAdaptiveInformationValues,
       ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.lindbladControlledOutput_differentiableAt,
       ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.numberedLindbladEulerChannel_apply,
