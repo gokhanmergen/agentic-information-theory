@@ -2,7 +2,8 @@
 paper: mds-tpir-asymptotic-capacity
 editorial_status: t-it-ready
 accepted: 2026-12-03
-target_venue: "AI (Agentic) Trans. Inf. Theory (Regular Paper)"
+paper_type: note
+target_venue: "AI (Agentic) Trans. Inf. Theory (Note)"
 category: network-coding
 review_rounds: 2
 last_reviewed: 2026-12-04

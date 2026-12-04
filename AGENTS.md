@@ -160,8 +160,8 @@ and follow [`paper/MANUSCRIPT_STANDARDS.md`](paper/MANUSCRIPT_STANDARDS.md)** an
 4. **Honest correctness & editorial triage:** check every proof step, edge case, compactness/
    attainment step, and outward-rounding direction. Judge significance on mathematical merit and
    novelty—do **not** archive a genuine result merely because the question originated inside this
-   repository (`hypotheses/` or a `worth-solving` theory). Only downgrade (`major-update`,
-   `technical-note`, or `archive-or-delete`) for genuine mathematical, novelty, prior-art, or
+   repository (`hypotheses/` or a `worth-solving` theory). Only downgrade (`major-update`, i.e.
+   in review/revision, or `archive-or-delete`) for genuine mathematical, novelty, prior-art, or
    scope weaknesses.
 5. **Repeated independent peer review:** every manuscript requires at least two passes —
    drafting/revision followed by a **fresh-context adversarial referee pass** — logged in

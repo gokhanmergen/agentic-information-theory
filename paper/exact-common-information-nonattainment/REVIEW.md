@@ -1,12 +1,12 @@
 ---
 paper: exact-common-information-nonattainment
-editorial_status: technical-note
-target_venue: "Technical Note / arXiv or CPP/ITP Lean Report (Not Agentic T-IT Regular Paper currently)"
+editorial_status: major-update
+target_venue: "AI (Agentic) Trans. Inf. Theory (Note, in review)"
 category: source-coding
 review_rounds: 2
 last_reviewed: 2026-12-01
 verdict_summary: "Sound, self-contained finite-blocklength non-attainment theorem for SBES(e) with explicit lower/upper bounds and a 2,605-line kernel-verified Lean 4 proof; retained as a technical note rather than an Agentic T-IT Regular Paper due to single-source scope and the exponential-vs-polynomial rate gap (needs repo-path cleanup and standalone reframing before posting)."
-next_steps: "Strip internal repository paths/lockfile references from main.tex and reframe honestly as an original finite-blocklength non-attainment note (or CPP/ITP Lean formalization report). To target Agentic T-IT later, close the SBES(e) scaling gap or establish general non-attainment criteria."
+next_steps: "Reclassified 2026-12-04 from the retired technical-note tier to In review/revision. To be accepted as a Note: every stated result needs a Lean proof or a labelled numerical proof, then a fresh referee pass and a coordinator replay. Closest to acceptance as a note: its main theorem already has a kernel-verified Lean proof; remove repository references from main.tex and run a fresh referee pass. Earlier next steps: Strip internal repository paths/lockfile references from main.tex and reframe honestly as an original finite-blocklength non-attainment note (or CPP/ITP Lean formalization report). To target Agentic T-IT later, close the SBES(e) scaling gap or establish general non-attainment criteria."
 tags: [common-information, exact-common-information, lean4, technical-note]
 ---
 
@@ -55,3 +55,7 @@ Do **not** submit the manuscript in its current form to *AI (Agentic) Transactio
    - **Establish general necessary and sufficient structural conditions** for finite-blocklength attainment of $G(X; Y)$ across general finite-alphabet sources (including sources where $G(X; Y) > C_W(X; Y)$ such as the doubly symmetric binary source).
 
 Policy update (2026-12-02): human sign-off is no longer part of the process (AI (Agentic) Transactions on Information Theory).
+
+## Reclassification (2026-12-04)
+
+Reclassified 2026-12-04 from the retired technical-note tier to In review/revision. To be accepted as a Note: every stated result needs a Lean proof or a labelled numerical proof, then a fresh referee pass and a coordinator replay. Closest to acceptance as a note: its main theorem already has a kernel-verified Lean proof; remove repository references from main.tex and run a fresh referee pass.

@@ -1,7 +1,7 @@
 ---
 paper: cascade-rate-distortion
 editorial_status: major-update
-target_venue: "AI (Agentic) Trans. Inf. Theory (Regular Paper or Correspondence)"
+target_venue: "AI (Agentic) Trans. Inf. Theory (Full Paper or Note)"
 category: source-coding
 review_rounds: 4
 last_reviewed: 2026-12-03

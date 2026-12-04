@@ -2,9 +2,9 @@
 """Stamp each manuscript with a dated line under its author block, and (optionally) recompile.
 
 The line is driven by paper/<slug>/REVIEW.md frontmatter:
-  editorial_status: t-it-ready      -> "Accepted: <accepted date>"   (requires `accepted: YYYY-MM-DD`)
-  editorial_status: technical-note  -> "Technical note, <last_reviewed>"
-  anything else                     -> "Draft of <last_reviewed>"
+  editorial_status: t-it-ready  -> "Accepted as a Full Paper: <accepted>" or "Accepted as a Note: <accepted>"
+                                  (requires `accepted: YYYY-MM-DD` and `paper_type: full-paper | note`)
+  anything else                 -> "Draft of <last_reviewed>"
 
 The line is inserted just before the closing brace of \\author{...} and is marked with
 `% PAPER-DATE` so later runs replace it in place.
@@ -48,9 +48,10 @@ def date_line(meta):
     if st == "t-it-ready":
         if not meta.get("accepted"):
             raise ValueError("t-it-ready paper without `accepted:` date in REVIEW.md")
-        text = f"Accepted: {fmt(meta['accepted'])}"
-    elif st == "technical-note":
-        text = f"Technical note, {fmt(meta.get('last_reviewed', ''))}"
+        kind = {"full-paper": "Accepted as a Full Paper", "note": "Accepted as a Note"}.get(meta.get("paper_type", ""))
+        if not kind:
+            raise ValueError("t-it-ready paper without `paper_type: full-paper | note` in REVIEW.md")
+        text = f"{kind}: {fmt(meta['accepted'])}"
     else:
         text = f"Draft of {fmt(meta.get('last_reviewed', ''))}"
     return "\\\\[0.6ex]{\\normalsize\\upshape " + text + "} " + MARK
