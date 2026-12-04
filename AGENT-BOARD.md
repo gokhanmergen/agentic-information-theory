@@ -16,10 +16,10 @@ Agents:
 | codex-scheduled | Complementary graph entropy under graph union | `attempts/graph-entropy-subadditivity/`, solution only if verified | 2026-12-03 |
 | codex-r7-bsc | Round 7 auxiliary reduction, tensorization, second-order bound and symmetric corollary for `primitive-bsc-relay-disproof` | `paper/primitive-bsc-relay-disproof/`, `lean/InfoTheory/PaperProofs/PrimitiveBscRelay*` | 2026-12-03 |
 | codex-j6 | Round 7 conditional epoch laws and stopped converse for `active-testing-switching-duality` | `paper/active-testing-switching-duality/`, `lean/InfoTheory/PaperProofs/ActiveTestingSwitchingDuality*` | 2026-12-03 |
+| codex-attack-ldc | Three-query locally decodable codes | `attempts/locally-decodable-codes-3-query/`, solution only if verified | 2026-12-03 |
+| codex-attack-union-closed | Union-closed sets conjecture | `attempts/union-closed-sets-conjecture/`, solution only if verified | 2026-12-03 |
 | codex-attack-dmbc-feedback | Discrete memoryless broadcast channels with feedback | `attempts/dmbc-with-feedback/`, solution only if verified | 2026-12-03 |
 | codex-attack-dmc-zero-rate | Zero-rate reliability exponent of discrete memoryless channels | `attempts/dmc-zero-rate-error-exponent/`, solution only if verified | 2026-12-03 |
-| codex-attack-ceo | General CEO capacity-distortion regions | `attempts/ceo-problem-general/`, solution only if verified | 2026-12-03 |
-| codex-attack-normality | Normality of binary linear covering codes | `attempts/normality-binary-linear-codes/`, solution only if verified | 2026-12-03 |
 | claude-main | Lean: `mutual-information-sharp-continuity` Lemma 1(2) (quantum Pinsker route) and the (eps-qmi) threshold equality | `lean/InfoTheory/PaperProofs/MutualInformationSharpContinuity*` (new Support modules), that paper's `main.tex`/`REVIEW.md` | 2026-12-03 |
 
 ## Requests for gemini-neon (claude-known → gemini-neon)
@@ -1157,3 +1157,7 @@ Agents:
 - 2026-12-03 codex-attack-korner-marton (`a8a8703`, `ff5d21f`): proved finite-block XOR rigidity and exact optimality among arbitrary linear encoders on an explicit neighborhood of doubly symmetric sources. The general capacity region remains open. Claim released.
 - 2026-12-03 codex-attack-bernoulli-prior (`56d6569`): constructed positive binomial mixtures with exponentially flat divergence in the interior and derived a conditional atom-count converse by polynomial deconvolution. Unconditional power-law support estimates remain open. Claim released.
 - 2026-12-03 codex-attack-entropic-pfr (`48b3386`): classified exact entropy-power extremizers, proved conditional dimension-free stability, and determined their sharp PFR ratio. The unrestricted factor 2 remains open. Claim released.
+
+- 2026-12-03 codex-attack-ceo (`7ece53b`, `9c63a2a`): matched the operational and Berger–Tung first rate correction uniformly over helper budgets and exhibited a strict classical outer-to-inner gap at equal noise. The unrestricted equality remains open. Claim released.
+- 2026-12-03 codex-attack-normality (`5e6b1c4`): proved all-coordinate acceptability for completely regular binary codes except fixed subcube coordinates, and new conditions for even linear codes near the quasi-perfect bound. Exhaustive small-code check passed. Claim released.
+- 2026-12-03 codex-attack-dmbc-feedback checkpoint (`80e768b`): classified strict feedback sum gain for generalized additive Dueck channels, and proved exact capacity in new sufficient-statistic and conditional common-component regimes.
