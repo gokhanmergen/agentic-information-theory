@@ -1,12 +1,12 @@
 ---
 paper: compound-wiretap-single-letter-disproof
-editorial_status: major-update
+editorial_status: technical-note
 target_venue: "AI (Agentic) Trans. Inf. Theory (Correspondence)"
 category: security-privacy
-review_rounds: 1
-last_reviewed: 2026-12-03
-verdict_summary: "An explicit two-state selector channel disproves tightness of the exact published one-use bound."
-next_steps: "Fresh-context referee pass and independent coordinator replay of the source-form Lean module, its witness, and the frozen solution."
+review_rounds: 2
+last_reviewed: 2026-12-04
+verdict_summary: "Correct and Lean-matched example (published LKPS one-use rate and its time-shared variant are 0, regularized strong-secrecy capacity >= 1/4), but the headline phenomenon (LKPS-type one-use rate, even time-shared, strictly below compound secrecy capacity) is prior art (Chia-El Gamal, IEEE TIT 2012); the residual novelty, a gap driven by eavesdropper uncertainty alone with a zero one-use rate, is a modest increment."
+next_steps: "To upgrade to t-it-ready: (1) add a Lean-verified upper bound or the exact secrecy capacity of the selector channel (e.g. C_s <= 1/2 from the per-state wiretap bound, or better); (2) show that the known richer single-letter schemes for one legitimate channel and several eavesdroppers also give zero, or prove a structural result on when eavesdropper-state uncertainty forces multi-letter coding; (3) optionally formalize the operational coding remark of Sec. IV. Coordinator replay of the PaperProofs module is still required before any acceptance."
 tags: [compound-wiretap, strong-secrecy, multiletter, channel-prefixing, verified-counterexample]
 ---
 
@@ -14,7 +14,7 @@ tags: [compound-wiretap, strong-secrecy, multiletter, channel-prefixing, verifie
 
 ## Editorial verdict
 
-- **Status:** major-update, pending the independent referee pass and coordinator replay.
+- **Status:** technical-note after the fresh-context referee pass of 2026-12-04 (see the end of this file); prior art by Chia and El Gamal pre-empts the headline separation.
 - **Scope:** A classical finite-alphabet separation of the published LKPS achievable expression and the regularized secrecy capacity, with one legitimate marginal and two fixed eavesdropper states. The manuscript establishes a capacity lower bound.
 - **Standalone compliance:** IEEEtran review format and the standard attribution. Verified zero internal paths or repository framing in the manuscript and bibliography.
 - **Build check:** Tectonic compiled the five-page manuscript. The final log contains no errors, undefined citations or references, overfull hboxes, or hyperref bookmark warnings. All pages were rendered with Poppler and inspected.
@@ -56,3 +56,58 @@ The official frozen-statement verifier, all 169 frozen locks, and the site build
 ### Pending referee pass
 
 Review the published-source correspondence, the exact statement map, the witness transition, and the separation between the regularized theorem and its operational interpretation. Independently replay the proof modules before any change to the editorial status.
+
+## Fresh-context referee (2026-12-04)
+
+Adversarial referee pass, fresh context, Lean sources read as text only (no `lake`, `lean` or `leanchecker` run in this pass).
+
+### Verdict
+
+**technical-note.** The mathematics is correct and every stated result is MATCH or CITED. The paper's original framing ("the question ... is whether that particular benchmark also gives capacity") was pre-empted by prior art that the manuscript did not cite. After the fixes below the paper is honest, but the remaining novelty is a clean new example rather than a new phenomenon.
+
+### Faithfulness audit: published formula vs frozen formula
+
+- **Published LKPS bound.** Checked against the journal PDF (EURASIP JWCN 2009, art. 142374, https://jwcn-eurasipjournals.springeropen.com/counter/pdf/10.1155/2009/142374.pdf), p. 3, Theorem 1, eqs. (6)-(7): `R = max_{P_UX} [min_j I(U;Y_j) - max_k I(U;Z_k)] = max min_{j,k}[I(U;Y_j) - I(U;Z_k)]`, with one auxiliary `U -> X -> (Y_j, Z_k)` and no conditioning variable. Model (Defs. 1-2, eqs. (1)-(5)): decoders `g_j` per receiver (decoder CSI), normalized equivocation, and a deterministic encoder in Def. 2 (stochastic prefixing used in App. A).
+- **PaperProofs encoding.** `InfoTheory.PaperProofs.CompoundWiretapSingleLetterDisproof.publishedSingleLetterBound` is `sSup` over finite `Fin kV`, over `P : ProbDist (Fin kV x X)` with the joint `P(v,x) W_s(y,z|x)` (`DMC.joint` with the lifted kernel), of `sInf_s I(V;Y_s) - sSup_s I(V;Z_s)`. With the product indexing `S = J x K` and `W_(j,k) = P_{Y_j|X} P_{Z_k|X}` this is exactly LKPS (6); `sup` vs `max` is immaterial. In the witness `J = 1, K = 2`. **MATCH.**
+- **Frozen formula.** `InfoTheory.Problems.WiretapChannelCompoundSecrecy.lkpsSingleLetterBound` is `sup_{P_UVX} [min_s I(V;Y_s|U) - max_s I(V;Z_s|U)]`, i.e. LKPS with an extra conditioning (time-sharing) variable `U` and arbitrary joint `P_UVX` (no Markov restriction is imposed, despite the docstring "U - V - X"). It is not the published expression; it is >= it (Lemma 1, constant `U`) and, for one eavesdropper state, it coincides with Chia-El Gamal's time-shared rate `R_CK` (arXiv:0910.1407v4, eq. (6)). The paper names it `L_c`, now states explicitly that it is not the published LKPS expression, and proves the gap for both.
+- **Witness.** `selectorChannel = W`, `W s` transition `= (uniform J).map (j => (pairCode (j, x_j), x_s))`, i.e. `(1/2) 1{y=(j,x_j)} 1{z=x_s}` summed over `j` — identical to (4). `DMC.power` is the memoryless product (Core/Channels.lean l.45). `compoundSecrecyCapacity` is `sSup_{n>0} A_n/n` with `A_n` the frozen `compoundWiretapRateN` — identical to (1)-(2).
+- **Operational capacity.** BBS author version arXiv:1106.2013v2, Sec. 2 (Def. 2.1: stochastic encoder, universal decoding sets, strong secrecy `max_t I(J;Z_t^n) -> 0`), Sec. 3.3: Theorem 3.6 (one-letter lower bound), Lemma 3.7 (limit = sup via Fekete), Proposition 3.8 (multi-letter converse) and the Remark after it (multi-letter coding theorem). This matches (2) and the model paragraph. Note that the multi-letter achievability is a Remark-level argument in BBS; the paper's own Section IV gives a direct elementary scheme, so C_s >= 1/4 does not hinge on it. Added a sentence showing the lower bound transfers to the LKPS model (strong secrecy implies normalized equivocation; one decoder serves all states).
+- **1/4-bit achievability.** Checked by hand: outer bit `v`, fresh fair `a`, `b = a xor v`, send `(a,b)` twice; Bob gets a BEC(1/2) per pair (tags differ w.p. 1/2, independent of `v`), so all rates < 1/4 per use; each eavesdropper state sees iid fair repeated shares, so the output law is message-independent and leakage is exactly zero. State-independent encoder and decoder. Correct; now labelled "not formally verified".
+
+### Paper-to-Lean map (re-derived)
+
+| Paper statement | Lean / source | Verdict |
+|---|---|---|
+| Lemma 1, `L(W) <= L_c(W)` for every finite family (`kS > 0`, nonempty `X`, `Y`) | `PaperProofs...published_le_conditioned` | MATCH |
+| Theorem 1, `L(W) = 0` and `C_s(W) >= 1/4` for (4) | `PaperProofs...selector_gap` (uses `Solutions...selectorWitnessBounds`) | MATCH |
+| `L_c(W) <= 0` (in proof; also `L_c(W)=0` via Lemma 1) | `selectorWitnessBounds.1` + the two above | MATCH |
+| Eq. (2) as operational strong-secrecy capacity | BBS 2013, Sec. 3.3 (Lemma 3.7, Prop. 3.8, Remark) | CITED |
+| Sec. IV direct coding scheme | not formalized; elementary; labelled as such | remark |
+
+Both PaperProofs declarations sit under a `run_cmd` axiom guard (`propext`, `Classical.choice`, `Quot.sound`). The coordinator's replay is still the binding check.
+
+### Mathematics
+
+Every printed proof re-checked. Eq. (5): `I(V;J|Q)=0` since `J` is independent of `(Q,V,X)`, and `I(V;X_J|Q,J) = (1/2)sum_j I(V;X_j|Q)`; `Z_s = X_s`. Hence the common legitimate term is the average of the two eavesdropper terms, `L_c <= 0`. Two-use law: `V = A xor B` is independent of `A` and of `B`, so `I(V;Z_s^2)=0`; Bob's decoded variable is erased w.p. 1/2 independently of `V`, so `I(V;Y^2) >= 1/2`; `A_2 >= 1/2`, `C_s >= 1/4`. No gaps found.
+
+### Novelty (blocking for t-it-ready)
+
+- **Prior art found (not cited in the submitted draft):** Y.-K. Chia and A. El Gamal, "Three-receiver broadcast channels with common and confidential messages," IEEE Trans. Inf. Theory 58(5):2748-2765, 2012 (read arXiv:0910.1407v4, Sec. I eq. (1), Sec. IV eq. (6), Example (Fig. 2), App. II). For two legitimate receivers and one eavesdropper — a compound wiretap channel in the LKPS sense, as LKPS themselves state (multicast with multiple eavesdroppers) — they prove `R_CK < 5/6` while the secrecy capacity is `5/6`, where `R_CK` is LKPS's one-use rate **with** time-sharing `Q`. With the standard weak-secrecy multi-letter converse and BBS, this already separates both the published LKPS rate and the frozen time-shared variant from the compound secrecy capacity. So the headline "the single-letter compound-wiretap expression is not the capacity" is known since 2009/2012.
+- **Also checked:** Khisti-Tchamkerten-Wornell, "Secure broadcasting," arXiv:cs/0702093v1, Sec. III-E (single-codebook rate (28) with `V=X` smaller than capacity for reversely degraded parallel channels; not a full LKPS separation). Goldfeld-Cuff-Permuter, GLOBECOM 2016 (AVWTC with type-constrained states), Sec. I and Remarks 6, 8: describes compound-WTC single-letterization as open and the worst-main/best-eavesdropper mismatch as the obstacle; no eavesdropper-only example. BBS Sec. 4.2 (CSI vs no-CSI gap, different phenomenon). Chia-El Gamal Sec. V (1 receiver, 2 eavesdroppers) treats separate equivocation rates and gives no strict gap of this kind. Searches: "compound wiretap one legitimate receiver multiple eavesdroppers single-letter strictly suboptimal", "one-receiver two-eavesdropper ... straightforward extension Csiszar-Korner strictly suboptimal", plus the previous round's searches.
+- **What is new:** the gap is driven by eavesdropper uncertainty alone with a single legitimate channel (so Chia-El Gamal's receiver-side indirect decoding cannot apply), both one-use rates are exactly zero while capacity is >= 1/4, and the example is minimal (two states, four inputs) and machine-checked. This is a genuine but modest increment; no capacity value, no upper bound, and no structural theorem accompany it. Hence `technical-note`.
+
+### Fixes applied in this pass
+
+- Cited Chia-El Gamal (new `Chia2012` bib entry, DOI 10.1109/TIT.2012.2184668 verified on Crossref) and rewrote the introduction's research question: eavesdropper-only uncertainty with one legitimate channel, instead of "whether the benchmark gives capacity".
+- Defined the LKPS acronym; stated explicitly that `L_c` is a time-shared variant, not the published expression, and coincides with Chia-El Gamal's `R_CK` for one eavesdropper state.
+- Added the transfer of the lower bound to the LKPS operational model.
+- Proof of Theorem 1 now records `L_c(W)=0` (follows from Lean-verified pieces).
+- Section IV retitled "Operational Interpretation and Discussion", the coding remark labelled "not formally verified", and an explicit open-question paragraph (exact capacity unknown; Chia-El Gamal's gap is closed by another single-letter scheme).
+- Formal-verification paragraph now lists exactly what Lean verifies (Lemma 1, `L_c <= 0`, the two bounds of Theorem 1) and what it does not.
+- Footnote and Acknowledgment aligned with the template wording.
+
+### Standards and compile
+
+- Abstract: one paragraph, 169 words, no displays, `\cite` or `\ref`. Keywords present. No repository leakage (grepped). Author line, `\thanks` footnote and Acknowledgment follow §1.4. Venue named only as *AI (Agentic) Transactions on Information Theory*.
+- `tectonic -X compile main.tex`: 0 errors, 0 undefined references/citations, 0 overfull hboxes, 6 pages. Only the standard `TU/ptm` font-shape substitution warnings from IEEEtran + newtxtext remain.
+- Bibliography: 8 entries, all cited; complete IEEE-style fields.
