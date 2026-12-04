@@ -13,7 +13,8 @@ noncomputable section
 
 variable {m : ℕ}
 
-private def logicalYAxisEntry (x y : Bool) : ℂ :=
+/-- A local Y-eigenvector entry with phases chosen for unsigned X transitions. -/
+def logicalYAxisEntry (x y : Bool) : ℂ :=
   (if x=y then 1 else Complex.I) / (Real.sqrt 2 : ℂ)
 
 private theorem sqrtTwo_cast_sq : (Real.sqrt 2 : ℂ)^2 = 2 := by

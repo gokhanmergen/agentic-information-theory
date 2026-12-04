@@ -1132,3 +1132,50 @@ The guard and all 220 explicit axiom reports were standard-only.
 Tectonic reported no errors, undefined references or citations, or
 overfull lines. The citation crosscheck, isolated site build, and
 all 169 frozen-statement locks passed.
+
+### Entangled memory schedules and the normalized ladder limit
+
+| Numbered result | Current Lean coverage | Verdict |
+|---|---|
+| Lemma 1 | `stinespringMUseAdaptive_information_le`, `parallelChannelWithAncilla_information_le`. | MATCH |
+| Theorem 1 | Parts (a), (b), the attained integer-block branch, and the short-time ratio are verified. Part (c) now has the exact independent logical-memory moments and finite QFI reduction, the physical entangled-memory schedule and selected-slot attenuation, the Y-basis operator identities, and the normalized raised-cosine ladder limit. The final product state and tangent transfer, the raised-cosine Dicke expectation, the operational squeezed lower branch and the long-time ratio remain. | NONE |
+| Proposition 1 | Row-sum and scalar reductions verified. Invariant-block reduction and spectral comparison remain. | NONE |
+| Theorem 2 | Zero-amplitude criterion verified. Operator distance, multi-axis recovery and QFI bounds remain. | NONE |
+| Corollary 1 | Staggered covariance verified. The criterion and achievability use Theorem 2. | NONE |
+| Proposition 2 | Congruence kernel, line projection, box optimum and QFI coefficient remain. | NONE |
+
+`reflectionEntangledMemoryStep_apply` treats every off-diagonal
+spectator block independently and gives exactly the one-qubit coherence
+multiplier, its conjugate, or the unchanged diagonal entry.
+`reflectionMemorySchedule_decoded` constructs a finite schedule of
+fixed CPTP controls for any nonempty slot list and any positive number
+of equal-duration slices per slot. The joined controls decode and
+change the active tag basis at slot boundaries while retaining the
+entangled spectator memory. `reflectionMemorySchedule_final` proves
+that the last control is identity. A fixed final decoder recovers the
+fold of the logical slot maps, so it can serve as a QFI readout.
+
+The finite Y-basis rotation intertwines the local X flip and
+diagonalizes the local Y observable. The collective Y eigenvalue is
+half the signed site count. The normalized neighboring scalar
+transition converges to one at every fixed displacement. With the
+theorem's exact trigonometric amplitudes, the weighted transition
+converges to $\cos(\pi/(2L))$ at every positive width $L$. No literature
+premise was added.
+
+**Updated remaining effort.** Theorem 1 needs approximately 420–950
+Lean lines. The total is approximately 3,170–5,550. The next step
+identifies the exact coefficient product for the bit-string basis
+and takes its finite product state and derivative limits, then
+transfers the measured spin response to the operational supremum.
+The raised-cosine Dicke expectation uses the cardinality of upward
+edges between adjacent shells. The long-time comparison splits the
+attained dual into its Gram range and nullspace cases.
+
+**Verification.** `lake build InfoTheory.PaperProofs.CorrelatedQuantumMetrology`
+completed 6,889 jobs. Gated `lake env leanchecker` exited zero for the
+umbrella and `RecoverySchedule`, `RecoveryEntangledMemory`,
+`RecoveryEntangledSchedule`, `SqueezedDicke`, `SqueezedDickeOperators`,
+and `RaisedCosineLimit`. The guard and all 236 explicit axiom reports
+were standard-only. The isolated site build and all 169
+frozen-statement locks passed.

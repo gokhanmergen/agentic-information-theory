@@ -61,20 +61,21 @@ private def tensorDensityReindex {l m n : ℕ} (ρ : DensityMatrix l) (σ : Dens
     change (ρ.mat ⊗ₖ σ.mat).trace = _
     rw [Matrix.trace_kronecker,ρ.trace_one,σ.trace_one,one_mul]
 
-private def controlledMatrix {r : ℕ} (h : Fin d → ℝ) (J : K → Fin d → ℝ) (ω τ : ℝ)
+/-- The controlled physical matrix recurrence with a specified initial matrix. -/
+def controlledMatrix {r : ℕ} (h : Fin d → ℝ) (J : K → Fin d → ℝ) (ω τ : ℝ)
     (C : ℕ → QuantumChannel (r*d) (r*d)) (ρ : Matrix (Fin (r*d)) (Fin (r*d)) ℂ) :
     ℕ → Matrix (Fin (r*d)) (Fin (r*d)) ℂ
   | 0 => ρ
   | m+1 => (C m).applyMat (diagonalDephasingWithAncilla h J ω τ (controlledMatrix h J ω τ C ρ m))
 
-private theorem controlledMatrix_eq {r : ℕ} (h : Fin d → ℝ) (J : K → Fin d → ℝ) (ω τ : ℝ)
+theorem controlledMatrix_eq {r : ℕ} (h : Fin d → ℝ) (J : K → Fin d → ℝ) (ω τ : ℝ)
     (C : ℕ → QuantumChannel (r*d) (r*d)) (ρ : DensityMatrix (r*d)) (m : ℕ) :
     controlledMatrix h J ω τ C ρ.mat m = diagonalControlledOutput h J ω τ C ρ m := by
   induction m with
   | zero => rfl
   | succ m ih => rw [controlledMatrix,diagonalControlledOutput,ih]
 
-private theorem controlledMatrix_congr {r : ℕ} (h : Fin d → ℝ) (J : K → Fin d → ℝ) (ω τ : ℝ)
+theorem controlledMatrix_congr {r : ℕ} (h : Fin d → ℝ) (J : K → Fin d → ℝ) (ω τ : ℝ)
     (C D : ℕ → QuantumChannel (r*d) (r*d)) (ρ : Matrix (Fin (r*d)) (Fin (r*d)) ℂ) (m : ℕ)
     (hC : ∀ j, j < m → C j = D j) :
     controlledMatrix h J ω τ C ρ m = controlledMatrix h J ω τ D ρ m := by
@@ -83,7 +84,7 @@ private theorem controlledMatrix_congr {r : ℕ} (h : Fin d → ℝ) (J : K → 
   | succ m ih =>
     rw [controlledMatrix,controlledMatrix,hC m (by omega),ih (fun j hj => hC j (by omega))]
 
-private theorem controlledMatrix_append {r : ℕ} (h : Fin d → ℝ) (J : K → Fin d → ℝ) (ω τ : ℝ)
+theorem controlledMatrix_append {r : ℕ} (h : Fin d → ℝ) (J : K → Fin d → ℝ) (ω τ : ℝ)
     (C : ℕ → QuantumChannel (r*d) (r*d)) (ρ : Matrix (Fin (r*d)) (Fin (r*d)) ℂ) (m n : ℕ) :
     controlledMatrix h J ω τ C ρ (m+n) =
       controlledMatrix h J ω τ (fun j => C (m+j)) (controlledMatrix h J ω τ C ρ m) n := by
