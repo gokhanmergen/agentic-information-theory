@@ -1,3 +1,5 @@
+import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.PauliOperationalLiminf
+import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.PauliBareOperational
 import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.PauliAsymptoticConverse
 import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.PauliCovarianceEvolution
 import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.PauliHybridBound
@@ -1448,12 +1450,121 @@ theorem threePauli_spin_adaptive_hybrid
   rw [← he]
   exact ⟨pauliHybridValues_isGreatest _ _ _ _ t ht.le,pauliHybrid_lower_adaptiveSup _ _ _ g ω t ht.le⟩
 
+private theorem lambdaBox_transverse_pos_scale (A : Correlation n) (g : Vec n) (c : ℝ) (hc : c ≠ 0) :
+    lambdaBox 0 (c • A) g = lambdaBox 0 A g := by
+  simp only [lambdaBox,Matrix.smul_mulVec,smul_eq_zero,hc,false_or]
+
+open scoped Matrix.Norms.L2Operator in
+/-- Corollary 1's positive normalized Heisenberg criterion for all
+sequences of two-axis factors and positive physical noise rates. -/
+theorem twoPauli_corollary_liminf_iff (X Y : (n : ℕ) → Correlation n)
+    (γX γY : ℝ) (hX : 0 < γX) (hY : 0 < γY) (ω : ℝ) :
+    let F (n : ℕ) (t : ℝ) := sSup (lindbladAdaptiveInformationValues (spinPauliJump .z (1 : Vec n))
+      (physicalPauliJumps (Real.sqrt γX • X n) (Real.sqrt γY • Y n) (0 : Correlation n)) ω t)
+    0 < Filter.liminf (fun n : ℕ => Filter.liminf (fun t : ℝ => F n t / ((n:ℝ)^2*t^2)) Filter.atTop) Filter.atTop ↔
+      0 < Filter.liminf (fun n : ℕ => lambdaBox 0 (Matrix.hadamard (X n*(X n)ᵀ) (Y n*(Y n)ᵀ)) (1 : Vec n)/(n:ℝ)) Filter.atTop := by
+  have h (m : ℕ) : pauliHeisenbergAmplitude (Real.sqrt γX • X m) (Real.sqrt γY • Y m)
+      (0 : Correlation m) 1 = lambdaBox 0 (Matrix.hadamard (X m*(X m)ᵀ) (Y m*(Y m)ᵀ)) 1 := by
+    have hh := threePauliAmplitude_eq_lambdaBox (X m) (Y m) (0 : Correlation m)
+      γX γY 0 hX.le hY.le le_rfl 1
+    simpa [lambdaBox_transverse_pos_scale _ _ _ (mul_ne_zero hX.ne' hY.ne')] using hh
+  simpa only [h] using pauliAdaptiveInformation_normalized_liminf_pos_iff
+    (fun m => Real.sqrt γX • X m) (fun m => Real.sqrt γY • Y m) (fun m => (0 : Correlation m)) ω
+
+open scoped Matrix.Norms.L2Operator in
+/-- The physical covariance version of the normalized Heisenberg
+criterion, for arbitrary PSD covariance sequences. -/
+theorem twoPauli_covariance_corollary_liminf_iff
+    (σX σY : (n : ℕ) → Correlation n) (hσX : ∀ n, (σX n).PosSemidef) (hσY : ∀ n, (σY n).PosSemidef)
+    (γX γY : ℝ) (hX : 0 < γX) (hY : 0 < γY) (ω : ℝ) :
+    ∃ X Y : (n : ℕ) → Correlation n, (∀ n, σX n=X n*(X n)ᵀ) ∧ (∀ n, σY n=Y n*(Y n)ᵀ) ∧
+    let F (n : ℕ) (t : ℝ) := sSup (lindbladAdaptiveInformationValues (spinPauliJump .z (1 : Vec n))
+      (physicalPauliJumps (Real.sqrt γX • X n) (Real.sqrt γY • Y n) (0 : Correlation n)) ω t)
+    (0 < Filter.liminf (fun n : ℕ => Filter.liminf (fun t : ℝ => F n t / ((n:ℝ)^2*t^2)) Filter.atTop) Filter.atTop ↔
+      0 < Filter.liminf (fun n : ℕ => lambdaBox 0 (Matrix.hadamard (σX n) (σY n)) (1 : Vec n)/(n:ℝ)) Filter.atTop) := by
+  choose X hXf using fun n => realCovariance_has_factor (σX n) (hσX n)
+  choose Y hYf using fun n => realCovariance_has_factor (σY n) (hσY n)
+  refine ⟨X,Y,hXf,hYf,?_⟩
+  simpa only [hXf,hYf] using twoPauli_corollary_liminf_iff X Y γX γY hX hY ω
+
+private def staggeredXFactor (m : ℕ) : Matrix (Fin (2*m)) Unit ℝ := fun _ _ => 1
+private def staggeredYFactor (m : ℕ) : Matrix (Fin (2*m)) Unit ℝ := fun i _ => staggered m i
+
+open scoped Matrix.Norms.L2Operator in
+/-- The staggered GHZ code with fast syndrome recovery attains exactly
+the noiseless physical adaptive QFI, without a retained ancilla. -/
+theorem staggered_ghz_exact_adaptiveInformation (m : ℕ) (hm : 2 ≤ m)
+    (γX γY : ℝ) (ω t : ℝ) (ht : 0 ≤ t) :
+    let X := Real.sqrt γX • staggeredXFactor m
+    let Y := Real.sqrt γY • staggeredYFactor m
+    let Z : Matrix (Fin (2*m)) Unit ℝ := 0
+    sSup (lindbladAdaptiveInformationValues (spinPauliJump .z (1 : Vec (2*m))) (physicalPauliJumps X Y Z) ω t) =
+      4*((2*m:ℕ):ℝ)^2*t^2 := by
+  dsimp only
+  let X := Real.sqrt γX • staggeredXFactor m
+  let Y := Real.sqrt γY • staggeredYFactor m
+  let Z : Matrix (Fin (2*m)) Unit ℝ := 0
+  let H := spinPauliJump .z (1 : Vec (2*m))
+  let J := physicalPauliJumps X Y Z
+  have hxy (k l : Unit) : ∑ i, X i k*Y i l*(1 : Vec (2*m)) i = 0 := by
+    change (∑ i, (Real.sqrt γX*1)*(Real.sqrt γY*staggered m i)*(1:ℝ))=0
+    simp only [mul_one,← mul_assoc,← Finset.mul_sum,sum_staggered,mul_zero]
+  have hLower := pauliBareRamsey_lower_adaptiveSup X Y Z 1 1
+    (by intro i; simp) (by omega) hxy ω t ht
+  have hNorm : ‖H‖ = ((2*m:ℕ):ℝ) := by simp [H,pauliLinear_diag_norm]
+  have hUpper := lindbladAdaptiveInformationSup_gauged_le H (spinPauliJump_isHermitian .z _) J
+    0 0 0 (by simp [Matrix.IsHermitian]) ω t ht
+  dsimp only at hLower hUpper
+  apply le_antisymm
+  · have hBound : sSup (lindbladAdaptiveInformationValues H J ω t) ≤
+        4*(t*((2*m:ℕ):ℝ))^2 := by
+      simpa [lindbladGaugeNoise,lindbladGaugeTerm,hNorm] using hUpper
+    convert hBound using 1
+    ring
+  · simpa [Z] using hLower
+
+open scoped Matrix.Norms.L2Operator in
+/-- The single-probe HNLS condition fails wherever both transverse
+local noise rates are positive. -/
+theorem localTransversePauli_has_longitudinal_in_span {n : ℕ} (i : Fin n)
+    (γX γY : ℝ) (hX : 0 < γX) (hY : 0 < γY) :
+    let J : Bool → LogicalOperator n := fun b => if b then (Real.sqrt γY:ℂ) • spinPauli .y i
+      else (Real.sqrt γX:ℂ) • spinPauli .x i
+    spinPauli .z i ∈ pauliLindbladSpan J := by
+  dsimp only
+  let p : ℂ := Real.sqrt γX
+  let q : ℂ := Real.sqrt γY
+  let J : Bool → LogicalOperator n := fun b => if b then q • spinPauli .y i else p • spinPauli .x i
+  let U := pauliLindbladSpan J
+  change _ ∈ U
+  have hprod (b c : Bool) : J b*J c ∈ U := Submodule.subset_span (Or.inr ⟨(b,c),rfl⟩)
+  have hs := U.sub_mem (hprod false true) (hprod true false)
+  have hc : J false*J true-J true*J false = (p*q*(2*Complex.I)) • spinPauli .z i := by
+    change (p • spinPauli .x i)*(q • spinPauli .y i)-(q • spinPauli .y i)*(p • spinPauli .x i)=_
+    rw [Matrix.smul_mul,Matrix.mul_smul,smul_smul,Matrix.smul_mul,Matrix.mul_smul,smul_smul,
+      mul_comm q p,← smul_sub,spinPauli_xy_commutator,if_pos rfl,smul_smul]
+  rw [hc] at hs
+  have hp : p ≠ 0 := Complex.ofReal_ne_zero.mpr (Real.sqrt_pos.2 hX).ne'
+  have hq : q ≠ 0 := Complex.ofReal_ne_zero.mpr (Real.sqrt_pos.2 hY).ne'
+  have hz : p*q*(2*Complex.I) ≠ 0 := mul_ne_zero (mul_ne_zero hp hq) (mul_ne_zero (by norm_num) Complex.I_ne_zero)
+  have h := U.smul_mem ((p*q*(2*Complex.I))⁻¹) hs
+  rwa [smul_smul,inv_mul_cancel₀ hz,one_smul] at h
+
 end SpinDual
 
 end InfoTheory.PaperProofs.CorrelatedQuantumMetrology
 
 run_cmd do
   for result in [
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.twoPauli_covariance_corollary_liminf_iff,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.pauliLinear_diag_norm,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.normalizedAmplitude_liminf_pos_iff,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.pauliHeisenbergAmplitude_uniform_bounds,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.pauliAdaptiveInformation_normalized_liminf_pos_iff,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.pauliBareRamsey_lower_adaptiveSup,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.twoPauli_corollary_liminf_iff,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.staggered_ghz_exact_adaptiveInformation,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.localTransversePauli_has_longitudinal_in_span,
       ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.lindbladEulerControlledOutput_gauged_information_le,
       ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.lindbladLinearControlledEvolution_gauged_information_le,
       ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.lindbladAdaptiveInformationSup_gauged_le,
