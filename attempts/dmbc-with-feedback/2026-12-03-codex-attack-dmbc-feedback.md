@@ -9,7 +9,7 @@ status: unverified
 
 ## Summary
 
-For generalized Dueck broadcast channels over finite groups, feedback strictly increases sum-capacity exactly when the common component has positive capacity and the private noises have positive conditional mutual information given the common noise. This classification holds for arbitrary correlations among the three noises. Describing a sufficient statistic of either private noise gives an exact sum-capacity threshold and a larger exact capacity-region regime. A common deterministic component of the private noises supplies a second exact regime. A full-support binary noise example falls outside Shayevitz–Wigger's entropy condition.
+For generalized Dueck broadcast channels over finite groups, feedback strictly increases sum-capacity exactly when the common component has positive capacity and the private noises have positive conditional mutual information given the common noise. This classification holds for arbitrary correlations among the three noises. Describing a sufficient statistic of either private noise gives an exact sum-capacity threshold and a larger exact capacity-region regime. A common deterministic component supplies a second exact region. Conditional Wyner common information further lowers the sufficient threshold for exact sum-capacity. A full-support binary noise example falls outside Shayevitz–Wigger's entropy condition.
 
 ## Approach
 
@@ -39,6 +39,17 @@ For \(b_1,b_2,d\ge0\) let \(\mathcal P(b_1,b_2,d)\) consist of nonnegative rate 
 3. **[proved]** Suppose \(K=k_1(Z_0,Z_1)=k_2(Z_0,Z_2)\) almost surely, and write \(k=H(K\mid Z_0)\). When \(c\le k\), the feedback region is the rectangle \(0\le R_i\le B_i+c\). If additionally \(Z_1,Z_2\) are conditionally independent given \((Z_0,K)\), then the cut bounds give the entire region for every \(c\), and the feedback sum gain is exactly \(\min(c,k)\).
 
 4. **[proved]** In the binary model, let \(\Pr(Z_0=1)=1/8\). Given \(Z_0=0\), take independent fair \(Z_1,Z_2\). Given \(Z_0=1\), take a doubly symmetric binary pair with disagreement probability \(1/4\). All eight noise atoms are positive. The exact feedback region is the cut region in Claim 1, and the exact sum-capacity is \(1-h_2(1/8)+(1-h_2(1/4))/8\) bits. The no-feedback sum is \(1-h_2(1/8)\). Both joint noise entropies \(H(Z_0,Z_i)\) exceed one, so the entropy condition of Shayevitz–Wigger's binary capacity theorem fails.
+
+5. **[proved]** For every finite stochastic test law \(P_{U|Z_0,Z_1,Z_2}\) with \(r:=I(U;Z_1,Z_2\mid Z_0)\le c\), the feedback region contains
+   \[
+   \mathcal P(B_1+I(U;Z_1\mid Z_0),B_2+I(U;Z_2\mid Z_0),c-r).
+   \]
+   In particular the cooperative sum bound is attained when
+   \[
+   c\ \ge\ C_{\rm W}(Z_1;Z_2\mid Z_0)
+   :=\min_{U:\, Z_1\perp Z_2\mid(U,Z_0)} I(U;Z_1,Z_2\mid Z_0).
+   \]
+   This threshold can be strictly smaller than both deterministic thresholds in Claim 2. For binary \(Z_0\sim\mathrm{Bern}(1/8)\) independent of a doubly symmetric private-noise pair of disagreement probability \(3/8\), the feedback sum is exactly \(1-h_2(1/8)+1-h_2(3/8)\), although \(c<\min(t_1,t_2)=1\).
 
 ## Details
 
@@ -82,9 +93,24 @@ using \((8/7)^4<2\), so \(c>13/32>t_i\). In contrast, \(H(Z_0,Z_i)=h_2(1/8)+1>1\
 
 For rational additive channel data, posterior vectors and support components can be computed by rational arithmetic. Entropies of rational laws are finite rational linear combinations of logarithms of positive rationals. The comparisons in the exact subclasses, including boundary equalities, can be decided by clearing rational denominators and comparing products of rational powers with integer exponents. Once the subclass applies, the formula supplies arbitrary precision for its sum-capacity.
 
+### 5. Stochastic common descriptions and the Wyner threshold
+
+For a block of length \(n\) and each possible \(z_0^n\), generate a source codebook of \(2^{n(r+\varepsilon)}\) rounded-up words independently with distribution \(\prod_k P_{U|Z_0}(\cdot\mid z_{0k})\). Given a jointly typical \(z_0^n,z_1^n,z_2^n\), the probability that a single word is jointly typical with this triple is at least \(2^{-n(r+\varepsilon/2)}\) for a sufficiently small fixed typicality tolerance and large \(n\). This is the conditional type estimate: the compatible \(u^n\)-type class has size \(2^{n(H(U|Z_0,Z_1,Z_2)-o_\varepsilon(1))}\) up to polynomial factors, and each member has conditional sampling probability at least \(2^{-n(H(U|Z_0)+o_\varepsilon(1))}\). The \(o_\varepsilon(1)\) terms tend to zero with the tolerance. Rounding the conditional counts to that class within the support gives this estimate even with zero transition probabilities. Covering and the typicality of the noise triple give a vanishing expected failure probability. Transmit the first successful index on the common component of the next block. It is decoded as in Claim 1. Along with the preceding \(z_0^n\), it determines the common test word without transmitting private source codewords or sharing runtime randomness.
+
+For the private coding step, draw each codeword independently from the product uniform distribution on \(G_i^n\), independently of the source codebooks. Prior to sending its description, the selected \(U^n\) depends only on the independently generated noise and the fixed source codebooks, not on the current private codeword. Conditional on successful covering, the selected sequences and a true random private codeword are jointly typical with probability tending to one, by independence and concentration within each noise-and-description type class. This also gives typicality with \(Y_i^n\), a deterministic function of the private input and noise. A wrong private codeword is independent of these observations, and its joint typicality probability is at most \(2^{-n(I(X_i;Y_i,Z_0,U)-o_\varepsilon(1))}\) up to polynomial factors. This gives private rate \(\log_2|G_i|-H(Z_i\mid Z_0,U)\) by a union bound. Averaging over the finitely many codes in a fixed number of blocks and fixing a collection proves simultaneous achievability. If \(r=c>0\), thin the description with an independent Bernoulli flag, using a constant description when the flag is off. The mutual informations scale by the retention probability. Taking that probability up to one leaves slack for coding first and yields equality by closure. The case \(r=c=0\) has zero gains by data processing.
+
+For each feasible test law, its gain over the no-feedback sum is
+\[
+I(U;Z_1\mid Z_0)+I(U;Z_2\mid Z_0)-r
+=J-I(Z_1;Z_2\mid U,Z_0).
+\]
+A minimizing conditional Wyner auxiliary attains the entire cooperative advantage if its rate fits. The minimum exists with a finite alphabet. For each \(z_0\), describe the conditional private-pair law as a mixture of posteriors, preserving the joint law and the average joint and marginal entropies by Carathéodory's theorem. There are at most \(|G_1||G_2|+3\) mixture components per conditional state. The posterior constraint that each component be a product law in the Wyner minimization is closed, and the bounded mixture optimization has compact domain. The same cardinality argument applies without imposing conditional independence. In particular, within this common-description family the full cooperative sum can only be attained if its rate budget is at least \(C_{\rm W}\), since the displayed gain reaches \(J\) only when the residual conditional mutual information vanishes. A schedule of descriptions can be absorbed into the test by putting its independent schedule label into \(U\).
+
+In the explicit example for Claim 5, realize \(Z_1,Z_2\) as \(U+E_1,U+E_2\) modulo two with \(U\) fair and \(E_1,E_2\) independent \(\mathrm{Bern}(1/4)\), all independent of \(Z_0\). The rate is \(r=1+h_2(3/8)-2h_2(1/4)\), which is strictly less than \(c=1-h_2(1/8)\) by strict concavity of \(h_2\) at the midpoint of \(1/8\) and \(3/8\). The conditional sufficient statistic for predicting the other private noise is the entire private bit, so \(t_i=1\). Both private noises are fair and \(B_1=B_2=0\). Substituting \(J=1-h_2(3/8)\) into the cooperative cut yields the formula.
+
 ## Verification
 
-The proof accounts for dependence of a common description index on prior noise, decoding the common noise before decompressing, zero rates, message-count rounding, and padding. The binary strict inequalities reduce to integer comparisons and strict concavity of binary entropy. The results are mathematical claims for the frozen causal model. No general algorithm or Lean proof of the frozen statement is claimed.
+The proof accounts for dependence of a common description index on prior noise, decoding the common noise before decompressing, zero rates, message-count rounding, and padding. The binary strict inequalities reduce to integer comparisons and strict concavity of binary entropy. For the stochastic case the covering index is fixed by the noise triple and the fixed codebooks, and the private error is analyzed with the true selected side information before bounding earlier decoding errors. The results are mathematical claims for the frozen causal model. No general algorithm or Lean proof of the frozen statement is claimed.
 
 ## Dead ends
 
@@ -102,3 +128,7 @@ I also checked the primary source behind the earlier symmetric-BSC discussion. K
 - H. Kim, Y.-K. Chia and A. El Gamal, “A note on broadcast channels with stale state information at the transmitter,” for the relation between stale-state descriptions and the general feedback framework. [Primary record](https://arxiv.org/abs/1309.7437)
 
 I looked for “generalized Dueck feedback entropy condition,” “Dueck broadcast common noise sufficient statistic,” and “generalized Dueck conditional noise common part.” Shayevitz–Wigger give the restricted binary capacity theorem and describe the delayed noise coding idea. The criteria above use conditional sufficient statistics, and the strict gain classification and low-capacity exact regime do not assume their entropy condition. I did not find these criteria or the binary example in the sources checked.
+
+- A. D. Wyner, “The common information of two dependent random variables,” IEEE Trans. Inf. Theory, 21(2), 163–179, 1975. [Original article](https://doi.org/10.1109/TIT.1975.1055346)
+
+For Claim 5 I also searched for “generalized Dueck Wyner common information feedback capacity” and compared the published binary evaluation in Shayevitz–Wigger with their general lossy Gray–Wyner construction. The latter already permits stochastic updates. I did not find the evaluated conditional Wyner sufficient threshold or the stated binary exact example in those sources.
