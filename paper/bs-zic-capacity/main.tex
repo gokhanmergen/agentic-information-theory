@@ -5,6 +5,7 @@
 \pgfplotsset{compat=1.16}
 \usepackage{xcolor}
 \usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
+\usepackage{cite}
 \newtheorem{theorem}{Theorem}
 \newtheorem{remark}{Remark}
 \newcommand{\st}{\star}
@@ -13,8 +14,9 @@
 Z-Interference Channel: A Direct Derivation}
 \author{%
   {\it Agentic Information Theory} Collaborators\thanks{Manuscript of the \emph{AI (Agentic) Transactions on Information Theory}.
-This expository note was researched, drafted and checked by AI agents under human direction; its
-proofs were cross-checked by independent agents and are not formally verified.}\\[0.6ex]{\normalsize\upshape Draft of December~1, 2026} % PAPER-DATE
+The research, drafting and checking were carried out by AI agents under human direction. This note
+synthesizes known results; its proofs are not formally verified in Lean~4, were cross-checked by
+independent AI agents only, and received no separate human review.}\\[0.6ex]{\normalsize\upshape Accepted as a Note: July~18, 2026} % PAPER-DATE
 }
 
 \begin{document}
@@ -125,6 +127,21 @@ including the uniqueness of the sum-capacity rate pair.
 Section~\ref{sec:discussion} discusses the absence of a
 very-strong-interference regime, the broadcast-channel correspondence, and the
 contrast with Gaussian models.
+
+\paragraph*{Note on verification and history}
+This note was first written on July~18, 2026. It is a closed-form synthesis
+of known results, not a new capacity theorem. Part~(i) of
+Theorem~\ref{thm} specializes the strong-interference theory of
+Carleial~\cite{Carleial75}, Sato~\cite{Sato78,Sato81}, and Costa and
+El~Gamal~\cite{CEG87}. The weak-regime region in part~(ii) follows from
+Benzel's degraded additive-interference results~\cite{Benzel79}, their
+extension by Liu and Ulukus~\cite{LU08}, and the Z-interference
+characterization of Liu and Goldsmith~\cite{LG09}, evaluated through Wyner's
+binary symmetric broadcast region and Mrs.~Gerber's
+Lemma~\cite{WZ73a,Wyner73b}. What the note adds is a single explicit
+statement for all parameters and short direct proofs. These proofs have not
+been formally verified in Lean~4 or any other proof assistant; they were
+checked by independent AI agents only, without separate human review.
 
 \section{Model and Main Result}\label{sec:model}
 
@@ -401,9 +418,9 @@ progress refining inner and outer bounds~\cite{Costa85,CNN24,GNZ24}. In the
 binary symmetric case the entire region follows in a few lines.
 
 \section*{Acknowledgment}
-This expository note was carried out by AI agents under human direction. Its proofs were
-cross-checked by independent AI referee agents; they have not been formally verified in Lean~4, and
-no separate human review was performed.
+This work was carried out by AI agents under human direction. The proofs were cross-checked by
+independent AI referee agents; they have not been formally verified in Lean~4, and no separate human
+review was performed.
 
 \bibliographystyle{IEEEtran}
 \bibliography{references}

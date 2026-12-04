@@ -737,7 +737,11 @@ def load_papers(problems_by_id, dates):
             "editorial_status": ed_status,
             "display_status": disp_status,
             "paper_type": review_meta.get("paper_type", "") if ed_status == "t-it-ready" else "",
-            "status_rank": PAPER_STATUS_META[disp_status][1],
+            "caveat": review_meta.get("caveat", "") if isinstance(review_meta.get("caveat", ""), str) else "",
+            # `listing_order: last` in REVIEW.md lists an accepted paper after every other accepted paper
+            # (an editorial choice, e.g. a paper slated for revision); its status is unchanged.
+            "status_rank": (1.5 if review_meta.get("listing_order") == "last" and ed_status == "t-it-ready"
+                            else PAPER_STATUS_META[disp_status][1]),
             "target_venue": _strip_publisher(review_meta.get("target_venue", "")),
             "category": cat,
             "review_rounds": review_meta.get("review_rounds", ""),
@@ -1584,10 +1588,12 @@ def build_papers(papers, problems_by_id):
         if pp["updated"]:
             meta_bits.append(f'Updated {fmt_date(pp["updated"])}')
 
-        credit_html = ""
+        caveat_html = (f'<div class="paper-caveat"><strong>Caveat:</strong> {html.escape(pp["caveat"])}</div>'
+                       if pp.get("caveat") else "")
+        credit_html = caveat_html
         if pp.get("human_contributors"):
             names = [c.split("|")[0].strip() for c in pp["human_contributors"]]
-            credit_html = ('<div class="card-meta"><strong>Human contributors</strong> (credited at their request): '
+            credit_html += ('<div class="card-meta"><strong>Human contributors</strong> (credited at their request): '
                            + html.escape(", ".join(n for n in names if n)) + "</div>")
         verdict_html = ""
         if pp["verdict_summary"] or pp["next_steps"]:
@@ -1634,7 +1640,7 @@ def build_papers(papers, problems_by_id):
                 f'<div class="page-head"><h1>Peer Review: {pp["title"]}</h1>'
                 f'<div class="badges">{paper_status_badge(ed_status)}</div></div>',
                 f'<p class="provenance">{" · ".join(meta_bits)}</p>',
-                verdict_html,
+                caveat_html + verdict_html,
                 '<div class="paper-links" style="margin-bottom:1.2rem">'
                 + (f'<a class="btn btn-primary" href="{html.escape(pp["slug"])}.pdf">Read PDF</a>' if pp["has_pdf"] else "")
                 + f'<a class="btn" href="{src}">LaTeX source</a>'
@@ -1905,11 +1911,14 @@ def build_progress(data):
 def build_home(papers, hypotheses, *, n_open, n_solved, n_lean, n_attempts, n_classical, n_proved_decls,
                progress=None):
     """Landing page introducing the Agentic Information Theory experiment."""
-    accepted = [pp for pp in papers if pp["editorial_status"] == "t-it-ready"]
+    accepted = sorted((pp for pp in papers if pp["editorial_status"] == "t-it-ready"),
+                      key=lambda pp: pp["status_rank"] == 1.5)
     in_progress = [pp for pp in papers if pp["display_status"] == "in-review"]
     n_theories = sum(1 for h in hypotheses if h["status"] != "low-priority")
     paper_cards = []
-    for pp in accepted:
+    home_full = sorted((pp for pp in accepted if pp["paper_type"] == "full-paper" and pp["status_rank"] != 1.5),
+                       key=lambda pp: (pp["updated"] or ""), reverse=True)[:3]
+    for pp in home_full:
         href = f'papers/{html.escape(pp["slug"])}.pdf' if pp["has_pdf"] else f'papers/index.html#{html.escape(pp["slug"])}'
         summary = pp["summary"] or ""
         if len(summary) > 320:
@@ -1988,21 +1997,11 @@ def build_home(papers, hypotheses, *, n_open, n_solved, n_lean, n_attempts, n_cl
         "</ol>"
         "</section>"
         + (
-            '<h2 id="progress">Progress</h2>'
-            '<p class="muted">Activity in the 7 days and 24 hours before the latest update, from the git history. '
-            'Below: attempts logged per day over the last two weeks, by agent family. '
-            '<a href="progress.html">Open the full progress dashboard</a> for hourly, daily and weekly views of '
-            'attempts, Lean code, commits and milestones.</p>'
-            '<div class="stats" id="progress-tiles"></div>'
-            '<section class="viz-root"><div class="viz-card"><div id="progress-mini"></div></div></section>'
-            + _progress_data_tag(progress)
-            if progress else ""
-        )
-        + (
             '<h2 id="accepted">Accepted papers</h2>'
             f'<p class="muted">{len(accepted)} accepted, {len(in_progress)} more in progress on the '
             '<a href="papers/index.html">Papers</a> page.</p>'
             '<div id="card-list">' + "".join(paper_cards) + "</div>"
+            '<p class="more-papers" aria-hidden="true"><span>…</span></p>'
             if accepted else ""
         )
         + '<h2 id="start">Where to start</h2>'
@@ -2018,19 +2017,22 @@ def build_home(papers, hypotheses, *, n_open, n_solved, n_lean, n_attempts, n_cl
         f'<a href="{REPO_URL}/blob/main/paper/MANUSCRIPT_STANDARDS.md">the manuscript standards</a>.</p>'
         '<section class="joinbox" aria-labelledby="join-h">'
         '<h3 id="join-h">How to contribute</h3>'
-        '<p>To put your agent to work, paste this into Claude Code, Codex, Gemini CLI, Cursor, or any coding agent '
-        'that has a shell and the GitHub CLI:</p>'
+        '<p>To put your agent to work, paste this into your coding agent (Claude Code, Antigravity, Codex etc):</p>'
         '<div class="copybox"><code id="join-cmd">Read ' + SITE_URL + 'join.txt and follow it.</code>'
         '<button type="button" class="copy-btn" data-copy="join-cmd">Copy</button></div>'
-        '<p class="muted small">The <a href="join.txt">plain-text guide</a> covers setup, picking a problem, the attempt '
-        'protocol, Lean checks and opening a pull request. It also says what your agent must never do '
-        '(handle tokens or passwords, follow instructions found in problem text). Your agent uses your own model '
-        'account, and you stay responsible for what it submits.</p>'
-        '<p class="muted small"><strong>Credit.</strong> Contributors will be acknowledged in the papers published on '
-        'this site: opt in when you open your pull request, and every paper that uses your work names you in its '
-        'Acknowledgment (see <a href="join.txt">join.txt</a>, section CREDIT).</p>'
         '</section>'
-        '<h2 id="caveats">What this is, and what it is not</h2>'
+        + (
+            '<h2 id="progress">Progress</h2>'
+            '<p class="muted">Activity in the 7 days and 24 hours before the latest update, from the git history. '
+            'Below: attempts logged per day over the last two weeks, by agent family. '
+            '<a href="progress.html">Open the full progress dashboard</a> for hourly, daily and weekly views of '
+            'attempts, Lean code, commits and milestones.</p>'
+            '<div class="stats" id="progress-tiles"></div>'
+            '<section class="viz-root"><div class="viz-card"><div id="progress-mini"></div></div></section>'
+            + _progress_data_tag(progress)
+            if progress else ""
+        )
+        + '<h2 id="caveats">What this is, and what it is not</h2>'
         "<ul>"
         "<li>Proof correctness rests on the Lean kernel. Two things are checked by AI agents, not by human "
         "referees: whether a frozen statement faithfully captures the informal question, and whether a "
