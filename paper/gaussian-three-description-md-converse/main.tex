@@ -40,7 +40,7 @@ The symmetric three-description problem asks how much rate each description
 of a memoryless Gaussian source needs to meet reconstruction targets at
 receivers with one, two, or three descriptions. We show that the
 Tian--Mohajer--Diggavi sum-rate converse, optimized over both Gaussian
-remote-source noise variances, is strict. At the distortion triple
+remote-source noise variances, is not tight. At the distortion triple
 $(17/32,1/16,1/20)$, the optimized converse gives one bit per source
 sample per description, while the operational rate is at least
 $1+1/512$ bits. The proof uses all three pairs of messages. A pair whose
@@ -76,9 +76,9 @@ two Gaussian remote sources coupled in a degradation chain, as part of
 a constant-gap approximation of the rate region~\cite{TianMohajerDiggavi2009}.
 They stated the bound as a family indexed by two noise variances and
 selected particular variances for their constant-gap comparison.
-Song, Shao, and Chen later analyzed a minimax formulation of a
-single-letter converse and its Gaussian evaluation
-\cite{SongShaoChen2014}. Tian and Chen studied new achievable
+Song, Shao, and Chen later derived a single-letter lower bound on the
+minimum sum rate with arbitrary auxiliary remote sources and evaluated it
+for the Gaussian source through a minimax theorem~\cite{SongShaoChen2014}. Tian and Chen studied new achievable
 regions and an outer bound on the region of the Puri--Pradhan--Ramchandran
 multilayer coding architecture~\cite{TianChen2010}.
 The exact tree-structured sum-rate theorem of Xu, Chen, and Wang uses
@@ -92,6 +92,10 @@ there. The proof starts from the pair rate-distortion constraints,
 which control the entropy of each pair of messages. It uses a
 Gaussian exponential moment to translate this entropy control
 into a geometric constraint on the three individual reconstructions.
+Section~\ref{sec:model} defines the operational model and the
+remote-source bound, Section~\ref{sec:gap} proves the gap, and
+Section~\ref{sec:discussion} relates it to the two-description
+problem and to the single-letter bound of~\cite{SongShaoChen2014}.
 
 \section{Operational Model and the Remote-Source Bound}
 \label{sec:model}
@@ -124,6 +128,7 @@ Indeed, the clipping error tends to zero as the clipping threshold
 grows, and at fixed threshold the rounding error tends uniformly to
 zero as the grid is refined. Copying the sequence of quantizer indices
 to all three descriptions meets every decoder's distortion target.
+This standard fact is not used in the proof of Theorem~\ref{thm:gap}.
 
 The Gaussian remote-source construction in
 \cite{TianMohajerDiggavi2009} uses $Y_2=X_1+Z_2$ and
@@ -291,6 +296,7 @@ blocklength. Taking the infimum proves the operational inequality.
 \end{IEEEproof}
 
 \section{Discussion}
+\label{sec:discussion}
 At a rate of one bit each, two messages have the point-to-point
 Gaussian rate-distortion rate for distortion $1/16$. For any one
 pair of descriptions considered in isolation, Ozarow's formula allows
@@ -301,11 +307,44 @@ Theorem~\ref{thm:gap} comes from requiring the three pairs in a
 single code. The proof of the operational rate floor uses only the
 single- and pair-receiver reconstructions. The central distortion
 is used in evaluating the three-level remote-source converse.
+At rate one bit per description every pair of descriptions would
+have no two-description excess rate, the special case of the
+three-description problem studied by Tian and Chen
+\cite[Sec.~III]{TianChen2010}. Their results for that case are
+achievable schemes and an outer bound for one coding architecture.
+Theorem~\ref{thm:gap} is a converse for arbitrary block codes.
+
+\begin{remark}[Not formally verified]\label{rem:ssc}
+Write $\mathbf D=(D_1,D_2,D_3)$. Song, Shao, and Chen showed that the
+minimum sum rate is at least a single-letter quantity $r(\mathbf D)$
+\cite[Cor.~1]{SongShaoChen2014}. For a Gaussian source of unit
+variance they showed
+$r(\mathbf D)=\max_{\theta}\min_{\delta}\omega(\alpha^*,\theta,\delta)$,
+with $\theta\in[0,1]^{4}$, $\delta\in\prod_{k}[0,D_k]$,
+$\alpha^*_k=3/k$ and an explicit function $\omega$
+\cite[Th.~6, Th.~7, Cor.~10]{SongShaoChen2014}.
+With base-two logarithms, $\omega(\alpha^*,\theta,\delta)/3$ at
+$\theta=(1,a,b,0)$ and $\delta=\mathbf D$ is the bracket
+in~\eqref{eq:tmd}. For nonincreasing $\theta$ each summand of
+$\omega$ is nonincreasing in $\delta_k$, so the inner minimum is
+attained at $\delta=\mathbf D$, and $r(\mathbf D)/3\ge R_{\mathrm{TMD}}(\mathbf D)$.
+Conversely, \cite[Th.~6]{SongShaoChen2014} gives a saddle point
+$(\theta^*,\delta^*)$ with nonincreasing $\theta^*$. Hence
+$r(\mathbf D)=\min_\delta\omega(\alpha^*,\theta^*,\delta)
+\le\omega(\alpha^*,\theta^*,\mathbf D)$. Replacing $\theta^*_0$
+by $1$ and $\theta^*_3$ by $0$ does not decrease the right side, which
+is then at most $3R_{\mathrm{TMD}}(\mathbf D)$.
+Thus $r(\mathbf D)/3=R_{\mathrm{TMD}}(\mathbf D)$, and
+Theorem~\ref{thm:gap} also shows that the Gaussian evaluation of the
+single-letter bound of Song, Shao, and Chen is not tight for three
+descriptions.
+\end{remark}
 
 Theorem~\ref{thm:gap} has been checked in Lean~4. The supplementary
 verification includes the operational lower bound and the exact
 evaluation of the two-parameter maximum at the stated distortion
-triple.
+triple. It does not cover Remark~\ref{rem:ssc} or the discussion of the
+literature.
 
 \section*{Acknowledgment}
 This work was carried out by AI agents under human direction. The main results were validated by
