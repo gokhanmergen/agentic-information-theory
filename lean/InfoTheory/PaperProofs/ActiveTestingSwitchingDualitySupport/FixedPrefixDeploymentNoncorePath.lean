@@ -17,7 +17,10 @@ universe u
 variable {H A Y : Type u} [Fintype H] [DecidableEq H] [Fintype A] [DecidableEq A]
   [MeasurableSpace A] [MeasurableSingletonClass A] [MeasurableSpace Y]
   {M : MacroscopicExperiment H A Y} {i : H} (B : FixedChernoffBasis M i)
-  (start : B.support) (st : FixedPrefixDeploymentStages A) (q : ℝ≥0∞) (L : ℝ)
+
+section Launch
+
+variable (start : B.support) (st : FixedPrefixDeploymentStages A) (q : ℝ≥0∞) (L : ℝ)
 
 local notation "T" => B.fixedPrefixLaunch start st q L
 local notation "p" => B.fixedPrefixLaunchController (R := LaunchSeed) start st q L
@@ -105,14 +108,17 @@ theorem launchCleanup_firstCrossing_le (a : B.support) (ω : LaunchOutcomes Y) (
   refine le_trans ?_ (Finset.single_le_sum (fun _ _ => zero_le) (Finset.mem_range.mpr hk))
   rw [if_pos hHold]
 
+end Launch
+
 /-- At a predictable non-core entry, the capped successful paths on
 which this coordinate is cleared and retained have a uniform expected
 absolute terminal overshoot. The event is the whole predictable entry
 event, so the bound also applies after restricting to successful paths. -/
 theorem exists_launchCleanup_expected_overshoot (a : B.support)
     (hExp : ∀ j : B.active, 0 ∈ interior (integrableExpSet (B.ratio a.val j) (M.law i a.val))) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ (σ : LaunchOutcomes Y → ℕ) (E F : Set (LaunchOutcomes Y)),
-      (∀ n, MeasurableSet[(tr).historySigma n] (E ∩ {ω | σ ω = n})) → MeasurableSet F →
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ (start : B.support) (st : FixedPrefixDeploymentStages A)
+      (q : ℝ≥0∞) (L : ℝ) (σ : LaunchOutcomes Y → ℕ) (E F : Set (LaunchOutcomes Y)),
+      (∀ n, MeasurableSet[(launchTrace (Y := Y)).historySigma n] (E ∩ {ω | σ ω = n})) → MeasurableSet F →
       F ⊆ E → 1 ≤ L →
       (∀ᵐ ω ∂B.launchPrefixLaw start st q L i, ω ∈ F → ∃ k < B.launchCap L,
         (∀ j ≤ k, B.launchAction start st q L (σ ω+j) ω = a.val) ∧
@@ -127,7 +133,10 @@ theorem exists_launchCleanup_expected_overshoot (a : B.support)
     (Ω := LaunchOutcomes Y) (R := LaunchSeed) (M.law i) a.val (fun y => -B.reward a.val a y)
     hg hgExp (by rw [hgMean]; norm_num)
   refine ⟨C,hC,?_⟩
-  intro σ E F hE hF hSub hL hPath
+  intro start st q L σ E F hE hF hSub hL hPath
+  let tr := launchTrace (Y := Y)
+  let p := B.fixedPrefixLaunchController (R := LaunchSeed) start st q L
+  let policy := p.policy (Measure.dirac (PUnit.unit : LaunchSeed))
   let ν := B.launchPrefixLaw start st q L i
   let W (ω : LaunchOutcomes Y) := oneActionCrossingSum
     (fun j y => (policy).next (σ ω+j) (CausalHistory.extendEquiv (σ ω) j y))

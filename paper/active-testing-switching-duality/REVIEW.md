@@ -23,7 +23,7 @@ tags: [active-hypothesis-testing, sequential-detection, chernoff-bound, switchin
 ## Current formal coverage (2026-12-04)
 
 Lean declarations are under `InfoTheory.PaperProofs.ActiveTestingSwitchingDuality`.
-The axiom guard checks 662 distinct names.
+The axiom guard checks 713 distinct names.
 
 | Stated result | Lean theorem or certificate | Verdict |
 |---|---|---|
@@ -33,7 +33,7 @@ The axiom guard checks 662 distinct names.
 | Proposition 1, printed exponential rate, reverse divergence and reciprocal | `code/certify_exponential_constants.py` | NUMERIC |
 | Lemma 2, exponential-deficit change-of-measure reduction | `CausalTrace.stopped_causal_basic_support_deficit` | MATCH |
 | Lemma 3, pathwise one-epoch square-root floor | `pathwise_one_epoch_floor` (with the audited `ShevtsovaBerryEsseen` input) | MATCH |
-| Theorem 2, transverse-noise digraph dichotomy | `FixedChernoffBasis.fixed_cyclic_converse` (full cyclic lower bound), `FixedChernoffBasis.fixed_uniform_lower` (bounded lower error), `FixedChernoffBasis.exists_fixedPrefix_deployment` (reliable composition and rival first-order limits), `phaseA_stage_bad_landing_probability`, `phaseA_rotation_cost`, `cleanup_cycle_duration_bound`, and `cleanup_overshoot_uniform` (achievability components) | NONE |
+| Theorem 2, transverse-noise digraph dichotomy | `FixedChernoffBasis.fixed_cyclic_converse` (full cyclic lower bound), `FixedChernoffBasis.fixed_uniform_lower` (bounded lower error), `FixedChernoffBasis.exists_fixedPrefix_deployment` (reliable composition and rival first-order limits), `FixedChernoffBasis.launch_phaseA_epoch_bound`, `FixedPrefixPlan.actual_epoch_landing_interval`, and `FixedPrefixPlan.cleanup_survival_tail` (actual stopped achievability components) | NONE |
 | Theorem 3, exact constant for two-action cores | `two_action_switching_coefficients` and `switching_limit_of_two_action_bounds`. The operational upper bound from Theorem 2 remains open. | NONE |
 
 **Cited hypotheses audit.** The Gaussian and exponential marginal KL
@@ -203,6 +203,43 @@ Overall remaining effort is 2,530–4,750 Lean lines.
 references or citations, and overfull boxes, the rational certificate,
 169-file lock, and temporary site build passed. The numbered statements
 are identical to the previous version.
+
+### Lean campaign (2026-12-04), stopped Phase A and core cleanup
+
+The actual observation histories now define predictable entry and exit
+clocks for each constant-action epoch. The monitor stays centered at
+the entry coordinates, and the measured counter is exactly the number
+of samples since entry. `launch_phaseA_epoch_bound` bounds the probability
+of a realized centered excursion on a reached epoch by $2u^{-12}$ times
+the mass of reaching it. If the monitor stays within its radius and the
+global cap has not intervened, `actual_epoch_landing_interval` gives the
+active landing interval $(g-1-2d,g]$ and inactive displacements at most
+$d$. The scale schedule realizes the initial and later landing margins,
+admits only the first stage above the large-abort threshold, and has
+at most $\ln\ln L/\ln 2+O(1)$ stages.
+
+In core cleanup, a full live sweep gives drift minus one per coordinate.
+`cleanup_survival_tail` bounds the probability of surviving $n$ full
+sweeps, restricted to histories with entry coordinates at most $n/2$,
+by a geometric factor times the mass of those histories. Both bounds
+use the original path law at the predictable clock. The stand-alone
+stopped estimate controls both signs of a maximal centered excursion.
+
+**Cited hypotheses.** No new cited or numerical premises. The existing
+Shevtsova and exact-rational audits are unchanged. The manuscript and
+its numbered statements are unchanged in this package.
+
+| Remaining result | Estimated Lean lines | Missing proof |
+|---|---:|---|
+| Theorem 2 | 850–1,850 | Link successive actual stage entries, sum late-abort and core-cleanup charges, and rule out the global cap on the simultaneous good event. The hardest step is to combine the count invariant with the capped controller's terminal checks and switching cost on the same path law. |
+| Theorem 3 | 50–120 after Theorem 2 | Combine the operational upper bound and verified converse using the two-action coefficient identity. |
+
+Overall remaining effort is 900–1,970 Lean lines.
+
+**Verification.** The guarded umbrella build passed with 8,209 jobs.
+The 14 changed support modules and the umbrella replayed individually.
+All 713 explicit axiom reports used only standard axioms. The 169
+frozen statement locks and the exact-rational certificate passed.
 
 ### Lean campaign (2026-12-04), operational cyclic converse
 
