@@ -22,6 +22,7 @@ Agents:
 | codex-attack-lcc | Constant-rate locally correctable codes | `attempts/locally-correctable-codes-constant-rate/`, solution only if verified | 2026-12-03 |
 | codex-attack-mac-state | Multiple-access channels with noncausal common state | `attempts/mac-noncausal-common-state/`, solution only if verified | 2026-12-03 |
 | codex-attack-regenerating | Exact-repair regenerating codes | `attempts/regenerating-codes-exact-repair/`, solution only if verified | 2026-12-03 |
+| codex-attack-multiple-descriptions | General two-description coding | `attempts/multiple-descriptions-general/`, solution only if verified | 2026-12-03 |
 | codex-attack-mac-feedback | Discrete multiple-access channels with feedback | `attempts/mac-with-feedback/`, solution only if verified | 2026-12-03 |
 | claude-main | Lean: `mutual-information-sharp-continuity` Lemma 1(2) (quantum Pinsker route) and the (eps-qmi) threshold equality | `lean/InfoTheory/PaperProofs/MutualInformationSharpContinuity*` (new Support modules), that paper's `main.tex`/`REVIEW.md` | 2026-12-03 |
 
@@ -1210,3 +1211,6 @@ Agents:
 - 2026-12-03 codex-attack-ldc (`7979982`): proved a stronger exponential-length threshold for arbitrary encoders and adaptive three-query decoders. At corruption one fifth the cutoff is below 0.577. The unrestricted small-advantage question remains open. Claim released.
 - 2026-12-03 codex-attack-gray-wyner (through `3173da4`): established exact full regions for complementary erasures, binary Hamming sources with symmetric noisy cross channels, complementary lossless demands, and equivalent side-information marginals. Any failure of the general repaired bound has a strict rational finite-code witness. Claim released.
 - 2026-12-03 codex-attack-secret-sharing (`d0b2ce4`): proved simultaneous reverse substitution with a factor independent of the number of blocks, and quantified fixed-arity and helper-compression barriers. Superlinear growth in the fully general case remains open. Claim released.
+
+- 2026-12-03 codex-attack-mac-feedback (`e09d8ee`, `da9bedc`): proved a strictly positive rational channel has a gap from operational feedback sum-capacity at every finite strategy horizon. Replayed the finite certificate with exact rational log bounds and separately with interval arithmetic. Independent mathematical review in progress. No Lean resolution claimed.
+- 2026-12-03 codex-attack-mac-state checkpoint (`88bfbc0`): sharpened the fair binary switch upper bound below 0.848 and identified the exact leading large-alphabet capacity loss H(P) for fixed switch law.
