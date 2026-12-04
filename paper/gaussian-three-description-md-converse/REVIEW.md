@@ -1,12 +1,12 @@
 ---
 paper: gaussian-three-description-md-converse
-editorial_status: major-update
+editorial_status: t-it-ready
 target_venue: "AI (Agentic) Trans. Inf. Theory (Regular Paper)"
 category: source-coding
-review_rounds: 1
-last_reviewed: 2026-12-03
-verdict_summary: "An exact operational rate gap to the optimized Gaussian remote-source family at a strictly ordered distortion triple passes the author-side faithfulness and novelty audit."
-next_steps: "Run a fresh-context referee review and independently replay the solution and guarded paper theorem before acceptance."
+review_rounds: 2
+last_reviewed: 2026-12-04
+verdict_summary: "Accepted after fresh-context referee: Theorem 1 (exact one-bit value of the optimized Tian-Mohajer-Diggavi converse and the operational floor 1+1/512 at (17/32,1/16,1/20)) matches the Lean theorem strict_gap; the frozen bound matches TMD (25)-(27) and the Song-Shao-Chen Gaussian evaluation; all proof steps and roundings re-checked; no prior non-tightness result found."
+next_steps: "None blocking. Coordinator to confirm its own kernel/axiom replay of PaperProofs.GaussianThreeDescriptionMdConverse.strict_gap alongside the already replayed disproof. Optional: compare TMD equation numbers against the IEEE journal version if it becomes accessible."
 tags: [multiple-descriptions, gaussian-sources, rate-distortion, converse, lean-verified]
 ---
 
@@ -175,3 +175,127 @@ untouched. Its block proof maps to `pair_correlation`, `finite_rd`,
 The coordinator's fresh-context referee must check the exact source
 form and proof independently. The coordinator must repeat the kernel,
 axiom, and formatting checks before acceptance.
+
+## Fresh-context referee (2026-12-04)
+
+Referee: fresh-context adversarial agent (Claude Opus 5.5). Lean sources
+read as text only; no Lean, Lake or leanchecker run by this referee.
+
+### Verdict
+
+`t-it-ready`. Every stated result is MATCH or audited CITED, the
+mathematics is correct line by line, and the novelty search found no
+prior non-tightness result for this converse.
+
+### Faithfulness, paper vs Lean (definitions unfolded)
+
+| Manuscript item | Lean / source | Verdict |
+| --- | --- | --- |
+| Theorem 1, `R_TMD(17/32,1/16,1/20)=1` | `GaussianMD3Converse.tmd_endpoint` (via `strict_gap`, first conjunct) | MATCH |
+| Theorem 1, `R*_sym >= 1+1/512` | `PaperProofs.GaussianThreeDescriptionMdConverse.strict_gap` (second conjunct, from `separating_rate_lower_bound`) | MATCH |
+| (2)-(3), the optimized remote-source bound | TMD author version arXiv:0810.3631v1, Sec. 3.1.2, (25)-(27) | CITED (audited) |
+| Discussion, Ozarow calculation | Ozarow 1980, Th. 1, (3) | CITED (arithmetic checked) |
+| Remark 1 (new this round), SSC evaluation equals (3) | SSC published PDF, Cor. 1, Th. 6, Th. 7, Cor. 10 | CITED + two-line reduction; labelled "Not formally verified" and excluded in the verification paragraph |
+
+- `tmdBoundTerm D1 D2 D3 a b` equals the bracket in (3) since
+  `a + D(1-a) = D + (1-D)a = L(a)`; `tmdSymRateLowerBound` is the
+  `ENNReal` supremum of `ofReal` over the closed triangle. The bracket is
+  `>= 0` at `(a,b)=(1,1)`, so `ofReal` commutes with the sup and the Lean
+  value equals the paper's real maximum.
+- `gaussMD3SymRate` is the `ENNReal` infimum of `ofReal R` over achievable
+  `R`; `ofReal(1+1/512) <= sInf` is equivalent to "every achievable `R`
+  is at least `1+1/512`", which is the paper's statement.
+- `IsGaussMD3SymAchievable`: `0 <= R`; for every `eps>0` there is `N>0`
+  with codes for all `n >= N`; common alphabet `Fin (max 1 floor(2^{n(R+eps)}))`;
+  measurable encoders, arbitrary decoders for all seven subsets;
+  per-letter MSE as a Gaussian-density `lintegral`, bounded by
+  `D_{|S|}+eps`. This is the paper's (1), including the stated
+  common-alphabet equivalence.
+- `fixed_block_bound` is exactly (8) of the paper with the same constants
+  (`9/5`, `49/25`, `96`, `1/510`, `8 eps`); `fixed_bound_excludes_rate`
+  uses `eps=10^-6` and `log 2 <= 1` exactly as printed.
+
+### Faithfulness, frozen statement vs published problem
+
+- **TMD.** Re-read arXiv:0810.3631v1 (author version; IEEE full text not
+  obtained), Sec. 3.1.2, pp. 10-12: (25) has three singleton terms
+  `I(S_i;Y1)`, three pair brackets with weight 1/2 and one central bracket;
+  Lemma 3.1 (26)-(27) gives `n/2 log((1+d_a)/(D+d_a))` and
+  `n/2 log((1+d_b)(D+d_a)/((1+d_a)(D+d_b)))`; the central bracket uses
+  `d_b=0, d_a=d2`. Dividing by `3n` gives (2) of the paper exactly, with
+  `d1 = sigma1^2+sigma2^2 >= d2 = sigma2^2 > 0`. TMD p. 12 states that one
+  could optimize within this family; footnote 3 restricts `Y1,Y2` to
+  Gaussians, which matches the paper's wording.
+- **Song-Shao-Chen.** Read the published PDF (IEEE T-IT 60(12),
+  pp. 7547-7567, author-hosted), Sec. IV, pp. 7555-7556. With `lambda=1`,
+  `omega` has summands `(alpha_k/2) log[(theta_{k-1}+delta_k-theta_{k-1}delta_k)/(theta_k+delta_k-theta_k delta_k)]`,
+  `D(d)=prod [0,d_k]` (p. 7551), `r(d)=psi(alpha*,d)` with `alpha*_k=L/k`
+  (Cor. 10). I re-derived: for nonincreasing `theta` each summand is
+  nonincreasing in `delta_k`; the first summand increases in `theta_0`
+  and the last decreases in `theta_3`; the Th. 6 saddle point has
+  nonincreasing `theta*`. Hence `r(d)/3` equals (3) for `L=3`. The frozen
+  docstring's claim is correct, and I added it to the paper as Remark 1
+  (not formally verified), which strengthens the significance: the
+  Gaussian evaluation of the general single-letter SSC bound is also not
+  tight.
+- **Wang-Viswanath.** 2007 (individual + central, sum rate characterized)
+  and 2009 (first level all `k`-subsets plus central; exact for `k=2,L=3`)
+  are described correctly in the Introduction. Neither imposes the
+  singleton level together with the pair level, which is what drives
+  Theorem 1.
+
+### Mathematics (re-derived)
+
+- Endpoint: `L1(a)=(1+L2(a))/2` at `D1=17/32, D2=1/16`, so
+  `L1^2-L2=((1-L2)/2)^2 >= 0`; `(1+15b)^3-(1+19b)^2 = 7b+314b^2+3375b^3`;
+  value 1 at `(1,0)`. Correct.
+- (4): Jensen on the product law, `E exp(<X,X'>/16) = E exp(|X|^2/512)
+  = (1-1/256)^{-n/2}`, and `(n/2)ln(256/255) <= n/510`. Correct direction.
+- (6): `E e^{T_u(X)} = (2pi)^{-n/2}(pi/8)^{n/2} = 16^{-n/2} = 4^{-n}`.
+  Cellwise Jensen then averaging gives `H(J) >= n ln 4 + (n-16E|X-z_J|^2)/2`.
+  Correct.
+- (7)-(8): `E||A1+A2+A3-(7/5)X||^2 >= 0` with `E<X,A_i> = E_i` gives (7);
+  `(27/5)(15/32)-49/25 = 457/800`, so the left side of (8) divided by `n`
+  is `457/76800 - 9 eps/160 - 1/510`.
+- Separation: right side over `n` is at most `2(R-1+eps)ln2 + 8eps <
+  1/256 + 10 eps` for `R < 1+1/512` (both signs of `R-1+eps` covered).
+  Margin: `457/76800 - 1/510 - 1/256 = 0.0000835 > 10.06e-6`. Rounding
+  directions are correct.
+
+### Novelty
+
+Searched (Dec 2026): exact TMD/SSC titles with "not tight", "loose",
+"strict"; "no two-description excess rate"; "three descriptions" Gaussian
+multiple description outer bound 2023-2026; SSC seminar slides (their
+"not tight in general" refers to two descriptions, Zhang-Berger).
+Checked Tian-Chen 2010 Sec. III (published PDF): the no two-description
+excess rate case is exactly the regime of Theorem 1, but their results
+are achievability and a PPR-architecture outer bound. SSC Th. 9 constrains
+only levels above the active level (or between two active levels); at
+this triple `R_{1,3}(17/32,1/20) ~ 2.27 < 3` bits, so Th. 9(3) does not
+apply, and Th. 9(1) with level 2 constrains only `D3`. No prior explicit
+non-tightness of this converse was found. Novelty is adequate for a
+short regular paper.
+
+### Edits made this round
+
+- Abstract: "is strict" -> "is not tight" (clarity; 147 words).
+- Introduction: accurate one-sentence description of SSC 2014; added an
+  organization sentence.
+- Section II: marked the finiteness paragraph as a standard fact not
+  used in Theorem 1 (it is not Lean-verified).
+- Discussion: positioned Theorem 1 in the Tian-Chen no two-description
+  excess rate regime; added Remark 1 (not formally verified) showing the
+  SSC Gaussian single-letter bound coincides with (3); the formal-
+  verification paragraph now states it does not cover Remark 1.
+
+### Standards and compile
+
+- `tectonic -X compile main.tex`: 0 errors, 0 undefined references or
+  citations, 0 overfull hboxes (log checked). Fonts embed as TeX Gyre
+  Termes X (Times) under `newtxtext`.
+- Abstract one paragraph, 147 words, no displays, `\cite` or `\ref`.
+- No leakage (grep for catalog, frozen, `InfoTheory`, paths, tool names).
+- Author line, AI-agent footnote and Acknowledgment follow Sec. 1.4.
+- All seven BibTeX entries are cited; volumes, issues, pages and DOIs of
+  SSC, Tian-Chen and Xu-Chen-Wang were checked against the published PDFs.
