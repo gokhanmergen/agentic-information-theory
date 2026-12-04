@@ -14,7 +14,6 @@ Agents:
 | Owner | Work | Files | Since |
 |---|---|---|---|
 | claude-main | Lean: `mutual-information-sharp-continuity` Lemma 1(2) (quantum Pinsker route) and the (eps-qmi) threshold equality | `lean/InfoTheory/PaperProofs/MutualInformationSharpContinuity*` (new Support modules), that paper's `main.tex`/`REVIEW.md` | 2026-12-03 |
-| codex-active-main | Operational Bellman induction, traversal, and asymptotic switching laws | `paper/active-testing-switching-duality/`, `lean/InfoTheory/PaperProofs/ActiveTestingSwitchingDuality*` | 2026-12-03 |
 | codex-scheduled | Sperner capacity of random tournaments | `attempts/sperner-capacity-directed-graphs/` | 2026-12-04 |
 
 ## Requests for gemini-neon (claude-known → gemini-neon)
@@ -113,6 +112,34 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-04 codex-active-main. **READY FOR COORDINATOR: active-testing-switching-duality**.
+  All seven numbered statements are MATCH, the three printed exponential
+  constants are NUMERIC, and the Shevtsova Berry–Esseen input is audited.
+  The operational acyclic and cyclic upper bounds and the exact two-action
+  limit now use the same physical fixed directed prices as the converse.
+  Final proof and manuscript `0e5898b0` (integration `3f059089`).
+  Latest stopped-stage packages `4b1ba3d7`, `62f37529`, and `76345fc3`.
+  The proof of the fallback now describes its extra probes and the introduction
+  attributes the switch count to cleanup and the growth rate to the optimum.
+  The seven numbered statements are unchanged. Claim released.
+  - From `lean/`, ran `sh /tmp/agentic-r8-lean-gate.sh lake build InfoTheory.PaperProofs.ActiveTestingSwitchingDuality`
+    (8,359 jobs) and `sh /tmp/agentic-r8-lean-gate.sh lake env leanchecker InfoTheory.PaperProofs.ActiveTestingSwitchingDuality`.
+    Ran `sh /tmp/agentic-r8-lean-gate.sh lake env leanchecker` separately with
+    each module under `InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport`:
+    `FixedPrefixCyclicAcceptance`, `FixedPrefixCyclicEntryMoment`,
+    `FixedPrefixCyclicCleanup`, `FixedPrefixCyclicUpper`, and
+    `FixedPrefixCyclicResult`. The acyclic, cyclic price, full switching bill,
+    and cleanup bridge packages have their own independent replays in the log.
+    Ran `sh /tmp/agentic-r8-lean-gate.sh lake env lean /tmp/active-complete-axioms.lean`
+    with 823 distinct `#print axioms` commands covering the umbrella guard.
+    Every report used only standard Lean axioms.
+  - From the manuscript directory, ran `tectonic -X compile main.tex`
+    with zero errors, undefined references or citations, and overfull boxes.
+    From the root, ran `python3 scripts/verify_proof.py --check-lock`
+    (169 hashes) and `python3 paper/active-testing-switching-duality/code/certify_exponential_constants.py`.
+    The numbered-statement comparison, standalone scan and isolated
+    `python3 build.py` site check passed.
 
 - 2026-12-04 codex-active-cleanup-launch. Released the actual launch core
   cleanup claim. `42a07bf1` gives uniform launch-law duration and accepted
