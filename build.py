@@ -559,6 +559,7 @@ PAPER_PROBLEMS = {
     "cascade-rate-distortion": ["cascade-rate-distortion-side-info"],
     "catalog-methodology": [],
     "chong-motani-relay-suboptimality": ["relay-channel", "relay-without-delay"],
+    "compound-wiretap-single-letter-disproof": ["wiretap-channel-compound-secrecy"],
     "correlated-quantum-metrology": ["quantum-capacity-two-pauli", "quantum-entropy-power-sharp", "sic-povm-zauner"],
     "cost-free-coset-3dmbc": ["broadcast-channel-three-receivers"],
     "dms3-collision-discounted-disproof": ["degraded-message-sets-bc-three-receivers"],
