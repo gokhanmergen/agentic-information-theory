@@ -269,7 +269,7 @@ where $\rho_r := 4 M^2 r \eta$ and $\xi_r(L, B, \varepsilon_{\max}, \zeta_L) \to
   &\ge (p_0 - \varepsilon_{\max})g_{ij} L
   - p_0\bigl(\zeta_L + \ln(1/(p_0 - \varepsilon_{\max}))\bigr).
 \end{align}
-Meanwhile, $M_{ij}(t) := S_{ij}(t) - t \DKL(P_i^a \| P_j^a)$ is a zero-mean martingale under $\Prb_i$ with $\E_i[M_{ij}(\sigma)^2] = \Var_{P_i^a}(Z_{ij}^a)\,\E_i[\sigma] \le \sigma_{\max}^2 B L / (\pi_{\min} s_{\min})$ by Wald's second identity and~(A2). By Cauchy--Schwarz, $\bigl|\E_i[\mathbf{1}_{A_i} M_{ij}(\sigma)]\bigr| \le \sqrt{p_0}\, \sigma_{\max} \sqrt{B L / (\pi_{\min} s_{\min})}$. Using $\E_i[\mathbf{1}_{A_{\mathrm{stop}}} \sigma] \ge \E_i[\mathbf{1}_{A_i} \sigma]$, dividing~\eqref{eq:cond_kl_stop} by $p_0 L$, and setting $\bar{\tau}_0 := \E_C[\tau_0(\omega) \mid A_{\mathrm{stop}}]$ yields
+The centered initial-run process $M_{ij}(t) := S_{ij}(t\wedge\sigma) - (t\wedge\sigma) \DKL(P_i^a \| P_j^a)$ is a zero-mean martingale under $\Prb_i$ with $\E_i[M_{ij}(\sigma)^2] = \Var_{P_i^a}(Z_{ij}^a)\,\E_i[\sigma] \le \sigma_{\max}^2 B L / (\pi_{\min} s_{\min})$ by Wald's second identity and~(A2). By Cauchy--Schwarz, $\bigl|\E_i[\mathbf{1}_{A_i} M_{ij}(\sigma)]\bigr| \le \sqrt{p_0}\, \sigma_{\max} \sqrt{B L / (\pi_{\min} s_{\min})}$. Using $\E_i[\mathbf{1}_{A_{\mathrm{stop}}} \sigma] \ge \E_i[\mathbf{1}_{A_i} \sigma]$, dividing~\eqref{eq:cond_kl_stop} by $p_0 L$, and setting $\bar{\tau}_0 := \E_C[\tau_0(\omega) \mid A_{\mathrm{stop}}]$ yields
 \begin{equation*}
   \bar{\tau}_0\, \DKL(P_i^a \| P_j^a) \;\ge\; g_{ij} - \frac{\varepsilon_{\max}}{p_0} - \frac{\zeta_L + \ln(2/\eta)}{L} - O\!\left(\sqrt{\frac{B}{\eta^2 L}}\right) \;\ge\; g_{ij} - 2\delta
 \end{equation*}
@@ -288,9 +288,9 @@ With these bounds, define the good subset $G_{\mathrm{sw}} \subseteq A_{\mathrm{
 \begin{equation*}
   \Prb_C[A_{\mathrm{sw}} \setminus G_{\mathrm{sw}}] \;\le\; M\sqrt{\varepsilon_{\max}} + \eta + M^2 \eta + \frac{M^2 \sigma_{\max}^2 B}{\pi_{\min} s_{\min} \delta^2 L}.
 \end{equation*}
-For every $\omega \in G_{\mathrm{sw}}$, conditions (3)--(4) imply
+For every $\omega \in G_{\mathrm{sw}}$, condition (3) gives $\beta_{ij}(\omega) \le (\beta_{ij}/\eta)e^{S_{ij}(\sigma)}$. Write $u_{ij}(\omega) := g_{ij} - \tau_0(\omega)\DKL(P_i^a \| P_j^a) - \delta$. Condition (4) and the error budget bound the right-hand side by $\exp(-u_{ij}(\omega)L + \zeta_L + \ln(1/\eta))$. When $u_{ij}(\omega) < 0$, use $\beta_{ij}(\omega) \le 1 \le \exp(\zeta_L + \ln(1/\eta))$. The two cases give
 \begin{equation*}
-  \beta_{ij}(\omega) \;\le\; \frac{\beta_{ij}}{\eta}\, e^{S_{ij}(\sigma)} \;\le\; \exp\!\Bigl(-\bigl(g_{ij} - \tau_0(\omega)\DKL(P_i^a \| P_j^a) - \delta\bigr)_+ L + \zeta_L + \ln(1/\eta)\Bigr).
+  \beta_{ij}(\omega) \;\le\; \exp\!\Bigl(-\bigl(u_{ij}(\omega)\bigr)_+ L + \zeta_L + \ln(1/\eta)\Bigr).
 \end{equation*}
 Set $\mathbf{g}'(\omega) := (\mathbf{g} - \tau_0(\omega)\mathbf{D}^a - 2\delta)_+$ and $\zeta_L' := \zeta_L + \ln(1/\eta)$. Partition $C$ into its $\sim_b$-equivalence classes $\calC_b(C)$ and apply the inductive hypothesis $\mathcal{I}(r-1)$ separately to each $C' \in \calC_b(C)$ on $\psi^{(\omega)}$:
 \begin{equation*}
@@ -302,7 +302,7 @@ Adding the run-$0$ dwell cost $\pi(C) s(a)\tau_0(\omega)$ and switch cost $\pi(C
   &\ge (1 - \rho_{r-1})\, F^{(r)}\bigl(C, a, (\mathbf{g} - 2r\delta)_+\bigr) \\
   &\quad - M\,\xi_{r-1}(L, B/\eta, \sqrt{\varepsilon_{\max}}, \zeta_L').
 \end{align*}
-Taking expectations over $\omega \in A_{\mathrm{stop}} \cup G_{\mathrm{sw}}$ and combining with~\eqref{eq:stop_branch_lb}, note that $\Prb_C[A_{\mathrm{stop}} \cup G_{\mathrm{sw}}] \ge 1 - 4M^2\eta - q_r$ where $q_r := M\sqrt{\varepsilon_{\max}} + M^2\sigma_{\max}^2 B / (\pi_{\min} s_{\min}\delta^2 L) \to 0$. Since $F^{(r)} \le r\kappa c_{\min}$ uniformly and $(1 - 4M^2\eta)(1 - \rho_{r-1}) \ge 1 - \rho_r$, absorbing $q_r r\kappa c_{\min}$ (and the vanishing indicator of the large-$L$ condition in~\eqref{eq:stop_branch_lb}) into $\xi_r(L, B, \varepsilon_{\max}, \zeta_L)$ completes the inductive step $\mathcal{I}(r)$.
+Let $\widetilde A_{\mathrm{stop}} := A_{\mathrm{stop}}$ if $p_0 > \eta$ and $\widetilde A_{\mathrm{stop}} := \varnothing$ otherwise. Take expectations over $\widetilde A_{\mathrm{stop}} \cup G_{\mathrm{sw}}$ and use~\eqref{eq:stop_branch_lb} for the retained stop branch. The discarded stop mass is at most $\eta$, so $\Prb_C[\widetilde A_{\mathrm{stop}} \cup G_{\mathrm{sw}}] \ge 1 - (M^2+2)\eta - q_r \ge 1 - 4M^2\eta - q_r$, where $q_r := M\sqrt{\varepsilon_{\max}} + M^2\sigma_{\max}^2 B / (\pi_{\min} s_{\min}\delta^2 L) \to 0$. Since $F^{(r)} \le r\kappa c_{\min}$ uniformly and $(1 - 4M^2\eta)(1 - \rho_{r-1}) \ge 1 - \rho_r$, absorbing $q_r r\kappa c_{\min}$ (and the vanishing indicator of the large-$L$ condition in~\eqref{eq:stop_branch_lb}) into $\xi_r(L, B, \varepsilon_{\max}, \zeta_L)$ completes the inductive step $\mathcal{I}(r)$.
 
 \emph{Conclusion of the converse:} Apply $\mathcal{I}(R)$ at the root to each initial equivalence class $C_0 \in \calC_{a_0}([M])$ with $\mathbf{g} = \mathbf{1}$, $\varepsilon_{\max} = \alpha$, $\zeta_L = 0$, and $B = B_0$. By attaching a zero-dwell root at $a_0$, $\sum_{C_0 \in \calC_{a_0}([M])} F(C_0, a_0, \mathbf{1}) = F([M], a_0, \mathbf{1}) = \Vtree(\kappa)$. Using $F^{(R)}(C_0, a_0, (1-2R\delta)\mathbf{1}) = F(C_0, a_0, (1-2R\delta)\mathbf{1}) \ge (1 - 2R\delta) F(C_0, a_0, \mathbf{1})$ (by~(B3)) and summing over $C_0 \in \calC_{a_0}([M])$ yields
 \begin{equation*}

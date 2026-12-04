@@ -6,6 +6,7 @@ public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.BerryE
 public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.ConditionalEpoch
 public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.ConstantActionEpoch
 public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.Deficit
+public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.GoodHistory
 public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.OneEpochFloor
 public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.PhaseA
 public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.PhaseAProbability
@@ -30,6 +31,8 @@ bound, and the transverse small-ball estimate from the stated Shevtsova input.
 The causal restart kernels justify the complete continuation law, and the
 stopped prefix change of hypothesis supplies the terminal log bound and
 the stopped variance estimate controls the centered prefix fluctuations.
+The good-history bound combines four continuation tests under the common
+prefix law and retains the explicit Markov and Chebyshev constants.
 -/
 
 run_cmd do
@@ -119,6 +122,9 @@ run_cmd do
       ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.continuation_error_exponent,
       ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.terminal_branch_normalized_requirement,
       ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.capped_continuation_cost_le,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.measurableSet_macroscopicGoodHistories,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.macroscopic_bad_history_bound,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.macroscopic_bad_history_bound_paper,
       ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalTrace.stopped_causal_likelihood,
       ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.integral_stoppedSum,
       ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalTrace.stopped_causal_reward_mean,

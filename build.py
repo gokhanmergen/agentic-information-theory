@@ -554,6 +554,7 @@ PAPER_DIR = ROOT / "paper"
 # problems whose Markdown mentions `paper/<slug>`.
 PAPER_PROBLEMS = {
     "active-testing-switching-duality": ["distributed-hypothesis-testing-exponent", "noisy-interactive-communication-rate", "minimax-kl-large-alphabet"],
+    "bayes-predictive-kl-inconsistency": ["bayes-predictive-kl-consistency"],
     "bs-zic-capacity": ["binary-symmetric-z-interference-channel"],
     "cantor-mmse-midpoint-disproof": ["mmse-dimension-single-crossing"],
     "cascade-rate-distortion": ["cascade-rate-distortion-side-info"],
@@ -564,9 +565,11 @@ PAPER_PROBLEMS = {
     "cost-free-coset-3dmbc": ["broadcast-channel-three-receivers"],
     "dms3-collision-discounted-disproof": ["degraded-message-sets-bc-three-receivers"],
     "exact-common-information-nonattainment": ["common-information-exact-vs-wyner"],
+    "fifo-service-shift": ["timing-channel-general-queue"],
     "gaussian-three-description-md-converse": ["gaussian-multiple-descriptions-3"],
     "hll-independent-verification": ["marton-inner-bound-tightness"],
     "linear-nonlinear-coding-gaps": ["linear-network-coding-gap", "index-coding-linear-nonlinear-gap"],
+    "mds-tpir-asymptotic-capacity": ["pir-coded-collusion-capacity"],
     "mrs-gerber-cyclic-groups-disproof": ["mrs-gerber-general"],
     "mutual-information-sharp-continuity": ["conditional-entropy-sharp-continuity"],
     "n4-courtade-kumar": ["courtade-kumar"],

@@ -10,10 +10,10 @@ This paper resolves the dichotomy completely: we prove that time-shared single-l
 exceeds slope $s_p$ for any $p \in (0, 1/2)$, whereas the true operational capacity has exact
 initial slope $1$ for every $p \in (0, 1/2)$ via random-codebook opportunistic decode-and-forward,
 proving that time-shared CF is universally suboptimal. We also give an explicit second-order
-small-$R_0$ rate bound, ultra-minimal finite-blocklength counterexamples (including a
+small-$R_0$ rate bound, short finite-blocklength counterexamples (including a
 zero-binning $3$-repetition majority scheme at $p = 19/40$, $R_0 = 1/3$ formally verified in
 Lean 4 and a $2$-letter tie-broken majority witness at $p = 2/5$), and an exact product-input
-tensorization theorem showing that coded input correlation is both necessary and sufficient to
+tensorization theorem showing that coded input correlation is necessary to
 beat time-shared single-letter CF.
 
 ## Files
