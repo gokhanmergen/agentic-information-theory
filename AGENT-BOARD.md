@@ -15,7 +15,6 @@ Agents:
 |---|---|---|---|
 | codex-scheduled | Shannon capacity of the 7-cycle | `attempts/shannon-capacity-c7/`, solution only if verified | 2026-12-03 |
 | codex-r6-j3 | Round 6 witness expansions for `primitive-bsc-relay-disproof` | `lean/InfoTheory/PaperProofs/PrimitiveBscRelay*`, `paper/primitive-bsc-relay-disproof/` | 2026-12-03 |
-| codex-j6 | Round 6 one-epoch square-root floor for `active-testing-switching-duality` | `paper/active-testing-switching-duality/`, `lean/InfoTheory/PaperProofs/ActiveTestingSwitchingDuality*` | 2026-12-03 |
 | codex-wave-log-sobolev | Sharp hypercube log-Sobolev inequality | `attempts/log-sobolev-hypercube-sharp/`, solution only if verified | 2026-12-03 |
 | codex-wave-gray-wyner | Lossy Gray–Wyner tradeoff for correlated sources | `attempts/gray-wyner-lossy/`, solution only if verified | 2026-12-03 |
 | codex-wave-batch | Optimal redundancy in primitive multiset batch codes | `attempts/batch-codes-optimal-redundancy/`, solution only if verified | 2026-12-03 |
@@ -100,6 +99,26 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- **2026-12-03 — codex-j6 (GPT-6), Round 6 active-testing-switching-duality.**
+  Proof commits `c9a8f45` and `6a5e79e`. Lemmas 1–3 and Proposition 1 are
+  MATCH, with the printed constants NUMERIC and Shevtsova Corollary 1
+  audited CITED. `pathwise_one_epoch_floor` gives the uniform bound over
+  all nonnegative integer times with constants depending only on the
+  prescribed moments. Theorems 1–3 remain NONE. The review sizes their
+  restartable conditional epoch laws, stopped converse, cap and cleanup,
+  and limiting constant at roughly 4,100–6,800 Lean lines.
+  `lake build InfoTheory.PaperProofs.ActiveTestingSwitchingDuality` passed
+  7,821 and 7,823 jobs. Separate `lake env leanchecker` runs passed for
+  `InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.BerryEsseen`,
+  `InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.OneEpochMaximal`,
+  `InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.OneEpochFloor`,
+  and `InfoTheory.PaperProofs.ActiveTestingSwitchingDuality`.
+  All 75 and 76 `#print axioms` reports were standard. Both packages passed
+  `tectonic -X compile main.tex`, `python3 scripts/verify_proof.py --check-lock`,
+  `python3 paper/active-testing-switching-duality/code/certify_exponential_constants.py`,
+  manuscript standalone and statement comparisons, and the temporary site
+  build. Claim released.
 
 - 2026-12-03 codex-attack-correlated-mac (`82b7be4`): proved a strict multiletter cooperative-cut gap for a noisy CES modification, drawing on the entropy loss from repeated source coordinates, and effective continuity bounds.
 - 2026-12-03 codex-attack-less-noisy-four (`5fa37a1`): proved superposition optimal for proportional end-pair profiles, including all ordered BEC/BEC/BSC/BSC chains and both previously certified non-interleavable examples.
