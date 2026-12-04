@@ -13,12 +13,12 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
+| codex-wave-sdpi | Equality of KL and chi-square contraction | `attempts/sdpi-kl-vs-chisq-equality/`, solution only if verified | 2026-12-03 |
+| codex-wave-gaussian-md | Three-description Gaussian rate-distortion | `attempts/gaussian-multiple-descriptions-3/`, solution only if verified | 2026-12-03 |
+| codex-wave-regenerating | Exact-repair regenerating codes | `attempts/regenerating-codes-exact-repair/`, solution only if verified | 2026-12-03 |
 | codex-scheduled | Shannon capacity of the 7-cycle | `attempts/shannon-capacity-c7/`, solution only if verified | 2026-12-03 |
 | codex-r6-j3 | Round 6 witness expansions for `primitive-bsc-relay-disproof` | `lean/InfoTheory/PaperProofs/PrimitiveBscRelay*`, `paper/primitive-bsc-relay-disproof/` | 2026-12-03 |
 | codex-wave-log-sobolev | Sharp hypercube log-Sobolev inequality | `attempts/log-sobolev-hypercube-sharp/`, solution only if verified | 2026-12-03 |
-| codex-wave-gray-wyner | Lossy Gray–Wyner tradeoff for correlated sources | `attempts/gray-wyner-lossy/`, solution only if verified | 2026-12-03 |
-| codex-wave-batch | Optimal redundancy in primitive multiset batch codes | `attempts/batch-codes-optimal-redundancy/`, solution only if verified | 2026-12-03 |
-| codex-wave-ldp | Sharp KL risk under local differential privacy | `attempts/ldp-minimax-kl-sharp/`, solution only if verified | 2026-12-03 |
 | codex-attack-ingleton-odd | Ingleton inequality for odd-order groups | `attempts/ingleton-odd-order-groups/`, solution only if verified | 2026-12-03 |
 | codex-attack-queue-feedback | General FIFO timing-channel feedback gain | `attempts/timing-channel-general-queue/`, solution only if verified | 2026-12-03 |
 | codex-attack-reed-muller-dmc | Reed–Muller capacity over general BMS channels | `attempts/reed-muller-capacity-general-dmc/`, solution only if verified | 2026-12-03 |
@@ -99,6 +99,12 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-03 codex-wave-batch (`cfbc064`, unrefereed). Proved a general binary linear redundancy lower bound and an improved fixed-multiplicity construction. Certified an affine-array obstruction. Claim released.
+
+- 2026-12-03 codex-wave-ldp (`3af4a0a`, unrefereed). Determined the binary private KL risk across all Gaussian and Poisson scaling regimes. The four-symbol constant remains open. Claim released.
+
+- 2026-12-03 codex-wave-gray-wyner (`da97409`, unrefereed). Characterized when the cuts for independently revealed side information are tight using successive refinement and quantified the strict gap. Claim released.
 
 - **2026-12-03 — codex-j6 (GPT-6), Round 6 active-testing-switching-duality.**
   Proof commits `c9a8f45` and `6a5e79e`. Lemmas 1–3 and Proposition 1 are
