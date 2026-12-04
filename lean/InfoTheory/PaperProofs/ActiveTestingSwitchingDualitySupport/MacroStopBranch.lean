@@ -13,7 +13,7 @@ namespace InfoTheory.PaperProofs.ActiveTestingSwitchingDuality
 
 noncomputable section
 
-private theorem abs_setIntegral_le_sqrt_mass_mul_square {Ω : Type*} [MeasurableSpace Ω]
+theorem abs_setIntegral_le_sqrt_mass_mul_square {Ω : Type*} [MeasurableSpace Ω]
     {μ : Measure Ω} [IsFiniteMeasure μ] {X : Ω → ℝ} (hX : MemLp X 2 μ)
     (E : Set Ω) :
     |∫ ω in E, X ω ∂μ| ≤ Real.sqrt (μ.real E) * Real.sqrt (∫ ω, (X ω)^2 ∂μ) := by
