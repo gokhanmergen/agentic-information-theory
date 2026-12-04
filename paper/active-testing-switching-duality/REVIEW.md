@@ -23,7 +23,7 @@ tags: [active-hypothesis-testing, sequential-detection, chernoff-bound, switchin
 ## Current formal coverage (2026-12-04)
 
 Lean declarations are under `InfoTheory.PaperProofs.ActiveTestingSwitchingDuality`.
-The axiom guard checks 757 distinct names.
+The axiom guard checks 790 distinct names.
 
 | Stated result | Lean theorem or certificate | Verdict |
 |---|---|---|
@@ -33,7 +33,7 @@ The axiom guard checks 757 distinct names.
 | Proposition 1, printed exponential rate, reverse divergence and reciprocal | `code/certify_exponential_constants.py` | NUMERIC |
 | Lemma 2, exponential-deficit change-of-measure reduction | `CausalTrace.stopped_causal_basic_support_deficit` | MATCH |
 | Lemma 3, pathwise one-epoch square-root floor | `pathwise_one_epoch_floor` (with the audited `ShevtsovaBerryEsseen` input) | MATCH |
-| Theorem 2, transverse-noise digraph dichotomy | `FixedChernoffBasis.fixed_cyclic_converse` (full cyclic lower bound), `FixedChernoffBasis.fixed_uniform_lower` (bounded lower error), `FixedChernoffBasis.exists_fixedPrefix_deployment` (reliable composition and rival first-order limits), `FixedChernoffBasis.launch_stage_and_cleanupEntry_bounds`, `FixedChernoffBasis.launchStageBad_probability_le`, `FixedPrefixPlan.stage_transition_cost_bound`, and `FixedPrefixPlan.cleanup_survival_tail` (actual stopped achievability components) | NONE |
+| Theorem 2, transverse-noise digraph dichotomy | `FixedChernoffBasis.fixed_cyclic_converse` (full cyclic lower bound), `FixedChernoffBasis.fixed_uniform_lower` (bounded lower error), `FixedChernoffBasis.exists_fixedPrefix_deployment` (reliable composition and rival first-order limits), `FixedChernoffBasis.fixedAcyclic_operational_theorem` (full acyclic case), `FixedChernoffBasis.CyclicLaunchSchedule.actual_restart_bound` (cyclic restart), and `FixedChernoffBasis.launchPrefix_expected_switching_bound` (complete switching bill given the cleanup duration) | NONE |
 | Theorem 3, exact constant for two-action cores | `two_action_switching_coefficients` and `switching_limit_of_two_action_bounds`. `FixedChernoffBasis.fixedExcess_two_action_limit_of_operational_family` reduces the actual infimum to the matching achievable family, which remains open. | NONE |
 
 **Cited hypotheses audit.** The Gaussian and exponential marginal KL
@@ -203,6 +203,42 @@ Overall remaining effort is 2,530–4,750 Lean lines.
 references or citations, and overfull boxes, the rational certificate,
 169-file lock, and temporary site build passed. The numbered statements
 are identical to the previous version.
+
+### Lean campaign (2026-12-04), actual cyclic restart budget
+
+The admitted cyclic controller uses a minimum Hamiltonian list and the
+topological order of the peeled actions. It chooses the exponential
+tilt and all margins from the target experiment. Its original-path
+monitor-failure bound is proportional to the probability of reaching
+that stage. At the first scale this is at most a constant times
+$(L+1)^{-4}$. The actual departure clock identifies the last reached
+stage and epoch. If its monitor passes, every coordinate lands in the
+fixed cutoff region. Otherwise, the departure vector is the exit vector
+of a reached stage with a realized violation.
+
+`CyclicLaunchSchedule.actual_restart_bound` applies the verified probe
+error, common good event, no-cap contradiction, peeling and terminal
+checks to this same controller. The acyclic case now has a full
+operational proof in `fixedAcyclic_operational_theorem`, including a
+single reliable family and exact first-order rates under all hypotheses.
+The full switching bill is proved in
+`launchPrefix_expected_switching_bound`. It counts all stopped phases
+and depends on the expected duration of cyclic cleanup.
+
+**Cited hypotheses.** No new published or numeric premises. The
+manuscript and the seven numbered statements are unchanged.
+
+| Remaining result | Estimated Lean lines | Missing proof |
+|---|---:|---|
+| Theorem 2(b), cyclic upper bound | 350–950 | Sum the actual stage-exit charges, identify the cleanup and retained-core exit with the same departure clock, and insert the resulting overshoot and duration bounds into the verified fixed-price deployment. |
+| Theorem 3 | 20–60 after Theorem 2(b) | Apply the exact two-action operational squeeze and write the final verification remark. |
+
+Overall remaining effort is 370–1,010 Lean lines.
+
+**Verification.** The guarded umbrella and seven new support modules
+replayed individually. All 790 explicit axiom reports used only
+standard axioms. The 169 frozen statement locks and exact-rational
+certificate passed.
 
 ### Lean campaign (2026-12-04), chronological stage induction
 
