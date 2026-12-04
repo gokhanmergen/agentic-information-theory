@@ -1,3 +1,6 @@
+import InfoTheory.PaperProofs.RdpFisherWassersteinLawSupport.ForwardGaussianEntropy
+import InfoTheory.PaperProofs.RdpFisherWassersteinLawSupport.ForwardGaussianSourceScore
+import InfoTheory.PaperProofs.RdpFisherWassersteinLawSupport.ForwardGaussianL1
 import InfoTheory.PaperProofs.RdpFisherWassersteinLawSupport.ForwardGaussianDerivative
 import InfoTheory.PaperProofs.RdpFisherWassersteinLawSupport.PointwiseConverse
 import InfoTheory.PaperProofs.RdpFisherWassersteinLawSupport.NearInfimalConverse
@@ -290,6 +293,24 @@ end InfoTheory.PaperProofs.RdpFisherWassersteinLaw
 
 run_cmd do
   for result in [
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.forwardGaussianBayes_ae_condExp,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.forwardGaussianBayes_eq_score,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.forwardGaussianPosterior_ae_tweedie,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.forwardGaussianMMSE_eq,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.forwardGaussianMMSE_pos,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.log_forwardGaussianDensity_bounds,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.integrable_log_forwardGaussianDensity,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.forwardGaussianInformation_eq,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.forwardGaussianScore_eq_bayes_weakScore,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.forwardGaussianScore_ae_condExp,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.forwardGaussianScore_projection,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.heatNoise_conv,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.forwardGaussianLaw_eq_conv,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.forwardGaussianLaw_semigroup,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.heatNoise_eq_map_standard,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.forwardGaussianJoint_eq_map_standard,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.forwardGaussianLaw_eq_map_standard,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.integral_norm_translation_sub_tendsto,
       ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.heatKernel_deriv_coordinate,
       ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.heatKernel_deriv_bound,
       ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.forwardGaussianDensity_deriv_coordinate,

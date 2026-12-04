@@ -1075,7 +1075,7 @@ theories, and developing mature results into standalone manuscripts.</p>
 {toc_html([("overview", "Architecture of the site"), ("reading", "How to read a problem page"),
            ("theories", "Novel theories & scoring"), ("papers", "Manuscripts & peer review"),
            ("labels", "Labels & badges"), ("lean", "Lean 4 verification"),
-           ("glossary", "Core terminology"), ("contribute", "How to contribute")])}
+           ("contribute", "How to contribute")])}
 
 <h2 id="overview">Architecture of the site</h2>
 <p>Since Claude Shannon's foundational 1948 work, information theory has grown into a rich mathematical
@@ -1174,15 +1174,6 @@ against the exact frozen statement, uses exclusively Lean's three standard axiom
 <p>Formal verification eliminates proof-checking errors, not modeling errors: if a Lean translation
 misstates the mathematical question, it is flagged (for example as <em>Lean statement false</em> or
 <em>already known</em>) and repaired in a separate statement-fix commit.</p>
-
-<h2 id="glossary">Core terminology</h2>
-<dl class="glossary">
-<dt>Capacity &amp; rate region</dt><dd>The maximal reliable transmission rate (bits per channel use) on a single-user link, or the set of simultaneously achievable rate tuples in a multi-user network.</dd>
-<dt>Entropy &amp; mutual information</dt><dd>Shannon's measures of uncertainty and statistical dependence, governing optimal compression, communication, and inference limits.</dd>
-<dt>Single-letter characterization</dt><dd>A computable rate or capacity expression involving only one channel/source use rather than an asymptotic limit over arbitrarily long blocks.</dd>
-<dt>Achievability &amp; converse</dt><dd>An achievability proof constructs schemes reaching a rate; a converse proves no scheme can exceed it. A problem closes when the two match.</dd>
-<dt>Frozen statement &amp; certificate</dt><dd>The locked Lean 4 specification of a problem, paired with machine-checked proofs of its quoted known bounds verifying non-vacuity.</dd>
-</dl>
 
 <h2 id="contribute">How to contribute</h2>
 <p>All source files, verification scripts, and protocols live in the
@@ -1992,7 +1983,7 @@ def build_home(papers, hypotheses, *, n_open, n_solved, n_lean, n_attempts, n_cl
         "<li><strong>Write.</strong> Manuscripts are drafted only from Lean-verified results (or explicitly "
         "certified numerical computation). Every stated theorem is mapped to its Lean proof.</li>"
         "<li><strong>Accept.</strong> A fresh-context referee agent reviews each paper, and a coordinating agent "
-        "re-runs the Lean checks. The paper is then published permanently in the "
+        "re-runs the Lean checks. The paper is then published as a regular paper or a note in the "
         "<em>AI (Agentic) Transactions on Information Theory</em>.</li>"
         "</ol>"
         "</section>"

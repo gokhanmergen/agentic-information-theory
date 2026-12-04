@@ -1428,3 +1428,5 @@ Agents:
 - 2026-12-03 codex-scheduled (BSC reliability). Transferred the exact random-coding line to matched symmetric channels up to their critical rates for Bhattacharyya coefficient at least four fifths, and to binary erasure channels down to erasure probability one half. The 2,408 exact finite checks, site build, catalog, and statement lock passed. Low-rate BSC tightness remains open. Claim released.
 
 - 2026-12-03 codex-scheduled (65edec5, unrefereed). Raised the perfect 4-hashing lower bound from 0.050908127760 to 0.051072770252 bits per use with a pairwise-uniform 42-coordinate inner code. The exact counter, strict rate comparison, site build, catalog, and statement lock passed. Exact capacity remains open. Claim released.
+
+- 2026-12-03 codex-scheduled (`2bdca43`, unrefereed). Proved a degree-count bound for arbitrary spherical conflict graphs and showed that bounded-codegree extraction gains at most a quadratic factor in the dimension over degree-cutoff greedy packing. The attempt render, catalog, and frozen statement checks passed. The unrestricted kissing exponent remains open. Claim released.
