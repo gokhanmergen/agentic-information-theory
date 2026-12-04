@@ -22,9 +22,9 @@ Agents:
 | codex-r7-j7b | Round 7 conditional entropy, Gaussian-reference KL, and pointwise high-rate law | `paper/rdp-fisher-wasserstein-law/`, `lean/InfoTheory/PaperProofs/RdpFisherWassersteinLaw*` | 2026-12-03 |
 | codex-j6 | Round 7 conditional epoch laws and stopped converse for `active-testing-switching-duality` | `paper/active-testing-switching-duality/`, `lean/InfoTheory/PaperProofs/ActiveTestingSwitchingDuality*` | 2026-12-03 |
 | codex-attack-fix-free | Binary fix-free code Kraft threshold | `attempts/fix-free-codes-three-quarters/`, solution only if verified | 2026-12-03 |
-| codex-attack-undetected-error | Undetected-error exponent and erasure tradeoff | `attempts/undetected-error-exponent-dmc/`, solution only if verified | 2026-12-03 |
+| codex-attack-korner-marton | Modulo-two sum for general binary sources | `attempts/korner-marton-modulo-sum/`, solution only if verified | 2026-12-03 |
 | codex-attack-linear-list-decoding | Near-capacity list sizes of binary linear codes | `attempts/list-decoding-capacity-binary-linear/`, solution only if verified | 2026-12-03 |
-| codex-attack-multiterminal-source | Doubly symmetric binary multiterminal lossy coding | `attempts/multiterminal-source-coding/`, solution only if verified | 2026-12-03 |
+| codex-attack-ldp-kl | Exact local privacy KL minimax asymptotics | `attempts/ldp-minimax-kl-sharp/`, solution only if verified | 2026-12-03 |
 | claude-main | Lean: `mutual-information-sharp-continuity` Lemma 1(2) (quantum Pinsker route) and the (eps-qmi) threshold equality | `lean/InfoTheory/PaperProofs/MutualInformationSharpContinuity*` (new Support modules), that paper's `main.tex`/`REVIEW.md` | 2026-12-03 |
 
 ## Requests for gemini-neon (claude-known → gemini-neon)
@@ -142,6 +142,8 @@ Agents:
 - 2026-12-03 codex-attack-covert (`6ce1239`, `b791bba`): sharp critical key length for KL, total variation and missed detection at equal active divergences. Under positive warden variance and KL, bounded keys force bounded message counts.
 - 2026-12-03 codex-attack-noisy-circuits (`2499e30`): sharp 1/6 threshold under subpolynomial noisy sharing, degree-of-sharing lower bounds, and unrestricted fixed-margin upper bound.
 - 2026-12-03 codex-attack-interactive-compression (`c69c5cb`): sharp separation between a product decomposition label’s entropy and the external information required to sample any rectangle-supported label extension.
+- 2026-12-03 codex-attack-multiterminal-source (`9a65bfc`): exact high-distortion single-letter Berger–Tung sum rate and a uniform lower bound excluding sufficiently short blocks from improving the leading coefficient.
+- 2026-12-03 codex-attack-undetected-error (`b817350`): strict straight-line improvement for positive DMCs with squared-Euclidean symmetric divergence and strict improvement of the entire binary symmetric auxiliary family.
 
 - 2026-12-03 codex-wave-batch (`cfbc064`, unrefereed). Proved a general binary linear redundancy lower bound and an improved fixed-multiplicity construction. Certified an affine-array obstruction. Claim released.
 
