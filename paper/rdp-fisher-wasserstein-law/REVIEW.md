@@ -478,7 +478,7 @@ scan, temporary site build, and all 169 statement locks passed.
 | Stated result | Lean theorem or certificate | Verdict |
 |---|---|---|
 | Theorem 1 · forward Gaussian SLB gap | — | NONE |
-| Theorem 2 · high-rate law and unconstrained drift | `pointwise_overhead_to_uniform` proves uniformity from the pointwise law. `information_transport_identity` proves the exact finite-distortion converse input. | NONE |
+| Theorem 2 · high-rate law and unconstrained drift | `pointwise_overhead_to_uniform` proves uniformity from the pointwise law. `information_gap_ge_transport_difference` gives the finite-distortion bound. `pointwise_converse_of_posterior_drift` derives the converse coefficient from the posterior drift and feasible-coupling bounds. | NONE |
 | Corollary 1 · fixed-covariance Gaussian equality | `fisher_trace_square_of_sqrt_density`, `fixed_budget_limit`, `coefficient_mono`, `coefficient_eq_iff_of_below`, and `gaussian_density_of_fisher_trace_equality` verify the scalar and equality-law components. The leading overhead law remains. | NONE |
 | Theorem 3 · asymptotic geodesic localization | — | NONE |
 | Theorem 4 · finite-distortion barycenter | — | NONE |
@@ -520,6 +520,24 @@ that Gaussian-reference KL, the exact identity, and the squared transport
 inequality at the paper's coefficients. The two probability laws in the
 transport cost are the actual posterior mean and reconstruction marginals.
 
+### Finite-distortion and pointwise converse reductions
+
+`wassersteinCost_le_add_map` postprocesses the second coordinate of every
+candidate coupling by a deterministic map and applies the (L^2) triangle
+inequality before taking the infimum. At the actual posterior-mean map it
+gives (W_2(P_X,P_M)leq W_2(P_X,P_Y)+B), where
+(B=igl(mathbb E|M-Y|^2igr)^{1/2}). Substituting the positive part
+of the transport difference for (B) in the verified identity yields
+`information_gap_ge_transport_difference`. The constant is exactly
+(d/(2D)), and the conditional Gaussian KL remains in the inequality.
+`pointwise_converse_of_posterior_drift` captures the limiting lower bound
+(J(X)(1-alpha)_+^2/(8d)) once the drift of Lemma 5 and the normalized
+feasible-coupling inequalities hold. It permits a vanishing normalized
+rate error, including (D^2/D) for the coupling picked in the paper.
+These are intermediate lower-bound steps. The drift, rate infimum,
+forward achievability, and unconstrained reference-rate limit still
+need proofs. This package adds no cited hypothesis.
+
 ### Remaining Lean effort
 
 | Remaining result | Estimated Lean lines | Missing Mathlib interfaces | Hardest single step |
@@ -529,12 +547,12 @@ transport cost are the actual posterior mean and reconstruction marginals.
 | Lemma 4 · Compact smooth score approximation | 450–800 | Weighted gradient approximation in \(L^2(P_X)\), truncations, and compact smooth approximation | Approximate the score by gradients when the source density can vanish. |
 | Lemma 5 · MMSE drift lower bound | 550–900 | Conditional Taylor bounds and weak compactness for normalized transport displacements | Control the Taylor remainder at order \(D\) for all near-optimal conditional laws. |
 | Theorem 1 · Forward Gaussian SLB gap | 250–450 | Nats-based rate infimum and inversion of the Gaussian distortion curve | Transfer the integrated Fisher bound to every sufficiently small distortion. |
-| Theorem 2 · High-rate law | 650–1,150 | Rate infima, measurable recovery couplings, and Wasserstein interpolation | Match both pointwise inequalities for each fixed normalized budget. |
+| Theorem 2 · High-rate law | 530–1,030 | Rate infima, measurable recovery couplings, and Wasserstein interpolation | Prove the forward achievability bound and link near-optimal feasible couplings to the exact rate infima. |
 | Corollary 1 · Gaussian minimality | 180–450 | Covariance of normalized Gaussian densities | Combine the equality-density characterization with the exact overhead and cutoff regimes. |
 | Theorem 3 · Geodesic localization | 600–1,000 | Stability of optimal quadratic plans and displacement pushforwards | Upgrade scalar near-optimality to strong \(L^2\) convergence. |
 | Theorem 4 · Barycenter stationarity | 650–1,150 | First variations of transport cost, multipliers, and total positivity | Justify stationarity and identify the exact one-dimensional barycenter. |
 
-**Remaining effort:** approximately 4,830–8,400 Lean lines, counting
+**Remaining effort:** approximately 4,710–8,280 Lean lines, counting
 shared dependencies once. The pointwise lower bound needs the MMSE drift
 of Lemma 5. The upper bound needs the forward Gaussian gap and short-time
 transport in Lemmas 1–2. The existing uniformization then applies.
@@ -547,3 +565,10 @@ axiom checks reported only `propext`, `Classical.choice`, and `Quot.sound`.
 Tectonic reported zero errors, undefined references or citations, and
 overfull boxes. The 25-entry bibliography audit, standalone source scan,
 isolated site build, and all 169 statement locks passed.
+
+**Pointwise reduction replay.** The updated scoped build completed 6,751
+jobs. The kernel replay exited zero separately on `InformationTransport`,
+`PointwiseConverse`, and the main module. Seven explicit axiom checks
+reported only `propext`, `Classical.choice`, and `Quot.sound`. Tectonic,
+the 25-entry bibliography audit, the standalone source scan, the
+isolated site build, and all 169 statement locks passed again.

@@ -1,8 +1,10 @@
 ---
 id: sbm-multi-community-threshold
 title: Exact Information-Theoretic Weak Recovery Threshold for the q-Community Stochastic Block Model (q ≥ 5)
-summary: In the stochastic block model, a random network hides communities by linking same-group nodes more often. When can the groups be detected better than guessing? For two communities the threshold is known exactly; for four at low degree, and for five or more, it is open.
+summary: In the stochastic block model, a random network hides communities by linking same-group nodes more often. When can the groups be detected better than guessing? The threshold is known for two communities. A computer-assisted proof gives the assortative four-community threshold. The general threshold for five or more remains open.
 status: attempted
+formal_status: claimed-resolved
+formal_status_note: "The October 2026 computer-assisted four-state Potts theorem and the Mossel–Sly–Sohn tree-to-graph theorem imply the frozen four-community assertion. Both exact polynomial certificate runs were independently reproduced. A Lean proof and the general q ≥ 5 threshold remain open."
 category: statistical-info-theory
 posed_by: Aurelien Decelle, Florent Krzakala, Cristopher Moore, and Lenka Zdeborová
 posed_year: 2011
@@ -34,21 +36,18 @@ This prediction catalyzed an enormous body of work in probability, statistical p
 - **Above the Kesten–Stigum threshold ($\mathrm{SNR} > 1$):** Efficient polynomial-time weak recovery is possible for all $q \ge 2$ (Massoulié 2014; Mossel–Neeman–Sly 2018; Bordenave–Lelarge–Massoulié 2015; Abbe–Sandon 2015, 2018).
 - **$q = 2$ (complete resolution):** Mossel, Neeman, and Sly (2015) proved that $\mathrm{SNR} = 1$ is the exact information-theoretic weak recovery and distinguishability threshold (with mutual contiguity to $G(n, d/n)$ for all $\mathrm{SNR} < 1$).
 - **Equivalence of weak recovery and distinguishability (Mossel–Sly–Sohn, "Weak recovery, hypothesis testing, and mutual information in stochastic block models and planted factor graphs," arXiv:2406.15957, v2 21 Feb 2025; no venue is listed on arXiv, and the earlier "STOC 2025" label is unverified):** Proved that weak recovery and strong distinguishability share the exact same threshold away from the critical point, resolving the intermediate-phase question.
-- **$q = 3, 4$ (Kesten–Stigum tightness):** Mossel, Sly, and Sohn (2023) proved tightness of the Kesten–Stigum threshold for $q = 3, 4$ in the sufficiently large average-degree regime, while tightness for $q = 4$ across *all* assortative degrees $a > b > 0$ remains open.
+- **$q = 3, 4$ (Kesten–Stigum tightness):** Mossel, Sly, and Sohn (2025) proved tightness for $q=3,4$ at sufficiently large average degree. For $q=4$, OpenAI’s October 2026 computer-assisted ferromagnetic Potts result gives Poisson-tree nonreconstruction for every assortative parameter at or below Kesten–Stigum. Combining it with the tree-to-graph transfer of Mossel–Sly–Sohn gives tightness at every assortative average degree. The December 3 attempt identifies the precise implication for the frozen overlap definition and reproduces both exact certificate runs.
 - **$q \ge 5$ (below Kesten–Stigum):**
   - Abbe and Sandon (2016) and Banks, Moore, Neeman, and Netrapalli (2016) rigorously proved that weak recovery IS possible strictly below the KS threshold for all $q \ge 5$, establishing the asymptotic scaling $\mathrm{SNR}_{\mathrm{IT}}(q) = \Theta\!\left(\frac{\log q}{q}\right)$ as $q \to \infty$.
   - Determining the exact closed-form / variational weak recovery threshold $d^*(q)$ for sparse assortative ($a > b$) SBMs with $q \ge 5$ remains open.
 
 ## Formal statement and certificate
 
-Adversarial audit (2026-11-27): the Lean `Statement` is faithful and open. For `q = 4`, below
-Kesten–Stigum (`(a-b)² < 4(a+3b)`, `0 < b < a`), it asserts that weak recovery is impossible.
-- Mossel–Sly–Sohn (STOC 2023, arXiv:2212.03362) prove this only for large average degree. In the
-  antiferromagnetic (disassortative) `q = 4` case, KS tightness depends on the degree, but that
-  case is excluded here (`b < a`).
-- Small-degree assortative `q = 4` remains open.
-- Note: the title says "q ≥ 5", but the formal slice is the `q = 4` KS-tightness question. For
-  `q ≥ 5` it is known that KS is not tight, and the exact threshold has no closed-form conjecture.
+For `q = 4` and `0 < b < a`, the frozen `Statement` asserts that weak recovery is impossible
+when `(a-b)² < 4(a+3b)`. The December 3 attempt derives this assertion mathematically and
+also proves that expected permutation-aligned overlap tends to `1/4` at equality, using the
+computer-assisted tree theorem. The disassortative case falls outside the hypothesis. A kernel
+proof of the assertion remains open. For five or more communities the exact threshold remains open.
 
 Certificate `lean/InfoTheory/Known/Certificates/SbmMultiCommunityThreshold.lean` proves the following:
 - With `a = b` the SBM equals `G(n, a/n)` and is not distinguishable from it (a regression check).
@@ -57,6 +56,8 @@ Certificate `lean/InfoTheory/Known/Certificates/SbmMultiCommunityThreshold.lean`
 
 ## References
 
+- OpenAI, [The Reconstruction Threshold for the Ferromagnetic Four-State Potts Model](https://github.com/openai/math/tree/7ef5c0cc5ca4b0e072b7a050fca09ab24bc6fa3a/preprints/The-Reconstruction-Threshold-for-the-Ferromagnetic-Four-State-Potts-Model-October-5-2026), Oct. 5, 2026, Theorem 1.1 and Appendix A.
+- E. Mossel, A. Sly, and Y. Sohn, [Exact phase transitions for stochastic block models and reconstruction on trees](https://doi.org/10.1214/24-AOP1723), *Ann. Probab.* **53**(3), 967–1018, 2025, Theorem 2.1.
 - A. Decelle, F. Krzakala, C. Moore, and L. Zdeborová, "Asymptotic analysis of the stochastic block model for modular networks and its algorithmic applications," *Phys. Rev. E* **84**, 066106 (2011).
 - E. Mossel, J. Neeman, and A. Sly, "Reconstruction and estimation in the planted partition model," *Probab. Theory Relat. Fields* **162**, 431–461 (2015).
 - E. Abbe and C. Sandon, "Detection in the stochastic block model with multiple clusters: Proof of the achievability conjectures, acyclic BP, and the information-computation gap," *arXiv:1512.09080* (2015); *NeurIPS* (2016).
