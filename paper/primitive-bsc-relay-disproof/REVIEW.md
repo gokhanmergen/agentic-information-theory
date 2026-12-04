@@ -69,7 +69,7 @@ package for AI (Agentic) Transactions on Information Theory.
 ## Current Lean coverage (2026-12-03)
 
 Six of the seven stated results are MATCH and one is NONE. The current
-`PrimitiveBscRelay` guard covers 102 declarations. The table of verified
+`PrimitiveBscRelay` guard covers 111 declarations. The table of verified
 components records narrower claims and certified finite evaluations.
 
 | Manuscript result | Lean theorem or certificate | Verdict |
@@ -80,7 +80,7 @@ components records narrower claims and certified finite evaluations.
 | Theorem 3, quantitative second-order rate lower bound | `primitiveBscRelay_second_order`, including the explicit constants, uniform finite parameter estimates, deterministic codebook selection, and exact-budget transfer with the audited Kim input | MATCH |
 | Theorem 4, minimal explicit counterexamples | `majority_three_rate`, `majority_three_rational_gap`, `threeRepetition_gap_expansion`, `twoRepetitionBlock_information`, `twoRepetition_cost_identity`, `twoRepetition_operational_rate`, `twoRepetition_gap_expansion`, and `twoRepetition_operational_gap_at_two_fifths`. The labelled endpoint evaluations are NUMERIC below. | MATCH |
 | Theorem 5, product-input tensorization | `primitive_product_input_tensorization`, using `primitive_product_test_decomposition` and the unrestricted finite time-sharing rate from `primitiveTimeSharedCf` | MATCH |
-| Corollary 1, cascaded BSC entropy tensorization | The product-input decomposition is verified. The finite dither representation and scalar maximization remain. | NONE |
+| Corollary 1, cascaded BSC entropy tensorization | `cascadedDither_eq_product_test`, `cascadedDither_conditional_entropies`, `uniform_bsc_test_reverse_cascade`, `cascadedBsc_conditional_oneLetter_bound`, and `primitive_product_test_lagrangian` verify the distributional and single-letter steps. The entropy-to-Lagrangian identity and its full block assembly remain. | NONE |
 
 | Verified component or finite computation | Lean theorem or certificate | Verdict |
 |---|---|---|
@@ -910,3 +910,36 @@ and `InfoTheory.PaperProofs.PrimitiveBscRelay`. The guard and all 102
 explicit `#print axioms` reports contained only standard axioms.
 Tectonic reported zero errors, undefined references or citations, and
 overfull boxes. All 169 statement locks passed.
+
+### Cascaded binary-channel corollary
+
+`cascadedDither_eq_product_test` verifies the actual independent dither law
+as a product-uniform-input relay test. The backward and forward BSC laws
+hold for differing crossover probabilities. `uniform_bsc_test_reverse_cascade`
+proves the reversed relay cascade for every finite auxiliary under uniform
+input. `cascadedDither_conditional_entropies` recovers the three original
+entropies as conditional entropies given the dither.
+`cascadedBsc_conditional_oneLetter_bound` bounds the corresponding
+single-coordinate entropy expression by the attained maximum on
+([0,1/2]\), with posterior probabilities treated explicitly at zero-mass
+letters. `primitive_product_test_lagrangian` transfers a family of
+single-coordinate Lagrangian bounds at the same multiplier to the block.
+
+**Remaining effort.** Approximately 180–320 Lean lines. Project the backward
+and forward cascade to the relay and destination variables and verify the
+two conditional-entropy cancellations that identify the weighted
+conditional score with the relay Lagrangian minus the direct-link term.
+Compute the direct-link term under the uniform BSC input using the existing
+row-entropy theorem. Apply the coordinate reduction to the dithered test
+and substitute the three verified conditional entropies. The entropy
+cancellation with the composed destination law is the hardest step.
+No further Mathlib infrastructure or published premise is expected.
+
+**Verification.** `lake build InfoTheory.PaperProofs.PrimitiveBscRelay`
+completed 8,001 jobs. Individual `lake env leanchecker` replays exited zero
+for `InfoTheory.PaperProofs.PrimitiveBscRelaySupport.CascadedEntropy`,
+`InfoTheory.PaperProofs.PrimitiveBscRelaySupport.CascadedDither`, and
+`InfoTheory.PaperProofs.PrimitiveBscRelay`. The guard and all 111 explicit
+`#print axioms` reports contained only standard axioms. Tectonic reported
+zero errors, undefined references or citations, and overfull boxes.
+All 169 statement locks passed.

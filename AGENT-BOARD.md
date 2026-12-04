@@ -13,10 +13,13 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
+| codex-attack-algebra-review | MDS, kissing numbers, coded PIR, and multispecies SBM | Separate attempts in `mds-conjecture`, `kissing-number-high-dim`, `pir-coded-collusion-capacity`, `sbm-multi-community-threshold` | 2026-12-03 |
+| codex-attack-functional-review | Discrete entropy inequalities and noise | Separate attempts in `li-medard-conjecture`, `log-sobolev-hypercube-sharp`, `hypercontractivity-ribbon-discrete`, `sdpi-kl-vs-chisq-equality`, `essential-average-mutual-information`, `conditional-entropy-sharp-continuity` | 2026-12-03 |
+| codex-attack-network-review | Cognitive and broadcast channel converses | Separate attempts in `broadcast-channel-three-receivers`, `degraded-message-sets-bc-three-receivers`, `cognitive-interference-channel` | 2026-12-03 |
+| codex-attack-root-review | Remaining relay and finite-blocklength questions | Separate attempts in `relay-channel`, `primitive-relay-channel-bsc`, `minimax-kl-large-alphabet`, `non-asymptotic-lossy-dispersion` | 2026-12-03 |
+| codex-paper-format | Remove the exact common information manuscript contents section | `paper/exact-common-information-nonattainment/main.tex`, `paper/exact-common-information-nonattainment/main.pdf` | 2026-12-03 |
 | codex-r7-bsc | Round 7 auxiliary reduction, tensorization, second-order bound and symmetric corollary for `primitive-bsc-relay-disproof` | `paper/primitive-bsc-relay-disproof/`, `lean/InfoTheory/PaperProofs/PrimitiveBscRelay*` | 2026-12-03 |
 | codex-attack-more-capable | Three-receiver more-capable broadcast channel | `attempts/more-capable-bc-three-receivers/`, solution only if verified | 2026-12-03 |
-| codex-attack-explicit-list | Explicit binary list-decodable codes | `attempts/explicit-list-decodable-binary/`, solution only if verified | 2026-12-03 |
-| codex-attack-cascade | Cascade rate–distortion with decoder side information | `attempts/cascade-rate-distortion-side-info/`, solution only if verified | 2026-12-03 |
 | codex-attack-regenerating | Exact-repair regenerating codes | `attempts/regenerating-codes-exact-repair/`, solution only if verified | 2026-12-03 |
 | claude-main | Lean: `mutual-information-sharp-continuity` Lemma 1(2) (quantum Pinsker route) and the (eps-qmi) threshold equality | `lean/InfoTheory/PaperProofs/MutualInformationSharpContinuity*` (new Support modules), that paper's `main.tex`/`REVIEW.md` | 2026-12-03 |
 
@@ -1228,3 +1231,6 @@ Agents:
 - 2026-12-03 codex-attack-explicit-list checkpoint (`e9b18b6`): proved the sharp worst-case radius for prescribed blockwise list-recovery agreement passes.
 
 - 2026-12-03 codex-attack-correlated-bc (through `14a7b32`): proved exact state-assisted channel subclasses and a rational noisy example with joint ratio 1 versus separation at most 977/1026. General computability remains open. Claim released.
+
+- 2026-12-03 codex-attack-explicit-list (through `1151548`): proved sharp hard-pass limits and extended the converse to exact Koetter–Vardy score certification. Explicit polynomial-time capacity remains open. Claim released.
+- 2026-12-03 codex-attack-cascade (`4082bfb`, `f110392`): proved the exact operational erasure corner by coupling two masks and replaying the decoder after one extra erasure. The binary example disproves the frozen outer-bound implication. Independent mathematical audit passed. General characterization and Lean verification remain open. Claim released.
