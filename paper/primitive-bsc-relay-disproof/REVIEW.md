@@ -5,8 +5,8 @@ target_venue: "AI (Agentic) Trans. Inf. Theory (Regular Paper)"
 category: network-info-theory
 review_rounds: 2
 last_reviewed: 2026-12-03
-verdict_summary: "Theorems 1, 2, 4, and 5 and Lemma 1 have full proof coverage. Lean verifies the operational unit slope and both witness achievability claims, with the published compress-and-forward coding theorem used through its audited hypothesis. Exact-rational certificates verify the labelled witness evaluations. Two stated results await full coverage."
-next_steps: "Formalize product-input tensorization, finish the uniform second-order rate bound using the exact-budget transfer, and prove the cascaded BSC corollary."
+verdict_summary: "Theorems 1–5 and Lemma 1 have full proof coverage. Lean verifies the operational unit slope and both witness achievability claims, with the published compress-and-forward coding theorem used through its audited hypothesis. Exact-rational certificates verify the labelled witness evaluations. The cascaded BSC corollary awaits full coverage."
+next_steps: "Finish the finite dither and conditional entropy identities for the cascaded BSC corollary."
 tags: [primitive-relay-channel, binary-symmetric-channel, compress-and-forward, channel-resolvability, strong-data-processing, formal-verification]
 ---
 
@@ -68,8 +68,8 @@ package for AI (Agentic) Transactions on Information Theory.
 
 ## Current Lean coverage (2026-12-03)
 
-Five of the seven stated results are MATCH and two are NONE. The current
-`PrimitiveBscRelay` guard covers 90 declarations. The table of verified
+Six of the seven stated results are MATCH and one is NONE. The current
+`PrimitiveBscRelay` guard covers 102 declarations. The table of verified
 components records narrower claims and certified finite evaluations.
 
 | Manuscript result | Lean theorem or certificate | Verdict |
@@ -77,7 +77,7 @@ components records narrower claims and certified finite evaluations.
 | Lemma 1, concavity and super-letter CF achievability | `primitiveCapacity_mono`, `primitiveCapacity_concave`, `primitiveCapacity_continuous_slope`, `primitiveCapacity_ge_superLetterCf`, and `primitiveBscRelaySlope_ge_superLetterCf` | MATCH |
 | Theorem 1, linear ceiling and exact initial slope of CF | `cf_lagrangian_ceiling`, `cf_conditional_sdpi`, `cf_threshold_root`, `cf_threshold_iff`, `cf_rates_universal_ceiling`, `cf_initial_slopes` | MATCH |
 | Theorem 2, exact operational unit slope and universal CF suboptimality | `operational_slope_one` proves the right limit, the printed bound for every admissible $\delta$, its scalar limit, and strict separation at all sufficiently small positive budgets. It applies the audited Kim coding theorem pointwise to the physical super-channels. | MATCH |
-| Theorem 3, quantitative second-order rate lower bound | The finite conditional-codebook resolvability inequality is verified. The uniform parameter estimates and inversion of the useful pipe budget remain. | NONE |
+| Theorem 3, quantitative second-order rate lower bound | `primitiveBscRelay_second_order`, including the explicit constants, uniform finite parameter estimates, deterministic codebook selection, and exact-budget transfer with the audited Kim input | MATCH |
 | Theorem 4, minimal explicit counterexamples | `majority_three_rate`, `majority_three_rational_gap`, `threeRepetition_gap_expansion`, `twoRepetitionBlock_information`, `twoRepetition_cost_identity`, `twoRepetition_operational_rate`, `twoRepetition_gap_expansion`, and `twoRepetition_operational_gap_at_two_fifths`. The labelled endpoint evaluations are NUMERIC below. | MATCH |
 | Theorem 5, product-input tensorization | `primitive_product_input_tensorization`, using `primitive_product_test_decomposition` and the unrestricted finite time-sharing rate from `primitiveTimeSharedCf` | MATCH |
 | Corollary 1, cascaded BSC entropy tensorization | The product-input decomposition is verified. The finite dither representation and scalar maximization remain. | NONE |
@@ -879,3 +879,34 @@ zero for `InfoTheory.PaperProofs.PrimitiveBscRelaySupport.TensorizationEnvelope`
 zero errors, undefined references or citations, and overfull boxes.
 All 169 statement locks, the two exact-rational witness comparisons,
 the pipe-budget enclosure, and all six Table I endpoint comparisons passed.
+
+### Quantitative second-order bound
+
+`primitiveBscRelay_second_order` proves the operational bound for every
+(p\in(0,1/2)) and every positive budget strictly below its explicit
+cutoff. The proof uses the same Allerton 2007 Proposition 3, Eq. (6),
+p. 132 premise as Theorem 2, with no new cited or numerical input.
+
+`binaryRelativeEntropy_le_quadratic` controls the changing hit radius.
+`bscHitMass_ge_half_threshold_weight`,
+`bscCodebookMeanOutputKL_le_second_order`, and
+`bscHitMass_second_order_flags` bound the finite tails and flag penalties
+at the chosen block length. `bsc_ensemble_quantitative_score` combines
+these with conditional Fano. `exists_bscCodebook_score_ge_average`
+selects a deterministic codebook. The unrestricted finite test
+reduction, destination cut, and silent-relay time sharing give
+`second_order_line_of_ensemble`. The type-class lower bound
+`secondOrder_pipe_floor` and `logarithmic_second_order_of_lines`
+give a positive budget cutoff and the coefficient of the second-order
+term. The manuscript now spells out the finite maximum that sets
+this cutoff. All numbered statements are unchanged.
+
+**Verification.** `lake build InfoTheory.PaperProofs.PrimitiveBscRelay`
+completed 7,997 jobs. Individual `lake env leanchecker` replays exited zero
+for `InfoTheory.PaperProofs.PrimitiveBscRelaySupport.SecondOrderTransfer`,
+`InfoTheory.PaperProofs.PrimitiveBscRelaySupport.SecondOrderBounds`,
+`InfoTheory.PaperProofs.PrimitiveBscRelaySupport.SecondOrderParameters`,
+and `InfoTheory.PaperProofs.PrimitiveBscRelay`. The guard and all 102
+explicit `#print axioms` reports contained only standard axioms.
+Tectonic reported zero errors, undefined references or citations, and
+overfull boxes. All 169 statement locks passed.

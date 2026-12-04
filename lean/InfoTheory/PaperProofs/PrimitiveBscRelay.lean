@@ -13,6 +13,7 @@ import InfoTheory.PaperProofs.PrimitiveBscRelaySupport.RareEventLimits
 import InfoTheory.PaperProofs.PrimitiveBscRelaySupport.RareEventEnsemble
 import InfoTheory.PaperProofs.PrimitiveBscRelaySupport.OperationalSlope
 import InfoTheory.PaperProofs.PrimitiveBscRelaySupport.DestinationCut
+import InfoTheory.PaperProofs.PrimitiveBscRelaySupport.SecondOrderParameters
 import InfoTheory.PaperProofs.PrimitiveBscRelaySupport.TensorizationSplit
 import InfoTheory.PaperProofs.PrimitiveBscRelaySupport.TwoRepetition
 import InfoTheory.PaperProofs.PrimitiveBscRelaySupport.WitnessExpansions
@@ -124,6 +125,18 @@ run_cmd do
       ``InfoTheory.PaperProofs.PrimitiveBscRelay.independent_relay_test_split,
       ``InfoTheory.PaperProofs.PrimitiveBscRelay.primitive_product_test_decomposition,
       ``InfoTheory.PaperProofs.PrimitiveBscRelay.primitive_product_input_tensorization,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.logarithmic_second_order_of_lines,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.second_order_line_of_block_test,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.binaryRelativeEntropy_le_quadratic,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.bernoulliWeight_shift_lower_finite,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.exists_bscCodebook_score_ge_average,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.second_order_line_of_ensemble,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.bsc_ensemble_quantitative_score,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.bscHitMass_ge_half_threshold_weight,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.bscCodebookMeanOutputKL_le_second_order,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.bscHitMass_second_order_flags,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.secondOrder_pipe_floor,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.primitiveBscRelay_second_order,
       ``InfoTheory.PaperProofs.PrimitiveBscRelay.operational_slope_one] do
     let axioms ← Lean.collectAxioms result
     let extra := axioms.filter fun ax => !#[``propext, ``Classical.choice, ``Quot.sound].contains ax

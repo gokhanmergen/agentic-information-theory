@@ -1086,6 +1086,43 @@ $R_0 \in (0, r_p)$, setting $\delta := \sqrt{C_4 / \log_2(1 / R_0)} \in (0, \del
 $R_0 = 2^{-C_4 / \delta^2}$ and yields~\eqref{eq:second-order}.
 \end{IEEEproof}
 
+The constants in Theorem~\ref{thm:second-order} can also be specified by a
+finite maximum. With $t_{\min}$, $\rho_2$, and $C_2'$ as above, put
+\begin{align*}
+  D &= \frac{4}{p(1-p)c^2\ln 2}, &
+  N &= \max\{1,2C_2'\}, &
+  B &= \frac{4}{c\ln 2}, &
+  L_* &= D+14, \\
+  G &= \rho_2 t_{\min}(1-p)^2-(1-t_{\min})p^2, &
+  C_* &= 2ND+1, \\
+  F &= \frac{9}{\ln 2}+\log_2(3N)+c(B+1), &
+  F' &= \log_2(3L_*N)+\frac{10}{\ln 2}.
+\end{align*}
+Define $M_*$ as the maximum of
+\[
+\begin{gathered}
+  4,\quad \frac{2}{c(p-t_{\min})},\quad
+  \frac{2(B+2)}{p-t_{\min}},\quad c(B+2),\quad
+  \frac{4(B+1)}{cp(1-p)},\quad \frac{p^2}{G}, \\
+  \frac{1}{1-h(p)},\quad \frac{1}{h(p)},\quad L_*,\quad F,\quad F'.
+\end{gathered}
+\]
+A choice in~\eqref{eq:second-order} is $C_p=L_*\sqrt{C_*}$
+and $r_p=2^{-C_* M_*^4}$. For $\epsilon=\sqrt{\delta}\le 1/M_*$,
+take $K=\lceil B/\epsilon\rceil$ and $n=\lceil N/\epsilon^8\rceil$.
+The ceiling bounds give $(K+1)/n\le (B+2)\epsilon^7$ and
+$n+1\le 3N/\epsilon^8$. The logarithm tangent bound gives
+$2^{-cK}\le\delta^2$. Applying it to the two terms of the
+binary divergence gives $d(w_n/n\|p)\le D\delta^2$. The geometric
+resolvability and flag estimates then yield normalized gain at least
+$\delta-5\delta^2$, normalized pipe cost at most
+$\delta+(D+7)\delta^2$, and normalized output divergence at most
+$\delta^2$, where the normalization is $n p_{\mathrm{hit}}$.
+The resulting ensemble score is at least $n p_{\mathrm{hit}}\delta^2$
+at slope $1-L_*\delta$. The type lower bound gives a usable pipe budget
+of at least $2^{-C_*/\delta^2}$. Inverting the budget gives the displayed
+choice of constants.
+
 \begin{remark}[Sharper Second-Order Scaling]\label{rem:sharper-second-order}
 \emph{Not formally verified.}
 This argument has not been formally verified.
@@ -1287,8 +1324,9 @@ slope bounds and witness entropy comparisons have rigorous arithmetic certificat
 properties in Lemma~\ref{lem:super-cf} for general finite channels, including
 reduction of arbitrary finite test alphabets at the exact pipe cost.
 Lean also verifies the product-input tensorization for arbitrary finite
-primitive relay channels. The quantitative second-order bound and the
-cascaded binary-channel corollary await formal verification.
+primitive relay channels and the quantitative second-order bound with an
+explicit positive budget cutoff. The cascaded binary-channel corollary
+awaits formal verification.
 Supplementary proofs and arithmetic certificates are available as an archival artifact.
 \end{remark}
 
