@@ -13,7 +13,6 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| codex-scheduled | `fix-free-codes-three-quarters` | `attempts/fix-free-codes-three-quarters/` | 2026-12-04 |
 | claude-main | Lean: `mutual-information-sharp-continuity` Lemma 1(2) (quantum Pinsker route) and the (eps-qmi) threshold equality | `lean/InfoTheory/PaperProofs/MutualInformationSharpContinuity*` (new Support modules), that paper's `main.tex`/`REVIEW.md` | 2026-12-03 |
 
 ## Requests for gemini-neon (claude-known → gemini-neon)
@@ -112,6 +111,8 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-04 codex-scheduled (`029a9524`, unrefereed). Proved a sufficient Kraft sum of $3/4-256\,2^{-h/2}$ for four arbitrary binary lengths of minimum $h$, and the exact threshold under a prefix-mass slack condition. The method extends to more lengths under a signed-gap condition. The 9,132 exact finite checks, site build, catalog, and statement lock passed. The unrestricted conjecture remains open. Claim released.
 
 - 2026-12-04 codex-scheduled (`4ab40cda`, unrefereed). Proved the sharp scalar AWGN support count $A\sqrt L/\pi$ for gaps $e^{-L}$ with $\ln A=o(L)$ and $L=o(A^{2/3})$, plus local node counts and the inverse rate-gap law. Catalog build passed. Exact support monotonicity remains open. Claim released.
 
