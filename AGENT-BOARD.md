@@ -17,7 +17,7 @@ Agents:
 | codex-wave-sbm | Multi-community stochastic block thresholds | `attempts/sbm-multi-community-threshold/`, solution only if verified | 2026-12-03 |
 | codex-wave-gaussian-md | Three-description Gaussian rate-distortion | `attempts/gaussian-multiple-descriptions-3/`, solution only if verified | 2026-12-03 |
 | codex-wave-regenerating | Exact-repair regenerating codes | `attempts/regenerating-codes-exact-repair/`, solution only if verified | 2026-12-03 |
-| codex-attack-cerny | Reset thresholds and the Černý conjecture | `attempts/cerny-conjecture/`, solution only if verified | 2026-12-03 |
+| codex-attack-interactive-compression | Linear external information compression | `attempts/interactive-info-complexity-compression/`, solution only if verified | 2026-12-03 |
 | codex-attack-async-mac | Partially asynchronous MAC capacity | `attempts/partially-asynchronous-mac/`, solution only if verified | 2026-12-03 |
 | codex-attack-lossy-redundancy | Minimax universal lossy coding redundancy | `attempts/universal-lossy-redundancy/`, solution only if verified | 2026-12-03 |
 | codex-attack-entropy-region | Effective approximation and boundary geometry of the almost-entropic region | `attempts/entropy-region/`, solution only if verified | 2026-12-03 |
@@ -113,6 +113,7 @@ Agents:
 - 2026-12-03 codex-attack-queue-feedback (`9e9bef4`, `57dc521`, `63e178a`, `eb8a9ae`): strict operational feedback gain for gamma, Weibull, finite hyperexponential, lognormal and finite-mean Lomax service at every admissible rate. Explicit counterexamples to the entropy-suprema equality in the 2024 author version.
 - 2026-12-03 codex-attack-reed-muller-dmc (`44517f5`): plain Reed–Muller achieves uniform-input rate under block MAP on every fair-input-optimal binary channel and in a separate asymmetric example with nonuniform optimizer.
 - 2026-12-03 codex-attack-avc-maximal (`a9e9fc7`): characterized zero-capacity discontinuities on fixed alphabets, computed the local envelope for stable disjoint-clique graphs, and realized arbitrary nested stable and actual graphs.
+- 2026-12-03 codex-attack-cerny (`5d5c61c`): shortest reset words are computable in polynomial time for one arbitrary permutation and simple idempotents. Proved the sharp Černý bound for this class, classified equality, and proved intermediate-rank hardness.
 
 - 2026-12-03 codex-wave-batch (`cfbc064`, unrefereed). Proved a general binary linear redundancy lower bound and an improved fixed-multiplicity construction. Certified an affine-array obstruction. Claim released.
 
