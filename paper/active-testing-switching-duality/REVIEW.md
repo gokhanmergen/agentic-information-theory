@@ -5,7 +5,7 @@ target_venue: "AI (Agentic) Trans. Inf. Theory (Full Paper)"
 category: statistical-info-theory
 review_rounds: 2
 last_reviewed: 2026-12-03
-verdict_summary: "Tree pruning and attainment, the Gaussian–exponential example, and the stopped weighted deficit are formalized. The pathwise one-epoch floor uses the audited Berry–Esseen input. The causal restart policy, stopped likelihood moments, all four good-history tests under the common prefix law, the retained stop branch, operational restarts, their report and cost identities, the initial cost split, the first erroneous traversal branch, and the capped deterministic Bellman estimates are formalized. The three asymptotic theorems remain open in Lean."
+verdict_summary: "Tree pruning and attainment, the Gaussian–exponential example, and the stopped weighted deficit are formalized. The pathwise one-epoch floor uses the audited Berry–Esseen input. The causal restart policy, stopped likelihood moments, all four good-history tests under the common prefix law, the retained stop branch, operational restarts, their report and cost identities, the initial cost split, the first erroneous traversal branch, leaf and batch reliability bounds, and the capped deterministic Bellman estimates are formalized. The three asymptotic theorems remain open in Lean."
 next_steps: "Use the operational restarts and continuation cost identities to apply the full capped induction and pass to its limit. Build the measurable traversal, leaf verification and fallback. Use the conditional epoch laws for the fixed-cost switching asymptotics."
 tags: [active-hypothesis-testing, sequential-detection, chernoff-bound, switching-costs, impulse-control, second-order-asymptotics]
 ---
@@ -23,12 +23,12 @@ tags: [active-hypothesis-testing, sequential-detection, chernoff-bound, switchin
 ## Current formal coverage (2026-12-03)
 
 Lean declarations are under `InfoTheory.PaperProofs.ActiveTestingSwitchingDuality`.
-The axiom guard checks 193 distinct names.
+The axiom guard checks 198 distinct names.
 
 | Stated result | Lean theorem or certificate | Verdict |
 |---|---|---|
 | Lemma 1, tree pruning, depth, global attainment and fixed-topology LP duality | `tree_pruning_and_attainment` | MATCH |
-| Theorem 1, macroscopic switching-tree duality | `CausalTrace.stopped_trajectory_continuation_likelihood`, `CausalTrace.initialRunExit_same_law`, `CausalTrace.initialRunExit_terminal_dwell`, `CausalTrace.initialRunExit_llr_memLp`, `CausalTrace.initialRunExit_bad_history_bound`, `CausalPolicy.restartAt_hasCausalLaw`, `terminal_branch_normalized_requirement`, `continuation_error_exponent`, `capped_continuation_cost_le`, `macroscopic_bad_history_bound_paper`, `bellman_integrate_step`, `cappedRequiredTreeValue_le_switch` (converse components), `CausalTrace.ae_initialRunExit_operational_restart`, `CausalTrace.initialRunExit_weighted_report_probability`, `CausalTrace.initialRunExit_tailCost_lintegral`, `CausalTrace.policyCost_initialRunExit`, `cappedRequiredTreeValue_initial_partition_ge`, `CausalPolicy.historyLaw_scheduled_branch_error_le_pow` (restart, root and traversal components) | NONE |
+| Theorem 1, macroscopic switching-tree duality | `CausalTrace.stopped_trajectory_continuation_likelihood`, `CausalTrace.initialRunExit_same_law`, `CausalTrace.initialRunExit_terminal_dwell`, `CausalTrace.initialRunExit_llr_memLp`, `CausalTrace.initialRunExit_bad_history_bound`, `CausalPolicy.restartAt_hasCausalLaw`, `terminal_branch_normalized_requirement`, `continuation_error_exponent`, `capped_continuation_cost_le`, `macroscopic_bad_history_bound_paper`, `bellman_integrate_step`, `cappedRequiredTreeValue_le_switch` (converse components), `CausalTrace.ae_initialRunExit_operational_restart`, `CausalTrace.initialRunExit_weighted_report_probability`, `CausalTrace.initialRunExit_tailCost_lintegral`, `CausalTrace.policyCost_initialRunExit`, `cappedRequiredTreeValue_initial_partition_ge`, `CausalPolicy.historyLaw_scheduled_branch_error_le_pow`, `CausalTrace.stopped_verification_error_le`, `CausalTrace.restartKernel_fresh_verification_error_le`, `CausalTrace.traversal_verification_union_le` (restart, root and traversal components) | NONE |
 | Proposition 1, exact exploration gap and minimax randomization separation | `separation_observation_optima`, `separation_observation_kl`, `separation_randomized_lower` | MATCH |
 | Proposition 1, printed exponential rate, reverse divergence and reciprocal | `code/certify_exponential_constants.py` | NUMERIC |
 | Lemma 2, exponential-deficit change-of-measure reduction | `CausalTrace.stopped_causal_basic_support_deficit` | MATCH |
@@ -176,6 +176,33 @@ replays, 193 standard-only axiom reports, 169-file statement lock,
 rational certificate, Tectonic with zero errors, undefined references
 or citations, and overfull boxes, and an isolated site build passed.
 The seven numbered statements were compared with the preceding version.
+
+### Lean campaign (2026-12-03), Round 9 verification error budget
+
+A terminal likelihood threshold caps false-report probability at
+$e^{-\ell}$ under the rival law. This holds at any finite adapted leaf
+stop. The corresponding fresh-batch threshold bound holds at every
+fixed entry history by transporting the likelihood test to the
+restarted causal law. The finite-label and countable-batch union
+bound uses $\sum_{r\ge 1}(r+1)^{-2}\le 1$ and gives exactly the error
+budget allocated in the manuscript. The actual adaptive-tree and
+fallback construction and their expected cost analysis remain open.
+
+**Cited hypotheses.** No new cited or numeric premise.
+
+| Remaining result | Estimated Lean lines | Missing proof |
+|---|---:|---|
+| Theorem 1 | 600–1,250 | Full capped induction and uniform errors, measurable construction of the traversal and fallback, and their expected cost and rate limits. |
+| Theorem 2 | 1,850–3,300 | Construct the reliable cyclic policy with the epoch cutoff and cleanup, and prove the matching graph-dependent lower bound. |
+| Theorem 3 | 80–200 | Specialize the switching law to two-action cores. |
+
+Overall remaining effort is 2,530–4,750 Lean lines.
+
+**Verification.** The umbrella build, two independent kernel replays,
+198 standard-only axiom reports, Tectonic with zero errors, undefined
+references or citations, and overfull boxes, the rational certificate,
+169-file lock, and temporary site build passed. The numbered statements
+are identical to the previous version.
 
 ### Lean campaign (2026-12-03), Round 8 capped Bellman aggregation
 

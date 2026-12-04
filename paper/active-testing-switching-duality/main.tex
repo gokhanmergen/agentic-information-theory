@@ -862,7 +862,8 @@ retained stop branch's dwell requirement. The restarted decision terminates
 almost surely. On the resulting restarted laws, Lean checks the terminal
 report probabilities and expected remaining cost. The pathwise cost split
 charges the first switch once. Lean also checks the capped Bellman estimates and the first erroneous
-branch probability for the intended traversal schedule. For cyclic achievability,
+branch probability for the intended traversal schedule and the false-report
+bounds for leaf and fresh-batch verification. For cyclic achievability,
 Lean checks the Phase~A crossing and logarithmic scale bounds, the causal
 exponential maximal inequality, and the stage landing probability under
 the comparison laws. The three asymptotic theorems await formal

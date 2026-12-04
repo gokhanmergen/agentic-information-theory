@@ -20,7 +20,7 @@ public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.MacroS
 public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.RestartPolicy
 public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.MacroPolicyCosts
 public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.MacroProbe
-public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.OperationalRestart
+public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.TraversalVerification
 
 /-!
 # Lean proofs for "Two-Regime Chernoff--KL Duality and the Exact Double-Logarithmic
@@ -52,7 +52,9 @@ actual paths and terminate almost surely under each rival's restart law at
 almost every reference prefix. Restricting to those paths gives causal
 continuations, and the measurable report and cost integrands evaluate the
 actual stopped policy. The exact run split accounts for the switch once. The first wrong traversal branch has the deterministic schedule's
-half-likelihood probability bound.
+half-likelihood probability bound. Stopped leaf verification and fresh
+batch verification satisfy the exponential false-report bounds, which
+sum to the allocated error budget.
 -/
 
 run_cmd do
@@ -249,7 +251,12 @@ run_cmd do
       ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalDecisionRule.trajectoryTailCost_lintegral_eq_policyCost,
       ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalTrace.initialRunExit_tailCost_lintegral,
       ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalTrace.initialRunExit_weighted_report_probability,
-      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalTrace.ae_initialRunExit_operational_restart] do
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalTrace.ae_initialRunExit_operational_restart,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalTrace.stopped_verification_error_le,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalTrace.restartKernel_fresh_verification_error_le,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalTrace.fallback_threshold_partial_sum_le,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalTrace.fallback_threshold_sum_le,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalTrace.traversal_verification_union_le] do
     let axioms ← Lean.collectAxioms result
     let extra := axioms.filter fun ax => !#[``propext, ``Classical.choice, ``Quot.sound].contains ax
     unless extra.isEmpty do
