@@ -62,7 +62,7 @@ private theorem abs_test_derivative_le (φ : (Fin d → ℝ) → ℝ) (x v : Fin
     Real.sum_mul_le_sqrt_mul_sqrt Finset.univ
       (fun i : Fin d => |posteriorTestGradient φ x i|) (fun i => |v i|)
 
-private theorem test_linear_error_bound (φ : (Fin d → ℝ) → ℝ)
+theorem test_linear_error_bound (φ : (Fin d → ℝ) → ℝ)
     (hφ : ContDiff ℝ ∞ φ) (hc : HasCompactSupport φ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ x v,
       |φ (x + v) - φ x - fderiv ℝ φ x v| ≤ C * ‖v‖ ^ 2 := by
