@@ -4,7 +4,7 @@ editorial_status: major-update
 target_venue: "AI (Agentic) Trans. Inf. Theory (Full Paper)"
 category: quantum-info
 review_rounds: 2
-last_reviewed: 2026-12-03
+last_reviewed: 2026-12-04
 verdict_summary: "Lemma 1 and the complete correlated-dephasing theorem are kernel verified, including the operational squeezed lower bound and both time limits. The multi-axis Hermitian Lindblad-span distance is also kernel verified. Operational multi-axis and spectral results remain."
 next_steps: "Prove the multi-axis product purification and syndrome recovery, their differentiated limit, the controlled converse, and the spectral and spiky consequences."
 tags: [quantum-metrology, quantum-fisher-information, correlated-noise, quantum-error-correction, schur-hadamard, minimax-duality]
@@ -1367,3 +1367,106 @@ umbrella and each changed support module `PauliSpan`, `PauliDistance`, and
 with standard axioms only. Tectonic reported no errors, undefined
 references or citations, or overfull boxes. The isolated site build and
 all 169 frozen-statement locks passed.
+
+### Finite product-purification code and leakage
+
+| Numbered result | Lean statement or verified component | Verdict |
+|---|---|---|
+| Lemma 1 | `stinespringMUseAdaptive_information_le`, `parallelChannelWithAncilla_information_le` | MATCH |
+| Theorem 1 | All parts listed in the complete correlated-dephasing table above. | MATCH |
+| Proposition 1 | `variational_constant_row_sum`, `localized_block_scalar`; physical-regime and spectral comparisons remain. | NONE |
+| Theorem 2 | The exact part (a) operator distance and zero-amplitude criterion are verified. Part (c) now has the explicit tagged code, both product partial traces, the physical jump compressions and common positive leakage Gram matrix, and the zero off-diagonal entries of the complementary ancilla-free code for operators changing at most two sites. The ancilla-free diagonal checks, recovery channel, and operational conclusions remain. | NONE |
+| Corollary 1 | `staggered_corollary_matrices`; the operational coefficient uses Theorem 2(b). | NONE |
+| Proposition 2 | Congruence kernel, limiting projection, box optimum, and operational coefficient remain. | NONE |
+
+`boxPurification_partialTrace` and `reflectedBoxPurification_partialTrace`
+identify the reduced probe states exactly, including when arbitrary
+coordinates saturate. `productPurification_ancillary_qubits` counts only
+fractional coordinates plus the tag. `productPurificationCode_isometry`
+and `productPurificationCode_compression` prove the orthogonality and
+diagonal compression for every probe operator. The transverse
+condition used in the paper is equivalent to the vanishing individual
+error overlaps by `pauliMixed_scaled_kernel_iff_overlaps`. With that
+condition, `productPurificationCode_pauli_adjoint_pair_compression` and
+`productPurificationCode_leakage_gram_posSemidef` prove the exact
+Knill–Laflamme equations for the off-code errors. The latter identifies
+the scalar matrix as the Gram matrix of their first logical columns.
+The code can keep longitudinal signal and noise simultaneously.
+`spinPauliJump_support`, `pauliSupportAtMost_mul`, and
+`ancillaFreePauliCode_offdiag` verify why two-site errors cannot connect
+the complementary computational states at the saturated directions.
+
+#### Cited hypotheses audit
+
+| Hypothesis | Published source | Faithful? | Action |
+|---|---|---|---|
+| None in this package | The manuscript cites Knill and Laflamme; the finite identities here are proved directly. | The positive leakage matrix and Pauli compression are proved without a recovery-theorem premise. | No cited or numeric row added. |
+
+**Remaining effort.** Approximately 2,400–4,650 Lean lines. After the
+finite code, Theorem 2(b–c) needs roughly 1,250–2,750 lines. The next
+steps are to diagonalize its positive leakage matrix, normalize only
+positive-eigenvalue syndromes, complete their Kraus family on the unused
+subspace, and prove the recovered generator exactly. The hard step is
+convergence of the interleaved noncommuting channel with its frequency
+tangent, together with control of the infinitesimal Kraus gauge for the
+converse. Proposition 1 needs 350–650 lines, Corollary 1 needs 180–350
+after Theorem 2, and Proposition 2 needs 620–900.
+
+**Verification.** `lake build InfoTheory.PaperProofs.CorrelatedQuantumMetrology`
+completed 6,923 jobs. Individual gated `lake env leanchecker` calls
+passed for the umbrella and `SpinProductCode`, `PauliSpan`,
+`PauliDistance`, `PauliGram`, `ProductPurification`,
+`ProductPurificationCompression`, `ProductPurificationLeakage`, and
+`AncillaFreePauli`. The guard and all 324 explicit axiom reports
+passed. The isolated site build and all 169 statement locks passed.
+
+### Exact syndrome recovery and generator (2026-12-04)
+
+| Numbered result | Lean statement or verified component | Verdict |
+|---|---|---|
+| Lemma 1 | Both exact adaptive and parallel Stinespring bounds. | MATCH |
+| Theorem 1 | Full correlated-dephasing variational law, recovery, squeezed lower bound, and endpoint limits. | MATCH |
+| Proposition 1 | Row-sum and scalar reductions. Invariant-block reduction and spectral comparisons remain. | NONE |
+| Theorem 2 | Part (a), the zero-amplitude criterion, and part (c)'s tagged product code, fixed CPTP recovery, and exact recovered generator are verified. Operational convergence and QFI bounds, and the ancilla-free diagonal checks, remain. | NONE |
+| Corollary 1 | Staggered covariance verified. Dependence on Theorem 2(b) remains. | NONE |
+| Proposition 2 | Congruence kernel, limiting projection, box amplitude, and operational coefficient remain. | NONE |
+
+The matrix reconstruction and recovery are now exact at every box
+weight satisfying the transverse constraint. The nonzero leakage
+eigenvalues produce orthogonal isometries of the entire logical qubit;
+zero eigenvalues give identically zero mixed errors. The decoder includes
+the original code, all occupied syndromes, and the completion that sends
+the unused subspace to logical zero. The finite Kraus channel acts
+identically under reindexing and the readout preserves logical coherence.
+`productPurificationCode_has_recovery` takes arbitrary finite physical
+labeling, an arbitrary logical input matrix, and every operating
+frequency. One fixed decoder recovers the encoded state exactly and
+compresses the physical Lindblad generator to the claimed logical
+longitudinal Hamiltonian and dephasing dissipator. The transverse errors
+make zero contribution after the syndrome readout, and the coefficient of
+the retained dissipator is the sum of the squared longitudinal dot
+products. This is an operator-generator identity.
+
+#### Cited hypotheses audit
+
+| Hypothesis | Published source | Faithful? | Action |
+|---|---|---|---|
+| None added | Knill and Laflamme, Phys. Rev. A 55, 900–911 (1997), is cited in the paper as described in the source audit above. | The recovery, its complete Kraus identity, and the compressed generator are proved in Lean. | No cited or numeric row added. |
+
+**Remaining effort.** Approximately 2,150–4,000 Lean lines. Theorem 2
+needs approximately 1,000–2,100 additional lines for finite-output
+composition and differentiation of physical semigroups, ancilla-free
+boundary checks, the finite-time lower bound, and the Kraus-gauge
+converse. The hardest step is the operator-norm size of the gauged
+infinitesimal Kraus tangent under repeated physical refinement,
+including transfer to the operational QFI supremum. Proposition 1
+needs 350–650 lines. Corollary 1 needs 180–350 after Theorem 2, and
+Proposition 2 needs 620–900.
+
+**Verification.** The umbrella build completed 6,933 jobs. Gated
+kernel replays exited zero for the umbrella and SyndromeKraus,
+LeakageSyndromes, SyndromeChannel, RecoveredLindbladian, and
+PauliSyndromeRecovery. All 348 explicit axiom reports and the guard
+used only standard axioms. Tectonic found zero errors, undefined
+references or citations, and overfull boxes. The isolated site build
+and all 169 frozen-statement locks passed.

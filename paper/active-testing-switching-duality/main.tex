@@ -807,29 +807,36 @@ gives $O(1)$ expected terminal overshoot across all coordinates on
 successful paths.
 
 \emph{Fresh fallback and total cost.}
-For the fallback, probe every action on fresh observations for
-$\lceil B'\ln(L+e)\rceil$ samples, with $B'$ sufficiently large.
-Select a hypothesis with positive LLRs against all rivals, using a
-fixed choice if there is no such hypothesis.
-As above, the selected hypothesis differs from the true one with
-probability $O(L^{-4})$. For the selected hypothesis $H_j$ choose an
-optimal vector in~\eqref{eq:chernoff_lp}, and take a fresh deterministic
-block for each positive component $x_a$, of length
-$\lceil x_a(L_{\mathrm{thr}}+L^{3/4})\rceil$. Declare $H_j$ if these blocks
-alone pass all the thresholds $\ln(4M/\alpha)$.
-When the selection is correct, their mean LLR margin is of order
-$L^{3/4}$, and the probability of any threshold failure is
-$O(e^{-c''\sqrt{L}})$. The sampling cost in that case is
-$L/D_s^*(j)+O(L^{3/4})$ and there are only finitely many switches.
-If the thresholds fail, restart with fresh complete cycles of all
-actions until a hypothesis meets all its thresholds $\ln(4M/\alpha)$
-at a cycle boundary. Under each true hypothesis every LLR against a
-rival has positive mean per cycle. The probability of needing more
-than $n$ cycles decays exponentially in $n$ for $n$ above a sufficiently
-large constant times $L$. This gives conditional expected restart cost
-$O(L)$ uniformly in the previous history. Each of the two fallback
-decision rules uses at most $\alpha/4$ of the error budget by change of
-measure, so the combined test is $\alpha$-reliable.
+Upon entry, discard all earlier likelihood scores and retain the
+previous action for the switching charge. Put $L_f=\ln(2/\alpha)$.
+Probe every action using $O(\ln L_f)$ consecutive observations per action
+and select a candidate from the pairwise likelihood signs. The
+probability of a wrong candidate is $O(L_f^{-4})$, by the
+half-likelihood affinity bound on a distinguishing action. For the
+selected $H_j$, use one fresh block per positive component of an
+optimal vector in~\eqref{eq:chernoff_lp}, with length
+$\lceil x_a(L_f+L_f^{3/4})\rceil$. Accept the candidate if the probe
+and these blocks give log-likelihood ratios of at least
+$\ln(4M/\alpha)$ against every rival. On the intended route the
+mean margin is of order $L_f^{3/4}$ and the variance is $O(L_f)$,
+so Chebyshev bounds the probability of a failed check by
+$O(L_f^{-1/2})$. A failed check starts a new fixed batch with
+$O(L_f)$ consecutive observations per action, using only the fresh
+pairwise likelihood signs to report. The affinity bound for this
+last batch can be made $O(e^{-2L_f})$ for each ordered pair by
+choosing the batch coefficient sufficiently large.
+
+The likelihood threshold contributes at most $\alpha/4$ to the
+conditional error probability. The correction batch contributes
+at most another $\alpha/4$ after the union over pairs and the
+$O(L_f)$ possible batch entry times. The two bounds hold given any
+earlier history. The whole fallback costs $O(L_f)$ on every
+path. The intended-route cost is $L_f/D_s^*(j)+O(L_f^{3/4})$
+under $H_j$, with a bounded number of switches. The rare
+alternative routes and correction batch contribute $o(L_f)$ in
+expectation. Since $L_f=L+\ln 2$, the resulting fallback is
+simultaneously first-order optimal and its error contribution
+is at most $\alpha/2$.
 
 The finite first-test prefix uses only $S$. The stopped cost identity
 \eqref{eq:mart_exact} applies to its sampling cost. On success the
@@ -862,7 +869,9 @@ adaptive traversals with one fresh finite fallback batch. For the
 fixed-cost regime, Lean checks the stopped observation law and
 one-epoch probability bounds, the graph and switching-cost estimates,
 the Phase~A landing estimate, and the cleanup tail and overshoot
-bounds. The operational switching limits in
+bounds. The capped initial test and its likelihood check, and the
+uniform conditional guarantee for the fresh fallback, are also
+verified. The operational switching limits in
 Theorems~\ref{thm:part2} and~\ref{thm:exact_const} await formal verification.
 \end{remark}
 

@@ -1189,8 +1189,8 @@ small (and $L_\delta$ sufficiently large) preserves the strict inequality.
 \end{IEEEproof}
 
 Table~\ref{tab:analytical} records the analytical bound formulas across grid
-spacings $\Delta \in [10^{-4}, 10^{-2}]$. Certified intervals determine
-each displayed rounding.
+spacings $\Delta \in [10^{-4}, 10^{-2}]$. Each displayed rounding is
+numerically proved by certified interval arithmetic.
 
 \begin{table}[t]
 \centering
@@ -1232,7 +1232,8 @@ $\sigma_N = 1.2$, $D_{\mathrm{cont}}/\sigma_{X|Y}^2 = 0.78$) and at $K = 200$
 with the elementary converse~\eqref{eq:conv-basic} (gap $+0.23966$~bits at
 $\sigma_N = 1.5$, $D_{\mathrm{cont}}/\sigma_{X|Y}^2 = 0.84$). We emphasize
 that Table~\ref{tab:lloydmax} is supporting numerical evidence (using floating-point
-quadrature), whereas Theorem~\ref{thm:finite} is purely analytical.
+quadrature). Theorem~\ref{thm:finite} uses closed-form bounds, with
+certified interval arithmetic for the finite comparisons in Part~2.
 
 \begin{table}[t]
 \centering
@@ -1536,21 +1537,15 @@ $\frac{1}{n}I(\Xhat^n; E^n) = \Omega(1)$ for arbitrary deterministic vector
 quantizers would be a discrete analog of Theorem~\ref{thm:gauss-conv}.
 
 \begin{remark}[Formal verification]
-The binary-erasure corner theorem (Theorem~\ref{thm:bec}) was verified in
-Lean~4, including the two explicit inner witnesses and the universal
-strict gap for finite time-sharing mixtures. Lean~4 also verifies the
-finite product-form outer-bound argument and the operational pullback
-bound~\eqref{eq:pullback-lb} in Theorem~\ref{thm:finite} for a
-finite code under source quantization. Lean~4 verifies Theorem~\ref{thm:tensor}, including
-outer-region tensorization, the auxiliary cardinality bound, closedness and
-the exact multi-letter operational characterization. For
-Theorem~\ref{thm:gauss-conv}, Lean~4 verifies both operational bounds,
-the critical-rate limit, and the exact continuous witness, including
-its conditional density, distortion, and both information rates. The
-sharpened operational bound uses the published vector entropy power
-inequality~\cite{Rioul11}. The rate bounds and grid limits for the
-finite-alphabet witness in Theorem~\ref{thm:finite} await formal
-verification.
+Lean~4 verifies the analytical claims of Theorems~\ref{thm:tensor}--\ref{thm:bec},
+including the finite-alphabet operational characterization, the exact
+continuous Gaussian witness and converse, the finite-grid transfer and
+asymptotic gap, and the binary-erasure corner. The sharpened Gaussian
+converse uses the published vector entropy power inequality~\cite{Rioul11}.
+The finite comparisons in Theorem~\ref{thm:finite}, Part~2, and the displayed
+roundings in Tables~\ref{tab:analytical} and~\ref{tab:bec} are numerically
+proved by certified interval arithmetic. The supplementary verification code
+contains the Lean proofs and the reproducible interval calculations.
 \end{remark}
 
 \section{Discussion and Open Problems}\label{sec:discussion}

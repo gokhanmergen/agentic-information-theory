@@ -104,5 +104,28 @@ theorem pauliOddColumns_scaled_zero_iff
   rw [pauliOddColumns_zero_iff,pauliFactor_scaled_gram _ _ hX,pauliFactor_scaled_gram _ _ hY,
     pauliFactor_scaled_gram _ _ hZ,pauli_hadamard_scaling]
 
+/-- The paper's sole transverse covariance constraint is equivalent to
+each scaled on-site X–Y error overlap vanishing on the box direction. -/
+theorem pauliMixed_scaled_kernel_iff_overlaps
+    (X : Matrix (Fin n) KX ℝ) (Y : Matrix (Fin n) KY ℝ)
+    (γX γY : ℝ) (hX : 0 ≤ γX) (hY : 0 ≤ γY) (w : Fin n → ℝ) :
+    ((γX*γY) • Matrix.hadamard (X*Xᵀ) (Y*Yᵀ)).mulVec w = 0 ↔
+      ∀ (k : KX) (l : KY), ∑ i, (Real.sqrt γX*X i k)*(Real.sqrt γY*Y i l)*w i = 0 := by
+  let U := Real.sqrt γX • X
+  let V := Real.sqrt γY • Y
+  have hGram : Matrix.hadamard (U*Uᵀ) (V*Vᵀ) =
+      (γX*γY) • Matrix.hadamard (X*Xᵀ) (Y*Yᵀ) := by
+    rw [pauliFactor_scaled_gram _ _ hX,pauliFactor_scaled_gram _ _ hY,pauli_hadamard_scaling]
+  rw [← hGram,← pauliMixedColumns_gram,← dephasingFactor_zero_iff_gram]
+  constructor
+  · intro h k l
+    have H := congrArg (fun v : EuclideanSpace ℝ (KX×KY) => v (k,l)) h
+    simpa [dephasingFactor_apply,pauliMixedColumns,U,V] using H
+  · intro h
+    ext ⟨k,l⟩
+    change dephasingFactor (pauliMixedColumns U V) w (k,l) = (0:ℝ)
+    simpa [dephasingFactor_apply,pauliMixedColumns,U,V] using h k l
+
+
 end
 end InfoTheory.PaperProofs.CorrelatedQuantumMetrology

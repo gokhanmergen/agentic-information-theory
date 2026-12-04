@@ -26,4 +26,4 @@ From `paper/cascade-rate-distortion/`:
 
 ## Editorial Status
 
-See `REVIEW.md` for the current editorial status (`major-update`), the literature audit with exact citations, verification summary, and remaining requirements. `verification/verify_thm3_mpmath.py` re-evaluates all Theorem 3 constants and Table I in 60-digit arithmetic.
+See `REVIEW.md` for the current editorial status (`major-update`), the literature audit with exact citations, verification summary, and remaining requirements. `python3 verification/certify_closed_form_bounds.py` verifies the finite comparisons in Theorem 3 and the roundings in Tables I and III with Arb ball arithmetic. Use `python-flint==0.8.0`.
