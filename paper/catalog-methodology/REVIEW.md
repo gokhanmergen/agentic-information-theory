@@ -1,12 +1,12 @@
 ---
 paper: catalog-methodology
-editorial_status: technical-note
-target_venue: "Introductory / Methodology Paper (arXiv cs.IT / Formal Methods & AI-for-Science Venue)"
+editorial_status: major-update
+target_venue: "AI (Agentic) Trans. Inf. Theory (Note, in review)"
 category: methodology
 review_rounds: 3
 last_reviewed: 2026-12-01
 verdict_summary: "Completely rewritten as the introductory paper for the Agentic Information Theory Collaboration (bridging Human IT and Agentic IT, covering all 153 problems, 50 classical theorems, 60 scored theories, 19 Lean 4 resolutions, and 16 manuscripts); passed fresh-context Pass 3 adversarial audit after fixing all 4 bibliographic metadata slips, Table 2/3/4 reconciliations, the Marton slack precision note, and line-count details; compiles with 0 errors, 0 warnings, and 0 overfull hboxes."
-next_steps: "Keep the December 1, 2026 snapshot counts clearly dated; optionally refresh the catalog, Lean and manuscript-tier counts to the current repository state."
+next_steps: "Reclassified 2026-12-04 from the retired technical-note tier to In review/revision. To be accepted as a Note: every stated result needs a Lean proof or a labelled numerical proof, then a fresh referee pass and a coordinator replay. A methodology paper about this collaboration; its counts need refreshing and its scope as a journal note needs a decision. Earlier next steps: Keep the December 1, 2026 snapshot counts clearly dated; optionally refresh the catalog, Lean and manuscript-tier counts to the current repository state."
 tags: [agentic-science, lean4, formal-verification, hypothesis-generation, methodology]
 ---
 
@@ -38,3 +38,7 @@ An independent fresh-context referee audited every count, table, claim, and BibT
 Earlier rounds reviewed the 114-problem methodology draft, fixed `NonAsymptoticLossyDispersion` double-counting and the external Courtade--Kumar import-closure wording, and flagged stale counts, missing Related Work, and inline bibliography — all of which are now resolved in Round 3.
 
 Policy update (2026-12-02): human sign-off is no longer part of the process (AI (Agentic) Transactions on Information Theory).
+
+## Reclassification (2026-12-04)
+
+Reclassified 2026-12-04 from the retired technical-note tier to In review/revision. To be accepted as a Note: every stated result needs a Lean proof or a labelled numerical proof, then a fresh referee pass and a coordinator replay. A methodology paper about this collaboration; its counts need refreshing and its scope as a journal note needs a decision.

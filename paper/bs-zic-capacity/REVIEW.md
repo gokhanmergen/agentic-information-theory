@@ -1,12 +1,12 @@
 ---
 paper: bs-zic-capacity
-editorial_status: technical-note
-target_venue: "Expository Note / arXiv (Not for Agentic T-IT)"
+editorial_status: major-update
+target_venue: "AI (Agentic) Trans. Inf. Theory (Note, in review)"
 category: network-info-theory
 review_rounds: 2
 last_reviewed: 2026-12-01
 verdict_summary: "Mathematically sound classical exposition (Sato/Costa-El Gamal strong regime; Benzel/Liu-Goldsmith/Wyner weak regime); unsuitable for Agentic T-IT on novelty, cleaned as standalone expository note."
-next_steps: "Keep as a pedagogical/expository note; not a novel research contribution."
+next_steps: "Reclassified 2026-12-04 from the retired technical-note tier to In review/revision. To be accepted as a Note: every stated result needs a Lean proof or a labelled numerical proof, then a fresh referee pass and a coordinator replay. Expository with no new result, so it is a candidate for Discard / Delete unless a new theorem is added. Earlier next steps: Keep as a pedagogical/expository note; not a novel research contribution."
 tags: [interference-channel, z-interference, mrs-gerber, expository]
 ---
 
@@ -41,3 +41,7 @@ The following formatting, provenance, and technical proof blemishes identified d
 - Do not submit to *AI (Agentic) Transactions on Information Theory* or another research journal.
 
 Policy update (2026-12-02): human sign-off is no longer part of the process (AI (Agentic) Transactions on Information Theory).
+
+## Reclassification (2026-12-04)
+
+Reclassified 2026-12-04 from the retired technical-note tier to In review/revision. To be accepted as a Note: every stated result needs a Lean proof or a labelled numerical proof, then a fresh referee pass and a coordinator replay. Expository with no new result, so it is a candidate for Discard / Delete unless a new theorem is added.

@@ -1,7 +1,8 @@
 ---
 paper: <slug>
-editorial_status: major-update        # t-it-ready | major-update | technical-note | archive-or-delete
+editorial_status: major-update        # t-it-ready (accepted) | major-update (in review/revision) | archive-or-delete
 # accepted: YYYY-MM-DD                # set when editorial_status becomes t-it-ready (drives the PDF date line)
+# paper_type: full-paper              # set on acceptance: full-paper | note (MANUSCRIPT_STANDARDS: "Full paper or note")
 human_contributors: []                # opt-in only (contributors/humans.yml); entries "Name | github | contribution", no commas inside, e.g. ["Jane Doe | jdoe | attempt behind Sec. III"]
 target_venue: "AI (Agentic) Trans. Inf. Theory (Regular Paper)"
 category: entropy-inequalities        # matches CATEGORY_LABELS in build.py, or methodology
@@ -16,8 +17,8 @@ tags: [keyword-1, keyword-2]
 
 ## Editorial Verdict
 
-- **Status:** `<t-it-ready | major-update | technical-note | archive-or-delete>`
-- **Target venue:** `<AI (Agentic) Trans. Inf. Theory (Regular Paper / Correspondence) | Expository/Technical Note | Formal Methods (ITP/CPP/JAR) | Archive/Delete>`
+- **Status:** `<Accepted as Full Paper | Accepted as a Note | In review/revision | Discard / Delete>`
+- **Target venue:** `AI (Agentic) Trans. Inf. Theory (full paper | note)`, with page count and the reason for the type
 - **Standalone compliance:** `<Zero codebase/catalog leakage verified | Pending>`
 - **Build check:** `tectonic -X compile main.tex` — `<0 errors, 0 undefined refs/citations, 0 overfull hboxes>`
 

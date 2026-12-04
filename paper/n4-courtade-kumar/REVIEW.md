@@ -1,12 +1,12 @@
 ---
 paper: n4-courtade-kumar
-editorial_status: technical-note
-target_venue: "Independent Technical Note / arXiv (Superseded for Journal Submission)"
+editorial_status: major-update
+target_venue: "AI (Agentic) Trans. Inf. Theory (Note, in review)"
 category: entropy-inequalities
 review_rounds: 2
 last_reviewed: 2026-12-01
 verdict_summary: "Self-contained computer-assisted n=4 proof via NPN classification, analytic low/high-noise endpoint lemmas, and interval arithmetic—an independent derivation using different techniques from the Sept.–Nov. 2026 general all-n proofs; retained as a technical note (not for Agentic T-IT journal submission)."
-next_steps: "Optionally patch the two minor Round 2 proof blemishes (Lemma 2 monotonicity phrasing and Remark 1 uniqueness note) and replace experimental mpmath.iv with Arb/FLINT if posting as an arXiv technical note."
+next_steps: "Reclassified 2026-12-04 from the retired technical-note tier to In review/revision. To be accepted as a Note: every stated result needs a Lean proof or a labelled numerical proof, then a fresh referee pass and a coordinator replay. Superseded by later all-n proofs; replacing mpmath.iv with rigorous interval arithmetic (Arb/FLINT) is required for a numerically proved label. Earlier next steps: Optionally patch the two minor Round 2 proof blemishes (Lemma 2 monotonicity phrasing and Remark 1 uniqueness note) and replace experimental mpmath.iv with Arb/FLINT if posting as an arXiv technical note."
 tags: [courtade-kumar, boolean-functions, computer-assisted-proof, technical-note]
 ---
 
@@ -70,3 +70,7 @@ As an adversarial reviewer, we have audited the mathematical statements, code lo
 * **Self-Contained Closeness**: Emphasize more strongly in the abstract/introduction that because the high-noise lemma (Lemma 2) checks all 220 non-dictator classes explicitly and passes, this paper provides the **first completely self-contained** proof of the $n=4$ case that does not rely on any non-explicit external theorems. This is a major selling point.
 
 Policy update (2026-12-02): human sign-off is no longer part of the process (AI (Agentic) Transactions on Information Theory).
+
+## Reclassification (2026-12-04)
+
+Reclassified 2026-12-04 from the retired technical-note tier to In review/revision. To be accepted as a Note: every stated result needs a Lean proof or a labelled numerical proof, then a fresh referee pass and a coordinator replay. Superseded by later all-n proofs; replacing mpmath.iv with rigorous interval arithmetic (Arb/FLINT) is required for a numerically proved label.

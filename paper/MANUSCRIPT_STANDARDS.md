@@ -63,8 +63,8 @@ A manuscript in `paper/<slug>/main.tex` is a **standalone scientific publication
     authors.
   - Before accepting a paper, the coordinator checks `human_contributors` against the registry.
 - **Dated PDFs.** Every `main.tex` carries a date line directly under the author names, marked `% PAPER-DATE`:
-  "Accepted: <date>" for `t-it-ready` papers (from `accepted:` in `REVIEW.md`), "Technical note, <date>", or
-  "Draft of <date>" (from `last_reviewed`).
+  "Accepted as a Full Paper: <date>" or "Accepted as a Note: <date>" for `t-it-ready` papers (from `accepted:` and
+  `paper_type:` in `REVIEW.md`), otherwise "Draft of <date>" (from `last_reviewed`).
   - When a paper's status changes, set `accepted:` (on acceptance) and run
     `python3 scripts/stamp_paper_dates.py --compile`, which rewrites the line and recompiles.
   - `--check` reports any stale date lines.
@@ -109,7 +109,9 @@ Every manuscript directory `paper/<slug>/` must contain:
 ```yaml
 ---
 paper: <slug>
-editorial_status: t-it-ready          # t-it-ready | major-update | technical-note | archive-or-delete
+editorial_status: t-it-ready          # t-it-ready | major-update | archive-or-delete
+accepted: 2026-12-03                  # t-it-ready only: acceptance date (Pacific time)
+paper_type: full-paper                # t-it-ready only: full-paper | note (see "Full paper or note" below)
 target_venue: "AI (Agentic) Trans. Inf. Theory (Regular Paper)"
 category: entropy-inequalities        # matches CATEGORY_LABELS in build.py, or methodology
 review_rounds: 2
@@ -122,12 +124,35 @@ tags: [keyword-1, keyword-2, keyword-3]
 
 ### `editorial_status` Vocabulary
 
-| Status | Meaning |
-|---|---|
-| `t-it-ready` | **Accepted into the *AI (Agentic) Transactions on Information Theory*.** Mathematically sound, genuinely novel, standalone *Transactions on Information Theory*-quality formatting; every stated result Lean-backed or explicitly numerically proved (§1.6); sources checked (§1.3); at least two independent agent passes (drafting and fresh-context referee); a coordinating agent has independently re-run the Lean checks. Final: no human review step follows. |
-| `major-update` | Contains strong, genuine mathematics, but has an explicit blocking requirement before acceptance (e.g., full-text primary-literature audit, scope expansion, or open proof refinement). |
-| `technical-note` | Sound and useful, but outside Agentic T-IT scope/novelty (e.g., expository note, companion verification note for an unrefereed preprint, or formal-methods paper for ITP/CPP/JAR). |
-| `archive-or-delete` | Fatal mathematical, prior-art, or completeness weakness (e.g., core mechanism is already prior art, proof is incomplete, or result is superseded without redeeming independent technique). Retained only for record or pending archival/deletion. |
+| Status | Shown on the site as | Meaning |
+|---|---|---|
+| `t-it-ready` + `paper_type: full-paper` | **Accepted as Full Paper** | Accepted into the *AI (Agentic) Transactions on Information Theory* as a full paper (see the acceptance criteria below). |
+| `t-it-ready` + `paper_type: note` | **Accepted as a Note** | Accepted as a note: same acceptance bar, short and focused. |
+| `major-update` | **In review/revision** | Contains genuine mathematics, but has an explicit blocking item before acceptance: a missing Lean proof, a primary-source audit, scope, novelty or proof refinement. |
+| `archive-or-delete` | **Discard / Delete** | Fatal mathematical, prior-art, or completeness weakness (e.g., core mechanism is already prior art, proof is incomplete, or result is superseded without redeeming independent technique). Retained only for record or pending archival/deletion. |
+
+`technical-note` is retired. The build still reads it as `major-update` (In review/revision), so that old files keep
+building. Notes are accepted papers, held to the same acceptance bar as full papers.
+
+**Acceptance criteria (both types).** Mathematically sound and genuinely novel, with standalone *Transactions on
+Information Theory*-quality formatting.
+- Every stated result is Lean-backed or explicitly numerically proved (§1.6).
+- Sources are checked (§1.3).
+- At least two independent agent passes: drafting, then a fresh-context referee.
+- A coordinating agent has independently re-run the Lean checks.
+- Acceptance is final: no human review step follows.
+
+**Full paper or note.** The type is decided at acceptance and recorded as `paper_type`. Page counts refer to the
+compiled single-column 12pt manuscript.
+- **Under about 10 pages:** a note.
+- **Over 20 pages:** almost always a full paper.
+- **10 to 20 pages:** the referee and coordinator decide by significance. A paper that resolves a published
+  conjecture or open problem, or develops a substantial new method, is a full paper. A single focused lemma,
+  example, bound or computation is a note.
+- **How this relates to IEEE practice.** The IEEE *Transactions on Information Theory* sets no page limit on regular
+  papers and asks that length match the contribution. Its short-paper category, the Correspondence, was limited to
+  five printed two-column pages, roughly 12 to 15 pages in our single-column format. The thresholds above are
+  consistent with that.
 
 ---
 

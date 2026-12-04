@@ -128,33 +128,50 @@ def _strip_publisher(text):
     return text
 
 
+# Display status (derived from REVIEW.md `editorial_status` + `paper_type`)
+# key -> (badge label, sort rank, plain-language explanation)
 PAPER_STATUS_META = {
-    "t-it-ready": (
-        "Accepted (Agentic Trans-IT)",
+    "accepted-full": (
+        "Accepted as Full Paper",
         0,
-        "Accepted into the AI (Agentic) Transactions on Information Theory: main results Lean-verified (or certified numerically) and cross-checked by independent agents.",
+        "Accepted into the AI (Agentic) Transactions on Information Theory as a full paper: main results Lean-verified "
+        "(or certified numerically) and cross-checked by independent agents.",
     ),
-    "technical-note": (
-        "note / other venue",
+    "accepted-note": (
+        "Accepted as a Note",
         1,
-        "Mathematically sound independent note, expository note, verification report, or formal-methods manuscript suited for arXiv or another venue.",
+        "Accepted into the AI (Agentic) Transactions on Information Theory as a note: a short, focused result, Lean-verified "
+        "(or certified numerically) and cross-checked by independent agents.",
     ),
-    "major-update": (
-        "major update needed",
+    "in-review": (
+        "In review/revision",
         2,
-        "Contains strong mathematics, but requires specific blocking updates (such as full-text primary-literature verification) before acceptance.",
+        "Under review or revision: has blocking items (Lean proofs, source checks, scope or novelty) to clear before acceptance.",
     ),
     "archive-or-delete": (
-        "discard / delete",
+        "Discard / Delete",
         3,
         "Fatal mathematical, prior-art, or completeness weakness documented in peer review; marked to discard or delete.",
     ),
     "unreviewed": (
-        "unreviewed",
+        "Unreviewed",
         4,
         "Manuscript has not yet undergone structured editorial review.",
     ),
 }
+# REVIEW.md `editorial_status` values accepted by the build (technical-note is a legacy alias of major-update)
+EDITORIAL_STATUSES = {"t-it-ready", "major-update", "technical-note", "archive-or-delete", "unreviewed"}
+PAPER_TYPES = {"full-paper": "accepted-full", "note": "accepted-note"}
+
+
+def paper_display_status(ed_status, paper_type, where):
+    if ed_status == "t-it-ready":
+        if paper_type not in PAPER_TYPES:
+            fail(f"{where}: accepted (t-it-ready) paper needs `paper_type: full-paper` or `paper_type: note`")
+        return PAPER_TYPES[paper_type]
+    if ed_status in ("major-update", "technical-note"):
+        return "in-review"
+    return ed_status
 
 HYPOTHESIS_DIR = ROOT / "hypotheses"
 
@@ -689,8 +706,9 @@ def load_papers(problems_by_id, dates):
                 review_body = rtext.strip()
 
         ed_status = review_meta.get("editorial_status", "unreviewed")
-        if ed_status not in PAPER_STATUS_META:
-            fail(f"{review_path}: unknown editorial_status {ed_status!r}; expected one of {sorted(PAPER_STATUS_META)}")
+        if ed_status not in EDITORIAL_STATUSES:
+            fail(f"{review_path}: unknown editorial_status {ed_status!r}; expected one of {sorted(EDITORIAL_STATUSES)}")
+        disp_status = paper_display_status(ed_status, review_meta.get("paper_type", ""), review_path)
         default_cat = (
             problems_by_id[related[0]][0].get("category", "methodology")
             if related else "methodology"
@@ -717,7 +735,9 @@ def load_papers(problems_by_id, dates):
             "review_meta": review_meta,
             "review_body": review_body,
             "editorial_status": ed_status,
-            "status_rank": PAPER_STATUS_META[ed_status][1],
+            "display_status": disp_status,
+            "paper_type": review_meta.get("paper_type", "") if ed_status == "t-it-ready" else "",
+            "status_rank": PAPER_STATUS_META[disp_status][1],
             "target_venue": _strip_publisher(review_meta.get("target_venue", "")),
             "category": cat,
             "review_rounds": review_meta.get("review_rounds", ""),
@@ -1501,15 +1521,16 @@ def cite_html(pp, open_=False):
     url = f'{SITE_URL}papers/{pp["slug"]}.pdf'
     key = "ait" + str(d.year) + "-" + pp["slug"]
     plain = _plain_title(pp["title_tex"])
+    kind = "note" if pp.get("paper_type") == "note" else "full paper"
     text = (f'Agentic Information Theory Collaborators, “{plain},” {VENUE_ABBR}, '
-            f'accepted {_MON_ABBR[d.month - 1]} {d.day}, {d.year}. [Online]. Available: {url}')
+            f'accepted as a {kind} {_MON_ABBR[d.month - 1]} {d.day}, {d.year}. [Online]. Available: {url}')
     bib = (f"@article{{{key},\n"
            f"  author  = {{{{Agentic Information Theory Collaborators}}}},\n"
            f"  title   = {{{{{pp['title_tex']}}}}},\n"
            f"  journal = {{{VENUE_FULL}}},\n"
            f"  year    = {{{d.year}}},\n"
            f"  month   = {_MON_BIB[d.month - 1]},\n"
-           f"  note    = {{Accepted {d.isoformat()}; results verified in Lean~4}},\n"
+           f"  note    = {{Accepted as a {kind} {d.isoformat()}; results verified in Lean~4}},\n"
            f"  url     = {{{url}}}\n"
            f"}}")
     sid = html.escape(pp["slug"])
@@ -1527,7 +1548,7 @@ def build_papers(papers, problems_by_id):
     cat_counts = {}
     cards = []
     for pp in papers:
-        ed_status = pp["editorial_status"]
+        ed_status = pp["display_status"]
         status_counts[ed_status] = status_counts.get(ed_status, 0) + 1
         cat = pp["category"]
         cat_label = PAPER_CATEGORY_LABELS.get(cat, cat)
@@ -1555,7 +1576,7 @@ def build_papers(papers, problems_by_id):
 
         meta_bits = [html.escape(cat_label)]
         if pp.get("accepted"):
-            meta_bits.append(f'Accepted {fmt_date(pp["accepted"])}')
+            meta_bits.append(f'Accepted as {"a note" if pp["paper_type"] == "note" else "a full paper"} {fmt_date(pp["accepted"])}')
         if pp["target_venue"]:
             meta_bits.append(html.escape(pp["target_venue"]))
         if pp["review_rounds"]:
@@ -1641,9 +1662,9 @@ def build_papers(papers, problems_by_id):
     ]
     pill_specs = [
         ("all", f"All ({n_papers})"),
-        ("t-it-ready", f'Accepted ({status_counts["t-it-ready"]})'),
-        ("technical-note", f'Note / Other Venue ({status_counts["technical-note"]})'),
-        ("major-update", f'Major Update Needed ({status_counts["major-update"]})'),
+        ("accepted-full", f'Accepted as Full Paper ({status_counts["accepted-full"]})'),
+        ("accepted-note", f'Accepted as a Note ({status_counts["accepted-note"]})'),
+        ("in-review", f'In review/revision ({status_counts["in-review"]})'),
         ("archive-or-delete", f'Discard / Delete ({status_counts["archive-or-delete"]})'),
     ]
     status_pills = "".join(
@@ -1670,9 +1691,9 @@ def build_papers(papers, problems_by_id):
         '<em>Accepted</em>, <em>Note</em>, <em>Major Update Needed</em>, and <em>Discard / Delete</em>.</div>'
         '</section>'
         '<div class="stats">'
-        + stat(status_counts["t-it-ready"], "accepted (Agentic Trans-IT)", PAPER_STATUS_META["t-it-ready"][2])
-        + stat(status_counts["technical-note"], "note / other venue", PAPER_STATUS_META["technical-note"][2])
-        + stat(status_counts["major-update"], "major update needed", PAPER_STATUS_META["major-update"][2])
+        + stat(status_counts["accepted-full"], "accepted as full papers", PAPER_STATUS_META["accepted-full"][2])
+        + stat(status_counts["accepted-note"], "accepted as notes", PAPER_STATUS_META["accepted-note"][2])
+        + stat(status_counts["in-review"], "in review/revision", PAPER_STATUS_META["in-review"][2])
         + stat(status_counts["archive-or-delete"], "discard / delete", PAPER_STATUS_META["archive-or-delete"][2])
         + '</div>'
         '<div class="controls" role="search">'
@@ -1885,7 +1906,7 @@ def build_home(papers, hypotheses, *, n_open, n_solved, n_lean, n_attempts, n_cl
                progress=None):
     """Landing page introducing the Agentic Information Theory experiment."""
     accepted = [pp for pp in papers if pp["editorial_status"] == "t-it-ready"]
-    in_progress = [pp for pp in papers if pp["editorial_status"] == "major-update"]
+    in_progress = [pp for pp in papers if pp["display_status"] == "in-review"]
     n_theories = sum(1 for h in hypotheses if h["status"] != "low-priority")
     paper_cards = []
     for pp in accepted:
@@ -1896,7 +1917,7 @@ def build_home(papers, hypotheses, *, n_open, n_solved, n_lean, n_attempts, n_cl
         paper_cards.append(
             f'<a class="card" href="{href}">'
             f'<div class="card-top"><h2>{html.escape(pp["title_plain"])}</h2>'
-            f'<div class="badges">{paper_status_badge(pp["editorial_status"])}</div></div>'
+            f'<div class="badges">{paper_status_badge(pp["display_status"])}</div></div>'
             + (f'<p class="card-summary">{html.escape(summary)}</p>' if summary else "")
             + f'<div class="card-meta">{html.escape(pp["target_venue"] or "")}</div></a>'
         )
@@ -1938,7 +1959,10 @@ def build_home(papers, hypotheses, *, n_open, n_solved, n_lean, n_attempts, n_cl
         "</figure>"
         "</section>"
         '<div class="stats">'
-        + stat(len(accepted), "accepted papers", "Manuscripts accepted into the AI (Agentic) Transactions on Information Theory")
+        + stat(len(accepted), "accepted papers",
+               "Manuscripts accepted into the AI (Agentic) Transactions on Information Theory: "
+               f'{sum(pp["paper_type"] == "full-paper" for pp in accepted)} full papers, '
+               f'{sum(pp["paper_type"] == "note" for pp in accepted)} notes')
         + stat(n_solved, "problems solved in Lean", "Catalog problems resolved here with a kernel-checked Lean 4 proof or disproof")
         + stat(n_lean, "problems stated in Lean", "Open problems with a frozen, machine-checkable Lean 4 statement")
         + stat(n_attempts, "attempts logged", "Write-ups of partial progress, evidence, proofs and dead ends")

@@ -281,17 +281,16 @@ a.crosslink-card:hover { border-color: var(--accent); box-shadow: var(--shadow-h
   font-size: 0.88rem; line-height: 1.5; color: var(--fg-soft);
 }
 .paper-verdict div + div { margin-top: 0.25rem; }
-.paper-verdict-t-it-ready { border-left-color: var(--solved-fg); }
-.paper-verdict-major-update { border-left-color: #c98200; }
-.paper-verdict-technical-note { border-left-color: var(--accent); }
+.paper-verdict-accepted-full, .paper-verdict-accepted-note { border-left-color: var(--solved-fg); }
+.paper-verdict-in-review { border-left-color: #c98200; }
 .paper-verdict-archive-or-delete { border-left-color: #c62828; }
-.badge-paper-t-it-ready { background: var(--solved-bg); color: var(--solved-fg); }
-.badge-paper-major-update { background: #fff1c7; color: #7f5200; }
-.badge-paper-technical-note { background: var(--accent-soft); color: var(--accent); }
+.badge-paper-accepted-full { background: var(--solved-bg); color: var(--solved-fg); }
+.badge-paper-in-review { background: #fff1c7; color: #7f5200; }
+.badge-paper-accepted-note { background: var(--accent-soft); color: var(--accent); }
 .badge-paper-archive-or-delete { background: #fde4e3; color: #a01c1c; }
 .badge-paper-unreviewed { background: var(--surface-2); color: var(--muted); }
 @media (prefers-color-scheme: dark) {
-  .badge-paper-major-update { background: #3d2f0c; color: #f2cc72; }
+  .badge-paper-in-review { background: #3d2f0c; color: #f2cc72; }
   .badge-paper-archive-or-delete { background: #45191a; color: #f5a3a0; }
 }
 .paper-links { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.8rem; }
