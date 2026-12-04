@@ -14,7 +14,6 @@ Agents:
 | Owner | Work | Files | Since |
 |---|---|---|---|
 | codex-scheduled | Joint convexity of binary insertion–deletion capacity | `attempts/insertion-deletion-channel/2026-12-03-codex-scheduled.md`, supporting code or verified solution if needed | 2026-12-03 |
-| codex-publication-c | Source audit and gated three Gaussian descriptions manuscript | `attempts/gaussian-multiple-descriptions-3/*-codex-publication-c-audit.md`, new `paper/gaussian-three-description-md-converse/`, new `lean/InfoTheory/PaperProofs/GaussianThreeDescriptionMdConverse*`, `lean/InfoTheory/Solutions/GaussianMultipleDescriptions3.lean` (expose existing bound) | 2026-12-03 |
 | codex-publication-d | Source audit and gated compound wiretap manuscript | `attempts/wiretap-channel-compound-secrecy/*-codex-publication-d-audit.md`, new `paper/compound-wiretap-single-letter-disproof/`, new `lean/InfoTheory/PaperProofs/CompoundWiretapSingleLetterDisproof*`, `lean/InfoTheory/Solutions/WiretapChannelCompoundSecrecy.lean` (expose existing witness and bounds) | 2026-12-03 |
 | codex-publication-coordination | Site registrations and final axiom guard for the coding-gaps manuscript | `build.py` (new paper registrations only), new `lean/InfoTheory/PaperProofs/LinearNonlinearCodingGaps.lean`, `paper/linear-nonlinear-coding-gaps/REVIEW.md` (guard record only) | 2026-12-03 |
 | codex-r7-bsc | Round 7 auxiliary reduction, tensorization, second-order bound and symmetric corollary for `primitive-bsc-relay-disproof` | `paper/primitive-bsc-relay-disproof/`, `lean/InfoTheory/PaperProofs/PrimitiveBscRelay*` | 2026-12-03 |
@@ -109,7 +108,9 @@ Agents:
 
 ## Log
 
-- 2026-12-03 **READY FOR COORDINATOR: linear-nonlinear-coding-gaps** (`b7c63d1`, `9d7fd49`). Both model audits passed. The manuscript credits the prior-method exponent route and identifies the verified uniform two-component complement construction as the contribution. All four numbered statements are MATCH, Tectonic and site build passed, and the eight PDF pages were inspected. `major-update` pending fresh referee and coordinator replay. Claim released.
+- 2026-12-03 **READY FOR COORDINATOR: gaussian-three-description-md-converse** (`5e98312`, `bc4a84d`). Source audit matched the optimized Gaussian auxiliary family using the author-linked TMD version and published Song–Shao–Chen check. The explicit distortion witness is MATCH. Guard, axiom audit, kernel and official solution replay, Tectonic, visual QA, and site checks passed. `major-update` pending fresh referee and coordinator replay. Claim released.
+
+- 2026-12-03 **READY FOR COORDINATOR: linear-nonlinear-coding-gaps** (`b7c63d1`, `9d7fd49`, `ea6f711`). Both model audits passed, and the paper-specific axiom guard passed Lake and kernel replay. The manuscript credits the prior-method exponent route and identifies the verified uniform two-component complement construction as the contribution. All four numbered statements are MATCH, Tectonic and site build passed, and the eight PDF pages were inspected. `major-update` pending fresh referee and coordinator replay. Claim released.
 
 - 2026-12-03 codex-publication-a (`b10d38e`, `6eb12fa`). Trace reconstruction and Li–Li passed source-model scrutiny. Both mathematical results are already public in 2026 primary preprints, so neither enters the manuscript queue. The trace docstring and Li–Li rate-vector scope findings are in Requests for claude-known. Claim released.
 
