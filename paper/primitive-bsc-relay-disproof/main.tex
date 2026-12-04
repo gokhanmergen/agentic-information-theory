@@ -297,6 +297,25 @@ For any $\eta > 0$, set $\widetilde{R}_0 := n(R_0 + \eta)$. Since $J - Z^n - (X^
   &= I(X^n; Y^n) + I(J; Z^n \mid Y^n) - I(J; Z^n \mid X^n, Y^n) + n\eta \\
   &= I(X^n; Y^n, J) + n\eta > n R.
 \end{align*}
+For the cardinality bound, fix the input law and write
+$q_j(z):=P_{J\mid Z^n}(j\mid z)$ for the test columns, where $z$ denotes
+a relay block. Let $a_j$ and $b_j$ be the contributions of column $j$
+to $H(Z^n\mid Y^n,J)$ and $H(X^n\mid Y^n,J)$, respectively.
+Both contributions are homogeneous under nonnegative column scaling.
+Indeed, in the difference of the two column entropies defining
+conditional entropy, the extra term from scaling all masses by the
+same factor cancels because the two columns have the same total mass.
+
+Discard identically zero columns. If more than $|\mathcal{Z}|^n+1$
+columns remain, the vectors $(q_j,a_j)$ are linearly dependent.
+A nonzero dependence $d$ has both positive and negative entries since
+the $q_j$ are nonnegative and nonzero. Choose its sign so that
+$\sum_j d_j b_j\le 0$, and multiply each column by $1+t d_j$ with
+$t=\min_{d_j<0}(-1/d_j)$. The new columns are nonnegative and at
+least one vanishes. All row sums and $H(Z^n\mid Y^n,J)$ are preserved,
+while $H(X^n\mid Y^n,J)$ cannot increase. Iteration gives the required
+cardinality at the same pipe cost and at least the original rate.
+
 By the Cover--El Gamal / Kim single-letter CF achievability
 theorem~\cite{CoverElGamal79,Kim07,ElGamalKim11} applied to $\widetilde{W}$, for any
 $\varepsilon > 0$ and any $R' \in (0, R)$, there exists $m_0$ such that for every $m \ge m_0$
@@ -1265,9 +1284,9 @@ theorem~\cite[Proposition~3]{Kim07} for the finite block channels. It also
 verifies the two-repetition information rate, pipe cost, and operational
 comparison, as well as both witness expansions. The printed finite-block
 slope bounds and witness entropy comparisons have rigorous arithmetic certificates. Lean verifies the operational
-properties in Lemma~\ref{lem:super-cf}(a) for general finite channels. Arbitrary
-auxiliary alphabet reduction, the second-order bound, and tensorization
-await formal verification.
+properties in Lemma~\ref{lem:super-cf} for general finite channels, including
+reduction of arbitrary finite test alphabets at the exact pipe cost.
+The second-order bound and tensorization await formal verification.
 Supplementary proofs and arithmetic certificates are available as an archival artifact.
 \end{remark}
 

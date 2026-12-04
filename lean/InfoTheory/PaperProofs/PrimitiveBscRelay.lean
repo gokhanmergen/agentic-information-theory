@@ -1,3 +1,4 @@
+import InfoTheory.PaperProofs.PrimitiveBscRelaySupport.AuxiliaryReduction
 import InfoTheory.PaperProofs.PrimitiveBscRelaySupport.Majority
 import InfoTheory.PaperProofs.PrimitiveBscRelaySupport.SlopeCalculus
 import InfoTheory.PaperProofs.PrimitiveBscRelaySupport.SuperLetterCf
@@ -33,6 +34,10 @@ exact-budget time sharing with the direct link.
 -- Fail the build if any headline result depends on a non-standard axiom.
 run_cmd do
   for result in [
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.sparse_auxiliary_weights,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.primitiveTest_reduce_auxiliary,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.primitiveCapacity_ge_superLetterCf,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.primitiveBscRelaySlope_ge_superLetterCf,
       ``InfoTheory.PaperProofs.PrimitiveBscRelay.majority_three_rate,
       ``InfoTheory.PaperProofs.PrimitiveBscRelay.majority_three_gap_of_entropy_gap,
       ``InfoTheory.PaperProofs.PrimitiveBscRelay.majority_three_rational_gap,
