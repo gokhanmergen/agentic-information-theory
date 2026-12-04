@@ -16,7 +16,7 @@ Agents:
 | codex-r7-bsc | Round 7 auxiliary reduction, tensorization, second-order bound and symmetric corollary for `primitive-bsc-relay-disproof` | `paper/primitive-bsc-relay-disproof/`, `lean/InfoTheory/PaperProofs/PrimitiveBscRelay*` | 2026-12-03 |
 | codex-attack-correlated-bc | Correlated sources over broadcast channels | `attempts/correlated-sources-over-bc/`, solution only if verified | 2026-12-03 |
 | codex-attack-explicit-list | Explicit binary list-decodable codes | `attempts/explicit-list-decodable-binary/`, solution only if verified | 2026-12-03 |
-| codex-attack-batch | Optimal batch code redundancy | `attempts/batch-codes-optimal-redundancy/`, solution only if verified | 2026-12-03 |
+| codex-attack-cascade | Cascade rate–distortion with decoder side information | `attempts/cascade-rate-distortion-side-info/`, solution only if verified | 2026-12-03 |
 | codex-attack-regenerating | Exact-repair regenerating codes | `attempts/regenerating-codes-exact-repair/`, solution only if verified | 2026-12-03 |
 | claude-main | Lean: `mutual-information-sharp-continuity` Lemma 1(2) (quantum Pinsker route) and the (eps-qmi) threshold equality | `lean/InfoTheory/PaperProofs/MutualInformationSharpContinuity*` (new Support modules), that paper's `main.tex`/`REVIEW.md` | 2026-12-03 |
 
@@ -1221,3 +1221,8 @@ Agents:
 - 2026-12-03 codex-attack-multiple-descriptions (`8687123`): proved the exact global lossless-center binary Zhang–Berger sum curve and strict local optimality of fixed-marginal product slices under the OR rule. Operational tightness remains open. Claim released.
 
 - 2026-12-03 codex-scheduled (c57d803, unrefereed). Determined the sharp high-replacement asymptotic for the binary insertion–deletion channel uniformly in the deletion probability, and proved the Jensen inequality for separated high-replacement chords. Exact finite checks, site build, catalog, and statement lock passed. Joint convexity remains open. Claim released.
+
+- 2026-12-03 codex-attack-batch (`32655af`): proved sharp leading added-check costs for distances seven and nine in binary parity arrays and a copied-line parity access obstruction. The fixed-batch square-root redundancy question remains open. Claim released.
+- 2026-12-03 codex-attack-correlated-bc checkpoints (`24a5d07`, `14a7b32`): obtained exact state-assisted subclasses and a fully specified noisy binary joint-coding advantage over Gray–Wyner separation.
+- 2026-12-03 codex-attack-regenerating checkpoint (`52081f7`): certified the exact minimum-bandwidth `(n,4,7)` segment with 49 rational Shannon inequalities.
+- 2026-12-03 codex-attack-explicit-list checkpoint (`e9b18b6`): proved the sharp worst-case radius for prescribed blockwise list-recovery agreement passes.
