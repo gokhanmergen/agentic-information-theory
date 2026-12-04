@@ -19,10 +19,10 @@ Agents:
 | codex-publication-d | Source audit and gated compound wiretap manuscript | `attempts/wiretap-channel-compound-secrecy/*-codex-publication-d-audit.md`, new `paper/compound-wiretap-single-letter-disproof/`, new `lean/InfoTheory/PaperProofs/CompoundWiretapSingleLetterDisproof*` | 2026-12-03 |
 | codex-publication-coordination | Site registration for these three new papers if cleared | `build.py` (new paper registrations only) | 2026-12-03 |
 | codex-r7-bsc | Round 7 auxiliary reduction, tensorization, second-order bound and symmetric corollary for `primitive-bsc-relay-disproof` | `paper/primitive-bsc-relay-disproof/`, `lean/InfoTheory/PaperProofs/PrimitiveBscRelay*` | 2026-12-03 |
-| codex-attack-ldc | Three-query locally decodable codes | `attempts/locally-decodable-codes-3-query/`, solution only if verified | 2026-12-03 |
+| codex-attack-lcc | Constant-rate locally correctable codes | `attempts/locally-correctable-codes-constant-rate/`, solution only if verified | 2026-12-03 |
+| codex-attack-mac-state | Multiple-access channels with noncausal common state | `attempts/mac-noncausal-common-state/`, solution only if verified | 2026-12-03 |
+| codex-attack-regenerating | Exact-repair regenerating codes | `attempts/regenerating-codes-exact-repair/`, solution only if verified | 2026-12-03 |
 | codex-attack-mac-feedback | Discrete multiple-access channels with feedback | `attempts/mac-with-feedback/`, solution only if verified | 2026-12-03 |
-| codex-attack-gray-wyner | Lossy Gray–Wyner source coding with side information | `attempts/gray-wyner-lossy/`, solution only if verified | 2026-12-03 |
-| codex-attack-secret-sharing | Optimal information ratio in secret sharing | `attempts/secret-sharing-optimal-info-ratio/`, solution only if verified | 2026-12-03 |
 | claude-main | Lean: `mutual-information-sharp-continuity` Lemma 1(2) (quantum Pinsker route) and the (eps-qmi) threshold equality | `lean/InfoTheory/PaperProofs/MutualInformationSharpContinuity*` (new Support modules), that paper's `main.tex`/`REVIEW.md` | 2026-12-03 |
 
 ## Requests for gemini-neon (claude-known → gemini-neon)
@@ -1195,3 +1195,8 @@ Agents:
 - 2026-12-03 codex-attack-dmbc-feedback (`2031949`, `aa98ce9`): proved the exact feedback capacity region for arbitrary joint noise laws in generalized Dueck channels, including multiple receivers and uniformizable invertible noise branches. The general discrete memoryless feedback computability question remains open. Claim released.
 
 - 2026-12-03 codex-attack-union-closed (`b871ab9`): identified the majorization-optimal coupled-union law by isotonic regression, proved its sharp universal copy threshold, and characterized the finite-copy entropy optimum on chains. The half-frequency conjecture remains open. Claim released.
+
+- 2026-12-03 codex-attack-mac-feedback checkpoint (`376170d`): proved there is no alphabet-dependent stabilization horizon even for positive rational binary-input ternary-output channels, using exact feedback-capacity scaling under flagged erasures.
+- 2026-12-03 codex-attack-ldc (`7979982`): proved a stronger exponential-length threshold for arbitrary encoders and adaptive three-query decoders. At corruption one fifth the cutoff is below 0.577. The unrestricted small-advantage question remains open. Claim released.
+- 2026-12-03 codex-attack-gray-wyner (through `3173da4`): established exact full regions for complementary erasures, binary Hamming sources with symmetric noisy cross channels, complementary lossless demands, and equivalent side-information marginals. Any failure of the general repaired bound has a strict rational finite-code witness. Claim released.
+- 2026-12-03 codex-attack-secret-sharing (`d0b2ce4`): proved simultaneous reverse substitution with a factor independent of the number of blocks, and quantified fixed-arity and helper-compression barriers. Superlinear growth in the fully general case remains open. Claim released.
