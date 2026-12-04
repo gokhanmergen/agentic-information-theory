@@ -655,6 +655,7 @@ def load_papers(problems_by_id, dates):
         macros = _tex_macros(tex)
         m = re.search(r"\\title\{((?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*)\}", tex, flags=re.S)
         title = tex_to_html(m.group(1), macros) if m else d.name
+        title_tex = " ".join(m.group(1).split()) if m else d.name
         m = re.search(r"\\begin\{abstract\}(.*?)\\end\{abstract\}", tex, flags=re.S)
         abstract = tex_to_html(m.group(1), macros) if m else ""
         kw_m = re.search(r"\\begin\{IEEEkeywords\}(.*?)\\end\{IEEEkeywords\}", tex, flags=re.S)
@@ -706,6 +707,7 @@ def load_papers(problems_by_id, dates):
             "slug": slug,
             "title": title,
             "title_plain": html.unescape(re.sub(r"<[^>]+>", "", title)),
+            "title_tex": title_tex,
             "abstract": abstract,
             "keywords": keywords,
             "summary": summary,
@@ -1474,6 +1476,51 @@ def paper_status_badge(ed_status):
             f'{html.escape(label)}</span>')
 
 
+VENUE_FULL = "AI (Agentic) Transactions on Information Theory"
+VENUE_ABBR = "AI (Agentic) Trans. Inf. Theory"
+_MON_ABBR = ["Jan.", "Feb.", "Mar.", "Apr.", "May", "Jun.", "Jul.", "Aug.", "Sep.", "Oct.", "Nov.", "Dec."]
+_MON_BIB = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"]
+
+
+def _plain_title(tex_title):
+    """LaTeX title -> readable plain text for a citation string."""
+    t = tex_title
+    t = re.sub(r"\\([`'^\"~=.])\{?([A-Za-z])\}?", lambda m: {"'": {"e": "é", "u": "ú", "a": "á", "o": "ó", "i": "í"},
+               '"': {"o": "ö", "u": "ü", "a": "ä"}, "`": {"e": "è", "a": "à"}}.get(m.group(1), {}).get(m.group(2), m.group(2)), t)
+    t = t.replace("---", "—").replace("--", "–").replace("~", " ").replace("\\ ", " ")
+    t = re.sub(r"\$([^$]*)\$", lambda m: re.sub(r"[{}\\]", "", m.group(1)), t)
+    t = re.sub(r"\\[A-Za-z]+\s*", "", t).replace("{", "").replace("}", "")
+    return " ".join(t.split())
+
+
+def cite_html(pp, open_=False):
+    """'How to cite' box (BibTeX + IEEE-style text) for an accepted paper, or '' otherwise."""
+    if not pp.get("accepted"):
+        return ""
+    d = datetime.date.fromisoformat(pp["accepted"][:10])
+    url = f'{SITE_URL}papers/{pp["slug"]}.pdf'
+    key = "ait" + str(d.year) + "-" + pp["slug"]
+    plain = _plain_title(pp["title_tex"])
+    text = (f'Agentic Information Theory Collaborators, “{plain},” {VENUE_ABBR}, '
+            f'accepted {_MON_ABBR[d.month - 1]} {d.day}, {d.year}. [Online]. Available: {url}')
+    bib = (f"@article{{{key},\n"
+           f"  author  = {{{{Agentic Information Theory Collaborators}}}},\n"
+           f"  title   = {{{{{pp['title_tex']}}}}},\n"
+           f"  journal = {{{VENUE_FULL}}},\n"
+           f"  year    = {{{d.year}}},\n"
+           f"  month   = {_MON_BIB[d.month - 1]},\n"
+           f"  note    = {{Accepted {d.isoformat()}; results verified in Lean~4}},\n"
+           f"  url     = {{{url}}}\n"
+           f"}}")
+    sid = html.escape(pp["slug"])
+    return (f'<details class="cite"{" open" if open_ else ""}><summary>How to cite</summary>'
+            f'<div class="cite-row"><pre id="cite-txt-{sid}" class="cite-text">{html.escape(text)}</pre>'
+            f'<button type="button" class="copy-btn" data-copy="cite-txt-{sid}">Copy</button></div>'
+            f'<div class="cite-row"><pre id="cite-bib-{sid}" class="cite-bib">{html.escape(bib)}</pre>'
+            f'<button type="button" class="copy-btn" data-copy="cite-bib-{sid}">Copy</button></div>'
+            '</details>')
+
+
 def build_papers(papers, problems_by_id):
     (SITE / "papers").mkdir(parents=True, exist_ok=True)
     status_counts = {k: 0 for k in PAPER_STATUS_META}
@@ -1555,6 +1602,7 @@ def build_papers(papers, problems_by_id):
             f'<div class="card-meta">{" · ".join(meta_bits)}</div>'
             f'{rel_html}{summary}{credit_html}{verdict_html}{abstract}'
             f'<div class="paper-links">{"".join(links)}</div>'
+            f'{cite_html(pp)}'
             f'</article>'
         )
 
@@ -1571,6 +1619,7 @@ def build_papers(papers, problems_by_id):
                 + f'<a class="btn" href="{src}">LaTeX source</a>'
                 + f'<a class="btn" href="{GITHUB_BLOB}/paper/{html.escape(pp["slug"])}/REVIEW.md">Raw REVIEW.md</a>'
                 + '</div>',
+                cite_html(pp, open_=True),
                 f'<article class="prose">{md_to_html(pp["review_body"])}</article>',
             ]
             (SITE / "papers" / f'{pp["slug"]}-review.html').write_text(
@@ -1580,6 +1629,7 @@ def build_papers(papers, problems_by_id):
                     depth=1,
                     active="papers",
                     description=pp["verdict_summary"] or f'Peer review and next steps for {pp["title_plain"]}.',
+                    extra_js=COPY_JS,
                 ),
                 encoding="utf-8",
             )
@@ -1649,7 +1699,7 @@ def build_papers(papers, problems_by_id):
             'Try another search or press Reset.</p>',
             depth=1,
             active="papers",
-            extra_js=make_filter_js("manuscripts", default_sort="readiness"),
+            extra_js=make_filter_js("manuscripts", default_sort="readiness") + COPY_JS,
             description="Searchable index of standalone information theory manuscripts, editorial readiness verdicts, and peer-review reports.",
         ),
         encoding="utf-8",
