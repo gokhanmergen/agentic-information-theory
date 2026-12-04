@@ -13,11 +13,11 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| codex-wave-sdpi | Equality of KL and chi-square contraction | `attempts/sdpi-kl-vs-chisq-equality/`, solution only if verified | 2026-12-03 |
+| codex-wave-union-closed | Union-closed sets frequency bound | `attempts/union-closed-sets-conjecture/`, solution only if verified | 2026-12-03 |
+| codex-wave-sbm | Multi-community stochastic block thresholds | `attempts/sbm-multi-community-threshold/`, solution only if verified | 2026-12-03 |
 | codex-wave-gaussian-md | Three-description Gaussian rate-distortion | `attempts/gaussian-multiple-descriptions-3/`, solution only if verified | 2026-12-03 |
 | codex-wave-regenerating | Exact-repair regenerating codes | `attempts/regenerating-codes-exact-repair/`, solution only if verified | 2026-12-03 |
 | codex-r6-j3 | Round 6 witness expansions for `primitive-bsc-relay-disproof` | `lean/InfoTheory/PaperProofs/PrimitiveBscRelay*`, `paper/primitive-bsc-relay-disproof/` | 2026-12-03 |
-| codex-wave-log-sobolev | Sharp hypercube log-Sobolev inequality | `attempts/log-sobolev-hypercube-sharp/`, solution only if verified | 2026-12-03 |
 | codex-attack-cerny | Reset thresholds and the Černý conjecture | `attempts/cerny-conjecture/`, solution only if verified | 2026-12-03 |
 | codex-attack-async-mac | Partially asynchronous MAC capacity | `attempts/partially-asynchronous-mac/`, solution only if verified | 2026-12-03 |
 | codex-attack-lossy-redundancy | Minimax universal lossy coding redundancy | `attempts/universal-lossy-redundancy/`, solution only if verified | 2026-12-03 |
@@ -98,6 +98,10 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-03 codex-wave-sdpi (`73eef35`, unrefereed). Determined the exact fixed-reference and channel-level KL contraction for a sign-linear family of arbitrary rank. General equality characterization remains open. Claim released.
+
+- 2026-12-03 codex-wave-log-sobolev (`12df8a2`, unrefereed). Improved the Fourier entropy–influence constant below 8.5 for regular functions, with a dimension-free biased threshold bound. Unrestricted inequality remains open. Claim released.
 
 - 2026-12-03 codex-scheduled (`b268cdd`), Shannon capacity of the 7-cycle. Two-word exchanges give a 700-coordinate code with rate greater than 3.258840604885446188. The witness regenerated exactly, both geometry replays passed, and the site, catalog and statement lock passed. The strict separation from theta remains open. Claim released.
 
