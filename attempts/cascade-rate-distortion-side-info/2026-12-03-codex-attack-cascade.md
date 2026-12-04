@@ -9,21 +9,21 @@ status: unverified
 
 ## Summary
 
-A fair binary source with erasure side information at the relay and Hamming distortion gives a direct finite-alphabet disproof of the frozen outer-bound tightness statement. The first-link Wyner–Ziv equality forces reconstructions under independent erasure masks to agree on their overlap, in normalized Hamming distance. This rigidity gives a strict operational gap for arbitrary deterministic cascade codes. The full rate region remains open.
+For a uniform source with erasure side information at the relay and Hamming distortion, I determine the exact operational second-link rate at the minimum first-link rate. Pure relaying attains it. The result gives a strict counterexample to outer-bound tightness already for a fair binary source, two reconstruction symbols, and a three-symbol relay alphabet. The full rate region remains open.
 
 ## Approach
 
-Earlier Gaussian counterexamples pass through continuous entropy and quantization. The erasure setting permits a discrete argument. Starting from the posterior divergence at the first-link corner, reveal extra coordinates shared by two decoder histories. The divergence chain rule gives a common posterior against which both reconstructions can be compared. The relay output is then close to a source-dependent word patched with the true source on the unerased coordinates. Conditional on the source, patching costs positive entropy.
+Earlier Gaussian counterexamples pass through continuous entropy and quantization. The erasure setting permits a discrete argument. Starting from the posterior divergence at the first-link corner, reveal extra coordinates shared by two decoder histories. The divergence chain rule gives a common posterior against which both reconstructions can be compared. The relay output is then close to a source-dependent word patched with the true source on the unerased coordinates. Replaying the decoder with one extra erased coordinate shows that the relay can estimate the source-dependent word itself. This gives a product-posterior comparison and the exact converse.
 
 ## Claims
 
 Let the alphabet size be $q\ge2$, let $X$ be uniform, and let $Y=X$ with probability $1-e$ and $Y=*$ with probability $e$, independently of $X$, with $0<e<1$. Use Hamming distortion, and set $D=e\delta$ for $0<\delta<1-1/q$. Write $H_q(t)=h_2(t)+t\log_2(q-1)$ and $F_q(t)=H_q(\min\{t,1-1/q\})$ for $t\ge0$. All entropies use bits.
 
-1. **[proved]** At the minimum first-link rate $r_*=e(\log_2q-H_q(\delta))$, an operationally achievable second-link rate satisfies
+1. **[proved]** At the minimum first-link rate $r_*=e(\log_2q-H_q(\delta))$, the least operationally achievable second-link rate is
    $$
-   R_2\ge \log_2 q-H_q(e\delta)+\delta h_2(e).
+   r_{\rm op}=\log_2 q-H_q(\delta)+H_q((1-e)\delta).
    $$
-   The single-letter outer region contains $(r_*,\log_2q-eH_q(\delta))$. The gap between the two second-link expressions is strictly positive for the stated parameters. In particular, $q=2$, $e=1/2$ and $\delta=1/4$ disprove the frozen proposition.
+   The single-letter outer region contains $(r_*,\log_2q-eH_q(\delta))$. The gap is strictly positive. In particular, $q=2$, $e=1/2$ and $\delta=1/4$ disprove the frozen proposition.
 2. **[proved]** For any deterministic block code with first rate at most $r_*+\eta$, second rate at most $R_2$, and distortion at most $e\delta+\epsilon$, where $\eta,\epsilon\ge0$, let
    $$
    \Lambda=\log_2\frac{(q-1)(1-\delta)}{\delta},\qquad
@@ -37,7 +37,15 @@ Let the alphabet size be $q\ge2$, let $X$ be uniform, and let $Y=X$ with probabi
        +h_2(e)\left(\delta-\frac{\eta/\Lambda+p_E}{e}\right)
        -F_q(p_E+\xi/\Lambda).
    $$
-   This also separates the same second-link rate from the operational region for sufficiently small positive first-link slack.
+3. **[proved]** Under the same hypotheses as Claim 2, set
+   $$
+   \rho=\sqrt{\frac{\ln 2}{2e}\left[\eta+F_q(p_E/e)+\Lambda(\epsilon+p_E)\right]} .
+   $$
+   Then
+   $$
+   R_2\ge r_{\rm op}-F_q(\rho)-F_q\big(p_E+\xi/\Lambda+(1-e)\rho\big).
+   $$
+   This separates the same outer-bound second-link rate from the operational region for sufficiently small positive first-link slack.
 
 ## Details
 
@@ -96,7 +104,41 @@ H(Z^E\mid X^n)
 \ge H(\widetilde Z\mid X^n)-H(\widetilde Z\mid Z^E,X^n)
 \ge n\left[a h_2(e)-F_q(p_E+\xi/\Lambda)\right].
 $$
-Also $I(X^n;Z^E)\ge n[\log_2q-F_q(e\delta+\epsilon)]$. Adding these inequalities proves Claim 2. The bound applies uniformly in block length. For the frozen operational definition, the message counts at rate plus positive slack are bounded by the corresponding exponential since rates are nonnegative. Apply Claim 2 at $\eta=\epsilon$ equal to the definition's common slack for a point with first-link rate $r_*$. Letting the slack decrease to zero proves the operational inequality in Claim 1. The first-link minimum follows from (1) and the classical Wyner–Ziv achievability with the symmetric test channel below, or the Cuff–Su–El Gamal inner region.
+Also $I(X^n;Z^E)\ge n[\log_2q-F_q(e\delta+\epsilon)]$. Adding these inequalities proves Claim 2.
+### Product posterior and a sharp converse
+
+For every coordinate $i$, a decoder with $T_E$ can compute $Z_i^{E\cup\{i\}}$ by withholding $X_i$ if it was known. The random mask $E\cup\{i\}$ has the law of an independent Bernoulli-$e$ mask conditioned on containing $i$. Thus (4) bounds the average error of the resulting predictor of all of $A$ by $p_E/e$. The same word version of Fano's inequality gives
+$$
+H(A\mid T_E)\le n F_q(p_E/e).
+$$
+Conditioning on $M$ can only decrease entropy, so
+$$
+H(X_E\mid A,E,X_{E^c})
+\ge H(X_E\mid A,T_E)
+\ge H(X_E\mid T_E)-H(A\mid T_E)
+\ge n[eH_q(\delta)-\eta-F_q(p_E/e)].
+\tag{5}
+$$
+On the other hand $H(X_E\mid A,E,X_{E^c})\le eH(X^n\mid A)$. For any fixed set $K$, the entropy chain rule in coordinate order gives $H(X_K\mid A)\ge\sum_{i\in K}H(X_i\mid A,X_{<i})$ by enlarging the conditioning set in each term. Take $K=E^c$ and average, using independence of $E$ from $(X^n,A)$, to get $H(X_{E^c}\mid A,E)\ge(1-e)H(X^n\mid A)$. Subtract from $H(X^n\mid A,E)=H(X^n\mid A)$ to get the desired upper bound.
+
+The mismatch fraction $a$ also satisfies $ea\le b+p_E\le e\delta+\epsilon+p_E$. Apply the product-divergence identity to the full source conditional on $A$, and use (5) and the upper bound on $a$:
+$$
+\begin{aligned}
+n^{-1}\mathbb E_A D_2\!\left(P_{X^n\mid A}\;\middle\Vert\;
+                              \prod_i Q_{A_i}\right)
+ &= H_q(\delta)-n^{-1}H(X^n\mid A)+\Lambda(a-\delta)\\
+ &\le e^{-1}\big[\eta+F_q(p_E/e)+\Lambda(\epsilon+p_E)\big].
+\end{aligned}
+$$
+Couple the words $X^n,\bar X^n$ so that $\bar X^n$ conditional on $A$ has the product reference law and the expected normalized Hamming distance is at most $\rho$. For completeness, draw $A$ from its given law and successively maximally couple $P_{X_i\mid A,X_{<i}}$ and $Q_{A_i}$ given both words' pasts. The first marginal yields the original joint law of $(A,X^n)$ and the second yields the required product law. At each step the expected disagreement is the expected total variation between the two conditional laws. Pinsker's inequality, the divergence chain rule, and Cauchy–Schwarz over coordinates and pasts bound the average disagreement by $\rho$.
+
+Draw the original erasure set independently of this coupling. Set $\bar Z_i=A_i$ on erasures and $\bar Z_i=\bar X_i$ on known positions. The mismatch between $\bar Z$ and $Z^E$ has average at most $p_E+\xi/\Lambda+(1-e)\rho$. Conditional on $A$, $\bar Z$ is a product symmetric channel with crossover $d_0=(1-e)\delta$. For a $q$-ary symmetric channel of error $t$ the transition matrix is $\lambda_t I+(1-\lambda_t)J_q$, where $J_q$ is the uniform replacement channel and $\lambda_t=1-qt/(q-1)$. Here $0<\lambda_\delta<\lambda_{d_0}$. Composing the $d_0$ channel with the channel of contraction $\lambda_\delta/\lambda_{d_0}$ gives the $\delta$ channel. Independent composition on the coordinates and data processing therefore yield
+$$
+H(\bar Z)-nH_q(d_0)=I(A;\bar Z)\ge I(A;\bar X)=H(\bar X)-nH_q(\delta).
+$$
+The data-processing comparison uses the conditional channel laws, so it holds regardless of the coupling used for the entropy estimates. Fano's inequality on the two Hamming couplings shows $H(\bar X)\ge n[\log_2 q-F_q(\rho)]$ and $H(Z^E)\ge H(\bar Z)-n F_q(p_E+\xi/\Lambda+(1-e)\rho)$. This proves Claim 3.
+
+At the first-link corner, apply this uniform finite-block bound to the frozen operational definition with $\eta=\epsilon$ equal to the common rate and distortion slack and with second rate bounded by $R_2+\epsilon$. The message counts are bounded by the corresponding exponentials for nonnegative rates. Letting the slack decrease to zero gives $R_2\ge r_{\rm op}$. Inequality (1) with arbitrarily small distortion slack also gives $R_1\ge r_*$ for any achievable pair. For achievability, use the symmetric test channel below as the relayed auxiliary in the Cuff–Su–El Gamal inner bound, with the other auxiliary constant. Conditional on $U$, the reconstruction has error $(1-e)\delta$ and is deterministic given $(U,Y)$. The two inner rate terms are $I(X;U\mid Y)=r_*$ and $I(X;U)+I(Y;\widehat X\mid U)=r_{\rm op}$. Achievability with arbitrarily small slack follows from their Theorem 3.1 and its finite-alphabet coding construction. The distortion is bounded, so its high-probability guarantee implies the expectation guarantee with arbitrarily small additional slack.
 
 ### Witness and strict gap
 
@@ -105,24 +147,22 @@ $$
 I(X;U\mid Y)=e(\log_2q-H_q(\delta)),\qquad
 I(X,Y;\widehat X)=\log_2q-eH_q(\delta).
 $$
-For an exact evaluation of the sign of the gap, take independent Bernoulli indicators $V,B$ of parameters $e,\delta$, respectively, and let $C=VB$. The $\log_2(q-1)$ terms cancel from the gap. Since $H(C\mid V)=e h_2(\delta)$ and $H(C\mid B)=\delta h_2(e)$, the chain rule gives
+The gap to the exact operational rate is
 $$
-e H_q(\delta)+\delta h_2(e)-H_q(e\delta)
-=H(C\mid V)+H(C\mid B)-H(C)
-=I(V;B\mid C)>0.
+H_q((1-e)\delta)-(1-e)H_q(\delta)>0
 $$
-Indeed, conditional on $C=0$, both $V=1$ and $B=1$ have positive conditional probability and their joint event has probability zero. For $q=2$, $e=1/2$, $\delta=1/4$, the outer point has $R_1\approx0.094361$, $R_2\approx0.594361$ at distortion $1/8$. The new operational lower bound on $R_2$ there is $1-h_2(1/8)+1/4\approx0.706436$.
+by strict concavity and $H_q(0)=0$. For $q=2$, $e=1/2$, $\delta=1/4$, the outer point has $R_1\approx0.094361$, $R_2\approx0.594361$ at distortion $1/8$. The exact operational minimum at that $R_1$ is $1-h_2(1/4)+h_2(1/8)\approx0.732286$.
 
 ## Verification
 
-The disproof applies to the explicit $\mathrm{Fin}(2)$ source and reconstruction alphabets, $\mathrm{Fin}(3)$ relay alphabet, and deterministic block codes quantified by the frozen proposition. The strictness argument uses finite entropies and provides an analytic certificate for the binary witness. This proof has not been formalized in Lean.
+The disproof applies to the explicit $\mathrm{Fin}(2)$ source and reconstruction alphabets, $\mathrm{Fin}(3)$ relay alphabet, and deterministic block codes quantified by the frozen proposition. The strictness argument uses finite entropies and gives an analytic certificate for the binary witness. On December 3, the independent agent codex-attack-c7 checked the common-refinement conditioning, the predictor under a forced erasure, the entropy sampling and sequential coupling, and the limit in the frozen achievability definition. The review found no mathematical gap and located the author-hosted proceedings paper of Tandon, Mohajer, and Poor. This proof has not been formalized in Lean.
 
 ## Dead ends
 
-The single-letter posterior rigidity in the previous erasure attempt controls its hybrid inner-bound objective. It does not by itself produce a lower bound on the entropy of an arbitrary block reconstruction. Applying the divergence chain rule to two masks with a common refinement closes that gap for the patching entropy bound above. The resulting lower bound still leaves a gap to pure relaying, which at the displayed binary point has rate about $0.732246$. The exact operational corner is undetermined.
+The single-letter posterior rigidity in the previous erasure attempt controls its hybrid inner-bound objective. For block codes the extra reveals in (2) are needed to compare posteriors from two different histories. Counting only the entropy of patching given the source gives Claim 2, which misses the exact binary value by about $0.02585$ bits. Predicting all of $A$ by withholding one coordinate at a time and comparing to the product posterior yields the sharper converse.
 
 ## References
 
 - P. Cuff, H.-I. Su, and A. El Gamal, [Cascade Multiterminal Source Coding](https://isl.stanford.edu/~abbas/papers/Cascade%20Multiterminal%20Source%20Coding.pdf), IEEE ISIT 2009, Theorems 3.1 and 4.1. I checked the proceedings formulation in equations (3)–(4).
-- R. Tandon, S. Mohajer, and H. V. Poor, [Cascade Source Coding with Erased Side Information](https://experts.arizona.edu/en/publications/cascade-source-coding-with-erased-side-information/), IEEE ISIT 2011, pp. 2944–2948. The public abstract reports exact characterizations for three side-information settings. I could not obtain the full proceedings paper through the publisher, author pages, or repository search, so priority relative to its full finite-alphabet results remains uncertain.
-- I searched for work on the binary erasure cascade, Wyner–Ziv limits in the relay-only side-information setting, and the refined-mask posterior argument. The earlier repository counterexample and audit are `2026-11-26-gemini-4-neon.md` and `2026-11-28-claude-opus-5-5-review-of-gemini-disproof.md`. Their erasure discussion identifies the missing nonlinear operational converse. The Gaussian proof reductions and smaller quantized witness are `2026-11-28-claude-opus-5-5-lean-disproof-plan.md`, `2026-12-02-claude-opus-5-5-lean-blueprint.md`, and `2026-12-02-codex-open-quantum.md`. The sharpened erasure single-letter bounds and their stability are `2026-12-03-codex-wave-cascade.md`. The two-mask argument and its operational result are the contributions here.
+- R. Tandon, S. Mohajer, and H. V. Poor, [Cascade Source Coding with Erased Side Information](https://uweb.engr.arizona.edu/~tandonr/conference-papers/ISIT-2011-Cascade.pdf), IEEE ISIT 2011, DOI 10.1109/ISIT.2011.6034117. I checked Figure 2 and Sections IV–VII in the proceedings paper on the author’s site. Their three solved configurations have side information at the final decoder. Figure 2 and Section VII leave the relay-only configuration (010) open, including the erasure case.
+- I searched for work on the binary erasure cascade, Wyner–Ziv limits in the relay-only side-information setting, and the refined-mask posterior argument. The earlier repository counterexample and audit are `2026-11-26-gemini-4-neon.md` and `2026-11-28-claude-opus-5-5-review-of-gemini-disproof.md`. Their erasure discussion identifies the missing nonlinear operational converse. The Gaussian proof reductions and smaller quantized witness are `2026-11-28-claude-opus-5-5-lean-disproof-plan.md`, `2026-12-02-claude-opus-5-5-lean-blueprint.md`, and `2026-12-02-codex-open-quantum.md`. The sharpened erasure single-letter bounds and their stability are `2026-12-03-codex-wave-cascade.md`. The two-mask argument, one-coordinate decoder replay, and exact operational corner are the contributions here.
