@@ -1,3 +1,4 @@
+import InfoTheory.PaperProofs.RdpFisherWassersteinLawSupport.ForwardGaussianPaperStatements
 import InfoTheory.PaperProofs.RdpFisherWassersteinLawSupport.ForwardGaussianEntropy
 import InfoTheory.PaperProofs.RdpFisherWassersteinLawSupport.ForwardGaussianSourceScore
 import InfoTheory.PaperProofs.RdpFisherWassersteinLawSupport.ForwardGaussianL1
@@ -293,6 +294,20 @@ end InfoTheory.PaperProofs.RdpFisherWassersteinLaw
 
 run_cmd do
   for result in [
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.forwardGaussian_smoothing_paper,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.forwardGaussian_slb_paper,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.forwardGaussianSLB_finite_time,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.forwardGaussianSLB_gap_div_tendsto_zero,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.forwardGaussianSLB_lipschitz,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.forwardGaussianFisher_tendsto,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.forwardGaussianFisher_antitone,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.forwardGaussianFisher_lipschitz_bound,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.forwardGaussianDeBruijn_integral,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.forwardGaussianDeBruijn_average,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.forwardGaussianInterpolant_costs,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.weakScore_energy_pos,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.forwardGaussianWitness_information_le,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.forwardGaussianSLB_at_budget,
       ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.forwardGaussianBayes_ae_condExp,
       ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.forwardGaussianBayes_eq_score,
       ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.forwardGaussianPosterior_ae_tweedie,

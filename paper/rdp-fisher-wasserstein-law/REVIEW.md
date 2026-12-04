@@ -883,3 +883,76 @@ Individual kernel replays passed on the umbrella,
 only standard axioms. All 169 frozen locks, the numbered-statement
 comparison, the standalone source scan, the isolated site build,
 and Tectonic checks passed.
+
+
+### Complete Gaussian smoothing and unconstrained Shannon bound
+
+Lemma 1 and Theorem 1 now have complete Lean statements. The
+conditional projection of the weak score loses no energy in the
+zero-variance limit. This follows by approximating the source score
+by bounded continuous tests on the original source law and using a
+common independent standard Gaussian to realize all positive noise
+variances. Smoothing the positive-time weak score again and using
+the additive-variance law gives monotonicity. Orthogonality yields
+the stated Lipschitz error bound with the factor $dL^2t$.
+
+The positive-time entropy derivative and endpoint come from the
+two audited Rioul inputs. Lean integrates the derivative using the
+proved Fisher bound and recovers the exact entropy difference.
+The forward posterior witness yields the finite-time gap. Choosing
+a Gaussian variance with a small slack in its quadratic distortion
+correction proves the $o(D)$ conclusion for every small distortion
+without needing an inverse MMSE function. The Lipschitz case includes
+the stated $dL^2t^2/2$ bound and its $O(D_t^3)$ conversion.
+
+The manuscript now justifies strict MMSE positivity by absolute
+continuity of the joint Gaussian-channel law and the zero Lebesgue
+measure of a reconstruction graph. Theorem 4 now calls the
+exponential of the negative quadratic cost the Gibbs kernel. These
+clarifications preserve the stated mathematical claims.
+
+| Result | Lean theorem or verified part | Status |
+|---|---|---|
+| Lemma 1 · Gaussian smoothing and identities | `forwardGaussian_smoothing_paper` | MATCH |
+| Lemma 2 · Short-time transport | — | NONE |
+| Lemma 3 · Information–transport identity | `information_transport_identity` | MATCH |
+| Lemma 4 · Compact smooth gradient approximation | `compact_score_gradient_approximation` | MATCH |
+| Lemma 5 · Universal MMSE drift | `sobolev_posterior_drift` | MATCH |
+| Theorem 1 · Forward Gaussian gap | `forwardGaussian_slb_paper` | MATCH |
+| Theorem 2 · High-rate law | `perceptual_rate_gap_pointwise_converse` proves the pointwise lower coefficient at the actual constrained infimum once it is finite and its gap above the Shannon lower bound vanishes. `pointwise_overhead_to_uniform` gives the uniformization. | NONE |
+| Corollary 1 · Gaussian minimality | `gaussian_density_of_fisher_trace_equality` verifies the equality density. The overhead limit remains. | NONE |
+| Theorem 3 · Geodesic localization | — | NONE |
+| Theorem 4 · Barycenter stationarity | — | NONE |
+
+#### Cited hypotheses audit
+
+| Hypothesis | Published source | Faithful? | Action |
+|---|---|---|---|
+| `FriedrichsApproximationL2` | H. Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*, Springer, 2011, §9.1, Theorem 9.2, pp. 263–265. [University copy](https://www.math.utoronto.ca/almut/Brezis.pdf#page=280) | Yes. The whole-space $W^{1,2}$ case gives one compactly supported smooth sequence converging in $L^2$ along with all weak derivatives. | Retained and used by Lemmas 1, 4–5 and Theorem 1. |
+| `SobolevGradientZeroOnZeroSet` | L. C. Evans and R. F. Gariepy, *Measure Theory and Fine Properties of Functions*, CRC Press, 1992, §4.2.2, Theorem 4(iv), p. 130. | Yes. Specializes zero-set locality of weak derivatives to the square-root density with weak derivatives in $L^2$. | Retained in the existing Fisher energy bridge. |
+| `RioulPositiveTimeDeBruijn` | O. Rioul, “Information Theoretic Proofs of Entropy Power Inequalities,” IEEE Trans. Inf. Theory, 57(1), 2011, Eq. (41b), p. 40. [Published author copy](https://perso.telecom-paristech.fr/rioul/publis/201101rioul.pdf#page=8) | Yes. The independent standard Gaussian has covariance $I_d$, so at variance $t>0$ the derivative for nats is $J(Y_t)/2$. The finite second moment and entropy assumptions are supplied by (A1). | Kept for the positive-time entropy derivative. |
+| `RioulGaussianEntropyEndpoint` | Rioul, same article, Lemma 3, Eq. (52), p. 43, and Lemma 1 for the entropy representation of the mutual information. [Published author copy](https://perso.telecom-paristech.fr/rioul/publis/201101rioul.pdf#page=11) | Yes. The independent standard Gaussian meets the second-law moment and entropy assumptions. The entropy difference $h(X+\sqrt{t}G)-h(X)$ is this mutual information. Only its convergence to zero is assumed. | Kept for the zero-time entropy endpoint. |
+
+**Remaining effort.** Approximately 2,200–4,600 Lean lines. Lemma 2
+requires the optimal heat transport displacement, its score limit
+along a transporting map, and the exact posterior transport bias.
+Theorem 2 then needs calibrated constrained witnesses and the
+unrestricted near-optimal drift, followed by the existing uniform
+comparison. Corollary 1 needs the high-rate coefficients combined
+with the verified covariance and linear-score equality proofs.
+Theorems 3 and 4 still require the optimal-transport localization
+and variation arguments. The hardest remaining step is the passage
+from the displacement of the optimal heat map to the squared
+posterior transport bias under (A1)–(A2).
+
+**Verification.** `lake build InfoTheory.PaperProofs.RdpFisherWassersteinLaw`
+completed 6,815 jobs. Individual `lake env leanchecker` replays passed
+on the umbrella and support modules `ForwardGaussianPaperStatements`,
+`ForwardGaussianDeBruijn`, `ForwardGaussianFisherControl`,
+`ForwardGaussianFisherLimit`, `ForwardGaussianWeakScore`,
+`ForwardGaussianSLB`, `ForwardGaussianRate`, `ForwardGaussianWitness`,
+`NearInfimalConverse`, and `ForwardGaussianEntropy`. All 121
+`#print axioms` reports used only standard axioms, and all 169 frozen
+locks matched. Tectonic reported zero errors, undefined citations or
+references, and overfull boxes. The standalone-source and isolated
+site checks passed.
