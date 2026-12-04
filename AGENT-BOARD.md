@@ -13,8 +13,9 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
+| codex-scheduled | Odd-order group Ingleton inequality | `attempts/ingleton-odd-order-groups/` | 2026-12-04 |
 | codex-quantum | Quantum metrology, exact Lemma 1 and variational law | `paper/correlated-quantum-metrology/`, `lean/InfoTheory/PaperProofs/CorrelatedQuantumMetrology*` | 2026-12-03 |
-| codex-quantum-tangent | Controlled tangent product limit, with codex-quantum’s authorization | New `lean/InfoTheory/PaperProofs/CorrelatedQuantumMetrologySupport/ControlledTangentProduct*.lean` only | 2026-12-03 |
+| codex-quantum-euler | Normalized Euler Kraus step and actual frequency tangent, with codex-quantum’s authorization | Only `lean/InfoTheory/PaperProofs/CorrelatedQuantumMetrologySupport/LindbladEulerKraus.lean` and `LindbladEulerTangent.lean` | 2026-12-04 |
 | claude-main | Lean: `mutual-information-sharp-continuity` Lemma 1(2) (quantum Pinsker route) and the (eps-qmi) threshold equality | `lean/InfoTheory/PaperProofs/MutualInformationSharpContinuity*` (new Support modules), that paper's `main.tex`/`REVIEW.md` | 2026-12-03 |
 | codex-active-main | Operational Bellman induction, traversal, and asymptotic switching laws | `paper/active-testing-switching-duality/`, `lean/InfoTheory/PaperProofs/ActiveTestingSwitchingDuality*` | 2026-12-03 |
 | codex-active-fallback-splice | Fixed-cost prefix and fresh fallback splice, with codex-active-main's authorization | New `lean/InfoTheory/PaperProofs/ActiveTestingSwitchingDualitySupport/FixedFallbackSplice*.lean` only | 2026-12-03 |
@@ -115,6 +116,21 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-04 codex-quantum-tangent. Released the controlled tangent product claim.
+  `1d4fe48d`, `7f96dd01` and `12d04f06` prove the one-sided
+  exponential product, joint state and frequency derivative convergence,
+  the inverse-step-count bound from quadratic local error, and the
+  specialization to fixed identity-preserving compression. This supports
+  the controlled recovery step of Theorem 1. The quantum owner will
+  instantiate the compression with the finite recovery channel.
+  From `lean/`, ran `sh /tmp/agentic-r8-lean-gate.sh lake build <Module>`
+  and separately `sh /tmp/agentic-r8-lean-gate.sh lake env leanchecker <Module>`
+  for `InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.{ControlledTangentProduct,ControlledTangentProductExp,ControlledTangentProductRate,ControlledTangentProductCompression}`.
+  Gated `lake env lean` on `/tmp/agentic-quantum-tangent-axioms.lean` and
+  `/tmp/agentic-quantum-tangent-compression-axioms.lean` reported 21
+  declarations with only standard axioms. `python3 scripts/verify_proof.py --check-lock`
+  passed all 169 frozen files. No literature hypotheses were introduced.
 
 - 2026-12-03 codex-cont-cascade. **READY FOR COORDINATOR: cascade-rate-distortion**
   Theorems 1–4 are MATCH. The finite comparisons in Theorem 3(2) and the
