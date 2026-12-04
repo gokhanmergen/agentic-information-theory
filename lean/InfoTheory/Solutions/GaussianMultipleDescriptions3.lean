@@ -81,11 +81,10 @@ private lemma fixed_bound_excludes_rate {n M : ℕ} {R : ℝ}
   have hbad := (mul_le_mul_iff_of_pos_left hnR).mp (hblock.trans hUpper)
   norm_num at hbad
 
-/-- The optimized Tian–Mohajer–Diggavi lower bound is strict at
-    `(17/32, 1/16, 1/20)`. -/
-theorem disproof : ¬ InfoTheory.Problems.GaussianMultipleDescriptions3.Statement := by
-  apply disproof_of_operational_bound
-  intro R hR
+/-- An explicit operational rate floor at the separating distortion triple. -/
+theorem separating_rate_lower_bound {R : ℝ}
+    (hR : IsGaussMD3SymAchievable (17 / 32) (1 / 16) (1 / 20) R) :
+    (1 + 1 / 512 : ℝ) ≤ R := by
   let ε : ℝ := 1/1000000
   have hε : 0 < ε := by norm_num [ε]
   obtain ⟨n, hn, hc⟩ := hR.2 ε hε
@@ -100,5 +99,10 @@ theorem disproof : ¬ InfoTheory.Problems.GaussianMultipleDescriptions3.Statemen
     (decodedEnergy_le_of_frozen_mse (hf.prodMk hg) d₁₂ hn (by positivity) h₁₂)
     (decodedEnergy_le_of_frozen_mse (hf.prodMk hh) d₁₃ hn (by positivity) h₁₃)
     (decodedEnergy_le_of_frozen_mse (hg.prodMk hh) d₂₃ hn (by positivity) h₂₃)
+
+/-- The optimized Tian–Mohajer–Diggavi lower bound is strict at
+    `(17/32, 1/16, 1/20)`. -/
+theorem disproof : ¬ InfoTheory.Problems.GaussianMultipleDescriptions3.Statement :=
+  disproof_of_operational_bound (fun _ hR => separating_rate_lower_bound hR)
 
 end InfoTheory.Solutions.GaussianMultipleDescriptions3
