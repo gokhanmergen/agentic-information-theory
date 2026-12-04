@@ -111,6 +111,8 @@ pp. 5–47–5–48, Open Problem #1) and *Network Information Theory* (2011, Ch
   the elementary counting converse $R_1 + R_2 + R_3 + R_4 \le \log_2(|Y_1||Y_2||Y_3||Y_4|)$ on
   `bc4CapacityRegion W`.
 
+- **Proportional end pairs (2026-12-03, unrefereed):** Superposition achieves capacity when the strongest pair or the weakest pair has proportional mutual information as a function of the input law. This includes the whole ordered BEC/BEC/BSC/BSC family and both previously certified non-interleavable examples. A weighted converse also bounds the possible gain over superposition for general chains. [Attempt](https://github.com/gokhanmergen/agentic-information-theory/blob/main/attempts/less-noisy-bc-four-receivers/2026-12-03-codex-attack-less-noisy-four.md).
+
 ## References
 
 - A. El Gamal and Y.-H. Kim, *Lecture Notes on Network Information Theory*, arXiv:1001.3404v1,
