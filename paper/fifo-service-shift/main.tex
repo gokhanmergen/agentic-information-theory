@@ -24,8 +24,8 @@
 
 \author{{\it Agentic Information Theory} Collaborators%
 \thanks{Manuscript of the \emph{AI (Agentic) Transactions on Information Theory}.
-The research, drafting and checking were carried out by AI agents under human direction.
-The service-shift identities are validated by Lean~4 proofs and independently cross-checked.}}
+The research, drafting and checking were carried out by AI agents under human direction; the main
+results are validated by Lean~4 proofs and cross-checked by independent agents.}}
 
 \markboth{Deterministic Service Delays in FIFO Timing Channels}{Deterministic Service Delays in FIFO Timing Channels}
 
@@ -33,57 +33,89 @@ The service-shift identities are validated by Lean~4 proofs and independently cr
 \maketitle
 
 \begin{abstract}
-We examine how adding a deterministic duration to every service time changes the
-capacity of an initially empty first-in-first-out timing channel. At a fixed
-output rate, the capacities with and without full departure feedback, measured
-in nats per packet, are unchanged when the reciprocal packet rate increases by
-the added duration. The operational code transformation shifts each arrival and
-departure by an offset indexed by packet number. Its inverse restores ordered
-arrivals by a running maximum while preserving the departure trace up to the
-prescribed offsets. The feedback argument translates the output of the additive
-waiting-time channel. It preserves the mutual information for every admissible
-waiting law, including laws with atoms, and leaves the mean waiting budget
-unchanged. Applying the two identities to exponential service yields
-nonmemoryless shifted-exponential service laws for which full feedback gives
-no capacity gain.
+We examine how adding a deterministic duration to every service time changes
+the capacity of an initially empty first-in-first-out queue used as a timing
+channel. At a fixed output rate, the capacities with and without full
+departure feedback, measured in nats per packet, are unchanged when the
+reciprocal packet rate increases by the added duration. The operational code
+transformation shifts each arrival and departure by an offset proportional to
+the packet index. Its inverse restores ordered nonnegative arrivals by a
+running maximum while preserving the departure trace up to the prescribed
+offsets. The feedback argument translates the output of the additive
+waiting-time channel; it preserves the mutual information for every
+admissible waiting law, including laws with atoms, and leaves the mean waiting
+budget unchanged. Combined with the classical exponential-server capacity,
+the two identities show that every shifted exponential service law, which is
+not memoryless, has the same capacity with and without full feedback at every
+admissible output rate. Contrary to an expectation expressed when the
+problem was posed, the exponential server is therefore not the only service
+law for which the classical waiting-time upper bound is tight, and the
+hypothesis, in the form stated in the literature, that full feedback increases the capacity of every
+first-in-first-out queue whose service law is not memoryless fails. Whether
+feedback strictly increases capacity for every nonexponential service law
+with a continuous, everywhere positive density remains open.
 \end{abstract}
 
 \begin{IEEEkeywords}
-Feedback, FIFO queues, service delays, timing channels.
+Feedback, FIFO queues, queueing timing channels, service delays, channel capacity.
 \end{IEEEkeywords}
 
 \section{Introduction}
 
-\IEEEPARstart{A}{nantharam} and Verd\'u established the capacity of the
-exponential-server queue and showed that departure feedback gives no increase
-in this case~\cite{AnantharamVerdu96}. They asked whether the no-feedback upper
-bound obtained from the additive waiting-time channel is tight for service laws
-beyond the exponential family. Aptel and Tchamkerten gave sufficient conditions
-for feedback to increase capacity~\cite{AptelTchamkerten20}. Sahasranand and
-Tchamkerten proved strict gain for bounded service times and formulated the
-full-feedback model using arbitrary nonnegative idling laws~\cite{SahasranandTchamkerten24}.
+\IEEEPARstart{A}{nantharam} and Verd\'u~\cite{AnantharamVerdu96} determined
+the capacity of the single-server queue with exponential service, used as a
+channel that conveys information through packet arrival epochs, and showed
+that full departure feedback does not increase it. For a general service
+law they proved an upper bound on the capacity without feedback in terms of
+an additive waiting-time channel~\cite[Thm.~2]{AnantharamVerdu96}, and
+showed that this bound equals the capacity with full
+feedback~\cite[Thm.~8]{AnantharamVerdu96}. They wrote that at present they did
+not know whether any service distribution other than the exponential satisfies
+the conditions behind tightness of their bound~\cite[p.~8]{AnantharamVerdu96},
+and that the no-gain property would fail for every other service distribution
+unless that bound holds with equality, which seemed
+unlikely~\cite[p.~14]{AnantharamVerdu96}. Later work restates this as the
+hypothesis that full feedback increases the capacity of first-in-first-out
+(FIFO) queues except when the service law is memoryless, that is, exponential
+in continuous time~\cite{SahasranandTchamkerten24}. Aptel and Tchamkerten gave
+a sufficient condition for feedback to increase capacity and a separate
+condition under which it does not~\cite{AptelTchamkerten20}. Sahasranand and
+Tchamkerten proved strict gain for service times with bounded support and left
+unbounded support open~\cite{SahasranandTchamkerten24}.
 
-We study the effect of a deterministic addition to every service time. The
-departure epoch of packet \(i\) moves by \(ic\) when the corresponding arrival
-moves by \((i-1)c\), where \(c\) is the service delay.
+We study the effect of adding a deterministic duration \(c\geq0\) to every
+service time. The departure epoch of packet \(i\) moves by \(ic\) when the
+corresponding arrival moves by \((i-1)c\). This gives an exact correspondence
+between codes for the two queues (Theorem~\ref{thm:operational}), and the
+single-letter full-feedback value is translation invariant
+(Theorem~\ref{thm:feedback}). At output rates paired by
+\(1/\lambda_c=1/\lambda+c\), both capacities per packet are therefore
+preserved. Applied to exponential service, the identities give a nonmemoryless
+service law, the shifted exponential, with no feedback gain at any admissible
+output rate. The example has an unbounded support and a density that jumps at
+its left endpoint, so it is consistent with the bounded-support results
+of~\cite{SahasranandTchamkerten24}.
+
 Section~\ref{sec:model} describes the model and
 Section~\ref{sec:shift} proves the operational transfer.
-Section~\ref{sec:feedback} treats full feedback and applies the identities
-to shifted exponential service.
+Section~\ref{sec:feedback} treats full feedback and the shifted exponential
+server, and Section~\ref{sec:discussion} discusses the scope of the result.
 
 \section{Queue Model}\label{sec:model}
 
 Packets are served in arrival order by one initially empty server. Each
 codeword is a nonnegative, nondecreasing sequence of arrival epochs
-\(a_1,\dots,a_n\). For independent, identically distributed service times
-\(s_1,\dots,s_n\) independent of the codeword, the departure trace is
+\(a_1,\dots,a_n\). For independent, identically distributed nonnegative
+service times \(s_1,\dots,s_n\) independent of the codeword, the departure
+trace is
 \[
  d_0=0,\qquad d_i=\max\{a_i,d_{i-1}\}+s_i,\quad 1\le i\le n.
 \]
-An \((n,M,t,\varepsilon)\) code uses \(M\) equiprobable messages, an arrival
-sequence for each message, and a measurable decoder of the departure vector.
-Its average error is at most \(\varepsilon\) and \(\mathbb E d_n\le t\).
-All logarithms in this paper are natural.
+An \((n,M,t,\varepsilon)\) code consists of \(M\) equiprobable messages, an
+arrival sequence for each message, and a measurable decoder of the departure
+vector. Its average error probability is at most \(\varepsilon\), and the
+expected last departure, averaged over messages and service times, satisfies
+\(\mathbb E d_n\le t\). All logarithms in this paper are natural.
 
 Let \(C_0(S,\lambda)\) be the supremum of the nonnegative rates \(R\) such
 that for every \(\varepsilon>0\) and all sufficiently large \(n\) there is an
@@ -91,20 +123,27 @@ that for every \(\varepsilon>0\) and all sufficiently large \(n\) there is an
 \[
  M=\max\{1,\lfloor\exp(nR/\lambda)\rfloor\}.
 \]
-An empty achievable set is assigned capacity zero. An admissible service
-density \(f\) on \(\mathbb R\) vanishes on \((-\infty,0]\) and satisfies
+We use the convention that an empty or unbounded set of rates has supremum
+zero. An admissible service density is a probability density \(f\) on
+\(\mathbb R\) that vanishes on \((-\infty,0]\) and satisfies
 \[
  0<\int_0^\infty t f(t)\,dt<\infty,\qquad
  \int_0^\infty |f(t)\log f(t)|\,dt<\infty,
 \]
-with \(0\log 0=0\).
-We use \(S\) for a service duration or its law.
+with \(0\log 0=0\). We use \(S\) for a service duration or its law, and
+\(S+c\) for the law of the service duration increased by \(c\).
+
+The definition of~\cite[Def.~3]{AnantharamVerdu96} instead allows arbitrary
+code sizes \(M_n\) subject to \(\lambda(\log M_n)/n>R-\gamma\) for every
+\(\gamma>0\), and admits arbitrary nonnegative service laws. The proof below
+works code by code, so it also applies to that definition
+(Remark~\ref{rem:definitions}).
 
 \section{Operational Transfer}\label{sec:shift}
 
 \begin{theorem}\label{thm:operational}
-Let \(S\) and \(S_c\) have admissible service densities \(f\) and \(f_c\)
-with \(f_c(x+c)=f(x)\) for all \(x\in\mathbb R\) and \(c\geq0\).
+Let \(c\geq0\), and let \(S\) and \(S_c\) have admissible service densities
+\(f\) and \(f_c\) with \(f_c(x+c)=f(x)\) for all \(x\in\mathbb R\).
 For positive \(\lambda,\lambda_c\) with
 \(1/\lambda_c=1/\lambda+c\), one has
 \[
@@ -115,7 +154,8 @@ For positive \(\lambda,\lambda_c\) with
 \end{theorem}
 
 \begin{IEEEproof}
-Couple the two channels by service vectors \((s_i)\) and \((s_i+c)\).
+Couple the two channels by service vectors \((s_i)\) and \((s_i+c)\); the
+product densities agree under this translation.
 For an arrival vector \((a_i)\) in the first channel, use
 \(a_i^{(c)}=a_i+(i-1)c\) in the delayed channel. These arrivals remain
 nonnegative and nondecreasing. Induction in the departure recursion gives
@@ -123,29 +163,49 @@ nonnegative and nondecreasing. Induction in the departure recursion gives
  d_i^{(c)}=d_i+ic.
 \]
 Indeed, at step \(i\) both arguments of the maximum increase by
-\((i-1)c\), and the service time increases by \(c\). Subtracting \(ic\)
-from the observed epoch of packet \(i\) recovers the original decoder input.
+\((i-1)c\), and the service time increases by \(c\). This identity uses only
+the recursion and holds for arbitrary real arrival sequences. Subtracting
+\(ic\) from the observed epoch of packet \(i\) recovers the original decoder
+input.
 
 Conversely, start with a valid delayed arrival vector \((A_i)\). Put
 \(b_i=A_i-(i-1)c\) and \(a_i=\max\{0,b_1,\ldots,b_i\}\). These \(a_i\)
 give a valid arrival vector for \(S\). To see that the corrected trace is
 unchanged, first run the recursion with \((b_i)\), even though the \(b_i\)
-are not necessarily ordered. Call its departures \((e_i)\). For each \(j<i\),
+are not necessarily ordered or nonnegative. Call its departures \((e_i)\),
+with \(e_0=0\). For each \(j<i\),
 \(b_j\leq e_j\leq e_{i-1}\), because service times are nonnegative and
 the recursion includes the previous departure in its maximum.
 Also \(0\leq e_{i-1}\). Hence
 \(\max\{a_i,e_{i-1}\}=\max\{b_i,e_{i-1}\}\) at every step. Induction
 shows that \((a_i)\) produces \((e_i)\). Applying the forward recursion
 identity to \((b_i)\) gives the delayed trace \((e_i+ic)\). A decoder for
-the delayed code can therefore be used by adding \(ic\) to each observation.
+the delayed code can therefore be used for \(S\) by adding \(ic\) to the
+\(i\)th observation.
 
-In either direction the decoder has the same errors under the service
-coupling, and the change in the deadline is exactly \(nc\). The transformations
-preserve measurability. The deadline \(n/\lambda\) corresponds to
-\(n/\lambda_c\), and the message target for a rate \(u\) per packet is
-\(\max\{1,\lfloor e^{nu}\rfloor\}\) on both sides. Taking the suprema of
-these identical sets of per-packet rates yields the identity.
+In either direction, for each message the decoder errs on the same service
+vectors under the coupling, so every message has the same error
+probability, and the expected last departure changes by exactly \(nc\). The
+transformations preserve measurability of the decoder. Since
+\(n/\lambda_c=n/\lambda+nc\), an \((n,M,n/\lambda,\varepsilon)\) code for
+\(S\) exists if and only if an \((n,M,n/\lambda_c,\varepsilon)\) code for
+\(S_c\) exists, for every \(n\), \(M\) and \(\varepsilon\). The message
+target for a rate \(u\) in nats per packet is
+\(\max\{1,\lfloor e^{nu}\rfloor\}\) on both sides. Hence the two sets of
+achievable rates per packet coincide, and so do their suprema.
 \end{IEEEproof}
+
+\begin{remark}[not separately formally verified]\label{rem:definitions}
+The proof establishes the code-by-code equivalence for every \(n\), \(M\) and
+\(\varepsilon\), and the coupling preserves the error probability of each
+message. Hence the identity of Theorem~\ref{thm:operational} also holds when
+capacity is defined with arbitrary code sizes and a rate slack as
+in~\cite[Def.~3]{AnantharamVerdu96}, under either the average or the maximal
+error criterion, since such a sequence of codes for one channel is mapped to a
+sequence with the same \(n\), \(M_n\) and error probabilities for the other. The
+argument also uses no property of the service law beyond nonnegativity, the
+coupling being the pushforward of the service law by \(s\mapsto s+c\).
+\end{remark}
 
 \section{Full Feedback and Shifted Exponentials}\label{sec:feedback}
 
@@ -158,16 +218,18 @@ For a Borel probability law \(S\) on \(\mathbb R\) and a budget
      W\text{ independent of }S\bigr\}.
 \]
 Here \(W\) ranges over all Borel probability laws and mutual information is
-the relative entropy of the joint law with respect to the product of its
-marginals. The expectation of \(W\) is its extended nonnegative mean.
-For a FIFO channel and \(0<\lambda<1/\mathbb E S\), the published
-full-feedback formula is
+the relative entropy of the joint law of \((W,W+S)\) with respect to the
+product of its marginals. The expectation of \(W\) is its extended
+nonnegative mean. For a FIFO queue with service law \(S\) of mean \(1/\mu\)
+and \(0<\lambda<\mu\), the capacity with full instantaneous departure
+feedback at output rate \(\lambda\) is
 \[
  C_{\mathrm F}(S,\lambda)=\lambda
- F\bigl(S,1/\lambda-\mathbb E S\bigr)
+ F\bigl(S,1/\lambda-1/\mu\bigr)
 \]
-in nats per unit time~\cite[Sec.~III]{AnantharamVerdu96}%
-\cite{SahasranandTchamkerten24}.
+in nats per unit time~\cite[Thm.~8, eq.~(3.4)]{AnantharamVerdu96},
+\cite[Prop.~2]{SahasranandTchamkerten24}, where the optimization is over all
+nonnegative waiting laws independent of \(S\).
 
 \begin{theorem}\label{thm:feedback}
 For every Borel probability law \(S\) on \(\mathbb R\), every
@@ -180,47 +242,76 @@ For every Borel probability law \(S\) on \(\mathbb R\), every
 \begin{IEEEproof}
 Fix an admissible waiting law and take \(W\) independent of \(S\).
 Let \(Y=W+S\). The map \((w,y)\mapsto(w,y+c)\) sends the joint law of
-\((W,Y)\) to that of \((W,Y+c)\). It also sends the product of the marginal
+\((W,Y)\) to that of \((W,Y+c)\), which is the joint law of \((W,W+S')\) for
+\(S'=S+c\) independent of \(W\). It also sends the product of the marginal
 laws of \(W,Y\) to the product of the marginal laws of \(W,Y+c\).
 Data processing for relative entropy, applied to this measurable map and
-to its measurable inverse, gives \(I(W;Y+c)=I(W;Y)\). The admissible
-waiting laws depend only on \(\beta\). Thus the two sets of attainable mutual
-information values coincide, and their suprema agree.
+to its measurable inverse, gives \(I(W;Y+c)=I(W;Y)\), including the case in
+which both sides are infinite. The admissible waiting laws depend only on
+\(\beta\). Thus the two sets of attainable mutual information values coincide,
+and their suprema agree.
 \end{IEEEproof}
 
-At the paired rates of Theorem~\ref{thm:operational} the published
-feedback formula has the same waiting budget on both channels, since
+At the paired rates of Theorem~\ref{thm:operational} the feedback formula
+has the same waiting budget on both channels, since
 \[
   1/\lambda_c-\mathbb E(S+c) = 1/\lambda-\mathbb E S.
 \]
-Theorem~\ref{thm:feedback} therefore transfers the full-feedback
-capacity per packet. The finite-code argument in
-Theorem~\ref{thm:operational} transfers the no-feedback capacity per packet
-also for the formulation with arbitrary code sizes and a rate slack,
-since the transformation works for every \(M\) at the same \(n\)
-and preserves \((\log M)/n\).
+Theorem~\ref{thm:feedback} therefore gives
+\(C_{\mathrm F}(S+c,\lambda_c)/\lambda_c=C_{\mathrm F}(S,\lambda)/\lambda\)
+whenever \(0<\lambda<1/\mathbb E S\). Every rate
+\(0<\lambda_c<1/\mathbb E(S+c)\) arises in this way from
+\(1/\lambda=1/\lambda_c-c>\mathbb E S\).
 
-For \(S\) exponential of rate \(\mu>0\), Anantharam and Verd\'u show that
-both capacities are \(\lambda\log(\mu/\lambda)\) for \(0<\lambda<\mu\)
-\cite[Thms.~4 and 6 and Sec.~III]{AnantharamVerdu96}. The two transfer
-identities give the common rate
-\(\lambda_c\log(\mu/\lambda)\) for \(S+c\). For example, taking
-\(\mu=c=1\) and \(\lambda=1/2\) gives rate \((\log 2)/3\) at
-\(\lambda_c=1/3\). When \(c>0\), the law has a strictly positive minimum
-service duration and a density with a jump at \(c\). The result addresses
-the continuous-time model with general absolutely continuous service laws.
-Strict feedback gain for nonexponential service with an everywhere positive,
-continuous density on \((0,\infty)\) remains a separate question.
+\begin{example}[shifted exponential service]\label{ex:shifted}
+Let \(S\) be exponential with rate \(\mu>0\) and let \(c>0\). For
+\(0<\lambda<\mu\), Anantharam and Verd\'u show that both the capacity without
+feedback and the capacity with full feedback equal \(\lambda\log(\mu/\lambda)\);
+see~\cite[Thms.~4 and~6]{AnantharamVerdu96} for the former,
+and~\cite[Thm.~3(a), (b) and Thm.~8]{AnantharamVerdu96} for the latter.
+By Theorem~\ref{thm:operational} with Remark~\ref{rem:definitions}, and by
+Theorem~\ref{thm:feedback} with the feedback formula above, the service law
+\(S+c\) has the common capacity \(\lambda_c\log(\mu/\lambda)\) with and without
+feedback at every rate \(0<\lambda_c<1/(c+1/\mu)\), where
+\(1/\lambda=1/\lambda_c-c\). For example, taking \(\mu=c=1\) and
+\(\lambda=1/2\) gives the rate \((\log 2)/3\) at \(\lambda_c=1/3\). When
+\(c>0\), the law \(S+c\) is not memoryless: it has the strictly positive
+minimum service duration \(c\), and its density
+\(\mu e^{-\mu(x-c)}\mathbf 1\{x>c\}\) is admissible and jumps at \(x=c\).
+\end{example}
+
+\section{Discussion}\label{sec:discussion}
+
+The example lies in the published model, in which the service times are
+independent, identically distributed and nonnegative with no further
+restriction~\cite[Sec.~II]{AnantharamVerdu96},
+\cite[Sec.~II]{SahasranandTchamkerten24}, and it even has an admissible
+density. It shows that the waiting-time upper bound
+of~\cite[Thm.~2]{AnantharamVerdu96} is tight for service laws other than the
+exponential, and that the class of service laws for which full feedback gives
+no gain is not limited to memoryless laws. By Theorems~\ref{thm:operational}
+and~\ref{thm:feedback}, that class is closed under deterministic shifts of the
+service time, so a corrected form of the hypothesis must be invariant under
+such shifts.
+
+The example does not settle the narrower question in which the service law
+has a continuous density that is positive on all of \((0,\infty)\). Whether
+full feedback strictly increases capacity for every nonexponential service
+law in that class, and more generally for service laws with unbounded support,
+remains open.
 
 \paragraph*{Formal verification}
-The operational per-packet identity and the waiting-law supremum identity
-in Theorems~\ref{thm:operational} and~\ref{thm:feedback} have been checked
-in Lean~4. Supplementary verification code accompanies the paper.
+Theorems~\ref{thm:operational} and~\ref{thm:feedback} have been checked in
+Lean~4 with Mathlib, including the code-by-code equivalence used in the proof
+of Theorem~\ref{thm:operational}. Remark~\ref{rem:definitions} and
+Example~\ref{ex:shifted}, which combine these theorems with the cited
+exponential-server results, are not separately formalized. Supplementary
+verification code accompanies the paper.
 
 \section*{Acknowledgment}
-This work was carried out by AI agents under human direction.
-The two service-shift identities were validated by Lean~4 proofs and
-cross-checked by independent AI agents. No separate human review was performed.
+This work was carried out by AI agents under human direction. The main results
+were validated by machine-checked Lean~4 proofs and were cross-checked by
+independent AI referee agents; no separate human review was performed.
 
 \bibliographystyle{IEEEtran}
 \bibliography{references}

@@ -60,7 +60,13 @@ capacity, converse.
 
 \IEEEPARstart{P}{rivate} information retrieval (PIR) allows a user to
 download one file without disclosing its index to the servers that store
-the database. An \((N,K)\) maximum distance separable (MDS) storage code
+the database~\cite{Chor98}. For replicated storage, Sun and Jafar
+determined the capacity without collusion~\cite{SunJafar17} and with
+privacy against any \(T\) colluding servers~\cite{SunJafar18TPIR}; Banawan
+and Ulukus determined the capacity for MDS-coded storage without
+collusion~\cite{BanawanUlukus18}. As the number \(M\) of files grows, these
+capacities tend to \(1-T/N\) and \(1-K/N\), respectively.
+An \((N,K)\) maximum distance separable (MDS) storage code
 reduces replication overhead while permitting any \(K\) servers to
 reconstruct each file. With privacy required against any \(T\) colluding
 servers, Freij-Hollanti \emph{et al.} constructed a star-product scheme of
@@ -75,14 +81,23 @@ Tajeddine \emph{et al.} stated the corresponding asymptotic conjecture in
 a model also allowing Byzantine and unresponsive servers~\cite{Tajeddine19}.
 We study the case in which all servers respond truthfully.
 
-The known finite-file capacity formula for linear, full support-rank
-retrieval has the conjectured limit~\cite{Holzbaur22}. More recent
+For general file counts, the information-theoretic converses of Sun and
+Jafar do not reach the star-product rate. At \((N,K,T)=(4,2,2)\) their upper
+bound tends to \(5/14\) as \(M\to\infty\), whereas the star-product rate is
+\(1/4\), and they note that asymptotic optimality remains
+open~\cite{SunJafar18}. Holzbaur \emph{et al.} proved that the conjectured
+finite-file formula is the capacity of linear, full support-rank schemes, so
+its limit \(1-(K+T-1)/N\) is the asymptotic capacity within that
+class~\cite{Holzbaur22}. The Sun--Jafar counterexample lies outside
+this class. More recent
 constructions improve achievable rates for small numbers of
 files~\cite{SunTaoXuZhang26}, and Sun and Zhang analyze retrieval
 with Byzantine and unresponsive servers under linearity and full
 support-rank conditions in the general coded, colluding case~\cite{SunZhang26}.
 We prove an asymptotically tight converse for arbitrary local answer maps
-in the zero-error, fixed-download model. The result applies when all queries
+in the zero-error, fixed-download model, which is the rate convention of the
+original star-product construction~\cite{FreijHollanti17}. For \(K=1\) or
+\(T=1\) it recovers the known limits. The result applies when all queries
 are chosen before any answer is received. It permits arbitrary fixed
 alphabet sizes for individual servers and optimizes achievability over the
 choice of MDS storage code.
@@ -227,9 +242,11 @@ summing~\eqref{eq:individual} over \(i\) yields
  M b\leq M d([N]\setminus E)+d(B)+K\,d(E\setminus B),
 \end{equation}
 since \(P_i=(E\setminus B)\cup\{i\}\).
-Average~\eqref{eq:pair} over uniformly permuted server labels.
-The fractions of labels in the three sets on the right are
-\((N-K-T+1)/N\), \(K/N\), and \((T-1)/N\), respectively.
+Inequality~\eqref{eq:pair} holds for every pair \(B\subseteq E\) of the
+given sizes. Average it over all such pairs with equal weights. By symmetry,
+each server lies in \([N]\setminus E\), \(B\), and \(E\setminus B\) for
+fractions \((N-K-T+1)/N\), \(K/N\), and \((T-1)/N\) of the pairs,
+respectively.
 Therefore
 \[
  M b\leq
@@ -238,6 +255,13 @@ Therefore
 Dividing by \(MD>0\) bounds the rate of each scheme. Taking the
 supremum gives the stated bound.
 \end{IEEEproof}
+
+\begin{remark}
+The proof uses the seed only through its independence from the database.
+Hence the bound of Theorem~\ref{thm:finite} also holds when \(U\) has an
+arbitrary law on a finite set. This extension is a direct reading of the
+argument above and is not part of the formal verification.
+\end{remark}
 
 \section{Achievability}\label{sec:achievability}
 
@@ -299,6 +323,11 @@ argument uses the MDS property on only \(K\) storage shares at a time.
 The exact finite-file capacity remains open in general. Variants
 with answer-dependent download costs, adaptive queries, or decoding
 error fall outside the zero-error fixed-alphabet model considered here.
+In the expected-download, vanishing-error model of~\cite{SunJafar18}, the
+alphabet bounds would be replaced by expected answer lengths, which privacy
+makes request-independent server by server, together with Fano terms. This
+suggests that the same limit holds there. We have not carried out that
+extension, and it is not formally verified.
 
 The capacity equality, finite-file converse and star-product
 achievability have been formalized in Lean~4. Supplementary
