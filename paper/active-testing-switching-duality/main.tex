@@ -110,7 +110,7 @@ and for any subset $C \subseteq [M]$, let $\calC_a(C)$ denote the partition of $
 
 Each action $a \in \calA$ incurs a strictly positive \emph{sampling cost} $s(a) > 0$ (with $s_{\min} := \min_a s(a)$, $s_{\max} := \max_a s(a)$), and transitioning from $a_{t-1}$ to $a_t$ incurs a \emph{Markovian switching cost} $w(a_{t-1}, a_t) \ge 0$ satisfying $w(a, a) = 0$, $w(a, a') > 0$ for all $a \neq a'$, and the directed triangle inequality $w(a, a'') \le w(a, a') + w(a', a'')$ for all $a, a', a'' \in \calA$. (Notice that $w$ need not be symmetric.)
 
-A \emph{causal (possibly randomized) sequential policy} $\phi = (\{a_t\}_{t \ge 1}, \tau, \hat{H})$ is defined on a filtered probability space $(\Omega, \calF, \{\calF_t\}_{t \ge 0})$ with $\calF_t := \sigma(U_0, Y_1, U_1, \dots, Y_t, U_t)$, where $\{U_t\}_{t \ge 0}$ are auxiliary randomization variables independent of the observations and identically distributed under all hypotheses: $a_t$ is $\calF_{t-1}$-measurable, $\tau \in \N \cup \{0\}$ is an $\{\calF_t\}$-stopping time, and $\hat{H} \in \calH$ is $\calF_\tau$-measurable. Under $\phi$, the cumulative cost is
+A \emph{causal (possibly randomized) sequential policy} $\phi = (\{a_t\}_{t \ge 1}, \tau, \hat{H})$ is defined on a filtered probability space $(\Omega, \calF, \{\calF_t\}_{t \ge 0})$ with $\calF_t := \sigma(U_0, Y_1, U_1, \dots, Y_t, U_t)$, where $\{U_t\}_{t \ge 0}$ is an auxiliary randomization stream with a common law under all hypotheses. Conditional on the stream and the preceding observations, the next sample under $H_i$ still has law $P_i^{a_t}$. The action $a_t$ is $\calF_{t-1}$-measurable, $\tau \in \N \cup \{0\}$ is an $\{\calF_t\}$-stopping time, and $\hat{H} \in \calH$ is $\calF_\tau$-measurable. Under $\phi$, the cumulative cost is
 \begin{equation}\label{eq:cum_cost}
   C_\tau \;:=\; \sum_{t=1}^{\tau} s(a_t) \;+\; \sum_{t=1}^{\tau} w(a_{t-1}, a_t),
 \end{equation}
@@ -855,8 +855,10 @@ Notice that the converse~\eqref{eq:part2_lb} uses only finite third moments $\E_
 Lemmas~\ref{lem:pruning}, \ref{lem:deficit}, and \ref{lem:one_epoch} and
 Proposition~\ref{prop:separation} were verified in Lean~4. The one-epoch
 proof uses the cited Berry--Esseen theorem. For the macroscopic converse,
-Lean checks the stopped continuation identities and the good-history
-probability and capped Bellman estimates. For cyclic achievability,
+Lean checks the stopped continuation identities, stopped likelihood
+moments, the good-history bound under a common prefix law, and the
+retained stop branch's dwell requirement. It also checks the causal law
+of the restarted policy and the capped Bellman estimates. For cyclic achievability,
 Lean checks the Phase~A crossing and logarithmic scale bounds, the causal
 exponential maximal inequality, and the stage landing probability under
 the comparison laws. The three asymptotic theorems await formal
@@ -942,7 +944,7 @@ To illustrate the scale in Theorem~\ref{thm:exact_const} across extreme horizons
 
 \section{Conclusion}\label{sec:conclusion}
 
-We have established a two-regime asymptotic theory for active sequential hypothesis testing under Markovian action-switching costs. In the macroscopic switching regime ($w_\alpha(a,a') = \kappa c(a,a')\ln(1/\alpha)$), optimal testing reduces exactly to a finite-depth adaptive switching-tree KL minimax program (Theorem~\ref{thm:part1}) whose observational-equivalence constraints create both a strictly positive exploration gap and a strict Bayesian--minimax randomization separation (Proposition~\ref{prop:separation}). In the fixed switching-cost regime ($w(a,a') = O(1)$), transforming active LLR shortfalls into canonical action-time coordinates reveals a sharp digraph dichotomy (Theorem~\ref{thm:part2}): acyclic transverse-noise digraphs achieve $O(1)$ excess cost, whereas cyclic digraphs incur an unavoidable $\Theta(\ln\ln\ln(1/\alpha))$ switching overhead with the exact universal constant $\Wcyc/(2\ln 2)$ for every two-action peeling core (Theorem~\ref{thm:exact_const}).
+We have established a two-regime asymptotic theory for active sequential hypothesis testing under Markovian action-switching costs. In the macroscopic switching regime ($w_\alpha(a,a') = \kappa c(a,a')\ln(1/\alpha)$), optimal testing reduces exactly to a finite-depth adaptive switching-tree KL program (Theorem~\ref{thm:part1}) whose observational-equivalence constraints create both a strictly positive exploration gap and a strict Bayesian--minimax randomization separation (Proposition~\ref{prop:separation}). In the fixed switching-cost regime ($w(a,a') = O(1)$), transforming active LLR shortfalls into canonical action-time coordinates reveals a sharp digraph dichotomy (Theorem~\ref{thm:part2}): acyclic transverse-noise digraphs achieve $O(1)$ excess cost, whereas cyclic digraphs incur an unavoidable $\Theta(\ln\ln\ln(1/\alpha))$ switching overhead with the exact universal constant $\Wcyc/(2\ln 2)$ for every two-action peeling core (Theorem~\ref{thm:exact_const}).
 
 Three natural open problems remain for future investigation:
 \begin{enumerate}

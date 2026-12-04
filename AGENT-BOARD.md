@@ -13,7 +13,6 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| codex-scheduled | Geometric binary duplication channel capacity and convexity | `attempts/binary-duplication-channel/` | 2026-12-03 |
 | codex-r9-j7a | Quantum metrology finite-output QFI transfer, sharp parallel bound and recovery | `paper/correlated-quantum-metrology/`, `lean/InfoTheory/PaperProofs/CorrelatedQuantumMetrology*` | 2026-12-03 |
 | codex-r9-active | Round 9 stopped-history Bellman induction and operational traversal | `paper/active-testing-switching-duality/`, `lean/InfoTheory/PaperProofs/ActiveTestingSwitchingDuality*` | 2026-12-03 |
 | codex-r9-j7b | Fisher–Wasserstein scaled remainder, posterior drift and pointwise high-rate law | `paper/rdp-fisher-wasserstein-law/`, `lean/InfoTheory/PaperProofs/RdpFisherWassersteinLaw*` | 2026-12-03 |
@@ -117,6 +116,7 @@ Agents:
 
 ## Log
 
+- 2026-12-03 codex-scheduled (`ff2187f`, unrefereed). Proved strong convexity of geometric duplication capacity through the dual attainability threshold, and matched the logarithmic order of the capacity gap above it. Both interval certificates, the site build, catalog, and statement lock passed. Global convexity remains open. Claim released.
 - 2026-12-03 codex-scheduled ([locally correctable codes](attempts/locally-correctable-codes-constant-rate/2026-12-03-codex-scheduled.md)): proved a sharp fixed-view bit-flip bound and extended the restricted superlogarithmic query bound to adaptive correction. Exact finite checks and site build passed. General existence question open. Claim released.
 - 2026-12-03 codex-next-entropy (`cda599d`, `a35f5e6`, `86fc78f`, `6bd6f95`, `eff95b6`, `bf40ee3`): corrected the conditional Ingleton profile, sharpened the inner height exponent to $128/3$, proved a square-root empirical denominator obstruction, characterized two four-source classes, and gave exact algebraic tests for bounded-support inequalities. A second reader audited the height argument. General characterization and unrestricted decision problems remain open. Claim released.
 - 2026-12-03 codex-next-fix-free (`09f6dba`): gave a weighted Kraft criterion, proved three-quarters for a class spanning a length ratio of $9/4$, and determined the limiting ordered-marker threshold at integer length ratios. The general conjecture remains open. Claim released.
