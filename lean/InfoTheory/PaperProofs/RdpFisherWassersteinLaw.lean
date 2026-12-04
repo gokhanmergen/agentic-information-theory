@@ -1,6 +1,5 @@
 import InfoTheory.PaperProofs.RdpFisherWassersteinLawSupport.PointwiseConverse
-import InfoTheory.PaperProofs.RdpFisherWassersteinLawSupport.ResidualStability
-import InfoTheory.PaperProofs.RdpFisherWassersteinLawSupport.PosteriorTaylor
+import InfoTheory.PaperProofs.RdpFisherWassersteinLawSupport.GaussianPosteriorExpansion
 import InfoTheory.PaperProofs.RdpFisherWassersteinLawSupport.GaussianScoreEquality
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Algebra.Order.Floor.Semiring
@@ -23,6 +22,8 @@ of the pointwise converse from the asymptotic posterior drift.
 `ResidualStability` controls quadratically bounded tests of the normalized
 posterior residual against the independent Gaussian reference.
 `PosteriorTaylor` proves the compact-test Taylor bounds and cancellation.
+`GaussianPosteriorExpansion` verifies the Gaussian Hessian comparison
+and integrated posterior Taylor expansion with coefficient `1/(2d)`.
 -/
 
 open Filter Set
@@ -285,6 +286,9 @@ end InfoTheory.PaperProofs.RdpFisherWassersteinLaw
 
 run_cmd do
   for result in [
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.integral_gaussian_directionalHessian,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.posterior_hessian_gaussian_comparison,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.posterior_integrated_taylor_expansion,
       ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.abs_integral_sub_le_weighted_kl,
       ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.standardGaussianCoordinates_eq_pi,
       ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.standardGaussianCoordinates_covariance,

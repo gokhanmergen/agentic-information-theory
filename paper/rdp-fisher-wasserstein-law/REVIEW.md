@@ -5,8 +5,8 @@ target_venue: "AI (Agentic) Trans. Inf. Theory (Regular Paper)"
 category: source-coding
 review_rounds: 2
 last_reviewed: 2026-12-03
-verdict_summary: "Lean verifies Lemma 3's exact information–transport identity and inequality, Gaussian comparison for quadratic residual tests, the compact-test Taylor bounds and first-order cancellation, and the passage from pointwise to uniform overhead. The full drift estimate and pointwise law remain open in Lean."
-next_steps: "Combine the quadratic test comparison with the Gaussian Hessian trace and the scaled Taylor remainder. Derive the drift lower bound using compact gradient approximation, then close the forward Gaussian and rate-infimum arguments."
+verdict_summary: "Lean verifies Lemma 3's exact information–transport identity and inequality, Gaussian comparison for quadratic residual tests, the integrated compact-test Taylor expansion and Hessian trace, and the passage from pointwise to uniform overhead. The full drift estimate and pointwise law remain open in Lean."
+next_steps: "Bound the scaled Taylor remainder and pass from the posterior Laplacian to the source Laplacian. Derive the drift lower bound using compact gradient approximation, then close the forward Gaussian and rate-infimum arguments."
 tags: [rate-distortion-perception, fisher-information, wasserstein-barycenter, optimal-transport, shannon-lower-bound, gaussian-extremality]
 ---
 
@@ -586,7 +586,7 @@ isolated site build, and all 169 statement locks passed again.
 | Lemma 2 · short-time transport | — | NONE |
 | Lemma 3 · information–transport identity | `information_transport_identity`, `conditional_kl_eq_average`, and `entropyRelativeTo_of_density` | MATCH |
 | Lemma 4 · compact smooth gradient approximation | — | NONE |
-| Lemma 5 · universal MMSE drift | `normalizedPosteriorResidual_test_bound` proves the Gaussian comparison for every quadratically bounded test of the actual residual. `posteriorTaylorRemainder_bounds`, `directionalHessian_eq_sum`, and `posterior_linear_taylor_integral_zero` supply the compact-test expansion and first-order cancellation. The assembled limit and transport lower bound remain. | NONE |
+| Lemma 5 · universal MMSE drift | `normalizedPosteriorResidual_test_bound` proves the Gaussian comparison for every quadratically bounded test of the actual residual. `posteriorTaylorRemainder_bounds`, `directionalHessian_eq_sum`, and `posterior_linear_taylor_integral_zero` supply the compact-test expansion and first-order cancellation. `posterior_hessian_gaussian_comparison` and `posterior_integrated_taylor_expansion` verify the Gaussian trace comparison and the exact integrated expansion. The limit and transport lower bound remain. | NONE |
 
 ### Cited hypotheses audit
 
@@ -620,6 +620,15 @@ coordinate sum, and proves that the expected linear term vanishes for
 the actual posterior mean. The remainder bounds use the coordinate
 supremum norm, which is bounded by the Euclidean norm in the distortion.
 
+The Gaussian reference evaluates the directional Hessian at each
+conditioning value as the coordinate Laplacian, by the verified unit
+covariance. `posterior_hessian_gaussian_comparison` bounds the difference
+between the actual residual's Hessian average and the posterior Laplacian
+average by a constant times the square root of the information gap.
+`posterior_integrated_taylor_expansion` derives the exact coefficient
+\(1/(2d)\) of that Hessian average in the scaled test increment, with the
+remaining Taylor remainder written as its actual integral.
+
 ### Remaining Lean effort
 
 | Remaining result | Estimated Lean lines | Missing Mathlib interfaces | Hardest single step |
@@ -627,17 +636,16 @@ supremum norm, which is bounded by the Euclidean norm in the distortion.
 | Lemma 1 · Gaussian smoothing and identities | 600–1,000 | Multivariate convolution and conditioning, and differentiation of differential entropy | Dominate the entropy derivative under (A1)–(A2). |
 | Lemma 2 · Short-time displacement | 900–1,500 | Wasserstein convergence, Brenier maps, and heat-flow velocities | Identify the first-order displacement in the source-based \(L^2\) norm. |
 | Lemma 4 · Compact smooth score approximation | 450–800 | Weighted gradient approximation in \(L^2(P_X)\) and compact localization | Transfer smooth approximation through a regularized logarithm when the density vanishes. |
-| Lemma 5 · MMSE drift lower bound | 300–650 | Gaussian Hessian trace integration, scaled Taylor bounds, and a transport bound from compact tests | Combine the verified posterior test comparison with the scaled remainder and use compact gradient approximation to reach the Fisher constant. |
+| Lemma 5 · MMSE drift lower bound | 250–550 | Scaled Taylor remainder, Lipschitz Laplacian, and transport control of compact tests | Turn the verified integrated expansion into a limit and use compact gradient approximation to reach the Fisher constant. |
 | Theorem 1 · Forward Gaussian SLB gap | 250–450 | Nats-based rate infimum and inversion of the Gaussian distortion curve | Transfer the Fisher estimate to every sufficiently small distortion. |
 | Theorem 2 · High-rate law | 530–1,030 | Rate infima and feasible Wasserstein interpolation | Prove the forward upper bound and construct the near-optimal witnesses for the pointwise converse. |
 | Corollary 1 · Gaussian minimality | 180–450 | Gaussian covariance of normalized quadratic densities | Combine the verified Gaussian equality law and the pointwise overhead. |
 | Theorem 3 · Geodesic localization | 600–1,000 | Stability of optimal quadratic plans and displacement pushforwards | Upgrade scalar near-equality to strong \(L^2\) convergence. |
 | Theorem 4 · Barycenter stationarity | 650–1,150 | Transport first variations, multipliers, and total positivity | Justify stationarity and the exact one-dimensional barycenter. |
 
-**Remaining effort:** approximately 4,460–8,030 Lean lines. The immediate
+**Remaining effort:** approximately 4,410–7,930 Lean lines. The immediate
 step is the normalized compact-test limit. Apply the quadratic test
-comparison to the Hessian and to the scaled remainder, whose Gaussian
-upper bound is \(O(\sqrt D)\) by the cubic Taylor estimate and finite
+comparison to the scaled remainder, whose Gaussian upper bound is \(O(\sqrt D)\) by the cubic Taylor estimate and finite
 fourth moment. Compare the posterior Laplacian with the source Laplacian,
 then invoke the checked integration-by-parts score identity. The drift
 lower bound also needs Lemma 4 and the quadratic transport inequality
@@ -653,3 +661,10 @@ and the umbrella module. Ten explicit axiom checks listed only
 errors, undefined references or citations, and overfull boxes. The
 standalone source, 25-entry bibliography, isolated site build, and all
 169 statement locks passed.
+
+**Gaussian posterior expansion replay.** The updated scoped build completed
+6,759 jobs. Separate `lake env leanchecker` calls passed on
+`InfoTheory.PaperProofs.RdpFisherWassersteinLawSupport.GaussianPosteriorExpansion`
+and the main module. Three explicit axiom reports list only the standard
+axioms. Tectonic, standalone sources, the 25-entry bibliography, the
+isolated site build, and all 169 statement locks passed again.
