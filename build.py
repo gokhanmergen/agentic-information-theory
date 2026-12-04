@@ -564,6 +564,7 @@ PAPER_PROBLEMS = {
     "dms3-collision-discounted-disproof": ["degraded-message-sets-bc-three-receivers"],
     "exact-common-information-nonattainment": ["common-information-exact-vs-wyner"],
     "hll-independent-verification": ["marton-inner-bound-tightness"],
+    "linear-nonlinear-coding-gaps": ["linear-network-coding-gap", "index-coding-linear-nonlinear-gap"],
     "mrs-gerber-cyclic-groups-disproof": ["mrs-gerber-general"],
     "mutual-information-sharp-continuity": ["conditional-entropy-sharp-continuity"],
     "n4-courtade-kumar": ["courtade-kumar"],
