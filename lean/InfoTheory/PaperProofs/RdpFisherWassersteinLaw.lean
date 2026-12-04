@@ -1,3 +1,5 @@
+import InfoTheory.PaperProofs.RdpFisherWassersteinLawSupport.RdpBarycenterStationarity
+import InfoTheory.PaperProofs.RdpFisherWassersteinLawSupport.GaussianReferenceSource
 import InfoTheory.PaperProofs.RdpFisherWassersteinLawSupport.ForwardGaussianTransportBias
 import InfoTheory.PaperProofs.RdpFisherWassersteinLawSupport.ForwardGaussianPointwiseRate
 import InfoTheory.PaperProofs.RdpFisherWassersteinLawSupport.NearOptimalRateDrift
@@ -379,10 +381,118 @@ theorem universal_fisher_wasserstein_endpoints {d : ℕ} (hd : 0 < d) [Nonempty 
     rwa [max_eq_right hcoef, zero_pow (by decide : (2:ℕ) ≠ 0), mul_zero, sub_zero] at hh
 
 
+/-- The fixed-covariance comparison of the actual high-rate overheads.
+Both limits are at the same absolute quadratic budget, with the Gaussian
+equality case below its threshold and strict separation between thresholds. -/
+theorem gaussian_minimal_high_rate_overhead {d : ℕ} (hd : 0 < d) [Nonempty (Fin d)]
+    (hF : FriedrichsApproximationL2 (Fin d))
+    (hD : RioulPositiveTimeDeBruijn d) (hE : RioulGaussianEntropyEndpoint d)
+    (hB : AGSQuadraticOptimalMap d) (hA : AGSLogEntropySubdifferential d)
+    (hV : MatthesMcCannSavareHeatEVI d)
+    (ξ : Measure (Fin d → ℝ)) [IsProbabilityMeasure ξ] (S : ForwardSobolevSource ξ)
+    (hloc : ∀ K : Set (Fin d → ℝ), IsCompact K → ∃ B : ℝ, 0 ≤ B ∧
+      ∀ᵐ x ∂volume, x ∈ K → S.u x ^ 2 ≤ B)
+    (C : Matrix (Fin d) (Fin d) ℝ) (hC : C.PosDef)
+    (m : Fin d → ℝ) (hm : ∀ i, (∫ x, x i ∂ξ) = m i)
+    (hCov : ∀ i j, (∫ x, (x i - m i) * (x j - m j) ∂ξ) = C i j)
+    {c : ℝ} (hc : 0 ≤ c) :
+    let J := posteriorFisherEnergy ξ S.score
+    let K := C⁻¹.trace
+    let L := overheadCoefficient (d : ℝ) J c
+    let G := overheadCoefficient (d : ℝ) K c
+    Tendsto (fun D => perceptualOverhead ξ D (c * D^2) / D) (𝓝[>] 0) (𝓝 L) ∧
+    (∀ μ, Tendsto (fun D => perceptualOverhead (gaussianReferenceLaw C μ) D (c * D^2) / D)
+      (𝓝[>] 0) (𝓝 G)) ∧ G ≤ L ∧
+    (c < K / (4 * (d : ℝ)^2) → (L = G ↔ ∃ μ, ξ = gaussianReferenceLaw C μ)) ∧
+    (K / (4 * (d : ℝ)^2) < c → c < J / (4 * (d : ℝ)^2) → G = 0 ∧ 0 < L) := by
+  let J := posteriorFisherEnergy ξ S.score
+  let K := C⁻¹.trace
+  let L := overheadCoefficient (d : ℝ) J c
+  let G := overheadCoefficient (d : ℝ) K c
+  have hd' : 0 < (d : ℝ) := by exact_mod_cast hd
+  have hK : 0 ≤ K := Finset.sum_nonneg fun i _ => ((Matrix.posDef_inv_iff.mpr hC).diag_pos (i := i)).le
+  have hJ : 0 < J := weakScore_energy_pos ξ S.second_moment hd S.score (S.hasWeakScore hF) S.score_memLp
+  have hAC : C⁻¹ * C = 1 := Matrix.nonsing_inv_mul C ((Matrix.isUnit_iff_isUnit_det C).mp hC.isUnit)
+  have hs (i : Fin d) : MemLp (fun x : Fin d → ℝ => x i - m i) 2 ξ :=
+    (S.second_moment i).sub (memLp_const (m i))
+  have hfisher := fisher_trace_square_of_weak_score ξ C⁻¹ C S.score (S.hasWeakScore hF)
+    m hs S.score_memLp hCov hAC
+  have hJsum : J = ∑ i, ∫ x, S.score x i ^ 2 ∂ξ := by
+    unfold J posteriorFisherEnergy squaredError
+    simp only [Pi.zero_apply, sub_zero]
+    exact integral_finsetSum _ fun i _ => (S.score_memLp i).integrable_sq
+  rw [← hJsum] at hfisher
+  have hKJ := hfisher.2.1
+  have hsrc : Tendsto (fun D => perceptualOverhead ξ D (c * D ^ 2) / D) (𝓝[>] 0) (𝓝 L) :=
+    fixed_budget_limit hJ hc (perceptualOverhead ξ)
+      (universal_fisher_wasserstein_overhead hd hF hD hE hB hA hV ξ S hloc)
+  have href (μ : Fin d → ℝ) : Tendsto
+      (fun D => perceptualOverhead (gaussianReferenceLaw C μ) D (c * D ^ 2) / D)
+      (𝓝[>] 0) (𝓝 G) := by
+    obtain ⟨hprob, S', hp, _, _, hf⟩ := gaussianReference_regular hF C hC μ
+    letI : IsProbabilityMeasure (gaussianReferenceLaw C μ) := hprob
+    have hcont : Continuous (gaussianReferenceDensity C μ) := by
+      unfold gaussianReferenceDensity
+      exact (Real.continuous_exp.comp (gaussianScorePotential_contDiff C⁻¹ μ).continuous.neg).const_mul _
+    have hb (K : Set (Fin d → ℝ)) (hK : IsCompact K) :
+        ∃ B : ℝ, 0 ≤ B ∧ ∀ᵐ x ∂volume, x ∈ K → S'.u x ^ 2 ≤ B := by
+      obtain ⟨B,hB'⟩ := (hK.image hcont).bddAbove
+      exact ⟨max 0 B, le_max_left _ _, Filter.Eventually.of_forall fun x hx =>
+        (hp x).le.trans ((hB' ⟨x,hx,rfl⟩).trans (le_max_right _ _))⟩
+    have hJ' := weakScore_energy_pos (gaussianReferenceLaw C μ) S'.second_moment hd
+      S'.score (S'.hasWeakScore hF) S'.score_memLp
+    have h := fixed_budget_limit hJ' hc (perceptualOverhead (gaussianReferenceLaw C μ))
+      (universal_fisher_wasserstein_overhead hd hF hD hE hB hA hV (gaussianReferenceLaw C μ) S' hb)
+    change Tendsto _ _ (𝓝 (overheadCoefficient (d : ℝ)
+      (posteriorFisherEnergy (gaussianReferenceLaw C μ) S'.score) c)) at h
+    rw [hf] at h
+    exact h
+  change _ ∧ _ ∧ G ≤ L ∧ _ ∧ _
+  refine ⟨hsrc,href,coefficient_mono hd' hKJ,?_,?_⟩
+  · intro hbelow
+    constructor
+    · intro heq
+      have hJK := (coefficient_eq_iff_of_below hd' hK hc hKJ hbelow).mp heq
+      let p (x : Fin d → ℝ) := S.u x ^ 2
+      have hpI : Integrable p := S.root_memLp.integrable_sq
+      have hp0 : 0 ≤ᵐ[volume] p := Filter.Eventually.of_forall fun _ => sq_nonneg _
+      have hn : (∫ x, p x) = 1 := by
+        calc
+          _ = ∫ _x, (1 : ℝ) ∂ξ := by
+            rw [S.density_eq, integral_withDensity_eq_integral_toReal_smul₀
+              hpI.aemeasurable.ennreal_ofReal (Filter.Eventually.of_forall fun _ => ENNReal.ofReal_lt_top)]
+            apply integral_congr_ae
+            exact Filter.Eventually.of_forall fun x => by simp [p, ENNReal.toReal_ofReal (sq_nonneg _)]
+          _ = 1 := by simp
+      have hscore := hfisher.2.2.mp hJK.symm
+      have hw := S.hasWeakScore hF
+      let s : (Fin d → ℝ) → Fin d → ℝ := S.score
+      change (∀ᵐ x ∂ξ, ∀ i, s x i = -precisionApply C⁻¹ (fun x j => x j-m j) i x) at hscore
+      change HasWeakScore ξ s at hw
+      rw [S.density_eq] at hscore hw
+      obtain ⟨z,_,hLaw,hz⟩ := gaussian_density_of_linear_weak_score C⁻¹
+        (quadratic_isSymm hC) m p s hp0 hpI hn hw hscore
+      refine ⟨m,?_⟩
+      rw [S.density_eq]
+      unfold gaussianReferenceLaw
+      apply withDensity_congr_ae
+      exact hLaw.mono fun x hx => congrArg ENNReal.ofReal (by
+        change p x = gaussianReferenceDensity C m x
+        rw [hx,hz]
+        rfl)
+    · rintro ⟨μ,rfl⟩
+      exact tendsto_nhds_unique hsrc (href μ)
+  · intro hlow hhigh
+    exact coefficient_between_thresholds hd' hK hc hKJ hlow.le hhigh
+
+
 end InfoTheory.PaperProofs.RdpFisherWassersteinLaw
 
 run_cmd do
   for result in [
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.rdp_lagrangian_barycenter_stationarity,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.gaussian_minimal_high_rate_overhead,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.gaussianReference_regular,
       ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.universal_fisher_wasserstein_overhead,
       ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.universal_fisher_wasserstein_endpoints,
       ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.near_optimal_unconstrained_drift,

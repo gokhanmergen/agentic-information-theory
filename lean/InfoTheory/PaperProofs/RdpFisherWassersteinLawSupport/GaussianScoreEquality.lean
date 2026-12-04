@@ -183,14 +183,14 @@ def gaussianScorePotential (A : Matrix ι ι ℝ) (m x : ι → ℝ) : ℝ :=
   (1/2) * ∑ j, ∑ k, A j k * ((x j-m j)*(x k-m k))
 
 omit [DecidableEq ι] in
-private theorem gaussianScorePotential_contDiff (A : Matrix ι ι ℝ) (m : ι → ℝ) :
+theorem gaussianScorePotential_contDiff (A : Matrix ι ι ℝ) (m : ι → ℝ) :
     ContDiff ℝ ∞ (gaussianScorePotential A m) := by
   have hc (j : ι) : ContDiff ℝ ∞ (fun x : ι → ℝ => x j-m j) :=
     (contDiff_apply ℝ (fun _ : ι => ℝ) j).sub contDiff_const
   exact contDiff_const.mul (ContDiff.sum fun j _ =>
     ContDiff.sum fun k _ => contDiff_const.mul ((hc j).mul (hc k)))
 
-private theorem gaussianScorePotential_partial (A : Matrix ι ι ℝ)
+theorem gaussianScorePotential_partial (A : Matrix ι ι ℝ)
     (hA : ∀ j k, A j k = A k j) (m x : ι → ℝ) (i : ι) :
     fderiv ℝ (gaussianScorePotential A m) x (Pi.single i 1) =
       precisionApply A (fun y j => y j-m j) i x := by
