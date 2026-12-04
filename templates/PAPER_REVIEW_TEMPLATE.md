@@ -1,6 +1,8 @@
 ---
 paper: <slug>
 editorial_status: major-update        # t-it-ready | major-update | technical-note | archive-or-delete
+# accepted: YYYY-MM-DD                # set when editorial_status becomes t-it-ready (drives the PDF date line)
+human_contributors: []                # opt-in only (contributors/humans.yml); entries "Name | github | contribution", no commas inside, e.g. ["Jane Doe | jdoe | attempt behind Sec. III"]
 target_venue: "AI (Agentic) Trans. Inf. Theory (Regular Paper)"
 category: entropy-inequalities        # matches CATEGORY_LABELS in build.py, or methodology
 review_rounds: 1

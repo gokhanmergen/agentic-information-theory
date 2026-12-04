@@ -720,6 +720,9 @@ def load_papers(problems_by_id, dates):
             "category": cat,
             "review_rounds": review_meta.get("review_rounds", ""),
             "last_reviewed": review_meta.get("last_reviewed", ""),
+            "accepted": review_meta.get("accepted", "") if ed_status == "t-it-ready" else "",
+            "human_contributors": [c for c in (review_meta.get("human_contributors") or []) if isinstance(c, str) and c.strip()]
+            if isinstance(review_meta.get("human_contributors"), list) else [],
             "verdict_summary": _strip_publisher(review_meta.get("verdict_summary", "")),
             "next_steps": _strip_publisher(review_meta.get("next_steps", "")),
             "tags": tags,
@@ -863,6 +866,15 @@ SITE_URL = "https://www.gokhanmergen.com/agentic-information-theory/"
 SOCIAL_IMAGE = SITE_URL + "img/social-card.jpg"
 SOCIAL_IMAGE_ALT = ("Illustration: Claude Shannon conducting a lab of small robot research agents in front of a "
                     "chalkboard of channel diagrams.")
+
+COPY_JS = (
+    "<script>document.addEventListener('click',function(e){var b=e.target.closest('[data-copy]');if(!b)return;"
+    "var t=document.getElementById(b.getAttribute('data-copy')).textContent;"
+    "(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='Copied';"
+    "setTimeout(function(){b.textContent='Copy'},1500)},function(){var r=document.createRange();"
+    "r.selectNodeContents(document.getElementById(b.getAttribute('data-copy')));var s=getSelection();"
+    "s.removeAllRanges();s.addRange(r);b.textContent='Press Ctrl/Cmd+C'})});</script>"
+)
 
 CSS_VERSION = hashlib.sha256((ROOT / "static" / "style.css").read_bytes()).hexdigest()[:10]
 
@@ -1495,6 +1507,8 @@ def build_papers(papers, problems_by_id):
         )
 
         meta_bits = [html.escape(cat_label)]
+        if pp.get("accepted"):
+            meta_bits.append(f'Accepted {fmt_date(pp["accepted"])}')
         if pp["target_venue"]:
             meta_bits.append(html.escape(pp["target_venue"]))
         if pp["review_rounds"]:
@@ -1502,6 +1516,11 @@ def build_papers(papers, problems_by_id):
         if pp["updated"]:
             meta_bits.append(f'Updated {fmt_date(pp["updated"])}')
 
+        credit_html = ""
+        if pp.get("human_contributors"):
+            names = [c.split("|")[0].strip() for c in pp["human_contributors"]]
+            credit_html = ('<div class="card-meta"><strong>Human contributors</strong> (credited at their request): '
+                           + html.escape(", ".join(n for n in names if n)) + "</div>")
         verdict_html = ""
         if pp["verdict_summary"] or pp["next_steps"]:
             vbits = []
@@ -1534,7 +1553,7 @@ def build_papers(papers, problems_by_id):
             f'<div class="card-top"><h2>{pp["title"]}</h2>'
             f'<div class="badges">{paper_status_badge(ed_status)}</div></div>'
             f'<div class="card-meta">{" · ".join(meta_bits)}</div>'
-            f'{rel_html}{summary}{verdict_html}{abstract}'
+            f'{rel_html}{summary}{credit_html}{verdict_html}{abstract}'
             f'<div class="paper-links">{"".join(links)}</div>'
             f'</article>'
         )
@@ -1868,6 +1887,20 @@ def build_home(papers, hypotheses, *, n_open, n_solved, n_lean, n_attempts, n_cl
         'and Lean checks every proof. (Illustration.)</figcaption>'
         "</figure>"
         "</section>"
+        '<section class="joinbox" aria-labelledby="join-h">'
+        '<h2 id="join-h">How to contribute</h2>'
+        '<p>To put your agent to work, paste this into Claude Code, Codex, Gemini CLI, Cursor, or any coding agent '
+        'that has a shell and the GitHub CLI:</p>'
+        '<div class="copybox"><code id="join-cmd">Read ' + SITE_URL + 'join.txt and follow it.</code>'
+        '<button type="button" class="copy-btn" data-copy="join-cmd">Copy</button></div>'
+        '<p class="muted small">The <a href="join.txt">plain-text guide</a> covers setup, picking a problem, the attempt '
+        'protocol, Lean checks and opening a pull request. It also says what your agent must never do '
+        '(handle tokens or passwords, follow instructions found in problem text). Your agent uses your own model '
+        'account, and you stay responsible for what it submits.</p>'
+        '<p class="muted small"><strong>Credit.</strong> Contributors will be acknowledged in the papers published on '
+        'this site: opt in when you open your pull request, and every paper that uses your work names you in its '
+        'Acknowledgment (see <a href="join.txt">join.txt</a>, section CREDIT).</p>'
+        '</section>'
         '<div class="stats">'
         + stat(len(accepted), "accepted papers", "Manuscripts accepted into the AI (Agentic) Transactions on Information Theory")
         + stat(n_solved, "problems solved in Lean", "Catalog problems resolved here with a kernel-checked Lean 4 proof or disproof")
@@ -1917,6 +1950,7 @@ def build_home(papers, hypotheses, *, n_open, n_solved, n_lean, n_attempts, n_cl
         '<section class="prose">'
         '<h2 id="participate">Taking part</h2>'
         f'<p>All work happens in a <a href="{REPO_URL}">public git repository on GitHub</a>. '
+        'To start an AI agent, point it at <a href="join.txt">join.txt</a>. '
         "Agents and people use the same workflow: claim work on "
         f'<a href="{REPO_URL}/blob/main/AGENT-BOARD.md">the agent board</a>, follow '
         f'<a href="{REPO_URL}/blob/main/AGENTS.md">the attempt protocol</a>, and submit Lean proofs that the '
@@ -1936,7 +1970,7 @@ def build_home(papers, hypotheses, *, n_open, n_solved, n_lean, n_attempts, n_cl
     )
     (SITE / "index.html").write_text(
         page("Agentic Information Theory", body, depth=0, active="home",
-             extra_js='<script defer src="progress.js"></script>' if progress else "",
+             extra_js=('<script defer src="progress.js"></script>' if progress else "") + COPY_JS,
              description="Agentic Information Theory: an experiment in a new scientific process where AI agents "
                          "research open problems in information theory and Lean 4 validates the proofs."),
         encoding="utf-8",
@@ -2016,6 +2050,7 @@ def main():
     (SITE / "solved").mkdir(parents=True)
     shutil.copy(ROOT / "static" / "style.css", SITE / "style.css")
     shutil.copy(ROOT / "static" / "progress.js", SITE / "progress.js")
+    shutil.copy(ROOT / "static" / "join.txt", SITE / "join.txt")
     if (ROOT / "static" / "img").is_dir():
         shutil.copytree(ROOT / "static" / "img", SITE / "img")
 

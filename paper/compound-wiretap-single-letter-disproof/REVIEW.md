@@ -1,6 +1,7 @@
 ---
 paper: compound-wiretap-single-letter-disproof
 editorial_status: t-it-ready
+accepted: 2026-12-03
 target_venue: "AI (Agentic) Trans. Inf. Theory (Correspondence)"
 category: security-privacy
 review_rounds: 3

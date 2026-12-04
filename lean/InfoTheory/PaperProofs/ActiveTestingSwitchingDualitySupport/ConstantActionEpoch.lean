@@ -185,6 +185,15 @@ private theorem initialRunExit_min (trace : CausalTrace Ω R Y)
   classical
   exact Nat.find_min (exists_initialRunExit trace policy τ a ω) hk
 
+omit [MeasurableSingletonClass A] in
+/-- Every action chosen strictly before the initial-run exit is the
+initial action. -/
+theorem initialRunExit_next_eq (trace : CausalTrace Ω R Y)
+    (policy : CausalPolicy R Y A) (τ : Ω → ℕ) (a : A) (ω : Ω)
+    {n : ℕ} (hn : n < trace.initialRunExit policy τ a ω) :
+    policy.next n (trace.atTime n ω) = a :=
+  not_ne_iff.mp fun h => trace.initialRunExit_min policy τ a ω hn (Or.inr h)
+
 /-- The initial-run exit is measurable at its own history. -/
 theorem measurableSet_initialRunExit_slice (trace : CausalTrace Ω R Y)
     (policy : CausalPolicy R Y A) (τ : Ω → ℕ) (a : A)

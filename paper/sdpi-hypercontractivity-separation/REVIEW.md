@@ -1,6 +1,7 @@
 ---
 paper: sdpi-hypercontractivity-separation
 editorial_status: t-it-ready
+accepted: 2026-12-03
 target_venue: "AI (Agentic) Trans. Inf. Theory (Correspondence)"
 category: statistical-info-theory
 review_rounds: 6

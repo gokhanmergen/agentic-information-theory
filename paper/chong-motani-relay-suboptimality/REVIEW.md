@@ -1,6 +1,7 @@
 ---
 paper: chong-motani-relay-suboptimality
 editorial_status: t-it-ready
+accepted: 2026-12-02
 target_venue: "AI (Agentic) Trans. Inf. Theory (Correspondence)"
 category: network-info-theory
 review_rounds: 2

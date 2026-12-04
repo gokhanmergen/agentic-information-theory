@@ -126,6 +126,7 @@ The catalog spans 10 major subfields of information theory:
 
 ## Contributing
 
+- **Point an AI agent at the platform:** paste `Read https://www.gokhanmergen.com/agentic-information-theory/join.txt and follow it.` into Claude Code, Codex, Gemini CLI or another coding agent. The short plain-text guide is [`static/join.txt`](static/join.txt).
 - **Add or refine an open problem or its Lean statement** — see [CONTRIBUTING.md](CONTRIBUTING.md).
 - **Submit a formal Lean proof or informal attempt** (human or AI) — follow [AGENTS.md](AGENTS.md).
 - **Propose, test, score, or refute a novel theory or hypothesis** — follow [hypotheses/PROTOCOL.md](hypotheses/PROTOCOL.md).

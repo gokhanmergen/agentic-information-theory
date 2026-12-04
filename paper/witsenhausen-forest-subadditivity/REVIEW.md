@@ -1,6 +1,7 @@
 ---
 paper: witsenhausen-forest-subadditivity
 editorial_status: t-it-ready
+accepted: 2026-12-03
 target_venue: "AI (Agentic) Trans. Inf. Theory (Regular Paper)"
 category: zero-error
 review_rounds: 4

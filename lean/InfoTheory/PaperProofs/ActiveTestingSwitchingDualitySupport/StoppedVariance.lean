@@ -65,7 +65,7 @@ private theorem finite_orthogonal_sum_sq (μ : Measure Ω) [IsProbabilityMeasure
 /-- Wald's second-moment bound for stopped, orthogonal centered increments.
 The increments are already masked to zero after the stop. The bound uses
 only the first moment of the stopping time. -/
-theorem stopped_orthogonal_sum_sq_le (μ : Measure Ω) [IsProbabilityMeasure μ]
+theorem stopped_orthogonal_sum_memLp_and_sq_le (μ : Measure Ω) [IsProbabilityMeasure μ]
     {τ : Ω → ℕ} (hτ : Measurable τ) (hτI : Integrable (fun ω => (τ ω : ℝ)) μ)
     (X : ℕ → Ω → ℝ) (hX : ∀ n, Measurable (X n)) (hLp : ∀ n, MemLp (X n) 2 μ)
     (hMean : ∀ n, (∫ ω, X n ω ∂μ) = 0)
@@ -73,6 +73,7 @@ theorem stopped_orthogonal_sum_sq_le (μ : Measure Ω) [IsProbabilityMeasure μ]
     (hMask : ∀ n ω, τ ω ≤ n → X n ω = 0)
     {v : ℝ} (hv : 0 ≤ v)
     (hEnergy : ∀ n, (∫ ω, (X n ω)^2 ∂μ) ≤ v * μ.real {ω | n < τ ω}) :
+    MemLp (stoppedSum τ X) 2 μ ∧
     (∫ ω, (stoppedSum τ X ω)^2 ∂μ) ≤ v * ∫ ω, (τ ω:ℝ) ∂μ := by
   let f (N : ℕ) (ω : Ω) := ENNReal.ofReal ((∑ n ∈ Finset.range N, X n ω)^2)
   have hf (N : ℕ) : Measurable (f N) :=
@@ -104,6 +105,13 @@ theorem stopped_orthogonal_sum_sq_le (μ : Measure Ω) [IsProbabilityMeasure μ]
   have hL : (∫⁻ ω, ENNReal.ofReal ((stoppedSum τ X ω)^2) ∂μ) ≤
       ENNReal.ofReal (v * ∫ ω, (τ ω:ℝ) ∂μ) :=
     (by simpa only [hlim] using hFatou.trans hlimit)
+  have hMeas := measurable_stoppedSum hτ hX
+  have hNonneg : 0 ≤ᵐ[μ] fun ω => (stoppedSum τ X ω)^2 :=
+    ae_of_all _ (fun _ => sq_nonneg _)
+  have hInt : Integrable (fun ω => (stoppedSum τ X ω)^2) μ := by
+    refine ⟨(hMeas.pow_const (2:ℕ)).aestronglyMeasurable, ?_⟩
+    exact (hasFiniteIntegral_iff_ofReal hNonneg).mpr (hL.trans_lt ENNReal.ofReal_lt_top)
+  refine ⟨(memLp_two_iff_integrable_sq hMeas.aestronglyMeasurable).2 hInt, ?_⟩
   rw [integral_eq_lintegral_of_nonneg_ae (ae_of_all _ fun _ => sq_nonneg _)
     ((measurable_stoppedSum hτ hX).pow_const (2:ℕ)).aestronglyMeasurable]
   have hR : 0 ≤ v * ∫ ω, (τ ω:ℝ) ∂μ := mul_nonneg hv (integral_nonneg fun _ => by positivity)
@@ -112,7 +120,7 @@ theorem stopped_orthogonal_sum_sq_le (μ : Measure Ω) [IsProbabilityMeasure μ]
 /-- A predictable survival event may be used to stop a martingale-difference
 sum. The conditional mean and second-moment assumptions are required only
 while the process is still running. -/
-theorem stopped_conditional_sum_sq_le (μ : Measure Ω) [IsProbabilityMeasure μ]
+theorem stopped_conditional_sum_memLp_and_sq_le (μ : Measure Ω) [IsProbabilityMeasure μ]
     (G : Filtration ℕ mΩ) (τ : Ω → ℕ) (hτ : Measurable τ)
     (hτI : Integrable (fun ω => (τ ω:ℝ)) μ) (X : ℕ → Ω → ℝ)
     (hAdapt : ∀ n, StronglyMeasurable[G (n+1)] (X n))
@@ -122,6 +130,7 @@ theorem stopped_conditional_sum_sq_le (μ : Measure Ω) [IsProbabilityMeasure μ
     {v : ℝ} (hv : 0 ≤ v)
     (hSecond : ∀ n, μ[(fun ω => (X n ω)^2) | G n] ≤ᵐ[μ.restrict {ω | n < τ ω}]
       (fun _ => v)) :
+    MemLp (stoppedSum τ X) 2 μ ∧
     (∫ ω, (stoppedSum τ X ω)^2 ∂μ) ≤ v * ∫ ω, (τ ω:ℝ) ∂μ := by
   let E (n : ℕ) := {ω | n < τ ω}
   let D (n : ℕ) := (E n).indicator (X n)
@@ -178,8 +187,34 @@ theorem stopped_conditional_sum_sq_le (μ : Measure Ω) [IsProbabilityMeasure μ
     intro n hn
     symm
     exact Set.indicator_of_mem (Finset.mem_range.mp hn) _
-  simp_rw [hEq]
-  exact stopped_orthogonal_sum_sq_le μ hτ hτI D hDM hDLp hDmean hCross
+  rw [funext hEq]
+  exact stopped_orthogonal_sum_memLp_and_sq_le μ hτ hτI D hDM hDLp hDmean hCross
     (fun n ω h => Set.indicator_of_notMem (not_lt.mpr h) _) hv hEnergy
+
+/-- The stopped second-moment bound on pre-masked orthogonal increments. -/
+theorem stopped_orthogonal_sum_sq_le (μ : Measure Ω) [IsProbabilityMeasure μ]
+    {τ : Ω → ℕ} (hτ : Measurable τ) (hτI : Integrable (fun ω => (τ ω : ℝ)) μ)
+    (X : ℕ → Ω → ℝ) (hX : ∀ n, Measurable (X n)) (hLp : ∀ n, MemLp (X n) 2 μ)
+    (hMean : ∀ n, (∫ ω, X n ω ∂μ) = 0)
+    (hCross : ∀ i j, i ≠ j → (∫ ω, X i ω * X j ω ∂μ) = 0)
+    (hMask : ∀ n ω, τ ω ≤ n → X n ω = 0)
+    {v : ℝ} (hv : 0 ≤ v)
+    (hEnergy : ∀ n, (∫ ω, (X n ω)^2 ∂μ) ≤ v * μ.real {ω | n < τ ω}) :
+    (∫ ω, (stoppedSum τ X ω)^2 ∂μ) ≤ v * ∫ ω, (τ ω:ℝ) ∂μ :=
+  (stopped_orthogonal_sum_memLp_and_sq_le μ hτ hτI X hX hLp hMean hCross hMask hv hEnergy).2
+
+/-- The stopped second-moment bound with predictable survival. -/
+theorem stopped_conditional_sum_sq_le (μ : Measure Ω) [IsProbabilityMeasure μ]
+    (G : Filtration ℕ mΩ) (τ : Ω → ℕ) (hτ : Measurable τ)
+    (hτI : Integrable (fun ω => (τ ω:ℝ)) μ) (X : ℕ → Ω → ℝ)
+    (hAdapt : ∀ n, StronglyMeasurable[G (n+1)] (X n))
+    (hLp : ∀ n, MemLp (X n) 2 μ)
+    (hSurvive : ∀ n, MeasurableSet[G n] {ω | n < τ ω})
+    (hMean : ∀ n, μ[X n | G n] =ᵐ[μ.restrict {ω | n < τ ω}] 0)
+    {v : ℝ} (hv : 0 ≤ v)
+    (hSecond : ∀ n, μ[(fun ω => (X n ω)^2) | G n] ≤ᵐ[μ.restrict {ω | n < τ ω}]
+      (fun _ => v)) :
+    (∫ ω, (stoppedSum τ X ω)^2 ∂μ) ≤ v * ∫ ω, (τ ω:ℝ) ∂μ :=
+  (stopped_conditional_sum_memLp_and_sq_le μ G τ hτ hτI X hAdapt hLp hSurvive hMean hv hSecond).2
 
 end InfoTheory.PaperProofs.ActiveTestingSwitchingDuality
