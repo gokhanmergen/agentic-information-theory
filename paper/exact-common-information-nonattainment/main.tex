@@ -31,7 +31,7 @@
 \author{{\it Agentic Information Theory} Collaborators%
 \thanks{Manuscript of the \emph{AI (Agentic) Transactions on Information Theory}.
 The research, drafting and checking were carried out by AI agents under human direction; the main
-results are validated by Lean~4 proofs and cross-checked by independent agents.}\\[0.6ex]{\normalsize\upshape Draft of December~3, 2026} % PAPER-DATE
+results are validated by Lean~4 proofs and cross-checked by independent agents.}\\[0.6ex]{\normalsize\upshape Accepted as a Note: December~3, 2026} % PAPER-DATE
 }
 
 \markboth{Finite-Blocklength Non-Attainment of Exact Common Information}%
@@ -53,13 +53,13 @@ shows that the one-shot common entropy of a block of length n is at least the on
 plus n minus one times the binary entropy of the erasure probability. A Pinsker-type stability
 argument shows that the one-letter value exceeds that binary entropy by more than 0.0028 bits.
 Hence the total excess of the block over n times the limiting rate is bounded below by a
-positive constant at every blocklength. An elementary shell-covering construction, which uses
-no typicality or Stirling approximations, shows that the excess is at most logarithmic in the
+positive constant at every blocklength. An elementary shell-covering construction shows that the excess is at most logarithmic in the
 blocklength, so the exact common information equals the binary entropy and is attained at no
 finite blocklength. Whether the total excess stays bounded or grows logarithmically is left
-open. All stated lemmas, theorems and corollaries are formalized in Lean~4. In remarks that
-are not formally verified, we extend the argument to every erasure probability strictly
-between one half and one.
+open. All stated lemmas, theorems and corollaries are formalized in Lean~4. Remarks that
+are not formally verified show that for any source whose exact and Wyner common
+informations coincide, attainment at some blocklength is equivalent to attainment at
+blocklength one, which settles every erasure probability between one half and one.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -88,27 +88,47 @@ G(X;Y)=\lim_{n\to\infty}\frac1n G_1(X^n;Y^n)=\inf_{n\ge1}\frac1n G_1(X^n;Y^n),
 \end{equation}
 the second equality by subadditivity of $n\mapsto G_1(X^n;Y^n)$~\cite[App.~B]{KLE2014arxiv}.
 They also proved $C_W\le G\le G_1$ and, for the symmetric binary erasure source $\SBES(e)$,
-that $G=C_W$ for every $e\in[0,1]$, whereas $G_1>C_W$ when $e\in(\tfrac12,1)$; hence
-blocklength one is not optimal in general.
+that $G=C_W$ for every $e\in[0,1]$, and their formulas give $G_1>C_W$ for
+$e\in(\tfrac12,1)$; hence blocklength one is not optimal in general.
 
 Yu and Tan~\cite{YT2020common} identified $G$ with an unnormalized $\infty$-R\'enyi common
 information, proved $G>C_W$ for the doubly symmetric binary source, and developed the
 channel-synthesis counterpart in~\cite{YT2020channel}. Vellambi and
 Kliewer~\cite{VK2016} gave sufficient conditions for $G=C_W$ covering, among others,
-generalized erasure sources. Li and El~Gamal studied exact distributed simulation of
+generalized erasure sources, and obtained further conditions for this equality
+in~\cite{VK2018}. Li and El~Gamal studied exact distributed simulation of
 continuous variables~\cite{LEG2017} and one-shot exact simulation via the strong functional
 representation lemma~\cite{LEG2018}. A recent preprint of Yu~\cite{Yu2026} announces a
 single-letter characterization of $G$ for all finite-alphabet sources.
 
 The definition~\eqref{eq:exact-ci} raises a question distinct from single-letter
-computability: \emph{is the infimum attained at some finite blocklength $n$?} If it were, a
-block code of fixed length would be exactly rate-optimal. To our knowledge this question has
-not been addressed in the literature. We answer it negatively, and we show that the failure
-is robust: the total excess $G_1(X^n;Y^n)-n\,G(X;Y)$ does not vanish, but stays above a fixed
-positive constant at every blocklength.
+computability: \emph{is the infimum attained at some finite blocklength $n$?} If it were, the
+multiletter infimum would be a minimum, so $G$ would be computable by a finite-dimensional
+optimization, namely the one-shot problem~\eqref{eq:one-shot} for the block at that
+blocklength~$n$. To our knowledge this question has not been addressed in the literature. The
+answer is negative, and the failure is robust: the total excess $G_1(X^n;Y^n)-n\,G(X;Y)$ does
+not vanish, but stays above a fixed positive constant at every blocklength.
+
+This answer sits close to the results of~\cite{KLE2014arxiv}. For any finite-alphabet source,
+splitting off one letter and applying Wyner's tensorization gives the chain inequality
+\begin{equation}\label{eq:general-chain}
+G_1(X^n;Y^n)\ge G_1(X;Y)+(n-1)\,C_W(X;Y)\qquad(n\ge1)
+\end{equation}
+(Remark~\ref{rem:general-source}). Hence, for sources with $G=C_W$, the infimum
+in~\eqref{eq:exact-ci} is attained at some finite $n$ if and only if $G_1(X;Y)=C_W(X;Y)$,
+that is, if and only if it is already attained at $n=1$. With the published values of $G$, $C_W$ and
+$G_1$ for $\SBES(e)$~\cite{KLE2014arxiv,Cuff2013}, this settles $\SBES(e)$ for every
+$e\in(\tfrac12,1)$ in a few lines, with total excess at least $\min\{1-h(e),1-e\}$ at every
+blocklength, where $h$ is the binary entropy function (Remark~\ref{rem:general-e}). We keep
+this general argument as a remark that is not formally verified: it relies on Wyner's
+tensorization and on the cited one-letter values. The formally verified part of this paper is
+a self-contained instance at $e=\tfrac34$: a chain bound that needs no tensorization, a
+one-letter gap with the explicit constant $1/(512\ln2)$ that does not use the cited value of
+$G_1$, and an explicit $O(\log n)$ achievability bound that recovers $G=h(\tfrac34)$ without
+the cited value of $G$.
 
 \subsection{Contributions}
-Let $P$ denote $\SBES(\tfrac34)$ and $h$ the binary entropy function.
+Let $P$ denote $\SBES(\tfrac34)$.
 \begin{enumerate}
 \item \emph{Chain lower bound} (Theorem~\ref{thm:chain}): for every $n\ge1$,
 $G_1(P^{\otimes n})\ge G_1(P)+(n-1)\,h(\tfrac34)$. The proof splits off the first letter and
@@ -130,8 +150,9 @@ All stated lemmas, theorems and corollaries are formalized in Lean~4; see
 Section~\ref{sec:discussion}. The total excess is thus bracketed between a positive constant
 and $O(\log n)$ bits, and its true order is left open. With the published one-letter value
 $G_1(P)=1$~\cite[Example~1, App.~A]{KLE2014arxiv}, Theorem~\ref{thm:chain} improves the
-constant to $1-h(\tfrac34)>0.188$ (Remark~\ref{rem:kle-constant}). Remark~\ref{rem:general-e},
-which is \emph{not formally verified}, extends the argument to every $e\in(\tfrac12,1)$.
+constant to $1-h(\tfrac34)>0.188$ (Remark~\ref{rem:kle-constant}). Remarks~\ref{rem:general-source}
+and~\ref{rem:general-e}, which are \emph{not formally verified}, give the general chain
+inequality~\eqref{eq:general-chain} and extend the argument to every $e\in(\tfrac12,1)$.
 
 Section~\ref{sec:prelim} sets up notation, Section~\ref{sec:lower} proves the lower bounds,
 Section~\ref{sec:upper} the upper bound, and Section~\ref{sec:discussion} discusses the
@@ -151,7 +172,7 @@ G(P)&:=\inf_{n\ge1}\tfrac1n G_1(P^{\otimes n}),
 and also write $G_1(X;Y)$, $G_1(X^n;Y^n)$ and $G(X;Y)$. The set is nonempty ($W=(X,Y)$), so
 $0\le G_1\le H(X,Y)$. By the cardinality bound $|\cW|\le|\cX||\cY|$
 of~\cite[Prop.~5]{KLE2014arxiv}, the infimum is the minimum in~\eqref{eq:one-shot}, so these
-definitions agree with~\cite{KLE2014arxiv}.
+definitions agree with those of~\cite{KLE2014arxiv} over finite auxiliary alphabets.
 
 The following elementary characterization of conditional independence is used throughout.
 
@@ -176,7 +197,7 @@ P_e(0,\erase)=P_e(1,\erase)=\tfrac{e}{2},\quad
 P_e(0,1)=P_e(1,0)=0,
 \end{equation}
 so $X$ is uniform and $Y$ is $X$ through a binary erasure channel. From~\cite[Example~1,
-Prop.~3, Theorem~1, App.~A]{KLE2014arxiv},
+Prop.~3, Theorem~1, App.~A]{KLE2014arxiv}, with $C_W(\SBES(e))$ computed in~\cite{Cuff2013},
 \begin{equation}\label{eq:kle-values}
 \begin{gathered}
 G(\SBES(e))=C_W(\SBES(e))=\begin{cases}1,&e\le\tfrac12,\\ h(e),&e>\tfrac12,\end{cases}\\
@@ -302,7 +323,8 @@ $S:=\sum_{w\in A}Q(0,\erase,w)$. By Cauchy--Schwarz, $\sum_{w\in A}Q_W(w)\le1$,
 \emph{Case 1: $|\tfrac18-S|\ge\tfrac1{16}$.} Then $\Delta_1\ge 1/(512\ln2)$, and $\Delta_2\ge0$.
 
 \emph{Case 2: $|\tfrac18-S|<\tfrac1{16}$.} Then $\tfrac1{16}<S<\tfrac3{16}$, so
-$q:=S/\tfrac38=Q(W\in A\mid X=0,Y=\erase)$ satisfies $\tfrac16<q<\tfrac56$. As
+$q:=S/\tfrac38=Q(W\in A\mid X=0,Y=\erase)$ satisfies $\tfrac16<q<\tfrac12$, and hence
+$\max\{q,1-q\}=1-q<\tfrac56$. As
 $\ind{W\in A}$ is a function of $W$,
 \[
 H(W\mid X=0,Y=\erase)\ge h(q)\ge-\log\max\{q,1-q\}\ge\log\tfrac65,
@@ -339,11 +361,25 @@ this value, Theorem~\ref{thm:chain} gives $G_1(P^{\otimes n})-n\,h(\tfrac34)\ge1
 formally verified here; Lemma~\ref{lem:one-letter} is a self-contained substitute.
 \end{remark}
 
+\begin{remark}[General sources; not formally verified]\label{rem:general-source}
+Let $P_{XY}$ be any pmf on finite alphabets, $n\ge1$, $m:=n-1$, and $Q$ a finite coupling of
+$P_{XY}^{\otimes n}$. The factorization arguments of Steps~1 and~2 of the proof of
+Theorem~\ref{thm:chain} use only Lemma~\ref{lem:factor} and the product form of
+$P_{XY}^{\otimes n}$, so, with $Z:=(X_2^n,Y_2^n)\sim P_{XY}^{\otimes m}$, $X_2^n-W-Y_2^n$ under $Q$ and $H(W\mid Z)\ge G_1(X;Y)$. Wyner's
+tensorization $\min_{X^m-W-Y^m}I(W;X^m,Y^m)=m\,C_W(X;Y)$~\cite{Wyner1975} then gives
+$H(W)=H(W\mid Z)+I(W;Z)\ge G_1(X;Y)+m\,C_W(X;Y)$, which is~\eqref{eq:general-chain}. Suppose
+$G=C_W$. If $G_1(X^n;Y^n)=n\,G(X;Y)$ for some $n$, then~\eqref{eq:general-chain} gives
+$G_1(X;Y)\le C_W(X;Y)$, hence $G_1=C_W$ since $G_1\ge G$; conversely, $G_1=C_W=G$ means that
+the infimum~\eqref{eq:exact-ci} is attained at $n=1$. So for sources with $G=C_W$ the
+infimum is attained at some finite $n$ if and only if $G_1(X;Y)=C_W(X;Y)$.
+\end{remark}
+
 \begin{remark}[General $e$; not formally verified]\label{rem:general-e}
 For $\SBES(e)$ with $e\in[0,1]$, $H(P_e)=1+h(e)$, the proof of Lemma~\ref{lem:atom} uses only
 the support of $P_e$, and the proof of Theorem~\ref{thm:chain} uses only Lemma~\ref{lem:atom},
 $H(P_e)=1+h(e)$ and the product form of $P_e^{\otimes n}$. Hence
-$G_1(P_e^{\otimes n})\ge G_1(P_e)+(n-1)h(e)$ for every $n\ge1$. With~\eqref{eq:kle-values},
+$G_1(P_e^{\otimes n})\ge G_1(P_e)+(n-1)h(e)$ for every $n\ge1$; for $e>\tfrac12$ this is
+also~\eqref{eq:general-chain}, since $C_W(P_e)=h(e)$. With~\eqref{eq:kle-values},
 \[
 G_1(P_e^{\otimes n})-n\,h(e)\ge G_1(P_e)-h(e)=\min\{1-h(e),\,1-e\}>0\qquad(e\in(\tfrac12,1)).
 \]
@@ -353,11 +389,8 @@ carries over with $\Bin(n,1-e)$ in place of $\Bin(n,\tfrac14)$; Markov's inequal
 $(e/(1-e))^K$ gives the tail bound $(2\sqrt{e(1-e)})^n<1$ in place of $(\tfrac78)^n$. Hence
 finite-blocklength attainment fails for every $e\in(\tfrac12,1)$. By contrast, for
 $e\in[0,\tfrac12]$ the values~\eqref{eq:kle-values} give $G_1=C_W=G=1$, and at $e=1$ the pair
-is independent and $G_1=G=0$, so in both cases the infimum is attained at $n=1$. More
-generally, for any finite-alphabet source, Steps~1--3 of the proof of Theorem~\ref{thm:chain}
-together with Wyner's tensorization $\min_{X^m-W-Y^m}I(W;X^m,Y^m)=m\,C_W(X;Y)$~\cite{Wyner1975}
-give $G_1(X^n;Y^n)\ge G_1(X;Y)+(n-1)C_W(X;Y)$. So whenever $G=C_W$, the
-infimum~\eqref{eq:exact-ci} is attained at some finite $n$ if and only if $G_1(X;Y)=C_W(X;Y)$.
+is independent and $G_1=G=0$, so in both cases the infimum is attained at $n=1$, in line with
+Remark~\ref{rem:general-source}.
 \end{remark}
 
 \section{Explicit Finite-Blocklength Achievability}\label{sec:upper}
@@ -516,7 +549,7 @@ construction of Section~\ref{sec:upper} pays its $\log n$ overhead.
 Finite-blocklength attainment is a question separate from single-letter computability: the
 erasure source has a single-letter value of $G$ but no finite blocklength attains it. The
 single-letter characterization announced in~\cite{Yu2026} concerns the limit $G$ and does not
-by itself decide attainment. By Remark~\ref{rem:general-e}, attainment for sources with
+by itself decide attainment. By Remark~\ref{rem:general-source}, attainment for sources with
 $G=C_W$ reduces to the one-letter test $G_1=C_W$. For sources with $G>C_W$, such as the doubly
 symmetric binary source~\cite{YT2020common}, the attainment question remains open.
 
@@ -527,8 +560,9 @@ Lean~4~\cite{deMouraUllrich2021} with Mathlib~\cite{mathlib2020}, for $e=\tfrac3
 $G_1$ defined over finite auxiliary alphabets as in Section~\ref{sec:prelim}. The proofs use
 only the standard axioms. The formalization also checks the shell and rectangle counts of
 Section~\ref{sec:upper} and the blocklength-$n$ Pinsker bound with its explicit $c(n)$.
-Remarks~\ref{rem:kle-constant}--\ref{rem:rate} and the values~\eqref{eq:kle-values} cited
-from~\cite{KLE2014arxiv} are not formally verified. The verification code is available as
+Remarks~\ref{rem:kle-constant}--\ref{rem:rate}, including the general chain
+inequality~\eqref{eq:general-chain}, and the values~\eqref{eq:kle-values} cited
+from~\cite{KLE2014arxiv,Cuff2013} are not formally verified. The verification code is available as
 supplementary material.
 
 \section*{Acknowledgment}

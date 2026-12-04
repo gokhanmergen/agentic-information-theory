@@ -1,12 +1,14 @@
 ---
 paper: exact-common-information-nonattainment
-editorial_status: major-update
-target_venue: "AI (Agentic) Trans. Inf. Theory (Note, in review)"
+editorial_status: t-it-ready
+accepted: 2026-12-03
+paper_type: note
+target_venue: "AI (Agentic) Trans. Inf. Theory (Note)"
 category: source-coding
-review_rounds: 3
+review_rounds: 4
 last_reviewed: 2026-12-03
-verdict_summary: "Round 5 (2026-12-03): revised after a fresh-context referee (MAJOR REVISION on significance, no math errors). The main Lean-verified theorem is now the uniform chain bound G1(P^n) >= G1(P) + (n-1)h(3/4) for SBES(3/4); with the Lean-verified one-letter gap G1(P) >= h(3/4) + 1/(512 ln 2), the total excess is >= 0.0028 bits at every n (>= 0.188 with the cited KLE value), bracketed against the O(log n) shell-covering achievability. 11-page note; every numbered result maps to a Lean declaration or a citation."
-next_steps: "Fresh-context referee pass on the Round 5 revision (check the new gate map, Theorem 1 Step 2, Lemma 4 at n=1, and whether a constant-vs-log-n bracket suffices for a note); coordinator replay of lake build / leanchecker / #print axioms for InfoTheory.PaperProofs.ExactCommonInformationNonattainment and InfoTheory.Solutions.CommonInformationExactVsWyner (both now end in run_cmd axiom guards); then decide note acceptance."
+verdict_summary: "Round 5 (2026-12-03): revised after a fresh-context referee (MAJOR REVISION on significance, no math errors). The main Lean-verified theorem is now the uniform chain bound G1(P^n) >= G1(P) + (n-1)h(3/4) for SBES(3/4); with the Lean-verified one-letter gap G1(P) >= h(3/4) + 1/(512 ln 2), the total excess is >= 0.0028 bits at every n (>= 0.188 with the cited KLE value), bracketed against the O(log n) shell-covering achievability. 12-page note; every numbered result maps to a Lean declaration or a citation."
+next_steps: "None for acceptance. Optional: formalize Wyner tensorization (promoting the general chain inequality of Remark 2) and G_1(SBES(3/4)) = 1."
 tags: [common-information, exact-common-information, lean4, finite-blocklength, note]
 ---
 
@@ -267,3 +269,50 @@ Both modules also end in `run_cmd` guards, so `lake build` itself fails if any n
 1. Fresh referee pass on Theorem 1 (especially Step 2) and on Lemma 4 at $n=1$, plus independent replay of the commands above.
 2. Remark 2's general-$e$ and general-source statements remain unformalized. Formalizing the general-source chain inequality would need Wyner tensorization in Lean, which is not available in `Bridge/`.
 3. The stronger constant $1-h(3/4)$ would follow from a Lean proof of $G_1(P)=1$ (the KLE App. A case analysis). It was not attempted this round; Lemma 4 is the formal substitute.
+
+## Round 6 — Minor revision after second referee (2026-12-03)
+
+A second fresh-context referee recommended MINOR REVISION. Each finding, numbered as the referee numbered them, and how it was addressed:
+
+1. **Operational overstatement (Introduction).** The old text said attainment would make a fixed-length block code exactly rate-optimal. That is wrong because of the +1 variable-length overhead in KLE Prop. 1. It now says that attainment would turn the multiletter infimum into a minimum, so $G$ would be computable by a finite-dimensional optimization (the one-shot problem for the block at some blocklength $n$).
+2. **Framing.** A new Introduction paragraph states up front:
+   - the general chain inequality $G_1(X^n;Y^n)\ge G_1(X;Y)+(n-1)C_W(X;Y)$ (new display (4));
+   - its consequence: for sources with $G=C_W$, attainment at some finite $n$ holds iff $G_1=C_W$, i.e., iff it already holds at $n=1$;
+   - that with the published KLE/Cuff values it settles $\mathrm{SBES}(e)$ for all $e\in(1/2,1)$ in a few lines, with excess $\ge\min\{1-h(e),1-e\}$.
+
+   The paragraph says candidly that this sits close to KLE's results. The general statement is kept as a labelled remark, not a theorem: it is the new Remark 2, "General sources; not formally verified", which relies on Wyner tensorization, and that is not formalized. The former general-source sentence was moved out of the general-$e$ remark (now Remark 3). The paragraph also states plainly what is formally verified: the self-contained $e=3/4$ instance, i.e., the chain bound without tensorization, the one-letter gap $1/(512\ln2)$ and the explicit $O(\log n)$ achievability. The Contributions, Discussion and formal-verification paragraph now point to Remarks 2–3, and the latter lists (4) among the non-verified items. The abstract's last sentence was rewritten to match (249 words).
+3. **Optional strengthening.** Deferred. No new theorems were added this round.
+4. **Intro wording.** "whereas [KLE] proved $G_1>C_W$ when $e\in(1/2,1)$" now reads "and their formulas give $G_1>C_W$ for $e\in(1/2,1)$". KLE never state this inequality explicitly.
+5. **Citations.**
+   - Cuff [Cuff2013] is now cited alongside KLE for $C_W(\mathrm{SBES}(e))$ in the sentence introducing the KLE-values equation, and in the Introduction framing paragraph. The entry already existed. A DOI (10.1109/TIT.2013.2279330) was added after checking Crossref: P. Cuff, IEEE Trans. Inf. Theory 59(11):7071–7096, Nov. 2013. KLE arXiv:1402.0062v1, Example 1, was checked directly: it cites Cuff (arXiv:1208.4415v3) for the Wyner common information of the SBES.
+   - Added [VK2018]: B. N. Vellambi and J. Kliewer, "New results on the equality of exact and Wyner common information rates," Proc. IEEE ISIT 2018, Vail, CO, USA, pp. 151–155, June 2018, DOI 10.1109/ISIT.2018.8437787. Authors, title, venue, location and pages were verified on Crossref. No arXiv version was found, and the abstract could not be retrieved (the IEEE Xplore page returned no content). The related-work sentence is therefore deliberately generic: "obtained further conditions for this equality".
+6. **Definition agreement (Preliminaries).** "so these definitions agree with KLE" now reads "agree with those of [KLE] over finite auxiliary alphabets".
+7. **Lemma 4, Case 2 tightening.** The range is now $q\in(1/6,1/2)$, with $\max\{q,1-q\}=1-q<5/6$. This is proof-internal: the statement of Lemma 4 is unchanged. The Lean proof (`sbesPinskerConst_one_ge`) uses only the bound $-\log_2(5/6)$, which holds for either range. No Lean file was changed.
+
+Other checks:
+- The `% PAPER-DATE` line is untouched.
+- The abstract is one paragraph of 249 words, with no citations or displayed math.
+- There is no repository or agent-log leakage.
+- `tectonic -X compile main.tex` exits 0, with 0 errors, 0 undefined references/citations and 0 overfull hboxes. The paper is now 12 pages.
+- All 14 .bib entries are cited. Auxiliary files were removed.
+- The §1.6 gate is unchanged. Every numbered lemma, theorem and corollary is still the $e=3/4$ Lean-backed set. All new general material is in remarks labelled "not formally verified".
+- Lean was not re-run this round.
+
+## Acceptance (2026-12-03)
+
+Accepted as a **note** (12 pages) by the coordinator.
+- **Referee 1** (Round 4): major revision on significance. Addressed in Round 5, where the uniform-in-n chain bound was
+  proved in Lean.
+- **Referee 2** (fresh context): minor revision. It found no mathematical errors and confirmed every statement against
+  its Lean declaration. All findings are addressed in Round 6. The coordinator spot-checked:
+  - the overstatement is removed;
+  - the general inequality is a labelled remark;
+  - Cuff and Vellambi–Kliewer are cited;
+  - there is no repository leakage;
+  - the compile is clean.
+- **Coordinator Lean replay:**
+  - `--check-lock`: 169 frozen files match.
+  - `verify_proof --verify common-information-exact-vs-wyner`: VERIFIED (standard axioms; leanchecker + CheckSolution).
+  - `lake build` and `lake env leanchecker InfoTheory.PaperProofs.ExactCommonInformationNonattainment`: OK, with its
+    `run_cmd` axiom guard passing.
+  - No sorry, admit or native_decide in either module.
