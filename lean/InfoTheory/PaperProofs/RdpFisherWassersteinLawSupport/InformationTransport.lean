@@ -27,7 +27,7 @@ noncomputable section
 variable {α β : Type*} [MeasurableSpace α] [MeasurableSpace β]
 
 /-- Log density ratios add along a chain of absolutely continuous measures. -/
-private theorem llr_chain (μ ν ρ : Measure α) [SigmaFinite μ] [SigmaFinite ν]
+theorem llr_chain (μ ν ρ : Measure α) [SigmaFinite μ] [SigmaFinite ν]
     [SigmaFinite ρ] (hμν : μ ≪ ν) (hνρ : ν ≪ ρ) :
     llr μ ρ =ᵐ[μ] llr μ ν + llr ν ρ := by
   have hμρ := hμν.trans hνρ
@@ -38,7 +38,7 @@ private theorem llr_chain (μ ν ρ : Measure α) [SigmaFinite μ] [SigmaFinite 
     Real.log_mul (ENNReal.toReal_pos hp.ne' hpt.ne).ne'
       (ENNReal.toReal_pos hq.ne' hqt.ne).ne']
 
-private theorem llr_withDensity (ν : Measure α) [SigmaFinite ν] {f : α → ℝ≥0∞}
+theorem llr_withDensity (ν : Measure α) [SigmaFinite ν] {f : α → ℝ≥0∞}
     (hf : Measurable f) : llr (ν.withDensity f) ν =ᵐ[ν] (fun x => Real.log (f x).toReal) := by
   filter_upwards [ν.rnDeriv_withDensity hf] with x hx
   rw [llr, hx]
