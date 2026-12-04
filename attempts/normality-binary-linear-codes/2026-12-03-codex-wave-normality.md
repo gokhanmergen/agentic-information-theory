@@ -76,7 +76,7 @@ For these weights, compute the cover test in (1)–(2) for each projection conta
 
 The first claim is analytical. The following Python 3 program checks the other two claims by exact integer operations. Bits index cube points and each ball is an integer bit mask. In the subspace enumeration, adding a representative of every outside coset gives every dimension-one extension of each existing subspace, and the set of subspaces removes duplicates. Every coordinate and every parameter choice in (2) is tested. The three class counts also agree with the Gaussian binomial coefficients.
 
-~~~python
+```python
 from functools import lru_cache
 
 
@@ -158,7 +158,7 @@ for width, dimension, count, maximum in [
         ))
     assert observed == maximum
     print(width, dimension, count, observed)
-~~~
+```
 
 I checked the translation and flip against the frozen definition of norm, and used the exact ambient covering radius throughout the local cover argument. I searched for “self-orthogonal normal covering radius four,” “self-dual singly even covering radius small normality,” and “weight-six normality binary code.” The earlier radius-four result used doubly even codes. The earlier weight-eight result used a doubly even projection and an even ambient code. Such a projection is self-orthogonal inside eight coordinates and has dimension at most four, so Claim 3 also covers it. The result of O'Brien and Fitzpatrick for minimum distance up to eight concerns their greedy covering-radius construction class. I found no general self-orthogonal radius-four result or local projection criterion with these thresholds in the cited sources.
 

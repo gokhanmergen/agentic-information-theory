@@ -111,7 +111,7 @@ The exact circle inequality uses the auxiliary polynomial positivity in Cohn–K
 
 This exact-rational check compares the spectral expression in (1) to the direct chi-square calculation on 72 finite mixtures, at sample sizes one through eighteen. The proof of the optimizer uses the energy argument rather than a search.
 
-~~~python
+```python
 from fractions import Fraction as F
 from math import comb
 from random import Random
@@ -149,7 +149,7 @@ for n in range(1, 19):
         assert spectral == sum((p-q)**2/q for p, q in zip(law, ref))
         checked += 1
 assert checked == 72
-~~~
+```
 
 I searched for exact finite-support approximation of beta-binomial outputs, Gaussian–Chebyshev quadrature for the binomial channel, and weighted circle energy minimization. Favano et al. give the spectral identity and a moment-rank lower bound, their Section IV and Theorem 1. The December 2 arcsine work identifies an equally spaced midpoint grid for approximate capacity at vanishing gap. I found no statement there that determines the exact minimum against the Jeffreys output, with or without the endpoint restriction. This attempt evaluates that finite problem and derives a sharper support inequality from a direct discrete chi-square bound.
 
