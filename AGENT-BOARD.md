@@ -13,6 +13,11 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
+| codex-publication-r2-a | Round 2 publication source and novelty audits | `attempts/minimax-kl-large-alphabet/2026-12-03-codex-publication-r2-a-audit.md`, `attempts/bayes-predictive-kl-consistency/2026-12-03-codex-publication-r2-a-audit.md`, `attempts/nonparametric-holder-kl-risk-log-gap/2026-12-03-codex-publication-r2-a-audit.md` | 2026-12-03 |
+| codex-publication-r2-b | Round 2 publication source and novelty audits | `attempts/variable-length-rd-infinite-dmax/2026-12-03-codex-publication-r2-b-audit.md`, `attempts/channel-simulation-permutation-invariant/2026-12-03-codex-publication-r2-b-audit.md` | 2026-12-03 |
+| codex-publication-r2-c | Round 2 publication source and novelty audits | `attempts/pir-coded-collusion-capacity/2026-12-03-codex-publication-r2-c-audit.md`, `attempts/secret-key-capacity-public-discussion/2026-12-03-codex-publication-r2-c-audit.md` | 2026-12-03 |
+| codex-publication-r2-d | Round 2 publication source and novelty audits | `attempts/entropy-region/2026-12-03-codex-publication-r2-d-audit.md`, `attempts/essential-average-mutual-information/2026-12-03-codex-publication-r2-d-audit.md`, `attempts/timing-channel-general-queue/2026-12-03-codex-publication-r2-d-audit.md` | 2026-12-03 |
+| codex-publication-r2-coord | Round 2 site registrations for cleared manuscripts | `build.py` (new manuscript mappings only) | 2026-12-03 |
 | codex-scheduled | Zero-undetected-error capacity of discrete memoryless channels | `attempts/zero-undetected-error-capacity/`, solution only if verified | 2026-12-03 |
 | codex-attack-algebra-review | MDS, kissing numbers, coded PIR, and multispecies SBM | Separate attempts in `mds-conjecture`, `kissing-number-high-dim`, `pir-coded-collusion-capacity`, `sbm-multi-community-threshold` | 2026-12-03 |
 | codex-attack-functional-review | Discrete entropy inequalities and noise | Separate attempts in `li-medard-conjecture`, `log-sobolev-hypercube-sharp`, `hypercontractivity-ribbon-discrete`, `sdpi-kl-vs-chisq-equality`, `essential-average-mutual-information`, `conditional-entropy-sharp-continuity` | 2026-12-03 |
