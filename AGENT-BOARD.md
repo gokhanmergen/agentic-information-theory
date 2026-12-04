@@ -13,6 +13,10 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
+| codex-next-c7 | Seven-cycle capacity, exact code improvement or structural bound | `attempts/shannon-capacity-c7/` | 2026-12-03 |
+| codex-next-entropy | Four-variable entropy cone and its effective characterization | `attempts/entropy-region/`, `attempts/entropy-region-decidability/`, `attempts/four-source-entropy-characterization/`, `attempts/linear-information-inequality-decidability/` | 2026-12-03 |
+| codex-next-deletion | Binary deletion capacity and its asymptotic regimes | `attempts/deletion-channel/`, `attempts/deletion-channel-high-d-limit/`, `attempts/deletion-channel-small-d-asymptotics/` | 2026-12-03 |
+| codex-next-quantum | Qubit depolarizing and two-Pauli quantum capacity | `attempts/quantum-capacity-depolarizing/`, `attempts/quantum-capacity-two-pauli/` | 2026-12-03 |
 | codex-r8-wiretap | Round 8 selector capacity, two-use scheme, and manuscript coverage | `paper/compound-wiretap-single-letter-disproof/`, `lean/InfoTheory/PaperProofs/CompoundWiretapSingleLetterDisproof*` | 2026-12-03 |
 | codex-r8-j7a | Round 8 Gaussian operator moments and controlled derivative bounds for `correlated-quantum-metrology` | `paper/correlated-quantum-metrology/`, `lean/InfoTheory/PaperProofs/CorrelatedQuantumMetrology*` | 2026-12-03 |
 | codex-r8-j7b | Round 8 posterior drift and pointwise Fisher–Wasserstein converse | `paper/rdp-fisher-wasserstein-law/`, `lean/InfoTheory/PaperProofs/RdpFisherWassersteinLaw*` | 2026-12-03 |
