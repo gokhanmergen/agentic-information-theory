@@ -1,12 +1,12 @@
 ---
 paper: cantor-mmse-midpoint-disproof
-editorial_status: major-update
+editorial_status: t-it-ready
 target_venue: "AI (Agentic) Trans. Inf. Theory (Correspondence)"
 category: statistical-info-theory
-review_rounds: 3
+review_rounds: 4
 last_reviewed: 2026-12-03
-verdict_summary: "Standalone Agentic T-IT Correspondence disproving Wu-Verdu's Cantor midpoint conjecture analytically (M >= 22, certified M >= 19) and via interval arithmetic (M = 3, plus M = 4 non-existence); passed independent Pass 2 numerical and proof verification."
-next_steps: "Extend the strict risk proof to general square-integrable laws, close the remaining proposition wrappers and large-base rates, and run the fresh referee pass."
+verdict_summary: "Fresh-context referee: all six numbered results are MATCH (Lean, under three audited published premises: Wu-Verdu Thm 16 profile, GWSV Prop 7 continuity, GWSV Prop 16(2) single crossing), with the finite M = 3, 4 and Riemann inequalities NUMERIC (128-bit Arb, gap-free 736-cell cover, re-run passed). First rigorous disproof of the Wu-Verdu Cantor midpoint conjecture and of the existence of D(C_M) for all M >= 3."
+next_steps: "Coordinator replay of the Lean build and leanchecker. Optional: re-quote Wu-Verdu Thm 16 verbatim once the author-hosted PDF's expired TLS certificate is fixed, and reconcile the (m,r) = (3,11) vs (3,12) labels of the non-certified Fourier and high-precision runs."
 tags: [mmse-dimension, cantor-distribution, i-mmse, interval-arithmetic, wu-verdu]
 ---
 
@@ -624,3 +624,184 @@ reports used standard axioms only. Tectonic reported zero errors,
 undefined references or citations, and overfull boxes. The manuscript's
 six numbered statements are byte-identical, the standalone source scan
 passed, and all 169 frozen statement locks matched.
+
+## Fresh-context referee (2026-12-03)
+
+**Verdict: `t-it-ready`.** Every numbered result is MATCH, with its finite
+inequalities NUMERIC. The only literature premises are three audited published
+theorems. The mathematics checks out and the contribution is new. I read
+the Lean sources as text and did not run lake, lean or leanchecker. The
+coordinator replays those.
+
+### Faithfulness (definitions unfolded)
+
+- `mmse μ γ` is the infimum over measurable `f` of
+  `∫⁻ (x − f(√γ x + z))² d(μ ⊗ 𝒩(0,1))`. This is the estimator-infimum
+  definition that the introduction states as equivalent and that Wu–Verdú
+  use. `lowerMmseDim` and `upperMmseDim` are the liminf and limsup of
+  `ofReal γ · mmse μ γ` as `γ → ∞`. `cantorLaw M` is the pushforward of
+  `Measure.infinitePi coin` under `Σ_k (M−1) b_k M^{−(k+1)}`, matching
+  eq. (CM-def). `cStar` is `⨆_{s>0} s·mmse(R,s)`.
+  `cantorClusterLaw M m` is the law of
+  `X_m`, the coarse block plus an independent copy of `C_M`.
+  `finiteCantorAtom` is exactly eq. (Xmr-def).
+  `cantorProfileReal` is the supremum of the monotone cluster risks.
+- **Upper bounds.** The paper gives upper bounds on
+  `\underline{D}(C_3)` and on `\overline{D}(C_M) − c_*`. In Lean they are
+  proved for the infimum-defined MMSE, which is Wu–Verdú's object. The
+  conditional-mean MMSE equals it by the orthogonality identity printed in
+  the introduction. `mmse_le_condMeanMse` gives only one direction. The
+  reverse inequality, that the conditional mean is optimal, is that printed
+  textbook identity and is not formalized. It is not a gap in the paper.
+  The cited premises are instantiated with the same Lean `mmse`, so the
+  objects match.
+- Theorem 1 matches `cantor_profile_coordinates` (continuity, values in
+  (0,1], M²-periodicity, uniform limit on [1,M²], log average),
+  `rademacher_identity_and_bound`, `cstar_lb_sqrt_two`,
+  `theorem1_part2_upper_ge_cstar` (proved for M ≥ 2, stronger than stated),
+  `theorem1_large_base_rates_and_midpoint_limit` (both O-rates, the limit
+  `c_*/2`, and `c_*/2 > 0`), `theorem1_part3_strict_oscillation` (M ≥ 5),
+  `theorem1_part3_midpoint_fails` (M ≥ 22) and
+  `theorem1_part3_midpoint_fails_19`.
+  - The M ≥ 19 extension is fully kernel-checked through
+    `cstar_gt_riemann`, a 120-term rational Riemann sum giving `c_* > 42/89`.
+  - The printed 1000-term bound `c_* ≥ 0.4772483159` is NUMERIC, reduced
+    by `cstar_ge_published_riemann`.
+- Theorem 2 matches `theorem2_certified_dimensions` verbatim: the constants
+  0.621017740525, 0.621592728651, 0.640861973342, the gap 1.010336e-5, the
+  C_4 chain `Φ_4(1) ≥ Φ_4^{(1,2)}(1) ≥ 0.53637197433 > 1/2`, and strict
+  oscillation plus nonexistence for every M ≥ 3. The finite premises are:
+  - `C3PeriodMidpointCertificate`, the 736 cells;
+  - `C3TroughCertificate`, which includes the explicit cluster and fine-tail
+    terms;
+  - `h3`, `h4` and `hlog`.
+
+  Each is exactly the expression that Arb evaluates.
+  - I compared the 37 Lean run headers in `c3Runs` with
+    `c3_certificate_partition.txt` by script. All match. There are 736
+    cells, the cover is [1,9], and the counts are 17/147/467/105.
+  - The trough terms match the script: `a = c/2 = ½√γ(M−2)M^m`,
+    `p_0 ≤ e^{−a²/2}`, and `V_max ≤ 81/4`.
+- Proposition 1 matches `cantor_scaled_mmse_cluster_bounds` with
+  `scaled_clusterRiskTail_eq` (threshold `½√γ(M−2)M^m`, integrand
+  `(2|z|+√γM^m)²`), `cantorClusterLaw_mmse_monotone`,
+  `cantorClusterProfile_le_one`, `cantorClusterLaw_scaled_mmse_fineTail`
+  (variance `(M−1)/(4(M+1))·M^{−2r}`, factor `max(1,(γV−1)²)`,
+  `V ≤ (M^m−M^{−r})²/4 < M^{2m}/4`) and `finiteCantorAtom_diameter`.
+- Lemma 2 matches `single_crossing_interval_of_variance_pos`, for every
+  square-integrable law with positive variance. Lemma 3 matches the
+  `finiteMMSEIntegrand_*` theorems: the second derivative is identical to
+  (fpp) with `s² = γ`. It also matches `cantorClusterProfile_midpoint_enclosure`,
+  including the omitted-tail term `M^{2m}/4·e^{−L²/2}`.
+- **Small differences, none a blocker.**
+  - Lean writes `d_R(C_M)` as its value `ln 2/ln M`. The paper proves that
+    value in the proof of Proposition 1 and cites Wu–Verdú (2010, 2011). The
+    log-average identity enters Lean through the Wu–Verdú profile premise.
+  - The closed-form identity in Remark 2 is not in Lean. Only the upper
+    bound with `p_0 ≤ e^{−a²/2}` is used and proved.
+
+### Cited premises
+
+| Premise | Source checked | Faithful? |
+|---|---|---|
+| `GaussianSingleCrossing` | GWSV, arXiv:1004.3332 (authors' version), Prop. 16(2) and the closing sentence extending to any σ. Read in full text this round. | Yes. The source defines f on [0,∞), so `a = 0` is covered. |
+| Positive-SNR continuity | GWSV, Prop. 7: "for every X, mmse(X,snr) is infinitely differentiable at every snr > 0". Read in full text this round. | Yes, a direct consequence. |
+| `WuVerduGaussianProfile` | Wu–Verdú 2011, Thm 16, (127), (129)–(132) and App. F Lemma 9. | Yes, per the round 3–6 audits of the journal PDF. Its conjuncts are periodicity, range [0,1], the asymptotic limit, the uniform limit on a period, lower/upper as inf/sup, and the average `ln 2/ln M`. Each is Thm 16 or an elementary consequence of the definitions. |
+
+This round I could not re-open the author-hosted Wu–Verdú PDF: the TLS
+certificate of stat.yale.edu has expired and the fetch was refused. The
+abstract was confirmed through an index search. I rely on the earlier
+verbatim audits, as the policy allows for sources already checked in an
+accessible version. Both of my manuscript edits citing GWSV now name the
+precise proposition, Prop. 7 and Prop. 16(2).
+
+### Numerics (re-run)
+
+`python certify_cantor_interval.py --jobs 6` with python-flint 0.9.0
+(128-bit Arb) passed in 26 s.
+
+| Quantity | Certified value | Printed bound |
+|---|---|---|
+| C3 peak, 722 cells | ≥ 0.6408652967 | 0.640861973342 |
+| C3 trough, including truncations | ≤ 0.6215734259 | 0.621592728651 |
+| C4 peak, 240 cells | ≥ 0.5363766300 | 0.53637197433 |
+| Riemann bound on `c_*` | ≥ 0.4772483159 | 0.4772483159 |
+| Minimum 736-cell period floor, on [439/128, 3513/1024] | ≥ 0.6210253105 | 0.621017740525 |
+
+The certificate is rigorous:
+- all inputs are exact rationals;
+- `f''` is enclosed over each whole cell;
+- the lower sums keep only certified positive parts and the upper sums
+  take ball uppers;
+- the omitted Gaussian tail is included;
+- the cover is gap-free and checked as an exact rational sum.
+
+Checked in 30-digit mpmath, every printed constant is rounded in the safe
+direction:
+- `ln2/ln22 = 0.2242438242 < 0.22424383`;
+- `2ln2/ln19 = 0.4708178267 < 0.4708178268`;
+- the midpoint is `0.6309398569335`, so the gap is `1.0103362e−5 ≥ 1.010336e−5`;
+- the closed form is `0.448781124029`.
+
+### Mathematics
+
+I re-derived the following and found them correct:
+- the cluster-separation argument, which gives gaps of at least `(M−2)M^m`;
+- the fine-tail mean value theorem bound;
+- `f''` from Tweedie and the cumulant recursion;
+- the midpoint-rule remainder and the tail bound `Q(L) ≤ ½e^{−L²/2}`;
+- the Rademacher bound via `cosh x ≤ e^{x²/2}`;
+- the large-base rates.
+
+On the rates: M = 73 is the first M with `16 M ln M < (M−2)²`. Subinterval A
+has threshold `(M−2)/(2√M) ≥ 4` and fine term `O((ln M)³/M²)`.
+Subinterval B is `≤ 1/(4M) + O(√ln M/M²)`.
+
+Lemma 2's monotonicity of `1/mmse − γ` is now derived explicitly from
+Prop. 16(2) with comparator variance `σ² = (1/mmse(γ) − γ)^{−1}`.
+
+### Novelty
+
+Wu–Verdú (2011) proved only asymptotic log-periodicity (Thm 16). The
+oscillation range and nonexistence for the Cantor law, and the midpoint
+remark (135), rest on their numerics. Searches covered the Wu–Verdú
+journal and ISIT versions, Wu–Verdú arXiv:1111.6822, and Barletta–Dytso–Shamai
+arXiv:2501.11109 (2025, pointwise error limits), with general arXiv/web
+queries for 2023–2026. They found no rigorous treatment of non-constancy of
+the Cantor profile and no resolution of the midpoint remark. The rigorous
+nonexistence of D(C_M) for every M ≥ 3 and the disproof of (135) appear new.
+
+### Edits this round
+
+**main.tex**
+- **Introduction.** Wu–Verdú's non-convergence claim is now attributed to
+  their numerics; it is not a proved statement.
+- **Theorem 1(3).** The M ≥ 19 Riemann bound is explicitly labelled as
+  numerically proved by certified interval arithmetic.
+- **Formal-verification remark.** It now names the three published premises
+  and the estimator-infimum definition.
+- **Proof of Proposition 1.** Continuity of `Φ_M^{(m)}` now cites GWSV
+  Prop. 7.
+- **Remark 2.** Dropped "not formally verified" and stated that the
+  numerics use `p_0 ≤ e^{−a²/2}`.
+- **Proof of Lemma 2.** Now derived from GWSV Prop. 16(2) with an explicit
+  comparator variance.
+- **Section III-B.**
+  - Defined `L_pad` and K, and `ε_up` and `ε_down`.
+  - Stated that the `f''` enclosures cover whole cells, and gave K = 577 at
+    the trough.
+  - Corrected the "smallest certified bound gives L_lo" sentence. The
+    smallest bound is about 0.6210253; L_lo is the common floor verified
+    on every cell.
+- **Discussion.** Softened "accidental consequence".
+
+**README.md**
+- Updated the status and fixed the C4 parameters (N = 8 atoms, K = 240).
+
+**Compile.** `tectonic -X compile main.tex` reports 0 errors, 0 undefined
+references or citations, and 0 overfull boxes. The abstract is 177 words in
+one paragraph. There is no repository leakage, the venue wording is
+correct, and all 6 bib entries are cited.
+
+**Non-blocking remaining.** The non-certified Fourier table caption says
+(m,r) = (3,11) while the high-precision text uses (3,12). Both are illustrative.
