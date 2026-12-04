@@ -9,7 +9,7 @@ status: unverified
 
 ## Summary
 
-The repaired split-binning region is exact for independent source components with complementary erasure side information and arbitrary finite distortion measures. It is also exact for independent fair binary components under Hamming distortion when each decoder sees an arbitrary finite symmetric noisy observation of the other component. Both statements give the full three-link region, including positive private rates. An information-bottleneck converse applies to arbitrary finite noisy complementary side information. The converse is exact when bottleneck-optimal common descriptions are coarser versions of optimal rate-distortion descriptions.
+The repaired split-binning region is exact for independent source components with complementary erasure side information and arbitrary finite distortion measures. It is also exact for independent binary components of arbitrary bias under Hamming distortion and finite symmetric noisy complementary side information. For lossless independent sources, arbitrary complementary side channels are allowed. Both statements give the full three-link region, including positive private rates. An information-bottleneck converse applies to arbitrary finite noisy complementary side information. The converse is exact when bottleneck-optimal common descriptions are coarser versions of optimal rate-distortion descriptions.
 
 ## Approach
 
@@ -53,6 +53,16 @@ Let \(X_1,X_2\) be independent finite sources, decoder \(i\) demand \(X_i\), and
      \left[1-h_2\!\left(p_{i,K_i}\star h_2^{-1}(1-u)\right)\right].
    \]
    Here the entropy inverse uses the branch in \([0,1/2]\) and \(p\star q=p+q-2pq\). In particular the common-link-only minimum in this class is \(r_1+r_2-\min\{\beta_1(r_1),\beta_2(r_2)\}\).
+
+5. **[proved]** For lossless reconstruction of both independent components, the conclusion of Claim 2 holds for every pair of finite noisy complementary side channels and arbitrary source distributions. The bottleneck outer region can be strict for other distortion criteria. For independent fair bits \(X_i=(A_i,B_i)\), lossless demands for \(A_i\) only, and \(Z_1=B_2,Z_2=B_1\), the outer region in Claim 1 permits common rate one and both private rates zero. The operational and repaired split-binning regions both instead require \(T\ge2\) in addition to \(T_i\ge1\).
+
+6. **[proved]** Claim 4 holds for independent binary sources of arbitrary biases \(s_i=\Pr(X_i=1)\), using
+   \[
+   r_i=h_2(s_i)-h_2(\min\{D_i,s_i,1-s_i\}),\quad
+   \beta_i(u)=\mathbb E_{K_i}\left[
+       h_2(s_i\star p_{i,K_i})-
+       h_2\!\left(p_{i,K_i}\star h_2^{-1}(h_2(s_i)-u)\right)\right].
+   \]
 
 ## Details
 
@@ -114,13 +124,23 @@ I(V;Z_j\mid K_i=k)
 \]
 One BSC description of \(X_i\) with crossover \(q=h_2^{-1}(1-u_i)\) attains all the statewise upper bounds simultaneously. Since \(K_i\perp(X_i,V)\), averaging proves the asserted formula. Every finite binary-input output-symmetric channel has this representation by grouping outputs paired by the symmetry involution. An invariant output can be supplemented with an independent fair bit and treated as a BSC with crossover \(1/2\); the extra randomness is unnecessary for decoding and changes no mutual information. For \(D_i<1/2\), take \(\widehat X_i\) from \(X_i\) via a BSC with crossover \(D_i\), then pass it through an independent BSC of crossover \((q-D_i)/(1-2D_i)\) to produce \(V_i\). This is in \([0,1/2]\) because \(u_i\le r_i\). The chain \(X_i-\widehat X_i-V_i\) implies the joint information is exactly \(r_i\), and the distortion is \(D_i\). When \(D_i\ge1/2\) use constant descriptions. Thus Claim 2 applies. With both private rates zero, choosing \(u_i=r_i\) meets the sum lower bound and the two individual inequalities then impose no larger rate.
 
+### 3. Lossless demands and nonuniform binary sources
+
+For lossless demands, \(r_i=H(X_i)\) and the fine description can be exactly \(X_i\). Choose a bottleneck maximizer \(V_i\) with \(I(X_i;V_i)=b\le u\). If \(b<u\), time share with a full reveal of \(X_i\) so the new source information equals \(u\), including the independent time-sharing flag in the description. The relevance weakly increases by data processing and cannot exceed the optimum \(\beta_i(u)\) because the new description satisfies the same budget. Thus the condition in Claim 2 holds without any symmetry restriction on the side channels.
+
+In the partial-demand example, \(\beta_i(u)=u\) at every \(0\le u\le1=r_i\) by using only the \(B_i\) bit. This gives the specified outer point. Giving \(B_1^n,B_2^n\) to a central simulator in addition to the entire encoder output allows it to run both decoders and recover the two independent demand bits, asymptotically losslessly. More precisely each demanded word has entropy conditional on its estimate at most \(n h_2(\varepsilon)\) at average bit error \(\varepsilon\) by binary Fano and Jensen. The demand pair is independent of the genie variables, so \(H(M_0,M_1,M_2)\ge2n-o(n)\). The individual cuts follow by the same reasoning with one decoder. Taking \(U_0\) constant and the two private auxiliaries equal to the demand bits gives exactly those three cuts in the repaired expression. Thus a bottleneck layer minimizing the second decoder's information deficit in this example need not carry the first decoder's demand.
+
+For a nonuniform binary source \(X_i\) with bias \(s_i\in(0,1)\), put \(v_i=\min(s_i,1-s_i)\). At \(0\le D_i<v_i\), the binary Hamming rate-distortion value \(h_2(s_i)-h_2(D_i)\) follows from binary Fano with equality by taking \(X_i=\widehat X_i+N_i\) modulo two, where \(N_i\sim\operatorname{Bern}(D_i)\) is independent of a suitably biased \(\widehat X_i\). For \(D_i\ge v_i\) a constant reproduction is optimal. At test rate \(u\le r_i\), let \(q=h_2^{-1}(h_2(s_i)-u)\), so \(D_i\le q\le v_i\) in the positive-rate case. Mrs. Gerber's lemma bounds \(I(V;Z_j)\) by the right-hand side of Claim 6 since the state is independent and the unconditional BSC output bias is \(s_i\star p_{i,k}\).
+
+To attain the bound and refine its description simultaneously, choose \(V_i\sim\operatorname{Bern}((s_i-q)/(1-2q))\), \(\widehat X_i=V_i+E\) with independent \(E\sim\operatorname{Bern}((q-D_i)/(1-2D_i))\), and \(X_i=\widehat X_i+N_i\) with the independent rate-distortion noise above. The biases are valid because \(q\le v_i\), and the marginal of \(X_i\) is the prescribed one. Moreover \(X_i\) conditioned on \(V_i\) is a BSC of crossover \(q\). Thus all statewise Mrs. Gerber inequalities are equalities, and \(V_i-\widehat X_i-X_i\) gives the required refinement condition. Conditional laws from this joint construction induce legitimate encoder test channels for the fixed marginal \(P_{X_i}\). When \(q=1/2\), the source is fair and \(u=0\), so use a constant coarse description. The cases of constant sources and \(r_i=0\) also use constant coarse descriptions and optimal zero-rate reproductions. Claim 2 now applies.
+
 ## Verification
 
 I checked the conditional tensorization with message-dependent conditioning, the cases of zero information and zero reveal probability, and the clipping step that uses the total-message bound separately. The upper bound applies to the frozen expected-distortion criterion with rate and distortion slack. The region agreement uses the repaired split-binning projection and is mathematical, with no Lean claim about the general frozen equality.
 
 ## Dead ends
 
-In the complementary-source converse, the useful information about source \(j\) appears in \(L_i=(M_0,M_i)\) with the other source word given. An optimal reproduction of source \(j\) is formed instead from \(L_j\) and its side information. For general source/distortion pairs, these two information quantities do not imply that a single bottleneck-optimal auxiliary can be coupled to an optimal \(X_j\) reconstruction at joint information \(r_j\). Fine/coarse BSC descriptions and erasure thinning supply that coupling in the stated classes. Without independence of the source components or the complementary marginal hypotheses, the simulation of decoder side information from the opposite source and the product bottleneck estimates above also need not apply. The general frozen equality remains open.
+In the complementary-source converse, the useful information about source \(j\) appears in \(L_i=(M_0,M_i)\) with the other source word given. An optimal reproduction of source \(j\) is formed instead from \(L_j\) and its side information. For general source/distortion pairs, these two information quantities do not imply that a single bottleneck-optimal auxiliary can be coupled to an optimal \(X_j\) reconstruction at joint information \(r_j\). Fine/coarse BSC descriptions and erasure thinning supply that coupling in the stated classes. The partial-demand example in Claim 5 shows that this bottleneck outer bound can be strict when that coupling is unavailable. Without independence of the source components or the complementary marginal hypotheses, the simulation of decoder side information from the opposite source and the product bottleneck estimates above also need not apply. The general frozen equality remains open.
 
 ## References
 
