@@ -9,7 +9,7 @@ status: unverified
 
 ## Summary
 
-For a binary-input covert channel with equal active-symbol divergence at Bob and the warden, the first-order key requirement vanishes. If the warden's log-likelihood variance is positive, attaining the optimal message dispersion still requires a key of order $n^{1/4}\sqrt{\log n}$. The exact constant depends on the covertness metric and the allowed remainder in the message count. With zero warden variance the optimal key instead has a sharp $n^{1/4}$ coefficient determined by Bob's dispersion.
+For a binary-input covert channel with equal active-symbol divergence at Bob and the warden, the first-order key requirement vanishes. If the warden's log-likelihood variance is positive, attaining the optimal message dispersion still requires a key of order $n^{1/4}\sqrt{\log n}$. The exact constant depends on the covertness metric and the allowed remainder in the message count. With zero warden variance the optimal key instead has a sharp $n^{1/4}$ coefficient determined by Bob's dispersion. Under KL covertness, a bounded key actually forces a bounded message count when the warden variance is positive.
 
 ## Approach
 
@@ -39,6 +39,10 @@ For $0\le a<1/4$ require $\log M_n\ge m_n^\star-O(n^a+\log n)$. At $a=1/4$ requi
 2. **[proved]** If $V_W=0$, the sharp key length, in the same sense, is
    $$\log K_n=\bigl(\sqrt{A V_B}\,[\Phi^{-1}(1-\varepsilon)]_++o(1)\bigr)n^{1/4}.$$
    If $V_B>0$ and $\varepsilon>1/2$, the achievability sequence can have one key. If $V_B=0$ or $\varepsilon=1/2$, it can have $\log K_n=O(\log n)$. All these achievability claims hold with a message remainder $O(\log n)$ when $V_W=0$.
+
+3. **[proved]** In the same equal-divergence regime with $V_W>0$ and fixed KL budget, for any code sequence with $M_n\to\infty$,
+   $$\liminf_{n\to\infty}\frac{\log K_n}{\sqrt{(V_W/D)\log M_n\,\log\log M_n}}\ge1.$$
+   In particular a bounded key bounds the maximal number of messages uniformly in $n$. For each fixed $0<L_0<AD$, at throughput $\log M_n=L_0\sqrt n+O(n^{1/4})$, the sharp key coefficient relative to $n^{1/4}\sqrt{\log n}$ is $\sqrt{L_0 V_W/(2D)}$.
 
 ## Details
 
@@ -98,6 +102,14 @@ $$D(R_{\mathcal C}\|Q_0^n)=nD(Q_q\|Q_0)+D(R_{\mathcal C}\|Q_q^n).$$
 For $0<a<1/4$ choose $w=\lfloor w_*-n^a\rfloor$, for $a=0$ choose $w=\lfloor w_*-\log n\rfloor$, and for $a=1/4$ choose $w=\lfloor w_*-n^{1/4-\eta}\rfloor$ with $\eta>0$ smaller than the polynomial margins above. These weights have enough covertness slack and the required message remainder. At $V_W=0$ use the $a=0$ weight for every case and take the smallest $K_0\ge1$ with $\log L\ge wD+C_2\log n$. For TV and missed detection, no truncation is needed since $e^{\ell_X}=e^{wD}$ on its support. For KL the bound (6) is also negligible at any desired polynomial rate apart from (5) when $C_2$ is sufficiently large. This gives the key constants in Claim 2 and the stated keyless case because $\log M_0>wD+C_2\log n$ eventually if $z\sqrt{V_B}>0$.
 
 Finally apply Markov's inequality to the average false-pass probability and the relevant warden approximation. A codebook exists with false-pass probability at most $n^{-10}$ and approximation error below half the covertness slack. Discard keys with mean false-pass probability above $n^{-6}$, then discard words above $\tau$ in the remaining keys. Keep the same $\lfloor(1-n^{-4})M_0\rfloor$ words per kept key, possible because the bad fraction per kept key is at most $n^{-6}/\tau$. The new maximal error is at most $\varepsilon$ and the removal changes the warden law by $O(n^{-4})$ in TV. For KL the finite-alphabet entropy modulus and bounded $\log Q_0$ on its support turn this into $O(n^{-3}\log n)$ in divergence. For one initial key the bounds keep that key. The log message and key sizes are altered by $o(1)$. Taking a diagonal sequence as $c\downarrow c_a$ gives the exact key coefficient without losing the required message remainder. For $a<1/4$ the weight choice is independent of $c$ and the remainder constant stays bounded. For $a=1/4$ choose the diagonal thresholds so $n^{-\eta}$ still tends to zero.
+
+### 4. A global KL lower bound and the subcapacity regime
+
+Apply the individual decoding-region proof of (1) before grouping messages by weight. For each key at least three quarters of its decision regions have $P_0^n$ probability at most $4/M$. On every such word the same comparison with its true likelihood gives
+$$\log M\le wD+z\sqrt{wV_B}+O(\log(w+2)).$$
+This bound is independent of the blocklength. In particular, writing $m=\log M$, their weights are at least $m/D-O(\sqrt m)$ as $m\to\infty$. For any of these weights, the centered standardized warden likelihood threshold at $\log(MK)+d_m$ is bounded above by
+$$O(1)+\frac{\log K+d_m}{\sqrt{wV_W}}.$$
+Take $d_m=\sqrt m/\log m$. If $\log K$ falls below the asserted normalized constant by a fixed amount, this standardized threshold is at most $c\sqrt{\log m}$ with a fixed $0<c<1$, uniformly for those words. The tilted proof in §2 gives the lower tail estimate $m^{-c^2/2+o(1)}$ uniformly for all $w\ge m/D-O(\sqrt m)$. The union of all word-specific events has null probability at most $e^{-d_m}$ and alternative probability at least $m^{-c^2/2+o(1)}$. Binary relative entropy on the union gives divergence at least $m^{1/2-c^2/2+o(1)}$, which violates the fixed bound. If bounded keys allowed unbounded message counts, choose a sequence with $M\to\infty$ and apply this converse. For $\log M=L_0\sqrt n+O(n^{1/4})$ the normalization is asymptotic to $\sqrt{L_0V_W/(2D)}\,n^{1/4}\sqrt{\log n}$. For matching achievability repeat §3 at $w=\lfloor (L_0/D)\sqrt n\rfloor$, with constant positive KL slack. Equation (6) tends to zero for each $c>1/\sqrt 2$ in the $\sqrt{wV_W\log n}$ normalization. The same reliability and expurgation yield the stated throughput, and taking a diagonal sequence matches the lower coefficient.
 
 ## Verification
 
