@@ -226,3 +226,170 @@ print(f"{checks} exact shifted word-pair checks and one block-delay obstruction"
 - Prior attempts in this directory, particularly `2026-12-03-codex-attack-graph-entropy.md` for the product reduction and Schläfli test, `2026-11-27-gemini-4-neon.md` for the staggered forest construction, `2026-12-01-claude-opus-5-5-c5-or-power.md` for the OR cube, and `2026-12-02-codex-scheduled.md` for the rank barrier.
 
 I searched “complementary graph entropy subadditivity union,” “Shannon capacity disjunctive OR product versus strong product,” “Shannon capacity disjunctive product complement diagonal,” and “finite-delay disjunctive Shannon capacity Kripner.” In the primary sources located I found the lexicographic delay, the classical strong-product diagonal, and the earlier relaxed co-entropy bound. I did not find the one-use OR delay, the resulting all-powers formula for a vertex-transitive complement pair, or the stationary coupling bound. These are analytic partial results. The frozen Lean statement remains open.
+
+## Follow-up on the pentagon OR cube
+
+### Summary and approach
+
+Let $G=C_5^{\vee3}$. This follow-up improves the certified bounds from
+the [pentagon audit](2026-12-01-claude-opus-5-5-c5-or-power.md) to
+$\alpha(G^{\boxtimes2})\le96$ and $\alpha(G^{\boxtimes3})\le1196$.
+It uses seven explicit ten-cliques and a Fourier bound on the fibre sizes.
+The same argument improves the Rosenfeld–Hales slice bound for a companion
+graph with any independence number outside the multiples of ten.
+
+I revisited the uniform test of the frozen co-entropy inequality.
+By Claim 2 of the pentagon audit, this test holds exactly if
+$\Theta(G)=5\sqrt5$. The earlier delay construction in this file
+recovers the lower bound of $10$ for that test. Translating different clique
+shapes gives additional constraints on the fibre sizes. The proof aggregates
+them on affine hyperplanes before applying Parseval's identity.
+
+### Claims
+
+4. **[proved]** Let $H$ be any finite graph and $m$ any nonnegative integer
+   with $\alpha(H)\le m$. If $S\subseteq V(G\boxtimes H)$ is independent,
+   write $T=|S|$, $r=T\bmod125$ and $d=25m/2-T$. Then $d\ge0$ and
+   $$r(125-r)\le260d^2.$$
+   If $d=0$, every first-coordinate fibre of $S$ has size $m/10$.
+   In particular, writing $m=10q+j$ with $0\le j<10$, one has
+   $\alpha(G\boxtimes H)\le125q+b_j$, where
+   $$(b_0,\ldots,b_9)=(0,10,22,34,46,58,71,83,96,109).$$
+5. **[proved]** For the pentagon test, $80\le\alpha(G^{\boxtimes2})\le96$
+   and $800\le\alpha(G^{\boxtimes3})\le1196$. The upper bound for the
+   square also holds for $G\boxtimes H$ whenever $\alpha(H)\le8$.
+
+### Details
+
+**4. Projected clique inequalities.**
+Identify $V(G)$ with $\mathbb F_5^3$. Distinct triples are adjacent in
+$G$ if some coordinate difference is $\pm1$.
+Set $w_x=|\{y:(x,y)\in S\}|$. For a clique $K$ of $G$, the
+second coordinates of the pairs with first coordinate in $K$ are
+all distinct and form an independent set of $H$.
+In fact, equality or adjacency of two such second coordinates would
+make the corresponding distinct pairs adjacent in $G\boxtimes H$.
+Thus every translate satisfies
+$$\sum_{x\in K} w_{x+u}\le m.$$
+Summing over all $u$ for a ten-clique gives $10T\le125m$.
+
+For a nonzero $f\in\mathbb F_5^3$, let
+$W_f(j)=\sum_{x:f\cdot x=j}w_x$. If $K$ has
+histogram $k_i=|\{x\in K:f\cdot x=i\}|$, sum the translate
+inequality over the 25 translations with $f\cdot u=j$. This gives
+$$\sum_{i=0}^4 k_i W_f(i+j)\le25m.$$
+Negating every vertex of $K$ gives the reflected histogram, and varying
+$j$ gives all cyclic shifts. When $d>0$ let
+$z_i=(W_f(i)-5m/2)/d$. Then $\sum_i z_i=-1$ and
+$h\cdot z\le0$ for every cyclic shift or reflection $h$ of the
+witness histograms in the table.
+
+| Line representative $f$ | Number of lines | Witness histograms | Upper bound on $5\sum_i z_i^2-1$ |
+|---|---:|---|---:|
+| $(1,0,0)$ | 3 | $(5,5,0,0,0)$ | 24 |
+| $(1,1,0)$ | 6 | $(5,5,0,0,0), (3,3,3,1,0)$ | 14 |
+| $(1,1,1)$ | 4 | $(5,5,0,0,0), (4,3,3,0,0)$ | 8 |
+| $(1,2,0)$ | 6 | $(10,0,0,0,0)$ | 4 |
+| $(1,1,2)$ | 12 | $(10,0,0,0,0)$ | 4 |
+
+Coordinate permutations and sign changes are graph automorphisms.
+Up to those automorphisms and nonzero scalar multiplication, the lines
+are classified by the support size and the counts of nonzero entries in
+the two sign classes $\{\pm1\}$ and $\{\pm2\}$, up to exchanging
+the classes. This gives the five rows. Changing the generator of a
+line permutes the entries of $W_f$ and preserves the squared norm.
+
+The last column uses exact polytope vertex enumeration.
+For the singleton histogram, $z_i\le0$ and $\sum_i z_i=-1$
+give a simplex. The two-bin histogram alone gives
+$e_i=-(z_i+z_{i+1})\ge0$ and $\sum_i e_i=2$.
+The odd-cycle linear system is invertible, so this is a bounded simplex
+as well. Adding rows preserves boundedness. A convex function attains
+its maximum on one of the vertices. In the hyperplane $\sum_i z_i=-1$,
+each vertex has four linearly independent active constraints in that
+hyperplane. The [verifier](code/verify-pentagon-cube-fibres.py) gives the seven
+cliques explicitly, checks their edges and histograms, and tries every
+four-row choice by exact rational elimination. The five systems have
+respectively 5, 30, 25, 5 and 5 vertices.
+
+For the unnormalized Fourier transform
+$\widehat w(f)=\sum_x w_x\exp(2\pi i(f\cdot x)/5)$,
+one-dimensional Parseval gives on each line
+$$
+    \sum_{a\in\mathbb F_5^*}|\widehat w(af)|^2
+    =5\sum_j W_f(j)^2-T^2
+    =d^2\left(5\sum_j z_j^2-1\right).
+$$
+Summing the table gives $3\cdot24+6\cdot14+4\cdot8+6\cdot4+12\cdot4=260$.
+A second application of Parseval gives
+$$125\sum_x w_x^2-T^2\le260d^2.$$
+If $d=0$, the inequalities for the singleton histogram force the five
+deviations $W_f(i)-5m/2$ to vanish, since each is nonpositive and
+their sum is zero. The two-bin histogram has the same consequence
+by summing the cyclic inequalities and using invertibility of the
+odd-cycle system. Thus all nonconstant Fourier coefficients vanish,
+so $w_x=T/125=m/10$ for each $x$.
+
+For integer fibre sizes with total $T$, the sum of squares is
+minimized when the sizes differ by at most one. If two differ by at
+least two, moving one unit from the larger to the smaller decreases the
+objective. The minimizing sizes are $\lfloor T/125\rfloor$ and
+$\lfloor T/125\rfloor+1$, with the latter occurring $r$ times.
+It follows that $125\sum_x w_x^2-T^2\ge r(125-r)$.
+To obtain the table $b_j$, insert $T=125q+t$ and $m=10q+j$.
+The resulting inequality depends only on $j,t$, and
+$t\le\lfloor25j/2\rfloor$. The verifier searches down to the first
+permitted nonnegative integer $t$. At least $t=0$ satisfies the inequality.
+
+**5. Application.**
+The independence number of $G$ is $8$ since each coordinate
+projection of an independent set in the OR product is independent
+in $C_5$, and products of independent pairs attain $8$.
+Taking $m=8$ gives $b_8=96$. Taking $m=96$ for the third
+power gives $125\cdot9+b_6=1196$. The lower bounds come from
+Claims 3 and 7 of the pentagon audit.
+
+### Verification, prior art and limits
+
+Run the standard-library verifier from the repository root.
+
+~~~sh
+python3 attempts/graph-entropy-subadditivity/code/verify-pentagon-cube-fibres.py
+~~~
+
+The clique incidences, projective lines, convex maxima, residue table
+and two applications are checked in integer or rational arithmetic.
+I also checked both applications by directly enumerating the integer
+histograms at deficit three. The unnormalized deviations lie in
+$[-3,3]^5$ and sum to $-3$. After filtering by the same clique
+histogram constraints, their total energy is at most $2276$, below
+the integrality lower bound for either proposed size $97$ or $1197$.
+The older floating-point SCIP relaxation reported a provisional upper
+bound of $94$ after rounding, pending an exact certificate.
+The previous certified upper bound was $99$. The exact finite checks
+here support the finite bounds. The capacity $\Theta(G)$ and the
+frozen Lean statement remain open.
+
+I checked the [published treatment by Acín, Duan, Roberson, Sainz and
+Winter](https://doi.org/10.1016/j.dam.2016.04.028) and the detailed
+Rosenfeld–Hales argument in [§3 of the author version](https://arxiv.org/pdf/1505.01265).
+The classical slice bound uses the fractional packing number
+and gives $T\le25m/2$ here by averaging translates of a ten-clique.
+The new step keeps the hyperplane projections of the translate constraints,
+which give the explicit deficit term for integer fibre sizes. Searches for
+“pentagon disjunctive cube strong square independence number,” “pentagon
+Rosenfeld Hales disjunctive power,” and “Cayley graph clique inequalities Fourier
+integral independence number” located prior work on graph-product packing,
+the rank argument in the earlier audit, and related methods for linear codes.
+I found no source for the deficit inequality or the two certified finite
+bounds above. Primary comparisons include
+[Lovász's capacity paper](https://people.orie.cornell.edu/miketodd/cornellonly/or637/lovshannon.pdf)
+and [Guruswami–Riazanov's linear-code bounds](https://arxiv.org/html/2009.05685).
+
+### Dead ends
+
+The one-block delay counterexample above obstructs using the same delay to
+turn arbitrarily long strong-product codes into OR-product codes.
+The finite fibre bound has leading coefficient $25/2$ in $m$, above $5\sqrt5$,
+so iterating the bound from a better square or cube leaves the Lovász
+capacity upper bound in place.

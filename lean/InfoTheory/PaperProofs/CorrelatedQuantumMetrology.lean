@@ -1,3 +1,5 @@
+import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.AncillaFreePauli
+import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.PauliGram
 import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.DiagonalDephasing
 import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.GaussianChannel
 import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.GaussianGauge
@@ -16,6 +18,9 @@ import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.SpinGaussianBoun
 import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.SpinVariationalDual
 import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.RamseyBlocks
 import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.RaisedCosine
+import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.SqueezedAchievability
+import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.DephasingLongTimeGeometry
+import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.DephasingLongTimeRatio
 import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.SqueezedPhysicalMemory
 import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.SqueezedMemoryLimit
 import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.SqueezedOperationalMemory
@@ -977,6 +982,209 @@ theorem spinGaussianAdaptiveInformation_unscaled_bounds {d : ℕ} {K : Type} [Fi
     have hh := mul_le_mul_of_nonneg_left hcomp.2 (show (0:ℝ) ≤ 2 by norm_num)
     linarith
 
+/-- The raised-cosine branch at every width stated in the manuscript. -/
+theorem spinGaussianAdaptiveInformation_squeezed {d : ℕ} {K : Type} [Fintype K]
+    (e : Fin d ≃ (Fin n → Bool)) (t γ ω : ℝ) (ht : 0 < t) (hγ : 0 ≤ γ)
+    (A : Matrix (Fin n) K ℝ) (g w : Vec n) (hw : inBox w) (L : ℕ) (hL : 2 ≤ L) :
+    numerator t g w * (Real.cos (raisedCosineAngle L)^2 /
+      (4*raisedCosineVariance L+scaledNoise t γ (A*Aᵀ) w)) ≤
+      spinGaussianAdaptiveInformation e t γ ω A g := by
+  have H := raisedCosineSqueezed_le_adaptiveSup (spinMirror e) (spinProductProbe e w)
+    (spinProductProbe_norm e w hw) (spinGaussianSignal e g) (spinGaussianJumps e γ A)
+    (spinMirror_signal e g) (fun k => spinMirror_signal e (fun i => Real.sqrt γ * A i k)) ω t ht L hL
+  dsimp only at H
+  rw [spinProductProbe_projectedSignal e w g hw] at H
+  simp only [spinProductProbe_projectedJump e w γ A hw,mul_pow,Real.sq_sqrt hγ,← Finset.mul_sum] at H
+  unfold numerator signal scaledNoise spinGaussianAdaptiveInformation
+  rw [dotProduct,noise_factor_eq]
+  convert H using 1 <;> ring
+
+/-- The two operationally achievable branches in the exact combined
+lower bound of Theorem 1(c). -/
+theorem spinGaussianAdaptiveInformation_squeezed_and_ramsey {d : ℕ} {K : Type} [Fintype K]
+    (e : Fin d ≃ (Fin n → Bool)) (t γ ω : ℝ) (ht : 0 < t) (hγ : 0 ≤ γ)
+    (A : Matrix (Fin n) K ℝ) (g w : Vec n) (hw : inBox w) :
+    let x := scaledNoise t γ (A*Aᵀ) w
+    numerator t g w * max
+      (sSup {v : ℝ | ∃ b : ℕ, 0 < b ∧ v = Real.exp (-x/b)/b})
+      (sSup {v : ℝ | ∃ L : ℕ, 2 ≤ L ∧ v = Real.cos (raisedCosineAngle L)^2 /
+        (4*raisedCosineVariance L+x)}) ≤ spinGaussianAdaptiveInformation e t γ ω A g := by
+  dsimp only
+  let x := scaledNoise t γ (A*Aᵀ) w
+  let c := numerator t g w
+  change c * max _ _ ≤ _
+  by_cases hc : c=0
+  · rw [hc,zero_mul]
+    have H := spinGaussianAdaptiveInformation_ramsey e t γ ω ht hγ A g w hw
+    simpa only [show numerator t g w = 0 from hc,zero_mul] using H
+  have hcp : 0 < c := lt_of_le_of_ne (numerator_nonneg t g w) (Ne.symm hc)
+  rw [mul_comm c,← le_div_iff₀ hcp]
+  apply max_le
+  · have h₁ : (Real.exp (-x)/1) ∈ {v : ℝ | ∃ b : ℕ, 0 < b ∧ v = Real.exp (-x/b)/b} :=
+      ⟨1,Nat.one_pos,by norm_num⟩
+    apply csSup_le ⟨_,h₁⟩
+    rintro _ ⟨b,hb,rfl⟩
+    apply (le_div_iff₀ hcp).2
+    convert spinGaussianAdaptiveInformation_ramseyBlocks e t γ ω ht hγ A g w hw b hb using 1 <;> ring
+  · have h₂ : (Real.cos (raisedCosineAngle 2)^2/(4*raisedCosineVariance 2+x)) ∈
+        {v : ℝ | ∃ L : ℕ, 2 ≤ L ∧ v = Real.cos (raisedCosineAngle L)^2/(4*raisedCosineVariance L+x)} :=
+      ⟨2,le_rfl,rfl⟩
+    apply csSup_le ⟨_,h₂⟩
+    rintro _ ⟨L,hL,rfl⟩
+    apply (le_div_iff₀ hcp).2
+    rw [mul_comm]
+    exact spinGaussianAdaptiveInformation_squeezed e t γ ω ht hγ A g w hw L hL
+
+private theorem spinVariational_weight_le {K : Type} [Fintype K]
+    (t γ : ℝ) (ht : 0 < t) (hγ : 0 ≤ γ) (A : Matrix (Fin n) K ℝ) (g w : Vec n) (hw : inBox w) :
+    numerator t g w/(1+scaledNoise t γ (A*Aᵀ) w) ≤ variational t γ (A*Aᵀ) g := by
+  unfold variational
+  refine le_csSup ?_ ?_
+  swap
+  · exact ⟨w,hw,rfl⟩
+  refine ⟨4*t^2*(∑ i, |g i|)^2,?_⟩
+  rintro _ ⟨z,hz,rfl⟩
+  have hn : 0 ≤ scaledNoise t γ (A*Aᵀ) z := by
+    rw [scaledNoise,noise_factor_eq]
+    positivity
+  exact (div_le_self (numerator_nonneg t g z) (by linarith)).trans (numerator_le t g z hz)
+
+private theorem dephasingFactor_norm_eq_noise {K : Type} [Fintype K]
+    (A : Matrix (Fin n) K ℝ) (w : Vec n) : ‖dephasingFactor A w‖^2 = noise (A*Aᵀ) w := by
+  rw [noise_factor_eq]
+  simp only [EuclideanSpace.norm_sq_eq,dephasingFactor_apply,Real.norm_eq_abs,sq_abs]
+
+/-- The long-time QFI ratio in Theorem 1(c), in both Gram range cases. -/
+theorem spinGaussianAdaptiveInformation_long_time {d : ℕ} {K : Type} [Fintype K]
+    (e : Fin d ≃ (Fin n → Bool)) (γ ω : ℝ) (hγ : 0 < γ)
+    (A : Matrix (Fin n) K ℝ) (g : Vec n) (hg : g ≠ 0) :
+    Filter.Tendsto (fun t => spinGaussianAdaptiveInformation e t γ ω A g /
+      variational t γ (A*Aᵀ) g) Filter.atTop (nhds 1) := by
+  classical
+  let F := fun t => spinGaussianAdaptiveInformation e t γ ω A g
+  let V := fun t => variational t γ (A*Aᵀ) g
+  have hσ : (A*Aᵀ).PosSemidef := by
+    have he : Aᴴ = Aᵀ := by ext i j; simp [Matrix.conjTranspose_apply]
+    simpa only [he] using Matrix.posSemidef_self_mul_conjTranspose A
+  have hVle (t : ℝ) (ht : 0 < t) : V t ≤ adaptive t γ (A*Aᵀ) g :=
+    (variational_sandwich t γ _ g ht hγ.le hσ).1
+  have hFle (t : ℝ) (ht : 0 < t) : F t ≤ adaptive t γ (A*Aᵀ) g :=
+    spinGaussianAdaptiveInformation_le e t γ ω ht hγ.le A g
+  have hsig (w : Vec n) : signal g w = spinDotFunctional g w := by simp [signal,dotProduct]
+  by_cases hgR : ∃ v : EuclideanSpace ℝ K, dephasingFactorTranspose A v = g
+  · obtain ⟨w,α,hw,hT,hancel,hgauge⟩ := dephasingRangeBoxGauge γ hγ A g hg hgR
+    have hwb := (inBox_iff_norm_le w).2 hw
+    let a := ‖α‖^2
+    let Γ := γ*noise (A*Aᵀ) w
+    have ha : 0 < a := by
+      have hne : α ≠ 0 := by
+        intro hz
+        apply hg
+        ext i
+        simpa [hz,dephasingFactorTranspose] using hancel i
+      dsimp only [a]
+      positivity
+    have hΓ : 0 < Γ := by
+      dsimp only [Γ]
+      rw [← dephasingFactor_norm_eq_noise]
+      positivity
+    have hΩ : (signal g w)^2 = Γ*a := by
+      rw [hsig,hgauge]
+      simp only [Γ,a,dephasingFactor_norm_eq_noise]
+    have haEq : ∑ k, (α k)^2 = a := by
+      simp only [a,EuclideanSpace.norm_sq_eq,Real.norm_eq_abs,sq_abs]
+    have hbound (t : ℝ) (ht : 0 < t) : adaptive t γ (A*Aᵀ) g ≤ a*t := by
+      have H := (adaptive_spinDual_isLeast t γ ht hγ.le A g).2
+        (Set.mem_range_self (fun k => α k))
+      simp only [dephasingFactorTranspose] at hancel
+      simp only [hancel,abs_zero,Finset.sum_const_zero,mul_zero,add_zero,haEq] at H
+      rw [mul_pow,Real.sq_sqrt ht.le,Real.sq_sqrt ha.le,mul_comm] at H
+      exact H
+    apply dephasingRange_ratio_tendsto F V a Γ ha hΓ
+    intro t ht
+    have hnum : numerator t g w = a*t*(4*Γ*t) := by rw [numerator,hΩ]; ring
+    have hnoise : scaledNoise t γ (A*Aᵀ) w = 4*Γ*t := by unfold scaledNoise Γ; ring
+    refine ⟨?_,(hVle t ht).trans (hbound t ht),(hFle t ht).trans (hbound t ht),?_⟩
+    · have H := spinVariational_weight_le t γ ht hγ.le A g w hwb
+      rw [hnum,hnoise] at H
+      convert H using 1 <;> ring
+    · intro L hL
+      have H := spinGaussianAdaptiveInformation_squeezed e t γ ω ht hγ.le A g w hwb L hL
+      rw [hnum,hnoise] at H
+      convert H using 1 <;> ring
+  · obtain ⟨w,α,hw,hT,hgauge,_⟩ := dephasingNullBoxGauge γ hγ A g
+    have hwb := (inBox_iff_norm_le w).2 hw
+    let lam := spinDotFunctional g w
+    let κ := Real.sqrt (∑ k, (α k)^2)
+    have hlam : 0 < lam := by
+      by_contra! hnonpos
+      apply hgR
+      let v : EuclideanSpace ℝ K := WithLp.toLp 2 fun k => Real.sqrt γ*α k
+      refine ⟨v,?_⟩
+      ext i
+      have H := Finset.single_le_sum (f := fun j => |g j-Real.sqrt γ*∑ k, A j k*α k|)
+        (fun j _ => abs_nonneg _) (Finset.mem_univ i)
+      rw [hgauge] at H
+      have hzero := abs_eq_zero.mp (le_antisymm (H.trans hnonpos) (abs_nonneg _))
+      change (∑ k, A i k * (Real.sqrt γ * α k)) = g i
+      have hsum : (∑ k, A i k * (Real.sqrt γ * α k)) = Real.sqrt γ * ∑ k, A i k * α k := by
+        rw [Finset.mul_sum]
+        apply Finset.sum_congr rfl
+        intro k _
+        ring
+      exact hsum.trans (sub_eq_zero.mp hzero).symm
+    have hnoise (t : ℝ) : scaledNoise t γ (A*Aᵀ) w = 0 := by
+      rw [scaledNoise,← dephasingFactor_norm_eq_noise,hT,norm_zero]
+      ring
+    have hnum (t : ℝ) : numerator t g w = (2*t*lam)^2 := by rw [numerator,hsig]; dsimp [lam]; ring
+    have hbound (t : ℝ) (ht : 0 < t) : adaptive t γ (A*Aᵀ) g ≤ (Real.sqrt t*κ+2*t*lam)^2 := by
+      have H := (adaptive_spinDual_isLeast t γ ht hγ.le A g).2 (Set.mem_range_self α)
+      rw [hgauge] at H
+      exact H
+    apply dephasingNull_ratio_tendsto F V lam κ hlam (Real.sqrt_nonneg _)
+    intro t ht
+    refine ⟨?_,?_,(hFle t ht).trans (hbound t ht),(hVle t ht).trans (hbound t ht)⟩
+    · simpa only [hnoise,hnum,neg_zero,Real.exp_zero,mul_one] using
+        spinGaussianAdaptiveInformation_ramsey e t γ ω ht hγ.le A g w hwb
+    · simpa only [hnoise,hnum,add_zero,div_one] using
+        spinVariational_weight_le t γ ht hγ.le A g w hwb
+
+/-- Single-interrogation information, maximized over arbitrary mixed
+probe–ancilla inputs and finite retained noiseless ancilla dimensions. -/
+noncomputable def spinGaussianParallelInformation {d : ℕ} {K : Type} [Fintype K]
+    (e : Fin d ≃ (Fin n → Bool)) (t γ ω : ℝ) (A : Matrix (Fin n) K ℝ) (g : Vec n) : ℝ :=
+  sSup {v : ℝ | ∃ (a : ℕ) (ρ : InfoTheory.DensityMatrix (a*d)) (B L : Matrix (Fin (a*d)) (Fin (a*d)) ℂ),
+    let output := fun s => diagonalDephasingWithAncilla (spinGaussianSignal e g) (spinGaussianJumps e γ A) s t ρ.mat
+    (∀ i j, HasDerivAt (fun s => output s i j) (B i j) ω) ∧
+      IsSLD (output ω) B L ∧ v = sldInformation (output ω) L}
+
+/-- The exact variational box upper bound on the operational parallel
+optimum with one physical interaction and no controls. -/
+theorem spinGaussianParallelInformation_le {d : ℕ} {K : Type} [Fintype K]
+    (e : Fin d ≃ (Fin n → Bool)) (t γ ω : ℝ) (ht : 0 < t) (hγ : 0 ≤ γ)
+    (A : Matrix (Fin n) K ℝ) (g : Vec n) :
+    spinGaussianParallelInformation e t γ ω A g ≤ variational t γ (A*Aᵀ) g := by
+  unfold spinGaussianParallelInformation
+  let Y := {v : ℝ | ∃ (a : ℕ) (ρ : InfoTheory.DensityMatrix (a*d))
+      (B L : Matrix (Fin (a*d)) (Fin (a*d)) ℂ),
+    let output := fun s => diagonalDephasingWithAncilla (spinGaussianSignal e g) (spinGaussianJumps e γ A) s t ρ.mat
+    (∀ i j, HasDerivAt (fun s => output s i j) (B i j) ω) ∧
+      IsSLD (output ω) B L ∧ v = sldInformation (output ω) L}
+  change sSup Y ≤ _
+  by_cases hne : Y.Nonempty
+  · apply csSup_le hne
+    rintro _ ⟨a,ρ,B,L,hB,hL,rfl⟩
+    obtain ⟨B',hB',_,hb⟩ := spinGaussianSingleInterrogation_information_le_box e t γ ω ht hγ A g ρ
+    have he : B'=B := by
+      ext i j
+      exact (hB' i j).unique (hB i j)
+    subst B'
+    exact hb L hL
+  · rw [Set.not_nonempty_iff_eq_empty.mp hne,Real.sSup_empty]
+    have H := spinVariational_weight_le t γ ht hγ A g 0 (by intro i; simp)
+    simpa [numerator,signal] using H
+
+
 /-- At fixed noise and nonzero signal the operational ratio tends to
 one from positive interrogation times. -/
 theorem spinGaussianAdaptiveInformation_short_time {d : ℕ} {K : Type} [Fintype K]
@@ -1098,12 +1306,113 @@ theorem spinGaussian_fullGauge_infimum_eq_box {d : ℕ} {K : Type} [Fintype K]
   rw [funext he]
   exact (adaptive_spinDual_isLeast t γ ht hγ A g).csInf_eq
 
+open scoped Matrix.Norms.L2Operator in
+/-- The exact attained distance in Theorem 2(a), for every choice of
+real covariance factors and nonnegative physical rates. -/
+theorem threePauli_spinLindblad_distance_isLeast
+    {KX KY KZ : Type*} [Fintype KX] [Fintype KY] [Fintype KZ]
+    (X : Matrix (Fin n) KX ℝ) (Y : Matrix (Fin n) KY ℝ) (Z : Matrix (Fin n) KZ ℝ)
+    (γX γY γZ : ℝ) (hX : 0 ≤ γX) (hY : 0 ≤ γY) (hZ : 0 ≤ γZ) (g : Vec n) :
+    IsLeast {r : ℝ | ∃ S : LogicalOperator n, S ∈ pauliLindbladSpan
+      (physicalPauliJumps (Real.sqrt γX • X) (Real.sqrt γY • Y) (Real.sqrt γZ • Z)) ∧
+      S.IsHermitian ∧ r = ‖spinPauliJump .z g - S‖}
+      (lambdaBox (γZ • (Z*Zᵀ)) ((γX*γY) • Matrix.hadamard (X*Xᵀ) (Y*Yᵀ)) g) := by
+  have H := pauliLindbladDistance_isLeast (Real.sqrt γX • X) (Real.sqrt γY • Y) (Real.sqrt γZ • Z) g
+  simpa only [lambdaBox,pauliOddColumns_scaled_zero_iff X Y Z γX γY γZ hX hY hZ,
+    inBox_iff_norm_le,signal,dotProduct,spinDotFunctional_apply,and_assoc] using H
+
+open scoped Matrix.Norms.L2Operator in
+/-- Every real PSD covariance triple in Theorem 2(a) has finite physical
+jump factors that attain the claimed Schur–Hadamard LP distance. -/
+theorem threePauli_covarianceLindblad_distance_isLeast
+    (σX σY σZ : Correlation n) (hσX : σX.PosSemidef) (hσY : σY.PosSemidef) (hσZ : σZ.PosSemidef)
+    (γX γY γZ : ℝ) (hX : 0 ≤ γX) (hY : 0 ≤ γY) (hZ : 0 ≤ γZ) (g : Vec n) :
+    ∃ X Y Z : Correlation n, σX = X*Xᵀ ∧ σY = Y*Yᵀ ∧ σZ = Z*Zᵀ ∧
+      IsLeast {r : ℝ | ∃ S : LogicalOperator n, S ∈ pauliLindbladSpan
+        (physicalPauliJumps (Real.sqrt γX • X) (Real.sqrt γY • Y) (Real.sqrt γZ • Z)) ∧
+        S.IsHermitian ∧ r = ‖spinPauliJump .z g - S‖}
+        (lambdaBox (γZ • σZ) ((γX*γY) • Matrix.hadamard σX σY) g) := by
+  obtain ⟨X,rfl⟩ := realCovariance_has_factor σX hσX
+  obtain ⟨Y,rfl⟩ := realCovariance_has_factor σY hσY
+  obtain ⟨Z,rfl⟩ := realCovariance_has_factor σZ hσZ
+  exact ⟨X,Y,Z,rfl,rfl,rfl,threePauli_spinLindblad_distance_isLeast X Y Z γX γY γZ hX hY hZ g⟩
+
 end SpinDual
 
 end InfoTheory.PaperProofs.CorrelatedQuantumMetrology
 
 run_cmd do
   for result in [
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.spinProductWeight_saturated_agree,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.spinProductWeight_neg,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.spinPauli_isHermitian,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.spinPauliJump_isHermitian,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.spinPauliJump_transverse_diag,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.pauliWitness_jump_mul_zero_of_mixed,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.pauliMixed_scaled_kernel_iff_overlaps,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.boxPurification_partialTrace,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.reflectedBoxPurification_partialTrace,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.productPurification_ancillary_qubits,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.productPurificationCode_compression,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.productPurificationCode_isometry,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.pauliBoxWitness_eq_expectation_diff,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.productPurificationCode_compression_scalar,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.productPurificationCode_pauli_pair_compression,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.appendPurifyingIdentity_mul,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.appendPurifyingIdentity_conjTranspose,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.productPurificationCode_longitudinal_compression,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.productPurificationCode_transverse_compression,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.productPurificationCode_pauli_adjoint_pair_compression,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.codeLeakage_gram,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.productPurificationCode_pauli_compression,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.productPurificationCode_leakage_gram,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.productPurificationCode_leakage_gram_posSemidef,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.pauliSupportAtMost_mul,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.spinPauliJump_support,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.ancillaFreePauliCode_offdiag,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.ancillaFreePauliCode_isometry,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.threePauli_spinLindblad_distance_isLeast,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.threePauli_covarianceLindblad_distance_isLeast,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.spinPauli_z,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.oddSpinDiagonal_pauli,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.oddSpinDiagonal_pauli_mul,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.spinPauli_xy_commutator,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.oddSpinDiagonal_pauliJump,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.oddSpinDiagonal_pauliJump_mul,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.spinPauliJump_xy_commutator,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.spinPauliJump_z_eq_diagonal,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.pauliLindbladDistance_isLeast,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.pauliMixedColumns_gram,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.pauliOddColumns_zero_iff,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.realCovariance_has_factor,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.pauliOddColumns_scaled_zero_iff,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.spinPauli_x,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.spinPauli_y,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.oddSpinDiagonal_one,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.spinGaussianAdaptiveInformation_squeezed,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.spinGaussianAdaptiveInformation_squeezed_and_ramsey,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.spinGaussianAdaptiveInformation_long_time,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.spinGaussianParallelInformation_le,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.raisedCosineSqueezed_le_adaptiveSup,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.dephasingFactor_pairing,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.dephasingNullBoxGauge,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.dephasingRangeBoxGauge,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.dephasingNull_ratio_tendsto,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.dephasingRange_ratio_tendsto,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.squeezedMemory_spin_le_adaptiveSup,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.raisedCosineMemoryAmplitude_norm,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.raisedCosineMemoryIsometryMatrix_conjTranspose_mul,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.raisedCosineMemoryStateVector_norm,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.raisedCosineMemoryState_posSemidef,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.raisedCosineMemoryState_trace,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.logicalJy_mul_raisedCosineMemoryIsometryMatrix,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.trace_raisedCosineMemoryState_pull,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.raisedCosineMemoryState_Jy_moment,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.raisedCosineMemoryState_Jy_second_moment,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.raisedCosineMemoryState_Jy_variance_eq,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.raisedCosineVariance_pos,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.raisedCosineMemoryState_X_edges,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.raisedCosineMemoryState_X_normalized,
       ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.diagonalLindblad_apply,
       ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.diagonalDephasingStep_zero,
       ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.diagonalDephasingStep_add,

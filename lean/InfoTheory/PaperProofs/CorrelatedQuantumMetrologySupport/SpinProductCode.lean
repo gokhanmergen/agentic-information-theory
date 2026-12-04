@@ -124,5 +124,43 @@ theorem spinProductProbe_projectedJump {d : ℕ} (e : Fin d ≃ (Fin n → Bool)
   intro i _
   ring
 
+/-- At a saturated site only the sign-compatible physical bit can
+appear in the product code. -/
+private theorem spinProductWeight_zero_of_saturated_mismatch (w : Fin n → ℝ) (s : Fin n → Bool)
+    (i : Fin n) (h : w i = -(spinSign (s i))) : spinProductWeight w s = 0 := by
+  unfold spinProductWeight
+  apply Finset.prod_eq_zero (Finset.mem_univ i)
+  unfold spinSiteWeight
+  rw [h]
+  cases s i <;> norm_num [spinSign]
+
+/-- Two strings of nonzero product weight differing at a saturated
+site would require incompatible deterministic bits there. -/
+theorem spinProductWeight_saturated_agree (w : Fin n → ℝ) (s t : Fin n → Bool)
+    (i : Fin n) (h : |w i| = 1) (hs : spinProductWeight w s ≠ 0) (ht : spinProductWeight w t ≠ 0) :
+    s i = t i := by
+  have hcases : w i = 1 ∨ w i = -1 := by
+    by_cases hn : 0 ≤ w i
+    · exact Or.inl ((abs_of_nonneg hn).symm.trans h)
+    · right
+      have H := (abs_of_neg (lt_of_not_ge hn)).symm.trans h
+      linarith
+  have h₁ : w i ≠ -spinSign (s i) := fun he =>
+    hs (spinProductWeight_zero_of_saturated_mismatch w s i he)
+  have h₂ : w i ≠ -spinSign (t i) := fun he =>
+    ht (spinProductWeight_zero_of_saturated_mismatch w t i he)
+  rcases hcases with he|he <;> cases hs' : s i <;> cases ht' : t i <;>
+    simp [spinSign,hs',ht',he] at h₁ h₂ ⊢
+
+/-- Flipping every physical bit is equivalent to negating the box
+weight in the product probability. -/
+theorem spinProductWeight_neg (w : Fin n → ℝ) (s : Fin n → Bool) :
+    spinProductWeight (-w) s = spinProductWeight w (fun i => !(s i)) := by
+  unfold spinProductWeight
+  apply Finset.prod_congr rfl
+  intro i _
+  cases hbit : s i <;> simp [spinSiteWeight,spinSign,hbit]
+
+
 end
 end InfoTheory.PaperProofs.CorrelatedQuantumMetrology

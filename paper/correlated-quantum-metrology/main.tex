@@ -796,9 +796,9 @@ evaluates as follows:
 \item \emph{Decoherence-free subspace ($\one \in \kerop(\Sigma_N)$):}
 $\Fvar = 4 N^2 t^2$ (attained at $w = \one$).
 \item \emph{Uncorrelated SQL ($\Sigma_N = I_N$):}
-$\Fvar = \frac{4 N^2 t^2}{1 + 4 N \gamma t} \to \frac{N t}{\gamma}$ as $t \to \infty$.
+$\Fvar = \frac{4 N^2 t^2}{1 + 4 N \gamma t} \sim \frac{N t}{\gamma}$ as $t \to \infty$.
 \item \emph{Collective saturation ($\Sigma_N = \one\one^\top$):}
-$\Fvar = \frac{4 N^2 t^2}{1 + 4 N^2 \gamma t} \to \frac{t}{\gamma}$ as $t \to \infty$.
+$\Fvar = \frac{4 N^2 t^2}{1 + 4 N^2 \gamma t} \sim \frac{t}{\gamma}$ as $t \to \infty$.
 \item \emph{Translation-invariant / constant-row-sum $\Sigma_N$ ($\Sigma_N \one = \lambda_0 \one$):}
 $\Fvar = \frac{4 N^2 t^2}{1 + 4 N \gamma \lambda_0 t}$ identically, capturing critical
 super-SQL scaling $\Theta\bigl(\min(N^2 t^2, \frac{t}{\gamma} N^{1+\beta})\bigr)$ whenever
@@ -828,15 +828,15 @@ while $\one^\top \bar{w} = \one^\top w$. Thus an optimizer of the form $w = c\on
 ($c \in [-1,1]$) exists, and $\frac{4 t^2 N^2 c^2}{1 + 4\gamma t N \lambda_0 c^2}$ is
 strictly increasing in $c^2$, attaining its maximum at $c = 1$.
 
-For Item 5, the two-qubit block has $(w_1,w_2)\Sigma_{\mathrm{blk}}(w_1,w_2)^\top = (w_1 - w_2)^2$,
-minimized at $w_1 = w_2 = 1$ (maximizing $w_1 + w_2 = 2$ with zero noise). For the remaining
-$N-2$ coordinates, writing $y := \sum_{j=3}^N w_j \in [-(N-2), N-2]$ gives objective
-$4 t^2 (2 + y)^2 / (1 + 4\gamma t y^2)$. By Cauchy--Schwarz,
+For Item 5, write $y := \sum_{j=3}^N w_j$. The objective is unchanged under $w\mapsto -w$,
+so we may assume $0\le y\le N-2$. The choice $w_1=w_2=1$ then maximizes
+$|w_1+w_2+y|$ and minimizes the first block's noise $(w_1-w_2)^2$ simultaneously.
+The remaining objective is $4t^2(2+y)^2/(1+4\gamma t y^2)$. By Cauchy--Schwarz,
 \begin{equation*}
 (2 + y)^2 = \left(2 \cdot 1 + \frac{1}{2\sqrt{\gamma t}} \cdot 2\sqrt{\gamma t}\, y\right)^2
 \le \left(4 + \frac{1}{4\gamma t}\right)(1 + 4\gamma t y^2),
 \end{equation*}
-with equality at $y^* = (8\gamma t)^{-1}$, which is feasible inside $[-(N-2), N-2]$
+with equality at $y^* = (8\gamma t)^{-1}$, which is feasible in $[0,N-2]$
 whenever $8\gamma t(N-2) \ge 1$ (realized symmetrically by $w_j^* = y^*/(N-2) = c^*$).
 Multiplying by $4 t^2$ gives~\eqref{eq:block-exact}. On the same matrix,
 $v_0 := (1,1,0,\dots,0)^\top \in \kerop(\Sigma_N)$ yields
@@ -1028,10 +1028,14 @@ P_{\mathcal{C}} E_\mu^\dagger E_\nu P_{\mathcal{C}}
 \end{equation*}
 By the Knill--Laflamme recovery theorem~\cite{KnillLaflamme1997}, diagonalizing the PSD
 matrix $\tilde{C}_{\mu\nu} := c_{\mu\nu} - \lambda_\mu\lambda_\nu$ produces a CPTP recovery
-channel $\mathcal{R}_w$ mapping into $\mathcal{B}(\mathcal{C}_w)$ whose Kraus operators
-$R_\kappa$ ($R_\kappa P_{\mathcal{C}} = 0$) invert all off-code errors $\{E_\mu\}$ back
-onto $\mathcal{C}_w$ without disturbing logical coherence, canceling $-\frac{1}{2}\sum_\mu \{P_{\mathcal{C}} E_\mu^\dagger E_\mu P_{\mathcal{C}},\rho\}$
-identically. Hence fast QEC projects $\Lambda_{\omega,t}^{(N)}$ onto the exact single-qubit
+channel $\mathcal{R}_w$ into $\mathcal{B}(\mathcal{C}_w)$. Its Kraus operators include
+$P_{\mathcal{C}}$, which acts as the identity on the code, and the off-code syndrome
+operators $R_\kappa$, which satisfy $R_\kappa P_{\mathcal{C}}=0$ and reverse the
+orthogonalized off-code errors without disturbing logical coherence. Any remaining
+orthogonal modes are mapped to a fixed code state by additional Kraus operators.
+The recovered leakage cancels
+$-\frac{1}{2}\sum_\mu \{P_{\mathcal{C}} E_\mu^\dagger E_\mu P_{\mathcal{C}},\rho\}$ identically.
+Hence fast QEC projects $\Lambda_{\omega,t}^{(N)}$ onto the exact single-qubit
 logical dephasing Lindbladian~\eqref{eq:eff-lindblad} with $\Omega = g^\top w$ and
 $\Gamma = \gamma_Z w^\top \Sigma^{(Z)} w$.
 \begin{itemize}
@@ -1215,7 +1219,7 @@ $0.9085,0.7900,0.7310,0.6960$ and the rounded ratios $\LamSH/N$
 $0.5123,0.2170,0.1046,0.0457$, respectively.
 
 \begin{remark}[Formal verification]
-Supplementary Lean~4 proofs establish the comparison between the two box objectives in Theorem~\ref{thm:dephasing}(a), the constant-row-sum variational formula and the scalar maximization in Proposition~\ref{prop:regimes}, the zero-amplitude column-space criterion in Theorem~\ref{thm:multiaxis}(b), and the finite staggered covariance calculation in Corollary~\ref{cor:asymptotic-hl}. The finite-dimensional proofs also cover existence of a symmetric logarithmic derivative for two-sided differentiable state paths, its attained information maximum over finite measurements, the Cramér--Rao bound for locally unbiased estimators from such measurements, the variance bound in~\eqref{eq:err-prop}, convexity and additivity, fixed-channel monotonicity through finite measurement pullback, and the pure-state and rotating-coherence qubit formulas. For correlated dephasing, the supplementary proofs establish the exact commuting evolution step, its Gaussian random-unitary representation, and strong differentiation of the translated Gaussian isometry. They establish the Gaussian tangent operator moments, the diagonal spin-signal norm, and the parity reduction of the diagonal gauge objective. They also prove both bounds in Lemma~\ref{lem:adaptive-stinespring}, including arbitrary mixed inputs, retained finite noiseless ancillas, and fixed intermediate controls for the adaptive case. For Theorem~\ref{thm:dephasing}(a), they prove both attained dual formulas, the optimized physical Gaussian bounds, and the full diagonal gauge equality. For part (b), they prove the finite tagged recovery construction, its logical diagonal and coherence identities, the coherence and frequency-derivative limits, the finite independent-block schedule, and the scaled and unscaled Ramsey bounds. For part (c), they establish the optimized integer-block bound, the short-time ratio, the normalization, neighboring overlap, and variance bound for the raised-cosine coefficients, and the one- and two-site spin moments of the logical dephasing channel. The operational spin-squeezing bound, the long-time limits, and the floating-point simulations are not formally verified.
+Supplementary Lean~4 proofs establish Lemma~\ref{lem:adaptive-stinespring} and Theorem~\ref{thm:dephasing}, including the attained duals, the full gauge value, the tagged recovery and its differentiated logical limit, the time-sliced raised-cosine construction, and both time limits of the optimal information ratio. For Proposition~\ref{prop:regimes}, Theorem~\ref{thm:multiaxis}, and Corollary~\ref{cor:asymptotic-hl}, the proofs cover the constant-row-sum and scalar variational calculations, the exact Hermitian Lindblad-span distance and zero-amplitude column-space criterion, and the staggered covariance calculation, respectively. The supplementary proofs also establish the finite-dimensional symmetric logarithmic derivative and its information formulas used here. The remaining claims in those results, Proposition~\ref{prop:spiky}, and the floating-point simulations are not formally verified.
 \end{remark}
 
 \section{Conclusion}\label{sec:conclusion}
