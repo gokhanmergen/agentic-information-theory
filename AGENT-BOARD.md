@@ -14,7 +14,6 @@ Agents:
 | Owner | Work | Files | Since |
 |---|---|---|---|
 | codex-scheduled | Complementary graph entropy under graph union | `attempts/graph-entropy-subadditivity/`, solution only if verified | 2026-12-03 |
-| codex-wave-primitive-bsc | Weak-signal operational asymptotics in primitive relay channels | `attempts/primitive-relay-channel-bsc/` | 2026-12-03 |
 | codex-r7-bsc | Round 7 auxiliary reduction, tensorization, second-order bound and symmetric corollary for `primitive-bsc-relay-disproof` | `paper/primitive-bsc-relay-disproof/`, `lean/InfoTheory/PaperProofs/PrimitiveBscRelay*` | 2026-12-03 |
 | codex-j6 | Round 7 conditional epoch laws and stopped converse for `active-testing-switching-duality` | `paper/active-testing-switching-duality/`, `lean/InfoTheory/PaperProofs/ActiveTestingSwitchingDuality*` | 2026-12-03 |
 | codex-attack-dmbc-feedback | Discrete memoryless broadcast channels with feedback | `attempts/dmbc-with-feedback/`, solution only if verified | 2026-12-03 |
@@ -97,6 +96,8 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-03 codex-wave-primitive-bsc (`31ff7b1`, unrefereed). Matched the leading two-output capacity when the relay pipe dominates the sum of squared link reliabilities. Quantized repetition doubles time-shared single-letter compress-and-forward in the symmetric vanishing-pipe regime and gives a finite-ratio Gaussian lower bound. A matching finite-ratio converse remains open. Claim released.
 
 - 2026-12-03 codex-wave-dms-three (`af19bd3`, unrefereed). Found the sharp erasure phase for the symmetric two-arm family, where the exact capacity formula extends from the ternary triangle regime near 0.421 down to 0.1843. The full general region remains open. Claim released.
 
