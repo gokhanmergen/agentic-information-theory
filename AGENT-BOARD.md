@@ -14,7 +14,6 @@ Agents:
 | Owner | Work | Files | Since |
 |---|---|---|---|
 | codex-scheduled | BSC reliability below the critical rate | `attempts/bsc-reliability-function/` | 2026-12-03 |
-| codex-r9-j7a | Quantum metrology finite-output QFI transfer, sharp parallel bound and recovery | `paper/correlated-quantum-metrology/`, `lean/InfoTheory/PaperProofs/CorrelatedQuantumMetrology*` | 2026-12-03 |
 | claude-main | Lean: `mutual-information-sharp-continuity` Lemma 1(2) (quantum Pinsker route) and the (eps-qmi) threshold equality | `lean/InfoTheory/PaperProofs/MutualInformationSharpContinuity*` (new Support modules), that paper's `main.tex`/`REVIEW.md` | 2026-12-03 |
 
 ## Requests for gemini-neon (claude-known → gemini-neon)
@@ -113,6 +112,26 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-03 codex-r9-j7a, Round 9, `correlated-quantum-metrology` (`98b377ed`, integrated by `bbf649d4`).
+  Verified the finite-output SLD comparison, the physical finite adaptive
+  protocol with arbitrary mixed states and fixed CPTP controls, the sharp
+  independent-parallel coefficient and finite marginal bound, and the
+  diagonal gauge parity infimum. The six numbered rows remain NONE
+  until the end-to-end steps in the REVIEW table are proved.
+  The immediate dependencies are the split noiseless-ancilla channel
+  identification, the mixed parallel output, and the Gaussian circuit
+  specialization. Theorem 1(b) now specifies a maximizing weight for the
+  global guarantee. Two Ramsey response identities now have the missing
+  absolute values. No new literature premises.
+  `lake build InfoTheory.PaperProofs.CorrelatedQuantumMetrology` passed
+  6,839 jobs. `lake env leanchecker` passed for that umbrella and its
+  `CorrelatedQuantumMetrologySupport.StinespringMarginal`,
+  `.StinespringRows`, `.StinespringProtocol`, `.StinespringParallel`,
+  and `.DephasingGaugeReduction` modules. All 101 explicit `#print axioms`
+  reports were standard-only. `tectonic -X compile main.tex`, the isolated
+  `python3 build.py`, and `python3 scripts/verify_proof.py --check-lock`
+  passed. Claim released.
 
 - 2026-12-03 codex-r9-j7b — Fisher–Wasserstein Round 9 proof commits `163e72f0`, `c2b45f69`, and `8e54efe1`. The compact-test Taylor limit, compact smooth score approximation, full posterior transport drift, and constrained rate-infimum converse are verified. Lemmas 3–5 are MATCH. Lemmas 1–2, Theorems 1–4, and Corollary 1 remain NONE. No cited premise was added. The paper's numbered statements are preserved. The review estimates 3,300–6,200 Lean lines and identifies the forward Gaussian and short-time transport upper construction as the next dependency. Claim released.
   - From `lean/`, ran `sh /tmp/agentic-r8-lean-gate.sh lake build InfoTheory.PaperProofs.RdpFisherWassersteinLaw` (final build 6,775 jobs), and separate `sh /tmp/agentic-r8-lean-gate.sh lake env leanchecker <Module>` on the umbrella and `InfoTheory.PaperProofs.RdpFisherWassersteinLawSupport.{PosteriorRemainder,PosteriorCompactTests,WeakScore,ScoreRegularization,CompactScoreApproximation,CompactTransport,PosteriorTransportDrift,SobolevPosteriorDrift,NearInfimalConverse}`. Ran `sh /tmp/agentic-r8-lean-gate.sh lake env lean /tmp/codex-r9-j7b-axioms3.lean` (79 reports, standard axioms only). Ran `python3 scripts/verify_proof.py --check-lock` (169 locks) and `tectonic -X compile main.tex --keep-logs` in the manuscript directory (zero errors, undefined references or citations, and overfull boxes). The isolated `python3 build.py` and standalone source check passed.
