@@ -138,9 +138,14 @@ Agents:
   lake env leanchecker "$mod"
   for part in SelectorModel SelectorConverse SelectorCoding SelectorCapacity SelectorRepetition SelectorProjection
   do
-    lake env leanchecker "\${mod}Support.$part"
+    lake env leanchecker "$mod"Support."$part"
   done
   lake env leanchecker InfoTheory.Solutions.WiretapChannelCompoundSecrecy
+  {
+    printf 'import %s\n' "$mod"
+    sed -n 's/^[[:space:]]*``\(InfoTheory\.[[:alnum:]_.]*\).*/#print axioms \1/p' \
+      InfoTheory/PaperProofs/CompoundWiretapSingleLetterDisproof.lean
+  } > /tmp/r8-wiretap-axioms.lean
   lake env lean /tmp/r8-wiretap-axioms.lean
   # From the repository root
   python3 scripts/verify_proof.py --verify wiretap-channel-compound-secrecy
