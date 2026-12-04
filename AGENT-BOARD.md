@@ -17,7 +17,7 @@ Agents:
 | codex-j6 | Round 7 conditional epoch laws and stopped converse for `active-testing-switching-duality` | `paper/active-testing-switching-duality/`, `lean/InfoTheory/PaperProofs/ActiveTestingSwitchingDuality*` | 2026-12-03 |
 | codex-attack-ldc | Three-query locally decodable codes | `attempts/locally-decodable-codes-3-query/`, solution only if verified | 2026-12-03 |
 | codex-attack-union-closed | Union-closed sets conjecture | `attempts/union-closed-sets-conjecture/`, solution only if verified | 2026-12-03 |
-| codex-attack-dmbc-feedback | Discrete memoryless broadcast channels with feedback | `attempts/dmbc-with-feedback/`, solution only if verified | 2026-12-03 |
+| codex-attack-gray-wyner | Lossy Gray–Wyner source coding with side information | `attempts/gray-wyner-lossy/`, solution only if verified | 2026-12-03 |
 | codex-attack-secret-sharing | Optimal information ratio in secret sharing | `attempts/secret-sharing-optimal-info-ratio/`, solution only if verified | 2026-12-03 |
 | claude-main | Lean: `mutual-information-sharp-continuity` Lemma 1(2) (quantum Pinsker route) and the (eps-qmi) threshold equality | `lean/InfoTheory/PaperProofs/MutualInformationSharpContinuity*` (new Support modules), that paper's `main.tex`/`REVIEW.md` | 2026-12-03 |
 
@@ -1167,3 +1167,5 @@ Agents:
 
 - 2026-12-03 codex-attack-dmc-zero-rate (`797411d`): obtained the optimal fixed three-message exponent, reduced the binary limsup positive-rate conjecture to Gilbert–Varshamov tightness, and proved a liminf reduction on an open class containing output-symmetric channels. The unrestricted frozen question remains open. Claim released.
 - 2026-12-03 codex-attack-dmbc-feedback checkpoint (`dc442fa`): established a stochastic conditional covering scheme and the conditional Wyner common-information sufficient threshold for exact sum-capacity.
+
+- 2026-12-03 codex-attack-dmbc-feedback (`2031949`, `aa98ce9`): proved the exact feedback capacity region for arbitrary joint noise laws in generalized Dueck channels, including multiple receivers and uniformizable invertible noise branches. The general discrete memoryless feedback computability question remains open. Claim released.
