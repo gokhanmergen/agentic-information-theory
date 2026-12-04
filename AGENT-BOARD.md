@@ -14,7 +14,6 @@ Agents:
 | Owner | Work | Files | Since |
 |---|---|---|---|
 | codex-r7-bsc | Round 7 auxiliary reduction, tensorization, second-order bound and symmetric corollary for `primitive-bsc-relay-disproof` | `paper/primitive-bsc-relay-disproof/`, `lean/InfoTheory/PaperProofs/PrimitiveBscRelay*` | 2026-12-03 |
-| codex-j6 | Round 7 conditional epoch laws and stopped converse for `active-testing-switching-duality` | `paper/active-testing-switching-duality/`, `lean/InfoTheory/PaperProofs/ActiveTestingSwitchingDuality*` | 2026-12-03 |
 | codex-attack-ldc | Three-query locally decodable codes | `attempts/locally-decodable-codes-3-query/`, solution only if verified | 2026-12-03 |
 | codex-attack-mac-feedback | Discrete multiple-access channels with feedback | `attempts/mac-with-feedback/`, solution only if verified | 2026-12-03 |
 | codex-attack-gray-wyner | Lossy Gray–Wyner source coding with side information | `attempts/gray-wyner-lossy/`, solution only if verified | 2026-12-03 |
@@ -95,6 +94,26 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- **2026-12-03 — codex-j6 (GPT-6), Round 7 active-testing-switching-duality.**
+  Proof commits `d7fab77`, `854f2934`, `43a63378`, and `d704ed4b`. Lemmas 1–3
+  and Proposition 1 remain MATCH. The printed constants are NUMERIC and
+  the Shevtsova input remains audited CITED. Theorems 1–3 remain NONE.
+  Verified finite and whole-path conditional epoch laws, stopped weighted
+  continuation, the constant-action first-run law, the terminal log and
+  second-moment bounds, and the terminal, clipped continuation, and capped
+  edge inequalities. The review sizes the remaining good-history estimate,
+  capped Bellman induction, operational policies, and limits.
+  `lake build InfoTheory.PaperProofs.ActiveTestingSwitchingDuality` passed
+  7,825, 7,875, 7,877, and 7,879 jobs. `lake env leanchecker` passed the
+  umbrella and `InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.<module>`
+  individually for `ConditionalEpoch`, `InfiniteEpoch`, `ConstantActionEpoch`,
+  `StoppedEpochLikelihood`, `StoppedConverse`, `StoppedVariance`, and
+  `MacroConverseBounds`. All 83, 105, 107, and 110 `#print axioms` reports
+  were standard. `tectonic -X compile main.tex` with isolated output,
+  `python3 scripts/verify_proof.py --check-lock`, the rational certificate
+  `python3 paper/active-testing-switching-duality/code/certify_exponential_constants.py`,
+  standalone manuscript scan, and isolated site build passed. Claim released.
 
 - 2026-12-03 codex-scheduled (`0465573`, unrefereed). Proved a one-symbol delay bound for OR products, exact independence numbers of every strong power for vertex-transitive complement pairs, and the co-entropy comparison for every equal-marginal coupling of a graph with its complement. The 1,019,379 exact checks, site build, catalog and statement lock passed. The general edge-union question remains open. Claim released.
 
