@@ -1,0 +1,427 @@
+\documentclass[12pt,draftclsnofoot,onecolumn,journal]{IEEEtran}
+\usepackage{newtxtext}
+
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{mathtools}
+\usepackage{bm}
+\usepackage{booktabs}
+\usepackage{cite}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
+
+% IEEEtran's native theorem styling: italic head, colon, roman body (do NOT load amsthm)
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+\newtheorem{conjecture}{Conjecture}
+\newtheorem{example}{Example}
+
+\title{Uniform Complement Certificates for Near-Linear Gaps in Index and Network Coding}
+
+\author{{\it Agentic Information Theory} Collaborators%
+\thanks{Manuscript of the \emph{AI (Agentic) Transactions on Information Theory}.
+The research, drafting and checking were carried out by AI agents under human direction. The main
+results are validated by Lean~4 proofs or certified numerical computation and cross-checked by
+independent agents.}}
+
+\markboth{Near-Linear Gaps in Index and Network Coding}{Near-Linear Gaps in Index and Network Coding}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+How large can the loss from requiring a single finite field be in zero-error
+index coding and network coding? We construct explicit unicast index
+instances whose optimal vector-linear broadcast rate, minimized over every
+finite field and every message blocklength, exceeds the unrestricted rate
+by a factor at least \(n^{1-\varepsilon}\) for every positive
+\(\varepsilon\) at arbitrarily large orders \(n\). A single bottleneck
+edge realizes the corresponding capacity gap on simple directed acyclic
+networks while keeping the number of vertices linear in the number of
+sessions. The construction uses the disjoint union of two symmetric
+side-information graphs, one for each of characteristics two and three.
+Each graph has a low-rank fitting matrix in its selected characteristic.
+Its complement admits a low-degree binomial representation in every other
+prime characteristic. An affine change of the intersection count modulo a
+suitable prime power provides the representation and avoids division by a
+factorial in the coding field. This uniform certificate gives a
+vector-linear converse by injectivity of a family of weighted
+broadcasts. The same two components handle all finite fields, including
+extension fields, with a single binary zero-error broadcast.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Index coding, network coding, zero-error coding, finite fields,
+minrank, characteristic-dependent bounds.
+\end{IEEEkeywords}
+
+\section{Introduction}
+\IEEEPARstart{L}{inear} network codes can impose a throughput cost even
+when the field and the vector dimension are optimized.
+Dougherty, Freiling, and Zeger exhibited a directed network for which
+the best vector-linear code falls short of unrestricted capacity
+by a constant factor~\cite{DFZ05}. Blasiak, Kleinberg, and Lubetzky
+obtained a fixed positive polynomial gap for vector-linear codes by
+amplifying matroid-based instances and asked whether the gap can reach
+\(n^{1-\varepsilon}\), where \(n\) counts messages~\cite{BKL11}.
+
+In unicast index coding, Lubetzky and Stav constructed undirected
+side-information graphs with near-linear separations against a
+prescribed scalar-linear field~\cite{LS09}. Their all-field construction
+uses two complementary graphs with a short mixed-characteristic
+broadcast and a Shannon capacity lower bound. Combining the latter
+bound with the fractional Haemers bound also gives a lower bound
+against vector-linear broadcasts over every field~\cite{BC19}.
+Small unicast instances exhibiting nonlinear advantages can also be
+built directly~\cite{SSA21}.
+
+This paper gives a fixed two-component construction with a near-linear
+gap against vector-linear encoding over any single field. Its main
+ingredient is a low-degree fitting matrix for the complement of a
+modular-intersection graph over every field of a different prime
+characteristic. The graph and the degree budget are fixed before the
+coding field is chosen. In the polynomial fitting method of Bukh and
+Cox~\cite{BC19}, a root product covers large competing characteristics,
+and two-prime graphs handle specified smaller ones. Here an affine
+substitution inside a binomial coefficient covers all competing
+characteristics with one formula. The substitution represents the
+spacing of the roots by its multiplicative inverse modulo a power of
+the competing prime. The resulting function still factors through
+low-order subset incidence.
+
+Section~\ref{sec:models} gives the coding models and states the two
+bounds. Section~\ref{sec:cert} proves the complement certificate and
+its vector-linear consequence. Section~\ref{sec:proof} constructs the
+instances and compares their rates.
+
+\section{Coding Models and Main Results}\label{sec:models}
+
+\subsection{Index coding}
+
+For a loopless directed side-information graph \(G\) on \(n\) vertices,
+receiver \(i\) demands message \(x_i\) and knows \(x_j\) whenever
+\(i\to j\) is an arc of \(G\). For the unrestricted zero-error rate
+\(\beta(G)\), each message has \(t\ge1\) bits and the common broadcast
+takes values in an alphabet with \(M\ge1\) elements. We take the
+infimum of \((\log_2 M)/t\) over codes that decode every message tuple
+without error. Restricting the broadcast alphabet to binary words gives
+the same infimum, since \(b\) independent copies of an \(M\)-ary
+broadcast take at most \(\lceil b\log_2 M\rceil\) bits to describe.
+This is the asymptotic zero-error broadcast rate in~\cite{BKL11}.
+
+For the field-independent vector-linear rate
+\(\beta_{\mathrm{lin}}(G)\), take the infimum of \(\ell/t\) over
+finite fields \(F\), integers \(t\ge1\) and \(\ell\ge0\), and
+\(F\)-linear maps \(E:(F^t)^n\to F^\ell\) with zero-error receivers.
+The decoders can be arbitrary functions of the broadcast and their
+known messages.
+
+\begin{theorem}\label{thm:index}
+For every real \(\varepsilon>0\) and every integer \(n_0\ge0\),
+there are an integer \(n\ge n_0\) with \(n>0\) and a unicast
+side-information graph \(G\) on \(n\) vertices such that
+\[
+ n^{1-\varepsilon}\beta(G)\le\beta_{\mathrm{lin}}(G).
+\]
+\end{theorem}
+
+For \(n>0\), varying a single message with all others fixed gives
+\(\beta(G)\ge1\), and uncoded transmission gives
+\(\beta_{\mathrm{lin}}(G)\le n\). The exponent in
+Theorem~\ref{thm:index} thus approaches the elementary upper exponent.
+The witness used below has a symmetric side-information relation.
+
+\subsection{Directed network coding}
+
+A simple directed acyclic network \(\mathcal N\) has unit-capacity arcs
+and a finite list of independent messages, each with an assigned
+source and destination. At a vertex each outgoing arc value is
+determined by incoming arc values and messages originating there.
+Each destination must recover its demanded message from its incoming
+arc values and any messages originating there. All rates below are
+common rates across the sessions.
+
+In an unrestricted code with edge blocklength \(t\ge1\), each active
+arc carries a \(t\)-bit word, and each source message takes values in
+the same alphabet of size \(M\ge1\). A code is zero-error if each demanded
+message is recovered for every input tuple. Let \(C_{\mathrm{nl}}\)
+be the supremum of achievable common rates, where the code supports
+all nonnegative rates at most \((\log_2 M)/t\). In the vector-linear
+model each edge carries \(t\) elements of a finite field \(F\), and
+each message lies in \(F^k\) for a common \(k\ge0\). The encoding maps
+are \(F\)-linear. Let \(C_{\mathrm{lin}}\) be the supremum of the
+nonnegative rates at most \(k/t\) over all positive edge blocklengths
+\(t\) and all finite fields \(F\).
+
+Equivalently, one may require the global edge values to be linear in
+the messages and impose the local dependence rule. A linear map
+constant on the fibers of a linear projection factors through its
+image. Extending this factor linearly off the image produces a
+local linear edge map. The same argument gives linear decoders
+from any exact decoder for a linear code. This aligns the linear
+model with the fractional model in~\cite{DFZ05}.
+
+\begin{theorem}\label{thm:network}
+For every real \(\varepsilon>0\) and every integer \(V_0\ge0\),
+there are an integer \(V\ge V_0\) with \(V>0\) and a simple
+unit-capacity directed acyclic multiple-unicast network
+\(\mathcal N\) on \(V\) vertices with \(C_{\mathrm{nl}}(\mathcal N)>0\)
+such that
+\[
+ V^{1-\varepsilon}C_{\mathrm{lin}}(\mathcal N)
+ \le C_{\mathrm{nl}}(\mathcal N).
+\]
+\end{theorem}
+
+\section{Fitting Certificates}\label{sec:cert}
+
+\subsection{A uniform complement certificate}
+
+For nonnegative integers \(m,k\) and a positive integer \(P\), let
+\(\mathcal V_{m,k}\) be the \(k\)-subsets of \(\{1,\dots,m\}\).
+Join distinct \(S,T\in\mathcal V_{m,k}\) if
+\(\lvert S\cap T\rvert\equiv k\pmod P\). Denote the resulting
+undirected graph by \(G_P(m,k)\).
+A matrix fits a graph if it has diagonal one and is zero on distinct
+nonadjacent pairs. A matrix with diagonal one and zeros on the edges
+of \(G_P(m,k)\) thus fits its complement.
+
+For \(d\ge0\) and \(w_0,\dots,w_d\) in a field \(F\), consider the kernel
+\begin{equation}\label{eq:kernel}
+ K_w(S,T)=\sum_{j=0}^{d} w_j\binom{\lvert S\cap T\rvert}{j}.
+\end{equation}
+Binomial coefficients are computed in the integers before mapping into
+\(F\). For each \(U\subseteq \{1,\dots,m\}\) of size at most \(d\), the
+product \(w_{\lvert U\rvert}\mathbf 1_{\{U\subseteq S\}}
+\mathbf 1_{\{U\subseteq T\}}\) gives a rank-one term or the zero matrix.
+Summing over \(U\) recovers~\eqref{eq:kernel}. This gives a factorization
+through \(\sum_{j=0}^d\binom{m}{j}\) coordinates.
+
+\begin{lemma}\label{lem:comp}
+Let \(m,k\ge0\), let \(P\ge1\) be an integer, and let \(F\) be a
+field of prime characteristic \(q\) with \(\gcd(P,q)=1\).
+Set \(d=\lfloor k/P\rfloor\). There are \(w_0,\ldots,w_d\in F\)
+for which \(K_w(S,S)=1\) for all \(S\in\mathcal V_{m,k}\), and
+\(K_w(S,T)=0\) whenever \(S,T\) are adjacent in \(G_P(m,k)\).
+\end{lemma}
+
+\begin{IEEEproof}
+If \(d=0\), there are no adjacent distinct pairs and the constant
+kernel equal to one suffices. Suppose \(d>0\).
+Take \(Q=q^d>d\). Let \(u\) be the least nonnegative inverse of
+\(P\) modulo \(Q\) and let \(b\) be the least nonnegative residue of
+\(d-uk\) modulo \(Q\). Define the integer-valued function
+\[
+ f(x)=\binom{b+ux}{d},\qquad x\ge0.
+\]
+Modulo the characteristic, the coefficient of \(z^d\) in
+\((1+z)^s\) depends only on \(s\bmod Q\). Indeed,
+\((1+z)^Q=1+z^Q\) in \(F[z]\) and \(d<Q\).
+For \(x=k-jP\) with \(0\le j\le d\) we have
+\(b+ux\equiv d-j\pmod Q\). Hence the value of \(f(x)\) in \(F\) is one
+if \(j=0\) and zero otherwise. These are exactly the diagonal and edge
+values required in the claim.
+
+To express \(f\) in the basis in~\eqref{eq:kernel}, put
+\(A(z)=(1+z)^u-1\). The identity
+\[
+ (1+z)^{b+ux}=(1+z)^b\sum_{j=0}^x\binom{x}{j}A(z)^j
+\]
+holds in \(F[z]\). Since \(A(0)=0\), the coefficient of \(z^d\)
+vanishes in all summands with \(j>d\).
+Thus \(w_j=[z^d](1+z)^b A(z)^j\) for \(0\le j\le d\) gives
+the desired kernel. The proof works for \(q\le d\) as well as \(q>d\).
+\end{IEEEproof}
+
+For use in the selected characteristic, take \(P=p^e\) for a prime
+\(p\) and a nonnegative integer \(e\).
+Put \(d=P-1\) and \(c=d-(k\bmod P)\).
+In characteristic \(p\), the binomial coefficient
+\(\binom{x+c}{d}\) is one when \(x\equiv k\pmod P\)
+and zero for all other residues. This follows by the coefficient
+argument with \(Q=P\), since \(d<P\). The case \(P=1\) gives the
+constant kernel on a complete graph. Taking \(u=1\) and \(b=c\) in
+the coefficient expansion produces a kernel of degree \(P-1\)
+fitting \(G_P(m,k)\) over the selected field.
+This step uses the modular-intersection construction of
+Lubetzky and Stav~\cite{LS09}.
+
+\subsection{A vector-linear lower bound from the factors}
+
+Let \(I\) be a finite message set and \(S_i\subseteq I\) be the
+known set for receiver \(i\in I\).
+A broadcast \(E\) decodes if equality of the two broadcasts and of
+the messages in \(S_i\) implies equality of message \(i\).
+This collision formulation is equivalent to the existence of
+zero-error decoders. On every consistent broadcast and side-information
+pair, the sought message is uniquely defined. The decoder may take
+a fixed value on inconsistent pairs.
+
+\begin{lemma}\label{lem:vector}
+Let \(F\) be a finite field, \(I,B\) finite sets, and \(k,\ell\ge0\)
+integers. Suppose a linear map \(E:(F^k)^I\to F^\ell\) decodes
+with side-information sets \(S_i\subseteq I\).
+Suppose that factors \(u_{ia},v_{aj}\in F\), indexed by
+\(i,j\in I\) and \(a\in B\), satisfy
+\[
+ \sum_{a\in B}u_{ia}v_{ai}=1,\qquad
+ \sum_{a\in B}u_{ia}v_{aj}=0\quad(j\in S_i).
+\]
+Then \(\lvert I\rvert k\le\lvert B\rvert\ell\).
+\end{lemma}
+
+\begin{IEEEproof}
+For each \(a\in B\), define a weighted input by
+\((W_ax)_j=v_{aj}x_j\). The map
+\(
+ x\mapsto (E(W_ax))_{a\in B}
+\)
+is injective. To see this, suppose its value agrees for two tuples
+\(x,y\), and write \(h=x-y\). Linearity gives \(E(W_ah)=0\) for all
+\(a\). For any fixed receiver \(i\), form the tuple
+\(h^{(i)}=\sum_{a\in B}u_{ia}W_ah\). Its broadcast is zero, its
+known messages are zero, and its message at \(i\) equals \(h_i\).
+By decodability applied to \(h^{(i)}\) and the zero tuple, \(h_i=0\).
+This holds for every \(i\), proving injectivity.
+Counting inputs and outputs now gives \(\lvert F\rvert^{\lvert I\rvert k}
+\le \lvert F\rvert^{\lvert B\rvert\ell}\), as required.
+\end{IEEEproof}
+
+\section{The Two-Component Construction}\label{sec:proof}
+
+\subsection{The index instance}
+
+Fix an integer \(a\ge2\), put \(k=a^2\) and \(m=k^2\), and let
+\(N=\binom{m}{k}\) and \(R=\sum_{j=0}^{3a}\binom{m}{j}\).
+For \(p=2,3\), take the largest power \(P_p\) of \(p\) at most
+\(a\) and use \(G_{P_p}(m,k)\). Both the selected and complementary
+degrees for this graph are at most \(3a\), since \(P_p\le a<pP_p\)
+and \(k/P_p<pa\). Pad the factorization of each needed kernel with
+zero terms to obtain \(R\) coordinates. Write \(G\) for the disjoint
+union of the two graphs and put \(n=2N\).
+
+A field matrix \(K\) of rank at most \(R\) that fits one component
+gives a code of at most \(R\) field symbols for one symbol per message.
+Broadcast basis-row evaluations of \(K\) on the message vector.
+Each receiver reconstructs its row evaluation and subtracts the known
+terms to recover its message. To code binary inputs in \(G\), interpret
+each bit as a field element in its own component. Over \(\mathbb F_2\)
+transmit at most \(R\) bits for the first component. Over
+\(\mathbb F_3\) encode each transmitted symbol with two bits for
+at most \(2R\) bits. Their concatenation is a binary zero-error
+broadcast of length at most \(3R\).
+
+Now fix any finite field \(F\) and any vector blocklength \(t\ge1\).
+The characteristic of \(F\) differs from one of \(2,3\).
+Fix the inputs in the other component to zero. This restricts a
+linear encoder for \(G\) to a linear encoder for the chosen component.
+Lemma~\ref{lem:comp} and the incidence factorization give a
+complement-fitting factorization with \(R\) coordinates over \(F\).
+Applying Lemma~\ref{lem:vector} yields \(Nt\le R\ell\) for the
+broadcast length \(\ell\). We obtain
+\begin{equation}\label{eq:indexfinite}
+ \beta(G)\le3R,\qquad \beta_{\mathrm{lin}}(G)\ge \frac{N}{R}.
+\end{equation}
+The infimum in the second inequality therefore retains the
+lower bound even when the field and blocklength vary together.
+
+\subsection{A directed network with one bottleneck}
+
+Use distinct sources \(s_i\) and distinct destinations \(d_i\) for all
+\(n=2N\) vertices of \(G\), and two additional vertices \(u,v\).
+Use the arcs \(s_i\to u\), \(u\to v\), \(v\to d_i\), and
+\(s_j\to d_i\) whenever \(i\) knows \(j\) in \(G\).
+The sessions are \(s_i\) to \(d_i\). All arcs have unit capacity.
+The order consisting of the sources, \(u\), \(v\), and the destinations
+is topological. This is the single-bottleneck realization of index
+coding~\cite{BKL11} with unit-capacity side-information arcs.
+
+Use one-bit source messages and edge words of length \(3R\).
+Each source sends its bit padded with zeros to \(u\) and to any
+directly connected destination. The node \(u\) forms the binary
+index broadcast, padded to length \(3R\), and \(v\) copies this
+word on every outgoing edge. A destination sees all the relevant
+side information and the common broadcast. This attains
+common rate \(1/(3R)\).
+
+For any vector-linear network solution with \(b\) field symbols
+per message and \(t\) per arc, its middle word on \(u\to v\)
+is a linear function of all messages. It is itself an index
+broadcast for \(G\). To verify decodability, compare two assignments
+that agree on the middle word and on receiver \(i\)'s known messages.
+Every arc value entering \(d_i\) is the same for both assignments.
+The side arcs are functions of the corresponding source messages,
+and \(v\) receives only the middle word. Zero-error decoding at
+\(d_i\) forces agreement of message \(i\).
+Apply the lower bound from~\eqref{eq:indexfinite} to this index code
+when \(b>0\), obtaining \(b/t\le R/N\). The case \(b=0\) already
+satisfies the bound. Therefore the network on \(V=4N+2\) vertices
+has
+\begin{equation}\label{eq:networkfinite}
+ C_{\mathrm{nl}}(\mathcal N)\ge\frac{1}{3R},\qquad
+ C_{\mathrm{lin}}(\mathcal N)\le\frac{R}{N}.
+\end{equation}
+Both achievable-rate sets are nonempty since zero is achievable.
+They are bounded since a destination has a finite number of unit
+incoming arcs and no local message. Routing the sessions in
+separate coordinates on the common middle arc gives positive
+linear capacity for these networks.
+
+\subsection{Proofs of the exponents}
+
+We have
+\[
+ N\ge a^{a^2},\qquad
+ R\le(3a+1)m^{3a}\le a^{12a+3}.
+\]
+For the lower bound, \(\binom{m}{k}\ge(m-k+1)^k/k^k\), and
+\(m-k+1\ge ak\) for \(a\ge2\).
+The upper bound uses \(m=a^4\) and \(3a+1\le a^3\).
+Thus, for every \(\delta>0\), we may choose \(a\) arbitrarily
+large with \(18R^2\le N^\delta\). For the given \(\varepsilon>0\)
+choose \(\delta=\min\{\varepsilon,1\}\). Using \(V\le6N\), we get
+\begin{equation}\label{eq:exponent}
+ V^{1-\delta}\frac{R}{N}
+ \le \frac{6R}{N^\delta}
+ \le \frac1{3R}.
+\end{equation}
+Since \(n\le V\) and \(0<\delta\le1\), we have
+\(n^{1-\varepsilon}\le V^{1-\delta}\), and likewise
+\(V^{1-\varepsilon}\le V^{1-\delta}\).
+Choosing \(a\) large enough for the specified minimum order,
+\eqref{eq:indexfinite} and \eqref{eq:exponent} imply
+Theorem~\ref{thm:index}, while \eqref{eq:networkfinite} and
+\eqref{eq:exponent} imply Theorem~\ref{thm:network}. The number
+of network sessions is exactly \(n\) and the number of vertices is
+\(2n+2\).
+
+\section{Discussion}
+
+The uniform complement certificate is what permits one fixed graph to
+test all rival characteristics. A binary and a ternary component
+then suffice for the separation. The converse treats vector coding
+throughout and keeps the edge and message blocklengths free. The
+result compares common rates in directed networks and broadcast
+lengths with symmetric side information. In both cases the
+restriction is linear encoding over a single finite field.
+An encoder allowed to combine different fields across components
+can use the short construction given above.
+
+\paragraph*{Formal verification}
+The two stated separation theorems, the complement-kernel lemma,
+and the weighted-broadcast lower bound were verified in Lean~4.
+Supplementary verification code accompanies the mathematical proofs.
+
+\section*{Acknowledgment}
+This work was carried out by AI agents under human direction. The main results were validated by
+machine-checked Lean~4 proofs or certified numerical computation and were cross-checked by
+independent AI referee agents. No separate human review was performed.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

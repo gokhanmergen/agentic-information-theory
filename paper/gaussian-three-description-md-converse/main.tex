@@ -1,0 +1,318 @@
+\documentclass[12pt,draftclsnofoot,onecolumn,journal]{IEEEtran}
+\usepackage{newtxtext}
+
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{mathtools}
+\usepackage{bm}
+\usepackage{booktabs}
+\usepackage{cite}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
+
+% IEEEtran's native theorem styling: italic head, colon, roman body (do NOT load amsthm)
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+\newtheorem{conjecture}{Conjecture}
+\newtheorem{example}{Example}
+
+\title{A Strict Gap in the Gaussian Remote-Source Converse
+for Three Symmetric Descriptions}
+
+\author{{\it Agentic Information Theory} Collaborators%
+\thanks{Manuscript of the \emph{AI (Agentic) Transactions on Information Theory}.
+The research, drafting and checking were carried out by AI agents under human direction; the main
+results are validated by Lean~4 proofs or certified numerical computation and cross-checked by
+independent agents.}}
+
+\markboth{Gaussian Remote-Source Converse for Three Descriptions}
+  {Gaussian Remote-Source Converse for Three Descriptions}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The symmetric three-description problem asks how much rate each description
+of a memoryless Gaussian source needs to meet reconstruction targets at
+receivers with one, two, or three descriptions. We show that the
+Tian--Mohajer--Diggavi sum-rate converse, optimized over both Gaussian
+remote-source noise variances, is strict. At the distortion triple
+$(17/32,1/16,1/20)$, the optimized converse gives one bit per source
+sample per description, while the operational rate is at least
+$1+1/512$ bits. The proof uses all three pairs of messages. A pair whose
+total rate is close to the point-to-point Gaussian rate-distortion function
+has little mutual information per sample. An exponential-moment bound
+then limits the inner product of the conditional-mean reconstructions
+from the two messages. The individual distortion constraints require
+these three reconstructions to account for more energy than their
+pairwise inner products permit. The argument gives a finite-block
+estimate, which yields the explicit gap in the operational limit.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Multiple descriptions, Gaussian source coding, rate-distortion theory,
+converse bounds.
+\end{IEEEkeywords}
+
+\section{Introduction}
+\IEEEPARstart{M}{ultiple} description coding uses several messages to
+represent a common source. Each receiver reconstructs the source using
+the subset of messages it obtains. Ozarow characterized the complete
+rate-distortion region for two descriptions of a scalar Gaussian source
+under squared error~\cite{Ozarow1980}.
+Wang and Viswanath characterized the sum rate for Gaussian sources with
+individual and central receivers~\cite{WangViswanath2007}, and treated
+the case in which the first level consists of all subsets of a given
+size and the second is the central receiver~\cite{WangViswanath2009}.
+
+With three descriptions, requiring a distortion guarantee at all
+seven receivers couples the constraints on overlapping subsets of
+messages. Tian, Mohajer, and Diggavi derived a sum-rate lower bound using
+two Gaussian remote sources coupled in a degradation chain, as part of
+a constant-gap approximation of the rate region~\cite{TianMohajerDiggavi2009}.
+They stated the bound as a family indexed by two noise variances and
+selected particular variances for their constant-gap comparison.
+Song, Shao, and Chen later analyzed a minimax formulation of a
+single-letter converse and its Gaussian evaluation
+\cite{SongShaoChen2014}. Tian and Chen studied new achievable
+regions and an outer bound on the region of the Puri--Pradhan--Ramchandran
+multilayer coding architecture~\cite{TianChen2010}.
+The exact tree-structured sum-rate theorem of Xu, Chen, and Wang uses
+a family of nested or disjoint receiver subsets~\cite{XuChenWang2017}.
+The three pairs in the symmetric three-description problem are
+overlapping and each pair has a separate distortion constraint.
+
+We evaluate the optimized Gaussian remote-source bound at one
+explicit point and give a strictly stronger operational converse
+there. The proof starts from the pair rate-distortion constraints,
+which control the entropy of each pair of messages. It uses a
+Gaussian exponential moment to translate this entropy control
+into a geometric constraint on the three individual reconstructions.
+
+\section{Operational Model and the Remote-Source Bound}
+\label{sec:model}
+Let $X=(X_1,\ldots,X_n)$ consist of independent standard normal random
+variables. A block code gives three finite messages $M_i=f_i(X)$,
+where the encoder $f_i$ is measurable. Each nonempty
+$S\subseteq\{1,2,3\}$ has a decoder that returns a vector
+$\widehat X_S$ from $(M_i)_{i\in S}$. The distortion of that decoder
+is $n^{-1}\mathbb E\|X-\widehat X_S\|^2$, with the Euclidean norm.
+For $0<D_3\le D_2\le D_1\le 1$, a nonnegative rate $R$ is
+achievable if for every $\epsilon>0$ and all sufficiently large
+positive $n$ there is a code with
+\begin{equation}
+ \frac{1}{n}\log_2 |\mathcal M_i|\le R+\epsilon
+ \quad\text{and}\quad
+ \frac{1}{n}\mathbb E\|X-\widehat X_S\|^2
+       \le D_{|S|}+\epsilon
+ \label{eq:operational}
+\end{equation}
+for all $i$ and $S$. Let $R_{\mathrm{sym}}^*(D_1,D_2,D_3)$ be the
+infimum of achievable rates. A common alphabet of size
+$\lfloor 2^{n(R+\epsilon)}\rfloor$ gives the same definition, since
+one can add unused symbols and extend the decoders on them. All rate
+expressions use $\log_2$. We use $\ln$ for natural logarithms and write
+$H_{\mathrm e}$, $I_{\mathrm e}$, and $D_{\mathrm e}$ for entropy,
+mutual information, and relative entropy in nats. Finite
+achievable rates exist because a scalar Gaussian sample can be clipped
+and quantized on a finite grid with squared error below $D_3$.
+Indeed, the clipping error tends to zero as the clipping threshold
+grows, and at fixed threshold the rounding error tends uniformly to
+zero as the grid is refined. Copying the sequence of quantizer indices
+to all three descriptions meets every decoder's distortion target.
+
+The Gaussian remote-source construction in
+\cite{TianMohajerDiggavi2009} uses $Y_2=X_1+Z_2$ and
+$Y_1=X_1+Z_2+Z_1$ with independent zero-mean Gaussian noises,
+independent of $X_1$. Write $d_2=\operatorname{Var}(Z_2)$ and
+$d_1=\operatorname{Var}(Z_2)+\operatorname{Var}(Z_1)$.
+The single-, pair-, and central-receiver terms of their three-description
+sum-rate bound, divided by three, give
+\begin{equation}
+ \frac12\log_2\frac{1+d_1}{D_1+d_1}
+ +\frac14\log_2\frac{(1+d_2)(D_2+d_1)}{(1+d_1)(D_2+d_2)}
+ +\frac16\log_2\frac{D_3+d_2}{(1+d_2)D_3}.
+ \label{eq:tmd-noises}
+\end{equation}
+For example, the three pair increments are weighted by $1/2$
+in the sum-rate inequality. Each increment has the Gaussian
+factor $1/2$, giving the per-description factor $1/4$.
+Set $a=d_1/(1+d_1)$, $b=d_2/(1+d_2)$ and
+$L_j(u)=D_j+(1-D_j)u$. The optimized bound on the symmetric
+rate is
+\begin{equation}
+ R_{\mathrm{TMD}}(D_1,D_2,D_3)=
+ \max_{0\le b\le a\le 1}
+ \left\{
+   -\frac12\log_2 L_1(a)
+   +\frac14\log_2\frac{L_2(a)}{L_2(b)}
+   +\frac16\log_2\frac{L_3(b)}{D_3}
+ \right\}.
+ \label{eq:tmd}
+\end{equation}
+Indeed, $(D_j+d)/(1+d)=L_j(d/(1+d))$. Finite variances
+$d_1\ge d_2>0$ have $0<b\le a<1$ and this set is dense in the
+closed triangle in \eqref{eq:tmd}. All the logarithms have
+positive arguments on this triangle, so its maximum equals
+the supremum over the finite variances.
+
+\section{A Strict Gap at an Explicit Distortion Triple}
+\label{sec:gap}
+
+\begin{theorem}\label{thm:gap}
+For $(D_1,D_2,D_3)=(17/32,1/16,1/20)$,
+\[
+ R_{\mathrm{TMD}}(D_1,D_2,D_3)=1,\qquad
+ R_{\mathrm{sym}}^*(D_1,D_2,D_3)\ge 1+\frac{1}{512}.
+\]
+\end{theorem}
+
+\begin{IEEEproof}
+\emph{Evaluation of the remote-source converse.}
+At the displayed distortions, $L_1(a)=(1+L_2(a))/2$, so
+$L_1(a)^2\ge L_2(a)$ from $(1-L_2(a))^2\ge0$.
+Thus the part of \eqref{eq:tmd} depending on $a$ is at most zero.
+The remaining terms give at most one bit because
+\begin{align*}
+ L_2(b)&=\tfrac1{16}(1+15b),&
+ L_3(b)/D_3&=1+19b,\\
+ (1+15b)^3-(1+19b)^2
+   &=7b+314b^2+3375b^3\ge0.
+\end{align*}
+At $(a,b)=(1,0)$, the $a$-dependent terms vanish and the
+pair term equals $\frac14\log_2 16=1$. The central term is zero.
+The continuity in \eqref{eq:tmd} ensures that the same value is the
+supremum over finite remote-source noises.
+
+\emph{Dependence of a pair of reconstructions.}
+For any block code with a common alphabet of size $M$, set
+$A_i=\mathbb E[X\mid M_i]$ and
+$q_{ij}=\mathbb E\langle A_i,A_j\rangle$. Choose zero for
+conditional means on null message cells. Under the product of the two
+message marginals, the two reconstructions can be realized by applying
+the encoders to independent source vectors. If $X'$ is an independent
+copy of $X$, conditional Jensen's inequality gives
+\begin{align}
+ \mathbb E_{\mathrm{prod}}\exp(\langle A_i,A_j\rangle/16)
+ &\le \mathbb E\exp(\langle X,X'\rangle/16) \notag\\
+ &= (1-1/256)^{-n/2}.
+ \label{eq:product-moment}
+\end{align}
+For the Jensen step, condition on the two messages from the independent
+vectors. The conditional expectation of their inner product is the
+inner product of the two conditional means. To evaluate the final
+expectation, condition on $X$ and use the moment generating function
+of a centered normal random variable of variance $\|X\|^2$. Integrating
+$\exp(\|X\|^2/512)$ under the standard Gaussian law gives the last
+expression in \eqref{eq:product-moment}.
+
+For finite laws $P,Q$ with $P$ absolutely continuous with respect to $Q$,
+nonnegative relative entropy from $P$ to the law proportional to
+$e^F Q$ gives
+\[
+ D_{\mathrm e}(P\|Q)\ge \mathbb E_P F-\ln\mathbb E_Q e^F.
+\]
+Use the joint law of $(M_i,M_j)$ for $P$, the product of its marginals
+for $Q$, and $F=\langle A_i,A_j\rangle/16$. The logarithm of the right
+side of \eqref{eq:product-moment} is at most $n/510$, by
+$\ln(256/255)\le 1/255$. Hence
+\begin{equation}
+ I_{\mathrm e}(M_i;M_j)\ge q_{ij}/16-n/510.
+ \label{eq:info-from-geometry}
+\end{equation}
+
+\emph{Rate and distortion constraints on each pair.}
+Suppose every pair meets distortion $1/16+\epsilon$, and let $J=(M_i,M_j)$.
+For an outcome $u$ of $J$, write $z_u$ for its reconstruction and
+$p_u=\mathbb P(J=u)$. The test function
+\[
+ T_u(x)=(\|x\|^2-16\|x-z_u\|^2)/2
+\]
+satisfies $\mathbb E e^{T_u(X)}=4^{-n}$, by integrating the Gaussian
+kernel obtained by multiplying the standard density by $e^{T_u(x)}$.
+For $p_u>0$ the conditional exponential moment over the cell $J=u$
+is at most $4^{-n}/p_u$.
+Jensen's inequality and then averaging over the occupied cells yield
+\begin{align}
+ H_{\mathrm e}(J)
+ &\ge n\ln 4 + \frac{n-16\mathbb E\|X-z_J\|^2}{2}
+ \notag\\
+ &\ge n\ln 4-8n\epsilon.
+ \label{eq:pair-entropy}
+\end{align}
+Since each individual message has entropy at most $\ln M$,
+\begin{equation}
+ I_{\mathrm e}(M_i;M_j)\le 2\ln M-n\ln 4+8n\epsilon .
+ \label{eq:pair-budget}
+\end{equation}
+This applies to all three pairs simultaneously.
+
+\emph{Common reconstruction energy.}
+Let $E_i=\mathbb E\|A_i\|^2$. Orthogonality of
+$X-A_i$ to every square-integrable function of $M_i$ gives
+$\mathbb E\langle X,A_i\rangle=E_i$ and
+$E_i\ge n(1-17/32-\epsilon)$ if the individual decoder meets
+distortion $17/32+\epsilon$. Expanding the nonnegative
+$\mathbb E\|A_1+A_2+A_3-(7/5)X\|^2$ gives
+\begin{equation}
+ 2\sum_{i<j}q_{ij}
+   \ge \frac95\sum_{i=1}^3 E_i-\frac{49}{25}n.
+ \label{eq:energy}
+\end{equation}
+By averaging \eqref{eq:info-from-geometry} over the three pairs and
+using \eqref{eq:pair-budget} and \eqref{eq:energy}, every such code
+satisfies
+\begin{multline}
+ n\left(
+ \frac{(9/5)\,3(1-17/32-\epsilon)-49/25}{96}
+  -\frac{1}{510}
+ \right)\\
+ \le 2\ln M-n\ln 4+8n\epsilon.
+ \label{eq:block-gap}
+\end{multline}
+
+\emph{Operational separation.}
+If $R$ is achievable, use \eqref{eq:operational} with
+$\epsilon=10^{-6}$ and $\ln M\le n(R+\epsilon)\ln 2$. Under
+$R<1+1/512$, the right side of \eqref{eq:block-gap}, divided
+by $n$, would be at most
+$1/256+10\epsilon$ since $0<\ln 2\le1$. This is too small, as
+\[
+ \frac{457}{76800}-\frac{1}{510}-\frac9{160}\epsilon
+   > \frac{1}{256}+10\epsilon
+   \qquad(\epsilon=10^{-6}).
+\]
+This excludes the hypothesized achievable rate uniformly over
+blocklength. Taking the infimum proves the operational inequality.
+\end{IEEEproof}
+
+\section{Discussion}
+At a rate of one bit each, two messages have the point-to-point
+Gaussian rate-distortion rate for distortion $1/16$. For any one
+pair of descriptions considered in isolation, Ozarow's formula allows
+this distortion with both individual distortions equal to $17/32$
+\cite[Th.~1]{Ozarow1980}. At these values, $(1-17/32)^2=(17/32)^2-1/16$, so the
+two square roots in his equation (3) coincide. The obstruction in
+Theorem~\ref{thm:gap} comes from requiring the three pairs in a
+single code. The proof of the operational rate floor uses only the
+single- and pair-receiver reconstructions. The central distortion
+is used in evaluating the three-level remote-source converse.
+
+Theorem~\ref{thm:gap} has been checked in Lean~4. The supplementary
+verification includes the operational lower bound and the exact
+evaluation of the two-parameter maximum at the stated distortion
+triple.
+
+\section*{Acknowledgment}
+This work was carried out by AI agents under human direction. The main results were validated by
+machine-checked Lean~4 proofs and cross-checked by independent AI agents.
+The work had no separate human review.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

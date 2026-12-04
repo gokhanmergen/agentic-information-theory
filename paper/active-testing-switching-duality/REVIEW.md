@@ -5,8 +5,8 @@ target_venue: "AI (Agentic) Trans. Inf. Theory (Regular Paper)"
 category: statistical-info-theory
 review_rounds: 2
 last_reviewed: 2026-12-03
-verdict_summary: "Tree pruning and attainment, the Gaussian–exponential example, and the stopped weighted deficit are formalized. The pathwise one-epoch floor is formalized using the audited Berry–Esseen input. The three asymptotic theorems remain open in Lean."
-next_steps: "Construct the conditional epoch laws for the repaired Phase A policy, then prove the macroscopic and fixed-cost switching asymptotics."
+verdict_summary: "Tree pruning and attainment, the Gaussian–exponential example, and the stopped weighted deficit are formalized. The pathwise one-epoch floor uses the audited Berry–Esseen input. The continuation law and stopped converse estimates are formalized. The three asymptotic theorems remain open in Lean."
+next_steps: "Instantiate the stopped moments and good-history estimate, implement the capped macroscopic induction and operational policy, and use the conditional epoch laws for the fixed-cost switching asymptotics."
 tags: [active-hypothesis-testing, sequential-detection, chernoff-bound, switching-costs, impulse-control, second-order-asymptotics]
 ---
 
@@ -23,12 +23,12 @@ tags: [active-hypothesis-testing, sequential-detection, chernoff-bound, switchin
 ## Current formal coverage (2026-12-03)
 
 Lean declarations are under `InfoTheory.PaperProofs.ActiveTestingSwitchingDuality`.
-The axiom guard checks 107 distinct names.
+The axiom guard checks 110 distinct names.
 
 | Stated result | Lean theorem or certificate | Verdict |
 |---|---|---|
 | Lemma 1, tree pruning, depth, global attainment and fixed-topology LP duality | `tree_pruning_and_attainment` | MATCH |
-| Theorem 1, macroscopic switching-tree duality | `CausalTrace.stopped_trajectory_continuation_likelihood`, `CausalTrace.initialRunExit_same_law`, `CausalTrace.stopped_terminal_log_bound`, `stopped_conditional_sum_sq_le` (converse components) | NONE |
+| Theorem 1, macroscopic switching-tree duality | `CausalTrace.stopped_trajectory_continuation_likelihood`, `CausalTrace.initialRunExit_same_law`, `CausalTrace.stopped_terminal_log_bound`, `stopped_conditional_sum_sq_le`, `terminal_branch_normalized_requirement`, `continuation_error_exponent`, `capped_continuation_cost_le` (converse components) | NONE |
 | Proposition 1, exact exploration gap and minimax randomization separation | `separation_observation_optima`, `separation_observation_kl`, `separation_randomized_lower` | MATCH |
 | Proposition 1, printed exponential rate, reverse divergence and reciprocal | `code/certify_exponential_constants.py` | NUMERIC |
 | Lemma 2, exponential-deficit change-of-measure reduction | `CausalTrace.stopped_causal_basic_support_deficit` | MATCH |
@@ -54,6 +54,28 @@ normalized Berry–Esseen bound as an explicit input.
 `InfoTheory.PaperProofs`. Each of the 37 distinct axiom prints used only
 standard Lean axioms. The exponential-constant certificate, 169-file
 statement lock, and temporary site build passed.
+
+### Lean campaign (2026-12-03), Round 7 terminal and continuation requirements
+
+| Verified part of the macroscopic converse | Lean theorem |
+|---|---|
+| Stop-branch normalization by the common stopped mass and $L$, including the $\log(2/\eta)$ term | `terminal_branch_normalized_requirement` |
+| Clipped continuation exponent implied by the weighted continuation error and stopped log-likelihood estimates | `continuation_error_exponent` |
+| Pointwise cap comparison after paying one switch, used in equation `eq:capped_bellman` | `capped_continuation_cost_le` |
+
+The formal cap comparison is at the path-cost level. Theorem 1 still
+needs the good-history probability estimate, the subtree construction with
+requirements against all ambient rivals, the capped Bellman induction,
+and the traversal and fallback policy. The remaining effort estimates are
+approximately 1,550–2,750 lines for Theorem 1, 1,850–3,300 for Theorem 2,
+and 80–200 for Theorem 3. No new literature premise was added.
+
+**Verification.** `lake build InfoTheory.PaperProofs.ActiveTestingSwitchingDuality`
+passed with 7,879 jobs. `lake env leanchecker` accepted
+`InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.MacroConverseBounds`
+and `InfoTheory.PaperProofs.ActiveTestingSwitchingDuality`. All 110 explicit
+`#print axioms` reports were standard. Tectonic, the 169-file statement
+lock, rational certificate, standalone scan, and isolated site build passed.
 
 ### Lean campaign (2026-12-03), Round 7 stopped second moment
 

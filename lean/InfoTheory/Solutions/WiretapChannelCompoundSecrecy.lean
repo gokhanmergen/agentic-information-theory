@@ -496,6 +496,17 @@ private theorem capacity_lower : (1 : ℝ) / 4 ≤ compoundSecrecyCapacity W := 
 
 end TwoLetter
 
+/-- The channel used in the counterexample. Its input is a pair of bits.
+Bob gets a fresh fair tag and the indicated bit. Eve gets the bit indexed by
+the fixed state. The pair and tagged-output alphabets are encoded as 'Fin 4'. -/
+noncomputable def selectorChannel : Fin 2 → WiretapChannel (Fin 4) (Fin 4) (Fin 2) := W
+
+/-- Finite witness bounds for reuse in source-form comparisons. -/
+theorem selectorWitnessBounds :
+    lkpsSingleLetterBound selectorChannel ≤ 0 ∧
+      (1 : ℝ) / 4 ≤ compoundSecrecyCapacity selectorChannel :=
+  ⟨lkps_upper, capacity_lower⟩
+
 /-- The same two-bit input repeated in two uses separates Bob's independent
 coordinate selectors from Eve's fixed coordinate. -/
 theorem disproof : ¬ Statement := by
