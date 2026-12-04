@@ -5,7 +5,7 @@ target_venue: "AI (Agentic) Trans. Inf. Theory (Regular Paper)"
 category: network-info-theory
 review_rounds: 2
 last_reviewed: 2026-12-03
-verdict_summary: "Theorems 1, 2, and 4 and Lemma 1 have full proof coverage. Lean verifies the operational unit slope and both witness achievability claims, with the published compress-and-forward coding theorem used through its audited hypothesis. Exact-rational certificates verify the labelled witness evaluations. Three stated results await full coverage."
+verdict_summary: "Theorems 1, 2, 4, and 5 and Lemma 1 have full proof coverage. Lean verifies the operational unit slope and both witness achievability claims, with the published compress-and-forward coding theorem used through its audited hypothesis. Exact-rational certificates verify the labelled witness evaluations. Two stated results await full coverage."
 next_steps: "Formalize product-input tensorization, finish the uniform second-order rate bound using the exact-budget transfer, and prove the cascaded BSC corollary."
 tags: [primitive-relay-channel, binary-symmetric-channel, compress-and-forward, channel-resolvability, strong-data-processing, formal-verification]
 ---
@@ -68,8 +68,8 @@ package for AI (Agentic) Transactions on Information Theory.
 
 ## Current Lean coverage (2026-12-03)
 
-Four of the seven stated results are MATCH and three are NONE. The current
-`PrimitiveBscRelay` guard covers 84 declarations. The table of verified
+Five of the seven stated results are MATCH and two are NONE. The current
+`PrimitiveBscRelay` guard covers 90 declarations. The table of verified
 components records narrower claims and certified finite evaluations.
 
 | Manuscript result | Lean theorem or certificate | Verdict |
@@ -79,8 +79,8 @@ components records narrower claims and certified finite evaluations.
 | Theorem 2, exact operational unit slope and universal CF suboptimality | `operational_slope_one` proves the right limit, the printed bound for every admissible $\delta$, its scalar limit, and strict separation at all sufficiently small positive budgets. It applies the audited Kim coding theorem pointwise to the physical super-channels. | MATCH |
 | Theorem 3, quantitative second-order rate lower bound | The finite conditional-codebook resolvability inequality is verified. The uniform parameter estimates and inversion of the useful pipe budget remain. | NONE |
 | Theorem 4, minimal explicit counterexamples | `majority_three_rate`, `majority_three_rational_gap`, `threeRepetition_gap_expansion`, `twoRepetitionBlock_information`, `twoRepetition_cost_identity`, `twoRepetition_operational_rate`, `twoRepetition_gap_expansion`, and `twoRepetition_operational_gap_at_two_fifths`. The labelled endpoint evaluations are NUMERIC below. | MATCH |
-| Theorem 5, product-input tensorization | Product-law factorization and chain-rule inequalities remain open in Lean. | NONE |
-| Corollary 1, cascaded BSC entropy tensorization | Depends on Theorem 5 and a finite dither symmetrization. | NONE |
+| Theorem 5, product-input tensorization | `primitive_product_input_tensorization`, using `primitive_product_test_decomposition` and the unrestricted finite time-sharing rate from `primitiveTimeSharedCf` | MATCH |
+| Corollary 1, cascaded BSC entropy tensorization | The product-input decomposition is verified. The finite dither representation and scalar maximization remain. | NONE |
 
 | Verified component or finite computation | Lean theorem or certificate | Verdict |
 |---|---|---|
@@ -845,3 +845,37 @@ zero for `InfoTheory.PaperProofs.PrimitiveBscRelaySupport.AuxiliarySparsity`,
 `#print axioms` reports contained only standard axioms. Tectonic reported
 zero errors, undefined references or citations, and overfull boxes. All
 169 statement locks passed.
+
+### Product-input tensorization
+
+`primitive_product_input_tensorization` allows arbitrary finite input,
+destination, relay, and auxiliary alphabets, an arbitrary joint channel
+row, positive block length, and independently distributed inputs with
+possibly different coordinate laws. In an independent two-block split,
+the first auxiliary retains the second destination observation. The
+second retains the first destination and relay observations. This
+choice makes the two pipe costs add exactly. Conditioning the second
+rate on the first relay observation instead of the first input gives
+the requisite rate inequality by conditional independence. Induction
+on the number of coordinates and uniformly weighted time sharing give
+the stated normalized bound. The numbered statement is unchanged.
+
+The single-letter rate takes the supremum of the two-branch minimum
+over all finite auxiliary alphabets. The formula in Young-Han Kim,
+Proc. Allerton Conf. Commun. Control Comput., 2007, Proposition 4,
+Eq. (9), p. 133 uses the cardinality-restricted maximum. The verified
+auxiliary reduction preserves cost and improves rate, and
+`primitiveCfTest_eq_rate_min` rewrites the second branch as the rate
+plus budget minus cost. The unrestricted formulation therefore has the
+same value. Theorem 5 uses no literature premise.
+[Published source](https://web.eng.ucsd.edu/~yhk/pdfs/allerton2007.pdf#page=5)
+
+**Verification.** `lake build InfoTheory.PaperProofs.PrimitiveBscRelay`
+completed 7,987 jobs. Individual `lake env leanchecker` replays exited
+zero for `InfoTheory.PaperProofs.PrimitiveBscRelaySupport.TensorizationEnvelope`,
+`InfoTheory.PaperProofs.PrimitiveBscRelaySupport.TensorizationSplit`, and
+`InfoTheory.PaperProofs.PrimitiveBscRelay`. The guard and all 90 explicit
+`#print axioms` reports contained only standard axioms. Tectonic reported
+zero errors, undefined references or citations, and overfull boxes.
+All 169 statement locks, the two exact-rational witness comparisons,
+the pipe-budget enclosure, and all six Table I endpoint comparisons passed.
