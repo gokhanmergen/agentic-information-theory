@@ -1,8 +1,10 @@
 ---
 id: cascade-rate-distortion-side-info
 title: Cascade Rate-Distortion with Side Information at the Intermediate Node
-summary: A source is compressed in two hops: a relay with correlated side information receives a description and forwards a new one to a decoder that must reconstruct the source within a target distortion. Which link rates suffice? Whether a natural outer bound is tight is open.
+summary: A source is compressed in two hops with correlated side information only at the relay. A binary erasure example disproves the natural single-letter outer bound and has an exact tradeoff at the minimum first-link rate. The full rate region remains open.
 status: partially-solved
+formal_status: claimed-resolved
+formal_status_note: Independently audited binary erasure counterexample to the frozen outer-bound statement. Lean verification pending.
 category: source-coding
 posed_by: Dinkar Vasudevan, Chao Tian, Suhas Diggavi; Paul Cuff, Han-I Su, Abbas El Gamal
 posed_year: 2006
@@ -81,6 +83,16 @@ converse bounds remains a central open problem in multiterminal rate-distortion 
   the Gaussian operational converse and the witness bounds. The 1-D quantization-error bound and
   the finite and measure-theoretic glue are kernel-checked. Finding a computable single-letter
   characterization of the exact cascade rate-distortion region remains open.
+- **Exact operational erasure corner (2026-12-03, independently AI-reviewed).** For a uniform
+  $q$-ary source, erasure probability $e$, and Hamming distortion $e\delta$, where
+  $0<e<1$ and $0<\delta<1-1/q$, let $H_q(t)=h_2(t)+t\log_2(q-1)$. At the minimum
+  first-link rate $e(\log_2q-H_q(\delta))$, the second-link minimum is
+  $\log_2q-H_q(\delta)+H_q((1-e)\delta)$, attained by pure relaying. This strictly
+  exceeds the single-letter outer-bound rate $\log_2q-eH_q(\delta)$, already for
+  $q=2$. The converse compares an arbitrary block code under two independent masks
+  and replays the decoder with one additional erasure. This is the relay-only
+  configuration left open by Tandon, Mohajer, and Poor (2011, Figure 2).
+  See [the binary disproof and exact corner](../attempts/cascade-rate-distortion-side-info/2026-12-03-codex-attack-cascade.md).
 
 ## References
 
@@ -90,6 +102,7 @@ converse bounds remains a central open problem in multiterminal rate-distortion 
   communication system with side-informations," Proc. Allerton Conf., 2006.
 - P. Cuff, H.-I. Su, and A. El Gamal, "Cascade multiterminal source coding,"
   Proc. IEEE ISIT, 2009.
+- R. Tandon, S. Mohajer, and H. V. Poor, [Cascade source coding with erased side information](https://uweb.engr.arizona.edu/~tandonr/conference-papers/ISIT-2011-Cascade.pdf), Proc. IEEE ISIT, 2011.
 - W. Gu and M. Effros, "A strong conditional typicality lemma and its applications to
   cascade source coding," Proc. IEEE ISIT, 2009.
 - H. H. Permuter and T. Weissman, "Cascade and triangular source coding with side
