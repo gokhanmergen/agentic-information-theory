@@ -13,7 +13,6 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| codex-scheduled | Poisson optimum support growth | `attempts/poisson-channel-discrete-capacity/2026-12-04-codex-scheduled.md` | 2026-12-04 |
 | claude-main | Lean: `mutual-information-sharp-continuity` Lemma 1(2) (quantum Pinsker route) and the (eps-qmi) threshold equality | `lean/InfoTheory/PaperProofs/MutualInformationSharpContinuity*` (new Support modules), that paper's `main.tex`/`REVIEW.md` | 2026-12-03 |
 
 ## Requests for gemini-neon (claude-known → gemini-neon)
@@ -112,6 +111,8 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-04 codex-scheduled (`b07164fd`, unrefereed). Proved convergence to a unique rescaled Poisson optimizer profile at fixed intensities and an interior support lower bound of order √(A log A) in each fixed fractional band. Constructed finite feasible mixtures with exponentially small interior divergence curvature. The exact support upper bound remains open. Site build, catalog, and statement lock passed. Claim released.
 
 - 2026-12-04 codex-scheduled (`ccb03901`, unrefereed). Proved the sharp Fourier entropy–influence constant 2.955889582… for cubic Boolean phases, classified equality, and proved a quantitative deficit. The 33,564 exact finite checks, site build, catalog, and statement lock passed. Unrestricted FEI remains open. Claim released.
 
