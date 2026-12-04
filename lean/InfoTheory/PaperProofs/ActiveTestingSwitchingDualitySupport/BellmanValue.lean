@@ -127,6 +127,99 @@ theorem cappedRequiredTreeValue_le_switch
   simpa [add_sub_cancel_right] using
     (capped_continuation_cost_le (J := j) (r := (r:ℝ)+1) (costFloor := floor) hp')
 
+/-- Restrict a feasible tree to some routes without dropping any of the
+rivals for those routes. -/
+def RequiredTree.restrictRoutes {J : Type*} (t : RequiredTree hyp D a g)
+    (includeRoute : J → I) : RequiredTree (hyp ∘ includeRoute) D a
+      (fun j r => g (includeRoute j) r) where
+  topology := {
+    action := t.topology.action
+    path := t.topology.path ∘ includeRoute
+    root := fun j => t.topology.root (includeRoute j)
+    initial := t.topology.initial
+    simple := fun j => t.topology.simple (includeRoute j)
+    ancestry := fun i j => t.topology.ancestry (includeRoute i) (includeRoute j)
+    leaf := fun i j => t.topology.leaf (includeRoute i) (includeRoute j) }
+  dwell := t.dwell
+  nonnegative := t.nonnegative
+  observable := fun i j => t.observable (includeRoute i) (includeRoute j)
+  feasible := fun i => t.feasible (includeRoute i)
+
+/-- Splitting into observational classes at the initial action is free.
+Restricting a full tree and gluing class trees prove both inequalities. -/
+theorem requiredTreeValue_initial_partition
+    (classOf : I → Q) [∀ q, Fintype {i // classOf i = q}]
+    (hsep : ∀ i j, classOf i ≠ classOf j → 0 < D a (hyp i) (hyp j))
+    (hg : ∀ i j, 0 ≤ g i j) (hne : Nonempty (RequiredTree hyp D a g))
+    (prior : H → ℝ) (hp : ∀ i, 0 ≤ prior i) (s : A → ℝ) (c : A → A → ℝ) (κ : ℝ)
+    (hs : ∀ b, 0 ≤ s b) (hc : ∀ b b', 0 ≤ c b b') (hκ : 0 ≤ κ)
+    (haa : c a a = 0) :
+    requiredTreeValue prior s c κ hyp D a g =
+      ∑ q, requiredTreeValue prior s c κ (fun i : {i // classOf i = q} => hyp i.val)
+        D a (fun i j => g i.val j) := by
+  obtain ⟨t₀⟩ := hne
+  apply le_antisymm
+  · have hsub q : Nonempty (RequiredTree (fun i : {i // classOf i = q} => hyp i.val) D a
+        (fun i j => max (g i.val j - 0*D a (hyp i.val) j) 0)) := by
+      simp only [zero_mul, sub_zero, max_eq_left (hg _ _)]
+      exact ⟨t₀.restrictRoutes Subtype.val⟩
+    have h := requiredTreeValue_le_switch (a := a) (b := a) classOf 0 le_rfl hsep
+      hsub prior hp s c κ hs hc hκ haa
+    simpa only [zero_mul,sub_zero,max_eq_left (hg _ _),haa,mul_zero,add_zero,zero_add] using h
+  · unfold requiredTreeValue
+    apply le_csInf ⟨_, mem_range_self t₀⟩
+    rintro _ ⟨t,rfl⟩
+    change _ ≤ ∑ i, prior (hyp i)*t.cost s c κ i
+    rw [← sum_classes classOf (fun i => prior (hyp i)*t.cost s c κ i)]
+    apply Finset.sum_le_sum
+    intro q _
+    have hbelow : BddBelow (range fun u : RequiredTree (fun i : {i // classOf i = q} => hyp i.val)
+        D a (fun i j => g i.val j) => ∑ i, prior (hyp i.val)*u.cost s c κ i) := by
+      refine ⟨0, ?_⟩
+      rintro _ ⟨v,rfl⟩
+      exact Finset.sum_nonneg fun i _ => mul_nonneg (hp _) (v.cost_nonneg hs hc hκ i)
+    exact csInf_le hbelow (mem_range_self (t.restrictRoutes Subtype.val))
+
+/-- With enough cap to realize the initial class values, a uniform
+multiplicative slack in the KL requirements loses at most the same
+fraction of the full value. -/
+theorem cappedRequiredTreeValue_initial_partition_ge
+    (classOf : I → Q) [∀ q, Fintype {i // classOf i = q}]
+    (hsep : ∀ i j, classOf i ≠ classOf j → 0 < D a (hyp i) (hyp j))
+    (hg : ∀ i j, 0 ≤ g i j) (hne : Nonempty (RequiredTree hyp D a g))
+    (prior : H → ℝ) (hp : ∀ i, 0 ≤ prior i) (s : A → ℝ) (c : A → A → ℝ) (κ : ℝ)
+    (hs : ∀ b, 0 ≤ s b) (hc : ∀ b b', 0 ≤ c b b') (hκ : 0 ≤ κ) (haa : c a a = 0)
+    {γ pmin cap : ℝ} (hγ : 0 < γ) (hγ₁ : γ ≤ 1) (hcap : 0 ≤ cap)
+    (hpmin : ∀ i, pmin ≤ prior (hyp i))
+    (hLarge : ∀ q, requiredTreeValue prior s c κ (fun i : {i // classOf i = q} => hyp i.val)
+      D a (fun i j => g i.val j) ≤ pmin*cap) :
+    γ*requiredTreeValue prior s c κ hyp D a g ≤
+      ∑ q, cappedRequiredTreeValue prior s c κ (fun i : {i // classOf i = q} => hyp i.val)
+        D a (fun i j => γ*g i.val j) cap := by
+  rw [requiredTreeValue_initial_partition classOf hsep hg hne prior hp s c κ hs hc hκ haa,
+    Finset.mul_sum]
+  apply Finset.sum_le_sum
+  intro q _
+  obtain ⟨t⟩ := hne
+  let w := t.restrictRoutes (Subtype.val : {i // classOf i = q} → I)
+  let w' : RequiredTree (fun i : {i // classOf i = q} => hyp i.val) D a
+      (fun i j => γ*g i.val j) := {
+    topology := w.topology
+    dwell := w.dwell
+    nonnegative := w.nonnegative
+    observable := w.observable
+    feasible := fun i j h => (mul_le_of_le_one_left (hg _ _) hγ₁).trans (w.feasible i j h) }
+  have hm := requiredTreeValue_mono prior s c κ hp hs hc hκ
+    (fun (i : {i // classOf i = q}) j => mul_le_of_le_one_left (hg i.val j) hγ₁) ⟨w⟩
+  let h (i : {i // classOf i = q}) := hyp i.val
+  let req (i : {i // classOf i = q}) (j : H) := g i.val j
+  have hscaled : Nonempty (RequiredTree h D a (fun i j => γ * req i j)) := ⟨w'⟩
+  have heq := cappedRequiredTreeValue_eq_value prior s c κ hp hs hc hκ hcap
+    (fun i : {i // classOf i = q} => hpmin i.val) (hm.trans (hLarge q)) hscaled
+  change _ ≤ cappedRequiredTreeValue prior s c κ h D a (fun i j => γ * req i j) cap
+  rw [heq]
+  exact requiredTreeValue_scale prior s c κ hp hs hc hκ hγ hγ₁ hscaled
+
 end
 
 end InfoTheory.PaperProofs.ActiveTestingSwitchingDuality
