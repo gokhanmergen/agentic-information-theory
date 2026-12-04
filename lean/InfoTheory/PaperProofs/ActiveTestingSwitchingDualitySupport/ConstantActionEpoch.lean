@@ -9,7 +9,7 @@ open scoped ENNReal ProbabilityTheory Function
 
 namespace InfoTheory.PaperProofs.ActiveTestingSwitchingDuality
 
-private theorem restrict_compProd_left {U V : Type*} [MeasurableSpace U] [MeasurableSpace V]
+theorem restrict_compProd_left {U V : Type*} [MeasurableSpace U] [MeasurableSpace V]
     (μ : Measure U) [SFinite μ] (K : Kernel U V) [IsSFiniteKernel K]
     {E : Set U} (hE : MeasurableSet E) :
     (μ ⊗ₘ K).restrict (E ×ˢ Set.univ) = μ.restrict E ⊗ₘ K := by

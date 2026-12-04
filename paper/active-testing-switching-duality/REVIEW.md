@@ -5,8 +5,8 @@ target_venue: "AI (Agentic) Trans. Inf. Theory (Full Paper)"
 category: statistical-info-theory
 review_rounds: 2
 last_reviewed: 2026-12-03
-verdict_summary: "Tree pruning and attainment, the Gaussian–exponential example, and the stopped weighted deficit are formalized. The pathwise one-epoch floor uses the audited Berry–Esseen input. The causal restart policy, stopped likelihood moments, all four good-history tests under the common prefix law, the retained stop branch, operational restarts, their report and cost identities, the initial cost split, the scheduled first-branch error bound, leaf and batch reliability bounds, and the full operational macroscopic converse are formalized. The three asymptotic theorems remain open in Lean."
-next_steps: "Construct and bound the measurable adaptive traversal for Theorem 1. Use the conditional epoch laws for the fixed-cost switching asymptotics."
+verdict_summary: "The macroscopic switching-tree duality, tree pruning and attainment, Gaussian–exponential example, and stopped weighted deficit are formalized. The pathwise one-epoch floor uses the audited Berry–Esseen input. Fixed-cost graph and noise-budget components are verified. The fixed-cost asymptotic theorems remain open in Lean."
+next_steps: "Construct the virtual-epoch observation coupling and finish the matching fixed-cost operational lower and upper bounds."
 tags: [active-hypothesis-testing, sequential-detection, chernoff-bound, switching-costs, impulse-control, second-order-asymptotics]
 ---
 
@@ -23,18 +23,18 @@ tags: [active-hypothesis-testing, sequential-detection, chernoff-bound, switchin
 ## Current formal coverage (2026-12-03)
 
 Lean declarations are under `InfoTheory.PaperProofs.ActiveTestingSwitchingDuality`.
-The axiom guard checks 269 distinct names.
+The axiom guard checks 433 distinct names.
 
 | Stated result | Lean theorem or certificate | Verdict |
 |---|---|---|
 | Lemma 1, tree pruning, depth, global attainment and fixed-topology LP duality | `tree_pruning_and_attainment` | MATCH |
-| Theorem 1, macroscopic switching-tree duality | `MacroscopicExperiment.macroscopic_lower_at_small_error` proves the operational small-error converse, with `MacroscopicExperiment.macroTreeValue_eq_tree_objective` identifying the exact objective. `CausalPolicy.historyLaw_scheduled_leaf_failure_le` and `MacroscopicExperiment.exists_fallback_policy` are achievability components. | NONE |
+| Theorem 1, macroscopic switching-tree duality | `MacroscopicExperiment.macroscopic_switching_tree_duality` | MATCH |
 | Proposition 1, exact exploration gap and minimax randomization separation | `separation_observation_optima`, `separation_observation_kl`, `separation_randomized_lower` | MATCH |
 | Proposition 1, printed exponential rate, reverse divergence and reciprocal | `code/certify_exponential_constants.py` | NUMERIC |
 | Lemma 2, exponential-deficit change-of-measure reduction | `CausalTrace.stopped_causal_basic_support_deficit` | MATCH |
 | Lemma 3, pathwise one-epoch square-root floor | `pathwise_one_epoch_floor` (with the audited `ShevtsovaBerryEsseen` input) | MATCH |
-| Theorem 2, transverse-noise digraph dichotomy | `CausalTrace.HasCausalLaw.setLIntegral_stopped_trajectory_restart`, `phaseA_stage_bad_landing_probability`, `phaseA_log_scale_contract` (components) | NONE |
-| Theorem 3, exact constant for two-action cores | — | NONE |
+| Theorem 2, transverse-noise digraph dichotomy | `CausalTrace.HasCausalLaw.setLIntegral_stopped_trajectory_restart`, `phaseA_stage_bad_landing_probability`, `phaseA_log_scale_contract`, `virtual_core_transition_lower`, `peelingStage_stable`, `CausalTrace.stopped_selected_reward_tail_le`, and `exists_converseLogScale_cutoff` (components) | NONE |
+| Theorem 3, exact constant for two-action cores | `minimumCycleMean_two_actions` and `switching_limit_of_two_action_bounds`; the operational bounds from Theorem 2 remain open. | NONE |
 
 **Cited hypotheses audit.** The Gaussian and exponential marginal KL
 formulas are proved directly. The one-epoch small-ball proof uses the
@@ -203,6 +203,64 @@ Overall remaining effort is 2,530–4,750 Lean lines.
 references or citations, and overfull boxes, the rational certificate,
 169-file lock, and temporary site build passed. The numbered statements
 are identical to the previous version.
+
+### Lean campaign (2026-12-03), the macroscopic switching-tree limit
+
+`MacroscopicExperiment.macroscopic_switching_tree_duality` proves the
+limit of the infimum of the actual reliable policies' Bayesian costs,
+divided by `ln(1/α)`. The dominated kernel and square-moment conditions,
+all ordered rival constraints, and the sampling and directed switching
+prices are preserved on both sides. The raw-cost normalization lemma
+moves division past the infimum for the eventually nonempty feasible
+set. The policy space realizes causal laws on arbitrary measurable
+observation spaces with a common auxiliary seed.
+
+The upper bound deploys a finite tree as a measurable, decreasing-rank
+controller. It follows the prescribed observations until the first
+wrong branch. A distinguishing ancestor controls each such branch
+event by the affinity product of its executed samples. Leaf verification
+checks all alternatives and the stopped likelihood change of measure
+bounds false reports. The single fresh fallback samples all actions in
+contiguous blocks. The batch likelihood bound restricts only the new sample schedule and
+permits an arbitrary adaptive history before entry. The union bound
+covers all possible entry times. On the
+intended route the split cost is exact, including all directed
+transitions. Termination, integrability, reliability, leaf-failure
+probability and cost are established for the same controller. The
+dwell inflation and logarithmic probes disappear in the small-error
+upper limit.
+
+For the fixed-cost converse the graph lemmas prove that sink peeling
+stabilizes, that removed vertices have no outgoing edges to the core,
+and that deleting intermediate actions cannot increase metric switching
+cost. Erasing cycles bounds the cost of the virtual core subsequence.
+The predictable-selection estimate controls all outside-support
+absolute increments on trajectories with a bounded outside sample
+count. The scalar lower-scale recurrence supplies the logarithmic
+threshold count. The tape construction verifies that sample addresses
+are distinct and that adaptive and scheduled replay agree on each
+finite action-prefix event. The two-action cycle coefficient and squeeze are
+verified from the matching operational bounds.
+
+**Cited hypotheses.** This package adds no cited premise. The Shevtsova
+and rational-certificate audits above continue to apply. The seven
+numbered results are unchanged.
+
+| Remaining result | Estimated Lean lines | Missing proof |
+|---|---:|---|
+| Theorem 2 | 2,500–4,500 | Couple the within-epoch stopped action draws to independent tapes, assemble the deficit lower bound on the high-probability event, and realize the cyclic and acyclic policies with the stated cleanup, cap and simultaneous first-order guarantees. |
+| Theorem 3 | 60–150 after Theorem 2 | Instantiate the two-action cycle identity and matching-bound squeeze with the actual excess-cost function. |
+
+Overall remaining effort is 2,560–4,650 Lean lines.
+
+**Verification.** The guarded Lake build passed with 8,021 jobs.
+`lake env leanchecker` replayed all 40 changed support modules and
+`InfoTheory.PaperProofs.ActiveTestingSwitchingDuality` individually,
+each with exit zero. All 433 distinct `#print axioms` reports contained
+only standard axioms. Tectonic passed with zero errors, undefined
+references or citations, and overfull boxes. The standalone scan,
+isolated site build, exact rational certificate, and 169-file statement
+lock also passed.
 
 ### Lean campaign (2026-12-03), operational macroscopic converse
 
