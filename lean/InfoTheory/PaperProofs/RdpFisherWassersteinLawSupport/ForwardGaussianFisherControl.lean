@@ -42,7 +42,7 @@ theorem forwardGaussianFisher_nonneg (ξ : Measure (Coordinates d)) (t : ℝ) :
     0 ≤ forwardGaussianFisher ξ t :=
   integral_nonneg fun _ => Finset.sum_nonneg fun _ _ => sq_nonneg _
 
-private theorem forwardGaussianScore_memLp (ξ : Measure (Coordinates d)) [IsProbabilityMeasure ξ]
+theorem forwardGaussianScore_memLp (ξ : Measure (Coordinates d)) [IsProbabilityMeasure ξ]
     (hξ : ∀ i, MemLp (fun x : Coordinates d => x i) 2 ξ) {t : ℝ} (ht : 0 < t) (i : Fin d) :
     MemLp (fun y => forwardGaussianScore ξ t y i) 2 (forwardGaussianLaw ξ t) := by
   have hm : MemLp (fun y => forwardGaussianBayes ξ t (fun x => x i) y) 2
