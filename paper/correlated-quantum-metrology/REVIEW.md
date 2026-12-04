@@ -1516,3 +1516,54 @@ RecoverySuperoperator, and PauliRecoveryLimit. All 360 explicit
 axiom reports and the guard used only standard axioms. Tectonic
 reported zero errors, undefined references or citations, and overfull
 boxes. The isolated site build and all 169 frozen-statement locks passed.
+
+### Physical state space, Ramsey evolution, and saturated code
+
+| Numbered result | Lean statement or verified component | Verdict |
+|---|---|---|
+| Lemma 1 | The exact adaptive and parallel bounds. | MATCH |
+| Theorem 1 | Full correlated-dephasing variational law, recovery, squeezed bound, and both time limits. | MATCH |
+| Proposition 1 | Row-sum and scalar reductions. Invariant-block and spectral comparisons remain. | NONE |
+| Theorem 2 | Part (a) and the zero-amplitude criterion are verified. The tagged and saturated codes have exact recovered Lindblad generators. The physical protocol and the closed-form Ramsey state and tangent are verified. The finite-output QFI estimate, uniform converse, and sequential-block bound remain. | NONE |
+| Corollary 1 | Staggered covariance verified. The operational coefficient uses Theorem 2(b). | NONE |
+| Proposition 2 | Congruence kernel, limiting projection, box amplitude, and operational coefficient remain. | NONE |
+
+`lindbladAdaptiveInformationValues` specifies the manuscript's actual
+operational set over all finite retained ancillas, all positive equal-step
+subdivisions, all mixed input states, and all fixed intermediate CPTP controls.
+`numberedLindbladEvolution_properties` proves that each exact finite-time
+step maps a density matrix to a density matrix using the limit of normalized
+Euler channels, and `lindbladControlledDensity_mat` applies this to every
+finite circuit. `numberedRecoveryOutput_readout` identifies the finite
+recovery circuit with the compressed power after the fixed last readout.
+`logicalDephasingEvolution_ramsey` and its derivative theorem identify the
+limiting logical density matrix and frequency tangent explicitly.
+
+`spinProductWeight_eq_indicator_of_saturated` identifies the product law
+at a box vertex. `ancillaFreePauliCode_compression_eq_tagged` proves equality
+of the two code compressions for every operator connecting strings that
+differ on at most two sites. `ancillaFreePauliCode_has_recovery` therefore
+obtains the same fixed CPTP recovery and logical generator at a saturated
+feasible direction with at least three probes and no retained ancilla.
+`pauliLindbladSpan_has_Hermitian_gauge` supplies exact Hermitian gauge
+coefficients for every Hermitian element of the full Pauli Lindblad span.
+
+#### Cited hypotheses audit
+
+| Hypothesis | Published source | Faithful? | Action |
+|---|---|---|---|
+| None added | The physical state-space preservation follows from the proved normalized Euler construction and its operator-norm limit. | The fixed controls and the logical Ramsey tangent are those of the actual frequency-dependent finite protocol. | No cited or numerical premise added. |
+
+**Remaining effort.** Roughly 1,700–3,350 Lean lines. Theorem 2(b–c) needs
+roughly 550–1,450 additional lines for data processing at the last readout,
+the uniform operational converse, and the sequential Ramsey schedule.
+The hardest dependency is converting the small-step gauge into a QFI
+bound uniform over the whole operational set. Proposition 1 needs
+350–650 lines, Corollary 1 needs 180–350, and Proposition 2 needs 620–900.
+
+**Verification.** The umbrella build completed 6,967 jobs. Gated kernel
+replays passed for the umbrella, SpinProductCode, AncillaFreePauli,
+LindbladGauge, PauliLogicalRamsey, PauliRecoveryProtocol,
+LindbladOperational, and LindbladPhysicalStates. The 376 explicit
+axiom reports and the guard used only standard axioms. All 169
+frozen-statement locks passed.

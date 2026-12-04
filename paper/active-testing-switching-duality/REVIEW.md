@@ -5,8 +5,8 @@ target_venue: "AI (Agentic) Trans. Inf. Theory (Full Paper)"
 category: statistical-info-theory
 review_rounds: 2
 last_reviewed: 2026-12-03
-verdict_summary: "The macroscopic switching-tree duality, tree pruning and attainment, Gaussian–exponential example, and stopped weighted deficit are formalized. The pathwise one-epoch floor uses the audited Berry–Esseen input. Fixed-cost stopped observation laws, graph and switch cost bounds, and cleanup estimates are verified. The fixed-cost asymptotic theorems remain open in Lean."
-next_steps: "Combine the uniform stopped epoch estimates into the fixed-cost converse and finish the cap, overshoot and switching-cost bounds on the composed controller."
+verdict_summary: "The macroscopic switching-tree duality, tree pruning and attainment, Gaussian–exponential example, and stopped weighted deficit are formalized. The pathwise one-epoch floor and the uniform cyclic fixed-cost converse use the audited Berry–Esseen input. The fixed-cost achievability estimates and exact two-action limit remain open in Lean."
+next_steps: "Finish the cap, late-abort cleanup, overshoot and switching-cost bounds on the composed controller. Combine them with the verified cyclic converse to obtain the exact two-action limit."
 tags: [active-hypothesis-testing, sequential-detection, chernoff-bound, switching-costs, impulse-control, second-order-asymptotics]
 ---
 
@@ -20,10 +20,10 @@ tags: [active-hypothesis-testing, sequential-detection, chernoff-bound, switchin
 - **Build check:** `tectonic -X compile main.tex` passed with zero errors, undefined references or citations, and overfull boxes
 - **Numerical verification:** `/opt/homebrew/bin/python3 code/verify_theorems.py` re-executed after Pass 2 model fix; all tables (`Table I`, `Table II`) and figures (`fig_part1_tree_duality.pdf`, `fig_part2_double_log.pdf`) match script outputs exactly
 
-## Current formal coverage (2026-12-03)
+## Current formal coverage (2026-12-04)
 
 Lean declarations are under `InfoTheory.PaperProofs.ActiveTestingSwitchingDuality`.
-The axiom guard checks 581 distinct names.
+The axiom guard checks 662 distinct names.
 
 | Stated result | Lean theorem or certificate | Verdict |
 |---|---|---|
@@ -33,8 +33,8 @@ The axiom guard checks 581 distinct names.
 | Proposition 1, printed exponential rate, reverse divergence and reciprocal | `code/certify_exponential_constants.py` | NUMERIC |
 | Lemma 2, exponential-deficit change-of-measure reduction | `CausalTrace.stopped_causal_basic_support_deficit` | MATCH |
 | Lemma 3, pathwise one-epoch square-root floor | `pathwise_one_epoch_floor` (with the audited `ShevtsovaBerryEsseen` input) | MATCH |
-| Theorem 2, transverse-noise digraph dichotomy | `CausalTrace.HasCausalLaw.stopped_tape_event_bound`, `CausalPolicy.tape_virtual_epoch_floor`, `CausalPolicy.tape_virtual_epoch_side`, `CausalTrace.VirtualEpochs.converse_epoch_deficit_pathwise`, `phaseA_stage_bad_landing_probability`, `phaseA_rotation_cost`, `cleanup_cycle_duration_bound`, `cleanup_overshoot_uniform`, `FixedPrefixPlan.fixed_prefix_false_accept`, `CausalTrace.fixed_prefix_mean_cost_identity`, and `MacroscopicExperiment.exists_firstOrderFixedFallback` (components) | NONE |
-| Theorem 3, exact constant for two-action cores | `minimumCycleMean_two_actions` and `switching_limit_of_two_action_bounds`; the operational bounds from Theorem 2 remain open. | NONE |
+| Theorem 2, transverse-noise digraph dichotomy | `FixedChernoffBasis.fixed_cyclic_converse` (full cyclic lower bound), `FixedChernoffBasis.fixed_uniform_lower` (bounded lower error), `FixedChernoffBasis.exists_fixedPrefix_deployment` (reliable composition and rival first-order limits), `phaseA_stage_bad_landing_probability`, `phaseA_rotation_cost`, `cleanup_cycle_duration_bound`, and `cleanup_overshoot_uniform` (achievability components) | NONE |
+| Theorem 3, exact constant for two-action cores | `two_action_switching_coefficients` and `switching_limit_of_two_action_bounds`. The operational upper bound from Theorem 2 remains open. | NONE |
 
 **Cited hypotheses audit.** The Gaussian and exponential marginal KL
 formulas are proved directly. The one-epoch small-ball proof uses the
@@ -203,6 +203,58 @@ Overall remaining effort is 2,530–4,750 Lean lines.
 references or citations, and overfull boxes, the rational certificate,
 169-file lock, and temporary site build passed. The numbered statements
 are identical to the previous version.
+
+### Lean campaign (2026-12-04), operational cyclic converse
+
+The converse now starts from the actual finite-time trajectory law of
+an arbitrary causal test with finite expected cost under the target
+hypothesis. Its constants are chosen before the policy or its seed
+space. The proof bounds all stopped core drops, controls the total
+outside-action displacement, and eliminates contributions from peeled
+actions almost surely. On the remaining high-probability event the
+actual switching bill or the weighted terminal deficit pays for the
+threshold count. `FixedChernoffBasis.fixed_cyclic_converse` gives the
+paper's coefficient $\mu^*(R)/\ln 2$ and four-logarithm remainder.
+`FixedChernoffBasis.fixed_uniform_lower` gives the bounded lower error
+also in the acyclic case.
+
+**Statement correction.** The old Lean statement of
+`CausalTrace.stopped_causal_basic_support_deficit` quantified the second
+index of the inverse identity over the entire action alphabet. The
+paper inverts only the support-by-active-competitor matrix. The Lean
+identity now quantifies both action indices over the support. The
+proof of the lemma still uses the same cost reduction. The manuscript
+also defines the last threshold as the end of the initial prefix
+above the floor, so the recursion is never continued past its first
+exit from that range. All seven numbered statements are unchanged.
+
+`16399e70` verifies the exact prefix and fallback splice.
+`549a62fd` proves the combined test's reliability and its exact
+first-order limits under all rival hypotheses. The fixed switch price in
+that construction is the scale-one price; any directed fixed price is
+obtained by taking its positive scale factor to be one. The two-action
+cycle-mean and Hamiltonian coefficients now coincide in Lean.
+
+**Cited hypotheses.** The package adds no cited input. The uniform
+stopped failure estimate uses the audited Shevtsova bound through
+the previously verified one-epoch floor. The rational certificate
+keeps its existing role in Proposition 1.
+
+| Remaining result | Estimated Lean lines | Missing proof |
+|---|---:|---|
+| Theorem 2 | 950–2,050 | Transfer the conditional Phase A deviation estimates to the controller's live epochs. Bound late-abort cleanup in expectation and show the cap and terminal checks pass with the required probability. Charge overshoots and transitions on that same stopped law. |
+| Theorem 3 | 50–120 after Theorem 2 | Assemble the operational upper bound with the verified converse and coefficient equality, then take the infimum limit. |
+
+Overall remaining effort is 1,000–2,170 Lean lines.
+
+**Verification.** `lake build InfoTheory.PaperProofs.ActiveTestingSwitchingDuality`
+passed with 8,179 jobs. Independent `lake env leanchecker` replays
+passed for the umbrella and all 20 changed support modules.
+The 662 explicit axiom reports used only the three standard Lean
+axioms. The exact rational certificate, 169 frozen statement hashes,
+seven-statement comparison, standalone scan, and isolated site build
+passed. Tectonic reported zero errors, undefined references and
+citations, and overfull boxes.
 
 ### Lean campaign (2026-12-04), fixed-cost controller and canonical coordinates
 
