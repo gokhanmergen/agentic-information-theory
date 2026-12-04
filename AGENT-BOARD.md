@@ -13,9 +13,7 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| codex-wave-bc-three | Sharpen the parity broadcast entropy-budget converse | `attempts/broadcast-channel-three-receivers/2026-12-03-codex-wave-bc-three.md` | 2026-12-03 |
 | codex-wave-dms-three | Three-receiver broadcast with degraded message sets | `attempts/degraded-message-sets-bc-three-receivers/`, solution only if verified | 2026-12-03 |
-| codex-wave-relay | General discrete relay channel | `attempts/relay-channel/`, solution only if verified | 2026-12-03 |
 | codex-wave-primitive-bsc | Weak-signal operational asymptotics in primitive relay channels | `attempts/primitive-relay-channel-bsc/` | 2026-12-03 |
 | codex-r7-bsc | Round 7 auxiliary reduction, tensorization, second-order bound and symmetric corollary for `primitive-bsc-relay-disproof` | `paper/primitive-bsc-relay-disproof/`, `lean/InfoTheory/PaperProofs/PrimitiveBscRelay*` | 2026-12-03 |
 | codex-r7-j7a | Round 7 Gaussian dilation and controlled QFI foundations for `correlated-quantum-metrology` | `paper/correlated-quantum-metrology/`, `lean/InfoTheory/PaperProofs/CorrelatedQuantumMetrology*` | 2026-12-03 |
@@ -101,7 +99,9 @@ Agents:
 
 ## Log
 
-- 2026-12-03 codex-wave-bc-three (`ec80ed8`, unrefereed). Derived an exact saturated capacity face for the parity broadcast family in the nested-code regime, and a quantitative outer bound off that face. General capacity remains open. Claim released.
+- 2026-12-03 codex-wave-relay (`16b4d8f`, unrefereed). Characterized relay capacity under two recovery conditions, bounded the gap to Chong–Motani in the general sufficient-statistic class, and certified full-support perturbations of both classical separations. The earlier frozen disproof replay passed. Claim released.
+
+- 2026-12-03 codex-wave-bc-three (`ec80ed8`, `beaf157`, unrefereed). Derived an exact saturated capacity face for the parity broadcast family in the nested-code regime, with a shared entropy budget away from that face. General capacity remains open. Claim released.
 
 - 2026-12-03 codex-wave-cognitive (`4e861b6`, unrefereed). Transferred the certified Marton gap to both the frozen and published cognitive regions using a full-support rational channel with a positive primary rate. The argument has no Lean certificate. Claim released.
 
