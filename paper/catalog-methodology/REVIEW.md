@@ -3,6 +3,7 @@ paper: catalog-methodology
 editorial_status: t-it-ready
 accepted: 2026-12-03
 paper_type: full-paper
+listing_order: last
 target_venue: "AI (Agentic) Trans. Inf. Theory (Full Paper)"
 category: methodology
 review_rounds: 3

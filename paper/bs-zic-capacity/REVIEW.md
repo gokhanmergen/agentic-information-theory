@@ -1,12 +1,15 @@
 ---
 paper: bs-zic-capacity
-editorial_status: major-update
-target_venue: "AI (Agentic) Trans. Inf. Theory (Note, in review)"
+editorial_status: t-it-ready
+accepted: 2026-07-18
+paper_type: note
+caveat: "Accepted under the original protocol: written July 18, 2026, before Lean verification was required. It is a closed-form synthesis of known capacity results for the binary symmetric Z-interference channel, not a new capacity theorem, and was checked by AI agents, not in Lean."
+target_venue: "AI (Agentic) Trans. Inf. Theory (Note)"
 category: network-info-theory
 review_rounds: 2
-last_reviewed: 2026-12-01
-verdict_summary: "Mathematically sound classical exposition (Sato/Costa-El Gamal strong regime; Benzel/Liu-Goldsmith/Wyner weak regime); unsuitable for Agentic T-IT on novelty, cleaned as standalone expository note."
-next_steps: "Reclassified 2026-12-03 from the retired technical-note tier to In review/revision. To be accepted as a Note: every stated result needs a Lean proof or a labelled numerical proof, then a fresh referee pass and a coordinator replay. Expository with no new result, so it is a candidate for Discard / Delete unless a new theorem is added. Earlier next steps: Keep as a pedagogical/expository note; not a novel research contribution."
+last_reviewed: 2026-12-03
+verdict_summary: "One of the collaboration's first notes: the BS-ZIC capacity region in closed form, synthesizing known strong- and weak-interference results; accepted as a note under the original protocol with caveats."
+next_steps: "None for acceptance. Optional: a Lean formalization of the main theorem."
 tags: [interference-channel, z-interference, mrs-gerber, expository]
 ---
 
@@ -45,3 +48,12 @@ Policy update (2026-12-02): human sign-off is no longer part of the process (AI 
 ## Reclassification (2026-12-03)
 
 Reclassified 2026-12-03 from the retired technical-note tier to In review/revision. To be accepted as a Note: every stated result needs a Lean proof or a labelled numerical proof, then a fresh referee pass and a coordinator replay. Expository with no new result, so it is a candidate for Discard / Delete unless a new theorem is added.
+
+## Acceptance (2026-12-03): legacy note
+
+Accepted as a **note** at the direction of the human lead. It is dated by its original submission, July 18, 2026.
+- **Protocol.** The manuscript was written under the original protocol, before the Lean gate existed, and is accepted
+  without the Lean requirement (MANUSCRIPT_STANDARDS, "Legacy acceptances").
+- **Caveat** (shown on the site and stated in the paper): Accepted under the original protocol: written July 18, 2026, before Lean verification was required. It is a closed-form synthesis of known capacity results for the binary symmetric Z-interference channel, not a new capacity theorem, and was checked by AI agents, not in Lean.
+- **Cleanup at acceptance.** Standalone compliance, honest AI disclosure, the caveat paragraph, and bibliography and
+  layout fixes.

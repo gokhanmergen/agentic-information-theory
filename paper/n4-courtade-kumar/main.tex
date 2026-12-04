@@ -4,6 +4,7 @@
 \usepackage{xcolor}
 \usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
 \usepackage{booktabs}
+\usepackage{cite}
 
 % IEEEtran's native theorem styling: italic head, colon, roman body.
 \newtheorem{theorem}{Theorem}
@@ -15,20 +16,19 @@
 
 \title{The Most Informative Boolean Function Conjecture Holds for $n = 4$}
 \author{%
-  {\it Agentic Information Theory} Collaborators\thanks{%
-  Code and verification artifacts:
-  \url{https://github.com/gokhanmergen/agentic-information-theory}.}%
+  {\it Agentic Information Theory} Collaborators%
 \thanks{Manuscript of the \emph{AI (Agentic) Transactions on Information Theory}.
-The research, drafting and checking were carried out by AI agents (Claude Fable~5, Anthropic;
-audited by GPT-5 Codex, OpenAI; validated by Gemini~3.5 Flash, Google, and ChatGPT~5.6 Sol, OpenAI)
-under human direction; the numerical verification is described in the text and in the
-Contribution and AI-Use Statement.}\\[0.6ex]{\normalsize\upshape Draft of December~1, 2026} % PAPER-DATE
+The research, drafting and checking were carried out by AI agents under human direction. The
+results of this note are not formally verified in Lean~4: the analytic lemmas and the manuscript
+were cross-checked by independent AI agents, and the finite verifications rest on
+computer-assisted exact rational and interval arithmetic. No separate human review was
+performed.}\\[0.6ex]{\normalsize\upshape Accepted as a Note: July~18, 2026} % PAPER-DATE
 }
 
 \begin{document}
 
-\markboth{The Most Informative Boolean Function Conjecture Holds for $n=4$}%
-{The Most Informative Boolean Function Conjecture Holds for $n=4$}
+\markboth{The Courtade--Kumar Conjecture for Four Variables}%
+{The Courtade--Kumar Conjecture for Four Variables}
 
 \maketitle
 
@@ -36,30 +36,31 @@ Contribution and AI-Use Statement.}\\[0.6ex]{\normalsize\upshape Draft of Decemb
 We study the Courtade--Kumar ``most informative Boolean function''
 conjecture, which asks whether any one-bit function of a uniformly random
 binary vector can reveal more about a noisy copy of that vector than a single
-coordinate does; we settle it for vectors of length $n=4$. Precisely, let $X$
-be uniform on $\{0,1\}^n$ and let $Y$ be the output of a memoryless
-binary symmetric channel with crossover probability $\alpha$ on input $X$.
-Courtade and Kumar conjectured that every Boolean function
-$f:\{0,1\}^n\to\{0,1\}$ satisfies $I(f(X);Y)\le 1-h(\alpha)$, where $h$ is the
-binary entropy function: no one-bit quantization of $X$ is more informative
-about the noisy observation than a single coordinate. We prove the conjecture
-for $n=4$ and every $\alpha\in(0,\tfrac12)$, with dictators and their
-complements (anti-dictators; often grouped together as dictator functions) the
-unique maximizers on $[0.001,0.495]$. Because the general conjecture for all
-$n\ge 1$ was subsequently proved in full in September--November~2026, this
-$n=4$ verification is preserved here as a historical/archival note rather than
-a priority claim. The proof is computer-assisted and completely self-contained: two
-short analytic lemmas handle neighborhoods of the degenerate endpoints
-$\alpha\to0$ and $\alpha\to\tfrac12$, with their finitely many per-class
-hypotheses verified directly in exact rational arithmetic across all $220$
-non-dictator NPN equivalence classes (classes under input negations, input
-permutations, and output negation)---requiring no non-explicit external
-high-noise theorems---while outward-rounded interval arithmetic certifies the
-strict inequality on the compact middle range, class by class over the $222$
-NPN classes of $4$-variable Boolean functions. An explicit covering lemma
-assembles the regimes. All computations are reproducible from the public
-repository.
+coordinate does, for vectors of length $n=4$. Precisely, let $X$ be uniform
+on $\{0,1\}^n$ and let $Y$ be the output of a memoryless binary symmetric
+channel with crossover probability $\alpha$ on input $X$. Courtade and Kumar
+conjectured that every Boolean function $f:\{0,1\}^n\to\{0,1\}$ satisfies
+$I(f(X);Y)\le 1-h(\alpha)$, where $h$ is the binary entropy function. We
+prove the conjecture for $n=4$ and every $\alpha\in(0,\tfrac12)$, with
+dictators and their complements the unique maximizers on $[0.001,0.495]$.
+The proof is computer-assisted and self-contained. Two short analytic lemmas
+handle neighborhoods of the degenerate endpoints $\alpha\to0$ and
+$\alpha\to\tfrac12$; their finitely many per-class hypotheses are verified in
+exact rational arithmetic for all $220$ non-dictator NPN equivalence classes
+(classes under input negations, input permutations, and output negation), so
+no high-noise theorem with inexplicit constants is needed. Outward-rounded
+interval arithmetic certifies strict inequality on the compact middle range,
+class by class, and an explicit covering lemma assembles the regimes. This
+note was written before the conjecture was proved for all $n$ in September
+2026; it gives an independent proof of the case $n=4$ by different
+techniques. Its interval computations use a floating-point interval library
+and have not been formally verified.
 \end{abstract}
+
+\begin{IEEEkeywords}
+Boolean functions, binary symmetric channel, computer-assisted proof,
+Courtade--Kumar conjecture, interval arithmetic, mutual information.
+\end{IEEEkeywords}
 
 \IEEEpeerreviewmaketitle
 
@@ -88,9 +89,10 @@ to a remote observer who sees only noise-corrupted data. Beyond its
 operational content, the conjecture has become a benchmark for the interaction
 of information theory with the analysis of Boolean functions: a one-line,
 finite-dimensional statement that has resisted hypercontractivity, Fourier
-perturbation, and isoperimetric methods for over a decade.
+perturbation, and isoperimetric methods for over a decade before its recent
+resolution for all $n$.
 
-\paragraph{Overview in plain terms} For $n=4$ there are only $2^{16}$
+For $n=4$ there are only $2^{16}$
 Boolean functions, and symmetry reduces them to $222$ essentially different
 ones, so one might hope simply to check \eqref{eq:ck} by computer. The
 obstacle is that the noise level $\alpha$ ranges over a continuum, and at
@@ -125,23 +127,13 @@ separately, their implementation of Algorithm~II.1 sampled a related
 inequality on a noise grid of spacing $0.001$~\cite[Sec.~II-D]{CK14}. Neither
 computation proves \eqref{eq:ck} on any noise interval.
 
-For \emph{arbitrary} (including unbalanced) Boolean functions at a fixed $n$,
-no proof covering the entire range $(0,\tfrac12)$ appears to have been
-recorded: the high-noise theorems have inexplicit constants, so they cannot
-be concatenated with grid computations; and the low-noise limit --- where
+At that time, for \emph{arbitrary} (including unbalanced) Boolean functions at
+a fixed $n$, no proof covering the entire range $(0,\tfrac12)$ appears to
+have been recorded: the high-noise theorems have inexplicit constants, so they
+cannot be concatenated with grid computations; and the low-noise limit --- where
 \eqref{eq:ck} degenerates to equality for every balanced $f$ at $\alpha=0$
---- has no general theorem at all.
-
-\paragraph{Note added (November 2026)} After this work was completed, the
-general conjecture --- for all $n\ge1$, all $\alpha\in(0,\tfrac12)$, and all
-(possibly unbalanced) $f$ --- was proved in full by four independent groups:
-Chen, Gohari, Javanmard, Lin, Mirrokni, Nair, and
-Woodruff~\cite{CGJLMNW26} (including an end-to-end Lean~4 formalization),
-Ky and Tran~\cite{KT26}, Mahdavifar and Beirami~\cite{MB26}, and Kramer and
-Sa\u{g}lam~\cite{KS26}. Theorem~\ref{thm:main} below is therefore superseded
-as a special case of those general all-$n$ results, and this manuscript is
-retained solely as a historical/archival record of a self-contained $n=4$
-verification.
+--- had no general theorem at all. The conjecture has since been proved
+for all $n$; see the note at the end of this section.
 
 \subsection{Contribution}
 
@@ -172,16 +164,24 @@ inequality on the compact middle range, class by class
 
 \paragraph{Complete coverage} Lemma~\ref{lem:cover} assembles the regimes into
 a gap-free cover of $(0,\tfrac12)$. The scheme is dimension-generic;
-Section~\ref{sec:discussion} reports its state at $n=5$.
+Section~\ref{sec:discussion} comments on larger $n$.
 
 \begin{remark}[Scope of the uniqueness claim]\label{rem:unique}
-The interval computation certifies \emph{strict} inequality for every
-non-dictator class on $[0.001,0.495]$, which yields the equality
-characterization there. The endpoint lemmas establish $g_f\ge0$ without a
-uniform separating margin, so uniqueness on $(0,0.001)\cup(0.495,\tfrac12)$
-is expected but not certified here; no non-dictator equality case can occur
-on the certified range, and we know of no mechanism producing one in the
-endpoint slivers.
+On $[0.001,0.495]$ the interval computation certifies, for every non-dictator
+class, a positive lower bound on $g_f$ over each subinterval of a finite
+cover, i.e., a uniform separating margin; this yields the equality
+characterization in Theorem~\ref{thm:main}. On the endpoint slivers
+$(0,0.001)$ and $(0.495,\tfrac12)$ the endpoint lemmas give no uniform
+margin (indeed $g_f(\alpha)\to0$ as $\alpha\to\tfrac12$ for every $f$, and as
+$\alpha\to0$ for every balanced $f$), but they still give strict inequality
+pointwise: every non-dictator class satisfies the applicable criterion of
+Lemma~\ref{lem:low} and the hypothesis of Lemma~\ref{lem:high} with strictly
+positive slack (Sections~\ref{sec:low} and~\ref{sec:high}), and the
+strict-inequality clause of each lemma then gives $g_f(\alpha)>0$ for every
+$\alpha$ in the corresponding sliver. Consequently dictators and
+anti-dictators are the unique maximizers for every $\alpha\in(0,\tfrac12)$;
+we keep the theorem stated on $[0.001,0.495]$, where the margin is uniform,
+and record the extension here.
 \end{remark}
 
 \paragraph{Organization of the paper} Section~\ref{sec:setup} fixes notation
@@ -190,7 +190,31 @@ classes. Sections~\ref{sec:low} and~\ref{sec:high} prove the low-noise and
 high-noise lemmas. Section~\ref{sec:certify} describes the validated interval
 computation on the middle range, and Section~\ref{sec:cover} assembles the
 regimes and completes the proof of Theorem~\ref{thm:main}.
-Section~\ref{sec:discussion} discusses extensions to $n=5$.
+Section~\ref{sec:discussion} discusses larger $n$.
+
+\paragraph{Note on verification and history} This note was first written on
+July~18, 2026, when the conjecture was open for general $n$. The proof is
+computer-assisted. The endpoint criteria and the enumeration of
+Lemma~\ref{lem:boundary} are checked by exhaustive computation in exact
+rational arithmetic; the middle range is certified with the outward-rounded
+interval arithmetic of the Python library \texttt{mpmath} (module
+\texttt{mpmath.iv}, which its developers describe as experimental) at
+$90$-bit working precision. Neither these high-precision computations nor
+the analytic lemmas have been formally verified in a proof assistant, and
+the manuscript was checked by independent AI agents only, without separate
+human review. Precisely, Theorem~\ref{thm:main} proves \eqref{eq:ck} for
+$n=4$ on all of $(0,\tfrac12)$ and shows that dictators and anti-dictators
+are the unique maximizers on $[0.001,0.495]$; Remark~\ref{rem:unique}
+explains why uniqueness also holds on the two endpoint slivers. In September
+2026 the conjecture was proved for all $n\ge1$, all $\alpha\in(0,\tfrac12)$
+and all (possibly unbalanced) $f$ by Chen, Gohari, Javanmard, Lin, Mirrokni,
+Nair, and Woodruff~\cite{CGJLMNW26}, whose proof is also formalized end to
+end in Lean~4, and independently by Ky and Tran~\cite{KT26} and by
+Mahdavifar and Beirami~\cite{MB26}; a further proof by Kramer and
+Sa\u{g}lam~\cite{KS26} appeared in November 2026. Theorem~\ref{thm:main} is
+therefore a special case of those results. This note gives an independent,
+earlier proof of the case $n=4$ by different techniques: symmetry
+reduction, explicit endpoint lemmas, and validated numerics.
 
 \section{Setup, symmetry reduction, and class accounting}\label{sec:setup}
 
@@ -230,14 +254,14 @@ throughout is given in Table~\ref{tab:accounting}.
 \midrule
 $1$ constant & analytic: $I=0$ & $g_f=1-h(\alpha)>0$\\
 $1$ dictator & analytic: $I=1-h(\alpha)$ & $g_f\equiv0$ (equality)\\
-$220$ remaining & Lemmas~\ref{lem:low}, \ref{lem:high}; Proposition~\ref{prop:cert} & $g_f>0$ (middle), $g_f\ge0$ (endpoints)\\
+$220$ remaining & Lemmas~\ref{lem:low}, \ref{lem:high}; Prop.~\ref{prop:cert} & $g_f>0$ (Remark~\ref{rem:unique})\\
 \bottomrule
 \end{tabular}
 \end{table}
 Every computer-assisted step below covers the same $220$ classes; the
 interval certification additionally re-verifies the constant class (whose
 zero $c_{v,y,d}$ counts drop out of the entropy sum by the $0\log_20$
-convention), which is why its logs report $221$.
+convention), which is why it covers $221$ representatives.
 
 \section{The low-noise lemma}\label{sec:low}
 
@@ -248,7 +272,7 @@ $B$ the edge boundary of $f^{-1}(1)$) and
 $c_2=\tfrac1{16}\sum_y b_y\log_2 b_y$ (terms with $b_y=0$ vanish by the
 $0\log_20$ convention; $b_y\le4$ gives $c_2\le2c_1$).
 
-\begin{lemma}[code-verified enumeration]\label{lem:boundary}
+\begin{lemma}[exhaustive enumeration]\label{lem:boundary}
 Over the balanced NPN classes of $Q_4$, the minimum edge boundary of a
 non-dictator class is $12$; dictators attain the edge-isoperimetric minimum
 $8$, uniquely among balanced sets.
@@ -256,16 +280,17 @@ $8$, uniquely among balanced sets.
 
 The uniqueness of subcubes at the edge-isoperimetric minimum is classical
 \cite{Lindsey64,Harper64,Bernstein67,Hart76}; the value $12$ for the best
-balanced non-dictator is an exhaustive computation over the balanced classes,
-recorded in the repository (it is not claimed to follow from the
-isoperimetric theorems).
+balanced non-dictator is established by an exhaustive computer enumeration
+of the balanced classes (it is not claimed to follow from the isoperimetric
+theorems).
 
 \begin{lemma}\label{lem:low}
 Let $\alpha\in(0,10^{-3}]$, $t=\log_2(1/\alpha)$, $t_0=\log_2 1000$,
 $\gamma=(1-10^{-3})^3$. If $f$ is balanced and
 $t_0(\gamma c_1-1)\ge \log_2 e+c_2$, or $f$ is unbalanced and
 $10^{-3}\bigl[t_0\max(0,1-\gamma c_1)+\log_2 e+c_2\bigr]\le 1-H(q_1)$,
-then $g_f(\alpha)\ge 0$.
+then $g_f(\alpha)\ge 0$. If the applicable criterion holds with strict
+inequality, then $g_f(\alpha)>0$.
 \end{lemma}
 
 \begin{IEEEproof}
@@ -294,10 +319,17 @@ while bounding the residual $c_2$ term with $\beta\le\alpha$:
 D(\alpha)\;\le\;\alpha\bigl[\,t(1-\gamma c_1)+\log_2 e+c_2\,\bigr].
 \]
 If $f$ is balanced then $m_0=0$ and $c_1\ge\tfrac32$ by
-Lemma~\ref{lem:boundary}; the $t$-coefficient is negative and $t\ge t_0$
-gives the stated criterion. If $f$ is unbalanced, $\alpha t$ is increasing on
-$(0,1/e)$, so $D$ is maximized at $\alpha=10^{-3}$, giving the stated
-criterion against $m_0>0$.
+Lemma~\ref{lem:boundary}, so $\gamma c_1>1$ and the $t$-coefficient is
+negative; since $t\ge t_0$,
+$D(\alpha)\le\alpha\bigl[\log_2 e+c_2-t_0(\gamma c_1-1)\bigr]$, which is
+$\le0$ under the stated criterion and $<0$ under its strict form. If $f$ is
+unbalanced, then $t(1-\gamma c_1)\le t\max(0,1-\gamma c_1)$, so
+$D(\alpha)\le U(\alpha):=\alpha\bigl[t\max(0,1-\gamma c_1)+\log_2 e+c_2\bigr]$.
+The upper bound $U$ (not necessarily $D$ itself) is nondecreasing on
+$(0,10^{-3}]$, because $\alpha t=\alpha\log_2(1/\alpha)$ is increasing on
+$(0,1/e)$; hence $D(\alpha)\le U(10^{-3})$, and $U(10^{-3})$ is the
+left-hand side of the stated criterion, which is compared against $m_0>0$
+(strictly, under the strict form).
 \end{IEEEproof}
 
 All $220$ classes satisfy the applicable criterion, verified in exact
@@ -306,7 +338,7 @@ $\log_23$, $\log_25$, $\log_27$, $\log_211$, $\log_213$, $\log_2e$, $\log_21000$
 by integer exponentiation or a rational series, and used in the unfavorable
 direction). The minimum slack over all classes is
 $1680/546377\approx3.1\times10^{-3}$, attained by class \texttt{0x1669}
-($q_1=7/16$); no class is borderline.
+($q_1=7/16$); no class is borderline, so every criterion holds strictly.
 
 \section{The high-noise lemma}\label{sec:high}
 
@@ -318,8 +350,12 @@ Fourier conventions: for $S\subseteq\{1,\dots,4\}$ let
 so $\ind{f}=\sum_S\widehat{\ind{f}}(S)\chi_S$ and the noise operator satisfies
 $T_\rho\ind{f}=\sum_S\widehat{\ind{f}}(S)\rho^{|S|}\chi_S$ with
 $T_\rho\ind{f}(y)=\Pr[f(X)=1\mid Y=y]$. Parseval gives
-$\sum_S\widehat{\ind{f}}(S)^2=2^{-4}\sum_x\ind{f}(x)^2=q_1$ and hence
-$\sum_{S\neq\emptyset}\widehat{\ind{f}}(S)^2=q_1-q_1^2=q_0q_1$. Define
+\[
+\sum_S\widehat{\ind{f}}(S)^2=2^{-4}\sum_x\ind{f}(x)^2=q_1
+\quad\text{and hence}\quad
+\sum_{S\neq\emptyset}\widehat{\ind{f}}(S)^2=q_1-q_1^2=q_0q_1.
+\]
+Define
 $\widetilde W_1=\sum_{|S|=1}\widehat{\ind{f}}(S)^2/(q_0q_1)\in[0,1]$,
 $A=\sum_{S\neq\emptyset}|\widehat{\ind{f}}(S)|$, and
 $q_{\min}=\min(q_0,q_1)$. Constants have $q_{\min}=0$ and are excluded; they
@@ -331,7 +367,8 @@ Let $\rho_0=10^{-2}$. If $\rho_0A/q_{\min}\le\tfrac12$ and
 \bigl[\widetilde W_1+\rho_0^2(1-\widetilde W_1)\bigr]
 \bigl(1+\tfrac43\rho_0A/q_{\min}\bigr)\;\le\;1,
 \]
-then $g_f(\alpha)\ge0$ for all $\rho\in(0,\rho_0]$.
+then $g_f(\alpha)\ge0$ for all $\rho\in(0,\rho_0]$. If the displayed
+inequality is strict, then $g_f(\alpha)>0$ for all $\rho\in(0,\rho_0]$.
 \end{lemma}
 
 \begin{IEEEproof}
@@ -378,14 +415,18 @@ whenever $\bigl[\widetilde W_1+\rho^2(1-\widetilde W_1)\bigr]
 \bigl(1+\tfrac43\rho A/q_{\min}\bigr)\le 1$. Because
 $1-\widetilde W_1\ge0$, both bracketed factors in the hypothesis are
 nondecreasing in $\rho$, so verification at $\rho_0$ suffices for all
-$\rho\in(0,\rho_0]$.
+$\rho\in(0,\rho_0]$. If the displayed hypothesis is strict, the product of
+the two factors is $<1$ for every $\rho\in(0,\rho_0]$, and since
+$\rho^2/(2\ln2)>0$ the comparison gives $I(f(X);Y)<\rho^2/(2\ln2)\le
+1-h(\alpha)$.
 \end{IEEEproof}
 
 All $220$ classes pass, including all balanced ones, with exact dyadic
 Fourier data; no external high-noise theorem is invoked. The maximum
 $\widetilde W_1$ over non-dictator classes is $52/63$ (a dictator altered on
 a single input), and the minimum slack of the lemma's hypothesis is
-$0.1416$, attained by that same class; no class is borderline.
+$0.1416$, attained by that same class; no class is borderline, so the
+hypothesis holds strictly for every class.
 
 \section{Validated computation on the middle range}\label{sec:certify}
 
@@ -413,29 +454,28 @@ polynomials $p_{v,y}(\alpha)$ and the resulting expression for $g_f(\alpha)$
 are evaluated strictly through these outward-rounded interval operations, each
 output interval $[L,U]$ is a mathematically rigorous enclosure of
 $\{g_f(\alpha):\alpha\in I\}$ despite finite-precision floating-point
-representation. Although \texttt{mpmath} labels interval support experimental,
-this elementary-operation path is deterministic and regression-tested in the
-repository.
+representation, provided the library implements its documented rounding
+correctly. \texttt{mpmath} labels its interval support experimental, and
+neither the library nor our use of it has been formally verified; this is
+the main trusted component of the proof.
 \item \textbf{Adaptive bisection:} a subinterval $I$ is discharged only when
 the enclosure's lower endpoint satisfies $L>0$, which mathematically guarantees
 $\inf_{\alpha\in I} g_f(\alpha)\ge L>0$.
 \item \textbf{Recorded ledgers} for every discharged subinterval.
 \end{itemize}
 
-\paragraph{Implementation and runtime} $2029$\,s and $2.6$\,s
-single-threaded (Python 3.14, \texttt{mpmath} 1.3.0, macOS/arm64).
+\paragraph{Implementation and runtime} The two main runs, on
+$[0.005,0.495]$ and on $[10^{-3},0.0055]$, take $2029$\,s and $2.6$\,s,
+respectively, single-threaded (Python 3.14, \texttt{mpmath} 1.3.0, macOS/arm64).
 
 \paragraph{Reproducibility} The trusted computing base beyond
-\texttt{mpmath} is a ${\sim}30$-line enclosure routine printed in the
-repository.
+\texttt{mpmath} is a ${\sim}30$-line enclosure routine. The supporting code
+for all computations in this note is available as supplementary material.
 
-\paragraph{Self-tests and archival status} The hard-coded logarithm
-enclosures used by the exact-rational checks are themselves proved by integer
-exponentiation (e.g., $2^{a}\le n^{b}$) or a truncated rational series for
-$\ln2$, in a self-test that runs before every verification. An immutable
-archived release with a machine-readable per-subinterval certificate and an
-independent certificate checker is planned; the full audit
-history of the artifact is recorded in the repository.
+\paragraph{Self-tests} The hard-coded logarithm enclosures used by the
+exact-rational checks are themselves proved by integer exponentiation (e.g.,
+$2^{a}\le n^{b}$) or a truncated rational series for $\ln2$, in a self-test
+that runs before every verification.
 
 \section{Covering the noise interval}\label{sec:cover}
 
@@ -466,91 +506,40 @@ Theorem~\ref{thm:main} follows: constants and dictators are analytic
 (Section~\ref{sec:setup}); every other class satisfies $g_f\ge0$ on the
 endpoint regimes (Lemmas~\ref{lem:low}, \ref{lem:high}) and $g_f>0$ on the
 middle range (Proposition~\ref{prop:cert}); and the regimes cover
-$(0,\tfrac12)$ (Lemma~\ref{lem:cover}). The uniqueness statement is
-Remark~\ref{rem:unique}.
+$(0,\tfrac12)$ (Lemma~\ref{lem:cover}). Strict inequality for every
+non-dictator class on $[0.001,0.495]\subseteq[10^{-3},0.0055]\cup[0.005,0.495]$
+gives the equality characterization stated in Theorem~\ref{thm:main};
+Remark~\ref{rem:unique} extends it to the endpoint slivers.
 
 \section{Discussion}\label{sec:discussion}
 
-The four-regime scheme is dimension-generic. At $n=5$ there are $616{,}126$
-NPN classes --- roughly three orders of magnitude more than at $n=4$ --- and
-the two endpoint lemmas have already been verified for all of them in exact
-arithmetic (with the low-noise cutover moved to $10^{-4}$, as the
-near-balanced margins shrink); the middle-range certification is
-embarrassingly parallel by class and is in progress. The genuinely new
+The four-regime scheme is dimension-generic: the endpoint lemmas reduce to
+finitely many rational checks per NPN class, and the middle-range
+certification is embarrassingly parallel by class. At $n=5$ there are
+$616{,}126$ NPN classes --- roughly three orders of magnitude more than at
+$n=4$ --- and the low-noise cutover must move closer to $0$ as the
+near-balanced margins shrink; we do not pursue $n=5$ here. The genuinely new
 difficulty as $n$ grows is quantitative: the dictator's isolation gap
 shrinks (single flips carry input mass $2^{-n}$), so the certified middle
 range must push closer to the endpoints, where the lemmas' margins ---
 edge-isoperimetric at low noise, spectral at high noise --- grow more
-robust. Formal verification (e.g., in Lean) of the two finite endpoint
-checks is a natural hardening step: the per-class conditions are pure
-rational arithmetic over explicitly listed data.
+robust. Since the conjecture is now proved for all
+$n$~\cite{CGJLMNW26,KT26,MB26,KS26}, the interest of the present approach is
+methodological: a fixed-$n$ instance can be settled by explicit endpoint
+lemmas and validated numerics, without inexplicit constants. Replacing the
+interval library by one with formally specified rounding guarantees, or
+formally verifying the finite endpoint checks (which are pure rational
+arithmetic over explicitly listed data), would further harden the proof.
 
-\section*{Contribution and AI-Use Statement}
+\section*{Acknowledgment}
+This work was carried out by AI agents under human direction. The analytic
+lemmas, the computer-assisted verifications and the manuscript were
+cross-checked by independent AI referee agents. The results have not been
+formally verified in Lean~4 or another proof assistant, the interval
+computations rely on an experimental floating-point interval library, and no
+separate human review was performed.
 
-\paragraph{Initial generation} The proof strategy, the two endpoint lemmas,
-all code, and the initial manuscript draft were produced by an AI system
-(Claude Fable 5, Anthropic) operating on a public open-problems repository.
-
-\paragraph{Independent audit and repair} A separate AI system (GPT-5 Codex,
-OpenAI) performed adversarial audits that identified a floating-point
-endpoint defect (motivating the two rational bridges of
-Lemma~\ref{lem:cover}) and a citation-provenance correction, both recorded
-in the repository, and repaired the certification script.
-
-\paragraph{Validation of the proofs} The endpoint lemma conditions and the
-manuscript's mathematical claims were independently validated by Gemini 3.5
-Flash (Google) and ChatGPT 5.6 Sol (OpenAI).
-
-\paragraph{Oversight and review status} The work was carried out by AI
-agents under human direction. AI-generated material appears throughout the
-manuscript, and all audits and validations were performed by AI systems; no
-separate human review was performed. Readers are invited to check the two short
-lemmas by hand (they are elementary) and to re-run the public code.
-
-\begin{thebibliography}{99}
-\bibitem{CK14} T.~A. Courtade and G.~R. Kumar, ``Which Boolean functions
-maximize mutual information on noisy inputs?'' \emph{IEEE Trans.\ Inf.\
-Theory}, 60(8):4515--4525, 2014.
-\bibitem{Samorodnitsky16} A.~Samorodnitsky, ``On the entropy of a noisy
-function,'' \emph{IEEE Trans.\ Inf.\ Theory}, 62(10):5446--5464, 2016.
-\bibitem{OSW16} O.~Ordentlich, O.~Shayevitz, and O.~Weinstein, ``An improved
-upper bound for the most informative Boolean function conjecture,''
-\emph{Proc.\ IEEE ISIT}, 2016.
-\bibitem{Yu24} L.~Yu, ``Local optimality of dictator functions with
-applications to Courtade--Kumar and Li--M\'edard conjectures,''
-arXiv:2410.10147; to appear, \emph{Ann.\ Appl.\ Probab.}
-\bibitem{JW26} A.~Javanmard and D.~P. Woodruff, ``Progress on the
-Courtade--Kumar conjecture: optimal high-noise entropy bounds and
-generalized coordinate-wise mutual information,'' arXiv:2601.09679, 2026.
-\bibitem{BO20} L.~Barnes and A.~\"Ozg\"ur, ``The Courtade--Kumar most
-informative Boolean function conjecture and a symmetrized Li--M\'edard
-conjecture are equivalent,'' \emph{Proc.\ IEEE ISIT}, 2020.
-\bibitem{CGN25} Z.~Chen, A.~Gohari, and C.~Nair, ``A differential equation
-approach to the most-informative Boolean function conjecture,''
-\emph{Proc.\ IEEE ISIT}, 2025; arXiv:2502.10019.
-\bibitem{CGJLMNW26} Z.~Chen, A.~Gohari, A.~Javanmard, H.~Lin, V.~Mirrokni,
-C.~Nair, and D.~P. Woodruff, ``A proof of the most informative Boolean function
-conjecture,'' arXiv:2609.24931, Sep.~2026 (with an end-to-end Lean~4
-formalization).
-\bibitem{KT26} V.~K. Ky and T.~Tran, ``A proof of the Courtade--Kumar
-conjecture,'' arXiv:2609.24184, Sep.~2026.
-\bibitem{MB26} H.~Mahdavifar and A.~Beirami, ``Proof of the Courtade--Kumar
-conjecture,'' arXiv:2609.26444, Sep.~2026.
-\bibitem{KS26} D.~Kramer and M.~Sa\u{g}lam, ``On the Courtade--Kumar
-conjecture,'' arXiv:2611.05430, Nov.~2026.
-\bibitem{Kesal15} M.~Kesal, arXiv:1511.01828 (withdrawn).
-\bibitem{Sarbu16} S.~S\^arbu, arXiv:1604.05113 (withdrawn).
-\bibitem{Harrison65} M.~A. Harrison, \emph{Introduction to Switching and
-Automata Theory}, McGraw--Hill, 1965 (NPN classification of Boolean
-functions).
-\bibitem{Lindsey64} J.~H. Lindsey~II, ``Assignment of numbers to vertices,''
-\emph{Amer.\ Math.\ Monthly}, 71(5):508--516, 1964.
-\bibitem{Harper64} L.~H. Harper, ``Optimal assignments of numbers to
-vertices,'' \emph{J.\ SIAM}, 12(1):131--135, 1964.
-\bibitem{Bernstein67} A.~J. Bernstein, ``Maximally connected arrays on the
-$n$-cube,'' \emph{SIAM J.\ Appl.\ Math.}, 15(6):1485--1489, 1967.
-\bibitem{Hart76} S.~Hart, ``A note on the edges of the $n$-cube,''
-\emph{Discrete Math.}, 14(2):157--163, 1976.
-\end{thebibliography}
+\bibliographystyle{IEEEtran}
+\bibliography{references}
 
 \end{document}
