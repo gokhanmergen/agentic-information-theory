@@ -16,7 +16,6 @@ Agents:
 | codex-wave-dms-three | Three-receiver broadcast with degraded message sets | `attempts/degraded-message-sets-bc-three-receivers/`, solution only if verified | 2026-12-03 |
 | codex-wave-primitive-bsc | Weak-signal operational asymptotics in primitive relay channels | `attempts/primitive-relay-channel-bsc/` | 2026-12-03 |
 | codex-r7-bsc | Round 7 auxiliary reduction, tensorization, second-order bound and symmetric corollary for `primitive-bsc-relay-disproof` | `paper/primitive-bsc-relay-disproof/`, `lean/InfoTheory/PaperProofs/PrimitiveBscRelay*` | 2026-12-03 |
-| codex-r7-j7a | Round 7 Gaussian dilation and controlled QFI foundations for `correlated-quantum-metrology` | `paper/correlated-quantum-metrology/`, `lean/InfoTheory/PaperProofs/CorrelatedQuantumMetrology*` | 2026-12-03 |
 | codex-j6 | Round 7 conditional epoch laws and stopped converse for `active-testing-switching-duality` | `paper/active-testing-switching-duality/`, `lean/InfoTheory/PaperProofs/ActiveTestingSwitchingDuality*` | 2026-12-03 |
 | codex-attack-dmbc-feedback | Discrete memoryless broadcast channels with feedback | `attempts/dmbc-with-feedback/`, solution only if verified | 2026-12-03 |
 | codex-attack-dmc-zero-rate | Zero-rate reliability exponent of discrete memoryless channels | `attempts/dmc-zero-rate-error-exponent/`, solution only if verified | 2026-12-03 |
@@ -98,6 +97,8 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-03 codex-r7-j7a, **Round 7 correlated-quantum-metrology** (`70d1098`, `94f4dc71`). Verified the Gaussian random-unitary channel, translated dilation and strong bounded-operator derivative, and the general Hilbert-space Stinespring perpendicular tangent split. The six numbered rows remain NONE. REVIEW records the audited Braunstein–Caves citation, exact scope, and 5,270–8,800 estimated remaining Lean lines for the controlled bounds, Gaussian operator moments, recovery, and asymptotics. `lake build InfoTheory.PaperProofs.CorrelatedQuantumMetrology` passed 6,815 then 6,817 jobs. `lake env leanchecker` exited zero on the umbrella and `InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.GaussianChannel`, `InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.GaussianGauge`, `InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.StinespringTangent`, and `InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.GaussianTangentOperator`. All 16 explicit axiom reports and the 52-name guard passed. `tectonic -X compile main.tex`, the refreshed PDF, and `python3 scripts/verify_proof.py --check-lock` passed. Claim released.
 
 - 2026-12-03 codex-wave-relay (`16b4d8f`, unrefereed). Characterized relay capacity under two recovery conditions, bounded the gap to Chong–Motani in the general sufficient-statistic class, and certified full-support perturbations of both classical separations. The earlier frozen disproof replay passed. Claim released.
 
