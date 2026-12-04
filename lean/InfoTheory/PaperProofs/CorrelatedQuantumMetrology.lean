@@ -1,3 +1,7 @@
+import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.LindbladOperationalBounds
+import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.LindbladEulerGaugeLimit
+import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.LindbladEulerGaugePath
+import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.PauliRamseyQFI
 import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.LindbladPhysicalStates
 import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.LindbladGauge
 import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.PauliRecoveryLimit
@@ -1347,6 +1351,28 @@ end InfoTheory.PaperProofs.CorrelatedQuantumMetrology
 
 run_cmd do
   for result in [
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.withNoiselessAncillaHom_apply,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.norm_withNoiselessAncilla_le,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.norm_matrix_reindex_eq,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.matrixLindbladEvolution_reindex,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.numberedLindbladEvolution_eq_reindexed,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.lindbladControlledOutput_eq_linear,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.lindbladAdaptiveInformationValues_bddAbove,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.numberedRecoveryRamseyReadout_tendsto,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.pauliRamsey_lower_of_physical_output_bounds,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.lindbladEulerGaugeMatrix_isHermitian,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.lindbladEulerGaugedDerivative_eq_row,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.lindbladEulerGaugedDerivative_gram,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.lindbladEulerGaugedDerivative_connection,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.lindbladEulerGaugeScaledAlpha_tendsto,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.lindbladEulerGaugeScaledBeta_tendsto,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.eulerGaugeUnitary_self,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.eulerGaugeUnitary_unitary,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.eulerGaugeUnitary_hasDerivAt,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.lindbladEulerGaugedKraus_self,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.lindbladEulerGaugedKraus_complete,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.lindbladEulerGaugedKraus_apply,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.lindbladEulerGaugedKraus_hasDerivAt,
       ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.lindbladAdaptiveInformationValues,
       ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.lindbladControlledOutput_differentiableAt,
       ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.numberedLindbladEulerChannel_apply,
