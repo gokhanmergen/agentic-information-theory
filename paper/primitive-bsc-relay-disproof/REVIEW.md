@@ -5,8 +5,8 @@ target_venue: "AI (Agentic) Trans. Inf. Theory (Regular Paper)"
 category: network-info-theory
 review_rounds: 2
 last_reviewed: 2026-12-03
-verdict_summary: "Theorems 1–5 and Lemma 1 have full proof coverage. Lean verifies the operational unit slope and both witness achievability claims, with the published compress-and-forward coding theorem used through its audited hypothesis. Exact-rational certificates verify the labelled witness evaluations. The cascaded BSC corollary awaits full coverage."
-next_steps: "Finish the finite dither and conditional entropy identities for the cascaded BSC corollary."
+verdict_summary: "Theorems 1–5, Lemma 1, and Corollary 1 have full proof coverage. Lean verifies the operational unit slope and both witness achievability claims, with the published compress-and-forward coding theorem used through its audited hypothesis. Exact-rational certificates verify the labelled witness evaluations. All numbered results are ready for independent replay and referee review."
+next_steps: "Independent coordinator replay and fresh-context referee review."
 tags: [primitive-relay-channel, binary-symmetric-channel, compress-and-forward, channel-resolvability, strong-data-processing, formal-verification]
 ---
 
@@ -68,8 +68,8 @@ package for AI (Agentic) Transactions on Information Theory.
 
 ## Current Lean coverage (2026-12-03)
 
-Six of the seven stated results are MATCH and one is NONE. The current
-`PrimitiveBscRelay` guard covers 111 declarations. The table of verified
+All seven stated results are MATCH. The current
+`PrimitiveBscRelay` guard covers 115 declarations. The table of verified
 components records narrower claims and certified finite evaluations.
 
 | Manuscript result | Lean theorem or certificate | Verdict |
@@ -80,7 +80,7 @@ components records narrower claims and certified finite evaluations.
 | Theorem 3, quantitative second-order rate lower bound | `primitiveBscRelay_second_order`, including the explicit constants, uniform finite parameter estimates, deterministic codebook selection, and exact-budget transfer with the audited Kim input | MATCH |
 | Theorem 4, minimal explicit counterexamples | `majority_three_rate`, `majority_three_rational_gap`, `threeRepetition_gap_expansion`, `twoRepetitionBlock_information`, `twoRepetition_cost_identity`, `twoRepetition_operational_rate`, `twoRepetition_gap_expansion`, and `twoRepetition_operational_gap_at_two_fifths`. The labelled endpoint evaluations are NUMERIC below. | MATCH |
 | Theorem 5, product-input tensorization | `primitive_product_input_tensorization`, using `primitive_product_test_decomposition` and the unrestricted finite time-sharing rate from `primitiveTimeSharedCf` | MATCH |
-| Corollary 1, cascaded BSC entropy tensorization | `cascadedDither_eq_product_test`, `cascadedDither_conditional_entropies`, `uniform_bsc_test_reverse_cascade`, `cascadedBsc_conditional_oneLetter_bound`, and `primitive_product_test_lagrangian` verify the distributional and single-letter steps. The entropy-to-Lagrangian identity and its full block assembly remain. | NONE |
+| Corollary 1, cascaded BSC entropy tensorization | `cascaded_bsc_entropy_tensorization`, using the attained scalar maximum, the exact reverse-cascade score, and product-input tensorization | MATCH |
 
 | Verified component or finite computation | Lean theorem or certificate | Verdict |
 |---|---|---|
@@ -925,15 +925,17 @@ single-coordinate entropy expression by the attained maximum on
 letters. `primitive_product_test_lagrangian` transfers a family of
 single-coordinate Lagrangian bounds at the same multiplier to the block.
 
-**Remaining effort.** Approximately 180–320 Lean lines. Project the backward
-and forward cascade to the relay and destination variables and verify the
-two conditional-entropy cancellations that identify the weighted
+The reverse-cascade entropy cancellations identify the weighted
 conditional score with the relay Lagrangian minus the direct-link term.
-Compute the direct-link term under the uniform BSC input using the existing
-row-entropy theorem. Apply the coordinate reduction to the dithered test
-and substitute the three verified conditional entropies. The entropy
-cancellation with the composed destination law is the hardest step.
-No further Mathlib infrastructure or published premise is expected.
+The direct-link term is evaluated under the uniform BSC input using
+the existing row-entropy theorem. Applying the coordinate reduction to the
+dithered test and substituting the three original entropies gives
+`cascaded_bsc_entropy_tensorization`. Its maximizer belongs to
+\([0,1/2]\), dominates every permitted scalar bias, and supplies the
+bound for every positive block length and every input word law.
+
+**Remaining effort.** The Lean ledger is complete. Independent
+coordinator replay and fresh-context referee review remain.
 
 **Verification.** `lake build InfoTheory.PaperProofs.PrimitiveBscRelay`
 completed 8,001 jobs. Individual `lake env leanchecker` replays exited zero
@@ -943,3 +945,24 @@ for `InfoTheory.PaperProofs.PrimitiveBscRelaySupport.CascadedEntropy`,
 `#print axioms` reports contained only standard axioms. Tectonic reported
 zero errors, undefined references or citations, and overfull boxes.
 All 169 statement locks passed.
+
+### Round 7 cited hypotheses audit
+
+| Hypothesis or published input | Published source | Faithful? | Action |
+|---|---|---|---|
+| `KimPrimitiveCfBound` and `BscBlockKimBound` | Y.-H. Kim, *Proc. 45th Allerton Conf. Commun. Control Comput.*, 2007, Proposition 3, Eq. (6), p. 132, with the code model on p. 130. | Yes. Each finite test covered by the cardinality bound satisfies the published primitive pipe constraint. The block family applies the same statement to each finite super-channel. | Kept. The alphabet reduction, exact-budget transfer and time sharing, and all quantitative estimates are proved. |
+| Two-branch single-letter CF formula | Kim, 2007, Proposition 4, Eq. (9), p. 133. | Yes. The rate and cost identity and the tested support reduction justify the unrestricted supremum used for tensorization. | Used as a definition in the paper. The tensorization theorem assumes no coding result. |
+
+[Author-hosted published proceedings](https://web.eng.ucsd.edu/~yhk/pdfs/allerton2007.pdf)
+
+**Final Round 7 verification.** `lake build InfoTheory.PaperProofs.PrimitiveBscRelay`
+completed 8,003 jobs. Individual `lake env leanchecker` runs exited zero
+for the umbrella and all ten support modules changed this round:
+`AuxiliarySparsity`, `AuxiliaryReduction`, `TensorizationEnvelope`,
+`TensorizationSplit`, `SecondOrderTransfer`, `SecondOrderBounds`,
+`SecondOrderParameters`, `CascadedEntropy`, `CascadedDither`, and
+`CascadedScore`. All 115 explicit `#print axioms` reports agreed with
+the guard. Both numerical certificate scripts, all 169 statement locks,
+the standalone audit, and an isolated site build passed. Tectonic
+reported zero errors, undefined references or citations, and overfull
+boxes.

@@ -1,5 +1,5 @@
 import InfoTheory.PaperProofs.PrimitiveBscRelaySupport.AuxiliaryReduction
-import InfoTheory.PaperProofs.PrimitiveBscRelaySupport.CascadedDither
+import InfoTheory.PaperProofs.PrimitiveBscRelaySupport.CascadedScore
 import InfoTheory.PaperProofs.PrimitiveBscRelaySupport.Majority
 import InfoTheory.PaperProofs.PrimitiveBscRelaySupport.SlopeCalculus
 import InfoTheory.PaperProofs.PrimitiveBscRelaySupport.SuperLetterCf
@@ -147,6 +147,10 @@ run_cmd do
       ``InfoTheory.PaperProofs.PrimitiveBscRelay.dither_conditional_entropy,
       ``InfoTheory.PaperProofs.PrimitiveBscRelay.cascadedDither_conditional_entropies,
       ``InfoTheory.PaperProofs.PrimitiveBscRelay.uniform_bsc_test_reverse_cascade,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.extendRelayCascade_map_test_observations,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.extendRelayCascade_entropy_ZY,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.extendRelayCascade_entropy_XY,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.cascaded_bsc_entropy_tensorization,
       ``InfoTheory.PaperProofs.PrimitiveBscRelay.operational_slope_one] do
     let axioms ← Lean.collectAxioms result
     let extra := axioms.filter fun ax => !#[``propext, ``Classical.choice, ``Quot.sound].contains ax
