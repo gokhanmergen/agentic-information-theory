@@ -11,6 +11,7 @@ import InfoTheory.PaperProofs.CascadeRateDistortionSupport.GaussianDeterminantIn
 import InfoTheory.PaperProofs.CascadeRateDistortionSupport.GaussianFiniteOutput
 import InfoTheory.PaperProofs.CascadeRateDistortionSupport.GaussianRateAlgebra
 import InfoTheory.PaperProofs.CascadeRateDistortionSupport.GaussianOperationalConverse
+import InfoTheory.PaperProofs.CascadeRateDistortionSupport.GaussianQuantizedLimit
 
 /-!
 # Lean proofs for the cascade rate-distortion manuscript
@@ -263,7 +264,18 @@ run_cmd do
       ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_gaussian_cell_entropy_power,
       ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_gaussian_observation_entropy_rate,
       ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_gaussian_operational_rate,
-      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_gaussian_operational_converse] do
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_gaussian_operational_converse,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_gaussian_conditional_density,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_gaussian_elementary_cell_entropy,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_gaussian_elementary_observation_entropy,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_gaussian_elementary_converse,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_gaussian_joint_law_iid,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_gaussian_quantized_expectation,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_gaussian_joint_source_coord,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_gaussian_quantization_error,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_gaussian_quantized_code_basic,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_gaussian_slack_rate_equiv,
+      ``InfoTheory.PaperProofs.CascadeRateDistortion.cascade_gaussian_quantized_pullback_converse] do
     let axioms ← Lean.collectAxioms result
     let extra := axioms.filter fun ax => !#[``propext, ``Classical.choice, ``Quot.sound].contains ax
     unless extra.isEmpty do

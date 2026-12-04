@@ -1538,14 +1538,14 @@ quantizers would be a discrete analog of Theorem~\ref{thm:gauss-conv}.
 The binary-erasure corner theorem (Theorem~\ref{thm:bec}) was verified in
 Lean~4, including the two explicit inner witnesses and the universal
 strict gap for finite time-sharing mixtures. Lean~4 also verifies the
-finite product-form outer-bound argument in Theorem~\ref{thm:finite}
-and the quadratic-distortion transfer for a finite code under source
-quantization. Lean~4 verifies Theorem~\ref{thm:tensor}, including
+finite product-form outer-bound argument and the operational pullback
+bound~\eqref{eq:pullback-lb} in Theorem~\ref{thm:finite} for a
+finite code under source quantization. Lean~4 verifies Theorem~\ref{thm:tensor}, including
 outer-region tensorization, the auxiliary cardinality bound, closedness and
 the exact multi-letter operational characterization. For
-Theorem~\ref{thm:gauss-conv}, Lean~4 verifies the operational Gaussian
-inequalities using the published vector entropy power
-inequality~\cite{Rioul11}. The verification includes the Gaussian posterior
+Theorem~\ref{thm:gauss-conv}, Lean~4 verifies the elementary operational
+Gaussian bound and the sharpened bound based on the published vector
+entropy power inequality~\cite{Rioul11}. The verification includes the Gaussian posterior
 mean's smooth inverse, Jacobian and entropy change of variables, the finite
 encoder and decoder bounds, and the critical-rate limit. Lean~4 also verifies
 the witness variance identities. The continuous witness law and the remaining

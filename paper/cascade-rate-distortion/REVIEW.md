@@ -1053,3 +1053,46 @@ umbrella audit. Tectonic reported zero errors, undefined references or
 citations, and overfull boxes. The standalone-manuscript scan,
 `python3 scripts/verify_proof.py --check-lock` (169 hashes), and the site
 build in an isolated archive also passed.
+
+### EPI-free Gaussian bound and exact finite-code pullback
+
+| Paper result | Lean theorem or certificate | Verdict |
+|---|---|---|
+| Theorem 1, finite-alphabet tensorization and multi-letter operational characterization | `cascade_manuscript_theorem_one` | MATCH |
+| Theorem 2, Gaussian converse, critical limit and exact continuous witness | `cascade_gaussian_elementary_converse`, `cascade_gaussian_operational_converse`, `cascade_wyner_ziv_critical_limit` | NONE, continuous witness identification remains |
+| Theorem 3, finite-alphabet unbounded gap and explicit disproof | `finite_witness_in_outer`, `cascade_gaussian_quantized_pullback_converse`, `verification/certify_closed_form_bounds.py` cover the product-form outer witness, the operational pullback, and the certified numerical comparisons | NONE, quantitative finite witness estimates and their limits remain |
+| Theorem 4, binary-erasure Wyner–Ziv corner | `binary_erasure_wyner_ziv_corner`, `bec_inner_extreme_exact_witnesses` | MATCH |
+| Theorem 3(2), finite comparisons at \\(\\Delta=1/200\\), \\(L=9\\) | `verification/certify_closed_form_bounds.py` | NUMERIC |
+| Table I, six Gaussian grid rows | `verification/certify_closed_form_bounds.py` | NUMERIC |
+| Table III, four binary-erasure rows | `verification/certify_closed_form_bounds.py` | NUMERIC |
+| Cited CSE inclusions | Cuff, Su, and El Gamal, *Proc. IEEE ISIT*, 2009, p. 1201, Eqs. (3)–(4), Theorems 3.1 and 4.1 | CITED |
+| Cited vector entropy-power inequality | Rioul, *IEEE Trans. Inf. Theory* 57(1), 2011, pp. 35–36, Proposition 2, Eq. (8a) and the additive-Gaussian form following Eq. (9) | CITED |
+
+The elementary Gaussian converse now has no EPI premise. Its
+observation entropy bound follows from nonnegativity of relative
+entropy between the actual conditional joint law and the product of
+its two marginals. The quantized block expectation is taken under the
+product PMF of the measured scalar quantized Gaussian source, and each
+pulled-back encoder has identical integer message cardinalities. The
+normalized additional squared-error norm is exactly the scalar Gaussian
+quantization moment. The final operational limit proves a strictly
+positive limiting distortion slack by taking limits of the exponentiated
+rate inequality, giving the stated operational pullback bound.
+There are no new cited assumptions.
+
+| Remaining NONE row | Estimated new Lean | Next dependency |
+|---|---:|---|
+| Theorem 2 | 350–850 lines | Verify the independent Gaussian residual laws, identify the conditional expectation and exact conditional densities, then check the two logarithmic information rates. |
+| Theorem 3 | 1,000–2,300 lines | Prove both quantized witness rate bounds, the clipped-grid and almost-sure small-auxiliary-step limits, and their asymptotics with the exact logarithmic gap constant. |
+
+**Remaining effort:** about 1,350–3,150 Lean lines. The clipped-grid limit
+and measured finite-channel bounds are the main remaining infrastructure.
+
+Verification passed with `lake build InfoTheory.PaperProofs.CascadeRateDistortion`
+(6,915 jobs), `lake env leanchecker` on the umbrella and on
+`GaussianConditionalDensity`, `GaussianElementaryObservation`,
+`GaussianElementaryConverse`, `GaussianQuantizedLaw`,
+`GaussianQuantizedDistortion`, `GaussianQuantizedCodeConverse` and
+`GaussianQuantizedLimit`, and 250 explicit standard-only axiom checks.
+Tectonic, the standalone scan, the isolated site build, and the
+frozen-statement lock check passed.
