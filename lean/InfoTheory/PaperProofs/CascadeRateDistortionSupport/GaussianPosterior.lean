@@ -265,6 +265,14 @@ private theorem integrable_gaussianCellSecondMoment (A : Set E) {a : ℝ} (ha : 
     (by norm_num : 0 ≤ (1 : ℝ)) (1+1)
     (norm_gaussianCellCoefficientDeriv_le 1 (fun _ => by simp))
 
+/-- Every power of the norm is integrable against the unnormalized tilt on the cell. -/
+theorem integrable_gaussianCellWeight_norm_pow (A : Set E) {a : ℝ} (ha : 0 < a) (θ : E)
+    (k : ℕ) : Integrable (fun x => gaussianCellWeight a θ x * ‖x‖ ^ k) (volume.restrict A) := by
+  simpa only [smul_eq_mul, Pi.pow_apply] using (integrable_gaussianCellCoefficient (F := ℝ) A ha θ
+    (continuous_norm.pow k) (by norm_num : 0 ≤ (1 : ℝ)) k (by
+      intro x
+      simp only [one_mul, Pi.pow_apply, Real.norm_eq_abs, abs_of_nonneg (pow_nonneg (norm_nonneg x) k), le_refl]))
+
 /-- The Jacobian in natural coordinates is exactly the posterior covariance. -/
 theorem hasFDerivAt_gaussianCellMean (A : Set E) {a : ℝ} (ha : 0 < a)
     (hA : volume A ≠ 0) (θ : E) :

@@ -42,7 +42,7 @@ private theorem reconstruct_memLp_fst (ξ : Measure (Space d)) (π : Measure (Sp
   have hm₂ : MemLp (fun x : Space d => x i) 2 (π.map Prod.fst) := hm.symm ▸ hξ₂ i
   exact hm₂.comp_of_map measurable_fst.aemeasurable
 
-private theorem feasible_gap_nonneg (hd : 0 < d) (ξ : Measure (Space d))
+theorem feasible_gap_nonneg (hd : 0 < d) (ξ : Measure (Space d))
     (hξ₂ : ∀ i, MemLp (fun x : Space d => x i) 2 ξ)
     (hac : ξ ≪ volume) (hp : Integrable (llr ξ volume) ξ)
     {D P : ℝ} (hD : 0 < D) {π : Measure (Space d × Space d)}

@@ -1,3 +1,4 @@
+import Mathlib.Data.Finset.Max
 import Mathlib.Algebra.Order.Floor.Semiring
 import Mathlib.Analysis.SpecialFunctions.Exp
 
@@ -42,5 +43,36 @@ theorem ramseyBlockCount_information_lower_bound (t Ω Γ : ℝ) (ht : 0 ≤ t) 
   have h := mul_le_mul_of_nonneg_left (ramseyBlockCount_lower_bound (4*Γ*t) (by positivity))
     (show 0 ≤ 4 * Ω^2 * t^2 by positivity)
   convert h using 1 <;> ring
+
+/-- The best positive integer Ramsey block count is attained. The tail
+is bounded by 1/m and hence eventually below the one-block value. -/
+theorem ramseyBlocks_exists_maximizer (x : ℝ) (hx : 0 ≤ x) :
+    ∃ m : ℕ, 0 < m ∧ ∀ n : ℕ, 0 < n →
+      Real.exp (-x/n)/n ≤ Real.exp (-x/m)/m := by
+  obtain ⟨k,hk⟩ := exists_nat_gt (Real.exp x)
+  have hk' : 0 < (k:ℝ) := (Real.exp_pos x).trans hk
+  have hk1 : 1 ≤ k := by
+    have h : 0 < k := by exact_mod_cast hk'
+    omega
+  let S := Finset.Icc 1 k
+  let f (m : ℕ) := Real.exp (-x/m)/m
+  have h₁ : 1 ∈ S := Finset.mem_Icc.2 ⟨le_rfl,hk1⟩
+  obtain ⟨m,hm,hmax⟩ := Finset.exists_max_image S f ⟨1,h₁⟩
+  refine ⟨m, (Finset.mem_Icc.1 hm).1,?_⟩
+  intro n hn
+  by_cases hnk : n ≤ k
+  · exact hmax n (Finset.mem_Icc.2 ⟨hn,hnk⟩)
+  · have hn' : 0 < (n:ℝ) := by exact_mod_cast hn
+    have hk₂ : (k:ℝ) ≤ n := by exact_mod_cast (Nat.le_of_lt (lt_of_not_ge hnk))
+    calc
+      f n ≤ 1/n := by
+        apply div_le_div_of_nonneg_right _ hn'.le
+        exact Real.exp_le_one_iff.2 (by exact div_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr hx) hn'.le)
+      _ ≤ (Real.exp x)⁻¹ := by
+        rw [one_div]
+        exact inv_le_inv₀ hn' (Real.exp_pos x) |>.2 (hk.le.trans hk₂)
+      _ = f 1 := by simp [f,Real.exp_neg]
+      _ ≤ f m := hmax 1 h₁
+
 
 end InfoTheory.PaperProofs.CorrelatedQuantumMetrology

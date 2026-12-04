@@ -5,8 +5,8 @@ target_venue: "AI (Agentic) Trans. Inf. Theory (Full Paper)"
 category: quantum-info
 review_rounds: 2
 last_reviewed: 2026-12-03
-verdict_summary: "Both physical bounds of the adaptive Stinespring lemma, both fixed-gauge Gaussian QFI bounds, and the Ramsey block choice are kernel verified. Variational optimization, recovery, limits, and spectral results remain."
-next_steps: "Evaluate the two variational duals, identify the physical tagged recovery with its logical coherence, and prove the endpoint limits."
+verdict_summary: "Lemma 1 and Theorem 1(a) are kernel verified. Theorem 1(b) has a physical tagged recovery and differentiated logical coherence limit. Its operational lower bound, part (c), and the spectral and multi-axis results remain."
+next_steps: "Use the recovered logical limits to establish the operational Ramsey lower bound, then prove spin squeezing and the endpoint limits."
 tags: [quantum-metrology, quantum-fisher-information, correlated-noise, quantum-error-correction, schur-hadamard, minimax-duality]
 ---
 
@@ -884,3 +884,298 @@ gate. All 119 explicit axiom reports and the guard were standard-only.
 Tectonic recorded zero errors, undefined references or citations, and
 overfull boxes. The 17-entry bibliography, source, isolated site build,
 and all 169 frozen-statement locks passed.
+
+### Attained box duals and differentiated physical recovery
+
+| Numbered result | Current Lean coverage | Verdict |
+|---|---|---|
+| Lemma 1 | `stinespringMUseAdaptive_information_le`, `parallelChannelWithAncilla_information_le`. | MATCH |
+| Theorem 1 | Part (a) is matched by `adaptive_spinDual_isLeast`, `variational_spinDual_isLeast`, `variational_sandwich`, `spinGaussianAdaptive_information_le_box`, `spinGaussianSingleInterrogation_information_le_box`, and `spinGaussian_fullGauge_infimum_eq_box`. Part (b) has the exact single-tag product weights, CPTP reflection, logical diagonals and coherence, and differentiated recovery limit. The operational Ramsey bound and all of part (c) remain. | NONE |
+| Proposition 1 | Row-sum and scalar reductions verified. Invariant-block reduction and spectral comparison remain. | NONE |
+| Theorem 2 | Zero-amplitude criterion verified. Operator distance, multi-axis recovery and QFI bounds remain. | NONE |
+| Corollary 1 | Staggered covariance verified. The criterion and achievability use Theorem 2. | NONE |
+| Proposition 2 | Congruence kernel, line projection, box optimum and QFI coefficient remain. | NONE |
+
+`constraintDual_attained_support` proves the needed finite-dimensional
+minimization by norm-preserving Hahn–Banach extension from the
+constraint kernel. The max product and ℓ² product yield respectively
+the sum and the root-sum-square of the two dual norms. The primal graph
+uses the exact coefficient $2\sqrt{\gamma t}A^\top w$. Normalizing
+its squared support gives the same two box functionals, with
+$\Sigma_N=AA^\top$, including the zero-weight branch and the precise
+rescaling by $\sqrt{1+4\gamma t\,w^\top\Sigma_Nw}$. The upper bounds
+hold for each allowed finite protocol, hence for its optimum. The exact
+full gauge infimum uses all scalar shifts, complex displacements and
+Hermitian mixing matrices. No Sion premise enters the proofs.
+
+The recovery `reflectionRecoveryControl` uses one retained tag bit.
+After the conditional mirror it applies the reflection about the
+unmirrored probe vector on the second branch, then discards and
+re-encodes the probe. This fixes the code vector and changes the sign
+of the orthogonal error directions, implementing the same residual-sign
+cancellation as the Kraus construction in the paper.
+`reflectionRecoveryControl_iterate_encoded` identifies each finite
+physical recovery cycle. `reflectionLogicalStep_diag` preserves both
+logical populations. `reflectionLogicalStep_iterate_offdiag` gives the
+power of the exact finite coherence multiplier. Its first-order
+coefficient is $-2i\omega\Omega-2\Gamma$ because the jump second moments
+cancel, leaving the sum of the squares of the jump means.
+`recoveredCoherence_derivative_power_limit` matches the
+frequency derivative of the same logical coherence limit at each fixed
+operating point. The uniform rate in the text remains to be formalized.
+The product code checks give the exact projected signal and jumps even
+at deterministic boundary coordinates. No new published hypotheses
+enter these results.
+
+**Updated remaining effort.** Theorem 1 is approximately 800–1,500 Lean
+lines. The total is approximately 3,560–6,100. The next dependency is
+decoding the physical output to transfer the limiting Ramsey information
+as an operational lower bound, then the finite-memory raised-cosine
+bound and the two endpoint ratios.
+
+**Verification.** `lake build InfoTheory.PaperProofs.CorrelatedQuantumMetrology`
+completed 6,865 jobs. Gated `lake env leanchecker` exited zero for the
+umbrella and the seven support modules `VariationalMinimax`,
+`SpinVariationalDual`, `RecoveryCoherence`, `RecoveryKraus`,
+`RecoveryLogical`, `SpinProductCode`, and `SLDLimit`. All 153 explicit
+axiom reports and the umbrella guard were standard-only. Tectonic, the
+isolated site build, and all 169 frozen-statement locks passed.
+
+### Operational single-block Ramsey bound and the short-time ratio
+
+| Numbered result | Current Lean coverage | Verdict |
+|---|---|---|
+| Lemma 1 | `stinespringMUseAdaptive_information_le`, `parallelChannelWithAncilla_information_le`. | MATCH |
+| Theorem 1 | Part (a) is matched, including `spinGaussianAdaptiveInformation_le` on the operational supremum. Part (b) has the physical single-tag recovery and `spinGaussianAdaptiveInformation_ramsey`, the exact one-block lower bound. Part (c) has `spinGaussianAdaptiveInformation_short_time` and the three `raisedCosine` coefficient identities. The independent-block protocol, the operational squeezed-memory bound, and the long-time ratio remain. | NONE |
+| Proposition 1 | Row-sum and scalar reductions verified. Invariant-block reduction and spectral comparison remain. | NONE |
+| Theorem 2 | Zero-amplitude criterion verified. Operator distance, multi-axis recovery and QFI bounds remain. | NONE |
+| Corollary 1 | Staggered covariance verified. The criterion and achievability use Theorem 2. | NONE |
+| Proposition 2 | Congruence kernel, line projection, box optimum and QFI coefficient remain. | NONE |
+
+`reflectionPhysicalRamseyPath_eq_controlledOutput` realizes every
+finite member of the subdivided Ramsey family with the same physical
+channel used in the converse, a fixed tagged initial state, and exactly
+one reflection control between consecutive interrogations. The
+operational value set constrains the final control to identity and
+ranges over every finite ancilla size and density matrix. The decoder
+is a fixed CPTP map. It sends the retained density path and its tangent
+to the corresponding qubit path and tangent, so QFI data processing
+and the entrywise lower semicontinuity lemma lift the exact limiting
+qubit coefficient to the retained physical optimum.
+
+The spin specialization realizes every box weight, with signal
+$g^\top w$, dephasing $\gamma w^\top AA^\top w$, and coefficient
+$4t^2(g^\top w)^2e^{-4\gamma t w^\top AA^\top w}$. Taking the
+coordinatewise sign of $g$ squeezes the adaptive/variational ratio
+between $e^{-4\Gamma t}$ and $1+4\Gamma t$ for $t>0$, giving the
+one-sided short-time limit. `raisedCosine_sum_sq`,
+`raisedCosine_neighbor_sum`, and `raisedCosineVariance_lt` establish
+the exact coefficient normalization, exact overlap, and strict
+variance bound in the memory argument. Their grid index is $j=m+L$,
+with the additional zero coefficient at $j=0$. No new cited
+hypotheses enter these proofs.
+
+**Updated remaining effort.** Theorem 1 needs approximately 850–1,650
+Lean lines. The total is approximately 3,600–6,250. The immediate
+step is a spectator-preserving Kraus extension and active-slot
+selection on a finite register, then the exact reset-and-store
+iteration and additive Ramsey limit for an arbitrary number of
+blocks. The largest remaining dependency is the raised-cosine Dicke
+state in a physical memory tensor product, with explicit collective
+spin transitions, first and second tangent moments, and its
+operational transfer. The final long-time argument uses the Gram
+nullspace and range cases of the attained dual.
+
+**Verification.** `lake build InfoTheory.PaperProofs.CorrelatedQuantumMetrology`
+completed 6,873 jobs. Gated `lake env leanchecker` exited zero for the
+umbrella and for support modules `RecoveryCoherence`, `RecoveryLogical`,
+`SLDChannel`, `RaisedCosine`, `RecoveryDecode`, `RecoveryRamsey`, and
+`RecoveryState`. The 180 explicit axiom reports and the umbrella guard
+were standard-only. Tectonic reported no errors, undefined references or
+citations, or overfull lines. The 17-entry bibliography, isolated site
+build, and all 169 frozen-statement locks passed.
+
+### Spectator controls and product output information
+
+| Numbered result | Current Lean coverage | Verdict |
+|---|---|---|
+| Lemma 1 | `stinespringMUseAdaptive_information_le`, `parallelChannelWithAncilla_information_le`. | MATCH |
+| Theorem 1 | Part (a), the single-block operational lower bound in part (b), the short-time ratio, and the finite raised-cosine coefficient identities in part (c) are verified. `controlWithSpectators_apply_blocks`, `physicalControlWithSpectators_apply_product`, `diagonalDephasingWithAncilla_apply_product`, and `repeatedPhysicalInformation` now verify the spectator operations and exact independent-product information used by the multiple-block argument. The operational schedule, squeezed-memory lower bound, and long-time ratio remain. | NONE |
+| Proposition 1 | Row-sum and scalar reductions verified. Invariant-block reduction and spectral comparison remain. | NONE |
+| Theorem 2 | Zero-amplitude criterion verified. Operator distance, multi-axis recovery and QFI bounds remain. | NONE |
+| Corollary 1 | Staggered covariance verified. The criterion and achievability use Theorem 2. | NONE |
+| Proposition 2 | Congruence kernel, line projection, box optimum and QFI coefficient remain. | NONE |
+
+The spectator extension is a fixed CPTP map whose Kraus operators are
+exactly identity on spectator memory tensor the selected control. The
+block formula also holds when the spectator is entangled with the
+selected subsystem. The dephasing and control product formulas use the
+same ancilla-first numbering as the physical channel. Exact Kraus
+composition and basis permutation give fixed operations for an
+inter-interrogation interval. The product-rule derivative and the
+sum of local SLDs give exactly $m$ times the one-copy information for
+any $m$ independent copies, including singular states and the empty
+register convention used by the induction. No literature premise
+was added.
+
+**Updated remaining effort.** Theorem 1 needs approximately 700–1,450
+Lean lines, and the paper as a whole approximately 3,450–6,050. First
+construct the single finite schedule that successively exchanges the
+active probe and tag with each prepared slot, preserving equal slice
+length and the absence of a final control. The independent output
+induction and the checked product information then give the Ramsey
+coefficient for every positive block count. Combine it with the
+verified scalar rounding bound. The harder dependency is the
+entangled-memory schedule and the physical Dicke-state moment
+calculation, followed by the long-time range and nullspace limits.
+
+**Verification.** `lake build InfoTheory.PaperProofs.CorrelatedQuantumMetrology`
+completed 6,875 jobs. Gated `lake env leanchecker` passed individually
+for `CorrelatedQuantumMetrologySupport.RecoveryMemory` and the umbrella.
+All 191 explicit axiom probes and the guard were standard-only. The
+isolated site build and all 169 frozen-statement locks passed.
+
+### Operational repetition and the universal Ramsey bound
+
+| Numbered result | Current Lean coverage | Verdict |
+|---|---|---|
+| Lemma 1 | `stinespringMUseAdaptive_information_le`, `parallelChannelWithAncilla_information_le`. | MATCH |
+| Theorem 1 | Part (a) is verified, including both attained box duals and the exact full gauge value. Part (b) has the single-tag code and recovery, `spinVariational_exists_maximizer`, `spinGaussianAdaptiveInformation_ramseyBlocks`, `spinGaussianAdaptiveInformation_ge_variational`, and `spinGaussianAdaptiveInformation_unscaled_bounds`. Part (c) has the attained integer-block branch, the short-time ratio, and the finite raised-cosine coefficient identities. The squeezed-memory information lower bound and the long-time limit remain. | NONE |
+| Proposition 1 | Row-sum and scalar reductions verified. Invariant-block reduction and spectral comparison remain. | NONE |
+| Theorem 2 | Zero-amplitude criterion verified. Operator distance, multi-axis recovery and QFI bounds remain. | NONE |
+| Corollary 1 | Staggered covariance verified. The criterion and achievability use Theorem 2. | NONE |
+| Proposition 2 | Congruence kernel, line projection, box optimum and QFI coefficient remain. | NONE |
+
+`exists_serial_dephasing_schedule` takes any two finite schedules with
+the same step duration and constructs one finite control sequence and
+initial density matrix. A fixed permutation transfers the first
+output to spectator memory as the second block enters the active
+probe register. The final control in the combined schedule is
+identity. The output is the tensor product of the two independent
+outputs up to this fixed basis numbering. Product differentiation and
+SLD additivity give `dephasingAdaptiveInformationValues_mul_mem` for
+every positive block count. The code during each block uses the one
+noiseless tag qubit. The formal repetition retains the completed
+outputs in finite quantum memory, which is allowed in the operational
+supremum in the manuscript.
+
+The resulting lower bound has exactly the phase exponent
+$-4\gamma t w^\top AA^\top w/b$ and prefactor
+$4t^2(g^\top w)^2/b$ for every positive integer $b$. Compactness
+supplies a maximizing box weight. The integer block objective attains
+its maximum since its tail is bounded by $1/b$ and the one-block
+value is positive. The ceiling choice gives the $e^{-1}$ bound, and
+the two denominators give the stated unscaled upper constant $8$.
+No literature premise was added. No numbered statements changed.
+
+**Updated remaining effort.** Theorem 1 needs approximately 650–1,350
+Lean lines. The total is approximately 3,400–5,950. The next dependency
+is applying the reflection recovery to each entangled memory slot
+and taking the state and frequency-derivative limits of the exact
+finite tensor dephasing. The hardest remaining step is constructing
+the normalized raised-cosine Dicke state in the physical memory basis
+and evaluating its collective spin moments. The long-time proof then
+uses the two Gram range and nullspace cases of the attained dual.
+
+**Verification.** `lake build InfoTheory.PaperProofs.CorrelatedQuantumMetrology`
+completed 6,877 jobs. Gated `lake env leanchecker` exited zero for the
+umbrella and `RamseyBlocks`, `RecoveryMemory`, `RecoveryState`, and
+`RecoverySchedule`. All 203 explicit axiom reports and the guard
+were standard-only. Tectonic reported no errors, undefined references
+or citations, or overfull lines. The citation crosscheck, isolated
+site build, and all 169 frozen-statement locks passed.
+
+### Finite memory spin moments and Dicke shells
+
+| Numbered result | Current Lean coverage | Verdict |
+|---|---|---|
+| Lemma 1 | `stinespringMUseAdaptive_information_le`, `parallelChannelWithAncilla_information_le`. | MATCH |
+| Theorem 1 | Parts (a) and (b), the attained integer-block branch and the short-time ratio are verified. Part (c) now has the exact finite logical-memory moments, the centered-observable QFI reduction, the dephasing variance increment limit, the raised-cosine coefficient identities, and Dicke shell normalization. The operational entangled-memory implementation, raised-cosine Dicke expectation, squeezed-memory lower branch and long-time ratio remain. | NONE |
+| Proposition 1 | Row-sum and scalar reductions verified. Invariant-block reduction and spectral comparison remain. | NONE |
+| Theorem 2 | Zero-amplitude criterion verified. Operator distance, multi-axis recovery and QFI bounds remain. | NONE |
+| Corollary 1 | Staggered covariance verified. The criterion and achievability use Theorem 2. | NONE |
+| Proposition 2 | Congruence kernel, line projection, box optimum and QFI coefficient remain. | NONE |
+
+`logicalMemoryDecay_trace_Jy` and `logicalMemoryDecay_trace_Jy_sq`
+prove the collective Y mean and second moment directly from the
+one- and two-coordinate spin transitions. The exact site-square
+correction is $(1-\eta^2)K/4$ for trace-one states. The rotating-frame
+frequency derivative gives $2\tau\Omega\eta\langle J_x\rangle$.
+Applying the proved error-propagation inequality to that derivative
+and the exact second moment yields the finite logical-memory lower
+bound of the squeezed-state argument whenever the variance is
+positive. This is a statement about the exact logical channel.
+The memory-slot physical transfer remains to be connected to the
+operational supremum. The separate scalar limit is
+$K(e^{x/K}-1)\to x$ for every real $x$.
+
+The Y-basis tensor rotation is unitary. The number of basis labels
+with $k$ positive Y modes is exactly $\binom{K}{k}$, and the uniformly
+normalized shells form an orthonormal family. No literature premise
+was added.
+
+**Updated remaining effort.** Theorem 1 needs approximately 500–1,050
+Lean lines. The total is approximately 3,250–5,650. The next lemma
+applies the tagged encoder, diagonal dephasing, and decoder to each
+spectator block of an entangled memory. Iterating over selected slots
+then gives exactly the logical frequency path and tangent constructed
+here. The central Dicke transition amplitude uses the number of
+edges between adjacent shells. Combining that transition with the
+finite spin and raised-cosine formulas gives the squeezed lower
+branch. The long-time ratio uses the two Gram range and nullspace
+cases of the attained dual.
+
+**Verification.** `lake build InfoTheory.PaperProofs.CorrelatedQuantumMetrology`
+completed 6,881 jobs. Gated `lake env leanchecker` exited zero for the
+umbrella and `RecoveryState`, `SqueezedSpinMoments`, and `SqueezedDicke`.
+The guard and all 220 explicit axiom reports were standard-only.
+Tectonic reported no errors, undefined references or citations, or
+overfull lines. The citation crosscheck, isolated site build, and
+all 169 frozen-statement locks passed.
+
+### Entangled memory schedules and the normalized ladder limit
+
+| Numbered result | Current Lean coverage | Verdict |
+|---|---|
+| Lemma 1 | `stinespringMUseAdaptive_information_le`, `parallelChannelWithAncilla_information_le`. | MATCH |
+| Theorem 1 | Parts (a), (b), the attained integer-block branch, and the short-time ratio are verified. Part (c) now has the exact independent logical-memory moments and finite QFI reduction, the physical entangled-memory schedule and selected-slot attenuation, the Y-basis operator identities, and the normalized raised-cosine ladder limit. The final product state and tangent transfer, the raised-cosine Dicke expectation, the operational squeezed lower branch and the long-time ratio remain. | NONE |
+| Proposition 1 | Row-sum and scalar reductions verified. Invariant-block reduction and spectral comparison remain. | NONE |
+| Theorem 2 | Zero-amplitude criterion verified. Operator distance, multi-axis recovery and QFI bounds remain. | NONE |
+| Corollary 1 | Staggered covariance verified. The criterion and achievability use Theorem 2. | NONE |
+| Proposition 2 | Congruence kernel, line projection, box optimum and QFI coefficient remain. | NONE |
+
+`reflectionEntangledMemoryStep_apply` treats every off-diagonal
+spectator block independently and gives exactly the one-qubit coherence
+multiplier, its conjugate, or the unchanged diagonal entry.
+`reflectionMemorySchedule_decoded` constructs a finite schedule of
+fixed CPTP controls for any nonempty slot list and any positive number
+of equal-duration slices per slot. The joined controls decode and
+change the active tag basis at slot boundaries while retaining the
+entangled spectator memory. `reflectionMemorySchedule_final` proves
+that the last control is identity. A fixed final decoder recovers the
+fold of the logical slot maps, so it can serve as a QFI readout.
+
+The finite Y-basis rotation intertwines the local X flip and
+diagonalizes the local Y observable. The collective Y eigenvalue is
+half the signed site count. The normalized neighboring scalar
+transition converges to one at every fixed displacement. With the
+theorem's exact trigonometric amplitudes, the weighted transition
+converges to $\cos(\pi/(2L))$ at every positive width $L$. No literature
+premise was added.
+
+**Updated remaining effort.** Theorem 1 needs approximately 420–950
+Lean lines. The total is approximately 3,170–5,550. The next step
+identifies the exact coefficient product for the bit-string basis
+and takes its finite product state and derivative limits, then
+transfers the measured spin response to the operational supremum.
+The raised-cosine Dicke expectation uses the cardinality of upward
+edges between adjacent shells. The long-time comparison splits the
+attained dual into its Gram range and nullspace cases.
+
+**Verification.** `lake build InfoTheory.PaperProofs.CorrelatedQuantumMetrology`
+completed 6,889 jobs. Gated `lake env leanchecker` exited zero for the
+umbrella and `RecoverySchedule`, `RecoveryEntangledMemory`,
+`RecoveryEntangledSchedule`, `SqueezedDicke`, `SqueezedDickeOperators`,
+and `RaisedCosineLimit`. The guard and all 236 explicit axiom reports
+were standard-only. The isolated site build and all 169
+frozen-statement locks passed.

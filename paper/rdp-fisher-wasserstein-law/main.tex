@@ -64,7 +64,7 @@ rely on the universal factor-of-two MSE inequality $R_{P_X}(D, 0) \le R_{P_X}(D/
 \subsection{Summary of Main Contributions}
 This paper resolves these questions completely in the high-rate regime $D \to 0^+$ under minimal Sobolev regularity assumptions on $P_X$ (finite second moment, finite differential entropy, finite Fisher information $J(X) < \infty$, and local boundedness of the density, which is automatic in $d=1$). Specifically, our contributions are fivefold:
 \begin{enumerate}
-  \item \emph{Non-asymptotic forward-Gaussian SLB gap and $o(D)$ tightness (Theorem~\ref{thm:slb}):} Combining de Bruijn's identity~\cite{Stam59,Barron86} with the Brown / I-MMSE identity~\cite{GuoShamaiVerdu05}, we prove the explicit non-asymptotic bound $0 \le R_{P_X}(D_\tau,\infty) - R_{\SLB}(D_\tau) \le \frac{1}{2}\int_0^\tau \bigl(J(Y_s) - J(Y_\tau)\bigr)\,ds$, where $Y_s = X + \sqrt{s}\,G$ and $D_\tau = d\tau - \tau^2 J(Y_\tau)$. This immediately upgrades the classical asymptotic tightness of the Shannon lower bound~\cite{LinderZamir94,Koch16} from $o(1)$ to $o(D)$ under $J(X)<\infty$, and to an explicit $O(D^2)$ rate when the score $\nabla \ln p_X$ is Lipschitz.
+  \item \emph{Non-asymptotic forward-Gaussian SLB gap and $o(D)$ tightness (Theorem~\ref{thm:slb}):} Combining de Bruijn's identity~\cite{Stam59,Barron86,Rioul11} with the Brown / I-MMSE identity~\cite{GuoShamaiVerdu05}, we prove the explicit non-asymptotic bound $0 \le R_{P_X}(D_\tau,\infty) - R_{\SLB}(D_\tau) \le \frac{1}{2}\int_0^\tau \bigl(J(Y_s) - J(Y_\tau)\bigr)\,ds$, where $Y_s = X + \sqrt{s}\,G$ and $D_\tau = d\tau - \tau^2 J(Y_\tau)$. This immediately upgrades the classical asymptotic tightness of the Shannon lower bound~\cite{LinderZamir94,Koch16} from $o(1)$ to $o(D)$ under $J(X)<\infty$, and to an explicit $O(D^2)$ rate when the score $\nabla \ln p_X$ is Lipschitz.
   \item \emph{Universal Fisher--Wasserstein quadratic overhead law (Theorem~\ref{thm:main}):} Uniformly over all $P \ge 0$, we prove the exact high-rate expansion (in nats)
   \begin{equation}
     \Delta R_{P_X}(D, P) \;=\; \frac{D}{8d}\, J(X)\left(1 - \frac{2d\sqrt{P}}{D\sqrt{J(X)}}\right)_+^2 + o(D) \qquad (D \to 0^+),
@@ -194,27 +194,15 @@ For every $c \in [0, \frac{\Tr(\Sigma^{-1})}{4d^2})$ (in particular, for $c = 0$
 \end{corollary}
 
 \begin{remark}[Formal verification]
-Supplementary Lean~4 proofs establish the passage from the pointwise
-expansion to uniformity over the perception budget in
-Theorem~\ref{thm:main}. Using smooth Sobolev
-approximation~\cite[Thm.~9.2]{Brezis11}, they derive the distributional
-score identity from the square-root density and verify the integrated
-square, its linear-score equality condition, and the scalar comparison in
-Corollary~\ref{cor:gaussian}. The Fisher energy identity uses the
-zero-set locality of the weak gradient~\cite[Sec.~4.2.2, Thm.~4]{EvansGariepy92}.
-The proofs also identify the equality density from its linear score by
-compact tests and mollification. They verify the information--transport
-identity and its inequality in Lemma~\ref{lem:identity}, including the
-conditional entropy and Gaussian relative entropy calculations. They
-also verify the finite-distortion lower bound and the deduction of the
-pointwise converse coefficient from the posterior drift estimate. The
-same Sobolev approximation yields compact smooth score approximants in
-Lemma~\ref{lem:approx}. The compact-test Taylor limit and a quadratic
-coupling bound yield both conclusions of Lemma~\ref{lem:drift}. The
-forward Gaussian model has also been verified through its posterior
-mean, the Tweedie--Brown identity, and the exact channel information.
-The remaining smoothing identities, short-time transport, rate
-expansions, and barycenter theorems await formal verification.
+Supplementary Lean~4 proofs verify Lemmas~\ref{lem:smooth}--\ref{lem:drift},
+Theorems~\ref{thm:slb} and~\ref{thm:main}, the fixed-covariance comparison
+in Corollary~\ref{cor:gaussian}, and the stationarity equation in
+Theorem~\ref{thm:el}. They use classical Sobolev approximation and zero-set
+locality~\cite{Brezis11,EvansGariepy92}, the positive-time entropy derivative
+and its endpoint~\cite{Rioul11}, and optimal-map, entropy
+subdifferential, and heat-flow results~\cite{AmbrosioGigliSavare05,MatthesMcCannSavare09}.
+Formalization remains for geodesic localization and the exact
+one-dimensional Gibbs barycenter.
 \end{remark}
 
 Next, we characterize the optimal reproduction marginal $P_{\hat{X}_D}$ in Wasserstein-2 space. For $\alpha \in [0, 1]$ and $D > 0$, define three canonical smooth interpolants:
@@ -253,7 +241,7 @@ and has an absolutely continuous reproduction law $P_{\hat{X}^*} \in \mathcal{P}
 \begin{equation}\label{eq:el_eq}
   \hat{X}^* \;=\; \frac{\lambda}{\lambda + \nu}\,\E[X \mid \hat{X}^*] \;+\; \frac{\nu}{\lambda + \nu}\,T(\hat{X}^*).
 \end{equation}
-Furthermore, in dimension $d = 1$, if $P_X$ is non-degenerate and the optimal conditional law $P_{X|\hat{X}^*}$ solves the entropic optimal transport problem with quadratic cost $e^{-\lambda(x-\hat{x})^2}$ (so that $P_{X|\hat{X}^*=y}$ has the same support as $P_X$ and $\frac{dP_{X|\hat{X}^*=y_2}}{dP_{X|\hat{X}^*=y_1}}(x) \propto e^{2\lambda(y_2-y_1)x}$ for $P_{\hat{X}^*}$-a.e.\ $y_1 < y_2$), then $m(y) := \E[X \mid \hat{X}^*=y]$ is strictly increasing and $P_{\hat{X}^*}$ is \emph{globally} the exact McCann $W_2$-barycenter of $P_X$ and $P_{\E[X\mid \hat{X}^*]}$ with weight $\theta = \frac{\lambda}{\lambda + \nu}$.
+Furthermore, in dimension $d = 1$, if $P_X$ is non-degenerate and the optimal conditional law $P_{X|\hat{X}^*}$ solves the quadratic entropic optimal transport problem with Gibbs kernel $e^{-\lambda(x-\hat{x})^2}$ (so that $P_{X|\hat{X}^*=y}$ has the same support as $P_X$ and $\frac{dP_{X|\hat{X}^*=y_2}}{dP_{X|\hat{X}^*=y_1}}(x) \propto e^{2\lambda(y_2-y_1)x}$ for $P_{\hat{X}^*}$-a.e.\ $y_1 < y_2$), then $m(y) := \E[X \mid \hat{X}^*=y]$ is strictly increasing and $P_{\hat{X}^*}$ is \emph{globally} the exact McCann $W_2$-barycenter of $P_X$ and $P_{\E[X\mid \hat{X}^*]}$ with weight $\theta = \frac{\lambda}{\lambda + \nu}$.
 \end{theorem}
 
 \section{Proof of Theorem~\ref{thm:slb} and Achievability of Theorem~\ref{thm:main}}\label{sec:achievability}
@@ -281,7 +269,7 @@ Dividing by $p_\tau(y) > 0$ yields $s_\tau(y) = \E[s_X(X) \mid Y_\tau = y]$. Con
 
 2) For any $0 < \varepsilon < \tau$, the densities $p_s$ ($s \in [\varepsilon, \tau]$) are smooth and satisfy the heat equation $\partial_s p_s = \frac{1}{2}\Delta p_s$, so Barron's justification of de Bruijn's identity~\cite{Barron86,Stam59} yields $h(Y_\tau) - h(Y_\varepsilon) = \frac{1}{2}\int_\varepsilon^\tau J(Y_s)\,ds$. As $\varepsilon \downarrow 0^+$, the integral converges to $\frac{1}{2}\int_0^\tau J(Y_s)\,ds$ by dominated convergence ($0 \le J(Y_s) \le J(X)$). On the left-hand side, $h(Y_\varepsilon) \ge h(Y_\varepsilon \mid G) = h(X)$, while writing $h(Y_\varepsilon) = \frac{d}{2}\ln(2\pi) + \frac{1}{2}\E[\norm{Y_\varepsilon}_2^2] - \KL(P_{Y_\varepsilon}\|\gamma_d)$ and invoking weak lower semicontinuity of $\KL(\cdot\|\gamma_d)$ alongside $\E[\norm{Y_\varepsilon}_2^2] = \E[\norm{X}_2^2] + d\varepsilon \to \E[\norm{X}_2^2]$ yields $\limsup_{\varepsilon\downarrow 0^+} h(Y_\varepsilon) \le h(X)$. Thus $h(Y_\varepsilon) \to h(X)$, proving 2).
 
-3) Tweedie's formula $M_\tau(y) = y + \tau s_\tau(y)$ and Brown's identity $D_\tau = d\tau - \tau^2 J(Y_\tau)$ follow directly from differentiating $p_\tau(y)$ and the vector I-MMSE theorem~\cite{GuoShamaiVerdu05}. Strict positivity $D_\tau > 0$ holds because $X$ is non-degenerate with density $p_X$, so $X$ cannot be a deterministic function of $Y_\tau$.
+3) Tweedie's formula $M_\tau(y) = y + \tau s_\tau(y)$ and Brown's identity $D_\tau = d\tau - \tau^2 J(Y_\tau)$ follow directly from differentiating $p_\tau(y)$ and the vector I-MMSE theorem~\cite{GuoShamaiVerdu05}. Strict positivity $D_\tau > 0$ follows because the joint law of $(X,Y_\tau)$ has a Lebesgue density, and the graph of any measurable reconstruction from $Y_\tau$ has Lebesgue measure zero by Fubini.
 \end{IEEEproof}
 
 \begin{IEEEproof}[Proof of Theorem~\ref{thm:slb}]
@@ -624,7 +612,17 @@ For $\tilde{\mu}_\alpha(D)$, recall that with $\tau = D/d$ and $(T_\tau(Y_\tau),
 \begin{equation}
   \frac{\tilde{X}_{\alpha, D} - X}{D} \;=\; \frac{\alpha}{d}\,\frac{M_\tau(S_\tau(X)) - X}{\tau} \;\xrightarrow{\;L^2\;}\; \frac{\alpha}{2d}\,s_X(X)
 \end{equation}
-by Lemma~\ref{lem:Qtau}. Thus $D^{-1} W_2(\tilde{\mu}_\alpha(D), \nu_\alpha(D)) \to 0$, and the $W_2$-triangle inequality gives the second limit in~\eqref{eq:bary_loc}. Next, let $(X, \hat{X}_{\RD}(D))$ be any $o(D)$-near-optimal unconstrained RD family whose marginals satisfy $W_2^2(P_X, P_{\hat{X}_{\RD}(D)}) = P_{\crit}(D) + o(D^2)$, and let $T_D^{\RD}$ be the Brenier map pushing $P_X$ to $P_{\hat{X}_{\RD}(D)}$. Setting $M_D^{\RD} := \E[X \mid \hat{X}_{\RD}(D)]$, Lemma~\ref{lem:identity} and Theorem~\ref{thm:slb} give $W_2(P_{M_D^{\RD}}, P_{\hat{X}_{\RD}(D)}) = o(D)$, so $D^{-1}\E[\phi(\hat{X}_{\RD}(D)) - \phi(X)] = D^{-1}\E[\phi(M_D^{\RD}) - \phi(X)] + o(1) \to \frac{1}{2d}\E[\nabla\phi(X)\cdot s_X(X)]$ for all $\phi \in C_c^\infty(\R^d)$ by Lemma~\ref{lem:drift}(1). The exact same identification applied to $v_D^{\RD} := (T_D^{\RD}(X) - X)/D$ (which satisfies $\norm{v_D^{\RD}}_{L^2} \to \frac{\sqrt{J(X)}}{2d}$) yields $v_D^{\RD} \xrightarrow{L^2} \frac{1}{2d} s_X(X)$, whence $D^{-1} W_2(\mu_\alpha^{\RD}(D), \nu_\alpha(D)) \le \alpha\norm{v_D^{\RD} - \frac{1}{2d} s_X(X)}_{L^2} \to 0$. In particular, for $\tau = D/d$, the smooth MMSE estimator $M_\tau(Y_\tau)$ itself satisfies $\E[\norm{X - M_\tau(Y_\tau)}_2^2] = D_\tau < D$, $I(X; M_\tau(Y_\tau)) \le I(X; Y_\tau) = R_{\SLB}(D) + o(D)$ (by Theorem~\ref{thm:slb}), and $W_2^2(P_X, P_{M_\tau(Y_\tau)}) = P_{\crit}(D) + o(D^2)$ (combining Lemma~\ref{lem:drift}(2) with $W_2^2(P_X, P_{M_\tau(Y_\tau)}) \le Q(\tau) = P_{\crit}(D) + o(D^2)$ from Lemma~\ref{lem:Qtau}); hence the third limit $D^{-1} W_2(P_{\hat{X}_D}, \tilde{\mu}_\alpha^{\mathrm{McCann}}(D)) \to 0$ in~\eqref{eq:bary_loc} follows immediately as a special case.
+by Lemma~\ref{lem:Qtau}. Thus $D^{-1} W_2(\tilde{\mu}_\alpha(D), \nu_\alpha(D)) \to 0$, and the $W_2$-triangle inequality gives the second limit in~\eqref{eq:bary_loc}. Next, let $(X, \hat{X}_{\RD}(D))$ be any $o(D)$-near-optimal unconstrained RD family whose marginals satisfy $W_2^2(P_X, P_{\hat{X}_{\RD}(D)}) = P_{\crit}(D) + o(D^2)$, and let $T_D^{\RD}$ be the Brenier map pushing $P_X$ to $P_{\hat{X}_{\RD}(D)}$. Setting $M_D^{\RD} := \E[X \mid \hat{X}_{\RD}(D)]$, Lemma~\ref{lem:identity} and Theorem~\ref{thm:slb} give $W_2(P_{M_D^{\RD}}, P_{\hat{X}_{\RD}(D)}) = o(D)$, so $D^{-1}\E[\phi(\hat{X}_{\RD}(D)) - \phi(X)] = D^{-1}\E[\phi(M_D^{\RD}) - \phi(X)] + o(1) \to \frac{1}{2d}\E[\nabla\phi(X)\cdot s_X(X)]$ for all $\phi \in C_c^\infty(\R^d)$ by Lemma~\ref{lem:drift}(1). The exact same identification applied to $v_D^{\RD} := (T_D^{\RD}(X) - X)/D$ (which satisfies $\norm{v_D^{\RD}}_{L^2} \to \frac{\sqrt{J(X)}}{2d}$) yields $v_D^{\RD} \xrightarrow{L^2} \frac{1}{2d} s_X(X)$, whence $D^{-1} W_2(\mu_\alpha^{\RD}(D), \nu_\alpha(D)) \le \alpha\norm{v_D^{\RD} - \frac{1}{2d} s_X(X)}_{L^2} \to 0$. For the forward-MMSE McCann interpolant, set $\tau = D/d$ and let $U_D$ be the optimal transport map from $P_X$ to $P_{M_\tau(Y_\tau)}$. Lemma~\ref{lem:Qtau} gives
+\[
+  \frac{M_\tau(S_\tau(X))-X}{D} \xrightarrow{L^2} \frac{s_X(X)}{2d}.
+\]
+Using this coupling, we obtain $\limsup_{D\downarrow 0} D^{-2} W_2^2(P_X,P_{M_\tau(Y_\tau)}) \le J(X)/(4d^2)$. Taylor's theorem in the same coupling gives
+\begin{equation}\label{eq:smooth_mc_test}
+  \lim_{D\downarrow 0} \frac{\E[\phi(M_\tau(Y_\tau))-\phi(X)]}{D}
+  = \frac{1}{2d}\E[\nabla\phi(X)\cdot s_X(X)]
+  \qquad(\phi\in C_c^\infty(\R^d)).
+\end{equation}
+Indeed, the first-order term converges by the displayed $L^2$ limit and the integrated remainder divided by $D$ is $O(D)$. Applying Taylor's theorem again to $(X,U_D(X))$ gives the same gradient pairing for $(U_D(X)-X)/D$, whose $L^2$ norm has limsup at most $\sqrt{J(X)}/(2d)$. Density of the compact gradients as in Lemma~\ref{lem:approx} now yields convergence of its pairing with $s_X(X)$. Expanding the squared distance to $s_X(X)/(2d)$ yields strong $L^2$ convergence. Coupling the resulting McCann interpolant with $\nu_\alpha(D)$ on the common source law, and then using the triangle inequality, gives the third limit in~\eqref{eq:bary_loc}.
 \end{IEEEproof}
 
 \begin{IEEEproof}[Proof of Theorem~\ref{thm:el}]
