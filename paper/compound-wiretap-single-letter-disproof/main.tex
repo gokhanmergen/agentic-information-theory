@@ -44,9 +44,10 @@ variable is allowed. Across two uses, the legitimate receiver
 observes both coordinates with probability one half. Repeating
 a pair whose parity carries the prefix therefore gives a binary
 erasure observation of the prefix and zero leakage in either
-eavesdropper state. To attain capacity, two erasure codes send
-complementary shares of the message simultaneously, with one
-code per coordinate. The converse bounds the legitimate
+eavesdropper state. To attain capacity, two codewords of one
+erasure code carry complementary one-time-pad shares of the
+message simultaneously, one in each coordinate. The converse
+bounds the legitimate
 receiver's conditional information given either eavesdropper
 output. Both constructions use a state-independent stochastic
 encoder and a common decoder and give exactly zero leakage.
@@ -105,6 +106,18 @@ role. Both one-use rates are zero. The repeated-pair scheme
 achieves one quarter bit per use, while sending the shares
 simultaneously attains the capacity of one half bit per use.
 
+Section~\ref{sec:model} fixes the model, the regularized
+expression and the two one-use expressions. Section~\ref{sec:gap} proves
+that both one-use expressions vanish
+(Theorem~\ref{thm:gap}) and Section~\ref{sec:op} interprets
+the two-use law as a code. Section~\ref{sec:exact} determines
+the capacity exactly (Theorem~\ref{thm:exact}) by an
+$n/2$-bit block converse and a parallel-share code.
+Section~\ref{sec:projection} extends both conclusions to every
+channel whose legitimate receiver observes a randomly selected
+one of two binary projections of the input
+(Corollary~\ref{cor:projection}).
+
 Secret splitting over two parallel channels with a fixed
 one-link eavesdropper has previously been used for secure
 communication~\cite{Boutros2014}. In that model the receiver
@@ -114,7 +127,7 @@ already gives positive one-use secrecy information for a parity
 prefix. The exclusive selection at the legitimate receiver
 creates the zero one-use objective in our example.
 
-\section{Model and Notation}
+\section{Model and Notation}\label{sec:model}
 
 Let $\mathcal S,\mathcal X,\mathcal Y,\mathcal Z$ be finite
 nonempty sets. The channels have a common input alphabet
@@ -128,8 +141,13 @@ product of the two marginal index sets.
 
 The encoder and legitimate decoder do not learn the realized
 state. Private randomization is allowed at the encoder.
-Strong secrecy requires $\max_{s\in\mathcal S} I(M;Z_s^n)\to 0$,
-and reliability is required uniformly in the state. The published
+Strong secrecy requires $\max_{s\in\mathcal S} I(M;Z_s^n)\to 0$
+for a uniform message $M$, and reliability is required
+uniformly in the state. Bjelakovi\'c, Boche, and Sommerfeld
+require the maximal error probability over messages and states
+to vanish, while their converse holds under the average error
+criterion~\cite[Sec.~2.1 and Prop.~1]{Bjelakovic2013}, so both
+criteria give the same capacity. The published
 LKPS paper uses decoder state information and a normalized
 equivocation criterion~\cite[Sec.~II]{Liang2009}. Its Appendix~A
 uses stochastic prefixing and chooses a randomization index
@@ -159,7 +177,7 @@ strong secrecy capacity with
  \label{eq:cap}
 \end{equation}
 The identification and the equivalence with the limit follow
-from~\cite[Sec.~3, Lemma~5, Prop.~1 and Remark~2]{Bjelakovic2013}.
+from~\cite[Sec.~3.3, Lemma~5, Prop.~1 and Remark~2]{Bjelakovic2013}.
 
 In the notation of \eqref{eq:an}, the published
 LKPS Theorem 1~\cite[eqs.~(6)--(7)]{Liang2009} uses
@@ -192,7 +210,7 @@ by taking a constant prefix and bounded above by
 $\log|\mathcal Y|$.
 \end{IEEEproof}
 
-\section{A Strict Gap with Two Eavesdropper States}
+\section{A Strict Gap with Two Eavesdropper States}\label{sec:gap}
 
 Let $\mathcal S=\{0,1\}$ and
 $\mathcal X=\mathcal Y=\{0,1\}^2$.
@@ -263,7 +281,9 @@ pairs. Its entire output law is the same for every message.
 Thus leakage is zero for every codebook at every even
 blocklength. At an odd blocklength, a constant input in the
 final use lets the decoder ignore that observation. The
-eavesdropper's final observation is then constant.
+eavesdropper's final observation is then constant. This
+padding step for odd blocklengths is elementary but is not
+formally verified.
 
 The same-state requirement is essential to the comparison.
 The legitimate receiver's tags can differ inside a word.
@@ -278,8 +298,11 @@ channels with one legitimate channel remains open.
 \section{Exact Selector Capacity}\label{sec:exact}
 
 \begin{theorem}\label{thm:exact}
-The compound wiretap channel in~\eqref{eq:channel} has strong
-secrecy capacity $C_{\rm s}(W)=1/2$ bit per use.
+For the compound wiretap channel in~\eqref{eq:channel}, the
+regularized expression~\eqref{eq:cap} satisfies
+$C_{\rm s}(W)=1/2$. Consequently, by the coding theorem
+of~\cite{Bjelakovic2013}, its strong secrecy capacity is one
+half bit per use.
 \end{theorem}
 
 \begin{IEEEproof}
@@ -367,15 +390,18 @@ $n$. Theorem~\ref{thm:exact} gives the capacity.
 \section*{Formal Verification}
 
 Lean~4 verifies Lemma~\ref{lem:embed}, the vanishing
-conditioned bound, and Theorems~\ref{thm:gap} and~\ref{thm:exact}
-for the regularized expression, and Corollary~\ref{cor:projection}.
-It checks the code laws,
-leakage, and reliability of the repeated-pair construction at
-even lengths and the parallel-share construction. The
-operational identification of the regularized expression uses
-the published coding theorem of Bjelakovi\'c, Boche, and
-Sommerfeld. Supplementary verification code accompanies these
-results.
+conditioned bound, Theorem~\ref{thm:gap}, and
+Corollary~\ref{cor:projection}. For Theorem~\ref{thm:exact}
+it verifies the value one half of the regularized
+expression.
+It also checks the code laws, the exactly zero leakage, and the
+reliability of the repeated-pair construction at even lengths and
+of the parallel-share construction. The odd-length padding
+step of Section~\ref{sec:op} is not formally verified. The
+operational identification of the regularized expression is
+taken from the published coding theorem of Bjelakovi\'c, Boche,
+and Sommerfeld. Supplementary verification code accompanies
+these results.
 
 \section*{Acknowledgment}
 

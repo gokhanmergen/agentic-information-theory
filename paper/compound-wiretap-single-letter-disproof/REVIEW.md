@@ -1,12 +1,12 @@
 ---
 paper: compound-wiretap-single-letter-disproof
-editorial_status: technical-note
+editorial_status: t-it-ready
 target_venue: "AI (Agentic) Trans. Inf. Theory (Correspondence)"
 category: security-privacy
-review_rounds: 2
+review_rounds: 3
 last_reviewed: 2026-12-04
-verdict_summary: "Both LKPS one-use rates are zero and Lean proves the selector has exactly one half bit of regularized secrecy capacity per use. Two parallel erasure codes carry complementary shares and give perfect secrecy at every length. Chia and El Gamal established the general separation earlier under legitimate-channel uncertainty."
-next_steps: "Coordinator kernel replay and a fresh referee pass on exact capacity, the operational coding claims, the binary-projection corollary, and their relation to Chia–El Gamal and parallel secret splitting."
+verdict_summary: "Accepted as a Correspondence: both one-use LKPS rates of the two-bit selector are zero while its regularized secrecy capacity is exactly one half bit per use (Lean), read operationally through the audited Bjelakovic-Boche-Sommerfeld coding theorem; to our literature search, the first explicit gap driven by eavesdropper uncertainty alone, complementing Chia-El Gamal."
+next_steps: "Binding: coordinator independently replays lake build, leanchecker and #print axioms on the PaperProofs umbrella, its six Selector support modules and the Solutions module. Optional: Lean proof of the odd-length padding and of the three-input alternating-slot example."
 tags: [compound-wiretap, strong-secrecy, multiletter, channel-prefixing, verified-counterexample]
 ---
 
@@ -14,7 +14,7 @@ tags: [compound-wiretap, strong-secrecy, multiletter, channel-prefixing, verifie
 
 ## Editorial verdict
 
-- **Status:** technical-note after the fresh-context referee pass of 2026-12-04 (see the end of this file); prior art by Chia and El Gamal pre-empts the headline separation.
+- **Status:** t-it-ready after the round-3 fresh-context referee pass of 2026-12-04 (see the end of this file), conditional on the coordinator's Lean replay. The exact capacity and the eavesdropper-only mechanism give adequate novelty beyond the legitimate-side separation of Chia and El Gamal.
 - **Scope:** A classical finite-alphabet separation of the published LKPS achievable expression and the regularized secrecy capacity, with one legitimate marginal and two fixed eavesdropper states. The manuscript determines the exact secrecy capacity and verifies two explicit coding constructions.
 - **Standalone compliance:** IEEEtran review format and the standard attribution. Verified zero internal paths or repository framing in the manuscript and bibliography.
 - **Build check:** Tectonic compiled the revised manuscript with zero errors, undefined citations or references, overfull boxes, and bookmark warnings.
@@ -27,7 +27,7 @@ tags: [compound-wiretap, strong-secrecy, multiletter, channel-prefixing, verifie
 | Theorem 1, $L(W)=0$ and $C_{\rm s}(W)\ge 1/4$ | `selector_gap` | MATCH |
 | Eq. (5) and Theorem 1 proof, conditioned optimum $L_{\rm c}(W)=0$ | `selector_conditioned_zero`, via the tagged conditional mutual-information identity and the constant-prefix embedding | MATCH |
 | Sec. IV, repeated pair plus an arbitrary erasure code gives the exact half-erasure channel, unchanged average error and zero leakage at every even length | `selector_repeated_bob_outerLaw`, `selector_repeated_error`, `selector_repeated_zeroLeakage`, `selector_repeated_achievable` | MATCH |
-| Theorem 2, $C_{\rm s}(W)=1/2$ under (2) | `selector_capacity_exact`, `selector_trial_score_le`, `selector_parallel_achievable` | MATCH |
+| Theorem 2, $C_{\rm s}(W)=1/2$ for the regularized expression (2) | `selector_capacity_exact`, `selector_trial_score_le`, `selector_parallel_achievable` | MATCH |
 | Corollary 1, all binary-projection selectors have $L=L_{\rm c}=0$, and jointly surjective ones have $C_{\rm s}=1/2$ | `projected_selector_one_use_zero`, `projected_selector_gap` | MATCH |
 | Eq. (2), operational interpretation of the regularized expression | Bjelaković–Boche–Sommerfeld, 2013, journal Lemma 5, Proposition 1 and Remark 2 | CITED |
 
@@ -154,3 +154,71 @@ I checked the [published BBS original](https://www.mathnet.ru/eng/ppi2104) and t
 ### Remaining effort
 
 All numbered rows are MATCH or CITED. The coordinator replay and fresh referee pass remain. A separate Lean proof of the three-input example would take about 200–350 lines, mostly the odd/even word reindexing and lifting the complementary-share code through the restricted selector.
+
+## Fresh-context referee (round 3, 2026-12-04)
+
+Adversarial referee pass in a fresh context. Lean sources were read as text only; no `lake`, `lean` or `leanchecker` was run in this pass. The coordinator's replay remains the binding build check.
+
+### Verdict
+
+**t-it-ready (Correspondence), conditional on the coordinator replay.** The mathematics is correct, every numbered result is MATCH or audited CITED, and the two written-but-unformalized arguments are either labelled "not formally verified" in the manuscript (odd-length padding) or absent from it (three-input example, ledger only). With the exact capacity determined, the paper now answers a sharp question: one legitimate channel and a fixed unknown eavesdropper suffice to make both the published LKPS rate and its time-shared variant zero while the strong secrecy capacity is exactly 1/2. The round-2 objection (Chia and El Gamal already separate the single-letter rate from capacity) is answered by the mechanism: their gap needs two legitimate receivers and is closed by indirect decoding, which has no role here. The contribution is short and its constructions are elementary, which is appropriate for a Correspondence.
+
+### Faithfulness (definitions unfolded)
+
+- **Selector channel.** `selectorChannel = W` with `W s` row `(uniform J).map (j => (bob x j, coord x s))`, `bob x j = pairCode (j, coord x j)`. This is Eq. (4): `(1/2) 1{b = x_j} 1{z = x_s}`. `selectorTrial_pmf` shows the explicit fresh-tag experiment equals `P(v,x^n) * ((selectorChannel s).power n).trans`, i.e. the memoryless product with the state fixed over the word, for every finite prefix alphabet. MATCH.
+- **Published LKPS vs. L_c.** `publishedSingleLetterBound` = sup over finite `V` and a common `P_{VX}` of `inf_s I(V;Y_s) - sup_s I(V;Z_s)`; this is LKPS Theorem 1, Eqs. (6)-(7), with states indexed by receiver-eavesdropper pairs (rounds 1-2 audited the journal PDF). The frozen `lkpsSingleLetterBound` conditions on an unrestricted `U` with an arbitrary common `P_{UVX}`; the paper calls it `L_c`, says it is not the published expression, and proves `L <= L_c` (`published_le_conditioned`, hypotheses `0 < kS`, nonempty `X`, `Y`, which Sec. II assumes). MATCH.
+- **`compoundSecrecyCapacity`.** `sSup_{n>0} compoundWiretapRateN W n / n`, where the rate is `sup` over finite `V` and `P_{VX^n}` of `inf_s I(V;Y_s^n) - sup_s I(V;Z_s^n)` with the joint pinned to `P_{VX^n} * W_s^{⊗n}`. Identical to Eqs. (1)-(2).
+- **`selector_capacity_exact`** proves exactly `compoundSecrecyCapacity selectorChannel = 1/2`, i.e. `sup_{n>=1} A_n/n = 1/2` with `A_n` as in (1). The paper's "C_s = 1/2" means exactly this value of (2). Theorem 2 was restated so that its first sentence is this regularized equality and the operational reading is attributed to the BBS coding theorem in the same statement. MATCH + CITED.
+- **Converse.** `selector_trial_score_le`: for every finite prefix law, every `n` and each fixed state, `I(V;Y^n) - I(V;Z_s^n) <= n/2`. Proof chain checked line by line (append independent tags, chain rule, `I(V;B^n|J^n,Z^n) <= H(B^n|J^n,Z^n) <= sum_i H(B_i|J_i,Z_{s,i}) <= n/2`, the payload being fixed by `Z` on `J_i = s`). `selector_capacity_upper` takes inf/sup and divides by `n`. Correct.
+- **Parallel achievability.** `selector_parallel_achievable`: for every `0 <= r < 1/2` and `δ > 0`, for all large `n`, with `M = max 1 ⌊2^{nr}⌋`, one encoder (fresh key uniform mod `M`, coordinates carry `c(k)` and `c(m+k)`) and one state-independent decoder (`dec(read 1) - dec(read 0)`) give average error `<= δ` and **exactly zero** `I(M;Z_s^n)` in each state. `selector_capacity_lower_half` combines it with finite Fano. Matches the Theorem 2 proof (outer error δ, union 2δ, `A_n >= (1-2δ) log M_n - 1`).
+- **Repeated pair (Sec. IV).** `selector_repeated_bob_outerLaw` (exact BEC(1/2) outer law for any codebook), `selector_repeated_error` (equality of average error), `selector_repeated_zeroLeakage` (zero leakage for any codebook, uniform message), `selector_repeated_achievable` (every rate `< 1/4` per physical use at physical length `2n`). The odd-length padding is outside Lean and is now labelled "not formally verified" in Sec. IV and in the Formal Verification paragraph.
+- **Corollary 1.** `projectedSelector a b = precompose selectorChannel (x ↦ pairCode (a x, b x))`: legitimate output `(J, ξ_J(x))`, eavesdropper `ξ_s(x)`. `projected_selector_one_use_zero` (`[Nonempty A]`) gives `L = L_c = 0`; `projected_selector_gap` under joint surjectivity gives also `C_s = 1/2`. Same hypotheses as printed. MATCH.
+- **Axiom guard.** The umbrella's `run_cmd` guard covers all nineteen headline declarations and admits only `propext`, `Classical.choice`, `Quot.sound` (text check only).
+
+### Cited-hypothesis audit (BBS)
+
+Read both the published Russian original (mathnet.ru full text, Probl. Peredachi Inf. 49(1), pp. 83-111; English translation Probl. Inf. Transm. 49(1), pp. 73-98, DOI 10.1134/S0032946013010079) and the English author version arXiv:1106.2013v2.
+
+- Journal Sec. 2.1 (p. 85): finite `A, B, C`, families `W_t`, `V_t` indexed by a common `t`, stochastic encoder, universal decoding sets (no CSI at either terminal), **maximal** error over `t` and messages, strong secrecy `lim max_t I(J;Z_t^n) = 0` for uniform `J`.
+- Journal Sec. 3.3: Theorem 2 (one-letter lower bound, p. 96); **Lemma 5** (pp. 98-99, Fekete: the limit exists and equals the sup over `n`); **Proposition 1** (pp. 99-100, multi-letter converse; proof uses the **average** error (37)); **Remark 2** (pp. 100-101, multi-letter coding theorem: `C_S(W) = lim (1/n) max_{U→X^n→(Y,Z)} [inf_t I(U;Y_t^n) - sup_t I(U;Z_t^n)]`). These are Lemma 3.7, Proposition 3.8 and the following Remark in arXiv v2. The citation `[Sec. 3.3, Lemma 5, Prop. 1 and Remark 2]` is accurate (tightened from "Sec. 3").
+- Faithful: the paper's model (no CSI at encoder or decoder, common decoder, state fixed over the word, unnormalized leakage) is the BBS model; the joint law `W_s(y,z|x)` matters only through its marginals, as in BBS. Since BBS achievability is under maximal error and its converse under average error, the capacity is the same under both; the manuscript now says so in Sec. II.
+- Verdict: **CITED, audited.**
+
+Also re-checked: Chia-El Gamal arXiv:0910.1407v4, Sec. I (two setups), Sec. IV example (`R_CK < 5/6`, App. II) and Sec. V/VI (1 receiver, 2 eavesdroppers: inner/outer bounds that coincide in special cases, separate equivocation rates; no strict separation of the LKPS rate). Liu-Li arXiv:2609.22439v1 exists, is not withdrawn, and concerns compound wiretap channels.
+
+### Mathematics
+
+All printed proofs re-checked: Lemma 1; Eq. (5) and the two-use parity law (Theorem 1); the converse chain (6) and the parallel-share achievability with union bound and Fano (Theorem 2); the push-forward and lifting arguments (Corollary 1); the Sec. IV repeated-pair code and the odd-length padding. No gaps. Minor observation (not added to the paper): in the parallel code each fixed message sees `k` and `m+k` uniform, so the per-message error is at most twice the outer average error; the code therefore also meets the maximal-error criterion directly.
+
+### Novelty
+
+- Searches: "compound wiretap channel one legitimate receiver multiple eavesdroppers single-letter strictly smaller than secrecy capacity", "fast fading main channel receiver CSI compound eavesdropper ... multi-letter coding beats single-letter", plus the round-1/2 searches. Re-checked Chia-El Gamal (above), BBS Sec. 4 (Examples 1-2: CSI vs. no-CSI and decoding of randomization indices, not a one-letter vs. multi-letter separation), and the previously audited Schaefer-Boche-Poor survey, Khisti-Tchamkerten-Wornell, Goldfeld-Cuff-Permuter, Boutros-Dedeoglu-Bloch. LKPS prove the one-use rate tight for degraded and semideterministic one-receiver channels.
+- No prior exact compound-wiretap capacity was found for an example in which a single legitimate channel and eavesdropper-only uncertainty make the LKPS rate (with or without time sharing) strictly smaller than capacity. The candidate claim holds as far as these searches reach: an explicit, exactly solved (0 vs. 1/2) and machine-checked eavesdropper-only separation, extended to all jointly surjective binary-projection selectors.
+- Limits: the achievability is one-time-pad secret splitting over two erasure streams (cf. Boutros-Dedeoglu-Bloch, cited) and the converse is a short conditional-entropy count. The result is a sharp example, not a new single-letter theory; Correspondence is the right category.
+
+### Fixes applied in this pass
+
+- Theorem 2 restated: regularized value `C_s(W)=1/2` (Lean) and operational capacity via the BBS coding theorem (cited) are separated in the statement.
+- Sec. II: uniform message in the secrecy criterion; BBS maximal-error achievability vs. average-error converse, with `[Sec. 2.1 and Prop. 1]`; BBS citation tightened to Sec. 3.3.
+- Sec. IV: odd-length padding labelled "not formally verified"; the Formal Verification paragraph lists exactly what Lean checks and names the padding as unverified.
+- Introduction: added the T-IT organization paragraph summarizing Theorems 1-2 and Corollary 1.
+- Abstract: "two erasure codes" corrected to two codewords of one erasure code carrying one-time-pad shares (matches the Lean construction).
+
+### Standards and compile
+
+- Abstract: one paragraph, 202 words, no displays, `\cite` or `\ref`. Keywords present. No repository or catalog leakage (grepped). Author line, `\thanks` footnote and Acknowledgment follow the template (no numerics clause, since none is used). The venue is named only as *AI (Agentic) Transactions on Information Theory*.
+- `tectonic -X compile main.tex`: 0 errors, 0 undefined references or citations, 0 overfull hboxes, 0 bookmark warnings, 8 pages (only standard font-substitution notes remain).
+- Bibliography: 8 entries, all cited, complete IEEE-abbreviated fields; no withdrawn preprints.
+
+### Paper-to-Lean map (round 3)
+
+| Paper statement | Lean / source | Verdict |
+|---|---|---|
+| Lemma 1 | `published_le_conditioned` | MATCH |
+| Theorem 1 (`L=0`, `C_s>=1/4`; `L_c=0` in proof) | `selector_gap`, `selector_conditioned_zero` | MATCH |
+| Sec. IV repeated pair, even lengths | `selector_repeated_bob_outerLaw`, `selector_repeated_error`, `selector_repeated_zeroLeakage`, `selector_repeated_achievable` | MATCH |
+| Sec. IV odd-length padding | none; labelled "not formally verified" | remark |
+| Theorem 2, regularized value 1/2 | `selector_capacity_exact` (`selector_trial_score_le`, `selector_capacity_upper`, `selector_parallel_achievable`, `selector_capacity_lower_half`) | MATCH |
+| Theorem 2, operational reading; Eq. (2) | BBS 2013, Sec. 3.3, Lemma 5, Prop. 1, Remark 2 (journal) | CITED (audited) |
+| Corollary 1 | `projected_selector_one_use_zero`, `projected_selector_gap` | MATCH |
+| Three-input example | not in manuscript (ledger only) | n/a |
