@@ -57,14 +57,15 @@ decode-and-forward paired with a Jensen channel-resolvability bound, we prove th
 operational capacity satisfies $C'_{\mathrm{BSC}}(p,p,0^+) = 1$ for every $p \in (0,1/2)$,
 together with an explicit second-order lower bound
 $C_{\mathrm{BSC}}(p,p,R_0) \ge 1 - h(p) + R_0 - C_p R_0 / \sqrt{\log_2(1/R_0)}$ as $R_0 \to 0^+$.
-This resolves why published converses beyond the cut-set bound retain unit slope at zero relay
+This explains why published converses beyond the cut-set bound retain unit slope at zero relay
 rate and establishes universal suboptimality of time-shared compress-and-forward. Third, we
-exhibit minimal finite-blocklength explicit counterexamples, including a zero-binning
+exhibit short explicit finite-blocklength counterexamples, including a zero-binning
 $3$-repetition majority-forwarding scheme at $p = 19/40$, $R_0 = 1/3$ and a $2$-letter
 tie-broken majority witness at $p = 2/5$. Finally, we prove exact tensorization of multi-letter
 compress-and-forward under product inputs for arbitrary discrete memoryless primitive relay
-channels, showing that coded input correlation is both necessary and sufficient to beat
-time-shared single-letter compress-and-forward.
+channels. Hence coded input correlation across channel uses is necessary to beat time-shared
+single-letter compress-and-forward, and suitable correlated inputs beat it at every crossover
+probability.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -89,10 +90,10 @@ identical marginals, so partial decode-and-forward cannot exceed direct transmis
 $1 - h(p)$. Single-letter CF, by contrast, yields strictly positive rate gains for all
 $R_0 > 0$, and its time-shared upper concave envelope $\overline{R}_{\CF}(p, R_0)$ has long
 served as the benchmark achievable rate. Prior separations showing suboptimality of
-single-letter CF on primitive relay channels relied either on semi-deterministic channels with
-a noiseless or ternary structure~\cite{TandonUlukus10}, or on asymmetric erasure channels with
-a strictly stronger source-to-relay link where chaining time-shares between decode-and-forward
-and CF~\cite{MondelliHassaniUrbanke19}. Neither mechanism applies when $Y$ and $Z$ are
+single-letter CF on primitive relay channels relied either on semi-deterministic
+channels~\cite{TandonUlukus10}, or on erasure examples with a stronger source-to-relay link,
+where decode-and-forward and CF are chained across pairs of
+blocks~\cite{MondelliHassaniUrbanke19}. Neither mechanism applies when $Y$ and $Z$ are
 identically distributed $\BSC(p)$ observations of $X$. Indeed, Kim~\cite{Kim07} proved that
 codebook-aware hash-and-forward does not improve on CF and explicitly asked how a relay that
 cannot reliably decode the transmitted codeword can nevertheless exploit codebook structure.
@@ -147,11 +148,12 @@ suboptimal for every crossover probability $p \in (0, 1/2)$. Our main contributi
 
   \item \emph{Quantitative second-order small-$R_0$ rate bound (Theorem~\ref{thm:second-order}):}
   By making every finite-blocklength parameter in the opportunistic scheme explicit, we prove
-  that for every $p \in (0, 1/2)$ there exist explicit constants $C_p, r_p > 0$ such that
+  that for every $p \in (0, 1/2)$ there exist constants $C_p, r_p > 0$, with an explicit
+  admissible choice, such that
   $C_{\BSC}(p, p, R_0) \ge 1 - h(p) + R_0 - C_p R_0 / \sqrt{\log_2(1/R_0)}$ for all
   $R_0 \in (0, r_p)$.
 
-  \item \emph{Minimal explicit counterexamples (Theorem~\ref{thm:minimal-witnesses}):}
+  \item \emph{Short explicit counterexamples (Theorem~\ref{thm:minimal-witnesses}):}
   We give two elementary finite-blocklength disproofs. First, a zero-binning $3$-repetition
   code in which the relay forwards one raw deterministic majority bit per block ($R_0 = 1/3$)
   requires only Shannon's point-to-point channel coding theorem~\cite{Shannon48} and elementary
@@ -166,8 +168,10 @@ suboptimal for every crossover probability $p \in (0, 1/2)$. Our main contributi
   short linear-code witnesses (Section~\ref{sec:linear-codes}):}
   We prove that for any discrete memoryless primitive relay channel and any product input
   $P_{X^n} = \prod_{i=1}^n P_{X_i}$, multi-letter CF never exceeds $\overline{R}_{\CF}(W, R_0)$.
-  Thus coded input correlation across channel uses is both strictly necessary and strictly
-  sufficient to beat time-shared single-letter CF. We also present interval-certified witnesses
+  Thus coded input correlation across channel uses is necessary to beat time-shared
+  single-letter CF, and, for the symmetric $\BSC(p)$ channel, suitable correlated inputs beat
+  it at every $p \in (0, 1/2)$. In particular, blocklength two is the shortest at which a
+  multi-letter test can beat $\overline{R}_{\CF}$. We also present interval-certified witnesses
   from short binary linear codes ($[3,2]$ single parity-check, $[7,3]$ Simplex, $[16,7]$
   extended BCH, and $L$-bit repetition codes) across $p \in [0.25, 0.49]$.
 \end{enumerate}
@@ -177,7 +181,7 @@ Section~\ref{sec:prelim} defines the operational model, notation, concavity, and
 CF achievability. Section~\ref{sec:cf-ceiling} states and proves Theorem~\ref{thm:cf-ceiling}.
 Section~\ref{sec:slope-one} proves Theorems~\ref{thm:slope-one} and~\ref{thm:second-order} and
 reports finite-blocklength certified slope bounds. Section~\ref{sec:minimal} establishes the
-minimal explicit counterexamples of Theorem~\ref{thm:minimal-witnesses}.
+short explicit counterexamples of Theorem~\ref{thm:minimal-witnesses}.
 Section~\ref{sec:tensorization} proves the product-input tensorization theorem
 (Theorem~\ref{thm:tensorization}). Section~\ref{sec:linear-codes} develops $C$-equivariant
 relaying for short linear codes and discusses extensions to general symmetric and asymmetric
@@ -228,14 +232,17 @@ which has the form
   I(X; Y) + R_0 - I(U; Z \mid X, Y)\Big\},
 \end{equation}
 where the supremum ranges over all input distributions $P_X$ on $\mathcal{X}$ and all
-finite-alphabet auxiliaries $U$ satisfying $U - Z - (X, Y)$. Its \emph{time-shared} (upper
+finite-alphabet auxiliaries $U$ satisfying $U - Z - (X, Y)$. (Kim restricts to
+$|\mathcal{U}| \le |\mathcal{Z}| + 1$; the reduction in the proof of
+Lemma~\ref{lem:super-cf}(b) preserves $I(U; Z \mid Y)$ and does not decrease
+$I(X; Y, U)$, so the two suprema coincide.) Its \emph{time-shared} (upper
 concave envelope) rate, which also results from time-sharing the original Wyner--Ziv
 formulation~\cite[Proposition~3 and Fig.~6]{Kim07}, is
-\begin{equation}\label{eq:rcf-bar-def}
-  \overline{R}_{\CF}(W, R_0) := \sup\left\{\sum_{j=1}^m \alpha_j R_{\CF}(W, R_{0,j}) :
-  m \ge 1,\; \alpha_j \ge 0,\; \sum_{j=1}^m \alpha_j = 1,\;
-  \sum_{j=1}^m \alpha_j R_{0,j} \le R_0\right\}.
-\end{equation}
+\begin{multline}\label{eq:rcf-bar-def}
+  \overline{R}_{\CF}(W, R_0) := \sup\bigg\{\sum_{j=1}^m \alpha_j R_{\CF}(W, R_{0,j}) :
+  m \ge 1,\; \alpha_j \ge 0,\; R_{0,j} \ge 0, \\
+  \sum_{j=1}^m \alpha_j = 1,\; \sum_{j=1}^m \alpha_j R_{0,j} \le R_0\bigg\}.
+\end{multline}
 For the symmetric $\BSC(p)$ channel ($p_1 = p_2 = p$), we write $R_{\CF}(p, p, R_0)$ and
 $\overline{R}_{\CF}(p, R_0)$. Note that since $U - Z - (X, Y)$ implies
 $I(U; Z \mid X, Y) = I(U; Z \mid Y) - I(U; X \mid Y)$, the inner minimum in~\eqref{eq:rcf-def}
@@ -618,7 +625,7 @@ between these rows is $\sigma(\ell_y + \ln\frac{1-p_2}{p_2}) - \sigma(\ell_y - \
 By the coupling characterization of the Dobrushin contraction coefficient~\cite{PolyanskiyWu17},
 $I(U; X \mid Y = y) \le (1 - 2p_2) I(U; Z \mid Y = y)$ for every $y$, hence
 $\overline{R}_{\CF}(p_1, p_2, R_0) \le 1 - h(p_1) + (1 - 2p_2) R_0$. While weaker than
-$s_p = k^2 / (1 + k^2)$ (and insufficient for the minimal finite-blocklength witnesses of
+$s_p = k^2 / (1 + k^2)$ (and insufficient for the short finite-blocklength witnesses of
 Theorem~\ref{thm:minimal-witnesses}), the slope $1 - 2p < 1$ already separates
 $\overline{R}_{\CF}$ from any scheme with slope $1$.
 \end{remark}
@@ -915,8 +922,10 @@ $50$-digit outward-rounded interval computation. For each row, choose an integer
 $M \le 2^{n R_c}$ and retain the corresponding $\log_2 M - n(1 - h(p))$
 in $H(U \mid Y^n, \mathcal{C}, B = 1)$. The computation uses the union bound
 $q_f := M \cdot 2^{-n} \sum_{w=0}^{w_n} \binom{n}{w}$ for
-$\Pr(A_{\mathrm{false}})$ in~\eqref{eq:T1}, \eqref{eq:T3b}, and~\eqref{eq:T3c}, together
-with~\eqref{eq:T2}. This gives explicit finite-$n$ certificates of
+$\Pr(A_{\mathrm{false}})$ in~\eqref{eq:T1}, \eqref{eq:T3b}, and~\eqref{eq:T3c}: it replaces
+$2^{-cK} p_{\mathrm{hit}}$ by $q_f$ and $2^{-cK}$ by $q_f / p_{\mathrm{hit}}$, and it checks
+$q_f / p_{\mathrm{hit}} < 1/2$. It also evaluates the binomial sums
+in~\eqref{eq:T2} and in $p_{\mathrm{hit}}$ exactly. This gives explicit finite-$n$ certificates of
 $C_{\BSC}(p, p, R_0) > \overline{R}_{\CF}(p, R_0)$ on explicit intervals $(0, R_0^{\min}]$ (via
 $R_0(\mathcal{C}^*) \ge \mu_{s_p} / ((1 - s_p) n)$ whenever
 $\mu_{s_p} := \text{Term 1}_{\mathrm{lb}} - \text{Term 2}_{\mathrm{ub}} - s_p \text{Term 3}_{\mathrm{ub}} > 0$),
@@ -928,8 +937,8 @@ This discussion has not been formally verified.
 Theorem~\ref{thm:slope-one} resolves why every published converse beyond the cut-set
 bound~\cite{WuOzgurXie17,BarnesWuOzgur17,LiuOzgur20,ElGamalGohariNair22} exhibits right-derivative
 $1$ at $R_0 = 0$: no converse can possess a smaller initial slope because slope $1$ is
-operationally achievable. Moreover, the opportunistic threshold-erasure decoder provides a
-direct positive answer to Kim's question~\cite{Kim07} on how a relay that cannot typically
+operationally achievable. Moreover, the opportunistic threshold-erasure decoder gives one
+answer to Kim's question~\cite{Kim07} of how a relay that cannot typically
 decode the codeword can exploit codebook structure: operating at rate $1 - h(p) + \delta$
 forces the destination's output distribution to remain exponentially close to uniform while
 allowing the relay to decode with vanishing conditional error on rare low-noise realizations.
@@ -940,12 +949,16 @@ explicit as a function of $\delta$, we obtain a quantitative second-order small-
 lower bound.
 
 \begin{theorem}[Quantitative Second-Order Small-$R_0$ Rate Lower Bound]\label{thm:second-order}
-For every $p \in (0, 1/2)$, there exist explicit constants $C_p > 0$ and $r_p \in (0, 1)$ such
+For every $p \in (0, 1/2)$, there exist constants $C_p > 0$ and $r_p \in (0, 1)$ such
 that for every $R_0 \in (0, r_p)$,
 \begin{equation}\label{eq:second-order}
   C_{\BSC}(p, p, R_0) \ge 1 - h(p) + R_0 - \frac{C_p\, R_0}{\sqrt{\log_2(1 / R_0)}}.
 \end{equation}
 \end{theorem}
+
+The proof below gives existence of a threshold $\delta_*(p)$. An explicit admissible pair
+$(C_p, r_p)$, obtained from a slightly different parameterization of the same construction,
+is displayed after the proof.
 
 \begin{IEEEproof}
 Fix $p \in (0, 1/2)$, $v := p(1 - p)$, and $c := \log_2\frac{1 - p}{p} > 0$. Define the
@@ -1086,8 +1099,9 @@ $R_0 \in (0, r_p)$, setting $\delta := \sqrt{C_4 / \log_2(1 / R_0)} \in (0, \del
 $R_0 = 2^{-C_4 / \delta^2}$ and yields~\eqref{eq:second-order}.
 \end{IEEEproof}
 
-The constants in Theorem~\ref{thm:second-order} can also be specified by a
-finite maximum. With $t_{\min}$, $\rho_2$, and $C_2'$ as above, put
+The constants in Theorem~\ref{thm:second-order} can be specified explicitly by a
+finite maximum. This is the parameterization used in the formal verification
+(Remark~\ref{rem:formal}). With $t_{\min}$, $\rho_2$, and $C_2'$ as above, put
 \begin{align*}
   D &= \frac{4}{p(1-p)c^2\ln 2}, &
   N &= \max\{1,2C_2'\}, &
@@ -1133,17 +1147,18 @@ $O(R_0 / \log_2(1/R_0))$. We presented the square-root logarithmic form above be
 uses only the single-term bound $p_{\mathrm{hit}} \ge b(w_n)$.
 \end{remark}
 
-\section{Minimal Explicit Disproofs}\label{sec:minimal}
+\section{Short Explicit Disproofs}\label{sec:minimal}
 
 While Theorem~\ref{thm:slope-one} disproves optimality of $\overline{R}_{\CF}$ at every
 $p \in (0, 1/2)$ using long random codes, remarkably simple finite-blocklength schemes already
 beat time-shared single-letter CF with short, completely elementary proofs. We present two
-complementary minimal witnesses: (a) a zero-binning $3$-repetition deterministic majority scheme
+complementary short witnesses (by Theorem~\ref{thm:tensorization}, no blocklength-one test can
+beat $\overline{R}_{\CF}$, so the blocklength of the second is the smallest possible): (a) a zero-binning $3$-repetition deterministic majority scheme
 that requires only Shannon's point-to-point channel coding theorem~\cite{Shannon48}, and (b) a
 $2$-letter repetition witness with randomized tie-broken majority giving exact closed forms and
 a larger rate separation.
 
-\begin{theorem}[Minimal Explicit Counterexamples]\label{thm:minimal-witnesses}
+\begin{theorem}[Short Explicit Counterexamples]\label{thm:minimal-witnesses}
 \begin{enumerate}
   \item[(a)] \emph{(Zero-binning $3$-repetition majority witness at $R_0 = 1/3$.)} For every
   $p \in (0, 1/2)$, repeating each outer coded bit $3$ times and having the relay forward the raw
@@ -1166,7 +1181,7 @@ a larger rate separation.
   The displayed bound is numerically proved by a certified exact-rational enclosure.
   The analytic lower bound also exceeds $3.997 \times 10^{-5}$ bits.
 
-  \item[(b)] \emph{(Minimal $2$-letter witness with tie-broken majority.)} Let $n = 2$,
+  \item[(b)] \emph{($2$-letter witness with tie-broken majority.)} Let $n = 2$,
   $X \sim \Bern(1/2)$, $X^2 = (X, X) \in \{00, 11\}$, and let $J \in \{0, 1\}$ satisfy
   $\Pr(J = 0 \mid Z^2 = 00) = \Pr(J = 1 \mid Z^2 = 11) = 1$ and
   $\Pr(J = 1 \mid Z^2 \in \{01, 10\}) = 1/2$. Then super-letter CF achieves
@@ -1310,24 +1325,32 @@ certified exact-rational enclosure of this entropy expression.
 \end{IEEEproof}
 
 \begin{remark}[Formal Machine Verification]\label{rem:formal}
-Lean~4~\cite{MouraUllrich21} with Mathlib~\cite{Mathlib20} verifies the
-Lagrangian bound, conditional SDPI, both rate inequalities, and both CF right derivatives in
-Theorem~\ref{thm:cf-ceiling}, together with the three-repetition coding reduction,
-rate inequalities, and rational separation in Theorem~\ref{thm:minimal-witnesses}(a).
-For Theorem~\ref{thm:slope-one}, Lean verifies the exact operational slope,
-the parameterized bound, and the strict small-budget comparison with time-shared
-compress-and-forward, using the published compress-and-forward coding
-theorem~\cite[Proposition~3]{Kim07} for the finite block channels. It also
-verifies the two-repetition information rate, pipe cost, and operational
-comparison, as well as both witness expansions. The printed finite-block
-slope bounds and witness entropy comparisons have rigorous arithmetic certificates. Lean verifies the operational
-properties in Lemma~\ref{lem:super-cf} for general finite channels, including
-reduction of arbitrary finite test alphabets at the exact pipe cost.
-Lean also verifies the product-input tensorization for arbitrary finite
-primitive relay channels and the quantitative second-order bound with an
-explicit positive budget cutoff. Lean verifies the cascaded binary-channel
-corollary, including the finite dither construction and the attained
-single-letter maximum.
+Lean~4~\cite{MouraUllrich21} with Mathlib~\cite{Mathlib20} verifies, for the operational
+capacity of Definition~\ref{def:prc} and the rates~\eqref{eq:rcf-def}
+and~\eqref{eq:rcf-bar-def}, the following statements. For
+Theorem~\ref{thm:cf-ceiling}: the Lagrangian bound, the conditional SDPI and the threshold
+equivalence, both rate inequalities, and both CF right derivatives. For
+Lemma~\ref{lem:super-cf}: part~(a) for general finite channels, and part~(b) including the
+reduction of arbitrary finite test alphabets at the exact pipe cost. For
+Theorem~\ref{thm:slope-one}: the exact operational slope, the parameterized bound, and the
+strict small-budget comparison with time-shared compress-and-forward. For
+Theorem~\ref{thm:second-order}: the stated bound, with the explicit constants displayed
+after its proof as the witnesses. For Theorem~\ref{thm:minimal-witnesses}: both rate
+inequalities in~(a) for every $p$, the rational separation $3.997 \times 10^{-5}$, the
+two-repetition rate, pipe cost and operational comparison in~(b), and both witness
+expansions. Theorem~\ref{thm:tensorization} and Corollary~\ref{cor:cascaded-bsc} are
+verified in full, including the dither construction and the attained single-letter
+maximum. Lemma~\ref{lem:super-cf}(b), Theorems~\ref{thm:slope-one}
+and~\ref{thm:second-order}, and Theorem~\ref{thm:minimal-witnesses}(b) use the
+published compress-and-forward coding theorem~\cite[Proposition~3, eq.~(6)]{Kim07}, applied
+to the finite block channels, as a stated hypothesis; Theorem~\ref{thm:minimal-witnesses}(a)
+uses the point-to-point coding theorem, which is proved formally. The decimal bounds in
+Table~\ref{tab:slope-finite-n}, the decimal bounds $6.012 \times 10^{-5}$ and
+$0.002879333$, and the pipe-budget enclosure in Theorem~\ref{thm:minimal-witnesses} are
+numerically proved by certified interval or exact-rational computation. The entries of
+Table~\ref{tab:linear-codes} are certified interval evaluations of the elementary
+identities~\eqref{eq:equivariant-rates}, which are not formally verified. Remarks marked as
+not formally verified are not covered.
 Supplementary proofs and arithmetic certificates are available as an archival artifact.
 \end{remark}
 
@@ -1433,7 +1456,7 @@ improvement.
 \section{Short Linear-Code Witnesses and Extensions}\label{sec:linear-codes}
 
 \subsection{\texorpdfstring{$C$}{C}-Equivariant Relaying for Binary Linear Codes}
-Beyond the minimal witnesses of Theorem~\ref{thm:minimal-witnesses}, structured short binary
+Beyond the short witnesses of Theorem~\ref{thm:minimal-witnesses}, structured short binary
 linear codes yield explicit multi-letter CF counterexamples across a broad range of crossover
 probabilities $p \in [0.25, 0.49]$. Let $C \subseteq \F_2^n$ be a binary linear code of size
 $M = |C|$ with uniform input $X^n \sim \Unif(C)$, and consider any $C$-equivariant relay test
@@ -1464,8 +1487,11 @@ $H(X^n \mid J) = H(r)$, and $H(Z^n \mid J) = H(q_Z)$ yields the exact formulas
   I(Z^n; J \mid Y^n) = H(q_Y) - H(q_Z).
 \end{equation}
 
-Evaluating~\eqref{eq:equivariant-rates} via exact Walsh--Hadamard transforms in outward-rounded
-interval arithmetic (cross-checked identically against full $4$-way joint enumeration on the
+The identities~\eqref{eq:equivariant-rates} follow from the chain rule, the uniformity of $J$
+on $C$, the independence of $(X', Y', Z')$ and $J$, and $H(Y^n) = H(Z^n)$; they are not
+formally verified. Each operational claim below then follows from
+Lemma~\ref{lem:super-cf}(b). Evaluating~\eqref{eq:equivariant-rates} via exact
+Walsh--Hadamard transforms in outward-rounded interval arithmetic (cross-checked identically against full $4$-way joint enumeration on the
 $2$-bit repetition and $[3, 2]$ single parity-check codes) produces the certified counterexamples
 in Table~\ref{tab:linear-codes}. Note that for the $2$-bit repetition code of
 Theorem~\ref{thm:minimal-witnesses}(b), the sign change of $R(p) - (1 - h(p) + s_p R_0(p))$ is
@@ -1501,20 +1527,22 @@ $[749, 1]$ Rep & noisy maj ($q = 0.05$) & $0.49$ & $0.000920$ & $6.904 \times 10
 \end{table}
 
 \subsection{General Symmetric DMCs and the Asymmetric \texorpdfstring{$p_2 > p_1$}{p2 > p1} Boundary}
-Two structural boundaries illuminate the mechanism of Theorem~\ref{thm:slope-one}:
+\emph{Not formally verified.} The following discussion is heuristic and has not been
+formally verified. Two structural boundaries illuminate the mechanism of
+Theorem~\ref{thm:slope-one}:
 \begin{enumerate}
   \item \emph{General symmetric discrete memoryless channels:} For any symmetric primitive relay
   channel $W(y, z \mid x) = W_0(y \mid x) W_0(z \mid x)$ with capacity-achieving input $P_X^*$
   and strictly positive channel dispersion $V(W_0) = \mathrm{Var}(\log_2(W_0(Y \mid X) / P_Y^*(Y))) > 0$,
   replacing Hamming-ball decoding by the information-density threshold
   $\sum_{j=1}^n \log_2\frac{W_0(Z_j \mid X_j(m))}{P_Y^*(Z_j)} \ge n R_c + K$ with
-  $R_c = C(W_0) + \delta$ yields the exact analogue of the Jensen resolvability bound~\eqref{eq:T2},
+  $R_c = C(W_0) + \delta$ should yield the analogue of the Jensen resolvability bound~\eqref{eq:T2},
   $\E_{\mathcal{C}}[D(P_{Y^n \mid \mathcal{C}} \| (P_Y^*)^{\otimes n})]
   \le \E[\log_2(1 + 2^{i(X^n; Y^n) - n R_c})]$. Both this penalty and the rare-event probability
   $p_{\mathrm{hit}} = \Pr(i(X^n; Z^n) \ge n R_c + K)$ share the identical quadratic
   large-deviation exponent $E(\delta) = \frac{\delta^2}{2 V(W_0) \ln 2} + O(\delta^3)$,
-  strongly indicating $C'(0^+) = 1$ whenever $V(W_0) > 0$. For instance, on the symmetric binary
-  erasure channel (which has positive dispersion) the same threshold-erasure mechanism applies,
+  suggesting $C'(0^+) = 1$ whenever $V(W_0) > 0$. For instance, on the symmetric binary
+  erasure channel (which has positive dispersion) the same threshold-erasure mechanism should apply,
   whereas noiseless or zero-dispersion components with $V(W_0) = 0$ require no rare-event excursion.
 
   \item \emph{Asymmetric $\BSC$ channels with $p_2 > p_1$:} When the relay link is strictly
@@ -1535,11 +1563,11 @@ capacity at zero relay rate and disproved the optimality of time-shared single-l
 compress-and-forward for every $p \in (0, 1/2)$. The exact initial capacity slope is
 $C'_{\BSC}(p, p, 0^+) = 1$, strictly exceeding the exact time-shared CF initial slope
 $s_p = (1 - 2p)^2 / (1 + (1 - 2p)^2)$, and is achieved by opportunistic rare-event decoding of
-a random codebook operating slightly above single-link capacity. Complementary minimal
+a random codebook operating slightly above single-link capacity. Complementary short
 finite-blocklength counterexamples---including a zero-binning $3$-repetition majority code at
 $p = 19/40$, $R_0 = 1/3$ and a $2$-letter tie-broken majority code at $p = 2/5$---together with
-exact product-input tensorization show that coded input correlation is both necessary and
-sufficient to beat time-shared CF.
+exact product-input tensorization show that coded input correlation is necessary to beat
+time-shared CF, and that suitable correlated inputs beat it at every crossover probability.
 
 Several sharp open questions remain:
 \begin{enumerate}

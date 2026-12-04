@@ -1,12 +1,12 @@
 ---
 paper: primitive-bsc-relay-disproof
-editorial_status: major-update
+editorial_status: t-it-ready
 target_venue: "AI (Agentic) Trans. Inf. Theory (Regular Paper)"
 category: network-info-theory
-review_rounds: 2
-last_reviewed: 2026-12-03
-verdict_summary: "Theorems 1–5, Lemma 1, and Corollary 1 have full proof coverage. Lean verifies the operational unit slope and both witness achievability claims, with the published compress-and-forward coding theorem used through its audited hypothesis. Exact-rational certificates verify the labelled witness evaluations. All numbered results are ready for independent replay and referee review."
-next_steps: "Independent coordinator replay and fresh-context referee review."
+review_rounds: 3
+last_reviewed: 2026-12-04
+verdict_summary: "Fresh-context referee (2026-12-04): Lemma 1, Theorems 1-5 and Corollary 1 match their Lean statements after unfolding (Theorem 3 existentially, with the printed explicit constants as the proof witnesses); Kim Allerton 2007 Prop. 3, eq. (6), p. 132 is encoded faithfully; Tables I-II and the witness decimals are reproducible certified numerics; no prior unit-slope or symmetric-BSC CF-suboptimality result was found. Accepted."
+next_steps: "Coordinator replay of lake build, leanchecker and axiom prints for InfoTheory.PaperProofs.PrimitiveBscRelay at the current commit; no manuscript changes are required."
 tags: [primitive-relay-channel, binary-symmetric-channel, compress-and-forward, channel-resolvability, strong-data-processing, formal-verification]
 ---
 
@@ -14,7 +14,7 @@ tags: [primitive-relay-channel, binary-symmetric-channel, compress-and-forward, 
 
 ## Editorial Verdict
 
-- **Status:** `major-update`. The mathematical referee report is recorded below. The Lean gate remains open.
+- **Status:** `t-it-ready` (fresh-context referee, 2026-12-04). See the final section for the audit; the coordinator Lean replay is procedural.
 - **Target venue:** AI (Agentic) Trans. Inf. Theory (Regular Paper)
 - **Standalone compliance:** Zero codebase/catalog leakage verified (`main.tex` + `references.bib` automated grep clean; 17/17 BibTeX entries cited, 0 uncited, 0 missing)
 - **Build check:** `tectonic -X compile main.tex` — 0 errors, 0 undefined refs/citations, 0 hyperref bookmark warnings, 0 BibTeX warnings, 0 overfull hboxes (`main.pdf`, 237.4 KiB)
@@ -966,3 +966,145 @@ the guard. Both numerical certificate scripts, all 169 statement locks,
 the standalone audit, and an isolated site build passed. Tectonic
 reported zero errors, undefined references or citations, and overfull
 boxes.
+
+## Fresh-context referee (2026-12-04)
+
+Independent adversarial pass with no access to earlier session context. The Lean
+sources were read as text; no build was run. Docstrings and the tables above were not
+trusted. Each statement was unfolded to `IsPrimitiveAchievable`/`primitiveCapacity`
+(`SuperLetter.lean`), `primitiveTestRate`/`primitiveTestCost`/`KimPrimitiveCfBound`
+(`SuperLetterCf.lean`), `primitiveCfTest`/`primitiveCfRate`/`primitiveTimeSharedCf`
+(`TensorizationEnvelope.lean`), `cfJoint` (`Solutions/.../CfUpperBound.lean`),
+`cfSlope` (`RateCeiling.lean`) and the frozen `Problems/PrimitiveRelayChannelBsc.lean`.
+
+### Faithfulness table
+
+| Result | Lean theorem | Unfolded comparison | Verdict |
+|---|---|---|---|
+| Def. 1 | `IsPrimitiveAchievable`, `primitiveAchievable_bsc_iff` (`rfl`) | Deterministic encoder, relay and decoder; sizes `max 1 ⌊2^{nR}⌋`, `max 1 ⌊2^{nR₀}⌋`; uniform average error; every `n ≥ N`. Identical to the frozen BSC predicate and to the paper. | MATCH |
+| Lemma 1(a) | `primitiveCapacity_mono`, `primitiveCapacity_concave` (`ConcaveOn ℝ (Ici 0)`), `primitiveCapacity_continuous_slope` | Monotone, concave on `[0,∞)`, continuous on `(0,∞)`, secant limit equal to the supremum of secants in `[0,∞]` (`ENNReal`). | MATCH |
+| Lemma 1(b) | `primitiveCapacity_ge_superLetterCf`, `primitiveBscRelaySlope_ge_superLetterCf` | `I(Xⁿ;Yⁿ,J)/n ≤ C(W, I(Zⁿ;J|Yⁿ)/n)` for any finite test and `n>0`; BSC secant inequalities for `R₀>0`. Hypothesis `KimPrimitiveCfBound` on the block channel; the paper's proof cites the same theorem. | MATCH (CITED premise) |
+| Thm 1(a) | `cf_lagrangian_ceiling` | `I(X;Y,U) − s_p I(U;Z|Y) ≤ 1−h(p)` for every `P_X`, every `Q : DMC Bool (Fin kU)`; `s_p = k²/(1+k²)`. | MATCH |
+| Thm 1(b) | `cf_conditional_sdpi`, `cf_threshold_root`, `cf_threshold_iff` | `I(U;X|Y) ≤ s_p I(U;Z|Y)` under `k³+k²≤1`; unique root; `p₀ ∈ (0.1225605, 0.1225615)`. | MATCH |
+| Thm 1(c) | `cf_rates_universal_ceiling`, `cf_initial_slopes` | `R_CF ≤ R̄_CF ≤ 1−h+s_pR₀`; both values at 0 equal `1−h(p)`; both right difference quotients tend to `s_p`. | MATCH |
+| Thm 2 | `operational_slope_one` | Right limit of `(C(r)−(1−h))/r` equals 1; for each admissible δ, `δ/(δ+d(p−δ/c‖p)) ≤ 1` (with the limit this is eq. (slope-delta)); the scalar limit; `∃ε>0, ∀r∈(0,ε), R̄_CF(r) < C(r)`. Hypothesis `BscBlockKimBound` = `KimPrimitiveCfBound` for every block length. | MATCH (CITED premise) |
+| Thm 3 | `primitiveBscRelay_second_order` | `∃A>0, ∃r₀∈(0,1), ∀r∈(0,r₀), 1−h+r−A r/√log₂(1/r) ≤ C(r)`. Witnesses in the proof are `A = L√C₄`, `r₀ = 2^{−C₄/δ₀²}`, `δ₀ = M₀^{−2}`, with `D, N, B, L=D+14, G, C₄=2ND+1, F, F'` and the 11-term maximum exactly as printed after the proof (`secondOrderResolvabilityCoefficient` = `C₂'`, `m = t_min`). | MATCH (statement made existential; see fix 3) |
+| Thm 4(a) | `majority_three_rate`, `threeRepetition_gap_expansion`, `majority_three_rational_gap`, `majority_three_gap_of_entropy_gap` | Both inequalities of eq. (maj3-rate) for all `p`, no cited premise; `O(k⁴)` expansion and eventual positivity; `3.997e−5 < C − R̄_CF`; gap ≥ exact entropy expression. | MATCH |
+| Thm 4(a) decimal | `certify_majority_gaps.py` | Entropy expression > `1503/25000000`. | NUMERIC |
+| Thm 4(b) | `twoRepetition_rate_identity`, `twoRepetition_cost_identity`, `twoRepetitionBlock_information`, `twoRepetition_operational_rate`, `twoRepetition_gap_expansion`, `twoRepetition_operational_gap_at_two_fifths` | `twoRepetitionTest` is the fair tie-break test of the statement; closed forms, `R₀ ≤ (1+k²)/4`, operational rate and the exact rational-entropy lower bound at `p=2/5` (Kim at `n=2`). | MATCH (CITED premise) |
+| Thm 4(b) decimals | `certify_majority_gaps.py` | Gap > `0.002879333`; budget in `(0.258889, 0.258890)`. | NUMERIC |
+| Thm 5 | `primitive_product_input_tensorization` | Arbitrary finite `W`, `n>0`, independent non-identical coordinates, any finite `U`; `primitiveTimeSharedCf` requires `R₀,ⱼ ≥ 0` (paper definition amended to match). | MATCH |
+| Cor. 1 | `cascaded_bsc_entropy_tensorization` | `cascadedBscObjective` = `(1−λ)h(q⋆p₂⋆p₁)+λh(q)−h(q⋆p₂)`; attained maximizer on `[0,1/2]`; bound `n·max`. | MATCH |
+| Table I | `certify_printed_slope_table.py` (wraps `wave1-nit/certify_theorem1_slope1.py`) | Six rows re-run. | NUMERIC |
+| Table II and Sec. VI-A decimals | `wave1-nit/certify_theorem4_linear_codes.py`, `wave1-nit/certify_theorem2_rep2_minimal.py` | All twelve rows, `p*_rep,2` bracket (interval sign checks at both ends), `188.6 × s_{0.49}`. Rest on the identities (equivariant-rates), which the referee re-derived by hand; now labelled not formally verified in the text. | NUMERIC (not previously tabulated) |
+
+No mismatch between a stated result and its Lean counterpart was found. The only
+statement-level difference was the word "explicit" in Theorem 3, which the
+Lean statement does not expose; it is now attached to the displayed choice.
+
+### Cited premise audit
+
+Source read: Y.-H. Kim, "Coding techniques for primitive relay channels," Proc. 45th
+Allerton Conf., Sept. 2007, author-hosted proceedings PDF
+https://web.eng.ucsd.edu/~yhk/pdfs/allerton2007.pdf (pages 129–135; PDF page 4 = p. 132).
+Code model on p. 130: `(2^{nR}, 2^{nR₀}, n)` code, encoder, relay map `J : Y₁ⁿ → [2^{nR₀}]`,
+decoder, uniform message, `C(R₀)` = supremum of rates with a code sequence and `Pₑ → 0`.
+Proposition 3, eq. (6), p. 132: `R_CF(R₀) = max_{p(x)p(ŷ₁|y₁), |Ŷ₁| ≤ |Y₁|+1}
+{ I(X;Y,Ŷ₁) : I(Y₁;Ŷ₁|Y) ≤ R₀ }` is achievable.
+`KimPrimitiveCfBound W` states: for every `P`, every `Q : DMC Z (Fin k)` with
+`k ≤ |Z|+1`, every `R₀ ≥ 0` with `I(Z;U|Y) ≤ R₀`, `I(X;Y,U) ≤ primitiveCapacity W R₀`.
+Hard (closed) pipe budget: yes. Auxiliary cardinality `|Z|+1`: yes. Uniform-message
+average error and sequence-of-codes capacity: yes, with the standard rendering of
+`2^{nR}` as `max 1 ⌊2^{nR}⌋` and of "a sequence of codes" as "every large `n`".
+`BscBlockKimBound` applies the same proposition to each finite block channel, which is
+itself a finite DM primitive relay channel. Faithful. Proposition 4, eq. (9), p. 133 is
+used only as a definition (`primitiveCfTest`), not as a premise.
+
+### Numerics re-run (`.venv/bin/python`, mpmath 1.4.1)
+
+- `certify_printed_slope_table.py`: all six Table I rows pass; slope endpoints 0.746093382,
+  0.608112862, 0.835168192, 0.873039918, 0.738817825, 0.39273735, and pipe endpoints
+  1.9693e−6, 6.5758e−5, 2.7114e−7, 1.0894e−6, 9.074e−6, 8.1258e−6, each at or above the
+  printed value. The margins in the first row are thin (0.746093382 vs 0.746093) but in
+  the safe direction. The script uses the exact union bound `q_f`, uses `q_f/p_hit` in place
+  of `2^{−cK}`, asserts `q_f/p_hit < 1/2`, and checks that the radius floor is unambiguous;
+  the text now says this.
+- `certify_majority_gaps.py`: `> 1503/25000000`, `> 2879333/10⁹`, budget enclosure; pure
+  `Fraction` arithmetic with an explicit atanh-series tail. Rigorous.
+- `wave1-nit/certify_theorem4_linear_codes.py` (14 s) and
+  `wave1-nit/certify_theorem2_rep2_minimal.py`: all Table II rows reproduced; every printed
+  excess and slope is rounded down and every `s_p` column rounded up.
+- Theorem 1 algebra: the identities for `v(x(t))`, `v(y(t))`, `𝒩(t)`, eq. (N-star) and the
+  Step 2 sum of squares were checked in exact rational arithmetic at 200 random points;
+  the Subcase 3A/3B constants (`2048/1331`, `83/1000`, `113/1000`, `e^{7/10} > 2`,
+  `63/64`) were rechecked.
+
+### Mathematics
+
+Every printed proof was read line by line: Lemma 1 (concatenation, right-limit
+concavity, cardinality reduction), Theorem 1 (factorization, Step 2, Subcases 3A and 3B,
+slope witness), Theorem 2 (independence, false-alarm exponent, Jensen resolvability, both
+geometric tails, Fano, the three normalized limits), Theorem 3 (conditions (1)–(5),
+Steps 1–3; the cubic term has the favourable sign; `Δ_λ ≤ (1−λ)nR₀`), Theorem 4, Theorem 5
+(Markov chain, chain rule, the `X^{i−1}` removal) and Corollary 1 (dither Markov chain and
+entropy identity). No error was found. Rounding directions are correct throughout. The
+slope-one and second-order statements are consistent with Lean. The claim that
+"capacity is asymptotically twice the time-shared CF rate" does not appear in the paper.
+
+### Novelty
+
+Checked Kim (2007), Tandon–Ulukus (Allerton 2010, semi-deterministic class),
+Mondelli–Hassani–Urbanke (arXiv:1801.03153; *Algorithms* 2019: chaining DF and CF over
+block pairs, proved under conditions (34)–(35), strict gains shown numerically only for
+erasure examples with a stronger relay link, no BSC analysis), Xue (2014),
+Wu–Özgür–Xie (2017), Barnes–Wu–Özgür (2017), Wu–Barnes–Özgür (2019), Liu–Özgür (2020),
+El Gamal–Gohari–Nair (2022), neural CF papers (arXiv:2404.14594, 2405.09534) and
+Shiu (arXiv:2609.18727, Sept. 2026, a counterexample with a noiseless direct link). Web
+searches found no prior statement of a unit initial capacity slope or of time-shared CF
+suboptimality for the symmetric BSC primitive relay channel. Kim's open question (p. 134,
+"How can the relay exploit the codebook structure?") is paraphrased accurately. Novelty is
+adequate.
+
+### Fixes made in this pass
+
+1. Abstract, Section I, the conclusion and the README: "coded input correlation is both
+   necessary and sufficient" overstated sufficiency. It now says correlation is necessary
+   and suitable correlated inputs beat CF at every `p`.
+2. "Minimal" counterexamples was unsupported. They are now "short", with the correct
+   remark that Theorem 5 rules out blocklength one, so blocklength two is the smallest possible.
+3. Theorem 3 and its contribution bullet: "explicit constants" is now "constants" plus a
+   pointer to the displayed explicit choice, which is identified as the parameterization
+   used in the formal proof. The printed proof's non-explicit `δ_*(p)` is flagged.
+4. Eq. (rcf-bar-def) now requires `R₀,ⱼ ≥ 0`, as the frozen and Lean definitions do. A
+   sentence explains why Kim's cardinality-restricted supremum in Prop. 4 equals the
+   unrestricted one.
+5. Remark 4 (formal verification) was rewritten to list exactly what Lean covers, which
+   results use Kim's Prop. 3 as a stated hypothesis (Lemma 1(b), Theorems 2, 3, 4(b)), and
+   which decimals are numerical.
+6. Section VI-A: the identities (equivariant-rates) are justified in one line and labelled
+   not formally verified, and the operational step via Lemma 1(b) is made explicit.
+   Section VI-B is labelled "Not formally verified" and its assertive wording ("yields the
+   exact analogue", "applies") is softened.
+7. The Table I paragraph states the exact substitutions the certificate makes.
+8. Section I's description of Tandon–Ulukus and Mondelli–Hassani–Urbanke now matches the
+   sources. "Resolves why" became "explains why". "Direct positive answer to Kim's question"
+   became "one answer".
+
+No numbered statement changed content.
+
+### Standards
+
+- 226-token single-paragraph abstract, with no display, `\cite` or `\ref`.
+- `IEEEkeywords` present.
+- Author line `{\it Agentic Information Theory} Collaborators`, with the agentic `\thanks`
+  footnote and an honest Acknowledgment.
+- Venue is AI (Agentic) Trans. Inf. Theory.
+- Leakage grep is clean.
+- 17/17 BibTeX entries are cited, with none missing. Kim07 pages 129–135 and the
+  Tandon–Ulukus pages 931–935 were confirmed.
+- `tectonic -X compile main.tex`: 0 errors, 0 undefined references or citations,
+  0 overfull boxes. One overfull box introduced by fix 4 was removed by splitting the
+  display.
+
+**Verdict:** `t-it-ready`. The remaining step is procedural: a coordinator replay of the
+Lean build and axiom audit at this commit.

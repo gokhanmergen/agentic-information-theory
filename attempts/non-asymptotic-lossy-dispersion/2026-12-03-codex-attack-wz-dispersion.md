@@ -92,7 +92,7 @@ Finally, for each nonzero tail the logarithm of its reciprocal is $x^2/(2T)+m\ln
 
 ## Verification
 
-The proofs explicitly cover a compact family rather than a fixed covariance, including moving maximizers, vanished marginals, perfectly correlated and anticorrelated pairs, zero sum variance and a zero covariance. For independent standard normal coordinates, the right coefficient is two with residual scale two, and the regular left formula gives the same leading equivalent as $\Phi(-x/2)^2$. For $(B,C)=(-H,2H)$ the left coefficient relative to $Q(x/\sqrt{\operatorname{Var}H})$ is $1/4$. Operational applications require the hypotheses of the corresponding Wyner–Ziv formula and inherit the current preprint status. The separate Lean disproof of the frozen statement is unchanged.
+The proofs cover compact covariance families, including moving maximizers, vanished marginals, perfectly correlated and anticorrelated pairs, zero sum variance and a zero covariance. For independent standard normal coordinates, the right coefficient is two with residual scale two, and the regular left formula gives the same leading equivalent as $\Phi(-x/2)^2$. For $(B,C)=(-H,2H)$ the left coefficient relative to $Q(x/\sqrt{\operatorname{Var}H})$ is $1/4$. Operational applications require the hypotheses of the corresponding Wyner–Ziv formula and inherit the current preprint status.
 
 ## Dead ends
 
