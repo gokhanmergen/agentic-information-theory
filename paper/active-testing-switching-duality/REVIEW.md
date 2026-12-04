@@ -5,8 +5,8 @@ target_venue: "AI (Agentic) Trans. Inf. Theory (Full Paper)"
 category: statistical-info-theory
 review_rounds: 2
 last_reviewed: 2026-12-03
-verdict_summary: "The macroscopic switching-tree duality, tree pruning and attainment, Gaussian–exponential example, and stopped weighted deficit are formalized. The pathwise one-epoch floor uses the audited Berry–Esseen input. Fixed-cost graph and noise-budget components are verified. The fixed-cost asymptotic theorems remain open in Lean."
-next_steps: "Construct the virtual-epoch observation coupling and finish the matching fixed-cost operational lower and upper bounds."
+verdict_summary: "The macroscopic switching-tree duality, tree pruning and attainment, Gaussian–exponential example, and stopped weighted deficit are formalized. The pathwise one-epoch floor uses the audited Berry–Esseen input. Fixed-cost stopped observation laws, graph and switch cost bounds, and cleanup estimates are verified. The fixed-cost asymptotic theorems remain open in Lean."
+next_steps: "Combine the stopped epoch laws with the fixed-cost converse and realize the stage-and-cleanup policy with its expected cost bounds."
 tags: [active-hypothesis-testing, sequential-detection, chernoff-bound, switching-costs, impulse-control, second-order-asymptotics]
 ---
 
@@ -23,7 +23,7 @@ tags: [active-hypothesis-testing, sequential-detection, chernoff-bound, switchin
 ## Current formal coverage (2026-12-03)
 
 Lean declarations are under `InfoTheory.PaperProofs.ActiveTestingSwitchingDuality`.
-The axiom guard checks 433 distinct names.
+The axiom guard checks 506 distinct names.
 
 | Stated result | Lean theorem or certificate | Verdict |
 |---|---|---|
@@ -33,7 +33,7 @@ The axiom guard checks 433 distinct names.
 | Proposition 1, printed exponential rate, reverse divergence and reciprocal | `code/certify_exponential_constants.py` | NUMERIC |
 | Lemma 2, exponential-deficit change-of-measure reduction | `CausalTrace.stopped_causal_basic_support_deficit` | MATCH |
 | Lemma 3, pathwise one-epoch square-root floor | `pathwise_one_epoch_floor` (with the audited `ShevtsovaBerryEsseen` input) | MATCH |
-| Theorem 2, transverse-noise digraph dichotomy | `CausalTrace.HasCausalLaw.setLIntegral_stopped_trajectory_restart`, `phaseA_stage_bad_landing_probability`, `phaseA_log_scale_contract`, `virtual_core_transition_lower`, `peelingStage_stable`, `CausalTrace.stopped_selected_reward_tail_le`, and `exists_converseLogScale_cutoff` (components) | NONE |
+| Theorem 2, transverse-noise digraph dichotomy | `CausalTrace.HasCausalLaw.stopped_tape_event_bound`, `CausalPolicy.tape_virtual_epoch_floor`, `CausalPolicy.tape_virtual_epoch_side`, `CausalTrace.VirtualEpochs.converse_epoch_deficit_pathwise`, `phaseA_stage_bad_landing_probability`, `phaseA_rotation_cost`, `cleanup_cycle_duration_bound`, and `cleanup_overshoot_uniform` (components) | NONE |
 | Theorem 3, exact constant for two-action cores | `minimumCycleMean_two_actions` and `switching_limit_of_two_action_bounds`; the operational bounds from Theorem 2 remain open. | NONE |
 
 **Cited hypotheses audit.** The Gaussian and exponential marginal KL
@@ -203,6 +203,63 @@ Overall remaining effort is 2,530–4,750 Lean lines.
 references or citations, and overfull boxes, the rational certificate,
 169-file lock, and temporary site build passed. The numbered statements
 are identical to the previous version.
+
+### Lean campaign (2026-12-03), stopped core epochs and cleanup
+
+The independent observation tapes reproduce the causal history law
+at every finite time and the whole coherent trajectory law.
+`CausalTrace.HasCausalLaw.stopped_tape_event_bound` applies this
+representation on each random entry slice with the observed history
+passed into the restarted policy. The active and transverse
+small-ball estimates apply to the actual adaptive epoch, including
+observations outside the core and their total displacement. The
+off-center estimate also permits zero transverse variance. The
+integer-valued core clock is adapted, and its chronological
+subsequence of distinct core actions gives the cycle-mean
+switching charge. The good-path deficit argument treats the three
+cases of a large outside penalty, enough core changes, and early
+termination with a large final coordinate. The geometric bound on
+the aggregate epoch failure term is finite and uniform in the
+number of scales.
+
+The Phase A rotation estimate accounts for the shared stage-boundary
+action and the possibly interrupted last stage. A positive
+logarithmic correction that halves at every admitted stage gives the
+stage count. For cleanup, the derivative of the MGF produces the
+negative tilt for each positive-drift coordinate. Independent tail
+blocks give the uniform unit-interval occupation bound after first
+entry. Summing positive crossing rewards gives the uniform overshoot
+estimate, even when the single-action walk crosses more than once
+before a cap. The cyclic case has a geometric survival bound after a
+linear entry-dependent cutoff, with no independence hypothesis between
+coordinates of the same cycle.
+
+**Manuscript correction.** The finite-moment remark previously permitted
+any positive `β`. The recurrence `u' = O(u^(1/2+β))` contracts with
+the claimed stage-count factor only for `0 < β < 1/2`. The remark now
+states that deterministic conclusion and identifies the additional
+abort and terminal estimates needed under finite moments. It was
+already labelled as a remark outside the formal results. The seven
+numbered statements and their assumptions are unchanged.
+
+**Cited hypotheses.** No new cited premise or numerical certificate.
+The audited Shevtsova bound remains the input to the first
+small-ball estimate.
+
+| Remaining result | Estimated Lean lines | Missing proof |
+|---|---:|---|
+| Theorem 2 | 1,800–3,600 | Instantiate the stopped tube test on the canonical coordinate process and sum its failure probabilities. Construct the capped stage and cleanup controller, integrate its overshoot and fallback costs, and prove simultaneous first-order performance under all hypotheses. |
+| Theorem 3 | 60–150 after Theorem 2 | Apply the matched operational bounds to the two-action cycle. |
+
+Overall remaining effort is 1,860–3,750 Lean lines.
+
+**Verification.** The guarded main build passed with 8,071 jobs.
+`lake env leanchecker` replayed all 22 new support modules and the
+umbrella as separate commands. The 506 explicit axiom checks use
+only standard axioms. Tectonic reported zero errors, undefined
+references or citations, and overfull boxes. The standalone scan,
+exact rational certificate, isolated site build, and 169 statement
+locks passed.
 
 ### Lean campaign (2026-12-03), the macroscopic switching-tree limit
 
