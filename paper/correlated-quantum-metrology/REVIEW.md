@@ -1470,3 +1470,49 @@ PauliSyndromeRecovery. All 348 explicit axiom reports and the guard
 used only standard axioms. Tectonic found zero errors, undefined
 references or citations, and overfull boxes. The isolated site build
 and all 169 frozen-statement locks passed.
+
+### Physical recovery and its actual frequency tangent
+
+| Numbered result | Lean statement or verified component | Verdict |
+|---|---|---|
+| Lemma 1 | The exact adaptive and parallel bounds. | MATCH |
+| Theorem 1 | Full correlated-dephasing variational law, recovery, squeezed bound, and both time limits. | MATCH |
+| Proposition 1 | Row-sum and scalar reductions. Invariant-block and spectral comparisons remain. | NONE |
+| Theorem 2 | Part (a) and the column-space criterion are verified. The tagged code now has the exact recovered physical semigroup and actual frequency-derivative limit. The Ramsey QFI transfer and uniform converse, and the ancillary-free boundary identities, remain. | NONE |
+| Corollary 1 | Staggered covariance verified. The operational coefficient uses Theorem 2(b). | NONE |
+| Proposition 2 | Congruence kernel, limiting projection, box amplitude, and operational coefficient remain. | NONE |
+
+`matrixLindbladianCLM` represents the physical Lindblad form as an
+affine real continuous linear operator in frequency. The bounded
+matrix-space exponential has the exact time derivative in the master
+equation. `matrixOperatorCompression` is the fixed map taking a
+physical operator to its encoded and decoded action.
+`productPurificationCode_recoveredPhysicalStep_tendsto` invokes the
+proved compressed-exponential theorem with the exact generator
+identity. It identifies the limits of both the recovered state
+operators and their actual local frequency derivatives in operator
+norm, for every frequency and nonnegative total time. The same fixed
+decoder is used throughout.
+
+#### Cited hypotheses audit
+
+| Hypothesis | Published source | Faithful? | Action |
+|---|---|---|---|
+| None added | The compressed-exponential theorem and the two matrix generators are proved in Lean. | The frequency derivative is the derivative of the actual finite recovered operator. | No cited or numeric row added. |
+
+**Remaining effort.** Roughly 1,900–3,700 Lean lines. Theorem 2(b–c)
+needs roughly 750–1,800 additional lines for the logical Ramsey
+identification, physical QFI transfer, ancillary-free diagonal
+calculation, and the upper bound uniform over all controls. The
+hardest remaining dependency is the infinitesimal gauge bound for
+the normalized finite Kraus approximants and its application to the
+exact operational model. Proposition 1 still needs 350–650 lines.
+Corollary 1 and Proposition 2 need 180–350 and 620–900 lines,
+respectively.
+
+**Verification.** The umbrella build completed 6,953 jobs. Gated
+kernel replays passed for the umbrella, LindbladSuperoperator,
+RecoverySuperoperator, and PauliRecoveryLimit. All 360 explicit
+axiom reports and the guard used only standard axioms. Tectonic
+reported zero errors, undefined references or citations, and overfull
+boxes. The isolated site build and all 169 frozen-statement locks passed.

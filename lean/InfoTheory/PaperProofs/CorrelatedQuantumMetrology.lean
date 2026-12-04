@@ -1,3 +1,4 @@
+import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.PauliRecoveryLimit
 import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.PauliSyndromeRecovery
 import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.AncillaFreePauli
 import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.PauliGram
@@ -1344,6 +1345,18 @@ end InfoTheory.PaperProofs.CorrelatedQuantumMetrology
 
 run_cmd do
   for result in [
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.matrixLindbladianCLM_apply,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.matrixLindbladianCLM_affine,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.matrixLindbladEvolution_zero,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.matrixLindbladEvolution_hasDerivAt_time,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.matrixSandwichCLM_apply,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.quantumChannelCLM_apply,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.matrixReindexCLM_apply,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.pullbackQubitDecoder_apply,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.matrixOperatorCompression_apply,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.logicalDephasingCLM_apply,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.recoveredPhysicalStep_tendsto,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.productPurificationCode_recoveredPhysicalStep_tendsto,
       ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.syndromeSupport_mul,
       ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.syndromeRemainder_mul,
       ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.syndromeDecoderKraus_complete,
