@@ -305,5 +305,39 @@ theorem stinespringProtocolOutput_information_le
 
 end Complete
 
+/-- The one-use finite-output bound for an arbitrary mixed input. This
+version retains the full derivative norm, useful for a tensor of
+independent probes treated as a single physical step. -/
+theorem stinespringMarginalMap_information_le
+    (V : ℝ → EuclideanSpace ℂ (Fin d) →ₗᵢ[ℂ] PurificationRows (Fin d) E)
+    (W : EuclideanSpace ℂ (Fin d) →L[ℂ] PurificationRows (Fin d) E) (ω : ℝ)
+    (hV : ∀ v, HasDerivAt (fun t => V t v) (W v) ω) (ρ : DensityMatrix d) :
+    let output := fun t => stinespringMarginalMap (V t) ρ.mat
+    ∃ A, (∀ i j, HasDerivAt (fun t => output t i j) (A i j) ω) ∧
+      (∃ L, IsSLD (output ω) A L) ∧
+      ∀ L, IsSLD (output ω) A L → sldInformation (output ω) L ≤ 4 * ‖W‖^2 := by
+  let u := squareRootPurification ρ
+  let ψ := fun t => stinespringLift (V t) u
+  let dψ := stinespringLiftTangent W u
+  have hd : HasDerivAt ψ dψ ω := stinespringLiftTangent_hasDerivAt V W ω hV u
+  have hu : ‖u‖ = 1 := norm_squareRootPurification ρ
+  have hunit (s : ℝ) : ‖ψ s‖ = 1 := (LinearIsometry.norm_map _ _).trans hu
+  have heq (s : ℝ) : purificationCross (ψ s) (ψ s) = stinespringMarginalMap (V s) ρ.mat :=
+    (stinespringLift_cross (V s) u u).trans
+      (congrArg (stinespringMarginalMap (V s)) (squareRootPurification_cross ρ))
+  obtain ⟨hρ, hL, hF⟩ := purificationMarginal_path_information_le ψ ω dψ hunit hd
+  refine ⟨purificationMarginalTangent (ψ ω) dψ, ?_, ?_, ?_⟩
+  · intro i j
+    simpa only [purificationMarginal, heq] using hρ i j
+  · simpa only [purificationMarginal, heq] using hL
+  · intro L hL'
+    have hinfo := hF L (by simpa only [purificationMarginal, heq] using hL')
+    simp only [purificationMarginal, heq] at hinfo
+    have hn : ‖dψ‖ ≤ ‖W‖ := by
+      simpa only [dψ, hu, mul_one] using stinespringLiftTangent_norm_le W u
+    have hs := pow_le_pow_left₀ (norm_nonneg _) hn 2
+    linarith [sq_nonneg ‖⟪ψ ω, dψ⟫_ℂ‖]
+
+
 end
 end InfoTheory.PaperProofs.CorrelatedQuantumMetrology

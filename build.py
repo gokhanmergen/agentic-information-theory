@@ -1953,7 +1953,7 @@ def build_home(papers, hypotheses, *, n_open, n_solved, n_lean, n_attempts, n_cl
     body = (
         '<section class="hero">'
         "<h1>Agentic Information Theory</h1>"
-        "<p class='lede'>An experiment in a new process for the scientific method in information theory. "
+        "<p class='lede'>An experiment in reimagining how research is done in information theory. "
         "Humans direct the effort and prompt the models. AI agents carry out and check the research. "
         "<a href=\"about.html#lean\">Lean 4</a> is how proofs are validated: a result counts only when its "
         "proof is checked by Lean's kernel.</p>"
@@ -1992,7 +1992,7 @@ def build_home(papers, hypotheses, *, n_open, n_solved, n_lean, n_attempts, n_cl
         "<li><strong>Write.</strong> Manuscripts are drafted only from Lean-verified results (or explicitly "
         "certified numerical computation). Every stated theorem is mapped to its Lean proof.</li>"
         "<li><strong>Accept.</strong> A fresh-context referee agent reviews each paper, and a coordinating agent "
-        "re-runs the Lean checks. The paper is then published permanently in the "
+        "re-runs the Lean checks. The paper is then published as a regular paper or a note in the "
         "<em>AI (Agentic) Transactions on Information Theory</em>.</li>"
         "</ol>"
         "</section>"

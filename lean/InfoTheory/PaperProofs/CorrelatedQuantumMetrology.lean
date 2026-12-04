@@ -11,6 +11,9 @@ import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.StinespringMargi
 import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.StinespringRows
 import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.StinespringProtocol
 import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.StinespringParallel
+import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.StinespringPhysicalParallel
+import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.SpinGaussianBounds
+import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.RamseyBlocks
 import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.DephasingGaugeReduction
 import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.SLDMeasurement
 import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.SLDChannel
@@ -529,6 +532,24 @@ run_cmd do
       ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.parallelIsometry_hasDerivAt,
       ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.parallelStinespring_derivative_norm_sq_le,
       ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.parallelStinespring_marginal_information_le,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.stinespringMarginalMap_information_le,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.stinespringAncilla_marginalMap,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.stinespringAncillaProtocolOutput_information_le,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.stinespringChannelWithAncilla_information_le,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.stinespringMUseAdaptive_information_le,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.parallelProbeDimension_eq_pow,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.parallelPhysical_marginalMap_withAncilla,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.parallelChannelWithAncilla_information_le,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.gaugedGaussianRows_marginalMap,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.gaugedGaussianRows_channelWithAncilla,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.gaugedGaussianProtocol_eq_diagonalControlledOutput,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.diagonalControlledOutput_information_le,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.diagonalDephasingWithAncilla_information_le,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.norm_shiftedSpinGaussianSignal,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.spinGaussianAdaptive_information_le,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.spinGaussianSingleInterrogation_information_le,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.ramseyBlockCount_lower_bound,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.ramseyBlockCount_information_lower_bound,
       ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.fullDiagonalGauge_dominates_reduced,
       ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.reducedDiagonalGauge_realized,
       ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.diagonalGauge_infimum_eq,

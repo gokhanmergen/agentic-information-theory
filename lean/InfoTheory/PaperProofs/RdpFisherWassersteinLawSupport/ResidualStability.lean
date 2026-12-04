@@ -124,7 +124,7 @@ theorem abs_integral_sub_le_weighted_kl {α : Type*} [MeasurableSpace α]
     nlinarith [mul_le_mul_of_nonneg_left hww hC, mul_le_mul_of_nonneg_left hCfinal hC]
 
 set_option maxHeartbeats 500000 in
-private theorem lintegral_volume_coordinate_prod {d : ℕ} (g : Fin d → ℝ → ℝ≥0∞)
+theorem lintegral_volume_coordinate_prod {d : ℕ} (g : Fin d → ℝ → ℝ≥0∞)
     (hm : ∀ i, Measurable (g i)) :
     (∫⁻ x : Fin d → ℝ, ∏ i : Fin d, g i (x i)) = ∏ i : Fin d, ∫⁻ y : ℝ, g i y := by
   induction d with
