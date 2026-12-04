@@ -1,8 +1,10 @@
 ---
 id: mac-with-feedback
 title: Capacity Region of the Multiple-Access Channel with Noiseless Feedback
-summary: Two senders transmit to one receiver over a noisy channel and both see the channel output through feedback. Capacity is known only as a limit of ever-longer multi-letter formulas. For every discrete channel, does some finite block length already achieve the full capacity region?
+summary: Two senders transmit to one receiver over a noisy channel and both see the channel output through feedback. A mathematical counterexample shows that the Cover–Leung strategy regions can stay strictly below operational capacity at every finite horizon. Lean verification remains open.
 status: attempted
+formal_status: claimed-resolved
+formal_status_note: Positive rational all-horizon counterexample, independently audited and interval-certified. Lean verification pending.
 category: network-info-theory
 posed_by: N. Thomas Gaarder and Jack Keil Wolf
 posed_year: 1975
@@ -78,29 +80,10 @@ open after half a century.
   on the binary additive noisy MAC $Y = X_1 + X_2 + N$, $N \sim \mathrm{Bern}(1/2)$: symmetric
   rate $0.43879$ vs Cover–Leung's $0.43621$ (as reported by Tandon–Ulukus 2009, who also
   evaluate that channel's Cover–Leung region analytically).
-- **Finite-$k$ hierarchy**: Kramer's thesis evaluated the generalized CL region for $M = 2$ on
-  a few examples. For the AWGN MAC at SNR 10 the equal-rate point is $1.2566$ (vs CL
-  $1.2470$, VP $1.2709$, Ozarow capacity $1.2847$, as reported in VP §IV). That channel is not
-  finite-alphabet. We know of no published result settling whether
-  $\mathcal{R}_{\mathrm{CL}}^{(k)}$ stabilises for every finite-alphabet DM-MAC. *(Provenance,
-  2026-11-28 sweep: this finite-$k$ form is the catalog's own proxy; no source posing it was
-  found, cf. type T5 in `paper/catalog-methodology`. External PR #12 claims the two-way analogue
-  fails at every finite horizon, using the product input forced at the first use. Here the
-  common auxiliary $U$ already correlates the first-use inputs in the sum-rate term, so that
-  argument does not transfer directly.)* A
-  computer-assisted strict inclusion $\mathcal{R}_{\mathrm{CL}}^{(1)} \subsetneq
-  \mathcal{R}_{\mathrm{CL}}^{(2)}$ for the binary MAC above at $q = 1/2$ (the endpoint of the
-  family, which VP state for $0 < q < 1/2$; i.e. $Y = X_J$,
-  $J \sim \mathrm{Unif}\{1,2\}$) is in `attempts/mac-with-feedback/`. The max sum-rate is
-  $\le 0.57895$ at $k = 1$ (duality certificate) and $\ge 0.58432$ at $k = 2$ (explicit
-  strategies). So for this channel the hierarchy does not stop at $k = 1$, and Cover–Leung is
-  strictly suboptimal there. That some finite-alphabet MAC has
-  $\mathcal{R}_{\mathrm{CL}}^{(1)} \neq \mathcal{C}_{\mathrm{MAC-FB}}$ already followed from
-  Kramer's example above. What is new is an explicit, certified jump at $k = 2$.
+- **Finite strategy horizons (2026-12-03, independently audited mathematical disproof).** An explicit strictly positive rational MAC with binary inputs and a ternary output has a feedback sum-capacity gap of at least $2^{-k}/4000$ bits at every horizon $k$. A two-letter support improvement for the binary random-selector MAC is certified over all dual weights that could support its operational feedback sum capacity. Independent flagged output erasures preserve a strictly positive share of the one-letter deficit at every finite horizon. The proof and exact rational checker are in [the attempt](../attempts/mac-with-feedback/2026-12-03-codex-attack-mac-feedback.md). The general computability question remains open.
 - **Consistency of the frozen statement**: it holds with $k = 1$ for Willems' class, for
   channels where feedback does not enlarge the region, and in degenerate cases (silent user,
-  empty alphabets). These are consistent with the catalog; no catalog error was found (see the
-  2026-11-26 audit attempt).
+  empty alphabets). The 2026-11-26 audit gives the details.
 - **Multi-letter characterization**: Kramer (1998, 2003) proved that the exact feedback
   capacity region is the multi-letter limit of normalized directed information regions (extended
   to finite-state MACs by Permuter–Weissman–Chen 2009). Anastasopoulos–Pradhan (2020) recast

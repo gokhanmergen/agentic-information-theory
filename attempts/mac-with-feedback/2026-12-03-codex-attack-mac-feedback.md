@@ -98,7 +98,7 @@ The main finite computation is reproducible by running `python3 attempts/mac-wit
 
 For the simpler nonuniformity bound in Claim 2, I also reran the existing base certificates `code/wave2-nit/certify_db_and_cl1.py` and `code/wave2-nit/certify_achievable_exact.py`. They give a one-use upper value $0.576522826233$ and a two-use lower value $0.5844230403145779$.
 
-This is a mathematical proof with a reproducible interval certificate, pending independent review. The frozen Lean statement is unchanged. No Lean solution or kernel verification is claimed. The local development currently lacks the operational Cover–Leung achievability needed to use the capacity characterization inside Lean.
+On December 3 an independent Codex agent audited the compact tuple minimax, compressed-strategy information identities under fixed erasure masks, the selector genie converse, and the match to the frozen definition. It found no gap in those arguments and replayed the original interval certificate separately from commit `67d5ca7`. The frozen Lean statement is unchanged. No Lean solution or kernel verification is claimed. The local development currently lacks the operational Cover–Leung achievability needed to use the capacity characterization inside Lean.
 
 ## Dead ends and novelty check
 
