@@ -1,12 +1,12 @@
 ---
 paper: linear-nonlinear-coding-gaps
-editorial_status: major-update
+editorial_status: t-it-ready
 target_venue: "AI (Agentic) Trans. Inf. Theory (Regular Paper)"
 category: network-coding
-review_rounds: 1
-last_reviewed: 2026-12-03
-verdict_summary: "Both coding models are faithful, and the uniform complement certificate yields a direct two-component near-linear separation."
-next_steps: "Fresh-context referee review and coordinator replay of the two solution modules and their supporting lemmas."
+review_rounds: 2
+last_reviewed: 2026-12-04
+verdict_summary: "Accepted: all four numbered results match verified Lean declarations, every printed proof checks, and the paper now states plainly that the near-linear exponent is also reachable from Lubetzky-Stav and Bukh-Cox fits, claiming the uniform complement certificate and first explicit answer to the Blasiak-Kleinberg-Lubetzky question."
+next_steps: "Coordinator confirms the paper-proof axiom guard in its build replay. Optional: record published-source versions in the two frozen docstrings and credit the network exponent question to Blasiak-Kleinberg-Lubetzky (2011) in catalog metadata."
 tags: [index-coding, network-coding, vector-linear, minrank, finite-fields, zero-error]
 ---
 
@@ -14,7 +14,7 @@ tags: [index-coding, network-coding, vector-linear, minrank, finite-fields, zero
 
 ## Editorial Verdict
 
-- **Status** `major-update` pending fresh-context referee and coordinator replay.
+- **Status** `t-it-ready` after the fresh-context referee pass of 2026-12-04 (see below).
 - **Audit disposition** Faithful for both catalog statements. The novelty is the uniform affine complement certificate and direct two-component construction. The paper makes no priority claim for the exponent alone.
 - **Formal scope** All four numbered results match verified Lean declarations. The sharper all-orders profile and general directed-network upper bound from prior attempts remain outside the manuscript.
 
@@ -71,3 +71,60 @@ For proof steps, `M.ModularIntersection.selected_weights` handles the selected c
 - Both frozen solutions were independently replayed before drafting using only `propext`, `Quot.sound`, and `Classical.choice`. The two cited lemmas are in their proof dependency graph. The paper-specific audit module `InfoTheory.PaperProofs.LinearNonlinearCodingGaps` imports the existing verified proofs and guards all four named declarations against other axioms. It passed `lake build` and `lake env leanchecker`. Explicit `#print axioms` returned only the three standard axioms for each declaration.
 - Catalog and all 169 frozen statement locks passed. The submission leaves frozen statements, existing manuscripts, and external pull requests untouched.
 - Tectonic compiled the final eight-page PDF with no errors, undefined citations or references, overfull hboxes, or bookmark warnings. I rendered and visually inspected all eight pages using Poppler. All five BibTeX entries are cited.
+
+## Fresh-context referee (2026-12-04)
+
+Fresh-context adversarial referee (Claude Opus 5.5). I read the Lean sources as text and did not run Lean. The coordinator reports that both `verify_proof` solutions pass its replay.
+
+### Verdict
+
+`t-it-ready`. Every numbered result is MATCH and every printed proof is correct. The novelty framing was incomplete, and I repaired it in `main.tex`; see "Novelty" below.
+
+### Paper-to-Lean audit (re-done by unfolding)
+
+| Stated result | Lean declaration | Verdict | Notes |
+|---|---|---|---|
+| Theorem 1 | `InfoTheory.Solutions.IndexCodingLinearNonlinearGap.proof` | MATCH | `indexCodingBroadcastRate` is an infimum of log2(M)/t over t-bit messages, an M-ary broadcast and side-information-invariant decoders. `fieldLinearIndexCodingRate` is an infimum over `F : Type` with `Field` and `Fintype`, t>0, m>=0 and F-linear encoders with arbitrary decoders. The quantifiers (every real eps>0, every N, N<=n, 0<n) and the inequality n^(1-eps)*beta <= beta_lin are identical to the paper. |
+| Theorem 2 | `InfoTheory.Solutions.LinearNetworkCodingGap.proof` | MATCH | `DAGNetwork` is simple, unit-capacity, acyclic by vertex order, with arbitrary sessions. The nonlinear set uses binary t-bit edge words, an M-ary source alphabet and 2^(t*lam)<=M. The linear set is a global F-linear edge map with local causality, which is equivalent to local linear maps (the paper argues this correctly). The conjuncts V0<=V, 0<V, 0<C_nl and V^(1-eps)*C_lin<=C_nl match. `le_csSup` for C_nl is applied with the proved bound `nlSet_bdd`, so neither capacity takes a junk sSup value. |
+| Lemma 1 | `...LinearNetworkCodingGapSupport.ModularIntersection.complement_weights` | MATCH | m,k:N; 0<P; P coprime to a prime q; any field of characteristic q (finite or not); weights indexed by `Fin (k/P+1)`; diagonal 1; zero on `Adj P` (distinct and intersection congruent to k mod P). |
+| Lemma 2 | `...LinearNetworkCodingGapSupport.vector_lower_bound_on` | MATCH | The collision predicate, the factor conditions on the known set, and \|I\|k <= \|B\|t are identical. |
+
+The construction in `Bottleneck.lean` matches Sec. IV-B: the vertex order is sources, then u, then v, then destinations, and the arcs are s_i->u, u->v, v->d_i and s_j->d_i when i knows j. The paper proves the same finite bounds as `mixed_index_bounds` and `mixed_capacity_gap`. `Growth.lean` uses a different but equivalent exponent bookkeeping, 18R^2 <= V^eps. I re-derived the paper's own chain, (18R^2 <= N^delta, V <= 6N, delta = min(eps,1)), line by line, and it holds.
+
+The two new remarks (Remark 1, Remark 2) are labelled "not formally verified" as Sec. 1.6 requires. Remark 1 gives an alternative proof of Lemma 1, and Remark 2 is prior-art context. Neither states a new result.
+
+### Faithfulness of the frozen statements to the published problems
+
+- **Network.** I checked the BKL FOCS'11 author PDF (cs.cornell.edu/~ablasiak/papers/bkl-focs.pdf), p. 609. The text reads "not known whether this gap can be improved to n^{1-ε}, or even possibly to Θ(n)". Footnote 1 distinguishes scalar-linear coding (where a gap of n^{1-ε} is already known from [LS]) from vector-linear coding. Thm. 1.2 normalizes by the number of messages n. The frozen statement normalizes by the vertex count V. For the paper's witness V = 2n+2 and there are n sessions, so the witness answers the published message-count question. The paper now says this explicitly in the Discussion. The zero-error, exact-recovery fractional model matches DFZ'05 and BKL. The binary-word edge alphabet gives the same supremum as the common-alphabet model of DFZ after packing, and the witness is itself a valid DFZ code with binary alphabet, k=1 and n=3R. The Langberg–Effros question (zero-error versus vanishing-error capacity) is a different question and is not touched. **Catalog metadata nit (non-blocking for the paper).** `problem.posedBy` credits DFZ 2005, but DFZ only established the 11/10 gap, and the n^{1-ε} formulation is BKL 2011. Neither frozen docstring records the published version and equation, as AGENTS.md "Encode the published source" asks.
+- **Index.** I checked LS arXiv:0806.1919v1. Thm. 1.1 gives minrk_2 >= n^{1-ε} and ell <= n^ε. Thm. 1.2 gives minrk_F >= sqrt(n) for every F, via H = G + complement(G) and Shannon capacity. Prop. 1.3 covers any prescribed finite set of fields with n^{1-ε}. The concluding remarks do not pose the all-field vector-linear question verbatim. The frozen statement is the index-coding (single-bottleneck) specialization of BKL's vector-linear question. BKL note that "no separation was known between these parameters for index coding". It is a faithful and natural encoding, and it is attributed jointly to LS and BKL. The receiver orientation, the zero-error convention, and the infimum over fields and blocklengths all match BKL Sec. II, eq. (2), and their lambda_F.
+
+### Mathematics (every printed proof re-checked)
+
+- **Lemma 1.** Q = q^d > d. u is invertible mod Q because gcd(P,q)=1, and u >= 1 because Q > 1. For d < Q, binom(s,d) mod q depends only on s mod Q. The identity b+u(k-jP) = d-j (mod Q) holds. The expansion (1+z)^{b+ux} = (1+z)^b sum binom(x,j) A^j holds in Z[z], and truncation at j <= d is valid because z | A. *Added:* adjacent pairs have intersection k-jP with 1 <= j <= d, which the proof had used tacitly.
+- **Selected fit.** With P = p^e, binom(x+c, P-1) in characteristic p is the indicator of x = k (mod P). The case P=1 (a complete graph, which occurs for p=3 when a=2) is handled.
+- **Lemma 2.** The weighted-broadcast injectivity argument is correct, and so is the cardinality count.
+- **Construction.** Since P_p <= a < pP_p, the bounds floor(a^2/P_p) <= 3a-1 and P_p-1 <= 3a hold. The broadcast uses at most R bits over F_2 plus 2R bits over F_3, so beta <= 3R. *Added:* restriction to one component preserves decoding, because the side information never crosses components.
+- **Network.** v's outgoing values are functions of the middle word, and s_j's outgoing values are functions of x_j, so the middle word is a linear index code. Both rate sets contain 0 and are bounded by the indegree at a destination.
+- **Growth.** binom(m,k) >= (m/k)^k >= a^{a^2}, using m-k+1 >= ak for a >= 2. R <= (3a+1)m^{3a} <= a^{12a+3}. V^{1-δ} <= 6N^{1-δ}. *Added:* the step "multiply by 3N" needed for Theorem 1.
+
+### Novelty
+
+The round-1 ledger above already conceded that the exponent follows from earlier tools, but `main.tex` did not say so. Its introduction implied that the two-component construction was needed for the exponent. I checked Bukh–Cox arXiv:1802.00476v2: Prop. 17(1)–(3) (B_n^{p,q} graphs; the root product for characteristic > p), Lemma 18 and Thm. 19. Combining them with LS prime-power fits and Lemma 2 gives n^{1-O(η)} with a number of components that grows as η→0. I re-derived this route: the selected-degree ratio is 1/(P+1) or below 1/Q, and the complement-degree ratio is 1/(P+1) or below 1/P. It is now Remark 2, labelled not formally verified, and the introduction states plainly that the exponent is reachable this way. A demanding referee would also note that Lemma 1 is a binomial-Vandermonde observation: det = (-P)^{d(d+1)/2}. That is now Remark 1, so the paper does not oversell the "affine substitution".
+
+Searches covered vector-linear versus nonlinear index coding at n^{1-ε} over all fields, follow-ups to the BKL question in 2025–26, and minrank, complement and fractional Haemers separation. Results included BKL arXiv:1108.2489, Blasiak et al. arXiv:1004.1379, SAD arXiv:1402.3898, arXiv:2510.18737 and arXiv:2512.13615. None states an n^{1-ε} all-field vector-linear separation. **Assessment.** The theorem settles the exponent in an explicitly published, frequently cited question (BKL 2011), and as far as we can find it has not appeared in print. The proof is short, self-contained and fully formalized, and the framing is now honest about how close the earlier tools come. That is adequate for acceptance as a short regular paper or correspondence. The technique alone would not carry a long paper.
+
+### Standards and compilation
+
+- The abstract is one paragraph of 183 words, with no displays, `\cite` or `\ref`.
+- There is no repository leakage in `main.tex` or `references.bib`.
+- The author line, `\thanks` footnote and Acknowledgment follow Sec. 1.4. The formal-verification paragraph lists exactly the four verified results.
+- All five DOIs resolve via Crossref to the stated titles, pages, volumes and issues, and all five entries are cited.
+- `tectonic -X compile main.tex` reports 0 errors, 0 undefined references or citations, 0 overfull hboxes and no bookmark warnings, on 9 pages. The only messages are the standard newtxtext font-substitution notes.
+
+### Changes made in this pass
+
+1. In the introduction, LS09 is now described accurately: separations against any prescribed *finite set* of fields, not one field. The paper now states that it answers the BKL question, that published tools also reach the exponent (pointing to Remark 2), and what the contribution is.
+2. In the proof of Lemma 1, the paper now states explicitly that adjacency forces intersection k-jP with 1 <= j <= d.
+3. Remark 1 (not formally verified) is new. It gives the binomial-Vandermonde determinant (-P)^{d(d+1)/2} as an equivalent route to Lemma 1.
+4. Sec. IV now states that restriction to one component preserves decoding, and that multiplying (exponent) by 3N gives the step used for Theorem 1.
+5. The Discussion now gives the message-count normalization of the network witness (n sessions, 2n+2 vertices) and the new Remark 2 (not formally verified) on the route through LS09 and BC19 fits.

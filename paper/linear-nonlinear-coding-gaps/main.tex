@@ -70,8 +70,9 @@ amplifying matroid-based instances and asked whether the gap can reach
 \(n^{1-\varepsilon}\), where \(n\) counts messages~\cite{BKL11}.
 
 In unicast index coding, Lubetzky and Stav constructed undirected
-side-information graphs with near-linear separations against a
-prescribed scalar-linear field~\cite{LS09}. Their all-field construction
+side-information graphs with near-linear separations against
+scalar-linear codes over any prescribed finite set of
+fields~\cite{LS09}. Their all-field construction
 uses two complementary graphs with a short mixed-characteristic
 broadcast and a Shannon capacity lower bound. Combining the latter
 bound with the fractional Haemers bound also gives a lower bound
@@ -79,14 +80,21 @@ against vector-linear broadcasts over every field~\cite{BC19}.
 Small unicast instances exhibiting nonlinear advantages can also be
 built directly~\cite{SSA21}.
 
-This paper gives a fixed two-component construction with a near-linear
-gap against vector-linear encoding over any single field. Its main
+This paper answers the question of~\cite{BKL11} affirmatively, for
+vector-linear encoding over an arbitrary single finite field, with a
+fixed two-component construction. Its main
 ingredient is a low-degree fitting matrix for the complement of a
 modular-intersection graph over every field of a different prime
 characteristic. The graph and the degree budget are fixed before the
 coding field is chosen. In the polynomial fitting method of Bukh and
 Cox~\cite{BC19}, a root product covers large competing characteristics,
-and two-prime graphs handle specified smaller ones. Here an affine
+and two-prime graphs handle specified smaller ones. These published
+tools can also be assembled into a near-linear separation, with a
+number of components that grows as \(\varepsilon\) decreases;
+Remark~\ref{rem:route} outlines this route. We have not found this
+consequence stated in the literature, and we do not claim the exponent
+as a new phenomenon beyond the reach of those tools. Our contribution
+is the uniform certificate and the resulting fixed construction. Here an affine
 substitution inside a binomial coefficient covers all competing
 characteristics with one formula. The substitution represents the
 spacing of the roots by its multiplicative inverse modulo a power of
@@ -223,7 +231,10 @@ Modulo the characteristic, the coefficient of \(z^d\) in
 \((1+z)^Q=1+z^Q\) in \(F[z]\) and \(d<Q\).
 For \(x=k-jP\) with \(0\le j\le d\) we have
 \(b+ux\equiv d-j\pmod Q\). Hence the value of \(f(x)\) in \(F\) is one
-if \(j=0\) and zero otherwise. These are exactly the diagonal and edge
+if \(j=0\) and zero otherwise. Distinct sets in \(\mathcal V_{m,k}\)
+meet in fewer than \(k\) elements, so an adjacent pair has
+\(\lvert S\cap T\rvert=k-jP\) with \(1\le j\le d\), while
+\(\lvert S\cap S\rvert=k\). These are exactly the diagonal and edge
 values required in the claim.
 
 To express \(f\) in the basis in~\eqref{eq:kernel}, put
@@ -236,6 +247,17 @@ vanishes in all summands with \(j>d\).
 Thus \(w_j=[z^d](1+z)^b A(z)^j\) for \(0\le j\le d\) gives
 the desired kernel. The proof works for \(q\le d\) as well as \(q>d\).
 \end{IEEEproof}
+
+\begin{remark}[An equivalent view; not formally verified]\label{rem:vdm}
+Lemma~\ref{lem:comp} also follows from the invertibility over \(F\) of
+the integer matrix \(\bigl(\binom{k-iP}{j}\bigr)_{0\le i,j\le d}\).
+Since \(\binom{x}{j}\) is a polynomial of degree \(j\) with leading
+coefficient \(1/j!\), this matrix has determinant
+\(\prod_{i<j}\bigl((k-jP)-(k-iP)\bigr)/\prod_{j=0}^{d}j!
+=(-P)^{d(d+1)/2}\), a unit in characteristic \(q\). Solving for weights with values one
+at \(i=0\) and zero at \(1\le i\le d\) gives the lemma. The affine
+substitution above gives these weights explicitly.
+\end{remark}
 
 For use in the selected characteristic, take \(P=p^e\) for a prime
 \(p\) and a nonnegative integer \(e\).
@@ -319,6 +341,8 @@ Now fix any finite field \(F\) and any vector blocklength \(t\ge1\).
 The characteristic of \(F\) differs from one of \(2,3\).
 Fix the inputs in the other component to zero. This restricts a
 linear encoder for \(G\) to a linear encoder for the chosen component.
+No receiver knows a message of the other component, so the restricted
+encoder still decodes on the chosen component.
 Lemma~\ref{lem:comp} and the incidence factorization give a
 complement-fitting factorization with \(R\) coordinates over \(F\).
 Applying Lemma~\ref{lem:vector} yields \(Nt\le R\ell\) for the
@@ -392,6 +416,8 @@ choose \(\delta=\min\{\varepsilon,1\}\). Using \(V\le6N\), we get
 Since \(n\le V\) and \(0<\delta\le1\), we have
 \(n^{1-\varepsilon}\le V^{1-\delta}\), and likewise
 \(V^{1-\varepsilon}\le V^{1-\delta}\).
+Multiplying~\eqref{eq:exponent} by \(3N\) gives
+\(V^{1-\delta}\cdot3R\le N/R\).
 Choosing \(a\) large enough for the specified minimum order,
 \eqref{eq:indexfinite} and \eqref{eq:exponent} imply
 Theorem~\ref{thm:index}, while \eqref{eq:networkfinite} and
@@ -409,7 +435,31 @@ result compares common rates in directed networks and broadcast
 lengths with symmetric side information. In both cases the
 restriction is linear encoding over a single finite field.
 An encoder allowed to combine different fields across components
-can use the short construction given above.
+can use the short construction given above. On the network witness
+the number of sessions is \(n\) and the number of vertices is
+\(2n+2\), so the separation also exceeds \(n^{1-\varepsilon}\) in the
+number of messages, the normalization used in~\cite{BKL11}.
+
+\begin{remark}[Route through published fits; not formally verified]\label{rem:route}
+The exponent can also be reached from published fitting results with
+more components. Fix \(\eta>0\) and, for \(p\in\{2,3\}\), a power
+\(P_p\) of \(p\) with \(1/P_p<\eta\). On \((P_p^2-1)\)-subsets with
+adjacency \(\lvert S\cap T\rvert\equiv-1\pmod{P_p}\), the selected
+fit has degree \(P_p-1\), and the root-product fit of~\cite{BC19},
+extended to the prime-power modulus, fits the complement with degree
+\(P_p-1\) in every characteristic \(q\ge P_p\), \(q\ne p\). For each of
+the finitely many remaining primes \(q<P_p\), \(q\ne p\), take a power
+\(Q_q\) of \(q\) with \(1/Q_q<\eta\) and subsets of size \(P_pQ_q-1\)
+with the same adjacency. Two distinct such sets cannot meet in a size
+congruent to \(-1\) modulo both powers, so the prime-power fit
+of~\cite{LS09} modulo \(Q_q\) fits the complement in characteristic
+\(q\) with degree \(Q_q-1\). In each component, the ratios of the selected and complement degrees
+to the subset size are both below \(\eta\). Balancing the orders of the finitely many components,
+concatenating their selected broadcasts, and applying
+Lemma~\ref{lem:vector} over each field to one component gives an
+exponent \(1-O(\eta)\). Lemma~\ref{lem:comp} replaces this case
+analysis by one fixed graph for each selected prime.
+\end{remark}
 
 \paragraph*{Formal verification}
 The two stated separation theorems, the complement-kernel lemma,
