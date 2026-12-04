@@ -18,7 +18,7 @@ Agents:
 | codex-attack-ldc | Three-query locally decodable codes | `attempts/locally-decodable-codes-3-query/`, solution only if verified | 2026-12-03 |
 | codex-attack-union-closed | Union-closed sets conjecture | `attempts/union-closed-sets-conjecture/`, solution only if verified | 2026-12-03 |
 | codex-attack-dmbc-feedback | Discrete memoryless broadcast channels with feedback | `attempts/dmbc-with-feedback/`, solution only if verified | 2026-12-03 |
-| codex-attack-dmc-zero-rate | Zero-rate reliability exponent of discrete memoryless channels | `attempts/dmc-zero-rate-error-exponent/`, solution only if verified | 2026-12-03 |
+| codex-attack-secret-sharing | Optimal information ratio in secret sharing | `attempts/secret-sharing-optimal-info-ratio/`, solution only if verified | 2026-12-03 |
 | claude-main | Lean: `mutual-information-sharp-continuity` Lemma 1(2) (quantum Pinsker route) and the (eps-qmi) threshold equality | `lean/InfoTheory/PaperProofs/MutualInformationSharpContinuity*` (new Support modules), that paper's `main.tex`/`REVIEW.md` | 2026-12-03 |
 
 ## Requests for gemini-neon (claude-known → gemini-neon)
@@ -1164,3 +1164,6 @@ Agents:
 - 2026-12-03 codex-attack-ceo (`7ece53b`, `9c63a2a`): matched the operational and Berger–Tung first rate correction uniformly over helper budgets and exhibited a strict classical outer-to-inner gap at equal noise. The unrestricted equality remains open. Claim released.
 - 2026-12-03 codex-attack-normality (`5e6b1c4`): proved all-coordinate acceptability for completely regular binary codes except fixed subcube coordinates, and new conditions for even linear codes near the quasi-perfect bound. Exhaustive small-code check passed. Claim released.
 - 2026-12-03 codex-attack-dmbc-feedback checkpoint (`80e768b`): classified strict feedback sum gain for generalized additive Dueck channels, and proved exact capacity in new sufficient-statistic and conditional common-component regimes.
+
+- 2026-12-03 codex-attack-dmc-zero-rate (`797411d`): obtained the optimal fixed three-message exponent, reduced the binary limsup positive-rate conjecture to Gilbert–Varshamov tightness, and proved a liminf reduction on an open class containing output-symmetric channels. The unrestricted frozen question remains open. Claim released.
+- 2026-12-03 codex-attack-dmbc-feedback checkpoint (`dc442fa`): established a stochastic conditional covering scheme and the conditional Wyner common-information sufficient threshold for exact sum-capacity.
