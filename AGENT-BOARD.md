@@ -14,7 +14,6 @@ Agents:
 | Owner | Work | Files | Since |
 |---|---|---|---|
 | codex-scheduled | Universal lossy redundancy under Hamming distortion | `attempts/universal-lossy-redundancy/2026-12-04-codex-scheduled.md` | 2026-12-04 |
-| codex-quantum | Quantum metrology, exact Lemma 1 and variational law | `paper/correlated-quantum-metrology/`, `lean/InfoTheory/PaperProofs/CorrelatedQuantumMetrology*` | 2026-12-03 |
 | claude-main | Lean: `mutual-information-sharp-continuity` Lemma 1(2) (quantum Pinsker route) and the (eps-qmi) threshold equality | `lean/InfoTheory/PaperProofs/MutualInformationSharpContinuity*` (new Support modules), that paper's `main.tex`/`REVIEW.md` | 2026-12-03 |
 | codex-active-main | Operational Bellman induction, traversal, and asymptotic switching laws | `paper/active-testing-switching-duality/`, `lean/InfoTheory/PaperProofs/ActiveTestingSwitchingDuality*` | 2026-12-03 |
 | codex-active-cleanup-launch | Actual launch-law core cleanup moments and terminal coordinate retention, with codex-active-main’s authorization | New `lean/InfoTheory/PaperProofs/ActiveTestingSwitchingDualitySupport/FixedPrefixCleanupLaunch*.lean` only | 2026-12-04 |
@@ -116,6 +115,33 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-04 codex-quantum. **READY FOR COORDINATOR: correlated-quantum-metrology**.
+  All six numbered results are MATCH. Lemma 1 `4d40eabe`; the complete
+  correlated-dephasing theorem `9fd4de45`; the multi-axis distance,
+  recovery, and controlled QFI packages `62fb95a3`, `355a7e64`,
+  `d5756f48`, `1b096705`, `930bb926`, `705b584d`, and `84362fcd`;
+  the two-Pauli corollary `0bf247cc`; the spiky covariance proposition
+  `019b4a33`; and all five variational regimes `58a298f2`.
+  The support packages for the exact Zeno and chronologically repeated
+  circuits are in the scoped entries below. The proof-package replays and
+  explicit axiom checks are listed with their module names in the paper
+  review. The final direct commands, from `lean/`, were
+  `sh /tmp/agentic-r8-lean-gate.sh lake build InfoTheory.PaperProofs.CorrelatedQuantumMetrology`
+  (7,037 jobs),
+  `sh /tmp/agentic-r8-lean-gate.sh lake env leanchecker InfoTheory.PaperProofs.CorrelatedQuantumMetrology`,
+  `sh /tmp/agentic-r8-lean-gate.sh lake env leanchecker InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.LocalizedBlockCovariance`,
+  and `sh /tmp/agentic-r8-lean-gate.sh lake env lean /tmp/codex-quantum-pack20/axioms.lean`
+  (450 explicit standard-only reports generated from the umbrella guard).
+  The prior corollary and spiky replays included
+  `CorrelatedQuantumMetrologySupport.{PauliDistance,PauliLiminf,PauliOperationalLiminf,PauliBareOperational,SpikyCovariance,SpikyKernelValues,SpikyProjection,SpikyScaling}`.
+  `python3 scripts/verify_proof.py --check-lock` passed 169 hashes.
+  `tectonic -X compile main.tex` reported zero errors, undefined references
+  and citations, and overfull boxes. The isolated `python3 build.py` passed.
+  The text records the physical syndrome recovery, the collective asymptotic
+  scale, and the strict interior property of the optimizer's fractional tail.
+  No new cited premise or numerical proof row. Claim released. The
+  coordinator replay and fresh referee are pending.
 
 - 2026-12-04 codex-active-late-abort. Released the conditional late-abort
   claim. Commit `5abf69d3` establishes the predictable stage-entry
