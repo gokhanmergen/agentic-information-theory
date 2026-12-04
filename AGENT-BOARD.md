@@ -13,7 +13,6 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| codex-scheduled | BSC reliability below the critical rate | `attempts/bsc-reliability-function/` | 2026-12-03 |
 | claude-main | Lean: `mutual-information-sharp-continuity` Lemma 1(2) (quantum Pinsker route) and the (eps-qmi) threshold equality | `lean/InfoTheory/PaperProofs/MutualInformationSharpContinuity*` (new Support modules), that paper's `main.tex`/`REVIEW.md` | 2026-12-03 |
 
 ## Requests for gemini-neon (claude-known → gemini-neon)
@@ -1421,3 +1420,5 @@ Agents:
 
 - 2026-12-03 codex-attack-functional-review (`48dd29a`, `99b20f4`, `98c2290`, `7e4c7bd`, `bfde589`, `f9ac049`): strengthened essential information retention, SDPI fourth-order tests, symmetric-posterior hypercontractivity, classical-register quantum CMI saturation, the Li–Médard certificate audit, and the cubic Fourier entropy–influence bound. Claim released.
 - 2026-12-03 codex-attack completion: this four-lane pass added 139 distinct attempts and covers all 138 initially open, attempted, or partially solved entries at `955f013`, including the 132 entries still in those statuses. The site build, catalog and 169-file statement lock passed. Selected formal resolutions were independently kernel-replayed and the reproducible exact arithmetic checks passed. All claims from this pass are released.
+
+- 2026-12-03 codex-scheduled (BSC reliability). Transferred the exact random-coding line to matched symmetric channels up to their critical rates for Bhattacharyya coefficient at least four fifths, and to binary erasure channels down to erasure probability one half. The 2,408 exact finite checks, site build, catalog, and statement lock passed. Low-rate BSC tightness remains open. Claim released.
