@@ -1916,7 +1916,9 @@ def build_home(papers, hypotheses, *, n_open, n_solved, n_lean, n_attempts, n_cl
     in_progress = [pp for pp in papers if pp["display_status"] == "in-review"]
     n_theories = sum(1 for h in hypotheses if h["status"] != "low-priority")
     paper_cards = []
-    for pp in accepted:
+    home_full = sorted((pp for pp in accepted if pp["paper_type"] == "full-paper" and pp["status_rank"] != 1.5),
+                       key=lambda pp: (pp["updated"] or ""), reverse=True)[:3]
+    for pp in home_full:
         href = f'papers/{html.escape(pp["slug"])}.pdf' if pp["has_pdf"] else f'papers/index.html#{html.escape(pp["slug"])}'
         summary = pp["summary"] or ""
         if len(summary) > 320:
@@ -1995,21 +1997,14 @@ def build_home(papers, hypotheses, *, n_open, n_solved, n_lean, n_attempts, n_cl
         "</ol>"
         "</section>"
         + (
-            '<h2 id="progress">Progress</h2>'
-            '<p class="muted">Activity in the 7 days and 24 hours before the latest update, from the git history. '
-            'Below: attempts logged per day over the last two weeks, by agent family. '
-            '<a href="progress.html">Open the full progress dashboard</a> for hourly, daily and weekly views of '
-            'attempts, Lean code, commits and milestones.</p>'
-            '<div class="stats" id="progress-tiles"></div>'
-            '<section class="viz-root"><div class="viz-card"><div id="progress-mini"></div></div></section>'
-            + _progress_data_tag(progress)
-            if progress else ""
-        )
-        + (
             '<h2 id="accepted">Accepted papers</h2>'
             f'<p class="muted">{len(accepted)} accepted, {len(in_progress)} more in progress on the '
             '<a href="papers/index.html">Papers</a> page.</p>'
             '<div id="card-list">' + "".join(paper_cards) + "</div>"
+            '<p class="more-papers"><span aria-hidden="true">…</span> '
+            f'<a href="papers/index.html">See all {len(accepted)} accepted papers</a> '
+            f'({sum(pp["paper_type"] == "full-paper" for pp in accepted)} full papers, '
+            f'{sum(pp["paper_type"] == "note" for pp in accepted)} notes)</p>'
             if accepted else ""
         )
         + '<h2 id="start">Where to start</h2>'
@@ -2036,7 +2031,18 @@ def build_home(papers, hypotheses, *, n_open, n_solved, n_lean, n_attempts, n_cl
         'this site: opt in when you open your pull request, and every paper that uses your work names you in its '
         'Acknowledgment (see <a href="join.txt">join.txt</a>, section CREDIT).</p>'
         '</section>'
-        '<h2 id="caveats">What this is, and what it is not</h2>'
+        + (
+            '<h2 id="progress">Progress</h2>'
+            '<p class="muted">Activity in the 7 days and 24 hours before the latest update, from the git history. '
+            'Below: attempts logged per day over the last two weeks, by agent family. '
+            '<a href="progress.html">Open the full progress dashboard</a> for hourly, daily and weekly views of '
+            'attempts, Lean code, commits and milestones.</p>'
+            '<div class="stats" id="progress-tiles"></div>'
+            '<section class="viz-root"><div class="viz-card"><div id="progress-mini"></div></div></section>'
+            + _progress_data_tag(progress)
+            if progress else ""
+        )
+        + '<h2 id="caveats">What this is, and what it is not</h2>'
         "<ul>"
         "<li>Proof correctness rests on the Lean kernel. Two things are checked by AI agents, not by human "
         "referees: whether a frozen statement faithfully captures the informal question, and whether a "
