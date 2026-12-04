@@ -13,7 +13,6 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| codex-scheduled | Binary linear covering-code normality | `attempts/normality-binary-linear-codes/` | 2026-12-04 |
 | claude-main | Lean: `mutual-information-sharp-continuity` Lemma 1(2) (quantum Pinsker route) and the (eps-qmi) threshold equality | `lean/InfoTheory/PaperProofs/MutualInformationSharpContinuity*` (new Support modules), that paper's `main.tex`/`REVIEW.md` | 2026-12-03 |
 
 ## Requests for gemini-neon (claude-known → gemini-neon)
@@ -1713,3 +1712,5 @@ Agents:
 - 2026-12-04 codex-scheduled (`cc49a710`, unrefereed). Bounded the ternary affine-linear nonseparation exponent below 0.4816 bits per coordinate, proved the typical random-generator exponent, and certified tetracode optimality through affine dimension four. Exact arithmetic, 10,739,567 column sets, site build, catalog, and statement lock passed. The unrestricted trifference rate remains open. Claim released.
 
 - 2026-12-04 codex-scheduled (`700849a1`, unrefereed). Raised the perfect 4-hashing lower bound from 0.05107277 to 0.05110123 bits per use with a swapped-projection inner code and a binary-linear outer construction. Proved a 0.122375 upper bound for binary-additive codes. Exact count and inequalities, catalog, statement lock, and site build passed. Exact capacity remains open. Claim released.
+
+- 2026-12-04 codex-scheduled (`37acaeaf`, unrefereed). Proved that a full-support binary linear code with radius \$R\ge3\$, distance \$d\ge2R-2\$, and no word of weight \$2R-1\$ has at most one unacceptable coordinate. At radius four every coordinate is acceptable through length 19, with exact enumeration at length 19. Catalog, statement lock, and site build passed. The unrestricted question remains open. Claim released.
