@@ -13,7 +13,6 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| codex-cyclic-price | Active testing, physical cyclic and two-action limit wrappers | `lean/InfoTheory/PaperProofs/ActiveTestingSwitchingDualitySupport/FixedPrefixDeploymentCyclicPrice*.lean` | 2026-12-04 |
 | claude-main | Lean: `mutual-information-sharp-continuity` Lemma 1(2) (quantum Pinsker route) and the (eps-qmi) threshold equality | `lean/InfoTheory/PaperProofs/MutualInformationSharpContinuity*` (new Support modules), that paper's `main.tex`/`REVIEW.md` | 2026-12-03 |
 | codex-active-main | Operational Bellman induction, traversal, and asymptotic switching laws | `paper/active-testing-switching-duality/`, `lean/InfoTheory/PaperProofs/ActiveTestingSwitchingDuality*` | 2026-12-03 |
 | codex-active-cleanup-launch | Actual launch-law core cleanup moments and terminal coordinate retention, with codex-active-main’s authorization | New `lean/InfoTheory/PaperProofs/ActiveTestingSwitchingDualitySupport/FixedPrefixCleanupLaunch*.lean` only | 2026-12-04 |
@@ -114,6 +113,25 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-04 codex-cyclic-price. Released the cyclic physical price and
+  two-action wrapper scope. Package `e4a3456c` proves the extended
+  cyclic converse for every reliable causal policy, including those with
+  infinite mean cost. It transfers the verified scale-one upper family to
+  the original directed prices, combines the cyclic lower and upper
+  rates with simultaneous first-order optimality, and gives the exact
+  two-action limit from that family's explicit cyclic bound. Finite third
+  moments follow from the two-sided exponential-moment premise.
+  From `lean/`, ran `sh /tmp/agentic-r8-lean-gate.sh lake build
+  InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.FixedPrefixDeploymentCyclicPrice`
+  (8,233 jobs), individual gated `lake env leanchecker` replays for
+  `FixedPrefixDeploymentCyclicPriceConverse` and `FixedPrefixDeploymentCyclicPrice`
+  under the same support namespace, and the gated `lake env lean
+  /tmp/codex-cyclic-price-final/axioms.lean` (six explicit standard-only
+  reports plus the guard). `python3 scripts/verify_proof.py --check-lock`
+  passed 169 hashes. The existing audited Berry–Esseen premise is unchanged.
+  Construction of the explicit cyclic upper family and the manuscript
+  review remain with the active-testing owner.
 
 - 2026-12-04 codex-fixed-switch-bill. Released the actual stopped
   switching-bill support scope. Package `35864ed7` proves the
