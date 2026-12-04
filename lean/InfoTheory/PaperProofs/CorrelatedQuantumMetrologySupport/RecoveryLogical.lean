@@ -16,7 +16,7 @@ variable {d : ℕ} {K : Type} [Fintype K]
 
 local notation "Probe" => EuclideanSpace ℂ (Fin d)
 
-private theorem diagonalDephasingWithAncilla_apply {a : ℕ}
+theorem diagonalDephasingWithAncilla_apply {a : ℕ}
     (h : Fin d → ℝ) (J : K → Fin d → ℝ) (ω τ : ℝ)
     (P : Matrix (Fin (a*d)) (Fin (a*d)) ℂ) (i j : Fin a) (x y : Fin d) :
     diagonalDephasingWithAncilla h J ω τ P (stinespringBlockIndex i x) (stinespringBlockIndex j y) =
