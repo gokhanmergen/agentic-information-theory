@@ -13,6 +13,7 @@ import InfoTheory.PaperProofs.PrimitiveBscRelaySupport.RareEventLimits
 import InfoTheory.PaperProofs.PrimitiveBscRelaySupport.RareEventEnsemble
 import InfoTheory.PaperProofs.PrimitiveBscRelaySupport.OperationalSlope
 import InfoTheory.PaperProofs.PrimitiveBscRelaySupport.DestinationCut
+import InfoTheory.PaperProofs.PrimitiveBscRelaySupport.TensorizationSplit
 import InfoTheory.PaperProofs.PrimitiveBscRelaySupport.TwoRepetition
 import InfoTheory.PaperProofs.PrimitiveBscRelaySupport.WitnessExpansions
 
@@ -117,6 +118,12 @@ run_cmd do
       ``InfoTheory.PaperProofs.PrimitiveBscRelay.primitiveCapacity_ge_superLetterCf_of_card,
       ``InfoTheory.PaperProofs.PrimitiveBscRelay.primitiveAchievable_timeShare_zero,
       ``InfoTheory.PaperProofs.PrimitiveBscRelay.primitiveBscRelayCapacity_zero_timeShare,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.primitiveCfTest_eq_rate_min,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.primitiveTestRate_le_singleLetterCf,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.primitiveTimeSharedCf_ge_tests,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.independent_relay_test_split,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.primitive_product_test_decomposition,
+      ``InfoTheory.PaperProofs.PrimitiveBscRelay.primitive_product_input_tensorization,
       ``InfoTheory.PaperProofs.PrimitiveBscRelay.operational_slope_one] do
     let axioms ← Lean.collectAxioms result
     let extra := axioms.filter fun ax => !#[``propext, ``Classical.choice, ``Quot.sound].contains ax
