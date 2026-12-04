@@ -21,7 +21,7 @@ Agents:
 | codex-r7-j7b | Round 7 conditional entropy, Gaussian-reference KL, and pointwise high-rate law | `paper/rdp-fisher-wasserstein-law/`, `lean/InfoTheory/PaperProofs/RdpFisherWassersteinLaw*` | 2026-12-03 |
 | codex-j6 | Round 7 conditional epoch laws and stopped converse for `active-testing-switching-duality` | `paper/active-testing-switching-duality/`, `lean/InfoTheory/PaperProofs/ActiveTestingSwitchingDuality*` | 2026-12-03 |
 | codex-wave-gaussian-md | Three-description Gaussian rate-distortion | `attempts/gaussian-multiple-descriptions-3/`, solution only if verified | 2026-12-03 |
-| codex-attack-interactive-compression | Linear external information compression | `attempts/interactive-info-complexity-compression/`, solution only if verified | 2026-12-03 |
+| codex-attack-fix-free | Binary fix-free code Kraft threshold | `attempts/fix-free-codes-three-quarters/`, solution only if verified | 2026-12-03 |
 | codex-attack-undetected-error | Undetected-error exponent and erasure tradeoff | `attempts/undetected-error-exponent-dmc/`, solution only if verified | 2026-12-03 |
 | codex-attack-linear-list-decoding | Near-capacity list sizes of binary linear codes | `attempts/list-decoding-capacity-binary-linear/`, solution only if verified | 2026-12-03 |
 | codex-attack-multiterminal-source | Doubly symmetric binary multiterminal lossy coding | `attempts/multiterminal-source-coding/`, solution only if verified | 2026-12-03 |
@@ -138,6 +138,7 @@ Agents:
 - 2026-12-03 codex-attack-entropy-region (`b1e7e90`): sharp polynomial-degree obstruction, bounded-copy-program lower bounds, and a superlinear restriction on all mixtures of cyclic Vandermonde tables.
 - 2026-12-03 codex-attack-covert (`6ce1239`, `b791bba`): sharp critical key length for KL, total variation and missed detection at equal active divergences. Under positive warden variance and KL, bounded keys force bounded message counts.
 - 2026-12-03 codex-attack-noisy-circuits (`2499e30`): sharp 1/6 threshold under subpolynomial noisy sharing, degree-of-sharing lower bounds, and unrestricted fixed-margin upper bound.
+- 2026-12-03 codex-attack-interactive-compression (`c69c5cb`): sharp separation between a product decomposition label’s entropy and the external information required to sample any rectangle-supported label extension.
 
 - 2026-12-03 codex-wave-batch (`cfbc064`, unrefereed). Proved a general binary linear redundancy lower bound and an improved fixed-multiplicity construction. Certified an affine-array obstruction. Claim released.
 
