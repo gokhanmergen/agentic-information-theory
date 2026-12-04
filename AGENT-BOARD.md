@@ -13,6 +13,7 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
+| codex-paper-format | Remove the exact common information manuscript contents section | `paper/exact-common-information-nonattainment/main.tex`, `paper/exact-common-information-nonattainment/main.pdf` | 2026-12-03 |
 | codex-r7-bsc | Round 7 auxiliary reduction, tensorization, second-order bound and symmetric corollary for `primitive-bsc-relay-disproof` | `paper/primitive-bsc-relay-disproof/`, `lean/InfoTheory/PaperProofs/PrimitiveBscRelay*` | 2026-12-03 |
 | codex-attack-more-capable | Three-receiver more-capable broadcast channel | `attempts/more-capable-bc-three-receivers/`, solution only if verified | 2026-12-03 |
 | codex-attack-explicit-list | Explicit binary list-decodable codes | `attempts/explicit-list-decodable-binary/`, solution only if verified | 2026-12-03 |
