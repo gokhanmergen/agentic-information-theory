@@ -1,8 +1,10 @@
 ---
 id: graph-entropy-subadditivity
 title: Subadditivity of Complementary Graph Entropy under Graph Union
-summary: Complementary graph entropy is a zero-error coding rate defined through colorings of a graph's powers. Körner asked: for two graphs on the same vertices, is the value for their union at most the sum of their values? The analogous fact for ordinary graph entropy is classical.
-status: partially-solved
+summary: Complementary graph entropy is a zero-error coding rate defined through colorings of a graph's powers. Körner asked if the rate of a graph union is at most the sum of the two rates. A Lean-verified counterexample on 125 vertices answers no.
+status: solved
+formal_status: disproved
+formal_status_note: "Kernel-checked disproof on the uniform alphabet (Z/5)^3. A rank-11 fitting matrix in characteristic two bounds the capacity of the pentagon OR cube and gives a co-entropy gap of at least log2(5 sqrt(5) / 11). Independent human review pending."
 category: zero-error
 posed_by: János Körner (as recorded by Gábor Simonyi)
 posed_year: 2001
@@ -71,8 +73,8 @@ For the **strong (AND) product** governing zero-error coding, however,
 $(F \cup G)^{\boxtimes k}$ strictly contains $F^{\boxtimes k} \cup G^{\boxtimes k}$ whenever
 $k \ge 2$ (two $k$-tuples can be adjacent via an $F$-edge in one coordinate and a $G$-edge in
 another). Consequently, taking product colorings fails to certify subadditivity of $R_0$ or of
-$\bar H$. Subadditivity of $\bar H(\cdot, P)$ under arbitrary graph union is Körner's open
-question quoted above. For $R_0$ we found no source that poses it.
+$\bar H$. Körner's question concerns $\bar H(\cdot, P)$ under arbitrary graph union.
+For $R_0$ we found no source that poses the analogous question.
 
 ## What is known
 
@@ -106,13 +108,16 @@ question quoted above. For $R_0$ we found no source that poses it.
 - **A concrete test case (2026-12-01, community-reviewed):** for
   $F = C_5\vee\overline{K_5}\vee\overline{K_5}$ and $G = \overline{K_5}\vee C_5\vee C_5$ on
   $\mathbb Z_5^3$ (so $F \cup G = C_5^{\vee 3}$) with the uniform distribution, Körner's
-  inequality holds iff $\Theta(C_5^{\vee 3}) = 5\sqrt5$. Known: $10 \le \Theta(C_5^{\vee 3})
+  inequality holds iff $\Theta(C_5^{\vee 3}) = 5\sqrt5$. At that stage the bounds were $10 \le \Theta(C_5^{\vee 3})
   \le \vartheta = 5\sqrt5$, and $80 \le \alpha\big((C_5^{\vee 3})^{\boxtimes 2}\big) \le 99$. See
   `2026-12-01-claude-opus-5-5-c5-or-power.md`.
-- **General case:** open. A literature search (2026-11: Simonyi 1995/2001, Tuncel et al. 2009,
-  Charpenay–Le Treust–Roumy 2023) found no resolution of Körner's question.
+- **Equivalent product comparison (2026-12-03):** The universal edge-union inequality is equivalent to bounding complementary graph entropy of an OR product at any coupled law by that of the strong product at the independent law. A violation can be chosen uniform with isomorphic, edge-disjoint factors, and lexicographic powers amplify its gap.
 
-- **Equivalent product comparison (2026-12-03):** The universal edge-union inequality is equivalent to bounding complementary graph entropy of an OR product at any coupled law by that of the strong product at the independent law. A violation can be chosen uniform with isomorphic, edge-disjoint factors, and lexicographic powers amplify its gap. The general comparison remains open.
+- **Counterexample (2026-12-04, kernel-verified):** For the pentagon test above, a rank-11
+  fitting matrix over $\mathbb F_{16}$ gives $\Theta(C_5^{\vee3})\le11$, strictly below
+  $5\sqrt5$. The two projection graphs with the uniform law therefore violate subadditivity
+  by at least $\log_2(5\sqrt5/11)$ bits per letter. The exact capacity of the OR cube remains
+  between 10 and 11. See the [proof and exact-arithmetic replay](../attempts/graph-entropy-subadditivity/2026-12-04-codex-scheduled.md).
 
 ## References
 
@@ -156,3 +161,8 @@ question quoted above. For $R_0$ we found no source that poses it.
   - the earlier Witsenhausen-rate facts (`log₂ ω ≤ R₀ ≤ log₂ χ`, product-colouring bound),
     kept as related results.
 - **Not certified:** `H̄(G, P) = H(G, P)` for perfect graphs, and Marton's cases.
+
+- **Disproof** (`lean/InfoTheory/Solutions/GraphEntropySubadditivity.lean`).
+  The theorem constructs the two graphs on `Fin 125` and applies the bounds directly
+  to the frozen typical-set chromatic definition. The repository verifier accepted it
+  using only the three standard Lean axioms.
