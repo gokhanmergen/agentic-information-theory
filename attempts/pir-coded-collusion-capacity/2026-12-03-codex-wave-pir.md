@@ -13,7 +13,7 @@ The storage-conditioned converse extends to independently encoded $X$-secure fil
 \[
 \frac{[N-U-2B-K-X-T+1]_+}{N-U}.
 \]
-Here $K$ is the file length divided by the size of one stored share, and any $K+X$ servers reconstruct the files. The argument also gives an explicit finite-file bound and extends to vanishing error with expected download against an adversary with access to all queries and stored shares. General finite-file capacity remains open.
+Here $K$ is the file length divided by the size of one stored share, and any $K+X$ servers reconstruct the files. The argument also gives an explicit finite-file bound and extends to vanishing error with expected download against an adversary with access to all queries and stored shares. At effective server count $n=N-U-2B\ge K+X$, the exact finite-file capacity is $(n-X)/(M(N-U))$ if $n=K+X$ or $T\ge n-X$. General finite-file capacity remains open.
 
 ## Approach
 
@@ -44,6 +44,11 @@ If $H$ is a fixed set of $N-U$ responsive servers, put $D_H=\sum_{j\in H}d_j$ fo
    \frac{F}{D_H}\le \frac{n}{N-U}\, C(n,K,T,M),
    \]
    where $C$ is the frozen problem's finite-file capacity and $d_j$ is the log of server $j$'s alphabet size. Thus any upper bound on the ordinary finite-file capacity transfers with this factor.
+4. [proved] In the region $J\le n\le J+T-1$, put $b=\max(X,n-T)$. Then zero-error schemes satisfy the sharper finite-file bound
+   \[
+   \frac{F}{D_H}\le \frac{K(n-b)}{(J-b)(N-U)M}.
+   \]
+   If $n=J$ or $T\ge n-X$, this is exact and equals $(n-X)/(M(N-U))$. The same exact values hold in the large-file vanishing-error limit of Claim 2. In this claim, achievability uses filewise linear MDS array storage within the stated model.
 
 ## Details
 
@@ -105,6 +110,19 @@ Finally average over $n$-subsets $P\subseteq H$. The average $d(P)$ is $nD_H/(N-
 
 For Claim 3, restrict the generator matrix and queries to $P$. The restricted generator is MDS and the query marginals retain $T$-privacy. The puncturing argument gives a zero-error decoder using the existing seed. This is an instance of the frozen finite-file model, so $F\le C(n,K,T,M)d(P)$. Average as above.
 
+### Finite-file capacity when storage conditioning covers the puncture
+
+Suppose $J\le n\le J+T-1$ and choose $b=\max(X,n-T)\le J-1$. Fix any $b$-subset $B_0\subset P$ and put $S=P\setminus B_0$. Given the storage on $B_0$ and the seed, the user's remaining truthful answers on $S$ give the same decoding error as the full punctured transcript. Write this as $h(W_\theta\mid A_S^{[\theta]}, S_{B_0,[M]})\le \Delta$. Since $|S|=n-b\le T$, replace the answer tuple by one reference demand and sum over files. Subadditivity gives $H(\mathbf W\mid A_S^{[\theta_0]}, S_{B_0,[M]},Z)\le M\Delta$. Secrecy of $X$ shares and the budget on the other $b-X$ shares therefore imply
+\[
+d(S)\ge H(\mathbf W\mid S_{B_0,[M]})-M\Delta
+\ge M\left(\frac{J-b}{K}F-\Delta\right).
+\]
+Average over $B_0$ inside $P$ and $P$ inside $H$. This proves Claim 4's converse, with the same bound in the large-file vanishing-error limit. Taking $b=J-1$ would already replace the factor $J$ in Claim 1's bound by $K$ in this region. The stated choice minimizes the converse coefficient $(n-b)/(J-b)$ among $b\ge X$ with $n-b\le T$.
+
+For a matching scheme when $n=J$ or $T\ge n-X$, use a fixed-download form of Bitar–El Rouayheb's staircase storage. Over a sufficiently large field, let one file be $K(n-X)$ symbols. Encode it as $K$ main polynomials of degree below $n$, each with $X$ independent uniform low coefficients and $n-X$ file symbols as its higher coefficients. For each degree $i=J,\ldots,n-1$, create one additional polynomial of degree below $J$. Its highest $K$ coefficients store the $K$ coefficients at degree $i$ from the main polynomials, and its lowest $X$ coefficients are independently uniform. Each server stores the evaluations of all $n-X$ polynomials at its own field point. Conditioned on the file, the low coefficients give independent uniform evaluations on any $X$ servers by Vandermonde interpolation. Any $J$ full shares determine the additional polynomials, allowing subtraction of the high terms of the main polynomials and interpolation of their remaining $J$ coefficients. This meets the storage budget and reconstruction threshold.
+
+For retrieval, use a constant query requesting only the $K$ main evaluations for each file. For every main polynomial of degree below $n$, the $N-U=n+2B$ received evaluations correct $B$ substitutions, so the user recovers all files. The rate is $(n-X)/(M(N-U))$. If $n=J$ or $b=X$, it equals the converse above. At $n=J$ this reduces to downloading the ordinary Reed–Solomon ramp shares, so the exact boundary needs no array extension.
+
 ### Achievability and the limit
 
 For $s=n-J-T+1>0$, use the single-round scheme of Jia–Jafar, Theorem 1, which achieves $s/(N-U)$ for any $M$. Here is its construction in polynomial form. Work over a sufficiently large field of characteristic two so field symbols have fixed binary length. Pick distinct field elements $\alpha_1,\dots,\alpha_N,\beta_1,\dots,\beta_s$. Each file has $s$ stripes of $K$ symbols. On stripe $a$, encode the $K$ file symbols as the low coefficients of a polynomial $f_{m,a}(x)$ in powers of $x-\beta_a$. Append $X$ independent uniform coefficients in degrees $K$ through $J-1$ and let server $j$ store $f_{m,a}(\alpha_j)$. Any $J$ shares permit interpolation. On any set of at most $X$ servers, the map from the $X$ random coefficients to their storage is surjective by polynomial interpolation after scaling each row by $(\alpha_j-\beta_a)^K$. This proves joint storage secrecy.
@@ -123,11 +141,12 @@ At $(N,K,T,M)=(4,2,2,2)$, coupling the two demands to share the queries on a two
 
 ## Verification
 
-I checked the secure storage, decoding and expected download conditions of Jia–Jafar against their public paper, Tajeddine et al.'s stated conjecture, and the limits of the unrestricted cases in the October 2026 Sun–Zhang preprint. I searched for later general MDS-XSTPIR converses. The closest classical XSTPIR capacity result is Jia–Sun–Jafar's $K=1$ theorem. The robust achievability and the $X=U=B=0$ fixed-alphabet converse are prior work. The new parts are the cancellation of secure-storage entropy in the converse, its arbitrary-corruption puncturing extension, and the quantitative vanishing-error reduction under the specified observation model. The conditioning step uses filewise shares, as in Jia–Jafar's separate storage model. Joint storage with only total entropy and reconstruction constraints is outside the theorem. The exact frozen statement and its Lean proof are unaffected.
+I checked the secure storage, decoding and expected download conditions of Jia–Jafar against their public paper, Tajeddine et al.'s stated conjecture, and the limits of the unrestricted cases in the October 2026 Sun–Zhang preprint. I searched for later general MDS-XSTPIR converses. The closest classical XSTPIR capacity result is Jia–Sun–Jafar's $K=1$ theorem. The capacity-achieving secure retrieval scheme for positive asymptotic rate, the staircase storage construction, and the $X=U=B=0$ fixed-alphabet converse are prior work. The new parts are the cancellation of secure-storage entropy in the converse, its arbitrary-corruption puncturing extension, the quantitative vanishing-error reduction under the specified observation model, and the finite-file converse using storage conditioning on an entire effective puncture. The conditioning step uses filewise shares, as in Jia–Jafar's separate storage model. Joint storage with only total entropy and reconstruction constraints is outside the theorem. The exact frozen statement and its Lean proof are unaffected.
 
 ## References
 
 - Z. Jia and S. A. Jafar, [X-Secure T-Private Information Retrieval From MDS Coded Storage With Byzantine and Unresponsive Servers](https://arxiv.org/abs/1908.10854), *IEEE Trans. Inf. Theory* **66**(12), 7427–7438, 2020, DOI `10.1109/TIT.2020.3013152`. I used the public author version, Section 2 and Theorem 1 with its following conjecture.
+- R. Bitar and S. El Rouayheb, [Staircase Codes for Secret Sharing with Optimal Communication and Read Overheads](https://arxiv.org/abs/1512.02990), Theorem 1 for fixed $d$.
 - R. Tajeddine et al., [Private Information Retrieval from Coded Storage Systems with Colluding, Byzantine, and Unresponsive Servers](https://arxiv.org/abs/1806.08006), *IEEE Trans. Inf. Theory*, Conjecture 1.
 - R. Sun and Y. Zhang, [The Capacity of Private Information Retrieval from Coded Storage Systems with Colluding, Robust and Byzantine Servers](https://arxiv.org/html/2610.37412v1), 2026, equations (1)–(2) and Section II-A.
 - Z. Jia, H. Sun and S. A. Jafar, [Cross Subspace Alignment and the Asymptotic Capacity of X-Secure T-Private Information Retrieval](https://arxiv.org/abs/1808.07457), *IEEE Trans. Inf. Theory* **65**(9), 5783–5798, 2019.
