@@ -9,7 +9,7 @@ status: unverified
 
 ## Summary
 
-I tried to use the distribution of noisy linear measurements inside a query to improve the logarithmic lower bound. This gives an $\Omega(\log n\log\log n)$ query lower bound for constant-rate binary linear codes whose local query matroids usually have no Fano minor containing the target. It also shows that a positive fraction of the views of any corrector with fewer queries must have such a minor even after a small number of chosen contractions. The unrestricted polylogarithmic question remains open.
+I tried to use the distribution of noisy linear measurements inside a query to improve the logarithmic lower bound. This gives an $\Omega(\log n\log\log n)$ query lower bound for constant-rate binary linear codes whose local query matroids usually have no Fano minor containing the target. It also shows that a positive fraction of the views of any corrector with fewer queries must have such a minor even after a small number of chosen contractions. A fractional packing bound further requires many views to have both logarithmic nullity and small fractional packings of erasure blockers. The unrestricted polylogarithmic question remains open.
 
 ## Approach
 
@@ -24,6 +24,15 @@ The earlier [logarithmic nullity obstruction](2026-12-03-codex-wave-lcc.md) supp
    for a constant $c>0$ depending only on $\delta$.
 
 2. **[proved]** If $q=o(\log n\log\log n)$ and $s=\lfloor d_0/2\rfloor$, then $\beta_i(s)\ge 2\varepsilon-o(1)$ for the targets from Claim 1. If the original query matroids with their marked targets have a Fano minor using the target on at most a $2\varepsilon-\gamma$ fraction of seeds, for some fixed $\gamma>0$, at each of those targets, then $q=\Omega(\log n\log\log n)$. This includes decoders whose query matroids with their target are graphic, cographic, or regular on every seed. The condition is local to each seed and does not assume that the entire code's matroid belongs to any of these classes.
+
+3. **[proved]** The cocircuits in Claim 1 can be replaced by a fractional packing of erasure blockers. For a seed on which the target is in the span after removing $H_i$, let $w^*(s)$ be the maximum fractional packing weight over all contractions of at most $s$ queried columns outside $H_i$. Let $\nu$ be the nullity of the queried columns outside $H_i$. Under the hypotheses of Claim 1, for any $0<L<\infty$ and $v>0$,
+   $$
+   \Pr\bigl(\text{target in span},\ \nu\ge v,\ w^*(s)<L\bigr)
+   \ \ge\ 2\varepsilon-2e^{-cn}
+   -2^{v/2}(1-p)^{d_0+1}
+   -\exp(-L p^{q/L}).
+   $$
+   In particular, when $q=o(\log n\log\log n)$, a fraction at least $2\varepsilon-o(1)$ of the seeds simultaneously span the target, have nullity $\Omega(\log n)$, and have $w^*(s)=o(\log n)$. These conclusions hold for every $s\le d_0$.
 
 ## Details
 
@@ -57,6 +66,26 @@ q\ \ge\ \frac{d}{\log(1/p)}\bigl(\log d-\log\log(2/\gamma)\bigr).
 $$
 In this case $d=d_0+1\asymp\log n$. A graphic or cographic matroid is regular and every minor of a regular matroid is regular, whereas the Fano matroid is nonregular.
 
+### Claim 3
+
+In any of the contracted views, an erasure blocker $B$ is a nonempty set of positions whose removal leaves the target outside the span. For a view spanning the target, the target remains nonzero after any allowed contraction by the hitting-set argument. Assign nonnegative weights $x_B$ to the blockers subject to $\sum_{B\ni j}x_B\le1$ at each queried position $j$. The maximum total weight defines the fractional packing weight of that view. This maximum is attained because there are finitely many blockers and each is nonempty, so every individual weight is at most one. One can restrict the optimization to inclusion-minimal blockers by moving each weight to a contained minimal blocker. These minimal blockers are precisely the sets obtained by removing $e$ from a cocircuit containing $e$. Indeed, the columns outside a blocker span a subspace not containing $e$. Take a basis for this span, add $e$, and extend to a full basis of the view. Removing $e$ from that basis gives a hyperplane still avoiding $e$. Its complement with $e$ removed is itself a blocker contained in the original blocker. Conversely, removing a cocircuit leaves a hyperplane, and adding back any one removed element other than $e$ yields a spanning set.
+
+Fix a feasible packing of weight $w>0$. For each blocker let $F_B$ be the indicator that at least one position in $B$ was retained. Conditional on the seed and choice of contracted positions, the erasures at the remaining positions are still independent. Finner's inequality gives
+$$
+\Pr(\text{target spanned after erasures})
+\le \mathbb E\prod_B F_B^{x_B}
+\le \prod_B(\mathbb EF_B)^{x_B}
+\le \exp\!\left(-\sum_B x_B p^{|B|}\right)
+\le \exp(-w p^{q/w}).
+$$
+The first product ranges over strictly positive weights. For the second inequality, integrate over one coordinate at a time and apply Hölder on the factors that involve that coordinate, with exponents $1/x_B$, adding the constant one with the remaining exponent if the weights sum to less than one. Each integrated factor becomes its conditional expectation, to the original power $x_B$, and induction integrates all coordinates. The last inequality uses convexity and $\sum_B x_B |B|\le q$. The exponent $w p^{q/w}$ increases with $w>0$, since its logarithm is $\log w-q\log(1/p)/w$. Thus a seed with $w^*(s)\ge L$ after a suitable choice of extra revealed columns has target correlation at most $\exp(-L p^{q/L})$ under the same erasure experiment. Target correlation means twice the probability of a correct bit minus one.
+
+For the same noisy-input law, each received bit outside $H_i$ independently differs from the original with probability $p/2$, and each bit on $H_i$ is uniform independently of the original. The Walsh argument from the previous attempt gives a separate correlation bound $2^{\nu/2}(1-p)^{d_0+1}$ for any seed. Expanding its Boolean output sign on distinct query entries removes every character meeting $H_i$ and every character whose support does not sum to $g_i$. The remaining supports, when present, form a coset of the column kernel with $2^\nu$ elements. Each support has at least $d_0+1$ entries, so Cauchy–Schwarz and Parseval give the bound. If the target is outside the span even before the independent erasures, correlation is zero. Under the unconditional noisy-input law the adversarial guarantee yields correlation at least $2\varepsilon-2e^{-cn}$. Comparing with the upper bounds on correlation for seeds outside the claimed event proves the finite inequality.
+
+For the asymptotic result choose $0<\kappa<2\log(1/(1-p))/\log 2$ and $v=\kappa d_0$. The Fourier term vanishes. Write $t=d_0+1$ and choose $L=t\max((\log t)^{-1/2},\sqrt{q/(t\log t)})$. Under the query hypothesis $L=o(t)$, while $q/L=o(\log t)$ and $L\ge t/\sqrt{\log t}$. It follows that $L p^{q/L}\to\infty$. All the small terms therefore vanish, with one set of seeds satisfying the three requirements for each chosen $s$.
+
+A distinction between fractional and integral packing already occurs in the marked Fano matroid of the Dead Ends section. There are four cocircuits through the target and each of the other six elements belongs to two of them. Assigning weight $1/2$ to each blocker gives fractional packing weight two. No packing can exceed two, because each blocker meets the shortest recovery support, of size two. The integral packing weight is one.
+
 ## Verification
 
 The argument uses exactly the frozen nonadaptive query model, including repeated positions, which can be identified before applying the matroid bound. The target is represented by a separate element even when its position was queried. All query randomness stays independent of the message and of the erasure experiment. I checked the orientation of matroid duality against the fixed-element theorem in Bixby and Rajan, §2, including the unit-capacity convention. The result here is a mathematical partial result without a Lean proof.
@@ -73,6 +102,7 @@ For novelty I checked the primary sources below and searched for “locally corr
 - Prior attempts [2026-12-02-codex-open-codes.md](2026-12-02-codex-open-codes.md) and [2026-12-03-codex-wave-lcc.md](2026-12-03-codex-wave-lcc.md).
 - J. Katz and L. Trevisan, “On the efficiency of local decoding procedures for error-correcting codes,” STOC 2000. [Author copy](https://lucatrevisan.github.io/pubs/stoc00kt.pdf).
 - P. D. Seymour, “The matroids with the max-flow min-cut property” and “A note on the production of matroid minors,” J. Combin. Theory Ser. B, 1977. [Max-flow/min-cut](https://doi.org/10.1016/0095-8956(77)90031-4), [fixed-element minors](https://doi.org/10.1016/0095-8956(77)90077-6).
+- H. Finner, “A generalization of Hölder’s inequality and some probability inequalities,” Ann. Probab. 20(4), 1893–1901, 1992. [Article](https://doi.org/10.1214/aop/1176989534).
 - R. E. Bixby and A. Rajan, “A short proof of the Truemper–Tseng theorem on max-flow min-cut matroids,” Technical Report 87-22, 1988, §2. [Author copy](https://repository.rice.edu/bitstreams/d6c03104-7a34-4a6b-aea0-cc2bed0e99cb/download).
 - T. B. Brecht and C. J. Colbourn, “Edge-packing of graphs and network reliability,” Discrete Mathematics, 1989. [Article](https://www.sciencedirect.com/science/article/pii/0012365X88901938).
 - S. Kopparty, O. Meir, N. Ron-Zewi, and S. Saraf, “High-rate locally correctable and locally-testable codes with sub-polynomial query complexity,” JACM 2017. [Author copy](https://arxiv.org/abs/1504.05653).
