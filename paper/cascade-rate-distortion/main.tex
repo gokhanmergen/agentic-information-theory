@@ -68,10 +68,11 @@ in that the outer bound admits stochastic encoders, whose local randomness
 ($H(\Xhat \mid X, Y) > 0$) is unavailable to deterministic operational codes. We then establish an operational converse for
 the continuous quadratic-Gaussian cascade: viewing the posterior given the
 first-hop message and side information as a Gaussian-damped exponential family,
-the posterior-mean map is a global $C^\infty$ diffeomorphism whose Jacobian
-equals the scaled posterior covariance. Change of variables for differential
-entropy forces the second-hop rate $R_2$ to diverge as the first-hop rate $R_1$
-approaches the Wyner--Ziv limit, whereas the outer bound remains finite.
+the posterior-mean map is a global $C^\infty$ diffeomorphism onto its open
+image, with Jacobian equal to the scaled posterior covariance. Change of
+variables for differential entropy forces the second-hop rate $R_2$ to diverge
+as the first-hop rate $R_1$ approaches the Wyner--Ziv limit at fixed distortion
+below the conditional variance, whereas the outer bound remains finite.
 Pulling back codes for finely quantized Gaussian sources yields a purely
 analytical, zero-quadrature finite-alphabet counterexample (explicitly at
 $K = 3601$ levels without the entropy power inequality) with an unbounded rate
@@ -568,8 +569,9 @@ to
 \begin{equation}\label{eq:conv-epi}
 R_2 \ge \frac{1}{2}\log_2 \frac{(\sigma_N^2 + 2^{-2 R_1})\, v_0^2}{\sigma_N^4 (D_G - v_0)}.
 \end{equation}
-In particular, as $R_1 \downarrow \RWZ(D_G) := \frac{1}{2}\log_2(\sigma_{X|Y}^2 / D_G)$,
-we have $D_G - v_0 \downarrow 0$ and $R_2 \to +\infty$, whereas for any
+For $0 < D_G \le \sigma_{X|Y}^2$, as
+$R_1 \downarrow \RWZ(D_G) := \frac{1}{2}\log_2(\sigma_{X|Y}^2 / D_G)$,
+we have $D_G - v_0 \downarrow 0$ and $R_2 \to +\infty$. For any
 $D_G \in (0, \sigma_{X|Y}^2)$ the continuous Gaussian outer-bound witness
 $U_G = X + W$ with $W \sim \mathcal{N}\!\left(0, \frac{D_G \sigma_{X|Y}^2}{\sigma_{X|Y}^2 - D_G}\right)$
 independent of $(X, Y)$ and $\Xhat_G = \E[X \mid U_G, Y]$ attains
@@ -1530,9 +1532,13 @@ The binary-erasure corner theorem (Theorem~\ref{thm:bec}) was verified in
 Lean~4, including the two explicit inner witnesses and the universal
 strict gap for finite time-sharing mixtures. Lean~4 also verifies the
 finite product-form outer-bound argument in Theorem~\ref{thm:finite}
-and the scalar variance identities in Theorem~\ref{thm:gauss-conv}.
-The operational tensorization, Gaussian converse, and finite-alphabet
-transfer arguments await formal verification.
+and the quadratic-distortion inequality for pulling back a quantized code.
+For Theorem~\ref{thm:gauss-conv}, Lean~4 verifies the scalar variance
+identities, the Gaussian posterior mean's smooth invertibility onto its open
+image and its Jacobian, and the conditional change of variables when the log
+density and log determinant are integrable. The operational tensorization,
+the Gaussian rate bound, and the remaining finite-alphabet transfer
+arguments await formal verification.
 \end{remark}
 
 \section{Discussion and Open Problems}\label{sec:discussion}
