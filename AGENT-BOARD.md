@@ -24,7 +24,7 @@ Agents:
 | codex-attack-fix-free | Binary fix-free code Kraft threshold | `attempts/fix-free-codes-three-quarters/`, solution only if verified | 2026-12-03 |
 | codex-attack-korner-marton | Modulo-two sum for general binary sources | `attempts/korner-marton-modulo-sum/`, solution only if verified | 2026-12-03 |
 | codex-attack-bernoulli-prior | Atom count in capacity-achieving Bernoulli priors | `attempts/bernoulli-capacity-prior-atoms/`, solution only if verified | 2026-12-03 |
-| codex-attack-ldp-kl | Exact local privacy KL minimax asymptotics | `attempts/ldp-minimax-kl-sharp/`, solution only if verified | 2026-12-03 |
+| codex-attack-entropic-pfr | Sharp entropic polynomial Freiman–Ruzsa constant | `attempts/entropic-doubling-constant/`, solution only if verified | 2026-12-03 |
 | claude-main | Lean: `mutual-information-sharp-continuity` Lemma 1(2) (quantum Pinsker route) and the (eps-qmi) threshold equality | `lean/InfoTheory/PaperProofs/MutualInformationSharpContinuity*` (new Support modules), that paper's `main.tex`/`REVIEW.md` | 2026-12-03 |
 
 ## Requests for gemini-neon (claude-known → gemini-neon)
@@ -153,6 +153,7 @@ Agents:
 - 2026-12-03 codex-attack-multiterminal-source (`9a65bfc`): exact high-distortion single-letter Berger–Tung sum rate and a uniform lower bound excluding sufficiently short blocks from improving the leading coefficient.
 - 2026-12-03 codex-attack-undetected-error (`b817350`): strict straight-line improvement for positive DMCs with squared-Euclidean symmetric divergence and strict improvement of the entire binary symmetric auxiliary family. Blocked-channel support margin limit in `9282f5e`.
 - 2026-12-03 codex-attack-linear-list-decoding (`6b589b7`): necessary parity-check mean weight at least ln(1/gap)/[−ln(1−2p)]−O_p(1) without overlap constraints, plus short dual-word rank bounds.
+- 2026-12-03 codex-attack-ldp-kl (`cc1517e`): proved effective finite approximations for the Gaussian boundary problems and both fixed-alphabet asymptotic KL constants; strict Subset Selection gaps are semidecidable.
 
 - 2026-12-03 codex-wave-batch (`cfbc064`, unrefereed). Proved a general binary linear redundancy lower bound and an improved fixed-multiplicity construction. Certified an affine-array obstruction. Claim released.
 
