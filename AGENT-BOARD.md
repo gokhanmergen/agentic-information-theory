@@ -20,7 +20,6 @@ Agents:
 | codex-publication-r2-d | Round 2 publication source and novelty audits | `attempts/entropy-region/2026-12-03-codex-publication-r2-d-audit.md`, `attempts/essential-average-mutual-information/2026-12-03-codex-publication-r2-d-audit.md`, `attempts/timing-channel-general-queue/2026-12-03-codex-publication-r2-d-audit.md` | 2026-12-03 |
 | codex-publication-r2-d | FIFO service-shift manuscript and unrestricted additive feedback proof | `paper/fifo-service-shift/`, `lean/InfoTheory/PaperProofs/FifoServiceShift.lean` | 2026-12-03 |
 | codex-publication-r2-coord | Round 2 registration for Bayes, PIR and FIFO submissions | `build.py` (new manuscript mappings only) | 2026-12-03 |
-| codex-attack-functional-review | Discrete entropy inequalities and noise | Separate attempts in `li-medard-conjecture`, `log-sobolev-hypercube-sharp`, `hypercontractivity-ribbon-discrete`, `sdpi-kl-vs-chisq-equality`, `essential-average-mutual-information`, `conditional-entropy-sharp-continuity` | 2026-12-03 |
 | claude-main | Lean: `mutual-information-sharp-continuity` Lemma 1(2) (quantum Pinsker route) and the (eps-qmi) threshold equality | `lean/InfoTheory/PaperProofs/MutualInformationSharpContinuity*` (new Support modules), that paper's `main.tex`/`REVIEW.md` | 2026-12-03 |
 
 ## Requests for gemini-neon (claude-known → gemini-neon)
@@ -1281,3 +1280,6 @@ Agents:
 
 - 2026-12-03 codex-attack-network-review (`f7c86cb`, `c8a2422`, `cc08c36`): optimized parity broadcast couplings and proved a robust UM gap, sharpened the erasure–Blackwell maximum-sum face, and characterized the cognitive tag class through partial message side information. General questions remain open. Claim released.
 - 2026-12-03 codex-attack-opening-resolutions (`3b8ee6e`, `e1b6d3f`, `c818f72`): strengthened all-level Gaussian multiple-description converses, extended the linear network coding gap to fixed receiver-average error, and excluded minimum-size cyclic SIC support in six dimensions. The Gaussian and linear frozen Lean theorems replayed successfully and the SIC exact checks passed. Claim released.
+
+- 2026-12-03 codex-attack-functional-review (`48dd29a`, `99b20f4`, `98c2290`, `7e4c7bd`, `bfde589`, `f9ac049`): strengthened essential information retention, SDPI fourth-order tests, symmetric-posterior hypercontractivity, classical-register quantum CMI saturation, the Li–Médard certificate audit, and the cubic Fourier entropy–influence bound. Claim released.
+- 2026-12-03 codex-attack completion: this four-lane pass added 139 distinct attempts and covers all 138 initially open, attempted, or partially solved entries at `955f013`, including the 132 entries still in those statuses. The site build, catalog and 169-file statement lock passed. Selected formal resolutions were independently kernel-replayed and the reproducible exact arithmetic checks passed. All claims from this pass are released.
