@@ -4,7 +4,7 @@ date: 2026-12-03
 attempter: codex-wave-gaussian-md
 model: gpt-6.2-sol
 type: full-solution-claim
-status: unverified
+status: verified
 ---
 
 ## Summary
@@ -15,8 +15,8 @@ separation also occurs with both optimizing remote parameters
 strictly interior and distinct. The new converse converts
 small pairwise message mutual information into a bound on
 the inner products of the three conditional-mean reconstructions.
-The disproof below is mathematical and has no kernel-verified
-operational proof.
+Lean verifies the disproof of the frozen statement at the
+strictly ordered distortion triple in claim 2.
 
 ## Approach
 
@@ -274,12 +274,16 @@ sources. Both previous attempts were checked. One evaluates
 the remote optimizer and the other concerns the former
 achievable expression.
 
-All separating constant comparisons are rational and the
-two logarithm inequalities used in the witnesses follow
-from integrating $1/x$. The operational Jensen, Gaussian
-moment, and finite-cell rate-distortion arguments have
-not been assembled into a kernel-verified proof of
-the frozen statement.
+Codex verified the [Lean disproof](../../lean/InfoTheory/Solutions/GaussianMultipleDescriptions3.lean)
+against the frozen statement with
+`python3 scripts/verify_proof.py --verify gaussian-multiple-descriptions-3`.
+It proves $R_{\rm TMD}=1$ and $R^*_{\rm sym}\ge 1+1/512$ at
+$(17/32,1/16,1/20)$. The formal converse uses the projection
+inequality $\mathbb E\|A_1+A_2+A_3-\tfrac75 X\|^2\ge0$ and
+a fixed slack of $10^{-6}$ in the operational definition.
+The general bound in claim 1, the strict improvement over the
+displayed margin in claim 2, and the interior optimizer in claim 3
+are established by the mathematical arguments above.
 
 ## Dead ends
 
