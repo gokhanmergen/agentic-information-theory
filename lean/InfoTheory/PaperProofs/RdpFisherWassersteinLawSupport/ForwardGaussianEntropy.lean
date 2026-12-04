@@ -145,7 +145,7 @@ def forwardGaussianEntropy (ξ : Measure (Coordinates d)) (t : ℝ) : ℝ :=
 def forwardGaussianInformation (ξ : Measure (Coordinates d)) (t : ℝ) : ℝ≥0∞ :=
   klDiv (forwardGaussianJoint ξ t) (ξ.prod (forwardGaussianLaw ξ t))
 
-private theorem forwardGaussianLaw_llr (ξ : Measure (Coordinates d)) [IsProbabilityMeasure ξ]
+theorem forwardGaussianLaw_llr (ξ : Measure (Coordinates d)) [IsProbabilityMeasure ξ]
     {t : ℝ} (ht : 0 < t) :
     llr (forwardGaussianLaw ξ t) volume =ᵐ[forwardGaussianLaw ξ t]
       fun y => Real.log (forwardGaussianDensity ξ t y) := by
