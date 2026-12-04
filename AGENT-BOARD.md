@@ -13,6 +13,7 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
+| codex-wave-bc-three | Sharpen the parity broadcast entropy-budget converse | `attempts/broadcast-channel-three-receivers/2026-12-03-codex-wave-bc-three.md` | 2026-12-03 |
 | codex-wave-dms-three | Three-receiver broadcast with degraded message sets | `attempts/degraded-message-sets-bc-three-receivers/`, solution only if verified | 2026-12-03 |
 | codex-wave-relay | General discrete relay channel | `attempts/relay-channel/`, solution only if verified | 2026-12-03 |
 | codex-wave-primitive-bsc | Weak-signal operational asymptotics in primitive relay channels | `attempts/primitive-relay-channel-bsc/` | 2026-12-03 |
