@@ -15,7 +15,8 @@ laws other than the exponential case. This work proves the
 shape-above-one case, including every Erlang law of shape at least two,
 and covers finite sums of gamma variables, numerous phase-type laws,
 and all nonexponential Weibull laws. Finite hyperexponential laws
-also give strict gain at every admissible rate by a two-departure bound. Explicit discrete and
+also give strict gain at every admissible rate by a two-departure bound,
+as do lognormal and finite-mean Lomax service. Explicit discrete and
 continuous counterexamples refute the equality of the entropy
 suprema asserted in Theorem 3 of Sahasranand–Tchamkerten's arXiv v2.
 
@@ -79,6 +80,11 @@ The general continuous-density conjecture remains open.
    bound is compact support of the full-feedback optimal wait
    when the service has essential infimum zero and unbounded
    support.
+7. **[proved]** Every bounded continuous positive service density
+   with finite mean and finite entropy and
+   $\limsup_{y\to\infty}[-\ln f(y)]/y=0$ has strict operational
+   feedback gain at every admissible rate. This includes
+   lognormal and finite-mean Lomax service.
 
 ## Details
 
@@ -706,6 +712,35 @@ left is at least $\lambda d_0+
 larger. This rules out the independent pair and proves strict
 operational gain also for $0<\lambda\le\alpha_1$.
 
+### 8. Service tails with zero exponential decay rate
+
+The compact-wait argument of Section 7 uses only an eventual
+lower bound $f(y)\ge c e^{-a y}$ for some $a$ strictly less than
+the positive supergradient $\nu$ at the specified idle budget.
+Indeed the existence and strict budget monotonicity of $\Phi$
+give zero essential infimum of the optimal wait. Its output
+density is bounded below on compact subsets of $(0,\infty)$
+because $f$ is positive continuous and the wait has positive
+probability arbitrarily close to zero. For an eventual lower
+bound on $f$, use any fixed interval carrying positive wait mass
+to get $q(y)\ge c' e^{-a y}$ for all sufficiently large $y$.
+This ensures $D(K_w\|q)<\infty$ for every $w>0$ and the bound
+$D(K_w\|q)\le a w+O(1)$ for large $w$. At zero we need the
+divergence bound only if the wait has an atom there, in which
+case $q\ge \Pr(W=0)f$ suffices. Apply the KKT inequality and
+equality from Section 2 to conclude that all optimal waits
+are bounded. The pair converse is then strict.
+
+The tail assumption in Claim 7 supplies the lower bound for
+any $a>0$, so one can choose $a<\nu$ at every fixed positive
+budget. The lognormal density has $-\ln f(y)=O(1+(\ln y)^2)$
+at infinity. For a Lomax density of shape $\kappa>1$ and
+scale $b_0>0$, $f(y)=(\kappa/b_0)(1+y/b_0)^{-\kappa-1}$,
+the negative log density is $O(1+\ln y)$. Both examples are
+bounded, positive and continuous on $(0,\infty)$ and have
+finite absolute entropy and finite mean. The argument does
+not require any nonzero Taylor coefficient at the origin.
+
 ## Verification
 
 The entropy comparison is strict at the level of the optima,
@@ -745,7 +780,9 @@ does for exponential service. The origin contradiction above
 requires a vanishing density and either an invertible gamma
 kernel or finite-order differentiability and the displayed tail
 bounds. It does not cover arbitrary smooth densities flat at zero
-or positive at zero. I did not bound the first variation uniformly
+or positive at zero. Sections 6–8 address several such classes
+using a different bound on pairs of departures. I did not bound
+the first variation uniformly
 over all nonexponential service laws.
 
 ## References
