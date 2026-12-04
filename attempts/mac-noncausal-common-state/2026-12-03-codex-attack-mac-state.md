@@ -9,7 +9,7 @@ status: unverified
 
 ## Summary
 
-For a finite-field switch MAC, I determine the capacity region with affine decoding, allowing arbitrary noncausal encoders. The same region holds if the decoder can select its output from subexponentially many affine maps, with an exponential converse outside the region. The fair binary switch's established golden-ratio rate therefore requires exponentially many affine maps in this precise sense. The unrestricted computability question remains open.
+For a finite-field switch MAC, I determine the capacity region with affine decoding, allowing arbitrary noncausal encoders. The same region holds if the decoder can select its output from subexponentially many affine maps, with an exponential converse outside the region. The fair binary switch's established golden-ratio rate therefore requires exponentially many affine maps in this precise sense. For unrestricted decoding, a separate bound based on output collisions between two switch sequences puts the fair binary sum-capacity below \(0.848\) bits. It also determines the asymptotic gap to the output-alphabet bound for every fixed finite switch distribution. The general computability question remains open.
 
 ## Approach
 
@@ -34,6 +34,22 @@ Fix a finite field \(\mathbb F_q\) and \(k\ge2\) senders. At each coordinate exa
    For full vector message sets the factor \(q\) in the second term can be dropped. In particular, a sequence of codes with success tending to one and fixed positive weighted excess requires exponentially many maps.
 
 3. **[proved]** On the fair binary switch the affine-decoder sum-capacity is \(1/2\). The earlier golden-ratio sum rate \(\log_2((1+\sqrt5)/2)>1/2\) is an achievable rate of the unrestricted switch. Thus the affinity restriction loses a positive constant in sum-capacity, even when the encoder class is unrestricted.
+
+4. **[proved]** Consider the unrestricted \(M\)-ary switch with \(k\ge2\) senders, switch law \(P=(p_1,\ldots,p_k)\), and common input/output alphabet of size \(M\ge2\), which need not be a field. Put \(L=\log_2 M\), \(H=H(P)\), and \(v_k(t)=h_2(t)+t\log_2(k-1)\). For each achievable sum \(R\), its gap \(D=L-R\) obeys
+   \[
+   D\ \ge\ H-\max_{0\le t\le1}
+       \left[v_k(t)-\frac{(Lt-D)^+}{k}\right].
+   \]
+   In particular
+   \[
+   C_{\rm sum}\le L-\frac{k}{k+1}
+        \left[H-\log_2(1+(k-1)M^{-1/k})\right].
+   \]
+   The fair binary case satisfies \(C_{\rm sum}\le(1+2\log_2(1+1/\sqrt2))/3<0.848\). For each fixed \(P\) with positive entropy, all sufficiently large \(M\) satisfy
+   \[
+   L-H+\frac{H^2}{L+H}\ \le\ C_{\rm sum}\ \le\ L-H+v_k(H/L).
+   \]
+   In particular \(L-C_{\rm sum}\to H(P)\).
 
 ## Details
 
@@ -75,15 +91,66 @@ When the active rank is full, sender \(i\) sets its active symbols to any soluti
 
 For \(q=2,k=2,p_1=p_2=1/2\), the simplex limits the sum to \(1/2\) bit. The strict separation follows from the earlier achievable common-auxiliary rate \(\log_2((1+\sqrt5)/2)\), which exceeds \(1/2\) because \(((1+\sqrt5)/2)^2>2\). Claim 2 then bounds the growth of an affine cover for any vanishing-error code at any fixed sum rate strictly between these two values.
 
+### Unrestricted converse from switch-sequence collisions
+
+Let \(M_i\) denote the uniformly distributed messages in a given deterministic code, let \(M_{\rm all}=(M_1,\ldots,M_k)\), and write \(r_i^{(n)}=n^{-1}\log_2|\mathcal M_i|\) and \(D_n=L-\sum_i r_i^{(n)}\). For a fixed message tuple and switch sequence \(s\), denote the output by \(y(M_{\rm all},s)\). A state \(s\) is typical for this argument if each sender is selected at most \(n(p_i+\epsilon)\) times. The probability of a typical state tends to one for each fixed \(\epsilon>0\).
+
+Fix a typical \(s\) and any other \(s'\) at Hamming distance \(nt\). For each sender \(i\), denote by \(nd_i\) the number of positions where \(s\) selects \(i\) and \(s'\) does not, so that \(\sum_i d_i=t\). Condition on all the messages except \(M_i\). If \(y(M_{\rm all},s)=y(M_{\rm all},s')\), then the active symbols of sender \(i\) under \(s\) are prescribed on those \(nd_i\) positions by the other senders' symbols under \(s'\). Among messages correctly decoded under \(s\), distinct values of \(M_i\) must give distinct complete output words. With the other messages fixed, the words differ only on sender \(i\)'s active positions under \(s\). Thus there are at most \(M^{n(p_i+\epsilon-d_i)}\) matching values of \(M_i\), independently of the other messages. This bounds the probability over all messages of simultaneous success under \(s\) and a collision with \(s'\) by
+\[
+\min\{1,2^{-n(Ld_i-(p_iL-r_i^{(n)})-\epsilon L)}\}
+\]
+for every \(i\). The largest exponent is at least its average across senders. Using \(\sum_i p_i=1\) gives the upper bound
+\[
+2^{-n\left((Lt-D_n)/k-\epsilon L\right)^+}.
+\]
+
+Let \(\mathcal E\) be the event of success and a typical true state. For a tuple \((m,y)\), let \(N(m,y)\) count switch sequences producing \(y\) for \(m\). Sum the last bound over all \(s'\), using \(\binom nd(k-1)^d\le 2^{nv_k(d/n)}\) at distance \(d\), and then average over the true typical states. This yields
+\[
+\mathbb E[{\bf1}_{\mathcal E}N(M_{\rm all},Y^n)]
+\le (n+1)2^{n\left(\epsilon L+
+           \max_t[v_k(t)-(Lt-D_n)^+/k]\right)}.
+\]
+Here the change in the positive part caused by \(\epsilon L\) is at most \(\epsilon L\), and the state candidates need not be typical. Given \((M_{\rm all},Y^n)\), the state's support has size at most \(N(M_{\rm all},Y^n)\). By conditioning separately on \(\mathcal E\) and its complement and using Jensen on the successful event,
+\[
+\begin{aligned}
+H(S^n\mid M_{\rm all},Y^n)
+ &\le 1+\Pr(\mathcal E^c)n\log_2 k\\
+ &\quad+\Pr(\mathcal E)\log_2\!\left(
+  \frac{\mathbb E[{\bf1}_{\mathcal E}N(M_{\rm all},Y^n)]}{\Pr(\mathcal E)}
+ \right).
+\end{aligned}
+\]
+For every sequence of reliable codes at rates tending to the prescribed rates, \(\Pr(\mathcal E)\to1\) at fixed \(\epsilon\). Fano and the output alphabet bound give
+\[
+n\sum_i r_i^{(n)}\le nL-H(Y^n\mid M_{\rm all})+o(n)
+  =n(L-H)+H(S^n\mid M_{\rm all},Y^n)+o(n).
+\]
+The equality uses the deterministic switch and independence of messages and state. Combine the bounds, send \(n\to\infty\), and then \(\epsilon\downarrow0\). The maximum over \(t\in[0,1]\) is continuous in \(D_n\), yielding the first inequality of Claim 4 and extending it to closure points.
+
+For the simple explicit bound, use \((Lt-D)^+\ge Lt-D\) and the binomial entropy maximum
+\[
+\max_t[v_k(t)-Lt/k]=\log_2(1+(k-1)M^{-1/k}).
+\]
+For the binary numerical endpoint, the following integer checks show \(1+1/\sqrt2<1707107/10^6\) and \(\log_2(1707107/10^6)<193/250\), giving the asserted strict bound.
+
+~~~python
+assert 2 * 707107**2 > 10**12
+assert 1707107**250 < 2**193 * 10**1500
+~~~
+
+To bound the large-alphabet gap, write \(F_L(D)\) for the maximum in Claim 4. It is nondecreasing in \(D\). For fixed \(H>0\) and sufficiently large \(L\), the point \(H/L\) exceeds \((k-1)/(k-1+2^{L/k})\) and lies below \(1-1/k\). The function \(v_k(t)\) is increasing up to \(H/L\) and \(v_k(t)-Lt/k\) is decreasing from \(H/L\) onward, so \(F_L(H)=v_k(H/L)\). If \(D\le H\), this bounds \(F_L(D)\) and gives \(D\ge H-v_k(H/L)\). If \(D>H\), the same conclusion is immediate.
+
+For the lower bound, divide the uses into a common preamble and a payload. Both senders, or all \(k\) senders, choose the same preamble word to specify the payload's switch sequence. For a payload of length \(n_b\), a typical state index needs at most \(n_b(H+\epsilon)\) bits and has vanishing failure probability. An identical preamble symbol from all encoders is received regardless of the current state, so \(L\) bits per preamble use are available. On the payload, with the switch sequence decoded at the receiver, each sender communicates its label in its own slots at a rate approaching \(p_i L\) per payload use. Typical selection counts supply deterministic label alphabets and permit all-length coding with rate slack as before. The payload fraction can tend to \(L/(L+H)\). This proves the lower bound and the asymptotic conclusion.
+
 ## Verification
 
-The coset count holds conditional on each state and the other messages, and allows arbitrary nonlinear maps at the encoders. The state concentration estimate is uniform over maps and applies to arbitrary decoder selection rules. The alphabet rounding is included explicitly. These are mathematical results for the described switch restriction. The catalog statement concerns unrestricted decoders.
+The coset count holds conditional on each state and the other messages, and allows arbitrary nonlinear maps at the encoders. The state concentration estimate is uniform over maps and applies to arbitrary decoder selection rules. The alphabet rounding is included explicitly. For Claim 4 the collision argument uses correct decoding at the true state and imposes no restriction on encoders or decoders. The numerical inequality is checked with integers. These are mathematical results, and the general frozen computability statement remains open.
 
 ## Dead ends
 
 Replacing the unknown optimal switch decoder by an affine map, or a selection among subexponentially many affine maps, cannot give a convergent upper/lower sandwich for the unrestricted model, since the golden-ratio construction exceeds the whole resulting region. The number of maps needed by a general good decoder may depend exponentially on blocklength. Thus a finite affine approximation with an effective blocklength cutoff has not emerged from the lifted formula. The general common-state computability problem and the unrestricted switch capacity remain open.
 
-The pairwise fiber method in the preceding attempt concerns the unrestricted switch. A direct triple-fiber extension in the binary case uses the identity that the number of coordinates at which three labels are not all equal is half of the sum of the three pairwise distances. The resulting trace of the cube of the distance-kernel matrix admits the bound by the \(3/2\) power of its squared trace. That only recovers the pairwise exponent and gives no improvement without further control of the kernel's eigenvalues.
+The pairwise fiber method in the preceding attempt concerns the unrestricted switch. A direct triple-fiber extension in the binary case uses the identity that the number of coordinates at which three labels are not all equal is half of the sum of the three pairwise distances. The resulting trace of the cube of the distance-kernel matrix admits the bound by the \(3/2\) power of its squared trace. That only recovers the pairwise exponent and requires further control of the kernel's eigenvalues for improvement. Claim 4 instead compares switch sequences at a fixed message tuple.
 
 ## References
 
@@ -96,3 +163,5 @@ The pairwise fiber method in the preceding attempt concerns the unrestricted swi
 - A. Padakandla and S. S. Pradhan, “Achievable rate region based on coset codes for multiple access channel with states,” IEEE Trans. Inf. Theory, 2016. [Author version](https://arxiv.org/abs/1301.5655)
 
 For novelty I searched “switch MAC noncausal common state linear decoder,” “affine decoder state-dependent multiple access switch,” and “linear syndrome multiple senders defective cells.” The defective-memory construction gives the single-sender axes. The exact weighted multi-sender affine boundary uses the quotient rank inequality above. I found no matching bound for affine covers with a state-unaware selector in the sources checked.
+
+For the unrestricted bound I also searched “switch MAC state sequence collision converse,” “multiaccess switch asymptotic alphabet sum capacity” and “noncausal switch decoding state entropy.” The earlier attempts compare message-indexed output labels in a fixed message slice. The state-sequence collision proof here uses the opposite indexing, which allows reliable decoding to control the number of active codewords sharing prescribed symbols. I did not find this bound or the matching large-alphabet gap in the primary sources checked.
