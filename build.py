@@ -737,6 +737,7 @@ def load_papers(problems_by_id, dates):
             "editorial_status": ed_status,
             "display_status": disp_status,
             "paper_type": review_meta.get("paper_type", "") if ed_status == "t-it-ready" else "",
+            "caveat": review_meta.get("caveat", "") if isinstance(review_meta.get("caveat", ""), str) else "",
             "status_rank": PAPER_STATUS_META[disp_status][1],
             "target_venue": _strip_publisher(review_meta.get("target_venue", "")),
             "category": cat,
@@ -1584,10 +1585,12 @@ def build_papers(papers, problems_by_id):
         if pp["updated"]:
             meta_bits.append(f'Updated {fmt_date(pp["updated"])}')
 
-        credit_html = ""
+        caveat_html = (f'<div class="paper-caveat"><strong>Caveat:</strong> {html.escape(pp["caveat"])}</div>'
+                       if pp.get("caveat") else "")
+        credit_html = caveat_html
         if pp.get("human_contributors"):
             names = [c.split("|")[0].strip() for c in pp["human_contributors"]]
-            credit_html = ('<div class="card-meta"><strong>Human contributors</strong> (credited at their request): '
+            credit_html += ('<div class="card-meta"><strong>Human contributors</strong> (credited at their request): '
                            + html.escape(", ".join(n for n in names if n)) + "</div>")
         verdict_html = ""
         if pp["verdict_summary"] or pp["next_steps"]:
@@ -1634,7 +1637,7 @@ def build_papers(papers, problems_by_id):
                 f'<div class="page-head"><h1>Peer Review: {pp["title"]}</h1>'
                 f'<div class="badges">{paper_status_badge(ed_status)}</div></div>',
                 f'<p class="provenance">{" · ".join(meta_bits)}</p>',
-                verdict_html,
+                caveat_html + verdict_html,
                 '<div class="paper-links" style="margin-bottom:1.2rem">'
                 + (f'<a class="btn btn-primary" href="{html.escape(pp["slug"])}.pdf">Read PDF</a>' if pp["has_pdf"] else "")
                 + f'<a class="btn" href="{src}">LaTeX source</a>'
