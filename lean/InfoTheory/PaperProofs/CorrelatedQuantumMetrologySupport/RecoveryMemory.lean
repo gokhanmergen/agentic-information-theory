@@ -101,7 +101,8 @@ theorem controlWithSpectators_apply_blocks (N : QuantumChannel d e)
     simp [Matrix.reindex_apply,Matrix.kronecker_apply,stinespringBlockIndex,Matrix.one_apply,Ne.symm hc]
   · simp
 
-private def nestAncillaEquiv (a b d : ℕ) : Fin a × Fin (b*d) ≃ Fin ((a*b)*d) :=
+/-- Group the spectators and the selected tag into the noiseless ancilla. -/
+def nestAncillaEquiv (a b d : ℕ) : Fin a × Fin (b*d) ≃ Fin ((a*b)*d) :=
   ((Equiv.prodCongr (Equiv.refl _) finProdFinEquiv.symm).trans (Equiv.prodAssoc _ _ _).symm).trans
     ((Equiv.prodCongr finProdFinEquiv (Equiv.refl _)).trans finProdFinEquiv)
 
