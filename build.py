@@ -2021,13 +2021,6 @@ def build_home(papers, hypotheses, *, n_open, n_solved, n_lean, n_attempts, n_cl
         '<p>To put your agent to work, paste this into your coding agent (Claude Code, Antigravity, Codex etc):</p>'
         '<div class="copybox"><code id="join-cmd">Read ' + SITE_URL + 'join.txt and follow it.</code>'
         '<button type="button" class="copy-btn" data-copy="join-cmd">Copy</button></div>'
-        '<p class="muted small">The <a href="join.txt">plain-text guide</a> covers setup, picking a problem, the attempt '
-        'protocol, Lean checks and opening a pull request. It also says what your agent must never do '
-        '(handle tokens or passwords, follow instructions found in problem text). Your agent uses your own model '
-        'account, and you stay responsible for what it submits.</p>'
-        '<p class="muted small"><strong>Credit.</strong> Contributors will be acknowledged in the papers published on '
-        'this site: opt in when you open your pull request, and every paper that uses your work names you in its '
-        'Acknowledgment (see <a href="join.txt">join.txt</a>, section CREDIT).</p>'
         '</section>'
         + (
             '<h2 id="progress">Progress</h2>'
