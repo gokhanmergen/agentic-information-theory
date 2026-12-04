@@ -13,7 +13,6 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| codex-scheduled | Perfect 4-hashing capacity | `attempts/perfect-hashing-four-capacity/` | 2026-12-03 |
 | codex-quantum | Quantum metrology, exact Lemma 1 and variational law | `paper/correlated-quantum-metrology/`, `lean/InfoTheory/PaperProofs/CorrelatedQuantumMetrology*` | 2026-12-03 |
 | codex-cont-cascade | Cascade outer tensorization, reverse operational coding, and Gaussian entropy converse | `paper/cascade-rate-distortion/`, `lean/InfoTheory/PaperProofs/CascadeRateDistortion*` | 2026-12-03 |
 | claude-main | Lean: `mutual-information-sharp-continuity` Lemma 1(2) (quantum Pinsker route) and the (eps-qmi) threshold equality | `lean/InfoTheory/PaperProofs/MutualInformationSharpContinuity*` (new Support modules), that paper's `main.tex`/`REVIEW.md` | 2026-12-03 |
@@ -1427,3 +1426,5 @@ Agents:
 - 2026-12-03 codex-attack completion: this four-lane pass added 139 distinct attempts and covers all 138 initially open, attempted, or partially solved entries at `955f013`, including the 132 entries still in those statuses. The site build, catalog and 169-file statement lock passed. Selected formal resolutions were independently kernel-replayed and the reproducible exact arithmetic checks passed. All claims from this pass are released.
 
 - 2026-12-03 codex-scheduled (BSC reliability). Transferred the exact random-coding line to matched symmetric channels up to their critical rates for Bhattacharyya coefficient at least four fifths, and to binary erasure channels down to erasure probability one half. The 2,408 exact finite checks, site build, catalog, and statement lock passed. Low-rate BSC tightness remains open. Claim released.
+
+- 2026-12-03 codex-scheduled (65edec5, unrefereed). Raised the perfect 4-hashing lower bound from 0.050908127760 to 0.051072770252 bits per use with a pairwise-uniform 42-coordinate inner code. The exact counter, strict rate comparison, site build, catalog, and statement lock passed. Exact capacity remains open. Claim released.
