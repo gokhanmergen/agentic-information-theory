@@ -742,7 +742,7 @@ integrals unchanged.
 
 | Result | Lean theorem or verified part | Status |
 |---|---|---|
-| Lemma 1 · Gaussian smoothing and identities | `forwardGaussianJoint_eq_density`, `forwardGaussianLaw_eq_density`, and `forwardGaussianDensity_deriv_coordinate` establish the actual joint and marginal densities and the differentiable convolution formula. | NONE |
+| Lemma 1 · Gaussian smoothing and identities | `forwardGaussianJoint_eq_density`, `forwardGaussianLaw_eq_density`, and `forwardGaussianDensity_deriv_coordinate` establish the actual joint and marginal densities and the differentiable convolution formula. `heatNoise_conv` and `forwardGaussianLaw_semigroup` prove the additive-variance law. | NONE |
 | Lemma 2 · Short-time transport | — | NONE |
 | Lemma 3 · Information–transport identity | `information_transport_identity` | MATCH |
 | Lemma 4 · Compact smooth gradient approximation | `compact_score_gradient_approximation` | MATCH |
@@ -821,3 +821,28 @@ kernel replays passed on the umbrella, `InformationTransport`,
 `ForwardGaussianDerivative`. All 89 explicit axiom reports contained
 only standard axioms. The 169 frozen locks, unchanged numbered
 statements, standalone source, Tectonic, and isolated site build passed.
+
+
+### Heat semigroup and translation continuity
+
+The product Gaussian laws compose with exact additive variances. The
+same source and one fixed standard Gaussian also realize every
+positive-time joint law by scaling the noise. The Gaussian semigroup
+uses coordinate characteristic functions, and the common-noise
+realization uses the actual product measure. An independent
+(L^1) translation-continuity proof approximates a Lebesgue integrable
+function by compactly supported continuous functions and then uses
+dominated convergence.
+
+No new literature premise is used. These are dependencies of Lemma 1,
+which still requires the entropy, posterior projection and Fisher
+identities. The remaining effort is approximately 3,000–5,800 Lean
+lines. The shortest path to Theorem 1 is the posterior projection and
+finite-time entropy bound. The transport step needed for Theorem 2 is
+to identify the first-order Gaussian posterior displacement in the
+paper's squared Wasserstein metric.
+
+The umbrella build completed 6,785 jobs. Separate kernel replays
+passed on the umbrella, `ForwardGaussianSemigroup`, and
+`ForwardGaussianL1`. The explicit axiom reports used only standard
+axioms, and all 169 frozen locks passed.
