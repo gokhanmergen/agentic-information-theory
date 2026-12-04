@@ -16,6 +16,12 @@ import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.SpinGaussianBoun
 import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.SpinVariationalDual
 import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.RamseyBlocks
 import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.RaisedCosine
+import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.RecoveryEntangledMemory
+import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.RecoveryEntangledSchedule
+import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.SqueezedDickeOperators
+import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.RaisedCosineLimit
+import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.SqueezedSpinMoments
+import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.SqueezedDicke
 import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.RecoverySchedule
 import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.RecoveryState
 import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.RecoveryLogical
@@ -1230,6 +1236,39 @@ run_cmd do
       ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.raisedCosine_sum_sq,
       ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.raisedCosine_neighbor_sum,
       ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.raisedCosineVariance_lt,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.controlledMatrix_eq,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.controlledMatrix_congr,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.controlledMatrix_append,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.reflectionEntangledMemoryStep_block,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.reflectionEntangledMemoryStep_apply,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.reflectionEntangledMemoryStep_iterate_apply,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.reflectionMemoryRecovery_iterate_encoded,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.changeReflectionMemorySlot_apply,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.reflectionMemorySchedule_final,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.reflectionMemorySchedule_decoded,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.logicalPauliY_mul_YAxisRotation,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.logicalPauliX_mul_YAxisRotation,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.logicalJy_mul_YAxisRotation,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.normalizedDickeTransition_eq,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.normalizedDickeTransition_tendsto,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.raisedCosineDickeMean_tendsto,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.reflectionRecoveryCode_norm,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.reflectionRecoveryDecoder_isometry',
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.logicalPauliY_mul_self,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.logicalMemoryDecay_trace_PauliY,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.logicalMemoryDecay_trace_PauliY_PauliY,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.logicalMemoryDecay_trace_Jy,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.logicalMemoryDecay_trace,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.logicalMemoryDecay_trace_Jy_sq,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.logicalMemoryFrequencyPath_hasDerivAt,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.logicalMemoryFrequencyTangent_trace_Jy,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.logicalMemoryFrequencyPath_trace_Jy_hasDerivAt,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.logicalJy_isHermitian,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.logicalMemory_spin_information_lower,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.squeezedMemory_variance_increment_limit,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.logicalYAxisRotation_conjTranspose_mul,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.logicalDickeShell_card,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.logicalDickeVector_overlap,
       ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.reindexFixedChannel_apply,
       ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.controlWithSpectators_apply_product,
       ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.controlWithSpectators_apply_blocks,
