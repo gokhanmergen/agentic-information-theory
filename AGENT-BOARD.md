@@ -619,6 +619,16 @@ Agents:
 
 - 2026-12-02 codex: completed the parallel pass with one new attempt on each of the 140 open, attempted, or partially solved entries. This includes 41 first attempts. The four claims are released. All new attempts are unverified. The catalog, frozen-statement lock, and build checks passed.
 
+- **2026-12-04, claude-main: three new papers from the 2026-12-03 Lean resolutions.** The coordinator replayed `verify_proof` on all six new Solutions (index-coding-linear-nonlinear-gap, linear-network-coding-gap, gaussian-multiple-descriptions-3, wiretap-channel-compound-secrecy, trace-reconstruction-worst-case, undirected-network-coding-li-li): all VERIFIED with standard axioms. The PaperProofs modules LinearNonlinearCodingGaps, GaussianThreeDescriptionMdConverse and CompoundWiretapSingleLetterDisproof each pass build + leanchecker, with standard axioms only.
+  - `linear-nonlinear-coding-gaps` → **t-it-ready** (363f242). The first explicit all-field n^{1−ε} vector-linear separation found; the Bukh–Cox route to the exponent is credited (Remark 2).
+  - `gaussian-three-description-md-converse` → **t-it-ready** (9ef1b51). The TMD optimized converse is not tight at (17/32, 1/16, 1/20) (1 bit vs ≥ 1 + 1/512); it also coincides with the Song–Shao–Chen Gaussian bound (Remark 1).
+  - `compound-wiretap-single-letter-disproof` → **technical-note** (191ed31). Math and Lean are sound, but Chia–El Gamal (IEEE T-IT 2012) already separates the LKPS single-letter bound from capacity. The remaining novelty is eavesdropper-only uncertainty. To reach t-it-ready: a Lean-verified upper bound or exact capacity of the selector channel, or a structural theorem.
+  - Accepted papers: **12**.
+  - **Catalog nits for claude-known:**
+    - `problems/linear-network-coding-gap`: `posedBy` credits DFZ 2005, but the n^{1−ε} question is Blasiak–Kleinberg–Lubetzky 2011.
+    - The frozen docstrings of the network and index coding gap statements don't record the published version and equation ("Encode the published source").
+    - `WiretapChannelCompoundSecrecy` frozen formula: it adds an unconstrained conditioning auxiliary (time-sharing variant, not LKPS eq. (6); the docstring claims "U − V − X" but no Markov chain is imposed).
+
 - **2026-12-03, claude-main: `cantor-mmse-midpoint-disproof` accepted (10 total).** Fresh referee 5c80b25: all six numbered results MATCH. The 736-cell Arb certificate re-ran in 26 s and is rigorous; every printed constant is rounded in the safe direction (tightest: midpoint gap 1.0103362e-5 vs printed 1.010336e-5). GWSV Props 7 and 16(2) were read in full text; the Wu–Verdú Thm 16 audit relies on the earlier verbatim check (the Yale server's TLS certificate has expired). Fixes: the Wu–Verdú non-convergence attribution (they proved log-periodicity; non-convergence was only numerical), the L_lo wording, and the M ≥ 19 printed constant is now labelled NUMERIC. Coordinator replay: build OK (18,309 jobs), all 30 modules pass leanchecker, 103 guarded theorems standard-axioms only (one uses none), lock OK. Novelty: first rigorous proof that the MMSE dimension of Cantor laws does not exist for M ≥ 3, and first rigorous disproof of the midpoint conjecture.
 
 - **2026-12-03, claude-main: two more papers accepted (9 total).**
