@@ -31,10 +31,10 @@ Write $V=I(A;B)-I(A;B\mid C)-I(A;B\mid D)-I(C;D)$ and $P_Z=I(A;Z\mid B)+I(B;Z\mi
    $$
    In particular, if all positive entries of the marginal law of $(A,B)$ are at least $1/N$, for $N\ge1$, then its entropy vector satisfies
    $$
-   V\ \le\ \big[\,2N^2(2+\ln N)-1\,\big]P.
+   V\ \le\ (8N^2-1)P.
    $$
-   This bound also holds on the closed conic hull of these profiles.
-3. **[proved]** There is an explicit sequence of nonnegative rational vectors in the frozen input coordinates such that every sufficiently large parameter $t\in\mathbb N$ gives a member outside the closed conic hull in Claim 2 whenever $2N^2(2+\ln N)-1<t$. In particular any certificate of membership by conic combinations or limits of laws with a uniform empirical denominator bound must allow $N=\Omega(\sqrt{t/\log t})$ for these members.
+   This bound also holds on the closed conic hull of these profiles. The quadratic order of the contraction gap in the edge-mass bound is sharp for the endpoint channel.
+3. **[proved]** There is an explicit sequence of nonnegative rational vectors in the frozen input coordinates such that every sufficiently large parameter $t\in\mathbb N$ gives a member outside the closed conic hull in Claim 2 whenever $8N^2-1<t$. In particular any certificate of membership by conic combinations or limits of laws with a uniform empirical denominator bound must allow $N=\Omega(\sqrt t)$ for these members.
 
 ## Details
 
@@ -82,6 +82,7 @@ $$
  \mathbb E_{\pi K}\big[\operatorname{Var}(\sqrt r\mid U)\big]
  \ \ge\ \frac{\gamma_w}{2}\operatorname{Var}_\pi(\sqrt r).
 $$
+
 The output density is $\bar r(U)=\mathbb E_\pi[r\mid U]$. The KL chain rule gives
 $$
  D(\nu\Vert\pi)-D(\nu K\Vert\pi K)
@@ -96,7 +97,24 @@ $$
  \ \le\ \frac{d_w}{2p_w}\sum_{uv}\pi(uv)(g(u)-g(v))^2
  \ =\ \frac{d_w}{p_w}\langle g,(I-K_{\rm vert})g\rangle_{\pi K}.
 $$
-Thus $\gamma_w\ge p_w/d_w$. A connected component has $d_w\le|\operatorname{supp}\pi|\le1/p_w$. If the global positive edge probabilities are at least $1/N$, then $p_w\ge1/N$ and $\gamma_w\ge1/N^2$. It follows that $1-\eta\ge[4N^2(2+\ln N)]^{-1}$. Claim 1 now proves Claim 2. Finally $V$ and $P$ are linear entropy functionals, so the inequality passes to nonnegative combinations and limits.
+Thus $\gamma_w\ge p_w/d_w$. A connected component has $d_w\le|\operatorname{supp}\pi|\le1/p_w$.
+
+For an alternative estimate without a logarithmic factor, let $f=\sqrt r$ and let $\omega=\max f-\min f$. The identity $\mathbb E_\pi f^2=1$ gives $\min f\le1\le\max f$, and a competing nonidentical law has $\omega>0$. If $\omega\le1$, then $r\le4$, and the scalar upper bound gives $D(\nu\Vert\pi)\le(2+\ln4)\omega^2\le4\omega^2$. If $\omega\ge1$, then $D(\nu\Vert\pi)\le2\ln(1+\omega)\le2\omega^2$.
+
+Take a shortest path of length $l$ in the line graph of the support component between an edge minimizing $f$ and an edge maximizing $f$. Its consecutive edge pairs share distinct vertices. A repeated shared vertex would give an adjacency between the edge entering its first occurrence and the edge leaving its last occurrence, shortening the path. In the contribution of one of these vertices to $\mathbb E_{\pi K}\operatorname{Var}(f\mid U)$, keep only the two consecutive edge terms before minimizing their squared deviation about a common center. This gives the lower bound
+$$
+ \frac12\,\frac{\pi(e_i)\pi(e_{i+1})}{\pi(e_i)+\pi(e_{i+1})}
+         (f(e_i)-f(e_{i+1}))^2
+ \ \ge\ \frac{p_w}{4}(f(e_i)-f(e_{i+1}))^2.
+$$
+Summing over the distinct vertices and applying Cauchy–Schwarz gives $\mathbb E_{\pi K}\operatorname{Var}(f\mid U)\ge p_w\omega^2/(4l)$. Since $l\le1/p_w$, the conditional variance lower bound on the KL loss yields $1-\eta_w\ge p_w^2/16$. This is also true in the single-edge case. Under the global lower probability bound $p_w\ge1/N$, Claim 1 now gives $V\le(8N^2-1)P$. The inequality passes to nonnegative combinations and limits because $V$ and $P$ are linear entropy functionals.
+
+For sharpness of the contraction scale, use a path of $N\ge2$ uniformly weighted edges and label its vertices by $0,\ldots,N$. The reflecting vertex walk has centered eigenfunction $g(j)=\cos(\pi j/N)$ with eigenvalue $\cos(\pi/N)$, as substitution at internal vertices and the endpoints shows. Thus $f_0=J^*g$ is a nonzero centered edge function and
+$$
+ \frac{\|J f_0\|_2^2}{\|f_0\|_2^2}=
+ \frac{1+\cos(\pi/N)}{2}.
+$$
+For the alternative edge densities $1+\epsilon f_0$, Taylor expansion of $r\ln r$ gives the limit of the KL contraction ratio as this squared norm ratio when $\epsilon\to0$. Therefore $1-\eta_w\le (1-\cos(\pi/N))/2=O(N^{-2})$ when $p_w=1/N$. This calculation concerns the contraction constant. It makes no claim on the best Ingleton violation realized by auxiliaries on the path.
 
 ### 3. Rational queries requiring increasing denominator
 
@@ -104,11 +122,11 @@ Use the exact affine section $h(f,\ell,m,\delta,v)$ from the [fixed-distance ent
 $$
  h_t=h(1/2,1,1,y_t/(4t),y_t).
 $$
-The profile has rational coefficients and hence gives rational register inputs directly. The preceding inner bound has $\limsup_{t\to\infty}[-\log_2 B(1/t)]/t^2\le128/3<44$. The zero-height point lies in the cone, so for all sufficiently large $t$ the segment to a feasible point above $y_t$ contains $h_t$. In particular all its entries are nonnegative. At this point $V=y_t$ and $P=y_t/t$, so the bound in Claim 2 excludes the point if the proposed $N$ violates the stated condition. A law on at most $N$ equally likely atoms has each nonzero $(A,B)$ mass at least $1/N$. This proves the necessary growth for empirical representations and their combinations or limits. Specifically, if $N<t$ and $t\ge2$, then $N^2\ge(t+1)/[2(2+\ln t)]$. If $N\ge t$ the growth bound follows directly.
+The profile has rational coefficients and hence gives rational register inputs directly. The preceding inner bound has $\limsup_{t\to\infty}[-\log_2 B(1/t)]/t^2\le128/3<44$. The zero-height point lies in the cone, so for all sufficiently large $t$ the segment to a feasible point above $y_t$ contains $h_t$. In particular all its entries are nonnegative. At this point $V=y_t$ and $P=y_t/t$, so the bound in Claim 2 excludes the point if the proposed $N$ violates the stated condition. A law on at most $N$ equally likely atoms has each nonzero $(A,B)$ mass at least $1/N$. This proves the necessary growth for empirical representations and their combinations or limits. In particular $N^2\ge(t+1)/8$.
 
 ## Verification
 
-I checked the normalization, the constants in the KL comparison, and the order of the graph eigenvalues. The proof handles disconnected support by conditioning on $W$ and includes single-edge components. The computations are analytic. There is no Lean resolution of the fixed decision statement.
+I checked the normalization, the constants in the KL comparison, and the order of the graph eigenvalues. The coordinating Codex agent supplied the oscillation and line-graph argument for the log-free bound and the path example for sharpness of the contraction scale. The proof handles disconnected support by conditioning on $W$ and includes single-edge components. The computations are analytic. There is no Lean resolution of the fixed decision statement.
 
 ## Dead ends
 
