@@ -1,3 +1,7 @@
+import InfoTheory.PaperProofs.RdpFisherWassersteinLawSupport.ForwardGaussianTransportBias
+import InfoTheory.PaperProofs.RdpFisherWassersteinLawSupport.ForwardGaussianPointwiseRate
+import InfoTheory.PaperProofs.RdpFisherWassersteinLawSupport.NearOptimalRateDrift
+import InfoTheory.PaperProofs.RdpFisherWassersteinLawSupport.ForwardGaussianPaperStatements
 import InfoTheory.PaperProofs.RdpFisherWassersteinLawSupport.ForwardGaussianEntropy
 import InfoTheory.PaperProofs.RdpFisherWassersteinLawSupport.ForwardGaussianSourceScore
 import InfoTheory.PaperProofs.RdpFisherWassersteinLawSupport.ForwardGaussianL1
@@ -33,7 +37,7 @@ of Lemma 4 with the audited Friedrichs input, and `SobolevPosteriorDrift`
 combines it with the compact-test limit and transport estimate for Lemma 5.
 -/
 
-open Filter Set
+open Filter Set MeasureTheory
 open scoped Topology
 
 namespace InfoTheory.PaperProofs.RdpFisherWassersteinLaw
@@ -289,10 +293,122 @@ theorem pointwise_overhead_to_uniform {d J : ℝ} (hd : 0 < d) (hJ : 0 < J)
     <;> ring
   simpa only [hscale, scaledProfile, α] using hD₁ α hα
 
+/-- The first part of Theorem 2, with the actual constrained and
+unconstrained rates. The published transport and entropy theorems
+are applied to the actual Gaussian law before taking the rate limit. -/
+theorem universal_fisher_wasserstein_overhead {d : ℕ} (hd : 0 < d) [Nonempty (Fin d)]
+    (hF : FriedrichsApproximationL2 (Fin d))
+    (hD : RioulPositiveTimeDeBruijn d) (hE : RioulGaussianEntropyEndpoint d)
+    (hB : AGSQuadraticOptimalMap d) (hA : AGSLogEntropySubdifferential d)
+    (hV : MatthesMcCannSavareHeatEVI d)
+    (ξ : Measure (Fin d → ℝ)) [IsProbabilityMeasure ξ] (A : ForwardSobolevSource ξ)
+    (hloc : ∀ K : Set (Fin d → ℝ), IsCompact K → ∃ B : ℝ, 0 ≤ B ∧
+      ∀ᵐ x ∂volume, x ∈ K → A.u x ^ 2 ≤ B) :
+    let J := posteriorFisherEnergy ξ A.score
+    ∀ ε > 0, ∀ᶠ D : ℝ in 𝓝[>] 0, ∀ P ≥ 0,
+      |perceptualOverhead ξ D P / D -
+        J / (8 * (d : ℝ)) * max (1 - 2 * (d : ℝ) * Real.sqrt P / (D * Real.sqrt J)) 0 ^ 2| < ε := by
+  let J := posteriorFisherEnergy ξ A.score
+  have hd' : 0 < (d : ℝ) := by exact_mod_cast hd
+  have hJ : 0 < J := weakScore_energy_pos ξ A.second_moment hd A.score (A.hasWeakScore hF) A.score_memLp
+  obtain ⟨S,T,hST⟩ := exists_forwardGaussian_optimal_maps hB ξ A
+  have hmS (t : ℝ) (ht : 0 < t) := (hST t ht).1
+  have hmT (t : ℝ) (ht : 0 < t) := (hST t ht).2.1
+  have hOpt (t : ℝ) (ht : 0 < t) := (hST t ht).2.2.1
+  have hTmap (t : ℝ) (ht : 0 < t) := (hST t ht).2.2.2.2.1
+  have hInv (t : ℝ) (ht : 0 < t) := (hST t ht).2.2.2.2.2
+  have hQ := (forwardGaussian_transport_paper hd hF hV hA hD hE ξ A S T hmS hmT hOpt hInv).2.2
+  have hfeas := forwardGaussianRDP_fixed_interpolation hD hE hd hF ξ A T hmT hTmap hQ
+    (a := 0) (α := 0) le_rfl (Or.inl ⟨rfl,rfl⟩) (ε := 1) zero_lt_one
+  have hpos : ∀ᶠ D : ℝ in 𝓝[>] 0, 0 < D := self_mem_nhdsWithin
+  have hshape : ∀ᶠ D : ℝ in 𝓝[>] 0,
+      (∀ P ≥ 0, 0 ≤ perceptualOverhead ξ D P) ∧ AntitoneOn (perceptualOverhead ξ D) (Ici 0) := by
+    filter_upwards [hpos,hfeas] with D hDp hP
+    have hh := hP.1
+    simp only [zero_pow (by decide : (2 : ℕ) ≠ 0), zero_mul] at hh
+    exact perceptualOverhead_shape hd ξ A hDp hh
+  have hpoint (α : ℝ) (hα : 0 ≤ α) :
+      Tendsto (fun D => perceptualOverhead ξ D (α ^ 2 * criticalBudget (d : ℝ) J D) / D)
+        (𝓝[>] (0 : ℝ)) (𝓝 (scaledProfile (J / (8 * (d : ℝ))) α)) :=
+    forwardGaussian_overhead_pointwise_from_bias hD hE hd hF ξ A hloc T hmT hTmap hQ hα
+  exact pointwise_overhead_to_uniform hd' hJ (perceptualOverhead ξ) hshape hpoint
+
+/-- The perfect-perception coefficient and the uniform zero
+coefficient at and above the critical budget in Theorem 2. -/
+theorem universal_fisher_wasserstein_endpoints {d : ℕ} (hd : 0 < d) [Nonempty (Fin d)]
+    (hF : FriedrichsApproximationL2 (Fin d))
+    (hD : RioulPositiveTimeDeBruijn d) (hE : RioulGaussianEntropyEndpoint d)
+    (hB : AGSQuadraticOptimalMap d) (hA : AGSLogEntropySubdifferential d)
+    (hV : MatthesMcCannSavareHeatEVI d)
+    (ξ : Measure (Fin d → ℝ)) [IsProbabilityMeasure ξ] (A : ForwardSobolevSource ξ)
+    (hloc : ∀ K : Set (Fin d → ℝ), IsCompact K → ∃ B : ℝ, 0 ≤ B ∧
+      ∀ᵐ x ∂volume, x ∈ K → A.u x ^ 2 ≤ B) :
+    let J := posteriorFisherEnergy ξ A.score
+    Tendsto (fun D => perceptualOverhead ξ D 0 / D) (𝓝[>] (0 : ℝ)) (𝓝 (J / (8 * (d : ℝ)))) ∧
+    ∀ ε > 0, ∀ᶠ D : ℝ in 𝓝[>] 0, ∀ P ≥ criticalBudget (d : ℝ) J D,
+      |perceptualOverhead ξ D P / D| < ε := by
+  let J := posteriorFisherEnergy ξ A.score
+  have huni := universal_fisher_wasserstein_overhead hd hF hD hE hB hA hV ξ A hloc
+  have hd' : 0 < (d : ℝ) := by exact_mod_cast hd
+  have hJ : 0 < J := weakScore_energy_pos ξ A.second_moment hd A.score (A.hasWeakScore hF) A.score_memLp
+  have hpos : ∀ᶠ D : ℝ in 𝓝[>] 0, 0 < D := self_mem_nhdsWithin
+  constructor
+  · apply Metric.tendsto_nhds.mpr
+    intro ε hε
+    refine (huni ε hε).mono fun D h => ?_
+    simpa only [Real.dist_eq, Real.sqrt_zero, mul_zero, zero_div, sub_zero,
+      max_eq_left zero_le_one, one_pow, mul_one] using h 0 le_rfl
+  · intro ε hε
+    filter_upwards [hpos,huni ε hε] with D hDp h
+    intro P hP
+    have hp : 0 ≤ P := (show 0 ≤ criticalBudget (d : ℝ) J D by unfold criticalBudget; positivity).trans hP
+    have hrt (hs : Real.sqrt (criticalBudget (d : ℝ) J D) ≤ Real.sqrt P) :
+        D * Real.sqrt J ≤ 2 * (d : ℝ) * Real.sqrt P := by
+      have he : Real.sqrt (criticalBudget (d : ℝ) J D) = D * Real.sqrt J / (2 * (d : ℝ)) := by
+        unfold criticalBudget
+        rw [Real.sqrt_div (by positivity), Real.sqrt_mul (sq_nonneg D), Real.sqrt_sq hDp.le,
+          Real.sqrt_mul (by norm_num : (0:ℝ) ≤ 4), Real.sqrt_sq hd'.le,
+          show Real.sqrt 4 = 2 by
+            rw [show (4:ℝ) = (2:ℝ)^2 by norm_num, Real.sqrt_sq (by norm_num)]]
+      rw [he] at hs
+      nlinarith only [(div_le_iff₀ (by positivity : 0 < 2 * (d : ℝ))).mp hs]
+    have hcoef : 1 - 2 * (d : ℝ) * Real.sqrt P / (D * Real.sqrt J) ≤ 0 :=
+      sub_nonpos.mpr ((le_div_iff₀ (by positivity : 0 < D * Real.sqrt J)).mpr
+        (by simpa only [one_mul] using hrt (Real.sqrt_le_sqrt hP)))
+    have hh := h P hp
+    rwa [max_eq_right hcoef, zero_pow (by decide : (2:ℕ) ≠ 0), mul_zero, sub_zero] at hh
+
+
 end InfoTheory.PaperProofs.RdpFisherWassersteinLaw
 
 run_cmd do
   for result in [
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.universal_fisher_wasserstein_overhead,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.universal_fisher_wasserstein_endpoints,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.near_optimal_unconstrained_drift,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.forwardGaussian_transport_paper,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.exists_forwardGaussian_optimal_maps,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.forwardGaussianWasserstein_le,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.forwardGaussian_pairing_le,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.forwardGaussian_heat_map_displacement,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.forwardGaussianScore_transport_tendsto,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.forwardGaussianRDP_fixed_interpolation,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.forwardGaussian_overhead_pointwise_from_bias,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.quadraticOptimalMaps_ae_inverse,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.forwardGaussian_smoothing_paper,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.forwardGaussian_slb_paper,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.forwardGaussianSLB_finite_time,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.forwardGaussianSLB_gap_div_tendsto_zero,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.forwardGaussianSLB_lipschitz,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.forwardGaussianFisher_tendsto,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.forwardGaussianFisher_antitone,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.forwardGaussianFisher_lipschitz_bound,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.forwardGaussianDeBruijn_integral,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.forwardGaussianDeBruijn_average,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.forwardGaussianInterpolant_costs,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.weakScore_energy_pos,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.forwardGaussianWitness_information_le,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.forwardGaussianSLB_at_budget,
       ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.forwardGaussianBayes_ae_condExp,
       ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.forwardGaussianBayes_eq_score,
       ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.forwardGaussianPosterior_ae_tweedie,

@@ -67,6 +67,22 @@ theorem sld_information_le_of_kraus {d e : ℕ} (N : QuantumChannel d e)
   rw [← hatt, finite_measurement_information_kraus_pullback]
   exact finite_measurement_information_le_sld hρ hL _ hP' hsum'
 
+/-- A fixed Kraus channel applies the same finite linear map to each
+entrywise tangent of a density path. -/
+theorem kraus_density_path_hasDerivAt {d e : ℕ} (N : QuantumChannel d e)
+    (ρ : ℝ → DensityMatrix d) (t : ℝ) (A : Matrix (Fin d) (Fin d) ℂ)
+    (hA : ∀ i j, HasDerivAt (fun s => (ρ s).mat i j) (A i j) t) (i j : Fin e) :
+    HasDerivAt (fun s => (N.applyMat (ρ s).mat) i j) (N.applyMat A i j) t := by
+  simp only [QuantumChannel.applyMat, Matrix.sum_apply, Matrix.mul_apply]
+  apply HasDerivAt.fun_sum
+  intro a _
+  apply HasDerivAt.fun_sum
+  intro l _
+  apply HasDerivAt.mul_const
+  apply HasDerivAt.fun_sum
+  intro k _
+  exact (hA k l).const_mul _
+
 /-- A fixed Kraus channel maps the tangent of a two-sided differentiable
 density path to the output tangent. SLDs exist on both sides, and their
 information obeys data processing. -/
@@ -77,18 +93,8 @@ theorem sld_information_le_of_kraus_density_path {d e : ℕ} (N : QuantumChannel
       IsSLD (N.applyMat (ρ t).mat) (N.applyMat A) M ∧
       sldInformation (N.applyMat (ρ t).mat) M ≤ sldInformation (ρ t).mat L := by
   let σ (s : ℝ) := InfoTheory.Bridge.applyDensity N (ρ s)
-  have hσ : ∀ i j, HasDerivAt (fun s => (σ s).mat i j) (N.applyMat A i j) t := by
-    intro i j
-    simp only [σ, InfoTheory.Bridge.applyDensity, QuantumChannel.applyMat,
-      Matrix.sum_apply, Matrix.mul_apply]
-    apply HasDerivAt.fun_sum
-    intro a _
-    apply HasDerivAt.fun_sum
-    intro l _
-    apply HasDerivAt.mul_const
-    apply HasDerivAt.fun_sum
-    intro k _
-    exact (hA k l).const_mul _
+  have hσ : ∀ i j, HasDerivAt (fun s => (σ s).mat i j) (N.applyMat A i j) t :=
+    kraus_density_path_hasDerivAt N ρ t A hA
   obtain ⟨L,hL⟩ := exists_sld_of_density_derivative ρ t hA
   obtain ⟨M,hM⟩ := exists_sld_of_density_derivative σ t hσ
   exact ⟨L,M,hL,hM,sld_information_le_of_kraus N (ρ t).posSemidef hL hM⟩

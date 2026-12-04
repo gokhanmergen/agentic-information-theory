@@ -13,8 +13,16 @@ import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.StinespringProto
 import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.StinespringParallel
 import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.StinespringPhysicalParallel
 import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.SpinGaussianBounds
+import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.SpinVariationalDual
 import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.RamseyBlocks
+import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.RaisedCosine
+import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.RecoverySchedule
+import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.RecoveryState
+import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.RecoveryLogical
+import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.RecoveryMemory
+import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.SpinProductCode
 import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.DephasingGaugeReduction
+import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.SLDLimit
 import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.SLDMeasurement
 import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.SLDChannel
 import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.SLDDerivative
@@ -36,7 +44,7 @@ The statements concern the box objectives of the correlated-dephasing model.
 and `noise` are the linear form and quadratic form specified in the paper.
 -/
 
-open scoped BigOperators InnerProductSpace
+open scoped BigOperators InnerProductSpace Topology
 
 namespace InfoTheory.PaperProofs.CorrelatedQuantumMetrology
 
@@ -461,6 +469,627 @@ theorem staggered_corollary_matrices (m : ℕ) :
       exact (le_abs_self _).trans (by simpa using signal_abs_le (1 : Vec (2 * m)) w hw)
   exact ⟨psd 1, psd v, hdiag, hHad, hker, by rw [hHad]; exact hopt.csSup_eq⟩
 
+section SpinDual
+
+open ContinuousLinearMap Metric
+open scoped Matrix
+
+variable {K : Type*} [Fintype K]
+
+private theorem noise_factor_eq {K : Type*} [Fintype K] (A : Matrix (Fin n) K ℝ) (w : Vec n) :
+    noise (A * Aᵀ) w = ∑ k, (∑ i, A i k * w i)^2 := by
+  simp only [noise, Matrix.mulVec, dotProduct, Matrix.mul_apply, Matrix.transpose_apply,
+    Finset.mul_sum, Finset.sum_mul]
+  calc
+    _ = ∑ i, ∑ k, ∑ j, w i * (A i k * A j k * w j) := by
+      apply Finset.sum_congr rfl
+      intro i _
+      rw [Finset.sum_comm]
+    _ = ∑ k, ∑ i, ∑ j, w i * (A i k * A j k * w j) := by rw [Finset.sum_comm]
+    _ = _ := by
+      apply Finset.sum_congr rfl
+      intro k _
+      rw [pow_two, Finset.sum_mul]
+      apply Finset.sum_congr rfl
+      intro i _
+      rw [Finset.mul_sum]
+      apply Finset.sum_congr rfl
+      intro j _
+      ring
+
+private theorem inBox_iff_norm_le (w : Vec n) : inBox w ↔ ‖w‖ ≤ 1 := by
+  rw [pi_norm_le_iff_of_nonneg zero_le_one]
+  simp only [inBox, Real.norm_eq_abs]
+
+private theorem square_of_signed_support
+    (Y : Set (Vec n)) (hK : IsCompact Y) (hzero : 0 ∈ Y)
+    (hsymm : ∀ x ∈ Y, -x ∈ Y) (g : Vec n →L[ℝ] ℝ) :
+    (sSup (g '' Y))^2 = sSup ((fun x => (g x)^2) '' Y) := by
+  obtain ⟨x,hx,hmax⟩ := hK.exists_isMaxOn ⟨0,hzero⟩ g.continuous.continuousOn
+  have hgreat : IsGreatest (g '' Y) (g x) :=
+    ⟨⟨x,hx,rfl⟩, by rintro _ ⟨y,hy,rfl⟩; exact hmax hy⟩
+  rw [hgreat.csSup_eq]
+  symm
+  apply IsGreatest.csSup_eq
+  refine ⟨⟨x,hx,rfl⟩, ?_⟩
+  rintro _ ⟨y,hy,rfl⟩
+  have hpos : g y ≤ g x := hmax hy
+  have hneg : g (-y) ≤ g x := hmax (hsymm y hy)
+  rw [map_neg] at hneg
+  change (g y)^2 ≤ (g x)^2
+  rw [← sq_abs (g y)]
+  exact pow_le_pow_left₀ (abs_nonneg _) (abs_le.2 ⟨by linarith, hpos⟩) 2
+
+private theorem compact_max_graph (T : Vec n →L[ℝ] EuclideanSpace ℝ K) :
+    IsCompact {w | ‖w‖ ≤ 1 ∧ ‖T w‖ ≤ 1} := by
+  have h : IsClosed {w | ‖T w‖ ≤ 1} := isClosed_le T.continuous.norm continuous_const
+  convert (isCompact_closedBall (0 : Vec n) 1).inter_right h using 1
+  ext x
+  simp only [Set.mem_setOf_eq, Set.mem_inter_iff, mem_closedBall_zero_iff]
+
+private theorem compact_euclidean_graph (T : Vec n →L[ℝ] EuclideanSpace ℝ K) :
+    IsCompact {w | ‖w‖^2 + ‖T w‖^2 ≤ 1} := by
+  have h : IsClosed {w | ‖w‖^2 + ‖T w‖^2 ≤ 1} :=
+    isClosed_le ((continuous_norm.pow 2).add (T.continuous.norm.pow 2)) continuous_const
+  apply (isCompact_closedBall (0 : Vec n) 1).of_isClosed_subset h
+  intro x hx
+  apply mem_closedBall_zero_iff.2
+  change ‖x‖^2 + ‖T x‖^2 ≤ 1 at hx
+  nlinarith [sq_nonneg ‖T x‖, norm_nonneg x]
+
+set_option maxHeartbeats 1100000 in
+private theorem spinAdaptiveGraph_support_eq (t γ : ℝ) (ht : 0 ≤ t) (hγ : 0 ≤ γ)
+    (A : Matrix (Fin n) K ℝ) (g : Vec n) :
+    (sSup {r | ∃ w : Vec n, ‖w‖ ≤ 1 ∧ ‖spinGraphMap t γ A w‖ ≤ 1 ∧
+       r = 2*t*(∑ i, g i * w i)})^2 = adaptive t γ (A * Aᵀ) g := by
+  let T := spinGraphMap t γ A
+  let f := spinDotFunctional (fun i => 2*t*g i)
+  let Y := {w | ‖w‖ ≤ 1 ∧ ‖T w‖ ≤ 1}
+  have hY : IsCompact Y := compact_max_graph T
+  have hz : (0 : Vec n) ∈ Y := by simp [Y]
+  have hsym (x) (h : x ∈ Y) : -x ∈ Y := by
+    simpa only [Y, Set.mem_setOf_eq, norm_neg, map_neg] using h
+  have ho (w : Vec n) : f w = 2*t*(∑ i, g i * w i) := by
+    unfold f
+    rw [spinDotFunctional_apply, Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro _ _
+    ring
+  have hSet : {r | ∃ w : Vec n, ‖w‖ ≤ 1 ∧ ‖T w‖ ≤ 1 ∧ r = 2*t*(∑ i, g i * w i)} = f '' Y := by
+    ext r
+    constructor
+    · rintro ⟨w,h₁,h₂,rfl⟩
+      exact ⟨w, ⟨h₁,h₂⟩, ho w⟩
+    · rintro ⟨w,⟨h₁,h₂⟩,rfl⟩
+      exact ⟨w,h₁,h₂,ho w⟩
+  rw [hSet]
+  rw [square_of_signed_support Y hY hz hsym f]
+  unfold adaptive
+  apply congrArg sSup
+  ext r
+  have hn (w : Vec n) : ‖T w‖^2 = scaledNoise t γ (A * Aᵀ) w := by
+    rw [scaledNoise, noise_factor_eq]
+    exact spinGraphMap_norm_sq t γ ht hγ A w
+  have hfn (w : Vec n) : (f w)^2 = numerator t g w := by
+    rw [ho, numerator, signal, dotProduct]
+    ring
+  have he (w : Vec n) : ‖T w‖ ≤ 1 ↔ scaledNoise t γ (A * Aᵀ) w ≤ 1 := by
+    rw [← hn]
+    simpa only [one_pow] using (sq_le_sq₀ (norm_nonneg (T w)) (zero_le_one : (0 : ℝ) ≤ 1)).symm
+  constructor
+  · rintro ⟨w,⟨h₁,h₂⟩,rfl⟩
+    exact ⟨w,(inBox_iff_norm_le w).2 h₁,(he w).1 h₂,hfn w⟩
+  · rintro ⟨w,h₁,h₂,rfl⟩
+    exact ⟨w,⟨(inBox_iff_norm_le w).1 h₁,(he w).2 h₂⟩,hfn w⟩
+
+/-- The adaptive objective in Theorem 1(a) is the attained minimum of
+the paper's Gaussian gauge objective. -/
+theorem adaptive_spinDual_isLeast (t γ : ℝ) (ht : 0 < t) (hγ : 0 ≤ γ)
+    (A : Matrix (Fin n) K ℝ) (g : Vec n) :
+    IsLeast (Set.range (fun α : K → ℝ =>
+      (Real.sqrt t * Real.sqrt (∑ k, (α k)^2) +
+        2*t * ∑ i, |g i - Real.sqrt γ * ∑ k, A i k * α k|)^2)) (adaptive t γ (A * Aᵀ) g) := by
+  obtain ⟨α,hα,hmin⟩ := spinAdaptiveGraph_dual_attained t γ ht hγ A g
+  rw [← spinAdaptiveGraph_support_eq t γ ht.le hγ A g]
+  constructor
+  · exact ⟨α, congrArg (fun x : ℝ => x^2) hα⟩
+  · rintro _ ⟨β,rfl⟩
+    have h := hmin β
+    rw [← hα] at h ⊢
+    exact pow_le_pow_left₀ (by positivity) h 2
+
+set_option maxHeartbeats 1300000 in
+private theorem spinParallelGraph_support_eq (t γ : ℝ) (ht : 0 ≤ t) (hγ : 0 ≤ γ)
+    (A : Matrix (Fin n) K ℝ) (g : Vec n) :
+    (sSup {r | ∃ w : Vec n, ‖w‖^2 + ‖spinGraphMap t γ A w‖^2 ≤ 1 ∧
+       r = 2*t*(∑ i, g i * w i)})^2 = variational t γ (A * Aᵀ) g := by
+  let T := spinGraphMap t γ A
+  let f := spinDotFunctional (fun i => 2*t*g i)
+  let Y : Set (Vec n) := {w | ‖w‖^2 + ‖T w‖^2 ≤ 1}
+  let q := scaledNoise t γ (A * Aᵀ)
+  let Z := {r | ∃ w : Vec n, inBox w ∧ r = numerator t g w / (1+q w)}
+  have hn (w : Vec n) : ‖T w‖^2 = q w := by
+    dsimp only [q]
+    rw [scaledNoise, noise_factor_eq]
+    exact spinGraphMap_norm_sq t γ ht hγ A w
+  have hq (w : Vec n) : 0 ≤ q w := by rw [← hn]; positivity
+  have hqsc (w : Vec n) (r : ℝ) : q (r • w) = r^2 * q w := smul_scaledNoise _ _ _ _ _
+  have hY : IsCompact Y := compact_euclidean_graph T
+  have hz : (0 : Vec n) ∈ Y := by simp [Y]
+  have hsym (x) (h : x ∈ Y) : -x ∈ Y := by
+    simpa only [Y, Set.mem_setOf_eq, norm_neg, map_neg] using h
+  have ho (w : Vec n) : f w = 2*t*(∑ i, g i * w i) := by
+    unfold f
+    rw [spinDotFunctional_apply, Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro _ _
+    ring
+  have hf (w : Vec n) : (f w)^2 = numerator t g w := by
+    rw [ho, numerator, signal, dotProduct]
+    ring
+  have hSet : {r | ∃ w : Vec n, ‖w‖^2 + ‖T w‖^2 ≤ 1 ∧ r = 2*t*(∑ i, g i * w i)} = f '' Y := by
+    ext r
+    constructor
+    · rintro ⟨w,hw,rfl⟩
+      exact ⟨w,hw,ho w⟩
+    · rintro ⟨w,hw,rfl⟩
+      exact ⟨w,hw,ho w⟩
+  rw [hSet]
+  rw [square_of_signed_support Y hY hz hsym f]
+  change sSup ((fun x => (f x)^2) '' Y) = sSup Z
+  have hZ₀ : 0 ∈ Z := ⟨0, by intro i; simp, by simp [numerator,signal]⟩
+  have hZ : BddAbove Z := by
+    refine ⟨4*t^2*(∑ i, |g i|)^2, ?_⟩
+    rintro _ ⟨x,hx,rfl⟩
+    exact (div_le_self (numerator_nonneg t g x) (by linarith [hq x])).trans (numerator_le t g x hx)
+  have hB : BddAbove ((fun x => (f x)^2) '' Y) := (hY.image (f.continuous.pow 2)).bddAbove
+  apply le_antisymm
+  · apply csSup_le ((show Y.Nonempty from ⟨0,hz⟩).image _)
+    rintro _ ⟨x,hx,rfl⟩
+    by_cases h0 : x = 0
+    · subst x
+      simpa using le_csSup hZ hZ₀
+    have hr : 0 < ‖x‖ := norm_pos_iff.2 h0
+    let w := ‖x‖⁻¹ • x
+    have hw : inBox w := by
+      rw [inBox_iff_norm_le]
+      simp only [w,norm_smul,Real.norm_eq_abs,abs_inv,abs_of_nonneg (norm_nonneg x)]
+      rw [inv_mul_cancel₀ hr.ne']
+    have hv : ‖x‖^2+q x ≤ 1 := by simpa only [Y,Set.mem_setOf_eq,hn] using hx
+    have hpos : 0 < ‖x‖^2+q x := add_pos_of_pos_of_nonneg (pow_pos hr 2) (hq x)
+    calc
+      _ = numerator t g x := hf x
+      _ ≤ numerator t g x / (‖x‖^2+q x) := by
+        apply le_div_iff₀ hpos |>.2
+        simpa only [mul_one] using mul_le_mul_of_nonneg_left hv (numerator_nonneg t g x)
+      _ = numerator t g w / (1+q w) := by
+        dsimp only [w]
+        rw [smul_numerator,hqsc]
+        field_simp [hr.ne', hpos.ne']
+        <;> ring
+      _ ≤ _ := le_csSup hZ ⟨w,hw,rfl⟩
+  · apply csSup_le ⟨0,hZ₀⟩
+    rintro _ ⟨w,hw,rfl⟩
+    let v := (Real.sqrt (1+q w))⁻¹ • w
+    have hc : 0 < Real.sqrt (1+q w) := Real.sqrt_pos.2 (by linarith [hq w])
+    have hcs : ((Real.sqrt (1+q w))⁻¹)^2 = (1+q w)⁻¹ := by
+      rw [inv_pow, Real.sq_sqrt (by linarith [hq w])]
+    have hv : v ∈ Y := by
+      change ‖v‖^2+‖T v‖^2 ≤ 1
+      rw [hn]
+      dsimp only [v]
+      rw [hqsc, norm_smul, Real.norm_eq_abs, abs_inv, abs_of_nonneg hc.le, mul_pow, hcs, ← mul_add]
+      have hh := (sq_le_sq₀ (norm_nonneg w) (zero_le_one : (0:ℝ) ≤ 1)).2 ((inBox_iff_norm_le w).1 hw)
+      have he : ‖w‖^2+q w ≤ 1+q w := by simpa only [one_pow] using (add_le_add hh (le_refl (q w)))
+      calc
+        _ ≤ (1+q w)⁻¹ * (1+q w) :=
+          mul_le_mul_of_nonneg_left he (inv_nonneg.2 (by linarith [hq w]))
+        _ = _ := inv_mul_cancel₀ (by linarith [hq w])
+
+    have hv' : numerator t g w / (1+q w) = (f v)^2 := by
+      rw [hf]
+      dsimp only [v]
+      rw [smul_numerator,hcs]
+      ring
+    rw [hv']
+    exact le_csSup hB ⟨v,hv,rfl⟩
+
+/-- The variational objective in Theorem 1(a) is the attained minimum of
+the squared single-interrogation Gaussian gauge objective. -/
+theorem variational_spinDual_isLeast (t γ : ℝ) (ht : 0 < t) (hγ : 0 ≤ γ)
+    (A : Matrix (Fin n) K ℝ) (g : Vec n) :
+    IsLeast (Set.range (fun α : K → ℝ =>
+      t * (∑ k, (α k)^2) + 4*t^2 * (∑ i, |g i - Real.sqrt γ * ∑ k, A i k * α k|)^2))
+      (variational t γ (A * Aᵀ) g) := by
+  obtain ⟨α,hα,hmin⟩ := spinParallelGraph_dual_attained t γ ht hγ A g
+  rw [← spinParallelGraph_support_eq t γ ht.le hγ A g]
+  have hn (β : K → ℝ) :
+      0 ≤ t * (∑ k, (β k)^2) + 4*t^2 * (∑ i, |g i - Real.sqrt γ * ∑ k, A i k * β k|)^2 := by positivity
+  constructor
+  · exact ⟨α, by rw [← hα, Real.sq_sqrt (hn α)]⟩
+  · rintro _ ⟨β,rfl⟩
+    have hb := pow_le_pow_left₀ (Real.sqrt_nonneg
+      (t * (∑ k, (α k)^2) + 4*t^2 * (∑ i, |g i - Real.sqrt γ * ∑ k, A i k * α k|)^2))
+      (hα.le.trans (hmin β)) 2
+    convert hb using 1
+    · rw [← hα]
+    · exact (Real.sq_sqrt (hn β)).symm
+
+/-- Unconditional adaptive box upper bound for every finite protocol in
+the spatial dephasing model. -/
+theorem spinGaussianAdaptive_information_le_box {d a : ℕ} {K : Type} [Fintype K]
+    (e : Fin d ≃ (Fin n → Bool)) (t γ ω₀ : ℝ) (ht : 0 < t) (hγ : 0 ≤ γ)
+    (A : Matrix (Fin n) K ℝ) (g : Vec n) (m : ℕ) (hm : 0 < m)
+    (C : ℕ → InfoTheory.QuantumChannel (a*d) (a*d)) (ρ : InfoTheory.DensityMatrix (a*d)) :
+    let output := fun ω => diagonalControlledOutput (spinGaussianSignal e g)
+      (spinGaussianJumps e γ A) ω (t/m) C ρ m
+    ∃ B, (∀ i j, HasDerivAt (fun ω => output ω i j) (B i j) ω₀) ∧
+      (∃ L, IsSLD (output ω₀) B L) ∧
+      ∀ L, IsSLD (output ω₀) B L → sldInformation (output ω₀) L ≤ adaptive t γ (A*Aᵀ) g := by
+  obtain ⟨α, hα⟩ := (adaptive_spinDual_isLeast t γ ht hγ A g).1
+  have hs : Real.sqrt (t * ∑ k, (α k)^2) =
+      Real.sqrt t * Real.sqrt (∑ k, (α k)^2) := Real.sqrt_mul ht.le _
+  have hq := spinGaussianAdaptive_information_le e g γ A α t ω₀ ht.le m hm C ρ
+  dsimp only at hα
+  simpa only [spinGaussianShift, hs, hα] using hq
+
+/-- Unconditional single-interrogation box bound for every mixed input
+and retained finite noiseless ancilla. -/
+theorem spinGaussianSingleInterrogation_information_le_box {d a : ℕ} {K : Type} [Fintype K]
+    (e : Fin d ≃ (Fin n → Bool)) (t γ ω₀ : ℝ) (ht : 0 < t) (hγ : 0 ≤ γ)
+    (A : Matrix (Fin n) K ℝ) (g : Vec n) (ρ : InfoTheory.DensityMatrix (a*d)) :
+    let output := fun ω => diagonalDephasingWithAncilla (spinGaussianSignal e g)
+      (spinGaussianJumps e γ A) ω t ρ.mat
+    ∃ B, (∀ i j, HasDerivAt (fun ω => output ω i j) (B i j) ω₀) ∧
+      (∃ L, IsSLD (output ω₀) B L) ∧
+      ∀ L, IsSLD (output ω₀) B L → sldInformation (output ω₀) L ≤
+        variational t γ (A*Aᵀ) g := by
+  obtain ⟨α,hα⟩ := (variational_spinDual_isLeast t γ ht hγ A g).1
+  have hq := spinGaussianSingleInterrogation_information_le e g γ A α t ω₀ ht.le ρ
+  dsimp only at hα
+  simpa only [spinGaussianShift, hα] using hq
+
+
+/-- The optimum adaptive information of the same finite physical
+protocols used in the dephasing estimates. -/
+noncomputable def spinGaussianAdaptiveInformation {d : ℕ} {K : Type} [Fintype K]
+    (e : Fin d ≃ (Fin n → Bool)) (t γ ω : ℝ) (A : Matrix (Fin n) K ℝ) (g : Vec n) : ℝ :=
+  sSup (dephasingAdaptiveInformationValues (spinGaussianSignal e g) (spinGaussianJumps e γ A) ω t)
+
+/-- The operational supremum has the unconditional adaptive box bound. -/
+theorem spinGaussianAdaptiveInformation_le {d : ℕ} {K : Type} [Fintype K]
+    (e : Fin d ≃ (Fin n → Bool)) (t γ ω : ℝ) (ht : 0 < t) (hγ : 0 ≤ γ)
+    (A : Matrix (Fin n) K ℝ) (g : Vec n) :
+    spinGaussianAdaptiveInformation e t γ ω A g ≤ adaptive t γ (A*Aᵀ) g := by
+  classical
+  unfold spinGaussianAdaptiveInformation
+  by_cases hne : (dephasingAdaptiveInformationValues (spinGaussianSignal e g) (spinGaussianJumps e γ A) ω t).Nonempty
+  · apply csSup_le hne
+    intro v hv
+    obtain ⟨a,m,hm,C,ρ,B,L,_,hB,hL,rfl⟩ := hv
+    obtain ⟨B',hB',_,hle⟩ := spinGaussianAdaptive_information_le_box e t γ ω ht hγ A g m hm C ρ
+    have hsame : B' = B := by
+      ext i j
+      exact (hB' i j).unique (hB i j)
+    subst B'
+    exact hle L hL
+  · rw [Set.not_nonempty_iff_eq_empty.mp hne, Real.sSup_empty]
+    obtain ⟨α,hα⟩ := (adaptive_spinDual_isLeast t γ ht hγ A g).1
+    dsimp only at hα
+    rw [← hα]
+    positivity
+
+private def spinMirror {d : ℕ} (e : Fin d ≃ (Fin n → Bool)) : Fin d ≃ Fin d :=
+  { toFun := fun s => e.symm (fun i => !(e s i))
+    invFun := fun s => e.symm (fun i => !(e s i))
+    left_inv := by intro s; simp
+    right_inv := by intro s; simp }
+
+private theorem spinMirror_signal {d : ℕ} (e : Fin d ≃ (Fin n → Bool)) (g : Vec n) (s : Fin d) :
+    spinGaussianSignal e g (spinMirror e s) = -spinGaussianSignal e g s := by
+  simp only [spinGaussianSignal, spinLinear, spinMirror, Equiv.coe_fn_mk, Equiv.apply_symm_apply,
+    ← Finset.sum_neg_distrib]
+  apply Finset.sum_congr rfl
+  intro i _
+  cases e s i <;> simp
+
+/-- The manuscript's single-block Ramsey lower bound at arbitrary box
+weight, with access to the same operational optimum as the converse. -/
+theorem spinGaussianAdaptiveInformation_ramsey {d : ℕ} {K : Type} [Fintype K]
+    (e : Fin d ≃ (Fin n → Bool)) (t γ ω : ℝ) (ht : 0 < t) (hγ : 0 ≤ γ)
+    (A : Matrix (Fin n) K ℝ) (g w : Vec n) (hw : inBox w) :
+    numerator t g w * Real.exp (-scaledNoise t γ (A*Aᵀ) w) ≤
+      spinGaussianAdaptiveInformation e t γ ω A g := by
+  have h := reflectionPhysicalRamsey_le_adaptiveSup (spinMirror e) (spinProductProbe e w)
+    (spinProductProbe_norm e w hw) (spinGaussianSignal e g) (spinGaussianJumps e γ A)
+    (spinMirror_signal e g) (fun k => spinMirror_signal e (fun i => Real.sqrt γ * A i k)) ω t ht
+  dsimp only at h
+  rw [spinProductProbe_projectedSignal e w g hw] at h
+  simp only [spinProductProbe_projectedJump e w γ A hw, mul_pow, Real.sq_sqrt hγ, ← Finset.mul_sum] at h
+  unfold numerator signal scaledNoise spinGaussianAdaptiveInformation
+  rw [noise_factor_eq]
+  rw [dotProduct]
+  convert h using 1 <;> ring_nf
+
+
+
+/-- Every positive integer block count gives the exact sequential Ramsey
+lower bound relative to the same operational optimum. -/
+theorem spinGaussianAdaptiveInformation_ramseyBlocks {d : ℕ} {K : Type} [Fintype K]
+    (e : Fin d ≃ (Fin n → Bool)) (t γ ω : ℝ) (ht : 0 < t) (hγ : 0 ≤ γ)
+    (A : Matrix (Fin n) K ℝ) (g w : Vec n) (hw : inBox w) (b : ℕ) (hb : 0 < b) :
+    (numerator t g w / b) * Real.exp (-scaledNoise t γ (A*Aᵀ) w / b) ≤
+      spinGaussianAdaptiveInformation e t γ ω A g := by
+  have hd : 0 < d := Nat.zero_lt_of_lt (e.symm fun _ => false).isLt
+  have hb' : (0:ℝ) < b := by exact_mod_cast hb
+  have hs := spinGaussianAdaptiveInformation_ramsey e (t/b) γ ω (div_pos ht hb') hγ A g w hw
+  have htimes := dephasingAdaptiveInformation_sup_mul_le (spinGaussianSignal e g)
+    (spinGaussianJumps e γ A) ω t ht.le hd b hb
+  have hscaled := mul_le_mul_of_nonneg_left hs hb'.le
+  have hpre : (b:ℝ)*numerator (t/b) g w = numerator t g w / b := by
+    unfold numerator
+    field_simp <;> ring
+  have hexp : -scaledNoise (t/b) γ (A*Aᵀ) w = -scaledNoise t γ (A*Aᵀ) w / b := by
+    unfold scaledNoise
+    ring
+  rw [← hpre,← hexp, mul_assoc]
+  exact hscaled.trans htimes
+
+
+/-- The scaled variational objective is attained by a box weight for
+all nonnegative dephasing rates and positive interrogation times. -/
+theorem spinVariational_exists_maximizer {K : Type} [Fintype K]
+    (t γ : ℝ) (ht : 0 < t) (hγ : 0 ≤ γ) (A : Matrix (Fin n) K ℝ) (g : Vec n) :
+    ∃ w, inBox w ∧ variational t γ (A*Aᵀ) g = numerator t g w/(1+scaledNoise t γ (A*Aᵀ) w) := by
+  let Q : Set (Vec n) := Metric.closedBall 0 1
+  let f (w : Vec n) := numerator t g w/(1+scaledNoise t γ (A*Aᵀ) w)
+  have hQ : IsCompact Q := isCompact_closedBall _ _
+  have hnonempty : Q.Nonempty := ⟨0,Metric.mem_closedBall_self zero_le_one⟩
+  have he (w : Vec n) : w ∈ Q ↔ inBox w := by
+    rw [inBox_iff_norm_le]
+    exact mem_closedBall_zero_iff
+  have hnum : Continuous (fun w : Vec n => numerator t g w) := by
+    simp only [numerator,signal,dotProduct]
+    fun_prop
+  have hden : Continuous (fun w : Vec n => 1+scaledNoise t γ (A*Aᵀ) w) := by
+    simp only [scaledNoise,noise_factor_eq]
+    fun_prop
+  have hcont : Continuous f := hnum.div hden (fun w => by
+    change (1+scaledNoise t γ (A*Aᵀ) w : ℝ) ≠ 0
+    rw [scaledNoise,noise_factor_eq]
+    positivity)
+  obtain ⟨w,hw,hmax⟩ := hQ.exists_isMaxOn hnonempty hcont.continuousOn
+  refine ⟨w,(he w).1 hw,?_⟩
+  apply IsGreatest.csSup_eq
+  refine ⟨⟨w,(he w).1 hw,rfl⟩,?_⟩
+  rintro _ ⟨z,hz,rfl⟩
+  exact hmax ((he z).2 hz)
+
+/-- The operational adaptive information has the universal e⁻¹ lower
+bound with the exact scaled box objective. -/
+theorem spinGaussianAdaptiveInformation_ge_variational {d : ℕ} {K : Type} [Fintype K]
+    (e : Fin d ≃ (Fin n → Bool)) (t γ ω : ℝ) (ht : 0 < t) (hγ : 0 ≤ γ)
+    (A : Matrix (Fin n) K ℝ) (g : Vec n) :
+    Real.exp (-1) * variational t γ (A*Aᵀ) g ≤ spinGaussianAdaptiveInformation e t γ ω A g := by
+  have he := Real.exp_pos (-1)
+  unfold variational
+  rw [mul_comm (Real.exp (-1)), ← le_div_iff₀ he]
+  have hzero : (0:ℝ) ∈ {r | ∃ w : Vec n, inBox w ∧
+      r = numerator t g w/(1+scaledNoise t γ (A*Aᵀ) w)} :=
+    ⟨0,by intro i; simp,by simp [numerator,signal]⟩
+  apply csSup_le ⟨0,hzero⟩
+  rintro _ ⟨w,hw,rfl⟩
+  apply (le_div_iff₀ he).2
+  rw [mul_comm _ (Real.exp (-1))]
+  let Γ := γ * noise (A*Aᵀ) w
+  have hΓ : 0 ≤ Γ := by dsimp only [Γ]; rw [noise_factor_eq]; positivity
+  let x := scaledNoise t γ (A*Aᵀ) w
+  have hx : x = 4*Γ*t := by simp only [x,Γ,scaledNoise]; ring
+  let b := ramseyBlockCount x
+  have hb : 0 < b := lt_of_lt_of_le Nat.zero_lt_one (le_max_left _ _)
+  have hl := spinGaussianAdaptiveInformation_ramseyBlocks e t γ ω ht hγ A g w hw b hb
+  have hr := ramseyBlockCount_information_lower_bound t (signal g w) Γ ht.le hΓ
+  dsimp only at hr
+  rw [← hx] at hr
+  refine le_trans ?_ hl
+  unfold numerator
+  convert hr using 1 <;> ring
+
+/-- The original unscaled box functional from Theorem 1. -/
+noncomputable def unscaledVariational (t γ : ℝ) (σ : Correlation n) (g : Vec n) : ℝ :=
+  sSup {r | ∃ w : Vec n, inBox w ∧ r = t^2*signal g w^2/(1+γ*t*noise σ w)}
+
+/-- The exact pointwise comparison of the unscaled and scaled
+objectives, then their maximized values. -/
+theorem unscaledVariational_sandwich (t γ : ℝ) (σ : Correlation n) (g : Vec n)
+    (ht : 0 < t) (hγ : 0 ≤ γ) (hσ : σ.PosSemidef) :
+    unscaledVariational t γ σ g ≤ variational t γ σ g ∧
+      variational t γ σ g ≤ 4*unscaledVariational t γ σ g := by
+  let X := {r | ∃ w : Vec n, inBox w ∧ r = t^2*signal g w^2/(1+γ*t*noise σ w)}
+  let Y := {r | ∃ w : Vec n, inBox w ∧ r = numerator t g w/(1+scaledNoise t γ σ w)}
+  have hx : (0:ℝ) ∈ X := ⟨0,by intro i; simp,by simp [signal]⟩
+  have hy : (0:ℝ) ∈ Y := ⟨0,by intro i; simp,by simp [signal,numerator]⟩
+  have hz (w : Vec n) : 0 ≤ γ*t*noise σ w := by
+    have h := scaledNoise_nonneg t γ σ w ht.le hγ hσ
+    unfold scaledNoise at h
+    nlinarith
+  have hcomparison (w : Vec n) :
+      t^2*signal g w^2/(1+γ*t*noise σ w) ≤ numerator t g w/(1+scaledNoise t γ σ w) ∧
+        numerator t g w/(1+scaledNoise t γ σ w) ≤ 4*(t^2*signal g w^2/(1+γ*t*noise σ w)) := by
+    let x := γ*t*noise σ w
+    let u := t^2*signal g w^2
+    have hX : 0 ≤ x := hz w
+    have hu : 0 ≤ u := by positivity
+    have hD₁ : 0 < 1+x := by positivity
+    have hD₂ : 0 < 1+4*x := by positivity
+    have hn : numerator t g w = 4*u := by unfold numerator u; ring
+    have hnoise : scaledNoise t γ σ w = 4*x := by unfold scaledNoise x; ring
+    rw [hn,hnoise]
+    change u/(1+x) ≤ 4*u/(1+4*x) ∧ 4*u/(1+4*x) ≤ 4*(u/(1+x))
+    constructor
+    · apply (div_le_div_iff₀ hD₁ hD₂).2
+      nlinarith
+    · rw [← mul_div_assoc]
+      exact div_le_div_of_nonneg_left (by positivity) hD₁ (by linarith)
+  have hY : BddAbove Y := by
+    refine ⟨4*t^2*(∑ i, |g i|)^2,?_⟩
+    rintro _ ⟨w,hw,rfl⟩
+    exact (div_le_self (numerator_nonneg t g w)
+      (by linarith [scaledNoise_nonneg t γ σ w ht.le hγ hσ])).trans (numerator_le t g w hw)
+  have hX : BddAbove X := by
+    obtain ⟨c,hc⟩ := hY
+    refine ⟨c,?_⟩
+    rintro _ ⟨w,hw,rfl⟩
+    exact (hcomparison w).1.trans (hc ⟨w,hw,rfl⟩)
+  constructor
+  · apply csSup_le ⟨_,hx⟩
+    rintro _ ⟨w,hw,rfl⟩
+    exact (hcomparison w).1.trans (le_csSup hY ⟨w,hw,rfl⟩)
+  · apply csSup_le ⟨_,hy⟩
+    rintro _ ⟨w,hw,rfl⟩
+    exact (hcomparison w).2.trans (mul_le_mul_of_nonneg_left (le_csSup hX ⟨w,hw,rfl⟩) (by norm_num))
+
+/-- Unscaled single-ancilla sandwich in Theorem 1(b). -/
+theorem spinGaussianAdaptiveInformation_unscaled_bounds {d : ℕ} {K : Type} [Fintype K]
+    (e : Fin d ≃ (Fin n → Bool)) (t γ ω : ℝ) (ht : 0 < t) (hγ : 0 ≤ γ)
+    (A : Matrix (Fin n) K ℝ) (g : Vec n) :
+    Real.exp (-1) * unscaledVariational t γ (A*Aᵀ) g ≤ spinGaussianAdaptiveInformation e t γ ω A g ∧
+      spinGaussianAdaptiveInformation e t γ ω A g ≤ 8*unscaledVariational t γ (A*Aᵀ) g := by
+  have hσ : (A*Aᵀ).PosSemidef := by
+    have he : Aᴴ = Aᵀ := by ext i j; simp [Matrix.conjTranspose_apply]
+    simpa only [he] using Matrix.posSemidef_self_mul_conjTranspose A
+  have hcomp := unscaledVariational_sandwich t γ (A*Aᵀ) g ht hγ hσ
+  constructor
+  · exact (mul_le_mul_of_nonneg_left hcomp.1 (Real.exp_pos _).le).trans
+      (spinGaussianAdaptiveInformation_ge_variational e t γ ω ht hγ A g)
+  · refine (spinGaussianAdaptiveInformation_le e t γ ω ht hγ A g).trans
+      ((variational_sandwich t γ _ g ht hγ hσ).2.trans ?_)
+    have hh := mul_le_mul_of_nonneg_left hcomp.2 (show (0:ℝ) ≤ 2 by norm_num)
+    linarith
+
+/-- At fixed noise and nonzero signal the operational ratio tends to
+one from positive interrogation times. -/
+theorem spinGaussianAdaptiveInformation_short_time {d : ℕ} {K : Type} [Fintype K]
+    (e : Fin d ≃ (Fin n → Bool)) (γ ω : ℝ) (hγ : 0 ≤ γ)
+    (A : Matrix (Fin n) K ℝ) (g : Vec n) (hg : g ≠ 0) :
+    Filter.Tendsto (fun t => spinGaussianAdaptiveInformation e t γ ω A g /
+      variational t γ (A*Aᵀ) g) (nhdsWithin 0 (Set.Ioi (0:ℝ))) (nhds 1) := by
+  let w : Vec n := fun i => if 0 ≤ g i then 1 else -1
+  let S := ∑ i, |g i|
+  let Γ := γ * noise (A*Aᵀ) w
+  have hS : 0 < S := by
+    by_contra! h
+    apply hg
+    funext i
+    have hle := Finset.single_le_sum (f := fun j => |g j|) (fun j _ => abs_nonneg (g j))
+      (Finset.mem_univ i)
+    exact abs_eq_zero.mp (le_antisymm (hle.trans h) (abs_nonneg _))
+  have hw : inBox w := by
+    intro i
+    by_cases hi : 0 ≤ g i <;> simp [w,hi]
+  have hws : signal g w = S := by
+    unfold signal dotProduct S
+    apply Finset.sum_congr rfl
+    intro i _
+    by_cases hi : 0 ≤ g i
+    · simp [w,hi,abs_of_nonneg hi]
+    · simp [w,hi,abs_of_neg (lt_of_not_ge hi)]
+  have hΓ : 0 ≤ Γ := by
+    dsimp only [Γ]
+    rw [noise_factor_eq]
+    positivity
+  have htime : ∀ᶠ t : ℝ in nhdsWithin 0 (Set.Ioi (0:ℝ)), 0 < t :=
+    self_mem_nhdsWithin
+  have he : Filter.Tendsto (fun t : ℝ => Real.exp (-4*Γ*t))
+      (nhdsWithin 0 (Set.Ioi (0:ℝ))) (nhds 1) := by
+    have hc : Continuous (fun t : ℝ => Real.exp (-4*Γ*t)) := by fun_prop
+    have hh : ContinuousWithinAt (fun t : ℝ => Real.exp (-4*Γ*t)) (Set.Ioi 0) 0 :=
+      hc.continuousAt.continuousWithinAt
+    simpa only [ContinuousWithinAt, mul_zero, Real.exp_zero] using hh
+  have hf : Filter.Tendsto (fun t : ℝ => 1+4*Γ*t)
+      (nhdsWithin 0 (Set.Ioi (0:ℝ))) (nhds 1) := by
+    have hc : Continuous (fun t : ℝ => 1+4*Γ*t) := by fun_prop
+    have hh : ContinuousWithinAt (fun t : ℝ => 1+4*Γ*t) (Set.Ioi 0) 0 :=
+      hc.continuousAt.continuousWithinAt
+    simpa only [ContinuousWithinAt, mul_zero, add_zero] using hh
+  have hbounds (t : ℝ) (ht : 0 < t) :
+      4*t^2*S^2 / (1+4*Γ*t) ≤ variational t γ (A*Aᵀ) g ∧
+      variational t γ (A*Aᵀ) g ≤ 4*t^2*S^2 := by
+    let V := {r | ∃ z : Vec n, inBox z ∧ r = numerator t g z / (1+scaledNoise t γ (A*Aᵀ) z)}
+    have hpos (z : Vec n) : 0 ≤ scaledNoise t γ (A*Aᵀ) z := by
+      rw [scaledNoise,noise_factor_eq]
+      positivity
+    have hle : ∀ r ∈ V, r ≤ 4*t^2*S^2 := by
+      rintro r ⟨z,hz,rfl⟩
+      exact (div_le_self (numerator_nonneg t g z) (by linarith [hpos z])).trans (numerator_le t g z hz)
+    have hmem : 4*t^2*S^2 / (1+4*Γ*t) ∈ V := by
+      refine ⟨w,hw,?_⟩
+      rw [numerator,hws,scaledNoise]
+      dsimp only [Γ]
+      ring
+    exact ⟨le_csSup ⟨_,hle⟩ hmem,csSup_le ⟨_,hmem⟩ hle⟩
+  apply tendsto_of_tendsto_of_tendsto_of_le_of_le' he hf
+  · filter_upwards [htime] with t ht
+    obtain ⟨hlo,hhi⟩ := hbounds t ht
+    have hD : 0 < 1+4*Γ*t := by positivity
+    have hV : 0 < variational t γ (A*Aᵀ) g := (div_pos (by positivity) hD).trans_le hlo
+    apply (le_div_iff₀ hV).2
+    have hram := spinGaussianAdaptiveInformation_ramsey e t γ ω ht hγ A g w hw
+    rw [numerator,hws,scaledNoise] at hram
+    have hX : -4*Γ*t = -(4*γ*t*noise (A*Aᵀ) w) := by dsimp only [Γ]; ring
+    rw [hX]
+    calc
+      _ ≤ Real.exp (-(4*γ*t*noise (A*Aᵀ) w)) * (4*t^2*S^2) :=
+        mul_le_mul_of_nonneg_left hhi (Real.exp_pos _).le
+      _ ≤ _ := by simpa only [mul_comm (Real.exp _)] using hram
+  · filter_upwards [htime] with t ht
+    obtain ⟨hlo,_⟩ := hbounds t ht
+    have hD : 0 < 1+4*Γ*t := by positivity
+    have hV : 0 < variational t γ (A*Aᵀ) g := (div_pos (by positivity) hD).trans_le hlo
+    apply (div_le_iff₀ hV).2
+    have hupper := spinGaussianAdaptiveInformation_le e t γ ω ht hγ A g
+    have hdual := (adaptive_spinDual_isLeast t γ ht hγ A g).2 (Set.mem_range_self (0 : K → ℝ))
+    simp only [Pi.zero_apply, zero_pow (by decide : (2:ℕ) ≠ 0), Finset.sum_const_zero,
+      Real.sqrt_zero, mul_zero, zero_mul, sub_zero, zero_add] at hdual
+    calc
+      _ ≤ 4*t^2*S^2 := hupper.trans (by convert hdual using 1 <;> ring)
+      _ ≤ _ := by simpa only [mul_comm (1+4*Γ*t)] using (div_le_iff₀ hD).1 hlo
+
+/-- The full commuting Hermitian gauge value has the exact adaptive
+box-constrained optimum, including complex shifts and Hermitian mixing. -/
+theorem spinGaussian_fullGauge_infimum_eq_box {d : ℕ} {K : Type} [Fintype K]
+    (e : Fin d ≃ (Fin n → Bool)) (t γ : ℝ) (ht : 0 < t) (hγ : 0 ≤ γ)
+    (A : Matrix (Fin n) K ℝ) (g : Vec n) :
+    sInf {r : ℝ | ∃ (h₀ : ℝ) (α : K → ℂ) (η : Matrix K K ℂ),
+      η.IsHermitian ∧ r = fullDiagonalGaugeObjective t (spinGaussianSignal e g)
+        (spinGaussianJumps e γ A) h₀ α η} = adaptive t γ (A*Aᵀ) g := by
+  let flip := fun s => e.symm (fun i => !(e s i))
+  letI : Nonempty (Fin d) := ⟨e.symm (fun _ => false)⟩
+  have hflip (v : Vec n) (s : Fin d) :
+      spinGaussianSignal e v (flip s) = -spinGaussianSignal e v s := by
+    simp only [spinGaussianSignal, spinLinear, flip, Equiv.apply_symm_apply, ← Finset.sum_neg_distrib]
+    apply Finset.sum_congr rfl
+    intro i _
+    cases e s i <;> simp
+  have hj (k : K) (s : Fin d) :
+      spinGaussianJumps e γ A k (flip s) = -spinGaussianJumps e γ A k s :=
+    hflip (fun i => Real.sqrt γ * A i k) s
+  rw [diagonalGauge_infimum_eq t ht.le _ _ flip (hflip g) hj]
+  have he (α : K → ℝ) :
+      reducedDiagonalGaugeObjective t (spinGaussianSignal e g) (spinGaussianJumps e γ A) α =
+        (Real.sqrt t * Real.sqrt (∑ k, (α k)^2) +
+          2*t * ∑ i, |g i - Real.sqrt γ * ∑ k, A i k * α k|)^2 := by
+    unfold reducedDiagonalGaugeObjective
+    rw [Real.sqrt_mul ht.le]
+    change _ = _
+    have hn := norm_shiftedSpinGaussianSignal e g γ A α
+    unfold shiftedSignalOperator spinGaussianShift at hn
+    rw [hn]
+  rw [funext he]
+  exact (adaptive_spinDual_isLeast t γ ht hγ A g).csInf_eq
+
+end SpinDual
+
 end InfoTheory.PaperProofs.CorrelatedQuantumMetrology
 
 run_cmd do
@@ -550,6 +1179,89 @@ run_cmd do
       ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.spinGaussianSingleInterrogation_information_le,
       ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.ramseyBlockCount_lower_bound,
       ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.ramseyBlockCount_information_lower_bound,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.constraintDual_attained,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.constraintDual_attained_support,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.realDual_maxProduct_norm,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.realDual_euclideanProduct_norm,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.maxProduct_graphDual_attained,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.euclideanProduct_graphDual_attained,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.spinDotFunctional_norm,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.spinGraphMap_norm_sq,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.spinAdaptiveGraph_dual_attained,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.spinParallelGraph_dual_attained,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.adaptive_spinDual_isLeast,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.variational_spinDual_isLeast,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.kraus_density_path_hasDerivAt,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.diagonalDephasingWithAncilla_apply,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.recoveredCoherence_hasDerivAt_frequency,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.taggedDecoderChannel_apply,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.taggedEncoderChannel_apply,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.decodedTagMatrix_encoded,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.taggedDecoderChannel_apply_encoded,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.recoveredLimitRamsey_information,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.ramseyState_hasDerivAt,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.recoveredRamsey_state_and_tangent_limit,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.recoveredRamsey_lower_of_uniform_bound,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.diagonalDephasingDensityWithAncilla_mat,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.reflectionLogicalDensityStep_mat,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.reflectionLogicalDensityStep_iterate_ramsey,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.reflectionLogicalRamsey_lower_of_uniform_info_bound,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.reflectionPhysicalRamseyPath_decoded,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.reflectionPhysicalRamseyPath_hasDerivAt,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.reflectionPhysicalRamseyPath_mat,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.reflectionPhysicalRamsey_lower_of_uniform_info_bound,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.reflectionPhysicalRamseyPath_eq_controlledOutput,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.reflectionPhysicalRamsey_le_adaptiveSup,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.spinGaussianAdaptiveInformation_le,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.spinGaussianAdaptiveInformation_ramsey,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.dephasingAdaptiveInformationValues_bddAbove,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.diagonalDephasingWithAncilla_reindex,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.exists_serial_dephasing_schedule,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.dephasingAdaptiveInformationValues_mul_mem,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.dephasingAdaptiveInformationValues_nonempty,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.dephasingAdaptiveInformation_sup_mul_le,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.spinGaussianAdaptiveInformation_ramseyBlocks,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.spinVariational_exists_maximizer,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.ramseyBlocks_exists_maximizer,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.spinGaussianAdaptiveInformation_ge_variational,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.unscaledVariational_sandwich,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.spinGaussianAdaptiveInformation_unscaled_bounds,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.spinGaussianAdaptiveInformation_short_time,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.raisedCosine_sum_sq,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.raisedCosine_neighbor_sum,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.raisedCosineVariance_lt,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.reindexFixedChannel_apply,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.controlWithSpectators_apply_product,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.controlWithSpectators_apply_blocks,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.physicalControlWithSpectators_apply_product,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.diagonalDephasingWithAncilla_apply_product,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.composeFixedChannel_apply,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.permutationFixedChannel_apply,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.isSLD_physical_reindex,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.sldInformation_physical_reindex,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.repeatedPhysicalInformation,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.repeatedPhysicalMatrix_hasDerivAt,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.spinGaussianAdaptive_information_le_box,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.spinGaussianSingleInterrogation_information_le_box,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.spinGaussian_fullGauge_infimum_eq_box,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.weightedPair_recoveryPairRate,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.recoveredCoherence_hasDerivAt_zero,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.scalar_recovery_power_limit,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.recoveredCoherence_power_limit,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.recoveredCoherence_derivative_power_limit,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.taggedRecoveryKraus_tracePreserving,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.taggedRecoveryControl_apply,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.decodedTagMatrix_diag,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.recoveryCodeReflection_unitary,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.reflectionRecovery_decoded_offdiag,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.reflectionLogicalStep_diag,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.reflectionRecoveryControl_apply_encoded,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.reflectionLogicalStep_iterate_offdiag,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.reflectionRecoveryControl_iterate_encoded,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.sum_spinProductWeight,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.spinProductProbe_norm,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.spinProductProbe_projectedSignal,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.spinProductProbe_projectedJump,
       ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.fullDiagonalGauge_dominates_reduced,
       ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.reducedDiagonalGauge_realized,
       ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.diagonalGauge_infimum_eq,
@@ -559,6 +1271,7 @@ run_cmd do
       ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.localized_block_scalar,
       ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.variational_constant_row_sum,
       ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.staggered_corollary_matrices,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.sld_information_le_of_pointwise_limit,
       ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.sld_variational,
       ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.sld_information_unique,
       ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.sld_information_convex,

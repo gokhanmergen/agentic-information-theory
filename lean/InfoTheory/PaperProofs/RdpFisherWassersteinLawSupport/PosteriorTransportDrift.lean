@@ -17,7 +17,7 @@ noncomputable section
 
 variable {d : ℕ}
 
-private theorem squared_transport_cost_finite_of_coupling {Ω : Type*} [MeasurableSpace Ω]
+theorem squared_transport_cost_finite_of_coupling {Ω : Type*} [MeasurableSpace Ω]
     (μ : Measure Ω) [IsProbabilityMeasure μ] (X Y : Ω → Fin d → ℝ)
     (hX : Measurable X) (hY : Measurable Y)
     (hcost : Integrable (fun z => squaredError (X z) (Y z)) μ) :
