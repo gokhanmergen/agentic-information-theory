@@ -849,7 +849,7 @@ wrongly entered first test.
 \end{IEEEproof}
 
 \begin{remark}[Finite-Moment Robustness and Rank-$1$ Noise, not formally verified]
-Notice that the converse~\eqref{eq:part2_lb} uses only finite third moments $\E_i[|Z_{ij}^a|^3] < \infty$. Under finite $p$-th moments ($p > 2$) without finite MGFs, replacing the logarithmic margin $\gamma(u) = C\sqrt{u\ln u}$ with a polynomial margin $C u^{\frac{1}{2}+\beta}$ (any $\beta > 0$) still achieves $O(\ln\ln\ln(1/\alpha))$ excess cost (with constant larger by $(1 - 2\beta)^{-1}$). Furthermore,~\eqref{eq:transverse_2x2} reveals that even a \emph{one-dimensional} Gaussian sensor $Y_t \sim \mathcal{N}(\mu_i^{(a)}, 1)$ (whose $2 \times 2$ LLR covariance matrix has rank~$1$) satisfies $\sigma_{2|1}^2 > 0$ and $\sigma_{1|2}^2 > 0$ automatically whenever $\mu_1^{(a)} \neq \mu_2^{(a)}$ and $\mu_1^{(a)}, \mu_2^{(a)} \neq \mu_0^{(a)}$, because the noise vector $(\mu_1 - \mu_0, \mu_2 - \mu_0)$ is never parallel to the quadratic KL drift vector $(\frac{1}{2}(\mu_1-\mu_0)^2, \frac{1}{2}(\mu_2-\mu_0)^2)$.
+Notice that the converse~\eqref{eq:part2_lb} uses only finite third moments $\E_i[|Z_{ij}^a|^3] < \infty$. Under finite $p$-th moments ($p > 2$) without finite MGFs, replacing the logarithmic margin $\gamma(u) = C\sqrt{u\ln u}$ with a polynomial margin $C u^{\frac{1}{2}+\beta}$, where $0<\beta<1/2$, gives a contracting deterministic scale recursion with stage-count factor $(1 - 2\beta)^{-1}$. Extending the excess-cost estimate to these moment assumptions also requires control of abort costs and terminal deviations. Furthermore,~\eqref{eq:transverse_2x2} reveals that even a \emph{one-dimensional} Gaussian sensor $Y_t \sim \mathcal{N}(\mu_i^{(a)}, 1)$ (whose $2 \times 2$ LLR covariance matrix has rank~$1$) satisfies $\sigma_{2|1}^2 > 0$ and $\sigma_{1|2}^2 > 0$ automatically whenever $\mu_1^{(a)} \neq \mu_2^{(a)}$ and $\mu_1^{(a)}, \mu_2^{(a)} \neq \mu_0^{(a)}$, because the noise vector $(\mu_1 - \mu_0, \mu_2 - \mu_0)$ is never parallel to the quadratic KL drift vector $(\frac{1}{2}(\mu_1-\mu_0)^2, \frac{1}{2}(\mu_2-\mu_0)^2)$.
 \end{remark}
 
 \begin{remark}[Formal verification]
@@ -859,9 +859,10 @@ proof uses the cited Berry--Esseen theorem. Lean also verifies the
 macroscopic limit in Theorem~\ref{thm:part1}, including the converse
 for arbitrary causal policies and an attaining sequence of measurable
 adaptive traversals with one fresh finite fallback batch. For the
-fixed-cost regime, Lean checks the deterministic graph peeling and
-cycle-cost bound, the outside-support noise estimate, and the Phase~A
-landing bound. The operational switching limits in
+fixed-cost regime, Lean checks the stopped observation law and
+one-epoch probability bounds, the graph and switching-cost estimates,
+the Phase~A landing estimate, and the cleanup tail and overshoot
+bounds. The operational switching limits in
 Theorems~\ref{thm:part2} and~\ref{thm:exact_const} await formal verification.
 \end{remark}
 
