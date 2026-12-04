@@ -554,6 +554,7 @@ PAPER_DIR = ROOT / "paper"
 # problems whose Markdown mentions `paper/<slug>`.
 PAPER_PROBLEMS = {
     "active-testing-switching-duality": ["distributed-hypothesis-testing-exponent", "noisy-interactive-communication-rate", "minimax-kl-large-alphabet"],
+    "bayes-predictive-kl-inconsistency": ["bayes-predictive-kl-consistency"],
     "bs-zic-capacity": ["binary-symmetric-z-interference-channel"],
     "cantor-mmse-midpoint-disproof": ["mmse-dimension-single-crossing"],
     "cascade-rate-distortion": ["cascade-rate-distortion-side-info"],
