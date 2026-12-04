@@ -1179,3 +1179,55 @@ umbrella and `RecoverySchedule`, `RecoveryEntangledMemory`,
 and `RaisedCosineLimit`. The guard and all 236 explicit axiom reports
 were standard-only. The isolated site build and all 169
 frozen-statement locks passed.
+
+### Exact protected-memory product and operational variational transfer
+
+| Numbered result | Current Lean coverage | Verdict |
+|---|---|---|
+| Lemma 1 | `stinespringMUseAdaptive_information_le`, `parallelChannelWithAncilla_information_le`. | MATCH |
+| Theorem 1 | Parts (a) and (b), the attained integer-block branch, and the short-time ratio are verified. Part (c) has the exact physical bit-string product, its differentiated logical limit, the operational bound for every Hermitian variational trial on that limit, and the exact binomial Dicke ladder coefficient. The optimized raised-cosine trial and long-time ratio remain. | NONE |
+| Proposition 1 | Row-sum and scalar reductions verified. Invariant-block reduction and spectral comparison remain. | NONE |
+| Theorem 2 | Zero-amplitude criterion verified. Operator distance, multi-axis recovery and QFI bounds remain. | NONE |
+| Corollary 1 | Staggered covariance verified. The criterion and achievability use Theorem 2. | NONE |
+| Proposition 2 | Congruence kernel, line projection, box optimum and QFI coefficient remain. | NONE |
+
+`reflectionMemorySchedule_apply_logical` identifies the physical
+finite output in the original bit-string basis. The selected logical
+bit occupies the active tag and the remaining finite dimensions are
+retained as noiseless spectators. Repeating each slot contributes its
+correct conjugate coherence power to every bit-string matrix entry.
+The entrywise product and its derivative converge to the same
+frequency-rotating logical dephasing matrix from the finite spin
+moments. The exact exponent and attenuation are identified for every
+frequency, including the stated coefficient $-2\Gamma\tau$ per
+changed bit.
+
+`squeezedMemoryObjective_le_adaptiveSup` takes any normalized
+positive semidefinite memory input and any fixed Hermitian observable.
+It proves that its limiting variational objective is bounded by the
+operational supremum at the same frequency and total physical time.
+The argument pulls the decoder through the finite tangent, applies
+SLD data processing to the retained physical output, and passes the
+fixed observable through the entrywise state and derivative limits.
+This transfer requires no rank condition on the limiting state.
+
+The exact collective X ladder coefficient between shells $k$ and
+$k+1$ is $\sqrt{(K-k)(k+1)}/2$ in both directions, and nonadjacent
+shell entries vanish. The coefficient uses the adjacent binomial
+shell sizes and the number of eligible one-site flips. No literature
+premise was added.
+
+**Updated remaining effort.** Theorem 1 needs approximately 330–760
+Lean lines, and the paper as a whole approximately 3,080–5,360. The
+remaining squeezed-branch calculation evaluates the X tridiagonal
+matrix in the prepared cosine envelope, evaluates the Y second
+moment in the same state, and optimizes the Hermitian trial. The
+long-time ratio then uses Gram range and nullspace gauge choices.
+
+**Verification.** `lake build InfoTheory.PaperProofs.CorrelatedQuantumMetrology`
+completed 6,897 jobs. Gated `lake env leanchecker` exited zero for the
+umbrella and `SLD`, `SLDLimit`, `RecoverySchedule`,
+`SqueezedPhysicalMemory`, `SqueezedMemoryLimit`,
+`SqueezedOperationalMemory`, and `SqueezedDickeLadder`. All 254
+explicit axiom reports and the guard were standard-only. The
+isolated site build and all 169 frozen-statement locks passed.
