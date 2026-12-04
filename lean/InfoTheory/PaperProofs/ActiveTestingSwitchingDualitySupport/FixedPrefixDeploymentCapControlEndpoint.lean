@@ -93,7 +93,7 @@ theorem eventually_launchPrefix_stops_before_cap
       (∀ k < N, (B.launchProbeActions q L).length ≤ k → k < e ∨ f ≤ k →
         ∀ a : B.support, B.launchAction start st q L k ω = a.val →
           0 < B.launchCoordinate start st q L a k ω) →
-      (∀ a : B.support, a.val ∈ st.core →
+      (e < N → ∀ a : B.support, a.val ∈ st.core →
         B.launchCoordinate start st q L a e ω ≤ d*L+2*(ε*L)+u) →
       (∀ k < f-e, B.launchAction start st q L (e+k) ω =
         listedSchedule start.val st.core (k%st.core.length)) →

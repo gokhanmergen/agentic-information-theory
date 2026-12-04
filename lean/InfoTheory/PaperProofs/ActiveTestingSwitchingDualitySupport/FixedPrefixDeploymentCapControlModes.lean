@@ -248,7 +248,7 @@ theorem eventually_launchPrefix_stops_before_cap_of_stage
         (B.launchReplay start st q L k ω).1 = .stage l j n →
         ∀ a : B.support, B.launchAction start st q L k ω = a.val →
           0 < B.launchCoordinate start st q L a k ω) →
-      (∀ a : B.support, a.val ∈ st.core →
+      (e < N → ∀ a : B.support, a.val ∈ st.core →
         B.launchCoordinate start st q L a e ω ≤ d*L+2*(ε*L)+u) →
       N < B.launchCap L := by
   filter_upwards [B.eventually_launchPrefix_stops_before_cap_of_cleanup_clock start hq hQ r hε hd hu hSlack] with L hL

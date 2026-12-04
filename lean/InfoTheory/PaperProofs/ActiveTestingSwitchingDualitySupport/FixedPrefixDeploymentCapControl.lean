@@ -46,7 +46,7 @@ theorem launchDuration_le_of_good
     (hOutside : ∀ k < N, (B.launchProbeActions q L).length ≤ k → k < e ∨ f ≤ k →
       ∀ a : B.support, B.launchAction start st q L k ω = a.val →
         0 < B.launchCoordinate start st q L a k ω)
-    (hEntry : ∀ a : B.support, a.val ∈ st.core → B.launchCoordinate start st q L a e ω ≤ M₀)
+    (hEntry : e < N → ∀ a : B.support, a.val ∈ st.core → B.launchCoordinate start st q L a e ω ≤ M₀)
     (hSchedule : ∀ k < f-e, B.launchAction start st q L (e+k) ω =
       listedSchedule start.val st.core (k%st.core.length))
     (hContinue : ∀ k : ℕ, 0 < k → st.core.length*k < f-e →
@@ -96,7 +96,7 @@ theorem launchDuration_le_of_good
       have h0 := hIdent a e
       have hU0 := (abs_le.mp (hU a (hef.trans hfN))).1
       have hUk := (abs_le.mp (hU a (by omega : e+st.core.length*k ≤ N))).2
-      have hM₀ : θ a e ≤ M₀ := hEntry a haCore
+      have hM₀ : θ a e ≤ M₀ := hEntry (by omega) a haCore
       have hPos' : 0 < θ a (e+st.core.length*k) := hPos
       linarith only [hReal,h1,h0,hU0,hUk,hM₀,hPos']
   have hCount := fixedCleanup_partition_counts act B.support e f N hef hfN (fun k _ =>

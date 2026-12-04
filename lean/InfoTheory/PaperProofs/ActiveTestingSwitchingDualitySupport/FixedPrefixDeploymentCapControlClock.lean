@@ -105,7 +105,7 @@ theorem eventually_launchPrefix_stops_before_cap_of_cleanup_clock
       (∀ k < N, (B.launchProbeActions q L).length ≤ k → k < e ∨ f ≤ k →
         ∀ a : B.support, B.launchAction start st q L k ω = a.val →
           0 < B.launchCoordinate start st q L a k ω) →
-      (∀ a : B.support, a.val ∈ st.core →
+      (e < N → ∀ a : B.support, a.val ∈ st.core →
         B.launchCoordinate start st q L a e ω ≤ d*L+2*(ε*L)+u) →
       N < B.launchCap L := by
   filter_upwards [B.eventually_launchPrefix_stops_before_cap start hq hQ r hε hd hu hSlack] with L hL
