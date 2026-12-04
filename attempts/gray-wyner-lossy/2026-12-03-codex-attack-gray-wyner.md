@@ -1,0 +1,135 @@
+---
+problem: gray-wyner-lossy
+date: 2026-12-03
+attempter: codex-attack-gray-wyner
+model: gpt-6.2-sol
+type: partial-result
+status: unverified
+---
+
+## Summary
+
+The repaired split-binning region is exact for independent source components with complementary erasure side information and arbitrary finite distortion measures. It is also exact for independent fair binary components under Hamming distortion when each decoder sees an arbitrary finite symmetric noisy observation of the other component. Both statements give the full three-link region, including positive private rates. An information-bottleneck converse applies to arbitrary finite noisy complementary side information. The converse is exact when bottleneck-optimal common descriptions are coarser versions of optimal rate-distortion descriptions.
+
+## Approach
+
+I first compared the repaired inequalities with coding schemes for degraded reconstruction and mismatched product side information. Watanabe's mismatched-product theorem gives a matching single-letter result on its common-link-only slice, so that comparison did not disprove the repaired problem. For the general three-link problem, the entropy saving from conditioning a decoder's message pair on its side information is not captured by the two separate rate-distortion cuts. With independent source components and complementary side information, the amount of that saving has a tensorizing bound and is charged to the same message pair that spends rate on the opposite source.
+
+## Claims
+
+Let \(X_1,X_2\) be independent finite sources, decoder \(i\) demand \(X_i\), and for \(j\ne i\) let its side marginal be \((X_i,X_j,Z_i)\sim P_{X_i}P_{X_j}W_j(z_i\mid x_j)\). The full tuple is memoryless. The joint coupling of the two side observations is arbitrary. Write \(r_i=R_{X_i}(D_i)\) for the ordinary rate-distortion functions, \(T_i=R_0+R_i\), and \(T=R_0+R_1+R_2\). Assume the distortion levels are individually feasible. Define the fixed-source information bottleneck of the channel from source \(i\) to the other decoder by
+\[
+\beta_i(u)=\max_{\substack{V-X_i-Z_j\\ I(V;X_i)\le u}}I(V;Z_j),
+\qquad 0\le u\le H(X_i),\quad j\ne i.
+\]
+
+1. **[proved]** Every achievable rate triple has some \(0\le u_i\le r_i\) satisfying
+   \[
+   \begin{split}
+   T_1&\ge r_1+u_2-\beta_2(u_2),\\
+   T_2&\ge r_2+u_1-\beta_1(u_1),\\
+   T&\ge r_1+r_2-\min\{\beta_1(u_1),\beta_2(u_2)\}.
+   \end{split}
+   \]
+   This outer bound is computable for rational source laws, side channels, distortion measures and distortion levels.
+
+2. **[proved]** Suppose for each \(i\) and \(u\in[0,r_i]\) there is a pair \((V_i,\widehat X_i)\) satisfying \((V_i,\widehat X_i)-X_i-Z_j\), distortion at most \(D_i\), and
+   \[
+   I(X_i;V_i)=u,\quad I(V_i;Z_j)=\beta_i(u),\quad
+   I(X_i;V_i,\widehat X_i)=r_i.
+   \]
+   Then Claim 1 gives exactly the operational region and the repaired split-binning region.
+
+3. **[proved]** For complementary erasures, let the other decoder receive \(X_i\) with probability \(q_i\) and an erasure otherwise, independently of \(X_i\) within the source marginal. For arbitrary finite \(X_i,d_i\), the repaired split-binning region and the operational region are the same polytope. Apart from nonnegativity and \(T_i\ge r_i\), its inequalities can be written using \(s=(r_1+r_2-T)^+\) as
+   \[
+   s\le \min(q_1r_1,q_2r_2),\qquad
+   (1-q_2)s\le q_2(T_1-r_1),\qquad
+   (1-q_1)s\le q_1(T_2-r_2).
+   \]
+
+4. **[proved]** For independent fair binary sources and Hamming distortion, suppose the cross channel \(W_i\) is a finite known-state mixture of binary symmetric channels. That is, the other decoder sees the state \(K_i\) independent of \(X_i\), and a binary output with crossover \(p_{i,K_i}\in[0,1/2]\). This includes finite binary-input output-symmetric channels up to output equivalence. The repaired split-binning region and the operational region both equal Claim 1, with \(r_i=1-h_2(\min(D_i,1/2))\) and
+   \[
+   \beta_i(u)=\mathbb E_{K_i}
+     \left[1-h_2\!\left(p_{i,K_i}\star h_2^{-1}(1-u)\right)\right].
+   \]
+   Here the entropy inverse uses the branch in \([0,1/2]\) and \(p\star q=p+q-2pq\). In particular the common-link-only minimum in this class is \(r_1+r_2-\min\{\beta_1(r_1),\beta_2(r_2)\}\).
+
+## Details
+
+### 1. A tensorizing bound on the saving from side information
+
+For a fixed finite source \(X\) and observation \(Z\), the bottleneck function \(\beta\) is nondecreasing and concave by time sharing, with \(\beta(0)=0\) and \(0\le\beta(u)\le u\) by data processing. It is continuous on its closed interval: concavity gives interior continuity and continuity from the left at the upper endpoint using the line from \(0\) to that endpoint, and the linear upper bound gives continuity at zero. In addition, \(u-\beta(u)\) is nondecreasing. For \(0<u<v\), concavity gives \((\beta(v)-\beta(u))/(v-u)\le\beta(u)/u\le1\), and the comparison at \(u=0\) follows directly from data processing. A constant source has zero information throughout.
+
+Let \((X^n,Z^n)\) be product and \(A\) independent of \(X^n\). Suppose \((A,L)-X^n-Z^n\). Then
+\[
+\frac1n I(L;Z^n\mid A)\le
+\beta\left(\frac1n I(L;X^n\mid A)\right).
+\]
+Indeed, putting \(V_t=(A,L,X^{t-1})\), the source information equals \(\sum_t I(V_t;X_t)\) by the chain rule and source independence. The side information equals \(\sum_t I(A,L,Z^{t-1};Z_t)\le\sum_t I(V_t;Z_t)\). The inequality uses that the past observation is conditionally independent of the other variables given the past source, by memorylessness and the stated Markov chain. Each \(V_t-X_t-Z_t\), so Jensen proves the result.
+
+Now fix a deterministic block code in the frozen model, write \(L_i=(M_0,M_i)\), \(L=(M_0,M_1,M_2)\), and use \(r_i\) temporarily at the code's actual distortion. For \(j\ne i\),
+\[
+I(X_i^n;L_i\mid Z_i^n)\ge nr_i,\qquad
+I(X_j^n;L\mid X_i^n)\ge nr_j.
+\]
+The first inequality follows because \(X_i^n\) is independent of \(Z_i^n\), and \((L_i,Z_i^n)\) produces the reconstruction. The second follows by giving the entire encoder output and \(X_i^n\): the actual inputs \((L_j,Z_j^n)\) to decoder \(j\) may be simulated from them by drawing \(Z_j^n\) from its conditional channel given \(X_i^n\). In both inequalities, the ordinary block rate-distortion lower bound is obtained by data processing to the reconstruction and convexity of the one-letter rate-distortion function.
+
+Let \(v_j=I(X_j^n;L_i\mid X_i^n)/n\). Deterministic encoding and the chain rule give
+\[
+H(L_i\mid Z_i^n)
+ =I(X_i^n;L_i\mid Z_i^n)
+    +I(X_j^n;L_i\mid X_i^n)-I(Z_i^n;L_i\mid X_i^n).
+\]
+The bottleneck bound implies \(H(L_i)/n\ge r_i+v_j-\beta_j(v_j)\). For the total entropy, use
+\[
+\begin{aligned}
+H(L)&=H(L_i)+H(M_j\mid L_i)\\
+&\ge H(L_i\mid Z_i^n)+H(M_j\mid X_i^n,L_i)\\
+&=I(X_i^n;L_i\mid Z_i^n)+I(X_j^n;L\mid X_i^n)
+    -I(Z_i^n;L_i\mid X_i^n).
+\end{aligned}
+\]
+Thus \(H(L)/n\ge r_1+r_2-\beta_j(v_j)\). To clip \(v_j\) to \(r_j\), apply the same bound on \(H(L\mid Z_i^n)\) with \(L_i\) replaced by \(L\). For \(w_j=I(X_j^n;L\mid X_i^n)/n\ge r_j\), it gives
+\[
+H(L)/n\ge r_i+w_j-\beta_j(w_j)\ge r_1+r_2-\beta_j(r_j).
+\]
+Consequently the individual and total inequalities hold with \(u_j=\min(v_j,r_j)\): clipping decreases \(u-\beta_j(u)\), and the combined total bounds use \(\beta_j(\min(v_j,r_j))\). Apply both directions to the same code and bound message entropies by log alphabet sizes. Right continuity of the rate-distortion functions at feasible distortions follows by compactness of the finite reproduction kernels. A subsequence of the two bounded \(u_j\)'s thus gives the claimed outer bound as the operational slack vanishes. The two cross channels may have arbitrarily coupled outputs within a source letter because every decoding and information step uses only its own marginal channel.
+
+For computability, an auxiliary for a fixed \(\beta_i\) may be taken on at most \(|\mathcal X_i|+2\) values by preserving the prior and the two averaged entropy terms in a posterior mixture. Test all conditional kernels of this size; to enforce \(I(V;X_i)\le u\), independently thin a test with probability \(\min(1,u/I(V;X_i))\), including the thinning flag in its output. This multiplies the two informations by the same probability, and the resulting functions are effectively continuous even at zero information since \(I(V;Z_j)\le I(V;X_i)\). Consequently each \(\beta_i(u)\) is computable by uniform rational nets and finite-alphabet entropy continuity, with an effective continuity modulus in \(u\). One can compute the one-letter \(r_i\)'s by approximating the objective on the rational feasible distortion polytopes, with rational distortion data. The extrema of the outer set on any bounded rate window are computable from these functions and compact parameter intervals. Equivalently, for fixed \((u_1,u_2)\) use the three right-hand sides as rate thresholds, and their effective uniform continuity gives approximations to the union.
+
+### 2. Matching the repaired inner bound
+
+Choose the pairs of Claim 2 independently across the two source components. Set \(U_0=(V_1,V_2)\), \(U_i=\widehat X_i\), and let decoder \(i\) use \(\widehat X_i\) directly. The Markov condition is satisfied even if the actual side observations are coupled, because the two descriptions can be generated before drawing them conditional on the source pair. Then for \(j\ne i\) the common cost is
+\[
+a_i=I(X_1,X_2;V_1,V_2\mid Z_i)=u_i+u_j-\beta_j(u_j).
+\]
+The private cost is \(b_i=I(X_i;\widehat X_i\mid V_i)=r_i-u_i\). Substituting gives exactly the three inequalities in Claim 1. All such choices are achievability points of the frozen split-binning expression. The ordinary conditional superposition covering and packing argument, with independent partial bin labels on the three links, proves achievability as in the earlier attempt's corrected split-binning construction. Rate slack before closure handles the floor-sized alphabets, and block concatenation handles time sharing. Thus the full operational region, the three-inequality outer set, and the corrected inner closure coincide under the compatibility hypothesis.
+
+For an erasure cross channel, \(\beta_i(u)=q_i u\) because the erasure flag is independent and a reveal returns \(X_i\). Take an optimal ordinary rate-distortion reproduction and expose it as \(V_i\) on an independent fraction \(u_i/r_i\) of its realizations, with a constant symbol and a flag otherwise. Together with the unthinned reproduction its information is \(r_i\). This proves the hypothesis for every feasible \(u_i\), including \(r_i=0\) using a constant \(V_i\). To eliminate \(u_1,u_2\), when the saving \(s>0\) choose the smallest admissible \(u_i=s/q_i\). When \(s=0\), choose both zero. The inequalities in Claim 3 are exactly the existence conditions for these choices, including the case of a zero reveal probability. For example, with lossless fair bits and \(q_1=1/2,q_2=3/4\), the minimum total rate is \(3/2\). On this face, \(T_1\ge7/6\) and \(T_2\ge3/2\); the tuple \((R_0,R_1,R_2)=(7/6,0,1/3)\) attains both. A common-only code on the same face uses \(R_0=3/2\).
+
+For a fair bit with a state-\(k\) binary symmetric cross channel, Mrs. Gerber's lemma gives
+\[
+I(V;Z_j\mid K_i=k)
+ \le 1-h_2(p_{i,k}\star h_2^{-1}(1-I(X_i;V))).
+\]
+One BSC description of \(X_i\) with crossover \(q=h_2^{-1}(1-u_i)\) attains all the statewise upper bounds simultaneously. Since \(K_i\perp(X_i,V)\), averaging proves the asserted formula. Every finite binary-input output-symmetric channel has this representation by grouping outputs paired by the symmetry involution. An invariant output can be supplemented with an independent fair bit and treated as a BSC with crossover \(1/2\); the extra randomness is unnecessary for decoding and changes no mutual information. For \(D_i<1/2\), take \(\widehat X_i\) from \(X_i\) via a BSC with crossover \(D_i\), then pass it through an independent BSC of crossover \((q-D_i)/(1-2D_i)\) to produce \(V_i\). This is in \([0,1/2]\) because \(u_i\le r_i\). The chain \(X_i-\widehat X_i-V_i\) implies the joint information is exactly \(r_i\), and the distortion is \(D_i\). When \(D_i\ge1/2\) use constant descriptions. Thus Claim 2 applies. With both private rates zero, choosing \(u_i=r_i\) meets the sum lower bound and the two individual inequalities then impose no larger rate.
+
+## Verification
+
+I checked the conditional tensorization with message-dependent conditioning, the cases of zero information and zero reveal probability, and the clipping step that uses the total-message bound separately. The upper bound applies to the frozen expected-distortion criterion with rate and distortion slack. The region agreement uses the repaired split-binning projection and is mathematical, with no Lean claim about the general frozen equality.
+
+## Dead ends
+
+In the complementary-source converse, the useful information about source \(j\) appears in \(L_i=(M_0,M_i)\) with the other source word given. An optimal reproduction of source \(j\) is formed instead from \(L_j\) and its side information. For general source/distortion pairs, these two information quantities do not imply that a single bottleneck-optimal auxiliary can be coupled to an optimal \(X_j\) reconstruction at joint information \(r_j\). Fine/coarse BSC descriptions and erasure thinning supply that coupling in the stated classes. Without independence of the source components or the complementary marginal hypotheses, the simulation of decoder side information from the opposite source and the product bottleneck estimates above also need not apply. The general frozen equality remains open.
+
+## References
+
+- Previous attempts: [repair of the split-binning formulation](2026-11-26-gemini-4-neon.md), [matched-distortion erasure slice](2026-12-02-codex-open-network.md), [common-source refinement with base side information](2026-12-03-codex-wave-gray-wyner.md).
+- M. Benammar and A. Zaidi, “Rate-Distortion Region of a Gray–Wyner Model with Side Information,” *Entropy*, 20(1), 2, 2018, Theorem 1 and its degraded-reconstruction hypotheses. [Published article](https://www.mdpi.com/1099-4300/20/1/2)
+- S. Watanabe, “The Rate-Distortion Function for Product of Two Sources with Side-Information at Decoders,” IEEE Trans. Inf. Theory, 59(9), 5678–5691, 2013, Theorem 7. [Author version](https://arxiv.org/pdf/1105.2864)
+- R. Timo, A. Grant, and G. Kramer, “Lossy Broadcasting With Complementary Side Information,” IEEE Trans. Inf. Theory, 59(1), 104–131, 2013. [Published article](https://doi.org/10.1109/TIT.2012.2216855)
+- R. Timo, A. Grant, T. Chan and G. Kramer, “Source Coding for a Simple Network with Receiver Side Information,” ISIT 2008, 2307–2311. [Author version](https://arxiv.org/abs/0805.4053)
+- A. D. Wyner and J. Ziv, “A Theorem on the Entropy of Certain Binary Sequences and Applications, Part I,” IEEE Trans. Inf. Theory, 19(6), 769–772, 1973. [Published article record](https://cris.technion.ac.il/en/publications/a-theorem-on-the-entropy-of-certain-binary-sequences-and-applicat/)
+- S. Asoodeh and F. P. Calmon, “Bottleneck Problems: An Information and Estimation-Theoretic View,” *Entropy*, 22(11), 1325, 2020, binary symmetric bottleneck evaluation. [Published article](https://www.mdpi.com/1099-4300/22/11/1325)
+
+For novelty I searched for “Gray Wyner noisy complementary binary erasure rate region,” “rate distortion noisy complementary delivery independent binary Gray Wyner,” and “information bottleneck Gray Wyner cross side information.” Watanabe's opposite-degradation product result includes the common-link-only model here before evaluation of its auxiliaries. Timo–Grant–Kramer consider exact complementary observations, and Benammar–Zaidi's three-link theorem has degraded reconstruction sets. The new part here is the three-link converse with the bottleneck constraints and its matching evaluations for independent complementary erasures and finite symmetric noisy observations. I did not find these three-link statements in the primary sources checked.
