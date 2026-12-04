@@ -1110,3 +1110,64 @@ guard passed, and all 136 `#print axioms` reports listed only
 The frozen-statement check passed for 169 files. Tectonic compiled
 `main.tex` with zero errors, undefined references or citations, and
 overfull boxes. An isolated site build also passed.
+
+### Exact one-dimensional Gibbs barycenter
+
+The scalar part of Theorem 4 is now formalized. The hypothesis uses the
+actual regular conditional source law of the reconstruction. Its common
+support and the almost-everywhere pairwise ratio are the conditions in the
+manuscript. Fubini's theorem chooses a reference posterior. Lean proves that
+positive exponential tilts invert and compose, and that positive-slope
+tilting strictly increases the finite first moment of a non-degenerate
+law. The reference posterior therefore gives strict monotonicity on a
+single set of full reconstruction measure. A separate proof verifies
+monotonicity of the support of the resulting posterior and transport
+coupling. Its true quadratic optimality and the stationarity equation
+yield the exact interpolating law.
+
+The earlier wording of Theorem 4 implied strict monotonicity at every
+real reproduction point, although the conditional distribution is
+defined up to null sets and its Gibbs ratio holds almost everywhere.
+The revised statement explicitly specifies a strictly increasing
+version on a set of full reconstruction measure. The exact
+interpolation conclusion is unchanged.
+
+| Result | Lean theorem or verified part | Status |
+|---|---|---|
+| Lemma 1 · Gaussian smoothing and identities | `forwardGaussian_smoothing_paper` | MATCH |
+| Lemma 2 · Short-time transport | `exists_forwardGaussian_optimal_maps`, `forwardGaussian_transport_paper` | MATCH |
+| Lemma 3 · Information–transport identity | `information_transport_identity` | MATCH |
+| Lemma 4 · Compact smooth gradient approximation | `compact_score_gradient_approximation` | MATCH |
+| Lemma 5 · Universal MMSE drift | `sobolev_posterior_drift` | MATCH |
+| Theorem 1 · Forward Gaussian gap | `forwardGaussian_slb_paper` | MATCH |
+| Theorem 2 · High-rate law | `universal_fisher_wasserstein_overhead`, `universal_fisher_wasserstein_endpoints`, `near_optimal_unconstrained_drift` | MATCH |
+| Corollary 1 · Gaussian minimality | `gaussian_minimal_high_rate_overhead`, `gaussianReference_regular` | MATCH |
+| Theorem 3 · Geodesic localization | No complete Lean theorem yet | NONE |
+| Theorem 4 · Barycenter stationarity | `rdp_lagrangian_barycenter_stationarity`, `rdp_scalar_gibbs_barycenter` | MATCH |
+
+#### Cited hypotheses audit
+
+The prior seven audited inputs are unchanged. This proof adds only the
+following published characterization.
+
+| Hypothesis | Published source | Faithful? | Action |
+|---|---|---|---|
+| `SantambrogioQuadraticMonotoneSupport` | F. Santambrogio, *Optimal Transport for Applied Mathematicians*, Birkhäuser, 2015, Lemma 2.8 and Theorem 2.9, condition (2.2), doi:10.1007/978-3-319-20828-2. [Author copy, pp. 56–57](https://math.univ-lyon1.fr/~santambrogio/OTAM-cvgmt.pdf) | Yes. Strict convexity holds for the squared cost. The same finite optimal value is explicit. The comparison is on the topological support of the actual probability plan, with the real line reindexed by the one-coordinate product. | Kept. Monotonicity of the actual Gibbs posterior and the monotone support of the constructed plan are proved in Lean. |
+
+**Remaining effort.** Theorem 3 is the only open row. Approximately
+700–1,400 lines of Lean including the transport-field support undergoing
+validation. The hardest remaining assembly uses both actual quadratic
+budgets to identify the normalized reproduction field and then
+applies the same compact-test identification to the two endpoint
+optimal maps.
+
+#### Verification
+
+`lake build InfoTheory.PaperProofs.RdpFisherWassersteinLaw` passed
+(6,853 jobs). Independent `lake env leanchecker` invocations passed for
+the umbrella and `RdpOneDimensionalBarycenter`,
+`RdpOneDimensionalTransport`, and `RdpPosteriorTilt`. The umbrella
+guard passed and the 141 `#print axioms` reports listed only the three
+standard axioms. The frozen-statement check passed for 169 files.
+Tectonic reported zero errors, undefined references or citations, and
+overfull boxes. The isolated site build passed.

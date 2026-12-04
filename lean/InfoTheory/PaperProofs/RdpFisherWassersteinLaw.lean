@@ -1,3 +1,4 @@
+import InfoTheory.PaperProofs.RdpFisherWassersteinLawSupport.RdpOneDimensionalBarycenter
 import InfoTheory.PaperProofs.RdpFisherWassersteinLawSupport.RdpBarycenterStationarity
 import InfoTheory.PaperProofs.RdpFisherWassersteinLawSupport.GaussianReferenceSource
 import InfoTheory.PaperProofs.RdpFisherWassersteinLawSupport.ForwardGaussianTransportBias
@@ -490,6 +491,11 @@ end InfoTheory.PaperProofs.RdpFisherWassersteinLaw
 
 run_cmd do
   for result in [
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.rdp_scalar_gibbs_barycenter,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.exponential_tilt_family_reference,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.mean_lt_of_strict_exponential_tilt,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.quadraticMap_monotoneOn_ae,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.comonotone_map_hasMonotoneLineSupport,
       ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.rdp_lagrangian_barycenter_stationarity,
       ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.gaussian_minimal_high_rate_overhead,
       ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.gaussianReference_regular,

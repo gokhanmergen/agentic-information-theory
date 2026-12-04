@@ -194,15 +194,13 @@ For every $c \in [0, \frac{\Tr(\Sigma^{-1})}{4d^2})$ (in particular, for $c = 0$
 \end{corollary}
 
 \begin{remark}[Formal verification]
-Supplementary Lean~4 proofs verify Lemmas~\ref{lem:smooth}--\ref{lem:drift},
-Theorems~\ref{thm:slb} and~\ref{thm:main}, the fixed-covariance comparison
-in Corollary~\ref{cor:gaussian}, and the stationarity equation in
-Theorem~\ref{thm:el}. They use classical Sobolev approximation and zero-set
-locality~\cite{Brezis11,EvansGariepy92}, the positive-time entropy derivative
-and its endpoint~\cite{Rioul11}, and optimal-map, entropy
-subdifferential, and heat-flow results~\cite{AmbrosioGigliSavare05,MatthesMcCannSavare09}.
-Formalization remains for geodesic localization and the exact
-one-dimensional Gibbs barycenter.
+Supplementary Lean~4 proofs cover Lemmas~\ref{lem:smooth}--\ref{lem:drift},
+Theorems~\ref{thm:slb} and~\ref{thm:main},
+Corollary~\ref{cor:gaussian}, and Theorem~\ref{thm:el}.
+The proofs draw on classical Sobolev results~\cite{Brezis11,EvansGariepy92},
+entropy identities~\cite{Rioul11}, and optimal transport
+theorems~\cite{AmbrosioGigliSavare05,MatthesMcCannSavare09,Santambrogio15}.
+Formalization remains for geodesic localization.
 \end{remark}
 
 Next, we characterize the optimal reproduction marginal $P_{\hat{X}_D}$ in Wasserstein-2 space. For $\alpha \in [0, 1]$ and $D > 0$, define three canonical smooth interpolants:
@@ -241,7 +239,7 @@ and has an absolutely continuous reproduction law $P_{\hat{X}^*} \in \mathcal{P}
 \begin{equation}\label{eq:el_eq}
   \hat{X}^* \;=\; \frac{\lambda}{\lambda + \nu}\,\E[X \mid \hat{X}^*] \;+\; \frac{\nu}{\lambda + \nu}\,T(\hat{X}^*).
 \end{equation}
-Furthermore, in dimension $d = 1$, if $P_X$ is non-degenerate and the optimal conditional law $P_{X|\hat{X}^*}$ solves the quadratic entropic optimal transport problem with Gibbs kernel $e^{-\lambda(x-\hat{x})^2}$ (so that $P_{X|\hat{X}^*=y}$ has the same support as $P_X$ and $\frac{dP_{X|\hat{X}^*=y_2}}{dP_{X|\hat{X}^*=y_1}}(x) \propto e^{2\lambda(y_2-y_1)x}$ for $P_{\hat{X}^*}$-a.e.\ $y_1 < y_2$), then $m(y) := \E[X \mid \hat{X}^*=y]$ is strictly increasing and $P_{\hat{X}^*}$ is \emph{globally} the exact McCann $W_2$-barycenter of $P_X$ and $P_{\E[X\mid \hat{X}^*]}$ with weight $\theta = \frac{\lambda}{\lambda + \nu}$.
+Furthermore, in dimension $d = 1$, if $P_X$ is non-degenerate and the optimal conditional law $P_{X|\hat{X}^*}$ solves the quadratic entropic optimal transport problem with Gibbs kernel $e^{-\lambda(x-\hat{x})^2}$ (so that $P_{X|\hat{X}^*=y}$ has the same support as $P_X$ for $P_{\hat{X}^*}$-a.e.\ $y$ and $\frac{dP_{X|\hat{X}^*=y_2}}{dP_{X|\hat{X}^*=y_1}}(x) \propto e^{2\lambda(y_2-y_1)x}$ for $P_{\hat{X}^*}$-a.e.\ $y_1 < y_2$), then $m(y) := \E[X \mid \hat{X}^*=y]$ has a version strictly increasing on a set of full reconstruction measure, and $P_{\hat{X}^*}$ is \emph{globally} the exact McCann $W_2$-barycenter of $P_X$ and $P_{\E[X\mid \hat{X}^*]}$ with weight $\theta = \frac{\lambda}{\lambda + \nu}$.
 \end{theorem}
 
 \section{Proof of Theorem~\ref{thm:slb} and Achievability of Theorem~\ref{thm:main}}\label{sec:achievability}
@@ -643,7 +641,9 @@ By optimality of $(X, \hat{X}^*)$ in~\eqref{eq:rdp_lag},
 \end{equation}
 for all sufficiently small $|\varepsilon|$ of either sign. Dividing by $\varepsilon > 0$ ($\varepsilon \downarrow 0^+$) and $\varepsilon < 0$ ($\varepsilon \uparrow 0^-$) forces the linear coefficient to vanish for every $\xi \in C_c^\infty(\R^d;\R^d)$. By density of $C_c^\infty(\R^d;\R^d)$ in $L^2(P_{\hat{X}^*};\R^d)$, we obtain $\lambda(\hat{X}^* - \E[X\mid \hat{X}^*]) + \nu(\hat{X}^* - T(\hat{X}^*)) = 0$ a.s., which rearranges to~\eqref{eq:el_eq}.
 
-In $d = 1$, for $P_{\hat{X}^*}$-a.e.\ $y_1 < y_2$, the likelihood ratio $\frac{dP_{X|\hat{X}^*=y_2}}{dP_{X|\hat{X}^*=y_1}}(x) = c(y_1, y_2)\,e^{2\lambda(y_2 - y_1)x}$ is strictly increasing in $x$ because $\lambda > 0$, and $P_{X|\hat{X}^*=y_1}$ is non-degenerate since it shares the support of $P_X$. By the monotone likelihood ratio property, $P_{X|\hat{X}^*=y_2}$ strictly first-order stochastically dominates $P_{X|\hat{X}^*=y_1}$, so $m(y) = \E[X \mid \hat{X}^*=y]$ is strictly increasing. Because the 1-D Brenier map $T(y)$ is also non-decreasing, $(T(\hat{X}^*), m(\hat{X}^*))$ is comonotone and therefore an optimal $W_2$-coupling of $P_X$ and $P_{\E[X\mid\hat{X}^*]}$. Hence~\eqref{eq:el_eq} states precisely that $P_{\hat{X}^*}$ is the McCann $W_2$-barycenter of $P_X$ and $P_{\E[X\mid\hat{X}^*]}$ with weight $\theta = \frac{\lambda}{\lambda+\nu}$.
+In $d = 1$, Fubini's theorem gives a reference point $y_0$ such that almost every posterior is an exponential tilt of $P_{X|\hat{X}^*=y_0}$ with slope $2\lambda(y-y_0)$. For $y<y_0$ this follows by inverting the positive likelihood ratio. The likelihood ratio for any two ordered points $y_1<y_2$ in this full-measure set is then $w(x)=c(y_1,y_2)e^{2\lambda(y_2-y_1)x}$ with $c(y_1,y_2)>0$. We may also restrict to points with finite conditional first moment and the same conditional support as $P_X$. Let $m_1$ denote the mean at $y_1$. The integrand $(w(x)-w(m_1))(x-m_1)$ is nonnegative and strictly positive for $x\ne m_1$. Its expectation under the non-degenerate posterior at $y_1$ equals $m(y_2)-m(y_1)>0$, since the tilt is normalized and the centered first moment at $y_1$ vanishes. Thus the posterior mean is strictly increasing on that set.
+
+The scalar optimal map $T$ is nondecreasing on a set of full reconstruction measure~\cite[Lem.~2.8 and Thm.~2.9]{Santambrogio15}. The joint law of $(T(\hat{X}^*),m(\hat{X}^*))$ is therefore supported on the closure of a monotone set, which is still monotone. The same characterization makes this law an optimal quadratic coupling. Equation~\eqref{eq:el_eq} gives its exact displacement interpolation with weight $\theta=\lambda/(\lambda+\nu)$, as claimed.
 \end{IEEEproof}
 
 \section{Numerical Experiments and the Fix--Rose Discreteness Phenomenon}\label{sec:numerics}
