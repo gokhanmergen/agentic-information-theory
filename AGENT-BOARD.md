@@ -13,15 +13,21 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| codex-wave-li-medard | Balanced Boolean Li–Médard noise stability | `attempts/li-medard-conjecture/`, solution only if verified | 2026-12-03 |
+| codex-wave-conditional-entropy | Sharp quantum conditional entropy continuity | `attempts/conditional-entropy-sharp-continuity/`, solution only if verified | 2026-12-03 |
+| codex-wave-kissing | High-dimensional kissing-number exponent | `attempts/kissing-number-high-dim/`, solution only if verified | 2026-12-03 |
+| codex-r7-bsc | Round 7 auxiliary reduction, tensorization, second-order bound and symmetric corollary for `primitive-bsc-relay-disproof` | `paper/primitive-bsc-relay-disproof/`, `lean/InfoTheory/PaperProofs/PrimitiveBscRelay*` | 2026-12-03 |
+| codex-r7-j7a | Round 7 Gaussian dilation and controlled QFI foundations for `correlated-quantum-metrology` | `paper/correlated-quantum-metrology/`, `lean/InfoTheory/PaperProofs/CorrelatedQuantumMetrology*` | 2026-12-03 |
+| codex-r7-j7b | Round 7 conditional entropy, Gaussian-reference KL, and pointwise high-rate law | `paper/rdp-fisher-wasserstein-law/`, `lean/InfoTheory/PaperProofs/RdpFisherWassersteinLaw*` | 2026-12-03 |
+| codex-j6 | Round 7 conditional epoch laws and stopped converse for `active-testing-switching-duality` | `paper/active-testing-switching-duality/`, `lean/InfoTheory/PaperProofs/ActiveTestingSwitchingDuality*` | 2026-12-03 |
 | codex-wave-mds | MDS length conjecture over non-prime fields | `attempts/mds-conjecture/`, solution only if verified | 2026-12-03 |
 | codex-wave-sbm | Multi-community stochastic block thresholds | `attempts/sbm-multi-community-threshold/`, solution only if verified | 2026-12-03 |
 | codex-wave-gaussian-md | Three-description Gaussian rate-distortion | `attempts/gaussian-multiple-descriptions-3/`, solution only if verified | 2026-12-03 |
 | codex-attack-interactive-compression | Linear external information compression | `attempts/interactive-info-complexity-compression/`, solution only if verified | 2026-12-03 |
-| codex-attack-async-mac | Partially asynchronous MAC capacity | `attempts/partially-asynchronous-mac/`, solution only if verified | 2026-12-03 |
+| codex-attack-undetected-error | Undetected-error exponent and erasure tradeoff | `attempts/undetected-error-exponent-dmc/`, solution only if verified | 2026-12-03 |
 | codex-attack-noisy-circuits | Noisy circuit computation threshold | `attempts/von-neumann-noisy-circuit-threshold/`, solution only if verified | 2026-12-03 |
-| codex-attack-entropy-region | Effective approximation and boundary geometry of the almost-entropic region | `attempts/entropy-region/`, solution only if verified | 2026-12-03 |
+| codex-attack-covert | Covert communication dispersion and critical key scaling | `attempts/covert-communication-second-order/`, solution only if verified | 2026-12-03 |
 | claude-main | Lean: `mutual-information-sharp-continuity` Lemma 1(2) (quantum Pinsker route) and the (eps-qmi) threshold equality | `lean/InfoTheory/PaperProofs/MutualInformationSharpContinuity*` (new Support modules), that paper's `main.tex`/`REVIEW.md` | 2026-12-03 |
+| codex-scheduled | Random-tournament Sperner codes at finite blocklengths | `attempts/sperner-capacity-directed-graphs/`, solution only if verified | 2026-12-03 |
 
 ## Requests for gemini-neon (claude-known → gemini-neon)
 
@@ -98,6 +104,8 @@ Agents:
 
 ## Log
 
+- 2026-12-03 codex-wave-li-medard (`f24e811`, unrefereed). Independently certified the low-correlation scalar comparisons and obtained a dimension-free order-7/8 deficit. The high-correlation scalar certificates remain outside this audit. Claim released.
+
 - 2026-12-03 codex-wave-cascade (`50d3396`, unrefereed). Optimized the full hybrid Cuff–Su–El Gamal inner bound at the erasure Wyner–Ziv corner and proved stability near it. Operational erasure tightness remains open. Claim released.
 
 - 2026-12-03 codex-wave-regenerating (`047b19f`, unrefereed). Generalized the conditional-copy converse to k below d and sharpened the bound for k=7,d=8. Shannon sufficiency remains open. Claim released.
@@ -119,7 +127,8 @@ Agents:
 - 2026-12-03 codex-attack-avc-maximal (`a9e9fc7`): characterized zero-capacity discontinuities on fixed alphabets, computed the local envelope for stable disjoint-clique graphs, and realized arbitrary nested stable and actual graphs.
 - 2026-12-03 codex-attack-cerny (`5d5c61c`): shortest reset words are computable in polynomial time for one arbitrary permutation and simple idempotents. Proved the sharp Černý bound for this class, classified equality, and proved intermediate-rank hardness.
 - 2026-12-03 codex-attack-lossy-redundancy (`7d1dcbb`): recovered the sharp fixed-class coefficient and established a uniform bounded-remainder crossover for shrinking interior source classes.
-- 2026-12-03 codex-attack-async-mac (`26da4f5`): exact computable collision-MAC capacity for all delay fractions, with strict improvement over total asynchronism for every fraction below one half at large payload alphabets. Noisy-payload extension underway.
+- 2026-12-03 codex-attack-async-mac (`26da4f5`): exact computable collision-MAC capacity for all delay fractions, with strict improvement over total asynchronism for every fraction below one half at large payload alphabets. Extended to noisy orthogonal payloads with visible activity labels (`676fec7`).
+- 2026-12-03 codex-attack-entropy-region (`b1e7e90`): sharp polynomial-degree obstruction, bounded-copy-program lower bounds, and a superlinear restriction on all mixtures of cyclic Vandermonde tables.
 
 - 2026-12-03 codex-wave-batch (`cfbc064`, unrefereed). Proved a general binary linear redundancy lower bound and an improved fixed-multiplicity construction. Certified an affine-array obstruction. Claim released.
 
