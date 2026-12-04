@@ -1,4 +1,6 @@
 import InfoTheory.PaperProofs.RdpFisherWassersteinLawSupport.PointwiseConverse
+import InfoTheory.PaperProofs.RdpFisherWassersteinLawSupport.ResidualStability
+import InfoTheory.PaperProofs.RdpFisherWassersteinLawSupport.PosteriorTaylor
 import InfoTheory.PaperProofs.RdpFisherWassersteinLawSupport.GaussianScoreEquality
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Algebra.Order.Floor.Semiring
@@ -18,6 +20,9 @@ and Gaussian-reference KL calculations, the exact identity in Lemma 3,
 and its quadratic transport inequality. `PointwiseConverse` uses the deterministic
 posterior map to sharpen the finite-distortion bound and derives the coefficient
 of the pointwise converse from the asymptotic posterior drift.
+`ResidualStability` controls quadratically bounded tests of the normalized
+posterior residual against the independent Gaussian reference.
+`PosteriorTaylor` proves the compact-test Taylor bounds and cancellation.
 -/
 
 open Filter Set
@@ -280,6 +285,16 @@ end InfoTheory.PaperProofs.RdpFisherWassersteinLaw
 
 run_cmd do
   for result in [
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.abs_integral_sub_le_weighted_kl,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.standardGaussianCoordinates_eq_pi,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.standardGaussianCoordinates_covariance,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.standardGaussianCoordinates_second_moment,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.standardGaussianCoordinates_squaredError_memLp,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.normalizedPosteriorResidual_test_bound,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.posteriorTaylorRemainder_bounds,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.coordinate_norm_le_sqrt_squaredError,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.directionalHessian_eq_sum,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.posterior_linear_taylor_integral_zero,
       ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.reconstruction_memLp_of_finite_distortion,
       ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.reconstructionPosteriorMean_factors,
       ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.wassersteinCost_le_add_map,

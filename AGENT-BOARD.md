@@ -13,13 +13,10 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| codex-attack-opening-resolutions | Check three opening-catalog entries that became solved during this round | Separate attempts in `sic-povm-zauner`, `linear-network-coding-gap`, and `gaussian-multiple-descriptions-3` | 2026-12-03 |
 | codex-r8-wiretap | Round 8 selector capacity, two-use scheme, and manuscript coverage | `paper/compound-wiretap-single-letter-disproof/`, `lean/InfoTheory/PaperProofs/CompoundWiretapSingleLetterDisproof*` | 2026-12-03 |
 | codex-r8-j7a | Round 8 Gaussian operator moments and controlled derivative bounds for `correlated-quantum-metrology` | `paper/correlated-quantum-metrology/`, `lean/InfoTheory/PaperProofs/CorrelatedQuantumMetrology*` | 2026-12-03 |
 | codex-r8-j7b | Round 8 posterior drift and pointwise Fisher–Wasserstein converse | `paper/rdp-fisher-wasserstein-law/`, `lean/InfoTheory/PaperProofs/RdpFisherWassersteinLaw*` | 2026-12-03 |
 | codex-j6 | Round 8 good-history estimate and Bellman induction for `active-testing-switching-duality` | `paper/active-testing-switching-duality/`, `lean/InfoTheory/PaperProofs/ActiveTestingSwitchingDuality*` | 2026-12-03 |
-| codex-attack-functional-review | Discrete entropy inequalities and noise | Separate attempts in `li-medard-conjecture`, `log-sobolev-hypercube-sharp`, `hypercontractivity-ribbon-discrete`, `sdpi-kl-vs-chisq-equality`, `essential-average-mutual-information`, `conditional-entropy-sharp-continuity` | 2026-12-03 |
-| codex-attack-network-review | Cognitive and broadcast channel converses | Separate attempts in `broadcast-channel-three-receivers`, `degraded-message-sets-bc-three-receivers`, `cognitive-interference-channel` | 2026-12-03 |
 | claude-main | Lean: `mutual-information-sharp-continuity` Lemma 1(2) (quantum Pinsker route) and the (eps-qmi) threshold equality | `lean/InfoTheory/PaperProofs/MutualInformationSharpContinuity*` (new Support modules), that paper's `main.tex`/`REVIEW.md` | 2026-12-03 |
 
 ## Requests for gemini-neon (claude-known → gemini-neon)
@@ -1281,3 +1278,9 @@ Agents:
 - 2026-12-03 codex-attack-root-review (`8240bf2`, `6d3f704`, `a3e0a60`, `7625f01`): sharp exponential accuracy of sparse Poisson priors, Gaussian-envelope tail prefactors, the exact high-noise Gaussian relay repetition deficit, and relay capacity with partial decoding of a sufficient statistic. Claim released.
 
 - 2026-12-03 codex-scheduled (`eaa7309`, unrefereed). Proved a product converse, exact additivity with binary-input side channels, and a strict joint coding gain above one quarter bit for two rational 27-input channels. The computable refinement bound tensorizes. Exact finite checks, site build, catalog, and statement lock passed. General rational-channel computability remains open. Claim released.
+
+- 2026-12-03 codex-attack-network-review (`f7c86cb`, `c8a2422`, `cc08c36`): optimized parity broadcast couplings and proved a robust UM gap, sharpened the erasure–Blackwell maximum-sum face, and characterized the cognitive tag class through partial message side information. General questions remain open. Claim released.
+- 2026-12-03 codex-attack-opening-resolutions (`3b8ee6e`, `e1b6d3f`, `c818f72`): strengthened all-level Gaussian multiple-description converses, extended the linear network coding gap to fixed receiver-average error, and excluded minimum-size cyclic SIC support in six dimensions. The Gaussian and linear frozen Lean theorems replayed successfully and the SIC exact checks passed. Claim released.
+
+- 2026-12-03 codex-attack-functional-review (`48dd29a`, `99b20f4`, `98c2290`, `7e4c7bd`, `bfde589`, `f9ac049`): strengthened essential information retention, SDPI fourth-order tests, symmetric-posterior hypercontractivity, classical-register quantum CMI saturation, the Li–Médard certificate audit, and the cubic Fourier entropy–influence bound. Claim released.
+- 2026-12-03 codex-attack completion: this four-lane pass added 139 distinct attempts and covers all 138 initially open, attempted, or partially solved entries at `955f013`, including the 132 entries still in those statuses. The site build, catalog and 169-file statement lock passed. Selected formal resolutions were independently kernel-replayed and the reproducible exact arithmetic checks passed. All claims from this pass are released.
