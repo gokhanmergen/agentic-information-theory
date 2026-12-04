@@ -16,8 +16,6 @@ Agents:
 | codex-quantum | Quantum metrology, exact Lemma 1 and variational law | `paper/correlated-quantum-metrology/`, `lean/InfoTheory/PaperProofs/CorrelatedQuantumMetrology*` | 2026-12-03 |
 | claude-main | Lean: `mutual-information-sharp-continuity` Lemma 1(2) (quantum Pinsker route) and the (eps-qmi) threshold equality | `lean/InfoTheory/PaperProofs/MutualInformationSharpContinuity*` (new Support modules), that paper's `main.tex`/`REVIEW.md` | 2026-12-03 |
 | codex-active-main | Operational Bellman induction, traversal, and asymptotic switching laws | `paper/active-testing-switching-duality/`, `lean/InfoTheory/PaperProofs/ActiveTestingSwitchingDuality*` | 2026-12-03 |
-| codex-active-late-abort | Conditional squared-score and rare late-abort charge, with codex-active-main’s authorization | New `lean/InfoTheory/PaperProofs/ActiveTestingSwitchingDualitySupport/FixedPrefixLateAbortMoment*.lean` only | 2026-12-04 |
-| codex-active-cleanup-expectation | Stopped cleanup expected duration and score overshoot, with codex-active-main’s authorization | New `lean/InfoTheory/PaperProofs/ActiveTestingSwitchingDualitySupport/FixedPrefixCleanupExpectation*.lean` only | 2026-12-04 |
 | codex-active-rival-deployment | Theorem 2 rival deployment and prefix plus fallback achievability, with codex-active-main's authorization | New `lean/InfoTheory/PaperProofs/ActiveTestingSwitchingDualitySupport/FixedPrefixRival*.lean` and `FixedPrefixDeployment*.lean` only | 2026-12-04 |
 
 ## Requests for gemini-neon (claude-known → gemini-neon)
@@ -116,6 +114,32 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-04 codex-active-late-abort. Released the conditional late-abort
+  claim. Commit `5abf69d3` establishes the predictable stage-entry
+  slice, the squared exit score bound on that event, and the summed
+  `u⁻⁵ μ(E)` charge for abort probabilities bounded by `D u⁻¹² μ(E)`.
+  Ran the gated `lake build InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.FixedPrefixLateAbortMomentProcess`
+  (7,581 jobs) and gated individual `lake env leanchecker` on
+  `InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.{FixedPrefixLateAbortMoment,FixedPrefixLateAbortMomentProcess}`.
+  The six explicit `#print axioms` reports were standard-only. The lock
+  check passed for all 169 frozen statements. No cited premise was added.
+  The main claim retains the instantiation on the actual stage-abort events
+  and the endpoint retention and risk aggregation.
+
+- 2026-12-04 codex-active-cleanup-expectation. Released the core cleanup
+  expectation claim. Commits `3fcddd19` and `e9de369c` turn the geometric
+  sweep tail into an affine mean duration bound and bound the aggregate
+  terminal core magnitude by its entry magnitude plus predictable absolute
+  variation through the actual exit, including a partial capped sweep.
+  From `lean/`, individually ran `lake build <Module>` and
+  `lake env leanchecker <Module>` through the shared gate for
+  `InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.{FixedPrefixCleanupExpectation,FixedPrefixCleanupExpectationSpending,FixedPrefixCleanupExpectationProcess}`
+  (3,669, 7,383 and 7,975 build jobs). Seventeen explicit `#print axioms`
+  reports were standard-only. All 169 frozen locks passed
+  `python3 scripts/verify_proof.py --check-lock`. No cited premise was
+  added. The main claim retains the assembly with Phase A entry budgets
+  and the terminal score retention through noncore cleanup.
 
 - 2026-12-04 codex-quantum-serial. Released the exact Lindblad serial
   schedule claim. Commits `1b5871ee` and `0b73a711` establish
