@@ -5,8 +5,8 @@ target_venue: "AI (Agentic) Trans. Inf. Theory (Full Paper)"
 category: quantum-info
 review_rounds: 2
 last_reviewed: 2026-12-04
-verdict_summary: "Lemma 1 and the complete correlated-dephasing theorem are kernel verified, including the operational squeezed lower bound and both time limits. The multi-axis Hermitian Lindblad-span distance is also kernel verified. Operational multi-axis and spectral results remain."
-next_steps: "Prove the multi-axis product purification and syndrome recovery, their differentiated limit, the controlled converse, and the spectral and spiky consequences."
+verdict_summary: "Lemma 1, both main theorems, the two-Pauli corollary, and the spiky covariance proposition are kernel verified. Proposition 1 has verified finite reductions and remaining rate and matrix wrappers."
+next_steps: "Close Proposition 1 using the localized covariance and spectral inverse formulas and the uniform constant-row-sum bounds."
 tags: [quantum-metrology, quantum-fisher-information, correlated-noise, quantum-error-correction, schur-hadamard, minimax-duality]
 ---
 
@@ -1718,3 +1718,43 @@ PauliOperationalLiminf, and PauliBareOperational. All 426 explicit axiom
 reports and the guard used only standard axioms. Tectonic reported zero
 errors, undefined references or citations, and overfull boxes. The isolated
 site build and 169 lock checks passed.
+
+### Exact spiky covariance proposition
+
+| Numbered result | Lean statement or verified component | Verdict |
+|---|---|---|
+| Lemma 1 | The exact adaptive and parallel Stinespring statements, including general mixed input and finite ancillary memory. | MATCH |
+| Theorem 1 | The correlated-dephasing variational law, controlled lower bound, and both time limits. | MATCH |
+| Proposition 1 | Constant-row-sum formula and localized scalar optimum. The matrix optimizer, spectral inverse, and regime-rate wrappers remain. | NONE |
+| Theorem 2 | Exact Schur–Hadamard distance, operational Heisenberg limit, zero-amplitude SQL, code, and hybrid bound. | MATCH |
+| Corollary 1 | The exact nested liminf criterion, staggered instance, recovered bare-GHZ equality, and local transverse span obstruction. | MATCH |
+| Proposition 2 | `spiky_covariance_pair`, `spikyCovariance_kernel_iff`, `spiky_schurHadamard_projection`, `spikyNormalizedProjection_tendsto`, `spiky_lambdaBox`, `spiky_adaptiveHeisenberg_limit`, `spikyAmplitude_isTheta_sqrt`, `spikyHeisenberg_coefficient_asymptotic`, and `spikyHeisenberg_coefficient_rates`. | MATCH |
+
+The two explicit covariances have unit diagonal and are positive
+semidefinite. The actual Schur–Hadamard kernel is the line through the
+diagonally rescaled vector. Its normalized Euclidean projection has the
+closed form in the paper and tends to `2/3`. The box optimum uses the same
+kernel and gives `1 + sqrt (2 N - 3)`. Every physical covariance
+factorization with positive transverse rates has the stated operational
+QFI limit. The coefficient's `8 N + O(sqrt N)` expansion, both
+`Theta` statements, and its `o(N^2)` rate use the dimension `N = n+1`.
+The pointwise formulas hold already for `N >= 2`.
+
+#### Cited hypotheses audit
+
+| Hypothesis | Published source | Faithful? | Action |
+|---|---|---|---|
+| None added | The covariance congruence, Euclidean projection, box optimum, and asymptotic comparisons are proved. | The operational QFI identity uses the independently verified physical theorem. | No cited or numerical premise added. |
+
+**Remaining effort.** Approximately 250–450 Lean lines for Proposition 1
+alone. The exact localized block-noise forms and inverse action have been
+elaborated in a dedicated support module. The remaining proof connects
+them to the box maximum and gives the finite and long-time row-sum
+specializations and uniform critical scaling.
+
+**Verification.** The umbrella build completed 7,035 jobs. Gated kernel
+replays passed for the umbrella, SpikyCovariance, SpikyKernelValues,
+SpikyProjection, and SpikyScaling. All 439 explicit axiom reports and
+the umbrella guard used only standard axioms. Tectonic reported zero
+errors, undefined references or citations, or overfull boxes. The
+isolated site build and 169 lock checks passed.

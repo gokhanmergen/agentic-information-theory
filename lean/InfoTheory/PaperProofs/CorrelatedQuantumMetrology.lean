@@ -1,3 +1,4 @@
+import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.SpikyScaling
 import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.PauliOperationalLiminf
 import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.PauliBareOperational
 import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.PauliAsymptoticConverse
@@ -1550,12 +1551,83 @@ theorem localTransversePauli_has_longitudinal_in_span {n : ℕ} (i : Fin n)
   have h := U.smul_mem ((p*q*(2*Complex.I))⁻¹) hs
   rwa [smul_smul,inv_mul_cancel₀ hz,one_smul] at h
 
+/-- The X covariance in the spiky example is positive semidefinite,
+has unit diagonal, and leaves the Y covariance unchanged in the
+Schur–Hadamard product. -/
+theorem spiky_covariance_pair {m : ℕ} (hm : 0 < m) :
+    let X : Correlation (m+1) := Matrix.vecMulVec 1 1
+    X.PosSemidef ∧ (∀ i, X i i = 1) ∧ (spikyCovariance m).PosSemidef ∧
+      (∀ i, spikyCovariance m i i = 1) ∧ Matrix.hadamard X (spikyCovariance m) = spikyCovariance m := by
+  dsimp only
+  have hX : (Matrix.vecMulVec (1 : Vec (m+1)) 1).PosSemidef := by
+    simpa using Matrix.posSemidef_vecMulVec_self_star (1 : Vec (m+1))
+  exact ⟨hX,fun i => by simp [Matrix.vecMulVec_apply],
+    (spikyCovariance_posSemidef_unitDiagonal hm).1,
+    (spikyCovariance_posSemidef_unitDiagonal hm).2,by ext i j; simp [Matrix.hadamard,Matrix.vecMulVec_apply]⟩
+
+
+/-- The normalized projection onto the actual Schur–Hadamard kernel
+has the coefficient in Proposition 2(a). -/
+theorem spiky_schurHadamard_projection {m : ℕ} (hm : 0 < m) :
+    let M := Matrix.hadamard (Matrix.vecMulVec 1 1) (spikyCovariance m)
+    ‖(Matrix.toEuclideanLin M).ker.starProjection (WithLp.toLp 2 (1 : Vec (m+1)))‖^2/((m:ℝ)+1) =
+      (m:ℝ)*(1+Real.sqrt (2*m-1))^2/(((m:ℝ)+1)*(3*m-1)) := by
+  dsimp only
+  rw [(spiky_covariance_pair hm).2.2.2.2]
+  exact spikyCovariance_normalized_projection_sq hm
+
+/-- The exact physical Schur–Hadamard amplitude of the spiky covariance
+pair in Proposition 2. -/
+theorem spiky_lambdaBox {m : ℕ} (hm : 0 < m) :
+    lambdaBox 0 (Matrix.hadamard (Matrix.vecMulVec 1 1) (spikyCovariance m)) (1 : Vec (m+1)) =
+      1+Real.sqrt (2*m-1) := by
+  rw [(spiky_covariance_pair hm).2.2.2.2]
+  apply IsGreatest.csSup_eq
+  simpa [lambdaBox,inBox,signal,dotProduct,Matrix.zero_mulVec] using spikyCovariance_box_isGreatest hm
+
+open scoped Matrix.Norms.L2Operator in
+set_option maxHeartbeats 1000000 in
+/-- Proposition 2(b) gives the exact long-time coefficient for every
+positive choice of transverse rates, every physical covariance
+factorization, and every real operating frequency. -/
+theorem spiky_adaptiveHeisenberg_limit {m : ℕ} (hm : 0 < m)
+    {KX KY : Type*} [Fintype KX] [Fintype KY]
+    (X : Matrix (Fin (m+1)) KX ℝ) (Y : Matrix (Fin (m+1)) KY ℝ)
+    (hX : X*Xᵀ = Matrix.vecMulVec 1 1) (hY : Y*Yᵀ = spikyCovariance m)
+    (γX γY : ℝ) (hγX : 0 < γX) (hγY : 0 < γY) (ω : ℝ) :
+    let F (t : ℝ) := sSup (lindbladAdaptiveInformationValues (spinPauliJump .z (1 : Vec (m+1)))
+      (physicalPauliJumps (Real.sqrt γX • X) (Real.sqrt γY • Y) (0 : Correlation (m+1))) ω t)
+    Filter.Tendsto (fun t => F t/t^2) Filter.atTop (𝓝 (4*(1+Real.sqrt (2*m-1))^2)) := by
+  have h := (threePauli_spin_adaptive_heisenberg X Y (0 : Correlation (m+1))
+    γX γY 0 hγX.le hγY.le le_rfl 1).2.1 ω
+  dsimp only at h ⊢
+  have ha : lambdaBox ((0 : ℝ) • ((0 : Correlation (m+1))*((0 : Correlation (m+1))ᵀ)))
+      ((γX*γY) • Matrix.hadamard (X*Xᵀ) (Y*Yᵀ)) 1 = 1+Real.sqrt (2*m-1) := by
+    rw [hX,hY,zero_smul,lambdaBox_transverse_pos_scale _ _ _ (mul_ne_zero hγX.ne' hγY.ne'),
+      spiky_lambdaBox hm]
+  rw [ha] at h
+  simpa only [Real.sqrt_zero,zero_smul] using h
+
 end SpinDual
 
 end InfoTheory.PaperProofs.CorrelatedQuantumMetrology
 
 run_cmd do
   for result in [
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.spiky_covariance_pair,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.spiky_schurHadamard_projection,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.spiky_lambdaBox,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.spiky_adaptiveHeisenberg_limit,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.spikyCovariance_normalized_projection_sq,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.spikyNormalizedProjection_tendsto,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.spikyAmplitude_isTheta_sqrt,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.spikyHeisenberg_coefficient_asymptotic,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.spikyHeisenberg_coefficient_rates,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.spikyHeisenberg_normalized_tendsto_zero,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.spikyCovariance_posSemidef_unitDiagonal,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.spikyCovariance_kernel_iff,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.spikyCovariance_box_isGreatest,
+
       ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.twoPauli_covariance_corollary_liminf_iff,
       ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.pauliLinear_diag_norm,
       ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.normalizedAmplitude_liminf_pos_iff,
