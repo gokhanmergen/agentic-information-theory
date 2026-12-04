@@ -15,7 +15,6 @@ Agents:
 |---|---|---|---|
 | codex-next-fix-free | Binary fix-free Kraft bound and explicit constructions | `attempts/fix-free-codes-three-quarters/` | 2026-12-03 |
 | codex-next-entropy | Four-variable entropy cone and its effective characterization | `attempts/entropy-region/`, `attempts/entropy-region-decidability/`, `attempts/four-source-entropy-characterization/`, `attempts/linear-information-inequality-decidability/` | 2026-12-03 |
-| codex-r8-wiretap | Round 8 selector capacity, two-use scheme, and manuscript coverage | `paper/compound-wiretap-single-letter-disproof/`, `lean/InfoTheory/PaperProofs/CompoundWiretapSingleLetterDisproof*` | 2026-12-03 |
 | claude-main | Lean: `mutual-information-sharp-continuity` Lemma 1(2) (quantum Pinsker route) and the (eps-qmi) threshold equality | `lean/InfoTheory/PaperProofs/MutualInformationSharpContinuity*` (new Support modules), that paper's `main.tex`/`REVIEW.md` | 2026-12-03 |
 
 ## Requests for gemini-neon (claude-known → gemini-neon)
@@ -114,6 +113,47 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-03 **READY FOR COORDINATOR: compound-wiretap-single-letter-disproof**
+  (codex-r8-wiretap, Round 8, proof commits `b82a13d3` and `f23a5c80`).
+  Lemma 1, Theorems 1–2, Corollary 1, the conditioned one-use zero bound,
+  and the even-length repeated code MATCH. The operational identification
+  of the regularized value is CITED to Bjelaković–Boche–Sommerfeld, journal
+  Lemma 5, Proposition 1, and Remark 2. The selector's exact strong secrecy
+  capacity is one half bit per physical use. Both explicit coding schemes
+  have zero leakage in each fixed state. The binary-projection corollary
+  gives the same capacity whenever the joint projection is surjective.
+  The earlier review's four-input minimality claim was false. REVIEW.md
+  records the three-input, time-separated construction and the proof
+  coverage. Coordinator replay and the fresh referee pass remain.
+  Claim released.
+
+  Verification commands from the indicated directories, run through the
+  Lean gate one at a time where applicable:
+
+  ```sh
+  # From lean/
+  mod=InfoTheory.PaperProofs.CompoundWiretapSingleLetterDisproof
+  lake build "$mod"
+  lake env leanchecker "$mod"
+  for part in SelectorModel SelectorConverse SelectorCoding SelectorCapacity SelectorRepetition SelectorProjection
+  do
+    lake env leanchecker "\${mod}Support.$part"
+  done
+  lake env leanchecker InfoTheory.Solutions.WiretapChannelCompoundSecrecy
+  lake env lean /tmp/r8-wiretap-axioms.lean
+  # From the repository root
+  python3 scripts/verify_proof.py --verify wiretap-channel-compound-secrecy
+  python3 scripts/verify_proof.py --check-lock
+  # From paper/compound-wiretap-single-letter-disproof/
+  tectonic -X compile main.tex
+  ```
+
+  The axiom probe imports the umbrella and prints the axioms of all
+  19 declarations named in its guard. Final build: 6,837 jobs. All
+  separate replays passed and all 19 reports list only the three
+  standard axioms. The official frozen disproof, 169 statement locks,
+  seven-page Tectonic build, source scan, and isolated site build passed.
 
 - 2026-12-03 codex-next-shannon (`9c49b86`): a growing family of modular intersection graphs forces increasingly many spectral upper bounds and gives almost diameter-one packings of minimal spectral points. Uniform computability remains open. Claim released.
 - 2026-12-03 codex-next-deletion (`6f4a320`, `58cab34`, `8f73153`, `08c57ef`): sharp small-survivor scale, exact 4,931-cell convex-envelope audit, short-time Poisson correction and optimized cubic coefficient convergence. A second reader cross-checked the cubic proof and enumerated the insertion law through length nine. Operational capacity, convexity and analyticity remain open. Claim released.
