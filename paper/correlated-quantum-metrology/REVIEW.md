@@ -1618,3 +1618,61 @@ LindbladOperationalBounds, LindbladEulerGaugeGram, LindbladEulerGaugePath,
 LindbladEulerGaugeLimit, PauliRamseyTransfer, and PauliRamseyQFI. The 398
 explicit axiom reports and the guard used only standard axioms. All 169
 frozen-statement locks passed.
+
+### Full multi-axis Schur–Hadamard theorem
+
+| Numbered result | Lean statement or verified component | Verdict |
+|---|---|---|
+| Lemma 1 | The exact adaptive and parallel Stinespring bounds. | MATCH |
+| Theorem 1 | Full correlated-dephasing variational law, actual recovery, squeezed bound, and both time limits. | MATCH |
+| Proposition 1 | `variational_constant_row_sum` and `localized_block_scalar`. The full localized matrix and spectral comparisons and the regime asymptotic wrappers remain. | NONE |
+| Theorem 2 | Part (a) `threePauli_spinLindblad_distance_isLeast` and `threePauli_covarianceLindblad_distance_isLeast`. Part (b) `threePauli_spin_adaptive_heisenberg`, `threePauli_covariance_adaptive_heisenberg`, and `lambdaBox_zero_iff_in_column_sum`. Part (c) `productPurificationCode_has_recovery`, `productPurificationCode_recoveredPhysicalStep_tendsto`, `ancillaFreePauliCode_has_recovery`, the tagged fractional-site ancilla count, and `threePauli_spin_adaptive_hybrid`. | MATCH |
+| Corollary 1 | The exact staggered covariance and amplitude are verified. The normalized sequence and the bare-GHZ operational wrappers remain. | NONE |
+| Proposition 2 | The congruence and kernel calculations lead to the exact projection and amplitude. Those calculations and the limiting wrappers remain. | NONE |
+
+`pauli_covariance_master_equation` identifies the factored jump path with
+the paper's covariance generator. The arbitrarily numbered physical
+Ramsey code belongs to the exact finite equal-step controlled protocol
+set. Its decoded state and tangent give the finite-time Heisenberg lower
+bound at an attained box optimizer in the joint kernel. The finite gauged
+Stinespring bound passes through Euler refinement with every fixed control
+and every mixed state. The uniform bound retains the probe operator norm
+and uses a single attained Hermitian gauge at every frequency and time.
+It gives both the exact long-time coefficient and the linear-in-time
+bound when the amplitude vanishes. Serial replay on noiseless registers
+adds the actual finite-output QFI. The integer choice using the ceiling
+of the longitudinal rate times four times the interrogation time gives
+the claimed `exp (-1)` factor, and the constrained hybrid objective attains
+its maximum.
+
+The manuscript now says explicitly that the staggered bare-GHZ example
+uses fixed syndrome recovery in the fast-recovery limit. The earlier
+phrase could be read as claiming that the GHZ preparation by itself
+reaches noiseless metrology without controls. The coefficient, time
+range, and zero retained ancilla claim are unchanged.
+
+#### Cited hypotheses audit
+
+| Hypothesis | Published source | Faithful? | Action |
+|---|---|---|---|
+| No operational converse premise | Wan and Lasenby, Phys. Rev. Research 4, 033092 (2022), Eqs. (8), (10), and (17). | The paper's cited estimate concerns the continuum QFI derivative. Lean instead proves its needed finite-output consequence from unitary Kraus gauges, Stinespring information and the actual controlled refinement limit. | Proved without an external hypothesis. |
+| No coding premise | Knill and Laflamme, Phys. Rev. A 55, 900–911 (1997), author version quant-ph/9604034v1, Thms. 3.2 and 3.5. | The exact recovery uses physical CPTP Kraus maps constructed from the proved syndrome orthogonality and Kraus completeness. | Proved without an external hypothesis. |
+
+**Remaining effort.** Roughly 1,100–1,900 Lean lines for the remaining
+three numbered rows. Corollary 1 needs 150–300 lines for the normalized
+liminf and exact ancilla-free saturation. Proposition 1 needs 350–600 lines
+for the localized covariance and inverse quadratic-form certificate and the
+row-sum asymptotic wrappers. Proposition 2 needs 600–1,000 lines for the
+spiky covariance and kernel vector, orthogonal projection formula, box
+maximum, and substitution into the operational coefficient. The hardest
+isolated remaining step is matching the paper's inverse quadratic-form
+lower bound to the localized covariance at every positive interrogation time.
+
+**Verification.** The umbrella build completed 7,021 jobs. Gated kernel
+replays passed for the umbrella, LindbladEulerGaugePhysical,
+LindbladEulerGaugeConverse, LindbladOperationalConverse,
+PauliOperationalLower, PauliAsymptoticLower, PauliOperationalScaling,
+PauliAsymptoticConverse, PauliCovarianceEvolution, and PauliHybridBound.
+All 417 explicit axiom reports and the umbrella guard used only standard
+axioms. Tectonic reported zero errors, undefined references or citations,
+and overfull boxes. The isolated site build and 169 lock checks passed.
