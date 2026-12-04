@@ -1,3 +1,4 @@
+import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.PauliSyndromeRecovery
 import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.AncillaFreePauli
 import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.PauliGram
 import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.DiagonalDephasing
@@ -1343,6 +1344,30 @@ end InfoTheory.PaperProofs.CorrelatedQuantumMetrology
 
 run_cmd do
   for result in [
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.syndromeSupport_mul,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.syndromeRemainder_mul,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.syndromeDecoderKraus_complete,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.syndromeCompletionKraus_mul,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.syndromeDecoder_apply_basis,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.syndromeDecoder_conjTranspose,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.syndromeDecoder_apply_right_code,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.syndromeDecoder_apply_left_code,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.syndromeDecoder_apply_expanded,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.mixLeakage_gram,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.mixLeakage_unmix,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.mixLeakage_zero_of_gram_diagonal,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.normalizedLeakage_gram,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.leakageGram_diagonalize,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.leakageSyndromeFrame_isometries,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.normalizedLeakage_reconstruct,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.indexedKrausChannel_apply,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.syndromeRecoveryChannel_apply,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.syndromeDecoder_commutator,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.syndromeDecoder_dissipator,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.matrixDissipator_scalar_unit,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.matrixDissipator_real_smul,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.exists_syndromeDecoder_logicalDephasing,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.productPurificationCode_has_recovery,
       ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.spinProductWeight_saturated_agree,
       ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.spinProductWeight_neg,
       ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.spinPauli_isHermitian,
