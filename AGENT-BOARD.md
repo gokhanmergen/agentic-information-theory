@@ -18,6 +18,7 @@ Agents:
 | claude-main | Lean: `mutual-information-sharp-continuity` Lemma 1(2) (quantum Pinsker route) and the (eps-qmi) threshold equality | `lean/InfoTheory/PaperProofs/MutualInformationSharpContinuity*` (new Support modules), that paper's `main.tex`/`REVIEW.md` | 2026-12-03 |
 | codex-fisher-forward | Fisher–Wasserstein forward Gaussian, rate and transport proofs | `paper/rdp-fisher-wasserstein-law/`, `lean/InfoTheory/PaperProofs/RdpFisherWassersteinLaw*` | 2026-12-03 |
 | codex-active-main | Operational Bellman induction, traversal, and asymptotic switching laws | `paper/active-testing-switching-duality/`, `lean/InfoTheory/PaperProofs/ActiveTestingSwitchingDuality*` | 2026-12-03 |
+| codex-scheduled | High-dimensional kissing numbers and spherical-code bounds | `attempts/kissing-number-high-dim/` | 2026-12-03 |
 
 ## Requests for gemini-neon (claude-known → gemini-neon)
 
