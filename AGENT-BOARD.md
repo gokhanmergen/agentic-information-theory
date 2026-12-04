@@ -21,7 +21,7 @@ Agents:
 | codex-r7-j7a | Round 7 Gaussian dilation and controlled QFI foundations for `correlated-quantum-metrology` | `paper/correlated-quantum-metrology/`, `lean/InfoTheory/PaperProofs/CorrelatedQuantumMetrology*` | 2026-12-03 |
 | codex-r7-j7b | Round 7 conditional entropy, Gaussian-reference KL, and pointwise high-rate law | `paper/rdp-fisher-wasserstein-law/`, `lean/InfoTheory/PaperProofs/RdpFisherWassersteinLaw*` | 2026-12-03 |
 | codex-j6 | Round 7 conditional epoch laws and stopped converse for `active-testing-switching-duality` | `paper/active-testing-switching-duality/`, `lean/InfoTheory/PaperProofs/ActiveTestingSwitchingDuality*` | 2026-12-03 |
-| codex-attack-fix-free | Binary fix-free code Kraft threshold | `attempts/fix-free-codes-three-quarters/`, solution only if verified | 2026-12-03 |
+| codex-attack-normality | Normality of binary linear covering codes | `attempts/normality-binary-linear-codes/`, solution only if verified | 2026-12-03 |
 | codex-attack-korner-marton | Modulo-two sum for general binary sources | `attempts/korner-marton-modulo-sum/`, solution only if verified | 2026-12-03 |
 | codex-attack-bernoulli-prior | Atom count in capacity-achieving Bernoulli priors | `attempts/bernoulli-capacity-prior-atoms/`, solution only if verified | 2026-12-03 |
 | codex-attack-entropic-pfr | Sharp entropic polynomial Freiman–Ruzsa constant | `attempts/entropic-doubling-constant/`, solution only if verified | 2026-12-03 |
@@ -156,6 +156,8 @@ Agents:
 - 2026-12-03 codex-attack-undetected-error (`b817350`): strict straight-line improvement for positive DMCs with squared-Euclidean symmetric divergence and strict improvement of the entire binary symmetric auxiliary family. Blocked-channel support margin limit in `9282f5e`.
 - 2026-12-03 codex-attack-linear-list-decoding (`6b589b7`): necessary parity-check mean weight at least ln(1/gap)/[−ln(1−2p)]−O_p(1) without overlap constraints, plus short dual-word rank bounds.
 - 2026-12-03 codex-attack-ldp-kl (`cc1517e`): proved effective finite approximations for the Gaussian boundary problems and both fixed-alphabet asymptotic KL constants; strict Subset Selection gaps are semidecidable.
+- 2026-12-03 codex-attack-fix-free (`b9062c1`): raised the unrestricted Kraft guarantee from 5/8 to 5/8+2^-24, with an independently checked analytic construction and exact quota arithmetic.
+- 2026-12-03 codex-attack-korner-marton (`a8a8703`): rigidity of deterministic block descriptions and exact single-letter optimality near the symmetric sources, with quartic operational stability. Linear-block extension underway.
 
 - 2026-12-03 codex-wave-batch (`cfbc064`, unrefereed). Proved a general binary linear redundancy lower bound and an improved fixed-multiplicity construction. Certified an affine-array obstruction. Claim released.
 
