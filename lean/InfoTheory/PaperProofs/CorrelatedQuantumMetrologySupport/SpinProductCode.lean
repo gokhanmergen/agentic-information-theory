@@ -152,6 +152,33 @@ theorem spinProductWeight_saturated_agree (w : Fin n → ℝ) (s t : Fin n → B
   rcases hcases with he|he <;> cases hs' : s i <;> cases ht' : t i <;>
     simp [spinSign,hs',ht',he] at h₁ h₂ ⊢
 
+/-- At a vertex of the box, the product law is exactly the point mass
+at the signed computational word. -/
+theorem spinProductWeight_eq_indicator_of_saturated (w : Fin n → ℝ)
+    (hw : ∀ i, |w i| = 1) (s : Fin n → Bool) :
+    spinProductWeight w s = if s = (fun i => decide (0 ≤ w i)) then 1 else 0 := by
+  classical
+  let u : Fin n → Bool := fun i => decide (0 ≤ w i)
+  have hcases (i : Fin n) : w i = 1 ∨ w i = -1 := by
+    by_cases h : 0 ≤ w i
+    · exact Or.inl ((abs_of_nonneg h).symm.trans (hw i))
+    · right
+      have hh := (abs_of_neg (lt_of_not_ge h)).symm.trans (hw i)
+      linarith
+  have hu : spinProductWeight w u = 1 := by
+    unfold spinProductWeight
+    apply Finset.prod_eq_one
+    intro i _
+    rcases hcases i with h | h <;> norm_num [u,h,spinSiteWeight,spinSign]
+  by_cases he : s=u
+  · simpa [he,u] using hu
+  · have hz : spinProductWeight w s = 0 := by
+      by_contra hs
+      apply he
+      funext i
+      exact spinProductWeight_saturated_agree w s u i (hw i) hs (by rw [hu]; norm_num)
+    exact hz.trans (ite_eq_right (show s ≠ (fun i => decide (0 ≤ w i)) from he)).symm
+
 /-- Flipping every physical bit is equivalent to negating the box
 weight in the product probability. -/
 theorem spinProductWeight_neg (w : Fin n → ℝ) (s : Fin n → Bool) :

@@ -545,7 +545,7 @@ Set the threshold floor $B := 32 \ln\ln L$ (so $e^B = (\ln L)^{32}$), external-a
 \begin{equation}\label{eq:mk_rec}
   m_k \;:=\; \frac{\sqrt{m_{k-1}}}{A\, x_{k-1}^2} \quad \Longleftrightarrow \quad x_k \;=\; \frac{1}{2} x_{k-1} - 2\ln x_{k-1} - \ln A,
 \end{equation}
-where $A := \max(1, C_1)$ (with $C_1, C_2$ the uniform constants from Lemma~\ref{lem:one_epoch} across all pairs $(a, b(a))$ in $\Score$), and $K$ is the largest integer such that $x_K \ge B$. Let us lower-bound $K$: dividing $x_{k-1} = 2 x_k + 4\ln x_{k-1} + 2\ln A$ by $2^{K-k+1}$ and telescoping from $k=1$ to $K$ yields
+where $A := \max(1, C_1)$ (with $C_1, C_2$ the uniform constants from Lemma~\ref{lem:one_epoch} across all pairs $(a, b(a))$ in $\Score$), and the recursion stops at the first $x_{K+1}<B$, with $K$ the last index in the prefix satisfying $x_k\ge B$. Let us lower-bound $K$: dividing $x_{k-1} = 2 x_k + 4\ln x_{k-1} + 2\ln A$ by $2^{K-k+1}$ and telescoping from $k=1$ to $K$ yields
 \begin{equation*}
   \frac{x_0}{2^K} \;=\; x_K + \sum_{j=0}^{K-1} \frac{2\ln x_{K-1-j} + \ln A}{2^j}.
 \end{equation*}
@@ -871,8 +871,10 @@ one-epoch probability bounds, the graph and switching-cost estimates,
 the Phase~A landing estimate, and the cleanup tail and overshoot
 bounds. The capped initial test and its likelihood check, and the
 uniform conditional guarantee for the fresh fallback, are also
-verified. The operational switching limits in
-Theorems~\ref{thm:part2} and~\ref{thm:exact_const} await formal verification.
+verified. The formalization establishes the cyclic converse in
+Theorem~\ref{thm:part2} for arbitrary causal tests. The matching
+achievability bounds and the limit in Theorem~\ref{thm:exact_const}
+await formal verification.
 \end{remark}
 
 \section{Numerical Verification and Structural Illustrations}\label{sec:numerics}
