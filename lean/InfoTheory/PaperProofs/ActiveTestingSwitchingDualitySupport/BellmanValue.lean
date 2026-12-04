@@ -35,7 +35,7 @@ private theorem le_add_sum_csInf {Q : Type*} [Fintype Q] {T : Q → Type*}
   have heq : ε*(n+1) = F-(cost+∑ q, v q) := div_mul_cancel₀ _ hn.ne'
   linarith only [hoff t, hsum, heq, hε]
 
-private theorem sum_classes {I Q : Type*} [Fintype I] [Fintype Q] (classOf : I → Q)
+theorem sum_classes {I Q : Type*} [Fintype I] [Fintype Q] (classOf : I → Q)
     [∀ q, Fintype {i // classOf i = q}] (f : I → ℝ) :
     (∑ q, ∑ i : {i // classOf i = q}, f i.val) = ∑ i, f i := by
   rw [← Fintype.sum_sigma' (fun q (i : {i // classOf i = q}) => f i.val)]

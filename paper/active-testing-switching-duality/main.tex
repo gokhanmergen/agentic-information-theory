@@ -855,19 +855,17 @@ Notice that the converse~\eqref{eq:part2_lb} uses only finite third moments $\E_
 \begin{remark}[Formal verification]
 Lemmas~\ref{lem:pruning}, \ref{lem:deficit}, and \ref{lem:one_epoch} and
 Proposition~\ref{prop:separation} were verified in Lean~4. The one-epoch
-proof uses the cited Berry--Esseen theorem. For the macroscopic converse,
-Lean checks the stopped continuation identities, stopped likelihood
-moments, the good-history bound under a common prefix law, and the
-retained stop branch's dwell requirement. The restarted decision terminates
-almost surely. On the resulting restarted laws, Lean checks the terminal
-report probabilities and expected remaining cost. The pathwise cost split
-charges the first switch once. Lean also checks the capped Bellman estimates and the first erroneous
-branch probability for the intended traversal schedule and the false-report
-bounds for leaf and fresh-batch verification. For cyclic achievability,
+proof uses the cited Berry--Esseen theorem. For Theorem~\ref{thm:part1},
+Lean verifies the complete converse, including the capped induction for
+restarted causal policies and the small-error limit. For achievability,
+it verifies the scheduled sign-error bound for a first erroneous branch, the leaf
+verification estimate, and a finite reliable fallback with cost of order
+$\ln(1/\alpha)$. The construction and cost of the adaptive traversal
+remain to be verified. For cyclic achievability,
 Lean checks the Phase~A crossing and logarithmic scale bounds, the causal
 exponential maximal inequality, and the stage landing probability under
-the comparison laws. The three asymptotic theorems await formal
-verification.
+the comparison laws. The switching limits in Theorems~\ref{thm:part2}
+and~\ref{thm:exact_const} await formal verification.
 \end{remark}
 
 \section{Numerical Verification and Structural Illustrations}\label{sec:numerics}

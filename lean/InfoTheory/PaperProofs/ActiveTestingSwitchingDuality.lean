@@ -21,6 +21,9 @@ public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.Restar
 public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.MacroPolicyCosts
 public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.MacroProbe
 public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.TraversalVerification
+public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.MacroRootConverse
+public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.ScheduledLeaf
+public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.FallbackPolicy
 
 /-!
 # Lean proofs for "Two-Regime Chernoff--KL Duality and the Exact Double-Logarithmic
@@ -54,7 +57,10 @@ continuations, and the measurable report and cost integrands evaluate the
 actual stopped policy. The exact run split accounts for the switch once. The first wrong traversal branch has the deterministic schedule's
 half-likelihood probability bound. Stopped leaf verification and fresh
 batch verification satisfy the exponential false-report bounds, which
-sum to the allocated error budget.
+sum to the allocated error budget. The capped induction applies to actual
+causal strategies and gives the uniform small-error converse in Theorem 1.
+The verification of planned leaves and the finite fallback also use the
+causal law of the realized strategy.
 -/
 
 run_cmd do
@@ -256,7 +262,78 @@ run_cmd do
       ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalTrace.restartKernel_fresh_verification_error_le,
       ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalTrace.fallback_threshold_partial_sum_le,
       ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalTrace.fallback_threshold_sum_le,
-      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalTrace.traversal_verification_union_le] do
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalTrace.traversal_verification_union_le,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.StoppedPolicy.measurable_time,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.StoppedPolicy.measurable_report,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.StoppedPolicy.announce_eq,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalTrace.exitAction_ne_of_switching,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalTrace.measurableSet_switching_slice,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalTrace.measurableSet_switching,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalTrace.measurableSet_stopReport_slice,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalTrace.measurableSet_stop_slice,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalTrace.actionCost_nonneg,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalTrace.measurable_policyCost,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalTrace.measurable_firstRunCharge,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalTrace.firstRunCharge_nonneg,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalTrace.policyCost_eq_firstRunCharge_add_tail,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalTrace.normalizedPolicyCost_lintegral_eq_common_prefix,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.MacroscopicExperiment.divergence_nonneg,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.MacroscopicExperiment.divergence_pos_iff,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.MacroscopicExperiment.transition_nonneg,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.MacroscopicExperiment.price_diagonal,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.MacroscopicExperiment.price_nonneg,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.MacroscopicExperiment.exists_requiredTree,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.MacroscopicExperiment.classOf_surjective,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.MacroscopicExperiment.classOf_separates,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.MacroscopicExperiment.normalizedCost_nonneg,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.MacroscopicExperiment.normalizedPrefix_nonneg,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.MacroscopicExperiment.measurable_normalizedPrefix,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.MacroscopicExperiment.measurable_expectedTail,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.MacroscopicExperiment.normalizedCost_integral_eq_prefix_tail,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.MacroscopicExperiment.bayesianCost_nonneg,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.MacroscopicExperiment.bayesianCost_eq_integral,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.MacroscopicExperiment.priorSum_le_one,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.MacroscopicExperiment.goodSwitches_subset,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.MacroscopicExperiment.measurable_continuedError,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.MacroscopicExperiment.measurable_continuedReport,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.MacroscopicExperiment.measurable_exitScore,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.MacroscopicExperiment.measurableSet_goodSwitches,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.MacroscopicExperiment.operational_bad_history_bound,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalDecisionRule.futureLaw_map,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalDecisionRule.futureLaw_isProbability,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalDecisionRule.futureLaw_error,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalDecisionRule.futureLaw_reports,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.MacroscopicExperiment.expectedTail_eq_futureCost,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.MacroscopicExperiment.normalizedPrefix_eq,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.MacroscopicExperiment.meanDwell_feasible_of_retained_stop,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.MacroscopicExperiment.retained_stop_prefix_value_le,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.MacroscopicExperiment.goodSwitch_future_budgets,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.converseLoss_nonneg,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.MacroscopicExperiment.macroscopic_converse_depth,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.eventually_converseReady,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.tendsto_converseLoss,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.MacroscopicExperiment.macroTreeValue_nonneg,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.MacroscopicExperiment.exists_saturating_depth,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.MacroscopicExperiment.macroscopic_root_converse,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.MacroscopicExperiment.macroscopic_uniform_lower,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.MacroscopicExperiment.macroscopic_lower_at_small_error,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.MacroscopicExperiment.macroTreeValue_eq_tree_objective,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalHistory.reindex_succ_fst,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalPolicy.realizedLaw_hasCausalLaw,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalPolicy.historyLaw_logLikelihood_eq_llr,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalPolicy.historyLaw_logLikelihood_antisymm,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalPolicy.exists_measurable_score_decision,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.blockSchedule_at,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.blockSchedule_occurs,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.blockSchedule_pred_eq,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.blockSchedule_cost_le,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.exists_blockSchedule_decision,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalPolicy.historyLaw_scheduled_score_moment,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalPolicy.historyLaw_scheduled_leaf_failure_le,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.MacroscopicExperiment.exists_uniform_affinity,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.MacroscopicExperiment.exists_fallback_policy,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.sum_classes,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalPolicy.logLikelihood_eq_schedule] do
     let axioms ← Lean.collectAxioms result
     let extra := axioms.filter fun ax => !#[``propext, ``Classical.choice, ``Quot.sound].contains ax
     unless extra.isEmpty do
