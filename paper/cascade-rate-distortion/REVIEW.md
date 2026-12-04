@@ -1096,3 +1096,51 @@ Verification passed with `lake build InfoTheory.PaperProofs.CascadeRateDistortio
 `GaussianQuantizedLimit`, and 250 explicit standard-only axiom checks.
 Tectonic, the standalone scan, the isolated site build, and the
 frozen-statement lock check passed.
+
+### Continuous Gaussian witness and full Theorem 2
+
+| Paper result | Lean theorem or certificate | Verdict |
+|---|---|---|
+| Theorem 1, finite-alphabet tensorization and multi-letter operational characterization | `cascade_manuscript_theorem_one` | MATCH |
+| Theorem 2, Gaussian converse, critical limit and exact continuous witness | `cascade_gaussian_elementary_converse`, `cascade_gaussian_operational_converse`, `cascade_gaussian_operational_critical_limit`, `cascade_gaussian_continuous_witness` | MATCH |
+| Theorem 3, finite-alphabet unbounded gap and explicit disproof | `finite_witness_in_outer`, `cascade_gaussian_quantized_pullback_converse`, `verification/certify_closed_form_bounds.py` cover the product-form outer witness, the elementary operational pullback, and finite comparisons | NONE, quantitative finite witness estimates, their limits, and the sharpened operational transfer remain |
+| Theorem 4, binary-erasure Wyner–Ziv corner | `binary_erasure_wyner_ziv_corner`, `bec_inner_extreme_exact_witnesses` | MATCH |
+| Theorem 3(2), finite comparisons at \\(\\Delta=1/200\\), \\(L=9\\) | `verification/certify_closed_form_bounds.py` | NUMERIC |
+| Table I, six Gaussian grid rows | `verification/certify_closed_form_bounds.py` | NUMERIC |
+| Table III, four binary-erasure rows | `verification/certify_closed_form_bounds.py` | NUMERIC |
+| Cited CSE inclusions | Cuff, Su, and El Gamal, *Proc. IEEE ISIT*, 2009, p. 1201, Eqs. (3)–(4), Theorems 3.1 and 4.1 | CITED |
+| Cited vector entropy-power inequality | Rioul, *IEEE Trans. Inf. Theory* 57(1), 2011, pp. 35–36, Proposition 2, Eq. (8a) and the additive-Gaussian form following Eq. (9) | CITED |
+
+The continuous witness is evaluated under the product of three centered
+Gaussian block measures, with variances (1), (v), and
+(w=Ds/(s-D)) for (s=v/(1+v)). In dimension one this gives the
+manuscript's scalar witness. Independence of (W) from ((X,Y)), the
+conditional expectation formula, and the normalized square residual
+are all conclusions under that same measure. The two information
+rates are the integrable log-density ratios with the actual conditional
+and marginal densities verified as joint-measure identities. The
+critical-rate limit now applies to actual finite operational codes
+along an arbitrary filter. The elementary converse has no EPI premise.
+The published additive-Gaussian EPI remains the only premise of the
+sharpened bound. No cited premises were introduced or changed.
+
+The text now distinguishes the witness's bit-valued mutual informations
+from the nats convention used for differential entropies, matching the
+existing statement's normalization. All theorem statements are preserved.
+
+| Remaining NONE row | Estimated new Lean | Next dependency |
+|---|---:|---|
+| Theorem 3 | 1,000–2,300 lines | Connect the scalar Gaussian-reference divergence to the two finite witness rates. Establish the clipped-grid moment and score bounds, transfer the finite PMFs as the auxiliary grid refines, and combine the exact asymptotic slack with the elementary and EPI-sharpened converses. |
+
+**Remaining effort:** about 1,000–2,300 Lean lines, concentrated in the
+quantized Gaussian moment estimates and the final finite-rate comparison.
+
+Verification passed with `lake build InfoTheory.PaperProofs.CascadeRateDistortion`
+(6,935 jobs), `lake env leanchecker` on the umbrella and on
+`GaussianGeneralResidual`, `GaussianBlockArithmetic`, `GaussianWitnessLaw`,
+`GaussianWitnessMeasures`, `GaussianWitnessMean`, `GaussianWitnessInformation`,
+`GaussianWitnessDensities`, `GaussianContinuousWitness` and
+`GaussianCriticalOperational`, and 267 standard-only `#print axioms` checks.
+Tectonic reported zero errors, undefined references or citations, and
+overfull boxes. The standalone scan, isolated site build, and frozen
+statement lock passed.
