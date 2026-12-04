@@ -5,8 +5,8 @@ target_venue: "AI (Agentic) Trans. Inf. Theory (Correspondence)"
 category: security-privacy
 review_rounds: 2
 last_reviewed: 2026-12-04
-verdict_summary: "Correct and Lean-matched example (published LKPS one-use rate and its time-shared variant are 0, regularized strong-secrecy capacity >= 1/4), but the headline phenomenon (LKPS-type one-use rate, even time-shared, strictly below compound secrecy capacity) is prior art (Chia-El Gamal, IEEE TIT 2012); the residual novelty, a gap driven by eavesdropper uncertainty alone with a zero one-use rate, is a modest increment."
-next_steps: "To upgrade to t-it-ready: (1) add a Lean-verified upper bound or the exact secrecy capacity of the selector channel (e.g. C_s <= 1/2 from the per-state wiretap bound, or better); (2) show that the known richer single-letter schemes for one legitimate channel and several eavesdroppers also give zero, or prove a structural result on when eavesdropper-state uncertainty forces multi-letter coding; (3) optionally formalize the operational coding remark of Sec. IV. Coordinator replay of the PaperProofs module is still required before any acceptance."
+verdict_summary: "Both LKPS one-use rates are zero and Lean proves the selector has exactly one half bit of regularized secrecy capacity per use. Two parallel erasure codes carry complementary shares and give perfect secrecy at every length. Chia and El Gamal established the general separation earlier under legitimate-channel uncertainty."
+next_steps: "Coordinator kernel replay and a fresh referee pass on exact capacity, the operational coding claims, and their relation to Chia–El Gamal and parallel secret splitting."
 tags: [compound-wiretap, strong-secrecy, multiletter, channel-prefixing, verified-counterexample]
 ---
 
@@ -15,19 +15,22 @@ tags: [compound-wiretap, strong-secrecy, multiletter, channel-prefixing, verifie
 ## Editorial verdict
 
 - **Status:** technical-note after the fresh-context referee pass of 2026-12-04 (see the end of this file); prior art by Chia and El Gamal pre-empts the headline separation.
-- **Scope:** A classical finite-alphabet separation of the published LKPS achievable expression and the regularized secrecy capacity, with one legitimate marginal and two fixed eavesdropper states. The manuscript establishes a capacity lower bound.
+- **Scope:** A classical finite-alphabet separation of the published LKPS achievable expression and the regularized secrecy capacity, with one legitimate marginal and two fixed eavesdropper states. The manuscript determines the exact secrecy capacity and verifies two explicit coding constructions.
 - **Standalone compliance:** IEEEtran review format and the standard attribution. Verified zero internal paths or repository framing in the manuscript and bibliography.
-- **Build check:** Tectonic compiled the five-page manuscript. The final log contains no errors, undefined citations or references, overfull hboxes, or hyperref bookmark warnings. All pages were rendered with Poppler and inspected.
+- **Build check:** Tectonic compiled the revised manuscript with zero errors, undefined citations or references, overfull boxes, and bookmark warnings.
 
 ## Paper-to-Lean result map
 
 | Paper statement | Lean declaration or published source | Verdict |
 |---|---|---|
-| Lemma 1, the published LKPS bound is at most the conditioned bound, $L(W)\le L_{\rm c}(W)$ | `InfoTheory.PaperProofs.CompoundWiretapSingleLetterDisproof.published_le_conditioned` | MATCH |
-| Theorem 1, for the exact channel in (4), $L(W)=0$ and $C_{\rm s}(W)\ge 1/4$ for the regularized expression (2) | `InfoTheory.PaperProofs.CompoundWiretapSingleLetterDisproof.selector_gap`. The channel is `InfoTheory.Solutions.WiretapChannelCompoundSecrecy.selectorChannel` and the two supporting inequalities are `selectorWitnessBounds`. Unfold the pair encoding to identify the two bit labels and the transition in (4). | MATCH |
-| Equation (2), identification with the operational strong secrecy capacity | Bjelaković–Boche–Sommerfeld, Sec. 3.3, cited coding theorem | CITED |
+| Lemma 1, $L(W)\le L_{\rm c}(W)$ | `published_le_conditioned` | MATCH |
+| Theorem 1, $L(W)=0$ and $C_{\rm s}(W)\ge 1/4$ | `selector_gap` | MATCH |
+| Eq. (5) and Theorem 1 proof, conditioned optimum $L_{\rm c}(W)=0$ | `selector_conditioned_zero`, via the tagged conditional mutual-information identity and the constant-prefix embedding | MATCH |
+| Sec. IV, repeated pair plus an arbitrary erasure code gives the exact half-erasure channel, unchanged average error and zero leakage at every even length | `selector_repeated_bob_outerLaw`, `selector_repeated_error`, `selector_repeated_zeroLeakage`, `selector_repeated_achievable` | MATCH |
+| Theorem 2, $C_{\rm s}(W)=1/2$ under (2) | `selector_capacity_exact`, `selector_trial_score_le`, `selector_parallel_achievable` | MATCH |
+| Eq. (2), operational interpretation of the regularized expression | Bjelaković–Boche–Sommerfeld, 2013, journal Lemma 5, Proposition 1 and Remark 2 | CITED |
 
-The direct erasure coding interpretation uses the usual binary erasure channel coding theorem. It explains how the two-use law implements a state-independent code with exact zero leakage. The formal result is the separation of the entropic expressions and the checked probability calculations. The operational theorem is invoked from the literature.
+All listed Lean names are in `InfoTheory.PaperProofs.CompoundWiretapSingleLetterDisproof`.
 
 ## Round 1 (2026-12-03, codex-publication-d)
 
@@ -111,3 +114,37 @@ Every printed proof re-checked. Eq. (5): `I(V;J|Q)=0` since `J` is independent o
 - Abstract: one paragraph, 169 words, no displays, `\cite` or `\ref`. Keywords present. No repository leakage (grepped). Author line, `\thanks` footnote and Acknowledgment follow §1.4. Venue named only as *AI (Agentic) Transactions on Information Theory*.
 - `tectonic -X compile main.tex`: 0 errors, 0 undefined references/citations, 0 overfull hboxes, 6 pages. Only the standard `TU/ptm` font-shape substitution warnings from IEEEtran + newtxtext remain.
 - Bibliography: 8 entries, all cited; complete IEEE-style fields.
+
+
+## Lean campaign (2026-12-04, Round 8)
+
+The current paper-to-Lean map above supersedes the earlier maps. Every numbered statement from the referee revision is unchanged. New Theorem 2 determines the selector capacity. The two-use parity construction stays in Sections III and IV and now has a verified operational code law. The Section V code sends two erasure-code words simultaneously and subtracts the decoded shares. Both decoders are state independent.
+
+### Faithfulness
+
+- Unfolding `selectorTrial` and `selectorTrial_pmf` gives the product of the physical rows in Eq. (4), on every block length and for any finite prefix law. Independently fair tags are drawn across uses. The eavesdropper state is fixed throughout the word. `pairCode` merely relabels pairs of binary digits and tagged outputs with `Fin 4`.
+- `selector_trial_score_le` bounds each fixed-state mutual information difference by $n/2$. Taking a minimum over legitimate outputs and a maximum over eavesdropper outputs can only decrease that bound. `selector_capacity_exact` uses the positive block lengths in Eq. (2).
+- `selector_parallel_achievable` uses a fresh key uniform modulo the actual message alphabet size. For every nonnegative rate below one half and every positive tolerance it gives a single encoder and decoder with the prescribed floor message count at every sufficiently large blocklength. The error is average over the uniform message. The leakage is zero separately in each fixed state. The capacity lower bound uses the resulting prefix with finite Fano, so the operational capacity identification still uses the cited coding theorem.
+- `selector_repeated_achievable` uses physical length $2n$ and the message count at physical rate $R$, namely $\max\{1,\lfloor2^{2nR}\rfloor\}$. The exact channel and leakage laws hold for any outer codebook. Padding one final use at odd lengths has a fixed eavesdropper observation and is an elementary consequence.
+
+### Cited hypotheses audit
+
+| Hypothesis or attribution | Published source | Faithful? | Action |
+|---|---|---|---|
+| Operational equality in Eq. (2) | Bjelaković, Boche & Sommerfeld, *Problems of Information Transmission*, 49(1), 2013, journal Lemma 5, Proposition 1 and Remark 2, Russian original pp. 99–101. These correspond to Lemma 3.7, Proposition 3.8 and the following remark in English author v2. | Yes. No state information at either legitimate terminal, a common stochastic encoder and decoder, a fixed state over the entire word, and unnormalized mutual-information leakage. Lemma 5 justifies replacing the limit by the supremum. The achievable theorem and the subsequent remark use maximal-error reliability. | Kept as a paper citation. Lean proves the regularized value without this premise. |
+| Published LKPS objective | Liang, Kramer, Poor & Shamai, *EURASIP Journal on Wireless Communications and Networking*, 2009, Theorem 1 and Eqs. (6)–(7), pp. 2–3, and Appendix A, Eqs. (A.1), (A.4) and paragraph after (A.11), pp. 9–10. | Yes. One common unconditioned prefix, separate legitimate minimum and eavesdropper maximum, with stochastic prefixing in the proof. The conditional extension is defined separately. | Retained attribution. The embedding and both zero values are proved. |
+| General single-letter separation | Chia & El Gamal, *IEEE Transactions on Information Theory*, 58(5), 2012, Eq. (6), Sec. IV and App. II, author v4 pp. 20–21. | Yes. Two legitimate outputs and one eavesdropper, strict inequality from Eq. (20) and the subsequent comparison. Their capacity is $5/6$. | Retained as prior art. |
+| Parallel secret splitting | Boutros, Dedeoglu & Bloch, *Proc. Int. Zurich Seminar Commun.*, 2014, Theorem 4, Sec. IV, pp. 116–119. | Yes. One visible link for Eve and parallel observations for Bob. The selector's single-use observations are exclusive. | Retained as prior art for the coding mechanism. |
+| Erasure capacity, ordinary channel coding and finite Fano | Cover & Thomas, *Elements of Information Theory*, 2nd ed., 2006, Secs. 7.1.5, 7.7 and 2.10. | Yes. The Lean arguments instantiate the half-erasure capacity, below-capacity average-error coding and the finite alphabet Fano bound in bits. | Proved dependencies. `bec_capacity`, `shannon_channel_coding_achievability` and `fano_inequality_card`. |
+
+I checked the [published BBS original](https://www.mathnet.ru/eng/ppi2104) and the [English author version v2](https://arxiv.org/pdf/1106.2013v2), the [published LKPS paper](https://jwcn-eurasipjournals.springeropen.com/counter/pdf/10.1155/2009/142374.pdf), [Chia–El Gamal author v4](https://arxiv.org/pdf/0910.1407v4), and the [parallel secret-splitting paper](https://doi.org/10.3929/ethz-a-010095293). Round 8 adds no cited Lean premises or numerical certificates.
+
+### Verification
+
+- Scoped umbrella build: 6,835 jobs passed. Separate `lake env leanchecker` calls passed on the umbrella, `SelectorModel`, `SelectorConverse`, `SelectorCoding`, `SelectorCapacity`, `SelectorRepetition`, and `InfoTheory.Solutions.WiretapChannelCompoundSecrecy`.
+- All fifteen headline `#print axioms` reports list only `propext`, `Classical.choice`, and `Quot.sound`. The guard covers those fifteen declarations. The only Solutions changes expose `pairCode`, `coord`, and `bob`. The official solution verifier passed both kernel replay and the exact frozen type check.
+- Tectonic compiled seven pages with zero errors, undefined references or citations, overfull boxes, and bookmark warnings. All 169 frozen statements match the lock.
+
+### Remaining effort
+
+All numbered rows are MATCH or CITED. The coordinator replay and fresh referee pass remain.

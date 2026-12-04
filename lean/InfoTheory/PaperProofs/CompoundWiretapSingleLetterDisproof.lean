@@ -1,4 +1,5 @@
-import InfoTheory.Solutions.WiretapChannelCompoundSecrecy
+import InfoTheory.PaperProofs.CompoundWiretapSingleLetterDisproofSupport.SelectorCapacity
+import InfoTheory.PaperProofs.CompoundWiretapSingleLetterDisproofSupport.SelectorRepetition
 
 /-!
 # The published compound wiretap rate can fall strictly below capacity
@@ -148,12 +149,30 @@ theorem selector_gap :
     selectorWitnessBounds.2⟩
   exact (published_le_conditioned (by decide) selectorChannel).trans selectorWitnessBounds.1
 
+/-- Public conditioning also gives exactly zero on the same selector channel. -/
+theorem selector_conditioned_zero : lkpsSingleLetterBound selectorChannel = 0 :=
+  le_antisymm selectorWitnessBounds.1
+    ((selector_gap.1.ge).trans (published_le_conditioned (by decide) selectorChannel))
+
 end InfoTheory.PaperProofs.CompoundWiretapSingleLetterDisproof
 
 run_cmd do
   for result in [
       ``InfoTheory.PaperProofs.CompoundWiretapSingleLetterDisproof.published_le_conditioned,
-      ``InfoTheory.PaperProofs.CompoundWiretapSingleLetterDisproof.selector_gap] do
+      ``InfoTheory.PaperProofs.CompoundWiretapSingleLetterDisproof.selector_gap,
+      ``InfoTheory.PaperProofs.CompoundWiretapSingleLetterDisproof.selector_conditioned_zero,
+      ``InfoTheory.PaperProofs.CompoundWiretapSingleLetterDisproof.selectorTrial_pmf,
+      ``InfoTheory.PaperProofs.CompoundWiretapSingleLetterDisproof.selector_trial_score_le,
+      ``InfoTheory.PaperProofs.CompoundWiretapSingleLetterDisproof.selector_capacity_upper,
+      ``InfoTheory.PaperProofs.CompoundWiretapSingleLetterDisproof.selector_capacity_lower_half,
+      ``InfoTheory.PaperProofs.CompoundWiretapSingleLetterDisproof.selector_capacity_exact,
+      ``InfoTheory.PaperProofs.CompoundWiretapSingleLetterDisproof.selector_parallel_zeroLeakage,
+      ``InfoTheory.PaperProofs.CompoundWiretapSingleLetterDisproof.selector_parallel_error,
+      ``InfoTheory.PaperProofs.CompoundWiretapSingleLetterDisproof.selector_parallel_achievable,
+      ``InfoTheory.PaperProofs.CompoundWiretapSingleLetterDisproof.selector_repeated_bob_outerLaw,
+      ``InfoTheory.PaperProofs.CompoundWiretapSingleLetterDisproof.selector_repeated_zeroLeakage,
+      ``InfoTheory.PaperProofs.CompoundWiretapSingleLetterDisproof.selector_repeated_error,
+      ``InfoTheory.PaperProofs.CompoundWiretapSingleLetterDisproof.selector_repeated_achievable] do
     let axioms ← Lean.collectAxioms result
     let extra := axioms.filter fun ax =>
       !#[``propext, ``Classical.choice, ``Quot.sound].contains ax

@@ -2,6 +2,10 @@ import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.DiagonalDephasin
 import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.GaussianChannel
 import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.GaussianGauge
 import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.GaussianTangentOperator
+import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.GaussianMoments
+import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.GaussianOperatorMoments
+import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.ControlledTangent
+import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.StinespringTensor
 import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.StinespringTangent
 import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.SLDMeasurement
 import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.SLDChannel
@@ -472,6 +476,30 @@ run_cmd do
       ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.hasDerivAt_L2_of_envelope,
       ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.gaugedGaussianIsometry_hasDerivAt,
       ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.exists_gaugedGaussianIsometry_strongDerivative,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.integrable_diagonalGaussian_coordinate,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.integral_diagonalGaussian_coordinate,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.integrable_diagonalGaussian_coordinate_pair,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.integral_diagonalGaussian_coordinate_pair,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.integrable_diagonalGaussian_linear,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.integrable_diagonalGaussian_linear_sq,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.integral_diagonalGaussian_linear,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.integral_diagonalGaussian_linear_sq,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.diagonalProbeMultiplier_apply,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.gaugedGaussian_adjoint_moments,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.norm_spinDiagonal_eq_sum_abs,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.strongIsometry_hasDerivAt_apply,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.norm_isometricProtocolState,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.isometricProtocolState_hasDerivAt,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.isometricProtocolInsertions_add,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.isometricProtocolInsertions_perp_sq_le,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.isometricProtocolInsertions_parallel_norm_le,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.isometricProtocolInsertions_norm_le,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.adaptiveStinespring_derivative_norm_le,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.adaptiveStinespring_purified_information_le,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.strongIsometry_tensor_hasDerivAt,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.strongIsometry_tensor_control_hasDerivAt,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.tensor_control_inner_perp,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.norm_tensor_control_le,
       ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.stinespring_tangent_skew,
       ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.stinespring_tangent_split,
       ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.variational_sandwich,

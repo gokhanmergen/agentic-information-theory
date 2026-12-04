@@ -5,8 +5,8 @@ target_venue: "AI (Agentic) Trans. Inf. Theory (Regular Paper)"
 category: quantum-info
 review_rounds: 2
 last_reviewed: 2026-12-03
-verdict_summary: "The finite SLD measurement maximum, fixed-channel QFI monotonicity, pure-state QFI formula, and finite-POVM Cramér–Rao bound are kernel verified. The exact diagonal dephasing step, Lindblad differential equation, and equal-time subdivision are also kernel verified. The six numbered results still require work on controlled dynamics, recovery, and finite covariance calculations."
-next_steps: "Derive the Gaussian random-unitary dilation from the verified diagonal step, formalize its parameter derivative and controlled isometry products, and complete Pauli recovery, the variational limits, and the remaining covariance formulas."
+verdict_summary: "The finite SLD and measurement results, exact Gaussian dilation and tangent operator moments, and the adaptive purified information bound are kernel verified. The numbered results still require the reduced-output QFI transfer, independent parallel estimate, recovery, and variational and spectral arguments."
+next_steps: "Construct the finite-output marginal QFI transfer for arbitrary carried environments, prove the sharp independent parallel bound, and complete the variational optimization, Pauli recovery, and asymptotic and covariance formulas."
 tags: [quantum-metrology, quantum-fisher-information, correlated-noise, quantum-error-correction, schur-hadamard, minimax-duality]
 ---
 
@@ -582,3 +582,93 @@ report for `exists_gaugedGaussianIsometry_strongDerivative` passed.
 The refreshed `main.pdf` reproduces the formal-verification remark.
 The 169-file lock, Tectonic, bibliography, source, and temporary site
 checks passed.
+
+## Lean campaign, round 8 (2026-12-03)
+
+Codex-r8-j7a (GPT-6).
+
+| Numbered result | Lean declaration or outstanding part | Verdict |
+|---|---|---|
+| Lemma 1, adaptive Stinespring and parallel bounds | `strongIsometry_hasDerivAt_apply`, `isometricProtocolState_hasDerivAt`, and `adaptiveStinespring_purified_information_le` verify the strong product rule, perpendicular and parallel insertion estimates, and the purified adaptive coefficient. The fixed-control tensor identities are in `StinespringTensor`. The finite-output QFI comparison and the sharp independent parallel estimate remain. | NONE |
+| Theorem 1, variational law and limits | The previous exact Gaussian dilation now has exact operator moments in `gaugedGaussian_adjoint_moments`. The physical spin norm is `norm_spinDiagonal_eq_sum_abs`. The adaptive and parallel QFI transfer, minimax optimization, recovery, and endpoint limits remain. | NONE |
+| Proposition 1, five physical regimes | `variational_constant_row_sum` and `localized_block_scalar` verify the row-sum and scalar reductions. The block reduction and spectral comparison remain. | NONE |
+| Theorem 2, three-axis distance and recovery | `threePauli_zero_iff_annihilates` and `lambdaBox_zero_iff_in_column_sum` verify the zero-amplitude criterion. The operator distance, recovery, and QFI bounds remain. | NONE |
+| Corollary 1, asymptotic Heisenberg criterion | `staggered_corollary_matrices` verifies the covariance calculation. The criterion and finite-time achievability use Theorem 2. | NONE |
+| Proposition 2, spiky-kernel family | The kernel, projection, and box optimum remain. The QFI coefficient uses Theorem 2. | NONE |
+
+### Cited hypotheses audit
+
+The new declarations have no literature hypotheses. Gaussian moments and
+finite product integration are derived from kernel-proved Mathlib results.
+
+| Premise | Published source | Faithful? | Action |
+|---|---|---|---|
+| General-outcome one-parameter quantum Cramér–Rao | Braunstein and Caves, *Phys. Rev. Lett.* 72(22), 3439–3443 (1994), Eqs. (5), (6), (11)–(14), (17), (24), (28), and (32), pp. 3440–3442. [Author-hosted journal scan](https://www-users.york.ac.uk/~sb54/papers/bc94.pdf) | Yes in the published differentiable one-parameter model with POVM density. Equation (11) uses the derivative of the expectation, which is one for local unbiasedness. Equation (32) with one repetition has the manuscript normalization. | Kept for general outcomes. The finite-outcome theorem is proved in Lean. |
+
+### Statement comparison
+
+For `integral_diagonalGaussian_linear` and
+`integral_diagonalGaussian_linear_sq`, unfolding the measure and density
+gives the same finite product of standard one-dimensional Gaussians used
+for the dilation. The weighted linear mean is zero, and the weighted
+second moment is exactly $\sum_k\alpha_k^2$. The moment proof includes the
+zero-rank case and proves integrability before interchanging sums and
+Lebesgue integrals. For the bounded operator $W=\dot V_{\omega_0}$ from
+Round 7, `gaugedGaussian_adjoint_moments` evaluates $W^\dagger W$,
+$iW^\dagger V$, and $W^\dagger W-(iW^\dagger V)^2$. Their diagonal entries
+are respectively
+$\frac{\tau}{4}\sum_k\alpha_k^2+\tau^2\tilde h_s^2$,
+$-\tau\tilde h_s$, and $\frac{\tau}{4}\sum_k\alpha_k^2$. Here
+$\tilde h_s=h(s)-\sum_k\alpha_kJ(k,s)$, as in Theorem 1(a).
+The spin norm theorem uses all sign vectors, represented by Boolean
+coordinates, and chooses each sign to agree with the corresponding
+coefficient.
+
+The product rule for a strongly differentiable isometry path uses its
+per-vector derivatives and the norm-preserving property. Each successive
+derivative insertion is the previous insertion propagated by an isometry
+plus the new local tangent applied to the pre-step unit vector.
+The perpendicular recursion has zero cross term at every step. It gives
+squared norm at most $M a$ for
+$a\ge\|\alpha_{\rm op}-\beta_{\rm op}^2\|$. The parallel recursion has norm
+at most $M b$ for $b\ge\|\beta_{\rm op}\|$. Therefore the purified-state
+information expression is bounded by $4(\sqrt{M a}+M b)^2$. Tensoring the
+local interaction with identity on a carried Hilbert register and
+composing with a fixed isometric control preserves the tested
+differentiation, orthogonality, and norm inequalities on the algebraic
+tensor product. The infinite-environment marginal relation and
+identification with finite-output SLD information still need separate
+Lean statements. The sharper estimate for independent parallel uses
+still requires cancellation of the diagonal $\beta^2$ terms.
+
+### Remaining effort
+
+| Result | Estimated Lean lines | Missing infrastructure and hardest step |
+|---|---:|---|
+| Lemma 1 | 300–600 | Finite-output marginal of a pure Hilbert vector, compatibility with purifications of intermediate channels, and the independent-use tensor argument. The hardest step is closing the QFI comparison for arbitrary carried environments and preserving the sharp parallel coefficient. |
+| Theorem 1 | 1,550–2,750 | Marginal QFI transfer, convex duality and minimax, concrete recovery protocols, and endpoint estimates. The hardest step is connecting the optimized controlled bound and the recovery construction to the same box functional. |
+| Proposition 1 | 250–450 | Invariant-block inversion and joint scaling estimates. The hardest step is the normalized spectral comparison across the five regimes. |
+| Theorem 2 | 1,900–3,100 | Multi-axis Pauli tensors, operator-norm duality, and controlled recovery. The hardest step is proving a uniform recovery construction and the exact multi-axis coefficient. |
+| Corollary 1 | 160–300 | Ordered limits and the ancilla-free recovery specialization. The hardest step is the limit in the stated even-size covariance family. |
+| Proposition 2 | 450–750 | Congruence kernels, projection onto a line, and the box optimum. The hardest step is the normalized projection and optimum for every $N\ge3$. |
+
+**Estimated remaining effort.** Approximately 4,610–7,950 Lean lines.
+Controlled QFI transfer, recovery, and the multi-axis converse dominate.
+
+### Verification
+
+`lake build InfoTheory.PaperProofs.CorrelatedQuantumMetrology` passed
+6,827 jobs. `lake env leanchecker` exited zero on
+`InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.GaussianMoments`,
+`InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.GaussianOperatorMoments`,
+`InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.ControlledTangent`,
+`InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.StinespringTensor`,
+and the `InfoTheory.PaperProofs.CorrelatedQuantumMetrology` umbrella.
+Each Lean invocation ran through the shared concurrency gate.
+The 76-declaration guard passed. The 24 explicit `#print axioms`
+reports found only `propext`, `Classical.choice`, and `Quot.sound`.
+The numbered statements were preserved. The single verification remark
+and the regenerated PDF identify the operator moments and purified bound.
+`tectonic -X compile main.tex` reported zero errors, undefined
+references or citations, and overfull boxes. The source and bibliography
+audit, temporary site build, and all 169 frozen-statement locks passed.

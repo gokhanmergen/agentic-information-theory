@@ -32,8 +32,8 @@ Liang--Kramer--Poor--Shamai rate optimizes a common channel prefix
 against the least informative legitimate output and the most informative
 eavesdropper output. We construct a channel with four input symbols,
 one legitimate marginal and two eavesdropper states on which this
-rate is zero and the regularized secrecy capacity is at least one
-quarter bit per use. The input consists of two bits. The legitimate
+rate is zero and the strong secrecy capacity is exactly one half
+bit per use. The input consists of two bits. The legitimate
 receiver observes a fresh random index and the bit at that index,
 while the eavesdropper observes one fixed coordinate throughout
 transmission. In one use, the legitimate conditional mutual
@@ -43,8 +43,12 @@ variable is allowed. Across two uses, the legitimate receiver
 observes both coordinates with probability one half. Repeating
 a pair whose parity carries the prefix therefore gives a binary
 erasure observation of the prefix and zero leakage in either
-eavesdropper state. The gap holds with a state-independent
-stochastic encoder and a common decoder under strong secrecy.
+eavesdropper state. To attain capacity, two erasure codes send
+complementary shares of the message simultaneously, with one
+code per coordinate. The converse bounds the legitimate
+receiver's conditional information given either eavesdropper
+output. Both constructions use a state-independent stochastic
+encoder and a common decoder and give exactly zero leakage.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -96,8 +100,9 @@ probability and conveys their parity with perfect secrecy.
 This separates the two expressions even when the legitimate
 channel is known. Since there is only one legitimate channel,
 indirect decoding at different legitimate receivers plays no
-role. Both one-use rates are zero, while the capacity is at
-least one quarter bit per use.
+role. Both one-use rates are zero. The repeated-pair scheme
+achieves one quarter bit per use, while sending the shares
+simultaneously attains the capacity of one half bit per use.
 
 Secret splitting over two parallel channels with a fixed
 one-link eavesdropper has previously been used for secure
@@ -153,7 +158,7 @@ strong secrecy capacity with
  \label{eq:cap}
 \end{equation}
 The identification and the equivalence with the limit follow
-from~\cite[Sec.~3.3]{Bjelakovic2013}.
+from~\cite[Sec.~3, Lemma~5, Prop.~1 and Remark~2]{Bjelakovic2013}.
 
 In the notation of \eqref{eq:an}, the published
 LKPS Theorem 1~\cite[eqs.~(6)--(7)]{Liang2009} uses
@@ -244,8 +249,7 @@ in~\eqref{eq:an} is at least $1/2$, and the term $n=2$ of
 
 \section{Operational Interpretation and Discussion}\label{sec:op}
 
-The two-use law has a direct coding interpretation. This
-remark is not formally verified.
+The two-use law has a direct coding interpretation.
 For each bit $v$ in an outer codeword, choose an independent
 fair bit $a$, set $b=a\oplus v$, and transmit the pair $(a,b)$
 twice. The decoder uses the tags to form $\widehat v$ from
@@ -255,30 +259,93 @@ coding achieves every rate below $1/4$ bit per physical use.
 For any fixed outer message, each eavesdropper observes
 independent fair shares repeated inside their respective
 pairs. Its entire output law is the same for every message.
-Thus leakage is zero at every blocklength for this scheme. An unused final channel use can be padded with a constant input.
+Thus leakage is zero for every codebook at every even
+blocklength. At an odd blocklength, a constant input in the
+final use lets the decoder ignore that observation. The
+eavesdropper's final observation is then constant.
 
 The same-state requirement is essential to the comparison.
 The legitimate receiver's tags can differ inside a word.
 The eavesdropper observes one coordinate throughout the word
 and cannot obtain the other share on a later use.
 
-The exact secrecy capacity of~\eqref{eq:channel} is not
-determined here. In the example of~\cite{Chia2012}, a
-different single-letter scheme attains the capacity. We do not
-know whether some other single-letter expression equals
-$C_{\rm s}(W)$ for~\eqref{eq:channel}, or for compound
-wiretap channels with one legitimate channel in general.
+In the example of~\cite{Chia2012}, a different single-letter
+scheme attains the capacity. Whether a different single-letter
+expression characterizes secrecy capacity for compound wiretap
+channels with one legitimate channel remains open.
+
+\section{Exact Selector Capacity}\label{sec:exact}
+
+\begin{theorem}\label{thm:exact}
+The compound wiretap channel in~\eqref{eq:channel} has strong
+secrecy capacity $C_{\rm s}(W)=1/2$ bit per use.
+\end{theorem}
+
+\begin{IEEEproof}
+Write the legitimate output as $(J^n,B^n)$, where
+$B_i=X_{i,J_i}$. Fix a state $s$ and a law $P_{VX^n}$.
+Since $J^n$ is independent of $(V,Z_s^n)$, the chain rule gives
+\begin{align}
+I(V;Y_s^n)-I(V;Z_s^n)
+  &\le I(V;Y_s^n\mid Z_s^n) \notag\\
+  &=I(V;B^n\mid J^n,Z_s^n) \notag\\
+  &\le \sum_{i=1}^n H(B_i\mid J_i,Z_{s,i})
+  \le \tfrac n2 .
+\label{eq:converse}
+\end{align}
+Indeed, on $J_i=s$ the bit $B_i$ is fixed by $Z_{s,i}$.
+On $J_i\ne s$ a binary variable has at most one bit of
+conditional entropy. Each event has probability one half.
+The first inequality follows by giving $Z_s^n$ to the
+legitimate receiver. The sum bounds the conditional entropy
+of $B^n$ by the entropy chain rule and removal of conditioning.
+This holds in every state and gives $A_n(W)\le n/2$.
+
+For achievability fix $0<R<1/2$. At length $n$, take a binary
+erasure code of rate tending to $R$ for erasure probability
+$1/2$. Let $M_n=\max\{1,\lfloor 2^{nR}\rfloor\}$ be its
+message count and write $c(k)$ for its binary codeword
+indexed by $k\in\mathbb Z/M_n\mathbb Z$. Given a uniform
+message $m$, choose an independent uniform key $k$ in the
+same group and transmit $(c_i(k),c_i(m+k))$ at time $i$.
+In state $0$ the eavesdropper observes $c(k)$, and in state
+$1$ it observes $c(m+k)$. Each share index is uniform given
+every message, so these observations have exactly zero
+mutual information with the message.
+
+The legitimate receiver uses the tags to build a separate
+erasure observation for each codeword. For either codeword,
+the tags are independent over time and agree with its
+coordinate with probability one half. The share index is
+uniform and independent of the tags. If the average error
+probability of the outer erasure code is at most $\delta$,
+the probability of an error in either of its two decodings
+is at most $2\delta$, by the union bound. Subtracting the
+decoded first index from the decoded second index recovers
+$m$ when both decodings succeed.
+
+Ordinary channel coding for the binary erasure channel gives
+such a code for every sufficiently large $n$, at any fixed
+$\delta>0$. Use the message as $V$ in~\eqref{eq:an}.
+Fano's inequality gives
+$A_n(W)\ge (1-2\delta)\log M_n-1$,
+because the legitimate law is common and the leakage is zero
+in both states. Dividing by $n$ and sending $n$ to infinity
+and $\delta$ to zero gives $C_{\rm s}(W)\ge R$. Taking
+$R$ up to $1/2$ proves the equality.
+\end{IEEEproof}
 
 \section*{Formal Verification}
 
-Lean~4 verifies Lemma~\ref{lem:embed}, the bound
-$L_{\rm c}(W)\le 0$, and the two bounds in Theorem~\ref{thm:gap}. In the two-use law it verifies the
-finite joint distribution of the decoded observation and zero
-mutual information for each fixed eavesdropper state. The
+Lean~4 verifies Lemma~\ref{lem:embed}, the vanishing
+conditioned bound, and Theorems~\ref{thm:gap} and~\ref{thm:exact}
+for the regularized expression. It checks the code laws,
+leakage, and reliability of the repeated-pair construction at
+even lengths and the parallel-share construction. The
 operational identification of the regularized expression uses
 the published coding theorem of Bjelakovi\'c, Boche, and
-Sommerfeld, and the coding remark in Section~\ref{sec:op} is not formally
-verified. Supplementary verification code accompanies the result.
+Sommerfeld. Supplementary verification code accompanies these
+results.
 
 \section*{Acknowledgment}
 
