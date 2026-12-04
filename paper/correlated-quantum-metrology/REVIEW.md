@@ -1034,3 +1034,53 @@ completed 6,875 jobs. Gated `lake env leanchecker` passed individually
 for `CorrelatedQuantumMetrologySupport.RecoveryMemory` and the umbrella.
 All 191 explicit axiom probes and the guard were standard-only. The
 isolated site build and all 169 frozen-statement locks passed.
+
+### Operational repetition and the universal Ramsey bound
+
+| Numbered result | Current Lean coverage | Verdict |
+|---|---|---|
+| Lemma 1 | `stinespringMUseAdaptive_information_le`, `parallelChannelWithAncilla_information_le`. | MATCH |
+| Theorem 1 | Part (a) is verified, including both attained box duals and the exact full gauge value. Part (b) has the single-tag code and recovery, `spinVariational_exists_maximizer`, `spinGaussianAdaptiveInformation_ramseyBlocks`, `spinGaussianAdaptiveInformation_ge_variational`, and `spinGaussianAdaptiveInformation_unscaled_bounds`. Part (c) has the attained integer-block branch, the short-time ratio, and the finite raised-cosine coefficient identities. The squeezed-memory information lower bound and the long-time limit remain. | NONE |
+| Proposition 1 | Row-sum and scalar reductions verified. Invariant-block reduction and spectral comparison remain. | NONE |
+| Theorem 2 | Zero-amplitude criterion verified. Operator distance, multi-axis recovery and QFI bounds remain. | NONE |
+| Corollary 1 | Staggered covariance verified. The criterion and achievability use Theorem 2. | NONE |
+| Proposition 2 | Congruence kernel, line projection, box optimum and QFI coefficient remain. | NONE |
+
+`exists_serial_dephasing_schedule` takes any two finite schedules with
+the same step duration and constructs one finite control sequence and
+initial density matrix. A fixed permutation transfers the first
+output to spectator memory as the second block enters the active
+probe register. The final control in the combined schedule is
+identity. The output is the tensor product of the two independent
+outputs up to this fixed basis numbering. Product differentiation and
+SLD additivity give `dephasingAdaptiveInformationValues_mul_mem` for
+every positive block count. The code during each block uses the one
+noiseless tag qubit. The formal repetition retains the completed
+outputs in finite quantum memory, which is allowed in the operational
+supremum in the manuscript.
+
+The resulting lower bound has exactly the phase exponent
+$-4\gamma t w^\top AA^\top w/b$ and prefactor
+$4t^2(g^\top w)^2/b$ for every positive integer $b$. Compactness
+supplies a maximizing box weight. The integer block objective attains
+its maximum since its tail is bounded by $1/b$ and the one-block
+value is positive. The ceiling choice gives the $e^{-1}$ bound, and
+the two denominators give the stated unscaled upper constant $8$.
+No literature premise was added. No numbered statements changed.
+
+**Updated remaining effort.** Theorem 1 needs approximately 650–1,350
+Lean lines. The total is approximately 3,400–5,950. The next dependency
+is applying the reflection recovery to each entangled memory slot
+and taking the state and frequency-derivative limits of the exact
+finite tensor dephasing. The hardest remaining step is constructing
+the normalized raised-cosine Dicke state in the physical memory basis
+and evaluating its collective spin moments. The long-time proof then
+uses the two Gram range and nullspace cases of the attained dual.
+
+**Verification.** `lake build InfoTheory.PaperProofs.CorrelatedQuantumMetrology`
+completed 6,877 jobs. Gated `lake env leanchecker` exited zero for the
+umbrella and `RamseyBlocks`, `RecoveryMemory`, `RecoveryState`, and
+`RecoverySchedule`. All 203 explicit axiom reports and the guard
+were standard-only. Tectonic reported no errors, undefined references
+or citations, or overfull lines. The citation crosscheck, isolated
+site build, and all 169 frozen-statement locks passed.

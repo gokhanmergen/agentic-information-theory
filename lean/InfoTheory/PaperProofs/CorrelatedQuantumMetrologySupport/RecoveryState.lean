@@ -328,6 +328,26 @@ def dephasingAdaptiveInformationValues (h : Fin d → ℝ) (J : K → Fin d → 
        (∀ i j, HasDerivAt (fun s => output s i j) (B i j) ω) ∧
        IsSLD (output ω) B L ∧ v = sldInformation (output ω) L}
 
+/-- Every allowed equal-step dephasing protocol is bounded by the
+zero-gauge information estimate at the same total time. -/
+theorem dephasingAdaptiveInformationValues_bddAbove
+    (h : Fin d → ℝ) (J : K → Fin d → ℝ) (ω t : ℝ) (ht : 0 ≤ t) :
+    BddAbove (dephasingAdaptiveInformationValues h J ω t) := by
+  refine ⟨(2*t*‖shiftedSignalOperator h J 0‖)^2,?_⟩
+  intro v hv
+  obtain ⟨a,m,hm,C,ρ,B,L,_,hB,hL,rfl⟩ := hv
+  let output := fun s => diagonalControlledOutput h J s (t/m) C ρ m
+  have hτ : 0 ≤ t / (m:ℝ) := by positivity
+  obtain ⟨B',hB',_,hb⟩ := diagonalControlledOutput_information_le h J (t/m) ω hτ 0 C ρ m
+  have hsame : B' = B := by
+    ext i j
+    exact (hB' i j).unique (hB i j)
+  subst B'
+  have hm' : (m : ℝ) ≠ 0 := by positivity
+  have hmt : (m : ℝ) * (t/m) = t := by field_simp
+  simpa only [hmt, Pi.zero_apply, zero_pow (by decide : (2:ℕ) ≠ 0), Finset.sum_const_zero,
+    mul_zero, Real.sqrt_zero, zero_add] using hb L hL
+
 /-- The exact Ramsey coefficient is an operational QFI lower bound for
 the commuting model with finite retained ancillas and fixed controls. -/
 theorem reflectionPhysicalRamsey_le_adaptiveSup
@@ -337,21 +357,7 @@ theorem reflectionPhysicalRamsey_le_adaptiveSup
     let Ω := ∑ s, Complex.normSq (u s) * h s
     let Γ := ∑ k, (∑ s, Complex.normSq (u s) * J k s)^2
     4*Ω^2*t^2*Real.exp (-4*Γ*t) ≤ sSup (dephasingAdaptiveInformationValues h J ω t) := by
-  have hb : BddAbove (dephasingAdaptiveInformationValues h J ω t) := by
-    refine ⟨(2*t*‖shiftedSignalOperator h J 0‖)^2,?_⟩
-    intro v hv
-    obtain ⟨a,m,hm,C,ρ,B,L,_,hB,hL,rfl⟩ := hv
-    let output := fun s => diagonalControlledOutput h J s (t/m) C ρ m
-    have hτ : 0 ≤ t / (m:ℝ) := by positivity
-    obtain ⟨B',hB',_,hb⟩ := diagonalControlledOutput_information_le h J (t/m) ω hτ 0 C ρ m
-    have hsame : B' = B := by
-      ext i j
-      exact (hB' i j).unique (hB i j)
-    subst B'
-    have hm' : (m : ℝ) ≠ 0 := by positivity
-    have hmt : (m : ℝ) * (t/m) = t := by field_simp
-    simpa only [hmt, Pi.zero_apply, zero_pow (by decide : (2:ℕ) ≠ 0), Finset.sum_const_zero,
-      mul_zero, Real.sqrt_zero, zero_add] using hb L hL
+  have hb := dephasingAdaptiveInformationValues_bddAbove h J ω t ht.le
   apply reflectionPhysicalRamsey_lower_of_uniform_info_bound e u hu h J hh hJ ω t ht
   intro n B L hB hL
   apply le_csSup hb
