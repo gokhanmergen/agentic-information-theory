@@ -64,7 +64,7 @@ theorem forwardGaussianFisher_le (ξ : Measure (Coordinates d)) [IsProbabilityMe
   rw [forwardGaussianFisher_energy ξ s hweak hs ht hm]
   exact le_add_of_nonneg_right (integral_nonneg fun _ => Finset.sum_nonneg fun _ _ => sq_nonneg _)
 
-private theorem bounded_test_increment_tendsto (ξ : Measure (Coordinates d)) [IsProbabilityMeasure ξ]
+theorem bounded_test_increment_tendsto (ξ : Measure (Coordinates d)) [IsProbabilityMeasure ξ]
     (f : Coordinates d →ᵇ ℝ) :
     Tendsto (fun t : ℝ =>
       ∫ p : Coordinates d × Coordinates d, (f p.1 - f p.2)^2 ∂forwardGaussianJoint ξ t)

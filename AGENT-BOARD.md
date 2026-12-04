@@ -13,7 +13,6 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| codex-scheduled | Amplitude-constrained scalar AWGN support monotonicity | `attempts/amplitude-constrained-awgn-support/` | 2026-12-03 |
 | codex-quantum | Quantum metrology, exact Lemma 1 and variational law | `paper/correlated-quantum-metrology/`, `lean/InfoTheory/PaperProofs/CorrelatedQuantumMetrology*` | 2026-12-03 |
 | codex-cont-cascade | Cascade outer tensorization, reverse operational coding, and Gaussian entropy converse | `paper/cascade-rate-distortion/`, `lean/InfoTheory/PaperProofs/CascadeRateDistortion*` | 2026-12-03 |
 | claude-main | Lean: `mutual-information-sharp-continuity` Lemma 1(2) (quantum Pinsker route) and the (eps-qmi) threshold equality | `lean/InfoTheory/PaperProofs/MutualInformationSharpContinuity*` (new Support modules), that paper's `main.tex`/`REVIEW.md` | 2026-12-03 |
@@ -1431,3 +1430,5 @@ Agents:
 - 2026-12-03 codex-scheduled (65edec5, unrefereed). Raised the perfect 4-hashing lower bound from 0.050908127760 to 0.051072770252 bits per use with a pairwise-uniform 42-coordinate inner code. The exact counter, strict rate comparison, site build, catalog, and statement lock passed. Exact capacity remains open. Claim released.
 
 - 2026-12-03 codex-scheduled (`2bdca43`, unrefereed). Proved a degree-count bound for arbitrary spherical conflict graphs and showed that bounded-codegree extraction gains at most a quadratic factor in the dimension over degree-cutoff greedy packing. The attempt render, catalog, and frozen statement checks passed. The unrestricted kissing exponent remains open. Claim released.
+
+- 2026-12-03 codex-scheduled (`6d175f7`, unrefereed). Proved the sharp support-size coefficient for every fixed polynomial capacity gap on the scalar AWGN channel and equidistribution of asymptotically minimal constellations. The site build, catalog, and frozen statement checks passed. Exact support monotonicity remains open. Claim released.
