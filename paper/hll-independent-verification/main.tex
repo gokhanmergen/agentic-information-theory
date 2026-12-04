@@ -1,383 +1,598 @@
 \documentclass[12pt,draftclsnofoot,onecolumn,journal]{IEEEtran}
 \usepackage{newtxtext}
 \usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{cite}
 \usepackage{xcolor}
 \usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
-\usepackage{booktabs}
 
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}{Lemma}
 \newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
 \newtheorem{remark}{Remark}
 \newcommand{\ab}{\bar\alpha}
+\newcommand{\Tt}{\tilde T}
 
 \title{An Independent Certificate for the One-Letter Bound in the
 Huang--Liu--Liu Counterexample to Marton's Inner Bound}
 \author{%
   {\it Agentic Information Theory} Collaborators\thanks{Manuscript of the \emph{AI (Agentic) Transactions on Information Theory}.
 The re-implementation, computations, checks and drafting were carried out by AI agents under human
-direction; the computer-assisted verification is described in the text, and supplementary
-verification code, certificates and detailed lifting proofs will be archived upon release.}\\[0.6ex]{\normalsize\upshape Draft of December~1, 2026} % PAPER-DATE
+direction. The main results are certified numerical computations (exact rational and ball
+arithmetic) combined with cited theorems; they are not formally verified in Lean~4. They were
+cross-checked by independent agents.}\\[0.6ex]{\normalsize\upshape Draft of December~1, 2026} % PAPER-DATE
 }
 
 \begin{document}
 
-\markboth{Independent Certificate for the Huang--Liu--Liu Counterexample to Marton's Inner Bound}{Independent Certificate for the Huang--Liu--Liu Counterexample to Marton's Inner Bound}
+\markboth{Independent Certificate for the Huang--Liu--Liu Counterexample}{Independent Certificate for the Huang--Liu--Liu Counterexample}
 
 \maketitle
 
 \begin{abstract}
-This note independently verifies a recent unrefereed claim by Huang, Liu, and
-Liu (preprint arXiv:2608.19869v1) that Marton's inner bound is not tight for the
-two-receiver discrete memoryless broadcast channel. Their counterexample rests
-on a ternary base channel $T$ with a reported fixed-input two-letter gain of
-$2.83\times10^{-6}$ nats. Proving their upper bound
-$UB(p^*)\le 0.0916508833913554746710$ requires certifying the global maximum
-of a non-concave information functional $G$ over all auxiliary distributions.
-Because their archived branch-and-bound certificate stores only per-face
-summaries and transcript hashes, we construct a clean-room certificate over
-the closed simplex with no boundary cutoff, using exact integer arithmetic for
-all linear forms and Arb ball arithmetic for logarithms, sharing no numerical
-code with the original. Our certificate confirms their bound and sharpens it
-to $\max G\in[G^\star,\,G^\star+10^{-12})$, raising the certified fixed-input
-two-letter gap to at least $3.8275\times10^{-6}$ nats. We also verify the
-hypotheses of the Anantharam--Gohari--Nair cardinality reduction with a
-self-contained determinism proof, reproduce all 83 original transcript hashes,
-re-prove the analytic lifting to an unconstrained channel, and re-certify the
-explicit lifted channel's two-letter gain ($\ge 1.88\times10^{-6}$ nats, or
-$\ge 2.88\times10^{-6}$ nats with our sharper bound). All computations are
-computer-assisted and are not formally verified.
+Huang, Liu, and Liu recently posted a preprint, not yet peer reviewed, claiming that Marton's
+inner bound is not tight for the two-receiver discrete memoryless broadcast channel. Their
+counterexample rests on a ternary base channel whose fixed-input two-letter gain is about three
+millionths of a nat. The gain is meaningful only if a non-concave information functional is
+certified to have a global maximum within half a micro-nat of an explicit candidate. Their
+archived certificate stores per-face summaries and hashes rather than boxes, so it cannot be
+re-checked without re-running their engine. This note gives an independent certificate. We
+specialize the Anantharam--Gohari--Nair cardinality theorem to reduce the global problem to 27
+maps on a three-simplex and two branches on a two-simplex. We then run a clean-room
+branch-and-bound over the closed simplices, with no boundary cutoff, using exact integer
+arithmetic for every linear form and ball arithmetic for every logarithm. The certificate
+confirms their one-letter bound and sharpens it by more than five orders of magnitude: the
+global maximum lies within one pico-nat of the candidate. Consequently the fixed-input
+two-letter gain is at least 3.8275 micro-nats. We restate the explicit lifted channel with all
+parameters, re-derive the lifting inequalities in full, and re-certify its gain at no less
+than 1.88 micro-nats with the original ingredients. With our sharper bound and the exact
+witness values, the gain is at least 3.51 micro-nats. The construction and the claim are due
+to Huang, Liu, and Liu; we contribute independent verification and the sharpening.
 \end{abstract}
 
 \begin{IEEEkeywords}
-Broadcast channel, Marton's inner bound, branch-and-bound certification,
-interval arithmetic, computer-assisted proof, independent verification.
+Broadcast channel, Marton's inner bound, computer-assisted proof,
+interval arithmetic, branch and bound, independent verification.
 \end{IEEEkeywords}
 
 \section{Introduction}
 
 \IEEEPARstart{M}{arton's} inner bound~\cite{Marton79} (see also~\cite[Ch.~8]{EGK11})
-is the sharpest known general achievable rate region for the two-receiver
-discrete memoryless broadcast channel, and whether it equals the capacity
-region in general has remained open for decades. Huang, Liu, and
-Liu~\cite{HLL} recently posted an unrefereed claim of a counterexample: an
-explicit finite channel on which applying Marton's scheme~\cite{Marton79} to
-pairs of channel uses yields a strictly larger sum rate than the single-letter
-Marton sum rate. Because the claimed separation is of order $10^{-6}$ nats,
-the argument stands or falls on a rigorous global optimization certificate for
-a non-concave information functional. This note independently re-certifies
-that global bound, sharpens it by five orders of magnitude, and re-checks the
-remaining steps of the chain in~\cite{HLL}.
+is the best known general achievable rate region for the two-receiver discrete memoryless
+broadcast channel. Whether it equals the capacity region has been open for decades. Huang,
+Liu, and Liu~\cite{HLL} recently posted a preprint, not yet peer reviewed, claiming a
+counterexample. It is an explicit finite channel on which Marton's scheme applied to pairs of
+channel uses gives a strictly larger sum rate than the one-letter Marton sum rate. The
+separation is of order $10^{-6}$ nats, so the argument depends on a rigorous global
+optimization certificate for a non-concave information functional.
+
+This note re-certifies that global bound independently and sharpens it by a factor of
+$5\times10^5$. It also re-checks the remaining steps of the chain in~\cite{HLL} and states them
+with explicit parameters. The construction, the reduction strategy and the lifting technique
+are due to Huang, Liu, and Liu~\cite{HLL}. We claim only the independent certification, the
+sharper constants, and the corrections of presentation recorded below.
 
 \paragraph*{Contributions}
 \begin{itemize}
-\item A reduction of the global maximization to finitely many compact problems, including a check
-that the cardinality theorem of Anantharam, Gohari, and Nair~\cite{AGN} applies with explicit
-parameters, and a self-contained proof of its determinism part (Section~\ref{sec:red}).
+\item A reduction of the global maximization to $29$ compact problems via the cardinality theorem
+of Anantharam, Gohari, and Nair~\cite{AGN} with explicit parameters (Proposition~\ref{prop:red}).
 \item An independent branch-and-bound certificate (Theorem~\ref{thm:main}) that proves the bound
-of~\cite{HLL} and a sharper one, and the resulting fixed-input gap (Sections~\ref{sec:cert}
-and~\ref{sec:gap}).
-\item A re-proof of the analytic lifting to an unconstrained channel and a re-certification of
-the explicit lifted channel (Section~\ref{sec:lift}).
-\item An audit of the original certificate files (Section~\ref{sec:audit}), and a list of what
-our checks do and do not establish (Section~\ref{sec:status}).
+of~\cite{HLL} and a sharper one (Corollary~\ref{cor:BT}), and the resulting fixed-input gap
+(Proposition~\ref{prop:gap}).
+\item An explicit statement of the lifted channel of~\cite{HLL} with all parameters, a
+re-certification of its two-letter gain (Proposition~\ref{prop:lift}), and complete proofs of the
+lifting inequalities it uses (Appendix~\ref{app:lift}).
 \end{itemize}
+Section~\ref{sec:audit} reports a check of the original certificate files, and
+Section~\ref{sec:status} lists what the checks rest on.
 
 \paragraph*{Conventions}
-All logarithms are natural ($\ln$) and all information quantities are measured in nats.
-Parenthesized equation numbers such as~(19) or~(25) refer to the equations of~\cite{HLL}.
-$\Delta(\mathcal X)$ and $\Delta_k$ denote probability simplices (the latter of dimension~$k$).
-We write $h_2(r)=-r\ln r-(1-r)\ln(1-r)$ for the binary entropy in nats. ``Arb'' is a library for
-ball (midpoint--radius interval) arithmetic~\cite{Arb}, which returns guaranteed enclosures of real
-numbers.
+All logarithms are natural and all information quantities are in nats. Parenthesized equation
+numbers such as~(25) refer to the equations of~\cite{HLL} (arXiv version~1, the only version at the
+time of writing). $\Delta(\mathcal X)$ is the probability simplex on $\mathcal X$, and
+$h_2(r)=-r\ln r-(1-r)\ln(1-r)$. ``Ball arithmetic'' means midpoint--radius interval arithmetic in
+the Arb library~\cite{Arb}, which returns guaranteed enclosures of real numbers.
 
 \section{Setting}\label{sec:setting}
 
-Let $T$ be the ternary broadcast channel of~\cite[(14)--(15)]{HLL}
-with marginals $T_Y,T_Z$. Let $p^*$ be the input law of~\cite[(16)]{HLL}, and let
-$\alpha=\alpha_0$ and $a=(a_x)$ be as in~\cite[(17)]{HLL}. Every printed decimal is read as an
-exact rational. For finite $\mathcal U,\mathcal V$ and a law $P_{UVX}$ define
+\subsection{The Marton functional}
+For a discrete memoryless broadcast channel $T$ with input $X$ and outputs $Y,Z$, and a law
+$P=P_{WUVX}$ on finite alphabets with $(W,U,V)\to X\to(Y,Z)$, let
 \[
-G(P_{UVX})=-\alpha H(Y)-\ab H(Z)+I(U;Y)+I(V;Z)-I(U;V)+\textstyle\sum_x p(x)a_x,\qquad \ab=1-\alpha,
+M_T(P)=\min\{I(W;Y),I(W;Z)\}+I(U;Y|W)+I(V;Z|W)-I(U;V|W).
 \]
-and let $B_T=\sup G$ over all finite alphabets. Huang--Liu--Liu~\cite[(23)--(24)]{HLL} show that the
-Marton sum rate with common auxiliary satisfies
+Let $M_T(p)=\sup\{M_T(P):P_X=p\}$, the supremum over all finite $\mathcal W,\mathcal U,\mathcal V$,
+and let $M_T=\sup_pM_T(p)$. Every rate triple in Marton's region with a common message satisfies
+$R_0+R_1+R_2\le M_T$, so $M_{T^{\otimes2}}>2M_T$ for the product channel $T^{\otimes 2}$ implies that
+Marton's region is strictly smaller than the capacity region~\cite[Thm.~5]{HLL}. The functional depends
+on $T$ only through its marginals $T_Y,T_Z$.
+
+\subsection{The base channel and the dual functional}
+Table~\ref{tab:params} lists the ternary base channel of~\cite[(14)--(17), (19)]{HLL}. Every printed
+decimal is read as an exact rational. Every row of $T_Y$ and $T_Z$ sums to $1$ exactly and all entries are
+positive. For a law $P_{UVX}$ on finite alphabets, with $(U,V)\to X\to(Y,Z)$ and $\ab=1-\alpha$, define
 \[
-M_T(p)\le UB(p):=\alpha H_p(Y)+\ab H_p(Z)+B_T-a\cdot p\qquad\text{for all }p\in\Delta(\mathcal X),
+G(P_{UVX})=-\alpha H(Y)-\ab H(Z)+I(U;Y)+I(V;Z)-I(U;V)+\textstyle\sum_x p(x)a_x,
 \]
-and they assert the numerical bound $UB(p^*)\le 0.0916508833913554746710$~\cite[(25)]{HLL}. Their
-optimizer~\cite[(19)]{HLL} has $X=f(U,V)$ for the map $f=\left(\begin{smallmatrix}0&1\\2&0\end{smallmatrix}\right)$
-with binary $U,V$. Its value is
-$G^\star:=G(19)=-1.06471340944277385029433\ldots$, and it induces exactly~$p^*$. Since
+and let $B_T=\sup G$ over all finite $\mathcal U,\mathcal V$. For $p\in\Delta(\mathcal X)$ put
 \[
-UB(p^*)=I(U;Y)+I(V;Z)-I(U;V)\big|_{(19)}+(B_T-G^\star)=0.0916503833913554\ldots+(B_T-G^\star),
+UB(p)=\alpha H_p(Y)+\ab H_p(Z)+B_T-a\cdot p.
 \]
-inequality~(25) is equivalent to $B_T-G^\star\le 5.000000000000000189\times10^{-7}$. So the
-certified quantity is the gap between the global maximum of $G$ and its value at~(19).
+Then $M_T(p)\le UB(p)$ for all $p$~\cite[(23)--(24)]{HLL}; a proof is in Appendix~\ref{app:dual}.
+Huang, Liu, and Liu assert $UB(p^*)\le 0.0916508833913554746710$~\cite[(25)]{HLL}.
 
-\section{Reduction to a finite-dimensional problem}\label{sec:red}
-
-\begin{proposition}\label{prop:red}
-$B_T$ equals the maximum of $G$ over the following domain:
-\begin{itemize}
-\item[(i)] $X=f(U,V)$ with $U,V$ binary, $f$ any of the $81$ maps $\{0,1\}^2\to\{0,1,2\}$, and $P_{UV}$ in the
-closed $3$-simplex;
-\item[(ii)] the two branches $(U=X,\ V\text{ constant})$ and $(V=X,\ U\text{ constant})$, with $p_X$ in the closed $2$-simplex.
-\end{itemize}
-Moreover, in (i) it suffices to take one $f$ from each of the $27$ orbits under relabelling of $U$ and of~$V$.
-\end{proposition}
-
-\begin{IEEEproof}
-\emph{Cardinality.} Anantharam, Gohari, and Nair~\cite[Thm.~3]{AGN} consider the maximization over
-$p(x)$ of
-\begin{multline*}
--(\delta_1+\lambda(\delta_0+\gamma_2))I(X;Y)-(1-\lambda)(\delta_0+\gamma_2)I(X;Z)\\
-+\max_{p(u,v|x)}\big[(\delta_1+\gamma_2)I(U;Y)+\gamma_2I(V;Z)-\gamma_2I(U;V)\big]-\textstyle\sum_xd_xp(x).
-\end{multline*}
-They show that it is attained with $|\mathcal U|+|\mathcal V|\le|\mathcal X|+1$ and $X$ a function of $(U,V)$.
-Writing $-\alpha H(Y)=-\alpha I(X;Y)-\alpha\sum_xp(x)H(T_Y(\cdot|x))$, and similarly for $Z$, shows
-that $G$ is exactly this objective with
-\[
-\delta_0=\delta_1=0,\quad \gamma_2=1,\quad \lambda=\alpha\in(0,1),\quad d_x=-a_x+\alpha H(T_Y(\cdot|x))+\ab H(T_Z(\cdot|x)).
-\]
-Hence some maximizer has $|\mathcal U|+|\mathcal V|\le4$ and $X=f(U,V)$. (A maximizer exists, because
-the bounds $|\mathcal U|,|\mathcal V|\le|\mathcal X|$ of~\cite{GA} make the supremum a maximum over a compact set.)
-
-\emph{Case analysis.} This leaves $(|\mathcal U|,|\mathcal V|)\in\{(2,2),(1,3),(3,1)\}$ or smaller sizes.
-\begin{itemize}
-\item Smaller sizes, and $f$ undefined on zero-mass cells, are faces of the closed $(2,2)$ simplex.
-$G$ is continuous there with $0\ln 0=0$, and every partial map extends to a full one.
-\item For $(1,3)$ with $X=f(V)$, the Markov chain $V\to X\to Z$ and the fact that $X$ is a function of $V$
-give $I(V;Z)=I(X;Z)$. So the value equals that of branch $V=X$. The case $(3,1)$ is symmetric.
-\end{itemize}
-
-\emph{Symmetry.} Relabelling $U$ or $V$ leaves every term of $G$ invariant. The resulting group of
-order~$4$ has $(81+9+9+9)/4=27$ orbits on the maps.
-\end{IEEEproof}
-
-\begin{remark}
-The determinism part has a two-line proof that does not depend on~\cite{AGN}. Fix $P_{UV}$. The
-maps $P_{X|UV}\mapsto P_{Y|U},P_{Z|V},p_Y,p_Z,p_X$ are linear, and each term of $G$ is convex in
-$P_{X|UV}$:
-\begin{itemize}
-\item $I(U;Y)$ is convex in $P_{Y|U}$ for fixed $P_U$, and likewise $I(V;Z)$;
-\item $-H(Y)$ and $-H(Z)$ are convex;
-\item $a\cdot p_X$ is linear and $I(U;V)$ is fixed.
-\end{itemize}
-So the maximum over $P_{X|UV}$ is attained at a vertex, which is a deterministic map. The
-cardinality bound $|\mathcal U|+|\mathcal V|\le4$ is the only input taken from~\cite{AGN}. We read the
-proof of~\cite[Prop.~3, Lemma~1]{AGN} but did not re-derive its appendix lemma on linearity of
-$H(V|Z)$ under multiplicative perturbations.
-\end{remark}
-
-\section{The certificate}\label{sec:cert}
-
-For a map $f$ and the cell vector $p\in\Delta_3$,
-\[
-G(p)=\ab H(Y)+\alpha H(Z)+H(UV)-H(UY)-H(VZ)+a\cdot p_X .
-\]
-This is a sum of $w\,\eta(c\cdot p)$ terms with $\eta(t)=-t\ln t$ (concave), $w>0$, and $c\ge0$;
-of $w\,g(d\cdot p)$ terms with $g(t)=t\ln t$ (convex), $w>0$, and $d\ge0$; and of a linear term.
-The two branches have the same form on $\Delta_2$.
-
-\begin{lemma}[box bound]\label{lem:box}
-Let $K=\{lo\le p\le hi,\ \sum_ip_i=1\}$, and let $[t_1,t_2]$ be the exact range of a nonnegative
-linear form ($c\cdot p$ or $d\cdot p$) on $K$.
-\begin{itemize}
-\item For every $m>0$ and every $t\ge0$, $\eta(t)\le m-(1+\ln m)\,t$.
-\item For every $A\ge g(t_1)$ and $B\ge g(t_2)$: if $t_1<t_2$, the chord through $(t_1,A)$ and
-$(t_2,B)$ dominates $g$ on $[t_1,t_2]$; in the degenerate case $t_1=t_2$, the constant $A$
-satisfies $g(t)\le A$ on $[t_1,t_2]=\{t_1\}$.
-\end{itemize}
-Replacing each coefficient of the resulting affine function of $p$ by an upper bound (legal since
-$p\ge0$) and maximizing over $K$ by the greedy rule gives an upper bound on $\sup_KG$.
-\end{lemma}
-
-The tangent bound holds at $t=0$, so no cutoff away from the boundary of the simplex is needed.
-This differs from~\cite{HLL}, who certify a $\delta$-interior for $\delta=2^{-30}$ and handle the
-boundary by recursion over faces.
-
-\emph{Arithmetic.} Box corners are integers over $2^{160}$ and channel coefficients are integers
-over $10^{12}$. Every range $[t_1,t_2]$ and every greedy step is therefore computed exactly with
-integers. Logarithms, and products and quotients involving them, are evaluated in Arb~\cite{Arb}
-via python-flint at 128 bits. Every quantity entering the bound is the upper endpoint of a ball,
-and the test ``bound $<$ target'' is a certain ball comparison.
-
-\emph{Search.} Depth-first branch-and-bound. A box is discarded if its bound is below the target.
-Otherwise its bounds-consistent hull is bisected along its longest side. Coverage holds by
-construction.
-
-\emph{Targets.} We take $T_5$ to be a rational on the $10^{-30}$ grid (the largest one below
-the lower endpoint of an Arb enclosure, hence conservative) such that
-\[\alpha H_{p^*}(Y)+\ab H_{p^*}(Z)+T_5-a\cdot p^*\le 0.0916508833913554746710,\]
-computed with outward rounding. This gives $T_5-G^\star=5.000000000000000189\times10^{-7}$. The sharper target is
-$T_{12}=-10647134094417738503/10^{19}$, for which $T_{12}-G^\star=9.99999994\times10^{-13}$.
-
-\begin{theorem}\label{thm:main}
-$G<T_{12}$ on the whole domain of Proposition~\ref{prop:red}. Hence
-\[
-G^\star\le B_T<G^\star+10^{-12},
-\]
-and in particular $B_T<T_5$, so~\cite[(25)]{HLL} holds. Moreover $UB(p^*)\le 0.09165038339235547467$.
-\end{theorem}
-
-The proof is computer-assisted. Table~\ref{tab:runs} lists the run data; both runs used two
-processes on an Apple-silicon laptop.
-
-\begin{table}[h]
+\begin{table}[t]
 \centering
-\caption{Branch-and-bound runs (27 map orbits plus 2 branches).}\label{tab:runs}
-\begin{tabular}{lrrrr}
+\caption{Exact parameters of the base channel~\cite[(14)--(17), (19)]{HLL}. Rows of $T_Y,T_Z$ are
+indexed by $x$ and columns by $y$ or $z$. In $f$ and $P_{UV}$, rows are indexed by $u$ and columns by $v$.}\label{tab:params}
+\small
+\begin{tabular}{ll}
 \toprule
-target & boxes & boxes for HLL's map & max depth & wall time\\
-\midrule
-$T_5$ & 2{,}531{,}505 & 459{,}967 & 52 & 406 s\\
-$T_{12}$ & 3{,}110{,}939 & 1{,}033{,}045 & 86 & 319 s\\
+$T_Y$ & $\begin{pmatrix}0.385361043864&0.358548005177&0.256090950959\\
+0.790302113033&0.091025394735&0.118672492232\\
+0.113168779849&0.520687239901&0.366143980250\end{pmatrix}$\\[4ex]
+$T_Z$ & $\begin{pmatrix}0.390396602690&0.207292393713&0.402311003597\\
+0.293627666338&0.040944965497&0.665427368165\\
+0.396880111705&0.507497881167&0.095622007128\end{pmatrix}$\\[4ex]
+$p^*$ & $(0.704504835923,\ 0.172563088231,\ 0.122932075846)$\\
+$\alpha$ & $0.546388044486$\\
+$a$ & $(0,\ -0.393210549796,\ -0.149290191142)$\\[1ex]
+$f,\ P_{UV}$ in (19) & $f=\begin{pmatrix}0&1\\2&0\end{pmatrix},\quad
+P_{UV}=\begin{pmatrix}0.013502132210&0.172563088231\\0.122932075846&0.691002703713\end{pmatrix}$\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\emph{Controls.} With target $G^\star-10^{-9}$ the search must fail, and it does: it stops at an
-unsplittable box within $2\times10^{-4}$ of~(19). A randomized test compares Lemma~\ref{lem:box}'s
-bound with $G$ evaluated directly from its mutual-information form at 50 digits. It covers 400
-boxes with widths from $2^{-1}$ to $2^{-45}$, 30\% of them touching the boundary, and finds no violation.
+The law~(19) induces exactly $p^*$. Its value is enclosed in ball arithmetic as
+\[
+G^\star:=G(19)\in-1.064713409442773850294334937291516397\pm3.1\times10^{-37}.
+\]
+Writing $UB(p^*)$ as the Marton part of~(19) plus $B_T-G^\star$ gives
+\[
+UB(p^*)=0.0916503833913554\ldots+(B_T-G^\star).
+\]
+Hence~(25) is equivalent to $B_T-G^\star\le 5.000000000000000189\ldots\times10^{-7}$. The certified
+quantity is therefore the gap between the global maximum of $G$ and its value at~(19).
+
+\section{Reduction to a finite-dimensional problem}\label{sec:red}
+
+\begin{proposition}\label{prop:red}
+$B_T$ is the maximum of $G$ over the following domain $\mathcal D$:
+\begin{itemize}
+\item[(i)] $X=f(U,V)$ with $U,V$ binary, $f$ one of the $81$ maps $\{0,1\}^2\to\{0,1,2\}$, and
+$P_{UV}$ in the closed $3$-simplex;
+\item[(ii)] the branches $(U=X,\ V\text{ constant})$ and $(V=X,\ U\text{ constant})$, with $p_X$ in the
+closed $2$-simplex.
+\end{itemize}
+In (i) it suffices to take one $f$ from each of the $27$ orbits under relabelling of $U$ and of~$V$.
+\end{proposition}
+
+\begin{IEEEproof}
+\emph{Cardinality.} Anantharam, Gohari, and Nair~\cite[Thm.~3]{AGN} consider, for
+$\delta_0,\delta_1,\gamma_2\ge0$, $\lambda\in[0,1]$ and $d\in\mathbb R^{\mathcal X}$, the maximum over $p(x)$ of
+\begin{multline*}
+-(\delta_1+\lambda(\delta_0+\gamma_2))I(X;Y)-(1-\lambda)(\delta_0+\gamma_2)I(X;Z)\\
++\max_{p(u,v|x)}\big[(\delta_1+\gamma_2)I(U;Y)+\gamma_2I(V;Z)-\gamma_2I(U;V)\big]-\textstyle\sum_xd_xp(x).
+\end{multline*}
+They show that the maximum is attained with $|\mathcal U|+|\mathcal V|\le|\mathcal X|+1$ and $X$ a function
+of $(U,V)$. Since $-\alpha H(Y)=-\alpha I(X;Y)-\alpha\sum_xp(x)H(T_Y(\cdot|x))$, and similarly for $Z$,
+$G$ is exactly this objective with
+\[
+\delta_0=\delta_1=0,\quad \gamma_2=1,\quad \lambda=\alpha\in(0,1),\quad
+d_x=-a_x+\alpha H(T_Y(\cdot|x))+\ab H(T_Z(\cdot|x)).
+\]
+Hence $B_T$ is attained by a law with $|\mathcal U|+|\mathcal V|\le4$ and $X=f(U,V)$.
+
+\emph{Case analysis.} This leaves $(|\mathcal U|,|\mathcal V|)\in\{(2,2),(1,3),(3,1)\}$ and smaller sizes.
+\begin{itemize}
+\item Smaller sizes, and maps $f$ that are undefined on cells of zero mass, are faces of the closed
+$(2,2)$ simplex for a suitable full map. $G$ is continuous on the closed simplex with $0\ln0=0$.
+\item For $(1,3)$ with $X=f(V)$ and $U$ constant, $I(U;Y)=I(U;V)=0$. Since $V\to X\to Z$ and $X$ is
+a function of $V$, $I(V;Z)=I(X;Z)$. So the value equals that of branch $V=X$ at the same $p_X$.
+The case $(3,1)$ is symmetric.
+\end{itemize}
+
+\emph{Symmetry.} Relabelling $U$ or $V$ leaves every term of $G$ invariant. The group generated by
+the two relabellings has order~$4$. Its identity fixes all $81$ maps and each other element fixes
+$9$, so by Burnside's lemma there are $(81+9+9+9)/4=27$ orbits.
+\end{IEEEproof}
+
+\begin{remark}
+The determinism part has a short proof that does not use~\cite{AGN}. Fix $P_{UV}$. The maps
+$P_{X|UV}\mapsto P_{Y|U},P_{Z|V},p_Y,p_Z,p_X$ are linear, and each term of $G$ is convex in $P_{X|UV}$:
+$I(U;Y)$ is convex in $P_{Y|U}$ for fixed $P_U$, and likewise $I(V;Z)$; $-H(Y)$ and $-H(Z)$ are
+convex; $a\cdot p_X$ is linear and $I(U;V)$ is fixed. So the maximum over $P_{X|UV}$ is attained at a
+vertex, which is a deterministic map. The cardinality bound is the only input that requires~\cite{AGN}.
+\end{remark}
+
+\section{The certificate}\label{sec:cert}
+
+For a map $f$ and the cell vector $p=P_{UV}\in\Delta_3$, with cells ordered $00,01,10,11$, the
+chain rule gives
+\[
+G(p)=\ab H(Y)+\alpha H(Z)+H(U,V)-H(U,Y)-H(V,Z)+a\cdot p_X .
+\]
+Each entropy is a sum of $\eta(c\cdot p)$ or $-g(d\cdot p)$ over the symbols of the variable, where
+$\eta(t)=-t\ln t$ is concave and $g(t)=t\ln t$ is convex. The vectors $c,d\ge0$ have entries in
+$\{0,1\}$ or in the entries of $T_Y,T_Z$, so all their entries are integers over $10^{12}$. Thus
+\[
+G(p)=\textstyle\sum_j w_j\,\eta(c_j\cdot p)+\sum_k w_k\,g(d_k\cdot p)+\ell\cdot p,\qquad w_j,w_k\in\{\alpha,\ab,1\},
+\]
+with $\ell_i=a_{f(i)}$. The two branches have the same form on $\Delta_2$. For instance, branch
+$U=X$ gives $G=\ab H(Y)-\ab H(Z)-H(Y|X)+a\cdot p_X$, whose linear part is $a_x-H(T_Y(\cdot|x))$.
+
+\begin{theorem}\label{thm:main}
+Let $T_{12}=-10647134094417738503/10^{19}$. Then $G<T_{12}$ at every point of the domain
+$\mathcal D$ of Proposition~\ref{prop:red}, for the $27$ orbit representatives and both branches.
+The same holds for
+\[
+T_5=-532356454721386925147158010951/(5\cdot10^{29}).
+\]
+This theorem is numerically proved by a certified branch-and-bound computation in exact integer and
+ball arithmetic.
+\end{theorem}
+
+\begin{IEEEproof}
+\emph{Box bound.} Let $K=\{lo\le p\le hi,\ \sum_ip_i=1\}$ and let $[t_1,t_2]$ be the exact range of a
+nonnegative linear form on $K$. Two elementary facts are used.
+\begin{itemize}
+\item For $m>0$ and $t\ge0$, $\eta(t)\le m-(1+\ln m)t$: the right side is the tangent of the concave
+$\eta$ at $m$, and the inequality also holds at $t=0$, where $\eta(0)=0<m$.
+\item For $A\ge g(t_1)$, $B\ge g(t_2)$ and $t_1<t_2$, the chord $A+s(t-t_1)$ with $s=(B-A)/(t_2-t_1)$
+dominates the convex $g$ on $[t_1,t_2]$. Any $s'\ge s$ also works, because $t-t_1\ge0$ on $K$. If
+$t_1=t_2$, the form is constant on $K$ and $g\le A$ there.
+\end{itemize}
+We take $m=(t_1+t_2)/2$ for each $\eta$ term, and drop a term whose form vanishes on $K$. This gives
+an affine majorant $\kappa+\sum_i\beta_ip_i$ of $G$ on $K$. Replacing each $\beta_i$ by an upper bound
+is legal because $p\ge0$. The maximum of the resulting linear function over $K$ is attained by the
+greedy rule: start from $lo$ and fill coordinates in decreasing order of $\beta_i$ up to $hi_i$ until
+the total is $1$. No cutoff away from the boundary of the simplex is needed.
+
+\emph{Arithmetic.} Box corners are integers over $2^{160}$ and the forms have integer coefficients
+over $10^{12}$, so every range $[t_1,t_2]$ is computed exactly with integers. Logarithms, and
+products and quotients involving them, are evaluated in Arb~\cite{Arb} at $128$ bits. Each
+coefficient $\beta_i$ and each constant is replaced by the upper endpoint of its ball. The greedy order is
+checked by exact comparison of these endpoints. A box is discarded only if the ball comparison
+``bound $<T$'' is certain.
+
+\emph{Search and coverage.} The search starts from the whole simplex. A box that is not discarded has its
+bounds tightened to the consistent hull $lo_i\leftarrow\max(lo_i,1-\sum_{j\ne i}hi_j)$,
+$hi_i\leftarrow\min(hi_i,1-\sum_{j\ne i}lo_j)$, which preserves $K$. It is then bisected along its longest
+side. Empty children are dropped. Every point of the simplex thus lies in a discarded box. The run
+fails if a box narrower than $2^{-159}$ cannot be discarded; this did not occur.
+
+\emph{Runs.} Table~\ref{tab:runs} lists the run data. All $29$ jobs terminated with every box
+discarded. The targets satisfy $T_{12}-G^\star=9.99999994\ldots\times10^{-13}$ and
+$T_5-G^\star=5.000000000000000189\ldots\times10^{-7}$. $T_5$ is the largest rational on the
+$10^{-30}$ grid below the lower endpoint of an Arb enclosure of
+$0.0916508833913554746710-\alpha H_{p^*}(Y)-\ab H_{p^*}(Z)+a\cdot p^*$.
+\end{IEEEproof}
+
+\begin{table}[t]
+\centering
+\caption{Branch-and-bound runs ($27$ map orbits plus $2$ branches). Node counts are deterministic;
+wall times are for six processes on a ten-core laptop.}\label{tab:runs}
+\begin{tabular}{lrrrr}
+\toprule
+target & nodes & nodes for the map of~(19) & max depth & wall time\\
+\midrule
+$T_5$ & 2{,}531{,}505 & 459{,}967 & 52 & 100 s\\
+$T_{12}$ & 3{,}110{,}939 & 1{,}033{,}045 & 86 & 184 s\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{corollary}\label{cor:BT}
+$G^\star\le B_T<T_{12}<G^\star+10^{-12}$. In particular $B_T<T_5$, so~\cite[(25)]{HLL} holds, and
+$UB(p^*)\le 0.09165038339235547467$.
+\end{corollary}
+
+\begin{IEEEproof}
+The first inequality holds because~(19) is feasible. Proposition~\ref{prop:red} and
+Theorem~\ref{thm:main} give $B_T=\max_{\mathcal D}G<T_{12}$. An Arb evaluation of
+$\alpha H_{p^*}(Y)+\ab H_{p^*}(Z)+T_{12}-a\cdot p^*$ has upper endpoint
+$0.09165038339235547466532\ldots$, which gives the last bound.
+\end{IEEEproof}
+
+\begin{remark}[Controls]
+With target $G^\star-10^{-9}$ the search must fail, and it does: for the map of~(19) it stops at an
+unsplittable box at $P_{UV}\approx(0.0135,0.1726,0.1229,0.6910)$, the point~(19). A randomized test
+compares the box bound with $G$ evaluated directly from its mutual-information form at $50$
+digits. It covers $400$ boxes with widths from $2^{-1}$ to $2^{-45}$, about $30\%$ of them touching the
+boundary, at $20$ points each, and finds no violation. These controls are sanity checks, not
+part of the proof.
+\end{remark}
 
 \section{Consequence for the fixed-input gap}\label{sec:gap}
 
-Take Huang--Liu--Liu's explicit two-letter law~\cite[App.~A]{HLL}, with $W=(Q,W_c)$ and $P(Q=0)=\mu$ as
-printed. Each of its two components has both coordinate marginals exactly equal to $p^*$, which
-is~\cite[(26)]{HLL}. Since $I(Q,W_c;Y^2)\ge I(W_c;Y^2\mid Q)$ and the conditional terms average
-exactly over $Q$, Arb evaluation gives
+Let $P^*$ be the two-letter law of~\cite[Sec.~III-B, App.~A]{HLL}: $W=(Q,W_c)$ with $Q$ binary,
+$P(Q=0)=\mu=0.28950945961978169531$ read as an exact rational, and $(W_c,U,V,X_1,X_2)$ given $Q=q$
+drawn from the rational table reproduced in Appendix~\ref{app:table}. Here $|\mathcal W_c|=2$ and
+$|\mathcal U|=|\mathcal V|=4$.
+
+\begin{proposition}\label{prop:gap}
+Both coordinate marginals of $P^*$ given $Q=q$ equal $p^*$ exactly, for $q=0,1$. Moreover
 \[
-M_{T^{\otimes2}}(P^*)\ \ge\ V_{\rm lo}=0.18330459432065522490176\ldots\ .
+M_{T^{\otimes2}}(P^*)\ge V_{\rm lo}:=0.1833045943206552249017,
+\qquad
+M_{T^{\otimes2}}(P^*)-2M_T(p^*)\ge 3.8275\times10^{-6}.
 \]
-By Theorem~\ref{thm:main},
-\[
-V_{\rm lo}-2\,UB(p^*)\ \ge\ 3.8275\times10^{-6}\ \text{nats}.
-\]
-With the bound~(25) alone the gap is $2.8275\times10^{-6}$, as printed in~\cite{HLL}. This is the
-fixed-input input to~\cite[Thm.~4]{HLL}, which then yields an unconstrained finite channel with
-$M_{\tilde T^{\otimes2}}>2M_{\tilde T}$. Section~\ref{sec:lift} checks these steps and the explicit lifted channel.
+With~(25) in place of Corollary~\ref{cor:BT} the second bound reads $2.8275\times10^{-6}$. This proposition
+is numerically proved by exact rational arithmetic and ball arithmetic at $200$ bits.
+\end{proposition}
 
-\section{The lifting to an unconstrained channel}\label{sec:lift}
+\begin{IEEEproof}
+The marginal identities are exact rational sums over the table. For the lower bound, the chain
+rule gives $I(W;Y^2)=I(Q;Y^2)+I(W_c;Y^2|Q)\ge I(W_c;Y^2|Q)$, likewise for $Z^2$, and the three
+conditional terms are $\mu$-averages of their values given $Q=q$. Hence
+$M_{T^{\otimes2}}(P^*)\ge\min\{\mu A_0+\bar\mu A_1,\ \mu B_0+\bar\mu B_1\}$, where $A_q$ and $B_q$ are the two
+affine Marton forms of the component $q$, as in~\cite[(44)--(49)]{HLL}. All joint probabilities are
+exact rationals, and the entropies are enclosed in Arb. The lower endpoint of the minimum is
+$0.18330459432065522490176\ldots$. By Appendix~\ref{app:dual} and Corollary~\ref{cor:BT},
+$2M_T(p^*)\le2UB(p^*)\le 0.18330076678471094934$, and the difference of the endpoints is
+$3.82753594\ldots\times10^{-6}$.
+\end{IEEEproof}
 
-We re-proved every analytic step of the lifting~\cite[Sec.~II, App.~B--E]{HLL} in our own words,
-and re-certified the explicit instance~\cite[(30)--(43)]{HLL}. Detailed lifting proofs and
-verification scripts are provided in the supplementary material.
-Here we record what is used and what we found.
+The exact two-letter value with $W=(Q,W_c)$ as one variable is slightly larger:
+$M_{T^{\otimes2}}(P^*)\ge0.18330459432780758988$, because it keeps $I(Q;Y^2)\approx7.9\times10^{-11}$ and
+$I(Q;Z^2)\approx7.2\times10^{-12}$. Proposition~\ref{prop:gap} is the fixed-input hypothesis of the
+constraint-removal theorem~\cite[Thm.~4]{HLL}.
 
-\emph{Dual bound.} For every $\alpha\in[0,1]$, every $a$, every $\tau\ge B_T$ and every
-$P_{WUVX}$ with $P_X=p$,
-\begin{multline*}
-\min\{I(W;Y),I(W;Z)\}+I(U;Y|W)+I(V;Z|W)-I(U;V|W)\\
-\le\alpha H_p(Y)+\ab H_p(Z)-a\cdot p+\textstyle\sum_wP(w)G(P_{UVX|W=w}).
-\end{multline*}
-Hence $M_T(p)\le f_\tau(p):=\alpha H_p(Y)+\ab H_p(Z)+\tau-a\cdot p$, which is a concave majorant.
-(The middle quantity in~\cite[(24)]{HLL} is $L_{1-\alpha}$ in their notation~(3), not $L_\alpha$;
-this has no effect.) With $\tau=T_5$ or $\tau=G^\star+10^{-12}$ from Theorem~\ref{thm:main},
-$f_\tau$ is certified.
+\section{The explicit lifted channel}\label{sec:lift}
 
-\emph{Gradient shaping}~\cite[Thm.~2]{HLL} is correct as stated. For rounded weights we use a
-quantitative form: if $\Phi$ is concave on the simplex with supergradient $s$ at $p^*$, then
-$\max\Phi\le\Phi(p^*)+\max_is_i-\min_is_i$.
-
-\emph{Receiver-revealed mixture}~\cite[Prop.~3, (9), (12)]{HLL}. The identity
-\[M_{\tilde T}(P)=\lambda M_T(P_{WUVX})+\textstyle\sum_i\delta_iM_{G_i}(P)\]
-holds for every law. It uses
-only two facts: the selector is independent of the input and revealed to both receivers, and the
-shaping outputs are common to both receivers, which lets the minimum split. The hypothesis that
-$X$ is a function of $(U,V,W)$ is not needed. Together with $M_G\le H(G)\le h_2(p_i)+p_i\ln N$,
-this gives
-\[M_{\tilde T}\le\sup_p\lambda f_\tau(p)+\textstyle\sum_i\delta_i[h_2(p_i)+p_i\ln N].\]
-
-\emph{Constraint removal}~\cite[Thm.~4]{HLL} is correct. We write out one case that the paper
-leaves implicit: selector pairs in which \emph{both} coordinates use shaping components. There
-the two outputs are correlated through $(X_1,X_2)$, but the label credit is still exactly
-$q_{X_1}(i)\ln N+q_{X_2}(j)\ln N$, because the labels are independent of the inputs and of each
-other. The common auxiliary $W$ is used on both sides: the labels enter $\tilde W=(W,K_1,K_2)$.
-
-\emph{The explicit instance.} We use exact rationals and Arb at 320 bits, with our own evaluation
-of the two-letter functional and of $\nabla\Phi(p^*)$. Every inequality of~\cite[(30)--(43)]{HLL}
-holds in the needed direction:
-\begin{itemize}
-\item $\lambda+\delta_0+\delta_1=1$ exactly;
-\item $\mathrm{range}\,\nabla\Phi(p^*)\le1.8467577\times10^{-17}$, against
-$1.8468439\times10^{-17}$ printed;
-\item $M_{\tilde T}\le0.30084186609915446254$, against $0.30084186609915448$ printed;
-\item $M_{\tilde T^{\otimes2}}\ge0.60168561432394164362$, against $0.60168561432394163$ printed.
-\end{itemize}
-Hence
-\[
-M_{\tilde T^{\otimes2}}-2M_{\tilde T}\ \ge\ 1.8821256327185\times10^{-6}\ \text{nats}.
-\]
-Two sharper bounds hold for the same channel:
-\begin{itemize}
-\item with $B_T<G^\star+10^{-12}$, the gap is at least $2.8821\times10^{-6}$;
-\item if in addition the crude bound $I(U;V|W)\le\ln4$ is replaced by the exact value $0.0092647$
-for the witness, the gap is at least $3.51009\times10^{-6}$.
-\end{itemize}
-The printed~(43) was computed from unrounded values: it exceeds printed (42) minus twice printed
-(40) by $4.6\times10^{-17}$. The certified gap exceeds the printed~(43).
-
-\emph{Transfer.} Marton's coding theorem~\cite{Marton79} (see also~\cite[Ch.~8]{EGK11}) applies
-to the super-channel $\tilde T^{\otimes2}$. Halving
-the rates, padding odd blocklengths and taking product sub-codes puts a point $(0,R_1,R_2)$ with
-$R_1+R_2>M_{\tilde T}$ into the capacity region of $\tilde T$. Every point of Marton's region,
-with or without a common message, satisfies $R_0+R_1+R_2\le M_{\tilde T}$, so the inclusion is
-strict.
-
-\section{Audit of the original certificate}\label{sec:audit}
-
-We read the original certificate files (seven JSON files) as untrusted data and checked them
-with our own Arb code. Every check passed:
-\begin{itemize}
-\item the instance equals the paper's;
-\item the stored target $B$ satisfies $B-G^\star=5\times10^{-7}$;
-\item the stored boundary modulus dominates its formula;
-\item all $81$ maps and both branches are present, each with all $15$ (respectively $7$) faces;
-\item face targets equal $B-(4-|S|)\omega$ exactly;
-\item every recorded pruned upper bound is below its target, and no boxes remain;
-\item the vertex values agree with ours to $10^{-40}$;
-\item the box total is $4{,}729{,}704$.
-\end{itemize}
-
-The individual boxes are not stored, so the bounds cannot be re-derived from the files. Instead,
-we re-ran the original engine under different gmpy2 and MPFR versions, and all $83$ transcript
-digests matched. We also prove a boundary lemma that justifies their face recursion with a
-sharper modulus. Let $p=(1-r)q+re_i$, where $q$ puts no mass on cell~$i$. With $B$ the indicator of
-cell~$i$,
+\subsection{Definition}
+Following~\cite[Sec.~III-D]{HLL}, let $M=2\times10^6$, $N=2^M$ and $L=\ln N=M\ln2$. Let
 \begin{align*}
-G(p)&=\textstyle\sum_bP(b)G(p_b)+\ab I(B;Y)+\alpha I(B;Z)+H(B)-I(B;UY)-I(B;VZ)\\
-&\le(1-r)G(q)+rG(e_i)+h_2(r).
+\lambda&=99999977198527428838942/10^{23},\\
+\delta_0&=20970790337007940/10^{23},\\
+\delta_1&=1830682234153118/10^{23},
 \end{align*}
+so that $\lambda+\delta_0+\delta_1=1$ exactly. The channel $\Tt$ has input $(x,k)\in\{0,1,2\}\times[N]$. For
+$j=0,1$ let $G_j(x,k)=k$ if $x=j$ and $G_j(x,k)=e_j$ otherwise, where $e_0,e_1\notin[N]$ are erasure
+symbols. Each use of $\Tt$ draws a selector $S\in\{\mathrm b,0,1\}$, independently of the input, with
+$P(S=\mathrm b)=\lambda$ and $P(S=j)=\delta_j$:
+\begin{itemize}
+\item if $S=\mathrm b$, the outputs are $(\mathrm b,Y)$ and $(\mathrm b,Z)$ with $(Y,Z)\sim T_Y(\cdot|x)T_Z(\cdot|x)$;
+\item if $S=j$, both outputs equal $(j,G_j(x,k))$.
+\end{itemize}
+The selector is part of both outputs. This is the receiver-revealed mixture
+of~\cite[(34)--(35)]{HLL}. It is an ordinary finite broadcast channel without input constraints.
+
+\subsection{The gain}
+
+\begin{proposition}\label{prop:lift}
+For the channel $\Tt$,
+\[
+M_{\Tt}\le 0.30084136610026846970,\qquad M_{\Tt^{\otimes2}}\ge 0.60168624229708739202,
+\]
+so that $M_{\Tt^{\otimes2}}-2M_{\Tt}\ge 3.5100965\times10^{-6}$. With the ingredients of~\cite{HLL}, namely
+the bound~(25), the mixture value of~\cite[(46)]{HLL} and $I(U;V|W)\le\ln4$, the same argument gives
+\[
+M_{\Tt}\le0.30084186609915446254,\qquad M_{\Tt^{\otimes2}}\ge0.60168561432394164362,
+\]
+and a gain of at least $1.8821256327185\times10^{-6}$. This proposition is numerically proved by exact rational arithmetic and
+ball arithmetic at $320$ bits, given the inequalities of Appendix~\ref{app:lift}.
+\end{proposition}
+
+\begin{IEEEproof}
+By Appendix~\ref{app:lift},
+\begin{align*}
+M_{\Tt}&\le\lambda f_\tau(p^*)+\textstyle\sum_{j=0,1}\delta_j\big[h_2(p^*_j)+p^*_jL\big]+\varepsilon,\\
+M_{\Tt^{\otimes2}}&\ge\lambda^2M_{T^{\otimes2}}(P^*)+2L(\delta_0p^*_0+\delta_1p^*_1)-(1-\lambda^2)\,I(U;V|W),
+\end{align*}
+where $f_\tau(p)=\alpha H_p(Y)+\ab H_p(Z)+\tau-a\cdot p$ for any $\tau\ge B_T$, and $\varepsilon$ is any
+upper bound on $\max_is_i-\min_is_i$ for $s=\nabla\Phi(p^*)$ with
+$\Phi=\lambda f_\tau+\sum_j\delta_j[h_2(p_j)+p_jL]$. Its coordinates are
+\begin{multline*}
+s_x=\lambda\Big(-\alpha\sum_yT_Y(y|x)(1+\ln q_Y(y))-\ab\sum_zT_Z(z|x)(1+\ln q_Z(z))-a_x\Big)\\
++\mathbf 1\{x\in\{0,1\}\}\,\delta_x\Big(L+\ln\frac{1-p^*_x}{p^*_x}\Big),
+\end{multline*}
+with $q_Y=p^*T_Y$ and $q_Z=p^*T_Z$. All weights, $p^*$ and the table of $P^*$ are exact
+rationals; $L$, logarithms and entropies are Arb balls. Ball arithmetic gives
+$\varepsilon\le1.8467576558228\times10^{-17}$, below the printed bound $1.846843880121467\times10^{-17}$
+of~\cite[(39)]{HLL}. With $\tau=T_{12}$ (Theorem~\ref{thm:main}), the exact $M_{T^{\otimes2}}(P^*)$ of
+Section~\ref{sec:gap} and the exact $I(U;V|W)=0.0092647350296779100317\ldots$ of $P^*$, upper bounds are
+taken at upper endpoints and lower bounds at lower endpoints. This gives the first pair of numbers. With
+$\tau=T_5$, the mixture lower bound and $\ln4$, it gives the second. The large terms
+$2L\delta_jp^*_j$ cancel exactly in the difference; the direct and the cancelled evaluations of the gain agree
+to $10^{-95}$.
+\end{IEEEproof}
+
+\begin{remark}
+By~\cite[Thm.~5]{HLL}, which uses only Marton's coding theorem~\cite{Marton79,EGK11} applied to the
+super-channel $\Tt^{\otimes2}$ together with halving of rates and padding of odd block lengths,
+Proposition~\ref{prop:lift} implies that the capacity region of $\Tt$ contains a point
+$(0,R_1,R_2)$ with $R_1+R_2>M_{\Tt}$. Every point of Marton's region, with or without a common
+message and common auxiliary, has $R_0+R_1+R_2\le M_{\Tt}$, so Marton's region is strictly smaller.
+\end{remark}
+
+\begin{remark}[Presentation slips in~\cite{HLL}]
+None of the following affects validity. In~(24) the middle quantity is $L_{1-\alpha}$, not $L_\alpha$,
+in the notation of~\cite[(3)]{HLL}; the conclusion holds for both. The hypothesis of~\cite[Prop.~3]{HLL}
+that $X$ is a function of $(U,V,W)$ is not needed. In~(51) the selector pairs where both coordinates
+use shaping components are not written out; they are treated in Appendix~\ref{app:lift}. The printed~(43)
+was computed from unrounded values: it exceeds printed~(42) minus twice printed~(40) by
+$4.6\times10^{-17}$, but the certified gain exceeds the printed~(43). The printed value of~(27) rounds
+the mixture value $0.18330459432065522490176\ldots$ up in the $22$nd digit.
+\end{remark}
+
+\section{Check of the original certificate files}\label{sec:audit}
+
+The certificate archived with~\cite{HLL} consists of seven files of per-face summaries. We read them
+as untrusted data and checked them with our own ball-arithmetic code. The stored instance equals
+Table~\ref{tab:params}. The stored target $B$ satisfies $B-G^\star=5\times10^{-7}$. All $81$ maps and both
+branches are present with all faces. Every recorded pruned upper bound is below its target, no boxes
+remain, and the total box count is $4{,}729{,}704$. The individual boxes are not stored, so the bounds
+cannot be re-derived from the files. Re-running the original engine under different arbitrary-precision
+library versions reproduced all $83$ stored transcript hashes.
+
+\begin{remark}
+The face recursion of the original certificate rests on a boundary modulus. A sharper one follows
+from a mixture identity. Let $p=(1-r)q+re_i$, where $q$ puts no mass on cell~$i$, and let $B$ be the
+indicator of cell~$i$, a function of $(U,V)$. The chain rule gives
+\[
+G(p)=(1-r)G(q)+rG(e_i)+\ab I(B;Y)+\alpha I(B;Z)+H(B)-I(B;U,Y)-I(B;V,Z).
+\]
+Since $I(B;Y)\le I(B;U,Y)$, $I(B;Z)\le I(B;V,Z)$ and $\alpha,\ab\le1$, this yields
+$G(p)\le(1-r)G(q)+rG(e_i)+h_2(r)$. Our certificate does not use this bound.
+\end{remark}
 
 \section{What is and is not established}\label{sec:status}
 
-Theorem~\ref{thm:main} rests on four things:
+Theorem~\ref{thm:main} and Propositions~\ref{prop:gap} and~\ref{prop:lift} are certified numerical
+computations. Their correctness rests on Arb's guaranteed enclosures, exact integer and rational
+arithmetic, and the soundness argument in the proof of Theorem~\ref{thm:main}, as implemented in about
+$365$ lines of code. Corollary~\ref{cor:BT} also rests on the cited theorem~\cite[Thm.~3]{AGN}. The
+transfer to capacity regions rests on Marton's coding theorem~\cite{Marton79}. The analytic lifting
+steps of~\cite{HLL} are proved in Appendix~\ref{app:lift}. We did not check the Markovity counterexample
+of~\cite[(20)--(21)]{HLL}, which the chain does not use. None of these results is formally verified in a
+proof assistant.
+
+The certificate code, the scripts for Propositions~\ref{prop:gap} and~\ref{prop:lift}, and their outputs are
+available as supplementary material. The certificate uses python-flint~0.9.0 for Arb and shares no
+numerical code with the implementation of~\cite{HLL}. With $T_{12}$ it runs in about three minutes on a
+laptop.
+
+\appendices
+
+\section{The two-letter law}\label{app:table}
+
+Table~\ref{tab:twoletter} reproduces the rational components of~\cite[App.~A]{HLL}, which we checked
+entry by entry against the preprint. Each row gives a nonzero value of
+$P(w_c,u,v,x_1,x_2\mid Q=q)$ as the listed numerator over $10^{12}$. Each component sums to $1$.
+
+\begin{table}[h]
+\centering
+\caption{The components $P(\cdot\mid Q=q)$ of the two-letter law $P^*$, numerators over $10^{12}$.}\label{tab:twoletter}
+\footnotesize
+\begin{tabular}{ccccr@{\qquad}ccccr}
+\toprule
+\multicolumn{5}{c}{$q=0$} & \multicolumn{5}{c}{$q=1$}\\
+\cmidrule(r){1-5}\cmidrule(l){6-10}
+$w_c$&$u$&$v$&$x_1x_2$&numerator & $w_c$&$u$&$v$&$x_1x_2$&numerator\\
+\midrule
+0&0&0&11&2 & 0&0&0&11&3\\
+0&0&1&01&1{,}384{,}478{,}680 & 0&0&1&01&1{,}422{,}792{,}872\\
+0&0&2&10&1{,}384{,}478{,}680 & 0&0&2&10&1{,}422{,}792{,}872\\
+0&0&3&11&15{,}902{,}736{,}192 & 0&0&3&11&16{,}393{,}806{,}593\\
+0&1&0&10&16 & 0&1&0&10&25\\
+0&1&1&00&10{,}209{,}427{,}117 & 0&1&1&00&10{,}187{,}677{,}513\\
+0&1&2&12&23{,}193{,}325{,}149 & 0&1&2&12&23{,}143{,}812{,}089\\
+0&1&3&10&117{,}244{,}957{,}226 & 0&1&3&10&117{,}357{,}754{,}072\\
+0&2&0&01&16 & 0&2&0&01&25\\
+0&2&1&21&23{,}193{,}325{,}149 & 0&2&1&21&23{,}143{,}812{,}089\\
+0&2&2&00&10{,}209{,}427{,}117 & 0&2&2&00&10{,}187{,}677{,}513\\
+0&2&3&01&117{,}244{,}957{,}226 & 0&2&3&01&117{,}357{,}754{,}072\\
+0&3&0&00&55 & 0&3&0&00&88\\
+0&3&1&20&81{,}553{,}873{,}546 & 0&3&1&20&81{,}614{,}505{,}516\\
+0&3&2&02&81{,}553{,}873{,}546 & 0&3&2&02&81{,}614{,}505{,}516\\
+0&3&3&00&411{,}998{,}751{,}962 & 0&3&3&00&413{,}588{,}568{,}366\\
+1&0&0&00&732{,}352{,}219 & 1&0&0&00&720{,}151{,}199\\
+1&0&3&11&14{,}837{,}590{,}966 & 1&0&2&11&18\\
+1&1&0&22&42 & 1&0&3&11&14{,}244{,}922{,}559\\
+1&1&3&00&166 & 1&1&0&22&45\\
+1&2&0&22&18 & 1&1&3&00&171\\
+1&2&3&00&70 & 1&2&0&22&26\\
+1&3&0&22&18{,}184{,}877{,}091 & 1&2&3&00&100\\
+1&3&3&00&71{,}171{,}567{,}749 & 1&3&0&22&18{,}173{,}758{,}170\\
+&&&& & 1&3&1&00&1\\
+&&&& & 1&3&2&00&88\\
+&&&& & 1&3&3&00&69{,}425{,}708{,}399\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Proofs of the lifting inequalities}\label{app:lift}
+
+The statements below are those of~\cite[(24), (12), Thm.~2, Thm.~4]{HLL}, in the form used by
+Proposition~\ref{prop:lift}. We give complete proofs. For a law $P$ we write
+$L_t(P)=(1-t)I(W;Y)+tI(W;Z)+I(U;Y|W)+I(V;Z|W)-I(U;V|W)$, so that $M_T(P)=\min_{t\in[0,1]}L_t(P)$ because
+$L_t$ is affine in $t$.
+
+\subsection{The dual bound}\label{app:dual}
+Let $\tau\ge B_T$, and let $P=P_{WUVX}$ have $P_X=p$. Write $P_w$ for the law of $(U,V,X)$ given
+$W=w$; under $P_w$ the chain $(U,V)\to X\to(Y,Z)$ holds through the same channel. Expanding
+$I(W;Y)=H(Y)-\sum_wP(w)H(Y|W=w)$, likewise for $Z$, and averaging the conditional terms gives
+\begin{multline*}
+\alpha I(W;Y)+\ab I(W;Z)+I(U;Y|W)+I(V;Z|W)-I(U;V|W)\\
+=\alpha H_p(Y)+\ab H_p(Z)-a\cdot p+\textstyle\sum_wP(w)G(P_w).
+\end{multline*}
+Each $G(P_w)\le B_T\le\tau$, and $\min\{I(W;Y),I(W;Z)\}\le\alpha I(W;Y)+\ab I(W;Z)$. Hence $M_T(P)\le f_\tau(p)$,
+and so $M_T(p)\le f_\tau(p)$; with $\tau=B_T$ this is $M_T(p)\le UB(p)$. The function $f_\tau$ is concave,
+since $p\mapsto H(pT_Y)$ and $p\mapsto H(pT_Z)$ are concave.
+
+\subsection{One-letter upper bound for the lifted channel}
+Fix finite $W,U,V$ and a law $P$ of $(W,U,V,\tilde X)$ with $\tilde X=(X,K)$, and let $p=P_X$. The
+selector $S$ is independent of $(W,U,V,\tilde X)$ and is part of both outputs, so
+\[
+I(W;\tilde Y)=I(W;S)+I(W;\tilde Y|S)=\lambda I(W;Y)+\textstyle\sum_j\delta_jI(W;G_j),
+\]
+and in the same way $I(U;\tilde Y|W)=\lambda I(U;Y|W)+\sum_j\delta_jI(U;G_j|W)$, with the analogous identities for
+$\tilde Z$. Here $Y,Z$ are the base-channel outputs of $X$ and $G_j=G_j(\tilde X)$. The term $I(U;V|W)$ involves
+no output, and $\lambda+\sum_j\delta_j=1$. The shaping contributions $c=\sum_j\delta_jI(W;G_j)$ are the same for both
+receivers, so $\min\{\lambda u+c,\lambda v+c\}=\lambda\min\{u,v\}+c$. Collecting terms,
+\[
+M_{\Tt}(P)=\lambda M_T(P_{WUVX})+\textstyle\sum_j\delta_j\big[I(W;G_j)+I(U;G_j|W)+I(V;G_j|W)-I(U;V|W)\big].
+\]
+For a common output $G$, $I(U;G|W)+I(V;G|W)-I(U;V|W)=I(U,V;G|W)-I(U;V|W,G)$, so each bracket is at most
+$I(W,U,V;G_j)\le H(G_j)$. The indicator $E_j=\mathbf 1\{X=j\}$ is a function of $G_j$, so
+$H(G_j)=h_2(p_j)+p_jH(K|X=j)\le h_2(p_j)+p_jL$. Since $M_T(P_{WUVX})\le M_T(p)\le f_\tau(p)$,
+\[
+M_{\Tt}(P)\le\Phi(p):=\lambda f_\tau(p)+\textstyle\sum_j\delta_j\big[h_2(p_j)+p_jL\big].
+\]
+$\Phi$ is concave on $\Delta(\mathcal X)$. It is differentiable at $p^*$ because $p^*>0$ and all channel
+entries are positive. So $s=\nabla\Phi(p^*)$ satisfies $\Phi(p)\le\Phi(p^*)+\langle s,p-p^*\rangle$. With
+$c=\min_is_i$,
+\[
+\langle s,p-p^*\rangle=\textstyle\sum_i(s_i-c)p_i-\sum_i(s_i-c)p^*_i\le\max_is_i-c,
+\]
+because $s_i-c\ge0$ and $\sum_ip_i=1$. Taking the supremum over $P$ gives
+$M_{\Tt}\le\Phi(p^*)+\max_is_i-\min_is_i$. This is the first inequality in the proof of
+Proposition~\ref{prop:lift}. With the exact gradient-shaping weights of~\cite[Thm.~2]{HLL} the range
+would vanish; the rational weights above leave the residual $\varepsilon$.
+
+\subsection{Two-letter lower bound for the lifted channel}
+Let $P^*$ be the law of Section~\ref{sec:gap} with $W=(Q,W_c)$, and let $C=I(U;V|W)$ under $P^*$. Draw
+$K_1,K_2$ independent and uniform on $[N]$, independent of $(W,U,V,X_1,X_2)$. Put $\tilde W=(W,K_1,K_2)$ and
+$\tilde X_\ell=(X_\ell,K_\ell)$, and keep $U,V$. This is a law for $\Tt^{\otimes2}$. The selectors $S_1,S_2$ are
+i.i.d., independent of $(\tilde W,U,V,\tilde X_1,\tilde X_2)$, and revealed to both receivers. So for each
+$t\in[0,1]$, $L_t$ of the lifted law equals the average over selector pairs $\mathbf s=(s_1,s_2)$ of
+$\Lambda_{\mathbf s}=(1-t)I(\tilde W;Y^{\mathbf s})+tI(\tilde W;Z^{\mathbf s})+I(U;Y^{\mathbf s}|\tilde W)+I(V;Z^{\mathbf s}|\tilde W)$,
+minus $I(U;V|\tilde W)=C$. Here $Y^{\mathbf s},Z^{\mathbf s}$ are the outputs of the component pair
+$\mathbf s$. We bound $\Lambda_{\mathbf s}$ case by case.
 \begin{itemize}
-\item the cited theorem~\cite[Thm.~3]{AGN};
-\item Arb's guaranteed enclosures;
-\item exact integer arithmetic;
-\item the correctness of about $350$ lines of our code, whose soundness argument is
-Lemma~\ref{lem:box}.
+\item $\mathbf s=(\mathrm b,\mathrm b)$, with probability $\lambda^2$. The labels are independent of
+$(W,U,V,Y^2,Z^2)$, so every term equals its value without labels, and
+$\Lambda_{\mathbf s}=L_t^{T^{\otimes2}}(P^*)+C$.
+\item $\mathbf s=(j,\mathrm b)$. Dropping nonnegative terms gives
+$\Lambda_{\mathbf s}\ge I(\tilde W;G_j(\tilde X_1))\ge I(K_1;G_j(\tilde X_1))$. Given $K_1$, the output $G_j$ and
+$E_j=\mathbf 1\{X_1=j\}$ determine each other, and $E_j$ is independent of $K_1$. So
+$I(K_1;G_j)=H(G_j)-H(E_j)=p^*_jL$, using that the marginal of $X_1$ is $p^*$. The case $(\mathrm b,j)$ is
+symmetric.
+\item $\mathbf s=(i,j)$, both shaping. Then $\Lambda_{\mathbf s}\ge I(K_1,K_2;G_i(\tilde X_1),G_j(\tilde X_2))$.
+Given $(K_1,K_2)$ the pair of outputs and the pair of indicators determine each other, and the indicators
+are independent of the labels. Given the indicators, the outputs reveal exactly the independent uniform
+labels of the active coordinates. Hence the mutual information equals $p^*_iL+p^*_jL$. This holds for any
+correlation between $X_1$ and $X_2$, and also for $i=j$.
 \end{itemize}
-With Section~\ref{sec:lift}, the full chain of~\cite{HLL} is independently checked. It rests on
-four inputs:
-\begin{itemize}
-\item~\cite[Thm.~3]{AGN};
-\item Marton's coding theorem~\cite{Marton79};
-\item Arb~\cite{Arb};
-\item our verification code.
-\end{itemize}
-We did not check the Markovity counterexample~\cite[(20)--(21)]{HLL}, which the chain does not
-use. There is no formal (Lean) proof, and the certificate code, the lifting code and the lifting
-proofs have not been audited independently beyond the checks reported here.
+Coordinate $1$ thus earns $p^*_jL$ on all pairs with $s_1=j$, of total probability $\delta_j$, and likewise for
+coordinate $2$. Therefore
+\[
+L_t(\text{lifted law})\ge\lambda^2\big(L_t^{T^{\otimes2}}(P^*)+C\big)+2L\textstyle\sum_j\delta_jp^*_j-C
+=\lambda^2L_t^{T^{\otimes2}}(P^*)+2L\sum_j\delta_jp^*_j-(1-\lambda^2)C.
+\]
+Only the first term depends on $t$ and $\lambda^2\ge0$, so taking the minimum over $t$ gives
+$M_{\Tt^{\otimes2}}\ge\lambda^2M_{T^{\otimes2}}(P^*)+2L\sum_j\delta_jp^*_j-(1-\lambda^2)C$. Finally
+$C\le\ln4$ because $|\mathcal U|=4$. This is the second inequality in the proof of
+Proposition~\ref{prop:lift}.
 
 \section*{Acknowledgment}
 This work was carried out by AI agents under human direction: the independent branch-and-bound
-re-implementation, Arb certifications, analytic lifting checks and manuscript drafting were done by
-AI agents. The results are certified numerically but not formally verified in Lean~4, and no separate
-human review was performed.
+re-implementation, the ball-arithmetic certifications, the analytic checks of the lifting and the
+drafting were done by AI agents. The main results were validated by certified numerical computation
+together with cited theorems, not by Lean~4 proofs, and were cross-checked by independent AI referee
+agents; no separate human review was performed.
 
 \bibliographystyle{IEEEtran}
 \bibliography{references}
