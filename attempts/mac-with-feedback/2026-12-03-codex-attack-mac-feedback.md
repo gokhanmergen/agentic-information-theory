@@ -3,17 +3,17 @@ problem: mac-with-feedback
 date: 2026-12-03
 attempter: codex-attack-mac-feedback
 model: gpt-6.2-sol
-type: partial-result
+type: full-solution-claim
 status: unverified
 ---
 
 ## Summary
 
-No finite strategy horizon works uniformly over rational multiple-access channels, even with binary inputs, three output symbols, and strictly positive transition probabilities. The construction independently erases most outputs of a fixed binary MAC. Its feedback capacity region scales exactly by the retention probability, while any bounded strategy horizon has too few retained uses to exploit a known two-letter gain. I also give a criterion on the unthinned channel that would make a single thinned channel disprove the frozen statement.
+A strictly positive rational MAC with two binary inputs and a ternary output has a gap between its feedback sum capacity and its Cover–Leung strategy region at every finite horizon. This gives a mathematical disproof of the frozen statement. The construction independently erases outputs of a smoothed binary random-selector MAC. A rigorous interval certificate shows that on the base channel a two-use strategy strictly improves the weighted information sum at every dual weight that could support the operational capacity.
 
 ## Approach
 
-The direct problem asks whether each channel has a finite stabilization horizon. An initial-use cut penalty in the earlier December 3 wave only proves strictness when the operational region attains the associated cut. I instead separated the time horizon from the number of informative uses by flagging independent erasures. Given the entire flag sequence, every strategy is an ordinary shorter strategy on the base channel. This yields both a direct lower bound on the required horizon and a criterion for strictness at every horizon.
+The direct problem asks whether each channel has a finite stabilization horizon. An initial-use cut penalty in the earlier December 3 wave only proves strictness when the operational region attains the associated cut. I instead separated the time horizon from the number of informative uses by flagging independent erasures. Given the entire flag sequence, every strategy is an ordinary shorter strategy on the base channel. This yields a criterion for strictness at every horizon. I then checked that criterion uniformly over an interval of dual weights on the binary random-selector MAC.
 
 Let $W$ be a finite MAC with nonempty alphabets. For $0<\varepsilon<1$, the thinned channel $W_\varepsilon$ returns a fresh erasure symbol with probability $1-\varepsilon$ and otherwise gives the output of $W$. The output and feedback both include the erasure. Write $\mathcal R_k(W)$ for the frozen Cover–Leung strategy region, $C(W)$ for the operational feedback region, and $s_k(W),s(W)$ for their maximum sums. Rates and entropies are in bits.
 
@@ -27,7 +27,11 @@ Let $W$ be a finite MAC with nonempty alphabets. For $0<\varepsilon<1$, the thin
 3. **[proved]** Write $g_m(\lambda)$ for the maximum of $(1-\lambda)(a_1+a_2)+\lambda d$ over normalized information triples of horizon $m$ on $W$, where $a_i$ is the corresponding individual right side and $d$ the sum right side. There exists $\lambda_*\in[0,1]$ such that $\sup_m g_m(\lambda_*)=s(W)$. For every $k$,
    $$\frac{s_k(W_\varepsilon)}{\varepsilon}\le
       \mathbb E\,g_{1+\operatorname{Bin}(k-1,\varepsilon)}(\lambda_*).$$
-   Hence any base channel with $g_1(\lambda_*)<s(W)$ at a minimizing $\lambda_*$ yields a counterexample to finite stabilization at every $0<\varepsilon<1$. Establishing that premise for a particular finite channel remains open in this attempt.
+   Hence any base channel with $g_1(\lambda_*)<s(W)$ at a minimizing $\lambda_*$ yields a counterexample to finite stabilization at every $0<\varepsilon<1$. The next claim verifies this premise explicitly.
+
+4. **[proved]** Let $W$ output a uniformly chosen one of its two input bits and let $V=(1-10^{-7})W+10^{-7}\operatorname{Unif}\{0,1\}$ be its uniformly smoothed version. For every $0<\varepsilon<1$ and $k\ge1$,
+   $$s_k(V_\varepsilon)\le s(V_\varepsilon)-\frac{\varepsilon(1-\varepsilon)^{k-1}}{4000}.$$
+   In particular $V_{1/2}$ has rational strictly positive transition probabilities and disproves the frozen statement for alphabets of sizes $(2,2,3)$. The all-horizon inequality also holds for $W_\varepsilon$ with denominator $2000$.
 
 ## Details
 
@@ -62,13 +66,43 @@ $$\frac{m\Pr[\operatorname{Bin}(k,\varepsilon)=m]}{k\varepsilon}
  =\Pr[1+\operatorname{Bin}(k-1,\varepsilon)=m].$$
 This proves the announced upper bound. If $g_1(\lambda_*)<s(W)$, the event of one retained use has strictly positive size-biased weight $(1-\varepsilon)^{k-1}$ for every finite $k$. Every other term is at most $s(W)$. Thus that premise would give a single all-horizon counterexample. The available statement $s_1(W)<s(W)$ by itself gives a gap at some one-letter dual weight, and leaves the minimizing weight of the operational region to be determined.
 
+### 4. The selector satisfies the all-horizon criterion
+
+Fix the base selector $W$. For independent binary inputs with one-probabilities $a,b$, set $d(a,b)=1-a-b+2ab$ and $g(v)=h_2(v/2)-v$. Then the private informations are
+$$
+A_1(a,b)=(1-b)g(a)+bg(1-a),\qquad
+A_2(a,b)=(1-a)g(b)+ag(1-b).
+$$
+For a product mixture the joint information is at most the mixture of $d(a,b)$, since the output entropy is at most one and its conditional entropy given the two inputs is their disagreement probability. Conversely, each fixed $(a,b)$ can be mixed with its simultaneously complemented bias pair $(1-a,1-b)$ with equal weights. This makes the output fair and preserves $d,A_1,A_2$. Thus
+$$g_1(\lambda)=\max_{a,b\in[0,1]}\bigl[(1-\lambda)(A_1(a,b)+A_2(a,b))+\lambda d(a,b)\bigr]. \tag{1}$$
+
+We also use a genie converse, of the same form as the dependence-balance bound with genie $X_1$ [4]. For completeness, let $T_t=(Y^{t-1},X_1^{t-1})$ for a feedback code. Conditional on $T_t$, the two messages are independent: for a fixed transcript its likelihood is a product of the user-1 consistency indicator and the product of channel probabilities with fixed user-1 inputs and user-2 inputs determined by the second message. Thus the current inputs have independent Bernoulli laws, with biases $(a_t,b_t)$ conditional on the transcript. For user 1, give the decoder all of $X_1^n$ and the other message. In the chain for $I(M_1;X_1^n,Y^n\mid M_2)$ each summand is at most $H(X_{1t}\mid T_t)$, since given the history, $M_2$ and $X_{1t}$ the fresh output law is independent of $M_1$. For user 2 the chain for $I(M_2;Y^n\mid M_1)$ already knows $X_1^{t}$ at step $t$. Its information is at most $I(X_{2t};Y_t\mid X_{1t},T_t)$ by removing the first message from the first entropy and using the fixed row law for the second. For the sum, $I(M_1,M_2;Y^n)\le n-\sum_t H(Y_t\mid X_{1t},X_{2t})$. Fano gives, with expectation over a uniform time and its transcript, the asymptotic bounds $R_1\le \mathbb E h_2(a)$, $R_2\le\mathbb E A_2(a,b)$, and $R_1+R_2\le\mathbb E d(a,b)$.
+
+The selector has user-exchange symmetry and the capacity region is convex, so its maximum sum is attained at a symmetric rate pair. Let $(w_1,w_2,w_3)=(1954,75199,22847)/100000$. At a symmetric rate $R$, the three bounds yield
+$$R\le\max_{a,b}\bigl[w_1h_2(a)+w_2 A_2(a,b)+(w_3/2)d(a,b)\bigr]<0.316. \tag{2}$$
+The last inequality is certified below. Thus $s(W)<0.632$. Also the test $a=b=2/25$ in (1) gives $g_1(3/5)>0.635$ and has positive slope as an affine function of $\lambda$. In particular every operational minimizing weight of Claim 3 is less than $3/5$.
+
+Here is the finite certificate for $g_2(\lambda)>g_1(\lambda)+1/2000$ on $[0,3/5]$. Partition the interval into the 30 subintervals with endpoints $j/50$. For each interval, the companion JSON supplies one two-use strategy law on four auxiliary values and the eight binary strategies for each user. All probabilities are exact rational numbers. The verifier derives their two normalized information sums directly from the channel table. Each law supplies an affine lower bound on $g_2$. At each grid endpoint it verifies (1) is below each adjacent affine lower bound by more than $1/2000$. The function $g_1$ is convex in $\lambda$, as a supremum of affine functions. Therefore its chord is an upper bound on each subinterval, and the same two-use witness beats that entire chord. This proves the uniform strict improvement.
+
+For (1) and (2), the verifier partitions $[0,1]^2$ into dyadic rectangles. It replaces $h_2(a)$ and each occurrence of $g(a),g(1-a),g(b),g(1-b)$ by the tangent at the appropriate midpoint. Every coefficient multiplying one of those concave functions is nonnegative throughout the rectangle. After substitution the resulting upper bound is bilinear and its maximum is at a corner. Interval evaluation encloses every corner from above. The finite covering therefore verifies the needed continuous inequalities on their whole domains.
+
+To transfer to $V$, the entropy-continuity estimate in Section 2 also shows $|g_m^V(\lambda)-g_m^W(\lambda)|<10^{-4}$ for $m=1,2$, uniformly in $\lambda$. The smoothed channel is a stochastic degradation of the selector even with the common noiseless feedback, in the following operational sense. On the selector, let all three parties postprocess each output using a prespecified independent binary flip schedule, and run a code designed for the smoothed channel on those postprocessed outputs. Averaging over the flip schedule gives its smoothed-channel error, so at each blocklength some fixed schedule has no larger average error. Hence $s(V)\le s(W)<0.632$. The lower bound $g_1^W>0.635$ on $[3/5,1]$ keeps every minimizing weight for $V$ below $3/5$. For every such weight $\lambda_*$,
+$$g_1^V(\lambda_*)+1/4000<g_2^V(\lambda_*)\le s(V).$$
+The same argument for the unsmoothed selector uses the stronger margin $1/2000$. Apply Claim 3 using the size-biased probability $(1-\varepsilon)^{k-1}$ of one retained letter, and use operational scaling to get Claim 4.
+
+For the explicit frozen witness take $\varepsilon=1/2$. On a diagonal input $(x,x)$ the two binary output probabilities are $1/2-1/(4\cdot10^7)$ at $x$ and $1/(4\cdot10^7)$ at $1-x$. On an off-diagonal input they are both $1/4$. The erasure has probability $1/2$ on every input. This is a channel on the frozen types $\mathrm{Fin}\ 2\times\mathrm{Fin}\ 2\to\mathrm{Fin}\ 3$ with the erasure labelled 2. Both regions of the frozen statement are bounded and closed. Their strictly different sum suprema at every positive integer horizon establish inequality of the sets, without requiring evaluation of the exact operational sum.
+
 ## Verification
 
-The positivity perturbation is controlled on the two fixed horizons by conditional entropy continuity. The base upper and lower intervals were rerun from the repository root with `code/wave2-nit/certify_db_and_cl1.py` and `code/wave2-nit/certify_achievable_exact.py` under the recorded NumPy and mpmath environment. The stricter interval endpoints in the rerun were $0.576522826233$ and $0.5844230403145779$. No newly optimized floating-point strategy is needed. The exact finite-region equality for any fixed thinned channel is still unknown without the further premise in Claim 3.
+The main finite computation is reproducible by running `python3 attempts/mac-with-feedback/code/selector-erasure/verify_selector.py` in an environment with mpmath. The 30 laws are in [two_use_witnesses.json](code/selector-erasure/two_use_witnesses.json), and the complete checker is [verify_selector.py](code/selector-erasure/verify_selector.py). It builds every two-use row and marginal with exact fractions. It encloses logarithms with 60-digit interval arithmetic and never uses the numerical optimizer. The certificate covers the 31 support-weight grid values with 2,337 rectangles, and the genie inequality with 223 rectangles. The rounded lower margin from the support check is above $0.0005058$. The positivity perturbation uses only entropy continuity on horizons one and two.
+
+For the simpler nonuniformity bound in Claim 2, I also reran the existing base certificates `code/wave2-nit/certify_db_and_cl1.py` and `code/wave2-nit/certify_achievable_exact.py`. They give a one-use upper value $0.576522826233$ and a two-use lower value $0.5844230403145779$.
+
+This is a mathematical proof with a reproducible interval certificate, pending independent review. The frozen Lean statement is unchanged. No Lean solution or kernel verification is claimed. The local development currently lacks the operational Cover–Leung achievability needed to use the capacity characterization inside Lean.
 
 ## Dead ends and novelty check
 
-The product restriction at the first informative use does not apply to the joint-output rate term by itself, because the auxiliary correlates the input pair. Similarly, averaging the minima of the private-sum and joint cut over masks would be invalid. The single-use upper bound keeps both constraints before combining them, and Claim 3 uses one globally supporting dual weight. I searched for “uniform finite letter MAC feedback horizon erasure,” “MAC feedback capacity rare retention Cover Leung,” and “time-scale thinning feedback multiple access code trees,” and checked the strategy definitions in Kramer [2] and Venkataramanan–Pradhan [3]. The flagged-erasure papers found consider erased feedback or different channels. The new conclusion is the absence of an alphabet-dependent finite horizon, with a quantitative lower bound on the required horizon within one rational family.
+The product restriction at the first informative use does not apply to the joint-output rate term by itself, because the auxiliary correlates the input pair. Similarly, averaging the minima of the private-sum and joint cut over masks would be invalid. The single-use upper bound keeps both constraints before combining them, and Claim 3 uses one globally supporting dual weight. I searched for “uniform finite letter MAC feedback horizon erasure,” “MAC feedback capacity rare retention Cover Leung,” and “time-scale thinning feedback multiple access code trees,” and checked the strategy definitions in Kramer [2] and Venkataramanan–Pradhan [3]. Kosut–Effros–Langberg [5] consider this same flagged output erasure and give its one-letter Cover–Leung scaling and the repeat-until-success achievability. I use the converse from fixing a good mask, the size-biased all-horizon bound, and the selector support separation. The primary dependence-balance work supplies the genie pattern, and the full genie argument is included above. The previous repository results separate one from two letters and separate each finite horizon from a joint-input cut. The present example separates every finite horizon from the operational region itself.
 
 ## References
 
@@ -76,4 +110,5 @@ The product restriction at the first informative use does not apply to the joint
 - [1] T. M. Cover and C. S. K. Leung, “An Achievable Rate Region for the Multiple-Access Channel with Feedback,” *IEEE Trans. Inf. Theory*, 1981. [Published text](https://isl.stanford.edu/~cover/papers/transIT/0292cove.pdf).
 - [2] G. Kramer, *Directed Information for Channels with Feedback*, ETH Zürich, 1998, Chapter 5. [Dissertation](https://www.ce.cit.tum.de/fileadmin/w00cgn/lnt/staff/kramer/Papers/KramerThesis.pdf).
 - [3] R. Venkataramanan and S. S. Pradhan, “A New Achievable Rate Region for the Discrete Memoryless Multiple-Access Channel with Noiseless Feedback,” *IEEE Trans. Inf. Theory*, 2011, Section IV. [Author version](https://arxiv.org/abs/0901.1892).
-- R. Tandon and S. Ulukus, “Outer Bounds for Multiple-Access Channels with Feedback Using Dependence Balance,” *IEEE Trans. Inf. Theory*, 2009. [Author version](https://arxiv.org/abs/0806.0080).
+- [4] R. Tandon and S. Ulukus, “Outer Bounds for Multiple-Access Channels with Feedback Using Dependence Balance,” *IEEE Trans. Inf. Theory*, 2009. [Author version](https://arxiv.org/abs/0806.0080).
+- [5] O. Kosut, M. Effros and M. Langberg, “Perfect vs. Independent Feedback in the Multiple-Access Channel,” Sec. III-A and App. B. [Author version](https://arxiv.org/html/2305.06340).
