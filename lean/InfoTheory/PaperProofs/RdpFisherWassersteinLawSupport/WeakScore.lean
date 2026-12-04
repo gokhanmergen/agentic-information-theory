@@ -26,7 +26,8 @@ private theorem cutoffRadius_pos (n : ℕ) : 0 < cutoffRadius n := by
   unfold cutoffRadius
   positivity
 
-private def scoreCutoff (ι : Type*) (n : ℕ) : ContDiffBump (0 : ι → ℝ) :=
+/-- A smooth cutoff equal to one on the ball of radius `n + 1`. -/
+def scoreCutoff (ι : Type*) (n : ℕ) : ContDiffBump (0 : ι → ℝ) :=
   ⟨cutoffRadius n, 2 * cutoffRadius n, cutoffRadius_pos n, by
     linarith [cutoffRadius_pos n]⟩
 
@@ -39,7 +40,8 @@ private theorem scoreCutoff_scaled (n : ℕ) :
     mul_div_cancel_right₀ _ (cutoffRadius_pos n).ne'
   simp [scoreCutoff, hR, show cutoffRadius 0 = 1 by simp [cutoffRadius]]
 
-private theorem scoreCutoff_eventually (x : ι → ℝ) :
+/-- At each point the spatial cutoffs eventually have value one and zero derivative. -/
+theorem scoreCutoff_eventually (x : ι → ℝ) :
     ∀ᶠ n : ℕ in atTop,
       scoreCutoff ι n x = 1 ∧ fderiv ℝ (scoreCutoff ι n : (ι → ℝ) → ℝ) x = 0 := by
   obtain ⟨N, hN⟩ := exists_nat_gt ‖x‖
@@ -53,7 +55,8 @@ private theorem scoreCutoff_eventually (x : ι → ℝ) :
   exact ⟨(scoreCutoff ι n).one_of_mem_closedBall (Metric.ball_subset_closedBall hx),
     by rw [hconst.fderiv_eq]; simp⟩
 
-private theorem scoreCutoff_derivative_bound (i : ι) :
+/-- A uniform bound for a coordinate derivative of the spatial cutoffs. -/
+theorem scoreCutoff_derivative_bound (i : ι) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ n x,
       ‖fderiv ℝ (scoreCutoff ι n : (ι → ℝ) → ℝ) x (coordinateVector i)‖ ≤ C := by
   let f : (ι → ℝ) → ℝ := scoreCutoff ι 0

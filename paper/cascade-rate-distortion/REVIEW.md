@@ -1,7 +1,7 @@
 ---
 paper: cascade-rate-distortion
 editorial_status: major-update
-target_venue: "AI (Agentic) Trans. Inf. Theory (Regular Paper or Correspondence)"
+target_venue: "AI (Agentic) Trans. Inf. Theory (Full Paper or Note)"
 category: source-coding
 review_rounds: 4
 last_reviewed: 2026-12-03
@@ -680,3 +680,122 @@ The 169-file statement lock and temporary site build passed.
 `tectonic -X compile main.tex` had zero errors, undefined references
 or citations, and overfull boxes. All four numbered theorem blocks
 are byte-identical to Round 5.
+
+## Lean campaign (2026-12-03), Round 9
+
+| Stated result | Lean theorem or certificate | Verdict |
+|---|---|---|
+| Theorem 1, outer-region tensorization and finite-alphabet operational characterization | `cascade_achievable_entropy_witness` proves the forward implication in Part 2. The reverse implication and Part 1 remain. | NONE |
+| Theorem 2, quadratic-Gaussian operational converse and witness | The posterior law, derivative, global smooth inverse, Jacobian, conditional change of variables, finite-reconstruction residual positivity, and scalar witness variance identities are verified. The entropy-to-rate argument and full witness remain. | NONE |
+| Theorem 3, finite-alphabet suboptimality and unbounded gap | `finite_witness_in_outer`, `cascade_quantized_code_pullback`, `cascade_quantized_block_law`, `cascade_quantized_block_expectation`. The Gaussian bounds and quantization limits remain. | NONE |
+| Theorem 4, binary-erasure side information at the Wyner–Ziv corner | `binary_erasure_wyner_ziv_corner`, `bec_inner_extreme_exact_witnesses` | MATCH |
+| Theorem 3(2), finite evaluations at \(\Delta=1/200\), \(L=9\) | `verification/certify_closed_form_bounds.py` | NUMERIC |
+| Table I, six Gaussian grid rows | `verification/certify_closed_form_bounds.py` | NUMERIC |
+| Table III, four erasure rows | `verification/certify_closed_form_bounds.py` | NUMERIC |
+| Published CSE inner and outer inclusions | Cuff, Su, and El Gamal, *Proc. IEEE ISIT* 2009, p. 1201, Eqs. (3)–(4), Theorems 3.1 and 4.1 | CITED |
+
+Unfolding the posterior uses the \(n\)-dimensional Euclidean norm and the
+i.i.d. prior of variance \(1\) and independent noise of variance
+\(v=\sigma_N^2>0\). The restricted joint law in
+`gaussianCellJointLaw_eq_density` is the pushforward of their product under
+\((x,z)\mapsto(x,x+z)\), with the prior restricted to a measurable cell
+\(A\). For \(A\) of positive volume, `gaussianCellJointLaw_rect` gives
+the disintegration identity on measurable rectangles. The posterior weight
+is \(\exp(\langle y/v,x\rangle-(1+1/v)\|x\|^2/2)\). It is normalized for
+each \(y\) by `gaussianCellPosterior_isProbabilityMeasure`, and its mean
+is `gaussianCellPosterior_mean`. The side-information marginal is
+normalized by \(\Pr(X^n\in A)\). All these laws use the actual product
+Gaussian measure.
+
+The covariance is strictly positive on nonzero directions
+(`gaussianCellCovariance_pos`), since the exceptional affine hyperplane
+has zero volume. `hasFDerivAt_gaussianObservationMean` gives the derivative
+\(v^{-1}\Sigma_A(y)\), and `gaussianObservationMean_det` gives the
+determinant \(v^{-n}\det\Sigma_A(y)\).
+`gaussianObservationMean_diffeomorphism` proves a smooth global inverse
+on the open image without assuming convexity of the encoder cell.
+`gaussianCellMeanLaw_entropy` proves the pushforward density and
+\(h(T\mid A)=h(Y\mid A)+E[\ln\det\Sigma_A(Y)\mid A]-n\ln v\) given the
+two indicated log-integrability conditions. Absolute continuity, almost-sure
+disagreement with any finite-range reconstruction for \(n>0\), and strict
+positivity of an integrable squared residual each follow without those
+log-integrability conditions. `cascade_quadratic_pullback` proves the
+per-coordinate bound \((\sqrt D+\eta)^2\) from the two squared-error
+bounds under a common law. `cascade_quantized_encoders` precomposes both
+encoders while retaining their existing message alphabets.
+
+`cascade_quantized_code_pullback` now takes the distortion under the
+actual finite pushforward law. `cascade_quantized_block_law` proves
+that coordinatewise quantization gives the independent product of the
+one-letter grid laws. Given the grid PMF, `cascade_quantized_block_expectation`
+identifies the expectation under that product with the finite sum weighted
+by \(\prod_i P_\Delta(x_i,y_i)\). These results implement the finite-block
+law and distortion part of the transfer.
+
+`cascade_achievable_entropy_witness` takes the exact expected-distortion
+operational predicate. It composes the existing relay and decoder, bounds
+the conditional first-message entropy and reconstruction entropy by the
+logarithms of the original floored message counts, and divides by the
+positive chosen block length. This proves Theorem 1(2)'s forward implication.
+
+The abstract now specifies the codomain of the posterior diffeomorphism.
+Theorem 2 previously left the approach to the Wyner–Ziv rate unscoped.
+For \(D_G>\sigma_{X|Y}^2\) that expression is negative and cannot be
+approached by nonnegative first-hop rates. The limit now explicitly uses
+\(0<D_G\le \sigma_{X|Y}^2\), including the zero-rate endpoint, while the
+finite Gaussian outer witness retains its interior range. The finite-block
+rate inequalities and the other numbered theorems retain their full scope.
+
+### Cited hypotheses audit
+
+| Hypothesis or literature input | Published source | Faithful? | Action |
+|---|---|---|---|
+| CSE inner and outer inclusions | P. Cuff, H.-I. Su, and A. El Gamal, *Proc. IEEE ISIT* 2009, p. 1201, Eqs. (3)–(4), Theorems 3.1 and 4.1 | Yes for the original finite-alphabet strict inner inclusion and weak outer constraints in the paper's excess-distortion convention. Published \(U\) names the forwarded auxiliary. | Retained as provenance. The expected-distortion operational characterization is a separate NONE row. [Published PDF](https://isl.stanford.edu/~abbas/papers/Cascade%20Multiterminal%20Source%20Coding.pdf#page=3) |
+| Wyner–Ziv characterization | A. D. Wyner and J. Ziv, *IEEE Trans. Inf. Theory* 22(1), 1976, Theorem 1 and Eqs. (12)–(16) | Yes for the finite-alphabet expected-distortion setting of the prior audit. | Kept as provenance. The erasure theorem uses finite entropy directly. [Published PDF](https://www.mit.edu/~6.454/www_fall_2001/kusuma/wynerziv.pdf) |
+| Strong data processing background | R. Ahlswede and P. Gács, *Ann. Probab.* 4(6), 1976, pp. 929–930, Eq. (2.8) and Theorem 5(a) | Yes as background on the fixed-law contraction coefficient. | Kept as background. The needed finite BSC bound is proved directly. [Published PDF](https://cs-web.bu.edu/faculty/gacs/papers/spreading.pdf) |
+| New Gaussian or quantization premises | — | The new lemmas use Mathlib and the existing Gaussian product law. Their positivity, measurability and integrability hypotheses are mathematical side conditions. | The proofs add no cited premise. The entropy power inequality is still needed for the strengthened converse. |
+
+| Remaining NONE row | Estimated new Lean | Missing infrastructure and hardest step |
+|---|---:|---|
+| Theorem 1 | 900–1,750 lines | Coordinate-law projections, both Markov reductions and mutual-information sums, exact Fenchel–Eggleston support cardinality, and a lossless coding and Slepian–Wolf reblocking wrapper. Preserving the relay Markov structure while eliminating all noncurrent coordinates is the main dependency for the tensorization half. |
+| Theorem 2 | 2,500–5,500 lines | Gaussian posterior log-density integration, conditional covariance and isotropic Gaussian entropy bounds, finite-message entropy identities, and a faithful EPI interface. First establish \(h(X^n\mid M_1,Y^n)=h(X^n\mid Y^n)-H(M_1\mid Y^n)\) and the conditional entropy bounds. Use them to discharge the log-determinant hypothesis, then combine the distortion orthogonality with the finite-output entropy bound and verify both Gaussian outer rates. The hardest integration is making the conditional entropy and log-determinant terms fit one common measure for the operational code. |
+| Theorem 3 | 1,150–2,500 lines after Theorem 2 | Grid laws and their tails, two Gaussian witness rate limits, and the operational \(\varepsilon\)-to-zero transfer. Compose the verified encoder and distortion pullback with the converse. Carry uniform grid and tail errors through both the explicit example and the unbounded-gap sequence. |
+
+**Remaining effort:** about 4,550–9,750 Lean lines. The operational Gaussian
+entropy inequalities are the largest dependency and the prerequisite for
+the finite-alphabet lower bound.
+
+For the strengthened converse, `InfoTheory.Bridge.entropyPower_awgnOutput_add_ge`
+provides the scalar Gaussian EPI. The vector counterpart for an arbitrary
+message cell can use the entropy chain rule and
+\(h(X_i+N_i\mid (X+N)_{<i})\ge h(X_i+N_i\mid X_{<i}, N_{<i})\),
+then the scalar EPI on each conditional law and Jensen over the conditioning
+variables and coordinates. The required disintegration, entropy integrability
+and chain rule still have to be connected. For Theorem 1(2)'s reverse
+implication, `InfoTheory.Bridge.slepian_wolf_achievability` supplies the
+compression of the first super-letter message when the side-information
+sequence is available at the relay. The fixed decoder, second-link
+compression and blocklength padding remain.
+
+### Verification
+
+`lake build InfoTheory.PaperProofs.CascadeRateDistortion` passed with
+6,757 jobs. Separate `lake env leanchecker` runs exited zero on
+`InfoTheory.PaperProofs.CascadeRateDistortion` and the five new support
+modules `GaussianPosterior`, `PosteriorChangeOfVariables`,
+`GaussianObservation`, `GaussianCellLaw`, and `QuantizedPullback`.
+All 84 distinct `#print axioms` reports contained only `propext`,
+`Classical.choice`, and `Quot.sound`, including the 41 new theorems.
+The 192-bit Arb certificate reproduced the explicit inequality and all
+six Table I and four Table III rows with `python-flint==0.8.0`.
+`python3 scripts/verify_proof.py --check-lock` confirmed all 169 files.
+`tectonic -X compile main.tex` reported zero errors, undefined references
+or citations, and overfull boxes. The standalone scan and temporary site
+build passed.
+
+The transfer package then passed the same umbrella build with 6,817 jobs.
+Separate `lake env leanchecker` replays passed for the changed
+`QuantizedPullback` and the new `OperationalEntropy` under
+`InfoTheory.PaperProofs.CascadeRateDistortionSupport`, and for the
+umbrella. All 88 `#print axioms` declarations passed the standard-only
+audit. The refreshed manuscript passed the same TeX and frozen-lock checks.

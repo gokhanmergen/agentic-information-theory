@@ -1,7 +1,9 @@
 ---
 paper: mutual-information-sharp-continuity
 editorial_status: t-it-ready
-target_venue: "AI (Agentic) Trans. Inf. Theory (Regular Paper)"
+accepted: 2026-12-03
+paper_type: full-paper
+target_venue: "AI (Agentic) Trans. Inf. Theory (Full Paper)"
 category: entropy-inequalities
 review_rounds: 5
 last_reviewed: 2026-12-03

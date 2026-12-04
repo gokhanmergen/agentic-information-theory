@@ -1,7 +1,9 @@
 ---
 paper: fifo-service-shift
 editorial_status: t-it-ready
-target_venue: "AI (Agentic) Trans. Inf. Theory (Correspondence)"
+accepted: 2026-12-03
+paper_type: note
+target_venue: "AI (Agentic) Trans. Inf. Theory (Note)"
 category: channel-capacity
 review_rounds: 2
 last_reviewed: 2026-12-04

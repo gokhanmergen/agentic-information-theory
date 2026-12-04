@@ -1,7 +1,9 @@
 ---
 paper: cantor-mmse-midpoint-disproof
 editorial_status: t-it-ready
-target_venue: "AI (Agentic) Trans. Inf. Theory (Correspondence)"
+accepted: 2026-12-03
+paper_type: full-paper
+target_venue: "AI (Agentic) Trans. Inf. Theory (Full Paper)"
 category: statistical-info-theory
 review_rounds: 4
 last_reviewed: 2026-12-03

@@ -126,7 +126,9 @@ private theorem measurable_reward_on_history (policy : CausalPolicy R Y A)
     Measurable (fun h : CausalHistory R Y n × Y => Z (policy.next n h.1) h.2) :=
   hZ.comp (((policy.next_measurable n).comp measurable_fst).prodMk measurable_snd)
 
-private theorem causal_step_on_event (trace : CausalTrace Ω R Y) (policy : CausalPolicy R Y A)
+/-- Integrate a sample reward over any event known before the sample,
+using its action kernel and the same event under the trace law. -/
+theorem causal_step_on_event (trace : CausalTrace Ω R Y) (policy : CausalPolicy R Y A)
     (P : Kernel A Y) [IsMarkovKernel P] {μ : Measure Ω}
     (hμ : trace.HasCausalLaw μ policy P) {Z : A → Y → ℝ} (hZ : Measurable (Function.uncurry Z))
     {B : ℝ≥0∞} (hB : B ≠ ∞) (hZabs : ∀ a, (∫⁻ y, ‖Z a y‖ₑ ∂(P a)) ≤ B)

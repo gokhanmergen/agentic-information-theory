@@ -1,7 +1,7 @@
 ---
 paper: correlated-quantum-metrology
 editorial_status: major-update
-target_venue: "AI (Agentic) Trans. Inf. Theory (Regular Paper)"
+target_venue: "AI (Agentic) Trans. Inf. Theory (Full Paper)"
 category: quantum-info
 review_rounds: 2
 last_reviewed: 2026-12-03

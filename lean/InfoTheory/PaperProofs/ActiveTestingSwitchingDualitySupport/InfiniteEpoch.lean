@@ -21,7 +21,7 @@ def truncateTo {n m : ℕ} (h : n ≤ m) : CausalHistory R Y m → CausalHistory
     id (fun {_} _ f => f ∘ Prod.fst) h
 
 omit [MeasurableSpace R] [MeasurableSpace Y] in
-private theorem truncateTo_self (n : ℕ) :
+theorem truncateTo_self (n : ℕ) :
     truncateTo (R := R) (Y := Y) (le_refl n) = id := by simp [truncateTo]
 
 omit [MeasurableSpace R] [MeasurableSpace Y] in
@@ -30,6 +30,19 @@ private theorem truncateTo_succ {n m : ℕ} (h : n ≤ m) :
   unfold truncateTo
   rw [Nat.leRec_succ _ _ h]
   rfl
+
+omit [MeasurableSpace R] [MeasurableSpace Y] in
+/-- Dropping one more observation from a truncated history gives the
+history at the preceding time. -/
+theorem truncateTo_pred {n m : ℕ} (h : n + 1 ≤ m) (x : CausalHistory R Y m) :
+    truncateTo (Nat.le_trans (Nat.le_succ n) h) x = (truncateTo h x).1 := by
+  induction h using Nat.leRec with
+  | refl =>
+    rw [truncateTo_succ (le_refl n), truncateTo_self, truncateTo_self]
+    rfl
+  | le_succ_of_le h ih =>
+    rw [truncateTo_succ (Nat.le_trans (Nat.le_succ n) h), truncateTo_succ h]
+    exact ih x.1
 
 private theorem measurable_truncateTo {n m : ℕ} (h : n ≤ m) :
     Measurable (truncateTo (R := R) (Y := Y) h) := by
@@ -151,6 +164,16 @@ private theorem partialTraj_restart (policy : CausalPolicy R Y A) (P : Kernel A 
         Kernel.comp_deterministic_eq_comap, partialTraj_restart policy P n k,
         Kernel.comp_map _ _ (CausalHistory.measurable_toTrajectoryPrefix _),
         partialTraj_advance policy P (n+k), Kernel.map_comp]
+
+/-- The finite prefix of a restarted trajectory is the tuple of
+prefixes of the restarted finite history. -/
+theorem trajectoryRestart_map_prefix (policy : CausalPolicy R Y A) (P : Kernel A Y)
+    [IsMarkovKernel P] (n k : ℕ) :
+    (policy.trajectoryRestart P n).map (frestrictLe (n+k)) =
+      (policy.restartKernel P n k).map (CausalHistory.toTrajectoryPrefix (n+k)) := by
+  unfold trajectoryRestart
+  rw [← Kernel.comap_map_comm _ (CausalHistory.measurable_toTrajectoryPrefix n)
+    (measurable_frestrictLe (n+k)), Kernel.traj_map_frestrictLe, partialTraj_restart]
 
 /-- The complete continuation has the current history as its entry marginal. -/
 theorem trajectoryRestart_map_entry (policy : CausalPolicy R Y A) (P : Kernel A Y)

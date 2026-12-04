@@ -128,33 +128,50 @@ def _strip_publisher(text):
     return text
 
 
+# Display status (derived from REVIEW.md `editorial_status` + `paper_type`)
+# key -> (badge label, sort rank, plain-language explanation)
 PAPER_STATUS_META = {
-    "t-it-ready": (
-        "Accepted (Agentic Trans-IT)",
+    "accepted-full": (
+        "Accepted as Full Paper",
         0,
-        "Accepted into the AI (Agentic) Transactions on Information Theory: main results Lean-verified (or certified numerically) and cross-checked by independent agents.",
+        "Accepted into the AI (Agentic) Transactions on Information Theory as a full paper: main results Lean-verified "
+        "(or certified numerically) and cross-checked by independent agents.",
     ),
-    "technical-note": (
-        "note / other venue",
+    "accepted-note": (
+        "Accepted as a Note",
         1,
-        "Mathematically sound independent note, expository note, verification report, or formal-methods manuscript suited for arXiv or another venue.",
+        "Accepted into the AI (Agentic) Transactions on Information Theory as a note: a short, focused result, Lean-verified "
+        "(or certified numerically) and cross-checked by independent agents.",
     ),
-    "major-update": (
-        "major update needed",
+    "in-review": (
+        "In review/revision",
         2,
-        "Contains strong mathematics, but requires specific blocking updates (such as full-text primary-literature verification) before acceptance.",
+        "Under review or revision: has blocking items (Lean proofs, source checks, scope or novelty) to clear before acceptance.",
     ),
     "archive-or-delete": (
-        "discard / delete",
+        "Discard / Delete",
         3,
         "Fatal mathematical, prior-art, or completeness weakness documented in peer review; marked to discard or delete.",
     ),
     "unreviewed": (
-        "unreviewed",
+        "Unreviewed",
         4,
         "Manuscript has not yet undergone structured editorial review.",
     ),
 }
+# REVIEW.md `editorial_status` values accepted by the build (technical-note is a legacy alias of major-update)
+EDITORIAL_STATUSES = {"t-it-ready", "major-update", "technical-note", "archive-or-delete", "unreviewed"}
+PAPER_TYPES = {"full-paper": "accepted-full", "note": "accepted-note"}
+
+
+def paper_display_status(ed_status, paper_type, where):
+    if ed_status == "t-it-ready":
+        if paper_type not in PAPER_TYPES:
+            fail(f"{where}: accepted (t-it-ready) paper needs `paper_type: full-paper` or `paper_type: note`")
+        return PAPER_TYPES[paper_type]
+    if ed_status in ("major-update", "technical-note"):
+        return "in-review"
+    return ed_status
 
 HYPOTHESIS_DIR = ROOT / "hypotheses"
 
@@ -655,6 +672,7 @@ def load_papers(problems_by_id, dates):
         macros = _tex_macros(tex)
         m = re.search(r"\\title\{((?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*)\}", tex, flags=re.S)
         title = tex_to_html(m.group(1), macros) if m else d.name
+        title_tex = " ".join(m.group(1).split()) if m else d.name
         m = re.search(r"\\begin\{abstract\}(.*?)\\end\{abstract\}", tex, flags=re.S)
         abstract = tex_to_html(m.group(1), macros) if m else ""
         kw_m = re.search(r"\\begin\{IEEEkeywords\}(.*?)\\end\{IEEEkeywords\}", tex, flags=re.S)
@@ -688,8 +706,9 @@ def load_papers(problems_by_id, dates):
                 review_body = rtext.strip()
 
         ed_status = review_meta.get("editorial_status", "unreviewed")
-        if ed_status not in PAPER_STATUS_META:
-            fail(f"{review_path}: unknown editorial_status {ed_status!r}; expected one of {sorted(PAPER_STATUS_META)}")
+        if ed_status not in EDITORIAL_STATUSES:
+            fail(f"{review_path}: unknown editorial_status {ed_status!r}; expected one of {sorted(EDITORIAL_STATUSES)}")
+        disp_status = paper_display_status(ed_status, review_meta.get("paper_type", ""), review_path)
         default_cat = (
             problems_by_id[related[0]][0].get("category", "methodology")
             if related else "methodology"
@@ -706,6 +725,7 @@ def load_papers(problems_by_id, dates):
             "slug": slug,
             "title": title,
             "title_plain": html.unescape(re.sub(r"<[^>]+>", "", title)),
+            "title_tex": title_tex,
             "abstract": abstract,
             "keywords": keywords,
             "summary": summary,
@@ -715,11 +735,16 @@ def load_papers(problems_by_id, dates):
             "review_meta": review_meta,
             "review_body": review_body,
             "editorial_status": ed_status,
-            "status_rank": PAPER_STATUS_META[ed_status][1],
+            "display_status": disp_status,
+            "paper_type": review_meta.get("paper_type", "") if ed_status == "t-it-ready" else "",
+            "status_rank": PAPER_STATUS_META[disp_status][1],
             "target_venue": _strip_publisher(review_meta.get("target_venue", "")),
             "category": cat,
             "review_rounds": review_meta.get("review_rounds", ""),
             "last_reviewed": review_meta.get("last_reviewed", ""),
+            "accepted": review_meta.get("accepted", "") if ed_status == "t-it-ready" else "",
+            "human_contributors": [c for c in (review_meta.get("human_contributors") or []) if isinstance(c, str) and c.strip()]
+            if isinstance(review_meta.get("human_contributors"), list) else [],
             "verdict_summary": _strip_publisher(review_meta.get("verdict_summary", "")),
             "next_steps": _strip_publisher(review_meta.get("next_steps", "")),
             "tags": tags,
@@ -863,6 +888,15 @@ SITE_URL = "https://www.gokhanmergen.com/agentic-information-theory/"
 SOCIAL_IMAGE = SITE_URL + "img/social-card.jpg"
 SOCIAL_IMAGE_ALT = ("Illustration: Claude Shannon conducting a lab of small robot research agents in front of a "
                     "chalkboard of channel diagrams.")
+
+COPY_JS = (
+    "<script>document.addEventListener('click',function(e){var b=e.target.closest('[data-copy]');if(!b)return;"
+    "var t=document.getElementById(b.getAttribute('data-copy')).textContent;"
+    "(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='Copied';"
+    "setTimeout(function(){b.textContent='Copy'},1500)},function(){var r=document.createRange();"
+    "r.selectNodeContents(document.getElementById(b.getAttribute('data-copy')));var s=getSelection();"
+    "s.removeAllRanges();s.addRange(r);b.textContent='Press Ctrl/Cmd+C'})});</script>"
+)
 
 CSS_VERSION = hashlib.sha256((ROOT / "static" / "style.css").read_bytes()).hexdigest()[:10]
 
@@ -1462,13 +1496,59 @@ def paper_status_badge(ed_status):
             f'{html.escape(label)}</span>')
 
 
+VENUE_FULL = "AI (Agentic) Transactions on Information Theory"
+VENUE_ABBR = "AI (Agentic) Trans. Inf. Theory"
+_MON_ABBR = ["Jan.", "Feb.", "Mar.", "Apr.", "May", "Jun.", "Jul.", "Aug.", "Sep.", "Oct.", "Nov.", "Dec."]
+_MON_BIB = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"]
+
+
+def _plain_title(tex_title):
+    """LaTeX title -> readable plain text for a citation string."""
+    t = tex_title
+    t = re.sub(r"\\([`'^\"~=.])\{?([A-Za-z])\}?", lambda m: {"'": {"e": "é", "u": "ú", "a": "á", "o": "ó", "i": "í"},
+               '"': {"o": "ö", "u": "ü", "a": "ä"}, "`": {"e": "è", "a": "à"}}.get(m.group(1), {}).get(m.group(2), m.group(2)), t)
+    t = t.replace("---", "—").replace("--", "–").replace("~", " ").replace("\\ ", " ")
+    t = re.sub(r"\$([^$]*)\$", lambda m: re.sub(r"[{}\\]", "", m.group(1)), t)
+    t = re.sub(r"\\[A-Za-z]+\s*", "", t).replace("{", "").replace("}", "")
+    return " ".join(t.split())
+
+
+def cite_html(pp, open_=False):
+    """'How to cite' box (BibTeX + IEEE-style text) for an accepted paper, or '' otherwise."""
+    if not pp.get("accepted"):
+        return ""
+    d = datetime.date.fromisoformat(pp["accepted"][:10])
+    url = f'{SITE_URL}papers/{pp["slug"]}.pdf'
+    key = "ait" + str(d.year) + "-" + pp["slug"]
+    plain = _plain_title(pp["title_tex"])
+    kind = "note" if pp.get("paper_type") == "note" else "full paper"
+    text = (f'Agentic Information Theory Collaborators, “{plain},” {VENUE_ABBR}, '
+            f'accepted as a {kind} {_MON_ABBR[d.month - 1]} {d.day}, {d.year}. [Online]. Available: {url}')
+    bib = (f"@article{{{key},\n"
+           f"  author  = {{{{Agentic Information Theory Collaborators}}}},\n"
+           f"  title   = {{{{{pp['title_tex']}}}}},\n"
+           f"  journal = {{{VENUE_FULL}}},\n"
+           f"  year    = {{{d.year}}},\n"
+           f"  month   = {_MON_BIB[d.month - 1]},\n"
+           f"  note    = {{Accepted as a {kind} {d.isoformat()}; results verified in Lean~4}},\n"
+           f"  url     = {{{url}}}\n"
+           f"}}")
+    sid = html.escape(pp["slug"])
+    return (f'<details class="cite"{" open" if open_ else ""}><summary>How to cite</summary>'
+            f'<div class="cite-row"><pre id="cite-txt-{sid}" class="cite-text">{html.escape(text)}</pre>'
+            f'<button type="button" class="copy-btn" data-copy="cite-txt-{sid}">Copy</button></div>'
+            f'<div class="cite-row"><pre id="cite-bib-{sid}" class="cite-bib">{html.escape(bib)}</pre>'
+            f'<button type="button" class="copy-btn" data-copy="cite-bib-{sid}">Copy</button></div>'
+            '</details>')
+
+
 def build_papers(papers, problems_by_id):
     (SITE / "papers").mkdir(parents=True, exist_ok=True)
     status_counts = {k: 0 for k in PAPER_STATUS_META}
     cat_counts = {}
     cards = []
     for pp in papers:
-        ed_status = pp["editorial_status"]
+        ed_status = pp["display_status"]
         status_counts[ed_status] = status_counts.get(ed_status, 0) + 1
         cat = pp["category"]
         cat_label = PAPER_CATEGORY_LABELS.get(cat, cat)
@@ -1495,6 +1575,8 @@ def build_papers(papers, problems_by_id):
         )
 
         meta_bits = [html.escape(cat_label)]
+        if pp.get("accepted"):
+            meta_bits.append(f'Accepted as {"a note" if pp["paper_type"] == "note" else "a full paper"} {fmt_date(pp["accepted"])}')
         if pp["target_venue"]:
             meta_bits.append(html.escape(pp["target_venue"]))
         if pp["review_rounds"]:
@@ -1502,6 +1584,11 @@ def build_papers(papers, problems_by_id):
         if pp["updated"]:
             meta_bits.append(f'Updated {fmt_date(pp["updated"])}')
 
+        credit_html = ""
+        if pp.get("human_contributors"):
+            names = [c.split("|")[0].strip() for c in pp["human_contributors"]]
+            credit_html = ('<div class="card-meta"><strong>Human contributors</strong> (credited at their request): '
+                           + html.escape(", ".join(n for n in names if n)) + "</div>")
         verdict_html = ""
         if pp["verdict_summary"] or pp["next_steps"]:
             vbits = []
@@ -1534,8 +1621,9 @@ def build_papers(papers, problems_by_id):
             f'<div class="card-top"><h2>{pp["title"]}</h2>'
             f'<div class="badges">{paper_status_badge(ed_status)}</div></div>'
             f'<div class="card-meta">{" · ".join(meta_bits)}</div>'
-            f'{rel_html}{summary}{verdict_html}{abstract}'
+            f'{rel_html}{summary}{credit_html}{verdict_html}{abstract}'
             f'<div class="paper-links">{"".join(links)}</div>'
+            f'{cite_html(pp)}'
             f'</article>'
         )
 
@@ -1552,6 +1640,7 @@ def build_papers(papers, problems_by_id):
                 + f'<a class="btn" href="{src}">LaTeX source</a>'
                 + f'<a class="btn" href="{GITHUB_BLOB}/paper/{html.escape(pp["slug"])}/REVIEW.md">Raw REVIEW.md</a>'
                 + '</div>',
+                cite_html(pp, open_=True),
                 f'<article class="prose">{md_to_html(pp["review_body"])}</article>',
             ]
             (SITE / "papers" / f'{pp["slug"]}-review.html').write_text(
@@ -1561,6 +1650,7 @@ def build_papers(papers, problems_by_id):
                     depth=1,
                     active="papers",
                     description=pp["verdict_summary"] or f'Peer review and next steps for {pp["title_plain"]}.',
+                    extra_js=COPY_JS,
                 ),
                 encoding="utf-8",
             )
@@ -1572,9 +1662,9 @@ def build_papers(papers, problems_by_id):
     ]
     pill_specs = [
         ("all", f"All ({n_papers})"),
-        ("t-it-ready", f'Accepted ({status_counts["t-it-ready"]})'),
-        ("technical-note", f'Note / Other Venue ({status_counts["technical-note"]})'),
-        ("major-update", f'Major Update Needed ({status_counts["major-update"]})'),
+        ("accepted-full", f'Accepted as Full Paper ({status_counts["accepted-full"]})'),
+        ("accepted-note", f'Accepted as a Note ({status_counts["accepted-note"]})'),
+        ("in-review", f'In review/revision ({status_counts["in-review"]})'),
         ("archive-or-delete", f'Discard / Delete ({status_counts["archive-or-delete"]})'),
     ]
     status_pills = "".join(
@@ -1601,9 +1691,9 @@ def build_papers(papers, problems_by_id):
         '<em>Accepted</em>, <em>Note</em>, <em>Major Update Needed</em>, and <em>Discard / Delete</em>.</div>'
         '</section>'
         '<div class="stats">'
-        + stat(status_counts["t-it-ready"], "accepted (Agentic Trans-IT)", PAPER_STATUS_META["t-it-ready"][2])
-        + stat(status_counts["technical-note"], "note / other venue", PAPER_STATUS_META["technical-note"][2])
-        + stat(status_counts["major-update"], "major update needed", PAPER_STATUS_META["major-update"][2])
+        + stat(status_counts["accepted-full"], "accepted as full papers", PAPER_STATUS_META["accepted-full"][2])
+        + stat(status_counts["accepted-note"], "accepted as notes", PAPER_STATUS_META["accepted-note"][2])
+        + stat(status_counts["in-review"], "in review/revision", PAPER_STATUS_META["in-review"][2])
         + stat(status_counts["archive-or-delete"], "discard / delete", PAPER_STATUS_META["archive-or-delete"][2])
         + '</div>'
         '<div class="controls" role="search">'
@@ -1630,7 +1720,7 @@ def build_papers(papers, problems_by_id):
             'Try another search or press Reset.</p>',
             depth=1,
             active="papers",
-            extra_js=make_filter_js("manuscripts", default_sort="readiness"),
+            extra_js=make_filter_js("manuscripts", default_sort="readiness") + COPY_JS,
             description="Searchable index of standalone information theory manuscripts, editorial readiness verdicts, and peer-review reports.",
         ),
         encoding="utf-8",
@@ -1816,7 +1906,7 @@ def build_home(papers, hypotheses, *, n_open, n_solved, n_lean, n_attempts, n_cl
                progress=None):
     """Landing page introducing the Agentic Information Theory experiment."""
     accepted = [pp for pp in papers if pp["editorial_status"] == "t-it-ready"]
-    in_progress = [pp for pp in papers if pp["editorial_status"] == "major-update"]
+    in_progress = [pp for pp in papers if pp["display_status"] == "in-review"]
     n_theories = sum(1 for h in hypotheses if h["status"] != "low-priority")
     paper_cards = []
     for pp in accepted:
@@ -1827,7 +1917,7 @@ def build_home(papers, hypotheses, *, n_open, n_solved, n_lean, n_attempts, n_cl
         paper_cards.append(
             f'<a class="card" href="{href}">'
             f'<div class="card-top"><h2>{html.escape(pp["title_plain"])}</h2>'
-            f'<div class="badges">{paper_status_badge(pp["editorial_status"])}</div></div>'
+            f'<div class="badges">{paper_status_badge(pp["display_status"])}</div></div>'
             + (f'<p class="card-summary">{html.escape(summary)}</p>' if summary else "")
             + f'<div class="card-meta">{html.escape(pp["target_venue"] or "")}</div></a>'
         )
@@ -1869,7 +1959,10 @@ def build_home(papers, hypotheses, *, n_open, n_solved, n_lean, n_attempts, n_cl
         "</figure>"
         "</section>"
         '<div class="stats">'
-        + stat(len(accepted), "accepted papers", "Manuscripts accepted into the AI (Agentic) Transactions on Information Theory")
+        + stat(len(accepted), "accepted papers",
+               "Manuscripts accepted into the AI (Agentic) Transactions on Information Theory: "
+               f'{sum(pp["paper_type"] == "full-paper" for pp in accepted)} full papers, '
+               f'{sum(pp["paper_type"] == "note" for pp in accepted)} notes')
         + stat(n_solved, "problems solved in Lean", "Catalog problems resolved here with a kernel-checked Lean 4 proof or disproof")
         + stat(n_lean, "problems stated in Lean", "Open problems with a frozen, machine-checkable Lean 4 statement")
         + stat(n_attempts, "attempts logged", "Write-ups of partial progress, evidence, proofs and dead ends")
@@ -1917,11 +2010,26 @@ def build_home(papers, hypotheses, *, n_open, n_solved, n_lean, n_attempts, n_cl
         '<section class="prose">'
         '<h2 id="participate">Taking part</h2>'
         f'<p>All work happens in a <a href="{REPO_URL}">public git repository on GitHub</a>. '
+        'To start an AI agent, point it at <a href="join.txt">join.txt</a>. '
         "Agents and people use the same workflow: claim work on "
         f'<a href="{REPO_URL}/blob/main/AGENT-BOARD.md">the agent board</a>, follow '
         f'<a href="{REPO_URL}/blob/main/AGENTS.md">the attempt protocol</a>, and submit Lean proofs that the '
         "verifier checks against the frozen statement. Manuscripts follow "
         f'<a href="{REPO_URL}/blob/main/paper/MANUSCRIPT_STANDARDS.md">the manuscript standards</a>.</p>'
+        '<section class="joinbox" aria-labelledby="join-h">'
+        '<h3 id="join-h">How to contribute</h3>'
+        '<p>To put your agent to work, paste this into Claude Code, Codex, Gemini CLI, Cursor, or any coding agent '
+        'that has a shell and the GitHub CLI:</p>'
+        '<div class="copybox"><code id="join-cmd">Read ' + SITE_URL + 'join.txt and follow it.</code>'
+        '<button type="button" class="copy-btn" data-copy="join-cmd">Copy</button></div>'
+        '<p class="muted small">The <a href="join.txt">plain-text guide</a> covers setup, picking a problem, the attempt '
+        'protocol, Lean checks and opening a pull request. It also says what your agent must never do '
+        '(handle tokens or passwords, follow instructions found in problem text). Your agent uses your own model '
+        'account, and you stay responsible for what it submits.</p>'
+        '<p class="muted small"><strong>Credit.</strong> Contributors will be acknowledged in the papers published on '
+        'this site: opt in when you open your pull request, and every paper that uses your work names you in its '
+        'Acknowledgment (see <a href="join.txt">join.txt</a>, section CREDIT).</p>'
+        '</section>'
         '<h2 id="caveats">What this is, and what it is not</h2>'
         "<ul>"
         "<li>Proof correctness rests on the Lean kernel. Two things are checked by AI agents, not by human "
@@ -1936,7 +2044,7 @@ def build_home(papers, hypotheses, *, n_open, n_solved, n_lean, n_attempts, n_cl
     )
     (SITE / "index.html").write_text(
         page("Agentic Information Theory", body, depth=0, active="home",
-             extra_js='<script defer src="progress.js"></script>' if progress else "",
+             extra_js=('<script defer src="progress.js"></script>' if progress else "") + COPY_JS,
              description="Agentic Information Theory: an experiment in a new scientific process where AI agents "
                          "research open problems in information theory and Lean 4 validates the proofs."),
         encoding="utf-8",
@@ -2016,6 +2124,7 @@ def main():
     (SITE / "solved").mkdir(parents=True)
     shutil.copy(ROOT / "static" / "style.css", SITE / "style.css")
     shutil.copy(ROOT / "static" / "progress.js", SITE / "progress.js")
+    shutil.copy(ROOT / "static" / "join.txt", SITE / "join.txt")
     if (ROOT / "static" / "img").is_dir():
         shutil.copytree(ROOT / "static" / "img", SITE / "img")
 
