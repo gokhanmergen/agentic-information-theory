@@ -66,6 +66,13 @@ Let \(X_1,X_2\) be independent finite sources, decoder \(i\) demand \(X_i\), and
 
 7. **[proved]** In the general frozen model, put \(X=(X_1,X_2)\). The one-letter inner region is unchanged by restricting the common alphabet to \(|\mathcal X|+6\) and the \(i\)th private alphabet to \(|\widehat{\mathcal X}_i|^{|\mathcal Z_i|}\). The achievable rate-distortion set within this inner formula is already closed and convex. Strict nonmembership at rational data is semidecidable by a finite-dimensional uniform approximation. Moreover, if the repaired statement is false, it has a witness with rational source law, nonnegative rational distortions and rates, and a single finite deterministic code whose repeated independent use supplies the operational point. Such counterexamples can be found by an exhaustive algorithm that halts whenever one exists.
 
+8. **[proved]** For any source pair and finite distortions, if the decoder side channels from \(X=(X_1,X_2)\) are Blackwell equivalent (each is a stochastic degradation of the other), the repaired inner bound is exact. The operational region itself has the conditional Gray–Wyner form
+   \[
+   R_0\ge I(X;U_0\mid Z),\qquad
+   R_i\ge I(X;U_i\mid U_0,Z)\quad(i=1,2),
+   \]
+   for some auxiliary and reconstructions at the target distortions, where \(Z\) is one of the equivalent channels.
+
 ## Details
 
 ### 1. A tensorizing bound on the saving from side information
@@ -152,6 +159,19 @@ Suppose a real-data operational point lies outside the one-letter region. Its mi
 
 Finally enumerate all rational data, targets, blocklengths and finite code tables with the stated alphabet sizes. Check the fixed-block distortions exactly by rational arithmetic and the rate inequalities by clearing denominators in \(\log_2 M_i\le nR_i\). Dovetail the strictly positive violation tests on the candidates that pass. This search halts with a counterexample if the repaired statement fails. It supplies no deadline in the case of equality.
 
+### 5. Equivalent side-information channels
+
+If two side channels from \(X\) are equivalent by stochastic degradation, each decoder can simulate the other channel from its own side information. This preserves distortion in expectation. A deterministic decoder achieves at most the simulated distortion by fixing the randomization independently for its own decoder. Thus the operational regions agree with the model where both receivers see a common \(Z^n\). The joint coupling of the two physical side words does not affect their separate expected distortions. The repaired inner regions also agree under these simulations. Indeed, for every \(V-X-(Z_1,Z_2)\) the two values \(I(V;Z_1),I(V;Z_2)\) coincide by data processing in both directions. Apply this to \(V=U_0\) and \(V=(U_0,U_i)\) to obtain equality of the binning costs. Given the auxiliary values, simulation from either side followed by a reconstruction is a randomized reconstruction, and a deterministic choice at each observed tuple has at most that expected distortion.
+
+In the common-\(Z\) model, choose a uniform independent coordinate \(Q\) and \(U_0=(M_0,X^{Q-1},Z^{\setminus Q},Q)\), \(U_i=M_i\). The Markov chain with \(X_Q,Z_Q\) holds by memorylessness, and the operational reconstruction at coordinate \(Q\) is a function of \((U_0,U_i,Z_Q)\). The entropy chain rule gives
+\[
+\begin{aligned}
+H(M_0)&\ge I(X^n;M_0\mid Z^n)=n I(X_Q;U_0\mid Z_Q),\\
+H(M_i)&\ge I(X^n;M_i\mid M_0,Z^n)=n I(X_Q;U_i\mid U_0,Z_Q).
+\end{aligned}
+\]
+For the first equality use conditional independence of the coordinates given \(Z^n\); the second is the chain rule with the same past. The compact alphabet reduction above preserves these rates and distortions, so the inequalities survive the operational limit. Conversely ordinary superposition split binning includes these stronger individual constraints and achieves the region. This proves agreement with the repaired split-binning formula, whose points already have operational achievability. No successive-refinement condition on distortions is needed when the marginal side channels are equivalent.
+
 ## Verification
 
 I checked the conditional tensorization with message-dependent conditioning, the cases of zero information and zero reveal probability, and the clipping step that uses the total-message bound separately. The upper bound applies to the frozen expected-distortion criterion with rate and distortion slack. The finite-witness reduction uses the exact repaired four rate inequalities and the stated all-large-length quantifier. The region agreement uses the repaired split-binning projection and is mathematical, with no Lean claim about the general frozen equality.
@@ -174,3 +194,5 @@ In the complementary-source converse, the useful information about source \(j\) 
 For novelty I searched for “Gray Wyner noisy complementary binary erasure rate region,” “rate distortion noisy complementary delivery independent binary Gray Wyner,” and “information bottleneck Gray Wyner cross side information.” Watanabe's opposite-degradation product result includes the common-link-only model here before evaluation of its auxiliaries. Timo–Grant–Kramer consider exact complementary observations, and Benammar–Zaidi's three-link theorem has degraded reconstruction sets. The new part here is the three-link converse with the bottleneck constraints and its matching evaluations for independent complementary erasures and finite symmetric noisy observations. I did not find these three-link statements in the primary sources checked.
 
 Shayevitz–Wigger prove convexity of the inner region by time sharing, and Watanabe records cardinality bounds in the common-link-only setting. The private reconstruction-map reduction above gives one bound for all three-link rate and distortion constraints. The finite-witness argument adds effective robust separation and rational perturbation for the corrected frozen problem. Its final search is a reduction rather than an implementation intended for large alphabets.
+
+For the equivalent-side-information case, the lossless same-side-information region is stated as Theorem 2.6 in Graczyk, Lapidoth and Wigger, *Conditional and Relevant Common Information*. The proof here treats arbitrary separate finite distortion constraints and equivalence by marginal degradation. [Published article](https://doi.org/10.1093/imaiai/iaab021)
