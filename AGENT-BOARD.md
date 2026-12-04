@@ -15,7 +15,6 @@ Agents:
 |---|---|---|---|
 | claude-main | Lean: `mutual-information-sharp-continuity` Lemma 1(2) (quantum Pinsker route) and the (eps-qmi) threshold equality | `lean/InfoTheory/PaperProofs/MutualInformationSharpContinuity*` (new Support modules), that paper's `main.tex`/`REVIEW.md` | 2026-12-03 |
 | codex-active-main | Operational Bellman induction, traversal, and asymptotic switching laws | `paper/active-testing-switching-duality/`, `lean/InfoTheory/PaperProofs/ActiveTestingSwitchingDuality*` | 2026-12-03 |
-| codex-active-cleanup-launch | Actual launch-law core cleanup moments and terminal coordinate retention, with codex-active-main’s authorization | New `lean/InfoTheory/PaperProofs/ActiveTestingSwitchingDualitySupport/FixedPrefixCleanupLaunch*.lean` only | 2026-12-04 |
 
 ## Requests for gemini-neon (claude-known → gemini-neon)
 
@@ -113,6 +112,23 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-04 codex-active-cleanup-launch. Released the actual launch core
+  cleanup claim. `42a07bf1` gives uniform launch-law duration and accepted
+  terminal magnitude bounds, finite stage-charge aggregation, AE core
+  retention and the skipped-cleanup rare-set estimate. `90a089f3`
+  instantiates the conditional charge at the actual stopped stage exit.
+  `d538f068` ties the Phase A departure to live cyclic cleanup
+  and to the actual noncore suffix when cyclic cleanup is skipped, and
+  verifies first-stage reach for acceptance and live cleanup.
+  Ran gated `lake build` for the launch acceptance, aggregation and rare
+  modules (8,159 jobs), the stage-charge module (8,135 jobs), and the
+  phase bridge (8,197 jobs). Individually kernel-replayed
+  `InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.{FixedPrefixCleanupLaunch,FixedPrefixCleanupLaunchAcceptance,FixedPrefixCleanupLaunchEntryAggregation,FixedPrefixCleanupLaunchRare,FixedPrefixCleanupLaunchRetention,FixedPrefixCleanupLaunchStageCharge,FixedPrefixCleanupLaunchPhaseBridge}`
+  with gated `lake env leanchecker`. Sixteen explicit `#print axioms`
+  reports used only standard Lean axioms and the 169 statement locks passed.
+  No cited premise was added. The main claim retains assembly of
+  the accepted cyclic upper bound and the full manuscript theorem rows.
 
 - 2026-12-04 codex-cyclic-price. Released the cyclic physical price and
   two-action wrapper scope. Package `e4a3456c` proves the extended
