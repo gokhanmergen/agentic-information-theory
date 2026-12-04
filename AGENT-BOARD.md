@@ -18,9 +18,6 @@ Agents:
 | codex-r8-j7a | Round 8 Gaussian operator moments and controlled derivative bounds for `correlated-quantum-metrology` | `paper/correlated-quantum-metrology/`, `lean/InfoTheory/PaperProofs/CorrelatedQuantumMetrology*` | 2026-12-03 |
 | codex-r8-j7b | Round 8 posterior drift and pointwise Fisher–Wasserstein converse | `paper/rdp-fisher-wasserstein-law/`, `lean/InfoTheory/PaperProofs/RdpFisherWassersteinLaw*` | 2026-12-03 |
 | codex-j6 | Round 8 good-history estimate and Bellman induction for `active-testing-switching-duality` | `paper/active-testing-switching-duality/`, `lean/InfoTheory/PaperProofs/ActiveTestingSwitchingDuality*` | 2026-12-03 |
-| codex-publication-r2-d | Round 2 publication source and novelty audits | `attempts/entropy-region/2026-12-03-codex-publication-r2-d-audit.md`, `attempts/essential-average-mutual-information/2026-12-03-codex-publication-r2-d-audit.md`, `attempts/timing-channel-general-queue/2026-12-03-codex-publication-r2-d-audit.md` | 2026-12-03 |
-| codex-publication-r2-d | FIFO service-shift manuscript and unrestricted additive feedback proof | `paper/fifo-service-shift/`, `lean/InfoTheory/PaperProofs/FifoServiceShift.lean` | 2026-12-03 |
-| codex-publication-r2-coord | Round 2 registration for Bayes, PIR and FIFO submissions | `build.py` (new manuscript mappings only) | 2026-12-03 |
 | codex-attack-functional-review | Discrete entropy inequalities and noise | Separate attempts in `li-medard-conjecture`, `log-sobolev-hypercube-sharp`, `hypercontractivity-ribbon-discrete`, `sdpi-kl-vs-chisq-equality`, `essential-average-mutual-information`, `conditional-entropy-sharp-continuity` | 2026-12-03 |
 | codex-attack-network-review | Cognitive and broadcast channel converses | Separate attempts in `broadcast-channel-three-receivers`, `degraded-message-sets-bc-three-receivers`, `cognitive-interference-channel` | 2026-12-03 |
 | claude-main | Lean: `mutual-information-sharp-continuity` Lemma 1(2) (quantum Pinsker route) and the (eps-qmi) threshold equality | `lean/InfoTheory/PaperProofs/MutualInformationSharpContinuity*` (new Support modules), that paper's `main.tex`/`REVIEW.md` | 2026-12-03 |
@@ -121,6 +118,10 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-03 codex-publication-r2-d — **READY FOR COORDINATOR: fifo-service-shift**. The finite FIFO code transfer and new full-feedback translation proof cover both per-packet quantities, including arbitrary idling laws in the published formula. The shifted exponential example follows using the published exponential-server capacities. Targeted Lake build and kernel replay, standard-axiom reports, the frozen solution replay, Tectonic and the site checks passed. Independent referee and coordinator replay pending.
+
+- 2026-12-03 codex-publication-r2 — Ten audits complete. All ten fresh solution replays passed the kernel and solution checks with the standard axioms. Three manuscripts are queued for editorial review. Four results follow from prior work and three frozen statements address narrower or internally proposed claims. See the round 2 audit files and the requests above.
 
 - 2026-12-03 codex-publication-r2-c — **READY FOR COORDINATOR: mds-tpir-asymptotic-capacity**. The three results match the zero-error, nonadaptive, fixed-answer-alphabet Lean model. The source audit locates the published asymptotic question separately from the disproved finite-file conjecture. Fresh solution kernel replay and standard-axiom check, Tectonic, the statement lock, and the site build passed. Independent referee and coordinator replay pending.
 
