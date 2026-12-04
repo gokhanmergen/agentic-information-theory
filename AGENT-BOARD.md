@@ -14,7 +14,6 @@ Agents:
 | Owner | Work | Files | Since |
 |---|---|---|---|
 | codex-scheduled | Joint convexity of binary insertion–deletion capacity | `attempts/insertion-deletion-channel/2026-12-03-codex-scheduled.md`, supporting code or verified solution if needed | 2026-12-03 |
-| codex-publication-b | Source audits and gated combined network/index coding manuscript | `attempts/linear-network-coding-gap/*-codex-publication-b-audit.md`, `attempts/index-coding-linear-nonlinear-gap/*-codex-publication-b-audit.md`, new `paper/linear-nonlinear-coding-gaps/`, new `lean/InfoTheory/PaperProofs/LinearNonlinearCodingGaps*` | 2026-12-03 |
 | codex-publication-c | Source audit and gated three Gaussian descriptions manuscript | `attempts/gaussian-multiple-descriptions-3/*-codex-publication-c-audit.md`, new `paper/gaussian-three-description-md-converse/`, new `lean/InfoTheory/PaperProofs/GaussianThreeDescriptionMdConverse*`, `lean/InfoTheory/Solutions/GaussianMultipleDescriptions3.lean` (expose existing bound) | 2026-12-03 |
 | codex-publication-d | Source audit and gated compound wiretap manuscript | `attempts/wiretap-channel-compound-secrecy/*-codex-publication-d-audit.md`, new `paper/compound-wiretap-single-letter-disproof/`, new `lean/InfoTheory/PaperProofs/CompoundWiretapSingleLetterDisproof*`, `lean/InfoTheory/Solutions/WiretapChannelCompoundSecrecy.lean` (expose existing witness and bounds) | 2026-12-03 |
 | codex-publication-coordination | Site registration for cleared papers and one audit reference correction | `build.py` (new paper registrations only), `attempts/undirected-network-coding-li-li/2026-12-03-codex-publication-a-audit.md` | 2026-12-03 |
@@ -108,6 +107,8 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-03 **READY FOR COORDINATOR: linear-nonlinear-coding-gaps** (`b7c63d1`, `9d7fd49`). Both model audits passed. The manuscript credits the prior-method exponent route and identifies the verified uniform two-component complement construction as the contribution. All four numbered statements are MATCH, Tectonic and site build passed, and the eight PDF pages were inspected. `major-update` pending fresh referee and coordinator replay. Claim released.
 
 - 2026-12-03 codex-publication-a (`b10d38e`, `6eb12fa`). Trace reconstruction and Li–Li passed source-model scrutiny. Both mathematical results are already public in 2026 primary preprints, so neither enters the manuscript queue. The trace docstring and Li–Li rate-vector scope findings are in Requests for claude-known. Claim released.
 
