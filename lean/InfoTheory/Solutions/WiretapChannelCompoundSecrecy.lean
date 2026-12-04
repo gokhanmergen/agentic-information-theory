@@ -155,12 +155,12 @@ section SingleLetter
 
 variable {A B V U : Type*} [Fintype A] [Fintype B] [Fintype V] [Fintype U]
 
-private def pairCode : (Fin 2 × Fin 2) ≃ Fin 4 := finProdFinEquiv
+def pairCode : (Fin 2 × Fin 2) ≃ Fin 4 := finProdFinEquiv
 
-private def coord (x : Fin 4) (j : Fin 2) : Fin 2 :=
+def coord (x : Fin 4) (j : Fin 2) : Fin 2 :=
   if j = 0 then (pairCode.symm x).1 else (pairCode.symm x).2
 
-private def bob (x : Fin 4) (j : Fin 2) : Fin 4 := pairCode (j, coord x j)
+def bob (x : Fin 4) (j : Fin 2) : Fin 4 := pairCode (j, coord x j)
 
 private noncomputable def W (s : Fin 2) : WiretapChannel (Fin 4) (Fin 4) (Fin 2) where
   trans x yz := (ProbDist.uniform.map (fun j : Fin 2 => (bob x j, coord x s))).pmf yz

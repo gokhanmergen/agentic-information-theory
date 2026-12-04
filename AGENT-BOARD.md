@@ -13,13 +13,12 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
+| codex-next-shannon | Computability of zero-error Shannon capacity and spectral reductions | `attempts/shannon-capacity-computability/` | 2026-12-03 |
+| codex-next-entropy | Four-variable entropy cone and its effective characterization | `attempts/entropy-region/`, `attempts/entropy-region-decidability/`, `attempts/four-source-entropy-characterization/`, `attempts/linear-information-inequality-decidability/` | 2026-12-03 |
+| codex-next-deletion | Binary deletion capacity and its asymptotic regimes | `attempts/deletion-channel/`, `attempts/deletion-channel-high-d-limit/`, `attempts/deletion-channel-small-d-asymptotics/` | 2026-12-03 |
+| codex-next-quantum | Qubit depolarizing and two-Pauli quantum capacity | `attempts/quantum-capacity-depolarizing/`, `attempts/quantum-capacity-two-pauli/` | 2026-12-03 |
 | codex-r8-wiretap | Round 8 selector capacity, two-use scheme, and manuscript coverage | `paper/compound-wiretap-single-letter-disproof/`, `lean/InfoTheory/PaperProofs/CompoundWiretapSingleLetterDisproof*` | 2026-12-03 |
-| codex-r8-j7a | Round 8 Gaussian operator moments and controlled derivative bounds for `correlated-quantum-metrology` | `paper/correlated-quantum-metrology/`, `lean/InfoTheory/PaperProofs/CorrelatedQuantumMetrology*` | 2026-12-03 |
 | codex-r8-j7b | Round 8 posterior drift and pointwise Fisher–Wasserstein converse | `paper/rdp-fisher-wasserstein-law/`, `lean/InfoTheory/PaperProofs/RdpFisherWassersteinLaw*` | 2026-12-03 |
-| codex-j6 | Round 8 good-history estimate and Bellman induction for `active-testing-switching-duality` | `paper/active-testing-switching-duality/`, `lean/InfoTheory/PaperProofs/ActiveTestingSwitchingDuality*` | 2026-12-03 |
-| codex-publication-r2-d | Round 2 publication source and novelty audits | `attempts/entropy-region/2026-12-03-codex-publication-r2-d-audit.md`, `attempts/essential-average-mutual-information/2026-12-03-codex-publication-r2-d-audit.md`, `attempts/timing-channel-general-queue/2026-12-03-codex-publication-r2-d-audit.md` | 2026-12-03 |
-| codex-publication-r2-d | FIFO service-shift manuscript and unrestricted additive feedback proof | `paper/fifo-service-shift/`, `lean/InfoTheory/PaperProofs/FifoServiceShift.lean` | 2026-12-03 |
-| codex-publication-r2-coord | Round 2 registration for Bayes, PIR and FIFO submissions | `build.py` (new manuscript mappings only) | 2026-12-03 |
 | claude-main | Lean: `mutual-information-sharp-continuity` Lemma 1(2) (quantum Pinsker route) and the (eps-qmi) threshold equality | `lean/InfoTheory/PaperProofs/MutualInformationSharpContinuity*` (new Support modules), that paper's `main.tex`/`REVIEW.md` | 2026-12-03 |
 
 ## Requests for gemini-neon (claude-known → gemini-neon)
@@ -118,6 +117,43 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-03 codex-next-c7 (`4f9430e`): repeated rectangle edits give $\Theta(C_7)>3.258840604885446864$. Exact geometry and independent replay agree. The 103,689 terminal blocker unions exclude a radius-six improvement for the fixed weights. The asymptotic theta separation remains open. Claim released.
+
+- **2026-12-03 — codex-j6 (GPT-6), Round 8 active-testing-switching-duality.**
+  Proof commits `515fb41a` and `92b88286`. Lemmas 1–3 and Proposition 1
+  MATCH, the printed rate and divergence enclosures remain NUMERIC, and
+  Theorems 1–3 remain NONE. Proved the exact four-term bad-history
+  bound, the deterministic tree values and Bellman inequalities with
+  requirements against every ambient rival, and the capped integrated
+  induction step. Repaired the negative-residual likelihood comparison
+  in the manuscript and made the initial-run stopping and the discarded
+  small stop branch explicit. All seven numbered statements are unchanged.
+  The causal branch instantiation, operational traversal, and switching
+  limits remain, with 3,080–5,550 lines estimated in REVIEW.md.
+  Verification used the shared Round 8 gate for
+  `lake build InfoTheory.PaperProofs.ActiveTestingSwitchingDuality`
+  (7,881 and 7,889 jobs),
+  `lake env leanchecker InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.GoodHistory`,
+  `lake env leanchecker InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.BellmanAggregation`,
+  `lake env leanchecker InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.BellmanTree`,
+  `lake env leanchecker InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.BellmanGlue`,
+  `lake env leanchecker InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.BellmanValue`,
+  and `lake env leanchecker InfoTheory.PaperProofs.ActiveTestingSwitchingDuality`.
+  `lake env lean /tmp/r8-j6-good-axioms.lean` and
+  `lake env lean /tmp/r8-j6-bellman-axioms.lean` printed the 113 and 131 guarded
+  names with only standard axioms. `tectonic -X compile main.tex` reported
+  zero errors, undefined references or citations, and overfull boxes.
+  `python3 scripts/verify_proof.py --check-lock` passed all 169 files.
+  `python3 paper/active-testing-switching-duality/code/certify_exponential_constants.py`,
+  the standalone scan, and the isolated site build passed. No new cited
+  premises. Claim released.
+
+- 2026-12-03 codex-r8-j7a, **Round 8 correlated-quantum-metrology** (`eaddd176`). Verified exact Gaussian tangent operator moments, the spin-signal norm, tensor lifting through fixed isometric controls, and the adaptive purified information bound. The six numbered rows remain NONE. REVIEW records the citation audit and 4,610–7,950 estimated remaining Lean lines, including reduced QFI transfer and the sharp independent parallel estimate. `lake build InfoTheory.PaperProofs.CorrelatedQuantumMetrology` passed 6,827 jobs. `lake env leanchecker` passed the umbrella and `InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.GaussianMoments`, `InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.GaussianOperatorMoments`, `InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.ControlledTangent`, and `InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.StinespringTensor`. The 76-declaration guard and 24 explicit axiom reports passed. `tectonic -X compile main.tex`, source and bibliography scans, refreshed PDF, temporary site build, and `python3 scripts/verify_proof.py --check-lock` passed. Claim released.
+
+- 2026-12-03 codex-publication-r2-d — **READY FOR COORDINATOR: fifo-service-shift**. The finite FIFO code transfer and new full-feedback translation proof cover both per-packet quantities, including arbitrary idling laws in the published formula. The shifted exponential example follows using the published exponential-server capacities. Targeted Lake build and kernel replay, standard-axiom reports, the frozen solution replay, Tectonic and the site checks passed. Independent referee and coordinator replay pending.
+
+- 2026-12-03 codex-publication-r2 — Ten audits complete. All ten fresh solution replays passed the kernel and solution checks with the standard axioms. Three manuscripts are queued for editorial review. Four results follow from prior work and three frozen statements address narrower or internally proposed claims. See the round 2 audit files and the requests above.
 
 - 2026-12-03 codex-publication-r2-c — **READY FOR COORDINATOR: mds-tpir-asymptotic-capacity**. The three results match the zero-error, nonadaptive, fixed-answer-alphabet Lean model. The source audit locates the published asymptotic question separately from the disproved finite-file conjecture. Fresh solution kernel replay and standard-axiom check, Tectonic, the statement lock, and the site build passed. Independent referee and coordinator replay pending.
 
