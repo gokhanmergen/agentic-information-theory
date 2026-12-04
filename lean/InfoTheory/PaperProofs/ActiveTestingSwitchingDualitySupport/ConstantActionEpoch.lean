@@ -36,47 +36,65 @@ namespace CausalPolicy
 variable {R Y : Type u} {A : Type*} [MeasurableSpace R] [MeasurableSpace Y] [MeasurableSpace A]
   [MeasurableSingletonClass A]
 
-/-- Histories whose realized samples have all been taken at action `a`. -/
-def usedOnly (policy : CausalPolicy R Y A) (a : A) : (n : ℕ) → Set (CausalHistory R Y n)
+/-- Histories whose sampled actions follow a specified schedule. -/
+def followedSchedule (policy : CausalPolicy R Y A) (act : ℕ → A) :
+    (n : ℕ) → Set (CausalHistory R Y n)
   | 0 => Set.univ
-  | n+1 => (usedOnly policy a n ∩ policy.next n ⁻¹' {a}) ×ˢ Set.univ
+  | n+1 => (followedSchedule policy act n ∩ policy.next n ⁻¹' {act n}) ×ˢ Set.univ
 
-theorem measurableSet_usedOnly (policy : CausalPolicy R Y A) (a : A) :
-    ∀ n, MeasurableSet (policy.usedOnly a n)
+theorem measurableSet_followedSchedule (policy : CausalPolicy R Y A) (act : ℕ → A) :
+    ∀ n, MeasurableSet (policy.followedSchedule act n)
   | 0 => MeasurableSet.univ
-  | n+1 => ((measurableSet_usedOnly policy a n).inter
-        (policy.next_measurable n (measurableSet_singleton a))).prod MeasurableSet.univ
+  | n+1 => ((measurableSet_followedSchedule policy act n).inter
+        (policy.next_measurable n (measurableSet_singleton (act n)))).prod MeasurableSet.univ
 
-/-- Histories using only `a` have the same law under two policies with
-common randomization whenever their observation kernels agree on those
-histories. -/
-theorem restrict_historyLaw_usedOnly_congr (policy alt : CausalPolicy R Y A)
-    (P Q : Kernel A Y) [IsMarkovKernel P] [IsMarkovKernel Q] {a : A}
+/-- On a scheduled history event, changing to a different policy or
+hypothesis does not change its law when the sampled kernels agree. -/
+theorem restrict_historyLaw_followedSchedule_congr (policy alt : CausalPolicy R Y A)
+    (P Q : Kernel A Y) [IsMarkovKernel P] [IsMarkovKernel Q] (act : ℕ → A)
     (hseed : policy.seed = alt.seed)
-    (ha : ∀ n x, policy.next n x = a → P a = Q (alt.next n x)) :
-    ∀ n, (policy.historyLaw P n).restrict (policy.usedOnly a n) =
-      (alt.historyLaw Q n).restrict (policy.usedOnly a n)
+    (ha : ∀ n x, policy.next n x = act n → P (act n) = Q (alt.next n x)) :
+    ∀ n, (policy.historyLaw P n).restrict (policy.followedSchedule act n) =
+      (alt.historyLaw Q n).restrict (policy.followedSchedule act n)
   | 0 => congrArg (fun μ : Measure R => μ.restrict Set.univ) hseed
   | n+1 => by
-      let E := policy.usedOnly a n ∩ policy.next n ⁻¹' {a}
-      have hnext : MeasurableSet (policy.next n ⁻¹' {a}) :=
-        policy.next_measurable n (measurableSet_singleton a)
-      have hE : MeasurableSet E := (policy.measurableSet_usedOnly a n).inter hnext
+      let E := policy.followedSchedule act n ∩ policy.next n ⁻¹' {act n}
+      have hnext : MeasurableSet (policy.next n ⁻¹' {act n}) :=
+        policy.next_measurable n (measurableSet_singleton (act n))
+      have hE : MeasurableSet E := (policy.measurableSet_followedSchedule act n).inter hnext
       let K := P.comap (policy.next n) (policy.next_measurable n)
       let L := Q.comap (alt.next n) (alt.next_measurable n)
       change ((policy.historyLaw P n) ⊗ₘ K).restrict (E ×ˢ Set.univ) =
         ((alt.historyLaw Q n) ⊗ₘ L).restrict (E ×ˢ Set.univ)
       rw [restrict_compProd_left _ _ hE, restrict_compProd_left _ _ hE]
       have heq : (policy.historyLaw P n).restrict E = (alt.historyLaw Q n).restrict E := by
-        have h := restrict_historyLaw_usedOnly_congr policy alt P Q hseed ha n
-        rw [show E = policy.next n ⁻¹' {a} ∩ policy.usedOnly a n from Set.inter_comm _ _,
+        have h := restrict_historyLaw_followedSchedule_congr policy alt P Q act hseed ha n
+        rw [show E = policy.next n ⁻¹' {act n} ∩ policy.followedSchedule act n from Set.inter_comm _ _,
           ← Measure.restrict_restrict hnext, ← Measure.restrict_restrict hnext, h]
       rw [heq]
       apply Measure.compProd_congr
       filter_upwards [ae_restrict_mem hE] with x hx
-      have hax : policy.next n x = a := hx.2
+      have hax : policy.next n x = act n := hx.2
       rw [Kernel.comap_apply, Kernel.comap_apply, hax]
       exact ha n x hax
+
+/-- Histories whose realized samples have all been taken at action a. -/
+def usedOnly (policy : CausalPolicy R Y A) (a : A) (n : ℕ) : Set (CausalHistory R Y n) :=
+  policy.followedSchedule (fun _ => a) n
+
+theorem measurableSet_usedOnly (policy : CausalPolicy R Y A) (a : A) (n : ℕ) :
+    MeasurableSet (policy.usedOnly a n) :=
+  policy.measurableSet_followedSchedule (fun _ => a) n
+
+/-- Histories using only one action have the same law under two policies
+with common randomization when their sampled kernels agree. -/
+theorem restrict_historyLaw_usedOnly_congr (policy alt : CausalPolicy R Y A)
+    (P Q : Kernel A Y) [IsMarkovKernel P] [IsMarkovKernel Q] {a : A}
+    (hseed : policy.seed = alt.seed)
+    (ha : ∀ n x, policy.next n x = a → P a = Q (alt.next n x)) :
+    ∀ n, (policy.historyLaw P n).restrict (policy.usedOnly a n) =
+      (alt.historyLaw Q n).restrict (policy.usedOnly a n) :=
+  policy.restrict_historyLaw_followedSchedule_congr alt P Q (fun _ => a) hseed ha
 
 /-- Observationally equivalent hypotheses have the same law on histories
 that have used only their common action. -/

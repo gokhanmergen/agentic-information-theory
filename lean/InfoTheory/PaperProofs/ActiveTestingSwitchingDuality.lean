@@ -1,5 +1,4 @@
 module
-
 public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.ObservationLaws
 public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.Attainment
 public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.BerryEsseen
@@ -19,6 +18,9 @@ public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.Weight
 public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.MacroGoodHistory
 public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.MacroStopBranch
 public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.RestartPolicy
+public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.MacroPolicyCosts
+public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.MacroProbe
+public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.RestartTermination
 
 /-!
 # Lean proofs for "Two-Regime Chernoff--KL Duality and the Exact Double-Logarithmic
@@ -45,6 +47,11 @@ Stopped likelihoods have integrable squares after centering. The original
 trajectory budgets give the four good-history bounds on the common prefix
 law, and the retained stop branch gives the normalized dwell requirement.
 A fixed observed prefix gives a restarted causal policy with coherent histories.
+Restarted announcements reproduce the remaining stopping time and decision on
+actual paths and terminate almost surely under each rival's restart law at
+almost every reference prefix. The exact run split accounts for the switch
+once. The first wrong traversal branch has the deterministic schedule's
+half-likelihood probability bound.
 -/
 
 run_cmd do
@@ -201,7 +208,27 @@ run_cmd do
       ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalHistory.measurable_readTail,
       ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalPolicy.trajectoryRestart_map_prefix,
       ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalPolicy.trajectoryRestart_map_restartTrace,
-      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalPolicy.restartAt_hasCausalLaw] do
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalPolicy.restartAt_hasCausalLaw,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.RequiredTree.restrictRoutes,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.requiredTreeValue_initial_partition,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.cappedRequiredTreeValue_initial_partition_ge,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalPolicy.measurableSet_followedSchedule,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalPolicy.restrict_historyLaw_followedSchedule_congr,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.actionCost_split_initial,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalTrace.policyCost_initialRunExit,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalTrace.expected_policy_duration_le,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalPolicy.halfAffinity_le_one,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalPolicy.historyLaw_halfAffinity,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalPolicy.historyLaw_probe_sign_error_le,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalPolicy.historyLaw_scheduled_branch_error_le,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalPolicy.historyLaw_scheduled_branch_error_le_pow,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalTrace.exists_decisionRule,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalTrace.restartTrace_atTime_trajectory,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalDecisionRule.restartAt_announce_of_realized,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalDecisionRule.measurableSet_decisionAt,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalDecisionRule.decisionAt_eq_of_realized,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalDecisionRule.measurableSet_terminates,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalTrace.ae_initialRunExit_restart_terminates] do
     let axioms ← Lean.collectAxioms result
     let extra := axioms.filter fun ax => !#[``propext, ``Classical.choice, ``Quot.sound].contains ax
     unless extra.isEmpty do
