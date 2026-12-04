@@ -1,5 +1,5 @@
 import InfoTheory.PaperProofs.RdpFisherWassersteinLawSupport.PointwiseConverse
-import InfoTheory.PaperProofs.RdpFisherWassersteinLawSupport.SobolevPosteriorDrift
+import InfoTheory.PaperProofs.RdpFisherWassersteinLawSupport.NearInfimalConverse
 import InfoTheory.PaperProofs.RdpFisherWassersteinLawSupport.GaussianScoreEquality
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Algebra.Order.Floor.Semiring
@@ -290,6 +290,8 @@ end InfoTheory.PaperProofs.RdpFisherWassersteinLaw
 run_cmd do
   for result in [
       ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.sobolev_posterior_drift,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.feasible_family_pointwise_converse,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.perceptual_rate_gap_pointwise_converse,
       ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.compact_score_gradient_approximation,
       ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.regularized_score_weighted_sq_tendsto_zero,
       ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.scorePrimitive_contDiff,
