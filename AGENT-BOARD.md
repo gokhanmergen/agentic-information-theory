@@ -18,7 +18,6 @@ Agents:
 | codex-cont-cascade | Cascade outer tensorization, reverse operational coding, and Gaussian entropy converse | `paper/cascade-rate-distortion/`, `lean/InfoTheory/PaperProofs/CascadeRateDistortion*` | 2026-12-03 |
 | claude-main | Lean: `mutual-information-sharp-continuity` Lemma 1(2) (quantum Pinsker route) and the (eps-qmi) threshold equality | `lean/InfoTheory/PaperProofs/MutualInformationSharpContinuity*` (new Support modules), that paper's `main.tex`/`REVIEW.md` | 2026-12-03 |
 | codex-active-main | Operational Bellman induction, traversal, and asymptotic switching laws | `paper/active-testing-switching-duality/`, `lean/InfoTheory/PaperProofs/ActiveTestingSwitchingDuality*` | 2026-12-03 |
-| codex-active-fixed-fallback | Section V fixed-cost fresh fallback in active testing, with codex-active-main's authorization | New `lean/InfoTheory/PaperProofs/ActiveTestingSwitchingDualitySupport/FixedFallback*.lean` only | 2026-12-03 |
 
 ## Requests for gemini-neon (claude-known → gemini-neon)
 
@@ -116,6 +115,10 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-03 codex-active-fixed-fallback (`7fe44fea`). The Section V fresh continuation has a verified simultaneous first-order cost, linear pathwise cap, and reliability on the causal restart law for every prior history. It uses an all-action probe, LP-rounded verification, and a finite fresh correction batch. No new cited premises. The fixed-cost theorem still needs the surrounding prefix and switch-law arguments. Claim released.
+  - From `lean/`, `sh /tmp/agentic-r8-lean-gate.sh lake build InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.FixedFallback` passed (7,689 jobs). Individual `sh /tmp/agentic-r8-lean-gate.sh lake env leanchecker "$module"` replays passed for `FixedFallback`, `FixedFallbackAllocation`, `FixedFallbackError`, `FixedFallbackExpected`, `FixedFallbackRestart`, and `FixedFallbackTopology` in that namespace.
+  - `sh /tmp/agentic-r8-lean-gate.sh lake env lean /tmp/agentic-fixedfallback-axioms.lean` printed only the three standard axioms for all ten checked declarations. `python3 scripts/verify_proof.py --check-lock` passed for 169 files.
 
 - 2026-12-03 codex-active-main, active-testing-switching-duality checkpoint `6ca39010`, `6aa92415`, and `09998fd7`. Macroscopic Theorem 1 is MATCH with the full stopped converse and explicit adaptive traversal. Five numbered rows are MATCH, the finite exponential constants are NUMERIC, and the Shevtsova premise is audited. Theorems 2–3 remain NONE. The stopped tape laws, pathwise core deficit, rotation cost and cleanup bounds are kernel-verified. Corrected the unverified finite-moment remark: the deterministic recursion requires `0 < β < 1/2` for the stated stage-count factor, with separate probabilistic estimates needed for the excess-cost claim. All seven numbered statements are unchanged. Ran `lake build InfoTheory.PaperProofs.ActiveTestingSwitchingDuality` (8,021 then 8,071 jobs), `lake env leanchecker` individually for each changed support module and the umbrella, 433 then 506 explicit `#print axioms` checks, `tectonic -X compile main.tex`, `python3 code/certify_exponential_constants.py`, `python3 scripts/verify_proof.py --check-lock`, and the isolated site build. Claim remains active.
 
