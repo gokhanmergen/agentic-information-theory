@@ -1,5 +1,10 @@
 import InfoTheory.PaperProofs.PrimitiveBscRelaySupport.TestEntropy
 import InfoTheory.Known.Certificates.BroadcastChannelThreeReceivers
+import InfoTheory.PaperProofs.PrimitiveBscRelaySupport.RareEventEnsemble
+import InfoTheory.PaperProofs.PrimitiveBscRelaySupport.RateCeiling
+import InfoTheory.Known.Certificates.MacWithFeedback
+import InfoTheory.Known.Certificates.RelayChannel
+import InfoTheory.Known.Certificates.GrayWynerLossy
 
 /-! Exact information quantities of the two-repetition tie-breaking relay. -/
 
@@ -7,6 +12,10 @@ open scoped BigOperators
 open InfoTheory InfoTheory.Bridge InfoTheory.Known InfoTheory.Known.Operational
 open InfoTheory.Known.Certificates.PrimitiveRelayChannelBsc (log2_card_bool)
 open InfoTheory.Known.Certificates.BroadcastChannelThreeReceivers (condMutualInfo_swap)
+open InfoTheory.Known.Certificates.MacWithFeedback (pmf_map_of_injective)
+open InfoTheory.Known.Certificates.RelayChannel (condMutualInfo_map_injective)
+open InfoTheory.Known.Certificates.GrayWynerLossy (condMutualInfo_map_mid_injective)
+open InfoTheory.Problems.PrimitiveRelayChannelBsc
 open InfoTheory.Solutions.PrimitiveRelayChannelBscSupport
 
 namespace InfoTheory.PaperProofs.PrimitiveBscRelay
@@ -284,5 +293,207 @@ theorem twoRepetition_cost_identity {p : ℝ} (hp0 : 0 < p) (hp1 : p < 1/2) :
   have hw' : w / 2 = (1+(1-2*p)^2)/4 := by dsimp [w]; ring
   rw [← hw']
   linarith only [hb]
+
+
+private abbrev TwoWord := Fin 2 → Bool
+
+private def repetitionInput (x : Bool) : TwoWord := fun _ => x
+
+private theorem repetitionInput_injective : Function.Injective repetitionInput :=
+  fun _ _ h => congrFun h 0
+
+/-- The uniform prior on the two constant physical input words. -/
+noncomputable def twoRepetitionBlockPrior : ProbDist TwoWord :=
+  (ProbDist.uniform : ProbDist Bool).map repetitionInput
+
+/-- The fair tie-breaking test on the physical two-use relay word. -/
+noncomputable def twoRepetitionBlockTest : DMC TwoWord (Fin 2) where
+  trans z j := twoRepetitionTest.trans (finTwoArrowEquiv Bool z) (finTwoEquiv j)
+  nonneg z j := twoRepetitionTest.nonneg _ _
+  sum_one z := by
+    rw [finTwoEquiv.sum_comp]
+    exact twoRepetitionTest.sum_one _
+
+private abbrev PairJoint := (Bool × (Bool × Bool) × (Bool × Bool)) × Bool
+private abbrev BlockJoint := (TwoWord × TwoWord × TwoWord) × Fin 2
+
+private def repetitionJointEncode (t : PairJoint) : BlockJoint :=
+  ((repetitionInput t.1.1,(finTwoArrowEquiv Bool).symm t.1.2.1,
+    (finTwoArrowEquiv Bool).symm t.1.2.2),finTwoEquiv.symm t.2)
+
+private theorem repetitionJointEncode_injective : Function.Injective repetitionJointEncode := by
+  intro a b h
+  exact Prod.ext
+    (Prod.ext (repetitionInput_injective (congrArg (fun t : BlockJoint => t.1.1) h))
+      (Prod.ext ((finTwoArrowEquiv Bool).symm.injective (congrArg (fun t : BlockJoint => t.1.2.1) h))
+        ((finTwoArrowEquiv Bool).symm.injective (congrArg (fun t : BlockJoint => t.1.2.2) h))))
+    (finTwoEquiv.symm.injective (congrArg Prod.snd h))
+
+private theorem twoRepetitionBlock_row {p : ℝ} (hp : 0 < p) (hp' : p < 1/2)
+    (x : Bool) (y z : Bool × Bool) :
+    let W := primitiveBlockChannel (bscRelayBroadcast p p hp.le (by linarith) hp.le (by linarith)) 2
+    W.trans (repetitionInput x) ((finTwoArrowEquiv Bool).symm y, (finTwoArrowEquiv Bool).symm z) =
+      (repeatedBroadcast hp.le (by linarith)).trans x (y,z) := by
+  dsimp only
+  rw [symmetric_bsc_block_trans hp hp']
+  simp [DMC.power, Fin.prod_univ_two, repetitionInput, repeatedBroadcast, repeatedObservations,
+    finTwoArrowEquiv]
+
+private theorem twoRepetitionBlock_joint {p : ℝ} (hp : 0 < p) (hp' : p < 1/2) :
+    let W := primitiveBlockChannel (bscRelayBroadcast p p hp.le (by linarith) hp.le (by linarith)) 2
+    (twoRepetitionJoint hp.le (by linarith)).map repetitionJointEncode =
+      primitiveTestJoint W twoRepetitionBlockPrior twoRepetitionBlockTest := by
+  dsimp only
+  classical
+  refine probDist_ext ?_
+  rintro ⟨⟨x,y,z⟩,j⟩
+  by_cases hx : x 0 = x 1
+  · let a : PairJoint := ((x 0,finTwoArrowEquiv Bool y,finTwoArrowEquiv Bool z),finTwoEquiv j)
+    have hrep : repetitionInput (x 0) = x := by
+      funext i
+      fin_cases i
+      · rfl
+      · exact hx
+    have henc : repetitionJointEncode a = ((x,y,z),j) :=
+      Prod.ext (Prod.ext hrep
+        (Prod.ext ((finTwoArrowEquiv Bool).symm_apply_apply y)
+          ((finTwoArrowEquiv Bool).symm_apply_apply z)))
+        (finTwoEquiv.symm_apply_apply j)
+    rw [← henc, pmf_map_of_injective _ _ repetitionJointEncode_injective]
+    simp only [primitiveTestJoint, DMC.joint, testAt, repetitionJointEncode, twoRepetitionBlockPrior,
+      pmf_map_of_injective _ _ repetitionInput_injective, twoRepetitionBlock_row hp hp',
+      twoRepetitionBlockTest, Equiv.apply_symm_apply]
+    rfl
+  · have hno (b : Bool) : repetitionInput b ≠ x := by
+      intro he
+      exact hx ((congrFun he (0:Fin 2)).symm.trans (congrFun he (1:Fin 2)))
+    have hprior : twoRepetitionBlockPrior.pmf x = 0 := by
+      simp [twoRepetitionBlockPrior, ProbDist.map, hno]
+    have hpush : ((twoRepetitionJoint hp.le (by linarith)).map repetitionJointEncode).pmf
+        ((x,y,z),j) = 0 := by
+      simp only [ProbDist.map]
+      apply Finset.sum_eq_zero
+      intro a _
+      have hneq : repetitionJointEncode a ≠ ((x,y,z),j) :=
+        fun h => hno a.1.1 (congrArg (fun t : BlockJoint => t.1.1) h)
+      simp [hneq]
+    simp [hpush,primitiveTestJoint,DMC.joint,hprior]
+
+private theorem repetition_mutualInfo_recode {α β α' β' : Type}
+    [Fintype α] [Fintype β] [Fintype α'] [Fintype β'] (P : ProbDist (α × β))
+    (f : α → α') (g : β → β') (hf : Function.Injective f) (hg : Function.Injective g) :
+    mutualInfo (P.map (Prod.map f g)) = mutualInfo P := by
+  have hfg : Function.Injective (Prod.map f g) := by
+    intro a b h
+    exact Prod.ext (hf (congrArg Prod.fst h)) (hg (congrArg Prod.snd h))
+  have hfst : (P.map (Prod.map f g)).fst = P.fst.map f := by
+    rw [← map_fst_eq_fst, ← map_fst_eq_fst P, map_comp_eq, map_comp_eq]
+    rfl
+  have hsnd : (P.map (Prod.map f g)).snd = P.snd.map g := by
+    rw [← map_snd_eq_snd, ← map_snd_eq_snd P, map_comp_eq, map_comp_eq]
+    rfl
+  unfold mutualInfo
+  rw [hfst,hsnd,shannonEntropy_map_injective _ hf,shannonEntropy_map_injective _ hg,
+    shannonEntropy_map_injective _ hfg]
+
+private theorem repetition_condInfo_recode {α β γ α' β' γ' : Type}
+    [Fintype α] [Fintype β] [Fintype γ] [Fintype α'] [Fintype β'] [Fintype γ']
+    (P : ProbDist (α × β × γ)) (f : α → α') (g : β → β') (h : γ → γ')
+    (hf : Function.Injective f) (hg : Function.Injective g) (hh : Function.Injective h) :
+    condMutualInfo (P.map (fun t => (f t.1,g t.2.1,h t.2.2))) = condMutualInfo P := by
+  let P' := P.map (fun t => (f t.1,t.2.1,h t.2.2))
+  calc
+    _ = condMutualInfo (P'.map (fun t => (t.1,g t.2.1,t.2.2))) := by
+      dsimp [P']; rw [map_comp_eq]; rfl
+    _ = condMutualInfo P' := condMutualInfo_map_mid_injective P' hg
+    _ = _ := condMutualInfo_map_injective P f h hf hh
+
+/-- The physical two-use BSC law has the stated closed-form rate and cost. -/
+theorem twoRepetitionBlock_information {p : ℝ} (hp : 0 < p) (hp' : p < 1/2) :
+    let W := primitiveBlockChannel (bscRelayBroadcast p p hp.le (by linarith) hp.le (by linarith)) 2
+    let w₃ := p^3+(1-p)^3
+    let w₂ := p^2+(1-p)^2
+    primitiveTestRate W twoRepetitionBlockPrior twoRepetitionBlockTest / 2 =
+      (1-w₃*binaryEntropy (p^3/w₃)-3*p*(1-p)*binaryEntropy p)/2 ∧
+    primitiveTestCost W twoRepetitionBlockPrior twoRepetitionBlockTest / 2 =
+      w₂*binaryEntropy (p*(1-p)/w₂)/2 := by
+  dsimp only
+  let J := twoRepetitionJoint hp.le (show p ≤ 1 by linarith)
+  let e := (finTwoArrowEquiv Bool).symm
+  let j := finTwoEquiv.symm
+  have hinj : Function.Injective (Prod.map e j) := by
+    intro a b h
+    exact Prod.ext (e.injective (congrArg Prod.fst h)) (j.injective (congrArg Prod.snd h))
+  have hrate := threeObs_rate hp hp'
+  rw [← twoRepetition_map] at hrate
+  constructor
+  · unfold primitiveTestRate
+    rw [← twoRepetitionBlock_joint hp hp', map_comp_eq]
+    rw [← show (J.map (fun t => (t.1.1,t.1.2.1,t.2))).map
+        (Prod.map repetitionInput (Prod.map e j)) =
+          J.map ((fun t : BlockJoint => (t.1.1,t.1.2.1,t.2)) ∘ repetitionJointEncode) by
+      rw [map_comp_eq]; rfl]
+    rw [repetition_mutualInfo_recode _ _ _ repetitionInput_injective hinj,hrate]
+  · unfold primitiveTestCost
+    rw [← twoRepetitionBlock_joint hp hp', map_comp_eq]
+    rw [← show (J.map (fun t => (t.1.2.2,t.2,t.1.2.1))).map
+        (fun t => (e t.1,j t.2.1,e t.2.2)) =
+          J.map ((fun t : BlockJoint => (t.1.2.2,t.2,t.1.2.1)) ∘ repetitionJointEncode) by
+      rw [map_comp_eq]; rfl]
+    rw [repetition_condInfo_recode _ _ _ _ e.injective j.injective e.injective]
+    exact (twoRepetition_cost_identity hp hp').1
+
+/-- The two-use test yields its exact printed rate at its exact printed pipe
+budget in the operational BSC relay. The coding input is Kim, Allerton
+2007, Proposition 3, Eq. (6), with the code model on p. 130. -/
+theorem twoRepetition_operational_rate {p : ℝ} (hp : 0 < p) (hp' : p < 1/2)
+    (kim : KimPrimitiveCfBound
+      (primitiveBlockChannel (bscRelayBroadcast p p hp.le (by linarith) hp.le (by linarith)) 2)) :
+    let w₃ := p^3+(1-p)^3
+    let w₂ := p^2+(1-p)^2
+    let r := (1-w₃*binaryEntropy (p^3/w₃)-3*p*(1-p)*binaryEntropy p)/2
+    let budget := w₂*binaryEntropy (p*(1-p)/w₂)/2
+    r ≤ primitiveBscRelayCapacity p p hp.le (by linarith) hp.le (by linarith) budget := by
+  dsimp only
+  let W := primitiveBlockChannel (bscRelayBroadcast p p hp.le (by linarith) hp.le (by linarith)) 2
+  let R₀ := primitiveTestCost W twoRepetitionBlockPrior twoRepetitionBlockTest / 2
+  have hR₀ : 0 ≤ R₀ := div_nonneg (condMutualInfo_nonneg _) (by norm_num)
+  have hcard : 2 ≤ Fintype.card (Fin 2 → Bool)+1 := by simp
+  have h := primitiveBscRelayCapacity_ge_superLetterCf hp.le (by linarith) hp.le (by linarith) hR₀
+    (by decide : 0 < (2:ℕ)) kim twoRepetitionBlockPrior twoRepetitionBlockTest hcard
+    (show primitiveTestCost W twoRepetitionBlockPrior twoRepetitionBlockTest ≤ R₀*(2:ℕ) by
+      dsimp only [R₀]; push_cast; linarith)
+  change primitiveTestRate W twoRepetitionBlockPrior twoRepetitionBlockTest / 2 ≤ _ at h
+  rw [(twoRepetitionBlock_information hp hp').1] at h
+  change _ ≤ primitiveBscRelayCapacity p p hp.le (by linarith) hp.le (by linarith) R₀ at h
+  dsimp only [R₀] at h
+  rw [(twoRepetitionBlock_information hp hp').2] at h
+  exact h
+
+/-- The exact lower-bound entropy expression in Eq. `rep2-gap`, before its
+certified numerical comparison. -/
+theorem twoRepetition_operational_gap_at_two_fifths
+    (kim : KimPrimitiveCfBound (primitiveBlockChannel
+      (bscRelayBroadcast (2/5) (2/5) (by norm_num) (by norm_num)
+        (by norm_num) (by norm_num)) 2)) :
+    let p : ℝ := 2/5
+    let R₀ := (13/50)*binaryEntropy (6/13)
+    primitiveBscRelayCapacity p p (by norm_num [p]) (by norm_num [p])
+       (by norm_num [p]) (by norm_num [p]) R₀ -
+      primitiveBscCFRateConcave p p (by norm_num [p]) (by norm_num [p])
+       (by norm_num [p]) (by norm_num [p]) R₀ ≥
+    (16/25)*binaryEntropy (2/5)-(7/50)*binaryEntropy (8/35)-
+      (1/100)*binaryEntropy (6/13)-1/2 := by
+  dsimp only
+  have hp₀ : 0 < (2/5:ℝ) := by norm_num
+  have hp₁ : (2/5:ℝ) < 1/2 := by norm_num
+  have hR₀ : 0 ≤ (13/50)*binaryEntropy (6/13) :=
+    mul_nonneg (by norm_num) (binaryEntropy_nonneg (by norm_num) (by norm_num))
+  have hrate := twoRepetition_operational_rate hp₀ hp₁ kim
+  have hcf := (cf_rates_universal_ceiling hp₀ hp₁ hR₀).2
+  norm_num [cfSlope] at hrate hcf
+  have hbudget : (13/25)*binaryEntropy (6/13)/2 = (13/50)*binaryEntropy (6/13) := by ring
+  rw [hbudget] at hrate
+  linarith only [hrate,hcf]
 
 end InfoTheory.PaperProofs.PrimitiveBscRelay

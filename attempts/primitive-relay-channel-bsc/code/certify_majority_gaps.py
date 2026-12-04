@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exact-rational certificates for the two printed majority-witness gap bounds.
+"""Exact-rational certificates for the printed majority-witness gaps and pipe budget.
 
 Each natural log on [1, 2] is enclosed by the atanh series and its explicit
 geometric tail. Range reduction uses powers of two. The only comparisons are
@@ -86,6 +86,12 @@ def main():
         + Interval(Q(-1, 2), Q(-1, 2))
     )
     verify("Two-letter entropy-expression gap at p=2/5", gap, Q("0.002879333"))
+
+    budget = binary_entropy(Q(6, 13)).scale(Q(13, 50))
+    lower, upper = Q("0.258889"), Q("0.258890")
+    if not lower < budget.lower <= budget.upper < upper:
+        raise RuntimeError("The two-letter pipe budget lies outside the printed decimal enclosure.")
+    print("Two-letter pipe budget is in (0.258889, 0.258890) (exact rational endpoint comparison)")
 
 
 if __name__ == "__main__":

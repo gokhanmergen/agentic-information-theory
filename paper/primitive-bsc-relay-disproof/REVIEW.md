@@ -5,8 +5,8 @@ target_venue: "AI (Agentic) Trans. Inf. Theory (Regular Paper)"
 category: network-info-theory
 review_rounds: 2
 last_reviewed: 2026-12-03
-verdict_summary: "Theorems 1 and 2 have full Lean coverage, including the exact operational unit slope and strict small-budget separation. The operational slope uses the audited published compress-and-forward coding theorem. Five stated results await full coverage."
-next_steps: "Complete arbitrary auxiliary-alphabet reduction for Lemma 1(b). Use the verified exact-budget transfer to finish the quantitative second-order bound and the two-repetition witness. Formalize product-input tensorization and its cascaded BSC corollary."
+verdict_summary: "Theorems 1, 2, and 4 have full proof coverage. Lean verifies the operational unit slope and both witness achievability claims, with the published compress-and-forward coding theorem used through its audited hypothesis. Exact-rational certificates verify the labelled witness evaluations. Four stated results await full coverage."
+next_steps: "Complete arbitrary auxiliary-alphabet reduction for Lemma 1(b). Use the verified exact-budget transfer to finish the quantitative second-order bound. Formalize product-input tensorization and its cascaded BSC corollary."
 tags: [primitive-relay-channel, binary-symmetric-channel, compress-and-forward, channel-resolvability, strong-data-processing, formal-verification]
 ---
 
@@ -68,8 +68,8 @@ package for AI (Agentic) Transactions on Information Theory.
 
 ## Current Lean coverage (2026-12-03)
 
-Two of the seven stated results are MATCH and five are NONE. The current
-`PrimitiveBscRelay` guard covers 77 declarations. The table of verified
+Three of the seven stated results are MATCH and four are NONE. The current
+`PrimitiveBscRelay` guard covers 80 declarations. The table of verified
 components records narrower claims and certified finite evaluations.
 
 | Manuscript result | Lean theorem or certificate | Verdict |
@@ -78,7 +78,7 @@ components records narrower claims and certified finite evaluations.
 | Theorem 1, linear ceiling and exact initial slope of CF | `cf_lagrangian_ceiling`, `cf_conditional_sdpi`, `cf_threshold_root`, `cf_threshold_iff`, `cf_rates_universal_ceiling`, `cf_initial_slopes` | MATCH |
 | Theorem 2, exact operational unit slope and universal CF suboptimality | `operational_slope_one` proves the right limit, the printed bound for every admissible $\delta$, its scalar limit, and strict separation at all sufficiently small positive budgets. It applies the audited Kim coding theorem pointwise to the physical super-channels. | MATCH |
 | Theorem 3, quantitative second-order rate lower bound | The finite conditional-codebook resolvability inequality is verified. The uniform parameter estimates and inversion of the useful pipe budget remain. | NONE |
-| Theorem 4, minimal explicit counterexamples | Both exact two-repetition information quantities and both endpoint expansions are verified. Operational transfer and the final comparison for the two-repetition test remain. | NONE |
+| Theorem 4, minimal explicit counterexamples | `majority_three_rate`, `majority_three_rational_gap`, `threeRepetition_gap_expansion`, `twoRepetitionBlock_information`, `twoRepetition_cost_identity`, `twoRepetition_operational_rate`, `twoRepetition_gap_expansion`, and `twoRepetition_operational_gap_at_two_fifths`. The labelled endpoint evaluations are NUMERIC below. | MATCH |
 | Theorem 5, product-input tensorization | Product-law factorization and chain-rule inequalities remain open in Lean. | NONE |
 | Corollary 1, cascaded BSC entropy tensorization | Depends on Theorem 5 and a finite dither symmetrization. | NONE |
 
@@ -112,8 +112,9 @@ components records narrower claims and certified finite evaluations.
 | Theorem 4(a), numerical lower bound $6.012\cdot 10^{-5}$ at $p=19/40$ | `majority_three_gap_of_entropy_gap` and `attempts/primitive-relay-channel-bsc/code/certify_majority_gaps.py` | NUMERIC |
 | Theorem 4(b), normalized mutual-information rate in Eq. `eq:rep2-R` | `twoRepetition_rate_identity`, for the explicit fair tie-breaking test under the uniform repetition input | MATCH |
 | Theorem 4(b), normalized pipe cost and its upper bound in Eq. `eq:rep2-R0` | `twoRepetition_cost_identity` | MATCH |
+| Theorem 4(b), operational achievability at the exact pipe cost and the analytic lower bound in Eq. `eq:rep2-gap` | `twoRepetitionBlock_information`, `twoRepetition_operational_rate`, and `twoRepetition_operational_gap_at_two_fifths`, with the audited Kim input at block length two | MATCH |
 | Theorem 4(b), exact witness expansion and eventual positivity | `twoRepetition_gap_expansion` | MATCH |
-| Theorem 4(b), finite entropy expression at $p=2/5$ exceeds $0.002879333$ | `attempts/primitive-relay-channel-bsc/code/certify_majority_gaps.py` | NUMERIC |
+| Theorem 4(b), finite entropy expression at $p=2/5$ exceeds $0.002879333$ and the pipe budget lies in $(0.258889,0.258890)$ | `attempts/primitive-relay-channel-bsc/code/certify_majority_gaps.py` | NUMERIC |
 
 
 **Numeric certificate.** The Python script uses only the standard library. For
@@ -124,8 +125,7 @@ in all remaining terms. Power-of-two range reduction, interval scaling
 (including negative coefficients), and division by an enclosure of $\ln 2$
 use exact fractions. The program checks both lower endpoints by exact
 comparison. It prints strict inequalities over $1503/25000000$ and
-$2879333/1000000000$, respectively. The two-letter arithmetic does not certify
-achievability or substitute for the symbolic entropy identities.
+$2879333/1000000000$, respectively. The same exact-rational script encloses the two-letter pipe budget between the two printed decimals. The operational lower bound and symbolic entropy identities are proved in Lean.
 
 For Table I, the wrapper runs the existing outward-rounded
 finite-block certificate at the printed $(p,\delta,K,n)$ values. It compares
@@ -677,11 +677,10 @@ No stated result was changed.
 |---|---|---:|
 | Lemma 1(b) | Factor each test into posterior relay distributions and weights. Reweight those posteriors while preserving the relay distribution and the conditional-entropy coordinate determining the pipe cost. Use a null direction on the current support to decrease $H(X\mid Y,U)$ and remove one weight. Iterate down to $\lvert\mathcal Z\rvert+1$. Reconstruct the test, including relay symbols of zero marginal mass. | 220–450 |
 | Theorem 3 | Use $K=\lceil(2/c)\log_2(1/\delta)\rceil$ and $n=\lceil A\delta^{-4}\rceil$ to make the finite estimates `S-T1`–`S-T3` uniform at small $\delta$. Select a codebook with score at least $np_{\mathrm{hit}}\delta^2$, prove its pipe budget is at least $2^{-C_4/\delta^2}$, and apply the exact chord from zero. Invert that scale with $\delta=\sqrt{C_4/\log_2(1/R_0)}$. | 650–950 |
-| Theorem 4 | Relabel the actual two-use grouped law as the verified independent two-repetition law, then apply exact-budget transfer and the numerical comparison. The hardest step is matching the recoded test law and preserving both information quantities. | 120–220 |
 | Theorem 5 | Factor the product law and construct each $U_i=(U,X^{i-1},Y_{\ne i})$. Prove the single-letter Markov property and the exact rate chain rule. Compare pipe entropies by conditioning on $Z^{i-1}$, then remove $X^{i-1}$ by the factored conditional law. Average these tests in the time-shared single-letter formula. | 550–900 |
 | Corollary 1 | Use the coordinate step of Theorem 5 after proving finite binary dither symmetrization. Evaluate the cascaded BSC entropy expression, and prove that the continuous scalar objective attains its maximum on $[0,1/2]$. | 150–250 |
 
-**Estimated remaining effort:** 1,690–2,770 Lean lines across five stated results.
+**Estimated remaining effort:** 1,570–2,550 Lean lines across four stated results.
 
 **Verification.** `lake build InfoTheory.PaperProofs.PrimitiveBscRelay`
 completed 6,869 jobs. `lake env leanchecker` exited zero for
@@ -773,3 +772,37 @@ completed 6,879 jobs. `lake env leanchecker` exited zero for
 axiom prints reported only standard axioms. Tectonic had zero errors,
 undefined references or citations, and overfull boxes. The standalone source
 scan, all 169 statement locks, and temporary site build passed.
+
+
+### Operational two-repetition witness
+
+`twoRepetitionBlock_information` identifies the actual two-use symmetric BSC
+block law with the repeated-bit law, using the constant-word input map and
+lossless recodings of both observation pairs and the test bit. On the
+support of the repeated-word prior the grouped row factors into the four
+single-use BSC probabilities. Off that support both laws have zero mass.
+The physical mutual information and conditional mutual information equal
+the previously computed rate and cost under these recodings.
+
+`twoRepetition_operational_rate` applies the exact-budget block transfer at
+the resulting cost. `twoRepetition_operational_gap_at_two_fifths` combines
+this operational lower bound with the time-shared CF ceiling and proves
+the exact rational-entropy lower bound in Eq. `eq:rep2-gap`. The independent
+exact-rational script verifies its printed strict decimal lower bound and
+the printed pipe-budget interval. Together with the previous exact
+three-repetition code and the two asymptotic expansions, this completes
+Theorem 4.
+
+| Cited hypothesis | Published source checked | Faithful? | Action |
+|---|---|---|---|
+| `KimPrimitiveCfBound` at block length two | Y.-H. Kim, *Proc. 45th Allerton Conf. Commun. Control Comput.*, 2007, Proposition 3, Eq. (6), p. 132, with the average-error code definition on p. 130. [Author-hosted published proceedings](https://web.eng.ucsd.edu/~yhk/pdfs/allerton2007.pdf#page=4) | Yes. The two-use broadcast law is a finite discrete memoryless super-channel. The binary test has two symbols, within the published bound of five. The premise retains the exact hard constraint on the conditional mutual information. | Kept as the published operational coding input. |
+
+**Verification.** `lake build InfoTheory.PaperProofs.PrimitiveBscRelay`
+completed 6,891 jobs. `lake env leanchecker` exited zero for
+`InfoTheory.PaperProofs.PrimitiveBscRelaySupport.TwoRepetition` and
+`InfoTheory.PaperProofs.PrimitiveBscRelay`. The guard and all 80 explicit
+`#print axioms` reports contained only standard axioms. Both exact-rational
+gap comparisons, the exact-rational pipe-budget interval, and all six
+Table I endpoint comparisons passed. Tectonic had zero errors, undefined
+references or citations, and overfull boxes. The standalone source scan,
+169 statement locks, and temporary site build passed.

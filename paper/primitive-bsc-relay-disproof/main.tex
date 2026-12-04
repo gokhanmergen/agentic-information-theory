@@ -1130,7 +1130,8 @@ a larger rate separation.
     = \frac{1 - \ln 2}{4 \ln 2}\, k^2 + O(k^4) > 0.
   \end{equation}
   Concretely, at $p = 2/5$ ($k = 1/5$, $s_{2/5} = 1/26$,
-  $R_0(2/5) = \frac{13}{50} h(\frac{6}{13}) = 0.258889\ldots$),
+  $R_0(2/5) = \frac{13}{50} h(\frac{6}{13})$), the pipe budget is numerically proved to lie
+  in $(0.258889,0.258890)$ by certified exact-rational arithmetic, and
   \begin{align}
     C_{\BSC}\!\left(\tfrac{2}{5}, \tfrac{2}{5}, R_0(\tfrac{2}{5})\right)
     - \overline{R}_{\CF}\!\left(\tfrac{2}{5}, R_0(\tfrac{2}{5})\right)
@@ -1261,12 +1262,11 @@ For Theorem~\ref{thm:slope-one}, Lean verifies the exact operational slope,
 the parameterized bound, and the strict small-budget comparison with time-shared
 compress-and-forward, using the published compress-and-forward coding
 theorem~\cite[Proposition~3]{Kim07} for the finite block channels. It also
-verifies the two-repetition information rate and pipe cost and both witness
-expansions. The printed finite-block slope bounds and witness entropy
-comparisons have rigorous arithmetic certificates. Lean verifies the operational
+verifies the two-repetition information rate, pipe cost, and operational
+comparison, as well as both witness expansions. The printed finite-block
+slope bounds and witness entropy comparisons have rigorous arithmetic certificates. Lean verifies the operational
 properties in Lemma~\ref{lem:super-cf}(a) for general finite channels. Arbitrary
-auxiliary alphabet reduction, the second-order bound,
-operational achievability for the two-repetition witness, and tensorization
+auxiliary alphabet reduction, the second-order bound, and tensorization
 await formal verification.
 Supplementary proofs and arithmetic certificates are available as an archival artifact.
 \end{remark}
