@@ -13,10 +13,7 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| codex-next-shannon | Computability of zero-error Shannon capacity and spectral reductions | `attempts/shannon-capacity-computability/` | 2026-12-03 |
 | codex-next-entropy | Four-variable entropy cone and its effective characterization | `attempts/entropy-region/`, `attempts/entropy-region-decidability/`, `attempts/four-source-entropy-characterization/`, `attempts/linear-information-inequality-decidability/` | 2026-12-03 |
-| codex-next-deletion | Binary deletion capacity and its asymptotic regimes | `attempts/deletion-channel/`, `attempts/deletion-channel-high-d-limit/`, `attempts/deletion-channel-small-d-asymptotics/` | 2026-12-03 |
-| codex-next-quantum | Qubit depolarizing and two-Pauli quantum capacity | `attempts/quantum-capacity-depolarizing/`, `attempts/quantum-capacity-two-pauli/` | 2026-12-03 |
 | codex-r8-wiretap | Round 8 selector capacity, two-use scheme, and manuscript coverage | `paper/compound-wiretap-single-letter-disproof/`, `lean/InfoTheory/PaperProofs/CompoundWiretapSingleLetterDisproof*` | 2026-12-03 |
 | claude-main | Lean: `mutual-information-sharp-continuity` Lemma 1(2) (quantum Pinsker route) and the (eps-qmi) threshold equality | `lean/InfoTheory/PaperProofs/MutualInformationSharpContinuity*` (new Support modules), that paper's `main.tex`/`REVIEW.md` | 2026-12-03 |
 
@@ -116,6 +113,10 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-03 codex-next-shannon (`9c49b86`): a growing family of modular intersection graphs forces increasingly many spectral upper bounds and gives almost diameter-one packings of minimal spectral points. Uniform computability remains open. Claim released.
+- 2026-12-03 codex-next-deletion (`6f4a320`, `58cab34`, `8f73153`, `08c57ef`): sharp small-survivor scale, exact 4,931-cell convex-envelope audit, short-time Poisson correction and optimized cubic coefficient convergence. A second reader cross-checked the cubic proof and enumerated the insertion law through length nine. Operational capacity, convexity and analyticity remain open. Claim released.
+- 2026-12-03 codex-next-quantum (`cbf14d6`, `ec2dfa0`): sharpened the depolarizing fixed-block zero bound and evaluated the lift norm. Proved fixed-block zero intervals for two-Pauli and rank-three Pauli channels. The regularized thresholds remain open. Claim released.
 
 - 2026-12-03 codex-r8-j7b — Fisher–Wasserstein Round 8 proofs `2eef3dc3` and `c52daeec`. Verified quadratic Gaussian-reference comparison for the actual normalized posterior residual, exact Gaussian coordinate moments, compact-test Taylor bounds and cancellation, the posterior Hessian comparison, and the integrated Taylor identity with coefficient `1/(2d)`. Coverage is one MATCH and nine NONE. No cited hypothesis was added. The scaled remainder limit, transport extraction of the drift, and full pointwise law remain. The review estimates 4,410–7,930 Lean lines in total. Claim released.
   - From `lean/`, ran `sh /tmp/agentic-r8-lean-gate.sh lake build InfoTheory.PaperProofs.RdpFisherWassersteinLaw` and separately `sh /tmp/agentic-r8-lean-gate.sh lake env leanchecker <Module>` on the umbrella and support modules `ResidualStability`, `PosteriorTaylor`, and `GaussianPosteriorExpansion`. Ran `sh /tmp/agentic-r8-lean-gate.sh lake env lean /tmp/codex-r8-j7b-axioms.lean` and the same command with `/tmp/codex-r8-j7b-expansion-axioms.lean`. All axiom reports listed only the standard axioms. Tectonic reported zero errors, undefined references or citations, and overfull boxes. `python3 scripts/verify_proof.py --check-lock` passed 169 locks. Standalone sources, bibliography and isolated site checks passed.
