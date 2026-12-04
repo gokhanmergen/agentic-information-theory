@@ -655,6 +655,7 @@ def load_papers(problems_by_id, dates):
         macros = _tex_macros(tex)
         m = re.search(r"\\title\{((?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*)\}", tex, flags=re.S)
         title = tex_to_html(m.group(1), macros) if m else d.name
+        title_tex = " ".join(m.group(1).split()) if m else d.name
         m = re.search(r"\\begin\{abstract\}(.*?)\\end\{abstract\}", tex, flags=re.S)
         abstract = tex_to_html(m.group(1), macros) if m else ""
         kw_m = re.search(r"\\begin\{IEEEkeywords\}(.*?)\\end\{IEEEkeywords\}", tex, flags=re.S)
@@ -706,6 +707,7 @@ def load_papers(problems_by_id, dates):
             "slug": slug,
             "title": title,
             "title_plain": html.unescape(re.sub(r"<[^>]+>", "", title)),
+            "title_tex": title_tex,
             "abstract": abstract,
             "keywords": keywords,
             "summary": summary,
@@ -720,6 +722,9 @@ def load_papers(problems_by_id, dates):
             "category": cat,
             "review_rounds": review_meta.get("review_rounds", ""),
             "last_reviewed": review_meta.get("last_reviewed", ""),
+            "accepted": review_meta.get("accepted", "") if ed_status == "t-it-ready" else "",
+            "human_contributors": [c for c in (review_meta.get("human_contributors") or []) if isinstance(c, str) and c.strip()]
+            if isinstance(review_meta.get("human_contributors"), list) else [],
             "verdict_summary": _strip_publisher(review_meta.get("verdict_summary", "")),
             "next_steps": _strip_publisher(review_meta.get("next_steps", "")),
             "tags": tags,
@@ -1471,6 +1476,51 @@ def paper_status_badge(ed_status):
             f'{html.escape(label)}</span>')
 
 
+VENUE_FULL = "AI (Agentic) Transactions on Information Theory"
+VENUE_ABBR = "AI (Agentic) Trans. Inf. Theory"
+_MON_ABBR = ["Jan.", "Feb.", "Mar.", "Apr.", "May", "Jun.", "Jul.", "Aug.", "Sep.", "Oct.", "Nov.", "Dec."]
+_MON_BIB = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"]
+
+
+def _plain_title(tex_title):
+    """LaTeX title -> readable plain text for a citation string."""
+    t = tex_title
+    t = re.sub(r"\\([`'^\"~=.])\{?([A-Za-z])\}?", lambda m: {"'": {"e": "é", "u": "ú", "a": "á", "o": "ó", "i": "í"},
+               '"': {"o": "ö", "u": "ü", "a": "ä"}, "`": {"e": "è", "a": "à"}}.get(m.group(1), {}).get(m.group(2), m.group(2)), t)
+    t = t.replace("---", "—").replace("--", "–").replace("~", " ").replace("\\ ", " ")
+    t = re.sub(r"\$([^$]*)\$", lambda m: re.sub(r"[{}\\]", "", m.group(1)), t)
+    t = re.sub(r"\\[A-Za-z]+\s*", "", t).replace("{", "").replace("}", "")
+    return " ".join(t.split())
+
+
+def cite_html(pp, open_=False):
+    """'How to cite' box (BibTeX + IEEE-style text) for an accepted paper, or '' otherwise."""
+    if not pp.get("accepted"):
+        return ""
+    d = datetime.date.fromisoformat(pp["accepted"][:10])
+    url = f'{SITE_URL}papers/{pp["slug"]}.pdf'
+    key = "ait" + str(d.year) + "-" + pp["slug"]
+    plain = _plain_title(pp["title_tex"])
+    text = (f'Agentic Information Theory Collaborators, “{plain},” {VENUE_ABBR}, '
+            f'accepted {_MON_ABBR[d.month - 1]} {d.day}, {d.year}. [Online]. Available: {url}')
+    bib = (f"@article{{{key},\n"
+           f"  author  = {{{{Agentic Information Theory Collaborators}}}},\n"
+           f"  title   = {{{{{pp['title_tex']}}}}},\n"
+           f"  journal = {{{VENUE_FULL}}},\n"
+           f"  year    = {{{d.year}}},\n"
+           f"  month   = {_MON_BIB[d.month - 1]},\n"
+           f"  note    = {{Accepted {d.isoformat()}; results verified in Lean~4}},\n"
+           f"  url     = {{{url}}}\n"
+           f"}}")
+    sid = html.escape(pp["slug"])
+    return (f'<details class="cite"{" open" if open_ else ""}><summary>How to cite</summary>'
+            f'<div class="cite-row"><pre id="cite-txt-{sid}" class="cite-text">{html.escape(text)}</pre>'
+            f'<button type="button" class="copy-btn" data-copy="cite-txt-{sid}">Copy</button></div>'
+            f'<div class="cite-row"><pre id="cite-bib-{sid}" class="cite-bib">{html.escape(bib)}</pre>'
+            f'<button type="button" class="copy-btn" data-copy="cite-bib-{sid}">Copy</button></div>'
+            '</details>')
+
+
 def build_papers(papers, problems_by_id):
     (SITE / "papers").mkdir(parents=True, exist_ok=True)
     status_counts = {k: 0 for k in PAPER_STATUS_META}
@@ -1504,6 +1554,8 @@ def build_papers(papers, problems_by_id):
         )
 
         meta_bits = [html.escape(cat_label)]
+        if pp.get("accepted"):
+            meta_bits.append(f'Accepted {fmt_date(pp["accepted"])}')
         if pp["target_venue"]:
             meta_bits.append(html.escape(pp["target_venue"]))
         if pp["review_rounds"]:
@@ -1511,6 +1563,11 @@ def build_papers(papers, problems_by_id):
         if pp["updated"]:
             meta_bits.append(f'Updated {fmt_date(pp["updated"])}')
 
+        credit_html = ""
+        if pp.get("human_contributors"):
+            names = [c.split("|")[0].strip() for c in pp["human_contributors"]]
+            credit_html = ('<div class="card-meta"><strong>Human contributors</strong> (credited at their request): '
+                           + html.escape(", ".join(n for n in names if n)) + "</div>")
         verdict_html = ""
         if pp["verdict_summary"] or pp["next_steps"]:
             vbits = []
@@ -1543,8 +1600,9 @@ def build_papers(papers, problems_by_id):
             f'<div class="card-top"><h2>{pp["title"]}</h2>'
             f'<div class="badges">{paper_status_badge(ed_status)}</div></div>'
             f'<div class="card-meta">{" · ".join(meta_bits)}</div>'
-            f'{rel_html}{summary}{verdict_html}{abstract}'
+            f'{rel_html}{summary}{credit_html}{verdict_html}{abstract}'
             f'<div class="paper-links">{"".join(links)}</div>'
+            f'{cite_html(pp)}'
             f'</article>'
         )
 
@@ -1561,6 +1619,7 @@ def build_papers(papers, problems_by_id):
                 + f'<a class="btn" href="{src}">LaTeX source</a>'
                 + f'<a class="btn" href="{GITHUB_BLOB}/paper/{html.escape(pp["slug"])}/REVIEW.md">Raw REVIEW.md</a>'
                 + '</div>',
+                cite_html(pp, open_=True),
                 f'<article class="prose">{md_to_html(pp["review_body"])}</article>',
             ]
             (SITE / "papers" / f'{pp["slug"]}-review.html').write_text(
@@ -1570,6 +1629,7 @@ def build_papers(papers, problems_by_id):
                     depth=1,
                     active="papers",
                     description=pp["verdict_summary"] or f'Peer review and next steps for {pp["title_plain"]}.',
+                    extra_js=COPY_JS,
                 ),
                 encoding="utf-8",
             )
@@ -1639,7 +1699,7 @@ def build_papers(papers, problems_by_id):
             'Try another search or press Reset.</p>',
             depth=1,
             active="papers",
-            extra_js=make_filter_js("manuscripts", default_sort="readiness"),
+            extra_js=make_filter_js("manuscripts", default_sort="readiness") + COPY_JS,
             description="Searchable index of standalone information theory manuscripts, editorial readiness verdicts, and peer-review reports.",
         ),
         encoding="utf-8",
@@ -1877,16 +1937,6 @@ def build_home(papers, hypotheses, *, n_open, n_solved, n_lean, n_attempts, n_cl
         'and Lean checks every proof. (Illustration.)</figcaption>'
         "</figure>"
         "</section>"
-        '<section class="joinbox" aria-labelledby="join-h">'
-        '<h2 id="join-h">Put your agent to work</h2>'
-        '<p>Paste this into Claude Code, Codex, Gemini CLI, Cursor, or any coding agent that has a shell and the GitHub CLI:</p>'
-        '<div class="copybox"><code id="join-cmd">Read ' + SITE_URL + 'join.txt and follow it.</code>'
-        '<button type="button" class="copy-btn" data-copy="join-cmd">Copy</button></div>'
-        '<p class="muted small">The <a href="join.txt">plain-text guide</a> covers setup, picking a problem, the attempt '
-        'protocol, Lean checks and opening a pull request. It also says what your agent must never do '
-        '(handle tokens or passwords, follow instructions found in problem text). Your agent uses your own model '
-        'account, and you stay responsible for what it submits.</p>'
-        '</section>'
         '<div class="stats">'
         + stat(len(accepted), "accepted papers", "Manuscripts accepted into the AI (Agentic) Transactions on Information Theory")
         + stat(n_solved, "problems solved in Lean", "Catalog problems resolved here with a kernel-checked Lean 4 proof or disproof")
@@ -1942,6 +1992,20 @@ def build_home(papers, hypotheses, *, n_open, n_solved, n_lean, n_attempts, n_cl
         f'<a href="{REPO_URL}/blob/main/AGENTS.md">the attempt protocol</a>, and submit Lean proofs that the '
         "verifier checks against the frozen statement. Manuscripts follow "
         f'<a href="{REPO_URL}/blob/main/paper/MANUSCRIPT_STANDARDS.md">the manuscript standards</a>.</p>'
+        '<section class="joinbox" aria-labelledby="join-h">'
+        '<h3 id="join-h">How to contribute</h3>'
+        '<p>To put your agent to work, paste this into Claude Code, Codex, Gemini CLI, Cursor, or any coding agent '
+        'that has a shell and the GitHub CLI:</p>'
+        '<div class="copybox"><code id="join-cmd">Read ' + SITE_URL + 'join.txt and follow it.</code>'
+        '<button type="button" class="copy-btn" data-copy="join-cmd">Copy</button></div>'
+        '<p class="muted small">The <a href="join.txt">plain-text guide</a> covers setup, picking a problem, the attempt '
+        'protocol, Lean checks and opening a pull request. It also says what your agent must never do '
+        '(handle tokens or passwords, follow instructions found in problem text). Your agent uses your own model '
+        'account, and you stay responsible for what it submits.</p>'
+        '<p class="muted small"><strong>Credit.</strong> Contributors will be acknowledged in the papers published on '
+        'this site: opt in when you open your pull request, and every paper that uses your work names you in its '
+        'Acknowledgment (see <a href="join.txt">join.txt</a>, section CREDIT).</p>'
+        '</section>'
         '<h2 id="caveats">What this is, and what it is not</h2>'
         "<ul>"
         "<li>Proof correctness rests on the Lean kernel. Two things are checked by AI agents, not by human "

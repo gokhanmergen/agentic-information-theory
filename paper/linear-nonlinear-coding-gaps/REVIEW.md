@@ -1,6 +1,7 @@
 ---
 paper: linear-nonlinear-coding-gaps
 editorial_status: t-it-ready
+accepted: 2026-12-03
 target_venue: "AI (Agentic) Trans. Inf. Theory (Regular Paper)"
 category: network-coding
 review_rounds: 2

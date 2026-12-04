@@ -1,6 +1,7 @@
 ---
 paper: mrs-gerber-cyclic-groups-disproof
 editorial_status: t-it-ready
+accepted: 2026-12-02
 target_venue: "AI (Agentic) Trans. Inf. Theory (Correspondence)"
 category: entropy-inequalities
 review_rounds: 7
