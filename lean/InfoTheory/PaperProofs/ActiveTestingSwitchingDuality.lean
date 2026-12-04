@@ -10,6 +10,7 @@ public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.OneEpo
 public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.PhaseA
 public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.PhaseAProbability
 public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.StoppedConverse
+public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.StoppedVariance
 public import InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.WeightedDeficit
 
 /-!
@@ -26,7 +27,8 @@ inequality supplies the quantitative stage landing bound. The pathwise
 one-epoch floor in Lemma 3 uses the centered-walk maximum, the dyadic tail
 bound, and the transverse small-ball estimate from the stated Shevtsova input.
 The causal restart kernels justify the complete continuation law, and the
-stopped prefix change of hypothesis supplies the terminal log bound.
+stopped prefix change of hypothesis supplies the terminal log bound and
+the stopped variance estimate controls the centered prefix fluctuations.
 -/
 
 run_cmd do
@@ -111,6 +113,8 @@ run_cmd do
       ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalTrace.stopped_trajectory_continuation_likelihood,
       ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.event_score_ge_log_mass_ratio,
       ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalTrace.stopped_terminal_log_bound,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.stopped_orthogonal_sum_sq_le,
+      ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.stopped_conditional_sum_sq_le,
       ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalTrace.stopped_causal_likelihood,
       ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.integral_stoppedSum,
       ``InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.CausalTrace.stopped_causal_reward_mean,

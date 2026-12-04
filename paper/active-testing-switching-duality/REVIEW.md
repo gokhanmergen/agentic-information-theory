@@ -23,12 +23,12 @@ tags: [active-hypothesis-testing, sequential-detection, chernoff-bound, switchin
 ## Current formal coverage (2026-12-03)
 
 Lean declarations are under `InfoTheory.PaperProofs.ActiveTestingSwitchingDuality`.
-The axiom guard checks 105 distinct names.
+The axiom guard checks 107 distinct names.
 
 | Stated result | Lean theorem or certificate | Verdict |
 |---|---|---|
 | Lemma 1, tree pruning, depth, global attainment and fixed-topology LP duality | `tree_pruning_and_attainment` | MATCH |
-| Theorem 1, macroscopic switching-tree duality | `CausalTrace.stopped_trajectory_continuation_likelihood`, `CausalTrace.initialRunExit_same_law`, `CausalTrace.stopped_terminal_log_bound` (converse components) | NONE |
+| Theorem 1, macroscopic switching-tree duality | `CausalTrace.stopped_trajectory_continuation_likelihood`, `CausalTrace.initialRunExit_same_law`, `CausalTrace.stopped_terminal_log_bound`, `stopped_conditional_sum_sq_le` (converse components) | NONE |
 | Proposition 1, exact exploration gap and minimax randomization separation | `separation_observation_optima`, `separation_observation_kl`, `separation_randomized_lower` | MATCH |
 | Proposition 1, printed exponential rate, reverse divergence and reciprocal | `code/certify_exponential_constants.py` | NUMERIC |
 | Lemma 2, exponential-deficit change-of-measure reduction | `CausalTrace.stopped_causal_basic_support_deficit` | MATCH |
@@ -54,6 +54,27 @@ normalized Berry–Esseen bound as an explicit input.
 `InfoTheory.PaperProofs`. Each of the 37 distinct axiom prints used only
 standard Lean axioms. The exponential-constant certificate, 169-file
 statement lock, and temporary site build passed.
+
+### Lean campaign (2026-12-03), Round 7 stopped second moment
+
+`stopped_conditional_sum_sq_le` proves the second-moment upper bound for
+conditional martingale increments and a finite-mean stopping time. The
+zero conditional mean and variance bound are required only on predictable
+survival events. Masking the increments by survival gives orthogonality
+through conditional expectation. Finite-time square sums and Fatou then give
+$\mathbb E[S_\tau^2]\le v\mathbb E[\tau]$. No cited premise was added.
+
+Theorem 1 remains NONE. Its first-run application still needs the
+conditional log-likelihood moments from the action kernel and the
+assembled bad-history estimate. The capped Bellman induction and the
+traversal and fallback upper bound remain the main dependencies.
+
+**Verification.** `lake build InfoTheory.PaperProofs.ActiveTestingSwitchingDuality`
+passed with 7,877 jobs. `lake env leanchecker` accepted
+`InfoTheory.PaperProofs.ActiveTestingSwitchingDualitySupport.StoppedVariance`
+and `InfoTheory.PaperProofs.ActiveTestingSwitchingDuality`. All 107 explicit
+`#print axioms` reports were standard. Tectonic, the 169-file statement
+lock, rational certificate, standalone scan, and isolated site build passed.
 
 ### Lean campaign (2026-12-03), Round 7 whole-path continuation and stopped converse
 
