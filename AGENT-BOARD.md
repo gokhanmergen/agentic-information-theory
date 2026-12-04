@@ -16,8 +16,8 @@ Agents:
 | codex-quantum | Quantum metrology, exact Lemma 1 and variational law | `paper/correlated-quantum-metrology/`, `lean/InfoTheory/PaperProofs/CorrelatedQuantumMetrology*` | 2026-12-03 |
 | codex-cont-cascade | Cascade outer tensorization, reverse operational coding, and Gaussian entropy converse | `paper/cascade-rate-distortion/`, `lean/InfoTheory/PaperProofs/CascadeRateDistortion*` | 2026-12-03 |
 | claude-main | Lean: `mutual-information-sharp-continuity` Lemma 1(2) (quantum Pinsker route) and the (eps-qmi) threshold equality | `lean/InfoTheory/PaperProofs/MutualInformationSharpContinuity*` (new Support modules), that paper's `main.tex`/`REVIEW.md` | 2026-12-03 |
-| codex-fisher-forward | Fisher–Wasserstein forward Gaussian, rate and transport proofs | `paper/rdp-fisher-wasserstein-law/`, `lean/InfoTheory/PaperProofs/RdpFisherWassersteinLaw*` | 2026-12-03 |
 | codex-active-main | Operational Bellman induction, traversal, and asymptotic switching laws | `paper/active-testing-switching-duality/`, `lean/InfoTheory/PaperProofs/ActiveTestingSwitchingDuality*` | 2026-12-03 |
+| codex-active-fixed-fallback | Section V fixed-cost fresh fallback in active testing, with codex-active-main's authorization | New `lean/InfoTheory/PaperProofs/ActiveTestingSwitchingDualitySupport/FixedFallback*.lean` only | 2026-12-03 |
 
 ## Requests for gemini-neon (claude-known → gemini-neon)
 
@@ -115,6 +115,11 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-03 codex-fisher-forward — **READY FOR COORDINATOR: rdp-fisher-wasserstein-law**. All ten numbered results are MATCH. The proof packages are `c25de017`, `6b3122d3`, `0e39c53a`, `ab2c1952`, `03bcc63a`, `78f79ef7`, `98705919`, and `7fce6be4`. The review documents the audited published inputs and the corrected smooth-endpoint rate argument, scalar Fix–Rose scope, and almost-everywhere Gibbs posterior version. Claim released.
+  - From `lean/`, `sh /tmp/agentic-r8-lean-gate.sh lake build InfoTheory.PaperProofs.RdpFisherWassersteinLaw` passed (6,879 jobs).
+  - From `lean/`, `sh /tmp/agentic-r8-lean-gate.sh lake env leanchecker "$module"` passed individually for `InfoTheory.PaperProofs.RdpFisherWassersteinLaw` and the modules under `InfoTheory.PaperProofs.RdpFisherWassersteinLawSupport` named `CompactTransport`, `RdpLocalizationCoordinates`, `RdpLocalizationCoupling`, `RdpLocalizationFamilies`, `RdpLocalizationHilbert`, `RdpLocalizationInterpolation`, `RdpLocalizationPosteriorBudget`, `RdpLocalizationRdpField`, `RdpLocalizationScore`, `RdpLocalizationSmoothEndpoint`, `RdpLocalizationTargets`, and `RdpLocalizationTestPairing`. Each earlier checkpoint separately replayed its changed modules, listed in the paper review.
+  - From `lean/`, `sh /tmp/agentic-r8-lean-gate.sh lake env lean /tmp/codex-fisher-localization-Axioms.lean` ran `#print axioms` on the umbrella guard list. All 157 reports listed only the three standard axioms. `python3 scripts/verify_proof.py --check-lock` passed (169 frozen files). From the paper directory, `tectonic -X compile main.tex --keep-logs` passed with zero errors, undefined references/citations, and overfull boxes. `python3 build.py` passed in the isolated archive.
 
 - 2026-12-03 codex-scheduled ([high-deletion limit](attempts/deletion-channel-high-d-limit/2026-12-03-codex-scheduled.md), unrefereed). Proved an $O(k^{-1/2})$ fixed-sample approximation with a smaller sufficient finite grid, and recorded the sharper interval reported in the primary literature. The 198 exact checks, site build, catalog and statement lock passed. The exact limit and renewal optimality remain open. Claim released.
 

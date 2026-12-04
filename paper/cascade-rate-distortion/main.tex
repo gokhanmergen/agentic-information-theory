@@ -544,9 +544,10 @@ impossible.
 
 \section{Operational Converse for the Continuous Quadratic-Gaussian Cascade}\label{sec:gauss}
 
-In this section all differential entropies $h(\cdot)$, discrete entropies
-$\Hnat(\cdot)$, and mutual informations $\Inat(\cdot;\cdot)$ are measured in
-\emph{nats} ($\ln$), while rates $(R_1, R_2)$ remain in \emph{bits} ($\log_2$).
+Differential entropies $h(\cdot)$, discrete entropies $\Hnat(\cdot)$,
+and mutual informations denoted by $\Inat(\cdot;\cdot)$ are measured in
+nats. Rates $(R_1, R_2)$ and the witness mutual informations denoted by
+$I$ are measured in bits.
 
 \begin{theorem}[Continuous quadratic-Gaussian operational converse]\label{thm:gauss-conv}
 Let $(X_i, Y_i)_{i=1}^n$ be i.i.d.\ with $X_i \sim \mathcal{N}(0, 1)$,
@@ -1543,13 +1544,13 @@ bound~\eqref{eq:pullback-lb} in Theorem~\ref{thm:finite} for a
 finite code under source quantization. Lean~4 verifies Theorem~\ref{thm:tensor}, including
 outer-region tensorization, the auxiliary cardinality bound, closedness and
 the exact multi-letter operational characterization. For
-Theorem~\ref{thm:gauss-conv}, Lean~4 verifies the elementary operational
-Gaussian bound and the sharpened bound based on the published vector
-entropy power inequality~\cite{Rioul11}. The verification includes the Gaussian posterior
-mean's smooth inverse, Jacobian and entropy change of variables, the finite
-encoder and decoder bounds, and the critical-rate limit. Lean~4 also verifies
-the witness variance identities. The continuous witness law and the remaining
-finite-alphabet transfer arguments await formal verification.
+Theorem~\ref{thm:gauss-conv}, Lean~4 verifies both operational bounds,
+the critical-rate limit, and the exact continuous witness, including
+its conditional density, distortion, and both information rates. The
+sharpened operational bound uses the published vector entropy power
+inequality~\cite{Rioul11}. The rate bounds and grid limits for the
+finite-alphabet witness in Theorem~\ref{thm:finite} await formal
+verification.
 \end{remark}
 
 \section{Discussion and Open Problems}\label{sec:discussion}
