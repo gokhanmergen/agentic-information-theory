@@ -108,7 +108,9 @@ private theorem oddSpinDiagonal_norm_le (O : LogicalOperator n) (s : LogicalBits
   have hd := norm_sub_le (O s s) (O (fun i => !(s i)) (fun i => !(s i)))
   linarith
 
-private def pauliBoxWitness (w : Fin n → ℝ) : LogicalOperator n →ₗ[ℂ] ℂ where
+/-- Product-law averaging of the odd diagonal gives the dual functional
+of the box-constrained Lindblad-span distance. -/
+def pauliBoxWitness (w : Fin n → ℝ) : LogicalOperator n →ₗ[ℂ] ℂ where
   toFun O := ∑ s : LogicalBits n, (spinProductWeight w s : ℂ) * oddSpinDiagonal O s
   map_add' _ _ := by simp [mul_add,Finset.sum_add_distrib]
   map_smul' _ _ := by simp [Finset.mul_sum]; congr 1; funext; ring
@@ -161,14 +163,13 @@ private theorem pauliWitness_jump_zero (X : Matrix (Fin n) KX ℝ)
   · simp [physicalPauliJumps,pauliBoxWitness,oddSpinDiagonal_pauliJump]
   · simpa [physicalPauliJumps,pauliBoxWitness_signal,hz k]
 
-private theorem pauliWitness_jump_mul_zero (X : Matrix (Fin n) KX ℝ)
+/-- Only the mixed transverse overlaps are needed for the product-law
+witness to vanish on all ordered products of two jumps. -/
+theorem pauliWitness_jump_mul_zero_of_mixed (X : Matrix (Fin n) KX ℝ)
     (Y : Matrix (Fin n) KY ℝ) (Z : Matrix (Fin n) KZ ℝ)
-    (w : Fin n → ℝ) (hW : dephasingFactor (pauliOddColumns X Y Z) w = 0)
+    (w : Fin n → ℝ) (hxy : ∀ (k : KX) (l : KY), ∑ i, X i k*Y i l*w i = 0)
     (k l : KX ⊕ KY ⊕ KZ) :
     pauliBoxWitness w (physicalPauliJumps X Y Z k * physicalPauliJumps X Y Z l) = 0 := by
-  have hxy (k : KX) (l : KY) : ∑ i, X i k*Y i l*w i = 0 := by
-    have H := congrArg (fun v : EuclideanSpace ℝ (KZ ⊕ KX × KY) => v (Sum.inr (k,l))) hW
-    simpa [dephasingFactor_apply,pauliOddColumns] using H
   rcases k with k | (k | k) <;> rcases l with l | (l | l) <;>
     simp [physicalPauliJumps,pauliBoxWitness,oddSpinDiagonal_pauliJump_mul]
   · change (∑ s, (spinProductWeight w s : ℂ) *
@@ -191,7 +192,10 @@ private theorem pauliWitness_annihilates_span (X : Matrix (Fin n) KX ℝ)
       · rcases Set.mem_singleton_iff.mp h with rfl
         simp [pauliBoxWitness]
       · exact pauliWitness_jump_zero X Y Z w hW k
-    · exact pauliWitness_jump_mul_zero X Y Z w hW k l
+    · apply pauliWitness_jump_mul_zero_of_mixed X Y Z w _ k l
+      intro p q
+      have H := congrArg (fun v : EuclideanSpace ℝ (KZ ⊕ KX × KY) => v (Sum.inr (p,q))) hW
+      simpa [dephasingFactor_apply,pauliOddColumns] using H
   exact hle hS
 
 private theorem pauli_odd_column_mem_span (X : Matrix (Fin n) KX ℝ)

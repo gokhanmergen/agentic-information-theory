@@ -1,3 +1,4 @@
+import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.AncillaFreePauli
 import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.PauliGram
 import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.DiagonalDephasing
 import InfoTheory.PaperProofs.CorrelatedQuantumMetrologySupport.GaussianChannel
@@ -1342,6 +1343,34 @@ end InfoTheory.PaperProofs.CorrelatedQuantumMetrology
 
 run_cmd do
   for result in [
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.spinProductWeight_saturated_agree,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.spinProductWeight_neg,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.spinPauli_isHermitian,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.spinPauliJump_isHermitian,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.spinPauliJump_transverse_diag,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.pauliWitness_jump_mul_zero_of_mixed,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.pauliMixed_scaled_kernel_iff_overlaps,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.boxPurification_partialTrace,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.reflectedBoxPurification_partialTrace,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.productPurification_ancillary_qubits,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.productPurificationCode_compression,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.productPurificationCode_isometry,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.pauliBoxWitness_eq_expectation_diff,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.productPurificationCode_compression_scalar,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.productPurificationCode_pauli_pair_compression,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.appendPurifyingIdentity_mul,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.appendPurifyingIdentity_conjTranspose,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.productPurificationCode_longitudinal_compression,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.productPurificationCode_transverse_compression,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.productPurificationCode_pauli_adjoint_pair_compression,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.codeLeakage_gram,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.productPurificationCode_pauli_compression,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.productPurificationCode_leakage_gram,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.productPurificationCode_leakage_gram_posSemidef,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.pauliSupportAtMost_mul,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.spinPauliJump_support,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.ancillaFreePauliCode_offdiag,
+      ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.ancillaFreePauliCode_isometry,
       ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.threePauli_spinLindblad_distance_isLeast,
       ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.threePauli_covarianceLindblad_distance_isLeast,
       ``InfoTheory.PaperProofs.CorrelatedQuantumMetrology.spinPauli_z,

@@ -235,5 +235,46 @@ theorem spinPauliJump_xy_commutator (u v : Fin n → ℝ) :
   · simp
 
 
+/-- Every local physical Pauli is Hermitian in the computational basis
+used by the moment and compression formulas. -/
+theorem spinPauli_isHermitian (a : SpinAxis) (i : Fin n) : (spinPauli a i).IsHermitian := by
+  classical
+  have hflip (s t : LogicalBits n) : t=logicalSpinFlip i s ↔ s=logicalSpinFlip i t := by
+    constructor <;> intro H <;> rw [H,flip_flip_self]
+  apply Matrix.IsHermitian.ext
+  intro s t
+  cases a
+  · simp [spinPauli,axisTransition,axisHasFlip,axisPhase,hflip t s]
+  · by_cases h : s=logicalSpinFlip i t
+    · have hr := (hflip s t).2 h
+      have hs : (logicalSpinSign (s i):ℂ) = -(logicalSpinSign (t i):ℂ) := by
+        rw [h,flip_at,reflectedSign]
+      change star (if t=logicalSpinFlip i s then Complex.I*logicalSpinSign (s i) else 0) =
+        (if s=logicalSpinFlip i t then Complex.I*logicalSpinSign (t i) else 0)
+      rw [if_pos hr,if_pos h,hs]
+      simp [Complex.star_def]
+    · have hr : ¬ t=logicalSpinFlip i s := fun H => h ((hflip s t).1 H)
+      simp [spinPauli,axisTransition,axisHasFlip,axisPhase,h,hr]
+  · by_cases h : s=t
+    · subst t
+      simp [spinPauli,axisTransition,axisHasFlip,axisPhase,Complex.star_def]
+    · simp [spinPauli,axisTransition,axisHasFlip,axisPhase,h,Ne.symm h]
+
+/-- Rate-scaled sums of physical Pauli factors are Hermitian, for any
+coefficient vector and including a vanishing physical rate. -/
+theorem spinPauliJump_isHermitian (a : SpinAxis) (v : Fin n → ℝ) :
+    (spinPauliJump a v).IsHermitian := by
+  change (spinPauliJump a v)ᴴ = spinPauliJump a v
+  simp only [spinPauliJump,Matrix.conjTranspose_sum,Matrix.conjTranspose_smul,
+    Complex.star_def,Complex.conj_ofReal]
+  apply Finset.sum_congr rfl
+  intro i _
+  rw [(spinPauli_isHermitian a i).eq]
+
+/-- Transverse jumps have no diagonal entries. -/
+theorem spinPauliJump_transverse_diag (a : SpinAxis) (ha : a ≠ .z)
+    (v : Fin n → ℝ) (s : LogicalBits n) : spinPauliJump a v s s = 0 := by
+  cases a <;> simp [spinPauliJump,spinPauli,axisTransition,axisHasFlip,flip_not_self] at ha ⊢
+
 end
 end InfoTheory.PaperProofs.CorrelatedQuantumMetrology

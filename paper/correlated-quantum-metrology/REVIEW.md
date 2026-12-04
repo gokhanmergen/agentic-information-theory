@@ -1367,3 +1367,55 @@ umbrella and each changed support module `PauliSpan`, `PauliDistance`, and
 with standard axioms only. Tectonic reported no errors, undefined
 references or citations, or overfull boxes. The isolated site build and
 all 169 frozen-statement locks passed.
+
+### Finite product-purification code and leakage
+
+| Numbered result | Lean statement or verified component | Verdict |
+|---|---|---|
+| Lemma 1 | `stinespringMUseAdaptive_information_le`, `parallelChannelWithAncilla_information_le` | MATCH |
+| Theorem 1 | All parts listed in the complete correlated-dephasing table above. | MATCH |
+| Proposition 1 | `variational_constant_row_sum`, `localized_block_scalar`; physical-regime and spectral comparisons remain. | NONE |
+| Theorem 2 | The exact part (a) operator distance and zero-amplitude criterion are verified. Part (c) now has the explicit tagged code, both product partial traces, the physical jump compressions and common positive leakage Gram matrix, and the zero off-diagonal entries of the complementary ancilla-free code for operators changing at most two sites. The ancilla-free diagonal checks, recovery channel, and operational conclusions remain. | NONE |
+| Corollary 1 | `staggered_corollary_matrices`; the operational coefficient uses Theorem 2(b). | NONE |
+| Proposition 2 | Congruence kernel, limiting projection, box optimum, and operational coefficient remain. | NONE |
+
+`boxPurification_partialTrace` and `reflectedBoxPurification_partialTrace`
+identify the reduced probe states exactly, including when arbitrary
+coordinates saturate. `productPurification_ancillary_qubits` counts only
+fractional coordinates plus the tag. `productPurificationCode_isometry`
+and `productPurificationCode_compression` prove the orthogonality and
+diagonal compression for every probe operator. The transverse
+condition used in the paper is equivalent to the vanishing individual
+error overlaps by `pauliMixed_scaled_kernel_iff_overlaps`. With that
+condition, `productPurificationCode_pauli_adjoint_pair_compression` and
+`productPurificationCode_leakage_gram_posSemidef` prove the exact
+Knill–Laflamme equations for the off-code errors. The latter identifies
+the scalar matrix as the Gram matrix of their first logical columns.
+The code can keep longitudinal signal and noise simultaneously.
+`spinPauliJump_support`, `pauliSupportAtMost_mul`, and
+`ancillaFreePauliCode_offdiag` verify why two-site errors cannot connect
+the complementary computational states at the saturated directions.
+
+#### Cited hypotheses audit
+
+| Hypothesis | Published source | Faithful? | Action |
+|---|---|---|---|
+| None in this package | The manuscript cites Knill and Laflamme; the finite identities here are proved directly. | The positive leakage matrix and Pauli compression are proved without a recovery-theorem premise. | No cited or numeric row added. |
+
+**Remaining effort.** Approximately 2,400–4,650 Lean lines. After the
+finite code, Theorem 2(b–c) needs roughly 1,250–2,750 lines. The next
+steps are to diagonalize its positive leakage matrix, normalize only
+positive-eigenvalue syndromes, complete their Kraus family on the unused
+subspace, and prove the recovered generator exactly. The hard step is
+convergence of the interleaved noncommuting channel with its frequency
+tangent, together with control of the infinitesimal Kraus gauge for the
+converse. Proposition 1 needs 350–650 lines, Corollary 1 needs 180–350
+after Theorem 2, and Proposition 2 needs 620–900.
+
+**Verification.** `lake build InfoTheory.PaperProofs.CorrelatedQuantumMetrology`
+completed 6,923 jobs. Individual gated `lake env leanchecker` calls
+passed for the umbrella and `SpinProductCode`, `PauliSpan`,
+`PauliDistance`, `PauliGram`, `ProductPurification`,
+`ProductPurificationCompression`, `ProductPurificationLeakage`, and
+`AncillaFreePauli`. The guard and all 324 explicit axiom reports
+passed. The isolated site build and all 169 statement locks passed.
