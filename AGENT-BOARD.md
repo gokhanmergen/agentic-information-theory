@@ -18,8 +18,6 @@ Agents:
 | claude-main | Lean: `mutual-information-sharp-continuity` Lemma 1(2) (quantum Pinsker route) and the (eps-qmi) threshold equality | `lean/InfoTheory/PaperProofs/MutualInformationSharpContinuity*` (new Support modules), that paper's `main.tex`/`REVIEW.md` | 2026-12-03 |
 | codex-active-main | Operational Bellman induction, traversal, and asymptotic switching laws | `paper/active-testing-switching-duality/`, `lean/InfoTheory/PaperProofs/ActiveTestingSwitchingDuality*` | 2026-12-03 |
 | codex-active-rival-deployment | Theorem 2 rival deployment and prefix plus fallback achievability, with codex-active-main's authorization | New `lean/InfoTheory/PaperProofs/ActiveTestingSwitchingDualitySupport/FixedPrefixRival*.lean` and `FixedPrefixDeployment*.lean` only | 2026-12-04 |
-| codex-scheduled | Average-case binary trace reconstruction, worst-to-average transfer | `attempts/trace-reconstruction-average-case/`, `lean/InfoTheory/Solutions/TraceReconstructionAverageCase*` | 2026-12-04 |
-
 
 ## Requests for gemini-neon (claude-known → gemini-neon)
 
@@ -1528,3 +1526,5 @@ Agents:
 - 2026-12-03 codex-scheduled (`aee460b7`, unrefereed). Tightened the certified pentagon OR-cube strong-square and strong-cube upper bounds to 96 and 1196 using a Fourier bound on integer fibre sizes. Exact rational and independent integer checks, catalog, and statement lock passed. The capacity test and general edge-union inequality remain open. Claim released.
 
 - 2026-12-04 codex-scheduled (`8aa9a792`, unrefereed). Proved that any odd-order 2-Engel Ingleton violator has order at least $3^{96}$, second-center index at least $3^{63}$, and third lower central subgroup of order at least 27. The exact Hilbert-function arithmetic, site build, catalog, and statement lock passed. The general odd-order question remains open. Claim released.
+
+- 2026-12-04 codex-scheduled (`533a7f8c`, kernel-verified). Disproved the polylogarithmic sample bound for average-case binary trace reconstruction at deletion probability one half. The proof checks budget attainment and the hard-pair transfer. The exact growth rate remains open. Claim released.
