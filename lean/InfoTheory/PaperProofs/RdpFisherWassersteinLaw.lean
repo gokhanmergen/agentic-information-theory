@@ -1,3 +1,4 @@
+import InfoTheory.PaperProofs.RdpFisherWassersteinLawSupport.ForwardGaussianDerivative
 import InfoTheory.PaperProofs.RdpFisherWassersteinLawSupport.PointwiseConverse
 import InfoTheory.PaperProofs.RdpFisherWassersteinLawSupport.NearInfimalConverse
 import InfoTheory.PaperProofs.RdpFisherWassersteinLawSupport.GaussianScoreEquality
@@ -289,6 +290,16 @@ end InfoTheory.PaperProofs.RdpFisherWassersteinLaw
 
 run_cmd do
   for result in [
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.heatKernel_deriv_coordinate,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.heatKernel_deriv_bound,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.forwardGaussianDensity_deriv_coordinate,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.heatKernel_eq_exp,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.heatKernel_pos,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.heatNoise_eq_density,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.heatNoise_secondMoment,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.forwardGaussianJoint_eq_density,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.forwardGaussianLaw_eq_density,
+      ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.forwardGaussianDensity_pos,
       ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.sobolev_posterior_drift,
       ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.feasible_family_pointwise_converse,
       ``InfoTheory.PaperProofs.RdpFisherWassersteinLaw.perceptual_rate_gap_pointwise_converse,
