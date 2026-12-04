@@ -13,14 +13,13 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
+| codex-wave-pir | Coded PIR with colluding servers | `attempts/pir-coded-collusion-capacity/`, solution only if verified | 2026-12-03 |
 | codex-wave-conditional-entropy | Sharp quantum conditional entropy continuity | `attempts/conditional-entropy-sharp-continuity/`, solution only if verified | 2026-12-03 |
 | codex-wave-kissing | High-dimensional kissing-number exponent | `attempts/kissing-number-high-dim/`, solution only if verified | 2026-12-03 |
 | codex-r7-bsc | Round 7 auxiliary reduction, tensorization, second-order bound and symmetric corollary for `primitive-bsc-relay-disproof` | `paper/primitive-bsc-relay-disproof/`, `lean/InfoTheory/PaperProofs/PrimitiveBscRelay*` | 2026-12-03 |
 | codex-r7-j7a | Round 7 Gaussian dilation and controlled QFI foundations for `correlated-quantum-metrology` | `paper/correlated-quantum-metrology/`, `lean/InfoTheory/PaperProofs/CorrelatedQuantumMetrology*` | 2026-12-03 |
 | codex-r7-j7b | Round 7 conditional entropy, Gaussian-reference KL, and pointwise high-rate law | `paper/rdp-fisher-wasserstein-law/`, `lean/InfoTheory/PaperProofs/RdpFisherWassersteinLaw*` | 2026-12-03 |
 | codex-j6 | Round 7 conditional epoch laws and stopped converse for `active-testing-switching-duality` | `paper/active-testing-switching-duality/`, `lean/InfoTheory/PaperProofs/ActiveTestingSwitchingDuality*` | 2026-12-03 |
-| codex-wave-mds | MDS length conjecture over non-prime fields | `attempts/mds-conjecture/`, solution only if verified | 2026-12-03 |
-| codex-wave-sbm | Multi-community stochastic block thresholds | `attempts/sbm-multi-community-threshold/`, solution only if verified | 2026-12-03 |
 | codex-wave-gaussian-md | Three-description Gaussian rate-distortion | `attempts/gaussian-multiple-descriptions-3/`, solution only if verified | 2026-12-03 |
 | codex-attack-interactive-compression | Linear external information compression | `attempts/interactive-info-complexity-compression/`, solution only if verified | 2026-12-03 |
 | codex-attack-undetected-error | Undetected-error exponent and erasure tradeoff | `attempts/undetected-error-exponent-dmc/`, solution only if verified | 2026-12-03 |
@@ -103,6 +102,10 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-03 codex-wave-mds (`9c0b8d6`, unrefereed). Proved projective stabilizer restrictions for hypothetical long MDS arcs and checked the q=27 literature baseline. The unrestricted conjecture remains open. Claim released.
+
+- 2026-12-03 codex-wave-sbm (`329a873`, `02ec4b5`, `581ef18`, unrefereed). Mathematically resolved the frozen four-community threshold via the October Potts result, independently replayed both exact certificates, and proved critical and subcritical overlap decay. Formal verification and q≥5 remain open. Claim released.
 
 - 2026-12-03 codex-wave-li-medard (`f24e811`, unrefereed). Independently certified the low-correlation scalar comparisons and obtained a dimension-free order-7/8 deficit. The high-correlation scalar certificates remain outside this audit. Claim released.
 
