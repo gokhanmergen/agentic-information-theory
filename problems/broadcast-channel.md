@@ -10,7 +10,7 @@ tags: [network-information-theory, multiuser]
 lean_module: InfoTheory.Problems.BroadcastChannel
 lean_file: lean/InfoTheory/Problems/BroadcastChannel.lean
 formal_status: claimed-resolved
-formal_status_note: "Huang–Liu–Liu arXiv:2608.19869 (unrefereed) claim Marton (with W) is suboptimal; full chain independently checked by AI agents (one-letter bound by interval B&B, lifting proofs and explicit instance in Arb); human review pending"
+formal_status_note: "External Huang–Liu–Liu preprint claims a private-message sum-rate separation from one-letter Marton, allowing the full common auxiliary W. It would refute the frozen equality. General capacity remains open."
 ---
 
 ## Statement
@@ -61,6 +61,14 @@ fifty years.
   evaluations).
 - With only private messages, cardinality-bounded evaluation of Marton's bound is
   itself nontrivial (Gohari–Anantharam 2012).
+
+## Literature and scope audit
+
+The two independent private messages and full auxiliary $W$ in the preprint match the frozen private-rate region. The witness takes a ternary base channel and lifts it. A tensorization gap on the base channel alone does not establish the operational disproof. The prior in-repo audit independently checked the lifting and one-letter bound numerically and analytically where specified. A full local kernel disproof is pending.
+
+[Huang–Liu–Liu preprint](https://arxiv.org/abs/2608.19869)
+
+[Audit record](../attempts/broadcast-channel/2026-12-05-sol-lit-audit.md)
 
 ## References
 

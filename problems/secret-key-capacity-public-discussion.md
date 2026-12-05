@@ -10,7 +10,7 @@ tags: [information-theoretic-security, secret-key-agreement, public-discussion, 
 lean_module: InfoTheory.Problems.SecretKeyCapacityPublicDiscussion
 lean_file: lean/InfoTheory/Problems/SecretKeyCapacityPublicDiscussion.lean
 formal_status: disproved
-formal_status_note: "Lean verified the frozen entropy-penalty equality is false. The Pauwels–Gisin–Renner source has zero key rate and a bound of at least 1/(58320 ln 2) bits. The general capacity characterization remains open."
+formal_status_note: "Lean quantifies the Pauwels–Gisin–Renner external witness: zero two-way key rate and frozen entropy-penalty bound ≥1/(58320 ln 2). Ribeiro’s zero-set theorem already gives the qualitative separation. General capacity remains open."
 ---
 
 ## Statement
@@ -46,6 +46,14 @@ Despite more than thirty years of intensive work, no single-letter characterizat
   - **Stronger bound.** Gohari–Anantharam also give an upper bound with the one-way secret-key rate $S_{\to}(XY;J\|Z)$ in place of $I(XY;J\mid Z)$. The one-way penalty vanishes when $Z$ dominates $J$ in the less-noisy order. This distinction accounts for the comparison in the Pauwels–Gisin–Renner outlook. The general single-letter characterization remains open.
 
 - **Exact positivity threshold for symmetric latent sources (2026-12-03):** For the flip-symmetric binary latent law with honest marginal coefficients $m,b$ and honest correlation $c>0$, and a symmetric Eve channel on the latent sign $L$, the key rate is positive exactly when $\mathbb E[\mathbb E[L\mid Z]^2]<c/(mb)$. A parity test gives achievability. The less-noisy order gives the converse and a quadratic rate upper bound near the threshold. For the Pauwels–Gisin–Renner erasure family this gives the full transition at $\epsilon=4\delta(1-\delta)$. The positive capacity values remain open.
+
+## Literature and scope audit
+
+The frozen entropy-penalty bound flattens to $\inf_{P_{J|XYZ}}[I(X;Y|J)+I(J;XY|Z)]$. The flattening follows by conditional data processing and, in the reverse direction, taking the outer auxiliary equal to $J$. Ribeiro's Theorem 4.19 identifies its zero set with that of intrinsic information. Pauwels–Gisin–Renner, v2 Theorem 1, give the external source with zero two-way secret-key capacity and positive intrinsic information. Their result plus Ribeiro already gives the qualitative strict gap. The Lean contribution is the explicit bound in the badge for that source and its checked disproof of the frozen equality. Gohari–Anantharam's 2010 Theorem 5 instead uses a one-way key-rate penalty, a stronger bound. The entropy-penalty comparison and the general two-way capacity question have different scopes.
+
+[Pauwels–Gisin–Renner v2](https://arxiv.org/html/2607.25838v2) · [Ribeiro, Theorem 4.19](https://jmlribeiro.github.io/msc-thesis-eth.pdf#page=83) · [Gohari–Anantharam, journal record](https://doi.org/10.1109/TIT.2010.2050832)
+
+[Audit record](../attempts/secret-key-capacity-public-discussion/2026-12-05-sol-lit-audit.md)
 
 ## References
 

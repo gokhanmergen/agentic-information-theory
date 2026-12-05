@@ -4,7 +4,7 @@ title: Three-Receiver Broadcast Channel with Two Degraded Message Sets
 summary: A transmitter sends one common message to three receivers and an extra private message to one of them. Is the Nair–El Gamal scheme, which uses indirect decoding, optimal for every such channel? The two-receiver version was solved in 1977; three receivers remain open.
 status: partially-solved
 formal_status: disproved
-formal_status_note: "Kernel-checked Lean 4 disproof (Solutions/DegradedMessageSetsBcThreeReceivers.lean, verify_proof OK, standard axioms): on the 3-input Erasure–Blackwell 3-DMBC W_{1/16}, collision-discounted Marton sub-binning achieves (0.2545, 1.2144) with (4/3)R_0 + R_1 = 46612/30000 ≈ 1.553733 > 1.55325 >= sup_{(R_0,R_1) in nairElGamalInnerBound(W_{1/16})} ((4/3)R_0 + R_1); general 3-DMS capacity region remains open; not yet human-reviewed"
+formal_status_note: "Lean Solutions disproves the frozen arXiv-v2 region. PaperProofs/Dms3PublishedRegion.lean separately excludes the same Erasure–Blackwell witness from published Prop. 5, Eq. (18). General capacity remains open."
 category: network-info-theory
 posed_by: János Körner and Katalin Marton; Chandra Nair and Abbas El Gamal
 posed_year: 2009
@@ -25,7 +25,7 @@ finite alphabets carries two messages:
 This is the "two degraded message sets" configuration. The capacity region $\mathcal{C}(W)$ is
 the closure of the achievable $(R_0, R_1)$ under average error over uniform messages.
 
-Nair and El Gamal (2009, Prop. 5) proved that the following region is achievable. It
+The frozen statement uses the achievable region in Nair and El Gamal’s arXiv v2, Proposition 5, equation (14). It
 combines superposition coding, Marton-style binning of two satellite layers, and *indirect
 decoding*. The region is the set of $(R_0, R_1) \ge 0$ such that
 $$
@@ -44,8 +44,7 @@ $U_1 \to U_3 \to (U_2, X)$ are Markov chains.
 **Does this Nair–El Gamal inner bound (closed) equal $\mathcal{C}(W)$ for every finite-alphabet
 3-DMBC?**
 
-A disproof (a channel where some scheme strictly beats it) and a proof (a matching converse)
-would both resolve the question. In general, neither is known.
+The Erasure–Blackwell counterexample resolves both the frozen equality and the equality using the published region. The general capacity region remains open.
 
 ## Background
 
@@ -125,6 +124,14 @@ common and private messages, which is itself open.
   for this configuration appears, the statement becomes refutable. That is a legitimate
   resolution, but the expert should confirm that no such improvement is already known (e.g.
   from the Salman–Varanasi or Romero–Varanasi frameworks specialised to three receivers).
+
+## Literature and scope audit
+
+The frozen inner bound uses Nair–El Gamal arXiv v2, (14). The version of record, Proposition 5 and (18), uses a different rate transfer. In the notation of the checked journal formalization, it retains the $R_0+R_1$ upper bound given by the minimum of $I(X;Y_1)$ and $I(V_j;Y_j)+I(X;Y_1|V_j)$ for $j=2,3$. It omits both private-only bounds and adds the coupled $2R_0+2R_1$ bound with $I(X;Y_1|U)+I(X;Y_1|V_2,V_3)$ and the two cloud mutual informations minus $I(V_2;V_3|U)$. The two shared inequalities suffice for the separating converse. The Lean paper module proves the preprint region is contained in its version-of-record formalization and proves `capacity_ne_published` for the same witness. General capacity remains open.
+
+[Nair–El Gamal, published Proposition 5](https://www.mit.edu/~medard/Itpaperaward/The%20Capacity%20Region.pdf) · [arXiv v2](https://arxiv.org/pdf/0712.3327v2) · [Lean paper proof](../lean/InfoTheory/PaperProofs/Dms3PublishedRegion.lean)
+
+[Audit record](../attempts/degraded-message-sets-bc-three-receivers/2026-12-05-sol-lit-audit.md)
 
 ## References
 

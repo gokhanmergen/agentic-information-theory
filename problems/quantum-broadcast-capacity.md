@@ -10,6 +10,7 @@ tags: [quantum-information, broadcast-channel, marton-bound, network-information
 lean_module: InfoTheory.Problems.QuantumBroadcastCapacity
 lean_file: lean/InfoTheory/Problems/QuantumBroadcastCapacity.lean
 formal_status: claimed-resolved
+formal_status_note: "External Huang–Liu–Liu preprint transfers via diagonal c-q embedding to the frozen private-message Marton equality. An in-repo unverified perturbation claims a separation even with noncommuting outputs at both receivers. General capacity remains open."
 ---
 
 ## Statement
@@ -72,6 +73,14 @@ Because classical discrete memoryless broadcast channels embed as diagonal c-q b
     `Re Tr(Λρ) ≤ Re Tr Λ` for `Λ ⪰ 0` and a state `ρ`.
   Not certified: operational achievability of the Holevo corners (HSW theorem) and the Marton
   inner bound `cqMartonInnerBound ⊆ cqBroadcastCapacityRegion`.
+
+## Literature and scope audit
+
+For diagonal outputs, a quantum measurement is a stochastic post-processing of the corresponding classical basis measurement. The embedding preserves both operational private-message decoding and the entropy information quantities on the one-letter Marton side. Thus a valid external classical separation is enough for the full universal c-q disproof. The local perturbation extends the claimed example to noncommuting marginals, and the prior audit checks the finite-block diagonal bridge. A full local disproof awaits the remaining operational and Marton steps.
+
+[Huang–Liu–Liu preprint](https://arxiv.org/abs/2608.19869)
+
+[Audit record](../attempts/quantum-broadcast-capacity/2026-12-05-sol-lit-audit.md)
 
 ## References
 

@@ -4,7 +4,7 @@ title: Sharp Constant in the Rényi Entropy Power Inequality for Order α > 1
 summary: The entropy power inequality bounds how randomness grows when independent random vectors are added. For Rényi entropies of order above 1, what is the best constant in its linear form? Ram and Sason's 2016 constant turns out to be sharp in the high-dimension limit, settling the question.
 status: solved-externally
 formal_status: statement-true
-formal_status_note: "Statement = Ram–Sason (IEEE TIT 2016) Thm 1 with n = 2 (sharpRenyiConst = c_α^{(2)}, machine-checked identity); c_* is sharp via uniform balls, d → ∞. Retarget review 2026-12-01: no posed, open, faithfully formalizable replacement; entry retired as solved. No Lean proof (needs sharp Young)"
+formal_status_note: "Ram–Sason (IEEE TIT 2016), Theorem 1 with n = 2, proves the frozen inequality in every dimension for all independent inputs with finite Rényi entropy. Uniform balls give the matching dimension-free infimum as d grows. The sharp constant in each fixed dimension remains undetermined in general."
 category: entropy-inequalities
 posed_by: Sergey G. Bobkov and Gennadiy P. Chistyakov; Jiange Li
 posed_year: 2015
@@ -49,8 +49,7 @@ with $c_*(1^+) = 1$, $c_*(2) = 27/32$, and $c_*(\infty) = 1/2$.
 > $\int (f*f)^\alpha = |B|^{1-\alpha} \exp\bigl(d \max_\rho [\tfrac{\alpha}{2}\ln(1-\rho^2/4) + \ln\rho] + o(d)\bigr)$,
 > the maximum being at $\rho^2 = 4/(\alpha+1)$, which gives
 > $N_\alpha(X+Y)/(2N_\alpha(X)) \to \frac{(\alpha+1)^{(\alpha+1)/(\alpha-1)}}{2\cdot 4^{1/(\alpha-1)}\alpha^{\alpha/(\alpha-1)}} = c_*(\alpha)$.
-> (Our own computation, `[sketch]`. Ram–Sason's Remark 2 says their inequality is never attained
-> for finite $\alpha$; it is approached only as $d \to \infty$.)
+> (Our own computation, `[sketch]`. Ram–Sason’s Remark 2 discusses nonattainment for finite $\alpha$. The ball family approaches the constant as $d\to\infty$.)
 
 ## What is known
 
@@ -58,9 +57,17 @@ with $c_*(1^+) = 1$, $c_*(2) = 27/32$, and $c_*(\infty) = 1/2$.
 - **Ram–Sason (2016), Theorem 1 with $n = 2$:** $N_\alpha(X+Y) \ge c_*(\alpha)(N_\alpha(X)+N_\alpha(Y))$ for all independent $X, Y$ on $\mathbb{R}^d$, every $d$; this *is* the conjecture as stated above. Their Theorem 2 / Corollary 3 improve on it when $N_\alpha(X) \ne N_\alpha(Y)$ and agree with it when the entropy powers are equal.
 - **Power-sum Rényi EPI (Bobkov–Marsiglietti, 2017; Li, 2018):** Proved $N_\alpha(X + Y)^\beta \ge N_\alpha(X)^\beta + N_\alpha(Y)^\beta$ for $\beta \ge \frac{\alpha + 1}{2}$, and refined the exponent range via sharp Young inequalities.
 - **Regime $\alpha \in (0, 1)$ (Li–Marsiglietti–Melbourne, 2019):** Proved that an unrestricted linear Rényi EPI fails for general densities when $\alpha \in (0, 1)$, while recovering sharp Rényi EPIs for log-concave and $s$-concave densities.
-- **Sharp linear constant $c_*(\alpha)$ for $\alpha > 1$:** settled. The lower bound is Ram–Sason's Theorem 1, and the matching upper bound comes from uniform balls as $d \to \infty$ (see the audit note above). Ram–Sason's Remark 2, Rioul's (2018) Remark 5 and the Madiman–Melbourne–Xu (2017) survey all call these constants not sharp. They mean that equality is not attained in a fixed dimension; the dimension-free optimality is attained only in the limit $d \to \infty$.
+- **Sharp linear constant $c_*(\alpha)$ for $\alpha > 1$:** settled. The lower bound is Ram–Sason's Theorem 1, and the matching upper bound comes from uniform balls as $d \to \infty$ (see the audit note above). Ram–Sason’s Remark 2 and the other cited discussions identify slack in finite-dimensional estimates. The ball limit establishes dimension-free optimality. Nonattainment does not determine the fixed-dimension infimum.
 - **Sharpness for every entropy-power ratio and every $n$ ($d \to \infty$):** the `gemini-4-neon` attempt (2026-11-27), Claims 2–3, shows two things, and `claude-opus-5-5` re-checked both by hand and numerically on 2026-11-28. (a) $\mathrm{Unif}(B_2^d) + \mathrm{Unif}(\sqrt{t}\,B_2^d)$ attains, as $d \to \infty$, the two-summand bound with optimal Young exponents (Ram–Sason Thm 2 / Cor. 3, $n = 2$) for every ratio $t$. (b) $n$ i.i.d. uniform balls attain $c_\alpha^{(n)}$ (Ram–Sason Thm 1). These results were not found in Ram–Sason, Rioul, Madiman–Melbourne–Xu, Li (2018) or Li–Marsiglietti–Melbourne.
 - **Fixed dimension (open, but not a yes/no question):** the optimal constant $c_d(\alpha) := \inf N_\alpha(X+Y)/(N_\alpha(X)+N_\alpha(Y))$ in a fixed dimension, e.g. $d = 1$, is unknown. Madiman–Melbourne–Xu (2017, §2.3.3) write that "the question of finding a sharp direct relationship between $N_p(X+Y)$ with $N_p(X)$ and $N_p(Y)$ remains open", and Jaye–Livshyts–Paouris–Pivovarov (2020, §1) call the i.i.d. version, "over all random variables $X$ with $h_p(X)$ some fixed quantity, what are the minimizers of the entropy $h_p(X+X')$", "still open". The only conjectured answer, the Madiman–Wang conjecture (generalized Gaussians are extremal; MMX Conj. 2.9), is refuted by JLPP for $d = 1$, $p = 2$, $n = 2$ i.i.d. (Prop. 4.1), and also for products of 1-D generalized Gaussians in every $d$ (Remark 4.2). Besides the classical case $p = 1$, it is proved only for $p = \infty$ (MMX §2.3.3). Tensorization ($N_\alpha$ is invariant under i.i.d. products) and the ball computation give $c_*(\alpha) \le c_{kd}(\alpha) \le c_d(\alpha)$ and $\inf_d c_d(\alpha) = c_*(\alpha)$. At $\alpha = \infty$ the fixed-dimension and dimension-free constants coincide, $c_d(\infty) = 1/2$ for every $d$ (two uniforms on a cube; Ram–Sason, Thm 1, item 4). `[heuristic]` For $1 < \alpha < \infty$ and each fixed $d$, $c_d(\alpha) > c_*(\alpha)$ strictly. A ratio near $c_*$ forces asymptotically equal entropy powers (strict convexity in Ram–Sason's $\theta$), near-equality in sharp Young with interior exponents (so near-Gaussian factors, by Christ's near-extremizer theorem, arXiv:1112.4875), and near-equality in $h_p \ge h_\alpha$ (so near-uniform factors), and these are incompatible. The step from $L^p$-closeness to control of $\|f\|_\alpha$ has not been written out.
+
+## Literature and scope audit
+
+The frozen proposition has $d\ge1$, $\alpha>1$, two densities and their convolution, with finite order-$\alpha$ entropy. Ram–Sason's Theorem 1 with two summands yields the exact displayed constant. The matching upper bound on the best dimension-free constant uses the repository's uniform-ball limit as $d\to\infty$. Ram–Sason's Remark 2 discusses incompatible equality conditions in their inequalities for finite $\alpha$. Nonattainment alone does not imply a strict gap for the infimum at fixed $d$. The open fixed-dimension question asks for $c(\alpha,d)=\inf_{X,Y}N_\alpha(X+Y)/(N_\alpha(X)+N_\alpha(Y))$ and the optimizing laws if they exist. This is distinct from the solved dimension-free proposition. Jaye–Livshyts–Paouris–Pivovarov, Proposition 4.1, rule out the proposed generalized Gaussian optimizer in a one-dimensional i.i.d. case.
+
+[Ram–Sason, author version](https://arxiv.org/abs/1601.06555) · [Jaye–Livshyts–Paouris–Pivovarov](https://arxiv.org/abs/1904.08038)
+
+[Audit record](../attempts/renyi-entropy-power-sharp/2026-12-05-sol-lit-audit.md)
 
 ## References
 
@@ -83,7 +90,7 @@ with $c_*(1^+) = 1$, $c_*(2) = 27/32$, and $c_*(\infty) = 1/2$.
   determined. The `n`-summand analogue is settled by the same pair of
   arguments: Ram–Sason Thm 1, plus the `n`-fold ball computation in the gemini-4-neon attempt
   (Claim 3, re-checked 2026-11-28). The frozen Lean is left unchanged and the problem is marked
-  `status: solved` / `formal_status: statement-true`. A formal proof would need the sharp
+  `status: solved-externally` / `formal_status: statement-true`. A formal proof would need the sharp
   Young inequality (Beckner; Brascamp–Lieb), which is not in Mathlib.
 - **Retarget review (claude-opus-5-5, 2026-12-01): no faithful open replacement; the entry is retired as
   solved.** Candidates checked against the three criteria (posed in the literature; open in

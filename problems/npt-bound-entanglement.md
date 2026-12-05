@@ -10,7 +10,7 @@ tags: [quantum-information, entanglement, bound-entanglement, distillation, npt]
 lean_module: InfoTheory.Problems.NptBoundEntanglement
 lean_file: lean/InfoTheory/Problems/NptBoundEntanglement.lean
 formal_status: claimed-resolved
-formal_status_note: "Faisal arXiv:2611.34921 gives all-copy undistillable NPT Werner states, with the v1 eight-dimensional witness also formalized in external NPTEnt. Exact eight-dimensional and qutrit certificates were replayed. The party-major reindexing to the local statement is kernel-checked, with the external witness theorem as a premise."
+formal_status_note: "External Faisal preprint claims all-copy undistillable NPT Werner states, enough for the frozen existence statement. External NPTEnt and the local conditional index bridge cover the eight-dimensional witness. The exact Werner threshold is a separate question."
 ---
 
 ## Statement
@@ -42,6 +42,14 @@ Whether the PPT condition is *exact* for undistillability — or whether there e
 ## Formal statement and certificate
 
 Adversarial re-check (2026-11-27): the Lean `Statement` encodes the Horodecki criterion faithfully, with `(ρ^{⊗n})^{T_B} = (ρ^{T_B})^{⊗n}` and Schmidt rank `≤ 2` across the true `A₁…Aₙ | B₁…Bₙ` cut after de-interleaving. The claimed proofs from 2001 and 2006 were not accepted, a 2024 survey still calls the problem open, and the November audit preceded the all-copy certificate replay. The certificate `InfoTheory.Known.Certificates.NptBoundEntanglement` proves `bell_not_PPT` and `bell_distillable` (the Bell state is NPT and 1-copy distillable), `mixed_PPT` and `mixed_not_distillable` (the maximally mixed 2×2 state is PPT and undistillable for every `n`, via `kronPowerMat_smul_one`), and `isPPT_dB_one` (every state with `d_B = 1` is PPT). So both predicates take both truth values, and the Statement is not trivially settled.
+
+## Literature and scope audit
+
+The frozen existential conjecture needs one bipartite NPT state whose partial transpose is nonnegative on Schmidt-rank-at-most-two vectors at every positive tensor power. The external eight-dimensional Werner witness is enough. The local Lean bridge uses the external witness theorem as a premise and accounts for the party-major indexing. Replaying exact certificates in particular dimensions and checking the bridge distinguish the evidence from an unconditional local proof. The source does not determine the general Werner distillability threshold.
+
+[Faisal v2](https://arxiv.org/abs/2611.34921v2) · [External NPTEnt proof](https://sirui-lu.com/NPTEnt/)
+
+[Audit record](../attempts/npt-bound-entanglement/2026-12-05-sol-lit-audit.md)
 
 ## References
 

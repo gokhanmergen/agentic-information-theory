@@ -4,7 +4,7 @@ title: Finite-Memory Input Optimality for Indecomposable Finite-State Channels
 summary: For a channel with hidden internal memory, can capacity (maximum reliable data rate) always be reached by inputs that remember only finitely many past symbols? Solved negatively for this universal question by a Lean-checked two-state counterexample that needs unbounded input memory; famous cases like the trapdoor and Ising channels remain open.
 status: solved
 formal_status: disproved
-formal_status_note: "kernel-checked counterexample (L. MacEachern): a 2-state indecomposable FSC where no finite-order Markov input attains capacity; independently audited 2026-12-01 (claude-opus-5-5), not yet human-reviewed; Ising/trapdoor instances still open"
+formal_status_note: "Lean verifies MacEachern’s two-state indecomposable counterexample to exact attainment by a finite-order Markov input without feedback. The result does not decide exact Ising or trapdoor capacity."
 category: channel-capacity
 posed_by: Robert G. Gallager; Haim H. Permuter, Tsachy Weissman, and Andrea J. Goldsmith
 posed_year: 1968
@@ -64,6 +64,12 @@ By contrast, when **noiseless feedback** is available, Permuter, Cuff, Van Roy, 
     steps (Huleihel–Sabag–Permuter–Kostina, IEEE Trans. IT 2024). An unrefereed, AI-assisted
     computation (GitHub `certified-trapdoor-channel`) claims $C \in [0.57493, 0.57497]$.
 - **Computability for general non-indecomposable FSCs (Boche–Schaefer–Poor, 2020):** Without indecomposability, channel capacity can be Turing-uncomputable; with indecomposability, $C(W)$ is approximable via Gallager's bounds, while exact attainment by finite-order Markov inputs remains open.
+
+## Literature and scope audit
+
+The catalog and frozen statement concern equality to the asymptotic block capacity for some finite order chosen separately for each indecomposable channel. The in-repo counterexample rules out all finite orders for one channel. Earlier Markov approximation results and feedback formulas for individual channels answer different questions. Keep the verified negative answer to the universal question and the open status of the named instance problems.
+
+[Audit record](../attempts/finite-state-channel-capacity/2026-12-05-sol-lit-audit.md)
 
 ## References
 

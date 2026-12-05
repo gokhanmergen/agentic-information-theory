@@ -4,7 +4,7 @@ title: Optimal Dimension Dependence for Faithfulness of Squashed Entanglement
 summary: Squashed entanglement measures how entangled a two-party quantum state is. How small can it be for a state far from unentangled, as a function of dimension d? The order 1/d suggested by the antisymmetric state has a kernel-checked proof here (AI-audited, not yet human-reviewed).
 status: solved
 formal_status: proved
-formal_status_note: "kernel-checked proof (L. MacEachern, PR #16): E_sq >= T^2/(6 d ln 2), d = min(d_A,d_B); independent AI audit 2026-12-01 re-ran verify_proof (OK) and found the frozen Statement faithful. The attempter notes it can also be derived from Li-Winter 2014 + Zhi Li arXiv:2608.06308 (unrefereed); that combination is unpublished and only partly checked. The matching alpha >= 1 obstruction is cited, not formalized. Not human-reviewed."
+formal_status_note: "Lean verifies MacEachern’s universal 1/min(d_A,d_B) trace-distance-squared lower bound. The antisymmetric family supplies the matching scaling obstruction from prior art."
 category: quantum-info
 posed_by: Fernando G. S. L. Brandão, Matthias Christandl, and Jon Yard
 posed_year: 2011
@@ -71,6 +71,14 @@ Brandão, Christandl, and Yard (2011) resolved faithfulness in the affirmative v
 ## Formal statement and certificate
 
 The Lean `Statement` asks for the sharp exponent `α = 1` (a universal `c > 0` and, for each `ρ`, a separable `σ` with `(c / min(d_A, d_B)) · T(ρ, σ)² ≤ E_sq(ρ)`). It does **not** ask for qualitative faithfulness, which is the Brandão–Christandl–Yard theorem. Adversarial re-check (2026-11-27): the marginals inside `squashedEntanglement` were checked index by index; the existential `σ` matches `dist₁(ρ, SEP)` because SEP is compact. The statement was then still open; it is now proved (see above). The certificate `InfoTheory.Known.Certificates.QuantumSquashedEntanglementFaithfulness` proves `kron_isSeparable` (product states are separable), `traceDistance_self`, `traceDistance_nonneg`, `matEntropy_cast`, `cmi_dim_one`, and `squashedEntanglement_dim_one` (`E_sq = 0` on `ℂ¹ ⊗ ℂ¹`, which checks the index juggling and rules out `sInf` junk).
+
+## Literature and scope audit
+
+The frozen proposition asks for a universal positive constant and the existence of a separable comparison state for each finite bipartite state. The local proof provides the inverse minimum-dimension lower bound, and the published antisymmetric example supplies the obstruction to a smaller exponent. Qualitative faithfulness and the weaker dimension dependence in older bounds are prior results. The proof determines the exponent, leaving the optimal multiplicative constant outside the statement.
+
+[Li–Winter, author version](https://arxiv.org/abs/1210.3181)
+
+[Audit record](../attempts/quantum-squashed-entanglement-faithfulness/2026-12-05-sol-lit-audit.md)
 
 ## References
 

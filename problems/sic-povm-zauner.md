@@ -1,14 +1,16 @@
 ---
 id: sic-povm-zauner
 title: Zauner's Conjecture on the Existence of SIC-POVMs in Every Dimension
-summary: Two external Lean developments establish that every dimension d admits d squared unit vectors whose pairwise squared overlaps equal 1/(d+1). Both formalize the construction from modular quantum dilogarithm values and Stark reciprocity.
-status: solved-externally
+summary: "An external unrefereed Stark-reciprocity construction and two external Lean developments claim existence in every dimension. The frozen statement asks for the unit-vector and overlap conditions."
+status: attempted
 category: quantum-info
 posed_by: Gerhard Zauner
 posed_year: 1999
 tags: [quantum-information, sic-povm, equiangular-lines, quantum-measurements]
 lean_module: InfoTheory.Problems.SicPovmZauner
 lean_file: lean/InfoTheory/Problems/SicPovmZauner.lean
+formal_status: claimed-resolved
+formal_status_note: "External unrefereed Radchenko–Wheeler construction and two external Lean developments claim SIC existence in every dimension. Yang’s target matches the frozen existence proposition. Local bridge checked in the prior audit; full local verifier replay is pending."
 ---
 
 ## Statement
@@ -40,6 +42,14 @@ Remarkably, the existence problem for SIC-POVMs has turned out to have deep, une
 ## Formal statement and certificate
 
 The frozen `InfoTheory.Problems.SicPovmZauner.Statement` asks for $d^2$ normalized vectors in $\mathbb C^d$ with pairwise squared overlap $1/(d+1)$ for every $d\ge2$. Yang's statement uses the Euclidean norm and includes $d=1$, where the single vector $(1)$ suffices. The exact statement comparison is in [ZaunerStatementBridge.lean](../attempts/sic-povm-zauner/lean/ZaunerStatementBridge.lean). The certificate `InfoTheory.Known.Certificates.SicPovmZauner` provides the independent elementary cases `sic_dim_two` and `sic_dim_one`, and the real-amplitude obstruction `not_sic_two_real`.
+
+## Literature and scope audit
+
+For $d\ge4$, the public argument combines the authors' Stark reciprocity manuscript, their modular-dilogarithm rank-one identity, and the ghost-to-live construction of Appleby–Flammia–Kopp. The cases $d=2,3$ are explicit. The stronger Weyl–Heisenberg construction implies the plain existence question on the page and in Lean. The frozen proposition does not require a distinguished order-three eigenspace. Yang's reported external target asks for the same normalized vectors and squared overlaps, allowing the extra trivial dimension $d=1$. The prior in-repo audit records the target bridge and the limits of local replay. No refereed publication of the decisive reciprocity argument was identified. The catalog uses the same `attempted` plus `claimed-resolved` policy as Courtade–Kumar.
+
+[Stark reciprocity manuscript](https://www.danrad.net/papers/stark-reciprocity.pdf) · [Radchenko–Wheeler v2](https://arxiv.org/abs/2609.21892v2) · [Appleby–Flammia–Kopp v2](https://arxiv.org/abs/2501.03970v2) · [Ozols Lean source](https://github.com/marozols/SIC-existence/blob/main/MainResults.lean)
+
+[Audit record](../attempts/sic-povm-zauner/2026-12-05-sol-lit-audit.md)
 
 ## References
 

@@ -4,7 +4,7 @@ title: Optimal Scaling Exponent of Binary Polar Codes with Finite Kernels on the
 summary: A mathematical proof claim shows that a fixed binary kernel can approach scaling exponent two on the binary symmetric channel under plain successive cancellation. The asymptotic result awaits Lean verification.
 status: partially-solved
 formal_status: claimed-resolved
-formal_status_note: "The fixed-kernel scaling theorem has a mathematical proof claim covering the frozen BSC model. Lean verifies finite likelihood translation identities."
+formal_status_note: "In-repo unverified fixed-binary-kernel proof claim covers every interior BSC, scaling exponent 2+ε, and plain successive cancellation. Lean checks finite likelihood identities only. The claim extends beyond the frozen model to finite-output BMS channels."
 category: coding-theory
 posed_by: Erdal Arıkan; S. Hamed Hassani, Kasra Alishahi, and Rüdiger L. Urbanke
 posed_year: 2014
@@ -56,6 +56,14 @@ Understanding whether large fixed binary kernels $G \in \mathrm{GL}_\ell(\mathbb
   vanishes for `A = ∅`. Regression: at blocklength `N = 1` the bit-channel likelihood is
   `W(y|b)`, and the SC error of the uncoded bit on `BSC(p)` is exactly `p` (`scError_uncoded`).
   No scaling or polarization fact is certified.
+
+## Literature and scope audit
+
+One fixed invertible binary kernel must work for all sufficiently large tensor depths after the channel and tolerances are fixed. The in-repo mathematical proof claims this regime with plain successive cancellation and a fixed positive target error. Allowing the kernel to vary with depth, using randomized mixed kernels, or retaining only finite likelihood translation identities would leave the asymptotic frozen claim unresolved. The external scaling literature cited above supplies context and earlier general bounds.
+
+[Wang–Guruswami](https://arxiv.org/abs/2405.16360)
+
+[Audit record](../attempts/polar-code-scaling-exponent/2026-12-05-sol-lit-audit.md)
 
 ## References
 

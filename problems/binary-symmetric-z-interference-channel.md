@@ -9,6 +9,8 @@ posed_year: 1980
 tags: [channel-capacity, interference-channel, discrete-memoryless]
 lean_module: InfoTheory.Problems.BinarySymmetricZInterferenceChannel
 lean_file: lean/InfoTheory/Problems/BinarySymmetricZInterferenceChannel.lean
+formal_status: statement-true
+formal_status_note: "Published capacity characterization: Liu–Goldsmith Conditions 1–2 apply after relabeling, and the weak degraded-BSC and strong one-sided evaluations give the exact frozen region for 0 < p1,p2 < 1/2. No local full Lean proof."
 ---
 
 ## Statement
@@ -44,6 +46,14 @@ The Z-interference channel (also known as the one-sided interference channel) is
   Liu–Goldsmith's characterization, with the weak-regime closed form classical via
   the capacity-region equivalence to Benzel's (1979) channel that Liu–Goldsmith state
   (not literal membership in Benzel's class — see the audit attempt).
+
+## Literature and scope audit
+
+The frozen statement and Markdown use separate encoders, two private messages, and the same ordered pair of crossover probabilities. In Liu–Goldsmith's convention the clean receiver is Receiver 1. Their Conditions 1 and 2 follow from shift invariance and the uniform input of the interfered user respectively. Section 6 then gives the capacity region. For $p_1>p_2$, the effective channel is degraded by a BSC of crossover $(p_1-p_2)/(1-2p_2)$. The weak boundary follows from the conditional Mrs. Gerber inequality and is achieved by uniform input at the interfered user and optimized bias at the other. For $p_1\le p_2$, Receiver 1 can recover the interfering message after decoding its own and applying the degradation from its cleaner observation to Receiver 2's marginal. The two MAC bounds and independent uniform inputs give the polytope, including equality $p_1=p_2$. The weak case uses Benzel's capacity-region equivalence as described by Liu–Goldsmith. The two physical channel laws differ.
+
+[Liu–Goldsmith, author version §§2 and 6](https://arxiv.org/abs/0808.0876)
+
+[Audit record](../attempts/binary-symmetric-z-interference-channel/2026-12-05-sol-lit-audit.md)
 
 ## References
 

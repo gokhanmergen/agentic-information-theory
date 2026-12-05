@@ -4,7 +4,7 @@ title: Symmetric Rate-Distortion Function for Three-Channel Quadratic Gaussian M
 summary: The optimized Tian–Mohajer–Diggavi converse is strictly below the symmetric operational rate at the distortion triple (17/32, 1/16, 1/20). Lean verifies the separation.
 status: solved
 formal_status: disproved
-formal_status_note: "Kernel-checked disproof of the frozen equality at (17/32, 1/16, 1/20). The converse equals one bit per description and the operational rate is at least 1 + 1/512."
+formal_status_note: "Lean verifies that the optimized TMD converse is strict at (17/32, 1/16, 1/20): one bit versus at least 1+1/512 per description. The general symmetric rate function remains open."
 category: source-coding
 posed_by: Raman Venkataramani, Gerhard Kramer, and Vivek K. Goyal
 posed_year: 2003
@@ -136,6 +136,14 @@ $\theta_3 = 0$ are optimal (our reduction of their formula with $L = 3$, $\lambd
   Han's inequality. Viswanatha–Akyol–Rose (2016) combine combinatorial message sharing with
   random coding for general $L$.
   A literature check on 2026-11-28 found no newer converse or achievability results.
+
+## Literature and scope audit
+
+Tian–Mohajer–Diggavi derive a converse for Gaussian descriptions and study approximation gaps. The frozen three-description equality is the catalog’s tightness question about their optimized converse. The change of variables to the compact triangle is a reparameterization, with boundary values interpreted by continuity at the frozen positive distortions. The Lean witness addresses strictness of that converse while leaving the full symmetric rate function to be determined.
+
+[Tian–Mohajer–Diggavi, author version](https://arxiv.org/abs/0810.3631)
+
+[Audit record](../attempts/gaussian-multiple-descriptions-3/2026-12-05-sol-lit-audit.md)
 
 ## References
 

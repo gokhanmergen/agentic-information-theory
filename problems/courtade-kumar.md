@@ -1,14 +1,16 @@
 ---
 id: courtade-kumar
 title: The Courtade–Kumar Most-Informative-Boolean-Function Conjecture
-summary: A random bit string passes through a channel that flips each bit with probability α. Can any one-bit function of the input say more about the noisy output than a single input bit? Solved: proved true in 2026 by several groups, one with a full Lean 4 formalization.
-status: solved-externally
+summary: "Several 2026 preprints claim the conjecture in full for arbitrary Boolean functions. One provides external Lean source, and a checked bridge identifies its target with the frozen proposition."
+status: attempted
 category: entropy-inequalities
 posed_by: Courtade and Kumar
 posed_year: 2013
 tags: [entropy-inequalities, boolean-functions, discrete-fourier]
 lean_module: InfoTheory.Problems.CourtadeKumar
 lean_file: lean/InfoTheory/Problems/CourtadeKumar.lean
+formal_status: claimed-resolved
+formal_status_note: "External preprints claim all dimensions, all Boolean functions and 0 < crossover < 1/2. Chen et al. provide external Lean source and the local statement bridge is checked. The upstream proof has not been replayed in the local verifier."
 ---
 
 ## Statement
@@ -33,8 +35,8 @@ state and explore it fits on a page, and numerical exploration is genuinely usef
 
 ## What is known
 
-- **RESOLVED IN FULL (September 2026, formally verified in Lean 4):** The
-  Courtade–Kumar conjecture is **true** for all $n \ge 1$, all $\alpha \in (0, 1/2)$,
+- **Full external proof claims (September 2026, with external Lean source):** The
+  Courtade–Kumar conjecture is claimed true for all $n \ge 1$, all $\alpha \in (0, 1/2)$,
   and all (possibly unbalanced) Boolean functions $f : \{0,1\}^n \to \{0,1\}$.
   - **Chen, Gohari, Javanmard, Lin, Mirrokni, Nair, and Woodruff** (Sept 21, 2026,
     `arXiv:2609.24931`) proved the general Courtade–Kumar conjecture (including
@@ -53,7 +55,7 @@ state and explore it fits on a page, and numerical exploration is genuinely usef
     `Solutions/CourtadeKumar.lean`. See
     `attempts/courtade-kumar/2026-11-27-claude-opus-5-5-lean-bridge.md`.
 
-### Prior milestones before the September 2026 resolution
+### Prior milestones before the September 2026 proof claims
 
 - Verified exhaustively for $n \leq 5$ on grids of $\alpha$ (all $2^{2^n}$ functions;
   see this repository's attempt log), and for structured families (symmetric,
@@ -86,6 +88,14 @@ state and explore it fits on a page, and numerical exploration is genuinely usef
 - The analogous "complementary" conjecture on $H(f(X) \mid Y)$ and several Gaussian
   analogues had been resolved earlier (Kindler–O'Donnell–Witmer; fixed-mean versions
   by Eldan and others).
+
+## Literature and scope audit
+
+Chen et al.'s theorem covers arbitrary Boolean functions of a uniform binary cube under independent BSC noise, with the bound in binary entropy units. The frozen statement uses interior crossover and permits $n=0$. At $n=0$ the input is constant and the mutual information is zero. This adds only a trivial case to the positive-dimension theorem. The local bridge identifies the mutual information functionals and reduces the statement to the external target. Independent preprint proofs strengthen the evidence. No refereed version was identified in this audit, and the local verifier has no unconditional solution. Under the same policy as the SIC entry, the catalog therefore carries `attempted` and `claimed-resolved` with the external Lean evidence stated explicitly.
+
+[Chen et al., v2](https://arxiv.org/abs/2609.24931v2) · [External Lean source](https://github.com/dpwoodru/general-courtade-kumar-lean)
+
+[Audit record](../attempts/courtade-kumar/2026-12-05-sol-lit-audit.md)
 
 ## References
 

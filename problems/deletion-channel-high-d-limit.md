@@ -4,7 +4,7 @@ title: High-Deletion Asymptotic Limit of the Binary Deletion Channel Capacity
 summary: When almost every bit is deleted (deletion probability d near 1), the binary deletion channel's capacity behaves like L·(1−d) for a constant L. What is L? An unrefereed 2026 computation reports 0.125150570101 ≤ L < 0.221766. The exact value is open.
 status: attempted
 formal_status: claimed-resolved
-formal_status_note: "Soysal arXiv:2609.13351 (unrefereed) claims C(d) <= (1-d)/4 for d >= 13/20, giving L <= 1/4; attempt-side Lean reduces the frozen Statement to Soysal's external Lean theorem, not replayed here"
+formal_status_note: "External Soysal preprint claims C(d)≤(1−d)/4 for d≥13/20, giving the frozen L≤1/4 via Dalai. The local bridge is conditional on the external Lean theorem. The exact L and optimal input law remain open."
 category: channel-capacity
 posed_by: Michael Mitzenmacher and Eleni Drinea; Marco Dalai
 posed_year: 2006
@@ -49,6 +49,14 @@ Mitzenmacher and Drinea answered positivity affirmatively by proving $C(d) \ge \
 - **Fixed-sample characterization (2026-12-02, awaiting independent review).** Let $A_k$ be the supremum of the mutual information in $k$ ordered labels of a binary waveform at independent uniform times. Then $L=\lim_{k\to\infty}A_k/k=\inf_{k\ge1}(A_k+1)/(k+1)$. Explicit grid and sampling errors give convergent two-sided bounds from finite exact-deletion channels. [Proof](https://github.com/gokhanmergen/agentic-information-theory/blob/main/attempts/deletion-channel-high-d-limit/2026-12-02-codex-sync-highd.md).
 - **Quantitative fixed-sample approximation (2026-12-03, awaiting independent review).** The hidden insertion rank has a bounded information cost, giving $O(k^{-1/2})$ error for $A_k/k$. A grid with $O(k^{3/2}\ln k)$ cells suffices to retain this error rate using the finite exact-deletion channel. [Proof](https://github.com/gokhanmergen/agentic-information-theory/blob/main/attempts/deletion-channel-high-d-limit/2026-12-03-codex-scheduled.md).
 - **Exact value of $L$.** Open, as is renewal optimality. The frozen $L\le1/4$ benchmark has an external Lean proof reported by Soysal and awaits local replay.
+
+## Literature and scope audit
+
+The frozen proposition is an upper benchmark on $L$, the limiting ratio of deletion capacity to retention probability. Soysal’s Theorem 1.1 gives a uniform small-retention bound and Corollary 1.2 records the implication for $L$. This covers the full frozen inequality, a subproblem of the broader Markdown question. It does not identify $L$. The separately reported sharper upper anchor is also an external preprint claim.
+
+[Soysal v2](https://arxiv.org/html/2609.13351v2)
+
+[Audit record](../attempts/deletion-channel-high-d-limit/2026-12-05-sol-lit-audit.md)
 
 ## References
 

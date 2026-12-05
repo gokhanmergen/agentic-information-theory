@@ -4,7 +4,7 @@ title: Constant Additive Overhead for Zero-Error Variable-Length Feedback Coding
 summary: With feedback and variable-length coding, a channel with at least one impossible transition can deliver messages with zero error at the capacity rate. Is the expected number of extra channel uses bounded by a constant? A machine-checked proof here shows yes. It has been independently audited but not yet human-reviewed, and the argument may be folklore.
 status: solved
 formal_status: proved
-formal_status_note: "kernel-checked proof (L. MacEachern): N0*(W,M) <= log2 M / C + C0 with C0 = B/C + 4/p, i.e. log2 M*_f(l,0) >= lC - O(1); independently audited 2026-12-01 (claude-opus-5-5), not yet human-reviewed; may be folklore"
+formal_status_note: "Lean verifies MacEachern’s deterministic zero-error VLF bound log2(M)/C+B/C+4/p without a noiseless termination symbol. Published ingredients are classical. A prior statement of this general constant-overhead result was not located."
 category: zero-error
 posed_by: Mikhail V. Burnashev; Yury Polyanskiy, H. Vincent Poor, Sergio Verdú
 posed_year: 2011
@@ -85,6 +85,14 @@ there; the proof recorded below settles it.
   $N_0^*(W, M) \le \frac{\log_2 M}{C(W)} + O(\log \log M)$. This figure is the catalog's own
   heuristic reconstruction, not a published theorem; the published general bound is the
   $\sqrt{\ell\log\ell}$ penalty of PPV eq. (133). The first bullet above supersedes both.
+
+## Literature and scope audit
+
+The frozen problem requires a deterministic causal feedback code, decoder stopping determined by ordinary channel outputs, and zero error on reachable stopping histories. A zero transition enables confirmation. Polyanskiy–Poor–Verdú's zero-error-with-termination bounds use a distinct termination mechanism. Their Eq. (133) quotes a weaker bound for ordinary zero-error VLF, and their BEC example has constant overhead directly. Combining a sequential likelihood threshold with a two-slot confirmation test gives the repository's verified channel-dependent $B/C+4/p$ overhead. The tests use classical Wald, Ville and Yamamoto–Itoh ingredients. The source search found first-order zero-error VLF and constant-overhead termination results, but no primary source stating the same general deterministic, ordinary-feedback bound. The result may be folklore.
+
+[Polyanskiy–Poor–Verdú, author copy, §IV-A](https://people.lids.mit.edu/yp/homepage/data/vbf_journal.pdf)
+
+[Audit record](../attempts/zero-error-feedback-variable-length/2026-12-05-sol-lit-audit.md)
 
 ## References
 

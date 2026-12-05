@@ -10,7 +10,7 @@ tags: [hypothesis-testing, error-exponents, multiterminal, binning, single-lette
 lean_module: InfoTheory.Problems.DistributedHypothesisTestingExponent
 lean_file: lean/InfoTheory/Problems/DistributedHypothesisTestingExponent.lean
 formal_status: claimed-resolved
-formal_status_note: "Wen–Gohari–Wigger arXiv:2608.23465v3 (19 Oct 2026, unrefereed) Thm 4.1: exact exponent for every strictly positive binary pair and every R > 0, achievable by (time-shared) SHA coding, so the Statement holds if correct. Theorem/statement match checked 2026-11-28; converse not re-derived"
+formal_status_note: "External Wen–Gohari–Wigger preprint, v3 Theorem 4.1, claims the exact Stein exponent for full-support binary pairs at all R>0 via time-shared SHA. This covers the frozen model. The general exponent remains open."
 ---
 
 ## Statement
@@ -59,6 +59,14 @@ Posed by Ahlswede and Csiszár (1986) as the multiterminal generalization of the
   - **regression:** `E*(R, P, P) = 0` (`dhtOptimalExponent_self`), the Stein value `D(P‖P) = 0`;
   - `E_SHA ≥ 0`, together with its raw version.
 - Not certified: SHA achievability, the Ahlswede–Csiszár testing-against-independence formula, and `E_SHA(R, P, P) = 0`.
+
+## Literature and scope audit
+
+The frozen proposition assumes strictly positive laws on $\{0,1\}^2$, one encoding link with positive rate and Stein testing. The three cases of the external v3 theorem give exact formulas achievable by SHA, with time sharing where required. The frozen inner bound already includes time sharing. Zero-rate, support-boundary and larger-alphabet cases fall outside these quantifiers. SHA already fails for some larger-alphabet instances, so the remaining general problem is to characterize the exponent.
+
+[Wen–Gohari–Wigger v3](https://arxiv.org/abs/2608.23465v3)
+
+[Audit record](../attempts/distributed-hypothesis-testing-exponent/2026-12-05-sol-lit-audit.md)
 
 ## References
 

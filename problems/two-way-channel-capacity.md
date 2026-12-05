@@ -4,7 +4,7 @@ title: Capacity Region of Shannon's Discrete Memoryless Two-Way Channel
 summary: In Shannon's two-way channel, two users talk to each other at once and can adapt to what they hear. Does some finite-length strategy always achieve the full capacity region? A machine-checked counterexample here shows no; the binary multiplier channel's capacity is still open.
 status: solved
 formal_status: disproved
-formal_status_note: "kernel-checked counterexample (L. MacEachern, PR #12): a two-way channel whose capacity region is not equal to G_k for any finite k; the binary multiplier channel is still open; not human-reviewed"
+formal_status_note: "Lean verifies MacEachern’s single-channel counterexample to exact equality at any finite strategy horizon. The witness uses a pipeline of the type in Weng–Alajaji–Linder. Binary multiplier capacity remains open."
 category: network-info-theory
 posed_by: Claude E. Shannon
 posed_year: 1961
@@ -107,6 +107,14 @@ is known.
   conditions under which Shannon's inner and outer bounds coincide, so $k=1$ suffices. Weng,
   Alajaji and Linder (arXiv:2004.03954) gave a simple outer bound that yields
   $\varepsilon$-approximations of the capacity region from the $\mathcal{G}_1$ computation.
+
+## Literature and scope audit
+
+The frozen quantifier permits the finite horizon to depend on the channel. For the local counterexample one fixed channel achieves a capacity point by pipelining, following the mechanism of Weng–Alajaji–Linder’s Example 4, and excludes that point at every finite horizon. This resolves the finite exact-attainment question. It is consistent with approximation by a sequence of horizons, and does not give the capacity region of the binary multiplier channel.
+
+[Weng–Alajaji–Linder](https://arxiv.org/abs/2004.03954)
+
+[Audit record](../attempts/two-way-channel-capacity/2026-12-05-sol-lit-audit.md)
 
 ## References
 

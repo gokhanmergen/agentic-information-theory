@@ -1,10 +1,10 @@
 ---
 id: nonparametric-holder-kl-risk-log-gap
 title: Logarithmic Gap in Minimax KL Risk for Nonparametric Lipschitz Density Estimation
-summary: Lean proves a minimax expected KL-risk bound of 5 n^(-2/3) for normalized 1-Lipschitz densities on [0, 1], settling the stated n^(-1/2) upper bound.
-status: solved
+summary: "Lean verifies a log-free KL-risk bound for the unit-Lipschitz subclass, which has a positive density floor. A smoothed histogram also removes the logarithm for every fixed Lipschitz radius in one dimension. The general Hölder question is broader."
+status: partially-solved
 formal_status: proved
-formal_status_note: "Lean verifies an upper bound of 5 n^(-2/3) for every positive sample size using a clipped and normalized moving-window estimator. The proof applies to the unit-Lipschitz class in the frozen statement."
+formal_status_note: "Lean proves 5 n^(-2/3) for the frozen unit-Lipschitz subclass, whose densities are uniformly at least 1/2. A separate histogram argument gives a log-free n^(-1/2) bound at every fixed one-dimensional Lipschitz radius, including classes allowing zeros. The wider Hölder question remains open."
 category: statistical-info-theory
 posed_by: Lucien Birgé; Yuhong Yang and Andrew Barron; Yury Polyanskiy and Yihong Wu
 posed_year: 1983
@@ -74,6 +74,14 @@ bound applies. [Author-posted prepublication text](https://people.lids.mit.edu/y
   - `klDivDensity_self_eq_zero` and `klDivDensity_unif_zero_eq_top`: self-KL vanishes and zero-density output incurs $+\infty$ penalty;
   - `klDivDensity_unif_le_log_three_halves`: $D_{\mathrm{KL}}(f \| 1) \le \ln(3/2)$ for every $f \in \mathcal{F}_1$;
   - `minimaxKlRiskLipschitz_le_log_three_halves` and `minimaxKlRiskLipschitz_lt_top`: $R_{\mathrm{KL}}^*(n; \mathcal{F}_1) \le \ln(3/2) < \infty$ for all $n$.
+
+## Literature and scope audit
+
+If $f$ has Lipschitz constant at most $L$, integration gives $f(x)\ge1-L[x^2+(1-x)^2]/2$. For $L=1$, this gives $1/2\le f\le3/2$ and the frozen $n^{-1/2}$ target is weaker than the verified $5n^{-2/3}$ bound. In the August 2024 author version of Polyanskiy–Wu, §32.4, (32.57) concerns the broader Hölder class. At the one-dimensional Lipschitz exponents the displayed upper and lower rates differ by $(\log n)^{1/2}$, and the lower-bound construction uses a fixed interval with density of order $\epsilon$. At $L=2$ the linear density $f(x)=2x$ can vanish at an endpoint. A positive-length zero plateau is possible for $L>2$, for instance with $f(x)=L(x-1+\sqrt{2/L})_+$. The replacement specification on the Agent Board preserves the frozen result as a theorem and gives the low-density question an explicit radius parameter. Cambridge's public chapter listing was accessible. Equation numbering was checked against the author version. The author text denotes its class by $\mathcal F_\beta(1,1)$, but its low-density packing cannot apply literally to the radius-one Lipschitz class on $[0,1]$. For every fixed radius $L$, the accompanying audit proves $R^*_{\mathrm{KL}}(n;\mathcal F_L)\le (L+1)/\sqrt n$ using a Laplace-smoothed histogram. The bound allows density zeros and has a mathematical proof independent of the frozen Lean result. This leaves the broader Hölder question beyond the applicable histogram approximation regime.
+
+[Polyanskiy–Wu, author version §32.4](https://people.lids.mit.edu/yp/homepage/data/itbook-export.pdf#page=650)
+
+[Audit record](../attempts/nonparametric-holder-kl-risk-log-gap/2026-12-05-sol-lit-audit.md)
 
 ## References
 

@@ -10,7 +10,7 @@ tags: [entropy-inequalities, boolean-functions, noise-stability, discrete-fourie
 lean_module: InfoTheory.Problems.LiMedardConjecture
 lean_file: lean/InfoTheory/Problems/LiMedardConjecture.lean
 formal_status: claimed-resolved
-formal_status_note: "Lei Yu, arXiv:2611.00868v1 (31 Oct 2026, unrefereed), Thm 1 + Parseval (q = 2): proves the frozen Statement, assuming its Prop. 2 = balanced case of Prop. 3.5 of an unrefereed OpenAI manuscript (Hellinger contraction with arbitrary Boolean output bias, 24 Sep 2026). That Prop. 3.5 (all biases, s <= 0.84) was independently re-checked on 2026-11-28: analytic steps by hand, all computer-assisted steps re-implemented (own interval arithmetic, exact rational Bernstein bounds); no gap. The only unverified input left is Yu's own unrefereed paper, whose Mathematica checks are not public. No Lean proof"
+formal_status_note: "External Lei Yu preprint, v1 Theorem 1, claims the frozen balanced inequality for 1<q<2 using a separate unrefereed Hellinger contraction. Parseval supplies q=2. The prior audit replayed the Hellinger input, not Yu’s full proof."
 ---
 
 ## Statement
@@ -44,6 +44,14 @@ More broadly, the inequality asks whether dictator functions maximize $q$-th mom
     - Everything passes; no gap was found. Yu's Prop. 2 therefore holds, including the closed band endpoints. Lemma 3.4(2), which only feeds the manuscript's Hellinger Theorem 3.1, was not needed and not checked. Code and details: `attempts/li-medard-conjecture/2026-11-28-claude-opus-5-5-hellinger-prop35-recheck.md`, `attempts/li-medard-conjecture/code/oai_prop35/`.
   - **Part independent of the OpenAI input.** Prop. 4 does not use Prop. 2. Laguerre's rule also runs at a fixed $\rho$. Together they give the frozen Statement for $\rho \le 0.543$ (crossover $\alpha \ge 0.2285$), relying only on Yu's own (unrefereed) paper and its cited published inputs. See `attempts/li-medard-conjecture/2026-11-28-claude-opus-5-5-yu-verification.md`.
 - **Status of the frozen Statement:** Claimed resolved. The OpenAI input (Prop. 3.5) has been independently re-checked, so the Statement follows from Yu's arXiv:2611.00868 with no unverified external input. What remains unverified is Yu's own paper: it is unrefereed, its Props. 1, 3–6 and appendices have been read but not re-derived line by line, and its Mathematica checks are not public. No Lean proof exists. A floating-point check of all monotone balanced $f$ with $n \le 5$ finds no counterexample on a $(q, \alpha)$ grid; by coordinate sorting, monotone $f$ suffice. This is evidence, not proof (same attempt file).
+
+## Literature and scope audit
+
+The frozen proposition quantifies over balanced Boolean maps, every interior BSC crossover and $1<q\le2$. Write the correlation as $1-2\alpha$. Yu’s theorem covers the open order interval conditional on its Proposition 2. The $q=2$ endpoint is the degree-one Fourier bound by Parseval. The independently checked computer-assisted Hellinger input is itself an external manuscript. This claim does not cover arbitrary output bias or wider ranges of the order.
+
+[Yu v1](https://arxiv.org/abs/2611.00868v1) · [OpenAI Hellinger preprint](https://github.com/openai/math/tree/main/preprints/Hellinger-contraction-with-arbitrary-Boolean-output-bias-September-24-2026)
+
+[Audit record](../attempts/li-medard-conjecture/2026-12-05-sol-lit-audit.md)
 
 ## References
 

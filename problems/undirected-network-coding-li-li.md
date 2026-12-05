@@ -10,7 +10,7 @@ tags: [network-coding, undirected-networks, multiple-unicast, li-li-conjecture]
 lean_module: InfoTheory.Problems.UndirectedNetworkCodingLiLi
 lean_file: lean/InfoTheory/Problems/UndirectedNetworkCodingLiLi.lean
 formal_status: disproved
-formal_status_note: "Lean verifies the Braverman–He counterexample in the exact frozen models: coding throughput >= 19/20 and routing throughput <= 147/157. Standard axioms only, verifier passed. The original preprint is unrefereed."
+formal_status_note: "Lean checks the external Braverman–He witness in the frozen common-rate model: 19/20 coding versus at most 147/157 routing. The diagonal witness also refutes Li–Li’s published all-rate-vectors conjecture."
 ---
 
 ## Statement
@@ -106,6 +106,14 @@ The Li–Li conjecture (also known as the **undirected multiple-unicast conjectu
   of the $\mathbb F_9$ code. The routing upper bound is $147/157$. The kernel verifier
   passed with standard axioms only. See the
   [verification attempt](../attempts/undirected-network-coding-li-li/2026-12-03-codex-attack-li-li.md).
+
+## Literature and scope audit
+
+Li and Li's Allerton 2004 Proposition 3.1 asks whether every coding-feasible rate vector is fractionally routable. Lean compares two suprema of common rates, using a narrower assertion on the diagonal of the full region. The external Braverman–He construction gives a rational diagonal witness. The local formalization establishes its coding and routing inequalities. The witness also applies to the ordinary per-slot model in the original question. The witness fixes one transmitting endpoint per edge. Pipelining independent batches gives each edge disjoint transmission slots and amortizes the bounded startup latency. This preserves the certified diagonal separation in the limiting rates, as detailed in the earlier source audit. The witness comes from the external preprint. The local contribution is the formalization and verification.
+
+[Li–Li, Allerton version of record](https://iqua.ece.utoronto.ca/papers/allerton04.pdf) · [Braverman–He](https://arxiv.org/abs/2610.10108)
+
+[Audit record](../attempts/undirected-network-coding-li-li/2026-12-05-sol-lit-audit.md)
 
 ## References
 

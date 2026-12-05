@@ -10,7 +10,7 @@ tags: [network-information-theory, interference-channel, cognitive-radio, broadc
 lean_module: InfoTheory.Problems.CognitiveInterferenceChannel
 lean_file: lean/InfoTheory/Problems/CognitiveInterferenceChannel.lean
 formal_status: claimed-resolved
-formal_status_note: "Reduces to broadcast-channel at |X1|=1; Huang–Liu–Liu arXiv:2608.19869 (unrefereed) full chain independently checked by AI agents; human review pending"
+formal_status_note: "External Huang–Liu–Liu preprint supplies the broadcast witness. The repository’s |X1|=1 specialization transfers it to a claimed disproof of the frozen RTD equality. General cognitive capacity remains open."
 ---
 
 ## Statement
@@ -104,6 +104,14 @@ equivalent to it when restricted to $|\mathcal{X}_1| = 1$ (attempt cited above, 
   Rini–Tuninetti–Devroye 2012) across all channel parameters, and exactly in the weak
   and very strong interference regimes, while the general intermediate-interference
   Gaussian cognitive IC remains open.
+
+## Literature and scope audit
+
+For a singleton noncognitive input alphabet, the cognitive encoder knows both independent messages and is the only active transmitter. The operational private-message problem reduces to broadcast. The frozen RTD specialization lies within full-auxiliary Marton, as checked in the earlier audit of the local reduction. This combined claim would refute the universal equality. The external paper addresses broadcast, and the RTD comparison is an in-repo transfer.
+
+[Huang–Liu–Liu preprint](https://arxiv.org/abs/2608.19869)
+
+[Audit record](../attempts/cognitive-interference-channel/2026-12-05-sol-lit-audit.md)
 
 ## References
 

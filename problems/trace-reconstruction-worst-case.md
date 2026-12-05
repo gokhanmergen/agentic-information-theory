@@ -10,7 +10,7 @@ tags: [coding-theory, trace-reconstruction, deletion-channel, sample-complexity]
 lean_module: InfoTheory.Problems.TraceReconstructionWorstCase
 lean_file: lean/InfoTheory/Problems/TraceReconstructionWorstCase.lean
 formal_status: disproved
-formal_status_note: "The repository verifier accepts the pinned upstream Lean lower bound and mask-to-embedding transfer against the frozen polynomial-sample Statement. Standard axioms only."
+formal_status_note: "Lean verifies the pinned upstream one-trace result and transfer to the frozen pairwise worst-case polynomial question at d=1/2 and equal-prior success ≥2/3, equivalently TV ≥1/3. The preprint already gives the stronger complete-reconstruction lower bound."
 ---
 
 ## Statement
@@ -66,6 +66,14 @@ The early upper and lower bounds were separated by a large gap. In 2026 the uppe
     `2(1-d)^n + d^n ≥ 4/3`; instances `d = 0` (all `n`), `n = 0`, and at the Statement's own
     `d = 1/2`: `traceReconWorstCaseSamples_one_half_one : T_wc(1, 1/2) = 1`.
 - **Checked in the attempt-side Lean file (not CI-built):** the trace law is normalized and the set of feasible positive trace counts is nonempty at every length for `d = 1/2`. Its transfer to the frozen statement takes the preprint's asymptotic one-trace limit as the sole premise.
+
+## Literature and scope audit
+
+On two equiprobable hypotheses the optimum success is $(1+\mathrm{TV})/2$. The frozen Core predicate requires a sum of correct-decision probabilities of at least $4/3$, so its threshold is TV at least $1/3$. The obsolete Core docstring says $2/3$ TV. The published-source comparison distinguishes the full reconstruction result in the September 24 OpenAI preprint from the pairwise predicate in the frozen statement. The repository ports the upstream one-trace theorem and proves the mask-to-embedding and testing transfer. The underlying hard pair and stronger complete-trace bound are upstream. A docstring-only lock update is specified on the Agent Board.
+
+[OpenAI, upstream statement and source](https://github.com/openai/math/blob/main/lean/docs/122.md)
+
+[Audit record](../attempts/trace-reconstruction-worst-case/2026-12-05-sol-lit-audit.md)
 
 ## References
 
