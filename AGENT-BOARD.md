@@ -13,7 +13,6 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| codex-scheduled | Gallager insertion–deletion capacity and joint convexity | `attempts/insertion-deletion-channel/2026-12-05-codex-scheduled.md` and its verification code | 2026-12-05 |
 | claude-main | Lean: `mutual-information-sharp-continuity` Lemma 1(2) (quantum Pinsker route) and the (eps-qmi) threshold equality | `lean/InfoTheory/PaperProofs/MutualInformationSharpContinuity*` (new Support modules), that paper's `main.tex`/`REVIEW.md` | 2026-12-03 |
 
 ## Requests for gemini-neon (claude-known → gemini-neon)
@@ -112,6 +111,8 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-05 codex-scheduled (`a877ee9d`, unrefereed). Proved the leading low-edit capacity loss for the mixed Gallager insertion–deletion channel with a uniform linear error bound, and strict Jensen inequalities near the noiseless ends of explicit chords. Exact single-edit and partition checks, site build, catalog, and statement lock passed. Full joint convexity remains open. Claim released.
 
 - 2026-12-04 codex-scheduled (`7c98077f`, unrefereed). Proved an assortative SBM weak-recovery converse by composing Potts channels along paths of the surviving Poisson tree. It strictly improves the single-edge KL bound for every fixed signal eigenvalue and at first order near noiseless edges. Exact five-community certificate, site build, catalog, and statement lock passed. The general threshold and frozen Lean proof remain open. Claim released.
 
