@@ -3,6 +3,7 @@
 #include <cassert>
 #include <cstdint>
 #include <iostream>
+#include <string_view>
 #include <vector>
 
 namespace {
@@ -13,7 +14,7 @@ constexpr std::array<std::array<unsigned, 2>, 9> coordinate_masks{{
 }};
 constexpr std::array<unsigned, 3> label_masks{9, 11, 20};
 constexpr std::array<unsigned, 3> check_masks{151, 2360, 3650};
-constexpr std::array<unsigned, 2> projection_masks{9, 343};
+constexpr std::array<unsigned, 3> projection_masks{9, 343, 516};
 constexpr std::array<std::array<unsigned, 2>, 6> edges{{
     {0, 1}, {0, 2}, {0, 3}, {1, 2}, {1, 3}, {2, 3},
 }};
@@ -75,9 +76,9 @@ struct ProjectedWord {
     unsigned projection = 0;
 };
 
-std::vector<ProjectedWord> projected_words() {
+std::vector<ProjectedWord> projected_words(unsigned width) {
     std::vector<ProjectedWord> words;
-    std::array<unsigned, 4> fibers{};
+    std::vector<unsigned> fibers(1u << width);
     for (unsigned u = 0; u < 4096; ++u) {
         bool allowed = true;
         for (unsigned check : check_masks) {
@@ -98,24 +99,30 @@ std::vector<ProjectedWord> projected_words() {
             const unsigned b = (word.labels[w] >> next_bit[w]++) & 1;
             word.cross_symbols[i] = a | (b << 1);
         }
-        word.projection = parity(u & projection_masks[0]) |
-            (parity(u & projection_masks[1]) << 1);
+        for (unsigned j = 0; j < width; ++j) {
+            word.projection |= parity(u & projection_masks[j]) << j;
+        }
         ++fibers[word.projection];
         words.push_back(word);
     }
     assert(words.size() == 512);
     for (unsigned size : fibers) {
-        assert(size == 128);
+        assert(size == words.size() / fibers.size());
     }
     return words;
 }
 
 }  // namespace
 
-int main() {
+int main(int argc, char** argv) {
+    if (argc > 2 || (argc == 2 && std::string_view(argv[1]) != "--three-bit")) {
+        std::cerr << "usage: swapped_projection_certificate [--three-bit]\n";
+        return 1;
+    }
+    const unsigned width = argc == 2 ? 3 : 2;
     const auto histogram = local_failures();
-    const auto words = projected_words();
-    std::array<std::uint64_t, 64> counts{};
+    const auto words = projected_words(width);
+    std::vector<std::uint64_t> counts(1u << (3 * width));
     for (const auto& a : words) {
         for (const auto& b : words) {
             for (const auto& c : words) {
@@ -131,7 +138,7 @@ int main() {
                 for (unsigned v = 0; v < a.labels.size(); ++v) {
                     lifts *= histogram[index3(a.labels[v], b.labels[v], c.labels[v], 3)];
                 }
-                counts[index3(a.projection, b.projection, c.projection, 2)] += lifts;
+                counts[index3(a.projection, b.projection, c.projection, width)] += lifts;
             }
         }
     }
