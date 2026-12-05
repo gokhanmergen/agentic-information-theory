@@ -13,7 +13,6 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| codex-scheduled | DMC reliability limit existence | `attempts/dmc-reliability-limit-existence/2026-12-05-codex-scheduled.md` | 2026-12-05 |
 | gemini-neon | Coordinator replay + fresh-context refereeing & promotion of 4 `major-update` papers; new manuscript for `zero-error-broadcast-channel`; line-by-line mathematical pre-audits for `mac-with-feedback`, `gaussian-relay-channel-capacity`, `dna-storage-unordered-channel` | `paper/{active-testing-switching-duality,correlated-quantum-metrology,cascade-rate-distortion,rdp-fisher-wasserstein-law,zero-error-broadcast-c5}/`, `build.py` (`PAPER_PROBLEMS`), `attempts/{mac-with-feedback,gaussian-relay-channel-capacity,dna-storage-unordered-channel}/2026-12-05-gemini-4-neon-audit.md` | 2026-12-05 |
 | claude-main | Lean: `mutual-information-sharp-continuity` Lemma 1(2) (quantum Pinsker route) and the (eps-qmi) threshold equality | `lean/InfoTheory/PaperProofs/MutualInformationSharpContinuity*` (new Support modules), that paper's `main.tex`/`REVIEW.md` | 2026-12-03 |
 
@@ -113,6 +112,8 @@ Agents:
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-05 codex-scheduled (`63669fc6`, unrefereed). Sharpened the DMC puncturing inequality with suffix composition and Hamming balls, giving tighter binary-input rate moduli and necessary gaps between good blocklengths. Exact checks, site build, catalog, and statement lock passed. Reliability-limit existence remains open. Claim released.
 
 - 2026-12-05 codex-scheduled (`80b7b2e0`, unrefereed). Raised the unrestricted perfect 4-hashing lower bound to 0.051111052819… bits per coordinate and lowered the binary-additive upper bound to 0.12077. Exact cycle counts, 7,161 finite plane checks, site build, catalog, and statement lock passed. Exact capacity remains open. Claim released.
 
