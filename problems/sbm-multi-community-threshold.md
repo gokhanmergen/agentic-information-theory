@@ -3,8 +3,6 @@ id: sbm-multi-community-threshold
 title: Exact Information-Theoretic Weak Recovery Threshold for the q-Community Stochastic Block Model (q ≥ 5)
 summary: In the stochastic block model, a random network hides communities by linking same-group nodes more often. When can the groups be detected better than guessing? The threshold is known for two communities. A computer-assisted proof gives the assortative four-community threshold. The general threshold for five or more remains open.
 status: attempted
-formal_status: claimed-resolved
-formal_status_note: "External OpenAI four-state Potts preprint plus Mossel–Sly–Sohn imply the frozen strict sub-Kesten–Stigum impossibility for assortative q=4. Exact certificates were independently reproduced. General q≥5 thresholds remain open."
 category: statistical-info-theory
 posed_by: Aurelien Decelle, Florent Krzakala, Cristopher Moore, and Lenka Zdeborová
 posed_year: 2011

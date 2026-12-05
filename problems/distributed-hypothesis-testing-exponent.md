@@ -9,8 +9,6 @@ posed_year: 1986
 tags: [hypothesis-testing, error-exponents, multiterminal, binning, single-letterization]
 lean_module: InfoTheory.Problems.DistributedHypothesisTestingExponent
 lean_file: lean/InfoTheory/Problems/DistributedHypothesisTestingExponent.lean
-formal_status: claimed-resolved
-formal_status_note: "External Wen–Gohari–Wigger preprint, v3 Theorem 4.1, claims the exact Stein exponent for full-support binary pairs at all R>0 via time-shared SHA. This covers the frozen model. The general exponent remains open."
 ---
 
 ## Statement

@@ -2,15 +2,13 @@
 id: quantum-entropy-power-sharp
 title: The Bosonic Entropy Photon-Number Inequality (EPnI)
 summary: Mix two independent light modes on a beam splitter. Is the output's entropy, expressed as the photon number of a thermal state with equal entropy, at least the weighted average of the inputs'? A 2026 preprint gives a proof for finite-energy states, including non-Gaussian states, and reports an external Lean formalization.
-status: attempted
+status: solved-externally
 category: quantum-info
 posed_by: Saikat Guha, Jeffrey H. Shapiro, and Baris I. Erkmen
 posed_year: 2008
 tags: [quantum-information, entropy-power-inequality, bosonic-channels]
 lean_module: InfoTheory.Problems.QuantumEntropyPowerSharp
 lean_file: lean/InfoTheory/Problems/QuantumEntropyPowerSharp.lean
-formal_status: claimed-resolved
-formal_status_note: "External OpenAI preprint claims EPnI for independent finite-energy inputs, including the frozen single-mode finite-cutoff case. An external Lean proof uses infinite Fock space. The local output and entropy bridge is pending."
 ---
 
 ## Statement

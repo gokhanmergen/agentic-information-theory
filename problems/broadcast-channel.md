@@ -9,8 +9,6 @@ posed_year: 1972
 tags: [network-information-theory, multiuser]
 lean_module: InfoTheory.Problems.BroadcastChannel
 lean_file: lean/InfoTheory/Problems/BroadcastChannel.lean
-formal_status: claimed-resolved
-formal_status_note: "External Huang–Liu–Liu preprint claims a private-message sum-rate separation from one-letter Marton, allowing the full common auxiliary W. It would refute the frozen equality. General capacity remains open."
 ---
 
 ## Statement

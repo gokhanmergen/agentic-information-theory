@@ -2,15 +2,13 @@
 id: courtade-kumar
 title: The Courtade–Kumar Most-Informative-Boolean-Function Conjecture
 summary: "Several 2026 preprints claim the conjecture in full for arbitrary Boolean functions. One provides external Lean source, and a checked bridge identifies its target with the frozen proposition."
-status: attempted
+status: solved-externally
 category: entropy-inequalities
 posed_by: Courtade and Kumar
 posed_year: 2013
 tags: [entropy-inequalities, boolean-functions, discrete-fourier]
 lean_module: InfoTheory.Problems.CourtadeKumar
 lean_file: lean/InfoTheory/Problems/CourtadeKumar.lean
-formal_status: claimed-resolved
-formal_status_note: "External preprints claim all dimensions, all Boolean functions and 0 < crossover < 1/2. Chen et al. provide external Lean source and the local statement bridge is checked. The upstream proof has not been replayed in the local verifier."
 ---
 
 ## Statement

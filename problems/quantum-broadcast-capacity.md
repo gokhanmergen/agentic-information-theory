@@ -9,8 +9,6 @@ posed_year: 2011
 tags: [quantum-information, broadcast-channel, marton-bound, network-information-theory]
 lean_module: InfoTheory.Problems.QuantumBroadcastCapacity
 lean_file: lean/InfoTheory/Problems/QuantumBroadcastCapacity.lean
-formal_status: claimed-resolved
-formal_status_note: "External Huang–Liu–Liu preprint transfers via diagonal c-q embedding to the frozen private-message Marton equality. An in-repo unverified perturbation claims a separation even with noncommuting outputs at both receivers. General capacity remains open."
 ---
 
 ## Statement

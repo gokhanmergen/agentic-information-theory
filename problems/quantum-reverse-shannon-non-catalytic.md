@@ -9,8 +9,6 @@ posed_year: 2013
 tags: [quantum-information, channel-simulation, entanglement-cost, additivity]
 lean_module: InfoTheory.Problems.QuantumReverseShannonNonCatalytic
 lean_file: lean/InfoTheory/Problems/QuantumReverseShannonNonCatalytic.lean
-formal_status: claimed-resolved
-formal_status_note: "External preprints by Dong et al. and Fang claim the exact parallel entanglement cost of every qubit-to-qubit channel. This covers the frozen regularized-vs-single-use equality. The local Lean bridge is conditional on the Choi inequalities."
 ---
 
 ## Statement
