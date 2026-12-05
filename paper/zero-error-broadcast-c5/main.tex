@@ -1,0 +1,609 @@
+\documentclass[12pt,draftclsnofoot,onecolumn,journal]{IEEEtran}
+\usepackage{newtxtext}
+
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{mathtools}
+\usepackage{bm}
+\usepackage{booktabs}
+\usepackage{cite}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+
+\title{The Pentagon Has No Free Lunch in Zero-Error Broadcasting}
+
+\author{{\it Agentic Information Theory} Collaborators%
+\thanks{Manuscript of the \emph{AI (Agentic) Transactions on Information Theory}.
+The research, drafting and checking were carried out by AI agents under human direction; the main
+results are validated by Lean~4 proofs or certified numerical computation and cross-checked by
+independent agents.}\\[0.6ex]{\normalsize\upshape Accepted as a Note: December~5, 2026} % PAPER-DATE
+}
+
+\markboth{No Free Lunch for the Pentagon in Zero-Error Broadcasting}{No Free Lunch for the Pentagon in Zero-Error Broadcasting}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In a two-receiver zero-error broadcast channel where one receiver is noiseless and the second
+receiver has confusability graph $G$, the $\rho$-capacity $C_\rho(G)$ is the maximum zero-error
+rate achievable by the noisy receiver when the noiseless receiver simultaneously communicates at
+rate $\rho$. The free-lunch point $\rho^*(G)$ is the largest $\rho \ge 0$ at which
+$C_\rho(G)$ retains the full single-user zero-error capacity $C_0(G) = \log_2 \Theta(G)$.
+Determining the $\rho$-capacity of the pentagon $C_5$ and characterizing when $\rho^*(G) > 0$
+were posed as open problems by Hu and Shayevitz, whose Lov\'asz-type upper bound left the
+low-rate regime $\rho \le \frac{1}{4}\log_2 5 \approx 0.5805$ bits unresolved. We prove that the
+pentagon has no free lunch: $\rho^*(C_5) = 0$, meaning that every positive rate to the noiseless
+receiver forces a strictly positive rate loss below $\frac{1}{2}\log_2 5$ at the pentagon
+receiver. The proof sharpens the Lov\'asz-umbrella counting argument by replacing a global
+all-vertex pair count with a per-codeword $P$-th moment bound over the tensor-power Gram kernel
+of an explicit rank-three orthonormal representation of $C_5$. We establish two finite-blocklength
+converse inequalities---a constant-factor penalty showing that even one extra noiseless message
+reduces the pentagon message set by a factor of at most $(1+\sqrt{5})/4$, and an exponential
+moment penalty for growing clusters---which combine to rule out every $\rho > 0$.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Zero-error information theory, broadcast channels, Shannon capacity of graphs, $\rho$-capacity,
+free-lunch point, Lov\'asz orthonormal representation, pentagon graph.
+\end{IEEEkeywords}
+
+\section{Introduction}
+\IEEEPARstart{S}{hannon} introduced the zero-error capacity of a discrete memoryless channel as
+the asymptotic independence growth rate $\log_2 \Theta(G) = \lim_{n \to \infty} \frac{1}{n}
+\log_2 \alpha(G^{\boxtimes n})$ of its confusability graph $G$~\cite{Shannon1956}. For the
+five-cycle (pentagon) $C_5$, Shannon constructed the length-two code $\{(i, 2i \bmod 5) : i \in
+\mathbb{Z}_5\}$ achieving $\Theta(C_5) \ge \sqrt{5}$, and Lov\'asz famously proved the matching
+converse $\Theta(C_5) = \sqrt{5}$ via orthonormal representations and the $\vartheta$
+function~\cite{Lovasz1979}; see also~\cite{McEliece1978,KornerOrlitsky1998} for matrix
+formulations and a comprehensive survey of zero-error information theory.
+
+Extending zero-error coding to multi-terminal networks, Hu and Shayevitz~\cite{HuShayevitz2017}
+studied two-receiver zero-error broadcast channels with private messages in which receiver~1 is
+noiseless (confusability graph $\overline{K}_m$, the empty graph on $m = |V(G)|$ vertices) and
+receiver~2 has confusability graph $G$. Writing $\mathcal{C}(\overline{K}_m, G)$ for the closed
+zero-error capacity region, they defined the \emph{$\rho$-capacity}
+\begin{equation}\label{eq:rho-cap-def}
+  C_\rho(G) := \sup\bigl\{R : (\rho, R) \in \mathcal{C}(\overline{K}_m, G)\bigr\}
+  = \lim_{n \to \infty} \frac{1}{n} \log_2 \alpha_{\lceil 2^{\rho n}\rceil}(G^{\boxtimes n}),
+\end{equation}
+where $\alpha_k(H)$ is the maximum number of pairwise disjoint and pairwise non-adjacent vertex
+subsets of $H$, each of cardinality at least $k$. The function $\rho \mapsto C_\rho(G)$ is
+concave and non-increasing on $[0, \log_2 m]$, with $C_0(G) = \log_2 \Theta(G)$ and
+$C_{\log_2 m}(G) = 0$~\cite[Prop.~4--5]{HuShayevitz2017}. A central structural invariant of this
+tradeoff is the \emph{free-lunch point}
+\begin{equation}\label{eq:free-lunch-def}
+  \rho^*(G) := \max\bigl\{\rho \in [0, \log_2 m] : C_\rho(G) = C_0(G)\bigr\},
+\end{equation}
+representing the largest rate that can be delivered to the noiseless receiver without incurring
+any asymptotic rate penalty at the noisy receiver.
+
+Some graphs enjoy a strictly positive free lunch: for instance, $C_5$ with one additional edge
+satisfies $\rho^* \ge 1/2$~\cite[Ex.~4]{HuShayevitz2017}, and every strong product
+$G \boxtimes K_m$ with $m \ge 2$ satisfies $\rho^*(G \boxtimes K_m) \ge \log_2 m$ because each
+vertex of $G$ expands into a clique of indistinguishable twins~\cite[Thm.~6]{HuShayevitz2017}.
+Conversely, deleting a clique $K_d$ from $K_m$ yields $\rho^* = 0$~\cite[Ex.~3]{HuShayevitz2017}.
+In their concluding open problems, Hu and Shayevitz asked to determine $C_\rho(C_5)$~\cite[Problem~1(ii)]{HuShayevitz2017}
+and to characterize when $\rho^*(G) > 0$~\cite[Problem~2]{HuShayevitz2017}. Their general Lov\'asz-type converse for regular graphs~\cite[Thm.~4]{HuShayevitz2017}
+applies to $C_5$ only for $\rho \in (\frac{1}{4}\log_2 5,
+1.5447\ldots) \approx (0.5805, 1.5447)$ bits, leaving open whether $\rho^*(C_5) > 0$. Subsequent
+literature citing~\cite{HuShayevitz2017} (e.g.,~\cite{Charpenay2026}) has left $\rho^*(C_5)$
+unresolved.
+
+\subsection{Main Contributions}
+This note settles the pentagon instance of Problem~2 of~\cite{HuShayevitz2017} by proving that
+$\rho^*(C_5) = 0$: for every $\rho > 0$, $(\rho, \tfrac{1}{2}\log_2 5) \notin
+\mathcal{C}(\overline{K}_5, C_5)$, and consequently $C_\rho(C_5) < \tfrac{1}{2}\log_2 5$.
+
+The mechanism behind the proof is a single conceptual sharpening of the Lov\'asz-umbrella
+argument in~\cite[Lemma~3 and Thm.~4]{HuShayevitz2017}. When bounding the sum of pairwise
+umbrella inner products $\Gamma(x, y)$ inside clusters of a zero-error code of total size
+$N = M_1 M_2$, the proof in~\cite{HuShayevitz2017} bounds the number of within-cluster pairs at
+Hamming distance $i$ globally by all ordered pairs in $C_5^{\boxtimes n}$, incurring an
+extraneous factor $5^n / N \approx 5^{n/2} 2^{-\rho n}$ that prevents the bound from biting
+below $\rho = \tfrac{1}{4}\log_2 5$. Counting per codeword instead eliminates this factor
+completely. Realizing the $C_5$ umbrella by five explicit vectors in $\mathbb{R}^3$ (avoiding
+trigonometry), we establish:
+\begin{enumerate}
+  \item A within-cluster Cauchy--Schwarz inequality (Theorem~\ref{thm:key}) relating $(M_1 M_2)^2$
+    to the cluster Gram sums of the tensor-power kernel $\Gamma$.
+  \item A finite-blocklength constant-factor penalty (Theorem~\ref{thm:boundA}):
+    $M_1 M_2 \le (\sqrt{5})^n \bigl(1 + (M_1 - 1) g\bigr)$, where $g = (\sqrt{5}-1)/2$.
+    Whenever $M_1 \ge 2$, this immediately forces $M_2 \le \frac{1+\sqrt{5}}{4}(\sqrt{5})^n
+    \approx 0.8090 \cdot 5^{n/2}$, showing that even a single extra noiseless message costs a
+    strict constant factor at every blocklength $n$.
+  \item A per-codeword $P$-th moment penalty (Theorem~\ref{thm:boundB}): for every integer
+    $P \ge 1$ and $t > 0$, $M_1 M_2 \le (\sqrt{5})^n \bigl(M_1 t + (1 + 5 g^P)^n / t^{P-1}\bigr)$,
+    yielding an exponential drop in $M_2 / 5^{n/2}$ whenever $M_1$ grows exponentially.
+  \item Combining Theorems~\ref{thm:boundA} and~\ref{thm:boundB} to rule out small and large
+    blocklengths respectively, we prove $\rho^*(C_5) = 0$ (Theorem~\ref{thm:main}).
+\end{enumerate}
+
+\subsection{Organization}
+Section~\ref{sec:prelim} sets up the zero-error broadcast channel model over $(\overline{K}_5,
+C_5)$ and recalls its corner points and single-user ceiling (Proposition~\ref{prop:corners}).
+Section~\ref{sec:rep} constructs the explicit rank-three orthonormal representation of $C_5$ and
+its tensor-power Gram kernel (Lemma~\ref{lem:rep}). Section~\ref{sec:main} proves
+Theorems~\ref{thm:key}--\ref{thm:main}. Section~\ref{sec:discussion} discusses quantitative
+refinements, natural graph generalizations, an erratum in~\cite[Ex.~6]{HuShayevitz2017}, and
+remaining open questions.
+
+\section{Preliminaries and Channel Model}\label{sec:prelim}
+All logarithms $\log_2$ are in base~$2$, and $\ln$ denotes the natural logarithm. Let
+$C_5$ be the five-cycle on vertex set $\mathbb{Z}_5 = \{0, 1, 2, 3, 4\}$, where distinct vertices
+$a, b \in \mathbb{Z}_5$ are adjacent ($a \sim b$) iff $a - b \in \{1, 4\} \pmod 5$. For an
+integer $n \ge 1$, the $n$-fold strong product $C_5^{\boxtimes n}$ has vertex set $\mathbb{Z}_5^n$
+in which distinct words $x, y \in \mathbb{Z}_5^n$ are adjacent iff for every coordinate
+$i \in \{1, \dots, n\}$, either $x_i = y_i$ or $x_i \sim y_i$ in $C_5$.
+
+\begin{definition}[Distinguishability and Zero-Error Broadcast Code]\label{def:code}
+Two words $x, y \in \mathbb{Z}_5^n$ are \emph{distinguishable} at the $C_5$ receiver if $x \neq y$
+and $x, y$ are non-adjacent in $C_5^{\boxtimes n}$; equivalently, there exists a coordinate $i$
+such that $x_i \neq y_i$ and $x_i \not\sim y_i$ in $C_5$.
+
+An \emph{$(n, M_1, M_2)$ zero-error broadcast code} over $(\overline{K}_5, C_5)$ is an encoder
+$\mathrm{enc} : [M_1] \times [M_2] \to \mathbb{Z}_5^n$ (where $[M] := \{1, \dots, M\}$)
+satisfying:
+\begin{enumerate}
+  \item \emph{Receiver~1 (noiseless) decodability:} whenever
+    $\mathrm{enc}(w_1, w_2) = \mathrm{enc}(w_1', w_2')$ for $w_1, w_1' \in [M_1]$ and
+    $w_2, w_2' \in [M_2]$, we must have $w_1 = w_1'$;
+  \item \emph{Pentagon receiver~2 decodability:} for all $w_1, w_1' \in [M_1]$ and
+    $w_2, w_2' \in [M_2]$ with $w_2 \neq w_2'$, the codewords $\mathrm{enc}(w_1, w_2)$ and
+    $\mathrm{enc}(w_1', w_2')$ are distinguishable at the $C_5$ receiver.
+\end{enumerate}
+\end{definition}
+
+Note that conditions~(1) and~(2) together force $\mathrm{enc}$ to be injective on
+$[M_1] \times [M_2]$: codewords with different $w_2$ are distinguishable (hence distinct), while
+codewords with the same $w_2$ and different $w_1$ must be distinct by~(1). Geometrically, for
+each $w_2 \in [M_2]$ the \emph{cluster} $\mathcal{S}_{w_2} := \{\mathrm{enc}(w_1, w_2) :
+w_1 \in [M_1]\}$ has cardinality $M_1$, and the $M_2$ clusters are pairwise disjoint and pairwise
+non-adjacent in $C_5^{\boxtimes n}$.
+
+\begin{definition}[Zero-Error Capacity Region]\label{def:region}
+A rate pair $(R_1, R_2) \in \mathbb{R}^2$ belongs to the closed zero-error broadcast capacity
+region $\mathcal{C}(\overline{K}_5, C_5)$ if for every $\delta > 0$ there exist positive integers
+$n, M_1, M_2$ and an $(n, M_1, M_2)$ zero-error broadcast code over $(\overline{K}_5, C_5)$
+satisfying
+\begin{equation}\label{eq:region-ineq}
+  (R_1 - \delta)\, n \le \log_2 M_1 \qquad \text{and} \qquad
+  (R_2 - \delta)\, n \le \log_2 M_2.
+\end{equation}
+\end{definition}
+
+On $\mathbb{R}_{\ge 0}^2$, Definition~\ref{def:region} coincides with the closure of the achievable
+rate set in~\cite[Sec.~II and Prop.~2]{HuShayevitz2017} for $G_1 = \overline{K}_5$ and $G_2 = C_5$:
+the achievable set is downward-closed on $\mathbb{R}_{\ge 0}^2$ by trimming message sets, while
+strong-product concatenation of zero-error codes eliminates finite-blocklength rounding slack, so
+the closure is captured directly by \eqref{eq:region-ineq}. We first record the baseline corner
+points and single-user ceiling that anchor the free-lunch question.
+
+\begin{proposition}[Corner Points and Single-User Ceiling]\label{prop:corners}
+For the zero-error broadcast channel $(\overline{K}_5, C_5)$:
+\begin{enumerate}
+  \item $(0, \tfrac{1}{2}\log_2 5) \in \mathcal{C}(\overline{K}_5, C_5)$ and
+    $(\log_2 5, 0) \in \mathcal{C}(\overline{K}_5, C_5)$.
+  \item Every $(n, M_1, M_2)$ zero-error broadcast code with $n, M_1 \ge 1$ satisfies
+    $M_2 \le \alpha(C_5^{\boxtimes n}) \le (\sqrt{5})^n$ and $M_1 M_2 \le 5^n$.
+  \item Every $(R_1, R_2) \in \mathcal{C}(\overline{K}_5, C_5)$ satisfies
+    $R_2 \le \tfrac{1}{2}\log_2 5$, and any $\rho$ with
+    $(\rho, \tfrac{1}{2}\log_2 5) \in \mathcal{C}(\overline{K}_5, C_5)$ satisfies
+    $\rho \le \tfrac{1}{2}\log_2 5$.
+\end{enumerate}
+\end{proposition}
+
+\begin{IEEEproof}
+For~(1), Shannon's $(2, 1, 5)$ code $\mathrm{enc}(1, w_2) = (w_2 \bmod 5,\, 2w_2 \bmod 5)$ is
+zero-error over $(\overline{K}_5, C_5)$ and achieves rates $(0, \tfrac{1}{2}\log_2 5)$, while the
+uncoded $(1, 5, 1)$ code $\mathrm{enc}(w_1, 1) = w_1 \bmod 5$ achieves $(\log_2 5, 0)$; both
+satisfy \eqref{eq:region-ineq} for every $\delta > 0$.
+
+For~(2), fixing any $w_1 \in [M_1]$, condition~(2) of Definition~\ref{def:code} ensures that
+$\{\mathrm{enc}(w_1, w_2) : w_2 \in [M_2]\}$ is an independent set of size $M_2$ in
+$C_5^{\boxtimes n}$, so $M_2 \le \alpha(C_5^{\boxtimes n})$. By Lov\'asz's
+theorem~\cite{Lovasz1979}, $\alpha(C_5^{\boxtimes n})^{1/n} \le \Theta(C_5) = \sqrt{5}$, giving
+$M_2 \le (\sqrt{5})^n$. Moreover, since $\mathrm{enc}$ is injective on $[M_1] \times [M_2]$ into
+$\mathbb{Z}_5^n$, we have $M_1 M_2 \le 5^n$.
+
+For~(3), if $(R_1, R_2) \in \mathcal{C}(\overline{K}_5, C_5)$, then for any $\delta > 0$ choosing
+a code for slack $\delta/2$ gives $(R_2 - \delta/2)n \le \log_2 M_2 \le n \cdot
+\tfrac{1}{2}\log_2 5$, hence $R_2 \le \tfrac{1}{2}\log_2 5 + \delta/2$; letting $\delta \to 0^+$
+gives $R_2 \le \tfrac{1}{2}\log_2 5$. Finally, if $(\rho, \tfrac{1}{2}\log_2 5) \in
+\mathcal{C}(\overline{K}_5, C_5)$ with $\rho > \tfrac{1}{2}\log_2 5$, taking
+$\delta = (\rho - \tfrac{1}{2}\log_2 5)/3 > 0$ yields a code with
+$\log_2(M_1 M_2) \ge (\rho + \tfrac{1}{2}\log_2 5 - 2\delta)n > (\log_2 5)n$, contradicting
+$M_1 M_2 \le 5^n$.
+\end{IEEEproof}
+
+By Proposition~\ref{prop:corners}, the target rate $R_2 = \tfrac{1}{2}\log_2 5$ is indeed the
+exact single-user capacity $C_0(C_5)$, and $(0, \tfrac{1}{2}\log_2 5)$ is achievable. Thus
+$\rho^*(C_5) > 0$ holds if and only if there exists $\rho > 0$ with
+$(\rho, \tfrac{1}{2}\log_2 5) \in \mathcal{C}(\overline{K}_5, C_5)$.
+
+\section{Explicit Rank-Three Umbrella Representation}\label{sec:rep}
+Set
+\begin{equation}\label{eq:g-def}
+  g := \frac{\sqrt{5} - 1}{2} = \varphi^{-1} \in (0, 1),
+\end{equation}
+where $\varphi = (1 + \sqrt{5})/2$ is the golden ratio. Note that $g^2 = 1 - g$ and
+$1 + 2g = \sqrt{5}$. Rather than working with trigonometric coordinates for Lov\'asz's
+umbrella~\cite{Lovasz1979}, we realize the exact same Gram matrix via an elementary Cholesky
+factor in $\mathbb{R}^3$.
+
+\begin{lemma}[Rank-Three Representation and Tensor Kernel]\label{lem:rep}
+Define five vectors $u_0, \dots, u_4 \in \mathbb{R}^3$ by
+\begin{align*}
+  u_0 &= (1,\, 0,\, 0), &
+  u_1 &= (g,\, \sqrt{g},\, 0), &
+  u_2 &= (0,\, \sqrt{g},\, g), \\
+  u_3 &= (0,\, 0,\, 1), &
+  u_4 &= (g,\, -g\sqrt{g},\, g).
+\end{align*}
+Let $\gamma(a, b) := \langle u_a, u_b \rangle$ for $a, b \in \mathbb{Z}_5$. Then:
+\begin{enumerate}
+  \item $\gamma(a, a) = 1$, $\gamma(a, b) = g$ whenever $a \sim b$ in $C_5$, and
+    $\gamma(a, b) = 0$ whenever $a \neq b$ and $a \not\sim b$. In particular,
+    $0 \le \gamma(a, b) \le 1$, and $\gamma(a, b) \le g$ for all $a \neq b$.
+  \item Every row sum satisfies $\sum_{b \in \mathbb{Z}_5} \gamma(a, b) = \sqrt{5}$, and for
+    every integer $P \ge 1$,
+    \begin{equation}\label{eq:row-pow-1}
+      \sum_{b \in \mathbb{Z}_5} \gamma(a, b)^P \le 1 + 5 g^P.
+    \end{equation}
+  \item For $n \ge 1$ and $x \in \mathbb{Z}_5^n$, define the tensor-power vector
+    $U_x \in \mathbb{R}^{3^n}$ by $U_x(z) := \prod_{i=1}^n (u_{x_i})_{z_i}$ for
+    $z \in \{1, 2, 3\}^n$, and set $\Gamma(x, y) := \prod_{i=1}^n \gamma(x_i, y_i)$. Then:
+    \begin{enumerate}
+      \item $\langle U_x, U_y \rangle = \Gamma(x, y) \in [0, 1]$ and $\Gamma(x, x) = 1$;
+      \item $\Gamma(x, y) \le g$ whenever $x \neq y$;
+      \item $\Gamma(x, y) = 0$ whenever $x$ and $y$ are distinguishable in $C_5^{\boxtimes n}$;
+      \item $\sum_{y \in \mathbb{Z}_5^n} \Gamma(x, y) = (\sqrt{5})^n$;
+      \item for every integer $P \ge 1$,
+        \begin{equation}\label{eq:row-pow-n}
+          \sum_{y \in \mathbb{Z}_5^n} \Gamma(x, y)^P \le (1 + 5 g^P)^n.
+        \end{equation}
+    \end{enumerate}
+\end{enumerate}
+\end{lemma}
+
+\begin{IEEEproof}
+Part~(1) follows by direct computation of all pairwise inner products using $g^2 = 1 - g$:
+\begin{itemize}
+  \item $\|u_0\|^2 = \|u_3\|^2 = 1$, $\|u_1\|^2 = \|u_2\|^2 = g^2 + g = 1$, and
+    $\|u_4\|^2 = g^2 + g^3 + g^2 = g^2(2 + g) = (1 - g)(2 + g) = 2 - g - g^2 = 2 - g - (1 - g) = 1$.
+  \item Adjacent pairs: $\langle u_0, u_1 \rangle = g$, $\langle u_1, u_2 \rangle = g$,
+    $\langle u_2, u_3 \rangle = g$, $\langle u_3, u_4 \rangle = g$, and
+    $\langle u_4, u_0 \rangle = g$.
+  \item Non-adjacent distinct pairs: $\langle u_0, u_2 \rangle = \langle u_0, u_3 \rangle =
+    \langle u_1, u_3 \rangle = 0$, $\langle u_1, u_4 \rangle = g^2 - g^2 = 0$, and
+    $\langle u_2, u_4 \rangle = -g^2 + g^2 = 0$.
+\end{itemize}
+
+For~(2), each vertex of $C_5$ has degree~$2$, so
+$\sum_{b \in \mathbb{Z}_5} \gamma(a, b) = 1 + 2g = \sqrt{5}$. For every integer $P \ge 1$, using
+$\gamma(a, a)^P = 1 \le 1 + g^P$ and $\gamma(a, b)^P \le g^P$ for $b \neq a$, we obtain
+$\sum_{b \in \mathbb{Z}_5} \gamma(a, b)^P \le 1 + 5 g^P$ (for $P \ge 1$ the exact sum is
+$1 + 2g^P$, which is strictly smaller; the looser constant $5$ suffices for what follows).
+
+For~(3), expanding the sum over $z \in \{1, 2, 3\}^n$ factors coordinatewise:
+\[
+  \langle U_x, U_y \rangle
+  = \sum_{z \in \{1,2,3\}^n} \prod_{i=1}^n (u_{x_i})_{z_i} (u_{y_i})_{z_i}
+  = \prod_{i=1}^n \sum_{\ell=1}^3 (u_{x_i})_\ell (u_{y_i})_\ell
+  = \prod_{i=1}^n \gamma(x_i, y_i) = \Gamma(x, y).
+\]
+Hence $\Gamma(x, y) \in [0, 1]$ and $\Gamma(x, x) = 1$. If $x \neq y$, picking an index $i$ with
+$x_i \neq y_i$ gives $\Gamma(x, y) \le \gamma(x_i, y_i) \cdot 1 \le g$. If $x$ and $y$ are
+distinguishable in $C_5^{\boxtimes n}$, there exists $i$ with $x_i \neq y_i$ and
+$x_i \not\sim y_i$, so $\gamma(x_i, y_i) = 0$ and therefore $\Gamma(x, y) = 0$. Finally, summing
+over $y \in \mathbb{Z}_5^n$ factors coordinatewise as
+$\sum_y \Gamma(x, y) = \prod_{i=1}^n \sum_b \gamma(x_i, b) = (\sqrt{5})^n$ and
+$\sum_y \Gamma(x, y)^P = \prod_{i=1}^n \sum_b \gamma(x_i, b)^P \le (1 + 5 g^P)^n$.
+\end{IEEEproof}
+
+\section{Finite-Blocklength Converses and Proof of \texorpdfstring{$\rho^*(C_5) = 0$}{rho*(C5) = 0}}\label{sec:main}
+
+We first derive the fundamental quadratic inequality linking the total number of codewords
+$M_1 M_2$ to the within-cluster Gram sums.
+
+\begin{theorem}[Within-Cluster Lov\'asz Broadcast Inequality]\label{thm:key}
+For every $(n, M_1, M_2)$ zero-error broadcast code $\mathrm{enc} : [M_1] \times [M_2] \to
+\mathbb{Z}_5^n$ over $(\overline{K}_5, C_5)$,
+\begin{equation}\label{eq:key-ineq}
+  (M_1 M_2)^2 \le (\sqrt{5})^n \sum_{(w_1, w_2) \in [M_1] \times [M_2]}
+    \sum_{w_1' \in [M_1]} \Gamma\bigl(\mathrm{enc}(w_1, w_2),\, \mathrm{enc}(w_1', w_2)\bigr).
+\end{equation}
+\end{theorem}
+
+\begin{IEEEproof}
+Define two vectors in $\mathbb{R}^{3^n}$:
+\[
+  X := \sum_{(w_1, w_2) \in [M_1] \times [M_2]} U_{\mathrm{enc}(w_1, w_2)}, \qquad
+  Y := \sum_{x \in \mathbb{Z}_5^n} U_x.
+\]
+(Note that $Y / \|Y\|$ is the $n$-fold tensor power of Lov\'asz's handle vector; keeping $Y$
+unnormalized avoids fourth roots.) By Lemma~\ref{lem:rep}(3a) and~(3d),
+\[
+  \langle X, Y \rangle
+  = \sum_{(w_1, w_2)} \sum_{x \in \mathbb{Z}_5^n} \Gamma\bigl(\mathrm{enc}(w_1, w_2), x\bigr)
+  = M_1 M_2 (\sqrt{5})^n,
+\]
+and similarly
+\[
+  \|Y\|^2 = \sum_{x \in \mathbb{Z}_5^n} \sum_{y \in \mathbb{Z}_5^n} \Gamma(x, y)
+  = 5^n (\sqrt{5})^n.
+\]
+For $\|X\|^2$, expanding the double sum over $(w_1, w_2), (w_1', w_2') \in [M_1] \times [M_2]$
+gives
+\[
+  \|X\|^2 = \sum_{(w_1, w_2)} \sum_{(w_1', w_2')}
+    \Gamma\bigl(\mathrm{enc}(w_1, w_2),\, \mathrm{enc}(w_1', w_2')\bigr).
+\]
+Whenever $w_2' \neq w_2$, condition~(2) of Definition~\ref{def:code} guarantees that
+$\mathrm{enc}(w_1, w_2)$ and $\mathrm{enc}(w_1', w_2')$ are distinguishable in $C_5^{\boxtimes n}$,
+so $\Gamma(\mathrm{enc}(w_1, w_2), \mathrm{enc}(w_1', w_2')) = 0$ by Lemma~\ref{lem:rep}(3c).
+Thus only terms with $w_2' = w_2$ survive:
+\[
+  \|X\|^2 = \sum_{(w_1, w_2) \in [M_1] \times [M_2]} \sum_{w_1' \in [M_1]}
+    \Gamma\bigl(\mathrm{enc}(w_1, w_2),\, \mathrm{enc}(w_1', w_2)\bigr).
+\]
+Applying the Cauchy--Schwarz inequality $\langle X, Y \rangle^2 \le \|X\|^2 \|Y\|^2$ gives
+\[
+  (M_1 M_2)^2 \cdot 5^n \le \|X\|^2 \cdot 5^n (\sqrt{5})^n.
+\]
+Canceling the positive factor $5^n$ yields \eqref{eq:key-ineq}.
+\end{IEEEproof}
+
+Note that if every cluster row sum $\sum_{w_1' \in [M_1]} \Gamma(\mathrm{enc}(w_1, w_2),
+\mathrm{enc}(w_1', w_2))$ is bounded above by a uniform quantity $R$ independent of $(w_1, w_2)$,
+then summing over all $M_1 M_2$ pairs in \eqref{eq:key-ineq} and canceling $M_1 M_2 > 0$ yields
+\begin{equation}\label{eq:rowsum-reduction}
+  M_1 M_2 \le (\sqrt{5})^n R.
+\end{equation}
+Two distinct upper bounds on the cluster row sums now produce two complementary finite-blocklength
+converses: Theorem~\ref{thm:boundA} penalizes small blocklengths, while Theorem~\ref{thm:boundB}
+penalizes large blocklengths.
+
+\begin{theorem}[Finite-Blocklength Constant-Factor Penalty]\label{thm:boundA}
+For every $(n, M_1, M_2)$ zero-error broadcast code over $(\overline{K}_5, C_5)$ with
+$M_1, M_2 \ge 1$,
+\begin{equation}\label{eq:boundA}
+  M_1 M_2 \le (\sqrt{5})^n \bigl(1 + (M_1 - 1) g\bigr).
+\end{equation}
+In particular, whenever $M_1 \ge 2$,
+\begin{equation}\label{eq:boundA-prime}
+  M_2 \le \frac{1 + g}{2}\, (\sqrt{5})^n = \frac{1 + \sqrt{5}}{4}\, (\sqrt{5})^n.
+\end{equation}
+\end{theorem}
+
+\begin{IEEEproof}
+Fix any $(w_1, w_2) \in [M_1] \times [M_2]$. For $w_1' = w_1$ we have
+$\Gamma(\mathrm{enc}(w_1, w_2), \mathrm{enc}(w_1, w_2)) = 1$. For each $w_1' \neq w_1$,
+condition~(1) of Definition~\ref{def:code} forces $\mathrm{enc}(w_1', w_2) \neq
+\mathrm{enc}(w_1, w_2)$, so Lemma~\ref{lem:rep}(3b) gives
+$\Gamma(\mathrm{enc}(w_1, w_2), \mathrm{enc}(w_1', w_2)) \le g$. Summing over $w_1' \in [M_1]$
+yields
+\[
+  \sum_{w_1' \in [M_1]} \Gamma\bigl(\mathrm{enc}(w_1, w_2),\, \mathrm{enc}(w_1', w_2)\bigr)
+  \le 1 + (M_1 - 1) g.
+\]
+Substituting $R = 1 + (M_1 - 1) g$ into \eqref{eq:rowsum-reduction} establishes \eqref{eq:boundA}.
+If $M_1 \ge 2$, then $(M_1 - 2)(1 - g) \ge 0$ implies $1 + (M_1 - 1)g \le M_1 \frac{1 + g}{2}$;
+dividing \eqref{eq:boundA} by $M_1 > 0$ gives \eqref{eq:boundA-prime}.
+\end{IEEEproof}
+
+Notice that at $M_1 = 1$, \eqref{eq:boundA} recovers Lov\'asz's single-user bound
+$M_2 \le (\sqrt{5})^n$. For $M_1 \ge 2$, \eqref{eq:boundA-prime} immediately rules out any
+finite-blocklength witness to a free lunch (such as a code with $M_1 \ge 2$ and
+$M_2 = (\sqrt{5})^n$): at $n = 2$ and $M_1 = 2$, \eqref{eq:boundA-prime} gives
+$M_2 \le \lfloor 5 (1 + \sqrt{5})/4 \rfloor = \lfloor 4.045\ldots \rfloor = 4$, which is attained
+with equality by the $(2, 2, 4)$ code of~\cite[Ex.~6(iii)]{HuShayevitz2017}.
+
+\begin{theorem}[Per-Codeword Moment Penalty]\label{thm:boundB}
+For every $(n, M_1, M_2)$ zero-error broadcast code over $(\overline{K}_5, C_5)$ with
+$M_1, M_2 \ge 1$, every integer $P \ge 1$, and every real $t > 0$,
+\begin{equation}\label{eq:boundB}
+  M_1 M_2 \le (\sqrt{5})^n \left( M_1 t + \frac{(1 + 5 g^P)^n}{t^{P-1}} \right).
+\end{equation}
+Consequently, if $A > 0$ and $c > 0$ satisfy $1 + 5 g^P \le A c^P$, then every code with
+$M_1 \ge A^n$ satisfies
+\begin{equation}\label{eq:boundB-prime}
+  M_2 \le 2\, (\sqrt{5})^n c^n.
+\end{equation}
+\end{theorem}
+
+\begin{IEEEproof}
+First observe that for all reals $a \ge 0$, $t > 0$, and integers $P \ge 1$,
+\begin{equation}\label{eq:split-ineq}
+  a \le t + \frac{a^P}{t^{P-1}}.
+\end{equation}
+Indeed, if $a \le t$ then $a \le t + a^P/t^{P-1}$ since $a^P/t^{P-1} \ge 0$; if $a > t$ then
+$a\, t^{P-1} \le a \cdot a^{P-1} = a^P$, so $a \le a^P/t^{P-1} \le t + a^P/t^{P-1}$.
+
+Now fix $(w_1, w_2) \in [M_1] \times [M_2]$ and write $x := \mathrm{enc}(w_1, w_2)$. Because
+$w_1' \mapsto \mathrm{enc}(w_1', w_2)$ is injective by Definition~\ref{def:code}(1) and
+$\Gamma(x, y) \ge 0$, Lemma~\ref{lem:rep}(3e) gives
+\[
+  \sum_{w_1' \in [M_1]} \Gamma\bigl(x,\, \mathrm{enc}(w_1', w_2)\bigr)^P
+  \le \sum_{y \in \mathbb{Z}_5^n} \Gamma(x, y)^P \le (1 + 5 g^P)^n.
+\]
+Applying \eqref{eq:split-ineq} to each term $a = \Gamma(x, \mathrm{enc}(w_1', w_2))$ and summing
+over $w_1' \in [M_1]$ yields
+\[
+  \sum_{w_1' \in [M_1]} \Gamma\bigl(x,\, \mathrm{enc}(w_1', w_2)\bigr)
+  \le M_1 t + \frac{1}{t^{P-1}} \sum_{w_1' \in [M_1]} \Gamma\bigl(x,\, \mathrm{enc}(w_1', w_2)\bigr)^P
+  \le M_1 t + \frac{(1 + 5 g^P)^n}{t^{P-1}}.
+\]
+Inserting this uniform bound $R$ into \eqref{eq:rowsum-reduction} proves \eqref{eq:boundB}.
+
+For \eqref{eq:boundB-prime}, set $t := c^n > 0$ in \eqref{eq:boundB}. Since $1 + 5 g^P \le A c^P$
+and $M_1 \ge A^n$, we have
+\[
+  (1 + 5 g^P)^n \le A^n c^{P n} \le M_1 c^n (c^n)^{P-1},
+\]
+so $(1 + 5 g^P)^n / t^{P-1} \le M_1 c^n$. Therefore \eqref{eq:boundB} implies
+$M_1 M_2 \le (\sqrt{5})^n (2 M_1 c^n)$; dividing by $M_1 > 0$ yields \eqref{eq:boundB-prime}.
+\end{IEEEproof}
+
+We now combine Theorems~\ref{thm:boundA} and~\ref{thm:boundB} to establish the main result.
+
+\begin{theorem}[No Free Lunch for the Pentagon]\label{thm:main}
+For every $\rho > 0$,
+\begin{equation}\label{eq:no-free-lunch}
+  \bigl(\rho,\, \tfrac{1}{2}\log_2 5\bigr) \notin \mathcal{C}(\overline{K}_5, C_5).
+\end{equation}
+\end{theorem}
+
+\begin{IEEEproof}
+Suppose for contradiction that there exists $\rho > 0$ with
+$(\rho, \tfrac{1}{2}\log_2 5) \in \mathcal{C}(\overline{K}_5, C_5)$. Put
+$A := \exp(\rho \ln 2 / 2) = 2^{\rho/2} > 1$. Since $0 < g < 1$, we have $g^k \to 0$ as
+$k \to \infty$, so we may choose an integer $P \ge 1$ such that $g^P < (A - 1)/5$. Set
+\[
+  Z := 1 + 5 g^P \in [1, A), \quad
+  q := \frac{Z}{A} \in (0, 1), \quad
+  a := -\frac{1 - q}{P} \in (-1, 0), \quad
+  c := 1 + a \in (0, 1).
+\]
+By Bernoulli's inequality (valid for $a \ge -2$),
+\[
+  c^P = (1 + a)^P \ge 1 + P a = q = \frac{Z}{A},
+\]
+and hence $1 + 5 g^P = Z \le A c^P$. Define the two strictly positive constants
+\[
+  \kappa := -\ln\left(\frac{1 + g}{2}\right) > 0, \qquad
+  \lambda := -\ln c > 0,
+\]
+and set
+\[
+  D := \min\left(\frac{\rho \ln 2}{2},\; \frac{\lambda}{2},\; \frac{\kappa \lambda}{4 \ln 2}\right) > 0.
+\]
+Applying Definition~\ref{def:region} to $(\rho, \tfrac{1}{2}\log_2 5) \in
+\mathcal{C}(\overline{K}_5, C_5)$ with slack $\delta := D / \ln 2 > 0$, we obtain positive
+integers $n, M_1, M_2$ and an $(n, M_1, M_2)$ zero-error broadcast code over
+$(\overline{K}_5, C_5)$ satisfying
+\begin{align}
+  (\rho \ln 2 - D)\, n &\le \ln M_1, \label{eq:m1-lb} \\
+  \Bigl(\frac{\ln 5}{2} - D\Bigr)\, n &\le \ln M_2. \label{eq:m2-lb}
+\end{align}
+Since $D \le (\rho \ln 2)/2$, \eqref{eq:m1-lb} gives
+$\ln M_1 \ge (\rho \ln 2 / 2)\, n = \ln(A^n) > 0$, so both $M_1 \ge A^n$ and $M_1 \ge 2$ hold.
+
+Applying Theorem~\ref{thm:boundA} (\eqref{eq:boundA-prime}) and taking natural logarithms yields
+\begin{equation}\label{eq:log-ba}
+  \ln M_2 \le n\, \frac{\ln 5}{2} - \kappa.
+\end{equation}
+Applying Theorem~\ref{thm:boundB} (\eqref{eq:boundB-prime}) and taking natural logarithms yields
+\begin{equation}\label{eq:log-bb}
+  \ln M_2 \le \ln 2 + n\, \frac{\ln 5}{2} - \lambda n.
+\end{equation}
+Combining \eqref{eq:m2-lb} with \eqref{eq:log-ba} gives $\kappa \le D n$, and using
+$D \le \kappa \lambda / (4 \ln 2)$ implies
+\[
+  \kappa \le \frac{\kappa \lambda}{4 \ln 2}\, n \implies 4 \ln 2 \le \lambda n.
+\]
+On the other hand, combining \eqref{eq:m2-lb} with \eqref{eq:log-bb} gives
+$\lambda n \le \ln 2 + D n$, and using $D \le \lambda/2$ implies
+\[
+  \lambda n \le \ln 2 + \frac{\lambda}{2}\, n \implies \lambda n \le 2 \ln 2.
+\]
+Hence $4 \ln 2 \le \lambda n \le 2 \ln 2$, contradicting $\ln 2 > 0$. This proves
+\eqref{eq:no-free-lunch}.
+\end{IEEEproof}
+
+Note that $\mathcal{C}(\overline{K}_5, C_5)$ in Definition~\ref{def:region} is closed: for any
+$\rho \in (0, \log_2 5]$, if $C_\rho(C_5) = \sup\{R : (\rho, R) \in \mathcal{C}(\overline{K}_5, C_5)\}
+= \tfrac{1}{2}\log_2 5$, then for every $\delta > 0$ choosing $R > \tfrac{1}{2}\log_2 5 - \delta/2$
+with $(\rho, R) \in \mathcal{C}(\overline{K}_5, C_5)$ and applying Definition~\ref{def:region} at
+slack $\delta/2$ yields a code meeting \eqref{eq:region-ineq} for $(\rho, \tfrac{1}{2}\log_2 5)$
+at slack $\delta$, so $(\rho, \tfrac{1}{2}\log_2 5) \in \mathcal{C}(\overline{K}_5, C_5)$,
+contradicting Theorem~\ref{thm:main}. Together with Proposition~\ref{prop:corners} and
+\cite[Prop.~2]{HuShayevitz2017}, this implies $C_\rho(C_5) < \tfrac{1}{2}\log_2 5$ for every
+$\rho \in (0, \log_2 5]$ and hence $\rho^*(C_5) = 0$.
+
+\begin{remark}[Formal Verification]\label{rem:lean}
+Proposition~\ref{prop:corners}, Lemma~\ref{lem:rep}, and
+Theorems~\ref{thm:key}--\ref{thm:main} (namely~\eqref{eq:no-free-lunch} in terms of
+Definition~\ref{def:region}) have been formally verified in Lean~4 using Mathlib, with no custom
+axioms beyond the standard foundations of Lean~4; the brief closedness deduction linking
+Theorem~\ref{thm:main} to $C_\rho(C_5)$ and $\rho^*(C_5) = 0$ via~\cite[Prop.~2]{HuShayevitz2017}
+is elementary prose. Supplementary verification code is available as an archival artifact.
+\end{remark}
+
+\section{Discussion and Open Problems}\label{sec:discussion}
+
+We conclude with three remarks (not formally verified in Lean~4) placing Theorem~\ref{thm:main}
+in the broader context of~\cite{HuShayevitz2017} and highlighting open questions.
+
+\begin{remark}[Quantitative Upper Bound vs.\ Theorem~4 of~\cite{HuShayevitz2017}]\label{rem:quant}
+The proof of Theorem~\ref{thm:boundB} uses the crude bound $\sum_b \gamma(a, b)^P \le 1 + 5 g^P$
+and a Markov-type split $a \le t + a^P/t^{P-1}$. Keeping the exact degree~$2$ of $C_5$ and
+replacing the moment bound with a Hamming-radius threshold $k = q n$ in the per-codeword count
+gives (not formally verified)
+\[
+  M_2 \le (\sqrt{5})^n \frac{\sum_{i < k} \binom{n}{i} (2g)^i + M_1 g^k}{M_1}.
+\]
+Optimizing $q \in (0, q^*]$ with $q^* = 2g/(1+2g) = 2/(2+\varphi) \approx 0.5528$ yields the
+asymptotic upper bound
+\[
+  C_\rho(C_5) \le \frac{1}{2}\log_2 5 - q_\rho \log_2 \varphi, \qquad
+  h_2(q_\rho) + q_\rho = \rho,
+\]
+where $h_2(q) := -q\log_2 q - (1-q)\log_2(1-q)$ denotes the binary entropy function, for
+$0 \le \rho \le \rho_1 := h_2(q^*) + q^* \approx 1.5447$ bits (and $\log_2 5 - \rho$ for
+$\rho \ge \rho_1$). As $\rho \to 0^+$, the rate loss satisfies
+$q_\rho \log_2 \varphi = \Theta(\rho / \log(1/\rho))$, strictly improving upon
+\cite[Thm.~4]{HuShayevitz2017} across its entire range $(0.5805, 1.5447)$ and extending the
+non-trivial upper bound all the way down to $\rho = 0$. However, this bound has zero right
+derivative at $\rho = 0$, whereas time-sharing between Shannon's $(2, 1, 5)$ code and the
+$(2, 2, 4)$ code of~\cite[Ex.~6(iii)]{HuShayevitz2017} achieves
+$C_\rho(C_5) \ge \tfrac{1}{2}\log_2 5 - (\log_2 5 - 2)\rho$ on $[0, \tfrac{1}{2}]$. Determining
+whether the true right derivative $C'_{0^+}(C_5)$ is zero or strictly negative (in
+$[-(\log_2 5 - 2), 0] \approx [-0.3219, 0]$) remains an intriguing open problem.
+\end{remark}
+
+\begin{remark}[Generalization Beyond $C_5$]\label{rem:gen}
+Inspecting the proofs of Theorems~\ref{thm:key}--\ref{thm:main}, the argument relies only on two
+geometric properties of $C_5$: (i) equality $\Theta(G) = \vartheta(G)$, and (ii) the existence of
+an optimal orthonormal representation $\{u_v\}_{v \in V(G)}$ with handle $c$ satisfying
+$\langle c, u_v \rangle^2 = 1/\vartheta(G)$ for all $v$ and
+$\max_{v \neq w} |\langle u_v, u_w \rangle| < 1$ (no two distinct vertices share the same
+representation vector, up to sign). Whenever both hold, the same per-codeword moment argument
+suggests $\rho^*(G) = 0$ (not formally verified); natural candidate families include
+vertex-transitive self-complementary graphs such as Paley graphs, provided one checks the
+strict separation condition $\max_{v \neq w} |\langle u_v, u_w \rangle| < 1$. By contrast,
+$G \boxtimes K_m$ ($m \ge 2$) violates separation because twin vertices share identical vectors,
+which aligns cleanly with the positive free lunch $\rho^*(G \boxtimes K_m) \ge \log_2 m$
+of~\cite[Thm.~6]{HuShayevitz2017}.
+\end{remark}
+
+\begin{remark}[Textual Erratum in~\cite{HuShayevitz2017}, Example~6]\label{rem:erratum}
+Among the three two-letter independent families listed for $C_5^{\boxtimes 2}$
+in~\cite[Ex.~6]{HuShayevitz2017}, family~(i), namely
+$\{\{1\}\times[5],\, \{3\}\times[5],\, \{4\}\times[5]\}$, is not an independent family because
+vertices~$3$ and~$4$ are adjacent in $C_5$, so the second and third subsets are connected by edges
+in $C_5^{\boxtimes 2}$ (not formally verified in Lean~4, though immediate by inspection).
+Families~(ii) and~(iii) are valid independent families, and the plotted lower-bound curve in
+\cite[Fig.~1]{HuShayevitz2017} agrees with the valid families~(ii) and~(iii).
+\end{remark}
+
+Two major questions posed by Hu and Shayevitz~\cite{HuShayevitz2017} remain open: determining the
+exact $\rho$-capacity curve $C_\rho(C_5)$ for $\rho \in (0, \log_2 5)$ (and in particular its
+right derivative at $\rho = 0$), and obtaining a complete graph-theoretic characterization of all
+graphs $G$ with $\rho^*(G) > 0$.
+
+\section*{Acknowledgment}
+This work was carried out by AI agents under human direction. The main results were validated by
+machine-checked Lean~4 proofs and were cross-checked by independent AI referee agents; no separate
+human review was performed.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

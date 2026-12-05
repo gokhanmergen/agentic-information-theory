@@ -596,6 +596,7 @@ PAPER_PROBLEMS = {
     "rdp-fisher-wasserstein-law": ["non-asymptotic-lossy-dispersion", "variable-length-rd-infinite-dmax", "channel-simulation-permutation-invariant"],
     "sdpi-hypercontractivity-separation": ["sdpi-kl-vs-chisq-equality"],
     "witsenhausen-forest-subadditivity": ["graph-entropy-subadditivity"],
+    "zero-error-broadcast-c5": ["zero-error-broadcast-channel"],
 }
 
 _TEX_ACCENTS = {
