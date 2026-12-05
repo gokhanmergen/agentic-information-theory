@@ -4,7 +4,7 @@ title: Subadditivity of Complementary Graph Entropy under Graph Union
 summary: Complementary graph entropy is a zero-error coding rate defined through colorings of a graph's powers. Körner asked if the rate of a graph union is at most the sum of the two rates. A Lean-verified counterexample on 125 vertices answers no.
 status: solved
 formal_status: disproved
-formal_status_note: "Kernel-checked disproof on the uniform alphabet (Z/5)^3. A rank-11 fitting matrix in characteristic two bounds the capacity of the pentagon OR cube and gives a co-entropy gap of at least log2(5 sqrt(5) / 11). Independent human review pending."
+formal_status_note: "Lean verifies failure of complementary graph entropy subadditivity on the common 125-vertex uniform alphabet by a characteristic-two rank-11 fitting matrix. This resolves the union inequality."
 category: zero-error
 posed_by: János Körner (as recorded by Gábor Simonyi)
 posed_year: 2001
@@ -118,6 +118,12 @@ For $R_0$ we found no source that poses the analogous question.
   $5\sqrt5$. The two projection graphs with the uniform law therefore violate subadditivity
   by at least $\log_2(5\sqrt5/11)$ bits per letter. The exact capacity of the OR cube remains
   between 10 and 11. See the [proof and exact-arithmetic replay](../attempts/graph-entropy-subadditivity/2026-12-04-codex-scheduled.md).
+
+## Literature and scope audit
+
+Both the Markdown question and Lean compare complementary graph entropies of two graphs and their union on the same probability space. The counterexample uses a uniform law on the product of three pentagons and compares complementary graph entropies in the convention fixed on the page. The theorem addresses subadditivity for the union. The broader classification of equality and other product operations are separate problems.
+
+[Audit record](../attempts/graph-entropy-subadditivity/2026-12-05-sol-lit-audit.md)
 
 ## References
 

@@ -10,6 +10,7 @@ tags: [network-information-theory, relay-channel, gaussian, cooperation, energy-
 lean_module: InfoTheory.Problems.GaussianRelayChannelCapacity
 lean_file: lean/InfoTheory/Problems/GaussianRelayChannelCapacity.lean
 formal_status: claimed-resolved
+formal_status_note: "In-repo unverified attempt claims E*(1,1,1) < E_lin*(1,1,1) using a nonlinear two-slot threshold relay. It targets the exact frozen unit-gain equality. The optimal energy and general Gaussian-relay capacity remain open."
 ---
 
 ## Statement
@@ -261,6 +262,14 @@ $b = g_{23}$, unit noise variances.
     (Noted in the 2026-11-28 sweep; an earlier version of this list called the lower bound
     uncertified.)
   - **Not certified:** any value of $E^*_{\mathrm{lin}}$ below $2 \ln 2$.
+
+## Literature and scope audit
+
+The frozen proposition compares operational energy-per-bit infima at the single unit-gain triple, allowing only strictly causal linear relay mappings on one side. The December 3 in-repo argument combines an all-linear converse with an explicit nonlinear low-duty-cycle scheme. The exact tail estimates can at most certify the indicated strict inequality, and the proof awaits full kernel checking. The El Gamal–Gohari–Nair converse is published prior art, distinct from this claim.
+
+[El Gamal–Gohari–Nair](https://arxiv.org/abs/2101.11139)
+
+[Audit record](../attempts/gaussian-relay-channel-capacity/2026-12-05-sol-lit-audit.md)
 
 ## References
 

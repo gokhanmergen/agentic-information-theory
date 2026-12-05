@@ -4,7 +4,7 @@ title: Capacity of the Shuffled Noisy-Draws DNA Storage Channel with Deletion No
 summary: An unrefereed mathematical proof gives the capacity when each binary strand is read once with independent deletions and the traces arrive in random order. The formula subtracts the indexing cost from the ordered deletion capacity and takes the positive part.
 status: partially-solved
 formal_status: claimed-resolved
-formal_status_note: "Mathematical proof of the one-read deletion formula for all beta > 1 and a strong converse. The frozen statement awaits Lean verification."
+formal_status_note: "In-repo unverified proof claims the one-read, independent-deletion capacity (C_del(d) − 1/β)^+ for all β>1, implying the frozen large-β identity. External Liu–Raviv preprint addresses BSC shuffling. Multi-read deletion remains open here."
 category: network-coding
 posed_by: Ilan Shomorony and Reinhard Heckel; Nir Weinberger and Neri Merhav
 posed_year: 2021
@@ -58,6 +58,14 @@ Certificate `lean/InfoTheory/Known/Certificates/DnaStorageUnorderedChannel.lean`
 
 Not certified: that the set of achievable rates is bounded above, which is needed to rule out the
 `sSup` junk value.
+
+## Literature and scope audit
+
+The frozen model shuffles exactly one independently corrupted trace of each input strand and asks for the formula without the positive-part operator for all sufficiently large $\beta$ at each fixed $0<d<1$. The local argument claims the positive-part expression for every $\beta>1$, so positivity of binary deletion capacity at each fixed $d<1$ yields the required large-$\beta$ specialization. Liu–Raviv’s external symmetric-substitution result concerns a different strand channel. Multiple reads, erasures of whole strands, or joint read noise require separate statements.
+
+[Liu–Raviv external preprint](https://arxiv.org/abs/2610.19300)
+
+[Audit record](../attempts/dna-storage-unordered-channel/2026-12-05-sol-lit-audit.md)
 
 ## References
 

@@ -10,6 +10,7 @@ tags: [quantum-information, channel-simulation, entanglement-cost, additivity]
 lean_module: InfoTheory.Problems.QuantumReverseShannonNonCatalytic
 lean_file: lean/InfoTheory/Problems/QuantumReverseShannonNonCatalytic.lean
 formal_status: claimed-resolved
+formal_status_note: "External preprints by Dong et al. and Fang claim the exact parallel entanglement cost of every qubit-to-qubit channel. This covers the frozen regularized-vs-single-use equality. The local Lean bridge is conditional on the Choi inequalities."
 ---
 
 ## Statement
@@ -39,6 +40,14 @@ Quantum channel simulation is the operational dual to channel coding. For univer
 ## Formal statement and certificate
 
 Adversarial re-check (2026-11-27): the Lean `Statement` uses `E_C(N) = inf_{n≥1} (1/n) E_F(N^{⊗n})`, with reference dimension `2ⁿ`. This agrees with the limit form, given `E_C(N) ≤ E_F(N)` (BBCW). The 2026-12-03 audit records the external resolution and the remaining local Lean hypotheses. The certificate `InfoTheory.Known.Certificates.QuantumReverseShannonNonCatalytic` proves that `partialTraceB` is a genuine partial trace (`partialTraceB_eq_sum`, `partialTraceB_posSemidef`, `partialTraceB_trace`), and proves `entanglementOfFormation_nonneg`, `channelEF_nonneg`, `channelEntanglementCost_nonneg` and `channelEntanglementCost_le_one_letter`. So the `sInf`/`sSup` objects are not junk-negative or unbounded. Explicit values such as `E_F(id₂) = 1` are not certified.
+
+## Literature and scope audit
+
+The frozen objects are the infimum of block-normalized entanglement of formation and its one-use channel counterpart for every $2\to2$ channel. Dong et al. claim the all-qubit-channel parallel formula via strong superadditivity across a cut with a distinguished qubit pair. Fang claims both parallel and adaptive sequential cost, with the same normalized-Choi formula. The parallel formula suffices here. Higher-dimensional channel costs and the adaptive claim are outside the frozen proposition. The local checked bridge assumes the external Choi inequalities.
+
+[Dong et al.](https://arxiv.org/abs/2611.40180) · [Fang](https://arxiv.org/abs/2612.03467)
+
+[Audit record](../attempts/quantum-reverse-shannon-non-catalytic/2026-12-05-sol-lit-audit.md)
 
 ## References
 

@@ -4,7 +4,7 @@ title: Cascade Rate-Distortion with Side Information at the Intermediate Node
 summary: A source is compressed in two hops with correlated side information only at the relay. A binary erasure example disproves the natural single-letter outer bound and has an exact tradeoff at the minimum first-link rate. The full rate region remains open.
 status: partially-solved
 formal_status: claimed-resolved
-formal_status_note: Independently audited binary erasure counterexample to the frozen outer-bound statement. Lean verification pending.
+formal_status_note: "In-repo unverified binary-erasure counterexample to the frozen cascade outer-bound equality, with an independently audited exact erasure corner. General cascade rate–distortion remains open."
 category: source-coding
 posed_by: Dinkar Vasudevan, Chao Tian, Suhas Diggavi; Paul Cuff, Han-I Su, Abbas El Gamal
 posed_year: 2006
@@ -93,6 +93,12 @@ converse bounds remains a central open problem in multiterminal rate-distortion 
   and replays the decoder with one additional erasure. This is the relay-only
   configuration left open by Tandon, Mohajer, and Poor (2011, Figure 2).
   See [the binary disproof and exact corner](../attempts/cascade-rate-distortion-side-info/2026-12-03-codex-attack-cascade.md).
+
+## Literature and scope audit
+
+The frozen implication asserts that all points in the stated single-letter outer bound are operationally achievable. The repository claim rules out one point using binary erasure side information, and a later in-repo construction identifies the exact corner for its erasure family. A conditional Lean reduction is evidence for the model match. The unconditional disproof and general region are separate outstanding results.
+
+[Audit record](../attempts/cascade-rate-distortion-side-info/2026-12-05-sol-lit-audit.md)
 
 ## References
 

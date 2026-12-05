@@ -10,7 +10,7 @@ tags: [entropy-inequalities, gaussian-optimality, information-bottleneck, brasca
 lean_module: InfoTheory.Problems.GaussianOptimalityMutualInformation
 lean_file: lean/InfoTheory/Problems/GaussianOptimalityMutualInformation.lean
 formal_status: statement-true
-formal_status_note: "Statement = beta x Corollary 16 (and Thm 11) of Liu–Courtade–Cuff–Verdú arXiv:1702.06260v3 with Y_j = X + Z_j, c_j = 1/beta, c_0 = 0: sup over Cov(X) ⪯ K of h(X) − Σ c_j h(Y_j) is attained by a Gaussian, for any c_j > 0 and non-degenerate Gaussian channels; checked 2026-11-28. No Lean proof for d ≥ 2 (d = 1 certified)"
+formal_status_note: "Published Gaussian extremality implies the frozen two-branch statement. Liu–Courtade–Cuff–Verdú, author v3 Corollary 16 and Theorem 11, apply with c_j = 1/beta and c_0 = 0. Centering converts the covariance constraint to the frozen second-moment constraint. Only the scalar subcase has local Lean coverage."
 ---
 
 ## Statement
@@ -31,7 +31,7 @@ Liu, Courtade, Cuff, and Verdú (2018) and Anantharam, Jog, and Nair (2022) embe
 ## What is known
 
 - **The formalized question is a known theorem (Liu–Courtade–Cuff–Verdú; found 2026-11-28).**
-  - *Their result.* arXiv:1702.06260v3, §VI-A. Corollary 16 concerns $F_0(P_X) = h(X) - \sum_j c_j h(Y_j) - c_0 \mathrm{Tr}[M\Sigma_X]$; Theorem 11 is the conditional version with an auxiliary $U$, from which Corollary 16 follows. Here each $c_j > 0$ and each $Q_{Y_j|X}$ is a non-degenerate Gaussian channel. For every $\Sigma \succeq 0$, $\sup_{\Sigma_X \preceq \Sigma} F_0$ is finite and, up to translation, uniquely attained by a Gaussian $P_X$. *(Independent second opinion 2026-11-28 agrees, including attainment and the absence of any commutativity hypothesis: `attempts/gaussian-optimality-mutual-information/2026-11-28-claude-opus-5-5-second-opinion.md`.)*
+  - *Their result.* arXiv:1702.06260v3, §VI-A. Corollary 16 concerns $F_0(P_X) = h(X) - \sum_j c_j h(Y_j) - c_0 \mathrm{Tr}[M\Sigma_X]$; Theorem 11 is the conditional version with an auxiliary $U$, from which Corollary 16 follows. Here each $c_j > 0$ and each $Q_{Y_j|X}$ is a non-degenerate Gaussian channel. In the nondegenerate setting with a positive-definite covariance upper bound, the supremum is attained by a Gaussian, uniquely up to translation. *(Independent second opinion 2026-11-28 agrees, including attainment and the absence of any commutativity hypothesis: `attempts/gaussian-optimality-mutual-information/2026-11-28-claude-opus-5-5-second-opinion.md`.)*
   - *Why it settles the Statement.* Take $Y_j = X + Z_j$, $c_j = 1/\beta$, $c_0 = 0$ and $\Sigma = K$. Then $\beta F_0$ is exactly the catalog functional. A centred maximizer meets the Lean second-moment constraint $E[XX^\top] \preceq K$. Every Lean-admissible $f$ has $\mathrm{Cov} \preceq K$, so it is feasible for Corollary 16. Hence the Lean `Statement` holds for every $\beta > 0$, not only $\beta \in (1,2)$.
   - *Details.* See `attempts/gaussian-optimality-mutual-information/2026-11-28-claude-opus-5-5-lccv-known-theorem.md`.
 - **Single-branch Gaussian Information Bottleneck (Chechik–Globerson–Tishby–Weiss, 2005; Geng–Nair, 2014):** For $\sup_{\mathrm{Cov}(f) \preceq K} (\beta h(f) - h(f * g_1))$ with $\beta \ge 1$ (and for $h(f * g_1) - h(f * g_2)$), Gaussian optimality is completely proved via Lieb's doubling method and channel-enhancement arguments (Weingarten–Steinberg–Shamai 2006; Liu–Viswanath 2007).
@@ -70,6 +70,14 @@ Liu, Courtade, Cuff, and Verdú (2018) and Anantharam, Jog, and Nair (2022) embe
     infrastructure exists. If the catalog wants an open multi-branch question here, it must be a
     functional outside LCCV's class, for example one with a positive-weight noisy term
     `+h(f * g)`. No such question was found posed in the literature.
+
+## Literature and scope audit
+
+Corollary 16 of the author version gives Gaussian attainment of the unconditional objective under a covariance upper bound for non-degenerate Gaussian channels. With two identity-plus-noise channels, positive-definite noises and $c_j=1/\beta$, multiplication by $\beta>0$ gives the frozen entropy functional. Any admissible second moment bound implies the covariance bound. Translation changes neither the input entropy nor either convolution entropy, so a maximizing Gaussian can be centered and is then admissible for the frozen second-moment constraint. A positive-definite bound permits a full-rank Gaussian, and a singular Gaussian has input differential entropy $-\infty$ while the noisy outputs have finite entropy. This covers every frozen $d\ge1$ and $1<\beta<2$, including noncommuting covariances. The theorem concerns this entropy objective. Additional non-Gaussian channel models or operational bottleneck characterizations require separate arguments.
+
+[Liu–Courtade–Cuff–Verdú, author v3](https://arxiv.org/pdf/1702.06260v3)
+
+[Audit record](../attempts/gaussian-optimality-mutual-information/2026-12-05-sol-lit-audit.md)
 
 ## References
 

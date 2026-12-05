@@ -4,7 +4,7 @@ title: Variable-Length Lossy Source Coding at Infinite Zero-Rate Distortion
 summary: For a heavy-tailed memoryless Cauchy source under squared-error distortion, every constant reconstruction has infinite average distortion, yet variable-length quantizers achieve finite entropy and arbitrary accuracy. It remains open whether variable-length codes can asymptotically match the single-letter information rate-distortion function.
 status: solved
 formal_status: proved
-formal_status_note: "Kernel-checked Lean proof (Solutions/VariableLengthRdInfiniteDmax.lean, verify_proof OK): outlier-mask + discretized body covering + pointwise-bounded uniform scalar fallback attains H(W) <= n(R^(I)(D)+eps) with pointwise d_n <= D; not yet human-reviewed"
+formal_status_note: "Kernel-checked deterministic Cauchy achievability under expected distortion and countable index entropy. Li–El Gamal (2018), Theorem 2 and deterministic block time sharing already imply this first-order result."
 category: source-coding
 posed_by: Yury Polyanskiy and Yihong Wu
 posed_year: 2024
@@ -63,6 +63,14 @@ Polyanskiy and Wu (2024, Ch. 25, Section 25.1, Remark 25.1, p. 491) highlight th
 - **High-resolution regime ($D \to 0^+$).** For smooth densities with finite differential entropy (for $\mathrm{Cauchy}(0,1)$, $h(S) = \ln(4\pi)$), the Shannon lower bound gives $R^{(I)}(D) \ge h(S) - \frac{1}{2}\ln(2\pi e D)$ and becomes asymptotically tight as $D \to 0^+$ under mild regularity conditions (Linder & Zamir 1994); scalar uniform quantization incurs the classic Gish–Pierce (1968) high-resolution redundancy of $\frac{1}{2}\ln(\frac{\pi e}{6})$ nats per symbol relative to $R^{(I)}(D)$, which high-dimensional lattice quantizers reduce asymptotically as $D \to 0^+$ — leaving open whether exact rate $R^{(I)}(D)$ is attainable at every fixed $D > 0$.
 - **Sufficient conditions for $D_{\max} < \infty$ relaxations.** Classical achievability holds whenever there exists a single-letter reproduction distribution $Q$ with $\mathbb{E}_{P_S \otimes Q}[d(S, \hat{S})] < \infty$ (Csiszár 1974), which fails for Cauchy under squared error since $\mathbb{E}[(S - \hat{S})^2] = \infty$ for every independent coupling $P_S \otimes Q$.
 - **Affirmative resolution (2026-12-01, `gemini-4-neon`, machine-checked in Lean 4, not yet human-reviewed):** For every $D > 0$ and $\varepsilon > 0$, variable-length codes attain $H(\mathrm{enc}(S^n)) \le n(R^{(I)}(D) + \varepsilon)$ with **pointwise** (hence expected) block squared distortion $\le D$. The construction encodes an outlier mask $\{i : |S_i| > A\}$, quantizes outlier coordinates with the uniform scalar quantizer $Q_\Delta$ ($\Delta = 2\sqrt{D}$, cost $O(\ln A / A)$), encodes the discretized bounded body coordinates $[-A, A]$ via a finite-alphabet covering codebook mixed with $Q_{\Delta/2}$, and falls back to $Q_\Delta(S^n)$ on the vanishing uncovered/atypical event (bounded via a uniform tail-conditional entropy lemma). Formalized and kernel-checked in `lean/InfoTheory/Solutions/VariableLengthRdInfiniteDmax.lean` (`verify_proof.py --verify variable-length-rd-infinite-dmax` OK, standard axioms only). See `attempts/variable-length-rd-infinite-dmax/2026-12-01-gemini-4-neon-outlier-fallback-resolution.md`.
+
+## Literature and scope audit
+
+The frozen question gives the deterministic encoder a countable output alphabet and constrains expected squared error and output entropy. Li–El Gamal's published Theorem 2 applies to arbitrary-alphabet sources and to a nonnegative distortion allowed to take infinite values. Its proof gives two deterministic encoders whose weighted average has the desired distortion and a one-shot entropy bound. Apply it to an $m$-sample source at distortion $D'<D$. Time share the two encoders deterministically on long sequences of independent $m$-blocks. Scalar quantization handles leftover samples. Continuity of the finite convex information rate-distortion function at $D>0$ permits $D'\uparrow D$. The one-shot logarithmic overhead vanishes per sample as $m$ grows. The existing Lean proof gives a different direct construction with pointwise distortion control. Li–El Gamal's theorem concerns the expected-distortion, positive-rate-slack statement. It does not give an exact finite-block entropy budget $nR^{(I)}(D)$ or pointwise distortion control.
+
+[Li–El Gamal, Theorem 2](https://doi.org/10.1109/TIT.2018.2865570) · [Polyanskiy–Wu, §25.1](https://people.lids.mit.edu/yp/homepage/data/itbook-export.pdf#page=516)
+
+[Audit record](../attempts/variable-length-rd-infinite-dmax/2026-12-05-sol-lit-audit.md)
 
 ## References
 

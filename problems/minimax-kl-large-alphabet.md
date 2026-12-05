@@ -4,7 +4,7 @@ title: Exact Leading Constant of Minimax KL Risk for Large-Alphabet Distribution
 summary: Lean disproves asymptotic optimality of the two-offset count family at alphabet size twice the sample size. An earlier mathematical attempt gives a scalar Poisson formula for the general limiting risk.
 status: partially-solved
 formal_status: disproved
-formal_status_note: "Lean verifies a proportional-risk gap at alpha=2. In nats, the unrestricted limsup is at most 0.551 and the two-offset liminf along sample sizes divisible by six is at least 0.556."
+formal_status_note: "Lean disproves asymptotic minimaxity of the frozen two-offset family at k/n=2. It gives unrestricted limsup ≤0.551 nats and restricted liminf ≥0.556 nats on n divisible by six. The unrestricted proportional-alphabet limit remains open."
 category: statistical-info-theory
 posed_by: Dietrich Braess and Thomas Sauer; Sudeep Kamath, Alon Orlitsky, Dheeraj Pichapati, and Ananda Theertha Suresh
 posed_year: 2004
@@ -73,17 +73,25 @@ does not determine the limiting risk.
 - **Verified disproof.** At $\alpha=2$ and along $n=6m$, a count estimator outside the frozen family gives the unrestricted upper bound $0.551+o(1)$ nats. A point-mass test and a uniform-support test give the restricted lower bound $0.556$ nats for all large $m$. The general leading-constant calculation is treated in the mathematical Poisson variational attempt. [Lean disproof](https://github.com/gokhanmergen/agentic-information-theory/blob/main/lean/InfoTheory/Solutions/MinimaxKlLargeAlphabet.lean).
 
 - **Provenance (2026-11-28): no source found.** We found no paper that asks whether the
-  two-parameter Braess–Sauer family is asymptotically minimax for `k/n → α`. The formal question
+  two-offset count family is asymptotically minimax for `k/n → α`. The formal question
   is probably a catalog formulation (the "never actually posed" defect type). The headline
   question, the value of `c(α)`, is natural but also lacks a located source.
 
-- **Adversarial check (2026-11-27): Statement is faithful.** Every Braess–Sauer estimator has full support, so all KL values are finite. The family is a subset of the full-support estimators that `minimaxKLRisk` ranges over. So `minimaxKLRisk ≤ braessSauerKLRisk` always holds, and `Statement` asks for the reverse inequality up to `o(1)` when `k = max 2 ⌊αn⌋`. Bits vs nats does not matter for an `o(1)` question. The December 1 attempt gives an analytical disproof of that proposition.
+- **Adversarial check (2026-11-27): the frozen two-offset problem is well-posed.** Every admissible two-offset estimator has full support, so all KL values are finite. The family is a subset of the full-support estimators that `minimaxKLRisk` ranges over. So `minimaxKLRisk ≤ braessSauerKLRisk` always holds, and `Statement` asks for the reverse inequality up to `o(1)` when `k = max 2 ⌊αn⌋`. Bits vs nats does not matter for an `o(1)` question. The December 1 attempt gives an analytical disproof of that proposition.
 - **Certificate** `lean/InfoTheory/Known/Certificates/MinimaxKlLargeAlphabet.lean` (kernel-checked, standard axioms only). For every `k ≥ 1` it proves:
   - both risks are reals in `[0, log₂(n+k)]` (`minimaxKLRisk_nonneg`, `braessSauerKLRisk_le_log2`);
   - the Laplace estimator belongs to the family (`laplaceEst_isBraessSauer`);
   - `minimaxKLRisk ≤ braessSauerKLRisk`;
   - **regression** for `n = 0`: both risks equal `log₂ k`, the classical value `min_Q max_P D(P‖Q)` (`minimaxKLRisk_zero_samples`, `braessSauerKLRisk_zero_samples`).
 - Not certified: the `(k-1)/(2n)` and `log(k/n)` asymptotics.
+
+## Literature and scope audit
+
+The frozen family has raw weight $\beta_0$ at count zero and $r+\beta_1$ at every positive count $r$. The published binary Braess–Sauer rule has count-dependent corrections, so the Lean disproof concerns a particular two-offset extrapolation. It neither rules out a richer count-dependent family nor determines the cap-free proportional-alphabet minimax limit. The restriction to full-support estimate distributions causes no change in the finite minimax value, since a zero estimate on any history gives infinite worst-case forward KL risk. The full Braess–Sauer journal text was unavailable. The earlier audit consulted the authors’ Oberwolfach report and the published COLT exposition.
+
+[Braess–Sauer, journal record](https://doi.org/10.1016/j.jat.2004.04.010)
+
+[Audit record](../attempts/minimax-kl-large-alphabet/2026-12-05-sol-lit-audit.md)
 
 ## References
 

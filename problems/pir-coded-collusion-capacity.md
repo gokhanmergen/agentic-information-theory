@@ -4,7 +4,7 @@ title: Capacity of T-Colluding Private Information Retrieval from MDS-Coded Data
 summary: A user retrieves one file from N servers storing coded data (any K servers can rebuild it), hiding which file from any T colluding servers. With many files, is the best download efficiency exactly 1 − (K+T−1)/N? This is known for K = 1 or T = 1.
 status: partially-solved
 formal_status: proved
-formal_status_note: "Kernel-checked Lean proof (Solutions/PirCodedCollusionCapacity.lean, verify_proof OK): unconditional C(N,K,T,M) ≤ 1 - (K+T-1)/N + KT/(NM) + star-product achievability settle C_∞(N,K,T) = 1 - (K+T-1)/N; not yet human-reviewed"
+formal_status_note: "Lean proves the frozen many-file limit for one-round zero-error MDS-TPIR with fixed answer alphabets. The unrestricted nonlinear two-file (4,2,2,2) gap remains between 3/5 and Sun–Jafar’s 8/13."
 category: network-coding
 posed_by: Ragnar Freij-Hollanti, Oliver W. Gnilke, Camilla Hollanti, and David A. Karpuk; Hua Sun and Syed A. Jafar
 posed_year: 2017
@@ -57,7 +57,7 @@ Combining MDS-coded storage ($K > 1$) with server collusion ($T > 1$)—known as
   Literature check (2026-11): R. Sun and Y. Zhang, arXiv:2610.37412 (Oct 2026), settle the
   capacity of MDS-coded PIR with colluding, robust, and Byzantine servers. For general `K, T`
   this covers only *linear, full support-rank* schemes; it removes the restrictions only when
-  `K = 1` or `T = 1`. So the general (nonlinear) asymptotic conjecture is still open.
+  `K = 1` or `T = 1`. The separate local result above proves the asymptotic identity in the frozen fixed-alphabet model, even with nonlinear answers.
 - **Certificate** (`Known/Certificates/PirCodedCollusionCapacity.lean`):
   - Vandermonde matrices give `[N, K]` MDS generators, in the exact `IsMDSGenerator` sense,
     for every `K ≤ N`;
@@ -67,6 +67,14 @@ Combining MDS-coded storage ($K > 1$) with server collusion ($T > 1$)—known as
   - the `sInf` defining `C_∞` is over a nonempty set bounded below, and `0 ≤ C_∞ ≤ 1`.
 - **Not certified:** the Sun–Jafar and Banawan–Ulukus formulas, star-product achievability,
   and the `(4,2,2,2)` rate `3/5`.
+
+## Literature and scope audit
+
+The verified asymptotic limit uses nonadaptive queries, a finite uniform private seed, zero error, fixed answer alphabets and linear MDS storage. Server answer maps can be nonlinear and asymmetric. The exact Shannon LP independently reproduces the published $8/13$ upper bound for $(N,K,T,M)=(4,2,2,2)$ from Sun–Jafar, Theorem 4. Their $3/5$ construction is the lower bound. Expected-length, vanishing-error, or interactive model extensions require their own argument. The December 3 in-repo attempt gives a vanishing-error and expected-download extension under its stated nonadaptive secure-storage model and adversary assumptions.
+
+[Sun–Jafar, author-hosted version](https://escholarship.org/uc/item/39b4z1qn)
+
+[Audit record](../attempts/pir-coded-collusion-capacity/2026-12-05-sol-lit-audit.md)
 
 ## References
 

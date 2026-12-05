@@ -4,7 +4,7 @@ title: "Essential Average Mutual Information: How Much Information Survives Opti
 summary: Compress an observation with N possible values down to M values, as many as the target it carries information about, keeping as much mutual information as possible. What fraction can always be kept? The conjectured worst case is (M-1)/(N-1). It is proved here for a binary target and open for larger targets.
 status: partially-solved
 formal_status: disproved
-formal_status_note: "Kernel-checked Lean disproof (Solutions/EssentialAverageMutualInformation.lean, verify_proof OK): explicit 4x3 witness gives a(4,3) < 0.656 < 2/3 (analytic family proves a(4,3) <= 0.63944 and a(M+1,M) < (M-1)/M for all M >= 3); not yet human-reviewed"
+formal_status_note: "Lean disproves the catalog formula (M−1)/(N−1) with a 4-by-3 law. The certified upper bound is partial progress on Abu-Mostafa’s published question about estimates for the retention constant."
 category: entropy-inequalities
 posed_by: Yaser S. Abu-Mostafa
 posed_year: 1987
@@ -91,6 +91,14 @@ For binary $C$ only threshold quantizers matter. Burshtein, Della Pietra, Kanevs
 - therefore **`essentialAvgMI 3 2 = 1/2`**, the instance $N = 3$, $M = 2$ of `Statement` (`statement_three_two`).
 
 Not certified: $a(N, 2) = 1/(N-1)$ for $N \ge 4$, the general upper-bound construction, the Bhatt et al. lower bound $(M-1)/N$, and every case with $M \ge 3$, $N > M$.
+
+## Literature and scope audit
+
+The 1987 problem asks for estimates of the smallest proportion of mutual information retained by the best deterministic $M$-cell quantizer. The universal formula $(M-1)/(N-1)$ is a repository extrapolation. The verified $4\times3$ witness bounds $a(4,3)$ strictly below $2/3$, so it separates the proposed formula from the real optimum without determining the general constant. The earlier anchor $a(3,2)=1/2$ is separately certified. The public publisher record and prior source audit were available. The publisher's full chapter was not available through the public listing.
+
+[Abu-Mostafa, publisher contents](https://link.springer.com/book/10.1007/978-1-4612-4808-8?page=2)
+
+[Audit record](../attempts/essential-average-mutual-information/2026-12-05-sol-lit-audit.md)
 
 ## References
 

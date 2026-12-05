@@ -4,7 +4,7 @@ title: Discrete Entropy Power Inequality on the Integers
 summary: Tao conjectured that sums of independent integer-valued variables with large entropy gain entropy at least as fast as matching Gaussian sums, up to a vanishing error. Tao proved the two-copy case. A 2026 preprint by Ziran Liu claims the bound at every fixed order.
 status: attempted
 formal_status: claimed-resolved
-formal_status_note: "Liu arXiv:2609.00399v1 claims every fixed order for finitely supported inputs. Entropy convergence under conditioning extends that theorem to the countable finite-entropy inputs in the frozen statement. The argument has no Lean certificate."
+formal_status_note: "External Liu preprint claims the high-entropy increment for every fixed convolution order on finitely supported inputs. The in-repo conditioning argument extends it to the frozen countable finite-entropy case. No full local Lean proof."
 category: entropy-inequalities
 posed_by: Terence Tao; Peter Harremoës and Christophe Vignat; Mokshay Madiman
 posed_year: 2010
@@ -42,6 +42,14 @@ Shannon's continuous Entropy Power Inequality (EPI) asserts that $e^{2h(X+Y)} \g
 - **Binomial / Poisson regimes (Harremoës–Vignat, 2003; Johnson–Yu, 2010):** Exact discrete EPIs hold for restricted families such as binomial sums and ultra-log-concave (ULC) distributions.
 - **General integer distributions (claimed resolution).** Liu's Theorem 1.2 (arXiv:2609.00399v1, August 2026) gives the conjectured increment for each fixed $n$ with a threshold uniform over all finitely supported laws on torsion-free abelian groups. Conditioning on growing finite intervals yields convergence of the input and convolution entropies for every finite-entropy integer law. The [scheduled attempt](../attempts/discrete-entropy-power-inequality/2026-12-02-codex-scheduled.md) proves this passage and gives a quantitative entropy threshold using Liu's hybrid monotonicity theorem. The result awaits Lean certification.
 - *(The Woo–Madiman, Bobkov–Marsiglietti–Melbourne and Harremoës–Vignat bullets were not re-checked in the 2026-11-28 sweep.)*
+
+## Literature and scope audit
+
+The frozen threshold may depend on the fixed order and tolerance but is uniform over the law, including countable integer support with the specified finite entropies. Liu’s Theorem 1.2 gives the fixed-order result for finite support on torsion-free abelian groups. The in-repo truncation argument uses convergence of the input and fixed-order convolution entropies under conditioning to handle the extra countable-support quantifier. It does not establish a simultaneous rate uniform over all convolution orders.
+
+[Liu v1](https://arxiv.org/abs/2609.00399v1)
+
+[Audit record](../attempts/discrete-entropy-power-inequality/2026-12-05-sol-lit-audit.md)
 
 ## References
 

@@ -4,7 +4,7 @@ title: Characterize the Entropy Region for Four or More Random Variables
 summary: Which combinations of joint entropies can a collection of random variables have? For four or more variables no explicit description is known. A 2026 Lean-checked proof, not yet human-reviewed, shows the four-variable region cannot even be described by polynomial inequalities.
 status: partially-solved
 formal_status: disproved
-formal_status_note: "kernel-checked: the 4-variable almost-entropic cone is NOT semialgebraic (GPT-6/Codex via lefttosolve PR #34235, ported and re-verified here); also answers the Gómez–Mejía–Montoya essential-conditionality question; explicit characterization of the region still open; not human-reviewed"
+formal_status_note: "Lean ports the upstream Yohsuke Takahashi and Left to Solve team four-variable non-semialgebraicity proof, PR #34235, and checks the model bridge. General characterization of the almost-entropic cone remains open."
 category: entropy-inequalities
 posed_by: Zhang and Yeung (explicitly); implicit in Pippenger
 posed_year: 1998
@@ -63,6 +63,14 @@ independence axioms.
   characterization) and consequences for secret sharing rates are well developed; the
   *explicit* characterization is open even for $n = 4$, and it is open whether
   membership in $\bar{\Gamma}^*_4$ is decidable.
+
+## Literature and scope audit
+
+The frozen proposition is real-coefficient semialgebraicity of the four-variable almost-entropic cone. Its disproof invokes the upstream theorem from Yohsuke Takahashi and the Left to Solve team, merged November 28, and transfers it across the coordinate and semialgebraicity conventions. It rules out finite semialgebraic descriptions, while a general characterization of the cone remains open. Mejía–Montoya’s withdrawn preprint is historical context. The later Gómez–Mejía–Montoya paper is a separate published contribution. Its detailed theorem numbering was not independently checked in this audit.
+
+[Upstream PR #34235](https://github.com/lefttosolve2/open-math-agents/pull/34235) · [Gómez–Mejía–Montoya, published record](https://www.inderscience.com/info/inarticle.php?artid=81456)
+
+[Audit record](../attempts/entropy-region/2026-12-05-sol-lit-audit.md)
 
 ## References
 

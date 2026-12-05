@@ -2,13 +2,15 @@
 id: timing-channel-general-queue
 title: Feedback Capacity Gain of the General Single-Server Queue Timing Channel
 summary: Information can be sent through the timing of packets entering a queue. For non-exponential random service times, does feeding back departure times strictly increase capacity? This Anantharam–Verdú conjecture is proved for bounded service times and open for unbounded ones.
-status: attempted
+status: partially-solved
 category: channel-capacity
 posed_by: Venkat Anantharam and Sergio Verdú
 posed_year: 1996
 tags: [channel-capacity, timing-channel, queueing-theory, feedback]
 lean_module: InfoTheory.Problems.TimingChannelGeneralQueue
 lean_file: lean/InfoTheory/Problems/TimingChannelGeneralQueue.lean
+formal_status: disproved
+formal_status_note: "Lean disproves the frozen density-only feedback objective with a shifted exponential. The shift also refutes the broad published operational conjecture, which allows general waiting laws. The continuous-density subclass remains open."
 ---
 
 ## Statement
@@ -20,7 +22,7 @@ Let $C(f_S, \lambda)$ denote the Shannon capacity (in nats per unit time) withou
 $$C(f_S, \lambda) \;\le\; C_{\mathrm{fb}}(f_S, \lambda) \;=\; \lambda \cdot \sup_{\substack{W \ge 0 \\ \mathbb{E}[W] \le \frac{1}{\lambda} - \frac{1}{\mu}}} I(W; W + S),$$
 with equality $C(f_S, \lambda) = C_{\mathrm{fb}}(f_S, \lambda) = \lambda \ln(\mu/\lambda)$ when $S \sim \mathrm{Exp}(\mu)$ is exponentially distributed.
 
-**Conjecture (Anantharam–Verdú Feedback Conjecture, 1996).** For every continuous positive service-time density $f_S$ of finite mean $1/\mu$ that is **not** exponential, and every arrival rate $\lambda \in (0, \mu)$, full causal feedback strictly increases the FIFO timing-channel capacity:
+**Continuous-density question motivated by the Anantharam–Verdú conjecture.** For every continuous positive service-time density $f_S$ of finite mean $1/\mu$ that is **not** exponential, and every arrival rate $\lambda \in (0, \mu)$, full causal feedback strictly increases the FIFO timing-channel capacity:
 $$C(f_S, \lambda) \;<\; C_{\mathrm{fb}}(f_S, \lambda).$$
 
 > **Statement-fix (2026-11-27).** (1) The previous Lean no-feedback capacity constrained the *arrival* epochs to $[0, n/\lambda]$ instead of the expected *last departure* $\mathbb{E}[D_n] \le n/\lambda$. Under that relaxation an encoder can signal at any lower output rate $\lambda' < \lambda$ on part of the window and release the remaining packets at time $n/\lambda$ (they depart after the window and cost nothing), so the defined quantity is at least $\sup_{\lambda' \le \lambda} C(\lambda')$; since $C_{\mathrm{fb}}(f_S, \lambda) \to 0$ as $\lambda \uparrow \mu$ while $\sup_{\lambda' \le \lambda} C(\lambda')$ stays bounded away from $0$, the old statement was false as written for every service law (`[sketch]`). The code definition now uses the Anantharam–Verdú constraint $\mathbb{E}[D_n] \le n/\lambda$ (a Lebesgue `lintegral`, junk-free). (2) The exclusion changed from shifted exponential to `IsExponential`. A later review found that the packet-index shift transfers codes exactly and that the Lean density structure lacks the continuity assumption in the prose. See the result below.
@@ -59,6 +61,14 @@ For any non-exponential service time $S$ ($\cdot/G/1$ queue), however, the exact
   · [Lean disproof](https://github.com/gokhanmergen/agentic-information-theory/blob/main/lean/InfoTheory/Solutions/TimingChannelGeneralQueue.lean).
 
 - **Unbounded service (2026-12-03, unrefereed):** Strict operational feedback gain holds at every admissible rate for nonexponential gamma and Weibull service and for finite gamma sums with total shape greater than one. It also holds for finite nontrivial hyperexponential service at sufficiently low rates. Discrete and continuous examples refute the proposed equality of entropy suprema in Sahasranand–Tchamkerten's arXiv v2 Theorem 3. [Attempt](https://github.com/gokhanmergen/agentic-information-theory/blob/main/attempts/timing-channel-general-queue/2026-12-03-codex-attack-queue-feedback.md).
+
+## Literature and scope audit
+
+The published FIFO model allows nonnegative i.i.d. service laws. Its full-feedback expression optimizes over arbitrary idling laws, including laws with atoms. The frozen feedback objective optimizes over idling densities only, while the narrower question in the Markdown requires service density continuous throughout $(0,\infty)$. The shifted exponential is absolutely continuous with a jump at the shift. The packet-index shift transfers the broad operational no-feedback and full-feedback quantities, at $\lambda_0=(1/\lambda-c)^{-1}$, including atomic idling laws. Starting from exponential service therefore refutes the broad conjecture as stated, and the separate Lean theorem disproves the density-only frozen strict inequality. The shifted example falls outside the continuous-density subclass.
+
+[Anantharam–Verdú, journal text](https://people.eecs.berkeley.edu/~ananth/1996-1998/Sergio/BTQ96.pdf) · [Sahasranand–Tchamkerten, author v2](https://arxiv.org/html/2309.14145v2)
+
+[Audit record](../attempts/timing-channel-general-queue/2026-12-05-sol-lit-audit.md)
 
 ## References
 

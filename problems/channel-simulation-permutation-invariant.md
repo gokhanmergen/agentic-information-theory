@@ -4,7 +4,7 @@ title: Channel Simulation Without Common Randomness Under Permutation-Invariant 
 summary: Without shared randomness between sender and receiver, simulating a memoryless channel in total variation requires Wyner's common information rate rather than mutual information. Does mutual information suffice if accuracy is tested only on permutation-invariant events?
 status: solved
 formal_status: proved
-formal_status_note: "Kernel-checked Lean proof (Solutions/ChannelSimulationPermutationInvariant.lean, verify_proof OK): exact local joint-type sampling + combinatorial type-covering achieves perm.-inv. TV -> 0 at all R > I(A;B) without common randomness; not yet human-reviewed"
+formal_status_note: "Kernel-checked direct type construction for every R > I(A;B). Cuff (2013), Theorem II.1 plus Carathéodory on joint-type laws already imply the strict-rate result. A literal floor(2^(nI)) budget can fail."
 category: source-coding
 posed_by: Yury Polyanskiy and Yihong Wu
 posed_year: 2024
@@ -51,6 +51,16 @@ On the other hand, if one restricts attention to **empirical distributions** (ty
   - *Channel simulation with common randomness* (Cuff 2013): full TV convergence $\mathrm{TV}(Q_{A^n B^n}, P_{AB}^{\otimes n}) \to 0$ is achievable at $R > I(A; B)$ when shared randomness of rate $R_0 > H(B \mid A)$ (or more tightly, the Cuff rate region) is available.
   - Note that the permutation-invariant TV distance equals $\mathrm{TV}(\mathrm{Law}_Q(\hat{P}_{A^n B^n}),\, \mathrm{Law}_P(\hat{P}_{A^n B^n}))$, which is strictly stronger than convergence in probability of $\hat{P}_{A^n B^n}$ to $P_{AB}$ because it tests fluctuations of the empirical type at the $O(1/\sqrt{n})$ central-limit scale.
 - **Affirmative resolution (2026-12-01, `gemini-4-neon`, machine-checked in Lean 4, not yet human-reviewed):** Every rate $R > I(A; B)$ achieves $\sup_{F \text{ perm.-inv.}} |Q_{A^n B^n}(F) - P_{AB}^{\otimes n}(F)| \le \varepsilon$ without common randomness (using a deterministic decoder and local stochastic encoder). Alice samples a target joint type $t_{AB}$ from the exact conditional law given $\mathrm{type}(A^n)$ and maps into a deterministic type-covering codebook (guaranteed by a doubly-exponential finite combinatorial covering bound for all typical joint types $t_{AB}$), ensuring $Q(\mathrm{type} = t_{AB}) \ge P^{\otimes n}(\mathrm{type} = t_{AB})$ for every typical $t_{AB}$. Formalized and kernel-checked in `lean/InfoTheory/Solutions/ChannelSimulationPermutationInvariant.lean` (`verify_proof.py --verify channel-simulation-permutation-invariant` OK, standard axioms only). See `attempts/channel-simulation-permutation-invariant/2026-12-01-gemini-4-neon-type-covering-resolution.md`.
+
+## Literature and scope audit
+
+The frozen proposition asks for all sufficiently large blocklengths at every strict rate $R>I(A;B)$, with no shared seed and only events invariant under the same permutation on both sequences. Such events are exactly unions of joint types. Apply Cuff's Theorem II.1 with auxiliary $B$ at an intermediate rate and sufficient shared randomness. The joint-type law is a mixture of the seed-conditioned laws. By Carathéodory it needs at most the number of joint types, which is polynomial in blocklength. The sender privately samples this smaller seed and includes it with the original message at $o(n)$ additional bits. This proves the strict-rate claim as a consequence of published prior art. The local formalization uses a direct type-covering argument.
+
+At the exact budget $\lfloor 2^{n I(A;B)}\rfloor$, take $B=A$ with a nonuniform Bernoulli input. The invariant equality test requires essentially lossless recovery. For any stochastic encoder and decoder the sum of success probabilities conditional on each input is at most the message count. Thus success is at most the mass of the most probable strings of that cardinality. The nonzero variance of the single-letter surprisal and the central limit theorem prevent this mass from tending to one at the exact budget. The infimum achievable rate is still $I(A;B)$. The published book's public listing identifies §25.2*. The problem wording was compared to the 2024 author version.
+
+[Cuff, Theorem II.1](https://arxiv.org/pdf/1208.4415) · [Polyanskiy–Wu, §25.2*](https://people.lids.mit.edu/yp/homepage/data/itbook-export.pdf#page=527)
+
+[Audit record](../attempts/channel-simulation-permutation-invariant/2026-12-05-sol-lit-audit.md)
 
 ## References
 

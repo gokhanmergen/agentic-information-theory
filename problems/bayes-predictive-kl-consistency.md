@@ -4,7 +4,7 @@ title: Are Bayes Predictive Densities Consistent in Relative Entropy?
 summary: Lean verifies a countable counterexample to Barron’s expected predictive KL consistency question. The prior has KL support and the finite one-step risks grow without bound along selected deterministic sample sizes.
 status: solved
 formal_status: disproved
-formal_status_note: "Lean verifies a countable truth and prior with KL support and expected predictive KL risk at least 3(j+1)/2 nats at deterministic sample sizes tending to infinity."
+formal_status_note: "Lean verifies a countable counterexample to Barron’s expected one-step KL question under KL support. The Cesàro mean result and other modes of convergence have separate quantifiers."
 category: statistical-info-theory
 posed_by: Andrew R. Barron
 posed_year: 1987
@@ -83,6 +83,14 @@ The statement asks that `HasKLSupport` imply `Tendsto (bayesRisk P₀ w Q) atTop
 - `tsum_bayesRisk_le_of_atom`, `tendsto_of_atom`: if $P_0 = Q_k$ with $w(k) > 0$, then $\sum_n \mathbb{E} D(P_0 \| \hat p_n) \le \log (1/w(k))$, and the conclusion of `Statement` holds.
 
 The solution module verifies the expected-risk disproof and the stronger quantitative sequence of risk spikes. [Lean disproof](https://github.com/gokhanmergen/agentic-information-theory/blob/main/lean/InfoTheory/Solutions/BayesPredictiveKlConsistency.lean).
+
+## Literature and scope audit
+
+Barron’s question concerns the expectation of forward KL from the truth to the one-step Bayesian predictive density. The frozen proposition asks for convergence of exactly this expected risk, with a countable truth and a countable KL-supporting prior. A counterexample in this subclass suffices for a negative answer to the general existence question. The certified spikes along deterministic sample sizes coexist with Barron’s vanishing Cesàro mean. This scope check does not change the solved status.
+
+[Barron, author-hosted chapter](https://www.stat.yale.edu/~arb4/publications_files/are%20bayes%20rules%20consistent%20in%20information.pdf)
+
+[Audit record](../attempts/bayes-predictive-kl-consistency/2026-12-05-sol-lit-audit.md)
 
 ## References
 

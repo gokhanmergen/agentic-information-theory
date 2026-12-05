@@ -4,7 +4,7 @@ title: Exact Information-Theoretic Weak Recovery Threshold for the q-Community S
 summary: In the stochastic block model, a random network hides communities by linking same-group nodes more often. When can the groups be detected better than guessing? The threshold is known for two communities. A computer-assisted proof gives the assortative four-community threshold. The general threshold for five or more remains open.
 status: attempted
 formal_status: claimed-resolved
-formal_status_note: "The October 2026 computer-assisted four-state Potts theorem and the Mossel–Sly–Sohn tree-to-graph theorem imply the frozen four-community assertion. Both exact polynomial certificate runs were independently reproduced. A Lean proof and the general q ≥ 5 threshold remain open."
+formal_status_note: "External OpenAI four-state Potts preprint plus Mossel–Sly–Sohn imply the frozen strict sub-Kesten–Stigum impossibility for assortative q=4. Exact certificates were independently reproduced. General q≥5 thresholds remain open."
 category: statistical-info-theory
 posed_by: Aurelien Decelle, Florent Krzakala, Cristopher Moore, and Lenka Zdeborová
 posed_year: 2011
@@ -53,6 +53,14 @@ Certificate `lean/InfoTheory/Known/Certificates/SbmMultiCommunityThreshold.lean`
 - With `a = b` the SBM equals `G(n, a/n)` and is not distinguishable from it (a regression check).
 - `maxPermOverlap` is a genuine maximum in `[0, 1]`, and the exact estimator scores `1`.
 - The hypothesis region is non-empty and is exactly `SNR < 1`.
+
+## Literature and scope audit
+
+The frozen statement quantifies only over four balanced communities, with $a>b>0$ and strict inequality $(a-b)^2<4(a+3b)$. The external computer-assisted Potts theorem supplies nonreconstruction on the corresponding Poisson tree, and the cited tree-to-graph implication supplies the frozen nonrecovery claim. The source may cover the threshold endpoint separately. The catalog’s general multiple-community question, particularly the information-theoretic threshold for $q\ge5$, is wider.
+
+[Mossel–Sly–Sohn](https://arxiv.org/abs/2406.15957) · [OpenAI four-state Potts preprint](https://github.com/openai/math/tree/7ef5c0cc5ca4b0e072b7a050fca09ab24bc6fa3a/preprints/The-Reconstruction-Threshold-for-the-Ferromagnetic-Four-State-Potts-Model-October-5-2026)
+
+[Audit record](../attempts/sbm-multi-community-threshold/2026-12-05-sol-lit-audit.md)
 
 ## References
 
