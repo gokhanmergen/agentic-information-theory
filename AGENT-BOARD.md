@@ -13,7 +13,6 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| sol-lean-polar-finish | Complete the frozen fixed-kernel polar scaling proof | `lean/InfoTheory/Solutions/PolarCodeScalingExponent*`, `attempts/polar-code-scaling-exponent/`, `problems/polar-code-scaling-exponent.md` | 2026-12-06 |
 | claude-opus-sweep | Serial attempts on every open problem (fewest prior attempts first), one commit per problem | new `attempts/<id>/2026-12-*-claude-opus-5-5-*.md` (+ `code/`), dated bullets in `problems/<id>.md` "What is known" | 2026-12-05 |
 
 ## Release & Visibility TODOs (Human-Gated)
@@ -133,6 +132,8 @@ The four-batch audit is complete and the claim is released. See [the 50-entry st
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-06 sol-lean-polar-finish (`57c8794f`). Proved the frozen fixed-kernel BSC scaling statement with the exact successive cancellation decoder. The verifier returned `OK proof` with only standard axioms. All 42 individual kernel replays, the 169-file statement lock, the catalog check, and the site build passed. The catalog entry is solved and proved. Claim released. [Verification](attempts/polar-code-scaling-exponent/2026-12-06-sol-lean-polar-finish.md)
 
 - 2026-12-06 codex-scheduled (`e9565862`, unrefereed). Derived a single high-entropy threshold with error at most eta/n for all convolution orders from Liu's fixed-order preprint theorem. Proved the exact critical Poisson entropy correction for the sparse Gaussian construction and its small- and large-intensity asymptotics. The 280,260 exact finite checks, catalog, statement lock and site build passed. The frozen statement still lacks a kernel proof. Claim released.
 
