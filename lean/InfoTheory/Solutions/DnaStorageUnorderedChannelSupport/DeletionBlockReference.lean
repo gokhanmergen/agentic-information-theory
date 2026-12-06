@@ -104,8 +104,44 @@ theorem exists_taggedBlock_restriction (d : ℝ) (hd₀ : 0 < d) (hd₁ : d < 1)
     ring
   simpa only [he] using hdom y
 
+/-- Restrict independent full-block traces with slack proportional to an
+external normalization. The discarded mass has that normalization even
+when the block tuple is empty. -/
+theorem exists_taggedBlock_restriction_with_slack (d : ℝ) (hd₀ : 0 < d) (hd₁ : d < 1)
+    {η ξ : ℝ} (hη : 0 < η) (hξ : 0 < ξ) :
+    ∃ (b : ℕ) (Q : ProbDist (Trace b)) (c : ℝ), 0 < b ∧ 0 < c ∧
+      ∀ {I : Type} [Fintype I] [DecidableEq I] (N : ℝ) (hN : (Fintype.card I : ℝ) ≤ N)
+        (x : I → Fin b → Bool), ∃ G : (I → Trace b) → ℝ,
+        (∀ y, 0 ≤ G y ∧ G y ≤ ∏ i, (deletionDMC d hd₀.le hd₁.le b).trans (x i) (y i)) ∧
+        (∀ y, G y ≤
+          Real.exp ((Fintype.card I : ℝ) * b * (binaryDeletionCapacity d + η) * Real.log 2 + ξ * N) *
+            ∏ i, Q.pmf (y i)) ∧
+        (∑ y, ((∏ i, (deletionDMC d hd₀.le hd₁.le b).trans (x i) (y i)) - G y)) ≤
+          Real.exp (-c * N) := by
+  obtain ⟨b, Q, hb, hQ, hmean⟩ := exists_deletionBlock_reference d hd₀ hd₁ hη
+  let W := deletionDMC d hd₀.le hd₁.le b
+  let score (x : Fin b → Bool) (y : Trace b) :=
+    Real.log (W.trans x y / Q.pmf y) - ∑ z, W.trans x z * Real.log (W.trans x z / Q.pmf z)
+  obtain ⟨U, hU⟩ := (Set.finite_range (fun p : (Fin b → Bool) × Trace b => |score p.1 p.2|)).bddAbove
+  let B := max 1 U
+  have hB : 0 < B := (show (0 : ℝ) < 1 by norm_num).trans_le (le_max_left _ _)
+  let c := min B⁻¹ (ξ / (2 * B ^ 2)) * ξ / 2
+  have hc : 0 < c := by dsimp [c]; positivity
+  refine ⟨b, Q, c, hb, hc, fun {I} _ _ N hN x => ?_⟩
+  let P (i : I) : ProbDist (Trace b) := ⟨W.trans (x i), W.nonneg (x i), W.sum_one (x i)⟩
+  have hscore (i : I) (y : Trace b) : |score (x i) y| ≤ B :=
+    (hU ⟨(x i, y), rfl⟩).trans (le_max_right _ _)
+  have hs : (∑ i : I, ∑ y, (P i).pmf y * Real.log ((P i).pmf y / Q.pmf y)) ≤
+      (Fintype.card I : ℝ) * b * (binaryDeletionCapacity d + η) * Real.log 2 := by
+    calc
+      _ ≤ ∑ _i : I, (b : ℝ) * (binaryDeletionCapacity d + η) * Real.log 2 :=
+        Finset.sum_le_sum fun i _ => hmean (x i)
+      _ = _ := by simp [mul_assoc]
+  exact product_restriction_exp_bound P (fun _ => Q) (fun _ => hQ) hB hN hξ hscore hs
+
 run_cmd do
-  for decl in [``deletionDMC_reachable, ``exists_deletionBlock_reference, ``exists_taggedBlock_restriction] do
+  for decl in [``deletionDMC_reachable, ``exists_deletionBlock_reference, ``exists_taggedBlock_restriction,
+      ``exists_taggedBlock_restriction_with_slack] do
     let extra := (← Lean.collectAxioms decl).filter
       fun ax => !#[``propext, ``Classical.choice, ``Quot.sound].contains ax
     unless extra.isEmpty do

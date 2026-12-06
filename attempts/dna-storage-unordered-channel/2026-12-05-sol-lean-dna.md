@@ -9,7 +9,7 @@ status: unverified
 
 ## Summary
 
-Lean proves finite components of the one-read shuffled deletion capacity argument. The proofs cover the frozen transition probabilities, the finite row and prefix bounds, and the outer-code step for given inner deletion codes. The asymptotic capacity formula, exponential strong converse, and positivity of the ordered deletion capacity still require Lean proofs.
+Lean proves the clipped capacity formula and an exponential strong converse for the frozen one-read shuffled deletion channel for every interior deletion probability and every `β > 1`. The remaining obligation for the frozen proposition is strict positivity of the ordered deletion capacity.
 
 ## Approach
 
@@ -24,17 +24,22 @@ The formalization follows Sections 1–3, 5 and 6 of the December 3 proof claim 
 5. **[proved]** A uniform exponential success bound at rates above a cutoff excludes any higher achievable rate with the exact frozen message-count floor. Strict-rate lower bounds and the corresponding upper bound identify the frozen supremum. The clipped identity would imply the frozen large-`β` identity given positive ordered deletion capacity.
 6. **[proved]** For alternating runs, the concatenated output and survivor lengths tagged at runs that vanish or border a vanished run determine the entire vector of survivor lengths. Subadditivity makes a lower bound valid at all positive multiples of a fixed word length sufficient for a lower bound on the ordered capacity.
 
+7. **[proved]** The frozen shuffled channel has success probability at most `exp(-c * M * L)` above the clipped cutoff. The constant `c > 0` and the starting number of strands are uniform over codes at any fixed rate above the cutoff. The proof uses the actual floored strand length and covers the case in which the prefix fills the strand.
+8. **[proved]** Every nonnegative rate below ordered deletion capacity is achievable with arbitrarily small maximal error at every sufficiently large block length. The decoder enumerates the at most `(b+1)^(t+1)` full-block and remainder partitions, tests their likelihood ratios, and uses expurgation. The indexed construction with `q = floor(2^(Lr)/M)` and a Gilbert–Varshamov outer code turns this into shuffled achievability below the indexing-adjusted rate.
+9. **[proved]** For every `0 < d < 1` and `β > 1`, the shuffled deletion capacity equals `max 0 (binaryDeletionCapacity d - 1 / β)`.
+10. **[proved]** Under retention probability `p > 0`, the probability that the retained length of a `4k` run is at most that of an independent `k` run is bounded by `5 / (9 k p)`. A vector of optional length tags, each revealed with probability at most `e ≤ 1/2`, has entropy at most the number of tags times `h₂(e) + e log₂(4k+1)` when the payload alphabet has `4k+1` elements.
+
 ## Details
 
 The proofs are in `lean/InfoTheory/Solutions/DnaStorageUnorderedChannelSupport/`. The main entry points are `deletionBlock_subadditive`, `shuffledSuccess_eq_permutedTagged`, `finite_information_radius`, `exists_taggedBlock_restriction`, `exists_thickened_empirical_cover`, `shuffledPrefix_restriction`, `prefix_suffix_restriction`, `shuffledAchievable_le_of_strongConverse`, `exists_indexedDeletionCode`, and `restoreRuns_vanishingRunTags`.
 
-The remaining converse work is to apply the fixed-block likelihood bounds uniformly after partitioning each actual prefix and suffix into full blocks and a possible remainder, construct the common prefix reference at the required cover size, and verify the exponential estimates for the joint tagged observation at the frozen `L`. On the lower-bound side, the ordered length-`L` deletion codes still need the partition-enumerating random-coding argument and expurgation, followed by the asymptotic choice of the indexed outer-code parameters. The positivity argument still needs the finite binomial discrimination estimate, entropy bound for the revealed tags, and resulting block mutual-information lower bound.
+The end-to-end theorems are `shuffledDeletion_strongConverse` in `StrongConverse.lean`, `orderedDeletionRate_lt_capacity` in `OrderedDeletionRate.lean`, and `shuffledDeletionCapacity_eq` in `Capacity.lean`. The capacity proof combines the strong converse with the strict-rate indexed lower bound. It does not use a weak converse or assume positive ordered capacity.
+
+The alternating-run positivity proof still needs the exact joint-law reduction for all blocks and the per-run vanishing-neighbor probability bound combined with the tag entropy estimate. Those results would give `C_{5mk}(d)/(5mk) ≥ 1/(20k)` for a suitably large `k`, uniformly in positive `m`. Positivity is needed to choose the finite threshold in the frozen proposition.
 
 ## Verification
 
-All 16 modules built with standard-axiom guards. Fifty explicit `#print axioms` reports listed only `propext`, `Classical.choice` and `Quot.sound`. The bundled `leanchecker` crashed in `Lean.findOLean` on this host. A sequential replay of the compiled declarations through the same `Lean.Kernel.Environment.replay` API, using the external imports at trust level 0, checked all 16 modules.
-
-The catalog, site build and 169-file statement lock passed. The full-problem verifier reports a missing solution entry point because the frozen proposition has no proof here.
+The capacity and strong converse and their supporting modules built with standard-axiom guards and passed trust-level-0 kernel replay. The statement lock passed for all 169 frozen files, and the site built. The full-problem verifier requires a solution entry point, which remains pending.
 
 ## References
 
