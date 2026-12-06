@@ -1,0 +1,62 @@
+n=2  a_n=4.0000
+   t=1.20: gain in [1.736e-01, 1.736e-01]
+   t=1.00: gain in [8.048e-02, 8.048e-02]  slope of log2(gain/t^2) vs 1/t = -3.497
+   t=0.80: gain in [2.719e-02, 2.719e-02]  slope of log2(gain/t^2) vs 1/t = -3.687
+   t=0.60: gain in [5.014e-03, 5.014e-03]  slope of log2(gain/t^2) vs 1/t = -3.861
+   t=0.50: gain in [1.398e-03, 1.398e-03]  slope of log2(gain/t^2) vs 1/t = -3.950
+   t=0.40: gain in [2.250e-04, 2.250e-04]  slope of log2(gain/t^2) vs 1/t = -3.983
+   t=0.30: gain in [1.258e-05, 1.258e-05]  slope of log2(gain/t^2) vs 1/t = -3.997
+   t=0.25: gain in [1.376e-06, 1.376e-06]  slope of log2(gain/t^2) vs 1/t = -4.000
+n=3  a_n=4.1323
+   t=1.20: gain in [9.176e-02, 9.176e-02]
+   t=1.00: gain in [4.081e-02, 4.081e-02]  slope of log2(gain/t^2) vs 1/t = -3.857
+   t=0.80: gain in [1.314e-02, 1.314e-02]  slope of log2(gain/t^2) vs 1/t = -3.963
+   t=0.60: gain in [2.292e-03, 2.292e-03]  slope of log2(gain/t^2) vs 1/t = -4.055
+   t=0.50: gain in [6.174e-04, 6.174e-04]  slope of log2(gain/t^2) vs 1/t = -4.100
+   t=0.40: gain in [9.486e-05, 9.486e-05]  slope of log2(gain/t^2) vs 1/t = -4.117
+   t=0.30: gain in [4.924e-06, 4.924e-06]  slope of log2(gain/t^2) vs 1/t = -4.126
+   t=0.25: gain in [5.075e-07, 5.075e-07]  slope of log2(gain/t^2) vs 1/t = -4.128
+n=4  a_n=4.0000
+   t=1.20: gain in [6.446e-02, 6.446e-02]
+   t=1.00: gain in [2.986e-02, 2.986e-02]  slope of log2(gain/t^2) vs 1/t = -3.505
+   t=0.80: gain in [1.011e-02, 1.011e-02]  slope of log2(gain/t^2) vs 1/t = -3.677
+   t=0.60: gain in [1.880e-03, 1.880e-03]  slope of log2(gain/t^2) vs 1/t = -3.831
+   t=0.50: gain in [5.290e-04, 5.290e-04]  slope of log2(gain/t^2) vs 1/t = -3.910
+   t=0.40: gain in [8.623e-05, 8.623e-05]  slope of log2(gain/t^2) vs 1/t = -3.946
+   t=0.30: gain in [4.895e-06, 4.895e-06]  slope of log2(gain/t^2) vs 1/t = -3.970
+   t=0.25: gain in [5.398e-07, 5.398e-07]  slope of log2(gain/t^2) vs 1/t = -3.982
+n=5  a_n=4.0456
+   t=1.20: gain in [5.320e-02, 5.320e-02]
+   t=1.00: gain in [2.464e-02, 2.464e-02]  slope of log2(gain/t^2) vs 1/t = -3.505
+   t=0.80: gain in [8.311e-03, 8.311e-03]  slope of log2(gain/t^2) vs 1/t = -3.697
+   t=0.60: gain in [1.536e-03, 1.536e-03]  slope of log2(gain/t^2) vs 1/t = -3.853
+   t=0.50: gain in [4.296e-04, 4.296e-04]  slope of log2(gain/t^2) vs 1/t = -3.936
+   t=0.40: gain in [6.929e-05, 6.929e-05]  slope of log2(gain/t^2) vs 1/t = -3.977
+   t=0.30: gain in [3.853e-06, 3.853e-06]  slope of log2(gain/t^2) vs 1/t = -4.006
+   t=0.25: gain in [4.173e-07, 4.173e-07]  slope of log2(gain/t^2) vs 1/t = -4.021
+n=6  a_n=4.0000
+   t=1.20: gain in [4.850e-02, 4.850e-02]
+   t=1.00: gain in [2.281e-02, 2.281e-02]  slope of log2(gain/t^2) vs 1/t = -3.373
+   t=0.80: gain in [7.830e-03, 7.830e-03]  slope of log2(gain/t^2) vs 1/t = -3.595
+   t=0.60: gain in [1.481e-03, 1.481e-03]  slope of log2(gain/t^2) vs 1/t = -3.775
+   t=0.50: gain in [4.204e-04, 4.204e-04]  slope of log2(gain/t^2) vs 1/t = -3.870
+   t=0.40: gain in [6.921e-05, 6.921e-05]  slope of log2(gain/t^2) vs 1/t = -3.918
+   t=0.30: gain in [3.970e-06, 3.970e-06]  slope of log2(gain/t^2) vs 1/t = -3.953
+   t=0.25: gain in [4.401e-07, 4.401e-07]  slope of log2(gain/t^2) vs 1/t = -3.971
+Claim 2 midpoint defect 2 J_n(t/n) - J_n(2t/n) vs t^2/4:
+   n=2 t=0.40: defect = 5.326196e-02,  t^2/4 = 4.000000e-02,  ratio = 1.3315
+   n=2 t=0.20: defect = 1.977513e-02,  t^2/4 = 1.000000e-02,  ratio = 1.9775
+   n=2 t=0.10: defect = 4.999945e-03,  t^2/4 = 2.500000e-03,  ratio = 2.0000
+   n=2 t=0.05: defect = 1.250000e-03,  t^2/4 = 6.250000e-04,  ratio = 2.0000
+   n=3 t=0.40: defect = 7.948985e-02,  t^2/4 = 4.000000e-02,  ratio = 1.9872
+   n=3 t=0.20: defect = 2.479407e-02,  t^2/4 = 1.000000e-02,  ratio = 2.4794
+   n=3 t=0.10: defect = 6.444426e-03,  t^2/4 = 2.500000e-03,  ratio = 2.5778
+   n=3 t=0.05: defect = 1.638889e-03,  t^2/4 = 6.250000e-04,  ratio = 2.6222
+   n=4 t=0.40: defect = 8.746736e-02,  t^2/4 = 4.000000e-02,  ratio = 2.1867
+   n=4 t=0.20: defect = 2.700132e-02,  t^2/4 = 1.000000e-02,  ratio = 2.7001
+   n=4 t=0.10: defect = 7.130447e-03,  t^2/4 = 2.500000e-03,  ratio = 2.8522
+   n=4 t=0.05: defect = 1.828467e-03,  t^2/4 = 6.250000e-04,  ratio = 2.9255
+   n=6 t=0.40: defect = 9.400262e-02,  t^2/4 = 4.000000e-02,  ratio = 2.3501
+   n=6 t=0.20: defect = 2.907165e-02,  t^2/4 = 1.000000e-02,  ratio = 2.9072
+   n=6 t=0.10: defect = 7.793733e-03,  t^2/4 = 2.500000e-03,  ratio = 3.1175
+   n=6 t=0.05: defect = 2.014894e-03,  t^2/4 = 6.250000e-04,  ratio = 3.2238
