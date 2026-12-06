@@ -1,0 +1,27 @@
+Claim 1: closed form vs direct maximization
+  max |U_closed - U_direct| = 1.02e-05; strict sandwich holds on all 25 points
+Claim 2: gap U - C_LF vs bound log2(e)/(8P)(1/a+1/b), and P*gap -> limit
+  a=1 b=1 P=    0.1: gap=2.084027e-02  bound=3.606738e+00  OK  P*gap/limit=0.0058
+  a=1 b=1 P=      1: gap=7.622046e-02  bound=3.606738e-01  OK  P*gap/limit=0.2113
+  a=1 b=1 P=     10: gap=2.800440e-02  bound=3.606738e-02  OK  P*gap/limit=0.7764
+  a=1 b=1 P=    100: gap=3.434555e-03  bound=3.606738e-03  OK  P*gap/limit=0.9523
+  a=1 b=1 P=   1000: gap=3.561907e-04  bound=3.606738e-04  OK  P*gap/limit=0.9876
+  a=1 b=0.5 P=    0.1: gap=5.002645e-03  bound=5.410106e+00  OK  P*gap/limit=0.0009
+  a=1 b=0.5 P=      1: gap=3.998737e-02  bound=5.410106e-01  OK  P*gap/limit=0.0739
+  a=1 b=0.5 P=     10: gap=3.539351e-02  bound=5.410106e-02  OK  P*gap/limit=0.6542
+  a=1 b=0.5 P=    100: gap=5.002406e-03  bound=5.410106e-03  OK  P*gap/limit=0.9246
+  a=1 b=0.5 P=   1000: gap=5.294835e-04  bound=5.410106e-04  OK  P*gap/limit=0.9787
+  a=4 b=1 P=    0.1: gap=3.305258e-03  bound=2.254211e+00  OK  P*gap/limit=0.0015
+  a=4 b=1 P=      1: gap=2.505530e-02  bound=2.254211e-01  OK  P*gap/limit=0.1111
+  a=4 b=1 P=     10: gap=1.584872e-02  bound=2.254211e-02  OK  P*gap/limit=0.7031
+  a=4 b=1 P=    100: gap=2.071600e-03  bound=2.254211e-03  OK  P*gap/limit=0.9190
+  a=4 b=1 P=   1000: gap=2.200744e-04  bound=2.254211e-04  OK  P*gap/limit=0.9763
+  a=2.5 b=0.3 P=    0.1: gap=2.729316e-04  bound=6.732577e+00  OK  P*gap/limit=0.0000
+  a=2.5 b=0.3 P=      1: gap=2.581678e-03  bound=6.732577e-01  OK  P*gap/limit=0.0038
+  a=2.5 b=0.3 P=     10: gap=1.663946e-02  bound=6.732577e-02  OK  P*gap/limit=0.2471
+  a=2.5 b=0.3 P=    100: gap=5.094796e-03  bound=6.732577e-03  OK  P*gap/limit=0.7567
+  a=2.5 b=0.3 P=   1000: gap=6.724077e-04  bound=6.732577e-04  OK  P*gap/limit=0.9987
+Claim 2 (5): low-SNR slope of U
+  a=1 b=1: U ln2/P = 0.666667  predicted 0.666667
+  a=1 b=0.5: U ln2/P = 0.535714  predicted 0.535714
+  a=4 b=1: U ln2/P = 2.023809  predicted 2.023810
