@@ -1,0 +1,3 @@
+(a) True True
+(b) min over auxiliaries of [I(U;A|V)+I(V;A|U)]/I(U;A) = 0.34228  (claim >= 1/3)
+(c) max_t [K((1-2p)t) - eta K(t)] = 6.79728385040157e-17

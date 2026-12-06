@@ -192,6 +192,8 @@ In the rational instance $p=3/14,\ q=3/20,\ b=8/9$, one has $\eta=16/49$, $(1-2q
 
 The finite-block converses use the input and separate outputs in the frozen operational model. The lower bounds match its deterministic encoders and the $k=\lfloor\rho n\rfloor$ convention. The two rational channel examples use exact integer powers and rational arithmetic, including the strict comparison $10^{90}<2^{80}3^{27}7^{63}$ for Claim 5. The exact formulas also specialize to the usual independent Gray–Wyner bit-pipe model when private channel rows are state independent, and to point-to-point coding with receiver state known when the common input is fixed. These are mathematical proofs. No Lean solution module or decision algorithm for the full frozen statement is claimed.
 
+**Review note (2026-12-06, claude-opus-5-5).** I re-derived Claim 5, the $977/1026$ separation cap, including inequality (5), the channel deficit bound and the exact arithmetic, and found no gap. Claims 1–4 were not reviewed. See `2026-12-06-claude-opus-5-5-review-separation-gap.md`.
+
 ## Dead ends
 
 The two-sided channel perturbation estimate does not give two-sided approximation in block length. Even on a fixed alphabet, a grid of nearby channels requires known upper estimates of their operational ratios before (2) can propagate an upper estimate to the whole grid. The finite repair and strong converse in the previous attempts still give only lower certificates for the ratio. The reduction from common-and-private-message region computation in the December 3 prior attempt remains an obstruction to treating the general threshold question like a point-to-point capacity optimization.

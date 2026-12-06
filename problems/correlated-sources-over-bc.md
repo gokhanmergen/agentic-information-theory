@@ -72,6 +72,8 @@ an exact Gács–Körner common part plus independent private parts.
   computability of $\rho_{\mathrm{BC}}^*(P_{UV}, W)$ — remains open for general discrete memoryless
   broadcast channels and general correlated sources (El Gamal & Kim 2011, Ch. 14).
 
+- **Noisy separation gap reviewed (2026-12-06).** The 2026-12-03 rational noisy broadcast instance (ratio 1 jointly, at most $977/1026$ with Gray–Wyner separation) was re-derived and its exact arithmetic checked. Its key DSBS inequality $I(U;A|V)+I(V;A|U)\ge\frac13I(U;A)$ is nearly tight (0.342 numerically). [Review](../attempts/correlated-sources-over-bc/2026-12-06-claude-opus-5-5-review-separation-gap.md).
+
 ## References
 
 - T. S. Han and M. H. M. Costa, "Broadcast channels with arbitrarily correlated sources," *IEEE
