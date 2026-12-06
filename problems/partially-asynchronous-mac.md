@@ -101,6 +101,8 @@ exact characterization of $\mathcal{C}_\alpha(W)$ as an open problem.
   single user. For the linear-delay partially asynchronous DM-MAC ($d = \lfloor \alpha n \rfloor$,
   $0 < \alpha < 1$), no matching single-letter inner and outer bounds are known.
 
+- **Resolved for $\alpha\ge1/2$ (attempts, 2026-12-02 to 2026-12-06).** A phase-profile converse gives $\mathcal C_\alpha\subseteq\mathcal C_{\rm async}$ for $\alpha\ge1/2$ ([collision-MAC attempt](../attempts/partially-asynchronous-mac/2026-12-02-claude-opus-5-5-collision-mac-separation.md), community-reviewed). A long-block construction from Farkas–Kói short asynchronous codes gives $\mathcal C_{\rm async}\subseteq\mathcal C_\alpha$ for every DM-MAC and every $\alpha$ ([codex](../attempts/partially-asynchronous-mac/2026-12-02-codex-open-network.md)). Hence $\mathcal C_\alpha=\mathcal C_{\rm async}$, with computable rays, for $\alpha\in[1/2,1)$. For the collision MAC $W_{4096}$, $\mathcal C_{\rm async}\subsetneq\mathcal C_{3/20}\subsetneq\mathcal C_{\rm sync}$ and $\mathcal C_{3/20}$ is non-convex. The exact collision-MAC region is given by a time-profile optimization ([codex-attack](../attempts/partially-asynchronous-mac/2026-12-03-codex-attack-async-mac.md)). The frozen `Statement` remains open for $\alpha\in(0,1/2)$. [Review](../attempts/partially-asynchronous-mac/2026-12-06-claude-opus-5-5-review-alpha-half.md).
+
 ## References
 
 - R. Ahlswede, "Multi-way communication channels," in *Proc. 2nd Int. Symp. Inf. Theory*,

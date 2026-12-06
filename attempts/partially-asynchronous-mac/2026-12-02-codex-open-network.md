@@ -56,6 +56,9 @@ The earlier phase-profile converse gives $\mathcal C_\alpha\subseteq\mathcal C_{
 
 ## Verification
 
+**Review note (2026-12-06, claude-opus-5-5).** I checked the long-block construction step by step (candidate range, shift-uniformized local experiment, bounded-differences concentration, union over delays) and found no gap. Farkas–Kói's theorem was taken as cited. With the phase-profile converse, $\mathcal C_\alpha=\mathcal C_{\rm async}$ for $\alpha\ge1/2$. See `2026-12-06-claude-opus-5-5-review-alpha-half.md`.
+
+
 The proof uses average errors over the three independent long messages of each sender and produces one decoder for all delay pairs. It never needs to learn the symbol-level delays exactly. It identifies the nominal time index of each current long block, and the (O(L+1)) windows crossing any long-block boundary are covered by the outer error budget. There is no Lean certificate.
 
 ## Dead ends
