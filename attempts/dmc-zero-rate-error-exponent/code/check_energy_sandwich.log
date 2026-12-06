@@ -1,0 +1,13 @@
+k=3 n= 6 w=2 M=3: kappa=0.734  LB=7.825e-04 <= Pe=4.660e-01 <= S=8.629e-01  OK
+k=2 n= 9 w=8 M=7: kappa=0.746  LB=9.976e-03 <= Pe=8.146e-01 <= S=2.755e+00  OK
+k=2 n= 7 w=3 M=2: kappa=0.667  LB=1.238e-02 <= Pe=4.778e-01 <= S=4.991e-01  OK
+k=2 n= 9 w=6 M=3: kappa=0.735  LB=3.699e-04 <= Pe=6.941e-03 <= S=1.849e-02  OK
+k=3 n= 7 w=2 M=8: kappa=0.713  LB=9.327e-04 <= Pe=6.874e-01 <= S=2.836e+00  OK
+k=3 n= 6 w=4 M=3: kappa=0.730  LB=3.758e-04 <= Pe=1.465e-01 <= S=3.136e-01  OK
+k=3 n= 8 w=1 M=8: kappa=0.798  LB=1.092e-05 <= Pe=7.488e-03 <= S=3.689e-02  OK
+k=3 n= 8 w=5 M=5: kappa=0.805  LB=2.983e-05 <= Pe=3.574e-02 <= S=8.404e-02  OK
+k=2 n=10 w=2 M=6: kappa=0.912  LB=1.801e-05 <= Pe=2.435e-03 <= S=4.104e-03  OK
+k=2 n=10 w=2 M=8: kappa=0.885  LB=3.751e-04 <= Pe=6.065e-02 <= S=1.353e-01  OK
+k=2 n= 6 w=2 M=7: kappa=0.916  LB=1.817e-03 <= Pe=1.433e-01 <= S=3.138e-01  OK
+(first 60 trials: random channels; last 60: low-noise channels)
+115 codes tested, 0 violations; Pe/min(S,(S/M)^kappa) ranges over [0.375, 7.325]
