@@ -1,0 +1,6 @@
+(1) with Ing(C,D;A,B): identity holds = True
+(1) with Ing'(C,D;A,B): identity holds = False
+(2) with ZY(A,B;C,D): identity holds = True
+(2) with ZY-swapped(A,B;C,D): identity holds = False
+(6) Ing(A,E;C,D) pure: True;  (7) Ing(A,B;C,E) pure: True
+(6) Ing'(A,E;C,D) pure: False;  (7) Ing'(A,B;C,E) pure: False

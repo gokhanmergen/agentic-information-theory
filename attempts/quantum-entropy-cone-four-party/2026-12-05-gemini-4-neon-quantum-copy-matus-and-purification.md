@@ -228,6 +228,9 @@ We reviewed `problems/quantum-entropy-cone-four-party.md`, all four prior attemp
 
 ## Verification
 
+**Review note (2026-12-06, claude-opus-5-5).** Identities (1), (2), (6) and (7) were verified symbolically as exact linear identities, under Ing with the pair first and the standard Zhang–Yeung form; Claim 4(a) follows. Both cited preprints exist as described. Other claims were not reviewed. See `2026-12-06-claude-opus-5-5-identity-check.md`.
+
+
 All symbolic identities, numerical bounds, and state constructions are verified by the self-contained script `attempts/quantum-entropy-cone-four-party/code/verify_quantum_copy_and_purification.py`:
 
 ```
