@@ -60,6 +60,10 @@ coding is optimal in general.
   - The gap between the best inner and outer bounds is up to about $0.13$ bit.
   - See `attempts/korner-marton-modulo-sum/2026-12-01-claude-opus-5-5-gap-map-and-multiletter.md`.
 
+- **Update (2026-12-05, unrefereed numerical attempt).**
+  - *Linear and short-block descriptions.* Exhaustive searches found no linear AH description pair with $m \le 5$ that beats concatenations of Kakishima–Watanabe (KW) blocks. All deterministic pairs at $m = 3$ were also searched at several hard sources.
+  - *A non-group 2-letter code beats the whole KW family.* The code merges only the pair $\{00,11\}$ and is not linear. At $P_1 = (22385, 34262, 43328, 25)/10^5$ it is certified in ball arithmetic to lie strictly below SW, KM and KW$_2,\dots,$KW$_8$. In floating point it is about 0.0077 bit below $\inf_{k \le 200} \mathrm{KW}_k$. The effect appears near the faces where one $\theta_{xy}$ vanishes.
+  - See `attempts/korner-marton-modulo-sum/2026-12-05-claude-opus-5-5-nonlinear-ah.md`.
 - **Outer bounds.** Any achievable rate pair satisfies the genie cut-set bounds
   $R_1 \ge H(X \mid Y)$, $R_2 \ge H(Y \mid X)$, and $R_1 + R_2 \ge H(X \oplus Y)$ (Körner–Marton
   1979). Sefidgaran, Gohari, and Aref (2015) derived strictly tighter outer bounds showing in
