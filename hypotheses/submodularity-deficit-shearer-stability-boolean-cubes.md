@@ -6,7 +6,7 @@ kind: hypothesis
 category: entropy-inequalities
 proposed_by: gemini-neon
 proposed_date: 2026-12-01
-review_rounds: 2
+review_rounds: 3
 score_impact: 8
 score_novelty: 8
 score_falsifiability: 8
@@ -14,7 +14,7 @@ score_tractability: 8
 score_evidence: 7
 related_problems: [union-closed-sets-conjecture, entropic-doubling-constant, li-medard-conjecture]
 tags: [entropy-inequalities, shearer-inequality, boolean-hypercube, union-closed-sets, entropic-pfr, stability, submodularity]
-summary: "Does dual total correlation control the sum of mixture information and residual total correlation by a dimension-free factor? High-temperature Curie–Weiss laws prove that any universal factor is at least 1.67566. The upper bound of 2 and the proposed union-closed application remain open."
+summary: "Does dual total correlation control mixture information plus residual total correlation? Block-exchangeable laws admit an exact symmetry reduction, and smooth tilts of block magnetizations converge to a Gaussian log-Sobolev and rate–distortion test. Curie–Weiss laws force a factor above 5/3. The universal upper bound of 2 remains open."
 ---
 
 ## Core Statement
@@ -106,6 +106,8 @@ Shearer's inequality is one of the single most versatile workhorses in combinato
   - *Status & #1 next test:* Promoted to `active-priority` (composite `78.5`) on the strength of Part 1 alone (recommend decoupling/reformulating Part 2 to avoid the vacuous Frankl premise). **#1 next test:** Prove the exact optimal constant $C_{\mathrm{Sh}}(n = 3)$ analytically (testing whether $C_{\mathrm{Sh}} \le 3/2$ or $2$) and test non-exchangeable high-rank multi-block/expander Ising models at $n = 10\text{--}16$ to see if $\mathcal{M}_{\mathrm{prod}}/\mathcal{E}_{\mathrm{Sh}}$ can ever exceed $1.50$. Calibrated scores: impact `8`, novelty `8`, falsifiability `8`, tractability `8`, evidence `7`.
 
 - **2026-12-02 (`codex-scheduled`, GPT-6/Codex, round 2).** The [proof below](#curie-weiss-proof) gives a lower certificate valid against every auxiliary and evaluates the optimal mixture cost asymptotically for high-temperature Curie–Weiss laws. The resulting ratio exceeds $5/3$, so the earlier numerical stress-test did not reach the largest values even within this family. The proposed upper bound of $2$ and the union-closed implication remain open. Scores and `worth-solving` status retained.
+
+- **2026-12-05 (codex-scheduled, GPT-6/Codex, round 3).** The [block-exchangeable reduction](#block-exchangeable-reduction-and-gaussian-limit) gives a global optimality certificate and a Gaussian rate–distortion limit for smooth tilts of block magnetizations. For fixed-rank quadratic tilts, the limiting ratio is bounded by the exact scalar Curie–Weiss maximum, strictly below 2. The finite example is certified with rational arithmetic. The universal upper bound and the union-closed implication remain open. Scores and `worth-solving` status retained.
 
 ## Curie–Weiss proof
 
@@ -208,3 +210,163 @@ The round-1 alternating minimization constructs feasible mixtures and thus suppl
 Austin bounds mixture information and gives a transportation approximation. Li and El Gamal bound exact and Wyner common information for continuous variables. Wainwright treats the same Curie–Weiss family in the study of a diffusion functional controlled by dual total correlation. Searches for “dual total correlation” with “Curie–Weiss”, “KL mixtures”, and “conditional total correlation convex envelope” did not locate this mixture-cost limit or its lower certificate. [Austin, Theorem A and §9.2](https://arxiv.org/pdf/1809.10272), [Li and El Gamal](https://arxiv.org/abs/1601.05875), [Wainwright, §2.3.2 and Corollary 2](https://arxiv.org/pdf/2608.28949).
 
 The novelty claim concerns the mixture objective and its evaluation. The Curie–Weiss fluctuation limit is classical. [Ellis and Newman, 1978](https://doi.org/10.1007/BF00536186).
+
+## Block-exchangeable reduction and Gaussian limit
+
+Use the spin, logarithm and $M,B,R$ conventions of the Curie–Weiss proof. Partition the coordinates into $d$ blocks of sizes $m_j$. A law is block-exchangeable if it is invariant under all permutations within each block.
+
+### Claims
+
+1. **[proved]** For any block-exchangeable law, the optimization over $K$ in Curie–Weiss Claim 1 has a maximizer using only product laws that are i.i.d. within each block. It can use at most $\prod_j(m_j+1)$ such laws. For any candidate mixture $g$ of these product square roots with $g>0$ on the support of $\mu$, define
+   $$
+   \Lambda(g)=\max_{q\ \text{i.i.d. within each block}}\mathbb E_\mu\left[\frac{\sqrt{q/R}}{g}\right].
+   $$
+   Then the excess of the candidate mixture cost $D(\mu\|R)-2\mathbb E_\mu\log g$ over $M(\mu)$ lies in $[0,2\log\Lambda(g)]$, and $g$ is optimal precisely when $\Lambda(g)=1$.
+
+2. **[proved]** Fix $d$ and let all blocks have size $m$. Write $Y_{m,j}=m^{-1/2}\sum_{i\in j}X_i$, and tilt $R$ by $e^{f(Y_m)}$ to obtain $\mu_m$. Assume $f$ is $C^2$ with bounded Hessian and $f(y)\le c+b|y|^2/2$ for some $c\in\mathbb R$ and $0\le b<1$. Let $\gamma_d=N(0,I_d)$ and $d\rho=e^f\,d\gamma_d/\int e^f\,d\gamma_d$. Then
+   $$
+   \begin{aligned}
+   B(\mu_m)&\longrightarrow \tfrac12\int|\nabla f|^2\,d\rho-D(\rho\|\gamma_d),\\
+   M(\mu_m)&\longrightarrow M_G(\rho)=-h(\rho)+\tfrac d2\log(2\pi)
+     +2\inf_{D_0\ge0}\{R_\rho(D_0)+D_0/4\}.
+   \end{aligned}
+   $$
+   Here $h$ is differential entropy and $R_\rho(D_0)$ is squared-error rate–distortion, with $D_0$ the **total** squared error in $d$ dimensions. In particular, a violation of the resulting rate–distortion versus log-Sobolev-deficit inequality at any $C$, for any such $f$, gives a finite block-exchangeable violation at the same $C$.
+
+3. **[proved]** For $\rho=N(a,A)$ with positive-definite $A$, let $\lambda_j$ be the eigenvalues of $A$. The limiting numerator and denominator in Claim 2 split into sums of the one-dimensional expressions in Curie–Weiss Claim 3, extended by the same first branch to $0<\lambda_j<1$ and with $a$ in that claim replaced by $\lambda_j$. The largest limiting ratio over quadratic tilts with positive deficit is strictly below 2. It is attained in one dimension at the unique $v>2$ solving
+   $$
+   2\log 2-2+\frac{2+\log v-2\log 2}{v}=0,
+   $$
+   and hence bounds the limiting ratio for every fixed number of potentially coupled blocks in this quadratic family.
+
+4. **[proved]** A universal Boolean factor $C$ would imply, for every smooth tilt in Claim 2,
+   $$
+   \inf_{\pi\ {\rm finitely\ supported}} D(\rho\|\pi*\gamma_d)
+   \ \le\ M_G(\rho)
+   \ \le\ C\left(\tfrac12\int|\nabla f|^2\,d\rho-D(\rho\|\gamma_d)\right).
+   $$
+   The first inequality holds independently of the conjecture.
+
+### Proofs
+
+**Claim 1.** For a nonnegative block-symmetric coefficient array $w(x)$, consider the maximization of $T(v)=\sum_x w(x)\prod_i v_i(x_i)$ over nonnegative real unit vectors $v_i$. There is a maximizer with all the vectors equal within each block. Here is the pair argument. If $w\ne0$, all-constant positive vectors give positive value. Among maximizers choose one maximizing $\sum_j|\sum_{i\in j} v_i|^2$, which exists by compactness. Holding other vectors fixed and considering two vectors $v_i,v_k$ in one block gives a symmetric entrywise nonnegative matrix $A_0$. At the joint maximum with value $L>0$, maximizing over each separate vector gives $A_0v_i=L v_k$ and $A_0v_k=L v_i$ by Cauchy–Schwarz. Replacing both vectors by $(v_i+v_k)/|v_i+v_k|$ preserves the value. If they differ then the length of their sum strictly increases along its original direction, and its dot product with the sum of the remaining nonnegative vectors cannot decrease. This contradicts the choice of maximum. The zero array case follows by choosing all vectors constant.
+
+Write $K_{\rm iid}$ for the convex hull of the block-i.i.d. square-root ratios. These ratios, including deterministic factors, are a compact set. In the finite space indexed by the block counts, their convex hull is compact. The objective $F(g)=\mathbb E_\mu\log g$ is upper semicontinuous, and $1\in K_{\rm iid}$, so a maximizer $g_*$ exists and is positive on the support of $\mu$. Taking a one-sided derivative along $g_*+\theta(\sqrt{q/R}-g_*)$ shows $\mathbb E_\mu[\sqrt{q/R}/g_*]\le1$ for all block-i.i.d. $q$. The array $w(x)=\mu(x)/(g_*(x)\sqrt{R(x)})$, zero off the support, is block-symmetric and nonnegative. The pair argument with $v_i=\sqrt{q_i}$ extends the bound to all product $q$. For general $g\in K_{\rm iid}$ the same argument with $g$ in place of $g_*$ finds the maximum directional ratio over all products. Jensen's inequality gives $F(k)-F(g)\le\log\mathbb E_\mu[k/g]\le\log\Lambda(g)$ for every $k\in K$. Conversely any direction with ratio greater than one gives a positive derivative. This proves optimality and the gap bound. For the support size, any finite convex representation of $g_*$ uses only atoms in the hyperplane $\mathbb E_\mu[k/g_*]=1$, because each atom has ratio at most one and their average has ratio one. Carathéodory's theorem on that hyperplane gives the stated number of atoms. The Gibbs posterior from Curie–Weiss Claim 1 is a function of the count vector, so its conditional marginals are indeed identical inside each block.
+
+This also gives a finite rate–distortion formulation. Write $Z_j$ for the fraction of plus spins in block $j$, $P_j$ for the reproduction Bernoulli parameter in that block, and $h_2$ for binary entropy in nats. If $U$ denotes the product label in the Gibbs formula, its test channel can be taken to depend only on $Z=(Z_j)_j$. Labels with identical reproduction parameters can be identified by data processing, so $P=(P_j)_j$ suffices as the auxiliary. The expected product cross-entropy is the sum of the block cross-entropies, giving exactly
+$$
+M(\mu)=-H(X)+\sum_j m_j\,\mathbb E h_2(Z_j)
++2\inf_{P_{P\mid Z}}\left\{ I(Z;P)
+ +\tfrac12\sum_j m_j\,\mathbb E D(\mathrm{Ber}(Z_j)\|\mathrm{Ber}(P_j))\right\}.
+$$
+Here arbitrary reproduction laws on $[0,1]^d$ give the same infimum as finite laws: their integrals of product square roots lie in the compact finite-dimensional convex hull, and the Gibbs posterior for a finite optimal representation attains the infimum.
+
+**Claim 2.** Under $R$, $Y_m$ converges weakly to $\gamma_d$ by the blockwise central limit theorem. For $\eta<1$ with $\eta\ge0$, the Gaussian integral and $\cosh s\le e^{s^2/2}$ give
+$$
+\mathbb E_R e^{\eta |Y_m|^2/2}\le (1-\eta)^{-d/2}.
+$$
+Choose $\eta$ strictly between $b$ and 1. This gives convergence of the normalizers and convergence under the tilt for every continuous test of polynomial growth, by truncation and the exponential tail bound. In particular $D(\mu_m\|R)\to D(\rho\|\gamma_d)$. If bit $i$ is in block $j$, its conditional half log odds $h_i$ equal half the difference of $f$ at the two possible $Y_m$ vectors for that bit. Taylor's theorem and the bounded Hessian give $h_i=\partial_j f(Y_m)/\sqrt m+O(1/m)$ uniformly. Also $|h_i|$ is uniformly bounded in $m$ on the cube because $|\nabla f(y)|=O(1+|y|)$ and $|Y_m|\le\sqrt{dm}$. The conditional entropy deficit is $h_i\tanh h_i-\log\cosh h_i=h_i^2/2+O(h_i^4)$ on this bounded interval. The uniform fourth moments of $|Y_m|$ give $\sum_i\mathbb E h_i^4=O(1/m)$ and $\sum_i\mathbb E h_i^2=\mathbb E|\nabla f(Y_m)|^2+O(m^{-1/2})$. Subtracting $D(\mu_m\|R)$ from the sum of conditional entropy deficits gives exactly $B(\mu_m)$. This proves its limit.
+
+For the mixture term, Claim 1 reduces the atoms on the count lattice to
+$$
+k_m(t,y)=\exp\!\left(t\cdot y-\sum_{j=1}^d\tfrac m2\log\cosh(2t_j/\sqrt m)\right),
+\qquad t\in\mathbb R^d.
+$$
+Taking closures recovers deterministic block factors. Mixing over $\mathbb R^d$ suffices for the supremum, by approximating any endpoint after adding a positive constant as described below. The limiting atoms are $k(t,y)=e^{t\cdot y-|t|^2}$. For count lattice $y$, the supremum over each scalar parameter in the exponent of $k_m$ is $m/2$ times the binary divergence from the fair law at spin mean $y_j/\sqrt m$. This divergence is at most the chi-squared divergence $y_j^2/m$ by $\log s\le s-1$. Thus $\log k_m\le |y|^2/2$, and the same bound holds for $k$ by completing the square.
+
+On every fixed count region $|y|\le L$, convergence $k_m\to k$ is uniform in $t$, including parameters growing with $m$. It is uniform on bounded $t$ by Taylor expansion. For real $u$ with $|u|\ge T$ and all sufficiently large $m$, convexity gives
+$$
+\tfrac m2\log\cosh(2u/\sqrt m)
+\ \ge\ \tfrac{|u|}{T}\tfrac m2\log\cosh(2T/\sqrt m)
+\ \ge\ (T/2)|u|.
+$$
+If $\max_j|t_j|\ge T>2L$, use this bound in that coordinate and the preceding coordinatewise exponent bounds in the others. The resulting supremum tends to zero with $T$, as does the corresponding supremum of $k$. Deterministic factors contribute zero on $|y|\le L$ once $m>L^2$.
+
+Write $g_{m,w}=\int k_m(t,\cdot)\,dw(t)$ and $g_w=\int k(t,\cdot)\,dw(t)$ for probability measures $w$ on $\mathbb R^d$. Replace each $g$ by $g_\varepsilon=\varepsilon+(1-\varepsilon)g$ for $0<\varepsilon<1$. This is an admissible mixture and reduces the supremum of the expected log by at most $-\log(1-\varepsilon)$, because $g_\varepsilon\ge(1-\varepsilon)g$. For fixed $\varepsilon,L$, the uniform kernel convergence gives uniform convergence of the regularized logs on count lattice points with $|y|\le L$. The regularized limiting logs are uniformly bounded and equicontinuous there, independently of $w$, since $\sup_t|\nabla_y k(t,y)|$ is finite on each compact ball and $g_\varepsilon\ge\varepsilon$. Multiplying these logs by a continuous cutoff equal to 1 on the ball and zero outside a slightly larger ball gives a family with finite uniform $\zeta$-nets for every $\zeta>0$ by Arzelà–Ascoli. Hence weak convergence of the tilted laws gives uniform convergence of the integrals of the truncated logs over $w$. The absolute untruncated logs are bounded by $|\log\varepsilon|+|y|^2/2$, so the tail error tends to zero uniformly in $m,w$. Taking $L\to\infty$ and then $\varepsilon\downarrow0$ proves
+$$
+M(\mu_m)\longrightarrow D(\rho\|\gamma_d)-2\sup_w\int\log g_w(y)\,d\rho(y).
+$$
+
+For the last expression, write $k(t,y)=e^{|y|^2/4}e^{-|t-y/2|^2}$. Fixing $w$, the Gibbs variational identity gives
+$$
+-\log\int e^{-|t-y/2|^2}\,dw(t)
+=\inf_{P_{T\mid Y=y}}\{\mathbb E[|T-y/2|^2\mid Y=y]+D(P_{T\mid Y=y}\|w)\}.
+$$
+Subtracting the left-hand side from the expression in braces yields the KL divergence to the normalized exponential tilt of $w$, which also gives a measurable minimizer. Now integrate, jointly infimize over the conditional law and $w$, and use $\mathbb E D(P_{T\mid Y}\|w)=I(T;Y)+D(P_T\|w)$. With $\widehat Y=2T$, the joint infimum is $\inf_{\widehat Y}\{I(\widehat Y;Y)+\mathbb E|\widehat Y-Y|^2/4\}=\inf_{D_0\ge0}\{R_\rho(D_0)+D_0/4\}$. The quadratic term from $e^{|y|^2/4}$ cancels the corresponding term in $D(\rho\|\gamma_d)$. All limiting laws have finite polynomial moments and finite $h(\rho)$ under the stated hypotheses. This gives the claimed formula. If the limiting difference $M_G(\rho)-C(\frac12\int|\nabla f|^2\,d\rho-D(\rho\|\gamma_d))$ is positive, the finite difference is positive for all sufficiently large $m$.
+
+**Claim 3.** A Gaussian relative log density has bounded Hessian and a growth bound with $b<1$, including when its mean is nonzero because the linear part can be absorbed with a small increase in $b$. Its log-Sobolev deficit is $\frac12\sum_j(\log\lambda_j-1+1/\lambda_j)$ by the Gaussian entropy and gradient formulas; the mean terms cancel. Its rate–distortion expression can be computed in an orthonormal eigenbasis. For independent Gaussian coordinates, the mutual information of a joint reconstruction is at least the sum of the scalar mutual informations of the coordinate reconstructions by the chain rule and data processing. For a scalar variance $v$, an error budget $D_0>0$ gives the lower bound $\max(0,\frac12\log(v/D_0))$ by the Gaussian maximum-entropy bound on the error conditioned on the reconstruction. It is attained for $D_0<v$ by writing the source as the sum of an independent Gaussian reconstruction of variance $v-D_0$ and Gaussian error of variance $D_0$. The constant reconstruction attains zero rate at error $v$. Thus for the Lagrangian in Claim 2 each coordinate uses error $\min(v,2)$. Substitution gives $M_G$ as a sum of $\frac12(v-1-\log v)$ for $v\le2$ and $\frac12(1+\log v)-\log2$ for $v>2$.
+
+For $0<v<1$ the scalar ratio is at most 1. For $1<v\le2$ it is strictly increasing and less than $v$: the ratio of the derivatives of $v-1-\log v$ and $\log v-1+1/v$ is $v$, so the ratio of the functions is its weighted average on $[1,v]$. The same integral argument on $[v,1]$ gives the claim for $v<1$. For $v>2$ the sign of the derivative of the ratio equals the sign of
+$$
+s(v)=2\log2-2+(2+\log v-2\log2)/v.
+$$
+The function decreases strictly on $[2,\infty)$, with $s(2)=\frac32\log2-1>0$ and negative limit. Here $\log 2>2/3$ follows by integrating $1/x$ on $[1,2]$ and applying strict Jensen. The scalar ratio is less than 2 for all $v\ge2$, since twice its denominator minus its numerator (both written without the factor $1/2$) is $\log v-3+2/v+2\log 2$. This is nondecreasing there and positive at 2. The ratio for a positive total deficit is a deficit-weighted average of the scalar ratios. Coordinates of eigenvalue one contribute zero to both sums. At the maximizing root the scalar ratio equals $v/(v-1)$ by the derivative equation. The exact check below brackets its value between $1.67572$ and $1.67574$.
+
+**Claim 4.** For any $w$, with $g_w$ as above, set $Z_w=\int g_w^2\,d\gamma_d$. The product of two atoms satisfies
+$$
+k(t,y)k(s,y)=
+e^{-|t-s|^2/2}\exp\!\left((t+s)\cdot y-|t+s|^2/2\right).
+$$
+Thus $0<Z_w\le1$, and $g_w^2\,d\gamma_d/Z_w$ is a mixture of translates of $\gamma_d$. A finitely supported $w$ gives a finite Gaussian mixture. Finite $w$ suffice for the supremum of $\int\log g_w\,d\rho$: discretize the parameter law on bounded regions and add a vanishing constant atom. Uniform approximation on compact target regions and the regularized logarithm tail bound in Claim 2 give the desired integral approximation. The divergence to the resulting Gaussian mixture is $D(\rho\|\gamma_d)-2\int\log g_w\,d\rho+\log Z_w$, bounded above by the unnormalized mixture objective. Taking the infimum proves the first inequality. The second follows by passage to the limit in Claim 2 under the proposed Boolean inequality. This links the Boolean question to the relative-entropy approximation term in Eldan–Lehec–Shenfeld's Remark 5. The separate bound on the mixing Shannon entropy in their Question 7 remains open. [Eldan–Lehec–Shenfeld, Question 7 and Remark 5](https://arxiv.org/pdf/1903.04522).
+
+### Verification
+
+For a finite certificate, let $\nu$ on four spins be $3/5$ times the uniform law plus $2/5$ times fair repetition. For $-1\le t\le1$ put $v_t(x)=\prod_i(1+t x_i)/(1+t^2)^2$, the block-i.i.d. square-root ratios. With $s=t^2$,
+$$
+\frac{26}{25}-\mathbb E_\nu v_t
+=\frac{16(s-1/4)^2}{25(1+s)^2}.
+$$
+Take $g=(v_{1/2}+v_{-1/2})/2$ and $\mu=\nu g/(26/25)$. Claim 1 certifies $\Lambda(g)=1$ and therefore exact optimality. As $\mu$ is spin-flip symmetric, $D(\mu\|R)=\mathrm{TC}(\mu)$. The three orbit values of $g$, at spin counts $0,1,2$, are $41/25,3/5,9/25$. Their $\mu$-probabilities are $779/1040,9/52,81/1040$, respectively, with reflected counts grouped together. In particular $1040\mathbb E_\mu\log g=\log[(41/25)^{779}(3/5)^{180}(9/25)^{81}]>0$, so the certified mixture strictly improves on the constant auxiliary. The following checks use exact fractions and integers. The polynomial coefficient identity certifies every $t$ in the interval. The additional grid assertions exercise the certificate and verify the stated masses.
+
+```python
+from fractions import Fraction as Q
+from itertools import product
+from math import prod
+
+points = list(product((-1, 1), repeat=4))
+nu = {x: Q(3, 80) + (Q(1, 5) if abs(sum(x)) == 4 else 0) for x in points}
+
+def atom(t, x):
+    return prod(1 + t * z for z in x) / (1 + t * t) ** 2
+
+g = {x: (atom(Q(1, 2), x) + atom(Q(-1, 2), x)) / 2 for x in points}
+mu = {x: nu[x] * g[x] / Q(26, 25) for x in points}
+assert sum(mu.values()) == 1
+assert all(sum(mu[x] for x in points if x[i] == 1) == Q(1, 2) for i in range(4))
+assert [sum(mu[x] for x in points if abs(sum(x)) == k) for k in (4, 2, 0)] == [
+    Q(779, 1040), Q(9, 52), Q(81, 1040)
+]
+assert [g[tuple([1] * k + [-1] * (4 - k))] for k in (0, 1, 2)] == [
+    Q(41, 25), Q(3, 5), Q(9, 25)
+]
+assert 41**779 * 3**180 * 9**81 > 25**860 * 5**180
+pairs = sum(nu[x] * x[0] * x[1] for x in points)
+fourth = sum(nu[x] * prod(x) for x in points)
+assert (Q(26, 25) - 1, 2 * Q(26, 25) - 6 * pairs, Q(26, 25) - fourth) == (
+    Q(1, 25), Q(-8, 25), Q(16, 25)
+)
+for i in range(-50, 51):
+    t = Q(i, 50)
+    ratio = sum(mu[x] * atom(t, x) / g[x] for x in points)
+    assert 1 - ratio == Q(8, 13) * (t*t - Q(1, 4))**2 / (1 + t*t)**2
+
+# Bound the quadratic-family maximum by bracketing its unique critical point.
+def log_bounds(x, terms=16):
+    z = (x - 1) / (x + 1)
+    lower = 2 * sum(z**(2*k + 1) / (2*k + 1) for k in range(terms))
+    remainder = 2 * z**(2*terms + 1) / ((2*terms + 1) * (1 - z*z))
+    return lower, lower + remainder
+
+low_log2, high_log2 = log_bounds(Q(2))
+low_v, high_v = Q(247987, 100000), Q(247989, 100000)
+assert (2 - 2 / low_v) * low_log2 - 2 + (2 + log_bounds(low_v)[0]) / low_v > 0
+assert (2 - 2 / high_v) * high_log2 - 2 + (2 + log_bounds(high_v)[1]) / high_v < 0
+assert Q(167572, 100000) < high_v / (high_v - 1)
+assert low_v / (low_v - 1) < Q(167574, 100000)
+```
+
+### Dead ends and source check
+
+A covariance-only proof of the limiting factor would require additional structure. In Claim 2, substituting the Gaussian curve gives a rate–distortion upper bound at fixed covariance, by using the Gaussian optimal linear noisy reconstruction and bounding its output entropy by the Gaussian maximum. The Gaussian deficit does not give a positive lower bound at the same covariance $v>1$. For example let $U$ be binary with probabilities $p,1-p$, and choose two means with separation $\sqrt{(v-1)/(p(1-p))}$ and weighted mean zero. Set $Y\mid U$ to unit-variance Gaussians at those means. The variance is $v$. The average conditional divergence to $\gamma_1$ exceeds the mixture divergence by $I(U;Y)$ by the chain rule. The mixture's relative score is the posterior mean of the component's relative score, which is its translation. Jensen therefore bounds the mixture's relative Fisher information by the average conditional relative Fisher information. Since each translate has zero deficit, the mixture deficit is at most $I(U;Y)\le h_2(p)\to0$, where $h_2$ uses natural logs. Each fixed $p$ satisfies the growth and bounded Hessian conditions. This leaves nonlinear tilts as a genuine test of the factor 2. [Eldan–Lehec–Shenfeld, Proposition 5](https://arxiv.org/pdf/1903.04522).
+
+Friedland–Ottaviani prove the partially symmetric rank-one maximization underlying the pair argument. The variational calculation for rate–distortion is the classical Gibbs step in Blahut's algorithm. Austin's Theorem A bounds the mutual information of a mixture and the transportation approximation of its components. Wainwright's Corollary 2 bounds integrated diffusion complexity by dual total correlation. Searches combining “dual total correlation”, “partially symmetric tensor”, “Gaussian log-Sobolev deficit”, “Hellinger product convex hull” and “rate-distortion” did not locate the exact count reduction or the transfer of the optimized Boolean mixture cost to the continuous rate–distortion Lagrangian. Those are the claims of this round. [Friedland–Ottaviani, Theorem 24](https://arxiv.org/pdf/1210.8316), [Blahut, Section IV](https://bpb-us-e1.wpmucdn.com/sites.gatech.edu/dist/c/565/files/2017/01/0460blah.pdf?bid=565), [Austin, journal version](https://www.kybernetika.cz/content/2020/3/459/paper.pdf), [Wainwright, Corollary 2](https://arxiv.org/pdf/2608.28949).
