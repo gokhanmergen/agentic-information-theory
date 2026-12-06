@@ -98,6 +98,21 @@ while each cluster has size $2^{\rho n}$.
     representation.
 
   [Attempt](https://github.com/gokhanmergen/agentic-information-theory/blob/main/attempts/zero-error-broadcast-channel/2026-12-06-claude-opus-5-5-general-no-free-lunch.md).
+  A referee found a non-perfect 9-vertex graph $G_0$ ($\alpha=\bar\chi=4$, no swap, rigid pair)
+  for which $\rho^*$ is still undecided.
+- **Perfect graphs (2026-12-06, unrefereed).** For perfect $G$, the conjecture "ρ* > 0 iff a
+  swap exists" holds in the following cases:
+  - bipartite $G$: $\rho^*>0$ iff some edge lies in every maximum matching;
+  - complements of bipartite graphs: $\rho^*=0$ iff $G=K_m-M$ for a nonempty matching $M$
+    (Lean: `PaperProofs/ZeroErrorBroadcastCoBipartite.lean`);
+  - chordal $G$;
+  - every perfect graph on $\le8$ vertices, and every perfect graph on 9 vertices with
+    $\alpha\le3$ (exhaustive).
+
+  The remaining perfect case is equivalent to a polyhedral statement. If the span of the
+  differences $\chi_S-\chi_T$ of maximum stable sets contains some $e_a-e_b$, must some
+  difference have only two nonzero entries? Open.
+  [Attempt](https://github.com/gokhanmergen/agentic-information-theory/blob/main/attempts/zero-error-broadcast-channel/2026-12-06-claude-opus-5-5-perfect-dichotomy.md).
 - No published work settles $\rho^*(C_5)$ (searched 2026-11-27 and 2026-11-28). Semantic
   Scholar lists three papers citing Hu–Shayevitz. OpenCitations adds a fourth:
   Charpenay–Le Treust–Roumy, IEEE T-IT 2026, arXiv:2407.02281. All four cite it only in
