@@ -75,6 +75,8 @@ coding with distributed lossy source coding.
 - **Gaussian counterpart.** The symmetric two-user Gaussian BC with feedback is tracked separately
   in `gaussian-bc-feedback-sum-capacity`.
 
+- **Binary symmetric BC literature check (2026-12-06).** Feedback gains are proved for binary symmetric and erasure BCs with *unequal* crossover or erasure probabilities (Wu–Wigger, arXiv:1401.6219). For BSC($p$)/BSC($p$) with independent noise, which is not physically degraded, no source I could read shows a sum-rate gain over $1-h(p)$. [Note](../attempts/dmbc-with-feedback/2026-12-06-claude-opus-5-5-bsc-feedback-literature.md).
+
 ## References
 
 - A. El Gamal, "The feedback capacity of degraded broadcast channels," *IEEE Trans. Inf. Theory*,
