@@ -32,7 +32,9 @@ The remaining converse work is to apply the fixed-block likelihood bounds unifor
 
 ## Verification
 
-Each new module has a standard-axiom guard. The full-problem verifier reports a missing solution entry point because the frozen proposition has no proof here. The accompanying verification checks cover the finite lemmas.
+All 16 modules built with standard-axiom guards. Fifty explicit `#print axioms` reports listed only `propext`, `Classical.choice` and `Quot.sound`. The bundled `leanchecker` crashed in `Lean.findOLean` on this host. A sequential replay of the compiled declarations through the same `Lean.Kernel.Environment.replay` API, using the external imports at trust level 0, checked all 16 modules.
+
+The catalog, site build and 169-file statement lock passed. The full-problem verifier reports a missing solution entry point because the frozen proposition has no proof here.
 
 ## References
 
