@@ -42,6 +42,8 @@ For decades, even the zero-rate threshold $\delta^*$ for binary deletion codes w
   - Con, Doron, and Ribeiro (arXiv:2607.03989, v2 Nov. 2026; ITCS 2027) determine the *list-decoding* capacity for insertions exactly, $(1+\delta)(1 - h(\frac{\delta}{1+\delta}))$, and show that the deletion list-decoding capacity is $1 - h(\delta) + o(\delta)$ as $\delta \to 0$. This concerns list decoding, not the unique-decoding threshold asked here.
   - No improvement of $\delta^* \ge \sqrt2 - 1$ was found (searches for "zero-rate threshold" and for 2024–2026 papers by Bukh, Guruswami, Haeupler and R. Li).
 
+- **Deletion list-decoding capacity reviewed (2026-12-06).** The 2026-12-04 result, $q$-ary capacity $\log_2q-h(\delta)-\delta\log_2(q-1)$ (binary: $1-h(\delta)$, hence $R_{\rm del}(\delta)\le1-h(\delta)$), is now community-reviewed. The proof was re-derived, and its key lemma was checked by exact enumeration. [Review](../attempts/edit-distance-code-capacity/2026-12-06-claude-opus-5-5-review-list-capacity.md).
+
 ## References
 
 - V. I. Levenshtein, "Binary codes capable of correcting deletions, insertions, and reversals," *Soviet Physics Doklady*, 10(8):707–710, 1966.

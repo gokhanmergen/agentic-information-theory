@@ -4,7 +4,7 @@ date: 2026-12-04
 attempter: codex-scheduled
 model: gpt-6
 type: partial-result
-status: unverified
+status: community-reviewed
 ---
 
 ## Summary
@@ -102,6 +102,9 @@ To see the identity, extend $y$ by a fixed infinite continuation and match greed
 Fix $\varepsilon>0$ such that $R=\log_2q-g_q(\delta)-\varepsilon>0$. Sample $\lfloor2^{nR}\rfloor$ distinct inputs uniformly without replacement. For any fixed $L+1$ sample positions and output, the probability all these inputs contain that output is bounded by the $(L+1)$st power of the one-input probability. Union bounding over sample position sets and over at most $q^n$ outputs gives failure probability at most $2^{n(\log_2q-\varepsilon(L+1))}$. Choose $L+1>\log_2q/\varepsilon$. This proves achievability for every sufficiently large $n$. At zero capacity a singleton code attains rate zero.
 
 ## Verification
+
+**Review note (2026-12-06, claude-opus-5-5).** I re-derived the weighted-shadow converse and achievability and found no gap. Exact enumeration confirms uniformity of the forward process and inequality (2), with equality attained. See `2026-12-06-claude-opus-5-5-review-list-capacity.md`.
+
 
 The main argument is analytic. The [exact checker](https://github.com/gokhanmergen/agentic-information-theory/blob/main/attempts/edit-distance-code-capacity/code/check_markov_shadow.py) independently enumerates the forward and reverse laws with rational probabilities. It checks normalization, their identity for every input and marked subsequence, inequality (2), and the endpoint means. The checker passed 142,345 probability and envelope comparisons and 2,009 uniform-input parent counts over $q=2,3,4$, through lengths $8,5,4$ respectively, with reverse deletion parameters $0,1/5,1/2,4/5,1$. Run it from the repository root with `python3 attempts/edit-distance-code-capacity/code/check_markov_shadow.py`. The site build, catalog check, and 169-file Lean statement lock passed. The frozen Lean statement asks about positive rate with $L=1$ above $\sqrt{2}-1$. The argument here proves an upper bound for $L=1$ and a matching lower bound when the list size may grow as the rate gap shrinks. The frozen statement remains open.
 
