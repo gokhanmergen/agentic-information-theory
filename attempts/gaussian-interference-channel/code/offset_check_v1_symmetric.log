@@ -1,0 +1,11 @@
+(A) g=0.01: min_lam max = nan  vs sqrt(max(1/g,K^2)) = 25.502500
+(A) g=0.05: min_lam max = nan  vs sqrt(max(1/g,K^2)) = 5.512500
+(A) g=0.1: min_lam max = nan  vs sqrt(max(1/g,K^2)) = 3.162278
+(A) g=0.3: min_lam max = nan  vs sqrt(max(1/g,K^2)) = 1.825742
+(A) g=0.5: min_lam max = nan  vs sqrt(max(1/g,K^2)) = 1.414214
+(A) g=0.8: min_lam max = nan  vs sqrt(max(1/g,K^2)) = 1.118034
+(B) g=0.02: target T = 1.85050, Gaussian phi = 0.87907, best PAM+dither phi = 1.85050 (M=1, d=2.550, s=48.0392); gap T - best = -0.00000
+(B) g=0.05: target T = 1.23135, Gaussian phi = 0.30174, best PAM+dither phi = 1.23135 (M=1, d=43.043, s=18.0952); gap T - best = -0.00000
+(B) g=0.1: target T = 0.83048, Gaussian phi = -0.06403, best PAM+dither phi = 0.79847 (M=4, d=6335.092, s=8.1818); gap T - best = +0.03201
+(B) g=0.2: target T = 0.58048, Gaussian phi = -0.31297, best PAM+dither phi = 0.42400 (M=6, d=319.232, s=3.3333); gap T - best = +0.15648
+(B) g=0.4: target T = 0.33048, Gaussian phi = -0.36818, best PAM+dither phi = 0.14639 (M=2, d=82.921, s=1.0714); gap T - best = +0.18409

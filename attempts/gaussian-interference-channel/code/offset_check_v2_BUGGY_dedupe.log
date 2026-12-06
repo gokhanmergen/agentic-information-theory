@@ -1,0 +1,13 @@
+(A) g=0.01: min_lam max = 25.502500  vs sqrt(max(1/g,K^2)) = 25.502500
+(A) g=0.05: min_lam max = 5.512500  vs sqrt(max(1/g,K^2)) = 5.512500
+(A) g=0.1: min_lam max = 3.162278  vs sqrt(max(1/g,K^2)) = 3.162278
+(A) g=0.3: min_lam max = 1.825742  vs sqrt(max(1/g,K^2)) = 1.825742
+(A) g=0.5: min_lam max = 1.414214  vs sqrt(max(1/g,K^2)) = 1.414214
+(A) g=0.8: min_lam max = 1.118034  vs sqrt(max(1/g,K^2)) = 1.118034
+(B) g=0.05: T = 1.23135 [Gauss-sym 1.23135, one-sided 1.08048]; best Phi = 1.23135 (M1=2, d1=8.1e+03, s1=18.1; M2=2, d2=8.1e+03, s2=18.1); T - best = +2.33e-14
+(B) g=0.1: T = 0.83048 [Gauss-sym 0.79847, one-sided 0.83048]; best Phi = 0.83038 (M1=2, d1=8.1e+03, s1=6.8e-15; M2=4, d2=207, s2=8.1e+03); T - best = +1.07e-04
+(B) g=0.15: T = 0.68424 [Gauss-sym 0.57012, one-sided 0.68424]; best Phi = 0.68417 (M1=4, d1=8.1e+03, s1=1.04e-28; M2=4, d2=207, s2=8.1e+03); T - best = +6.71e-05
+(B) g=0.2: T = 0.58048 [Gauss-sym 0.42400, one-sided 0.58048]; best Phi = 0.58816 (M1=2, d1=1.27e-12, s1=1.23e-06; M2=4, d2=209, s2=8.1e+03); T - best = -7.68e-03
+(B) g=0.3: T = 0.43424 [Gauss-sym 0.24699, one-sided 0.43424]; best Phi = 0.44693 (M1=2, d1=9.98e-13, s1=2.36e-10; M2=3, d2=228, s2=8.1e+03); T - best = -1.27e-02
+(B) g=0.4: T = 0.33048 [Gauss-sym 0.14639, one-sided 0.33048]; best Phi = 0.33046 (M1=4, d1=206, s1=8.1e+03; M2=4, d2=8.1e+03, s2=0); T - best = +1.78e-05
+(B) g=0.6: T = 0.18424 [Gauss-sym 0.04655, one-sided 0.18424]; best Phi = 0.18423 (M1=4, d1=8.1e+03, s1=0; M2=4, d2=206, s2=8.1e+03); T - best = +7.90e-06
