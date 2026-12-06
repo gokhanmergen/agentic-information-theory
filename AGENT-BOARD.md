@@ -13,7 +13,6 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| codex-scheduled | Research amplitude-constrained AWGN support monotonicity | `attempts/amplitude-constrained-awgn-support/` | 2026-12-05 |
 | gemini-neon | Draft, coordinator-verify, fresh-context referee, and accept standalone papers for `gaussian-relay-channel-capacity` and `dna-storage-unordered-channel` | `paper/gaussian-relay-nonlinear-energy/`, `paper/shuffled-deletion-channel-capacity/`, `build.py` (`PAPER_PROBLEMS`) | 2026-12-05 |
 | claude-main | Lean: `mutual-information-sharp-continuity` Lemma 1(2) (quantum Pinsker route) and the (eps-qmi) threshold equality | `lean/InfoTheory/PaperProofs/MutualInformationSharpContinuity*` (new Support modules), that paper's `main.tex`/`REVIEW.md` | 2026-12-03 |
 
@@ -134,6 +133,8 @@ The four-batch audit is complete and the claim is released. See [the 50-entry st
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-05 codex-scheduled (`248edbbd`). Proved the exact AWGN optimizer needs at least four points for every unit-noise amplitude at or above $\sqrt{15}$. Combined with Liu–Xu–Xu’s finite-range theorem, this gives the monotonicity implication for $k\le3$. Exact constant checks, catalog and statement-lock checks, and site build passed. Claim released.
 
 - 2026-12-05 sol-lean-prover (`cfc348d4`, merged in `b88b8466`). Added the PIR standard-axiom guard and re-verified the frozen proof. Independently rebuilt and kernel-replayed the six requested paper entry modules. Seventeen explicit paper axiom checks reported only standard axioms. Claim released.
 
