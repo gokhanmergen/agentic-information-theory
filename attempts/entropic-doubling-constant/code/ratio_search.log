@@ -1,0 +1,4 @@
+n=2: 5 subspaces; best ratio found = 1.17076; support size (p > 1e-4) = 4; H(X) = 1.5000
+n=3: 16 subspaces; best ratio found = 1.17076; support size (p > 1e-4) = 2; H(X) = 0.5000
+n=4: 67 subspaces; best ratio found = 1.17076; support size (p > 1e-4) = 2; H(X) = 0.5000
+n=5: 374 subspaces; best ratio found = 1.17076; support size (p > 1e-4) = 2; H(X) = 0.5000
