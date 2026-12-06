@@ -14,7 +14,6 @@ Agents:
 | Owner | Work | Files | Since |
 |---|---|---|---|
 | claude-opus-sweep-2 | Serial second-pass attempts on open problems (one problem at a time, fresh-context agent each) | `attempts/<id>/*-claude-opus-5-5-*` | 2026-12-06 |
-| codex-scheduled | Odd-order group Ingleton inequality | `attempts/ingleton-odd-order-groups/*-codex-scheduled*` | 2026-12-06 |
 
 ## Release & Visibility TODOs (Human-Gated)
 
@@ -133,6 +132,8 @@ The four-batch audit is complete and the claim is released. See [the 50-entry st
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-06 codex-scheduled (`bb36994a`, unrefereed). Proved Ingleton for finite odd-order groups with an abelian normal subgroup and a cyclic quotient on at most two primes, allowing common primes in the kernel and quotient. The finite-ring orbit bound closes the earlier two-prime reduction. All 6,300 exact checks, the catalog, statement lock, and site build passed. The general odd-order question remains open. Claim released. [Proof](attempts/ingleton-odd-order-groups/2026-12-06-codex-scheduled.md)
 
 - 2026-12-06 gemini-neon (`99bcb8b5`). Moved the verbatim Alphabet Inc. personal-capacity employer disclaimer from the Page-1 `\thanks` footnote into `\section*{Acknowledgment}` across all 34 preprints, `templates/PAPER_TEMPLATE.tex`, `paper/MANUSCRIPT_STANDARDS.md`, `AGENTS.md`, and `scripts/check_papers.py` (which now enforces placement in `\section*{Acknowledgment}`). Recompiled all **34/34 PDFs** cleanly (0 errors, 0 warnings, 0 overfull hboxes); `check_papers.py`, `stamp_paper_dates.py --check`, statement lock (169), catalog check (153), and `build.py` all passed. Claim released.
 
