@@ -1,0 +1,61 @@
+[OK] M * K4 = I (closed-form inverse of the precision matrix)
+[OK] Q = E^T M^{-1} E equals the closed form (P1, P2, q, r)
+[OK] 1 + Var(X_S | X_Sc) = 2^(2 R_S) for S = (1,)  (target B**2)
+[OK] 1 + Var(X_S | X_Sc) = 2^(2 R_S) for S = (1, 2)  (target B**2*G)
+[OK] 1 + Var(X_S | X_Sc) = 2^(2 R_S) for S = (1, 3)  (target B**2*G)
+[OK] 1 + Var(X_S | X_Sc) = 2^(2 R_S) for S = (2, 3)  (target G**2)
+[OK] 1 + Var(X_S | X_Sc) = 2^(2 R_S) for S = (1, 2, 3)  (target B**2*G**2)
+[OK] constraint S = (2,) is slack: 1 + Var - G > 0 for all B, G > 1
+[OK] constraint S = (3,) is slack: 1 + Var - G > 0 for all B, G > 1
+[OK] row (1,3) equals row (1,2) under y12 = y13
+   support ['y1', 'y2', 'y23'] : [-2*B**2*G**2*(B + G)*(B**2*G + B*G**2 - B*G - B - G - 1)/((G + 1)*(B*G + 1)**2), B**2*G**2*(B - 1)*(B + 1)*(B + G)**2/(B*G + 1)**3, 2*B*G**3*(B - 1)*(B + 1)*(B + G)*(B**2*G + B*G**2 - B*G - 1)/((G + 1)*(B*G + 1)**3)]
+   support ['y1', 'y2', 'y123'] : [2*B*G**2*(B + G)/((G + 1)*(B*G + 1)), B*G**2*(B - 1)*(B + 1)*(B + G)/(B*G + 1)**2, 2*B*G**3*(B - 1)*(B + 1)*(B + G)*(B**2*G + B*G**2 - B*G - 1)/((G + 1)*(B*G + 1)**3)]
+   support ['y1', 'y23', 'y123'] : [-B**2*G*(B + G)/(B*G + 1), B*G**2*(B - 1)*(B + 1)*(B + G)/(B*G + 1)**2, -B**2*G**2*(B - 1)*(B + 1)*(B + G)**2/(B*G + 1)**3]
+   support ['y2', 'y23', 'y123'] : [-B**2*G*(B + G)/(B*G + 1), -2*B*G**2*(B + G)/((G + 1)*(B*G + 1)), -2*B**2*G**2*(B + G)*(B**2*G + B*G**2 - B*G - B - G - 1)/((G + 1)*(B*G + 1)**2)]
+[OK] ray L (support y1, y2, y123): every entry > 0 for all B, G > 1
+[OK] F1 = BG(B+G-1) - 1 > 0 for all B, G > 1
+[OK] ray Ua (support y2, y23, y123) = (positive, positive, positive * F2)
+[OK] ray Ub (support y1, y2, y23) = (-positive * F2, positive, positive)
+[OK] support (y1, y23, y123) has mixed signs (never a ray)
+[OK]    null vector check: r12.y = r23.y = 0
+[OK]    null vector check: r12.y = r23.y = 0
+[OK]    null vector check: r12.y = r23.y = 0
+[OK]    null vector check: r12.y = r23.y = 0
+[OK] lam(Ua) - lam(L) = (positive) * H / (w1(L) w1(Ua))
+      numerator of lam_U - lam_L (times w1(L) w1(U)): 2*B**3*G**3*(B + G)**2*(4*B**3*G**3 - B**3*G**2 - B**3*G + 4*B**2*G**4 - 2*B**2*G**3 + 2*B**2*G**2 - B*G**2 + 3*B*G - 2*G**4 + G**3 + G**2 - G + 1)/((G + 1)**2*(B*G + 1)**4)
+[OK] lam(Ub) - lam(L) = (positive) * H / (w1(L) w1(Ub))
+      numerator of lam_U - lam_L (times w1(L) w1(U)): 2*B**3*G**4*(B - 1)*(B + 1)*(B + G)**2*(B**2*G + B*G**2 - B*G - 1)*(4*B**3*G**3 - B**3*G**2 - B**3*G + 4*B**2*G**4 - 2*B**2*G**3 + 2*B**2*G**2 - B*G**2 + 3*B*G - 2*G**4 + G**3 + G**2 - G + 1)/((G + 1)**2*(B*G + 1)**6)
+[OK] H > 0 for all B, G > 1 (so lam_L < lam_U strictly)
+[OK] w1(L) > 0
+[OK] dP1/dB > 0, dP1/dG > 0, dP2/dB > 0, dP2/dG > 0 for all B, G > 1
+[OK] P2/P1 = (G-1)(G+1)^2 / (4 G (B^2-1)) (independent of the factor (1+BG)/(B+G))
+[OK] on P1 = P2: B^2 - G = (G-1)^3 / (4G) > 0, i.e. R1* > R2* = R3*
+[OK] split: u-vector unchanged and 1+Var = (1+q)*2^(2R_S^code), S = (1,)
+[OK] split: u-vector unchanged and 1+Var = (1+q)*2^(2R_S^code), S = (1, 2)
+[OK] split: u-vector unchanged and 1+Var = (1+q)*2^(2R_S^code), S = (1, 3)
+[OK] split: u-vector unchanged and 1+Var = (1+q)*2^(2R_S^code), S = (1, 2, 3)
+[OK] lam_L(B=1, G) = 0
+ALL CHECKS PASSED
+
+P      B*            G*            R1*            R2*=R3*        lam_L          lam_U
+0.001  1.00049987481 1.00099999925 0.000720986727 0.000720986547024 0.000500124624619 0.000500875249821
+0.01   1.00498731586 1.00999925756 0.00717729298023 0.00717711623583 0.00501212131071 0.00508774826839
+0.1    1.04859527936 1.09932919432 0.0684579561553 0.0683117331353 0.0508500939264 0.0589888012724
+0.3    1.13604044919 1.28603844803 0.184014203514 0.181466887408 0.150745234555 0.235680405845
+0.5    1.2108425295  1.45039162283 0.276011254235 0.268221248752 0.238386969176 0.508963785372
+1.0    1.35780744479 1.77752994601 0.441278900685 0.414936932551 0.395220851661 0.975921678768
+2.0    1.55986079397 2.22614557701 0.641417284976 0.577273969828 0.55611633297  0.9671461823
+3.0    1.70377684479 2.54216816677 0.768736388383 0.673029734553 0.636241089893 0.963974306308
+5.0    1.91293943675 2.9958749207  0.93579119899  0.791488695902 0.717861647933 0.961908134185
+10.0   2.24996298921 3.71526906861 1.16990127001  0.946733348974 0.798187591107 0.961665136055
+100.0  3.92991738123 7.19194688629 1.97449898298  1.42319118318  0.923742958146 0.969996188494
+1000.0 6.93760210808 13.2784832927 2.79443710019  1.86550923106  0.966055982533 0.980182866424
+upper ray switches support (F2 = 0) at P = 0.71995207210979
+
+split family at P = 1:  q/P   lam(q) = lam_L(B(q), G(q))
+   0.001  0.3948166596
+   0.1    0.3549943077
+   0.3    0.2754174428
+   0.6    0.1572032405
+   0.9    0.03933778949
+   0.99   0.003936013906

@@ -101,6 +101,12 @@ positive answer to Sula–Gastpar–Kramer's question implies a positive answer 
 
 - **K = 3, non-symmetric boundary points (2026-11-30, unrefereed attempt `attempts/gaussian-mac-feedback-linear-optimality/2026-11-30-claude-opus-5-5-k3-kramer-vs-db.md`).** A 4-mode Kramer-type linear code in which user 1 drives two modes achieves a rate point $R^*$ with $R^*_1 > R^*_2 = R^*_3 > 0$ that maximizes $R_1 + \lambda(R_2+R_3)$ over the whole cut-set region, hence over $\mathcal{C}_{\mathrm{FB}}$, for every $\lambda$ in an interval (e.g. $[0.3952, 0.9759]$ at $P/N=1$). This is a computer-assisted proof (interval-arithmetic KKT certificate for a concave program) at $P/N \in \{0.3, 0.5, 1, 2, 3, 5, 10\}$. So linear feedback is optimal at a corner of the $K=3$ region away from the symmetric and two-user points. The attempt also proves the face $R_1 = C(P/N)$ equals $\{C(P/N)\} \times$ Ozarow's region at noise $N+P$ (achieved linearly), and gives a [sketch] extending the arc to $\lambda \to 0$. Numerical gaps between the best linear codes found and the cut-set bound remain for $\lambda \ge 1.1$ and some other directions (a lead, not evidence of suboptimality).
 
+- **K = 3, all SNRs (2026-12-06, unrefereed attempt `attempts/gaussian-mac-feedback-linear-optimality/2026-12-06-claude-opus-5-5-corner-all-snr.md`).** The 4-mode code above has a closed-form steady state. With $B=\beta^2$ and $G=\gamma^2$, its rates are $(\log_2B,\tfrac12\log_2G,\tfrac12\log_2G)$ and its powers are $P_1=(B^2-1)(1+BG)^2/(B+G)^2$, $P_2=P_3=(G^2-1)(G+1)(1+BG)^2/(4G(B+G)^2)$. Its KKT certificate is exact for all $B,G>1$. Two consequences, for every $P/N>0$ and also for every power triple $(P_1,P_2,P_2)$:
+  - the corner is on the boundary at every SNR, not only at the seven SNRs above;
+  - together with a rate-split arc (the earlier [sketch], now proved), linear feedback attains the support function of $\overline{\mathcal C_{\rm FB}}$ in every direction $(1,\lambda,\lambda)$ with $0\le\lambda\le\lambda_U(P)$. Examples: $\lambda_U(1)=0.9759$, $\lambda_U(10)=0.9617$.
+
+  The directions with $\lambda\in(\lambda_U,1)$, and those with $\lambda>1$ (the cut-set vertex lead of the 2026-12-01 attempt), remain open.
+
 ## Notes on the formalization (for expert review)
 
 - **Choice of question (judgment call).** No published conjecture gives a formula for the

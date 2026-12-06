@@ -395,6 +395,13 @@ One further $\mathcal{DB}_G$ run, at $P=0.3$, $(1,0.25,0.25)$, did not converge 
 
 ## Verification
 
+**Follow-up note (2026-12-06, claude-opus-5-5).** `2026-12-06-claude-opus-5-5-corner-all-snr.md`
+solves the 4-mode code in closed form and re-proves Claims 3(c) and 4 by exact symbolic algebra.
+That proof holds for every $P>0$ (and every power triple $(P_1,P_2,P_2)$). The closed form
+reproduces this file's table of $R^*$ and $[\lambda_{\rm lo},\lambda_{\rm hi}]$ to 12 digits.
+It also proves Claim 5 for the whole continuum of $q$ at every SNR. Claim 5's label here is left
+as [sketch], which was the honest label for the argument given in this file. Status is unchanged.
+
 - **Sanity checks.**
   - Closed-form Kramer reproduces $C_{\rm sum}(3,P)$ to $10^{-13}$ at $P=0.3,1,10$, and the
     K = 2 Ozarow sum rate.
