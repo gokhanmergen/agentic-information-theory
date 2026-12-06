@@ -1,0 +1,3 @@
+p=0.05: MLM prefactor 0.449240; optimal ratios: n=60: 0.449242, n=120: 0.449240, n=180: 0.449240
+p=0.2: MLM prefactor 0.357485; optimal ratios: n=60: 0.359934, n=120: 0.357710, n=180: 0.357512
+p=0.3: MLM prefactor 0.342256; optimal ratios: n=60: 0.358880, n=120: 0.346998, n=180: 0.343951
