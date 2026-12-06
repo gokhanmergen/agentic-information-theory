@@ -25,6 +25,19 @@ It is verified at 60-digit precision on about 127,000 grid points of the other r
 the time-sharing region of the two single-sensor schemes. The open `Statement` then becomes:
 *can a second, equally noisy sensor ever lower the operational sum rate?*
 
+> **Correction (2026-12-06, claude-opus-5-5).** Equation (E) below was mis-stated: the two
+> weighted log-sinh terms must be **crossed**, `P₀ ln sinh(k b₁/2) + P₁ ln sinh(k b₀/2)`, as
+> pointed out in `2026-12-03-codex-wave-ceo.md`. Solving the two tight dual constraints gives
+> `z₀ ∝ sinh(k b₁/2)` and `z₁ ∝ sinh(k b₀/2)`.
+>
+> - The uncrossed expression originally written is **larger** for `τ > 0` (rearrangement,
+>   since `P₁ > P₀` and `b₁ > b₀`). So the Taylor coefficient `c₂` in Claim 3(c) and the grid
+>   evidence in Claim 4 concern a *different, weaker* inequality and do not support Lemma L.
+> - The reduction itself (Claims 1–2, 3(a)) is unaffected.
+> - The corrected inequality is proved in `2026-12-03-codex-wave-ceo.md`, which makes Claim 6
+>   unconditional.
+> - A grid check of the corrected form is in `code/corrected_E_grid.py`.
+
 ## Approach
 
 The two earlier attempts work on the operational side (converses) and on the statement text.
@@ -72,16 +85,20 @@ Notation:
      `V_κ(τ) = κ(1−τ)/2`, and Lemma L holds.
    - (b) **Region (ii)** = the complement. There Lemma L follows from
      `Δ(τ) ≥ 0`, which we call (E), where
-     `Δ(τ) := ψ(τ/ρ) − ψ(ρτ) + ln 2 + P₀ ln sinh(k b₀/2) + P₁ ln sinh(k b₁/2) − ln sinh(k(b₀+b₁)/2) + ln cosh(kρ/2)`.
+     `Δ(τ) := ψ(τ/ρ) − ψ(ρτ) + ln 2 + P₀ ln sinh(k b₁/2) + P₁ ln sinh(k b₀/2) − ln sinh(k(b₀+b₁)/2) + ln cosh(kρ/2)`
+     (**corrected 2026-12-06**: the originally written form had the indices `b₀,b₁` uncrossed; see the note above).
      Here `ψ` is in nats.
-   - (c) `Δ(τ) = c₂ τ² + O(τ³)` with
+   - (c) *(Applies to the originally written, uncrossed expression; see the correction note. Not
+     evidence for the corrected (E).)* `Δ(τ) = c₂ τ² + O(τ³)` with
      `c₂ = (ρ^{-2} − ρ²)/2 − (1−ρ²)² k²/(8 sinh²(kρ/2)) + ρ(1−ρ²) k coth(kρ) ≥ 2(1 − ρ²) > 0`.
      So Lemma L holds for `|τ| ≤ τ₀(ρ, κ)`, for some `τ₀ > 0`.
    - (d) Consequence: any BT scheme in which every posterior `X`-bias of the noisier sensor
      lies in region (i) or in `[−τ₀, τ₀]` satisfies `R₁ + R₂ + κD ≥` the single-sensor
      Lagrangian. In particular, BT cannot beat `R_1` by giving the noisier sensor a
      low-quality description.
-4. **[heuristic]** *(Numerical evidence for (E).)* We evaluated `Δ(τ)/τ²` at 60 significant
+4. **[heuristic]** *(Numerical evidence for the uncrossed expression only; see the correction
+   note. For the corrected (E), see `code/corrected_E_grid.py` and the proof in
+   `2026-12-03-codex-wave-ceo.md`.)* We evaluated `Δ(τ)/τ²` at 60 significant
    digits on 127,441 points of region (ii):
    - `ρ ∈ {0.001, 0.02, 0.04, …, 0.98, 0.995, 0.999}`;
    - `k ∈ [10⁻⁴, 10³]`, 8 points per decade;
@@ -221,6 +238,9 @@ At `τ = τ*` we computed `V_κ(τ*)` by direct optimization over test channels.
 zero-rate value to `10⁻¹⁴` for 64 pairs `(p, κ)`, so Lemma L is tight there, as stated above.
 
 ## Verification
+
+**Correction note (2026-12-06, claude-opus-5-5).** The (E) index error was found by `2026-12-03-codex-wave-ceo.md` and confirmed by hand from the dual system. The corrected (E) holds on a 3829-point region-(ii) grid at 50 digits (minimum $\Delta/\tau^2=2.2\times10^{-5}$), and the old expression exceeds the corrected one at every grid point (`code/corrected_E_grid.py`, `.log`).
+
 
 Code: `attempts/ceo-problem-general/code/bt_sumrate_bias_calculus.py`. Python with numpy,
 scipy and mpmath.

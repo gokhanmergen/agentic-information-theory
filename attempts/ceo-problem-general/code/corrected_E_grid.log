@@ -1,0 +1,2 @@
+3829 region-(ii) grid points; min corrected Delta/tau^2 = 2.1936621e-5 at rho=0.99, k=0.3162, tau=0.1485
+min (old uncrossed - corrected) = 1.25046e-7  (>= 0 confirms the old expression dominates)
