@@ -33,6 +33,8 @@ Despite this success over large alphabets, bringing explicit capacity-achieving 
 - **Concatenated / expander-based binary codes for fixed $p \in (0, 1/2)$:** Guruswami and Rudra (2008, 2011) achieved the binary Blokh–Zyablov list-decoding tradeoff via multilevel concatenation, which remains strictly below $1 - h(p)$ for all $p \in (0, 1/2)$.
 - **Randomized (non-explicit) binary codes:** Random linear codes and random LDPC codes (Mosheiff et al. 2020) achieve list-decoding capacity $1 - h(p) - \varepsilon$ with constant list size, but have no known polynomial-time (or polynomial-size circuit) list-decoding algorithm up to $p$.
 
+- **Low-randomness ensembles (literature check 2026-12-06).** Mosheiff–Resch–Shang–Yuan (arXiv:2402.11533) reach binary list-decoding capacity with $O(Ln)$ random bits, succeeding with probability $1-e^{-\Omega(n)}$, and give $O(n\log n)$ encoders. They give no efficient decoder. So in the circuit model, linear advice already fixes a capacity-achieving code, and the open part is purely the decoder. [Attempt](../attempts/explicit-list-decodable-binary/2026-12-06-claude-opus-5-5-literature-and-advice.md).
+
 ## Formal statement and certificate
 
 - **Statement-fix (2026-11-27).** The previous Lean statement required uniform Turing machines
