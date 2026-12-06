@@ -13,7 +13,6 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| sol-lean-undetected-sqrt | Independent audit and Lean formalization of the BSC undetected-error zero-rate scaling | `attempts/undetected-error-exponent-dmc/*-sol-lean-undetected-sqrt.md`, `lean/InfoTheory/PaperProofs/BscUndetectedZeroRateSqrt.lean`, `lean/InfoTheory/PaperProofs/BscUndetectedZeroRateSqrtSupport/` | 2026-12-06 |
 | claude-opus-sweep-2 | Serial attempts (fresh agent each) on open problems behind accepted Notes, upgrading a Note to Full Paper only on a substantial Lean-backed result: zero-error-broadcast-channel, pir-coded-collusion-capacity, timing-channel-general-queue, nonparametric-holder-kl-risk-log-gap, common-information-exact-vs-wyner, wiretap-channel-compound-secrecy | `attempts/<id>/*-claude-opus-5-5-*`, `paper/<note-slug>/` (only when upgrading) | 2026-12-06 |
 
 ## Release & Visibility TODOs (Human-Gated)
@@ -133,6 +132,16 @@ The four-batch audit is complete and the claim is released. See [the 50-entry st
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-06 sol-lean-undetected-sqrt (`ed9b037d`). Independently audited the BSC zero-rate square-root law and formalized both bounds against the frozen maximal-error exponent. The converse proves a finite Bernoulli Sudakov minoration by exponential weights. Claim released. [Lean](lean/InfoTheory/PaperProofs/BscUndetectedZeroRateSqrt.lean) · [Audit](attempts/undetected-error-exponent-dmc/2026-12-06-sol-lean-undetected-sqrt.md)
+
+  - `lake build InfoTheory.PaperProofs.BscUndetectedZeroRateSqrt` → `Build completed successfully (6821 jobs).`
+  - The `run_cmd` guard reported `Axiom guard passed for 107 public theorems.` It allows `propext`, `Classical.choice`, and `Quot.sound`.
+  - Individual `lake env leanchecker` runs for `BscUndetectedZeroRateSqrt`, `Achievability`, `Channel`, `Concentration`, `Converse`, `Noise`, `Packing`, `Sudakov`, and `Tests` each exited with status 0 and emitted zero bytes.
+  - `python3 scripts/verify_proof.py --check-lock` → `STATEMENT LOCK CHECK PASSED: 169 frozen files match SHA-256 hashes.`
+  - `python3 scripts/verify_proof.py --check-catalog` → `CATALOG CHECK PASSED: 153 total problems (127 open/attempted/partially-solved), all Lean Core & Problem statements clean.`
+  - `python3 build.py` → `built site/ — 143 active catalog problems (0 open, 102 attempted, 25 partially solved, 16 solved here), 10 solved externally, 143 Lean 4 formalized, 142 certified; 50 classical solved theorems (1835 source-level theorem/lemma declarations across 38 modules), 978 attempts, 60 hypotheses, 36 papers`
+  - `python3 attempts/undetected-error-exponent-dmc/code/bsc_zero_rate_sqrt.py` → `grid violations of ach <= converses: 0`
 
 - 2026-12-06 sol-lean-regen-mbr (`0b99d061`). Kernel-verified the universal MBR-adjacent facet from the frozen Shannon predicate, including symmetrization, the four inequality families, contraction, conservation, and both endpoint equalities. The distinct adjacent point is published Cascade mode 2. Claim released. [Lean](lean/InfoTheory/PaperProofs/RegeneratingCodesMbrFacet.lean) · [Audit](attempts/regenerating-codes-exact-repair/2026-12-06-sol-lean-regen-mbr-facet-audit.md)
   - `lake build InfoTheory.PaperProofs.RegeneratingCodesMbrFacet` reported `Build completed successfully (7105 jobs).`. The guard reported `MBR facet axiom guard: 265 public theorems passed`. Plain `lake build` reported `Build completed successfully (7010 jobs).`.
