@@ -1,0 +1,12 @@
+PASS [0.00s] attempts/regenerating-codes-exact-repair/code/certificates/4_3_F1.json: (4,3,3) 4*alpha + 6*beta >= 3 (D=1, 18 submod + 3 mono ineqs, 0/1 exact residual)
+PASS [0.00s] attempts/regenerating-codes-exact-repair/code/certificates/5_3_F1.json: (5,3,4) 7*alpha + 17*beta >= 5 (D=1, 10 submod + 2 mono ineqs, 0/1 exact residual)
+PASS [0.00s] attempts/regenerating-codes-exact-repair/code/certificates/5_4_F1.json: (5,4,4) 15*alpha + 10*beta >= 6 (D=1, 16 submod + 1 mono ineqs, 0/1 exact residual)
+PASS [0.00s] attempts/regenerating-codes-exact-repair/code/certificates/5_4_F2.json: (5,4,4) 5*alpha + 10*beta >= 3 (D=2, 26 submod + 1 mono ineqs, 0/1 exact residual)
+PASS [0.00s] attempts/regenerating-codes-exact-repair/code/certificates/6_3_F1.json: (6,3,5) 10*alpha + 34*beta >= 7 (D=1, 15 submod + 3 mono ineqs, 0/1 exact residual)
+PASS [0.01s] attempts/regenerating-codes-exact-repair/code/certificates/6_4_F1.json: (6,4,5) 44*alpha + 49*beta >= 17 (D=1, 39 submod + 3 mono ineqs, 0/1 exact residual)
+PASS [0.01s] attempts/regenerating-codes-exact-repair/code/certificates/6_4_F2.json: (6,4,5) 16*alpha + 46*beta >= 9 (D=34, 41 submod + 4 mono ineqs, 0/1 exact residual)
+PASS [0.60s] attempts/regenerating-codes-exact-repair/code/certificates/7_4_F1.json: (7,4,6) 89*alpha + 142*beta >= 34 (D=2106, 218 submod + 17 mono ineqs, 0/1 exact residual)
+PASS [0.12s] attempts/regenerating-codes-exact-repair/code/certificates/7_4_F2.json: (7,4,6) 11*alpha + 42*beta >= 6 (D=15, 43 submod + 9 mono ineqs, 0/1 exact residual)
+PASS [0.23s] attempts/regenerating-codes-exact-repair/code/certificates/7_5_F3.json: (7,5,6) 15*alpha + 50*beta >= 7 (D=3700, 101 submod + 7 mono ineqs, 0/1 exact residual)
+
+ALL 10 CERTIFICATES INDEPENDENTLY VERIFIED WITH 0/1 EXACT RATIONAL RESIDUAL!
