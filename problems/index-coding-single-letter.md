@@ -38,6 +38,8 @@ Consequently, characterizing $\beta(G)$ sits at the very core of network informa
 - **Connection to network coding undecidability:** Cheuk Ting Li's (2023) proof of undecidability for exact zero-error network coding solvability does *not* immediately prove undecidability of approximating the asymptotic broadcast rate $\beta(G)$ (the infimum over all blocklengths $t \ge 1$).
 - **Exact binary blocklength attainment (2026-12-03):** The [index coding attempt](../attempts/index-coding-single-letter/2026-12-03-codex-attack-index.md) reduces Li's arbitrary-blocklength network problem to deciding whether an ordinary side-information graph admits a code at a given integer rate at any finite blocklength. This question is undecidable even for sparse bipartite instances of prescribed girth. The same attempt exhibits an integer limiting rate that no finite block attains and identifies approximation of $\beta$ with approximation of a network correct-decoding exponent.
 
+- **Conic-program form and a conditional computability reduction (2026-12-05, unrefereed).** Yan–Yeung–Zhang achievability combined with Langberg–Effros (zero-error = ε-error for index coding) gives $\beta(G)=\min\{h(Y): h\in \overline{\mathrm{cone}}(\Gamma^*\cap L_{12})\cap L_{45},\ h(X_i)=1\}$. Invalid conditional inequalities on $\Gamma^*\cap L_{12}$ are recursively enumerable. So $\beta$ is computable if the valid ones are too. Li's undecidability of conditional linear information inequalities suggests this sufficient condition fails for the class as a whole. See `attempts/index-coding-single-letter/2026-12-05-claude-opus-5-5-conic-lp-reduction.md`.
+
 ## Formal statement and certificate
 
 - **Adversarial check (2026-11-27): Statement is faithful.** The Turing-machine formulation
