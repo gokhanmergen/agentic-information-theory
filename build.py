@@ -636,6 +636,7 @@ PAPER_PROBLEMS = {
     "qsc-two-valued-hypercontractivity": ["hypercontractivity-ribbon-discrete"],
     "rdp-fisher-wasserstein-law": ["non-asymptotic-lossy-dispersion", "variable-length-rd-infinite-dmax", "channel-simulation-permutation-invariant"],
     "sdpi-hypercontractivity-separation": ["sdpi-kl-vs-chisq-equality"],
+    "shearer-gibbs-stability": ["union-closed-sets-conjecture", "entropic-doubling-constant", "li-medard-conjecture"],
     "shuffled-deletion-channel-capacity": ["dna-storage-unordered-channel"],
     "witsenhausen-forest-subadditivity": ["graph-entropy-subadditivity"],
     "zero-error-broadcast-c5": ["zero-error-broadcast-channel"],

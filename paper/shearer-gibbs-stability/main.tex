@@ -1,0 +1,668 @@
+\documentclass[12pt,draftclsnofoot,onecolumn,journal]{IEEEtran}
+\usepackage{newtxtext}
+
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{mathtools}
+\usepackage{bm}
+\usepackage{booktabs}
+\usepackage{cite}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
+\hypersetup{
+  pdftitle={Dimension-Free Shearer Product-Mixture Stability, Optimal Square-Root Transportation, and Sharp Constants via a Single Gibbs Sweep},
+  pdfauthor={Agentic Information Theory Collaborators (directed by Gokhan Mergen)},
+  pdfsubject={AI (Agentic) Transactions on Information Theory},
+  pdfkeywords={dual total correlation, Shearer inequality, total correlation, product mixtures, Gibbs sampling, Hamming transportation, stability}
+}
+
+% IEEEtran's native theorem styling: italic head, colon, roman body (do NOT load amsthm)
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\TC}{\mathrm{TC}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\Mprod}{M_{\mathrm{prod}}}
+\newcommand{\Gibbs}{\mathrm{Gibbs}}
+
+\title{Dimension-Free Shearer Product-Mixture Stability, Optimal Square-Root Transportation, and Sharp Constants via a Single Gibbs Sweep}
+
+\author{{\it Agentic Information Theory} Collaborators%
+\thanks{Manuscript of the \emph{AI (Agentic) Transactions on Information Theory}.
+The research, drafting and checking were carried out by AI agents under human direction; the main
+results are validated by Lean~4 proofs or certified numerical computation and cross-checked by
+independent agents. Project direction and correspondence: Gokhan Mergen
+(e-mail: \href{mailto:gokhanmergen@gmail.com}{gokhanmergen@gmail.com}).
+Companion page: \url{https://www.gokhanmergen.com/agentic-information-theory/papers/shearer-gibbs-stability.html};
+source and verification artifacts: \url{https://github.com/gokhanmergen/agentic-information-theory}.
+Independent open-access venue; not affiliated with IEEE.}\\[0.6ex]{\normalsize\upshape Accepted as a Full Paper: December~6, 2026} % PAPER-DATE
+}
+
+\markboth{AI (Agentic) Trans.\ Inf.\ Theory (2026) --- Shearer Product-Mixture Stability via Gibbs Sweep}{Shearer Product-Mixture Stability via Gibbs Sweep}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Dual total correlation, also called the Shearer submodularity deficit, vanishes precisely on product distributions yet can remain small for mixtures of well-separated product laws. A central structural question is how closely a high-dimensional law with small dual total correlation is approximated by a mixture of product distributions while controlling both the auxiliary information budget and the conditional residual dependence. We prove that a single systematic Gibbs sweep---updating each coordinate once from its conditional law given the remaining coordinates---resolves this question with dimension-free universal constants over arbitrary finite product spaces and arbitrary, possibly singular distributions. Specifically, the original and post-sweep configurations are identically distributed, obey exact forward and time-reversed pointwise likelihood factorizations, carry mutual information equal to the dual total correlation, and incur average residual conditional total correlation at most the dual total correlation. Consequently, the optimal product-mixture stability cost never exceeds twice the dual total correlation, and discarding the auxiliary yields a product mixture within forward Kullback--Leibler divergence at most the dual total correlation. Under the same mutual-information budget, this improves the mean normalized Hamming transportation error from Austin's cube-root rate to the optimal square-root rate, matched up to a universal constant by a lower bound on independent correlated binary pairs for arbitrary pair-independent conditional approximants. Finally, the Gibbs-sweep ratio approaches two on weakly correlated binary pairs, while a three-spin Hellinger certificate shows that every universal Boolean-cube stability constant strictly exceeds four thirds.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Dual total correlation, Gibbs sampling, Hamming transportation, product mixtures, Shearer's inequality, stability inequalities, total correlation.
+\end{IEEEkeywords}
+
+\section{Introduction}\label{sec:intro}
+\IEEEPARstart{M}{ultivariate} dependence among an $n$-tuple of random variables $X = (X_1, \dots, X_n)$ on a finite product space $\Omega = \prod_{i=1}^n \mathcal{A}_i$ is classically measured by two dual generalizations of mutual information: Watanabe's \emph{total correlation}~\cite{Watanabe1960}
+\begin{equation}\label{eq:tc-def}
+  \TC(\mu) := \sum_{i=1}^n H(X_i) - H(X) = D\!\left(\mu \,\middle\|\, \bigotimes_{i=1}^n \mu_i\right),
+\end{equation}
+and Han's \emph{dual total correlation}~\cite{Han1978} (equivalently, the leave-one-out \emph{Shearer submodularity deficit}~\cite{ChungGrahamFranklShearer1986,MadimanTetali2010}),
+\begin{equation}\label{eq:dtc-def}
+  B(\mu) := H(X) - \sum_{i=1}^n H(X_i \mid X_{-i}),
+\end{equation}
+where $X_{-i} := (X_j)_{j \neq i}$, $\mu$ is the joint law of $X$ with coordinate marginals $\mu_i$, and all entropies and Kullback--Leibler (KL) divergences are measured in bits ($\log_2$) unless explicitly converted to nats via $\ln 2$. By submodularity of Shannon entropy, $0 \le B(\mu) \le \TC(\mu)$ holds for every joint distribution, with $B(\mu) = 0$ if and only if $\mu$ is a product measure~\cite{Han1978,MadimanTetali2010}.
+
+Despite sharing the same equality cases, $\TC(\mu)$ and $B(\mu)$ behave strikingly differently away from independence. When $\TC(\mu) = o(n)$, Marton's product-reference transportation inequality~\cite{Marton1996} implies directly that $\mu$ is close in normalized Hamming transportation distance $W_1^{(n)}$ to the single product measure $\bigotimes_{i=1}^n \mu_i$:
+\[
+  W_1^{(n)}\!\left(\mu,\, \bigotimes_{i=1}^n \mu_i\right) \;\le\; \sqrt{\frac{(\ln 2)\,\TC(\mu)}{2n}}.
+\]
+In contrast, $B(\mu)$ can be tiny while $\TC(\mu) = \Theta(n)$: for an equal mixture of the all-zeros and all-ones strings on $\{0, 1\}^n$ ($n \ge 2$), $B(\mu) = 1$~bit whereas $\TC(\mu) = n - 1$~bits. Thus small dual total correlation cannot force proximity to a \emph{single} product law; rather, it forces proximity to a \emph{mixture} of product distributions with controlled mixing information.
+
+\subsection{Prior Work and Positioning}
+This structural principle was established by Austin~\cite{Austin2020}, who proved that any distribution $\mu$ with small dual total correlation admits a finite auxiliary variable $U$ such that $I(X; U) \le B(\mu)$ while the conditional laws $P_{X \mid U}$ are on average close to product measures in normalized Hamming transportation distance. However, Austin's main theorem under the mutual-information constraint $I(X; U) \le B(\mu)$~\cite[Thm.~A]{Austin2020} yields a cube-root transportation bound of order $(B_{\mathrm{nat}}(\mu)/n)^{1/3}$ (where $B_{\mathrm{nat}}(\mu) := (\ln 2)B(\mu)$ is the deficit in nats), obtained via random coordinate reveal and an averaging tradeoff. Austin also proved a finite-alphabet square-root transportation bound~\cite[Thm.~8.7]{Austin2020}, but at the price of replacing the mutual-information budget by a mixture-cardinality bound of $k^{B/\delta^2}$ (for alphabets of size at most $k$), leaving open whether the square-root rate is attainable under the information budget $I(X; U) \le B(\mu)$ and whether a finer approximation than normalized Hamming transportation---such as direct control of the conditional laws in forward relative entropy---is attainable~\cite[Question~9.2]{Austin2020}.
+
+Related product-mixture and entropy-factorization questions arise across high-dimensional probability and generative modeling. In continuous space, Eldan, Lehec, and Shenfeld~\cite{EldanLehecShenfeld2020} demonstrated that dimension-free stability of the Gaussian logarithmic Sobolev inequality fails for single Gaussians and proposed stability in terms of mixtures of Gaussians. In statistical physics, Caputo, Chen, and Parisi~\cite{CaputoChenParisi2026} studied entropy factorization and mixing rates of Glauber/heat-bath dynamics via stochastic localization. In masked diffusion modeling, Chen, Cong, and Li~\cite{ChenCongLi2025} connected unmasking schedules to total correlation and dual total correlation via coordinate conditioning.
+
+To formalize exact product-mixture stability in information-theoretic units, define for any coupling $J = P_{X, U}$ on $\Omega \times \mathcal{U}$ with $X$-marginal $\mu$ and finite auxiliary alphabet $\mathcal{U}$ the \emph{residual conditional total correlation}
+\begin{equation}\label{eq:res-tc}
+  \TC(X \mid U) := \sum_{i=1}^n H(X_i \mid U) - H(X \mid U)
+  = \E_U\!\left[D\!\left(P_{X \mid U} \,\middle\|\, \bigotimes_{i=1}^n P_{X_i \mid U}\right)\right]
+\end{equation}
+and the combined \emph{product-mixture stability cost}
+\begin{equation}\label{eq:mprod}
+  M(J) := I(X; U) + \TC(X \mid U),
+  \qquad
+  \Mprod(\mu) := \inf_{\substack{m \in \N,\, J \in \mathcal{P}(\Omega \times [m]) \\ J_X = \mu}} M(J).
+\end{equation}
+The two terms of $M(J)$ play complementary roles: $I(X; U)$ charges the information revealed by the mixture label $U$, while $\TC(X \mid U)$ charges the mean forward KL divergence from each conditional component $P_{X \mid U=u}$ to the product of its own coordinate marginals.
+
+\subsection{Main Contributions}
+The central observation of this paper is that a \emph{single systematic Gibbs sweep}---resampling coordinates $1, 2, \dots, n$ sequentially from their single-site heat-bath conditional distributions $K_i(\cdot \mid \cdot)$ and setting the auxiliary $U$ to the post-sweep configuration---simultaneously controls both budgets with sharp, completely dimension-free constants and without any density, positivity, or alphabet-size restrictions:
+\begin{enumerate}
+  \item \textbf{Exact sweep decomposition and factor-two stability (Theorem~\ref{thm:gibbs-main}):} For every $n \ge 0$, every finite product space $\Omega = \prod_{i=1}^n \mathcal{A}_i$, and every probability law $\mu$ on $\Omega$, the Gibbs-sweep coupling $J_{\Gibbs}(\mu)$ of $(X, U)$ has identical marginals $X \sim \mu$ and $U \sim \mu$, obeys exact forward and time-reversed pointwise likelihood factorizations along the sequence of hybrid configurations, satisfies $I(X; U) = B(\mu)$ identically, and obeys $\TC(X \mid U) \le B(\mu)$. Hence
+  \[
+    \Mprod(\mu) \;\le\; M(J_{\Gibbs}(\mu)) \;\le\; 2 B(\mu),
+  \]
+  and marginalizing out $U$ gives a product mixture $\bar{q}(x) := \sum_u \mu(u)\prod_{i=1}^n P_{X_i \mid U=u}(x_i)$ obeying $D(\mu \| \bar{q}) \le B(\mu)$.
+  \item \textbf{Optimal square-root Hamming transportation (Theorem~\ref{thm:transport}):} Combining $\TC(X \mid U) \le B(\mu)$ with a constructive finite-space product-reference Hamming transportation coupling (Proposition~\ref{prop:marton}) yields explicit conditional couplings $R_u$ between $P_{X \mid U=u}$ and $\bigotimes_{i=1}^n P_{X_i \mid U=u}$ satisfying
+  \[
+    \E_U\!\left[\E_{(X, Y) \sim R_u}\bigl[d_n(X, Y)\bigr]\right] \;\le\; \sqrt{\frac{(\ln 2)\,B(\mu)}{2n}}
+  \]
+  under the exact budget $I(X; U) = B(\mu)$, sharpening Austin's cube-root exponent~\cite[Thm.~A]{Austin2020} to the optimal square-root exponent. Conversely, on $m$ independent fair binary pairs of correlation $t \in (0, 1/4]$ ($n = 2m$ spins), we prove that \emph{every} finite auxiliary $U$ with $I(X; U) \le B(\mu_{m,t})$ and \emph{every} family of conditional approximations $Q_u$ whose coordinate pairs are independent (including all product distributions, with no marginal-matching restriction) incurs mean normalized Hamming error at least
+  \[
+    \frac{1}{16}\sqrt{\frac{(\ln 2)\,B(\mu_{m,t})}{n}}.
+  \]
+  \item \textbf{Sharpness of the sweep constant and universal lower bound $C > 4/3$ (Theorem~\ref{thm:constants}):} On the fair two-spin law $\mu_t$ with correlation $t \in [-1, 1]$, we evaluate the Gibbs-sweep cost exactly as $M(J_{\Gibbs}(\mu_t)) = 2 b(t) - b(t^2)$ (where $b(t) := 1 - h_2((1-t)/2) = B(\mu_t)$), proving $\lim_{t \to 0^+} M(J_{\Gibbs}(\mu_t))/B(\mu_t) = 2$. Thus factor~$2$ is sharp for the Gibbs-sweep construction itself. Furthermore, introducing a general finite Hellinger product-atom entropy certificate (Proposition~\ref{prop:hellinger}) and applying it to the explicit three-spin equal mixture $\nu_3$ of the uniform cube and fair repetition, we prove $\Mprod(\nu_3) \ge 3 - H(\nu_3) > \frac{4}{3} B(\nu_3)$ via the exact integer inequality $2^{56} 5^{25} < 3^{72}$, establishing that every universal constant $C$ satisfying $\Mprod(\mu) \le C B(\mu)$ over Boolean cubes must satisfy $C > 4/3$.
+\end{enumerate}
+
+Table~\ref{tab:comparison} compares our guarantees quantitatively against prior product-approximation theorems.
+
+\begin{table}[!t]
+\centering
+\caption{Comparison of Product and Product-Mixture Approximation Bounds on Finite Product Spaces}
+\label{tab:comparison}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Reference & Budget / hypothesis & Guarantee & Scope / optimality \\
+\midrule
+Marton~\cite{Marton1996} & $\TC_{\mathrm{nat}}(\mu)$ (single product) & $W_1^{(n)} \le \sqrt{\TC_{\mathrm{nat}}/(2n)}$ & Fails when $B \ll \TC$ \\
+Austin~\cite[Thm.~A]{Austin2020} & $I_{\mathrm{nat}}(X; U) \le B_{\mathrm{nat}}$ & $\E W_1^{(n)} = O((B_{\mathrm{nat}}/n)^{1/3})$ & General spaces; $n^{-1/3}$ rate \\
+Austin~\cite[Thm.~8.7]{Austin2020} & $|\mathcal{U}| \le k^{B/\delta^2}$ ($|\mathcal{A}_i| \le k$) & $\E W_1^{(n)} < \delta$ & Size budget; no KL bound \\
+\textbf{This paper} & \textbf{$I(X; U) = B(\mu)$} & \textbf{$\TC(X|U), D(\mu\|\bar{q}) \le B$,} & \textbf{Optimal $n^{-1/2}$;} \\
+\textbf{(Thms.~\ref{thm:gibbs-main}--\ref{thm:constants})} & \textbf{(arbitrary finite $\mathcal{A}_i$)} & \textbf{$\E d_n \le \sqrt{B_{\mathrm{nat}}/(2n)}$} & \textbf{$C_{\mathrm{Sh}}^* \in (4/3, 2]$} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Formal Verification]
+All main theorems, propositions, and lemmas in this paper (Theorems~\ref{thm:gibbs-main}--\ref{thm:constants}, Propositions~\ref{prop:marton}--\ref{prop:hellinger}, and Lemmas~\ref{lem:site-step}--\ref{lem:binary-deficit}) have been independently machine-checked in Lean~4 against standard axioms; supplementary verification code is provided in the repository linked in the title-page footnote.
+\end{remark}
+
+\subsection{Organization}
+Section~\ref{sec:prelim} sets notation and defines the single systematic Gibbs sweep. Section~\ref{sec:main} states Theorems~\ref{thm:gibbs-main}, \ref{thm:transport}, and~\ref{thm:constants}. Section~\ref{sec:gibbs} proves Lemma~\ref{lem:site-step} and Theorem~\ref{thm:gibbs-main}. Section~\ref{sec:transport} proves the constructive product-reference transportation bound (Proposition~\ref{prop:marton}), Lemma~\ref{lem:binary-deficit}, and Theorem~\ref{thm:transport}. Section~\ref{sec:constants} proves the Hellinger product-atom certificate (Proposition~\ref{prop:hellinger}) and Theorem~\ref{thm:constants}. Section~\ref{sec:conclusion} concludes with open problems.
+
+\section{Preliminaries and the Systematic Gibbs Sweep}\label{sec:prelim}
+Let $n \in \N = \{0, 1, 2, \dots\}$ and let $\mathcal{A}_1, \dots, \mathcal{A}_n$ be finite sets (with $[n] := \{1, \dots, n\}$ empty when $n = 0$). Write $\Omega := \prod_{i=1}^n \mathcal{A}_i$ for the finite product configuration space (a singleton when $n = 0$), and let $\mathcal{P}(\mathcal{S})$ denote the set of probability mass functions on a finite set $\mathcal{S}$. For $P \in \mathcal{P}(\mathcal{S})$, its Shannon entropy in bits is $H(P) := -\sum_{s \in \mathcal{S}} P(s)\log_2 P(s)$ (with $0 \log_2 0 := 0$); for $p \in [0, 1]$, $h_2(p) := -p\log_2 p - (1-p)\log_2(1-p)$ is binary entropy. For $P, Q \in \mathcal{P}(\mathcal{S})$ with $P \ll Q$ (meaning $Q(s) = 0 \implies P(s) = 0$), the KL divergence in bits is
+\[
+  D(P \| Q) := \sum_{s : P(s) > 0} P(s)\log_2 \frac{P(s)}{Q(s)},
+\]
+and the total variation distance is $\TV(P, Q) := \frac{1}{2}\sum_{s \in \mathcal{S}} |P(s) - Q(s)|$. By Pinsker's inequality~\cite{Pinsker1964,CoverThomas2006}, $2\,\TV(P, Q)^2 \le (\ln 2)\,D(P \| Q)$ whenever $P \ll Q$.
+
+For a joint law $J \in \mathcal{P}(\mathcal{S} \times \mathcal{U})$ with marginals $J_X \in \mathcal{P}(\mathcal{S})$ and $J_U \in \mathcal{P}(\mathcal{U})$, let $J_{X \mid U=u} \in \mathcal{P}(\mathcal{S})$ denote the conditional law given $U = u$ (defined arbitrarily, e.g., uniformly or by a fixed probability mass function, on null points $J_U(u) = 0$, so that $J_U(u)\,J_{X \mid U=u}(x) = J(x, u)$ holds identically for all $(x, u)$). When $\mathcal{S} = \Omega$, we write $P_{X_i \mid U=u} := (J_{X \mid U=u})_i$ for the $i$-th coordinate marginal of $J_{X \mid U=u}$ (which equals the conditional law of $X_i$ given $U = u$ whenever $J_U(u) > 0$). Write $H(X \mid U) := H(J) - H(J_U) = \sum_{u \in \mathcal{U}} J_U(u) H(J_{X \mid U=u})$ and $I(X; U) := H(J_X) + H(J_U) - H(J) = D(J \| J_X \otimes J_U)$.
+
+\subsection{Coordinates, Complements, and Prefixes}
+For $x \in \Omega$ and $i \in [n]$, write $x_{-i} \in \Omega_{-i} := \prod_{j \neq i} \mathcal{A}_j$ for the complement tuple obtained by deleting coordinate $i$, and write $(a, c)_i \in \Omega$ for the configuration placing $a \in \mathcal{A}_i$ at coordinate $i$ and $c \in \Omega_{-i}$ at all other coordinates. For $1 \le k \le n + 1$, write $x_{<k} := (x_1, \dots, x_{k-1})$ (so $x_{<1}$ is the unique empty tuple and $x_{<n+1} = x$). Given $\mu \in \mathcal{P}(\Omega)$, denote its coordinate marginals by $\mu_i(a) := \sum_{x : x_i = a} \mu(x)$, its product of marginals by $\mu^{\otimes}(x) := \prod_{i=1}^n \mu_i(x_i)$, and its complement marginals by $\mu_{-i}(c) := \sum_{a \in \mathcal{A}_i} \mu((a, c)_i)$.
+
+The \emph{single-site heat-bath kernel} at site $i \in [n]$ is the Markov kernel $K_i : \Omega_{-i} \to \mathcal{P}(\mathcal{A}_i)$ defined as the conditional law of $X_i$ given $X_{-i}$ under $\mu$:
+\begin{equation}\label{eq:heat-bath}
+  \mu_{-i}(c)\, K_i(a \mid c) = \mu\bigl((a, c)_i\bigr) \qquad \forall c \in \Omega_{-i},\; \forall a \in \mathcal{A}_i,
+\end{equation}
+with any valid probability distribution on $\mathcal{A}_i$ assigned whenever $\mu_{-i}(c) = 0$. Note that~\eqref{eq:heat-bath} immediately implies single-site detailed balance on every complement fiber:
+\begin{equation}\label{eq:detailed-balance}
+  \mu\bigl((a, c)_i\bigr)\, K_i(b \mid c) = \mu\bigl((b, c)_i\bigr)\, K_i(a \mid c) \qquad \forall c \in \Omega_{-i},\; \forall a, b \in \mathcal{A}_i.
+\end{equation}
+Indeed, multiplying~\eqref{eq:heat-bath} for $a$ by $K_i(b \mid c)$ yields $\mu_{-i}(c) K_i(a \mid c) K_i(b \mid c)$, which is symmetric in $(a, b)$.
+
+\subsection{The Single Systematic Gibbs Sweep}
+\begin{definition}[Partial and Full Gibbs Sweep]\label{def:sweep}
+Given $\mu \in \mathcal{P}(\Omega)$, define a sequence of joint distributions $J^{(0)}, J^{(1)}, \dots, J^{(n)} \in \mathcal{P}(\Omega \times \Omega)$ recursively by:
+\begin{itemize}
+  \item $J^{(0)}$ is the diagonal coupling of $(X, X)$ with $X \sim \mu$: $J^{(0)}(x, y) := \mu(x)\,\mathbf{1}\{y = x\}$.
+  \item For $k = 1, \dots, n$, given $(X, Y^{(k-1)}) \sim J^{(k-1)}$, sample $A_k \sim K_k(\cdot \mid Y^{(k-1)}_{-k})$ conditionally independently of $X$ given $Y^{(k-1)}_{-k}$, set $Y^{(k)} := (A_k, Y^{(k-1)}_{-k})_k$, and let $J^{(k)} \in \mathcal{P}(\Omega \times \Omega)$ be the joint law of $(X, Y^{(k)})$.
+\end{itemize}
+The \emph{single systematic Gibbs sweep} is $J_{\Gibbs}(\mu) := J^{(n)}$, whose pair of endpoints we denote by $(X, U) \sim J_{\Gibbs}(\mu)$.
+\end{definition}
+
+For any pair $(x, u) \in \Omega \times \Omega$ and any $0 \le k \le n$, define the \emph{$k$-th hybrid configuration}
+\[
+  h^{(k)}(x, u) := (u_1, \dots, u_k, x_{k+1}, \dots, x_n) \in \Omega,
+\]
+so $h^{(0)}(x, u) = x$, $h^{(n)}(x, u) = u$, and for every $i \in [n]$ the configurations $h^{(i-1)}(x, u)$ and $h^{(i)}(x, u)$ agree off site $i$, sharing the common complement
+\[
+  c_i(x, u) := h^{(i-1)}(x, u)_{-i} = h^{(i)}(x, u)_{-i} = (u_1, \dots, u_{i-1}, x_{i+1}, \dots, x_n).
+\]
+
+\section{Main Results}\label{sec:main}
+We state our three main theorems in full precision. All entropies and KL divergences are in bits; we write $B_{\mathrm{nat}}(\mu) := (\ln 2)\,B(\mu)$ whenever comparing with transportation bounds in nats.
+
+\begin{theorem}[Stationarity, Reversal, and Factor-Two Stability of a Single Gibbs Sweep]\label{thm:gibbs-main}
+Let $n \in \N$, let $\Omega = \prod_{i=1}^n \mathcal{A}_i$ be any finite product space, and let $\mu \in \mathcal{P}(\Omega)$ be any probability distribution. Let $(X, U) \sim J_{\Gibbs}(\mu)$ be the single systematic Gibbs sweep of Definition~\ref{def:sweep}. Then:
+\begin{enumerate}
+  \item \emph{(Stationarity)} $X \sim \mu$ and $U \sim \mu$.
+  \item \emph{(Forward and reverse pointwise factorizations)} For every $(x, u) \in \Omega \times \Omega$,
+  \begin{equation}\label{eq:fwd-rev}
+    J_{\Gibbs}(\mu)(x, u)
+    = \mu(x) \prod_{i=1}^n K_i\bigl(u_i \mid c_i(x, u)\bigr)
+    = \mu(u) \prod_{i=1}^n K_i\bigl(x_i \mid c_i(x, u)\bigr).
+  \end{equation}
+  \item \emph{(Exact information budget)} The mutual information of the sweep equals the dual total correlation identically:
+  \begin{equation}\label{eq:mi-exact}
+    I(X; U) = B(\mu).
+  \end{equation}
+  \item \emph{(Residual conditional total correlation)} The conditional total correlation given $U$ satisfies
+  \begin{equation}\label{eq:res-bound}
+    \TC(X \mid U)
+    = \sum_{u \in \Omega} \mu(u)\, D\!\left(P_{X \mid U=u} \,\middle\|\, \bigotimes_{i=1}^n P_{X_i \mid U=u}\right)
+    \;\le\; B(\mu).
+  \end{equation}
+  \item \emph{(Dimension-free factor-two stability)} The combined stability cost satisfies
+  \begin{equation}\label{eq:factor-two}
+    \Mprod(\mu) \;\le\; M\bigl(J_{\Gibbs}(\mu)\bigr) \;\le\; 2 B(\mu).
+  \end{equation}
+  \item \emph{(Forward KL product-mixture approximation)} Let $\bar{q} \in \mathcal{P}(\Omega)$ be the product mixture obtained by discarding $U$:
+  \[
+    \bar{q}(x) := \sum_{u \in \Omega} \mu(u) \prod_{i=1}^n P_{X_i \mid U=u}(x_i).
+  \]
+  Then $\mu \ll \bar{q}$ and
+  \begin{equation}\label{eq:fwd-kl}
+    D(\mu \| \bar{q}) \;\le\; B(\mu).
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+For $n \in \N$ and $x, y \in \Omega = \prod_{i=1}^n \mathcal{A}_i$, let $d_H(x, y) := \sum_{i=1}^n \mathbf{1}\{x_i \neq y_i\}$ be the Hamming distance (an empty sum equal to $0$ when $n = 0$), and for $n \ge 1$ let $d_n(x, y) := d_H(x, y)/n$ be the normalized Hamming distance. For $t \in [-1, 1]$, let $b(t) := 1 - h_2\!\left(\frac{1-t}{2}\right)$ denote the mutual information (in bits) of a fair binary pair with correlation $t$, and for $m \ge 1$ let $\mu_{m,t} \in \mathcal{P}(\{0, 1\}^{2m})$ denote the law of $m$ independent fair binary pairs $(X_{2j-1}, X_{2j})$ ($j = 1, \dots, m$), each with $\Pr[X_{2j-1} = X_{2j}] = (1+t)/2$ and fair marginals $\Pr[X_{2j-1} = 1] = \Pr[X_{2j} = 1] = 1/2$.
+
+\begin{theorem}[Optimal Square-Root Normalized Hamming Transportation]\label{thm:transport}
+\leavevmode
+\begin{enumerate}
+  \item \emph{(Square-root upper bound)} Let $n \ge 1$, let $\Omega = \prod_{i=1}^n \mathcal{A}_i$ be any finite product space, and let $\mu \in \mathcal{P}(\Omega)$. Under the Gibbs-sweep coupling $(X, U) \sim J_{\Gibbs}(\mu)$ (which satisfies $I(X; U) = B(\mu)$), there exists a family of conditional couplings $\{R_u\}_{u \in \Omega} \subseteq \mathcal{P}(\Omega \times \Omega)$ with marginals $(R_u)_1 = P_{X \mid U=u}$ and $(R_u)_2 = \bigotimes_{i=1}^n P_{X_i \mid U=u}$ for every $u \in \Omega$ such that
+  \begin{equation}\label{eq:trans-upper}
+    \sum_{u \in \Omega} \mu(u)\, \E_{(X, Y) \sim R_u}\bigl[d_n(X, Y)\bigr]
+    \;\le\; \sqrt{\frac{(\ln 2)\, B(\mu)}{2n}}.
+  \end{equation}
+  \item \emph{(Matching square-root lower bound)} Let $m \ge 1$, $n = 2m$, and $t \in [-1, 1]$. Then $B(\mu_{m,t}) = m\, b(t)$. For every finite auxiliary alphabet $\mathcal{U}$, every coupling $J = P_{X, U}$ with $J_X = \mu_{m,t}$ and $I(X; U) \le B(\mu_{m,t})$, and every family of couplings $\{R_u\}_{u \in \mathcal{U}} \subseteq \mathcal{P}(\{0,1\}^{2m} \times \{0,1\}^{2m})$ such that $(R_u)_1 = P_{X \mid U=u}$ and the second marginal $Q_u := (R_u)_2$ makes the two spins $(Y_{2j-1}, Y_{2j})$ independent for each pair $j \in [m]$ (in particular, for every conditional product distribution $Q_u$, with no requirement that $Q_u$ share the marginals of $P_{X \mid U=u}$),
+  \begin{equation}\label{eq:trans-lower-general}
+    \sum_{u \in \mathcal{U}} J_U(u)\, \E_{(X, Y) \sim R_u}\bigl[d_{2m}(X, Y)\bigr]
+    \;\ge\; \frac{t - 2(\ln 2)\, b(t)}{8}.
+  \end{equation}
+  In particular, for every $t \in (0, 1/4]$,
+  \begin{equation}\label{eq:trans-lower-sqrt}
+    \sum_{u \in \mathcal{U}} J_U(u)\, \E_{(X, Y) \sim R_u}\bigl[d_{2m}(X, Y)\bigr]
+    \;\ge\; \frac{1}{16}\sqrt{\frac{(\ln 2)\, B(\mu_{m,t})}{2m}}
+    \;=\; \frac{1}{16}\sqrt{\frac{B_{\mathrm{nat}}(\mu_{m,t})}{n}}.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Sharpness of the Gibbs Sweep and Universal Lower Bound $C > 4/3$]\label{thm:constants}
+\leavevmode
+\begin{enumerate}
+  \item \emph{(Exact two-spin sweep cost and tightness of factor $2$)} Let $\mu_t := \mu_{1,t} \in \mathcal{P}(\{0, 1\}^2)$ be the fair two-spin distribution with correlation $t \in [-1, 1]$. Then $B(\mu_t) = b(t)$, the single Gibbs sweep has exact cost
+  \begin{equation}\label{eq:twospin-cost}
+    M\bigl(J_{\Gibbs}(\mu_t)\bigr) = 2 b(t) - b(t^2),
+  \end{equation}
+  and in the weak-correlation limit,
+  \begin{equation}\label{eq:twospin-limit}
+    \lim_{t \to 0^+} \frac{M\bigl(J_{\Gibbs}(\mu_t)\bigr)}{B(\mu_t)} = 2.
+  \end{equation}
+  \item \emph{(Universal Boolean-cube lower bound)} Let $\nu_3 \in \mathcal{P}(\{0, 1\}^3)$ be the equal mixture of the uniform law on $\{0, 1\}^3$ and the fair repetition law: $\nu_3(000) = \nu_3(111) = 5/16$, and $\nu_3(x) = 1/16$ for all remaining $x \in \{0, 1\}^3$. Then
+  \begin{equation}\label{eq:threespin-strict}
+    \Mprod(\nu_3) \;\ge\; 3 - H(\nu_3) \;>\; \frac{4}{3}\, B(\nu_3).
+  \end{equation}
+  Consequently, any universal constant $C \in \R$ satisfying $\Mprod(\mu) \le C\, B(\mu)$ for every $n \in \N$ and every $\mu \in \mathcal{P}(\{0, 1\}^n)$ must obey
+  \begin{equation}\label{eq:c-gt-43}
+    C \;>\; \frac{4}{3}.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\section{Proof of Theorem~\ref{thm:gibbs-main}: The Single Gibbs Sweep}\label{sec:gibbs}
+The proof of Theorem~\ref{thm:gibbs-main} rests on four elementary invariants propagated step by step along the partial sweep $J^{(0)}, \dots, J^{(n)}$.
+
+\begin{lemma}[Stepwise Invariants of the Partial Sweep]\label{lem:site-step}
+Let $\mu \in \mathcal{P}(\Omega)$ and let $J^{(0)}, \dots, J^{(n)}$ be as in Definition~\ref{def:sweep}.
+\begin{enumerate}
+  \item \emph{(Stationary marginals)} For every $k \in \{0, 1, \dots, n\}$, both marginals of $J^{(k)}$ equal $\mu$: $J^{(k)}_X = \mu$ and $J^{(k)}_Y = \mu$.
+  \item \emph{(Unupdated suffix)} For every $k \in \{0, 1, \dots, n\}$, every $i \in \{k+1, \dots, n\}$, and every $(x, y) \in \Omega \times \Omega$ with $J^{(k)}(x, y) > 0$, we have $y_i = x_i$.
+  \item \emph{(Exact stepwise entropy increment)} For every $k \in \{0, 1, \dots, n\}$,
+  \begin{equation}\label{eq:partial-ent}
+    H(J^{(k)}) = H(\mu) + \sum_{i=1}^k H_\mu(X_i \mid X_{-i}).
+  \end{equation}
+  \item \emph{(Old-coordinate prefix law)} For every $i \in [n]$, the joint law of $(X_i, U_{<i})$ under $(X, U) \sim J_{\Gibbs}(\mu)$ coincides with the joint law of $(X_i, X_{<i})$ under $X \sim \mu$:
+  \begin{equation}\label{eq:old-prefix}
+    P_{(X, U) \sim J_{\Gibbs}(\mu)}(X_i = a,\, U_{<i} = v)
+    = P_{X \sim \mu}(X_i = a,\, X_{<i} = v)
+  \end{equation}
+  for all $a \in \mathcal{A}_i$ and $v \in \prod_{j < i} \mathcal{A}_j$.
+\end{enumerate}
+\end{lemma}
+
+\begin{IEEEproof}
+\emph{Part (1):} At $k = 0$, $J^{(0)}$ is the diagonal coupling of $\mu$, so both marginals equal $\mu$. Passing from $J^{(k-1)}$ to $J^{(k)}$ leaves the first coordinate $X$ untouched, so $J^{(k)}_X = J^{(k-1)}_X = \mu$. For the second coordinate, the inductive hypothesis $J^{(k-1)}_Y = \mu$ implies that $Y^{(k-1)}_{-k} \sim \mu_{-k}$; resampling coordinate $k$ from $K_k(\cdot \mid Y^{(k-1)}_{-k})$ yields probability $\sum_{c \in \Omega_{-k}} \sum_{a \in \mathcal{A}_k} \mu_{-k}(c) K_k(a \mid c) \mathbf{1}\{(a, c)_k = y\} = \mu_{-k}(y_{-k}) K_k(y_k \mid y_{-k}) = \mu(y)$ by~\eqref{eq:heat-bath}. Thus $J^{(k)}_Y = \mu$.
+
+\emph{Part (2):} At $k = 0$, $J^{(0)}(x, y) > 0$ forces $y = x$, so $y_i = x_i$ for all $i$. In step $k$, only coordinate $k$ of the second component is modified, so any $i > k$ satisfies $Y^{(k)}_i = Y^{(k-1)}_i = X_i$ on the support of $J^{(k)}$.
+
+\emph{Part (3):} At $k = 0$, the map $x \mapsto (x, x)$ is injective, so $H(J^{(0)}) = H(\mu)$. For step $k \ge 1$, let $Z^{(k)} := ((X, Y^{(k-1)}), A_k)$ be the pre-insertion pair where $A_k \sim K_k(\cdot \mid Y^{(k-1)}_{-k})$. The map $\phi_k((x, y), a) := (x, (a, y_{-k})_k)$ pushes $Z^{(k)}$ forward to $J^{(k)}$. On the support of $Z^{(k)}$ we have $J^{(k-1)}(x, y) > 0$, so by Part~(2) (applied to $k-1$ and $i = k$) we have $y_k = x_k$. Consequently, $\phi_k$ is invertible on the support of $Z^{(k)}$ with explicit left inverse
+\[
+  \psi_k(x, y') := \bigl((x, (x_k, y'_{-k})_k),\, y'_k\bigr),
+\]
+because $y'_{-k} = y_{-k}$ and $y'_k = a$, so $(x_k, y'_{-k})_k = (y_k, y_{-k})_k = y$. Since bijections on the support preserve Shannon entropy,
+\[
+  H(J^{(k)}) = H(Z^{(k)}) = H(J^{(k-1)}) + H\bigl(A_k \mid X, Y^{(k-1)}\bigr).
+\]
+Because $A_k$ depends on $(X, Y^{(k-1)})$ only through $Y^{(k-1)}_{-k}$, whose marginal law is $\mu_{-k}$ by Part~(1),
+\[
+  H\bigl(A_k \mid X, Y^{(k-1)}\bigr) = \sum_{c \in \Omega_{-k}} \mu_{-k}(c)\, H\bigl(K_k(\cdot \mid c)\bigr) = H_\mu(X_k \mid X_{-k}).
+\]
+Induction on $k$ yields~\eqref{eq:partial-ent}.
+
+\emph{Part (4):} Fix $i \in [n]$. We prove by induction on $k \in \{i-1, i, \dots, n\}$ that $(X_i, Y^{(k)}_{<i})$ has the same joint law as $(X_i, X_{<i})$ under $\mu$. At the base case $k = i-1$, Part~(2) guarantees $Y^{(i-1)}_i = X_i$ almost surely under $J^{(i-1)}$; hence $(X_i, Y^{(i-1)}_{<i}) = (Y^{(i-1)}_i, Y^{(i-1)}_{<i})$ almost surely, whose law equals that of $(X_i, X_{<i})$ under $\mu$ by Part~(1) ($J^{(i-1)}_Y = \mu$). For every subsequent step $k \ge i$, coordinate $k \ge i$ lies outside $\{1, \dots, i-1\}$, so updating coordinate $k$ of $Y$ leaves both $X_i$ and $Y_{<i}$ unchanged. Setting $k = n$ yields~\eqref{eq:old-prefix}.
+\end{IEEEproof}
+
+\begin{IEEEproof}[Proof of Theorem~\ref{thm:gibbs-main}]
+\emph{Part (1):} Immediate from Lemma~\ref{lem:site-step}(1) at $k = n$.
+
+\emph{Part (2):} By Lemma~\ref{lem:site-step}(2), for every $k \in [n]$ and $(x, y) \in \Omega \times \Omega$, the unique predecessor of $(x, y)$ under $\phi_k$ on the support of $J^{(k-1)}$ is $((x, (x_k, y_{-k})_k), y_k)$, giving the transition recursion
+\[
+  J^{(k)}(x, y) = J^{(k-1)}\bigl(x, (x_k, y_{-k})_k\bigr)\, K_k(y_k \mid y_{-k}).
+\]
+Evaluating at $y = h^{(k)}(x, u)$ uses $(x_k, h^{(k)}(x, u)_{-k})_k = h^{(k-1)}(x, u)$, $h^{(k)}(x, u)_{-k} = c_k(x, u)$, and $h^{(k)}(x, u)_k = u_k$, so induction from $J^{(0)}(x, h^{(0)}(x, u)) = \mu(x)$ yields
+\begin{equation}\label{eq:partial-fwd}
+  J^{(k)}\bigl(x, h^{(k)}(x, u)\bigr) = \mu(x) \prod_{i=1}^k K_i\bigl(u_i \mid c_i(x, u)\bigr)
+\end{equation}
+for all $0 \le k \le n$. Moreover, we claim by induction on $k \in \{0, \dots, n\}$ that
+\begin{equation}\label{eq:partial-rev}
+  \mu(x) \prod_{i=1}^k K_i\bigl(u_i \mid c_i(x, u)\bigr)
+  = \mu\bigl(h^{(k)}(x, u)\bigr) \prod_{i=1}^k K_i\bigl(x_i \mid c_i(x, u)\bigr).
+\end{equation}
+The case $k = 0$ is $\mu(x) = \mu(x)$. For the step $k - 1 \to k$, multiplying the inductive hypothesis by $K_k(u_k \mid c_k(x, u))$ and applying single-site detailed balance~\eqref{eq:detailed-balance} at site $k$ with complement $c = c_k(x, u)$ gives
+\[
+  \mu\bigl(h^{(k-1)}(x, u)\bigr)\, K_k\bigl(u_k \mid c_k(x, u)\bigr)
+  = \mu\bigl(h^{(k)}(x, u)\bigr)\, K_k\bigl(x_k \mid c_k(x, u)\bigr),
+\]
+establishing~\eqref{eq:partial-rev}. Setting $k = n$ in~\eqref{eq:partial-fwd} and~\eqref{eq:partial-rev} gives~\eqref{eq:fwd-rev} since $h^{(n)}(x, u) = u$.
+
+\emph{Part (3):} By Part~(1) and Lemma~\ref{lem:site-step}(3) at $k = n$,
+\begin{align*}
+  I(X; U) &= H(X) + H(U) - H(X, U) \\
+  &= 2 H(\mu) - \left(H(\mu) + \sum_{i=1}^n H_\mu(X_i \mid X_{-i})\right)
+  = B(\mu).
+\end{align*}
+
+\emph{Part (4):} First, for any finite joint law $J = P_{X, U}$ on $\Omega \times \mathcal{U}$, let $P_u := J_{X \mid U=u}$ and $P_u^{\otimes} := \bigotimes_{i=1}^n (P_u)_i$. Since $P_u(x) > 0 \implies (P_u)_i(x_i) > 0$ for every $i$, we have $P_u \ll P_u^{\otimes}$ and
+\begin{equation}\label{eq:tc-kl-id}
+  D(P_u \| P_u^{\otimes})
+  = -H(P_u) - \sum_{x \in \Omega} P_u(x) \sum_{i=1}^n \log_2 (P_u)_i(x_i)
+  = \sum_{i=1}^n H\bigl((P_u)_i\bigr) - H(P_u) = \TC(P_u).
+\end{equation}
+Averaging~\eqref{eq:tc-kl-id} over $u \sim J_U$ yields the exact identity
+\[
+  \TC(X \mid U) = \sum_{u \in \mathcal{U}} J_U(u)\, D\!\left(P_{X \mid U=u} \,\middle\|\, \bigotimes_{i=1}^n P_{X_i \mid U=u}\right).
+\]
+
+Now specialize to $(X, U) \sim J_{\Gibbs}(\mu)$. Because $U_{<i}$ is a deterministic function of $U$, conditioning reduces entropy: $H(X_i \mid U) \le H(X_i \mid U_{<i})$ for every $i \in [n]$. By Lemma~\ref{lem:site-step}(4), $H(X_i \mid U_{<i}) = H_\mu(X_i \mid X_{<i})$. Summing over $i = 1, \dots, n$ and applying the chain rule $\sum_{i=1}^n H_\mu(X_i \mid X_{<i}) = H(\mu)$ gives
+\[
+  \sum_{i=1}^n H(X_i \mid U) \;\le\; \sum_{i=1}^n H_\mu(X_i \mid X_{<i}) = H(\mu).
+\]
+Meanwhile, by Part~(3), $H(X \mid U) = H(X) - I(X; U) = H(\mu) - B(\mu)$. Subtracting yields
+\[
+  \TC(X \mid U) = \sum_{i=1}^n H(X_i \mid U) - H(X \mid U)
+  \;\le\; H(\mu) - \bigl(H(\mu) - B(\mu)\bigr) = B(\mu),
+\]
+which proves~\eqref{eq:res-bound}.
+
+\emph{Part (5):} Combining Parts~(3) and~(4) gives $M(J_{\Gibbs}(\mu)) = I(X; U) + \TC(X \mid U) \le 2 B(\mu)$. Relabeling the finite auxiliary space $\Omega$ via any bijection $\Omega \simeq [|\Omega|]$ preserves both the $X$-marginal $\mu$ and every term of $M(\cdot)$, so $J_{\Gibbs}(\mu)$ is admissible in the infimum~\eqref{eq:mprod} (which is bounded below by $-H(\mu)$ since $I(X; U) \ge 0$, $\sum_i H(X_i \mid U) \ge 0$, and $H(X \mid U) \le H(\mu)$). Hence $\Mprod(\mu) \le M(J_{\Gibbs}(\mu)) \le 2 B(\mu)$.
+
+\emph{Part (6):} Define the tagged product distribution $Q_{\mathrm{tag}}(x, u) := \mu(u)\prod_{i=1}^n P_{X_i \mid U=u}(x_i)$ on $\Omega \times \Omega$. Since $P_{X \mid U=u} \ll \bigotimes_{i=1}^n P_{X_i \mid U=u}$ whenever $\mu(u) > 0$, we have $J_{\Gibbs}(\mu) \ll Q_{\mathrm{tag}}$. Its $X$-marginal is $\bar{q}$, while the $X$-marginal of $J_{\Gibbs}(\mu)$ is $\mu$. In particular, whenever $\bar{q}(x) = \sum_{u \in \Omega} Q_{\mathrm{tag}}(x, u) = 0$, nonnegativity forces $Q_{\mathrm{tag}}(x, u) = 0$ and hence $J_{\Gibbs}(\mu)(x, u) = 0$ for every $u \in \Omega$, so $\mu(x) = \sum_{u \in \Omega} J_{\Gibbs}(\mu)(x, u) = 0$; thus $\mu \ll \bar{q}$. By the data-processing inequality for KL divergence applied to the projection $(x, u) \mapsto x$ and the chain rule for KL divergence on tagged laws with shared $U$-marginal $\mu$,
+\begin{align*}
+  D(\mu \| \bar{q})
+  &\;\le\; D\bigl(J_{\Gibbs}(\mu) \,\|\, Q_{\mathrm{tag}}\bigr) \\
+  &= \sum_{u \in \Omega} \mu(u)\, D\!\left(P_{X \mid U=u} \,\middle\|\, \bigotimes_{i=1}^n P_{X_i \mid U=u}\right)
+  = \TC(X \mid U) \;\le\; B(\mu),
+\end{align*}
+proving~\eqref{eq:fwd-kl}.
+\end{IEEEproof}
+
+\section{Proof of Theorem~\ref{thm:transport}: Optimal Square-Root Transportation}\label{sec:transport}
+To deduce the upper bound~\eqref{eq:trans-upper} from Theorem~\ref{thm:gibbs-main}(4), we first prove a self-contained finite product-reference Hamming transportation inequality via recursive maximal coupling and Pinsker's inequality (a constructive finite-space version of Marton's inequality~\cite{Marton1996,Austin2020}).
+
+\begin{proposition}[Constructive Product-Reference Hamming Transportation]\label{prop:marton}
+Let $n \in \N$, let $\Omega = \prod_{i=1}^n \mathcal{A}_i$ be any finite product space, and let $P \in \mathcal{P}(\Omega)$. There exists a coupling $J \in \mathcal{P}(\Omega \times \Omega)$ with marginals $J_1 = P$ and $J_2 = P^{\otimes} := \bigotimes_{i=1}^n P_i$ such that
+\begin{equation}\label{eq:marton-ham}
+  \E_{(X, Y) \sim J}\bigl[d_H(X, Y)\bigr]
+  \;\le\; \sqrt{\frac{n\, (\ln 2)\, \TC(P)}{2}}.
+\end{equation}
+\end{proposition}
+
+\begin{IEEEproof}
+We proceed by induction on $n$. For $n = 0$, $\Omega$ is a singleton, $P^{\otimes} = P$, $d_H \equiv 0$, and $J = P \otimes P$ satisfies~\eqref{eq:marton-ham} with both sides equal to $0$.
+
+Suppose the claim holds for $k \ge 0$, and let $P \in \mathcal{P}(\prod_{i=1}^{k+1} \mathcal{A}_i)$. Split each configuration $x \in \Omega$ into its head $x_1 \in \mathcal{A}_1$ and tail $x_{>1} = (x_2, \dots, x_{k+1}) \in \Omega_{>1} := \prod_{i=2}^{k+1} \mathcal{A}_i$, denoting the resulting marginal laws by $P_1 \in \mathcal{P}(\mathcal{A}_1)$ and $P_{>1} \in \mathcal{P}(\Omega_{>1})$. By the chain rule for entropy, total correlation decomposes additively:
+\begin{equation}\label{eq:tc-split}
+  \TC(P) = I(X_1; X_{>1}) + \TC(P_{>1}).
+\end{equation}
+By the inductive hypothesis applied to $P_{>1}$, there exists a coupling $R \in \mathcal{P}(\Omega_{>1} \times \Omega_{>1})$ with marginals $R_1 = P_{>1}$, $R_2 = P_{>1}^{\otimes}$, and
+\[
+  \E_{(X_{>1}, Y_{>1}) \sim R}\bigl[d_H(X_{>1}, Y_{>1})\bigr]
+  \;\le\; \sqrt{\frac{k\, (\ln 2)\, \TC(P_{>1})}{2}}.
+\]
+For each tail $t \in \Omega_{>1}$, let $C_t \in \mathcal{P}(\mathcal{A}_1 \times \mathcal{A}_1)$ be a maximal coupling of the conditional head law $P_{X_1 \mid X_{>1} = t}$ and the marginal head law $P_1$, achieving $\Pr_{(A, B) \sim C_t}[A \neq B] = \TV(P_{X_1 \mid X_{>1} = t}, P_1)$. Define the lifted coupling $J \in \mathcal{P}(\Omega \times \Omega)$ by
+\[
+  J\bigl((x_1, x_{>1}),\, (y_1, y_{>1})\bigr) := R(x_{>1}, y_{>1})\, C_{x_{>1}}(x_1, y_1).
+\]
+Direct summation verifies the marginals:
+\begin{align*}
+  \sum_{y_1, y_{>1}} J\bigl((x_1, x_{>1}), (y_1, y_{>1})\bigr)
+  &= \sum_{y_{>1}} R(x_{>1}, y_{>1})\, P_{X_1 \mid X_{>1}=x_{>1}}(x_1) \\
+  &= P_{>1}(x_{>1})\, P_{X_1 \mid X_{>1}=x_{>1}}(x_1) = P(x_1, x_{>1}), \\
+  \sum_{x_1, x_{>1}} J\bigl((x_1, x_{>1}), (y_1, y_{>1})\bigr)
+  &= \sum_{x_{>1}} R(x_{>1}, y_{>1})\, P_1(y_1) \\
+  &= P_1(y_1)\, P_{>1}^{\otimes}(y_{>1}) = P^{\otimes}(y_1, y_{>1}).
+\end{align*}
+Moreover, the expected Hamming mismatch decomposes as
+\[
+  \E_J[d_H(X, Y)]
+  = \sum_{t \in \Omega_{>1}} P_{>1}(t)\, \TV\bigl(P_{X_1 \mid X_{>1}=t}, P_1\bigr)
+    + \E_R\bigl[d_H(X_{>1}, Y_{>1})\bigr].
+\]
+For every $t$ with $P_{>1}(t) > 0$, $P_{X_1 \mid X_{>1}=t} \ll P_1$, so Pinsker's inequality gives $\TV(P_{X_1 \mid X_{>1}=t}, P_1) \le \sqrt{(\ln 2)\, D(P_{X_1 \mid X_{>1}=t} \| P_1)/2}$. Applying Cauchy--Schwarz (Jensen's inequality for $\sqrt{\cdot}$) and the identity $\sum_t P_{>1}(t) D(P_{X_1 \mid X_{>1}=t} \| P_1) = I(X_1; X_{>1})$, we obtain
+\[
+  \sum_{t \in \Omega_{>1}} P_{>1}(t)\, \TV\bigl(P_{X_1 \mid X_{>1}=t}, P_1\bigr)
+  \;\le\; \sqrt{\frac{(\ln 2)\, I(X_1; X_{>1})}{2}}.
+\]
+Finally, for all real numbers $k, \alpha, \beta \ge 0$, the elementary identity $(\sqrt{k\alpha} - \sqrt{\beta})^2 \ge 0$ rearranges to $\sqrt{\alpha} + \sqrt{k \beta} \le \sqrt{(k+1)(\alpha + \beta)}$. Setting $\alpha = (\ln 2) I(X_1; X_{>1})/2$ and $\beta = (\ln 2) \TC(P_{>1})/2$ and invoking~\eqref{eq:tc-split} gives
+\[
+  \E_J[d_H(X, Y)]
+  \;\le\; \sqrt{\alpha} + \sqrt{k\beta}
+  \;\le\; \sqrt{(k+1)(\alpha + \beta)}
+  = \sqrt{\frac{(k+1)\,(\ln 2)\,\TC(P)}{2}},
+\]
+completing the induction.
+\end{IEEEproof}
+
+We also record two elementary bounds for the binary correlation deficit $b(t) := 1 - h_2\!\left(\frac{1-t}{2}\right)$ used in both Theorem~\ref{thm:transport}(2) and Theorem~\ref{thm:constants}(1).
+
+\begin{lemma}[Quadratic Bounds for the Binary Correlation Deficit]\label{lem:binary-deficit}
+For every $t \in (-1, 1)$,
+\begin{equation}\label{eq:b-bounds}
+  \frac{t^2}{2} \;\le\; (\ln 2)\, b(t) \;\le\; t^2.
+\end{equation}
+Consequently, for every $t \in (0, 1)$,
+\begin{equation}\label{eq:b-ratio}
+  0 \;\le\; \frac{b(t^2)}{b(t)} \;\le\; 2 t^2.
+\end{equation}
+\end{lemma}
+
+\begin{IEEEproof}
+Let $p := (1 - t)/2 \in (0, 1)$, let $P = \mathrm{Bern}(p)$, and let $Q = \mathrm{Bern}(1/2)$ be the fair coin. Direct computation gives $D(P \| Q) = 1 - h_2(p) = b(t)$ and $\TV(P, Q) = |t|/2$. Pinsker's inequality $2\,\TV(P, Q)^2 \le (\ln 2)\,D(P \| Q)$ immediately yields $t^2 / 2 \le (\ln 2)\, b(t)$. For the upper bound, expand in natural logarithms:
+\[
+  (\ln 2)\, b(t) = \frac{(1 - t)\ln(1 - t) + (1 + t)\ln(1 + t)}{2}.
+\]
+Using $\ln u \le u - 1$ for $u > 0$ at $u = 1 - t$ and $u = 1 + t$ gives
+\[
+  (\ln 2)\, b(t) \;\le\; \frac{(1 - t)(-t) + (1 + t)(t)}{2} = t^2,
+\]
+proving~\eqref{eq:b-bounds}. For $t \in (0, 1)$, we have $t^2 \in (0, 1)$, so~\eqref{eq:b-bounds} gives $(\ln 2)\,b(t) \ge t^2/2 > 0$ and $0 \le (\ln 2)\,b(t^2) \le t^4 \le 2 t^2 \cdot (\ln 2)\,b(t)$, yielding~\eqref{eq:b-ratio}.
+\end{IEEEproof}
+
+\begin{IEEEproof}[Proof of Theorem~\ref{thm:transport}]
+\emph{Part (1):} Let $J = J_{\Gibbs}(\mu)$ with marginals $X \sim \mu$ and $U \sim \mu$. For each $u \in \Omega$, apply Proposition~\ref{prop:marton} to the conditional law $P_u := P_{X \mid U=u}$ to obtain a coupling $R_u \in \mathcal{P}(\Omega \times \Omega)$ with marginals $P_u$ and $P_u^{\otimes}$ satisfying
+\[
+  \E_{(X, Y) \sim R_u}\bigl[d_n(X, Y)\bigr]
+  = \frac{1}{n}\,\E_{R_u}\bigl[d_H(X, Y)\bigr]
+  \;\le\; \sqrt{\frac{(\ln 2)\,\TC(P_u)}{2n}}.
+\]
+Averaging over $u \sim \mu$ and applying Jensen's inequality to $\sqrt{\cdot}$, together with Theorem~\ref{thm:gibbs-main}(4), yields
+\begin{align*}
+  \sum_{u \in \Omega} \mu(u)\, \E_{R_u}\bigl[d_n(X, Y)\bigr]
+  &\;\le\; \sqrt{\sum_{u \in \Omega} \mu(u)\, \frac{(\ln 2)\,\TC(P_u)}{2n}} \\
+  &= \sqrt{\frac{(\ln 2)\,\TC(X \mid U)}{2n}}
+  \;\le\; \sqrt{\frac{(\ln 2)\,B(\mu)}{2n}}.
+\end{align*}
+
+\emph{Part (2):} First, compute $B(\mu_{m,t})$. Represent each bit $b \in \{0, 1\}$ as a spin $s(b) := 2b - 1 \in \{-1, +1\}$. Under $\mu_{m,t}$, the $m$ pairs $(X_{2j-1}, X_{2j})$ are independent, each with entropy $1 + h_2((1-t)/2)$, so $H(\mu_{m,t}) = m(1 + h_2((1-t)/2))$. For any individual coordinate $i$ belonging to pair $j$, conditioning on all other $2m - 1$ coordinates depends only on its partner in pair $j$, which is a binary symmetric channel of crossover $(1-t)/2$, so $H_{\mu_{m,t}}(X_i \mid X_{-i}) = h_2((1-t)/2)$. Summing over all $2m$ sites gives
+\[
+  B(\mu_{m,t}) = m\bigl(1 + h_2((1-t)/2)\bigr) - 2m\, h_2((1-t)/2) = m\, b(t).
+\]
+
+Now let $J = P_{X, U}$ be any coupling with $J_X = \mu_{m,t}$ and $I(X; U) \le m\, b(t)$, and let $\{R_u\}_{u \in \mathcal{U}}$ be couplings with $(R_u)_1 = P_{X \mid U=u}$ such that for every $u \in \mathcal{U}$ and $j \in [m]$, the $j$-th pair marginal $Q_{u,j}$ of $Q_u := (R_u)_2$ is a product distribution on $\{0, 1\}^2$.
+
+We establish a per-pair coupling inequality. For any two joint laws $P, Q \in \mathcal{P}(\{0, 1\}^2)$ with $Q = Q_1 \otimes Q_2$ and any coupling $C$ of $(P, Q)$, let $a := \E_{P_1}[s]$, $b := \E_{P_2}[s]$, $c := \E_{Q_1}[s]$, $d := \E_{Q_2}[s] \in [-1, 1]$, and let $\Delta_1 := \Pr_C[X_1 \neq Y_1]$, $\Delta_2 := \Pr_C[X_2 \neq Y_2]$. For all $x_1, x_2, y_1, y_2 \in \{0, 1\}$, direct case checking gives $|s(x_1) - s(y_1)| \le 2\,\mathbf{1}\{x_1 \neq y_1\}$ and
+\[
+  s(x_1) s(x_2) - s(y_1) s(y_2) \;\le\; 2\bigl(\mathbf{1}\{x_1 \neq y_1\} + \mathbf{1}\{x_2 \neq y_2\}\bigr).
+\]
+Taking expectations under $C$ yields $|a - c| \le 2\Delta_1$, $|b - d| \le 2\Delta_2$, and $\E_P[s(X_1) s(X_2)] - cd \le 2(\Delta_1 + \Delta_2)$ (using $\E_Q[s(Y_1)s(Y_2)] = cd$ since $Q$ is a product). Since $|a|, |d| \le 1$, we have
+\[
+  cd - ab = (c - a)d + a(d - b) \;\le\; |c - a|\,|d| + |a|\,|d - b| \;\le\; 2(\Delta_1 + \Delta_2),
+\]
+and adding gives
+\begin{equation}\label{eq:pair-couple}
+  \E_P\bigl[s(X_1) s(X_2)\bigr]
+  \;\le\; ab + 4(\Delta_1 + \Delta_2)
+  \;\le\; \frac{a^2 + b^2}{2} + 4(\Delta_1 + \Delta_2).
+\end{equation}
+
+Next, for any spin marginal $P \in \mathcal{P}(\{0, 1\})$, $\TV(P, \mathrm{Bern}(1/2)) = |\E_P[s]|/2$, so Pinsker's inequality gives $(\E_P[s])^2 \le 2(\ln 2)\, D(P \| \mathrm{Bern}(1/2))$. Applying this to the conditional law of any fair bit $Z \in \{0, 1\}$ given $U$ and averaging over $U$ yields
+\[
+  \E_U\bigl[(\E[s(Z) \mid U])^2\bigr]
+  \;\le\; 2(\ln 2)\sum_{u \in \mathcal{U}} J_U(u)\, D(P_{Z \mid U=u} \| \mathrm{Bern}(1/2))
+  = 2(\ln 2)\, I(Z; U).
+\]
+Let $Z_j := (X_{2j-1}, X_{2j})$ be the $j$-th pair. Since $X_{2j-1}$ and $X_{2j}$ are each fair and deterministic functions of $Z_j$, data processing gives $I(X_{2j-1}; U) \le I(Z_j; U)$ and $I(X_{2j}; U) \le I(Z_j; U)$. Applying~\eqref{eq:pair-couple} to the $j$-th pair marginal $C_{u,j}$ of $R_u$ (for each $u$ with $J_U(u) > 0$), averaging over $u \sim J_U$, and using $\E_{\mu_{m,t}}[s(X_{2j-1}) s(X_{2j})] = t$ yields
+\begin{equation}\label{eq:per-pair-t}
+  t \;\le\; 2(\ln 2)\, I(Z_j; U) + 4\, \E_U\bigl[\Delta_{U, j}\bigr],
+\end{equation}
+where $\Delta_{u, j} := \E_{R_u}[\mathbf{1}\{X_{2j-1} \neq Y_{2j-1}\} + \mathbf{1}\{X_{2j} \neq Y_{2j}\}]$.
+
+Because the $m$ pairs $Z_1, \dots, Z_m$ are mutually independent under $\mu_{m,t}$, subadditivity of conditional entropy $H(Z_1, \dots, Z_m \mid U) \le \sum_{j=1}^m H(Z_j \mid U)$ implies
+\begin{align*}
+  \sum_{j=1}^m I(Z_j; U)
+  &= \sum_{j=1}^m H(Z_j) - \sum_{j=1}^m H(Z_j \mid U) \\
+  &\;\le\; H(Z_1, \dots, Z_m) - H(Z_1, \dots, Z_m \mid U)
+  = I(X; U) \;\le\; m\, b(t).
+\end{align*}
+Summing~\eqref{eq:per-pair-t} over $j = 1, \dots, m$ and observing that $\sum_{j=1}^m \Delta_{u,j} = 2m\, \E_{R_u}[d_{2m}(X, Y)]$ yields
+\[
+  m t \;\le\; 2(\ln 2)\, m\, b(t) + 8m\, \E_U\!\left[\E_{R_u}\bigl[d_{2m}(X, Y)\bigr]\right].
+\]
+Dividing by $8m > 0$ proves~\eqref{eq:trans-lower-general}.
+
+Finally, suppose $t \in (0, 1/4]$. By Lemma~\ref{lem:binary-deficit}, $(\ln 2)\,b(t) \le t^2$, whence
+\[
+  t - 2(\ln 2)\, b(t) \;\ge\; t - 2 t^2 = t(1 - 2t) \;\ge\; \frac{t}{2}
+\]
+and $\sqrt{(\ln 2)\,B(\mu_{m,t})/(2m)} = \sqrt{(\ln 2)\,b(t)/2} \le \sqrt{t^2/2} \le t$. Combining these inequalities with~\eqref{eq:trans-lower-general} gives~\eqref{eq:trans-lower-sqrt}.
+\end{IEEEproof}
+
+\section{Proof of Theorem~\ref{thm:constants}: Sharpness and Universal Lower Bounds}\label{sec:constants}
+We first establish a general finite Hellinger certificate that converts a pointwise product-atom inequality on $\{0, 1\}^n$ into an unconditional lower bound on $\Mprod(\nu)$ over all finite auxiliaries.
+
+\begin{proposition}[Hellinger Product-Atom Entropy Certificate]\label{prop:hellinger}
+Let $n \in \N$ and let $\nu \in \mathcal{P}(\{0, 1\}^n)$ be strictly positive ($\nu(x) > 0$ for all $x \in \{0, 1\}^n$). For any product law $q = \bigotimes_{i=1}^n q_i \in \mathcal{P}(\{0, 1\}^n)$, define its square-root likelihood ratio relative to the uniform cube by
+\[
+  g_q(x) := \prod_{i=1}^n \sqrt{2 q_i(x_i)}.
+\]
+If $\E_\nu[g_q] \le 1$ for every product law $q \in \mathcal{P}(\{0, 1\}^n)$, then:
+\begin{enumerate}
+  \item For every probability distribution $P \in \mathcal{P}(\{0, 1\}^n)$ with coordinate marginals $P_1, \dots, P_n$,
+  \begin{equation}\label{eq:atom-cert}
+    n - \sum_{i=1}^n H(P_i) \;\le\; 2 D(P \| \nu).
+  \end{equation}
+  \item Every coupling $J = P_{X, U}$ with $J_X = \nu$ and finite auxiliary alphabet $\mathcal{U}$ satisfies $M(J) \ge n - H(\nu)$, and consequently
+  \begin{equation}\label{eq:mprod-lower}
+    \Mprod(\nu) \;\ge\; n - H(\nu).
+  \end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{IEEEproof}
+\emph{Part (1):} Given $P \in \mathcal{P}(\{0, 1\}^n)$, set $q_i := P_i$ and $g := g_{P^{\otimes}}$. For every $x$ with $P(x) > 0$, each marginal satisfies $P_i(x_i) \ge P(x) > 0$, so $g(x) > 0$. Since $\nu$ is strictly positive and $P$ has positive mass on at least one point, the normalizing constant $Z := \E_\nu[g] = \sum_x \nu(x) g(x)$ satisfies $0 < Z \le 1$ by hypothesis. Define the tilted probability law $Q(x) := \nu(x) g(x) / Z$ on $\{0, 1\}^n$. Since $P(x) > 0 \implies Q(x) > 0$, we have $P \ll Q$, and nonnegativity of KL divergence yields
+\begin{align*}
+  0 \;\le\; D(P \| Q)
+  &= -H(P) - \sum_{x : P(x) > 0} P(x)\bigl(\log_2 \nu(x) + \log_2 g(x) - \log_2 Z\bigr) \\
+  &= D(P \| \nu) - \E_P[\log_2 g] + \log_2 Z.
+\end{align*}
+Because $0 < Z \le 1$, we have $\log_2 Z \le 0$. Meanwhile, expanding $\log_2 g(x) = \frac{1}{2}\sum_{i=1}^n (1 + \log_2 P_i(x_i))$ on the support of $P$ gives
+\[
+  \E_P[\log_2 g]
+  = \frac{1}{2}\sum_{i=1}^n \sum_{a \in \{0, 1\}} P_i(a)\bigl(1 + \log_2 P_i(a)\bigr)
+  = \frac{1}{2}\left(n - \sum_{i=1}^n H(P_i)\right).
+\]
+Substituting into $0 \le D(P \| \nu) - \E_P[\log_2 g]$ proves~\eqref{eq:atom-cert}.
+
+\emph{Part (2):} Let $J = P_{X, U}$ be any finite-auxiliary coupling with $J_X = \nu$, and apply~\eqref{eq:atom-cert} to $P_u := P_{X \mid U=u}$ for every $u \in \mathcal{U}$. Averaging with respect to $J_U$ and using $\sum_u J_U(u) D(P_u \| \nu) = I(X; U)$ gives
+\[
+  n - \sum_{i=1}^n H(X_i \mid U) \;\le\; 2 I(X; U).
+\]
+Using $I(X; U) = H(\nu) - H(X \mid U)$, rewrite $M(J)$ as
+\begin{align*}
+  M(J) &= I(X; U) + \sum_{i=1}^n H(X_i \mid U) - H(X \mid U) \\
+  &= 2 I(X; U) + \sum_{i=1}^n H(X_i \mid U) - H(\nu)
+  \;\ge\; n - H(\nu).
+\end{align*}
+Taking the infimum over all finite auxiliaries yields~\eqref{eq:mprod-lower} (the feasible set is nonempty, witnessed by a trivial one-point auxiliary).
+\end{IEEEproof}
+
+\begin{IEEEproof}[Proof of Theorem~\ref{thm:constants}]
+\emph{Part (1):} Let $\mu_t = \mu_{1,t} \in \mathcal{P}(\{0, 1\}^2)$ with transition probability $W_t(a, b) := \frac{1+t}{2}$ if $a = b$ and $\frac{1-t}{2}$ if $a \neq b$, so $\mu_t(x_1, x_2) = \frac{1}{2} W_t(x_1, x_2)$. Every single-site heat-bath kernel is $K_1(a \mid x_2) = W_t(x_2, a)$ and $K_2(a \mid u_1) = W_t(u_1, a)$, each with conditional entropy $h_2((1-t)/2)$. Thus $H(\mu_t) = 1 + h_2((1-t)/2)$ and $B(\mu_t) = 1 - h_2((1-t)/2) = b(t)$.
+
+By Theorem~\ref{thm:gibbs-main}(2), the full four-spin endpoint law of $J_{\Gibbs}(\mu_t)$ is the symmetric Markov chain $X_1 - X_2 - U_1 - U_2$:
+\[
+  J_{\Gibbs}(\mu_t)\bigl((x_1, x_2), (u_1, u_2)\bigr)
+  = \frac{1}{2}\, W_t(x_1, x_2)\, W_t(x_2, u_1)\, W_t(u_1, u_2).
+\]
+Summing over $x_2 \in \{0, 1\}$ uses the Chapman--Kolmogorov identity $\sum_{x_2} W_t(x_1, x_2) W_t(x_2, u_1) = W_{t^2}(x_1, u_1)$, yielding
+\[
+  P(X_1 = a, U = u) = \mu_t(u)\, W_{t^2}(u_1, a),
+\]
+so $H(X_1 \mid U) = h_2((1 - t^2)/2)$. Summing over $x_1 \in \{0, 1\}$ uses $\sum_{x_1} W_t(x_1, x_2) = 1$, yielding
+\[
+  P(X_2 = a, U = u) = \mu_t(u)\, W_t(u_1, a),
+\]
+so $H(X_2 \mid U) = h_2((1 - t)/2)$. Meanwhile, by Theorem~\ref{thm:gibbs-main}(3) and Lemma~\ref{lem:site-step}(3), $I(X; U) = b(t)$ and $H(X \mid U) = H(X, U) - H(U) = 2 h_2((1 - t)/2)$. Combining these exact values gives
+\begin{align*}
+  M\bigl(J_{\Gibbs}(\mu_t)\bigr)
+  &= I(X; U) + H(X_1 \mid U) + H(X_2 \mid U) - H(X \mid U) \\
+  &= b(t) + h_2\!\left(\frac{1 - t^2}{2}\right) - h_2\!\left(\frac{1 - t}{2}\right)
+  = 2 b(t) - b(t^2),
+\end{align*}
+proving~\eqref{eq:twospin-cost}. For $t \in (0, 1)$, Lemma~\ref{lem:binary-deficit} gives $b(t) > 0$ and $0 \le b(t^2)/b(t) \le 2 t^2 \to 0$ as $t \to 0^+$, whence
+\[
+  \frac{M(J_{\Gibbs}(\mu_t))}{B(\mu_t)} = 2 - \frac{b(t^2)}{b(t)} \;\longrightarrow\; 2
+\]
+as $t \to 0^+$, proving~\eqref{eq:twospin-limit}.
+
+\emph{Part (2):} Consider $\nu_3 \in \mathcal{P}(\{0, 1\}^3)$ with $\nu_3(x) = \frac{1}{16} + \frac{1}{4}\mathbf{1}\{x = 000\} + \frac{1}{4}\mathbf{1}\{x = 111\}$, which is strictly positive on $\{0, 1\}^3$. We verify the Hellinger product-atom hypothesis of Proposition~\ref{prop:hellinger}. Given any product law $q = q_1 \otimes q_2 \otimes q_3$, set $a_i := \sqrt{2 q_i(0)} \ge 0$, $b_i := \sqrt{2 q_i(1)} \ge 0$, and $s_i := (a_i + b_i)/2 \ge 0$, so that $a_i^2 + b_i^2 = 2$ for each $i \in \{1, 2, 3\}$. Expanding $\E_{\nu_3}[g_q]$ yields
+\[
+  \E_{\nu_3}[g_q]
+  = \frac{1}{16}\prod_{i=1}^3 (a_i + b_i) + \frac{1}{4}\prod_{i=1}^3 a_i + \frac{1}{4}\prod_{i=1}^3 b_i
+  = \frac{1}{2}\prod_{i=1}^3 s_i + \frac{1}{4}\prod_{i=1}^3 a_i + \frac{1}{4}\prod_{i=1}^3 b_i.
+\]
+For any nonnegative reals $r_1, r_2, r_3$, the elementary identity $(r_1 + r_2 + r_3)\bigl((r_1 - r_2)^2 + (r_2 - r_3)^2 + (r_3 - r_1)^2\bigr) \ge 0$ rearranges to $r_1 r_2 r_3 \le \frac{1}{3}(r_1^3 + r_2^3 + r_3^3)$. Applying this three-variable AM--GM inequality to each product gives
+\[
+  \E_{\nu_3}[g_q]
+  \;\le\; \frac{1}{3}\sum_{i=1}^3 \left(\frac{1}{2} s_i^3 + \frac{1}{4} a_i^3 + \frac{1}{4} b_i^3\right).
+\]
+For each $i$, using $a_i^2 + b_i^2 = 2$ and $a_i + b_i = 2 s_i$, we have $2 a_i b_i = (a_i + b_i)^2 - (a_i^2 + b_i^2) = 4 s_i^2 - 2$, whence $a_i^3 + b_i^3 = (a_i + b_i)(a_i^2 - a_i b_i + b_i^2) = 2 s_i (3 - 2 s_i^2)$. Therefore,
+\[
+  \frac{1}{2} s_i^3 + \frac{1}{4}(a_i^3 + b_i^3)
+  = \frac{3 s_i - s_i^3}{2}
+  = 1 - \frac{(1 - s_i)^2(s_i + 2)}{2} \;\le\; 1,
+\]
+since $s_i \ge 0$. Averaging over $i = 1, 2, 3$ yields $\E_{\nu_3}[g_q] \le 1$ for every product law $q$. Proposition~\ref{prop:hellinger}(2) therefore implies $\Mprod(\nu_3) \ge 3 - H(\nu_3)$.
+
+Next, compute $H(\nu_3)$ and $B(\nu_3)$ exactly. Since $\nu_3$ puts mass $5/16$ on $000, 111$ and mass $1/16$ on the six remaining triples,
+\[
+  H(\nu_3) = 2\cdot\frac{5}{16}\log_2\frac{16}{5} + 6\cdot\frac{1}{16}\log_2 16 = 4 - \frac{5}{8}\log_2 5.
+\]
+Each two-coordinate marginal $(\nu_3)_{-i}$ puts mass $3/8$ on $00, 11$ and mass $1/8$ on $01, 10$, giving
+\[
+  H\bigl((\nu_3)_{-i}\bigr) = 2\cdot\frac{3}{8}\log_2\frac{8}{3} + 2\cdot\frac{1}{8}\log_2 8 = 3 - \frac{3}{4}\log_2 3.
+\]
+Hence $H_{\nu_3}(X_i \mid X_{-i}) = H(\nu_3) - H((\nu_3)_{-i})$ for each $i \in \{1, 2, 3\}$, and
+\[
+  B(\nu_3) = H(\nu_3) - 3\bigl(H(\nu_3) - H((\nu_3)_{-1})\bigr)
+  = 3 H\bigl((\nu_3)_{-1}\bigr) - 2 H(\nu_3)
+  = 1 + \frac{5}{4}\log_2 5 - \frac{9}{4}\log_2 3.
+\]
+Now compare $3 - H(\nu_3) = -1 + \frac{5}{8}\log_2 5$ against $\frac{4}{3} B(\nu_3)$:
+\begin{align*}
+  3 - H(\nu_3) > \frac{4}{3}\, B(\nu_3)
+  &\;\Longleftrightarrow\; 24\left(-1 + \frac{5}{8}\log_2 5\right) > 32\left(1 + \frac{5}{4}\log_2 5 - \frac{9}{4}\log_2 3\right) \\
+  &\;\Longleftrightarrow\; 72\log_2 3 > 56 + 25\log_2 5
+  \;\Longleftrightarrow\; 2^{56} \cdot 5^{25} < 3^{72}.
+\end{align*}
+Direct integer arithmetic verifies
+\begin{align*}
+  2^{56}\cdot 5^{25} &= 21\,474\,836\,480\,000\,000\,000\,000\,000\,000\,000\,000 \\
+  &< 22\,528\,399\,544\,939\,174\,411\,840\,147\,874\,772\,641 = 3^{72},
+\end{align*}
+establishing~\eqref{eq:threespin-strict} (numerically, $(3 - H(\nu_3))/B(\nu_3) \approx 1.3419 > 4/3$).
+
+Finally, suppose $C \in \R$ satisfies $\Mprod(\mu) \le C\, B(\mu)$ for every $n \in \N$ and $\mu \in \mathcal{P}(\{0, 1\}^n)$. Applying this to $\nu_3$ gives $\frac{4}{3} B(\nu_3) < \Mprod(\nu_3) \le C\, B(\nu_3)$. Since $B(\nu_3) = I(X; U)_{J_{\Gibbs}(\nu_3)} \ge 0$, we cannot have $C \le 4/3$, proving~\eqref{eq:c-gt-43}.
+\end{IEEEproof}
+
+\section{Conclusion and Open Problems}\label{sec:conclusion}
+We have shown that a single systematic Gibbs sweep provides a simple, universal, and dimension-free mechanism for decomposing arbitrary finite product-space distributions into mixtures of product laws governed by dual total correlation. The sweep satisfies exact stationarity, time-reversal, and mutual-information identity $I(X; U) = B(\mu)$, simultaneously bounds both the residual conditional total correlation $\TC(X \mid U)$ and the marginalized forward KL divergence $D(\mu \| \bar{q})$ by $B(\mu)$, improves the mean normalized Hamming transportation error under budget $I(X; U) \le B(\mu)$ from cube-root to the optimal square-root rate, and narrows the universal Boolean-cube product-mixture stability constant $C_{\mathrm{Sh}}^* := \sup_{n,\, \mu : B(\mu) > 0} \Mprod(\mu)/B(\mu)$ to the interval $(4/3, 2]$.
+
+Several natural questions remain open:
+\begin{enumerate}
+  \item \textbf{Exact universal stability constant $C_{\mathrm{Sh}}^*$:} Theorem~\ref{thm:constants} shows that the Gibbs sweep itself cannot beat factor~$2$ even on two spins (where the trivial constant auxiliary achieves $M = B$, so $M(J_{\Gibbs}(\mu_t)) > \Mprod(\mu_t)$ for every $0 < |t| < 1$), whereas Proposition~\ref{prop:hellinger} applied to three spins yields $C_{\mathrm{Sh}}^* > 4/3$. Extending the Hellinger product-atom certificate of Proposition~\ref{prop:hellinger} to higher-dimensional exchangeable spin models (such as finite Curie--Weiss laws) is a natural candidate to yield strictly larger lower bounds on $C_{\mathrm{Sh}}^*$. Determining the exact supremum $C_{\mathrm{Sh}}^*$ over all Boolean cubes---and whether $C_{\mathrm{Sh}}^* < 2$ or $C_{\mathrm{Sh}}^* = 2$---remains open.
+  \item \textbf{Auxiliary alphabet size and mixing entropy:} The Gibbs sweep uses an auxiliary alphabet of size $|\Omega|$. While its mutual information is bounded by $I(X; U) = B(\mu)$ independently of $n$, understanding the optimal joint tradeoff among $I(X; U)$, $\TC(X \mid U)$, and the cardinality $|\mathcal{U}|$ (or Shannon entropy $H(U)$) would unify Theorem~\ref{thm:transport} with Austin's cardinality-constrained theorem~\cite[Thm.~8.7]{Austin2020} and the discrete-mixing-entropy problem in continuous space~\cite{EldanLehecShenfeld2020}.
+  \item \textbf{General measurable product spaces:} Because the forward and reverse factorization~\eqref{eq:fwd-rev} and the KL chain rule underlying Theorem~\ref{thm:gibbs-main} require no density assumptions beyond regular conditional probabilities, extending the exact Gibbs-sweep budgets and their continuous-space Gaussian log-Sobolev stability consequences~\cite{EldanLehecShenfeld2020} to general Polish product spaces is a promising direction for future work.
+\end{enumerate}
+
+\section*{Acknowledgment}
+This work was carried out by AI agents under human direction. The main results were validated by machine-checked Lean~4 proofs and cross-checked by independent AI referee agents; no separate human review was performed.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

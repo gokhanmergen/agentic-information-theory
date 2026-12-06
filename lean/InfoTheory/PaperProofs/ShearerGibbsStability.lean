@@ -107,9 +107,9 @@ private theorem mixtureCost_relabel {U V : Type*} [Fintype U] [Fintype V]
     condEntropy_relabel e J]
   simp_rw [hm, condEntropy_relabel e]
 
-/-- Dimension-free factor two, with an unrestricted finite auxiliary alphabet. -/
-theorem productMixture_le_two (μ : ProbDist (Configuration A)) :
-    productMixture μ ≤ 2 * shearerDeficit μ := by
+/-- The single Gibbs sweep is admissible in the infimum over finite auxiliaries. -/
+theorem productMixture_le_gibbsSweep (μ : ProbDist (Configuration A)) :
+    productMixture μ ≤ mixtureCost (gibbsSweep μ) := by
   have hbounded : BddBelow {c : ℝ | ∃ m : ℕ, ∃ J : ProbDist (Configuration A × Fin m),
       J.fst = μ ∧ mixtureCost J = c} := by
     refine ⟨-shannonEntropy μ, ?_⟩
@@ -129,10 +129,12 @@ theorem productMixture_le_two (μ : ProbDist (Configuration A)) :
       rfl
     exact he.trans (gibbsSweep_stationary μ).1
   have hm : mixtureCost J' = mixtureCost J := mixtureCost_relabel e J
-  calc
-    productMixture μ ≤ mixtureCost J' := csInf_le hbounded ⟨_, J', hf, rfl⟩
-    _ = mixtureCost J := hm
-    _ ≤ 2 * shearerDeficit μ := gibbsSweep_cost μ
+  exact (csInf_le hbounded ⟨_, J', hf, rfl⟩).trans_eq hm
+
+/-- Dimension-free factor two, with an unrestricted finite auxiliary alphabet. -/
+theorem productMixture_le_two (μ : ProbDist (Configuration A)) :
+    productMixture μ ≤ 2 * shearerDeficit μ :=
+  (productMixture_le_gibbsSweep μ).trans (gibbsSweep_cost μ)
 
 /-- The entropy expression for the residual is the mean forward KL divergence
 to the product of the actual component marginals. -/
@@ -157,6 +159,22 @@ theorem residualCorrelation_eq_mean_kl {U : Type*} [Fintype U]
 noncomputable def taggedProduct {U : Type*} [Fintype U]
     (J : ProbDist (Configuration A × U)) : ProbDist (Configuration A × U) :=
   taggedLaw J.snd (fun u => marginalProduct (conditionalRow J u))
+
+/-- The source law is absolutely continuous with respect to the marginalized
+product mixture produced by discarding the Gibbs label. -/
+theorem gibbsSweep_forward_kl_absCont (μ : ProbDist (Configuration A)) :
+    AbsCont μ (taggedProduct (gibbsSweep μ)).fst := by
+  intro x hq
+  let J := gibbsSweep μ
+  have hac : AbsCont J (taggedProduct J) :=
+    absCont_taggedLaw J _ (fun u _ => absCont_marginalProduct (conditionalRow J u))
+  have hzero (u : Configuration A) : (taggedProduct J).pmf (x, u) = 0 := by
+    have hle := Finset.single_le_sum (f := fun u => (taggedProduct J).pmf (x, u))
+      (fun u _ => (taggedProduct J).nonneg (x, u)) (Finset.mem_univ u)
+    exact le_antisymm (hle.trans hq.le) ((taggedProduct J).nonneg (x, u))
+  rw [← (gibbsSweep_stationary μ).1]
+  change (∑ u, J.pmf (x, u)) = 0
+  exact Finset.sum_eq_zero fun u _ => hac (x, u) (hzero u)
 
 /-- Discarding the Gibbs label gives a mixture of products within forward
 relative entropy equal to at most the Shearer deficit. -/
@@ -253,19 +271,22 @@ theorem twoSpinSweep_limit :
   rw [dite_eq_left h, twoSpinSweep_cost, twoSpin_deficit]
   rfl
 
-private theorem threeSpin_mixtureCost_lower {U : Type*} [Fintype U]
-    (J : ProbDist (BinaryCube 3 × U)) (hJ : J.fst = threeSpinLaw) :
-    3 - shannonEntropy threeSpinLaw ≤ mixtureCost J := by
+/-- Any finite-auxiliary coupling of a Boolean-cube law satisfying the Hellinger
+product-atom bound has stability cost at least `d - H(ν)`. -/
+theorem productAtom_mixtureCost_lower {d : ℕ} {U : Type*} [Fintype U]
+    (ν : ProbDist (BinaryCube d)) (hν : ∀ x, 0 < ν.pmf x)
+    (hc : ∀ q, mean ν (productAtom q) ≤ 1)
+    (J : ProbDist (BinaryCube d × U)) (hJ : J.fst = ν) :
+    (d : ℝ) - shannonEntropy ν ≤ mixtureCost J := by
   have h (u : U) :
-      J.snd.pmf u * (3 - ∑ i : Fin 3, shannonEntropy ((conditionalRow J u).map (fun x => x i))) ≤
-      J.snd.pmf u * (2 * klDivergence (conditionalRow J u) threeSpinLaw) :=
+      J.snd.pmf u * ((d : ℝ) - ∑ i : Fin d, shannonEntropy ((conditionalRow J u).map (fun x => x i))) ≤
+      J.snd.pmf u * (2 * klDivergence (conditionalRow J u) ν) :=
     mul_le_mul_of_nonneg_left
-      (productAtom_entropy_certificate threeSpinLaw (conditionalRow J u)
-        threeSpinLaw_positive threeSpinLaw_atom) (J.snd.nonneg u)
+      (productAtom_entropy_certificate ν (conditionalRow J u) hν hc) (J.snd.nonneg u)
   have hs := Finset.sum_le_sum (fun u (_ : u ∈ Finset.univ) => h u)
   have hsum :
-      (∑ u, J.snd.pmf u * (3 - ∑ i : Fin 3, shannonEntropy ((conditionalRow J u).map (fun x => x i)))) =
-        3 - ∑ i : Fin 3, condEntropy (J.map (fun p => (p.1 i, p.2))) := by
+      (∑ u, J.snd.pmf u * ((d : ℝ) - ∑ i : Fin d, shannonEntropy ((conditionalRow J u).map (fun x => x i)))) =
+        (d : ℝ) - ∑ i : Fin d, condEntropy (J.map (fun p => (p.1 i, p.2))) := by
     simp only [mul_sub, Finset.sum_sub_distrib, ← Finset.sum_mul, ProbDist.sum_one, one_mul, Finset.mul_sum]
     congr 1
     rw [Finset.sum_comm]
@@ -274,32 +295,39 @@ private theorem threeSpin_mixtureCost_lower {U : Type*} [Fintype U]
   rw [hJ] at hkl
   rw [hsum] at hs
   have hr :
-      (∑ u, J.snd.pmf u * (2 * klDivergence (conditionalRow J u) threeSpinLaw)) =
+      (∑ u, J.snd.pmf u * (2 * klDivergence (conditionalRow J u) ν)) =
         2 * mutualInfo J := by
     rw [← hkl, Finset.mul_sum]
     exact Finset.sum_congr rfl fun _ _ => by ring
   rw [hr] at hs
-  have hmi : mutualInfo J = shannonEntropy threeSpinLaw - condEntropy J := by
+  have hmi : mutualInfo J = shannonEntropy ν - condEntropy J := by
     unfold mutualInfo condEntropy
     rw [hJ]
     ring
   unfold mixtureCost residualCorrelation
   linarith only [hs, hmi]
 
-/-- A finite Boolean witness for a universal constant strictly above four thirds. -/
-theorem productMixture_threeSpin_strict :
-    (4 / 3) * shearerDeficit threeSpinLaw < productMixture threeSpinLaw := by
-  refine threeSpinLaw_strict.trans_le ?_
+/-- Unconditional lower bound on `productMixture` from a Hellinger product-atom certificate. -/
+theorem productAtom_productMixture_lower {d : ℕ}
+    (ν : ProbDist (BinaryCube d)) (hν : ∀ x, 0 < ν.pmf x)
+    (hc : ∀ q, mean ν (productAtom q) ≤ 1) :
+    (d : ℝ) - shannonEntropy ν ≤ productMixture ν := by
   unfold productMixture
   apply le_csInf
-  · let J := threeSpinLaw.map (fun x => (x, (0 : Fin 1)))
-    have hf : J.fst = threeSpinLaw := by
+  · let J := ν.map (fun x => (x, (0 : Fin 1)))
+    have hf : J.fst = ν := by
       unfold J
       rw [← InfoTheory.Known.Operational.map_fst_eq_fst, map_comp_eq]
-      exact InfoTheory.Known.Operational.probDist_eq_of_pmf (map_equiv_pmf threeSpinLaw (Equiv.refl _))
+      exact InfoTheory.Known.Operational.probDist_eq_of_pmf (map_equiv_pmf ν (Equiv.refl _))
     exact ⟨mixtureCost J, 1, J, hf, rfl⟩
   · rintro c ⟨m, J, hJ, rfl⟩
-    exact threeSpin_mixtureCost_lower J hJ
+    exact productAtom_mixtureCost_lower ν hν hc J hJ
+
+/-- A finite Boolean witness for a universal constant strictly above four thirds. -/
+theorem productMixture_threeSpin_strict :
+    (4 / 3) * shearerDeficit threeSpinLaw < productMixture threeSpinLaw :=
+  threeSpinLaw_strict.trans_le
+    (productAtom_productMixture_lower threeSpinLaw threeSpinLaw_positive threeSpinLaw_atom)
 
 /-- Every universal Boolean-cube coefficient exceeds four thirds. -/
 theorem universal_factor_gt_four_thirds (C : ℝ)
@@ -313,10 +341,12 @@ theorem universal_factor_gt_four_thirds (C : ℝ)
 
 run_cmd do
   for result in #[``gibbsSweep_stationary, ``gibbsSweep_forward_reverse, ``gibbsSweep_information, ``gibbsSweep_residual,
-      ``gibbsSweep_cost, ``productMixture_le_two, ``residualCorrelation_eq_mean_kl,
-      ``gibbsSweep_forward_kl, ``gibbsSweep_transport, ``twoSpinSweep_cost, ``twoSpinSweep_limit,
-      ``paired_transport_lower, ``paired_transport_square_root, ``productMixture_threeSpin_strict,
-      ``universal_factor_gt_four_thirds, ``flatPairedSource_deficit,
+      ``gibbsSweep_cost, ``productMixture_le_gibbsSweep, ``productMixture_le_two, ``residualCorrelation_eq_mean_kl,
+      ``gibbsSweep_forward_kl_absCont, ``gibbsSweep_forward_kl, ``gibbsSweep_transport,
+      ``twoSpinSweep_cost, ``twoSpinSweep_limit,
+      ``paired_transport_lower, ``paired_transport_square_root,
+      ``productAtom_mixtureCost_lower, ``productAtom_productMixture_lower,
+      ``productMixture_threeSpin_strict, ``universal_factor_gt_four_thirds, ``flatPairedSource_deficit,
       ``pairedDistance_eq_normalizedHamming, ``flatPaired_transport_square_root] do
     let axioms ← Lean.collectAxioms result
     let extra := axioms.filter fun ax => !#[``propext, ``Classical.choice, ``Quot.sound].contains ax
