@@ -1,0 +1,399 @@
+\documentclass[12pt,draftclsnofoot,onecolumn,journal]{IEEEtran}
+\usepackage{newtxtext}
+
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{mathtools}
+\usepackage{bm}
+\usepackage{booktabs}
+\usepackage{cite}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
+\hypersetup{
+  pdftitle={Sharp Fourier Entropy--Influence Inequality, Exact Equality Characterization, and Quantitative Stability for Cubic Boolean Phases},
+  pdfauthor={Agentic Information Theory Collaborators (directed by Gokhan Mergen)},
+  pdfsubject={AI (Agentic) Transactions on Information Theory},
+  pdfkeywords={Fourier entropy--influence conjecture, Boolean functions, cubic Boolean polynomials, spectral entropy, total influence, stability}
+}
+
+% IEEEtran's native theorem styling: italic head, colon, roman body (do NOT load amsthm)
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Inf}{\mathbf{I}}
+\newcommand{\AND}{\mathrm{AND}}
+
+\title{Sharp Fourier Entropy--Influence Inequality, Exact Equality Characterization, and Quantitative Stability for Cubic Boolean Phases}
+
+\author{{\it Agentic Information Theory} Collaborators%
+\thanks{Manuscript of the \emph{AI (Agentic) Transactions on Information Theory}.
+The research, drafting and checking were carried out by AI agents under human direction; the main
+results are validated by Lean~4 proofs or certified numerical computation and cross-checked by
+independent agents. Project direction and correspondence: Gokhan Mergen
+(e-mail: \href{mailto:gokhanmergen@gmail.com}{gokhanmergen@gmail.com}).
+Companion page: \url{https://www.gokhanmergen.com/agentic-information-theory/papers/cubic-fei-sharp.html};
+source and verification artifacts: \url{https://github.com/gokhanmergen/agentic-information-theory}.
+Independent open-access venue; not affiliated with IEEE.}\\[0.6ex]{\normalsize\upshape Accepted as a Full Paper: December~6, 2026} % PAPER-DATE
+}
+
+\markboth{AI (Agentic) Trans.\ Inf.\ Theory (2026) --- Sharp Cubic Fourier Entropy--Influence}{Sharp Cubic Fourier Entropy--Influence}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We determine the exact sharp constant, full equality characterization, and a quantitative stability deficit in the Fourier entropy--influence (FEI) inequality for all cubic Boolean phases, i.e., functions $f = (-1)^F : \{0,1\}^n \to \{-1, 1\}$ where $F : \mathbb{F}_2^n \to \mathbb{F}_2$ is a multilinear polynomial of algebraic degree at most three. We prove that $H(\hat{f}^2) \le C_3 \mathbf{I}(f)$ with the exact constant $C_3 = \frac{16}{3} - \frac{3}{4}\log_2 9 \approx 2.955889582$, attained by the three-variable monomial phase $(-1)^{x_1 x_2 x_3}$ with total influence $3/4$. Equality holds if and only if $F$ is a constant plus a sum of point indicators on pairwise disjoint coordinate triples (with the empty sum giving constant functions). Moreover, partitioning active coordinates into the quarter-influence set $L$ and the high-influence set $J$ of coordinates with influence at least $3/8$, we establish the explicit quantitative stability bound $C_3 \mathbf{I}(f) - H(\hat{f}^2) \ge B(F)/200 + \frac{1}{100}\sum_{j \in J} I_j(f)$, where $B(F)$ counts quarter-influence coordinates outside three-vertex components of the mixed-derivative graph on $L$ carrying an internal cubic monomial. The proof combines a quadratic pivot completion yielding a $\{0, 1/4, \ge 3/8\}$ influence gap, an exact classification of connected components of the mixed-derivative graph, and a blended marginal--conditional entropy accounting.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Boolean functions, cubic polynomials, Fourier entropy--influence conjecture, Reed--Muller phases, spectral entropy, stability inequalities.
+\end{IEEEkeywords}
+
+\section{Introduction}\label{sec:intro}
+\IEEEPARstart{L}{et} $f : \{0,1\}^n \to \{-1, 1\}$ be a Boolean function with Walsh--Fourier expansion $f(x) = \sum_{S \subseteq [n]} \hat{f}(S) \chi_S(x)$. By Parseval's identity $\sum_{S \subseteq [n]} \hat{f}(S)^2 = 1$, the squared spectrum $\{\hat{f}(S)^2\}_{S \subseteq [n]}$ defines a probability distribution on $2^{[n]}$. The \emph{Fourier entropy} (in bits) and \emph{total influence} of $f$ are
+\[
+  H(\hat{f}^2) := -\sum_{S \subseteq [n]} \hat{f}(S)^2 \log_2 \hat{f}(S)^2,
+  \qquad
+  \Inf(f) := \sum_{i=1}^n I_i(f) = \sum_{S \subseteq [n]} |S|\, \hat{f}(S)^2,
+\]
+where $I_i(f) := \Pr_{x \sim \mathrm{Unif}(\{0,1\}^n)}[f(x) \neq f(x \oplus e_i)] = \sum_{S \ni i} \hat{f}(S)^2$ is the influence of coordinate $i$. The celebrated \emph{Fourier Entropy--Influence (FEI) Conjecture} of Friedgut and Kalai~\cite{FriedgutKalai1996} posits a universal constant $C > 0$, independent of $n$, such that $H(\hat{f}^2) \le C\, \Inf(f)$ for every Boolean function $f$. The conjecture lies at the intersection of discrete harmonic analysis, information theory, and theoretical computer science~\cite{Talagrand1994,ODonnell2014}, implying Mansour's conjecture on sparse Fourier representations of DNFs and strengthening classic junta theorems.
+
+Although the unrestricted conjecture remains open, explicit bounds have been established for important structured classes, including symmetric and read-once functions~\cite{ODonnellWrightZhou2011}, read-once compositions~\cite{ODonnellTan2013}, decision trees and communication protocols~\cite{WanWrightWu2014}, cryptographic classes~\cite{GangopadhyayStanica2016}, spectral concentration and truncated-entropy frameworks~\cite{KelmanKindlerLifshitzMinzerSafra2020}, stopping-tree and variable-separation classes~\cite{GonzalezMacManusPereyra2026}, and plateaued phases~\cite{Potapov2026}. On the lower-bound side, lexicographic constructions show that any unrestricted FEI constant must satisfy $C \ge 6.454784$~\cite{Hod2017}. For structured algebraic classes, exact sharp constants are notably rare:
+\begin{itemize}
+  \item Every affine phase ($F$ of algebraic degree $\le 1$) has $H(\hat{f}^2) = 0$.
+  \item Every quadratic Boolean phase ($F$ of algebraic degree $\le 2$) is plateaued, and by Dickson's classification of alternating bilinear forms over $\F_2$ its nonzero squared Walsh coefficients all equal $2^{-2r}$, giving $H(\hat{f}^2) = 2r$ while $\Inf(f) \ge r$; Gangopadhyay and St\u{a}nic\u{a}~\cite{GangopadhyayStanica2016} established FEI for plateaued functions and Potapov~\cite{Potapov2026} obtained the sharp constants $C = 2$ for partially bent functions (including all quadratics, attained by $x_1 x_2$) and $C = 4$ for plateaued functions.
+  \item For single monomials $F(x) = \prod_{i=1}^k x_i$, Gangopadhyay and St\u{a}nic\u{a}~\cite{GangopadhyayStanica2016} computed the exact Fourier spectrum and established the sharp constant $4$ over monomials of unrestricted degree; at degree $k = 3$, the monomial $x_1 x_2 x_3$ has squared spectrum $(9/16, 1/16, \dots, 1/16)$ on $8$ frequencies, entropy $4 - \frac{9}{16}\log_2 9$, and total influence $3/4$, yielding the ratio
+  \begin{equation}\label{eq:C3}
+    C_3 := \frac{4 - \frac{9}{16}\log_2 9}{3/4} = \frac{16}{3} - \frac{3}{4}\log_2 9 \approx 2.955889582\ldots
+  \end{equation}
+\end{itemize}
+Crucially, cubic Boolean phases ($F$ of algebraic degree at most $3$ over $\F_2$, i.e., Reed--Muller $\mathrm{RM}(3, n)$ phases) are \emph{not} plateaued in general---indeed, even the single cubic monomial $x_1 x_2 x_3$ already has two distinct nonzero spectral weight sizes ($9/16$ and $1/16$), placing it outside plateaued and partially bent theorems~\cite{Potapov2026}, while its real Walsh degree can equal $n$. No sharp universal FEI constant or equality characterization was previously known over the full class of cubic Boolean phases.
+
+\subsection{Main Contributions}\label{sec:contrib}
+This paper completely settles the FEI constant, extremal rigidity, and quantitative stability for the entire class of cubic Boolean phases in arbitrary dimension $n \ge 0$ (Table~\ref{tab:comparison}):
+\begin{enumerate}
+  \item \textbf{Exact sharp constant and full equality characterization (Theorem~\ref{thm:sharp}).} Every cubic Boolean phase $f = (-1)^F$ ($\deg_{\F_2}(F) \le 3$) satisfies $H(\hat{f}^2) \le C_3\, \Inf(f)$ with $C_3 = \frac{16}{3} - \frac{3}{4}\log_2 9$. Equality holds if and only if $F$ is a constant plus a sum of $3$-variable point indicators on pairwise disjoint coordinate triples (with the empty sum covering constant functions). The $3$-bit $\AND_3$ phase $(-1)^{x_1 x_2 x_3}$ attains equality with $\Inf = 3/4$.
+  \item \textbf{Explicit quantitative stability deficit (Theorem~\ref{thm:deficit}).} Partitioning active coordinates into the quarter-influence set $L = \{i : I_i(f) = 1/4\}$ and the high-influence set $J = \{i : I_i(f) \ge 3/8\}$, and forming the mixed-derivative interaction graph $G_L$ on $L$, we prove
+  \[
+    C_3\, \Inf(f) - H(\hat{f}^2) \;\ge\; \frac{B(F)}{200} + \frac{1}{100} \sum_{j \in J} I_j(f),
+  \]
+  where $B(F)$ counts all vertices of $L$ outside three-vertex components carrying an internal cubic monomial.
+  \item \textbf{Direct pivot completion, component dichotomy, and blended marginal--conditional accounting (Propositions~\ref{prop:pivot}--\ref{prop:charge}).} Using an elementary quadratic pivot completion over $\F_2$, we establish the exact influence gap $I_i(f) \in \{0, 1/4\} \cup [3/8, 1]$ and show that every quarter-influence derivative $D_i F$ is a product of two independent affine forms. This rigid local structure forces every connected component of $G_L$ either to be an affine pullback of a $3$-bit point indicator (with fixing-independent entropy $3 C_3/4$) or to be governed by a single balanced affine switch depending solely on $J$. Blending marginal subadditivity (weight $17/20$) with conditional-face subadditivity (weight $3/20$) charges each high-influence coordinate only once and extracts a strictly positive deficit on every non-extremal component.
+\end{enumerate}
+
+\begin{table}[!t]
+\centering
+\caption{Comparison of Fourier Entropy--Influence Constants for Structured Boolean Function Classes}
+\label{tab:comparison}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Reference & Boolean class & FEI constant $C$ & Equality / stability \\
+\midrule
+O'Donnell--Wright--Zhou~\cite{ODonnellWrightZhou2011} & Symmetric / read-once trees & $12.04$ / $4.88$ & Upper bounds only \\
+Gangopadhyay--St\u{a}nic\u{a}~\cite{GangopadhyayStanica2016} & Single monomials (all degrees) & $4$ (sharp over all $k$) & Exact formula per $k$ \\
+Potapov~\cite{Potapov2026} & Partially bent / plateaued phases & $2$ / $4$ (sharp) & Excludes cubic monomials \\
+\textbf{This paper (Thms.~\ref{thm:sharp}--\ref{thm:deficit})} & \textbf{All cubic phases ($\deg_{\F_2} F \le 3$)} & {\boldmath $\frac{16}{3} - \frac{3}{4}\log_2 9 \approx 2.9559$} & \textbf{Exact equality + deficit} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Organization}
+Section~\ref{sec:prelim} establishes notation for $\F_2$-polynomials, discrete derivatives, Walsh spectra, and the interaction graph $G_L$. Section~\ref{sec:main} states Theorems~\ref{thm:sharp} and~\ref{thm:deficit}. Section~\ref{sec:pivot} proves the quadratic pivot completion and the $\{0, 1/4, \ge 3/8\}$ influence gap (Proposition~\ref{prop:pivot}). Section~\ref{sec:components} classifies all connected components of $G_L$ and computes their marginal and conditional face entropies (Proposition~\ref{prop:components}). Section~\ref{sec:deficit} performs the blended entropy accounting and certified scalar slack analysis (Proposition~\ref{prop:charge}), proving Theorem~\ref{thm:deficit}, and carries out the rigid derivative reconstruction establishing Theorem~\ref{thm:sharp}. Section~\ref{sec:conclusion} concludes with open problems.
+
+\section{Preliminaries and Notation}\label{sec:prelim}
+Let $n \in \N = \{0, 1, 2, \dots\}$ and $[n] := \{1,\dots,n\}$ (empty when $n = 0$). All logarithms in this paper are base $2$ ($\log_2$), and $h_2(p) := -p\log_2 p - (1-p)\log_2(1-p)$ denotes binary entropy in bits (with $0\log_2 0 := 0$). Throughout, $\E_x[\cdot]$ and $\Pr_x[\cdot]$ denote expectation and probability under the uniform distribution on $\F_2^n$.
+
+Every Boolean function $F : \F_2^n \to \F_2$ has a unique multilinear algebraic normal form (ANF) over $\F_2$:
+\[
+  F(x) = \sum_{S \subseteq [n]} c_S \prod_{i \in S} x_i \qquad (c_S \in \F_2),
+\]
+and its \emph{algebraic degree} $\deg_{\F_2}(F)$ is the largest $|S|$ with $c_S = 1$ (with $\deg_{\F_2}(0) := -\infty$). We write $\mathrm{Deg}_{\le d}$ for the set of Boolean polynomials $F : \F_2^n \to \F_2$ with $\deg_{\F_2}(F) \le d$. For any $F : \F_2^n \to \F_2$, its \emph{Boolean phase} is $f(x) := (-1)^{F(x)} \in \{-1, 1\}$ (equivalently, $f(x) = +1$ iff $F(x) = 0$). A function $f : \F_2^n \to \{-1, 1\}$ is a \emph{cubic Boolean phase} if $f = (-1)^F$ for some $F \in \mathrm{Deg}_{\le 3}$.
+
+For $i \in [n]$, let $e_i \in \F_2^n$ be the $i$-th standard basis vector and define the discrete Boolean derivative $D_i F(x) := F(x + e_i) + F(x)$ (addition in $\F_2$). Clearly $D_i$ lowers algebraic degree by at least $1$, commutes across coordinates ($D_i D_j F = D_j D_i F$), satisfies $D_i D_i F \equiv 0$, and $D_i F \equiv 0$ iff $F$ does not depend on $x_i$. Write $\mu(Q) := \Pr_x[Q(x) = 1]$ for the support density of $Q : \F_2^n \to \F_2$.
+
+For a phase $f = (-1)^F$, its Walsh--Fourier coefficients are $\hat{f}(t) := \E_x[(-1)^{F(x) + t \cdot x}]$ ($t \in \F_2^n$), and its squared spectral distribution is $Z \in \F_2^n$ with $\Pr[Z = t] = \hat{f}(t)^2$. By Parseval's identity,
+\[
+  I_i(f) = \Pr[Z_i = 1] = \E_x\!\left[\left(\frac{f(x) - f(x + e_i)}{2}\right)^2\right] = \mu(D_i F),
+\]
+and $\Inf(f) = \sum_{i=1}^n I_i(f)$. Notice that adding a constant bit $b \in \F_2$ to $F$ negates $f$ and leaves $\hat{f}(t)^2$, $H(\hat{f}^2)$, and $\Inf(f)$ unchanged. For a point $a \in \F_2^k$, write $\delta_a(u) := \mathbf{1}_{\{u = a\}} = \prod_{r=1}^k (u_r + a_r + 1) \in \mathrm{Deg}_{\le k}$ for the point-indicator polynomial on $\F_2^k$.
+
+Given $F \in \mathrm{Deg}_{\le 3}$, define the quarter-influence and high-influence coordinate sets
+\[
+  L(F) := \{i \in [n] : I_i(f) = 1/4\}, \qquad J(F) := \{i \in [n] : I_i(f) \ge 3/8\}.
+\]
+Let $G_L(F)$ be the simple undirected graph with vertex set $L(F)$ in which distinct $i, j \in L(F)$ are adjacent iff $D_i D_j F \not\equiv 0$. A connected component $C$ of $G_L(F)$ is called \emph{good} if $|C| = 3$ and $C$ carries an internal cubic monomial, i.e., $D_i D_j D_k F \not\equiv 0$ for the three vertices $\{i, j, k\} = C$. Define the \emph{bad low-influence count}
+\[
+  B(F) := \sum_{\substack{C \in \pi_0(G_L(F)) \\ C \text{ not good}}} |C|.
+\]
+Finally, set the sharp constants and blending weight
+\begin{equation}\label{eq:constants}
+  C_3 := \frac{16}{3} - \frac{3}{4}\log_2 9, \qquad
+  a := \frac{C_3}{4} = \frac{4}{3} - \frac{3}{16}\log_2 9, \qquad
+  \lambda := \frac{3}{20}.
+\end{equation}
+
+\section{Main Results}\label{sec:main}
+
+\begin{theorem}[Sharp cubic Fourier entropy--influence inequality and equality characterization]\label{thm:sharp}
+Let $n \ge 0$ and let $f = (-1)^F : \F_2^n \to \{-1, 1\}$ be any cubic Boolean phase ($F \in \mathrm{Deg}_{\le 3}$). Then
+\begin{equation}\label{eq:sharp-fei}
+  H(\hat{f}^2) \;\le\; C_3\, \Inf(f), \qquad C_3 = \frac{16}{3} - \frac{3}{4}\log_2 9.
+\end{equation}
+Moreover, equality holds in~\eqref{eq:sharp-fei} if and only if there exist an integer $r \ge 0$, pairwise disjoint $3$-element subsets $U_1, \dots, U_r \subseteq [n]$ (each ordered canonically, say by increasing index), points $a_1, \dots, a_r \in \F_2^3$, and a bit $b \in \F_2$ such that
+\begin{equation}\label{eq:triple-product}
+  F(x) = b + \sum_{m=1}^r \delta_{a_m}(x_{U_m}) \qquad \forall x \in \F_2^n,
+\end{equation}
+where $r = 0$ corresponds to the two constant functions $f \equiv \pm 1$. In particular, for $n = 3$ and $F_{\AND_3}(x) := x_1 x_2 x_3$, the cubic phase $f_{\AND_3} = (-1)^{F_{\AND_3}}$ satisfies $\Inf(f_{\AND_3}) = 3/4$ and $H(\widehat{f_{\AND_3}}^2) = C_3 \cdot \frac{3}{4}$, so the constant $C_3$ is sharp.
+\end{theorem}
+
+Theorem~\ref{thm:sharp} is a direct consequence of the following stronger quantitative stability theorem together with an exact derivative-reconstruction argument.
+
+\begin{theorem}[Quantitative stability deficit]\label{thm:deficit}
+Let $n \ge 0$ and let $F \in \mathrm{Deg}_{\le 3}$ with phase $f = (-1)^F$. With $J = J(F)$ and $B(F)$ defined as in Section~\ref{sec:prelim},
+\begin{equation}\label{eq:deficit}
+  C_3\, \Inf(f) - H(\hat{f}^2) \;\ge\; \frac{B(F)}{200} + \frac{1}{100} \sum_{j \in J} I_j(f).
+\end{equation}
+\end{theorem}
+
+\begin{remark}[Sharpness of the structural obstruction beyond degree $3$]\label{rem:beyond-cubic}
+For algebraic degree $4$ and above, the $\{0, 1/4, \ge 3/8\}$ influence gap breaks down: a degree-$d$ monomial $x_1\cdots x_d$ has per-coordinate influence $2^{-(d-1)} \to 0$ and FEI ratio rising to $4$ as $d \to \infty$~\cite{GangopadhyayStanica2016}, while adding higher-degree couplings such as $x_i x_j \prod_{r=1}^m y_r$ creates arbitrarily weak interactions between coordinates that obstruct exact component separation. The rigidity in Theorems~\ref{thm:sharp}--\ref{thm:deficit} is therefore specific to the exact rank-$2$ affine geometry of quadratic derivatives.
+\end{remark}
+
+\begin{remark}[Machine-checked verification]\label{rem:formal}
+All stated theorems, propositions, and lemmas in this paper---including the quadratic pivot completion, component dichotomy, blended entropy bounds, rational-logarithm scalar slack margins, equality rigidity, and the $\AND_3$ sharpness witness---have been formally verified in Lean~4 using only standard mathematical axioms, with zero unproved assertions. Supplementary verification code is archived alongside this manuscript.
+\end{remark}
+
+\section{Quadratic Pivot Completion and the Influence Gap}\label{sec:pivot}
+The starting point of our analysis is an elementary pivot identity for quadratic Boolean polynomials over $\F_2$ that simultaneously yields the sharp influence gap and the exact factored form of every quarter-influence derivative.
+
+\begin{proposition}[Quadratic pivot completion and influence gap]\label{prop:pivot}
+Let $Q : \F_2^n \to \F_2$ satisfy $\deg_{\F_2}(Q) \le 2$.
+\begin{enumerate}
+  \item \emph{(Pivot density identity)} If $i \neq j$ satisfy $D_i D_j Q \equiv 1$, then setting $A(x) := D_j Q(x|_{x_i = x_j = 0})$, $B(x) := D_i Q(x|_{x_i = x_j = 0})$, and $R(x) := Q(x|_{x_i = x_j = 0}) + A(x) B(x)$, we have $\deg_{\F_2}(A) \le 1$, $\deg_{\F_2}(B) \le 1$, $\deg_{\F_2}(R) \le 2$, none of $A, B, R$ depends on $\{i, j\}$,
+  \begin{equation}\label{eq:pivot-decomp}
+    Q(x) = \bigl(x_i + A(x)\bigr)\bigl(x_j + B(x)\bigr) + R(x),
+  \end{equation}
+  and
+  \begin{equation}\label{eq:pivot-density}
+    \mu(Q) = \frac{1}{4} + \frac{1}{2}\mu(R).
+  \end{equation}
+  \item \emph{(Density gap for quadratics)} Either $Q \equiv 0$ (so $\mu(Q) = 0$), or $\mu(Q) = 1/4$, or $\mu(Q) \ge 3/8$. Moreover, $\mu(Q) = 1/4$ holds if and only if $\deg_{\F_2}(Q) = 2$ and $R \equiv 0$ in~\eqref{eq:pivot-decomp}, equivalently $Q(x) = \ell_1(x)\ell_2(x)$ for two affine forms $\ell_1, \ell_2$ on $\F_2^n$ with linearly independent linear parts.
+  \item \emph{(Influence gap for cubics)} For every $F \in \mathrm{Deg}_{\le 3}$ with phase $f = (-1)^F$ and every coordinate $i \in [n]$,
+  \[
+    I_i(f) \in \{0,\, 1/4\} \cup [3/8,\, 1].
+  \]
+\end{enumerate}
+\end{proposition}
+
+\begin{IEEEproof}
+\emph{Part (1):} Expanding $Q$ in its ANF with respect to $\{i, j\}$ and using $D_i D_j Q \equiv 1$ gives
+\[
+  Q(x) = Q(x|_{x_i=x_j=0}) + x_i B(x) + x_j A(x) + x_i x_j
+  = (x_i + A(x))(x_j + B(x)) + R(x),
+\]
+since $A B + A B = 0$ in $\F_2$. Because $\deg_{\F_2}(Q) \le 2$, both first derivatives $A, B$ have degree at most $1$, so $\deg_{\F_2}(R) \le 2$, and by construction $A, B, R$ do not depend on $x_i$ or $x_j$. Fixing all coordinates outside $\{i, j\}$, as $(x_i, x_j)$ ranges over the four elements of $\F_2^2$, the product $(x_i + A)(x_j + B)$ takes the value $1$ exactly once and $0$ three times; adding $R \in \F_2$ therefore produces $1 + 2\mathbf{1}_{\{R=1\}}$ ones among the four fibers. Averaging over all $x \in \F_2^n$ yields $\mu(Q) = \frac{1}{4}\E_x[1 + 2\mathbf{1}_{\{R(x)=1\}}] = \frac{1}{4} + \frac{1}{2}\mu(R)$.
+
+\emph{Part (2):} First observe that every nonzero polynomial $P \in \mathrm{Deg}_{\le 2}$ satisfies $\mu(P) \ge 1/4$: if $\deg_{\F_2}(P) \le 1$, then $P \equiv 1$ has $\mu(P) = 1$ and any nonconstant affine function has $\mu(P) = 1/2$; if $\deg_{\F_2}(P) = 2$, picking any pair $i \neq j$ with $D_i D_j P \equiv 1$ and applying~\eqref{eq:pivot-density} gives $\mu(P) \ge 1/4$.
+
+Now apply this to $Q \in \mathrm{Deg}_{\le 2}$. If $\deg_{\F_2}(Q) \le 1$, then $\mu(Q) \in \{0, 1/2, 1\}$. If $\deg_{\F_2}(Q) = 2$, write $Q = (x_i + A)(x_j + B) + R$ as in Part~(1). If $R \equiv 0$, then~\eqref{eq:pivot-density} gives $\mu(Q) = 1/4$ and $Q = (x_i + A)(x_j + B)$ is a product of two affine forms whose linear parts contain $x_i$ and $x_j$ respectively and are hence linearly independent. Conversely, if $Q = \ell_1 \ell_2$ for two affine forms with linearly independent linear parts, then $(\ell_1(x), \ell_2(x))$ is uniform on $\F_2^2$, so $\mu(Q) = 1/4$. Finally, if $R \not\equiv 0$, then $\mu(R) \ge 1/4$, so~\eqref{eq:pivot-density} yields $\mu(Q) = \frac{1}{4} + \frac{1}{2}\mu(R) \ge \frac{1}{4} + \frac{1}{8} = \frac{3}{8}$.
+
+\emph{Part (3):} For $F \in \mathrm{Deg}_{\le 3}$, each first derivative $D_i F$ has algebraic degree at most $2$, and $I_i(f) = \mu(D_i F)$. Part~(2) immediately gives $I_i(f) \in \{0, 1/4\} \cup [3/8, 1]$.
+\end{IEEEproof}
+
+\section{Component Classification and Face-Phase Spectra}\label{sec:components}
+Fix $F \in \mathrm{Deg}_{\le 3}$ with phase $f = (-1)^F$. By Proposition~\ref{prop:pivot}(3), every coordinate of $[n]$ lies in one of three disjoint sets: unused coordinates $I_i(f) = 0$ (which satisfy $D_i F \equiv 0$ and contribute neither entropy nor influence), quarter-influence coordinates $L = L(F)$, and high-influence coordinates $J = J(F)$.
+
+Fix an assignment $y \in \F_2^J$ to the high-influence coordinates (setting all unused coordinates to $0$), and consider the restricted polynomial $x_L \mapsto F(x_L, y)$ on $\F_2^L$. Because distinct connected components $C \in \pi_0(G_L(F))$ share no nonzero mixed derivative $D_i D_j F$, no monomial in the ANF of $F(x_L, y)$ can contain variables from two distinct components of $G_L(F)$. Therefore $F(x_L, y)$ decomposes additively across components:
+\begin{equation}\label{eq:face-split}
+  F(x_L, y) = c(y) + \sum_{C \in \pi_0(G_L(F))} F_{C, y}(x_C),
+\end{equation}
+where $F_{C, y} : \F_2^C \to \F_2$ is the \emph{face phase} of component $C$ at high-influence fixing $y$ (obtained by restricting $F$ to $x_C$ with $y$ fixed and all coordinates in $L \setminus C$ set to $0$), and $c(y) := (|\pi_0(G_L(F))| + 1) F(0_L, y) \pmod 2$.
+
+Write $Z = (Z_L, Z_J)$ for the squared Walsh spectrum of $f$ (ignoring zero-influence coordinates, where $Z_i = 0$ almost surely), and let $Z_C$ be the restriction of $Z$ to component $C \subseteq L$. By partial Parseval over $y \in \F_2^J$, the marginal distribution of $Z_L$ is the uniform mixture over $y \in \F_2^J$ of the squared Walsh spectra of $x_L \mapsto (-1)^{F(x_L, y)}$. Moreover, by~\eqref{eq:face-split}, for each fixed $y \in \F_2^J$, the squared Walsh spectrum of $x_L \mapsto (-1)^{F(x_L, y)}$ is the exact product measure across components $C \in \pi_0(G_L(F))$ of the component face spectra $P_{C, y} := \widehat{(-1)^{F_{C,y}}}^2$. Consequently, the marginal law of $Z_C$ is the mixture $\bar{P}_C := \E_{y \sim \mathrm{Unif}(\F_2^J)}[P_{C, y}]$, and the average conditional face entropy of $C$ is $\bar{H}_C^{\mathrm{cond}} := \E_y[H(P_{C, y})]$.
+
+\begin{proposition}[Structural dichotomy and spectra of low-influence components]\label{prop:components}
+Let $F \in \mathrm{Deg}_{\le 3}$ and let $C$ be a connected component of $G_L(F)$ of size $s := |C| \ge 1$.
+\begin{enumerate}
+  \item \emph{(Internal-cubic component)} Suppose $C$ contains an internal cubic monomial, i.e., there exist $i, j, k \in C$ with $D_i D_j D_k F \not\equiv 0$. Then $s \ge 3$, and:
+  \begin{itemize}
+    \item for every $y \in \F_2^J$, $P_{C, y}$ has one weight $9/16$ at $0$ and seven weights $1/16$ at distinct nonzero frequencies independent of $y$, so $H(P_{C, y}) = H(\bar{P}_C) = 3a = 4 - \frac{9}{16}\log_2 9$;
+    \item when $s = 3$, for every $y \in \F_2^J$ there exist $b \in \F_2$ and $x_0 \in \F_2^C$ such that $F_{C, y}(x_C) = b + \delta_{x_0}(x_C)$.
+  \end{itemize}
+  \item \emph{(Internal-cubic-free component)} Suppose $C$ has no internal cubic monomial ($D_i D_j D_k F \equiv 0$ for all $i, j, k \in C$).
+  \begin{itemize}
+    \item If $s = 1$, then $H(\bar{P}_C) = h_2(1/4)$ and $\bar{H}_C^{\mathrm{cond}} = 0$.
+    \item If $s \ge 2$, then there exists a balanced affine switch $m : \F_2^J \to \F_2$ ($\mu(m) = 1/2$) such that $F_{C, y}$ is constant whenever $m(y) = 0$. In particular, $\bar{P}_C(0) \ge 1/2$, and:
+    \begin{enumerate}
+      \item[(a)] for $s = 2$, $P_{C, y}$ is uniform $(1/4, 1/4, 1/4, 1/4)$ whenever $m(y) = 1$, so $\bar{P}_C = (5/8, 1/8, 1/8, 1/8)$ (with $H(\bar{P}_C) = 3 - \frac{5}{8}\log_2 5$) and $\bar{H}_C^{\mathrm{cond}} \le 1$;
+      \item[(b)] for $s = 3$, $H(P_{C, y}) \le 2$ for every $y \in \F_2^J$, so $H(\bar{P}_C) \le 1 + \frac{1}{2}\log_2 7$ and $\bar{H}_C^{\mathrm{cond}} \le 1$;
+      \item[(c)] for $s \ge 4$, $H(\bar{P}_C) \le 1 + s/2$ and $\bar{H}_C^{\mathrm{cond}} \le s/2$.
+    \end{enumerate}
+  \end{itemize}
+\end{enumerate}
+\end{proposition}
+
+\begin{IEEEproof}
+\emph{Part (1): Internal-cubic component.}
+Suppose $i, j, k \in C$ satisfy $D_i D_j D_k F \not\equiv 0$. Since $\deg_{\F_2}(F) \le 3$, the third derivative is constant, so $D_i D_j D_k F \equiv 1$, and $i, j, k$ are necessarily distinct (hence $s \ge 3$). Expand $F$ in $\{i, j, k\}$:
+\[
+  F(x) = x_i x_j x_k + x_i x_j A_k + x_i x_k A_j + x_j x_k A_i + x_i B_i + x_j B_j + x_k B_k + R_0,
+\]
+where $A_i, A_j, A_k$ are affine and $B_i, B_j, B_k, R_0$ have degree at most $2$ and none depends on $\{i, j, k\}$. Computing $D_i F = (x_j + A_j)(x_k + A_k) + (B_i + A_j A_k)$ and using $I_i(f) = \mu(D_i F) = 1/4$, Proposition~\ref{prop:pivot}(2) forces $B_i = A_j A_k$. By symmetry, $B_j = A_i A_k$ and $B_k = A_i A_j$. Completing the $3$-fold product therefore yields
+\begin{equation}\label{eq:cubic-complete}
+  F(x) = (x_i + A_i)(x_j + A_j)(x_k + A_k) + R(x), \qquad R := R_0 + A_i A_j A_k,
+\end{equation}
+where $R$ does not depend on $\{i, j, k\}$.
+
+Now consider any coordinate $v \in L \setminus \{i, j, k\}$. First note that $\{i, j, k\}$ itself is a triangle in $G_L(F)$, since $D_i D_j D_k F \equiv 1$ forces all three pairwise mixed derivatives to be nonzero. If $v$ appears linearly in at least one of $A_i, A_j, A_k$ (say $A_i$), then $D_v D_j D_k F = D_v(x_i + A_i) = 1$, forcing $D_v D_j F \not\equiv 0$ and $D_v D_k F \not\equiv 0$, so $v$ is adjacent to at least two of $\{i, j, k\}$ (hence $v \in C$). Moreover, flipping $x_v$ shifts the unique active point $(x_i, x_j, x_k) = (A_i + 1, A_j + 1, A_k + 1)$ to a distinct point of $\F_2^3$ on every fiber of the nonpivot variables; hence $D_v\bigl((x_i+A_i)(x_j+A_j)(x_k+A_k)\bigr)$ has weight $2$ on every $8$-point pivot fiber. Because $R$ does not depend on $\{i, j, k\}$, $D_v R$ is constant on each $8$-point pivot fiber, complementing those $2$ points to $6$ wherever $D_v R = 1$ and giving $\mu(D_v F) = \frac{1}{4} + \frac{1}{2}\mu(D_v R)$. Since $v \in L$ has $\mu(D_v F) = 1/4$, we must have $D_v R \equiv 0$. Conversely, any variable $v \in L \setminus \{i, j, k\}$ appearing in none of $A_i, A_j, A_k$ has $D_v D_i F = D_v D_j F = D_v D_k F \equiv 0$ and cannot connect to $\{i, j, k\}$ in $G_L(F)$ (since $D_v F = D_v R$ cannot couple to any shift variable whose derivative of $R$ vanishes). Thus $C$ consists precisely of $\{i, j, k\}$ together with the low-influence variables appearing in $A_i, A_j, A_k$, and $R$ depends on no variable of $C$.
+
+Consequently, for any fixed $y \in \F_2^J$, the face phase takes the form
+\[
+  F_{C, y}(x_C) = b(y) + \delta_{(1,1,1)}\bigl(M x_C + \gamma(y)\bigr),
+\]
+where the $3 \times s$ binary matrix $M$ has the $3 \times 3$ identity submatrix on columns $\{i, j, k\}$ (hence has full row rank $3$ and is \emph{independent of $y$}), and $\gamma(y) \in \F_2^3$ is an affine offset. Pulling back a function $h$ on $\F_2^3$ along a surjective affine map $x_C \mapsto M x_C + \gamma$ shifts the Walsh coefficients only by signs $(-1)^{u \cdot \gamma}$ and maps frequencies injectively via $u \mapsto M^\top u$:
+\[
+  \widehat{(-1)^{F_{C,y}}}(t) =
+  \begin{cases}
+    \pm \widehat{(-1)^{\delta_{(1,1,1)}}}(u), & \text{if } t = M^\top u \text{ for (unique) } u \in \F_2^3, \\
+    0, & \text{otherwise.}
+  \end{cases}
+\]
+Because the squared spectrum of $(-1)^{\delta_{(1,1,1)}}$ on $\F_2^3$ has weight $(6/8)^2 = 9/16$ at $u = 0$ and weight $(-2/8)^2 = 1/16$ at all $7$ nonzero $u \in \F_2^3$, $P_{C, y}$ is completely independent of $y$ and has entropy
+\[
+  H(P_{C, y}) = H(\bar{P}_C) = -\frac{9}{16}\log_2\frac{9}{16} - \frac{7}{16}\log_2\frac{1}{16} = 4 - \frac{9}{16}\log_2 9 = 3a.
+\]
+When $s = 3$, $C = \{i, j, k\}$ and $M = I_3$, so $F_{C, y}(x_C) = b(y) + \delta_{x_0(y)}(x_C)$.
+
+\emph{Part (2): Internal-cubic-free component.}
+If $s = 1$, say $C = \{v\}$, then $v$ has no neighbors in $L$, so $F_{C, y}(x_v) = c_0(y) + c_1(y) x_v$ is affine in $x_v$ for every $y \in \F_2^J$. Every affine phase has a deterministic Walsh spectrum (single atom of weight $1$), so $\bar{H}_C^{\mathrm{cond}} = 0$, while $\bar{P}_C$ is a Bernoulli distribution on $\{0, 1\}$ with $\bar{P}_C(1) = I_v(f) = 1/4$, giving $H(\bar{P}_C) = h_2(1/4)$.
+
+Now suppose $s \ge 2$ and $C$ carries no internal cubic monomial. For any vertex $v \in C$, Proposition~\ref{prop:pivot}(2) writes $D_v F = \ell_1 \ell_2$ for two affine forms $\ell_1, \ell_2$ with linearly independent linear parts. For any neighbor $w \in C$ of $v$, $D_w D_v F \not\equiv 0$ is affine and nonzero. Notice that $D_w(\ell_1 \ell_2)$ equals $\ell_2$, $\ell_1$, or $\ell_1 + \ell_2 + 1$ according to which of $\ell_1, \ell_2$ depend on $x_w$. If $v$ had two neighbors $w, w' \in C$ producing distinct nonzero vectors in the $2$-dimensional span of the linear parts of $\ell_1, \ell_2$, then $D_w D_{w'} D_v F$ would equal $1$, contradicting the absence of internal cubics in $C$. Therefore every neighbor $w$ of $v$ in $C$ yields the \emph{exact same} mixed derivative $D_w D_v F \equiv m_v$, a nonconstant affine form ($\mu(m_v) = 1/2$). By symmetry $D_w D_v F = D_v D_w F$, this common balanced affine switch propagates across every edge of the connected component $C$: there is a single balanced affine function $m$ such that $D_v D_w F \equiv m$ for every edge $\{v, w\}$ of $C$. Moreover, $m$ cannot depend on any unused coordinate $u$ (since $D_u F \equiv 0$ implies $D_u m = D_v D_w D_u F \equiv 0$) nor on any $u \in L$ (if $u \in C$ then $D_u D_v D_w F \equiv 1$ gives an internal cubic, while if $u \in L \setminus C$ then $D_u D_v F \not\equiv 0$ contradicts that $C$ is a connected component). Hence $m = m(y)$ depends solely on $y \in \F_2^J$, with $\mu(m) = 1/2$.
+
+For any $v \in C$ with a neighbor $w \in C$, since $D_v F = \ell_1 \ell_2$ and $D_w D_v F = m(y)$ is one of the two factors (or their shifted sum), $m(y) = 0$ forces $D_v F(\cdot, y) \equiv 0$ (specifically, when $D_w(\ell_1 \ell_2) = \ell_1 + \ell_2 + 1 = m(y)$, we have $D_v F(\cdot, y) = \ell_1(\ell_1 + 1 + m(y)) = \ell_1 m(y) = 0$ on $m(y) = 0$ because $\ell_1^2 = \ell_1$ in $\F_2$). Thus on the half of assignments $y$ where $m(y) = 0$, every vertex $v \in C$ has $D_v F_{C, y} \equiv 0$, so $F_{C, y}$ is constant and $P_{C, y}$ puts mass $1$ at frequency $0$ (entropy $0$). Consequently, $\bar{P}_C(0) \ge \Pr_y[m(y) = 0] = 1/2$.
+
+Since $C$ has no internal cubic monomials, every face $F_{C, y}$ has algebraic degree at most $2$ on $\F_2^C$, and whenever $m(y) = 1$ we have $D_v D_w F_{C, y} \equiv 1$ on every edge $\{v, w\}$ of $C$:
+\begin{itemize}
+  \item \emph{Case (a) ($s = 2$):} Whenever $m(y) = 1$, $F_{C, y}(x_1, x_2) = x_1 x_2 + \text{affine}$ on $\F_2^2$ has squared Walsh spectrum uniform $(1/4, 1/4, 1/4, 1/4)$ (entropy $2$). Averaging equally with the constant spectrum $(1, 0, 0, 0)$ on $m(y) = 0$ yields $\bar{P}_C = (5/8, 1/8, 1/8, 1/8)$, $H(\bar{P}_C) = 3 - \frac{5}{8}\log_2 5$, and $\bar{H}_C^{\mathrm{cond}} \le \frac{1}{2}\cdot 2 = 1$ (in fact equality holds).
+  \item \emph{Case (b) ($s = 3$):} Because $\deg_{\F_2}(F_{C, y}) \le 2$ on $\F_2^3$, for every frequency $t \in \F_2^3$ the shifted polynomial $G_t(x) := F_{C, y}(x) + t \cdot x$ also has degree at most $2$ and therefore \emph{even} truth-table weight $w_t \in \{0, 2, 4, 6, 8\}$ (since $\sum_{x \in \F_2^3} G_t(x) \equiv D_1 D_2 D_3 G_t(0) = 0 \pmod 2$). Thus the Walsh sum $8 - 2 w_t$ lies in $\{0, \pm 4, \pm 8\}$, so every squared Walsh coefficient satisfies $P_{C, y}(t) \in \{0, 1/4, 1\}$. Every nonzero weight is at least $1/4$, giving $H(P_{C, y}) = \sum_{P_{C,y}(t) > 0} P_{C, y}(t) \log_2(1/P_{C, y}(t)) \le 2$ for every $y \in \F_2^J$, and hence $\bar{H}_C^{\mathrm{cond}} \le \frac{1}{2}\cdot 2 = 1$. For the marginal entropy, any distribution $P$ on $K \ge 2$ points with $P(0) \ge 1/2$ obeys $H(P) \le 1 + (1 - P(0))\log_2(K - 1) \le 1 + \frac{1}{2}\log_2(K - 1)$ (by cross-entropy against $r(0) = 1/2$, $r(x) = \frac{1}{2(K-1)}$ for $x \neq 0$). At $K = 2^3 = 8$, this gives $H(\bar{P}_C) \le 1 + \frac{1}{2}\log_2 7$.
+  \item \emph{Case (c) ($s \ge 4$):} On $s$ bits, $H(P_{C, y}) \le s$ whenever $m(y) = 1$, so $\bar{H}_C^{\mathrm{cond}} \le s/2$, and the same cross-entropy inequality at $K = 2^s$ gives $H(\bar{P}_C) \le 1 + \frac{1}{2}\log_2(2^s - 1) \le 1 + s/2$.
+\end{itemize}
+\end{IEEEproof}
+
+\section{Blended Entropy Accounting and Proof of Main Theorems}\label{sec:deficit}
+We now combine the marginal and conditional component entropies via a single convex blend and verify all scalar slack bounds.
+
+\begin{proposition}[Blended component accounting and scalar slack inequalities]\label{prop:charge}
+Let $F \in \mathrm{Deg}_{\le 3}$ with phase $f = (-1)^F$, and let $\lambda = 3/20$, $a = C_3/4$.
+\begin{enumerate}
+  \item \emph{(Blended entropy upper bound)}
+  \begin{equation}\label{eq:blend-bound}
+    H(\hat{f}^2) \;\le\; \sum_{C \in \pi_0(G_L(F))} \Bigl((1 - \lambda) H(\bar{P}_C) + \lambda \bar{H}_C^{\mathrm{cond}}\Bigr)
+    + \sum_{j \in J(F)} \bigl(h_2(I_j(f)) + \lambda\bigr).
+  \end{equation}
+  \item \emph{(Per-component charge)} Every connected component $C \in \pi_0(G_L(F))$ of size $s = |C|$ satisfies
+  \begin{equation}\label{eq:comp-charge}
+    (1 - \lambda) H(\bar{P}_C) + \lambda \bar{H}_C^{\mathrm{cond}}
+    \;\le\; a s - \begin{cases} 0, & \text{if } C \text{ is good}, \\ s / 200, & \text{if } C \text{ is not good}. \end{cases}
+  \end{equation}
+  \item \emph{(High-influence charge)} Every $p \in [3/8, 1]$ satisfies
+  \begin{equation}\label{eq:high-charge}
+    h_2(p) + \lambda \;\le\; \left(C_3 - \frac{1}{100}\right) p.
+  \end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{IEEEproof}
+\emph{Part (1):} By subadditivity of Shannon entropy across the partition $(L, J)$ of active coordinates,
+\[
+  H(\hat{f}^2) = H(Z_L, Z_J) \;\le\; H(Z_L) + H(Z_J) \;\le\; H(Z_L) + \sum_{j \in J} h_2(I_j(f)).
+\]
+We bound $H(Z_L)$ in two ways:
+\begin{itemize}
+  \item \emph{Marginal subadditivity:} $H(Z_L) \le \sum_{C} H(Z_C) = \sum_{C} H(\bar{P}_C)$.
+  \item \emph{Conditional face subadditivity:} Let $(Y, Z_L)$ be the joint law where $Y \sim \mathrm{Unif}(\F_2^J)$ and $Z_L \mid (Y = y)$ has the squared Walsh spectrum of $x_L \mapsto (-1)^{F(x_L, y)}$. By partial Parseval, the marginal of $Z_L$ is the true low-influence spectrum, and by~\eqref{eq:face-split} the components $Z_C$ are conditionally independent given $Y$. Since $H(Y) = |J|$,
+  \[
+    H(Z_L) \;\le\; H(Z_L, Y) = H(Y) + H(Z_L \mid Y) = |J| + \sum_{C} \bar{H}_C^{\mathrm{cond}}.
+  \]
+\end{itemize}
+Taking $(1 - \lambda)$ times the first bound plus $\lambda$ times the second yields~\eqref{eq:blend-bound}.
+
+\emph{Parts (2) and (3):} First note the certified rational brackets (verified by the alternating $\operatorname{atanh}$ series with geometric tail bound)
+\[
+  1.5849 \le \log_2 3 \le 1.5850, \qquad
+  2.3219 \le \log_2 5 \le 2.3220, \qquad
+  \log_2 7 \le 2.8074.
+\]
+Using $\log_2 9 = 2 \log_2 3 \le 3.1700$ gives $a = \frac{4}{3} - \frac{3}{8}\log_2 3 \ge 0.73895$ and $a - \frac{1}{200} \ge 0.73395$ (so $C_3 - \frac{1}{100} = 4a - 0.01 \ge 2.94580$). We check every case of~\eqref{eq:comp-charge} using Proposition~\ref{prop:components} and $\lambda = 3/20 = 0.15$:
+\begin{itemize}
+  \item \emph{Good component ($s = 3$, internal cubic):} $(1 - \lambda)(3a) + \lambda(3a) = 3a$.
+  \item \emph{Large internal-cubic component ($s \ge 4$):} The left side is $3a$. Since $a \ge 0.73895$, we have $4(a - 1/200) - 3a = a - 0.02 \ge 0.71895 > 0$, so $3a \le 4(a - 1/200) \le s(a - 1/200)$.
+  \item \emph{Singleton ($s = 1$, no internal cubic):} $h_2(1/4) = 2 - \frac{3}{4}\log_2 3 \le 2 - \frac{3}{4}(1.5849) = 0.811325$, so $(1 - \lambda) h_2(1/4) \le 0.68963 < 0.73395 \le a - 1/200$.
+  \item \emph{Switched pair ($s = 2$, no internal cubic):} $H(\bar{P}_C) = 3 - \frac{5}{8}\log_2 5 \le 3 - \frac{5}{8}(2.3219) = 1.5488125$, so $(1 - \lambda) H(\bar{P}_C) + \lambda \cdot 1 \le 1.466491 < 1.46790 \le 2(a - 1/200)$.
+  \item \emph{Switched triple ($s = 3$, no internal cubic):} $(1 - \lambda)(1 + \frac{1}{2}\log_2 7) + \lambda \cdot 1 \le 0.85(2.4037) + 0.15 = 2.193145 < 2.20185 \le 3(a - 1/200)$.
+  \item \emph{Switched large ($s \ge 4$, no internal cubic):} $(1 - \lambda)(1 + s/2) + \lambda(s/2) = 0.85 + 0.5 s \le 0.73395 s \le (a - 1/200)s$ for all $s \ge 4$ (at $s = 4$, $2.85 < 2.9358$).
+\end{itemize}
+For Part~(3), by concavity of $h_2$, the tangent line at $q = 3/8$ satisfies
+\[
+  h_2(p) + \lambda \;\le\; -p \log_2 q - (1 - p)\log_2(1 - q) + \lambda \qquad \forall p \in [0, 1].
+\]
+Since $-\log_2(1 - q) + \lambda = -\log_2(5/8) + 3/20 > 0$, this linear upper bound divided by $p$ is decreasing on $[q, 1]$, so for all $p \in [3/8, 1]$,
+\[
+  h_2(p) + \lambda \;\le\; \frac{h_2(3/8) + \lambda}{3/8}\, p.
+\]
+Using $h_2(3/8) = 3 - \frac{3}{8}\log_2 3 - \frac{5}{8}\log_2 5 \le 3 - \frac{3}{8}(1.5849) - \frac{5}{8}(2.3219) = 0.954475$, we obtain
+\[
+  \frac{h_2(3/8) + 3/20}{3/8} \;\le\; \frac{1.104475}{0.375} = 2.945266\ldots \;<\; 2.94580 \;\le\; C_3 - \frac{1}{100},
+\]
+proving~\eqref{eq:high-charge}.
+\end{IEEEproof}
+
+\begin{IEEEproof}[Proof of Theorem~\ref{thm:deficit}]
+By Proposition~\ref{prop:pivot}(3), every active coordinate belongs to $L$ or $J$, so
+\[
+  \Inf(f) = \frac{|L|}{4} + \sum_{j \in J} I_j(f) = \sum_{C \in \pi_0(G_L(F))} \frac{|C|}{4} + \sum_{j \in J} I_j(f).
+\]
+Multiplying by $C_3 = 4a$ gives $C_3 \Inf(f) = \sum_C a|C| + \sum_{j \in J} C_3 I_j(f)$. Summing~\eqref{eq:comp-charge} over all components $C$ and~\eqref{eq:high-charge} over all $j \in J$, and comparing with~\eqref{eq:blend-bound}, yields
+\[
+  H(\hat{f}^2) \;\le\; \left(\sum_C a|C| - \frac{B(F)}{200}\right) + \sum_{j \in J}\left(C_3 - \frac{1}{100}\right) I_j(f)
+  = C_3 \Inf(f) - \frac{B(F)}{200} - \frac{1}{100}\sum_{j \in J} I_j(f),
+\]
+which rearranges to~\eqref{eq:deficit}.
+\end{IEEEproof}
+
+\begin{IEEEproof}[Proof of Theorem~\ref{thm:sharp}]
+Since $B(F) \ge 0$ and $I_j(f) \ge 3/8 > 0$ for every $j \in J$, Theorem~\ref{thm:deficit} immediately implies $H(\hat{f}^2) \le C_3 \Inf(f)$.
+
+\emph{Necessity of~\eqref{eq:triple-product}:} Suppose $H(\hat{f}^2) = C_3 \Inf(f)$. By~\eqref{eq:deficit}, we have $B(F) = 0$ and $\sum_{j \in J} I_j(f) = 0$. Since $I_j(f) \ge 3/8$ on $J$, this forces $J = \varnothing$, and every component $C$ of $G_L(F)$ is good ($|C| = 3$ with an internal cubic). Let $F_{C, 0}$ be the restriction of $F$ to $C$ with all other coordinates set to $0$, and define $G(x) := \sum_C F_{C, 0}(x_C)$ over all components $C \in \pi_0(G_L(F))$. We claim $D_i G = D_i F$ for every $i \in [n]$:
+\begin{itemize}
+  \item If $I_i(f) = 0$, then $i \notin L$ so $D_i G \equiv 0 = D_i F$.
+  \item If $i \in L$, let $C$ be the component containing $i$. For any $k \notin C$, either $I_k(f) = 0$ (so $D_k D_i F \equiv 0$) or $k \in L \setminus C$ (so $D_k D_i F \equiv 0$ by definition of $G_L(F)$). Thus $D_i F(x)$ depends only on $x_C$, giving $D_i F(x) = D_i F_{C, 0}(x_C) = D_i G(x)$.
+\end{itemize}
+Hence $D_i(F + G) \equiv 0$ for all $i \in [n]$, so $F(x) = b_0 + \sum_C F_{C, 0}(x_C)$ for a constant $b_0 \in \F_2$. Since every component $C$ is good, Proposition~\ref{prop:components}(1) gives $F_{C, 0}(x_C) = c_C + \delta_{a_C}(x_C)$ for some $c_C \in \F_2$ and $a_C \in \F_2^3$. Absorbing $\sum_C c_C$ into $b := b_0 + \sum_C c_C$ gives~\eqref{eq:triple-product} with the $r = |\pi_0(G_L(F))|$ pairwise disjoint triples $C$.
+
+\emph{Sufficiency and sharpness witness:} Conversely, suppose $F$ has the form~\eqref{eq:triple-product}. When $r = 0$ (including $n = 0$), $F \equiv b$ is constant and $H(\hat{f}^2) = 0 = C_3 \cdot 0 = C_3 \Inf(f)$. For general $r \ge 0$, because the triples $U_1, \dots, U_r$ are pairwise disjoint and adding $b$ does not change the squared Walsh spectrum, the squared spectrum of $(-1)^F$ is the product distribution of the $r$ independent $3$-bit point-indicator spectra (with Dirac mass $1$ on $0$ at all unused coordinates). Both Shannon entropy and total influence add across independent factors, while each $3$-bit point indicator $\delta_{a_m}$ has squared spectrum $(9/16, 1/16, \dots, 1/16)$ (entropy $3a$) and per-coordinate influence $1/4$ on each of its $3$ coordinates (total influence $3/4$). Hence $H(\hat{f}^2) = 3ar$ and $\Inf(f) = \frac{3}{4}r$, giving $H(\hat{f}^2) = 4a\,\Inf(f) = C_3 \Inf(f)$. Specializing to $n = 3$, $r = 1$, $U_1 = \{1, 2, 3\}$, $a_1 = (1, 1, 1)$, and $b = 0$ gives $F_{\AND_3}(x) = x_1 x_2 x_3$ with $\Inf(f_{\AND_3}) = 3/4$ and $H(\widehat{f_{\AND_3}}^2) = C_3 \cdot \frac{3}{4}$.
+\end{IEEEproof}
+
+\section{Conclusion}\label{sec:conclusion}
+We have determined the exact sharp Fourier entropy--influence constant $C_3 = \frac{16}{3} - \frac{3}{4}\log_2 9$ for all cubic Boolean phases, classified all equality cases as signed products of point indicators on pairwise disjoint triples, and established a quantitative stability deficit controlling both non-extremal quarter-influence components and all high-influence coordinates.
+
+Two natural open directions remain:
+\begin{enumerate}
+  \item \emph{Sharp constants for degree-$d$ Boolean phases ($d \ge 4$):} For quartic phases ($\deg_{\F_2}(F) \le 4$), single monomials $x_1 x_2 x_3 x_4$ achieve ratio $H/\Inf = \frac{6 - (49/64)\log_2 49}{1/2} = 12 - \frac{49}{32}\log_2 49 \approx 3.402476\ldots$, while general monomials approach $4$~\cite{GangopadhyayStanica2016}. Determining the exact sharp constant $C_4$ (or even proving $C_d < \infty$ explicitly for fixed algebraic degree $d \ge 4$) remains open.
+  \item \emph{Optimal stability coefficients:} Whether the deficit constants $1/200$ and $1/100$ in Theorem~\ref{thm:deficit} can be sharpened to their exact extremal values (governed by the switched-pair and $I_j = 3/8$ bottlenecks) is an interesting refinement.
+\end{enumerate}
+
+\section*{Acknowledgment}
+This work was carried out by AI agents under human direction. The main results were validated by machine-checked Lean~4 proofs and were cross-checked by independent AI referee agents; no separate human review was performed.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}
