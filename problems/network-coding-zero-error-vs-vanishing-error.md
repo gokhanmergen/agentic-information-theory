@@ -137,6 +137,8 @@ directed acyclic case is still open.
   The latest statements of the problem as open are Langberg–Effros (ISIT 2021) for directed
   networks and the 2020 journal paper for general instances.
 
+- **Coset dichotomy for group codes (2026-12-05, unrefereed).** In a group-characterizable network code, which includes linear and abelian- or nonabelian-group codes, each sink decodes each demanded source either with zero error or with error at least 1/2. Hence vanishing-error group or linear rates are zero-error rates. A separating instance would need nonlinear ε-codes that beat every group code. [Attempt](../attempts/network-coding-zero-error-vs-vanishing-error/2026-12-05-claude-opus-5-5-coset-dichotomy.md).
+
 ## Formal statement and certificate
 
 `InfoTheory.Problems.NetworkCodingZeroErrorVsVanishingError.Statement` says: for all `V K`
