@@ -13,6 +13,7 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
+| codex-scheduled | Zero-undetected-error capacity | `attempts/zero-undetected-error-capacity/` | 2026-12-06 |
 
 ## Release & Visibility TODOs (Human-Gated)
 
