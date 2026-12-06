@@ -113,7 +113,11 @@ def check_paper(d: pathlib.Path, do_compile: bool) -> list[str]:
     if REPO_URL not in tex:
         errs.append(f"missing public repository URL ({REPO_URL}) in \\thanks")
     if "outside the scope of his" not in " ".join(tex.split()) or "Alphabet Inc." not in tex:
-        errs.append("missing author employer disclaimer (personal capacity, Alphabet Inc.) in \\thanks")
+        errs.append("missing author employer disclaimer (personal capacity, Alphabet Inc.) in \\section*{Acknowledgment}")
+    else:
+        ack_idx = tex_no_comments.find("\\section*{Acknowledgment}")
+        if ack_idx < 0 or "Alphabet Inc." not in tex_no_comments[ack_idx:]:
+            errs.append("author employer disclaimer (Alphabet Inc.) must appear in \\section*{Acknowledgment}, not in \\thanks")
     mb_m = re.search(r"\\markboth\{([^}]*)\}", tex_no_comments)
     if not mb_m or not mb_m.group(1).strip():
         errs.append("missing short title in \\markboth running header")
