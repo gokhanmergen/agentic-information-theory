@@ -38,6 +38,7 @@ This prediction catalyzed an enormous body of work in probability, statistical p
 - **$q \ge 5$ (below Kesten–Stigum):**
   - Abbe and Sandon (2016) and Banks, Moore, Neeman, and Netrapalli (2016) rigorously proved that weak recovery IS possible strictly below the KS threshold for all $q \ge 5$, establishing the asymptotic scaling $\mathrm{SNR}_{\mathrm{IT}}(q) = \Theta\!\left(\frac{\log q}{q}\right)$ as $q \to \infty$.
   - Determining the exact closed-form / variational weak recovery threshold $d^*(q)$ for sparse assortative ($a > b$) SBMs with $q \ge 5$ remains open.
+- **Hybrid KL–$\chi^2$ path-suppressed converse (2026-12-05 attempt):** Although $I_{\mathrm{KL}} + c\,I_{\chi^2}$ is never subadditive over general channels for $c > 0$ ($q \ge 3$), $S_q$-color symmetry restores global subadditivity for $0 \le c \le c_{\mathrm{an}}(q) = \frac{8(q\ln q - q + 1)}{(q-1)^3(q+5)}$. Combined with universal 1-heavy extremality and path suppression on the surviving Poisson($d$) tree, this strictly sharpens the pure-KL path-suppressed converse in both assortative and disassortative regimes for all $q \ge 3$ and $d > 1$, with exact rational certificates at assortative $(q=5, \lambda=13/20, d=2.243)$ and disassortative planted coloring $(q=3, \lambda=-1/2, d=2.93)$ and $(q=5, \lambda=-1/4, d=7.45)$.
 
 ## Formal statement and certificate
 
