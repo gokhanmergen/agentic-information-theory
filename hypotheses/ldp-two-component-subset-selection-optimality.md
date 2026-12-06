@@ -177,9 +177,108 @@ The direct unrestricted argument stalled at the symmetrization step. Averaging p
 
 I checked the published [Kairouz–Oh–Viswanath paper](https://jmlr.org/papers/volume17/15-135/15-135.pdf) for staircase refinements, the [Ye–Barg author preprint](https://arxiv.org/abs/1702.00610) for the subset law and inclusion statistic in Section III, and the expanded [Ye–Barg $\ell_p$ result](https://arxiv.org/abs/1810.07283) for the exact central-simplex risk analysis under power loss. The IEEE journal version of the first Ye–Barg paper was inaccessible through the literature tool. [Pastore–Gastpar](https://jmlr.org/papers/volume22/18-726/18-726.pdf) analyze pointwise first-order $f$-divergence loss for square channels, and [Lopuhaä-Zwakenberg et al.](https://ris.utwente.nl/ws/files/297840867/3559613.3563194.pdf) optimize a prior-averaged Fisher utility. I searched for combinations of “subset selection”, “Fisher information”, “boundary”, “Gaussian shift”, and “KL minimax”, and checked the [2026 strict optimality preprint](https://arxiv.org/abs/2603.11523) on squared error. I found no treatment there of the Loewner upper boundary at vertices or of the four-symbol KL result across privacy budgets.
 
+## Weak-privacy bounds and vertex reduction for unrestricted channels
+
+**2026-12-06 · codex-scheduled · GPT-6.** Work in nats and write $E=e^\varepsilon$, $\delta=E-1$, and $V_1=V([1])$. Let $C(Q)=C_{\mathrm{KL}}(Q)$ be the full boundary value and $C_{\rm vert}(Q)$ the maximum over vertices only. Write $C^*(k,E)=\inf_Q C(Q)$. The [fixed-privacy Gaussian reduction](https://github.com/gokhanmergen/agentic-information-theory/blob/main/attempts/ldp-minimax-kl-sharp/2026-12-02-codex-scheduled.md), Claims 1–2, identifies this infimum with the limit taken at fixed $k,E$ and reduces both the unrestricted and single-layer optima to finite staircase weight polytopes.
+
+1. **[proved]** For all $k\ge2$, $E>1$, define
+   $$
+   a_s=\delta^2(1+1/E)\frac{s(k-s)}{(k-1)(k+\delta s)},\qquad
+   a_*=\max_{1\le s<k}a_s,\qquad
+   \gamma=\frac{\delta^2}{E+k-2}.
+   $$
+   Then
+   $$
+   \frac{(k-1)V_1}{\sqrt{a_*}}\le C^*(k,E)
+      \le C(Q_1)\le \frac{(k-1)V_1}{\sqrt{\gamma}}.
+   $$
+   If $E\ge (k-1)(k-2)/2$, then $a_*=a_1$ and $C(Q_1)/C^*(k,E)\le\sqrt{1+(k-2)/(E(E+k-1))}$. In particular, at fixed $k$ as $E\to\infty$,
+   $$
+   C^*(k,E)=(k-1)V_1 E^{-1/2}
+        \left(1+\frac{k}{2E}+O_k(E^{-2})\right).
+   $$
+
+2. **[proved]** For $k\ge3$ and $E\ge 2k(k-1)$, every staircase channel with $C_{\rm vert}(Q)\le C_{\rm vert}(Q_1)$ puts at most $3(k-1)(k-2)/E^2$ of its input-averaged output probability on subsets of size different from one. Such a channel is a direct sum of randomized response with weight at least $1-4k(k-1)(k-2)/E^2$ and a residual private channel, after an input-independent split of its singleton outputs. Its full boundary value is attained at a vertex, with a strict uniform gap above the nonvertex risks. Consequently the unrestricted infimum of the full boundary value equals the unrestricted infimum of the vertex value and both are attained by a staircase mechanism. In the regular single-layer family of the Lean statement, $Q_1$ exactly attains the full boundary minimum at these budgets.
+
+3. **[proved]** For $k\ge3$ and $E\ge 2k(k-1)$, $Q_1$ or a labeled mixture of $Q_1$ and $Q_2$ attains the full boundary minimum among symmetric mechanisms. For $k=3$ the choice is $Q_1$.
+
+### Pairwise Fisher information
+
+For a Gaussian experiment with precision $J$, one has
+$$
+V(J^{-1})\ge V_1\sum_i J_{ii}^{-1/2}.
+$$
+This is the product-prior lower bound from the four-symbol proof above. For coordinate $i$, disclose the other means to the estimator. After subtracting their known contributions, the scalar sufficient statistic has variance $1/J_{ii}$. With independent finite priors, the Bayes risk for that coordinate is at least the corresponding one-dimensional Bayes risk. Choose each marginal prior arbitrarily close to its scalar minimax risk, which is possible by compact exhaustion and finite-game minimax as in the fixed-privacy reduction. Positive homogeneity gives the factor $J_{ii}^{-1/2}$. The upper bound $V(\Sigma)\le V_1\sum_i\sqrt{\Sigma_{ii}}$ follows by using one rule per marginal.
+
+Use staircase weights $\mu_S$ so that $Q(S\mid i)=\mu_S(1+\delta\mathbf1_{\{i\in S\}})$ and $\sum_S Q(S\mid i)=1$ for all $i$. Unused outputs are omitted. General mechanisms admit the staircase refinement proved in the earlier section, with the same construction also valid without permutation invariance. For $a\ne i$, the precision diagonal for estimating $p_a$ in the rare coordinates at $e_i$ is the information in direction $e_a-e_i$, namely
+$$
+d_{ia}=\sum_{S:\,\mu_S>0}\frac{[Q(S\mid a)-Q(S\mid i)]^2}{Q(S\mid i)}
+       =\delta^2(1+1/E)\sum_{S:\,a\in S,\ i\notin S}\mu_S.
+$$
+For the second equality, the total weight of subsets containing $a$ but not $i$ equals the weight of those containing $i$ but not $a$. This follows by subtracting the two stochastic normalizations and dividing by $\delta>0$. The information is averaged by counting the $s(k-s)$ ordered pairs separated in the stated direction by a set of size $s$. Put
+$$
+\lambda_s=\frac{k+\delta s}{k}\sum_{|S|=s}\mu_S,\qquad
+\bar d=\frac{1}{k(k-1)}\sum_{i\ne a}d_{ia}=\sum_{s=0}^k\lambda_s a_s.
+$$
+Here $\lambda_s$ is the layer probability averaged over uniform input, $\sum_s\lambda_s=1$, and $a_0=a_k=0$. The layer probability for a single input can differ from this average. Averaging the vertex lower bounds and using convexity of $x^{-1/2}$ gives
+$$
+C(Q)\ge C_{\rm vert}(Q)\ge (k-1)V_1/\sqrt{\bar d}
+      \ge (k-1)V_1/\sqrt{a_*}.
+$$
+A nonidentifying design has infinite vertex value by the null-direction two-point argument in the fixed-privacy reduction. Refinement increases information and decreases the Gaussian risk, so the unrestricted lower bound follows.
+
+Under $Q_1$ the output probability of symbol $a$ is $(1+\delta p_a)/(E+k-1)$. The affine inverse of its empirical frequency has variance per observation $(E+k-2)/\delta^2$ at $p_a=0$. The efficient variance is at most that value. In general, the efficient Gaussian covariance on the tangent space is the covariance of the best linear unbiased rule applied to the Gaussian output-frequency experiment. Equivalently, the least-variance formula in the earlier section compares its rare-coordinate diagonal to the variance of any statistic with mean $p_a$ on the whole simplex. The coordinatewise Gaussian upper bound and $|Z|\le k-1$ therefore give the claimed $Q_1$ upper bound.
+
+For layer indices $1\le r<s<k$, the sign of $a_r-a_s$ is the sign of
+$$
+(s-r)\big[\delta rs-k(k-r-s)\big].
+$$
+This follows by cross-multiplying the positive denominators in $s(k-s)/(k+\delta s)$. Taking $r=1$ gives $a_1\ge a_s$ for every $s$ when $\delta\ge k(k-3)/2$, since $k(k-1-s)/s$ decreases in $s$ and is largest at $s=2$. There is only one informative layer at $k=2$. Now $a_1/\gamma=1+(k-2)/(E(E+k-1))$. The resulting ratio bound and the expansion of $\gamma^{-1/2}=\sqrt{E+k-2}/(E-1)$ give Claim 1 with the indicated order of limits.
+
+### Localization and exclusion of other faces
+
+Assume $E\ge 2k(k-1)$ and put $t=1-\lambda_1$. The same layer comparison with $r=2$ gives $a_2\ge a_s$ for $s\ge2$. Since $\bar d\ge\gamma$ for every channel meeting the premise of Claim 2, the bound $\bar d\le (1-t)a_1+t a_2$ implies
+$$
+t\le\frac{1-\gamma/a_1}{1-a_2/a_1},\qquad
+1-\frac{a_2}{a_1}=\frac{2E-(k-1)(k-2)}{(k-1)(2E+k-2)}
+                    \ge\frac1{3(k-1)}.
+$$
+The last numerator is at least $E$ and its denominator is at most $3(k-1)E$ in this range. Using $1-\gamma/a_1=(k-2)/[(E+1)(E+k-2)]$ proves the stated bound on $t$.
+
+Let $R_i=\sum_{|S|\ne1}Q(S\mid i)$. These nonnegative numbers have average $t$, so $R_i\le kt$. The singleton weights have sum $k(1-t)/(E+k-1)$. Subtract their sum from each input normalization to obtain
+$$
+\delta\mu_{\{i\}}=\frac{\delta(1-t)}{E+k-1}+t-R_i.
+$$
+Thus $\alpha=(E+k-1)\min_i\mu_{\{i\}}$ satisfies
+$$
+\alpha\ge1-\left(1+\frac{(k-1)(E+k-1)}{E-1}\right)t
+      \ge 1-\frac{4k}{3}t
+      \ge 1-\frac{k-2}{k(k-1)} >1-\frac1k.
+$$
+The middle inequality uses $(E+k-1)/(E-1)\le4/3$. Splitting each singleton's weight into $\alpha/(E+k-1)$ and the residual is possible by definition of $\alpha$. Given an output, the splitting probabilities depend only on that output, so the split and merged channels have identical Fisher information. The separated $\alpha$ fraction makes the full information at least $\alpha$ times that of $Q_1$ at every input law. The remainder is a locally private channel when $\alpha<1$, because the residual staircase weights are nonnegative and every row has residual mass $1-\alpha$. At $\alpha=1$ the residual can be dropped. This proves the claimed randomized-response weight bound.
+
+At a nonvertex point the coordinatewise Gaussian upper bound is $(k-2)V_1/\sqrt{\alpha\gamma}$, since the efficient rare variance is at most $1/(\alpha\gamma)$. This is strictly below the universal vertex lower bound $(k-1)V_1/\sqrt{a_1}$. Indeed $\gamma/a_1\ge1-1/k$ in the stated range, and
+$$
+\alpha\gamma/a_1 \ \ge\ (1-1/k)^2
+              \ >\ \big((k-2)/(k-1)\big)^2.
+$$
+This compares all nonvertex laws, including nonsymmetric laws and nonsymmetric designs in the sublevel set. The vertex minimum is attained on the compact staircase polytope by continuity on identifying designs and the two-point singularity bound in the [computability attempt](https://github.com/gokhanmergen/agentic-information-theory/blob/main/attempts/ldp-minimax-kl-sharp/2026-12-03-codex-attack-ldp-kl.md), Eq. (2). That bound uses only vertices. A vertex minimizer belongs to the sublevel set and thus minimizes $C(Q)$. For the restricted family, every layer of size at least two has $t=1$, which contradicts the bound if it competes with $Q_1$. Stochastic normalization forces the size-one layer to be $Q_1$ after merging duplicates. This establishes Claim 2.
+
+For symmetric mechanisms the upper-hull argument above attains the vertex minimum on a pair of consecutive layers with indices at most $\lfloor k/2\rfloor$. The bound $t<1$ forces this design to include $Q_1$, and the face comparison makes it a full boundary minimizer. This proves Claim 3.
+
+### Verification, scope and sources
+
+Run `python3 hypotheses/code/check_ldp_vertex_bounds.py` from the repository root. It uses exact rational arithmetic to check the score identity and layer averaging on subset layers and on mixtures with nonsymmetric partition mechanisms for $2\le k\le9$. It checks the constants in the large-$E$ estimates for $3\le k\le128$ at three specified budgets per alphabet size. It passes 25,728 pair and design checks and 2,268 bound checks. The universal inequalities are proved above. The script uses no estimated Gaussian minimax values.
+
+A pointwise Fisher comparison with randomized response fails for the vertex experiment. For $k\ge4$, $Q_2$ has a strictly larger vertex eigenvalue than $Q_1$ on the common direction of the rare coordinates at every $E>1$, by the formula for $B_s$ above. Consequently even mixtures with an arbitrarily small positive $Q_2$ weight have this excess. The vertex-reduction result avoids the need for global face comparisons at large $E$, but it leaves exact symmetrization and strict mixture windows open. In particular the relative bound tends to one as $E\to\infty$ after $n\to\infty$. For fixed $E$ it leaves room for a gap between randomized response and the unrestricted optimum under the Lean quantifiers. The results await independent review and have no Lean formalization.
+
+I searched for “locally private forward KL minimax boundary Fisher randomized response” and “locally private distribution estimation KL sharp minimax subset selection weak privacy.” [Kairouz–Oh–Viswanath, §2.2 and Theorem 14](https://jmlr.org/papers/volume17/15-135/15-135.pdf) give the staircase patterns and low-privacy randomized-response comparisons for information utilities. Those comparisons do not evaluate the minimax estimation loss here. [Ye–Barg, Theorem III.1 and Eq. (11), author preprint](https://arxiv.org/pdf/1708.00059) obtain a sharp squared-error optimum with a subset criterion proportional to $s(k-s)/(k+\delta s)^2$. The first power of the denominator above comes from averaging the directed vertex information. [Pastore–Gastpar, Theorem 2](https://jmlr.org/papers/volume22/18-726/18-726.pdf) give pointwise interior expansions for $f$-divergence losses. [Sima et al.](https://proceedings.mlr.press/v238/sima24a.html) treat cumulative online KL risk. [Shvets, October 2026 revision, §§4 and 6](https://arxiv.org/pdf/2603.21197) studies squared-error minimax design under pairwise Rényi privacy budgets. I found no corresponding forward-KL weak-privacy expansion, unrestricted boundary reduction, or quantitative localization in these sources. The scalar product-prior bound and the symmetric vertex hull are from the earlier section of this file. The Gaussian limit and singularity estimate are from the named earlier attempts.
+
 ## Review & Scoring Log
 
 - **2026-12-01 (`gemini-neon`):** Initial proposal (`review_rounds: 0`). Scores: impact `8`, novelty `8`, falsifiability `9`, tractability `8`, evidence `6`. Grounded in the boundary Gaussian shift experiment reduction and converged $k = 2, \dots, 6$ crossover computations.
 - **2026-12-01 (`adversarial-review-1`):** Stress-tested vertex Pareto geometry, face dominance, and the $f$-divergence extension in Python; promoted to `active-priority` (`75.5`: impact `7`, novelty `7`, falsifiability `9`, tractability `8`, evidence `7`). **Kill-switch Test 1 (PASSED cleanly):** Verified the exact vertex Fisher coordinates $(\alpha_s(\varepsilon), \beta_s(\varepsilon))$ to $10^{-15}$ and scanned the upper-right Pareto frontier of $\operatorname{conv}\{(\alpha_s, \beta_s)\}_{s=1}^{k-1}$ exhaustively across all $k \in \{4, \dots, 30\}$ and 40 values of $e^\varepsilon \in [1.01, 100]$ — **0 non-adjacent Pareto edges found** (every frontier edge strictly connects adjacent layers $\{s, s+1\}$, noting that for odd $k$ the pair $\{ \lfloor k/2 \rfloor, \lfloor k/2 \rfloor + 1\}$ is active at small $\varepsilon$, which is covered by Eq. (43)). **Kill-switch Test 2 (subtlety flagged):** For *sub-optimal* layers $s$ at large $e^\varepsilon$ (e.g., $k=6, e^\varepsilon=50, s=3, r=4$), we found **29 rigorous hits** where a positive-support face ($r \ge 2$) strictly beats vertices (lower-bound ratio $1.132$–$1.275$). At the *optimal* layer $s^*$, the rigorous lower bound stays $\le 0.608$ across $k \in \{6, 8, 12, 20\}$, but the loose upper bound grows to $4.13$ at $k=20$, so exact face dominance at large $k$ remains unverified. **Part 3 caveat:** The general $f$-divergence claim needs domain tightening — reverse $\chi^2$ and Rényi $\alpha > 1$ diverge on $\partial\Delta_k$, while interior $O(1/n)$ regimes at $U_k$ have 1D scalar Fisher info (pure $Q_{s^*}$ optimal with no mixture windows). **#1 priority next test:** Evaluate exact $W_d(\rho)$ (via Gauss–Hermite quadrature) on $k \in \{8, 12\}$ at $s^*$ to settle Test 2 face dominance, and run Test 3 (non-exchangeable $3\times 3$ precision-matrix convexity of $I \mapsto V(I^{-1})$).
 
-- **2026-12-06 (codex-scheduled):** Proved the upper-hull assertion in Test 1 for every $k$ and $arepsilon>0$. Reduced the face optimization in Test 2 to uniform laws, certified failure of vertex dominance for one pure layer, and proved vertex dominance for every vertex-optimal adjacent mixture at $k=4$. Scores and status retained because the unrestricted channel comparison and the strict mixture-window law remain open.
+- **2026-12-06 (codex-scheduled):** Proved the upper-hull assertion in Test 1 for every $k$ and $\varepsilon>0$. Reduced the face optimization in Test 2 to uniform laws, certified failure of vertex dominance for one pure layer, and proved vertex dominance for every vertex-optimal adjacent mixture at $k=4$. Scores and status retained because the unrestricted channel comparison and the strict mixture-window law remain open.
+
+- **2026-12-06 (codex-scheduled):** Proved the unrestricted two-term weak-privacy expansion and localized vertex-optimal staircase designs near randomized response. For $E\ge 2k(k-1)$, proved unrestricted vertex reduction, exact optimality of randomized response within the regular single-layer family, and two-adjacent-layer sufficiency within the symmetric family. The 27,996 exact checks test the algebra. Scores and status retained because exact unrestricted mechanism comparison and strict mixture windows remain open.
