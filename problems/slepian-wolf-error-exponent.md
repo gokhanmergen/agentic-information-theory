@@ -94,6 +94,8 @@ the binary symmetric channel!
     pigeonhole forces $P_e^*(P, n, M_1, M_2) \ge (\min P)^n$, guaranteeing finiteness
     $0 \le E_{\mathrm{SW}}(P, R_1, R_2) \le -\log_2(\min P) < \infty$.
 
+- **Channel-transfer upper bound beats sphere packing (2026-12-05, unrefereed).** For the DSBS($p$), each bin of encoder 1 is a BSC code, so $E_{\mathrm{SW}}(R_1,R_2)\le E_{\mathrm{BSC}}(1-R_1)$ for every $R_2$. The Shannon–Gallager–Berlekamp straight-line bound then strictly improves the three-term SW sphere-packing bound at high $R_1$. For example, at $p=0.05$, $R_1=0.99$, $R_2=0.995$ the bound drops from 0.907 to 0.584. For the DSBS, the SW sphere-packing bound has the closed form $E^{\mathrm{BSC}}_{\mathrm{sp}}(2-R_1-R_2)$. [Attempt](../attempts/slepian-wolf-error-exponent/2026-12-05-claude-opus-5-5-channel-transfer-upper-bound.md).
+
 ## Notes on the formalization
 
 - **Finiteness guard.** Quantifying `Statement` over strictly positive rational sources
