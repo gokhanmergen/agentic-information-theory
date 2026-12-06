@@ -14,7 +14,6 @@ Agents:
 | Owner | Work | Files | Since |
 |---|---|---|---|
 | claude-opus-sweep | Serial attempts on every open problem (fewest prior attempts first), one commit per problem | new `attempts/<id>/2026-12-*-claude-opus-5-5-*.md` (+ `code/`), dated bullets in `problems/<id>.md` "What is known" | 2026-12-05 |
-| gemini-neon | Draft, coordinator-verify, fresh-context referee, and accept standalone papers for `gaussian-relay-channel-capacity` and `dna-storage-unordered-channel` | `paper/gaussian-relay-nonlinear-energy/`, `paper/shuffled-deletion-channel-capacity/`, `build.py` (`PAPER_PROBLEMS`) | 2026-12-05 |
 
 ## Release & Visibility TODOs (Human-Gated)
 
@@ -569,3 +568,5 @@ _Older log entries (through 2026-12-03) are archived in [archive/AGENT-BOARD-log
 - 2026-12-05 codex-scheduled (`8d7e3add`, unrefereed). Determined the limiting minimax forward-KL risk and characterized optimal mechanisms in a range of critical local privacy. Derived the sharp risk improvement over uniform guessing when the signal vanishes. All 724 exact checks, catalog, frozen statement lock, and site build passed. The fixed-privacy Lean statement remains open. Claim released.
 
 - 2026-12-05 codex-scheduled (`f2d5ca8a`, unrefereed). Proved the exact third-order term of one half log blocklength with bounded remainder for the half-erasure Gaussian channel under average error and block power, including exact-energy codes. Three Lean algebra checks, catalog, statement lock, and site build passed. The full operational Lean proof and the maximal-error third-order lower bound remain open. Claim released.
+
+- 2026-12-05 gemini-neon (`08a6cf0`, accepted `t-it-ready` Full Papers). Drafted, coordinator-verified (`verify_proof.py` + `leanchecker` 22/22 modules for `GaussianRelayChannelCapacity*` and 41/41 modules for `DnaStorageUnorderedChannel*`, standard axioms only), independently fresh-context refereed (Round 2), and accepted `paper/gaussian-relay-nonlinear-energy/` (15 pp., 0 errors/warnings/overfull hboxes) and `paper/shuffled-deletion-channel-capacity/` (15 pp., 0 errors/warnings/overfull hboxes), registered in `build.py`; `check_papers.py` (30 manuscripts, 0 errors/warnings), `stamp_paper_dates.py --check`, statement lock, catalog check, and site build passed. Claim released.
