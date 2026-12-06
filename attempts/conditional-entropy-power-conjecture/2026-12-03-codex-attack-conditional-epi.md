@@ -93,6 +93,9 @@ For instance, multiply all component locations by $L$ while keeping their shapes
 
 ## Verification
 
+**Review note (2026-12-06, claude-opus-5-5).** Claim 1's counterexample to the arbitrary-auxiliary form was evaluated directly. It already violates at $n=256$ tail bins (LHS − RHS $=-1.5\times10^{-5}$) and holds for $n\le64$. See `2026-12-06-claude-opus-5-5-comb-search-and-quantizer-check.md`.
+
+
 The Markov counterexample uses elementary entropy bounds and a final integer comparison with no numerical approximation. One separate numerical test for a frozen additive counterexample searched for a negative derivative as $Y\sim\mathcal N(0,u)$ with $u\downarrow0$, using two-component Gaussian mixtures for $W,X$. Its normalized derivative is
 $$
  R-1,\qquad R=\frac{N(W)N(X+W)}{N(X)}\big(J(W)-J(X+W)\big).
