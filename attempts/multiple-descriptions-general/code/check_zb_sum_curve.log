@@ -1,0 +1,8 @@
+(i) max |p_param - argmin| over 60 t-values: 4.35e-08
+(ii) t=1+sqrt2: D = 0.207106781187 (D* = 0.207106781187), p = 0.500000000000, S = 1.000000000000
+(iii) decreasing: True; convex (secant slopes increasing): True
+   D=0.0195: S=1.734683
+   D=0.0501: S=1.474913
+   D=0.1010: S=1.201843
+   D=0.1483: S=1.059686
+   D=0.2013: S=1.000573
