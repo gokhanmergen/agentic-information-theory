@@ -1,0 +1,3 @@
+min over A in [sqrt15, 60] x w in [1/4, 1] of i_w''(0) = 0.299306 at A = 3.8730, w = 0.2500  (claim: > 0.01)
+sanity: w = 1 (point mass at 0): i(x) = x^2/2 so i''(0) must be 1: 1.0
+below the range, A = 3.0: -0.02565488197327006  A = 2.5: -0.0922430323403442
