@@ -1,10 +1,10 @@
 ---
 id: mac-with-feedback
 title: Capacity Region of the Multiple-Access Channel with Noiseless Feedback
-summary: Two senders transmit to one receiver over a noisy channel and both see the channel output through feedback. A mathematical counterexample shows that the Cover–Leung strategy regions can stay strictly below operational capacity at every finite horizon. Lean verification remains open.
-status: attempted
-formal_status: claimed-resolved
-formal_status_note: "In-repo unverified rational binary-input, ternary-output counterexample claims a positive gap at every finite strategy horizon k. This targets the frozen equality for some channel-dependent k. General feedback capacity remains open."
+summary: Two senders transmit to one receiver over a noisy channel and both see its output through feedback. A kernel-checked Lean proof disproves universal stabilization of the Cover–Leung strategy hierarchy at a finite horizon.
+status: partially-solved
+formal_status: disproved
+formal_status_note: Kernel-checked Lean 4 disproof of universal finite-horizon stabilization. The general feedback capacity characterization remains open.
 category: network-info-theory
 posed_by: N. Thomas Gaarder and Jack Keil Wolf
 posed_year: 1975
@@ -96,7 +96,7 @@ open after half a century.
 
 ## Literature and scope audit
 
-For the frozen negation a single channel must defeat every finite horizon, including channel-dependent choices of $k$. The rational in-repo witness claims an explicit positive lower gap $2^{-k}/4000$ for one fixed channel at each $k$. A finite list of checked horizons, or a single failure of Cover–Leung at $k=1$, would not prove this proposition. The analytic all-horizon part awaits local Lean certification.
+For the frozen negation a single channel must defeat every finite horizon, including channel-dependent choices of $k$. The rational in-repo witness claims an explicit positive lower gap $2^{-k}/4000$ for one fixed channel at each $k$. A finite list of checked horizons, or a single failure of Cover–Leung at $k=1$, would not prove this proposition. The [Lean disproof](../lean/InfoTheory/Solutions/MacWithFeedback.lean) applies the universal hypothesis to the unsmoothed half-erasure selector and its finite strategy superchannels. The hypothesis gives the operational inclusion needed for the contradiction.
 
 [Audit record](../attempts/mac-with-feedback/2026-12-05-sol-lit-audit.md)
 
