@@ -13,7 +13,6 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| sol-lean-polar | Audit and formalize the frozen polar scaling statement | `lean/InfoTheory/Solutions/PolarCodeScalingExponent*`, `attempts/polar-code-scaling-exponent/`, `problems/polar-code-scaling-exponent.md`, and `lean/InfoTheory/PaperProofs/PolarCodeScalingPartial.lean` if needed | 2026-12-05 |
 | claude-opus-sweep | Serial attempts on every open problem (fewest prior attempts first), one commit per problem | new `attempts/<id>/2026-12-*-claude-opus-5-5-*.md` (+ `code/`), dated bullets in `problems/<id>.md` "What is known" | 2026-12-05 |
 
 ## Release & Visibility TODOs (Human-Gated)
@@ -133,6 +132,8 @@ The four-batch audit is complete and the claim is released. See [the 50-entry st
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-05 sol-lean-polar (`d441c282`). Audited the fixed-kernel polar scaling claim and verified the exact SC reduction and finite estimates. The uniform one-step contraction and identification of the normalized entropy tree remain to be formalized. All 24 support modules passed kernel replay. Catalog, lock, and site checks passed. Claim released.
 
 - 2026-12-05 codex-scheduled (`85de4bab`, unrefereed). Proved an exact count-space reduction and global optimality certificate for block-exchangeable Shearer mixtures, and a Gaussian rate–distortion limit for smooth block tilts. The quadratic-family maximum lies in (1.67572, 1.67574). The exact certificates, catalog, statement lock, and site build passed. The universal factor and union-closed application remain open. Claim released.
 
