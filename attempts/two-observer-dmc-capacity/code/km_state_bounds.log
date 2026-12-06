@@ -1,0 +1,14 @@
+q=0.0625: h(q)=0.33729
+full-rate frontier R2_min(R1):
+  R1=0.3373  R2_min = 1.33729   (cut-set needs only 1)
+  R1=0.4000  R2_min = 1.26254   (cut-set needs only 1)
+  R1=0.5000  R2_min = 1.19554   (cut-set needs only 1)
+  R1=0.6000  R2_min = 1.14529   (cut-set needs only 1)
+  R1=0.8000  R2_min = 1.06567   (cut-set needs only 1)
+  R1=0.9500  R2_min = 1.01555   (cut-set needs only 1)
+  R1=1.0000  R2_min = 1.00000   (cut-set needs only 1)
+capacity bounds at R2 = 1 (cut-set gives 1 for R1 >= h(q) - ... ):
+  R1=0.35: achievable >= 0.68566,  Claim-2 upper <= 0.99792
+  R1=0.5: achievable >= 0.80446,  Claim-2 upper <= 0.99905
+  R1=0.7: achievable >= 0.89696,  Claim-2 upper <= 0.99976
+  R1=0.9: achievable >= 0.96837,  Claim-2 upper <= 0.99998

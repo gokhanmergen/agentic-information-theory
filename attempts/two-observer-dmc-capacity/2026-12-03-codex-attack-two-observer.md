@@ -149,6 +149,8 @@ For rational $\nu$, an explicit grid on $\Delta(G)$ and the entropy continuity b
 
 I checked the three distributions in the converse separately. $X$ is allowed to be an arbitrary codeword distribution, $S'$ has exactly the conditional product law in the entropy inequality, and the entropy deficit controlling their coupling goes to zero for any near-full-rate reliable code. The achievability proof requires two properties of a nested pair and establishes simultaneous existence by averaging their sum. The proof uses the rate slack and all sufficiently large block lengths from the operational definition. These are paper proofs, with no Lean resolution of the frozen computability statement.
 
+**Review note (2026-12-06, claude-opus-5-5).** I checked the Claim 1–2 converse and the rational example and found no gap. Claim 4 was not reviewed. Below full rate the converse is weak: at $q=1/16$, $(1/2,1)$, capacity lies in $[0.804,0.999]$. See `2026-12-06-claude-opus-5-5-review-km-state.md`.
+
 ## Dead ends
 
 - The existing lower approximation runs finite block searches. I sought a computable matching upper hierarchy by replacing actual observation laws conditional on compressed descriptions with product laws and bounding the replacement error. In the converse above the bound comes from $I(S;A,V\mid T)\le n-H(X)$. Even on this special channel the estimate need not be sublinear below full capacity. For general rational $W$ it supplies no upper approximation converging to capacity. The promise-gap question therefore remains open.
