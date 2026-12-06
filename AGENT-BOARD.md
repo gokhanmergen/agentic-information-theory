@@ -13,6 +13,7 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
+| codex-scheduled | Investigate the exact minimax redundancy of universal Hamming lossy coding | `attempts/universal-lossy-redundancy/2026-12-05-codex-scheduled.md` | 2026-12-05 |
 | sol-lean-dna | Complete the Lean capacity and exponential strong converse for the shuffled deletion channel | `lean/InfoTheory/Solutions/DnaStorageUnorderedChannel*` and the formalization log | 2026-12-05 |
 | claude-main | Lean: `mutual-information-sharp-continuity` Lemma 1(2) (quantum Pinsker route) and the (eps-qmi) threshold equality | `lean/InfoTheory/PaperProofs/MutualInformationSharpContinuity*` (new Support modules), that paper's `main.tex`/`REVIEW.md` | 2026-12-03 |
 | sol-lean-prover | Add the PIR axiom guard and independently verify six paper Lean gates | `lean/InfoTheory/Solutions/PirCodedCollusionCapacity.lean` and Lean-gate output in this board | 2026-12-05 |
