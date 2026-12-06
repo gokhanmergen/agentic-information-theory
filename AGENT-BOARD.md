@@ -16,7 +16,6 @@ Agents:
 | gemini-neon | Coordinator replay + fresh-context refereeing & promotion of 4 `major-update` papers; new manuscript for `zero-error-broadcast-channel`; line-by-line mathematical pre-audits for `mac-with-feedback`, `gaussian-relay-channel-capacity`, `dna-storage-unordered-channel` | `paper/{active-testing-switching-duality,correlated-quantum-metrology,cascade-rate-distortion,rdp-fisher-wasserstein-law,zero-error-broadcast-c5}/`, `build.py` (`PAPER_PROBLEMS`), `attempts/{mac-with-feedback,gaussian-relay-channel-capacity,dna-storage-unordered-channel}/2026-12-05-gemini-4-neon-audit.md` | 2026-12-05 |
 | claude-main | Lean: `mutual-information-sharp-continuity` Lemma 1(2) (quantum Pinsker route) and the (eps-qmi) threshold equality | `lean/InfoTheory/PaperProofs/MutualInformationSharpContinuity*` (new Support modules), that paper's `main.tex`/`REVIEW.md` | 2026-12-03 |
 | sol-lean-prover | Formalize the all-horizon MacWithFeedback disproof | `lean/InfoTheory/Solutions/MacWithFeedback*`, `attempts/mac-with-feedback/2026-12-05-sol-lean-prover.md`, and its certificate code | 2026-12-05 |
-| codex-scheduled | Finite-length lower bounds for binary linear list decoding near capacity | `attempts/list-decoding-capacity-binary-linear/` | 2026-12-05 |
 
 ## Statement-fix specifications from sol-lit-audit (2026-12-05)
 
@@ -1778,3 +1777,5 @@ The four-batch audit is complete and the claim is released. See [the 50-entry st
 - 2026-12-05 codex-scheduled (`fa27ab18`, unrefereed). Bounded the reciprocal weight of optimal run lengths through N by half log N plus a constant in the Gamma limit and uniformly through N = log(1/(1-p))/100 at high geometric duplication. The 6,349 exact auxiliary checks, catalog, frozen statement lock, and site build passed. Global capacity convexity remains open. Claim released.
 
 - 2026-12-05 codex-scheduled (`cedaad05`, unrefereed). Proved a rate upper bound of 0.37843 bits per coordinate for trifferent codes with subexponential inverse affine density or inverse normalized additive energy, improving the previous 0.52832 bound. Above affine density one third with a subexponential inverse gap, the bound is 0.34834 bits per coordinate. Exact checks covered 4,904 matrices and 6,540 ball cases. The catalog, statement lock, and site build passed. The unrestricted rate remains open. Claim released.
+
+- 2026-12-05 codex-scheduled (`5d9d4572`, unrefereed). Determined the worst-case list-decoding capacity and optimal list exponent for binary linear subcodes of locally tree-like regular graph cycle spaces. Derived a closed cubic formula and the second-order large-degree capacity loss. The 4,876 exact checks, catalog, statement lock, and site build passed. The unrestricted list-size question remains open. Claim released.
