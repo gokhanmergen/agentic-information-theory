@@ -112,6 +112,8 @@ $H(X^n \mid f(X^n))$ and $H(Y_3^n \mid f(X^n))$).
 
 - **Exact refinement and a uniform-source reduction:** A December 3, 2026 attempt proves that a deterministic refinement of the encoder input preserving the observation channels adds exactly an interval in the input entropy coordinate. A coupling modulus reduces general signed support computability to uniform power-of-two inputs with strictly positive, conditionally independent rational observation kernels. Random binning gives the simultaneous upper output boundary at fixed input entropy and extends the earlier exact erasure polytope to erasures of any common deterministic statistic. General mixed-sign computability remains open.
 
+- **Explicit parity witness (2026-12-06, certified numerics).** For uniform binary $X$, three rational binary channels and weight $w=(-1,3,2,2)$, the two-letter parity map $f=X_1\oplus X_2$ beats every single-auxiliary point $(H(X|U),H(Y_j|U))$ by at least 0.388 bit per letter in direction $w$. Tensorization of the single-letter support function fails in 21 of 400 random binary instances, and never in 2-source controls. [Attempt](../attempts/four-source-entropy-characterization/2026-12-06-claude-opus-5-5-parity-witness.md).
+
 ## Notes on the formalization
 
 - **Entropy tuple and closure.** `prodDist P n` constructs the i.i.d. product distribution
