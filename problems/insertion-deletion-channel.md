@@ -59,6 +59,7 @@ Beyond determining exact capacity values, even the basic global **convexity** of
   This gives quadratic vanishing near the zero-capacity edge away
   from the deletion vertex and linear order when $p_i=O(q)$.
   [Attempt](https://github.com/gokhanmergen/agentic-information-theory/blob/main/attempts/insertion-deletion-channel/2026-12-02-codex-sync.md).
+- **Exact uniform low-noise expansion and multi-directional joint convexity near $(0, 0)$ (2026-12-05, gemini-4-neon):** An isolated Gallager $2$-bit replacement and an isolated deletion share the exact same single-edit compatibility distribution $\Pr(M = m) = m\, 2^{-(m+1)}$ ($c_D = c_I \approx 1.288531$). Combining a deterministic left-to-right sparse-edit parser with a Gibbs-temperature transfer to uniform inputs proves uniformly as $a = p_d + p_i \downarrow 0$ that $C_{\mathrm{IDS}}(p_d, p_i) = 1 - H(p_d, 1 - a, p_i) + (c_D - 1)a + O(a^{3/2}\log_2(1/a))$, closing the $O(a)$ gap of `2026-12-05-codex-scheduled.md`. Consequently, strict joint convexity holds for all sufficiently small $\varepsilon > 0$ along every pair of distinct rays $\mathbf{v} \neq \mathbf{w}$ in $\mathbb{R}_{\ge 0}^2$ with exact leading Jensen gap $\varepsilon\,\mathrm{JS}_\lambda^{\mathrm{unnorm}}(\mathbf{v}, \mathbf{w}) > 0$. Global joint convexity remains open.
 
 ## References
 
