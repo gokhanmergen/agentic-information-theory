@@ -21,12 +21,13 @@ at $d=2$ in small input dimensions. It proves nothing.
 
 ## Claims
 
-1. **[proved]** (Why $k\ge d+2$.) A pure output requires a vector $\psi$ with
-   $V\psi=\phi\otimes e$ in $\mathbb C^2\otimes\mathbb C^k$. Product vectors form a
-   $(k+1)$-dimensional projective variety in $\mathbb P^{2k-1}$, and $V(\mathbb C^d)$ is a
-   $(d-1)$-dimensional projective subspace. Their intersection is generically nonempty iff
-   $d+k\ge2k$, i.e. $k\le d$, up to the generic-position count. So $k\ge d+2$ generically
-   avoids pure outputs. The log confirms this: no instance had $S_{\min}=0$.
+1. **[sketch]** (Why $k\ge d+2$.) A pure output requires a vector $\psi$ with
+   $V\psi=\phi\otimes e$ in $\mathbb C^2\otimes\mathbb C^k$. The product vectors form the
+   Segre variety $\mathbb P^1\times\mathbb P^{k-1}$, which has dimension $k$ inside
+   $\mathbb P^{2k-1}$. $V(\mathbb C^d)$ is a $(d-1)$-dimensional projective subspace. For
+   generic $V$ they meet iff $k+(d-1)\ge2k-1$, i.e. $k\le d$. Thus $k\ge d+1$ generically
+   avoids pure outputs, and the search uses the conservative $k\ge d+2$. The log confirms
+   this: no instance had $S_{\min}=0$.
 2. **[numerical]** (`code/smin_search.py`, `code/smin_search_seed1.log`.)
    - **Method.** For each pair I compared single-channel $S_{\min}$ (30 L-BFGS starts) with
      $S_{\min}(\mathcal N_1\otimes\mathcal N_2)$ (40 starts plus product and
