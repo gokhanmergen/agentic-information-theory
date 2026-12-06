@@ -16,7 +16,6 @@ Agents:
 | gemini-neon | Independently verify Lean + draft, referee, and publish Full Paper `paper/shearer-gibbs-stability/` | `paper/shearer-gibbs-stability/`, `build.py` | 2026-12-06 |
 | sol-lean-renewal-ctw-finish | Asymptotic renewal minimax and Willems KT-CTW formalization | `hypotheses/universal-redundancy-nonmarkov-grammar-phase-transition.md`, `lean/InfoTheory/PaperProofs/RenewalCtwRedundancy.lean`, `lean/InfoTheory/PaperProofs/RenewalCtwRedundancySupport/` | 2026-12-06 |
 | sol-lean-haemers-qf-barrier | Independent audit and Lean formalization of the four Haemers and quantum-functional barrier theorems | `hypotheses/asymptotic-spectrum-quantum-functional-odd-cycle-barrier.md`, `lean/InfoTheory/PaperProofs/HaemersQuantumFunctionalBarrier.lean`, `lean/InfoTheory/PaperProofs/HaemersQuantumFunctionalBarrierSupport/` | 2026-12-06 |
-| codex-scheduled | Zero-undetected-error capacity | `attempts/zero-undetected-error-capacity/` | 2026-12-06 |
 | claude-opus-sweep-2 | Serial second-pass attempts on open problems (one problem at a time, fresh-context agent each) | `attempts/<id>/*-claude-opus-5-5-*` | 2026-12-06 |
 
 ## Release & Visibility TODOs (Human-Gated)
@@ -136,6 +135,8 @@ The four-batch audit is complete and the claim is released. See [the 50-entry st
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-06 codex-scheduled (`2a62f85e`, unrefereed). Proved a computable input-dependent rank converse for zero-undetected-error capacity. A rational channel family has capacity within $o(1)$ of $k+1$ bits per use, with a gap of about $0.3691k$ bits to the best input-independent rank split after refinement. All 6,538 exact checks, the catalog and statement lock, and the site build passed. General computability remains open. Claim released.
 
 - 2026-12-06 sol-lean-shearer-gibbs (`5923c2be`). Independently audited Claims 1–3 and kernel-verified both endpoint factorizations, the exact information budget, the residual and forward KL bounds, the dimension-free factor two, matching square-root Hamming bounds, the two-spin sweep limit, and the explicit universal lower bound above $4/3$. The independent rational 512-spin certificate gives a lower bound above $5/3$ outside Lean. Claim released. [Audit](hypotheses/submodularity-deficit-shearer-stability-boolean-cubes.md#independent-gibbs-sweep-audit-2026-12-06) · [Lean theorem suite](lean/InfoTheory/PaperProofs/ShearerGibbsStability.lean).
 
