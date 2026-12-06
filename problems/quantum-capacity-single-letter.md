@@ -43,6 +43,8 @@ Whether there exists a bounded-letter characterization $k(d_1, d_2) < \infty$ �
   - *Wu–Wang* (arXiv:2510.04527, v2 28 Oct 2025) revisit the computability of $Q$ and regard it as open.
   - *Zhu–Wang* (arXiv:2607.24693, v3 5 Oct 2026) give a new sufficient condition for $Q = 0$, complete observable shadowing. It reduces to a small SDP (`attempts/quantum-capacity-depolarizing/2026-11-28-claude-opus-5-5-shadowing-sdp.md`, Claim 1, at sketch level). It is a new one-sided test for zero capacity, but no characterization.
 
+- **Two-letter superadditivity is common for qubit-to-qubit channels (2026-12-05, numerical).** In a random search over $\mathcal D_p\circ C$, 17 of 400 random qubit channels $C$ show $Q^{(1)}(N^{\otimes 2})>2Q^{(1)}(N)$ at some $p$, with gaps up to 0.0126 bit and ratios $Q^{(2)}/2Q^{(1)}>10$. One example has $Q^{(1)}\approx0$, attained at a pure state, with $Q^{(2)}\approx0.0037$. Earlier reports covered only qubit Pauli channels (arXiv:2201.03958). Nothing here is certified. [Attempt](../attempts/quantum-capacity-single-letter/2026-12-05-claude-opus-5-5-qubit-two-letter-search.md).
+
 ## Formal statement and certificate
 
 - **Adversarial check (2026-11-27): Statement is faithful and open.** Cubitt et al. (2015,
