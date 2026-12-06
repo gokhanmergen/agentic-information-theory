@@ -48,6 +48,8 @@ For large prime-power alphabets—specifically all squares $q \ge 49$—Tsfasman
 - **Finite-length linear codes (related):** Yuan and Zhu (arXiv:2611.16447, Nov. 2026) give a $\Theta(n)$-factor improvement of the GV bound for $q$-ary *linear* codes, matching the Jiang–Vardy-type improvement for nonlinear codes. Polynomial factors do not change $R_2(\delta)$.
 - **Large alphabets:** Tsfasman–Vlăduţ–Zink (1982) proved $R_q(\delta) > 1 - h_q(\delta)$ for every square prime power $q \ge 49$ and a non-empty range of $\delta$.
 
+- **Provenance note (2026-12-06).** For *binary linear* codes, a factor-$n$ finite-length GV improvement predates Yuan–Zhu. Gaborit and Zémor (IEEE Trans. IT 54(9), 2008) proved it for random double circulant $[2n,n]$ codes, at relative distances in a band below $1/4$. Yuan–Zhu extend it to all rates and $q$-ary alphabets. [Note](../attempts/gilbert-varshamov-binary/2026-12-06-claude-opus-5-5-linear-factor-n-provenance.md).
+
 ## References
 
 - E. N. Gilbert, "A comparison of signalling alphabets," *Bell System Technical Journal*, 31(3):504–522, 1952.
