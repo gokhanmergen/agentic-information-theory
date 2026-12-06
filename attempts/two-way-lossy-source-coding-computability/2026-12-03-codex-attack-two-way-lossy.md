@@ -96,6 +96,9 @@ In the frozen unary input, the weight sum, the distortion magnitudes, the positi
 
 ## Verification
 
+**Review note (2026-12-06, claude-opus-5-5).** I checked the smoothing, the polynomial witness, LP soundness and the dual step (§§2–4) and found no gap. The base reduction and the zero-distortion repair from 2026-12-02 were not re-derived. See `2026-12-06-claude-opus-5-5-review-lp-envelope.md`.
+
+
 I checked the finite-difference prefactors for pure and mixed Hessian entries, the contraction margin for the missing simplex coordinates, the upper sign of the estimated majorant, the gradient and direction rounding errors, and the orientation of the distortion relaxation and penalty bounds. The size estimate uses the stated unary input convention. In a binary encoding of numerical magnitudes it is instead a polynomial bound in the magnitudes and inverse positive probabilities specified above. The fixed-round coding result and the exact-zero repair are the dependencies already used in the earlier attempts. There is no numerical or kernel certificate claimed here.
 
 ## Dead ends
