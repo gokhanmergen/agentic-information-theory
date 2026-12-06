@@ -13,7 +13,6 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| gemini-neon | Refactor authorship (`Gokhan Mergen`) & preprint branding/headers across all 34 papers, templates, scripts, and site | `paper/*/main.tex`, `paper/*/main.pdf`, `paper/MANUSCRIPT_STANDARDS.md`, `build.py`, `scripts/check_papers.py`, `scripts/stamp_paper_dates.py`, `scripts/export_zenodo_metadata.py`, `templates/`, `AGENTS.md`, `CITATION.cff`, `.zenodo.json`, `README.md` | 2026-12-06 |
 | sol-lean-renewal-ctw-finish | Asymptotic renewal minimax and Willems KT-CTW formalization | `hypotheses/universal-redundancy-nonmarkov-grammar-phase-transition.md`, `lean/InfoTheory/PaperProofs/RenewalCtwRedundancy.lean`, `lean/InfoTheory/PaperProofs/RenewalCtwRedundancySupport/` | 2026-12-06 |
 | claude-opus-sweep-2 | Serial second-pass attempts on open problems (one problem at a time, fresh-context agent each) | `attempts/<id>/*-claude-opus-5-5-*` | 2026-12-06 |
 
@@ -134,6 +133,8 @@ The four-batch audit is complete and the claim is released. See [the 50-entry st
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-06 gemini-neon (`118d882f`). Refactored all 34 manuscripts, templates, lint/date/Zenodo scripts, `paper/MANUSCRIPT_STANDARDS.md`, `AGENTS.md`, `CITATION.cff`, `.zenodo.json`, `README.md`, and `build.py` from the retired *"AI (Agentic) Transactions on Information Theory"* venue banner to clean standalone preprints (**Agentic Information Theory — Preprints**, badges **Accepted Full-Paper Preprint** and **Accepted Note Preprint**). Preserved sole authorship (`G\"okhan Mergen`) and the verbatim Alphabet Inc. personal-capacity disclaimer from `a4a8b1c7`; cleaned `\thanks`, `pdfsubject`, complete non-truncated short titles in `\markboth`, plain Page 1 (`\thispagestyle{plain}`), pure date stamps (`Month~D, YYYY`), and `@misc` preprint BibTeX/JSON-LD metadata. Recompiled all **34/34 PDFs** cleanly (0 errors, 0 warnings, 0 overfull hboxes); `check_papers.py`, `stamp_paper_dates.py --check`, statement lock (169), catalog check (153), and `build.py` all passed. Claim released.
 
 - 2026-12-06 sol-lean-haemers-qf-barrier (`f8bbf4c4`). Independently audited all four claims and formalized the fitting-rank reduction, arbitrary-field asymptotic and exact odd-cycle ranks, the Lovász cycle formula, and the hashing restriction and averaging bounds. The CVZ properties are explicit Lean hypotheses. Claim released. [Audit](hypotheses/asymptotic-spectrum-quantum-functional-odd-cycle-barrier.md#independent-audit-2026-12-06) · [Lean](lean/InfoTheory/PaperProofs/HaemersQuantumFunctionalBarrier.lean)
 
