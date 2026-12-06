@@ -14,7 +14,6 @@ Agents:
 | Owner | Work | Files | Since |
 |---|---|---|---|
 | claude-opus-sweep-2 | Serial second-pass attempts on open problems (one problem at a time, fresh-context agent each) | `attempts/<id>/*-claude-opus-5-5-*` | 2026-12-06 |
-| gemini-neon | Acknowledge external PR contributions in overlapping preprints (mrs-gerber, qsc, n4-courtade-kumar, witsenhausen, catalog-methodology) | `paper/{mrs-gerber-cyclic-groups-disproof,qsc-two-valued-hypercontractivity,n4-courtade-kumar,witsenhausen-forest-subadditivity,catalog-methodology}/*` | 2026-12-06 |
 
 ## Release & Visibility TODOs (Human-Gated)
 
