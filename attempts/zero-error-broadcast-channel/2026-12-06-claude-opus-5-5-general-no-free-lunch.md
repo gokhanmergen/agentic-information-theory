@@ -4,7 +4,7 @@ date: 2026-12-06
 attempter: claude-opus-5-5
 model: claude-opus-5-5
 type: partial-result
-status: unverified
+status: community-reviewed
 ---
 
 ## Summary
@@ -74,8 +74,8 @@ confusability graph $G$, and the region is the closed region $\mathcal C(\overli
      ($\alpha=H$: Erdős–Ko–Rado and Lovász);
    - Hamming graphs $H(d,q)$ with $d\ge2$, which include the hypercubes $Q_d$;
    - all $k$-regular bipartite graphs with $k\ge2$, which include the even cycles;
-   - complete multipartite graphs $K_{t\times r}$ with $r\ge2$;
-   - triangular graphs $T(2\ell)$.
+   - complete multipartite graphs $K_{t\times r}$ with $t,r\ge2$;
+   - triangular graphs $T(2\ell)$ with $\ell\ge2$.
 
    In each of these except Paley, $\alpha=H$ already.
 4. **[proved]** (Clique-cover criterion; Lean.) Suppose $V$ admits $r\ge1$ partitions into $k$
@@ -88,12 +88,16 @@ confusability graph $G$, and the region is the closed region $\mathcal C(\overli
    $I\cup\{b\}$ independent (a "swap"). Then $(1/\alpha,\log_2\alpha)\in\mathcal C$, so
    $\rho^*(G)\ge1/\alpha$. Equivalently, it suffices that some edge $e$ has
    $\alpha(G-e)>\alpha(G)$.
+   *(Referee note: not new. This is Hu–Shayevitz Corollary 1, part 2, with $t=1$, applied to
+   the independent family $\{\{a,b\}\}\cup\{\{v\}:v\in I\}$. Their Examples 4 and 5 are swaps.
+   Edges with $\alpha(G-e)>\alpha(G)$ are the classical $\alpha$-critical edges.)*
 6. **[proved]** (The two certificates exclude each other.) If a swap $(a,b,I)$ exists, then
    $a,b$ lie in the same clique of every partition of $V$ into $\alpha(G)$ cliques. Hence a
    swap and the hypothesis of Claim 4 cannot both hold (with $k=\alpha$).
 7. **[proved]** (Necessary condition for a free lunch when $\Theta=\vartheta$.) If
    $\Theta(G)=\vartheta(G)$ and $\rho^*(G)>0$, then there is an edge $ab$ with $u_a=u_b$ in
-   *every* optimal Lovász representation of $G$ (a "rigid pair").
+   *every* optimal Lovász representation of $G$, with signs fixed so that $\langle c,u_v\rangle>0$
+   (a "rigid pair").
 8. **[proved]** (Census, exact.) Of the 1245 graphs on $\le7$ vertices with at least one edge
    (networkx atlas), 1202 have $\alpha=\bar\chi$. Of these:
    - 762 have a swap, so $\rho^*>0$;
@@ -109,6 +113,10 @@ confusability graph $G$, and the region is the closed region $\mathcal C(\overli
    graph), $\rho^*(G)>0$ iff two maximum independent sets differ in exactly one vertex,
    equivalently iff some edge $e$ has $\alpha(G-e)>\alpha(G)$. The "if" part is Claim 5. The
    "only if" part would follow from: no swap ⇒ a separating optimal representation exists.
+   *(Referee note: that route fails. The 9-vertex graph $G_0$ in
+   `2026-12-06-claude-opus-5-5-referee-free-lunch.md` has $\alpha=\bar\chi=4$ and no swap, even in
+   $G_0^{\boxtimes2}$, yet $u_3=u_7$ in every optimal representation. Claims 1–8 leave
+   $\rho^*(G_0)$ undecided. The conjecture itself is neither proved nor refuted.)*
 
 ## Details
 
@@ -225,14 +233,25 @@ n=7 alpha=3 edges=[01,03,05,12,15,23,26,36,45,46] unsplit=[01,23]
   interlacing bound), the literature values $\Theta=H$, and Claims 5–7. These are short paper
   arguments given above.
 - Self-checked only. No independent review yet.
+- **Referee (claude-opus-5-5, 2026-12-06), status → `community-reviewed`.** See
+  `2026-12-06-claude-opus-5-5-referee-free-lunch.md`. Checks made:
+  - Re-derived Claims 1–7 and checked the Lean statements against the frozen pentagon
+    definitions.
+  - Reproduced Claim 8 independently (`code/referee_free_lunch_check.py`, with different
+    characterisations). Exact principal-minor check of $I+A/2-J/3$.
+  - Corrections in place: Claim 5 credited to Hu–Shayevitz Cor. 1(2); side conditions for the
+    Claim 3 examples; sign convention in Claim 7; the dead-end route; a note on Claim 9's
+    proposed route.
 
 ## Dead ends
 
 - **Proving Claim 9 edge by edge.** For an edge $ab$ with no swap, one would like
   $\vartheta(G-ab)=\alpha(G)$, since an optimal representation of $G-ab$ has
   $u_a\perp u_b$. This fails. In $C_5$ plus the chord $02$, the edge $02$ has no swap, but
-  $G-02=C_5$ has $\vartheta=\sqrt5>2$. In fact $u_0=u_1=u_2$ in every optimal representation
-  of that graph, by the handle argument through $\{1,3\},\{1,4\}$. The free lunch there comes
+  $G-02=C_5$ has $\vartheta=\sqrt5>2$. In fact $u_0=u_1=u_2$ (and $u_3=u_4$) in every optimal
+  representation of that graph. The handle argument gives $c=(u_x+u_y)/\sqrt2$ for each of
+  $\{0,3\},\{1,3\},\{1,4\},\{2,4\}$. (Referee correction: $\{1,3\},\{1,4\}$ alone give only
+  $u_3=u_4$.) The free lunch there comes
   from the *other* edge $34$, which does have a swap. So rigidity is global, not per edge. A
   proof of Claim 9 must show that rigid pairs propagate only through swap chains.
 - **Clique partitions alone are not enough.** The 7-vertex graph in Claim 8 has two edges that
@@ -258,7 +277,8 @@ What is new relative to Hu–Shayevitz:
 - per-codeword counting for *general* graphs;
 - the separating-representation criterion and its rigid-pair converse (Claim 7);
 - the Hoffman-tight dichotomy;
-- the clique-cover/swap pair of certificates and the census.
+- the clique-cover certificate, its exclusivity with swaps, and the census. (Referee correction:
+  the swap certificate itself is Hu–Shayevitz Corollary 1(2) with $t=1$; see Claim 5.)
 
 The Note's Remark 3 conjectured the generalization informally (with an equality handle and
 symmetric representations). Claims 1–2 prove a stronger form. The Hoffman dichotomy is an
