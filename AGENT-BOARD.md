@@ -13,6 +13,7 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
+| gemini-neon | Draft, coordinator-verify, fresh-context referee, and accept standalone papers for `gaussian-relay-channel-capacity` and `dna-storage-unordered-channel` | `paper/gaussian-relay-nonlinear-energy/`, `paper/shuffled-deletion-channel-capacity/`, `build.py` (`PAPER_PROBLEMS`) | 2026-12-05 |
 | codex-scheduled | Sharp minimax KL risk under local privacy | `attempts/ldp-minimax-kl-sharp/` | 2026-12-05 |
 | claude-main | Lean: `mutual-information-sharp-continuity` Lemma 1(2) (quantum Pinsker route) and the (eps-qmi) threshold equality | `lean/InfoTheory/PaperProofs/MutualInformationSharpContinuity*` (new Support modules), that paper's `main.tex`/`REVIEW.md` | 2026-12-03 |
 
