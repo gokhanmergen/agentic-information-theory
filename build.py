@@ -1771,7 +1771,6 @@ def build_papers(papers, problems_by_id):
              if pp["abstract"] else ""),
             (f'<p class="muted"><strong>Index terms:</strong> {pp["keywords"]}</p>'
              if pp["keywords"] else ""),
-            verdict_html,
             lean_box,
             cite_html(pp, open_=True),
         ]
