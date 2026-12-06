@@ -144,7 +144,7 @@ The catalog spans 10 major subfields of information theory:
 | `attempted` | Active work logged (partial progress, bounds, heuristics, or dead ends); general problem open. |
 | `partially-solved` | Significant special cases or formal sub-statements resolved; general problem open. |
 | `solved` | Resolved here with a verified Lean 4 proof or disproof (kept for the record). |
-| `solved-externally` | Settled in external literature (listed on the Classical Results & Externally Resolved page). |
+| `solved-externally` | Settled in external literature (archived at its problem URL; omitted from the main Open Problems and Classical Results index pages). |
 
 ## Contributing
 

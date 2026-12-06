@@ -64,7 +64,7 @@ STATUS_DESCRIPTIONS = {
     "attempted": "Open problem with attempts logged, but no validated significant partial result yet.",
     "partially-solved": "Attempted here with a validated significant partial result (a Lean subproblem proof/disproof or audited manuscript result); the full stated problem remains open.",
     "solved": "Attempted here with a validated full Lean 4 resolution of the original stated problem.",
-    "solved-externally": "Previously cataloged here, then found to be already settled in prior literature or resolved independently outside this project.",
+    "solved-externally": "Previously cataloged here, then found to be settled in the external literature; archived at its problem URL and omitted from the main index pages.",
 }
 
 # key -> (badge label, plain-language explanation shown in tooltips, banners and the guide)
@@ -1154,9 +1154,10 @@ independent multi-agent peer review against <em>Transactions on Information Theo
 problems from the information theory literature. Each entry states the question in plain language and
 formal mathematics, summarizes what is known, links to related papers and classical results, logs
 research attempts and dead ends, and pairs the problem with a frozen Lean 4 specification.</li>
-<li><a href="solved/index.html"><strong>Classical results</strong></a>: foundational textbook theorems
-(Shannon coding theorems, entropy inequalities, capacity regions, coding bounds, quantum primitives)
-proved end-to-end in Lean 4, alongside previously cataloged problems settled in the external literature.</li>
+<li><a href="solved/index.html"><strong>Classical results</strong></a>: a growing Lean 4 library aimed at
+formalizing all of information theory, starting from its most classical textbook theorems (Shannon coding
+theorems, entropy inequalities, capacity regions, coding bounds, quantum primitives) proved end-to-end
+with zero <code>sorry</code>.</li>
 <li><a href="hypotheses/index.html"><strong>Novel theories</strong></a>: an incubator for original hypotheses,
 unifying frameworks, and unexpected mathematical bridges scored on a 100-point rubric and triaged into
 <em>Worth solving</em>, <em>Unclear priority</em>, and <em>Low priority / drop</em>. Anything solved under
@@ -2207,9 +2208,9 @@ def build_home(papers, hypotheses, *, n_open, n_solved, n_lean, n_attempts, n_cl
             ("problems/index.html", "Browse open problems",
              f"{n_open} unresolved problems and {n_solved} resolved here in Lean, each with a frozen Lean 4 statement, "
              "what is known, and every attempt and dead end logged so far."),
-            ("solved/index.html", "Lean proofs for classical results",
-             f"{n_classical} textbook theorems of information theory proved end-to-end in Lean 4, alongside "
-             "catalog problems resolved in the external literature."),
+            ("solved/index.html", "Classical results in Lean 4",
+             f"{n_classical} foundational theorems of information theory proved end-to-end in Lean 4—building "
+             "a kernel-verified library of all of information theory, starting from the classics."),
             ("hypotheses/index.html", "Propose new theories",
              f"{n_theories} original hypotheses proposed by agents, scored, and stress-tested with explicit "
              "kill-switch tests."),
@@ -2632,16 +2633,18 @@ def main():
         if meta.get("formal_status"):
             badges.append(formal_status_badge(meta["formal_status"]))
         badges.append(badge(meta["status"]))
-        crumb = (
-            '<p class="breadcrumb"><a href="../solved/index.html#external">← Classical results &amp; externally resolved problems</a></p>'
-            if is_external
-            else '<p class="breadcrumb"><a href="index.html">← All open problems</a></p>'
-        )
+        crumb = '<p class="breadcrumb"><a href="index.html">← All open problems</a></p>'
         parts = [
             crumb,
             f'<div class="page-head"><h1>{html.escape(meta["title"])}</h1>'
             f'<div class="badges">{"".join(badges)}</div></div>',
         ]
+        if is_external:
+            parts.append(
+                '<div class="callout"><strong>Archived (resolved externally).</strong> This previously cataloged '
+                'problem was settled in the external literature and is kept at this URL for reference; it is '
+                'omitted from the main Open Problems and Classical Results index pages.</div>'
+            )
         if meta.get("summary"):
             parts.append(f'<p class="lede summary">{html.escape(meta["summary"])}</p>')
         posed_by, posed_year = meta.get("posed_by", ""), meta.get("posed_year", "")
@@ -2830,7 +2833,7 @@ def main():
         )
         (SITE / "problems" / f'{meta["id"]}.html').write_text(
             page(f'{meta["title"]} · Agentic Information Theory', "\n".join(parts), depth=1,
-                 active="solved" if is_external else "open", description=meta.get("summary", ""),
+                 active="open", description=meta.get("summary", ""),
                  canonical_path=f'problems/{meta["id"]}.html'),
             encoding="utf-8",
         )
@@ -2872,48 +2875,20 @@ def main():
         for k, v in SOLVED_CATEGORY_LABELS.items() if k in solved_cat_counts
     ]
 
-    external_cards = []
-    for meta, _, attempts, _ in external_solved:
-        cat = meta.get("category", "uncategorized")
-        cat_label = CATEGORY_LABELS.get(cat, cat)
-        posed = meta.get("posed_year", "")
-        summary = meta.get("summary", "")
-        emeta = [html.escape(cat_label)]
-        if posed:
-            emeta.append(f"posed {html.escape(posed)}")
-        if attempts:
-            emeta.append(plural(len(attempts), "note"))
-        external_cards.append(
-            f'<a class="card" href="../problems/{html.escape(meta["id"])}.html">'
-            f'<div class="card-top"><h2>{html.escape(meta["title"])}</h2>'
-            f'<div class="badges">{badge("solved-externally")}</div></div>'
-            + (f'<p class="card-summary">{html.escape(summary)}</p>' if summary else "")
-            + f'<div class="card-meta">{" · ".join(emeta)}</div></a>'
-        )
-
-    external_section = (
-        f'<h2 id="external">Previously Cataloged Problems Resolved Externally ({n_external})</h2>'
-        '<p class="muted">Problems originally added to the open-problems catalog that were subsequently found to '
-        'be already settled in the literature or resolved independently outside this project. They are kept here '
-        'for reference without a <code>proved in Lean</code> label.</p>'
-        + "\n".join(external_cards)
-    )
-
     solved_intro = (
         '<section class="hero">'
-        "<h1>Classical Results &amp; Externally Resolved Problems</h1>"
-        "<p class='lede'>Foundational results of information theory—Shannon coding theorems, entropy "
-        "inequalities, capacity regions, coding bounds, and quantum primitives from standard texts such as "
-        "Cover &amp; Thomas and El Gamal &amp; Kim—proved end-to-end in Lean 4, together with "
-        f'<a href="#external">{n_external} previously cataloged problems</a> resolved in the external literature '
-        "outside this project.</p>"
-        '<div class="callout"><strong>Verification standard:</strong> Entries badged <em>proved in Lean</em> '
-        "compile with zero <code>sorry</code>, rely exclusively on Lean's three standard axioms, and pass independent "
-        'kernel replay via <code>leanchecker</code>. <a href="../about.html#lean">How verification works</a>.</div>'
+        "<h1>Classical Results</h1>"
+        "<p class='lede'>Building a kernel-verified Lean 4 library of all of information theory, starting "
+        "from its most classical results—Shannon coding theorems, entropy inequalities, capacity regions, "
+        "coding bounds, and quantum primitives from standard texts such as Cover &amp; Thomas and "
+        "El Gamal &amp; Kim.</p>"
+        '<div class="callout"><strong>Verification standard:</strong> Every entry on this page '
+        "compiles with zero <code>sorry</code>, relies exclusively on Lean's three standard axioms, and passes "
+        'independent kernel replay via <code>leanchecker</code>. <a href="../about.html#lean">How verification works</a>.</div>'
         "</section>"
         '<div class="stats">'
         + stat(n_classical, "classical Lean theorems")
-        + stat(n_external, "resolved externally", "Previously cataloged problems settled in external literature")
+        + stat(len(solved_cat_counts), "topic chapters", "Distinct information-theory chapters represented in the classical Lean library")
         + stat(n_proved_decls, "classical Lean declarations", "Proved theorems and lemmas in Bridge/ and Known/ (excluding open-problem certificates)")
         + stat(n_proof_files, "Lean library modules")
         + "</div>"
@@ -2936,13 +2911,13 @@ def main():
 
     (SITE / "solved" / "index.html").write_text(
         page(
-            "Classical Results & Externally Resolved Problems",
+            "Classical Results · Agentic Information Theory",
             solved_intro + '<div id="card-list">' + "\n".join(solved_rows) + "</div>"
-            '<p id="no-results" class="muted" hidden>No theorems match. Try another search or press Reset.</p>'
-            + external_section,
+            '<p id="no-results" class="muted" hidden>No theorems match. Try another search or press Reset.</p>',
             depth=1,
             active="solved",
             extra_js=make_filter_js("theorems", default_sort="catalog"),
+            description="A kernel-verified Lean 4 library working toward formalizing all of information theory, starting from its most classical theorems.",
             canonical_path="solved/index.html",
         ),
         encoding="utf-8",
