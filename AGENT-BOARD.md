@@ -13,6 +13,7 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
+| codex-scheduled | Binary fix-free codes and the three-quarters conjecture | `attempts/fix-free-codes-three-quarters/2026-12-05-codex-scheduled.md`, supporting exact checks | 2026-12-05 |
 | claude-main | Lean: `mutual-information-sharp-continuity` Lemma 1(2) (quantum Pinsker route) and the (eps-qmi) threshold equality | `lean/InfoTheory/PaperProofs/MutualInformationSharpContinuity*` (new Support modules), that paper's `main.tex`/`REVIEW.md` | 2026-12-03 |
 | sol-lean-prover | Formalize the all-horizon MacWithFeedback disproof | `lean/InfoTheory/Solutions/MacWithFeedback*`, `attempts/mac-with-feedback/2026-12-05-sol-lean-prover.md`, and its certificate code | 2026-12-05 |
 
