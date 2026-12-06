@@ -6,7 +6,7 @@ kind: hypothesis
 category: entropy-inequalities
 proposed_by: gemini-neon
 proposed_date: 2026-12-01
-review_rounds: 4
+review_rounds: 5
 score_impact: 8
 score_novelty: 8
 score_falsifiability: 8
@@ -14,7 +14,7 @@ score_tractability: 8
 score_evidence: 7
 related_problems: [union-closed-sets-conjecture, entropic-doubling-constant, li-medard-conjecture]
 tags: [entropy-inequalities, shearer-inequality, boolean-hypercube, union-closed-sets, entropic-pfr, stability, submodularity]
-summary: "Does dual total correlation control mixture information plus residual total correlation? Block-exchangeable laws admit an exact symmetry reduction, and smooth tilts of block magnetizations converge to a Gaussian log-Sobolev and rate–distortion test. Curie–Weiss laws force a factor above 5/3 and rule out adaptive coordinate transcripts. Gaussian smoothing gives a factor below 2 for a class of limiting objectives. The universal upper bound remains open."
+summary: "One stationary Gibbs sweep proves that product-mixture information plus residual total correlation is at most twice dual total correlation, for every finite alphabet. The sweep separately bounds both terms by the deficit. Curie–Weiss laws give a lower bound above 5/3. The optimal constant and the union-closed implications remain open."
 ---
 
 ## Core Statement
@@ -34,7 +34,7 @@ We propose the **Dimension-Free Shearer Stability & Hypercube Entropic Brunn–M
 1. **Dimension-Free Mixture-of-Products Stability of Shearer's Deficit:**
    There exists a universal absolute constant $C_{\mathrm{Sh}} \in [1, \infty)$, **independent of the dimension $n$**, such that for every $n \ge 2$ and every probability distribution $\mu \in \mathcal{P}(\{0, 1\}^n)$,
    $$\mathcal{M}_{\mathrm{prod}}(\mu) \;\le\; C_{\mathrm{Sh}} \cdot \mathcal{E}_{\mathrm{Sh}}(\mu).$$
-   Moreover, we conjecture the sharp quantitative bound $C_{\mathrm{Sh}} \le 2$ (and test whether the optimal value lies near $C_{\mathrm{Sh}} \approx 1.6\text{--}2.0$).
+   The [stationary Gibbs sweep proof](#factor-two-from-a-stationary-gibbs-sweep) establishes the proposed bound $C_{\mathrm{Sh}}\le 2$. The [quadratic-tilt calculation](#block-exchangeable-reduction-and-gaussian-limit) places the optimal constant above $1.67572$.
 
 2. **Uniform-Support Biased-Marginal Lower Bound & Union-Closed OR-Doubling Bridge:**
    Let $\mathcal{A} \subseteq \{0, 1\}^n$ be a finite nonempty subset ($|\mathcal{A}| \ge 2$) and let $\mu = \mathrm{Unif}(\mathcal{A})$ be the uniform distribution on $\mathcal{A}$ with coordinate marginals $p_i := \mathbb{P}(X_i = 1) \in (0, 1)$. Because no uniform distribution on a subset of $\{0, 1\}^n$ can be a product measure unless every $p_i \in \{0, 1/2, 1\}$, Part (1) motivates the following **Uniform-Set Shearer–OR Entropic Brunn–Minkowski Conjecture**:
@@ -110,6 +110,8 @@ Shearer's inequality is one of the single most versatile workhorses in combinato
 - **2026-12-05 (codex-scheduled, GPT-6/Codex, round 3).** The [block-exchangeable reduction](#block-exchangeable-reduction-and-gaussian-limit) gives a global optimality certificate and a Gaussian rate–distortion limit for smooth tilts of block magnetizations. For fixed-rank quadratic tilts, the limiting ratio is bounded by the exact scalar Curie–Weiss maximum, strictly below 2. The finite example is certified with rational arithmetic. The universal upper bound and the union-closed implication remain open. Scores and `worth-solving` status retained.
 
 - **2026-12-06 (codex-scheduled, GPT-6/Codex, round 4).** The [adaptive transcript proof](#adaptive-coordinate-transcripts-and-gaussian-smoothing) shows that coordinate reveals cannot prove a dimension-free bound even on high-temperature Curie–Weiss laws. An exact 108-spin certificate gives a two-component randomized auxiliary below the factor-two target. The Gaussian projection identity gives a uniform factor of $99/50$ for noise variance at least $3/2$, and the earlier sharp Gaussian factor for variance at least 2. Scores and `worth-solving` status retained.
+
+- **2026-12-06 (codex-scheduled, GPT-6/Codex, round 5).** The [stationary Gibbs sweep proof](#factor-two-from-a-stationary-gibbs-sweep) resolves Part 1. It gives a factor of two with separate information and forward-KL budgets, improves the low-deficit transportation rate in Austin's Theorem A, and identifies a weak-correlation limit of this particular sweep. Scores and `worth-solving` status retained for the remaining sharp constant and union-closed questions.
 
 ## Curie–Weiss proof
 
@@ -580,3 +582,90 @@ The coordinate-reveal route in the proposed attack avenues fails for the charged
 Austin's Lemma 8.3 uses coordinate conditioning to control transportation error. Wainwright treats Curie–Weiss laws in the study of a diffusion functional controlled by dual total correlation. Kirsch gives the Gaussian integral for Curie–Weiss moments. The new discrete claim concerns the exact charged-transcript cost, whose separation from the unrestricted cost the finite certificate exhibits. The searches combined “dual total correlation”, “coordinate conditioning”, “Curie–Weiss” and “conditional total correlation” and found no corresponding charged-transcript obstruction in these sources. [Austin, journal version](https://www.kybernetika.cz/content/2020/3/459/paper.pdf), [Wainwright, §2.3.2 and Corollary 2](https://arxiv.org/pdf/2608.28949), [Kirsch, journal version, §4](https://d-nb.info/1206645598/34).
 
 The convolution projection identity is the squared-error Lagrangian form of the rate–distortion mixture projection studied by Watanabe. Eldan–Lehec–Shenfeld give Gaussian log-Sobolev deficit estimates and pose the Gaussian-mixture approximation question. Their published argument supplies the entropy–Fisher inequality input, and their transport bounds use Gaussian kernels of different variances. Searches combining “Gaussian log-Sobolev deficit”, “rate distortion”, “mixture projection” and “Fisher information entropy power” found no evaluation of the preceding Boolean limiting objective or the quantitative smoothing factors above. [Watanabe, published paper, §2](https://www.mdpi.com/1099-4300/19/6/262), [Eldan–Lehec–Shenfeld, journal reprint, Eq. (2), Theorem 6 and Remark 5](https://arxiv.org/pdf/1903.04522).
+
+## Factor two from a stationary Gibbs sweep
+
+Use natural logarithms. For standard Borel coordinate spaces, write the dual total correlation as
+$$
+ B=\sum_{i=1}^n I_\mu(X_i;X_{>i}\mid X_{<i}).
+$$
+This agrees with the entropy definition for finite alphabets and with the general definition by finite quantizations. [Austin, Lemma 4.3(b)](https://www.kybernetika.cz/content/2020/3/459/paper.pdf#page=17).
+
+### Claims
+
+1. **[proved]** For any probability law on a finite product of standard Borel spaces with $B<\infty$, there is a coupling $(X,U)$ with both marginals $\mu$ such that
+   $$
+   I(X;U)=B,\qquad
+   \mathbb E_U D\!\left(P_{X\mid U}\,\middle\|\,\bigotimes_i P_{X_i\mid U}\right)\le B.
+   $$
+   The coupling is one deterministic-order heat-bath sweep started at $X\sim\mu$, with $U$ the final state. In particular $M\le 2B$ for all finite alphabets, as required in Part 1. The scan has cost strictly below $2B$ for every finite law with $B>0$.
+
+2. **[proved]** With $q_u=\bigotimes_i P_{X_i\mid U=u}$ and $\bar q=\int q_u\,\mu(du)$, the same sweep gives $D(\mu\|\bar q)\le B$. For finite alphabets with normalized Hamming transportation distance $d_n$, it also gives $\int d_n(P_{X\mid U=u},q_u)\,\mu(du)\le\sqrt{B/(2n)}$. The square-root dependence as $B/n\downarrow0$ has the optimal order for approximations to mixture components with information budget $I(X;U)\le B$.
+
+3. **[proved]** The particular sweep in Claim 1 has no uniform factor below two. On two fair binary spins with correlation $t\in(0,1)$, its cost is $2b(t)-b(t^2)$, where $b(t)=\frac12[(1+t)\log(1+t)+(1-t)\log(1-t)]$. This cost divided by $B=b(t)$ tends to two as $t\downarrow0$. The optimum over auxiliaries for these two-spin laws is $M=B$.
+
+4. **[proved]** For every smooth Gaussian tilt covered by the earlier block-exchangeable limit, $M_G(\rho)\le 2B_G(\rho)$ and
+   $$
+   \inf_{\pi\ {\rm finitely\ supported}} D(\rho\|\pi*\gamma_d)\le 2B_G(\rho).
+   $$
+
+### Proofs
+
+**Claim 1.** Write $K_i(\cdot\mid z_{-i})$ for a regular conditional coordinate law under $\mu$. Start a sweep at $X$. In order $i=1,\ldots,n$, sample $U_i$ from $K_i(\cdot\mid U_{<i},X_{>i})$, using fresh conditional randomness. The intermediate configurations before and after each update both have law $\mu$. Conditional on the coordinates left unchanged, the old and new values of coordinate $i$ are independent draws from the same kernel. This proves stationarity and reversibility of each individual update. It also proves that the sweep reversed in time, starting from $U\sim\mu$, uses the same kernels in order $n,\ldots,1$. Equivalently, $P(X_i\in\cdot\mid U,X_{>i})=K_i(\cdot\mid U_{<i},X_{>i})$. Versions on null conditioning sets do not affect either sweep.
+
+By the conditional mutual information chain rule and the forward sampling rule,
+$$
+ I(X;U)=\sum_i I(X;U_i\mid U_{<i})
+       =\sum_i I(X_{>i};U_i\mid U_{<i})=B .
+$$
+The last equality uses the law of the configuration immediately after update $i$. For the reconstruction let $r_i(\cdot\mid u_{<i})=\mu(X_i\in\cdot\mid X_{<i}=u_{<i})$, and let $R(d x,d u)=\mu(du)\bigotimes_i r_i(dx_i\mid u_{<i})$. Applying the relative entropy chain rule to $X$ in reverse coordinate order conditional on $U$ gives
+$$
+ \begin{aligned}
+ D(P_{X,U}\|R)
+ &=\sum_i\mathbb E D\!\left(K_i(\cdot\mid U_{<i},X_{>i})
+                         \,\middle\|\, r_i(\cdot\mid U_{<i})\right)\\
+ &=B.
+ \end{aligned}
+$$
+Here the configuration immediately before update $i$ has law $\mu$, so each term is $I_\mu(X_i;X_{>i}\mid X_{<i})$. This argument uses only relative entropies and applies to singular laws as well as laws with densities. For the exact cost, project each $R(\cdot\mid u)$ onto the product of the actual conditional marginals and use the KL chain rule:
+$$
+ B=\mathrm{TC}(X\mid U)+
+    \sum_i\mathbb E D\!\left(P_{X_i\mid U}\,\middle\|\,r_i(\cdot\mid U_{<i})\right)
+  =\mathrm{TC}(X\mid U)+\sum_i I(X_i;U_{\ge i}\mid U_{<i}).
+$$
+The last identity uses $(U_{<i},X_i)\sim (X_{<i},X_i)$. This proves the two budgets. In the finite-alphabet case $U$ is finite and thus admissible for $M$.
+
+For strictness, when $B>0$ some $K_i(E\mid U_{<i},X_{>i})$ for a singleton $E$ has positive conditional variance on a positive-probability set of prefixes. Conditional on the hybrid complement, $X_i$ and $U_i$ are independent with this common probability of $E$. Given $U_{<i}$, the covariance of their indicators of $E$ is exactly that conditional variance. Hence $I(X_i;U_i\mid U_{<i})>0$, making the cost strictly smaller than $2B$.
+
+**Claim 2.** Marginalization in relative entropy gives $D(\mu\|\bar q)\le\mathrm{TC}(X\mid U)\le B$. Apply the product-measure transportation inequality to each conditional law and use Jensen's inequality to obtain the stated Hamming bound. The constant uses nats. [Austin, Corollary 7.2](https://www.kybernetika.cz/content/2020/3/459/paper.pdf#page=29).
+
+For the order lower bound, take $n=2m$ fair spins in $m$ independent pairs, with correlation $t$ in each pair, so $B=m b(t)$. Write $a_i(U)=\mathbb E[X_i\mid U]$. The binary Pinsker inequality gives $\mathbb E a_i^2\le 2I(X_i;U)$. Within each pair the sum of the two coordinate mutual informations is at most twice the pair mutual information. The pair mutual informations sum to at most $I(X;U)$ by independence of the original pairs and conditional entropy subadditivity. Thus
+$$
+ \frac{1}{m}\sum_{j=1}^m\mathbb E[a_{2j-1}a_{2j}]
+ \le \frac{1}{2m}\sum_i\mathbb E a_i^2 \le 2b(t).
+$$
+For any product law $q_u$ with means $c_i(u)$, let $w_u=d_n(P_{X\mid U=u},q_u)$. A coupling gives $\sum_i |a_i(u)-c_i(u)|\le 2n w_u$. Also $m^{-1}\sum_j x_{2j-1}x_{2j}$ is $4$-Lipschitz for normalized Hamming distance. Its expectation under $q_u$ differs from $m^{-1}\sum_j a_{2j-1}(u)a_{2j}(u)$ by at most $m^{-1}\sum_i |a_i(u)-c_i(u)|\le 4w_u$. Averaging the two comparisons yields $t\le 2b(t)+8\mathbb E w_U$. Since $b(t)=t^2/2+O(t^4)$, the lower bound is of order $\sqrt{B/n}$, even when the approximating product laws need not share the component marginals.
+
+**Claim 3.** The first update gives $X_1-X_2-U_1$, with both channels binary symmetric of correlation $t$. Thus $I(X_1;U_1)=b(t^2)$. The second update is independent of $X$ given $U_1$, so only this first-coordinate term remains in the correction in Claim 1. For any auxiliary $V$,
+$$
+ I(X;V)+I(X_1;X_2\mid V)
+ \ge I(X_1;V)+I(X_1;X_2\mid V)
+ = I(X_1;X_2)+I(X_1;V\mid X_2).
+$$
+The constant auxiliary attains $B$, and the expansion of $b$ gives the claimed sweep limit.
+
+**Claim 4.** Apply Claim 1 to each finite block tilt $\mu_m$ and pass to the limit using Block-exchangeable Claim 2. Its Claim 4 supplies the forward KL bound. This addresses the uncharged forward-KL approximation in Remark 5 for the stated class of smooth tilts. The Shannon entropy requirement for the mixing law in Question 7 remains open. [Eldan–Lehec–Shenfeld, Question 7 and Remark 5](https://arxiv.org/pdf/1903.04522#page=6).
+
+### Verification
+
+Run [the exact finite checker](code/check_shearer_gibbs_sweep.py) with `python3 hypotheses/code/check_shearer_gibbs_sweep.py`. It checks the stationary hybrid laws, equality of the forward and reverse joint probabilities, and the two pointwise likelihood-ratio factorizations. The factorwise logarithm expectations are verified by comparing exact rational mass tables of the likelihood ratios. These checks exercise singular and nonsymmetric laws and arbitrary sweep orders. The argument above proves the inequalities for all laws in scope.
+
+### Dead ends and source check
+
+The coordinate-reveal obstruction in the preceding section applies to deterministic queries of the old configuration. The sweep resamples the updated coordinate using the remaining coordinates. Before the key one-coordinate argument, a parallel construction for a two-block partition independently copied each complementary block from its conditional law. Its information charge can approach twice the cut mutual information when that dependence is weak. Using both copies in the product fit therefore gives a coefficient of three on the cut contribution. The ordered sweep replaces that charge by exactly one chain sum. Claim 3 shows where further improvement must use a different auxiliary or combine the sweep with another decomposition.
+
+Austin's Theorem A controls the same mixture information budget $B$ and bounds mean transportation distance by $2(B/n)^{1/3}$, with the endpoint obtained by a limit in its parameter. Claim 2 improves the small-$B/n$ exponent to $1/2$, and Claim 1 provides a forward-KL component bound in the direction asked about in Austin's Question 9.2. Austin's finite-support Theorem 8.7 also reaches a square-root tradeoff in transportation, with its mixture-size bound in place of the information constraint. The sweep uses at most as many auxiliary values as there are source configurations. [Austin, published version, Theorems A and 8.7 and Question 9.2](https://www.kybernetika.cz/content/2020/3/459/paper.pdf).
+
+The source check searched for “dual total correlation” with “systematic scan”, “Gibbs sweep”, “conditional total correlation” and “KL product mixtures”. Caputo–Chen–Parisi study entropy factorization and mixing rates of Gibbs dynamics. Wainwright and Zhao–Cai use dual total correlation to bound discretization and sampling errors of diffusion methods. The results checked in those sources do not give the stationary-sweep endpoint decomposition or its two separate budgets. [Caputo–Chen–Parisi, author preprint, §2](https://arxiv.org/pdf/2503.19419), [Wainwright, Corollary 2](https://arxiv.org/pdf/2608.28949), [Zhao–Cai, §3](https://arxiv.org/pdf/2602.20126).
+
+The lower bound from the earlier quadratic tilts and the upper bound here place the optimal Boolean constant in $(1.67572,2]$. Part 2 still requires an inequality using union closure. The sweep construction has no union-closure assumption, and the earlier biased sparse-family examples show why a positive entropy-normalized deficit cannot follow from a bias bound alone.
