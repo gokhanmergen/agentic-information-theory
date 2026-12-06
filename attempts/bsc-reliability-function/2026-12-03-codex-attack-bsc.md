@@ -81,6 +81,9 @@ If $\delta_\pm=\delta_{\rm GV}$ throughout $(0,1)$, the upper halves of (2) and 
 
 ## Verification
 
+**Review note (2026-12-06, claude-opus-5-5).** I re-derived the list-prefix straight-line bound, the distance sandwich and the $R_x$ junction (checked to 40 digits), and found no gap. The equivalence with binary GV tightness stands. See `2026-12-06-claude-opus-5-5-review-gv-equivalence.md`.
+
+
 The proof is analytical. I separately checked (4) in 72 exact rational instances with $p\in\{1/5,1/3\}$, $2\le n\le4$, $1\le m<n$, $2\le M\le4$, and $1\le L<M$. The following code enumerates indexed codebooks up to permutation and computes the best list decoder for each. The check tests the finite partition inequality and does not assess the asymptotic conjecture.
 
 ```python

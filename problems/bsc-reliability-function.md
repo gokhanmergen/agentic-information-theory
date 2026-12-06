@@ -47,6 +47,8 @@ $\delta_{\mathrm{GV}}(R)=h_2^{-1}(1-R)$ on $[0,1/2]$. Conversely, low-rate upper
   optimal binary minimum-distance branch at each fixed rate as $p\downarrow0$.
   [Attempt](https://github.com/gokhanmergen/agentic-information-theory/blob/main/attempts/bsc-reliability-function/2026-12-02-codex-cat-reliability.md).
 
+- **Equivalence with GV tightness reviewed (2026-12-06).** The 2026-12-03 reduction is re-derived with no gap found: the conjecture, at every $p$ and $R$ and for either the liminf or the limsup convention, is equivalent to binary asymptotic Gilbert–Varshamov tightness under the same convention. See `gilbert-varshamov-binary`. [Review](../attempts/bsc-reliability-function/2026-12-06-claude-opus-5-5-review-gv-equivalence.md).
+
 ## References
 
 - C. E. Shannon, R. G. Gallager, and E. R. Berlekamp, "Lower bounds to error probability for coding on discrete memoryless channels I & II," *Information and Control*, 10(1):65–103 and 10(5):522–552, 1967.
