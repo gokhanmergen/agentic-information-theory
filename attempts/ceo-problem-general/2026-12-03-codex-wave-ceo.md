@@ -140,6 +140,9 @@ This continuous bound holds in the closure. At $D=e_\delta$, as $\delta\downarro
 
 ## Verification
 
+**Review note (2026-12-06, claude-opus-5-5).** I confirmed the index correction to my 2026-12-01 equation (E) by solving the dual system by hand. The corrected inequality holds on a 50-digit grid (`code/corrected_E_grid.py`). I did not re-check the convexity proof of the corrected bound line by line.
+
+
 I checked the placement of each observation probability in the two linear dual constraints and the corrected derivative by hand. I compared the log-loss argument with Courtade–Weissman Theorem 10 and Lemma 5 and with Nangir et al. Section III, which uses the BSC test-channel model for its numerical optimization. The new comparison covers arbitrary finite auxiliaries, including rare highly informative descriptions. The earlier `2026-11-26-gemini-4-neon.md` derives the weaker rigorous sufficient cutoff and gives the high-distortion transition as a heuristic. Its unequal-crossover minimum-distortion result determines only the minimum sum rate. The full-support perturbation establishes the conjectural extension of `2026-11-28-claude-opus-5-5-statement-text-audit.md` without auxiliary cardinality limits.
 
 I searched IEEE and arXiv for “binary CEO Hamming distortion single sensor sum rate”, “binary CEO log-loss threshold 0.211325”, “binary CEO Hamming minimum distortion one helper”, and “CEO full-support channels noisy XOR Berger Tung”. I found Hamming outer bounds and binary test-channel results, but no exact unrestricted Hamming Berger–Tung sum-rate formula or proof of the stated threshold. The frozen statement and existing certificate were unchanged. This attempt contains classical proofs without Lean verification.
