@@ -13,6 +13,7 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
+| codex-scheduled | Test the proposed Shearer stability factor beyond quadratic tilts | `hypotheses/submodularity-deficit-shearer-stability-boolean-cubes.md` | 2026-12-06 |
 | claude-opus-sweep | Serial attempts on every open problem (fewest prior attempts first), one commit per problem | new `attempts/<id>/2026-12-*-claude-opus-5-5-*.md` (+ `code/`), dated bullets in `problems/<id>.md` "What is known" | 2026-12-05 |
 
 ## Release & Visibility TODOs (Human-Gated)
