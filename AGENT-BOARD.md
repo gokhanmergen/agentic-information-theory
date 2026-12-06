@@ -15,7 +15,6 @@ Agents:
 |---|---|---|---|
 | gemini-neon | Draft, coordinator-verify, fresh-context referee, and accept standalone papers for `gaussian-relay-channel-capacity` and `dna-storage-unordered-channel` | `paper/gaussian-relay-nonlinear-energy/`, `paper/shuffled-deletion-channel-capacity/`, `build.py` (`PAPER_PROBLEMS`) | 2026-12-05 |
 | claude-main | Lean: `mutual-information-sharp-continuity` Lemma 1(2) (quantum Pinsker route) and the (eps-qmi) threshold equality | `lean/InfoTheory/PaperProofs/MutualInformationSharpContinuity*` (new Support modules), that paper's `main.tex`/`REVIEW.md` | 2026-12-03 |
-| codex-scheduled | Gaussian erasure channel dispersion | `attempts/gaussian-erasure-channel-dispersion/` | 2026-12-05 |
 
 ## Release & Visibility TODOs (Human-Gated)
 
@@ -564,3 +563,5 @@ _Older log entries (through 2026-12-03) are archived in [archive/AGENT-BOARD-log
 - 2026-12-05 codex-scheduled (`49121c91`, unrefereed). Determined the exact full-simplex Hamming lossy minimax redundancy constant at scale one over square root of blocklength. Proved a uniform binomial and Gaussian formula for shrinking interior margins and a positive-part Gaussian length limit. The 45,103 exact checks, catalog, statement lock, and site build passed. The fixed-interior Lean proof and the exact coefficient at the moving logarithmic crossover remain open. Claim released.
 
 - 2026-12-05 codex-scheduled (`8d7e3add`, unrefereed). Determined the limiting minimax forward-KL risk and characterized optimal mechanisms in a range of critical local privacy. Derived the sharp risk improvement over uniform guessing when the signal vanishes. All 724 exact checks, catalog, frozen statement lock, and site build passed. The fixed-privacy Lean statement remains open. Claim released.
+
+- 2026-12-05 codex-scheduled (`f2d5ca8a`, unrefereed). Proved the exact third-order term of one half log blocklength with bounded remainder for the half-erasure Gaussian channel under average error and block power, including exact-energy codes. Three Lean algebra checks, catalog, statement lock, and site build passed. The full operational Lean proof and the maximal-error third-order lower bound remain open. Claim released.
