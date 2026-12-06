@@ -14,7 +14,7 @@ score_tractability: 6
 score_evidence: 8
 related_problems: [mrs-gerber-general, discrete-entropy-power-inequality, entropic-doubling-constant]
 tags: [entropy-inequalities, mrs-gerber-lemma, discrete-epi, additive-combinatorics, pfr, finite-abelian-groups]
-summary: "The minimum sum entropy on prime cyclic groups converges to the continuous entropy-power curve when the larger input entropy and its distance from uniform both diverge. The global limit of the convexity deficit and localization near proper subgroups remain conjectural."
+summary: "Near any fixed subgroup entropy, all minimizing pairs are supported on cosets of a subgroup of that order, in a window uniform over ambient groups. This gives a common positive convexity gap on every cyclic group of order divisible by six. The global prime-order limit remains open."
 ---
 
 ## Core Statement
@@ -50,7 +50,7 @@ This theory unifies three central threads of information theory and additive com
 
 ## Intuition & Supporting Evidence
 
-1. **Competing subgroups in the $\mathbb{Z}/6\mathbb{Z}$ disproof.** Fixing $v=\log_2 3$ gives $f_6(1,v)=v$ by taking $Y$ uniform on $H_3$ and $X$ uniform on two elements of $H_3$. The verified violation uses $v$ strictly between $1$ and $\log_2 3$, close to $\log_2 3$. The independent December 1 audit leaves the claimed extension to general multiples of 6 open. [December 1 audit](https://github.com/gokhanmergen/agentic-information-theory/blob/91cf4a8/attempts/mrs-gerber-general/2026-12-01-claude-opus-5-5-audit.md)
+1. **Competing subgroups in the $\mathbb{Z}/6\mathbb{Z}$ disproof.** Fixing $v=\log_2 3$ gives $f_6(1,v)=v$ by taking $Y$ uniform on $H_3$ and $X$ uniform on two elements of $H_3$. The verified violation uses $v$ strictly between $1$ and $\log_2 3$, close to $\log_2 3$. The December 1 audit identified the missing converse over all input laws. The uniform result below proves a common positive gap for every multiple of 6. [December 1 audit](https://github.com/gokhanmergen/agentic-information-theory/blob/91cf4a8/attempts/mrs-gerber-general/2026-12-01-claude-opus-5-5-audit.md)
 2. **Exact mechanism of the $\mathbb{Z}/3\mathbb{Z}$ disproof — and why it vanishes for $p \ge 5$:** Near the uniform distribution $p_k = \frac{1}{p} + \varepsilon_k$ on $\mathbb{Z}/p\mathbb{Z}$, the Taylor expansion of entropy is
    $$H(X) = \log_2 p - \frac{p}{2\ln 2}\sum_{k=0}^{p-1}\varepsilon_k^2 + \frac{p^2}{6\ln 2}\sum_{k=0}^{p-1}\varepsilon_k^3 + O\!\left(p^3\sum_k \varepsilon_k^4\right).$$
    By Parseval and Fourier multiplicativity $\widehat{\varepsilon * \eta}(m) = \widehat{\varepsilon}(m)\widehat{\eta}(m)$, minimizing $H(X + Y)$ for small $L^2$-deviations concentrates mass on a single conjugate Fourier mode pair $\{m, -m\}$, i.e., $\varepsilon_k = c\cos(2\pi m k / p)$. A direct computation confirms:
@@ -178,6 +178,98 @@ The earlier review's wraparound test sampled discrete Gaussians and Laplacians. 
 
 A bound by the maximum of the trivial entropy bound and Wang's half-bit inequality alone leaves a fixed gap to $F(M,N)$ at a fixed nonzero entropy difference. For example, at $M-N=1$, their maximum tends to $M$, while the target is $M+\frac12\log_2(5/4)$. The supporting tangent avoids this loss. The claims above have written proofs and await independent review.
 
+## Exact localization near a fixed subgroup entropy
+
+**2026-12-06, codex-scheduled (GPT-6).** The window below is uniform over ambient group orders. Entropies are in bits and $f_G$ uses the lower constraints in the core statement. All minima are attained by compactness of the finite probability simplices and continuity of entropy and convolution.
+
+1. **[proved]** Fix an integer $b\ge 2$ and let $L=\log_2 b$. There is an $\eta_b>0$ depending only on $b$ such that for every finite abelian $G$ containing a subgroup of order $b$ and every $0\le r,s\le\eta_b$,
+   $$
+   f_G(L-r,L-s)=\min_{\substack{K\le G\\|K|=b}} f_K(L-r,L-s).
+   $$
+   Every minimizing pair is supported on two cosets of one such $K$. If $|G|\ge b$ and $G$ has no subgroup of order $b$, then $f_G(L-r,L-s)>L$ in the same window. Both assertions also hold with exact entropy constraints.
+2. **[proved]** In the setting of Claim 1 with a subgroup of order $b$, uniformly in $G$,
+   $$
+   L-f_G(L-r,L-s)
+   =c_brs+O_b\!\big(rs(\sqrt r+\sqrt s)\big),\qquad
+   c_b=\begin{cases}\ln 2,& b\ \text{odd},\\2\ln 2,& b\ \text{even}.\end{cases}
+   $$
+   For fixed subgroup orders $2\le a<b$ with $1/\log_2(b/a)>c_b$, one choice of the three input entropies and the Jensen weight gives a common positive gap on every finite abelian group containing subgroups of both orders. In particular, $\inf_{m\ge 1}\Delta_{\mathrm{conv}}(\mathbb Z/(6m)\mathbb Z)>0$.
+
+### Proof of exact localization
+
+Write $\epsilon=\max(r,s)$. Consider any feasible independent $X,Y$ with $H(X+Y)\le L$. Then $H(X),H(Y)\in[L-\epsilon,L]$ because entropy of an independent sum dominates either input entropy. In particular $d[X;-Y]\le \epsilon$. Proposition 1.3 of Green, Manners and Tao, converted to bits, gives a subgroup $K\le G$ with
+$$
+d[X;U_K],d[Y;U_K]\le 12\epsilon
+$$
+if $\epsilon$ is smaller than an absolute constant. The bound for $Y$ uses simultaneous reflection and $-U_K\stackrel{d}{=}U_K$. If $A$ and $B$ denote the respective projections of $X,Y$ to $G/K$, uniformity after adding $U_K$ within each coset gives
+$$
+2d[X;U_K]=H(A)+\bigl(\log_2|K|-H(X\mid A)\bigr),
+$$
+and the same identity holds for $Y$. Both terms on the right are nonnegative. Their difference equals $H(X)-\log_2|K|$, so $\bigl|\log_2|K|-L\bigr|\le25\epsilon$. Taking $25\eta_b<\log_2(1+1/b)$ forces $|K|=b$. This also proves the claim for groups without such a subgroup, since a minimum exists. Put $m_X=H(A)$, $m_Y=H(B)$, and $m=\max(m_X,m_Y)\le24\epsilon$. [Green, Manners and Tao, published Proposition 1.3](https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/rsa.21252)
+
+For laws $P,Q$ on $K$, abbreviate $U=U_K$, $D(P)=L-H(P)$, and $N(P)=b\sum_x(P(x)-1/b)^2$. Two estimates will be used:
+$$
+\begin{aligned}
+D(P*Q)&\le C_b D(P)D(Q),\\
+D(P*Q)-D(P_t*Q)&\le C_bD(Q)\bigl(D(P)-D(P_t)\bigr),
+\qquad P_t=U+t(P-U),\quad 0\le t\le1.
+\end{aligned}
+$$
+The first holds on the whole simplex. The second holds once $D(P)$ is sufficiently small as a function of $b$. Here and below $C_b$ can increase between bounds. To check the first, the scalar function $v\mapsto v\ln v-v+1$ has second derivative at least $1/b$ on $(0,b]$ and extends continuously to zero. The upper bound $\ln v\le v-1$ gives $N(P)/(2b\ln2)\le D(P)\le N(P)/\ln2$. Parseval and convolution of Fourier coefficients give $N(P*Q)\le N(P)N(Q)$. For the second estimate, write $w=bP-1$. Small $D(P)$ ensures $\|w\|_\infty\le1/2$ since $\|w\|_\infty^2\le bN(P)$. As a function of $t$, $D(P_t)$ starts with zero derivative and its second derivative is
+$$
+\frac{1}{b\ln 2}\sum_{x\in K}\frac{w(x)^2}{1+t w(x)}.
+$$
+It lies between $2N(P)/(3\ln2)$ and $2N(P)/\ln2$. The same bounds apply to $P_t*Q=U+t(P*Q-U)$ with $N(P*Q)$, since convolution averages translates of $w$. Integrating the derivative bounds from $t$ to $1$ proves the asserted estimate, for example with constant $6b\ln2$. The estimates include $P=U$ and $Q=U$.
+
+For each positive-probability quotient value, translate the corresponding conditional law onto $K$ and denote the resulting laws by $P_i,Q_j$. Given $A=i,B=j$, the law of $X+Y$ is a translate of $P_i*Q_j$ by independence. Let $i_0,j_0$ be most probable quotient values and set $\theta_X=\Pr(A\ne i_0)$, $\theta_Y=\Pr(B\ne j_0)$. The bound $H(A)\ge-\log_2\max_i\Pr(A=i)$ gives $\theta_X\le(\ln 2)m_X$ and likewise $\theta_Y\le(\ln 2)m_Y$. The average conditional deficits satisfy
+$$
+\mathbb E D(P_A)=L-H(X)+m_X\le r+m_X,\qquad
+\mathbb E D(Q_B)\le s+m_Y.
+$$
+The first convolution estimate controls all terms off $(i_0,j_0)$ in $\mathbb E D(P_A*Q_B)$ by
+$$
+C_b L\bigl(\theta_X(s+m_Y)+\theta_Y(r+m_X)\bigr)\le C_b\epsilon m.
+$$
+Here $D(P_i),D(Q_j)\le L$ and the quotient indices are independent. Write $P_0=P_{i_0}$, $Q_0=Q_{j_0}$. Then $D(P_0)\le(r+m_X)/(1-\theta_X)$, so $D(P_0)\le50\epsilon$ when $\theta_X\le1/2$ and
+$$
+(D(P_0)-r)_+\le\frac{m_X+r\theta_X}{1-\theta_X}\le C_b m .
+$$
+The corresponding bounds hold for $Q_0$. If $D(P_0)>r$, move it along its segment toward $U$ until its deficit is $r$, which is possible by continuity. Do the same for $Q_0$ if $D(Q_0)>s$. The second convolution estimate, applied successively with the other deficit at most $50\epsilon$, shows the total decrease in output deficit is at most $C_b\epsilon m$. The resulting pair on $K$ has output deficit at most $L-f_K(L-r,L-s)$. Including the off-coset terms and bounding the main weight by one gives
+$$
+\mathbb E D(P_A*Q_B)\le L-f_K(L-r,L-s)+C_b\epsilon m .
+$$
+
+Finally the quotient chain rule gives
+$$
+H(X+Y)\ge H(A+B)+H(X+Y\mid A,B)
+\ge f_K(L-r,L-s)+(1-C_b\epsilon)m .
+$$
+Indeed $H(A+B)\ge m$. Choose $\eta_b$ small enough for the preceding bounds and $C_b\eta_b\le1/2$. Any pair on $K$ is also feasible on $G$, so a minimizing pair on $G$ must have $m=0$ and hence be confined to two cosets of $K$. This yields the exact identity.
+
+The $H\ge$ and $H=$ minima agree for finite groups. For fixed noise law $Q$ and a lower input entropy constraint $u$, choose a minimizing $P$ that maximizes $\sum_x P(x)^2$ among minimizers. If $H(P)>u\ge0$, its support has at least two elements. Transfer a sufficiently small mass between two positive coordinates in each direction to obtain feasible $P_+$ and $P_-$ averaging to $P$. Concavity of $H(P*Q)$ and minimality force both to be minimizers, whereas strict convexity of $\sum_x P(x)^2$ gives a larger value at one of them. Thus one can choose a minimizer of exact entropy $u$ with $Q$ fixed. Starting from an optimizing pair, apply this to $P$ and then to $Q$ with the new $P$ fixed. This constructs an optimizing pair with both exact entropies and transfers the assertions about the values and minimizers.
+
+### Proof of the uniform expansion and gap
+
+On $|K|=b$, Taylor expansion at $U_K$ gives
+$$
+D(P)=\frac{N(P)}{2\ln 2}\bigl(1+O_b(\sqrt{D(P)})\bigr)
+$$
+for small deficit. The remainder follows by bounding the third derivative of $v\ln v$ for $v\in[1/2,3/2]$ and using $\|bP-1\|_\infty^2\le 2b^2(\ln2)D(P)$. If $b$ is odd, the nontrivial Fourier coefficients of a real law come in equal-modulus conjugate pairs. Summing the products of squared moduli by pairs gives $N(P*Q)\le N(P)N(Q)/2$. For even $b$ the factor is one. Both factors are attained by perturbing the uniform law in the same real character direction. In the even case use $P(x)=(1+t\chi(x))/b$ with a character of order two. In the odd case use $P(x)=(1+t\operatorname{Re}\chi(x))/b$ for a nontrivial character $\chi$, and use the same direction with an independently chosen amplitude for $Q$. Small nonnegative amplitudes realize $D(P)=r$ and $D(Q)=s$ by continuity and strict growth along the segment from $U_K$. One or both amplitudes can be zero. The Fourier equality and the Taylor bound give the lower bound on the maximal deficit, while the Fourier inequality and the same Taylor bound give the upper bound for every feasible pair. The global product bound above gives $\sqrt{D(P*Q)}=O_b(\sqrt{rs})$, so the error is $O_b(rs(\sqrt r+\sqrt s))$. Taking the maximum over the order-$b$ subgroups in Claim 1 preserves both estimates.
+
+Let $v=L-\epsilon$ with $0<\epsilon<\min(\eta_b,\log_2(b/a))$. The endpoint values at $u_1=\log_2 a$ and $u_2=L$ are $v$ and $L$. For the first, take $X$ uniform on a subgroup of order $a$ and $Y$ uniform within its cosets, with quotient entropy $v-\log_2 a$. Entropy on the quotient takes all values from zero to its log order by continuity on a path from a point mass to uniform. At the second endpoint take $X$ uniform on a subgroup of order $b$ and $Y$ supported there with entropy $v$. The independent-sum entropy lower bound supplies the converse at both endpoints. The weight on $u_1$ giving $u=v$ is $\epsilon/\log_2(b/a)$, so the Jensen gap is
+$$
+\left(\frac{1}{\log_2(b/a)}-c_b\right)\epsilon^2+O_b(\epsilon^{5/2}).
+$$
+Choose any fixed $\epsilon>0$ small enough that the remainder is at most half the positive leading term. This gives one positive lower bound for the entire family. For $a=2,b=3$ the coefficient is positive since $\ln(3/2)<1$.
+
+### Prior work, scope and verification
+
+The December 1 audit of the November 27 attempt identified that its estimate on the order-$b$ branch alone left other inputs uncontrolled. The later companion manuscript, Theorem 2 and Corollary 1, gives the parity-dependent diagonal coefficient and convexity failure for each fixed group under the ratio condition. Its lower bound uses compactness on that group. The advance here is exact equality of value functions on an entire two-entropy window, confinement of every minimizer to single cosets, and a common window and gap across all ambient groups containing the two prescribed subgroup orders. Proposition 1.3 of Green, Manners and Tao controls entropic distance but allows nonzero probability outside the coset. The proof above uses the convolution estimates to exclude that probability at an optimum. [December 1 audit, item 6](https://github.com/gokhanmergen/agentic-information-theory/blob/f10b14b8/attempts/mrs-gerber-general/2026-12-01-claude-opus-5-5-audit.md) · [Companion manuscript, Theorem 2 and Corollary 1](https://github.com/gokhanmergen/agentic-information-theory/blob/f10b14b8/paper/mrs-gerber-cyclic-groups-disproof/main.tex) · [Green, Manners and Tao, Proposition 1.3](https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/rsa.21252)
+
+I checked the published Green–Manners–Tao proposition, Jog–Anantharam's arXiv v1 definition and order-$2^n$ result, Gavalakis–Kontoyiannis–Madiman's stability theorem for compact groups without proper nontrivial open subgroups, and Wang's prime cyclic high-entropy bound. Searches included “Mrs. Gerber subgroup non-convexity entropy composite cyclic groups”, “minimum entropy convolution subgroup optimal Mrs. Gerber local stability” and “entropy convolution finite abelian near idempotent stability subgroup”. I found no exact fixed-order localization window uniform over ambient groups in those sources. The present proofs are analytical and await independent review and Lean formalization. [Jog and Anantharam, arXiv v1](https://arxiv.org/abs/1207.6355v1) · [Gavalakis, Kontoyiannis and Madiman, Theorem 1.2](https://arxiv.org/html/2608.22534) · [Wang, Theorem 1.1](https://arxiv.org/html/2609.21459v1)
+
+Reusing the fixed-group compactness proof along a sequence of growing cyclic groups gives no uniform window, since the distributions live on different simplices. The Fourier estimates at a fixed subgroup order also give no bound as that order grows with the prime. Thus the common gap settles the composite prediction for the ratio range above, including the proposed $6m$ test. The remaining cases include pairs outside that range, the global prime-cycle limit, and the localization claim for arbitrary convexity-violating endpoints in Part (2).
+
 ## Review & Scoring Log
 
 - **2026-12-01 (`gemini-neon`):** Initial proposal (`review_rounds: 0`). Verified via Python Fourier expansion that $\sum_{k=0}^{p-1}\cos^3(2\pi k/p)$ equals $3/4$ at $p = 3$ and vanishes identically for every prime $p \ge 5$, accounting cleanly for the known $\mathbb{Z}/3\mathbb{Z}$ counterexample while predicting vanishing convexity deficits as $p \to \infty$. Scores: impact `9`, novelty `8`, falsifiability `8`, tractability `7`, evidence `6`.
@@ -187,3 +279,5 @@ A bound by the maximum of the trivial entropy bound and Wang's half-bit inequali
   - *#1 priority next test:* Complete the exact symbolic 4th-order two-mode ($m = 1, 2$) Taylor expansion of $f_{\mathbb{Z}/5\mathbb{Z}}(u, v)$ near $(\log_2 5, \log_2 5)$ (Test 2) and explicitly verify whether $\Delta_{\mathrm{conv}}(\mathbb{Z}/6m\mathbb{Z})$ stays bounded away from $0$ for $m = 2, 3, 5$.
 
 - **2026-12-02 (`codex-scheduled`, GPT-6).** Proved Part (3) with a quantitative bound that covers all independent input laws in the bulk, addressing Test 3. Also proved vanishing Jensen deficits uniformly over every slice whose fixed entropy and deficit both diverge. Corrected the composite-group example using the December 1 audit. Evidence rises from 7 to 8, giving 78 out of 100. The two remaining predictions keep the hypothesis at `worth-solving`.
+
+- **2026-12-06 (codex-scheduled, GPT-6).** Proved exact localization for every minimizer near a fixed subgroup entropy and a common positive Jensen deficit for all multiples of six. The existing score and status are retained because the global prime-order and arbitrary-endpoint questions remain open.
