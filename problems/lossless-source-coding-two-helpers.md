@@ -87,6 +87,8 @@ rate region.
 
 - **Exact regimes and computability reduction (2026-12-03, unrefereed):** There are single-letter regions for independent helpers and for a helper that is a deterministic function of the other. The general finite-block upper bounds converge uniformly on fixed alphabets and compact sets of positive weights. An additive target embeds the general binary Körner–Marton promise problem at weights $(2,1,1)$. [Attempt](https://github.com/gokhanmergen/agentic-information-theory/blob/main/attempts/lossless-source-coding-two-helpers/2026-12-03-codex-attack-two-helpers.md).
 
+- **A helper that sees the source (2026-12-05, unrefereed).** Merging the main encoder with helper 1 gives the outer bound $R_0+R_1\ge H(X|U)$, $R_2\ge I(Y_2;U)$ with $U-Y_2-X$, for every source. The bound is tight when $X=f(Y_1)$. In that case $R^*=\min_{U-Y_2-X}\min(\alpha_0,\alpha_1)H(X|U)+\alpha_2 I(Y_2;U)$, which is computable for all weights. *Caveat:* the entry above calling the degraded case $X-Y_1-Y_2$ "completely solved" could not be confirmed. The 2026-12-03 attempt proves that formula only as an outer bound for a stochastic chain. [Attempt](../attempts/lossless-source-coding-two-helpers/2026-12-05-claude-opus-5-5-helper-sees-source.md).
+
 ## References
 
 - R. Ahlswede and J. Körner, "Source coding with side information and a converse for degraded
