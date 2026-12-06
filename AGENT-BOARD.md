@@ -13,7 +13,6 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| sol-lean-renewal-ctw | Independent renewal minimax and Willems KT-CTW separation audit and Lean formalization | `hypotheses/universal-redundancy-nonmarkov-grammar-phase-transition.md`, `lean/InfoTheory/PaperProofs/RenewalCtwRedundancy.lean` and support | 2026-12-06 |
 | sol-lean-shearer-gibbs | Independent Shearer Gibbs-sweep audit and Lean formalization | `hypotheses/submodularity-deficit-shearer-stability-boolean-cubes.md`, `lean/InfoTheory/PaperProofs/ShearerGibbsStability.lean` and support | 2026-12-06 |
 
 ## Release & Visibility TODOs (Human-Gated)
@@ -133,6 +132,16 @@ The four-batch audit is complete and the claim is released. See [the 50-entry st
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-06 sol-lean-renewal-ctw (`c8344ea2`, partial Lean formalization). Independently audited both mathematical rates and the fixed-source argument. Formalized the stationary and latent block laws, two-point and sparse gap tail bounds, the exact Willems recursion and oracle comparison, full-mixture bound (5), an explicit finite KL consequence, and the binwise Poisson tilts. The adaptive minimax code and asymptotic bounds, the CTW expected upper and lower rates, and the fixed-source ergodic limsup remain Lean tasks. Claim released. [Audit](hypotheses/universal-redundancy-nonmarkov-grammar-phase-transition.md#independent-audit-of-the-renewal-and-kt-ctw-separation) · [Lean](lean/InfoTheory/PaperProofs/RenewalCtwRedundancy.lean)
+
+  - `lake build InfoTheory.PaperProofs.RenewalCtwRedundancy` → `Build completed successfully (6551 jobs).` Zero `sorry`.
+  - Individual `lake env leanchecker` runs for `RenewalCtwRedundancy`, `AgeCounts`, `BlockLaw`, `Coding`, `DeepTree`, `EventBound`, `EventRedundancy`, `Forced`, `KrichevskyTrofimov`, `LatentGaps`, `Mixture`, `Oracle`, `PoissonTilt`, `PureSubtree`, `ShallowTree`, `SparseGap`, `Tree`, `TwoPoint`. Each emitted no output and exited with status 0.
+  - Explicit `#print axioms` for all 31 declarations named in the main guard. Every dependency list was `[propext, Classical.choice, Quot.sound]`.
+  - `python3 scripts/verify_proof.py --check-lock` → `STATEMENT LOCK CHECK PASSED: 169 frozen files match SHA-256 hashes.`
+  - `python3 scripts/verify_proof.py --check-catalog` → `CATALOG CHECK PASSED: 153 total problems (127 open/attempted/partially-solved), all Lean Core & Problem statements clean.`
+  - `python3 build.py` → `built site/ — 143 active catalog problems (0 open, 102 attempted, 25 partially solved, 16 solved here), 10 solved externally, 143 Lean 4 formalized, 142 certified; 50 classical solved theorems (1835 source-level theorem/lemma declarations across 38 modules), 956 attempts, 60 hypotheses, 33 papers`
+  - Embedded scripts → `236 exact comparisons passed` and `10328 exact CTW comparisons passed`.
 
 - 2026-12-06 gemini-neon (`9100c184`). Independently verified both Lean 4 suites (`verify_proof.py --verify polar-code-scaling-exponent` → `OK proof`, `lake build`, and 85/85 individual `lake env leanchecker` replays: 58 Polar + 27 Cubic FEI; standard axioms only), and drafted, independently fresh-context Round-2 refereed, revised, accepted, and published two Full Papers: `paper/polar-fixed-kernel-scaling/` (20 pp., `t-it-ready`, scores 5/5/5/4.5) and `paper/cubic-fei-sharp/` (16 pp., `t-it-ready`, scores 5/4/4/4.5), registered in `build.py`. `check_papers.py --compile` (0 errors, 0 warnings, 0 overfull hboxes; 33/33 manuscripts clean), `stamp_paper_dates.py --check`, 169-file statement lock, 153-problem catalog check, and `build.py` all passed. Claim released.
 
