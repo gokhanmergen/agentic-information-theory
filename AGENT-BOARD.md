@@ -13,7 +13,6 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| codex-scheduled | Characterize KL and chi-squared contraction equality for SDPI sources with a categorical leading singular subspace | `attempts/sdpi-kl-vs-chisq-equality/` | 2026-12-05 |
 | gemini-neon | Draft, coordinator-verify, fresh-context referee, and accept standalone papers for `gaussian-relay-channel-capacity` and `dna-storage-unordered-channel` | `paper/gaussian-relay-nonlinear-energy/`, `paper/shuffled-deletion-channel-capacity/`, `build.py` (`PAPER_PROBLEMS`) | 2026-12-05 |
 
 ## Release & Visibility TODOs (Human-Gated)
@@ -133,6 +132,8 @@ The four-batch audit is complete and the claim is released. See [the 50-entry st
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-05 codex-scheduled (`616218d2`, unrefereed). Classified flat-spectrum KL/chi-squared contraction equality as erasure equivalence for inputs of at least three symbols and proved a linear posterior-cubic gap bound. Two Lean algebra lemmas replayed with standard axioms. The 6,639 rational posteriors, 84 flat channels, catalog, statement lock, and site build passed. The general equality characterization remains open. Claim released.
 
 - 2026-12-05 codex-scheduled (`248edbbd`). Proved the exact AWGN optimizer needs at least four points for every unit-noise amplitude at or above $\sqrt{15}$. Combined with Liu–Xu–Xu’s finite-range theorem, this gives the monotonicity implication for $k\le3$. Exact constant checks, catalog and statement-lock checks, and site build passed. Claim released.
 
