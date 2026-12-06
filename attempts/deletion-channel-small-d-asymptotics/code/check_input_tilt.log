@@ -1,0 +1,6 @@
+n=3: R_n'(0) = -1 + abar/n = -0.270426;  max|P'_est - P'_pred| / max|P'_pred| = 1.73e-06
+n=4: R_n'(0) = -1 + abar/n = -0.140320;  max|P'_est - P'_pred| / max|P'_pred| = 2.95e-06
+n=5: R_n'(0) = -1 + abar/n = -0.057699;  max|P'_est - P'_pred| / max|P'_pred| = 5.75e-06
+n=6: R_n'(0) = -1 + abar/n = -0.001106;  max|P'_est - P'_pred| / max|P'_pred| = 1.07e-05
+n=7: R_n'(0) = -1 + abar/n = +0.039857;  max|P'_est - P'_pred| / max|P'_pred| = 1.85e-05
+n=8: R_n'(0) = -1 + abar/n = +0.070782;  max|P'_est - P'_pred| / max|P'_pred| = 2.96e-05
