@@ -1,0 +1,24 @@
+p=5 c=3 k=5: up to 1 distinct points: 1 orbit requests, 0 fail, 0 unknown
+p=5 c=3 k=5: up to 2 distinct points: 13 orbit requests, 0 fail, 0 unknown
+p=5 c=3 k=5: up to 3 distinct points: 157 orbit requests, 0 fail, 0 unknown
+p=5 c=3 k=5: up to 4 distinct points: 663 orbit requests, 0 fail, 0 unknown
+p=5 c=3 k=5: up to 5 distinct points: 1215 orbit requests, 0 fail, 0 unknown
+p=7 c=3 k=5: up to 1 distinct points: 1 orbit requests, 0 fail, 0 unknown
+p=7 c=3 k=5: up to 2 distinct points: 17 orbit requests, 0 fail, 0 unknown
+p=7 c=3 k=5: up to 3 distinct points: 401 orbit requests, 0 fail, 0 unknown
+p=7 c=3 k=5: up to 4 distinct points: 3289 orbit requests, 0 fail, 0 unknown
+p=7 c=3 k=5: up to 5 distinct points: 9821 orbit requests, 0 fail, 0 unknown
+p=5 c=4 k=6: up to 1 distinct points: 1 orbit requests, 0 fail, 0 unknown
+p=5 c=4 k=6: up to 2 distinct points: 19 orbit requests, 0 fail, 0 unknown
+p=5 c=4 k=6: up to 3 distinct points: 255 orbit requests, 0 fail, 0 unknown
+p=5 c=4 k=6: up to 4 distinct points: 1553 orbit requests, 0 fail, 0 unknown
+p=5 c=4 k=6: up to 5 distinct points: 4229 orbit requests, 0 fail, 0 unknown
+p=5 c=4 k=6: up to 6 distinct points: 6055 orbit requests, 0 fail, 0 unknown
+p=7 c=4 k=6: up to 1 distinct points: 1 orbit requests, 0 fail, 0 unknown
+p=7 c=4 k=6: up to 2 distinct points: 25 orbit requests, 0 fail, 0 unknown
+p=7 c=4 k=6: up to 3 distinct points: 665 orbit requests, 0 fail, 0 unknown
+p=7 c=4 k=6: up to 4 distinct points: 7969 orbit requests, 0 fail, 0 unknown
+p=11 c=4 k=6: up to 1 distinct points: 1 orbit requests, 0 fail, 0 unknown
+  UNKNOWN [((0, 0), 3), ((1, 3), 3)]
+  UNKNOWN [((0, 0), 3), ((1, 4), 3)]
+  UNKNOWN [((0, 0), 3), ((1, 5), 3)]

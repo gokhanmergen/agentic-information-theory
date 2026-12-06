@@ -66,6 +66,13 @@ Determining the exact optimal redundancy $r_B(n, k)$ as a function of $n$ and $k
   - Vardy and Yaakobi (2016) and Asi and Yaakobi (2019) constructed primitive multiset batch codes via multiplicity codes, Reed–Muller codes, and array/graph constructions achieving $r_B(n, k) = O(\sqrt{n} \log n)$ for every constant $k$, and $r_B(n, n^\varepsilon) = o(n)$ for every $\varepsilon < 1/2$ (contrasting with PIR codes, which achieve $r_{\mathrm{PIR}}(n, n^\varepsilon) = o(n)$ for all $\varepsilon < 1$).
   - Polyanskii and Vorobyev (2019) and Hollmann–Khathuria–Kuzmin–Skachek studied constructions via combinatorial designs and incidence geometries, narrowing constants without yet proving $r_B(n, k) = O_k(\sqrt{n})$ for general constant $k \ge 5$.
 
+- **Planar line arrays for $k=6$ (2026-12-06, exact SAT, unrefereed).** Data on $\mathrm{AG}(2,p)$ with XOR parities of all lines in $c$ directions plus a global parity (redundancy $cp+1$):
+  - with $c=4$ it is a 6-batch code at $p=5$, checked for every request;
+  - with $c=4$ it is **not** a 6-batch code at $p=11$ or $p=13$: a 3+3 request across a non-stored direction is UNSAT;
+  - with $c=5$ that request becomes servable at $p=11$, leaving $5p+1$ as the live $O(\sqrt n)$ candidate for $k=6$.
+
+  [Attempt](../attempts/batch-codes-optimal-redundancy/2026-12-06-claude-opus-5-5-plane-line-arrays.md).
+
 ## Formal statement and certificate
 
 - **Adversarial check (2026-11-27): Statement is faithful and open.** `minBatchRedundancy n k`
