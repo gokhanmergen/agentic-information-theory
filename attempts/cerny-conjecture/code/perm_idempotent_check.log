@@ -1,0 +1,14 @@
+n=2 idempotents=1: 4 automata (4 synchronizing); max reset threshold 1 (Cerny bound 1) OK; attained 4 times
+n=2 idempotents=2: 2 automata (2 synchronizing); max reset threshold 1 (Cerny bound 1) OK; attained 2 times
+n=3 idempotents=1: 18 automata (8 synchronizing); max reset threshold 4 (Cerny bound 4) OK; attained 3 times
+n=3 idempotents=2: 45 automata (37 synchronizing); max reset threshold 3 (Cerny bound 4) OK; attained 10 times
+n=4 idempotents=1: 60 automata (11 synchronizing); max reset threshold 9 (Cerny bound 9) OK; attained 4 times
+n=4 idempotents=2: 330 automata (148 synchronizing); max reset threshold 6 (Cerny bound 9) OK; attained 4 times
+n=5 idempotents=1: 140 automata (24 synchronizing); max reset threshold 16 (Cerny bound 16) OK; attained 5 times
+n=5 idempotents=2: 1330 automata (426 synchronizing); max reset threshold 12 (Cerny bound 16) OK; attained 5 times
+n=6 idempotents=1: 330 automata (17 synchronizing); max reset threshold 25 (Cerny bound 25) OK; attained 6 times
+n=6 idempotents=2: 4785 automata (947 synchronizing); max reset threshold 17 (Cerny bound 25) OK; attained 25 times
+n=7 idempotents=1: 630 automata (48 synchronizing); max reset threshold 36 (Cerny bound 36) OK; attained 7 times
+n=7 idempotents=2: 12915 automata (1985 synchronizing); max reset threshold 30 (Cerny bound 36) OK; attained 7 times
+n=8 idempotents=1: 1232 automata (39 synchronizing); max reset threshold 49 (Cerny bound 49) OK; attained 8 times
+n=8 idempotents=2: 33880 automata (3433 synchronizing); max reset threshold 37 (Cerny bound 49) OK; attained 49 times
