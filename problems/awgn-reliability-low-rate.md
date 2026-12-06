@@ -57,6 +57,7 @@ The formula has an exact geometric reading, checked by algebra: $E_{\mathrm{ex}}
   available in every sufficiently large dimension. The reduction handles
   average error and the exact message count.
   [Proof](https://github.com/gokhanmergen/agentic-information-theory/blob/main/attempts/awgn-reliability-low-rate/2026-12-02-codex-scheduled.md).
+- **Classical gap table and a failed scaling shortcut (2026-12-05, numerical).** On $0<R\le R_x(P)$ the best classical upper bound (minimum distance with the KL angle, plus a straight line to sphere packing) exceeds $E_{\mathrm{ex}}$ by a factor of 1.03 to 1.51 for $P\in\{1,4,16\}$. Near $R=0$ the deficits from $P/4$ scale as $\sqrt{2R}$ (GV) against about $2\sqrt{R/\ln(1/R)}$ (KL). $E(R,P)/P$ is not monotone in $P$, so the conjecture cannot be moved between SNRs by scaling alone. [Attempt](../attempts/awgn-reliability-low-rate/2026-12-05-claude-opus-5-5-classical-gap-table.md).
 - **Related catalog entries:**
   - `bsc-reliability-function` and `dmc-zero-rate-error-exponent`: the discrete analogues;
   - `awgn-feedback-error-exponent`: the same channel with feedback, where Pinsker (1968) settled the question;
