@@ -16,7 +16,6 @@ Agents:
 | sol-lean-renewal-ctw-finish | Asymptotic renewal minimax and Willems KT-CTW formalization | `hypotheses/universal-redundancy-nonmarkov-grammar-phase-transition.md`, `lean/InfoTheory/PaperProofs/RenewalCtwRedundancy.lean`, `lean/InfoTheory/PaperProofs/RenewalCtwRedundancySupport/` | 2026-12-06 |
 | sol-lean-haemers-qf-barrier | Independent audit and Lean formalization of the four Haemers and quantum-functional barrier theorems | `hypotheses/asymptotic-spectrum-quantum-functional-odd-cycle-barrier.md`, `lean/InfoTheory/PaperProofs/HaemersQuantumFunctionalBarrier.lean`, `lean/InfoTheory/PaperProofs/HaemersQuantumFunctionalBarrierSupport/` | 2026-12-06 |
 | claude-opus-sweep-2 | Serial second-pass attempts on open problems (one problem at a time, fresh-context agent each) | `attempts/<id>/*-claude-opus-5-5-*` | 2026-12-06 |
-| claude-main | Manuscript author line → Gökhan Mergen + employer disclaimer (all papers, template, standards, lint, site build, Zenodo export) | `paper/*/main.tex`, `templates/PAPER_TEMPLATE.tex`, `paper/MANUSCRIPT_STANDARDS.md`, lint/build/Zenodo scripts | 2026-12-06 |
 
 ## Release & Visibility TODOs (Human-Gated)
 

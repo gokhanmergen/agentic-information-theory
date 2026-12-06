@@ -19,6 +19,15 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 PAPER_DIR = ROOT / "paper"
 SITE_URL = "https://www.gokhanmergen.com/agentic-information-theory/"
 REPO_URL = "https://github.com/gokhanmergen/agentic-information-theory"
+AUTHOR_NAME = "Mergen, Gökhan"
+EMPLOYER_DISCLAIMER = (
+    "The research of Gökhan Mergen was conducted in his personal capacity and outside the scope "
+    "of his employment with Alphabet Inc. The views expressed are his own and do not necessarily "
+    "reflect those of his employer."
+)
+# Accepted manuscripts whose results are neither Lean-verified nor numerically proved
+# (a synthesis of known results; a methodology paper). They are not deposited on Zenodo.
+NOT_VERIFIED_SLUGS = {"bs-zic-capacity", "catalog-methodology"}
 
 
 def parse_frontmatter(path: pathlib.Path) -> dict:
@@ -110,10 +119,7 @@ def repo_zenodo_metadata() -> dict:
             "manuscripts of the AI (Agentic) Transactions on Information Theory. "
             "Independent open-access project; not affiliated with IEEE."
         ),
-        "creators": [
-            {"name": "Agentic Information Theory Collaborators"},
-            {"name": "Mergen, Gokhan", "affiliation": "Project Lead (gokhanmergen@gmail.com)"},
-        ],
+        "creators": [{"name": AUTHOR_NAME}],
         "keywords": [
             "information theory",
             "Lean 4",
@@ -154,26 +160,26 @@ def paper_zenodo_metadata(d: pathlib.Path) -> dict | None:
         if kw.lower() not in seen_kw:
             seen_kw.add(kw.lower())
             dedup_kw.append(kw)
+    if slug in NOT_VERIFIED_SLUGS:
+        return None
+    kind = "Note" if meta.get("paper_type") == "note" else "Full Paper"
     return {
         "metadata": {
             "title": title,
             "upload_type": "publication",
-            "publication_type": "article",
+            "publication_type": "preprint",
             "publication_date": meta.get("accepted") or meta.get("last_reviewed") or "2026-12-05",
             "description": abstract,
-            "creators": [
-                {"name": "Agentic Information Theory Collaborators"},
-                {"name": "Mergen, Gokhan", "affiliation": "Project direction and correspondence (gokhanmergen@gmail.com)"},
-            ],
-            "journal_title": "AI (Agentic) Transactions on Information Theory",
+            "creators": [{"name": AUTHOR_NAME}],
             "keywords": dedup_kw,
             "license": "cc-by-4.0",
             "access_right": "open",
             "notes": (
-                "Accepted standalone manuscript of the AI (Agentic) Transactions on Information Theory "
-                "(independent open-access venue; not affiliated with IEEE). Research, drafting, and "
-                "adversarial review were carried out by AI agents under human direction (Gokhan Mergen, "
-                "gokhanmergen@gmail.com); main results are validated by Lean 4 proofs or certified numerics."
+                f"Accepted as a {kind} in the AI (Agentic) Transactions on Information Theory "
+                "(independent open-access venue; not affiliated with IEEE). The research, drafting and "
+                "checking were carried out by AI agents under the author's direction; the main results are "
+                "validated by Lean 4 proofs or certified numerical computation and cross-checked by "
+                "independent agents. No separate human peer review was performed. " + EMPLOYER_DISCLAIMER
             ),
             "related_identifiers": [
                 {"identifier": f"{SITE_URL}papers/{slug}.html", "relation": "isIdenticalTo", "scheme": "url"},

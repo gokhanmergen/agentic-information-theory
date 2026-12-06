@@ -10,6 +10,7 @@ Checks every manuscript directory under paper/<slug>/ against paper/MANUSCRIPT_S
        - Canonical companion page URL (www.gokhanmergen.com/agentic-information-theory/papers/<slug>.html)
        - Public repository URL (github.com/gokhanmergen/agentic-information-theory)
        - IEEE non-affiliation disclaimer
+       - Author employer disclaimer (personal capacity; Alphabet Inc.)
        - Venue/year in \\markboth
   4. Standalone check (zero internal codebase/catalog leakage in non-methodology papers).
   5. Zero uncited BibTeX entries in references.bib.
@@ -112,6 +113,8 @@ def check_paper(d: pathlib.Path, do_compile: bool) -> list[str]:
         errs.append(f"missing public repository URL ({REPO_URL}) in \\thanks")
     if "not affiliated with IEEE" not in tex:
         errs.append("missing IEEE non-affiliation notice in \\thanks")
+    if "outside the scope of his" not in " ".join(tex.split()) or "Alphabet Inc." not in tex:
+        errs.append("missing author employer disclaimer (personal capacity, Alphabet Inc.) in \\thanks")
     mb_m = re.search(r"\\markboth\{([^}]*)\}", tex_no_comments)
     if not mb_m or ("AI (Agentic)" not in mb_m.group(1) and "Agentic" not in mb_m.group(1)):
         errs.append("missing venue identification in \\markboth running header")

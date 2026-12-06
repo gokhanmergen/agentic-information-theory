@@ -933,7 +933,16 @@ def make_filter_js(noun="problems", default_sort="updated", default_status="all"
 
 
 SITE_URL = "https://www.gokhanmergen.com/agentic-information-theory/"
-CONTACT_NAME = "Gokhan Mergen"
+CONTACT_NAME = "Gökhan Mergen"
+# Sole listed author of every accepted manuscript (AI agents carried out the work under his direction).
+PAPER_AUTHOR = "Gökhan Mergen"
+PAPER_AUTHOR_IEEE = "G. Mergen"
+PAPER_AUTHOR_BIB = "Mergen, G{\\\"o}khan"
+EMPLOYER_DISCLAIMER = (
+    "The research of Gökhan Mergen was conducted in his personal capacity and outside the scope "
+    "of his employment with Alphabet Inc. The views expressed are his own and do not necessarily "
+    "reflect those of his employer."
+)
 CONTACT_EMAIL = "gokhanmergen@gmail.com"
 ERROR_ISSUE_URL = f"{REPO_URL}/issues/new?template=error-report.yml"
 SOCIAL_IMAGE = SITE_URL + "img/social-card.jpg"
@@ -1638,10 +1647,10 @@ def cite_html(pp, open_=False):
     kind = "note" if pp.get("paper_type") == "note" else "full paper"
     has_lean = bool(_paper_lean_modules(pp.get("review_body", "")))
     note_suffix = "; results verified in Lean~4" if has_lean else ""
-    text = (f'Agentic Information Theory Collaborators, “{plain},” {VENUE_ABBR}, '
+    text = (f'{PAPER_AUTHOR_IEEE}, “{plain},” {VENUE_ABBR}, '
             f'accepted as a {kind} {_MON_ABBR[d.month - 1]} {d.day}, {d.year}. [Online]. Available: {url}')
     bib = (f"@article{{{key},\n"
-           f"  author  = {{{{Agentic Information Theory Collaborators}}}},\n"
+           f"  author  = {{{PAPER_AUTHOR_BIB}}},\n"
            f"  title   = {{{{{pp['title_tex']}}}}},\n"
            f"  journal = {{{VENUE_FULL}}},\n"
            f"  year    = {{{d.year}}},\n"
@@ -1690,7 +1699,7 @@ def _scholar_meta_head(pp):
 
     meta_lines = [
         f'<meta name="citation_title" content="{html.escape(plain_title)}">',
-        '<meta name="citation_author" content="Agentic Information Theory Collaborators">',
+        f'<meta name="citation_author" content="{html.escape(PAPER_AUTHOR)}">',
         f'<meta name="citation_publication_date" content="{html.escape(pub_scholar)}">',
         f'<meta name="citation_journal_title" content="{html.escape(VENUE_FULL)}">',
         f'<meta name="citation_abstract_html_url" content="{html.escape(page_url)}">',
@@ -1706,9 +1715,8 @@ def _scholar_meta_head(pp):
         "@type": "ScholarlyArticle",
         "headline": plain_title,
         "author": {
-            "@type": "Organization",
-            "name": "Agentic Information Theory Collaborators",
-            "url": SITE_URL,
+            "@type": "Person",
+            "name": PAPER_AUTHOR,
         },
         "editor": {
             "@type": "Person",
@@ -1859,8 +1867,9 @@ def build_papers(papers, problems_by_id):
             '<p class="breadcrumb"><a href="index.html">← All papers</a></p>',
             f'<div class="page-head"><h1>{pp["title"]}</h1>'
             f'<div class="badges">{paper_status_badge(ed_status)}</div></div>',
-            f'<p class="provenance">Agentic Information Theory Collaborators (directed by {CONTACT_NAME}, '
-            f'<a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>) · {" · ".join(meta_bits)}</p>',
+            f'<p class="provenance">{html.escape(PAPER_AUTHOR)} (<a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>); '
+            f'research carried out by AI agents under his direction · {" · ".join(meta_bits)}</p>',
+            f'<p class="provenance" style="font-size:.85em">{html.escape(EMPLOYER_DISCLAIMER)}</p>',
             rel_html,
             '<div class="paper-links" style="margin:1rem 0 1.2rem">'
             + (f'<a class="btn btn-primary" href="{html.escape(pp["slug"])}.pdf">Download PDF</a>' if pp["has_pdf"] else "")
@@ -2413,7 +2422,7 @@ def build_seo_and_feeds(papers, problems, hypotheses, solved_entries):
         f"  <id>{SITE_URL}feed.xml</id>\n"
         f"  <updated>{feed_updated}</updated>\n"
         "  <author>\n"
-        "    <name>Agentic Information Theory Collaborators</name>\n"
+        f"    <name>{html.escape(PAPER_AUTHOR)}</name>\n"
         f"    <email>{CONTACT_EMAIL}</email>\n"
         "  </author>\n"
         + "\n".join(entries)
