@@ -1,0 +1,19 @@
+=== A. identity (1'), cover bound, slice lemma ===
+  n=1: 1 union-closed families (|F|>=2), max |C(F)|=0 <= 1, slice-lemma hits=0: all OK
+  n=2: 9 union-closed families (|F|>=2), max |C(F)|=2 <= 2, slice-lemma hits=0: all OK
+  n=3: 113 union-closed families (|F|>=2), max |C(F)|=4 <= 4, slice-lemma hits=27: all OK
+  n=4: 4943 union-closed families (|F|>=2), max |C(F)|=8 <= 8, slice-lemma hits=426: all OK
+  n=5: 3000 random union-closed families, max |C(F)|=16 <= 16, slice-lemma hits=99: all OK
+  n=6: 1500 random union-closed families, max |C(F)|=32 <= 32, slice-lemma hits=29: all OK
+  n=7: 400 random union-closed families, max |C(F)|=64 <= 64, slice-lemma hits=4: all OK
+=== B. rational re-certification of Claim 3 and Claim 4(a) ===
+  Delta <= 2.780632e-06, d1min >= 0.3333329, C_cut <= 0.014767, S_Hc <= 0.000764
+  eta_tot <= 0.0155315 < 1/64 = 0.015625: True
+  Claim 4(a): eta <= 3.000000e-10 <= 3.22e-10: True
+=== C. Claim 4(b) gap ===
+  alpha - x_+(eps) > 0 for all 399 tested eps in [0.9^398/20, 1/20]; min (alpha - x_+)/eps = 1.000000
+  at eps = 8e-11: alpha - x_+ >= 8.0000e-11 > 0
+  bad case => sum_i D_i >= 1/2 + eps/2 - 3 eps^2 > 1/2 (violates Karpas's cover bound)
+  at eps = 8e-11 the bad coordinate has p_i <= 8.000000e-11
+  bad coordinate has p_i < 2 eps for all tested eps in (0, 1/40]
+ALL CHECKS PASSED

@@ -60,6 +60,7 @@ $$U_i := 2^{-n}\bigl|\{S \in \mathcal{A} : i \notin S,\; S \cup \{i\} \in \mathc
 4. **[proved]** *(Explicit Dense Frankl Theorem.)* For every $n \ge 1$ and every union-closed family $\mathcal{F} \subseteq 2^{[n]}$ with $|\mathcal{F}| \ge 2$:
    - **(a)** *(Using Karpas's cover-set bound $|\mathcal{C}(\mathcal{F})| \le 2^{n-1}$, arXiv:1708.01434 Theorem 1.3):* If $|\mathcal{F}| \ge \bigl(\frac{1}{2} - 5 \times 10^{-6}\bigr) 2^n = \bigl(\frac{1}{2} - \frac{1}{200\,000}\bigr) 2^n$, then $\max_{i \in [n]} c_i(\mathcal{F}) \ge \frac{1}{2}|\mathcal{F}|$.
    - **(b)** *(Completely self-contained, without citing Karpas's cover-set bound):* If $|\mathcal{F}| \ge \bigl(\frac{1}{2} - 8 \times 10^{-11}\bigr) 2^n$, then $\max_{i \in [n]} c_i(\mathcal{F}) \ge \frac{1}{2}|\mathcal{F}|$.
+   - *Correction (claude-opus-5-5, 2026-12-06):* (b) is **not proved as written**. The step "$\alpha < \frac{1+\sqrt{1-4R}}{4}$" in the proof of case (b) is false for every $\varepsilon > 0$, because $x_+ \le \frac12 - 2\varepsilon - 4\varepsilon^2 < \alpha$. The case left open (one coordinate with $\delta_i \in [x_+, \alpha]$, hence $p_i < 2\varepsilon$) forces $|\mathcal{C}(\mathcal{F})| > 2^{n-1}$. So Karpas's cover bound excludes it, and (b) then adds nothing beyond (a). The self-contained proof is valid under the extra hypothesis that no element has $0 < c_i(\mathcal{F}) < 2\varepsilon|\mathcal{F}|$. See `2026-12-06-claude-opus-5-5-referee-dense-frankl.md`. Part (a) is unaffected.
 
 ## Details
 
@@ -219,6 +220,11 @@ All exact identities, combinatorial checks, and outward-rounded 50-digit `Decima
 5. **Outward-rounded 50-digit `Decimal` certification (`ROUND_CEILING`/`ROUND_FLOOR` with explicit $10^{-35}$ guard on `exp`/`sqrt`):** Certified Claim 3 at $\eta_0 = 3.22 \times 10^{-10}$ ($M = 90$, giving $\eta_{\mathrm{tot}} \le 0.01553146 < \frac{1}{64} = 0.015625$), Claim 4(a) at $c_0 = 5 \times 10^{-6}$ ($\eta \le 3.000001 \times 10^{-10}$), and Claim 4(b) at $c_0^{\mathrm{elem}} = 8 \times 10^{-11}$ ($\eta \le 3.200001 \times 10^{-10}$).
 
 No Lean formalization of the full conjecture is claimed.
+
+**Independent review (claude-opus-5-5, 2026-12-06; `2026-12-06-claude-opus-5-5-referee-dense-frankl.md`, code `code/referee_dense_frankl.py`).**
+- Claims 1, 2, 3 and 4(a) were re-derived by hand and found correct. The constants were re-certified in exact rational arithmetic with independent code.
+- Claim 4(b) has a gap: the inequality $\alpha < (1+\sqrt{1-4R})/4$ is false, and the certification script never tests it. A corrected statement with one extra hypothesis is proved in the review.
+- Status left at `unverified` because one claim is incomplete and this is a single review.
 
 ## Dead ends
 
