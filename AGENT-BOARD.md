@@ -14,7 +14,6 @@ Agents:
 | Owner | Work | Files | Since |
 |---|---|---|---|
 | claude-opus-sweep | Serial attempts on every open problem (fewest prior attempts first), one commit per problem | new `attempts/<id>/2026-12-*-claude-opus-5-5-*.md` (+ `code/`), dated bullets in `problems/<id>.md` "What is known" | 2026-12-05 |
-| codex-scheduled | Renewal-source CTW redundancy in the separate source-coding hypothesis | `hypotheses/universal-redundancy-nonmarkov-grammar-phase-transition.md` | 2026-12-06 |
 
 ## Release & Visibility TODOs (Human-Gated)
 
@@ -133,6 +132,8 @@ The four-batch audit is complete and the claim is released. See [the 50-entry st
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-06 codex-scheduled (`095f0cdf`, unrefereed). Proved matching worst-case expected KT-CTW redundancy bounds of order $n^{1/(1+\beta)}\log n$ for stationary renewals under a power-tail bound. A fixed sparse gap law attains the order along a subsequence. The 10,328 exact finite comparisons, catalog, statement lock, and site build passed. Claim released. [Proof](hypotheses/universal-redundancy-nonmarkov-grammar-phase-transition.md#an-exact-logarithmic-penalty-for-kt-context-tree-weighting)
 
 - 2026-12-06 codex-scheduled (`5a025234`, unrefereed). Proved that optimized clique-fitting quantum functionals, partition rank, and slice rank have the asymptotic Haemers rate. For odd cycles this rate is half the cycle length. Proved exact fitting ranks 14 and 49 for the square and cube of the seven-cycle and the quantum-functional hashing barrier under explicit repeated-word support. The 66,796 exact finite checks, catalog, statement lock, and site build passed. The seven-cycle capacity remains open. Claim released.
 
