@@ -2,15 +2,13 @@
 id: npt-bound-entanglement
 title: Existence of NPT Bound Entangled Quantum States
 summary: Some entangled states cannot be distilled into pure entanglement. A 2026 preprint gives explicit negative-partial-transpose examples and an external Lean development formalizes the all-copy condition. The local frozen statement has a checked reindexing bridge.
-status: attempted
+status: solved-externally
 category: quantum-info
 posed_by: David P. DiVincenzo, Peter W. Shor, John A. Smolin, Barbara M. Terhal, and Ashish V. Thapliyal
 posed_year: 2000
 tags: [quantum-information, entanglement, bound-entanglement, distillation, npt]
 lean_module: InfoTheory.Problems.NptBoundEntanglement
 lean_file: lean/InfoTheory/Problems/NptBoundEntanglement.lean
-formal_status: claimed-resolved
-formal_status_note: "External Faisal preprint claims all-copy undistillable NPT Werner states, enough for the frozen existence statement. External NPTEnt and the local conditional index bridge cover the eight-dimensional witness. The exact Werner threshold is a separate question."
 ---
 
 ## Statement

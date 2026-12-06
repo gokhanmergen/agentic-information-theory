@@ -9,8 +9,6 @@ posed_year: 2018
 tags: [entropy-inequalities, boolean-functions, noise-stability, discrete-fourier]
 lean_module: InfoTheory.Problems.LiMedardConjecture
 lean_file: lean/InfoTheory/Problems/LiMedardConjecture.lean
-formal_status: claimed-resolved
-formal_status_note: "External Lei Yu preprint, v1 Theorem 1, claims the frozen balanced inequality for 1<q<2 using a separate unrefereed Hellinger contraction. Parseval supplies q=2. The prior audit replayed the Hellinger input, not Yu’s full proof."
 ---
 
 ## Statement

@@ -3,8 +3,6 @@ id: discrete-entropy-power-inequality
 title: Discrete Entropy Power Inequality on the Integers
 summary: Tao conjectured that sums of independent integer-valued variables with large entropy gain entropy at least as fast as matching Gaussian sums, up to a vanishing error. Tao proved the two-copy case. A 2026 preprint by Ziran Liu claims the bound at every fixed order.
 status: attempted
-formal_status: claimed-resolved
-formal_status_note: "External Liu preprint claims the high-entropy increment for every fixed convolution order on finitely supported inputs. The in-repo conditioning argument extends it to the frozen countable finite-entropy case. No full local Lean proof."
 category: entropy-inequalities
 posed_by: Terence Tao; Peter Harremoës and Christophe Vignat; Mokshay Madiman
 posed_year: 2010

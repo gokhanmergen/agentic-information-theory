@@ -9,8 +9,6 @@ posed_year: 2006
 tags: [network-information-theory, interference-channel, cognitive-radio, broadcast-channel]
 lean_module: InfoTheory.Problems.CognitiveInterferenceChannel
 lean_file: lean/InfoTheory/Problems/CognitiveInterferenceChannel.lean
-formal_status: claimed-resolved
-formal_status_note: "External Huang–Liu–Liu preprint supplies the broadcast witness. The repository’s |X1|=1 specialization transfers it to a claimed disproof of the frozen RTD equality. General cognitive capacity remains open."
 ---
 
 ## Statement

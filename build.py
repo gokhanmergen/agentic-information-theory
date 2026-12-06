@@ -91,8 +91,8 @@ FORMAL_STATUS_META = {
     ),
     "claimed-resolved": (
         "claimed solved",
-        "A recent preprint claims to solve this problem. The claim has not yet been independently "
-        "verified or peer reviewed.",
+        "An in-repo mathematical proof or disproof candidate claims to resolve this problem and is "
+        "awaiting Lean 4 kernel verification.",
     ),
     "expected-false": (
         "expected false",

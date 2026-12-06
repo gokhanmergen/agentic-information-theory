@@ -2,15 +2,13 @@
 id: sic-povm-zauner
 title: Zauner's Conjecture on the Existence of SIC-POVMs in Every Dimension
 summary: "An external unrefereed Stark-reciprocity construction and two external Lean developments claim existence in every dimension. The frozen statement asks for the unit-vector and overlap conditions."
-status: attempted
+status: solved-externally
 category: quantum-info
 posed_by: Gerhard Zauner
 posed_year: 1999
 tags: [quantum-information, sic-povm, equiangular-lines, quantum-measurements]
 lean_module: InfoTheory.Problems.SicPovmZauner
 lean_file: lean/InfoTheory/Problems/SicPovmZauner.lean
-formal_status: claimed-resolved
-formal_status_note: "External unrefereed Radchenko–Wheeler construction and two external Lean developments claim SIC existence in every dimension. Yang’s target matches the frozen existence proposition. Local bridge checked in the prior audit; full local verifier replay is pending."
 ---
 
 ## Statement

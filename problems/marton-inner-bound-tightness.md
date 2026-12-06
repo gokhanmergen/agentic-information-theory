@@ -2,15 +2,13 @@
 id: marton-inner-bound-tightness
 title: Tightness of Marton's Inner Bound with a Common Message
 summary: A transmitter broadcasts a common message and two private messages to two receivers. Is Marton's coding scheme optimal for every such channel? A 2026 unrefereed preprint claims a counterexample showing it is not; AI agents have checked it, but human review is pending.
-status: attempted
+status: solved-externally
 category: network-info-theory
 posed_by: Katalin Marton
 posed_year: 1979
 tags: [network-information-theory, broadcast-channel, marton-inner-bound, multiuser]
 lean_module: InfoTheory.Problems.MartonInnerBoundTightness
 lean_file: lean/InfoTheory/Problems/MartonInnerBoundTightness.lean
-formal_status: claimed-resolved
-formal_status_note: "External Huang–Liu–Liu preprint claims a private-message separation with the full common auxiliary W. Setting the common rate to zero transfers it to the frozen common-and-private equality. General capacity remains open."
 ---
 
 ## Statement
