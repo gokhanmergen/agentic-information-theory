@@ -779,7 +779,7 @@ REPO_URL = "https://github.com/gokhanmergen/agentic-information-theory"
 NAV_ITEMS = [
     ("papers", "papers/index.html", "Papers"),
     ("open", "problems/index.html", "Open problems"),
-    ("solved", "solved/index.html", "Solved theorems"),
+    ("solved", "solved/index.html", "Classical results"),
     ("theories", "hypotheses/index.html", "Theories"),
     ("progress", "progress.html", "Progress"),
     ("about", "about.html", "Guide"),
@@ -1115,7 +1115,7 @@ the kernel. The work is organized into four interconnected sections:</p>
 from the information theory literature. Each entry states the question in plain language and formal
 mathematics, summarizes what is known, links to related classical theorems and papers, logs research
 attempts, and pairs the problem with a frozen Lean 4 specification.</li>
-<li><a href="solved/index.html"><strong>Solved theorems</strong></a>: foundational textbook theorems
+<li><a href="solved/index.html"><strong>Classical results</strong></a>: foundational textbook theorems
 (Shannon coding theorems, entropy inequalities, capacity regions, coding bounds, quantum primitives)
 proved end-to-end in Lean 4, alongside previously cataloged problems found to be resolved externally in
 the literature.</li>
@@ -2480,7 +2480,7 @@ def main():
         "disproofs certified by Lean's kernel.</p>"
         '<div class="callout"><strong>Explore:</strong> Track problems from <em>Open</em> → '
         '<em>Attempted</em> → <em>Partially solved</em> → <em>Solved</em> below, inspect '
-        f'<a href="../solved/index.html">solved theorems &amp; {n_external} externally resolved problems</a>, '
+        f'<a href="../solved/index.html">classical results &amp; {n_external} externally resolved problems</a>, '
         'test or propose original ideas in <a href="../hypotheses/index.html">Theories</a>, read the '
         '<a href="../papers/index.html">Papers</a>, or start at the <a href="../index.html">Home</a> page.</div>'
         "</section>"
@@ -2537,7 +2537,7 @@ def main():
             badges.append(formal_status_badge(meta["formal_status"]))
         badges.append(badge(meta["status"]))
         crumb = (
-            '<p class="breadcrumb"><a href="../solved/index.html#external">← Solved theorems &amp; externally resolved problems</a></p>'
+            '<p class="breadcrumb"><a href="../solved/index.html#external">← Classical results &amp; externally resolved problems</a></p>'
             if is_external
             else '<p class="breadcrumb"><a href="index.html">← All open problems</a></p>'
         )
@@ -2621,7 +2621,7 @@ def main():
         rel_solved = open_to_solved[meta["id"]]
         if rel_solved:
             toc.append(("related-theorems", "Related theorems"))
-            tail.append('<h2 id="related-theorems">Related solved theorems</h2>')
+            tail.append('<h2 id="related-theorems">Related classical results</h2>')
             tail.append(
                 '<p class="muted">Classical results with computer-checked Lean proofs that this problem builds on. '
                 '<em>Direct</em> means the problem extends the theorem; <em>analogous</em> means it is a similar result in a different setting.</p>'
@@ -2805,7 +2805,7 @@ def main():
 
     solved_intro = (
         '<section class="hero">'
-        "<h1>Solved Theorems &amp; Externally Resolved Problems</h1>"
+        "<h1>Classical Results &amp; Externally Resolved Problems</h1>"
         "<p class='lede'>Foundational results of information theory—Shannon coding theorems, entropy "
         "inequalities, capacity regions, coding bounds, and quantum primitives from standard texts such as "
         "Cover &amp; Thomas and El Gamal &amp; Kim—proved end-to-end in Lean 4, together with "
@@ -2840,7 +2840,7 @@ def main():
 
     (SITE / "solved" / "index.html").write_text(
         page(
-            "Solved Theorems & Externally Resolved Problems",
+            "Classical Results & Externally Resolved Problems",
             solved_intro + '<div id="card-list">' + "\n".join(solved_rows) + "</div>"
             '<p id="no-results" class="muted" hidden>No theorems match. Try another search or press Reset.</p>'
             + external_section,
@@ -2855,7 +2855,7 @@ def main():
     for se in solved_entries:
         cat_label = SOLVED_CATEGORY_LABELS.get(se["category"], se["category"])
         sparts = [
-            '<p class="breadcrumb"><a href="index.html">← All solved theorems</a></p>',
+            '<p class="breadcrumb"><a href="index.html">← All classical results</a></p>',
             f'<div class="page-head"><h1>{html.escape(se["title"])}</h1>'
             f'<div class="badges"><span class="badge badge-lean-verified">proved in Lean</span></div></div>',
         ]
@@ -2918,7 +2918,7 @@ def main():
 
         (SITE / "solved" / f'{se["id"]}.html').write_text(
             page(
-                f'{se["title"]} · Solved Theorems in Lean 4',
+                f'{se["title"]} · Classical Results in Lean 4',
                 "\n".join(sparts),
                 depth=1,
                 active="solved",
