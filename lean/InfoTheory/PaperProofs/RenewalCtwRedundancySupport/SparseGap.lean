@@ -14,7 +14,7 @@ theorem sparseLength_succ (j : ℕ) : sparseLength (j + 1) = sparseLength j ^ 2 
   simp only [sparseLength]
   rw [pow_succ 2 (j + 1), pow_mul]
 
-private theorem sparseLength_ge_two (j : ℕ) : 2 ≤ sparseLength j := by
+theorem sparseLength_ge_two (j : ℕ) : 2 ≤ sparseLength j := by
   unfold sparseLength
   simpa using Nat.pow_le_pow_right (n := 2) (by omega) (Nat.one_le_pow _ 2 (by decide))
 
@@ -22,7 +22,7 @@ private theorem sparseLength_double (j : ℕ) : 2 * sparseLength j ≤ sparseLen
   rw [sparseLength_succ, pow_two]
   exact Nat.mul_le_mul_right _ (sparseLength_ge_two j)
 
-private theorem sparseLength_strictMono : StrictMono sparseLength := by
+theorem sparseLength_strictMono : StrictMono sparseLength := by
   apply strictMono_nat_of_lt_succ
   intro j
   have h := sparseLength_double j
@@ -165,5 +165,54 @@ theorem sparseGap_powerTail {β C : ℝ} (hβ : 1 < β) (hC : 0 < C) :
   exact mul_le_mul (by linarith only [min_le_left (C / 2) (1 / 4 : ℝ)])
     (Real.rpow_le_rpow_of_nonpos hk' (by exact_mod_cast hj.le) (by linarith))
     (by positivity) hC.le
+
+theorem sparseGap_zero_pos {β C : ℝ} (hβ : 1 < β) (hC : 0 < C) :
+    0 < sparseGap β C hβ hC 0 := by
+  change 0 < (1 - ∑' j, sparseAtom β C j) +
+    ∑' j, if 0 = sparseLength j - 1 then sparseAtom β C j else 0
+  have hs := sparseAtom_total_le hβ hC
+  have h : (∑' j, sparseAtom β C j) < 1 := hs.trans_lt (by norm_num)
+  exact (tsub_pos_of_lt h).trans_le le_self_add
+
+theorem sparseGap_atom {β C : ℝ} (hβ : 1 < β) (hC : 0 < C) (j : ℕ) :
+    sparseGap β C hβ hC (sparseLength j - 1) = sparseAtom β C j := by
+  have hj := sparseLength_ge_two j
+  change ((if sparseLength j - 1 = 0 then 1 - ∑' i, sparseAtom β C i else 0) +
+    ∑' i, if sparseLength j - 1 = sparseLength i - 1 then sparseAtom β C i else 0) = _
+  rw [if_neg (by omega), zero_add, tsum_eq_single j, if_pos rfl]
+  intro i hi
+  have hh := sparseLength_ge_two i
+  refine if_neg (fun he => hi (sparseLength_strictMono.injective ?_))
+  omega
+
+theorem sparseGap_support {β C : ℝ} (hβ : 1 < β) (hC : 0 < C) {t : ℕ}
+    (ht : sparseGap β C hβ hC t ≠ 0) : t = 0 ∨ ∃ i, t + 1 = sparseLength i := by
+  by_contra! h
+  change ((if t = 0 then 1 - ∑' i, sparseAtom β C i else 0) +
+    ∑' i, if t = sparseLength i - 1 then sparseAtom β C i else 0) ≠ 0 at ht
+  have he (i : ℕ) : t ≠ sparseLength i - 1 := by
+    have hh := sparseLength_ge_two i
+    intro ht'
+    exact h.2 i (by omega)
+  simp [h.1, he] at ht
+
+theorem sparseGap_tail_at_length {β C : ℝ} (hβ : 1 < β) (hC : 0 < C) (j : ℕ) :
+    gapTail (sparseGap β C hβ hC) (sparseLength j) ≤ 2 * sparseAtom β C (j + 1) := by
+  rw [sparseGap_tail_eq hβ hC _ (by have := sparseLength_ge_two j; omega)]
+  have hdrop (d : ℕ) (hd : d ≤ j + 1) :
+      (∑' i : ℕ, if sparseLength j < sparseLength i then sparseAtom β C i else 0) =
+        ∑' i : ℕ, if sparseLength j < sparseLength (i + d) then sparseAtom β C (i + d) else 0 := by
+    induction d with
+    | zero => simp
+    | succ d ih =>
+      rw [ih (by omega), tsum_eq_zero_add' CompleteLattice.summable]
+      have hle : sparseLength d ≤ sparseLength j := sparseLength_strictMono.monotone (by omega)
+      simp only [Nat.zero_add, if_neg (not_lt_of_ge hle), zero_add]
+      congr 1
+      funext i
+      rw [show i + 1 + d = i + (d + 1) by omega]
+  rw [hdrop (j + 1) le_rfl]
+  simpa only [show ∀ i : ℕ, sparseLength j < sparseLength (i + (j + 1)) from
+      fun i => sparseLength_strictMono (by omega), ite_true] using sparseAtom_tail_le hβ hC (j + 1)
 
 end InfoTheory.PaperProofs.RenewalCtwRedundancy

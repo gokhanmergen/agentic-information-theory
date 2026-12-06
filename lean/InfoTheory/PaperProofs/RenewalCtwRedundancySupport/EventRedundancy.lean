@@ -74,6 +74,14 @@ theorem klDivergence_ge_event {α : Type*} [Fintype α] (P Q : ProbDist α) (eve
   exact (binary_event_lower (P.map event) (Q.map event) hm).trans
     (InfoTheory.Bridge.klDivergence_map_le event P Q fun x hx => ((hQ x).ne' hx).elim)
 
+/-- The event comparison also applies to coding laws with zeros, provided the
+source is absolutely continuous and both coding event probabilities are positive. -/
+theorem klDivergence_ge_event_of_absCont {α : Type*} [Fintype α] (P Q : ProbDist α)
+    (event : α → Bool) (hac : AbsCont P Q) (hQ : ∀ b, 0 < (Q.map event).pmf b) :
+    -(P.map event).pmf true * log2 ((Q.map event).pmf true) - 1 ≤ klDivergence P Q :=
+  (binary_event_lower (P.map event) (Q.map event) hQ).trans
+    (InfoTheory.Bridge.klDivergence_map_le event P Q hac)
+
 private theorem map_gap_event_true {n : ℕ} (P : ProbDist (Word n)) (s length m : ℕ) :
     (P.map (fun word => decide (gapEvent s length m (List.ofFn word)))).pmf true =
       ∑ word : Word n with gapEvent s length m (List.ofFn word), P.pmf word := by

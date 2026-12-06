@@ -13,7 +13,7 @@ noncomputable def twoPointGap (length : ℕ) (p : ℝ≥0∞) (hp : p ≤ 1) : P
   rw [tsum_add]
   simp [tsub_add_cancel_of_le hp]
 
-private theorem twoPointGap_apply (length k : ℕ) {p : ℝ≥0∞} (hp : p ≤ 1) :
+theorem twoPointGap_apply (length k : ℕ) {p : ℝ≥0∞} (hp : p ≤ 1) :
     twoPointGap length p hp k =
       (if k = 0 then 1 - p else 0) + (if k = length - 1 then p else 0) := rfl
 

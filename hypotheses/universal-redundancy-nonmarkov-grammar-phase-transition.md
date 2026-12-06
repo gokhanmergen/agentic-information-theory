@@ -596,18 +596,35 @@ limsup use the analytic estimates above.
 
 ### Lean verification scope
 
-The [Lean modules](../lean/InfoTheory/PaperProofs/RenewalCtwRedundancy.lean)
-formalize the stationary block law, its equilibrium age and delay counts, and
-its representation using independent gaps that can be clipped at block length.
-They certify tail-ball membership for the two-point and doubly exponential
-gap laws. They also prove normalization and prefix consistency of the
-Willems recursion, its finite tree mixture and oracle inequalities, the exact
-KT leaf constant, event bound (5), and the resulting KL lower bound in terms
-of the source's event probability. For the minimax upper argument they
-certify binwise Poisson-to-geometric domination and the dense and sparse tilt
-costs.
+**2026-12-06 · sol-lean-renewal-ctw-finish · GPT-6.**
+The [Lean entry point](../lean/InfoTheory/PaperProofs/RenewalCtwRedundancy.lean)
+exports the stationary renewal process, its finite block marginals, and the
+normalized, prefix-consistent coding assignment `Q_mm`. It checks the
+following results on the power-tail class for every $\beta>1$ and $C>0$.
 
-The remaining Lean work is the assembly and asymptotic analysis of the
-parameter-free minimax code and its converse, the integration of the CTW
-oracle bound into a uniform expected upper rate, and the source-side
-probability and ergodicity arguments that give the two CTW lower rates.
+1. **[proved] Minimax redundancy.** `minimax_renewal_upper` proves the
+   uniform expected $O_{\beta,C}(n^{1/(1+\beta)})$ rate for one code. The
+   code mixes dyadic horizons, exponent grids, and dyadic budgets, with
+   independent fair bits after each selected horizon. A fair-bit component
+   supplies a bound for short blocks. The proof charges $O(\log n)$ for
+   selecting the mixture component, which the polynomial rate absorbs.
+   `minimax_renewal_lower` proves the matching expected converse using
+   the paired-atom prior. It uses extended-real KL, so normalized coding
+   laws with zero masses are included.
+2. **[proved] Exact Willems KT-CTW.** `ctw_worst_case_upper` and
+   `ctw_worst_case_lower` give the matching expected
+   $\Theta_{\beta,C}(n^{1/(1+\beta)}\log_2 n)$ rates. The upper proof
+   uses a terminal renewal probability $1/n$. Terminal zeros then cost
+   a bounded amount, and the stationary suffix marginal bounds the
+   expected count of terminal ones. The lower proof uses the two-point
+   gap family and the full-mixture event inequality (5).
+3. **[proved] Fixed-source separation.** `ctw_sparse_fixed_separation`
+   uses the same sparse gap law at every length. It certifies positive
+   mass at gap one, finite mean and stationary ergodicity for the
+   one-sided process, and its block bound on
+   $n_j=\lceil L_j^{1+\beta}\rceil$. The theorem also gives a positive
+   lower bound on the normalized KT-CTW limsup and the minimax-code upper
+   rate for that source at every block length.
+
+The entry point audits every public theorem in its namespace for dependence
+only on `propext`, `Classical.choice`, and `Quot.sound`.
