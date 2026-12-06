@@ -1,0 +1,14 @@
+(1) UD(A,B)=True, UD(Abar,B)=True, |C|=12, E=[10, 17, 32], E'=[31, 46, 53], |A||B|=240
+    cross-collision arcs (b -> b'): [(29, 8), (30, 16), (31, 32), (45, 9), (47, 33), (54, 18), (55, 34)]
+    S(b)-S(b') on arcs: [2];  S multiplicities on B: {1: 7, 2: 2, 3: 7}
+(2) N_A = 38444168961062201681044969180129051155063096762411615966796875
+    N_B = 221732553637832225296511493738427831377434110610009358845818032
+    rate = 411.688741/312 = 1.319515195702793
+(3) brute-force UD of small instances (gap g = 2, need t*g > omega = window width)
+    m=2 t=1 S-window=(4, 5) (omega=1): |A|=315 |B|=130 collisions=0 UD  rate=1.27680
+    m=3 t=1 S-window=(6, 7) (omega=1): |A|=5400 |B|=1709 collisions=0 UD  rate=1.28543
+    m=3 t=2 S-window=(5, 8) (omega=3): |A|=3726 |B|=3116 collisions=0 UD  rate=1.30383
+    m=2 t=2 S-window=(3, 6) (omega=3): |A|=234 |B|=207 collisions=0 UD  rate=1.29699
+(4) negative controls (t*g <= omega)
+    m=2 t=1 S-window=(3, 5) (omega=2): collisions=780 (expected > 0)
+    m=3 t=1 S-window=(5, 8) (omega=3): collisions=1140750 (expected > 0)
