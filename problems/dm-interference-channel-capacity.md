@@ -104,6 +104,8 @@ exists at all — must go beyond Han–Kobayashi rate splitting.
   of HK; it is not a capacity result. Kramer (2004) and Etkin–Tse–Wang (2008) are
   Gaussian-specific. None of these matches achievability for general DM-ICs.
 
+- *Where one-letter TIN stops being optimal (numerical, 2026-12-06).* On the NXY channel, two-letter TIN first beats one-letter TIN between $\lambda=1.83$ and $1.84$ in the direction $\lambda R_1+R_2$, with no multi-letter gain ($k\le3$) below that. One-letter optimality is proved only up to $\lambda=7/6$, so the open window is about $(7/6,1.834)$. See `attempts/dm-interference-channel-capacity/2026-12-06-claude-opus-5-5-tin-lambda-window.md`.
+
 ## References
 
 - R. Ahlswede, "The capacity region of a channel with two senders and two receivers,"
