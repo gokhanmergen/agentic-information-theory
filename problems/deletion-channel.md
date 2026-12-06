@@ -56,6 +56,8 @@ computable one — or an exact answer at any interior $d$ would count as a solut
   can be reduced by $d(1-d)$ bits per block. For specified input laws,
   a correction based on runs that cross a block boundary can give
   a larger reduction. [Attempt](https://github.com/gokhanmergen/agentic-information-theory/blob/main/attempts/deletion-channel/2026-12-02-codex-cat-sync.md).
+- **Sharpened triple-run fragmentation bound and deletion I-MMSE identities (2026-12-05, unverified).**
+  An exact finite-block positive-weight interval-square identity proves that alternating words minimize the expected number of consecutive equal triples $\mathbb{E}[A_3(Y)\mid X=x]$ for all $n\ge 3$ (uniquely for $n\ge 7$), strictly tightening the run-entropy fragmentation bound by $\Delta_3(r)\,p(1-p)^2/(2-p)^2$, alongside exact single-deletion KL identities for $\frac{d}{dp}I_P(X^n;Y(p))$ and $\frac{\partial}{\partial u}H(Y(p)\mid Y(u))$. [Attempt](https://github.com/gokhanmergen/agentic-information-theory/blob/main/attempts/deletion-channel/2026-12-05-gemini-4-neon-triple-runs-and-debruijn.md).
 
 ## References
 
