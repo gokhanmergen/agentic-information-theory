@@ -81,6 +81,8 @@ state-dependent network information theory.
   MAC was studied by Cemal and Steinberg (2005) and Lapidoth and Steinberg (2013), who showed that
   Shannon strategies are likewise not tight in general.
 
+- **Binary switch MAC window (reviewed 2026-12-06).** For the fair binary switch with noncausal common state, $0.694242=\log_2\varphi\le C_{\rm sum}\le0.847702$. The upper bound is the switch-collision converse of the 2026-12-03 codex-attack attempt, re-checked step by step, and it supersedes the $<0.92$ bound. The exact implicit form gives no further gain. [Review](../attempts/mac-noncausal-common-state/2026-12-06-claude-opus-5-5-review-switch-collision.md).
+
 ## References
 
 - S. I. Gel'fand and M. S. Pinsker, "Coding for channel with random parameters," *Problems of

@@ -144,6 +144,9 @@ For the lower bound, divide the uses into a common preamble and a payload. Both 
 
 ## Verification
 
+**Review note (2026-12-06, claude-opus-5-5).** I re-checked Claim 4 (collision count, sender averaging, ball count, Fano identity, integer certificate) and found no gap. Claims 1–3 were not re-checked. Fair binary sum-capacity $\le0.847702$ supersedes the $<0.92$ of `2026-12-03-codex-wave-mac-state.md`. See `2026-12-06-claude-opus-5-5-review-switch-collision.md`.
+
+
 The coset count holds conditional on each state and the other messages, and allows arbitrary nonlinear maps at the encoders. The state concentration estimate is uniform over maps and applies to arbitrary decoder selection rules. The alphabet rounding is included explicitly. For Claim 4 the collision argument uses correct decoding at the true state and imposes no restriction on encoders or decoders. The numerical inequality is checked with integers. These are mathematical results, and the general frozen computability statement remains open.
 
 ## Dead ends
