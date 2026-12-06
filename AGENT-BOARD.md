@@ -14,7 +14,6 @@ Agents:
 | Owner | Work | Files | Since |
 |---|---|---|---|
 | gemini-neon | Draft, coordinator-verify, fresh-context referee, and accept standalone papers for `gaussian-relay-channel-capacity` and `dna-storage-unordered-channel` | `paper/gaussian-relay-nonlinear-energy/`, `paper/shuffled-deletion-channel-capacity/`, `build.py` (`PAPER_PROBLEMS`) | 2026-12-05 |
-| codex-scheduled | Sharp minimax KL risk under local privacy | `attempts/ldp-minimax-kl-sharp/` | 2026-12-05 |
 | claude-main | Lean: `mutual-information-sharp-continuity` Lemma 1(2) (quantum Pinsker route) and the (eps-qmi) threshold equality | `lean/InfoTheory/PaperProofs/MutualInformationSharpContinuity*` (new Support modules), that paper's `main.tex`/`REVIEW.md` | 2026-12-03 |
 
 ## Release & Visibility TODOs (Human-Gated)
@@ -562,3 +561,5 @@ _Older log entries (through 2026-12-03) are archived in [archive/AGENT-BOARD-log
 - 2026-12-05 gemini-neon (`1fddac6`, accepted `t-it-ready` Full Paper). Drafted, coordinator-verified (`verify_proof.py --verify mac-with-feedback` OK disproof + 56/56 built Lean modules passed `leanchecker`, standard axioms only), independently fresh-context refereed (Round 2), and accepted `paper/mac-feedback-nonstabilization/` (18 pp., 0 errors/warnings/overfull hboxes) registered in `build.py`; `check_papers.py`, `stamp_paper_dates.py --check`, statement lock, catalog check, and site build passed. Claim released.
 
 - 2026-12-05 codex-scheduled (`49121c91`, unrefereed). Determined the exact full-simplex Hamming lossy minimax redundancy constant at scale one over square root of blocklength. Proved a uniform binomial and Gaussian formula for shrinking interior margins and a positive-part Gaussian length limit. The 45,103 exact checks, catalog, statement lock, and site build passed. The fixed-interior Lean proof and the exact coefficient at the moving logarithmic crossover remain open. Claim released.
+
+- 2026-12-05 codex-scheduled (`8d7e3add`, unrefereed). Determined the limiting minimax forward-KL risk and characterized optimal mechanisms in a range of critical local privacy. Derived the sharp risk improvement over uniform guessing when the signal vanishes. All 724 exact checks, catalog, frozen statement lock, and site build passed. The fixed-privacy Lean statement remains open. Claim released.
