@@ -44,6 +44,8 @@ For qubit-to-qubit channels ($d_1 = d_2 = 2$), however, all PPT bipartite states
   - See `attempts/superactivation-qubit-channels/2026-11-28-claude-opus-5-5-zero-capacity-mechanisms-survey.md`.
   - *Unconditional Lean target, independent of the open question.* `Q ≤ P`, listed as not certified below, needs only that a pure input has equal channel and complementary output spectra. Take a pure-state ensemble decomposition of the optimal input: its private information equals the coherent information. That spectral fact, $S(MM^\dagger) = S(M^\dagger M)$, also gives `Q ≥ 0`.
 
+- **Depolarizing single-use threshold verified (2026-12-06).** $P^{(1)}(\mathcal D_p)>0$ exactly for $p<p_*=0.21167813094\ldots$ (total Pauli error), attained by antipodal mixed pairs. The 2026-12-03 proof was re-derived and checked at 80 digits and by an unrestricted ensemble search. In the window between the known positive-$Q$ threshold ($\approx0.19$) and $p_*$, a proof that $Q(\mathcal D_p)=0$ would answer the problem. [Check](../attempts/private-vs-quantum-capacity-gap/2026-12-06-claude-opus-5-5-depolarizing-threshold-check.md).
+
 ## Formal statement and certificate
 
 - **Adversarial check (2026-11-27): Statement is faithful and open.** `privateCapacity` is the

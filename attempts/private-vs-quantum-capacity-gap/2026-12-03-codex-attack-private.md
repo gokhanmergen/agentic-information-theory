@@ -122,6 +122,9 @@ The qubit depolarizing family below $1/4$ has the convex decomposition $\mathcal
 
 ## Verification
 
+**Review note (2026-12-06, claude-opus-5-5).** Claim 1's proof was re-derived and its threshold reproduced to 20 digits. Claim 2's root was reproduced. Claim 3 was not reviewed, so the status stays `unverified`. See `2026-12-06-claude-opus-5-5-depolarizing-threshold-check.md`.
+
+
 The root signs and the curvature check can be reproduced by exact rational arithmetic. The following uses a positive series for $\ln(a/b)$ with a geometric upper estimate for the tail. For the first two rows the sign is that of $f''_p(0)$. For the last two it is the $X$-axis criterion for the two-Pauli channel.
 
 ```python
