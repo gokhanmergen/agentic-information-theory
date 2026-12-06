@@ -1732,7 +1732,6 @@ def build_papers(papers, problems_by_id):
             f'<div class="card-meta">{" · ".join(meta_bits)}</div>'
             f'{rel_html}{summary}{credit_html}{abstract}{verdict_fold}'
             f'<div class="paper-links">{"".join(links)}</div>'
-            f'{cite_html(pp)}'
             f'</article>'
         )
 
