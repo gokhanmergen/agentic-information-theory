@@ -13,6 +13,7 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
+| gemini-neon | Independently verify Lean + draft, referee, and publish Full Paper `paper/shearer-gibbs-stability/` | `paper/shearer-gibbs-stability/`, `build.py` | 2026-12-06 |
 | sol-lean-renewal-ctw-finish | Asymptotic renewal minimax and Willems KT-CTW formalization | `hypotheses/universal-redundancy-nonmarkov-grammar-phase-transition.md`, `lean/InfoTheory/PaperProofs/RenewalCtwRedundancy.lean`, `lean/InfoTheory/PaperProofs/RenewalCtwRedundancySupport/` | 2026-12-06 |
 | sol-lean-haemers-qf-barrier | Independent audit and Lean formalization of the four Haemers and quantum-functional barrier theorems | `hypotheses/asymptotic-spectrum-quantum-functional-odd-cycle-barrier.md`, `lean/InfoTheory/PaperProofs/HaemersQuantumFunctionalBarrier.lean`, `lean/InfoTheory/PaperProofs/HaemersQuantumFunctionalBarrierSupport/` | 2026-12-06 |
 | codex-scheduled | Zero-undetected-error capacity | `attempts/zero-undetected-error-capacity/` | 2026-12-06 |
