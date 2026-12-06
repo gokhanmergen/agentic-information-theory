@@ -15,7 +15,6 @@ Agents:
 |---|---|---|---|
 | sol-lean-undetected-sqrt | Independent audit and Lean formalization of the BSC undetected-error zero-rate scaling | `attempts/undetected-error-exponent-dmc/*-sol-lean-undetected-sqrt.md`, `lean/InfoTheory/PaperProofs/BscUndetectedZeroRateSqrt.lean`, `lean/InfoTheory/PaperProofs/BscUndetectedZeroRateSqrtSupport/` | 2026-12-06 |
 | claude-opus-sweep-2 | Serial attempts (fresh agent each) on open problems behind accepted Notes, upgrading a Note to Full Paper only on a substantial Lean-backed result: zero-error-broadcast-channel, pir-coded-collusion-capacity, timing-channel-general-queue, nonparametric-holder-kl-risk-log-gap, common-information-exact-vs-wyner, wiretap-channel-compound-secrecy | `attempts/<id>/*-claude-opus-5-5-*`, `paper/<note-slug>/` (only when upgrading) | 2026-12-06 |
-| gemini-neon | Site nav Papers->Preprints + draft, verify, referee, and publish full papers renewal-ctw-redundancy and haemers-quantum-functional-barrier | `build.py`, `paper/renewal-ctw-redundancy/*`, `paper/haemers-quantum-functional-barrier/*` | 2026-12-06 |
 
 ## Release & Visibility TODOs (Human-Gated)
 
