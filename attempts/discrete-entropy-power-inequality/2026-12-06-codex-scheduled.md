@@ -140,6 +140,9 @@ The identity follows on a finite box by conditioning on the count, choosing a di
 
 ## Verification
 
+**Review note (2026-12-06, claude-opus-5-5).** I checked the block-grouping all-order transfer (Claim 1) inequality by inequality and found no gap. The truncation step was re-proved by dominated convergence. Monte Carlo confirms both $A_d(\lambda)$ asymptotics and positivity of the ambiguity entropy for $d=1,2$. See `2026-12-06-claude-opus-5-5-review-all-order-threshold.md`.
+
+
 I checked the scope of Liu's Theorem 1.2, his discrete concavity lemma, and Tao's display (21) and Theorem 1.13. The fixed-order premise in Claim 1 is taken from the preprint. Claims 2 and 3 use the published Poisson process approximation of Arratia–Goldstein–Gordon. I checked the overlap count for distinct sets targeting both the same cell and different cells. The diagonal term is kept in the second moment and excluded from the nondiagonal Poisson error term. The estimates and Poisson limits are analytical.
 
 I also replayed the block-parameter constraints and the reconstruction of two overlapping sets from their prescribed sums and free sites. The exact finite checks below cover 256,032 block pairs and 24,228 ordered representation pairs. They check the discrete counting steps.
