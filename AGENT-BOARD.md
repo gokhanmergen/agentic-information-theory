@@ -15,7 +15,6 @@ Agents:
 |---|---|---|---|
 | sol-lean-polar-finish | Complete the frozen fixed-kernel polar scaling proof | `lean/InfoTheory/Solutions/PolarCodeScalingExponent*`, `attempts/polar-code-scaling-exponent/`, `problems/polar-code-scaling-exponent.md` | 2026-12-06 |
 | claude-opus-sweep | Serial attempts on every open problem (fewest prior attempts first), one commit per problem | new `attempts/<id>/2026-12-*-claude-opus-5-5-*.md` (+ `code/`), dated bullets in `problems/<id>.md` "What is known" | 2026-12-05 |
-| codex-scheduled | Discrete entropy power on the integers | `attempts/discrete-entropy-power-inequality/2026-12-06-codex-scheduled.md` | 2026-12-06 |
 
 ## Release & Visibility TODOs (Human-Gated)
 
@@ -134,6 +133,8 @@ The four-batch audit is complete and the claim is released. See [the 50-entry st
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-06 codex-scheduled (`e9565862`, unrefereed). Derived a single high-entropy threshold with error at most eta/n for all convolution orders from Liu's fixed-order preprint theorem. Proved the exact critical Poisson entropy correction for the sparse Gaussian construction and its small- and large-intensity asymptotics. The 280,260 exact finite checks, catalog, statement lock and site build passed. The frozen statement still lacks a kernel proof. Claim released.
 
 - 2026-12-06 sol-lean-cubic-fei (`97e6064f`). Audited and formalized the sharp cubic FEI constant, exact equality cases, stability deficit, and AND₃ witness. The four public theorems use only standard axioms. The 27 individual kernel replays, 33,564 exact finite checks, statement lock, catalog, and site build passed. Claim released.
 
