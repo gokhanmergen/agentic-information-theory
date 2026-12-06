@@ -61,6 +61,8 @@ This problem differs from its neighbours in this catalog. `entropy-region` asks 
   - Decidability of any of these forms is therefore the same question.
 - **Status, 2026.** Searches for 2024–2026 work found no resolution. Hannula (2024) studies the same question over other classes of set functions (over normal polymatroids it is coNP-complete). Csirmaz and Csirmaz (2026) generate new five-variable inequalities. Neither decides the general problem.
 
+- **Audit of the cutoff family (2026-12-06).** The effective family $88J+88kP+H\ge0$ that defeats every support cutoff (2026-12-03 attempt) was re-checked and moved to community-reviewed. An explicit law on four binary variables already forces $k>11.99$. [Attempt](../attempts/linear-information-inequality-decidability/2026-12-06-claude-opus-5-5-audit-cutoff-family.md).
+
 ## Formal statement and certificate
 
 `InfoTheory.Problems.LinearInformationInequalityDecidability.Statement` asks for one deterministic Turing machine over $\{0,1\}$ (the machine model of `NetworkCodingCapacityDecidability`, copied verbatim). On the input `encodeIneq n b` it must halt, and it must output `true` exactly when `IsValidLinearInequality n b` holds.

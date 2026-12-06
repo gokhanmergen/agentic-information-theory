@@ -1,0 +1,7 @@
+J(h*) = -1  P(h*) = 0  h*([4]) = 44  88J+88kP+H = -44
+Shannon violations: []
+Ingleton_ij slack: 1
+F at u* = -1.3884838272612345  claimed -1.3884838272612345
+grid min of F on the face: -1.3884784510846226
+A=2: best ratio 11.9964  (J=-0.02415, P=9.062e-04, H=1.1690); least cutoff-valid k > 11.996
+A=3: best ratio 11.9964  (J=-0.02416, P=9.062e-04, H=1.1690); least cutoff-valid k > 11.996
