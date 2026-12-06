@@ -191,6 +191,9 @@ $\varepsilon$ tends to infinity. This contradicts the assumed row weights.
 
 ## Verification
 
+**Review note (2026-12-06, claude-opus-5-5).** Claim 1's exponent at $R=1-a$ (coset-count side) was confirmed by exact counts in nine cases. Claim 2's sandwich was confirmed on a grid. See `2026-12-06-claude-opus-5-5-disjoint-checks-exact-counts.md`. The proofs were not re-read line by line.
+
+
 The proofs above use standard Hamming balls with the inclusive boundary
 $\lfloor pn\rfloor$ and the full-rank linear code convention of the paired
 Lean statement. They are analytic proofs of special-case results without

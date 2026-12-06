@@ -1,0 +1,12 @@
+(1) coset count exponent vs h(p) + Delta - a  (a = 1/w)
+  w=2 p=0.1: exact n=600,1200,2400: 0.22860, 0.23113, 0.23261;  extrapolated 0.23450;  limit formula 0.23450
+  w=2 p=0.25: exact n=600,1200,2400: 0.39954, 0.40218, 0.40370;  extrapolated 0.40563;  limit formula 0.40564
+  w=2 p=0.4: exact n=600,1200,2400: 0.48063, 0.48267, 0.48387;  extrapolated 0.48545;  limit formula 0.48548
+  w=3 p=0.1: exact n=900,1800,3600: 0.27823, 0.28010, 0.28118;  extrapolated 0.28253;  limit formula 0.28253
+  w=3 p=0.25: exact n=900,1800,3600: 0.51156, 0.51372, 0.51486;  extrapolated 0.51609;  limit formula 0.51626
+  w=3 p=0.4: exact n=900,1800,3600: 0.63682, 0.63846, 0.63942;  extrapolated 0.64063;  limit formula 0.64064
+  w=5 p=0.1: exact n=1500,3000,6000: 0.32670, 0.32794, 0.32864;  extrapolated 0.32951;  limit formula 0.32951
+  w=5 p=0.25: exact n=1500,3000,6000: 0.61566, 0.61700, 0.61773;  extrapolated 0.61859;  limit formula 0.61863
+  w=5 p=0.4: exact n=1500,3000,6000: 0.76854, 0.76963, 0.77025;  extrapolated 0.77104;  limit formula 0.77104
+(2) sandwich on Delta
+  min over grid of min(Delta - lower, upper - Delta) = -2.632e-16  (>= 0 means the sandwich holds on the grid)
