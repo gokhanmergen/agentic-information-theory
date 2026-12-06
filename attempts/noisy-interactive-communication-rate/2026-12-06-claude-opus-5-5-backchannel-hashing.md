@@ -48,10 +48,12 @@ mechanism other than cheaper hashing. The obstruction is the error-waste term $\
 
 - **Cheap hashes via listening.** These remove at most a $\sqrt{\log(1/\varepsilon)}$ factor.
   The $\varepsilon b$ waste from errors detected only at block ends is untouched. A positive
-  answer would need detection latency $O(1/\log(1/\varepsilon))\cdot$ per error rather than
-  $\Theta(b)$. Equivalently, it would need near-per-round consistency feedback at total cost
-  $O(h(\varepsilon))$, which the BMC back-rate $\tfrac12h(\eta)$ at forward cost $\eta$ cannot
-  supply: per-round feedback needs $\eta=\Omega(1)$.
+  answer needs each error to waste only $O(\log(1/\varepsilon))$ rounds on average, so that
+  the total waste is $O(\varepsilon\log(1/\varepsilon))=O(h(\varepsilon))$. That requires
+  consistency feedback within $O(\log(1/\varepsilon))$ rounds. Over the back-channel this
+  needs $\tfrac12h(\eta)\gtrsim1/\log(1/\varepsilon)$, i.e.
+  $\eta\gtrsim1/\log^2(1/\varepsilon)$ forward loss, which is far more than
+  $h(\varepsilon)$.
 
 ## References
 
