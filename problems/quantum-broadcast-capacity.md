@@ -45,6 +45,8 @@ Because classical discrete memoryless broadcast channels embed as diagonal c-q b
 
 - **Noncommuting counterexample (December 2026):** An [independent audit and perturbation](../attempts/quantum-broadcast-capacity/2026-12-03-codex-attack-quantum-broadcast.md) matches the classical separation to the full c-q statement and gives rational output matrices that do not commute at either receiver. The certified sum-rate gap exceeds $7.4\cdot10^{-7}$ nats per use. The full capacity region remains open.
 
+- **Disproof reviewed (2026-12-06).** The noncommuting c-q separation (gap $>7.4\cdot10^{-7}$ nats per use) is now community-reviewed. Its proof was re-derived, the Arb lifting certificate rerun and `DiagonalLift.lean` kernel-replayed. No Lean `disproof` of the frozen `Statement` exists yet. [Audit](../attempts/quantum-broadcast-capacity/2026-12-06-claude-opus-5-5-audit-disproof.md).
+
 ## Formal statement and certificate
 
 - **Statement audit (updated 2026-12-02).** The Lean
