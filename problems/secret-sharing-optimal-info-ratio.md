@@ -56,6 +56,8 @@ The known general upper bounds are exponential in $n$. Williamson (2026, preprin
 - T. Liu and V. Vaikuntanathan, "Breaking the circuit-size barrier in secret sharing," *Proc. 50th ACM STOC*, 699–708 (2018).
 - B. Applebaum, A. Beimel, O. Farràs, O. Nir, and N. Peter, "Secret-sharing schemes for general and uniform access structures," *EUROCRYPT 2019* / *STOC 2020* (2020).
 
+- **Matching-selector checks (2026-12-06).** $\sigma(\Gamma_2)=3/2$ exactly: a GF(17) linear scheme plus a full Shannon LP lower bound, both independently re-verified. For $\Gamma_3$ the full Shannon LP gives $\sigma\ge2$ and the total bound 12, both tight for Shannon inequalities. [Check](../attempts/secret-sharing-optimal-info-ratio/2026-12-06-claude-opus-5-5-independent-gamma-k-check.md).
+
 ## Formal statement and certificate
 
 - **Adversarial check (2026-11-27): Statement is faithful and still open.** `optimalSecretSharingRatio Γ`

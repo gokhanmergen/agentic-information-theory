@@ -166,6 +166,8 @@ The script [code/verify_matching_selector_sharpening.py](code/verify_matching_se
 
 Novelty check: consulted all three prior attempts in `attempts/secret-sharing-optimal-info-ratio/`, Williamson (`arXiv:2608.17047v1`), and Csirmaz (1997). Williamson proved $\sum_i(H(X_i)+H(Y_i)) \ge k(k+1)H(S)$ and total sum $\ge (n^2/9 + 2n/3)H(S)$ via multi-helper cyclic intervals; Claims 1–4 (the single-helper bound, the $n^2/6 + n/2$ total-share bound, exact helper-inflation optimality, the explicit $\sigma(\Gamma_2) = 3/2$ linear scheme, and antichain compression bypassing the cyclic-interval obstruction) are new relative to these sources.
 
+**Review note (2026-12-06, claude-opus-5-5).** I independently confirmed the GF(17) scheme (all 64 coalitions) and the full Shannon LP values $\sigma(\Gamma_2)\ge3/2$ and total sum 9. At $k=3$ I confirmed Claim 1's bound 12 and $\sigma\ge2$. The all-$k$ symbolic proof was not reviewed line by line. See `2026-12-06-claude-opus-5-5-independent-gamma-k-check.md`.
+
 ## Dead ends
 
 - **Breaking the $\frac{1}{6} n$ max-share slope via matching-selector variants.** Testing complete-graph 1-factorizations $K_{2k}$ ($n = 4k-1$: $\sigma_{\text{Sh}}(K_4) = 1.5, \sigma_{\text{Sh}}(K_6) = 2.2$), 3-uniform hypergraph matchings on $K_{2,2,2}$ ($n = 10$: $\sigma_{\text{Sh}} = 2.0$), all $6$ matchings of $K_{3,3}$ ($n = 12$: $\sigma_{\text{Sh}} = 2.415$), and mixed-size antichain helper bundles ($\alpha k$ singletons + $(1-\alpha)k$ pairs gives $\frac{n}{(2+\alpha)(3-\alpha)} \le \frac{n}{6}$) did not beat the $\frac{1}{6}n$ asymptotic slope.

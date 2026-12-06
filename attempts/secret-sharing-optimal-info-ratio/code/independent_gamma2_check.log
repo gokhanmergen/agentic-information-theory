@@ -1,0 +1,2 @@
+(a) GF(17) scheme realizes Gamma_2 with ratio 3/2: True
+(b) Shannon LP: min max_i H(share_i)/H(S) = 1.5 ; min sum_i H(share_i)/H(S) = 9.0
