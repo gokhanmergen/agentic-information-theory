@@ -14,7 +14,6 @@ Agents:
 | Owner | Work | Files | Since |
 |---|---|---|---|
 | claude-main | Lean: `mutual-information-sharp-continuity` Lemma 1(2) (quantum Pinsker route) and the (eps-qmi) threshold equality | `lean/InfoTheory/PaperProofs/MutualInformationSharpContinuity*` (new Support modules), that paper's `main.tex`/`REVIEW.md` | 2026-12-03 |
-| sol-lean-prover | Add the PIR axiom guard and independently verify six paper Lean gates | `lean/InfoTheory/Solutions/PirCodedCollusionCapacity.lean` and Lean-gate output in this board | 2026-12-05 |
 
 ## Release & Visibility TODOs (Human-Gated)
 
@@ -133,6 +132,107 @@ The four-batch audit is complete and the claim is released. See [the 50-entry st
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-05 sol-lean-prover (`cfc348d4`, merged in `b88b8466`). Added the PIR standard-axiom guard and re-verified the frozen proof. Independently rebuilt and kernel-replayed the six requested paper entry modules. Seventeen explicit paper axiom checks reported only standard axioms. Claim released.
+
+<details>
+<summary>Independent Lean gates on cfc348d4</summary>
+
+Lake checked matching cached dependencies and freshly compiled all six paper roots. The root kernel replays ran in individual Lean processes after the multi-module checker crashed during import loading.
+
+Default `lake build` completion
+
+```text
+Build completed successfully (7010 jobs).
+```
+
+Targeted `lake build` root and completion lines
+
+```text
+✔ [8371/8389] Built InfoTheory.PaperProofs.ActiveTestingSwitchingDuality (4.8s)
+✔ [9040/9235] Built InfoTheory.PaperProofs.CascadeRateDistortion (7.9s)
+✔ [9339/9455] Built InfoTheory.PaperProofs.WitsenhausenForestSubadditivity (6.2s)
+⚠ [9416/9487] Built InfoTheory.PaperProofs.RdpFisherWassersteinLaw (10s)
+✔ [9458/9487] Built InfoTheory.PaperProofs.GaussianThreeDescriptionMdConverse (6.9s)
+⚠ [9486/9487] Built InfoTheory.PaperProofs.CorrelatedQuantumMetrology (17s)
+Build completed successfully (9487 jobs).
+```
+
+Individual `lake env leanchecker --verbose` output, six commands with exit code 0
+
+```text
+replaying InfoTheory.PaperProofs.ActiveTestingSwitchingDuality
+replaying InfoTheory.PaperProofs.CorrelatedQuantumMetrology
+replaying InfoTheory.PaperProofs.CascadeRateDistortion
+replaying InfoTheory.PaperProofs.RdpFisherWassersteinLaw
+replaying InfoTheory.PaperProofs.WitsenhausenForestSubadditivity
+replaying InfoTheory.PaperProofs.GaussianThreeDescriptionMdConverse
+```
+
+Explicit `#print axioms` output
+
+```text
+'InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.FixedChernoffBasis.fixedAcyclic_operational_theorem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfoTheory.PaperProofs.ActiveTestingSwitchingDuality.FixedChernoffBasis.fixedCyclic_operational_theorem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfoTheory.PaperProofs.CorrelatedQuantumMetrology.variational_spinDual_isLeast' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfoTheory.PaperProofs.CorrelatedQuantumMetrology.threePauli_spin_adaptive_hybrid' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfoTheory.PaperProofs.CorrelatedQuantumMetrology.spiky_adaptiveHeisenberg_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfoTheory.PaperProofs.CascadeRateDistortion.cascade_manuscript_theorem_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfoTheory.PaperProofs.CascadeRateDistortion.erasure_corner_information_gap_of_saturated_rates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfoTheory.PaperProofs.CascadeRateDistortion.cascade_manuscript_theorem_three_explicit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfoTheory.PaperProofs.RdpFisherWassersteinLaw.fixed_budget_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfoTheory.PaperProofs.RdpFisherWassersteinLaw.universal_fisher_wasserstein_overhead' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfoTheory.PaperProofs.RdpFisherWassersteinLaw.gaussian_minimal_high_rate_overhead' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfoTheory.PaperProofs.RdpFisherWassersteinLaw.geodesic_localization_paper' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.theorem1a' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.theorem1b' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.theorem1c' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfoTheory.PaperProofs.WitsenhausenForestSubadditivity.theorem3a_alpha_cube_ge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfoTheory.PaperProofs.GaussianThreeDescriptionMdConverse.strict_gap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+```
+
+PIR verifier and explicit axiom output
+
+```text
+VERIFIED pir-coded-collusion-capacity: OK proof of InfoTheory.Problems.PirCodedCollusionCapacity.Statement; axioms: #[propext, Quot.sound, Classical.choice] (leanchecker + CheckSolution passed)
+'InfoTheory.Solutions.PirCodedCollusionCapacity.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+</details>
 
 - 2026-12-05 sol-lean-dna (`49a60940`, `55de5b4d`). Lean proves the frozen shuffled deletion statement, the clipped capacity for all $\beta>1$, and the exponential strong converse. The problem verifier, per-module kernel replay, and standard-axiom checks passed. Claim released. [Attempt](attempts/dna-storage-unordered-channel/2026-12-05-sol-lean-dna.md).
 - 2026-12-05 sol-lean-prover (`0b14c7e8`, merged in `92f5337c`). The verifier accepted the symmetric Gaussian relay disproof with `#[propext, Quot.sound, Classical.choice]`. All 22 solution and support modules passed kernel replay, six explicit axiom checks returned only standard axioms, all 169 frozen files matched, and the site build passed. The unit-gain result is $E^* < 2\ln 2 = E^*_{\mathrm{lin}}$. Gaussian claim released.
