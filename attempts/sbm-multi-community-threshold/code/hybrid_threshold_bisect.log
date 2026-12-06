@@ -1,0 +1,7 @@
+q=3: c_an=0.16198, empirical threshold c* ~ 0.47113 = 2.909 c_an
+q=4: c_an=0.08379, empirical threshold c* ~ 0.31270 = 3.732 c_an
+q=5: c_an=0.05059, empirical threshold c* ~ 0.23622 = 4.669 c_an
+python3 hybrid_threshold_bisect.py  32.04s user 0.13s system 3% cpu 17:05.86 total
+tee hybrid_threshold_bisect.log  0.00s user 0.00s system 0% cpu 17:05.86 total
+
+[exited with code 0]

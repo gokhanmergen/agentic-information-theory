@@ -1,0 +1,22 @@
+(b) S_q-symmetric pairs: min deficit I(Y1)+I(Y2)-I(Y1,Y2) over 3000 random pairs
+  q=3 c= 1*c_an=0.16198: min deficit +3.999e-10 
+  q=3 c= 3*c_an=0.48594: min deficit +4.194e-10 
+  q=3 c=10*c_an=1.61980: min deficit -1.156e-01 (violation!)
+  q=3 c=30*c_an=4.85939: min deficit -3.471e-01 (violation!)
+  q=4 c= 1*c_an=0.08379: min deficit +3.711e-11 
+  q=4 c= 3*c_an=0.25138: min deficit +1.912e-10 
+  q=4 c=10*c_an=0.83792: min deficit -5.429e-02 (violation!)
+  q=4 c=30*c_an=2.51376: min deficit -2.737e-01 (violation!)
+  q=5 c= 1*c_an=0.05059: min deficit +1.611e-11 
+  q=5 c= 3*c_an=0.15177: min deficit +1.240e-11 
+  q=5 c=10*c_an=0.50590: min deficit -1.740e-02 (violation!)
+  q=5 c=30*c_an=1.51770: min deficit -2.004e-01 (violation!)
+(a) non-symmetric random channels (3 outputs each), random search for a violation
+  q=3 c=0.0: min deficit +4.680e-05 
+  q=3 c=0.01: min deficit -5.152e-04 (violation)
+  q=3 c=0.1: min deficit -1.130e-02 (violation)
+  q=3 c=1.0: min deficit -1.414e-01 (violation)
+  q=4 c=0.0: min deficit +8.564e-05 
+  q=4 c=0.01: min deficit -1.597e-03 (violation)
+  q=4 c=0.1: min deficit -3.766e-02 (violation)
+  q=4 c=1.0: min deficit -4.211e-01 (violation)
