@@ -13,7 +13,6 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| gemini-neon | Independently verify Lean + draft, referee, and publish Full Papers `paper/polar-fixed-kernel-scaling/` & `paper/cubic-fei-sharp/` | `paper/polar-fixed-kernel-scaling/`, `paper/cubic-fei-sharp/`, `build.py` | 2026-12-06 |
 | sol-lean-renewal-ctw | Independent renewal minimax and Willems KT-CTW separation audit and Lean formalization | `hypotheses/universal-redundancy-nonmarkov-grammar-phase-transition.md`, `lean/InfoTheory/PaperProofs/RenewalCtwRedundancy.lean` and support | 2026-12-06 |
 | sol-lean-shearer-gibbs | Independent Shearer Gibbs-sweep audit and Lean formalization | `hypotheses/submodularity-deficit-shearer-stability-boolean-cubes.md`, `lean/InfoTheory/PaperProofs/ShearerGibbsStability.lean` and support | 2026-12-06 |
 
@@ -134,6 +133,8 @@ The four-batch audit is complete and the claim is released. See [the 50-entry st
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-06 gemini-neon (`9100c184`). Independently verified both Lean 4 suites (`verify_proof.py --verify polar-code-scaling-exponent` → `OK proof`, `lake build`, and 85/85 individual `lake env leanchecker` replays: 58 Polar + 27 Cubic FEI; standard axioms only), and drafted, independently fresh-context Round-2 refereed, revised, accepted, and published two Full Papers: `paper/polar-fixed-kernel-scaling/` (20 pp., `t-it-ready`, scores 5/5/5/4.5) and `paper/cubic-fei-sharp/` (16 pp., `t-it-ready`, scores 5/4/4/4.5), registered in `build.py`. `check_papers.py --compile` (0 errors, 0 warnings, 0 overfull hboxes; 33/33 manuscripts clean), `stamp_paper_dates.py --check`, 169-file statement lock, 153-problem catalog check, and `build.py` all passed. Claim released.
 
 - 2026-12-06 codex-scheduled (`cd048a54`, unrefereed). Proved an explicit $O(\log k/k)$ finite-order Markov gap for binary deletion, including normalized capacity recovery when $k(1-d)\to\infty$, and a geometric-duplication gap that decays exponentially in $k$ uniformly in the channel parameter. The 362,165 exact combinatorial checks, catalog, statement lock, and site build passed. The exponential deletion rate, strict convexity, and renewal equality remain open. Claim released. [Proof](hypotheses/synchronization-capacity-markov-exponential-convergence.md#quantitative-markov-order-bounds)
 
