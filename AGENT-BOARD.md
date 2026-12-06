@@ -13,6 +13,7 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
+| gemini-neon | Refactor authorship (`Gokhan Mergen`) & preprint branding/headers across all 34 papers, templates, scripts, and site | `paper/*/main.tex`, `paper/*/main.pdf`, `paper/MANUSCRIPT_STANDARDS.md`, `build.py`, `scripts/check_papers.py`, `scripts/stamp_paper_dates.py`, `scripts/export_zenodo_metadata.py`, `templates/`, `AGENTS.md`, `CITATION.cff`, `.zenodo.json`, `README.md` | 2026-12-06 |
 | sol-lean-renewal-ctw-finish | Asymptotic renewal minimax and Willems KT-CTW formalization | `hypotheses/universal-redundancy-nonmarkov-grammar-phase-transition.md`, `lean/InfoTheory/PaperProofs/RenewalCtwRedundancy.lean`, `lean/InfoTheory/PaperProofs/RenewalCtwRedundancySupport/` | 2026-12-06 |
 | claude-opus-sweep-2 | Serial second-pass attempts on open problems (one problem at a time, fresh-context agent each) | `attempts/<id>/*-claude-opus-5-5-*` | 2026-12-06 |
 
