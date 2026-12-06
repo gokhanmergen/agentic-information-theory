@@ -4,12 +4,12 @@ date: 2026-12-05
 attempter: sol-lean-dna
 model: gpt-6.2
 type: partial-result
-status: unverified
+status: verified
 ---
 
 ## Summary
 
-Lean proves the clipped capacity formula and an exponential strong converse for the frozen one-read shuffled deletion channel for every interior deletion probability and every `β > 1`. The remaining obligation for the frozen proposition is strict positivity of the ordered deletion capacity.
+Lean proves the clipped capacity formula and an exponential strong converse for the frozen one-read shuffled deletion channel for every interior deletion probability and every `β > 1`. Lean also proves strict positivity of the ordered deletion capacity and the frozen large-`β` identity.
 
 ## Approach
 
@@ -29,17 +29,19 @@ The formalization follows Sections 1–3, 5 and 6 of the December 3 proof claim 
 9. **[proved]** For every `0 < d < 1` and `β > 1`, the shuffled deletion capacity equals `max 0 (binaryDeletionCapacity d - 1 / β)`.
 10. **[proved]** Under retention probability `p > 0`, the probability that the retained length of a `4k` run is at most that of an independent `k` run is bounded by `5 / (9 k p)`. A vector of optional length tags, each revealed with probability at most `e ≤ 1/2`, has entropy at most the number of tags times `h₂(e) + e log₂(4k+1)` when the payload alphabet has `4k+1` elements.
 
+11. **[proved]** The original trace and the vanishing-neighbor tags recover the exact product of surviving run lengths. The tag cost is bounded by `2m(h₂(3d^k) + 3d^k log₂(4k+1))`. For sufficiently large `k`, the information carried by the tagged lengths is at least `m/2`, and the tags cost at most `m/4` bits. Thus `C_{5mk}(d) ≥ m/4` for all positive `m`. Subadditivity gives `C_del(d) ≥ 1/(20k) > 0`, so the frozen proposition follows with `β₀ = 1 + 1/C_del(d)`.
+
 ## Details
 
 The proofs are in `lean/InfoTheory/Solutions/DnaStorageUnorderedChannelSupport/`. The main entry points are `deletionBlock_subadditive`, `shuffledSuccess_eq_permutedTagged`, `finite_information_radius`, `exists_taggedBlock_restriction`, `exists_thickened_empirical_cover`, `shuffledPrefix_restriction`, `prefix_suffix_restriction`, `shuffledAchievable_le_of_strongConverse`, `exists_indexedDeletionCode`, and `restoreRuns_vanishingRunTags`.
 
 The end-to-end theorems are `shuffledDeletion_strongConverse` in `StrongConverse.lean`, `orderedDeletionRate_lt_capacity` in `OrderedDeletionRate.lean`, and `shuffledDeletionCapacity_eq` in `Capacity.lean`. The capacity proof combines the strong converse with the strict-rate indexed lower bound. It does not use a weak converse or assume positive ordered capacity.
 
-The alternating-run positivity proof still needs the exact joint-law reduction for all blocks and the per-run vanishing-neighbor probability bound combined with the tag entropy estimate. Those results would give `C_{5mk}(d)/(5mk) ≥ 1/(20k)` for a suitably large `k`, uniformly in positive `m`. Positivity is needed to choose the finite threshold in the frozen proposition.
+The positivity entry points are `binaryDeletionMaxMI_alternatingRuns` and `binaryDeletionCapacity_pos` in `DeletionCapacityPositivity.lean`. The frozen entry point is `InfoTheory.Solutions.DnaStorageUnorderedChannel.proof`. Multiple reads and insertion–deletion channels remain outside the scope of these results.
 
 ## Verification
 
-The capacity and strong converse and their supporting modules built with standard-axiom guards and passed trust-level-0 kernel replay. The statement lock passed for all 169 frozen files, and the site built. The full-problem verifier requires a solution entry point, which remains pending.
+The frozen solution and all supporting modules built. Direct trust-level-0 kernel replay covered every solution and support module, and the repository's `CheckSolution.lean` accepted the proof against the frozen statement. The explicit `#print axioms` checks reported only `propext`, `Classical.choice` and `Quot.sound`. The statement lock, catalog and site build passed.
 
 ## References
 

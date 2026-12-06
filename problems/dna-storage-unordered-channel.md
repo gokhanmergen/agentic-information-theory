@@ -1,10 +1,10 @@
 ---
 id: dna-storage-unordered-channel
 title: Capacity of the Shuffled Noisy-Draws DNA Storage Channel with Deletion Noise
-summary: An unrefereed mathematical proof gives the capacity when each binary strand is read once with independent deletions and the traces arrive in random order. The formula subtracts the indexing cost from the ordered deletion capacity and takes the positive part.
+summary: A Lean-verified proof gives the capacity when each binary strand is read once with independent deletions and the traces arrive in random order. The formula subtracts the indexing cost from the ordered deletion capacity and takes the positive part.
 status: partially-solved
-formal_status: claimed-resolved
-formal_status_note: "In-repo unverified proof claims the one-read, independent-deletion capacity (C_del(d) − 1/β)^+ for all β>1, implying the frozen large-β identity. External Liu–Raviv preprint addresses BSC shuffling. Multi-read deletion remains open here."
+formal_status: proved
+formal_status_note: "Lean proves the frozen large-β identity, the clipped capacity formula for all β>1, and an exponential strong converse in the one-read independent-deletion model. Multiple reads and insertion–deletion remain outside the result."
 category: network-coding
 posed_by: Ilan Shomorony and Reinhard Heckel; Nir Weinberger and Neri Merhav
 posed_year: 2021
@@ -39,12 +39,12 @@ For **noiseless** shuffling and for **memoryless substitution channels** (such a
   - **BSC case closed for all parameters (2026, unrefereed).** Liu and Raviv, "The Capacity of the Noisy Torn Paper Channel and the Noisy Shuffling Channel" (arXiv:2610.19300v1, 13 Oct 2026, Thm 2), prove the converse $\limsup \frac1n \sup I(X;Y) \le (1-h(p)-\alpha)^+$ for the noisy shuffling channel with $\mathrm{BSC}(p)$, $p\in(0,1/2)$, where $\alpha = \lim \log n/\ell$ ($=1/\beta$ in this file's normalization). Liu–Raviv say Shomorony–Heckel's index-based scheme achieves every rate below $1-h(p)-1/\beta$, and that the gap left by [Shomorony–Heckel] in part of the parameter range was on the converse side; that is the side their Theorem 2 supplies. Together these give capacity $(1-h(p)-1/\beta)^+$ for every $p$ and $\beta$. (So the general upper bound attributed to Shomorony–Heckel in the bullet above should be read as holding only in their parameter range; not re-checked against SH 2021.) Their discussion (Sec. V) lists insertions and deletions, where the noise also changes the fragment lengths, as an open extension. So the deletion question below is still open as of Oct 2026, and the BSC analogue of the frozen law holds at every $\beta$, not only for large $\beta$.
 - **Deletion and insertion–deletion noise:**
   - Lenz, Siegel, Wachter-Zeh, and Yaakobi (2019, 2020) constructed explicit coding schemes and derived bounds for unordered sets of strings under substitutions and deletions.
-  - **One read per strand with independent deletions (2026-12-03, unrefereed):** A mathematical proof gives $C_{\mathrm{shuf\text{-}del}}(d,\beta)=(C_{\mathrm{del}}(d)-1/\beta)^+$ for all $0<d<1$ and $\beta>1$. At any fixed rate strictly above capacity, success probability decays exponentially in $ML$. The converse uses uniform likelihood bounds for fixed input blocks before shuffling, while the achievability argument uses indexing and an outer code. The underlying finite deletion trace concatenation identity has been kernel-checked in Lean. General insertion–deletion noise and other coverage depths remain outside the result. [Attempt](https://github.com/gokhanmergen/agentic-information-theory/blob/main/attempts/dna-storage-unordered-channel/2026-12-03-codex-attack-unordered-deletion.md).
+  - **One read per strand with independent deletions (Lean-verified):** The capacity is $C_{\mathrm{shuf\text{-}del}}(d,\beta)=(C_{\mathrm{del}}(d)-1/\beta)^+$ for all $0<d<1$ and $\beta>1$. At any fixed rate strictly above capacity, success probability decays exponentially in $ML$. The converse uses uniform likelihood bounds for fixed input blocks before shuffling, while the achievability argument uses indexing and an outer code. Lean verifies the capacity formula, the uniform exponential strong converse, and the strict positivity needed for the frozen large-β identity. General insertion–deletion noise and other coverage depths remain outside the result. [Attempt](https://github.com/gokhanmergen/agentic-information-theory/blob/main/attempts/dna-storage-unordered-channel/2026-12-03-codex-attack-unordered-deletion.md).
 
 ## Formal statement and certificate
 
 Adversarial audit (2026-11-27): the Lean `Statement` covers the shuffling channel with exactly
-one independent trace of each input strand. The 2026-12-03 mathematical proof applies to this model.
+one independent trace of each input strand. The [Lean solution](../lean/InfoTheory/Solutions/DnaStorageUnorderedChannel.lean) proves this statement.
 - The noiseless (`1 - 1/β`) and BSC (`1 - h(p) - 1/β`, large β) laws are proved results
   (Shomorony–Heckel 2021).
 - A search (2026-11-28) found no 2024–2026 result for deletion noise. The closest is Liu–Raviv
@@ -56,12 +56,11 @@ Certificate `lean/InfoTheory/Known/Certificates/DnaStorageUnorderedChannel.lean`
   noiseless law `1 - 1/β`, using `C_del(0) = 1`.
 - The right-hand side is `≤ 1 - d - 1/β`.
 
-Not certified: that the set of achievable rates is bounded above, which is needed to rule out the
-`sSup` junk value.
+The solution bounds the set of achievable rates above by the clipped capacity formula.
 
 ## Literature and scope audit
 
-The frozen model shuffles exactly one independently corrupted trace of each input strand and asks for the formula without the positive-part operator for all sufficiently large $\beta$ at each fixed $0<d<1$. The local argument claims the positive-part expression for every $\beta>1$, so positivity of binary deletion capacity at each fixed $d<1$ yields the required large-$\beta$ specialization. Liu–Raviv’s external symmetric-substitution result concerns a different strand channel. Multiple reads, erasures of whole strands, or joint read noise require separate statements.
+The frozen model shuffles exactly one independently corrupted trace of each input strand and asks for the formula without the positive-part operator for all sufficiently large $\beta$ at each fixed $0<d<1$. The formalization proves the positive-part expression for every $\beta>1$ and the positivity of binary deletion capacity at each fixed $0<d<1$, yielding the large-$\beta$ specialization. Liu–Raviv’s external symmetric-substitution result concerns a different strand channel. Multiple reads, erasures of whole strands, or joint read noise require separate statements.
 
 [Liu–Raviv external preprint](https://arxiv.org/abs/2610.19300)
 
