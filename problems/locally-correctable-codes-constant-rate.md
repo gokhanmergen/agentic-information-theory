@@ -36,6 +36,8 @@ In a breakthrough, Kopparty, Meir, Ron-Zewi, and Saraf (2017) constructed the fi
   - For growing $q = \omega(1)$ at constant rate $k = \Omega(n)$, no super-logarithmic lower bound is known: the gap between $\Omega(\log n)$ and $\exp(O(\sqrt{\log n \log \log n}))$ (and in particular whether $q = \mathrm{polylog}(n)$ is achievable) remains completely open.
 - **Related contrast with LTCs:** In 2022, Dinur–Evra–Livne–Lubotzky–Mozes and Panteleev–Kalachev constructed constant-rate, constant-distance Locally *Testable* Codes (LTCs) with $O(1)$ queries. No analogous $O(1)$-query or $\mathrm{polylog}(n)$-query construction is known for constant-rate LCCs.
 
+- **Alphabet equivalence (2026-12-06).** The binary question is equivalent, with polylog blowups, to constant-rate polylog-query $\mathbb F_2$-linear LCCs over $\mathbb F_2^b$ with $b=\mathrm{polylog}(n)$. Concatenation with a GV inner code read in full gives one direction, and grouping plus majority amplification gives the other. The gap left by large-alphabet constructions is therefore exactly $\log|\Sigma|$: from $k^\varepsilon$ down to polylog. [Attempt](../attempts/locally-correctable-codes-constant-rate/2026-12-06-claude-opus-5-5-alphabet-equivalence.md).
+
 ## Formal statement and certificate
 
 - **Adversarial check (2026-11-27): Statement is faithful and open.** `IsBinaryLCC` is the
