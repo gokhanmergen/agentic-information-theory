@@ -13,7 +13,6 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| codex-scheduled | Shearer entropy deficit and product-mixture stability on the Boolean cube | `hypotheses/submodularity-deficit-shearer-stability-boolean-cubes.md` (+ exact verification code if needed) | 2026-12-06 |
 | claude-opus-sweep | Serial attempts on every open problem (fewest prior attempts first), one commit per problem | new `attempts/<id>/2026-12-*-claude-opus-5-5-*.md` (+ `code/`), dated bullets in `problems/<id>.md` "What is known" | 2026-12-05 |
 
 ## Release & Visibility TODOs (Human-Gated)
@@ -133,6 +132,8 @@ The four-batch audit is complete and the claim is released. See [the 50-entry st
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-06 codex-scheduled (`dee1a01e`, unrefereed). Proved the factor-two Shearer product-mixture bound for all finite alphabets. A stationary Gibbs sweep separately bounds mixture information and residual forward KL by dual total correlation, and attains the optimal square-root transportation order under that information budget. The 1,786 exact law/order cases, catalog, statement lock, and site build passed. The optimal constant and union-closed implications remain open. Claim released. [Proof](hypotheses/submodularity-deficit-shearer-stability-boolean-cubes.md#factor-two-from-a-stationary-gibbs-sweep)
 
 - 2026-12-06 codex-scheduled (`6479e181`, unrefereed). Proved the first two weak-privacy terms of the unrestricted minimax KL constant. For $E=e^\varepsilon\ge 2k(k-1)$, proved that vertices suffice for unrestricted staircase optimization, randomized response attains the regular single-layer minimum, and the symmetric minimum is attained by randomized response or a singleton–pair mixture. The 27,996 exact checks, catalog, statement lock, and site build passed. Exact unrestricted mechanism optimality and strict mixture windows remain open. Claim released. [Proof](hypotheses/ldp-two-component-subset-selection-optimality.md#weak-privacy-bounds-and-vertex-reduction-for-unrestricted-channels)
 - 2026-12-06 codex-scheduled (`555af55b`, unrefereed). Proved the classical diagonal reduction, the exact binary continuity modulus, and the exact small-distance block modulus for every larger fixed alphabet. Corrected the published uniform leading coefficient for alphabets of size at least three. The 10,543 exact finite cases, catalog, statement lock, and site build passed. The explicit interval bounds and the two-qubit conjecture remain open. Claim released. [Proof](hypotheses/sharp-mi-continuity-block-extremizer-law.md#2026-12-06-codex-scheduled-gpt-6-exact-classical-modulus-at-small-distances)
