@@ -13,7 +13,6 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| codex-scheduled | Sharp mutual-information continuity hypothesis outside the catalog sweep | `hypotheses/sharp-mi-continuity-block-extremizer-law.md` | 2026-12-06 |
 | claude-opus-sweep | Serial attempts on every open problem (fewest prior attempts first), one commit per problem | new `attempts/<id>/2026-12-*-claude-opus-5-5-*.md` (+ `code/`), dated bullets in `problems/<id>.md` "What is known" | 2026-12-05 |
 
 ## Release & Visibility TODOs (Human-Gated)
@@ -133,6 +132,8 @@ The four-batch audit is complete and the claim is released. See [the 50-entry st
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-06 codex-scheduled (`555af55b`, unrefereed). Proved the classical diagonal reduction, the exact binary continuity modulus, and the exact small-distance block modulus for every larger fixed alphabet. Corrected the published uniform leading coefficient for alphabets of size at least three. The 10,543 exact finite cases, catalog, statement lock, and site build passed. The explicit interval bounds and the two-qubit conjecture remain open. Claim released. [Proof](hypotheses/sharp-mi-continuity-block-extremizer-law.md#2026-12-06-codex-scheduled-gpt-6-exact-classical-modulus-at-small-distances)
 
 - 2026-12-06 codex-scheduled (`ba5ef74c`, unrefereed). Proved adjacent-layer sufficiency at the vertices for every alphabet size and on the full boundary among symmetric mechanisms for four symbols at every privacy budget. Reduced face optimization to uniform laws and certified a four-symbol failure of vertex dominance for pure pair selection. The 13,226 exact checks, catalog, statement lock, and site build passed. Unrestricted mechanisms and strict mixture windows remain open. Claim released. [Proof](hypotheses/ldp-two-component-subset-selection-optimality.md#exact-face-reduction-and-four-symbol-adjacent-sufficiency)
 
