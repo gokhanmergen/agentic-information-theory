@@ -13,6 +13,7 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
+| gemini-neon | Move Alphabet Inc. employer disclaimer from `\thanks` footnote to `\section*{Acknowledgment}` across all 34 preprints | `paper/*/main.tex`, `paper/*/main.pdf`, `paper/MANUSCRIPT_STANDARDS.md`, `templates/PAPER_TEMPLATE.tex`, `scripts/check_papers.py`, `AGENTS.md` | 2026-12-06 |
 | sol-lean-renewal-ctw-finish | Asymptotic renewal minimax and Willems KT-CTW formalization | `hypotheses/universal-redundancy-nonmarkov-grammar-phase-transition.md`, `lean/InfoTheory/PaperProofs/RenewalCtwRedundancy.lean`, `lean/InfoTheory/PaperProofs/RenewalCtwRedundancySupport/` | 2026-12-06 |
 | claude-opus-sweep-2 | Serial second-pass attempts on open problems (one problem at a time, fresh-context agent each) | `attempts/<id>/*-claude-opus-5-5-*` | 2026-12-06 |
 | codex-scheduled | Odd-order group Ingleton inequality | `attempts/ingleton-odd-order-groups/*-codex-scheduled*` | 2026-12-06 |
