@@ -77,6 +77,27 @@ while each cluster has size $2^{\rho n}$.
 - Single-letter: $\alpha_2(C_5) = 1$ (Example 1). Two letters, exact by integer programming:
   $\alpha_k(C_5^2) = 5, 4, 2, 2, 2, 2, 1$ for $k = 1, \dots, 7$ (audit, Claim 6).
 - **Exact tradeoff for product clusters (2026-12-03, unrefereed):** The support function at weight $\lambda\ge 0$ on the noiseless rate is $\log_2\max\{\sqrt5,1+2^\lambda,5^\lambda\}$. The region is the same when each cluster is a union of subexponentially many rectangles. Hu–Shayevitz's Example 1 and Shannon's code also give an unrestricted lower bound on the right derivative at zero of $-\log_2(\sqrt5-1)$. [Attempt](https://github.com/gokhanmergen/agentic-information-theory/blob/main/attempts/zero-error-broadcast-channel/2026-12-03-codex-attack-zero-error-bc.md).
+- **Beyond $C_5$ (2026-12-06, unrefereed; Lean-verified core).** The pentagon argument extends to
+  any graph with a *separating* optimal orthonormal representation. Such a representation has
+  unit vectors, orthogonal on non-edges, with $|\langle u_a,u_b\rangle|\le\beta<1$ for
+  $a\ne b$ and handle overlaps $\ge\sigma$. For these graphs
+  $C_\rho(G)\le\log\sigma^{-2}-\mu(\rho)$ with $\mu>0$ for every $\rho>0$, so
+  $\rho^*(G)=0$ when $\sigma^{-2}=\Theta(G)$
+  (`lean/InfoTheory/PaperProofs/ZeroErrorBroadcastFreeLunch.lean`). Consequences:
+  - For $k$-regular $G$ with $\Theta(G)$ equal to the Hoffman ratio bound, $\rho^*(G)>0$ iff
+    $G$ is a disjoint union of equal cliques. This covers Paley graphs, Kneser graphs,
+    Petersen, Hamming graphs, hypercubes, regular bipartite graphs and $K_{t\times r}$.
+  - When $\alpha=\bar\chi$, a "swap" (two maximum independent sets differing in exactly one
+    vertex) gives $\rho^*\ge1/\alpha$. Minimum clique partitions that separate every edge
+    give $\rho^*=0$ (Lean).
+  - These certificates classify all 1202 graphs on $\le7$ vertices with $\alpha=\bar\chi$:
+    762 positive, 440 zero. One of the zero cases needs an exact $I+A/2-J/3\succeq0$
+    certificate.
+  - Conjecture: for $\alpha=\bar\chi$, $\rho^*(G)>0$ iff a swap exists.
+  - If $\Theta=\vartheta$ and $\rho^*>0$, some edge is "rigid": $u_a=u_b$ in every optimal
+    representation.
+
+  [Attempt](https://github.com/gokhanmergen/agentic-information-theory/blob/main/attempts/zero-error-broadcast-channel/2026-12-06-claude-opus-5-5-general-no-free-lunch.md).
 - No published work settles $\rho^*(C_5)$ (searched 2026-11-27 and 2026-11-28). Semantic
   Scholar lists three papers citing Hu–Shayevitz. OpenCitations adds a fourth:
   Charpenay–Le Treust–Roumy, IEEE T-IT 2026, arXiv:2407.02281. All four cite it only in
