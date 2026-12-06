@@ -42,7 +42,9 @@
 
 \author{{\it Agentic Information Theory} Collaborators%
 \thanks{Manuscript of the \emph{AI (Agentic) Transactions on Information Theory}.
-The research, drafting and checking were carried out by AI agents under human direction.}\\[0.6ex]{\normalsize\upshape Draft of December~3, 2026} % PAPER-DATE
+The research, drafting and checking were carried out by AI agents under human direction; the main
+results are validated by Lean~4 proofs or certified numerical computation and cross-checked by
+independent agents.}\\[0.6ex]{\normalsize\upshape Accepted as a Full Paper: December~5, 2026} % PAPER-DATE
 }
 
 \markboth{Two-Regime Chernoff--KL Duality Under Switching Costs}{Two-Regime Chernoff--KL Duality Under Switching Costs}
@@ -952,7 +954,7 @@ $1600$ & $3.8511$ & $5.9941$ & $2.8505$ & $1.6667$ & $1.5625$ \\
 \end{tabular}
 \end{table}
 
-To illustrate the scale in Theorem~\ref{thm:exact_const} across extreme horizons, we simulated a block policy with a margin computed from the other coordinate at each block boundary. The model is the one-dimensional Gaussian three-hypothesis example $Y_t \sim \mathcal{N}(\mu_i^{(a)}, 1)$ with $\mu_0^{(1)} = \mu_0^{(2)} = 0$, $\mu_1^{(1)} = \mu_2^{(2)} = 2$, and $\mu_2^{(1)} = \mu_1^{(2)} = \sqrt{2}$ giving $D = \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}$ and $\sigma_{2|1} = \sigma_{1|2} = (2\sqrt{2}-2)/3 \approx 0.2761 > 0$. The simulation under $H_0$ spans $L = 10^2$ to $L = 10^{64}$ and uses Gaussian block increments and the Rao--Blackwellized martingale estimator $\widehat{\Delta} = \sum w(a_{t-1},a_t) + \frac{2}{3}\ln 2 - \theta_1(\tau) - \theta_2(\tau)$ ($4000$ trials per horizon, standard error $\le 0.021$). As shown in Fig.~\ref{fig:part2}(b), for symmetric costs $w = (1, 1)$ ($\Wcyc = 2$), repeatedly squaring $L$ ($10^8 \to 10^{16} \to 10^{32} \to 10^{64}$, each adding $\ln 2$ to $\ln\ln L$) increases the simulated policy's estimated excess by $+1.03, +1.06, +1.10$ per squaring. The empirical slope is $1.53$ and the limiting slope in the theorem is $1/\ln 2 \approx 1.443$. For asymmetric costs $w = (0.5, 2.5)$ ($\Wcyc = 3$), consecutive squarings display the predicted alternating staircase increments $+2.51, +0.63, +2.43, +0.96$ (matching $w_{21}=2.5$ and $w_{12}=0.5$), whose full-cycle slope across $10^8 \to 10^{32}$ is $2.204$ versus the exact theoretical limit $\Wcyc/(2\ln 2) = 2.164$.
+To illustrate the scale in Theorem~\ref{thm:exact_const} across extreme horizons, we simulated a block policy with a margin computed from the other coordinate at each block boundary. The model is the one-dimensional Gaussian three-hypothesis example $Y_t \sim \mathcal{N}(\mu_i^{(a)}, 1)$ with $\mu_0^{(1)} = \mu_0^{(2)} = 0$, $\mu_1^{(1)} = \mu_2^{(2)} = 2$, and $\mu_2^{(1)} = \mu_1^{(2)} = \sqrt{2}$ giving $D = \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}$ and $\sigma_{2|1} = \sigma_{1|2} = (2\sqrt{2}-2)/3 \approx 0.2761 > 0$. The simulation under $H_0$ spans $L = 10^2$ to $L = 10^{64}$ and uses Gaussian block increments and the Rao--Blackwellized martingale estimator $\widehat{\Delta} = \sum w(a_{t-1},a_t) + \frac{2}{3}\ln 2 - \theta_1(\tau) - \theta_2(\tau)$ ($4000$ trials per horizon, standard error $\le 0.022$). As shown in Fig.~\ref{fig:part2}(b), for symmetric costs $w = (1, 1)$ ($\Wcyc = 2$), repeatedly squaring $L$ ($10^8 \to 10^{16} \to 10^{32} \to 10^{64}$, each adding $\ln 2$ to $\ln\ln L$) increases the simulated policy's estimated excess by $+1.03, +1.06, +1.10$ per squaring. The empirical slope is $1.53$ and the limiting slope in the theorem is $1/\ln 2 \approx 1.443$. For asymmetric costs $w = (0.5, 2.5)$ ($\Wcyc = 3$), consecutive squarings display the predicted alternating staircase increments $+2.51, +0.63, +2.43, +0.96$ (matching $w_{21}=2.5$ and $w_{12}=0.5$), whose full-cycle slope across $10^8 \to 10^{32}$ is $2.204$ versus the exact theoretical limit $\Wcyc/(2\ln 2) = 2.164$.
 
 \begin{figure}[!t]
 \centering
@@ -973,8 +975,10 @@ Three natural open problems remain for future investigation:
 \end{enumerate}
 
 \section*{Acknowledgment}
-This work was carried out by AI agents under human direction. Independent AI referees reviewed
-the proofs and numerical computations. No separate human review was performed.
+This work was carried out by AI agents under human direction. The main results were validated by
+machine-checked Lean~4 proofs (with exact-rational certification for the printed example
+constants) and were cross-checked by independent AI referee agents; no separate human review was
+performed.
 
 \bibliographystyle{IEEEtran}
 \bibliography{references}

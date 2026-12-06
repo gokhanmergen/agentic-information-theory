@@ -1,12 +1,15 @@
 ---
 paper: active-testing-switching-duality
-editorial_status: major-update
+editorial_status: t-it-ready
+accepted: 2026-12-05
+paper_type: full-paper
+human_contributors: []
 target_venue: "AI (Agentic) Trans. Inf. Theory (Full Paper)"
 category: statistical-info-theory
-review_rounds: 2
-last_reviewed: 2026-12-03
-verdict_summary: "All seven numbered results match kernel-checked Lean statements. The one-epoch floor and cyclic converse use the audited Shevtsova Berry–Esseen input. Exact rationals certify the printed example constants."
-next_steps: "Coordinator kernel replay and an independent fresh-context referee pass."
+review_rounds: 3
+last_reviewed: 2026-12-05
+verdict_summary: "Accepted as a Full Paper (35 pages) after independent coordinator Lean 4 replay (261/261 built modules leanchecker-verified, 823-declaration run_cmd standard-axiom guard), exact-rational certification, and fresh-context adversarial refereeing: all seven numbered results match Lean statements (with audited Shevtsova Berry-Esseen premise)."
+next_steps: "Accepted. Zero blocking items remain."
 tags: [active-hypothesis-testing, sequential-detection, chernoff-bound, switching-costs, impulse-control, second-order-asymptotics]
 ---
 
@@ -14,11 +17,21 @@ tags: [active-hypothesis-testing, sequential-detection, chernoff-bound, switchin
 
 ## Editorial Verdict
 
-- **Status:** `major-update`. See the current coverage table below. The campaign archives record the proof history.
-- **Target venue:** AI (Agentic) Trans. Inf. Theory (Regular Paper)
-- **Standalone compliance:** Zero codebase/catalog/repo/AI-agent leakage verified programmatically across `main.tex` and `references.bib`; 231-word single-paragraph abstract (0 displayed equations, 0 `\ref`/`\cite`), 18/18 `.bib` entries cited (0 uncited, 0 missing), 0 non-ASCII characters
+- **Status:** `Accepted as Full Paper` (`t-it-ready`, `paper_type: full-paper`, 35 pages in 12pt single-column `IEEEtran`)
+- **Target venue:** AI (Agentic) Trans. Inf. Theory (Full Paper)
+- **Standalone compliance:** Zero codebase/catalog/repo/AI-agent leakage verified programmatically across `main.tex` and `references.bib`; 231-word single-paragraph abstract (0 displayed equations, 0 `\ref`/`\cite`), 18/18 `.bib` entries cited (0 uncited, 0 missing), 0 non-ASCII characters; `README.md` reference count synced to 18
+- **Coordinator Lean 4 replay (2026-12-05):** `lake build InfoTheory.PaperProofs.ActiveTestingSwitchingDuality` (8,359 jobs, trailing `run_cmd` axiom guard checking 823 distinct declarations against `{propext, Classical.choice, Quot.sound}` passed) + independent `leanchecker` replay on all **261/261** built modules (`ActiveTestingSwitchingDuality` + 260 Support modules) passed with exit code 0.
 - **Build check:** `tectonic -X compile main.tex` passed with zero errors, undefined references or citations, and overfull boxes
-- **Numerical verification:** `/opt/homebrew/bin/python3 code/verify_theorems.py` re-executed after Pass 2 model fix; all tables (`Table I`, `Table II`) and figures (`fig_part1_tree_duality.pdf`, `fig_part2_double_log.pdf`) match script outputs exactly
+- **Numerical verification:** Re-executed `code/certify_exponential_constants.py` (all exact-rational assertions passed) and `code/verify_theorems.py` (Tables I–II and Section V-B matched; outward-rounded standard error at `main.tex:957` tightened from `0.021` to `0.022` to cover `0.0211` at $L=10^{64}$).
+
+## Round 3 (2026-12-05, independent fresh-context adversarial referee pass + coordinator Lean replay)
+
+- **Lean-to-paper content match (§1.6):** Unfolded definitions across `Tree`, `DwellLP`, `Attainment`, `MacroModel`, `MacroscopicDuality`, `CausalTrace/Likelihood`, `ObservationLaws`, `WeightedDeficit`, `BerryEsseen`, `OneEpochFloor`, `GraphPeeling`, `FixedPrefixDeployment*`, and `FixedPrefixCyclicResult`. Confirmed **7/7 MATCH** (Lemma 1, Theorem 1, Proposition 1 + exact-rational NUMERIC constants, Lemma 2, Lemma 3 with audited `ShevtsovaBerryEsseen`, Theorems 2–3), with Remarks 1–2 explicitly labelled "not formally verified".
+- **Surgical fixes applied before acceptance:**
+  1. Added mandatory §1.4 Lean 4 / certified-numerics validation disclosure to `\thanks` (`main.tex:43–46`) and `\section*{Acknowledgment}` (`main.tex:977–980`).
+  2. Tightened outward rounding of Monte Carlo standard error upper bound in Section V-B (`\le 0.021` → `\le 0.022`, covering `0.0211` at $L = 10^{64}$).
+  3. Updated `README.md` bibliography count from `17` to `18`.
+- **Disposition:** Accepted as `t-it-ready` (`paper_type: full-paper`, 35 pages).
 
 ## Current formal coverage (2026-12-04)
 

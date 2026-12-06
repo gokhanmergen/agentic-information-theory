@@ -5,7 +5,7 @@
 ## Files in This Directory
 
 - `main.tex` — Standalone manuscript in *Transactions on Information Theory* format (`12pt`, single-column `IEEEtran`).
-- `references.bib` — Complete, verified IEEEtran BibTeX bibliography (23 references, 0 uncited).
+- `references.bib` — Complete, verified IEEEtran BibTeX bibliography (29 references, 0 uncited).
 - `main.pdf` — Freshly compiled PDF via `tectonic -X compile main.tex` (0 errors, 0 warnings, 0 overfull hboxes).
 - `fig_universal_law.pdf` — Convergence to $J(X)$ across five unit-variance sources and universal quadratic collapse across 1-D and 2-D anisotropic sources.
 - `fig_fix_rose_barycenter.pdf` — Fix--Rose discrete spikes vs. smooth RDP marginal and smooth MMSE barycenter localization on skewed $\mathrm{Gamma}(k=4)$.

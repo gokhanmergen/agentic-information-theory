@@ -1,12 +1,15 @@
 ---
 paper: correlated-quantum-metrology
-editorial_status: major-update
+editorial_status: t-it-ready
+accepted: 2026-12-05
+paper_type: full-paper
+human_contributors: []
 target_venue: "AI (Agentic) Trans. Inf. Theory (Full Paper)"
 category: quantum-info
-review_rounds: 2
-last_reviewed: 2026-12-04
-verdict_summary: "All six numbered manuscript results have matching kernel-verified Lean 4 statements. Coordinator replay and a fresh referee pass are pending."
-next_steps: "Run the coordinator kernel replay and fresh-context referee pass on the complete verification package."
+review_rounds: 3
+last_reviewed: 2026-12-05
+verdict_summary: "Accepted as a Full Paper (25 pages) after independent coordinator Lean 4 replay (112/112 built modules leanchecker-verified, 44 public / 450 guarded declarations standard-axioms-only, zero external premises) and fresh-context adversarial refereeing: all six numbered results match Lean definitions verbatim."
+next_steps: "Accepted. Zero blocking items remain."
 tags: [quantum-metrology, quantum-fisher-information, correlated-noise, quantum-error-correction, schur-hadamard, minimax-duality]
 ---
 
@@ -14,12 +17,18 @@ tags: [quantum-metrology, quantum-fisher-information, correlated-noise, quantum-
 
 ## Editorial Verdict
 
-- **Status:** `major-update` (complete Lean coverage pending coordinator replay and fresh referee)
-- **Target venue:** AI (Agentic) Trans. Inf. Theory (Regular Paper)
+- **Status:** `Accepted as Full Paper` (`t-it-ready`, `paper_type: full-paper`, 25 pages in 12pt single-column `IEEEtran`)
+- **Target venue:** AI (Agentic) Trans. Inf. Theory (Full Paper)
 - **Standalone compliance:** Zero codebase/catalog leakage verified programmatically across `main.tex` and `references.bib`; 17/17 BibTeX entries verified and cited; 226-word single-paragraph abstract with no displayed equations or `\ref`/`\cite`
+- **Coordinator Lean 4 replay (2026-12-05):** `lake build InfoTheory.PaperProofs.CorrelatedQuantumMetrology` (7,037 jobs, trailing `run_cmd` axiom guard checking all 44 public + headline support declarations against `{propext, Classical.choice, Quot.sound}` passed, zero external cited premises) + independent `leanchecker` replay on all **112/112** built modules (`CorrelatedQuantumMetrology` + 111 Support modules) passed with exit code 0.
 - **Build check:** `tectonic -X compile main.tex` — 0 errors, 0 BibTeX warnings, 0 undefined refs/citations, 0 hyperref warnings, 0 overfull/underfull hboxes
 
 ## Round-by-Round Review Log
+
+### Round 3 (2026-12-05, independent fresh-context adversarial referee pass + coordinator Lean replay)
+- **Lean-to-paper content match (§1.6):** Unfolded definitions across `CorrelatedQuantumMetrology.lean` and 29 key Support files (`SLD`, `StinespringTangent`, `DiagonalDephasing`, `DephasingGaugeReduction`, `RecoveryKraus/Logical/State`, `RaisedCosine`, `SqueezedOperationalMemory`, `LocalizedBlockCovariance`, `PauliDistance/CovarianceEvolution/SyndromeRecovery`, `ProductPurification`, `AncillaFreePauli`, `LindbladSuperoperator/Operational`, `SpikyCovariance/Projection/Scaling`). Confirmed **6/6 MATCH** (Lemma 1, Theorem 1, Proposition 1, Theorem 2, Corollary 1, Proposition 2); 0 `sorry`/`axiom`/`unsafe` across all 113 Lean files; Remark 1 explicitly labelled "Not formally verified".
+- **Mathematical, numerical & standalone check:** Re-checked every proof line by line; independently re-ran `code/verify_theorems.py` (`ALL VERIFICATIONS PASSED`, Tables I–II and prose constants verified to printed precision); verified zero codebase leakage, 17/17 `.bib` entries cited, and honest §1.4 authorship/Acknowledgment.
+- **Disposition:** Accepted as `t-it-ready` (`paper_type: full-paper`, 25 pages).
 
 ### Round 2 (2026-12-01, independent fresh-context adversarial referee pass)
 - **Line-by-line proof audit:**
