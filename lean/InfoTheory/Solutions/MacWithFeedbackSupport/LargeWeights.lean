@@ -33,7 +33,7 @@ private theorem log_p54 : -(0.88898 : ℝ) ≤ log2 (27 / 50) ∧ log2 (27 / 50)
 
 /-- The private sum for the selector's product biases `a = b = 2 / 25`. -/
 noncomputable def testPrivateSum : ℝ :=
-  2 * (24 / 25 * (binaryEntropy (1 / 25) - 2 / 25) +
+  2 * (23 / 25 * (binaryEntropy (1 / 25) - 2 / 25) +
     2 / 25 * (binaryEntropy (23 / 50) - 23 / 25))
 
 /-- The test line in the large-support-weight certificate. The joint information `533 / 625`

@@ -14,7 +14,7 @@ variable {k : ℕ}
 private abbrev BinaryStrategies (k : ℕ) (Y : Type*) :=
   MACFeedbackStrat k (Fin 2) Y × MACFeedbackStrat k (Fin 2) Y
 
-private def compressPair (mask : Finset (Fin k)) (st : BinaryStrategies k (Fin 3)) :
+def compressPair (mask : Finset (Fin k)) (st : BinaryStrategies k (Fin 3)) :
     BinaryStrategies mask.card (Fin 2) :=
   (compressStrategy mask st.1, compressStrategy mask st.2)
 
@@ -50,11 +50,25 @@ theorem half_strategy_mutualInfo (W : MACChannel (Fin 2) (Fin 2) (Fin 2))
     dsimp only [G, p]
     rw [uniformMask_pmf, dmcPrecomp_mutualInfo_eq]
 
+open Classical in
+/-- The same mask identity when the strategy pair is a deterministic function of an input.
+In particular the input can be one user's strategy with the other strategy fixed. -/
+theorem half_strategy_precomp_mutualInfo {A : Type*} [Fintype A]
+    (W : MACChannel (Fin 2) (Fin 2) (Fin 2)) (P : ProbDist A)
+    (enc : A → BinaryStrategies k (Fin 3)) :
+    mutualInfo ((dmcPrecomp
+      (strategyChannel (thinBinary W (1 / 2) (by norm_num) (by norm_num)) k) enc).joint P) =
+      ∑ mask : Finset (Fin k), (1 / 2 : ℝ) ^ k *
+        mutualInfo ((dmcPrecomp (strategyChannel W mask.card) (compressPair mask ∘ enc)).joint P) := by
+  simp_rw [dmcPrecomp_mutualInfo_eq, ← Bridge.map_comp_eq]
+  exact half_strategy_mutualInfo W (P.map enc)
+
 end InfoTheory.Solutions.MacWithFeedbackSupport
 
 open Lean Elab Command in
 run_cmd do
-  let decl := ``InfoTheory.Solutions.MacWithFeedbackSupport.half_strategy_mutualInfo
-  for ax in ← collectAxioms decl do
-    unless [`propext, `Classical.choice, `Quot.sound].contains ax do
-      throwError m!"{decl} depends on non-standard axiom {ax}"
+  for decl in [``InfoTheory.Solutions.MacWithFeedbackSupport.half_strategy_mutualInfo,
+      ``InfoTheory.Solutions.MacWithFeedbackSupport.half_strategy_precomp_mutualInfo] do
+    for ax in ← collectAxioms decl do
+      unless [`propext, `Classical.choice, `Quot.sound].contains ax do
+        throwError m!"{decl} depends on non-standard axiom {ax}"

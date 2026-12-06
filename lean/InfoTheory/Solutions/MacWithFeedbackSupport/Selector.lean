@@ -32,6 +32,29 @@ def thinBinary (W : MACChannel (Fin 2) (Fin 2) (Fin 2))
     rw [← mul_add, h]
     ring
 
+/-- Select either input with equal probability. -/
+noncomputable def randomSelector : MACChannel (Fin 2) (Fin 2) (Fin 2) :=
+  selector 0 le_rfl zero_le_one
+
+/-- The unsmoothed ternary-output witness with an independent half erasure. -/
+noncomputable def randomSelectorHalf : MACChannel (Fin 2) (Fin 2) (Fin 3) :=
+  thinBinary randomSelector (1 / 2) (by norm_num) (by norm_num)
+
+/-- Exact entries of the unsmoothed witness. -/
+theorem randomSelectorHalf_trans (a b : Fin 2) (y : Fin 3) :
+    randomSelectorHalf.trans (a, b) y =
+      if hy : y.val < 2 then
+        (if a = ⟨y.val, hy⟩ then 1 / 4 else 0) +
+          (if b = ⟨y.val, hy⟩ then 1 / 4 else 0)
+      else 1 / 2 := by
+  by_cases hy : y.val < 2
+  · simp only [randomSelectorHalf, thinBinary, dite_eq_left hy, randomSelector, selector,
+      sub_zero, one_mul, zero_div, add_zero, mul_div_assoc]
+    by_cases ha : a = ⟨y.val, hy⟩ <;> by_cases hb : b = ⟨y.val, hy⟩ <;>
+      simp only [ha, hb, ite_true, ite_false] <;> norm_num
+  · simp only [randomSelectorHalf, thinBinary, dite_eq_right hy]
+    norm_num
+
 /-- The strictly positive rational channel in the all-horizon counterexample. -/
 noncomputable def selectorHalf : MACChannel (Fin 2) (Fin 2) (Fin 3) :=
   thinBinary (selector (1 / 10000000) (by norm_num) (by norm_num)) (1 / 2)
@@ -72,7 +95,8 @@ end InfoTheory.Solutions.MacWithFeedbackSupport
 open Lean Elab Command in
 run_cmd do
   let allowed := [`propext, `Classical.choice, `Quot.sound]
-  for decl in [``InfoTheory.Solutions.MacWithFeedbackSupport.selectorHalf_trans,
+  for decl in [``InfoTheory.Solutions.MacWithFeedbackSupport.randomSelectorHalf_trans,
+      ``InfoTheory.Solutions.MacWithFeedbackSupport.selectorHalf_trans,
       ``InfoTheory.Solutions.MacWithFeedbackSupport.selectorHalf_pos] do
     for ax in ← collectAxioms decl do
       unless allowed.contains ax do

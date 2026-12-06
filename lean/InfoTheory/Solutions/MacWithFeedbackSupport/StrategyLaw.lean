@@ -1,4 +1,5 @@
 import InfoTheory.Solutions.MacWithFeedbackSupport.StrategyChannel
+import InfoTheory.Solutions.MacWithFeedbackSupport.MacPrivateInformation
 
 open scoped BigOperators
 
@@ -10,7 +11,7 @@ variable {X₁ X₂ Y : Type*} [Fintype X₁] [Fintype X₂] [Fintype Y]
 
 open Classical in
 /-- The exact joint distribution required by the frozen Cover–Leung definition. -/
-noncomputable def strategyLaw {k u : ℕ} (W : MACChannel X₁ X₂ Y)
+noncomputable def strategyLaw [DecidableEq Y] {k u : ℕ} (W : MACChannel X₁ X₂ Y)
     (Pu : ProbDist (Fin u))
     (P₁ : Fin u → ProbDist (MACFeedbackStrat k X₁ Y))
     (P₂ : Fin u → ProbDist (MACFeedbackStrat k X₂ Y)) :
@@ -25,6 +26,32 @@ noncomputable def strategyLaw {k u : ℕ} (W : MACChannel X₁ X₂ Y)
     simp_rw [← Finset.mul_sum, (P₂ _).sum_one, mul_one]
     simp_rw [← Finset.mul_sum, (P₁ _).sum_one, mul_one]
     exact Pu.sum_one
+
+open Classical in
+theorem strategyLaw_firstPrivate_eq [DecidableEq Y] {k u : ℕ} (W : MACChannel X₁ X₂ Y)
+    (P : ProbDist (Fin u)) (P₁ : Fin u → ProbDist (MACFeedbackStrat k X₁ Y))
+    (P₂ : Fin u → ProbDist (MACFeedbackStrat k X₂ Y)) :
+    condMutualInfo ((strategyLaw W P P₁ P₂).map
+      (fun t => (t.2.1, t.2.2.2, (t.2.2.1, t.1)))) =
+      firstPrivate (strategyChannel W k) P P₁ P₂ :=
+  mac_firstPrivate_eq _ _ _ _ _ (fun _ _ _ _ => rfl)
+
+open Classical in
+theorem strategyLaw_secondPrivate_eq [DecidableEq Y] {k u : ℕ} (W : MACChannel X₁ X₂ Y)
+    (P : ProbDist (Fin u)) (P₁ : Fin u → ProbDist (MACFeedbackStrat k X₁ Y))
+    (P₂ : Fin u → ProbDist (MACFeedbackStrat k X₂ Y)) :
+    condMutualInfo ((strategyLaw W P P₁ P₂).map
+      (fun t => (t.2.2.1, t.2.2.2, (t.2.1, t.1)))) =
+      secondPrivate (strategyChannel W k) P P₁ P₂ :=
+  mac_secondPrivate_eq _ _ _ _ _ (fun _ _ _ _ => rfl)
+
+open Classical in
+theorem strategyLaw_joint_eq [DecidableEq Y] {k u : ℕ} (W : MACChannel X₁ X₂ Y)
+    (P : ProbDist (Fin u)) (P₁ : Fin u → ProbDist (MACFeedbackStrat k X₁ Y))
+    (P₂ : Fin u → ProbDist (MACFeedbackStrat k X₂ Y)) :
+    (strategyLaw W P P₁ P₂).map (fun t => ((t.2.1, t.2.2.1), t.2.2.2)) =
+      (strategyChannel W k).joint (macInputMixture P P₁ P₂) :=
+  mac_jointLaw_eq _ _ _ _ _ (fun _ _ _ _ => rfl)
 
 open Classical in
 /-- Rewrite membership in the exact frozen region using the canonical strategy law. -/
