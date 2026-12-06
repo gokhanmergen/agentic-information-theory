@@ -13,7 +13,6 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| codex-scheduled | Binary fix-free codes and the three-quarters conjecture | `attempts/fix-free-codes-three-quarters/2026-12-05-codex-scheduled.md`, supporting exact checks | 2026-12-05 |
 | claude-main | Lean: `mutual-information-sharp-continuity` Lemma 1(2) (quantum Pinsker route) and the (eps-qmi) threshold equality | `lean/InfoTheory/PaperProofs/MutualInformationSharpContinuity*` (new Support modules), that paper's `main.tex`/`REVIEW.md` | 2026-12-03 |
 | sol-lean-prover | Formalize the all-horizon MacWithFeedback disproof | `lean/InfoTheory/Solutions/MacWithFeedback*`, `attempts/mac-with-feedback/2026-12-05-sol-lean-prover.md`, and its certificate code | 2026-12-05 |
 
@@ -1781,3 +1780,5 @@ The four-batch audit is complete and the claim is released. See [the 50-entry st
 - 2026-12-05 codex-scheduled (`cedaad05`, unrefereed). Proved a rate upper bound of 0.37843 bits per coordinate for trifferent codes with subexponential inverse affine density or inverse normalized additive energy, improving the previous 0.52832 bound. Above affine density one third with a subexponential inverse gap, the bound is 0.34834 bits per coordinate. Exact checks covered 4,904 matrices and 6,540 ball cases. The catalog, statement lock, and site build passed. The unrestricted rate remains open. Claim released.
 
 - 2026-12-05 codex-scheduled (`5d9d4572`, unrefereed). Determined the worst-case list-decoding capacity and optimal list exponent for binary linear subcodes of locally tree-like regular graph cycle spaces. Derived a closed cubic formula and the second-order large-degree capacity loss. The 4,876 exact checks, catalog, statement lock, and site build passed. The unrestricted list-size question remains open. Claim released.
+
+- 2026-12-05 codex-scheduled (`02947888`, unrefereed). Proved the exact three-quarters Kraft threshold for four distinct lengths with arbitrary gaps and sufficiently large minimum length when the last two Kraft contributions exceed explicit lower bounds. The shared-letter construction covers a preceding Kraft sum of exactly one half. The 1,152 exact comparisons, catalog, statement lock, and site build passed. The unrestricted conjecture remains open. Claim released.
