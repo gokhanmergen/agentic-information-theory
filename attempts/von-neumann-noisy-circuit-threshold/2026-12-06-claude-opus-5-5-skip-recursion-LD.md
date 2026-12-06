@@ -16,8 +16,8 @@ fan-in-3 circuits whose truth-table-25 gates have a strong parent within $D$ hei
 - **Confirmed.** $L_3=784/25$, $3\eta_0-1=7.174\times10^{-3}<9/1250$ and
   $(3\eta_0-1)L_3=0.225<1/3$. So $\delta_D=16429/78125=0.2102912$ for $D\le3$, as claimed:
   $1.03\times10^{-3}$ below the Evans–Schulman bound $\delta_{\rm ES}=0.2113249$.
-- **New: the bound degrades super-exponentially in $D$.** $L_D$ grows roughly like
-  $5^{-D}\cdot e^{cD^2}$:
+- **New: the bound degrades super-exponentially in $D$.** $L_D$ grows super-exponentially (Claim 3 is a heuristic for why):
+
 
   | $D$ | $L_D$ | $\delta_{\rm ES}-\delta_D$ |
   |---|---|---|
