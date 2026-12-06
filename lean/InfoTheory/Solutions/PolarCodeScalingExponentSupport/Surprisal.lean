@@ -86,14 +86,15 @@ private theorem weighted_centered_surprisal_le {p μ : ℝ} (hp₀ : 0 ≤ p) (h
 
 /-- A common moment bound, in natural-log units, for finite mixtures of
 binary distributions. Zero-probability outcomes make zero contribution. -/
-theorem binary_surprisal_mgf {L : Type*} [Fintype L] (Q : ProbDist L)
-    (P : L → ProbDist Bool) {μ t : ℝ} (hμ₀ : 0 ≤ μ) (hμ₁ : μ ≤ 1)
+theorem binary_surprisal_mgf_card_two {L B : Type*} [Fintype L] [Fintype B]
+    (hB : Fintype.card B = 2) (Q : ProbDist L)
+    (P : L → ProbDist B) {μ t : ℝ} (hμ₀ : 0 ≤ μ) (hμ₁ : μ ≤ 1)
     (hmean : (∑ l, Q.pmf l * ∑ b, (P l).pmf b * -Real.log ((P l).pmf b)) = μ)
     (ht : |t| ≤ 1 / 2) :
     (∑ l, Q.pmf l * ∑ b, (P l).pmf b * Real.exp (t * (-Real.log ((P l).pmf b) - μ))) ≤
       Real.exp ((68 * Real.exp (1 / 2)) * t ^ 2) := by
-  let z (l : L) (b : Bool) := -Real.log ((P l).pmf b) - μ
-  have hterm (l : L) (b : Bool) :
+  let z (l : L) (b : B) := -Real.log ((P l).pmf b) - μ
+  have hterm (l : L) (b : B) :
       (P l).pmf b * Real.exp (t * z l b) ≤
         (P l).pmf b * (1 + t * z l b) + (34 * Real.exp (1 / 2)) * t ^ 2 := by
     let p := (P l).pmf b
@@ -126,7 +127,7 @@ theorem binary_surprisal_mgf {L : Type*} [Fintype L] (Q : ProbDist L)
           (68 * Real.exp (1 / 2)) * t ^ 2 := by
     refine (Finset.sum_le_sum fun b _ => hterm l b).trans_eq ?_
     rw [Finset.sum_add_distrib, hlinear]
-    simp only [Finset.sum_const, Finset.card_univ, Fintype.card_bool, nsmul_eq_mul, Nat.cast_ofNat]
+    simp only [Finset.sum_const, Finset.card_univ, hB, nsmul_eq_mul, Nat.cast_ofNat]
     ring
   refine (Finset.sum_le_sum fun l _ => mul_le_mul_of_nonneg_left (hsum l) (Q.nonneg l)).trans ?_
   simp only [mul_add, mul_one, mul_sub, Finset.sum_add_distrib, Finset.sum_sub_distrib]
@@ -135,11 +136,19 @@ theorem binary_surprisal_mgf {L : Type*} [Fintype L] (Q : ProbDist L)
     Q.sum_one, hmean, one_mul, one_mul, sub_self, add_zero]
   simpa only [add_comm] using Real.add_one_le_exp ((68 * Real.exp (1 / 2)) * t ^ 2)
 
+theorem binary_surprisal_mgf {L : Type*} [Fintype L] (Q : ProbDist L)
+    (P : L → ProbDist Bool) {μ t : ℝ} (hμ₀ : 0 ≤ μ) (hμ₁ : μ ≤ 1)
+    (hmean : (∑ l, Q.pmf l * ∑ b, (P l).pmf b * -Real.log ((P l).pmf b)) = μ)
+    (ht : |t| ≤ 1 / 2) :
+    (∑ l, Q.pmf l * ∑ b, (P l).pmf b * Real.exp (t * (-Real.log ((P l).pmf b) - μ))) ≤
+      Real.exp ((68 * Real.exp (1 / 2)) * t ^ 2) :=
+  binary_surprisal_mgf_card_two Fintype.card_bool Q P hμ₀ hμ₁ hmean ht
+
 run_cmd do
-  let decl := ``binary_surprisal_mgf
-  let extra := (← Lean.collectAxioms decl).filter
-    fun ax => !#[``propext, ``Classical.choice, ``Quot.sound].contains ax
-  unless extra.isEmpty do
-    throwError "{decl} depends on disallowed axioms: {extra}"
+  for decl in [``binary_surprisal_mgf_card_two, ``binary_surprisal_mgf] do
+    let extra := (← Lean.collectAxioms decl).filter
+      fun ax => !#[``propext, ``Classical.choice, ``Quot.sound].contains ax
+    unless extra.isEmpty do
+      throwError "{decl} depends on disallowed axioms: {extra}"
 
 end InfoTheory.Solutions.PolarCodeScalingExponent

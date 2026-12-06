@@ -8,7 +8,7 @@ namespace InfoTheory.Solutions.PolarCodeScalingExponent
 
 variable {F : Type*} [Field F] [Algebra (ZMod 2) F] [Fintype F] [DecidableEq F] {ℓ : ℕ}
 
-local instance : Nonempty {a : F // a ≠ 0} := ⟨⟨1, one_ne_zero⟩⟩
+local instance instFieldDistanceNonzeroScalar : Nonempty {a : F // a ≠ 0} := ⟨⟨1, one_ne_zero⟩⟩
 
 local notation "NonzeroWords" => {v : Fin ℓ → ZMod 2 // v ≠ 0}
 local notation "NonzeroScalars" => {a : F // a ≠ 0}

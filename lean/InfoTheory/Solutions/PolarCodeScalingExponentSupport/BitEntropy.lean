@@ -101,7 +101,8 @@ private theorem two_mul_le_binaryEntropy {x : ℝ} (hx : 0 ≤ x) (hx' : x ≤ 1
   rw [Known.binaryEntropy_eq_binEntropy hx hx₁]
   exact (le_div_iff₀ (Real.log_pos (by norm_num))).2 hc
 
-private theorem twice_min_le_posteriorCellEntropy {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) :
+/-- The Bayes error in each posterior cell is bounded by half its entropy. -/
+theorem twice_min_le_posteriorCellEntropy {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) :
     2 * min a b ≤ posteriorCellEntropy a b := by
   by_cases h : a + b = 0
   · have ha' : a = 0 := by linarith

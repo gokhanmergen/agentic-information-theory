@@ -17,7 +17,8 @@ open Problems.PolarCodeScalingExponent Bridge
 private theorem sum_binary_field (f : ZMod 2 → ℝ) : ∑ b, f b = f 0 + f 1 :=
   Fin.sum_univ_two f
 
-private theorem posteriorCellEntropy_chain {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) :
+/-- Binary entropy as the contribution between two successive prefix entropies. -/
+theorem posteriorCellEntropy_chain {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) :
     posteriorCellEntropy a b = negPLogP a + negPLogP b - negPLogP (a + b) := by
   by_cases h0 : a + b = 0
   · have ha' : a = 0 := by linarith

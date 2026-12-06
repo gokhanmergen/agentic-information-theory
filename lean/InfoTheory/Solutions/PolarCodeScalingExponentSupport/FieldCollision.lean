@@ -15,7 +15,7 @@ namespace InfoTheory.Solutions.PolarCodeScalingExponent
 
 variable {F : Type*} [Field F] [Algebra (ZMod 2) F] [Fintype F] [DecidableEq F] {ℓ : ℕ}
 
-local instance : Nonempty {a : F // a ≠ 0} := ⟨⟨1, one_ne_zero⟩⟩
+local instance instFieldCollisionNonzeroScalar : Nonempty {a : F // a ≠ 0} := ⟨⟨1, one_ne_zero⟩⟩
 
 /-- Restrict the image row to a chosen set of coordinates. Choosing an
 initial segment gives the prefix hash in the polar argument. -/

@@ -46,12 +46,14 @@ theorem multiplicationKernel_row
     multiplicationKernel, LinearMap.comp_apply, LinearEquiv.coe_coe,
     LinearMap.mulLeft_apply] using hj
 
-private theorem multiplicationKernel_one (E : (Fin ℓ → ZMod 2) ≃ₗ[ZMod 2] F) :
+/-- The identity field multiplier has identity matrix. -/
+theorem multiplicationKernel_one (E : (Fin ℓ → ZMod 2) ≃ₗ[ZMod 2] F) :
     multiplicationKernel E 1 = 1 := by
   ext i j
   simp [multiplicationKernel, Matrix.one_apply, Pi.single_apply, eq_comm]
 
-private theorem multiplicationKernel_mul (E : (Fin ℓ → ZMod 2) ≃ₗ[ZMod 2] F) (a b : F) :
+/-- Multiplication of field elements composes the corresponding binary matrices. -/
+theorem multiplicationKernel_mul (E : (Fin ℓ → ZMod 2) ≃ₗ[ZMod 2] F) (a b : F) :
     multiplicationKernel E a * multiplicationKernel E b = multiplicationKernel E (a * b) := by
   ext i j
   let x : Fin ℓ → ZMod 2 := Pi.single i 1
