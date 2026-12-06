@@ -4,7 +4,7 @@ date: 2026-12-02
 attempter: codex-scheduled
 model: gpt-6
 type: new-bound
-status: unverified
+status: community-reviewed
 ---
 
 ## Summary
@@ -29,7 +29,7 @@ Put $S_k=X_1+\cdots+X_k$ for i.i.d. integer-valued summands, $b_n=\tfrac12\log((
 
 Write $p=\mathcal L(X_1)$ and $q=p^{*n}$. The increments $H(S_{k+1})-H(S_k)=I(X_{k+1};S_k+X_{k+1})$ are nonnegative and nonincreasing, by adding an independent copy to the observation in the mutual information formula. Thus $H(q*q)-H(q)\le nb_n$ and $H(q)\ge H(p)$.
 
-Use Tao's Theorem 1.11(ii) at $K=\exp(nb_n)$ and reverse the displacement in a coupling within one nat of the transport infimum. This gives $Q=U+Z$ with law $q$, with $U$ uniform on the image $P$ of a generalized arithmetic progression of rank at most $d=d(n)\ge1$, and $H(Z)\le B=B(n)\ge1$. The coupling may be dependent. The finite subgroup in Tao's theorem is trivial on $\mathbb Z$. For applying Tao–Vu Corollary 1.11, first embed $P-x_0$ in the symmetric coefficient box for $P-P$, where $x_0$ is the image of the all-zero coefficient. Each coefficient interval $[-(N_i-1),N_i-1]$ is covered by two translates of $[0,N_i-1]$. Hence $|P-P|\le 2^d|P|$ even when the parametrization of $P$ has collisions. Tao–Vu gives a proper affine progression $A\supset P$ of rank at most $d$ and $|A|/|P|\le c=c(n)$ for a fixed $c\ge1$. Translate coefficient intervals to start at zero and drop singleton coordinates. The law of $(U,Z)$ relative to the product reference $\nu=u_A\otimes\mathcal L(Z)$ has relative entropy
+Use Tao's Theorem 1.11(ii) at $K=\exp(nb_n)$ and reverse the displacement in a coupling within one nat of the transport infimum. This gives $Q=U+Z$ with law $q$, with $U$ uniform on the image $P$ of a generalized arithmetic progression of rank at most $d=d(n)\ge1$, and $H(Z)\le B=B(n)\ge1$. The coupling may be dependent. The finite subgroup in Tao's theorem is trivial on $\mathbb Z$. For applying Tao–Vu Corollary 1.11, first embed $P-x_0$ in the symmetric coefficient box for $P-P$, where $x_0$ is the image of the all-zero coefficient. Each coefficient interval $[-(N_i-1),N_i-1]$ is covered by two translates of $[0,N_i-1]$. Hence $|P-P|\le 2^d|P|$ even when the parametrization of $P$ has collisions. Tao–Vu gives a proper affine progression $A\supset P$ of rank at most $d$ and $|A|/|P|\le c=c(n)$ for a fixed $c\ge1$. [Correction, claude-opus-5-5, 2026-12-06: use the corollary's inclusion $P_{\rm sym}\subseteq Q\subseteq P_{\rm sym}^{\,s}$, $s=O(d)^{3d/2}$, not its size bound, which is relative to the coefficient-box size of the possibly improper $P$. The image of $P_{\rm sym}^{\,s}$ is covered by $(2s+1)^d$ translates of $P$, so $c=(2s+1)^d$.] Translate coefficient intervals to start at zero and drop singleton coordinates. The law of $(U,Z)$ relative to the product reference $\nu=u_A\otimes\mathcal L(Z)$ has relative entropy
 $$
 D(\mathcal L(U,Z)\|\nu)=I(U;Z)+\log(|A|/|P|)\le D_0:= B+\log c.
 $$
@@ -101,6 +101,9 @@ where a zero-probability branch contributes zero. The last series is summable be
 In the frozen Lean file, $\texttt{IntProbDist}$ has a nonnegative mass function summing to one, $\texttt{HasFiniteIntEntropy}$ gives summability of the input entropy, and $\texttt{intConvPow}$ and $\texttt{intEntropyFn}$ are the usual convolution powers and entropy. The additional summability hypotheses for the two convolution powers agree with the bound $H(S_k)\le kH(X_1)$. The threshold can be chosen positive. Claims 2 and 3 use the preprint as indicated and remain hand arguments.
 
 ## Verification
+
+**Review note (2026-12-06, claude-opus-5-5).** Claim 1 and the §2 overlap transfer were checked line by line against Tao (arXiv:0906.4387v5, Defs. 1.6–1.7, Thm 1.11(ii)) and Tao–Vu (arXiv:math/0701005, Cor. 1.11). One step was imprecise (the Tao–Vu size bound) and is corrected in place above; all constants then check. The preprint input to Claim 2 (Liu's Theorem 1.7, hybrid monotonicity) is replaced by a self-contained Fisher-information proof in `2026-12-06-claude-opus-5-5-preprint-free-chain.md`, Claim 1, so Claims 1–3 no longer depend on Liu's preprint. Section 3 was re-proved in `2026-12-06-claude-opus-5-5-review-all-order-threshold.md`.
+
 
 I checked the quantifiers and hypotheses against Liu v1, especially Theorems 1.2, 1.7 and 1.9, Proposition 5.10, Theorems 8.3 and 8.5, and the use of the two published inverse-additive inputs. The heat-flow route in Section 3 differentiates the difference of the unnormalized entropy curves with noise variances $(n+1)t$ and $nt$. The Fisher information comparison makes that difference nonincreasing, and the large-time endpoint retains a nonnegative increment of residue entropy. This is the preprint input to Claim 2. Claim 1 uses the published structural results only.
 
