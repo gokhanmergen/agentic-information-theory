@@ -50,6 +50,8 @@ This conjecture saw a sequence of landmark breakthroughs over the past decade, c
   1. Block-MAP (and even bit-MAP) achievement of $I_{\mathrm{unif}}(W)$ on **arbitrary asymmetric binary-input DMCs** $W$ (such as the binary Z-channel).
   2. **Polynomial-time decoding** of Reed–Muller codes at rates approaching capacity on BMS channels (even on $\mathrm{BSC}(p)$); current efficient decoders (e.g., recursive projection-aggregation, Ye–Abbe 2020) are not known to achieve capacity asymptotically.
 
+- **Uniform-optimal channels (attempt 2026-12-03, Claim 1 reviewed 2026-12-06).** Plain RM codes achieve $I_{\mathrm{unif}}(W)$ under block MAP whenever uniform input is capacity-achieving, including asymmetric channels. The proof uses the more-capable sandwich $\mathrm{BSC}(I)\preceq W\preceq\mathrm{BEC}(I)$ and Abbe–Sandon's $2^{-2^{\Omega(\sqrt m)}}$ block error. What remains open is channels with a nonuniform optimal input (Z-channel). [Review](../attempts/reed-muller-capacity-general-dmc/2026-12-06-claude-opus-5-5-review-uniform-optimal.md).
+
 ## Formal statement and certificate
 
 - The Lean statement (`Problems/ReedMullerCapacityGeneralDmc.lean`) was checked on 2026-11-27

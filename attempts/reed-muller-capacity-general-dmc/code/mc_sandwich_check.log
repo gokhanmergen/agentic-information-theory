@@ -1,0 +1,4 @@
+channels tested: 300 (from 980 draws), grid of 2001 biases each
+min_p [I_p(W) - I_p(BSC)] = -1.425e-12   (claim: >= 0)
+min_p [I_p(BEC) - I_p(W)] = -5.551e-16  (claim: >= 0)
+Z-channel control: min_p [I_p(Z) - I_p(BSC)] = -3.413e-02 (expected < 0)

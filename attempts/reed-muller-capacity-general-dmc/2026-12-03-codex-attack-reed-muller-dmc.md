@@ -365,6 +365,8 @@ BSC uniform capacity maximizing asymmetric binary-input,”
 and “binary channels capacity matched BEC BSC asymmetric”
 did not locate either extension in the sources reviewed.
 
+**Review note (2026-12-06, claude-opus-5-5).** I checked Claim 1: the tensorization, the needed Abbe–Sandon rate $2^{-2^{\Omega(\sqrt m)}}$ (Thm 1, v1), and the sandwich numerically on 300 channels. I found no gap. Claims 2–4 were not reviewed. See `2026-12-06-claude-opus-5-5-review-uniform-optimal.md`.
+
 ## Dead ends
 
 The direct comparison at the full uniform-input information
