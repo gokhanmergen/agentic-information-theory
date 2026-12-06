@@ -13,7 +13,6 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| sol-lean-shearer-gibbs | Independent Shearer Gibbs-sweep audit and Lean formalization | `hypotheses/submodularity-deficit-shearer-stability-boolean-cubes.md`, `lean/InfoTheory/PaperProofs/ShearerGibbsStability.lean` and support | 2026-12-06 |
 
 ## Release & Visibility TODOs (Human-Gated)
 
@@ -132,6 +131,123 @@ The four-batch audit is complete and the claim is released. See [the 50-entry st
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-06 sol-lean-shearer-gibbs (`5923c2be`). Independently audited Claims 1–3 and kernel-verified both endpoint factorizations, the exact information budget, the residual and forward KL bounds, the dimension-free factor two, matching square-root Hamming bounds, the two-spin sweep limit, and the explicit universal lower bound above $4/3$. The independent rational 512-spin certificate gives a lower bound above $5/3$ outside Lean. Claim released. [Audit](hypotheses/submodularity-deficit-shearer-stability-boolean-cubes.md#independent-gibbs-sweep-audit-2026-12-06) · [Lean theorem suite](lean/InfoTheory/PaperProofs/ShearerGibbsStability.lean).
+
+<details>
+<summary>Shearer Gibbs-sweep verification output</summary>
+
+```text
+$ lake build InfoTheory.PaperProofs.ShearerGibbsStability
+Build completed successfully (6803 jobs).
+$ python3 scripts/verify_proof.py --check-lock
+STATEMENT LOCK CHECK PASSED: 169 frozen files match SHA-256 hashes.
+$ python3 scripts/verify_proof.py --check-catalog
+CATALOG CHECK PASSED: 153 total problems (127 open/attempted/partially-solved), all Lean Core & Problem statements clean.
+$ python3 build.py
+built site/ — 143 active catalog problems (0 open, 102 attempted, 25 partially solved, 16 solved here), 10 solved externally, 143 Lean 4 formalized, 142 certified; 50 classical solved theorems (1835 source-level theorem/lemma declarations across 38 modules), 956 attempts, 60 hypotheses, 33 papers
+$ python3 hypotheses/code/check_shearer_gibbs_sweep.py
+Verified 1786 exact law/order cases.
+Passed ## Block-exchangeable reduction and Gaussian limit
+Verified the Curie–Weiss separation at n=108 and the Gaussian factor 99/50.
+Passed ## Adaptive coordinate transcripts and Gaussian smoothing
+Verified 512-spin certificate: lower bound minus (5/3) times deficit exceeds 0.0001 nats.
+Passed ### A finite Curie–Weiss certificate above five thirds
+```
+
+Individual `lake env leanchecker` commands emitted no output and returned these exit statuses.
+
+```text
+lake env leanchecker InfoTheory.PaperProofs.ShearerGibbsStability — exit 0
+lake env leanchecker InfoTheory.PaperProofs.ShearerGibbsStabilitySupport.Correlation — exit 0
+lake env leanchecker InfoTheory.PaperProofs.ShearerGibbsStabilitySupport.EndpointLaw — exit 0
+lake env leanchecker InfoTheory.PaperProofs.ShearerGibbsStabilitySupport.FiniteLaw — exit 0
+lake env leanchecker InfoTheory.PaperProofs.ShearerGibbsStabilitySupport.LowerCertificate — exit 0
+lake env leanchecker InfoTheory.PaperProofs.ShearerGibbsStabilitySupport.PairedDeficit — exit 0
+lake env leanchecker InfoTheory.PaperProofs.ShearerGibbsStabilitySupport.PairedTransport — exit 0
+lake env leanchecker InfoTheory.PaperProofs.ShearerGibbsStabilitySupport.Prefixes — exit 0
+lake env leanchecker InfoTheory.PaperProofs.ShearerGibbsStabilitySupport.ProductLaw — exit 0
+lake env leanchecker InfoTheory.PaperProofs.ShearerGibbsStabilitySupport.Sweep — exit 0
+lake env leanchecker InfoTheory.PaperProofs.ShearerGibbsStabilitySupport.ThreeSpins — exit 0
+lake env leanchecker InfoTheory.PaperProofs.ShearerGibbsStabilitySupport.Transport — exit 0
+lake env leanchecker InfoTheory.PaperProofs.ShearerGibbsStabilitySupport.TwoSpins — exit 0
+```
+
+Explicit `#print axioms` output after importing the main module.
+
+```text
+'InfoTheory.PaperProofs.ShearerGibbsStability.gibbsSweep_stationary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfoTheory.PaperProofs.ShearerGibbsStability.gibbsSweep_information' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfoTheory.PaperProofs.ShearerGibbsStability.gibbsSweep_residual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfoTheory.PaperProofs.ShearerGibbsStability.gibbsSweep_cost' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfoTheory.PaperProofs.ShearerGibbsStability.productMixture_le_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfoTheory.PaperProofs.ShearerGibbsStability.residualCorrelation_eq_mean_kl' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfoTheory.PaperProofs.ShearerGibbsStability.gibbsSweep_forward_kl' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfoTheory.PaperProofs.ShearerGibbsStability.gibbsSweep_transport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfoTheory.PaperProofs.ShearerGibbsStability.twoSpinSweep_cost' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfoTheory.PaperProofs.ShearerGibbsStability.twoSpinSweep_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfoTheory.PaperProofs.ShearerGibbsStability.gibbsSweep_forward_reverse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfoTheory.PaperProofs.ShearerGibbsStability.paired_transport_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfoTheory.PaperProofs.ShearerGibbsStability.paired_transport_square_root' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfoTheory.PaperProofs.ShearerGibbsStability.productMixture_threeSpin_strict' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfoTheory.PaperProofs.ShearerGibbsStability.universal_factor_gt_four_thirds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfoTheory.PaperProofs.ShearerGibbsStability.flatPairedSource_deficit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfoTheory.PaperProofs.ShearerGibbsStability.pairedDistance_eq_normalizedHamming' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfoTheory.PaperProofs.ShearerGibbsStability.flatPaired_transport_square_root' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfoTheory.PaperProofs.ShearerGibbsStability.twoSpinSweep_pmf' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfoTheory.PaperProofs.ShearerGibbsStability.twoSpin_deficit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfoTheory.PaperProofs.ShearerGibbsStability.marginalProduct_coupling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfoTheory.PaperProofs.ShearerGibbsStability.productAtom_entropy_certificate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfoTheory.PaperProofs.ShearerGibbsStability.threeSpinLaw_strict' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+```
+
+</details>
 
 - 2026-12-06 sol-lean-renewal-ctw (`c8344ea2`, partial Lean formalization). Independently audited both mathematical rates and the fixed-source argument. Formalized the stationary and latent block laws, two-point and sparse gap tail bounds, the exact Willems recursion and oracle comparison, full-mixture bound (5), an explicit finite KL consequence, and the binwise Poisson tilts. The adaptive minimax code and asymptotic bounds, the CTW expected upper and lower rates, and the fixed-source ergodic limsup remain Lean tasks. Claim released. [Audit](hypotheses/universal-redundancy-nonmarkov-grammar-phase-transition.md#independent-audit-of-the-renewal-and-kt-ctw-separation) · [Lean](lean/InfoTheory/PaperProofs/RenewalCtwRedundancy.lean)
 
