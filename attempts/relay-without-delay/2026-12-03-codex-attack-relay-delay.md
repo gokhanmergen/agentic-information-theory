@@ -409,6 +409,9 @@ comparison with current-only relay strategies.
 
 ## Verification
 
+**Review note (2026-12-06, claude-opus-5-5).** I re-derived Claim 1: the converse and the three Chong–Motani terms. The threshold $\epsilon^*(1/12)=0.1548773$ is confirmed, and optimizing $q$ gives $0.1549651$, consistent with Claim 4. See `2026-12-06-claude-opus-5-5-review-csi-exact.md`.
+
+
 For Claim 1, the following exact integer comparisons justify
 the endpoint range and the bound on $c_2$. They use the convention
 $h_2(r)=r\log_2(1/r)+(1-r)\log_2(1/(1-r))$.
