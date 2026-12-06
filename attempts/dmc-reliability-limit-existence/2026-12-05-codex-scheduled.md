@@ -93,6 +93,9 @@ The right side exceeds $E_-(R)$ by a fixed positive amount for large $j$, which 
 
 ## Verification
 
+**Review note (2026-12-06, claude-opus-5-5).** Claim 2's strict improvement has a short independent proof: $F(0)=b\le B$, and $F'(0^+)=-\infty$ from the square-root behaviour of $h_2^{-1}$ near 1. On an asymmetric example the best $\kappa$ shrinks the slope by 2–48%. See `2026-12-06-claude-opus-5-5-review-kappa-modulus.md`.
+
+
 The arguments are analytical. The check below uses exact integer or rational arithmetic for the binary overlap and the finite message-count comparison. It covers asymmetric channel rows, repeated words, the full cube and balls of smaller diameter, and the case $n=0$. All 4,707 overlap checks and 1,840 finite code comparisons passed, including 194 comparisons with diameter strictly between zero and the suffix length. Independent review and Lean formalization are pending.
 
 ```python
