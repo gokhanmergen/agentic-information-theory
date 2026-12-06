@@ -1,0 +1,495 @@
+\documentclass[12pt,draftclsnofoot,onecolumn,journal]{IEEEtran}
+\usepackage{newtxtext}
+
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{mathtools}
+\usepackage{bm}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{cite}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
+\hypersetup{
+  pdftitle={Collapse of Clique-Fitting Tensor Ranks and Upper Quantum Functionals to Haemers Minrank, with Odd-Cycle and Perfect-Hashing Barriers},
+  pdfauthor={G\"okhan Mergen},
+  pdfsubject={Information Theory Preprint},
+  pdfkeywords={Shannon capacity, Haemers minrank, partition rank, slice rank, quantum functionals, odd cycles, perfect hashing}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\calQ}{\mathcal{Q}}
+\newcommand{\calS}{\mathcal{S}}
+\newcommand{\pr}{\mathrm{pr}}
+\newcommand{\sr}{\mathrm{sr}}
+\newcommand{\rank}{\mathrm{rank}}
+\newcommand{\Hmin}{H}
+\newcommand{\Hinf}{H^{\infty}}
+\newcommand{\Hf}[1]{H_{f,#1}}
+
+\title{Collapse of Clique-Fitting Tensor Ranks and Upper Quantum Functionals to Haemers Minrank, with Odd-Cycle and Perfect-Hashing Barriers}
+
+\author{G\"okhan Mergen%
+\thanks{G\"okhan Mergen (e-mail: \href{mailto:gokhanmergen@gmail.com}{gokhanmergen@gmail.com}).
+Prepared with the assistance of AI research agents; the main results are validated by Lean~4
+proofs and cross-checked by independent agents.
+Companion page: \url{https://www.gokhanmergen.com/agentic-information-theory/papers/haemers-quantum-functional-barrier.html};
+source and verification artifacts: \url{https://github.com/gokhanmergen/agentic-information-theory}.}\\[0.6ex]{\normalsize\upshape December~6, 2026} % PAPER-DATE
+}
+
+\markboth{Tensor-Rank and Quantum-Functional Barriers to Minrank}{Tensor-Rank and Quantum-Functional Barriers to Minrank}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\begin{abstract}
+We prove that higher-order clique-fitting tensor methods---partition rank, slice rank, their tensor-power regularizations, and the upper quantum functionals of Christandl, Vrana, and Zuiddam---cannot beat the regularized scalar Haemers minrank as upper bounds on the Shannon capacity of any finite graph. Over any field larger than the vertex set, a leg-elimination contraction reduces the partition rank of every clique-fitting tensor of arbitrary order directly to the matrix minrank; over small finite fields, scalar extension and linear-functional descent incur at most a factor linear in the strong-power blocklength, which vanishes asymptotically upon taking blocklength roots. Consequently, for every finite graph, every field, and every tensor order at least two, the optimized asymptotic clique-fitting partition rank, slice rank, and upper quantum-functional rates all collapse to the regularized Haemers minrank rate. Combining this collapse with the fractional Haemers lower bound and clique coverings on odd cycles shows that every clique-fitting tensor and upper quantum-functional rate on an odd cycle of length at least five equals half the cycle length, strictly exceeding Lov\'asz's theta bound, and yields exact field-independent scalar and tensor fitting ranks whenever a power of two divides the cycle length plus one---in particular, exact ranks 14 and 49 for the square and cube of the seven-cycle. Finally, we prove a blocklength-uniform two-leg restriction barrier of $2/q$ for cut-weighted upper quantum functionals on order-$q$ perfect-hashing tensors retaining repeated-word support, strictly above known trifference and four-hashing bounds. All main theorems are formally verified in Lean~4.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Asymptotic spectrum of tensors, Haemers minrank, odd cycles, partition rank, perfect hashing, quantum functionals, Shannon capacity, slice rank.
+\end{IEEEkeywords}
+
+\section{Introduction}
+\label{sec:intro}
+
+\IEEEPARstart{D}{etermining} the Shannon zero-error capacity $\Theta(G) = \lim_{k\to\infty}\alpha(G^{\boxtimes k})^{1/k}$ of a finite graph $G$~\cite{Shannon56} remains one of the oldest unsolved problems in information theory, with the seven-cycle $C_7$ standing as the smallest open benchmark. Two classical matrix-based upper bounds dominate the literature: Lov\'asz's semidefinite theta function $\vartheta(G)$~\cite{Lovasz79} (which yields $\Theta(C_5) = \vartheta(C_5) = \sqrt{5}$ and $\vartheta(C_7) \approx 3.31767$) and Haemers's algebraic minrank bound $\Hmin_{\F}(G)$~\cite{Haemers79,Haemers78Proc}, defined as the minimum rank over a field $\F$ of a matrix $M \in \F^{V(G) \times V(G)}$ with nonzero diagonal entries and $M_{uv} = 0$ for every nonadjacent pair $u \neq v$.
+
+Over the past decade, higher-order tensor methods---especially Tao's slice rank~\cite{TaoSawin16}, Naslund's partition rank~\cite{Naslund20}, and the asymptotic spectrum and upper quantum functionals $F^\theta$ of Christandl, Vrana, and Zuiddam (CVZ)~\cite{CVZ23} (building on Zuiddam's asymptotic spectrum of graphs~\cite{Zuiddam19})---have emerged as powerful tools for zero-error capacity and combinatorial upper bounds. A natural hope is that lifting fitting matrices $M \in \F^{V \times V}$ to \emph{clique-$d$-fitting tensors} $T \in (\F^V)^{\otimes d}$ (nonzero on the diagonal $(v,\dots,v)$ and vanishing outside cliques of $G$) and minimizing partition rank $\pr_{\F}(T)$, slice rank $\sr_{\F}(T)$, or upper quantum functionals $F^\theta(T)$ across strong powers $G^{\boxtimes k}$ might strictly beat both $\Hmin_{\F}(G)$ and $\vartheta(G)$, in particular on $C_7$. A parallel hope in zero-error list decoding asks whether blocklength-$k$ tensor relaxations of $q$-hashing (trifference for $q=3$, four-hashing for $q=4$) can overcome the single-letter slice-rank barrier of Costa and Dalai~\cite{CostaDalai21}, who showed that the single-letter trifference/hashing tensor has asymptotic slice-rank rate at least $\log_2\!\bigl(q / (q-1)^{(q-1)/q}\bigr)$ (approximately $0.9183$ bits at $q = 3$ and $0.8113$ bits at $q = 4$).
+
+\subsection{Main Contributions and Quantitative Positioning}
+
+We prove sharp negative answers---methods barriers---for both programs, summarized in Table~\ref{tab:prior-art}.
+
+\begin{table}[t]
+\centering
+\caption{Comparison with Prior Spectral, Minrank, and Tensor-Rank Results}
+\label{tab:prior-art}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{3.2cm} >{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}p{4.0cm} >{\raggedright\arraybackslash}X @{}}
+\toprule
+Work & Setting / Objects & Prior Result & Advance in This Paper \\
+\midrule
+Haemers~\cite{Haemers79,Haemers78Proc}; Bukh--Cox~\cite{BukhCox19} & Matrix minrank $\Hmin_{\F}$, fractional $\Hf{\F}$ & $\Theta(G) \le \Hmin_{\F}(G)$, $\Hf{\F}(C_n) = n/2$ & General tensor-to-minrank contraction; exact finite ranks \\
+CVZ~\cite{CVZ23} & Upper quantum functionals $F^\theta$ & $\limsup_k \pr(T^{\otimes k})^{1/k} \le F^\theta(T)$ & Exact collapse $\lim_k \calQ_d(G^{\boxtimes k}; Q)^{1/k} = \Hinf_{\C}(G)$ for all $G, d$ \\
+Lov\'asz~\cite{Lovasz79} & Odd cycles $C_n$ ($n \ge 5$ odd) & $\vartheta(C_n) = \frac{n\cos(\pi/n)}{1+\cos(\pi/n)} < \frac{n}{2}$ & Every clique-fitting $\pr,\sr,F^\theta$ rate $= n/2 > \vartheta(C_n)$ \\
+McEliece--Taylor~\cite{McElieceTaylor73}; BJR~\cite{BollobasJansonRiordan11}; BJ~\cite{BarnesJaffe26} & Torus cube coverings & Asymptotic and low-dim.\ cover counts & Modular cover matching $\Hmin,\pr,\sr$ when $2^k \mid (n+1)$ \\
+Costa--Dalai~\cite{CostaDalai21}; DGR~\cite{DalaiGuruswamiRadhakrishnan20} & Perfect $q$-hashing and trifference & Single-letter gap $\frac{q}{(q-1)^{(q-1)/q}}$; $R_4 \le 6/19$ & Blocklength-uniform $2/q$ barrier for all $k \ge 1, q \ge 3$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{enumerate}
+\item \textbf{Leg-elimination contraction and scalar descent (Theorem~\ref{thm:leg-elim}):} For any finite graph $G$, any tensor order $d \ge 2$, and any field $\F$ with $|\F| > |V(G)|$, every clique-$d$-fitting tensor $T \in (\F^{V(G)})^{\otimes d}$ satisfies
+  \begin{equation}
+    \Hmin_{\F}(G) \;\le\; \pr_{\F}(T) \;\le\; \sr_{\F}(T),
+  \end{equation}
+  and the minimum over all clique-$d$-fitting tensors equals $\Hmin_{\F}(G)$ identically. Over any finite field $\F$ of size $Q$, passing to an extension of degree $b$ with $Q^b > |V(G)|$ and descending via an $\F$-linear functional $\tau$ with $\tau(1) = 1$ gives $\Hmin_{\F}(G) \le b\,\pr_{\F}(T)$. On strong powers $G^{\boxtimes k}$, the required degree is $b = O(k + 1)$, independent of $d$.
+
+\item \textbf{Asymptotic collapse of partition rank, slice rank, and upper quantum functionals (Theorem~\ref{thm:asymptotic-collapse}):} For every finite graph $G$, every field $\F$, and every order $d \ge 2$, the regularized Haemers minrank rate $\Hinf_{\F}(G) := \lim_{k\to\infty}\Hmin_{\F}(G^{\boxtimes k})^{1/k}$ is a universal lower bound on the tensor-power exponential rates of $\pr_{\F}(T^{\otimes k})$ and $\sr_{\F}(T^{\otimes k})$ for every clique-$d$-fitting $T$. Optimizing over clique-$d$-fitting tensors on $G^{\boxtimes k}$ yields exact convergence to $\Hinf_{\F}(G)$ for partition rank, slice rank, their tensor-power regularizations, and every family of upper quantum functionals satisfying the CVZ monotonicity, flattening, and asymptotic partition-rank axioms~\cite{CVZ23}:
+  \begin{equation}
+    \lim_{k\to\infty} \calQ_d(G^{\boxtimes k})^{1/k} \;=\; \Hinf_{\C}(G).
+  \end{equation}
+
+\item \textbf{Odd-cycle barrier and exact finite-power fitting ranks (Theorem~\ref{thm:odd-cycles}):} For every odd $n \ge 5$ and every field $\F$, $\Hinf_{\F}(C_n) = n/2 > \vartheta(C_n)$. Consequently, no clique-fitting partition-rank, slice-rank, or upper quantum-functional bound can beat Lov\'asz $\vartheta$ on any odd cycle $C_n$ ($n \ge 5$). Moreover, combining a diagonal-block integer recurrence with an explicit modular binary-cube cover proves that whenever $k \ge 1$ satisfies $2^k \mid (n + 1)$, the scalar Haemers minrank and the minimum clique-$d$-fitting partition and slice ranks on $C_n^{\boxtimes k}$ all equal
+  \begin{equation}
+    \Hmin_{\F}(C_n^{\boxtimes k}) \;=\; \pr_{\F, d}^{\min}(C_n^{\boxtimes k}) \;=\; \sr_{\F, d}^{\min}(C_n^{\boxtimes k}) \;=\; \frac{(n + 1) n^{k-1}}{2^k}
+  \end{equation}
+  for every tensor order $d \ge 2$ and \emph{every} field $\F$ (with no field-size restriction). In particular, over every field $\F$, the exact fitting ranks of $C_7^{\boxtimes 2}$ and $C_7^{\boxtimes 3}$ are $14$ and $49$, ruling out low-rank matrix or tensor fitting searches on the square (which would need rank $\le 11$) and cube (rank $\le 36$) of $C_7$.
+
+\item \textbf{Blocklength-uniform perfect-hashing barrier (Theorem~\ref{thm:hashing-barrier}):} For every $q \ge 3$ and every blocklength $k \ge 1$, if a complex order-$q$ tensor $T$ on $[q]^k$ vanishes on $q$-separated tuples and retains nonzero entries on the required repeated-word tuples across every pair of legs, then every restriction-monotone functional $Q$ matching the CVZ maximally-entangled-pair entropy value on two legs (for any distribution $\theta$ over nonempty proper cuts, including singleton weights) obeys
+  \begin{equation}
+    \frac{1}{k}\log_2 Q(T) \;\ge\; \frac{2}{q}.
+  \end{equation}
+  This barrier strictly exceeds the elementary trifference upper bound $\log_2(3/2) \approx 0.58496 < 2/3$ at $q = 3$ and the explicit rational four-hashing bound $6/19 \approx 0.31579 < 1/2$ of Dalai, Guruswami, and Radhakrishnan~\cite[Thm.~3]{DalaiGuruswamiRadhakrishnan20} (tightened numerically to $\approx 0.31477$ in the same paper) at $q = 4$, extending single-letter slice-rank obstructions~\cite{CostaDalai21} to arbitrary blocklengths $k \ge 1$ and arbitrary cut-weighted quantum functionals.
+\end{enumerate}
+
+\subsection{Formal Verification Scope}
+
+All numbered theorems, propositions, lemmas, and corollaries in this paper are formally verified in Lean~4~\cite{MouraUllrich21} and Mathlib~\cite{Mathlib20} using only standard foundational axioms. For Theorems~\ref{thm:asymptotic-collapse}(3) and~\ref{thm:hashing-barrier}, the published properties of CVZ upper quantum functionals~\cite[Lem.~3.17, Thm.~3.24, Thm.~3.30, Thm.~5.3]{CVZ23} are encoded as explicit axiomatic interfaces (Definitions~\ref{def:cvz-interface} and~\ref{def:hashing-interface}) rather than re-formalizing the full analytic construction of $F^\theta$ from~\cite{CVZ23}; all graph, tensor-rank, scalar-extension, cycle-covering, Lov\'asz-theta, and restriction steps are proved from first principles.
+
+\subsection{Organization}
+
+Section~\ref{sec:prelim} sets up clique-fitting tensors, partition and slice ranks, Haemers minrank, and the CVZ functional interfaces. Section~\ref{sec:contraction} proves the leg-elimination contraction, finite-field descent, and asymptotic collapse (Theorems~\ref{thm:leg-elim} and~\ref{thm:asymptotic-collapse}). Section~\ref{sec:cycles} proves the odd-cycle barrier, the diagonal-block recurrence, the modular binary-cube cover, and the exact $C_7^{\boxtimes 2}$ and $C_7^{\boxtimes 3}$ fitting ranks (Theorem~\ref{thm:odd-cycles}). Section~\ref{sec:hashing} establishes the blocklength-uniform perfect-hashing barrier (Theorem~\ref{thm:hashing-barrier}). Section~\ref{sec:conclusion} discusses implications and open frontiers. Auxiliary lemmas on finite-field descent and fractional-cover rounding appear in Appendix~\ref{app:aux}.
+
+\section{Preliminaries and Definitions}
+\label{sec:prelim}
+
+Throughout, $G = (V, E)$ denotes a finite nonempty simple graph, $\F$ an arbitrary field, and $d \ge 2$ an integer tensor order. The $k$-fold strong product $G^{\boxtimes k}$ has vertex set $V^k$ with distinct $x, y \in V^k$ adjacent iff for every coordinate $i \in \{1, \dots, k\}$, either $x_i = y_i$ or $\{x_i, y_i\} \in E(G)$. For $n \ge 3$, $C_n$ denotes the $n$-cycle on $\Z/n\Z$ where distinct $x, y$ are adjacent iff $x - y \in \{1, -1\}$.
+
+\subsection{Clique-Fitting Tensors and Tensor Ranks}
+
+An order-$d$ tensor $T : V^d \to \F$ is \emph{clique-$d$-fitting} for $G$ if:
+\begin{enumerate}
+\item $T(v, v, \dots, v) \neq 0$ for every $v \in V$; and
+\item $T(v_1, \dots, v_d) = 0$ whenever there exist $i, j \in \{1, \dots, d\}$ with $v_i \neq v_j$ and $\{v_i, v_j\} \notin E(G)$.
+\end{enumerate}
+At order $d = 2$, a clique-$2$-fitting tensor is precisely a fitting matrix $M \in \F^{V \times V}$, and Haemers's minrank~\cite{Haemers79} is
+\begin{equation}
+  \Hmin_{\F}(G) \;:=\; \min\bigl\{\, \rank_{\F}(M) : M \in \F^{V \times V} \text{ fits } G \,\bigr\}.
+\end{equation}
+Because fitting matrices are closed under Kronecker products, $\Hmin_{\F}(G^{\boxtimes (k+\ell)}) \le \Hmin_{\F}(G^{\boxtimes k}) \Hmin_{\F}(G^{\boxtimes \ell})$, so Fekete's lemma guarantees existence of the regularized Haemers minrank rate
+\begin{equation}
+  \Hinf_{\F}(G) \;:=\; \lim_{k\to\infty} \Hmin_{\F}(G^{\boxtimes k})^{1/k} \;=\; \inf_{k \ge 1} \Hmin_{\F}(G^{\boxtimes k})^{1/k}.
+  \label{eq:minrank-rate}
+\end{equation}
+
+A \emph{partition term} of order $d \ge 2$ is a tensor $t(x_1, \dots, x_d) = f(x_S) g(x_{S^c})$ factoring across a nonempty proper bipartition $S \sqcup S^c = \{1, \dots, d\}$; it is a \emph{slice} if $|S| = 1$ or $|S^c| = 1$. The \emph{partition rank} $\pr_{\F}(T)$~\cite{Naslund20} (respectively, \emph{slice rank} $\sr_{\F}(T)$~\cite{TaoSawin16}) is the minimum $r \in \N$ such that $T$ is a sum of $r$ partition terms (respectively, slices) over $\F$. Always $\pr_{\F}(T) \le \sr_{\F}(T) \le |V|$, and at $d = 2$ both equal $\rank_{\F}(T)$. For a graph $G$ and rank functional $\rho \in \{\pr_{\F}, \sr_{\F}\}$ at order $d \ge 2$, define $\pr_{\F, d}^{\min}(G), \sr_{\F, d}^{\min}(G)$ and their tensor-power regularizations $\widetilde{\pr}_{\F, d}(G), \widetilde{\sr}_{\F, d}(G)$ by
+\begin{align}
+  \rho_{d}^{\min}(G) &\;:=\; \min\bigl\{\, \rho(T) : T \in (\F^V)^{\otimes d} \text{ clique-fits } G \,\bigr\}, \\
+  \widetilde{\rho}_{d}(G) &\;:=\; \inf\Bigl\{\, \limsup_{j\to\infty} \rho(T^{\otimes j})^{1/j} : T \in (\F^V)^{\otimes d} \text{ clique-fits } G \,\Bigr\}.
+\end{align}
+
+Given any fitting matrix $M \in \F^{V \times V}$, its \emph{matrix lift} of order $d \ge 2$ is the tensor
+\begin{equation}
+  (T_M)(v_1, v_2, \dots, v_d) \;:=\; M_{v_1, v_2}\,\mathbf{1}\{v_2 = v_3 = \dots = v_d\}.
+  \label{eq:matrix-lift}
+\end{equation}
+Then $T_M$ is clique-$d$-fitting for $G$, its first-leg flattening $V \times V^{d-1}$ has rank equal to $\rank_{\F}(M)$, and $\pr_{\F}(T_M) \le \sr_{\F}(T_M) \le \rank_{\F}(M)$.
+
+\subsection{Local Restrictions and Quantum-Functional Interfaces}
+
+Given linear maps $L_i : \C^V \to \C^W$ ($1 \le i \le d$) with matrices $(L_i)_{w, v}$, the local restriction $L \cdot T \in (\C^W)^{\otimes d}$ of $T \in (\C^V)^{\otimes d}$ is $(L \cdot T)(w_1, \dots, w_d) := \sum_{v_1, \dots, v_d \in V} \bigl(\prod_{i=1}^d (L_i)_{w_i, v_i}\bigr) T(v_1, \dots, v_d)$.
+
+Let $\mathcal{B}_d$ denote the set of unordered nonempty proper bipartitions of $\{1, \dots, d\}$ (oriented with leg $1$ in the first part), and let $\Delta(\mathcal{B}_d)$ be the probability simplex on $\mathcal{B}_d$. Let $e^{(1)} \in \Delta(\mathcal{B}_d)$ be the point mass on the first-leg singleton cut $\{1\} \mid \{2, \dots, d\}$.
+
+\begin{definition}[CVZ Upper Quantum-Functional Interface]
+\label{def:cvz-interface}
+For fixed order $d \ge 2$, a family of real-valued functionals $Q = \{Q_\theta\}_{\theta \in \Delta(\mathcal{B}_d)}$ on finite-dimensional complex order-$d$ tensors satisfies the \emph{CVZ upper quantum-functional interface} if:
+\begin{enumerate}
+\item \emph{Restriction monotonicity:} $Q_\theta(L \cdot T) \le Q_\theta(T)$ for all local linear maps $L$ and all $\theta \in \Delta(\mathcal{B}_d)$;
+\item \emph{First-leg flattening cap:} $Q_{e^{(1)}}(T_M) \le \rank_{\C}(M)$ for every matrix $M \in \C^{V \times V}$;
+\item \emph{Asymptotic partition-rank upper bound:} $\limsup_{j\to\infty} \pr_{\C}(T^{\otimes j})^{1/j} \le Q_\theta(T)$ for every tensor $T$ and every $\theta \in \Delta(\mathcal{B}_d)$.
+\end{enumerate}
+For any graph $G$, write $\calQ_d(G; Q) := \inf\{\, Q_\theta(T) : \theta \in \Delta(\mathcal{B}_d),\; T \in (\C^{V(G)})^{\otimes d} \text{ clique-fits } G \,\}$.
+\end{definition}
+
+By Christandl, Vrana, and Zuiddam~\cite[Lem.~3.17, Thm.~3.30, Thm.~5.3]{CVZ23}, the CVZ upper quantum functionals $F^\theta$ weighted over arbitrary bipartitions $\theta \in \Delta(\mathcal{B}_d)$ satisfy all three axioms of Definition~\ref{def:cvz-interface}: monotonicity is~\cite[Lem.~3.17]{CVZ23}; the asymptotic partition-rank inequality is~\cite[Thm.~5.3]{CVZ23}; and at the first-leg weight $e^{(1)}$, $F^{e^{(1)}}(T_M)$ is bounded by the first-leg flattening rank $\rank_{\C}(M)$ (attained by equalizing the nonzero Schmidt coefficients via a local invertible map). Restricting the infimum in $\calQ_d(G; Q)$ to singleton weights $\theta \in \Delta_{d-1}$ (which contains $e^{(1)}$ and on which the upper and lower functionals $F^\theta$ and $F_\theta$ coincide~\cite[Thm.~3.30]{CVZ23}) preserves the exact sandwich $\Hinf_{\C}(G) \le \calQ_d(G; Q) \le \Hmin_{\C}(G)$ and hence the collapse in Theorem~\ref{thm:asymptotic-collapse}(3).
+
+\section{Leg-Elimination Contraction and Asymptotic Collapse}
+\label{sec:contraction}
+
+We first prove that partition rank on clique-fitting tensors reduces directly to Haemers matrix minrank, with zero loss over large fields and at most a linear-in-blocklength scalar-descent factor over small finite fields.
+
+\begin{theorem}[Leg Elimination and Finite-Field Descent]
+\label{thm:leg-elim}
+Let $G = (V, E)$ be a finite nonempty simple graph, $\F$ a field, and $d \ge 2$.
+\begin{enumerate}
+\item \textbf{Large-field exact reduction:} If $\F$ is infinite or $|\F| > |V|$, then every clique-$d$-fitting tensor $T \in (\F^V)^{\otimes d}$ satisfies
+  \begin{equation}
+    \Hmin_{\F}(G) \;\le\; \pr_{\F}(T) \;\le\; \sr_{\F}(T),
+    \label{eq:large-field-reduction}
+  \end{equation}
+  and consequently $\pr_{\F, d}^{\min}(G) = \sr_{\F, d}^{\min}(G) = \Hmin_{\F}(G)$.
+\item \textbf{Finite-field scalar descent:} If $\F$ is finite of cardinality $Q$ and $b \ge 1$ satisfies $Q^b > |V|$, then every clique-$d$-fitting tensor $T \in (\F^V)^{\otimes d}$ satisfies
+  \begin{equation}
+    \Hmin_{\F}(G) \;\le\; b\,\pr_{\F}(T).
+    \label{eq:finite-field-descent}
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{IEEEproof}
+\emph{Part (1).} We induct on $d \ge 2$. The base case $d = 2$ is tautological because $\pr_{\F}(T) = \rank_{\F}(T)$ and a clique-$2$-fitting tensor is a fitting matrix. For $d \ge 3$, fix an optimal partition decomposition $T = \sum_{i=1}^{r} t_i$ with $r = \pr_{\F}(T)$. Focus on the last leg $d$. Separate the $r$ partition terms into the $s$ terms whose bipartition isolates leg $d$ as a singleton side (so $t_i(x_1, \dots, x_d) = g_i(x_1, \dots, x_{d-1}) u_i(x_d)$ for vectors $u_i \in \F^V$) and the remaining $r - s$ terms whose bipartition places at least one leg from $\{1, \dots, d-1\}$ on both sides. Let $U := \mathrm{span}_{\F}\{u_1, \dots, u_s\} \subseteq \F^V$, so $\dim_{\F}(U) \le s$.
+
+For each vertex $v \in V$, define the diagonal fiber vector $D_v \in \F^V$ by $D_v(w) := T(v, \dots, v, w)$. Because $T$ clique-fits $G$, the matrix $(D_v(w))_{v, w \in V}$ is a fitting matrix for $G$ (nonzero at $w = v$ and zero whenever $v \neq w$ are nonadjacent). Partition $V$ into
+\begin{equation}
+  B \;:=\; \{v \in V : D_v \in U\}, \qquad A \;:=\; V \setminus B.
+\end{equation}
+Restricting the fitting matrix $(D_v(w))$ to rows and columns in $B$ yields a fitting matrix $M_B$ for the induced subgraph $G[B]$ whose rows lie inside the space $U$ of dimension at most $s$; hence $\rank_{\F}(M_B) \le s$.
+
+If $A = \emptyset$, then $M_B$ fits $G$ with rank at most $s \le r$ and we are done. Otherwise, consider the annihilator $U^\perp := \{\ell \in (\F^V)^* : \ell|_U = 0\}$. For each $v \in A$, we have $D_v \notin U$, so the kernel $H_v := \{\ell \in U^\perp : \ell(D_v) = 0\}$ is a proper hyperplane of $U^\perp$. Since either $\F$ is infinite or $|\F| > |V| \ge |A|$, the union $\bigcup_{v \in A} H_v$ cannot cover $U^\perp$ (for finite $\F$, the union covers at most $|A|/|\F| < 1$ of $U^\perp$). Hence there exists $\ell \in U^\perp$ satisfying $\ell(D_v) \neq 0$ for every $v \in A$.
+
+Define the order-$(d - 1)$ tensor $T' \in (\F^A)^{\otimes (d-1)}$ by contracting leg $d$ of $T$ with $\ell$ and restricting legs $1, \dots, d-1$ to $A$:
+\begin{equation}
+  T'(v_1, \dots, v_{d-1}) \;:=\; \sum_{w \in V} \ell(e_w)\, T(v_1, \dots, v_{d-1}, w), \qquad v_1, \dots, v_{d-1} \in A.
+\end{equation}
+On the diagonal, $T'(v, \dots, v) = \ell(D_v) \neq 0$ for every $v \in A$. If $(v_1, \dots, v_{d-1}) \in A^{d-1}$ is not a clique in $G[A]$, then $(v_1, \dots, v_{d-1}, w)$ is not a clique in $G$ for any $w \in V$, so $T(v_1, \dots, v_{d-1}, w) = 0$ identically and thus $T'(v_1, \dots, v_{d-1}) = 0$. Therefore $T'$ clique-$(d-1)$-fits $G[A]$. In the decomposition $T = \sum_{i=1}^r t_i$, contracting leg $d$ with $\ell \in U^\perp$ annihilates all $s$ singleton-leg-$d$ terms (since $\ell(u_i) = 0$), while each of the remaining $r - s$ terms retains at least one leg from $\{1, \dots, d-1\}$ on both sides of its bipartition and therefore remains a single valid partition term of order $d - 1$. Thus $\pr_{\F}(T') \le r - s$.
+
+Since $|\F| > |V| \ge |A|$ (or $\F$ is infinite), the induction hypothesis supplies a fitting matrix $M_A$ for $G[A]$ of rank at most $r - s$. The block-diagonal direct sum $M_A \oplus M_B$ fits $G$ (entries between $A$ and $B$ may vanish even across edges) and has rank $\rank_{\F}(M_A) + \rank_{\F}(M_B) \le (r - s) + s = r$, proving \eqref{eq:large-field-reduction}. The matching upper bound $\sr_{\F, d}^{\min}(G) \le \Hmin_{\F}(G)$ follows immediately from the matrix lift $T_M$ in \eqref{eq:matrix-lift} applied to a minrank-optimal fitting matrix $M$.
+
+\emph{Part (2).} Let $K / \F$ be a finite field extension of degree $[K : \F] = b$, so $|K| = Q^b > |V|$. Viewing $T$ as a clique-$d$-fitting tensor over $K$ cannot increase its partition rank, so Part~(1) yields $\Hmin_K(G) \le \pr_K(T) \le \pr_{\F}(T)$. By Lemma~\ref{lem:scalar-descent} in Appendix~\ref{app:aux}, $\Hmin_{\F}(G) \le b\,\Hmin_K(G)$, establishing \eqref{eq:finite-field-descent}.
+\end{IEEEproof}
+
+\begin{theorem}[Asymptotic Collapse to Regularized Haemers Minrank]
+\label{thm:asymptotic-collapse}
+Let $G = (V, E)$ be a finite nonempty simple graph, $\F$ any field, and $d \ge 2$.
+\begin{enumerate}
+\item \textbf{Per-tensor lower rate:} For every clique-$d$-fitting tensor $T \in (\F^V)^{\otimes d}$,
+  \begin{equation}
+    \Hinf_{\F}(G) \;\le\; \liminf_{k\to\infty} \pr_{\F}(T^{\otimes k})^{1/k}
+    \;\le\; \liminf_{k\to\infty} \sr_{\F}(T^{\otimes k})^{1/k}.
+    \label{eq:per-tensor-rate}
+  \end{equation}
+\item \textbf{Graph-power collapse for partition and slice ranks:} Both the unregularized and tensor-power-regularized optimized fitting ranks converge to $\Hinf_{\F}(G)$:
+  \begin{align}
+    \lim_{k\to\infty} \pr_{\F, d}^{\min}(G^{\boxtimes k})^{1/k}
+    &\;=\; \lim_{k\to\infty} \sr_{\F, d}^{\min}(G^{\boxtimes k})^{1/k} \;=\; \Hinf_{\F}(G),
+    \label{eq:unreg-collapse} \\
+    \lim_{k\to\infty} \widetilde{\pr}_{\F, d}(G^{\boxtimes k})^{1/k}
+    &\;=\; \lim_{k\to\infty} \widetilde{\sr}_{\F, d}(G^{\boxtimes k})^{1/k} \;=\; \Hinf_{\F}(G).
+    \label{eq:reg-collapse}
+  \end{align}
+\item \textbf{Collapse of CVZ upper quantum functionals:} For every complex functional family $Q$ satisfying Definition~\ref{def:cvz-interface} at order $d \ge 2$,
+  \begin{equation}
+    \Hinf_{\C}(G) \;\le\; \calQ_d(G; Q) \;\le\; \Hmin_{\C}(G),
+    \qquad
+    \lim_{k\to\infty} \calQ_d(G^{\boxtimes k}; Q)^{1/k} \;=\; \Hinf_{\C}(G).
+    \label{eq:qf-collapse}
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{IEEEproof}
+\emph{Parts (1) and (2).} For any field $\F$ and any $k \ge 1$, the graph $G^{\boxtimes k}$ has $|V|^k$ vertices. If $\F$ is infinite, Theorem~\ref{thm:leg-elim}(1) gives $\Hmin_{\F}(G^{\boxtimes k}) \le \pr_{\F}(T)$ for every clique-$d$-fitting $T$ on $G^{\boxtimes k}$. If $\F$ is finite of size $Q \ge 2$, choosing $b = (|V| + 1)(k + 1)$ satisfies $Q^b \ge 2^{(|V|+1)(k+1)} > |V|^k$ (since $|V| < 2^{|V|}$), so Theorem~\ref{thm:leg-elim}(2) gives
+\begin{equation}
+  \Hmin_{\F}(G^{\boxtimes k}) \;\le\; (|V| + 1)(k + 1)\,\pr_{\F}(T)
+  \label{eq:linear-power-bound}
+\end{equation}
+uniformly for all fields $\F$, all $k \ge 1$, and all clique-$d$-fitting $T$ on $G^{\boxtimes k}$. Applying \eqref{eq:linear-power-bound} to $T^{\otimes k}$ (which clique-fits $G^{\boxtimes k}$), taking $k$-th roots, and using $\bigl((|V|+1)(k+1)\bigr)^{1/k} \to 1$ proves \eqref{eq:per-tensor-rate}.
+
+Applying \eqref{eq:linear-power-bound} to any clique-fitting $T$ on $G^{\boxtimes k}$ together with the matrix-lift upper bound $\sr_{\F,d}^{\min}(G^{\boxtimes k}) \le \Hmin_{\F}(G^{\boxtimes k})$ sandwiches both $\pr_{\F,d}^{\min}(G^{\boxtimes k})^{1/k}$ and $\sr_{\F,d}^{\min}(G^{\boxtimes k})^{1/k}$ between $\bigl((|V|+1)(k+1)\bigr)^{-1/k} \Hmin_{\F}(G^{\boxtimes k})^{1/k}$ and $\Hmin_{\F}(G^{\boxtimes k})^{1/k}$, yielding \eqref{eq:unreg-collapse}. For \eqref{eq:reg-collapse}, applying \eqref{eq:per-tensor-rate} to $G^{\boxtimes k}$ gives $\widetilde{\pr}_{\F,d}(G^{\boxtimes k}) \ge \Hinf_{\F}(G^{\boxtimes k}) = \Hinf_{\F}(G)^k$, while lifting a minrank-optimal matrix $M$ for $G^{\boxtimes k}$ satisfies $T_M^{\otimes j} = T_{M^{\otimes j}}$ and hence $\sr_{\F}(T_M^{\otimes j}) \le \rank_{\F}(M^{\otimes j}) = \rank_{\F}(M)^j = \Hmin_{\F}(G^{\boxtimes k})^j$, so $\widetilde{\sr}_{\F,d}(G^{\boxtimes k}) \le \Hmin_{\F}(G^{\boxtimes k})$. Taking $k$-th roots yields \eqref{eq:reg-collapse}.
+
+\emph{Part (3).} For any clique-$d$-fitting complex tensor $T$ on $G$ and any $\theta \in \Delta(\mathcal{B}_d)$, Part~(1) and Definition~\ref{def:cvz-interface}(3) give
+\begin{equation}
+  \Hinf_{\C}(G) \;\le\; \liminf_{j\to\infty} \pr_{\C}(T^{\otimes j})^{1/j}
+  \;\le\; \limsup_{j\to\infty} \pr_{\C}(T^{\otimes j})^{1/j}
+  \;\le\; Q_\theta(T).
+\end{equation}
+Taking the infimum over $(\theta, T)$ gives $\Hinf_{\C}(G) \le \calQ_d(G; Q)$. Conversely, choosing a minrank-optimal fitting matrix $M$ for $G$ over $\C$ and evaluating at $\theta = e^{(1)}$ and $T = T_M$, Definition~\ref{def:cvz-interface}(2) gives $\calQ_d(G; Q) \le Q_{e^{(1)}}(T_M) \le \rank_{\C}(M) = \Hmin_{\C}(G)$. Applying this two-sided sandwich to $G^{\boxtimes k}$ and using $\Hinf_{\C}(G^{\boxtimes k}) = \Hinf_{\C}(G)^k$ yields
+\begin{equation}
+  \Hinf_{\C}(G) \;\le\; \calQ_d(G^{\boxtimes k}; Q)^{1/k} \;\le\; \Hmin_{\C}(G^{\boxtimes k})^{1/k} \;\to\; \Hinf_{\C}(G),
+\end{equation}
+proving \eqref{eq:qf-collapse}.
+\end{IEEEproof}
+
+\section{Odd-Cycle Barriers and Exact Finite-Power Fitting Ranks}
+\label{sec:cycles}
+
+We now specialize Theorems~\ref{thm:leg-elim} and~\ref{thm:asymptotic-collapse} to odd cycles $C_n$ ($n = 2m + 1 \ge 5$). We first establish the exact integer diagonal-block recurrence and an explicit modular binary-cube clique cover.
+
+\begin{lemma}[Diagonal-Block Recurrence for Odd-Cycle Powers]
+\label{lem:diag-recurrence}
+For every field $\F$, every odd $n = 2m + 1 \ge 5$, and every integer $k \ge 0$,
+\begin{equation}
+  n\,\Hmin_{\F}(C_n^{\boxtimes k}) \;\le\; 2\,\Hmin_{\F}(C_n^{\boxtimes (k+1)}),
+  \label{eq:odd-cycle-rec}
+\end{equation}
+and consequently for every $k \ge 1$,
+\begin{equation}
+  \Hmin_{\F}(C_n^{\boxtimes k}) \;\ge\; \frac{(n + 1)\, n^{k-1}}{2^k}.
+  \label{eq:odd-cycle-lower}
+\end{equation}
+\end{lemma}
+
+\begin{IEEEproof}
+Recall from Bukh and Cox~\cite{BukhCox19} that a \emph{block-$r$ fractional fitting matrix} for $G$ over $\F$ ($r \ge 1$) is a block matrix $A \in \F^{(V(G) \times [r]) \times (V(G) \times [r])}$ whose diagonal $r \times r$ blocks equal $I_r$ and whose off-diagonal blocks $A_{u,v}$ vanish whenever $u \neq v$ are nonadjacent in $G$; the \emph{fractional Haemers minrank} is $\Hf{\F}(G) := \inf_{r \ge 1} \frac{1}{r} \min\{\rank_{\F}(A) : A \text{ block-}r\text{ fits } G\}$. Following the diagonal-block step of~\cite[Thm.~3]{BukhCox19}, let $G, H$ be finite nonempty graphs and let $M$ be any fitting matrix for $G \boxtimes H$ over $\F$. Partition the rows and columns of $M$ by the $G$-coordinate; each diagonal block $M_{v,v}$ ($v \in V(G)$) fits $H$ and therefore has rank at least $r := \Hmin_{\F}(H) \ge 1$, while every off-diagonal block $M_{u,v}$ with nonadjacent $u \neq v$ vanishes. Selecting an invertible $r \times r$ submatrix inside each diagonal block $M_{v,v}$, restricting to the union of selected rows and columns, and multiplying each block-row by the inverse of its diagonal $r \times r$ block produces a block-$r$ fractional fitting matrix for $G$ whose total rank is at most $\rank_{\F}(M)$. Therefore $\Hmin_{\F}(G \boxtimes H) \ge \Hf{\F}(G)\,\Hmin_{\F}(H)$.
+
+For $G = C_n$ ($n = 2m + 1 \ge 5$), let $A = L R$ be any block-$r$ fractional fitting matrix of rank $D$ with $L \in \F^{(V \times [r]) \times [D]}$ and $R \in \F^{[D] \times (V \times [r])}$, and let $U_v \subseteq \F^D$ be the $r$-dimensional row space of block $v$ of $L$ ($v \in \Z/n\Z$). Because $A_{u,v} = 0$ for nonadjacent $u \neq v$ while $A_{v,v} = I_r$, any set of pairwise nonadjacent vertices has linearly independent subspaces $U_v$. Taking $I_+ := \{3, 5, \dots, 2m - 1\}$ of size $m - 1$ (every vertex in $I_+$ is nonadjacent to both $0$ and $1$), the sum $(U_0 + U_1) \oplus \bigoplus_{v \in I_+} U_v \subseteq \F^D$ gives $\dim(U_0 + U_1) + (m - 1)r \le D$, so $\dim(U_0 \cap U_1) = 2r - \dim(U_0 + U_1) \ge (m + 1)r - D$. Symmetrically, using $-I_+$ (nonadjacent to $0$ and $-1$) gives $\dim(U_0 \cap U_{-1}) \ge (m + 1)r - D$. Since $n = 2m + 1 \ge 5$, vertices $1$ and $-1$ are nonadjacent, so $U_1 \cap U_{-1} = \{0\}$; hence $U_0 \cap U_1$ and $U_0 \cap U_{-1}$ intersect trivially inside the $r$-dimensional space $U_0$, yielding $2((m + 1)r - D) \le r$, i.e., $n r \le 2 D$~\cite[Prop.~4]{BukhCox19}. Thus $\Hf{\F}(C_n) \ge n/2$, proving \eqref{eq:odd-cycle-rec}. At $k = 0$, $\Hmin_{\F}(C_n^{\boxtimes 0}) = 1$, so \eqref{eq:odd-cycle-rec} at $k = 0$ gives $2\,\Hmin_{\F}(C_n) \ge n$; since $n$ is odd and $\Hmin_{\F}(C_n)$ is an integer, $\Hmin_{\F}(C_n) \ge (n + 1)/2$. Inducting on $k \ge 1$ using \eqref{eq:odd-cycle-rec} proves $2^k \Hmin_{\F}(C_n^{\boxtimes k}) \ge (n + 1) n^{k-1}$, which is \eqref{eq:odd-cycle-lower}.
+\end{IEEEproof}
+
+\begin{lemma}[Modular Binary-Cube Cover in the Divisibility Regime]
+\label{lem:modular-cover}
+Let $n \ge 3$ be odd and let $k \ge 1$ be an integer such that $2^k \mid (n + 1)$, writing $L := (n + 1)/2^k \in \N_{\ge 1}$. Then the strong power $C_n^{\boxtimes k}$ admits a clique cover by $L n^{k-1}$ translates of the binary cube $\{0, 1\}^k \subset (\Z/n\Z)^k$. Consequently, for every field $\F$,
+\begin{equation}
+  \Hmin_{\F}(C_n^{\boxtimes k}) \;\le\; \frac{(n + 1)\, n^{k-1}}{2^k}.
+  \label{eq:modular-upper}
+\end{equation}
+\end{lemma}
+
+\begin{IEEEproof}
+Put the distinguished coordinate first and index the remaining $k - 1$ coordinates by $a = (a_0, \dots, a_{k-2}) \in (\Z/n\Z)^{k-1}$ (empty tuple when $k = 1$). Define the $L n^{k-1}$ starting points $s(a, j) \in (\Z/n\Z)^k$ for $a \in (\Z/n\Z)^{k-1}$ and $0 \le j < L$ by
+\begin{equation}
+  s(a, j) \;:=\; \left(\, 2j - 2L \sum_{i=0}^{k-2} 2^i a_i \pmod{n},\;\; a_0,\; \dots,\; a_{k-2} \,\right).
+  \label{eq:modular-starts}
+\end{equation}
+Each translate $s(a, j) + \{0, 1\}^k$ is a clique in $C_n^{\boxtimes k}$ because coordinates differ by at most $1$ modulo $n$. To verify that every vertex $x = (x_0, y) \in \Z/n\Z \times (\Z/n\Z)^{k-1}$ is covered, compute the residue $r \in \{0, 1, \dots, n - 1\}$ congruent modulo $n$ to
+\begin{equation}
+  r \;\equiv\; x_0 + 2L \sum_{i=0}^{k-2} 2^i y_i \pmod{n}.
+\end{equation}
+Write $r = 2q + \varepsilon_0$ with $\varepsilon_0 \in \{0, 1\}$ and $0 \le q \le (n - 1)/2$. Since $2^{k-1} L = (n + 1)/2 > q$, dividing $q$ by $L$ gives $q = L t + j$ with $0 \le j < L$ and $0 \le t < 2^{k-1}$. Let $t = \sum_{i=0}^{k-2} 2^i \varepsilon_{i+1}$ be the binary expansion of $t$ with $\varepsilon_{i+1} \in \{0, 1\}$, and set $a_i := y_i - \varepsilon_{i+1} \pmod{n}$. Then $y_i = a_i + \varepsilon_{i+1}$ and
+\begin{align}
+  s(a, j)_0 + \varepsilon_0
+  &\;\equiv\; 2j - 2L \sum_{i=0}^{k-2} 2^i (y_i - \varepsilon_{i+1}) + \varepsilon_0 \nonumber \\
+  &\;\equiv\; 2(j + Lt) + \varepsilon_0 - 2L \sum_{i=0}^{k-2} 2^i y_i
+  \;\equiv\; r - 2L \sum_{i=0}^{k-2} 2^i y_i \;\equiv\; x_0 \pmod{n}.
+\end{align}
+Thus $x \in s(a, j) + \{0, 1\}^k$. Partitioning vertices among the $L n^{k-1}$ cliques and placing an all-ones block on each part yields a fitting matrix of rank at most $L n^{k-1}$ over any field $\F$, proving \eqref{eq:modular-upper}.
+\end{IEEEproof}
+
+\begin{theorem}[Odd-Cycle Barrier and Exact Finite-Power Ranks]
+\label{thm:odd-cycles}
+Let $n = 2m + 1 \ge 5$ be odd and let $\F$ be any field.
+\begin{enumerate}
+\item \textbf{Asymptotic odd-cycle barrier:} The regularized Haemers minrank rate satisfies
+  \begin{equation}
+    \vartheta(C_n) \;=\; \frac{n \cos(\pi/n)}{1 + \cos(\pi/n)} \;<\; \frac{n}{2} \;=\; \Hinf_{\F}(C_n).
+    \label{eq:odd-cycle-barrier}
+  \end{equation}
+  Consequently, for every tensor order $d \ge 2$ and every CVZ upper quantum-functional family $Q$ (Definition~\ref{def:cvz-interface}),
+  \begin{equation}
+    \min\!\bigl(\calQ_d(C_n; Q),\; \widetilde{\sr}_{\F, d}(C_n)\bigr) \;\ge\; \frac{n}{2} \;>\; \vartheta(C_n),
+    \qquad
+    \lim_{k\to\infty} \calQ_d(C_n^{\boxtimes k}; Q)^{1/k} \;=\; \frac{n}{2}.
+  \end{equation}
+\item \textbf{Exact fitting ranks in the divisibility regime:} For every integer $k \ge 1$ with $2^k \mid (n + 1)$, every field $\F$ (regardless of cardinality), and every tensor order $d \ge 2$,
+  \begin{equation}
+    \Hmin_{\F}(C_n^{\boxtimes k}) \;=\; \pr_{\F, d}^{\min}(C_n^{\boxtimes k}) \;=\; \sr_{\F, d}^{\min}(C_n^{\boxtimes k}) \;=\; \frac{(n + 1)\, n^{k-1}}{2^k}.
+    \label{eq:divisible-exact}
+  \end{equation}
+\item \textbf{Exact ranks of $C_7^{\boxtimes 2}$ and $C_7^{\boxtimes 3}$:} Over every field $\F$ and for every order $d \ge 2$,
+  \begin{align}
+    \Hmin_{\F}(C_7^{\boxtimes 2}) \;=\; \pr_{\F, d}^{\min}(C_7^{\boxtimes 2}) \;=\; \sr_{\F, d}^{\min}(C_7^{\boxtimes 2}) &\;=\; 14, \\
+    \Hmin_{\F}(C_7^{\boxtimes 3}) \;=\; \pr_{\F, d}^{\min}(C_7^{\boxtimes 3}) \;=\; \sr_{\F, d}^{\min}(C_7^{\boxtimes 3}) &\;=\; 49.
+  \end{align}
+\end{enumerate}
+\end{theorem}
+
+\begin{IEEEproof}
+\emph{Part (1).} By Lemma~\ref{lem:diag-recurrence}, $\Hmin_{\F}(C_n^{\boxtimes k})^{1/k} \ge \bigl(\frac{n+1}{n}\bigr)^{1/k} \frac{n}{2} \ge \frac{n}{2}$, so $\Hinf_{\F}(C_n) \ge n/2$. For the upper rate, Lemma~\ref{lem:det-cover} in Appendix~\ref{app:aux} constructs a deterministic clique cover of $C_n^{\boxtimes k}$ of size at most $\lceil (n/2)^k (1 + k \ln n) \rceil$, giving $\Hmin_{\F}(C_n^{\boxtimes k})^{1/k} \le \frac{n}{2}\bigl(2 + k \ln n\bigr)^{1/k} \to \frac{n}{2}$. Hence $\Hinf_{\F}(C_n) = n/2$. Lov\'asz's formula $\vartheta(C_n) = \frac{n \cos(\pi/n)}{1 + \cos(\pi/n)}$~\cite[Cor.~5]{Lovasz79} satisfies $\vartheta(C_n) < n/2$ because $0 < \cos(\pi/n) < 1$ for $n \ge 5$. Combining $\Hinf_{\F}(C_n) = n/2$ with Theorem~\ref{thm:asymptotic-collapse} proves all remaining inequalities in Part~(1).
+
+\emph{Part (2).} Lemmas~\ref{lem:diag-recurrence} and~\ref{lem:modular-cover} give $\Hmin_{\F}(C_n^{\boxtimes k}) = (n + 1) n^{k-1}/2^k$ over every field $\F$. To extend this exact equality to $\pr_{\F, d}^{\min}$ and $\sr_{\F, d}^{\min}$ even when $|\F| \le n^k$, take any clique-$d$-fitting tensor $T$ on $C_n^{\boxtimes k}$ over $\F$. If $\F$ is finite, choose a finite extension $K / \F$ with $|K| > n^k$; if $\F$ is infinite, take $K = \F$. By Theorem~\ref{thm:leg-elim}(1) applied over $K$ and the field-independence of the scalar minrank just proved,
+\begin{equation}
+  \frac{(n + 1)\, n^{k-1}}{2^k} \;=\; \Hmin_K(C_n^{\boxtimes k}) \;\le\; \pr_K(T) \;\le\; \pr_{\F}(T) \;\le\; \sr_{\F}(T).
+\end{equation}
+The matching upper bound $\sr_{\F,d}^{\min}(C_n^{\boxtimes k}) \le \Hmin_{\F}(C_n^{\boxtimes k}) = (n+1)n^{k-1}/2^k$ follows from the matrix lift $T_M$.
+
+\emph{Part (3).} Substitute $n = 7$ (where $n + 1 = 8$) with $k = 2$ ($8 \cdot 7 / 4 = 14$) and $k = 3$ ($8 \cdot 49 / 8 = 49$) into \eqref{eq:divisible-exact}.
+\end{IEEEproof}
+
+\begin{remark}
+Because $\vartheta(C_7)^2 \approx 11.007$ and $\vartheta(C_7)^3 \approx 36.517$, beating $\vartheta(C_7)$ via a fitting matrix or clique-fitting tensor on $C_7^{\boxtimes 2}$ or $C_7^{\boxtimes 3}$ would require rank at most $11$ or $36$, respectively. Theorem~\ref{thm:odd-cycles}(3) rules out both searches completely over every field. Note that we make no priority claim for the torus cube-covering numbers themselves (cf.~\cite{McElieceTaylor73,BollobasJansonRiordan11,BogdanovGrigoryanZhukovskii22,BarnesJaffe26}); the contribution here is the matching field-independent scalar and tensor fitting-rank characterization.
+\end{remark}
+
+\section{Blocklength-Uniform Barrier for Perfect-Hashing Tensors}
+\label{sec:hashing}
+
+A $q$-ary $k$-block perfect hashing (zero-error list-of-$(q-1)$) code $C \subseteq [q]^k$ forbids any $q$ distinct codewords from being \emph{separated} (exhibiting all $q$ symbols $\{0, \dots, q-1\}$ simultaneously in some coordinate). Natural tensor relaxations~\cite{CostaDalai21} assign an order-$q$ complex tensor $T \in (\C^{[q]^k})^{\otimes q}$ that vanishes on all separated $q$-tuples while remaining nonzero on repeated tuples---including full-support non-separated tensors such as tensor powers of the single-letter trifference/hashing tensor and arbitrary nonvanishing reweightings thereof. (Note that upper-bounding a hashing code $C \subseteq [q]^k$ only requires nonvanishing on the diagonal $(w, \dots, w)$, which is strictly weaker than retaining off-diagonal repeated-word support.) We show that whenever $T$ retains the minimal repeated-word support across every pair of legs, \emph{every} cut-weighted upper quantum functional hits a universal $2/q$ barrier at every blocklength $k \ge 1$.
+
+For integers $q \ge 3$ and $k \ge 1$, let $[q] := \{0, \dots, q-1\}$ and let $[q]^k$ be the set of length-$k$ words over $[q]$. For a permutation $e \in S_q$ and binary words $x, y \in \{0, 1\}^k$, define the $q$-tuple $h_e(x, y) \in ([q]^k)^q$ by placing $x$ in leg $e(0)$, $y$ in leg $e(1)$, and the constant word $(e^{-1}(i))^k$ in every other leg $i \notin \{e(0), e(1)\}$.
+
+\begin{definition}[Hashing Support and Entangled-Pair Functional Interface]
+\label{def:hashing-interface}
+Let $q \ge 3$ and $k \ge 1$.
+\begin{enumerate}
+\item A tensor $T \in (\C^{[q]^k})^{\otimes q}$ satisfies \emph{separated vanishing} if $T(w_0, \dots, w_{q-1}) = 0$ whenever there exists a coordinate $c \in \{1, \dots, k\}$ where $w_0(c), \dots, w_{q-1}(c)$ are pairwise distinct.
+\item $T$ has \emph{repeated-word support} if for every pair of distinct legs $i \neq j$ in $[q]$, there exists a permutation $e \in S_q$ with $e(0) = i$ and $e(1) = j$ such that $T(h_e(x, x)) \neq 0$ for all $x \in \{0, 1\}^k$.
+\item Given a finite index set $I$ and a probability distribution $\theta = (\theta_t)_{t \in I}$ over nonempty proper cuts $S_t \subsetneq [q]$, define the pair-crossing weight $\mathrm{cross}_\theta(i, j) := \sum_{t \in I} \theta_t \mathbf{1}\{\mathbf{1}_{S_t}(i) \neq \mathbf{1}_{S_t}(j)\}$ (for singleton weights $w \in \Delta_{q-1}$ and distinct legs $i \neq j$, $\mathrm{cross}_\theta(i, j) = w_i + w_j$). A real-valued functional $Q$ on complex order-$q$ tensors satisfies the \emph{$\theta$-hashing functional interface} if it is monotone under local restrictions ($Q(L \cdot T) \le Q(T)$) and evaluates the unnormalized maximally entangled pair $E_{i,j}^{W, w_0}(x) := \mathbf{1}\{x_i = x_j \text{ and } x_r = w_0\ \forall r \notin \{i, j\}\}$ on $\C^W$ at $Q(E_{i,j}^{W, w_0}) = |W|^{\mathrm{cross}_\theta(i, j)}$ for all distinct $i \neq j$ and all $w_0 \in W$.
+\end{enumerate}
+\end{definition}
+
+As established in~\cite[Lem.~3.17, Thm.~3.24, Thm.~3.30]{CVZ23}, the CVZ upper quantum functional $F^\theta$ satisfies Definition~\ref{def:hashing-interface}(3) for every cut distribution $\theta$: any cut separating distinct legs $i \neq j$ sees a maximally entangled state of Schmidt rank $|W|$ (entropy $\log_2 |W|$ bits), while any cut keeping $i$ and $j$ on the same side sees a pure product state (entropy $0$).
+
+\begin{theorem}[Blocklength-Uniform Perfect-Hashing Barrier]
+\label{thm:hashing-barrier}
+Let $q \ge 3$ and $k \ge 1$, let $\theta$ be any probability distribution over nonempty proper cuts of $[q]$, and let $Q$ satisfy the $\theta$-hashing functional interface (Definition~\ref{def:hashing-interface}(3)). For every tensor $T \in (\C^{[q]^k})^{\otimes q}$ satisfying separated vanishing and repeated-word support,
+\begin{equation}
+  \frac{1}{k}\log_2 Q(T) \;\ge\; \frac{2}{q}.
+  \label{eq:hashing-barrier}
+\end{equation}
+In particular, \eqref{eq:hashing-barrier} holds for every singleton-weight distribution $w \in \Delta_{q-1}$, giving strict barriers
+\begin{equation}
+  \frac{2}{3} \;>\; \log_2\!\left(\frac{3}{2}\right) \quad (q = 3),
+  \qquad\qquad
+  \frac{1}{2} \;>\; \frac{6}{19} \quad (q = 4).
+  \label{eq:hashing-strict}
+\end{equation}
+\end{theorem}
+
+\begin{IEEEproof}
+First, we show that there exist distinct legs $i \neq j$ with $\mathrm{cross}_\theta(i, j) \ge 2/q$. For any nonempty proper cut $S \subsetneq [q]$ with $s := |S| \in \{1, \dots, q-1\}$, the number of unordered pairs crossing $S$ is $s(q - s) \ge q - 1$ (since $(s - 1)(q - 1 - s) \ge 0$), so the average crossing indicator over all $q(q - 1)$ ordered distinct pairs $(i, j)$ is
+\begin{equation}
+  \frac{1}{q(q - 1)} \sum_{i \neq j} \mathbf{1}\{\mathbf{1}_S(i) \neq \mathbf{1}_S(j)\}
+  \;=\; \frac{2 s (q - s)}{q(q - 1)} \;\ge\; \frac{2}{q}.
+\end{equation}
+Averaging over $S_t$ with weights $\theta_t$ yields $\frac{1}{q(q-1)}\sum_{i \neq j} \mathrm{cross}_\theta(i, j) \ge 2/q$; hence there exist $i \neq j$ with $\mathrm{cross}_\theta(i, j) \ge 2/q$.
+
+By repeated-word support, choose $e \in S_q$ with $e(0) = i$, $e(1) = j$, and $T(h_e(x, x)) \neq 0$ for all $x \in \{0, 1\}^k$. Define local linear restriction maps $L_r : \C^{[q]^k} \to \C^{\{0, 1\}^k}$ for each leg $r \in [q]$ as follows:
+\begin{itemize}
+\item on leg $i = e(0)$, send basis vector $e_x$ ($x \in \{0, 1\}^k$) to $T(h_e(x, x))^{-1} e_x$ and annihilate all basis vectors $e_w$ with $w \notin \{0, 1\}^k$;
+\item on leg $j = e(1)$, send basis vector $e_x$ ($x \in \{0, 1\}^k$) to $e_x$ and annihilate all $e_w$ with $w \notin \{0, 1\}^k$;
+\item on every remaining leg $r \notin \{i, j\}$, send the constant-word basis vector $e_{(e^{-1}(r))^k}$ to $e_{0^k}$ and annihilate all other basis vectors.
+\end{itemize}
+Evaluating $(L \cdot T)(w_0, \dots, w_{q-1})$ vanishes unless $w_r = 0^k$ for all $r \notin \{i, j\}$, in which case $(L \cdot T)(w_0, \dots, w_{q-1}) = T(h_e(x, x))^{-1} T(h_e(x, y))$ with $x = w_i$ and $y = w_j$. Whenever $x \neq y$ in $\{0, 1\}^k$, there is a coordinate $c$ where $\{x(c), y(c)\} = \{0, 1\}$; together with the distinct constants $\{2, \dots, q - 1\}$ in the remaining $q - 2$ legs, coordinate $c$ separates $h_e(x, y)$, so $T(h_e(x, y)) = 0$ by separated vanishing. When $x = y$, the normalization yields $1$. Therefore $L \cdot T = E_{i,j}^{\{0,1\}^k, 0^k}$ identically.
+
+By restriction monotonicity and the entangled-pair value in Definition~\ref{def:hashing-interface}(3),
+\begin{equation}
+  Q(T) \;\ge\; Q(L \cdot T) \;=\; Q\!\left(E_{i,j}^{\{0,1\}^k, 0^k}\right) \;=\; \bigl(2^k\bigr)^{\mathrm{cross}_\theta(i, j)} \;\ge\; 2^{2k/q}.
+\end{equation}
+Taking $\log_2$ and dividing by $k > 0$ proves \eqref{eq:hashing-barrier}. Finally, $2/3 > \log_2(3/2)$ follows from $2^2 = 4 > 27/8 = (3/2)^3$, and $1/2 > 6/19$ is immediate.
+\end{IEEEproof}
+
+\section{Discussion and Open Frontier}
+\label{sec:conclusion}
+
+Theorems~\ref{thm:leg-elim}--\ref{thm:hashing-barrier} sharply delineate the boundary of clique-fitting tensor methods in zero-error information theory:
+\begin{itemize}
+\item For Shannon graph capacity, moving from fitting matrices to clique-fitting tensors of arbitrary order $d \ge 2$ yields \emph{zero} asymptotic gain over regularized Haemers minrank $\Hinf_{\F}(G)$---whether measured by partition rank, slice rank, their tensor-power regularizations, or any CVZ upper quantum functional. On odd cycles $C_n$ ($n \ge 5$), this locks every such bound at or above $n/2 > \vartheta(C_n)$, showing that any proof of $\Theta(C_7) < \vartheta(C_7)$ via Zuiddam's asymptotic spectrum of graphs~\cite{Zuiddam19} must invoke non-tensor spectral points or abandon clique-fitting tensor embeddings altogether.
+\item For perfect $q$-hashing, Theorem~\ref{thm:hashing-barrier} clarifies that any tensor-method breakthrough below $2/q$ (in particular below $\log_2(3/2)$ for trifference or below $6/19$ for $4$-hashing) must necessarily kill some of the repeated-word support tuples $h_e(x, x)$---for example by coupling tensor support with external combinatorial or packing constraints rather than purely support-preserving lifting.
+\end{itemize}
+
+Two natural questions remain open: (1) characterizing which tensor embeddings beyond clique-fitting tensors---such as tensors vanishing only on independent $d$-tuples (where Theorem~\ref{thm:leg-elim}'s leg-elimination contraction breaks down because summing over leg $d$ mixes edges with non-edges) or non-CVZ points in Zuiddam's asymptotic spectrum of graphs---can strictly separate from $\Hinf_{\F}(G)$ on $C_7$; and (2) determining whether exact scalar minrank $\Hmin_{\F}(C_n^{\boxtimes k})$ admits closed-form characterizations outside the divisibility regime $2^k \mid (n + 1)$, beginning with $C_5^{\boxtimes 2}$ and $C_7^{\boxtimes 4}$.
+
+\appendix
+
+\section{Scalar Descent and Deterministic Torus Clique Covering}
+\label{app:aux}
+
+\begin{lemma}[Finite-Extension Scalar Descent for Haemers Minrank]
+\label{lem:scalar-descent}
+Let $K / \F$ be a finite field extension of degree $b = [K : \F] < \infty$ and let $G = (V, E)$ be a finite nonempty graph. Then
+\begin{equation}
+  \Hmin_{\F}(G) \;\le\; b\,\Hmin_K(G).
+\end{equation}
+\end{lemma}
+
+\begin{IEEEproof}
+Let $M \in K^{V \times V}$ be a $K$-fitting matrix for $G$ of rank $h = \Hmin_K(G)$. Scaling each row $v$ by $M_{v,v}^{-1} \in K^\times$ preserves fitting and rank, so we may assume $M_{v,v} = 1$ for all $v \in V$. Factor $M = L R$ with $L \in K^{V \times [h]}$ and $R \in K^{[h] \times V}$. Choose an $\F$-linear functional $\tau : K \to \F$ satisfying $\tau(1) = 1$ (extending $\{1\}$ to an $\F$-basis of $K$; note that this works in every characteristic, unlike the field trace which can vanish at $1$ when $\mathrm{char}(\F) \mid b$).
+
+Define $M' \in \F^{V \times V}$ entrywise by $M'_{u,v} := \tau(M_{u,v})$. Then $M'_{v,v} = \tau(1) = 1 \neq 0$, and $M'_{u,v} = \tau(0) = 0$ for every nonadjacent $u \neq v$, so $M'$ fits $G$ over $\F$. Fixing an $\F$-basis $e_1, \dots, e_b$ of $K$, write $L_{u, r} = \sum_{\alpha=1}^b \lambda_{u, r, \alpha} e_\alpha$ and $R_{r, v} = \sum_{\gamma=1}^b \rho_{r, \gamma, v} e_\gamma$ with scalars in $\F$. Then
+\begin{equation}
+  M'_{u, v} \;=\; \sum_{r=1}^{h} \sum_{\alpha=1}^{b} \lambda_{u, r, \alpha}
+  \left(\sum_{\gamma=1}^{b} \tau(e_\alpha e_\gamma)\, \rho_{r, \gamma, v}\right),
+\end{equation}
+expressing $M'$ as a product of a $|V| \times (hb)$ matrix and an $(hb) \times |V|$ matrix over $\F$. Thus $\Hmin_{\F}(G) \le \rank_{\F}(M') \le b h$.
+\end{IEEEproof}
+
+\begin{lemma}[Deterministic Fractional-Cover Rounding on Cycle Powers]
+\label{lem:det-cover}
+For all integers $n \ge 3$ and $k \ge 1$, the strong power $C_n^{\boxtimes k}$ admits a clique cover by at most $\bigl\lceil (n/2)^k (1 + k \ln n) \bigr\rceil$ translates of $\{0, 1\}^k \subset (\Z/n\Z)^k$.
+\end{lemma}
+
+\begin{IEEEproof}
+Each of the $N := n^k$ vertices of $C_n^{\boxtimes k}$ lies in exactly $2^k$ translates of $\{0, 1\}^k$. Greedily select translates $B_1, B_2, \dots$ one at a time, at each step picking a translate covering the maximum number of remaining uncovered vertices. If $U_t$ vertices remain uncovered after $t$ steps, double counting shows that the average translate covers $2^k U_t / N = (2/n)^k U_t$ uncovered vertices, so the greedy choice satisfies
+\begin{equation}
+  U_{t+1} \;\le\; \left(1 - \left(\frac{2}{n}\right)^k\right) U_t
+  \;\le\; \exp\!\left(-\left(\frac{2}{n}\right)^k\right) U_t.
+\end{equation}
+Starting from $U_0 = n^k$, after $m := \bigl\lceil (n/2)^k (1 + k \ln n) \bigr\rceil$ steps we have
+\begin{equation}
+  U_m \;\le\; n^k \exp\!\bigl(-m (2/n)^k\bigr) \;\le\; n^k \exp(-1 - k \ln n) \;=\; e^{-1} \;<\; 1.
+\end{equation}
+Since $U_m$ is a nonnegative integer, $U_m = 0$, so all $n^k$ vertices are covered by at most $m$ clique translates.
+\end{IEEEproof}
+
+\section*{Acknowledgment}
+This work was carried out by AI agents under human direction. The main results were validated by
+machine-checked Lean~4 proofs and were cross-checked by independent AI referee agents; no separate
+human review was performed.
+The research of G\"okhan Mergen was conducted in his personal capacity and outside the scope of his employment with Alphabet Inc. The views expressed are his own and do not necessarily reflect those of his employer.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

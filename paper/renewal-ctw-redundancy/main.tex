@@ -1,0 +1,637 @@
+\documentclass[12pt,draftclsnofoot,onecolumn,journal]{IEEEtran}
+\usepackage{newtxtext}
+
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{mathtools}
+\usepackage{bm}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{cite}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
+\hypersetup{
+  pdftitle={Sharp Minimax Redundancy and Exact Context-Tree Weighting Penalty for Power-Tailed Stationary Renewal Sources},
+  pdfauthor={G\"okhan Mergen},
+  pdfsubject={Information Theory Preprint},
+  pdfkeywords={Universal source coding, minimax redundancy, renewal processes, context-tree weighting, Krichevsky-Trofimov estimator, power-law tail}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\calR}{\mathcal{R}}
+\newcommand{\calT}{\mathcal{T}}
+\newcommand{\Pois}{\mathrm{Pois}}
+\newcommand{\Dkl}{D_2}
+\newcommand{\Qmm}{Q_{\mathrm{mm}}}
+\newcommand{\Qctw}{Q^{\mathrm{CTW}}}
+
+\title{Sharp Minimax Redundancy and Exact Context-Tree Weighting Penalty for Power-Tailed Stationary Renewal Sources}
+
+\author{G\"okhan Mergen%
+\thanks{G\"okhan Mergen (e-mail: \href{mailto:gokhanmergen@gmail.com}{gokhanmergen@gmail.com}).
+Prepared with the assistance of AI research agents; the main results are validated by Lean~4
+proofs and cross-checked by independent agents.
+Companion page: \url{https://www.gokhanmergen.com/agentic-information-theory/papers/renewal-ctw-redundancy.html};
+source and verification artifacts: \url{https://github.com/gokhanmergen/agentic-information-theory}.}\\[0.6ex]{\normalsize\upshape December~6, 2026} % PAPER-DATE
+}
+
+\markboth{Minimax Redundancy and CTW Penalty for Renewal Sources}{Minimax Redundancy and CTW Penalty for Renewal Sources}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\begin{abstract}
+We determine the exact minimax expected redundancy and the exact worst-case expected redundancy of Willems's unbounded-depth Krichevsky--Trofimov Context-Tree Weighting (KT-CTW) algorithm over stationary binary renewal processes whose inter-arrival time obeys an aggregate power-law survival bound with exponent greater than one. First, we prove that the minimax expected redundancy at blocklength $n$ scales as $\Theta(n^{1/(1+\beta)})$ for every fixed tail exponent $\beta > 1$ and positive budget $C > 0$, continuously interpolating between the classical $\Theta(n^{1/2})$ unrestricted renewal rate as $\beta \to 1^+$ and parametric logarithmic rates as $\beta \to \infty$. A single normalized, prefix-consistent, parameter-free coding distribution constructed via dyadic Poisson--geometric count tilting achieves this optimal $O(n^{1/(1+\beta)})$ rate simultaneously for all $(\beta, C)$ without knowing either parameter, while a paired-atom hypercube prior establishes the matching minimax lower bound over all coding distributions, including laws with zero masses via extended Kullback--Leibler divergence. Second, we prove that exact unknown-past KT-CTW incurs a strictly larger worst-case expected redundancy of exact order $\Theta(n^{1/(1+\beta)}\log_2 n)$, proving that the logarithmic penalty is intrinsic to context-tree weighting rather than an artifact of pointwise analysis. The lower bound relies on a uniform full-mixture event inequality that bounds the CTW probability of a single high-probability gap event across all suffix trees simultaneously. Finally, we exhibit one fixed stationary ergodic renewal process in the class on which KT-CTW suffers a strictly positive normalized limsup redundancy at scale $n^{1/(1+\beta)}\log_2 n$, whereas the parameter-free minimax mixture achieves $O(n^{1/(1+\beta)})$ at every blocklength. All main results are formally verified in Lean~4.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Context-tree weighting, Krichevsky--Trofimov estimator, minimax redundancy, power-law tail, renewal processes, universal lossless compression.
+\end{IEEEkeywords}
+
+\section{Introduction}
+\label{sec:intro}
+
+\IEEEPARstart{U}{niversal} lossless compression of non-Markov sources with unbounded memory is governed by a sharp tension between statistical minimax optimality and sequential context-tree implementability. Stationary binary renewal processes---where the inter-arrival gaps $T_1, T_2, \dots \in \N_{\ge 1}$ between consecutive ones are independent and identically distributed (i.i.d.) with finite mean---form the canonical testbed for this tension~\cite{CsiszarShields96,FlajoletSzpankowski02,Garivier06}. On the one hand, every renewal process is represented by an infinite right-comb suffix tree whose leaves index the age since the last renewal. On the other hand, its memory can be arbitrarily long whenever the gap distribution places mass on large inter-arrival times.
+
+For the \emph{unrestricted} class of all binary renewal processes, Csisz\'ar and Shields~\cite{CsiszarShields96} established that the minimax expected redundancy at blocklength $n$ is of order $\Theta(n^{1/2})$, and Flajolet and Szpankowski~\cite{FlajoletSzpankowski02} determined the sharp leading constant for minimax pointwise redundancy of processes started at a renewal. For Willems's unbounded-depth Krichevsky--Trofimov Context-Tree Weighting (KT-CTW) algorithm~\cite{WillemsShtarkovTjalkens95,Willems98}, Garivier~\cite{Garivier06,Garivier06Thesis} proved that the unrestricted \emph{pointwise} worst-case redundancy is of order $\Theta(n^{1/2} \log n)$, identifying a logarithmic gap relative to the $\Theta(n^{1/2})$ minimax rate on repetitive strings.
+
+Two fundamental questions remained open for power-law-tailed renewal classes:
+\begin{equation}
+  \calR_\beta(C) \;:=\; \bigl\{ P \text{ stationary binary renewal} : \Prob(T > k) \le C k^{-\beta}\ \forall k \ge 1 \bigr\},
+  \qquad \beta > 1,\; C > 0.
+  \label{eq:class-def}
+\end{equation}
+First, what is the exact minimax expected redundancy $R_n^*(\calR_\beta(C)) := \inf_Q \sup_{P \in \calR_\beta(C)} \Dkl(P_n \| Q)$ across the full tail spectrum $\beta \in (1, \infty)$? Notice that \eqref{eq:class-def} constrains only the \emph{aggregate survival tail} $\Prob(T > k)$, not individual symbol probabilities: an admissible law may concentrate mass $C(k-1)^{-\beta}$ on a single isolated gap $k$ and put the remaining mass at gap $1$. Consequently, classical universal coding bounds for symbolwise power-law envelopes on countably infinite alphabets~\cite{BoucheronGarivierGassiat09,AcharyaJafarpourOrlitskySuresh14} or unknown-alphabet pattern classes~\cite{Shamir06} either do not apply directly to $\calR_\beta(C)$ or degrade the exponent from $1/(1+\beta)$ to $1/\beta$ when applied through a direct symbolwise envelope $p_k \le C(k-1)^{-\beta}$. Second, does exact unknown-past KT-CTW~\cite{Willems98} achieve the minimax expected rate on $\calR_\beta(C)$, or does it suffer a genuine, unavoidable logarithmic penalty in \emph{expected} redundancy---and even along a subsequence for a \emph{single fixed} stationary ergodic source $P \in \calR_\beta(C)$?
+
+\subsection{Main Contributions and Quantitative Positioning}
+
+We resolve both questions completely across all $\beta > 1$ and $C > 0$, establishing three coupled theorems summarized against prior art in Table~\ref{tab:prior-art}.
+
+\begin{table}[t]
+\centering
+\caption{Comparison with Prior Universal Redundancy Results on Renewal and Heavy-Tailed Sources}
+\label{tab:prior-art}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}p{3.1cm} >{\raggedright\arraybackslash}p{3.7cm} >{\raggedright\arraybackslash}X @{}}
+\toprule
+Work & Source Class & Criterion & Redundancy Scaling \\
+\midrule
+Csisz\'ar--Shields~\cite{CsiszarShields96} & All binary renewals & Minimax expected & $\Theta(n^{1/2})$ \\
+Flajolet--Szpankowski~\cite{FlajoletSzpankowski02} & Renewals (start at $1$) & Minimax pointwise & $\sim c_0 n^{1/2}$ \\
+Garivier~\cite{Garivier06,Garivier06Thesis} & All binary renewals & KT-CTW pointwise & $\Theta(n^{1/2}\log n)$ \\
+Boucheron et al.~\cite{BoucheronGarivierGassiat09}; Acharya et al.~\cite{AcharyaJafarpourOrlitskySuresh14} & Symbolwise $p_k \le C k^{-\beta}$ & i.i.d.\ minimax & $O(n^{1/\beta})$ (looser on $\calR_\beta(C)$) \\
+\midrule
+\textbf{Theorem~\ref{thm:minimax} (this work)} & $\calR_\beta(C)$, $\beta > 1$, $C > 0$ & Minimax expected ($\Qmm$) & $\Theta_{\beta,C}(n^{1/(1+\beta)})$ \\
+\textbf{Theorem~\ref{thm:ctw-worst} (this work)} & $\calR_\beta(C)$, $\beta > 1$, $C > 0$ & Unknown-past KT-CTW expected & $\Theta_{\beta,C}(n^{1/(1+\beta)}\log_2 n)$ \\
+\textbf{Theorem~\ref{thm:fixed-separation} (this work)} & One ergodic $P \in \calR_\beta(C)$ & $\Qmm$ (all $n$) vs.\ KT-CTW ($\limsup$) & $O(n^{1/(1+\beta)})$ vs.\ $\Omega(n^{1/(1+\beta)}\log_2 n)$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{enumerate}
+\item \textbf{Exact minimax rate and parameter-free universal code (Theorem~\ref{thm:minimax}):} For every $\beta > 1$ and $C > 0$,
+  \begin{equation}
+    \inf_{Q} \sup_{P \in \calR_\beta(C)} \Dkl(P_n \| Q) \;=\; \Theta_{\beta, C}\!\left(n^{\frac{1}{1+\beta}}\right),
+  \end{equation}
+  where the infimum runs over all probability distributions $Q$ on $\{0,1\}^n$ (including distributions with zero masses, evaluated in extended Kullback--Leibler divergence). On the achievability side, we construct a \emph{single} normalized, prefix-consistent coding distribution $\Qmm = \{\Qmm^{(n)}\}_{n \ge 0}$ that requires no knowledge of $(\beta, C)$ and achieves $\Dkl(P_n \| \Qmm^{(n)}) \le c_{\beta, C} n^{1/(1+\beta)}$ for every $P \in \calR_\beta(C)$ and every $n \ge 1$. The key analytical tool is a \emph{dyadic Poisson--geometric tilting} construction (Proposition~\ref{prop:dyadic-tilt}) that balances dense bins ($a_j \ge M_j$) and sparse bins ($a_j < M_j$) directly against the aggregate survival budget rather than symbolwise envelopes. On the converse side, a paired-atom binary hypercube family $\{P_\theta : \theta \in \{0,1\}^L\}$ inside $\calR_\beta(C)$ yields an $I(\theta; X^n)$ lower bound of order $L \asymp n^{1/(1+\beta)}$ via an exact recovery-event argument.
+
+\item \textbf{Exact expected redundancy of unknown-past KT-CTW (Theorems~\ref{thm:ctw-worst} and~\ref{thm:ctw-event}):} Let $\Qctw_n$ be Willems's exact unknown-past binary KT-CTW distribution~\cite{Willems98} with equal stopping and splitting weights and fair predictions for missing contexts. For every $\beta > 1$ and $C > 0$,
+  \begin{equation}
+    \sup_{P \in \calR_\beta(C)} \Dkl(P_n \| \Qctw_n) \;=\; \Theta_{\beta, C}\!\left(n^{\frac{1}{1+\beta}} \log_2 n\right).
+  \end{equation}
+  The upper bound uses a truncated comb tree of depth $K = \lfloor n^{1/(1+\beta)} \rfloor$ equipped with true renewal hazards on available leaves and terminal renewal probability $1/n$ at leaf $0^K$, controlling expected terminal ones via the equilibrium survival law. The technical heart of the lower bound is Theorem~\ref{thm:ctw-event}: a \emph{uniform full-mixture event bound} proving that for any deterministic forced-gap event $E_{s,L,m}$,
+  \begin{equation}
+    \Qctw_n(E_{s,L,m}) \;\le\; \max\!\bigl\{ (L - h)^{-m},\; f(m)^{h - s} \bigr\},
+    \qquad f(m) := \prod_{i=0}^{m-1} \frac{i + 1/2}{i + 1},
+  \end{equation}
+  uniformly over the \emph{entire} infinite context-tree mixture without selecting a tree from the data. By decoupling every fixed tree $S$ into a forced comparison probability law $R_{S,n}$ and separating shallow all-zero paths ($d < h$) from deep all-zero paths ($d \ge h$), this bound overcomes the key barrier that prevented pointwise or oracle-tree bounds from yielding expected lower bounds over stochastic renewal sources.
+
+\item \textbf{Fixed-source ergodic separation (Theorem~\ref{thm:fixed-separation}):} The logarithmic penalty is not merely a minimax worst-case artifact of horizon-dependent gap laws. For every $\beta > 1$ and $C > 0$, we construct one fixed stationary ergodic renewal process $P^* \in \calR_\beta(C)$ supported on $\{1\} \cup \{2^{2^{j+1}} : j \ge 0\}$ such that $\Qmm$ achieves $\Dkl(P^*_n \| \Qmm^{(n)}) \le c_{\mathrm{mm}} n^{1/(1+\beta)}$ for \emph{every} $n \ge 0$, whereas along the explicit sparse horizons $n_j = \lceil (2^{2^{j+1}})^{1+\beta} \rceil$,
+  \begin{equation}
+    \limsup_{n \to \infty} \frac{\Dkl(P^*_n \| \Qctw_n)}{n^{1/(1+\beta)} \log_2 n} \;\ge\; c_{\mathrm{ctw}} \;>\; 0.
+  \end{equation}
+\end{enumerate}
+
+\subsection{Technical Obstructions and Proof Strategy}
+
+Two obstructions separate our theorems from earlier analyses:
+\begin{itemize}
+\item \emph{Aggregate survival budgets versus symbolwise envelopes.} Because $\calR_\beta(C)$ constrains only $\Prob(T > k) \le C k^{-\beta}$, the worst-case distribution in dyadic bin $B_j = [2^j, 2^{j+1})$ can place the entire bin budget $a_j \asymp n 2^{-\beta j}$ on a single unknown gap. Extending Poissonized count tilting~\cite{YangBarron14} (which tilts observed counts in large-alphabet i.i.d.\ compression) with a single geometric tilt parameter $t_j > 1$ per dyadic bin $B_j$ exploits permutation symmetry across symbols in $B_j$ while paying only $(t_j - 1)a_j + M_j \ln(1/(1 - 1/t_j))$, which sums to $O(n^{1/(1+\beta)})$ across the dense-to-sparse transition at $2^j \asymp n^{1/(1+\beta)}$.
+\item \emph{Controlling the full CTW posterior mixture on stochastic events.} A comb-tree upper bound gives no lower bound on KT-CTW because the infinite mixture $\Qctw_n$ could theoretically improve on any fixed tree by stopping earlier on $0^*$, refining age leaves, or averaging across trees. Pointwise lower bounds on deterministic periodic strings~\cite{Garivier06Thesis} likewise fail to give expected lower bounds when those strings carry negligible mass under $P \in \calR_\beta(C)$. Introducing the forced comparison law $R_{S,n}$ for every binary suffix tree $S$ yields a tree-by-tree likelihood domination $Q_{S,n}(x) \le \max\{(L-h)^{-m}, f(m)^{h-s}\} R_{S,n}(x)$ on $E_{s,L,m}$, which survives summation over $x \in E_{s,L,m}$ and averaging over the full branching-process tree prior.
+\end{itemize}
+
+\subsection{Formal Verification Scope}
+
+Every numbered theorem, proposition, and lemma in this paper has been formally verified in Lean~4~\cite{MouraUllrich21} and Mathlib~\cite{Mathlib20} using only standard foundational axioms, with supplementary verification source archived in the companion repository.
+
+\subsection{Organization}
+
+Section~\ref{sec:prelim} defines stationary renewal processes via the equilibrium forward-delay chain, the power-tail class $\calR_\beta(C)$, extended KL divergence, and exact unknown-past KT-CTW. Section~\ref{sec:minimax} constructs the parameter-free dyadic-tilted mixture $\Qmm$ and proves Theorem~\ref{thm:minimax}. Section~\ref{sec:ctw} establishes the comb-tree upper bound, the full-mixture forced-event inequality (Theorem~\ref{thm:ctw-event}), and the exact worst-case KT-CTW rate (Theorem~\ref{thm:ctw-worst}). Section~\ref{sec:fixed} constructs the sparse stationary ergodic witness and proves Theorem~\ref{thm:fixed-separation}. Section~\ref{sec:conclusion} discusses open problems. Routine algebraic bounds for the dyadic bin summation and KT leaf domination are collected in Appendix~\ref{app:algebra}.
+
+\section{Preliminaries and Definitions}
+\label{sec:prelim}
+
+All logarithms $\log_2$ are base~$2$ and $\ln$ denotes the natural logarithm; entropies and Kullback--Leibler divergences are measured in bits unless otherwise noted. For $n \in \N$, let $\mathcal{W}_n := \{0,1\}^n$ denote the set of binary words of length $n$. For probability mass functions (PMFs) $P, Q$ on $\mathcal{W}_n$, the Kullback--Leibler divergence is
+\begin{equation}
+  \Dkl(P \| Q) \;:=\; \sum_{w \in \mathcal{W}_n : P(w) > 0} P(w) \log_2 \frac{P(w)}{Q(w)},
+\end{equation}
+interpreted in extended real values $\Dkl^{\mathrm{ext}}(P \| Q) \in [0, \infty]$ when $Q(w) = 0$ for some $w$ with $P(w) > 0$ (where $\Dkl^{\mathrm{ext}}(P \| Q) = +\infty$). When $Q(w) > 0$ for all $w \in \mathcal{W}_n$---which holds for both $\Qmm^{(n)}$ and $\Qctw_n$---$\Dkl(P \| Q)$ is finite and equals the ideal expected excess code length $\E_P[-\log_2 Q(X^n)] - H(P)$~\cite{CoverThomas06}; Shannon rounding to an actual prefix-free code adds at most $1$ bit, and Willems's arithmetic coder adds at most $2$ bits~\cite{Willems98}.
+
+\subsection{Stationary Binary Renewal Processes}
+
+Let $p = (p_k)_{k \ge 1}$ be a probability distribution on $\N_{\ge 1}$ representing inter-arrival gaps $T \ge 1$ between consecutive ones. Define the survival function and mean gap by
+\begin{equation}
+  \bar{F}_p(k) \;:=\; \Prob_p(T > k) \;=\; \sum_{i = k+1}^{\infty} p_i \quad (k \ge 0),
+  \qquad
+  \mu(p) \;:=\; \E_p[T] \;=\; \sum_{k=0}^{\infty} \bar{F}_p(k) \;\ge\; 1.
+\end{equation}
+
+\begin{definition}[Power-Tail Renewal Class]
+For $\beta > 1$ and $C > 0$, a gap law $p$ on $\N_{\ge 1}$ satisfies the $(\beta, C)$ power-tail condition if
+\begin{equation}
+  \bar{F}_p(k) \;\le\; C k^{-\beta} \qquad \text{for all integers } k \ge 1.
+  \label{eq:power-tail}
+\end{equation}
+We write $\calR_\beta(C)$ for the class of stationary binary renewal processes whose gap law satisfies \eqref{eq:power-tail}.
+\end{definition}
+
+Because $\beta > 1$, the $p$-series $\sum_{k \ge 1} k^{-\beta}$ converges, so every $p$ satisfying \eqref{eq:power-tail} has finite mean $\mu(p) < \infty$. For any gap law $p$ with $\mu(p) < \infty$, define the equilibrium forward-delay law $\pi_p$ on $\N_{\ge 0}$ by
+\begin{equation}
+  \pi_p(d) \;:=\; \frac{\bar{F}_p(d)}{\mu(p)}, \qquad d \ge 0,
+\end{equation}
+and the countdown Markov kernel $K_p$ on $\N_{\ge 0}$ by $K_p(0, \cdot) = \mathrm{Law}(T - 1)$ (i.e., transition to $j$ with probability $p_{j+1}$) and $K_p(k + 1, k) = 1$ for $k \ge 0$. Emitting $X_t = \mathbf{1}\{D_t = 0\}$ from the stationary Markov chain $(D_t)_{t \ge 0}$ with initial distribution $D_0 \sim \pi_p$ and transition $K_p$ defines a one-sided shift-invariant probability measure $P$ on $\{0,1\}^{\N}$, whose length-$n$ marginal we denote by $P_n$.
+
+\begin{lemma}[Stationarity, Latent-Gap Representation, and Equilibrium Marginals]
+\label{lem:renewal-basics}
+Let $p$ be any gap distribution on $\N_{\ge 1}$ with finite mean $\mu(p) < \infty$.
+\begin{enumerate}
+\item The forward-delay distribution $\pi_p$ is invariant under $K_p$, and the induced one-sided process $P$ on $\{0,1\}^{\N}$ is stationary and ergodic with respect to the shift, with length-$n$ prefix marginal equal to $P_n$.
+\item For every $n \ge 1$, the block marginal $P_n$ on coordinates $\{0, \dots, n - 1\}$ equals the pushforward of $(D_0, T_1, \dots, T_n) \sim \pi_p \otimes p^{\otimes n}$ under the deterministic map that places ones at $D_0$ and successive partial sums $D_0 + \sum_{r=1}^{s} T_r$ within $\{0, \dots, n - 1\}$; clipping $D_0$ at $n$ (values in $\{0, \dots, n\}$) and each $T_r$ at $n + 1$ (values in $\{1, \dots, n + 1\}$) leaves $P_n$ unchanged.
+\item The joint equilibrium age--delay distribution $\rho_p(a, d) := p_{a+d+1}/\mu(p)$ on $\N_{\ge 0}^2$ has both marginals equal to $\pi_p$ and satisfies $\sum_{a \ge K} \rho_p(a, 0) = \pi_p(K)$ for every $K \ge 0$. Moreover, for every $n \ge 1$ and $K \ge 0$, the stationary block law $P_n$ satisfies $\Prob_P(X_0 = \dots = X_{K-1} = 0, X_K = 1) = \pi_p(K)$, and the expected number of coordinates $t \in \{0, \dots, n-1\}$ at which $X_t = 1$ after a run of at least $K$ preceding zeros (including initial zeros) is at most $n\,\pi_p(K)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{IEEEproof}
+Invariance follows from $\sum_{j \ge 0} \pi_p(j) K_p(j, k) = \pi_p(0) p_{k+1} + \pi_p(k+1) = (p_{k+1} + \bar{F}_p(k+1))/\mu(p) = \bar{F}_p(k)/\mu(p) = \pi_p(k)$. For ergodicity, the one-sided shift is a measurable factor of the stationary countdown-and-gap shift on $\N_{\ge 0} \times \N_{\ge 1}^{\N}$; because $d$ countdown steps carry $(d, z)$ deterministically to $(0, z)$, every shift-invariant set has the product form $\N_{\ge 0} \times B$ with $B$ shift-invariant for the i.i.d.\ gap stream, so Kolmogorov's $0$--$1$ law yields probability $0$ or $1$ (including for periodic gap laws). Part~(2) holds because any delay $D_0 \ge n$ or any gap $T_r \ge n + 1$ crosses past index $n - 1$ without creating another one inside $\{0, \dots, n - 1\}$. In Part~(3), summing $\rho_p(a, d) = p_{a+d+1}/\mu(p)$ over $d \ge 0$ (or $a \ge 0$) gives $\bar{F}_p(a)/\mu(p) = \pi_p(a)$, and summing $\rho_p(a, 0) = p_{a+1}/\mu(p)$ over $a \ge K$ gives $\bar{F}_p(K)/\mu(p) = \pi_p(K)$. Under $P$, the event $\{X_0 = \dots = X_{K-1} = 0, X_K = 1\}$ is precisely $\{D_0 = K\}$, of probability $\pi_p(K)$; by shift invariance, each coordinate $t \ge K$ has probability $\pi_p(K)$ of seeing $K$ preceding zeros followed by $X_t = 1$, while coordinates $t < K$ cannot have $K$ preceding zeros, giving expected count at most $n\,\pi_p(K)$.
+\end{IEEEproof}
+
+\subsection{Exact Unknown-Past KT Context-Tree Weighting}
+
+For a binary multiset of $a$ zeros and $b$ ones, the Krichevsky--Trofimov (KT) probability~\cite{KrichevskyTrofimov81} is
+\begin{equation}
+  P_{\mathrm{KT}}(a, b) \;:=\; \frac{\prod_{i=0}^{a-1}(i + 1/2) \prod_{j=0}^{b-1}(j + 1/2)}{\prod_{r=0}^{a+b-1}(r + 1)}
+  \;=\; \int_0^1 \frac{q^b (1-q)^a}{\pi\sqrt{q(1-q)}}\,dq,
+\end{equation}
+with $P_{\mathrm{KT}}(0,0) = 1$. Write $f(b) := P_{\mathrm{KT}}(b, 0) = \prod_{i=0}^{b-1} \frac{i + 1/2}{i + 1}$ for the pure-zero KT probability.
+
+Following Willems~\cite[Secs.~II--III, eqs.~(16)--(21)]{Willems98}, represent a word $x = (x_0, \dots, x_{n-1}) \in \mathcal{W}_n$ as the list of reversed-history pairs $\mathcal{H}(x) := \{(u_t, x_t)\}_{t=0}^{n-1}$, where $u_t := (x_{t-1}, \dots, x_0) \in \{0,1\}^t$. For any list of rows $\mathcal{L}$ (pairs of reversed context and target bit), let $n_0(\mathcal{L}), n_1(\mathcal{L})$ be the counts of target zeros and ones, $m(\mathcal{L})$ the count of rows with empty context, and $\mathcal{L}_b$ ($b \in \{0,1\}$) the sublist of rows whose context begins with bit $b$, stripped of that leading bit. The exact unknown-past KT-CTW weight $W(\mathcal{L})$ is defined recursively by
+\begin{equation}
+  W(\mathcal{L}) \;:=\;
+  \begin{cases}
+    P_{\mathrm{KT}}\bigl(n_0(\mathcal{L}), n_1(\mathcal{L})\bigr), & |\mathcal{L}| \le 1, \\[4pt]
+    \dfrac{1}{2}\, P_{\mathrm{KT}}\bigl(n_0(\mathcal{L}), n_1(\mathcal{L})\bigr)
+      + \dfrac{1}{2}\, 2^{-m(\mathcal{L})}\, W(\mathcal{L}_0)\, W(\mathcal{L}_1), & |\mathcal{L}| \ge 2.
+  \end{cases}
+  \label{eq:ctw-rec}
+\end{equation}
+Setting $\Qctw_n(x) := W(\mathcal{H}(x))$ terminates because every recursive step with $|\mathcal{L}| \ge 2$ either empties the child lists or strictly decreases their maximum context length, and defines a normalized, strictly positive probability distribution on $\mathcal{W}_n$~\cite{Willems98}.
+
+Equivalently, $\Qctw_n$ is a proper mixture over all finite full binary suffix trees $S \in \calT$. For each $S \in \calT$ with $|S|$ leaves, the branching-process prior $\pi_{\mathrm{tree}}(S) := 2^{-(2|S|-1)}$ (stop or split with probability $1/2$ at each node) sums to $1$ because the extinction probability satisfies $z = (1+z^2)/2$, whose smallest nonnegative root is $z = 1$. Given a tree $S$, routing each row $(u_t, x_t)$ down $S$ either reaches a leaf $\ell \in S$ or terminates early at an internal node when $|u_t|$ is shorter than the leaf depth; assigning independent KT estimators to every leaf and factor $1/2$ to each missing-context observation yields the tree likelihood $Q_{S,n}(x)$. Because every context in $\mathcal{H}(x)$ for $x \in \mathcal{W}_n$ has length at most $n - 1$, truncating any $S \in \calT$ at depth $n$ leaves $Q_{S,n}(x)$ unchanged and collapses the critical branching-process prior onto the finite depth-$n$ tree mixture, giving by induction on depth
+\begin{equation}
+  \Qctw_n(x) \;=\; \sum_{S \in \calT} 2^{-(2|S|-1)}\, Q_{S,n}(x) \qquad \forall x \in \mathcal{W}_n.
+  \label{eq:ctw-mixture}
+\end{equation}
+
+\section{Exact Minimax Redundancy and Parameter-Free Universal Code}
+\label{sec:minimax}
+
+We now establish the exact minimax expected redundancy over $\calR_\beta(C)$ and construct a single normalized, prefix-consistent, parameter-free coding distribution $\Qmm$ attaining it simultaneously for all $\beta > 1$ and $C > 0$.
+
+\subsection{Dyadic Poisson--Geometric Count Tilting}
+
+Fix a horizon $N \ge 1$, exponent $\beta > 1$, and budget $C > 0$. By Lemma~\ref{lem:renewal-basics}(2), any stationary renewal block $X^N \sim P_N$ with $P \in \calR_\beta(C)$ is a deterministic function of a clipped forward delay $\tilde{D} \in \{0, \dots, N\}$ and $N$ i.i.d.\ clipped gaps $\tilde{T}_1, \dots, \tilde{T}_N \in \{1, \dots, N+1\}$. Partition the clipped gap alphabet $\{1, \dots, N+1\}$ into dyadic bins
+\begin{equation}
+  B_j \;:=\; \bigl\{ i \in \{1, \dots, N+1\} : 2^j \le i < 2^{j+1} \bigr\}, \qquad j = 0, 1, \dots, \lfloor \log_2(N+1) \rfloor.
+\end{equation}
+Each bin has cardinality $|B_j| \le M_j := 2^j$. For any gap law $p$ satisfying \eqref{eq:power-tail}, the total expected count of clipped gaps landing in $B_j$ obeys $N \tilde{p}(B_j) \le a_j$, where
+\begin{equation}
+  A_{\beta, C} \;:=\; \max\bigl(1,\, 2^\beta C\bigr), \qquad
+  a_j \;:=\; A_{\beta, C}\, N\, 2^{-\beta j}.
+  \label{eq:dyadic-budget}
+\end{equation}
+Indeed, for $j = 0$ we have $N\tilde{p}(B_0) \le N \le a_0$, and for $j \ge 1$ every $i \in B_j$ satisfies $i > 2^j - 1 \ge 2^{j-1}$, so $\tilde{p}(B_j) \le \bar{F}_p(2^{j-1}) \le C 2^{-\beta(j-1)} = 2^\beta C 2^{-\beta j}$ (including the clipped atom at $N+1$).
+
+For each dyadic bin $j$, define the tilt parameter
+\begin{equation}
+  t_j \;:=\;
+  \begin{cases}
+    1 + M_j / a_j, & \text{if } M_j \le a_j \quad (\text{dense bin}), \\[3pt]
+    1 + \sqrt{M_j / a_j}, & \text{if } M_j > a_j \quad (\text{sparse bin}),
+  \end{cases}
+  \label{eq:dyadic-tilt}
+\end{equation}
+and assign tilt $\tau_i := t_{\lfloor \log_2 i \rfloor} > 1$ to each clipped gap $i \in \{1, \dots, N+1\}$. Let $G$ be the product distribution of independent geometric counts $K_i \ge 0$ with $\Prob_G(K_i = k) = (1 - 1/\tau_i)\tau_i^{-k}$. Conditioning $G$ on $\sum_{i=1}^{N+1} K_i = N$ and sampling a uniformly random ordering of the resulting gap multiset yields a reference distribution $Q^{\mathrm{gap}}_{N,\beta,C}$ on $\{1,\dots,N+1\}^N$. Finally, draw $\tilde{D} \sim \mathrm{Unif}(\{0, \dots, N\})$ independently of $\tilde{T}^N \sim Q^{\mathrm{gap}}_{N,\beta,C}$ and push forward via the renewal-emission map of Lemma~\ref{lem:renewal-basics}(2) to obtain the horizon coding law $Q^{\mathrm{hor}}_{N,\beta,C}$ on $\mathcal{W}_N$.
+
+\begin{proposition}[Horizon-Specific Dyadic Domination]
+\label{prop:dyadic-tilt}
+For every $N \ge 1$, $\beta > 1$, $C > 0$, and every $P \in \calR_\beta(C)$, the coding law $Q^{\mathrm{hor}}_{N,\beta,C}$ satisfies the pointwise domination
+\begin{equation}
+  P_N(w) \;\le\; (N + 1)\, \exp\!\bigl(H_{N,\beta,C} + \ln N + 1\bigr)\, Q^{\mathrm{hor}}_{N,\beta,C}(w)
+  \qquad \forall w \in \mathcal{W}_N,
+  \label{eq:horizon-dom}
+\end{equation}
+where the total dyadic tilt cost satisfies
+\begin{equation}
+  H_{N,\beta,C} \;:=\; \sum_{j=0}^{N+1} \left[(t_j - 1)a_j + M_j \ln\frac{1}{1 - 1/t_j}\right]
+  \;\le\; K_\beta \bigl(A_{\beta, C} N\bigr)^{\frac{1}{1+\beta}},
+  \label{eq:tilt-cost-bound}
+\end{equation}
+with the explicit constant
+\begin{equation}
+  K_\beta \;:=\; \frac{1 + \ln 2 + 2(1+\beta)}{1 - 2^{-1/2}} + \frac{2}{1 - 2^{(1-\beta)/2}}.
+  \label{eq:K-beta}
+\end{equation}
+\end{proposition}
+
+\begin{IEEEproof}
+For any $u \ge 0$, $t > 1$, and $k \in \N$, the Poisson probability mass satisfies
+\begin{equation}
+  \Pois_u(k) \;=\; e^{-u}\frac{u^k}{k!} \;=\; e^{(t-1)u} t^{-k}\, \Pois_{tu}(k) \;\le\; e^{(t-1)u} t^{-k}.
+\end{equation}
+Applying this identity to independent Poisson counts $K_i \sim \Pois(N\tilde{p}_i)$ across all $i \in \{1, \dots, N+1\}$ and using $\sum_{i \in B_j} N\tilde{p}_i \le a_j$ and $|B_j| \le M_j$ yields, for every count vector $\bm{k} = (k_1, \dots, k_{N+1})$,
+\begin{equation}
+  \prod_{i=1}^{N+1} \Pois_{N\tilde{p}_i}(k_i) \;\le\; e^{H_{N,\beta,C}} \prod_{i=1}^{N+1} \bigl(1 - \tau_i^{-1}\bigr) \tau_i^{-k_i}
+  \;=\; e^{H_{N,\beta,C}}\, G(\bm{k}).
+\end{equation}
+Conditioning the Poisson counts on $\sum_i K_i = N$ produces the exact multinomial histogram law of $\tilde{p}^{\otimes N}$. Because $\Prob(\sum_i K_i = N) = \Pois_N(N) = e^{-N} N^N / N!$ and $N! \le e N^{N+1} e^{-N}$ (verified inductively, giving $\Pois_N(N)^{-1} \le e N$), while $G(\sum_i K_i = N) \le 1$, conditioning on total count $N$ and assigning the identical uniform permutation probability $\prod_i k_i! / N!$ to every ordered gap string with histogram $\bm{k}$ gives
+\begin{equation}
+  \tilde{p}^{\otimes N}(z) \;\le\; \frac{e^{H_{N,\beta,C}}}{\Pois_N(N)}\, Q^{\mathrm{gap}}_{N,\beta,C}(z)
+  \;\le\; \exp\!\bigl(H_{N,\beta,C} + \ln N + 1\bigr)\, Q^{\mathrm{gap}}_{N,\beta,C}(z).
+\end{equation}
+Meanwhile, the uniform delay law dominates $\pi_p(\tilde{D} = d) \le 1 = (N+1) \cdot \frac{1}{N+1}$ at every $d \in \{0, \dots, N\}$. Multiplying the delay and gap bounds and summing over all latent preimages mapping to $w \in \mathcal{W}_N$ proves \eqref{eq:horizon-dom}. The closed-form summation bound \eqref{eq:tilt-cost-bound}--\eqref{eq:K-beta} is verified in Appendix~\ref{app:algebra}.
+\end{IEEEproof}
+
+\subsection{Parameter-Free Horizon Mixture and Minimax Theorem}
+
+To remove all dependence on $(n, \beta, C)$ while preserving exact normalization and prefix consistency, extend any horizon-$N$ law $Q$ on $\mathcal{W}_N$ to arbitrary blocklength $n$ via $\mathrm{Ext}_n(Q)$, defined by drawing $W \sim Q$ on coordinates $\{0, \dots, N-1\}$ and independent fair bits on coordinates $\ge N$ (or truncating to the first $n$ coordinates when $n \le N$). Define the parameter-free coding family $\Qmm = \{\Qmm^{(n)}\}_{n \ge 0}$ by
+\begin{equation}
+  \Qmm^{(n)} \;:=\; \frac{1}{2}\,\mathrm{Unif}(\mathcal{W}_n)
+  \;+\; \frac{1}{2} \sum_{j=0}^{\infty} 2^{-(j+1)} \sum_{k=0}^{(j+1)^2 - 1} \frac{1}{(j+1)^2}
+  \sum_{l=0}^{\infty} 2^{-(l+1)}\, \mathrm{Ext}_n\!\left(Q^{\mathrm{hor}}_{2^{j+1},\, \beta_{j,k},\, 2^l}\right),
+  \label{eq:qmm-def}
+\end{equation}
+where $\beta_{j,k} := 1 + \frac{k+1}{j+1}$. Each component $\mathrm{Ext}_n(Q)$ is normalized and prefix-consistent across $n$, and all mixture weights sum to $1$, so $\Qmm^{(n)}$ is a normalized, strictly positive, prefix-consistent family of PMFs on $\mathcal{W}_n$.
+
+\begin{theorem}[Sharp Minimax Redundancy for Power-Tailed Renewals]
+\label{thm:minimax}
+Let $\beta > 1$ and $C > 0$.
+\begin{enumerate}
+\item \textbf{Parameter-free achievability:} There exists a constant $c_{\mathrm{up}} = c_{\mathrm{up}}(\beta, C) > 0$ such that the single parameter-free coding family $\Qmm$ satisfies
+  \begin{equation}
+    \Dkl\!\bigl(P_n \,\|\, \Qmm^{(n)}\bigr) \;\le\; c_{\mathrm{up}}\, n^{\frac{1}{1+\beta}}
+    \qquad \forall P \in \calR_\beta(C),\; \forall n \ge 1.
+  \end{equation}
+\item \textbf{Matching minimax converse:} There exist constants $c_{\mathrm{lo}} = c_{\mathrm{lo}}(\beta, C) > 0$ and $N_0 = N_0(\beta, C) \in \N$ such that for every $n \ge N_0$ and every probability distribution $Q$ on $\mathcal{W}_n$, there exists $P \in \calR_\beta(C)$ satisfying
+  \begin{equation}
+    \Dkl^{\mathrm{ext}}(P_n \| Q) \;\ge\; c_{\mathrm{lo}}\, n^{\frac{1}{1+\beta}}.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{IEEEproof}
+\emph{Part (1) (Achievability).} Fix $\beta > 1$ and $C > 0$. Choose $l \in \N$ with $2^l \ge C$. For sufficiently large $n$ (so that $j := \lceil \log_2 n \rceil - 1 \ge 0$ satisfies $n \le N := 2^{j+1} < 2n$, $j + 1 \ge 2/(\beta - 1)$, and $\lfloor (j+1)(\beta - 1) \rfloor \le (j+1)^2$), pick $k := \lfloor (j+1)(\beta - 1) \rfloor - 1 \in \{0, \dots, (j+1)^2 - 1\}$. Then $\beta' := \beta_{j,k} = 1 + (k+1)/(j+1)$ obeys
+\begin{equation}
+  \frac{1 + \beta}{2} \;\le\; \beta' \;\le\; \beta \qquad \text{and} \qquad 0 \;\le\; \beta - \beta' \;<\; \frac{1}{j+1}.
+\end{equation}
+Because $\beta' \le \beta$ and $2^l \ge C$, every $P \in \calR_\beta(C)$ also belongs to $\calR_{\beta'}(2^l)$. Marginalizing the pointwise domination \eqref{eq:horizon-dom} from horizon $N$ down to prefix length $n \le N$ preserves the domination factor, and the mixture weight of component $(j, k, l)$ in \eqref{eq:qmm-def} is $2^{-(j+l+3)}(j+1)^{-2} = \exp(-\kappa_{j,l})$ with $\kappa_{j,l} = (j + l + 3)\ln 2 + 2\ln(j+1) = O_C(\log n)$. Hence, for every $w \in \mathcal{W}_n$ (dividing by $\ln 2$ to convert from nats to bits),
+\begin{equation}
+  \ln \frac{P_n(w)}{\Qmm^{(n)}(w)} \;\le\; H_{N,\beta',2^l} + \ln N + 1 + \ln(N+1) + \kappa_{j,l}.
+\end{equation}
+By Proposition~\ref{prop:dyadic-tilt}, $H_{N,\beta',2^l} \le K_{\beta'} (A_{\beta', 2^l} N)^{1/(1+\beta')}$. Since $\beta' \ge (1+\beta)/2 > 1$, both $K_{\beta'}$ and $A_{\beta', 2^l}$ are uniformly bounded in terms of $(\beta, C)$, while
+\begin{equation}
+  N^{\frac{1}{1+\beta'} - \frac{1}{1+\beta}}
+  \;=\; 2^{(j+1)\frac{\beta - \beta'}{(1+\beta')(1+\beta)}}
+  \;\le\; 2^{\frac{1}{(1+\beta')(1+\beta)}} \;\le\; 2,
+\end{equation}
+and $N < 2n$. The remaining logarithmic terms are $O_{\beta,C}(\log n) = O_{\beta,C}(n^{1/(1+\beta)})$. For the finitely many small blocklengths $1 \le n < n_0(\beta, C)$, the fair-bit fallback component $\frac{1}{2}\mathrm{Unif}(\mathcal{W}_n)$ in \eqref{eq:qmm-def} gives $\Dkl(P_n \| \Qmm^{(n)}) \le n + 1$, which is absorbed into $c_{\mathrm{up}}(\beta, C)$.
+
+\emph{Part (2) (Converse).} Fix $n$ sufficiently large and set $L := \lfloor c_0 n^{1/(1+\beta)} \rfloor$ with $0 < c_0 < \min\bigl((C/2^\beta)^{1/(1+\beta)}, 1/4\bigr)$, so that $1 \le L \le n$, $(2L)^\beta L \le C n$, and $2L + 1 \le n/4$. For each binary vector $\theta \in \{0,1\}^L$, define the paired-atom gap distribution $p_\theta$ on $\N_{\ge 1}$ by
+\begin{equation}
+  p_\theta(2i + \theta_i) \;=\; \frac{1}{n} \quad (1 \le i \le L),
+  \qquad
+  p_\theta(1) \;=\; 1 - \frac{L}{n}.
+\end{equation}
+For $1 \le k \le 2L$, the survival tail is at most $L/n \le C(2L)^{-\beta} \le C k^{-\beta}$, and for $k > 2L$ the tail vanishes; thus every $P^{(\theta)} \in \calR_\beta(C)$. Place the uniform prior $\Theta \sim \mathrm{Unif}(\{0,1\}^L)$ and write $\bar{P}_n := 2^{-L}\sum_\theta P^{(\theta)}_n$.
+
+Let $m := \lfloor n/2 \rfloor$, call a word $w \in \mathcal{W}_n$ \emph{compatible with $\theta$} if every completed gap of length $2i + b$ ($1 \le i \le L$, $b \in \{0,1\}$) between consecutive ones in $w$ satisfies $b = \theta_i$, and define the good event $E_\theta \subset \mathcal{W}_n$ on which $w$ is compatible with $\theta$, contains at least $m + 1$ ones (so the first $m$ inter-arrival gaps are visible inside $w$), and hits at least $\eta L$ distinct pairs $i \in \{1, \dots, L\}$ (with $\eta := \frac{1}{4}(1 - e^{-1/2}) > 0$). Under $P^{(\theta)}_n$:
+\begin{itemize}
+\item The initial delay obeys $D_0 \le 2L \le n/4 - 1$, and the excess span $\sum_{r=1}^{m}(T_r - 1)$ has expectation at most $m \cdot \frac{L}{n} \cdot 2L \le L^2$, so by Markov's inequality the first $m$ gaps finish inside $\{0,\dots,n-1\}$ with probability at least $1 - 4L^2/n$.
+\item Each of the first $m$ gaps independently selects pair $i \in \{1,\dots,L\}$ with probability $1/n$ (revealing the bit $\theta_i$); the number $U$ of distinct pairs sampled among $m$ draws satisfies $\E[U] = L(1 - (1 - 1/n)^m)$ and negative pairwise covariance $\mathrm{Cov}(I_i, I_j) = (1 - 2/n)^m - (1 - 1/n)^{2m} \le 0$ for $i \neq j$, so $\mathrm{Var}(U) \le L$ and Chebyshev's inequality gives $U \ge \eta L$ with probability tending to $1$ as $n \to \infty$.
+\end{itemize}
+Because every word $w$ observing $u \ge \eta L$ distinct pairs is compatible with at most $2^{L - u} \le 2^{(1-\eta)L}$ parameters $\theta \in \{0,1\}^L$, we obtain for every $Q$ on $\mathcal{W}_n$ the prior-event minimax inequality: if $\sum_{w \in \mathcal{W}_n : Q(w) = 0} P^{(\theta)}_n(w) > 0$ for some $\theta$, then $\Dkl^{\mathrm{ext}}(P^{(\theta)}_n \| Q) = +\infty$; otherwise, averaging $\Dkl(P^{(\theta)}_n \| Q)$ over $\Theta \sim \mathrm{Unif}(\{0,1\}^L)$ yields
+\begin{equation}
+  \max_{\theta \in \{0,1\}^L} \Dkl(P^{(\theta)}_n \| Q)
+  \;\ge\; \E_\Theta\bigl[\Dkl(P^{(\Theta)}_n \| \bar{P}_n)\bigr]
+  \;\ge\; \Bigl(\min_\theta P^{(\theta)}_n(E_\theta)\Bigr)\,\eta L - 1,
+\end{equation}
+by the standard data-processing and log-sum reduction on the pair-compatibility event. Since $\min_\theta P^{(\theta)}_n(E_\theta) \to 1$ as $n \to \infty$ (because $L^2/n \to 0$ when $\beta > 1$) and $L = \Theta_{\beta,C}(n^{1/(1+\beta)})$, the lower bound follows.
+\end{IEEEproof}
+
+\section{Exact Expected Redundancy of Unknown-Past KT-CTW}
+\label{sec:ctw}
+
+We now show that Willems's exact unknown-past KT-CTW algorithm incurs an unavoidable multiplicative $\log_2 n$ penalty over the minimax rate of Theorem~\ref{thm:minimax}.
+
+\subsection{Comb-Tree Upper Bound}
+
+For any integer $K \ge 0$, let $S_K \in \calT$ be the depth-$K$ right-comb suffix tree whose $K + 1$ leaves are the contexts $1, 01, 001, \dots, 0^{K-1}1$ (identifying observed ages $0, 1, \dots, K-1$) and the terminal leaf $0^K$ (collecting all positions with observed age $\ge K$ or missing history of length $\ge K$).
+
+\begin{lemma}[Comb-Tree Oracle Bound for KT-CTW]
+\label{lem:ctw-comb}
+For every gap law $p$ with $\mu(p) < \infty$, every $n \ge 2$, and every $K \in \N$,
+\begin{equation}
+  \Dkl\!\bigl(P_n \,\|\, \Qctw_n\bigr)
+  \;\le\; (3K + 1) + (K + 1)\log_2\!\left(\frac{\pi(n+1)}{2}\right)
+  + n \log_2\!\left(\frac{1}{1 - 1/n}\right)
+  + n\,\pi_p(K)\,\log_2 n.
+  \label{eq:ctw-comb}
+\end{equation}
+\end{lemma}
+
+\begin{IEEEproof}
+By \eqref{eq:ctw-mixture}, $\Qctw_n(x) \ge 2^{-(2K+1)} Q_{S_K,n}(x)$ for every $x \in \mathcal{W}_n$. At each leaf of $S_K$ receiving $b \le n$ observations, the KT probability satisfies $P_{\mathrm{KT}}(a, b - a) \ge \frac{2}{\pi(b+1)} q^{b-a}(1-q)^a$ for every fixed parameter $q \in [0, 1]$ (proved in Lemma~\ref{lem:kt-leaf} of Appendix~\ref{app:algebra}). Assign to each non-terminal leaf $0^a 1$ ($0 \le a < K$) the exact renewal hazard $h_p(a) := p_{a+1}/\bar{F}_p(a)$ (or any value in $[0,1]$ if $\bar{F}_p(a) = 0$), and assign to the terminal leaf $0^K$ the fixed probability $q_K := 1/n$ of predicting a one.
+
+For every word $x \in \mathcal{W}_n$, at most $K$ initial coordinates encounter a missing context along $S_K$, contributing at most $K$ bits of fair-prediction overhead (giving $2K + 1 + K = 3K + 1$ total structure and missing-context bits). Comparing the fixed-parameter comb likelihood $Q^{\mathrm{par}}_{S_K,n}(x)$ directly against the true marginal $P_n(x)$ via telescoping of conditional probabilities along $x_0, \dots, x_{n-1}$:
+\begin{itemize}
+\item On every coordinate with observed age $a < K$, the true conditional probability given the past is exactly the hazard $h_p(a)$ (for $x_t = 1$) or $1 - h_p(a)$ (for $x_t = 0$), so the log-likelihood ratio cancels identically.
+\item On coordinates routed to the terminal leaf $0^K$, each zero contributes at most $-\log_2(1 - 1/n)$ bits (at most $n$ such steps total), and each one contributes at most $\log_2 n$ bits.
+\end{itemize}
+By Lemma~\ref{lem:renewal-basics}(3), the expected number of ones routed to leaf $0^K$ (coordinates $t \ge K$ with $K$ preceding zeros and $X_t = 1$) is at most $n\,\pi_p(K)$. Taking expectations under $P_n$ yields \eqref{eq:ctw-comb}.
+\end{IEEEproof}
+
+\subsection{Uniform Full-Mixture Event Inequality}
+
+To prove a matching lower bound against the \emph{full} infinite CTW mixture $\Qctw_n$---without assuming that KT-CTW concentrates on any single comb tree---we introduce a forced-gap event that traps every shallow tree and every deep tree simultaneously.
+
+\begin{definition}[Forced-Gap Event]
+Fix integers $n \ge 1$, $L \ge 1$, $0 \le s < L$, and $m \ge 1$. Define $E_{s,L,m}^{(n)} \subset \mathcal{W}_n$ to be the set of binary words $x = (x_0, \dots, x_{n-1})$ such that:
+\begin{enumerate}
+\item $x_0 = 1$ (so the observed age $a_t$ since the last one is well-defined at every $t \ge 1$);
+\item whenever $s \le a_t < L - 1$, we have $x_t = 0$, and whenever $a_t = L - 1$, we have $x_t = 1$;
+\item the word contains at least $m$ completed gaps of length $L$ (i.e., $m$ occurrences of $a_t = L - 1$ with $x_t = 1$).
+\end{enumerate}
+\end{definition}
+
+\begin{theorem}[Uniform Full-Mixture KT-CTW Event Bound]
+\label{thm:ctw-event}
+For all integers $n \ge 1$, $0 \le s \le h < L$, and $m \ge 1$,
+\begin{equation}
+  \Qctw_n\!\left(E_{s,L,m}^{(n)}\right)
+  \;\le\; \max\!\left\{\, (L - h)^{-m},\; f(m)^{h - s} \,\right\},
+  \label{eq:ctw-event-bound}
+\end{equation}
+where $f(m) = \prod_{i=0}^{m-1} \frac{i + 1/2}{i + 1} \le (m + 1)^{-1/2}$. Consequently, for every PMF $P$ on $\mathcal{W}_n$ (whenever $E_{s,L,m}^{(n)}$ is neither empty nor all of $\mathcal{W}_n$),
+\begin{equation}
+  \Dkl\!\bigl(P \,\|\, \Qctw_n\bigr)
+  \;\ge\; P\!\left(E_{s,L,m}^{(n)}\right)
+  \min\!\left\{\, m \log_2(L - h),\; \frac{h - s}{2} \log_2(m + 1) \,\right\} - 1.
+  \label{eq:ctw-event-kl}
+\end{equation}
+\end{theorem}
+
+\begin{IEEEproof}
+Fix any finite full binary suffix tree $S \in \calT$. Define the \emph{forced comparison distribution} $R_{S,n}$ on $\mathcal{W}_n$ as follows: draw independent $\mathrm{Beta}(1/2, 1/2)$ leaf parameters for $S$, then generate bits sequentially by forcing $x_0 = 1$, forcing $x_t = 0$ whenever $s \le a_t < L - 1$, forcing $x_t = 1$ whenever $a_t = L - 1$, and using the standard tree predictor (leaf parameter or fair coin on missing context) at all other times. Conditional on the leaf parameters, every sequential step is a valid binary distribution, so $R_{S,n}$ is a normalized probability distribution on $\mathcal{W}_n$ whose support contains $E_{s,L,m}^{(n)}$. Moreover, for any $x \in E_{s,L,m}^{(n)}$, the forced model sees the exact same bit history as the unforced tree $S$, so $R_{S,n}(x)$ is obtained from $Q_{S,n}(x)$ simply by deleting all forced steps before integrating over the independent $\mathrm{Beta}(1/2, 1/2)$ leaf parameters.
+
+Let $d \ge 0$ be the depth of the unique leaf $0^d \in S$ on the all-zero path. We split into two exhaustive cases:
+\begin{itemize}
+\item \textbf{Case 1 (Shallow zero-path, $d < h$):} On any word $x \in E_{s,L,m}^{(n)}$, every completed $L$-gap visits ages $h, h+1, \dots, L - 1$ sequentially, and every such coordinate has reversed history beginning with $0^d$ and therefore routes to the \emph{single} leaf $0^d$. Across $m$ completed $L$-gaps, these forced steps contribute $m$ ones (at age $L-1$) and at least $m(L - h - 1)$ zeros (at ages $h, \dots, L - 2$) to leaf $0^d$. For every parameter value $q \in [0, 1]$ of leaf $0^d$,
+  \begin{equation}
+    q^m (1 - q)^{m(L - h - 1)} \;=\; \bigl[q (1 - q)^{L - h - 1}\bigr]^m \;\le\; (L - h)^{-m},
+  \end{equation}
+  since $q(1 - q)^{L - h - 1}$ is maximized on $[0, 1]$ at $q = 1/(L - h)$, where its value is $\frac{1}{L - h}\bigl(1 - \frac{1}{L - h}\bigr)^{L - h - 1} \le \frac{1}{L - h}$. Pulling this uniform factor outside the $\mathrm{Beta}(1/2, 1/2)$ integral at leaf $0^d$ and bounding all remaining forced factors by $1$ gives $Q_{S,n}(x) \le (L - h)^{-m} R_{S,n}(x)$ for every $x \in E_{s,L,m}^{(n)}$.
+\item \textbf{Case 2 (Deep zero-path, $d \ge h$):} Since the all-zero path extends to depth at least $h$, for each age $r \in \{s, s+1, \dots, h - 1\}$ the reversed context $0^r 1$ enters a pairwise disjoint subtree $S^{(r)}$ of $S$ (rooted at the child $1$ branching off node $0^r$). Every observation routed into $S^{(r)}$ has observed age equal to $r \in [s, h-1] \subset [s, L-2]$, and is therefore a \emph{forced zero} on $E_{s,L,m}^{(n)}$; no unforced step ever enters $S^{(r)}$. Because each of the $m$ completed $L$-gaps passes through age $r$ once, subtree $S^{(r)}$ receives $N_r \ge m$ observations, all equal to $0$. Partitioning these $N_r$ zeros across the leaves of $S^{(r)}$ (contributing $f(b_\ell)$ at leaf $\ell$) and internal missing-context nodes (each contributing $1/2 = f(1)$), the supermultiplicativity $f(b) f(c) \le f(b+c)$ and monotonicity of $f$ (Lemma~\ref{lem:kt-pure} in Appendix~\ref{app:algebra}) imply that the total factor from subtree $S^{(r)}$ is at most $f(N_r) \le f(m)$. Because the subtrees $\{S^{(r)}\}_{r=s}^{h-1}$ are pairwise disjoint and disjoint from all unforced steps, integrating over their independent leaf parameters factors out completely, giving $Q_{S,n}(x) \le f(m)^{h - s} R_{S,n}(x)$ for every $x \in E_{s,L,m}^{(n)}$.
+\end{itemize}
+In both cases, summing over $x \in E_{s,L,m}^{(n)}$ yields
+\begin{equation}
+  Q_{S,n}\!\left(E_{s,L,m}^{(n)}\right)
+  \;\le\; \max\!\bigl\{(L - h)^{-m},\; f(m)^{h - s}\bigr\}\, R_{S,n}\!\left(E_{s,L,m}^{(n)}\right)
+  \;\le\; \max\!\bigl\{(L - h)^{-m},\; f(m)^{h - s}\bigr\}.
+\end{equation}
+Mixing over all $S \in \calT$ with weights $\pi_{\mathrm{tree}}(S) = 2^{-(2|S|-1)}$ via \eqref{eq:ctw-mixture} proves \eqref{eq:ctw-event-bound}. Finally, applying the data-processing inequality for KL divergence to the binary indicator $\mathbf{1}_{E_{s,L,m}^{(n)}}$ gives
+\begin{equation}
+  \Dkl(P \| \Qctw_n)
+  \;\ge\; P(E)\log_2\frac{1}{\Qctw_n(E)} - h_2\bigl(P(E)\bigr)
+  \;\ge\; P(E)\log_2\frac{1}{\Qctw_n(E)} - 1,
+\end{equation}
+where $h_2(\cdot) \le 1$ is binary entropy, and combining \eqref{eq:ctw-event-bound} with $f(m) \le (m+1)^{-1/2}$ yields \eqref{eq:ctw-event-kl}.
+\end{IEEEproof}
+
+\subsection{Exact Worst-Case KT-CTW Rate}
+
+\begin{theorem}[Exact Worst-Case Expected Redundancy of Unknown-Past KT-CTW]
+\label{thm:ctw-worst}
+For every $\beta > 1$ and $C > 0$:
+\begin{enumerate}
+\item \textbf{Upper bound:} There exists $c_{\mathrm{ctw,up}} = c_{\mathrm{ctw,up}}(\beta, C) > 0$ such that
+  \begin{equation}
+    \Dkl\!\bigl(P_n \,\|\, \Qctw_n\bigr) \;\le\; c_{\mathrm{ctw,up}}\, n^{\frac{1}{1+\beta}} \log_2 n
+    \qquad \forall P \in \calR_\beta(C),\; \forall n \ge 2.
+  \end{equation}
+\item \textbf{Matching lower bound:} There exist $c_{\mathrm{ctw,lo}} = c_{\mathrm{ctw,lo}}(\beta, C) > 0$ and $N_1 = N_1(\beta, C) \in \N$ such that for every $n \ge N_1$, there exists a stationary renewal process $P \in \calR_\beta(C)$ satisfying
+  \begin{equation}
+    \Dkl\!\bigl(P_n \,\|\, \Qctw_n\bigr) \;\ge\; c_{\mathrm{ctw,lo}}\, n^{\frac{1}{1+\beta}} \log_2 n.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{IEEEproof}
+\emph{Part (1) (Upper bound).} Apply Lemma~\ref{lem:ctw-comb} with $K := \max\bigl(1, \lfloor n^{1/(1+\beta)} \rfloor\bigr)$. Since $\mu(p) \ge 1$ and $P \in \calR_\beta(C)$, we have $\pi_p(K) = \bar{F}_p(K)/\mu(p) \le C K^{-\beta}$. Thus the first two terms of \eqref{eq:ctw-comb} are $O(K \log_2 n) = O(n^{1/(1+\beta)} \log_2 n)$, the third term $n \log_2(1/(1 - 1/n))$ is uniformly bounded for $n \ge 2$, and the terminal term satisfies $n \pi_p(K) \log_2 n \le C n K^{-\beta} \log_2 n = O_{\beta,C}(n^{1/(1+\beta)} \log_2 n)$.
+
+\emph{Part (2) (Lower bound).} For sufficiently large $n$, let $L := \lfloor n^{1/(1+\beta)} \rfloor \ge 4$, $h := \lfloor L/2 \rfloor$, $s := 1$, and $q := \min(C, 1/2) L^{-\beta}$. Consider the stationary two-point renewal law $P$ supported on $\{1, L\}$ with $p(L) = q$ and $p(1) = 1 - q$. Its survival tail satisfies $\bar{F}_p(k) = q \le C L^{-\beta} \le C k^{-\beta}$ for $1 \le k < L$ and $\bar{F}_p(k) = 0$ for $k \ge L$, so $P \in \calR_\beta(C)$. Its mean is $\mu = 1 + (L - 1)q = 1 + O(L^{1-\beta}) \to 1$.
+
+Set $k := \lfloor n/2 \rfloor$ and $m := \lfloor k q / 2 \rfloor = \Theta_{\beta,C}(L)$. Under $P_n$, the initial bit is $x_0 = 1$ with probability $\pi_p(0) = 1/\mu \to 1$; conditioned on $x_0 = 1$, the subsequent gaps $T_1, \dots, T_k$ are i.i.d.\ with law $p$. Since $T_r \in \{1, L\}$ almost surely, the forced-gap transition rule for $s = 1$ holds automatically whenever $x_0 = 1$. Moreover:
+\begin{itemize}
+\item The excess span $\sum_{r=1}^{k}(T_r - 1)$ has expectation $k q (L - 1) = O(n L^{1-\beta}) = o(n)$, so Markov's inequality implies $\Prob(\sum_{r=1}^k T_r > n - 1) \to 0$.
+\item The count $N_L := \sum_{r=1}^{k} \mathbf{1}\{T_r = L\} \sim \mathrm{Bin}(k, q)$ has mean $kq = \Theta(L)$ and variance at most $kq$, so Chebyshev's inequality implies $\Prob(N_L < m) \le 4/(kq) \to 0$.
+\end{itemize}
+Hence $P_n(E_{1,L,m}^{(n)}) \to 1$. Because $m = \Theta(L)$, $L - h = \Theta(L)$, and $h - 1 = \Theta(L)$, Theorem~\ref{thm:ctw-event} gives
+\begin{equation}
+  \Dkl(P_n \| \Qctw_n) \;\ge\; P_n\!\left(E_{1,L,m}^{(n)}\right) \Omega_{\beta,C}(L \log_2 L) - 1
+  \;=\; \Omega_{\beta,C}\!\left(n^{\frac{1}{1+\beta}} \log_2 n\right).
+\end{equation}
+\end{IEEEproof}
+
+\section{Fixed-Source Ergodic Separation}
+\label{sec:fixed}
+
+Theorem~\ref{thm:ctw-worst} uses a two-point witness whose gap length $L = \lfloor n^{1/(1+\beta)} \rfloor$ varies with the blocklength $n$. We now prove that the $\log_2 n$ separation persists for a \emph{single fixed} stationary ergodic renewal process $P^* \in \calR_\beta(C)$.
+
+Fix $\beta > 1$ and $C > 0$, and define the doubly exponential gap lengths and atom weights
+\begin{equation}
+  L_j \;:=\; 2^{2^{j+1}}, \qquad
+  p_j \;:=\; a\, L_j^{-\beta} \quad (j \ge 0), \qquad
+  a \;:=\; \min\!\left(\frac{C}{2},\, \frac{1}{4}\right).
+  \label{eq:sparse-def}
+\end{equation}
+Because $L_{j+1} = L_j^2 \ge 2 L_j$ for all $j \ge 0$ and $\beta > 1$, we have $p_{j+1} \le \frac{1}{2} p_j$, so
+\begin{equation}
+  \sum_{i = j}^{\infty} p_i \;\le\; 2 p_j \;=\; 2a\, L_j^{-\beta} \qquad \forall j \ge 0.
+  \label{eq:sparse-tail-geo}
+\end{equation}
+In particular, $\sum_{i=0}^{\infty} p_i \le 2 p_0 \le 2a \le 1/2$. Define the fixed gap distribution $p^*$ on $\N_{\ge 1}$ by placing mass $p_j$ at $L_j$ for each $j \ge 0$ and placing all remaining mass $p^*(1) = 1 - \sum_{i=0}^{\infty} p_i \ge 1/2 > 0$ at gap $1$. Let $P^*$ be the resulting stationary binary renewal process, and define the sparse blocklength sequence
+\begin{equation}
+  n_j \;:=\; \left\lceil L_j^{1 + \beta} \right\rceil, \qquad j \ge 0.
+  \label{eq:sparse-horizons}
+\end{equation}
+
+\begin{theorem}[Fixed-Source Ergodic Separation Between $\Qmm$ and KT-CTW]
+\label{thm:fixed-separation}
+For every $\beta > 1$ and $C > 0$, the stationary renewal process $P^*$ defined by \eqref{eq:sparse-def} satisfies:
+\begin{enumerate}
+\item $P^* \in \calR_\beta(C)$, $p^*(1) > 0$, and $P^*$ is stationary and ergodic with respect to the one-sided shift;
+\item there exist constants $c_{\mathrm{mm}}, c_{\mathrm{ctw}} > 0$ (depending only on $\beta, C$) and an index $j_0 \in \N$ such that
+  \begin{align}
+    \Dkl\!\bigl(P^*_n \,\|\, \Qmm^{(n)}\bigr) &\;\le\; c_{\mathrm{mm}}\, n^{\frac{1}{1+\beta}}
+      \qquad \forall n \in \N,
+      \label{eq:fixed-qmm} \\
+    \Dkl\!\bigl(P^*_{n_j} \,\|\, \Qctw_{n_j}\bigr) &\;\ge\; c_{\mathrm{ctw}}\, n_j^{\frac{1}{1+\beta}} \log_2 n_j
+      \qquad \forall j \ge j_0,
+      \label{eq:fixed-ctw-subseq}
+  \end{align}
+  and consequently
+  \begin{equation}
+    \limsup_{n \to \infty} \frac{\Dkl(P^*_n \| \Qctw_n)}{n^{1/(1+\beta)} \log_2 n} \;\ge\; c_{\mathrm{ctw}} \;>\; 0.
+    \label{eq:fixed-limsup}
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{IEEEproof}
+For any integer $k \ge 1$, let $j$ be the smallest index with $L_j > k$. By \eqref{eq:sparse-tail-geo},
+\begin{equation}
+  \bar{F}_{p^*}(k) \;=\; \sum_{i \ge j} p_i \;\le\; 2a\, L_j^{-\beta} \;\le\; C k^{-\beta},
+\end{equation}
+so $P^* \in \calR_\beta(C)$. Finite mean $\mu^* := \mu(p^*) < \infty$ follows from \eqref{eq:power-tail} and $\beta > 1$, and ergodicity follows from Lemma~\ref{lem:renewal-basics}(1). Bound \eqref{eq:fixed-qmm} is immediate from Theorem~\ref{thm:minimax}(1) for $n \ge 1$ (and trivially $0$ at $n = 0$).
+
+To establish \eqref{eq:fixed-ctw-subseq}, fix $j \ge 1$ sufficiently large and evaluate $P^*_{n_j}$ at horizon $n_j = \lceil L_j^{1+\beta} \rceil$. Condition on the initial renewal event $\{x_0 = 1\}$, which has constant positive probability $1/\mu^* > 0$. Set
+\begin{equation}
+  k_j \;:=\; \left\lfloor \frac{n_j}{4\mu^*} \right\rfloor, \qquad
+  m_j \;:=\; \left\lfloor \frac{k_j p_j}{2} \right\rfloor, \qquad
+  s_j \;:=\; L_{j-1}, \qquad
+  h_j \;:=\; \left\lfloor \frac{L_j}{2} \right\rfloor.
+\end{equation}
+Because $L_{j-1} = \sqrt{L_j}$ and $n_j p_j = \Theta(L_j)$, we have $m_j = \Theta(L_j)$ and $h_j - s_j = \Theta(L_j)$ as $j \to \infty$. Consider the three failure events among the first $n_j$ i.i.d.\ gaps $(T_1, \dots, T_{n_j})$ after $x_0 = 1$:
+\begin{enumerate}
+\item \emph{Span failure:} $\sum_{r=1}^{k_j} T_r > n_j - 1$. Since $\E[\sum_{r=1}^{k_j} T_r] = k_j \mu^* \le n_j / 4$, Markov's inequality gives probability at most $(n_j / 4)/(n_j - 1) \le 1/3$ for large $j$.
+\item \emph{Too few $L_j$-gaps:} $\sum_{r=1}^{k_j} \mathbf{1}\{T_r = L_j\} < m_j$. By Chebyshev's inequality, this probability is at most $4/(k_j p_j) = O(L_j^{-1}) \to 0$.
+\item \emph{Presence of any gap $> L_j$:} $\max_{1 \le r \le n_j} T_r > L_j$. By a union bound and \eqref{eq:sparse-tail-geo}, this probability is at most
+  \begin{equation}
+    n_j\, \bar{F}_{p^*}(L_j) \;=\; n_j \sum_{i \ge j+1} p_i
+    \;\le\; 2a\, n_j\, L_{j+1}^{-\beta}
+    \;=\; O\!\bigl(L_j^{1 + \beta - 2\beta}\bigr)
+    \;=\; O\!\bigl(L_j^{1 - \beta}\bigr) \;\to\; 0,
+  \end{equation}
+  using $L_{j+1} = L_j^2$ and $\beta > 1$.
+\end{enumerate}
+Whenever none of the three failure events occurs (which has conditional probability at least $1/2$ for all large $j$, hence unconditional probability at least $1/(2\mu^*)$), all gaps appearing inside the block---including the right-censored final gap---belong to $\{1, L_0, \dots, L_{j-1}, L_j\}$. Because $p^*$ places zero mass on the open interval $(L_{j-1}, L_j)$, every observed age $a_t \in [s_j, L_j - 1]$ must be followed by $0$ for $a_t < L_j - 1$ and by $1$ at $a_t = L_j - 1$, while at least $m_j$ gaps of length $L_j$ complete within the block. Thus $P^*_{n_j}(E_{s_j, L_j, m_j}^{(n_j)}) \ge 1/(2\mu^*)$ for all $j \ge j_0$. Applying Theorem~\ref{thm:ctw-event} yields
+\begin{align}
+  \Dkl\!\bigl(P^*_{n_j} \,\|\, \Qctw_{n_j}\bigr)
+  &\;\ge\; \frac{1}{2\mu^*} \min\!\left\{\, m_j \log_2(L_j - h_j),\; \frac{h_j - s_j}{2}\log_2(m_j + 1) \,\right\} - 1 \nonumber \\
+  &\;\ge\; c_{\mathrm{ctw}}\, n_j^{\frac{1}{1+\beta}} \log_2 n_j
+\end{align}
+for all sufficiently large $j$, which immediately implies \eqref{eq:fixed-limsup}.
+\end{IEEEproof}
+
+\section{Discussion and Open Problems}
+\label{sec:conclusion}
+
+Theorems~\ref{thm:minimax}--\ref{thm:fixed-separation} give a complete expected-redundancy characterization of the power-tail renewal class $\calR_\beta(C)$ for both minimax universal coding and Willems's exact unknown-past KT-CTW algorithm. Conceptually, the separation explains why suffix-tree mixtures cannot achieve the optimal $O(n^{1/(1+\beta)})$ rate: any tree that cuts off the all-zero path at depth $d < L/2$ pools ages $[d, L-1]$ into a single Bernoulli leaf and loses $\Omega(L \log L)$ bits on completed $L$-gaps, whereas any tree that extends the all-zero path to depth $d \ge L/2$ pays $\Omega(\log m)$ bits of KT estimation redundancy at each of $\Theta(L)$ pure-zero age leaves $0^r 1$. By contrast, the dyadic Poisson--geometric tilt code $\Qmm$ encodes gap histograms directly across logarithmic scale bins, paying only $O(1)$ bits per bin in the sparse tail.
+
+Three natural open questions remain:
+\begin{enumerate}
+\item \emph{Exact KT-CTW rate on smooth Zipf renewal laws:} Theorem~\ref{thm:fixed-separation} exploits a sparse doubly exponential gap support to produce long gaps with empty intermediate intervals $(L_{j-1}, L_j)$. Determining the exact expected KT-CTW redundancy scaling (including the precise power of $\log n$) for a fixed smooth Zipf renewal law $p_k \propto k^{-1-\beta}$ remains open.
+\item \emph{Pointwise worst-case KT-CTW upper bound on $\calR_\beta(C)$:} Theorem~\ref{thm:ctw-worst} establishes the exact $\Theta_{\beta,C}(n^{1/(1+\beta)}\log_2 n)$ scaling for \emph{expected} KT-CTW redundancy, whereas Garivier~\cite{Garivier06} treated the unrestricted \emph{pointwise} regime; characterizing the exact minimax pointwise redundancy of KT-CTW over $\calR_\beta(C)$ is open.
+\item \emph{Sequential online implementation of $\Qmm$:} Our parameter-free mixture $\Qmm$ is normalized and prefix-consistent, and therefore defines a valid sequential arithmetic code in principle, though computing exact marginal probabilities of conditioned geometric count laws requires dynamic programming over dyadic bin histograms. Designing a low-complexity linear-time sequential compressor matching $O(n^{1/(1+\beta)})$ on $\calR_\beta(C)$ is an attractive algorithmic problem.
+\end{enumerate}
+
+\appendix
+
+\section{Auxiliary Bounds for Dyadic Tilting and KT Probabilities}
+\label{app:algebra}
+
+\begin{lemma}[Dyadic Tilt Cost Summation]
+\label{lem:dyadic-sum}
+For every $N \ge 1$, $\beta > 1$, and $C > 0$, the quantity $H_{N,\beta,C}$ defined in \eqref{eq:tilt-cost-bound} with $a_j = A_{\beta,C} N 2^{-\beta j}$, $M_j = 2^j$, and $t_j$ in \eqref{eq:dyadic-tilt} satisfies $H_{N,\beta,C} \le K_\beta (A_{\beta,C} N)^{1/(1+\beta)}$ with $K_\beta$ given by \eqref{eq:K-beta}.
+\end{lemma}
+
+\begin{IEEEproof}
+Set $U := (A_{\beta,C} N)^{1/(1+\beta)} \ge 1$ and $J := \lfloor \log_2 U \rfloor \ge 0$, so $M_J \le U < 2 M_J$ and $a_j / M_j = (U / M_j)^{1+\beta}$ for every $j \ge 0$. Let $H_j := (t_j - 1)a_j + M_j \ln\frac{1}{1 - 1/t_j}$.
+\begin{itemize}
+\item For $j \le J$, we have $M_j \le U \le a_j$, so $t_j = 1 + M_j / a_j$ and
+  \begin{equation}
+    H_j \;=\; M_j \Bigl[1 + \ln\!\bigl(1 + a_j/M_j\bigr)\Bigr]
+    \;=\; M_j \Bigl[1 + \ln\!\bigl(1 + (U/M_j)^{1+\beta}\bigr)\Bigr].
+  \end{equation}
+  Using $1 + x \le 2x$ for $x = (U/M_j)^{1+\beta} \ge 1$ and $\ln y \le 2\sqrt{y} - 2 \le 2\sqrt{y}$ for $y = U/M_j \ge 1$, we obtain
+  \begin{align}
+    H_j &\;\le\; M_j\Bigl[1 + \ln 2 + 2(1+\beta)\sqrt{U/M_j}\Bigr] \nonumber \\
+        &\;\le\; \bigl(1 + \ln 2 + 2(1+\beta)\bigr)\, U \sqrt{M_j / U}
+         \;\le\; \bigl(1 + \ln 2 + 2(1+\beta)\bigr)\, U\, 2^{-(J - j)/2}.
+  \end{align}
+  Summing over $0 \le j \le J$ yields at most $\frac{1 + \ln 2 + 2(1+\beta)}{1 - 2^{-1/2}}\, U$.
+\item For $j > J$, we have $M_j > U > a_j$, so $t_j = 1 + \sqrt{M_j / a_j}$. Since $\ln\frac{1}{1 - 1/t_j} = \ln(1 + 1/(t_j - 1)) \le 1/(t_j - 1) = \sqrt{a_j / M_j}$,
+  \begin{equation}
+    H_j \;\le\; 2\sqrt{a_j M_j} \;=\; 2 U \left(\frac{U}{M_j}\right)^{(\beta - 1)/2}
+    \;\le\; 2 U \cdot 2^{-(\beta - 1)(j - J - 1)/2}.
+  \end{equation}
+  Summing the geometric series over $j \ge J + 1$ gives at most $\frac{2}{1 - 2^{(1-\beta)/2}}\, U$.
+\end{itemize}
+Adding the two regimes proves $H_{N,\beta,C} \le K_\beta U$.
+\end{IEEEproof}
+
+\begin{lemma}[Leafwise KT Domination]
+\label{lem:kt-leaf}
+For all integers $a, b \ge 0$ with $n = a + b$ and every $q \in [0, 1]$,
+\begin{equation}
+  P_{\mathrm{KT}}(a, b) \;\ge\; \frac{2}{\pi(n + 1)}\, q^b (1 - q)^a.
+\end{equation}
+\end{lemma}
+
+\begin{IEEEproof}
+For every $t \in (0, 1)$, $\sqrt{t(1-t)} \le 1/2$, so the $\mathrm{Beta}(1/2, 1/2)$ density satisfies $\frac{1}{\pi\sqrt{t(1-t)}} \ge \frac{2}{\pi}$. Integrating $t^b (1-t)^a$ against the uniform prior gives $\int_0^1 t^b(1-t)^a\,dt = \frac{1}{(n+1)\binom{n}{b}}$. Since $\binom{n}{b} q^b (1-q)^a \le (q + 1 - q)^n = 1$ for every $q \in [0, 1]$, we obtain
+\begin{equation}
+  P_{\mathrm{KT}}(a, b) \;\ge\; \frac{2}{\pi} \int_0^1 t^b(1-t)^a\,dt
+  \;=\; \frac{2}{\pi(n+1)\binom{n}{b}}
+  \;\ge\; \frac{2}{\pi(n+1)}\, q^b (1-q)^a.
+\end{equation}
+\end{IEEEproof}
+
+\begin{lemma}[Pure-Zero KT Properties]
+\label{lem:kt-pure}
+The sequence $f(b) = \prod_{i=0}^{b-1} \frac{i + 1/2}{i + 1}$ satisfies: (i) $f(b + 1) \le f(b)$; (ii) $f(b) f(c) \le f(b + c)$ for all $b, c \in \N$; and (iii) $f(b) \le (b + 1)^{-1/2}$ for all $b \in \N$.
+\end{lemma}
+
+\begin{IEEEproof}
+The step ratio $r_i := \frac{i + 1/2}{i + 1} = 1 - \frac{1}{2(i+1)}$ lies in $[1/2, 1)$ and is strictly increasing in $i$. Property~(i) is immediate from $r_b < 1$. For (ii), $f(b)f(c) = \prod_{i=0}^{b-1} r_i \prod_{j=0}^{c-1} r_j \le \prod_{i=0}^{b-1} r_i \prod_{j=0}^{c-1} r_{b+j} = f(b+c)$. For (iii), induct on $b$: the base $b = 0$ is $1 \le 1$, and the inductive step follows from $f(b+1)^2 (b+2) = f(b)^2 \frac{(2b+1)^2(b+2)}{4(b+1)^2} \le \frac{(2b+1)^2(b+2)}{4(b+1)^3} = 1 - \frac{3b+2}{4(b+1)^3} \le 1$.
+\end{IEEEproof}
+
+\section*{Acknowledgment}
+This work was carried out by AI agents under human direction. The main results were validated by
+machine-checked Lean~4 proofs and were cross-checked by independent AI referee agents; no separate
+human review was performed.
+The research of G\"okhan Mergen was conducted in his personal capacity and outside the scope of his employment with Alphabet Inc. The views expressed are his own and do not necessarily reflect those of his employer.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}
