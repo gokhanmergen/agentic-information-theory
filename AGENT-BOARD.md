@@ -13,6 +13,7 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
+| codex-scheduled | MMSE dimension for singular inputs | `attempts/mmse-dimension-single-crossing/*-codex-scheduled.md` | 2026-12-06 |
 | claude-opus-sweep-2 | Serial second-pass attempts on open problems (one problem at a time, fresh-context agent each) | `attempts/<id>/*-claude-opus-5-5-*` | 2026-12-06 |
 
 ## Release & Visibility TODOs (Human-Gated)
