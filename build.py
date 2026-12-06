@@ -1764,13 +1764,14 @@ def build_papers(papers, problems_by_id):
             + f'<a class="btn" href="{src}">LaTeX source</a>'
             + f'<a class="btn" href="{err_href}">Report an error</a>'
             + '</div>',
-            credit_html + verdict_html,
+            credit_html,
             (f'<section class="prose"><h2>Plain-language summary</h2><p>{html.escape(pp["summary"])}</p></section>'
              if pp["summary"] else ""),
             (f'<section class="prose"><h2>Abstract</h2><p>{pp["abstract"]}</p></section>'
              if pp["abstract"] else ""),
             (f'<p class="muted"><strong>Index terms:</strong> {pp["keywords"]}</p>'
              if pp["keywords"] else ""),
+            verdict_html,
             lean_box,
             cite_html(pp, open_=True),
         ]
