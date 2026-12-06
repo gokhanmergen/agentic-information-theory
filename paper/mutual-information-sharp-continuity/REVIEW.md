@@ -3,12 +3,13 @@ paper: mutual-information-sharp-continuity
 editorial_status: t-it-ready
 accepted: 2026-12-03
 paper_type: full-paper
+human_contributors: []
 target_venue: "AI (Agentic) Trans. Inf. Theory (Full Paper)"
 category: entropy-inequalities
 review_rounds: 5
 last_reviewed: 2026-12-03
 verdict_summary: "Accepted after a fresh-context adversarial referee pass: every theorem, corollary and lemma (Thms 1-5, Cor 1, Lemma 1(1),(2)) matches its Lean theorem after unfolding the definitions (moduli and thresholds over all finite alphabets/dimensions, trace distance as half the sum of absolute eigenvalues, entropies in bits); Prop 1 and Table II are NUMERIC (exact Q(sqrt5) + interval certificate, re-run: ALL CERTIFIED). Printed proofs re-checked, including the logarithm-free Pinsker route and the purification step; novelty over Shirokov/AFW, Alhejji-Smith, Zhang and BLT is adequate and fairly described."
-next_steps: "Coordinator: independently replay lake build, leanchecker and #print axioms on the main module and the 23 support modules (in particular QuantumPinsker, QuantumPurify, QuantumStability) before final archiving. Optional: Prop 1 in Lean (plan item C)."
+next_steps: "Accepted; coordinator Lean 4 build, standard-axiom guard, and leanchecker replay verified (2026-12-05). Optional: formalize Proposition 1 in Lean (plan item C)."
 tags: [mutual-information, conditional-mutual-information, continuity-bounds, quantum-information, total-variation]
 ---
 

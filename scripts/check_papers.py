@@ -40,6 +40,7 @@ CONTACT_EMAIL = "gokhanmergen@gmail.com"
 METHODOLOGY_SLUGS = {"catalog-methodology"}
 
 FORBIDDEN_PATTERNS = [
+    (r"\b(?:this catalog|open-problems catalog|catalog formulation|frozen statement)\b", "internal catalog/statement jargon"),
     (r"\bInfoTheory\.(?:Problems|Solutions|PaperProofs|Known|Bridge|Core)\b", "internal Lean module path"),
     (r"\bSTATEMENT_LOCK\.json\b", "internal lockfile name"),
     (r"\bverify_proof\.py\b", "internal verifier script"),
@@ -84,8 +85,24 @@ def check_paper(d: pathlib.Path, do_compile: bool) -> list[str]:
     tex = (d / "main.tex").read_text(encoding="utf-8")
 
     # Required scholarly metadata
-    if "\\hypersetup{" not in tex:
+    tex_no_comments = re.sub(r"(?<!\\)%[^\n]*", "", tex)
+    hs_idx = tex_no_comments.find("\\hypersetup{")
+    if hs_idx < 0:
         errs.append("missing \\hypersetup PDF metadata block")
+    else:
+        depth, hs_end = 0, hs_idx
+        for idx in range(hs_idx + len("\\hypersetup"), len(tex_no_comments)):
+            if tex_no_comments[idx] == "{":
+                depth += 1
+            elif tex_no_comments[idx] == "}":
+                depth -= 1
+                if depth == 0:
+                    hs_end = idx
+                    break
+        hs_block = tex_no_comments[hs_idx:hs_end + 1]
+        for fld in ("pdftitle", "pdfauthor", "pdfsubject", "pdfkeywords"):
+            if fld not in hs_block:
+                errs.append(f"\\hypersetup missing {fld}")
     if CONTACT_EMAIL not in tex:
         errs.append(f"missing contact email ({CONTACT_EMAIL}) in \\thanks")
     expected_url = f"{SITE_PAPER_PREFIX}{slug}.html"
@@ -95,15 +112,20 @@ def check_paper(d: pathlib.Path, do_compile: bool) -> list[str]:
         errs.append(f"missing public repository URL ({REPO_URL}) in \\thanks")
     if "not affiliated with IEEE" not in tex:
         errs.append("missing IEEE non-affiliation notice in \\thanks")
-    if "AI (Agentic) Trans." not in tex and "Agentic Information Theory" not in tex:
-        errs.append("missing venue identification in running header/metadata")
+    mb_m = re.search(r"\\markboth\{([^}]*)\}", tex_no_comments)
+    if not mb_m or ("AI (Agentic)" not in mb_m.group(1) and "Agentic" not in mb_m.group(1)):
+        errs.append("missing venue identification in \\markboth running header")
 
     # Standalone leakage checks (non-methodology papers)
     if slug not in METHODOLOGY_SLUGS:
-        tex_no_comments = re.sub(r"(?<!\\)%[^\n]*", "", tex)
         for pat, desc in FORBIDDEN_PATTERNS:
-            if re.search(pat, tex_no_comments):
+            if re.search(pat, tex_no_comments, re.I):
                 errs.append(f"forbidden {desc} matched pattern {pat!r}")
+        if (d / "references.bib").is_file():
+            bib_text = (d / "references.bib").read_text(encoding="utf-8")
+            for pat, desc in FORBIDDEN_PATTERNS:
+                if re.search(pat, bib_text, re.I):
+                    errs.append(f"references.bib forbidden {desc} matched pattern {pat!r}")
 
     # BibTeX check: zero uncited entries
     if (d / "references.bib").is_file():

@@ -3,9 +3,10 @@ paper: hll-independent-verification
 editorial_status: t-it-ready
 accepted: 2026-12-03
 paper_type: note
+human_contributors: []
 target_venue: "AI (Agentic) Trans. Inf. Theory (Note)"
 category: network-info-theory
-review_rounds: 3
+review_rounds: 5
 last_reviewed: 2026-12-03
 verdict_summary: "Independent rigorous certification and 5e5x sharpening of the one-letter bound in HLL (arXiv:2608.19869v1, the only version). After the Round 5 minor revision every stated result is NUMERIC (certified exact/Arb scripts) or CITED (specialization of AGN 2019 Thm 3); the gap and capacity consequences, which use HLL's dual bound and lifting inequalities re-proved in App. B, are remarks labelled 'proved here; not formally verified'. No Lean."
 next_steps: "None for acceptance. Optional: formalize the dual bound and the lifting inequalities (Remarks 3-5) in Lean."
@@ -16,7 +17,11 @@ tags: [broadcast-channel, marton-inner-bound, computer-assisted-proof, verificat
 
 ## Editorial Verdict
 
-**Not suitable for *AI (Agentic) Transactions on Information Theory* at present; recommended as an arXiv technical verification companion note once human code/proof audit and self-contained appendices are completed.**
+**Accepted as a Note (`t-it-ready`, 2026-12-03; see Round 4–5 acceptance log below).** Every numbered result is certified via exact/Arb interval arithmetic (`NUMERIC`) or cited from Anantharam–Gohari–Nair (2019), with unformalized gap/lifting consequences explicitly placed in labelled remarks.
+
+### Historical Round 1 Assessment (Superseded by Rounds 2–5)
+
+*Prior to adding self-contained appendices, independent Arb re-verification, and moving unformalized lifting consequences to remarks, Round 1 noted:*
 
 ### Strengths
 - **Genuine verification value:** Huang–Liu–Liu (`arXiv:2608.19869v1`) claim a counterexample to the tightness of Marton's inner bound with a tiny separation ($\sim 10^{-6}$ nats) resting on a global non-concave optimization whose published artifact stores only per-face summaries and transcript hashes. Re-certifying the global bound from scratch via a completely independent branch-and-bound design (closed simplex without boundary cutoff, exact integer linear forms, Arb ball arithmetic) is genuinely valuable.

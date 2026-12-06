@@ -1,4 +1,4 @@
-# Finite-Blocklength Non-Attainment of Exact Common Information
+# Exact Common Information Need Not Be Attained at Any Finite Blocklength
 
 This directory contains the LaTeX manuscript, BibTeX references, and compiled PDF for:
 

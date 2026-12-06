@@ -56,7 +56,7 @@ exact rational arithmetic for all $220$ non-dictator NPN equivalence classes
 no high-noise theorem with inexplicit constants is needed. Outward-rounded
 interval arithmetic certifies strict inequality on the compact middle range,
 class by class, and an explicit covering lemma assembles the regimes. This
-note was written before the conjecture was proved for all $n$ in September
+note was written before general all-$n$ proof preprints appeared in September
 2026; it gives an independent proof of the case $n=4$ by different
 techniques. Its interval computations use a floating-point interval library
 and have not been formally verified.
@@ -66,8 +66,6 @@ and have not been formally verified.
 Boolean functions, binary symmetric channel, computer-assisted proof,
 Courtade--Kumar conjecture, interval arithmetic, mutual information.
 \end{IEEEkeywords}
-
-\IEEEpeerreviewmaketitle
 
 \section{Introduction}
 
@@ -211,11 +209,10 @@ human review. Precisely, Theorem~\ref{thm:main} proves \eqref{eq:ck} for
 $n=4$ on all of $(0,\tfrac12)$ and shows that dictators and anti-dictators
 are the unique maximizers on $[0.001,0.495]$; Remark~\ref{rem:unique}
 explains why uniqueness also holds on the two endpoint slivers. In September
-2026 the conjecture was proved for all $n\ge1$, all $\alpha\in(0,\tfrac12)$
-and all (possibly unbalanced) $f$ by Chen, Gohari, Javanmard, Lin, Mirrokni,
-Nair, and Woodruff~\cite{CGJLMNW26}, whose proof is also formalized end to
-end in Lean~4, and independently by Ky and Tran~\cite{KT26} and by
-Mahdavifar and Beirami~\cite{MB26}; a further proof by Kramer and
+2026 general all-$n$ proofs for all $n\ge1$, all $\alpha\in(0,\tfrac12)$
+and all (possibly unbalanced) $f$ were posted as preprints by Chen, Gohari, Javanmard, Lin, Mirrokni,
+Nair, and Woodruff~\cite{CGJLMNW26} (accompanied by an end-to-end Lean~4 formalization), and independently by Ky and Tran~\cite{KT26} and by
+Mahdavifar and Beirami~\cite{MB26}; a further preprint by Kramer and
 Sa\u{g}lam~\cite{KS26} appeared in November 2026. Theorem~\ref{thm:main} is
 therefore a special case of those results. This note gives an independent,
 earlier proof of the case $n=4$ by different techniques: symmetry

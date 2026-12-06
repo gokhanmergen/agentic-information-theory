@@ -13,11 +13,11 @@ next_steps: "None for acceptance. Optional: a dated follow-up report with refres
 tags: [agentic-science, lean4, formal-verification, hypothesis-generation, methodology]
 ---
 
-# Editorial & Adversarial Review Ledger: *The Open Problems in Information Theory Collaboration: Bridging Human Information Theory and Agentic Formal Science*
+# Editorial & Adversarial Review Ledger: *The Agentic Information Theory Collaboration: Bridging Human Information Theory and Agentic Formal Science*
 
-## Editorial Verdict (Round 3 — 2026-12-01)
+## Editorial Verdict (Accepted 2026-12-03, `category: methodology`, `listing_order: last`)
 
-- **Status:** `technical-note` (*Note / Other Venue* — introductory platform, vision, and formal-methods methodology paper; not a standard Agentic T-IT theory paper by charter, though formatted cleanly in `IEEEtran` with full BibTeX).
+- **Status:** `t-it-ready` (**Accepted as Full Paper**, `category: methodology`, `listing_order: last` — platform, vision, and formal-methods methodology paper documenting the December 1, 2026 collaboration snapshot; originally tagged under the retired `technical-note` tier in Round 3).
 - **Build check:** `tectonic -X compile main.tex` — **0 errors, 0 undefined references/citations, 0 hyperref warnings, 0 overfull hboxes**; 23/23 `.bib` entries cited; abstract 223 words.
 
 ## Round 3 — Full Rewrite & Fresh-Context Adversarial Audit (2026-12-01)

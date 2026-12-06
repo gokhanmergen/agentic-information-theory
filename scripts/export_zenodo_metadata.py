@@ -28,9 +28,12 @@ def parse_frontmatter(path: pathlib.Path) -> dict:
     if not m:
         return meta
     for line in m.group(1).splitlines():
-        if ":" in line and not line.startswith(" "):
+        if ":" in line and not line.startswith(" ") and not line.strip().startswith("#"):
             k, v = line.split(":", 1)
-            meta[k.strip()] = v.strip().strip('"').strip("'")
+            v = v.strip()
+            if not v.startswith(('"', "'")):
+                v = re.sub(r"\s+#.*$", "", v).strip()
+            meta[k.strip()] = v.strip('"').strip("'")
     return meta
 
 
@@ -50,9 +53,47 @@ def extract_field(tex: str, macro: str) -> str:
     return ""
 
 
+_MATH_SUBS = [
+    (r"\\[dt]?frac\{([^{}]+)\}\{([^{}]+)\}", r"\1/\2"),
+    (r"\\(?:mathbb|mathrm|mathsf|mathcal|mathbf|mathit|text|operatorname|emph|textbf)\{([^{}]+)\}", r"\1"),
+    (r"\\(?:left|right|bigl|bigr|Bigl|Bigr|big|Big)\b", ""),
+    (r"\\le(?:q)?\b", "≤"), (r"\\ge(?:q)?\b", "≥"), (r"\\ne(?:q)?\b", "≠"),
+    (r"\\sim\b", "~"), (r"\\approx\b", "≈"), (r"\\times\b", "×"), (r"\\cdot\b", "·"),
+    (r"\\to\b", "→"), (r"\\infty\b", "∞"), (r"\\ell\b", "ℓ"), (r"\\pm\b", "±"),
+    (r"\\alpha\b", "α"), (r"\\beta\b", "β"), (r"\\gamma\b", "γ"), (r"\\delta\b", "δ"),
+    (r"\\varepsilon\b", "ε"), (r"\\epsilon\b", "ε"), (r"\\eta\b", "η"), (r"\\theta\b", "θ"),
+    (r"\\kappa\b", "κ"), (r"\\lambda\b", "λ"), (r"\\mu\b", "μ"), (r"\\nu\b", "ν"),
+    (r"\\pi\b", "π"), (r"\\rho\b", "ρ"), (r"\\sigma\b", "σ"), (r"\\tau\b", "τ"),
+    (r"\\phi\b", "φ"), (r"\\varphi\b", "φ"), (r"\\chi\b", "χ"), (r"\\psi\b", "ψ"),
+    (r"\\omega\b", "ω"), (r"\\Delta\b", "Δ"), (r"\\Sigma\b", "Σ"), (r"\\Omega\b", "Ω"),
+    (r"\\Theta\b", "Θ"), (r"\\Lambda\b", "Λ"), (r"\\Phi\b", "Φ"), (r"\\Psi\b", "Ψ"),
+    (r"\\(log|ln|exp|min|max|sup|inf|lim|limsup|liminf|dim|det|tr|Pr)\b", r"\1"),
+]
+
+
+def _plain_math(expr: str) -> str:
+    s = expr
+    for pat, rep in _MATH_SUBS:
+        s = re.sub(pat, rep, s)
+    s = s.replace("\\{", "{").replace("\\}", "}").replace("\\|", "‖")
+    s = re.sub(r"\\[,;:!]", " ", s)
+    s = re.sub(r"\\[A-Za-z]+\s*", " ", s)
+    return re.sub(r"[{}]", "", s)
+
+
 def strip_latex(s: str) -> str:
-    s = re.sub(r"\\(?:emph|textit|textbf|textrm|text|mathrm)\{([^}]*)\}", r"\1", s)
+    s = re.sub(r"\\([`'^\"~=.])\{?([A-Za-z])\}?", lambda m: {
+        "'": {"e": "é", "u": "ú", "a": "á", "o": "ó", "i": "í", "E": "É", "U": "Ú"},
+        '"': {"o": "ö", "u": "ü", "a": "ä", "O": "Ö", "U": "Ü", "A": "Ä"},
+        "`": {"e": "è", "a": "à"},
+    }.get(m.group(1), {}).get(m.group(2), m.group(2)), s)
+    s = s.replace("\\\\", " ").replace("\\-", "")
+    s = re.sub(r"\\(?:emph|textit|textbf|textrm|text|mathrm|texttt)\{([^{}]*)\}", r"\1", s)
     s = s.replace("---", " — ").replace("--", "–").replace("~", " ").replace(r"\ ", " ")
+    s = re.sub(r"\\\((.*?)\\\)", lambda m: _plain_math(m.group(1)), s)
+    s = re.sub(r"\$([^$]*)\$", lambda m: _plain_math(m.group(1)), s)
+    s = s.replace("\\%", "%").replace("\\&", "&").replace("\\_", "_")
+    s = re.sub(r"\\[,;:!]", " ", s)
     s = re.sub(r"\\[A-Za-z]+\s*", "", s).replace("{", "").replace("}", "")
     return " ".join(s.split())
 
@@ -87,7 +128,7 @@ def repo_zenodo_metadata() -> dict:
         "access_right": "open",
         "related_identifiers": [
             {"identifier": SITE_URL, "relation": "isSupplementedBy", "scheme": "url"},
-            {"identifier": REPO_URL, "relation": "isDerivedFrom", "scheme": "url"},
+            {"identifier": REPO_URL, "relation": "isSupplementTo", "scheme": "url"},
         ],
     }
 
@@ -107,6 +148,12 @@ def paper_zenodo_metadata(d: pathlib.Path) -> dict | None:
     kw_m = re.search(r"\\begin\{IEEEkeywords\}(.*?)\\end\{IEEEkeywords\}", tex, re.S)
     keywords = [k.strip().rstrip(".") for k in strip_latex(kw_m.group(1)).split(",") if k.strip()] if kw_m else []
     slug = d.name
+    dedup_kw = []
+    seen_kw = set()
+    for kw in keywords + ["information theory", "Lean 4", "formal verification"]:
+        if kw.lower() not in seen_kw:
+            seen_kw.add(kw.lower())
+            dedup_kw.append(kw)
     return {
         "metadata": {
             "title": title,
@@ -119,7 +166,7 @@ def paper_zenodo_metadata(d: pathlib.Path) -> dict | None:
                 {"name": "Mergen, Gokhan", "affiliation": "Project direction and correspondence (gokhanmergen@gmail.com)"},
             ],
             "journal_title": "AI (Agentic) Transactions on Information Theory",
-            "keywords": keywords + ["information theory", "Lean 4", "formal verification"],
+            "keywords": dedup_kw,
             "license": "cc-by-4.0",
             "access_right": "open",
             "notes": (

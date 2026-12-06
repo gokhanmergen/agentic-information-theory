@@ -132,9 +132,9 @@ making the three-receiver broadcast channel substantially harder than the two-re
   Indirect decoding (Nair–El Gamal 2009) and auxiliary-receiver outer bounds (Gohari–Nair
   2022) have been studied; no matching converse is known. The UM region contains the capacity region of
   degraded 3-DMBCs ($W$, $U_{12}$, $V_1$ carry $M_3$, $M_2$, $M_1$).
-- **The UM region is not always optimal with costs.** Padakandla–Pradhan (arXiv:1207.3146)
+- **The UM region is not always optimal with costs (and fails without costs for v6).** Padakandla–Pradhan (arXiv:1207.3146)
   give 3-DMBCs *with input cost constraints* on which coset (linear) codes strictly beat the
-  UM region. Whether this happens without costs, as asked above, is open.
+  UM region. Without costs, our Lean-verified construction (`Solutions/BroadcastChannelThreeReceivers.lean` and `PaperProofs/CostFreeCoset3dmbc.lean`) refutes the arXiv v6 UM region (`formal_status: disproved`); comparison with the published IEEE T-IT 2018 UM constraints remains open pending version-of-record inspection.
 - **Caveat via two receivers.** With a useless third receiver the question above contains the
   two-receiver question "Marton's region = capacity" (`broadcast-channel`). Huang, Liu and Liu
   (arXiv:2608.19869, 2026; not yet peer reviewed) claim a two-receiver DMBC on which

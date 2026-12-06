@@ -31,6 +31,18 @@ tags: [keyword-1, keyword-2]
 
 - Argue candidly as a strict *IEEE T-IT* Associate Editor why this manuscript might deserve rejection or downgrade to a Note (incrementality, prior-art overlap, narrowness, loophole risk, or exposition bloat), and state why that objection is either fatal or overcome.
 
+## Paper-to-Lean Verification Map (Mandatory per §1.6)
+
+| Stated result in `main.tex` | Backing Lean declaration / certified script | Verdict (`MATCH` / `NUMERIC` / `CITED` / `WEAKER` / `NONE`) |
+|---|---|---|
+| Theorem 1 | `InfoTheory.PaperProofs.<Module>.theorem1` | `MATCH` |
+
+## Primary-Source Literature Verification Log (Mandatory per §1.3)
+
+| Reference | Version inspected (journal / arXiv vN / notes) | URL or local file | Equations / theorems checked |
+|---|---|---|---|
+| Author (Year) | Published journal / arXiv vN | `https://...` | Thm. X, Eq. (Y) |
+
 ## Round-by-Round Review Log
 
 ### Round 1 (YYYY-MM-DD, `<reviewer>`)

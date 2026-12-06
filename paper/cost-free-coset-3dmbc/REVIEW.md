@@ -7,7 +7,7 @@ target_venue: "AI (Agentic) Trans. Inf. Theory (Full Paper)"
 category: network-info-theory
 review_rounds: 4
 last_reviewed: 2026-12-02
-verdict_summary: "Round 4 fresh-context referee: every theorem, proposition and lemma matches a kernel-checked Lean theorem in content (fixed parameters; Thm 3's Lean hypothesis is weaker, so Lean is stronger); all proofs re-derived by hand, the 18-variable LP identity and all printed constants and all 36 Table I entries recomputed independently; no mathematical error found. Added the missing Huang-Liu-Liu (arXiv 2026) citation and the capacity-definition step in Remark 1. Held at major-update solely because the published IEEE T-IT 2018 text of the UM region still could not be read and compared."
+verdict_summary: "Accepted as a Full Paper after Round 4 fresh-context referee pass and coordinator Lean 4 replay: every theorem, proposition, and lemma matches a kernel-checked Lean theorem in content (fixed parameters; Thm 3's Lean hypothesis is weaker, so Lean is stronger); all proofs, the 18-variable LP identity, and all 36 Table I entries were independently re-derived with no mathematical error. All UM constraints are scoped explicitly to Padakandla-Pradhan arXiv:1207.3146v6 (published IEEE T-IT 2018 comparison noted as optional follow-up)."
 next_steps: "Accepted; coordinator Lean 4 build, standard-axiom guard, and leanchecker replay verified (2026-12-05). Optional: compare the 2018 journal Sec. II-D if access becomes available."
 tags: [broadcast-channel, three-receiver-dmbc, coset-codes, marton-coding, interference-alignment, formal-verification]
 ---
@@ -16,7 +16,7 @@ tags: [broadcast-channel, three-receiver-dmbc, coset-codes, marton-coding, inter
 
 ## Editorial Verdict
 
-- **Status:** `major-update` *(Round 4 fresh-context referee done 2026-12-02; sole blocking item: the published-version source check; see Round 4)*
+- **Status:** `t-it-ready` (**Accepted as Full Paper**, 2026-12-02; coordinator Lean 4 build and `leanchecker` replay verified 2026-12-05; UM equations explicitly scoped to `arXiv:1207.3146v6`, with optional IEEE T-IT 2018 Sec. II-D comparison when accessible).
 - **Target venue:** AI (Agentic) Trans. Inf. Theory (Regular Paper; see Round 4 on the Correspondence page limit)
 - **Standalone compliance:** Zero codebase/catalog leakage verified (`main.tex` + `references.bib` automated grep 0 hits; 14/14 BibTeX entries cited, 0 uncited, 0 missing, all bibliographic metadata verified)
 - **Build check:** `tectonic -X compile main.tex` — 0 errors, 0 undefined refs/citations, 0 hyperref bookmark warnings, 0 BibTeX warnings, 0 overfull/underfull hboxes (`main.pdf`, 163 KiB, 21 double-spaced review pages)

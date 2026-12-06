@@ -6,7 +6,7 @@ status: solved
 formal_status: proved
 formal_status_note: "Kernel-checked near-linear lower gap exponent in the frozen directed network model. The near-linear question is attributed to Blasiak–Kleinberg–Lubetzky, FOCS 2011."
 category: network-coding
-posed_by: Randall Dougherty, Chris Freiling, and Kenneth Zeger
+posed_by: Randall Dougherty, Chris Freiling, and Kenneth Zeger; Anna Blasiak, Robert Kleinberg, and Eyal Lubetzky
 posed_year: 2005
 tags: [network-coding, linear-network-coding, matroids, capacity-gap]
 lean_module: InfoTheory.Problems.LinearNetworkCodingGap
@@ -17,7 +17,7 @@ lean_file: lean/InfoTheory/Problems/LinearNetworkCodingGap.lean
 
 Consider a finite directed acyclic multiple-unicast network $\mathcal{N}$ on $V$ vertices with unit-capacity directed edges and $s$ source–destination pairs $(a_i, b_i)$. Let $C_{\mathrm{nl}}(\mathcal{N})$ denote its symmetric (equal-rate) **nonlinear network coding capacity**, and let $C_{\mathrm{lin}}(\mathcal{N})$ denote its supremum symmetric **vector linear network coding capacity** over *all* finite fields $\mathbb{F}_q$ and *all* vector dimensions $t \ge 1$.
 
-Dougherty, Freiling, and Zeger (2005) proved that $C_{\mathrm{nl}}(\mathcal{N}) / C_{\mathrm{lin}}(\mathcal{N})$ can strictly exceed $1$ (obtaining $11/10$), and Blasiak, Kleinberg, and Lubetzky (2011, 2013) amplified this separation to a polynomial gap $V^{\Omega(1)}$ via lexicographic products. Time-sharing over source vertices gives an $O(V)$ upper bound.
+Dougherty, Freiling, and Zeger (2005) proved that $C_{\mathrm{nl}}(\mathcal{N}) / C_{\mathrm{lin}}(\mathcal{N})$ can strictly exceed $1$ (obtaining $11/10$), and Blasiak, Kleinberg, and Lubetzky (FOCS 2011) amplified this separation to a polynomial gap $V^{\Omega(1)}$ via lexicographic products. Time-sharing over source vertices gives an $O(V)$ upper bound.
 
 **Open Problem:** Determine the optimal asymptotic exponent $\gamma \in (0, 1]$ of the maximum multiplicative capacity gap $\max_{|\mathcal{N}| = V} C_{\mathrm{nl}}(\mathcal{N}) / C_{\mathrm{lin}}(\mathcal{N})$ over arbitrary finite fields as a function of network size $V$. In particular, **can the multiplicative gap between nonlinear and arbitrary-field linear network coding approach linear growth $V^{1 - \varepsilon}$** for every $\varepsilon > 0$?
 

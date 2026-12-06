@@ -16,7 +16,7 @@ tags: [multiple-descriptions, gaussian-sources, rate-distortion, converse, lean-
 
 ## Editorial Verdict
 
-The manuscript is ready for independent review at `major-update`.
+**Accepted as a Note (`t-it-ready`, accepted 2026-12-03; fresh-context referee 2026-12-04; coordinator Lean 4 replay verified 2026-12-05).** *(Historical Round 1 note below: originally staged at `major-update` prior to the Round 2 fresh-context referee pass.)*
 The original Gaussian-auxiliary family and the standard squared-error
 operational model agree with the Lean objects. Theorem 1 gives the
 rational witness and the exact certified weak lower inequality.

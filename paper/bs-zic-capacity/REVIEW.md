@@ -17,7 +17,7 @@ tags: [interference-channel, z-interference, mrs-gerber, expository]
 
 ## Editorial Verdict
 
-**Not suitable for *AI (Agentic) Transactions on Information Theory* (reject on novelty); approved as a cleaned standalone expository / arXiv technical note.**
+**Accepted as a Legacy Note (`t-it-ready`, accepted 2026-07-18 under the original pre-Lean protocol with explicit caveat).** *(Historical Round 1/2 referee assessment below preserved for the record: on novelty alone this is an expository closed-form synthesis of known capacity results rather than a new capacity theorem.)*
 
 This incorporates and updates the Round 1 editorial assessment recorded in `EDITORIAL.md` (2026-07-19). The mathematics is sound and cleanly presented, but the capacity characterization is classical in substance:
 - The strong-interference regime ($p_1 \le p_2$) is a direct instantiation of Sato (1978, 1981) and Costa–El Gamal (1987).

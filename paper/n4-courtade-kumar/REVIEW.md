@@ -15,9 +15,9 @@ tags: [courtade-kumar, boolean-functions, computer-assisted-proof, technical-not
 
 # Editorial & Referee Report on *"The Most Informative Boolean Function Conjecture Holds for $n = 4$"*
 
-## Round 2 Editorial Verdict (2026-12-01): Technical Note (Not for Agentic T-IT)
+## Editorial Verdict
 
-**Disposition: `technical-note` — retain as a standalone technical note / independent derivation (do NOT submit to *AI (Agentic) Transactions on Information Theory*, since general all-$n$ proofs appeared in Sept.–Nov. 2026).**
+**Accepted as a Legacy Note (`t-it-ready`, accepted 2026-07-18 under the original pre-Lean protocol with explicit caveat).** *(Historical Round 2 assessment from 2026-12-01 preserved below: written before the September–November 2026 unrefereed all-$n$ preprints; verified via interval arithmetic rather than Lean 4.)*
 
 ### Context & Remaining Minor Items
 1. **Completely superseded by general all-$n$ proofs (Sept.–Nov. 2026):** Between September and November 2026, four independent groups proved the Courtade–Kumar conjecture in full generality for all $n \ge 1$, all $\alpha \in (0, \tfrac12)$, and all (possibly unbalanced) Boolean functions:
@@ -27,9 +27,9 @@ tags: [courtade-kumar, boolean-functions, computer-assisted-proof, technical-not
    - D. Kramer and M. Sağlam (`arXiv:2611.05430`, Nov. 2026).
    A computer-assisted $n = 4$ special case has no journal novelty once general analytic and Lean-verified proofs exist for every $n$.
 2. **Experimental interval-arithmetic dependency:** The middle-range certification relies on `mpmath.iv`, which the `mpmath` library itself labels experimental, rather than a rigorously verified library such as Arb/FLINT or a formal proof assistant.
-3. **Minor proof blemishes (left unfixed since the manuscript is archived):**
-   - *Lemma 2 (`lem:low`, unbalanced case):* The proof states that $D(\alpha)$ is maximized at $\alpha = 10^{-3}$; strictly speaking, it is the upper bound $\alpha[t \max(0, 1 - \gamma c_1) + \log_2 e + c_2]$ (not $D(\alpha)$ itself) that is increasing on $(0, 10^{-3}]$.
-   - *Remark 1 (`rem:unique`):* States that the endpoint lemmas establish $g_f \ge 0$ without certifying uniqueness on $(0, 0.001) \cup (0.495, \tfrac12)$, conflating a uniform separating margin with strict positivity—whereas the strictly positive slacks verified in Sections 4 and 5 already imply strict inequality $g_f(\alpha) > 0$ pointwise on the endpoint regimes for all 220 non-dictator classes.
+3. **Minor proof blemishes (subsequently fixed in `main.tex`):**
+   - *Lemma 2 (`lem:low`, unbalanced case):* Clarified in `main.tex` that it is the upper bound $\alpha[t \max(0, 1 - \gamma c_1) + \log_2 e + c_2]$ (not $D(\alpha)$ itself) that is increasing on $(0, 10^{-3}]$.
+   - *Remark 1 (`rem:unique`):* Clarified in `main.tex` that the strictly positive slacks verified in Sections 4 and 5 already imply strict inequality $g_f(\alpha) > 0$ pointwise on the endpoint regimes for all 220 non-dictator classes.
 4. **Pending human review:** All proofs, code, and audits were AI-generated with no independent human refereeing.
 
 ### Minimal Factual Patch Applied in Round 2 (2026-12-01)

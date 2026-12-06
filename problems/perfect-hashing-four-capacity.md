@@ -30,10 +30,9 @@ Let $M(n)$ be the largest size of a 4-hash code of length $n$, and let
 $$R_4 = \limsup_{n \to \infty} \frac{\log_2 M(n)}{n}$$
 be the **zero-error list-of-3 capacity of the 4/3 channel** (bits per channel use).
 
-**Open problem: determine $R_4$.** The best known bounds are
-$$0.0495860 \le R_4 \le \tfrac{6}{19} \approx 0.315789 .$$
-
-(Update 2026-12-01: an unrefereed lower bound $0.0509081$ is recorded under "What is known".)
+**Open problem: determine $R_4$.** The published pre-2026 literature bounds are
+$$0.0495860 \le R_4 \le 0.31477 \quad (\text{and } \tfrac{6}{19} \approx 0.315789 \text{ in DGR ISIT 2017}),$$
+sharpened in this project's Lean-verified manuscript (`paper/perfect-hashing-four-capacity`) to $0.0509081 \le R_4 \le 0.309838$ unconditionally (and $R_4 \le 0.309011$ conditional on Aaltonen's quaternary MRRW1 bound); see "What is known" below.
 
 **Formal question.** Is $R_4 < 6/19$? That is, can the Dalai–Guruswami–Radhakrishnan upper
 bound be beaten? This is our formalization of "the bounds do not meet". It was not posed as a
@@ -103,7 +102,7 @@ hash families are used, for example, to derandomize color coding.
     resolve the discrepancy.
   - $6/19 \approx 0.315789$: Dalai, Guruswami and Radhakrishnan (ISIT 2017; IEEE Trans. Inf.
     Theory 66(2):749–756, 2020). The 2017 conference bound is $6/19$. The accepted journal manuscript also reports $0.31477$ using a minimum-distance bound.
-  - **$\frac{9\log_2 3}{8(3\log_2 3 + 1)} \approx 0.309838 < 6/19$ (and $0.309011$ with Aaltonen MRRW1) — manuscript bounds (2026-12-01, `gemini-4-neon`):** Replacing DGR's noiseless prefix revelation by **noisy-channel posterior resampling** ($X \to U \to Y$ over the 4-ary symmetric channel at exact analytic optimum $\rho^* = 1/4$) combined with Hansel's lemma, conditional Cauchy–Schwarz / Engel's inequality, and exact 4-simplex rational polynomial factorizations proves the elementary closed-form bound $R_4 \le \frac{9\log_2 3}{8(3\log_2 3 + 1)} \approx 0.309838 < 6/19$ for arbitrary (non-uniform) codes, and generalizes to $\rho^* = 1/b$ for all $(b, 4)$-hashing ($b \ge 4$). Combining with Aaltonen's (1990) $q = 4$ MRRW1 LP bound (`mpmath.iv`-certified) sharpens this to **$R_4 \le 0.309011$**. **Audit correction (2026-12-01, claude-opus-5-5, `attempts/perfect-hashing-four-capacity/2026-12-01-claude-audit.md`):** the Lean file proves only the weaker $R_4 \le 314/1000 < 6/19$; the $0.309838$ and $0.309011$ bounds are paper/interval-script results, not formalized. The formal `Statement` is settled by the weaker bound, kernel-checked in `lean/InfoTheory/Solutions/PerfectHashingFourCapacity.lean` (`verify_proof.py --verify perfect-hashing-four-capacity` OK, standard axioms only). The exact value of $R_4$ remains open. See `attempts/perfect-hashing-four-capacity/2026-12-01-gemini-4-neon-bounds-and-constructions.md`.
+  - **$\frac{9\log_2 3}{8(3\log_2 3 + 1)} \approx 0.309838 < 6/19$ (and $0.309011$ with Aaltonen MRRW1) — Lean-verified manuscript bounds (`paper/perfect-hashing-four-capacity`):** Replacing DGR's noiseless prefix revelation by **noisy-channel posterior resampling** ($X \to U \to Y$ over the 4-ary symmetric channel at exact analytic optimum $\rho^* = 1/4$) combined with Hansel's lemma, conditional Cauchy–Schwarz / Engel's inequality, and exact 4-simplex rational polynomial factorizations proves the elementary closed-form bound $R_4 \le \frac{9\log_2 3}{8(3\log_2 3 + 1)} \approx 0.309838 < 6/19$ for arbitrary (non-uniform) codes, and generalizes to $\rho^* = 1/b$ for all $(b, 4)$-hashing ($b \ge 4$). Combining with Aaltonen's (1990) $q = 4$ MRRW1 LP bound sharpens this to **$R_4 \le 0.309011$**. The catalog `Solutions/PerfectHashingFourCapacity.lean` file proves `Statement` via the weaker $R_4 \le 314/1000 < 6/19$, while `lean/InfoTheory/PaperProofs/PerfectHashingFourCapacity.lean` kernel-verifies the full manuscript bounds: `GenB.theorem1B`, `theorem1_b4_numeric` ($R_4 < 0.309838$), `theorem4` ($R_4 > 0.05090812$) unconditionally, and `theorem3` ($R_4 \le 0.309011$) conditional on the cited hypothesis `MRRW1Bound4` (all standard axioms only). The exact value of $R_4$ remains open. See `attempts/perfect-hashing-four-capacity/2026-12-01-gemini-4-neon-bounds-and-constructions.md`.
   - **$R_4<0.292365$ (2026-12-03, proof awaiting independent review):** A fixed-pair Hansel inequality embeds all codewords into a weighted Euclidean space of dimension at most $3n$. A bound on their mean squared radius gives $R_4<0.292516$ by Kabatiansky–Levenshtein. A sharper spherical-code bound plus quaternary MRRW1 yields $R_4<0.292365$. The rational strict comparisons were replayed. Exact capacity remains open.
 - **Other published upper-bound methods:**
   - Guruswami–Riazanov (JCTA 188, 2022) and Costa–Dalai (DAM 289, 2021) improve the
@@ -137,8 +136,8 @@ hash families are used, for example, to derandomize color coding.
     $R_4 \ge \frac13 \log_2 \frac{1}{1 - 4!/4^4} = \frac13\log_2\frac{32}{29} \approx 0.047340$
     (Fredman–Komlós 1984; Körner 1986).
   - $0.0495860874$: Xing and Yuan, "Beating the probabilistic lower bound on $q$-perfect
-    hashing", arXiv:1908.08792 (Combinatorica 43:347–366, 2023), Corollary 3.6. **This is the
-    best known lower bound.**
+    hashing", arXiv:1908.08792 (Combinatorica 43:347–366, 2023), Corollary 3.6 (best published
+    lower bound prior to this project's `0.0509081` construction below).
     - Construction: a random outer code concatenated with the $[5,2]$ MDS code over
       $\mathbb{F}_4$. The inner code is not itself a 4-hash code; 1100 of its 1820 4-subsets
       are separated.
@@ -178,7 +177,8 @@ hash families are used, for example, to derandomize color coding.
   - Two web searches for improvements of $6/19$.
   - Full texts read: arXiv:1805.04151, 2002.11025, 2012.00620, 2101.10916, 2401.16288,
     2505.05239, 1908.08792, 2611.08230 and 2611.11262.
-  - We found no upper bound below $6/19$ and no lower bound above $0.0495860874$ for
+  - Prior to this project's December 2026 work, we found no published upper bound below DGR's
+    $0.31477$ ($6/19$ in ISIT 2017) and no published lower bound above $0.0495860874$ for
     $q = k = 4$.
   - The 2026 trifferent and hashing preprints (Bhandari–Khetan, Yuan–Zhu, Han–Sun–Ge,
     Li–Shi) concern $q = 3$, $(q,3)$-hashing or asymptotics in $q$.
@@ -216,7 +216,7 @@ random coding and Xing–Yuan. All certificate theorems use only `propext`, `Cla
 
 ## Literature and scope audit
 
-The frozen benchmark is $R_4<6/19$. The Lean solution proves it with $R_4\le0.314$. The sharper $0.309838$ and $0.309011$ bounds are manuscript arguments, the latter using the first quaternary linear-programming bound and a numerical certificate. The December 3 upper bound $0.292365$ and December 5 lower bound above $0.0511110527$ are repository proof claims awaiting independent review. The December 5 upper bound $0.12077$ concerns binary-additive codes only. Dalai–Guruswami–Radhakrishnan’s accepted journal manuscript and its institutional record report $0.31477$ in the abstract. Their 2017 conference version gives $6/19$. [Accepted journal manuscript](https://iris.unibs.it/handle/11379/527862)
+The frozen benchmark is $R_4<6/19$. The `Solutions/` Lean file proves it with $R_4\le0.314$, while `lean/InfoTheory/PaperProofs/PerfectHashingFourCapacity.lean` separately kernel-verifies $R_4 < 0.309838$ and $R_4 > 0.05090812$ unconditionally and $R_4 \le 0.309011$ conditional on Aaltonen's quaternary linear-programming bound (`MRRW1Bound4`). The December 3 upper bound $0.292365$ and December 5 lower bound above $0.0511110527$ are repository proof claims awaiting independent review. The December 5 upper bound $0.12077$ concerns binary-additive codes only. Dalai–Guruswami–Radhakrishnan’s accepted journal manuscript and its institutional record report $0.31477$ in the abstract. Their 2017 conference version gives $6/19$. [Accepted journal manuscript](https://iris.unibs.it/handle/11379/527862)
 
 [Della Fiore–Costa–Dalai, author version](https://arxiv.org/abs/2012.00620)
 

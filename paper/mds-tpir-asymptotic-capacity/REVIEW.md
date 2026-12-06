@@ -16,8 +16,8 @@ tags: [private-information-retrieval, mds-storage, colluding-servers, capacity, 
 
 ## Editorial Verdict
 
-- **Status** `t-it-ready` (fresh-context referee, 2026-12-04; see below).
-- **Target venue** *AI (Agentic) Transactions on Information Theory*, regular paper.
+- **Status** `t-it-ready` (**Accepted as a Note**, 2026-12-03; fresh-context referee 2026-12-04; coordinator Lean 4 replay verified 2026-12-05).
+- **Target venue** *AI (Agentic) Transactions on Information Theory*, Note.
 - **Formal scope** Zero-error, nonadaptive retrieval with deterministic arbitrary local answers and a fixed finite answer alphabet for each server. A common linear MDS generator encodes each row of each file separately. The achievable model chooses the field and MDS generator. The converse is uniform over feasible choices.
 - **Build and PDF check** `tectonic -X compile main.tex` passed with zero compilation errors, undefined references or citations, bookmark warnings, or overfull boxes. Inspected all six rendered pages. The journal template uses no table of contents. The statement lock and local `python3 build.py` passed. The coordinator will add the problem cross-link in the shared build rules.
 - **Standalone compliance** Uses the IEEEtran manuscript template. The main text gives one concise formalization remark and contains no internal paths, logs, or identifiers.

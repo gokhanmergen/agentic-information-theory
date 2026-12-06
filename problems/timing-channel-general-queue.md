@@ -1,7 +1,7 @@
 ---
 id: timing-channel-general-queue
 title: Feedback Capacity Gain of the General Single-Server Queue Timing Channel
-summary: Information can be sent through the timing of packets entering a queue. For non-exponential random service times, does feeding back departure times strictly increase capacity? This Anantharam–Verdú conjecture is proved for bounded service times and open for unbounded ones.
+summary: Information can be sent through the timing of packets entering a queue. For non-exponential random service times, does feeding back departure times strictly increase capacity? Proved for bounded service times and refuted for discontinuous shifted-exponential laws (Lean-verified); open for continuous positive unbounded densities.
 status: partially-solved
 category: channel-capacity
 posed_by: Venkat Anantharam and Sergio Verdú
@@ -44,7 +44,7 @@ For any non-exponential service time $S$ ($\cdot/G/1$ queue), however, the exact
 - **General upper and lower bounds (Anantharam–Verdú, 1996; Sundaresan–Verdú, 2000; Prabhakar–Gallager, 2003):** $C(f_S, \lambda) \ge \lambda \ln(\mu/\lambda)$ when $S$ has a log-concave / increasing-failure-rate density or via exponential-queue comparison; exact capacity without feedback remains unknown for virtually every non-exponential $f_S$.
 - **Sufficient conditions for feedback gain (Aptel–Tchamkerten, IEEE TIT 2020; ISIT 2018):** Introduced "weak feedback" (service start times) and gave sufficient conditions under which feedback strictly increases capacity.
 - **Bounded / finite-support service times (Sahasranand–Tchamkerten, 2024):** Proved the Anantharam–Verdú conjecture for **all** service-time distributions with bounded support (confirming $C(f_S, \lambda) < C_{\mathrm{fb}}(f_S, \lambda)$ whenever $\mathrm{supp}(f_S)$ is bounded).
-- **Unbounded non-exponential service times:** The conjecture remains open for general unbounded-support non-exponential service-time densities (e.g., Gamma, Weibull, log-normal, or mixtures of exponentials). A literature search on 2026-11-28 (arXiv listings and author pages, 2024–Nov 2026) found no result covering unbounded support.
+- **Unbounded continuous non-exponential service times:** While the shifted exponential (discontinuous at its support threshold) refutes the broad unbounded conjecture below, the conjecture remains open for general unbounded-support service-time densities that are continuous and strictly positive on $(0, \infty)$ (e.g., log-normal or general mixtures of exponentials). A literature search on 2026-11-28 (arXiv listings and author pages, 2024–Nov 2026) found no published result covering this continuous-density class.
 
 - **Frozen Lean statement disproved (2026-12-02).**
   If $S=c+S_0$, the epoch shifts $A_k=A'_k+(k-1)c$ and

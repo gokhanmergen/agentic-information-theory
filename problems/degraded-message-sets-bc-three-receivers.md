@@ -97,10 +97,11 @@ common and private messages, which is itself open.
   (arXiv:2011.04745) give a general rate-splitting, superposition and binning framework. For
   degraded and less-noisy orderings see Nair–Wang (2011). For three-receiver more-capable
   channels, superposition coding is not optimal for private messages (Nair–Xia 2012).
-- No paper we found (searches: Nair–El Gamal follow-ups, the Salman–Varanasi and
-  Romero–Varanasi frameworks, the 2024 quantum three-receiver papers) claims either a matching
-  converse for the inner bound above in general, or a channel where it is strictly beaten in
-  this configuration.
+- Prior to this project's Lean-verified disproof (`Solutions/DegradedMessageSetsBcThreeReceivers.lean`
+  and `PaperProofs/Dms3PublishedRegion.lean`), no external paper we found (searches: Nair–El Gamal
+  follow-ups, the Salman–Varanasi and Romero–Varanasi frameworks, the 2024 quantum three-receiver
+  papers) claimed either a matching converse for the inner bound above in general, or a channel
+  where it is strictly beaten in this configuration.
 
 ## Notes on the formalization (for expert review)
 

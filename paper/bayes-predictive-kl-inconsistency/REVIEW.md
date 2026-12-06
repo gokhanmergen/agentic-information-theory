@@ -60,15 +60,11 @@ The finite-size risk observation is also derived directly within the written pro
 
 ## Known Limitations
 
-The manuscript states an expected-risk theorem. It makes no claim about
-almost-sure convergence or convergence in probability of the random KL loss.
-The prior uses countably many components and places no atom at the true law.
+The formal Lean theorem states an expected-risk divergence result; Remark 1 (labelled not formally verified in the paper) additionally notes the per-history probability-of-large-loss failure of convergence in probability and almost-sure convergence. The prior uses countably many components and places no atom at the true law.
 
-## Concrete Next Steps
+## Concrete Next Steps (Round 1 — Completed in Round 2 below)
 
-A fresh-context referee should check the source dictionary and each step of the
-construction and record a second review round. The coordinator should replay the
-guard and the frozen disproof before assigning an acceptance status.
+The fresh-context referee pass (2026-12-04) and coordinator Lean 4 replay (2026-12-05) have both completed; accepted as a Note.
 
 ### Fresh-context referee (2026-12-04)
 

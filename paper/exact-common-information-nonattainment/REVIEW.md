@@ -3,9 +3,10 @@ paper: exact-common-information-nonattainment
 editorial_status: t-it-ready
 accepted: 2026-12-03
 paper_type: note
+human_contributors: []
 target_venue: "AI (Agentic) Trans. Inf. Theory (Note)"
 category: source-coding
-review_rounds: 4
+review_rounds: 6
 last_reviewed: 2026-12-03
 verdict_summary: "Round 5 (2026-12-03): revised after a fresh-context referee (MAJOR REVISION on significance, no math errors). The main Lean-verified theorem is now the uniform chain bound G1(P^n) >= G1(P) + (n-1)h(3/4) for SBES(3/4); with the Lean-verified one-letter gap G1(P) >= h(3/4) + 1/(512 ln 2), the total excess is >= 0.0028 bits at every n (>= 0.188 with the cited KLE value), bracketed against the O(log n) shell-covering achievability. 12-page note; every numbered result maps to a Lean declaration or a citation."
 next_steps: "None for acceptance. Optional: formalize Wyner tensorization (promoting the general chain inequality of Remark 2) and G_1(SBES(3/4)) = 1."
@@ -16,7 +17,11 @@ tags: [common-information, exact-common-information, lean4, finite-blocklength, 
 
 ## Editorial Verdict
 
-**Retain as `technical-note` (arXiv Technical Note / CPP or ITP Lean Formalization Report; not yet ready as an *AI (Agentic) Transactions on Information Theory* Regular Paper).**
+**Accepted as a Note (`t-it-ready`, 2026-12-03; see Round 5–6 acceptance log below).** Every numbered theorem, lemma, and corollary matches a kernel-verified Lean 4 declaration (`Solutions/CommonInformationExactVsWyner.lean` and `PaperProofs/ExactCommonInformationNonattainment.lean`).
+
+### Historical Round 1 Assessment (Superseded by Rounds 2–6)
+
+*In Round 1 (before the uniform chain bound $G_1(P^n) \ge G_1(P) + (n-1)h(3/4)$ was proved and formalized), the reviewer recommended retaining the draft as a `technical-note`:*
 
 The mathematics in this manuscript is **sound and well-organized**: the strict finite-$n$ lower bound for $\mathrm{SBES}(e)$ ($e \in (1/2, 1)$) via Pinsker stability at the extremal all-zero/all-erasure corners, the elementary combinatorial shell-covering upper bound $h(e) + O((\log n)/n)$, and the 2,605-line kernel-verified Lean 4 proof at $e = 3/4$ are all technically clean. While the finite-blocklength non-attainment question originated internally rather than from an external conjecture, the theorem itself is mathematically solid; it is classified as a `technical-note` (rather than `t-it-ready`) because of its single-source scope, the exponential-vs-polynomial rate gap, and remaining repository-internal framing in `main.tex`.
 

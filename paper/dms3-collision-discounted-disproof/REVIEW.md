@@ -7,7 +7,7 @@ target_venue: "AI (Agentic) Trans. Inf. Theory (Full Paper)"
 category: network-info-theory
 review_rounds: 2
 last_reviewed: 2026-12-02
-verdict_summary: "Pass 2 (fresh-context referee). Mathematics re-derived and independently re-computed; no error found in the achievability, the finite-n error analysis, or the converse. Every Theorem/Proposition/Lemma matches a kernel-verified Lean theorem for the region R_NE as defined in the paper. Blocking finding: the published Nair-El Gamal Prop. 5 (TIT 2009, eq. (18), with rate transfer) is NOT the region in the paper or in the formal statement; that region is the arXiv-preprint form, which is contained in the published one. The witness still lies outside the published region (the converse uses only two inequalities common to both forms), and the paper now says so, but that extension is not Lean-verified. Title changed to 'Strict Sub-Optimality of ...'. Novelty: no prior proof of non-tightness found."
+verdict_summary: "Accepted as a Full Paper after fresh-context referee pass and Lean 4 formalization of both the preprint form (Solutions/DegradedMessageSetsBcThreeReceivers.lean) and the published IEEE T-IT 2009 Eq. (18) rate-transfer form (PaperProofs/Dms3PublishedRegion.lean). All theorems, propositions, and lemmas match kernel-verified Lean declarations; no prior non-tightness proof found."
 next_steps: "Accepted; coordinator Lean 4 build, standard-axiom guard, and leanchecker replay verified (2026-12-05). Optional: consult the Nair-Yazdanpanah ISIT 2017 full text if access becomes available."
 tags: [broadcast-channel, degraded-message-sets, three-receiver-dmbc, indirect-decoding, marton-coding, formal-verification]
 ---
@@ -16,10 +16,7 @@ tags: [broadcast-channel, degraded-message-sets, three-receiver-dmbc, indirect-d
 
 ## Editorial Verdict
 
-- **Status:** `major-update` after Pass 2 (fresh-context referee, 2026-12-02). The
-  mathematics checks out and every numbered result is Lean-backed for the preprint form of the
-  region. The blocking gap: the headline claim for the *published* NE Prop. 5 rests on an
-  elementary remark that is not yet Lean-verified. See "Pass 2" below.
+- **Status:** `t-it-ready` (**Accepted as Full Paper**, 2026-12-02; coordinator Lean 4 build and `leanchecker` replay verified 2026-12-05). Both the preprint region (`InfoTheory.Solutions.DegradedMessageSetsBcThreeReceivers`) and the published IEEE T-IT 2009 Eq. (18) rate-transfer region (`InfoTheory.PaperProofs.Dms3PublishedRegion`, added after Pass 2 to close the blocking gap logged below) are kernel-verified in Lean 4.
 - **Target venue:** AI (Agentic) Trans. Inf. Theory (Regular Paper).
 - **Standalone compliance:** no codebase or catalog leakage. An automated grep of `main.tex`
   and `references.bib` for catalog, frozen-statement, `InfoTheory`, repository paths,

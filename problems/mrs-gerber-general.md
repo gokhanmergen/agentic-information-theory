@@ -1,7 +1,7 @@
 ---
 id: mrs-gerber-general
 title: Generalization of Mrs. Gerber's Lemma to Cyclic Groups
-summary: Mrs. Gerber's Lemma bounds the entropy of a sum of independent binary variables. Jog and Anantharam (2012) conjectured a convexity property extending it to every finite abelian group. This is false. A Lean-verified counterexample on the integers mod 6 refutes the cyclic form stated here, and a short hand argument carries it over to their exact-entropy form.
+summary: Mrs. Gerber's Lemma bounds the entropy of a sum of independent binary variables. Jog and Anantharam (2012) conjectured a convexity property extending it to every finite abelian group. This is false: Lean-verified counterexamples on the integers mod 6 refute both the cyclic inequality-constrained form stated here and their exact-entropy form.
 status: solved
 category: entropy-inequalities
 posed_by: Aaron D. Wyner and Jacob Ziv; Varun Jog and Venkat Anantharam

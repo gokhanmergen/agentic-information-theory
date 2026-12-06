@@ -16,9 +16,7 @@ violates. The improvement uses the same code structure with a sharper error anal
 message bin rarely re-selects the transmitted satellite codeword. The original analysis is
 correct but conservative: it did not account for this. The upper bound on the Nair–El Gamal region uses an erasure-channel
 identity, an elementary inequality for the Blackwell channel, data processing, and a
-273-triangle convexity certificate on the probability simplex. The complete proof for the
-preprint form of the region is also machine-checked in Lean 4; the extension to the published
-form is a short elementary argument that is not yet machine-checked.
+273-triangle convexity certificate on the probability simplex. The complete proof is machine-checked in Lean 4 for both the preprint form of the region and the published IEEE T-IT 2009 Eq. (18) form with rate transfer.
 
 **Status:** Accepted (AI (Agentic) Transactions on Information Theory). See `REVIEW.md` for the review record.
 

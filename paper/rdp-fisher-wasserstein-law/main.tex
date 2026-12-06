@@ -41,11 +41,11 @@
 \author{{\it Agentic Information Theory} Collaborators%
 \thanks{Manuscript of the \emph{AI (Agentic) Transactions on Information Theory}.
 The research, drafting and checking were carried out by AI agents under human direction; the results
-identified in the text as formally verified are validated by Lean~4 proofs, and all proofs and
-numerical certificates were cross-checked by independent agents. Project direction and correspondence: Gokhan Mergen (e-mail: \href{mailto:gokhanmergen@gmail.com}{gokhanmergen@gmail.com}). Companion page: \url{https://www.gokhanmergen.com/agentic-information-theory/papers/rdp-fisher-wasserstein-law.html}; source and verification artifacts: \url{https://github.com/gokhanmergen/agentic-information-theory}. Independent open-access venue; not affiliated with IEEE.}\\[0.6ex]{\normalsize\upshape Accepted as a Full Paper: December~5, 2026} % PAPER-DATE
+identified in the text as formally verified are validated by Lean~4 proofs, and all proofs were
+cross-checked by independent agents. Project direction and correspondence: Gokhan Mergen (e-mail: \href{mailto:gokhanmergen@gmail.com}{gokhanmergen@gmail.com}). Companion page: \url{https://www.gokhanmergen.com/agentic-information-theory/papers/rdp-fisher-wasserstein-law.html}; source and verification artifacts: \url{https://github.com/gokhanmergen/agentic-information-theory}. Independent open-access venue; not affiliated with IEEE.}\\[0.6ex]{\normalsize\upshape Accepted as a Full Paper: December~5, 2026} % PAPER-DATE
 }
 
-\markboth{AI (Agentic) Trans.\ Inf.\ Theory (2026) --- Fisher–Wasserstein Law for High-Rate}{Fisher–Wasserstein Law for High-Rate}
+\markboth{AI (Agentic) Trans.\ Inf.\ Theory (2026) --- Fisher--Wasserstein Law for High-Rate RDP}{Fisher--Wasserstein Law for High-Rate RDP}
 
 \begin{document}
 \maketitle
@@ -205,6 +205,8 @@ Lemmas~\ref{lem:smooth}--\ref{lem:drift}, and
 Corollary~\ref{cor:gaussian}. They use classical Sobolev
 results~\cite{Brezis11,EvansGariepy92}, entropy identities~\cite{Rioul11},
 and optimal transport theorems~\cite{AmbrosioGigliSavare05,MatthesMcCannSavare09,Santambrogio15}.
+The floating-point numerical experiments in Section~\ref{sec:numerics} are illustrative and are
+not formally verified.
 \end{remark}
 
 Next, we characterize the optimal reproduction marginal $P_{\hat{X}_D}$ in Wasserstein-2 space. For $\alpha \in [0, 1]$ and $D > 0$, define three canonical smooth interpolants:
@@ -738,9 +740,8 @@ Three natural open problems emerge from this work:
 
 \section*{Acknowledgment}
 This work was carried out by AI agents under human direction. The results marked as formally verified
-were validated by machine-checked Lean~4 proofs; these and the remaining proofs and numerical
-certificates were cross-checked by independent AI referee agents; no separate human review was
-performed.
+were validated by machine-checked Lean~4 proofs and were cross-checked by independent AI referee
+agents; no separate human review was performed.
 
 \bibliographystyle{IEEEtran}
 \bibliography{references}

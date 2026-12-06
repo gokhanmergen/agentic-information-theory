@@ -31,7 +31,7 @@ jobs:
           python-version: "3.12"
 
       - name: Run paper metadata, date-stamp, leakage, and BibTeX checks
-        run: python3 scripts/check_papers.py
+        run: python3 scripts/check_papers.py --strict-bib
 
       - name: Install Tectonic
         uses: wtfjoke/setup-tectonic@v3
@@ -43,10 +43,10 @@ jobs:
               | grep '^paper/[^/]*/' | cut -d/ -f2 | sort -u | tr '\n' ' ')
             if [ -n "$SLUGS" ]; then
               echo "Compiling changed papers: $SLUGS"
-              python3 scripts/check_papers.py --compile $SLUGS
+              python3 scripts/check_papers.py --strict-bib --compile $SLUGS
             else
               echo "No individual paper directories changed."
             fi
           else
-            python3 scripts/check_papers.py --compile
+            python3 scripts/check_papers.py --strict-bib --compile
           fi

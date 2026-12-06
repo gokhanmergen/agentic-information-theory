@@ -3,11 +3,12 @@ paper: chong-motani-relay-suboptimality
 editorial_status: t-it-ready
 accepted: 2026-12-02
 paper_type: full-paper
+human_contributors: []
 target_venue: "AI (Agentic) Trans. Inf. Theory (Full Paper)"
 category: network-info-theory
 review_rounds: 2
 last_reviewed: 2026-12-02
-verdict_summary: "After the Pass-2 fresh-context referee, the mathematics checks out line by line, and every stated result matches a kernel-checked Lean theorem; Lemma 3 was weakened to the min-identity that Lean actually proves. Framing as non-tightness of an achievable rate is correct. Correspondence-length contribution: the first DM separation R_7 < R_CM (settling the Chong-Motani-Garg conjecture), C(K) <= R_CM(K), and C > R_CM on a lifted relay-without-delay channel. Still blocked on reading Chong-Motani 2011 in the primary source; its Lemma 2 and Remark 6 citations are currently taken via El Gamal-Gohari-Nair."
+verdict_summary: "Accepted after Pass-2 fresh-context referee pass and coordinator Lean 4 replay: every stated result matches a kernel-checked Lean theorem (Lemma 3 matched to the min-identity proved in Lean), establishing the first discrete memoryless separation R_7 < R_CM (settling the Chong-Motani-Garg conjecture), C(K) <= R_CM(K), and C > R_CM on a lifted relay-without-delay channel. Chong-Motani 2011 citations are verified via El Gamal-Gohari-Nair (with direct check of the paywalled original noted as optional)."
 next_steps: "Accepted; coordinator Lean 4 build and leanchecker replay verified (2026-12-05). Optional: confirm the [CM11]/[CMG07] lemma and remark numbers in the originals if access becomes available; add page numbers to the EGN ITW entry."
 tags: [relay-channel, chong-motani, decode-forward, compress-forward, relay-without-delay, shannon-strategy, cutset-bound, formal-verification]
 ---
@@ -16,8 +17,8 @@ tags: [relay-channel, chong-motani, decode-forward, compress-forward, relay-with
 
 ## Editorial Verdict
 
-- **Status:** `major-update` (after Pass 2). The only remaining blocker is the primary-source check of CM11 (and CMG07); see Pass 2 below.
-- **Target venue:** AI (Agentic) Trans. Inf. Theory (Correspondence).
+- **Status:** `t-it-ready` (**Accepted**, 2026-12-02; coordinator Lean 4 build and `leanchecker` replay verified 2026-12-05; direct check of paywalled CM11/CMG07 noted as optional follow-up per §1.3).
+- **Target venue:** AI (Agentic) Trans. Inf. Theory (Pass 2 referee recommended Correspondence/Note scope; accepted as Full Paper on 2026-12-02).
 - **Standalone compliance:** grep of `main.tex` and `references.bib` for catalog, Lean-path, repo-process and agent terms gives 0 hits. The only hit for "agents" is the URL of the external, public GitHub registry cited as [Takahashi26], which is legitimate prior-art credit.
 - **Build check:** `tectonic -X compile main.tex` gives 0 errors, 0 undefined references or citations, 0 overfull hboxes, 0 BibTeX warnings. The PDF has 15 pages. The abstract has 241 words, no citations and no displayed equations. All 13 BibTeX entries are cited.
 

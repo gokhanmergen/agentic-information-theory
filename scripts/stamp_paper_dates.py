@@ -32,9 +32,12 @@ def frontmatter(path):
     meta = {}
     if m:
         for line in m.group(1).splitlines():
-            if ":" in line and not line.startswith(" "):
+            if ":" in line and not line.startswith(" ") and not line.strip().startswith("#"):
                 k, v = line.split(":", 1)
-                meta[k.strip()] = v.strip().strip('"').strip("'")
+                v = v.strip()
+                if not v.startswith(('"', "'")):
+                    v = re.sub(r"\s+#.*$", "", v).strip()
+                meta[k.strip()] = v.strip('"').strip("'")
     return meta
 
 
@@ -86,6 +89,7 @@ def main():
     compile_ = "--compile" in sys.argv
     check = "--check" in sys.argv
     stale = []
+    compile_failed = False
     for d in sorted((ROOT / "paper").iterdir()):
         tex_p, rev_p = d / "main.tex", d / "REVIEW.md"
         if not (tex_p.is_file() and rev_p.is_file()):
@@ -113,13 +117,16 @@ def main():
         if compile_:
             r = subprocess.run(["tectonic", "-X", "compile", "main.tex"], cwd=d, capture_output=True, text=True)
             bad = [l for l in (r.stdout + r.stderr).splitlines()
-                   if re.search(r"^error|undefined|Overfull", l, re.I)]
-            print(f"  compile: {'OK' if r.returncode == 0 and not bad else 'PROBLEMS'}")
+                   if re.search(r"^error|undefined|Overfull|hyperref.*Warning|Token not allowed", l, re.I)]
+            ok = r.returncode == 0 and not bad
+            if not ok:
+                compile_failed = True
+            print(f"  compile: {'OK' if ok else 'PROBLEMS'}")
             for l in bad[:5]:
                 print("   ", l)
             for junk in ("main.log", "main.aux", "main.blg", "main.out"):
                 (d / junk).unlink(missing_ok=True)
-    if check and stale:
+    if (check and stale) or compile_failed:
         sys.exit(1)
 
 

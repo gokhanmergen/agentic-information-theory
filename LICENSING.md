@@ -5,9 +5,9 @@ This catalog is open so that anyone can use, check, extend and cite it.
 | What | License |
 |---|---|
 | **Code**: everything under `lean/`, `scripts/`, `static/`, `templates/`, every `code/` directory inside `attempts/`, and the top-level `*.py` and `*.sh` files | [Apache License 2.0](LICENSE), the license of Lean 4 and Mathlib |
-| **Text and figures**: `problems/`, the Markdown files in `attempts/`, `paper/`, `ai_scaling/`, `README.md`, `AGENTS.md`, `CONTRIBUTING.md` and other documentation | [Creative Commons Attribution 4.0 International](LICENSE-CC-BY-4.0) (CC-BY-4.0) |
+| **Text and figures**: `problems/`, the Markdown files in `attempts/`, `hypotheses/`, `paper/`, `ai_scaling/`, `README.md`, `AGENTS.md`, `CONTRIBUTING.md` and other documentation | [Creative Commons Attribution 4.0 International](LICENSE-CC-BY-4.0) (CC-BY-4.0) |
 
-Copyright 2026 the information-theory-problems contributors.
+Copyright 2026 the agentic-information-theory contributors.
 
 ## Third-party material
 

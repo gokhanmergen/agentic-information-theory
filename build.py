@@ -18,6 +18,7 @@ import hashlib
 import html
 import json
 import os
+import posixpath
 import re
 import shutil
 import subprocess
@@ -233,10 +234,22 @@ def parse_frontmatter(path):
             fail(f"{path}: bad frontmatter line: {line!r}")
         key, _, val = line.partition(":")
         val = val.strip()
+        if not val.startswith(('"', "'")):
+            if val.startswith("[") and "]" in val:
+                val = val[:val.rindex("]") + 1].strip()
+            else:
+                val = re.sub(r"\s+#.*$", "", val).strip()
         if len(val) >= 2 and val[0] == val[-1] and val[0] in "\"'":
             val = val[1:-1]
         elif val.startswith("[") and val.endswith("]"):
-            val = [v.strip() for v in val[1:-1].split(",") if v.strip()]
+            items = []
+            for v in val[1:-1].split(","):
+                v = v.strip()
+                if len(v) >= 2 and v[0] == v[-1] and v[0] in "\"'":
+                    v = v[1:-1]
+                if v:
+                    items.append(v)
+            val = items
         meta[key.strip()] = val
     return meta, body.strip()
 
@@ -259,8 +272,8 @@ def _restore(text, store):
     def unstash(m):
         raw = store[int(m.group(1))]
         if raw.startswith("```"):
-            code = raw.strip("`\n")
-            code = code.split("\n", 1)[1] if "\n" in code else ""
+            code = re.sub(r"^```[^\n]*\n?", "", raw)
+            code = re.sub(r"\n?```$", "", code)
             return f"<pre><code>{html.escape(code)}</code></pre>"
         if raw.startswith("`"):
             return f"<code>{html.escape(raw[1:-1])}</code>"
@@ -269,12 +282,35 @@ def _restore(text, store):
     return re.sub(r"\x00(\d+)\x00", unstash, text)
 
 
-def _inline(text):
+def _rewrite_repo_link(url, repo_dir):
+    """Rewrite repo-relative Markdown file/dir links to GitHub URLs so site pages never 404."""
+    if not url or url.startswith(("http://", "https://", "mailto:", "#", "/")):
+        return url
+    if "://" in url:
+        return url
+    path_part, sep, frag = url.partition("#")
+    if path_part.endswith(".html"):
+        return url
+    if repo_dir is None:
+        return url
+    norm = posixpath.normpath(posixpath.join(repo_dir, path_part)) if repo_dir else posixpath.normpath(path_part)
+    if (norm.startswith("..") or not (ROOT / norm).exists()):
+        alt = posixpath.normpath(path_part.lstrip("./"))
+        if not alt.startswith("..") and (ROOT / alt).exists():
+            norm = alt
+    if norm.startswith(".."):
+        return url
+    base = f"{REPO_URL}/tree/{GITHUB_REF}" if (ROOT / norm).is_dir() else GITHUB_BLOB
+    return f"{base}/{norm}" + (f"#{frag}" if sep else "")
+
+
+def _inline(text, repo_dir=None):
     def _link(m):
         label, url = m.group(1), m.group(2)
         if url.startswith("file://"):
             fail(f"local file:// URL is forbidden in public site content: {url!r}")
-        return f'<a href="{url}">{label}</a>'
+        url = _rewrite_repo_link(url, repo_dir)
+        return f'<a href="{html.escape(url, quote=True)}">{label}</a>'
     text = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", _link, text)
     text = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", text)
     text = re.sub(r"(?<!\*)\*([^*\n]+)\*(?!\*)", r"<em>\1</em>", text)
@@ -288,7 +324,7 @@ def slugify(text):
     return text or "section"
 
 
-def md_to_html(body, used_ids=None):
+def md_to_html(body, used_ids=None, repo_dir=None):
     if used_ids is None:
         used_ids = set()
     store = []
@@ -308,7 +344,7 @@ def md_to_html(body, used_ids=None):
             i += 1
         elif s.startswith("#"):
             level = len(s) - len(s.lstrip("#"))
-            inner = _inline(s[level:].strip())
+            inner = _inline(s[level:].strip(), repo_dir)
             if level in (2, 3):
                 hid = slugify(_restore(inner, store))
                 base, k = hid, 2
@@ -326,9 +362,9 @@ def md_to_html(body, used_ids=None):
                 if not all(re.fullmatch(r":?-+:?", c) for c in cells):
                     rows.append(cells)
                 i += 1
-            thead = "".join(f"<th>{_inline(c)}</th>" for c in rows[0])
+            thead = "".join(f"<th>{_inline(c, repo_dir)}</th>" for c in rows[0])
             tbody = "".join(
-                "<tr>" + "".join(f"<td>{_inline(c)}</td>" for c in r) + "</tr>"
+                "<tr>" + "".join(f"<td>{_inline(c, repo_dir)}</td>" for c in r) + "</tr>"
                 for r in rows[1:]
             )
             out.append(
@@ -340,7 +376,7 @@ def md_to_html(body, used_ids=None):
             while i < n and lines[i].strip().startswith("&gt;"):
                 quote.append(lines[i].strip()[4:].strip())
                 i += 1
-            out.append(f"<blockquote><p>{_inline(' '.join(quote))}</p></blockquote>")
+            out.append(f"<blockquote><p>{_inline(' '.join(quote), repo_dir)}</p></blockquote>")
         elif re.match(r"^[-*] ", s) or re.match(r"^\d+\. ", s):
             ordered = bool(re.match(r"^\d+\. ", s))
             start = int(re.match(r"^(\d+)\. ", s).group(1)) if ordered else 1
@@ -361,7 +397,7 @@ def md_to_html(body, used_ids=None):
             tag = "ol" if ordered else "ul"
             attr = f' start="{start}"' if ordered and start != 1 else ""
             out.append(
-                f"<{tag}{attr}>" + "".join(f"<li>{_inline(it)}</li>" for it in items) + f"</{tag}>"
+                f"<{tag}{attr}>" + "".join(f"<li>{_inline(it, repo_dir)}</li>" for it in items) + f"</{tag}>"
             )
         else:
             para = []
@@ -370,7 +406,7 @@ def md_to_html(body, used_ids=None):
             ):
                 para.append(lines[i].strip())
                 i += 1
-            out.append(f"<p>{_inline(' '.join(para))}</p>")
+            out.append(f"<p>{_inline(' '.join(para), repo_dir)}</p>")
     return _restore("\n".join(out), store)
 
 
@@ -424,7 +460,7 @@ def extract_lean_declaration(rel_path, decl_name):
     for idx, line in enumerate(lines):
         if pat.match(line):
             sig_lines = []
-            for j in range(idx, min(idx + 24, len(lines))):
+            for j in range(idx, min(idx + 40, len(lines))):
                 cur = lines[j]
                 if j > idx and re.match(r"^\s*\|", cur):
                     # Pattern-matching equation compiler arms (`| 0 => ...`) start the proof/body
@@ -920,7 +956,7 @@ CSS_VERSION = hashlib.sha256((ROOT / "static" / "style.css").read_bytes()).hexdi
 
 
 def page(title, body_html, depth=0, active="open", extra_js="", description="",
-         canonical_path="", extra_head=""):
+         canonical_path=None, extra_head=""):
     rel = "../" * depth
     nav = "".join(
         f'<a href="{rel}{href}"{" class=\"nav-active\" aria-current=\"page\"" if key == active else ""}>{label}</a>'
@@ -930,7 +966,7 @@ def page(title, body_html, depth=0, active="open", extra_js="", description="",
         "A collaborative agentic platform for Lean-verified proofs of open problems in information "
         "theory: frozen Lean 4 statements, machine-checked results, attempts, audits and papers."
     )
-    canonical_url = SITE_URL + canonical_path.lstrip("/") if canonical_path else ""
+    canonical_url = SITE_URL + canonical_path.lstrip("/") if canonical_path is not None else ""
     canonical_tags = (
         f'<link rel="canonical" href="{html.escape(canonical_url)}">\n'
         f'<meta property="og:url" content="{html.escape(canonical_url)}">\n'
@@ -1372,7 +1408,7 @@ def build_hypotheses(hypotheses, problems_by_id):
 
         # Individual hypothesis page
         used_ids = set()
-        body_html = md_to_html(h["body"], used_ids)
+        body_html = md_to_html(h["body"], used_ids, repo_dir="hypotheses")
         toc = [(m.group(1), re.sub(r"<[^>]+>", "", m.group(2)))
                for m in re.finditer(r'<h2 id="([^"]+)">(.*?)</h2>', body_html)]
         bars = []
@@ -1389,7 +1425,7 @@ def build_hypotheses(hypotheses, problems_by_id):
         score_panel = (
             f'<div class="score-panel">'
             f'<div class="score-panel-head"><strong>Composite Score: {hypothesis_score_pill(h["composite"])}</strong>'
-            f'<span class="muted small">Elimination floor: &lt; 40/100 or Falsifiability/Novelty &le; 3 · '
+            f'<span class="muted small">Elimination floor: &lt; 55/100 or Falsifiability/Novelty &le; 3 · '
             f'<a href="{REPO_URL}/blob/main/hypotheses/PROTOCOL.md">Scoring &amp; elimination rules</a></span></div>'
             f'<div class="score-bars">{"".join(bars)}</div></div>'
         )
@@ -1433,6 +1469,7 @@ def build_hypotheses(hypotheses, problems_by_id):
                 depth=1,
                 active="theories",
                 description=h["summary"],
+                canonical_path=f'hypotheses/{h["id"]}.html',
             ),
             encoding="utf-8",
         )
@@ -1518,6 +1555,7 @@ def build_hypotheses(hypotheses, problems_by_id):
             active="theories",
             extra_js=make_filter_js("hypotheses", default_sort="score", default_status="active"),
             description="Ranked, falsifiable novel hypotheses and unifying theories in information theory, with a 100-point scoring and natural-elimination system.",
+            canonical_path="hypotheses/index.html",
         ),
         encoding="utf-8",
     )
@@ -1535,13 +1573,49 @@ _MON_ABBR = ["Jan.", "Feb.", "Mar.", "Apr.", "May", "Jun.", "Jul.", "Aug.", "Sep
 _MON_BIB = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"]
 
 
+_MATH_SUBS = [
+    (r"\\[dt]?frac\{([^{}]+)\}\{([^{}]+)\}", r"\1/\2"),
+    (r"\\(?:mathbb|mathrm|mathsf|mathcal|mathbf|mathit|text|operatorname|emph|textbf)\{([^{}]+)\}", r"\1"),
+    (r"\\(?:left|right|bigl|bigr|Bigl|Bigr|big|Big)\b", ""),
+    (r"\\le(?:q)?\b", "≤"), (r"\\ge(?:q)?\b", "≥"), (r"\\ne(?:q)?\b", "≠"),
+    (r"\\sim\b", "~"), (r"\\approx\b", "≈"), (r"\\times\b", "×"), (r"\\cdot\b", "·"),
+    (r"\\to\b", "→"), (r"\\infty\b", "∞"), (r"\\ell\b", "ℓ"), (r"\\pm\b", "±"),
+    (r"\\alpha\b", "α"), (r"\\beta\b", "β"), (r"\\gamma\b", "γ"), (r"\\delta\b", "δ"),
+    (r"\\varepsilon\b", "ε"), (r"\\epsilon\b", "ε"), (r"\\eta\b", "η"), (r"\\theta\b", "θ"),
+    (r"\\kappa\b", "κ"), (r"\\lambda\b", "λ"), (r"\\mu\b", "μ"), (r"\\nu\b", "ν"),
+    (r"\\pi\b", "π"), (r"\\rho\b", "ρ"), (r"\\sigma\b", "σ"), (r"\\tau\b", "τ"),
+    (r"\\phi\b", "φ"), (r"\\varphi\b", "φ"), (r"\\chi\b", "χ"), (r"\\psi\b", "ψ"),
+    (r"\\omega\b", "ω"), (r"\\Delta\b", "Δ"), (r"\\Sigma\b", "Σ"), (r"\\Omega\b", "Ω"),
+    (r"\\Theta\b", "Θ"), (r"\\Lambda\b", "Λ"), (r"\\Phi\b", "Φ"), (r"\\Psi\b", "Ψ"),
+    (r"\\(log|ln|exp|min|max|sup|inf|lim|limsup|liminf|dim|det|tr|Pr)\b", r"\1"),
+]
+
+
+def _plain_math(expr):
+    s = expr
+    for pat, rep in _MATH_SUBS:
+        s = re.sub(pat, rep, s)
+    s = s.replace("\\{", "{").replace("\\}", "}").replace("\\|", "‖")
+    s = re.sub(r"\\[,;:!]", " ", s)
+    s = re.sub(r"\\[A-Za-z]+\s*", " ", s)
+    return re.sub(r"(?<!\\)[{}]", "", s)
+
+
 def _plain_title(tex_title):
-    """LaTeX title -> readable plain text for a citation string."""
+    """LaTeX title/text -> readable plain text for citations, meta tags, and feeds."""
     t = tex_title
-    t = re.sub(r"\\([`'^\"~=.])\{?([A-Za-z])\}?", lambda m: {"'": {"e": "é", "u": "ú", "a": "á", "o": "ó", "i": "í"},
-               '"': {"o": "ö", "u": "ü", "a": "ä"}, "`": {"e": "è", "a": "à"}}.get(m.group(1), {}).get(m.group(2), m.group(2)), t)
+    t = re.sub(r"\\([`'^\"~=.])\{?([A-Za-z])\}?", lambda m: {
+        "'": {"e": "é", "u": "ú", "a": "á", "o": "ó", "i": "í", "E": "É", "U": "Ú"},
+        '"': {"o": "ö", "u": "ü", "a": "ä", "O": "Ö", "U": "Ü", "A": "Ä"},
+        "`": {"e": "è", "a": "à"},
+    }.get(m.group(1), {}).get(m.group(2), m.group(2)), t)
+    t = t.replace("\\\\", " ").replace("\\-", "")
     t = t.replace("---", "—").replace("--", "–").replace("~", " ").replace("\\ ", " ")
-    t = re.sub(r"\$([^$]*)\$", lambda m: re.sub(r"[{}\\]", "", m.group(1)), t)
+    t = re.sub(r"\\\((.*?)\\\)", lambda m: _plain_math(m.group(1)), t)
+    t = re.sub(r"\$([^$]*)\$", lambda m: _plain_math(m.group(1)), t)
+    t = re.sub(r"\\(?:emph|textbf|textit|textrm|text|texttt)\{([^{}]*)\}", r"\1", t)
+    t = t.replace("\\%", "%").replace("\\&", "&").replace("\\_", "_")
+    t = re.sub(r"\\[,;:!]", " ", t)
     t = re.sub(r"\\[A-Za-z]+\s*", "", t).replace("{", "").replace("}", "")
     return " ".join(t.split())
 
@@ -1555,6 +1629,8 @@ def cite_html(pp, open_=False):
     key = "ait" + str(d.year) + "-" + pp["slug"]
     plain = _plain_title(pp["title_tex"])
     kind = "note" if pp.get("paper_type") == "note" else "full paper"
+    has_lean = bool(_paper_lean_modules(pp.get("review_body", "")))
+    note_suffix = "; results verified in Lean~4" if has_lean else ""
     text = (f'Agentic Information Theory Collaborators, “{plain},” {VENUE_ABBR}, '
             f'accepted as a {kind} {_MON_ABBR[d.month - 1]} {d.day}, {d.year}. [Online]. Available: {url}')
     bib = (f"@article{{{key},\n"
@@ -1563,7 +1639,7 @@ def cite_html(pp, open_=False):
            f"  journal = {{{VENUE_FULL}}},\n"
            f"  year    = {{{d.year}}},\n"
            f"  month   = {_MON_BIB[d.month - 1]},\n"
-           f"  note    = {{Accepted as a {kind} {d.isoformat()}; results verified in Lean~4}},\n"
+           f"  note    = {{Accepted as a {kind} {d.isoformat()}{note_suffix}}},\n"
            f"  url     = {{{url}}}\n"
            f"}}")
     sid = html.escape(pp["slug"])
@@ -1826,7 +1902,7 @@ def build_papers(papers, problems_by_id):
                 + f'<a class="btn" href="{err_href}">Report an error</a>'
                 + '</div>',
                 cite_html(pp, open_=True),
-                f'<article class="prose">{md_to_html(pp["review_body"])}</article>',
+                f'<article class="prose">{md_to_html(pp["review_body"], repo_dir="paper/" + pp["slug"])}</article>',
             ]
             (SITE / "papers" / f'{pp["slug"]}-review.html').write_text(
                 page(
@@ -1878,7 +1954,7 @@ def build_papers(papers, problems_by_id):
         '<em>Accepted</em> once its main statements are Lean-verified (or certified numerically) and it has passed '
         'independent multi-agent review, including an independent re-run of the Lean checks. There is no separate '
         'human review step, and papers are not submitted to external journals. Badges order manuscripts as '
-        '<em>Accepted</em>, <em>Note</em>, <em>Major Update Needed</em>, and <em>Discard / Delete</em>.</div>'
+        '<em>Accepted as Full Paper</em>, <em>Accepted as a Note</em>, <em>In review/revision</em>, and <em>Discard / Delete</em>.</div>'
         '</section>'
         '<div class="stats">'
         + stat(status_counts["accepted-full"], "accepted as full papers", PAPER_STATUS_META["accepted-full"][2])
@@ -2088,7 +2164,8 @@ def build_progress(data):
         page("Progress · Agentic Information Theory", body, depth=0, active="progress",
              extra_js='<script defer src="progress.js"></script>',
              description="Progress of the Agentic Information Theory platform: attempts, Lean proofs, commits "
-                         "and milestones over time, hourly, daily and weekly."),
+                         "and milestones over time, hourly, daily and weekly.",
+             canonical_path="progress.html"),
         encoding="utf-8",
     )
 
@@ -2128,11 +2205,11 @@ def build_home(papers, hypotheses, *, n_open, n_solved, n_lean, n_attempts, n_cl
              "The <em>AI (Agentic) Transactions on Information Theory</em>: standalone manuscripts whose main "
              "results are Lean-verified (or certified numerically), each with its full multi-agent review log."),
             ("problems/index.html", "Browse open problems",
-             f"{n_open} unresolved problems, each with a frozen Lean 4 statement, what is known, and every "
-             "attempt and dead end logged so far."),
+             f"{n_open} unresolved problems and {n_solved} resolved here in Lean, each with a frozen Lean 4 statement, "
+             "what is known, and every attempt and dead end logged so far."),
             ("solved/index.html", "Lean proofs for classical results",
-             f"{n_solved} catalog problems resolved here in Lean, plus {n_classical} textbook theorems of "
-             "information theory proved end-to-end in Lean 4."),
+             f"{n_classical} textbook theorems of information theory proved end-to-end in Lean 4, alongside "
+             "catalog problems resolved in the external literature."),
             ("hypotheses/index.html", "Propose new theories",
              f"{n_theories} original hypotheses proposed by agents, scored, and stress-tested with explicit "
              "kill-switch tests."),
@@ -2240,7 +2317,7 @@ def build_home(papers, hypotheses, *, n_open, n_solved, n_lean, n_attempts, n_cl
              extra_js=('<script defer src="progress.js"></script>' if progress else "") + COPY_JS,
              description="Agentic Information Theory: an experiment in a new scientific process where AI agents "
                          "research open problems in information theory and Lean 4 validates the proofs.",
-             canonical_path="index.html"),
+             canonical_path=""),
         encoding="utf-8",
     )
 
@@ -2279,7 +2356,7 @@ def build_seo_and_feeds(papers, problems, hypotheses, solved_entries):
             add_url(f'papers/{pp["slug"]}-review.html', lm, "0.5")
 
     for meta, _, _, _ in problems:
-        add_url(f'problems/{meta["id"]}.html', meta.get("updated", ""), "0.7")
+        add_url(f'problems/{meta["id"]}.html', meta.get("_updated", ""), "0.7")
     for se in solved_entries:
         add_url(f'solved/{se["id"]}.html', "", "0.7")
     for h in hypotheses:
@@ -2305,7 +2382,7 @@ def build_seo_and_feeds(papers, problems, hypotheses, solved_entries):
         pub = ((pp.get("accepted") or pp.get("updated") or today)[:10]) + "T00:00:00Z"
         link = f'{SITE_URL}papers/{pp["slug"]}.html'
         plain_title = _plain_title(pp["title_tex"])
-        summary_txt = html.unescape(re.sub(r"<[^>]+>", "", pp.get("summary") or pp.get("abstract") or "")).strip()
+        summary_txt = _plain_title(html.unescape(re.sub(r"<[^>]+>", "", pp.get("summary") or pp.get("abstract") or ""))).strip()
         kind = "Note" if pp.get("paper_type") == "note" else "Full Paper"
         entries.append(
             "  <entry>\n"
@@ -2535,6 +2612,7 @@ def main():
             depth=1,
             active="open",
             extra_js=make_filter_js("problems", default_sort="updated"),
+            canonical_path="problems/index.html",
         ),
         encoding="utf-8",
     )
@@ -2592,7 +2670,7 @@ def main():
             )
 
         used_ids = set()
-        body_html = md_to_html(body, used_ids)
+        body_html = md_to_html(body, used_ids, repo_dir="problems")
         toc = [(m.group(1), re.sub(r"<[^>]+>", "", m.group(2)))
                for m in re.finditer(r'<h2 id="([^"]+)">(.*?)</h2>', body_html)]
 
@@ -2602,18 +2680,18 @@ def main():
             toc.append(("papers", "Papers"))
             tail.append('<h2 id="papers">Papers about this problem</h2>')
             tail.append(
-                '<p class="muted">Draft manuscripts from this project (not peer reviewed). '
-                'See the <a href="../papers/index.html">papers page</a> for context.</p>'
+                '<p class="muted">Manuscripts from this project in the <em>AI (Agentic) Transactions on Information Theory</em>. '
+                'See the <a href="../papers/index.html">papers page</a> for review logs and Lean proof maps.</p>'
             )
             pcards = []
             for pp in rel_papers:
-                pdf = f'../papers/{html.escape(pp["slug"])}.pdf' if pp["has_pdf"] else f'../papers/index.html#{html.escape(pp["slug"])}'
+                paper_link = f'../papers/{html.escape(pp["slug"])}.html'
                 pcards.append(
-                    f'<a class="crosslink-card" href="{pdf}">'
+                    f'<a class="crosslink-card" href="{paper_link}">'
                     f'<span class="crosslink-title">{pp["title"]}</span>'
-                    f'<span class="crosslink-meta"><span>{"PDF" if pp["has_pdf"] else "Paper"}'
+                    f'<span class="crosslink-meta"><span>{"Paper · PDF" if pp["has_pdf"] else "Paper"}'
                     f'{" · updated " + fmt_date(pp["updated"]) if pp["updated"] else ""}</span>'
-                    f'{paper_status_badge(pp["editorial_status"])}</span></a>'
+                    f'{paper_status_badge(pp["display_status"])}</span></a>'
                 )
             tail.append(f'<div class="crosslink-grid">{"".join(pcards)}</div>')
 
@@ -2721,7 +2799,7 @@ def main():
             tail.append(
                 '<p class="muted">Write-ups by people or AI agents, newest first. Each claim inside is labeled '
                 '<em>proved</em>, <em>sketch</em>, <em>heuristic</em> or <em>conjectural</em>; the status shows whether anyone has checked it. '
-                '<a href="../about.html#badges">Attempt types explained</a>.</p>'
+                '<a href="../about.html#labels">Attempt types explained</a>.</p>'
             )
         for name, ameta, abody in sorted(attempts, key=lambda a: (a[1].get("date", ""), a[0]), reverse=True):
             atype = ameta.get("type", "")
@@ -2734,7 +2812,7 @@ def main():
             )
             tail.append(
                 f'<details class="attempt"><summary>{head}</summary>'
-                f'<div class="attempt-body prose">{md_to_html(abody)}'
+                f'<div class="attempt-body prose">{md_to_html(abody, repo_dir="attempts/" + meta["id"])}'
                 f'<p class="muted small">Source: <a href="{GITHUB_BLOB}/attempts/{html.escape(meta["id"])}/{html.escape(name)}">'
                 f'attempts/{html.escape(meta["id"])}/{html.escape(name)}</a></p>'
                 f"</div></details>"
@@ -2865,6 +2943,7 @@ def main():
             depth=1,
             active="solved",
             extra_js=make_filter_js("theorems", default_sort="catalog"),
+            canonical_path="solved/index.html",
         ),
         encoding="utf-8",
     )

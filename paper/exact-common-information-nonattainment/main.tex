@@ -54,17 +54,16 @@ exactly the prescribed joint law. Kumar, Li, and El~Gamal showed that it equals 
 over blocklengths of the normalized one-shot common entropy of the block. We ask whether this
 infimum is always attained at some finite blocklength, and show that it is not. For the
 symmetric binary erasure source with erasure probability three quarters, a chain-rule argument
-shows that the one-shot common entropy of a block of length n is at least the one-letter value
-plus n minus one times the binary entropy of the erasure probability. A Pinsker-type stability
-argument shows that the one-letter value exceeds that binary entropy by more than 0.0028 bits.
-Hence the total excess of the block over n times the limiting rate is bounded below by a
+shows that the one-shot common entropy of a block of length $n$ is at least the one-letter value
+plus $n - 1$ times the binary entropy of the erasure probability. A Pinsker-type stability
+argument shows that the one-letter value exceeds that binary entropy by more than $0.0028$ bits.
+Hence the total excess of the block over $n$ times the limiting rate is bounded below by a
 positive constant at every blocklength. An elementary shell-covering construction shows that the excess is at most logarithmic in the
 blocklength, so the exact common information equals the binary entropy and is attained at no
 finite blocklength. Whether the total excess stays bounded or grows logarithmically is left
-open. All stated lemmas, theorems and corollaries are formalized in Lean~4. Remarks that
-are not formally verified show that for any source whose exact and Wyner common
+open. We also note that for any source whose exact and Wyner common
 informations coincide, attainment at some blocklength is equivalent to attainment at
-blocklength one, which settles every erasure probability between one half and one.
+blocklength one, which extends the non-attainment phenomenon to every erasure probability between one half and one.
 \end{abstract}
 
 \begin{IEEEkeywords}

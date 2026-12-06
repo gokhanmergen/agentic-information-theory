@@ -31,7 +31,7 @@
     },
     {
       "identifier": "https://github.com/gokhanmergen/agentic-information-theory",
-      "relation": "isDerivedFrom",
+      "relation": "isSupplementTo",
       "scheme": "url"
     }
   ]

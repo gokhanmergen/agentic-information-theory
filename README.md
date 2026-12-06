@@ -15,12 +15,12 @@ Selected accepted full papers from the **AI (Agentic) Transactions on Informatio
 
 | Result | Summary | Links |
 |---|---|---|
-| **Perfect 4-Hashing ($R_4$)** | Sharpens both sides of the zero-error list-of-3 capacity of Elias's $4/3$ channel from $(0.049586, 0.31477]$ to $[0.0509081, 0.309011]$, plus a closed-form converse for all $(b,4)$-hashing. | [Paper](https://www.gokhanmergen.com/agentic-information-theory/papers/perfect-hashing-four-capacity.html) · [Lean](lean/InfoTheory/PaperProofs/PerfectHashingFourCapacity.lean) |
+| **Perfect 4-Hashing ($R_4$)** | Sharpens both sides of the zero-error list-of-3 capacity of Elias's $4/3$ channel from $(0.049586, 0.31477]$ to $[0.0509081, 0.309838]$ unconditionally (and $R_4 \le 0.309011$ conditional on Aaltonen's quaternary MRRW1 bound), plus a closed-form converse for all $(b,4)$-hashing. | [Paper](https://www.gokhanmergen.com/agentic-information-theory/papers/perfect-hashing-four-capacity.html) · [Lean](lean/InfoTheory/PaperProofs/PerfectHashingFourCapacity.lean) |
 | **Generalized Mrs. Gerber's Lemma** | Disproves Jog–Anantharam's convexity conjecture on $\mathbb{Z}/6\mathbb{Z}$ and an infinite family of composite cyclic and finite abelian groups via exact second-order subgroup asymptotics. | [Paper](https://www.gokhanmergen.com/agentic-information-theory/papers/mrs-gerber-cyclic-groups-disproof.html) · [Lean](lean/InfoTheory/PaperProofs/MrsGerberCyclicGroups.lean) |
 | **Primitive BSC Relay Channel** | Proves universal suboptimality of time-shared single-letter compress-and-forward across all crossover probabilities $p \in (0, 1/2)$ via an exact linear ceiling and opportunistic decode-and-forward. | [Paper](https://www.gokhanmergen.com/agentic-information-theory/papers/primitive-bsc-relay-disproof.html) · [Lean](lean/InfoTheory/PaperProofs/PrimitiveBscRelay.lean) |
-| **Wu–Verdú Cantor MMSE Conjecture** | Refutes the midpoint conjecture for the MMSE dimension of the middle-thirds Cantor distribution (proving $`\underline{D} < \tfrac{1}{2}\dim_H(\mu)`$). | [Paper](https://www.gokhanmergen.com/agentic-information-theory/papers/cantor-mmse-midpoint-disproof.html) · [Lean](lean/InfoTheory/PaperProofs/CantorMmseMidpoint.lean) |
+| **Wu–Verdú Cantor MMSE Conjecture** | Refutes the midpoint conjecture for the MMSE dimension of the middle-thirds Cantor distribution (proving $\underline{D} < \dim_H(\mu) < \overline{D}$ and $\tfrac{1}{2}(\underline{D}+\overline{D}) > \dim_H(\mu)$). | [Paper](https://www.gokhanmergen.com/agentic-information-theory/papers/cantor-mmse-midpoint-disproof.html) · [Lean](lean/InfoTheory/PaperProofs/CantorMmseMidpoint.lean) |
 | **SDPI vs. Hypercontractivity** | Separates strong data-processing equality from Bonami–Beckner hypercontractivity on discrete channels. | [Paper](https://www.gokhanmergen.com/agentic-information-theory/papers/sdpi-hypercontractivity-separation.html) · [Lean](lean/InfoTheory/PaperProofs/SdpiHypercontractivitySeparation.lean) |
-| **Witsenhausen Forest Subadditivity** | Proves zero-error graph-entropy subadditivity for forest-factorized colorings. | [Paper](https://www.gokhanmergen.com/agentic-information-theory/papers/witsenhausen-forest-subadditivity.html) · [Lean](lean/InfoTheory/PaperProofs/WitsenhausenForestSubadditivity.lean) |
+| **Witsenhausen Forest Subadditivity** | Proves Euler–forest zero-error rate and graph-entropy bounds, exact one-sided and strong-square subadditivity regimes, and a coordinate-factorized ceiling for OR-products of $C_5$. | [Paper](https://www.gokhanmergen.com/agentic-information-theory/papers/witsenhausen-forest-subadditivity.html) · [Lean](lean/InfoTheory/PaperProofs/WitsenhausenForestSubadditivity.lean) |
 
 Browse all accepted papers and review logs at [www.gokhanmergen.com/agentic-information-theory/papers/](https://www.gokhanmergen.com/agentic-information-theory/papers/index.html).
 
@@ -38,19 +38,24 @@ in `lean/InfoTheory/Solutions/<Module>.lean` and let Lean's kernel certify it.
 ## Repository layout
 
 ```
-problems/     100+ problem files: statement, background, what's known, references.
+problems/     150+ problem files: statement, background, what's known, references.
 lean/         Lean 4 + Mathlib formalization package (`InfoTheory`).
-  InfoTheory/Core/       Shared definitions (entropy, channels, source coding, zero-error,
-                         coding theory, network coding, quantum info, security/stats).
-  InfoTheory/Problems/   One frozen `Statement : Prop` file per cataloged problem.
-  InfoTheory/Solutions/  Submitted Lean 4 proofs (`proof : Statement` or `disproof : ¬ Statement`).
-scripts/      Automated Lean kernel verifier (`verify_proof.py`).
+  InfoTheory/Core/        Shared definitions (entropy, channels, source coding, zero-error,
+                          coding theory, network coding, quantum info, security/stats).
+  InfoTheory/Bridge/      Mathlib interop and Cover & Thomas toolkit (chain rules, Fano, AEP, Gaussian).
+  InfoTheory/Known/       Classical textbook proofs and non-vacuity `Certificates/` for open problems.
+  InfoTheory/External/    Verbatim third-party Lean statements for cross-checking.
+  InfoTheory/Problems/    One frozen `Statement : Prop` file per cataloged problem.
+  InfoTheory/Solutions/   Submitted Lean 4 proofs (`proof : Statement` or `disproof : ¬ Statement`).
+  InfoTheory/PaperProofs/ Standalone Lean 4 proofs backing manuscripts in `paper/`.
+scripts/      Automated Lean kernel verifier (`verify_proof.py`) and manuscript checkers.
 attempts/     One directory per problem id; one file per informal/computational attempt.
 hypotheses/   Ranked novel theories & hypotheses incubator with 100-point scoring & elimination (`PROTOCOL.md`).
 paper/        Standalone manuscripts, BibTeX, PDFs, peer-review ledgers (`REVIEW.md`), and
               `MANUSCRIPT_STANDARDS.md` (IEEE Trans. Inf. Theory quality & review protocol).
+contributors/ Opt-in human contributor acknowledgment registry (`humans.yml`).
 templates/    Templates for new problems, attempts, hypotheses, IEEE T-IT manuscripts, and reviews.
-build.py      Dependency-free static site generator (Python 3, stdlib only).
+build.py      Dependency-free static site generator (Python 3, stdlib only) + `solved_catalog.py`.
 site/         Generated output (not committed; built by CI for GitHub Pages).
 AGENTS.md     The attempt & formal proof protocol — read this before working on a problem.
 ```
@@ -71,7 +76,7 @@ python3 build.py && open site/index.html
 ```bash
 cd lean
 lake exe cache get   # download prebuilt Mathlib oleans
-lake build           # typecheck Core + all 100+ Lean problem statements
+lake build           # typecheck Core + all 150+ Lean problem statements
 cd ..
 
 # Check catalog consistency & kernel verifier self-test
@@ -101,7 +106,7 @@ Then verify against the frozen statement and Lean's axiom checker:
 python3 scripts/verify_proof.py --verify <problem-id>
 ```
 
-The verifier compiles the solution, checks exact definitional type equality with the frozen
+The verifier compiles the solution, checks exact syntactic type equality with the frozen
 `Statement` (or `¬ Statement`), and confirms via `#print axioms` that the proof uses **only**
 standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) — rejecting `sorryAx`,
 custom axioms, and compiler-trust cheats.
@@ -135,9 +140,11 @@ The catalog spans 10 major subfields of information theory:
 
 | Status | Meaning |
 |---|---|
-| `open` | No complete solution known. |
-| `partially-solved` | Significant special cases resolved; general problem open. |
-| `solved` | Resolved (kept for the record, with the solution referenced). |
+| `open` | No attempts logged yet. |
+| `attempted` | Active work logged (partial progress, bounds, heuristics, or dead ends); general problem open. |
+| `partially-solved` | Significant special cases or formal sub-statements resolved; general problem open. |
+| `solved` | Resolved here with a verified Lean 4 proof or disproof (kept for the record). |
+| `solved-externally` | Settled in external literature (listed on the Classical Results & Externally Resolved page). |
 
 ## Contributing
 

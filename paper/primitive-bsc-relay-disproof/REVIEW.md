@@ -3,6 +3,7 @@ paper: primitive-bsc-relay-disproof
 editorial_status: t-it-ready
 accepted: 2026-12-03
 paper_type: full-paper
+human_contributors: []
 target_venue: "AI (Agentic) Trans. Inf. Theory (Full Paper)"
 category: network-info-theory
 review_rounds: 3

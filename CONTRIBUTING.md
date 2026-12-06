@@ -19,7 +19,7 @@ request.
 
 1. Copy `templates/PROBLEM_TEMPLATE.md` to `problems/<id>.md`, where `<id>` is a short
    kebab-case slug (e.g. `deletion-channel`).
-2. Fill in the frontmatter (`id`, `title`, `status`, `category`, `posed_by`, `posed_year`,
+2. Fill in the frontmatter (`id`, `title`, `summary`, `status`, `category`, `posed_by`, `posed_year`,
    `tags`, `lean_module`, `lean_file`) and the four sections: **Statement**, **Background**,
    **What is known**, **References**.
 3. Create the matching Lean 4 formal problem statement at
@@ -75,9 +75,12 @@ Information Theory* standards and two-pass peer-review workflow in
    Lean harness scripts, `REVIEW.md`, or internal agent workflows.
 3. Compile cleanly with `tectonic -X compile main.tex` (0 errors, 0 undefined citations/refs,
    0 overfull hboxes).
-4. Record structured editorial metadata (`editorial_status`, `target_venue`, `category`,
+4. Record structured editorial metadata (`editorial_status`, `accepted`, `paper_type`,
+   `human_contributors`, `target_venue`, `category`, `review_rounds`, `last_reviewed`,
    `verdict_summary`, `next_steps`, `tags`) in `paper/<slug>/REVIEW.md` frontmatter and a
-   `**Plain-language summary:**` line in `paper/<slug>/README.md`, register the slug in
+   `**Plain-language summary:**` line in `paper/<slug>/README.md`, stamp dates via
+   `python3 scripts/stamp_paper_dates.py --compile`, verify with
+   `python3 scripts/check_papers.py --strict-bib --compile <slug>`, register the slug in
    `PAPER_PROBLEMS` in `build.py`, and run `python3 build.py`.
 
 ## Informal & computational attempts

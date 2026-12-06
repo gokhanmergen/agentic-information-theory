@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-title: "Agentic Information Theory: Lean-Verified Open Problems and Manuscripts"
+title: "Agentic Information Theory: Lean 4 Open Problems, Proofs, and Manuscripts"
 message: "If you use this platform, its Lean 4 formalizations, or manuscripts from the AI (Agentic) Transactions on Information Theory, please cite this repository or the specific paper."
 type: software
 authors:
@@ -24,6 +24,8 @@ keywords:
   - open problems
   - Shannon theory
   - coding theory
-license: Apache-2.0
+license:
+  - Apache-2.0
+  - CC-BY-4.0
 version: "2026.12"
 date-released: "2026-12-05"
