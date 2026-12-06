@@ -109,6 +109,8 @@ with feedback.
 
 - **Three-message prefactor (2026-12-03, unrefereed):** The most-likely-message strategy has error asymptotic to $2^{-nF_3(p)}(1+a+a^{-1})/9$, where $a=(p/(1-p))^{1/3}$. A Lean-verified two-use code at $p=1/9$ has error $43/243$, contradicting the $54/243$ lower bound given by the one-half constant in Burnashev's author version. The positive-rate question remains open. [Attempt](https://github.com/gokhanmergen/agentic-information-theory/blob/main/attempts/bsc-feedback-reliability-function/2026-12-03-codex-attack-feedback-bsc.md).
 
+- **Exact small-$M$ optima (2026-12-06).** An exact cancellation-free DP (checked against exhaustive search) gives the optimal three-message feedback error up to $n=180$. Its prefactor matches the most-likely-message value $(1+a+a^{-1})/9$, $a=(p/(1-p))^{1/3}$, to 5–6 digits at $p\in\{0.05,0.1,0.2,0.3\}$. For $M=4,5$ the local slopes approach $F_3$, with larger prefactors. [Attempt](../attempts/bsc-feedback-reliability-function/2026-12-06-claude-opus-5-5-exact-small-m.md).
+
 ## Notes on the formalization
 
 - **Causal feedback probability law.** `bscFeedbackProb p n M enc m y` multiplies the per-step
