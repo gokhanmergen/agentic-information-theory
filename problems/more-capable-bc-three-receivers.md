@@ -89,6 +89,8 @@ matching converse is known, the capacity region remains open.
   outer bounds apply, but no single-letter characterization is known to be tight for all
   three-receiver more-capable channels.
 
+- **Exact BMS order criteria (2026-12-06).** For binary-input symmetric receivers with reliability-square laws $\mu_j$, $Y_i\succeq_{\rm ln}Y_j$ iff $\int u/(1-ux)\,d(\mu_i-\mu_j)\ge0$ for all $x\in[0,1)$. More-capable is a similar moment-series sign condition. The codex BMS capacity class (Claims 2–3) is re-derived and its rational example re-verified. [Attempt](../attempts/more-capable-bc-three-receivers/2026-12-06-claude-opus-5-5-bms-moment-criteria.md).
+
 ## Notes on the formalization
 
 - **More-capable chain predicate.** `IsMoreCapableChain3 W` directly formalizes

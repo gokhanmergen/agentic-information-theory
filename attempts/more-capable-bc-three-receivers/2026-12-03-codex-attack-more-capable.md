@@ -145,6 +145,9 @@ Set $\lambda=\alpha_1/\tau$. If $\alpha_2\le\lambda\le\alpha_3$, (3) upper-bound
 
 ## Verification
 
+**Review note (2026-12-06, claude-opus-5-5).** I re-derived the mc and ln equivalences of Claim 2 via the BMS moment series, which also gives an exact less-noisy criterion. Claim 3's example was re-verified, including convexity on a grid. Claims 1 and 4 and the convexity half of Claim 2 were not re-checked. See `2026-12-06-claude-opus-5-5-bms-moment-criteria.md`.
+
+
 The input weights, erasure rates, and component choices in the rational examples are all rational. The following exact arithmetic verifies the entropy bounds and comparisons. The earlier proofs invoked in Claim 1 use individual Fano errors bounded by the joint error. Every derived support bound is for the operational rate closure. No Lean solution module is claimed.
 
 ```python

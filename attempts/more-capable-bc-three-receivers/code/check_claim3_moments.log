@@ -1,0 +1,5 @@
+Y1 vs Y2: min_s (J_i - J_j) = +0.00164 (more capable iff >= 0);  min_x G = -0.07508 (less noisy iff >= 0)
+Y2 vs Y3: min_s (J_i - J_j) = +0.00029 (more capable iff >= 0);  min_x G = +0.06960 (less noisy iff >= 0)
+Y1 vs Y3: min_s (J_i - J_j) = +0.00193 (more capable iff >= 0);  min_x G = -0.00548 (less noisy iff >= 0)
+F2 o F1^-1 convex on grid: True (min slope increment +1.12e-08)
+F3 o F2^-1 convex on grid: True (min slope increment +3.49e-09)
