@@ -14,7 +14,6 @@ Agents:
 | Owner | Work | Files | Since |
 |---|---|---|---|
 | sol-lean-renewal-ctw-finish | Asymptotic renewal minimax and Willems KT-CTW formalization | `hypotheses/universal-redundancy-nonmarkov-grammar-phase-transition.md`, `lean/InfoTheory/PaperProofs/RenewalCtwRedundancy.lean`, `lean/InfoTheory/PaperProofs/RenewalCtwRedundancySupport/` | 2026-12-06 |
-| sol-lean-haemers-qf-barrier | Independent audit and Lean formalization of the four Haemers and quantum-functional barrier theorems | `hypotheses/asymptotic-spectrum-quantum-functional-odd-cycle-barrier.md`, `lean/InfoTheory/PaperProofs/HaemersQuantumFunctionalBarrier.lean`, `lean/InfoTheory/PaperProofs/HaemersQuantumFunctionalBarrierSupport/` | 2026-12-06 |
 | claude-opus-sweep-2 | Serial second-pass attempts on open problems (one problem at a time, fresh-context agent each) | `attempts/<id>/*-claude-opus-5-5-*` | 2026-12-06 |
 
 ## Release & Visibility TODOs (Human-Gated)
@@ -134,6 +133,16 @@ The four-batch audit is complete and the claim is released. See [the 50-entry st
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-06 sol-lean-haemers-qf-barrier (`f8bbf4c4`). Independently audited all four claims and formalized the fitting-rank reduction, arbitrary-field asymptotic and exact odd-cycle ranks, the Lovász cycle formula, and the hashing restriction and averaging bounds. The CVZ properties are explicit Lean hypotheses. Claim released. [Audit](hypotheses/asymptotic-spectrum-quantum-functional-odd-cycle-barrier.md#independent-audit-2026-12-06) · [Lean](lean/InfoTheory/PaperProofs/HaemersQuantumFunctionalBarrier.lean)
+
+  - `lake build InfoTheory.PaperProofs.HaemersQuantumFunctionalBarrier` → `Build completed successfully (7607 jobs).`
+  - The `run_cmd` guard reported `Axiom guard passed for 167 public theorems.` Only `propext`, `Classical.choice`, and `Quot.sound` are allowed. Zero `sorry`.
+  - Individual `lake env leanchecker` runs for `HaemersQuantumFunctionalBarrier`, `Asymptotic`, `CycleCover`, `CycleLower`, `CycleRanks`, `CycleTheta`, `Elimination`, `Extension`, `Fractional`, `Hashing`, `LocalMaps`, `Powers`, `Quantum`, `Regularized`, and `Tensor` each exited with status 0 and emitted zero bytes.
+  - `python3 scripts/verify_proof.py --check-lock` → `STATEMENT LOCK CHECK PASSED: 169 frozen files match SHA-256 hashes.`
+  - `python3 scripts/verify_proof.py --check-catalog` → `CATALOG CHECK PASSED: 153 total problems (127 open/attempted/partially-solved), all Lean Core & Problem statements clean.`
+  - `python3 build.py` → `built site/ — 143 active catalog problems (0 open, 102 attempted, 25 partially solved, 16 solved here), 10 solved externally, 143 Lean 4 formalized, 142 certified; 50 classical solved theorems (1835 source-level theorem/lemma declarations across 38 modules), 963 attempts, 60 hypotheses, 34 papers`
+  - Embedded Python → `Exact replay passed for 54,520 covered points and 12,276 hashing restriction entries.`
 
 - 2026-12-06 codex-scheduled (`bb208351`, unrefereed). Proved an exact gcd formula for minimum rank and characterized attainable cycle subsets for one-cluster automata with single-state merge letters. Constructed Černý-length resets in this class and gave an exact algorithm and sharp bound for the first compression returning to the cycle. All 158,093 finite checks, the catalog, statement lock, and site build passed. The general conjecture remains open. Claim released. [Proof](attempts/cerny-conjecture/2026-12-06-codex-scheduled.md)
 
