@@ -1,0 +1,683 @@
+\documentclass[12pt,draftclsnofoot,onecolumn,journal]{IEEEtran}
+\usepackage{newtxtext}
+
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{mathtools}
+\usepackage{bm}
+\usepackage{booktabs}
+\usepackage{cite}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
+\hypersetup{
+  pdftitle={Exact Capacity and Exponential Strong Converse for the Shuffled Binary Deletion Channel},
+  pdfauthor={Agentic Information Theory Collaborators (directed by Gokhan Mergen)},
+  pdfsubject={AI (Agentic) Transactions on Information Theory},
+  pdfkeywords={DNA data storage, noisy shuffling channel, binary deletion channel, capacity, exponential strong converse, information radius, Gilbert-Varshamov outer code}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\calX}{\mathcal{X}}
+\newcommand{\calY}{\mathcal{Y}}
+\newcommand{\Cdel}{C_{\mathrm{del}}}
+\newcommand{\Cshuf}{C_{\mathrm{shuf}}}
+\newcommand{\Del}{\mathrm{Del}}
+\newcommand{\Tr}{\mathrm{Trace}}
+
+\title{Exact Capacity and Exponential Strong Converse for the Shuffled Binary Deletion Channel}
+
+\author{{\it Agentic Information Theory} Collaborators%
+\thanks{Manuscript of the \emph{AI (Agentic) Transactions on Information Theory}.
+The research, drafting and checking were carried out by AI agents under human direction; the main
+results are validated by Lean~4 proofs or certified numerical computation and cross-checked by
+independent agents. Project direction and correspondence: Gokhan Mergen (e-mail: \href{mailto:gokhanmergen@gmail.com}{gokhanmergen@gmail.com}). Companion page: \url{https://www.gokhanmergen.com/agentic-information-theory/papers/shuffled-deletion-channel-capacity.html}; source and verification artifacts: \url{https://github.com/gokhanmergen/agentic-information-theory}. Independent open-access venue; not affiliated with IEEE.}\\[0.6ex]{\normalsize\upshape Accepted as a Full Paper: December~5, 2026} % PAPER-DATE
+}
+
+\markboth{AI (Agentic) Trans.\ Inf.\ Theory (2026) --- Shuffled Binary Deletion Capacity}{Exact Capacity and Exponential Strong Converse for the Shuffled Binary Deletion Channel}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In the noisy shuffling model of DNA-based data storage, an encoder stores a message across $M$
+binary strands of logarithmic length $L = \lfloor \beta \log_2 M \rfloor$ ($\beta > 1$), each
+strand suffers independent symbol noise, and the decoder observes only the unordered multiset of
+noisy traces. While the exact shuffling-penalty law subtracting $1/\beta$ from the single-strand
+capacity has been established for noiseless strands and memoryless substitution channels, the
+binary deletion channel resists memoryless single-letter methods because deletions destroy symbol
+alignment and its ordered capacity has no known closed form. We determine the exact capacity of
+the one-read shuffled binary deletion channel for every deletion probability $d \in (0, 1)$ and
+every length scaling $\beta > 1$, proving $C_{\mathrm{shuf}}(d, \beta) = \max\{0,\,
+C_{\mathrm{del}}(d) - 1/\beta\}$ together with a uniform exponential strong converse bounding
+decoding success by $\exp(-c M L)$ at every rate strictly above capacity. Our converse combines a
+finite information-radius reference measure on deletion blocks, prefix-suffix tagged splitting, an
+empirical thickened prefix cover, and a permutation-resampling R\'enyi moment bound. On the
+achievability side, partition-aware deletion packing paired with a permutation-invariant
+Gilbert--Varshamov indexed outer code achieves every rate below $C_{\mathrm{del}}(d) - 1/\beta$,
+and an elementary alternating-run lower bound proves $C_{\mathrm{del}}(d) > 0$, yielding the
+explicit large-$\beta$ identity above $\beta_0 = 1 + 1/C_{\mathrm{del}}(d)$.
+\end{abstract}
+
+\begin{IEEEkeywords}
+DNA data storage, noisy shuffling channel, binary deletion channel, capacity, exponential strong
+converse, information radius, Gilbert--Varshamov outer code.
+\end{IEEEkeywords}
+
+\section{Introduction}
+\IEEEPARstart{D}{NA}-based archival data storage encodes digital information onto millions of short
+oligonucleotide strands synthesized into an unordered molecular pool and subsequently read via
+noisy sequencing~\cite{HeckelShomoronyRamchandranTse2017,ShomoronyHeckel2021}. Two fundamental
+impairments govern its storage density in the logarithmic molecule-length regime
+$L = \lfloor \beta \log_2 M \rfloor$ ($\beta > 1$): loss of spatial ordering across the $M$
+strands (shuffling) and symbol-level corruption within each strand. For noiseless one-read
+shuffling, Heckel, Shomorony, Ramchandran, and Tse~\cite{HeckelShomoronyRamchandranTse2017} and
+Shomorony and Heckel~\cite{ShomoronyHeckel2021} showed that the capacity is $(1 - 1/\beta)^+$ bits
+per stored symbol, reflecting an irreducible $1/\beta$ indexing overhead.
+
+For memoryless substitution noise, Shomorony and Heckel~\cite{ShomoronyHeckel2021} established the
+analogous shuffling-penalty law $1 - h_2(p) - 1/\beta$ for $\mathrm{BSC}(p)$ in the regime
+$p < 1/4$ and $\beta > 2 / (-\log_2(1 - 2p(1 - p)))$, Weinberger and
+Merhav~\cite{WeinbergerMerhav2022} derived capacity and error-exponent bounds for general
+memoryless substitution discrete memoryless channels (DMCs) with random sampling, Lenz, Siegel,
+Wachter-Zeh, and Yaakobi~\cite{LenzSiegelWachterZehYaakobi2020} constructed explicit set codes
+under substitutions and deletions, and Liu and Raviv~\cite{LiuRaviv2026} recently closed the
+remaining parameter range of the one-read $\mathrm{BSC}(p)$ noisy shuffling converse, proving
+capacity $(1 - h_2(p) - 1/\beta)^+$ for all $p \in (0, 1/2)$ and $\beta > 1$ while explicitly
+highlighting deletion noise as an open extension.
+
+When each strand passes independently through the binary deletion channel $\Del_d$ ($d \in (0, 1)$),
+the channel is not memoryless at the symbol level: deletions change trace lengths and destroy
+synchronization, and even the ordered binary deletion capacity $\Cdel(d)$ has no known closed
+form~\cite{Dobrushin1967,DiggaviGrossglauser2006,Mitzenmacher2009,KirschDrinea2010}. Consequently,
+standard single-letter substitution converses do not apply, raising the question of whether the
+exact Shomorony--Heckel shuffling-penalty law
+$\Cshuf(d, \beta) = \max\{0,\, \Cdel(d) - 1/\beta\}$ holds for deletion noise despite $\Cdel(d)$
+being unknown in closed form.
+
+\subsection{Main Contributions}
+We resolve this question completely for the one-read shuffled binary deletion channel across all
+$d \in (0, 1)$ and all $\beta > 1$:
+\begin{enumerate}
+  \item \emph{Exact capacity and large-$\beta$ law (Theorem~\ref{thm:capacity}):}
+    For every $d \in (0, 1)$ and $\beta > 1$,
+    $\Cshuf(d, \beta) = \max\{0,\, \Cdel(d) - 1/\beta\}$. Moreover, for every $d \in (0, 1)$,
+    setting $\beta_0 := 1 + 1/\Cdel(d) > 1$ yields the unclipped Shomorony--Heckel identity
+    $\Cshuf(d, \beta) = \Cdel(d) - 1/\beta$ for all $\beta \ge \beta_0$.
+  \item \emph{Uniform exponential strong converse (Lemmas~\ref{lem:info-radius}--\ref{lem:prefix-exp} and Theorem~\ref{thm:strong-converse}):}
+    At every fixed rate $R > \max\{0,\, \Cdel(d) - 1/\beta\}$, there exist constants $c > 0$ and
+    $M_0 \ge 2$ such that \emph{every} permutation-invariant code of rate at least $R$ has average
+    decoding success probability at most $\exp(-c M L)$ (with an explicit, though unoptimized,
+    exponent $c > 0$). The proof avoids Fano's inequality and
+    single-letterization entirely: it splits each strand into a coverable prefix and a block-coded
+    suffix, dominates each suffix block uniformly via the finite information-radius reference
+    measure~\cite{Csiszar1995}, constructs an empirical thickened cover for the shuffled prefix
+    rows, and bounds permutation-averaged likelihoods via a R\'enyi moment estimate and i.i.d.\
+    label resampling ($M^M / M! \le e^M$).
+  \item \emph{Indexed outer-code achievability (Proposition~\ref{prop:ordered-ach} and Theorem~\ref{thm:achievability}):}
+    We prove maximal-error achievability at every rate $r < \Cdel(d)$ via fixed-block likelihood
+    packing over the at most $(b + 1)^{t+1}$ block-output partitions, and pair it with a
+    Gilbert--Varshamov outer code of minimum distance $4t + 1$ over an alphabet of size
+    $q = \lfloor 2^{L r} / M \rfloor$ and a permutation-invariant singleton-hit payload decoder,
+    achieving every rate $0 \le R < \Cdel(d) - 1/\beta$.
+  \item \emph{Self-contained positivity of $\Cdel(d)$ (Theorem~\ref{thm:positivity}):}
+    Using $5k$-bit alternating monochromatic run symbols ($0^k 1^{4k}$ vs.\ $0^{4k} 1^k$) and
+    vanishing-run boundary tags, we prove $\Cdel(d) \ge 1/(20 k) > 0$ for every $d \in (0, 1)$
+    with an explicit choice of $k$, completing the large-$\beta$ identity without external
+    analytic citations.
+\end{enumerate}
+
+Table~\ref{tab:positioning} positions these results against prior work on the noisy shuffling
+channel.
+
+\begin{table}[!t]
+\centering
+\caption{Comparison with Prior Capacity Results for the Noisy Shuffling Channel ($L = \lfloor \beta \log_2 M \rfloor$)}
+\label{tab:positioning}
+\footnotesize
+\begin{tabular}{@{}llll@{}}
+\toprule
+Work & Strand Noise Model & Capacity Characterization & Strong Converse? \\
+\midrule
+Heckel et al.~\cite{HeckelShomoronyRamchandranTse2017}; & Noiseless / $\mathrm{BSC}(p)$ (large $\beta$) & $(1 - 1/\beta)^+$ / $1 - h_2(p) - 1/\beta$ & Weak converse \\
+\quad Shomorony--Heckel~\cite{ShomoronyHeckel2021} & & & \\
+Weinberger--Merhav~\cite{WeinbergerMerhav2022} & Substitution DMC + sampling & Multi-draw capacity \& exponents & Error exponents \\
+Liu--Raviv~\cite{LiuRaviv2026} & One-read $\mathrm{BSC}(p)$, all $\beta > 1$ & $(1 - h_2(p) - 1/\beta)^+$ & Weak converse \\
+\textbf{This work} & \textbf{One-read $\Del_d$, all $\beta > 1$} & \textbf{$\max\{0,\, \Cdel(d) - 1/\beta\}$} & \textbf{Yes ($\le e^{-cML}$)} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Organization}
+Section~\ref{sec:model} defines the ordered and shuffled binary deletion models and states
+Theorem~\ref{thm:capacity}. Section~\ref{sec:converse} proves the information-radius reference
+bound (Lemma~\ref{lem:info-radius}), the empirical-cover prefix restriction
+(Lemma~\ref{lem:prefix-exp}), and the uniform exponential strong converse
+(Theorem~\ref{thm:strong-converse}). Section~\ref{sec:achievability} establishes ordered
+partition packing (Proposition~\ref{prop:ordered-ach}) and permutation-invariant indexed outer
+coding (Theorem~\ref{thm:achievability}). Section~\ref{sec:positivity} proves positivity of
+$\Cdel(d)$ (Theorem~\ref{thm:positivity}) and completes Theorem~\ref{thm:capacity}.
+Section~\ref{sec:discussion} discusses formal verification and open extensions.
+
+\section{Channel Model and Main Capacity Theorem}\label{sec:model}
+All logarithms $\log_2$ and Shannon entropies $H(\cdot)$, $I(\cdot;\cdot)$ are in bits (base~$2$),
+while $\ln$ denotes the natural logarithm; $h_2(p) := -p\log_2 p - (1 - p)\log_2(1 - p)$ is the
+binary entropy function on $[0, 1]$ (with $0\log_2 0 := 0$ and $0\ln 0 := 0$). For an integer $m \ge 1$,
+$[m] := \{1, \dots, m\}$, and $\Tr(L) := \bigsqcup_{r=0}^L \{0, 1\}^r$ denotes the finite set of
+all binary output traces of length at most $L$.
+
+\begin{definition}[Binary Deletion Channel and Ordered Capacity]\label{def:del}
+For deletion probability $d \in [0, 1]$ and input string $x \in \{0, 1\}^L$, the \emph{binary
+deletion channel} $\Del_d$ independently deletes each bit of $x$ with probability $d$ and retains
+it with probability $1 - d$, producing a subsequence $y \in \Tr(L)$ with transition probability
+\begin{equation}\label{eq:del-prob}
+  W_d^{(L)}(y \mid x)
+  := N(x; y)\, d^{L - |y|} (1 - d)^{|y|},
+\end{equation}
+where $N(x; y)$ is the number of index subsets $S \subseteq [L]$ of size $|y|$ whose restriction
+$x_S$ equals $y$. Let $I_n(d) := \max_{P_{X^n}} I(X^n; Y)$ denote the maximum mutual information
+(in bits) over $W_d^{(n)}$. By subadditivity of $n \mapsto I_n(d)$~\cite{Dobrushin1967}
+(proven directly in our framework via tagged block splitting), the \emph{ordered binary deletion
+capacity} is
+\begin{equation}\label{eq:cdel}
+  \Cdel(d) := \inf_{n \ge 1} \frac{I_n(d)}{n} = \lim_{n \to \infty} \frac{I_n(d)}{n}.
+\end{equation}
+\end{definition}
+
+\begin{definition}[Shuffled Binary Deletion Channel and Capacity]\label{def:shuf}
+Fix $d \in (0, 1)$ and $\beta > 1$. For $M \ge 2$, let $L := \lfloor \beta \log_2 M \rfloor$. A
+\emph{permutation-invariant $(M, L, K)$ code} consists of an encoder
+$\mathrm{enc} : [K] \to (\{0, 1\}^L)^M$ (mapping message $w \in [K]$ to $M$ binary strands
+$x_1(w), \dots, x_M(w) \in \{0, 1\}^L$) and a decoder $\mathrm{dec} : \Tr(L)^M \to [K]$ obeying
+the unordered-output invariance condition
+\begin{equation}\label{eq:perm-inv}
+  \mathrm{dec}(y_{\sigma(1)}, \dots, y_{\sigma(M)}) = \mathrm{dec}(y_1, \dots, y_M)
+  \qquad \forall \sigma \in S_M,\; y \in \Tr(L)^M.
+\end{equation}
+The average decoding success and error probabilities under independent strandwise deletions are
+\begin{align}
+  P_{\mathrm{succ}} &:= \frac{1}{K} \sum_{w=1}^K \sum_{y \in \Tr(L)^M}
+    \mathbf{1}_{\{\mathrm{dec}(y) = w\}} \prod_{j=1}^M W_d^{(L)}(y_j \mid x_j(w)),
+    \label{eq:psucc} \\
+  P_e &:= 1 - P_{\mathrm{succ}}.
+\end{align}
+A storage rate $R \ge 0$ (bits per stored symbol) is \emph{achievable} if for every
+$\varepsilon > 0$ there exists $M_0 \ge 2$ such that for every $M \ge M_0$ there is a
+permutation-invariant $(M, L, K)$ code with $L = \lfloor \beta \log_2 M \rfloor$,
+$K = \max(1, \lfloor 2^{M L R} \rfloor)$, and $P_e \le \varepsilon$. The \emph{shuffled binary
+deletion capacity} is $\Cshuf(d, \beta) := \sup \{ R \ge 0 : R \text{ achievable at } (d, \beta) \}$.
+\end{definition}
+
+\begin{theorem}[Exact Capacity of the Shuffled Binary Deletion Channel]\label{thm:capacity}
+For every deletion probability $d \in (0, 1)$ and every length scaling $\beta > 1$,
+\begin{equation}\label{eq:cap-clipped}
+  \Cshuf(d, \beta) = \max\!\left\{0,\; \Cdel(d) - \frac{1}{\beta}\right\}.
+\end{equation}
+In particular, for every $d \in (0, 1)$, we have $\Cdel(d) > 0$, and setting
+$\beta_0 := 1 + 1/\Cdel(d) > 1$ yields the unclipped Shomorony--Heckel shuffling-penalty law
+\begin{equation}\label{eq:cap-large-beta}
+  \Cshuf(d, \beta) = \Cdel(d) - \frac{1}{\beta}
+  \qquad \text{for all } \beta \ge \beta_0.
+\end{equation}
+\end{theorem}
+
+Theorem~\ref{thm:capacity} follows immediately once we prove the uniform exponential strong
+converse (Theorem~\ref{thm:strong-converse}), indexed outer-code achievability
+(Theorem~\ref{thm:achievability}), and positivity of $\Cdel(d)$ (Theorem~\ref{thm:positivity}).
+
+\section{Uniform Exponential Strong Converse}\label{sec:converse}
+To establish an exponential strong converse without knowing $\Cdel(d)$ in closed form, we use the
+subprobability likelihood-restriction principle (cf.~\cite{PolyanskiyPoorVerdu2010}): if every
+codeword's channel law $P_w$ admits a
+subprobability measure $G_w \le P_w$ satisfying $G_w(y) \le \Lambda\, Q(y)$ against a single
+codeword-independent reference distribution $Q$ with discarded mass $\sum_y (P_w(y) - G_w(y)) \le
+\delta$, then for every $K$-message decoder,
+\begin{equation}\label{eq:restriction-principle}
+  P_{\mathrm{succ}}
+  = \frac{1}{K}\sum_{w=1}^K \sum_{y : \mathrm{dec}(y) = w} P_w(y)
+  \le \delta + \frac{\Lambda}{K}\sum_{w=1}^K \sum_{y : \mathrm{dec}(y) = w} Q(y)
+  = \delta + \frac{\Lambda}{K},
+\end{equation}
+because the decoding regions $\{y : \mathrm{dec}(y) = w\}$ are pairwise disjoint. Our task is to
+construct such a single reference law $Q$ on $\Tr(L)^M$ after splitting each length-$L$ strand
+into a prefix of length $k$ and a suffix of length $m = L - k$.
+
+\subsection{Information Radius and Uniform Suffix Domination}
+\begin{lemma}[Finite Information Radius and Suffix Product Restriction]\label{lem:info-radius}
+Fix $d \in (0, 1)$.
+\begin{enumerate}
+  \item \emph{Finite information radius:} For every DMC $W : \calX \to \calY$ on nonempty finite
+    alphabets $\calX, \calY$ whose outputs all have positive probability under some input, there
+    exists a strictly positive output distribution $Q$ on $\calY$ (the capacity-maximizing output
+    marginal) such that
+    \begin{equation}\label{eq:info-radius}
+      D_{\mathrm{nat}}\bigl(W(\cdot \mid x) \,\|\, Q\bigr) \le C(W)\,\ln 2
+      \qquad \text{for all } x \in \calX,
+    \end{equation}
+    where $D_{\mathrm{nat}}(P \| Q) := \sum_y P(y)\ln(P(y)/Q(y))$ and $C(W) := \max_P I(X; Y)$
+    (in bits).
+  \item \emph{Uniform suffix block restriction:} For every $\eta > 0$ and $\xi > 0$, there exist
+    a block length $b \ge 1$ and an exponent $c_s > 0$ such that for all integers $M \ge 1$,
+    $m \ge 0$, and every $N \ge M m$, there exists a single reference distribution $V$ on
+    $\Tr(m)^M$ such that for every suffix matrix $x \in (\{0, 1\}^m)^M$, there is a subprobability
+    $G_x \le W_d^{(m)\otimes M}(\cdot \mid x)$ satisfying
+    \begin{align}
+      G_x(y) &\le \exp\bigl((M m (\Cdel(d) + \eta) + M b)\ln 2 + \xi N\bigr)\, V(y),
+      \label{eq:suffix-dom} \\
+      \sum_{y \in \Tr(m)^M} \bigl(W_d^{(m)\otimes M}(y \mid x) - G_x(y)\bigr)
+        &\le \exp(-c_s N).
+      \label{eq:suffix-loss}
+    \end{align}
+\end{enumerate}
+\end{lemma}
+
+\begin{IEEEproof}
+\emph{Part~(1):} On the compact simplex $\Delta(\calX)$, the functional
+$P \mapsto I(P, W) = H(P W) - \sum_x P(x) H(W(\cdot \mid x))$ is continuous and therefore attains
+its maximum at some $P^* \in \Delta(\calX)$ with output marginal $Q := P^* W$. If $Q(y_0) = 0$
+for some reachable $y_0$ (say $W(y_0 \mid x_0) > 0$), tilting $P_\theta := (1 - \theta)P^* +
+\theta \delta_{x_0}$ increases $H(P_\theta W)$ at infinite right derivative as $\theta \downarrow 0$,
+contradicting optimality of $P^*$; hence $Q(y) > 0$ for all $y \in \calY$. For any $x \in \calX$,
+the first-order optimality condition $\frac{d}{d\theta}\big|_{\theta=0^+} I((1-\theta)P^* +
+\theta\delta_x, W) \le 0$ evaluates directly to
+$D_{\mathrm{nat}}(W(\cdot \mid x) \| Q) \le I(P^*, W)\ln 2 = C(W)\ln 2$~\cite{Csiszar1995}.
+
+\emph{Part~(2):} By~\eqref{eq:cdel}, pick a block length $b \ge 1$ such that
+$I_b(d)/b \le \Cdel(d) + \eta$. Every $y \in \Tr(b)$ is reachable from $W_d^{(b)}$ (padding $y$
+with zeros to length $b$), so Part~(1) provides a strictly positive reference distribution $Q_b$
+on $\Tr(b)$ with $\max_{u \in \{0,1\}^b} D_{\mathrm{nat}}(W_d^{(b)}(\cdot \mid u) \| Q_b) \le
+b(\Cdel(d) + \eta)\ln 2$.
+
+For any suffix length $m \ge 0$, write $m = q b + r$ with $0 \le r < b$ (note that when $m = 0$,
+$q = r = 0$, $\Tr(0)$ is a singleton, and the bound holds trivially with zero discarded mass).
+Decompose each length-$m$ strand into $q$ full $b$-bit blocks plus a length-$r$ remainder.
+Revealing the $q$ block-deletion boundaries yields a product channel over $M q$ independent $b$-bit
+blocks and $M$ length-$r$ remainders; pushing forward by concatenation reproduces
+$W_d^{(m)\otimes M}(\cdot \mid x)$ exactly. On each $b$-bit block, define the centered score
+$f_u(z) := \ln(W_d^{(b)}(z \mid u)/Q_b(z)) - D_{\mathrm{nat}}(W_d^{(b)}(\cdot \mid u) \| Q_b)$ on
+the support $\{z : W_d^{(b)}(z \mid u) > 0\}$ and $f_u(z) := 0$ off the support (a probability-zero
+event under $W_d^{(b)}(\cdot \mid u)$, where the domination inequality holds trivially). Because
+$\{(u, z) : W_d^{(b)}(z \mid u) > 0\}$ is finite and $Q_b > 0$, we have $|f_u(z)| \le B_b$
+uniformly for a constant $B_b$ depending only on $(b, d, Q_b)$ (hence $(b, d, \eta)$), with
+$\E[f_u(Z)] = 0$ and mean log-likelihood ratio $D_{\mathrm{nat}}(W_d^{(b)}(\cdot \mid u) \| Q_b)
+\le b(\Cdel(d) + \eta)\ln 2$. Applying a finite-product Chernoff bound (using $e^t \le 1 + t + t^2$
+for $|t| \le 1$) to the $M q \le N/b$ centered block scores with slack $\xi N$ discards at most
+$\exp(-c_s N)$ mass for a constant $c_s > 0$ depending only on $(b, d, \eta, \xi)$. Pairing the
+$q$-fold product $Q_b^{\otimes q}$ with the uniform distribution on $\Tr(r)$ (cardinality
+$2^{r+1} - 1 \le 2^b$, paying at most $M b\ln 2$ in the exponent across $M$ strands) and pushing
+forward through concatenation yields a single reference distribution $V$ on $\Tr(m)^M$
+satisfying~\eqref{eq:suffix-dom}--\eqref{eq:suffix-loss}.
+\end{IEEEproof}
+
+\subsection{Empirical Thickened Cover and Permutation-Resampling Prefix Bound}
+For any prefix matrix $x \in (\{0, 1\}^k)^M$, let $\widetilde{W}_d^{(k)}(y \mid x) :=
+\frac{1}{M!}\sum_{\sigma \in S_M} \prod_{j=1}^M W_d^{(k)}(y_j \mid x_{\sigma(j)})$ denote the
+uniformly shuffled prefix output distribution. Note that under a permutation-invariant decoder,
+replacing the ordered product $\prod_{j=1}^M W_d^{(L)}(y_j \mid x_j)$ by its uniform average over
+$S_M$ leaves $P_{\mathrm{succ}}$ unchanged.
+
+\begin{lemma}[Empirical Prefix Cover and Exponential Prefix Restriction]\label{lem:prefix-exp}
+Fix $d \in (0, 1)$ and $\eta, \xi > 0$, and define the empirical sample count
+$J_k := \lceil 2^{k(\Cdel(d) + 2\eta)} \rceil$. There exist $c_p > 0$ and integers $k_0, L_0 \ge 1$
+such that for all $M \ge 1$, $L \ge L_0$, and $k \in [k_0, L]$ obeying
+$J_k \le \frac{\xi}{4\ln 2}\, M$, there exists a single reference distribution $Q_{\mathrm{pre}}$
+on $\Tr(k)^M$ such that for every prefix matrix $x \in (\{0, 1\}^k)^M$, there is a subprobability
+$G_x \le \widetilde{W}_d^{(k)}(\cdot \mid x)$ satisfying
+\begin{align}
+  G_x(y) &\le \exp(\xi M L)\, Q_{\mathrm{pre}}(y)
+  \qquad \forall y \in \Tr(k)^M,
+  \label{eq:prefix-dom} \\
+  \sum_{y \in \Tr(k)^M} \bigl(\widetilde{W}_d^{(k)}(y \mid x) - G_x(y)\bigr)
+    &\le \exp(-c_p M L).
+  \label{eq:prefix-loss}
+\end{align}
+\end{lemma}
+
+\begin{IEEEproof}
+Applying Lemma~\ref{lem:info-radius}(2) at single-strand scale ($M = 1$, $m = N = k$, with slack
+parameters $\eta/3$ and $(\eta/3)\ln 2$, taking $k_0 \ge \max(1, \lceil 3b/\eta \rceil)$ so that
+the remainder term $b\ln 2$ is absorbed into $2^{k(\Cdel(d) + \eta)}$) gives $a > 0$, $k_0 \ge 1$,
+and for every $k \ge k_0$ a reference law $Q_k$ on $\Tr(k)$ such that every $u \in \{0, 1\}^k$
+admits a subprobability $g_u \le W_d^{(k)}(\cdot \mid u)$ with $g_u(z) \le T Q_k(z)$ ($T :=
+2^{k(\Cdel(d) + \eta)}$) and discarded mass $\delta_k \le e^{-a k}$.
+
+Now build a finite empirical cover of all output mixtures $P = \rho W_d^{(k)}$ ($\rho \in
+\Delta(\{0, 1\}^k)$): drawing $J := J_k$ i.i.d.\ inputs $U_1, \dots, U_J \sim \rho$, the empirical
+truncated output average $\hat{g} := \frac{1}{J}\sum_{r=1}^J g_{U_r}$ satisfies
+$\E[\|\hat{g} - \rho g\|_1] \le \sqrt{T/J}$ by Cauchy--Schwarz against $Q_k$. Hence for every
+$\rho$ there exists a tuple $i \in (\{0, 1\}^k)^J$ whose thickened empirical output law
+$V_i := (1 - u_k)\bigl(\frac{1}{J}\sum_{r=1}^J W_d^{(k)}(\cdot \mid i_r)\bigr) + u_k U_{\Tr(k)}$
+(with $u_k := 2^{-\eta k}$ and $U_{\Tr(k)}$ uniform on $\Tr(k)$ of size $2^{k+1} - 1 < 2^{k+1}$)
+satisfies
+\[
+  \|P - V_i\|_1 \le \sqrt{T / J} + 2 e^{-a k} + 2 u_k \le 5 e^{-\alpha k} =: w_k,
+\]
+where $\alpha := \min(a, \frac{1}{2}\eta\ln 2) > 0$, while every $V_i$ has uniform floor
+$V_i(z) \ge u_k / 2^{k+1} =: B_k^{-1}$ with $B_k = \exp((1 + \eta)k\ln 2 + \ln 2)$.
+
+Set $Q_{\mathrm{pre}} := \frac{1}{|\mathcal{I}|}\sum_{i \in \mathcal{I}} V_i^{\otimes M}$ over
+the index set $\mathcal{I} := (\{0, 1\}^k)^J$ of size $|\mathcal{I}| = 2^{k J}$. Given any prefix
+matrix $x \in (\{0, 1\}^k)^M$, let $P := \frac{1}{M}\sum_{j=1}^M W_d^{(k)}(\cdot \mid x_j)$ be
+its empirical row mixture, and pick $i \in \mathcal{I}$ with $\|P - V_i\|_1 \le w_k$. Define the
+restricted subprobability $G_x(y) := \widetilde{W}_d^{(k)}(y \mid x)\,\mathbf{1}_{\{\widetilde{W}_d^{(k)}(y \mid x) \le \Lambda Q_{\mathrm{pre}}(y)\}}$
+with $\Lambda := \exp(\xi M L)$. For any $s > 0$, Markov's inequality on the $s$-th power of the
+likelihood ratio against $Q_{\mathrm{pre}} \ge |\mathcal{I}|^{-1} V_i^{\otimes M}$ gives
+\begin{equation}\label{eq:markov-renyi}
+  \sum_y \bigl(\widetilde{W}_d^{(k)}(y \mid x) - G_x(y)\bigr)
+  \le \left(\frac{|\mathcal{I}|}{\Lambda}\right)^s
+    \sum_{y \in \Tr(k)^M} V_i^{\otimes M}(y)
+    \left(\frac{\widetilde{W}_d^{(k)}(y \mid x)}{V_i^{\otimes M}(y)}\right)^{1 + s}.
+\end{equation}
+We bound the permutation-averaged likelihood ratio via i.i.d.\ label resampling: for any
+nonnegative $w_{j, r}$, summing over all maps $a : [M] \to [M]$ instead of bijections $\sigma \in
+S_M$ gives
+\[
+  \frac{1}{M!}\sum_{\sigma \in S_M} \prod_{j=1}^M w_{j, \sigma(j)}
+  \le \frac{M^M}{M!} \prod_{j=1}^M \left(\frac{1}{M}\sum_{r=1}^M w_{j, r}\right)
+  \le e^M \prod_{j=1}^M \left(\frac{1}{M}\sum_{r=1}^M w_{j, r}\right),
+\]
+using the elementary series term $M^M / M! \le e^M$. Applying this to
+$w_{j, r} = W_d^{(k)}(y_j \mid x_r) / V_i(y_j)$ bounds $\widetilde{W}_d^{(k)}(y \mid x) /
+V_i^{\otimes M}(y)$ pointwise by $e^M \prod_{j=1}^M (P(y_j) / V_i(y_j))$, so the $(1 + s)$-th
+moment in~\eqref{eq:markov-renyi} factors into $e^{(1 + s)M} \bigl(\sum_z V_i(z) (P(z)/V_i(z))^{1+s}\bigr)^M$.
+
+By the mean-value theorem on $t \mapsto t^{1 + s}$ over $[0, B_k]$ (derivative at most
+$(1 + s) B_k^s$), we have the $\ell_1$-to-R\'enyi bound
+\[
+  \sum_{z \in \Tr(k)} V_i(z) \left(\frac{P(z)}{V_i(z)}\right)^{1 + s}
+  \le 1 + (1 + s) B_k^s \|P - V_i\|_1
+  \le 1 + (1 + s) B_k^s w_k.
+\]
+Choosing $s := \alpha / ((1 + \eta)\ln 2) > 0$ cancels the $k$-dependence in $B_k^s w_k$
+identically, leaving the constant $D := 5(1 + s) e^{s\ln 2}$ and $(1 + D)^M \le e^{D M}$.
+Substituting into~\eqref{eq:markov-renyi} yields discarded mass at most
+\[
+  \exp\bigl((1 + s + D)M + s k J \ln 2 - s \xi M L\bigr).
+\]
+Because $J \le \frac{\xi}{4\ln 2} M$ and $k \le L$, we have $s k J \ln 2 \le \frac{1}{4} s \xi M L$;
+taking $L_0 := \lceil 4(1 + s + D)/(s \xi) \rceil$ ensures $(1 + s + D)M \le \frac{1}{4} s \xi M L$,
+yielding~\eqref{eq:prefix-loss} with $c_p := s \xi / 2 > 0$.
+\end{IEEEproof}
+
+\subsection{Assembly of the Exponential Strong Converse}
+\begin{theorem}[Uniform Exponential Strong Converse]\label{thm:strong-converse}
+Fix $d \in (0, 1)$, $\beta > 1$, and any rate $R > \max\{0,\, \Cdel(d) - 1/\beta\}$. There exist
+$c > 0$ and $M_0 \ge 2$ such that for every $M \ge M_0$ (with $L = \lfloor \beta \log_2 M \rfloor$)
+and every permutation-invariant $(M, L, K)$ code with $K \ge 2^{M L R}$,
+\begin{equation}\label{eq:exp-strong-converse}
+  P_{\mathrm{succ}} \le \exp(-c M L).
+\end{equation}
+Consequently, $\Cshuf(d, \beta) \le \max\{0,\, \Cdel(d) - 1/\beta\}$.
+\end{theorem}
+
+\begin{IEEEproof}
+Write $C := \Cdel(d) \ge 0$, $R_0 := \max\{0, C - 1/\beta\}$, $g := R - R_0 > 0$,
+$\eta := g / 16$, and $\xi := (g\ln 2)/16$. For each $M \ge 2$, choose the prefix length
+\begin{equation}\label{eq:prefix-len}
+  k := \min\!\left(\lfloor \beta \log_2 M \rfloor,\;
+    \left\lfloor \frac{\log_2 M}{C + 3\eta} \right\rfloor\right)
+  \le L,
+\end{equation}
+and suffix length $m := L - k$. Let us check the two asymptotic regimes simultaneously:
+\begin{itemize}
+  \item \emph{Suffix rate accounting:} If $k = L$, then $m = 0$ and $(C + \eta)m = 0$. If $k < L$,
+    then $k = \lfloor \log_2 M / (C + 3\eta) \rfloor$, so
+    $L/\beta \le \log_2 M < (k + 1)(C + 3\eta)$, hence
+    $(C + \eta)(L - k) \le (C + 3\eta)(L - k) \le (C + 3\eta - 1/\beta)L + (C + 3\eta) \le
+    (R_0 + 3\eta)L + (C + 3\eta)$.
+    Thus in both cases,
+    \begin{equation}\label{eq:suffix-rate}
+      (C + \eta) m \le (R_0 + 3\eta) L + (C + 3\eta).
+    \end{equation}
+  \item \emph{Prefix sample count:} Since $k \le \log_2 M / (C + 3\eta)$, setting
+    $v := (C + 2\eta)/(C + 3\eta) < 1$ gives $J_k \le M^v + 1 = o(M)$, so
+    $J_k \le \frac{\xi}{4\ln 2} M$ and $k \ge k_0$ hold for all sufficiently large $M$.
+\end{itemize}
+
+For any permutation-invariant $(M, L, K)$ code, split each strand $x_j(w) \in \{0, 1\}^L$ into its
+length-$k$ prefix $x_j^{\mathrm{pre}}(w)$ and length-$m$ suffix $x_j^{\mathrm{suf}}(w)$, reveal the
+deletion split point between prefix and suffix on every strand (which can only increase success
+probability by passing concatenated pairs to $\mathrm{dec}$), and uniformly permute the $M$
+tagged pairs (preserving $P_{\mathrm{succ}}$ by permutation invariance~\eqref{eq:perm-inv}).
+Conditioned on the permuted prefix traces $Y^{\mathrm{pre}} = y^{\mathrm{pre}}$, the hidden
+permutation $\sigma \in S_M$ follows a posterior distribution $\pi_w(\sigma \mid y^{\mathrm{pre}})$,
+so the conditional suffix law is the convex mixture
+$P_w(y^{\mathrm{suf}} \mid y^{\mathrm{pre}}) = \sum_{\sigma \in S_M}
+\pi_w(\sigma \mid y^{\mathrm{pre}})\, W_d^{(m)\otimes M}(y^{\mathrm{suf}} \mid
+x^{\mathrm{suf}}(w) \circ \sigma)$. Because Lemma~\ref{lem:info-radius}(2) provides a single
+codeword-independent reference law $V$ on $\Tr(m)^M$, taking the
+$\pi_w(\cdot \mid y^{\mathrm{pre}})$-mixture of the suffix subprobabilities preserves both the
+domination factor $\exp(M m(C + \eta)\ln 2 + M b\ln 2 + \xi N)$ and the discarded mass bound
+$e^{-c_s N}$ uniformly in $y^{\mathrm{pre}}$. Coupling this conditional suffix restriction with
+the prefix restriction of Lemma~\ref{lem:prefix-exp} ($Q_{\mathrm{pre}}$, exponent $\xi N$,
+loss $e^{-c_p N}$, where $N := M L$) against the product reference $Q_{\mathrm{pre}} \otimes V$
+via the restriction principle~\eqref{eq:restriction-principle} gives
+\[
+  P_{\mathrm{succ}}
+  \le e^{-c_p N} + e^{-c_s N}
+    + \frac{\exp\!\bigl(2\xi N + M m(C + \eta)\ln 2 + M b\ln 2\bigr)}{K}.
+\]
+By~\eqref{eq:suffix-rate} and $L \ge 16(C + 3\eta + b)/g$ (for large $M$), the numerator exponent
+is bounded above by $(R - g/2) N \ln 2$. Since $K \ge 2^{N R} = \exp(R N \ln 2)$, the ratio term
+is at most $\exp(-(g\ln 2/2) N)$. Setting $c' := \min(c_p, c_s, g\ln 2 / 2) > 0$ gives
+$P_{\mathrm{succ}} \le 3 e^{-c' N} \le e^{-(c'/2) N}$ once $L \ge (2\ln 3)/c'$,
+proving~\eqref{eq:exp-strong-converse} with $c := c'/2$.
+
+Finally, if any $R > R_0$ were achievable, pick $R' \in (R_0, R)$; for all large $M$,
+$\max(1, \lfloor 2^{M L R} \rfloor) \ge 2^{M L R'}$, so~\eqref{eq:exp-strong-converse} forces
+$P_e = 1 - P_{\mathrm{succ}} \to 1$, contradicting $P_e \le 1/2$. Thus $\Cshuf(d, \beta) \le R_0$.
+\end{IEEEproof}
+
+\section{Indexed Outer-Code Achievability}\label{sec:achievability}
+We now prove that every nonnegative rate strictly below $\Cdel(d) - 1/\beta$ is operationally
+achievable on the shuffled deletion channel.
+
+\begin{proposition}[Maximal-Error Ordered Deletion Coding via Partition Packing]\label{prop:ordered-ach}
+For every $d \in [0, 1]$ and every rate $0 \le r < \Cdel(d)$, for every $\varepsilon > 0$ there
+exists $L_0 \ge 1$ such that for every $L \ge L_0$ and every positive integer $K \le 2^{L r}$,
+there exists an ordered $(L, K)$ deletion code $(\mathrm{enc}, \mathrm{dec})$ on $W_d^{(L)}$
+whose \emph{maximal} decoding error probability is at most $\varepsilon$.
+\end{proposition}
+
+\begin{IEEEproof}
+Set $s := (\Cdel(d) - r)/2 > 0$. Since $\log_2(b + 1)/b \to 0$ as $b \to \infty$, choose $b \ge 1$
+with $\log_2(b + 1) < b s / 4$. By~\eqref{eq:cdel}, $I_b(d) \ge b \Cdel(d) > b(r + s)$, so there
+exists an input law $P$ on $\{0, 1\}^b$ with $I(P, W_d^{(b)}) > b(r + s)$. Set
+$\delta := b s / 12 > 0$, $I := I(P, W_d^{(b)}) - 3\delta$, and
+$e := I - b r - \log_2(b + 1) > 0$.
+
+For any length $L \ge b$, write $L = t b + m$ with $0 \le m < b$, and generate $2K$ i.i.d.\
+codewords by concatenating $t$ independent blocks from $P$ followed by $m$ zeros. Given a received
+trace $y \in \Tr(L)$, the decoder enumerates all partitions of $y$ into $t$ block traces
+$z_1 \in \Tr(b)^t$ plus a remainder trace of length at most $m$---at most $(b + 1)^{t + 1}$
+candidate partitions---and checks whether a unique codeword's $t$-block prefix $x_1$ satisfies the
+likelihood-threshold test $W_d^{(b)\otimes t}(z_1 \mid x_1) \ge 2^{t I} Q^{\otimes t}(z_1)$
+(where $Q := P W_d^{(b)}$) on at least one partition. Every jointly $\delta$-typical pair passes
+this test, so for each message the true partition fails with probability at most $\varepsilon/4$ by
+the joint AEP (for $t \ge t_0$), while for any fixed partition and any independent random codeword
+$X_1' \sim P^{\otimes t}$, summing $P^{\otimes t}(x_1') \mathbf{1}_{\{W_d^{(b)\otimes t}(z_1 \mid x_1')
+\ge 2^{t I} Q^{\otimes t}(z_1)\}}$ gives false-alarm probability at most $2^{-t I}$. By a union
+bound over the remaining $2K - 1$ codewords and $(b + 1)^{t+1}$ partitions, a false partition
+passes with probability at most
+\[
+  2 K (b + 1)^{t + 1} 2^{-t I}
+  \le 2 (b + 1) 2^{b r}\, 2^{-t e}
+  \le \frac{\varepsilon}{4}
+\]
+for $t \ge t_1$ (since $K \le 2^{L r} \le 2^{(t b + b)r}$). Thus random coding achieves average
+error at most $\varepsilon/2$ over $2K$ codewords; expurgating the worst half yields a
+deterministic $(L, K)$ code with maximal error probability at most $\varepsilon$.
+\end{IEEEproof}
+
+\begin{theorem}[Permutation-Invariant Indexed Outer-Code Achievability]\label{thm:achievability}
+Fix $d \in (0, 1)$, $\beta > 1$, and $r \ge 0$ achievable in maximal error on the ordered binary
+deletion channel (in the sense of Proposition~\ref{prop:ordered-ach}). Then every rate $R \ge 0$
+satisfying $R < r - 1/\beta$ is achievable on the shuffled binary deletion channel. Consequently,
+\begin{equation}\label{eq:cap-lower}
+  \Cshuf(d, \beta) \ge \max\!\left\{0,\; \Cdel(d) - \frac{1}{\beta}\right\}.
+\end{equation}
+\end{theorem}
+
+\begin{IEEEproof}
+Let $0 \le R < r - 1/\beta$, and define $r_0 := (R + r - 1/\beta)/2 \in (R, r - 1/\beta)$ and
+$\tau := (r_0 - R)/(8 r_0) \in (0, 1/8]$ (so $4\tau \le 1/2 < 1$ and $(1 - 4\tau) r_0 - R =
+(r_0 - R)/2 > 0$). Given $\varepsilon > 0$, apply Proposition~\ref{prop:ordered-ach} at inner error
+tolerance $\tau \varepsilon$ to obtain $L_0$, and take $M$ large enough that $L = \lfloor \beta\log_2 M \rfloor$
+satisfies $L \ge \max(L_0,\, \frac{1 + 1/\beta}{r - 1/\beta - r_0},\, \frac{1}{(1 - 4\tau)r_0 - R})$.
+
+Set the payload alphabet size $q := \lfloor 2^{L r} / M \rfloor$ and error-correction parameter
+$t := \lfloor \tau M \rfloor$. Because $\log_2 M < (L + 1)/\beta$ and
+$L(r - 1/\beta - r_0) \ge 1 + 1/\beta$, we have $2^{L r}/M \ge 2^{L r_0 + 1}$, hence
+$q \ge 2^{L r_0} \ge 1$ and $M q \le 2^{L r}$. Therefore the ordered inner code maps each pair
+$(j, a) \in [M] \times [q]$ to a length-$L$ strand with maximal deletion error at most
+$\tau \varepsilon$.
+
+For the outer code of length $M$ over $[q]$ and minimum Hamming distance $4t + 1$, the Hamming
+ball of radius $4t$ has volume
+\[
+  V(M, q, 4t)
+  := \sum_{j=0}^{4t} \binom{M}{j}(q - 1)^j
+  \le \left(\sum_{j=0}^{4t} \binom{M}{j}\right) q^{4t}
+  \le 2^M q^{4t}.
+\]
+With $K = \max(1, \lfloor 2^{M L R} \rfloor) \le 2^{M L R}$, our lower bound on $L$ implies
+$M L R + M \le L r_0 (M - 4t)$, so $K \cdot V(M, q, 4t) \le 2^{M L R + M} q^{4t} \le
+q^{M - 4t} q^{4t} = q^M$. By the Gilbert--Varshamov bound, there exists an outer code
+$\mathrm{enc}_{\mathrm{out}} : [K] \to [q]^M$ of minimum Hamming distance at least $4t + 1$,
+hence uniquely correcting up to $2t$ coordinate errors.
+
+To encode message $w \in [K]$, write strand $j \in [M]$ as $\mathrm{enc}_{\mathrm{in}}(j,
+\mathrm{enc}_{\mathrm{out}}(w)_j)$. Given unordered traces $(y_1, \dots, y_M)$, the decoder runs
+$\mathrm{dec}_{\mathrm{in}}$ on each trace to obtain pairs $u_j = (\hat{\imath}_j, \hat{a}_j) \in
+[M] \times [q]$, constructs the \emph{singleton-hit payload vector} $\hat{x} \in [q]^M$ by setting
+$\hat{x}_i := \hat{a}_j$ whenever $i$ is reported by a unique trace $j$ (and a fixed fallback
+symbol otherwise), and feeds $\hat{x}$ to the bounded-distance outer decoder. Clearly $\hat{x}$
+depends only on the unordered multiset of pairs $\{u_1, \dots, u_M\}$, so the overall decoder is
+permutation-invariant. Moreover, each erroneous inner decision $u_j \neq (j, x_j)$ can corrupt at
+most \emph{two} coordinates of $\hat{x}$: its true coordinate $j$ (now missing or duplicated) and
+the falsely claimed coordinate $\hat{\imath}_j$. Hence if at most $t$ strands suffer inner errors,
+then $d_H(\hat{x}, x) \le 2t$ and outer decoding succeeds. By Markov's inequality on the number of
+erroneous strands, every message $w \in [K]$ has decoding error probability at most
+\[
+  \frac{\E[\text{\# wrong inner strands}]}{t + 1}
+  \le \frac{M \tau \varepsilon}{t + 1}
+  \le \varepsilon,
+\]
+since $t + 1 > \tau M$. Thus $R$ is achievable, and combining with Proposition~\ref{prop:ordered-ach}
+(and the trivial achievability of $R = 0$) proves~\eqref{eq:cap-lower}.
+\end{IEEEproof}
+
+\section{Elementary Positivity of Binary Deletion Capacity}\label{sec:positivity}
+To derive the unclipped large-$\beta$ Shomorony--Heckel identity~\eqref{eq:cap-large-beta} from
+the clipped formula~\eqref{eq:cap-clipped}, we require $\Cdel(d) > 0$ for every $d \in (0, 1)$.
+While positivity of $\Cdel(d)$ has long been known~\cite{DiggaviGrossglauser2006,Mitzenmacher2009},
+we give a short, completely elementary proof via alternating monochromatic runs and vanishing-run
+boundary tags.
+
+\begin{theorem}[Alternating-Run Positivity of $\Cdel(d)$]\label{thm:positivity}
+For every $d \in (0, 1)$, there exists an integer $k \ge 1$ such that
+$I_{5 k m}(d) \ge m / 4$ for every integer $m \ge 1$, and consequently
+\begin{equation}\label{eq:cdel-pos}
+  \Cdel(d) \ge \frac{1}{20 k} > 0.
+\end{equation}
+\end{theorem}
+
+\begin{IEEEproof}
+Fix $d \in (0, 1)$ and let $p := 1 - d > 0$ be the retention probability. For an integer $k \ge 1$,
+encode each binary symbol $x \in \{0, 1\}$ into a $5k$-bit block consisting of two alternating
+monochromatic runs:
+\[
+  \phi_k(0) := 0^k 1^{4k}, \qquad \phi_k(1) := 0^{4k} 1^k.
+\]
+Let $X_1, \dots, X_m \stackrel{\mathrm{i.i.d.}}{\sim} \mathrm{Unif}\{0, 1\}$ and feed the
+concatenated length-$5km$ word $\phi_k(X_1)\cdots\phi_k(X_m)$ into $\Del_d$, producing output
+trace $Y$ and underlying tuple $Z = (Z_1, \dots, Z_{2m}) \in \{0, \dots, 4k\}^{2m}$ of surviving
+lengths of the $2m$ alternating runs ($0$-runs at odd positions, $1$-runs at even positions).
+
+\emph{Step 1 (Single-block run-pair mutual information):} For a single block $(Z_{2i-1}, Z_{2i})$,
+one run has length $\mathrm{Bin}(4k, p)$ and the other $\mathrm{Bin}(k, p)$ independently.
+Deciding $\hat{X}_i = 1$ iff $Z_{2i-1} > Z_{2i}$ errs only when the shorter surviving run is at
+least as long as the longer surviving run. Their difference has mean $3 k p$ and variance
+$(4k + k)p(1 - p) = 5 k p d \le 5 k p$, so Chebyshev's inequality bounds the discrimination error
+by
+\[
+  e_k := \Pr(\hat{X}_i \neq X_i) \le \frac{5 k p}{(3 k p)^2} = \frac{5}{9 k (1 - d)}.
+\]
+By Fano's inequality for a uniform bit, $I(X_i; Z_{2i-1}, Z_{2i}) \ge 1 - h_2(e_k)$. Summing over
+$m$ independent blocks gives $I(X^m; Z) \ge m(1 - h_2(e_k))$.
+
+\emph{Step 2 (Vanishing-run boundary tags):} Because adjacent input runs alternate between $0$ and
+$1$, the concatenated output trace $Y$ alone determines the entire vector $Z$ \emph{except} where a
+run vanishes completely ($Z_r = 0$), merging its two neighboring runs of the same bit. Define the
+optional tag vector $T = (T_1, \dots, T_{2m}) \in (\{\bot\} \cup \{0, \dots, 4k\})^{2m}$ that
+reveals $Z_r$ whenever $Z_r = 0$ or an adjacent run ($r - 1$ or $r + 1$) vanishes, and outputs
+$\bot$ otherwise. By induction on the run sequence, the pair $(Y, T)$ uniquely recovers $Z$ on the
+entire support of $(X^m, Z)$. Each coordinate $r \in [2m]$ has $\Pr(Z_r = 0) \le d^k$ (since every
+input run has length at least $k$), so by the union bound over $\{r - 1, r, r + 1\}$, the
+reveal probability of $T_r$ is at most $3 d^k$. Whenever $3 d^k \le 1/2$, grouping by the reveal
+indicator bounds each coordinate's entropy by $h_2(3 d^k) + 3 d^k \log_2(4k + 1)$, so
+\[
+  H(T) \le \sum_{r=1}^{2m} H(T_r)
+  \le 2 m\Bigl(h_2(3 d^k) + 3 d^k \log_2(4k + 1)\Bigr).
+\]
+
+\emph{Step 3 (Choice of $k$ and subadditivity):} As $k \to \infty$, both $5/(9k(1-d)) \to 0$ and
+$3 d^k \log_2(4k + 1) \to 0$. Choose $k \ge 1$ large enough that $5/(9k(1-d)) \le 1/2$,
+$h_2(5/(9k(1-d))) \le 1/2$, $3 d^k \le 1/2$, and $h_2(3 d^k) + 3 d^k \log_2(4k + 1) \le 1/8$.
+Then $I(X^m; Z) \ge m/2$ and $H(T) \le m/4$. Since $(Y, T)$ determines $Z$,
+\[
+  I_{5 k m}(d) \ge I(X^m; Y) \ge I(X^m; Y, T) - H(T) \ge I(X^m; Z) - H(T) \ge \frac{m}{4}
+\]
+for every $m \ge 1$. Subadditivity of $n \mapsto I_n(d)$ gives
+$I_n(d)/n \ge I_{5 k n}(d)/(5 k n) \ge 1/(20 k)$ for every $n \ge 1$, so
+$\Cdel(d) = \inf_{n \ge 1} I_n(d)/n \ge 1/(20 k) > 0$.
+\end{IEEEproof}
+
+\begin{IEEEproof}[Proof of Theorem~\ref{thm:capacity}]
+Combining Theorems~\ref{thm:strong-converse} and~\ref{thm:achievability} yields
+$\Cshuf(d, \beta) = \max\{0,\, \Cdel(d) - 1/\beta\}$ for every $d \in (0, 1)$ and $\beta > 1$,
+proving~\eqref{eq:cap-clipped}. By Theorem~\ref{thm:positivity}, $\Cdel(d) > 0$, so
+$\beta_0 := 1 + 1/\Cdel(d) > 1$ is well defined; for all $\beta \ge \beta_0$, we have
+$1/\beta < \Cdel(d)$, so~\eqref{eq:cap-clipped} reduces to~\eqref{eq:cap-large-beta}.
+\end{IEEEproof}
+
+\section{Discussion and Open Problems}\label{sec:discussion}
+
+\begin{remark}[Formal Verification]\label{rem:lean}
+Lemmas~\ref{lem:info-radius}--\ref{lem:prefix-exp}, Proposition~\ref{prop:ordered-ach}, and
+Theorems~\ref{thm:capacity}--\ref{thm:positivity} have been formally verified in Lean~4 using
+Mathlib, with no custom axioms beyond the standard foundations of Lean~4 and no external numerical
+solvers. Supplementary verification code is available as an archival artifact.
+\end{remark}
+
+Three natural open directions remain beyond the one-read independent-deletion model resolved here:
+\begin{enumerate}
+  \item \emph{Multiple noisy reads and random sampling:} Extending this strong-converse framework
+    to the shuffling-sampling channel with Poissonized or fixed coverage depth $c$, where each
+    strand may be drawn zero, one, or multiple times with independent deletions
+    (extending~\cite{ShomoronyHeckel2021,WeinbergerMerhav2022} to synchronization noise).
+  \item \emph{Insertion, deletion, and substitution noise:} Determining whether the same
+    strong-converse architecture and shuffling-penalty law hold when each strand undergoes
+    i.i.d.\ insertions, deletions, and substitutions simultaneously (where trace lengths are
+    unbounded).
+  \item \emph{Sharp error exponents:} Refining the constant $c > 0$ in
+    Theorem~\ref{thm:strong-converse} to characterize the exact strong-converse and reliability
+    exponents of the shuffled binary deletion channel.
+\end{enumerate}
+
+\section*{Acknowledgment}
+This work was carried out by AI agents under human direction. The main results were validated by
+machine-checked Lean~4 proofs and were cross-checked by independent AI referee agents; no separate
+human review was performed.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

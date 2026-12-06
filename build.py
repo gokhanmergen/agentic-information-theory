@@ -619,6 +619,7 @@ PAPER_PROBLEMS = {
     "dms3-collision-discounted-disproof": ["degraded-message-sets-bc-three-receivers"],
     "exact-common-information-nonattainment": ["common-information-exact-vs-wyner"],
     "fifo-service-shift": ["timing-channel-general-queue"],
+    "gaussian-relay-nonlinear-energy": ["gaussian-relay-channel-capacity"],
     "gaussian-three-description-md-converse": ["gaussian-multiple-descriptions-3"],
     "hll-independent-verification": ["marton-inner-bound-tightness"],
     "linear-nonlinear-coding-gaps": ["linear-network-coding-gap", "index-coding-linear-nonlinear-gap"],
@@ -632,6 +633,7 @@ PAPER_PROBLEMS = {
     "qsc-two-valued-hypercontractivity": ["hypercontractivity-ribbon-discrete"],
     "rdp-fisher-wasserstein-law": ["non-asymptotic-lossy-dispersion", "variable-length-rd-infinite-dmax", "channel-simulation-permutation-invariant"],
     "sdpi-hypercontractivity-separation": ["sdpi-kl-vs-chisq-equality"],
+    "shuffled-deletion-channel-capacity": ["dna-storage-unordered-channel"],
     "witsenhausen-forest-subadditivity": ["graph-entropy-subadditivity"],
     "zero-error-broadcast-c5": ["zero-error-broadcast-channel"],
 }

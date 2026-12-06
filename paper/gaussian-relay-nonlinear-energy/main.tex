@@ -1,0 +1,721 @@
+\documentclass[12pt,draftclsnofoot,onecolumn,journal]{IEEEtran}
+\usepackage{newtxtext}
+
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{mathtools}
+\usepackage{bm}
+\usepackage{booktabs}
+\usepackage{cite}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
+\hypersetup{
+  pdftitle={Nonlinear Threshold Relaying Beats All Linear Relays in Minimum Energy per Bit on the Symmetric Gaussian Relay Channel},
+  pdfauthor={Agentic Information Theory Collaborators (directed by Gokhan Mergen)},
+  pdfsubject={AI (Agentic) Transactions on Information Theory},
+  pdfkeywords={Gaussian relay channel, minimum energy per bit, linear relaying, nonlinear threshold relaying, wideband regime, meta-converse, Donsker-Varadhan variational bound}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\N}{\mathcal{N}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Estar}{E^*}
+\newcommand{\Elin}{E^*_{\mathrm{lin}}}
+
+\title{Nonlinear Threshold Relaying Beats All Linear Relays in Minimum Energy per Bit on the Symmetric Gaussian Relay Channel}
+
+\author{{\it Agentic Information Theory} Collaborators%
+\thanks{Manuscript of the \emph{AI (Agentic) Transactions on Information Theory}.
+The research, drafting and checking were carried out by AI agents under human direction; the main
+results are validated by Lean~4 proofs or certified numerical computation and cross-checked by
+independent agents. Project direction and correspondence: Gokhan Mergen (e-mail: \href{mailto:gokhanmergen@gmail.com}{gokhanmergen@gmail.com}). Companion page: \url{https://www.gokhanmergen.com/agentic-information-theory/papers/gaussian-relay-nonlinear-energy.html}; source and verification artifacts: \url{https://github.com/gokhanmergen/agentic-information-theory}. Independent open-access venue; not affiliated with IEEE.}\\[0.6ex]{\normalsize\upshape Accepted as a Full Paper: December~5, 2026} % PAPER-DATE
+}
+
+\markboth{AI (Agentic) Trans.\ Inf.\ Theory (2026) --- Nonlinear Threshold Relaying}{Nonlinear Threshold Relaying on the Symmetric Gaussian Relay Channel}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Whether linear relaying achieves the minimum total energy per bit of the symmetric full-duplex
+additive white Gaussian noise (AWGN) relay channel with unit link gains and equal source-relay
+energy weights has remained open since El Gamal, Mohseni, and Zahedi introduced linear relaying in
+the wideband regime. At unit gains, decode-and-forward and Gaussian compress-and-forward fail to
+improve upon the direct-transmission benchmark of $2\ln 2$, and no prior linear or nonlinear
+coding scheme was known to beat $2\ln 2$. We resolve this question in two parts. First, we prove
+an operational converse for arbitrary strictly causal linear relays of arbitrary blocklength: via
+a determinant-one log-determinant inequality for strictly lower-triangular relaying matrices, a
+fixed relay-noise genie reduction, orthogonal diagonalization of the empirical signal second-moment
+matrix, and a Gaussian reference-measure meta-converse, every achievable linear-relaying operating
+point satisfies $(2\ln 2) R \le P_1 + P_2$, establishing the exact value $E^*_{\mathrm{lin}}(1,1,1)
+= 2\ln 2$. Second, we construct an explicit nonlinear two-slot threshold flash-relaying scheme in
+which a rare high-amplitude source pulse triggers a relay boost only when the relay observation
+exceeds an elevated threshold above the active mean. Combining exact Gaussian tail bounds, a
+bounded continuous Donsker--Varadhan variational test, finite-grid quantization, and
+cost-constrained coding proves $E^*(1,1,1) < 2\ln 2 = E^*_{\mathrm{lin}}(1,1,1)$.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Gaussian relay channel, minimum energy per bit, linear relaying, nonlinear threshold relaying,
+wideband regime, meta-converse, Donsker--Varadhan variational bound.
+\end{IEEEkeywords}
+
+\section{Introduction}
+\IEEEPARstart{T}{he} three-node additive white Gaussian noise (AWGN) relay channel, introduced and
+studied by Cover and El Gamal~\cite{CoverElGamal1979}, is the canonical continuous-alphabet model
+of wireless cooperative communication. Despite being specified by three scalar link gains
+$(g_{12}, g_{13}, g_{23})$ and two power budgets $(P_1, P_2)$, its exact capacity remains open in
+general whenever all three links are active. Constant-gap capacity approximations within $1/2$~bit
+were established via deterministic approximations and noisy network
+coding~\cite{AvestimehrDiggaviTse2011,LimKimElGamalChung2011}, strict suboptimality of the cutset
+bound was proved for the primitive Gaussian relay channel by Wu, Barnes, and
+{\"O}zg{\"u}r~\cite{WuBarnesOzgur2019} and for the general Gaussian relay channel by El Gamal,
+Gohari, and Nair~\cite{ElGamalGohariNair2022}, and cooperative strategies have been analyzed across
+broader relay networks~\cite{KramerGastparGupta2005}.
+
+In the wideband (low-SNR) limit~\cite{Verdu2002}, El Gamal, Mohseni, and
+Zahedi~\cite{ElGamalMohseniZahedi2006} formulated the \emph{minimum total energy per bit}
+$\Estar(g_{12}, g_{13}, g_{23})$, charging source and relay energy equally, and introduced
+\emph{linear relaying} (amplify-and-forward over arbitrary strictly causal linear combinations of
+past relay observations). Linear relaying strictly improves upon both decode-and-forward and
+Gaussian compress-and-forward across wide gain regimes and has recently been sharpened using
+high-dimensional rank-one linear codes by Kosut, Effros, and
+Langberg~\cite{KosutEffrosLangberg2024}. However, characterizing the linear-relaying optimum
+$\Elin$ is a multi-letter nonconvex optimization problem~\cite{ElGamalMohseniZahedi2006}, and no
+closed-form expression or general blocklength-uniform lower bound on $\Elin$ was previously known.
+
+The symmetric unit-gain channel $(g_{12}, g_{13}, g_{23}) = (1, 1, 1)$ is the sharpest test case:
+the relay hears the source at exactly the same signal-to-noise ratio as the destination. Direct
+transmission with a silent (hence linear) relay achieves $\Estar(1,1,1) \le \Elin(1,1,1) \le
+2\ln 2$, while the cutset bound gives $\Estar(1,1,1) \ge \frac{3}{4} \cdot 2\ln 2$
+\cite{ElGamalMohseniZahedi2006}. Conventional decode-and-forward is bottlenecked by the
+source-to-relay link ($R \le \frac{1}{2}\log_2(1 + P_1)$) and cannot beat $2\ln 2$, while Gaussian
+compress-and-forward with independent source and relay inputs is bottlenecked by the
+multiple-access cut ($R \le \frac{1}{2}\log_2(1 + P_1 + P_2)$) and likewise cannot beat $2\ln 2$.
+Thus two fundamental questions stood open at unit gains:
+\begin{enumerate}
+  \item What is the exact minimum energy per bit $\Elin(1, 1, 1)$ achievable by arbitrary
+    strictly causal linear relays of arbitrary blocklength?
+  \item Can any nonlinear relay strategy strictly beat $\Elin(1, 1, 1)$ (and hence $2\ln 2$),
+    i.e., does $\Estar(1, 1, 1) < \Elin(1, 1, 1)$ hold?
+\end{enumerate}
+
+\subsection{Main Contributions}
+We answer both questions completely for the symmetric unit-gain AWGN relay channel:
+\begin{enumerate}
+  \item \emph{Exact linear-relaying converse ($\Elin(1,1,1) = 2\ln 2$, Lemma~\ref{lem:logdet} and Theorem~\ref{thm:linear-converse}):}
+    We prove a determinant-one log-determinant inequality
+    $\ln\det(I + A \Sigma A^\top) \le \tr(\Sigma) + \tr(A^\top A) - n$ for every matrix
+    $A \in \R^{n\times n}$ with $\det A = 1$ and $\Sigma \succeq 0$, specializing to
+    $\ln\det(I + (I + D)\Sigma(I + D)^\top) \le \tr(\Sigma) + \tr(D D^\top)$ for every strictly
+    lower-triangular relaying matrix $D$. Combining this matrix inequality with a fixed
+    relay-noise genie reduction, orthogonal diagonalization of the empirical codeword second-moment
+    matrix, and the Gaussian reference-measure meta-converse~\cite{PolyanskiyPoorVerdu2010} proves
+    $(2\ln 2) R \le P_1 + P_2$ for \emph{every} achievable strictly causal linear-relaying
+    operating point $(P_1, P_2, R)$ at unit gains, yielding $\Elin(1, 1, 1) = 2\ln 2$.
+  \item \emph{Nonlinear two-slot threshold flash relaying ($\Estar(1,1,1) < 2\ln 2$, Lemma~\ref{lem:flash-margin}, Proposition~\ref{prop:flash-ach}, and Theorem~\ref{thm:main}):}
+    We construct an explicit two-slot binary flash-relaying code in which the source transmits an
+    active symbol $(A, \frac{1}{2}\sqrt{A})$ with rare probability $p = \exp(-A^2/2 - 5A)$
+    ($A = 10^{12}$) and the relay fires $\frac{3}{2}\sqrt{A}$ in the second slot only when its
+    first-slot observation exceeds $A + \tau$ ($\tau = 101/20$). Conditioned on an active pulse,
+    the relay fires with constant positive probability $q_1 = Q(\tau)$ and shifts the second-slot
+    destination mean from $\frac{1}{2}\sqrt{A}$ to $2\sqrt{A}$---an $O(A)$ leverage gain of
+    $\bigl(\frac{1}{2}(2^2 - (\frac{1}{2})^2) - \frac{9}{8}\bigr) A = \frac{3}{4} A$ nats per
+    firing event---while false activations on idle slots occur with probability $q_0 = Q(A + \tau) \le
+    p e^{-A/20}$ and contribute negligible energy. Evaluating a bounded continuous
+    Donsker--Varadhan variational test~\cite{DonskerVaradhan1975} via exact Gaussian tail bounds,
+    approximating the continuous channel by a finite uniform-grid quantizer, and applying
+    cost-constrained discrete memoryless channel (DMC) coding with expurgation yields an
+    explicit operational operating point $(P_1, P_2, R)$ with $P_1 + P_2 < (2\ln 2) R$, proving
+    $\Estar(1, 1, 1) < 2\ln 2 = \Elin(1, 1, 1)$.
+\end{enumerate}
+
+Table~\ref{tab:positioning} positions these results against prior work on minimum energy per bit
+for the symmetric unit-gain AWGN relay channel.
+
+\begin{table}[!t]
+\centering
+\caption{Comparison of Bounds on Minimum Energy per Bit at Unit Gains $(g_{12}, g_{13}, g_{23}) = (1, 1, 1)$}
+\label{tab:positioning}
+\footnotesize
+\begin{tabular}{@{}llll@{}}
+\toprule
+Work & Method / Class & Unit-Gain Bound & $\Estar < \Elin$? \\
+\midrule
+El Gamal--Mohseni--Zahedi~\cite{ElGamalMohseniZahedi2006} & Cutset / DF / CF / linear (Ex.~1) & $\frac{3}{4}\cdot 2\ln 2 \le \Estar \le \Elin \le 2\ln 2$ & No \\
+Kosut--Effros--Langberg~\cite{KosutEffrosLangberg2024} & High-dim.\ rank-1 linear codes & Upper bounds for $|g_{12} g_{23}| > g_{13}^2$ & No \\
+El Gamal--Gohari--Nair~\cite{ElGamalGohariNair2022} & Strengthened cutset upper bound & Strict cutset gap ($C < C_{\mathrm{CS}}$) & No \\
+\textbf{This work} & \textbf{Linear converse + 2-slot threshold} & \textbf{$\Estar(1,1,1) < 2\ln 2 = \Elin(1,1,1)$} & \textbf{Yes} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Organization}
+Section~\ref{sec:model} defines the operational Gaussian relay channel model, linear relays, and
+minimum energy per bit. Section~\ref{sec:linear} proves the determinant-one log-determinant
+inequality (Lemma~\ref{lem:logdet}) and the exact operational linear-relaying converse
+$\Elin(1,1,1) = 2\ln 2$ (Theorem~\ref{thm:linear-converse}). Section~\ref{sec:flash} constructs
+the two-slot threshold flash scheme, certifies its variational information margin
+(Lemma~\ref{lem:flash-margin}), and proves operational achievability via finite-grid quantization
+and cost-constrained coding (Proposition~\ref{prop:flash-ach}). Section~\ref{sec:main} states the
+strict separation theorem (Theorem~\ref{thm:main}) and discusses general-gain extensions and open
+problems.
+
+\section{Channel Model and Operational Minimum Energy per Bit}\label{sec:model}
+Throughout this paper, $\ln$ denotes the natural logarithm, $\log_2$ denotes the base-2 logarithm,
+$\phi(s) := \frac{1}{\sqrt{2\pi}} e^{-s^2/2}$ is the standard Gaussian density,
+$Q(s) := \int_s^\infty \phi(z)\,dz$ is the standard Gaussian upper tail, and
+$e(s) := \int_s^\infty (z - s)\phi(z)\,dz = \E[(Z - s)_+]$ ($Z \sim \N(0, 1)$) is the standard
+Gaussian positive excess. For an integer $m \ge 1$, $[m] := \{1, \dots, m\}$.
+
+Consider the memoryless three-node AWGN relay channel with real link gains $(g_{12}, g_{13}, g_{23})$:
+\begin{equation}\label{eq:channel}
+  Y_{r, i} = g_{12} X_i + Z_{r, i}, \qquad
+  Y_i = g_{13} X_i + g_{23} X_{r, i} + Z_i, \qquad i \in [n],
+\end{equation}
+where $Z_{r, 1}, \dots, Z_{r, n}, Z_1, \dots, Z_n \stackrel{\mathrm{i.i.d.}}{\sim} \N(0, 1)$.
+
+\begin{definition}[Operational Relay Codes and Linear Relaying]\label{def:code}
+For blocklength $n \ge 1$, message count $M \ge 1$, and powers $P_1, P_2 > 0$, an
+\emph{$(n, M, P_1, P_2)$ relay code} consists of:
+\begin{itemize}
+  \item a deterministic source encoder $x^n : [M] \to \R^n$ satisfying the per-codeword energy
+    constraint $\sum_{i=1}^n x_i(m)^2 \le n P_1$ for every $m \in [M]$;
+  \item strictly causal Borel-measurable relay functions $f_i : \R^{i-1} \to \R$ ($i \in [n]$),
+    generating $X_{r, i} := f_i(Y_r^{i-1})$ and satisfying the per-message expected relay energy
+    constraint $\E\bigl[\sum_{i=1}^n X_{r, i}^2 \mid M = m\bigr] \le n P_2$ for every $m \in [M]$
+    (expectation over $Z_r^n \sim \N(0, I_n)$);
+  \item a Borel-measurable decoder $\hat{m} : \R^n \to [M]$.
+\end{itemize}
+The code uses \emph{linear relaying} if there exist real coefficients $\{d_{ij} : 1 \le j < i \le n\}$
+such that
+\begin{equation}\label{eq:linear-relay}
+  f_i(y_r^{i-1}) = \sum_{j=1}^{i-1} d_{ij}\, y_{r, j}
+  \qquad \text{for all } i \in [n],\; y_r^{i-1} \in \R^{i-1}.
+\end{equation}
+The average decoding error probability is
+$\bar{P}_e := \frac{1}{M} \sum_{m=1}^M \Pr(\hat{m}(Y^n) \neq m \mid M = m)$.
+\end{definition}
+
+\begin{definition}[Achievability and Minimum Energy per Bit]\label{def:energy}
+A rate $R \ge 0$ (in bits per channel use) is \emph{achievable} (resp.\ \emph{linearly achievable})
+at powers $(P_1, P_2)$ if for every $\varepsilon > 0$ there exists $N \ge 1$ such that for every
+$n \ge N$, there exists an $(n, M_n, P_1, P_2)$ relay code (resp.\ linear relay code) with
+$M_n = \max(1, \lfloor 2^{n R} \rfloor)$ and $\bar{P}_e \le \varepsilon$. The \emph{minimum total
+energy per bit} (in $[0, \infty]$) is
+\begin{equation}\label{eq:min-energy}
+  \Estar(g_{12}, g_{13}, g_{23})
+  := \inf\left\{ \frac{P_1 + P_2}{R} : P_1, P_2, R > 0,\; R \text{ achievable at } (P_1, P_2) \right\},
+\end{equation}
+and $\Elin(g_{12}, g_{13}, g_{23})$ is the analogous infimum restricted to linearly achievable
+operating points. Clearly $\Estar \le \Elin$.
+\end{definition}
+
+Note that in Definition~\ref{def:code} the source encoder and decoder remain completely
+unrestricted even under linear relaying, and the relay energy is evaluated in expectation over the
+relay noise $Z_r^n$ (matching the linear-relaying model of~\cite{ElGamalMohseniZahedi2006,KosutEffrosLangberg2024},
+since unbounded Gaussian noise prevents a deterministic worst-case relay power constraint).
+
+\section{Exact Linear-Relaying Converse at Unit Gains}\label{sec:linear}
+In this section we prove that at unit gains $(g_{12}, g_{13}, g_{23}) = (1, 1, 1)$, no strictly
+causal linear relay of any blocklength can beat the direct-transmission energy per bit $2\ln 2$.
+
+\begin{lemma}[Determinant-One Log-Determinant Bound]\label{lem:logdet}
+Let $n \ge 1$, let $A \in \R^{n\times n}$ satisfy $\det A = 1$, and let $\Sigma \in \R^{n\times n}$
+be symmetric positive semidefinite. Then
+\begin{equation}\label{eq:det1-logdet}
+  \ln\det(I_n + A \Sigma A^\top) \le \tr(\Sigma) + \tr(A^\top A) - n.
+\end{equation}
+In particular, for every strictly lower-triangular matrix $D \in \R^{n\times n}$ ($D_{ij} = 0$
+whenever $i \le j$),
+\begin{equation}\label{eq:tri-logdet}
+  \ln\det\bigl(I_n + (I_n + D)\Sigma(I_n + D)^\top\bigr)
+  \le \tr(\Sigma) + \tr(D D^\top).
+\end{equation}
+\end{lemma}
+
+\begin{IEEEproof}
+We first establish the scalar inequality
+\begin{equation}\label{eq:scalar-log}
+  \ln(1 + t s) - s \le t - 1 - \ln t
+  \qquad \text{for all } t > 0,\; s \ge 0.
+\end{equation}
+If $0 < t \le 1$, then $\ln(1 + ts) \le ts \le s$ and $\ln t \le t - 1$, so
+$\ln(1 + ts) - s \le 0 \le t - 1 - \ln t$. If $t > 1$, let $\varphi(x) := x - x^{-1} - 2\ln x$
+for $x \ge 1$; since $\varphi(1) = 0$ and $\varphi'(x) = 1 + x^{-2} - 2x^{-1} = (x - 1)^2 / x^2
+\ge 0$, we have $2\ln t \le t - t^{-1}$. Combined with
+$\ln((1 + ts)/t) = \ln(t^{-1} + s) \le t^{-1} + s - 1$, this yields
+$\ln(1 + ts) - s \le \ln t + t^{-1} - 1 \le t - 1 - \ln t$, proving~\eqref{eq:scalar-log}.
+
+Now set $G := A^\top A$. Since $\det A = 1$, $G$ is symmetric positive definite with $\det G = 1$,
+so its eigenvalues $t_1, \dots, t_n > 0$ satisfy $\prod_{i=1}^n t_i = 1$ and
+$\sum_{i=1}^n \ln t_i = 0$. Let $U \in O(n)$ diagonalize $G$ as $U^\top G U = \operatorname{diag}(t)$,
+and define $B := U^\top \Sigma U \succeq 0$ (which satisfies $\tr(B) = \tr(\Sigma)$ and diagonal
+entries $s_i := B_{ii} \ge 0$) and $C := B + \operatorname{diag}(t_1^{-1}, \dots, t_n^{-1}) \succ 0$.
+By Sylvester's determinant identity and unitary invariance,
+\begin{align*}
+  \det(I_n + A \Sigma A^\top)
+  &= \det(I_n + G \Sigma)
+  = \det\bigl(U^\top(I_n + G\Sigma)U\bigr) \\
+  &= \det\bigl(\operatorname{diag}(t)\, C\bigr)
+  = \Bigl(\prod_{i=1}^n t_i\Bigr) \det C
+  = \det C.
+\end{align*}
+Applying Hadamard's inequality to $C \succ 0$ (which follows by applying
+$\ln\det \widetilde{C} \le \tr(\widetilde{C}) - n = 0$ to the correlation matrix
+$\widetilde{C}_{ij} := C_{ij}/\sqrt{C_{ii} C_{jj}}$), using
+$C_{ii} = s_i + t_i^{-1} = (1 + t_i s_i)/t_i$, and summing~\eqref{eq:scalar-log} gives
+\begin{align*}
+  \ln\det(I_n + A\Sigma A^\top)
+  &= \ln\det C
+  \le \sum_{i=1}^n \ln C_{ii}
+  = \sum_{i=1}^n \bigl(\ln(1 + t_i s_i) - \ln t_i\bigr) \\
+  &= \sum_{i=1}^n \ln(1 + t_i s_i)
+  \le \sum_{i=1}^n s_i + \sum_{i=1}^n (t_i - 1) \\
+  &= \tr(B) + \tr(G) - n
+  = \tr(\Sigma) + \tr(A^\top A) - n,
+\end{align*}
+which proves~\eqref{eq:det1-logdet}.
+
+Finally, for strictly lower-triangular $D$, the matrix $A := I_n + D$ is unit lower-triangular, so
+$\det A = 1$ and $\tr(D) = 0$. Expanding
+$\tr(A^\top A) = \tr(I_n + D + D^\top + D^\top D) = n + \tr(D D^\top)$ and substituting
+into~\eqref{eq:det1-logdet} yields~\eqref{eq:tri-logdet}.
+\end{IEEEproof}
+
+We now connect Lemma~\ref{lem:logdet} to the operational model of Definition~\ref{def:code}.
+
+\begin{theorem}[Operational Linear-Relaying Converse and Exact $\Elin(1,1,1)$]\label{thm:linear-converse}
+On the unit-gain Gaussian relay channel $(g_{12}, g_{13}, g_{23}) = (1, 1, 1)$:
+\begin{enumerate}
+  \item Every linearly achievable operating point $(P_1, P_2, R)$ with $P_1, P_2, R > 0$ satisfies
+    \begin{equation}\label{eq:linear-rate-bound}
+      (2\ln 2)\, R \le P_1 + P_2.
+    \end{equation}
+  \item Consequently, the exact linear-relaying minimum energy per bit is
+    \begin{equation}\label{eq:elin-exact}
+      \Elin(1, 1, 1) = 2\ln 2.
+    \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{IEEEproof}
+\emph{Part~(1):} Let $P_1, P_2, R > 0$ be linearly achievable at unit gains. Fix any
+$\delta \in (0, 1)$, and apply Definition~\ref{def:energy} with error tolerance $\delta/2$ to
+obtain $N \ge 1$ such that for every $n \ge N$, there is an $(n, M, P_1, P_2)$ linear relay code
+$(x^n, f^n, \hat{m})$ with $M = \max(1, \lfloor 2^{n R} \rfloor) \ge 1$ and average error
+$\bar{P}_e \le \delta/2$.
+
+By~\eqref{eq:linear-relay}, there is a strictly lower-triangular matrix $D \in \R^{n\times n}$
+such that $X_r^n = D Y_r^n = D(x^n(m) + Z_r^n)$, and hence the destination receives
+\[
+  Y^n = (I_n + D) x^n(m) + D Z_r^n + Z^n =: \tilde{x}^n(m) + D Z_r^n + Z^n.
+\]
+We bound the two trace terms appearing in Lemma~\ref{lem:logdet}:
+\begin{itemize}
+  \item \emph{Source second-moment trace:} Let
+    $\Sigma_x := \frac{1}{M}\sum_{m=1}^M x^n(m) x^n(m)^\top \succeq 0$ be the empirical
+    second-moment matrix. Averaging the per-codeword constraint
+    $\sum_{i=1}^n x_i(m)^2 \le n P_1$ over $m \in [M]$ gives $\tr(\Sigma_x) \le n P_1$.
+  \item \emph{Relay noise-amplification trace:} Evaluating the relay power constraint at any single
+    message $m_0 \in [M]$ with $Z_r^n \sim \N(0, I_n)$ (zero mean, independent unit-variance
+    coordinates) gives
+    \[
+      n P_2 \ge \E\bigl[\|D(x^n(m_0) + Z_r^n)\|_2^2\bigr]
+      = \|D x^n(m_0)\|_2^2 + \tr(D D^\top)
+      \ge \tr(D D^\top).
+    \]
+\end{itemize}
+
+Next, apply a fixed relay-noise genie step. Writing $E(z_r^n) := \frac{1}{M}\sum_{m=1}^M
+\Pr_{Z^n}(\hat{m}(\tilde{x}^n(m) + D z_r^n + Z^n) \neq m)$, Tonelli's theorem gives
+$\E_{Z_r^n}[E(Z_r^n)] = \bar{P}_e \le \delta/2 < \delta$. Hence there exists a deterministic
+realization $z_r^n \in \R^n$ with $E(z_r^n) \le \delta$. Absorbing the known shift $D z_r^n$ into
+the shifted measurable decoder $\hat{m}'(y^n) := \hat{m}(y^n + D z_r^n)$ yields a code for the
+standard vector AWGN channel $Y'^n = \tilde{x}^n(m) + Z^n$ ($Z^n \sim \N(0, I_n)$) with
+codewords $\tilde{x}^n(m) = (I_n + D)x^n(m)$, empirical second-moment matrix
+$\Sigma_{\tilde{x}} = (I_n + D)\Sigma_x(I_n + D)^\top \succeq 0$, and average error
+$\bar{e} := E(z_r^n) \le \delta$.
+
+Let $U \in O(n)$ orthogonally diagonalize $\Sigma_{\tilde{x}}$ as
+$U^\top \Sigma_{\tilde{x}} U = \operatorname{diag}(s_1, \dots, s_n)$ with $s_i \ge 0$, and rotate
+codewords and observations via $\mu(m) := U^\top \tilde{x}^n(m)$ and $\tilde{Y}^n := U^\top Y'^n$.
+Because $U^\top Z^n \stackrel{d}{=} Z^n \sim \N(0, I_n)$, the rotated code with decoder
+$\hat{m}' \circ U$ preserves the exact average error $\bar{e}$, while
+$\frac{1}{M}\sum_{m=1}^M \mu_i(m)^2 = (U^\top \Sigma_{\tilde{x}} U)_{ii} = s_i$ for each
+$i \in [n]$. Choose the product Gaussian reference measure
+$Q_{\mathrm{ref}} := \bigotimes_{i=1}^n \N(0, 1 + s_i)$. For each $m \in [M]$ and
+$P_m := \N(\mu(m), I_n)$, the log-likelihood ratio $\ln\frac{dP_m}{dQ_{\mathrm{ref}}}(y) =
+\frac{1}{2}\sum_{i=1}^n \bigl(\ln(1 + s_i) - (y_i - \mu_i(m))^2 + \frac{y_i^2}{1 + s_i}\bigr)$
+integrates under $P_m$ to
+\[
+  \E_{P_m}\!\left[\ln\frac{dP_m}{dQ_{\mathrm{ref}}}(Y)\right]
+  = \frac{1}{2}\sum_{i=1}^n \left(\ln(1 + s_i) - 1 + \frac{1 + \mu_i(m)^2}{1 + s_i}\right).
+\]
+Averaging over $m \in [M]$ cancels the non-logarithmic terms identically because
+$\frac{1}{M}\sum_{m=1}^M (1 + \mu_i(m)^2) = 1 + s_i$:
+\[
+  \frac{1}{M}\sum_{m=1}^M D(P_m \| Q_{\mathrm{ref}})
+  = \frac{1}{2}\sum_{i=1}^n \ln(1 + s_i)
+  = \frac{1}{2}\ln\det(I_n + \Sigma_{\tilde{x}}).
+\]
+By the standard average-error meta-converse~\cite{PolyanskiyPoorVerdu2010} (data processing for
+binary relative entropy applied to the decoding-success indicator against $Q_{\mathrm{ref}}$,
+whose success probability averaged over $M$ disjoint decision regions is $1/M$, yielding
+$(1 - \bar{e})\ln M \le \frac{1}{M}\sum_m D(P_m \| Q_{\mathrm{ref}}) + \ln 2 \le
+\frac{1}{M}\sum_m D(P_m \| Q_{\mathrm{ref}}) + 1$),
+we obtain
+\begin{align*}
+  (1 - \delta)\ln M
+  &\le (1 - \bar{e})\ln M
+  \le \frac{1}{2}\ln\det\bigl(I_n + (I_n + D)\Sigma_x(I_n + D)^\top\bigr) + 1 \\
+  &\le \frac{1}{2}\bigl(\tr(\Sigma_x) + \tr(D D^\top)\bigr) + 1
+  \le \frac{n(P_1 + P_2)}{2} + 1,
+\end{align*}
+where the penultimate inequality is Lemma~\ref{lem:logdet}. Since
+$\ln M = \ln\max(1, \lfloor 2^{n R} \rfloor) \ge n R\ln 2 - \ln 2$ for large $n$, dividing by $n$,
+letting $n \to \infty$, and then letting $\delta \downarrow 0$ yields
+$R\ln 2 \le (P_1 + P_2)/2$, proving~\eqref{eq:linear-rate-bound}.
+
+\emph{Part~(2):} Part~(1) gives $(P_1 + P_2)/R \ge 2\ln 2$ for every linearly achievable
+operating point $(P_1, P_2, R)$ with $P_1, P_2, R > 0$, so $\Elin(1,1,1) \ge 2\ln 2$. Conversely,
+direct transmission over the unit-gain AWGN link with a silent (hence linear, $D = 0$) relay
+achieves every rate $0 < R < \frac{1}{2}\log_2(1 + P_1)$ at arbitrary $P_2 > 0$; letting
+$P_2 \downarrow 0$ and then $P_1 \downarrow 0$ gives $(P_1 + P_2)/R \to 2\ln 2$, so
+$\Elin(1,1,1) \le 2\ln 2$, proving~\eqref{eq:elin-exact}.
+\end{IEEEproof}
+
+\section{Nonlinear Two-Slot Threshold Flash Relaying}\label{sec:flash}
+We now construct an explicit nonlinear relay scheme at unit gains that strictly beats $2\ln 2$.
+Fix the symbolic amplitude, rare prior, and relay threshold offset
+\begin{equation}\label{eq:flash-params}
+  A := 10^{12}, \qquad
+  p := \exp\!\left(-\frac{A^2}{2} - 5 A\right), \qquad
+  \tau := \frac{101}{20}.
+\end{equation}
+
+\subsection{Two-Slot Threshold Superchannel}
+Group physical channel uses into disjoint two-slot blocks $(2j - 1, 2j)$. On each two-slot block,
+the binary superchannel input $X \in \{0, 1\}$ ($X = 0$ idle, $X = 1$ active) drives the source
+and strictly causal threshold relay as follows:
+\begin{itemize}
+  \item \emph{Source transmission:} Send $(0, 0)$ if $X = 0$, and send
+    $(A,\, \frac{1}{2}\sqrt{A})$ if $X = 1$ (energy $A^2 + A/4$ when active).
+  \item \emph{Threshold relay:} Stay silent ($X_{r, 1} = 0$) in slot~1. Upon observing
+    $Y_{r, 1} = X_1 + Z_{r, 1}$, transmit in slot~2:
+    \begin{equation}\label{eq:relay-rule}
+      X_{r, 2} := \frac{3}{2}\sqrt{A}\,\mathbf{1}_{\{Y_{r, 1} > A + \tau\}}.
+    \end{equation}
+\end{itemize}
+Let $q_1 := \Pr(Y_{r, 1} > A + \tau \mid X = 1) = Q(\tau)$ be the active firing probability and
+$q_0 := \Pr(Y_{r, 1} > A + \tau \mid X = 0) = Q(A + \tau)$ be the idle false-alarm probability.
+Because $Z_{r, 1}$ is independent of the destination noise $(Z_1, Z_2) \sim \N(0, I_2)$, the
+induced two-slot destination channel $Y = (Y_1, Y_2) \in \R^2$ has exact conditional laws:
+\begin{align}
+  P_0 &:= (1 - q_0)\,\N\bigl((0, 0),\, I_2\bigr)
+        + q_0\,\N\bigl((0,\, \tfrac{3}{2}\sqrt{A}),\, I_2\bigr),
+        \label{eq:p0} \\
+  P_1 &:= (1 - q_1)\,\N\bigl((A,\, \tfrac{1}{2}\sqrt{A}),\, I_2\bigr)
+        + q_1\,\N\bigl((A,\, 2\sqrt{A}),\, I_2\bigr).
+        \label{eq:p1}
+\end{align}
+Write $P_{\mathrm{mix}} := (1 - p) P_0 + p P_1$ for the output mixture under $X \sim \mathrm{Bern}(p)$.
+Under $X \sim \mathrm{Bern}(p)$, the expected two-slot source energy, relay energy, and total
+block energy are
+\begin{align*}
+  E_s &:= p\Bigl(A^2 + \frac{A}{4}\Bigr), \qquad
+  E_r := \frac{9}{4} A \bigl((1 - p) q_0 + p q_1\bigr), \\
+  E_{\mathrm{flash}} &:= E_s + E_r.
+\end{align*}
+
+Why does this scheme beat $2\ln 2$? To leading order $A^2/2$, both the source energy half-cost
+$E_s / (2p) = A^2/2 + A/8$ and the unclipped active log-likelihood ratio scale as $A^2/2$, so
+the $O(A^2)$ terms cancel identically. At the next order $O(A)$:
+\begin{itemize}
+  \item When the relay does not fire ($b = 0$, weight $1 - q_1$), the destination receives mean
+    $(A, \frac{1}{2}\sqrt{A})$ with half-squared norm $A^2/2 + \frac{1}{8} A$ (matching the
+    source's second-slot half-energy $A/8$).
+  \item When the relay fires ($b = 1$, weight $q_1$), coherent constructive addition at the
+    destination lifts the second-slot mean from $\frac{1}{2}\sqrt{A}$ to
+    $\frac{1}{2}\sqrt{A} + \frac{3}{2}\sqrt{A} = 2\sqrt{A}$, raising the half-squared norm from
+    $A^2/2 + \frac{1}{8}A$ to $A^2/2 + 2 A$---an information gain of $\frac{15}{8} A$ at a relay
+    half-energy cost of only $\frac{1}{2}(\frac{3}{2}\sqrt{A})^2 = \frac{9}{8} A$, leaving a net
+    surplus of $\frac{3}{4} A$ per firing event!
+  \item Clipping the log-likelihood ratio at $-\ln p = A^2/2 + 5A$ introduces an $O(A)$ saturation
+    loss $e(5 - u_b^2/2)$ on each branch ($u_0 = 1/2 \Rightarrow 5 - 1/8 = 39/8$;
+    $u_1 = 2 \Rightarrow 5 - 2 = 3$). Because $\tau = 101/20 = 5.05$ is chosen just above
+    $39/8 = 4.875$, the ratio $e(39/8)/q_1$ stays strictly below $2/3$, keeping the net $O(A)$
+    coefficient strictly positive.
+\end{itemize}
+
+\subsection{Variational Information Lower Bound and Symbolic Margin}
+Let $\rho_\mu(y) := \exp(\langle \mu, y \rangle - \frac{1}{2}\|\mu\|_2^2)$ denote the likelihood
+ratio $\frac{d\N(\mu, I_2)}{d\N(0, I_2)}(y)$, let $r_0 := \frac{dP_0}{d\N(0, I_2)}$ and
+$r_1 := \frac{dP_1}{d\N(0, I_2)}$, and let $r_{\mathrm{mix}} := (1 - p) r_0 + p r_1$. Define the
+bounded continuous Donsker--Varadhan test function
+\begin{equation}\label{eq:flash-test}
+  f(y) := \max\!\left(0,\; -\ln\frac{r_{\mathrm{mix}}(y)}{r_1(y)}\right),
+  \qquad y \in \R^2.
+\end{equation}
+
+\begin{lemma}[Gaussian Tail Bounds and Strict Variational Margin]\label{lem:flash-margin}
+With parameters~\eqref{eq:flash-params}, the test function $f$ in~\eqref{eq:flash-test} is
+continuous, satisfies $0 \le f(y) \le -\ln p$ for all $y \in \R^2$, and obeys
+\begin{equation}\label{eq:exp-le-two}
+  \E_{P_{\mathrm{mix}}}\bigl[e^{f(Y)}\bigr]
+  = (1 - p)\E_{P_0}\bigl[e^{f(Y)}\bigr] + p\,\E_{P_1}\bigl[e^{f(Y)}\bigr]
+  \le 2.
+\end{equation}
+Moreover, the net $O(A)$ gain coefficient
+\begin{equation}\label{eq:gamma-def}
+  \gamma := \frac{3}{4}\, q_1 - (1 - q_1)\, e\!\left(\frac{39}{8}\right) - q_1\, e(3)
+\end{equation}
+satisfies $\gamma > 10^{-10}$, the idle relay penalty satisfies
+$\frac{9}{8} A (1 - p) q_0 / p \le \frac{45}{2}$, and
+\begin{equation}\label{eq:variational-margin}
+  \frac{E_{\mathrm{flash}}}{2} < p\Bigl(\E_{P_1}[f(Y)] - 1\Bigr).
+\end{equation}
+\end{lemma}
+
+\begin{IEEEproof}
+\emph{Step 1 (Elementary Gaussian tail inequalities):} Integration by parts on $(s, \infty)$ gives
+$\int_s^\infty z\phi(z)\,dz = \phi(s)$ and $\int_s^\infty z^2\phi(z)\,dz = Q(s) + s\phi(s)$. For
+every $s \in \R$, integrating $(z - s)^2 \phi(z) \ge 0$ over $(s, \infty)$ yields
+$2 s \phi(s) \le Q(s) + s\phi(s) + s^2 Q(s)$, establishing Mills' lower bound
+\begin{equation}\label{eq:mills}
+  Q(s) \ge \phi(s)\,\frac{s}{1 + s^2}.
+\end{equation}
+For $s > 0$, substituting~\eqref{eq:mills} into $e(s) = \phi(s) - s Q(s)$ gives the excess upper
+bound
+\begin{equation}\label{eq:excess-ub}
+  e(s) \le \frac{\phi(s)}{1 + s^2} \le \frac{\phi(s)}{s^2}.
+\end{equation}
+For $s \ge 0$, the Chernoff bound at parameter $t = s$ gives $Q(s) \le e^{-s^2/2}$.
+
+\emph{Step 2 (Bounds on $f$ and its exponential moment):} Continuity and nonnegativity of $f$ are
+immediate from~\eqref{eq:flash-test}. Since $r_{\mathrm{mix}}(y) \ge p\, r_1(y)$, we have
+$-\ln(r_{\mathrm{mix}}/r_1) \le -\ln p$, so $0 \le f \le -\ln p$. Pointwise,
+$r_{\mathrm{mix}}(y) e^{f(y)} = r_{\mathrm{mix}}(y) \max(1, r_1(y)/r_{\mathrm{mix}}(y)) \le
+r_{\mathrm{mix}}(y) + r_1(y)$; integrating with respect to $\N(0, I_2)$ yields
+$\E_{P_{\mathrm{mix}}}[e^{f(Y)}] \le 1 + 1 = 2$, proving~\eqref{eq:exp-le-two}.
+
+\emph{Step 3 (Branchwise lower bound on $\E_{P_1}[f(Y)]$):} Set $\mu_{1, 0} := (A, \frac{1}{2}\sqrt{A})$
+($u_0 := 1/2$, weight $w_0 := 1 - q_1$) and $\mu_{1, 1} := (A, 2\sqrt{A})$ ($u_1 := 2$, weight
+$w_1 := q_1$), and define $c_{\mathrm{idle}}(y) := q_0 \rho_{(0, \frac{3}{2}\sqrt{A})}(y) \ge 0$.
+Since $r_0(y) = 1 - q_0 + c_{\mathrm{idle}}(y)$, $\ln r_0(y) \le r_0(y) - 1 \le c_{\mathrm{idle}}(y)$.
+Because $r_1(y) \ge w_b \rho_{\mu_{1, b}}(y)$ for each $b \in \{0, 1\}$, applying the scalar
+mixture inequality $-\ln(p + (1 - p)r) \ge \min(-\ln p, -\ln r) - \ln 2$ to $r = r_0(y)/r_1(y)$
+yields
+\begin{equation}\label{eq:branch-ptwise}
+  f(y) \ge \min\!\bigl(-\ln p,\; \ln\rho_{\mu_{1, b}}(y)\bigr)
+    + \ln w_b - c_{\mathrm{idle}}(y) - \ln 2.
+\end{equation}
+Under $Y \sim \N(\mu_{1, b}, I_2)$, the moment generating function of $Y_2$ gives
+$\E[c_{\mathrm{idle}}(Y)] = q_0 \exp(\frac{3}{2}\sqrt{A}\cdot u_b\sqrt{A}) \le
+\exp(-(A + \tau)^2/2 + 3 A) \le 1$ (using $u_b \le 2$ and $A = 10^{12}$). Moreover,
+$\ln\rho_{\mu_{1, b}}(Y) \stackrel{d}{=} \frac{1}{2}\|\mu_{1, b}\|_2^2 + \|\mu_{1, b}\|_2 Z$
+with $Z \sim \N(0, 1)$ and $d_b := \|\mu_{1, b}\|_2 = \sqrt{A^2 + u_b^2 A} \in [A, A + u_b^2/2]$.
+Setting $C := -\ln p = A^2/2 + 5A$ and $v_b := u_b^2/2 \le 2$, we have
+$\min(C, A^2/2 + v_b A + d_b Z) \ge \min(C, A^2/2 + v_b A + A Z) - v_b |Z|$, and since
+$\E[|Z|] \le 1$ and $\min(C, A^2/2 + v_b A + A Z) = A^2/2 + A(v_b + Z - (Z - (5 - v_b))_+)$,
+integrating yields
+\[
+  \E_{\N(\mu_{1, b}, I_2)}\!\bigl[\min(C, \ln\rho_{\mu_{1, b}}(Y))\bigr]
+  \ge \frac{A^2}{2} + A\bigl(v_b - e(5 - v_b)\bigr) - 2.
+\]
+Combining with~\eqref{eq:branch-ptwise}, averaging over $b \in \{0, 1\}$ with weights
+$(1 - q_1, q_1)$, and using the binary entropy bound
+$(1 - q_1)\ln(1 - q_1) + q_1\ln q_1 \ge -\ln 2$ together with $\ln 2 < 1$ gives
+\begin{equation}\label{eq:I-lower}
+  \E_{P_1}[f(Y)]
+  > \frac{A^2}{2} + A\left((1 - q_1)\Bigl(\frac{1}{8} - e\!\Bigl(\frac{39}{8}\Bigr)\Bigr)
+    + q_1\bigl(2 - e(3)\bigr)\right) - 5.
+\end{equation}
+
+\emph{Step 4 (Symbolic verification of $\gamma > 10^{-10}$ and idle penalty):} Since
+$2 < \sqrt{2\pi} < 3$ and $e < 3$,~\eqref{eq:mills} at $\tau = 101/20$ (where
+$\tau^2/2 = 10201/800 < 13$ and $\tau/(1 + \tau^2) = 2020/10601 > 1/6$) yields
+\[
+  q_1 \ge \frac{e^{-\tau^2/2}}{\sqrt{2\pi}}\,\frac{\tau}{1 + \tau^2}
+  > \frac{1}{3 \cdot 3^{13}} \cdot \frac{1}{6}
+  = \frac{1}{18 \cdot 3^{13}}.
+\]
+For $s_0 := 39/8$, we have $(\tau^2 - s_0^2)/2 = 11116/12800 < 1$, so
+$\phi(s_0) = \phi(\tau) e^{(\tau^2 - s_0^2)/2} < 3\phi(\tau)$; combining with~\eqref{eq:excess-ub}
+and $3 / s_0^2 = 192/1521 < \frac{2}{3} \cdot \frac{\tau}{1 + \tau^2}$ yields
+$e(39/8) < \frac{2}{3} q_1$. At $s_1 := 3$,~\eqref{eq:excess-ub} and $\phi(3) < 1/\sqrt{2\pi} < 1/2$
+yield $e(3) < 1/18$. Substituting into~\eqref{eq:gamma-def} gives
+\[
+  \gamma > \frac{3}{4} q_1 - \frac{2}{3}(1 - q_1) q_1 - \frac{1}{18} q_1
+  = \frac{q_1}{36} + \frac{2}{3} q_1^2
+  > \frac{q_1}{36}
+  > \frac{1}{36 \cdot 18 \cdot 3^{13}}
+  > 10^{-10}.
+\]
+For the idle relay penalty, Chernoff gives $q_0 \le \exp(-(A + \tau)^2/2) \le p\, e^{-A/20}$,
+and $A e^{-A/20} \le 20$ (from $1 + x \le e^x$ at $x = A/20$), so
+$\frac{9}{8} A (1 - p) q_0 / p \le \frac{9}{8} \cdot 20 = \frac{45}{2}$.
+
+\emph{Step 5 (Assembly):} Comparing~\eqref{eq:I-lower} with
+\[
+  \frac{E_{\mathrm{flash}}}{2 p}
+  = \frac{A^2}{2} + \frac{A}{8} + \frac{9}{8} A q_1
+    + \frac{9}{8} A\,\frac{(1 - p) q_0}{p}
+\]
+cancels $A^2/2$ and $A/8$ identically and yields
+\[
+  \E_{P_1}[f(Y)] - \frac{E_{\mathrm{flash}}}{2 p}
+  > A \gamma - 5 - \frac{45}{2}
+  > 10^{12} \cdot 10^{-10} - \frac{55}{2}
+  = \frac{145}{2} > 1,
+\]
+multiplying by $p > 0$ gives~\eqref{eq:variational-margin}.
+\end{IEEEproof}
+
+\subsection{Finite-Grid Quantization and Operational Achievability}
+\begin{proposition}[Finite-Grid Mutual Information and Operational Saving]\label{prop:flash-ach}
+Let $W_{\mathrm{flash}}$ be the two-slot binary-input continuous-output channel~\eqref{eq:p0}--\eqref{eq:p1}.
+\begin{enumerate}
+  \item There exists a measurable finite uniform-grid quantizer $q_k : \R^2 \to \mathcal{B}_k$
+    (partitioning $[-k, k]^2$ uniformly with mesh $1/k$ and mapping the exterior to a single
+    overflow bin) such that the induced finite binary-input DMC $W_k$ satisfies
+    \begin{equation}\label{eq:grid-mi}
+      \frac{E_{\mathrm{flash}}}{2} < I(X; q_k(Y))\,\ln 2,
+      \qquad X \sim \mathrm{Bern}(p).
+    \end{equation}
+  \item Consequently, there exist positive powers $P_1, P_2 > 0$ and a rate $R > 0$ that is
+    operationally achievable on the physical unit-gain AWGN relay channel (Definition~\ref{def:energy})
+    and satisfies
+    \begin{equation}\label{eq:flash-saving}
+      P_1 + P_2 < (2\ln 2)\, R.
+    \end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{IEEEproof}
+\emph{Part~(1):} For each $k \ge 1$, let $\operatorname{rep}_k : \mathcal{B}_k \to \R^2$ map each
+grid bin to its representative point (with $(0, 0)$ on the overflow bin), and set
+$y_k(y) := \operatorname{rep}_k(q_k(y))$. Because the grid has mesh $1/k$ on $[-k, k]^2$, we have
+$y_k(y) \to y$ pointwise as $k \to \infty$. Because $f$ is continuous and bounded ($0 \le f \le -\ln p$), dominated
+convergence yields $F_k := \E_{P_1}[f(y_k(Y))] \to \E_{P_1}[f(Y)]$ and
+$G_k(b) := \E_{P_b}[e^{f(y_k(Y))}] \to \E_{P_b}[e^{f(Y)}]$ for $b \in \{0, 1\}$. Setting
+$e_0 := (1 - p)\E_{P_0}[e^{f(Y)}] + p\E_{P_1}[e^{f(Y)}] \le 2$ (by~\eqref{eq:exp-le-two}),
+we have $\ln(1 - p + p e_0) \le p(e_0 - 1) \le p$, so Lemma~\ref{lem:flash-margin} implies
+\[
+  \frac{E_{\mathrm{flash}}}{2}
+  < p\,\E_{P_1}[f(Y)] - p
+  \le p\,\E_{P_1}[f(Y)] - \ln(1 - p + p e_0)
+  = \lim_{k \to \infty} V_k,
+\]
+where $V_k := p F_k - \ln\bigl(1 - p + p((1 - p)G_k(0) + p G_k(1))\bigr)$. Choosing $k$ large
+enough gives $E_{\mathrm{flash}}/2 < V_k$. Applying the discrete Donsker--Varadhan
+lower bound~\cite{DonskerVaradhan1975} to $W_k$ with test function $T(b, j) := \mathbf{1}_{\{b=1\}}
+f(\operatorname{rep}_k(j))$ yields $V_k \le I(X; q_k(Y))\ln 2$, proving~\eqref{eq:grid-mi}.
+
+\emph{Part~(2):} Fix $k$ from Part~(1) and write $I_k := I(X; q_k(Y))$ (in bits). For any
+Hamming-cost budget $B \in (p, 1)$, define the per-physical-slot powers
+\[
+  P_1(B) := \frac{B(A^2 + A/4)}{2}, \qquad
+  P_2(B) := \frac{\frac{9}{4} A\bigl((1 - B) q_0 + B q_1\bigr)}{2}.
+\]
+At $B = p$, we have $P_1(p) + P_2(p) = E_{\mathrm{flash}}/2 < I_k \ln 2$. Because $P_1(B) + P_2(B)$
+is affine in $B$ with nonnegative slope (as $q_0 \le q_1$), choosing $B := p + \delta \in (p, 1)$
+with $\delta > 0$ sufficiently small preserves $P_1(B) + P_2(B) < I_k \ln 2$. Pick any $R > 0$
+with $(P_1(B) + P_2(B))/(2\ln 2) < R < I_k/2$, and pick $S \in (2R, I_k)$.
+
+By cost-constrained DMC random coding for $W_k$ under input law $\mathrm{Bern}(p)$ and binary cost
+$c(b) = b$ (with mean cost $p < B$), for every $\varepsilon > 0$ and all sufficiently large
+superblock lengths $\ell$, there exists an $(\ell, M_{\mathrm{sup}})$ code for $W_k$ of rate $S$,
+average error $\le \varepsilon/2$, and per-codeword Hamming weight $\sum_{j=1}^\ell b_j(m) \le \ell B$.
+For every sufficiently large physical blocklength $n = 2\ell + r$ ($r \in \{0, 1\}$), expurgating
+the worst half of codewords yields a deterministic subcode of size
+$M_n = \max(1, \lfloor 2^{n R} \rfloor) \le M_{\mathrm{sup}}/2$ (possible since $S > 2R$ absorbs
+the $r \le 1$ parity slack) with per-message error at most $\varepsilon$ and per-codeword Hamming
+weight at most $\ell B$. Mapping each codeword $b^\ell(m)$ to $2\ell$ physical slots via the
+two-slot flash scheme and leaving the final slot silent if $r = 1$ yields:
+\begin{itemize}
+  \item per-codeword source energy $\le \ell B (A^2 + A/4) = 2\ell P_1(B) \le n P_1(B)$;
+  \item per-message expected relay energy
+    $\frac{9}{4} A \sum_{j=1}^\ell (q_0 + (q_1 - q_0) b_j(m)) \le 2\ell P_2(B) \le n P_2(B)$
+    (using $q_0 \le q_1$);
+  \item physical average decoding error $\le \varepsilon$ using the measurable quantized decoder
+    $\hat{m}_{\mathrm{DMC}} \circ q_k^{\otimes \ell}$, because the quantized two-slot physical
+    outputs follow the exact product law $W_k^{\otimes \ell}$.
+\end{itemize}
+Thus $R$ is operationally achievable at $(P_1(B), P_2(B))$ with $P_1(B) + P_2(B) < (2\ln 2) R$.
+\end{IEEEproof}
+
+\section{Main Separation Theorem and Discussion}\label{sec:main}
+Combining Theorem~\ref{thm:linear-converse} and Proposition~\ref{prop:flash-ach} immediately yields
+our main theorem.
+
+\begin{theorem}[Strict Suboptimality of Linear Relaying at Unit Gains]\label{thm:main}
+On the symmetric unit-gain AWGN relay channel $(g_{12}, g_{13}, g_{23}) = (1, 1, 1)$,
+\begin{equation}\label{eq:strict-gap}
+  \Estar(1, 1, 1) < 2\ln 2 = \Elin(1, 1, 1).
+\end{equation}
+In particular, linear relaying does not achieve the minimum total energy per bit of the symmetric
+Gaussian relay channel.
+\end{theorem}
+
+\begin{IEEEproof}
+By Theorem~\ref{thm:linear-converse}(2), $\Elin(1, 1, 1) = 2\ln 2$. By
+Proposition~\ref{prop:flash-ach}(2), there exist $P_1, P_2, R > 0$ with $R$ achievable at
+$(P_1, P_2)$ and $(P_1 + P_2)/R < 2\ln 2$. By Definition~\ref{def:energy},
+$\Estar(1, 1, 1) \le (P_1 + P_2)/R < 2\ln 2 = \Elin(1, 1, 1)$.
+\end{IEEEproof}
+
+\begin{remark}[Formal Verification]\label{rem:lean}
+Lemmas~\ref{lem:logdet}--\ref{lem:flash-margin}, Proposition~\ref{prop:flash-ach}, and
+Theorems~\ref{thm:linear-converse}--\ref{thm:main} have been formally verified in Lean~4 using
+Mathlib, with no custom axioms beyond the standard foundations of Lean~4 and no external
+floating-point solvers. Supplementary verification code is available as an archival artifact.
+\end{remark}
+
+\begin{remark}[General Gains and Sharper Converses]\label{rem:extensions}
+Three natural extensions lie outside the current Lean~4 formalization (explicitly noted as not
+formally verified in Lean~4):
+\begin{enumerate}
+  \item \emph{Linear-relaying phase boundary:} Rescaling the determinant-one inequality of
+    Lemma~\ref{lem:logdet} to arbitrary gains $(g_{12}, g_{13}, g_{23})$ with $g_{13} \neq 0$
+    extends the linear converse to the entire region $|g_{12} g_{23}| \le g_{13}^2$, yielding
+    $\Elin(g_{12}, g_{13}, g_{23}) = (2\ln 2)/g_{13}^2$ whenever $|g_{12} g_{23}| \le g_{13}^2$
+    and $g_{13} \neq 0$, whereas for $|g_{12} g_{23}| > g_{13}^2$ finite-blocklength linear codes
+    of blocklength $k \ge 2$ already beat $(2\ln 2)/g_{13}^2$ once
+    $k/(k-1) < g_{12}^2 g_{23}^2 / g_{13}^4$.
+  \item \emph{Open-neighborhood persistence:} By continuity of the two-slot threshold margin in the
+    gains, the strict separation $\Estar < \Elin$ persists on an open neighborhood of $(1, 1, 1)$
+    inside $|g_{12} g_{23}| \le g_{13}^2$, and numerical optimization of the threshold and
+    second-slot amplitudes yields a much larger saving at moderate amplitudes than the symbolic
+    choice $A = 10^{12}$ used here for an elementary proof.
+  \item \emph{Lower bounds on $\Estar(1, 1, 1)$:} While the cutset bound gives
+    $\Estar(1,1,1) \ge \frac{3}{4}\cdot 2\ln 2$~\cite{ElGamalMohseniZahedi2006}, evaluating the
+    strengthened cutset upper bound of El Gamal, Gohari, and
+    Nair~\cite{ElGamalGohariNair2022} yields a much tighter low-SNR lower bound near
+    $\frac{2 + \sqrt{3}}{4}\cdot 2\ln 2 \approx 0.933 \cdot 2\ln 2$.
+\end{enumerate}
+\end{remark}
+
+Three central open problems remain: (i)~determining the exact value of $\Estar(1, 1, 1)$ (closing
+the gap between the El Gamal--Gohari--Nair lower bound and nonlinear flash/multi-slot upper
+bounds); (ii)~characterizing $\Elin(g_{12}, g_{13}, g_{23})$ in closed form in the super-threshold
+linear regime $|g_{12} g_{23}| > g_{13}^2$; and (iii)~determining whether multi-slot nonlinear
+thresholding or coded compress-and-forward achieves strictly lower energy per bit than the
+two-slot construction.
+
+\section*{Acknowledgment}
+This work was carried out by AI agents under human direction. The main results were validated by
+machine-checked Lean~4 proofs and were cross-checked by independent AI referee agents; no separate
+human review was performed.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}
