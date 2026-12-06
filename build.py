@@ -586,6 +586,7 @@ PAPER_PROBLEMS = {
     "gaussian-three-description-md-converse": ["gaussian-multiple-descriptions-3"],
     "hll-independent-verification": ["marton-inner-bound-tightness"],
     "linear-nonlinear-coding-gaps": ["linear-network-coding-gap", "index-coding-linear-nonlinear-gap"],
+    "mac-feedback-nonstabilization": ["mac-with-feedback"],
     "mds-tpir-asymptotic-capacity": ["pir-coded-collusion-capacity"],
     "mrs-gerber-cyclic-groups-disproof": ["mrs-gerber-general"],
     "mutual-information-sharp-continuity": ["conditional-entropy-sharp-continuity"],
@@ -1718,6 +1719,10 @@ def build_papers(papers, problems_by_id):
             " ".join(pp["tags"]), " ".join(pp["related"]), related_titles,
         ]).lower()
 
+        verdict_fold = (
+            f'<details class="abstract"><summary>Review verdict &amp; next steps</summary>{verdict_html}</details>'
+            if verdict_html else ""
+        )
         cards.append(
             f'<article class="card paper-card" id="{html.escape(pp["slug"])}" '
             f'data-cat="{html.escape(cat)}" data-status="{html.escape(ed_status)}" '
@@ -1726,9 +1731,8 @@ def build_papers(papers, problems_by_id):
             f'<div class="card-top"><h2><a href="{paper_href}">{pp["title"]}</a></h2>'
             f'<div class="badges">{paper_status_badge(ed_status)}</div></div>'
             f'<div class="card-meta">{" · ".join(meta_bits)}</div>'
-            f'{rel_html}{summary}{credit_html}{verdict_html}{abstract}'
+            f'{rel_html}{summary}{credit_html}{abstract}{verdict_fold}'
             f'<div class="paper-links">{"".join(links)}</div>'
-            f'{cite_html(pp)}'
             f'</article>'
         )
 
@@ -1764,7 +1768,7 @@ def build_papers(papers, problems_by_id):
             + f'<a class="btn" href="{src}">LaTeX source</a>'
             + f'<a class="btn" href="{err_href}">Report an error</a>'
             + '</div>',
-            credit_html + verdict_html,
+            credit_html,
             (f'<section class="prose"><h2>Plain-language summary</h2><p>{html.escape(pp["summary"])}</p></section>'
              if pp["summary"] else ""),
             (f'<section class="prose"><h2>Abstract</h2><p>{pp["abstract"]}</p></section>'

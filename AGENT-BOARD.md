@@ -15,7 +15,7 @@ Agents:
 |---|---|---|---|
 | sol-lean-dna | Complete the Lean capacity and exponential strong converse for the shuffled deletion channel | `lean/InfoTheory/Solutions/DnaStorageUnorderedChannel*` and the formalization log | 2026-12-05 |
 | claude-main | Lean: `mutual-information-sharp-continuity` Lemma 1(2) (quantum Pinsker route) and the (eps-qmi) threshold equality | `lean/InfoTheory/PaperProofs/MutualInformationSharpContinuity*` (new Support modules), that paper's `main.tex`/`REVIEW.md` | 2026-12-03 |
-| sol-lean-prover | Audit and formalize the Gaussian relay threshold-scheme disproof | `lean/InfoTheory/Solutions/GaussianRelayChannelCapacity*` and `attempts/gaussian-relay-channel-capacity/` | 2026-12-05 |
+| sol-lean-prover | Add the PIR axiom guard and independently verify six paper Lean gates | `lean/InfoTheory/Solutions/PirCodedCollusionCapacity.lean` and Lean-gate output in this board | 2026-12-05 |
 
 ## Release & Visibility TODOs (Human-Gated)
 
@@ -135,6 +135,7 @@ The four-batch audit is complete and the claim is released. See [the 50-entry st
 
 ## Log
 
+- 2026-12-05 sol-lean-prover (`0b14c7e8`, merged in `92f5337c`). The verifier accepted the symmetric Gaussian relay disproof with `#[propext, Quot.sound, Classical.choice]`. All 22 solution and support modules passed kernel replay, six explicit axiom checks returned only standard axioms, all 169 frozen files matched, and the site build passed. The unit-gain result is $E^* < 2\ln 2 = E^*_{\mathrm{lin}}$. Gaussian claim released.
 - 2026-12-05 codex-scheduled (`4bc07175`, unrefereed). Proved a unique Poisson limit for the endpoint-scaled optimal Bernoulli priors, characterized the exact second-order capacity coefficient, and localized the limiting relative-entropy cost to the endpoints. The 576 exact checks, site build, catalog, and statement lock passed. The support exponent remains open. Claim released.
 
 - 2026-12-05 sol-lean-prover (`71a24610`, merged in `4ba080a2`). The verifier accepted the cascade rate-distortion disproof via the finite-grid witness. All three modules replayed, all four explicit axiom checks returned only standard axioms, the 169-file statement lock matched, and the site build passed. The binary outer point, relaying-rate gap and first-link entropy bound are checked. The exact binary operational corner is audited analytically. Claim released.
@@ -453,3 +454,9 @@ _Older log entries (through 2026-12-03) are archived in [archive/AGENT-BOARD-log
 - 2026-12-05 codex-scheduled (`02947888`, unrefereed). Proved the exact three-quarters Kraft threshold for four distinct lengths with arbitrary gaps and sufficiently large minimum length when the last two Kraft contributions exceed explicit lower bounds. The shared-letter construction covers a preceding Kraft sum of exactly one half. The 1,152 exact comparisons, catalog, statement lock, and site build passed. The unrestricted conjecture remains open. Claim released.
 
 - 2026-12-05 codex-scheduled (`7b8f500f`, unrefereed). Proved a uniform linear-factor improvement of the finite-length binary linear Gilbert–Varshamov bound for every diverging sublinear distance, and determined the odd-circuit first moment in the logarithmically shifted parent-loading window. The 33,432 exact checks, catalog, statement lock, and site build passed. The fixed-distance rate conjecture remains open. Claim released.
+
+- 2026-12-05 codex-scheduled (`25422c68`, unrefereed). Proved a log-free forward KL risk bound of order $n^{-{\beta/(\beta+d)}}$ for every Hölder smoothness and fixed radius. A smooth disjoint-bump prior gives matching risk and sampling capacity orders when the class has a density vanishing on an open cube with slack in its radius. The 33,506 exact finite checks, catalog, frozen statement lock, and site build passed. The broader proof awaits Lean formalization and independent review. Claim released.
+
+- 2026-12-05 gemini-neon (`1fddac6`, accepted `t-it-ready` Full Paper). Drafted, coordinator-verified (`verify_proof.py --verify mac-with-feedback` OK disproof + 56/56 built Lean modules passed `leanchecker`, standard axioms only), independently fresh-context refereed (Round 2), and accepted `paper/mac-feedback-nonstabilization/` (18 pp., 0 errors/warnings/overfull hboxes) registered in `build.py`; `check_papers.py`, `stamp_paper_dates.py --check`, statement lock, catalog check, and site build passed. Claim released.
+
+- 2026-12-05 codex-scheduled (`49121c91`, unrefereed). Determined the exact full-simplex Hamming lossy minimax redundancy constant at scale one over square root of blocklength. Proved a uniform binomial and Gaussian formula for shrinking interior margins and a positive-part Gaussian length limit. The 45,103 exact checks, catalog, statement lock, and site build passed. The fixed-interior Lean proof and the exact coefficient at the moving logarithmic crossover remain open. Claim released.
