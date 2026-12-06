@@ -1,0 +1,13 @@
+rho=0.2 eps=0.02: brute-force BT sum <= 0.002314;  claimed curves: symmetric 0.002309, one-encoder TS 0.003208; claimed min sym = 0.002309
+rho=0.2 eps=0.05: brute-force BT sum <= 0.014602;  claimed curves: symmetric 0.014448, one-encoder TS 0.020131; claimed min sym = 0.014448
+rho=0.35 eps=0.02: brute-force BT sum <= 0.002406;  claimed curves: symmetric 0.002309, one-encoder TS 0.002535; claimed min sym = 0.002309
+rho=0.35 eps=0.05: brute-force BT sum <= 0.014596;  claimed curves: symmetric 0.014442, one-encoder TS 0.015890; claimed min sym = 0.014442
+rho=0.5 eps=0.02: brute-force BT sum <= 0.002053;  claimed curves: symmetric 0.002308, one-encoder TS 0.002053; claimed min TS = 0.002053
+rho=0.5 eps=0.05: brute-force BT sum <= 0.012870;  claimed curves: symmetric 0.014433, one-encoder TS 0.012862; claimed min TS = 0.012862
+rho=0.8 eps=0.02: brute-force BT sum <= 0.001431;  claimed curves: symmetric 0.002308, one-encoder TS 0.001425; claimed min TS = 0.001425
+rho=0.8 eps=0.05: brute-force BT sum <= 0.008925;  claimed curves: symmetric 0.014405, one-encoder TS 0.008924; claimed min TS = 0.008924
+explicit symmetric-BSC scheme check:
+  rho=0.2 eps=0.02: R=0.002309 (claimed 0.002309), D1=0.480000, D2=0.480000 (target 0.48)
+  rho=0.2 eps=0.05: R=0.014448 (claimed 0.014448), D1=0.450000, D2=0.450000 (target 0.45)
+  rho=0.35 eps=0.02: R=0.002309 (claimed 0.002309), D1=0.480000, D2=0.480000 (target 0.48)
+  rho=0.35 eps=0.05: R=0.014442 (claimed 0.014442), D1=0.450000, D2=0.450000 (target 0.45)

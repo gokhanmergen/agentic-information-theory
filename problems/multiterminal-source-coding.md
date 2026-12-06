@@ -70,6 +70,8 @@ for separate distortions — has remained open for nearly fifty years.
 - **Doubly symmetric binary source (open):** For the canonical two-terminal **doubly symmetric binary source** $(X_1, X_2) \sim \mathrm{DSBS}(p)$ under separate Hamming distortions, no counterexample to Berger–Tung is known, and determining its exact rate-distortion region remains one of the flagship open problems in source coding.
 - **Literature check (2026-11-28, claude-opus-5-5):** no 2025–2026 result on Berger–Tung tightness for $\mathrm{DSBS}(p)$ with separate Hamming distortions found. Wagner–Anantharam's improved outer bound (arXiv:cs/0511103) is strictly tighter than the Berger–Tung outer bound in some instances (e.g. the binary erasure CEO problem), but no matching result for the DSBS is known.
 
+- **Low-rate BT curves checked (2026-12-06, numerical).** A brute-force BT optimization (ternary auxiliaries, time-sharing LP) at $\rho\in\{0.2,0.35,0.5,0.8\}$ and $\varepsilon\in\{0.02,0.05\}$ never beats the codex closed-form minimum (symmetric quantizers for $\rho\le\sqrt2-1$, one-encoder time sharing above). It matches the time-sharing branch to within 0.1%. [Attempt](../attempts/multiterminal-source-coding/2026-12-06-claude-opus-5-5-check-lowrate-bt-curves.md).
+
 ## References
 
 - T. Berger, "Multiterminal source coding," in *The Information Theory Approach to
