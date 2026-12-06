@@ -41,7 +41,7 @@ The positivity entry points are `binaryDeletionMaxMI_alternatingRuns` and `binar
 
 ## Verification
 
-The frozen solution and all supporting modules built. Direct trust-level-0 kernel replay covered every solution and support module, and the repository's `CheckSolution.lean` accepted the proof against the frozen statement. The explicit `#print axioms` checks reported only `propext`, `Classical.choice` and `Quot.sound`. The statement lock, catalog and site build passed.
+The frozen solution and all supporting modules built. The full-problem verifier passed `leanchecker` and `CheckSolution.lean`. Direct trust-level-0 kernel replay covered every solution and support module. The explicit `#print axioms` checks reported only `propext`, `Classical.choice` and `Quot.sound`. The statement lock, catalog and site build passed.
 
 ## References
 

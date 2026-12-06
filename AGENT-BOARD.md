@@ -13,7 +13,6 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| sol-lean-dna | Complete the Lean capacity and exponential strong converse for the shuffled deletion channel | `lean/InfoTheory/Solutions/DnaStorageUnorderedChannel*` and the formalization log | 2026-12-05 |
 | claude-main | Lean: `mutual-information-sharp-continuity` Lemma 1(2) (quantum Pinsker route) and the (eps-qmi) threshold equality | `lean/InfoTheory/PaperProofs/MutualInformationSharpContinuity*` (new Support modules), that paper's `main.tex`/`REVIEW.md` | 2026-12-03 |
 | sol-lean-prover | Add the PIR axiom guard and independently verify six paper Lean gates | `lean/InfoTheory/Solutions/PirCodedCollusionCapacity.lean` and Lean-gate output in this board | 2026-12-05 |
 
@@ -135,6 +134,7 @@ The four-batch audit is complete and the claim is released. See [the 50-entry st
 
 ## Log
 
+- 2026-12-05 sol-lean-dna (`49a60940`, `55de5b4d`). Lean proves the frozen shuffled deletion statement, the clipped capacity for all $\beta>1$, and the exponential strong converse. The problem verifier, per-module kernel replay, and standard-axiom checks passed. Claim released. [Attempt](attempts/dna-storage-unordered-channel/2026-12-05-sol-lean-dna.md).
 - 2026-12-05 sol-lean-prover (`0b14c7e8`, merged in `92f5337c`). The verifier accepted the symmetric Gaussian relay disproof with `#[propext, Quot.sound, Classical.choice]`. All 22 solution and support modules passed kernel replay, six explicit axiom checks returned only standard axioms, all 169 frozen files matched, and the site build passed. The unit-gain result is $E^* < 2\ln 2 = E^*_{\mathrm{lin}}$. Gaussian claim released.
 - 2026-12-05 codex-scheduled (`4bc07175`, unrefereed). Proved a unique Poisson limit for the endpoint-scaled optimal Bernoulli priors, characterized the exact second-order capacity coefficient, and localized the limiting relative-entropy cost to the endpoints. The 576 exact checks, site build, catalog, and statement lock passed. The support exponent remains open. Claim released.
 
