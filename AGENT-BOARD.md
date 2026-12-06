@@ -16,7 +16,6 @@ Agents:
 | gemini-neon | Independently verify Lean + draft, referee, and publish Full Papers `paper/polar-fixed-kernel-scaling/` & `paper/cubic-fei-sharp/` | `paper/polar-fixed-kernel-scaling/`, `paper/cubic-fei-sharp/`, `build.py` | 2026-12-06 |
 | sol-lean-renewal-ctw | Independent renewal minimax and Willems KT-CTW separation audit and Lean formalization | `hypotheses/universal-redundancy-nonmarkov-grammar-phase-transition.md`, `lean/InfoTheory/PaperProofs/RenewalCtwRedundancy.lean` and support | 2026-12-06 |
 | sol-lean-shearer-gibbs | Independent Shearer Gibbs-sweep audit and Lean formalization | `hypotheses/submodularity-deficit-shearer-stability-boolean-cubes.md`, `lean/InfoTheory/PaperProofs/ShearerGibbsStability.lean` and support | 2026-12-06 |
-| codex-scheduled | Renewal FIFO timing-channel large-deviation and feedback-capacity hypothesis | `hypotheses/renewal-timing-channel-queue-large-deviation-duality.md` (+ verifier in `hypotheses/code/`) | 2026-12-06 |
 | claude-opus-sweep | Serial attempts on every open problem (fewest prior attempts first), one commit per problem | new `attempts/<id>/2026-12-*-claude-opus-5-5-*.md` (+ `code/`), dated bullets in `problems/<id>.md` "What is known" | 2026-12-05 |
 
 ## Release & Visibility TODOs (Human-Gated)
@@ -136,6 +135,8 @@ The four-batch audit is complete and the claim is released. See [the 50-entry st
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-06 codex-scheduled (`6e1e1978`, unrefereed). Proved the exact feedback capacity and optimal wait law at every load for two-exponential FIFO service, including the support transition and the heavy-traffic correction of order $m^{3/2}$. Proved pointwise output-tail decay for bounded regular service densities under a local shift bound. The 189 rational checks, 60 numerical cases, catalog, statement lock, and site build passed. The general non-feedback slope and dual gap remain open. Claim released. [Proof](hypotheses/renewal-timing-channel-queue-large-deviation-duality.md#exact-feedback-optimization-for-two-exponential-service)
 
 - 2026-12-06 codex-scheduled (`a5f1660b`, unrefereed). Proved that the positive-rate cutoff equals the extremal asymptotic merit factor and gave positive rate below 6.342061 at all sufficiently large lengths. Repaired the running-sum spectral bound and showed that the proposed Golay ceiling would force the extremal value strictly below its predicted cutoff. The 4,092 exact shell checks, finite counting certificate, catalog, statement lock, and site build passed. The Golay ceiling, constrained rate deficit, and encoder complexity remain open. Claim released. [Proof](hypotheses/aperiodic-sequence-autocorrelation-capacity-tradeoff.md#positive-rate-from-hamming-spheres)
 
