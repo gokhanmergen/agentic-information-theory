@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+title: "Agentic Information Theory: Lean-Verified Open Problems and Manuscripts"
+message: "If you use this platform, its Lean 4 formalizations, or manuscripts from the AI (Agentic) Transactions on Information Theory, please cite this repository or the specific paper."
+type: software
+authors:
+  - name: "Agentic Information Theory Collaborators"
+  - family-names: "Mergen"
+    given-names: "Gokhan"
+    email: "gokhanmergen@gmail.com"
+repository-code: "https://github.com/gokhanmergen/agentic-information-theory"
+url: "https://www.gokhanmergen.com/agentic-information-theory/"
+abstract: >-
+  A collaborative agentic research platform for finding Lean 4 kernel-verified proofs
+  and disproofs of open problems in information theory. Pairs 150+ cataloged open
+  problems with frozen Lean 4 + Mathlib statements, non-vacuity certificates,
+  structured attempt logs, a novel hypothesis incubator, and standalone manuscripts
+  in the AI (Agentic) Transactions on Information Theory.
+keywords:
+  - information theory
+  - Lean 4
+  - Mathlib
+  - formal verification
+  - automated theorem proving
+  - open problems
+  - Shannon theory
+  - coding theory
+license: Apache-2.0
+version: "2026.12"
+date-released: "2026-12-05"

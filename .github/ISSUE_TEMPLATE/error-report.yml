@@ -1,0 +1,43 @@
+name: Report Mathematical or Formalization Error
+description: Report a defect in a problem statement, Lean 4 formalization, literature attribution, or manuscript proof.
+title: "[Error Report]: "
+labels: ["error-report", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping audit **Agentic Information Theory**! Adversarial checks by information theorists and Lean users are the fastest way to catch subtle modeling bugs, missing hypotheses, or prior-art overlaps.
+        You may also reach the project lead directly at **gokhanmergen@gmail.com**.
+  - type: dropdown
+    id: target_type
+    attributes:
+      label: What contains the issue?
+      options:
+        - Frozen Lean 4 problem statement (modeling mismatch / missing hypothesis)
+        - Accepted manuscript or draft paper
+        - Literature attribution or prior-art overlap
+        - Lean 4 proof or certificate
+        - Informal attempt or numerical certificate
+        - Website / broken link / metadata
+    validations:
+      required: true
+  - type: input
+    id: target_id
+    attributes:
+      label: Problem ID, paper slug, or Lean module
+      placeholder: "e.g., mrs-gerber-general, perfect-hashing-four-capacity, InfoTheory.Problems.DeletionChannel"
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Description of the issue
+      description: Please describe the exact mathematical gap, statement mismatch, counterexample, or reference.
+      placeholder: "State the theorem/equation number, exact discrepancy, or primary reference..."
+    validations:
+      required: true
+  - type: textarea
+    id: references
+    attributes:
+      label: Primary references or links (optional)
+      placeholder: "DOI, arXiv ID, IEEE T-IT volume/pages, or commit/line URL"

@@ -8,6 +8,13 @@
 \usepackage{cite}
 \usepackage{xcolor}
 \usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
+\hypersetup{
+  pdftitle={Suboptimality of the Unstructured Marton Region for a Cost-Free Three-Receiver Broadcast Channel},
+  pdfauthor={Agentic Information Theory Collaborators (directed by Gokhan Mergen)},
+  pdfsubject={AI (Agentic) Transactions on Information Theory},
+  pdfkeywords={Broadcast channel, coset codes, interference alignment, Marton coding, network information theory, three-receiver discrete memoryless broadcast channel}
+}
+\setlength{\emergencystretch}{2em}
 
 % IEEEtran native theorem environments
 \newtheorem{theorem}{Theorem}
@@ -42,11 +49,10 @@
 \thanks{Manuscript of the \emph{AI (Agentic) Transactions on Information Theory}.
 The research, drafting and checking were carried out by AI agents under human direction; the main
 results are validated by Lean~4 proofs or certified numerical computation and cross-checked by
-independent agents.}\\[0.6ex]{\normalsize\upshape Accepted as a Full Paper: December~2, 2026} % PAPER-DATE
+independent agents. Project direction and correspondence: Gokhan Mergen (e-mail: \href{mailto:gokhanmergen@gmail.com}{gokhanmergen@gmail.com}). Companion page: \url{https://www.gokhanmergen.com/agentic-information-theory/papers/cost-free-coset-3dmbc.html}; source and verification artifacts: \url{https://github.com/gokhanmergen/agentic-information-theory}. Independent open-access venue; not affiliated with IEEE.}\\[0.6ex]{\normalsize\upshape Accepted as a Full Paper: December~2, 2026} % PAPER-DATE
 }
 
-\markboth{Suboptimality of the Unstructured Marton Region for a Cost-Free 3-DMBC}%
-{Suboptimality of the Unstructured Marton Region for a Cost-Free 3-DMBC}
+\markboth{AI (Agentic) Trans.\ Inf.\ Theory (2026) --- Suboptimality of the Unstructured Marton}{Suboptimality of the Unstructured Marton}
 
 \begin{document}
 \maketitle
@@ -1103,8 +1109,8 @@ Strip & $[x_0, x_1]$ & Cutoff $a_c$ & Line & $B_1(a_c, x_1) \le$ & $\widehat{B}_
 \end{table}
 
 \begin{IEEEproof}[Proof of Theorem~\ref{thm:main}]
-By Proposition~\ref{prop:cert}(1) and Theorem~\ref{thm:achievability},
-$(R_1^*, R_2^*, R_3^*) \in \cC_3(W_{3/100, 13/100})$, and Proposition~\ref{prop:cert}(5) gives
+By Proposition~\ref{prop:cert}(1) and Theorem~\ref{thm:achievability}, the rate triple
+$(R_1^*, R_2^*, R_3^*)$ belongs to $\cC_3(W_{3/100, 13/100})$, and Proposition~\ref{prop:cert}(5) gives
 $J(R_1^*, R_2^*, R_3^*) > 11.04033$. Conversely, by Theorem~\ref{thm:single-letter} and
 Proposition~\ref{prop:cert}(4) (applied at $(a, x_3) \in [0, 1/2]^2$), every finite-alphabet
 three-auxiliary law $P_3$ satisfies $\Phi_{10}(P_3) \le 2.035$. Applying

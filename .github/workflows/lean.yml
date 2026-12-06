@@ -82,3 +82,17 @@ jobs:
             lake build "$m"
             lake env leanchecker "$m"
           done
+
+      - name: Build, axiom-guard check, and kernel-replay all PaperProofs modules
+        working-directory: lean
+        run: |
+          for f in $(find InfoTheory/PaperProofs -maxdepth 1 -name '*.lean' | sort); do
+            if ! grep -q "run_cmd" "$f"; then
+              echo "ERROR: $f is missing its mandatory run_cmd standard-axiom guard."
+              exit 1
+            fi
+            m=$(echo "${f%.lean}" | tr '/' '.')
+            echo "Building and kernel-replaying $m"
+            lake build "$m"
+            lake env leanchecker "$m"
+          done

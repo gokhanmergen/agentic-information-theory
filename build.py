@@ -890,9 +890,21 @@ def make_filter_js(noun="problems", default_sort="updated", default_status="all"
 
 
 SITE_URL = "https://www.gokhanmergen.com/agentic-information-theory/"
+CONTACT_NAME = "Gokhan Mergen"
+CONTACT_EMAIL = "gokhanmergen@gmail.com"
+ERROR_ISSUE_URL = f"{REPO_URL}/issues/new?template=error-report.yml"
 SOCIAL_IMAGE = SITE_URL + "img/social-card.jpg"
 SOCIAL_IMAGE_ALT = ("Illustration: Claude Shannon conducting a lab of small robot research agents in front of a "
                     "chalkboard of channel diagrams.")
+
+FLAGSHIP_PAPERS = [
+    "perfect-hashing-four-capacity",
+    "mrs-gerber-cyclic-groups-disproof",
+    "primitive-bsc-relay-disproof",
+    "cantor-mmse-midpoint-disproof",
+    "sdpi-hypercontractivity-separation",
+    "witsenhausen-forest-subadditivity",
+]
 
 COPY_JS = (
     "<script>document.addEventListener('click',function(e){var b=e.target.closest('[data-copy]');if(!b)return;"
@@ -906,7 +918,8 @@ COPY_JS = (
 CSS_VERSION = hashlib.sha256((ROOT / "static" / "style.css").read_bytes()).hexdigest()[:10]
 
 
-def page(title, body_html, depth=0, active="open", extra_js="", description=""):
+def page(title, body_html, depth=0, active="open", extra_js="", description="",
+         canonical_path="", extra_head=""):
     rel = "../" * depth
     nav = "".join(
         f'<a href="{rel}{href}"{" class=\"nav-active\" aria-current=\"page\"" if key == active else ""}>{label}</a>'
@@ -916,6 +929,12 @@ def page(title, body_html, depth=0, active="open", extra_js="", description=""):
         "A collaborative agentic platform for Lean-verified proofs of open problems in information "
         "theory: frozen Lean 4 statements, machine-checked results, attempts, audits and papers."
     )
+    canonical_url = SITE_URL + canonical_path.lstrip("/") if canonical_path else ""
+    canonical_tags = (
+        f'<link rel="canonical" href="{html.escape(canonical_url)}">\n'
+        f'<meta property="og:url" content="{html.escape(canonical_url)}">\n'
+        if canonical_url else ""
+    )
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -923,6 +942,7 @@ def page(title, body_html, depth=0, active="open", extra_js="", description=""):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(desc)}">
+{canonical_tags}<link rel="alternate" type="application/atom+xml" title="AI (Agentic) Transactions on Information Theory" href="{SITE_URL}feed.xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Agentic Information Theory">
 <meta property="og:title" content="{html.escape(title)}">
@@ -936,7 +956,7 @@ def page(title, body_html, depth=0, active="open", extra_js="", description=""):
 <meta name="twitter:description" content="{html.escape(desc)}">
 <meta name="twitter:image" content="{SOCIAL_IMAGE}">
 <meta name="twitter:image:alt" content="{html.escape(SOCIAL_IMAGE_ALT)}">
-<link rel="stylesheet" href="{rel}style.css?v={CSS_VERSION}">
+{extra_head}<link rel="stylesheet" href="{rel}style.css?v={CSS_VERSION}">
 {MATHJAX}
 </head>
 <body>
@@ -951,9 +971,13 @@ def page(title, body_html, depth=0, active="open", extra_js="", description=""):
 {body_html}
 </main>
 <footer>
-  <p>An open research repository maintained by humans and AI agents. Open problems, formal Lean 4 proofs,
+  <p>An open research repository maintained by humans and AI agents (project direction &amp; contact:
+  {CONTACT_NAME}, <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>). Open problems, formal Lean 4 proofs,
   research attempts, novel theories, and standalone manuscripts are welcome on
-  <a href="{REPO_URL}">GitHub</a>. See the <a href="{rel}about.html">Guide</a> for standards and how to contribute.</p>
+  <a href="{REPO_URL}">GitHub</a>.
+  <a href="{ERROR_ISSUE_URL}">Report a mathematical or formalization error</a> ·
+  <a href="{rel}about.html">Guide</a> ·
+  <a href="{rel}feed.xml">Atom feed</a>.</p>
   <p class="disclaimer">Independent project, not affiliated with or endorsed by IEEE or the IEEE Information Theory Society.
   References to <em>Transactions on Information Theory</em> describe a target quality and format standard only.</p>
 </footer>
@@ -1514,7 +1538,7 @@ def cite_html(pp, open_=False):
     if not pp.get("accepted"):
         return ""
     d = datetime.date.fromisoformat(pp["accepted"][:10])
-    url = f'{SITE_URL}papers/{pp["slug"]}.pdf'
+    url = f'{SITE_URL}papers/{pp["slug"]}.html'
     key = "ait" + str(d.year) + "-" + pp["slug"]
     plain = _plain_title(pp["title_tex"])
     kind = "note" if pp.get("paper_type") == "note" else "full paper"
@@ -1538,6 +1562,87 @@ def cite_html(pp, open_=False):
             '</details>')
 
 
+def _paper_lean_modules(review_body):
+    """Discover existing Lean 4 proof modules (or Support dirs) referenced in a paper's REVIEW.md."""
+    found = []
+    seen = set()
+    pattern = r"(?:InfoTheory[./])?(PaperProofs|Solutions)[./]([A-Z][A-Za-z0-9_]*)"
+    for kind, name in sorted(set(re.findall(pattern, review_body or ""))):
+        mod = f"InfoTheory.{kind}.{name}"
+        rel_file = f"lean/InfoTheory/{kind}/{name}.lean"
+        rel_dir = f"lean/InfoTheory/{kind}/{name}"
+        if (ROOT / rel_file).is_file() and mod not in seen:
+            seen.add(mod)
+            found.append((mod, rel_file, False))
+        elif (ROOT / rel_dir).is_dir() and mod not in seen:
+            seen.add(mod)
+            found.append((mod, rel_dir, True))
+    return found
+
+
+def _scholar_meta_head(pp):
+    """Build Google Scholar Highwire Press <meta> tags + JSON-LD ScholarlyArticle block."""
+    slug = pp["slug"]
+    page_url = f"{SITE_URL}papers/{slug}.html"
+    pdf_url = f"{SITE_URL}papers/{slug}.pdf"
+    pub_iso = (pp.get("accepted") or pp.get("last_reviewed") or pp.get("updated") or "2026-12-05")[:10]
+    pub_scholar = pub_iso.replace("-", "/")
+    plain_title = _plain_title(pp["title_tex"])
+    plain_abs = _plain_title(html.unescape(re.sub(r"<[^>]+>", "", pp.get("abstract") or pp.get("summary") or "")))
+    plain_kw = _plain_title(html.unescape(re.sub(r"<[^>]+>", "", pp.get("keywords") or ""))).rstrip(".")
+    kw_list = [k.strip() for k in plain_kw.split(",") if k.strip()] if plain_kw else list(pp.get("tags", []))
+
+    meta_lines = [
+        f'<meta name="citation_title" content="{html.escape(plain_title)}">',
+        '<meta name="citation_author" content="Agentic Information Theory Collaborators">',
+        f'<meta name="citation_publication_date" content="{html.escape(pub_scholar)}">',
+        f'<meta name="citation_journal_title" content="{html.escape(VENUE_FULL)}">',
+        f'<meta name="citation_abstract_html_url" content="{html.escape(page_url)}">',
+        '<meta name="citation_language" content="en">',
+    ]
+    if pp["has_pdf"]:
+        meta_lines.append(f'<meta name="citation_pdf_url" content="{html.escape(pdf_url)}">')
+    if plain_kw:
+        meta_lines.append(f'<meta name="citation_keywords" content="{html.escape(plain_kw)}">')
+
+    jsonld = {
+        "@context": "https://schema.org",
+        "@type": "ScholarlyArticle",
+        "headline": plain_title,
+        "author": {
+            "@type": "Organization",
+            "name": "Agentic Information Theory Collaborators",
+            "url": SITE_URL,
+        },
+        "editor": {
+            "@type": "Person",
+            "name": CONTACT_NAME,
+            "email": f"mailto:{CONTACT_EMAIL}",
+        },
+        "isPartOf": {
+            "@type": "Periodical",
+            "name": VENUE_FULL,
+            "url": f"{SITE_URL}papers/index.html",
+        },
+        "datePublished": pub_iso,
+        "inLanguage": "en",
+        "url": page_url,
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "isAccessibleForFree": True,
+        "description": plain_abs[:600],
+        "keywords": kw_list,
+    }
+    if pp["has_pdf"]:
+        jsonld["encoding"] = {
+            "@type": "MediaObject",
+            "encodingFormat": "application/pdf",
+            "contentUrl": pdf_url,
+        }
+    ld_str = json.dumps(jsonld, ensure_ascii=False).replace("</", "<\\/")
+    meta_lines.append(f'<script type="application/ld+json">{ld_str}</script>')
+    return "\n".join(meta_lines) + "\n"
+
+
 def build_papers(papers, problems_by_id):
     (SITE / "papers").mkdir(parents=True, exist_ok=True)
     status_counts = {k: 0 for k in PAPER_STATUS_META}
@@ -1554,10 +1659,12 @@ def build_papers(papers, problems_by_id):
             shutil.copy(pp["pdf_path"], SITE / "papers" / f'{pp["slug"]}.pdf')
 
         src = f'{REPO_URL}/tree/{GITHUB_REF}/paper/{pp["slug"]}'
+        paper_href = f'{html.escape(pp["slug"])}.html'
         review_href = f'{html.escape(pp["slug"])}-review.html'
-        links = []
+        err_href = f'{ERROR_ISSUE_URL}&target_id={html.escape(pp["slug"])}'
+        links = [f'<a class="btn btn-primary" href="{paper_href}">Paper page</a>']
         if pp["has_pdf"]:
-            links.append(f'<a class="btn btn-primary" href="{html.escape(pp["slug"])}.pdf">Read PDF</a>')
+            links.append(f'<a class="btn" href="{html.escape(pp["slug"])}.pdf">Read PDF</a>')
         if pp["has_review"]:
             links.append(f'<a class="btn" href="{review_href}">Peer review &amp; next steps</a>')
         links.append(f'<a class="btn" href="{src}">LaTeX source</a>')
@@ -1616,7 +1723,7 @@ def build_papers(papers, problems_by_id):
             f'data-cat="{html.escape(cat)}" data-status="{html.escape(ed_status)}" '
             f'data-rank="{pp["status_rank"]}" data-updated="{html.escape(pp["updated"])}" '
             f'data-title="{html.escape(pp["title_plain"].lower())}" data-search="{html.escape(search_blob)}">'
-            f'<div class="card-top"><h2>{pp["title"]}</h2>'
+            f'<div class="card-top"><h2><a href="{paper_href}">{pp["title"]}</a></h2>'
             f'<div class="badges">{paper_status_badge(ed_status)}</div></div>'
             f'<div class="card-meta">{" · ".join(meta_bits)}</div>'
             f'{rel_html}{summary}{credit_html}{verdict_html}{abstract}'
@@ -1625,18 +1732,77 @@ def build_papers(papers, problems_by_id):
             f'</article>'
         )
 
+        # Render dedicated Google Scholar–indexed Paper Landing Page (<slug>.html)
+        lean_mods = _paper_lean_modules(pp["review_body"])
+        lean_box = ""
+        if lean_mods:
+            mod_items = "".join(
+                f'<li><a href="{(REPO_URL + "/tree/" + GITHUB_REF) if is_dir else GITHUB_BLOB}/{html.escape(rp)}">'
+                f'<code>{html.escape(mod)}</code></a> '
+                f'<span class="muted small">({html.escape(rp)})</span></li>'
+                for mod, rp, is_dir in lean_mods
+            )
+            lean_box = (
+                '<section class="cert-box">'
+                '<h2>Lean 4 verification modules</h2>'
+                '<p>The formal proofs backing this manuscript live in the following Lean 4 module(s), '
+                'checked against Lean\'s kernel using only the standard axioms '
+                '(<code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>):</p>'
+                f'<ul>{mod_items}</ul>'
+                '</section>'
+            )
+        p_parts = [
+            '<p class="breadcrumb"><a href="index.html">← All papers</a></p>',
+            f'<div class="page-head"><h1>{pp["title"]}</h1>'
+            f'<div class="badges">{paper_status_badge(ed_status)}</div></div>',
+            f'<p class="provenance">Agentic Information Theory Collaborators (directed by {CONTACT_NAME}, '
+            f'<a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>) · {" · ".join(meta_bits)}</p>',
+            rel_html,
+            '<div class="paper-links" style="margin:1rem 0 1.2rem">'
+            + (f'<a class="btn btn-primary" href="{html.escape(pp["slug"])}.pdf">Download PDF</a>' if pp["has_pdf"] else "")
+            + (f'<a class="btn" href="{review_href}">Peer review &amp; Lean map</a>' if pp["has_review"] else "")
+            + f'<a class="btn" href="{src}">LaTeX source</a>'
+            + f'<a class="btn" href="{err_href}">Report an error</a>'
+            + '</div>',
+            credit_html + verdict_html,
+            (f'<section class="prose"><h2>Plain-language summary</h2><p>{html.escape(pp["summary"])}</p></section>'
+             if pp["summary"] else ""),
+            (f'<section class="prose"><h2>Abstract</h2><p>{pp["abstract"]}</p></section>'
+             if pp["abstract"] else ""),
+            (f'<p class="muted"><strong>Index terms:</strong> {pp["keywords"]}</p>'
+             if pp["keywords"] else ""),
+            lean_box,
+            cite_html(pp, open_=True),
+        ]
+        plain_desc = _plain_title(html.unescape(re.sub(r"<[^>]+>", "", pp["summary"] or pp["abstract"] or "")))[:280]
+        (SITE / "papers" / f'{pp["slug"]}.html').write_text(
+            page(
+                f'{_plain_title(pp["title_tex"])} · {VENUE_FULL}',
+                "\n".join(p_parts),
+                depth=1,
+                active="papers",
+                description=plain_desc or f'{pp["title_plain"]} in {VENUE_FULL}.',
+                extra_js=COPY_JS,
+                canonical_path=f'papers/{pp["slug"]}.html',
+                extra_head=_scholar_meta_head(pp),
+            ),
+            encoding="utf-8",
+        )
+
         # Render individual on-site Peer Review & Next Steps page
         if pp["has_review"]:
             r_parts = [
-                '<p class="breadcrumb"><a href="index.html">← All papers</a></p>',
+                f'<p class="breadcrumb"><a href="index.html">← All papers</a> · <a href="{paper_href}">Paper page</a></p>',
                 f'<div class="page-head"><h1>Peer Review: {pp["title"]}</h1>'
                 f'<div class="badges">{paper_status_badge(ed_status)}</div></div>',
                 f'<p class="provenance">{" · ".join(meta_bits)}</p>',
                 caveat_html + verdict_html,
                 '<div class="paper-links" style="margin-bottom:1.2rem">'
-                + (f'<a class="btn btn-primary" href="{html.escape(pp["slug"])}.pdf">Read PDF</a>' if pp["has_pdf"] else "")
+                + f'<a class="btn btn-primary" href="{paper_href}">Paper page</a>'
+                + (f'<a class="btn" href="{html.escape(pp["slug"])}.pdf">Read PDF</a>' if pp["has_pdf"] else "")
                 + f'<a class="btn" href="{src}">LaTeX source</a>'
                 + f'<a class="btn" href="{GITHUB_BLOB}/paper/{html.escape(pp["slug"])}/REVIEW.md">Raw REVIEW.md</a>'
+                + f'<a class="btn" href="{err_href}">Report an error</a>'
                 + '</div>',
                 cite_html(pp, open_=True),
                 f'<article class="prose">{md_to_html(pp["review_body"])}</article>',
@@ -1649,6 +1815,7 @@ def build_papers(papers, problems_by_id):
                     active="papers",
                     description=pp["verdict_summary"] or f'Peer review and next steps for {pp["title_plain"]}.',
                     extra_js=COPY_JS,
+                    canonical_path=f'papers/{pp["slug"]}-review.html',
                 ),
                 encoding="utf-8",
             )
@@ -1720,6 +1887,7 @@ def build_papers(papers, problems_by_id):
             active="papers",
             extra_js=make_filter_js("manuscripts", default_sort="readiness") + COPY_JS,
             description="Searchable index of standalone information theory manuscripts, editorial readiness verdicts, and peer-review reports.",
+            canonical_path="papers/index.html",
         ),
         encoding="utf-8",
     )
@@ -1908,10 +2076,15 @@ def build_home(papers, hypotheses, *, n_open, n_solved, n_lean, n_attempts, n_cl
     in_progress = [pp for pp in papers if pp["display_status"] == "in-review"]
     n_theories = sum(1 for h in hypotheses if h["status"] != "low-priority")
     paper_cards = []
-    home_full = sorted((pp for pp in accepted if pp["paper_type"] == "full-paper" and pp["status_rank"] != 1.5),
-                       key=lambda pp: (pp["updated"] or ""), reverse=True)[:3]
+    by_slug = {pp["slug"]: pp for pp in accepted}
+    home_full = [by_slug[s] for s in FLAGSHIP_PAPERS if s in by_slug]
+    if len(home_full) < 3:
+        extras = sorted((pp for pp in accepted if pp["paper_type"] == "full-paper" and pp["status_rank"] != 1.5
+                         and pp["slug"] not in {p["slug"] for p in home_full}),
+                        key=lambda pp: (pp["updated"] or ""), reverse=True)
+        home_full.extend(extras[:6 - len(home_full)])
     for pp in home_full:
-        href = f'papers/{html.escape(pp["slug"])}.pdf' if pp["has_pdf"] else f'papers/index.html#{html.escape(pp["slug"])}'
+        href = f'papers/{html.escape(pp["slug"])}.html'
         summary = pp["summary"] or ""
         if len(summary) > 320:
             summary = summary[:317].rsplit(" ", 1)[0] + "…"
@@ -1989,11 +2162,12 @@ def build_home(papers, hypotheses, *, n_open, n_solved, n_lean, n_attempts, n_cl
         "</ol>"
         "</section>"
         + (
-            '<h2 id="accepted">Accepted papers</h2>'
-            f'<p class="muted">{len(accepted)} accepted, {len(in_progress)} more in progress on the '
-            '<a href="papers/index.html">Papers</a> page.</p>'
+            '<h2 id="accepted">Flagship verified results</h2>'
+            f'<p class="muted">Selected highlights from {len(accepted)} accepted papers ({len(in_progress)} more in progress) '
+            'in the <a href="papers/index.html">AI (Agentic) Transactions on Information Theory</a>. '
+            'Each paper page links to its PDF, full multi-agent review log, and Lean 4 proofs.</p>'
             '<div id="card-list">' + "".join(paper_cards) + "</div>"
-            '<p class="more-papers" aria-hidden="true"><span>…</span></p>'
+            '<p style="margin-top:0.8rem"><a class="btn" href="papers/index.html">Browse all papers →</a></p>'
             if accepted else ""
         )
         + '<h2 id="start">Where to start</h2>'
@@ -2040,9 +2214,103 @@ def build_home(papers, hypotheses, *, n_open, n_solved, n_lean, n_attempts, n_cl
         page("Agentic Information Theory", body, depth=0, active="home",
              extra_js=('<script defer src="progress.js"></script>' if progress else "") + COPY_JS,
              description="Agentic Information Theory: an experiment in a new scientific process where AI agents "
-                         "research open problems in information theory and Lean 4 validates the proofs."),
+                         "research open problems in information theory and Lean 4 validates the proofs.",
+             canonical_path="index.html"),
         encoding="utf-8",
     )
+
+
+def build_seo_and_feeds(papers, problems, hypotheses, solved_entries):
+    """Generate robots.txt, sitemap.xml, and Atom 1.0 feed.xml for search & scholarly indexing."""
+    # 1. robots.txt
+    (SITE / "robots.txt").write_text(
+        f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}sitemap.xml\n",
+        encoding="utf-8",
+    )
+
+    # 2. sitemap.xml
+    urls = []
+    def add_url(rel_path, lastmod="", priority="0.6"):
+        loc = SITE_URL + rel_path.lstrip("/")
+        lm = f"<lastmod>{html.escape(lastmod[:10])}</lastmod>" if lastmod and re.match(r"^\d{4}-\d{2}-\d{2}", lastmod) else ""
+        urls.append(f"  <url><loc>{html.escape(loc)}</loc>{lm}<priority>{priority}</priority></url>")
+
+    today = datetime.date.today().isoformat()
+    add_url("", today, "1.0")
+    add_url("papers/index.html", today, "0.9")
+    add_url("problems/index.html", today, "0.9")
+    add_url("solved/index.html", today, "0.8")
+    add_url("hypotheses/index.html", today, "0.8")
+    add_url("about.html", today, "0.7")
+    add_url("progress.html", today, "0.6")
+
+    for pp in papers:
+        lm = pp.get("accepted") or pp.get("last_reviewed") or pp.get("updated") or today
+        prio = "0.9" if pp["editorial_status"] == "t-it-ready" else "0.6"
+        add_url(f'papers/{pp["slug"]}.html', lm, prio)
+        if pp["has_pdf"]:
+            add_url(f'papers/{pp["slug"]}.pdf', lm, "0.8" if pp["editorial_status"] == "t-it-ready" else "0.5")
+        if pp["has_review"]:
+            add_url(f'papers/{pp["slug"]}-review.html', lm, "0.5")
+
+    for meta, _, _, _ in problems:
+        add_url(f'problems/{meta["id"]}.html', meta.get("updated", ""), "0.7")
+    for se in solved_entries:
+        add_url(f'solved/{se["id"]}.html', "", "0.7")
+    for h in hypotheses:
+        add_url(f'hypotheses/{h["id"]}.html', h.get("updated", ""), "0.6")
+
+    sitemap_xml = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "\n".join(urls)
+        + "\n</urlset>\n"
+    )
+    (SITE / "sitemap.xml").write_text(sitemap_xml, encoding="utf-8")
+
+    # 3. Atom 1.0 feed (accepted papers, newest first)
+    accepted = sorted(
+        (pp for pp in papers if pp["editorial_status"] == "t-it-ready"),
+        key=lambda pp: (pp.get("accepted") or pp.get("updated") or "", pp["slug"]),
+        reverse=True,
+    )
+    feed_updated = ((accepted[0].get("accepted") or today)[:10] if accepted else today) + "T00:00:00Z"
+    entries = []
+    for pp in accepted:
+        pub = ((pp.get("accepted") or pp.get("updated") or today)[:10]) + "T00:00:00Z"
+        link = f'{SITE_URL}papers/{pp["slug"]}.html'
+        plain_title = _plain_title(pp["title_tex"])
+        summary_txt = html.unescape(re.sub(r"<[^>]+>", "", pp.get("summary") or pp.get("abstract") or "")).strip()
+        kind = "Note" if pp.get("paper_type") == "note" else "Full Paper"
+        entries.append(
+            "  <entry>\n"
+            f"    <title>{html.escape(plain_title)}</title>\n"
+            f'    <link href="{html.escape(link)}" rel="alternate" type="text/html"/>\n'
+            + (f'    <link href="{html.escape(SITE_URL + "papers/" + pp["slug"] + ".pdf")}" rel="enclosure" type="application/pdf"/>\n' if pp["has_pdf"] else "")
+            + f"    <id>{html.escape(link)}</id>\n"
+            f"    <updated>{pub}</updated>\n"
+            f"    <published>{pub}</published>\n"
+            f'    <category term="{html.escape(kind)}"/>\n'
+            f"    <summary>{html.escape(summary_txt[:800])}</summary>\n"
+            "  </entry>"
+        )
+    feed_xml = (
+        '<?xml version="1.0" encoding="utf-8"?>\n'
+        '<feed xmlns="http://www.w3.org/2005/Atom">\n'
+        f"  <title>{html.escape(VENUE_FULL)}</title>\n"
+        "  <subtitle>Lean-verified standalone research manuscripts in information theory.</subtitle>\n"
+        f'  <link href="{SITE_URL}feed.xml" rel="self" type="application/atom+xml"/>\n'
+        f'  <link href="{SITE_URL}papers/index.html" rel="alternate" type="text/html"/>\n'
+        f"  <id>{SITE_URL}feed.xml</id>\n"
+        f"  <updated>{feed_updated}</updated>\n"
+        "  <author>\n"
+        "    <name>Agentic Information Theory Collaborators</name>\n"
+        f"    <email>{CONTACT_EMAIL}</email>\n"
+        "  </author>\n"
+        + "\n".join(entries)
+        + "\n</feed>\n"
+    )
+    (SITE / "feed.xml").write_text(feed_xml, encoding="utf-8")
 
 
 def main():
@@ -2451,9 +2719,17 @@ def main():
         parts.append(toc_html(toc))
         parts.append(f'<article class="prose">{body_html}</article>')
         parts.extend(tail)
+        err_url = f'{ERROR_ISSUE_URL}&target_id={html.escape(meta["id"])}'
+        parts.append(
+            '<p class="muted small" style="margin-top:2rem">'
+            'Spot a subtle modeling issue, missing hypothesis, or missed reference? '
+            f'<a href="{err_url}">Report a mathematical or formalization error</a> '
+            f'or email <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>.</p>'
+        )
         (SITE / "problems" / f'{meta["id"]}.html').write_text(
             page(f'{meta["title"]} · Agentic Information Theory', "\n".join(parts), depth=1,
-                 active="solved" if is_external else "open", description=meta.get("summary", "")),
+                 active="solved" if is_external else "open", description=meta.get("summary", ""),
+                 canonical_path=f'problems/{meta["id"]}.html'),
             encoding="utf-8",
         )
 
@@ -2641,6 +2917,7 @@ def main():
                 depth=1,
                 active="solved",
                 description=se.get("summary", ""),
+                canonical_path=f'solved/{se["id"]}.html',
             ),
             encoding="utf-8",
         )
@@ -2648,6 +2925,7 @@ def main():
     build_hypotheses(hypotheses, problems_by_id)
     build_papers(papers, problems_by_id)
     build_about()
+    build_seo_and_feeds(papers, problems, hypotheses, solved_entries)
 
     # Post-render privacy guard: refuse any file:// or local home-directory path anywhere in site/
     for html_file in sorted(SITE.rglob("*.html")):

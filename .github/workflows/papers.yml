@@ -1,0 +1,52 @@
+name: Check Manuscripts & PDFs
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "paper/**"
+      - "templates/PAPER_TEMPLATE.tex"
+      - "scripts/check_papers.py"
+      - "scripts/stamp_paper_dates.py"
+      - ".github/workflows/papers.yml"
+  pull_request:
+    paths:
+      - "paper/**"
+      - "templates/PAPER_TEMPLATE.tex"
+      - "scripts/check_papers.py"
+      - "scripts/stamp_paper_dates.py"
+      - ".github/workflows/papers.yml"
+  workflow_dispatch:
+
+jobs:
+  check-papers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run paper metadata, date-stamp, leakage, and BibTeX checks
+        run: python3 scripts/check_papers.py
+
+      - name: Install Tectonic
+        uses: wtfjoke/setup-tectonic@v3
+
+      - name: Compile changed manuscripts (or all on dispatch/push)
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            SLUGS=$(git diff --name-only origin/${{ github.base_ref }}...HEAD \
+              | grep '^paper/[^/]*/' | cut -d/ -f2 | sort -u | tr '\n' ' ')
+            if [ -n "$SLUGS" ]; then
+              echo "Compiling changed papers: $SLUGS"
+              python3 scripts/check_papers.py --compile $SLUGS
+            else
+              echo "No individual paper directories changed."
+            fi
+          else
+            python3 scripts/check_papers.py --compile
+          fi

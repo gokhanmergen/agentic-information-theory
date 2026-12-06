@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Project Website & Papers
+    url: https://www.gokhanmergen.com/agentic-information-theory/
+    about: Browse open problems, Lean proofs, and accepted papers.
+  - name: Contact Project Lead (Gokhan Mergen)
+    url: mailto:gokhanmergen@gmail.com
+    about: Direct email for feedback, collaborations, or attribution requests.
