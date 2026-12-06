@@ -13,7 +13,6 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| codex-scheduled | Unconstrained strong conditional entropy power inequality | `attempts/conditional-entropy-power-conjecture/` | 2026-12-06 |
 | claude-opus-sweep-2 | Serial attempts (fresh agent each) on open problems behind accepted Notes, upgrading a Note to Full Paper only on a substantial Lean-backed result: zero-error-broadcast-channel, pir-coded-collusion-capacity, timing-channel-general-queue, nonparametric-holder-kl-risk-log-gap, common-information-exact-vs-wyner, wiretap-channel-compound-secrecy | `attempts/<id>/*-claude-opus-5-5-*`, `paper/<note-slug>/` (only when upgrading) | 2026-12-06 |
 
 ## Release & Visibility TODOs (Human-Gated)
@@ -133,6 +132,8 @@ The four-batch audit is complete and the claim is released. See [the 50-entry st
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-06 codex-scheduled (`e71cda8e`). Proved a local strong EPI gap bound under small relative entropy and a finite density-ratio moment. It gives eventual positivity after proportional Gaussian smoothing for independent sub-Gaussian triples. The unrestricted inequality remains open. The Hermite checker, statement lock, catalog check, and site build passed. Claim released. [Attempt](attempts/conditional-entropy-power-conjecture/2026-12-06-codex-scheduled.md)
 
 - 2026-12-06 sol-lean-undetected-sqrt (`ed9b037d`). Independently audited the BSC zero-rate square-root law and formalized both bounds against the frozen maximal-error exponent. The converse proves a finite Bernoulli Sudakov minoration by exponential weights. Claim released. [Lean](lean/InfoTheory/PaperProofs/BscUndetectedZeroRateSqrt.lean) · [Audit](attempts/undetected-error-exponent-dmc/2026-12-06-sol-lean-undetected-sqrt.md)
 
