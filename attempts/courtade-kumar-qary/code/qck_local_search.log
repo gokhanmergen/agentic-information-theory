@@ -1,0 +1,18 @@
+q=3 n=5 a=0.0200: dictator I = 1.423522; best local-search gap = -2.220e-16 (dictator; output law [81, 81, 81])
+q=3 n=5 a=0.1000: dictator I = 1.015967; best local-search gap = +4.441e-16 (dictator; output law [81, 81, 81])
+q=3 n=5 a=0.2500: dictator I = 0.523684; best local-search gap = +3.331e-16 (dictator; output law [81, 81, 81])
+q=3 n=5 a=0.6000: dictator I = 0.014012; best local-search gap = -2.220e-16 (dictator; output law [81, 81, 81])
+q=4 n=4 a=0.0200: dictator I = 1.826860; best local-search gap = +4.441e-16 (dictator; output law [64, 64, 64, 64])
+q=4 n=4 a=0.1000: dictator I = 1.372508; best local-search gap = -2.220e-16 (dictator; output law [64, 64, 64, 64])
+q=4 n=4 a=0.2500: dictator I = 0.792481; best local-search gap = +6.661e-16 (dictator; output law [64, 64, 64, 64])
+q=4 n=4 a=0.6750: dictator I = 0.020414; best local-search gap = +4.441e-16 (dictator; output law [64, 64, 64, 64])
+q=3 n=6 a=0.0200: dictator I = 1.423522; best local-search gap = +3.331e-15 (dictator; output law [243, 243, 243])
+q=3 n=6 a=0.1000: dictator I = 1.015967; best local-search gap = -2.442e-15 (dictator; output law [243, 243, 243])
+q=3 n=6 a=0.2500: dictator I = 0.523684; best local-search gap = +1.110e-16 (dictator; output law [243, 243, 243])
+q=3 n=6 a=0.6000: dictator I = 0.014012; best local-search gap = +2.220e-16 (dictator; output law [243, 243, 243])
+q=5 n=4 a=0.0200: dictator I = 2.140488; best local-search gap = +4.441e-16 (dictator; output law [125, 125, 125, 125, 125])
+q=5 n=4 a=0.1000: dictator I = 1.652933; best local-search gap = +3.775e-15 (dictator; output law [125, 125, 125, 125, 125])
+q=5 n=4 a=0.2500: dictator I = 1.010650; best local-search gap = +2.220e-16 (dictator; output law [125, 125, 125, 125, 125])
+q=5 n=4 a=0.7200: dictator I = 0.026477; best local-search gap = +4.441e-16 (dictator; output law [125, 125, 125, 125, 125])
+
+[exited with code 0]
