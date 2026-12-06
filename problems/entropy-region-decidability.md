@@ -30,6 +30,8 @@ Because $\overline{\Gamma^*_4}$ is non-polyhedral, the algorithmic question beco
 - **Semi-decidability / approximation:** One can enumerate finite distributions to approximate $\overline{\Gamma^*_4}$ from the inside, and enumerate Copy-Lemma / Ahlswede–Körner-type linear inequalities (Dougherty–Freiling–Zeger 2011; Gurpinar–Romashchenko 2019) to bound $\overline{\Gamma^*_4}$ from the outside, but neither procedure is known to yield a halting decision procedure for arbitrary rational points on or near the boundary.
 - **Undecidability for related problems at large $n$:** Recent breakthroughs (e.g., Li 2023 on conditional independence implication; Kühne–Yashfe 2022 on linear/entropic representability of matroids and network coding solvability) show undecidability for certain multi-variable information-theoretic problems when $n$ is unbounded, while the exact threshold in $n$ — and in particular the case $n = 4$ — remains open.
 
+- **Ingleton direction on small alphabets (2026-12-06, numerical).** Multistart optimization over joint laws on $\{0,\dots,A-1\}^4$, $A\in\{2,3,4\}$, always returns the known record Ingleton score $-0.089373$, already attained by binary variables. Larger alphabets give no improvement. [Attempt](../attempts/entropy-region-decidability/2026-12-06-claude-opus-5-5-ingleton-score-small-alphabets.md).
+
 ## Formal statement and certificate
 
 Adversarial check (2026-11-27): **faithful and open**; the Lean `Statement` was not changed. It asks
