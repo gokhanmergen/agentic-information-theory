@@ -1,0 +1,43 @@
+(W) random dominating q: minimal feasible k vs claimed sufficient ceil(max q/nu)
+  square {0,1,2,12}: claimed k=3, minimal feasible k=2 OK
+  square {0,1,2,12}: claimed k=2, minimal feasible k=2 OK
+  square {0,1,2,12}: claimed k=3, minimal feasible k=2 OK
+  square {0,1,2,12}: claimed k=3, minimal feasible k=3 OK
+  square {0,1,2,12}: claimed k=3, minimal feasible k=3 OK
+  square {0,1,2,12}: claimed k=2, minimal feasible k=2 OK
+  chain3 {0,1,12}: claimed k=2, minimal feasible k=2 OK
+  chain3 {0,1,12}: claimed k=3, minimal feasible k=3 OK
+  chain3 {0,1,12}: claimed k=2, minimal feasible k=2 OK
+  chain3 {0,1,12}: claimed k=2, minimal feasible k=2 OK
+  chain3 {0,1,12}: claimed k=3, minimal feasible k=3 OK
+  chain3 {0,1,12}: claimed k=4, minimal feasible k=4 OK
+  V {1,2,12}: claimed k=6, minimal feasible k=3 OK
+  V {1,2,12}: claimed k=2, minimal feasible k=2 OK
+  V {1,2,12}: claimed k=2, minimal feasible k=2 OK
+  V {1,2,12}: claimed k=5, minimal feasible k=4 OK
+  V {1,2,12}: claimed k=3, minimal feasible k=2 OK
+  V {1,2,12}: claimed k=8, minimal feasible k=2 OK
+  cube-sub {0,1,2,12,123}: claimed k=4, minimal feasible k=3 OK
+  cube-sub {0,1,2,12,123}: claimed k=3, minimal feasible k=3 OK
+  cube-sub {0,1,2,12,123}: claimed k=105, minimal feasible k=5 OK
+  cube-sub {0,1,2,12,123}: claimed k=4, minimal feasible k=4 OK
+  cube-sub {0,1,2,12,123}: claimed k=3, minimal feasible k=3 OK
+  cube-sub {0,1,2,12,123}: claimed k=2, minimal feasible k=2 OK
+  24 instances, 0 violations (instances with claimed k > 5 not testable)
+(A) isotonic regression nu_hat: minimal feasible k vs ceil(1/(2 alpha))
+  square {0,1,2,12}: H gain 0.0010 nats; claimed k=4, minimal feasible k=2 OK
+  square {0,1,2,12}: H gain 0.1020 nats; claimed k=4, minimal feasible k=2 OK
+  square {0,1,2,12}: H gain 0.0766 nats; claimed k=4, minimal feasible k=2 OK
+  square {0,1,2,12}: H gain 0.0115 nats; claimed k=4, minimal feasible k=2 OK
+  chain3 {0,1,12}: H gain 0.0341 nats; claimed k=3, minimal feasible k=2 OK
+  chain3 {0,1,12}: H gain 0.0971 nats; claimed k=4, minimal feasible k=3 OK
+  chain3 {0,1,12}: H gain 0.0148 nats; claimed k=3, minimal feasible k=2 OK
+  chain3 {0,1,12}: H gain 0.0438 nats; claimed k=3, minimal feasible k=2 OK
+  V {1,2,12}: H gain 0.0000 nats; claimed k=3, minimal feasible k=1 OK
+  V {1,2,12}: H gain 0.0000 nats; claimed k=3, minimal feasible k=1 OK
+  V {1,2,12}: H gain 0.0000 nats; claimed k=4, minimal feasible k=1 OK
+  V {1,2,12}: H gain 0.0000 nats; claimed k=4, minimal feasible k=1 OK
+  cube-sub {0,1,2,12,123}: H gain 0.0038 nats; claimed k=4, minimal feasible k=2 OK
+  cube-sub {0,1,2,12,123}: H gain 0.0344 nats; claimed k=5, minimal feasible k=2 OK
+  cube-sub {0,1,2,12,123}: H gain 0.0694 nats; claimed k=5, minimal feasible k=2 OK
+  cube-sub {0,1,2,12,123}: H gain 0.0373 nats; claimed k=5, minimal feasible k=2 OK
