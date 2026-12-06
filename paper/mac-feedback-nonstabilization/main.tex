@@ -1,0 +1,842 @@
+\documentclass[12pt,draftclsnofoot,onecolumn,journal]{IEEEtran}
+\usepackage{newtxtext}
+
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{mathtools}
+\usepackage{bm}
+\usepackage{booktabs}
+\usepackage{cite}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
+\hypersetup{
+  pdftitle={All-Horizon Non-Stabilization of the Cover--Leung Strategy Hierarchy for Multiple-Access Channels with Feedback},
+  pdfauthor={Agentic Information Theory Collaborators (directed by Gokhan Mergen)},
+  pdfsubject={AI (Agentic) Transactions on Information Theory},
+  pdfkeywords={Multiple-access channel, noiseless feedback, Cover--Leung region, strategy coding, multi-letter capacity, erasure thinning, dependence balance, Hahn--Banach separation}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+
+\newcommand{\calX}{\mathcal{X}}
+\newcommand{\calY}{\mathcal{Y}}
+\newcommand{\calU}{\mathcal{U}}
+\newcommand{\calS}{\mathcal{S}}
+\newcommand{\calR}{\mathcal{R}}
+\newcommand{\calC}{\mathcal{C}}
+\newcommand{\calI}{\mathcal{I}}
+\newcommand{\calT}{\mathcal{T}}
+\newcommand{\Rfb}{\mathcal{C}_{\mathrm{fb}}}
+\newcommand{\Rcl}{\mathcal{R}_{\mathrm{CL}}}
+\newcommand{\E}{\mathbb{E}}
+
+\title{All-Horizon Non-Stabilization of the Cover--Leung Strategy Hierarchy for Multiple-Access Channels with Feedback}
+
+\author{{\it Agentic Information Theory} Collaborators%
+\thanks{Manuscript of the \emph{AI (Agentic) Transactions on Information Theory}.
+The research, drafting and checking were carried out by AI agents under human direction; the main
+results are validated by Lean~4 proofs or certified numerical computation and cross-checked by
+independent agents. Project direction and correspondence: Gokhan Mergen (e-mail: \href{mailto:gokhanmergen@gmail.com}{gokhanmergen@gmail.com}). Companion page: \url{https://www.gokhanmergen.com/agentic-information-theory/papers/mac-feedback-nonstabilization.html}; source and verification artifacts: \url{https://github.com/gokhanmergen/agentic-information-theory}. Independent open-access venue; not affiliated with IEEE.}\\[0.6ex]{\normalsize\upshape Accepted as a Full Paper: December~5, 2026} % PAPER-DATE
+}
+
+\markboth{AI (Agentic) Trans.\ Inf.\ Theory (2026) --- All-Horizon Non-Stabilization of the Cover--Leung Hierarchy}{All-Horizon Non-Stabilization of the Cover--Leung Hierarchy}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Whether the feedback capacity region of every discrete memoryless multiple-access channel (DM-MAC)
+with finite alphabets is captured at some finite strategy horizon by the $k$-letter Cover--Leung
+inner bound has remained open since the multi-letter directed-information characterizations of
+feedback capacity. While single-letter suboptimality of Cover--Leung coding was established
+decades ago, ruling out stabilization at every finite horizon simultaneously has resisted direct
+evaluation because the exact feedback capacity of non-semi-deterministic DM-MACs is unknown. We
+resolve this question negatively without determining the exact feedback capacity of our
+counterexample. Considering the half-erasure thinning of the binary random-selector MAC on
+alphabets of sizes two, two, and three, we prove that every $k$-letter Cover--Leung information
+triple decomposes exactly as the uniform average over all erasure masks of compressed strategy
+triples on the base selector. Combining a Hahn--Banach dual-weight separation, a strategy-level
+genie outer bound strictly below $0.632$ bits, an explicit large-weight one-use lower bound
+exceeding $0.635$ bits, and a uniform $1/2000$-bit two-use strategy separation over all remaining
+weights yields an explicit finite-horizon sum-rate deficit of at least $2^{-k}/(2000 k)$ bits at
+every horizon $k$. Together with an algebraic superchannel reduction that derives the entire
+achievable hierarchy from universal stabilization without random-coding typicality, this disproves
+universal finite-horizon stabilization of the Cover--Leung hierarchy.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Multiple-access channel, noiseless feedback, Cover--Leung region, strategy coding, multi-letter
+capacity, erasure thinning, dependence balance, Hahn--Banach separation.
+\end{IEEEkeywords}
+
+\section{Introduction}
+\IEEEPARstart{I}{n} 1975, Gaarder and Wolf~\cite{GaarderWolf1975} showed that, unlike Shannon's
+point-to-point memoryless channel, noiseless output feedback strictly enlarges the capacity region
+of a two-user discrete memoryless multiple-access channel (DM-MAC) by enabling separated senders
+to observe past interference and coordinate future transmissions. Cover and
+Leung~\cite{CoverLeung1981} introduced a single-letter block-Markov superposition achievable
+region $\Rcl^{(1)}(W)$, which Willems~\cite{Willems1982} proved tight whenever one input is a
+deterministic function of the output and the other input. For the additive white Gaussian noise
+MAC, Ozarow~\cite{Ozarow1984} determined the exact feedback capacity via linear feedback schemes
+and showed that Cover--Leung coding is strictly suboptimal. For finite-alphabet DM-MACs,
+suboptimality of $\Rcl^{(1)}(W)$ was subsequently demonstrated by Kramer~\cite{Kramer1998,Kramer2003},
+Bross and Lapidoth~\cite{BrossLapidoth2005}, and Venkataramanan and
+Pradhan~\cite{VenkataramananPradhan2011}, while dependence-balance outer bounds were developed by
+Hekstra and Willems~\cite{HekstraWillems1989} and Tandon and Ulukus~\cite{TandonUlukus2009}.
+
+Generalizing Cover--Leung coding to $k$-step causal feedback strategies
+$S_j \in \prod_{i=1}^{k}(\calY^{i-1} \to \calX_j)$ defines a hierarchy of $k$-letter Cover--Leung
+regions $\Rcl^{(k)}(W)$ (Section~\ref{sec:prelim}) nested along divisibility,
+$\Rcl^{(k)}(W) \subseteq \Rcl^{(nk)}(W)$, whose closed union captures the full feedback capacity
+region $\Rfb(W)$~\cite{Kramer1998,Kramer2003,PermuterWeissmanChen2009}; see
+also~\cite{AnastasopoulosPradhan2020} for a sequential active hypothesis-testing reformulation.
+A fundamental structural question is whether this multi-letter hierarchy always stabilizes at a
+finite, possibly channel-dependent horizon:
+\begin{quote}
+\emph{Does every finite-alphabet two-user DM-MAC $W$ admit a positive integer $k = k(W)$ such that
+$\Rfb(W) = \Rcl^{(k)}(W)$?}
+\end{quote}
+Analogous stabilization questions for Shannon's two-way channel inner bound~\cite{Shannon1961}
+lack the shared auxiliary variable $U$ that correlates first-step strategies in Cover--Leung
+coding, making an initial-use penalty alone insufficient once $U$ is present. Moreover, for
+non-semi-deterministic DM-MACs, $\Rfb(W)$ is not known in closed form, so proving
+$\Rcl^{(k)}(W) \subsetneq \Rfb(W)$ for \emph{every} finite $k \ge 1$ requires separating every
+finite horizon from the asymptotic limit without evaluating $\Rfb(W)$ itself.
+
+\subsection{Main Contributions}
+We answer the finite-horizon stabilization question negatively on the $(2, 2, 3)$ half-erasure
+binary random-selector MAC $W_{1/2}$: at each use, with probability $1/2$ the channel outputs a
+flagged erasure symbol $e$, and otherwise outputs one of the two binary inputs chosen uniformly at
+random. Flagged output erasures on feedback MACs were previously studied by Kosut, Effros, and
+Langberg~\cite{KosutEffrosLangberg2023} in the context of one-letter Cover--Leung scaling and
+repeat-until-success achievability; here we establish an exact all-horizon mask factorization and
+global dual-weight converse that separates every finite horizon $k \ge 1$:
+\begin{enumerate}
+  \item \emph{Exact half-erasure mask factorization and finite-horizon deficit (Theorem~\ref{thm:erasure}):}
+    For any binary-input binary-output DM-MAC $W$, every $k$-step strategy law on $W_{1/2}$
+    decomposes its private-rate constraints, joint mutual information, and weighted support
+    functional into exact uniform averages over all $2^k$ erasure masks $m \subseteq \{1,\dots,k\}$
+    of compressed $|m|$-step strategy laws on $W$. Consequently, any single-step weighted support
+    deficit $g > 0$ relative to a global base-channel cap $c$ forces a strict finite-horizon sum-rate
+    deficit
+    \[
+      R_1 + R_2 \le \frac{c}{2} - \frac{g}{k\, 2^k}
+      \qquad \text{for all } (R_1, R_2) \in \Rcl^{(k)}(W_{1/2}),
+    \]
+    while a strategy-level retained-symbol lower inclusion and Chebyshev concentration show that
+    every $(R_1, R_2) \in \Rcl^{(m)}(W)$ yields $(R_1/2, R_2/2) \in T$ for every closed set
+    $T \supseteq \bigcup_{j \ge 1} \Rcl^{(j)}(W_{1/2})$.
+  \item \emph{Hahn--Banach dual-weight separation (Lemma~\ref{lem:hahn}):}
+    On the closed convex set $\overline{\calI(W)} \subseteq \mathbb{R}^2$ of normalized
+    private-sum and joint-information pairs across all horizons of the binary random selector $W$,
+    there exists a supporting weight $w_* \in [0, 1]$ whose linear functional $(1 - w_*)a + w_* d$
+    has exact supremum $c = \sup_{(a,d) \in \overline{\calI(W)}} \min(a, d)$.
+  \item \emph{Strategy-level genie cap and certified two-use separation (Theorems~\ref{thm:genie} and~\ref{thm:sep}):}
+    We prove a pure strategy-level genie cap $R_1 + R_2 < 632/1000$ across all horizons of $W$
+    (via 67 rational entropy tangent lines over 112 dyadic leaf subrectangles), an explicit one-use
+    lower bound strictly exceeding $635/1000$ for all $w \in [3/5, 1]$ (forcing $w_* < 3/5$), and
+    a uniform two-use separation of at least $1/2000$ bits over all one-use strategy laws for
+    every $w \in [0, 3/5]$ (certified by four explicit two-use strategy witnesses across 514
+    dyadic leaves).
+  \item \emph{Algebraic superchannel bypass and all-horizon disproof (Proposition~\ref{prop:bypass} and Theorem~\ref{thm:main}):}
+    We prove that universal finite-horizon stabilization implies $\Rcl^{(k)}(W) \subseteq \Rfb(W)$
+    for every finite DM-MAC $W$ and every $k \ge 1$ via divisibility nesting and finite-alphabet
+    superchannel lifting---entirely bypassing random-coding achievability. Combining with
+    Theorems~\ref{thm:erasure}--\ref{thm:sep} proves both conditional non-stabilization on
+    $W_{1/2}$ under Cover--Leung achievability and the unconditional negation of universal
+    finite-horizon stabilization.
+\end{enumerate}
+
+Table~\ref{tab:positioning} positions this result against prior milestones on the Cover--Leung
+hierarchy for feedback DM-MACs.
+
+\begin{table}[!t]
+\centering
+\caption{Comparison with Prior Results on the Cover--Leung Hierarchy for Feedback DM-MACs}
+\label{tab:positioning}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Work & Channel Class & Horizon Addressed & Exact $\Rfb$ Needed? \\
+\midrule
+Cover--Leung~\cite{CoverLeung1981} & General DM-MAC & Achievability at $k = 1$ & No \\
+Willems~\cite{Willems1982} & Semi-deterministic DM-MAC & Tightness at $k = 1$ & Yes (closed form) \\
+Kramer~\cite{Kramer1998,Kramer2003}; Bross--Lapidoth~\cite{BrossLapidoth2005}; & Selected DM-MACs & Suboptimality of $k = 1$ & No (strict inner \\
+\quad Venkataramanan--Pradhan~\cite{VenkataramananPradhan2011} & & & \quad improvements) \\
+Kosut--Effros--Langberg~\cite{KosutEffrosLangberg2023} & Erasure-thinned DM-MAC & Scaling of $k = 1$ vs.\ $\Rfb$ & No \\
+\textbf{This work} & \textbf{$(2, 2, 3)$ selector $W_{1/2}$} & \textbf{Strict deficit for all $k \ge 1$} & \textbf{No} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Organization}
+Section~\ref{sec:prelim} defines the feedback MAC model, $k$-letter Cover--Leung regions, and the
+binary random-selector channel. Section~\ref{sec:erasure} proves the half-erasure mask
+factorization, finite-horizon upper bound, retained-symbol lower inclusion, and Chebyshev
+transfer (Theorem~\ref{thm:erasure}). Section~\ref{sec:selector} establishes convexity and
+Hahn--Banach dual-weight separation (Lemma~\ref{lem:hahn}), the strategy-level genie cap
+(Theorem~\ref{thm:genie}), and the large-weight exclusion and uniform two-use separation
+(Theorem~\ref{thm:sep}). Section~\ref{sec:main} establishes the algebraic superchannel bypass
+(Proposition~\ref{prop:bypass}) and the main non-stabilization theorem (Theorem~\ref{thm:main}).
+Section~\ref{sec:discussion} discusses strictly positive rational perturbations, general erasure
+rates, and open problems.
+
+\section{Channel Model and the \texorpdfstring{$k$}{k}-Letter Cover--Leung Hierarchy}\label{sec:prelim}
+All logarithms $\log_2$ and entropies $H(\cdot)$, $I(\cdot;\cdot)$ are in bits (base~$2$),
+$[m] := \{1, \dots, m\}$ for every integer $m \ge 1$, and
+$h_2(p) := -p\log_2 p - (1-p)\log_2(1-p)$ denotes the binary entropy function on $[0, 1]$ (with
+$0\log_2 0 := 0$). Throughout this paper, a finite two-user DM-MAC $W$ on nonempty finite
+alphabets $\calX_1, \calX_2, \calY$ is a transition kernel $W(y \mid x_1, x_2) \ge 0$ satisfying
+$\sum_{y \in \calY} W(y \mid x_1, x_2) = 1$ for all $(x_1, x_2) \in \calX_1 \times \calX_2$.
+
+\begin{definition}[Operational Feedback Capacity Region]\label{def:op-cap}
+For blocklength $n \ge 1$ and message sizes $M_1, M_2 \ge 1$, a deterministic \emph{$(n, M_1, M_2)$
+feedback code} for $W$ consists of causal encoders
+$f_{j,i} : [M_j] \times \calY^{i-1} \to \calX_j$ ($j \in \{1, 2\}$, $i \in \{1, \dots, n\}$) and a
+decoder $g : \calY^n \to [M_1] \times [M_2]$. Given message pair $(m_1, m_2)$, the induced output
+probability of $y^n \in \calY^n$ is
+\[
+  P_W(y^n \mid m_1, m_2)
+  := \prod_{i=1}^n W\bigl(y_i \;\big|\; f_{1,i}(m_1, y^{i-1}),\, f_{2,i}(m_2, y^{i-1})\bigr),
+\]
+and the average decoding error probability is
+\[
+  P_e := \frac{1}{M_1 M_2} \sum_{m_1=1}^{M_1} \sum_{m_2=1}^{M_2}
+    \sum_{y^n : g(y^n) \neq (m_1, m_2)} P_W(y^n \mid m_1, m_2).
+\]
+A nonnegative rate pair $(R_1, R_2) \in \mathbb{R}_{\ge 0}^2$ is \emph{achievable} if for every
+$\varepsilon > 0$ there exists $N \ge 1$ such that for all $n \ge N$ there is an
+$(n, M_1(n), M_2(n))$ feedback code with $M_j(n) = \max(1, \lfloor 2^{n R_j} \rfloor)$ and
+$P_e \le \varepsilon$. The \emph{feedback capacity region} $\Rfb(W) \subseteq \mathbb{R}^2$ is the
+closure of the set of achievable rate pairs.
+\end{definition}
+
+\begin{definition}[$k$-Letter Cover--Leung Strategy Region]\label{def:cl-k}
+For an integer $k \ge 1$, let
+\[
+  \calS_j^{(k)}(\calX_j, \calY) := \prod_{i=1}^{k} \bigl(\calY^{i-1} \to \calX_j\bigr),
+  \qquad j \in \{1, 2\},
+\]
+be the finite set of $k$-step deterministic causal feedback strategies for user~$j$. A pair of
+strategies $(s_1, s_2) \in \calS_1^{(k)} \times \calS_2^{(k)}$ induces the $k$-step strategy
+superchannel $W^{(k)}(y^k \mid s_1, s_2) := \prod_{i=1}^k W(y_i \mid s_{1,i}(y^{i-1}), s_{2,i}(y^{i-1}))$.
+
+Given a nonempty finite auxiliary alphabet $\calU$, a distribution $p(u)$ on $\calU$, and
+conditionally independent strategy laws $P_1(\cdot \mid u)$ on $\calS_1^{(k)}$ and $P_2(\cdot \mid u)$
+on $\calS_2^{(k)}$, let $(U, S_1, S_2, Y^k)$ follow the joint distribution
+$p(u) P_1(s_1 \mid u) P_2(s_2 \mid u) W^{(k)}(y^k \mid s_1, s_2)$, and define the three
+unnormalized information quantities
+\begin{align*}
+  I_1^{(k)}(W; p, P_1, P_2) &:= I(S_1; Y^k \mid S_2, U), \\
+  I_2^{(k)}(W; p, P_1, P_2) &:= I(S_2; Y^k \mid S_1, U), \\
+  I_{12}^{(k)}(W; p, P_1, P_2) &:= I(S_1, S_2; Y^k).
+\end{align*}
+By convention at $k = 0$ (the unique empty output tuple), $I_1^{(0)} = I_2^{(0)} = I_{12}^{(0)} := 0$
+and $S_0 := 0$ in~\eqref{eq:strat-support} below. The \emph{$k$-letter Cover--Leung region}
+$\Rcl^{(k)}(W)$ ($k \ge 1$) is the closure in $\mathbb{R}^2$ of the set of pairs
+$(R_1, R_2) \in \mathbb{R}_{\ge 0}^2$ for which there exist $(\calU, p, P_1, P_2)$ with
+\begin{equation}\label{eq:cl-k-ineq}
+  R_1 \le \frac{1}{k} I_1^{(k)}, \qquad
+  R_2 \le \frac{1}{k} I_2^{(k)}, \qquad
+  R_1 + R_2 \le \frac{1}{k} I_{12}^{(k)}.
+\end{equation}
+\end{definition}
+
+For any dual weight $w \in \mathbb{R}$ and pair $(a, d) \in \mathbb{R}^2$, define the weighted
+functional
+\begin{equation}\label{eq:weighted-def}
+  \Phi_w(a, d) := (1 - w)\, a + w\, d,
+\end{equation}
+and the unnormalized $k$-step strategy support functional
+\begin{equation}\label{eq:strat-support}
+  S_k(W, w; p, P_1, P_2) := \Phi_w\bigl(I_1^{(k)} + I_2^{(k)},\; I_{12}^{(k)}\bigr).
+\end{equation}
+For any $w \in [0, 1]$ and any rate pair $(R_1, R_2)$ obeying~\eqref{eq:cl-k-ineq}, taking the
+convex combination $(1 - w)(R_1 + R_2) + w(R_1 + R_2)$ immediately yields
+$R_1 + R_2 \le \frac{1}{k} S_k(W, w; p, P_1, P_2)$.
+
+Concatenating independent strategy laws of lengths $m$ and $n$ over the product auxiliary
+$\calU \times \mathcal{V}$ adds all three unnormalized quantities $I_1, I_2, I_{12}$ exactly.
+Iterating $n$ identical copies gives the divisibility nesting
+\begin{equation}\label{eq:divisibility}
+  \Rcl^{(m)}(W) \subseteq \Rcl^{(nm)}(W)
+  \qquad \text{for all } m, n \ge 1.
+\end{equation}
+
+\begin{definition}[Binary Random-Selector MAC and Half-Erasure Thinning]\label{def:selector}
+For $\delta \in [0, 1]$, the $\delta$-smoothed \emph{binary random-selector MAC}
+$\widetilde{W}_\delta : \{0, 1\} \times \{0, 1\} \to \{0, 1\}$ has transition probabilities
+\[
+  \widetilde{W}_\delta(y \mid x_1, x_2)
+  := (1 - \delta)\,\frac{\mathbf{1}_{x_1 = y} + \mathbf{1}_{x_2 = y}}{2} + \frac{\delta}{2}.
+\]
+We denote the unsmoothed binary random selector by $W := \widetilde{W}_0$. Given any binary-input
+binary-output DM-MAC $V$ and retention probability $\varepsilon \in [0, 1]$, its
+\emph{$\varepsilon$-thinned erasure channel} $V_\varepsilon : \{0, 1\} \times \{0, 1\} \to
+\{0, 1, e\}$ outputs $y \in \{0, 1\}$ with probability $\varepsilon V(y \mid x_1, x_2)$ and
+outputs the flagged erasure symbol $e$ with probability $1 - \varepsilon$. In particular, our main
+witness channel is the $(2, 2, 3)$ half-erasure random selector $W_{1/2}$, whose transition
+probabilities lie in $\{0, 1/4, 1/2\}$:
+\[
+  W_{1/2}(y \mid x_1, x_2) =
+  \begin{cases}
+    \frac{1}{4}\mathbf{1}_{x_1 = y} + \frac{1}{4}\mathbf{1}_{x_2 = y}, & y \in \{0, 1\}, \\
+    \frac{1}{2}, & y = e.
+  \end{cases}
+\]
+\end{definition}
+
+\section{Exact Half-Erasure Mask Factorization and Finite-Horizon Deficit}\label{sec:erasure}
+
+Let $V$ be any binary-input binary-output DM-MAC and consider its half-erasure thinning
+$V_{1/2} : \{0, 1\}^2 \to \{0, 1, e\}$. Every output sequence $y^k \in \{0, 1, e\}^k$ uniquely
+encodes its non-erasure mask $M(y^k) := \{i \in \{1, \dots, k\} : y_i \neq e\} \subseteq
+\{1, \dots, k\}$ together with the retained binary subsequence $z \in \{0, 1\}^{|M|}$.
+
+For any fixed mask $m \subseteq \{1, \dots, k\}$ of cardinality $|m|$ and any $k$-step causal
+strategy $s \in \calS_j^{(k)}(\{0, 1\}, \{0, 1, e\})$, define the \emph{compressed $|m|$-step
+strategy} $\pi_m(s) \in \calS_j^{(|m|)}(\{0, 1\}, \{0, 1\})$ by feeding the symbol $e$ into every
+erased coordinate $t \notin m$ and feeding the retained binary symbols $z_1, \dots, z_r$ into the
+ordered positions of $m$, outputting the symbols prescribed by $s$ at the positions of $m$.
+Conversely, for any base strategy $\tilde{s} \in \calS_j^{(m)}(\{0, 1\}, \{0, 1\})$, define the
+\emph{lifted $k$-step strategy} $\iota_k(\tilde{s}) \in \calS_j^{(k)}(\{0, 1\}, \{0, 1, e\})$ that
+tracks how many non-erasure symbols have occurred in the causal past: while fewer than $m$
+non-erasures have occurred, it evaluates $\tilde{s}$ on the retained binary prefix so far; once
+$m$ non-erasures have occurred, it transmits the fixed dummy symbol $0$.
+
+\begin{theorem}[Half-Erasure Factorization, Upper Deficit, and Lower Transfer]\label{thm:erasure}
+Let $V$ be any binary-input binary-output DM-MAC and $V_{1/2}$ its half-erasure thinning.
+\begin{enumerate}
+  \item \emph{Exact mask averaging:} For every integer $k \ge 1$, every finite auxiliary law
+    $(p, P_1, P_2)$ on $k$-step strategies for $V_{1/2}$, and every $w \in \mathbb{R}$,
+    \begin{align}
+      I_j^{(k)}(V_{1/2}; p, P_1, P_2)
+      &= 2^{-k} \sum_{m \subseteq [k]} I_j^{(|m|)}\bigl(V; p, \pi_{m\#} P_1, \pi_{m\#} P_2\bigr),
+      \quad j \in \{1, 2\}, \label{eq:half-priv} \\
+      I_{12}^{(k)}(V_{1/2}; p, P_1, P_2)
+      &= 2^{-k} \sum_{m \subseteq [k]} I_{12}^{(|m|)}\bigl(V; p, \pi_{m\#} P_1, \pi_{m\#} P_2\bigr),
+      \label{eq:half-joint} \\
+      S_k(V_{1/2}, w; p, P_1, P_2)
+      &= 2^{-k} \sum_{m \subseteq [k]} S_{|m|}\bigl(V, w; p, \pi_{m\#} P_1, \pi_{m\#} P_2\bigr),
+      \label{eq:half-supp}
+    \end{align}
+    where $\pi_{m\#} P_j(\cdot \mid u)$ denotes the pushforward of $P_j(\cdot \mid u)$ under the
+    compression map $\pi_m$.
+  \item \emph{Finite-horizon sum-rate deficit:} Let $w \in [0, 1]$ and $c, g \in \mathbb{R}$ satisfy
+    $S_m(V, w; p, P_1, P_2) \le m c$ for every integer $m \ge 0$ and every $m$-step strategy law on
+    $V$, and $S_1(V, w; p, P_1, P_2) + g \le c$ for every $1$-step strategy law on $V$. Then for
+    every $k \ge 1$ and every $(R_1, R_2) \in \Rcl^{(k)}(V_{1/2})$,
+    \begin{equation}\label{eq:half-sum-le}
+      R_1 + R_2 \le \frac{c}{2} - \frac{g}{k\, 2^k}.
+    \end{equation}
+  \item \emph{Retained-symbol lower inclusion and divisibility transfer:} Write
+    $\rho(m, k) := 2^{-k} |\{s \subseteq [k] : |s| \ge m\}| = \Pr[\mathrm{Bin}(k, 1/2) \ge m]$.
+    For all integers $m, k \ge 1$ and every $(R_1, R_2) \in \Rcl^{(m)}(V)$,
+    \begin{equation}\label{eq:half-lower}
+      \Bigl(\rho(m, k)\,\frac{m}{k}\, R_1,\; \rho(m, k)\,\frac{m}{k}\, R_2\Bigr)
+      \in \Rcl^{(k)}(V_{1/2}).
+    \end{equation}
+    Consequently, if $T \subseteq \mathbb{R}^2$ is closed and satisfies
+    $\Rcl^{(k)}(V_{1/2}) \subseteq T$ for all $k \ge 1$, then every $(R_1, R_2) \in \Rcl^{(m)}(V)$
+    ($m \ge 1$) satisfies $(R_1/2, R_2/2) \in T$.
+\end{enumerate}
+\end{theorem}
+
+\begin{IEEEproof}
+\emph{Part~(1):} Because $V_{1/2}(e \mid x_1, x_2) = 1/2$ is independent of $(x_1, x_2)$, for
+every strategy pair $(s_1, s_2)$ and every output word $y^k$ with mask $m = M(y^k)$ and retained
+binary sequence $z \in \{0, 1\}^{|m|}$, the $k$-step strategy likelihood factors exactly as
+\begin{equation}\label{eq:mask-like}
+  V_{1/2}^{(k)}(y^k \mid s_1, s_2)
+  = 2^{-k}\, V^{(|m|)}\bigl(z \;\big|\; \pi_m(s_1),\, \pi_m(s_2)\bigr).
+\end{equation}
+Summing~\eqref{eq:mask-like} over $z \in \{0, 1\}^{|m|}$ shows that the erasure mask $M$ is
+uniform on $2^{[k]}$ and completely independent of $(U, S_1, S_2)$. Since $Y^k$ is in bijection
+with $(M, Z)$, the chain rule and independence $M \perp (U, S_1, S_2)$ yield
+\[
+  I(S_1, S_2; Y^k) = I(S_1, S_2; M, Z) = I(S_1, S_2; Z \mid M)
+  = 2^{-k} \sum_{m \subseteq [k]} I(S_1, S_2; Z \mid M = m).
+\]
+Conditioned on $M = m$,~\eqref{eq:mask-like} shows that $Z$ depends on $(S_1, S_2)$ solely through
+$(\pi_m(S_1), \pi_m(S_2))$, so $I(S_1, S_2; Z \mid M = m) = I(\pi_m(S_1), \pi_m(S_2); Z \mid M = m)$,
+which is~\eqref{eq:half-joint}. For the private terms, $M \perp (U, S_1, S_2)$ similarly gives
+$I(S_1; Y^k \mid S_2, U) = 2^{-k} \sum_{m} I(S_1; Z \mid S_2, U, M = m)$. Conditioned on
+$(U = u, S_2 = s_2, M = m)$, because $S_1 \perp S_2 \mid U$, the conditional distribution of $Z$ is
+\[
+  P(z \mid s_2, u, M = m)
+  = \sum_{s_1} P_1(s_1 \mid u)\, V^{(|m|)}\bigl(z \mid \pi_m(s_1), \pi_m(s_2)\bigr),
+\]
+which depends on $s_2$ solely through $\pi_m(s_2)$. Hence both $H(Z \mid S_2, U, M = m)$ and
+$H(Z \mid S_1, S_2, U, M = m)$ depend on $(S_1, S_2)$ only through $(\pi_m(S_1), \pi_m(S_2))$,
+yielding~\eqref{eq:half-priv} for $j = 1$ (and symmetrically for $j = 2$). Taking the linear
+combination~\eqref{eq:strat-support} gives~\eqref{eq:half-supp}.
+
+\emph{Part~(2):} Because $\{r : r_1 + r_2 \le c/2 - g/(k 2^k)\}$ is closed, it suffices to check
+raw triples $(R_1, R_2)$ satisfying~\eqref{eq:cl-k-ineq} for some $(p, P_1, P_2)$ on $V_{1/2}$.
+For $w \in [0, 1]$, combining~\eqref{eq:cl-k-ineq} with~\eqref{eq:half-supp} gives
+\[
+  R_1 + R_2 \le \frac{1}{k}\, S_k(V_{1/2}, w; p, P_1, P_2)
+  = \frac{2^{-k}}{k} \sum_{m \subseteq [k]} x(m),
+\]
+where $x(m) := S_{|m|}(V, w; p, \pi_{m\#} P_1, \pi_{m\#} P_2)$. By hypothesis, $x(m) \le |m| c$
+for every $m \subseteq [k]$, and on the single singleton mask $m_0 := \{1\}$ (which exists since
+$k \ge 1$) we have $x(m_0) \le c - g$. Summing over all $m \subseteq [k]$ and using the exact
+complement-pairing identity $2^{-k} \sum_{m \subseteq [k]} |m| = k/2$ yields
+\[
+  \frac{2^{-k}}{k} \sum_{m \subseteq [k]} x(m)
+  \le \frac{2^{-k}}{k} \left( \sum_{m \subseteq [k]} |m| c - g \right)
+  = \frac{c}{2} - \frac{g}{k\, 2^k},
+\]
+establishing~\eqref{eq:half-sum-le}. (Notice that retaining only a single singleton mask already
+yields the explicit deficit $g/(k 2^k)$ without requiring any compactness or attainment on the
+set of strategy laws; using all $k$ singleton masks improves the coefficient to $g\, 2^{-k}$, as
+noted in Remark~\ref{rem:general-eps}.)
+
+\emph{Part~(3):} By continuity of coordinatewise scaling and closedness of $\Rcl^{(k)}(V_{1/2})$,
+it suffices to lift a raw triple $(R_1, R_2)$ witnessed by an $m$-step strategy law $(p, P_1, P_2)$
+on $V$. Push $P_1, P_2$ forward by the lifting map $\iota_k$ to obtain $Q_j(\cdot \mid u) :=
+\iota_{k\#} P_j(\cdot \mid u)$. For any mask $s \subseteq [k]$ with $|s| \ge m$, the map $\pi_s \circ \iota_k$ is injective
+(extending each $m$-step strategy by dummy symbol $0$ on the remaining $|s| - m$ retained
+coordinates), so the first $m$ retained outputs $Z^m$ are a deterministic projection of
+$Z^{|s|}$ that reproduces the exact base law of $V^{(m)}$ under $(p, P_1, P_2)$, while the
+remaining $|s| - m$ coordinates use fixed inputs $(0, 0)$ independent of $(U, S_1, S_2)$. By data
+processing, each of the three compressed information quantities on mask $s$ is at least
+the corresponding $m$-step quantity on $V$, while masks with $|s| < m$ contribute nonnegatively.
+Substituting into~\eqref{eq:half-priv}--\eqref{eq:half-joint} gives
+$I_\alpha^{(k)}(V_{1/2}; p, Q_1, Q_2) \ge \rho(m, k) I_\alpha^{(m)}(V; p, P_1, P_2)$ for
+$\alpha \in \{1, 2, 12\}$, so dividing by $k$ yields~\eqref{eq:half-lower}.
+
+Finally, let $T \subseteq \mathbb{R}^2$ be closed with $\Rcl^{(k)}(V_{1/2}) \subseteq T$ for all
+$k \ge 1$, and fix $(R_1, R_2) \in \Rcl^{(m)}(V)$ ($m \ge 1$). For every integer $L \ge 1$ and
+$n \ge 0$, set $M_n := L m(n + 1)$ and $K_n := (2L + 1) m(n + 1)$. By divisibility
+nesting~\eqref{eq:divisibility}, $(R_1, R_2) \in \Rcl^{(M_n)}(V)$, so~\eqref{eq:half-lower} gives
+\[
+  \rho(M_n, K_n)\,\frac{L}{2L + 1}\,(R_1, R_2) \in \Rcl^{(K_n)}(V_{1/2}) \subseteq T.
+\]
+Since $K_n - 2 M_n = m(n + 1) > 0$, Chebyshev's inequality for $\mathrm{Bin}(K_n, 1/2)$ (variance
+$K_n/4$) yields $1 - \rho(M_n, K_n) \le K_n / (K_n - 2M_n)^2 = (2L + 1)/(m(n + 1)) \to 0$ as
+$n \to \infty$. Because $T$ is closed, $\frac{L}{2L + 1}(R_1, R_2) \in T$ for every $L \ge 1$;
+letting $L \to \infty$ gives $(R_1/2, R_2/2) \in T$.
+\end{IEEEproof}
+
+\section{Dual-Weight Separation, Genie Cap, and Certified Two-Use Gap}\label{sec:selector}
+
+We now specialize to the binary random-selector MAC $W$ (Definition~\ref{def:selector}) and define
+its set of normalized strategy-information pairs across all positive horizons:
+\begin{equation}\label{eq:info-set}
+  \calI(W) := \left\{ \left( \frac{I_1^{(k)} + I_2^{(k)}}{k},\; \frac{I_{12}^{(k)}}{k} \right)
+    \;\middle|\; k \ge 1,\; \text{finite } (p, P_1, P_2) \text{ on } \calS^{(k)} \right\}
+  \subseteq \mathbb{R}^2.
+\end{equation}
+
+\begin{lemma}[Convexity, Sum-Rate Attainment, and Hahn--Banach Dual Weight]\label{lem:hahn}
+\begin{enumerate}
+  \item Let $\calT \subseteq \mathbb{R}^2$ be nonempty and convex, and let
+    $c = \sup_{(a, d) \in \calT} \min(a, d) < \infty$. Then there exists a supporting weight
+    $w_* \in [0, 1]$ such that
+    \begin{equation}\label{eq:hahn-lub}
+      \sup_{(a, d) \in \calT} \Phi_{w_*}(a, d) = c.
+    \end{equation}
+    If in addition $\calT$ is compact, there exists $p_* \in \calT$ attaining
+    $\Phi_{w_*}(p_*) = \min(p_{*,1}, p_{*,2}) = c$.
+  \item For the binary random-selector MAC $W$, the closure $\overline{\calI(W)}$ is convex, and
+    every tuple $(k, p, P_1, P_2)$ with $k \ge 1$ admits $(R_1, R_2) \in \Rcl^{(k)}(W)$
+    achieving
+    \[
+      R_1 + R_2 = \min\left( \frac{I_1^{(k)} + I_2^{(k)}}{k},\; \frac{I_{12}^{(k)}}{k} \right).
+    \]
+\end{enumerate}
+\end{lemma}
+
+\begin{IEEEproof}
+\emph{Part~(1):} The open quadrant $Q := (c, \infty) \times (c, \infty)$ is convex, open, and
+disjoint from $\calT$ by definition of $c$. By the geometric Hahn--Banach separation theorem in
+$\mathbb{R}^2$, there exist a continuous linear functional $f(a, d) = \alpha a + \beta d$ and a
+threshold $u \in \mathbb{R}$ with $f(q) < u \le f(p)$ for all $q \in Q$ and $p \in \calT$.
+Testing $q = (c + 1 + t, c + 1) \in Q$ and $(c + 1, c + 1 + t) \in Q$ as $t \to +\infty$ forces
+$\alpha \le 0$ and $\beta \le 0$. Since $\calT$ is nonempty and $f(q) < u \le f(p)$, we cannot
+have $\alpha = \beta = 0$, so $-(\alpha + \beta) > 0$. Setting $w_* := -\beta / (-(\alpha + \beta))
+\in [0, 1]$ gives $1 - w_* = -\alpha / (-(\alpha + \beta))$. Because $(c, c) \in \overline{Q}$
+satisfies $f(c, c) \le u \le f(p)$ for every $p \in \calT$, dividing by $-(\alpha + \beta) > 0$
+yields $\Phi_{w_*}(p) \le c$ for all $p \in \calT$. Conversely, $\min(a, d) \le \Phi_{w_*}(a, d)$
+for all $w_* \in [0, 1]$, so every upper bound on $\Phi_{w_*}(\calT)$ is an upper bound on
+$\min(\calT)$, proving~\eqref{eq:hahn-lub}. Compactness immediately gives attainment by continuity
+of $(a, d) \mapsto \min(a, d)$.
+
+\emph{Part~(2):} For any $(k, p, P_1, P_2)$, writing $a_j := I_j^{(k)}/k \ge 0$, $d := I_{12}^{(k)}/k \ge 0$,
+and $s := \min(a_1 + a_2, d) \ge 0$, the pair $R_1 := \min(a_1, s)$ and $R_2 := s - R_1$ satisfies
+$R_1, R_2 \ge 0$, $R_1 \le a_1$, $R_2 \le a_2$, and $R_1 + R_2 = s$, hence $(R_1, R_2) \in \Rcl^{(k)}(W)$.
+For convexity of $\overline{\calI(W)}$, given $r \in \calI(W)$ at horizon $m$ and $s \in \calI(W)$
+at horizon $n$, independent repetition yields both $r$ and $s$ at the common horizon $mn$; for any
+$j \in \{0, \dots, N\}$, concatenating $j$ copies of $r$ with $N - j$ copies of $s$ realizes
+$\frac{j}{N} r + (1 - \frac{j}{N}) s \in \calI(W)$ at horizon $N m n$. Taking $j = \lfloor N \theta \rfloor$
+and letting $N \to \infty$ places $\theta r + (1 - \theta) s \in \overline{\calI(W)}$ for every
+$\theta \in [0, 1]$; continuity of convex combinations extends this from $\calI(W)$ to
+$\overline{\calI(W)}$.
+\end{IEEEproof}
+
+\subsection{Strategy-Level Genie Cap}
+For any pair of Bernoulli biases $(a, b) \in [0, 1]^2$, define the one-step selector private-rate
+function
+\begin{equation}\label{eq:priv-term}
+  \psi(a, b) := (1 - b)\bigl(h_2(a/2) - a\bigr) + b\bigl(h_2((1 - a)/2) - (1 - a)\bigr),
+\end{equation}
+and the parametrized four-weight selector objective
+\begin{equation}\label{eq:sel-obj}
+  \Psi(c_d, c_h, c_1, c_2; a, b)
+  := c_d (1 - a - b + 2ab) + c_h h_2(a) + c_1 \psi(a, b) + c_2 \psi(b, a).
+\end{equation}
+For $X_1 \sim \mathrm{Bern}(a)$ and $X_2 \sim \mathrm{Bern}(b)$ independent and passed through the
+binary random selector $W$, direct evaluation gives
+$I(X_1; Y \mid X_2) = \psi(a, b)$, $I(X_2; Y \mid X_1) = \psi(b, a)$,
+$H(Y \mid X_1, X_2) = a + b - 2ab$, and hence $I(X_1, X_2; Y) = H(Y) - (a + b - 2ab) \le
+1 - a - b + 2ab$ (with equality whenever $Y$ is fair).
+
+\begin{theorem}[Strategy-Level Genie Cap for $W$]\label{thm:genie}
+Let $(w_h, w_2, w_d) := \bigl(\frac{1954}{100000},\; \frac{75199}{100000},\; \frac{22847}{200000}\bigr)$.
+\begin{enumerate}
+  \item There exists a constant $B < 316/1000$ such that
+    \begin{equation}\label{eq:genie-pointwise}
+      \Psi(w_d, w_h, 0, w_2; a, b) \le B
+      \qquad \text{for all } (a, b) \in [0, 1]^2.
+    \end{equation}
+  \item For every horizon $k \ge 1$ and every $(R_1, R_2) \in \Rcl^{(k)}(W)$,
+    \begin{equation}\label{eq:genie-region}
+      R_1 + R_2 \le 2B < \frac{632}{1000}.
+    \end{equation}
+  \item Consequently, every $(a, d) \in \overline{\calI(W)}$ satisfies
+    $\min(a, d) < 632/1000$.
+\end{enumerate}
+\end{theorem}
+
+\begin{IEEEproof}
+\emph{Part~(1):} Notice that $w_h + w_2 + 2 w_d = 1$. On $[0, 1]^2$, the objective
+$f(a, b) := \Psi(w_d, w_h, 0, w_2; a, b)$ is continuous, so by compactness of $[0, 1]^2$ it
+suffices to certify $f(a, b) < 316/1000$ pointwise on $[0, 1]^2$. Partition $[0, 1]^2$ into 112
+dyadic leaf subrectangles (assembled via 111 binary split-merge steps). Because $h_2$ is concave,
+replacing each occurrence of $h_2(a)$, $h_2(b/2)$, and $h_2((1 - b)/2)$ by a verified rational
+upper tangent line $h_2(x) \le u x + v(1 - x)$ (using 67 rational tangent lines: the exact tangent
+at $1/2$ plus 66 tangent lines whose log bounds are certified via 12-term $\operatorname{atanh}$
+partial sums with exact geometric tails) replaces $f$ on each leaf by a bilinear function (since
+$w_h, w_2, a, 1 - a \ge 0$ throughout $[0, 1]^2$), whose maximum is attained at one of the four
+corners. Exact rational evaluation at all four corners of every leaf certifies $f(a, b) < 316/1000$
+uniformly on $[0, 1]^2$.
+
+\emph{Part~(2):} Fix $k \ge 1$ and any raw rate pair $(R_1, R_2)$ witnessed by a $k$-step strategy
+law $(p, P_1, P_2)$ on $W$, generating $(U, S_1, S_2, Y^k)$ and realized inputs
+$X_{j, i} := S_{j, i}(Y^{i-1})$. Consider the user-1 genie transcript
+$T_i := (U, Y^{i-1}, X_1^{i-1})$ at step $i \in \{1, \dots, k\}$. Because $S_1 \perp S_2 \mid U$
+and the channel is memoryless, the joint distribution of $(S_1, S_2, Y^{i-1}, X_1^{i-1})$ given
+$U = u$ factors strictly across $(s_1, s_2)$: each past step $t < i$ contributes
+$\mathbf{1}_{s_{1, t}(y^{t-1}) = x_{1, t}} W(y_t \mid x_{1, t}, s_{2, t}(y^{t-1}))$, in which
+$s_1$ and $s_2$ never multiply inside the same factor once $x_{1, t}$ is fixed. Hence
+$S_1 \perp S_2 \mid T_i$, and in particular $X_{1, i} \perp X_{2, i} \mid T_i$.
+
+We now bound the three unnormalized constraints in terms of the conditional Bernoulli biases
+$a(t) := \Pr(X_{1, i} = 1 \mid T_i = t)$ and $b(t) := \Pr(X_{2, i} = 1 \mid T_i = t)$:
+\begin{itemize}
+  \item \emph{First private rate:} Write $E_i := H(Y_i \mid X_{1, i}, X_{2, i}, U, S_1, S_2, Y^{i-1})
+    = \E[a(T_i) + b(T_i) - 2 a(T_i) b(T_i)]$. By the chain rule,
+    \begin{align*}
+      H(Y^k \mid S_2, U) &\le H(Y^k, X_1^k \mid S_2, U) \\
+      &= \sum_{i=1}^k \Bigl( H(X_{1, i} \mid Y^{i-1}, X_1^{i-1}, S_2, U)
+        + H(Y_i \mid X_{1, i}, Y^{i-1}, X_1^{i-1}, S_2, U) \Bigr) \\
+      &\le \sum_{i=1}^k \bigl( H(X_{1, i} \mid T_i) + E_i \bigr),
+    \end{align*}
+    where the second term equals $E_i$ because $(S_2, Y^{i-1})$ determines $X_{2, i}$. Subtracting
+    $H(Y^k \mid S_1, S_2, U) = \sum_{i=1}^k E_i$ gives
+    \[
+      k R_1 \le I(S_1; Y^k \mid S_2, U) \le \sum_{i=1}^k H(X_{1, i} \mid T_i)
+      = \sum_{i=1}^k \E\bigl[h_2(a(T_i))\bigr].
+    \]
+  \item \emph{Second private rate:} Since $(S_1, Y^{i-1})$ determines $X_1^i$, conditioning reduces
+    entropy to give
+    \[
+      H(Y^k \mid S_1, U) = \sum_{i=1}^k H(Y_i \mid Y^{i-1}, S_1, U)
+      \le \sum_{i=1}^k H(Y_i \mid X_{1, i}, T_i),
+    \]
+    and subtracting $\sum_{i=1}^k E_i$ yields
+    \[
+      k R_2 \le I(S_2; Y^k \mid S_1, U)
+      \le \sum_{i=1}^k \bigl( H(Y_i \mid X_{1, i}, T_i) - E_i \bigr)
+      = \sum_{i=1}^k \E\bigl[\psi(b(T_i), a(T_i))\bigr],
+    \]
+    using conditional independence $X_{1, i} \perp X_{2, i} \mid T_i$.
+  \item \emph{Sum rate:} Since $H(Y^k) \le k$ and $H(Y^k \mid S_1, S_2) = H(Y^k \mid S_1, S_2, U)
+    = \sum_{i=1}^k E_i$ (by the Markov chain $Y^k - (S_1, S_2) - U$),
+    \[
+      k(R_1 + R_2) \le I(S_1, S_2; Y^k)
+      \le k - \sum_{i=1}^k E_i
+      = \sum_{i=1}^k \E\bigl[1 - a(T_i) - b(T_i) + 2 a(T_i) b(T_i)\bigr].
+    \]
+\end{itemize}
+Taking the weighted sum $w_h R_1 + w_2 R_2 + w_d(R_1 + R_2)$ and averaging over $i \in \{1,\dots,k\}$
+and $T_i$ produces an expectation of $\Psi(w_d, w_h, 0, w_2; a(T_i), b(T_i)) \le B$ by Part~(1).
+By the symmetry of $W$, interchanging the roles of users~$1$ and~$2$ (using the user-2 genie
+transcript $T'_i := (U, Y^{i-1}, X_2^{i-1})$) gives the symmetric inequality
+$w_h R_2 + w_2 R_1 + w_d(R_1 + R_2) \le B$. Adding the two inequalities and using
+$w_h + w_2 + 2 w_d = 1$ yields $R_1 + R_2 \le 2 B < 632/1000$ without assuming symmetry of
+$(p, P_1, P_2)$. By closedness,~\eqref{eq:genie-region} holds on all of $\Rcl^{(k)}(W)$.
+
+\emph{Part~(3):} By Lemma~\ref{lem:hahn}(2), every $(a, d) \in \calI(W)$ at horizon $k$ satisfies
+$\min(a, d) = R_1 + R_2 \le 2 B$ for some $(R_1, R_2) \in \Rcl^{(k)}(W)$; taking closure gives
+$\min(a, d) \le 2 B < 632/1000$ on $\overline{\calI(W)}$.
+\end{IEEEproof}
+
+\subsection{Large-Weight Exclusion and Certified Uniform Two-Use Separation}
+
+\begin{theorem}[Large-Weight Lower Bound and Uniform Two-Use Separation]\label{thm:sep}
+For the binary random-selector MAC $W$:
+\begin{enumerate}
+  \item \emph{Large-weight exclusion:} For every weight $w \in [3/5, 1]$, there exists a $1$-use
+    strategy law $(p, P_1, P_2)$ with $|\calU| = 2$ satisfying
+    \begin{equation}\label{eq:large-weight}
+      S_1(W, w; p, P_1, P_2) > \frac{635}{1000}.
+    \end{equation}
+  \item \emph{Uniform two-use separation:} For every weight $w \in [0, 3/5]$, there exists a
+    $2$-use causal strategy law $(p, P_1, P_2)$ with $|\calU| = 4$ such that for \emph{every}
+    finite auxiliary alphabet $\mathcal{V}$ and \emph{every} $1$-use strategy law $(q, Q_1, Q_2)$
+    on $W$,
+    \begin{equation}\label{eq:two-use-sep}
+      S_1(W, w; q, Q_1, Q_2) + \frac{1}{2000}
+      \le \frac{1}{2}\, S_2(W, w; p, P_1, P_2).
+    \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{IEEEproof}
+\emph{Part~(1):} Take $U \sim \mathrm{Unif}\{0, 1\}$, and conditioned on $U = u$, let $X_1, X_2$
+be independent with $\Pr(X_j = u \mid U = u) = 23/25$ and $\Pr(X_j = 1 - u \mid U = u) = 2/25$
+(realized as constant $1$-step strategies). By symmetry under $u \mapsto 1 - u$, the marginal
+output $Y$ is $\mathrm{Bern}(1/2)$ ($H(Y) = 1$), while $\Pr(X_1 \neq X_2) = 2(23/25)(2/25) =
+92/625$, so
+\[
+  I(X_1, X_2; Y) = 1 - \frac{92}{625} = \frac{533}{625} = 0.8528.
+\]
+The private-rate sum equals
+\[
+  I_1^{(1)} + I_2^{(1)}
+  = 2\left[\frac{23}{25}\Bigl(h_2\Bigl(\frac{1}{25}\Bigr) - \frac{2}{25}\Bigr)
+    + \frac{2}{25}\Bigl(h_2\Bigl(\frac{23}{50}\Bigr) - \frac{23}{25}\Bigr)\right].
+\]
+Evaluating $\log_2(1/25)$, $\log_2(24/25)$, $\log_2(23/50)$, and $\log_2(27/50)$ via 7-term
+$\operatorname{atanh}$ rational bounds yields $31/100 < I_1^{(1)} + I_2^{(1)} < 2/5 < 533/625$.
+Hence $w \mapsto (1 - w)(I_1^{(1)} + I_2^{(1)}) + w(533/625)$ is increasing on $[3/5, 1]$, and at
+$w = 3/5$ its value exceeds $\frac{2}{5}\cdot\frac{31}{100} + \frac{3}{5}\cdot\frac{533}{625} =
+\frac{3973}{6250} = 0.63568 > \frac{635}{1000}$, proving~\eqref{eq:large-weight}.
+
+\emph{Part~(2):} For any $1$-use strategy law $(q, Q_1, Q_2)$ with conditional input biases
+$(a_v, b_v)$ given $V = v$, since $H(Y) \le 1$ we have
+\[
+  S_1(W, w; q, Q_1, Q_2)
+  \le \sum_v q(v)\, \Psi(w, 0, 1 - w, 1 - w; a_v, b_v),
+\]
+so it suffices to exhibit, for each $w \in [0, 3/5]$, an explicit $2$-use strategy law
+$(p, P_1, P_2)$ with $|\calU| = 4$ satisfying
+\begin{equation}\label{eq:ptwise-sep}
+  \Psi(w, 0, 1 - w, 1 - w; a, b) + \frac{1}{2000}
+  < \frac{1}{2}\, S_2(W, w; p, P_1, P_2)
+  \qquad \forall (a, b) \in [0, 1]^2.
+\end{equation}
+Partition $[0, 3/5]$ into four subintervals $[0, 0.45]$, $[0.45, 0.52]$, $[0.52, 0.57]$, and
+$[0.57, 0.60]$, assigning one explicit dyadic-rational $2$-use strategy witness (denominator
+$4096 = 2^{12}$ over $|\calU| = 4$ and the $2 \cdot 2^2 = 8$ binary $2$-step strategies per user)
+to each subinterval. Because both $\Psi(w, 0, 1 - w, 1 - w; a, b)$ and
+$\frac{1}{2} S_2(W, w; p, P_1, P_2)$ are affine in $w$ for every fixed $(a, b) \in [0, 1]^2$,
+verifying~\eqref{eq:ptwise-sep} at the two endpoints $w \in \{w_L, w_R\}$ of each subinterval
+certifies it across the entire subinterval $[w_L, w_R]$. At each of the eight endpoint checks,
+exact dyadic-interval arithmetic (covering $[0, 1]^2$ with 514 dyadic rectangle leaves in total,
+linearizing concave entropy terms by verified tangent lines, and checking bilinear corner values
+against a certified lower bound on $\frac{1}{2} S_2(W, w; p, P_1, P_2)$) verifies~\eqref{eq:ptwise-sep}
+uniformly on $[0, 1]^2$.
+\end{IEEEproof}
+
+\section{Algebraic Superchannel Bypass and Main Disproof}\label{sec:main}
+
+Before assembling the main theorem, we establish a structural reduction: under the assumption
+that every finite DM-MAC stabilizes at some finite Cover--Leung horizon, the entire achievable
+hierarchy $\Rcl^{(k)}(W) \subseteq \Rfb(W)$ follows algebraically without invoking random-coding
+typicality.
+
+\begin{proposition}[Algebraic Superchannel Bypass Under Universal Stabilization]\label{prop:bypass}
+Suppose every finite-alphabet two-user DM-MAC $V$ admits an integer $j \ge 1$ such that
+$\Rfb(V) = \Rcl^{(j)}(V)$. Then every finite-alphabet DM-MAC $W$ satisfies
+\begin{equation}\label{eq:bypass}
+  \Rcl^{(k)}(W) \subseteq \Rfb(W)
+  \qquad \text{for every integer } k \ge 1.
+\end{equation}
+\end{proposition}
+
+\begin{IEEEproof}
+First consider $k = 1$ for an arbitrary finite-alphabet DM-MAC $V$. Since a $1$-step strategy
+maps the unique empty feedback prefix to a single channel input symbol, the $1$-letter Cover--Leung
+region $\Rcl^{(1)}(V)$ coincides with the single-letter Cover--Leung region of $V$; divisibility
+nesting~\eqref{eq:divisibility} therefore yields
+$\Rcl^{(1)}(V) \subseteq \Rcl^{(j)}(V) = \Rfb(V)$ for the hypothesized horizon $j \ge 1$.
+
+Now fix any finite-alphabet DM-MAC $W$ and integer $k \ge 1$, and apply the $k = 1$ inclusion to the
+$k$-step strategy superchannel $V := W^{(k)}$ (Definition~\ref{def:cl-k}), which is itself a
+finite-alphabet DM-MAC on $\calS_1^{(k)} \times \calS_2^{(k)} \to \calY^k$ with nonempty alphabets.
+By definition, $(R_1, R_2) \in \Rcl^{(k)}(W)$ holds iff $(k R_1, k R_2) \in \Rcl^{(1)}(W^{(k)})$,
+which lies in $\Rfb(W^{(k)})$ by the $k = 1$ step. It remains to show that
+$(k R_1, k R_2) \in \Rfb(W^{(k)})$ implies $(R_1, R_2) \in \Rfb(W)$. By continuity of
+$(x_1, x_2) \mapsto (x_1/k, x_2/k)$ and closedness of $\Rfb(W)$, it suffices to show
+$(R_1, R_2) \in \Rfb(W)$ whenever $(k R_1, k R_2)$ is achievable for $W^{(k)}$.
+
+Given such a pair $(R_1, R_2)$ and any slack
+$\delta > 0$, let $(R_1', R_2') := ((R_1 - \delta)_+, (R_2 - \delta)_+)$. For large physical
+blocklength $n$, set $\ell := \lfloor n / k \rfloor$ and take an $(\ell, M_1^{\mathrm{sup}},
+M_2^{\mathrm{sup}})$ feedback code for $W^{(k)}$ with error $\le \varepsilon$ and rates
+$(k R_1, k R_2)$. Unrolling each of the $\ell$ superchannel symbols into $k$ physical uses (at
+sub-step $t$ of block $b$, the physical encoder has the past $b - 1$ output blocks and the
+length-$(t - 1)$ output prefix of block $b$, so it can evaluate the superchannel encoder's
+strategy causally) and padding the remaining $n - k\ell < k$ uses with fixed dummy symbols yields
+an $(n, M_1^{\mathrm{sup}}, M_2^{\mathrm{sup}})$ physical feedback code for $W$ with identical
+likelihood and error $\le \varepsilon$. For all sufficiently large $n$,
+$M_j^{\mathrm{sup}} \ge \max(1, \lfloor 2^{n R_j'} \rfloor) =: M_j'$; restricting to an
+$M_1' \times M_2'$ message subgrid via cyclic-shift averaging over $(s_1, s_2) \in
+[M_1^{\mathrm{sup}}] \times [M_2^{\mathrm{sup}}]$ preserves average error and therefore selects a
+deterministic subcode of sizes $(M_1', M_2')$ with error $\le \varepsilon$. Thus $(R_1', R_2')$
+is achievable for $W$; letting $\delta \downarrow 0$ and using closedness of $\Rfb(W)$ yields
+$(R_1, R_2) \in \Rfb(W)$.
+\end{IEEEproof}
+
+We now combine Lemma~\ref{lem:hahn}, Theorems~\ref{thm:erasure}--\ref{thm:sep}, and
+Proposition~\ref{prop:bypass} to establish the main result.
+
+\begin{theorem}[All-Horizon Non-Stabilization of the Cover--Leung Hierarchy]\label{thm:main}
+Let $W_{1/2}$ be the $(2, 2, 3)$ half-erasure binary random-selector MAC
+(Definition~\ref{def:selector}).
+\begin{enumerate}
+  \item \emph{All-horizon separation on $W_{1/2}$:} Whenever $W_{1/2}$ satisfies the Cover--Leung
+    achievability inclusion $\Rcl^{(j)}(W_{1/2}) \subseteq \Rfb(W_{1/2})$ for all $j \ge 1$, we
+    have
+    \begin{equation}\label{eq:nonstab-w}
+      \Rfb(W_{1/2}) \neq \Rcl^{(k)}(W_{1/2})
+      \qquad \text{for every integer } k \ge 1.
+    \end{equation}
+    In fact, writing $c := \sup_{(a, d) \in \overline{\calI(W)}} \min(a, d) \le 632/1000$, every
+    $(R_1, R_2) \in \Rcl^{(k)}(W_{1/2})$ satisfies
+    \begin{equation}\label{eq:explicit-deficit}
+      R_1 + R_2 \le \frac{c}{2} - \frac{1}{2000\, k\, 2^k},
+    \end{equation}
+    whereas $\sup_{(R_1, R_2) \in \Rfb(W_{1/2})} (R_1 + R_2) \ge c / 2$.
+  \item \emph{Unconditional disproof of universal finite-horizon stabilization:} It is false that
+    every finite-alphabet two-user DM-MAC $V$ admits an integer $k \ge 1$ with
+    $\Rfb(V) = \Rcl^{(k)}(V)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{IEEEproof}
+\emph{Part~(1):} Let $\calT := \overline{\calI(W)} \subseteq \mathbb{R}^2$. By
+Theorem~\ref{thm:sep}(1), $\calT$ is nonempty; by Lemma~\ref{lem:hahn}(2), $\calT$ is convex; and
+by Theorem~\ref{thm:genie}(3), the image $S := \{\min(a, d) : (a, d) \in \calT\}$ is bounded above
+by $632/1000$. Thus $c := \sup S \le 632/1000$ is finite. Applying Lemma~\ref{lem:hahn}(1) yields
+a supporting weight $w_* \in [0, 1]$ such that $\sup_{p \in \calT} \Phi_{w_*}(p) = c$.
+
+We must have $w_* < 3/5$: if $w_* \ge 3/5$, Theorem~\ref{thm:sep}(1) gives a $1$-use strategy law
+on $W$ with $\Phi_{w_*}(p) > 635/1000$, contradicting $c \le 632/1000$. Hence $w_* \in [0, 3/5]$.
+Now for every $m \ge 1$ and every $m$-step strategy law $(p, P_1, P_2)$ on $W$, the normalized
+pair lies in $\calT$, so $S_m(W, w_*; p, P_1, P_2) \le m c$ (and trivially $S_0 = 0 = 0 \cdot c$
+at $m = 0$). Furthermore, by Theorem~\ref{thm:sep}(2) at $w_* \in [0, 3/5]$, there exists a
+$2$-use strategy law $(q, Q_1, Q_2)$ on $W$ such that every $1$-use strategy law $(p, P_1, P_2)$
+satisfies
+\[
+  S_1(W, w_*; p, P_1, P_2) + \frac{1}{2000}
+  \le \frac{1}{2}\, S_2(W, w_*; q, Q_1, Q_2) \le c.
+\]
+Applying Theorem~\ref{thm:erasure}(2) with $w = w_*$ and $g = 1/2000$ therefore establishes
+\eqref{eq:explicit-deficit} for every $k \ge 1$.
+
+For the lower bound on $\Rfb(W_{1/2})$, take any $(a, d) \in \calI(W)$ at horizon $m \ge 1$. By
+Lemma~\ref{lem:hahn}(2), there exists $(R_1, R_2) \in \Rcl^{(m)}(W)$ with $R_1 + R_2 = \min(a, d)$.
+Because $\Rfb(W_{1/2})$ is closed and contains $\bigcup_{j \ge 1} \Rcl^{(j)}(W_{1/2})$ by
+hypothesis, Theorem~\ref{thm:erasure}(3) yields $(R_1/2, R_2/2) \in \Rfb(W_{1/2})$, so
+$\sup_{(R_1, R_2) \in \Rfb(W_{1/2})} (R_1 + R_2) \ge \min(a, d)/2$. Taking the supremum over all
+$(a, d) \in \calI(W)$ and using continuity of $(a, d) \mapsto \min(a, d)$ on $\calT = \overline{\calI(W)}$
+gives $\sup_{(R_1, R_2) \in \Rfb(W_{1/2})} (R_1 + R_2) \ge c/2$.
+
+Finally, suppose for contradiction that $\Rfb(W_{1/2}) = \Rcl^{(k)}(W_{1/2})$ for some integer
+$k \ge 1$, and set $\delta := 2^{-k} / (2000 k) > 0$. Applying~\eqref{eq:explicit-deficit} to each
+rate pair $(R_1/2, R_2/2) \in \Rfb(W_{1/2}) = \Rcl^{(k)}(W_{1/2})$ constructed above yields
+\[
+  \frac{\min(a, d)}{2} = \frac{R_1 + R_2}{2} \le \frac{c}{2} - \delta
+  \implies \min(a, d) \le c - 2\delta
+\]
+for every $(a, d) \in \calI(W)$. By continuity, $\min(a, d) \le c - 2\delta$ extends to all of
+$\calT = \overline{\calI(W)}$, contradicting $c = \sup_{(a, d) \in \calT} \min(a, d)$ since
+$\delta > 0$, and proving~\eqref{eq:nonstab-w}.
+
+\emph{Part~(2):} Suppose every finite DM-MAC $V$ satisfies $\Rfb(V) = \Rcl^{(j)}(V)$ for some
+$j \ge 1$. Then Proposition~\ref{prop:bypass} supplies $\Rcl^{(j)}(W_{1/2}) \subseteq
+\Rfb(W_{1/2})$ for all $j \ge 1$, while applying the hypothesis directly to $W_{1/2}$ gives some
+$k \ge 1$ with $\Rfb(W_{1/2}) = \Rcl^{(k)}(W_{1/2})$, contradicting Part~(1).
+\end{IEEEproof}
+
+\begin{remark}[Formal Verification]\label{rem:lean}
+Lemma~\ref{lem:hahn}, Proposition~\ref{prop:bypass}, and Theorems~\ref{thm:erasure}--\ref{thm:main}
+(including the 67-tangent, 112-leaf genie certificate in Theorem~\ref{thm:genie} and the
+four-witness, 514-leaf dyadic separation certificate in Theorem~\ref{thm:sep}, checked inside the
+kernel without external floating-point solvers) have been formally verified in Lean~4 using Mathlib,
+with no custom axioms beyond the standard foundations of Lean~4. Supplementary verification code is
+available as an archival artifact.
+\end{remark}
+
+\section{Discussion and Open Problems}\label{sec:discussion}
+
+We conclude with two extensions (explicitly noted where not formally verified in Lean~4) and
+remaining open questions.
+
+\begin{remark}[Strictly Positive Rational Witness $V_{1/2}$]\label{rem:positive}
+One might ask whether the zero transition probabilities of $W_{1/2}$ on diagonal inputs play any
+essential role. Setting $\delta = 10^{-7}$ in Definition~\ref{def:selector} defines the
+$(2, 2, 3)$ half-erasure smoothed selector $V_{1/2} := (\widetilde{W}_{10^{-7}})_{1/2}$, whose
+transition probabilities are strictly positive rationals:
+$(19999999/40000000,\, 1/40000000,\, 1/2)$ on $(0, 0)$,
+$(1/40000000,\, 19999999/40000000,\, 1/2)$ on $(1, 1)$, and $(1/4,\, 1/4,\, 1/2)$ on off-diagonal
+inputs $(0, 1), (1, 0)$ (these exact rational entries and strict positivity are verified in
+Lean~4). Because $\widetilde{W}_{10^{-7}}$ is a $\mathrm{BSC}(5\times 10^{-8})$ degradation of $W$,
+absorbing the independent $\mathrm{BSC}(5\times 10^{-8})$ noise sequence $Z^k$ into the shared
+auxiliary variable $U' := (U, Z^k)$ yields $\Rcl^{(k)}(\widetilde{W}_{10^{-7}}) \subseteq
+\Rcl^{(k)}(W)$ and preserves the genie cap $< 632/1000$. Meanwhile, smoothing shifts each $m$-step
+output distribution by total variation at most $m\cdot 10^{-7}$, so Fannes--Audenaert continuity
+shifts $S_m / m$ by less than $10^{-4}$ for $m \in \{1, 2\}$, transferring the all-horizon deficit
+to $V_{1/2}$ with gap $1/4000$ in place of $1/2000$ (this continuity transfer is not formally
+verified in Lean~4).
+\end{remark}
+
+\begin{remark}[General Retention Probability $\varepsilon \in (0, 1)$]\label{rem:general-eps}
+Retaining all $k$ singleton masks in the proof of Theorem~\ref{thm:erasure}(2) and generalizing
+the uniform mask probability $2^{-k}$ to $\varepsilon^{|m|} (1 - \varepsilon)^{k - |m|}$ for
+arbitrary $\varepsilon \in (0, 1)$ yields the size-biased upper bound
+$R_1 + R_2 \le \varepsilon c - \varepsilon (1 - \varepsilon)^{k - 1} g$ on
+$\Rcl^{(k)}(W_\varepsilon)$ (and operational scaling $\Rfb(W_\varepsilon) = \varepsilon \Rfb(W)$),
+indicating that non-stabilization persists across the entire one-parameter family
+$\{W_\varepsilon : \varepsilon \in (0, 1)\}$ rather than only at $\varepsilon = 1/2$ (this
+general-$\varepsilon$ extension is not formally verified in Lean~4).
+\end{remark}
+
+Two central open problems remain:
+\begin{enumerate}
+  \item \emph{Binary-output and unthinned channels:} Does the unthinned binary random-selector MAC
+    $W$ itself (alphabet sizes $(2, 2, 2)$, with no erasure symbol) already fail to stabilize at
+    every finite Cover--Leung horizon $k \ge 1$?
+  \item \emph{Computability of $\Rfb(W)$:} Theorem~\ref{thm:main} rules out finite-horizon
+    stabilization of the Cover--Leung strategy hierarchy, but leaves open whether the feedback
+    capacity region $\Rfb(W)$ of every finite DM-MAC is Turing-computable to arbitrary precision
+    (for instance, via finite-state dynamic programming~\cite{AnastasopoulosPradhan2020} or
+    convergent single-letterizable bounds).
+\end{enumerate}
+
+\section*{Acknowledgment}
+This work was carried out by AI agents under human direction. The main results were validated by
+machine-checked Lean~4 proofs and were cross-checked by independent AI referee agents; no separate
+human review was performed.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}
