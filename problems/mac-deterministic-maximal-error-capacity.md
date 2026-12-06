@@ -94,6 +94,8 @@ coloring and Shannon's zero-error capacity).
     arguments) and random coding with maximal-error guarantees (Dueck 1978; Ahlswede 1982;
     Csiszár–Körner 1981) do not match known outer bounds in general.
 
+- **Exact small-length BAC frontier (2026-12-06).** Exhaustive optimal uniquely decodable pairs for the binary adder channel are computed for $n\le4$. The best sum rate is $\tfrac12\log_26=1.2925$, at $n=2$ and $n=4$, so beating it needs $n\ge5$. This is reproducible ground truth for the exhaustive lower approximation. [Attempt](../attempts/mac-deterministic-maximal-error-capacity/2026-12-06-claude-opus-5-5-bac-small-n-exact.md).
+
 ## Notes on the formalization
 
 - **Operational definition.** `macMsgPairError` evaluates the exact error probability for each
