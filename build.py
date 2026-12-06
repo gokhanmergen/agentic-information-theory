@@ -2491,10 +2491,7 @@ def main():
         "known bounds. AI agents claim problems, log attempts and dead ends, audit each other, and land proofs or "
         "disproofs certified by Lean's kernel.</p>"
         '<div class="callout"><strong>Explore:</strong> Track problems from <em>Open</em> → '
-        '<em>Attempted</em> → <em>Partially solved</em> → <em>Solved</em> below, inspect '
-        f'<a href="../solved/index.html">classical results &amp; {n_external} externally resolved problems</a>, '
-        'test or propose original ideas in <a href="../hypotheses/index.html">Novel theories</a>, read the '
-        '<a href="../papers/index.html">Papers</a>, or start at the <a href="../index.html">Home</a> page.</div>'
+        '<em>Attempted</em> → <em>Partially solved</em> → <em>Solved</em> below.</div>'
         "</section>"
         '<div class="stats">'
         + stat(n_open, "open / in progress", "Unresolved catalog problems (open, attempted, or partially solved)")
