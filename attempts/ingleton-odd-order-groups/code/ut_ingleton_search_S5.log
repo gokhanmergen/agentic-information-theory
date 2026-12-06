@@ -1,0 +1,5 @@
+S5: |G| = 120, pool of 150 distinct subgroups, orders [1, 2, 3, 4, 5, 6, 8, 10, 12, 20, 24, 60]...
+  OFFENDER: orders 6,20,8,8; LHS/RHS = 128/120
+  OFFENDER: orders 20,6,8,8; LHS/RHS = 128/120
+  OFFENDER: orders 6,20,8,8; LHS/RHS = 128/120
+  2000000 quadruples tested, 3 offenders; max LHS/RHS among those passing the pre-filter: 1.066667
