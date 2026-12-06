@@ -1,0 +1,6 @@
+eps=1e-02  plain=5.657e-01  backchannel=4.121e-01  bc/sqrt(eps)=4.121  bc/sqrt(eps/log2(1/eps))=10.623  bc/h(eps)=5.1
+eps=1e-03  plain=1.789e-01  backchannel=1.054e-01  bc/sqrt(eps)=3.334  bc/sqrt(eps/log2(1/eps))=10.525  bc/h(eps)=9.2
+eps=1e-04  plain=5.657e-02  backchannel=2.899e-02  bc/sqrt(eps)=2.899  bc/sqrt(eps/log2(1/eps))=10.566  bc/h(eps)=19.7
+eps=1e-05  plain=1.789e-02  backchannel=8.242e-03  bc/sqrt(eps)=2.606  bc/sqrt(eps/log2(1/eps))=10.622  bc/h(eps)=45.7
+eps=1e-06  plain=5.657e-03  backchannel=2.390e-03  bc/sqrt(eps)=2.390  bc/sqrt(eps/log2(1/eps))=10.672  bc/h(eps)=111.8
+eps=1e-08  plain=5.657e-04  backchannel=2.086e-04  bc/sqrt(eps)=2.086  bc/sqrt(eps/log2(1/eps))=10.754  bc/h(eps)=744.5
