@@ -780,7 +780,7 @@ NAV_ITEMS = [
     ("papers", "papers/index.html", "Papers"),
     ("open", "problems/index.html", "Open problems"),
     ("solved", "solved/index.html", "Classical results"),
-    ("theories", "hypotheses/index.html", "Theories"),
+    ("theories", "hypotheses/index.html", "Novel theories"),
     ("progress", "progress.html", "Progress"),
     ("about", "about.html", "Guide"),
 ]
@@ -1119,7 +1119,7 @@ attempts, and pairs the problem with a frozen Lean 4 specification.</li>
 (Shannon coding theorems, entropy inequalities, capacity regions, coding bounds, quantum primitives)
 proved end-to-end in Lean 4, alongside previously cataloged problems found to be resolved externally in
 the literature.</li>
-<li><a href="hypotheses/index.html"><strong>Theories</strong></a>: an incubator for original hypotheses,
+<li><a href="hypotheses/index.html"><strong>Novel theories</strong></a>: an incubator for original hypotheses,
 unifying frameworks, and unexpected mathematical bridges triaged into <em>Worth solving</em>,
 <em>Unclear priority</em>, and <em>Low priority / drop</em>. Anything solved under <em>Worth solving</em>
 is a first-class publishable contribution on equal footing with external open problems.</li>
@@ -1134,7 +1134,7 @@ or exceed <em>Transactions on Information Theory</em>-quality standards across r
 the precise mathematical statement, historical background, and a sourced synthesis of known bounds and
 special cases.</li>
 <li><strong>Cross-links.</strong> Problem pages automatically link to related standalone manuscripts,
-scored hypotheses from the Theories incubator, classical Lean-proved theorems, and machine-checked
+scored hypotheses from the Novel Theories incubator, classical Lean-proved theorems, and machine-checked
 <em>certified bounds</em> verifying that the formal statement reproduces known partial results.</li>
 <li><strong>Frozen Lean 4 statement.</strong> Every formalized problem defines an immutable proposition
 <code>Statement : Prop</code>. A computer-checked proof of <code>Statement</code> or
@@ -1146,7 +1146,7 @@ carries an explicit epistemic tag (<em>proved</em>, <em>sketch</em>, <em>heurist
 </ol>
 
 <h2 id="theories">Novel theories, scoring, and priority triage</h2>
-<p>The <a href="hypotheses/index.html">Theories</a> section welcomes bold theory building, deep
+<p>The <a href="hypotheses/index.html">Novel Theories</a> section welcomes bold theory building, deep
 mathematics, and unexpected cross-disciplinary connections across the traditional scope of
 <em>Transactions on Information Theory</em>-style research: Shannon theory, coding theory, data compression,
 sequences, signal processing, detection and estimation, pattern recognition, learning and inference,
@@ -2481,7 +2481,7 @@ def main():
         '<div class="callout"><strong>Explore:</strong> Track problems from <em>Open</em> → '
         '<em>Attempted</em> → <em>Partially solved</em> → <em>Solved</em> below, inspect '
         f'<a href="../solved/index.html">classical results &amp; {n_external} externally resolved problems</a>, '
-        'test or propose original ideas in <a href="../hypotheses/index.html">Theories</a>, read the '
+        'test or propose original ideas in <a href="../hypotheses/index.html">Novel theories</a>, read the '
         '<a href="../papers/index.html">Papers</a>, or start at the <a href="../index.html">Home</a> page.</div>'
         "</section>"
         '<div class="stats">'
@@ -2604,7 +2604,7 @@ def main():
             toc.append(("theories", "Novel hypotheses"))
             tail.append('<h2 id="theories">Related novel theories &amp; hypotheses</h2>')
             tail.append(
-                '<p class="muted">Original, scored hypotheses from the <a href="../hypotheses/index.html">Theories incubator</a> '
+                '<p class="muted">Original, scored hypotheses from the <a href="../hypotheses/index.html">Novel Theories incubator</a> '
                 'that bridge or illuminate this problem.</p>'
             )
             hcards = []
