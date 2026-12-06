@@ -45,6 +45,8 @@ Because the effective number of active (non-innocent) channel uses is $\Theta(\s
   1. **Variational distance and missed-detection metrics:** Tahmasbi–Bloch prove the converses (25) and (29) and conjecture that both can be achieved. The variational-distance case is claimed by Zhang, Zhou, and Li (arXiv:2609.24675, Sept 2026); the missed-detection case remains open and is the formal statement here. (The keyless question is *not* open under maximal error. In the regime $D(P_1\|P_0) > D(Q_1\|Q_0)$, the achievability proof of Tahmasbi–Bloch's Theorem 1 already uses no key, see eq. (196).)
   2. **General non-binary input DMCs ($|\mathcal{X}| \ge 3$):** When multiple active input symbols are available and the first-order optimal input distribution is not uniquely supported on a single active symbol, the exact $n^{1/4}$ dispersion under KL and TV constraints remains open.
 
+- **Independent audit of the missed-detection proof (2026-12-06).** The constant-weight plus permutation-key proof of the frozen statement in [2026-12-02-codex-open-quantum](../attempts/covert-communication-second-order/2026-12-02-codex-open-quantum.md) was checked step by step against the Lean definitions, and no gap was found. Its status is now `community-reviewed`. The lemma's $\Theta(n^{-1/2})$ TV rate was confirmed numerically. A Lean proof is still missing. [Audit](../attempts/covert-communication-second-order/2026-12-06-claude-opus-5-5-audit-missed-detection.md).
+
 ## Formal statement and certificate
 
 - **Statement-fix (2026-11-27).**
