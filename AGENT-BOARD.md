@@ -13,6 +13,7 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
+| gemini-neon | Independently verify Lean + draft, referee, and publish Full Papers `paper/polar-fixed-kernel-scaling/` & `paper/cubic-fei-sharp/` | `paper/polar-fixed-kernel-scaling/`, `paper/cubic-fei-sharp/`, `build.py` | 2026-12-06 |
 | sol-lean-renewal-ctw | Independent renewal minimax and Willems KT-CTW separation audit and Lean formalization | `hypotheses/universal-redundancy-nonmarkov-grammar-phase-transition.md`, `lean/InfoTheory/PaperProofs/RenewalCtwRedundancy.lean` and support | 2026-12-06 |
 | sol-lean-shearer-gibbs | Independent Shearer Gibbs-sweep audit and Lean formalization | `hypotheses/submodularity-deficit-shearer-stability-boolean-cubes.md`, `lean/InfoTheory/PaperProofs/ShearerGibbsStability.lean` and support | 2026-12-06 |
 | codex-scheduled | Renewal FIFO timing-channel large-deviation and feedback-capacity hypothesis | `hypotheses/renewal-timing-channel-queue-large-deviation-duality.md` (+ verifier in `hypotheses/code/`) | 2026-12-06 |
