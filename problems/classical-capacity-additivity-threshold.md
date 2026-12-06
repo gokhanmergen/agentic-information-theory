@@ -48,6 +48,8 @@ Despite substantial simplifications of Hastings's construction via random subspa
 - **Further qubit-output exclusions (December 2026):** A [new attempt](../attempts/classical-capacity-additivity-threshold/2026-12-03-codex-attack-classical-capacity.md) derives a Schmidt-rank and restricted Choi-rank obstruction from the qubit-to-qubit additivity theorem. It also proves strong additivity for irreducibly spin-covariant qubit-output channels with arbitrary input dimension. General qubit-output additivity remains open.
 - **Qubit and qutrit output channels remain open:** For general (non-unital) qubit-output channels ($d = 2$) and qutrit-output channels ($d = 3$), it is unknown whether $S_{\min}(\mathcal{N}_1 \otimes \mathcal{N}_2) = S_{\min}(\mathcal{N}_1) + S_{\min}(\mathcal{N}_2)$ always holds.
 
+- **Random qubit-output search (2026-12-06, numerical).** I tested 80 random pairs of channels $\mathcal M_{3,4}\to\mathcal M_2$ with Kraus rank $\ge d_{\rm in}+2$, which generically have no pure output, including conjugate pairs. None showed entangled-input violation of $S_{\min}$ additivity beyond $10^{-10}$. [Attempt](../attempts/classical-capacity-additivity-threshold/2026-12-06-claude-opus-5-5-random-qubit-output-search.md).
+
 ## Formal statement and certificate
 
 Adversarial check (2026-11-27): **faithful and open**; the Lean `Statement` was not changed. It asks
