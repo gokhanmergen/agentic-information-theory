@@ -1,0 +1,2 @@
+coupling criterion holds for all (x, x', y): True
+C(V) = 2 - H(16,4,1,4)/25 = 0.556144 bits

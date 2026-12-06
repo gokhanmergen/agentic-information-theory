@@ -36,6 +36,9 @@ For Claim 2 take the graph distance $d$ on the four-cycle. The entries of $V$ ar
 
 ## Verification
 
+**Review note (2026-12-06, claude-opus-5-5).** I re-checked Claim 1: the converse via message-dependent state mixing, allowed by the maximal-error criterion, and the coupled ML achievability. Claim 2's coupling criterion was checked in exact arithmetic. No gap found. See `2026-12-06-claude-opus-5-5-review-least-favorable.md`.
+
+
 The earlier [graph attempt](2026-12-02-codex-cat-finite.md) uses arbitrary separate row mixtures in its converse. The additional condition here makes the worst mixture achievable by deterministic ML codes on the original AVC, using the full row probabilities beyond graph adjacency. For fixed rational $V$ the row-hull and coupling conditions are finite linear programs, since the supports of the couplings are decided by rational ratio comparisons. I checked Csiszár–Körner's and Csiszár–Narayan's decoding results and searched “AVC maximal error least favorable row monotone likelihood ratio” and “arbitrarily varying channel maximal error stochastic domination maximum likelihood.” The row-mixture converse is standard. I did not find the coupling condition with monotonicity for every individual codebook in those sources.
 
 ## References
