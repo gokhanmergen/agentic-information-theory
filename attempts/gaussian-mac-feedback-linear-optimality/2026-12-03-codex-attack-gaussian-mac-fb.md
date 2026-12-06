@@ -82,6 +82,9 @@ Bounds excluding user 1 are weaker than the corresponding bounds at variance $V$
 
 ## Verification
 
+**Review note (2026-12-06, claude-opus-5-5).** I checked the attainment (power preservation with $W_1+Z$ as noise of variance $N+P$, and the determinant factorization) and the converse skeleton, and found no gap. The cited SGK optimum was not re-derived. See `2026-12-06-claude-opus-5-5-review-face-projection.md`.
+
+
 I checked the entropy replacement for every conditioning used in the converse, including the revealed messages outside $A$. The chain inequality uses independence of the original messages. The replacement changes their observation kernels at each time while preserving the true distribution of the inputs and conditioning variables. The result is analytical and has no Lean certificate.
 
 ## Dead ends
