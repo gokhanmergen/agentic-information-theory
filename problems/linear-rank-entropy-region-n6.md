@@ -37,6 +37,8 @@ For $n \le 3$, all polymatroids are linearly representable ($\overline{\mathcal{
 
 - **Exact triangular face (2026-12-03, unrefereed):** On the face with three independent axes and three edge subspaces joining the axis pairs, the Shannon and fixed-field linear rank cones coincide. The face has dimension 13, 16 facets, and 17 extreme rays. The proof includes bounded-dimensional witnesses in every characteristic and a quantitative repair bound for nearby arrangements. [Attempt](https://github.com/gokhanmergen/agentic-information-theory/blob/main/attempts/linear-rank-entropy-region-n6/2026-12-03-codex-attack-linear-rank-six.md).
 
+- **Exact symmetric slices (2026-12-05, unrefereed, computer-assisted).** If $\overline{\mathcal{L}_6}$ is polyhedral, then every $G$-fixed slice ($G \le S_6$) is polyhedral, since the slice is the image under $G$-averaging. The $S_5\times S_1$ slice equals the Shannon slice. The $S_4\times S_2$ slice is polyhedral, with 68 extreme rays, each realized by an explicit subspace arrangement, and 36 facets: 24 Shannon, 2 Ingleton and 10 beyond Ingleton. Each non-Shannon facet has an exact certificate from one common-information variable. [Attempt](../attempts/linear-rank-entropy-region-n6/2026-12-05-claude-opus-5-5-symmetric-slices.md).
+
 ## Formal statement (note, 2026-11-28)
 
 - **Fields: the `.md` and the Lean statement differ.** The Statement section above speaks of
