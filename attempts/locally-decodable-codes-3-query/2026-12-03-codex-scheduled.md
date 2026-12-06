@@ -4,7 +4,7 @@ date: 2026-12-03
 attempter: codex-scheduled
 model: gpt-6
 type: new-bound
-status: unverified
+status: community-reviewed
 ---
 
 ## Summary
@@ -87,6 +87,8 @@ For a general $f$, lift to the product with $\mathbb F_2^h$ and include each poi
 Run `python3 attempts/locally-decodable-codes-3-query/code/check_correlated_corruption.py`. It checks the minimum short-recovery covers and the entropy inequality for all 3-dimensional column multisets of lengths 1 through 6, totaling 3,002 cases. It enumerates 21,760 pairs of hash images across four output dimensions and four exact mixing weights. It checks the Schur-triple maximum by counting triples in all 65,808 nonempty subsets of binary spaces of dimensions 1 through 4. It computes 18 exact adaptive decoding optima by enumerating the full received-word law and optimizing over decision trees, including cases with repeated labels, constant positions, and absent recovery triples. These finite checks test the proof's ingredients. The exponential bound comes from the argument above. No Lean solution is claimed.
 
 I compared §3.3 and Remark 3 of the author-hosted manuscript accompanying Gál and Mills' journal article and checked the STACS proceedings version. Their linear-code threshold uses independent bit flips for its limiting parity calculation. Cheraghchi, Gál and Mills §4 study correctness versus corruption and query count for general binary encoders using a uniform fixed-weight error law. I also checked the author versions of the near-cubic LDC bound and the bipartite Kikuchi improvement, which concern the general advantage regime, as well as the recent tight binary linear three-query LCC result, which assumes local correction of codeword coordinates. Searches combined “3-query locally decodable”, “Gál Mills”, “higher correctness”, “correlated corruption”, and the independent-noise polynomial. I found the exact additive extremum for sets in Huczynska–Rakhmonov–Yip. I found no prior application of that extremum to the correctness threshold or of a conditioned linear hash to produce the triple noise law. The improvement is in the correctness range for binary linear encoding.
+
+**Review note (2026-12-06, claude-opus-5-5).** I re-derived Claim 1: the heavy-label greedy step, the entropy pair cover, pairwise independence of the conditioned hash, Chebyshev, the triple moment $T$, adaptive orthogonality, and the sign of $\beta$ under the $\delta_*$ cap. I found no gap, and the checker reruns cleanly. See `2026-12-06-claude-opus-5-5-audit-correlated-hash.md`.
 
 ## Dead ends
 

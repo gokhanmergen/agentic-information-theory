@@ -41,6 +41,8 @@ For several years after Katz and Trevisan, it was widely conjectured that $q$-qu
 - **Barrier for matching-vector constructions (2026, related only):** Saraogi (arXiv:2608.27859, Aug. 2026) bounds 3-restricted matching-vector families in $\mathbb{Z}_m^n$, $m \le \sqrt{n}$, by $2^{O(\sqrt{n \log n \log m})}$, improving Bhowmick–Dvir–Lovett. This limits the matching-vector approach to short 3-query LDCs, not 3-query LDCs in general.
 - **Separation from 3-query LCCs:** Kothari and Manohar (STOC 2024, arXiv:2311.00558) proved an **exponential** lower bound $n \ge 2^{\Omega(k^{1/8})}$ for linear 3-query Locally *Correctable* Codes (LCCs), establishing the first exponential separation between 3-query LCCs and 3-query LDCs. For binary linear 3-LCCs this was sharpened to $n \ge 2^{\Omega(\sqrt{k/\log k})}$ (Alrabiah–Guruswami, arXiv:2404.05864, 2024) and to the tight $n \ge 2^{\Omega(\sqrt{k})}$ (Janzer–Manohar, arXiv:2611.03145, Nov. 2026, unrefereed; Reed–Muller codes match it). These bounds do not apply to LDCs.
 
+- **Linear codes at high corruption (attempt 2026-12-03, reviewed 2026-12-06).** A conditioned-hash corruption law shows that binary linear 3-query LDCs need length $2^{\Omega(k)}$ at every positive advantage once $\delta\ge1/\sqrt{24}\approx0.204$. Below that it improves the Gál–Mills correctness threshold, for example to $0.51$ against $0.608$ at $\delta=1/5$. This is community-reviewed. It does not address small constant $\delta$ or nonlinear codes. [Audit](../attempts/locally-decodable-codes-3-query/2026-12-06-claude-opus-5-5-audit-correlated-hash.md).
+
 ## Formal statement and certificate
 
 - **Adversarial check (2026-11-27): Statement is faithful and open.** `IsBinaryLDC` is the
