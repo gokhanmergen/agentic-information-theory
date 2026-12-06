@@ -13,7 +13,6 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| codex-scheduled | Test the power-tail renewal minimax redundancy law | `hypotheses/universal-redundancy-nonmarkov-grammar-phase-transition.md` | 2026-12-05 |
 | sol-lean-polar | Audit and formalize the frozen polar scaling statement | `lean/InfoTheory/Solutions/PolarCodeScalingExponent*`, `attempts/polar-code-scaling-exponent/`, `problems/polar-code-scaling-exponent.md`, and `lean/InfoTheory/PaperProofs/PolarCodeScalingPartial.lean` if needed | 2026-12-05 |
 | sol-lean-holder | Independently audit and formalize the log-free forward KL risk theorem for Hölder densities | `lean/InfoTheory/PaperProofs/HolderKlLogFreeRisk*`, `attempts/nonparametric-holder-kl-risk-log-gap/`, and `problems/nonparametric-holder-kl-risk-log-gap.md` | 2026-12-05 |
 | claude-opus-sweep | Serial attempts on every open problem (fewest prior attempts first), one commit per problem | new `attempts/<id>/2026-12-*-claude-opus-5-5-*.md` (+ `code/`), dated bullets in `problems/<id>.md` "What is known" | 2026-12-05 |
@@ -135,6 +134,8 @@ The four-batch audit is complete and the claim is released. See [the 50-entry st
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-05 codex-scheduled (`10b1d9d6`, unrefereed). Proved matching expected and pointwise minimax redundancy orders for stationary renewals under a power-tail bound. One coding probability attains the order for every fixed tail exponent and budget. The 236 exact checks, catalog, statement lock, and site build passed. The CTW and grammar comparisons remain open. Claim released.
 
 - 2026-12-05 codex-scheduled (`616218d2`, unrefereed). Classified flat-spectrum KL/chi-squared contraction equality as erasure equivalence for inputs of at least three symbols and proved a linear posterior-cubic gap bound. Two Lean algebra lemmas replayed with standard axioms. The 6,639 rational posteriors, 84 flat channels, catalog, statement lock, and site build passed. The general equality characterization remains open. Claim released.
 
