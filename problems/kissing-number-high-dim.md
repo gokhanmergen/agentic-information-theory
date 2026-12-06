@@ -42,6 +42,8 @@ Either proving $\limsup_{d \to \infty} \frac{1}{d} \log_2 \tau(d) > \log_2(2/\sq
   - **2026 claim (unrefereed, not on arXiv).** OpenAI, "Ten Advances in Mathematics and Theoretical Computer Science" (manuscript, Aug. 2026), Chapter 2, improves the Kabatiansky–Levenshtein bound for spherical codes at every angle by enlarging the Delsarte certificates. Remark 1.7 states: "Already hierarchy level 2 gives $\tau_n \le 2^{(0.39661+o(1))n}$, compared with the optimized classical exponent $0.400944\ldots$". The accompanying figure says its plotted values are numerical. Barg (arXiv:2609.01860) re-derives the binary-code half of that chapter in coding-theory language. This bears on the upper exponent only. The frozen `Statement` concerns the lower exponent and is unaffected.
   - Cohn and Zhao (2014) showed that the Kabatiansky–Levenshtein kissing-number bound also implies the best known asymptotic upper bound on Euclidean sphere-packing density (up to a factor of $2$ in the linear programming framework).
 
+- **Classical upper constant recomputed (2026-12-06).** Independently of the 2026 manuscript, the classical Levenshtein-angle refinement gives $\frac12-c=0.4009442331\ldots$, with $c=0.0990557669$ at $\theta^*=62.9974^\circ$. The same $c$ gives the packing exponent 0.5990. This is tighter than the displayed 0.401414. No 2025–26 change was found to either asymptotic exponent. [Note](../attempts/kissing-number-high-dim/2026-12-06-claude-opus-5-5-kl-exponent-check.md).
+
 ## References
 
 - C. Chabauty, "Résultats sur l'empilement de calottes égales sur une périsphère de $\mathbb{R}^n$ et correction à un travail antérieur," *C. R. Acad. Sci. Paris*, 236:1462–1464, 1953.
