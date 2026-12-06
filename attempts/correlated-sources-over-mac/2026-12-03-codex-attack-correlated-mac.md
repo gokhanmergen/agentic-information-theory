@@ -103,6 +103,9 @@ For the channel comparison, use a reliable length-$n$ code for $W$ with $k$ sour
 
 ## Verification
 
+**Review note (2026-12-06, claude-opus-5-5).** I checked the directions of the inequalities in Claims 1–2 and found no gap. The Hoeffding moment constants were not re-derived. The Claim 2 bound has the exact closed form $3C_e/(4H-C_e)$, because $C_{\rm prod}=\tfrac34C_e$. See `2026-12-06-claude-opus-5-5-review-noisy-ces-window.md`.
+
+
 The gap compares arbitrary deterministic distributed encoders in the frozen model, and uses conditional memorylessness only for row entropies and output coupling. The stability argument keeps all constants independent of the source block length. The pure ternary symmetric channel on every adder input pair remains outside Claim 1: its entropy loss at the invalid pair vanishes. No Lean proof of the general computability statement is claimed.
 
 ## Dead ends
