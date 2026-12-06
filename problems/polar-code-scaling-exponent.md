@@ -4,7 +4,7 @@ title: Optimal Scaling Exponent of Binary Polar Codes with Finite Kernels on the
 summary: A mathematical proof claim shows that a fixed binary kernel can approach scaling exponent two on the binary symmetric channel under plain successive cancellation. The asymptotic result awaits Lean verification.
 status: partially-solved
 formal_status: claimed-resolved
-formal_status_note: "In-repo unverified fixed-binary-kernel proof claim covers every interior BSC, scaling exponent 2+ε, and plain successive cancellation. Lean checks finite likelihood identities only. The claim extends beyond the frozen model to finite-output BMS channels."
+formal_status_note: "An unrefereed in-repo proof claims the fixed-kernel result for finite-output BMS channels, including the frozen BSC statement. Lean verifies the exact tensor likelihood and SC error bounds, entropy conservation, and the implication from an all-depth potential bound. The uniform contraction that would supply this bound remains to be formalized."
 category: coding-theory
 posed_by: Erdal Arıkan; S. Hamed Hassani, Kasra Alishahi, and Rüdiger L. Urbanke
 posed_year: 2014
@@ -17,7 +17,7 @@ lean_file: lean/InfoTheory/Problems/PolarCodeScalingExponent.lean
 
 Let $G \in \mathrm{GL}_\ell(\mathbb{F}_2)$ be an invertible $\ell \times \ell$ binary polarization kernel. For $m \ge 1$, the polar transform $G^{\otimes m}$ maps $u \in \mathbb{F}_2^{\ell^m}$ to $x = u G^{\otimes m} \in \mathbb{F}_2^{\ell^m}$ of blocklength $N = \ell^m$. A polar code of dimension $|A|$ is specified by an information set $A \subseteq \{0, \dots, \ell - 1\}^m$ (with frozen bits outside $A$ fixed to $0$) and decoded sequentially by **successive cancellation (SC) decoding** in the natural lexicographic order.
 
-For a binary-input memoryless symmetric channel $W$ with capacity $C(W)$ and target block error probability $\eta \in (0, 1)$, the **scaling exponent** $\mu(G, W)$ is the infimum of all $\mu > 0$ such that polar codes with kernel $G$ achieve block error probability $\le \eta$ at rate $R \ge C(W) - O(N^{-1/\mu})$ (equivalently, blocklength $N = O((C(W) - R)^{-\mu})$). By Strassen's (1962) and Polyanskiy–Poor–Verdú's (2010) finite-blocklength dispersion theorem, no code family over any non-trivial channel can beat $\mu = 2$.
+For a binary-input memoryless symmetric channel $W$ with capacity $C(W)$ and target block error probability $\eta \in (0, 1)$, the **scaling exponent** $\mu(G, W)$ is the infimum of all $\mu > 0$ such that polar codes with kernel $G$ achieve block error probability $\le \eta$ at rate $R \ge C(W) - O(N^{-1/\mu})$. On a positive-dispersion BSC at fixed $\eta<1/2$, the finite-blocklength converse requires a capacity backoff of order $N^{-1/2}$ or larger.
 
 **Open Problem (Hassani–Alishahi–Urbanke 2014):** On the binary symmetric channel $\mathrm{BSC}(p)$ for any $p \in (0, 1/2)$, can binary polar codes with a **single fixed finite-size binary kernel** $G \in \mathrm{GL}_\ell(\mathbb{F}_2)$ under successive cancellation decoding achieve scaling exponent $\mu(G, \mathrm{BSC}(p))$ arbitrarily close to the optimal value $\mu = 2$? That is, for every $p \in (0, 1/2)$, $\varepsilon > 0$, and $\eta \in (0, 1)$, does there exist a finite binary kernel $G \in \mathrm{GL}_\ell(\mathbb{F}_2)$ achieving SC block error $\le \eta$ at rate $1 - h(p) - O(N^{-1/(2+\varepsilon)})$ for all sufficiently large $N = \ell^m$? Here "SC" means Arıkan's decoder: $\hat u_t = 1$ iff $W_N^{(t)}(y, \hat u_{<t} \mid 1) > W_N^{(t)}(y, \hat u_{<t} \mid 0)$, where the bit-channel likelihood sums over **all** later bits (frozen or not).
 
@@ -29,7 +29,7 @@ Understanding whether large fixed binary kernels $G \in \mathrm{GL}_\ell(\mathbb
 
 ## What is known
 
-- **Universal lower bound:** For any channel with positive dispersion $V(W) > 0$, every code family has scaling exponent $\mu \ge 2$ (Strassen 1962; Polyanskiy–Poor–Verdú 2010).
+- **Dispersion lower bound on the BSC:** At any fixed target error $\eta<1/2$, the positive-dispersion BSC converse implies $\mu\ge 2$ for the one-sided rate guarantee, even with unrestricted decoding. For $\eta>1/2$, the second-order correction has the opposite sign. [Polyanskiy–Poor–Verdú, Theorem 48 and eq. (289)](https://people.lids.mit.edu/yp/homepage/data/finite_block.pdf).
 - **Arıkan's $2 \times 2$ kernel:**
   - Hassani, Alishahi, and Urbanke (2014) proved that for $G_2$ on any BMS channel, $3.579 \le \mu(G_2, W) \le 6$, and showed $\mu(G_2, \mathrm{BEC}) \approx 3.627$. (These bounds are stated for the sum-of-Bhattacharyya-parameters criterion, which upper-bounds the SC block error; they are not exact statements about SC block error.)
   - Mondelli, Hassani, and Urbanke (2016) improved the upper bound for $G_2$ on all BMS channels to $\mu(G_2, W) \le 4.714$, and Wang, Lin, Vardy, and Gabrys (arXiv:2204.11683, 2022) lowered it to $\mu \le 4.63$. (Correction 2026-11-28: the $4.63$ bound was previously attributed to "Wang, Duursma, and Riazanov".)
@@ -59,11 +59,11 @@ Understanding whether large fixed binary kernels $G \in \mathrm{GL}_\ell(\mathbb
 
 ## Literature and scope audit
 
-One fixed invertible binary kernel must work for all sufficiently large tensor depths after the channel and tolerances are fixed. The in-repo mathematical proof claims this regime with plain successive cancellation and a fixed positive target error. Allowing the kernel to vary with depth, using randomized mixed kernels, or retaining only finite likelihood translation identities would leave the asymptotic frozen claim unresolved. The external scaling literature cited above supplies context and earlier general bounds.
+One fixed invertible binary kernel must work for all sufficiently large tensor depths after the channel and tolerances are fixed. The in-repo mathematical proof claims this regime using the frozen deterministic SC rule. The adversarial audit found no mathematical obstruction. The new Lean results give the exact tensor likelihood factorization, handle the decoder's ties on every zero-frozen code, and derive the target rate and error from an all-depth entropy-potential estimate for one kernel. Establishing the uniform one-step contraction and carrying it to that all-depth estimate are the remaining formal steps.
 
 [Wang–Guruswami](https://arxiv.org/abs/2405.16360)
 
-[Audit record](../attempts/polar-code-scaling-exponent/2026-12-05-sol-lit-audit.md)
+[Literature audit](../attempts/polar-code-scaling-exponent/2026-12-05-sol-lit-audit.md) · [Mathematical and Lean audit](../attempts/polar-code-scaling-exponent/2026-12-05-sol-lean-polar-audit.md)
 
 ## References
 
