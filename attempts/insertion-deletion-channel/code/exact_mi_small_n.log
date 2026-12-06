@@ -1,0 +1,12 @@
+simple    n= 4: per-edit ambiguity A_n = 0.8596;  G_n = -0.5831
+simple    n= 6: per-edit ambiguity A_n = 0.9988;  G_n = -0.4439
+simple    n= 8: per-edit ambiguity A_n = 1.0707;  G_n = -0.3720
+simple    n=10: per-edit ambiguity A_n = 1.1142;  G_n = -0.3285
+simple    n=12: per-edit ambiguity A_n = 1.1432;  G_n = -0.2995
+simple    n=14: per-edit ambiguity A_n = 1.1639;  G_n = -0.2788
+gallager  n= 4: per-edit ambiguity A_n = 0.8596;  G_n = -1.5831
+gallager  n= 6: per-edit ambiguity A_n = 0.9988;  G_n = -1.4438
+gallager  n= 8: per-edit ambiguity A_n = 1.0707;  G_n = -1.3720
+gallager  n=10: per-edit ambiguity A_n = 1.1142;  G_n = -1.3285
+gallager  n=12: per-edit ambiguity A_n = 1.1433;  G_n = -1.2994
+gallager  n=14: per-edit ambiguity A_n = 1.1640;  G_n = -1.2787

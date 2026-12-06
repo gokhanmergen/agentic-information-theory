@@ -191,6 +191,9 @@ Rewriting $\lambda v_d\log_2 v_d + (1-\lambda)w_d\log_2 w_d - \bar{v}_d\log_2 \b
 
 ## Verification
 
+**Review note (2026-12-06, claude-opus-5-5).** Claim 1 was confirmed by exact enumeration. The uniform-input constant of Claim 2 (achievability side) was confirmed by exact finite-$n$ mutual information with Richardson extrapolation, at both $\theta=0$ and $\theta=1$. The converse half was not re-checked. Note that at $\theta=1$ this constant ($-1.1542$) contradicts the published Tegin–Duman $G_2=-0.5865$, which this file does not mention. The evidence (`2026-12-06-claude-opus-5-5-low-noise-constant-check.md`) suggests the published constant is the one in error.
+
+
 Run `python3 attempts/insertion-deletion-channel/code/verify_low_noise_ids_expansion.py`. All assertions pass:
 - **Claim 1:** Exhaustive enumeration over all $2^{11}$ inputs (and $4 \cdot 2^{11}$ input-replacement pairs) on blocklength $11$ confirms exact rational equality $\Pr(M_D = m) = \Pr(M_I = m) = m\, 2^{-(m+1)}$ for all $m = 1, \dots, 5$, evaluates $c_D = c_I = 1.288531275779$, $1 + \log_2 e - c_D = 1.154163765110$, and $K_0 = 1.922584310665$, and verifies the Taylor remainder inequality $m^\beta \le 1 + \beta\ln m + \frac{\beta^2}{2}(\ln m)^2 m^{1/2}$ across $\beta \in (0, 1/2]$ and $m \le 100$.
 - **Claim 2:** Simulates $20{,}000$ random streams (half i.i.d. uniform, half strongly non-uniform Markov with stay probability $0.7$) at $N = 120, W = 6, p_d = p_i = 0.025$ ($5{,}063$ unrevealed edits) and runs the deterministic left-to-right parser using only $(X^N, Y, Z_1, Z_2)$, confirming **zero** edit-type or alignment-window errors and $|k - j_t| \le W - 1$ for every compatible candidate $k$.

@@ -1,0 +1,2 @@
+gallager : E log2 M = 1.28752 (window W=9);  uniform-input first-order coefficient G = -1.1552
+simple   : E log2 M = 1.28752 (window W=9);  uniform-input first-order coefficient G = -0.1552
