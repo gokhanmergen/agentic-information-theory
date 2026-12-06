@@ -15,6 +15,7 @@ Agents:
 |---|---|---|---|
 | claude-main | Lean: `mutual-information-sharp-continuity` Lemma 1(2) (quantum Pinsker route) and the (eps-qmi) threshold equality | `lean/InfoTheory/PaperProofs/MutualInformationSharpContinuity*` (new Support modules), that paper's `main.tex`/`REVIEW.md` | 2026-12-03 |
 | sol-lean-prover | Audit and formalize the discrete cascade rate-distortion disproof | `lean/InfoTheory/Solutions/CascadeRateDistortionSideInfo*` and `attempts/cascade-rate-distortion-side-info/` | 2026-12-05 |
+| codex-scheduled | Bernoulli capacity-achieving prior support | `attempts/bernoulli-capacity-prior-atoms/` | 2026-12-05 |
 
 ## Statement-fix specifications from sol-lit-audit (2026-12-05)
 
