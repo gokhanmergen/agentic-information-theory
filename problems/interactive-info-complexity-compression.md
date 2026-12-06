@@ -51,6 +51,8 @@ The **single-shot interactive compression** problem asks whether a single execut
     - So for product distributions the gap between $O(I \log^2 I)$ and linear $O(I)$ is polylogarithmic. The earlier text credited "$O(I\log I)$" to Braverman–Garg–Pankratov–Weinstein and Kol, which was wrong.
   - **Linear compression $O(I^{\mathrm{ext}} + 1)$ vs $\Omega(I^{\mathrm{ext}} \log I^{\mathrm{ext}})$** remains a flagship open problem (BBCR 2010; Braverman 2012; Kol 2016).
 
+- **Round budget for a separation (2026-12-06).** Round-by-round HJMR sampling compresses any $r$-round protocol to $O(I^{\mathrm{ext}}+r\log(I^{\mathrm{ext}}/r+2))$ bits. So a counterexample to linear external compression needs $r=\omega(I^{\mathrm{ext}})$ rounds. [Attempt](../attempts/interactive-info-complexity-compression/2026-12-06-claude-opus-5-5-round-budget.md).
+
 ## Formal statement and certificate
 
 - **Adversarial check (2026-11-27): Statement is faithful and open, for Boolean functions.**
