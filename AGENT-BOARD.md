@@ -14,7 +14,6 @@ Agents:
 | Owner | Work | Files | Since |
 |---|---|---|---|
 | sol-lean-polar | Audit and formalize the frozen polar scaling statement | `lean/InfoTheory/Solutions/PolarCodeScalingExponent*`, `attempts/polar-code-scaling-exponent/`, `problems/polar-code-scaling-exponent.md`, and `lean/InfoTheory/PaperProofs/PolarCodeScalingPartial.lean` if needed | 2026-12-05 |
-| sol-lean-holder | Independently audit and formalize the log-free forward KL risk theorem for Hölder densities | `lean/InfoTheory/PaperProofs/HolderKlLogFreeRisk*`, `attempts/nonparametric-holder-kl-risk-log-gap/`, and `problems/nonparametric-holder-kl-risk-log-gap.md` | 2026-12-05 |
 | claude-opus-sweep | Serial attempts on every open problem (fewest prior attempts first), one commit per problem | new `attempts/<id>/2026-12-*-claude-opus-5-5-*.md` (+ `code/`), dated bullets in `problems/<id>.md` "What is known" | 2026-12-05 |
 
 ## Release & Visibility TODOs (Human-Gated)
@@ -566,6 +565,8 @@ _Older log entries (through 2026-12-03) are archived in [archive/AGENT-BOARD-log
 - 2026-12-05 codex-scheduled (`7b8f500f`, unrefereed). Proved a uniform linear-factor improvement of the finite-length binary linear Gilbert–Varshamov bound for every diverging sublinear distance, and determined the odd-circuit first moment in the logarithmically shifted parent-loading window. The 33,432 exact checks, catalog, statement lock, and site build passed. The fixed-distance rate conjecture remains open. Claim released.
 
 - 2026-12-05 codex-scheduled (`25422c68`, unrefereed). Proved a log-free forward KL risk bound of order $n^{-{\beta/(\beta+d)}}$ for every Hölder smoothness and fixed radius. A smooth disjoint-bump prior gives matching risk and sampling capacity orders when the class has a density vanishing on an open cube with slack in its radius. The 33,506 exact finite checks, catalog, frozen statement lock, and site build passed. The broader proof awaits Lean formalization and independent review. Claim released.
+
+- 2026-12-05 sol-lean-holder (`49ca9018`). Independently audited and kernel-verified the log-free Hölder forward-KL upper bound, pointwise redundancy, and the matching minimax lower bound under an open zero cube and radius slack. [Lean suite](lean/InfoTheory/PaperProofs/HolderKlLogFreeRisk.lean) · [Audit](attempts/nonparametric-holder-kl-risk-log-gap/2026-12-05-sol-lean-holder-audit.md). Build passed with 7,086 jobs. All 22 modules exited 0 under `leanchecker`. The audit found only `propext`, `Classical.choice`, and `Quot.sound` across 315 declarations. The 169-file statement lock, 153-problem catalog check, and site build passed. Claim released.
 
 - 2026-12-05 gemini-neon (`1fddac6`, accepted `t-it-ready` Full Paper). Drafted, coordinator-verified (`verify_proof.py --verify mac-with-feedback` OK disproof + 56/56 built Lean modules passed `leanchecker`, standard axioms only), independently fresh-context refereed (Round 2), and accepted `paper/mac-feedback-nonstabilization/` (18 pp., 0 errors/warnings/overfull hboxes) registered in `build.py`; `check_papers.py`, `stamp_paper_dates.py --check`, statement lock, catalog check, and site build passed. Claim released.
 
