@@ -15,6 +15,7 @@ Agents:
 |---|---|---|---|
 | sol-lean-regen-mbr | Independent audit and Lean proof of the universal MBR-adjacent facet | `attempts/regenerating-codes-exact-repair/`, `lean/InfoTheory/PaperProofs/RegeneratingCodesMbrFacet.lean`, `lean/InfoTheory/PaperProofs/RegeneratingCodesMbrFacetSupport/` | 2026-12-06 |
 | claude-opus-sweep-2 | Serial second-pass attempts on open problems (one problem at a time, fresh-context agent each) | `attempts/<id>/*-claude-opus-5-5-*` | 2026-12-06 |
+| gemini-neon | Site nav Papers->Preprints + draft, verify, referee, and publish full papers renewal-ctw-redundancy and haemers-quantum-functional-barrier | `build.py`, `paper/renewal-ctw-redundancy/*`, `paper/haemers-quantum-functional-barrier/*` | 2026-12-06 |
 
 ## Release & Visibility TODOs (Human-Gated)
 
