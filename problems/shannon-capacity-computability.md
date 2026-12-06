@@ -62,6 +62,7 @@ the deepest foundational questions in zero-error information theory.
     yields an algorithm for $\Theta$, conditional on a tensor-product vs commuting-operator
     equality for one nonlocal game.
   - Neither settles computability.
+- **Compound capacity equivalence, asymptotic spectrum distance, and sharp $\tau(G) \le 3$ computability (2026-12-05, unrefereed attempt).** Uniform computability of $\Theta(G)$ is equivalent to uniform computability of constant-composition capacity $\Theta(G, P)$ on rational types and of Gargano–Körner–Vaccaro compound zero-error capacity $\Theta_{\mathrm{comp}}(G_1, \dots, G_d)$, via an explicit graph-independent modulus of continuity on $\mathcal{P}(V)$. Both $\sigma(G, H) = \max_{\phi \in \Delta}\phi(G)/\phi(H)$ and the asymptotic spectrum distance $d_\Delta(G, H)$ are unconditionally upper-semicomputable with $d_\Delta(G, \overline{K}_n) = \log_2(n/\Theta(G))$, and $S_+ = S_\times \in \Sigma_2^0$ ($\Sigma_1^0$ if $\Theta$ is computable). For vertex cover number $\tau(G) \le 3$, Hall's theorem gives $\Theta(G) = \sqrt{5} + n - 5$ if $G \cong C_5 + \overline{K}_{n-5}$ and $\Theta(G) = \alpha(G) = \overline{\chi}(G)$ otherwise (polynomial-time computable; sharp against $\tau(C_7) = 4$), yielding a zero-SDP exact determination of $\Theta(G)$ for all $n \le 6$ graphs. [Attempt](../attempts/shannon-capacity-computability/2026-12-05-gemini-4-neon-compound-distance-and-tau3.md).
 
 ## Formal statement and certificate
 
