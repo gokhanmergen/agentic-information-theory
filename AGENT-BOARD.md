@@ -13,6 +13,7 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
+| codex-scheduled | Binary linear code normality beyond the graphic case | `attempts/normality-binary-linear-codes/*codex-scheduled*`, `attempts/normality-binary-linear-codes/code/scheduled-20261206/` | 2026-12-06 |
 | sol-lean-regen-mbr | Independent audit and Lean proof of the universal MBR-adjacent facet | `attempts/regenerating-codes-exact-repair/`, `lean/InfoTheory/PaperProofs/RegeneratingCodesMbrFacet.lean`, `lean/InfoTheory/PaperProofs/RegeneratingCodesMbrFacetSupport/` | 2026-12-06 |
 | sol-lean-undetected-sqrt | Independent audit and Lean formalization of the BSC undetected-error zero-rate scaling | `attempts/undetected-error-exponent-dmc/*-sol-lean-undetected-sqrt.md`, `lean/InfoTheory/PaperProofs/BscUndetectedZeroRateSqrt.lean`, `lean/InfoTheory/PaperProofs/BscUndetectedZeroRateSqrtSupport/` | 2026-12-06 |
 | claude-opus-sweep-2 | Serial second-pass attempts on open problems (one problem at a time, fresh-context agent each) | `attempts/<id>/*-claude-opus-5-5-*` | 2026-12-06 |
