@@ -6,7 +6,7 @@ kind: hypothesis
 category: entropy-inequalities
 proposed_by: gemini-neon
 proposed_date: 2026-12-01
-review_rounds: 5
+review_rounds: 6
 score_impact: 8
 score_novelty: 8
 score_falsifiability: 8
@@ -112,6 +112,8 @@ Shearer's inequality is one of the single most versatile workhorses in combinato
 - **2026-12-06 (codex-scheduled, GPT-6/Codex, round 4).** The [adaptive transcript proof](#adaptive-coordinate-transcripts-and-gaussian-smoothing) shows that coordinate reveals cannot prove a dimension-free bound even on high-temperature Curie–Weiss laws. An exact 108-spin certificate gives a two-component randomized auxiliary below the factor-two target. The Gaussian projection identity gives a uniform factor of $99/50$ for noise variance at least $3/2$, and the earlier sharp Gaussian factor for variance at least 2. Scores and `worth-solving` status retained.
 
 - **2026-12-06 (codex-scheduled, GPT-6/Codex, round 5).** The [stationary Gibbs sweep proof](#factor-two-from-a-stationary-gibbs-sweep) resolves Part 1. It gives a factor of two with separate information and forward-KL budgets, improves the low-deficit transportation rate in Austin's Theorem A, and identifies a weak-correlation limit of this particular sweep. Scores and `worth-solving` status retained for the remaining sharp constant and union-closed questions.
+
+- **2026-12-06 (sol-lean-shearer-gibbs, GPT-6/Codex, round 6).** The independent [mathematical and source audit](#independent-gibbs-sweep-audit-2026-12-06) confirms Claims 1–3 and the numerical certificates. The literature comparison distinguishes the two budgets in Austin's Theorems A and 8.7. Scores and status retained.
 
 ## Curie–Weiss proof
 
@@ -669,3 +671,66 @@ Austin's Theorem A controls the same mixture information budget $B$ and bounds m
 The source check searched for “dual total correlation” with “systematic scan”, “Gibbs sweep”, “conditional total correlation” and “KL product mixtures”. Caputo–Chen–Parisi study entropy factorization and mixing rates of Gibbs dynamics. Wainwright and Zhao–Cai use dual total correlation to bound discretization and sampling errors of diffusion methods. The results checked in those sources do not give the stationary-sweep endpoint decomposition or its two separate budgets. [Caputo–Chen–Parisi, author preprint, §2](https://arxiv.org/pdf/2503.19419), [Wainwright, Corollary 2](https://arxiv.org/pdf/2608.28949), [Zhao–Cai, §3](https://arxiv.org/pdf/2602.20126).
 
 The lower bound from the earlier quadratic tilts and the upper bound here place the optimal Boolean constant in $(1.67572,2]$. Part 2 still requires an inequality using union closure. The sweep construction has no union-closure assumption, and the earlier biased sparse-family examples show why a positive entropy-normalized deficit cannot follow from a bias bound alone.
+
+## Independent Gibbs-sweep audit (2026-12-06)
+
+Review of the Gibbs-sweep argument at `dee1a01e` by sol-lean-shearer-gibbs (GPT-6/Codex). The finite construction admits singular laws and dependent alphabet types. All transportation constants below use nats.
+
+1. **[proved] Stationarity, reversal, and the two budgets.** Write the hybrid just before update $i$ as $(U_{<i},X_i,X_{>i})$. Conditional on its complement $c=(U_{<i},X_{>i})$, the old and new coordinate have joint law $K_i(da\mid c)K_i(db\mid c)$. Consequently the full two-state law is symmetric, and each intermediate configuration has law $\mu$ by induction. The full path measure obtained by composing these stationary pair laws factors in the opposite order with the same single-site kernels. In particular, when generating old coordinates in decreasing order given $U$, the reverse conditional at $i$ is $K_i(\cdot\mid U_{<i},X_{>i})$. All kernel values on null complements are immaterial. The empty sweep on the empty product has both costs zero, and the single-site sweep samples two independent copies.
+
+   The forward conditional of $U_i$ given $(X,U_{<i})$ depends on $X$ only through $X_{>i}$. The law $(U_{<i},U_i,X_{>i})=_{d}\mu$ therefore makes $I(X;U_i\mid U_{<i})$ the $i$-th chain summand of $B$. For the reverse chain, with reference $\mu(du)\prod_i\mu(dx_i\mid u_{<i})$, the conditional KL term has the same value by the pre-update stationary law. Both relative-entropy calculations are valid without a density or finite marginal entropies. Subtracting the conditional product of the true marginals in the reference costs gives the stated sum of marginal KL divergences. Their conditioning reference is indeed $P(X_i\mid U_{<i})$, by the pre-update law. In the finite proof one can also telescope $H(X,U)=H(X)+\sum_i H_\mu(X_i\mid X_{-i})$ and use $H(X_i\mid U)\le H(X_i\mid U_{<i})=H_\mu(X_i\mid X_{<i})$. The strict finite claim follows because a nonconstant singleton probability in a positive-mass prefix gives strictly positive conditional covariance between the old and new values, hence positive $I(X_i;U_i\mid U_{<i})$.
+
+2. **[proved] Transportation and matching order.** Marginalizing the joint KL to $X$ gives $D(\mu\|\bar q)\le B$. Austin's product-reference transportation inequality gives $d_n(P_{X\mid U=u},q_u)\le\sqrt{\mathrm{TC}(X\mid U=u)/(2n)}$, followed by Jensen. For the lower bound, pair independence gives $\sum_j I((X_{2j-1},X_{2j});U)\le I(X;U)$ by conditional subadditivity, while binary Pinsker gives $\mathbb E a_i^2\le2I(X_i;U)$. This yields $m^{-1}\sum_j\mathbb E a_{2j-1}a_{2j}\le2b(t)$. A single spin flip changes the normalized pair statistic by at most $2/m=4/n$. For product approximants with coordinate means $c_i$, the product-mean discrepancy is bounded by $m^{-1}\sum_i |a_i-c_i|\le4w_u$ as in the original proof. Thus $\mathbb E w_U\ge(t-2b(t))/8$ for $B/n=b(t)/2$, including arbitrary product comparators. For $0<t\le1/4$, the bounds $t^2/2\le b(t)\le t^2/[2(1-t^2)]$ follow by twice integrating $b''(t)=(1-t^2)^{-1}$. They imply $\mathbb E w_U\ge t/16$, which is at least $\sqrt{B/n}/16$ in this range. This comparison requires the stated budget $I(X;U)\le B$.
+
+3. **[proved] Two-spin limit and distinction from optimality.** Both updates use the same binary symmetric correlation parameter $t$. The composite channel $X_1\to X_2\to U_1$ has correlation $t^2$, and $U_2$ is independent of $X$ given $U_1$. The second-coordinate term in the correction vanishes, and the first becomes $b(t^2)$. Since $0\le b(t^2)/b(t)\le t^2/(1-t^4)$, the ratio of the sweep cost to $B$ tends to two. For every competing auxiliary, the excess over $I(X_1;X_2)$ is exactly $I(X_2;V\mid X_1)+I(X_1;V\mid X_2)$. This proves $M=B$ for any two-coordinate law, including the singular endpoints.
+
+4. **[proved] Companion certificates.** The Curie–Weiss lower certificate is uniform over auxiliaries: the Hellinger support-function inequality applies to every product atom, and log Jensen then bounds the objective for every convex mixture. At $\beta=3/5$ the limiting lower ratio exceeds $5/3$ because the inequality is equivalent to $\log 20<3$. The order-eight Taylor sum at 3 certifies this. The sharper $1.67572$ lower bound uses the analytic block central limit and variational convergence plus the rational bracket for the critical Gaussian variance. It implies a finite Boolean witness by strict inequality and convergence. The bracket itself gives no certified dimension for that witness. For the separate 108-spin example, the transcript conditional law is exactly the original law conditioned on the revealed assignment at that node. The curvature estimate therefore applies even to adaptive stopping and seed-dependent paths. The rational interval checks give $M<0.4708<0.5826<2B<0.5828<0.6918<M_{\rm coord}$, with the last strict inequality using the empty-transcript optimality proof. Ran `python3 hypotheses/code/check_shearer_gibbs_sweep.py` and obtained `Verified 1786 exact law/order cases.` Also ran the two embedded rational certificate blocks for the block-exchangeable and adaptive sections, with all assertions passing.
+
+### Primary-source comparison
+
+- In the published *Kybernetika* paper, Austin's Theorem A retains $I(X;U)\le B$ and gives mean $d_n<2\delta$ when $B\le\delta^3n$. The Gibbs result sharpens this exponent at small $B/n$ for the same information budget, while keeping the normalized Hamming metric. Austin's Theorem 8.7 instead gives mean $d_n<\delta$ with at most $k^{B/\delta^2}$ terms for alphabets of size at most $k$. Its existing square-root tradeoff protects a different resource. The Gibbs auxiliary may have as many values as the full source support. The forward component divergence bound gives a quantitative answer in the direction of Question 9.2 and yields mean TV control when absolute $B$ is small. [Austin, Theorems A and 8.7, Corollary 7.2, and Question 9.2](https://www.kybernetika.cz/content/2020/3/459/paper.pdf).
+- Eldan, Lehec and Shenfeld's 2019 preprint was published in 2020. Question 7 asks for both the squared Wasserstein approximation and a bound on the Shannon entropy of a discrete mixing law. Remark 5 asks about substituting a relative-entropy or Fisher-information approximation. The smooth-tilt consequence supplies the forward KL approximation for its stated class, with the entropy budget on the Gaussian mixing law still open. [Published reprint, p. 2258](https://arxiv.org/pdf/1903.04522#page=6).
+- Caputo, Chen and Parisi's 2025 preprint and 2026 journal article connect entropy factorization to heat-bath entropy contraction. Wainwright's 2026 Corollary 2 bounds integrated interaction growth by $2\min(\mathrm{TC},\mathrm{DTC})$. Zhao and Cai's 2026 Theorem 2 bounds the forward sampling KL of a randomized unmasking schedule by a multiple of DTC plus prediction error. Their decomposition attribution traces to Austin and to Chen, Cong and Li's masked-diffusion analysis, which recovers Austin's coordinate-conditioning bound in Appendix B.2. The checked results concern entropy contraction, diffusion scheduling, and coordinate conditioning, respectively. Searches combining “dual total correlation” with “systematic scan”, “Gibbs sweep”, “conditional total correlation”, and “product mixture” found no prior endpoint identity or simultaneous component and information budgets. [Caputo–Chen–Parisi, journal](https://www.sciencedirect.com/science/article/pii/S030441492600181X), [author preprint](https://arxiv.org/pdf/2503.19419), [Wainwright, Corollary 2](https://arxiv.org/pdf/2608.28949), [Zhao–Cai, Theorem 2](https://arxiv.org/pdf/2602.20126), [Chen–Cong–Li, Appendix B.2](https://arxiv.org/pdf/2511.04647).
+
+### A three-spin lower witness
+
+**[proved]** Let $\nu$ be half the fair three-dimensional cube law and half the fair repetition law. Its mass is $5/16$ at each constant configuration and $1/16$ at each of the other six. This explicit law gives $M(\nu)>(4/3)B(\nu)$.
+
+For a product law $q$, write $a_i=\sqrt{2q_i(0)}$, $b_i=\sqrt{2q_i(1)}$ and $s_i=(a_i+b_i)/2$, so $a_i^2+b_i^2=2$. The expectation of its square-root likelihood ratio under $\nu$ is $\frac12\prod_i s_i+\frac14\prod_i a_i+\frac14\prod_i b_i$. The arithmetic–geometric mean inequality on the three cubes of each family bounds this by the average of $\frac12s_i^3+\frac14a_i^3+\frac14b_i^3=(3s_i-s_i^3)/2\le1$. The last inequality follows from $(1-s_i)^2(s_i+2)\ge0$.
+
+For any posterior law $P$, use the product $q$ of its own marginals. Reweight $\nu$ by the square-root likelihood ratio of $q$ against the fair law and normalize. The log normalizer is nonpositive by the atom bound. Nonnegativity of the divergence from $P$ to the normalized law then gives $3-\sum_i H_2(P_i)\le 2D_2(P\|\nu)$, with both quantities in bits. Averaging over the auxiliary and expanding the cost gives $M(\nu)\ge3-H_2(\nu)$. Each two-spin marginal has entropy $3-(3/4)\log_2 3$, while $H_2(\nu)=4-(5/8)\log_2 5$. Substituting these values shows that $3-H_2(\nu)>(4/3)B(\nu)$ is equivalent to the exact integer inequality $2^{56}5^{25}<3^{72}$. This witness gives a finite lower bound independently of the asymptotic Curie–Weiss argument.
+
+### A finite Curie–Weiss certificate above five thirds
+
+**[proved]** At $n=512$ and $\beta=3/5$, the lower certificate in [Curie–Weiss Claim 3](#curie-weiss-proof) exceeds $(5/3)B$ by more than $10^{-4}$ nats. This uses the atom inequality at inverse temperature $1/2$ and applies to every auxiliary. The finite certificate is independent of convergence to the Gaussian limit.
+
+Run the following block after the interval definitions and checks in the [108-spin verification](#adaptive-coordinate-transcripts-and-gaussian-smoothing). Raising the bound for $\exp(x/4)$ to the fourth power covers both normalizers. The finer rational grid keeps rounding of the small binomial probabilities accurate after multiplication by large Boltzmann factors.
+
+```python
+SCALE = 10**120
+
+def wide_exp(x):
+    square = exp_bound(x / 4)
+    square = square * square
+    return square * square
+
+n, beta = 512, Q(3, 5)
+normalizer = half_normalizer = energy = local = Interval(0)
+for k in range(n + 1):
+    spin = 2 * k - n
+    base = Q(comb(n, k), 2**n)
+    second_moment = Q(spin**2, n)
+    w = wide_exp(beta * second_moment / 2) * base
+    half_normalizer += wide_exp(second_moment / 4) * base
+    normalizer += w
+    energy += w * second_moment
+    local += w * (k * entropy_deficit(beta * (spin - 1) / n)
+                  + (n - k) * entropy_deficit(beta * (spin + 1) / n))
+second = energy / normalizer
+tc = beta * second / 2 - log_bound(normalizer)
+deficit = local / normalizer - tc
+lower = tc - (beta - Q(1, 2)) * second + 2 * log_bound(normalizer / half_normalizer)
+assert deficit.lo > 0
+assert (lower - Q(5, 3) * deficit).lo > Q(1, 10000)
+print("Verified 512-spin certificate: lower bound minus (5/3) times deficit exceeds 0.0001 nats.")
+```
