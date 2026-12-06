@@ -41,6 +41,8 @@ Because $\overline{\Gamma^*_n}$ is non-polyhedral for $n \ge 4$ (Matúš 2007), 
   - The reduction determines the sign of that gap. The frozen comparison requires a specified precision $1/\mathrm{prec}$, and the negative instances have no computable positive lower bound on the gap.
 - **Asymptotic / vanishing-error capacity remains open:** As explicitly noted by Li (2023), the undecidability proof for exact zero-error solvability uses exact conditional independence / group-homomorphism constraints that break down under vanishing $\varepsilon$-error approximations; whether $C_{\mathrm{asymp}}(\mathcal{N})$ is computable (approximable to within any rational $\varepsilon > 0$) remains **open**.
 
+- **Converse reduction for colocated sources (2026-12-05, unrefereed).** Suppose $\overline{\Gamma^*_n}\cap\{u([n])\le B\}$ is uniformly Hausdorff-computable. Then $C_{\mathrm{asymp}}$ is computable on networks with colocated sources. The argument uses Chan–Grant's tightness theorem (arXiv:1201.1062, Thm 3.1) and relaxed-constraint LP upper bounds. Under Chan–Grant's conjecture that the closure-first bound is always tight, the frozen statement is *equivalent* to uniform computability of $\overline{\Gamma^*}$. [Attempt](../attempts/network-coding-capacity-decidability/2026-12-05-claude-opus-5-5-colocated-equivalence.md).
+
 ## Formal statement and certificate
 
 Adversarial check (2026-11-27): **faithful and open**; the Lean `Statement` was not changed. It is the
