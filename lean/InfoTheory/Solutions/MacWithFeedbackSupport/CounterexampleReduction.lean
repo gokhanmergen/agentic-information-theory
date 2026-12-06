@@ -26,7 +26,8 @@ private theorem selectorInformationSet_nonempty : selectorInformationSet.Nonempt
   obtain ⟨p, P₁, P₂, _⟩ := selector_large_weight_strategy_line (w := 1) (by norm_num)
   exact ⟨_, pair_mem_selectorInformationSet (by decide) p P₁ P₂⟩
 
-private theorem strategyPair_sum_attained {k u : ℕ} (hk : 0 < k)
+/-- Each strategy law attains the smaller of its normalized sum cuts. -/
+theorem strategyPair_sum_attained {k u : ℕ} (hk : 0 < k)
     (p : ProbDist (Fin u)) (P₁ P₂ : Fin u → ProbDist (MACFeedbackStrat k (Fin 2) (Fin 2))) :
     ∃ r ∈ coverLeungKLetterRegion k randomSelector,
       r.1 + r.2 = min (selectorStrategyPair k p P₁ P₂).1 (selectorStrategyPair k p P₁ P₂).2 := by

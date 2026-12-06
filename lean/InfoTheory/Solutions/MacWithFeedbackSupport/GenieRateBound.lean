@@ -6,6 +6,43 @@ namespace InfoTheory.Solutions.MacWithFeedbackSupport
 
 open Set
 
+private theorem genie_binaryEntropy_continuous : Continuous binaryEntropy := by
+  have hpos : Continuous (fun p : ℝ => -p * log2 p) := by
+    refine (Real.continuous_mul_log.neg.div_const (Real.log 2)).congr fun p => ?_
+    change -(p * Real.log p) / Real.log 2 = -p * log2 p
+    unfold log2
+    ring
+  have hc : Continuous negPLogP := by
+    change Continuous (fun p : ℝ => if p ≤ 0 then (0 : ℝ) else -p * log2 p)
+    exact Continuous.if_le continuous_const hpos continuous_id continuous_const (by simp)
+  exact hc.add (hc.comp (continuous_const.sub continuous_id))
+
+private theorem genie_objective_continuous (d h w₁ w₂ : ℝ) :
+    Continuous (fun q : ℝ × ℝ => selectorObjective d h w₁ w₂ q.1 q.2) := by
+  have hH (g : ℝ × ℝ → ℝ) (hg : Continuous g) : Continuous (fun x => binaryEntropy (g x)) :=
+    genie_binaryEntropy_continuous.comp hg
+  unfold selectorObjective privateTerm
+  fun_prop (disch := first | apply hH; fun_prop)
+
+/-- Compactness makes the strict certificate uniform in both Bernoulli parameters. -/
+theorem genie_uniform_integrand_cap :
+    ∃ B < (316 / 1000 : ℝ), ∀ a ∈ Icc (0 : ℝ) 1, ∀ b ∈ Icc (0 : ℝ) 1,
+      selectorObjective (22847 / 200000) (1954 / 100000) 0 (75199 / 100000) a b ≤ B := by
+  let f := fun q : ℝ × ℝ =>
+    selectorObjective (22847 / 200000) (1954 / 100000) 0 (75199 / 100000) q.1 q.2
+  let I := Icc (0 : ℝ) 1
+  have hc : IsCompact (I ×ˢ I) := isCompact_Icc.prod isCompact_Icc
+  have hn : (I ×ˢ I).Nonempty :=
+    ⟨(0, 0), ⟨left_mem_Icc.mpr zero_le_one, left_mem_Icc.mpr zero_le_one⟩⟩
+  have hf : Continuous f := genie_objective_continuous _ _ _ _
+  obtain ⟨q, hq, hmax⟩ := hc.exists_isMaxOn hn hf.continuousOn
+  have hq₁ : q.1 ∈ I := hq.1
+  have hq₂ : q.2 ∈ I := hq.2
+  refine ⟨f q, ?_, fun a ha b hb => ?_⟩
+  · exact genie_integrand_lt hq₁ hq₂
+  · change f (a,b) ≤ f q
+    exact isMaxOn_iff.mp hmax (a,b) ⟨ha,hb⟩
+
 private theorem expected_genie_integrand_lt {T : Type*} [Fintype T]
     (p : ProbDist T) (a b : T → ℝ) (ha : ∀ t, a t ∈ Icc 0 1) (hb : ∀ t, b t ∈ Icc 0 1) :
     ∑ t, p.pmf t * selectorObjective (22847 / 200000) (1954 / 100000) 0 (75199 / 100000)
