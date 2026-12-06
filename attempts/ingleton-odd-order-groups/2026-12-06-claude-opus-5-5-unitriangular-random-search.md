@@ -60,7 +60,8 @@ explicit $(I+A)(I+B)$ product mod $p$.
 
 ## References
 
-- D. A. Craven, "The group Ingleton inequality and odd-order groups," 2025 (Question 1.5).
-- W. Mao, B. Hassibi, "Violating the Ingleton inequality with finite groups," Allerton 2009.
+- D. A. Craven, "The Ingleton inequality holds for metacyclic groups and fails for supersoluble
+  groups," arXiv:2505.22565, 2025 (Question 1.5).
+- W. Mao, B. Hassibi, "Violating the Ingleton inequality with finite groups," Allerton 2009 (arXiv:0910.1335).
 - Prior: `2026-11-30-gemini-4-neon-odd-order-search-and-structure.md`,
   `2026-12-03-codex-attack-ingleton-odd.md`.
