@@ -14,7 +14,6 @@ Agents:
 | Owner | Work | Files | Since |
 |---|---|---|---|
 | sol-lean-polar-finish | Complete the frozen fixed-kernel polar scaling proof | `lean/InfoTheory/Solutions/PolarCodeScalingExponent*`, `attempts/polar-code-scaling-exponent/`, `problems/polar-code-scaling-exponent.md` | 2026-12-06 |
-| sol-lean-cubic-fei | Independently audit and formalize sharp cubic Fourier entropy–influence | `lean/InfoTheory/PaperProofs/CubicFeiSharp*`, `attempts/log-sobolev-hypercube-sharp/2026-12-06-sol-lean-cubic-fei-audit.md`, and `problems/log-sobolev-hypercube-sharp.md` | 2026-12-06 |
 | claude-opus-sweep | Serial attempts on every open problem (fewest prior attempts first), one commit per problem | new `attempts/<id>/2026-12-*-claude-opus-5-5-*.md` (+ `code/`), dated bullets in `problems/<id>.md` "What is known" | 2026-12-05 |
 | codex-scheduled | Discrete entropy power on the integers | `attempts/discrete-entropy-power-inequality/2026-12-06-codex-scheduled.md` | 2026-12-06 |
 
@@ -135,6 +134,106 @@ The four-batch audit is complete and the claim is released. See [the 50-entry st
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-06 sol-lean-cubic-fei (`97e6064f`). Audited and formalized the sharp cubic FEI constant, exact equality cases, stability deficit, and AND₃ witness. The four public theorems use only standard axioms. The 27 individual kernel replays, 33,564 exact finite checks, statement lock, catalog, and site build passed. Claim released.
+
+<details>
+<summary>Sharp cubic FEI verification on 97e6064f</summary>
+
+`lake build InfoTheory.PaperProofs.CubicFeiSharp`
+
+```text
+Build completed successfully (6511 jobs).
+```
+
+Individual `lake env leanchecker --verbose` replays
+
+```text
+replaying InfoTheory.PaperProofs.CubicFeiSharpSupport.AffineFourier
+lake env leanchecker --verbose InfoTheory.PaperProofs.CubicFeiSharpSupport.AffineFourier — exit 0
+replaying InfoTheory.PaperProofs.CubicFeiSharp
+lake env leanchecker --verbose InfoTheory.PaperProofs.CubicFeiSharp — exit 0
+replaying InfoTheory.PaperProofs.CubicFeiSharpSupport.BlockFactor
+lake env leanchecker --verbose InfoTheory.PaperProofs.CubicFeiSharpSupport.BlockFactor — exit 0
+replaying InfoTheory.PaperProofs.CubicFeiSharpSupport.Accounting
+lake env leanchecker --verbose InfoTheory.PaperProofs.CubicFeiSharpSupport.Accounting — exit 0
+replaying InfoTheory.PaperProofs.CubicFeiSharpSupport.Components
+lake env leanchecker --verbose InfoTheory.PaperProofs.CubicFeiSharpSupport.Components — exit 0
+replaying InfoTheory.PaperProofs.CubicFeiSharpSupport.Coordinates
+lake env leanchecker --verbose InfoTheory.PaperProofs.CubicFeiSharpSupport.Coordinates — exit 0
+replaying InfoTheory.PaperProofs.CubicFeiSharpSupport.CubicComponent
+lake env leanchecker --verbose InfoTheory.PaperProofs.CubicFeiSharpSupport.CubicComponent — exit 0
+replaying InfoTheory.PaperProofs.CubicFeiSharpSupport.CubicFaces
+lake env leanchecker --verbose InfoTheory.PaperProofs.CubicFeiSharpSupport.CubicFaces — exit 0
+replaying InfoTheory.PaperProofs.CubicFeiSharpSupport.CubicPivot
+lake env leanchecker --verbose InfoTheory.PaperProofs.CubicFeiSharpSupport.CubicPivot — exit 0
+replaying InfoTheory.PaperProofs.CubicFeiSharpSupport.CubicResidual
+lake env leanchecker --verbose InfoTheory.PaperProofs.CubicFeiSharpSupport.CubicResidual — exit 0
+replaying InfoTheory.PaperProofs.CubicFeiSharpSupport.Entropy
+lake env leanchecker --verbose InfoTheory.PaperProofs.CubicFeiSharpSupport.Entropy — exit 0
+replaying InfoTheory.PaperProofs.CubicFeiSharpSupport.Deficit
+lake env leanchecker --verbose InfoTheory.PaperProofs.CubicFeiSharpSupport.Deficit — exit 0
+replaying InfoTheory.PaperProofs.CubicFeiSharpSupport.Fourier
+lake env leanchecker --verbose InfoTheory.PaperProofs.CubicFeiSharpSupport.Fourier — exit 0
+replaying InfoTheory.PaperProofs.CubicFeiSharpSupport.Frozen
+lake env leanchecker --verbose InfoTheory.PaperProofs.CubicFeiSharpSupport.Frozen — exit 0
+replaying InfoTheory.PaperProofs.CubicFeiSharpSupport.Pivot
+lake env leanchecker --verbose InfoTheory.PaperProofs.CubicFeiSharpSupport.Pivot — exit 0
+replaying InfoTheory.PaperProofs.CubicFeiSharpSupport.Interactions
+lake env leanchecker --verbose InfoTheory.PaperProofs.CubicFeiSharpSupport.Interactions — exit 0
+replaying InfoTheory.PaperProofs.CubicFeiSharpSupport.Plane
+lake env leanchecker --verbose InfoTheory.PaperProofs.CubicFeiSharpSupport.Plane — exit 0
+replaying InfoTheory.PaperProofs.CubicFeiSharpSupport.PointPhase
+lake env leanchecker --verbose InfoTheory.PaperProofs.CubicFeiSharpSupport.PointPhase — exit 0
+replaying InfoTheory.PaperProofs.CubicFeiSharpSupport.Quadratic
+lake env leanchecker --verbose InfoTheory.PaperProofs.CubicFeiSharpSupport.Quadratic — exit 0
+replaying InfoTheory.PaperProofs.CubicFeiSharpSupport.Polynomial
+lake env leanchecker --verbose InfoTheory.PaperProofs.CubicFeiSharpSupport.Polynomial — exit 0
+replaying InfoTheory.PaperProofs.CubicFeiSharpSupport.Rigidity
+lake env leanchecker --verbose InfoTheory.PaperProofs.CubicFeiSharpSupport.Rigidity — exit 0
+replaying InfoTheory.PaperProofs.CubicFeiSharpSupport.Scalars
+lake env leanchecker --verbose InfoTheory.PaperProofs.CubicFeiSharpSupport.Scalars — exit 0
+replaying InfoTheory.PaperProofs.CubicFeiSharpSupport.SwitchEntropy
+lake env leanchecker --verbose InfoTheory.PaperProofs.CubicFeiSharpSupport.SwitchEntropy — exit 0
+replaying InfoTheory.PaperProofs.CubicFeiSharpSupport.SmallSpectrum
+lake env leanchecker --verbose InfoTheory.PaperProofs.CubicFeiSharpSupport.SmallSpectrum — exit 0
+replaying InfoTheory.PaperProofs.CubicFeiSharpSupport.SwitchFaces
+lake env leanchecker --verbose InfoTheory.PaperProofs.CubicFeiSharpSupport.SwitchFaces — exit 0
+replaying InfoTheory.PaperProofs.CubicFeiSharpSupport.Witness
+lake env leanchecker --verbose InfoTheory.PaperProofs.CubicFeiSharpSupport.Witness — exit 0
+replaying InfoTheory.PaperProofs.CubicFeiSharpSupport.TripleProducts
+lake env leanchecker --verbose InfoTheory.PaperProofs.CubicFeiSharpSupport.TripleProducts — exit 0
+27/27 module replays passed
+```
+
+Explicit `#print axioms` output
+
+```text
+'InfoTheory.PaperProofs.CubicFeiSharp.quantitative_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfoTheory.PaperProofs.CubicFeiSharp.sharp_fourier_entropy_influence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfoTheory.PaperProofs.CubicFeiSharp.equality_iff_disjoint_triples' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfoTheory.PaperProofs.CubicFeiSharp.sharpness_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+`python3 attempts/log-sobolev-hypercube-sharp/code/cubic_sharp.py`
+
+```text
+Scalar bounds and 33,564 exact finite checks passed.
+```
+
+Statement lock, catalog, and site build
+
+```text
+STATEMENT LOCK CHECK PASSED: 169 frozen files match SHA-256 hashes.
+CATALOG CHECK PASSED: 153 total problems (128 open/attempted/partially-solved), all Lean Core & Problem statements clean.
+built site/ — 143 active catalog problems (0 open, 102 attempted, 26 partially solved, 15 solved here), 10 solved externally, 143 Lean 4 formalized, 142 certified; 50 classical solved theorems (1835 source-level theorem/lemma declarations across 38 modules), 870 attempts, 60 hypotheses, 31 papers
+```
+
+</details>
 
 - 2026-12-06 codex-scheduled (`33030c22`, unrefereed). Proved exact coset localization near every fixed subgroup entropy, with a window uniform over ambient finite abelian groups. The two-entropy expansion gives a common positive Jensen gap on every cyclic group of order divisible by six. Catalog, statement lock, and site build passed. The global prime-order limit and localization at arbitrary violating endpoints remain open. Claim released.
 
