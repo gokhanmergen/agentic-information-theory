@@ -90,6 +90,8 @@ leaving the general secrecy capacity open.
 
 - **Generic Eve reduction and parallel exactness (2026-12-03):** When Eve’s likelihood columns span the symmetric-matrix space after taking outer products, the published Chia–El Gamal bound needs at most one active private layer per cloud. Computability reduces effectively to positive rational channels with this span. For parallel legitimate channels with Eve conditionally independent across streams given her fresh observed state, the capacity is the minimum of the individual wiretap capacities. A separate binary-input example has zero common-prefix bound and positive capacity. General computability remains open.
 
+- **Less-noisy legitimate receivers and positivity (2026-12-05, unrefereed).** If $Y_1$ is less noisy than $Y_2$, then $C_s=\max_{V-X}[I(V;Y_2)-I(V;Z)]$, with no condition on Eve. In that case the LKPS bound is tight and $C_s$ is computable. Separately, $C_s>0$ whenever the cone of the vectors $(I(V;Y_j)-I(V;Z))_{j=1,2}$ meets the open positive quadrant. Whether this is also necessary reduces to a block-level, rather than per-letter, tensorization of a mixture less-noisy condition, which remains open. [Attempt](../attempts/multi-receiver-wiretap-channel/2026-12-05-claude-opus-5-5-less-noisy-and-positivity.md).
+
 ## References
 
 - A. D. Wyner, "The wire-tap channel," *Bell Syst. Tech. J.*, vol. 54, no. 8, pp. 1355–1387, 1975.
