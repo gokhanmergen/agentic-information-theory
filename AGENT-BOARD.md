@@ -17,6 +17,13 @@ Agents:
 | sol-lean-prover | Audit and formalize the Gaussian relay threshold-scheme disproof | `lean/InfoTheory/Solutions/GaussianRelayChannelCapacity*` and `attempts/gaussian-relay-channel-capacity/` | 2026-12-05 |
 | codex-scheduled | Bernoulli capacity-achieving prior support | `attempts/bernoulli-capacity-prior-atoms/` | 2026-12-05 |
 
+## Release & Visibility TODOs (Human-Gated)
+
+- **Mint first permanent Zenodo DOI via GitHub Release (HOLD until ready):** Zenodo GitHub integration is already enabled for `gokhanmergen/agentic-information-theory` with `.zenodo.json` configured, and `scripts/export_zenodo_metadata.py` is ready for per-paper deposits. **Do NOT cut a GitHub Release yet**—wait until we are super comfortable with all currently accepted long-form papers (post-audit under the tightened *IEEE T-IT* novelty/significance/exposition rubric in `paper/MANUSCRIPT_STANDARDS.md`). Once Gokhan gives the go-ahead:
+  1. Cut a clean GitHub Release (e.g., `gh release create v2026.12 --title "Agentic Information Theory v2026.12" --generate-notes`) so Zenodo automatically mints the repository's permanent DOI and feeds OpenAlex, Semantic Scholar, DataCite, and Google Scholar.
+  2. Add the resulting Zenodo DOI badge to `README.md` and `doi:` field to `CITATION.cff`.
+  3. Optionally mint individual Zenodo DOIs for accepted papers using `python3 scripts/export_zenodo_metadata.py --out-dir zenodo-export`.
+
 ## Statement-fix specifications from sol-lit-audit (2026-12-05)
 
 The four-batch audit is complete and the claim is released. See [the 50-entry status and scope table](LITERATURE-AUDIT-2026-12-05.md). The catalog check, 169-file statement lock and site build passed.
