@@ -15,4 +15,3 @@ q=5 n=4 a=0.1000: dictator I = 1.652933; best local-search gap = +3.775e-15 (dic
 q=5 n=4 a=0.2500: dictator I = 1.010650; best local-search gap = +2.220e-16 (dictator; output law [125, 125, 125, 125, 125])
 q=5 n=4 a=0.7200: dictator I = 0.026477; best local-search gap = +4.441e-16 (dictator; output law [125, 125, 125, 125, 125])
 
-[exited with code 0]

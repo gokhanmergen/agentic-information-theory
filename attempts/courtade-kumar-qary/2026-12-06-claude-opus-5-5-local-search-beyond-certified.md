@@ -10,7 +10,7 @@ status: unverified
 ## Summary
 
 I ran a local-search counterexample hunt at sizes outside every certified case: $(q,n)=(3,5)$,
-$(3,6)$, $(4,4)$ and $(5,4)$, with 2–4 noise levels each (14 settings in all).
+$(3,6)$, $(4,4)$ and $(5,4)$, with 4 noise levels each (16 settings in all).
 
 - **Method.** Best-improvement single-point relabeling from random, random-balanced,
   perturbed-dictator, plurality and sum-mod-$q$ starts.
@@ -29,7 +29,7 @@ far-from-dictator structures.
      updates two posterior columns, so each move costs $O(q^nq)$.
    - **Coverage.** The starts per setting were 3 structured seeds plus 8 random and 8
      perturbed-dictator seeds ($q^n\le256$), or 3 plus 4 and 4 (larger cases).
-   - **Result.** All 14 settings returned a dictator with balanced output law.
+   - **Result.** All 16 settings returned a dictator with balanced output law.
 
 ## Dead ends
 
