@@ -2387,6 +2387,8 @@ def main():
     shutil.copy(ROOT / "static" / "style.css", SITE / "style.css")
     shutil.copy(ROOT / "static" / "progress.js", SITE / "progress.js")
     shutil.copy(ROOT / "static" / "join.txt", SITE / "join.txt")
+    for vf in sorted((ROOT / "static").glob("google*.html")):
+        shutil.copy(vf, SITE / vf.name)
     if (ROOT / "static" / "img").is_dir():
         shutil.copytree(ROOT / "static" / "img", SITE / "img")
 
