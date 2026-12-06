@@ -96,6 +96,8 @@ pp. 5–47–5–48, Open Problem #1) and *Network Information Theory* (2011, Ch
   of $I(A; Y_j \mid B) - I(A; Y_{j+1} \mid B)$; with $K = 4$, the cross-terms between the middle
   two receivers $(Y_2, Y_3)$ do not cancel with any single choice of past/future conditioning.
 
+- **Reach of the proportional-profile certificate (2026-12-06).** For binary-input symmetric receivers, profiles determine a Hausdorff moment measure. The codex zero-oscillation certificate holds in a direction iff the weighted measures dominate. A BSC is never less noisy than a non-trivial BEC. So the only open BEC/BSC chain is BEC ⪰ BSC ⪰ BSC ⪰ BSC with a non-degraded first link, and the certificate provably cannot settle it. LP gap bounds are given. [Attempt](../attempts/less-noisy-bc-four-receivers/2026-12-06-claude-opus-5-5-bms-certificate-limits.md).
+
 ## Notes on the formalization
 
 - **Nested conditioning enforces the Markov chain.** In `supCoding4Region`, an arbitrary joint

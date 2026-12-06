@@ -1,0 +1,8 @@
+chain BEC(0.3) > BSC(0.1) > BSC(0.12) > BSC(0.15);  single-user capacities [0.7    0.531  0.4706 0.3902]
+lambda=(1, 1, 1, 1): top osc bound 0.03877, bottom osc bound 0.08048;  gap <= 0.03877  (vs scale max lam_j C_j = 0.7000)
+lambda=(1, 2, 2, 2): top osc bound 0.36914, bottom osc bound 0.16096;  gap <= 0.16096  (vs scale max lam_j C_j = 1.0620)
+lambda=(2, 1, 1, 1): top osc bound 0.03877, bottom osc bound 0.08048;  gap <= 0.03877  (vs scale max lam_j C_j = 1.4000)
+lambda=(1, 1, 2, 2): top osc bound 0.03877, bottom osc bound 0.16096;  gap <= 0.03877  (vs scale max lam_j C_j = 0.9413)
+lambda=(1, 1, 1, 2): top osc bound 0.03877, bottom osc bound 0.00015;  gap <= 0.00015  (vs scale max lam_j C_j = 0.7803)
+lambda=(1, 3, 1, 1): top osc bound 0.89301, bottom osc bound 0.08048;  gap <= 0.08048  (vs scale max lam_j C_j = 1.5930)
+lambda=(1, 1, 3, 1): top osc bound 0.03877, bottom osc bound 1.02176;  gap <= 0.03877  (vs scale max lam_j C_j = 1.4119)

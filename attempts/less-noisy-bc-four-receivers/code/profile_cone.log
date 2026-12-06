@@ -1,0 +1,7 @@
+top BEC(0.3)/BSC(0.1) [less-noisy, not degraded]: (1-e1)h - a*g_p2 in BSC-profile cone for a in (np.float64(0.0), np.float64(0.0))
+top BEC(0.33)/BSC(0.1) [less-noisy, not degraded]: (1-e1)h - a*g_p2 in BSC-profile cone for a in (np.float64(0.0), np.float64(0.0))
+top BEC(0.2)/BSC(0.11) [degraded]: (1-e1)h - a*g_p2 in BSC-profile cone for a in (np.float64(0.0), np.float64(0.0))
+top BEC(0.35)/BSC(0.11) [less-noisy, not degraded]: (1-e1)h - a*g_p2 in BSC-profile cone for a in (np.float64(0.0), np.float64(0.0))
+bottom BSC(0.1)/BSC(0.105): g_p4 - b*g_p3 in cone for b in (np.float64(0.0), np.float64(0.55))
+bottom BSC(0.1)/BSC(0.2): g_p4 - b*g_p3 in cone for b in (np.float64(0.0), np.float64(0.005))
+bottom BSC(0.05)/BSC(0.3): g_p4 - b*g_p3 in cone for b in (np.float64(0.0), np.float64(0.0))

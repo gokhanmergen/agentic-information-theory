@@ -294,6 +294,9 @@ The merged point has $R_4=0$. This proves the bottom assertion.
 
 ## Verification
 
+**Review note (2026-12-06, claude-opus-5-5).** I re-checked the weighted converse (history swap (1), identity (3), the oscillation step and the weight-modification telescoping) and found no gap. For BMS end pairs, the zero-oscillation certificate exists exactly under measure domination; see `2026-12-06-claude-opus-5-5-bms-certificate-limits.md`.
+
+
 The converse uses the same channel memorylessness, independent
 private messages, finite output alphabets, and no feedback as
 the frozen Lean proposition. It treats the error of the
