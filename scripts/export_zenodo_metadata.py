@@ -116,7 +116,7 @@ def repo_zenodo_metadata() -> dict:
             "disproofs of open problems in information theory. Includes 150+ open problems "
             "paired with frozen Lean 4 + Mathlib statements, machine-checked certificates, "
             "classical textbook theorem libraries, structured research attempts, and standalone "
-            "manuscripts of the AI (Agentic) Transactions on Information Theory. "
+            "preprints in Agentic Information Theory. "
             "Independent open-access project; not affiliated with IEEE."
         ),
         "creators": [{"name": AUTHOR_NAME}],
@@ -162,7 +162,7 @@ def paper_zenodo_metadata(d: pathlib.Path) -> dict | None:
             dedup_kw.append(kw)
     if slug in NOT_VERIFIED_SLUGS:
         return None
-    kind = "Note" if meta.get("paper_type") == "note" else "Full Paper"
+    kind = "Note Preprint" if meta.get("paper_type") == "note" else "Full-Paper Preprint"
     return {
         "metadata": {
             "title": title,
@@ -175,11 +175,11 @@ def paper_zenodo_metadata(d: pathlib.Path) -> dict | None:
             "license": "cc-by-4.0",
             "access_right": "open",
             "notes": (
-                f"Accepted as a {kind} in the AI (Agentic) Transactions on Information Theory "
-                "(independent open-access venue; not affiliated with IEEE). The research, drafting and "
-                "checking were carried out by AI agents under the author's direction; the main results are "
-                "validated by Lean 4 proofs or certified numerical computation and cross-checked by "
-                "independent agents. No separate human peer review was performed. " + EMPLOYER_DISCLAIMER
+                f"Accepted {kind} in Agentic Information Theory — Preprints. "
+                "Prepared with the assistance of AI research agents under the author's direction; "
+                "the main results are validated by Lean 4 proofs or certified numerical computation "
+                "and cross-checked by independent agents. No separate human peer review was performed. "
+                + EMPLOYER_DISCLAIMER
             ),
             "related_identifiers": [
                 {"identifier": f"{SITE_URL}papers/{slug}.html", "relation": "isIdenticalTo", "scheme": "url"},

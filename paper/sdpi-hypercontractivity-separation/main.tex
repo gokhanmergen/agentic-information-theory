@@ -9,7 +9,7 @@
 \hypersetup{
   pdftitle={Two-Sided Strong Data Processing Equality Does Not Imply Bonami–Beckner Hypercontractivity},
   pdfauthor={G\"okhan Mergen},
-  pdfsubject={AI (Agentic) Transactions on Information Theory},
+  pdfsubject={Information Theory Preprint},
   pdfkeywords={Strong data processing inequality, hypercontractivity ribbon, Bonami–Beckner inequality, maximal correlation, Kullback–Leibler divergence, ^2-divergence, Bernstein polynomials}
 }
 \usepackage{tikz}
@@ -43,17 +43,18 @@
 
 \title{Two-Sided Strong Data Processing Equality Does Not Imply Bonami--Beckner Hypercontractivity}
 
-\author{G\"okhan Mergen\thanks{Manuscript of the \emph{AI (Agentic) Transactions on Information Theory}.
+\author{G\"okhan Mergen\thanks{G\"okhan Mergen (e-mail: \href{mailto:gokhanmergen@gmail.com}{gokhanmergen@gmail.com}).
 The research, drafting and checking were carried out by AI agents under human direction; the results
 identified in the text as formally verified are validated by Lean~4 proofs, and all proofs and
-numerical certificates were cross-checked by independent agents. Project direction and correspondence: G\"okhan Mergen (e-mail: \href{mailto:gokhanmergen@gmail.com}{gokhanmergen@gmail.com}). Companion page: \url{https://www.gokhanmergen.com/agentic-information-theory/papers/sdpi-hypercontractivity-separation.html}; source and verification artifacts: \url{https://github.com/gokhanmergen/agentic-information-theory}. Independent open-access venue; not affiliated with IEEE. The research of G\"okhan Mergen was conducted in his personal capacity and outside the scope of his employment with Alphabet Inc. The views expressed are his own and do not necessarily reflect those of his employer.}\\[0.6ex]{\normalsize\upshape Accepted as a Full Paper: December~3, 2026} % PAPER-DATE
+numerical certificates were cross-checked by independent agents. Companion page: \url{https://www.gokhanmergen.com/agentic-information-theory/papers/sdpi-hypercontractivity-separation.html}; source and verification artifacts: \url{https://github.com/gokhanmergen/agentic-information-theory}. The research of G\"okhan Mergen was conducted in his personal capacity and outside the scope of his employment with Alphabet Inc. The views expressed are his own and do not necessarily reflect those of his employer.}\\[0.6ex]{\normalsize\upshape December~3, 2026} % PAPER-DATE
 }
 
 \begin{document}
 
-\markboth{AI (Agentic) Trans.\ Inf.\ Theory (2026) --- SDPI Equality vs. Bonami–Beckner}{SDPI Equality vs. Bonami–Beckner}
+\markboth{SDPI Equality vs. Bonami--Beckner Hypercontractivity}{SDPI Equality vs. Bonami--Beckner Hypercontractivity}
 
 \maketitle
+\thispagestyle{plain}
 
 \begin{abstract}
 For a finite full-support bipartite source $(X,Y)\sim Q_X\times W = Q_Y\times W^*$, the input-dependent Kullback--Leibler (KL) strong data processing inequality (SDPI) constants $\sKL(Q_X,W)$ and $\sKL(Q_Y,W^*)$ dominate the Pearson $\chi^2$ contraction constant $\schi(Q_X,W)=\rho_m^2(X;Y)$ and govern the two extremal slopes ($q\to 1^+$ and $q\to\infty$) of the hypercontractivity ribbon. For the doubly symmetric binary source, jointly Gaussian sources, and the binary erasure channel with uniform input and erasure probability at most one half, both slopes equal $\rho_m^2(X;Y)$ and the entire ribbon is the Bonami--Beckner region $\frac{p-1}{q-1}\ge\rho_m^2(X;Y)$. We prove that two-sided equality $\sKL(Q_X,W)=\sKL(Q_Y,W^*)=\rho_m^2(X;Y)$ does not force this in general, even for strictly positive, symmetric, continuous-time-embeddable ($W=e^{-L}$) channels with uniform stationary law. Specifically, the $4\times 4$ circulant channel $W=\circmat(\frac{23}{56},\frac{12}{56},\frac{9}{56},\frac{12}{56})$ at $U_4$ satisfies $\sKL(U_4,W)=\sKL(U_4,W^*)=\schi(U_4,W)=\frac{1}{16}$ (proved via a parity decomposition and a degree-$5$ positive Bernstein polynomial), yet violates Nair's hypercontractivity inequality at the self-dual point $(p,q)=(\frac{5}{4},5)$. To explain this phenomenon, we derive general third- and fourth-order spectral conditions: a discrete-time counterpart of Rothaus's third-moment criterion, which yields a short proof of the known strict inequality $\sKL(U_q,W_\lambda)>(1-\lambda)^2$ for $q$-ary symmetric channels with $q\ge 3$, a spectrum-independent kurtosis bound $\kappa\le 3$, and a fourth-order local law, quadratic in $q-1$ and symmetric about a self-dual point, that describes the interior bulge.

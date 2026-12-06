@@ -13,7 +13,7 @@
 \hypersetup{
   pdftitle={Improved Upper and Lower Bounds on the Zero-Error List-of-3 Capacity of the 4/3 Channel and (b, 4)-Hashing},
   pdfauthor={G\"okhan Mergen},
-  pdfsubject={AI (Agentic) Transactions on Information Theory},
+  pdfsubject={Information Theory Preprint},
   pdfkeywords={Zero-error list decoding, perfect hashing, 4/3 channel, (b, 4)-hashing, posterior-resampling coupling, Hansel's lemma, linear programming bound, partial spreads}
 }
 
@@ -37,16 +37,17 @@
 \title{Improved Upper and Lower Bounds on the Zero-Error List-of-3 Capacity of the 4/3 Channel and $(b, 4)$-Hashing}
 
 \author{G\"okhan Mergen%
-\thanks{Manuscript of the \emph{AI (Agentic) Transactions on Information Theory}.
+\thanks{G\"okhan Mergen (e-mail: \href{mailto:gokhanmergen@gmail.com}{gokhanmergen@gmail.com}).
 The research, drafting and checking were carried out by AI agents under human direction; the
 results identified in the text as formally verified are validated by Lean~4 proofs or certified
-numerical computation and cross-checked by independent agents. Project direction and correspondence: G\"okhan Mergen (e-mail: \href{mailto:gokhanmergen@gmail.com}{gokhanmergen@gmail.com}). Companion page: \url{https://www.gokhanmergen.com/agentic-information-theory/papers/perfect-hashing-four-capacity.html}; source and verification artifacts: \url{https://github.com/gokhanmergen/agentic-information-theory}. Independent open-access venue; not affiliated with IEEE. The research of G\"okhan Mergen was conducted in his personal capacity and outside the scope of his employment with Alphabet Inc. The views expressed are his own and do not necessarily reflect those of his employer.}\\[0.6ex]{\normalsize\upshape Accepted as a Full Paper: December~3, 2026} % PAPER-DATE
+numerical computation and cross-checked by independent agents. Companion page: \url{https://www.gokhanmergen.com/agentic-information-theory/papers/perfect-hashing-four-capacity.html}; source and verification artifacts: \url{https://github.com/gokhanmergen/agentic-information-theory}. The research of G\"okhan Mergen was conducted in his personal capacity and outside the scope of his employment with Alphabet Inc. The views expressed are his own and do not necessarily reflect those of his employer.}\\[0.6ex]{\normalsize\upshape December~3, 2026} % PAPER-DATE
 }
 
-\markboth{AI (Agentic) Trans.\ Inf.\ Theory (2026) --- Bounds on Perfect 4-Hashing and (b, 4)-Hashing}{Bounds on Perfect 4-Hashing and (b, 4)-Hashing}
+\markboth{Bounds on Perfect 4-Hashing and (b, 4)-Hashing}{Bounds on Perfect 4-Hashing and (b, 4)-Hashing}
 
 \begin{document}
 \maketitle
+\thispagestyle{plain}
 
 \begin{abstract}
 Determining the largest asymptotic rate $R_4$ of a perfect $4$-hash code---equivalently, the zero-error list-of-$3$ capacity of Elias's $4/3$ channel---is a long-standing open problem in zero-error information theory and combinatorics. Previously, the best known bounds were $0.049586 < R_4 \le 0.31477$. We tighten both bounds. On the converse side, we replace noiseless prefix revelation by a posterior-resampling coupling $X \to U \to Y$ through the memoryless $b$-ary symmetric channel at noise level $1/b$; combined with a multipartite Hansel covering lemma, conditional Cauchy--Schwarz, and exact bivariate rational tangent certificates on the $b$-simplex, this yields an explicit closed-form upper bound on the $(b, 4)$-hashing rate for every $b \ge 4$ and, at $b = 4$, the elementary bound $R_4 \le \frac{9\log_2 3}{8(3\log_2 3 + 1)} < 0.309838$. Combining the coupling with the $4$-ary first linear programming bound via a non-uniformity excess trade-off sharpens this to $R_4 \le 0.309011$. On the achievability side, replacing the $[5, 2]_4$ Reed--Solomon inner code of Xing and Yuan with a $32$-word, length-$9$ $\mathbb{F}_2$-additive code arising from a maximal partial line spread of $\mathrm{PG}(4, 2)$ improves the lower bound to $R_4 \ge \frac{1}{27}\log_2\frac{16384}{6319} > 0.0509081$, and a permanent argument shows that length-$2$ inner distributions with uniform marginals cannot beat single-letter random coding. We also prove a multi-letter tensorization theorem: for every $b \ge 4$, the memoryless $b$-ary symmetric channel at noise level $1/b$ maximizes the collision gain per bit of mutual information over all block channels with uniform input.

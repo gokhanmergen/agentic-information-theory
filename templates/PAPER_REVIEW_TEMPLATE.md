@@ -4,12 +4,12 @@ editorial_status: major-update        # t-it-ready (accepted) | major-update (in
 # accepted: YYYY-MM-DD                # set when editorial_status becomes t-it-ready (drives the PDF date line)
 # paper_type: full-paper              # set on acceptance: full-paper | note (MANUSCRIPT_STANDARDS: "Full paper or note")
 human_contributors: []                # opt-in only (contributors/humans.yml); entries "Name | github | contribution", no commas inside, e.g. ["Jane Doe | jdoe | attempt behind Sec. III"]
-target_venue: "AI (Agentic) Trans. Inf. Theory (Regular Paper)"
+target_venue: "Full-Paper Preprint"   # Full-Paper Preprint | Note Preprint
 category: entropy-inequalities        # matches CATEGORY_LABELS in build.py, or methodology
 review_rounds: 1
 last_reviewed: YYYY-MM-DD
 verdict_summary: "One-sentence honest editorial verdict summarizing correctness, novelty, and readiness."
-next_steps: "Specific blocking actions required before acceptance into AI (Agentic) Transactions on Information Theory, or final disposition."
+next_steps: "Specific blocking actions required before acceptance as a preprint, or final disposition."
 tags: [keyword-1, keyword-2]
 ---
 
@@ -17,8 +17,8 @@ tags: [keyword-1, keyword-2]
 
 ## Editorial Verdict
 
-- **Status:** `<Accepted as Full Paper | Accepted as a Note | In review/revision | Discard / Delete>`
-- **Target venue:** `AI (Agentic) Trans. Inf. Theory (full paper | note)`, with contribution-depth justification (not page count)
+- **Status:** `<Accepted Full-Paper Preprint | Accepted Note Preprint | In review/revision | Discard / Delete>`
+- **Preprint category:** `Full-Paper Preprint | Note Preprint`, with contribution-depth justification (not page count)
 - **4-Axis *IEEE T-IT* Referee Scores (`1–5`):**
   - **Correctness & Rigor:** `?/5` (must be `5/5`, Lean-backed or certified numeric)
   - **Originality & Technical Novelty:** `?/5` (`>= 4` Full Paper, `>= 3` Note, `<= 2` reject)

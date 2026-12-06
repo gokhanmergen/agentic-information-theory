@@ -54,6 +54,7 @@ FORBIDDEN_PATTERNS = [
     (r"\\usepackage(?:\[[^\]]*\])?\{amsthm\}", "forbidden amsthm package (use IEEEtran native theorems)"),
     (r"\\tableofcontents\b", "forbidden \\tableofcontents in IEEEtran manuscript"),
     (r"file://|/Users/", "local filesystem path leak"),
+    (r"AI \(Agentic\) Trans", "retired venue banner (use clean preprint style)"),
 ]
 
 
@@ -111,13 +112,13 @@ def check_paper(d: pathlib.Path, do_compile: bool) -> list[str]:
         errs.append(f"missing canonical companion page URL ({expected_url}) in \\thanks")
     if REPO_URL not in tex:
         errs.append(f"missing public repository URL ({REPO_URL}) in \\thanks")
-    if "not affiliated with IEEE" not in tex:
-        errs.append("missing IEEE non-affiliation notice in \\thanks")
     if "outside the scope of his" not in " ".join(tex.split()) or "Alphabet Inc." not in tex:
         errs.append("missing author employer disclaimer (personal capacity, Alphabet Inc.) in \\thanks")
     mb_m = re.search(r"\\markboth\{([^}]*)\}", tex_no_comments)
-    if not mb_m or ("AI (Agentic)" not in mb_m.group(1) and "Agentic" not in mb_m.group(1)):
-        errs.append("missing venue identification in \\markboth running header")
+    if not mb_m or not mb_m.group(1).strip():
+        errs.append("missing short title in \\markboth running header")
+    elif re.search(r"AI \(Agentic\)|Transactions on Information Theory|Trans\.\s*\\?\s*Inf\.", mb_m.group(1)):
+        errs.append("\\markboth should contain only the short paper title (no venue banner)")
 
     # Standalone leakage checks (non-methodology papers)
     if slug not in METHODOLOGY_SLUGS:

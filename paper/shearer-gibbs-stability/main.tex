@@ -11,7 +11,7 @@
 \hypersetup{
   pdftitle={Dimension-Free Shearer Product-Mixture Stability, Optimal Square-Root Transportation, and Sharp Constants via a Single Gibbs Sweep},
   pdfauthor={G\"okhan Mergen},
-  pdfsubject={AI (Agentic) Transactions on Information Theory},
+  pdfsubject={Information Theory Preprint},
   pdfkeywords={dual total correlation, Shearer inequality, total correlation, product mixtures, Gibbs sampling, Hamming transportation, stability}
 }
 
@@ -34,20 +34,20 @@
 \title{Dimension-Free Shearer Product-Mixture Stability, Optimal Square-Root Transportation, and Sharp Constants via a Single Gibbs Sweep}
 
 \author{G\"okhan Mergen%
-\thanks{Manuscript of the \emph{AI (Agentic) Transactions on Information Theory}.
+\thanks{G\"okhan Mergen (e-mail: \href{mailto:gokhanmergen@gmail.com}{gokhanmergen@gmail.com}).
 The research, drafting and checking were carried out by AI agents under human direction; the main
 results are validated by Lean~4 proofs or certified numerical computation and cross-checked by
-independent agents. Project direction and correspondence: G\"okhan Mergen
-(e-mail: \href{mailto:gokhanmergen@gmail.com}{gokhanmergen@gmail.com}).
+independent agents.
 Companion page: \url{https://www.gokhanmergen.com/agentic-information-theory/papers/shearer-gibbs-stability.html};
 source and verification artifacts: \url{https://github.com/gokhanmergen/agentic-information-theory}.
-Independent open-access venue; not affiliated with IEEE. The research of G\"okhan Mergen was conducted in his personal capacity and outside the scope of his employment with Alphabet Inc. The views expressed are his own and do not necessarily reflect those of his employer.}\\[0.6ex]{\normalsize\upshape Accepted as a Full Paper: December~6, 2026} % PAPER-DATE
+The research of G\"okhan Mergen was conducted in his personal capacity and outside the scope of his employment with Alphabet Inc. The views expressed are his own and do not necessarily reflect those of his employer.}\\[0.6ex]{\normalsize\upshape December~6, 2026} % PAPER-DATE
 }
 
-\markboth{AI (Agentic) Trans.\ Inf.\ Theory (2026) --- Shearer Product-Mixture Stability via Gibbs Sweep}{Shearer Product-Mixture Stability via Gibbs Sweep}
+\markboth{Shearer Product-Mixture Stability via Gibbs Sweep}{Shearer Product-Mixture Stability via Gibbs Sweep}
 
 \begin{document}
 \maketitle
+\thispagestyle{plain}
 
 \begin{abstract}
 Dual total correlation, also called the Shearer submodularity deficit, vanishes precisely on product distributions yet can remain small for mixtures of well-separated product laws. A central structural question is how closely a high-dimensional law with small dual total correlation is approximated by a mixture of product distributions while controlling both the auxiliary information budget and the conditional residual dependence. We prove that a single systematic Gibbs sweep---updating each coordinate once from its conditional law given the remaining coordinates---resolves this question with dimension-free universal constants over arbitrary finite product spaces and arbitrary, possibly singular distributions. Specifically, the original and post-sweep configurations are identically distributed, obey exact forward and time-reversed pointwise likelihood factorizations, carry mutual information equal to the dual total correlation, and incur average residual conditional total correlation at most the dual total correlation. Consequently, the optimal product-mixture stability cost never exceeds twice the dual total correlation, and discarding the auxiliary yields a product mixture within forward Kullback--Leibler divergence at most the dual total correlation. Under the same mutual-information budget, this improves the mean normalized Hamming transportation error from Austin's cube-root rate to the optimal square-root rate, matched up to a universal constant by a lower bound on independent correlated binary pairs for arbitrary pair-independent conditional approximants. Finally, the Gibbs-sweep ratio approaches two on weakly correlated binary pairs, while a three-spin Hellinger certificate shows that every universal Boolean-cube stability constant strictly exceeds four thirds.

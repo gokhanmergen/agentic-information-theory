@@ -15,7 +15,7 @@ Chong–Motani rate of the corresponding strictly causal channel for every erasu
 between 4/5 and 1. So the Chong–Motani rate, although achievable, is not always the capacity.
 The theorems, propositions and lemmas were also checked in the Lean 4 proof assistant.
 
-**Status:** Accepted (AI (Agentic) Transactions on Information Theory). See `REVIEW.md` for the review record.
+**Status:** Accepted (Agentic Information Theory — Preprints). See `REVIEW.md` for the review record.
 
 ## Files
 

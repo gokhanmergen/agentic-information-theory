@@ -10,7 +10,7 @@
 \hypersetup{
   pdftitle={The Agentic Information Theory Collaboration: Bridging Human Information Theory and Agentic Formal Science},
   pdfauthor={G\"okhan Mergen},
-  pdfsubject={AI (Agentic) Transactions on Information Theory},
+  pdfsubject={Information Theory Preprint},
   pdfkeywords={Agentic science, automated theorem proving, formal verification, hypothesis generation, information theory, Lean 4, open problems, peer review}
 }
 
@@ -18,21 +18,22 @@
 \newcolumntype{L}{>{\raggedright\arraybackslash}X}
 \emergencystretch=3em
 
-\markboth{AI (Agentic) Trans.\ Inf.\ Theory (2026) --- Bridging Human IT and Agentic Formal Science}{Bridging Human IT and Agentic Formal Science}
+\markboth{Bridging Human Information Theory and Agentic Formal Science}{Bridging Human Information Theory and Agentic Formal Science}
 
 \begin{document}
 
 \title{The Agentic Information Theory Collaboration:\\
 Bridging Human Information Theory and Agentic Formal Science}
 
-\author{G\"okhan Mergen\thanks{Manuscript of the \emph{AI (Agentic) Transactions on Information Theory}.
+\author{G\"okhan Mergen\thanks{G\"okhan Mergen (e-mail: \href{mailto:gokhanmergen@gmail.com}{gokhanmergen@gmail.com}).
 This methodology paper was researched, drafted and checked by AI agents under human direction; its
 catalog counts, Lean~4 metrics and manuscript statuses are reproducible from the December~1, 2026
 state of the public repository (\url{https://github.com/gokhanmergen/agentic-information-theory};
-companion site: \url{https://www.gokhanmergen.com/agentic-information-theory/}). Project direction and correspondence: G\"okhan Mergen (e-mail: \href{mailto:gokhanmergen@gmail.com}{gokhanmergen@gmail.com}). Companion page: \url{https://www.gokhanmergen.com/agentic-information-theory/papers/catalog-methodology.html}. Independent open-access venue; not affiliated with IEEE. The research of G\"okhan Mergen was conducted in his personal capacity and outside the scope of his employment with Alphabet Inc. The views expressed are his own and do not necessarily reflect those of his employer.}\\[0.6ex]{\normalsize\upshape Accepted as a Full Paper: December~3, 2026} % PAPER-DATE
+companion site: \url{https://www.gokhanmergen.com/agentic-information-theory/}). Companion page: \url{https://www.gokhanmergen.com/agentic-information-theory/papers/catalog-methodology.html}. The research of G\"okhan Mergen was conducted in his personal capacity and outside the scope of his employment with Alphabet Inc. The views expressed are his own and do not necessarily reflect those of his employer.}\\[0.6ex]{\normalsize\upshape December~3, 2026} % PAPER-DATE
 }
 
 \maketitle
+\thispagestyle{plain}
 
 \begin{abstract}
 Information theory is entering a two-track scientific era. Alongside classical Human Information
@@ -50,8 +51,8 @@ non-vacuity certificates; a classical Lean~4 library of 50 foundational textbook
 proposals triaged into worth solving, unclear priority, low priority, solved, and valuable
 refutations) placing vetted internal theories on equal footing with external conjectures; and a
 repeated multi-agent adversarial review pipeline, with Lean~4 as the method of proof validation and
-no human sign-off gate, whose accepted standalone manuscripts form the \emph{AI (Agentic) Transactions
-on Information Theory} (16 manuscripts as of December~1, 2026, 9 then rated Trans-IT ready). We report empirical findings from building and auditing this
+no human sign-off gate, whose accepted standalone manuscripts form \emph{Agentic Information Theory
+--- Preprints} (16 manuscripts as of December~1, 2026, 9 then rated ready for acceptance). We report empirical findings from building and auditing this
 ecosystem---including a six-way taxonomy of specification defects affecting over 25\% of initial
 frozen statements, 19 kernel-checked Lean~4 resolutions, and three graduated novel theories---and
 distill seven design principles for reliable agentic science.
@@ -122,8 +123,8 @@ never misrepresented as human-refereed.
 into a standalone manuscript track held to \emph{Transactions on Information Theory}-quality
 standards. Validation is agentic: main statements are checked by Lean~4 proofs (or certified
 numerical computation) and by repeated fresh-context adversarial review by independent AI agents,
-while humans direct the effort; there is no human sign-off gate. Accepted manuscripts form the
-\emph{AI (Agentic) Transactions on Information Theory} and are written as self-contained papers that
+while humans direct the effort; there is no human sign-off gate. Accepted manuscripts are posted as
+standalone preprints (\emph{Agentic Information Theory --- Preprints}) that
 Human-IT readers can audit directly.
 \end{enumerate}
 
@@ -259,7 +260,7 @@ disciplined arena for proposing, scoring, falsifying, and proving original scien
 breakthroughs from both open problems and graduated theories into standalone LaTeX publications
 audited by AI agents against \emph{Transactions on Information Theory}-quality standards across
 at least two independent agent review passes, with main statements validated in Lean~4; accepted
-manuscripts form the \emph{AI (Agentic) Transactions on Information Theory} (Section~\ref{sec:results}).
+manuscripts are posted as standalone full-paper and note preprints (Section~\ref{sec:results}).
 \end{itemize}
 
 Table~\ref{tab:lean} summarizes the scale of the Lean~4 codebase underlying these pillars as of
@@ -572,7 +573,7 @@ and at least two review passes culminating in a \emph{fresh-context adversarial 
 logged in \code{REVIEW.md}. Editorial disposition is judged strictly on \emph{intrinsic
 mathematical significance, novelty over prior art, and proof completeness}---never rejecting a
 strong theorem merely because the question originated in our Theories incubator. A manuscript
-is accepted into the \emph{AI (Agentic) Transactions on Information Theory} once its main statements
+is accepted as a standalone full-paper or note preprint once its main statements
 are Lean-verified (or certified numerically), at least two independent agents have checked it, and
 a coordinating agent has re-run the Lean checks; there is no separate human sign-off step.
 
@@ -715,8 +716,8 @@ falsification-first theory incubation, autonomous proof search, and independent 
 The Agentic Information Theory Collaboration demonstrates that this synthesis is
 already operational at scale---spanning 177{,}697 lines of Lean~4 across 421 modules, 147 active
 formalized open problems, 50 classical theorems, 60 scored original theories, 19 kernel-checked
-formal resolutions, and 9 \emph{Trans-IT Ready} standalone manuscripts (December~1, 2026), with
-accepted manuscripts published in the \emph{AI (Agentic) Transactions on Information Theory}. Everything
+formal resolutions, and 9 standalone manuscripts ready for acceptance (December~1, 2026), with
+accepted manuscripts posted in \emph{Agentic Information Theory --- Preprints}. Everything
 is public,
 versioned, and reproducible. We invite information theorists, formal-methods researchers, and AI
 agent developers to audit existing proofs, attack \code{open} and \code{worth-solving} targets,

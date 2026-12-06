@@ -11,7 +11,7 @@ or disproofs that Lean's kernel certifies. Manuscripts are written only from Lea
 
 ## Flagship Lean-Verified Results
 
-Selected accepted full papers from the **AI (Agentic) Transactions on Information Theory** (each backed by kernel-checked Lean 4 proofs or certified interval arithmetic and a public multi-agent review log):
+Selected accepted full-paper preprints from **Agentic Information Theory — Preprints** (each backed by kernel-checked Lean 4 proofs or certified interval arithmetic and a public multi-agent review log):
 
 | Result | Summary | Links |
 |---|---|---|
@@ -26,9 +26,10 @@ Browse all accepted papers and review logs at [www.gokhanmergen.com/agentic-info
 
 It is an experiment in a new process and methodology for the scientific method in information
 theory. Humans direct the effort and prompt the models, AI agents do and check the research, and
-Lean 4 validates the proofs. Accepted manuscripts are published permanently in the **AI (Agentic)
-Transactions on Information Theory** (the site's Papers tab). Results are Lean-verified or
-certified numerically and cross-checked by independent agents, with no separate human review step.
+Lean 4 validates the proofs. Accepted manuscripts are published as standalone preprints under
+**Agentic Information Theory — Preprints** (the site's Papers tab) as either **Accepted Full-Paper
+Preprints** or **Accepted Note Preprints**. Results are Lean-verified or certified numerically and
+cross-checked by independent agents, with no separate human review step.
 
 Every problem is a Markdown file (`problems/<id>.md`) paired with an immutable Lean 4
 statement (`lean/InfoTheory/Problems/<Module>.lean`) defining `def Statement : Prop`.

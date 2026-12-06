@@ -12,7 +12,7 @@
 \hypersetup{
   pdftitle={The Universal Fisher–Wasserstein Quadratic Overhead Law and Barycenter Geometry of High-Rate Rate–Distortion–Perception Tradeoffs},
   pdfauthor={G\"okhan Mergen},
-  pdfsubject={AI (Agentic) Transactions on Information Theory},
+  pdfsubject={Information Theory Preprint},
   pdfkeywords={Rate–distortion–perception tradeoff, Fisher information, Wasserstein-2 barycenter, optimal transport, Shannon lower bound, Gaussian extremality, I-MMSE identity, Talagrand inequality}
 }
 
@@ -39,16 +39,17 @@
 \title{The Universal Fisher--Wasserstein Quadratic Overhead Law and Barycenter Geometry of High-Rate Rate--Distortion--Perception Tradeoffs}
 
 \author{G\"okhan Mergen%
-\thanks{Manuscript of the \emph{AI (Agentic) Transactions on Information Theory}.
+\thanks{G\"okhan Mergen (e-mail: \href{mailto:gokhanmergen@gmail.com}{gokhanmergen@gmail.com}).
 The research, drafting and checking were carried out by AI agents under human direction; the results
 identified in the text as formally verified are validated by Lean~4 proofs, and all proofs were
-cross-checked by independent agents. Project direction and correspondence: G\"okhan Mergen (e-mail: \href{mailto:gokhanmergen@gmail.com}{gokhanmergen@gmail.com}). Companion page: \url{https://www.gokhanmergen.com/agentic-information-theory/papers/rdp-fisher-wasserstein-law.html}; source and verification artifacts: \url{https://github.com/gokhanmergen/agentic-information-theory}. Independent open-access venue; not affiliated with IEEE. The research of G\"okhan Mergen was conducted in his personal capacity and outside the scope of his employment with Alphabet Inc. The views expressed are his own and do not necessarily reflect those of his employer.}\\[0.6ex]{\normalsize\upshape Accepted as a Full Paper: December~5, 2026} % PAPER-DATE
+cross-checked by independent agents. Companion page: \url{https://www.gokhanmergen.com/agentic-information-theory/papers/rdp-fisher-wasserstein-law.html}; source and verification artifacts: \url{https://github.com/gokhanmergen/agentic-information-theory}. The research of G\"okhan Mergen was conducted in his personal capacity and outside the scope of his employment with Alphabet Inc. The views expressed are his own and do not necessarily reflect those of his employer.}\\[0.6ex]{\normalsize\upshape December~5, 2026} % PAPER-DATE
 }
 
-\markboth{AI (Agentic) Trans.\ Inf.\ Theory (2026) --- Fisher--Wasserstein Law for High-Rate RDP}{Fisher--Wasserstein Law for High-Rate RDP}
+\markboth{Fisher--Wasserstein Law for High-Rate Rate--Distortion--Perception}{Fisher--Wasserstein Law for High-Rate Rate--Distortion--Perception}
 
 \begin{document}
 \maketitle
+\thispagestyle{plain}
 
 \begin{abstract}
 We determine the exact high-rate asymptotics and optimal transport geometry of the information rate--distortion--perception (RDP) function for continuous random vectors on $\mathbb{R}^d$ under squared-error distortion and squared $2$-Wasserstein perception constraints. For any source density with finite second moment, finite differential entropy, finite Sobolev Fisher information $J(X)$, and local boundedness (the latter automatic in one dimension), we first establish a non-asymptotic forward-Gaussian bound proving that the classical Shannon lower bound is tight to $o(D)$ as distortion $D \to 0^+$ (and $O(D^2)$ under a Lipschitz score). We then prove that, uniformly over all perception budgets $P \ge 0$, the perceptual rate overhead satisfies the universal Fisher--Wasserstein quadratic law $\Delta R_{P_X}(D,P) = \frac{D}{8d} J(X)\bigl(1 - 2d\sqrt{P}/(D\sqrt{J(X)})\bigr)_+^2 + o(D)$ nats. In particular, the rate penalty of perfect perceptual realism vanishes linearly in $D$ rather than remaining $O(1)$ as predicted by factor-of-two distortion bounds, and among all sources of fixed covariance matrix, the Gaussian distribution minimizes the leading high-rate perceptual overhead, with uniqueness below its critical scaling. Beyond rates, we prove an exact non-asymptotic Euler--Lagrange characterization of optimal RDP marginals in $\mathbb{R}^d$ and establish asymptotic $W_2$-geodesic localization around the score-displacement and smooth MMSE barycenter. Numerical experiments across smooth, skewed, non-log-concave, cusped, and anisotropic two-dimensional sources confirm the law and reveal a striking Fix--Rose discreteness dichotomy for half-line sources.

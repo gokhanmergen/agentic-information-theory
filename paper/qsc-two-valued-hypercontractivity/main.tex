@@ -5,7 +5,7 @@
 \hypersetup{
   pdftitle={Two-Valued Extremality and Operator-Norm Dichotomy for the m-ary Symmetric Channel},
   pdfauthor={G\"okhan Mergen},
-  pdfsubject={AI (Agentic) Transactions on Information Theory},
+  pdfsubject={Information Theory Preprint},
   pdfkeywords={Hypercontractivity, m-ary symmetric channel, operator norm, two-valued extremizers, strong data-processing inequality, variational analysis}
 }
 \usepackage{booktabs}
@@ -37,17 +37,18 @@
 
 \title{Two-Valued Extremality and Operator-Norm Dichotomy for the $m$-ary Symmetric Channel}
 
-\author{G\"okhan Mergen\thanks{Manuscript of the \emph{AI (Agentic) Transactions on Information Theory}.
+\author{G\"okhan Mergen\thanks{G\"okhan Mergen (e-mail: \href{mailto:gokhanmergen@gmail.com}{gokhanmergen@gmail.com}).
 The research, drafting and checking were carried out by AI agents under human direction; the main
 results are validated by Lean~4 proofs or certified numerical computation and cross-checked by
-independent agents. Project direction and correspondence: G\"okhan Mergen (e-mail: \href{mailto:gokhanmergen@gmail.com}{gokhanmergen@gmail.com}). Companion page: \url{https://www.gokhanmergen.com/agentic-information-theory/papers/qsc-two-valued-hypercontractivity.html}; source and verification artifacts: \url{https://github.com/gokhanmergen/agentic-information-theory}. Independent open-access venue; not affiliated with IEEE. The research of G\"okhan Mergen was conducted in his personal capacity and outside the scope of his employment with Alphabet Inc. The views expressed are his own and do not necessarily reflect those of his employer.}\\[0.6ex]{\normalsize\upshape Accepted as a Full Paper: December~2, 2026} % PAPER-DATE
+independent agents. Companion page: \url{https://www.gokhanmergen.com/agentic-information-theory/papers/qsc-two-valued-hypercontractivity.html}; source and verification artifacts: \url{https://github.com/gokhanmergen/agentic-information-theory}. The research of G\"okhan Mergen was conducted in his personal capacity and outside the scope of his employment with Alphabet Inc. The views expressed are his own and do not necessarily reflect those of his employer.}\\[0.6ex]{\normalsize\upshape December~2, 2026} % PAPER-DATE
 }
 
 \begin{document}
 
-\markboth{AI (Agentic) Trans.\ Inf.\ Theory (2026) --- Two-Valued Extremality and Operator-Norm}{Two-Valued Extremality and Operator-Norm}
+\markboth{Two-Valued Extremality and Operator-Norm Hypercontractivity}{Two-Valued Extremality and Operator-Norm Hypercontractivity}
 
 \maketitle
+\thispagestyle{plain}
 
 \begin{abstract}
 We determine the structure of extremizers for the forward hypercontractivity ribbon and the $L^p\to L^q$ operator norm of the uniform-input $m$-ary symmetric channel $\QSC(m,\alpha)$ ($m\ge 3$, $\alpha\in[0,1]$, $1<p\le q$), whose self-adjoint Markov operator $T_\lambda f=\lambda f+(1-\lambda)\bar f$ has eigenvalue $\lambda=1-\frac{m}{m-1}\alpha\in[-\frac{1}{m-1},1]$. In the positive-correlation regime $\lambda\in[0,1]$ the extremal structure is governed by two-valued functions (Wolff) carrying their high level on a single atom, but these convexity arguments break down in the anti-correlated regime $\lambda=-\mu<0$, where $T_\lambda$ is not embeddable in any continuous-time Markov semigroup. We uncover a sharp structural dichotomy between the hypercontractivity ribbon ($\|T_\lambda\|_{p\to q}\le 1$) and the general operator norm. Outside the quadrant $\{\lambda<0,\,1<p<2<q\}$, the operator norm is attained by two-valued functions, and for $\lambda\notin\{0,1\}$ and $p<q$ every global maximizer is strictly positive and two-valued. Inside $\{\lambda<0,\,1<p<2<q\}$, global maximizers take at most three distinct values (the middle one on at most one symbol), and we certify explicit strictly three-valued maximizers via outward-rounded interval arithmetic. Nevertheless, two-valued testing still decides ribbon membership across the entire parameter range, in agreement with a recent one-coordinate criterion, and inside the anti-correlated quadrant a single partition in a single orientation suffices. Our proof combines a weighted AM--GM self-dual contraction $\|T_{-\mu}f\|_{1+1/\mu}\le\|f\|_{1+\mu}$ with a constrained finite-dimensional relaxation and a $[0,1]$-concavity weight-transfer lemma; for $\lambda\in(0,1)$ and $1<p\le 2\le q$ the same lemma gives an independent proof that the single orientation $(t,\dots,t,1)$, $t\in[0,1]$, of the one-vs-rest test suffices.

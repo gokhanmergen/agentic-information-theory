@@ -6,7 +6,7 @@
 \hypersetup{
   pdftitle={Forest-Factorized Colorings, Subadditivity, and Exact OR-Power Barriers for Witsenhausen's Zero-Error Rate and Complementary Graph Entropy},
   pdfauthor={G\"okhan Mergen},
-  pdfsubject={AI (Agentic) Transactions on Information Theory},
+  pdfsubject={Information Theory Preprint},
   pdfkeywords={Zero-error source coding, Witsenhausen's rate, complementary graph entropy, Shannon capacity, strong graph product, co-normal (OR) product, subadditivity}
 }
 \usepackage{booktabs}
@@ -31,17 +31,18 @@
 
 \title{Forest-Factorized Colorings, Subadditivity, and Exact OR-Power Barriers for Witsenhausen's Zero-Error Rate and Complementary Graph Entropy}
 
-\author{G\"okhan Mergen\thanks{Manuscript of the \emph{AI (Agentic) Transactions on Information Theory}.
+\author{G\"okhan Mergen\thanks{G\"okhan Mergen (e-mail: \href{mailto:gokhanmergen@gmail.com}{gokhanmergen@gmail.com}).
 The research, drafting and checking were carried out by AI agents under human direction; the results
 identified in the text as formally verified are validated by Lean~4 proofs, and all proofs and
-numerical certificates were cross-checked by independent agents. Project direction and correspondence: G\"okhan Mergen (e-mail: \href{mailto:gokhanmergen@gmail.com}{gokhanmergen@gmail.com}). Companion page: \url{https://www.gokhanmergen.com/agentic-information-theory/papers/witsenhausen-forest-subadditivity.html}; source and verification artifacts: \url{https://github.com/gokhanmergen/agentic-information-theory}. Independent open-access venue; not affiliated with IEEE. The research of G\"okhan Mergen was conducted in his personal capacity and outside the scope of his employment with Alphabet Inc. The views expressed are his own and do not necessarily reflect those of his employer.}\\[0.6ex]{\normalsize\upshape Accepted as a Full Paper: December~3, 2026} % PAPER-DATE
+numerical certificates were cross-checked by independent agents. Companion page: \url{https://www.gokhanmergen.com/agentic-information-theory/papers/witsenhausen-forest-subadditivity.html}; source and verification artifacts: \url{https://github.com/gokhanmergen/agentic-information-theory}. The research of G\"okhan Mergen was conducted in his personal capacity and outside the scope of his employment with Alphabet Inc. The views expressed are his own and do not necessarily reflect those of his employer.}\\[0.6ex]{\normalsize\upshape December~3, 2026} % PAPER-DATE
 }
 
 \begin{document}
 
-\markboth{AI (Agentic) Trans.\ Inf.\ Theory (2026) --- Forest-Factorized Colorings and Zero-Error}{Forest-Factorized Colorings and Zero-Error}
+\markboth{Forest-Factorized Colorings and Zero-Error Graph Entropy}{Forest-Factorized Colorings and Zero-Error Graph Entropy}
 
 \maketitle
+\thispagestyle{plain}
 
 \begin{abstract}
 Whether Witsenhausen's zero-error rate $R_0(G)=\inf_{k\ge 1}\frac{1}{k}\log_2\chi(G^{\boxtimes k})$ and K\"orner's complementary graph entropy $\bar{H}(G,P)$ are subadditive under graph edge union $F\cup G$ has remained open because $(F\cup G)^{\boxtimes k}$ can strictly contain $F^{\boxtimes k}\cup G^{\boxtimes k}$ for $k\ge 2$. We develop a combinatorial theory of block-factorized independent sets and colorings for strong powers of graph unions. First, for graphs with private edges, a block-factorized family indexed by coordinate partitions of $[K]$ is universally independent in $(G_1\cup\dots\cup G_s)^{\boxtimes K}$ if and only if its incidence bipartite graph is acyclic (a Berge hyperforest). Second, combining a constructive bipartite forest realization lemma with $S_K$-averaging, we derive a general Euler--forest coloring bound holding uniformly for both $R_0(F\cup G)$ and $\bar{H}(F\cup G,P)$, plus a Shannon-capacity lower bound for OR-products $G\OR H$. One-sided specialization recovers $\bar{H}(F\cup G,P)\le\bar{H}(F,P)+\bar{H}(G,P)$ whenever at least one graph is perfect; strong-square specialization resolves $R_0$-subadditivity for all self-complementary vertex-transitive pairs; and a mixed caterpillar forest strictly improves over all pure bounds on $\Cay(\mathbb{Z}_{13},H_1\cup H_2)\OR C_5$. Conversely, we determine $\alpha((C_5\OR C_5)^{\boxtimes k})=4\cdot 5^{k-1}$ for all $k\ge 1$, prove systematic finite-block submultiplicativity violations, and cap coordinate-factorized forest bounds on $C_5^{\vee s}$ at $5\cdot 2^{s-2}$, isolating $\Theta(C_5^{\vee 3})$ as a sharp test case.

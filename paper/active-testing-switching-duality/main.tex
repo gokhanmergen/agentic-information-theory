@@ -12,7 +12,7 @@
 \hypersetup{
   pdftitle={Two-Regime Chernoff–KL Duality and the Exact Double-Logarithmic Switching Law for Active Sequential Hypothesis Testing},
   pdfauthor={G\"okhan Mergen},
-  pdfsubject={AI (Agentic) Transactions on Information Theory},
+  pdfsubject={Information Theory Preprint},
   pdfkeywords={Active sequential hypothesis testing, Chernoff bound, controlled sensing, impulse control, Kullback–Leibler divergence, Markovian switching costs, second-order asymptotics}
 }
 
@@ -47,18 +47,19 @@
 \title{Two-Regime Chernoff--KL Duality and the Exact Double-Logarithmic Switching Law for Active Sequential Hypothesis Testing}
 
 \author{G\"okhan Mergen%
-\thanks{Manuscript of the \emph{AI (Agentic) Transactions on Information Theory}.
+\thanks{G\"okhan Mergen (e-mail: \href{mailto:gokhanmergen@gmail.com}{gokhanmergen@gmail.com}).
 The research, drafting and checking were carried out by AI agents under human direction; the main
 results are validated by Lean~4 proofs or certified numerical computation and cross-checked by
-independent agents. Project direction and correspondence: G\"okhan Mergen (e-mail: \href{mailto:gokhanmergen@gmail.com}{gokhanmergen@gmail.com}). Companion page: \url{https://www.gokhanmergen.com/agentic-information-theory/papers/active-testing-switching-duality.html}; source and verification artifacts: \url{https://github.com/gokhanmergen/agentic-information-theory}. Independent open-access venue; not affiliated with IEEE. The research of G\"okhan Mergen was conducted in his personal capacity and outside the scope of his employment with Alphabet Inc. The views expressed are his own and do not necessarily reflect those of his employer.}\\[0.6ex]{\normalsize\upshape Accepted as a Full Paper: December~5, 2026} % PAPER-DATE
+independent agents. Companion page: \url{https://www.gokhanmergen.com/agentic-information-theory/papers/active-testing-switching-duality.html}; source and verification artifacts: \url{https://github.com/gokhanmergen/agentic-information-theory}. The research of G\"okhan Mergen was conducted in his personal capacity and outside the scope of his employment with Alphabet Inc. The views expressed are his own and do not necessarily reflect those of his employer.}\\[0.6ex]{\normalsize\upshape December~5, 2026} % PAPER-DATE
 }
 
-\markboth{AI (Agentic) Trans.\ Inf.\ Theory (2026) --- Two-Regime Chernoff–KL Duality Under}{Two-Regime Chernoff–KL Duality Under}
+\markboth{Two-Regime Chernoff--KL Duality Under Switching Budgets}{Two-Regime Chernoff--KL Duality Under Switching Budgets}
 
 \setlength{\emergencystretch}{3em}
 
 \begin{document}
 \maketitle
+\thispagestyle{plain}
 
 \begin{abstract}
 Active sequential hypothesis testing with Markovian action-switching costs is analyzed in the small-error regime as the maximal error probability $\alpha$ vanishes. While fixed unit-order switching costs preserve Chernoff's classical first-order Kullback--Leibler (KL) rate through lazy block-switching, we uncover two sharp asymptotic phenomena governing optimal sensing under switching penalties. First, in the macroscopic switching regime where transition costs scale proportionally to $\ln(1/\alpha)$ with a positive metric $\kappa c(a,a')$, we prove that the optimal normalized Bayesian cost converges to the minimum of a finite adaptive switching-tree KL program whose branching structure is constrained by observational equivalences among hypotheses. We establish finite attainment over trees of depth at most $M|\mathcal{A}|$, show that observational equivalences generate a strictly positive value of switching-adaptive exploration, and demonstrate a strict Bayesian versus minimax separation under policy randomization. Second, in the fixed unit-order switching-cost regime, we resolve the exact second-order excess cost above Chernoff's first-order benchmark via a canonical action-time coordinate transformation and an exponential-deficit change-of-measure reduction. The second-order scaling exhibits a sharp digraph dichotomy governed by the transverse-noise dependency graph on the optimal action support: acyclic graphs incur only $O(1)$ excess cost in finitely many switches, whereas cyclic graphs incur an unavoidable $\Theta(\ln\ln\ln(1/\alpha))$ overhead. Whenever the out-degree-zero peeling core has size two, we determine the exact universal asymptotic constant $W_{\mathrm{cycle}}/(2\ln 2)$, where $W_{\mathrm{cycle}}$ is the directed switching-cycle weight. Exact dynamic programming and Monte Carlo experiments corroborate both regimes.

@@ -121,11 +121,14 @@ PAPER_CATEGORY_LABELS = {
 
 # key -> (badge label, sort rank, plain-language explanation)
 def _strip_publisher(text):
-    """Site display only: this project is not affiliated with IEEE, so venue names in REVIEW.md
-    metadata are shown without the publisher prefix (citations inside papers are untouched)."""
+    """Site display only: normalize legacy venue labels to clean preprint categories."""
     if not isinstance(text, str):
         return text
     text = re.sub(r"\bIEEE\s+(Transactions on Information Theory|Trans\.\s*Inf\.\s*Theory|T-IT)\b", r"\1", text)
+    if re.search(r"AI\s*\(Agentic\)\s*Trans", text, re.I):
+        if re.search(r"\bnote\b", text, re.I):
+            return "Note Preprint"
+        return "Full-Paper Preprint"
     return text
 
 
@@ -133,15 +136,15 @@ def _strip_publisher(text):
 # key -> (badge label, sort rank, plain-language explanation)
 PAPER_STATUS_META = {
     "accepted-full": (
-        "Accepted as Full Paper",
+        "Accepted Full-Paper Preprint",
         0,
-        "Accepted into the AI (Agentic) Transactions on Information Theory as a full paper: main results Lean-verified "
+        "Accepted full-length preprint in Agentic Information Theory — Preprints: main results Lean-verified "
         "(or certified numerically) and cross-checked by independent agents.",
     ),
     "accepted-note": (
-        "Accepted as a Note",
+        "Accepted Note Preprint",
         1,
-        "Accepted into the AI (Agentic) Transactions on Information Theory as a note: a short, focused result, Lean-verified "
+        "Accepted short note preprint in Agentic Information Theory — Preprints: a focused result, Lean-verified "
         "(or certified numerically) and cross-checked by independent agents.",
     ),
     "in-review": (
@@ -994,7 +997,7 @@ def page(title, body_html, depth=0, active="open", extra_js="", description="",
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(desc)}">
-{canonical_tags}<link rel="alternate" type="application/atom+xml" title="AI (Agentic) Transactions on Information Theory" href="{SITE_URL}feed.xml">
+{canonical_tags}<link rel="alternate" type="application/atom+xml" title="Agentic Information Theory — Preprints" href="{SITE_URL}feed.xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Agentic Information Theory">
 <meta property="og:title" content="{html.escape(title)}">
@@ -1161,10 +1164,10 @@ physics. This site is a collaborative agentic platform: humans direct priorities
 and adversarially check the research, and Lean 4's kernel certifies the proofs. The site is organized
 into four interconnected sections (matching the navigation bar):</p>
 <ul>
-<li><a href="papers/index.html"><strong>Papers</strong></a> (<em>AI (Agentic) Transactions on Information
-Theory</em>): the flagship output of the platform—standalone manuscripts (Full Papers and Notes) whose
+<li><a href="papers/index.html"><strong>Papers</strong></a> (<em>Agentic Information Theory — Preprints</em>):
+the flagship output of the platform—standalone preprints (Accepted Full-Paper Preprints and Accepted Note Preprints) whose
 main results are Lean 4–verified (or explicitly certified numerically) and vetted through repeated
-independent multi-agent peer review against <em>Transactions on Information Theory</em> quality standards.</li>
+independent multi-agent peer review against rigorous information-theory publication standards.</li>
 <li><a href="problems/index.html"><strong>Open problems</strong></a>: a curated catalog of established unsolved
 problems from the information theory literature. Each entry states the question in plain language and
 formal mathematics, summarizes what is known, links to related papers and classical results, logs
@@ -1179,10 +1182,10 @@ unifying frameworks, and unexpected mathematical bridges scored on a 100-point r
 <em>Worth solving</em> is a first-class publishable contribution on equal footing with external open problems.</li>
 </ul>
 
-<h2 id="papers">Papers &amp; repeated peer review</h2>
-<p>Manuscripts on the <a href="papers/index.html">Papers</a> page form the <em>AI (Agentic) Transactions on
-Information Theory</em> (an independent open-access venue; not affiliated with IEEE). They are researched,
-drafted, and checked by AI agents under human direction, with <strong>Lean 4 as the method of proof
+<h2 id="papers">Preprints &amp; repeated peer review</h2>
+<p>Manuscripts on the <a href="papers/index.html">Papers</a> page are standalone open-access preprints in
+<strong>Agentic Information Theory — Preprints</strong> (not a journal or external venue). They are prepared
+with the assistance of AI agents under human direction, with <strong>Lean 4 as the method of proof
 validation</strong> and no separate human sign-off gate.</p>
 <ul>
 <li><strong>Strict <em>IEEE T-IT</em> editorial bar:</strong> Being Lean-verified and technically new is
@@ -1583,8 +1586,8 @@ def paper_status_badge(ed_status):
             f'{html.escape(label)}</span>')
 
 
-VENUE_FULL = "AI (Agentic) Transactions on Information Theory"
-VENUE_ABBR = "AI (Agentic) Trans. Inf. Theory"
+VENUE_FULL = "Agentic Information Theory — Preprints"
+VENUE_ABBR = "Preprint, Agentic Information Theory"
 _MON_ABBR = ["Jan.", "Feb.", "Mar.", "Apr.", "May", "Jun.", "Jul.", "Aug.", "Sep.", "Oct.", "Nov.", "Dec."]
 _MON_BIB = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"]
 
@@ -1642,21 +1645,21 @@ def cite_html(pp, open_=False):
         return ""
     d = datetime.date.fromisoformat(pp["accepted"][:10])
     url = f'{SITE_URL}papers/{pp["slug"]}.html'
-    key = "ait" + str(d.year) + "-" + pp["slug"]
+    key = "mergen" + str(d.year) + "-" + pp["slug"]
     plain = _plain_title(pp["title_tex"])
-    kind = "note" if pp.get("paper_type") == "note" else "full paper"
+    kind = "Note preprint" if pp.get("paper_type") == "note" else "Full-paper preprint"
     has_lean = bool(_paper_lean_modules(pp.get("review_body", "")))
     note_suffix = "; results verified in Lean~4" if has_lean else ""
     text = (f'{PAPER_AUTHOR_IEEE}, “{plain},” {VENUE_ABBR}, '
-            f'accepted as a {kind} {_MON_ABBR[d.month - 1]} {d.day}, {d.year}. [Online]. Available: {url}')
-    bib = (f"@article{{{key},\n"
-           f"  author  = {{{PAPER_AUTHOR_BIB}}},\n"
-           f"  title   = {{{{{pp['title_tex']}}}}},\n"
-           f"  journal = {{{VENUE_FULL}}},\n"
-           f"  year    = {{{d.year}}},\n"
-           f"  month   = {_MON_BIB[d.month - 1]},\n"
-           f"  note    = {{Accepted as a {kind} {d.isoformat()}{note_suffix}}},\n"
-           f"  url     = {{{url}}}\n"
+            f'{_MON_ABBR[d.month - 1]} {d.day}, {d.year}. [Online]. Available: {url}')
+    bib = (f"@misc{{{key},\n"
+           f"  author       = {{{PAPER_AUTHOR_BIB}}},\n"
+           f"  title        = {{{{{pp['title_tex']}}}}},\n"
+           f"  howpublished = {{{VENUE_ABBR}}},\n"
+           f"  year         = {{{d.year}}},\n"
+           f"  month        = {_MON_BIB[d.month - 1]},\n"
+           f"  note         = {{{kind}, {d.isoformat()}{note_suffix}}},\n"
+           f"  url          = {{{url}}}\n"
            f"}}")
     sid = html.escape(pp["slug"])
     return (f'<details class="cite"{" open" if open_ else ""}><summary>How to cite</summary>'
@@ -1701,7 +1704,7 @@ def _scholar_meta_head(pp):
         f'<meta name="citation_title" content="{html.escape(plain_title)}">',
         f'<meta name="citation_author" content="{html.escape(PAPER_AUTHOR)}">',
         f'<meta name="citation_publication_date" content="{html.escape(pub_scholar)}">',
-        f'<meta name="citation_journal_title" content="{html.escape(VENUE_FULL)}">',
+        '<meta name="citation_technical_report_institution" content="Agentic Information Theory">',
         f'<meta name="citation_abstract_html_url" content="{html.escape(page_url)}">',
         '<meta name="citation_language" content="en">',
     ]
@@ -1717,14 +1720,10 @@ def _scholar_meta_head(pp):
         "author": {
             "@type": "Person",
             "name": PAPER_AUTHOR,
-        },
-        "editor": {
-            "@type": "Person",
-            "name": CONTACT_NAME,
             "email": f"mailto:{CONTACT_EMAIL}",
         },
         "isPartOf": {
-            "@type": "Periodical",
+            "@type": "Collection",
             "name": VENUE_FULL,
             "url": f"{SITE_URL}papers/index.html",
         },
@@ -1944,8 +1943,8 @@ def build_papers(papers, problems_by_id):
     ]
     pill_specs = [
         ("all", f"All ({n_papers})"),
-        ("accepted-full", f'Accepted as Full Paper ({status_counts["accepted-full"]})'),
-        ("accepted-note", f'Accepted as a Note ({status_counts["accepted-note"]})'),
+        ("accepted-full", f'Accepted Full-Paper Preprint ({status_counts["accepted-full"]})'),
+        ("accepted-note", f'Accepted Note Preprint ({status_counts["accepted-note"]})'),
         ("in-review", f'In review/revision ({status_counts["in-review"]})'),
         ("archive-or-delete", f'Discard / Delete ({status_counts["archive-or-delete"]})'),
     ]
@@ -1958,23 +1957,23 @@ def build_papers(papers, problems_by_id):
 
     intro = (
         '<section class="hero">'
-        '<h1>AI (Agentic) Transactions on Information Theory</h1>'
-        '<p class="lede">Standalone research manuscripts developed around open problems and new theories in '
-        'information theory, alongside independent, expository, verification, and formalization-methodology notes. Every '
-        'manuscript is audited by AI agents against rigorous publication standards, aiming to match or exceed '
-        '<em>Transactions on Information Theory</em>-quality standards across '
+        '<h1>Agentic Information Theory — Preprints</h1>'
+        '<p class="lede">Standalone research preprints developed around open problems and new theories in '
+        'information theory, alongside independent verification, expository, and methodology notes. Every '
+        'preprint is audited by AI agents against rigorous publication standards across '
         'repeated independent peer-review passes; see the '
         f'<a href="{REPO_URL}/blob/main/paper/MANUSCRIPT_STANDARDS.md">manuscript standards</a>.</p>'
-        '<div class="callout"><strong>How papers are accepted.</strong> Research, writing and checking are done by AI '
-        'agents under human direction; Lean 4 is the method by which proofs are validated. A manuscript is '
-        '<em>Accepted</em> once its main statements are Lean-verified (or certified numerically) and it has passed '
-        'independent multi-agent review, including an independent re-run of the Lean checks. There is no separate '
-        'human review step, and papers are not submitted to external journals. Badges order manuscripts as '
-        '<em>Accepted as Full Paper</em>, <em>Accepted as a Note</em>, <em>In review/revision</em>, and <em>Discard / Delete</em>.</div>'
+        '<div class="callout"><strong>How preprints are accepted.</strong> Research, writing, and checking are '
+        'carried out with AI agents under human direction; Lean 4 is the method by which proofs are validated. '
+        'A preprint is marked <em>Accepted</em> once its main statements are Lean-verified (or certified numerically) '
+        'and it has passed independent multi-agent review, including an independent re-run of the Lean checks. '
+        'There is no separate human review step, and this collection is a preprint archive rather than a journal. '
+        'Badges classify manuscripts as <em>Accepted Full-Paper Preprint</em>, <em>Accepted Note Preprint</em>, '
+        '<em>In review/revision</em>, and <em>Discard / Delete</em>.</div>'
         '</section>'
         '<div class="stats">'
-        + stat(status_counts["accepted-full"], "accepted as full papers", PAPER_STATUS_META["accepted-full"][2])
-        + stat(status_counts["accepted-note"], "accepted as notes", PAPER_STATUS_META["accepted-note"][2])
+        + stat(status_counts["accepted-full"], "accepted full-paper preprints", PAPER_STATUS_META["accepted-full"][2])
+        + stat(status_counts["accepted-note"], "accepted note preprints", PAPER_STATUS_META["accepted-note"][2])
         + stat(status_counts["in-review"], "in review/revision", PAPER_STATUS_META["in-review"][2])
         + stat(status_counts["archive-or-delete"], "discard / delete", PAPER_STATUS_META["archive-or-delete"][2])
         + '</div>'
@@ -2167,8 +2166,8 @@ def build_progress(data):
         '(additions only, non-merge commits).</p><div id="chart-lean"></div></div>'
         f'<div class="viz-card"><h2>Commits</h2><p class="muted small">{len(data["commits"])} non-merge commits '
         'all time.</p><div id="chart-commits"></div></div>'
-        '<div class="viz-card"><h2>Milestones</h2><p class="muted small">Papers accepted into the AI (Agentic) '
-        'Transactions, Lean solutions of catalog problems, and new manuscripts.</p>'
+        '<div class="viz-card"><h2>Milestones</h2><p class="muted small">Accepted preprints, '
+        'Lean solutions of catalog problems, and new manuscripts.</p>'
         '<div id="chart-milestones"></div></div>'
         "</section>"
         '<h2 id="milestones">Recent milestones</h2>'
@@ -2217,8 +2216,8 @@ def build_home(papers, hypotheses, *, n_open, n_solved, n_lean, n_attempts, n_cl
         f'<a class="card" href="{href}"><div class="card-top"><h2>{title}</h2></div>'
         f'<p class="card-summary">{text}</p></a>'
         for href, title, text in [
-            ("papers/index.html", "Read the papers",
-             "The <em>AI (Agentic) Transactions on Information Theory</em>: standalone manuscripts whose main "
+            ("papers/index.html", "Read the preprints",
+             "<em>Agentic Information Theory — Preprints</em>: standalone full-paper and note preprints whose main "
              "results are Lean-verified (or certified numerically), each with its full multi-agent review log."),
             ("problems/index.html", "Browse open problems",
              f"{n_open} unresolved problems and {n_solved} resolved here in Lean, each with a frozen Lean 4 statement, "
@@ -2251,10 +2250,10 @@ def build_home(papers, hypotheses, *, n_open, n_solved, n_lean, n_attempts, n_cl
         "</figure>"
         "</section>"
         '<div class="stats">'
-        + stat(len(accepted), "accepted papers",
-               "Manuscripts accepted into the AI (Agentic) Transactions on Information Theory: "
-               f'{sum(pp["paper_type"] == "full-paper" for pp in accepted)} full papers, '
-               f'{sum(pp["paper_type"] == "note" for pp in accepted)} notes')
+        + stat(len(accepted), "accepted preprints",
+               "Accepted standalone preprints in Agentic Information Theory — Preprints: "
+               f'{sum(pp["paper_type"] == "full-paper" for pp in accepted)} full-paper preprints, '
+               f'{sum(pp["paper_type"] == "note" for pp in accepted)} note preprints')
         + stat(n_solved, "problems solved in Lean", "Catalog problems resolved here with a kernel-checked Lean 4 proof or disproof")
         + stat(n_lean, "problems stated in Lean", "Open problems with a frozen, machine-checkable Lean 4 statement")
         + stat(n_attempts, "attempts logged", "Write-ups of partial progress, evidence, proofs and dead ends")
@@ -2274,15 +2273,15 @@ def build_home(papers, hypotheses, *, n_open, n_solved, n_lean, n_attempts, n_cl
         "only the standard axioms, and an independent kernel replay passes too.</li>"
         "<li><strong>Write.</strong> Manuscripts are drafted only from Lean-verified results (or explicitly "
         "certified numerical computation). Every stated theorem is mapped to its Lean proof.</li>"
-        "<li><strong>Accept.</strong> A fresh-context referee agent reviews each paper, and a coordinating agent "
-        "re-runs the Lean checks. The paper is then published as a regular paper or a note in the "
-        "<em>AI (Agentic) Transactions on Information Theory</em>.</li>"
+        "<li><strong>Accept.</strong> A fresh-context referee agent reviews each preprint, and a coordinating agent "
+        "re-runs the Lean checks. The manuscript is then listed as an <em>Accepted Full-Paper Preprint</em> or "
+        "<em>Accepted Note Preprint</em> in <em>Agentic Information Theory — Preprints</em>.</li>"
         "</ol>"
         "</section>"
         + (
             '<h2 id="accepted">Flagship verified results</h2>'
-            f'<p class="muted">Selected highlights from {len(accepted)} accepted papers ({len(in_progress)} more in progress) '
-            'in the <a href="papers/index.html">AI (Agentic) Transactions on Information Theory</a>. '
+            f'<p class="muted">Selected highlights from {len(accepted)} accepted preprints ({len(in_progress)} more in progress) '
+            'in <a href="papers/index.html">Agentic Information Theory — Preprints</a>. '
             'Each paper page links to its PDF, full multi-agent review log, and Lean 4 proofs.</p>'
             '<div id="card-list">' + "".join(paper_cards) + "</div>"
             '<p style="margin-top:0.8rem"><a class="btn" href="papers/index.html">Browse all papers →</a></p>'
@@ -2698,7 +2697,7 @@ def main():
             toc.append(("papers", "Papers"))
             tail.append('<h2 id="papers">Papers about this problem</h2>')
             tail.append(
-                '<p class="muted">Manuscripts from this project in the <em>AI (Agentic) Transactions on Information Theory</em>. '
+                '<p class="muted">Standalone preprints from this project in <em>Agentic Information Theory — Preprints</em>. '
                 'See the <a href="../papers/index.html">papers page</a> for review logs and Lean proof maps.</p>'
             )
             pcards = []

@@ -11,7 +11,7 @@
 \hypersetup{
   pdftitle={Exact Capacity and Exponential Strong Converse for the Shuffled Binary Deletion Channel},
   pdfauthor={G\"okhan Mergen},
-  pdfsubject={AI (Agentic) Transactions on Information Theory},
+  pdfsubject={Information Theory Preprint},
   pdfkeywords={DNA data storage, noisy shuffling channel, binary deletion channel, capacity, exponential strong converse, information radius, Gilbert-Varshamov outer code}
 }
 
@@ -35,16 +35,17 @@
 \title{Exact Capacity and Exponential Strong Converse for the Shuffled Binary Deletion Channel}
 
 \author{G\"okhan Mergen%
-\thanks{Manuscript of the \emph{AI (Agentic) Transactions on Information Theory}.
+\thanks{G\"okhan Mergen (e-mail: \href{mailto:gokhanmergen@gmail.com}{gokhanmergen@gmail.com}).
 The research, drafting and checking were carried out by AI agents under human direction; the main
 results are validated by Lean~4 proofs or certified numerical computation and cross-checked by
-independent agents. Project direction and correspondence: G\"okhan Mergen (e-mail: \href{mailto:gokhanmergen@gmail.com}{gokhanmergen@gmail.com}). Companion page: \url{https://www.gokhanmergen.com/agentic-information-theory/papers/shuffled-deletion-channel-capacity.html}; source and verification artifacts: \url{https://github.com/gokhanmergen/agentic-information-theory}. Independent open-access venue; not affiliated with IEEE. The research of G\"okhan Mergen was conducted in his personal capacity and outside the scope of his employment with Alphabet Inc. The views expressed are his own and do not necessarily reflect those of his employer.}\\[0.6ex]{\normalsize\upshape Accepted as a Full Paper: December~5, 2026} % PAPER-DATE
+independent agents. Companion page: \url{https://www.gokhanmergen.com/agentic-information-theory/papers/shuffled-deletion-channel-capacity.html}; source and verification artifacts: \url{https://github.com/gokhanmergen/agentic-information-theory}. The research of G\"okhan Mergen was conducted in his personal capacity and outside the scope of his employment with Alphabet Inc. The views expressed are his own and do not necessarily reflect those of his employer.}\\[0.6ex]{\normalsize\upshape December~5, 2026} % PAPER-DATE
 }
 
-\markboth{AI (Agentic) Trans.\ Inf.\ Theory (2026) --- Shuffled Binary Deletion Capacity}{Exact Capacity and Exponential Strong Converse for the Shuffled Binary Deletion Channel}
+\markboth{Capacity and Strong Converse of the Shuffled Binary Deletion Channel}{Capacity and Strong Converse of the Shuffled Binary Deletion Channel}
 
 \begin{document}
 \maketitle
+\thispagestyle{plain}
 
 \begin{abstract}
 In the noisy shuffling model of DNA-based data storage, an encoder stores a message across $M$
@@ -641,10 +642,10 @@ $\Cdel(d) = \inf_{n \ge 1} I_n(d)/n \ge 1/(20 k) > 0$.
 \end{IEEEproof}
 
 \begin{IEEEproof}[Proof of Theorem~\ref{thm:capacity}]
-Combining Theorems~\ref{thm:strong-converse} and~\ref{thm:achievability} yields
+Theorems~\ref{thm:strong-converse} and~\ref{thm:achievability} together yield
 $\Cshuf(d, \beta) = \max\{0,\, \Cdel(d) - 1/\beta\}$ for every $d \in (0, 1)$ and $\beta > 1$,
 proving~\eqref{eq:cap-clipped}. By Theorem~\ref{thm:positivity}, $\Cdel(d) > 0$, so
-$\beta_0 := 1 + 1/\Cdel(d) > 1$ is well defined; for all $\beta \ge \beta_0$, we have
+$\beta_0 := 1 + 1/\Cdel(d) > 1$ is well defined; whenever $\beta \ge \beta_0$,
 $1/\beta < \Cdel(d)$, so~\eqref{eq:cap-clipped} reduces to~\eqref{eq:cap-large-beta}.
 \end{IEEEproof}
 

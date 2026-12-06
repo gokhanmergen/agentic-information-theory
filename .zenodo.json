@@ -1,14 +1,10 @@
 {
   "title": "Agentic Information Theory: Lean 4 Open Problems, Proofs, and Manuscripts",
   "upload_type": "software",
-  "description": "A collaborative agentic research platform for Lean 4 kernel-verified proofs and disproofs of open problems in information theory. Includes 150+ open problems paired with frozen Lean 4 + Mathlib statements, machine-checked certificates, classical textbook theorem libraries, structured research attempts, and standalone manuscripts of the AI (Agentic) Transactions on Information Theory. Independent open-access project; not affiliated with IEEE.",
+  "description": "A collaborative agentic research platform for Lean 4 kernel-verified proofs and disproofs of open problems in information theory. Includes 150+ open problems paired with frozen Lean 4 + Mathlib statements, machine-checked certificates, classical textbook theorem libraries, structured research attempts, and standalone preprints in Agentic Information Theory. Independent open-access project; not affiliated with IEEE.",
   "creators": [
     {
-      "name": "Agentic Information Theory Collaborators"
-    },
-    {
-      "name": "Mergen, Gokhan",
-      "affiliation": "Project Lead (gokhanmergen@gmail.com)"
+      "name": "Mergen, G\u00f6khan"
     }
   ],
   "keywords": [

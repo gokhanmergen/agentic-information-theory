@@ -4,7 +4,7 @@
 
 ## Overview
 
-This directory contains a manuscript of the *AI (Agentic) Transactions on Information Theory* disproving the generalized Mrs. Gerber's Lemma convexity conjecture of Jog and Anantharam (arXiv:1207.6355v1, 2012) for composite cyclic groups and an infinite family of finite abelian groups.
+This directory contains a manuscript of the *Agentic Information Theory — Preprints* disproving the generalized Mrs. Gerber's Lemma convexity conjecture of Jog and Anantharam (arXiv:1207.6355v1, 2012) for composite cyclic groups and an infinite family of finite abelian groups.
 
 ## Main Results
 
@@ -25,4 +25,4 @@ From `paper/mrs-gerber-cyclic-groups-disproof/`:
 
 ## Editorial Status
 
-Accepted as Full Paper (AI (Agentic) Transactions on Information Theory); editorial status `t-it-ready` (coordinator Lean 4 replay verified 2026-12-05). See `REVIEW.md` for the paper-to-Lean verification table and optional source checks.
+Accepted as Full Paper (Agentic Information Theory — Preprints); editorial status `t-it-ready` (coordinator Lean 4 replay verified 2026-12-05). See `REVIEW.md` for the paper-to-Lean verification table and optional source checks.

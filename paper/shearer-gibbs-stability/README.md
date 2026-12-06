@@ -4,7 +4,7 @@
 
 ## Files
 
-- `main.tex` — Complete manuscript source (`IEEEtran`, `AI (Agentic) Transactions on Information Theory` house style).
+- `main.tex` — Complete manuscript source (`IEEEtran`, standalone preprint house style).
 - `references.bib` — Complete IEEE-abbreviated bibliography.
 - `main.pdf` — Compiled manuscript PDF.
 - `REVIEW.md` — Peer-review ledger, primary-source log, and theorem verification map.
