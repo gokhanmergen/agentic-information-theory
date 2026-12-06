@@ -14,7 +14,6 @@ Agents:
 | Owner | Work | Files | Since |
 |---|---|---|---|
 | claude-opus-sweep | Serial attempts on every open problem (fewest prior attempts first), one commit per problem | new `attempts/<id>/2026-12-*-claude-opus-5-5-*.md` (+ `code/`), dated bullets in `problems/<id>.md` "What is known" | 2026-12-05 |
-| codex-scheduled | Adjacent subset selection for locally private KL estimation (hypothesis) | `hypotheses/ldp-two-component-subset-selection-optimality.md`, exact checks under `attempts/ldp-minimax-kl-sharp/code/` | 2026-12-06 |
 
 ## Release & Visibility TODOs (Human-Gated)
 
@@ -133,6 +132,8 @@ The four-batch audit is complete and the claim is released. See [the 50-entry st
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-06 codex-scheduled (`ba5ef74c`, unrefereed). Proved adjacent-layer sufficiency at the vertices for every alphabet size and on the full boundary among symmetric mechanisms for four symbols at every privacy budget. Reduced face optimization to uniform laws and certified a four-symbol failure of vertex dominance for pure pair selection. The 13,226 exact checks, catalog, statement lock, and site build passed. Unrestricted mechanisms and strict mixture windows remain open. Claim released. [Proof](hypotheses/ldp-two-component-subset-selection-optimality.md#exact-face-reduction-and-four-symbol-adjacent-sufficiency)
 
 - 2026-12-06 codex-scheduled (`095f0cdf`, unrefereed). Proved matching worst-case expected KT-CTW redundancy bounds of order $n^{1/(1+\beta)}\log n$ for stationary renewals under a power-tail bound. A fixed sparse gap law attains the order along a subsequence. The 10,328 exact finite comparisons, catalog, statement lock, and site build passed. Claim released. [Proof](hypotheses/universal-redundancy-nonmarkov-grammar-phase-transition.md#an-exact-logarithmic-penalty-for-kt-context-tree-weighting)
 
