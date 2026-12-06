@@ -1,0 +1,9 @@
+FhCKG: pass-2 bounds [3.162278, 3.317667] (theta^3 = 36.517); alpha(G^3) >= 33 -> Theta >= 3.207534; next size timed out
+Fh_gg: pass-2 bounds [3.162278, 3.236068] (theta^3 = 33.889); alpha(G^3) >= 32 -> Theta >= 3.174802; next size timed out
+FhEK_: pass-2 bounds [3.162278, 3.196558] (theta^3 = 32.662); no improvement from the cube
+FlO[O: pass-2 bounds [3.162278, 3.196558] (theta^3 = 32.662); no improvement from the cube
+FlgGg: pass-2 bounds [3.162278, 3.236068] (theta^3 = 33.889); alpha(G^3) >= 32 -> Theta >= 3.174802; next size timed out
+FhcYG: pass-2 bounds [3.000000, 3.064178] (theta^3 = 28.770); no improvement from the cube
+FhUk_: pass-2 bounds [3.162278, 3.196558] (theta^3 = 32.662); no improvement from the cube
+FzM]W: pass-2 bounds [2.000000, 2.109916] (theta^3 = 9.393); no improvement from the cube
+

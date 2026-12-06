@@ -1,0 +1,9 @@
+graphs on 1..7 vertices: 1252; Theta settled by the standard bounds: 1244; undetermined: 8
+   n=7 m=7 FhCKG: 3.162278 <= Theta <= 3.317667  degrees [2, 2, 2, 2, 2, 2, 2]
+   n=7 m=8 Fh_gg: 3.162278 <= Theta <= 3.236068  degrees [2, 2, 2, 2, 2, 3, 3]
+   n=7 m=8 FhEK_: 3.162278 <= Theta <= 3.196558  degrees [2, 2, 2, 2, 2, 3, 3]
+   n=7 m=9 FlO[O: 3.162278 <= Theta <= 3.196558  degrees [2, 2, 2, 3, 3, 3, 3]
+   n=7 m=9 FlgGg: 3.162278 <= Theta <= 3.236068  degrees [2, 2, 2, 3, 3, 3, 3]
+   n=7 m=9 FhcYG: 3.000000 <= Theta <= 3.064178  degrees [2, 2, 2, 3, 3, 3, 3]
+   n=7 m=10 FhUk_: 3.162278 <= Theta <= 3.196558  degrees [2, 3, 3, 3, 3, 3, 3]
+   n=7 m=14 FzM]W: 2.000000 <= Theta <= 2.109916  degrees [4, 4, 4, 4, 4, 4, 4]
