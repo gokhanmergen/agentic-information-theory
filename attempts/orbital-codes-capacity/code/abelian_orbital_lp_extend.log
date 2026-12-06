@@ -1,0 +1,11 @@
+(a) forced cutoffs
+  p=0.01 S=6 #blocks=142: LP=0.515581  J3/3=0.515581  diff=+0.00e+00
+  p=0.05 S=7 #blocks=270: LP=0.456944  J3/3=0.456944  diff=-5.55e-17
+(b) larger p (auto cutoff)
+  p=0.1 S=8 #blocks=1038: LP=0.377042  J3/3=0.377042  diff=+2.78e-16  C=0.53100  (47s)
+  p=0.12 S=9 #blocks=2062: LP=0.344877  J3/3=0.344877  diff=-5.55e-17  C=0.47064  (376s)
+(run stopped before p=0.15: S=10 needs >4000 block types)
+(c) control: forced S=4 near pure noise (LP must be able to differ from J3/3)
+  p=0.3 S=4: LP=0.109436  J3/3=0.101561  LP/(J3/3)=1.0775  C=0.11871
+  p=0.4 S=4: LP=0.028472  J3/3=0.025603  LP/(J3/3)=1.1121  C=0.02905
+  p=0.45 S=4: LP=0.007189  J3/3=0.006409  LP/(J3/3)=1.1217  C=0.00723
