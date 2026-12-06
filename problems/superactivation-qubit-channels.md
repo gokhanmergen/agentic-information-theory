@@ -45,6 +45,7 @@ However, the Smith–Yard construction requires PPT-entangled (bound entangled) 
   - *Certificates.* Ball-arithmetic certificates give $Q^{(1)}(D_p \otimes A_{1/2}^{\otimes k}) > 0$ for every $p \le 0.2035$ ($k=1$), $p \le 0.2215$ ($k=2$) and $p \le 0.225$ ($k=3$).
   - *Dichotomy.* Since $Q(N_1\otimes N_2) \ge \tfrac1k Q^{(1)}(N_1 \otimes N_2^{\otimes k})$, for every $p \le 0.225$ either $Q(D_p) > 0$, or the qubit pair $(D_p, A_{1/2})$ superactivates. The best published positivity threshold for $D_p$ alone is $0.2029161$ (arXiv:2609.39747v3, numerical). So a proof that $Q(D_p)=0$ at any $p \le 0.225$ would resolve this problem affirmatively.
   - See `attempts/superactivation-qubit-channels/2026-12-05-claude-opus-5-5-depolarizing-ad-dichotomy.md`.
+  - *Two-Pauli analogue.* For the two-Pauli channel $\mathcal N_p$ the same mechanism gives: for every $p \le 0.28$, either $Q(\mathcal N_p) > 0$ or $(\mathcal N_p, A_{1/2})$ superactivates. This rests on an interval certificate on $[0.262, 0.28]$ with $k = 3$; see `attempts/quantum-capacity-two-pauli/2026-12-05-claude-opus-5-5-side-channel-dichotomy.md`.
 - **Private-capacity superactivation (2026).** Zhu–Wang (arXiv:2609.10520) pair a four-level channel with the qubit 50% erasure channel. Uthirakalyani–Halder–Elkouss (arXiv:2609.20133) pair a two-qubit Pauli channel with an antidegradable channel or the 50% erasure channel. These are superactivations of $P$, not $Q$, and neither pair is qubit-to-qubit (the erasure channel has a 3-dimensional output).
 
 ## Formal statement and certificate

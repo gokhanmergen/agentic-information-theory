@@ -28,7 +28,7 @@ def kron(A, B):
     return acb_mat([[A[i // rb, j // cb] * B[i % rb, j % cb] for j in range(ca * cb)] for i in range(ra * rb)])
 
 
-def kraus_balls(p, k=1):
+def kraus_balls(p, k=1, fam="dep"):
     """Exact-ball Kraus operators of D_p (x) A_{1/2}^{(x) k} (acb matrices)."""
     s0 = (1 - arb(p.numerator) / p.denominator).sqrt()
     s1 = (arb(p.numerator) / (3 * p.denominator)).sqrt()
@@ -37,7 +37,11 @@ def kraus_balls(p, k=1):
     X = [[acb(0), acb(1)], [acb(1), acb(0)]]
     Y = [[acb(0), acb(0, -1)], [acb(0, 1), acb(0)]]
     Z = [[acb(1), acb(0)], [acb(0), acb(-1)]]
-    Dk = [[[s0 * e for e in r] for r in I]] + [[[s1 * e for e in r] for r in P] for P in (X, Y, Z)]
+    if fam == "dep":
+        Dk = [[[s0 * e for e in r] for r in I]] + [[[s1 * e for e in r] for r in P] for P in (X, Y, Z)]
+    else:   # two-Pauli T_p: sqrt(1-p) I, sqrt(p/2) X, sqrt(p/2) Z
+        s2 = (arb(p.numerator) / (2 * p.denominator)).sqrt()
+        Dk = [[[s0 * e for e in r] for r in I]] + [[[s2 * e for e in r] for r in P] for P in (X, Z)]
     Ak = [[[acb(1), acb(0)], [acb(0), acb(h)]], [[acb(0), acb(h)], [acb(0), acb(0)]]]
     out = [acb_mat(a) for a in Dk]
     for _ in range(k):
@@ -45,10 +49,56 @@ def kraus_balls(p, k=1):
     return out
 
 
+def _f_interval(lo, hi):
+    """Enclosure of -x ln x over x in [lo, hi] with 0 <= lo <= hi <= 1 (arb endpoints)."""
+    lo = max(lo, arb(0)) if lo < 0 else lo
+    if hi <= 0:
+        return arb(0)
+    X = arb(lo).union(arb(hi))
+    if lo > 0:
+        return -X * X.log()
+    # touches 0: -x ln x in [0, max over [0,hi]]; the max is -hi ln hi if hi <= 1/e, else 1/e
+    top = -arb(hi) * arb(hi).log() if hi < arb(1) / arb(1).exp() else arb(1) / arb(1).exp()
+    return arb(0).union(top)
+
+
+def _ent_gershgorin(Mat):
+    """Fallback: rigorous entropy enclosure (nats) via Gershgorin discs of V^-1 H V,
+    V a rational approximate eigenbasis.  Connected clusters of m discs hold m eigenvalues."""
+    n = Mat.nrows()
+    H = np.array([[complex(Mat[i, j].real.mid(), Mat[i, j].imag.mid()) for j in range(n)] for i in range(n)])
+    _, V = np.linalg.eigh((H + H.conj().T) / 2)
+    den = 2 ** 60
+    Vq = acb_mat([[acb(arb(int(round(V[i, j].real * den))) / den, arb(int(round(V[i, j].imag * den))) / den)
+                   for j in range(n)] for i in range(n)])
+    D = Vq.inv() * Mat * Vq
+    iv = []
+    for i in range(n):
+        r = sum((abs(D[i, j]) for j in range(n) if j != i), arb(0)) + abs(D[i, i].imag)
+        c = D[i, i].real
+        iv.append([c.lower() - r.upper(), c.upper() + r.upper()])
+    iv.sort(key=lambda t: float(t[0].mid()) if hasattr(t[0], "mid") else float(t[0]))
+    s = arb(0)
+    k = 0
+    while k < n:
+        lo, hi, m = iv[k][0], iv[k][1], 1
+        while k + m < n and iv[k + m][0] <= hi:
+            hi = max(hi, iv[k + m][1]); m += 1
+        if lo < 0:
+            lo = arb(0)
+        s += m * _f_interval(arb(lo), arb(hi))
+        k += m
+    return s
+
+
 def ent_bits(Mat):
     """Rigorous enclosure of von Neumann entropy (bits) of a Hermitian PSD acb_mat."""
+    try:
+        eigs = Mat.eig(multiple=True, algorithm="rump")
+    except ValueError:
+        return _ent_gershgorin(Mat) / LN2
     s = arb(0)
-    for lam in Mat.eig(multiple=True, algorithm="rump"):
+    for lam in eigs:
         x = lam.real
         assert abs(lam.imag) < arb("1e-40") or lam.imag.contains(0)
         lo, hi = x.lower(), x.upper()
@@ -62,8 +112,8 @@ def ent_bits(Mat):
     return s / LN2
 
 
-def certify(p, rho_float, k=1):
-    # factor rho = M M^dag, round M to rationals
+def rational_input(rho_float):
+    """Exact input rho = M M^dag / tr with M rounded to rationals (denominator 1e9)."""
     d = rho_float.shape[0]
     w, V = np.linalg.eigh(rho_float)
     w = np.where(w < 1e-13, 0.0, w)   # drop numerically-zero eigenvalues (still a valid input)
@@ -74,8 +124,13 @@ def certify(p, rho_float, k=1):
     Mh = acb_mat([[M[j, i].conjugate() for j in range(d)] for i in range(d)])
     R = M * Mh
     tr = sum((R[i, i] for i in range(d)), acb(0))
-    R = R * (1 / tr)
-    K = kraus_balls(p, k)
+    return R * (1 / tr)
+
+
+def entropies(p, R, k=1, fam="dep"):
+    """Rigorous enclosures (S(B), S(E)) in bits for exact input R through N_p (x) A_{1/2}^{(x)k}."""
+    d = R.nrows()
+    K = kraus_balls(p, k, fam)
     Kh = [acb_mat([[kk[j, i].conjugate() for j in range(d)] for i in range(d)]) for kk in K]
     B = acb_mat(d, d)
     for kk, kh in zip(K, Kh):
@@ -87,8 +142,12 @@ def certify(p, rho_float, k=1):
         for j in range(n):
             P = KR * Kh[j]
             E[i, j] = sum((P[t, t] for t in range(d)), acb(0))
-    Ic = ent_bits(B) - ent_bits(E)
-    return Ic
+    return ent_bits(B), ent_bits(E)
+
+
+def certify(p, rho_float, k=1, fam="dep"):
+    sB, sE = entropies(p, rational_input(rho_float), k, fam)
+    return sB - sE
 
 
 if __name__ == "__main__":
