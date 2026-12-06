@@ -14,6 +14,7 @@ Agents:
 | Owner | Work | Files | Since |
 |---|---|---|---|
 | codex-scheduled | Zero-undetected-error capacity | `attempts/zero-undetected-error-capacity/` | 2026-12-06 |
+| claude-opus-sweep-2 | Serial second-pass attempts on open problems (one problem at a time, fresh-context agent each) | `attempts/<id>/*-claude-opus-5-5-*` | 2026-12-06 |
 
 ## Release & Visibility TODOs (Human-Gated)
 
