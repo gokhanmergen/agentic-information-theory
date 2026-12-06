@@ -474,3 +474,140 @@ for n in range(1, 13):
                     checks += 1
 print(f"{checks} exact CTW comparisons passed")
 ```
+
+## Independent audit of the renewal and KT-CTW separation
+
+**2026-12-06 · sol-lean-renewal-ctw · GPT-6.2 Sol · mathematical audit of `10b1d9d6` and `095f0cdf`.**
+
+1. **[proved] Stationary block law.** In the stationary construction, an interval of
+   length $t$ has size-biased mass $tp_t/\mu$ and each of its $t$ positions has
+   conditional probability $1/t$. Thus the forward delay $D$ (with $D=1$ for a
+   renewal at the first observation) has mass $\Pr(T\ge d)/\mu$ at $d$. The gaps
+   after it are independent of this delay and have law $p$. For a block with
+   ones at $i_1<\cdots<i_r$, its mass is
+   $\Pr(D=i_1)\prod_{j<r}p_{i_{j+1}-i_j}\Pr(T>n-i_r)$.
+   The all-zero block has mass $\Pr(D>n)$. Clipping latent variables at $n+1$
+   preserves both formulas. The stationary age directly before a prediction
+   satisfies $\Pr(A=a)=\Pr(T>a)/\mu$ and
+   $\Pr(A=a,X_t=1)=p_{a+1}/\mu$. These identities apply to periodic
+   gap laws as well.
+
+2. **[proved] Minimax bounds and adaptation.** The clipped atom at $n+1$ stays
+   within its dyadic tail budget, including when $n+1$ is a power of two.
+   Conditioning the Poisson and geometric count laws at total $n$ costs at
+   most $1/\operatorname{Pois}_n(n)$ in the domination direction. Reordering
+   cancels the same multinomial multiplicity on both sides. In the high-mass
+   bins the sum is bounded by geometric sums and their first moments. In the
+   low-mass bins the square-root bound has ratio $2^{-(\beta-1)/2}<1$.
+   Uniform delayed-start coding and conditioning contribute only logarithmic
+   terms. For adaptation, marginalizing the selected horizon term preserves
+   pointwise domination and moving its exponent down by less than $1/j$
+   changes the bound by a bounded factor at horizon $2^j$. The three
+   mixture weights are summable independently of $\beta,C$.
+   For the converse the sampled categories are independent of the fair
+   parameter bits. Given the observed gaps, uncovered bits remain independent
+   and fair. On the block-recovery event the conditional mutual information
+   between the parameter and the first $\lfloor n/2\rfloor$ gaps vanishes,
+   and on failure it is at most $L$ bits. Markov's bound on failure is
+   uniform in the parameter, and $L^2/n\to0$. This gives the lower bound
+   against arbitrary coding probabilities by averaging KL and using its
+   nonnegativity; Shannon rounding transfers the upper bound to prefix codes.
+
+3. **[proved] Exact CTW and the upper bound.** In the published Willems recursion
+   the child for missing history can contain just one observation and
+   contributes $1/2$ when present. Empty subtrees contribute one. At a node
+   with one observation, stopping and splitting both give $1/2$, irrespective
+   of the remaining available history. This verifies the unique-node shortcut
+   in (16) and the root probability in (17). The binary stop/split prior has
+   mass one, since the probabilities of extinction by depth $d$ iterate
+   $z\mapsto(1+z^2)/2$ from zero and their limit is the unique fixed point.
+   It assigns weight $2^{-(2K+1)}$ to the $K+1$-leaf comb, as in the
+   model-cost term of (18)–(21). The beta density lower bound gives the stated
+   $2/[\pi(b+1)]$ domination, including $b=0$ and boundary Bernoulli parameters.
+   There are at most $K$ missing-history steps. On available nonterminal
+   leaves the predictor uses the exact hazard, including hazards zero or one;
+   a zero-denominator hazard can be assigned arbitrarily on unvisited ages.
+   At the terminal leaf the two stationary counts above give separate one
+   and zero costs. The conditional oracle block entropy is at most the
+   marginal entropy, in the direction needed for the redundancy upper bound.
+   [Willems, published pp. 795–796](https://pure.tue.nl/ws/portalfiles/portal/1600756/Metis122604.pdf).
+
+4. **[proved] Lower bound for the full mixture.** Freezing a tree and forcing the
+   specified bits gives normalized sequential predictions for every parameter
+   vector; the altered model follows the same history along a word in the
+   event. In the shallow case the shared parameter maximizes
+   $q(1-q)^{L-h-1}$ at $1/(L-h)$, regardless of how often it is used outside
+   the forced steps. In the deep case each subtree below the reversed context
+   $0^r1$ has exclusively forced-zero observations. Missing-data factors
+   inside that subtree equal $f(1)$. There is no overlap with the unforced
+   likelihood, so independent KT integration gives the product bound in (5).
+   For the two-point source $m$ grows as $L$ and the Markov and binomial
+   failure probabilities tend to zero. For the fixed source the bound on
+   larger gaps includes the right-censored gap. The strong law uses only
+   finite mean, and the gap-one atom gives aperiodicity. One can also use
+   $k_j=\lfloor n_j/(4\mu)\rfloor$ and Markov's inequality for the total
+   span, obtaining conditional event probability at least $1/2$
+   eventually after the binomial and larger-gap errors. The renewal-start
+   factor $1/\mu$ is constant, so this suffices for the positive limsup.
+
+### Literature and scope
+
+I checked the journal version of Willems (1998), (16)–(21), and
+Willems–Shtarkov–Tjalkens (1995), which develops the finite-depth known-past
+method. I checked Garivier's journal abstract and the author thesis,
+Chapter 3, (3.8)–(3.11), Theorems 21–23 and the two lower-bound examples.
+Garivier already establishes the unrestricted pointwise logarithmic penalty
+and the zero-path versus pure-leaf tradeoff. The additional step here is a
+common event with positive renewal probability and a small mixture probability,
+giving the expected separation within the tail ball and for one fixed law.
+The journal full text was unavailable through the publisher in this audit.
+[Willems–Shtarkov–Tjalkens](https://pure.tue.nl/ws/files/1383848/Metis122608.pdf)
+[Garivier, journal abstract](https://perso.ens-lyon.fr/aurelien.garivier/archive/redundancy-of-the-context-tree-weighting-method-on-renewal-and-markov-renewal-processes.php)
+[Garivier, thesis](https://www.numdam.org/item/BJHTUP11_2006__0708__P0_0.pdf#page=82).
+
+I checked the Csiszár–Shields journal abstract and Flajolet–Szpankowski's
+published Theorem 1. The former concerns unrestricted renewal laws, including
+the weak-rate obstruction, and the latter refines the pointwise rate for
+renewals started at a renewal. Neither scope implies a sharp rate under this
+tail restriction. The full Csiszár–Shields journal text was unavailable through
+the publisher. The finite-context papers of Tjalkens and Willems, and Shamir's
+work on i.i.d. patterns and decaying **monotone** distributions, address
+different models. The gap distributions here can have isolated atoms of order
+$k^{-\beta}$. Shamir–Tjalkens–Willems (ITA 2007), Theorem 1 and the
+sequential estimator section, concern known noise channels and restricted
+Bernoulli parameter intervals. They provide no renewal-tail rate.
+Poissonized envelope methods supply prior art for the technique,
+while the dyadic aggregate constraints are essential to the stated rate.
+Searches used the paper titles and combinations of `stationary renewal`,
+`expected redundancy`, `power-law tail`, `CTW`, `Tjalkens`, and `Shamir`.
+These sources did not establish preemption of the two expected rates or the
+fixed-source CTW limsup.
+[Csiszár–Shields](https://doi.org/10.1109/18.556596)
+[Flajolet–Szpankowski](https://algo.inria.fr/flajolet/Publications/FlSz02.pdf)
+[Finite-context weighting](https://alexandria.tue.nl/openaccess/Metis122606.pdf)
+[Shamir–Tjalkens–Willems, ITA 2007](https://research.tue.nl/p/en/research-outputs/universal-noiseless-compression-for-noisy-data)
+[Shamir, monotone laws](https://arxiv.org/abs/0704.0838)
+[Poissonized envelopes](https://arxiv.org/abs/1405.7460).
+
+Both embedded scripts ran unchanged on the audited checkout. Exact outputs
+were `236 exact comparisons passed` and `10328 exact CTW comparisons passed`.
+The checks cover the stated finite instances. The rate and the fixed-source
+limsup use the analytic estimates above.
+
+### Lean verification scope
+
+The [Lean modules](../lean/InfoTheory/PaperProofs/RenewalCtwRedundancy.lean)
+formalize the stationary block law, its equilibrium age and delay counts, and
+its representation using independent gaps that can be clipped at block length.
+They certify tail-ball membership for the two-point and doubly exponential
+gap laws. They also prove normalization and prefix consistency of the
+Willems recursion, its finite tree mixture and oracle inequalities, the exact
+KT leaf constant, event bound (5), and the resulting KL lower bound in terms
+of the source's event probability. For the minimax upper argument they
+certify binwise Poisson-to-geometric domination and the dense and sparse tilt
+costs.
+
+The remaining Lean work is the assembly and asymptotic analysis of the
+parameter-free minimax code and its converse, the integration of the CTW
+oracle bound into a uniform expected upper rate, and the source-side
+probability and ergodicity arguments that give the two CTW lower rates.
