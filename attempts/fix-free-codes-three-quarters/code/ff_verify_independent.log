@@ -1,0 +1,27 @@
+L=4: profiles=14  greedy-verified=14  greedy-failed=0
+L=4: randomized restarts rescued 0 of 0; total verified 14 / 14
+L=5: profiles=74  greedy-verified=74  greedy-failed=0
+L=5: randomized restarts rescued 0 of 0; total verified 74 / 74
+L=6: profiles=598  greedy-verified=598  greedy-failed=0
+L=6: randomized restarts rescued 0 of 0; total verified 598 / 598
+L=7: profiles=7658  greedy-verified=7658  greedy-failed=0
+L=7: randomized restarts rescued 0 of 0; total verified 7658 / 7658
+L=8: profiles=161046  greedy-verified=161033  greedy-failed=13
+  UNRESOLVED profile: 0 0 1 6 1 0 0 56
+L=8: randomized restarts rescued 12 of 13; total verified 161045 / 161046
+L=9: profiles=5724394  greedy-verified=5724187  greedy-failed=207
+  UNRESOLVED profile: 0 0 1 1 9 5 0 0 104
+  UNRESOLVED profile: 0 0 1 6 1 0 0 55 2
+  UNRESOLVED profile: 0 0 3 0 3 0 0 0 144
+  UNRESOLVED profile: 0 0 3 0 3 0 1 0 140
+  UNRESOLVED profile: 0 0 3 0 3 0 2 0 136
+  UNRESOLVED profile: 0 0 3 0 3 1 0 0 136
+  UNRESOLVED profile: 0 0 3 0 3 2 0 0 128
+  UNRESOLVED profile: 0 0 3 0 3 3 0 0 120
+  UNRESOLVED profile: 0 0 3 0 4 0 0 63 2
+  UNRESOLVED profile: 0 0 3 2 0 1 0 0 120
+  UNRESOLVED profile: 0 0 3 2 0 1 1 0 116
+  UNRESOLVED profile: 0 0 3 2 0 2 0 0 112
+  UNRESOLVED profile: 0 0 3 2 0 2 1 0 108
+  UNRESOLVED profile: 0 0 3 2 0 2 2 0 104
+L=9: randomized restarts rescued 193 of 207; total verified 5724380 / 5724394

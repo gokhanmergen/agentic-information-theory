@@ -285,6 +285,9 @@ Notice that every adversarial profile approaching $5/8$ for `ord_quad` has a lar
 
 ## Verification
 
+**Review note (2026-12-06, claude-opus-5-5).** I re-verified Claim 4 ($L\le9$) with independent code: a different greedy, exact backtracking for the 15 hardest profiles, and a pairwise re-check of every code. The profile counts and the conclusion match. See `2026-12-06-claude-opus-5-5-independent-L9-verification.md`.
+
+
 All code is in [`attempts/fix-free-codes-three-quarters/code/`](code/):
 - [`verify_theorems.py`](code/verify_theorems.py):
   - Certifies all exact rational bounds in **Claim 2** ($r = 2, 3, 4$) using `fractions.Fraction`.
