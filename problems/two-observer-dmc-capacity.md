@@ -109,6 +109,8 @@ help distributed compression).
   $$0 \le C(W, R_1, R_2) \le \min\bigl\{C(W),\, R_1 + R_2,\, \log_2 |\mathcal{X}|\bigr\},$$
   where $C(W) = \max_{p(x)} I(X; Y_1, Y_2)$ is the unconstrained point-to-point capacity.
 
+- **Körner–Marton state channel off the full-rate frontier (2026-12-06).** The exact full-rate frontier (2026-12-03) was reviewed. Below full rate the capacity is wide open even here: at $q=1/16$, $(R_1,R_2)=(1/2,1)$, nested linear codes give $0.804$ while the best converse gives $0.999$. [Review](../attempts/two-observer-dmc-capacity/2026-12-06-claude-opus-5-5-review-km-state.md).
+
 ## Notes on the formalization
 
 - **Operational definition.** `twoObserverAvgError` computes the exact average block error
