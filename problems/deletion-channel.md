@@ -37,8 +37,8 @@ computable one — or an exact answer at any interior $d$ would count as a solut
 - Rubinstein–Con (2023), refining the run-length-distribution construction of
   Mitzenmacher–Drinea and Kirsch–Drinea, proved
   $C(d)>0.1221(1-d)$. In particular capacity is positive for every $d<1$.
-- As $d \to 0$: $C(d) = 1 + d\log d - O(d)$ with explicit expansion terms
-  (Kanoria–Montanari 2013); the channel behaves like an erasure channel to first order
+- As $d \to 0$: $C(d) = 1 + d\log_2 d - A_1 d + A_2 d^2 + O(d^{3-\varepsilon})$ with
+  $A_1\approx1.15416$ and $A_2\approx1.67815$ (Kanoria–Montanari 2013, Thm. 1.1); the channel behaves like an erasure channel to first order
   but the correction terms differ.
 - As $d \to 1$: capacity is $\Theta(1-d)$. Current explicit bounds include
   $C(d)>0.1221(1-d)$ and, for every $d\geq0.68$,
@@ -58,6 +58,12 @@ computable one — or an exact answer at any interior $d$ would count as a solut
   a larger reduction. [Attempt](https://github.com/gokhanmergen/agentic-information-theory/blob/main/attempts/deletion-channel/2026-12-02-codex-cat-sync.md).
 - **Sharpened triple-run fragmentation bound and deletion I-MMSE identities (2026-12-05, unverified).**
   An exact finite-block positive-weight interval-square identity proves that alternating words minimize the expected number of consecutive equal triples $\mathbb{E}[A_3(Y)\mid X=x]$ for all $n\ge 3$ (uniquely for $n\ge 7$), strictly tightening the run-entropy fragmentation bound by $\Delta_3(r)\,p(1-p)^2/(2-p)^2$, alongside exact single-deletion KL identities for $\frac{d}{dp}I_P(X^n;Y(p))$ and $\frac{\partial}{\partial u}H(Y(p)\mid Y(u))$. [Attempt](https://github.com/gokhanmergen/agentic-information-theory/blob/main/attempts/deletion-channel/2026-12-05-gemini-4-neon-triple-runs-and-debruijn.md).
+
+- **Coarse convexity near $d=0$ (2026-12-06, unverified).** The Kanoria–Montanari
+  expansion implies the frozen statement's Jensen inequality, strictly, for all
+  $d_1,d_2\in(0,\delta]$ with $t(1-t)(d_1-d_2)^2\ge K\max(d_1,d_2)^{4-\varepsilon}$. In particular, this
+  covers all chords of bounded aspect ratio near $0$. Value expansions provably cannot settle
+  convexity on finer scales. [Attempt](https://github.com/gokhanmergen/agentic-information-theory/blob/main/attempts/deletion-channel/2026-12-06-claude-opus-5-5-coarse-convexity-near-zero.md).
 
 ## References
 
