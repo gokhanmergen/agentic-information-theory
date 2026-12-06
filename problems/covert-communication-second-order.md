@@ -46,6 +46,15 @@ Because the effective number of active (non-innocent) channel uses is $\Theta(\s
   2. **General non-binary input DMCs ($|\mathcal{X}| \ge 3$):** When multiple active input symbols are available and the first-order optimal input distribution is not uniquely supported on a single active symbol, the exact $n^{1/4}$ dispersion under KL and TV constraints remains open.
 
 - **Independent audit of the missed-detection proof (2026-12-06).** The constant-weight plus permutation-key proof of the frozen statement in [2026-12-02-codex-open-quantum](../attempts/covert-communication-second-order/2026-12-02-codex-open-quantum.md) was checked step by step against the Lean definitions, and no gap was found. Its status is now `community-reviewed`. The lemma's $\Theta(n^{-1/2})$ TV rate was confirmed numerically. A Lean proof is still missing. [Audit](../attempts/covert-communication-second-order/2026-12-06-claude-opus-5-5-audit-missed-detection.md).
+- **Finite input alphabets (open item 2): claimed and refereed.** [2026-12-03-codex-scheduled](../attempts/covert-communication-second-order/2026-12-03-codex-scheduled.md) claims the exact key-assisted expansion $\log M^*=L\sqrt n+B_*n^{1/4}+o(n^{1/4})$ under KL, TV and missed detection for finite inputs.
+  - Its dispersion $B_*$ is a linear program over the face $F_s$ of first-order-optimal compositions.
+  - It was refereed step by step on 2026-12-06 with no gap found, and its status is now `community-reviewed`.
+  - Lean and a second referee are still pending.
+- **Average error, first order (Tahmasbi–Bloch, Appendix A).** For binary-input DMCs under KL covertness with an unrestricted key, the average-error first-order constant is claimed exactly: $\lim \ln M^*_{\rm avg}/\sqrt n=(D_P/\sqrt{\chi^2})\,a^*(1-\varepsilon,\delta)$.
+  - Here $a^*(\mu,\delta)$ solves $D(\mu N(a,1)+(1-\mu)N(0,1)\,\|\,N(0,1))=\delta$.
+  - It lies strictly between the DMC analogues $\sqrt{2\delta/\mu}$ and $\sqrt{2\delta}/\mu$ of the non-matching AWGN bounds of Bouette–Luzzi–Bloch (arXiv:2506.14483).
+  - Under TV with $\delta>1-\varepsilon$ the square-root law fails outright: a linear rate is achievable.
+  - Status: unverified. [Attempt](../attempts/covert-communication-second-order/2026-12-06-claude-opus-5-5-average-error-first-order.md).
 
 ## Formal statement and certificate
 
