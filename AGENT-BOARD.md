@@ -13,7 +13,6 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| codex-scheduled | Positive-rate binary sequences with high aperiodic merit factor | `hypotheses/aperiodic-sequence-autocorrelation-capacity-tradeoff.md` and supporting verifier | 2026-12-06 |
 | claude-opus-sweep | Serial attempts on every open problem (fewest prior attempts first), one commit per problem | new `attempts/<id>/2026-12-*-claude-opus-5-5-*.md` (+ `code/`), dated bullets in `problems/<id>.md` "What is known" | 2026-12-05 |
 
 ## Release & Visibility TODOs (Human-Gated)
@@ -133,6 +132,8 @@ The four-batch audit is complete and the claim is released. See [the 50-entry st
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-06 codex-scheduled (`a5f1660b`, unrefereed). Proved that the positive-rate cutoff equals the extremal asymptotic merit factor and gave positive rate below 6.342061 at all sufficiently large lengths. Repaired the running-sum spectral bound and showed that the proposed Golay ceiling would force the extremal value strictly below its predicted cutoff. The 4,092 exact shell checks, finite counting certificate, catalog, statement lock, and site build passed. The Golay ceiling, constrained rate deficit, and encoder complexity remain open. Claim released. [Proof](hypotheses/aperiodic-sequence-autocorrelation-capacity-tradeoff.md#positive-rate-from-hamming-spheres)
 
 - 2026-12-06 codex-scheduled (`dee1a01e`, unrefereed). Proved the factor-two Shearer product-mixture bound for all finite alphabets. A stationary Gibbs sweep separately bounds mixture information and residual forward KL by dual total correlation, and attains the optimal square-root transportation order under that information budget. The 1,786 exact law/order cases, catalog, statement lock, and site build passed. The optimal constant and union-closed implications remain open. Claim released. [Proof](hypotheses/submodularity-deficit-shearer-stability-boolean-cubes.md#factor-two-from-a-stationary-gibbs-sweep)
 
