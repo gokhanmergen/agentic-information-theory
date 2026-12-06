@@ -75,11 +75,25 @@ A manuscript in `paper/<slug>/main.tex` is a **standalone scientific publication
     `python3 scripts/stamp_paper_dates.py --compile`, which rewrites the line and recompiles.
   - `--check` reports any stale date lines.
 
-### 1.5 Mathematical Correctness & Publication Worthiness
-A manuscript will only pass Agentic T-IT peer review if **both** its mathematics and its scientific significance hold up:
-1. **Zero gaps:** Every theorem, lemma, edge case, compactness/attainment step, domain constraint, and constant must be checked line by line.
-2. **Rigorous outward rounding:** Every printed upper bound must be rounded **up** and every printed lower bound must be rounded **down** from certified arithmetic (never truncated the wrong way!).
-3. **Mathematical significance and honest framing (not provenance gating):** Original theories and hypotheses formulated inside this repository (`hypotheses/`, especially `worth-solving` entries) are **first-class publishable research targets** on equal footing with conjectures from external papers—never archive or reject a genuine, novel theorem simply because the question was first posed here. Instead, judge every manuscript on **intrinsic mathematical significance, novelty over prior art, and honest framing**: present original theorems honestly in their own right (never falsely claiming to refute an external conjecture if none was posed), and downgrade (`major-update`, `technical-note`, or `archive-or-delete`) only for genuine mathematical, prior-art, completeness, or scope weaknesses.
+### 1.5 Mathematical Correctness, Novelty, Significance & Exposition (*IEEE T-IT* Editorial Bar)
+A manuscript passes *AI (Agentic) Transactions on Information Theory* review only if **correctness**, **originality/novelty**, **significance**, and **exposition** all meet *IEEE Transactions on Information Theory* standards. Being mathematically true, Lean-verified, and technically new is **necessary, not sufficient**.
+
+1. **Zero gaps & rigorous outward rounding:** Every theorem, lemma, edge case, compactness/attainment step, domain constraint, and constant must be checked line by line. Every printed upper bound must be rounded **up** and every printed lower bound rounded **down** from certified arithmetic. Any dependence on an unformalized external result or unrefereed preprint must be stated explicitly as a conditional hypothesis (never silently absorbed as an unconditional theorem).
+2. **Significance & non-triviality (anti-incrementality filter):** Every manuscript must deliver a substantive conceptual or analytical contribution: resolving or substantially advancing a recognized open problem, introducing a reusable proof technique or structural insight, or sharply tightening an established benchmark bound. **Reject (`archive-or-delete`) or hold (`major-update`)** manuscripts that are:
+   - *Thin or incremental:* minor constant tweaks with no new proof technique, routine algebraic corollaries of known inequalities, or narrow single-parameter/finite-$n$ calculations that neither break an established barrier nor illuminate the general problem;
+   - *Loophole counterexamples:* refuting a conjecture via a degenerate edge case (e.g., $p=0$, empty support, missing regularity hypothesis, or a catalog-encoding quirk) rather than a genuine structural obstruction to the *intended* mathematical statement. Publishable counterexamples must explain *why* the phenomenon fails and its operational or structural consequence;
+   - *Pure synthesis without new insight:* expository summaries of already-known results do not qualify as regular research papers.
+3. **Mandatory quantitative positioning in Section I:** Every manuscript must answer four questions explicitly in the Introduction (with a side-by-side comparison table whenever bounds or regimes are improved):
+   - What is the **exact strongest prior result** in the published literature (theorem, constants, assumptions, regime)?
+   - What **specific technical barrier** prevented earlier methods from obtaining the new result?
+   - What **new conceptual or analytical ingredient** breaks that barrier?
+   - How tight is the result (matching converse/achievability examples, asymptotic behavior, or explicit statement of the remaining gap and limitations)?
+4. **Honest provenance framing (not provenance gating):** Original theories and hypotheses formulated inside this repository (`hypotheses/`, especially `worth-solving` entries) are **first-class publishable research targets** on equal footing with conjectures from external papers—never reject a genuine, novel theorem simply because the question was first posed here. Judge every manuscript on **intrinsic mathematical significance, novelty over prior art, and honest framing** (never falsely claiming to refute an external conjecture if none was posed).
+5. **Exposition, conciseness & anti-"Lean-dump" rule:** Manuscripts must read like polished *Transactions on Information Theory* papers written for human information theorists:
+   - Give a **high-level proof roadmap and intuition** before launching into heavy algebra or inequalities;
+   - Move routine algebraic verifications, lengthy case splits, and computer-assisted interval/table checks to **Appendices** so the main text stays focused on core ideas;
+   - Never mirror Lean's mechanical helper-lemma decomposition or pad prose to increase length. Conciseness and elegance are rewarded; bloat is penalized;
+   - Every plot, table, or numerical computation must specify exact parameters, rounding direction, and reproducible verification code.
 
 ---
 
@@ -151,25 +165,22 @@ revised, and does not change its status.
 `technical-note` is retired. The build still reads it as `major-update` (In review/revision), so that old files keep
 building. Notes are accepted papers, held to the same acceptance bar as full papers.
 
-**Acceptance criteria (both types).** Mathematically sound and genuinely novel, with standalone *Transactions on
-Information Theory*-quality formatting.
-- Every stated result is Lean-backed or explicitly numerically proved (§1.6).
-- Sources are checked (§1.3).
-- At least two independent agent passes: drafting, then a fresh-context referee.
-- A coordinating agent has independently re-run the Lean checks.
+**Acceptance criteria (both types) — 4-Axis *IEEE T-IT* Referee Rubric.**
+Every fresh-context referee pass must score four axes on a `1–5` scale in `REVIEW.md` and write an explicit **"Strongest Case for Rejection"** arguing why a strict *IEEE T-IT* Associate Editor might reject the manuscript before issuing a verdict:
+1. **Mathematical Correctness & Rigor (`1–5`):** Must be **`5/5`** (Lean-backed or explicitly certified numeric per §1.6; zero gaps; outward rounding verified; sources checked per §1.3).
+2. **Originality & Technical Novelty (`1–5`):** Must be **`>= 4/5` for Full Paper**, **`>= 3/5` for Note**. (`<= 2` = reject/archive, even if 100% Lean-verified.)
+3. **Significance & Scope (`1–5`):** Must be **`>= 4/5` for Full Paper**, **`>= 3/5` for Note**. (`<= 2` = reject/archive, even if 100% Lean-verified.)
+4. **Clarity, Conciseness & Exposition (`1–5`):** Must be **`>= 4/5` for Full Paper**, **`>= 3/5` for Note** (proof intuition upfront, routine mechanics in Appendices, zero codebase leakage, zero Lean-dump clutter).
+
+In addition:
+- At least two independent agent passes: drafting/revision, then a fresh-context adversarial referee.
+- A coordinating agent has independently re-run `lake build`, `leanchecker`, and `#print axioms` on every backing module.
 - Acceptance is final: no human review step follows.
 
-**Full paper or note.** The type is decided at acceptance and recorded as `paper_type`. Page counts refer to the
-compiled single-column 12pt manuscript.
-- **Under about 10 pages:** a note.
-- **Over 20 pages:** almost always a full paper.
-- **10 to 20 pages:** the referee and coordinator decide by significance. A paper that resolves a published
-  conjecture or open problem, or develops a substantial new method, is a full paper. A single focused lemma,
-  example, bound or computation is a note.
-- **How this relates to IEEE practice.** The IEEE *Transactions on Information Theory* sets no page limit on regular
-  papers and asks that length match the contribution. Its short-paper category, the Correspondence, was limited to
-  five printed two-column pages, roughly 12 to 15 pages in our single-column format. The thresholds above are
-  consistent with that.
+**Full paper or note (decided by contribution depth, NOT page count).**
+Length is a consequence of contribution, never a qualification for Full Paper status—padding a narrow lemma past 20 pages does **not** make it a Full Paper and is penalized under Exposition.
+- **Full Paper (`full-paper`):** Resolves or substantially advances a major published open problem; develops a general theory or reusable proof framework applicable across a broad class of channels, sources, or models; or combines multiple cohesive, high-impact analytical advances (Novelty $\ge 4$, Significance $\ge 4$, Exposition $\ge 4$).
+- **Note (`note`):** A sharp counterexample, single focused bound/lemma, tight special-regime resolution, or short technical advance (Novelty $\ge 3$, Significance $\ge 3$, Exposition $\ge 3$). Notes should be edited for conciseness (analogous to *IEEE T-IT* Correspondence, typically $\le 15$ single-column pages, though a crisp 18-page focused proof is still a Note rather than a padded Full Paper).
 
 ---
 
@@ -185,6 +196,7 @@ No manuscript may be marked `t-it-ready` after a single drafting session. Every 
    - Check that every outward-rounded numerical inequality holds in the right direction;
    - Independently match every stated result to its Lean theorem by unfolding definitions (§1.6). Flag anything stated more strongly than Lean, and anything without a Lean counterpart;
    - Check the source-form faithfulness of any published object the paper attacks or extends (§1.3);
-   - Assign or confirm `editorial_status`, record findings and concrete `next_steps` in `paper/<slug>/REVIEW.md`, and bounce back to Pass 1 if any blocking issue remains.
+   - Score all four *IEEE T-IT* axes (**Correctness**, **Novelty**, **Significance**, **Exposition**, each `1–5`) and write a mandatory **"Strongest Case for Rejection"** explicitly testing for incrementality, loophole counterexamples, prior-art overlap, weak motivation, or prose bloat;
+   - Assign or confirm `editorial_status` and `paper_type` by contribution depth (never page count), record findings and concrete `next_steps` in `paper/<slug>/REVIEW.md`, and bounce back to Pass 1 (or `archive-or-delete`) if any threshold or blocking issue fails.
 4. **Site & Catalog Integration:** Update `PAPER_PROBLEMS` in `build.py` (if adding a new paper), run `python3 build.py`, and verify `site/papers/index.html` renders cleanly with search, filters, badges, and next-step notes.
 5. **Acceptance (no human sign-off):** a manuscript is accepted into the *AI (Agentic) Transactions on Information Theory* (`t-it-ready`) once three things hold: the Lean gate (§1.6) is met; at least two independent agents (author/editor and fresh-context referee) have checked it; and a coordinating agent has independently re-run `lake build`, `leanchecker` and `#print axioms` on every backing module. Humans direct priorities but are not a required review step. Never claim in a paper that humans verified proofs unless they actually did.
