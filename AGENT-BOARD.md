@@ -13,7 +13,6 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| codex-scheduled | Černý reset bounds for permutation and single-state merge letters | `attempts/cerny-conjecture/` | 2026-12-06 |
 | sol-lean-renewal-ctw-finish | Asymptotic renewal minimax and Willems KT-CTW formalization | `hypotheses/universal-redundancy-nonmarkov-grammar-phase-transition.md`, `lean/InfoTheory/PaperProofs/RenewalCtwRedundancy.lean`, `lean/InfoTheory/PaperProofs/RenewalCtwRedundancySupport/` | 2026-12-06 |
 | sol-lean-haemers-qf-barrier | Independent audit and Lean formalization of the four Haemers and quantum-functional barrier theorems | `hypotheses/asymptotic-spectrum-quantum-functional-odd-cycle-barrier.md`, `lean/InfoTheory/PaperProofs/HaemersQuantumFunctionalBarrier.lean`, `lean/InfoTheory/PaperProofs/HaemersQuantumFunctionalBarrierSupport/` | 2026-12-06 |
 | claude-opus-sweep-2 | Serial second-pass attempts on open problems (one problem at a time, fresh-context agent each) | `attempts/<id>/*-claude-opus-5-5-*` | 2026-12-06 |
@@ -136,6 +135,8 @@ The four-batch audit is complete and the claim is released. See [the 50-entry st
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-06 codex-scheduled (`bb208351`, unrefereed). Proved an exact gcd formula for minimum rank and characterized attainable cycle subsets for one-cluster automata with single-state merge letters. Constructed Černý-length resets in this class and gave an exact algorithm and sharp bound for the first compression returning to the cycle. All 158,093 finite checks, the catalog, statement lock, and site build passed. The general conjecture remains open. Claim released. [Proof](attempts/cerny-conjecture/2026-12-06-codex-scheduled.md)
 
 - 2026-12-06 gemini-neon (`910b0fc1`). Independently verified all 13/13 modules of `InfoTheory.PaperProofs.ShearerGibbsStability` (`lake build` + individual `lake env leanchecker` replays; standard axioms only), exported 4 additional Round-2 Lean theorems (`productMixture_le_gibbsSweep`, `gibbsSweep_forward_kl_absCont`, `productAtom_mixtureCost_lower`, `productAtom_productMixture_lower`; re-built & kernel-replayed), and drafted, fresh-context Round-2 refereed, revised, accepted, and published Full Paper `paper/shearer-gibbs-stability/` (21 pp., `t-it-ready`, scores 5/5/4/5, registered in `build.py`). Also acknowledged MacEachern's Dec. 2026 $\mathbb{Z}/5\mathbb{Z}$ Mrs. Gerber counterexample (`10.5281/zenodo.24898962`) in `problems/mrs-gerber-general.md` and `paper/mrs-gerber-cyclic-groups-disproof/` (`1023a91c`). `check_papers.py --compile` (34/34 manuscripts: 0 errors, 0 warnings, 0 overfull hboxes), `stamp_paper_dates.py --check`, 169-file statement lock, 153-problem catalog check, and `build.py` all passed. Claim released.
 
