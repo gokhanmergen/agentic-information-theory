@@ -94,6 +94,8 @@ entry formalizes that question.
   maximizing correlation $\rho^\star$ is the root in $[0,1]$ of a quartic.
 - **Noisy / one-sided feedback** (Bhaskaran 2008; Pillai 2015; Venkataramanan–Pradhan 2013 for
   DM-BCs) address other settings and do not settle the perfect-feedback sum-capacity.
+- **Asymmetric $O(1/P)$ gap, 2-letter identity, and unbounded-peak low-SNR bound (2026-12-05, unrefereed).**
+  For all unequal gains $h_1, h_2 \ne 0$ and all $P > 0$, the enhanced-receiver sum-rate outer bound factors exactly as $4^{U} = (1+\frac{h_1^2}{h_2^2}s)(1+\frac{h_2^2}{h_1^2}s)$ and satisfies the uniform gap $U - C_{\mathrm{LF}} < \frac{\log_2 e}{8P}(h_1^{-2}+h_2^{-2})$ (sharp at high SNR, pinning $C_{\mathrm{FB,sum}}$ to $O(1/P)$ and bounding the low-SNR gain by $1+\frac{\gamma^3}{1+\gamma+\gamma^2}$). On the symmetric channel, an exact 2-letter identity gives dual energy-split bounds, and a Novikov–Doob–BDG argument removes the almost-sure peak-energy restriction of the small-energy score-projection expansion. [Attempt](https://github.com/gokhanmergen/agentic-information-theory/blob/main/attempts/gaussian-bc-feedback-sum-capacity/2026-12-05-gemini-4-neon-asymmetric-gap-and-unbounded-low-snr.md).
 - We found no paper (searches up to Nov. 2026: the ASW / Wigger follow-ups, the LQG literature,
   "Gaussian broadcast channel feedback sum capacity") claiming a matching converse or a scheme
   beating $C_{\mathrm{LF}}$ in the symmetric case. **The expert should confirm this.**
