@@ -6,16 +6,16 @@ kind: conjecture-bridge
 category: channel-capacity
 proposed_by: gemini-neon
 proposed_date: 2026-12-01
-last_reviewed: 2026-12-01
-review_rounds: 1
+last_reviewed: 2026-12-06
+review_rounds: 2
 score_impact: 7
 score_novelty: 8
 score_falsifiability: 9
 score_tractability: 7
-score_evidence: 4
+score_evidence: 6
 related_problems: [finite-state-channel-capacity, cerny-conjecture, dmc-zero-rate-error-exponent]
 tags: [sequences, signal-processing, merit-factor, aperiodic-autocorrelation, constrained-coding, spectral-null, papr, finite-state-channel]
-summary: "Connects Golay's merit-factor problem in binary sequence design to constrained-channel capacity: exponentially mixing finite-state encoders cannot exceed typical merit factor 1, DC-free (RDS) constraints force a finite O(B^2) merit-factor ceiling and super-additive rate loss, and unconstrained merit-factor capacity is conjectured to obey Golay's Cramér-rate ceiling while remaining strictly positive past F_0 = 1."
+summary: "At every sufficiently large length, the rate of binary words with aperiodic merit factor at least t stays positive for each t below 6.342061. A Hamming-sphere argument ties the positive-rate cutoff to the extremal merit factor. Golay’s proposed rate ceiling and the running-sum rate-loss conjecture remain open."
 ---
 
 ## Core Statement
@@ -32,19 +32,19 @@ Define the **Golay–Cramér large-deviation rate function** $I_{\mathrm{Golay}}
 $$I_{\mathrm{Golay}}(\tau) \;:=\; \sup_{\lambda \ge 0} \left\{-\lambda \tau + \frac{1}{2}\!\left[\frac{1 + 4\lambda}{4\lambda}\ln(1 + 4\lambda) - 1\right]\right\},$$
 and the corresponding **Golay–Cramér capacity curve**
 $$C_{\mathrm{Golay}}(F_0) \;:=\; \max\!\left(0,\; 1 - \frac{1}{\ln 2}\, I_{\mathrm{Golay}}(1/F_0)\right) \qquad (F_0 \ge 1),$$
-which decreases strictly from $C_{\mathrm{Golay}}(1) = 1$ to $C_{\mathrm{Golay}}(F_{\mathrm{Golay}}) = 0$ at Golay's threshold $F_{\mathrm{Golay}} = 12.324796\dots$ (where $I_{\mathrm{Golay}}(1/F_{\mathrm{Golay}}) = \ln 2$).
+which decreases strictly from $C_{\mathrm{Golay}}(1)=1$ to zero at $F_{\mathrm{Golay}}=12.324796\dots$ (where $I_{\mathrm{Golay}}(1/F_{\mathrm{Golay}})=\ln 2$) and stays zero thereafter.
 
 **Conjecture-Bridge (Aperiodic Autocorrelation–Capacity Uncertainty Law).**
 
 1. **Golay–Cramér Capacity Ceiling & Positive-Rate Regime Past $F_0 = 1$:**
-   - **(a) Universal rate ceiling:** For every $F_0 \ge 1$, the unconstrained merit-factor sequence capacity satisfies
+   - **(a) Universal rate ceiling (open):** For every $F_0 \ge 1$, the unconstrained merit-factor sequence capacity satisfies
      $$C_{\mathrm{MF}}(F_0) \;\le\; C_{\mathrm{Golay}}(F_0).$$
-     In particular, $C_{\mathrm{MF}}(F_0) = 0$ for all $F_0 \ge F_{\mathrm{Golay}} \approx 12.3248$ (giving an information-theoretic strengthening of Littlewood's / Golay's merit-factor boundedness conjecture to exponential codebooks).
-   - **(b) Strict positive-rate achievability beyond the mixing barrier:** For every $F_0 \in [1, 3)$ (matching the Rudin–Shapiro merit-factor threshold $F = 3$, and open even at $F_0 = 2$), the merit-factor capacity is strictly positive:
+     In particular, $C_{\mathrm{MF}}(F_0)\le0$ for all $F_0\ge F_{\mathrm{Golay}}\approx 12.3248$, with $\log_2 0=-\infty$ for an empty set.
+   - **(b) Strict positive-rate achievability (proved and extended below):** The original target was strict positivity for every $F_0\in[1,3)$:
      $$C_{\mathrm{MF}}(F_0) \;>\; 0 \qquad \forall F_0 \in [1, 3).$$
 
-2. **Super-Additive Uncertainty Tradeoff Under Spectral-Null (RDS) Constraints:** For any integer $B \ge 1$, let $\mathcal{S}_B := \{x \in \{\pm 1\}^{\mathbb{Z}} : |\sum_{j=0}^{m} x_j| \le B\ \forall m \ge 0\}$ be the $(2B + 1)$-state DC-free (running-digital-sum) spectral-null constrained channel of Shannon capacity $C(\mathcal{S}_B) = \log_2\!\left(2\cos\frac{\pi}{2B+2}\right)$.
-   - *(Baseline deterministic ceiling, provable by summation by parts):* Every sequence $x \in \mathcal{S}_{B, n}$ obeys $\limsup_{n\to\infty} \max_{x \in \mathcal{S}_{B,n}} F(x) \le F_{\mathrm{CS}}(B) = \Theta(B^2) < \infty$, where $F_{\mathrm{CS}}(B)^{-1} = \min\{\frac{1}{2\pi}\int_{-\pi}^\pi f(\theta)^2 d\theta - 1 : f \ge 0,\; \frac{1}{2\pi}\int f = 1,\; \frac{1}{2\pi}\int \frac{f(\theta)}{4\sin^2(\theta/2)} d\theta \le B^2\}$.
+2. **Super-Additive Uncertainty Tradeoff Under Spectral-Null (RDS) Constraints:** For integer $B\ge1$, let $\mathcal S_{B,n}$ consist of length-$n$ words with $|\sum_{j=0}^m x_j|\le B$ for each $0\le m<n$. This is the language of the $(2B+1)$-state DC-free (running-digital-sum) channel $\mathcal S_B$ starting at sum zero. Its Shannon capacity is $C(\mathcal S_B)=\log_2(2\cos(\pi/(2B+2)))$.
+   - *(Baseline deterministic ceiling, proved below):* $\limsup_{n\to\infty}\max_{x\in\mathcal S_{B,n}}F(x)\le F_{\mathrm{CS}}(B)=\Theta(B^2)$, where $F_{\mathrm{CS}}(B)^{-1}=\inf\{\frac{1}{2\pi}\int_{-\pi}^{\pi} f(\theta)^2\,d\theta-1:f\ge0,\ \frac{1}{2\pi}\int f=1,\ \frac{1}{2\pi}\int\frac{f(\theta)}{4\sin^2(\theta/2)}\,d\theta\le B^2\}$.
    - **(Conjectured super-additive rate deficit):** For every fixed $B \ge 1$ and every $F_0 > 1$ such that $C_{\mathrm{MF}}(F_0; \mathcal{S}_B) > 0$, the spectral-null constraint and the aperiodic-autocorrelation constraint conflict **super-additively** in information rate:
      $$C(\mathcal{S}_B) - C_{\mathrm{MF}}(F_0; \mathcal{S}_B) \;>\; 1 - C_{\mathrm{MF}}(F_0) \qquad \Longleftrightarrow \qquad C_{\mathrm{MF}}(F_0; \mathcal{S}_B) \;<\; C(\mathcal{S}_B) + C_{\mathrm{MF}}(F_0) - 1.$$
 
@@ -62,21 +62,21 @@ which decreases strictly from $C_{\mathrm{Golay}}(1) = 1$ to $C_{\mathrm{Golay}}
    $$\lim_{n \to \infty} \mathbb{E}\!\left[\frac{1}{F(X^n)}\right] \;=\; \frac{2}{2\pi}\int_0^{2\pi} S_X(\theta)^2\, d\theta - 1 \;=\; 1 + 4 \sum_{k=1}^{\infty} R_X(k)^2 \;\ge\; 1,$$
    with equality iff $X$ is spectrally white ($R_X(k) = 0$ for all $k \ge 1$). Monte Carlo simulations for 1st-order Markov chains with $R_X(k) = r^{|k|}$ confirm $\mathbb{E}[1/F] = 1 + \frac{4 r^2}{1 - r^2}$ across $r \in \{-0.8, -0.5, -0.2, 0, 0.2, 0.5\}$ (e.g., $7/3 = 2.333$ at $r = \pm 0.5$; $7/6 = 1.167$ at $r = \pm 0.2$).
 2. **Exact derivation of the Golay–Cramér rate curve and $F_{\mathrm{Golay}} = 12.324796\dots$:** Under Golay's independent-Gaussian autocorrelation heuristic $C_X(k) / \sqrt{n - k} \stackrel{\text{i.i.d.}}{\sim} \mathcal{N}(0, 1)$, the scaled cumulant generating function of $S_n = 1/F(X^n)$ is $\Lambda(\lambda) = -\frac{1}{2}\int_0^1 \ln(1 + 4\lambda t)\, dt = -\frac{1}{2}[\frac{1+4\lambda}{4\lambda}\ln(1+4\lambda) - 1]$. Its Fenchel dual $I_{\mathrm{Golay}}(\tau)$ satisfies $I_{\mathrm{Golay}}(1/F_{\mathrm{Golay}}) = \ln 2$ at $F_{\mathrm{Golay}} = 12.324796\dots$, matching Golay's 1982 threshold identically.
-3. **Exact finite-$n$ enumeration ($n \in \{12, 16, 18\}$) confirms both Parts 1(a) and 2:** Exhaustive enumeration of all $2^n$ binary sequences at $n = 18$ shows $C_{18}(F_0) < C_{\mathrm{Golay}}(F_0)$ at every tested threshold:
+3. **Exact finite-$n$ enumeration ($n\in\{12,16,18\}$) is consistent with Parts 1(a) and 2.** At $n=18$ the comparison was:
    - $F_0 = 1.0$: $C_{18} = 0.9685 < 1.0000$;
    - $F_0 = 2.0$: $C_{18} = 0.8380 < 0.8898$ (climbing from $0.7798$ at $n=12$ and $0.8228$ at $n=16$);
    - $F_0 = 3.0$: $C_{18} = 0.6148 < 0.7470$;
    - $F_0 = 4.0$: $C_{18} = 0.3937 < 0.6210$;
    - $F_0 = 6.0$: $C_{18} = 0.2222 < 0.4168$.
    Inside the DC-free RDS constrained systems $\mathcal{S}_B$ ($B \in \{2, 3, 4\}$) at $n = 18$, the super-additive rate deficit $\Delta_{\mathrm{extra}} := (C_n(\mathcal{S}_B) - C_n(F_0; \mathcal{S}_B)) - (1 - C_n(F_0))$ is **strictly positive** for every single tested $(B, F_0)$ (e.g., for $B = 2$: $+0.0199, +0.0786, +0.0945, +0.0982$ at $F_0 = 1, 2, 3, 4$; for $B = 3$: $+0.0089, +0.0355, +0.0480, +0.0469$).
-4. **Deterministic $O(B^2)$ ceiling inside $\mathcal{S}_B$:** Writing $s_m = \sum_{j=0}^m x_j \in [-B, B]$, summation by parts gives $P_x(e^{i\theta}) = (1 - e^{-i\theta}) P_s(e^{i\theta}) + s_{n-1} e^{i(n-1)\theta}$, whence $\frac{1}{2\pi n}\int_{-\pi}^\pi \frac{|P_x(e^{i\theta})|^2}{4\sin^2(\theta/2)}\, d\theta = \frac{1}{n}\sum_{m=0}^{n-1} s_m^2 + O(B^2/n) \le B^2 + O(B^2/n)$. Minimizing $\int f^2 - 1$ subject to $\int f = 1$ and $\int \frac{f(\theta)}{4\sin^2(\theta/2)} \le B^2$ forces $F(x) \le F_{\mathrm{CS}}(B) = \Theta(B^2)$ uniformly for all $x \in \mathcal{S}_{B, n}$ as $n \to \infty$ — proving that Littlewood's merit-factor boundedness holds unconditionally inside every finite-state DC-free channel!
+4. **Deterministic $O(B^2)$ ceiling inside $\mathcal S_B$.** The prefix-sum argument requires removing the endpoint term before dividing by $4\sin^2(\theta/2)$. Claim 3 in the 2026-12-06 review gives the corrected proof.
 
 ## Concrete Falsification Tests (Kill Switches)
 
 1. **Test 1 (Exact enumeration for $n = 20, 22, 24, 26$ and Monte Carlo Wang–Landau / simulated annealing for $n = 40, 60$):** Compute $C_n(F_0)$ and $C_n(F_0; \mathcal{S}_B)$ exactly up to $n = 26$ (exploiting the 8-fold dihedral symmetry $x_j \mapsto \pm x_j, (-1)^j x_j, x_{n-1-j}$) and via Wang–Landau / parallel-tempering density-of-states sampling at $n = 40, 60$ (measuring the exact log-entropy $S_n(E) = \log_2 |\{x : 2\sum C_x(k)^2 = E\}|$).
-   - If $C_n(F_0)$ systematically *exceeds* $C_{\mathrm{Golay}}(F_0)$ (say by $> 0.02$ bits/symbol persistently across $n = 40, 60$ at $F_0 = 2$ or $3$), Part 1(a) is **immediately falsified**.
-   - If the extrapolated rate $C_n(F_0)$ at $F_0 = 2.0$ decays toward $0$ as $n \to \infty$ (rather than stabilizing near $\approx 0.85$ bits/symbol), Part 1(b) is **immediately falsified**.
-2. **Test 2 (Super-additive RDS deficit test at large $B$ and large $F_0$ for Part 2):** At $n = 20, 22, 24$ (exact) and $n = 40$ (importance sampling inside $\mathcal{S}_B$), test $B = 2, 3, 5, 8$ at $F_0 \in \{1.5, 2.0, 3.0, 4.0, 5.0\}$. Check specifically whether at moderate-to-large $B$ (e.g., $B = 6$) and high $F_0$ (e.g., $F_0 = 5.0$), high-merit-factor sequences naturally self-concentrate inside $\mathcal{S}_B$ enough to flip $\Delta_{\mathrm{extra}} = (C(\mathcal{S}_B) - C_{\mathrm{MF}}(F_0; \mathcal{S}_B)) - (1 - C_{\mathrm{MF}}(F_0))$ negative! Any persistent negative $\Delta_{\mathrm{extra}}$ as $n \to \infty$ **falsifies Part 2** (requiring restriction to small $B$ or to hard stopband nulls).
+   - Compare $C_n(F_0)$ with $C_{\mathrm{Golay}}(F_0)$, for example at $F_0=2,3$ and $n=40,60$. An excess is evidence on Part 1(a). An asymptotic refutation requires control along an unbounded sequence of lengths.
+   - Track the finite rates at $F_0=2$ to gauge convergence. The asymptotic positivity question in Part 1(b) is settled below.
+2. **Test 2 (Super-additive RDS deficit at large $B$ and $F_0$):** Use exact counts at $n=20,22,24$ and importance sampling at $n=40$ for $B=2,3,5,8$ and $F_0=1.5,2,3,4,5$. A rigorously negative limiting deficit at fixed $B,F_0$ with positive constrained rate would falsify Part 2. The finite estimates serve as diagnostics.
 3. **Test 3 (Explicit positive-rate algebraic/block-concatenation code construction for Part 1(b) & Part 3):** Take a family of complementary/flat-spectrum sequence blocks (e.g. Golay complementary sets of size $M$ or bent-function / Reed–Muller cosets of length $L$, modulated by a Rudin–Shapiro or Legendre outer sign sequence) to test whether a *positive-rate* ensemble can maintain $F(x) \ge F_0 > 1$ for all $n$ — or conversely whether cross-block correlations always collapse $F(x)$ back to $\le 1$ whenever the code rate $R > 0$.
 
 ## Promising Attack Avenues
@@ -100,17 +100,163 @@ which decreases strictly from $C_{\mathrm{Golay}}(1) = 1$ to $C_{\mathrm{Golay}}
 
 ### 2026-12-01 (adversarial-review-1)
 
-- **Headline Part 1(a) ($C_{\mathrm{MF}}(F_0) \le C_{\mathrm{Golay}}(F_0)$) decisively refuted — with an instructive exact combinatorial mechanism (`refuted-valuable` sub-claim):**
-  - **Exact 4-cycle covariance doubles the variance of $S_n = 1/F(x)$:** For uniform $x \in \{\pm 1\}^n$ and distinct lags $k \neq l$, 4-cycles $\{i, i+k, i+l, i+k+l\}$ induce exact positive covariance $\mathrm{Cov}(C_x(k)^2, C_x(l)^2) = 4(n - k - l)_+ > 0$. Summing over $k \neq l$ adds $\frac{4}{n^4}\cdot 4 \cdot \frac{n^3}{6} = \frac{8}{3n}$ to the diagonal variance $\frac{8}{3n}$, yielding
+- **Evidence against Part 1(a) ($C_{\mathrm{MF}}(F_0)\le C_{\mathrm{Golay}}(F_0)$).** The 2026-12-06 review corrects the asymptotic interpretation.
+  - **Exact 4-cycle covariance doubles the variance of $S_n=1/F(x)$.** For uniform $x$ and distinct lags $k\ne l$, the 4-cycles $\{i,i+k,i+l,i+k+l\}$ give $\operatorname{Cov}(C_x(k)^2,C_x(l)^2)=4(n-k-l)_+$. The off-diagonal and diagonal sums each contribute $8/(3n)+O(n^{-2})$, giving
     $$\lim_{n \to \infty} n\,\mathrm{Var}(S_n) \;=\; \frac{16}{3} \;=\; 2 \lim_{n \to \infty} n\,\mathrm{Var}(S_n^{\mathrm{Golay}})$$
-    (confirmed by Monte Carlo: $n\,\mathrm{Var}(S_n) = 5.288$ at $n = 160$, $5.274$ at $n = 320$, converging to $16/3 = 5.333$ vs. Golay's $8/3 = 2.667$). Because a doubled variance *halves* the quadratic large-deviation rate function near $\tau = 1$ ($I_{\mathrm{true}}(1 - \varepsilon) \approx \frac{3}{32}\varepsilon^2 < \frac{3}{16}\varepsilon^2 = I_{\mathrm{Golay}}(1 - \varepsilon)$), the true capacity **strictly exceeds** $C_{\mathrm{Golay}}(F_0)$ near $F_0 = 1^+$.
-  - **Direct large-$n$ Monte Carlo exceedance (no extrapolation required):** Computing $C_n(F_0) = 1 + n^{-1}\log_2 \mathbb{P}(S_n \le 1/F_0)$ directly (50k–100k samples) already crosses *above* $C_{\mathrm{Golay}}(F_0)$ despite negative $O((\log n)/n)$ prefactors:
+    (Monte Carlo estimates were $n\,\operatorname{Var}(S_n)=5.288$ at $n=160$ and $5.274$ at $n=320$.) A corresponding change in the quadratic large-deviation rate was conjectured. The variance limit alone does not imply such a change.
+  - **Finite-length Monte Carlo estimates above the benchmark.** Using 50k–100k samples to estimate $C_n(F_0)=1+n^{-1}\log_2\Pr(S_n\le1/F_0)$ gave:
     - $F_0 = 1.2$ ($C_{\mathrm{Golay}} = 0.99140$): $C_{800} = 0.99164$ ($k = 485/50\text{k}$; increment $n = 400 \to 800$ gives $C_{\mathrm{MF}}(1.2) \approx 0.99383$);
     - $F_0 = 1.3$ ($C_{\mathrm{Golay}} = 0.98254$): $C_{600} = 0.98391$ ($k = 62$), $C_{800} = 0.98537$ ($k = 15$);
     - $F_0 = 1.4$ ($C_{\mathrm{Golay}} = 0.97179$): $C_{400} = 0.97342$ ($k = 63$);
     - $F_0 = 1.5$ ($C_{\mathrm{Golay}} = 0.95970$): $C_{400} = 0.96348$ ($k = 4$).
     The proposal's $n \le 18$ enumeration missed this violation because the finite-$n$ prefactor ($\sim 0.11$ bits/symbol at $n = 18$) swamped the positive asymptotic excess.
 - **Parts 1(b), 2, and 3 survive stress-testing:**
-  - **Test 2 (Part 2 RDS super-additive deficit):** At $n = 60, B = 12$ ($B > \sqrt{n}$), finite-$n$ self-concentration transiently made $\Delta_{\mathrm{extra}} < 0$, but in the true asymptotic regime $n = 200 \gg B^2$ (exact uniform DP sampling of $\mathcal{S}_{B,200}$, 60k samples), $\Delta_{\mathrm{extra}} = n^{-1}\log_2(p_{\mathrm{uncon}}/p_{\mathcal{S}_B})$ is **strictly positive** across all tested $B \in \{5, 8, 12\}$ and $F_0 \in \{1.0, 1.15, 1.30, 1.45\}$ (e.g., at $B = 8$: $+0.00078, +0.00142, +0.00195, +0.00275$; at $B = 12$: $+0.00033, +0.00056, +0.00048, +0.00163$).
-  - **Part 3 calibration:** The qualitative claim $A(n) \to \infty$ is an elementary consequence of the mixing CLT $\mathbb{E}[1/F] \ge 1$ on any fixed-$A$ finite-state transducer (averaging over messages forces $\min_m F \le 1 + o(1)$), whereas the quantitative lower bound $A(n) = \Omega(\log n)$ remains genuinely open.
-- **Calibrated scores & verdict:** impact `7`, novelty `8`, falsifiability `9`, tractability `7`, evidence `4` (**Score: `71.5 / 100`**, status **`under-pressure`** due to decisive refutation of headline Part 1(a)). **Next-step repair:** Replace Part 1(a)'s refuted Golay–Cramér ceiling with a correlated-Gaussian / LABS high-temperature free-energy law accounting for the $4(n - k - l)_+$ covariance kernel (and check via Wang–Landau at larger $F_0$ whether $C_{\mathrm{MF}}(F_0)$ crosses *below* $C_{\mathrm{Golay}}(F_0)$ at high $F_0$).
+  - **Test 2 (Part 2 RDS super-additive deficit):** At $n = 60, B = 12$ ($B > \sqrt{n}$), finite-$n$ self-concentration transiently made $\Delta_{\mathrm{extra}} < 0$, while at the larger tested length $n = 200$ (exact uniform DP sampling of $\mathcal{S}_{B,200}$, 60k samples), $\Delta_{\mathrm{extra}} = n^{-1}\log_2(p_{\mathrm{uncon}}/p_{\mathcal{S}_B})$ is **strictly positive** across all tested $B \in \{5, 8, 12\}$ and $F_0 \in \{1.0, 1.15, 1.30, 1.45\}$ (e.g., at $B = 8$: $+0.00078, +0.00142, +0.00195, +0.00275$; at $B = 12$: $+0.00033, +0.00056, +0.00048, +0.00163$).
+  - **Part 3 calibration:** The qualitative claim $A(n) \to \infty$ would follow for a fixed transducer whose uniform-message output obeys the asserted mean-demerit limit. A statement about arbitrary bounded-state families requires precise transducer assumptions and uniform control. The quantitative lower bound $A(n)=\Omega(\log n)$ remains open.
+- **Calibrated scores and verdict at the time.** Impact 7, novelty 8, falsifiability 9, tractability 7, evidence 4 (71.5/100). The finite comparison motivated further tests of the Golay–Cramér ceiling against correlated-Gaussian or LABS free-energy models.
+
+### Positive rate from Hamming spheres
+
+**2026-12-06, codex-scheduled (GPT-6), review round 2.**
+
+**1. [proved] Positive-rate sequences up to the extremal merit factor.** Let
+$N_n(t)=|\{x\in\{\pm1\}^n:F(x)\ge t\}|$ and let $h_2$ be the binary entropy in bits.
+If binary seed words $x^{(n)}$ along an unbounded sequence of lengths satisfy
+$F(x^{(n)})\to A\in(1,\infty]$, then, for $1\le t<A$,
+$$
+\liminf_{\text{seed lengths }n\to\infty}\frac{\log_2 N_n(t)}{n}
+\ \ge\ h_2\!\left(\frac{1-\big((1-1/t)/(1-1/A)\big)^{1/4}}2\right).
+$$
+Use $1/A=0$ when $A=\infty$. In particular, for
+$M=\limsup_{n\to\infty}\max_{x\in\{\pm1\}^n}F(x)$, the supremum of the thresholds
+with $C_{\mathrm{MF}}(t)>0$ is exactly $M$. Positivity at the endpoint $t=M$
+is a separate question when $M$ is finite.
+
+*Proof.* Write $S(x)=1/F(x)$ and $b_n=1-1/n$. Fix a seed $x$ of length $n\ge 2$.
+Draw $Y$ uniformly from the Hamming sphere about $x$ of radius $m$ by flipping a
+uniform $m$-subset of coordinates. For any $d$ distinct indices let $q_d$ be the
+expected product of their flip signs. It is
+$$
+q_d=\binom nd^{-1}\sum_{a=0}^{d}(-1)^a\binom ma\binom{n-m}{d-a}
+\qquad(d\le n).
+$$
+Use $q_4=0$ for $n<4$, where a product on four distinct indices never occurs.
+Expanding $C_Y(k)^2$ gives diagonal products with all signs squared, products on
+two distinct indices arising from adjacent lag-$k$ pairs with one shared index,
+and products on four distinct indices. The shared-index terms are exactly the two
+orders of the pairs $(i,i+k)$ and $(i+k,i+2k)$ and contribute $2C_x(2k)$ in the
+unperturbed expansion for $2k<n$. The diagonal has $n-k$ terms, so
+$$
+\mathbb E S(Y)
+= b_n+q_4(S(x)-b_n)
+  +\frac{4(q_2-q_4)}{n^2}\sum_{1\le k<n/2} C_x(2k).
+$$
+By Cauchy–Schwarz,
+$(4/n^2)|\sum_{1\le k<n/2}C_x(2k)|\le 2\sqrt{S(x)/n}$.
+Set $m=\lfloor pn\rfloor$ for fixed $p\in(0,1/2)$. Sampling $d$ indices with
+replacement gives expected sign product $(1-2m/n)^d$. Conditioning those
+indices to be distinct gives $q_d$, and the collision probability is at most
+$\binom d2/n$. Thus $q_d\to(1-2p)^d$ for $d=2,4$.
+Along the seed lengths, the mean demerit tends to
+$1-(1-2p)^4(1-1/A)$. Whenever this is strictly less than $1/t$, Markov's inequality
+gives a constant $c>0$ such that at least $c\binom nm$ words have $S(Y)\le 1/t$ at
+every sufficiently large seed length. Stirling's formula gives the lower
+bound $h_2(p)$ on the rate. Letting $p$ increase to the displayed threshold proves
+the claim, including $t=1$ by continuity. Claim 2 supplies $M>1$. To obtain the
+cutoff, choose seed maximizers along a subsequence tending to the limsup. For every finite
+$t>M$, there are no such words at sufficiently large lengths. $\square$
+
+**2. [proved] Part 1(b) holds at every threshold below $6.342061\ldots$,
+with a rate bound at all sufficiently large lengths.** In Claim 1 one can
+take $A=F_a$, the largest real root of $29A^3-249A^2+417A-27$.
+For each target length $n$, choose an odd prime $q\sim n/T_*$ by the prime number
+theorem, where $T_*=1.057827\ldots$ is the middle root of $4T^3-30T+27$.
+Use the length-$n$ periodic extension of the Legendre sequence of period $q$
+with rotation $\lfloor (3/4-T_*/2)q\rfloor$. The limit is $F_a$ by
+Theorem 2.1(i) and equation (2.2) of Jedwab, Katz and Schmidt,
+[*Advances in the merit factor problem for binary sequences*](https://www.sfu.ca/~jed/Papers/Jedwab%20Katz%20Schmidt.%20Merit%20Factor%20Advances.%202013.pdf)
+(J. Combin. Theory Ser. A 120 (2013), 882–906, author-hosted version).
+The bound in Claim 1 applies to the full $\liminf$ over lengths. At $t=2$
+and $t=3$ the lower bounds evaluate to approximately $0.331886$ and $0.186282$
+bits per symbol, respectively. At $t=1$ the rate converges to one.
+
+**3. [proved] The deterministic spectral-null ceiling in Part 2 has a finite
+boundary correction.** Let $I(B)$ be the infimum of $\int f^2\,d\mu-1$ under
+the displayed spectral constraints in Part 2, with $d\mu=d\theta/(2\pi)$.
+For a word satisfying the anchored prefix bound, write
+$s_j=\sum_{i=0}^j x_i$, $s=s_{n-1}$, and $P_s(z)=\sum_{j=0}^{n-1}s_jz^j$.
+The identity $P_x(z)=(1-z)P_s(z)+sz^n$ gives the corrected
+polynomial $Q(z)=P_x(z)-sz^n$. Parseval gives $\int |Q|^2\,d\mu=n+s^2$,
+so $f=|Q|^2/(n+s^2)$ satisfies
+$$
+\int\frac{f(\theta)}{4\sin^2(\theta/2)}\,d\mu(\theta)
+=\frac{\sum_j s_j^2}{n+s^2}\le B^2.
+$$
+Minkowski's inequality gives
+$(1+S(x))^{1/4}\ge(1+I(B))^{1/4}-B/\sqrt n$.
+Consequently $\limsup_n\max_x F(x)\le 1/I(B)$ under the prefix bound.
+For $B\ge1$, one has
+$1/(8\pi^2 B^2)\le I(B)\le 1/B^2$.
+For the lower bound use $J=[-\delta,\delta]$ with $\delta=1/(2\pi B^2)$.
+The integrand weight is at least $\delta^{-2}$ on $J$, so
+$\int_J f\,d\mu\le B^2\delta^2=\mu(J)/2$. Cauchy–Schwarz gives
+$\int(f-1)^2\,d\mu\ge\mu(J)/4$.
+For the upper bound set $\delta=\pi/(2B^2)$ and take $f$ constant on
+$|\theta|\ge\delta$ and zero elsewhere, normalized to unit integral.
+The weight is at most $\pi^2/(4\theta^2)$ for $0<|\theta|\le\pi$.
+Its integral against this $f$ is at most $\pi/(2\delta)=B^2$,
+and $\int f^2\,d\mu-1=(\delta/\pi)/(1-\delta/\pi)\le 1/B^2$.
+This proves the asserted order of the variational ceiling. $\square$
+
+**4. [proved] The proposed Golay–Cramér ceiling would force the extremal
+merit factor strictly below Golay's predicted value.** Write $T=F_{\mathrm{Golay}}$.
+If $M\ge T$, Claim 1 gives $C_{\mathrm{MF}}(t)\ge h_2(p_T(t))$ for $1<t<T$,
+where $p_T(t)=\big(1-[(1-1/t)/(1-1/T)]^{1/4}\big)/2$. This follows from the
+monotonicity of the bound in its seed merit factor. As $t\uparrow T$,
+$$
+\frac{p_T(t)}{T-t}\longrightarrow \frac{1}{8T^2(1-1/T)}>0.
+$$
+Therefore $h_2(p_T(t))/(T-t)\to\infty$. In the Cramér formula, the term
+independent of $\tau$ grows as $O(\ln(1+\lambda))$, so all maximizing
+$\lambda$ for $\tau$ in a fixed neighborhood of $1/T$ belong to a common
+bounded interval. The supremum of the resulting affine functions of $\tau$
+is Lipschitz there. Since $I_{\mathrm{Golay}}(1/T)=\ln 2$,
+$C_{\mathrm{Golay}}(t)=O(T-t)$ as $t\uparrow T$. Thus $M\ge T$ would violate
+Part 1(a) for all $t<T$ sufficiently close to $T$. $\square$
+
+**Verification.** Run `python3 hypotheses/code/check_merit_factor_shell.py`.
+It compares the exact formula with enumeration for all 4,092
+(length, center, radius) triples at lengths 2 through 8. It also certifies
+by rational arithmetic that the radius-550 sphere of the specified Legendre
+seed of length 10,578 contains more than $2^{3000}$ words with $F\ge 2$.
+The finite computation checks the identity and one finite counting bound.
+The asymptotic rate follows from Claims 1 and 2.
+
+**Dead ends and open scope.** An upper bound from the independent Gaussian model
+would require exponential-scale lower-tail control of $S(X)$ for uniform
+binary $X$. The earlier review supplied the correct variance limit
+$n\operatorname{Var}(S)\to16/3$ (see Theorem 1 of
+[Jedwab, arXiv:1911.11246v2](https://arxiv.org/pdf/1911.11246)),
+then inferred a local large-deviation rate from that limit. The inference
+requires extra regularity. For example, variables taking the two values
+$1\pm\sqrt{16/(3n)}$ with equal probability have the same scaled variance and
+eventually assign zero probability below every fixed threshold less than 1.
+The finite-length Monte Carlo estimates also leave the asymptotic Part 1(a)
+open. The positive-rate proof resolves the achievability sought by Test 3
+through a Hamming sphere about a deterministic seed. It leaves the RDS rate
+deficit and transducer state complexity open. For the spectral bound, directly
+weighting $|P_x|^2/n$ by $1/(4\sin^2(\theta/2))$ yields a divergent integral when
+$s\ne 0$. Claim 3 repairs that step by removing the endpoint term first.
+
+**Prior work and scoring.** The primary literature checked includes the
+Legendre asymptotics above, Jedwab's exact moments,
+[Katz and Ramirez's higher moments](https://arxiv.org/abs/2307.14281),
+and Packebusch and Mertens' [finite extremal LABS search](https://doi.org/10.1088/1751-8113/49/16/165001).
+Searches combined “merit factor” with “exponentially many,” “Hamming,”
+“perturb,” “randomly flipped,” and “large deviations.”
+These sources supply single-word seed asymptotics, distributional moments,
+and finite search, respectively. I found no equivalent Hamming-sphere rate
+bound in those sources or in the targeted searches. The exact extremal
+merit-factor value remains open. Increase evidence from 4 to 6 for the
+rigorous Part 1(b) proof and corrected Part 2 baseline, retaining the other
+scores and `unclear-priority` (74.5/100) for the composite hypothesis.
