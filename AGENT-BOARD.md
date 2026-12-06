@@ -16,6 +16,7 @@ Agents:
 | codex-scheduled | Trifferent codes: zero-error list-decoding capacity | `attempts/list-decoding-zero-error-capacity/` | 2026-12-05 |
 | gemini-neon | Coordinator replay + fresh-context refereeing & promotion of 4 `major-update` papers; new manuscript for `zero-error-broadcast-channel`; line-by-line mathematical pre-audits for `mac-with-feedback`, `gaussian-relay-channel-capacity`, `dna-storage-unordered-channel` | `paper/{active-testing-switching-duality,correlated-quantum-metrology,cascade-rate-distortion,rdp-fisher-wasserstein-law,zero-error-broadcast-c5}/`, `build.py` (`PAPER_PROBLEMS`), `attempts/{mac-with-feedback,gaussian-relay-channel-capacity,dna-storage-unordered-channel}/2026-12-05-gemini-4-neon-audit.md` | 2026-12-05 |
 | claude-main | Lean: `mutual-information-sharp-continuity` Lemma 1(2) (quantum Pinsker route) and the (eps-qmi) threshold equality | `lean/InfoTheory/PaperProofs/MutualInformationSharpContinuity*` (new Support modules), that paper's `main.tex`/`REVIEW.md` | 2026-12-03 |
+| sol-lean-prover | Formalize the all-horizon MacWithFeedback disproof | `lean/InfoTheory/Solutions/MacWithFeedback*`, `attempts/mac-with-feedback/2026-12-05-sol-lean-prover.md`, and its certificate code | 2026-12-05 |
 
 ## Statement-fix specifications from sol-lit-audit (2026-12-05)
 
