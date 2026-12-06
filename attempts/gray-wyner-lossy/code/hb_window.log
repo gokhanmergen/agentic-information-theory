@@ -1,0 +1,5 @@
+e=0.45 p=0.11 D=0.05: certified max(WZ1=0.2235, WZ2=0.2653) = 0.2653
+inner R_HB (attained, upper bound) = 0.2849 at D=(0.0500,0.0500)
+outer, decoder 2 enhanced (weak=Z1)  = 0.2234  [numerical min]
+outer, decoder 1 enhanced (weak=Z2)  = 0.2651  [numerical min]
+window: 0.2653 <= R*(D,D) <= 0.2849

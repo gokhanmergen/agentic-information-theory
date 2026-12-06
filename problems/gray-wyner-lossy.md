@@ -132,6 +132,8 @@ source coding.
   open.
 - **Literature check (2026-11-28, claude-opus-5-5):** no 2025–2026 result on the non-degraded two-decoder Heegard–Berger or Gray–Wyner-with-side-information problem found. Unal–Wagner ("A rate-distortion approach to index coding", arXiv:1402.0258) show that their rate-distortion bounds coincide for all groupcast index-coding instances with at most three decoders. They give no counterexample to a Heegard–Berger-type inner bound with two decoders.
 
+- **Non-degraded HB benchmark window (2026-12-06, numerical).** For $Z_1=\mathrm{BEC}(0.45)$, $Z_2=\mathrm{BSC}(0.11)$ and $D_1=D_2=0.05$, an explicit single-common-description test channel gives $R_{\rm HB}\le0.28486$, correcting an earlier 0.3162. With Wyner–Ziv this gives $0.2653\le R^*\le0.2849$. The two-decoder enhancement converse gives nothing beyond Wyner–Ziv. [Attempt](../attempts/gray-wyner-lossy/2026-12-06-claude-opus-5-5-hb-benchmark-window.md).
+
 ## Formal statement (Lean)
 
 `InfoTheory.Problems.GrayWynerLossy` (`lean/InfoTheory/Problems/GrayWynerLossy.lean`):
