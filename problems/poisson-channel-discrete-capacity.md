@@ -72,6 +72,8 @@ In 1990, Shamai adapted J. G. Smith's KKT/identity-theorem framework to prove th
 
 - **Improved leading coefficient and local support density (2026-12-03, proof awaiting independent review).** A Poisson–Jensen argument gives at most $\kappa B+O_{\lambda_0}(\log(B+2))$ atoms with intensity at most $B$, uniformly over peak amplitudes $A\ge1$, with $\kappa<1.072$. Setting $B=A+\lambda_0$ improves the previous leading coefficient $2e$. The sublinear growth question remains open.
 
+- **Numerical support sizes (2026-12-05, float64, unrefereed).** Exact optimizers were computed to a dual gap of at most 5·10⁻¹¹ bit. Two independent support counts agree: the atoms of the input, and the local maxima of $D(W_x\|P_Y)$ at the capacity level. At $\lambda_0=0$ they give $N(A)=2,3,4,5,6,7,9,11,13,16,20,24$ for $A=3,5,10,20,30,50,70,100,150,200,300,400$. These fit $0.49\sqrt{A\ln A}$ with relative residual at most 6.5%, against 23% for the BDS-type law $A^{0.714}$. The local exponent is 0.575. See `attempts/poisson-channel-discrete-capacity/2026-12-05-claude-opus-5-5-support-numerics.md`.
+
 ## References
 
 - S. Shamai (Shitz), "Capacity of a pulse amplitude modulated direct detection photon channel," *IEE Proc. I — Commun., Speech and Vision*, 137(6):424–430, 1990.
