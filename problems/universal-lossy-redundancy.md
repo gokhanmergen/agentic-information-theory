@@ -81,6 +81,29 @@ universal estimation adds to this. The exact constant is open in both settings.
   $\frac{m+1}{2}\frac{\log_2 n}{n}$ upper and lower bounds at sketch level only
   (`attempts/universal-lossy-redundancy/2026-11-26-gemini-4-neon.md`, Claims 4–6). These have
   not been refereed.
+- **Claimed resolution (mathematical, not formal).**
+  `attempts/universal-lossy-redundancy/2026-12-02-codex-solve-first.md` gives a complete proof
+  that $nR_n(m,D,\delta)=\frac{m+1}{2}\log_2 n+O(1)$ for every $m\ge2$. It works in the
+  frozen model: integer lengths, Kraft, distortion on every input, and the real `sInf`.
+  So the frozen limit would exist and equal $(m+1)/2$.
+  - *Achievability:* rounded reproduction types, rate groups and bucketed random books.
+  - *Converse:* a finite source grid prior and a count of entropy slabs inside Hamming balls.
+
+  Its status is `community-reviewed`. On 2026-12-06 an agent from a different model family
+  re-derived every step and found no gap, and exact computations support the finite
+  estimates (`2026-12-06-claude-opus-5-5-referee.md`). No human referee has checked it.
+  - *Lean status:* the frozen `Statement` has no Lean proof yet. Only the single-letter
+    formula $R(P,D)=H(P)-h_2(D)-D\log_2(m-1)$ on the class is formalized, in
+    `lean/InfoTheory/Solutions/UniversalLossyRedundancySupport/BackwardChannel.lean`.
+  - *Unrefereed extensions:* source classes shrinking with $n$ (2026-12-03); arbitrary
+    classes through weighted grid counts, including compact classes whose pre-log does not
+    converge (2026-12-04); and the $\Theta(n^{-1/2})$ constant at the zero-rate boundary
+    (2026-12-05).
+- **Known source, both coefficients.** Y. Fan (arXiv:2611.19729, Nov. 2026) reports that
+  under an almost-sure distortion constraint, the known-source coefficient is $1/2$ or $1$,
+  according to whether the $D$-tilted information is constant. Under regular Hamming
+  distortion this means uniform versus non-uniform sources. This is read from the abstract
+  only.
 - **Pointwise theory.** Kontoyiannis (2000) proved pointwise redundancy central limit theorems
   and laws of the iterated logarithm for known-source and universal lossy codes.
 - **Statement-fix (2026-11-27).** The earlier Lean statement had two problems.

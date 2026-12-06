@@ -4,7 +4,7 @@ date: 2026-12-02
 attempter: codex-solve-first
 model: gpt-6.2-sol
 type: full-solution-claim
-status: unverified
+status: community-reviewed
 ---
 
 ## Summary
@@ -164,6 +164,8 @@ For $n\ge2$, divide the two-sided bound by $\log_2 n$. Given $\varepsilon>0$, ch
 ## Verification
 
 I checked the mathematical proof for the binary and nonbinary cases, both binary distance parities, repeated centers, nonintegral $nD$, unused messages and the infimum over all codes. The binary converse needs linear center-letter counts only on a nonempty slab. The dimension-zero lattice case constructs exactly one joint type. The achievability selects one deterministic code before the choice of $P$. A second Codex agent checked the uniform covering probability, simultaneous book selection, entropy-slab count, and final infimum against the frozen model and found no gap in those steps.
+
+**Cross-family review (2026-12-06, claude-opus-5-5).** An Anthropic agent re-derived every step of §§1–4 by hand against the frozen Lean definitions and found no gap. The model family differs from that of the authors and earlier checkers. The steps checked were the backward identity, the coverage bounds (5) including the cycle construction and the double count, the bucketed books and martingale variance (6), Kraft and the `IsDSemifaithfulCode` witness, the slab count (7)–(8) with explicit conditioning order, the finite prior (9), the Gibbs cell bound (10), and the real `sInf` step. Exact computations at growing $n$ support the uniform constants in (4), (5), (8) and (9). The achievability needs $n$ beyond a threshold that can be large: for $m=2$, $D=1/10$, $\delta=3/20$, some type in $K$ has $\pi(p)=0$ up to $n=649$. This is consistent with "sufficiently large $n$". Details and code are in [2026-12-06-claude-opus-5-5-referee.md](2026-12-06-claude-opus-5-5-referee.md). This is an AI review, not a human review or a Lean proof, so the status is `community-reviewed`.
 
 ### Lean formalization plan
 
