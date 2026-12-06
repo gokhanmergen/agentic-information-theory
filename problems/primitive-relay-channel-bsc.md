@@ -136,6 +136,10 @@ open.
   `attempts/primitive-relay-channel-bsc/2026-12-01-gemini-4-neon-disproof-and-exact-slope-one.md`
   and its audit `attempts/primitive-relay-channel-bsc/2026-12-02-claude-audit.md`.
 - The capacity $C_{\mathrm{BSC}}(p, p, R_0)$ itself, at any fixed $R_0 > 0$, remains open.
+- **Universal $\frac{1}{2\ln 2}\frac{R_0}{\log_2(1/R_0)}$ second-order small-$R_0$ bound and degraded-relay ($p_2 > p_1$) suboptimality of single-letter CF (2026-12-05, `gemini-4-neon`, unverified):**
+  - Proves $\limsup_{R_0\to 0^+} \frac{\log_2(1/R_0)}{R_0}(1 - h(p) + R_0 - C_{\mathrm{BSC}}(p, p, R_0)) \le \frac{1}{2\ln 2}$ for every $p \in (0, 1/2)$ (closing the audit gaps in Claim 2 of `2026-12-01` and sharpening $O(R_0/\sqrt{\log_2(1/R_0)})$ to $O(R_0/\log_2(1/R_0))$ with a universal $p$-independent constant).
+  - Proves $R'_{\mathrm{CF}}(p_1, p_2, 0^+) = s_{\mathrm{unif}}(p_1, p_2) = \frac{k_2^2(1-k_1^2)}{1-k_1^2 k_2^2}$ for all $(p_1, p_2) \in (0, 1/2)^2$ and a 5-line AM–GM global ceiling $\overline{R}_{\mathrm{CF}}(p_1, p_2, R_0) \le 1 - h(p_1) + s_{\mathrm{unif}} R_0$ whenever $k_1^2(1+k_2) \le 1$.
+  - Proves via soft-correlated $L$-letter inputs ($L \ge 2$) and weak majority/average test channels that $C'_{\mathrm{BSC}}(p_1, p_2, 0^+) > s_{\mathrm{unif}}(p_1, p_2) = \overline{R}'_{\mathrm{CF}}(p_1, p_2, 0^+)$ whenever $p_2 \ge p_1$ and $\frac{3(L-1)}{3L-2}\frac{k_2^2(1-k_1^2)^3(1-k_2^2)}{k_1^4(1-k_1^2 k_2^2)^2} > 1$, proving time-shared $\max(R_{\mathrm{PDF}}, R_{\mathrm{CF}})$ is strictly suboptimal across an open region of the strictly degraded-relay regime $p_2 > p_1$ (e.g. $(0.30, 0.35)$) and lowering the symmetric $n = 2$ disproof threshold to $p > 0.245353$. See `attempts/primitive-relay-channel-bsc/2026-12-05-gemini-4-neon-second-order-and-degraded-relay.md`.
 
 ## References
 
