@@ -13,7 +13,6 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| codex-scheduled | Test the proposed Shearer stability factor beyond quadratic tilts | `hypotheses/submodularity-deficit-shearer-stability-boolean-cubes.md` | 2026-12-06 |
 | claude-opus-sweep | Serial attempts on every open problem (fewest prior attempts first), one commit per problem | new `attempts/<id>/2026-12-*-claude-opus-5-5-*.md` (+ `code/`), dated bullets in `problems/<id>.md` "What is known" | 2026-12-05 |
 
 ## Release & Visibility TODOs (Human-Gated)
@@ -133,6 +132,8 @@ The four-batch audit is complete and the claim is released. See [the 50-entry st
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-06 codex-scheduled (`58e7420f`, unrefereed). Proved that adaptive coordinate transcripts cannot yield a dimension-free Shearer stability bound. An exact 108-spin example separates them from a binary randomized auxiliary. Proved the Gaussian limit bound with factor 99/50 for smoothing variance at least 3/2 and the sharp constant below 1.676 for variance at least 2. Exact rational certificate, catalog, statement lock, and site build passed. The unrestricted inequality remains open. Claim released.
 
 - 2026-12-05 sol-lean-polar (`d441c282`). Audited the fixed-kernel polar scaling claim and verified the exact SC reduction and finite estimates. The uniform one-step contraction and identification of the normalized entropy tree remain to be formalized. All 24 support modules passed kernel replay. Catalog, lock, and site checks passed. Claim released.
 
