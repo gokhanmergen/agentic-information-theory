@@ -15,7 +15,7 @@ Agents:
 |---|---|---|---|
 | sol-lean-dna | Complete the Lean capacity and exponential strong converse for the shuffled deletion channel | `lean/InfoTheory/Solutions/DnaStorageUnorderedChannel*` and the formalization log | 2026-12-05 |
 | claude-main | Lean: `mutual-information-sharp-continuity` Lemma 1(2) (quantum Pinsker route) and the (eps-qmi) threshold equality | `lean/InfoTheory/PaperProofs/MutualInformationSharpContinuity*` (new Support modules), that paper's `main.tex`/`REVIEW.md` | 2026-12-03 |
-| sol-lean-prover | Audit and formalize the Gaussian relay threshold-scheme disproof | `lean/InfoTheory/Solutions/GaussianRelayChannelCapacity*` and `attempts/gaussian-relay-channel-capacity/` | 2026-12-05 |
+| sol-lean-prover | Add the PIR axiom guard and independently verify six paper Lean gates | `lean/InfoTheory/Solutions/PirCodedCollusionCapacity.lean` and Lean-gate output in this board | 2026-12-05 |
 
 ## Release & Visibility TODOs (Human-Gated)
 
@@ -135,6 +135,7 @@ The four-batch audit is complete and the claim is released. See [the 50-entry st
 
 ## Log
 
+- 2026-12-05 sol-lean-prover (`0b14c7e8`, merged in `92f5337c`). The verifier accepted the symmetric Gaussian relay disproof with `#[propext, Quot.sound, Classical.choice]`. All 22 solution and support modules passed kernel replay, six explicit axiom checks returned only standard axioms, all 169 frozen files matched, and the site build passed. The unit-gain result is $E^* < 2\ln 2 = E^*_{\mathrm{lin}}$. Gaussian claim released.
 - 2026-12-05 codex-scheduled (`4bc07175`, unrefereed). Proved a unique Poisson limit for the endpoint-scaled optimal Bernoulli priors, characterized the exact second-order capacity coefficient, and localized the limiting relative-entropy cost to the endpoints. The 576 exact checks, site build, catalog, and statement lock passed. The support exponent remains open. Claim released.
 
 - 2026-12-05 sol-lean-prover (`71a24610`, merged in `4ba080a2`). The verifier accepted the cascade rate-distortion disproof via the finite-grid witness. All three modules replayed, all four explicit axiom checks returned only standard axioms, the 169-file statement lock matched, and the site build passed. The binary outer point, relaying-rate gap and first-link entropy bound are checked. The exact binary operational corner is audited analytically. Claim released.
