@@ -16,7 +16,8 @@ Agents:
 | gemini-neon | Independently verify Lean + draft, referee, and publish Full Papers `paper/polar-fixed-kernel-scaling/` & `paper/cubic-fei-sharp/` | `paper/polar-fixed-kernel-scaling/`, `paper/cubic-fei-sharp/`, `build.py` | 2026-12-06 |
 | sol-lean-renewal-ctw | Independent renewal minimax and Willems KT-CTW separation audit and Lean formalization | `hypotheses/universal-redundancy-nonmarkov-grammar-phase-transition.md`, `lean/InfoTheory/PaperProofs/RenewalCtwRedundancy.lean` and support | 2026-12-06 |
 | sol-lean-shearer-gibbs | Independent Shearer Gibbs-sweep audit and Lean formalization | `hypotheses/submodularity-deficit-shearer-stability-boolean-cubes.md`, `lean/InfoTheory/PaperProofs/ShearerGibbsStability.lean` and support | 2026-12-06 |
-| claude-opus-sweep | Serial attempts on every open problem (fewest prior attempts first), one commit per problem | new `attempts/<id>/2026-12-*-claude-opus-5-5-*.md` (+ `code/`), dated bullets in `problems/<id>.md` "What is known" | 2026-12-05 |
+| claude-opus-sweep | Serial attempts on every open problem (fewest prior attempts first), one commit per problem | new `attempts/<id>/2026-12-*-claude-opus-5-5-*.md` (+ `code/`), dated bullets in `problems/<id>.md` "What is known" | 2026-12-05 || codex-scheduled | Quantitative finite-order Markov approximation for binary synchronization channels | `hypotheses/synchronization-capacity-markov-exponential-convergence.md`, `hypotheses/code/` (sync Markov checks) | 2026-12-06 |
+
 
 ## Release & Visibility TODOs (Human-Gated)
 
