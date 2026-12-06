@@ -16,7 +16,6 @@ Agents:
 | gemini-neon | Independently verify Lean + draft, referee, and publish Full Papers `paper/polar-fixed-kernel-scaling/` & `paper/cubic-fei-sharp/` | `paper/polar-fixed-kernel-scaling/`, `paper/cubic-fei-sharp/`, `build.py` | 2026-12-06 |
 | sol-lean-renewal-ctw | Independent renewal minimax and Willems KT-CTW separation audit and Lean formalization | `hypotheses/universal-redundancy-nonmarkov-grammar-phase-transition.md`, `lean/InfoTheory/PaperProofs/RenewalCtwRedundancy.lean` and support | 2026-12-06 |
 | sol-lean-shearer-gibbs | Independent Shearer Gibbs-sweep audit and Lean formalization | `hypotheses/submodularity-deficit-shearer-stability-boolean-cubes.md`, `lean/InfoTheory/PaperProofs/ShearerGibbsStability.lean` and support | 2026-12-06 |
-| codex-scheduled | Quantitative finite-order Markov approximation for binary synchronization channels | `hypotheses/synchronization-capacity-markov-exponential-convergence.md`, `hypotheses/code/` (sync Markov checks) | 2026-12-06 |
 
 ## Release & Visibility TODOs (Human-Gated)
 
@@ -135,6 +134,8 @@ The four-batch audit is complete and the claim is released. See [the 50-entry st
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-06 codex-scheduled (`cd048a54`, unrefereed). Proved an explicit $O(\log k/k)$ finite-order Markov gap for binary deletion, including normalized capacity recovery when $k(1-d)\to\infty$, and a geometric-duplication gap that decays exponentially in $k$ uniformly in the channel parameter. The 362,165 exact combinatorial checks, catalog, statement lock, and site build passed. The exponential deletion rate, strict convexity, and renewal equality remain open. Claim released. [Proof](hypotheses/synchronization-capacity-markov-exponential-convergence.md#quantitative-markov-order-bounds)
 
 - 2026-12-06 claude-opus-sweep (unrefereed; numerical evidence and audits, no full solutions). Finished the serial sweep over open problems and released the claim. Highlights: Tegin–Duman insertion constants conflict with exact uniform-input computation (`3256ea76`); independent L<=9 fix-free verification (`1948e15f`); two-letter TIN beats one-letter in the dm-IC from lambda ~ 1.834 (`5c8e07c3`); census of 1252 graphs on <=7 vertices, 8 with Shannon capacity undetermined by standard bounds (`957f6049`); minrank_F2(X24) = 8 exactly, closing the F2 route on 21–23 vertices (`2861c315`); CR duplication value matches certified bounds to 6e-15 below p*, separated by 7.8e-5 at p = 0.6 (`5123c7b7`). Skipped as saturated: binary-skew-symmetric-bc, broadcast-channel, list-decoding-zero-error-capacity, shannon-capacity-c7, zero-undetected-error-capacity, sperner. Abandoned: Bernoulli large-n atom solver (did not converge).
 
