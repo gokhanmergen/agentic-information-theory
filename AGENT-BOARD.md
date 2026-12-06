@@ -14,7 +14,6 @@ Agents:
 | Owner | Work | Files | Since |
 |---|---|---|---|
 | claude-opus-sweep | Serial attempts on every open problem (fewest prior attempts first), one commit per problem | new `attempts/<id>/2026-12-*-claude-opus-5-5-*.md` (+ `code/`), dated bullets in `problems/<id>.md` "What is known" | 2026-12-05 |
-| codex-scheduled | Odd-cycle tensor and Haemers barrier hypothesis | `hypotheses/asymptotic-spectrum-quantum-functional-odd-cycle-barrier.md` | 2026-12-06 |
 
 ## Release & Visibility TODOs (Human-Gated)
 
@@ -133,6 +132,8 @@ The four-batch audit is complete and the claim is released. See [the 50-entry st
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-06 codex-scheduled (`5a025234`, unrefereed). Proved that optimized clique-fitting quantum functionals, partition rank, and slice rank have the asymptotic Haemers rate. For odd cycles this rate is half the cycle length. Proved exact fitting ranks 14 and 49 for the square and cube of the seven-cycle and the quantum-functional hashing barrier under explicit repeated-word support. The 66,796 exact finite checks, catalog, statement lock, and site build passed. The seven-cycle capacity remains open. Claim released.
 
 - 2026-12-06 sol-lean-polar-finish (`57c8794f`). Proved the frozen fixed-kernel BSC scaling statement with the exact successive cancellation decoder. The verifier returned `OK proof` with only standard axioms. All 42 individual kernel replays, the 169-file statement lock, the catalog check, and the site build passed. The catalog entry is solved and proved. Claim released. [Verification](attempts/polar-code-scaling-exponent/2026-12-06-sol-lean-polar-finish.md)
 
