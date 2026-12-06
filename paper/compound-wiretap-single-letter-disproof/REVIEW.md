@@ -8,7 +8,7 @@ category: security-privacy
 review_rounds: 3
 last_reviewed: 2026-12-04
 verdict_summary: "Accepted as a Correspondence: both one-use LKPS rates of the two-bit selector are zero while its regularized secrecy capacity is exactly one half bit per use (Lean), read operationally through the audited Bjelakovic-Boche-Sommerfeld coding theorem; to our literature search, the first explicit gap driven by eavesdropper uncertainty alone, complementing Chia-El Gamal."
-next_steps: "Binding: coordinator independently replays lake build, leanchecker and #print axioms on the PaperProofs umbrella, its six Selector support modules and the Solutions module. Optional: Lean proof of the odd-length padding and of the three-input alternating-slot example."
+next_steps: "Accepted; coordinator Lean 4 build, standard-axiom guard, and leanchecker replay verified (2026-12-05). Optional: Lean proof of the odd-length padding and of the three-input alternating-slot example."
 tags: [compound-wiretap, strong-secrecy, multiletter, channel-prefixing, verified-counterexample]
 ---
 
@@ -16,7 +16,7 @@ tags: [compound-wiretap, strong-secrecy, multiletter, channel-prefixing, verifie
 
 ## Editorial verdict
 
-- **Status:** t-it-ready after the round-3 fresh-context referee pass of 2026-12-04 (see the end of this file), conditional on the coordinator's Lean replay. The exact capacity and the eavesdropper-only mechanism give adequate novelty beyond the legitimate-side separation of Chia and El Gamal.
+- **Status:** `t-it-ready` after the round-3 fresh-context referee pass of 2026-12-04 (see the end of this file) and coordinator Lean 4 replay (`lake build` + `run_cmd` axiom guard + `leanchecker` verified on 2026-12-05). The exact capacity and the eavesdropper-only mechanism give adequate novelty beyond the legitimate-side separation of Chia and El Gamal.
 - **Scope:** A classical finite-alphabet separation of the published LKPS achievable expression and the regularized secrecy capacity, with one legitimate marginal and two fixed eavesdropper states. The manuscript determines the exact secrecy capacity and verifies two explicit coding constructions.
 - **Standalone compliance:** IEEEtran review format and the standard attribution. Verified zero internal paths or repository framing in the manuscript and bibliography.
 - **Build check:** Tectonic compiled the revised manuscript with zero errors, undefined citations or references, overfull boxes, and bookmark warnings.

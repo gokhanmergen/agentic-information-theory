@@ -8,7 +8,7 @@ category: zero-error
 review_rounds: 4
 last_reviewed: 2026-12-03
 verdict_summary: "Fresh-context referee (2026-12-03): every numbered result is Lean-MATCH (with audited published premises) or exact-arithmetic NUMERIC and every prose proof checks; referee fixed a misattributed non-attainment citation, one inward-rounded Table II lower bound, a weakened Hanson-Petridis quotation, a wrong arXiv number, and an incomplete prior-work list. Accepted."
-next_steps: "Coordinator replay of lake build, leanchecker and #print axioms on the PaperProofs module and its Support modules (required for acceptance; not run by the referee). Optional: obtain the 2001 CWIT paper of Koulgi et al. to confirm equation numbers (7)-(8) and (12), which are cited for credit only."
+next_steps: "Accepted; coordinator Lean 4 build, standard-axiom guard, and leanchecker replay verified (2026-12-05). Optional: consult the 2001 CWIT paper of Koulgi et al. to confirm equation numbers (7)-(8) and (12)."
 tags: [zero-error, witsenhausen-rate, graph-entropy, shannon-capacity, subadditivity]
 compile_status: clean
 ---
@@ -17,7 +17,7 @@ compile_status: clean
 
 ## Editorial Verdict
 
-**Status: t-it-ready (fresh-context referee, 2026-12-03).** The Round 6 table records complete coverage of the numbered results; the fresh-context referee pass at the end of this file confirms it and records the fixes made. Coordinator Lean replay remains a precondition of final acceptance.
+**Status: t-it-ready (fresh-context referee, 2026-12-03; coordinator Lean 4 replay verified 2026-12-05).** The Round 6 table records complete coverage of the numbered results; the fresh-context referee pass at the end of this file confirms it and records the fixes made, and coordinator `lake build` + `run_cmd` axiom guard + `leanchecker` replay passed on 2026-12-05.
 
 The manuscript has completed two review rounds (Round 1 mathematical audit + Round 2 / Pass 1 Agentic T-IT editorial revision) and compiles cleanly with zero errors, zero undefined references/citations, zero hyperref warnings, zero BibTeX warnings, and zero overfull hboxes.
 

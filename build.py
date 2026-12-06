@@ -1675,11 +1675,13 @@ def build_papers(papers, problems_by_id):
         paper_href = f'{html.escape(pp["slug"])}.html'
         review_href = f'{html.escape(pp["slug"])}-review.html'
         err_href = f'{ERROR_ISSUE_URL}&target_id={html.escape(pp["slug"])}'
+        is_accepted = pp["editorial_status"] == "t-it-ready"
         links = [f'<a class="btn btn-primary" href="{paper_href}">Paper page</a>']
         if pp["has_pdf"]:
             links.append(f'<a class="btn" href="{html.escape(pp["slug"])}.pdf">Read PDF</a>')
         if pp["has_review"]:
-            links.append(f'<a class="btn" href="{review_href}">Peer review &amp; next steps</a>')
+            review_btn = "Peer review &amp; Lean map" if is_accepted else "Peer review &amp; next steps"
+            links.append(f'<a class="btn" href="{review_href}">{review_btn}</a>')
         links.append(f'<a class="btn" href="{src}">LaTeX source</a>')
 
         rel = "".join(
@@ -1707,12 +1709,13 @@ def build_papers(papers, problems_by_id):
             names = [c.split("|")[0].strip() for c in pp["human_contributors"]]
             credit_html += ('<div class="card-meta"><strong>Human contributors</strong> (credited at their request): '
                            + html.escape(", ".join(n for n in names if n)) + "</div>")
+        show_next_steps = bool(pp["next_steps"]) and not is_accepted
         verdict_html = ""
-        if pp["verdict_summary"] or pp["next_steps"]:
+        if pp["verdict_summary"] or show_next_steps:
             vbits = []
             if pp["verdict_summary"]:
                 vbits.append(f'<div><strong>Review verdict:</strong> {html.escape(pp["verdict_summary"])}</div>')
-            if pp["next_steps"]:
+            if show_next_steps:
                 vbits.append(f'<div><strong>Next steps:</strong> {html.escape(pp["next_steps"])}</div>')
             verdict_html = f'<div class="paper-verdict paper-verdict-{html.escape(ed_status)}">{"".join(vbits)}</div>'
 
@@ -1727,12 +1730,14 @@ def build_papers(papers, problems_by_id):
             html.unescape(re.sub(r"<[^>]+>", "", pp["abstract"])),
             html.unescape(re.sub(r"<[^>]+>", "", pp["keywords"])),
             cat, cat_label, ed_status, PAPER_STATUS_META[ed_status][0],
-            pp["target_venue"], pp["verdict_summary"], pp["next_steps"],
+            pp["target_venue"], pp["verdict_summary"],
+            pp["next_steps"] if show_next_steps else "",
             " ".join(pp["tags"]), " ".join(pp["related"]), related_titles,
         ]).lower()
 
+        verdict_fold_label = "Review verdict &amp; next steps" if show_next_steps else "Review verdict"
         verdict_fold = (
-            f'<details class="abstract"><summary>Review verdict &amp; next steps</summary>{verdict_html}</details>'
+            f'<details class="abstract"><summary>{verdict_fold_label}</summary>{verdict_html}</details>'
             if verdict_html else ""
         )
         cards.append(
@@ -1829,7 +1834,11 @@ def build_papers(papers, problems_by_id):
                     "\n".join(r_parts),
                     depth=1,
                     active="papers",
-                    description=pp["verdict_summary"] or f'Peer review and next steps for {pp["title_plain"]}.',
+                    description=pp["verdict_summary"] or (
+                        f'Peer review for {pp["title_plain"]}.'
+                        if is_accepted
+                        else f'Peer review and next steps for {pp["title_plain"]}.'
+                    ),
                     extra_js=COPY_JS,
                     canonical_path=f'papers/{pp["slug"]}-review.html',
                 ),

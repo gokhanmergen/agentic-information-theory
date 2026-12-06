@@ -8,7 +8,7 @@ category: statistical-info-theory
 review_rounds: 4
 last_reviewed: 2026-12-02
 verdict_summary: "Anti-correlated QSC(m, alpha) hypercontractivity: two-valued operator-norm extremality for p >= 2 or q <= 2, certified three-valued maximizers in 1 < p < 2 < q, a weighted AM-GM self-dual contraction, and single-orientation ribbon tests; every stated result is Lean-backed (MATCH) or NUMERIC (re-run, certified). The fresh referee pass found and fixed uncited prior art (Kripner et al., Hexagon 2611.00051, Thm 6.1, which contains Thm 5 and the lambda >= 0 single-orientation statement); novelty now rests on the lambda < 0 results."
-next_steps: "Accepted. Coordinator re-runs lake build / leanchecker / axioms. Optional: confirm Wolff (2007) Thm 3.1, Nair-Wang (ISIT 2016) and Kripner et al. Thm 6.1 against the originals."
+next_steps: "Accepted; coordinator Lean 4 build, standard-axiom guard, and leanchecker replay verified (2026-12-05). Optional: confirm Wolff (2007) Thm 3.1, Nair-Wang (ISIT 2016) and Kripner et al. Thm 6.1 against the originals."
 tags: [hypercontractivity, q-ary-symmetric-channel, operator-norm, anti-correlated, bonami-beckner]
 compile_status: clean
 ---

@@ -8,7 +8,7 @@ category: source-coding
 review_rounds: 2
 last_reviewed: 2026-12-04
 verdict_summary: "Accepted after fresh-context referee: Theorem 1 (exact one-bit value of the optimized Tian-Mohajer-Diggavi converse and the operational floor 1+1/512 at (17/32,1/16,1/20)) matches the Lean theorem strict_gap; the frozen bound matches TMD (25)-(27) and the Song-Shao-Chen Gaussian evaluation; all proof steps and roundings re-checked; no prior non-tightness result found."
-next_steps: "None blocking. Coordinator to confirm its own kernel/axiom replay of PaperProofs.GaussianThreeDescriptionMdConverse.strict_gap alongside the already replayed disproof. Optional: compare TMD equation numbers against the IEEE journal version if it becomes accessible."
+next_steps: "Accepted; coordinator Lean 4 build, standard-axiom guard, and leanchecker replay verified (2026-12-05). Optional: compare TMD equation numbers against the IEEE journal version if it becomes accessible."
 tags: [multiple-descriptions, gaussian-sources, rate-distortion, converse, lean-verified]
 ---
 

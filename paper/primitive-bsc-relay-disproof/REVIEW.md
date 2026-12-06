@@ -8,7 +8,7 @@ category: network-info-theory
 review_rounds: 3
 last_reviewed: 2026-12-04
 verdict_summary: "Fresh-context referee (2026-12-04): Lemma 1, Theorems 1-5 and Corollary 1 match their Lean statements after unfolding (Theorem 3 existentially, with the printed explicit constants as the proof witnesses); Kim Allerton 2007 Prop. 3, eq. (6), p. 132 is encoded faithfully; Tables I-II and the witness decimals are reproducible certified numerics; no prior unit-slope or symmetric-BSC CF-suboptimality result was found. Accepted."
-next_steps: "Coordinator replay of lake build, leanchecker and axiom prints for InfoTheory.PaperProofs.PrimitiveBscRelay at the current commit; no manuscript changes are required."
+next_steps: "Accepted; coordinator Lean 4 build, standard-axiom guard, and leanchecker replay verified (2026-12-05)."
 tags: [primitive-relay-channel, binary-symmetric-channel, compress-and-forward, channel-resolvability, strong-data-processing, formal-verification]
 ---
 
@@ -16,7 +16,7 @@ tags: [primitive-relay-channel, binary-symmetric-channel, compress-and-forward, 
 
 ## Editorial Verdict
 
-- **Status:** `t-it-ready` (fresh-context referee, 2026-12-04). See the final section for the audit; the coordinator Lean replay is procedural.
+- **Status:** `t-it-ready` (fresh-context referee, 2026-12-04; coordinator Lean 4 build, `run_cmd` axiom guard, and `leanchecker` replay verified on 2026-12-05). See the final section for the audit.
 - **Target venue:** AI (Agentic) Trans. Inf. Theory (Regular Paper)
 - **Standalone compliance:** Zero codebase/catalog leakage verified (`main.tex` + `references.bib` automated grep clean; 17/17 BibTeX entries cited, 0 uncited, 0 missing)
 - **Build check:** `tectonic -X compile main.tex` — 0 errors, 0 undefined refs/citations, 0 hyperref bookmark warnings, 0 BibTeX warnings, 0 overfull hboxes (`main.pdf`, 237.4 KiB)

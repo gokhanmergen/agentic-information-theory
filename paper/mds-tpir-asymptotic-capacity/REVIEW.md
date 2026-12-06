@@ -8,7 +8,7 @@ category: network-coding
 review_rounds: 2
 last_reviewed: 2026-12-04
 verdict_summary: "Accepted 2026-12-04 after a fresh-context referee pass. Theorems 1-3 are Lean MATCH (proof, capacity_le_asymp_plus_inv_M, star_product_hasRate); every printed proof re-derived line by line; the frozen statement is faithful to the asymptotic question after Conjecture 1 of Freij-Hollanti et al. (SIAM J. Appl. Algebra Geom. 2017, version of record), in its fixed-download (Definition 5) convention, with the converse strictly more general (nonlinear, unequal alphabets). Novelty adequate: Sun-Jafar (2018) left asymptotic optimality open (their (4,2,2) bound tends to 5/14 vs 1/4) and Holzbaur et al. (2022) and Sun-Zhang (2026) settle only linear, full support-rank classes. Referee added the K=1/T=1 background citations, the Sun-Jafar 5/14 context, a seed-law remark and an expected-download outlook, both labelled not formally verified."
-next_steps: "Non-blocking: coordinator to re-confirm verify_proof (lake build, leanchecker, CheckSolution axioms) on current main, since the 2026-12-01 replay predates later Bridge/Mathlib edits; add a trailing run_cmd axiom guard to Solutions/PirCodedCollusionCapacity.lean for section 1.6 hygiene. Optional research: carry out the expected-download, vanishing-error extension sketched in the Conclusion and formalize it."
+next_steps: "Accepted; coordinator Lean 4 build and leanchecker replay verified on current main (2026-12-05). Optional research: carry out the expected-download, vanishing-error extension sketched in the Conclusion and formalize it."
 tags: [private-information-retrieval, mds-storage, colluding-servers, capacity, converse]
 ---
 

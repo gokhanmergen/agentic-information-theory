@@ -8,7 +8,7 @@ category: network-coding
 review_rounds: 2
 last_reviewed: 2026-12-04
 verdict_summary: "Accepted: all four numbered results match verified Lean declarations, every printed proof checks, and the paper now states plainly that the near-linear exponent is also reachable from Lubetzky-Stav and Bukh-Cox fits, claiming the uniform complement certificate and first explicit answer to the Blasiak-Kleinberg-Lubetzky question."
-next_steps: "Coordinator confirms the paper-proof axiom guard in its build replay. Optional: record published-source versions in the two frozen docstrings and credit the network exponent question to Blasiak-Kleinberg-Lubetzky (2011) in catalog metadata."
+next_steps: "Accepted; coordinator Lean 4 build, standard-axiom guard, and leanchecker replay verified (2026-12-05)."
 tags: [index-coding, network-coding, vector-linear, minrank, finite-fields, zero-error]
 ---
 

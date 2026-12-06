@@ -8,7 +8,7 @@ category: network-info-theory
 review_rounds: 2
 last_reviewed: 2026-12-02
 verdict_summary: "Pass 2 (fresh-context referee). Mathematics re-derived and independently re-computed; no error found in the achievability, the finite-n error analysis, or the converse. Every Theorem/Proposition/Lemma matches a kernel-verified Lean theorem for the region R_NE as defined in the paper. Blocking finding: the published Nair-El Gamal Prop. 5 (TIT 2009, eq. (18), with rate transfer) is NOT the region in the paper or in the formal statement; that region is the arXiv-preprint form, which is contained in the published one. The witness still lies outside the published region (the converse uses only two inequalities common to both forms), and the paper now says so, but that extension is not Lean-verified. Title changed to 'Strict Sub-Optimality of ...'. Novelty: no prior proof of non-tightness found."
-next_steps: "Accepted. Every stated result is Lean-verified (Solutions/DegradedMessageSetsBcThreeReceivers + PaperProofs/Dms3PublishedRegion; coordinator re-check: build, leanchecker, standard axioms), including the published eq. (18) region (Theorem 1(d)). Sources were checked: NE09 journal and arXiv versions, the El Gamal-Kim lecture notes, Saeedi Bidokhti et al., Salman-Varanasi, Romero-Varanasi. Optional: the Nair-Yazdanpanah ISIT 2017 full text. Ship the 273-triangle certificate as supplementary material."
+next_steps: "Accepted; coordinator Lean 4 build, standard-axiom guard, and leanchecker replay verified (2026-12-05). Optional: consult the Nair-Yazdanpanah ISIT 2017 full text if access becomes available."
 tags: [broadcast-channel, degraded-message-sets, three-receiver-dmbc, indirect-decoding, marton-coding, formal-verification]
 ---
 

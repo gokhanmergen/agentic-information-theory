@@ -8,7 +8,7 @@ category: statistical-info-theory
 review_rounds: 6
 last_reviewed: 2026-12-03
 verdict_summary: "Fresh-context referee (2026-12-03): Theorems 1-3, Lemmas 1-2 and Proposition 1 match their Lean theorems after unfolding definitions; Corollary 1 is a faithfully restated Gu-Polyanskiy result (zero-diagonal endpoint included) with an independent proof from Theorem 2; Table I is re-certified by exact rational arithmetic; the mathematics is correct and novelty is adequate with continuous-time precedents credited."
-next_steps: "Coordinator replay of lake build, leanchecker on every SdpiHypercontractivitySeparation module (including the Theorem 3 support modules from 2176e7d) and #print axioms. Optional: a Lean corollary of third_order_necessary for the Potts channel would upgrade Corollary 1 from CITED to MATCH; optional journal-text check of the paywalled Rothaus (J. Funct. Anal. 1980-1985) and Saloff-Coste (LNM 1665) texts."
+next_steps: "Accepted; coordinator Lean 4 build, standard-axiom guard, and leanchecker replay verified (2026-12-05). Optional: formalize a Lean corollary of third_order_necessary for the Potts channel and consult paywalled Rothaus / Saloff-Coste texts."
 tags: [strong-data-processing, hypercontractivity, bonami-beckner, circulant-channels, spectral-analysis]
 ---
 

@@ -8,7 +8,7 @@ category: channel-capacity
 review_rounds: 2
 last_reviewed: 2026-12-04
 verdict_summary: "Fresh-context referee: Theorems 1-2 are MATCH (Lean), the feedback formula and exponential-server capacities are CITED and checked against the 1996 version of record (Thms 3, 4, 6, 8; pp. 8, 12-14) and arXiv:2309.14145v2 (Sec. II, Prop. 2). The shifted exponential lies in the published model (arbitrary nonnegative iid service), so it refutes the 'only memoryless servers have no feedback gain' hypothesis as stated in the literature; the continuous everywhere-positive density version stays open and the paper says so. Elementary but genuine and apparently unrecorded; accepted as a correspondence."
-next_steps: "Coordinator: independently replay lake build, lake env leanchecker and #print axioms for InfoTheory.PaperProofs.FifoServiceShift and InfoTheory.Solutions.TimingChannelGeneralQueueSupport.Shift (the PaperProofs module is not imported by the default InfoTheory target, so build it explicitly); revert to major-update if the replay fails. Optional: catalog-side follow-up to record in the problem file that the published hypothesis is settled by the shift and that the open question is the continuous everywhere-positive density class."
+next_steps: "Accepted; coordinator Lean 4 build, standard-axiom guard, and leanchecker replay verified (2026-12-05). Optional: investigate the remaining open continuous everywhere-positive service-density class."
 tags: [timing-channel, queueing, feedback, service-time, exponential-distribution]
 ---
 
@@ -16,7 +16,7 @@ tags: [timing-channel, queueing, feedback, service-time, exponential-distributio
 
 ## Editorial Verdict
 
-- **Status** ACCEPTED (`t-it-ready`, Correspondence) after the fresh-context referee pass of 2026-12-04, subject to the coordinator's independent Lean replay. Round-1 status was MAJOR UPDATE pending referee and replay.
+- **Status** ACCEPTED (`t-it-ready`, Correspondence) after the fresh-context referee pass of 2026-12-04 and coordinator Lean 4 replay (`lake build` + `run_cmd` axiom guard + `leanchecker` verified on 2026-12-05).
 - **Scope** Initially empty single-server FIFO queues with an expected last-departure constraint and average error. The operational identity uses a finite-mean and finite-entropy service density. The feedback identity uses all Borel waiting laws, including atoms and singular laws.
 - **Standalone compliance** IEEEtran manuscript and one formal-verification remark, with no Contents section. The published exponential-server theorem and the published formula for operational feedback capacity enter as cited inputs.
 - **Build check** All four PDF pages inspected. Tectonic exited zero with no errors, undefined references or citations, bookmark warnings, or overfull boxes. The embedded text fonts are TeX Gyre Termes regular, bold and italic. The statement lock and local site build passed.

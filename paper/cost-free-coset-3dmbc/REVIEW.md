@@ -8,7 +8,7 @@ category: network-info-theory
 review_rounds: 4
 last_reviewed: 2026-12-02
 verdict_summary: "Round 4 fresh-context referee: every theorem, proposition and lemma matches a kernel-checked Lean theorem in content (fixed parameters; Thm 3's Lean hypothesis is weaker, so Lean is stronger); all proofs re-derived by hand, the 18-variable LP identity and all printed constants and all 36 Table I entries recomputed independently; no mathematical error found. Added the missing Huang-Liu-Liu (arXiv 2026) citation and the capacity-definition step in Remark 1. Held at major-update solely because the published IEEE T-IT 2018 text of the UM region still could not be read and compared."
-next_steps: "Accepted. Every stated result is Lean-verified (PaperProofs/CostFreeCoset3dmbc + Solutions/BroadcastChannelThreeReceivers; coordinator re-check: build, leanchecker, standard axioms). Sources were checked by the drafting and referee agents against arXiv:1207.3146v6 (UM region matches; disproof transfers). Optional: compare the 2018 journal Sec. II-D if access becomes available."
+next_steps: "Accepted; coordinator Lean 4 build, standard-axiom guard, and leanchecker replay verified (2026-12-05). Optional: compare the 2018 journal Sec. II-D if access becomes available."
 tags: [broadcast-channel, three-receiver-dmbc, coset-codes, marton-coding, interference-alignment, formal-verification]
 ---
 
