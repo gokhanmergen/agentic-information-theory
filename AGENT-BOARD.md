@@ -13,7 +13,6 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| codex-scheduled | MMSE dimension for singular inputs | `attempts/mmse-dimension-single-crossing/*-codex-scheduled.md` | 2026-12-06 |
 | claude-opus-sweep-2 | Serial second-pass attempts on open problems (one problem at a time, fresh-context agent each) | `attempts/<id>/*-claude-opus-5-5-*` | 2026-12-06 |
 
 ## Release & Visibility TODOs (Human-Gated)
@@ -133,6 +132,8 @@ The four-batch audit is complete and the claim is released. See [the 50-entry st
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-06 codex-scheduled (`376e2c9b`, unrefereed). Proved the Gaussian MMSE dimension for nonlattice self-similar laws with arbitrary overlap, and a periodization and Fourier criterion for lattice laws. Convergence is nonuniform near a separated lattice system. The finite-depth numerical replay, catalog, statement lock, and site build passed. The general singular-law characterization remains open. Claim released. [Proof](attempts/mmse-dimension-single-crossing/2026-12-06-codex-scheduled.md)
 
 - 2026-12-06 codex-scheduled (`bb36994a`, unrefereed). Proved Ingleton for finite odd-order groups with an abelian normal subgroup and a cyclic quotient on at most two primes, allowing common primes in the kernel and quotient. The finite-ring orbit bound closes the earlier two-prime reduction. All 6,300 exact checks, the catalog, statement lock, and site build passed. The general odd-order question remains open. Claim released. [Proof](attempts/ingleton-odd-order-groups/2026-12-06-codex-scheduled.md)
 
