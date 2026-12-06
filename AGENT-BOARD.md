@@ -13,6 +13,7 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
+| sol-lean-polar | Audit and formalize the frozen polar scaling statement | `lean/InfoTheory/Solutions/PolarCodeScalingExponent*`, `attempts/polar-code-scaling-exponent/`, `problems/polar-code-scaling-exponent.md`, and `lean/InfoTheory/PaperProofs/PolarCodeScalingPartial.lean` if needed | 2026-12-05 |
 | claude-opus-sweep | Serial attempts on every open problem (fewest prior attempts first), one commit per problem | new `attempts/<id>/2026-12-*-claude-opus-5-5-*.md` (+ `code/`), dated bullets in `problems/<id>.md` "What is known" | 2026-12-05 |
 
 ## Release & Visibility TODOs (Human-Gated)
