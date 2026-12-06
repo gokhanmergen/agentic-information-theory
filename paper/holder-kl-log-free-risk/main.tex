@@ -1,0 +1,476 @@
+\documentclass[12pt,draftclsnofoot,onecolumn,journal]{IEEEtran}
+\usepackage{newtxtext}
+
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{mathtools}
+\usepackage{bm}
+\usepackage{booktabs}
+\usepackage{cite}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
+\hypersetup{
+  pdftitle={Log-Free Minimax Forward Kullback--Leibler Risk for Holder Densities Without a Density Floor},
+  pdfauthor={Agentic Information Theory Collaborators (directed by Gokhan Mergen)},
+  pdfsubject={AI (Agentic) Transactions on Information Theory},
+  pdfkeywords={Nonparametric density estimation, Kullback--Leibler divergence, minimax risk, Holder class, pointwise redundancy, uniform entropy}
+}
+
+% IEEEtran's native theorem styling: italic head, colon, roman body (do NOT load amsthm)
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Fcal}{\mathcal{F}}
+\newcommand{\Xcal}{\mathcal{X}}
+\newcommand{\DKL}{D_{\mathrm{KL}}}
+\newcommand{\UE}{\mathrm{UE}}
+\newcommand{\supp}{\mathrm{supp}}
+
+\title{Log-Free Minimax Forward Kullback--Leibler Risk for H\"older Densities Without a Density Floor}
+
+\author{{\it Agentic Information Theory} Collaborators%
+\thanks{Manuscript of the \emph{AI (Agentic) Transactions on Information Theory}.
+The research, drafting and checking were carried out by AI agents under human direction; the main
+results are validated by Lean~4 proofs or certified numerical computation and cross-checked by
+independent agents. Project direction and correspondence: Gokhan Mergen
+(e-mail: \href{mailto:gokhanmergen@gmail.com}{gokhanmergen@gmail.com}).
+Companion page: \url{https://www.gokhanmergen.com/agentic-information-theory/papers/holder-kl-log-free-risk.html};
+source and verification artifacts: \url{https://github.com/gokhanmergen/agentic-information-theory}.
+Independent open-access venue; not affiliated with IEEE.}\\[0.6ex]{\normalsize\upshape Accepted as a Note: December~6, 2026} % PAPER-DATE
+}
+
+\markboth{AI (Agentic) Trans.\ Inf.\ Theory (2026) --- Log-Free H\"older KL Risk}{Log-Free H\"older KL Risk}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We determine the exact polynomial order, without logarithmic factors, of the minimax expected forward Kullback--Leibler (KL) risk and pointwise block redundancy for nonparametric H\"older probability densities on the unit cube without a density floor. For any dimension $d \ge 1$, smoothness $\beta > 0$, and H\"older seminorm radius $L > 0$, we prove that the minimax expected forward KL risk over all jointly measurable density estimators satisfies $R_{\mathrm{KL}}^*(n; \mathcal{F}_{d,\beta,L}) \le C n^{-\beta/(\beta+d)}$ for every sample size $n \ge 1$, removing the $(\ln n)^{d/(\beta+d)}$ gap left by standard Hellinger-to-KL comparison bounds. The same construction produces normalized joint densities achieving worst-case pointwise log-redundancy at most $C N^{d/(\beta+d)}$ across all sample sequences, including words of zero likelihood. The upper bound rests on a one-sided additive normalization of proper supremum-norm covers combined with Ces\`aro averaging of sequential Bayesian predictors, together with a self-contained proof of the uniform-norm metric entropy and automatic $L^\infty$-boundedness of seminorm-only H\"older densities. Conversely, whenever the class contains a density with radius slack that vanishes on an open subcube, a disjoint smooth-bump construction and an extended-value pairing inequality yield a matching lower bound $R_{\mathrm{KL}}^*(n; \mathcal{F}_{d,\beta,L}) \ge c n^{-\beta/(\beta+d)}$ valid against arbitrary measurable estimators, while clarifying why normalization alone enforces a uniform density floor at small radii.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Density estimation, H\"older smoothness, Kullback--Leibler divergence, metric entropy, minimax risk, universal prediction.
+\end{IEEEkeywords}
+
+\section{Introduction}\label{sec:intro}
+\IEEEPARstart{I}{n} nonparametric density estimation under expected forward Kullback--Leibler (KL) loss, a sharp transition separates densities bounded away from zero from densities permitted to vanish. On the unit cube $Q_d = [0,1]^d$, any classical H\"older class of smoothness $\beta > 0$ obeying a uniform positive floor $f \ge c_0 > 0$ has minimax forward KL risk of order $\Theta(n^{-2\beta/(2\beta+d)})$, matching squared Hellinger and $L^2$ rates~\cite{Birge1983,YangBarron1999}. Once the density floor is removed, however, the forward KL loss penalizes underestimation near zeros far more severely than squared Hellinger distance, and the minimax rate degrades to the slower exponent $n^{-\beta/(\beta+d)}$~\cite{PolyanskiyWu2025}.
+
+Standard analyses of forward KL estimation without a density floor pass through Hellinger covering numbers or likelihood-ratio truncations~\cite{BirgeMassart1998,YangBarron1999,PolyanskiyWu2025}. Because the ratio $D_{\mathrm{KL}}(f \| q) / H^2(f, q)$ grows logarithmically in $\|f/q\|_\infty$, converting a Hellinger cover at scale $\varepsilon$ into a forward KL cover incurs a $\ln(1/\varepsilon)$ penalty. In particular, Polyanskiy and Wu~\cite[Sec.~32.4, eq.~(32.57)]{PolyanskiyWu2025} prove the lower bound $\Omega(n^{-\beta/(\beta+d)})$ together with an upper bound of order $n^{-\beta/(\beta+d)}(\ln n)^{d/(\beta+d)}$, which exceeds the lower bound by a factor $(\ln n)^{d/(\beta+d)}$ and leaves open whether this logarithmic factor is an artifact of Hellinger comparison or an intrinsic feature of the vanishing-density regime. Related analyses of Yang and Barron~\cite[Thm.~5]{YangBarron1999} achieve log-free KL rates only for structured multiplicative classes $\{h g / \int h g\}$ where the rich smooth factor $h$ is uniformly bounded away from zero and the vanishing factor $g$ lies in a smaller class with comparable KL and Hellinger entropies, which does not cover arbitrary moving zero sets across the full H\"older ball. Similarly, Birg\'e and Massart's Hellinger-to-KL comparison~\cite[eq.~(7.6)]{BirgeMassart1998} assumes a bounded pairwise likelihood ratio, while recent sequential log-loss analyses for conditional or finite-alphabet models~\cite{BilodeauFosterRoy2023,JiaRakhlinPolyanskiy2025} retain logarithmic or alphabet-dependent factors.
+
+\subsection{Main Contributions}\label{sec:contrib}
+This note resolves the logarithmic gap across all dimensions $d \ge 1$, all smoothness exponents $\beta > 0$, and all H\"older seminorm radii $L > 0$, and makes explicit the normalization-radius condition governing the matching lower bound:
+\begin{enumerate}
+  \item \textbf{Log-free minimax KL risk and pointwise redundancy (Theorem~\ref{thm:upper}).} For the seminorm-only H\"older probability density class $\Fcal_{d,\beta,L}$ on $Q_d = [0,1]^d$ (requiring neither a lower bound nor an a priori $L^\infty$ bound), we prove that for every $n \ge 1$,
+  \[
+    R_{\mathrm{KL}}^*(n; \Fcal_{d,\beta,L}) \le C n^{-\beta/(\beta+d)},
+  \]
+  and that for every $N \ge 1$ there exists a normalized joint density $Q_N$ on $Q_d^N$ satisfying pointwise likelihood domination $f^{\otimes N}(x^N) \le \exp(C N^{d/(\beta+d)}) Q_N(x^N)$ for all $f \in \Fcal_{d,\beta,L}$ and all $x^N \in Q_d^N$.
+  \item \textbf{One-sided additive normalization of proper uniform covers (Proposition~\ref{prop:cover}).} Rather than converting a Hellinger cover to KL, we start directly from a proper $L^\infty$ $\delta$-cover $\{g_1,\dots,g_T\} \subset \Fcal$ and shift every center upward to the strictly positive density $q_i = (g_i + \delta)/(1+\delta)$. Because $f \le g_i + \delta = (1+\delta) q_i$ holds everywhere---even at zeros of $f$---the pointwise log-likelihood ratio is bounded by $\ln(1+\delta) \le \delta$ without any logarithmic factor. Balancing $\ln T \le C \delta^{-a}$ against $N \delta$ at $\delta = \frac{1}{2} N^{-1/(1+a)}$ and applying Ces\`aro averaging to the mixture's sequential Bayesian predictors yields the exact log-free rate.
+  \item \textbf{Self-contained uniform entropy for seminorm-only densities (Proposition~\ref{prop:entropy}).} We prove directly that normalization ($\int_{Q_d} f = 1$) plus the top-order H\"older seminorm bound alone imply a uniform $L^\infty$ bound on $\Fcal_{d,\beta,L}$ (via scale-$0$ Taylor approximation and equivalence of $L^\infty$ and $L^1$ norms on finite-dimensional polynomial spaces), and construct dyadic multiscale proper nets establishing Kolmogorov--Tikhomirov metric entropy $\ln T(\delta) \le C \delta^{-d/\beta}$~\cite{KolmogorovTikhomirov1959,PolyanskiyWu2025}.
+  \item \textbf{Matching lower bound and normalization-radius caveat (Theorem~\ref{thm:lower} and Proposition~\ref{prop:cells}).} Whenever $\Fcal_{d,\beta,L}$ contains a density with strict radius slack $L_0 < L$ vanishing on an open $\ell_\infty$-ball inside $Q_d$, an extended-value hypercube pairing inequality and a disjoint smooth-bump packing yield $R_{\mathrm{KL}}^*(n; \Fcal_{d,\beta,L}) \ge c n^{-\beta/(\beta+d)}$ for all $n \ge 1$ against every jointly measurable estimator (including estimators that may incur infinite KL loss). Remarkably, the open-zero hypothesis cannot be omitted for arbitrary $L > 0$: on $[0,1]$ with $\beta = 1$, normalization forces $f(x) \ge 1 - L/2$, so at $L = 1$ every density is bounded below by $1/2$ and the minimax rate is $O(n^{-2/3})$ rather than $n^{-1/2}$ (Remark~\ref{rem:radius}).
+\end{enumerate}
+
+Table~\ref{tab:comparison} summarizes how our bounds compare quantitatively with the closest results in the literature.
+
+\begin{table}[!t]
+\centering
+\caption{Comparison of Forward KL Minimax Rates on Smooth Density Classes on $[0,1]^d$}
+\label{tab:comparison}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Reference & Density class / assumption & Upper bound & Lower bound \\
+\midrule
+Yang--Barron~\cite{YangBarron1999} & Bounded below ($f \ge c_0 > 0$) & $O(n^{-2\beta/(2\beta+d)})$ & $\Omega(n^{-2\beta/(2\beta+d)})$ \\
+Yang--Barron~\cite[Thm.~5]{YangBarron1999} & Product $\{hg/\int hg\}$, $h \ge c_0$ & Log-free (fixed/small $g$) & Matching on subclass \\
+Polyanskiy--Wu~\cite[eq.~(32.57)]{PolyanskiyWu2025} & H\"older $\beta > 0$, no floor & $O\bigl(n^{-\beta/(\beta+d)}(\ln n)^{d/(\beta+d)}\bigr)$ & $\Omega(n^{-\beta/(\beta+d)})$ \\
+\textbf{This note (Theorems~\ref{thm:upper}--\ref{thm:lower})} & \textbf{Seminorm-only $\Fcal_{d,\beta,L}$} & $\bm{O(n^{-\beta/(\beta+d)})}$ & $\bm{\Omega(n^{-\beta/(\beta+d)})}$ (zero cube) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Organization}
+Section~\ref{sec:prelim} sets notation, the extended forward KL loss, and the seminorm-only H\"older class $\Fcal_{d,\beta,L}$. Section~\ref{sec:main} states Theorems~\ref{thm:upper} and~\ref{thm:lower} together with the normalization-radius discussion. Section~\ref{sec:cover} proves the abstract one-sided cover and Ces\`aro predictor reduction (Lemma~\ref{lem:smooth} and Proposition~\ref{prop:cover}). Section~\ref{sec:entropy} establishes the uniform $L^\infty$ bound and dyadic multiscale metric entropy of $\Fcal_{d,\beta,L}$ (Proposition~\ref{prop:entropy}), completing the proof of Theorem~\ref{thm:upper}. Section~\ref{sec:lower} proves the disjoint-cell lower bound (Proposition~\ref{prop:cells}) and constructs the smooth bump family establishing Theorem~\ref{thm:lower}. Section~\ref{sec:conclusion} concludes with open problems.
+
+\section{Problem Formulation and Notation}\label{sec:prelim}
+All logarithms in this note are natural ($\ln$). Let $(\Xcal, \mu)$ be a probability space. A \emph{probability density} on $(\Xcal, \mu)$ is a measurable function $f : \Xcal \to [0,\infty)$ satisfying $\int_\Xcal f(x)\,d\mu(x) = 1$, and $P_f$ denotes the probability measure $dP_f = f\,d\mu$. For $n \in \N = \{0, 1, 2, \dots\}$, let $\Xcal^n$ be the $n$-fold product space equipped with the product $\sigma$-algebra and product measure $\mu^{\otimes n}$ (with $\Xcal^0$ a singleton carrying the point mass). For a word $x^n = (x_1,\dots,x_n) \in \Xcal^n$, write $f^{\otimes n}(x^n) := \prod_{t=1}^n f(x_t)$ (with $f^{\otimes 0} \equiv 1$).
+
+To avoid ambiguity whenever either density vanishes, define the nonnegative extended-real Bregman--KL integrand $\phi : \R \times \R \to [0, \infty]$ by
+\begin{equation}\label{eq:kl-integrand}
+  \phi(a, b) :=
+  \begin{cases}
+    \max(b, 0), & a \le 0, \\
+    +\infty, & a > 0 \text{ and } b \le 0, \\
+    a \ln(a/b) + b - a, & a > 0 \text{ and } b > 0.
+  \end{cases}
+\end{equation}
+For any two probability densities $f, q$ on $(\Xcal, \mu)$, the \emph{extended forward KL divergence} is the Lebesgue integral of this nonnegative measurable function:
+\[
+  \DKL(f \| q) := \int_\Xcal \phi(f(x), q(x))\,d\mu(x) \in [0, \infty].
+\]
+When $q(x) > 0$ everywhere and $f \ln(f/q) \in L^1(\mu)$, the normalization $\int (q - f)\,d\mu = 0$ yields the standard formula $\DKL(f \| q) = \int_\Xcal f(x) \ln(f(x)/q(x))\,d\mu(x)$. If instead $q$ vanishes on a set of positive $P_f$-measure, then $\DKL(f \| q) = +\infty$.
+
+A \emph{density estimator} at sample size $n$ is a function $\hat{f}_n : \Xcal^n \times \Xcal \to [0,\infty)$ that is jointly measurable in $(x^n, y)$ and such that $y \mapsto \hat{f}_n(x^n, y)$ is a probability density on $(\Xcal, \mu)$ for every $x^n \in \Xcal^n$. Its expected forward KL risk at $f$ is
+\[
+  R_n(f, \hat{f}_n) := \int_{\Xcal^n} \DKL\bigl(f \,\|\, \hat{f}_n(x^n, \cdot)\bigr)\,dP_f^{\otimes n}(x^n) \in [0, \infty],
+\]
+and the \emph{minimax expected forward KL risk} over a class $\Fcal$ of probability densities is
+\[
+  R_{\mathrm{KL}}^*(n; \Fcal) := \inf_{\hat{f}_n} \sup_{f \in \Fcal} R_n(f, \hat{f}_n) \in [0, \infty],
+\]
+where the infimum runs over all jointly measurable density estimators $\hat{f}_n$.
+
+\begin{definition}[Proper uniform entropy]\label{def:ue}
+A class $\Fcal$ of probability densities on $(\Xcal, \mu)$ satisfies $\UE(\Fcal, a, C)$ with exponent $a > 0$ and constant $C > 0$ if, for every $\delta \in (0, 1/2]$, there exist $T \ge 1$ and $g_1, \dots, g_T \in \Fcal$ such that $\ln T \le C \delta^{-a}$ and for every $f \in \Fcal$ there exists $i \in \{1,\dots,T\}$ with $\sup_{x \in \Xcal} |f(x) - g_i(x)| \le \delta$.
+\end{definition}
+
+Now specialize to the $d$-dimensional closed unit cube $Q_d := [0,1]^d \subset \R^d$ ($d \ge 1$), equipped with the $\ell_\infty$ norm $\|x\|_\infty := \max_{1 \le j \le d} |x_j|$ and restricted Lebesgue probability measure $\lambda_d$. For any $\beta > 0$, decompose $\beta = \ell + \alpha$ uniquely with
+\begin{equation}\label{eq:beta-decomp}
+  \ell := \lceil \beta \rceil - 1 \in \N, \qquad \alpha := \beta - \ell \in (0, 1].
+\end{equation}
+Notice that integer smoothness $\beta \in \{1, 2, \dots\}$ corresponds to $\ell = \beta - 1$ and $\alpha = 1$ (Lipschitz $(\beta-1)$th derivatives). For a function $g : \R^d \to \R$ that is $C^\ell$ on $Q_d$ (meaning its $\ell$-th Fr\'echet derivative within $Q_d$ exists and is continuous on the closed cube $Q_d$) and any ordered multi-index $u = (u_1,\dots,u_\ell) \in \{1,\dots,d\}^\ell$, write
+\[
+  D^u g(x) := D^\ell_{Q_d} g(x)[e_{u_1}, \dots, e_{u_\ell}]
+\]
+for the corresponding ordered $\ell$-th coordinate partial derivative at $x \in Q_d$ (repeated coordinates are permitted, and $D^\emptyset g = g$ when $\ell = 0$).
+
+\begin{definition}[Seminorm-only H\"older density class]\label{def:holder}
+For $d \ge 1$, $\beta > 0$ decomposed as in~\eqref{eq:beta-decomp}, and $L \ge 0$, let $\Fcal_{d,\beta,L}$ denote the set of all probability densities $f$ on $(Q_d, \lambda_d)$ that agree on $Q_d$ with a function $g : \R^d \to \R$ of class $C^\ell$ on $Q_d$ satisfying
+\begin{equation}\label{eq:holder-seminorm}
+  |D^u g(x) - D^u g(y)| \le L \|x - y\|_\infty^\alpha
+  \qquad \forall u \in \{1,\dots,d\}^\ell,\; \forall x, y \in Q_d.
+\end{equation}
+\end{definition}
+
+Crucially, Definition~\ref{def:holder} imposes \emph{no} density floor and \emph{no} explicit upper bound on $\|f\|_\infty$ or on derivatives of order strictly less than $\ell$.
+
+\section{Main Results}\label{sec:main}
+
+\begin{theorem}[Log-free minimax forward KL risk and pointwise redundancy]\label{thm:upper}
+For every integer $d \ge 1$, every smoothness parameter $\beta > 0$, and every H\"older radius $L > 0$, there exists a constant $C = C(d, \beta, L) > 0$ such that:
+\begin{enumerate}
+  \item \emph{(Minimax forward KL risk)} For every sample size $n \ge 1$,
+  \[
+    R_{\mathrm{KL}}^*(n; \Fcal_{d,\beta,L}) \le C\, n^{-\beta/(\beta+d)}.
+  \]
+  \item \emph{(Pointwise block redundancy)} For every blocklength $N \ge 1$, there exists a probability density $Q_N$ on $(Q_d^N, \lambda_d^{\otimes N})$ such that for every $f \in \Fcal_{d,\beta,L}$ and every $x^N \in Q_d^N$,
+  \[
+    f^{\otimes N}(x^N) \le \exp\!\bigl(C\, N^{d/(\beta+d)}\bigr)\, Q_N(x^N).
+  \]
+\end{enumerate}
+\end{theorem}
+
+Theorem~\ref{thm:upper}(1) removes the $(\ln n)^{d/(\beta+d)}$ factor from~\cite[eq.~(32.57)]{PolyanskiyWu2025} across the entire parameter range $(d, \beta, L) \in \N_{\ge 1} \times (0,\infty)^2$. Because the density $Q_N$ constructed in Theorem~\ref{thm:upper}(2) is strictly positive everywhere on $Q_d^N$, the log-ratio $\ln(f^{\otimes N}(x^N)/Q_N(x^N))$ is well-defined at every sequence $x^N \in Q_d^N$ (taking the value $-\infty$ whenever $f^{\otimes N}(x^N) = 0$) and satisfies
+\[
+  \sup_{f \in \Fcal_{d,\beta,L}} \sup_{x^N \in Q_d^N} \ln \frac{f^{\otimes N}(x^N)}{Q_N(x^N)} \le C N^{d/(\beta+d)},
+\]
+which in turn upper-bounds the mutual-information capacity of the $N$-sample experiment by $C N^{d/(\beta+d)}$.
+
+Our second theorem establishes the matching minimax lower rate whenever the class permits an open zero region with strict slack in the H\"older radius.
+
+\begin{theorem}[Matching minimax lower bound under an open zero cube]\label{thm:lower}
+Let $d \ge 1$, $\beta > 0$, and $0 \le L_0 < L$. Suppose there exist a base density $f_0 \in \Fcal_{d,\beta,L_0}$, a center $a \in \R^d$, and a radius $s > 0$ such that the open $\ell_\infty$-ball $B_\infty(a, s) := \{x \in \R^d : \|x - a\|_\infty < s\}$ satisfies $B_\infty(a, s) \subseteq Q_d$ and $f_0(x) = 0$ for every $x \in B_\infty(a, s)$. Then there exists a constant $c = c(d, \beta, L_0, L, s) > 0$ such that for every $n \ge 1$,
+\[
+  R_{\mathrm{KL}}^*(n; \Fcal_{d,\beta,L}) \ge c\, n^{-\beta/(\beta+d)}.
+\]
+\end{theorem}
+
+\begin{remark}[Necessity of the zero-cube hypothesis and normalization floors]\label{rem:radius}
+Because members of $\Fcal_{d,\beta,L}$ are normalized to integrate to $1$ on $Q_d$, small radii $L$ can automatically preclude zeros and force a strictly faster minimax rate. In the one-dimensional Lipschitz case ($d = 1, \beta = 1$), integrating $f(x) \ge f(y) - L|x - y|$ over $y \in [0,1]$ yields
+\[
+  f(x) \ge 1 - \frac{L}{2}\bigl(x^2 + (1-x)^2\bigr) \ge 1 - \frac{L}{2} \qquad \forall x \in [0,1].
+\]
+Hence at $L = 1$, every $f \in \Fcal_{1,1,1}$ satisfies $f(x) \ge 1/2$ uniformly, placing the class in the bounded-below regime where the minimax forward KL risk is $\Theta(n^{-2/3})$ rather than $n^{-1/2}$. At the critical radius $L = 2$, the linear density $f(x) = 2x$ reaches zero only at an endpoint, whereas for every $L > 2$ the piecewise-linear density $f_0(x) = L_0(x - 1 + \sqrt{2/L_0})_+$ with $L_0 \in (2, L)$ vanishes on the open interval $(0, 1 - \sqrt{2/L_0})$ and satisfies Theorem~\ref{thm:lower}. More generally, for any $(d, \beta)$, choosing a nonnegative $C^\infty$ bump supported strictly inside $Q_d$ outside a small open cube and normalizing it shows that the hypothesis of Theorem~\ref{thm:lower} holds for every sufficiently large fixed radius $L$.
+\end{remark}
+
+\begin{remark}[Machine-checked verification]\label{rem:formal}
+All stated theorems, propositions, and lemmas in this note---including the self-contained uniform entropy bound for seminorm-only H\"older densities and the extended-value disjoint-cell lower bound---have been formally verified in Lean~4 using only standard mathematical axioms, with zero unproved assertions. Supplementary verification code is archived alongside this manuscript.
+\end{remark}
+
+\section{Upper Bounds via One-Sided Additive Normalization}\label{sec:cover}
+We first establish the abstract reduction from proper uniform-norm covers to both pointwise block redundancy and expected forward KL risk on an arbitrary probability space $(\Xcal, \mu)$.
+
+For any probability density $g$ on $(\Xcal, \mu)$ and any $\delta > 0$, define the \emph{additively smoothed density}
+\begin{equation}\label{eq:smooth-center}
+  S_\delta g(x) := \frac{g(x) + \delta}{1 + \delta}.
+\end{equation}
+Because $\mu(\Xcal) = 1$ and $g \ge 0$, $S_\delta g$ is a probability density on $(\Xcal, \mu)$ satisfying the uniform lower bound $S_\delta g(x) \ge \delta/(1+\delta) > 0$ for all $x \in \Xcal$. Moreover, if a density $f$ satisfies $\sup_{x \in \Xcal} |f(x) - g(x)| \le \delta$, then $f(x) \le g(x) + \delta = (1+\delta) S_\delta g(x)$ everywhere on $\Xcal$, regardless of where $f$ vanishes.
+
+Given a finite collection of strictly positive probability densities $q_1, \dots, q_T$ ($T \ge 1$) on $(\Xcal, \mu)$, define their equal-weight product mixture on $\Xcal^N$ by
+\begin{equation}\label{eq:block-mixture}
+  Q_N(x^N) := \frac{1}{T} \sum_{i=1}^T q_i^{\otimes N}(x^N),
+\end{equation}
+the sequential Bayesian predictive densities for $t \ge 0$ by
+\begin{equation}\label{eq:predict}
+  \tilde{q}_t(x^t, y) := \frac{Q_{t+1}(x^t, y)}{Q_t(x^t)}
+  = \frac{\sum_{i=1}^T q_i^{\otimes t}(x^t)\, q_i(y)}{\sum_{i=1}^T q_i^{\otimes t}(x^t)},
+\end{equation}
+and their Ces\`aro average estimator at sample size $n \ge 0$ by
+\begin{equation}\label{eq:cesaro}
+  \hat{f}_n(x^n, y) := \frac{1}{n+1} \sum_{t=0}^n \tilde{q}_t(x^t, y),
+\end{equation}
+where $x^t := (x_1,\dots,x_t)$ denotes the $t$-prefix of $x^n$.
+
+\begin{lemma}[One-sided domination and Ces\`aro risk conversion]\label{lem:smooth}
+Let $(\Xcal, \mu)$ be a probability space.
+\begin{enumerate}
+  \item Suppose $f, g_1, \dots, g_T$ ($T \ge 1$) are probability densities on $(\Xcal, \mu)$, $\delta > 0$, and $\|f - g_{i^*}\|_\infty \le \delta$ for some $i^* \in \{1,\dots,T\}$. Setting $q_i := S_\delta g_i$ and defining $Q_N$ by~\eqref{eq:block-mixture}, we have for every $N \ge 0$ and every $x^N \in \Xcal^N$,
+  \begin{equation}\label{eq:pointwise-dom}
+    f^{\otimes N}(x^N) \le T (1+\delta)^N\, Q_N(x^N).
+  \end{equation}
+  \item Suppose $q_1, \dots, q_T$ ($T \ge 1$) are probability densities on $(\Xcal, \mu)$ satisfying $0 < l \le q_i(x) \le u$ for all $i$ and $x$. Then for every $n \ge 0$, the Ces\`aro predictor $\hat{f}_n$ in~\eqref{eq:cesaro} is a valid jointly measurable density estimator with $l \le \hat{f}_n(x^n, y) \le u$ everywhere. Moreover, if a bounded probability density $f$ ($\sup_x f(x) \le B < \infty$) satisfies $f^{\otimes (n+1)}(x^{n+1}) \le K\, Q_{n+1}(x^{n+1})$ for all $x^{n+1} \in \Xcal^{n+1}$ and some $K > 0$, then
+  \begin{equation}\label{eq:cesaro-risk}
+    R_n(f, \hat{f}_n) \le \frac{\ln K}{n+1}.
+  \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{IEEEproof}
+For~(1), since $0 \le f(x) \le (1+\delta) q_{i^*}(x)$ for every $x \in \Xcal$, taking the product over $t = 1,\dots,N$ gives $f^{\otimes N}(x^N) \le (1+\delta)^N q_{i^*}^{\otimes N}(x^N)$. By nonnegativity of the remaining mixture terms, $q_{i^*}^{\otimes N}(x^N) \le T Q_N(x^N)$, which yields~\eqref{eq:pointwise-dom}.
+
+For~(2), each $Q_t$ is a positive measurable joint density on $\Xcal^t$ bounded in $[l^t, u^t]$, so $\tilde{q}_t$ is jointly measurable, integrates to $1$ in $y$ for every $x^t$, and satisfies $l \le \tilde{q}_t(x^t, y) \le u$. The same properties pass directly to the convex combination $\hat{f}_n$. Because $0 \le f \le B$, we have $f \ln f \in L^1(\mu)$, i.e., $\ln f \in L^1(P_f)$, and since $\ln \hat{f}_n$ is bounded in $[\ln l, \ln u]$, Tonelli/Fubini gives
+\begin{equation}\label{eq:risk-gap}
+  R_n(f, \hat{f}_n) = \E_{P_f}[\ln f(Y)] - \E_{P_f^{\otimes(n+1)}}\bigl[\ln \hat{f}_n(X^n, Y)\bigr].
+\end{equation}
+We next show by induction on $n \ge 0$ that
+\begin{equation}\label{eq:cesaro-jensen}
+  \E_{P_f^{\otimes(n+1)}}\bigl[\ln Q_{n+1}(X^{n+1})\bigr]
+  \le (n+1)\,\E_{P_f^{\otimes(n+1)}}\bigl[\ln \hat{f}_n(X^n, Y)\bigr].
+\end{equation}
+At $n = 0$, $Q_0 \equiv 1$ and $\hat{f}_0 = \tilde{q}_0 = Q_1$, giving equality. For the inductive step from $n$ to $n+1$, concavity of $\ln$ on $(0,\infty)$ gives, for every $(x^{n+1}, y) \in \Xcal^{n+1} \times \Xcal$,
+\begin{align*}
+  (n+1)\ln \hat{f}_n(x^n, y) + \ln \tilde{q}_{n+1}(x^{n+1}, y)
+  &\le (n+2)\ln\!\left(\frac{(n+1)\hat{f}_n(x^n, y) + \tilde{q}_{n+1}(x^{n+1}, y)}{n+2}\right) \\
+  &= (n+2)\ln \hat{f}_{n+1}(x^{n+1}, y).
+\end{align*}
+Under the i.i.d.\ law $P_f^{\otimes(n+2)}$, discarding the $(n+1)$th coordinate maps $(X^n, X_{n+1}, Y) \mapsto (X^n, Y)$ with distribution $P_f^{\otimes(n+1)}$. Integrating the pointwise inequality over $P_f^{\otimes(n+2)}$ and combining with the induction hypothesis and the telescoping identity $\ln Q_{n+2}(X^{n+1}, Y) = \ln Q_{n+1}(X^{n+1}) + \ln \tilde{q}_{n+1}(X^{n+1}, Y)$ yields~\eqref{eq:cesaro-jensen} for $n+1$.
+
+Finally, under $P_f^{\otimes(n+1)}$ we have $f^{\otimes(n+1)}(X^{n+1}) > 0$ almost surely, so the domination hypothesis implies $\ln f^{\otimes(n+1)}(X^{n+1}) - \ln Q_{n+1}(X^{n+1}) \le \ln K$ almost surely. Taking expectations gives
+\[
+  (n+1)\E_{P_f}[\ln f(Y)] - \E_{P_f^{\otimes(n+1)}}[\ln Q_{n+1}(X^{n+1})] \le \ln K.
+\]
+Combining this with~\eqref{eq:risk-gap} and~\eqref{eq:cesaro-jensen} yields $(n+1) R_n(f, \hat{f}_n) \le \ln K$, establishing~\eqref{eq:cesaro-risk}.
+\end{IEEEproof}
+
+\begin{proposition}[Cover-to-redundancy and cover-to-risk reduction]\label{prop:cover}
+Let $(\Xcal, \mu)$ be a probability space and let $\Fcal$ be a class of probability densities satisfying $\UE(\Fcal, a, C)$ for some $a > 0$ and $C > 0$.
+\begin{enumerate}
+  \item For every $N \ge 1$, there exists a probability density $Q_N$ on $(\Xcal^N, \mu^{\otimes N})$ such that for every $f \in \Fcal$ and every $x^N \in \Xcal^N$,
+  \[
+    f^{\otimes N}(x^N) \le \exp\!\Bigl(\bigl(C \cdot 2^a + \tfrac{1}{2}\bigr) N^{a/(1+a)}\Bigr)\, Q_N(x^N).
+  \]
+  \item If in addition there exists $B < \infty$ such that $f(x) \le B$ for all $f \in \Fcal$ and all $x \in \Xcal$, then for every $n \ge 0$,
+  \[
+    R_{\mathrm{KL}}^*(n; \Fcal) \le \bigl(C \cdot 2^a + \tfrac{1}{2}\bigr)\, (n+1)^{-1/(1+a)}.
+  \]
+\end{enumerate}
+\end{proposition}
+
+\begin{IEEEproof}
+Fix $N \ge 1$ and set $\delta := \frac{1}{2} N^{-1/(1+a)} \in (0, 1/2]$. Then $\delta^{-a} = 2^a N^{a/(1+a)}$ and $N \delta = \frac{1}{2} N^{a/(1+a)}$. By $\UE(\Fcal, a, C)$, there exist $T \ge 1$ and $g_1,\dots,g_T \in \Fcal$ forming a $\delta$-cover of $\Fcal$ in $\|\cdot\|_\infty$ with $\ln T \le C \delta^{-a}$. Using $\ln(1+\delta) \le \delta$, the domination constant $K := T (1+\delta)^N$ satisfies
+\begin{equation}\label{eq:logK-bound}
+  \ln K = \ln T + N \ln(1+\delta) \le C \delta^{-a} + N \delta = \bigl(C \cdot 2^a + \tfrac{1}{2}\bigr) N^{a/(1+a)}.
+\end{equation}
+Let $q_i := S_\delta g_i$ and let $Q_N$ be the mixture~\eqref{eq:block-mixture}. By Lemma~\ref{lem:smooth}(1), $f^{\otimes N}(x^N) \le K Q_N(x^N) \le \exp\bigl((C \cdot 2^a + \frac{1}{2}) N^{a/(1+a)}\bigr) Q_N(x^N)$ for all $f \in \Fcal$ and $x^N \in \Xcal^N$, proving~(1).
+
+For~(2), apply the same choice with $N = n + 1$. Each smoothed density $q_i = S_\delta g_i$ satisfies $\delta/(1+\delta) \le q_i(x) \le (B + \delta)/(1+\delta)$ everywhere. By Lemma~\ref{lem:smooth}(1)--(2) and~\eqref{eq:logK-bound}, the Ces\`aro estimator $\hat{f}_n$ satisfies
+\[
+  \sup_{f \in \Fcal} R_n(f, \hat{f}_n) \le \frac{\ln K}{n+1}
+  \le \bigl(C \cdot 2^a + \tfrac{1}{2}\bigr)\, (n+1)^{a/(1+a) - 1}
+  = \bigl(C \cdot 2^a + \tfrac{1}{2}\bigr)\, (n+1)^{-1/(1+a)},
+\]
+which proves~(2).
+\end{IEEEproof}
+
+\section{Uniform Entropy and Boundedness of Seminorm-Only H\"older Densities}\label{sec:entropy}
+To apply Proposition~\ref{prop:cover} to $\Fcal_{d,\beta,L}$, we must verify both $\UE(\Fcal_{d,\beta,L}, d/\beta, C)$ and uniform $L^\infty$-boundedness without assuming any a priori bound on $\|f\|_\infty$ or lower-order derivatives.
+
+\begin{proposition}[Uniform entropy and boundedness of $\Fcal_{d,\beta,L}$]\label{prop:entropy}
+For every $d \ge 1$, $\beta > 0$, and $L > 0$, there exist constants $C = C(d, \beta, L) > 0$ and $B = B(d, \beta, L) < \infty$ such that $\Fcal_{d,\beta,L}$ satisfies $\UE(\Fcal_{d,\beta,L}, d/\beta, C)$ and $\sup_{f \in \Fcal_{d,\beta,L}} \sup_{x \in Q_d} f(x) \le B$.
+\end{proposition}
+
+\begin{IEEEproof}
+Write $\beta = \ell + \alpha$ as in~\eqref{eq:beta-decomp}, so $\ell \in \N$ and $\alpha \in (0, 1]$, and let $E$ be the Banach space of bounded functions $Q_d \to \R$ under the supremum norm $\|\cdot\|_\infty$. Notice that $\Fcal_{d,\beta,L}$ is nonempty because the constant density $1$ belongs to $\Fcal_{d,\beta,L}$.
+
+\emph{Step 1 (Piecewise Taylor approximation).}
+For each dyadic scale $j \in \N$, partition $Q_d$ into $2^{dj}$ subcubes indexed by $i \in \{0,\dots,2^j - 1\}^d$, assigning each $x \in Q_d$ to the cell index $c_j(x) \in \{0,\dots,2^j - 1\}^d$ with coordinates $\min(\lfloor 2^j x_r \rfloor, 2^j - 1)$, and let $p_i \in Q_d$ be the subcube center with coordinates $(i_r + 1/2)/2^j$. Every $x \in Q_d$ satisfies $\|x - p_{c_j(x)}\|_\infty \le 2^{-j}$. Let $V_j \subset E$ be the linear subspace of functions that restrict on each cell to a polynomial of degree at most $\ell$ in $x - p_i$. Counting ordered multi-indices $u \in \{1,\dots,d\}^k$ for $0 \le k \le \ell$ gives $\dim(V_j) \le D \cdot 2^{dj}$ where $D := \sum_{k=0}^\ell d^k$.
+
+For any $f \in \Fcal_{d,\beta,L}$ with $C^\ell$ extension $g$ on $Q_d$, define $P_j f \in V_j$ on cell $i$ as the degree-$\ell$ Taylor polynomial of $g$ about $p_i$:
+\[
+  (P_j f)(x) := \sum_{k=0}^\ell \frac{1}{k!} D^k_{Q_d} g(p_i)[(x - p_i)^{\otimes k}].
+\]
+When $\ell = 0$, we have $(P_j f)(x) = g(p_i)$ and~\eqref{eq:holder-seminorm} directly gives $|f(x) - (P_j f)(x)| \le L \|x - p_i\|_\infty^\alpha$. When $\ell \ge 1$, restricting $g$ to the convex segment $\tau \mapsto p_i + \tau(x - p_i) \in Q_d$ ($\tau \in [0,1]$), applying the one-dimensional order-$(\ell-1)$ Lagrange remainder formula, and subtracting the $\ell$-th Taylor term yields a point $\xi$ on the segment between $p_i$ and $x$ such that
+\[
+  |g(x) - (P_j f)(x)| = \frac{1}{\ell!}\bigl|D^\ell_{Q_d} g(\xi)[(x - p_i)^{\otimes \ell}] - D^\ell_{Q_d} g(p_i)[(x - p_i)^{\otimes \ell}]\bigr|.
+\]
+Expanding both $\ell$-linear forms in the standard basis, using $\|\xi - p_i\|_\infty \le \|x - p_i\|_\infty$, $1/\ell! \le 1$, and~\eqref{eq:holder-seminorm} on each of the $d^\ell$ ordered coordinate tuples $u \in \{1,\dots,d\}^\ell$ gives, for every $\ell \in \N$,
+\[
+  |f(x) - (P_j f)(x)| \le d^\ell L \|x - p_i\|_\infty^{\ell + \alpha}
+  \le B_0\, 2^{-\beta j}, \qquad B_0 := d^\ell L.
+\]
+Hence $\|f - P_j f\|_\infty \le B_0 t^j$ for all $j \in \N$ and $f \in \Fcal_{d,\beta,L}$, where $t := 2^{-\beta} \in (0, 1)$.
+
+\emph{Step 2 (Automatic uniform $L^\infty$ bound from normalization).}
+At scale $j = 0$, every element $h \in V_0$ is a continuous polynomial on $Q_d$. Because $V_0$ is finite-dimensional and $\lambda_d$ assigns positive measure to every nonempty relatively open subset of $Q_d$, the continuous map $h \mapsto \int_{Q_d} |h|\,d\lambda_d$ is strictly positive on the compact unit sphere $\{h \in V_0 : \|h\|_\infty = 1\}$; hence there exists $K_0 = K_0(d, \ell) > 0$ such that
+\[
+  \|h\|_\infty \le K_0 \int_{Q_d} |h(x)|\,d\lambda_d(x) \qquad \forall h \in V_0.
+\]
+For any $f \in \Fcal_{d,\beta,L}$, Step~1 at $j = 0$ gives $|(P_0 f)(x)| \le f(x) + B_0$ pointwise. Integrating over $Q_d$ and using $\int_{Q_d} f\,d\lambda_d = 1$ yields $\int_{Q_d} |P_0 f|\,d\lambda_d \le 1 + B_0$, and therefore
+\[
+  \|f\|_\infty \le \|f - P_0 f\|_\infty + \|P_0 f\|_\infty \le B_0 + K_0(1 + B_0) =: B.
+\]
+Set $A := 1 + B \ge 1$. Then $\|f - P_j f\|_\infty \le A t^j$ for every $j \in \N$ and $\mathrm{diam}_\infty(\Fcal_{d,\beta,L}) \le 4A$.
+
+\emph{Step 3 (Multiscale proper-net refinement).}
+Recall that in any finite-dimensional normed space $V$, a subset $S \subset V$ contained in the closed ball of radius $\rho \ge 0$ centered at the origin admits a proper $r$-net ($r > 0$) of cardinality at most $(1 + 2\rho/r)^{\dim V}$ (by taking a maximal $r$-separated subset of $S$ and comparing volumes of disjoint $r/2$-balls inside the $(\rho + r/2)$-ball).
+
+We construct by induction on $j \in \N$ finite proper nets $S_j \subset \Fcal_{d,\beta,L}$ of radius $R_j := 4A t^j$ and cardinality $|S_j| \le K^{2 D \cdot 2^{dj}}$, where $K := 1 + 2(2/t + 1) > 1$. For $j = 0$, a single density $S_0 = \{1\}$ covers $\Fcal_{d,\beta,L}$ within $4A$ and satisfies $1 \le K^{2D}$. Given $S_j$ at scale $j$, for each $g \in S_j$ consider the cluster $\mathcal{C}_g := \{f \in \Fcal_{d,\beta,L} : \|f - g\|_\infty \le R_j\}$. For every $f \in \mathcal{C}_g$, the triangle inequality gives
+\[
+  \|P_{j+1} f - P_{j+1} g\|_\infty \le \|P_{j+1} f - f\|_\infty + \|f - g\|_\infty + \|g - P_{j+1} g\|_\infty \le R_j + 2 A t^{j+1}.
+\]
+Cover the image $\{P_{j+1} f - P_{j+1} g : f \in \mathcal{C}_g\} \subset V_{j+1}$ by a proper net of radius $r_{j+1} := 2 A t^{j+1}$ inside $V_{j+1}$, and pull each net element back to a representative $g' \in \mathcal{C}_g \subset \Fcal_{d,\beta,L}$. Taking the union of these representatives over $g \in S_j$ yields a proper net $S_{j+1} \subset \Fcal_{d,\beta,L}$: for any $f \in \mathcal{C}_g$ whose projection lies within $r_{j+1}$ of $P_{j+1} g'$,
+\begin{align*}
+  \|f - g'\|_\infty
+  &\le \|f - P_{j+1} f\|_\infty + \|P_{j+1} f - P_{j+1} g'\|_\infty + \|P_{j+1} g' - g'\|_\infty \\
+  &\le 2 A t^{j+1} + r_{j+1} = 4 A t^{j+1} = R_{j+1}.
+\end{align*}
+Since $(R_j + 2 A t^{j+1})/r_{j+1} = 2/t + 1$, the volume bound gives
+\[
+  |S_{j+1}| \le |S_j| \cdot \bigl(1 + 2(2/t + 1)\bigr)^{\dim V_{j+1}} \le |S_j| \cdot K^{D \cdot 2^{d(j+1)}},
+\]
+and because $2^d \ge 2$ implies $2 \cdot 2^{dj} + 2^{d(j+1)} \le 2 \cdot 2^{d(j+1)}$, the inductive bound $|S_{j+1}| \le K^{2 D \cdot 2^{d(j+1)}}$ follows.
+
+\emph{Step 4 (Scale selection).}
+Given $\delta \in (0, 1/2]$, put $a := d/\beta$ and set $j := \lceil \ln(4A/\delta) / (\beta \ln 2) \rceil \in \N$. Then $4A \cdot 2^{-\beta j} \le \delta$, so $S_j \subset \Fcal_{d,\beta,L}$ is a proper $\delta$-cover of $\Fcal_{d,\beta,L}$. Since $j \le 1 + \ln(4A/\delta)/(\beta \ln 2)$,
+\[
+  2^{dj} \le 2^d (4A)^a \delta^{-a}.
+\]
+Consequently, $\ln |S_j| \le (2 D \ln K) 2^{dj} \le C \delta^{-d/\beta}$ with $C := 1 + 2 D (\ln K)\, 2^d (4A)^a > 0$, establishing $\UE(\Fcal_{d,\beta,L}, d/\beta, C)$.
+\end{IEEEproof}
+
+\begin{IEEEproof}[Proof of Theorem~\ref{thm:upper}]
+By Proposition~\ref{prop:entropy}, there exist $C_0 > 0$ and $B < \infty$ such that $\Fcal_{d,\beta,L}$ satisfies $\UE(\Fcal_{d,\beta,L}, d/\beta, C_0)$ and $\sup_{f \in \Fcal_{d,\beta,L}} \|f\|_\infty \le B$. Put $a := d/\beta$ and $C := C_0 \cdot 2^a + \frac{1}{2} > 0$, noting that $1/(1+a) = \beta/(\beta+d)$ and $a/(1+a) = d/(\beta+d)$. Applying Proposition~\ref{prop:cover}(2) gives, for all $n \ge 1$,
+\[
+  R_{\mathrm{KL}}^*(n; \Fcal_{d,\beta,L}) \le C (n+1)^{-\beta/(\beta+d)} \le C n^{-\beta/(\beta+d)},
+\]
+proving Theorem~\ref{thm:upper}(1). Theorem~\ref{thm:upper}(2) follows directly from Proposition~\ref{prop:cover}(1).
+\end{IEEEproof}
+
+\section{Matching Lower Bound via Disjoint Smooth Bumps}\label{sec:lower}
+We now establish an extended-value hypercube lower bound valid against arbitrary jointly measurable estimators (without requiring estimator positivity or finite KL risk), and then instantiate it on $\Fcal_{d,\beta,L}$ inside an open zero cube.
+
+\begin{proposition}[Disjoint-cell hypercube lower bound]\label{prop:cells}
+Let $(\Xcal, \mu)$ be a probability space, $m \ge 1$, and $p \in [0, 1]$. Suppose $U_1, \dots, U_m \subset \Xcal$ are pairwise disjoint measurable cells and $\{f_b : b \in \{0,1\}^m\} \subseteq \Fcal$ is a family of probability densities on $(\Xcal, \mu)$ such that for every $b \in \{0,1\}^m$ and every $j \in \{1,\dots,m\}$ (writing $b^{(j)}$ for $b$ with its $j$-th bit flipped):
+\begin{enumerate}
+  \item $P_{f_b}(U_j) = p$;
+  \item $f_b(x) = f_{b^{(j)}}(x)$ for all $x \notin U_j$;
+  \item for every $x \in U_j$, either $f_b(x) = 0$ or $f_{b^{(j)}}(x) = 0$.
+\end{enumerate}
+Then for every sample size $n \in \N$,
+\begin{equation}\label{eq:cell-lower}
+  R_{\mathrm{KL}}^*(n; \Fcal) \ge m p (1-p)^n \ln 2.
+\end{equation}
+\end{proposition}
+
+\begin{IEEEproof}
+We first note the elementary extended-real pairing inequality: for all $a \ge 0$ and $b \ge 0$,
+\begin{equation}\label{eq:pair-kl}
+  \phi(a, b) + \phi(0, b) \ge a \ln 2.
+\end{equation}
+Indeed, if $a = 0$ the right-hand side is $0$; if $a > 0$ and $b = 0$ then $\phi(a, 0) = +\infty$; and if $a > 0$ and $b > 0$ then
+\[
+  \phi(a, b) + \phi(0, b)
+  = \bigl(a \ln\tfrac{a}{b} + b - a\bigr) + b
+  = \bigl(a \ln\tfrac{a}{2b} + 2b - a\bigr) + a \ln 2
+  = \phi(a, 2b) + a \ln 2 \ge a \ln 2,
+\]
+because $\phi(a, 2b) \ge 0$.
+
+Now fix any jointly measurable density estimator $\hat{f}_n$, and define for each $b \in \{0,1\}^m$, $j \in \{1,\dots,m\}$, and $x^n \in \Xcal^n$ the cell loss
+\[
+  \Lambda_j(b; x^n) := \int_{U_j} \phi\bigl(f_b(y), \hat{f}_n(x^n, y)\bigr)\,d\mu(y) \in [0,\infty].
+\]
+By assumption~(3), at every $y \in U_j$ at least one of $f_b(y)$ or $f_{b^{(j)}}(y)$ vanishes, so applying~\eqref{eq:pair-kl} pointwise and integrating over $U_j$ using assumption~(1) yields
+\begin{align*}
+  \Lambda_j(b; x^n) + \Lambda_j(b^{(j)}; x^n)
+  &\ge \int_{U_j} \bigl(f_b(y) + f_{b^{(j)}}(y)\bigr) \ln 2\,d\mu(y)
+  = 2 p \ln 2.
+\end{align*}
+Let $E_j := (U_j^c)^n \subset \Xcal^n$ be the event that none of the $n$ training samples falls in $U_j$, and define the unseen-cell risk $L_j(b) := \int_{E_j} \Lambda_j(b; x^n)\,dP_{f_b}^{\otimes n}(x^n)$. By assumption~(2), $f_b$ and $f_{b^{(j)}}$ coincide on $U_j^c$, so the product measures $P_{f_b}^{\otimes n}$ and $P_{f_{b^{(j)}}}^{\otimes n}$ agree identically on $E_j$, and $P_{f_b}^{\otimes n}(E_j) = (1-p)^n$ by assumption~(1). Integrating the paired cell-loss inequality over $E_j$ against this common restricted measure yields
+\[
+  L_j(b) + L_j(b^{(j)}) \ge 2 p (1-p)^n \ln 2.
+\]
+Summing over $b \in \{0,1\}^m$ (using the involution $b \mapsto b^{(j)}$) gives $\sum_{b \in \{0,1\}^m} L_j(b) \ge 2^m p (1-p)^n \ln 2$ for each $j$. Because the cells $U_1, \dots, U_m$ are pairwise disjoint and $\phi \ge 0$, we have for every $b$,
+\[
+  \sum_{j=1}^m L_j(b) \le \int_{\Xcal^n} \sum_{j=1}^m \Lambda_j(b; x^n)\,dP_{f_b}^{\otimes n}(x^n)
+  \le R_n(f_b, \hat{f}_n) \le \sup_{f \in \Fcal} R_n(f, \hat{f}_n).
+\]
+Averaging over $b \in \{0,1\}^m$ yields $\sup_{f \in \Fcal} R_n(f, \hat{f}_n) \ge m p (1-p)^n \ln 2$, and taking the infimum over $\hat{f}_n$ gives~\eqref{eq:cell-lower}.
+\end{IEEEproof}
+
+\begin{IEEEproof}[Proof of Theorem~\ref{thm:lower}]
+Write $\beta = \ell + \alpha$ as in~\eqref{eq:beta-decomp}, and equip the space of continuous $\ell$-linear forms on $(\R^d, \|\cdot\|_\infty)$ with its induced operator norm $\|\cdot\|$. Choose a smooth nonnegative compactly supported bump $\varphi \in C_c^\infty(\R^d)$ satisfying $\{x \in \R^d : \varphi(x) \neq 0\} = B_\infty(0, 1)$, closed support $\supp(\varphi) = \overline{B}_\infty(0, 1)$, and positive integral $I_\varphi := \int_{\R^d} \varphi(x)\,dx > 0$. Since $\varphi$ is smooth with compact support and $\alpha \in (0, 1]$, its $\ell$-th Fr\'echet derivative satisfies a global $\alpha$-H\"older bound
+\[
+  \|D^\ell \varphi(x) - D^\ell \varphi(y)\| \le C_\varphi \|x - y\|_\infty^\alpha \qquad \forall x, y \in \R^d
+\]
+for some constant $C_\varphi = C_\varphi(d, \ell, \alpha) > 0$. For any amplitude $A > 0$, radius $h > 0$, and center $z \in \R^d$, the rescaled bump $\psi_{A,h,z}(x) := A h^\beta \varphi((x - z)/h)$ has $\{x \in \R^d : \psi_{A,h,z}(x) \neq 0\} = B_\infty(z, h)$, closed support $\supp(\psi_{A,h,z}) = \overline{B}_\infty(z, h)$, integral $A h^{\beta+d} I_\varphi$, and by the chain rule satisfies
+\[
+  \|D^\ell \psi_{A,h,z}(x) - D^\ell \psi_{A,h,z}(y)\| \le A C_\varphi \|x - y\|_\infty^\alpha \qquad \forall x, y \in \R^d,
+\]
+since $h^\beta h^{-\ell} h^{-\alpha} = 1$.
+
+Let $\gamma_0 := (s/4)^{\beta+d} I_\varphi > 0$ and fix the amplitude
+\[
+  A := \min\!\left(\frac{L - L_0}{2 C_\varphi},\; \frac{1}{2 \gamma_0}\right) > 0, \qquad k := A \gamma_0 \in \bigl(0, \tfrac{1}{2}\bigr].
+\]
+For any grid parameter $m \ge 1$, partition $B_\infty(a, s) \subseteq Q_d$ into $M := m^d$ pairwise disjoint open $\ell_\infty$-balls $U_i := B_\infty(c_i, r)$ of radius $r := s/m$, centered at $c_i^{(q)} := a_q - s + (2 i_q + 1)(s/m)$ for $i \in \{0,\dots,m-1\}^d$. Inside each cell $U_i$, place two centers $z_{i,0} := c_i - \frac{r}{2} e_1$ and $z_{i,1} := c_i + \frac{r}{2} e_1$, and set $h := r/4 = s/(4m)$. The closed balls $\overline{B}_\infty(z_{i,0}, h)$ and $\overline{B}_\infty(z_{i,1}, h)$ are disjoint and lie strictly inside $U_i \subseteq B_\infty(a, s) \subseteq Q_d$. Each bump $v_{i,b_i} := \psi_{A,h,z_{i,b_i}}$ therefore has mass
+\[
+  p := \int_{Q_d} v_{i,b_i}(x)\,d\lambda_d(x) = A h^{\beta+d} I_\varphi = k m^{-(\beta+d)},
+\]
+so $M p = m^d p = k m^{-\beta} \le k \le 1/2$.
+
+For each bit vector $b \in \{0,1\}^M$, define
+\[
+  f_b(x) := (1 - M p) f_0(x) + \sum_{i} v_{i, b_i}(x), \qquad x \in Q_d.
+\]
+Since $1 - M p \ge 1/2 > 0$, each $f_b$ is a nonnegative measurable density on $(Q_d, \lambda_d)$ integrating to $(1 - M p) + M p = 1$. Because $f_0 \equiv 0$ on $B_\infty(a, s) \supseteq \bigcup_i U_i$, the family $\{f_b\}$ satisfies conditions~(1)--(3) of Proposition~\ref{prop:cells} with $M = m^d$ cells and cell mass $p$. If $g_0 : \R^d \to \R$ is a $C^\ell$ extension of $f_0$ on $Q_d$, then $g_b := (1 - M p) g_0 + \sum_i v_{i, b_i}$ is a $C^\ell$ extension of $f_b$ on $Q_d$. Moreover, each $D^\ell v_{i,b_i}$ vanishes identically outside its closed support $\overline{B}_\infty(z_{i,b_i}, h)$, and these closed supports are pairwise disjoint across $i$, so for any $x, y \in Q_d$ at most two summands $v_{i,b_i}$ have nonzero $\ell$-th derivative at $x$ or $y$. Because each standard basis vector satisfies $\|e_{u_q}\|_\infty = 1$, evaluating at $(e_{u_1},\dots,e_{u_\ell})$ gives $|D^\ell v_{i,b_i}(x)[e_{u_1},\dots,e_{u_\ell}] - D^\ell v_{i,b_i}(y)[e_{u_1},\dots,e_{u_\ell}]| \le \|D^\ell v_{i,b_i}(x) - D^\ell v_{i,b_i}(y)\|$. Consequently, for every $u \in \{1,\dots,d\}^\ell$,
+\begin{align*}
+  |D^u g_b(x) - D^u g_b(y)|
+  &\le (1 - M p) L_0 \|x - y\|_\infty^\alpha + 2 A C_\varphi \|x - y\|_\infty^\alpha \\
+  &\le (L_0 + 2 A C_\varphi) \|x - y\|_\infty^\alpha
+  \le L \|x - y\|_\infty^\alpha,
+\end{align*}
+showing that $f_b \in \Fcal_{d,\beta,L}$ for every $b \in \{0,1\}^M$.
+
+Finally, for any $n \ge 1$, choose $m := \lceil n^{1/(\beta+d)} \rceil \ge 1$. Then $n^{1/(\beta+d)} \le m \le 2 n^{1/(\beta+d)}$, so $n p = k n / m^{\beta+d} \le k \le 1/2$ and $m^{-\beta} \ge 2^{-\beta} n^{-\beta/(\beta+d)}$. By Bernoulli's inequality, $(1 - p)^n \ge 1 - n p \ge 1/2$. Applying Proposition~\ref{prop:cells} therefore yields
+\[
+  R_{\mathrm{KL}}^*(n; \Fcal_{d,\beta,L})
+  \ge m^d p (1-p)^n \ln 2
+  = k m^{-\beta} (1-p)^n \ln 2
+  \ge \frac{k \cdot 2^{-\beta} \ln 2}{2}\, n^{-\beta/(\beta+d)},
+\]
+completing the proof.
+\end{IEEEproof}
+
+\section{Conclusion}\label{sec:conclusion}
+We have shown that one-sided additive normalization of proper uniform-norm covers eliminates the $(\ln n)^{d/(\beta+d)}$ gap in minimax expected forward KL density estimation for seminorm-only H\"older classes $\Fcal_{d,\beta,L}$ across all dimensions $d \ge 1$, smoothness orders $\beta > 0$, and radii $L > 0$, while simultaneously achieving $O(N^{d/(\beta+d)})$ pointwise block redundancy. Matching lower bounds hold under the presence of an open zero cube with radius slack.
+
+Two natural questions remain open for future study:
+\begin{enumerate}
+  \item \emph{Exact radius threshold for general $(d, \beta)$:} While Remark~\ref{rem:radius} identifies the exact Lipschitz transition $L = 2$ on $[0,1]$, determining the sharp critical radius $L_*(d, \beta)$ separating the bounded-below rate $\Theta(n^{-2\beta/(2\beta+d)})$ from the vanishing-density rate $\Theta(n^{-\beta/(\beta+d)})$ for arbitrary $d \ge 1$ and $\beta > 0$ remains open.
+  \item \emph{Adaptive estimation under low-density tail conditions:} Constructing a single estimator that simultaneously attains the log-free rate $O(n^{-\beta/(\beta+d)})$ on all of $\Fcal_{d,\beta,L}$ and adapts automatically to faster rates on subclasses obeying $\lambda_d(\{x : f(x) \le t\}) \le A t^\kappa$ ($\kappa > 0$) without prior knowledge of $(A, \kappa)$ is an interesting direction for further work.
+\end{enumerate}
+
+\section*{Acknowledgment}
+This work was carried out by AI agents under human direction. The main results were validated by machine-checked Lean~4 proofs and were cross-checked by independent AI referee agents; no separate human review was performed.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

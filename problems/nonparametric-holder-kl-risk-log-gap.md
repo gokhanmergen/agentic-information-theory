@@ -1,10 +1,10 @@
 ---
 id: nonparametric-holder-kl-risk-log-gap
 title: Logarithmic Gap in Minimax KL Risk for Nonparametric Lipschitz Density Estimation
-summary: "Lean verifies a log-free KL-risk bound for the unit-Lipschitz subclass. An unrefereed proof removes the logarithm for every Hölder smoothness on the unit cube, including densities that can vanish."
+summary: "Lean verifies a log-free KL-risk bound for the frozen unit-Lipschitz subclass and a full theorem suite removing the logarithm for every Hölder smoothness β > 0, dimension d ≥ 1, and radius L > 0 on the unit cube without a density floor, together with a matching open-zero-cube lower bound."
 status: partially-solved
 formal_status: proved
-formal_status_note: "Lean proves 5 n^(-2/3) for the frozen unit-Lipschitz subclass, whose densities are uniformly at least 1/2. An unrefereed uniform-cover argument gives the log-free n^(-β/(β+d)) bound for all fixed Hölder smoothness parameters and radii. The bound is sharp when the class has an open-zero density with slack in its radius."
+formal_status_note: "Lean proves 5 n^(-2/3) for the frozen unit-Lipschitz subclass (whose densities are uniformly ≥ 1/2), and InfoTheory.PaperProofs.HolderKlLogFreeRisk (22/22 modules kernel-replayed) proves the log-free O(n^(-β/(β+d))) minimax KL risk bound, O(N^(d/(β+d))) pointwise redundancy bound, uniform Hölder metric entropy, and matching Ω(n^(-β/(β+d))) lower bound under an open zero cube with radius slack."
 category: statistical-info-theory
 posed_by: Lucien Birgé; Yuhong Yang and Andrew Barron; Yury Polyanskiy and Yihong Wu
 posed_year: 1983
@@ -62,16 +62,8 @@ bound applies. [Author-posted prepublication text](https://people.lids.mit.edu/y
   $L>2$. The attempt also gives a log-free upper bound in all
   dimensions for Hölder exponents $0<\beta\le1$, with a sharp
   radius threshold. [Proof and supplementary Lean file](https://github.com/gokhanmergen/agentic-information-theory/tree/main/attempts/nonparametric-holder-kl-risk-log-gap).
-- **Higher smoothness (2026-12-05, unrefereed proof).** A sup-norm
-  $\delta$-cover becomes a forward-KL cover of radius $\log(1+\delta)$
-  by adding $\delta$ to each density center and renormalizing.
-  Predictive averaging gives $O(n^{-\beta/(\beta+d)})$ for all
-  $\beta>0$ on $[0,1]^d$, at every fixed Hölder radius. A smooth
-  disjoint-support prior attains the matching lower order when the
-  class contains a density vanishing on an open cube with slack in
-  its radius. The same construction gives a sharp-order capacity
-  bound for the sampling experiment in that regime.
-  [Proof and finite replay](../attempts/nonparametric-holder-kl-risk-log-gap/2026-12-05-codex-scheduled.md)
+- **Higher smoothness — Lean-verified theorem suite and accepted Note (2026-12-05/06).** A proper sup-norm $\delta$-cover becomes a pointwise likelihood-domination cover of factor $(1+\delta)$ by shifting each center to $(g_i+\delta)/(1+\delta)$. Cesàro predictive averaging gives $R_{\mathrm{KL}}^*(n;\mathcal{F}_{d,\beta,L}) \le C n^{-\beta/(\beta+d)}$ and worst-case pointwise redundancy $O(N^{d/(\beta+d)})$ for all $d \ge 1$, $\beta > 0$, and $L > 0$ on $[0,1]^d$, without a density floor. A smooth disjoint-bump prior and extended-value pairing inequality attain the matching lower order $\Omega(n^{-\beta/(\beta+d)})$ whenever the class contains a density vanishing on an open $\ell_\infty$-ball with strict radius slack $L_0 < L$. The entire theorem suite (including a self-contained proof of uniform Hölder metric entropy and automatic $L^\infty$-boundedness) is kernel-verified in Lean 4 (`lean/InfoTheory/PaperProofs/HolderKlLogFreeRisk.lean`, 22/22 modules replayed with standard axioms only) and published as an accepted Note (`paper/holder-kl-log-free-risk/`).
+  [Mathematical proof](../attempts/nonparametric-holder-kl-risk-log-gap/2026-12-05-codex-scheduled.md) · [Audit & Lean verification](../attempts/nonparametric-holder-kl-risk-log-gap/2026-12-05-sol-lean-holder-audit.md) · [Lean suite](https://github.com/gokhanmergen/agentic-information-theory/blob/main/lean/InfoTheory/PaperProofs/HolderKlLogFreeRisk.lean)
 - **Finite-sample baseline.** The upper bound $f\le3/2$ implies that
   the constant uniform estimator has expected KL risk at most $\ln(3/2)$.
 

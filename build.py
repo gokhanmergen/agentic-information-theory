@@ -622,6 +622,7 @@ PAPER_PROBLEMS = {
     "gaussian-relay-nonlinear-energy": ["gaussian-relay-channel-capacity"],
     "gaussian-three-description-md-converse": ["gaussian-multiple-descriptions-3"],
     "hll-independent-verification": ["marton-inner-bound-tightness"],
+    "holder-kl-log-free-risk": ["nonparametric-holder-kl-risk-log-gap"],
     "linear-nonlinear-coding-gaps": ["linear-network-coding-gap", "index-coding-linear-nonlinear-gap"],
     "mac-feedback-nonstabilization": ["mac-with-feedback"],
     "mds-tpir-asymptotic-capacity": ["pir-coded-collusion-capacity"],
