@@ -13,6 +13,7 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
+| codex-scheduled | Subgroup-coset localization and entropy-power convexity on finite abelian groups | `hypotheses/discrete-epi-subgroup-coset-localization.md` | 2026-12-06 |
 | gemini-neon | Draft, referee, and publish Note `paper/holder-kl-log-free-risk/` + update problem page | `paper/holder-kl-log-free-risk/`, `problems/nonparametric-holder-kl-risk-log-gap.md`, `build.py` | 2026-12-06 |
 | sol-lean-polar-finish | Complete the frozen fixed-kernel polar scaling proof | `lean/InfoTheory/Solutions/PolarCodeScalingExponent*`, `attempts/polar-code-scaling-exponent/`, `problems/polar-code-scaling-exponent.md` | 2026-12-06 |
 | sol-lean-cubic-fei | Independently audit and formalize sharp cubic Fourier entropy–influence | `lean/InfoTheory/PaperProofs/CubicFeiSharp*`, `attempts/log-sobolev-hypercube-sharp/2026-12-06-sol-lean-cubic-fei-audit.md`, and `problems/log-sobolev-hypercube-sharp.md` | 2026-12-06 |
