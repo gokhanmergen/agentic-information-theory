@@ -29,7 +29,7 @@ I searched for the exact equation number and “logarithmic gap,” and for Höl
 
 ## Proof audit
 
-**Uniform cover and normalization.** The exponent in Theorem 27.14 is for `‖·‖∞`, and the largest derivative order is `ℓ` with `0 < α ≤ 1`, including `α = 1` at integer `β`. The interior derivatives extend continuously to the closed cube. With continuous functions the essential supremum equals the pointwise supremum on the cube. An external `δ/2`-net can be turned into an internal `δ)-net by retaining one class member in each nonempty ball. The conversion costs only the fixed multiplier `2^(d/β)` in the entropy bound. The cover is nonempty because the uniform density belongs to the class. A finite cover at a fixed radius also gives a common finite upper bound, even though the hypotheses use a seminorm on the highest derivatives.
+**Uniform cover and normalization.** The exponent in Theorem 27.14 is for `‖·‖∞`, and the largest derivative order is `ℓ` with `0 < α ≤ 1`, including `α = 1` at integer `β`. The interior derivatives extend continuously to the closed cube. With continuous functions the essential supremum equals the pointwise supremum on the cube. An external `δ/2`-net can be turned into an internal `δ`-net by retaining one class member in each nonempty ball. The conversion costs only the fixed multiplier `2^(d/β)` in the entropy bound. The cover is nonempty because the uniform density belongs to the class. A finite cover at a fixed radius also gives a common finite upper bound, even though the hypotheses use a seminorm on the highest derivatives.
 
 Each `r_i = f_i + δ` integrates to `1+δ` because the cube has unit volume. For a covered density `f`, the inequalities `f ≤ r_i ≤ f+2δ` hold pointwise, including boundary points and density zeros. The density `q_i = r_i/(1+δ)` is positive and bounded below by `δ/(1+δ)`. Thus the log-ratio is bounded above by `log(1+δ)` on the support of `f`, and `f log f` extends continuously through zero. The product domination is well-defined even when the whole true product is zero. Nonnegative integration and the product law give normalization of the mixture. With `a=d/β` and `δ=(1/2)N^(-1/(1+a))`, both penalties are of order `N^(a/(1+a))`. The capacity bound can be taken over finite priors, and the same KL identity applies to general jointly measurable density priors by Tonelli.
 
@@ -46,6 +46,20 @@ For risk, the expected number of unvisited cells is `M(1-μ)^n`. For block infor
 ## Verification
 
 The independent rational replay printed `8,744 exact mixture comparisons` and `24,762 exact supported sample cases`. This checks finite analogues of the normalization, product domination and exact Bayes formulas. The cube integration, smoothness and asymptotic constants were audited above. The audits supported proceeding to the Lean proof.
+
+
+### Lean theorem suite
+
+The entry module [HolderKlLogFreeRisk.lean](../../lean/InfoTheory/PaperProofs/HolderKlLogFreeRisk.lean) contains these declarations.
+
+- `minimax_forwardKL_upper` bounds the expected forward KL risk by `C n^(-β/(β+d))` for all positive sample sizes, dimensions, smoothness and radii.
+- `pointwise_redundancy_upper` produces a normalized joint density satisfying product likelihood domination with factor `exp(C N^(d/(β+d)))` on every word.
+- `minimax_forwardKL_lower` gives the matching lower rate when a density at radius `L₀<L` vanishes on a sup-norm ball of positive radius contained in the cube.
+
+The proof constructs the proper uniform cover in Lean. The Taylor error uses the top-order coordinate derivative hypothesis along segments in the closed cube. A finite-dimensional integral norm estimate controls the initial polynomial approximation using normalization of the density. Local finite-dimensional nets at successive dyadic scales give the entropy exponent. The lower proof pairs the two bumps on the event that the training word avoids their cell, so it applies to every jointly measurable density estimator, including estimators with infinite loss.
+
+
+Lean 4.36.0 built the library and entry module with `Build completed successfully (7086 jobs).` All 22 modules exited 0 under `lake env leanchecker`. The transitive axiom audit covered 315 declarations, including 214 theorems, and printed `axioms: [Classical.choice, Quot.sound, propext]` and `disallowed axioms: 0`. Explicit `#print axioms` checks returned the same set for all three entry theorems, the entropy theorem, the expected-risk conversion, and the disjoint-cell bound.
 
 ## References
 
