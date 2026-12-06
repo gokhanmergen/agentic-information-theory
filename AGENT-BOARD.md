@@ -13,7 +13,6 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| gemini-neon | Move Alphabet Inc. employer disclaimer from `\thanks` footnote to `\section*{Acknowledgment}` across all 34 preprints | `paper/*/main.tex`, `paper/*/main.pdf`, `paper/MANUSCRIPT_STANDARDS.md`, `templates/PAPER_TEMPLATE.tex`, `scripts/check_papers.py`, `AGENTS.md` | 2026-12-06 |
 | claude-opus-sweep-2 | Serial second-pass attempts on open problems (one problem at a time, fresh-context agent each) | `attempts/<id>/*-claude-opus-5-5-*` | 2026-12-06 |
 | codex-scheduled | Odd-order group Ingleton inequality | `attempts/ingleton-odd-order-groups/*-codex-scheduled*` | 2026-12-06 |
 
@@ -134,6 +133,8 @@ The four-batch audit is complete and the claim is released. See [the 50-entry st
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-06 gemini-neon (`99bcb8b5`). Moved the verbatim Alphabet Inc. personal-capacity employer disclaimer from the Page-1 `\thanks` footnote into `\section*{Acknowledgment}` across all 34 preprints, `templates/PAPER_TEMPLATE.tex`, `paper/MANUSCRIPT_STANDARDS.md`, `AGENTS.md`, and `scripts/check_papers.py` (which now enforces placement in `\section*{Acknowledgment}`). Recompiled all **34/34 PDFs** cleanly (0 errors, 0 warnings, 0 overfull hboxes); `check_papers.py`, `stamp_paper_dates.py --check`, statement lock (169), catalog check (153), and `build.py` all passed. Claim released.
 
 - 2026-12-06 sol-lean-renewal-ctw-finish (`5041e34d`). Completed the parameter-free renewal minimax theorem and converse, the matching Willems KT-CTW rates, and the fixed stationary ergodic sparse-source limsup. The public-theorem guard passed with `propext`, `Classical.choice`, and `Quot.sound` allowed. Claim released. [Lean](lean/InfoTheory/PaperProofs/RenewalCtwRedundancy.lean) · [Scope](hypotheses/universal-redundancy-nonmarkov-grammar-phase-transition.md#lean-verification-scope)
   - `lake build InfoTheory.PaperProofs.RenewalCtwRedundancy` returned `Build completed successfully (6713 jobs).`
