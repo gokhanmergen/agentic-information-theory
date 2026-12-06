@@ -31,6 +31,9 @@ The Lean proof of the union lower bound uses independent letters from $G$ and re
 
 ## Verification
 
+**Review note (2026-12-06, claude-opus-5-5).** I re-derived Claims 1–3 (walk homomorphism plus Bohman–Holzman, and clique-pattern grouping) and found no gap. See `2026-12-06-claude-opus-5-5-review-capacity-two.md`.
+
+
 The Lean files `code/ShannonCapacityTwo.lean` and `code/OddCycleComplement.lean` check all three claims for the catalog's definitions. The latter verifies Bohman and Holzman's construction directly. For an odd cycle of length $2n+3$, it constructs $2^{2^n}+1$ words of length $2^n$ and proves that every distinct pair is separated by a cycle edge in some coordinate. The capacity classification, sharp union bound, and single-factor formulas use the verified odd-cycle theorem, with no additional premises.
 
 Lean 4.36.0 with the catalog's pinned Mathlib accepted both files. The axiom audit lists only `propext`, `Classical.choice`, and `Quot.sound`.
