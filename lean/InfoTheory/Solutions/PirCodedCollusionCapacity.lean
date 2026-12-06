@@ -1260,3 +1260,11 @@ theorem proof : InfoTheory.Problems.PirCodedCollusionCapacity.Statement := by
   exact le_antisymm (asympCapacity_le hK hT hKTN) (le_asympCapacity hK hT hKTN)
 
 end InfoTheory.Solutions.PirCodedCollusionCapacity
+
+open Lean Elab Command in
+run_cmd do
+  let decl := ``InfoTheory.Solutions.PirCodedCollusionCapacity.proof
+  let axioms ← Lean.collectAxioms decl
+  let extra := axioms.filter fun ax => !#[``propext, ``Classical.choice, ``Quot.sound].contains ax
+  unless extra.isEmpty do
+    throwError "unexpected axioms in {decl}: {extra}"
