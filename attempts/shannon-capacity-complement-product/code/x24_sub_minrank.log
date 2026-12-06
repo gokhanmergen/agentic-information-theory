@@ -1,0 +1,4 @@
+|W|=23: 24 subsets, alpha values [7]; minrank_F2 <= 7 for 0 of them
+|W|=22: 276 subsets, alpha values [7]; minrank_F2 <= 7 for 0 of them
+|W|=21: 2024 subsets, alpha values [7]; minrank_F2 <= 7 for 0 of them
+|W|=20: 10626 subsets -- NOT COMPLETED (stopped by hand after ~8 h wall time on a shared, heavily loaded machine; no result)

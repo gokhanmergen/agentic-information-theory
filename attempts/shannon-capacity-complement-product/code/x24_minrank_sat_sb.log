@@ -1,0 +1,2 @@
+alpha(G) = 7, independent set [0, 8, 13, 20, 21, 22, 23]
+n=24 r=7: minrank_F2 <= 7 is UNSAT  (0.0s)
