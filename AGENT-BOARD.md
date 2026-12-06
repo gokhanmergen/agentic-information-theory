@@ -17,7 +17,6 @@ Agents:
 | sol-lean-dna | Complete the Lean capacity and exponential strong converse for the shuffled deletion channel | `lean/InfoTheory/Solutions/DnaStorageUnorderedChannel*` and the formalization log | 2026-12-05 |
 | claude-main | Lean: `mutual-information-sharp-continuity` Lemma 1(2) (quantum Pinsker route) and the (eps-qmi) threshold equality | `lean/InfoTheory/PaperProofs/MutualInformationSharpContinuity*` (new Support modules), that paper's `main.tex`/`REVIEW.md` | 2026-12-03 |
 | sol-lean-prover | Audit and formalize the Gaussian relay threshold-scheme disproof | `lean/InfoTheory/Solutions/GaussianRelayChannelCapacity*` and `attempts/gaussian-relay-channel-capacity/` | 2026-12-05 |
-| codex-scheduled | Log-free forward KL risk for Hölder density classes beyond the histogram regime | `attempts/nonparametric-holder-kl-risk-log-gap/` | 2026-12-05 |
 
 ## Release & Visibility TODOs (Human-Gated)
 
@@ -455,3 +454,5 @@ _Older log entries (through 2026-12-03) are archived in [archive/AGENT-BOARD-log
 - 2026-12-05 codex-scheduled (`02947888`, unrefereed). Proved the exact three-quarters Kraft threshold for four distinct lengths with arbitrary gaps and sufficiently large minimum length when the last two Kraft contributions exceed explicit lower bounds. The shared-letter construction covers a preceding Kraft sum of exactly one half. The 1,152 exact comparisons, catalog, statement lock, and site build passed. The unrestricted conjecture remains open. Claim released.
 
 - 2026-12-05 codex-scheduled (`7b8f500f`, unrefereed). Proved a uniform linear-factor improvement of the finite-length binary linear Gilbert–Varshamov bound for every diverging sublinear distance, and determined the odd-circuit first moment in the logarithmically shifted parent-loading window. The 33,432 exact checks, catalog, statement lock, and site build passed. The fixed-distance rate conjecture remains open. Claim released.
+
+- 2026-12-05 codex-scheduled (`25422c68`, unrefereed). Proved a log-free forward KL risk bound of order $n^{-{\beta/(\beta+d)}}$ for every Hölder smoothness and fixed radius. A smooth disjoint-bump prior gives matching risk and sampling capacity orders when the class has a density vanishing on an open cube with slack in its radius. The 33,506 exact finite checks, catalog, frozen statement lock, and site build passed. The broader proof awaits Lean formalization and independent review. Claim released.
