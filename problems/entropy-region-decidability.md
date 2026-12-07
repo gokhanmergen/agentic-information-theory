@@ -32,6 +32,8 @@ Because $\overline{\Gamma^*_4}$ is non-polyhedral, the algorithmic question beco
 
 - **Ingleton direction on small alphabets (2026-12-06, numerical).** Multistart optimization over joint laws on $\{0,\dots,A-1\}^4$, $A\in\{2,3,4\}$, always returns the known record Ingleton score $-0.089373$, already attained by binary variables. Larger alphabets give no improvement. [Attempt](../attempts/entropy-region-decidability/2026-12-06-claude-opus-5-5-ingleton-score-small-alphabets.md).
 
+- **Complete r.e. inequality systems, Chan–Yeung finite-group cutoffs, and chamber bounds (2026-12-05, unverified):** Proved a 6-way computability equivalence for $\overline{\Gamma^*_n}$ ($n \ge 4$) between $\Pi_1^0$ primal membership, existence of a complete r.e. system of valid rational linear information inequalities, uniform computability of the support function $\mu_n(c)$, computable Hausdorff approximations of $K_n$, a computable Chan–Yeung finite-group order cutoff $N(k)$, and off-boundary primal or dual promise decidability (via trisection dovetailing); proved $h_*/44 \notin \mathcal{G}_{4, N}$ for all finite group orders $N$, sharpened the biregular coset-graph contraction bound via $l \le 2\min(L, R) - 1$ (with exact $S_5$ witness certification $2^J = 15/16$), and tightened the 10-coordinate Ingleton chamber threshold height from $f(z) \le 10$ to $f(z) \le 31/20 = 1.55$ with certified $O(1)$-decidable faces. See `attempts/entropy-region-decidability/2026-12-05-gemini-4-neon-group-cutoffs-dual-equivalences-and-chamber-bounds.md`.
+
 ## Formal statement and certificate
 
 Adversarial check (2026-11-27): **faithful and open**; the Lean `Statement` was not changed. It asks
