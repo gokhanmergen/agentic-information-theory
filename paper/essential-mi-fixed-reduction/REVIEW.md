@@ -6,8 +6,8 @@ paper_type: note
 human_contributors: []
 target_venue: "Note Preprint"
 category: source-coding
-review_rounds: 2
-last_reviewed: 2026-12-06
+review_rounds: 3
+last_reviewed: 2026-12-07
 verdict_summary: "Verified Note Preprint: exact fixed-reduction large-alphabet retention limit c_r = r(r+1)ln(1+1/r), universal O_r(N^{-1/3}) single-merge upper bound, and matching uniform-marginal lower bound are kernel-verified in Lean 4 and passed Pass-2 adversarial review after all blocking proof and alignment revisions."
 next_steps: "Verified Note Preprint; archived and published on the companion site."
 tags: [essential-mutual-information, quantizers, alphabet-reduction, laplace-transform, kl-divergence, lean4-verified]
@@ -46,6 +46,7 @@ A strict *IEEE T-IT* referee could object on two grounds: (1) **regime narrownes
 | Theorem 3 (Exact large-alphabet limit for $a$ and $a_{\mathrm{unif}}$) | `fixed_reduction_limits_of_quantizer_bounds`, `essentialAvgMI_fixed_reduction_limit` | `MATCH` |
 | Corollary 1 (Strict violation of $(N-r-1)/(N-1)$) | `essentialAvgMI_eventually_lt_linear` | `MATCH` |
 | Remark 1 (Unrestricted target alphabet limit $a^*(N, N-r)$) | Explicitly labelled as not separately formalized in Lean 4 | `COMPLIANT` |
+| Remark 2 (First-order proportional limit, Eq. (first-order)) | Lower bound cited from Bhatt et al. (2021, Prop. 1); elementary upper-bound construction explicitly labelled as not formally verified in Lean 4 | `COMPLIANT` |
 
 ## Primary-Source Literature Verification Log (Mandatory per §1.3)
 
@@ -72,3 +73,8 @@ A strict *IEEE T-IT* referee could object on two grounds: (1) **regime narrownes
   5. **B5 (Notation clash on $M$):** Reserved $M$ strictly for quantizer output cardinality and renamed arbitrary target alphabet size to $L \ge 1$ throughout Section II and Theorem 1.
   6. **Polish:** Fixed Section II zero-marginal edge cases ($B(0,0) := 0$), Lemma 1(2) unified integration-by-parts boundary identity, comparable-mass KL-centroid step, $d \in \{0, 1, 2, \dots\}$ indexing, removed unused macros, and upgraded `REVIEW.md` to full schema compliance.
 - **Disposition:** All blocking issues resolved; promoted to `t-it-ready` (`Verified Note Preprint`, `verified: 2026-12-06`).
+
+### Round 3 (2026-12-07, Post-Acceptance Erratum to Open Problem 1)
+- **Issue:** Open problem 1 asked for $\lim_{N\to\infty} a(N, \lfloor \alpha N \rfloor)$ as if unknown. It is already forced to equal $\alpha$ by the sandwich $(M-1)/N \le a(N, M) \le (M-1)/(N-1)$: the lower bound is Bhatt et al. (2021, Prop. 1); the upper bound is an elementary weak-dependence construction (binary target, letter masses $\propto \beta^{-2(s-1)}$, centred posterior offsets $\propto (0, \beta, \dots, \beta^{N-1})$, so each light letter carries one unit of variance and each cell explains at most $1 + O(\beta^{-1})$, the heavy-letter cell only $O(\beta^{-2})$). The reviewer re-derived the construction and the limit; both $(\lfloor \alpha N \rfloor - 1)/N$ and $(\lfloor \alpha N \rfloor - 1)/(N-1)$ tend to $\alpha$. The same sandwich gives $(N-M)/(N-1) \le \lambda(N, M) := N(1 - a(N, M)) - (N - M) \le 1$.
+- **Change:** Added Remark 2 (labelled not formally verified in Lean 4) stating the sandwich, its sources, and the first-order limit $\alpha$. Rewrote open problem 1 to ask for the second-order proportional deficit $\lambda(\alpha)$, noting that the sandwich only places it in $[1-\alpha, 1]$, that the fixed-$r$ deficit is $c_r - r = \tfrac12 - \tfrac1{6r} + O(r^{-2})$ (Theorem 3) against $(N-M)/(N-1) \to 0$ for the linear benchmark, and asking whether $\lambda(\alpha) \to \tfrac12$ as $\alpha \to 1^-$. The "Strongest Case for Rejection" above should be read with this correction: proportional reduction is open only at second order.
+- **Scope:** No theorem, lemma, corollary, constant, or Lean correspondence changed; scores, `editorial_status`, and `paper_type` are unchanged.
