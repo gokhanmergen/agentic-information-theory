@@ -57,6 +57,15 @@ For *conditional* entropy, Alicki and Fannes (2004) and Winter (2016) establishe
     - the classical bound $|\Delta I(X;Y|Z)| \le 2h(\varepsilon) + \varepsilon\log_2 d$, with lower bounds matching to $O(\varepsilon/\sqrt d)$ for $d \ge 3$;
     - the binary-MI bound $h(\varepsilon) + \varepsilon$, so the $\varepsilon\log(1/\varepsilon)$ coefficient is 1 for $d = 2$ MI and 2 otherwise;
     - exact saturation thresholds, including $\varepsilon^*_{\mathrm{QMI}}(d) = \sqrt{1-1/d}$.
+  - **Binary case closed; $d \ge 3$ linear coefficient (2026-12).** The Note `paper/binary-mi-exact-moduli/` gives the exact binary MI and CMI moduli, and shows that the MI (CMI) modulus is attained on $[d]\times[d]$ ($[d]\times[d]\times[3]$). `attempts/conditional-entropy-sharp-continuity/2026-12-07-claude-opus-5-5-qary-mi-second-order.md` (unrefereed) covers $d \ge 3$ and $0<\varepsilon\le 1/4$:
+    - it proves $2h(\varepsilon)+\varepsilon\log_2 C_d \le M_d(\varepsilon) \le 2h(\varepsilon)+\varepsilon\log_2(C_d+2\sqrt2(d-1)\sqrt\varepsilon+2(d-1)\varepsilon)$, where $C_d=\max_{2\le k\le d-1}(k-1)(d-k)/k$;
+    - so the $\varepsilon$-coefficient is exactly $\log_2 C_d$ (for example $-1$ at $d=3$ and $0$ at $d=4$);
+    - the combinatorial core is in Lean (`PaperProofs/QaryMiSecondOrder.lean`), but the entropy steps are not formalized.
+
+    Still open:
+    - the exact equality $M_d = 2h+\varepsilon\log_2 C_d$ at small $\varepsilon$, which numerics support (for $d=3$ up to $\varepsilon\approx0.32$);
+    - the $d\ge3$ CMI moduli, which are numerically strictly larger than $M_d$;
+    - every quantum case.
 
 ## Formal statement and certificate
 
