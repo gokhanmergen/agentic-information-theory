@@ -1,13 +1,15 @@
 ---
 paper: binary-mi-exact-moduli
-editorial_status: major-update
+editorial_status: t-it-ready
+verified: 2026-12-07
+paper_type: full-paper
 human_contributors: []
 target_venue: "Full-Paper Preprint"
 category: entropy-inequalities
-review_rounds: 3
+review_rounds: 4
 last_reviewed: 2026-12-07
-verdict_summary: "Full-Paper candidate (Round 3 drafting): the verified binary MI/CMI Note is extended by the exact MI modulus 2h(eps)+2eps log2(k-1) for every perfect-square alphabet size d=k^2 on [0,1-1/k], proved by data processing to X*1{X=Y} plus a separable per-letter Lagrangian certificate; every numbered result maps to a kernel-checked Lean theorem, while the non-square bounds and the second-order result are labelled Remarks; awaiting a fresh-context adversarial referee pass."
-next_steps: "(1) Fresh-context adversarial referee pass (Pass 2) on the new Section VI-VII, Appendix A and the Full-Paper vs Note decision; (2) coordinator re-run of lake build and leanchecker on BinaryMiExactModuli, SquareMiExact and MutualInformationSharpContinuity; (3) optional: formalize the non-square composition (Remark 2) and the saturation specialization (Remark 1) so they can be promoted to numbered results; (4) optional: read the published IEEE versions of Berta-Lami-Tomamichel 2025 and Alhejji-Smith 2020 (arXiv versions were read)."
+verdict_summary: "Verified Full-Paper Preprint (Round 4 fresh-context referee): exact MI modulus 2h(eps)+2eps log2(k-1) for every perfect-square alphabet d=k^2 on [0,1-1/k] (data processing to X*1{X=Y} plus a balanced separable Lagrangian certificate), with the exact binary MI/CMI moduli and general-d attainment; all theorems, lemmas, propositions and corollaries re-checked by hand, numerically (d=2,3,4,9) and against kernel-replayed Lean declarations; scores C5/N4/S4/E4 after referee edits (dense binary case analyses moved to appendices, positioning against the strongest published bound added, Pinsker-type MI literature distinguished, 'numbered results' overclaim removed)."
+next_steps: "Coordinator: rebuild the site. Optional, non-blocking: formalize Remark 1 (saturation specialization) and the Remark 2 composition so the d=3 bound 2h-eps/(2 ln 2) can become a numbered result; read the published IEEE versions of Berta-Lami-Tomamichel 2025 and Alhejji-Smith 2020 and the full texts of Zhang 2007 and Prelov 2007 (only abstracts and Crossref metadata were inspected for the latter two)."
 tags: [mutual-information, conditional-mutual-information, continuity-bounds, total-variation, data-processing, lagrangian-certificate, lean4-verified]
 ---
 
@@ -15,7 +17,8 @@ tags: [mutual-information, conditional-mutual-information, continuity-bounds, to
 
 ## Editorial Verdict
 
-- **Status:** `In review/revision` (`major-update`). The previous version was a Verified Note Preprint (verified 2026-12-06). This Round 3 rewrite is a Full-Paper candidate and is **not** self-accepted. A fresh-context referee pass is required.
+- **Status (Round 4, fresh-context referee, 2026-12-07):** `Verified Full-Paper Preprint` (`t-it-ready`, `paper_type: full-paper`). Referee scores: Correctness 5/5, Novelty 4/5, Significance 4/5, Exposition 4/5 (after the referee's edits). See "Round 4" below. The drafting-round text that follows is kept for the record and was not relied on.
+- **Status (Round 3, drafting):** `In review/revision` (`major-update`). The previous version was a Verified Note Preprint (verified 2026-12-06). This Round 3 rewrite is a Full-Paper candidate and is **not** self-accepted. A fresh-context referee pass is required.
 - **Preprint category (proposed):** `Full-Paper Preprint`. Justification by contribution depth: (i) the first exact MI continuity moduli for any alphabet size d >= 3, for an infinite family (all perfect squares) and on the whole range below saturation; (ii) a reusable method (data processing to a statistic that is lossless at the extremizer, plus a separable Lagrangian certificate with a structural explanation of when it is exact); (iii) the exact binary MI and CMI moduli and the general-d attainment theorem from the Note. If the referee judges (i)-(ii) too narrow, the fallback is an expanded Note.
 - **4-Axis *IEEE T-IT* self-scores (drafting agent; not a referee score):**
   - **Correctness & Rigor:** `5/5` provisional. Every numbered result maps to a kernel-checked Lean theorem (map below). Proposition 2 and Lemma 4 were re-derived by hand, and the constants were re-checked numerically (identity residual below 2e-16; both letter types reach psi = A). The block family and the end-to-end formula were checked numerically for k = 2, 3, 4. Pending an independent referee.
@@ -73,6 +76,8 @@ Kernel checks: the coordinator re-ran `lake build` and `lake env leanchecker` on
 | Sason (2013) | arXiv:1209.5259v5 abstract; Crossref metadata (IEEE T-IT 59(11):7118-7131) | https://doi.org/10.1109/TIT.2013.2274515 | Entropy (not MI) bounds via maximal coupling; cited only as entropy-continuity background |
 | Mergen (2026), companion preprint | Companion `main.tex` (verified full paper) | companion page | Thm. 2 (general classical upper bound `min(log₂ d, 2h + ε log₂ d)` and block lower bound eq. (classical-block)), Thm. 4 (saturation thresholds), Conj. 1 (binary MI) |
 | Zhang (2007), Audenaert (2007), Ho-Yeung (2010), Fannes (1973), Alicki-Fannes (2004), Winter (2016), Wilde (2020), Shirokov (2023), Bluhm et al. (2023), Audenaert et al. (2025) | Not re-read in Round 3; as logged in Rounds 1-2 (published versions) | DOIs in `references.bib` | Background statements unchanged from the verified Note |
+| Prelov (2007) | Crossref metadata and OpenAlex abstract only (Round 4) | https://doi.org/10.1134/S0032946007010024 | Abstract: bounds on I(X;Y) via variational distance in the Pinsker line (single law). Cited only to distinguish that question from the continuity modulus |
+| Zhang (2007), MI content | OpenAlex abstract (Round 4) | https://doi.org/10.1109/TIT.2007.903122 | Abstract: coupling-based upper bounds on MI in terms of Kolmogorov distance. Cited alongside Prelov in the distinguishing parenthetical, with "typically" hedging the product-law reading |
 | Cover, Thomas (2006) | Textbook (standard) | — | Data-processing inequality for relative entropy (used in Lemma 3) |
 
 **Novelty searches (Round 3, 2026-12-07).**
@@ -83,6 +88,80 @@ Kernel checks: the coordinator re-ran `lake build` and `lake env leanchecker` on
 - The diagonal-statistic reduction and the separable certificate appear to be new.
 
 ## Round-by-Round Review Log
+
+### Round 4 (2026-12-07, fresh-context adversarial referee, claude-opus-5-5): Full Paper vs Note decision
+
+**Disposition: accept as a Verified Full-Paper Preprint** (`t-it-ready`, `paper_type: full-paper`, `verified: 2026-12-07`). The referee made the edits listed under "Referee edits applied". No blocking item remains.
+
+**Four-axis scores (referee):**
+- **Correctness & Rigor: 5/5.**
+  - Hand checks:
+    - Lemma 3 (data processing under f(x,y) = x·1{x=y}; conventions; strictness R < 1 when ω > 0).
+    - All five cases of Lemma 4 / Appendix C, including the two square identities λ-(1-ε)+κA/(1-ε) = s²/((k-1)²(1-ε)) and A - c₀(1-λ/(1-ε)) = s²/(k(k-1)ε), and the identity behind Lemma K, 2ρ(1-ε)-κρ²-λρ = A - A(kρ-1)².
+    - The perspective/tangent step and the constant identity of Proposition 2; the bookkeeping Σa = δ, Σb = δ-ω, Σρ ≤ 1 (AM-GM) in Theorem 4; the monotonicity in δ.
+    - The block-family values of Proposition 1; Remark 1 (2h(1/k)+2(1-1/k)log₂(k-1) = 2log₂k); the d = 3 threshold 1/(1+e^{1/4}) in Remark 2; the ε < 1/8 crossover in Remark 3; the ε² violation in Remark 4.
+  - Numerical checks (scratch scripts, not in the repo): SLSQP multistart over the compressed problem (P = diag(c+a), Q = diag(c)+B, Σa ≤ ε).
+    - d = 4: matches 2h(ε) to ≤ 3e-9 at ε ∈ {0.02, 0.1, 0.25, 0.4, 0.5}; saturates at 2 bits for ε = 0.55.
+    - d = 9: matches 2h(ε)+2ε to ≤ 2e-8 (constraint tolerance) at ε ∈ {0.05, 0.2, 0.4, 0.6}.
+    - d = 2: matches the cubic-root formula of Theorem 2 to 8 digits at ε ∈ {0.02, 0.1, 0.2, 0.3, 0.4}.
+    - d = 3: equals 2h(ε)-ε to ≤ 1e-9 at ε ≤ 0.32; exceeds it by 1.7e-4 at 0.34 and 1.6e-2 at 0.40. This is consistent with Conjecture 1 and the text after it.
+    - ψ ≤ A: 4·10⁷ random samples for k ∈ {1.3, 2, 3, 4, 7.5} and 40 values of ε each (maximum of ψ - A was -1.3e-6), plus Nelder-Mead local maximization for k ∈ {2, 3, 5} (maximum excess 3e-16). The block and outside letters attain ψ = A, and the constant identity holds to 1e-12.
+- **Originality & Technical Novelty: 4/5.**
+  - Searches: web searches (extended) for exact or optimal MI continuity moduli under TV; Crossref, OpenAlex and Semantic Scholar metadata and abstracts for Zhang 2007 and Prelov 2007; the Round 3 log for arXiv:2607.24687v2 and arXiv:2408.15226v2.
+  - No exact MI modulus for any d ≥ 3 was found. The new ingredients are genuinely new as far as I can tell:
+    - the choice of a statistic that is lossless at the extremizer;
+    - a separable certificate whose per-letter balance condition is exactly d = k².
+  - DPI itself and the block family are not new.
+- **Significance & Scope: 4/5 (borderline).**
+  - In favour:
+    - first exact MI moduli for d ≥ 3, for an infinite family and on the whole pre-saturation range;
+    - the exact binary MI and CMI moduli;
+    - answers the classical form of the Berta-Lami-Tomamichel question for square sizes.
+  - Against: the scope is classical and TV-only, and d = 3, all non-square d and the d ≥ 3 CMI case remain open.
+  - The three exact results answer one question (exact M_d) and share the reduction of Theorem 1. That is enough for "multiple cohesive analytical advances". It is not a Note padded with an unrelated second result.
+- **Clarity & Exposition: 4/5 after the referee edits** (3.5/5 before). The binary MI case analysis and the four-step proof of Lemma 2 were proof dumps in the main text, contrary to §1.5(5). Both now sit in Appendices A-B, behind roadmap paragraphs. The square-alphabet section is short and well motivated. The paper is 23 pages, acceptable for three exact results.
+
+**Lean gate (§1.6), independently re-checked.**
+- Ran `lake build` on SquareMiExact, BinaryMiExactModuli, MutualInformationSharpContinuity and QaryMiSecondOrder (exit 0).
+- Ran `lake env leanchecker` on SquareMiExact, SquareMiExactSupport.{Certificate, EndToEnd}, BinaryMiExactModuli, BinaryMiExactModuliSupport.Attainment, MutualInformationSharpContinuity and QaryMiSecondOrder (all exit 0).
+- Every entry module carries a `run_cmd` axiom guard (standard axioms only).
+- Definitions unfolded:
+  - `miGapSet`/`miModulus` take the sup of |I_P - I_Q| over all `α β : Type` with `Fintype`, `min (card α) (card β) = d` and `tvDistance P Q ≤ ε`.
+  - `tvDistance` = ½Σ|P-Q|.
+  - `mutualInfo` is in bits (`log2 = log / log 2`), and `binaryEntropy` is in bits.
+  - This is exactly eq. (1).
+- `square_mi_modulus`: `2 ≤ kn`, `0 ≤ ε ≤ (kn-1)/kn`, conclusion `miModulus (kn^2) ε = 2h(ε) + 2ε log₂(kn-1)`. MATCH with Theorem 4, including ε = 0 and the right endpoint.
+- `psi_le`: real `k > 1`, `0 < ε ≤ (k-1)/k`, `a = 0 ∨ b = 0` (⇔ ab = 0), `0 < c+b → 0 < ρ`. MATCH with Lemma 4.
+- `vector_bound_card` (any `Fintype ι`, correction `(k²-card ι)·ε/(k(k-1))` in nats): MATCH with Proposition 2.
+- `mi_lower`: MATCH with Lemma 3, after expanding -Σ2t_i log ρ_i = Σt_i log(1/ρ_i²) and -ω log((1-R)/ω) = ω log(ω/(1-R)). Lean's `log 0 = 0` agrees with the stated 0·log conventions.
+- `theorem2_block` (k ≥ 2, m ≥ 1, ε ∈ [0,1], TV = ε exactly): MATCH with Proposition 1.
+- `mi_modulus_attained` / `cmi_modulus_attained` (d ≥ 1, ε ≥ 0): MATCH with Theorem 1.
+- Binary declarations: MATCH, as in the Round 2 map. `binaryMiModulus` unfolds to eq. (mi-exact) with b the cubic root in (ε/2, 1/2-ε/2).
+- No numbered result exceeds its Lean statement. Remarks 1-4 and Conjecture 1 are correctly labelled as not formally verified.
+
+**Strongest Case for Rejection (referee's own).**
+1. The "gap closed" is advertised against the author's own unrefereed companion preprint (2h + ε log₂ d), and Table I listed only that bound as prior art.
+2. The perfect-square condition is an arithmetic coincidence of a separable certificate. The method provably cannot be exact off the squares (the balance argument), so the technique's reach is narrow, and the first open case, d = 3, is untouched except for a non-numbered bound.
+3. Historically, each exact continuity modulus (Zhang 2007; Audenaert 2007; Alhejji-Smith 2020) appeared as a short correspondence or conference paper. By that yardstick each of the three results here is Note-sized, and the bundle could be read as stapling.
+4. Pinsker-type MI-vs-variation results (Zhang 2007 itself is titled "Estimating mutual information via Kolmogorov distance"; Prelov 2007) were not discussed, and a reader could confuse the two questions.
+
+*Why these are not fatal:*
+- (1) is fixed by the added comparison with the strongest published bound 2h + 2ε log₂(d-1) (Zhang + Alhejji-Smith). Against it the improvement is 2ε log₂(k+1), for example 2ε log₂ 3 at d = 4, which is larger and independent of the companion.
+- (2) is a real limitation, honestly stated (Section VII, Discussion). An infinite exact family on the full range is still a first for d ≥ 3.
+- (3) is a judgement call. The results share one question and one reduction (Theorem 1 is used by both Theorems 2 and 4), and the combined contribution is three exact moduli plus a method. That clears the "multiple cohesive advances" bar, though narrowly.
+- (4) is fixed by a sentence in Section I citing Zhang 2007 and Prelov 2007. Prelov's metadata comes from Crossref and its abstract from OpenAlex.
+
+**Referee edits applied to `main.tex` / `references.bib`** (all mechanical or wording; no mathematics changed):
+1. Moved the binary MI upper-bound case analysis (Theorem 2, Step 3) to a new Appendix A. Step 3 in the main text is now a roadmap paragraph. The case text is verbatim; only a one-line context sentence was added.
+2. Moved the proof of Lemma 2 to a new Appendix B, with a roadmap paragraph after the lemma. The former Appendices A and B become C and D, and all labels are unchanged.
+3. Section I, "Strongest prior result": added the strongest published classical bound 2h + 2ε log₂(d-1) and the improvement 2ε log₂(k+1) at d = k².
+4. Section I: added a parenthetical distinguishing Pinsker-type bounds on I of a single law [Zhang07, Prelov07]. Added the `Prelov07` bib entry (Probl. Inf. Transm. 43(1):12-22, Mar. 2007, DOI 10.1134/S0032946007010024; Crossref-verified).
+5. The abstract, `\thanks` and Acknowledgment said "All numbered results are machine-checked". Remarks and Conjecture 1 are numbered too, so this was an overclaim. All three now say "theorems, propositions, lemmas and corollaries".
+6. Replaced the unsupported claim that the indicator statistic "loses too much elsewhere for the certificate to close" with the actual reason the letter is kept: the per-letter certificate needs the individual diagonal masses t_i.
+
+**Build:** `python3 scripts/check_papers.py --compile binary-mi-exact-moduli` reports 0 errors, 0 warnings and 0 overfull hboxes. The abstract is 230 words. Date stamped via `stamp_paper_dates.py --compile`/`--check`.
+
+**Required fixes:** none blocking. Optional items are listed in `next_steps`.
 
 ### Round 3 (2026-12-07, drafting agent claude-opus-5-5: Full-Paper upgrade)
 - **Scope change.** Retitled "Exact Continuity Moduli of Classical Mutual Information: Binary and Perfect-Square Alphabets". Added the perfect-square theorem and its supporting results: new Sections VI-VII and Appendix A. Moved the binary small-ε expansions to Appendix B. Rewrote Section I with explicit answers to the four positioning questions and an expanded Table I.

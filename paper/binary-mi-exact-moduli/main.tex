@@ -32,8 +32,8 @@
 
 \author{%
   G\"okhan Mergen\thanks{G\"okhan Mergen (e-mail: \href{mailto:gokhanmergen@gmail.com}{gokhanmergen@gmail.com}).
-Prepared with the assistance of AI research agents; the numbered results are validated by Lean~4
-proofs and cross-checked by independent agents. Companion page: \url{https://www.gokhanmergen.com/agentic-information-theory/papers/binary-mi-exact-moduli.html}; source and verification artifacts: \url{https://github.com/gokhanmergen/agentic-information-theory}.}\\[0.6ex]{\normalsize\upshape Draft of December~7, 2026} % PAPER-DATE
+Prepared with the assistance of AI research agents; the theorems, lemmas, propositions and corollaries are validated by Lean~4
+proofs and cross-checked by independent agents. Companion page: \url{https://www.gokhanmergen.com/agentic-information-theory/papers/binary-mi-exact-moduli.html}; source and verification artifacts: \url{https://github.com/gokhanmergen/agentic-information-theory}.}\\[0.6ex]{\normalsize\upshape December~7, 2026} % PAPER-DATE
 }
 
 \begin{document}
@@ -44,7 +44,7 @@ proofs and cross-checked by independent agents. Companion page: \url{https://www
 \thispagestyle{plain}
 
 \begin{abstract}
-We determine exact uniform continuity moduli of classical mutual information under total variation distance, that is, the largest change of $I(X;Y)$ between two joint distributions at total variation distance at most $\varepsilon$ when the smaller alphabet has $d$ letters and the other alphabet is unrestricted. First, for every $d$, an output-compression argument shows that this modulus and its conditional analogue are attained on $d\times d$ and $d\times d\times 3$ alphabets, with the first distribution diagonal. Second, for $d=2$ we determine both moduli exactly: with $h$ the binary entropy function, the mutual-information modulus is given by the root of an explicit cubic, equals $h(\varepsilon)+\varepsilon-\varepsilon^{3/2}/\ln 2+O(\varepsilon^2)$, and saturates at one bit for $\varepsilon\ge\sqrt2-1$, while the conditional modulus equals $(1+\varepsilon)h(2\varepsilon/(1+\varepsilon))-\varepsilon$ for $\varepsilon\le1/3$. Third, as our main new result, we settle every perfect-square alphabet size: for $d=k^2$ with $k\ge2$ the modulus equals $2h(\varepsilon)+2\varepsilon\log_2(k-1)$ bits for all $0\le\varepsilon\le1-1/k$. This closes a linear gap of $2\varepsilon\log_2(k/(k-1))$ between the best previous bounds; for $d=4$ the modulus is exactly $2h(\varepsilon)$. The proof applies data processing to the statistic $X\cdot\mathbf{1}\{X=Y\}$, which is lossless at the extremal block distributions, and closes with a separable Lagrangian certificate whose per-letter values balance precisely when $d$ is a perfect square. The same certificate yields explicit bounds with a negative linear term for non-square sizes such as $d=3$, where the exact modulus remains open. All numbered results are machine-checked in Lean~4.
+We determine exact uniform continuity moduli of classical mutual information under total variation distance, that is, the largest change of $I(X;Y)$ between two joint distributions at total variation distance at most $\varepsilon$ when the smaller alphabet has $d$ letters and the other alphabet is unrestricted. First, for every $d$, an output-compression argument shows that this modulus and its conditional analogue are attained on $d\times d$ and $d\times d\times 3$ alphabets, with the first distribution diagonal. Second, for $d=2$ we determine both moduli exactly: with $h$ the binary entropy function, the mutual-information modulus is given by the root of an explicit cubic, equals $h(\varepsilon)+\varepsilon-\varepsilon^{3/2}/\ln 2+O(\varepsilon^2)$, and saturates at one bit for $\varepsilon\ge\sqrt2-1$, while the conditional modulus equals $(1+\varepsilon)h(2\varepsilon/(1+\varepsilon))-\varepsilon$ for $\varepsilon\le1/3$. Third, as our main new result, we settle every perfect-square alphabet size: for $d=k^2$ with $k\ge2$ the modulus equals $2h(\varepsilon)+2\varepsilon\log_2(k-1)$ bits for all $0\le\varepsilon\le1-1/k$. This closes a linear gap of $2\varepsilon\log_2(k/(k-1))$ between the best previous bounds; for $d=4$ the modulus is exactly $2h(\varepsilon)$. The proof applies data processing to the statistic $X\cdot\mathbf{1}\{X=Y\}$, which is lossless at the extremal block distributions, and closes with a separable Lagrangian certificate whose per-letter values balance precisely when $d$ is a perfect square. The same certificate yields explicit bounds with a negative linear term for non-square sizes such as $d=3$, where the exact modulus remains open. All theorems, propositions, lemmas and corollaries are machine-checked in Lean~4.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -60,7 +60,7 @@ For mutual information (MI) and conditional mutual information (CMI) the exact m
   M_d(\varepsilon) &:= \sup\bigl\{|I(X;Y)_P-I(X;Y)_Q| : \min(|\cX|,|\cY|)=d,\ \TV(P,Q)\le\varepsilon\bigr\}, \label{eq:mi-mod}\\
   M_d^{\mathrm c}(\varepsilon) &:= \sup\bigl\{|I(X;Y\mid Z)_P-I(X;Y\mid Z)_Q| : \min(|\cX|,|\cY|)=d,\ \TV(P,Q)\le\varepsilon\bigr\}, \label{eq:cmi-mod}
 \end{align}
-with the suprema over all finite alphabets $\cX,\cY$ (and $\cZ$) and all pairs of joint laws, are harder to obtain. Neither marginal is fixed, the larger alphabet is unrestricted, and $I=H(X)-H(X\mid Y)$ is a difference of two terms whose extremal pairs are different, so applying the entropy and conditional-entropy moduli separately is not sharp. In the concluding discussion of~\cite{BLT25}, Berta, Lami and Tomamichel asked whether a bound of the form $h(\varepsilon)+\varepsilon\log(\min(|A|,|B|)^2-1)$ might hold for small $\varepsilon$, and noted that the question appeared open even classically.
+with the suprema over all finite alphabets $\cX,\cY$ (and $\cZ$) and all pairs of joint laws, are harder to obtain. Neither marginal is fixed, the larger alphabet is unrestricted, and $I=H(X)-H(X\mid Y)$ is a difference of two terms whose extremal pairs are different, so applying the entropy and conditional-entropy moduli separately is not sharp. (Pinsker-type inequalities that bound the mutual information of a single law by a variational distance, typically its distance from the product of its marginals~\cite{Zhang07,Prelov07}, address a different question: here both joint laws are arbitrary.) In the concluding discussion of~\cite{BLT25}, Berta, Lami and Tomamichel asked whether a bound of the form $h(\varepsilon)+\varepsilon\log(\min(|A|,|B|)^2-1)$ might hold for small $\varepsilon$, and noted that the question appeared open even classically.
 
 \subsection{Prior Results and the Gap}
 
@@ -85,7 +85,7 @@ In particular $M_4(\varepsilon)=2h(\varepsilon)$ on $[0,1/2]$ and $M_9(\varepsil
 
 \subsection{Positioning}
 
-\emph{Strongest prior result.} For $d\ge3$, the best upper bound was $\min(\log_2 d,\,2h(\varepsilon)+\varepsilon\log_2 d)$~\cite{Mergen26MI} (Shirokov's bound~\cite{Shirokov17} and the doubled Alhejji--Smith bound are weaker classically), with the block lower bound~\eqref{eq:block-lower}. For $d=2$ the best bounds were $h(\varepsilon)+\varepsilon$ (MI) and $2h(\varepsilon)$ (CMI).
+\emph{Strongest prior result.} For $d\ge3$, the best upper bound was $\min(\log_2 d,\,2h(\varepsilon)+\varepsilon\log_2 d)$~\cite{Mergen26MI} (Shirokov's bound~\cite{Shirokov17} and the doubled Alhejji--Smith bound are weaker classically), with the block lower bound~\eqref{eq:block-lower}. The strongest published classical bound we are aware of is $2h(\varepsilon)+2\varepsilon\log_2(d-1)$, obtained from~\cite{Zhang07,AS20} via $I(X;Y)=H(X)-H(X\mid Y)$; measured against it, Theorem~\ref{thm:square} removes a linear term of $2\varepsilon\log_2(k+1)$ bits at $d=k^2$, for instance $2\varepsilon\log_2 3$ at $d=4$. For $d=2$ the best bounds were $h(\varepsilon)+\varepsilon$ (MI) and $2h(\varepsilon)$ (CMI).
 
 \emph{Barrier.} Coupling and almost-convexity arguments bound $H(X)$ and $H(X\mid Y)$ separately, or bound the gap through a single mixture parameter, and lose a linear term because the two entropies are extremized by different pairs. A direct optimization is blocked by the unrestricted output alphabet, by the lack of concavity of the MI gap, and, for CMI, by unequal masses across conditioning slices.
 
@@ -245,32 +245,7 @@ Both are valid probability tables with $\omega(P, Q) = (1-p) + (p-\varepsilon) =
 \end{align*}
 using $\eta_2(1-p) = h(p) - \eta_2(p)$ and $2\eta_2(\varepsilon/2) = \eta_2(\varepsilon) + \varepsilon$. Hence $M_2(\varepsilon)$ is at least the right-hand side of~\eqref{eq:mi-exact}.
 
-\emph{Step 3 (Upper bound):} By Theorem~\ref{thm:attainment}(1), $M_2(\varepsilon)$ is attained by a $2\times 2$ pair $P = \operatorname{diag}(u, v)$ and $Q = \begin{psmallmatrix} x & a \\ c & y \end{psmallmatrix}$ with $u + v = 1$, $x + a + c + y = 1$, and $\omega(P, Q) = \min(u, x) + \min(v, y) \ge 1 - \varepsilon$. Relabeling both alphabets simultaneously, assume $y \le x$. Notice that $\min(u, x) + \min(v, y) \ge 1 - \varepsilon$ and $u + v = 1$ force $v \le y + \varepsilon$, whence $I_{\mathrm{nat}}(P) = h_{\mathrm{nat}}(v) \le h_{\mathrm{nat}}(\min(1/2, y + \varepsilon))$, where $h_{\mathrm{nat}}(q) := G_{\mathrm{nat}}(q, 1-q)$.
-
-Set $s := (a + c)/2 \ge 0$, so $x + y + 2s = 1$. Let $y_0 := \frac{1 - \varepsilon - \sqrt{1 - 2\varepsilon}}{2} \in (0, \frac{1}{2}-\varepsilon)$ be the smaller root of $y(1 - y - \varepsilon) = (\varepsilon/2)^2$ (well-defined because $\varepsilon < \sqrt{2}-1 < 1/2$ makes $y(1 - y - \varepsilon) > (\varepsilon/2)^2$ at $y = \frac{1}{2} - \varepsilon$).
-\begin{itemize}
-  \item \emph{Case 1 ($y \le y_0$):} Since $I_{\mathrm{nat}}(Q) \ge 0$ and $y + \varepsilon \le y_0 + \varepsilon < 1/2$, we have $I_{\mathrm{nat}}(P) - I_{\mathrm{nat}}(Q) \le h_{\mathrm{nat}}(y + \varepsilon) \le h_{\mathrm{nat}}(y_0 + \varepsilon) = \Phi(y_0)$, where $\Phi(y) := h_{\mathrm{nat}}(y + \varepsilon) - J_{\mathrm{nat}}\!\begin{psmallmatrix} 1-y-\varepsilon & \varepsilon/2 \\ \varepsilon/2 & y \end{psmallmatrix}$ (at $y = y_0$, the table has determinant $y_0(1-y_0-\varepsilon) - (\varepsilon/2)^2 = 0$, hence zero MI).
-  \item \emph{Case 2 ($y > y_0$ and $s^2 > x y$):} Then $x = 1 - y - 2s < y^{-1} s^2$, which together with $x + y = 1 - 2s \ge \omega(P, Q) \ge 1 - \varepsilon$ forces $s \le \varepsilon/2$ and thus $x = 1 - y - 2s \ge 1 - y - \varepsilon$, giving $x y \ge y(1 - y - \varepsilon) > y_0(1 - y_0 - \varepsilon) = (\varepsilon/2)^2 \ge s^2$ for $y \in (y_0, \frac{1-\varepsilon}{2}]$, a contradiction. (Note $y \le x$ and $x + y \le 1$ imply $y \le \frac{1}{2}$; if $y \in (\frac{1-\varepsilon}{2}, \frac{1}{2}]$, then $s = \frac{1-x-y}{2} \le \frac{1-2y}{2} < \frac{\varepsilon}{2}$ and $x y \ge y^2 > (\frac{1-\varepsilon}{2})^2 > (\varepsilon/2)^2 \ge s^2$ as $\varepsilon < 1/2$, also impossible.) Hence $s^2 \le x y$ holds automatically whenever $y > y_0$.
-  \item \emph{Case 3 ($y > y_0$ and $s^2 \le x y$):} First, symmetrizing the off-diagonals from $(a, c)$ to $(s, s)$ weakly decreases $J_{\mathrm{nat}}$: by symmetry in $(a, c)$ assume $a \ge s$; for $a \in (s, 2s)$,
-  \[
-    \frac{d}{da}\,J_{\mathrm{nat}}\!\begin{pmatrix} x & a \\ 2s - a & y \end{pmatrix}
-    \;=\; \ln\frac{a(x + 2s - a)(y + 2s - a)}{(2s - a)(x + a)(y + a)} \;\ge\; 0,
-  \]
-  because the numerator minus denominator factors as $2(a - s)\bigl(xy - a(2s - a)\bigr) \ge 2(a - s)(xy - s^2) \ge 0$. Next, increasing the symmetric off-diagonal mass from $s \le \varepsilon/2$ up to $\varepsilon/2$ (reducing $x = 1 - y - 2s$ to $1 - y - \varepsilon$) weakly decreases $J_{\mathrm{nat}}\!\begin{psmallmatrix} 1-y-2s & s \\ s & y \end{psmallmatrix}$ whenever $s^2 \le (1-y-2s)y$, because its derivative in $s$ is
-  \[
-    2\ln\!\frac{s(x + s)}{x(s + y)} \;\le\; 0 \quad\Longleftrightarrow\quad s^2 \;\le\; x y.
-  \]
-  On the entire interval $y \in (y_0, \frac{1-\varepsilon}{2}]$, we have $(\varepsilon/2)^2 \le (1 - y - \varepsilon)y$, so this monotonicity holds throughout $[s, \varepsilon/2]$ and yields $J_{\mathrm{nat}}(Q) \ge J_{\mathrm{nat}}\!\begin{psmallmatrix} 1-y-\varepsilon & \varepsilon/2 \\ \varepsilon/2 & y \end{psmallmatrix}$. For $y \in (y_0, \frac{1}{2}-\varepsilon]$, this gives $I_{\mathrm{nat}}(P) - I_{\mathrm{nat}}(Q) \le \Phi(y)$. For $y \in (\frac{1}{2} - \varepsilon, \frac{1-\varepsilon}{2}]$, $I_{\mathrm{nat}}(P) \le \ln 2 = h_{\mathrm{nat}}(1/2)$, while $y \mapsto J_{\mathrm{nat}}\!\begin{psmallmatrix} 1-y-\varepsilon & \varepsilon/2 \\ \varepsilon/2 & y \end{psmallmatrix}$ has derivative $\ln\frac{y(1-y-\varepsilon/2)^2}{(1-y-\varepsilon)(y+\varepsilon/2)^2} \ge 0$ (since $y(1-y-\varepsilon/2)^2 - (1-y-\varepsilon)(y+\varepsilon/2)^2 = (1 - \varepsilon - 2y)(y(1-y-\varepsilon) - (\varepsilon/2)^2) \ge 0$), so $I_{\mathrm{nat}}(P) - I_{\mathrm{nat}}(Q) \le \Phi(\frac{1}{2} - \varepsilon)$. Finally, if $y \in (\frac{1-\varepsilon}{2}, \frac{1}{2}]$, then $s = \frac{1-x-y}{2} < \frac{\varepsilon}{2}$ and $x \ge y > \frac{1-\varepsilon}{2}$; shifting mass $\tau \in [0, \frac{\varepsilon}{2} - s]$ equally from both diagonal entries to both off-diagonals preserves all four marginals, so $\frac{d}{d\tau} J_{\mathrm{nat}}\!\begin{psmallmatrix} x-\tau & s+\tau \\ s+\tau & y-\tau \end{psmallmatrix} = 2\ln\frac{s + \tau}{\sqrt{(x-\tau)(y-\tau)}} \le 0$ as long as the determinant $(x-\tau)(y-\tau) - (s+\tau)^2 = xy - s^2 - \tau$ remains nonnegative. At the endpoint $\tau = \frac{\varepsilon}{2} - s$, $x' = x - \tau$ and $y' = y - \tau$ satisfy $x' + y' = 1 - \varepsilon$ and $y' \in (\frac{1}{2} - \varepsilon, \frac{1-\varepsilon}{2}]$ (so $x' y' - (\varepsilon/2)^2 > 0$), reducing again to $\Phi(\frac{1}{2}-\varepsilon)$.
-\end{itemize}
-Thus every feasible pair satisfies $I_{\mathrm{nat}}(P) - I_{\mathrm{nat}}(Q) \le \max_{y \in [y_0,\, 1/2-\varepsilon]} \Phi(y)$. Differentiating $\Phi(y)$ on $(y_0, \frac{1}{2}-\varepsilon)$ gives
-\[
-  \Phi'(y) \;=\; \ln\frac{(1 - y - \varepsilon)^2(y + \varepsilon/2)^2}{(y + \varepsilon)\,y\,(1 - y - \varepsilon/2)^2},
-\]
-and direct polynomial expansion yields the exact factorization
-\begin{equation}\label{eq:deriv-cubic}
-  (1 - y - \varepsilon)^2\left(y + \frac{\varepsilon}{2}\right)^2 - (y + \varepsilon)\,y\left(1 - y - \frac{\varepsilon}{2}\right)^2 \;=\; \varepsilon\,f_{\varepsilon/2}\!\left(y + \frac{\varepsilon}{2}\right).
-\end{equation}
-At $b_0 := y_0 + t$, the defining quadratic $y_0(1 - y_0 - 2t) = t^2$ rewrites as $b_0^2 = b_0 - t$, whence $f_t(b_0) = t(\frac{1}{2} - t - b_0) > 0$. Because $f_t$ is strictly decreasing on $[0, 1/2]$ with unique root $b \in (b_0, \frac{1}{2}-t)$, putting $y^* := b - t \in (y_0, \frac{1}{2}-\varepsilon)$ yields $\Phi'(y) \ge 0$ on $(y_0, y^*]$ and $\Phi'(y) \le 0$ on $[y^*, \frac{1}{2}-\varepsilon)$, so $\Phi(y) \le \Phi(y^*)$ on $[y_0, \frac{1}{2}-\varepsilon]$. Dividing by $\ln 2$ proves~\eqref{eq:mi-exact}.
+\emph{Step 3 (Upper bound):} The details are in Appendix~\ref{app:binary-upper}; we outline the argument. By Theorem~\ref{thm:attainment}(1) it suffices to treat $P=\operatorname{diag}(u,v)$ and a $2\times2$ table $Q$ with $\omega(P,Q)\ge1-\varepsilon$, relabeled so that the second diagonal entry $y$ of $Q$ is its smaller one. An explicit threshold $y_0$ splits the analysis. For $y\le y_0$ the trivial bound $I(Q)\ge0$ suffices. For $y>y_0$, symmetrizing the off-diagonal entries of $Q$ and then moving mass onto them until each equals $\varepsilon/2$ can only decrease $I(Q)$. Both cases reduce to maximizing a one-variable function $\Phi(y)$ on $[y_0,\frac12-\varepsilon]$ whose derivative has the sign of $f_t(y+t)$. Its maximizer is therefore $y^*=b-t$, and $\Phi(y^*)$ is the value attained in Step~2.
 
 
 \emph{Step 4 (Small-$\varepsilon$ expansion):} This is a routine calculation from~\eqref{eq:mi-exact} and the cubic~\eqref{eq:mi-cubic}; see Appendix~\ref{app:expansions}.
@@ -293,64 +268,7 @@ Then for all nonnegative reals $u, v, x, a, b, y \ge 0$, letting $P = \operatorn
 \end{equation}
 \end{lemma}
 
-\begin{IEEEproof}
-By symmetry (swapping both rows and both columns), assume $y \le x$. If $x = 0$, then $y = 0$, $m = 0$, and $J_{\mathrm{nat}}(Q) \ge 0$, while $J_{\mathrm{nat}}(P) = G_{\mathrm{nat}}(u, v) \le (u+v)\ln 2 \le L(u+v)$ (as $L = \ln(1 + 1/r) > \ln 2$), so~\eqref{eq:block-tangent} holds immediately. Suppose $x > 0$. By positive homogeneity of degree $1$ in all six variables $(u, v, x, a, b, y)$, divide through by $x$ to normalize $x = 1$ and $z := y \in [0, 1]$. Setting $s := 2L - \ln 2 - c = K + L - c$, inequality~\eqref{eq:block-tangent} rearranges equivalently to
-\begin{equation}\label{eq:norm-tangent}
-  G_{\mathrm{nat}}(u, v) - L(u + v) + s\bigl(\min(u, 1) + \min(v, z)\bigr)
-  \;\le\; J_{\mathrm{nat}}\!\begin{pmatrix} 1 & a \\ b & z \end{pmatrix} + K(1 + a + b + z).
-\end{equation}
-
-\emph{Step 1 (Upper-bounding the left-hand side over $u, v \ge 0$):} Write $g(u, v) := G_{\mathrm{nat}}(u, v) - L(u + v) + s(\min(u, 1) + \min(v, z))$. Since $G_{\mathrm{nat}}$ is concave and $1$-homogeneous with $\nabla G_{\mathrm{nat}}(1, \theta) = (\ln(1+\theta), \ln((1+\theta)/\theta))$ for any $\theta > 0$, we have $G_{\mathrm{nat}}(u, v) \le u\ln(1+\theta) + v\ln((1+\theta)/\theta)$ for all $u, v \ge 0$.
-\begin{itemize}
-  \item If $0 \le z \le r$, take $\theta = r$, so $G_{\mathrm{nat}}(u, v) \le c u + L v$. Then $g(u, v) \le (c - L)u + s\min(u, 1) + s\min(v, z)$. Since $c - L = \ln r < 0$ and $c - L + s = K > 0$, $(c - L)u + s\min(u, 1) \le K$ (maximized at $u = 1$), while $s\min(v, z) \le s z$ (as $s = K + L - c > 0$). Thus $g(u, v) \le K + s z$.
-  \item If $r < z \le 1$, take $\theta = z$, so $G_{\mathrm{nat}}(u, v) \le \alpha u + \beta v$ with $\alpha = \ln(1+z)$ and $\beta = \ln((1+z)/z)$. Since $r < z \le 1$, we have $\alpha \le \ln 2 < L$ and $\beta < \ln((1+r)/r) = L$, while $\alpha - L + s = \ln\frac{1+z}{2r} > 0$ and $\beta - L + s = \ln\frac{1+z}{2rz} > 0$. Hence $(\alpha - L)u + s\min(u, 1) \le \alpha - L + s$ and $(\beta - L)v + s\min(v, z) \le (\beta - L + s)z$, giving $g(u, v) \le \alpha + \beta z + (s - L)(1 + z) = G_{\mathrm{nat}}(1, z) + (K - c)(1 + z)$.
-\end{itemize}
-Combining both cases gives $g(u, v) \le B(z)$, where
-\[
-  B(z) \;:=\;
-  \begin{cases}
-    K + s\,z, & 0 \le z \le r, \\
-    G_{\mathrm{nat}}(1, z) + (K - c)(1 + z), & r < z \le 1.
-  \end{cases}
-\]
-
-\emph{Step 2 (Symmetrizing the right-hand side):} Define the symmetric cost $C_K(z, t) := J_{\mathrm{nat}}\!\begin{psmallmatrix} 1 & t \\ t & z \end{psmallmatrix} + K(1 + z + 2t)$ for $t \ge 0$, and put $t_0 := (a + b)/2$. If $t_0^2 \le z$, symmetrizing off-diagonals weakly decreases $J_{\mathrm{nat}}$ while preserving total mass, so the right-hand side of~\eqref{eq:norm-tangent} is $\ge C_K(z, t_0)$. If $t_0^2 > z$, then $t_0 > \sqrt{z}$ and $J_{\mathrm{nat}}(\begin{psmallmatrix} 1 & a \\ b & z \end{psmallmatrix}) \ge 0 = J_{\mathrm{nat}}(\begin{psmallmatrix} 1 & \sqrt{z} \\ \sqrt{z} & z \end{psmallmatrix})$, so because $K > 0$ the right-hand side is $\ge K(1 + z + 2\sqrt{z}) = C_K(z, \sqrt{z})$. It therefore suffices to show $B(z) \le C_K(z, t)$ for all $z \in [0, 1]$ and $t \ge 0$.
-
-\emph{Step 3 (Global diagonal bound for all $z \ge 0$, covering $z \ge r$):} Using the identity $\eta(2t) = 2\eta(t) - 2t\ln 2$, direct expansion gives
-\begin{align*}
-  G_{\mathrm{nat}}(1, z) - J_{\mathrm{nat}}\!\begin{pmatrix} 1 & t \\ t & z \end{pmatrix}
-  &= 2\bigl(G_{\mathrm{nat}}(1, t) + G_{\mathrm{nat}}(z, t)\bigr) - G_{\mathrm{nat}}(1 + z, 2t) - 2t\ln 2 \\
-  &\le G_{\mathrm{nat}}(1 + z, 2t) - 2t\ln 2,
-\end{align*}
-where the inequality is superadditivity $G_{\mathrm{nat}}(1, t) + G_{\mathrm{nat}}(z, t) \le G_{\mathrm{nat}}(1 + z, 2t)$. Applying the tangent upper bound $G_{\mathrm{nat}}(1+z, 2t) \le c(1+z) + 2Lt$ (from concavity of $G_{\mathrm{nat}}$ at $(1, r)$) and recalling $L - \ln 2 = K$ immediately yields, for \emph{all} $z \ge 0$ and $t \ge 0$,
-\begin{equation}\label{eq:diag-ge}
-  G_{\mathrm{nat}}(1, z) + (K - c)(1 + z) \;\le\; C_K(z, t).
-\end{equation}
-In particular,~\eqref{eq:diag-ge} establishes $B(z) \le C_K(z, t)$ for every $z \in (r, 1]$, and at $z = r$ (where $G_{\mathrm{nat}}(1, r) = c + r L$ implies $G_{\mathrm{nat}}(1, r) + (K - c)(1 + r) = K + s r$) gives the right-endpoint bound $K + s r \le C_K(r, t)$ for all $t \ge 0$.
-
-\emph{Step 4 (Small-$z$ branch $z \in [0, r]$ via the rational stationary envelope):} At $z = 0$, $C_K(0, t) = J_{\mathrm{nat}}\!\begin{psmallmatrix} 1 & t \\ t & 0 \end{psmallmatrix} + K(1+2t) \ge K = B(0)$. Fix $z \in (0, r]$ and set $k := \frac{2r}{1+r} \in (0, 1)$, so $K = -\ln k$. For $t > 0$,
-\[
-  \frac{\partial}{\partial t} C_K(z, t) \;=\; 2\ln\!\frac{t(1 + z + 2t)}{k(1 + t)(z + t)}.
-\]
-The ratio $t \mapsto \frac{t(1+z+2t)}{(1+t)(z+t)} = \frac{2t^2 + (1+z)t}{t^2 + (1+z)t + z}$ has positive derivative $\frac{(1+z)t^2 + 4zt + z(1+z)}{(t^2+(1+z)t+z)^2} > 0$, increasing strictly from $0$ at $t = 0$ to $2 > k$ as $t \to \infty$. Hence $t \mapsto C_K(z, t)$ has a unique global minimizer $t^*(z) > 0$, characterized by
-\begin{equation}\label{eq:stat-eq}
-  t(1 + z + 2t) \;=\; k(1 + t)(z + t).
-\end{equation}
-Solving~\eqref{eq:stat-eq} linearly for $z$ yields the explicit rational parametrization of the stationary branch:
-\begin{equation}\label{eq:rational-branch}
-  z(t) \;:=\; \frac{(1 - k)t + (2 - k)t^2}{k - (1 - k)t}, \qquad 0 < t < \frac{k}{1 - k}.
-\end{equation}
-On $(0, \frac{k}{1-k})$, $z(t)$ is strictly positive with strictly positive derivative $z'(t) > 0$, mapping $(0, \frac{k}{1-k})$ bijectively onto $(0, \infty)$; let $t_r \in (0, \frac{k}{1-k})$ be the unique point with $z(t_r) = r$. Define the envelope gap $\Delta(t) := C_K(z(t), t) - (K + s\,z(t))$ on $(0, t_r]$. Since $\frac{\partial C_K}{\partial t}(z(t), t) = 0$, the chain rule gives
-\[
-  \Delta'(t) \;=\; z'(t)\!\left[\frac{\partial C_K}{\partial z}\bigl(z(t), t\bigr) - s\right]
-  \;=\; z'(t)\!\left[\ln\!\left(\frac{z(t)(1 + z(t) + 2t)}{k(z(t) + t)^2}\right) - s\right].
-\]
-Using~\eqref{eq:stat-eq} (which gives $\frac{1+z+2t}{k(z+t)} = \frac{1+t}{t}$) and substituting~\eqref{eq:rational-branch} produces the exact rational simplification
-\begin{equation}\label{eq:slope-identity}
-  \frac{z(t)(1 + t)}{t(z(t) + t)} \;=\; 2 - k + \frac{1 - k}{t}.
-\end{equation}
-Because $z'(t) > 0$ and $t \mapsto \ln(2 - k + \frac{1-k}{t}) - s$ is strictly decreasing on $(0, t_r]$, $\Delta'(t)$ can change sign at most once, and only from positive to negative. Consequently, $\Delta(t) \ge \min(\lim_{u \downarrow 0} \Delta(u),\, \Delta(t_r))$ for every $t \in (0, t_r]$. As $u \downarrow 0$, $z(u) \to 0$ and $C_K(z(u), u) \to K$, so $\lim_{u \downarrow 0} \Delta(u) = 0$; at $t = t_r$, Step~3 yields $\Delta(t_r) = C_K(r, t_r) - (K + s r) \ge 0$. Therefore $\Delta(t) \ge 0$ for all $t \in (0, t_r]$, so $C_K(z, t) \ge C_K(z, t^*(z)) \ge K + s z = B(z)$ for all $z \in (0, r]$ and $t \ge 0$. This completes the proof.
-\end{IEEEproof}
+The proof is in Appendix~\ref{app:cmi-tangent}. By homogeneity one may normalize the larger diagonal entry of $Q$ to $1$. Tangent planes of the concave function $G_{\mathrm{nat}}$ then bound the left side of~\eqref{eq:block-tangent} over $(u,v)$ by a piecewise envelope $B(z)$ in the remaining diagonal entry $z$ of $Q$. After the off-diagonal entries of $Q$ are symmetrized, it remains to compare $B(z)$ with a symmetric cost. For $z\ge r$ superadditivity of $G_{\mathrm{nat}}$ suffices. For $z\le r$ the stationary points of the cost admit an explicit rational parametrization, along which the gap between cost and envelope changes monotonicity at most once and is nonnegative at both ends.
 
 \begin{theorem}[Exact Binary CMI Continuity Modulus]\label{thm:binary-cmi}
 The unrestricted binary conditional mutual-information continuity modulus $M_2^{\mathrm{c}}(\varepsilon)$ in~\eqref{eq:cmi-mod} satisfies
@@ -435,7 +353,7 @@ Let $Q$ be a joint law on $[d]\times[d]$ with marginals $q_X,q_Y$. Put $t_i:=Q(i
 Let $f(x,y):=x$ if $x=y$ and $f(x,y):=\star$ otherwise. Since $I(X;Y)_Q=D(Q\,\|\,q_X\otimes q_Y)$, the data-processing inequality for relative entropy~\cite{CoverThomas06} under $f$ gives $I_{\mathrm{nat}}(X;Y)_Q\ge D(Q\circ f^{-1}\,\|\,(q_X\otimes q_Y)\circ f^{-1})$. The image laws put masses $t_i$ and $\rho_i^2$ on the letter $i$, and $\omega$ and $1-R$ on $\star$, which is~\eqref{eq:dpi}. (If $t_i>0$ then $\rho_i^2\ge t_i^2>0$; if $\omega>0$ then $Q$ is not a point mass on the diagonal, so $R<1$.)
 \end{IEEEproof}
 
-The statistic $Z=f(X,Y)=X\cdot\mathbf 1\{X=Y\}$ loses nothing at the block pair of Proposition~\ref{prop:block}. There the likelihood ratio $Q/(q_X\otimes q_Y)$ equals $k(1-\varepsilon)$ on the diagonal block cells and $k\varepsilon/(k-1)$ on the off-diagonal block cells, and $q_X\otimes q_Y$ vanishes outside the block. The ratio is thus a function of $Z$, and~\eqref{eq:dpi} holds with equality. Coarser statistics such as the indicator $\mathbf 1\{X=Y\}$ alone are also lossless at the block pair, but they lose too much elsewhere for the certificate below to close.
+The statistic $Z=f(X,Y)=X\cdot\mathbf 1\{X=Y\}$ loses nothing at the block pair of Proposition~\ref{prop:block}. There the likelihood ratio $Q/(q_X\otimes q_Y)$ equals $k(1-\varepsilon)$ on the diagonal block cells and $k\varepsilon/(k-1)$ on the off-diagonal block cells, and $q_X\otimes q_Y$ vanishes outside the block. The ratio is thus a function of $Z$, and~\eqref{eq:dpi} holds with equality. Coarser statistics such as the indicator $\mathbf 1\{X=Y\}$ alone are also lossless at the block pair; we keep the letter $X$ on the diagonal because the per-letter certificate below needs the diagonal masses $t_i$ individually.
 
 \subsection{A Separable Certificate}
 
@@ -564,6 +482,97 @@ Lemmas~\ref{lem:compression}--\ref{lem:psi}, Propositions~\ref{prop:block} and~\
 
 \appendices
 
+\section{Upper Bound in Theorem~\ref{thm:binary-mi}}\label{app:binary-upper}
+
+We complete Step~3 of the proof of Theorem~\ref{thm:binary-mi}. Fix $0<\varepsilon<\sqrt2-1$, put $t:=\varepsilon/2$, and let $b$ be the root from Step~1.
+By Theorem~\ref{thm:attainment}(1), $M_2(\varepsilon)$ is attained by a $2\times 2$ pair $P = \operatorname{diag}(u, v)$ and $Q = \begin{psmallmatrix} x & a \\ c & y \end{psmallmatrix}$ with $u + v = 1$, $x + a + c + y = 1$, and $\omega(P, Q) = \min(u, x) + \min(v, y) \ge 1 - \varepsilon$. Relabeling both alphabets simultaneously, assume $y \le x$. Notice that $\min(u, x) + \min(v, y) \ge 1 - \varepsilon$ and $u + v = 1$ force $v \le y + \varepsilon$, whence $I_{\mathrm{nat}}(P) = h_{\mathrm{nat}}(v) \le h_{\mathrm{nat}}(\min(1/2, y + \varepsilon))$, where $h_{\mathrm{nat}}(q) := G_{\mathrm{nat}}(q, 1-q)$.
+
+Set $s := (a + c)/2 \ge 0$, so $x + y + 2s = 1$. Let $y_0 := \frac{1 - \varepsilon - \sqrt{1 - 2\varepsilon}}{2} \in (0, \frac{1}{2}-\varepsilon)$ be the smaller root of $y(1 - y - \varepsilon) = (\varepsilon/2)^2$ (well-defined because $\varepsilon < \sqrt{2}-1 < 1/2$ makes $y(1 - y - \varepsilon) > (\varepsilon/2)^2$ at $y = \frac{1}{2} - \varepsilon$).
+\begin{itemize}
+  \item \emph{Case 1 ($y \le y_0$):} Since $I_{\mathrm{nat}}(Q) \ge 0$ and $y + \varepsilon \le y_0 + \varepsilon < 1/2$, we have $I_{\mathrm{nat}}(P) - I_{\mathrm{nat}}(Q) \le h_{\mathrm{nat}}(y + \varepsilon) \le h_{\mathrm{nat}}(y_0 + \varepsilon) = \Phi(y_0)$, where $\Phi(y) := h_{\mathrm{nat}}(y + \varepsilon) - J_{\mathrm{nat}}\!\begin{psmallmatrix} 1-y-\varepsilon & \varepsilon/2 \\ \varepsilon/2 & y \end{psmallmatrix}$ (at $y = y_0$, the table has determinant $y_0(1-y_0-\varepsilon) - (\varepsilon/2)^2 = 0$, hence zero MI).
+  \item \emph{Case 2 ($y > y_0$ and $s^2 > x y$):} Then $x = 1 - y - 2s < y^{-1} s^2$, which together with $x + y = 1 - 2s \ge \omega(P, Q) \ge 1 - \varepsilon$ forces $s \le \varepsilon/2$ and thus $x = 1 - y - 2s \ge 1 - y - \varepsilon$, giving $x y \ge y(1 - y - \varepsilon) > y_0(1 - y_0 - \varepsilon) = (\varepsilon/2)^2 \ge s^2$ for $y \in (y_0, \frac{1-\varepsilon}{2}]$, a contradiction. (Note $y \le x$ and $x + y \le 1$ imply $y \le \frac{1}{2}$; if $y \in (\frac{1-\varepsilon}{2}, \frac{1}{2}]$, then $s = \frac{1-x-y}{2} \le \frac{1-2y}{2} < \frac{\varepsilon}{2}$ and $x y \ge y^2 > (\frac{1-\varepsilon}{2})^2 > (\varepsilon/2)^2 \ge s^2$ as $\varepsilon < 1/2$, also impossible.) Hence $s^2 \le x y$ holds automatically whenever $y > y_0$.
+  \item \emph{Case 3 ($y > y_0$ and $s^2 \le x y$):} First, symmetrizing the off-diagonals from $(a, c)$ to $(s, s)$ weakly decreases $J_{\mathrm{nat}}$: by symmetry in $(a, c)$ assume $a \ge s$; for $a \in (s, 2s)$,
+  \[
+    \frac{d}{da}\,J_{\mathrm{nat}}\!\begin{pmatrix} x & a \\ 2s - a & y \end{pmatrix}
+    \;=\; \ln\frac{a(x + 2s - a)(y + 2s - a)}{(2s - a)(x + a)(y + a)} \;\ge\; 0,
+  \]
+  because the numerator minus denominator factors as $2(a - s)\bigl(xy - a(2s - a)\bigr) \ge 2(a - s)(xy - s^2) \ge 0$. Next, increasing the symmetric off-diagonal mass from $s \le \varepsilon/2$ up to $\varepsilon/2$ (reducing $x = 1 - y - 2s$ to $1 - y - \varepsilon$) weakly decreases $J_{\mathrm{nat}}\!\begin{psmallmatrix} 1-y-2s & s \\ s & y \end{psmallmatrix}$ whenever $s^2 \le (1-y-2s)y$, because its derivative in $s$ is
+  \[
+    2\ln\!\frac{s(x + s)}{x(s + y)} \;\le\; 0 \quad\Longleftrightarrow\quad s^2 \;\le\; x y.
+  \]
+  On the entire interval $y \in (y_0, \frac{1-\varepsilon}{2}]$, we have $(\varepsilon/2)^2 \le (1 - y - \varepsilon)y$, so this monotonicity holds throughout $[s, \varepsilon/2]$ and yields $J_{\mathrm{nat}}(Q) \ge J_{\mathrm{nat}}\!\begin{psmallmatrix} 1-y-\varepsilon & \varepsilon/2 \\ \varepsilon/2 & y \end{psmallmatrix}$. For $y \in (y_0, \frac{1}{2}-\varepsilon]$, this gives $I_{\mathrm{nat}}(P) - I_{\mathrm{nat}}(Q) \le \Phi(y)$. For $y \in (\frac{1}{2} - \varepsilon, \frac{1-\varepsilon}{2}]$, $I_{\mathrm{nat}}(P) \le \ln 2 = h_{\mathrm{nat}}(1/2)$, while $y \mapsto J_{\mathrm{nat}}\!\begin{psmallmatrix} 1-y-\varepsilon & \varepsilon/2 \\ \varepsilon/2 & y \end{psmallmatrix}$ has derivative $\ln\frac{y(1-y-\varepsilon/2)^2}{(1-y-\varepsilon)(y+\varepsilon/2)^2} \ge 0$ (since $y(1-y-\varepsilon/2)^2 - (1-y-\varepsilon)(y+\varepsilon/2)^2 = (1 - \varepsilon - 2y)(y(1-y-\varepsilon) - (\varepsilon/2)^2) \ge 0$), so $I_{\mathrm{nat}}(P) - I_{\mathrm{nat}}(Q) \le \Phi(\frac{1}{2} - \varepsilon)$. Finally, if $y \in (\frac{1-\varepsilon}{2}, \frac{1}{2}]$, then $s = \frac{1-x-y}{2} < \frac{\varepsilon}{2}$ and $x \ge y > \frac{1-\varepsilon}{2}$; shifting mass $\tau \in [0, \frac{\varepsilon}{2} - s]$ equally from both diagonal entries to both off-diagonals preserves all four marginals, so $\frac{d}{d\tau} J_{\mathrm{nat}}\!\begin{psmallmatrix} x-\tau & s+\tau \\ s+\tau & y-\tau \end{psmallmatrix} = 2\ln\frac{s + \tau}{\sqrt{(x-\tau)(y-\tau)}} \le 0$ as long as the determinant $(x-\tau)(y-\tau) - (s+\tau)^2 = xy - s^2 - \tau$ remains nonnegative. At the endpoint $\tau = \frac{\varepsilon}{2} - s$, $x' = x - \tau$ and $y' = y - \tau$ satisfy $x' + y' = 1 - \varepsilon$ and $y' \in (\frac{1}{2} - \varepsilon, \frac{1-\varepsilon}{2}]$ (so $x' y' - (\varepsilon/2)^2 > 0$), reducing again to $\Phi(\frac{1}{2}-\varepsilon)$.
+\end{itemize}
+Thus every feasible pair satisfies $I_{\mathrm{nat}}(P) - I_{\mathrm{nat}}(Q) \le \max_{y \in [y_0,\, 1/2-\varepsilon]} \Phi(y)$. Differentiating $\Phi(y)$ on $(y_0, \frac{1}{2}-\varepsilon)$ gives
+\[
+  \Phi'(y) \;=\; \ln\frac{(1 - y - \varepsilon)^2(y + \varepsilon/2)^2}{(y + \varepsilon)\,y\,(1 - y - \varepsilon/2)^2},
+\]
+and direct polynomial expansion yields the exact factorization
+\begin{equation}\label{eq:deriv-cubic}
+  (1 - y - \varepsilon)^2\left(y + \frac{\varepsilon}{2}\right)^2 - (y + \varepsilon)\,y\left(1 - y - \frac{\varepsilon}{2}\right)^2 \;=\; \varepsilon\,f_{\varepsilon/2}\!\left(y + \frac{\varepsilon}{2}\right).
+\end{equation}
+At $b_0 := y_0 + t$, the defining quadratic $y_0(1 - y_0 - 2t) = t^2$ rewrites as $b_0^2 = b_0 - t$, whence $f_t(b_0) = t(\frac{1}{2} - t - b_0) > 0$. Because $f_t$ is strictly decreasing on $[0, 1/2]$ with unique root $b \in (b_0, \frac{1}{2}-t)$, putting $y^* := b - t \in (y_0, \frac{1}{2}-\varepsilon)$ yields $\Phi'(y) \ge 0$ on $(y_0, y^*]$ and $\Phi'(y) \le 0$ on $[y^*, \frac{1}{2}-\varepsilon)$, so $\Phi(y) \le \Phi(y^*)$ on $[y_0, \frac{1}{2}-\varepsilon]$. Dividing by $\ln 2$ proves~\eqref{eq:mi-exact}.
+
+\section{Proof of Lemma~\ref{lem:cmi-tangent}}\label{app:cmi-tangent}
+
+\begin{IEEEproof}
+By symmetry (swapping both rows and both columns), assume $y \le x$. If $x = 0$, then $y = 0$, $m = 0$, and $J_{\mathrm{nat}}(Q) \ge 0$, while $J_{\mathrm{nat}}(P) = G_{\mathrm{nat}}(u, v) \le (u+v)\ln 2 \le L(u+v)$ (as $L = \ln(1 + 1/r) > \ln 2$), so~\eqref{eq:block-tangent} holds immediately. Suppose $x > 0$. By positive homogeneity of degree $1$ in all six variables $(u, v, x, a, b, y)$, divide through by $x$ to normalize $x = 1$ and $z := y \in [0, 1]$. Setting $s := 2L - \ln 2 - c = K + L - c$, inequality~\eqref{eq:block-tangent} rearranges equivalently to
+\begin{equation}\label{eq:norm-tangent}
+  G_{\mathrm{nat}}(u, v) - L(u + v) + s\bigl(\min(u, 1) + \min(v, z)\bigr)
+  \;\le\; J_{\mathrm{nat}}\!\begin{pmatrix} 1 & a \\ b & z \end{pmatrix} + K(1 + a + b + z).
+\end{equation}
+
+\emph{Step 1 (Upper-bounding the left-hand side over $u, v \ge 0$):} Write $g(u, v) := G_{\mathrm{nat}}(u, v) - L(u + v) + s(\min(u, 1) + \min(v, z))$. Since $G_{\mathrm{nat}}$ is concave and $1$-homogeneous with $\nabla G_{\mathrm{nat}}(1, \theta) = (\ln(1+\theta), \ln((1+\theta)/\theta))$ for any $\theta > 0$, we have $G_{\mathrm{nat}}(u, v) \le u\ln(1+\theta) + v\ln((1+\theta)/\theta)$ for all $u, v \ge 0$.
+\begin{itemize}
+  \item If $0 \le z \le r$, take $\theta = r$, so $G_{\mathrm{nat}}(u, v) \le c u + L v$. Then $g(u, v) \le (c - L)u + s\min(u, 1) + s\min(v, z)$. Since $c - L = \ln r < 0$ and $c - L + s = K > 0$, $(c - L)u + s\min(u, 1) \le K$ (maximized at $u = 1$), while $s\min(v, z) \le s z$ (as $s = K + L - c > 0$). Thus $g(u, v) \le K + s z$.
+  \item If $r < z \le 1$, take $\theta = z$, so $G_{\mathrm{nat}}(u, v) \le \alpha u + \beta v$ with $\alpha = \ln(1+z)$ and $\beta = \ln((1+z)/z)$. Since $r < z \le 1$, we have $\alpha \le \ln 2 < L$ and $\beta < \ln((1+r)/r) = L$, while $\alpha - L + s = \ln\frac{1+z}{2r} > 0$ and $\beta - L + s = \ln\frac{1+z}{2rz} > 0$. Hence $(\alpha - L)u + s\min(u, 1) \le \alpha - L + s$ and $(\beta - L)v + s\min(v, z) \le (\beta - L + s)z$, giving $g(u, v) \le \alpha + \beta z + (s - L)(1 + z) = G_{\mathrm{nat}}(1, z) + (K - c)(1 + z)$.
+\end{itemize}
+Combining both cases gives $g(u, v) \le B(z)$, where
+\[
+  B(z) \;:=\;
+  \begin{cases}
+    K + s\,z, & 0 \le z \le r, \\
+    G_{\mathrm{nat}}(1, z) + (K - c)(1 + z), & r < z \le 1.
+  \end{cases}
+\]
+
+\emph{Step 2 (Symmetrizing the right-hand side):} Define the symmetric cost $C_K(z, t) := J_{\mathrm{nat}}\!\begin{psmallmatrix} 1 & t \\ t & z \end{psmallmatrix} + K(1 + z + 2t)$ for $t \ge 0$, and put $t_0 := (a + b)/2$. If $t_0^2 \le z$, symmetrizing off-diagonals weakly decreases $J_{\mathrm{nat}}$ while preserving total mass, so the right-hand side of~\eqref{eq:norm-tangent} is $\ge C_K(z, t_0)$. If $t_0^2 > z$, then $t_0 > \sqrt{z}$ and $J_{\mathrm{nat}}(\begin{psmallmatrix} 1 & a \\ b & z \end{psmallmatrix}) \ge 0 = J_{\mathrm{nat}}(\begin{psmallmatrix} 1 & \sqrt{z} \\ \sqrt{z} & z \end{psmallmatrix})$, so because $K > 0$ the right-hand side is $\ge K(1 + z + 2\sqrt{z}) = C_K(z, \sqrt{z})$. It therefore suffices to show $B(z) \le C_K(z, t)$ for all $z \in [0, 1]$ and $t \ge 0$.
+
+\emph{Step 3 (Global diagonal bound for all $z \ge 0$, covering $z \ge r$):} Using the identity $\eta(2t) = 2\eta(t) - 2t\ln 2$, direct expansion gives
+\begin{align*}
+  G_{\mathrm{nat}}(1, z) - J_{\mathrm{nat}}\!\begin{pmatrix} 1 & t \\ t & z \end{pmatrix}
+  &= 2\bigl(G_{\mathrm{nat}}(1, t) + G_{\mathrm{nat}}(z, t)\bigr) - G_{\mathrm{nat}}(1 + z, 2t) - 2t\ln 2 \\
+  &\le G_{\mathrm{nat}}(1 + z, 2t) - 2t\ln 2,
+\end{align*}
+where the inequality is superadditivity $G_{\mathrm{nat}}(1, t) + G_{\mathrm{nat}}(z, t) \le G_{\mathrm{nat}}(1 + z, 2t)$. Applying the tangent upper bound $G_{\mathrm{nat}}(1+z, 2t) \le c(1+z) + 2Lt$ (from concavity of $G_{\mathrm{nat}}$ at $(1, r)$) and recalling $L - \ln 2 = K$ immediately yields, for \emph{all} $z \ge 0$ and $t \ge 0$,
+\begin{equation}\label{eq:diag-ge}
+  G_{\mathrm{nat}}(1, z) + (K - c)(1 + z) \;\le\; C_K(z, t).
+\end{equation}
+In particular,~\eqref{eq:diag-ge} establishes $B(z) \le C_K(z, t)$ for every $z \in (r, 1]$, and at $z = r$ (where $G_{\mathrm{nat}}(1, r) = c + r L$ implies $G_{\mathrm{nat}}(1, r) + (K - c)(1 + r) = K + s r$) gives the right-endpoint bound $K + s r \le C_K(r, t)$ for all $t \ge 0$.
+
+\emph{Step 4 (Small-$z$ branch $z \in [0, r]$ via the rational stationary envelope):} At $z = 0$, $C_K(0, t) = J_{\mathrm{nat}}\!\begin{psmallmatrix} 1 & t \\ t & 0 \end{psmallmatrix} + K(1+2t) \ge K = B(0)$. Fix $z \in (0, r]$ and set $k := \frac{2r}{1+r} \in (0, 1)$, so $K = -\ln k$. For $t > 0$,
+\[
+  \frac{\partial}{\partial t} C_K(z, t) \;=\; 2\ln\!\frac{t(1 + z + 2t)}{k(1 + t)(z + t)}.
+\]
+The ratio $t \mapsto \frac{t(1+z+2t)}{(1+t)(z+t)} = \frac{2t^2 + (1+z)t}{t^2 + (1+z)t + z}$ has positive derivative $\frac{(1+z)t^2 + 4zt + z(1+z)}{(t^2+(1+z)t+z)^2} > 0$, increasing strictly from $0$ at $t = 0$ to $2 > k$ as $t \to \infty$. Hence $t \mapsto C_K(z, t)$ has a unique global minimizer $t^*(z) > 0$, characterized by
+\begin{equation}\label{eq:stat-eq}
+  t(1 + z + 2t) \;=\; k(1 + t)(z + t).
+\end{equation}
+Solving~\eqref{eq:stat-eq} linearly for $z$ yields the explicit rational parametrization of the stationary branch:
+\begin{equation}\label{eq:rational-branch}
+  z(t) \;:=\; \frac{(1 - k)t + (2 - k)t^2}{k - (1 - k)t}, \qquad 0 < t < \frac{k}{1 - k}.
+\end{equation}
+On $(0, \frac{k}{1-k})$, $z(t)$ is strictly positive with strictly positive derivative $z'(t) > 0$, mapping $(0, \frac{k}{1-k})$ bijectively onto $(0, \infty)$; let $t_r \in (0, \frac{k}{1-k})$ be the unique point with $z(t_r) = r$. Define the envelope gap $\Delta(t) := C_K(z(t), t) - (K + s\,z(t))$ on $(0, t_r]$. Since $\frac{\partial C_K}{\partial t}(z(t), t) = 0$, the chain rule gives
+\[
+  \Delta'(t) \;=\; z'(t)\!\left[\frac{\partial C_K}{\partial z}\bigl(z(t), t\bigr) - s\right]
+  \;=\; z'(t)\!\left[\ln\!\left(\frac{z(t)(1 + z(t) + 2t)}{k(z(t) + t)^2}\right) - s\right].
+\]
+Using~\eqref{eq:stat-eq} (which gives $\frac{1+z+2t}{k(z+t)} = \frac{1+t}{t}$) and substituting~\eqref{eq:rational-branch} produces the exact rational simplification
+\begin{equation}\label{eq:slope-identity}
+  \frac{z(t)(1 + t)}{t(z(t) + t)} \;=\; 2 - k + \frac{1 - k}{t}.
+\end{equation}
+Because $z'(t) > 0$ and $t \mapsto \ln(2 - k + \frac{1-k}{t}) - s$ is strictly decreasing on $(0, t_r]$, $\Delta'(t)$ can change sign at most once, and only from positive to negative. Consequently, $\Delta(t) \ge \min(\lim_{u \downarrow 0} \Delta(u),\, \Delta(t_r))$ for every $t \in (0, t_r]$. As $u \downarrow 0$, $z(u) \to 0$ and $C_K(z(u), u) \to K$, so $\lim_{u \downarrow 0} \Delta(u) = 0$; at $t = t_r$, Step~3 yields $\Delta(t_r) = C_K(r, t_r) - (K + s r) \ge 0$. Therefore $\Delta(t) \ge 0$ for all $t \in (0, t_r]$, so $C_K(z, t) \ge C_K(z, t^*(z)) \ge K + s z = B(z)$ for all $z \in (0, r]$ and $t \ge 0$. This completes the proof.
+\end{IEEEproof}
+
 \section{Proof of Lemma~\ref{lem:psi}}\label{app:psi}
 
 Write $g_M(x):=\eta(x)+x(\ln M+1)$ for $M>0$. Then $g_M(x)\le M$ for $x\ge0$ (Gibbs), and $g_M$ is increasing on $[0,M]$ and decreasing on $[M,\infty)$. We use two identities. First, $\lambda_a=-(\ln A+1)$ and $\lambda_b=-(\ln\kappa+1)$. Second (\emph{Lemma~K}), for $x\ge0$ and $\rho>0$, Gibbs with $M=\rho(1-\varepsilon)$ gives
@@ -621,7 +630,7 @@ Dividing by $\ln 2$ gives $2\varepsilon\log_2(1/\varepsilon) + (\frac{2}{\ln 2} 
 
 \section*{Acknowledgment}
 
-This work was carried out by AI agents under human direction. The numbered results were validated by machine-checked Lean~4 proofs and were cross-checked by independent AI referee agents; no separate human peer review was performed. The research of G\"okhan Mergen was conducted in his personal capacity and outside the scope of his employment with Alphabet Inc. The views expressed are his own and do not necessarily reflect those of his employer.
+This work was carried out by AI agents under human direction. The theorems, lemmas, propositions and corollaries were validated by machine-checked Lean~4 proofs and were cross-checked by independent AI referee agents; no separate human peer review was performed. The research of G\"okhan Mergen was conducted in his personal capacity and outside the scope of his employment with Alphabet Inc. The views expressed are his own and do not necessarily reflect those of his employer.
 
 \bibliographystyle{IEEEtran}
 \bibliography{references}
