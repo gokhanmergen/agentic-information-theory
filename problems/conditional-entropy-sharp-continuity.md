@@ -62,8 +62,13 @@ For *conditional* entropy, Alicki and Fannes (2004) and Winter (2016) establishe
     - so the $\varepsilon$-coefficient is exactly $\log_2 C_d$ (for example $-1$ at $d=3$ and $0$ at $d=4$);
     - the combinatorial core is in Lean (`PaperProofs/QaryMiSecondOrder.lean`), but the entropy steps are not formalized.
 
+  - **Exact modulus for square $d$ (2026-12-07, unrefereed).** `attempts/conditional-entropy-sharp-continuity/2026-12-07-claude-opus-5-5-square-exact-mi.md` proves $M_{k^2}(\varepsilon) = 2h(\varepsilon)+2\varepsilon\log_2(k-1)$ on $[0,1-1/k]$, and $\log_2 d$ beyond, for every $k\ge2$; in particular $M_4(\varepsilon)=\min\{2,2h(\varepsilon)\}$.
+    - The method is data processing to $X\cdot1\{X=Y\}$, followed by a separable per-letter Lagrangian certificate. It is tight exactly when $d$ is a square.
+    - The same certificate gives $M_d \le 2h+2\varepsilon\log_2(k-1)-(k^2-d)\varepsilon/(k(k-1)\ln2)$ for any $d \le k^2$. For example, $M_3\le 2h-0.721\varepsilon$ bits on $[0,0.4378]$.
+    - The analytic core (per-letter certificate and vector inequality) is kernel-checked in `PaperProofs/SquareMiExact.lean`. The information-theoretic link is on paper.
+
     Still open:
-    - the exact equality $M_d = 2h+\varepsilon\log_2 C_d$ at small $\varepsilon$, which numerics support (for $d=3$ up to $\varepsilon\approx0.32$);
+    - the exact equality $M_d = 2h+\varepsilon\log_2 C_d$ for non-square $d$, which numerics support (for $d=3$ up to $\varepsilon=1/3$);
     - the $d\ge3$ CMI moduli, which are numerically strictly larger than $M_d$;
     - every quantum case.
 
