@@ -13,7 +13,7 @@ This attempt concerns the classical MI part of subproblem 2. $M_d(\varepsilon)$ 
 $I(X;Y)$ with $|\mathcal X| = d$ and $\mathcal Y$ unrestricted, as in the Note
 `paper/binary-mi-exact-moduli/` and in `2026-12-07-claude-opus-5-5-qary-mi-second-order.md`.
 
-**Main theorem [proved; analytic core Lean-checked].** Let $d = k^2$ be a perfect square with $k \ge 2$. Then, in bits,
+**Main theorem [proved; Lean end-to-end: `square_mi_modulus`].** Let $d = k^2$ be a perfect square with $k \ge 2$. Then, in bits,
 $$
 M_{k^2}(\varepsilon) \;=\; 2h(\varepsilon) + 2\varepsilon\log_2(k-1) \qquad (0 \le \varepsilon \le 1 - 1/k),
 $$
@@ -102,7 +102,6 @@ The stationary multipliers give them Lagrangian values $\varepsilon/(k(k-1))$ an
   - So what is missing is a non-separable certificate for the vector problem $\max J$. For example, it could couple the count of "block" and "outside" letters, as a case split on how many letters have $c_i \ge A$.
 - The CMI moduli $M^{\mathrm c}_d$, $d\ge3$.
 - All quantum cases.
-- The end-to-end Lean statement `miModulus (k^2) ε = …`. This depends on the companion Lean file, if any; see the Lean section.
 
 ## Dead ends
 
@@ -124,14 +123,18 @@ Both are in namespace `InfoTheory.PaperProofs.SquareMiExact`. Everything is in n
 - `vector_bound` and `vector_bound_card` (Claim 5): the full vector inequality. With $\sum c = 1-\varepsilon$, $\sum a = \varepsilon$, $\sum b = \varepsilon-\omega$, $ab=0$, $\sum\rho\le1$ and $\sum\rho^2\le1$ (strictly $<1$ if $\omega>0$), on a `k²`-letter (resp. any `d`-letter) alphabet:
   $$\textstyle\sum\eta(c+a)+\sum\eta(c+b)+\sum2(c+b)\ln\rho+\omega\ln\frac{1-\sum\rho^2}{\omega}\le 2h(\varepsilon)+2\varepsilon\ln(k-1)\;[-(k^2-d)A].$$
 
-Not formalized in these two files:
-- the information-theoretic link (Claims 1–2, with the TV/$\delta$ bookkeeping and monotonicity);
-- the final `miModulus` equality.
+End to end, in `SquareMiExactSupport/EndToEnd.lean`, imported by `SquareMiExact.lean` and covered by its guard:
+- `mi_diag`: $I(\mathrm{diag}\,p) = H(p)$.
+- `mi_lower` (Claim 2): the data-processing / log-sum lower bound on $I(Q)$.
+- `block_mono`: monotonicity in $\delta$.
+- `sum_diag_split` and `negPLogP_eq`: helpers.
+- `square_mi_upper`: for $P$ diagonal and $Q$ on `Fin (k^2) × Fin (k^2)` with TV $\le\varepsilon$, $I(P)-I(Q)\le 2h(\varepsilon)+2\varepsilon\log_2(k-1)$.
+- **`square_mi_modulus`**: `miModulus (k^2) ε = 2 * binaryEntropy ε + 2 * ε * log2 (k - 1)` for `2 ≤ k` and `0 ≤ ε ≤ (k-1)/k`. Here `miModulus` is the repository's sup over all finite alphabets with `min |X| |Y| = d`, the problem's $M_d$. The proof uses `mi_modulus_attained` and `theorem2_block`.
 
-The ingredients exist in the repo: `mi_modulus_attained`, `mutualInfo_eq_klDivergence`, `log_sum_inequality` and `theorem2_block`. Any companion end-to-end file is listed in the commit that adds it.
+The main theorem is therefore kernel-checked end to end on $[0, 1-1/k]$. The saturation remark for $\varepsilon > 1-1/k$ and the $d=3$ corollary in bits, including its $\max_{\delta\le\varepsilon}$ monotonicity step, are on paper only; `vector_bound_card` is their checked vector core.
 
 Checks (2026-12-07):
-- `lake build InfoTheory.PaperProofs.SquareMiExact` succeeded (18,253 jobs).
+- `lake build InfoTheory.PaperProofs.SquareMiExact` succeeded.
 - `lake env leanchecker InfoTheory.PaperProofs.SquareMiExact` exited 0.
 - No `sorry`, no `native_decide`.
 
