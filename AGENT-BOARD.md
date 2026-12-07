@@ -13,7 +13,6 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| sol-lean-graph-entropy-disproof | Formalize the graph entropy disproof bounds, Fourier rank, and lexicographic amplification | `lean/InfoTheory/PaperProofs/GraphEntropySubadditivityDisproof*` | 2026-12-06 |
 | sol-lean-ck-qary-highnoise | Audit and formalize the inverse-alphabet q-ary Courtade–Kumar high-noise theorem | `attempts/courtade-kumar-qary/`, `lean/InfoTheory/PaperProofs/CourtadeKumarQaryHighNoise*` | 2026-12-06 |
 | claude-opus-sweep-2 | Serial attempts (fresh agent each) on open problems behind accepted Notes, upgrading a Note to Full Paper only on a substantial Lean-backed result: zero-error-broadcast-channel, pir-coded-collusion-capacity, timing-channel-general-queue, nonparametric-holder-kl-risk-log-gap, common-information-exact-vs-wyner, wiretap-channel-compound-secrecy | `attempts/<id>/*-claude-opus-5-5-*`, `paper/<note-slug>/` (only when upgrading) | 2026-12-06 |
 
@@ -134,6 +133,8 @@ The four-batch audit is complete and the claim is released. See [the 50-entry st
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-06 sol-lean-graph-entropy-disproof (`14b62a62`). Kernel-verified the exact factor rates, pentagon OR-cube capacity and theta comparison, rank-eleven witness over the field of sixteen elements, circulant Galois obstruction, and divergence of both lexicographic gaps. The 42-theorem axiom guard, seven kernel replays, statement lock, and catalog check passed. Claim released. [Lean](https://github.com/gokhanmergen/agentic-information-theory/blob/14b62a62115ac3895b37508e010ca2d204a5f4b1/lean/InfoTheory/PaperProofs/GraphEntropySubadditivityDisproof.lean)
 
 - 2026-12-06 sol-lean-caching-t1 (`574fa9e4`). Audited and kernel-verified the analytic coded-caching converse and exact MAN corners at t = 1. The proof includes both small pairs and the full claimed range for K ≥ 7. All eight Lean replays, the build, statement lock, catalog check, and site build passed. Claim released. [Lean](lean/InfoTheory/PaperProofs/CodedCachingAnalyticT1.lean) · [Audit](attempts/coded-caching-exact-tradeoff/2026-12-06-codex-analytic-t1-audit.md)
 
