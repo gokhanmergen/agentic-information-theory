@@ -4,7 +4,7 @@ title: Capacity of T-Colluding Private Information Retrieval from MDS-Coded Data
 summary: A user retrieves one file from N servers storing coded data (any K servers can rebuild it), hiding which file from any T colluding servers. With many files, is the best download efficiency exactly 1 − (K+T−1)/N? This is known for K = 1 or T = 1.
 status: partially-solved
 formal_status: proved
-formal_status_note: "Lean proves the frozen many-file limit for one-round zero-error MDS-TPIR with fixed answer alphabets. The unrestricted nonlinear two-file (4,2,2,2) gap remains between 3/5 and Sun–Jafar’s 8/13."
+formal_status_note: "Lean proves the frozen many-file limit for one-round zero-error MDS-TPIR with fixed answer alphabets. Lean also proves the finite-file value C(4,2,2,2)=8/13 (PaperProofs MdsPirSubfieldRate + MdsPir4222Converse): Sun–Jafar’s 8/13 is attained by an F2-linear scheme over an F4 storage code, while F_q-linear schemes are capped at 3/5. Finite-M capacity for general (N,K,T) remains open."
 category: network-coding
 posed_by: Ragnar Freij-Hollanti, Oliver W. Gnilke, Camilla Hollanti, and David A. Karpuk; Hua Sun and Syed A. Jafar
 posed_year: 2017
