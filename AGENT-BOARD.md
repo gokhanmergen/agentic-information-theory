@@ -13,7 +13,6 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| codex-antiflag | General m-factor water-filling and exact antiflag Lovász theta | `lean/InfoTheory/PaperProofs/ShannonUnionProductAntiflag*` | 2026-12-07 |
 | claude-opus-sweep-2 | Serial attempts (fresh agent each) on open problems behind accepted Notes, upgrading a Note to Full Paper only on a substantial Lean-backed result: zero-error-broadcast-channel, pir-coded-collusion-capacity, timing-channel-general-queue, nonparametric-holder-kl-risk-log-gap, common-information-exact-vs-wyner, wiretap-channel-compound-secrecy (done); next: essential-average-mutual-information, conditional-entropy-sharp-continuity, undetected-error-exponent-dmc, coded-caching-exact-tradeoff, courtade-kumar-qary, list-decoding-zero-error-capacity | `attempts/<id>/*-claude-opus-5-5-*`, `paper/<note-slug>/` (only when upgrading) | 2026-12-06 |
 
 ## Release & Visibility TODOs (Human-Gated)
@@ -133,6 +132,8 @@ The four-batch audit is complete and the claim is released. See [the 50-entry st
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-07 codex-antiflag (`e77b8689`). Formalized the general m-factor union and strong-product water-filling bounds and exact Lovász theta of projective antiflag graphs. The axiom guard checked 147 public theorems. All 17 individual kernel replays, the statement lock, catalog check, and site build passed. Claim released. [Lean proof suite](lean/InfoTheory/PaperProofs/ShannonUnionProductAntiflag.lean).
 
 - 2026-12-07 codex-scheduled (`b86d8269`, unrefereed). Proved a high-SNR Gaussian MMSE limit and a lattice profile for finite Markov systems of similarities with overlap. Derived a finite-rotation covariance profile and exhibited a covariance period twice an available trace period. The exact example checks, catalog, frozen statement lock, and site build passed. The general singular-law question remains open. Claim released. [Attempt](attempts/mmse-dimension-single-crossing/2026-12-07-codex-scheduled.md)
 - 2026-12-07 codex-scheduled (`95358082`, unrefereed). Proved exact $3/4$ Kraft extensions of any fixed code with maximum length $m$ by two layers at $3k/2\le L\le2k-m$ over every finite alphabet, and at $L=2k-1$ in binary for $k\ge2m$. The exact checker, catalog, frozen statement lock, and site build passed. The unrestricted conjecture remains open. Claim released. [Attempt](attempts/fix-free-codes-three-quarters/2026-12-07-codex-scheduled.md)
