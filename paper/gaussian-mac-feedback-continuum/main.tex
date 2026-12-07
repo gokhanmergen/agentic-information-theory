@@ -1,0 +1,493 @@
+\documentclass[12pt,draftclsnofoot,onecolumn,journal]{IEEEtran}
+\usepackage{newtxtext}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
+\hypersetup{
+  pdftitle={An Exact All-SNR Linear-Feedback Boundary Continuum for the Three-User Gaussian Multiple Access Channel},
+  pdfauthor={G\"okhan Mergen},
+  pdfsubject={Information Theory Preprint},
+  pdfkeywords={Cut-set bound, feedback capacity region, Gaussian multiple access channel, linear feedback, rate splitting, supporting hyperplane}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{remark}{Remark}
+
+\setlength{\emergencystretch}{2em}
+
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\cCFB}{\overline{\mathcal{C}}_{\mathrm{FB}}}
+\newcommand{\cCLF}{\overline{\mathcal{C}}_{\mathrm{LF}}}
+
+\title{An Exact All-SNR Linear-Feedback Boundary Continuum for the Three-User Gaussian Multiple Access Channel}
+
+\author{%
+  G\"okhan Mergen\thanks{G\"okhan Mergen (e-mail: \href{mailto:gokhanmergen@gmail.com}{gokhanmergen@gmail.com}).
+The research, drafting and checking were carried out by AI agents under human direction; the results
+identified in the text as formally verified are validated by Lean~4 proofs, and all proofs
+were cross-checked by independent agents. Companion page: \url{https://www.gokhanmergen.com/agentic-information-theory/papers/gaussian-mac-feedback-continuum.html}; source and verification artifacts: \url{https://github.com/gokhanmergen/agentic-information-theory}.}\\[0.6ex]{\normalsize\upshape December~6, 2026} % PAPER-DATE
+}
+
+\begin{document}
+
+\markboth{All-SNR Linear-Feedback Boundary Continuum for the 3-User Gaussian MAC}{All-SNR Linear-Feedback Boundary Continuum for the 3-User Gaussian MAC}
+
+\maketitle
+\thispagestyle{plain}
+
+\begin{abstract}
+Whether linear feedback achieves the entire feedback capacity region of the $K$-user Gaussian multiple access channel (MAC) for $K \ge 3$ has remained open since Ozarow established full linear-feedback optimality for $K = 2$. Previous unrestricted optimality results for $K \ge 3$ characterize only the symmetric sum-rate point and the trivial single-user faces. We prove that for the symmetric three-user real additive white Gaussian noise MAC at every positive signal-to-noise ratio $P/N > 0$, linear feedback attains the exact support function of the closure of the unrestricted feedback capacity region along an explicit continuum of non-symmetric directions $(1, \lambda, \lambda)$ covering the entire interval $\lambda \in [0, \lambda_U(P/N)]$. The proof solves a four-mode complex linear-feedback scheme in closed rational form, certifies its five tight cut-set constraints and two pointed Karush--Kuhn--Tucker (KKT) extreme rays analytically over the entire positive quadrant via shifted positive polynomials, establishes an operational genie-aided cut-set converse for arbitrary nonlinear feedback codes, constructs a paired-use deterministic linear-feedback encoder for all blocklengths, and sweeps from the unsplit corner down to the single-user face $\lambda = 0$ via a derandomized Gaussian overlay rate-splitting scheme with exact message-count truncation. Across the equal-power curve, the upper slope boundary $\lambda_U(P/N)$ approaches $1$ at moderate and high SNR (for example, $\lambda_U \approx 0.976$ at $P/N = 1$), leaving only a narrow uncovered gap $(\lambda_U, 1)$ below the symmetric sum-rate point.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Cut-set bound, feedback capacity region, Gaussian multiple access channel, linear feedback, rate splitting, supporting hyperplane.
+\end{IEEEkeywords}
+
+\section{Introduction}\label{sec:intro}
+
+\IEEEPARstart{F}{eedback} strictly enlarges the capacity region of the Gaussian multiple access channel (MAC). In a landmark result, Ozarow~\cite{Ozarow84} determined the complete feedback capacity region of the two-user real additive white Gaussian noise (AWGN) MAC and proved that a generalization of the Schalkwijk--Kailath linear-feedback scheme achieves every point on its boundary. For $K \ge 3$ users, however, the full feedback capacity region—and in particular whether linear-feedback schemes achieve the entire unrestricted feedback capacity region $\overline{\mathcal{C}}_{\mathrm{FB}}$—remains a long-standing open problem~\cite{ElGamalKim11}.
+
+Substantial progress has been made on the \emph{symmetric sum-rate} direction $(1, 1, \dots, 1)$ and on the structural theory of linear-feedback coding. Kramer~\cite{Kramer02} introduced a complex symmetric linear-feedback scheme that strictly improves upon two-user-style real schemes for $K \ge 3$. Ardestanizadeh, Wigger, Kim, and Javidi~\cite{Ardestanizadeh12} formulated linear-feedback sum-rate maximization as a linear-quadratic-Gaussian (LQG) control problem and proved that Kramer's scheme achieves the exact \emph{linear-feedback} sum-capacity of the symmetric $K$-user Gaussian MAC. Belhadj Amor, Steinberg, and Wigger~\cite{BelhadjAmor15} developed a MIMO MAC--BC duality theory for linear-feedback coding schemes. Subsequently, Sula, Gastpar, and Kramer~\cite{Sula20} proved that Kramer's linear-feedback sum-rate coincides with the \emph{unrestricted} feedback sum-capacity for symmetric $K$-user Gaussian MACs across all signal-to-noise ratios (SNRs).
+
+Despite this complete understanding of the single symmetric direction $(1, 1, 1)$ (and the trivial single-user faces where only one user has positive weight), the prior techniques do not extend to \emph{non-symmetric} supporting hyperplanes of the unrestricted three-user feedback capacity region $\cCFB(3, P, N)$: symmetric pole equalization in~\cite{Kramer02,Ardestanizadeh12,Sula20} relies on equal user rates and a single active sum-cut/dependence-balance constraint, whereas non-symmetric directions $(1, \lambda, \lambda)$ with $\lambda \in (0, 1)$ require balancing five simultaneous cut-set constraints across unequal modal magnitudes together with operational rate splitting. Prior to this work, it was unknown whether linear feedback attains $\sup_{R \in \cCFB} (R_1 + \lambda(R_2 + R_3))$ for any $\lambda \in (0, 1)$ at any positive SNR, let alone across an entire continuum of slopes at every SNR.
+
+In this paper, we resolve this question for every positive SNR $P/N > 0$ and every slope $\lambda \in [0, \lambda_U(P/N)]$:
+\begin{itemize}
+  \item \textbf{Closed-form algebraic characterization of a four-mode code (Proposition~\ref{prop:algebra}):} Assigning two real modes $\pm\sqrt{B}$ to user~1 and two conjugate imaginary modes $\pm i\sqrt{G}$ to users~2 and~3 ($B, G > 1$) block-diagonalizes the $4 \times 4$ steady-state precision matrix into two $2\times 2$ blocks. Every entry of the steady-state input covariance $Q(B, G)$, all five tight cut-set variances, and both extreme rays $y^L(B, G), y^U(B, G)$ of the dual Karush--Kuhn--Tucker (KKT) cone evaluate to explicit rational functions of $(B, G)$. The strict slope ordering $0 < \lambda_L(B, G) < \lambda_U(B, G)$ holds globally on $(1, \infty)^2$ by elementary positive-coefficient polynomial identities in $(B - 1, G - 1)$, and $(B, G) \mapsto (p_1, p_2)$ is a bijection $(1, \infty)^2 \to (0, \infty)^2$. On the equal-power curve $p_1 = p_2 = P/N$, $B^2 - G = (G - 1)^3/(4G) > 0$, showing that the resulting corner $R^*(B, G) = (\log_2 B, \frac{1}{2}\log_2 G, \frac{1}{2}\log_2 G)$ is strictly non-symmetric ($R_1^* > R_2^* = R_3^* > 0$) at every SNR.
+  \item \textbf{Operational genie-aided cut-set converse (Theorem~\ref{thm:converse}):} For any nonlinear causal feedback code meeting the expected block-power constraints, revealing messages outside each cut $S$ and subtracting their strictly causal encoders produces an effective scalar AWGN channel. Averaging affine logarithmic tangent bounds over the revealed messages cancels all off-diagonal covariance terms via the stationary ray, proving the operational upper bound for both the unsplit corner (on $[\lambda_L, \lambda_U]$) and every rate-split point (at slope $\lambda_L(B_q, G_q)$).
+  \item \textbf{Operational achievability of the unsplit corner and rate-split arc (Theorems~\ref{thm:corner} and~\ref{thm:continuum}):} Pairing consecutive real channel uses (with one silent use at odd blocklengths) realizes the complex four-mode linear-feedback scheme with exact floor message counts and vanishing average joint error, proving $R^*(B, G) \in \cCLF(3, P, N)$ for all $P, N > 0$. Overlaying an independent Gaussian codebook of power $q \in [0, P)$ onto sender~1 (decoded last after the four-mode code operates at effective noise $N + q$) is derandomized into a single deterministic linear-feedback codebook meeting all three power constraints and the joint error bound simultaneously via a Gaussian fourth-moment variance bound and additive Gaussian log-likelihood-ratio (LLR) decoding, followed by exact first-user message-count truncation. Compactness of the power-map inverse establishes continuity of $q \mapsto \lambda_L(B_q, G_q)$ down to $\lambda = 0$, proving that linear feedback attains the exact unrestricted feedback support function across $\lambda \in [0, \lambda_U(P/N)]$ at every positive SNR.
+\end{itemize}
+
+Numerically (Section~\ref{sec:discussion}), $\lambda_U(P/N)$ rises sharply with SNR, reaching $\lambda_U(1) \approx 0.97592$ at $P/N = 1$ and remaining above $0.961$ for all $P/N \ge 1$ (and approaching $1$ at high SNR), so by user symmetry our continuum covers nearly the entire boundary between the three single-user faces and the symmetric sum-rate point, leaving only the narrow gap $\lambda \in (\lambda_U(P/N), 1)$ (as well as $\lambda > 1$ and fully asymmetric weights) open.
+
+The paper is organized as follows. Section~\ref{sec:model} defines the operational feedback and linear-feedback capacity regions. Section~\ref{sec:algebra} develops the closed-form rational algebra and KKT cone of the four-mode code. Section~\ref{sec:converse} proves the operational genie-aided cut-set converse. Section~\ref{sec:corner-ach} establishes paired-use linear-feedback achievability of the unsplit corner, and Section~\ref{sec:continuum} proves derandomized Gaussian overlay rate-splitting and the all-SNR continuum theorem. Section~\ref{sec:discussion} presents numerical illustrations and discusses the remaining open gap.
+
+\section{Channel Model and Operational Definitions}\label{sec:model}
+
+Write $[M] := \{1, \dots, M\}$ for an integer $M \ge 1$. Consider the real three-user discrete-time AWGN multiple access channel with noiseless causal output feedback. Over $n \ge 1$ real channel uses, the channel output at time $i \in \{1, \dots, n\}$ is
+\begin{equation}\label{eq:channel}
+  Y_i \;=\; X_{1,i} + X_{2,i} + X_{3,i} + Z_i,
+\end{equation}
+where $Z_1, \dots, Z_n$ are i.i.d.\ $\mathcal{N}(0, N)$ random variables with noise variance $N > 0$, independent of the three independent messages $W_1, W_2, W_3$.
+
+Fix a common power budget $P > 0$, noise variance $N > 0$, and blocklength $n \ge 1$. For message counts $M_1, M_2, M_3 \ge 1$, an \emph{$(n, M_1, M_2, M_3)$ feedback code} consists of measurable encoding functions
+\[
+  X_{j,i} \;=\; f_{j,i}\bigl(W_j,\, Y_1, \dots, Y_{i-1}\bigr), \qquad j \in \{1, 2, 3\},\; i \in \{1, \dots, n\},
+\]
+together with a measurable joint decoder $\hat W = (\hat W_1, \hat W_2, \hat W_3) = g(Y_1, \dots, Y_n)$, such that when $(W_1, W_2, W_3)$ is uniform on $[M_1] \times [M_2] \times [M_3]$ independently of $Z^n$, every sender satisfies the expected block-power constraint
+\begin{equation}\label{eq:power}
+  \sum_{i=1}^n \EE\bigl[X_{j,i}^2\bigr] \;\le\; n P, \qquad j \in \{1, 2, 3\}.
+\end{equation}
+Its average joint error probability is $P_e := \PP(\hat W \neq W)$. A feedback code is a \emph{linear-feedback code} if each encoder is affine in past channel outputs with message-independent feedback gains:
+\begin{equation}\label{eq:linear-fb}
+  X_{j,i} \;=\; w_{j,i}(W_j) + \sum_{t=1}^{i-1} B_{j,i,t}\,Y_t, \qquad j \in \{1, 2, 3\},\; i \in \{1, \dots, n\},
+\end{equation}
+for deterministic message waveforms $w_{j,i} : [M_j] \to \RR$ and deterministic real feedback coefficients $B_{j,i,t} \in \RR$.
+
+All rates are measured in \emph{bits per real channel use} ($\log_2$). A rate triple $R = (R_1, R_2, R_3) \in \RR_{\ge 0}^3$ is \emph{feedback-achievable} (resp.\ \emph{linear-feedback-achievable}) if for every $\varepsilon > 0$ there exists $n_0 \ge 1$ such that for \emph{every} integer blocklength $n \ge n_0$ (both even and odd), there exists a feedback code (resp.\ linear-feedback code) of blocklength $n$ with exact message counts
+\begin{equation}\label{eq:floor-counts}
+  M_j(n) \;=\; \max\bigl(1,\, \lfloor 2^{n R_j} \rfloor\bigr), \qquad j \in \{1, 2, 3\},
+\end{equation}
+satisfying~\eqref{eq:power} and $P_e \le \varepsilon$. Denote by $\mathcal{C}_{\mathrm{FB}}(3, P, N)$ and $\mathcal{C}_{\mathrm{LF}}(3, P, N)$ the sets of feedback-achievable and linear-feedback-achievable rate triples, and by $\cCFB(3, P, N)$ and $\cCLF(3, P, N)$ their closures in $\RR^3$. Clearly $\cCLF(3, P, N) \subseteq \cCFB(3, P, N)$.
+
+\section{Closed-Form Algebraic Structure of the Four-Mode Code}\label{sec:algebra}
+
+For parameters $B > 1$ and $G > 1$, define the four complex modal poles
+\begin{equation}\label{eq:poles}
+  \lambda_1 := \sqrt{B}, \qquad \lambda_2 := -\sqrt{B}, \qquad \lambda_3 := i\sqrt{G}, \qquad \lambda_4 := -i\sqrt{G},
+\end{equation}
+where modes $1, 2$ belong to user~1, mode~3 to user~2, and mode~4 to user~3. The $4 \times 4$ Hermitian modal precision matrix $M(B, G)$ has entries
+\begin{equation}\label{eq:precision}
+  M_{pq} \;:=\; \frac{1}{\overline{\lambda_p}\,\lambda_q - 1}, \qquad p, q \in \{1, 2, 3, 4\}.
+\end{equation}
+Conjugating $M$ by the block-Hadamard unitary $T := \operatorname{diag}(H_2, H_2)$ with $H_2 := \frac{1}{\sqrt{2}}\begin{psmallmatrix} 1 & 1 \\ 1 & -1 \end{psmallmatrix}$ splits $T M T^\dagger$ into two decoupled $2 \times 2$ blocks on the symmetric $(1+, 3+)$ and antisymmetric $(1-, 3-)$ coordinates:
+\[
+  M_+ \;=\; \begin{pmatrix} \frac{2}{B^2 - 1} & \frac{-2}{1 + B G} \\[4pt] \frac{-2}{1 + B G} & \frac{2}{G^2 - 1} \end{pmatrix}, \qquad
+  M_- \;=\; \begin{pmatrix} \frac{2B}{B^2 - 1} & \frac{-2i\sqrt{BG}}{1 + B G} \\[4pt] \frac{2i\sqrt{BG}}{1 + B G} & \frac{2G}{G^2 - 1} \end{pmatrix}.
+\]
+Both determinants simplify by the exact identity $(1 + BG)^2 - (B^2 - 1)(G^2 - 1) = (B + G)^2$, yielding exact rational inverses (with $M_+^{-1}$ real symmetric and $M_-^{-1}$ complex Hermitian). Aggregating the four modal coordinates $s = (s_1, s_2, s_3, s_4)^\top$ with Hermitian covariance $M^{-1}$ into the three user combinations $(s_1 + s_2,\, s_3,\, s_4)^\top = (\sqrt{2}\,z^+_1,\, (z^+_2 + z^-_2)/\sqrt{2},\, (z^+_2 - z^-_2)/\sqrt{2})^\top$ (where $z^+ = (z^+_1, z^+_2)^\top$ and $z^- = (z^-_1, z^-_2)^\top$ are uncorrelated with covariances $M_+^{-1}$ and $M_-^{-1}$) yields a purely real-valued steady-state input covariance matrix (normalized to $N = 1$):
+\begin{equation}\label{eq:Q-matrix}
+  Q(B, G) \;=\; \begin{pmatrix} p_1 & q_{12} & q_{12} \\ q_{12} & p_2 & r_{23} \\ q_{12} & r_{23} & p_2 \end{pmatrix},
+\end{equation}
+where, setting $c := \frac{1 + B G}{B + G} > 1$,
+\begin{align}
+  p_1(B, G) &\;=\; (B^2 - 1)\,c^2, &
+  p_2(B, G) &\;=\; \frac{(G^2 - 1)(G + 1)}{4G}\,c^2, \label{eq:powers} \\
+  q_{12}(B, G) &\;=\; \frac{(B^2 - 1)(G^2 - 1)}{2(B + G)}\,c, &
+  r_{23}(B, G) &\;=\; \frac{(G^2 - 1)(G - 1)}{4G}\,c^2. \label{eq:cov-off}
+\end{align}
+Associated with $(B, G)$ is the rate triple
+\begin{equation}\label{eq:corner-rate}
+  R^*(B, G) \;:=\; \left(\log_2 B,\; \frac{1}{2}\log_2 G,\; \frac{1}{2}\log_2 G\right).
+\end{equation}
+Consider the five cuts $S_1 = \{1\}$, $S_2 = \{1, 2\}$, $S_3 = \{1, 3\}$, $S_4 = \{2, 3\}$, and $S_5 = \{1, 2, 3\}$, with cut factors
+\[
+  (D_1, D_2, D_3, D_4, D_5) \;:=\; \bigl(B^2,\; B^2 G,\; B^2 G,\; G^2,\; B^2 G^2\bigr)
+\]
+(so $\sum_{j \in S_k} R^*_j(B, G) = \frac{1}{2}\log_2 D_k$ for $k = 1, \dots, 5$). Define the rational predictor coefficients
+\begin{equation}\label{eq:predictors}
+  \alpha \;:=\; \frac{B^2 - 1}{B G + 1}, \qquad
+  \kappa \;:=\; \frac{2 B^2 G + B G^2 - B G - G - 1}{(G + 1)(B G + 1)}, \qquad
+  \mu \;:=\; \frac{G^2 - 1}{B G + 1},
+\end{equation}
+and the five predictor vectors $u_k \in \RR^3$ (constrained to $(u_k)_j = 1$ for $j \in S_k$):
+\[
+  u_1 = (1, -\alpha, -\alpha),\quad
+  u_2 = (1, 1, -\kappa),\quad
+  u_3 = (1, -\kappa, 1),\quad
+  u_4 = (-\mu, 1, 1),\quad
+  u_5 = (1, 1, 1).
+\]
+Finally, introduce the two polynomials
+\begin{equation}\label{eq:F1-F2}
+  F_1(B, G) \;:=\; B^2 G + B G^2 - B G - 1, \qquad
+  F_2(B, G) \;:=\; F_1(B, G) - B - G,
+\end{equation}
+and the two explicit symmetric five-tuples of dual multipliers $y^L$ and $y^U$, written in compressed form $(y_1,\, y_{12}{=}y_{13},\, y_{23},\, y_{123})$:
+\begin{align}
+  y^L &\;:=\; \Bigl(2(BG + 1)^2,\; (B^2 - 1)(G + 1)(BG + 1),\; 0,\; 2G(B^2 - 1)F_1\Bigr), \label{eq:rayL} \\
+  y^U &\;:=\;
+  \begin{cases}
+    \Bigl(0,\; B(G + 1)(BG + 1),\; 2G(BG + 1),\; 2BG F_2\Bigr), & F_2 \ge 0, \\[4pt]
+    \Bigl(-2B(BG + 1)F_2,\; B(B^2 - 1)(B + G)(G + 1),\; 2G(B^2 - 1)F_1,\; 0\Bigr), & F_2 < 0.
+  \end{cases} \label{eq:rayU}
+\end{align}
+For any symmetric five-tuple $y = (y_1, y_{12}, y_{12}, y_{23}, y_{123}) \in \RR_{\ge 0}^5$, its induced rate-weight vector is $(w_1(y), w_2(y), w_2(y))$ where $w_1(y) := y_1 + 2 y_{12} + y_{123}$ and $w_2(y) := y_{12} + y_{23} + y_{123}$, with slope $\lambda(y) := w_2(y) / w_1(y)$. Put $\lambda_L(B, G) := \lambda(y^L)$ and $\lambda_U(B, G) := \lambda(y^U)$.
+
+\begin{proposition}[Algebraic Tightness, KKT Rays, and Power Bijection]\label{prop:algebra}
+For all $B > 1$ and $G > 1$:
+\begin{enumerate}
+  \item \emph{Exact cut tightness:} For every $k \in \{1, \dots, 5\}$,
+  \begin{equation}\label{eq:tight-cut}
+    1 + u_k^\top Q(B, G)\,u_k \;=\; D_k.
+  \end{equation}
+  \item \emph{Nonnegative stationary extreme rays and strict slope ordering:} Every component of $y^L$ and $y^U$ is nonnegative, $w_1(y^L) > 0$ and $w_1(y^U) > 0$, both rays satisfy the off-diagonal stationarity equations
+  \begin{equation}\label{eq:stationarity}
+    \sum_{k=1}^5 \frac{y_k}{D_k}\,(u_k)_j\,(u_k)_\ell \;=\; 0 \qquad \forall\, j \neq \ell \in \{1, 2, 3\},
+  \end{equation}
+  and their slopes satisfy
+  \begin{equation}\label{eq:slope-order}
+    0 \;<\; \lambda_L(B, G) \;<\; \lambda_U(B, G).
+  \end{equation}
+  \item \emph{Global power-map bijection and equal-power curve:} The power map $\Phi(B, G) := (p_1(B, G), p_2(B, G))$ is a bijection from $(1, \infty)^2$ onto $(0, \infty)^2$. On the symmetric locus $p_1(B, G) = p_2(B, G) = P/N > 0$, $B$ and $G$ satisfy
+  \begin{equation}\label{eq:equal-power}
+    B^2 \;=\; \frac{G^3 + G^2 + 3G - 1}{4G}, \qquad B^2 - G \;=\; \frac{(G - 1)^3}{4G} \;>\; 0,
+  \end{equation}
+  so $R^*_1(B, G) > R^*_2(B, G) = R^*_3(B, G) > 0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{IEEEproof}
+\emph{Part (1):} Direct rational substitution of~\eqref{eq:powers}--\eqref{eq:cov-off} and~\eqref{eq:predictors} into $1 + u_k^\top Q u_k$ yields $D_k$ identically for all five cuts $k = 1, \dots, 5$.
+
+\emph{Part (2):} Writing $B = 1 + s$ and $G = 1 + t$ with $s, t > 0$ gives $F_1 = (1+s)^2(1+t) + (1+s)(1+t)^2 - (1+s)(1+t) - 1 = s^2 t + s t^2 + s^2 + 3 s t + t^2 + 2s + 2t > 0$. Thus every entry of $y^L$ and of both branches of $y^U$ is nonnegative (note $-F_2 > 0$ on the second branch of $y^U$), and $w_1(y^L) > 0$, $w_1(y^U) > 0$. By symmetry between users~2 and~3,~\eqref{eq:stationarity} reduces to the $(1, 2)$ and $(2, 3)$ equations:
+\begin{align*}
+  -\alpha G^2 y_1 + (1 - \kappa) G y_{12} - \mu B^2 y_{23} + y_{123} &= 0, \\
+  \alpha^2 G^2 y_1 - 2\kappa G y_{12} + B^2 y_{23} + y_{123} &= 0,
+\end{align*}
+both of which vanish identically on $y^L$ and on both branches of $y^U$. Clearly $\lambda_L(B, G) > 0$ since $y^L_{12}, y^L_{123} > 0$. For $\lambda_U - \lambda_L$, clearing denominators yields a positive rational prefactor times the single polynomial
+\begin{align*}
+  H(B, G) \;:=\;{}& 4 B^3 G^3 - B^3 G^2 - B^3 G + 4 B^2 G^4 - 2 B^2 G^3 + 2 B^2 G^2 \\
+  &- B G^2 + 3 B G - 2 G^4 + G^3 + G^2 - G + 1
+\end{align*}
+on both branches of $y^U$. Substituting $B = 1 + s, G = 1 + t$ expresses $H(1+s, 1+t)$ as a polynomial in $(s, t)$ with strictly positive constant term and all nonnegative coefficients, proving $H(B, G) > 0$ and hence $\lambda_L(B, G) < \lambda_U(B, G)$ globally on $(1, \infty)^2$.
+
+\emph{Part (3):} Notice that the common factor $c(B, G)^2$ cancels from the power ratio:
+\[
+  \frac{p_2(B, G)}{p_1(B, G)} \;=\; \frac{(G^2 - 1)(G + 1)}{4G(B^2 - 1)}.
+\]
+Given any target $(a_1, a_2) \in (0, \infty)^2$, set $\rho := a_2/a_1 > 0$. Any preimage $(B, G) \in (1, \infty)^2$ must lie on the ratio curve
+\[
+  B(G) \;=\; \sqrt{1 + \frac{(G - 1)(G + 1)^2}{4 G \rho}},
+\]
+which is continuous and strictly increasing in $G \in (1, \infty)$ with $\lim_{G \downarrow 1} B(G) = 1$ and $\lim_{G \to \infty} B(G) = \infty$. Next, rewrite $p_1(B, G) = (B^2 - 1)\bigl(\frac{1 + BG}{B + G}\bigr)^2$: since $\frac{\partial c}{\partial B} = \frac{G^2 - 1}{(B+G)^2} > 0$ and $\frac{\partial c}{\partial G} = \frac{B^2 - 1}{(B+G)^2} > 0$ on $(1, \infty)^2$, $p_1(B, G)$ is strictly increasing in both $B$ and $G$. Consequently, $G \mapsto p_1(B(G), G)$ is continuous and strictly increasing on $(1, \infty)$. Moreover, $c(B, G) = 1 + \frac{(B-1)(G-1)}{B+G} \ge 1$ gives $p_1(B(G), G) \ge B(G)^2 - 1 \to \infty$ as $G \to \infty$, while $p_1(B(G), G) \to 0$ as $G \downarrow 1$. By the intermediate value theorem, there exists a unique $G > 1$ with $p_1(B(G), G) = a_1$, and then $p_2(B(G), G) = \rho a_1 = a_2$. Thus $\Phi$ is a bijection. Setting $\rho = 1$ immediately yields~\eqref{eq:equal-power}, and $B^2 > G > 1$ implies $\log_2 B > \frac{1}{2}\log_2 G > 0$.
+\end{IEEEproof}
+
+\section{Operational Genie-Aided Cut-Set Converse}\label{sec:converse}
+
+We now lift the algebraic KKT certificate of Proposition~\ref{prop:algebra} to an operational upper bound valid for \emph{all} (possibly nonlinear) causal feedback codes.
+
+\begin{lemma}[Operational Tangent Certificate Converse]\label{lem:tangent-converse}
+Fix $P > 0$ and $N > 0$. Suppose we are given five cuts $S_1, \dots, S_5 \subseteq \{1, 2, 3\}$, predictor vectors $u_1, \dots, u_5 \in \RR^3$ with $(u_k)_j = 1$ for all $j \in S_k$, nonnegative multipliers $y_1, \dots, y_5 \ge 0$, and reference variances $v_1, \dots, v_5 \ge N$ satisfying:
+\begin{enumerate}
+  \item \emph{Off-diagonal cancellation:} $\sum_{k=1}^5 \frac{y_k}{v_k}(u_k)_j (u_k)_\ell = 0$ for all $j \neq \ell \in \{1, 2, 3\}$;
+  \item \emph{Power balance:} $\sum_{k=1}^5 \frac{y_k}{v_k}(N - v_k) + P \sum_{j=1}^3 \sum_{k=1}^5 \frac{y_k}{v_k}(u_k)_j^2 \le 0$.
+\end{enumerate}
+Then every rate triple $R = (R_1, R_2, R_3) \in \cCFB(3, P, N)$ satisfies
+\begin{equation}\label{eq:tangent-bound}
+  \sum_{k=1}^5 y_k \sum_{j \in S_k} R_j \;\le\; \sum_{k=1}^5 y_k \cdot \frac{1}{2}\log_2\!\left(\frac{v_k}{N}\right).
+\end{equation}
+\end{lemma}
+
+\begin{IEEEproof}
+It suffices to prove~\eqref{eq:tangent-bound} for every $R \in \mathcal{C}_{\mathrm{FB}}(3, P, N)$, and pass to the closure by continuity. Fix any $(n, M_1, M_2, M_3)$ feedback code with joint error probability $P_e$ and expected block powers $\sum_{i=1}^n \EE[X_{j,i}^2] \le n P$.
+
+For a fixed cut $S_k$ and predictor $u_k$ (with $(u_k)_j = 1$ for $j \in S_k$), reveal the messages $W_{S_k^c} = w_{S_k^c}$ outside $S_k$ to a genie decoder. Conditioned on $W_{S_k^c} = w_{S_k^c}$, the causal encoders $f_{j,i}(w_j, Y^{i-1})$ for $j \in S_k^c$ are deterministic functions of past outputs $Y^{i-1}$, so the transformed channel outputs
+\[
+  \widetilde Y_i \;:=\; Y_i - \sum_{j \notin S_k} \bigl(1 - (u_k)_j\bigr)\,X_{j,i} \;=\; \sum_{j=1}^3 (u_k)_j X_{j,i} + Z_i, \qquad i = 1, \dots, n,
+\]
+stand in a strictly causal, triangular measurable bijection with $Y^n$ (given $w_{S_k^c}$): inductively $Y_1 = \widetilde Y_1 + \sum_{j \notin S_k}(1 - (u_k)_j)f_{j,1}(w_j)$ and $Y_i = \widetilde Y_i + \sum_{j \notin S_k}(1 - (u_k)_j)f_{j,i}(w_j, Y^{i-1})$. Hence the genie decoder recovers $W_{S_k}$ from $\widetilde Y^n$ with average error probability $P_{e, w_{S_k^c}}$ satisfying $\EE[P_{e, W_{S_k^c}}] \le P_e$. Applying the standard causal AWGN converse (Fano's inequality + Gaussian maximum-entropy bound for $\widetilde Y^n$ with independent noise $Z^n \sim \mathcal{N}(0, N)^{\otimes n}$, cf.~\cite{CoverThomas06}) to the effective scalar channel $\widetilde Y_i = \widetilde X_i + Z_i$ with $\widetilde X_i := \sum_{j=1}^3 (u_k)_j X_{j,i}$ and taking the affine tangent $\ln(x / N) \le \ln(v_k / N) + \frac{x - v_k}{v_k}$ ($x \ge N$) yields, after averaging over $W_{S_k^c}$,
+\[
+  \bigl(1 - P_e\bigr) \sum_{j \in S_k} \frac{\log_2 M_j}{n} - \frac{1}{n}
+  \;\le\; \frac{1}{2}\log_2\!\left(\frac{v_k}{N}\right) + \frac{1}{2\ln 2} \cdot \frac{1}{n}\sum_{i=1}^n \frac{\EE[\widetilde X_i^2] + N - v_k}{v_k}.
+\]
+Multiply by $y_k \ge 0$ and sum over $k = 1, \dots, 5$. Expanding $\EE[\widetilde X_i^2] = \sum_{j, \ell=1}^3 (u_k)_j (u_k)_\ell \EE[X_{j,i} X_{\ell,i}]$, Hypothesis~(1) eliminates all $j \neq \ell$ cross terms, leaving
+\[
+  \sum_{k=1}^5 \frac{y_k}{v_k}\bigl(\EE[\widetilde X_i^2] + N - v_k\bigr)
+  \;=\; \sum_{k=1}^5 \frac{y_k}{v_k}(N - v_k) + \sum_{j=1}^3 \left(\sum_{k=1}^5 \frac{y_k}{v_k}(u_k)_j^2\right)\EE\bigl[X_{j,i}^2\bigr].
+\]
+Averaging over $i = 1, \dots, n$, applying $\frac{1}{n}\sum_{i=1}^n \EE[X_{j,i}^2] \le P$ (with nonnegative diagonal coefficients $\sum_k \frac{y_k}{v_k}(u_k)_j^2 \ge 0$), and invoking Hypothesis~(2) shows that the entire linear correction term is $\le 0$. Letting $n \to \infty$ (so $n^{-1}\log_2 M_j(n) \to R_j$) and $P_e \to 0$ yields~\eqref{eq:tangent-bound}.
+\end{IEEEproof}
+
+\begin{theorem}[All-SNR Unsplit and Rate-Split Operational Converses]\label{thm:converse}
+Fix $P > 0$ and $N > 0$.
+\begin{enumerate}
+  \item \emph{Unsplit corner converse:} Let $(B, G) \in (1, \infty)^2$ be the unique solution to $p_1(B, G) = p_2(B, G) = P/N$. Then for every slope $\lambda \in [\lambda_L(B, G), \lambda_U(B, G)]$ and every $R \in \cCFB(3, P, N)$,
+  \begin{equation}\label{eq:corner-converse}
+    R_1 + \lambda(R_2 + R_3) \;\le\; R^*_1(B, G) + \lambda\bigl(R^*_2(B, G) + R^*_3(B, G)\bigr).
+  \end{equation}
+  \item \emph{Rate-split arc converse:} For every overlay power $q \in [0, P)$, let $(B_q, G_q) \in (1, \infty)^2$ be the unique solution to
+  \begin{equation}\label{eq:split-params}
+    p_1(B_q, G_q) \;=\; \frac{P - q}{N + q}, \qquad p_2(B_q, G_q) \;=\; \frac{P}{N + q},
+  \end{equation}
+  and define the split rate triple
+  \begin{equation}\label{eq:split-rate}
+    R^{\mathrm{split}}(q) \;:=\; \left(\frac{1}{2}\log_2\!\left(1 + \frac{q}{N}\right) + \log_2 B_q,\; \frac{1}{2}\log_2 G_q,\; \frac{1}{2}\log_2 G_q\right).
+  \end{equation}
+  Then for $\lambda(q) := \lambda_L(B_q, G_q)$ and every $R \in \cCFB(3, P, N)$,
+  \begin{equation}\label{eq:split-converse}
+    R_1 + \lambda(q)(R_2 + R_3) \;\le\; R^{\mathrm{split}}_1(q) + \lambda(q)\bigl(R^{\mathrm{split}}_2(q) + R^{\mathrm{split}}_3(q)\bigr).
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{IEEEproof}
+Both parts follow from a unified specialization of Lemma~\ref{lem:tangent-converse}. Given $B, G > 1$, $q \ge 0$, and a nonnegative stationary ray $y \in \RR_{\ge 0}^5$ satisfying~\eqref{eq:stationarity} such that (i) $q (u_k)_1^2 = q$ whenever $y_k \neq 0$, and (ii) $P \le (N + q) Q_{jj}(B, G) + q\,\mathbf{1}_{j=1}$ for every $j \in \{1, 2, 3\}$, set $v_k := (N + q) D_k \ge N$. Because $N + q > 0$ factors out of~\eqref{eq:stationarity}, Hypothesis~(1) of Lemma~\ref{lem:tangent-converse} holds immediately. For Hypothesis~(2), by Proposition~\ref{prop:algebra}(1), $D_k = 1 + u_k^\top Q u_k$, so
+\[
+  N - v_k \;=\; -(N + q)\,u_k^\top Q\,u_k - q \;=\; -(N + q)\,u_k^\top Q\,u_k - q (u_k)_1^2
+\]
+for every active cut ($y_k \neq 0$). Multiplying by $y_k / v_k$, summing over $k$, and applying off-diagonal cancellation eliminates all off-diagonal terms of $Q$, giving
+\[
+  \sum_{k=1}^5 \frac{y_k}{v_k}(N - v_k) + P \sum_{j=1}^3 d_j \;=\; \sum_{j=1}^3 d_j \Bigl[P - (N + q)Q_{jj} - q\,\mathbf{1}_{j=1}\Bigr] \;\le\; 0,
+\]
+where $d_j := \sum_{k=1}^5 \frac{y_k}{v_k}(u_k)_j^2 \ge 0$. Thus Lemma~\ref{lem:tangent-converse} yields $\sum_k y_k \sum_{j \in S_k} R_j \le \sum_k \frac{y_k}{2}\log_2\!\bigl((1 + q/N) D_k\bigr)$.
+
+For Part~(1), take $q = 0$, $p_1 = p_2 = P/N$: both $y^L$ and $y^U$ satisfy the hypotheses, yielding~\eqref{eq:corner-converse} at $\lambda = \lambda_L(B, G)$ and $\lambda = \lambda_U(B, G)$. Taking convex combinations of these two supporting inequalities gives~\eqref{eq:corner-converse} for every $\lambda \in [\lambda_L(B, G), \lambda_U(B, G)]$.
+
+For Part~(2), take $y = y^L(B_q, G_q)$ at $(B_q, G_q)$ solving~\eqref{eq:split-params}. Crucially, $y^L_4 = y^L_{23} = 0$, while every other cut $S_1, S_2, S_3, S_5$ contains user~1 and therefore has $(u_k)_1 = 1$, satisfying $q(u_k)_1^2 = q$. Moreover, $(N + q)p_1(B_q, G_q) + q = P$ and $(N + q)p_2(B_q, G_q) = P$ by~\eqref{eq:split-params}. Hence Lemma~\ref{lem:tangent-converse} gives
+\[
+  w_1(y^L)\,R_1 + w_2(y^L)(R_2 + R_3) \;\le\; \sum_{k \in \{1,2,3,5\}} y^L_k \left[\frac{1}{2}\log_2\!\left(1 + \frac{q}{N}\right) + \frac{1}{2}\log_2 D_k\right],
+\]
+whose right-hand side equals $w_1(y^L) R^{\mathrm{split}}_1(q) + w_2(y^L)\bigl(R^{\mathrm{split}}_2(q) + R^{\mathrm{split}}_3(q)\bigr)$ since $\sum_{k \in \{1,2,3,5\}} y^L_k = w_1(y^L)$. Dividing by $w_1(y^L) > 0$ proves~\eqref{eq:split-converse}.
+\end{IEEEproof}
+
+\section{Paired-Use Linear-Feedback Achievability of the Unsplit Corner}\label{sec:corner-ach}
+
+We now show that the four-mode complex scheme admits an exact real paired-use linear-feedback implementation achieving $R^*(B, G)$ at every positive SNR.
+
+Fix $B > 1$, $G > 1$, and noise variance $N > 0$. Over $m \ge 1$ complex channel uses—realized by $2m$ consecutive real channel uses with complex channel noise $\zeta_t := Z_{2t+1} + i Z_{2t+2}$ for $t \in \{0, \dots, m-1\}$ (so $\EE[\zeta_t] = 0$, $\EE[|\zeta_t|^2] = 2N$, $\EE[\zeta_t^2] = 0$)—the four-mode recursion maintains a state vector $s_t \in \CC^4$ initialized independently across the three users at $s_0 = \theta(W) \in \CC^4$: user~1 owns the two complex modes $(\theta_1(W_1), \theta_2(W_1)) \in \CC^2$ (four real coordinates), user~2 owns the single complex mode $\theta_3(W_2) \in \CC$ (two real coordinates), and user~3 owns the single complex mode $\theta_4(W_3) \in \CC$ (two real coordinates). Letting $A := \operatorname{diag}(\lambda_1, \lambda_2, \lambda_3, \lambda_4)$ and $M = M(B, G)$ be the Hermitian precision matrix~\eqref{eq:precision}, the exact algebraic identity $A^\dagger M A - M = \mathbf{1}\mathbf{1}^\top$ holds entrywise (since $\overline{\lambda_p}\lambda_q M_{pq} - M_{pq} = 1$). At complex step $t \in \{0, \dots, m-1\}$, user~1 forms the complex symbol $u_{t,1} := s_{t,1} + s_{t,2} \in \CC$, user~2 forms $u_{t,2} := s_{t,3} \in \CC$, and user~3 forms $u_{t,3} := s_{t,4} \in \CC$; each sender $j \in \{1, 2, 3\}$ transmits $(\operatorname{Re} u_{t,j}, \operatorname{Im} u_{t,j})$ over the real channel pair $(2t+1, 2t+2)$. The complex channel output $\Upsilon_t := Y_{2t+1} + i Y_{2t+2}$ equals $\mathbf{1}^\top s_t + \zeta_t$, and the state updates linearly from $\Upsilon_t$ by
+\begin{equation}\label{eq:state-rec}
+  s_{t+1} \;=\; A s_t - g\,\Upsilon_t, \qquad g \;:=\; (A^\dagger M)^{-1}\mathbf{1}.
+\end{equation}
+Because $A$ is diagonal and $g$ is deterministic, each coordinate $s_{t,p}$ depends solely on $\theta_p$ and the past channel outputs $\Upsilon_0, \dots, \Upsilon_{t-1}$, so each user computes its own $u_{t,j}$ causally from its own message and past feedback. Multiplying~\eqref{eq:state-rec} on the left by $A^\dagger M$ and using $A^\dagger M A - M = \mathbf{1}\mathbf{1}^\top$ cancels the state coupling identically:
+\begin{equation}\label{eq:info-rec}
+  M s_{t+1} \;=\; (A^\dagger)^{-1}\bigl(M s_t - \mathbf{1}\,\zeta_t\bigr).
+\end{equation}
+
+\begin{lemma}[Modal Error Decay, Stationary Energy, and Strict Corner Achievability]\label{lem:four-mode}
+Fix $B > 1$, $G > 1$, and $N > 0$, and let $R^*(B, G) = (\log_2 B, \frac{1}{2}\log_2 G, \frac{1}{2}\log_2 G)$.
+\begin{enumerate}
+  \item \emph{Linear feedback:} Expressing~\eqref{eq:state-rec} in real coordinates over $2m$ real channel uses (with one silent real channel use when blocklength $n = 2m + 1$ is odd) defines a strictly causal linear-feedback encoder of the form~\eqref{eq:linear-fb}.
+  \item \emph{Stationary energy with bounded transient:} For any initial seed map satisfying $|\theta_p(W)| \le 2$ ($p \in \{1, 2, 3, 4\}$), the per-user expected real block energy over $n$ channel uses satisfies
+  \begin{equation}\label{eq:four-mode-energy}
+    \sum_{i=1}^n \EE\bigl[X_{j,i}^2\bigr] \;\le\; n\,N\,Q_{jj}(B, G) + C_{\mathrm{tr}}(B, G), \qquad j \in \{1, 2, 3\},
+  \end{equation}
+  for a constant $C_{\mathrm{tr}}(B, G)$ independent of $n$ and $N$.
+  \item \emph{Strict interior achievability:} For every $\delta_1, \delta_2, \delta_3 > 0$, the rate triple $(R^*_1 - \delta_1, R^*_2 - \delta_2, R^*_3 - \delta_3)$ (clipped below at $0$) is achievable with exact floor message counts~\eqref{eq:floor-counts}, vanishing average joint error, and expected block power at most $n(N Q_{jj}(B, G) + \delta)$ for every $\delta > 0$ and all sufficiently large $n$ (both even and odd).
+\end{enumerate}
+\end{lemma}
+
+\begin{IEEEproof}
+\emph{Part (1):} Unrolling the diagonal recursion~\eqref{eq:state-rec} writes each real coordinate of $u_{t,j}$ as a deterministic linear function of user~$j$'s initial seed and past real channel outputs $Y_1, \dots, Y_{2t}$; appending one zero-input channel use at odd $n = 2m + 1$ preserves linearity, error probability, and total energy.
+
+\emph{Part (2):} Iterating~\eqref{eq:info-rec} gives
+\[
+  s_t \;=\; M^{-1}(A^\dagger)^{-t} M s_0 - \sum_{r=0}^{t-1} M^{-1}(A^\dagger)^{-(t-r)}\mathbf{1}\,\zeta_r.
+\]
+Since the circularly symmetric complex noise variables $\zeta_r$ are independent of $s_0$ and of each other with $\EE[\zeta_r] = 0$ and $\EE[|\zeta_r|^2] = 2N$, the noise contribution to the Hermitian covariance $\EE[s_t s_t^\dagger]$ is $2N \sum_{d=1}^{t} M^{-1}(A^\dagger)^{-d}\mathbf{1}\mathbf{1}^\top A^{-d} M^{-1}$. Because $M_{pq} = (\overline{\lambda_p}\lambda_q - 1)^{-1} = \sum_{d=1}^{\infty} (\overline{\lambda_p}\lambda_q)^{-d}$, the infinite sum $\sum_{d=1}^{\infty} (A^\dagger)^{-d}\mathbf{1}\mathbf{1}^\top A^{-d}$ equals $M$ identically. Hence the noise covariance of $s_t$ increases monotonically (in the Loewner order) to $2N M^{-1}$, so the expected complex squared magnitude $\EE[|u_{t,j}|^2] = \EE[X_{j,2t+1}^2 + X_{j,2t+2}^2]$ contributed by channel noise is at most $2N Q_{jj}(B, G)$ per complex step—that is, at most $N Q_{jj}(B, G)$ per real channel use. Meanwhile, because $|\lambda_p| \ge \min(\sqrt{B}, \sqrt{G}) > 1$ and $|\theta_p(W)| \le 2$, the deterministic transient term $M^{-1}(A^\dagger)^{-t} M s_0$ decays geometrically in $t$, so its squared norm summed over all $t \ge 0$ is bounded by a constant $C_{\mathrm{tr}}(B, G)$ independent of $n$ and $N$.
+
+\emph{Part (3):} From~\eqref{eq:state-rec}, the decoder knows $\Upsilon_0, \dots, \Upsilon_{m-1}$ and forms the exact linear estimator
+\[
+  \hat\theta \;:=\; \sum_{r=0}^{m-1} A^{-(r+1)} g\,\Upsilon_r \;=\; \theta(W) - A^{-m} s_m,
+\]
+whose estimation error is $-A^{-m} s_m$. By the formula for $s_m$, every coordinate $p \in \{1, \dots, 4\}$ has error magnitude
+\[
+  \bigl|(A^{-m} s_m)_p\bigr| \;\le\; C_1\,|\lambda_p|^{-m} \left(2 + \max_{0 \le r < m} |\zeta_r|\right).
+\]
+Place deterministic uniformly spaced grids inside the square $[-1, 1] + i[-1, 1]$ (where every grid point satisfies $|\theta_p| \le \sqrt{2} \le 2$): four real grid coordinates for user~1 (each with side count $\lceil M_1(n)^{1/4} \rceil \le 2^{\frac{m}{2}(R^*_1 - \delta_1) + O(1)}$), and two real grid coordinates each for users~2 and~3 (each with side count $\lceil M_j(n)^{1/2} \rceil \le 2^{m(R^*_j - \delta_j) + O(1)}$), truncating to the exact floor cardinalities~\eqref{eq:floor-counts}. Since $|\lambda_1| = |\lambda_2| = \sqrt{B} = 2^{R^*_1 / 2}$ and $|\lambda_3| = |\lambda_4| = \sqrt{G} = 2^{R^*_2}$, over $n = 2m$ (or $2m+1$) real channel uses the grid spacing in every coordinate decays strictly more slowly than $|\lambda_p|^{-m}$ by an exponential factor $2^{\Omega(\delta_j m)}$. On the event $\mathcal{E}_m := \{\max_{1 \le i \le n} |Z_i| \le m\}$, the estimation error falls strictly inside half the grid spacing for all sufficiently large $m$, ensuring zero decoding error. By Chebyshev's inequality and the union bound,
+\[
+  \PP(\mathcal{E}_m^c) \;\le\; \sum_{i=1}^n \PP(|Z_i| > m) \;\le\; \frac{n N}{m^2} \;\longrightarrow\; 0 \quad (m \to \infty).
+\]
+Finally, by~\eqref{eq:four-mode-energy}, the expected energy per real channel use is at most $N Q_{jj}(B, G) + C_{\mathrm{tr}}/n \le N Q_{jj}(B, G) + \delta$ for all sufficiently large $n$.
+\end{IEEEproof}
+
+\begin{theorem}[All-SNR Unsplit Corner Optimality]\label{thm:corner}
+For every $P > 0$ and $N > 0$, let $(B, G) \in (1, \infty)^2$ be the unique solution to $p_1(B, G) = p_2(B, G) = P/N$. Then $R^*(B, G) \in \cCLF(3, P, N)$, and for every slope $\lambda \in [\lambda_L(B, G), \lambda_U(B, G)]$,
+\begin{equation}\label{eq:corner-opt}
+  R^*_1(B, G) + \lambda\bigl(R^*_2(B, G) + R^*_3(B, G)\bigr)
+  \;=\; \sup_{R \in \cCFB(3, P, N)} \bigl(R_1 + \lambda(R_2 + R_3)\bigr).
+\end{equation}
+\end{theorem}
+
+\begin{IEEEproof}
+Given any $\varepsilon > 0$, choose $(B', G') \in (1, B) \times (1, G)$ sufficiently close to $(B, G)$ that $\|R^*(B', G') - R^*(B, G)\| < \varepsilon / 2$. Because $p_1$ and $p_2$ are strictly increasing in both $B$ and $G$ (Proof of Proposition~\ref{prop:algebra}(3)), we have $N p_1(B', G') < P$ and $N p_2(B', G') < P$. Applying Lemma~\ref{lem:four-mode}(3) at $(B', G')$ with slack $\delta := \min(P - N p_1(B', G'),\, P - N p_2(B', G')) > 0$ and rate backoff $\delta_j < \varepsilon/2$ produces a linear-feedback-achievable rate triple $R' \in \mathcal{C}_{\mathrm{LF}}(3, P, N)$ within distance $\varepsilon$ of $R^*(B, G)$. Since $\varepsilon > 0$ is arbitrary, $R^*(B, G) \in \cCLF(3, P, N)$. Combining this with Theorem~\ref{thm:converse}(1) establishes~\eqref{eq:corner-opt}.
+\end{IEEEproof}
+
+\section{Gaussian Overlay Rate-Splitting and the All-SNR Continuum}\label{sec:continuum}
+
+To extend linear-feedback optimality from the unsplit corner down to the single-user face $\lambda = 0$, we overlay an independent Gaussian random codebook of power $q \in (0, P)$ onto user~1's waveform while running the four-mode linear-feedback code at inflated noise variance $N + q$. Because the operational model~\eqref{eq:power}--\eqref{eq:floor-counts} demands a single \emph{deterministic} linear-feedback codebook meeting all three power budgets and exact floor message counts simultaneously, we analyze the empirical conditional energy variance, derandomize the overlay codebook, and truncate user~1's product message space cleanly.
+
+\subsection{Derandomized Gaussian Overlay and Successive Decoding}
+
+Fix $q > 0$, base parameters $(B, G) \in (1, \infty)^2$, blocklength $n \ge 1$, and an auxiliary codebook $\mathcal{V} = \{v^{(1)}, \dots, v^{(A)}\} \subset \RR^n$ of size $A \ge 1$. Consider the split linear-feedback scheme where user~1's message is a pair $(W_{1,\mathrm{base}}, W_{1,\mathrm{aux}}) \in [M_{1,\mathrm{base}}] \times [A]$ and users~2 and~3 hold $(W_2, W_3) \in [M_2] \times [M_3]$:
+\begin{itemize}
+  \item \emph{Encoding:} Let $X^{\mathrm{base}}_{j,i}(W_{\mathrm{base}}, Y^{i-1})$ be the linear-feedback four-mode encoder of Lemma~\ref{lem:four-mode} designed for parameters $(B, G)$ (with bounded seeds $|\theta_p| \le 2$). User~1 transmits
+  \[
+    X_{1,i} \;=\; v^{(W_{1,\mathrm{aux}})}_i + X^{\mathrm{base}}_{1,i}\bigl(W_{1,\mathrm{base}},\, Y^{i-1}\bigr),
+  \]
+  while users $j \in \{2, 3\}$ transmit $X_{j,i} = X^{\mathrm{base}}_{j,i}(W_j, Y^{i-1})$. Notice that $X_{j,i}$ remains strictly of the linear-feedback form~\eqref{eq:linear-fb}: $v^{(W_{1,\mathrm{aux}})}_i$ simply shifts user~1's open-loop message waveform $w_{1,i}$.
+  \item \emph{Successive decoding:} At the receiver, the output is $Y_i = X^{\mathrm{base}}_{1,i} + X^{\mathrm{base}}_{2,i} + X^{\mathrm{base}}_{3,i} + (v^{(W_{1,\mathrm{aux}})}_i + Z_i)$. Stage~1 runs the base four-mode decoder directly on $Y^n$ to recover $\hat W_{\mathrm{base}} = (\hat W_{1,\mathrm{base}}, \hat W_2, \hat W_3)$ (treating $v^{(W_{1,\mathrm{aux}})} + Z$ as effective noise). Stage~2 reconstructs the base feedback inputs $\hat X^{\mathrm{base}}_{j,i}$ from $(\hat W_{\mathrm{base}}, Y^{i-1})$, subtracts them to form $\widetilde Y_i := Y_i - \sum_{j=1}^3 \hat X^{\mathrm{base}}_{j,i}$ (which equals $v^{(W_{1,\mathrm{aux}})}_i + Z_i$ whenever Stage~1 succeeds), and decodes $\hat W_{1,\mathrm{aux}}$ by thresholding the additive Gaussian log-likelihood ratio (LLR)
+  \begin{equation}\label{eq:llr}
+    \Lambda_n(v, \widetilde Y^n) \;:=\; \sum_{i=1}^n \left[\frac{1}{2}\ln\!\left(1 + \frac{q}{N}\right) + \frac{\widetilde Y_i^2}{2(N + q)} - \frac{(\widetilde Y_i - v_i)^2}{2N}\right].
+  \end{equation}
+\end{itemize}
+
+\begin{lemma}[Derandomized Split Selection and Truncation]\label{lem:split-derand}
+Let $V^{(1)}, \dots, V^{(A)}$ be i.i.d.\ $\mathcal{N}(0, q I_n)$ random codewords drawn independently of $(W_{\mathrm{base}}, Z^n)$.
+\begin{enumerate}
+  \item \emph{Conditional energy moments:} For each user $j \in \{1, 2, 3\}$ and auxiliary word $v \in \RR^n$, define the conditional expected block energy
+  \[
+    F_j(v) \;:=\; \EE_{W_{\mathrm{base}}, Z^n}\!\left[\sum_{i=1}^n X_{j,i}^2 \;\middle|\; V^{(W_{1,\mathrm{aux}})} = v\right].
+  \]
+  Then for a random codeword $V \sim \mathcal{N}(0, q I_n)$,
+  \begin{equation}\label{eq:split-mean-energy}
+    \EE[F_j(V)] \;\le\; n\Bigl((N + q)\,Q_{jj}(B, G) + q\,\mathbf{1}_{j=1}\Bigr) + C_{\mathrm{tr}}(B, G),
+  \end{equation}
+  and, because each real coordinate $X_{j,i}$ conditioned on $W_{\mathrm{base}} = w$ is affine in the jointly Gaussian vector $(V, Z^n)$ (so $\EE[U^4] \le 24(\EE[U^2])^2$ applies to every Gaussian $U$, as $\EE[(m + \sigma G)^4] = m^4 + 6 m^2\sigma^2 + 3\sigma^4 \le 3(m^2 + \sigma^2)^2 \le 24(\EE[U^2])^2$),
+  \begin{equation}\label{eq:split-var-energy}
+    \Var\bigl(F_j(V)\bigr) \;\le\; C_{\mathrm{var}}\,n^2
+  \end{equation}
+  for a constant $C_{\mathrm{var}} = C_{\mathrm{var}}(B, G, N, q)$ independent of $n$ and $A$.
+  \item \emph{Gaussian LLR decoding error:} For any threshold $\tau_n$ with $\frac{1}{n}\ln A < \tau_n < \frac{1}{2}\ln(1 + q/N)$, the ensemble average Stage-2 error probability (on the event that Stage~1 succeeds) satisfies
+  \begin{equation}\label{eq:llr-err}
+    \EE_{\mathcal{V}}\bigl[P_{e,2}(\mathcal{V})\bigr] \;\le\; \frac{\sigma_{\mathrm{LLR}}^2}{n\bigl(\frac{1}{2}\ln(1 + q/N) - \tau_n\bigr)^2} + A\,e^{-n\tau_n},
+  \end{equation}
+  where $\sigma_{\mathrm{LLR}}^2 := \Var\!\bigl(\frac{\widetilde Y_1^2}{2(N+q)} - \frac{Z_1^2}{2N}\bigr) < \infty$ for $\widetilde Y_1 = V_1 + Z_1 \sim \mathcal{N}(0, N + q)$.
+  \item \emph{Simultaneous deterministic selection and truncation:} Whenever $\eta_j > 0$ ($j = 1, 2, 3$) satisfy $\sum_{j=1}^3 \frac{\Var(F_j(V))}{A\,\eta_j^2} < 1/2$, there exists a single deterministic codebook $\mathcal{V}$ of size $A$ whose expected block energies satisfy $\frac{1}{A}\sum_{a=1}^A F_j(v^{(a)}) \le \EE[F_j(V)] + \eta_j$ for all $j \in \{1, 2, 3\}$ and whose average joint decoding error is at most $2\bigl(\EE[P_{e,1}] + \EE[P_{e,2}]\bigr)$. Moreover, for any integer $1 \le M_1 \le A M_{1,\mathrm{base}}$, retaining the first $M_1$ messages of user~1 inflates expected energy and average error by at most the ratio $A M_{1,\mathrm{base}} / M_1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{IEEEproof}
+\emph{Part (1):} When $V \sim \mathcal{N}(0, q I_n)$ is independent of $Z^n$, the effective channel noise $V + Z^n$ seen by the base linear-feedback recursion has distribution $\mathcal{N}(0, (N + q) I_n)$. For users $j \in \{2, 3\}$, $X_{j,i} = X^{\mathrm{base}}_{j,i}$, so Lemma~\ref{lem:four-mode}(2) at noise $N + q$ gives $\EE[F_j(V)] \le n(N + q)Q_{jj}(B, G) + C_{\mathrm{tr}}(B, G)$. For user~1, $X^{\mathrm{base}}_{1,i}$ depends strictly causally on $Y^{i-1}$, hence only on $(V_1, \dots, V_{i-1}, Z_1, \dots, Z_{i-1})$, which is independent of the zero-mean Gaussian $V_i$; thus $\EE[V_i X^{\mathrm{base}}_{1,i}] = 0$ and $\EE[X_{1,i}^2] = q + \EE[(X^{\mathrm{base}}_{1,i})^2]$, yielding~\eqref{eq:split-mean-energy}. For the variance, applying Jensen's inequality over $(W_{\mathrm{base}}, Z^n)$ and Cauchy--Schwarz across $i = 1, \dots, n$ while keeping conditioning on $W_{\mathrm{base}}$ inside the square gives
+\begin{align*}
+  \Var\bigl(F_j(V)\bigr)
+  &\;\le\; \EE\bigl[F_j(V)^2\bigr]
+  \;\le\; n \sum_{i=1}^n \EE_{W_{\mathrm{base}}}\!\Bigl[\EE\bigl[X_{j,i}^4 \mid W_{\mathrm{base}}\bigr]\Bigr] \\
+  &\;\le\; 24 n \sum_{i=1}^n \EE_{W_{\mathrm{base}}}\!\Bigl[\bigl(\EE[X_{j,i}^2 \mid W_{\mathrm{base}}]\bigr)^2\Bigr]
+  \;\le\; C_{\mathrm{var}}\,n^2,
+\end{align*}
+because conditioned on $W_{\mathrm{base}} = w$ each $X_{j,i}$ is Gaussian, and $\EE[X_{j,i}^2 \mid W_{\mathrm{base}} = w]$ is uniformly bounded over both $i$ and $w$ by the bounded-seed ($|\theta_p| \le 2$) stationary-plus-transient bound of Lemma~\ref{lem:four-mode}(2).
+
+\emph{Part (2):} Conditioned on Stage~1 succeeding, $\widetilde Y^n = V^{(W_{1,\mathrm{aux}})} + Z^n$. For the true codeword $V = V^{(W_{1,\mathrm{aux}})}$, the summands in~\eqref{eq:llr} are i.i.d.\ with mean $\frac{1}{2}\ln(1 + q/N)$ and finite variance $\sigma_{\mathrm{LLR}}^2$, so Chebyshev's inequality bounds the miss probability $\PP(\Lambda_n(V, \widetilde Y^n) \le n\tau_n)$ by the first term of~\eqref{eq:llr-err}. For any wrong codeword $V' \sim \mathcal{N}(0, q I_n)$ independent of $\widetilde Y^n$, direct Gaussian integration for each fixed $\tilde y \in \RR$ gives the exact change-of-measure identity
+\[
+  \EE_{V' \sim \mathcal{N}(0, q)}\!\left[\exp\!\left(\frac{1}{2}\ln\!\left(1 + \frac{q}{N}\right) + \frac{\tilde y^2}{2(N + q)} - \frac{(\tilde y - V')^2}{2N}\right)\right] \;=\; 1.
+\]
+Hence $\EE_{V'}[e^{\Lambda_n(V', \widetilde Y^n)} \mid \widetilde Y^n] = 1$, and Markov's inequality followed by a union bound over the $A - 1 < A$ wrong codewords gives the false-hit bound $A e^{-n\tau_n}$, proving~\eqref{eq:llr-err}.
+
+\emph{Part (3):} The empirical mean $\bar F_j(\mathcal{V}) := \frac{1}{A}\sum_{a=1}^A F_j(V^{(a)})$ has mean $\EE[F_j(V)]$ and variance $\Var(F_j(V))/A$. By Chebyshev's inequality, $\PP(\exists j : \bar F_j(\mathcal{V}) > \EE[F_j(V)] + \eta_j) \le \sum_{j=1}^3 \frac{\Var(F_j(V))}{A\eta_j^2} < 1/2$. Meanwhile, by Markov's inequality, $\PP(P_e(\mathcal{V}) > 2\EE[P_e(\mathcal{V})]) < 1/2$ (where $P_e(\mathcal{V}) \le P_{e,1}(\mathcal{V}) + P_{e,2}(\mathcal{V})$). By the union bound, with positive probability a realization $\mathcal{V}$ satisfies all four inequalities simultaneously. Finally, restricting a uniform distribution on $[A M_{1,\mathrm{base}}]$ to a subset of size $M_1 \ge 1$ inflates the expectation of any nonnegative cost or error indicator by at most $A M_{1,\mathrm{base}} / M_1$.
+\end{IEEEproof}
+
+\subsection{Continuity Down to \texorpdfstring{$\lambda = 0$}{lambda = 0} and Main Continuum Theorem}
+
+\begin{theorem}[Exact All-SNR Linear-Feedback Boundary Continuum]\label{thm:continuum}
+For every $P > 0$ and $N > 0$, let $(B, G) \in (1, \infty)^2$ be the unique solution to $p_1(B, G) = p_2(B, G) = P/N$. Then:
+\begin{enumerate}
+  \item For every overlay power $q \in [0, P)$, the split rate triple $R^{\mathrm{split}}(q)$ in~\eqref{eq:split-rate} lies in $\cCLF(3, P, N)$ and achieves equality in~\eqref{eq:split-converse} at slope $\lambda(q) = \lambda_L(B_q, G_q)$.
+  \item The slope function $q \mapsto \lambda_L(B_q, G_q)$ is continuous on $[0, P)$ with $\lim_{q \uparrow P} \lambda_L(B_q, G_q) = 0$.
+  \item Consequently, for \emph{every} slope $\lambda \in [0, \lambda_U(B, G)]$, there exists $R \in \cCLF(3, P, N)$ satisfying
+  \begin{equation}\label{eq:continuum-opt}
+    R_1 + \lambda(R_2 + R_3) \;=\; \sup_{R' \in \cCFB(3, P, N)} \bigl(R'_1 + \lambda(R'_2 + R'_3)\bigr).
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{IEEEproof}
+\emph{Part (1):} At $q = 0$, $R^{\mathrm{split}}(0) = R^*(B, G) \in \cCLF(3, P, N)$ by Theorem~\ref{thm:corner}. Fix $q \in (0, P)$ and any $\varepsilon > 0$. Choose interior parameters $(B', G') \in (1, B_q) \times (1, G_q)$ and $q' \in (0, q)$ close enough to $(B_q, G_q, q)$ that the target rates
+\[
+  R'_1 \;=\; \frac{1}{2}\log_2\!\left(1 + \frac{q'}{N}\right) + \log_2 B' - \delta_1, \qquad
+  R'_2 \;=\; R'_3 \;=\; \frac{1}{2}\log_2 G' - \delta_2
+\]
+(choosing positive auxiliary rate $R_{\mathrm{aux}} = \frac{1}{2}\log_2(1 + q'/N) - \delta_{\mathrm{aux}} > 0$ and base rate $R_{1,\mathrm{base}} = R'_1 - R_{\mathrm{aux}} \in (0, \log_2 B')$) lie within $\varepsilon$ of $R^{\mathrm{split}}(q)$, while leaving strictly positive per-use power slacks
+\[
+  \sigma_1 \;:=\; P - \bigl((N + q')p_1(B', G') + q'\bigr) \;>\; 0, \qquad
+  \sigma_2 \;:=\; P - (N + q')p_2(B', G') \;>\; 0.
+\]
+Choose a midpoint base rate $\widetilde R_{1,\mathrm{base}} \in (R_{1,\mathrm{base}}, \log_2 B')$. For blocklength $n$, set $A_n := \max(1, \lfloor 2^{n R_{\mathrm{aux}}} \rfloor)$ (growing exponentially in $n$), $M_j(n) := \max(1, \lfloor 2^{n R'_j} \rfloor)$, and $M_{1,\mathrm{base}}(n) := \lceil M_1(n) / A_n \rceil$; then $M_{1,\mathrm{base}}(n) \le \lfloor 2^{n \widetilde R_{1,\mathrm{base}}} \rfloor$ for all sufficiently large $n$ (allowing Lemma~\ref{lem:four-mode}(3) at rate $\widetilde R_{1,\mathrm{base}}$), while $A_n M_{1,\mathrm{base}}(n) / M_1(n) \le 1 + A_n / M_1(n) \to 1$. Taking $\eta_j := \frac{1}{2}\sigma_j n$ in Lemma~\ref{lem:split-derand}, we have $\Var(F_j(V))/(A_n \eta_j^2) = O(1 / A_n) \to 0$ exponentially fast in $n$, while $\EE[P_{e,1}] \to 0$ by Lemma~\ref{lem:four-mode}(3) (at effective noise $N + q'$) and $\EE[P_{e,2}] \to 0$ by~\eqref{eq:llr-err} (taking $\tau_n$ midway between $R_{\mathrm{aux}}\ln 2$ and $\frac{1}{2}\ln(1 + q'/N)$). By Lemma~\ref{lem:split-derand}(3), for all sufficiently large $n$ there exists a deterministic linear-feedback codebook whose truncated version on $[M_1(n)] \times [M_2(n)] \times [M_3(n)]$ satisfies all three power budgets $\le n P$ (absorbing both $C_{\mathrm{tr}}/n$ and the $1 + o(1)$ truncation factor inside the $\frac{1}{2}\sigma_j$ slack) and has vanishing average joint error. Thus $R' \in \mathcal{C}_{\mathrm{LF}}(3, P, N)$; letting $\varepsilon \downarrow 0$ yields $R^{\mathrm{split}}(q) \in \cCLF(3, P, N)$. Optimality at $\lambda(q)$ follows immediately from Theorem~\ref{thm:converse}(2).
+
+\emph{Part (2):} Extend the power map $\Phi(B, G) = (p_1(B, G), p_2(B, G))$ continuously to $[1, \infty)^2$: note $p_1(1, G) = 0$ with $p_2(1, G) = \frac{(G^2-1)(G+1)}{4G}$ (strictly increasing in $G \ge 1$), while $p_2(B, 1) = 0$ with $p_1(B, 1) = B^2 - 1$ (strictly increasing in $B \ge 1$). On any compact rectangle $K_M := [1, M]^2$, $\Phi$ is continuous and injective: it is bijective on $(1, M]^2$ by Proposition~\ref{prop:algebra}(3) (where $p_1 > 0, p_2 > 0$), injective on $\{1\} \times [1, M]$ (where $p_1 = 0$), and injective on $(1, M] \times \{1\}$ (where $p_1 > 0, p_2 = 0$), and these three regions have pairwise disjoint images. Because a continuous bijection from a compact Hausdorff space onto its image is a homeomorphism, $\Phi^{-1}$ is continuous on $\Phi(K_M)$. For $q \in [0, P]$, the targets $(\frac{P-q}{N+q}, \frac{P}{N+q})$ stay bounded inside $[0, P/N]^2$; since $p_1(B, G) \ge B^2 - 1$ and $p_2(B, G) \ge \frac{G^2 - 1}{4}$, the preimages $(B_q, G_q)$ remain inside a fixed compact rectangle $K_M$ (for instance $M = 1 + 4P/N$). Therefore $q \mapsto (B_q, G_q)$ is continuous on $[0, P]$, with limit $(B_P, G_P) = (1, G_\infty)$ where $G_\infty > 1$ solves $\frac{(G_\infty^2 - 1)(G_\infty + 1)}{4 G_\infty} = \frac{P}{N + P}$. Checking~\eqref{eq:rayL} at $B = 1$ and $G = G_\infty > 1$, we have $y^L_1 = 2(G_\infty + 1)^2 > 0$ while $y^L_{12} = y^L_{13} = y^L_{23} = y^L_{123} = 0$, so $w_1(y^L) > 0$ and $w_2(y^L) = 0$, giving $\lambda_L(1, G_\infty) = 0$. Hence $q \mapsto \lambda_L(B_q, G_q)$ is continuous on $[0, P]$ with $\lambda_L(B_0, G_0) = \lambda_L(B, G)$ and $\lambda_L(B_P, G_P) = 0$.
+
+\emph{Part (3):} For $\lambda \in [\lambda_L(B, G), \lambda_U(B, G)]$, take $R = R^*(B, G)$ (Theorem~\ref{thm:corner}). For $\lambda \in (0, \lambda_L(B, G))$, Part~(2) and the intermediate value theorem yield $q \in (0, P)$ with $\lambda_L(B_q, G_q) = \lambda$, and Part~(1) provides $R = R^{\mathrm{split}}(q) \in \cCLF(3, P, N)$ attaining~\eqref{eq:continuum-opt}. Finally, at $\lambda = 0$, passing to the limit $q \uparrow P$ along the continuous curve $R^{\mathrm{split}}(q) \in \cCLF(3, P, N)$ yields $R^{\mathrm{split}}(P) = (\frac{1}{2}\log_2(1 + P/N), \frac{1}{2}\log_2 G_\infty, \frac{1}{2}\log_2 G_\infty) \in \cCLF(3, P, N)$ (since $\cCLF(3, P, N)$ is closed), and passing $q \uparrow P$ in~\eqref{eq:split-converse} yields $R'_1 \le \frac{1}{2}\log_2(1 + P/N)$ for every $R' \in \cCFB(3, P, N)$, proving~\eqref{eq:continuum-opt} at $\lambda = 0$.
+\end{IEEEproof}
+
+\section{Numerical Illustrations and Remaining Open Gap}\label{sec:discussion}
+
+Theorem~\ref{thm:continuum} establishes exact linear-feedback optimality across the entire slope interval $\lambda \in [0, \lambda_U(P/N)]$ at every positive SNR $P/N > 0$. By permuting the three symmetric users, the same conclusion holds along all three non-symmetric axes $(1, \lambda, \lambda)$, $(\lambda, 1, \lambda)$, and $(\lambda, \lambda, 1)$ for $\lambda \in [0, \lambda_U(P/N)]$. Together with Sula, Gastpar, and Kramer's optimality of Kramer's scheme at the symmetric sum-rate point $\lambda = 1$~\cite{Sula20}, the only remaining uncovered directions in the range $\lambda \in [0, 1]$ of the symmetric slice $(1, \lambda, \lambda)$ are those in the open interval $(\lambda_U(P/N), 1)$; the two-dominant-user regime $\lambda > 1$ as well as fully asymmetric weights $(w_1, w_2, w_3)$ remain open.
+
+\begin{remark}[Numerical Illustrations Across SNR — Not Formally Verified in Lean~4]\label{rem:numerics}
+To illustrate the quantitative extent of the optimal continuum $[0, \lambda_U(P/N)]$ across SNRs, Table~\ref{tab:snr} displays floating-point evaluations of the equal-power corner rates $R^*_1, R^*_2 = R^*_3$ (in bits per real channel use) and the closed-form slope endpoints $\lambda_L, \lambda_U$ from Proposition~\ref{prop:algebra} at seven representative values of $P/N$. On the equal-power curve, the branch switch $F_2(B, G) = 0$ in~\eqref{eq:rayU} occurs at $P/N \approx 0.71995$. Across $P/N \ge 1$, $\lambda_U$ remains strictly below $1$ yet remarkably close to $1$ (dipping to roughly $0.9615$ near $P/N \approx 7.48$ before climbing back toward $1$ at high SNR). These floating-point figures are provided solely for numerical illustration and are not formally verified in Lean~4.
+\end{remark}
+
+\begin{table}[!t]
+\centering
+\caption{Illustrative Equal-Power Four-Mode Corner Rates and Optimal Slope Endpoints (Floating-Point Values; Not Formally Verified in Lean~4)}
+\label{tab:snr}
+\begin{tabular}{rcccc}
+\toprule
+$P/N$ & $R^*_1$ (bits) & $R^*_2 = R^*_3$ (bits) & $\lambda_L$ & $\lambda_U$ \\
+\midrule
+$0.01$ & $0.007177$ & $0.007177$ & $0.005012$ & $0.005088$ \\
+$0.10$ & $0.068458$ & $0.068312$ & $0.050850$ & $0.058989$ \\
+$0.30$ & $0.184014$ & $0.181467$ & $0.150745$ & $0.235680$ \\
+$1.00$ & $0.441279$ & $0.414937$ & $0.395221$ & $0.975922$ \\
+$10.00$ & $1.169901$ & $0.946733$ & $0.798188$ & $0.961665$ \\
+$100.00$ & $1.974499$ & $1.423191$ & $0.923743$ & $0.969996$ \\
+$1000.00$ & $2.794437$ & $1.865509$ & $0.966056$ & $0.980183$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Unequal Power Triples]\label{rem:unequal}
+Although our operational model~\eqref{eq:power} and Theorems~\ref{thm:converse}--\ref{thm:continuum} are stated for the symmetric power constraint $P_1 = P_2 = P_3 = P$, Proposition~\ref{prop:algebra} holds on the entire quadrant $(B, G) \in (1, \infty)^2$ with bijective power map $(B, G) \mapsto (p_1, p_2) \in (0, \infty)^2$. The same genie-aided converse and paired-use achievability arguments extend directly to unequal power triples $(P_1, P_2, P_2)$ (not formally verified in Lean~4, where the operational channel model uses a single common power parameter $P$).
+\end{remark}
+
+\begin{remark}[Formal Verification in Lean~4]\label{rem:lean}
+Proposition~\ref{prop:algebra}, Lemmas~\ref{lem:tangent-converse}--\ref{lem:split-derand}, and Theorems~\ref{thm:converse}--\ref{thm:continuum} (including the exact four-mode rational covariance and tight cuts, both piecewise KKT rays, strict slope ordering $\lambda_L < \lambda_U$, the power-map bijection and equal-power curve, the operational genie-aided cut-set converse, paired-use linear-feedback achievability for all blocklengths, derandomized Gaussian overlay rate-splitting, additive Gaussian LLR decoding, exact first-user message truncation, continuity down to $\lambda = 0$, and the all-SNR continuum theorem) have been fully formalized and kernel-verified in Lean~4 using only standard axioms. The formalization is publicly archived at \url{https://github.com/gokhanmergen/agentic-information-theory}.
+\end{remark}
+
+\section*{Acknowledgment}
+
+This work was carried out by AI agents under human direction. The main results were validated by machine-checked Lean~4 proofs and were cross-checked by independent AI referee agents; no separate human peer review was performed. The research of G\"okhan Mergen was conducted in his personal capacity and outside the scope of his employment with Alphabet Inc. The views expressed are his own and do not necessarily reflect those of his employer.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

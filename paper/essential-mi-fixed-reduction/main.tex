@@ -1,0 +1,389 @@
+\documentclass[12pt,draftclsnofoot,onecolumn,journal]{IEEEtran}
+\usepackage{newtxtext}
+
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{mathtools}
+\usepackage{bm}
+\usepackage{booktabs}
+\usepackage{cite}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
+\hypersetup{
+  pdftitle={Sharp Large-Alphabet Mutual-Information Loss for Fixed-Size Quantizer Reductions},
+  pdfauthor={G\"okhan Mergen},
+  pdfsubject={Information Theory Preprint},
+  pdfkeywords={Alphabet reduction, essential mutual information, information-distilling quantizers, Kullback--Leibler divergence, Laplace transform}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+
+\newcommand{\calC}{\mathcal{C}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\Unif}{\mathrm{Unif}}
+\setlength{\emergencystretch}{2em}
+
+\title{Sharp Large-Alphabet Mutual-Information Loss for Fixed-Size Quantizer Reductions}
+
+\author{G\"okhan Mergen%
+\thanks{G\"okhan Mergen (e-mail: \href{mailto:gokhanmergen@gmail.com}{gokhanmergen@gmail.com}).
+Prepared with the assistance of AI research agents; the main results are validated by Lean~4
+proofs and cross-checked by independent agents.
+Companion page: \url{https://www.gokhanmergen.com/agentic-information-theory/papers/essential-mi-fixed-reduction.html};
+source and verification artifacts: \url{https://github.com/gokhanmergen/agentic-information-theory}.}\\[0.6ex]{\normalsize\upshape December~6, 2026} % PAPER-DATE
+}
+
+\markboth{Sharp Mutual-Information Loss for Fixed-Size Alphabet Reductions}{Sharp Mutual-Information Loss for Fixed-Size Alphabet Reductions}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\begin{abstract}
+When an $N$-letter observation variable is deterministically quantized to $M < N$ cells, how large a fraction of its mutual information with an $M$-letter target variable can always be preserved? Posed by Abu-Mostafa in 1987 and studied in the context of information-distilling quantizers, this worst-case retention ratio $a(N, M)$ is bounded from below by $(M-1)/N$, which for a fixed alphabet reduction $M = N - r$ yields a relative mutual-information loss of at most $(r+1)/N$. We determine the exact large-alphabet constant for every fixed integer $r \ge 1$, proving that $\lim_{N\to\infty} N(1 - a(N, N-r)) = c_r := r(r+1)\ln(1 + 1/r)$, with $c_1 = 2\ln 2$ for a single merge. For the upper bound on relative loss, we prove uniformly over all finite target alphabet sizes $L \ge 1$ and all $N \ge r+1$ that a single-cell merge of $r+1$ observation letters loses at most $(c_r + C_r N^{-1/3})/N$ of the total mutual information. The proof combines a Laplace-transform averaging inequality for the Kullback--Leibler kernel with a clipped-dual absorption inequality and geometric mass binning. For the matching lower bound, an explicit family with a uniform observation marginal and $N-r$ target letters loses at least $c_r/(N + r((2r+1)^2 - 1))$ under every $(N-r)$-cell quantizer, showing that uniform marginals and single-cell merges are both asymptotically extremal.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Alphabet reduction, essential mutual information, information-distilling quantizers, Kullback--Leibler divergence, Laplace transform.
+\end{IEEEkeywords}
+
+\section{Introduction}\label{sec:intro}
+
+\IEEEPARstart{A}{fundamental} problem in discrete information processing is to compress an $N$-ary observation variable $S$ into $M < N$ cells via a deterministic quantizer $f : \{1,\dots,N\} \to \{1,\dots,M\}$ while preserving as much mutual information $I(f(S); C)$~\cite{CoverThomas06} as possible with a latent target variable $C$. Abu-Mostafa~\cite{AbuMostafa87} introduced the worst-case retention ratio
+\begin{equation}\label{eq:aNM-def}
+  a(N, M) \;:=\; \inf_{\substack{P_{S,C}\text{ on }[N]\times[M]\\ I(S; C) > 0}} \;\max_{f : [N] \to [M]} \frac{I(f(S); C)}{I(S; C)},
+\end{equation}
+and asked for sharp bounds on $a(N, M)$ (establishing $a(3, 2) < 1$). The same worst-case quantization problem arises in information-distilling quantizers~\cite{BhattNazerOrdentlichPolyanskiy21}, channel-output quantization~\cite{KurkoskiYagi14}, and channel-degrading alphabet reduction~\cite{KartowskyTal19}.
+
+\subsection{Prior Art and Main Contributions}
+
+To position our results quantitatively against existing benchmarks (summarized in Table~\ref{tab:compare}):
+\begin{itemize}
+  \item \emph{Strongest prior universal bound:} Bhatt, Nazer, Ordentlich, and Polyanskiy~\cite[Prop.~1]{BhattNazerOrdentlichPolyanskiy21} proved that retaining the $M-1$ observation letters with the largest individual mutual-information contributions and merging the remaining $N-M+1$ letters guarantees $a(N, M) \ge (M-1)/N$ uniformly over all finite target alphabets. In the fixed-reduction regime $M = N - r$ ($r \ge 1$ fixed, $N \to \infty$), this gives
+  \begin{equation}\label{eq:bnop-bound}
+    N\bigl(1 - a(N, N - r)\bigr) \;\le\; r + 1.
+  \end{equation}
+  Meanwhile, Kartowsky and Tal~\cite{KartowskyTal19} proved optimal power-law bounds for greedy-merge degrading in terms of \emph{absolute} mutual-information loss at fixed target alphabet size $|\calC|$, whereas~\eqref{eq:aNM-def} asks for \emph{relative} loss uniformly over arbitrary $I(S; C) > 0$.
+  \item \emph{Specific technical barrier:} Simply discarding $r+1$ letters bounds the loss of merging them by the sum of their individual contributions, giving constant $r+1$ in~\eqref{eq:bnop-bound} because it ignores the information retained by the pooled cell. Conversely, quadratic / $\chi^2$ weak-dependence heuristics predict loss constant $r$ (corresponding to the linear benchmark $(M-1)/(N-1)$), which fails because worst-case joint laws place zero transition probabilities on distinct target letters, where the KL kernel $x\ln(x/a) - x + a$ has unbounded log-likelihood ratios (infinite slope at $x = 0$).
+  \item \emph{New analytical ingredients:} We resolve the exact leading constant for every fixed $r \ge 1$ by introducing two complementary inequalities for the KL Bregman kernel $B(x, a) := x\ln(x/a) - x + a$: (i) a \emph{Laplace-transform averaging inequality} (Lemma~\ref{lem:laplace}) exploiting complete monotonicity of the second derivative $1/u$ of $u\ln u$, which yields the sharp constant $c_r := r(r+1)\ln(1 + 1/r)$ among comparable-mass observation letters; and (ii) a \emph{clipped-dual KL absorption inequality} (Lemma~\ref{lem:absorption}) bounding the loss of absorbing $r$ light letters into one heavy letter with a fixed slack $\eta_r := (c_r - r)/(r+1) \in (0, 1)$, paired with geometric mass binning.
+  \item \emph{Sharpness and main theorems:} For every fixed integer $r \ge 1$, define
+  \begin{equation}\label{eq:cr-def}
+    c_r \;:=\; r(r + 1)\ln\!\left(1 + \frac{1}{r}\right), \qquad r \;<\; c_r \;<\; r + 1.
+  \end{equation}
+  We prove (Theorem~\ref{thm:upper}) that uniformly over \emph{all} finite target alphabet sizes $L \ge 1$ and all $N \ge r + 1$, there exists a surjective single-merge quantizer (one cell of size $r+1$ and $N-r-1$ singletons) with relative loss at most $(c_r + C_r N^{-1/3})/N$. Conversely (Theorem~\ref{thm:lower}), for every $N > r + r(2r+1)$, we construct an explicit joint law on $[N]\times[N-r]$ with a \emph{uniform} observation marginal $P_S = \Unif([N])$ whose relative loss under every $(N-r)$-cell quantizer is at least $c_r / \bigl(N + r((2r+1)^2 - 1)\bigr)$. Together (Theorem~\ref{thm:limit}), both $a(N, N-r)$ and its uniform-marginal restriction $a_{\mathrm{unif}}(N, N-r)$ satisfy
+  \begin{equation}\label{eq:main-limit}
+    \lim_{N\to\infty} N\bigl(1 - a(N, N - r)\bigr) \;=\; \lim_{N\to\infty} N\bigl(1 - a_{\mathrm{unif}}(N, N - r)\bigr) \;=\; c_r.
+  \end{equation}
+  Since $c_r > r$, it follows immediately (Corollary~\ref{cor:linear}) that $a(N, N-r) < (N - r - 1)/(N - 1)$ strictly for all sufficiently large $N$ at every fixed $r \ge 1$.
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Scaled Relative Mutual-Information Loss $N(1 - a(N, N-r))$ for Fixed Reduction $r \ge 1$}
+\label{tab:compare}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Result / Benchmark & Scaled Loss $N(1 - a(N, N-r))$ & Scope & Reference \\
+\midrule
+Singleton retention $(M-1)/N$ & $\le r + 1$ & All $N > r$, all $L \ge 1$ & Bhatt \emph{et al.}~\cite[Prop.~1]{BhattNazerOrdentlichPolyanskiy21} \\
+Linear benchmark $(M-1)/(N-1)$ & $r + O_r(N^{-1})$ & Violated ($c_r > r$) & Corollary~\ref{cor:linear} \\
+Exact asymptotic constant & $c_r = r(r+1)\ln(1 + 1/r)$ & Sharp for $a, a_{\mathrm{unif}}$ & \textbf{Theorems~\ref{thm:upper}--\ref{thm:limit}} \\
+Single-merge case ($r = 1$) & $c_1 = 2\ln 2 \approx 1.3863 < 2$ & Single merge, $O(N^{-1/3})$ & \textbf{Theorems~\ref{thm:upper}--\ref{thm:limit}} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Organization}
+
+Section~\ref{sec:prelim} sets notation and expresses quantizer mutual-information loss via the KL Bregman kernel. Section~\ref{sec:upper} proves the Laplace-transform averaging inequality, the clipped-dual absorption lemma, the geometric binning bound, and the universal $O_r(N^{-1/3})$ single-merge upper bound (Theorem~\ref{thm:upper}). Section~\ref{sec:lower} constructs the matching uniform-marginal witness and proves Theorem~\ref{thm:lower}, Theorem~\ref{thm:limit}, and Corollary~\ref{cor:linear}. Section~\ref{sec:discussion} concludes with remarks and open problems.
+
+\section{Preliminaries and Quantizer Loss Decomposition}\label{sec:prelim}
+
+Write $[N] := \{1, \dots, N\}$. For a finite joint distribution $P$ on $[N] \times [L]$ with observation marginal $p_i := P_S(i)$, target marginal $q_c := P_C(c)$, and mutual information $I(P) := I(S; C)$ (in bits, or $I_{\mathrm{nat}}(P) := (\ln 2)\,I(P)$ in nats), a deterministic quantizer $f : [N] \to [M]$ induces the pushed-forward joint law $P_f$ of $(f(S), C)$ with mutual information $I(P_f) = I(f(S); C)$. Since mutual-information ratios are invariant to the logarithm base, we work in natural logarithms throughout internal loss calculations and write $\ln$ for the natural logarithm.
+
+For integers $N \ge 1$ and $M \ge 1$, the optimal $M$-cell retention ratio of a joint distribution $P$ on $[N] \times [L]$ with $I(P) > 0$ is $\rho^*(P; M) := \max_{f : [N] \to [M]} I(P_f)/I(P)$, and the uniform-marginal worst-case retention ratio is
+\begin{equation}\label{eq:aunif-def}
+  a_{\mathrm{unif}}(N, M) \;:=\; \inf_{\substack{P\text{ on }[N]\times[M]\\ P_S = \Unif([N]),\; I(P) > 0}} \rho^*(P; M),
+\end{equation}
+so that $a(N, M) \le a_{\mathrm{unif}}(N, M)$ for all $N, M \ge 1$.
+
+Define the scalar KL Bregman kernel for $x \ge 0$ and $a > 0$ by
+\begin{equation}\label{eq:bregman}
+  B(x, a) \;:=\; x\ln\frac{x}{a} - x + a \;\ge\; 0 \qquad (0\ln 0 := 0),
+\end{equation}
+with $B(0, 0) := 0$, and its normalized form $\phi(x) := B(x, 1) = x\ln x - x + 1 \ge 0$ (note $B(x, a) = a\,\phi(x/a)$ for $a > 0$). When $P$ has strictly positive marginals $p_i > 0$ and $q_c > 0$, each letter $i \in [N]$ has posterior distribution $q_i(c) := P(i, c)/p_i$ and individual mutual-information contribution
+\begin{equation}\label{eq:Ji}
+  J_i \;:=\; \sum_{c=1}^L B\bigl(P(i, c),\, p_i q_c\bigr) \;=\; p_i \sum_{c=1}^L B\bigl(q_i(c),\, q_c\bigr),
+\end{equation}
+so that $I_{\mathrm{nat}}(P) = \sum_{i=1}^N J_i$. Similarly, any nonempty subset $U \subseteq [N]$ with mass $p_U := \sum_{i \in U} p_i > 0$ has pooled contribution $J_U := \sum_{c=1}^L B\bigl(\sum_{i \in U} P(i, c),\, p_U q_c\bigr)$.
+
+For any nonnegative weights $(w_i)_{i \in U}$ with $W := \sum_{i \in U} w_i > 0$, nonnegative values $(x_i)_{i \in U}$ with weighted mean $\bar{x} := \frac{1}{W}\sum_{i \in U} w_i x_i$, and any reference $a > 0$, the KL Bregman centroid identity reads
+\begin{equation}\label{eq:centroid}
+  \sum_{i \in U} w_i\,B(x_i, a) \;=\; W\,B(\bar{x}, a) + \Delta\bigl((w_i)_{i \in U},\, (x_i)_{i \in U}\bigr),
+\end{equation}
+where the weighted Jensen gap
+\begin{equation}\label{eq:delta-gap}
+  \Delta\bigl((w_i)_{i \in U},\, (x_i)_{i \in U}\bigr) \;:=\; \sum_{i \in U} w_i\,x_i\ln x_i - W\,\bar{x}\ln\bar{x} \;\ge\; 0
+\end{equation}
+is independent of $a$. Summing~\eqref{eq:centroid} over the cells $U_u := f^{-1}(u)$ of any quantizer $f : [N] \to [M]$ and over columns $c \in [L]$ (restricting each cell sum to letters with $p_i > 0$, and setting $q_i(c) := P(i, c)/p_i$ for $p_i > 0$) expresses the exact mutual-information loss in nats as
+\begin{equation}\label{eq:loss-decomp}
+  I_{\mathrm{nat}}(P) - I_{\mathrm{nat}}(P_f)
+  \;=\; \sum_{u=1}^M \sum_{c=1}^L \Delta\bigl((p_i)_{i \in U_u, p_i > 0},\; (q_i(c))_{i \in U_u, p_i > 0}\bigr).
+\end{equation}
+In particular, for a \emph{single-merge quantizer} $f : [N] \to [N-r]$ that maps a subset $U \subseteq [N]$ of size $|U| = r+1$ to one cell and maps the remaining $N-r-1$ letters bijectively to singleton cells, all singleton cells contribute zero, so the total loss in nats equals the \emph{single-merge loss}
+\begin{equation}\label{eq:single-merge-loss}
+  L(U) \;:=\; \sum_{c=1}^L \Delta\bigl((p_i)_{i \in U, p_i > 0},\, (q_i(c))_{i \in U, p_i > 0}\bigr) \;=\; \sum_{i \in U} J_i - J_U,
+\end{equation}
+where the second equality holds whenever all marginals $p_i$ and $q_c$ are strictly positive. Finally, note that for every integer $r \ge 1$, the constant $c_r = r(r+1)\ln(1 + 1/r)$ obeys $r < c_r < r + 1$: indeed, $\frac{1}{r+1} < \ln(1 + \frac{1}{r}) < \frac{1}{r}$ (from $\ln(1 + x) < x$ for $x > 0$ applied to $x = 1/r$ and $-\ln(1 - y) > y$ at $y = 1/(r+1)$) multiplies by $r(r+1)$ to give $r < c_r < r+1$.
+
+\section{Universal Single-Merge Upper Bound}\label{sec:upper}
+
+We establish the universal $O_r(N^{-1/3})$ upper bound on relative loss in four steps: (1) the Laplace-transform averaging inequality for i.i.d.\ draws, (2) the clipped-dual KL absorption inequality, (3) geometric mass binning of strictly positive laws, and (4) zero-mass perturbation and rate optimization.
+
+\subsection{Laplace-Transform Averaging and Comparable-Mass Letters}
+
+\begin{lemma}[Scalar Mixing and Laplace Averaging Inequalities]\label{lem:laplace}
+The following inequalities hold:
+\begin{enumerate}
+  \item For all $u \in [0, 1]$ and $x \ge 0$,
+  \begin{equation}\label{eq:phi-mixing}
+    \phi\bigl(1 + u(x - 1)\bigr) \;\ge\; \phi(1 - u)\,\phi(x).
+  \end{equation}
+  \item For every finite index set $\mathcal{I}$, nonnegative weights $(w_i)_{i \in \mathcal{I}}$ with $\sum_i w_i = 1$, nonnegative values $(X_i)_{i \in \mathcal{I}}$ with mean $\sum_i w_i X_i = 1$, and integer $k \ge 1$, letting $W_k(s) := \prod_{j=1}^k w_{s_j}$ for $s \in \mathcal{I}^k$,
+  \begin{equation}\label{eq:laplace-avg}
+    k \sum_{i \in \mathcal{I}} w_i\,B(X_i + k - 1,\, k) \;\le\; \sum_{s \in \mathcal{I}^k} W_k(s)\,B\!\left(\sum_{j=1}^k X_{s_j},\; k\right).
+  \end{equation}
+  \item Consequently, for any $a > 0$, nonnegative $(X_i)$ with $\sum_i w_i X_i = a$, and integer $r \ge 1$,
+  \begin{equation}\label{eq:iid-jensen}
+    \sum_{s \in \mathcal{I}^{r+1}} W_{r+1}(s)\!\left(\sum_{j=1}^{r+1} B(X_{s_j}, a) - B\!\left(\sum_{j=1}^{r+1} X_{s_j},\, (r+1)a\right)\right)
+    \;\le\; c_r \sum_{i \in \mathcal{I}} w_i\,B(X_i, a).
+  \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{IEEEproof}
+\emph{Part (1):} If $u = 0$ or $u = 1$,~\eqref{eq:phi-mixing} is $0 \ge 0$ or $\phi(x) \ge \phi(x)$. Fix $u \in (0, 1)$ and set $c := \phi(1 - u)$. Observe that $0 < c < u^2$: indeed, $c(u) = (1-u)\ln(1-u) + u$ is strictly positive on $(0, 1)$ (as $c(0) = 0$ and $c'(u) = -\ln(1-u) > 0$), while $g(u) := u^2 - c(u)$ satisfies $g(0) = \lim_{u \to 1^-} g(u) = 0$, $g'(u) = 2u + \ln(1 - u)$, and $g''(u) = 2 - \frac{1}{1-u}$, so $g'(u)$ increases from $0$ to $1 - \ln 2 > 0$ on $[0, 1/2]$ and decreases strictly on $[1/2, 1)$ to $-\infty$, whence $g$ is strictly positive on $(0, 1)$. Now set $f(x) := \phi(1 + u(x-1)) - c\,\phi(x)$ on $[0, \infty)$. Then $f(0) = \phi(1-u) - c\cdot 1 = 0$, $f(1) = 0$, $f'(1) = 0$, and for $x > 0$,
+\[
+  f''(x) \;=\; \frac{u^2}{1 + u(x-1)} - \frac{c}{x} \;=\; \frac{(u^2 - cu)\,x - c(1-u)}{x\bigl(1 + u(x-1)\bigr)}.
+\]
+Since $u^2 > c > cu$, $f''(x)$ changes sign once from negative to positive at $p := \frac{c(1-u)}{u^2 - cu} \in (0, 1)$ (as $p < 1 \iff c(1-u) < u^2 - cu \iff c < u^2$). Thus $f$ is strictly convex on $[p, \infty)$ with minimum $f(1) = 0$, so $f(x) \ge 0$ for all $x \ge p$, and in particular $f(p) \ge 0$. On $[0, p]$, $f$ is concave with $f(0) = 0$ and $f(p) \ge 0$, hence $f(x) \ge 0$ for all $x \in [0, p]$ as well.
+
+\emph{Part (2):} For any $x \ge 0$ and $a > 0$, let $h(t) := \frac{e^{-tx} - e^{-ta}}{t}$ for $t > 0$. Differentiating yields the exact identity
+\[
+  \frac{e^{-tx} - e^{-ta} + t e^{-ta}(x - a)}{t^2} \;=\; -h'(t) + x\,\frac{e^{-ta} - e^{-tx}}{t}.
+\]
+Integrating over $[\varepsilon, R]$ ($0 < \varepsilon < R$) gives $h(\varepsilon) - h(R) + x\int_\varepsilon^R \frac{e^{-ta} - e^{-tx}}{t}\,dt$. Passing to $\varepsilon \downarrow 0, R \to \infty$ (where $h(\varepsilon) \to a - x$, $h(R) \to 0$, and Frullani's integral yields $x\ln(x/a)$ for $x > 0$ and $0$ for $x = 0$) proves
+\[
+  \lim_{\varepsilon \downarrow 0,\; R \to \infty} \int_{\varepsilon}^{R} \frac{e^{-tx} - e^{-ta} + t e^{-ta}(x - a)}{t^2}\,dt \;=\; B(x, a).
+\]
+Writing $V(t) := \sum_i w_i e^{-t X_i}$, averaging the compact integral over $s \in \mathcal{I}^k$ (whose coordinate sum has mean $k$ and Laplace transform $V(t)^k$) gives
+\[
+  \lim_{\varepsilon \downarrow 0,\; R \to \infty} \int_{\varepsilon}^{R} \frac{V(t)^k - e^{-kt}}{t^2}\,dt \;=\; \sum_{s \in \mathcal{I}^k} W_k(s)\,B\!\left(\sum_{j=1}^k X_{s_j},\; k\right).
+\]
+By Jensen's inequality for $x \mapsto e^{-tx}$, $V(t) \ge e^{-t}$ for all $t > 0$, so $V(t)^k - e^{-kt} = (V(t) - e^{-t})\sum_{m=0}^{k-1} V(t)^m e^{-(k-1-m)t} \ge k(V(t) - e^{-t}) e^{-(k-1)t} = k\bigl(\sum_i w_i e^{-t(X_i + k - 1)} - e^{-kt}\bigr)$. Integrating over $[\varepsilon, R]$ and passing to $\varepsilon \downarrow 0, R \to \infty$ gives~\eqref{eq:laplace-avg}.
+
+\emph{Part (3):} By homogeneity $B(\lambda x, \lambda a) = \lambda B(x, a)$, reduce to $a = 1$ and set $k = r+1$. Applying Part~(1) at $u = 1/k$ gives $B(X_i + k - 1, k) = k\,\phi(1 + \frac{1}{k}(X_i - 1)) \ge k\,\phi(1 - \frac{1}{k})\,\phi(X_i)$. Combining with Part~(2) yields
+\[
+  \sum_{s \in \mathcal{I}^k} W_k(s)\,B\!\left(\sum_{j=1}^k X_{s_j},\; k\right) \;\ge\; k^2 \phi\!\left(1 - \frac{1}{k}\right) \sum_{i \in \mathcal{I}} w_i\,\phi(X_i).
+\]
+Subtracting this from $\sum_{s \in \mathcal{I}^k} W_k(s)\sum_{j=1}^k B(X_{s_j}, 1) = k \sum_i w_i\,\phi(X_i)$ gives the prefactor $k - k^2\phi(1 - 1/k) = k(k-1)\ln\frac{k}{k-1} = r(r+1)\ln(1 + \frac{1}{r}) = c_r$.
+\end{IEEEproof}
+
+Sampling $k = r+1$ indices uniformly from a subset $U \subseteq [N]$ of size $|U| \ge k$ with strictly positive comparable masses $0 < p_{\min} \le p_i \le p_{\max}$ (for a strictly positive law $P$) and conditioning on distinct draws—whose probability is $\Psi(|U|, k) := \frac{|U|(|U|-1)\cdots(|U|-k+1)}{|U|^k} \ge 1 - \frac{k(k-1)}{2|U|}$—immediately yields the comparable-mass bound: whenever $\Psi(|U|, r+1) > 0$, there exists an $(r+1)$-element subset $S \subseteq U$ with
+\begin{equation}\label{eq:comparable-bound}
+  L(S) \;\le\; \frac{c_r\,(p_{\max}/p_{\min})}{|U|\,\Psi(|U|, r+1)} \sum_{i \in U} J_i.
+\end{equation}
+Indeed, for each column $c \in [L]$ with local unweighted mean $\bar{q}_U(c) := \frac{1}{|U|}\sum_{i \in U} q_i(c) > 0$, the weighted centroid gap $\Delta((p_i)_{i \in S}, (q_i(c))_{i \in S})$ is at most $p_{\max}$ times the unweighted gap, while by~\eqref{eq:centroid}, $\sum_{i \in U} B(q_i(c), \bar{q}_U(c)) \le \sum_{i \in U} B(q_i(c), q_c) \le p_{\min}^{-1}\sum_{i \in U} p_i B(q_i(c), q_c)$. Averaging over i.i.d.\ uniform draws from $U$ via Lemma~\ref{lem:laplace}(3) at $a = \bar{q}_U(c)$ and conditioning on injective $(r+1)$-tuples yields~\eqref{eq:comparable-bound}.
+
+\subsection{Clipped-Dual KL Absorption and Geometric Binning}
+
+\begin{lemma}[Clipped-Dual KL Absorption]\label{lem:absorption}
+For every $\eta > 0$, there exists $\kappa = \kappa(\eta) > 0$ such that for all $a > 0$, $b > 0$ with $b \le \kappa a$, and all $x, y \ge 0$,
+\begin{equation}\label{eq:absorb}
+  B(x + y,\, a + b) \;\ge\; (1 - \eta)\,B(x, a) - \eta\,B(y, b).
+\end{equation}
+Consequently, for any strictly positive joint law $P$ on $[N] \times [L]$, any heavy letter $i_0 \in [N]$, and any nonempty subset $T \subseteq [N] \setminus \{i_0\}$ of size $|T| = r \ge 1$ with $p_T \le \kappa(\eta)\,p_{i_0}$,
+\begin{equation}\label{eq:absorb-merge}
+  L(\{i_0\} \cup T) \;\le\; (1 + \eta) \sum_{j \in T} J_j + \eta\,J_{i_0}.
+\end{equation}
+\end{lemma}
+
+\begin{IEEEproof}
+Choose $H \ge 0$ sufficiently large that $e^{-H} \le \eta/4$ and $\phi(e^{-H}) = 1 - (1+H)e^{-H} \ge 1/2$ (for example, $H = \max\{2, \ln(4/\eta)\}$), and set $D_\eta := 1 + \frac{1}{\eta} e^{H + H/\eta}$ and $\kappa := \frac{\eta}{2 e^H D_\eta} > 0$. Recall the Legendre dual identity $B(u, v) = \sup_{t \in \RR}\bigl[t(u - v) - v F(t)\bigr]$, where $F(t) := e^t - 1 - t \ge 0$, and the exact dual gap identity
+\begin{equation}\label{eq:dual-gap}
+  B(u, v) - \bigl[t(u - v) - v F(t)\bigr] \;=\; B(u, v e^t) \qquad (u \ge 0,\; v > 0,\; t \in \RR).
+\end{equation}
+Set $x_0 := \max(x, a e^{-H})$ and $t := \ln(x_0 / a) \in [-H, \infty)$, so $a e^t = x_0$. Applying~\eqref{eq:dual-gap} to $(x, a)$ gives $B(x, a) - [t(x - a) - a F(t)] = B(x, x_0)$. If $x \ge a e^{-H}$, then $x_0 = x$ and $B(x, x_0) = 0$. If $x < a e^{-H}$, then $x_0 = a e^{-H}$ and $x / x_0 < 1$, so $x\ln(x/x_0) \le 0$ and $-x \le 0$, giving
+\[
+  B(x, x_0) \;\le\; x_0 \;=\; a e^{-H} \;\le\; \frac{\eta}{4}\,a \;\le\; \frac{\eta}{2}\,a\,\phi(e^{-H}) \;\le\; \frac{\eta}{2}\,B(x, a)
+\]
+(using $\phi(e^{-H}) \ge 1/2$ and the fact that $\phi$ is decreasing on $[0, 1]$). Hence in all cases,
+\begin{equation}\label{eq:clipped-dual-lower}
+  t(x - a) - a F(t) \;=\; B(x, a) - B(x, x_0) \;\ge\; \left(1 - \frac{\eta}{2}\right) B(x, a).
+\end{equation}
+
+Next, apply the dual lower bounds $B(x + y, a + b) \ge t(x + y - a - b) - (a + b)F(t)$ and $B(y, b) \ge (-t/\eta)(y - b) - b F(-t/\eta)$. Combining them cancels $t(y - b)$ identically:
+\[
+  B(x + y, a + b) + \eta\,B(y, b) \;\ge\; t(x - a) - a F(t) - b\bigl(F(t) + \eta F(-t/\eta)\bigr).
+\]
+Using the quadratic Taylor envelope $\frac{1}{2}e^{\min(0, z)} z^2 \le F(z) \le \frac{1}{2}e^{\max(0, z)} z^2$ for all $z \in \RR$:
+\begin{itemize}
+  \item For $t \ge 0$, $F(-t/\eta) \le \frac{t^2}{2\eta^2} \le \frac{1}{\eta^2} F(t)$, so $F(t) + \eta F(-t/\eta) \le (1 + \frac{1}{\eta})F(t) \le D_\eta F(t)$. For $-H \le t < 0$, $F(t) \ge \frac{1}{2}e^{-H} t^2$ and $F(-t/\eta) \le \frac{1}{2}e^{H/\eta} t^2/\eta^2$, so $F(t) + \eta F(-t/\eta) \le (1 + \frac{1}{\eta}e^{H + H/\eta})F(t) = D_\eta F(t)$.
+  \item Because $\phi(e^t) = e^t F(-t)$, for $t \ge 0$ we have $F(t) \le \phi(e^t)$ (since $e^t - 1 - t \le t e^t - e^t + 1 \iff (t - 2)e^t + t + 2 \ge 0$, whose derivative $(t-1)e^t + 1 \ge 0$), while for $-H \le t < 0$, $F(t) \le \frac{t^2}{2} \le e^H \cdot e^t \frac{t^2}{2} \le e^H e^t F(-t) = e^H \phi(e^t)$. Thus $a F(t) \le e^H a\phi(e^t) = e^H B(x_0, a) \le e^H B(x, a)$ (since $x \le x_0 \le a$ when $t < 0$ and $x_0 = x$ when $t \ge 0$).
+\end{itemize}
+Since $b \le \kappa a = \frac{\eta}{2 e^H D_\eta} a$, we obtain $b(F(t) + \eta F(-t/\eta)) \le (\eta/2) B(x, a)$. Combining with~\eqref{eq:clipped-dual-lower} yields $B(x+y, a+b) + \eta B(y, b) \ge (1 - \eta)B(x, a)$, proving~\eqref{eq:absorb}.
+
+For~\eqref{eq:absorb-merge}, since $r = |T| \ge 1$ and $P$ is strictly positive, $b = p_T q_c > 0$ for every $c \in [L]$. Summing~\eqref{eq:absorb} over $c \in [L]$ with $x = P(i_0, c)$, $a = p_{i_0} q_c$, $y = \sum_{j \in T} P(j, c)$, $b = p_T q_c$ (using $J_T \le \sum_{j \in T} J_j$ by~\eqref{eq:centroid}) and subtracting from $J_{i_0} + \sum_{j \in T} J_j$ gives~\eqref{eq:absorb-merge}.
+\end{IEEEproof}
+
+\begin{theorem}[Universal Single-Merge Upper Bound]\label{thm:upper}
+For every fixed integer $r \ge 1$, there exists a constant $C_r \ge 0$ depending only on $r$ such that for all integers $N \ge r + 1$, all finite target alphabet sizes $L \ge 1$, and every joint distribution $P$ on $[N] \times [L]$ with $I(P) > 0$, there exists a surjective single-merge quantizer $f : [N] \to [N - r]$ (mapping one cell of size $r+1$ together with $N-r-1$ singleton cells) satisfying
+\begin{equation}\label{eq:upper-bound}
+  \frac{I(P) - I(P_f)}{I(P)} \;\le\; \frac{c_r + C_r\,N^{-1/3}}{N}.
+\end{equation}
+\end{theorem}
+
+\begin{IEEEproof}
+Fix $r \ge 1$. Since $r < c_r < r + 1$, define the fixed constant
+\[
+  \eta_r \;:=\; \frac{c_r - r}{r + 1} \;\in\; (0, 1), \qquad\text{so that}\qquad r(1 + \eta_r) + \eta_r \;=\; c_r.
+\]
+Let $\kappa_r := \kappa(\eta_r) > 0$ from Lemma~\ref{lem:absorption}. Choose an integer $H_r \ge 1$ such that $r\,(1 + 1/B)^{-H_r B} \le \kappa_r$ for every integer $B \ge 1$ (using $(1 + 1/B)^B \ge 2$ for $B \ge 1$, any $H_r$ with $r\,2^{-H_r} \le \kappa_r$ suffices).
+
+First suppose $P$ has strictly positive entries everywhere on $[N] \times [L]$ with $I(P) > 0$, and let $L_{\min} := \min_{|U| = r+1} L(U)$ be the minimum single-merge loss in nats. Fix any integer bin threshold $B \ge r + 1$ with $1 - \frac{r(r+1)}{2B} > 0$, set $a := (1 + 1/B)^{-1} \in (0, 1)$, and partition $[N]$ into geometric mass bins $G_d := \{i \in [N] : a^{d+1} < p_i \le a^d\}$ for $d \in \{0, 1, 2, \dots\}$. Call a bin \emph{dense} if $|G_d| \ge B$, and \emph{sparse} if $|G_d| \le B - 1$. Let $\mathcal{D}$ be the union of all dense bins and $\mathcal{S} = [N] \setminus \mathcal{D}$ the union of all sparse bins.
+
+\emph{Dense bins:} On every dense bin $G_d$, $p_{\max}/p_{\min} \le a^{-1} = 1 + 1/B$ and $|G_d| \ge B$, so~\eqref{eq:comparable-bound} yields
+\[
+  |G_d|\,L_{\min} \;\le\; \frac{c_r\,(1 + 1/B)}{1 - \frac{r(r+1)}{2B}} \sum_{i \in G_d} J_i.
+\]
+Summing over all dense bins gives $|\mathcal{D}|\,L_{\min} \le A_B \sum_{i \in \mathcal{D}} J_i$, where $A_B := \frac{c_r(1 + 1/B)}{1 - r(r+1)/(2B)}$.
+
+\emph{Sparse bins:} Order the letters of $\mathcal{S}$ by nonincreasing mass (equivalently nondecreasing bin index $d(1) \le d(2) \le \dots \le d(|\mathcal{S}|)$). Set $h := H_r B + 1$ and $m := h(B - 1)$. Because each sparse bin holds at most $B - 1$ letters, any block of $h(B - 1) + 1$ consecutive sparse letters must span at least $h + 1$ distinct bin indices, so $d(i) \ge d(i - m) + h$ for every $i > m$. Hence for every index $i \in \{m+1, \dots, |\mathcal{S}| - r + 1\}$, letting $T_i := \{i, i+1, \dots, i+r-1\}$ (all in $\mathcal{S}$), every $j \in T_i$ satisfies $p_j \le a^{d(i)} \le a^{h - 1}\,a^{d(i-m)+1} < a^{h-1}\,p_{i-m}$, so
+\[
+  p_{T_i} \;\le\; r\,a^{h-1}\,p_{i-m} \;=\; r\,(1 + 1/B)^{-H_r B}\,p_{i-m} \;\le\; \kappa_r\,p_{i-m}.
+\]
+Applying Lemma~\ref{lem:absorption} (eq.~\eqref{eq:absorb-merge}) to the $(r+1)$-element set $\{i - m\} \cup T_i$ yields $L_{\min} \le (1 + \eta_r)\sum_{j \in T_i} J_j + \eta_r J_{i-m}$. Summing over $i = m+1, \dots, |\mathcal{S}| - r + 1$—where each sparse letter appears as $i - m$ at most once and inside $T_i$ at most $r$ times—gives
+\[
+  \max\bigl(0,\; |\mathcal{S}| - (m + r - 1)\bigr)\,L_{\min} \;\le\; \bigl(r(1 + \eta_r) + \eta_r\bigr) \sum_{i \in \mathcal{S}} J_i \;=\; c_r \sum_{i \in \mathcal{S}} J_i.
+\]
+
+\emph{Combining dense and sparse bins:} Adding the dense and sparse bounds (and noting $\sum_{i \in \mathcal{D}} J_i + \sum_{i \in \mathcal{S}} J_i = I_{\mathrm{nat}}(P)$) yields, with discard count $D(B) := (H_r B + 1)(B - 1) + r - 1 \le (H_r + r + 1) B^2$,
+\begin{equation}\label{eq:bin-bound}
+  \bigl(N - D(B)\bigr)\,L_{\min} \;\le\; \max(A_B, c_r)\,I_{\mathrm{nat}}(P) \;=\; A_B\,I_{\mathrm{nat}}(P)
+\end{equation}
+whenever $D(B) < N$. Choosing $B = \lceil N^{1/3} \rceil$ for all sufficiently large $N$ (with $N \ge T_r^3$ for a constant $T_r$ depending only on $r$) gives $A_B \le c_r + K_r B^{-1}$ and $D(B)/N \le (H_r + r + 1) B^2 / N = O_r(N^{-1/3})$, whence $L_{\min}/I_{\mathrm{nat}}(P) \le (c_r + C_r N^{-1/3})/N$ for all $N \ge r + 1$ after enlarging $C_r$ to cover the finitely many $N < T_r^3$ (where relative loss is trivially $\le 1$).
+
+Finally, to remove the strict-positivity assumption on $P$: there are finitely many surjective single-merge quantizers $f : [N] \to [N-r]$. For any $P$ on $[N] \times [L]$ with $I(P) > 0$, the strictly positive perturbation $Q_t := (1 - t)P + t\,\Unif([N]\times[L])$ ($t \in (0, 1)$) satisfies $I(Q_t) > 0$ for all sufficiently small $t > 0$ by continuity of mutual information. Choosing a sequence $t_k \downarrow 0$, by pigeonhole one fixed single-merge quantizer $f$ satisfies~\eqref{eq:upper-bound} for infinitely many $Q_{t_k}$; passing to the limit $t_k \downarrow 0$ yields~\eqref{eq:upper-bound} for $P$.
+\end{IEEEproof}
+
+\section{Matching Uniform-Marginal Lower Bound and Asymptotic Limit}\label{sec:lower}
+
+We now prove that $c_r$ cannot be improved, even when restricted to uniform observation marginals and arbitrary $(N-r)$-cell quantizers.
+
+\begin{theorem}[Matching Uniform-Marginal Lower Bound]\label{thm:lower}
+For every integer $r \ge 1$ and every integer $N > r + r(2r + 1)$, there exists a joint distribution $P$ on $[N] \times [N - r]$ with uniform observation marginal $P_S = \Unif([N])$ and $I(P) > 0$ such that every quantizer $f : [N] \to [N - r]$ satisfies
+\begin{equation}\label{eq:lower-bound}
+  \frac{I(P) - I(P_f)}{I(P)} \;\ge\; \frac{c_r}{N + r\bigl((2r + 1)^2 - 1\bigr)} \;\ge\; \frac{c_r - c_r\,r\bigl((2r + 1)^2 - 1\bigr)/N}{N}.
+\end{equation}
+\end{theorem}
+
+\begin{IEEEproof}
+Put $M := N - r > r(2r + 1)$ and $t := 2r + 1$. Partition the $N$ observation letters into $M$ \emph{regular} rows indexed by $i \in [M]$ and $r$ \emph{extra} rows indexed by $j \in [r]$. Choose $r$ pairwise disjoint blocks $T_1, \dots, T_r \subseteq [M]$ of size $|T_j| = t$ (possible since $r t < M$). Define the joint law $P$ on $[N] \times [M]$ by:
+\begin{itemize}
+  \item on regular row $i \in [M]$: set $P(i, i) := 0$ and $P(i, c) := w := \frac{1}{N(M-1)}$ for every $c \neq i$;
+  \item on extra row $j \in [r]$: set $P(M+j, c) := 0$ for $c \in T_j$, and $P(M+j, c) := v := \frac{1}{N(M-t)}$ for $c \notin T_j$.
+\end{itemize}
+Every row sums to $1/N$, so $P_S = \Unif([N])$, and $v > w > 0$.
+
+\emph{Step 1 (Mutual information upper bound and positivity):} Since $P_C$ is supported on $[M]$, $H_{\mathrm{nat}}(C) \le \ln M$, while conditional on regular row $i$ the distribution is uniform on $M-1$ symbols (entropy $\ln(M-1)$) and conditional on extra row $j$ it is uniform on $M-t$ symbols (entropy $\ln(M-t)$). Thus, using $\ln(1 + x) \le x$,
+\begin{align}
+  I_{\mathrm{nat}}(P)
+  &\le \ln M - \frac{M}{N}\ln(M-1) - \frac{r}{N}\ln(M-t)
+  = \frac{M}{N}\ln\frac{M}{M-1} + \frac{r}{N}\ln\frac{M}{M-t} \nonumber \\
+  &\le \frac{1}{N}\!\left(\frac{M}{M-1} + \frac{r t}{M - t}\right). \label{eq:mi-upper}
+\end{align}
+Since $M$ and $rt$ are integers with $M > r t \ge t$, we have $M \ge t + 1$, whence $t(M - t) - (M - 1) = (t - 1)(M - t - 1) \ge 0$, i.e., $\frac{M-1}{M-t} \le t$. Hence, using $M = N - r$,
+\[
+  \frac{M}{M-1} + \frac{r t}{M-t} \;=\; \frac{M + r t\,\frac{M-1}{M-t}}{M - 1} \;\le\; \frac{M + r t^2}{M - 1} \;=\; \frac{N + r(t^2 - 1)}{M - 1},
+\]
+so $I_{\mathrm{nat}}(P) \le w\bigl(N + r(t^2 - 1)\bigr)$. Meanwhile, $I(P) > 0$ because regular row $1$ and regular row $2$ have distinct supports ($P(1, 1) = 0 < P(2, 1)$).
+
+\emph{Step 2 (Quantizer loss lower bound):} Let $f : [N] \to [M]$ be any quantizer. Replacing $f$ by a refinement that is surjective onto $[M]$ can only increase $I(P_f)$, so we may assume $f$ is surjective. Because $P_S$ is uniform,~\eqref{eq:loss-decomp} writes the loss $I_{\mathrm{nat}}(P) - I_{\mathrm{nat}}(P_f)$ as a sum over cells $U_u = f^{-1}(u)$ and columns $c \in [M]$ of the unweighted column gap
+\[
+  \delta(U_u, c) \;:=\; \sum_{i \in U_u} P(i, c)\ln P(i, c) - \left(\sum_{i \in U_u} P(i, c)\right)\ln\!\left(\frac{1}{|U_u|}\sum_{i \in U_u} P(i, c)\right) \;\ge\; 0.
+\]
+Consider any nonsingleton cell $U$ of size $k = |U| \in \{2, \dots, r+1\}$ containing $a$ regular rows (with zero-column set $R \subseteq [M]$, $|R| = a$) and $j = k - a$ extra rows (with zero-column union $E := \bigcup_{\ell=1}^j T_{j_\ell}$, $|E| = t j$ since the $T_\ell$ are pairwise disjoint). A column $c \in (R \setminus E) \cup (E \setminus R)$ has \emph{exactly one} zero inside $U$ (because regular rows have distinct zeros and extra rows have disjoint zero blocks), and its $k-1$ positive entries are all $\ge w$. By convexity of $x\ln x$, every single-zero column $c$ contributes at least $(k-1)w\ln\frac{k}{k-1}$ to $\delta(U, c)$. Moreover,
+\[
+  \bigl|(R \setminus E) \cup (E \setminus R)\bigr| \;=\; |R| + |E| - 2|R \cap E| \;\ge\; a + t j - 2 a \;=\; (2r + 1)j - a.
+\]
+If $j = 0$, there are $a = k$ single-zero columns (namely $R$). If $j \ge 1$, then since $k = a + j \le r + 1$ implies $a \le r$, we have $(2r+1)j - a \ge (2r+1)j - r \ge k$ as well. Hence every cell $U$ of size $k \in \{2, \dots, r+1\}$ has at least $k$ single-zero columns, and therefore loses at least
+\[
+  k(k-1)w\ln\frac{k}{k-1} \;=\; w\,c_{k-1} \quad\text{nats.}
+\]
+Because $f$ is surjective onto $[M]$, the cell excesses $u_\alpha := |U_\alpha| - 1 \ge 0$ satisfy $\sum_{\alpha=1}^M u_\alpha = N - M = r$, so every cell has size $\le r + 1$. Since $u \mapsto c_u / u = (u+1)\ln(1 + 1/u)$ is strictly decreasing on $u \ge 1$, every nonsingleton cell satisfies $c_{u_\alpha} \ge \frac{u_\alpha}{r} c_r$. Summing over all $M$ cells gives
+\[
+  I_{\mathrm{nat}}(P) - I_{\mathrm{nat}}(P_f) \;\ge\; w \sum_{\alpha : u_\alpha \ge 1} c_{u_\alpha} \;\ge\; w\,\frac{c_r}{r}\sum_{\alpha=1}^M u_\alpha \;=\; w\,c_r.
+\]
+Dividing by $I_{\mathrm{nat}}(P) \le w\bigl(N + r(t^2 - 1)\bigr)$ establishes the first inequality in~\eqref{eq:lower-bound}, and the elementary bound $\frac{1}{N + A} \ge \frac{1 - A/N}{N}$ ($A \ge 0$) gives the second.
+\end{IEEEproof}
+
+\begin{theorem}[Exact Large-Alphabet Limit]\label{thm:limit}
+For every fixed integer $r \ge 1$,
+\[
+  \lim_{N\to\infty} N\bigl(1 - a(N, N - r)\bigr) \;=\; \lim_{N\to\infty} N\bigl(1 - a_{\mathrm{unif}}(N, N - r)\bigr) \;=\; r(r + 1)\ln\!\left(1 + \frac{1}{r}\right).
+\]
+\end{theorem}
+
+\begin{IEEEproof}
+For every $N > r + r(2r+1)$, since $a(N, N-r) \le a_{\mathrm{unif}}(N, N-r)$, Theorems~\ref{thm:upper} (at $L = N - r$) and~\ref{thm:lower} sandwich both scaled losses:
+\[
+  c_r - \frac{c_r\,r\bigl((2r+1)^2 - 1\bigr)}{N} \;\le\; N\bigl(1 - a_{\mathrm{unif}}(N, N - r)\bigr) \;\le\; N\bigl(1 - a(N, N - r)\bigr) \;\le\; c_r + C_r\,N^{-1/3}.
+\]
+Letting $N \to \infty$ completes the proof.
+\end{IEEEproof}
+
+\begin{corollary}[Strict Violation of the Linear Benchmark]\label{cor:linear}
+For every fixed integer $r \ge 1$, for all sufficiently large $N$,
+\[
+  a(N, N - r) \;<\; \frac{N - r - 1}{N - 1}.
+\]
+\end{corollary}
+
+\begin{IEEEproof}
+Rewriting the inequality as $N(1 - a(N, N - r)) > r\frac{N}{N-1}$, the left-hand side converges to $c_r > r$ by Theorem~\ref{thm:limit}, while the right-hand side converges to $r$.
+\end{IEEEproof}
+
+\section{Discussion and Open Problems}\label{sec:discussion}
+
+Theorems~\ref{thm:upper}--\ref{thm:limit} pinpoint the exact asymptotic penalty of discarding a fixed number $r$ of observation letters from a large discrete alphabet: $c_r = r(r+1)\ln(1 + 1/r)$, strictly improving the singleton-retention constant $r + 1$ of~\cite{BhattNazerOrdentlichPolyanskiy21} while strictly exceeding the quadratic/linear constant $r$. As $r$ grows, the Taylor expansion of $\ln(1 + 1/r)$ gives $c_r = r + \frac{1}{2} - \frac{1}{6 r} + O(r^{-2})$, placing the exact constant roughly midway between $r$ and $r + 1$. Notably, our upper bound requires only a single nonsingleton cell of size $r + 1$ and holds uniformly over arbitrary finite target alphabets, while the matching lower bound requires only a uniform observation marginal and $N - r$ target letters.
+
+\begin{remark}[Unrestricted Target Alphabets — Not Separately Formalized in Lean~4]\label{rem:unrestricted}
+Because Theorem~\ref{thm:upper} holds uniformly over \emph{all} finite target alphabet sizes $L \ge 1$ while Theorem~\ref{thm:lower} constructs a matching witness at $L = N - r$, the exact same sandwich yields $\lim_{N\to\infty} N(1 - a^*(N, N-r)) = c_r$ for the unrestricted-target infimum $a^*(N, M) := \inf_{L \ge 1} \inf_{P\text{ on }[N]\times[L],\, I(P)>0} \rho^*(P; M)$. While both Theorem~\ref{thm:upper} (for all $L \ge 1$) and Theorem~\ref{thm:lower} are formally verified in Lean~4, this auxiliary limit statement for $a^*(N, N-r)$ is not separately formalized as a standalone Lean theorem.
+\end{remark}
+
+Three natural open problems remain:
+\begin{enumerate}
+  \item \textbf{Proportional alphabet reduction:} Determine $\lim_{N\to\infty} a(N, \lfloor \alpha N \rfloor)$ for fixed $\alpha \in (0, 1)$, bridging the fixed-$r$ regime ($\alpha \to 1^-$) and small fixed $M$.
+  \item \textbf{Optimal remainder exponent:} Theorem~\ref{thm:upper} establishes an $O_r(N^{-1/3})$ remainder, whereas Theorem~\ref{thm:lower} has an $O_r(N^{-1})$ remainder. Is the true finite-$N$ remainder $O_r(N^{-1})$?
+  \item \textbf{Small finite alphabets:} Determine the exact value of $a(N, M)$ for small $M \ge 3$, beginning with the smallest unresolved instance $a(4, 3)$.
+\end{enumerate}
+
+\begin{remark}[Formal Verification in Lean~4]\label{rem:lean}
+Lemmas~\ref{lem:laplace} and~\ref{lem:absorption}, Theorems~\ref{thm:upper}--\ref{thm:limit}, and Corollary~\ref{cor:linear} (including the Laplace-transform averaging bound, clipped-dual KL absorption, geometric mass binning, zero-mass perturbation, the uniform-marginal matching witness, and both asymptotic limits) have been completely formalized and kernel-verified in Lean~4 using only standard axioms. The formalization is publicly archived at \url{https://github.com/gokhanmergen/agentic-information-theory}.
+\end{remark}
+
+\section*{Acknowledgment}
+
+This work was carried out by AI agents under human direction. The main results were validated by machine-checked Lean~4 proofs and were cross-checked by independent AI referee agents; no separate human peer review was performed. The research of G\"okhan Mergen was conducted in his personal capacity and outside the scope of his employment with Alphabet Inc. The views expressed are his own and do not necessarily reflect those of his employer.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

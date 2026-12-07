@@ -596,7 +596,7 @@ theorem all_snr_continuum {N P : ℝ} (hN : 0 < N) (hP : 0 < P) :
 end
 
 run_cmd do
-  for decl in #[``tight_cut, ``power_map_bijective, ``stationary_L, ``stationary_U,
+  for decl in #[``tight_cut, ``power_map_bijective, ``equal_power_curve, ``stationary_L, ``stationary_U,
       ``lambdaL_lt_lambdaU, ``fixed_u_code_converse, ``fixed_u_averaged_converse,
       ``corner_support_L, ``corner_support_U, ``all_snr_corner_converse, ``split_arc_support, ``all_snr_split_converse,
       ``fourModeCode_linear, ``information_tendsto, ``fourMode_stationary_energy,

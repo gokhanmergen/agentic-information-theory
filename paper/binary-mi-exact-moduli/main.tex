@@ -1,0 +1,427 @@
+\documentclass[12pt,draftclsnofoot,onecolumn,journal]{IEEEtran}
+\usepackage{newtxtext}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
+\hypersetup{
+  pdftitle={Exact Continuity Moduli for Binary Mutual Information and Conditional Mutual Information},
+  pdfauthor={G\"okhan Mergen},
+  pdfsubject={Information Theory Preprint},
+  pdfkeywords={Conditional mutual information, continuity bounds, mutual information, output compression, rational envelope, total variation distance}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{remark}{Remark}
+
+\setlength{\emergencystretch}{2em}
+
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\cX}{\mathcal{X}}
+\newcommand{\cY}{\mathcal{Y}}
+\newcommand{\cZ}{\mathcal{Z}}
+\newcommand{\RR}{\mathbb{R}}
+
+\title{Exact Continuity Moduli for Binary Mutual Information and Conditional Mutual Information}
+
+\author{%
+  G\"okhan Mergen\thanks{G\"okhan Mergen (e-mail: \href{mailto:gokhanmergen@gmail.com}{gokhanmergen@gmail.com}).
+The research, drafting and checking were carried out by AI agents under human direction; the results
+identified in the text as formally verified are validated by Lean~4 proofs, and all proofs
+were cross-checked by independent agents. Companion page: \url{https://www.gokhanmergen.com/agentic-information-theory/papers/binary-mi-exact-moduli.html}; source and verification artifacts: \url{https://github.com/gokhanmergen/agentic-information-theory}.}\\[0.6ex]{\normalsize\upshape December~6, 2026} % PAPER-DATE
+}
+
+\begin{document}
+
+\markboth{Exact Continuity Moduli for Binary MI and CMI}{Exact Continuity Moduli for Binary MI and CMI}
+
+\maketitle
+\thispagestyle{plain}
+
+\begin{abstract}
+We determine the exact uniform continuity moduli of classical binary mutual information (MI) and conditional mutual information (CMI) under total variation distance, and establish a general finite-alphabet attainment theorem for every fixed smaller alphabet size $d \ge 1$. First, we prove an output-compression lemma for arbitrary pairs of nonnegative finite tables: splitting each column's excess mass proportionally to its common part and merging onto the input alphabet produces a pair on $[d] \times [d]$ with the first table diagonal, identical row marginals, weakly larger overlap, and weakly larger signed homogeneous MI gap. Combined with a three-weight linear-programming pivot on the conditioning alphabet, this shows that for all $d \ge 1$ and $\varepsilon \ge 0$, the unrestricted MI modulus is attained on $[d] \times [d]$ (with the first law diagonal) and the CMI modulus is attained on $[d] \times [d] \times [3]$. Second, for $d = 2$ we prove an open conjecture for the exact binary MI modulus: it equals $1$ bit for $\varepsilon \ge \sqrt{2}-1$, and for $0 < \varepsilon < \sqrt{2}-1$ equals $2(h(p)-h(b)) + p\,h(\varepsilon/p) + \varepsilon$ bits, where $b \in (0, 1/2)$ is the unique root of $b^3 + (\varepsilon/2 - 1)b^2 - (\varepsilon/2)b + \varepsilon/4 = 0$ and $p = b + \varepsilon/2$, expanding as $h(\varepsilon) + \varepsilon - (\ln 2)^{-1}\varepsilon^{3/2} + O(\varepsilon^2)$. Third, via a homogeneous block-tangent inequality proved through an explicit rational parametrization of the stationary branch, we establish the exact binary CMI modulus: $(1+\varepsilon)h(2\varepsilon/(1+\varepsilon)) - \varepsilon$ bits on $[0, 1/3]$ and $1$ bit for $\varepsilon \ge 1/3$, expanding as $2h(\varepsilon) - 3\varepsilon + O(\varepsilon^2)$.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Conditional mutual information, continuity bounds, mutual information, output compression, rational envelope, total variation distance.
+\end{IEEEkeywords}
+
+\section{Introduction}\label{sec:intro}
+
+\IEEEPARstart{S}{harp} uniform continuity bounds for information measures under total variation (TV) and trace distance are fundamental tools in Shannon theory. Following Fannes's inequality~\cite{Fannes73}, the exact continuity modulus of unconditional entropy on a $d$-letter alphabet was determined by Zhang~\cite{Zhang07} and Audenaert~\cite{Audenaert07} (see also Ho and Yeung~\cite{HY10}): $h(\varepsilon) + \varepsilon\log_2(d-1)$ for $\varepsilon \le 1 - 1/d$ and $\log_2 d$ thereafter, where $h(u) := -u\log_2 u - (1-u)\log_2(1-u)$ is the binary Shannon entropy in bits. For conditional entropy without marginal constraints, the Alicki--Fannes--Winter almost-affinity method~\cite{AF04,Winter16} (developed further by Shirokov~\cite{Shirokov17,Shirokov23} and Bluhm \emph{et al.}~\cite{BCGP23}) was sharpened to the exact classical modulus $h(\varepsilon) + \varepsilon\log_2(d-1)$ by Alhejji and Smith~\cite{AS20} and lifted to classical--quantum states by Wilde~\cite{Wilde20}, alongside recent integral-representation and fundamental-inequality approaches~\cite{BLT25,ABDJCG25}.
+
+In contrast, the \emph{exact} unrestricted continuity moduli of classical mutual information (MI) and conditional mutual information (CMI),
+\begin{align}
+  M_d(\varepsilon) &\;:=\; \sup\bigl\{\,|I(X;Y)_P - I(X;Y)_Q| : |\cX| = d,\ |\cY| < \infty,\ \TV(P, Q) \le \varepsilon\,\bigr\}, \label{eq:mi-mod}\\
+  M_d^{\mathrm{c}}(\varepsilon) &\;:=\; \sup\bigl\{\,|I(X;Y\mid Z)_P - I(X;Y\mid Z)_Q| : |\cX| = d,\ |\cY|, |\cZ| < \infty,\ \TV(P, Q) \le \varepsilon\,\bigr\}, \label{eq:cmi-mod}
+\end{align}
+are substantially subtler because neither marginal is fixed and the output alphabet $\cY$ and conditioning alphabet $\cZ$ are unrestricted. (By $(X, Y)$-symmetry and zero-padding, requiring $|\cX| = d$ with finite $\cY$ gives the exact same suprema as $\min(|\cX|, |\cY|) = d$.) In a companion study~\cite{Mergen26MI}, we determined the exact saturation thresholds $\varepsilon_{\mathrm{sat}}^{\mathrm{MI}}(2) = \sqrt{2}-1$ and $\varepsilon_{\mathrm{sat}}^{\mathrm{CMI}}(2) = 1/3$, constructed candidate attaining families on $[2]\times[2]$ and $[2]\times[2]\times[2]$, proved the loose upper envelopes
+\begin{equation}\label{eq:prior-bounds}
+  M_2(\varepsilon) \;\le\; \min\bigl(1,\, h(\varepsilon) + \varepsilon\bigr) \quad (\varepsilon \in [0, 1]), \qquad
+  M_2^{\mathrm{c}}(\varepsilon) \;\le\; \min\bigl(1,\, 2h(\varepsilon)\bigr) \quad (\varepsilon \in [0, 1/2]),
+\end{equation}
+and conjectured (Conjecture~1 of~\cite{Mergen26MI}) that the explicit cubic family achieves $M_2(\varepsilon)$ for every $\varepsilon \in (0, \sqrt{2}-1]$.
+
+This note resolves both binary continuity problems completely and establishes a general alphabet-reduction and attainment theorem valid for every $d \ge 1$ (summarized quantitatively in Table~\ref{tab:summary}):
+\begin{enumerate}
+  \item \textbf{Output compression and finite-alphabet attainment (Lemma~\ref{lem:compression} and Theorem~\ref{thm:attainment}):} For every integer $d \ge 1$ and every pair of nonnegative tables $(P, Q)$ on $[d] \times [m]$, there exists a compressed pair $(\tilde P, \tilde Q)$ on $[d] \times [d]$ with $\tilde P$ diagonal, identical row marginals, weakly larger pointwise overlap, and weakly larger signed homogeneous MI gap. Combined with a three-weight linear-programming pivot on $\cZ$, this proves that $M_d(\varepsilon)$ is attained on $[d] \times [d]$ (with $P$ diagonal) and $M_d^{\mathrm{c}}(\varepsilon)$ is attained on $[d] \times [d] \times [3]$ for every $d \ge 1$ and $\varepsilon \ge 0$.
+  \item \textbf{Exact binary MI modulus (Theorem~\ref{thm:binary-mi}):} We confirm Conjecture~1 of~\cite{Mergen26MI}. For $0 < \varepsilon < \sqrt{2}-1$, $M_2(\varepsilon) = 2(h(p) - h(b)) + p\,h(\varepsilon/p) + \varepsilon$ bits, where $t := \varepsilon/2$, $b \in (t, \frac{1}{2}-t)$ is the unique root of $b^3 + (t-1)b^2 - t b + t/2 = 0$, and $p := b + t$; for $\varepsilon \ge \sqrt{2}-1$, $M_2(\varepsilon) = 1$. As $\varepsilon \downarrow 0$,
+  \[
+    M_2(\varepsilon) \;=\; h(\varepsilon) + \varepsilon - \frac{1}{\ln 2}\varepsilon^{3/2} + O(\varepsilon^2),
+  \]
+  pinning down the exact $-(\ln 2)^{-1}\varepsilon^{3/2}$ deficit relative to~\eqref{eq:prior-bounds}.
+  \item \textbf{Exact binary CMI modulus (Theorem~\ref{thm:binary-cmi}):} For $0 \le \varepsilon \le 1/3$,
+  \[
+    M_2^{\mathrm{c}}(\varepsilon) \;=\; (1 + \varepsilon)\,h\!\left(\frac{2\varepsilon}{1 + \varepsilon}\right) - \varepsilon \quad\text{bits},
+  \]
+  and $M_2^{\mathrm{c}}(\varepsilon) = 1$ bit for $\varepsilon \ge 1/3$. As $\varepsilon \downarrow 0$,
+  \[
+    M_2^{\mathrm{c}}(\varepsilon) \;=\; 2h(\varepsilon) - 3\varepsilon + O(\varepsilon^2) \;=\; 2\varepsilon\log_2\!\frac{1}{\varepsilon} + \left(\frac{2}{\ln 2} - 3\right)\varepsilon + O(\varepsilon^2),
+  \]
+  strictly improving the loose bound $2h(\varepsilon)$ of~\eqref{eq:prior-bounds} and the Alhejji--Smith triangle bound by $-3\varepsilon + O(\varepsilon^2)$ for every $\varepsilon \in (0, 1/3)$.
+\end{enumerate}
+
+\begin{table}[!t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Exact Binary Continuity Moduli and General-$d$ Attainment vs.\ Prior Sharpest Bounds (in Bits)}
+\label{tab:summary}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Quantity & Prior Sharpest Upper Bound & Exact Result (This Work) & Saturation / Support \\
+\midrule
+Binary MI $M_2(\varepsilon)$ & $\min(1, h(\varepsilon) + \varepsilon)$~\cite{Mergen26MI} & $h(\varepsilon) + \varepsilon - \frac{1}{\ln 2}\varepsilon^{3/2} + O(\varepsilon^2)$ (Thm.~\ref{thm:binary-mi}) & $\varepsilon \ge \sqrt{2}-1$ \\
+Binary CMI $M_2^{\mathrm{c}}(\varepsilon)$ & $\min(1, 2h(\varepsilon))$~\cite{AS20,Mergen26MI} & $(1+\varepsilon)h(\frac{2\varepsilon}{1+\varepsilon}) - \varepsilon = 2h(\varepsilon) - 3\varepsilon + O(\varepsilon^2)$ (Thm.~\ref{thm:binary-cmi}) & $\varepsilon \ge 1/3$ \\
+General $M_d, M_d^{\mathrm{c}}$ & Unbounded $|\cY|, |\cZ|$ & Attained on $[d]\times[d]$ and $[d]\times[d]\times[3]$ (Thm.~\ref{thm:attainment}) & All $d \ge 1, \varepsilon \ge 0$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A notable analytical feature of the CMI converse (Lemma~\ref{lem:cmi-tangent}) is that direct raywise concavity fails on the nonnegative-determinant domain of $2\times 2$ tables: along rays $t = c z$, the second derivative of the penalized symmetric cost has the sign of $c(1+2c)z - 1$, which can be positive while $c^2 z \le 1$. Moreover, the attaining CMI family relies fundamentally on \emph{unequal} conditional block masses across $Z \in \{0, 1\}$. We handle both phenomena simultaneously by proving an exact homogeneous block-tangent inequality for pairs of unequal-mass $2\times 2$ tables via an explicit rational parametrization of the stationary branch, bypassing the implicit function theorem altogether.
+
+\section{Output Compression and Finite-Alphabet Attainment}\label{sec:compression}
+
+All main continuity moduli are measured in \emph{bits} ($\log_2$), while intermediate calculus bounds in Sections~\ref{sec:binary-mi} and~\ref{sec:binary-cmi} use \emph{nats} ($\ln$) with subscript $\mathrm{nat}$. Let $\eta_2(x) := -x\log_2 x$ and $\eta(x) := -x\ln x$ for $x > 0$ (with $\eta_2(0) = \eta(0) := 0$). For a finite nonnegative vector $v = (v_1, \dots, v_k) \in \RR_{\ge 0}^k$ with mass $S := \sum_{j=1}^k v_j$, define its \emph{homogeneous Shannon entropy} (in bits) by
+\begin{equation}\label{eq:hom-ent}
+  G(v) \;:=\; \sum_{j=1}^k \eta_2(v_j) - \eta_2(S) \;=\; S\,H\!\left(\frac{v}{S}\right) \;\ge\; 0
+\end{equation}
+(taking $G(0) := 0$), and set $G_{\mathrm{nat}}(v) := (\ln 2)\,G(v)$. Note two elementary properties of $G$: (i) \emph{monotonicity}, $0 \le v \le w \implies G(v) \le G(w)$ (since $x \mapsto \eta_2(x) - \eta_2(x + c)$ is increasing for $c \ge 0$), and (ii) \emph{superadditivity}, $G(v) + G(w) \le G(v + w)$ for all $v, w \in \RR_{\ge 0}^k$ (concavity of Shannon entropy in homogeneous form). For a nonnegative table $A \in \RR_{\ge 0}^{d \times m}$ with row sums $r_x(A) := \sum_{y=1}^m A_{xy}$ and columns $A_{\cdot y}$, define its \emph{homogeneous mutual information} (in bits) by
+\begin{equation}\label{eq:hom-mi}
+  J(A) \;:=\; G\bigl(r(A)\bigr) - \sum_{y=1}^m G(A_{\cdot y}) \;\ge\; 0,
+\end{equation}
+and set $J_{\mathrm{nat}}(A) := (\ln 2)\,J(A)$ in nats. If $A$ is a probability law ($\sum A = 1$), then $J(A) = I(X;Y)_A$ in bits; for $P_{XYZ}$ with slices $P^{(z)}_{xy} := P_{XYZ}(x,y,z)$, $I(X;Y\mid Z)_P = \sum_z J(P^{(z)})$. The \emph{pointwise overlap} of two nonnegative tables $P, Q \in \RR_{\ge 0}^{d \times m}$ is $\omega(P, Q) := \sum_{x,y} \min(P_{xy}, Q_{xy})$; when both are probability laws, $\TV(P, Q) = 1 - \omega(P, Q)$.
+
+\begin{lemma}[Output Compression for Nonnegative Tables]\label{lem:compression}
+Let $d, m \ge 1$ be integers, and let $P, Q \in \RR_{\ge 0}^{d \times m}$ be arbitrary nonnegative tables. For each column $y \in [m]$, decompose $Q_{\cdot y} = M_y + B_y$ where $M_y(x) := \min(P_{xy}, Q_{xy}) \ge 0$ and $B_y(x) := Q_{xy} - M_y(x) \ge 0$, with common column mass $m_y := \sum_{x=1}^d M_y(x)$. Define weights $w_y(u) := M_y(u)/m_y$ if $m_y > 0$ and $w_y(u) := \mathbf{1}_{u = 1}$ if $m_y = 0$, and form the compressed tables $\tilde P, \tilde Q \in \RR_{\ge 0}^{d \times d}$ by
+\[
+  \tilde P_{x,u} \;:=\; \mathbf{1}_{x = u}\sum_{y=1}^m P_{xy}, \qquad
+  \tilde Q_{x,u} \;:=\; \sum_{y=1}^m \bigl(\mathbf{1}_{x = u}\,M_y(u) + w_y(u)\,B_y(x)\bigr).
+\]
+Then:
+\begin{enumerate}
+  \item $\tilde P$ is diagonal, and $\tilde P$ and $\tilde Q$ have the exact same row sums as $P$ and $Q$, respectively.
+  \item Pointwise overlap weakly increases: $\omega(\tilde P, \tilde Q) \ge \omega(P, Q)$.
+  \item The signed homogeneous MI gap weakly increases:
+  \begin{equation}\label{eq:compress-gap}
+    J(\tilde P) - J(\tilde Q) \;\ge\; J(P) - J(Q).
+  \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{IEEEproof}
+Part~(1) follows from $\sum_{u=1}^d w_y(u) = 1$ for every $y$, which gives $\sum_u \tilde Q_{x,u} = \sum_y (M_y(x) + B_y(x)) = \sum_y Q_{xy}$.
+
+For Part~(2), for each $x \in [d]$ we have $\tilde P_{x,x} = \sum_y P_{xy} \ge \sum_y M_y(x)$ and $\tilde Q_{x,x} = \sum_y (M_y(x) + w_y(x)B_y(x)) \ge \sum_y M_y(x)$, whence
+\[
+  \omega(\tilde P, \tilde Q) \;\ge\; \sum_{x=1}^d \min(\tilde P_{x,x}, \tilde Q_{x,x}) \;\ge\; \sum_{x=1}^d \sum_{y=1}^m M_y(x) \;=\; \omega(P, Q).
+\]
+
+For Part~(3), because $\tilde P$ and $\tilde Q$ share the row marginals of $P$ and $Q$, and $\tilde P$ is diagonal (so every column of $\tilde P$ is supported on a single entry and has zero homogeneous entropy), inequality~\eqref{eq:compress-gap} is equivalent to
+\begin{equation}\label{eq:col-ent-target}
+  \sum_{y=1}^m G(Q_{\cdot y}) - \sum_{u=1}^d G(\tilde Q_{\cdot u}) \;\le\; \sum_{y=1}^m G(P_{\cdot y}).
+\end{equation}
+Write $Q^{(y,u)}_x := \mathbf{1}_{x = u} M_y(u) + w_y(u) B_y(x)$, so $\tilde Q_{\cdot u} = \sum_y Q^{(y,u)}$. By superadditivity of $G$, $\sum_u G(\tilde Q_{\cdot u}) \ge \sum_y \sum_u G(Q^{(y,u)})$; by monotonicity of $G$ and $0 \le M_y \le P_{\cdot y}$, $G(P_{\cdot y}) \ge G(M_y)$. Thus~\eqref{eq:col-ent-target} follows once we show, for each fixed column $y$ (dropping subscripts $y$), that
+\begin{equation}\label{eq:split-col-bound}
+  G(M + B) - G(M) \;\le\; \sum_{u=1}^d G\bigl(Q^{(u)}\bigr),
+\end{equation}
+where $Q^{(u)}_x := \mathbf{1}_{x = u} M(u) + w(u) B(x)$ and $m := \sum_x M(x)$. If $m = 0$, then $M \equiv 0$, $G(M) = 0$, and $Q^{(u)} = \mathbf{1}_{u=1} B$, so~\eqref{eq:split-col-bound} holds with equality. Suppose $m > 0$. Since $M(u) = w(u) m$, we have $Q^{(u)} = w(u)(B + m e_u)$, where $e_u$ is the $u$-th standard basis vector. By positive homogeneity of $G$, letting $b := \sum_x B(x)$,
+\[
+  G\bigl(Q^{(u)}\bigr) \;=\; w(u)\!\left(\sum_{x=1}^d \eta_2(B_x) + \eta_2(B_u + m) - \eta_2(B_u) - \eta_2(b + m)\right).
+\]
+Summing over $u \in [d]$ using $\sum_u w(u) = 1$ gives
+\[
+  \sum_{u=1}^d G\bigl(Q^{(u)}\bigr)
+  \;=\; \sum_{x=1}^d \Bigl[\eta_2(B_x) + w(x)\bigl(\eta_2(B_x + m) - \eta_2(B_x)\bigr)\Bigr] - \eta_2(b + m).
+\]
+Meanwhile, $G(M + B) - G(M) = \sum_{x=1}^d \bigl[\eta_2(M_x + B_x) - \eta_2(M_x)\bigr] - \eta_2(b + m) + \eta_2(m)$. For each $x \in [d]$, define $\psi_x(s) := \eta_2(s + B_x) - \eta_2(s) - \eta_2(B_x)$ for $s \ge 0$. Since $\psi_x(0) = 0$ and $\psi_x''(s) = \frac{1}{\ln 2}\bigl(\frac{1}{s} - \frac{1}{s + B_x}\bigr) \ge 0$ for $s > 0$, $\psi_x$ is convex on $[0, \infty)$. Applying convexity to $M_x = (1 - w(x))\cdot 0 + w(x)\cdot m$ gives $\psi_x(M_x) \le w(x)\,\psi_x(m)$, i.e.,
+\[
+  \eta_2(M_x + B_x) - \eta_2(M_x) \;\le\; \eta_2(B_x) + w(x)\bigl(\eta_2(B_x + m) - \eta_2(B_x) - \eta_2(m)\bigr).
+\]
+Summing over $x \in [d]$ and using $\sum_x w(x) = 1$ yields~\eqref{eq:split-col-bound} and completes the proof.
+\end{IEEEproof}
+
+\begin{theorem}[Finite-Alphabet Attainment for All $d \ge 1$]\label{thm:attainment}
+For every integer $d \ge 1$ and every radius $\varepsilon \ge 0$:
+\begin{enumerate}
+  \item The unrestricted MI continuity modulus $M_d(\varepsilon)$ in~\eqref{eq:mi-mod} is attained by a pair of probability distributions $(P, Q)$ on $[d] \times [d]$ with $P$ diagonal, $\TV(P, Q) \le \varepsilon$, and $I(X;Y)_P - I(X;Y)_Q = M_d(\varepsilon)$.
+  \item The unrestricted CMI continuity modulus $M_d^{\mathrm{c}}(\varepsilon)$ in~\eqref{eq:cmi-mod} is attained by a pair of probability distributions $(P, Q)$ on $[d] \times [d] \times [3]$ with $\TV(P, Q) \le \varepsilon$ and $I(X;Y\mid Z)_P - I(X;Y\mid Z)_Q = M_d^{\mathrm{c}}(\varepsilon)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{IEEEproof}
+By symmetry of $|I_P - I_Q|$ we may assume $I_P \ge I_Q$. Applying Lemma~\ref{lem:compression} to $(P, Q)$ (for MI) or slice-by-slice to $(P^{(z)}, Q^{(z)})$ (for CMI) preserves total masses, weakly decreases TV distance (since $\omega$ weakly increases), makes $P$ (or each $P^{(z)}$) diagonal on $[d] \times [d]$, and weakly increases the information gap. Thus the suprema in~\eqref{eq:mi-mod} and~\eqref{eq:cmi-mod} are unchanged when restricting $\cY = [d]$ (and requiring $P$, or each $P^{(z)}$, to be diagonal). For MI, the feasible set of pairs $(P, Q)$ on $[d] \times [d]$ with $P$ diagonal and $\TV(P, Q) \le \varepsilon$ is compact and $I(P) - I(Q)$ is continuous, proving Part~(1).
+
+For CMI, let $(P, Q)$ be any pair on $[d] \times [d] \times [k]$ with $k \ge 1$. For each $z \in [k]$ with weight $s_z := \frac{1}{2}\sum_{x,y}(P^{(z)}_{xy} + Q^{(z)}_{xy}) > 0$, rescale the slice to unit average mass: $(\hat P^{(z)}, \hat Q^{(z)}) := s_z^{-1}(P^{(z)}, Q^{(z)})$. Letting $a_z := \sum_{x,y} \hat P^{(z)}_{xy}$, $b_z := \sum_{x,y} \hat Q^{(z)}_{xy}$ (note $a_z + b_z = 2$), $o_z := \omega(\hat P^{(z)}, \hat Q^{(z)})$, and $g_z := J(\hat P^{(z)}) - J(\hat Q^{(z)})$, the mixture satisfies $\sum_z s_z = 1$, $\sum_z s_z a_z = 1$ (which forces $\sum_z s_z b_z = 1$), $\omega(P, Q) = \sum_z s_z o_z \ge 1 - \varepsilon$, and $I(X;Y\mid Z)_P - I(X;Y\mid Z)_Q = \sum_z s_z g_z$.
+
+Whenever the support $S := \{z : s_z > 0\}$ has size $|S| > 3$, the $|S|$ vectors $(1, a_z, o_z) \in \RR^3$ ($z \in S$) are linearly dependent, so there exists a nonzero $\delta \in \RR^S$ with $\sum_{z \in S} \delta_z = 0$, $\sum_{z \in S} \delta_z a_z = 0$, and $\sum_{z \in S} \delta_z o_z = 0$. Replacing $\delta$ by $-\delta$ if necessary, assume $\sum_{z \in S} \delta_z g_z \ge 0$; since $\sum \delta_z = 0$ and $\delta \neq 0$, some coordinate has $\delta_z < 0$. Choose $\tau := \min_{z \in S : \delta_z < 0} (-s_z / \delta_z) > 0$ and replace $s_z$ by $s_z + \tau \delta_z \ge 0$. This preserves all three linear constraints (hence normalization of both $P$ and $Q$ and $\omega(P, Q) \ge 1 - \varepsilon$), weakly increases $\sum s_z g_z$, and strictly decreases $|S|$ by at least $1$. Iterating reduces $|S|$ to at most $3$ (and zero-padding with empty slices embeds into $\cZ = [3]$ when $|S| < 3$). Finally, the feasible set of pairs $(P, Q)$ on $[d] \times [d] \times [3]$ with $\TV(P, Q) \le \varepsilon$ is compact, and $I(X;Y\mid Z)_P - I(X;Y\mid Z)_Q$ is continuous (since $J$ is continuous on $\RR_{\ge 0}^{d \times d}$), establishing attainment in Part~(2). (Applying Lemma~\ref{lem:compression} slice-by-slice to the attaining pair further diagonalizes every slice $P(\cdot, \cdot, z)$.)
+\end{IEEEproof}
+
+\section{Exact Binary Mutual Information Continuity Modulus}\label{sec:binary-mi}
+
+We now specialize to $d = 2$ and resolve Conjecture~1 of~\cite{Mergen26MI}.
+
+\begin{theorem}[Exact Binary MI Continuity Modulus]\label{thm:binary-mi}
+The unrestricted binary mutual-information continuity modulus $M_2(\varepsilon)$ in~\eqref{eq:mi-mod} satisfies $M_2(0) = 0$ and $M_2(\varepsilon) = 1$ bit for all $\varepsilon \ge \sqrt{2} - 1$. For every $0 < \varepsilon < \sqrt{2} - 1$, set $t := \varepsilon / 2$. Then the cubic polynomial
+\begin{equation}\label{eq:mi-cubic}
+  f_t(b) \;:=\; b^3 + (t - 1)b^2 - t\,b + \frac{t}{2}
+\end{equation}
+has a unique root $b = b(\varepsilon)$ in $[0, 1/2]$, which lies strictly in $(t, \frac{1}{2} - t)$. Putting $p := b + t \in (\varepsilon, 1/2)$, the exact continuity modulus in bits is
+\begin{equation}\label{eq:mi-exact}
+  M_2(\varepsilon) \;=\; 2\bigl(h(p) - h(b)\bigr) + p\,h\!\left(\frac{\varepsilon}{p}\right) + \varepsilon.
+\end{equation}
+Moreover, as $\varepsilon \downarrow 0$,
+\begin{equation}\label{eq:mi-expansion}
+  M_2(\varepsilon) \;=\; h(\varepsilon) + \varepsilon - \frac{1}{\ln 2}\varepsilon^{3/2} + O(\varepsilon^2).
+\end{equation}
+\end{theorem}
+
+\begin{IEEEproof}
+The case $\varepsilon = 0$ is immediate, and saturation $M_2(\varepsilon) = 1$ for $\varepsilon \ge \sqrt{2} - 1$ follows from $M_2(\varepsilon) \le \log_2 2 = 1$ together with $P = \operatorname{diag}(1/2, 1/2)$ and the independent product law $Q = (1-\alpha, \alpha)^\top(1-\alpha, \alpha)$ at $\alpha = 1 - 1/\sqrt{2}$, which satisfies $I(P) = 1$, $I(Q) = 0$, and $\TV(P, Q) = 2\alpha(1-\alpha) = \sqrt{2}-1$ (cf.~\cite{Mergen26MI}).
+
+Fix $0 < \varepsilon < \sqrt{2}-1$ and set $t := \varepsilon/2 \in (0, \frac{\sqrt{2}-1}{2})$.
+
+\emph{Step 1 (Unique cubic root):} For $0 \le x < y \le 1/2$, factoring $f_t(y) - f_t(x)$ gives
+\[
+  f_t(y) - f_t(x) \;=\; (y - x)\Bigl[(x^2 + x y + y^2) + (t - 1)(x + y) - t\Bigr].
+\]
+Since $0 \le x < y \le 1/2$ forces $0 < x + y < 1$, we have $x^2 + xy + y^2 \le (x+y)^2 < x + y$ and $t(x + y - 1) < 0$. Thus $f_t$ is strictly decreasing on $[0, 1/2]$. At the endpoints of $[t, \frac{1}{2}-t]$,
+\begin{align*}
+  f_t(t) &= 2t\left(t - \frac{1}{2}\right)^2 \;>\; 0, \\
+  f_t\!\left(\frac{1}{2} - t\right) &= \frac{1}{8}\bigl(4t^2 + 4t - 1\bigr) \;=\; \frac{1}{8}\bigl(\varepsilon^2 + 2\varepsilon - 1\bigr) \;<\; 0,
+\end{align*}
+because $\varepsilon < \sqrt{2} - 1$. By the intermediate value theorem, $f_t$ has a unique root $b \in [0, 1/2]$, which lies in $(t, \frac{1}{2} - t)$.
+
+\emph{Step 2 (Lower bound):} For $b \in (t, \frac{1}{2}-t)$ and $p = b + t \in (\varepsilon, 1/2)$, consider the $2\times 2$ probability tables
+\[
+  P \;=\; \begin{pmatrix} 1 - p & 0 \\ 0 & p \end{pmatrix}, \qquad
+  Q \;=\; \begin{pmatrix} 1 - p & \varepsilon/2 \\ \varepsilon/2 & p - \varepsilon \end{pmatrix}.
+\]
+Both are valid probability tables with $\omega(P, Q) = (1-p) + (p-\varepsilon) = 1 - \varepsilon$, so $\TV(P, Q) = \varepsilon$. Here $I(P) = h(p)$, while $Q$ has both marginals equal to $(1 - p + \varepsilon/2,\, p - \varepsilon/2) = (1 - b,\, b)$, so
+\begin{align*}
+  I(P) - I(Q)
+  &= h(p) - 2h(b) + \eta_2(1 - p) + \eta_2(p - \varepsilon) + 2\eta_2(\varepsilon/2) \\
+  &= 2\bigl(h(p) - h(b)\bigr) + \bigl[\eta_2(p - \varepsilon) + \eta_2(\varepsilon) - \eta_2(p)\bigr] + \varepsilon \\
+  &= 2\bigl(h(p) - h(b)\bigr) + p\,h\!\left(\frac{\varepsilon}{p}\right) + \varepsilon,
+\end{align*}
+using $\eta_2(1-p) = h(p) - \eta_2(p)$ and $2\eta_2(\varepsilon/2) = \eta_2(\varepsilon) + \varepsilon$. Hence $M_2(\varepsilon)$ is at least the right-hand side of~\eqref{eq:mi-exact}.
+
+\emph{Step 3 (Upper bound):} By Theorem~\ref{thm:attainment}(1), $M_2(\varepsilon)$ is attained by a $2\times 2$ pair $P = \operatorname{diag}(u, v)$ and $Q = \begin{psmallmatrix} x & a \\ c & y \end{psmallmatrix}$ with $u + v = 1$, $x + a + c + y = 1$, and $\omega(P, Q) = \min(u, x) + \min(v, y) \ge 1 - \varepsilon$. Relabeling both alphabets simultaneously, assume $y \le x$. Notice that $\min(u, x) + \min(v, y) \ge 1 - \varepsilon$ and $u + v = 1$ force $v \le y + \varepsilon$, whence $I_{\mathrm{nat}}(P) = h_{\mathrm{nat}}(v) \le h_{\mathrm{nat}}(\min(1/2, y + \varepsilon))$, where $h_{\mathrm{nat}}(q) := G_{\mathrm{nat}}(q, 1-q)$.
+
+Set $s := (a + c)/2 \ge 0$, so $x + y + 2s = 1$. Let $y_0 := \frac{1 - \varepsilon - \sqrt{1 - 2\varepsilon}}{2} \in (0, \frac{1}{2}-\varepsilon)$ be the smaller root of $y(1 - y - \varepsilon) = (\varepsilon/2)^2$ (well-defined because $\varepsilon < \sqrt{2}-1 < 1/2$ makes $y(1 - y - \varepsilon) > (\varepsilon/2)^2$ at $y = \frac{1}{2} - \varepsilon$).
+\begin{itemize}
+  \item \emph{Case 1 ($y \le y_0$):} Since $I_{\mathrm{nat}}(Q) \ge 0$ and $y + \varepsilon \le y_0 + \varepsilon < 1/2$, we have $I_{\mathrm{nat}}(P) - I_{\mathrm{nat}}(Q) \le h_{\mathrm{nat}}(y + \varepsilon) \le h_{\mathrm{nat}}(y_0 + \varepsilon) = \Phi(y_0)$, where $\Phi(y) := h_{\mathrm{nat}}(y + \varepsilon) - J_{\mathrm{nat}}\!\begin{psmallmatrix} 1-y-\varepsilon & \varepsilon/2 \\ \varepsilon/2 & y \end{psmallmatrix}$ (at $y = y_0$, the table has determinant $y_0(1-y_0-\varepsilon) - (\varepsilon/2)^2 = 0$, hence zero MI).
+  \item \emph{Case 2 ($y > y_0$ and $s^2 > x y$):} Then $x = 1 - y - 2s < y^{-1} s^2$, which together with $x + y = 1 - 2s \ge \omega(P, Q) \ge 1 - \varepsilon$ forces $s \le \varepsilon/2$ and thus $x = 1 - y - 2s \ge 1 - y - \varepsilon$, giving $x y \ge y(1 - y - \varepsilon) > y_0(1 - y_0 - \varepsilon) = (\varepsilon/2)^2 \ge s^2$ for $y \in (y_0, \frac{1-\varepsilon}{2}]$, a contradiction. (Note $y \le x$ and $x + y \le 1$ imply $y \le \frac{1}{2}$; if $y \in (\frac{1-\varepsilon}{2}, \frac{1}{2}]$, then $s = \frac{1-x-y}{2} \le \frac{1-2y}{2} < \frac{\varepsilon}{2}$ and $x y \ge y^2 > (\frac{1-\varepsilon}{2})^2 > (\varepsilon/2)^2 \ge s^2$ as $\varepsilon < 1/2$, also impossible.) Hence $s^2 \le x y$ holds automatically whenever $y > y_0$.
+  \item \emph{Case 3 ($y > y_0$ and $s^2 \le x y$):} First, symmetrizing the off-diagonals from $(a, c)$ to $(s, s)$ weakly decreases $J_{\mathrm{nat}}$: by symmetry in $(a, c)$ assume $a \ge s$; for $a \in (s, 2s)$,
+  \[
+    \frac{d}{da}\,J_{\mathrm{nat}}\!\begin{pmatrix} x & a \\ 2s - a & y \end{pmatrix}
+    \;=\; \ln\frac{a(x + 2s - a)(y + 2s - a)}{(2s - a)(x + a)(y + a)} \;\ge\; 0,
+  \]
+  because the numerator minus denominator factors as $2(a - s)\bigl(xy - a(2s - a)\bigr) \ge 2(a - s)(xy - s^2) \ge 0$. Next, increasing the symmetric off-diagonal mass from $s \le \varepsilon/2$ up to $\varepsilon/2$ (reducing $x = 1 - y - 2s$ to $1 - y - \varepsilon$) weakly decreases $J_{\mathrm{nat}}\!\begin{psmallmatrix} 1-y-2s & s \\ s & y \end{psmallmatrix}$ whenever $s^2 \le (1-y-2s)y$, because its derivative in $s$ is
+  \[
+    2\ln\!\frac{s(x + s)}{x(s + y)} \;\le\; 0 \quad\Longleftrightarrow\quad s^2 \;\le\; x y.
+  \]
+  On the entire interval $y \in (y_0, \frac{1-\varepsilon}{2}]$, we have $(\varepsilon/2)^2 \le (1 - y - \varepsilon)y$, so this monotonicity holds throughout $[s, \varepsilon/2]$ and yields $J_{\mathrm{nat}}(Q) \ge J_{\mathrm{nat}}\!\begin{psmallmatrix} 1-y-\varepsilon & \varepsilon/2 \\ \varepsilon/2 & y \end{psmallmatrix}$. For $y \in (y_0, \frac{1}{2}-\varepsilon]$, this gives $I_{\mathrm{nat}}(P) - I_{\mathrm{nat}}(Q) \le \Phi(y)$. For $y \in (\frac{1}{2} - \varepsilon, \frac{1-\varepsilon}{2}]$, $I_{\mathrm{nat}}(P) \le \ln 2 = h_{\mathrm{nat}}(1/2)$, while $y \mapsto J_{\mathrm{nat}}\!\begin{psmallmatrix} 1-y-\varepsilon & \varepsilon/2 \\ \varepsilon/2 & y \end{psmallmatrix}$ has derivative $\ln\frac{y(1-y-\varepsilon/2)^2}{(1-y-\varepsilon)(y+\varepsilon/2)^2} \ge 0$ (since $y(1-y-\varepsilon/2)^2 - (1-y-\varepsilon)(y+\varepsilon/2)^2 = (1 - \varepsilon - 2y)(y(1-y-\varepsilon) - (\varepsilon/2)^2) \ge 0$), so $I_{\mathrm{nat}}(P) - I_{\mathrm{nat}}(Q) \le \Phi(\frac{1}{2} - \varepsilon)$. Finally, if $y \in (\frac{1-\varepsilon}{2}, \frac{1}{2}]$, then $s = \frac{1-x-y}{2} < \frac{\varepsilon}{2}$ and $x \ge y > \frac{1-\varepsilon}{2}$; shifting mass $\tau \in [0, \frac{\varepsilon}{2} - s]$ equally from both diagonal entries to both off-diagonals preserves all four marginals, so $\frac{d}{d\tau} J_{\mathrm{nat}}\!\begin{psmallmatrix} x-\tau & s+\tau \\ s+\tau & y-\tau \end{psmallmatrix} = 2\ln\frac{s + \tau}{\sqrt{(x-\tau)(y-\tau)}} \le 0$ as long as the determinant $(x-\tau)(y-\tau) - (s+\tau)^2 = xy - s^2 - \tau$ remains nonnegative. At the endpoint $\tau = \frac{\varepsilon}{2} - s$, $x' = x - \tau$ and $y' = y - \tau$ satisfy $x' + y' = 1 - \varepsilon$ and $y' \in (\frac{1}{2} - \varepsilon, \frac{1-\varepsilon}{2}]$ (so $x' y' - (\varepsilon/2)^2 > 0$), reducing again to $\Phi(\frac{1}{2}-\varepsilon)$.
+\end{itemize}
+Thus every feasible pair satisfies $I_{\mathrm{nat}}(P) - I_{\mathrm{nat}}(Q) \le \max_{y \in [y_0,\, 1/2-\varepsilon]} \Phi(y)$. Differentiating $\Phi(y)$ on $(y_0, \frac{1}{2}-\varepsilon)$ gives
+\[
+  \Phi'(y) \;=\; \ln\frac{(1 - y - \varepsilon)^2(y + \varepsilon/2)^2}{(y + \varepsilon)\,y\,(1 - y - \varepsilon/2)^2},
+\]
+and direct polynomial expansion yields the exact factorization
+\begin{equation}\label{eq:deriv-cubic}
+  (1 - y - \varepsilon)^2\left(y + \frac{\varepsilon}{2}\right)^2 - (y + \varepsilon)\,y\left(1 - y - \frac{\varepsilon}{2}\right)^2 \;=\; \varepsilon\,f_{\varepsilon/2}\!\left(y + \frac{\varepsilon}{2}\right).
+\end{equation}
+At $b_0 := y_0 + t$, the defining quadratic $y_0(1 - y_0 - 2t) = t^2$ rewrites as $b_0^2 = b_0 - t$, whence $f_t(b_0) = t(\frac{1}{2} - t - b_0) > 0$. Because $f_t$ is strictly decreasing on $[0, 1/2]$ with unique root $b \in (b_0, \frac{1}{2}-t)$, putting $y^* := b - t \in (y_0, \frac{1}{2}-\varepsilon)$ yields $\Phi'(y) \ge 0$ on $(y_0, y^*]$ and $\Phi'(y) \le 0$ on $[y^*, \frac{1}{2}-\varepsilon)$, so $\Phi(y) \le \Phi(y^*)$ on $[y_0, \frac{1}{2}-\varepsilon]$. Dividing by $\ln 2$ proves~\eqref{eq:mi-exact}.
+
+\emph{Step 4 (Small-$\varepsilon$ expansion):} Let $t = \varepsilon/2 \downarrow 0$, $b = b(\varepsilon)$, and $p = b + t$. From $f_t(b) = 0$ we have $b^2(1 - b - t) = t(1/2 - b)$, which implies $b = \frac{1}{2}\sqrt{\varepsilon} + O(\varepsilon)$ and $p = \frac{1}{2}\sqrt{\varepsilon} + O(\varepsilon)$. Set $w(u) := (1 - u)\ln(1 - u)$ for $u < 1$. Direct algebraic regrouping of~\eqref{eq:mi-exact} minus $h(\varepsilon) + \varepsilon$ cancels all $\ln p$ and $\ln \varepsilon$ singularities identically:
+\begin{align}
+  (\ln 2)\bigl[M_2(\varepsilon) - h(\varepsilon) - \varepsilon\bigr]
+  &= p\!\left(2w\!\left(\frac{\varepsilon}{2p}\right) - w\!\left(\frac{\varepsilon}{p}\right)\right)
+     + \varepsilon\ln(1 - p) \nonumber \\
+  &\quad + 2(1 - p)\,w\!\left(-\frac{\varepsilon}{2(1 - p)}\right) + w(\varepsilon). \label{eq:combined-exp}
+\end{align}
+Since $w(u) = -u + \frac{1}{2}u^2 + O(u^3)$ as $u \to 0$, we obtain $2w(\frac{\varepsilon}{2p}) - w(\frac{\varepsilon}{p}) = -\frac{\varepsilon^2}{4 p^2} + O(\varepsilon^{3/2})$ (as $\varepsilon/p = O(\sqrt{\varepsilon})$), $\varepsilon\ln(1 - p) = -\varepsilon p + O(\varepsilon^2)$, $2(1 - p)w(-\frac{\varepsilon}{2(1-p)}) = \varepsilon + O(\varepsilon^2)$, and $w(\varepsilon) = -\varepsilon + O(\varepsilon^2)$. Substituting into~\eqref{eq:combined-exp} cancels $\pm \varepsilon$ and leaves
+\begin{align*}
+  (\ln 2)\bigl[M_2(\varepsilon) - h(\varepsilon) - \varepsilon\bigr]
+  &\;=\; -\frac{\varepsilon^2}{4p} - \varepsilon p + O(\varepsilon^2) \\
+  &\;=\; -\varepsilon^{3/2} - \frac{\varepsilon\bigl(p - \sqrt{\varepsilon}/2\bigr)^2}{p} + O(\varepsilon^2)
+  \;=\; -\varepsilon^{3/2} + O(\varepsilon^2),
+\end{align*}
+using $|p - \sqrt{\varepsilon}/2| = O(\varepsilon)$ and $p \asymp \sqrt{\varepsilon}$. Dividing by $\ln 2$ proves~\eqref{eq:mi-expansion}.
+\end{IEEEproof}
+
+\section{Exact Binary Conditional Mutual Information Continuity Modulus}\label{sec:binary-cmi}
+
+We now establish the exact binary CMI modulus. The centerpiece is a homogeneous block-tangent inequality for pairs of $2 \times 2$ nonnegative tables whose total masses need not coincide.
+
+\begin{lemma}[Homogeneous Block Tangent for Binary CMI]\label{lem:cmi-tangent}
+Let $r \in (0, 1)$, and set
+\begin{equation}\label{eq:cmi-tangent-coeffs}
+  c \;:=\; \ln(1 + r), \qquad
+  L \;:=\; \ln\!\left(\frac{1 + r}{r}\right), \qquad
+  K \;:=\; L - \ln 2 \;=\; \ln\!\left(\frac{1 + r}{2r}\right) \;>\; 0.
+\end{equation}
+Then for all nonnegative reals $u, v, x, a, b, y \ge 0$, letting $P = \operatorname{diag}(u, v)$, $Q = \begin{psmallmatrix} x & a \\ b & y \end{psmallmatrix}$, and $m := \omega(P, Q) = \min(u, x) + \min(v, y)$,
+\begin{equation}\label{eq:block-tangent}
+  J_{\mathrm{nat}}(P) - J_{\mathrm{nat}}(Q) \;\le\; c\,m + L\,(u + v - m) + K\,(x + a + b + y - m).
+\end{equation}
+\end{lemma}
+
+\begin{IEEEproof}
+By symmetry (swapping both rows and both columns), assume $y \le x$. If $x = 0$, then $y = 0$, $m = 0$, and $J_{\mathrm{nat}}(Q) \ge 0$, while $J_{\mathrm{nat}}(P) = G_{\mathrm{nat}}(u, v) \le (u+v)\ln 2 \le L(u+v)$ (as $L = \ln(1 + 1/r) > \ln 2$), so~\eqref{eq:block-tangent} holds immediately. Suppose $x > 0$. By positive homogeneity of degree $1$ in all six variables $(u, v, x, a, b, y)$, divide through by $x$ to normalize $x = 1$ and $z := y \in [0, 1]$. Setting $s := 2L - \ln 2 - c = K + L - c$, inequality~\eqref{eq:block-tangent} rearranges equivalently to
+\begin{equation}\label{eq:norm-tangent}
+  G_{\mathrm{nat}}(u, v) - L(u + v) + s\bigl(\min(u, 1) + \min(v, z)\bigr)
+  \;\le\; J_{\mathrm{nat}}\!\begin{pmatrix} 1 & a \\ b & z \end{pmatrix} + K(1 + a + b + z).
+\end{equation}
+
+\emph{Step 1 (Upper-bounding the left-hand side over $u, v \ge 0$):} Write $g(u, v) := G_{\mathrm{nat}}(u, v) - L(u + v) + s(\min(u, 1) + \min(v, z))$. Since $G_{\mathrm{nat}}$ is concave and $1$-homogeneous with $\nabla G_{\mathrm{nat}}(1, \theta) = (\ln(1+\theta), \ln((1+\theta)/\theta))$ for any $\theta > 0$, we have $G_{\mathrm{nat}}(u, v) \le u\ln(1+\theta) + v\ln((1+\theta)/\theta)$ for all $u, v \ge 0$.
+\begin{itemize}
+  \item If $0 \le z \le r$, take $\theta = r$, so $G_{\mathrm{nat}}(u, v) \le c u + L v$. Then $g(u, v) \le (c - L)u + s\min(u, 1) + s\min(v, z)$. Since $c - L = \ln r < 0$ and $c - L + s = K > 0$, $(c - L)u + s\min(u, 1) \le K$ (maximized at $u = 1$), while $s\min(v, z) \le s z$ (as $s = K + L - c > 0$). Thus $g(u, v) \le K + s z$.
+  \item If $r < z \le 1$, take $\theta = z$, so $G_{\mathrm{nat}}(u, v) \le \alpha u + \beta v$ with $\alpha = \ln(1+z)$ and $\beta = \ln((1+z)/z)$. Since $r < z \le 1$, we have $\alpha \le \ln 2 < L$ and $\beta < \ln((1+r)/r) = L$, while $\alpha - L + s = \ln\frac{1+z}{2r} > 0$ and $\beta - L + s = \ln\frac{1+z}{2rz} > 0$. Hence $(\alpha - L)u + s\min(u, 1) \le \alpha - L + s$ and $(\beta - L)v + s\min(v, z) \le (\beta - L + s)z$, giving $g(u, v) \le \alpha + \beta z + (s - L)(1 + z) = G_{\mathrm{nat}}(1, z) + (K - c)(1 + z)$.
+\end{itemize}
+Combining both cases gives $g(u, v) \le B(z)$, where
+\[
+  B(z) \;:=\;
+  \begin{cases}
+    K + s\,z, & 0 \le z \le r, \\
+    G_{\mathrm{nat}}(1, z) + (K - c)(1 + z), & r < z \le 1.
+  \end{cases}
+\]
+
+\emph{Step 2 (Symmetrizing the right-hand side):} Define the symmetric cost $C_K(z, t) := J_{\mathrm{nat}}\!\begin{psmallmatrix} 1 & t \\ t & z \end{psmallmatrix} + K(1 + z + 2t)$ for $t \ge 0$, and put $t_0 := (a + b)/2$. If $t_0^2 \le z$, symmetrizing off-diagonals weakly decreases $J_{\mathrm{nat}}$ while preserving total mass, so the right-hand side of~\eqref{eq:norm-tangent} is $\ge C_K(z, t_0)$. If $t_0^2 > z$, then $t_0 > \sqrt{z}$ and $J_{\mathrm{nat}}(\begin{psmallmatrix} 1 & a \\ b & z \end{psmallmatrix}) \ge 0 = J_{\mathrm{nat}}(\begin{psmallmatrix} 1 & \sqrt{z} \\ \sqrt{z} & z \end{psmallmatrix})$, so because $K > 0$ the right-hand side is $\ge K(1 + z + 2\sqrt{z}) = C_K(z, \sqrt{z})$. It therefore suffices to show $B(z) \le C_K(z, t)$ for all $z \in [0, 1]$ and $t \ge 0$.
+
+\emph{Step 3 (Global diagonal bound for all $z \ge 0$, covering $z \ge r$):} Using the identity $\eta(2t) = 2\eta(t) - 2t\ln 2$, direct expansion gives
+\begin{align*}
+  G_{\mathrm{nat}}(1, z) - J_{\mathrm{nat}}\!\begin{pmatrix} 1 & t \\ t & z \end{pmatrix}
+  &= 2\bigl(G_{\mathrm{nat}}(1, t) + G_{\mathrm{nat}}(z, t)\bigr) - G_{\mathrm{nat}}(1 + z, 2t) - 2t\ln 2 \\
+  &\le G_{\mathrm{nat}}(1 + z, 2t) - 2t\ln 2,
+\end{align*}
+where the inequality is superadditivity $G_{\mathrm{nat}}(1, t) + G_{\mathrm{nat}}(z, t) \le G_{\mathrm{nat}}(1 + z, 2t)$. Applying the tangent upper bound $G_{\mathrm{nat}}(1+z, 2t) \le c(1+z) + 2Lt$ (from concavity of $G_{\mathrm{nat}}$ at $(1, r)$) and recalling $L - \ln 2 = K$ immediately yields, for \emph{all} $z \ge 0$ and $t \ge 0$,
+\begin{equation}\label{eq:diag-ge}
+  G_{\mathrm{nat}}(1, z) + (K - c)(1 + z) \;\le\; C_K(z, t).
+\end{equation}
+In particular,~\eqref{eq:diag-ge} establishes $B(z) \le C_K(z, t)$ for every $z \in (r, 1]$, and at $z = r$ (where $G_{\mathrm{nat}}(1, r) = c + r L$ implies $G_{\mathrm{nat}}(1, r) + (K - c)(1 + r) = K + s r$) gives the right-endpoint bound $K + s r \le C_K(r, t)$ for all $t \ge 0$.
+
+\emph{Step 4 (Small-$z$ branch $z \in [0, r]$ via the rational stationary envelope):} At $z = 0$, $C_K(0, t) = J_{\mathrm{nat}}\!\begin{psmallmatrix} 1 & t \\ t & 0 \end{psmallmatrix} + K(1+2t) \ge K = B(0)$. Fix $z \in (0, r]$ and set $k := \frac{2r}{1+r} \in (0, 1)$, so $K = -\ln k$. For $t > 0$,
+\[
+  \frac{\partial}{\partial t} C_K(z, t) \;=\; 2\ln\!\frac{t(1 + z + 2t)}{k(1 + t)(z + t)}.
+\]
+The ratio $t \mapsto \frac{t(1+z+2t)}{(1+t)(z+t)} = \frac{2t^2 + (1+z)t}{t^2 + (1+z)t + z}$ has positive derivative $\frac{(1+z)t^2 + 4zt + z(1+z)}{(t^2+(1+z)t+z)^2} > 0$, increasing strictly from $0$ at $t = 0$ to $2 > k$ as $t \to \infty$. Hence $t \mapsto C_K(z, t)$ has a unique global minimizer $t^*(z) > 0$, characterized by
+\begin{equation}\label{eq:stat-eq}
+  t(1 + z + 2t) \;=\; k(1 + t)(z + t).
+\end{equation}
+Solving~\eqref{eq:stat-eq} linearly for $z$ yields the explicit rational parametrization of the stationary branch:
+\begin{equation}\label{eq:rational-branch}
+  z(t) \;:=\; \frac{(1 - k)t + (2 - k)t^2}{k - (1 - k)t}, \qquad 0 < t < \frac{k}{1 - k}.
+\end{equation}
+On $(0, \frac{k}{1-k})$, $z(t)$ is strictly positive with strictly positive derivative $z'(t) > 0$, mapping $(0, \frac{k}{1-k})$ bijectively onto $(0, \infty)$; let $t_r \in (0, \frac{k}{1-k})$ be the unique point with $z(t_r) = r$. Define the envelope gap $\Delta(t) := C_K(z(t), t) - (K + s\,z(t))$ on $(0, t_r]$. Since $\frac{\partial C_K}{\partial t}(z(t), t) = 0$, the chain rule gives
+\[
+  \Delta'(t) \;=\; z'(t)\!\left[\frac{\partial C_K}{\partial z}\bigl(z(t), t\bigr) - s\right]
+  \;=\; z'(t)\!\left[\ln\!\left(\frac{z(t)(1 + z(t) + 2t)}{k(z(t) + t)^2}\right) - s\right].
+\]
+Using~\eqref{eq:stat-eq} (which gives $\frac{1+z+2t}{k(z+t)} = \frac{1+t}{t}$) and substituting~\eqref{eq:rational-branch} produces the exact rational simplification
+\begin{equation}\label{eq:slope-identity}
+  \frac{z(t)(1 + t)}{t(z(t) + t)} \;=\; 2 - k + \frac{1 - k}{t}.
+\end{equation}
+Because $z'(t) > 0$ and $t \mapsto \ln(2 - k + \frac{1-k}{t}) - s$ is strictly decreasing on $(0, t_r]$, $\Delta'(t)$ can change sign at most once, and only from positive to negative. Consequently, $\Delta(t) \ge \min(\lim_{u \downarrow 0} \Delta(u),\, \Delta(t_r))$ for every $t \in (0, t_r]$. As $u \downarrow 0$, $z(u) \to 0$ and $C_K(z(u), u) \to K$, so $\lim_{u \downarrow 0} \Delta(u) = 0$; at $t = t_r$, Step~3 yields $\Delta(t_r) = C_K(r, t_r) - (K + s r) \ge 0$. Therefore $\Delta(t) \ge 0$ for all $t \in (0, t_r]$, so $C_K(z, t) \ge C_K(z, t^*(z)) \ge K + s z = B(z)$ for all $z \in (0, r]$ and $t \ge 0$. This completes the proof.
+\end{IEEEproof}
+
+\begin{theorem}[Exact Binary CMI Continuity Modulus]\label{thm:binary-cmi}
+The unrestricted binary conditional mutual-information continuity modulus $M_2^{\mathrm{c}}(\varepsilon)$ in~\eqref{eq:cmi-mod} satisfies
+\begin{equation}\label{eq:cmi-exact}
+  M_2^{\mathrm{c}}(\varepsilon) \;=\;
+  \begin{cases}
+    (1 + \varepsilon)\,h\!\left(\dfrac{2\varepsilon}{1 + \varepsilon}\right) - \varepsilon, & 0 \le \varepsilon \le \dfrac{1}{3}, \\[8pt]
+    1, & \varepsilon \ge \dfrac{1}{3},
+  \end{cases}
+  \qquad\text{(in bits).}
+\end{equation}
+Moreover, as $\varepsilon \downarrow 0$,
+\begin{equation}\label{eq:cmi-expansion}
+  M_2^{\mathrm{c}}(\varepsilon) \;=\; 2h(\varepsilon) - 3\varepsilon + O(\varepsilon^2)
+  \;=\; 2\varepsilon\log_2\!\frac{1}{\varepsilon} + \left(\frac{2}{\ln 2} - 3\right)\varepsilon + O(\varepsilon^2).
+\end{equation}
+\end{theorem}
+
+\begin{IEEEproof}
+At $\varepsilon = 0$, $M_2^{\mathrm{c}}(0) = 0$.
+
+\emph{Step 1 (Lower bound and saturation):} For any $\varepsilon \in [0, 1/3]$, consider the two-slice pair $(P, Q)$ on $\{0, 1\}^3$ from~\cite{Mergen26MI} with slices indexed by $Z \in \{0, 1\}$:
+\[
+  P^{(0)} = \begin{pmatrix} 0 & \frac{1-\varepsilon}{2} \\ \varepsilon & 0 \end{pmatrix},\quad
+  P^{(1)} = \begin{pmatrix} \frac{1-\varepsilon}{4} & 0 \\ 0 & \frac{1-\varepsilon}{4} \end{pmatrix},\quad
+  Q^{(0)} = \begin{pmatrix} 0 & \frac{1-\varepsilon}{2} \\ 0 & 0 \end{pmatrix},\quad
+  Q^{(1)} = \begin{pmatrix} \frac{1-\varepsilon}{4} & \frac{\varepsilon}{2} \\ \frac{\varepsilon}{2} & \frac{1-\varepsilon}{4} \end{pmatrix}.
+\]
+Both $P$ and $Q$ are valid probability laws with $\TV(P, Q) = \varepsilon$. Direct evaluation gives $J(P^{(0)}) = \frac{1+\varepsilon}{2}h(\frac{2\varepsilon}{1+\varepsilon})$, $J(P^{(1)}) = \frac{1-\varepsilon}{2}$, $J(Q^{(0)}) = 0$, and $J(Q^{(1)}) = \frac{1+\varepsilon}{2}\bigl(1 - h(\frac{2\varepsilon}{1+\varepsilon})\bigr)$, so
+\[
+  I(X;Y\mid Z)_P - I(X;Y\mid Z)_Q \;=\; (1 + \varepsilon)\,h\!\left(\frac{2\varepsilon}{1 + \varepsilon}\right) - \varepsilon.
+\]
+At $\varepsilon = 1/3$, this evaluates to $\frac{4}{3}h(1/2) - \frac{1}{3} = 1$. Since $M_2^{\mathrm{c}}(\varepsilon) \le \log_2 2 = 1$, this proves both the lower bound on $[0, 1/3]$ and saturation $M_2^{\mathrm{c}}(\varepsilon) = 1$ for all $\varepsilon \ge 1/3$.
+
+\emph{Step 2 (Upper bound for $0 < \varepsilon < 1/3$):} Fix $\varepsilon \in (0, 1/3)$ and set $r := \frac{2\varepsilon}{1 - \varepsilon} \in (0, 1)$, so $1 + r = \frac{1 + \varepsilon}{1 - \varepsilon}$ and $\frac{1 + r}{r} = \frac{1 + \varepsilon}{2\varepsilon}$. Let $(P, Q)$ be any pair of probability distributions on $[2] \times \cY \times \cZ$ with $\TV(P, Q) \le \varepsilon$ and $I(X;Y\mid Z)_P \ge I(X;Y\mid Z)_Q$. By Lemma~\ref{lem:compression} applied slice-by-slice, we may assume $\cY = [2]$ and every slice $P^{(z)} = \operatorname{diag}(u_z, v_z)$ is diagonal while preserving $\sum_z (u_z + v_z) = 1$, $\sum_z \sum_{x,y} Q^{(z)}_{xy} = 1$, and $\sum_z m_z = \omega(P, Q) \ge 1 - \varepsilon$ (where $m_z := \omega(P^{(z)}, Q^{(z)})$). Applying Lemma~\ref{lem:cmi-tangent} to every slice $z \in \cZ$ and summing over $z$ yields
+\begin{align*}
+  I_{\mathrm{nat}}(X;Y\mid Z)_P - I_{\mathrm{nat}}(X;Y\mid Z)_Q
+  &\le c\,\omega(P, Q) + (L + K)\bigl(1 - \omega(P, Q)\bigr) \\
+  &= c + (L + K - c)\,\TV(P, Q).
+\end{align*}
+Because $L + K - c = 2\ln\frac{1+r}{r} - \ln 2 - \ln(1+r) = \ln\frac{1+r}{2r^2} > 0$ (since $2r^2 < 1 + r$ on $r \in (0, 1)$) and $\TV(P, Q) \le \varepsilon$, we may replace $\TV(P, Q)$ by $\varepsilon$:
+\begin{align*}
+  I_{\mathrm{nat}}(X;Y\mid Z)_P - I_{\mathrm{nat}}(X;Y\mid Z)_Q
+  &\le (1 - \varepsilon)\ln(1 + r) + \varepsilon\ln\frac{(1+r)^2}{2r^2} \\
+  &= (1 - \varepsilon)\ln\!\frac{1 + \varepsilon}{1 - \varepsilon} + 2\varepsilon\ln\!\frac{1 + \varepsilon}{2\varepsilon} - \varepsilon\ln 2 \\
+  &= (1 + \varepsilon)\,h_{\mathrm{nat}}\!\left(\frac{2\varepsilon}{1 + \varepsilon}\right) - \varepsilon\ln 2.
+\end{align*}
+Dividing by $\ln 2$ proves the matching upper bound for all $\varepsilon \in (0, 1/3)$. At $\varepsilon = 1/3$, the upper bound $M_2^{\mathrm{c}}(1/3) \le 1$ is immediate.
+
+\emph{Step 3 (Small-$\varepsilon$ expansion):} For $0 < \varepsilon \le 1/4$, put $u := \frac{2\varepsilon}{1+\varepsilon} \in (0, 1/2)$ and $1 - u = \frac{1-\varepsilon}{1+\varepsilon}$. Expanding in nats via $|\ln(1 \pm \varepsilon) \mp \varepsilon| \le 2\varepsilon^2$,
+\begin{align*}
+  (1 + \varepsilon)\,h_{\mathrm{nat}}\!\left(\frac{2\varepsilon}{1+\varepsilon}\right) - \varepsilon\ln 2
+  &= 2\varepsilon\ln\!\frac{1+\varepsilon}{2\varepsilon} + (1 - \varepsilon)\ln\!\frac{1+\varepsilon}{1-\varepsilon} - \varepsilon\ln 2 \\
+  &= 2\varepsilon\ln\frac{1}{\varepsilon} - 3\varepsilon\ln 2 + 2\varepsilon + O(\varepsilon^2).
+\end{align*}
+Dividing by $\ln 2$ gives $2\varepsilon\log_2(1/\varepsilon) + (\frac{2}{\ln 2} - 3)\varepsilon + O(\varepsilon^2)$; comparing with $2h(\varepsilon) = 2\varepsilon\log_2(1/\varepsilon) + \frac{2}{\ln 2}\varepsilon + O(\varepsilon^2)$ yields $2h(\varepsilon) - 3\varepsilon + O(\varepsilon^2)$, proving~\eqref{eq:cmi-expansion}.
+\end{IEEEproof}
+
+\section{Discussion}\label{sec:discussion}
+
+Theorems~\ref{thm:attainment}--\ref{thm:binary-cmi} complete the exact continuity picture for binary classical mutual information and conditional mutual information under total variation distance, showing quantitatively how much tighter the true moduli are than the Fano/Alhejji--Smith triangle envelopes: for $d = 2$, $M_2(\varepsilon)$ falls below $h(\varepsilon) + \varepsilon$ by $\frac{1}{\ln 2}\varepsilon^{3/2} + O(\varepsilon^2)$, while $M_2^{\mathrm{c}}(\varepsilon)$ falls below $2h(\varepsilon)$ by $3\varepsilon + O(\varepsilon^2)$ and takes the closed rational-entropy form $(1+\varepsilon)h(\frac{2\varepsilon}{1+\varepsilon}) - \varepsilon$ throughout $[0, 1/3]$.
+
+Two natural extensions remain open: (i) using the general alphabet-reduction theorem (Theorem~\ref{thm:attainment}) to determine the exact moduli $M_d(\varepsilon)$ and $M_d^{\mathrm{c}}(\varepsilon)$ for $d \ge 3$ (where $M_d(\varepsilon)$ exhibits the $2h(\varepsilon)$ leading scaling established in~\cite{Mergen26MI}), and (ii) investigating whether an analogous output-compression and rational-envelope mechanism extends to classical--quantum or fully quantum mutual information under trace distance.
+
+\begin{remark}[Formal Verification in Lean~4]\label{rem:lean}
+Lemmas~\ref{lem:compression} and~\ref{lem:cmi-tangent} and Theorems~\ref{thm:attainment}--\ref{thm:binary-cmi} (including output compression for arbitrary nonnegative tables, three-weight pivoting, finite-alphabet attainment for every $d \ge 1$, the cubic root and exact binary MI modulus, the rational stationary envelope and unequal-mass block tangent for binary CMI, the exact binary CMI modulus, and both $O(\varepsilon^2)$ asymptotic expansions) have been completely formalized and kernel-verified in Lean~4 using only standard axioms. The formalization is publicly archived at \url{https://github.com/gokhanmergen/agentic-information-theory}.
+\end{remark}
+
+\section*{Acknowledgment}
+
+This work was carried out by AI agents under human direction. The main results were validated by machine-checked Lean~4 proofs and were cross-checked by independent AI referee agents; no separate human peer review was performed. The research of G\"okhan Mergen was conducted in his personal capacity and outside the scope of his employment with Alphabet Inc. The views expressed are his own and do not necessarily reflect those of his employer.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

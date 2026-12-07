@@ -1,0 +1,411 @@
+\documentclass[12pt,draftclsnofoot,onecolumn,journal]{IEEEtran}
+\usepackage{newtxtext}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
+\hypersetup{
+  pdftitle={Multilinear Support-Rank Bounds and Fourier Linear Programming for Trifferent Codes},
+  pdfauthor={G\"okhan Mergen},
+  pdfsubject={Information Theory Preprint},
+  pdfkeywords={Delsarte linear programming, Fourier analysis, multilinear polynomial method, Ruzsa distance, trifferent codes, zero-error list decoding}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{remark}{Remark}
+
+\setlength{\emergencystretch}{2em}
+
+\newcommand{\FF}{\mathbb{F}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\aff}{\operatorname{aff}}
+\newcommand{\Unif}{\mathrm{Unif}}
+\newcommand{\cA}{\mathcal{A}}
+
+\title{Multilinear Support-Rank Bounds and Fourier Linear Programming for Trifferent Codes}
+
+\author{%
+  G\"okhan Mergen\thanks{G\"okhan Mergen (e-mail: \href{mailto:gokhanmergen@gmail.com}{gokhanmergen@gmail.com}).
+The research, drafting and checking were carried out by AI agents under human direction; the results
+identified in the text as formally verified are validated by Lean~4 proofs, and all proofs
+were cross-checked by independent agents. Companion page: \url{https://www.gokhanmergen.com/agentic-information-theory/papers/trifferent-fourier-support-rank.html}; source and verification artifacts: \url{https://github.com/gokhanmergen/agentic-information-theory}.}\\[0.6ex]{\normalsize\upshape December~6, 2026} % PAPER-DATE
+}
+
+\begin{document}
+
+\markboth{Support-Rank and Fourier LP Bounds for Trifferent Codes}{Support-Rank and Fourier LP Bounds for Trifferent Codes}
+
+\maketitle
+\thispagestyle{plain}
+
+\begin{abstract}
+A ternary code $C \subseteq \mathbb{F}_3^n$ is trifferent if every three distinct codewords have a coordinate containing all three symbols. Whether the maximum size $T(n)$ of a trifferent code satisfies $\limsup_{n\to\infty} n^{-1}\log_2 T(n) < \log_2(3/2) \approx 0.58496$, improving Elias's 1988 exponential rate, remains open. We introduce an unconditional, dimension-free multilinear polynomial rank method over $\mathbb{F}_3$ for repeated differences and pair it with a finite Fourier first linear-programming (LP) inequality on subspaces. First, for every nonzero $u \in \mathbb{F}_3^n$ of weight $w$, we prove $|C \cap (C - u)| \le 2^w$ ($w$ even) and $|C \cap (C - u)| \le \frac{3}{2}\cdot 2^w$ (all $u \neq 0$), matched up to $\Theta(w^{-1/2})$ by a deterministic construction achieving $3\binom{w}{\lfloor(w-1)/2\rfloor}$; the same multilinear matrix bounds the $\mathbb{F}_3$-rank of every exact-support pair graph's signed incidence matrix by $2^w$. Second, coupling this bound with a spectral Fourier LP inequality yields strict Elias-beating bounds on $\limsup_{n\to\infty} n^{-1}\log_2|C_n|$ for nonlinear codes: below $0.5846$ when relative affine dimension is at most $13/25 = 0.52$ (below $0.5713$ at $1/2$), below $0.58495$ at affine density at least $e^{-n/6}$ (below $0.4638$ at $e^{-n/20}$), and at most $0.348222$ at subexponential inverse affine density, extending the linear-code MRRW1 bound to dense nonlinear codes. We also prove an exact coset-localization identity for the entropic Ruzsa distance to any subspace.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Delsarte linear programming, Fourier analysis, multilinear polynomial method, Ruzsa distance, trifferent codes, zero-error list decoding.
+\end{IEEEkeywords}
+
+\section{Introduction}\label{sec:intro}
+
+\IEEEPARstart{A}{} subset $C \subseteq \FF_3^n$ is called a \emph{trifferent code} (or $(3, 2)$-hash family) if for every three distinct codewords $x, y, z \in C$ there exists a coordinate $i \in [n] := \{1, \dots, n\}$ where $\{x_i, y_i, z_i\} = \FF_3$. Let $T(n)$ denote the maximum cardinality of a trifferent code of length $n$. Equivalently, $\limsup_{n\to\infty} n^{-1}\log_2 T(n)$ is the zero-error list-decoding capacity $C_{3/2, 2}$ of the $3/2$-channel with list size $2$, introduced by Elias~\cite{Elias88} and K\"orner and Marton~\cite{KornerMarton88}.
+
+Despite nearly four decades of effort, the asymptotic rate of $T(n)$ remains wide open. The best known lower bound is K\"orner and Marton's~\cite{KornerMarton88} random-coding rate $\frac{1}{4}\log_2(9/5) \approx 0.2120$ bits per coordinate. On the upper-bound side, Elias's~\cite{Elias88} averaging argument gives $T(n) \le 2(3/2)^n$, i.e., rate at most $\log_2(3/2) \approx 0.5849625$ bits per coordinate. For general nonlinear codes, Bhandari and Khetan~\cite{BhandariKhetan25} recently obtained the first polynomial improvement over Elias's bound, proving $T(n) \le c\,n^{-2/5}(3/2)^n$, yet the exponential rate $\log_2(3/2)$ remains unbroken. For \emph{linear} trifferent codes (equivalently minimal ternary codes), Pohoata and Zakharov~\cite{PohoataZakharov22} broke the $1/4$ ternary-rate threshold to $(1/4 - \varepsilon)n$, and Bishnoi, D'haeseleer, Gijswijt, and Potukuchi~\cite{Bishnoi24} proved $|C| \le 3^{n/4.55}$ (approximately $0.3483$ bits per coordinate) by combining linear minimal-code distance properties with the ternary first linear-programming (MRRW1) bound.
+
+A central structural question is how far beyond strictly linear codes ($\rho = 1$) exponential improvements over Elias's rate extend—specifically, for \emph{nonlinear} trifferent codes confined to a low-dimensional affine subspace $V \le \FF_3^n$ or maintaining nontrivial affine density $\rho = |C|/|V|$ inside their affine span (where minimum distance can drop to $1$, destroying the linear-code distance argument of~\cite{Bishnoi24}). Whereas a $k$-variable polynomial method over $V \cong \FF_3^k$ bounds repeated differences $|C \cap (C - u)|$ by the bounded-degree monomial count $3\,m(k, \lfloor w/2 \rfloor)$—which is strong for dense codes ($\rho \approx 1$) but deteriorates rapidly as $k$ approaches $n/2$—we introduce an \emph{unconditional, dimension-free multilinear support-rank method} over $\FF_3$ and pair it with a finite Fourier first-LP inequality adapted from Navon and Samorodnitsky~\cite{NavonSamorodnitsky09}. Our main contributions (positioned quantitatively in Table~\ref{tab:rates}) are:
+\begin{enumerate}
+  \item \textbf{Unconditional multilinear support-rank and signed incidence bounds, with sharpness (Theorem~\ref{thm:rank}):} For any trifferent code $C \subseteq \FF_3^n$ and any nonzero $u \in \FF_3^n$ of weight $w \ge 1$, the set $B = C \cap (C - u)$ projects injectively onto $S = \supp(u)$ (giving the trivial ceiling $3^w$). We exponentially improve this ceiling to
+  \[
+    |C \cap (C - u)| \;\le\;
+    \begin{cases}
+      2^w, & w \text{ even}, \\
+      \frac{3}{2}\cdot 2^w, & w \text{ odd},
+    \end{cases}
+  \]
+  independent of both $n$ and $\dim(\aff C)$, alongside the complementary $k$-variable subspace bound $|C \cap (C - u)| \le 3\,m(k, \lfloor w/2 \rfloor)$. The same multilinear evaluation matrix coincides identically with the signed incidence matrix $M_S$ of the exact-support pair graph $G_S = (C, E_S)$ over $\FF_3$, proving $\rank_{\FF_3}(M_S) \le 2^{|S|}$. Conversely, a deterministic block construction achieves $|C \cap (C - u)| = 3\binom{w}{\lfloor(w-1)/2\rfloor} = \Theta(2^w/\sqrt{w})$, showing that the exponential base $2^w$ is sharp.
+  \item \textbf{Finite Fourier first-LP inequality and spectral Hamming-ball witness (Theorem~\ref{thm:fourier} and Lemma~\ref{lem:ball}):} For any nonempty $C \subseteq V \le \FF_3^n$ of density $\rho = |C|/|V|$ whose short nonzero differences $0 < \wt(u) < d$ have normalized overlap $p(u) = |C \cap (C - u)|/|V| \le \eta$, any nonnegative witness $h$ with $\cA h \ge \lambda h$ and $c := (\lambda - 2n + 3d)/3 > 0$ satisfying $c\rho^2 > d\eta$ enforces $|C| \le \frac{d\rho^2}{c\rho^2 - d\eta}|\supp h|$. Driving this inequality with a nonnegative adjacency eigenvector on a ternary Hamming ball $B_{\lfloor bn \rfloor}$ (whose volume satisfies $|B_r| \le 3^{n H_3(b)}$ without any polynomial prefactor and whose normalized eigenvalue exceeds $b + 2\sqrt{2b(1-b)} - o(1)$) yields the asymptotic rate curve $R \le M_3(\max(0, \min(2/3, (2R - \kappa)\log_2 3)))$ (Theorem~\ref{thm:asymptotic}).
+  \item \textbf{Certified bit-rate bounds breaking the $k = n/2$ and $\rho = e^{-n/6}$ barriers (Theorem~\ref{thm:certified}):} Without assuming rate convergence, we prove unconditional upper bounds on $\overline{R}_2 := \limsup_{n\to\infty} n^{-1}\log_2|C_n|$: $\overline{R}_2 < 0.5846 < \log_2(3/2)$ for relative affine dimension $\le 13/25 = 0.52$ ($< 0.5713$ at $1/2$), $\overline{R}_2 < 0.58495 < \log_2(3/2)$ for affine density $\rho_n \ge e^{-n/6}$ ($< 0.4638$ at $\rho_n \ge e^{-n/20}$), and $\overline{R}_2 \le 0.348222$ for nonlinear codes with subexponential inverse affine density ($\sigma_n \to 0$)—extending Bishnoi \emph{et al.}'s linear-code MRRW1 bound~\cite{Bishnoi24} to dense nonlinear codes with no minimum-distance requirement. (Candidly, generic unstructured codes at the Elias rate have $\kappa = 1$ and $\rho \approx 2^{-n} \approx e^{-0.693 n}$, leaving a substantial gap to the unrestricted problem.)
+  \item \textbf{Exact coset Ruzsa localization identity (Proposition~\ref{prop:ruzsa}):} For any nonempty $C \subseteq \FF_3^n$ and subspace $H \le \FF_3^n$, we prove $2\,d[X; U_H] = \sum_{a \in \FF_3^n/H} \mu_a\bigl[(\ln|C| - \ln|C \cap a|) + (\ln|H| - \ln|C \cap a|)\bigr]$, linking the density-defect obstruction directly to the entropic Ruzsa distance in the Polynomial Freiman--Ruzsa theorem~\cite{GGMT24,GGMT25}.
+\end{enumerate}
+
+\begin{table}[!t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Certified Upper Limiting Bit-Rate Bounds $\overline{R}_2 = \limsup_{n\to\infty} n^{-1}\log_2|C_n|$ for Trifferent Codes vs.\ Prior Art}
+\label{tab:rates}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Trifferent Code Regime ($C_n \subseteq V_n \le \FF_3^n$) & Bit-Rate Bound & Reference / Scope \\
+\midrule
+General nonlinear ($\kappa \le 1$) & $\le \log_2(3/2) \approx 0.58496$ & Elias~\cite{Elias88}; Bhandari--Khetan~\cite{BhandariKhetan25} ($n^{-2/5}$) \\
+Strictly linear ($\rho_n = 1$) & $\le \frac{\log_2 3}{4.55} \approx 0.3483$ & Pohoata--Zakharov~\cite{PohoataZakharov22}; Bishnoi \emph{et al.}~\cite{Bishnoi24} \\
+Nonlinear, $\sigma_n \to 0$ (subexp.\ density) & $\le 0.348222$ & \textbf{Theorem~\ref{thm:certified}(1)} (extends MRRW1) \\
+Nonlinear, $\rho_n \ge e^{-n/20}$ eventually & $< 0.4638$ & \textbf{Theorem~\ref{thm:certified}(5)} (beats Elias) \\
+Nonlinear, $\kappa_n \le 1/2$ eventually & $< 0.5713$ & \textbf{Theorem~\ref{thm:certified}(2)} (beats Elias) \\
+Nonlinear, $\kappa_n \le 13/25$ eventually & $< 0.5846 < \log_2(3/2)$ & \textbf{Theorem~\ref{thm:certified}(3)} (breaks $k = n/2$) \\
+Nonlinear, $\rho_n \ge e^{-n/6}$ eventually & $< 0.58495 < \log_2(3/2)$ & \textbf{Theorem~\ref{thm:certified}(4)} (beats Elias) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Unconditional Multilinear Support-Rank and Incidence Bounds}\label{sec:rank}
+
+Throughout, we work in $\FF_3^n$ (identifying $\FF_3 = \{0, 1, 2\}$). For $x \in \FF_3^n$, let $\supp(x) := \{i \in [n] : x_i \neq 0\}$ and $\wt(x) := |\supp(x)|$. A subset $C \subseteq \FF_3^n$ is \emph{trifferent} if for any pairwise distinct $x, y, z \in C$ there is $i \in [n]$ with $x_i, y_i, z_i$ pairwise distinct. Observe that for any $u \neq 0$ with $S := \supp(u)$, any two distinct $x, z \in B := C \cap (C - u)$ must differ on $S$ (if $x|_S = z|_S$, then $\{x, x + u, z\}$ agrees outside $S$ on $x, x+u$ and agrees on $S$ on $x, z$, leaving no rainbow coordinate); hence $|B| \le 3^{|S|}$ trivially. For integers $k, d \ge 0$, define the bounded-degree ternary monomial count
+\[
+  m(k, d) \;:=\; \left|\left\{e \in \{0, 1, 2\}^k : \sum_{j=1}^k e_j \le d\right\}\right|.
+\]
+For any nonempty support $S \subseteq [n]$, define the \emph{exact-support pair graph} $G_S = (C, E_S)$ with edge set $E_S := \{\{x, x'\} \subseteq C : \supp(x' - x) = S\}$. Orient each edge $e = \{x, x'\} \in E_S$ arbitrarily as $(x, x')$, and define its \emph{signed incidence matrix} $M_S \in \FF_3^{E_S \times C}$ by setting $(M_S)_{e, x} := 1$, $(M_S)_{e, x'} := (-1)^{|S|} \pmod 3$, and $(M_S)_{e, z} := 0$ for all $z \in C \setminus \{x, x'\}$.
+
+\begin{theorem}[Multilinear Support-Rank, Subspace, and Incidence Bounds with Sharpness]\label{thm:rank}
+Let $C \subseteq \FF_3^n$ be any trifferent code.
+\begin{enumerate}
+  \item \emph{Unconditional multilinear repeated-difference bounds:} For every $u \in \FF_3^n \setminus \{0\}$ of Hamming weight $w = \wt(u) \ge 1$,
+  \begin{equation}\label{eq:rep-uncond}
+    |C \cap (C - u)| \;\le\; 2^w \quad (w \text{ even}), \qquad
+    2\,|C \cap (C - u)| \;\le\; 3\cdot 2^w \quad (\text{all } u \neq 0).
+  \end{equation}
+  \item \emph{Subspace monomial bound:} If $C \subseteq V$ for a linear subspace $V \le \FF_3^n$ of dimension $k = \dim_{\FF_3}(V)$, then for every $u \in \FF_3^n \setminus \{0\}$ of weight $w$,
+  \begin{equation}\label{eq:rep-subspace}
+    |C \cap (C - u)| \;\le\; 3\,m\!\left(k,\, \lfloor w / 2 \rfloor\right).
+  \end{equation}
+  \item \emph{Signed incidence rank bound:} For every nonempty support $S \subseteq [n]$ of size $w = |S|$,
+  \begin{equation}\label{eq:inc-rank}
+    \rank_{\FF_3}(M_S) \;\le\; 2^w.
+  \end{equation}
+  \item \emph{Deterministic exponential sharpness:} For every integer $w \ge 1$ and every trifferent code $D \subseteq \FF_3^m$ with $|D| \ge \binom{w}{\lfloor(w-1)/2\rfloor}$, there exists a trifferent code $C \subseteq \FF_3^{w+m}$ such that $u = 1^w 0^m$ achieves
+  \begin{equation}\label{eq:sharp-const}
+    |C \cap (C - u)| \;=\; 3\binom{w}{\lfloor(w-1)/2\rfloor}.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{IEEEproof}
+\emph{Part (1):} Fix $u \in \FF_3^n \setminus \{0\}$ with $S := \supp(u)$, $w := |S| \ge 1$, and set $B := C \cap (C - u)$. Define the $|B| \times |B|$ evaluation matrix $K_u$ over $\FF_3$ by
+\begin{equation}\label{eq:Ku-def}
+  K_u(x, z) \;:=\; \prod_{i \in S} \left(1 + \frac{z_i - x_i}{u_i}\right), \qquad x, z \in B.
+\end{equation}
+Fix $x \in B$, so both $x$ and $x + u$ belong to $C$ and agree outside $S$. For any $z \in B \setminus \{x, x + u\}$, trifference of $\{x, x + u, z\} \subseteq C$ forces a coordinate $i \in S$ where $z_i \notin \{x_i, x_i + u_i\}$. Over $\FF_3$ with $u_i \neq 0$, the unique remaining symbol is $z_i = x_i - u_i$, for which $1 + (z_i - x_i)/u_i = 0$. Hence $K_u(x, z) = 0$ for all $z \in B \setminus \{x, x + u\}$. Direct evaluation gives $K_u(x, x) = 1$ and (when $x + u \in B$) $K_u(x, x + u) = 2^w = (-1)^w \pmod 3$.
+
+Partition $B$ into cosets of $\langle u \rangle = \{0, u, 2u\}$. Observe that if both $x \in B$ and $x + u \in B$, then $x, x + u, x + 2u$ all lie in $C$, and since $(x + 2u) + u = x \in C$, we also have $x + 2u \in B$. Thus every $\langle u \rangle$-coset meeting $B$ intersects $B$ in either $1$ or $3$ points, and $K_u$ is block-diagonal across these cosets:
+\begin{itemize}
+  \item A size-$1$ coset $\{x\}$ yields the $1\times 1$ block $(1)$ of rank $1$.
+  \item A size-$3$ coset $\{x, x + u, x + 2u\}$ yields the $3\times 3$ circulant block
+  \[
+    J_w \;=\; \begin{pmatrix} 1 & (-1)^w & 0 \\ 0 & 1 & (-1)^w \\ (-1)^w & 0 & 1 \end{pmatrix} \in \FF_3^{3 \times 3},
+  \]
+  whose determinant is $\det(J_w) = 1 + (-1)^{3w} = 1 + (-1)^w \pmod 3$. When $w$ is even, $\det(J_w) = 2 \neq 0$ in $\FF_3$, so $\rank_{\FF_3}(J_w) = 3$. When $w$ is odd, the leading $2\times 2$ minor equals $1 \neq 0$, so $\rank_{\FF_3}(J_w) = 2$.
+\end{itemize}
+Summing over cosets gives $\rank_{\FF_3}(K_u) = |B|$ for even $w$ and $3\,\rank_{\FF_3}(K_u) \ge 2|B|$ for all $w \ge 1$. On the other hand, expanding~\eqref{eq:Ku-def} in the $w$ variables $\{z_i : i \in S\}$ gives
+\[
+  K_u(x, z) \;=\; \sum_{I \subseteq S} \left(\prod_{j \in S \setminus I} \left(1 - \frac{x_j}{u_j}\right)\right)\left(\prod_{i \in I} \frac{z_i}{u_i}\right).
+\]
+Every row of $K_u$ therefore lies in the span of the $2^w$ multilinear evaluation vectors $z \mapsto \prod_{i \in I} z_i$ ($I \subseteq S$), whence $\rank_{\FF_3}(K_u) \le 2^w$. Comparing the lower and upper rank bounds proves~\eqref{eq:rep-uncond}.
+
+\emph{Part (2):} If $C \subseteq V$ with $\dim_{\FF_3}(V) = k$, choose a linear isomorphism $V \cong \FF_3^k$ writing each coordinate $z_i - x_i$ ($i \in S$) as a linear form in the $k$ coordinates $(y(x), y(z)) \in \FF_3^k \times \FF_3^k$. Then $K_u(x, z)$ is a polynomial of total degree at most $w$ in $(y(x), y(z))$. Reducing exponents via $t^3 = t$ on $\FF_3$ preserves all evaluations and cannot increase total degree. Every remaining monomial has degree $\le \lfloor w/2 \rfloor$ in at least one of $y(x)$ or $y(z)$, expressing $K_u$ as a sum of at most $2\,m(k, \lfloor w/2 \rfloor)$ rank-one matrices (grouping by $y(x)$-monomials of degree $\le \lfloor w/2 \rfloor$ and $y(z)$-monomials of degree $\le \lfloor w/2 \rfloor$). Hence $\rank_{\FF_3}(K_u) \le 2\,m(k, \lfloor w/2 \rfloor)$, and combining with $2|B| \le 3\,\rank_{\FF_3}(K_u)$ gives $|B| \le 3\,m(k, \lfloor w/2 \rfloor)$.
+
+\emph{Part (3):} For any nonempty $S \subseteq [n]$ of size $w$, define the $|E_S| \times |C|$ matrix $K_S$ over $\FF_3$ by
+\[
+  K_S\bigl((x, x'),\, z\bigr) \;:=\; \prod_{i \in S} \left(1 + \frac{z_i - x_i}{x'_i - x_i}\right), \qquad (x, x') \in E_S,\; z \in C.
+\]
+Since $x$ and $x'$ agree outside $S$ and disagree on all of $S$, the exact same trifference argument shows $K_S((x, x'), z) = 0$ for all $z \in C \setminus \{x, x'\}$, $K_S((x, x'), x) = 1$, and $K_S((x, x'), x') = (-1)^w \pmod 3$. Thus $K_S = M_S$ identically. Because every row of $K_S$ is a multilinear polynomial in $\{z_i : i \in S\}$, its row space lies inside the $2^w$-dimensional multilinear evaluation space, proving $\rank_{\FF_3}(M_S) \le 2^w$.
+
+\emph{Part (4):} Put $r := \lfloor (w - 1)/2 \rfloor$, so $2r < w$, and let $A := \{a \in \{0, 1\}^w : \wt(a) = r\}$ of cardinality $|A| = \binom{w}{r}$. Pick an injection $s : A \to D$ into the length-$m$ trifferent code $D \subseteq \FF_3^m$, and define $C \subseteq \FF_3^{w+m}$ of size $3|A|$ by
+\[
+  C \;:=\; \bigl\{\bigl(a + c\cdot 1^w,\, s(a)\bigr) : a \in A,\; c \in \FF_3\bigr\}.
+\]
+Every triple of distinct words in $C$ is separated:
+\begin{itemize}
+  \item If all three share the same $a \in A$, their shifts $c \in \FF_3$ exhaust $\FF_3$, giving a rainbow at every coordinate $1, \dots, w$.
+  \item If two share $a \in A$ (with distinct shifts $c_1 \neq c_2$) and the third has $b \in A \setminus \{a\}$ (with shift $c_3$), then since $a, b \in \{0, 1\}^w$ are distinct of common weight $r < w/2$, there exist coordinates $i_0, i_1, i_2 \in [w]$ with $(a_{i_0}, b_{i_0}) = (0, 0)$, $(a_{i_1}, b_{i_1}) = (0, 1)$, and $(a_{i_2}, b_{i_2}) = (1, 0)$. Hence $b_i - a_i$ takes all three values $\{0, 1, 2\} = \FF_3$ on $\{i_0, i_1, i_2\}$, so $(b_i + c_3) - a_i$ hits the unique symbol in $\FF_3 \setminus \{c_1, c_2\}$ at one of these coordinates, creating a rainbow.
+  \item If the three words have pairwise distinct $a, b, c \in A$, their suffixes $s(a), s(b), s(c) \in D$ are distinct and separate in the last $m$ coordinates.
+\end{itemize}
+Because $C$ is invariant under adding $u = 1^w 0^m$, $|C \cap (C - u)| = |C| = 3\binom{w}{\lfloor(w-1)/2\rfloor}$.
+\end{IEEEproof}
+
+\section{Finite Fourier First-LP Inequality and Spectral Witness}\label{sec:fourier}
+
+We now connect repeated-difference upper bounds to code cardinality via Fourier analysis on $\FF_3^n$ (in the spirit of Delsarte linear programming and Navon--Samorodnitsky~\cite{NavonSamorodnitsky09}). Let $\cA$ denote the adjacency operator of the ternary Hamming graph on $\FF_3^n$:
+\[
+  (\cA h)(x) \;:=\; \sum_{i=1}^n \bigl(h(x + e_i) + h(x - e_i)\bigr), \qquad h : \FF_3^n \to \RR.
+\]
+Using the real part of the additive character $\chi(a) := 1$ if $a = 0$ and $\chi(a) := -1/2$ if $a \in \{1, 2\}$ (so $\chi(a - b) = \frac{1}{6}\sum_{j \in \FF_3} (2\chi(a-j))(2\chi(b-j))$ is positive semidefinite), define the real Fourier transform $(\mathcal{F} q)(u) := \sum_{x \in \FF_3^n} q(x)\,\chi(x \cdot u)$. Direct computation verifies the eigenrelation
+\begin{equation}\label{eq:adj-eigen}
+  \mathcal{F}(\cA q)(u) \;=\; \bigl(2n - 3\wt(u)\bigr)\,(\mathcal{F} q)(u) \qquad \forall\, u \in \FF_3^n.
+\end{equation}
+
+\begin{theorem}[Finite Fourier First-LP Inequality with Short Differences]\label{thm:fourier}
+Let $V \le \FF_3^n$ be a linear subspace, let $C \subseteq V$ be a nonempty subset with density $\rho := |C| / |V|$, and let $p(u) := |C \cap (C - u)| / |V|$ be its normalized overlap ($u \in V$). Suppose $h : \FF_3^n \to \RR_{\ge 0}$ is nonzero and satisfies $\cA h \ge \lambda h$ pointwise for some $\lambda \in \RR$. Let $d > 0$ satisfy $c := (\lambda - 2n + 3d)/3 > 0$, and let $\eta \ge 0$ satisfy $p(u) \le \eta$ for every $u \in V$ with $0 < \wt(u) < d$. If $c\,\rho^2 > d\,\eta$, then
+\begin{equation}\label{eq:fourier-lp}
+  |C| \;\le\; \frac{d\,\rho^2}{c\,\rho^2 - d\,\eta}\,|\supp h|.
+\end{equation}
+\end{theorem}
+
+\begin{IEEEproof}
+Define the autocorrelation $q(x) := \sum_{y \in \FF_3^n} h(x + y) h(y) \ge 0$ and its transform $g(u) := (\mathcal{F} q)(u)$. By positive semidefiniteness of $\chi(x \cdot u - y \cdot u)$, $g(u) = \sum_{x, y} h(x) h(y)\chi((x - y)\cdot u) \ge 0$ for every $u \in \FF_3^n$. Moreover, $q(0) = \sum_x h(x)^2 > 0$, and by Cauchy--Schwarz on $T := \supp h$,
+\begin{equation}\label{eq:g0-bound}
+  g(0) \;=\; \left(\sum_{x \in T} h(x)\right)^2 \;\le\; |T| \sum_{x \in T} h(x)^2 \;=\; |\supp h|\,q(0).
+\end{equation}
+Define the LP test polynomial on $\FF_3^n$ by $f(u) := (d - \wt(u))\,g(u)$, and compare $\sum_{u \in V} p(u)\,f(u)$ from below and above.
+
+\emph{Lower bound via $\cA h \ge \lambda h$:} Set $a(x) := \frac{1}{3}\bigl((\cA q)(x) - (2n - 3d)q(x)\bigr)$. Since $\cA$ commutes with translation and $h \ge 0$ obeys $\cA h \ge \lambda h$, we have $(\cA q)(x) = \sum_y (\cA h)(x + y) h(y) \ge \lambda q(x)$, so $a(x) \ge c\,q(x) \ge 0$ everywhere. By~\eqref{eq:adj-eigen}, $(\mathcal{F} a)(u) = (d - \wt(u)) g(u) = f(u)$, whence
+\[
+  \sum_{u \in V} p(u)\,f(u) \;=\; \sum_{x \in \FF_3^n} a(x)\,\frac{1}{|V|}\sum_{y, z \in C} \chi\bigl(x \cdot (y - z)\bigr).
+\]
+For every $x \in \FF_3^n$, we claim that
+\[
+  \frac{1}{|V|}\sum_{y, z \in C} \chi\bigl(x \cdot (y - z)\bigr) \;\ge\; \rho^2 \sum_{u \in V} \chi(x \cdot u).
+\]
+Indeed, if $x \notin V^\perp$, then $\sum_{u \in V} \chi(x \cdot u) = 0$ while the left-hand side is nonnegative by positive semidefiniteness of $\chi$; if $x \in V^\perp$, then $x \cdot (y - z) = 0$ for all $y, z \in C \subseteq V$, so both sides equal $|C|^2 / |V| = \rho^2 |V|$. Multiplying by $a(x) \ge c\,q(x) \ge 0$ and summing over $x \in \FF_3^n$ gives
+\begin{equation}\label{eq:lp-lower}
+  \sum_{u \in V} p(u)\,f(u) \;\ge\; c\,\rho^2 \sum_{x \in \FF_3^n} q(x) \sum_{u \in V} \chi(x \cdot u) \;=\; c\,\rho^2 \sum_{u \in V} g(u).
+\end{equation}
+
+\emph{Upper bound via short-difference control:} Because $p(u) \ge 0$ and $g(u) \ge 0$, every $u \in V$ with $\wt(u) \ge d$ contributes $p(u)(d - \wt(u))g(u) \le 0$. For $u = 0$, $p(0) = \rho$ and $f(0) = d g(0)$. For $0 < \wt(u) < d$, $p(u) \le \eta$ and $0 < d - \wt(u) \le d$, so $p(u) f(u) \le d\eta\,g(u)$. Summing over $u \in V$ yields
+\begin{equation}\label{eq:lp-upper}
+  \sum_{u \in V} p(u)\,f(u) \;\le\; d\,\rho\,g(0) + d\,\eta \sum_{u \in V} g(u).
+\end{equation}
+Combining~\eqref{eq:lp-lower} and~\eqref{eq:lp-upper} gives $(c\rho^2 - d\eta)\sum_{u \in V} g(u) \le d\rho\,g(0)$. Finally, $\sum_{u \in V} g(u) = \sum_{x \in \FF_3^n} q(x) \sum_{u \in V} \chi(x \cdot u) = |V|\sum_{x \in V^\perp} q(x) \ge |V|\,q(0)$ (since $q \ge 0$ and $0 \in V^\perp$). Using $c\rho^2 - d\eta > 0$,~\eqref{eq:g0-bound}, and $|C| = \rho|V|$,
+\[
+  (c\rho^2 - d\eta)\,|V|\,q(0) \;\le\; d\,\rho\,|\supp h|\,q(0).
+\]
+Canceling $q(0) > 0$ and multiplying by $\rho$ proves~\eqref{eq:fourier-lp}.
+\end{IEEEproof}
+
+Let $H_3(b) := \bigl(b\ln(2/b) - (1-b)\ln(1-b)\bigr)/\ln 3$ denote the ternary entropy function on $[0, 1]$ (with $H_3(0) = 0, H_3(1) = \log_3 2$), and define the ternary Hamming ball $B_r := \{x \in \FF_3^n : \wt(x) \le r\}$.
+
+\begin{lemma}[Ternary Hamming-Ball Volume and Spectral Witness]\label{lem:ball}
+Let $b \in (0, 2/3]$.
+\begin{enumerate}
+  \item \emph{Prefactor-free ball volume:} For every integer $n \ge 1$ and $r = \lfloor b n \rfloor$,
+  \begin{equation}\label{eq:ball-vol}
+    |B_r| \;\le\; 3^{n H_3(b)}.
+  \end{equation}
+  \item \emph{Eventual nonnegative spectral witness:} For every $\theta < \beta(b) := b + 2\sqrt{2 b(1 - b)}$, for all sufficiently large $n$ there exists a nonzero function $h : \FF_3^n \to \RR_{\ge 0}$ supported on $B_{\lfloor bn \rfloor}$ such that $\cA h \ge (\theta n)\,h$ pointwise on $\FF_3^n$.
+\end{enumerate}
+\end{lemma}
+
+\begin{IEEEproof}
+\emph{Part (1):} For any $b \in (0, 2/3]$, set $p := \frac{b}{2(1 - b)} \in (0, 1]$. For every $x \in B_r$, since $p \le 1$ and $\wt(x) \le r \le b n$, we have $p^{\wt(x)} \ge p^{b n}$. Summing over $x \in B_r \subseteq \FF_3^n$ gives
+\[
+  |B_r|\,p^{b n} \;\le\; \sum_{x \in \FF_3^n} p^{\wt(x)} \;=\; (1 + 2p)^n \;=\; (1 - b)^{-n},
+\]
+and dividing by $p^{b n} = \bigl(\frac{b}{2(1-b)}\bigr)^{b n}$ yields $|B_r| \le \bigl(\frac{2}{b}\bigr)^{b n}(1 - b)^{-(1-b)n} = 3^{n H_3(b)}$.
+
+\emph{Part (2):} On the finite-dimensional space of functions supported on $B_r$ ($r = \lfloor b n \rfloor$), maximizing the Rayleigh quotient $\langle h, \cA h \rangle / \langle h, h \rangle$ over the compact unit sphere yields a maximizer $h$; replacing $h$ by $|h|$ weakly increases $\langle h, \cA h \rangle$ (since $\cA$ has nonnegative entries), so there exists a nonzero $h \ge 0$ supported on $B_r$ achieving the top eigenvalue $\lambda_r$ of $\cA|_{B_r}$ and hence satisfying $\cA h \ge \lambda_r h$ everywhere on $\FF_3^n$ (automatically on $B_r^c$ where $h = 0$ and $\cA h \ge 0$).
+
+To lower-bound $\lambda_r$, test the unit-norm radial window vector supported on the $L + 1$ consecutive shells $w \in \{a, a + 1, \dots, r\}$ (where $a := r - L$, with fixed integer $L \ge 1$ and $n$ large enough that $a \ge 0$), assigning constant shell amplitude $g(w) := \binom{n}{w}^{-1/2} 2^{-w/2} (L + 1)^{-1/2}$ on every vertex of weight $w \in [a, r]$ (so $\sum_x g(\wt(x))^2 = 1$). Because every vertex of weight $w$ has $w$ neighbors of weight $w$, $w$ neighbors of weight $w - 1$, and $2(n - w)$ neighbors of weight $w + 1$, the normalized radial adjacency matrix on shells $w \in [a, r]$ has diagonal entries $w \ge a$ on all $L + 1$ shells and off-diagonal entries $\sqrt{2(w + 1)(n - w)} \ge \sqrt{2 a(n - r)}$ across all $L$ adjacent shell pairs $(w, w + 1)$ ($w \in \{a, \dots, r - 1\}$). Evaluating the Rayleigh quotient directly yields
+\[
+  \frac{\lambda_r}{n} \;\ge\; \frac{1}{n}\left(a + \frac{2L}{L + 1}\sqrt{2 a(n - r)}\right)
+  \;=\; \frac{a}{n} + \frac{2L}{L + 1}\sqrt{2\frac{a}{n}\left(1 - \frac{r}{n}\right)}.
+\]
+As $n \to \infty$, $a/n \to b$ and $r/n \to b$, so the right-hand side converges to $b + \frac{2L}{L+1}\sqrt{2b(1-b)}$. Choosing $L$ sufficiently large that this exceeds $\theta$ completes the proof.
+\end{IEEEproof}
+
+\section{Asymptotic Rate Curves and Certified Bit-Rate Upper Bounds}\label{sec:rates}
+
+For $\delta \in [0, 2/3]$, define the ternary first-LP radius and rate curve
+\begin{equation}\label{eq:M3-def}
+  b_\delta \;:=\; \frac{2 - \delta - 2\sqrt{2\delta(1 - \delta)}}{3} \;\in\; \bigl[0,\, \tfrac{2}{3}\bigr], \qquad
+  M_3(\delta) \;:=\; H_3(b_\delta).
+\end{equation}
+A direct algebraic check shows that $\beta(b_\delta) = b_\delta + 2\sqrt{2 b_\delta(1 - b_\delta)} = 2 - 3\delta$ identically on $\delta \in [0, 2/3]$, and that $M_3$ is continuous and strictly decreasing from $M_3(0) = 1$ to $M_3(2/3) = 0$.
+
+Consider any sequence (family) $\mathcal{F} = (C_n, V_n)_{n \ge 1}$ of nonempty trifferent codes $C_n \subseteq V_n \le \FF_3^n$ (by translating each code by one of its codewords, any trifferent code lies inside its linear direction subspace $V_n$ of dimension $k_n = \dim(\aff C_n)$, or any larger parent subspace). Define its length-$n$ ternary rate $R_n := \frac{\log_3|C_n|}{n}$, relative dimension $\kappa_n := \frac{\dim V_n}{n}$, affine density $\rho_n := \frac{|C_n|}{|V_n|}$, affine density defect $\sigma_n := (\kappa_n - R_n)\ln 3 = -\frac{\ln\rho_n}{n} \ge 0$, and upper limiting bit rate
+\[
+  \overline{R}_2(\mathcal{F}) \;:=\; \limsup_{n\to\infty} \frac{\log_2|C_n|}{n} \;=\; \limsup_{n\to\infty} \left(R_n \log_2 3\right).
+\]
+
+\begin{theorem}[Asymptotic Rate Curve and Dense Fixed Point]\label{thm:asymptotic}
+\begin{enumerate}
+  \item \emph{Unique dense fixed point:} There exists a unique real number $R_0 \in (0, 1/3)$ satisfying $R_0 = M_3(2 R_0)$.
+  \item \emph{Affine-dimension rate curve:} If $R_n \to R$ and $\kappa_n \to \kappa$ along $\mathcal{F}$, then
+  \begin{equation}\label{eq:dim-curve}
+    R \;\le\; M_3\!\left(\max\!\Bigl(0,\; \min\!\bigl(\tfrac{2}{3},\; (2R - \kappa)\log_2 3\bigr)\Bigr)\right).
+  \end{equation}
+  \item \emph{Subexponential inverse affine density:} If $\sigma_n \to 0$ as $n \to \infty$ (without assuming that $R_n$ converges), then
+  \begin{equation}\label{eq:dense-limsup}
+    \limsup_{n\to\infty} R_n \;\le\; R_0.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{IEEEproof}
+\emph{Part (1):} The continuous function $\varphi(R) := M_3(2R) - R$ is strictly decreasing on $[0, 1/3]$ with $\varphi(0) = 1 > 0$ and $\varphi(1/3) = M_3(2/3) - 1/3 = -1/3 < 0$, yielding a unique root $R_0 \in (0, 1/3)$.
+
+\emph{Part (2):} Suppose $2R - \kappa > 0$ (otherwise~\eqref{eq:dim-curve} is the trivial bound $R \le M_3(0) = 1$). Fix any $\delta \in (0, \min(2/3, (2R - \kappa)\log_2 3))$ and any $b \in (b_\delta, 2/3]$. Because $\beta(b) > \beta(b_\delta) = 2 - 3\delta$, pick $\theta \in (2 - 3\delta, \beta(b))$ so that $c_0 := (\theta - 2 + 3\delta)/3 > 0$. Set $d_n := \delta n$. By Theorem~\ref{thm:rank}(1), for every $u \in V_n$ with $0 < \wt(u) < d_n$,
+\[
+  p_n(u) \;=\; \frac{|C_n \cap (C_n - u)|}{3^{k_n}} \;\le\; \frac{3}{2}\cdot \frac{2^{\delta n}}{3^{k_n}} \;=:\; \eta_n.
+\]
+Hence
+\[
+  \frac{\eta_n}{\rho_n^2} \;=\; \frac{3}{2}\cdot \frac{2^{\delta n}\,3^{k_n}}{|C_n|^2}
+  \;=\; \frac{3}{2}\exp\!\Bigl(\bigl(\delta\ln 2 - (2 R_n - \kappa_n)\ln 3\bigr)n\Bigr) \;\longrightarrow\; 0
+\]
+exponentially fast as $n \to \infty$ (since $\delta\ln 2 < (2R - \kappa)\ln 3$). Invoking Lemma~\ref{lem:ball}(2) gives eventually a nonnegative witness $h_n$ supported on $B_{\lfloor b n \rfloor}$ with $\cA h_n \ge (\theta n) h_n$, so $c_n = c_0 n$ and $d_n \eta_n / (c_n \rho_n^2) \to 0$. Theorem~\ref{thm:fourier} and Lemma~\ref{lem:ball}(1) then yield, for all sufficiently large $n$,
+\[
+  |C_n| \;\le\; \frac{2\delta}{c_0}\,|B_{\lfloor bn \rfloor}| \;\le\; \frac{2\delta}{c_0}\,3^{n H_3(b)}.
+\]
+Taking $n^{-1}\log_3(\cdot)$ and letting $n \to \infty$ gives $R \le H_3(b)$. Letting $b \downarrow b_\delta$ yields $R \le M_3(\delta)$, and letting $\delta \uparrow \min(2/3, (2R - \kappa)\log_2 3)$ proves~\eqref{eq:dim-curve}.
+
+\emph{Part (3):} To prove~\eqref{eq:dense-limsup} from the $k$-variable subspace bound~\eqref{eq:rep-subspace}, note first that for every integer $k, d \ge 0$ and every $t \in (0, 1)$, weighting each exponent vector $e \in \{0, 1, 2\}^k$ by $t^{\sum_j e_j} \ge t^d$ (when $\sum_j e_j \le d$) yields the Chernoff-type bound
+\[
+  m(k, d) \;\le\; \bigl(1 + t + t^2\bigr)^k\,t^{-d}.
+\]
+Because $R_n \in [0, 1]$ for every $n$, pass to any subsequence (or ultrafilter limit) along which $R_n \to R$ (so $\kappa_n \to R$ since $\sigma_n = (\kappa_n - R_n)\ln 3 \to 0$). If $R = 0$, then $R \le R_0$ trivially. Otherwise fix any $\delta \in (0, \min(2/3, 2R))$, and define $\phi(t) := \ln\frac{1 + t + t^2}{3} - \frac{\delta}{2R}\ln t$ for $t \in (0, 1]$. Since $\phi(1) = 0$ and $\phi'(1) = 1 - \frac{\delta}{2R} > 0$, there exists $t_0 \in (0, 1)$ with $\phi(t_0) < 0$. By~\eqref{eq:rep-subspace}, for every $u \in V_n$ with $0 < \wt(u) < \delta n$,
+\[
+  p_n(u) \;\le\; \frac{3\,m(k_n, \lfloor \delta n / 2 \rfloor)}{3^{k_n}}
+  \;\le\; 3\left(\frac{1 + t_0 + t_0^2}{3}\right)^{k_n} t_0^{-\delta n / 2} \;=:\; \eta_n.
+\]
+Using $\rho_n = e^{-\sigma_n n} = e^{o(n)}$ and $k_n / n \to R$, we obtain
+\[
+  \frac{\eta_n}{\rho_n^2} \;=\; 3\exp\!\Bigl(\bigl(R\,\phi(t_0) + o(1)\bigr)n\Bigr) \;\longrightarrow\; 0
+\]
+exponentially fast as $n \to \infty$ (since $R\,\phi(t_0) < 0$). Running Theorem~\ref{thm:fourier} and Lemma~\ref{lem:ball} exactly as in Part~(2) gives $R \le M_3(\delta)$. Letting $\delta \uparrow \min(2/3, 2R)$ yields $R \le M_3(\min(2/3, 2R))$, which forces $R \le R_0$ (since $R \ge 1/3$ would give $R \le M_3(2/3) = 0$, impossible, and on $(0, 1/3)$ the strictly decreasing function $M_3(2R) - R$ is negative for $R > R_0$). Taking the supremum over all limit points of $(R_n)$ yields $\limsup_{n\to\infty} R_n \le R_0$.
+\end{IEEEproof}
+
+\begin{theorem}[Certified Bit-Rate Upper Bounds Breaking the Half-Dimension Barrier]\label{thm:certified}
+Let $\mathcal{F} = (C_n, V_n)_{n \ge 1}$ be any family of nonempty trifferent codes $C_n \subseteq V_n \le \FF_3^n$ (with no convergence assumption on $R_n$, $\kappa_n$, or $\sigma_n$). Then:
+\begin{enumerate}
+  \item If $\sigma_n \to 0$ (subexponential inverse affine density), then $\overline{R}_2(\mathcal{F}) \le \frac{174111}{500000} = 0.348222$.
+  \item If eventually $\dim(V_n) \le \frac{1}{2} n$, then $\overline{R}_2(\mathcal{F}) < \frac{5713}{10000} = 0.5713$.
+  \item If eventually $\dim(V_n) \le \frac{13}{25} n$, then $\overline{R}_2(\mathcal{F}) < \frac{2923}{5000} = 0.5846 < \log_2(3/2)$.
+  \item If eventually $|C_n|/|V_n| \ge e^{-n/6}$, then $\overline{R}_2(\mathcal{F}) < \frac{11699}{20000} = 0.58495 < \log_2(3/2)$.
+  \item If eventually $|C_n|/|V_n| \ge e^{-n/20}$, then $\overline{R}_2(\mathcal{F}) < \frac{2319}{5000} = 0.4638$.
+\end{enumerate}
+\end{theorem}
+
+\begin{IEEEproof}
+Each of Parts~(2)--(5) follows from a single explicit rational witness tuple $(\delta, b, M)$ satisfying four strict elementary inequalities:
+\begin{equation}\label{eq:cert-system}
+  2 - 3\delta \;<\; \beta(b), \qquad
+  H_3(b) \;<\; M, \qquad
+  \delta\ln 2 \;<\; \mathrm{margin}(M), \qquad
+  M\log_2 3 \;<\; B,
+\end{equation}
+where $\mathrm{margin}(M) := (2M - K)\ln 3$ for a dimension ceiling $\kappa_n \le K$ and $\mathrm{margin}(M) := M\ln 3 - S$ for a density floor $\rho_n \ge e^{-S n}$ (equivalently $\sigma_n \le S$), and $B$ is the claimed bit-rate bound. Indeed, if $R_n \ge M$ occurred infinitely often, compactness of $[0, 1]^2$ would yield a subsequence (or ultrafilter) along which $(R_n, \kappa_n) \to (R, \kappa)$ with $R \ge M$ and $\kappa \le K$ (or $\sigma = (\kappa - R)\ln 3 \le S$). Then $(2R - \kappa)\ln 3 \ge \mathrm{margin}(M) > \delta\ln 2$, while $2 - 3\delta < \beta(b)$ implies $b_\delta < b$, so the argument of Theorem~\ref{thm:asymptotic}(2) yields $R \le H_3(b) < M$, contradicting $R \ge M$. Hence eventually $R_n < M$, giving $\overline{R}_2(\mathcal{F}) \le M\log_2 3 < B$. For Part~(1), taking $\delta = 2 M$ checks $2 - 6 M < \beta(b)$ and $H_3(b) < M$, which implies $M_3(2M) < M$ and hence $R_0 < M$, yielding $\overline{R}_2(\mathcal{F}) \le R_0\log_2 3 < M\log_2 3 < B$ by Theorem~\ref{thm:asymptotic}(3).
+
+Table~\ref{tab:certs} lists the five explicit rational witness tuples certifying Parts~(1)--(5). Each inequality in~\eqref{eq:cert-system} reduces to exact integer arithmetic via rational enclosures of $\ln 2$, $\ln 3$, and square roots (for example, the strict Elias separation $\frac{11699}{20000} < \log_2(3/2)$ is equivalent to the exact integer inequality $3^{20000} > 2^{31699}$).
+\end{IEEEproof}
+
+\begin{table}[!t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\caption{Explicit Rational Witness Tuples $(\delta, b, M, B)$ Certifying Theorem~\ref{thm:certified}}
+\label{tab:certs}
+\begin{tabular}{@{}llllll@{}}
+\toprule
+Part / Regime & Parameter & Ternary $M$ & Witness $\delta$ & Witness $b$ & Certified Bit Bound $B$ \\
+\midrule
+(1) Dense ($\sigma_n \to 0$) & $\sigma = 0$ & $439407/2000000$ & $2M$ & $20907/400000$ & $174111/500000 = 0.348222$ \\
+(2) Dimension $\le n/2$ & $K = 1/2$ & $901/2500$ & $3497/10000$ & $201/2000$ & $5713/10000 = 0.5713$ \\
+(3) Dimension $\le 13n/25$ & $K = 13/25$ & $461/1250$ & $3447/10000$ & $324/3125$ & $2923/5000 = 0.5846$ \\
+(4) Density $\ge e^{-n/6}$ & $S = 1/6$ & $7381/20000$ & $6889/20000$ & $649/6250$ & $11699/20000 = 0.58495$ \\
+(5) Density $\ge e^{-n/20}$ & $S = 1/20$ & $1463/5000$ & $19579/50000$ & $1899/25000$ & $2319/5000 = 0.4638$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Coset Ruzsa Localization and Structural Implications}\label{sec:ruzsa}
+
+Let $X \sim \Unif(C)$ and $U_H \sim \Unif(H)$ be independent uniform random variables on a nonempty finite set $C \subseteq \FF_3^n$ and a linear subspace $H \le \FF_3^n$. Recall the \emph{entropic Ruzsa distance} (in nats)~\cite{GGMT24,GGMT25},
+\begin{equation}\label{eq:ruzsa-def}
+  d[X; U_H] \;:=\; H_{\mathrm{nat}}(X + U_H) - \frac{1}{2}H_{\mathrm{nat}}(X) - \frac{1}{2}H_{\mathrm{nat}}(U_H) \;\ge\; 0,
+\end{equation}
+where $H_{\mathrm{nat}}(\cdot)$ denotes Shannon entropy in nats (cf.~\cite{CoverThomas06}).
+
+\begin{proposition}[Exact Coset Ruzsa Localization Identity]\label{prop:ruzsa}
+For every nonempty subset $C \subseteq \FF_3^n$ and every linear subspace $H \le \FF_3^n$, let $\mathcal{Q}_C := \{a \in \FF_3^n / H : C \cap a \neq \emptyset\}$ be the set of occupied cosets of $H$, and put $\mu_a := |C \cap a| / |C|$ for $a \in \mathcal{Q}_C$. Then
+\begin{equation}\label{eq:ruzsa-loc}
+  2\,d[X; U_H] \;=\; \sum_{a \in \mathcal{Q}_C} \mu_a \Bigl[\bigl(\ln|C| - \ln|C \cap a|\bigr) + \bigl(\ln|H| - \ln|C \cap a|\bigr)\Bigr],
+\end{equation}
+with both bracketed terms nonnegative for every $a \in \mathcal{Q}_C$.
+\end{proposition}
+
+\begin{IEEEproof}
+For any $y \in \FF_3^n$ lying in coset $a = y + H$, the probability mass of $X + U_H$ at $y$ is
+\[
+  \PP(X + U_H = y) \;=\; \sum_{x \in C} \frac{1}{|C|} \cdot \frac{\mathbf{1}_{y - x \in H}}{|H|} \;=\; \frac{|C \cap a|}{|C|\,|H|} \;=\; \frac{\mu_a}{|H|}.
+\]
+Because each occupied coset $a \in \mathcal{Q}_C$ contains exactly $|H|$ elements $y$ with identical probability $\mu_a / |H|$,
+\[
+  H_{\mathrm{nat}}(X + U_H) \;=\; -\sum_{a \in \mathcal{Q}_C} |H| \cdot \frac{\mu_a}{|H|}\ln\!\left(\frac{\mu_a}{|H|}\right)
+  \;=\; \sum_{a \in \mathcal{Q}_C} \mu_a\bigl(\ln|H| + \ln|C| - \ln|C \cap a|\bigr).
+\]
+Meanwhile, $H_{\mathrm{nat}}(X) = \ln|C|$ and $H_{\mathrm{nat}}(U_H) = \ln|H|$, and $\sum_{a \in \mathcal{Q}_C} \mu_a = 1$. Substituting into $2\,d[X; U_H] = 2 H_{\mathrm{nat}}(X + U_H) - H_{\mathrm{nat}}(X) - H_{\mathrm{nat}}(U_H)$ yields~\eqref{eq:ruzsa-loc} immediately. Finally, $1 \le |C \cap a| \le \min(|C|, |H|)$ ensures that both $\ln|C| - \ln|C \cap a| \ge 0$ and $\ln|H| - \ln|C \cap a| \ge 0$.
+\end{IEEEproof}
+
+\section{Discussion and Concluding Remarks}\label{sec:discussion}
+
+Theorems~\ref{thm:rank}--\ref{thm:certified} and Proposition~\ref{prop:ruzsa} show that the unrestricted Elias rate $\log_2(3/2)$ cannot be approached by any nonlinear trifferent code family that sits inside a subspace of dimension $\le 0.52 n$ or maintains affine density $\ge e^{-n/6}$, and that dense nonlinear trifferent codes ($\sigma_n \to 0$) obey the exact same MRRW1 ceiling ($\le 0.348222$ bits) previously established only for strictly linear codes~\cite{Bishnoi24}. Bridging the remaining gap from $\kappa \le 0.52$ and $\rho \ge e^{-n/6}$ to unstructured codes ($\kappa = 1$, $\rho \approx 2^{-n} \approx e^{-0.693 n}$) remains open. We record two further consequences as remarks.
+
+\begin{remark}[Graph-Theoretic Corollaries of Signed Incidence Rank — Not Formally Verified in Lean~4]\label{rem:graph}
+By analyzing the right kernel of $M_S$ on each connected component of $G_S = (C, E_S)$, Theorem~\ref{thm:rank}(3) ($\rank_{\FF_3}(M_S) \le 2^w$) implies that the number $N_S$ of non-isolated vertices and $c_S$ of nontrivial connected components satisfy $N_S - c_S \le 2^w$ (hence $c_S \le 2^w$ and $N_S \le 2^{w+1}$). Since each component lies in a single fiber of the projection onto $[n] \setminus S$ (size $\le T(w)$) and is $3$-partite, Tur\'an's theorem yields $|E_S| \le \frac{T(w)^2}{3(T(w)-1)}\cdot 2^w \le 3^w$ and $P_1(C) \le 3n$; combining this at $w = 2$ with the even-weight full-rank property ($\rank_{\FF_3}(M_S|_K) = |K|$ on non-bipartite components) sharpens the distance-$2$ pair count to $P_2(C) \le 5\binom{n}{2}$. Similarly, replacing $\dim(V)$ in Theorem~\ref{thm:rank}(2) by the projected coordinate rank $r_S := \dim\operatorname{span}\{\ell_i|_V : i \in S\} \le \min(k, w)$ tightens~\eqref{eq:rep-subspace} to $2\,m(r_S, w/2)$ (even $w$) and $3\,m(r_S, (w-1)/2)$ (odd $w$). These graph-theoretic corollaries and projected-rank refinements are not formally verified in Lean~4.
+\end{remark}
+
+\begin{remark}[Implied Entropic Ruzsa Distance Barrier — Not Formally Verified in Lean~4]\label{rem:ruzsa-barrier}
+Combining Proposition~\ref{prop:ruzsa} with Theorem~\ref{thm:asymptotic}(2) implies that any sequence $(C_n)$ of trifferent codes approaching the Elias rate ($\liminf n^{-1}\log_2|C_n| = \log_2(3/2)$) must stay exponentially far in entropic Ruzsa distance from \emph{every} linear subspace $H_n \le \FF_3^n$: specifically, choosing a coset $a_n$ with normalized size loss $L_n = n^{-1}(\ln|C_n| - \ln|C_n \cap a_n|)$ and normalized density defect $S_n = n^{-1}(\ln|H_n| - \ln|C_n \cap a_n|)$ bounded by $2 d[X_n; U_{H_n}]/n$ produces a trifferent subcode $A_n = C_n \cap a_n$ whose rate $R_q$ and density defect $S$ satisfy $R_q\ln 3 - S = \ln(3/2) - (L + S)$, yielding $\liminf_{n\to\infty} d[X_n; U_{H_n}]/n \ge 0.0598$ nats (and $\ge 0.0605$ nats when hybridized with the $k$-variable monomial bound). By the Polynomial Freiman--Ruzsa theorem for bounded-torsion abelian groups~\cite{GGMT24} (extending the characteristic-$2$ breakthrough~\cite{GGMT25}), this implies that any hypothetical Elias-achieving trifferent code must also have exponentially large doubling $|C_n + C_n| / |C_n|$. The numerical lower bounds $0.0598$ and $0.0605$ nats and the PFR implication are not formally verified in Lean~4.
+\end{remark}
+
+\begin{remark}[Formal Verification in Lean~4]\label{rem:lean}
+Theorems~\ref{thm:rank}--\ref{thm:certified}, Lemma~\ref{lem:ball}, and Proposition~\ref{prop:ruzsa} (including the even and odd multilinear repeated-difference bounds, the subspace monomial bound, the signed incidence rank bound, the deterministic sharpness construction, the finite Fourier first-LP inequality, the prefactor-free Hamming-ball volume and spectral Rayleigh witness, the dense fixed point and general asymptotic rate curve, all five certified upper limiting bit-rate bounds without convergence assumptions, and the exact coset Ruzsa localization identity) have been fully formalized and kernel-verified in Lean~4 using only standard axioms. The formalization is publicly archived at \url{https://github.com/gokhanmergen/agentic-information-theory}.
+\end{remark}
+
+\section*{Acknowledgment}
+
+This work was carried out by AI agents under human direction. The main results were validated by machine-checked Lean~4 proofs and were cross-checked by independent AI referee agents; no separate human peer review was performed. The research of G\"okhan Mergen was conducted in his personal capacity and outside the scope of his employment with Alphabet Inc. The views expressed are his own and do not necessarily reflect those of his employer.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}
