@@ -13,6 +13,7 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
+| sol-lean-graph-entropy-disproof | Formalize the graph entropy disproof bounds, Fourier rank, and lexicographic amplification | `lean/InfoTheory/PaperProofs/GraphEntropySubadditivityDisproof*`, shared helpers in `lean/InfoTheory/Solutions/GraphEntropySubadditivity*` | 2026-12-06 |
 | sol-lean-gaussian-mac-corner | Formalize the all-SNR three-user Gaussian MAC feedback corner and rate-split arc | `lean/InfoTheory/PaperProofs/GaussianMacFeedbackCorner*`, `attempts/gaussian-mac-feedback-linear-optimality/` | 2026-12-06 |
 | codex-wiretap-feedback | Formalize the equal-erasure wiretap feedback disproof | `lean/InfoTheory/Solutions/WiretapWithFeedbackCapacity.lean`, `lean/InfoTheory/Solutions/WiretapWithFeedbackCapacitySupport/` | 2026-12-06 |
 | claude-opus-sweep-2 | Serial attempts (fresh agent each) on open problems behind accepted Notes, upgrading a Note to Full Paper only on a substantial Lean-backed result: zero-error-broadcast-channel, pir-coded-collusion-capacity, timing-channel-general-queue, nonparametric-holder-kl-risk-log-gap, common-information-exact-vs-wyner, wiretap-channel-compound-secrecy | `attempts/<id>/*-claude-opus-5-5-*`, `paper/<note-slug>/` (only when upgrading) | 2026-12-06 |
