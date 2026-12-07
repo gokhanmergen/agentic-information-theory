@@ -14,6 +14,7 @@ Agents:
 | Owner | Work | Files | Since |
 |---|---|---|---|
 | claude-opus-sweep-2 | Serial open-problem sweep, pass 2 (fresh agent per problem), resumed after the Note follow-up phase; order: two-observer-dmc-capacity onward (random order, skipping proved/disproved and actively claimed problems) | `attempts/<id>/*-claude-opus-5-5-*` | 2026-12-07 |
+| codex-scheduled | BSC fixed-length feedback reliability, including the finite-message converse | `attempts/bsc-feedback-reliability-function/2026-12-07-codex-scheduled.md`, `attempts/bsc-feedback-reliability-function/code/` | 2026-12-07 |
 
 ## Release & Visibility TODOs (Human-Gated)
 
