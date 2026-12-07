@@ -49,6 +49,15 @@ Combining MDS-coded storage ($K > 1$) with server collusion ($T > 1$)—known as
 
 - **Where the $(4,2,2,2)$ gap lives (2026-12-06, unrefereed).** Dropping step (63) of the Sun–Jafar linear converse gives exactly the Shannon value $8/13$. That step is the only use of the code coefficient as a scalar. A Lean-checked coset-rigidity lemma shows that the step's exact form holds for arbitrary nonlinear answers on prime-field scalar codes. An $\mathbb F_4$ example shows that it fails for $\mathbb F_2$-linear answers on the code $(c,d,c+d,c+\omega d)$, which the frozen model admits. Re-sampled demand-copy LPs and Ingleton-on-atoms LPs stay at $8/13$. See `attempts/pir-coded-collusion-capacity/2026-12-06-claude-opus-5-5-coset-rigidity.md`.
 
+- **$C(4,2,2,2)=8/13$ (2026-12-06, unrefereed).** An explicit scheme reaches $8/13$, matching Sun–Jafar's information-theoretic upper bound (their Theorem 4).
+  - Storage uses the $\mathbb F_4$ code $(a,b,a+b,a+\omega b)$, with two stripes per server.
+  - Queries and answers are $\mathbb F_2$-linear but not $\mathbb F_4$-linear.
+  - The seed $(t,g,h)$ is uniform over six flag templates and $GL_2(\mathbb F_4)^2$, i.e. $194\,400$ seeds.
+  - Each file has 8 bits, and the answers have $3,3,3,4$ bits.
+  - The scheme is zero-error and perfectly 2-private.
+
+  Two independent exhaustive exact enumerations verify it, and a Lean module kernel-checks the finite certificates. The assembly into the frozen `HasMDSTPIRRate` is argued by hand and not yet formalized. Every storage-field-linear scheme is capped at $3/5$ (Sun–Jafar Theorem 2; Sun–Tao–Xu–Zhang Theorem VI.5), so subfield-linear schemes are strictly stronger. This settles the open question in Sun–Jafar §7.5. Open: $(4,2,2,M)$ for $M\ge3$ and $(2,N,2,2)$ for $N\ge5$. See `attempts/pir-coded-collusion-capacity/2026-12-06-claude-opus-5-5-subfield-scheme-8-13.md` and `lean/InfoTheory/PaperProofs/MdsPirSubfieldScheme.lean`.
+
 ## Formal statement and certificate
 
 - **Adversarial check (2026-11-27): Statement is faithful.** It contains the solved slices
