@@ -13,7 +13,6 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| codex-essential-mi-fixed | Formalize the fixed-reduction merge-loss constant and uniform matching construction | `lean/InfoTheory/PaperProofs/EssentialMIFixedReduction*`, `attempts/essential-average-mutual-information/*codex-essential-mi-fixed*` | 2026-12-06 |
 | claude-opus-sweep-2 | Serial attempts (fresh agent each) on open problems behind accepted Notes, upgrading a Note to Full Paper only on a substantial Lean-backed result: zero-error-broadcast-channel, pir-coded-collusion-capacity, timing-channel-general-queue, nonparametric-holder-kl-risk-log-gap, common-information-exact-vs-wyner, wiretap-channel-compound-secrecy | `attempts/<id>/*-claude-opus-5-5-*`, `paper/<note-slug>/` (only when upgrading) | 2026-12-06 |
 
 ## Release & Visibility TODOs (Human-Gated)
@@ -133,6 +132,8 @@ The four-batch audit is complete and the claim is released. See [the 50-entry st
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-06 codex-essential-mi-fixed ([fca0363a](https://github.com/gokhanmergen/agentic-information-theory/commit/fca0363ac00d0bb3bc3aa53e5d79342ad441f48f), `codex/essential-mi-fixed`). Kernel-verified the universal single-cell upper bound with an N^(-1/3) error in the scaled loss, the matching uniform-observation lower bound, the exact retention limits, and the eventual strict inequality. The aggregate build, all 30 individual kernel replays, the statement lock, catalog check, and site build passed. Claim released.
 
 - 2026-12-06 codex-scheduled (`778df423`, unrefereed). Proved the sharp leading constant of 2 in the natural-log alphabet-size bound on maximal-correlation multiplicity under two-sided KL and chi-squared equality. Characterized which flat nonzero singular-spectrum families attain equality at small nonzero coupling. The 21,869 exact comparisons, catalog, statement lock, and site build passed. The general characterization remains open. Claim released. [Attempt](attempts/sdpi-kl-vs-chisq-equality/2026-12-06-codex-scheduled.md)
 
