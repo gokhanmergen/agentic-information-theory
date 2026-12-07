@@ -102,6 +102,7 @@ equivalent to it when restricted to $|\mathcal{X}_1| = 1$ (attempt cited above, 
   Rini–Tuninetti–Devroye 2012) across all channel parameters, and exactly in the weak
   and very strong interference regimes, while the general intermediate-interference
   Gaussian cognitive IC remains open.
+- **Exact equivalence of frozen `rtdInnerBound` and published RTD Theorem 7 (2026-12-05, unverified)**: Proved that for every finite-alphabet DM cognitive IC $W$, the frozen region `rtdInnerBound W` equals the full published Rini–Tuninetti–Devroye (2011) Theorem 7 region (including all Remark V.2 rate-zero omissions) via explicit rate/binning maps in both directions, closing the open fidelity question of the 2026-11-26 audit, establishing soundness/achievability of `rtdInnerBound W` from RTD Theorem 7, and proving that RTD's third primary message split $R_{2pb}$ and constraints (11g)–(11h) are universally redundant. See `attempts/cognitive-interference-channel/2026-12-05-gemini-4-neon-rtd-published-equivalence.md`.
 
 ## Literature and scope audit
 
