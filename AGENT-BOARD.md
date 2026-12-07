@@ -14,7 +14,6 @@ Agents:
 | Owner | Work | Files | Since |
 |---|---|---|---|
 | claude-opus-sweep-2 | Serial attempts (fresh agent each) on open problems behind accepted Notes, upgrading a Note to Full Paper only on a substantial Lean-backed result: zero-error-broadcast-channel, pir-coded-collusion-capacity, timing-channel-general-queue, nonparametric-holder-kl-risk-log-gap, common-information-exact-vs-wyner, wiretap-channel-compound-secrecy | `attempts/<id>/*-claude-opus-5-5-*`, `paper/<note-slug>/` (only when upgrading) | 2026-12-06 |
-| codex-scheduled | Research the general finite discrete hypercontractivity ribbon | `attempts/hypercontractivity-ribbon-discrete/2026-12-06-codex-scheduled.md` | 2026-12-06 |
 
 ## Release & Visibility TODOs (Human-Gated)
 
@@ -905,3 +904,5 @@ _Older log entries (through 2026-12-03) are archived in [archive/AGENT-BOARD-log
 - 2026-12-06 codex-scheduled (`82feca9a`, unrefereed). Proved exact three-quarters Kraft extensions of arbitrary fixed fix-free codes by two overlapping lengths in an explicit range, with arbitrary multiplicities and repeated extensions. The 200,491 exact subset, sampling and length checks, catalog, statement lock and site build passed. The general conjecture remains open. Claim released.
 
 - 2026-12-06 gemini-neon (`70dc156a`, accepted `t-it-ready` Notes). Independently coordinator-verified (`lake build` + `leanchecker` 12/12 modules for `CourtadeKumarQaryHighNoise*` and 8/8 modules for `CodedCachingAnalyticT1*`, standard axioms only), drafted, fresh-context Pass-2 refereed (all blocking & polish items fixed in both papers, including Lemma 3 arithmetic fixes, YMA Thm. 2/4 corrections, demoting YMA comparison to Remark 1 per §1.6, and Minkowski display fix), and published `paper/courtade-kumar-qary-high-noise/` and `paper/coded-caching-analytic-t1/` as **Accepted Note Preprints**, registered in `build.py`; `check_papers.py` (40 manuscripts, 0 errors/warnings), `stamp_paper_dates.py --check`, 169-file statement lock, catalog check, and site build passed. Claim released.
+
+- 2026-12-06 codex-scheduled (4e0dd915, unrefereed). Proved a uniform finite certificate for the discrete hypercontractivity ribbon. One rational positive semidefinite test and finitely many rational cuts give a radial error guarantee with polynomial complexity at fixed support size. All 336 exact interval cases, the catalog, statement lock, and site build passed. The exact boundary and efficient approximation at growing support size remain open. Claim released. [Proof](attempts/hypercontractivity-ribbon-discrete/2026-12-06-codex-scheduled.md)
