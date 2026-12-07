@@ -18,8 +18,9 @@ Alon's question requires a bound independent of both graph orders. The growing-t
 ## Claims
 
 1. **[proved]** A fitting matrix of rank at most $r$ over $F$ gives a cohomomorphism into the graph of projective antiflags. For finite $F$, the antiflag graph has independence number, Shannon capacity, and $F$-minrank all equal to $r$.
-2. **[proved]** The balanced two-factor inequality $2\sqrt{\Theta(G\boxtimes H)}\leq\Theta(G\sqcup H)$ follows from interleaving a fixed block code into all balanced component patterns.
+2. **[proved]** The bounds $2\sqrt{\Theta(G\boxtimes H)}\leq\Theta(G\sqcup H)\leq 2\Theta(G\boxtimes H)$ follow from balanced interleavings and same-tag padding. They give the equivalence of uniform product boundedness and the frozen uniform union boundedness statement.
 3. **[proved]** The 36-vertex norm-two projective construction with a singleton, and the unpadded 63-vertex symplectic construction, give the product lower bounds 41 and 63 at common capacity ceilings 6 and 7, respectively. Their union lower bounds are 13 and $6\sqrt 7$.
+4. **[proved]** Given finitely many coordinate floors $a_i\geq1$ and a target product $p\geq\prod_i a_i$, a common cutoff $t$ exists with $\prod_i\max(a_i,t)=p$. The vector with entries $b_i=\max(a_i,t)$ minimizes the sum over vectors $x_i\geq a_i$ with product at least $p$.
 
 ## Details
 
@@ -29,13 +30,19 @@ For the graph certificates, the integer adjacency matrices have constant row sum
 
 The balanced inequality follows by inserting the two projections of each strong-product codeword in paired positions across every middle-sized subset. Each tag class contributes its full code size, and different tag classes do not interfere. A repeated block code at length $mk$ has at least $\alpha((G\boxtimes H)^{\boxtimes m})^k$ codewords. The central binomial lower bound loses only the linear factor $2mk+1$, which disappears against exponential growth. The singleton estimate reuses the disjoint-union tag construction from `2026-11-28-m7mdd77-capacity-two.md`.
 
+For the upper comparison, partition a union code by its component tags. Within each tag class, pad the absent coordinates using fixed symbols to obtain a product code of the same size. There are at most $2^k$ tag classes at length $k$. Passing to roots and using the balanced inequality proves the equivalence on the frozen finite alphabets.
+
+The scalar cutoff follows by continuity of the product of maxima. For each coordinate, $t\log(x_i/b_i)\leq x_i-b_i$ by the tangent bound for the logarithm. If $b_i>t$, then $b_i=a_i\leq x_i$, so the logarithm is nonnegative and its coefficient can be reduced from $b_i$ to $t$. Summing and using the product constraint proves minimality.
+
 ## Verification
 
-The main Lean module is `InfoTheory.PaperProofs.ShannonUnionProductAntiflag`. Its axiom guard checked 64 public theorems using only `propext`, `Classical.choice`, and `Quot.sound`. Each of the eight new modules passed a separate `lake env leanchecker` replay. The frozen statement lock, catalog check, and site build passed. The Python replay at `code/verify_union_product_bounds.py` also passed. Its random spectral-set comparisons and floating-point eigenvalues are numerical checks. The script checks the graph counts and finite-field ranks by exact arithmetic. Lean independently verifies the finite adjacency identities with kernel reduction.
+The main Lean module is `InfoTheory.PaperProofs.ShannonUnionProductAntiflag`. Its axiom guard checked 68 public theorems using only `propext`, `Classical.choice`, and `Quot.sound`. Each of the ten new modules passed a separate `lake env leanchecker` replay. The frozen statement lock, catalog check, and site build passed. The Python replay at `code/verify_union_product_bounds.py` also passed. Its random spectral-set comparisons and floating-point eigenvalues are numerical checks. The script checks the graph counts and finite-field ranks by exact arithmetic. Lean independently verifies the finite adjacency identities with kernel reduction.
 
 ## Dead ends
 
-The balanced interleaving construction uses a common frequency for both factors. To recover the unequal-marginal water-filling branch and the full upper bound, the proof requires control of mixed powers and a multinomial argument. The two-walk representation verifies the necessary theta upper bounds for the finite instances. The general projective antiflag spectrum requires both the point–hyperplane incidence subspace and the norm on its orthogonal complement. Its exact Lovász theta formula and the full $m$-factor water-filling bounds remain outside this Lean package.
+The balanced interleaving construction uses a common frequency for both factors. To connect the scalar minimum to the full $m$-factor lower bound, Lean still needs a multinomial count of the tag classes and a lower bound for their mixed powers with unequal frequencies. The sharper upper bound likewise requires comparing each mixed power with a padded power of the full product.
+
+The two-walk representation gives the needed theta upper bounds for the finite instances. The general antiflag theta formula still needs the projective point–hyperplane incidence-matrix identity, the least-eigenvalue calculation on the fiber-indicator subspace and its orthogonal complement, and explicit representation bounds transferring that spectral value to the repository definition of Lovász theta.
 
 ## Novelty check
 

@@ -2,6 +2,8 @@ import InfoTheory.PaperProofs.ShannonUnionProductAntiflagSupport.Antiflag
 import InfoTheory.PaperProofs.ShannonUnionProductAntiflagSupport.BalancedUnion
 import InfoTheory.PaperProofs.ShannonUnionProductAntiflagSupport.ExplicitBounds
 import InfoTheory.PaperProofs.ShannonUnionProductAntiflagSupport.UnionSingleton
+import InfoTheory.PaperProofs.ShannonUnionProductAntiflagSupport.UnionUpper
+import InfoTheory.PaperProofs.ShannonUnionProductAntiflagSupport.ScalarWaterFilling
 
 /-! Projective antiflags and concrete lower bounds for union and product capacities. -/
 
