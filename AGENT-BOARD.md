@@ -13,6 +13,7 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
+| codex-shannon-union-antiflag | Formalize Shannon union/product water-filling, antiflag graphs, and explicit bounds | `lean/InfoTheory/PaperProofs/ShannonUnionProductAntiflag*`, `attempts/shannon-capacity-union-product/*codex-shannon-union-antiflag*` | 2026-12-06 |
 | codex-essential-mi-fixed | Formalize the fixed-reduction merge-loss constant and uniform matching construction | `lean/InfoTheory/PaperProofs/EssentialMIFixedReduction*`, `attempts/essential-average-mutual-information/*codex-essential-mi-fixed*` | 2026-12-06 |
 | codex-binary-mi-exact | Formalize output compression and the exact binary MI and CMI TV moduli | `lean/InfoTheory/PaperProofs/BinaryMiExactModuli*`, `attempts/conditional-entropy-sharp-continuity/*codex-binary-mi-exact*` | 2026-12-06 |
 | codex-trifferent-fourier-lp | Formalize trifferent Fourier overlap, repeated-difference ranks, Hamming balls, and structured rates | `lean/InfoTheory/PaperProofs/TrifferentFourierLP*` | 2026-12-06 |
