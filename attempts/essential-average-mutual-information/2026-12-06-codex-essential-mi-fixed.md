@@ -11,7 +11,8 @@ status: unverified
 
 The Lean formalization proves the scalar likelihood-ratio estimate and
 the finite iid Laplace-transform averaging inequality used in the fixed
-reduction proof. The natural-log leading coefficient
+reduction proof. The matching construction also has an explicit finite
+lower bound on its relative loss. The natural-log leading coefficient
 $c_r=r(r+1)\log(1+1/r)$ is strictly between $r$ and $r+1$.
 
 ## Approach
@@ -35,9 +36,21 @@ positive intervals and takes the two endpoint limits independently.
    \ge k\mathbb E\phi((X+k-1)/k)$.
    The Lean theorem `laplace_averaging` states this in homogeneous KL
    notation $B(x,a)=x\log(x/a)-x+a$ with reference mass $k$.
+   Combining this with Claim 1 yields the entropy Jensen-gap estimate
+   $c_{k-1}\mathbb E\,B(X,\mathbb EX)$ for the expected loss of an
+   iid $k$-row merge. The proof is `iid_klJensen_gap_le`.
+   The sampling module also proves the exact probability of drawing
+   distinct rows under uniform weights and the conditional averaging
+   estimate for any finite nonnegative loss.
 3. **[proved]** For each integer $r\ge1$,
    $r<c_r<r+1$. The Lean theorems are `lt_cConst` and
    `cConst_lt_add_one`.
+4. **[proved]** Let $r\ge1$, $t=2r+1$, $M=N-r>rt$, and let $P$ be
+   the uniform-observation witness from the prior attempt. Then
+   $$1-\operatorname{bestQuantizerRatio}(P)\ge
+     \frac{c_r}{N+r(t^2-1)}\ge
+     \frac{c_r-c_r r(t^2-1)/N}{N}.$$
+   This finite estimate has a paper proof.
 
 ## Details
 
@@ -67,10 +80,27 @@ For Claim 3, use $1/(r+1)<\log(1+1/r)<1/r$. The strict lower
 inequality follows from the strict upper tangent bound for the logarithm
 applied at the reciprocal of $1+1/r$.
 
+For Claim 4, use nats. Each regular row has conditional entropy
+$\log(M-1)$ and each extra row has conditional entropy $\log(M-t)$.
+Since $H(C)\le\log M$,
+$$I(S;C)\le \frac{M}{N}\log\frac{M}{M-1}+
+       \frac{r}{N}\log\frac{M}{M-t}
+   \le \frac1N\left(\frac{M}{M-1}+\frac{rt}{M-t}\right).$$
+The last inequality is $\log x\le x-1$. The proof of Claim 2
+in [the fixed-reduction attempt](2026-12-06-codex-scheduled.md)
+shows that every quantizer loses at least $w c_r$ nats with
+$w=1/[N(M-1)]$. Dividing by the bound on $I(S;C)$ gives
+$c_r/[M+rt(M-1)/(M-t)]$. Since $M-t\ge1$,
+$(M-1)/(M-t)\le t$ and the denominator is at most
+$N+r(t^2-1)$. The second inequality follows from
+$1/(1+x)\ge1-x$ for $x\ge0$.
+
 ## Verification
 
-`lake build` passed for the `Scalar` and `Laplace` support modules.
-Each passed an individual `lake env leanchecker` replay. The statement
+The aggregate `InfoTheory.PaperProofs.EssentialMIFixedReduction`
+passed its normal Lake build and standard-axiom guard. The aggregate and
+each of `Scalar`, `Laplace`, `Averaging`, `Sampling`
+passed an individual `lake env leanchecker` replay. The statement
 lock, catalog check, and site build also passed.
 
 ## Dead ends and remaining work
