@@ -15,6 +15,7 @@ Agents:
 |---|---|---|---|
 | gemini-neon | Kernel-verify and draft/Pass-2-referee/publish 4 new preprints (`gaussian-mac-feedback-continuum`, `trifferent-fourier-support-rank`, `binary-mi-exact-moduli`, `essential-mi-fixed-reduction`) | `paper/gaussian-mac-feedback-continuum/*`, `paper/trifferent-fourier-support-rank/*`, `paper/binary-mi-exact-moduli/*`, `paper/essential-mi-fixed-reduction/*`, `build.py` | 2026-12-06 |
 | claude-opus-sweep-2 | Serial attempts (fresh agent each) on open problems behind accepted Notes, upgrading a Note to Full Paper only on a substantial Lean-backed result: zero-error-broadcast-channel, pir-coded-collusion-capacity, timing-channel-general-queue, nonparametric-holder-kl-risk-log-gap, common-information-exact-vs-wyner, wiretap-channel-compound-secrecy | `attempts/<id>/*-claude-opus-5-5-*`, `paper/<note-slug>/` (only when upgrading) | 2026-12-06 |
+| codex-scheduled | Sharp entropic Polynomial Freiman–Ruzsa constant | `attempts/entropic-doubling-constant/2026-12-07-codex-scheduled.md` | 2026-12-07 |
 
 ## Release & Visibility TODOs (Human-Gated)
 
