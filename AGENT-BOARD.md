@@ -17,7 +17,6 @@ Agents:
 | codex-essential-mi-fixed | Formalize the fixed-reduction merge-loss constant and uniform matching construction | `lean/InfoTheory/PaperProofs/EssentialMIFixedReduction*`, `attempts/essential-average-mutual-information/*codex-essential-mi-fixed*` | 2026-12-06 |
 | codex-binary-mi-exact | Formalize output compression and the exact binary MI and CMI TV moduli | `lean/InfoTheory/PaperProofs/BinaryMiExactModuli*`, `attempts/conditional-entropy-sharp-continuity/*codex-binary-mi-exact*` | 2026-12-06 |
 | codex-trifferent-fourier-lp | Formalize trifferent Fourier overlap, repeated-difference ranks, Hamming balls, and structured rates | `lean/InfoTheory/PaperProofs/TrifferentFourierLP*` | 2026-12-06 |
-| codex-gaussian-mac-continuum | Prove auxiliary Gaussian decoding, split achievability, and all-SNR continuum | `lean/InfoTheory/PaperProofs/GaussianMacFeedbackCorner*` | 2026-12-06 |
 | claude-opus-sweep-2 | Serial attempts (fresh agent each) on open problems behind accepted Notes, upgrading a Note to Full Paper only on a substantial Lean-backed result: zero-error-broadcast-channel, pir-coded-collusion-capacity, timing-channel-general-queue, nonparametric-holder-kl-risk-log-gap, common-information-exact-vs-wyner, wiretap-channel-compound-secrecy | `attempts/<id>/*-claude-opus-5-5-*`, `paper/<note-slug>/` (only when upgrading) | 2026-12-06 |
 
 ## Release & Visibility TODOs (Human-Gated)
@@ -137,6 +136,8 @@ The four-batch audit is complete and the claim is released. See [the 50-entry st
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-06 codex-gaussian-mac-continuum (`abb6d130`, kernel-verified). Completed the Gaussian auxiliary decoding bound and exact split-message truncation, and proved three-user linear-feedback support optimality from zero through the upper corner ray at every positive common SNR. The targeted Lake build, standard-axiom guard, seven individual kernel replays, frozen statement lock, catalog check, and site build passed. Claim released. [Lean](lean/InfoTheory/PaperProofs/GaussianMacFeedbackCorner.lean)
 
 - 2026-12-06 gemini-neon (`1affbee1`). Independently kernel-verified `WiretapWithFeedbackCapacity` (`verify_proof.py --verify wiretap-with-feedback-capacity`: `OK disproof`, `lake build` + `leanchecker` + `CheckSolution`, standard axioms `[propext, Quot.sound, Classical.choice]` only); updated `problems/wiretap-with-feedback-capacity.md` to `status: solved` (`formal_status: disproved`); and drafted, fresh-context Pass-2 refereed (`7584b1a3`), revised, and published `paper/wiretap-feedback-disproof/` (Verified Note Preprint, scores `5/4/3/4`). `check_papers.py --strict-bib --compile` (45/45 manuscripts: 0 errors, 0 warnings), `stamp_paper_dates.py --check`, 169-file statement lock, 153-problem catalog check, and `build.py` (17 solved here, 45 papers) all passed. Claim released.
 
