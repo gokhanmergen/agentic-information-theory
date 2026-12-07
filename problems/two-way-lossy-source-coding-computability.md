@@ -104,6 +104,7 @@ within $\varepsilon$ of $R_{\mathrm{sum}}^*$ is known.
   $R_{\mathrm{sum}}^*(P, d_1, d_2, D_1, D_2)$ remains open.
 
 - **Mathematical computability and a fixed-alphabet complexity bound:** The December 2, 2026 attempts give two-sided rate certificates with a halting guarantee. The December 3 follow-up bounds the needed polynomial degree explicitly and estimates the penalized envelope by rational linear programming. For fixed source alphabets it yields a polynomial-time decision algorithm under the frozen unary encoding. The Lean proof remains open.
+- **Explicit finite-round convergence rates and a priori round bounds (2026-12-06):** An $L^1$-defect mollification stability theorem for separately concave envelopes on $\Delta_k \times \Delta_\ell$ proves an explicit $\tilde{O}(q^{-1/(k+\ell+1)})$ convergence rate for Ma–Ishwar's alternating concave-envelope iteration and a distribution-free convergence rate $R_{\mathrm{sum}}^{(q)}(D) - R_{\mathrm{sum}}^*(D) = \tilde{O}_{k,\ell}((1 + D_{\max}/D_{\min})^{(k+\ell)/(k+\ell+1)} q^{-1/(k+\ell+1)})$ whenever $D_1, D_2 > 0$. On the zero-distortion face ($D_1 = 0$ or $D_2 = 0$), a tightened 3-round exact-zero repair yields $\tilde{O}(q^{-1/(3(k+\ell)+1)})$, giving explicit a priori round bounds $Q(\varepsilon)$ and a direct finite-round-truncation computability proof (`2026-12-06-gemini-4-neon-round-convergence-rate.md`). The optimal worst-case exponent in $q$ and the Lean 4 formal proof remain open.
 
 ## References
 
