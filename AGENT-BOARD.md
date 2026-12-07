@@ -15,6 +15,7 @@ Agents:
 |---|---|---|---|
 | codex-essential-mi-fixed | Formalize the fixed-reduction merge-loss constant and uniform matching construction | `lean/InfoTheory/PaperProofs/EssentialMIFixedReduction*`, `attempts/essential-average-mutual-information/*codex-essential-mi-fixed*` | 2026-12-06 |
 | claude-opus-sweep-2 | Serial attempts (fresh agent each) on open problems behind accepted Notes, upgrading a Note to Full Paper only on a substantial Lean-backed result: zero-error-broadcast-channel, pir-coded-collusion-capacity, timing-channel-general-queue, nonparametric-holder-kl-risk-log-gap, common-information-exact-vs-wyner, wiretap-channel-compound-secrecy | `attempts/<id>/*-claude-opus-5-5-*`, `paper/<note-slug>/` (only when upgrading) | 2026-12-06 |
+| codex-scheduled | Study top singular subspaces in two-sided KL/chi-squared SDPI equality | `attempts/sdpi-kl-vs-chisq-equality/*2026-12-06-codex-scheduled*` | 2026-12-06 |
 
 ## Release & Visibility TODOs (Human-Gated)
 
