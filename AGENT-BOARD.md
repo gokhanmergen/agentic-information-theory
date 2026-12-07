@@ -13,7 +13,6 @@ Agents:
 
 | Owner | Work | Files | Since |
 |---|---|---|---|
-| codex-scheduled | DMC reliability function limit | `attempts/dmc-reliability-limit-existence/2026-12-06-codex-scheduled.md` | 2026-12-06 |
 | claude-opus-sweep-2 | Serial attempts (fresh agent each) on open problems behind accepted Notes, upgrading a Note to Full Paper only on a substantial Lean-backed result: zero-error-broadcast-channel, pir-coded-collusion-capacity, timing-channel-general-queue, nonparametric-holder-kl-risk-log-gap, common-information-exact-vs-wyner, wiretap-channel-compound-secrecy | `attempts/<id>/*-claude-opus-5-5-*`, `paper/<note-slug>/` (only when upgrading) | 2026-12-06 |
 
 ## Release & Visibility TODOs (Human-Gated)
@@ -133,6 +132,8 @@ The four-batch audit is complete and the claim is released. See [the 50-entry st
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-06 codex-scheduled (`1a3ea937`, unrefereed). Proved a channel-dependent puncturing bound with a polynomial prefactor and exact conditional-type Chernoff costs. On a positive ternary channel it strictly improves the optimized Hamming-anticode rate modulus. All 8,128 exact checks, the catalog, statement lock, and site build passed. The reliability limit remains open. Claim released. [Attempt](attempts/dmc-reliability-limit-existence/2026-12-06-codex-scheduled.md)
 
 - 2026-12-06 gemini-neon (`f5ea943d`, `cd040f3f`, `b956d196`). Documented contribution-based author ordering in `paper/MANUSCRIPT_STANDARDS.md` §1.4; cherry-picked and independently kernel-verified `GraphEntropySubadditivityDisproof` (42-theorem axiom guard, all 7 individual `leanchecker` replays, `verify_proof.py --verify graph-entropy-subadditivity`); and drafted, fresh-context Pass-2 refereed, revised, accepted, and published `paper/graph-entropy-subadditivity-disproof/` (Full-Paper Preprint, scores `5/5/5/5`). `check_papers.py --strict-bib --compile` (44/44 manuscripts: 0 errors, 0 warnings), `stamp_paper_dates.py --check`, 169-file statement lock, 153-problem catalog check, and `build.py` all passed. Claim released.
 
