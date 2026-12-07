@@ -1,4 +1,5 @@
 import InfoTheory.PaperProofs.HolderKlRadiusThresholdSupport.Extremal
+import InfoTheory.PaperProofs.HolderKlRadiusThresholdSupport.ZeroSet
 
 /-! # The one-dimensional radius threshold for the slow forward-KL rate
 
@@ -8,7 +9,8 @@ On `[0,1]` write `β = ℓ + α` with `ℓ = ⌈β⌉ - 1` and `α ∈ (0,1]`, a
 * **Mass inequality at a flat point.** If a density of the class
   `holderClass 1 β L` has all derivatives of order at most `ℓ` equal to zero at
   `x₀ ∈ [0,1]`, then `L₀(β) ≤ L (x₀^(β+1) + (1-x₀)^(β+1))`. Hence no density of
-  radius `L ≤ L₀(β)` vanishes on an open interval.
+  radius `L ≤ L₀(β)` vanishes on an open interval, and its zero set is null
+  (Cantor–Bendixson applied to the closed zero set).
 * **Extremal family.** `g_a(x) = (β+1)(x-a)₊^β/(1-a)^(β+1)` lies in the class of
   radius `L₀(β)/(1-a)^(β+1)` and vanishes on `[0,a]`.
 * **Threshold.** The open-zero hypothesis of the suite's lower bound
@@ -129,6 +131,37 @@ theorem no_open_zero_of_le_criticalRadius {β L : ℝ} (hβ : 0 < β) (hL : L �
     split_ifs <;> rfl
   exact absurd (criticalRadius_lt_of_flat_interior hβ hφ hx₀ hflat) (not_lt.mpr hL)
 
+/-- **Null zero set at or below the critical radius.** For `L ≤ L₀(β)`, every
+density of `holderClass 1 β L` vanishes only on a null set of the cube. -/
+theorem zeroSet_null_of_le_criticalRadius {β L : ℝ} (hβ : 0 < β) (hL : L ≤ criticalRadius β)
+    {f : UnitCube 1 → ℝ} (hf : f ∈ holderClass 1 β L) :
+    cubeMeasure 1 {x | f x = 0} = 0 := by
+  obtain ⟨φ, hval, hφ⟩ := exists_profile_of_mem hf
+  have hclosed : IsClosed (Icc (0 : ℝ) 1 ∩ φ ⁻¹' {0}) :=
+    hφ.contDiff.continuousOn.preimage_isClosed_of_isClosed isClosed_Icc isClosed_singleton
+  have himg : Subtype.val '' {x : UnitCube 1 | f x = 0} =
+      (MeasurableEquiv.funUnique (Fin 1) ℝ) ⁻¹' (Icc (0 : ℝ) 1 ∩ φ ⁻¹' {0}) := by
+    ext y
+    constructor
+    · rintro ⟨x, hx, rfl⟩
+      refine ⟨unitCube_coord_mem x, ?_⟩
+      have h0 : f x = 0 := hx
+      rw [hval] at h0
+      exact h0
+    · intro hy
+      have hyc : y ∈ cube 1 := by rw [← lineEquiv_preimage_Icc]; exact hy.1
+      refine ⟨⟨y, hyc⟩, ?_, rfl⟩
+      show f ⟨y, hyc⟩ = 0
+      rw [hval]
+      exact hy.2
+  rw [cubeMeasure, (MeasurableEmbedding.subtype_coe (measurableSet_cube 1)).comap_apply, himg]
+  have hpres := (volume_preserving_funUnique (Fin 1) ℝ).measure_preimage
+    hclosed.measurableSet.nullMeasurableSet
+  by_contra hne
+  have hne' : volume (Icc (0 : ℝ) 1 ∩ φ ⁻¹' {0}) ≠ 0 := fun h0 => hne (hpres.trans h0)
+  obtain ⟨x₀, hx₀, hflat⟩ := exists_flat_of_volume_ne_zero hφ.contDiff hne'
+  exact absurd (criticalRadius_lt_of_flat_interior hβ hφ hx₀ hflat) (not_lt.mpr hL)
+
 /-- Above the critical radius, some extremal density has radius slack. -/
 theorem exists_extremal_slack {β L : ℝ} (hβ : 0 < β) (hL : criticalRadius β < L) :
     ∃ a ∈ Ioo (0 : ℝ) 1, criticalRadius β / (1 - a)^(β+1) < L := by
@@ -210,7 +243,8 @@ run_cmd do
       ``mem_of_isHolderProfile, ``criticalRadius_eq_gamma, ``criticalRadius_of_le_one,
       ``criticalRadius_of_le_two, ``extremalDensity_mem, ``extremalDensity_eq_zero,
       ``criticalRadius_le_of_flat, ``criticalRadius_lt_of_flat_interior,
-      ``no_open_zero_of_le_criticalRadius, ``exists_extremal_slack, ``exists_open_zero_iff,
+      ``no_open_zero_of_le_criticalRadius, ``zeroSet_null_of_le_criticalRadius,
+      ``exists_extremal_slack, ``exists_open_zero_iff,
       ``minimax_forwardKL_slow_rate_one_dim] do
     let axioms ← Lean.collectAxioms result
     let extra := axioms.filter fun ax => !#[``propext, ``Classical.choice, ``Quot.sound].contains ax
