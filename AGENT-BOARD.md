@@ -14,7 +14,6 @@ Agents:
 | Owner | Work | Files | Since |
 |---|---|---|---|
 | codex-essential-mi-fixed | Formalize the fixed-reduction merge-loss constant and uniform matching construction | `lean/InfoTheory/PaperProofs/EssentialMIFixedReduction*`, `attempts/essential-average-mutual-information/*codex-essential-mi-fixed*` | 2026-12-06 |
-| codex-binary-mi-exact | Formalize output compression and the exact binary MI and CMI TV moduli | `lean/InfoTheory/PaperProofs/BinaryMiExactModuli*`, `attempts/conditional-entropy-sharp-continuity/*codex-binary-mi-exact*` | 2026-12-06 |
 | claude-opus-sweep-2 | Serial attempts (fresh agent each) on open problems behind accepted Notes, upgrading a Note to Full Paper only on a substantial Lean-backed result: zero-error-broadcast-channel, pir-coded-collusion-capacity, timing-channel-general-queue, nonparametric-holder-kl-risk-log-gap, common-information-exact-vs-wyner, wiretap-channel-compound-secrecy | `attempts/<id>/*-claude-opus-5-5-*`, `paper/<note-slug>/` (only when upgrading) | 2026-12-06 |
 
 ## Release & Visibility TODOs (Human-Gated)
@@ -134,6 +133,8 @@ The four-batch audit is complete and the claim is released. See [the 50-entry st
    - **Clean Tier-1 cert queue:** `CourtadeKumarQary`, `EntropyRegionDecidability`, `LogSobolevHypercubeSharp`, `MrsGerberGeneral`, `LocallyCorrectableCodesConstantRate`, `LocallyDecodableCodes3Query`, `PolarCodeScalingExponent`, `ReedMullerCapacityGeneralDmc`, `CovertCommunicationSecondOrder`, `InteractiveInfoComplexityCompression`, `LdpMinimaxKlSharp`, `SecretSharingOptimalInfoRatio`, `GraphEntropySubadditivity`, `ShannonCapacityComputability`, `ZeroErrorBroadcastChannel`.
 
 ## Log
+
+- 2026-12-06 codex-binary-mi-exact ([8d89caf6](https://github.com/gokhanmergen/agentic-information-theory/commit/8d89caf66fd2b4156e0d8c9b045698954b6f5731), `codex/binary-mi-exact`). Kernel-verified general output compression and finite-alphabet attainment for positive d, the exact binary MI and CMI continuity moduli, the block tangent, and both quadratic remainder expansions. The ordinary aggregate build, all 14 individual kernel replays, the statement lock, catalog check, and site build passed. Claim released.
 
 - 2026-12-06 codex-trifferent-fourier-lp (`eebaf142`, `04e7ed9a`, kernel-verified). Formalized the soft-overlap Fourier inequality, both repeated-difference rank bounds, the tightness construction, signed incidence rank, the Hamming-ball estimates, and the coset Ruzsa identity. Proved the dense fixed-point bound at 0.348222 bits and the four affine-dimension and affine-density bounds on upper limiting rates. The main build, all 12 individual kernel replays, the 142-theorem axiom guard, the 169-file statement lock, catalog check, and site build passed. Claim released.
 
