@@ -1,0 +1,466 @@
+\documentclass[12pt,draftclsnofoot,onecolumn,journal]{IEEEtran}
+\usepackage{newtxtext}
+
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{mathtools}
+\usepackage{bm}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{cite}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
+\hypersetup{
+  pdftitle={Quantitative Inverse-Alphabet High-Noise Optimality of Dictators for the q-ary Courtade--Kumar Problem},
+  pdfauthor={G\"okhan Mergen},
+  pdfsubject={Information Theory Preprint},
+  pdfkeywords={Courtade--Kumar conjecture, q-ary symmetric channel, most informative functions, hypercontractivity, noise stability, Fourier analysis}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{remark}{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\Pr}
+\newcommand{\QSC}{\mathsf{QSC}}
+\newcommand{\BSC}{\mathsf{BSC}}
+
+\title{Quantitative Inverse-Alphabet High-Noise Optimality of Dictators for the $q$-ary Courtade--Kumar Problem}
+
+\author{G\"okhan Mergen%
+\thanks{G\"okhan Mergen (e-mail: \href{mailto:gokhanmergen@gmail.com}{gokhanmergen@gmail.com}).
+Prepared with the assistance of AI research agents; the main results are validated by Lean~4
+proofs and cross-checked by independent agents.
+Companion page: \url{https://www.gokhanmergen.com/agentic-information-theory/papers/courtade-kumar-qary-high-noise.html};
+source and verification artifacts: \url{https://github.com/gokhanmergen/agentic-information-theory}.}\\[0.6ex]{\normalsize\upshape December~6, 2026} % PAPER-DATE
+}
+
+\markboth{Quantitative High-Noise $q$-ary Courtade--Kumar Inequality}{Quantitative High-Noise $q$-ary Courtade--Kumar Inequality}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\begin{abstract}
+We prove a dimension-independent, quantitative high-noise version of the $q$-ary Courtade--Kumar most-informative-function inequality over the $q$-ary symmetric channel $\QSC(q, \alpha)^n$ for every alphabet size $q \ge 2$ and every blocklength $n \ge 1$. Parameterizing the channel by its correlation coefficient $\rho := 1 - \frac{q}{q - 1}\alpha$, we show that for every $0 < \rho \le 2^{-17}/q$ and every deterministic quantizer $f : \{0, \dots, q - 1\}^n \to \{0, \dots, q - 1\}$, the mutual information satisfies $I(f(X); Y) \le \log_2 q - h_2(\alpha) - \alpha \log_2(q - 1)$, with equality if and only if $f$ is a relabeled single-coordinate projection. In nats, the information deficit below the projection benchmark is at least $\frac{\rho^2}{6} \sum_{z : p_z \ge 2^{-9}/q} \varepsilon_z / p_z + \frac{\rho^2}{80} \#\{z : p_z < 2^{-9}/q\}$, where $p_z$ and $\varepsilon_z$ denote the mass and degree-at-least-two orthogonal energy of the $z$-fiber of $f$. The cutoff $\rho \le 2^{-17}/q$ achieves the natural inverse-alphabet high-noise scale $O(1/q)$ uniformly over all blocklengths $n \ge 1$. The proof combines a finite first-crossing fourth-moment bound on the third moment of the higher-degree residual, a $(2 \to 4)$-hypercontractive smoothing estimate at $t_q = 1/(2 q^{1/4})$, an elementary cubic Bregman bound, and a tangent gap for rare fibers. Every theorem, proposition, and lemma is formally verified in Lean~4.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Courtade--Kumar conjecture, Fourier analysis on product spaces, hypercontractivity, most informative functions, noise stability, $q$-ary symmetric channel.
+\end{IEEEkeywords}
+
+\section{Introduction}
+\label{sec:intro}
+
+\IEEEPARstart{I}{n} their landmark 2014 paper, Courtade and Kumar~\cite{CourtadeKumar14} asked which Boolean function $f : \{0, 1\}^n \to \{0, 1\}$ maximizes the mutual information $I(f(X); Y)$ when $X = (X_1, \dots, X_n)$ is uniform on $\{0, 1\}^n$ and $Y$ is obtained by passing $X$ through a memoryless binary symmetric channel $\BSC(\alpha)^n$. They conjectured that single-coordinate projections (dictators) $f(x) = x_i$ (or $1 - x_i$) are universally optimal for every noise level. Following a decade of partial advances---including Samorodnitsky's dimension-independent high-noise theorem~\cite{Samorodnitsky16}, Pichler, Piantanida, and Matz's two-function theorem~\cite{PichlerPiantanidaMatz18}, Barnes and \"Ozg\"ur's norm equivalences~\cite{BarnesOzgur20}, and Yu's local/computer-assisted bounds~\cite{Yu24}---the binary conjecture ($q = 2$) was recently settled in full by four independent preprints~\cite{ChenEtAl26,KyTran26,MahdavifarBeirami26,KramerSaglam26} (see also the binary quantitative stability analysis in~\cite{KyTran26b}).
+
+A natural non-binary generalization extends the problem to an arbitrary finite alphabet $[q] := \{0, 1, \dots, q - 1\}$ ($q \ge 2$) under the memoryless $q$-ary symmetric channel $\QSC(q, \alpha)^n$ with crossover probability $\alpha \in (0, 1 - 1/q)$, whose single-letter transition kernel is
+\begin{equation}
+  W(y \mid x) \;=\; \begin{cases}
+    1 - \alpha, & y = x, \\
+    \dfrac{\alpha}{q - 1}, & y \neq x.
+  \end{cases}
+  \label{eq:qsc-def}
+\end{equation}
+Writing the channel correlation parameter
+\begin{equation}
+  \rho \;:=\; 1 - \frac{q}{q - 1}\alpha \;\in\; (0, 1),
+  \label{eq:rho-def}
+\end{equation}
+the $q$-ary Courtade--Kumar question asks whether every deterministic quantizer $f : [q]^n \to [q]$ satisfies
+\begin{equation}
+  I(f(X); Y) \;\le\; \log_2 q - h_2(\alpha) - \alpha \log_2(q - 1),
+  \label{eq:qary-ck}
+\end{equation}
+the exact mutual information attained by any relabeled single-coordinate projection $f(x) = \pi(x_j)$ ($\pi \in S_q$, $j \in [n]$), where $h_2(\alpha) := -\alpha \log_2 \alpha - (1 - \alpha)\log_2(1 - \alpha)$. Although~\cite{CourtadeKumar14} stated only the binary conjecture, the equal-alphabet $q$-ary extension \eqref{eq:qary-ck} is substantially more delicate than $q = 2$: none of the 2026 binary proofs~\cite{ChenEtAl26,KyTran26,MahdavifarBeirami26,KramerSaglam26} extends directly to $q \ge 3$ (the posterior of $f(X)$ given $Y$ is $(q - 1)$-dimensional rather than scalar), and the log-Sobolev and hypercontractive parameters of $\QSC(q, \alpha)$ degrade with $q$. General product-space noisy-norm comparisons for $L^r$ norms ($r \ge 2$) were recently studied by Abawonse, H\k{a}z\l{}a, and O'Donnell~\cite{AbawonseHazlaODonnell25}, but those do not yield a same-mass entropy deficit or cover all deterministic $q$-output quantizers.
+
+\subsection{Main Contributions and Quantitative Positioning}
+
+We prove \eqref{eq:qary-ck} together with an explicit quantitative stability deficit and exact characterization of all equality cases for \emph{every} $q \ge 2$ and \emph{every} $n \ge 1$ throughout the inverse-alphabet high-noise interval $0 < \rho \le 2^{-17}/q$. Table~\ref{tab:prior-art} positions our result against prior dimension-independent high-noise theorems.
+
+\begin{table}[t]
+\centering
+\caption{Dimension-Independent High-Noise Most-Informative-Function Results}
+\label{tab:prior-art}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}p{3.1cm} >{\raggedright\arraybackslash}X @{}}
+\toprule
+Result & Alphabet $q$ & Valid $\rho$ Range & Quantitative Stability / Equality \\
+\midrule
+Samorodnitsky~\cite{Samorodnitsky16} & $q = 2$ only & $0 < \rho \le \rho_0$ (binary) & Binary entropy comparison; $q = 2$ only \\
+Binary 2026 proofs~\cite{ChenEtAl26,KyTran26,MahdavifarBeirami26,KramerSaglam26} & $q = 2$ only & All $0 < \rho < 1$ & Full binary resolution; binary-only methods \\
+Abawonse et al.~\cite{AbawonseHazlaODonnell25} & General $q \ge 2$ & $L^r$ norms ($r \ge 2$) & No $q$-output mutual-information deficit \\
+\midrule
+\textbf{Theorem~\ref{thm:main} (this work)} & \textbf{All $q \ge 2$, $n \ge 1$} & \textbf{$0 < \rho \le 2^{-17}/q$} & \textbf{Explicit fiberwise $\rho^2 \varepsilon_z / (6 p_z)$ + rare-fiber $\rho^2/80$ deficit; exact dictator equality} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{enumerate}
+\item \textbf{Inverse-alphabet high-noise theorem and exact equality (Theorem~\ref{thm:main}):} For every $q \ge 2$, $n \ge 1$, $0 < \rho \le 2^{-17}/q$, and $f : [q]^n \to [q]$, letting $p_z := \Prob(f(X) = z)$ and letting $\varepsilon_z$ denote the degree-$\ge 2$ orthogonal squared energy of the fiber indicator $F_z := \mathbf{1}\{f = z\}$, we prove in nats
+  \begin{equation}
+    \ln 2 \cdot \Bigl(I(X_i; Y) - I(f(X); Y)\Bigr)
+    \;\ge\; \frac{\rho^2}{6} \sum_{z :\, p_z \ge 2^{-9}/q} \frac{\varepsilon_z}{p_z}
+    \;+\; \frac{\rho^2}{80}\, \#\bigl\{z \in [q] : p_z < 2^{-9}/q\bigr\}.
+    \label{eq:intro-deficit}
+  \end{equation}
+  In particular, \eqref{eq:qary-ck} holds with equality if and only if $f(x) = \pi(x_j)$ for some $j \in [n]$ and bijection $\pi \in S_q$.
+\item \textbf{Finite first-crossing third-moment residual bound (Lemma~\ref{lem:residual-cube}):} Writing a bounded random variable $W$ ($|W| \le 1$) as $W = S + J$, where $S = \sum_{i=1}^n b_i(X_i)$ is a sum of independent centered increments ($|b_i| \le 1$, $\sum_i \E[b_i^2] \le 1/4$), we prove $\E|J|^3 \le 20\,\E[J^2]$ via a completely finite first-crossing stopping-time argument coupled with a fourth-moment suffix bound, avoiding infinite geometric tail sums and yielding a clean absolute constant independent of $n$ and $q$.
+\item \textbf{Natural $1/q$ scaling via fiberwise Bregman comparison and rare-fiber hypercontractivity (Propositions~\ref{prop:cubic}--\ref{prop:rare-fiber}):} For each fiber of mass $p \ge 2^{-9}/q$, comparing the posterior $T_\rho F$ against the two-valued comparator $Q := p + \rho(F - p)$ requires only $\rho \le \min(p/256,\, 1/(4\sqrt{q}))$---matching the $O(1/q)$ scale at typical mass $p \asymp 1/q$---while for every rare or empty fiber ($p < 2^{-9}/q$), dual $(2 \to 4)$-hypercontractivity at $t_q = 1/(2 q^{1/4})$ bounds the fiber score by $\frac{3}{16}\rho^2$ against a tangent lower bound of $\frac{1}{5}\rho^2$.
+\end{enumerate}
+
+\subsection{Formal Verification Scope}
+
+Every numbered theorem, proposition, and lemma in this paper---including the fiber decomposition of mutual information for $\QSC(q, \alpha)^n$, the orthogonal Efron--Stein decomposition, the finite first-crossing residual moment bound, the $(2 \to 4)$-hypercontractive smoothing inequality, the cubic Bregman fiber deficit, the rare-fiber tangent gap, the global quantitative deficit \eqref{eq:intro-deficit}, and the exact equality characterization---is formally verified in Lean~4~\cite{MouraUllrich21} and Mathlib~\cite{Mathlib20} using only standard foundational axioms.
+
+\subsection{Organization}
+
+Section~\ref{sec:prelim} establishes the fiber-score decomposition of mutual information and the orthogonal degree decomposition on $[q]^n$. Section~\ref{sec:moments} proves the finite first-crossing residual third-moment bound (Lemma~\ref{lem:residual-cube}), $(2 \to 4)$-hypercontractive smoothing (Lemma~\ref{lem:hypercontractive}), and the comparator cubic-moment estimate (Proposition~\ref{prop:cubic}). Section~\ref{sec:deficits} derives the fiberwise Bregman deficit (Proposition~\ref{prop:fiber-deficit}) and the rare-fiber tangent gap (Proposition~\ref{prop:rare-fiber}). Section~\ref{sec:main} combines these estimates to prove Theorem~\ref{thm:main} and the exact equality characterization. Section~\ref{sec:conclusion} discusses obstructions beyond the $O(1/q)$ regime and open problems. Elementary scalar entropy and concavity inequalities are collected in Appendix~\ref{app:scalar}.
+
+\section{Preliminaries, Fiber Scores, and Orthogonal Spectrum}
+\label{sec:prelim}
+
+Throughout, fix $q \ge 2$ and $n \ge 1$, write $[q] := \{0, \dots, q - 1\}$ and $[n] := \{1, \dots, n\}$, and let $\E[g] := q^{-n}\sum_{x \in [q]^n} g(x)$ denote expectation under the uniform product distribution on $[q]^n$.
+
+For any $\rho \in [0, 1]$, define the single-coordinate Markov kernel $K_\rho(x, y) := \rho\,\mathbf{1}\{x = y\} + (1 - \rho)/q$ on $[q] \times [q]$, and the product noise operator on functions $g : [q]^n \to \R$:
+\begin{equation}
+  (T_\rho g)(y) \;:=\; \sum_{x \in [q]^n} \left(\prod_{i=1}^{n} K_\rho(y_i, x_i)\right) g(x).
+\end{equation}
+Under $\QSC(q, \alpha)$ with $\rho = 1 - \frac{q}{q - 1}\alpha \in [0, 1]$, we have $W(y_i \mid x_i) = K_\rho(x_i, y_i) = K_\rho(y_i, x_i)$. Because $K_\rho$ is symmetric and doubly stochastic, $Y$ is uniform on $[q]^n$, $T_\rho$ is self-adjoint and preserves expectations ($\E[T_\rho g] = \E[g]$) and nonnegativity, and for every fiber indicator $F_z(x) := \mathbf{1}\{f(x) = z\}$ ($z \in [q]$), the posterior probability is $\Prob(f(X) = z \mid Y = y) = (T_\rho F_z)(y)$.
+
+Define the nonnegative relative-entropy score function $\phi_p(u) := u \ln(u / p) - u + p$ (with $0 \ln 0 := 0$ and $\phi_0(0) := 0$) and the two-valued comparator score
+\begin{equation}
+  G_\rho(p) \;:=\; p\,\phi_p\bigl(p + \rho(1 - p)\bigr) + (1 - p)\,\phi_p\bigl(p(1 - \rho)\bigr),
+  \qquad p > 0,\;\; \rho \in [0, 1),
+  \label{eq:G-def}
+\end{equation}
+with $G_\rho(0) := 0$. Writing $p_z := \E[F_z] = \Prob(f(X) = z)$, summing $\sum_{z \in [q]} \bigl(T_\rho F_z(y) - p_z\bigr) = 1 - 1 = 0$ cancels the linear terms in $\phi_{p_z}$ and gives the exact fiber-score identity (in nats):
+\begin{equation}
+  \ln 2 \cdot I(f(X); Y) \;=\; \sum_{z \in [q]} \E\bigl[\phi_{p_z}(T_\rho F_z)\bigr].
+  \label{eq:mi-fibers}
+\end{equation}
+For any relabeled coordinate projection $f(x) = \pi(x_j)$, every fiber has mass $s := 1/q$ and posterior $T_\rho F_z(y) \in \{s + \rho(1 - s),\, s(1 - \rho)\}$ with probabilities $s$ and $1 - s$; hence
+\begin{equation}
+  \ln 2 \cdot I(\pi(X_j); Y)
+  \;=\; q\, G_\rho\!\left(\frac{1}{q}\right)
+  \;=\; \ln q - h_{\mathrm{nat}}(\alpha) - \alpha \ln(q - 1),
+  \label{eq:proj-nats}
+\end{equation}
+where $h_{\mathrm{nat}}(\alpha) := -\alpha \ln \alpha - (1 - \alpha)\ln(1 - \alpha)$.
+
+To decompose any function $F : [q]^n \to \R$ orthogonally by coordinate subsets $S \subseteq [n]$, define for each coordinate $i \in [n]$ the uniform averaging operator $E_i$ (averaging over $x_i \in [q]$) and its orthogonal complement $D_i := I - E_i$, and set
+\begin{equation}
+  F_S \;:=\; \left(\prod_{i \in S} D_i \prod_{i \notin S} E_i\right) F,
+  \qquad S \subseteq [n].
+\end{equation}
+The components $\{F_S\}_{S \subseteq [n]}$ are pairwise orthogonal in $L^2([q]^n)$ with $F = \sum_{S \subseteq [n]} F_S$, $F_\emptyset = \E[F]$, and $T_\rho F = \sum_{S \subseteq [n]} \rho^{|S|} F_S$, so $T_\rho T_t = T_{\rho t}$. For a function $F$ of mean $p := \E[F]$, define its first-order coordinate functions $b_i(a) := \E[F(X) - p \mid X_i = a]$ ($i \in [n]$, $a \in [q]$), its degree-$1$ additive projection $S(x) := \sum_{i=1}^n b_i(x_i) = \sum_{|A|=1} F_A(x)$, its higher-degree residual
+\begin{equation}
+  J(x) \;:=\; (F(x) - p) - S(x) \;=\; \sum_{|A| \ge 2} F_A(x),
+\end{equation}
+and its degree-at-least-two squared energy
+\begin{equation}
+  \varepsilon(F) \;:=\; \sum_{|A| \ge 2} \E[F_A^2] \;=\; \E[J^2].
+\end{equation}
+Orthogonality immediately yields the variance split $\varepsilon(F) + \sum_{i=1}^n \E[b_i(X_i)^2] = \E[(F - p)^2] = p(1 - p) \le 1/4$ (when $F$ is $\{0, 1\}$-valued), as well as the spectral moment relations for the two-valued comparator $Q(x) := p + \rho(F(x) - p)$ and comparator error $H := T_\rho F - Q = (T_\rho - \rho) J$:
+\begin{align}
+  -\E[F H] &\;=\; \sum_{|A| \ge 2} \rho\bigl(1 - \rho^{|A|-1}\bigr) \E[F_A^2] \;\ge\; \rho(1 - \rho)\,\varepsilon(F), \label{eq:spec-lin} \\
+  \E[H^2] &\;=\; \sum_{|A| \ge 2} \rho^2\bigl(1 - \rho^{|A|-1}\bigr)^2 \E[F_A^2] \;\le\; \rho\,(-\E[F H]), \label{eq:spec-sq} \\
+  \E[(T_\eta J)^2] &\;=\; \sum_{|A| \ge 2} \eta^{2|A|} \E[F_A^2] \;\le\; \eta^4\,\varepsilon(F)
+  \qquad (0 \le \eta \le 1). \label{eq:spec-resid}
+\end{align}
+
+\section{Residual Moment Bound and Hypercontractive Smoothing}
+\label{sec:moments}
+
+Controlling the cubic Bregman error requires bounding $\E|H|^3 = \E|T_\rho J - \rho J|^3$ by $O(\rho^3 \varepsilon(F))$. We bound the two terms separately: $\E|J|^3$ via a finite first-crossing stopping-time estimate, and $\E|T_\rho J|^3$ via $(2 \to 4)$-hypercontractivity.
+
+\begin{lemma}[Finite First-Crossing Residual Third-Moment Bound]
+\label{lem:residual-cube}
+Let $b_1, \dots, b_n : [q] \to \R$ satisfy $\E[b_i(X_i)] = 0$, $|b_i(a)| \le 1$ for all $i, a$, and total variance $V := \sum_{i=1}^n \E[b_i(X_i)^2] \le 1/4$. Let $S(x) := \sum_{i=1}^n b_i(x_i)$, and let $W : [q]^n \to \R$ satisfy $|W(x)| \le 1$ for all $x$. Writing $J := W - S$, we have
+\begin{equation}
+  \E\bigl[|J|^3\bigr] \;\le\; 20\,\E\bigl[J^2\bigr].
+  \label{eq:residual-cube}
+\end{equation}
+\end{lemma}
+
+\begin{IEEEproof}
+Define the nonnegative excess function $e(u) := (u + 1)^2 \max(u - 5, 0)$. We first establish the one-sided first-crossing estimate: for any $s_0 \le 5$ and any sequence of independent centered increments $b_1, \dots, b_n$ with $|b_i| \le 1$ and $\sum_i \E[b_i^2] \le 1/4$, there exists $c \ge 0$ such that
+\begin{equation}
+  \frac{4}{5}\, c \;\le\; \Prob\bigl(s_0 + S > 4\bigr)
+  \qquad \text{and} \qquad
+  \E\bigl[e(s_0 + S)\bigr] \;\le\; 100\, c.
+  \label{eq:crossing-claim}
+\end{equation}
+We prove \eqref{eq:crossing-claim} by induction on $n$. At $n = 0$, $s_0 \le 5$ gives $e(s_0) = 0$, so $c := 0$ works. For $n + 1$, let $S = b_1(X_1) + R$, where $R := \sum_{i=2}^{n+1} b_i(X_i)$ is independent of $X_1$ with variance $v := \sum_{i=2}^{n+1} \E[b_i^2] \le 1/4$. Condition on $X_1 = u$:
+\begin{itemize}
+\item If $a := s_0 + b_1(u) \le 5$, apply the induction hypothesis to $R$ with starting level $a$ to obtain $c(u) \ge 0$ satisfying $\frac{4}{5} c(u) \le \Prob(a + R > 4)$ and $\E[e(a + R)] \le 100\, c(u)$.
+\item If $a := s_0 + b_1(u) > 5$, then $a \in (5, 6]$ (since $s_0 \le 5$ and $|b_1(u)| \le 1$). Set $c(u) := 1$. Because $R$ is centered with variance $v \le 1/4$, on $\{R \le -1\}$ we have $(-R + 1/4)^2 \ge 25/16$, whereas $\E[(-R + 1/4)^2] = v + 1/16 \le 5/16$; Markov's inequality yields $\Prob(R \le -1) \le 1/5$, hence $\Prob(a + R > 4) \ge \Prob(R > -1) \ge 4/5 = \frac{4}{5} c(u)$. Moreover, expanding $R^4$ for independent centered increments gives
+  \begin{equation}
+    \E[R^4] \;=\; \sum_{i=2}^{n+1} \E[b_i^4] + 6 \sum_{2 \le i < j \le n+1} \E[b_i^2]\E[b_j^2]
+    \;\le\; v + 3 v^2 \;\le\; \frac{1}{2},
+  \end{equation}
+  since $|b_i| \le 1 \Rightarrow \E[b_i^4] \le \E[b_i^2]$. Since $a \le 6$, we have $e(a + R) \le (7 + |R|)^2 (1 + |R|)$, and for every $u \ge 0$ the elementary bounds $2u \le 1 + u^2$ and $2u^3 \le u^2 + u^4$ yield
+  \begin{equation}
+    (7 + u)^2 (1 + u) \;=\; 49 + 63 u + 15 u^2 + u^3 \;\le\; 81 + 47 u^2 + u^4.
+  \end{equation}
+  Taking expectations gives $\E[e(a + R)] \le 81 + 47/4 + 1/2 = 373/4 \le 100 = 100\, c(u)$.
+\end{itemize}
+Averaging $c(X_1)$ over $X_1$ completes the induction for \eqref{eq:crossing-claim}.
+
+Apply \eqref{eq:crossing-claim} at $s_0 = 0$ to both $S$ and $-S$, obtaining $c_+, c_- \ge 0$ with $\frac{4}{5}(c_+ + c_-) \le \Prob(S > 4) + \Prob(-S > 4)$ and $\E[e(S) + e(-S)] \le 100(c_+ + c_-)$. Since $|W| \le 1$, we have $|J| \le 1 + |S|$, which implies the pointwise inequality
+\begin{equation}
+  |J|^3 \;\le\; 6 J^2 + e(S) + e(-S):
+\end{equation}
+indeed, this is immediate when $|J| \le 6$, while for $|J| > 6$ we have $|S| > 5$ and $|J|^3 - 6J^2 = |J|^2(|J| - 6) \le (|S| + 1)^2(|S| - 5) = e(S) + e(-S)$. Finally, the events $\{S > 4\}$ and $\{-S > 4\}$ are disjoint and both force $|J| > 3$, so $9\bigl(\Prob(S > 4) + \Prob(-S > 4)\bigr) \le \E[J^2]$. Combining these inequalities gives
+\begin{equation}
+  \E\bigl[|J|^3\bigr]
+  \;\le\; 6\,\E[J^2] + 100\cdot \frac{5}{4}\cdot \frac{1}{9}\,\E[J^2]
+  \;=\; \left(6 + \frac{125}{9}\right)\!\E[J^2]
+  \;\le\; 20\,\E[J^2].
+\end{equation}
+\end{IEEEproof}
+
+\begin{lemma}[$(2 \to 4)$-Hypercontractive Smoothing on {$[q]^n$}]
+\label{lem:hypercontractive}
+Set $t_q := 1 / (2 q^{1/4})$. Then:
+\begin{enumerate}
+\item For every function $g : [q]^n \to \R$, $\E\bigl[(T_{t_q} g)^4\bigr] \le \bigl(\E[g^2]\bigr)^2$.
+\item For every $\{0, 1\}$-valued indicator $F : [q]^n \to \{0, 1\}$ of mean $p := \E[F]$, $\E\bigl[(T_{t_q} F)^2\bigr] \le p^{3/2}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{IEEEproof}
+\emph{Part (1).} First consider $n = 1$. Decompose $g = a + h$ with $a := \E[g]$ and $\E[h] = 0$, and let $v := \E[h^2]$ so $\E[g^2] = a^2 + v$. Because $T_t g = a + t h$, expanding $(a + t h)^4$ yields
+\begin{equation}
+  \E\bigl[(a + t h)^4\bigr] \;=\; a^4 + 6 t^2 a^2 v + 4 t^3 a\,\E[h^3] + t^4 \E[h^4].
+\end{equation}
+Every coordinate value satisfies $|h(x)| \le \sqrt{q v}$, so $|\E[h^3]| \le \sqrt{q v}\, v$, $\E[h^4] \le q v^2$, and $2 |a|\sqrt{v} \le a^2 + v$. Hence
+\begin{equation}
+  \E\bigl[(a + t h)^4\bigr]
+  \;\le\; a^4 + (6 t^2 + 2 t^3 \sqrt{q}) a^2 v + (q t^4 + 2 t^3 \sqrt{q}) v^2.
+\end{equation}
+At $t = t_q = 1/(2 q^{1/4})$ (where $q \ge 1$), we have $t^2 \sqrt{q} = 1/4$, $t^2 \le 1/4$, $t^3 \sqrt{q} = 1/(8 q^{1/4}) \le 1/8$, and $q t^4 = 1/16$, so $6 t^2 + 2 t^3 \sqrt{q} \le 7/4 \le 2$ and $q t^4 + 2 t^3 \sqrt{q} \le 5/16 \le 1$. Thus $\E[(T_{t_q} g)^4] \le (a^2 + v)^2 = (\E[g^2])^2$.
+
+For general $n$, induct on $n$ via mixed-norm Minkowski tensorization: writing $x = (x_1, x')$ and factoring $T_{t_q}^{(n+1)} = T_{t_q}^{(1)} \otimes T_{t_q}^{(n)}$, apply the $1$-coordinate bound in $x_1$ for each fixed $x'$, then apply Minkowski's integral inequality for the $L^2$-norm in $x'$ to the family of nonnegative functions $\bigl\{x' \mapsto (T_{t_q}^{(n)} g)(x_1, x')^2\bigr\}_{x_1 \in [q]}$, yielding
+\begin{equation}
+  \E_{x'}\!\Bigl[\bigl(\E_{x_1}[(T_{t_q}^{(n)} g)(x_1, x')^2]\bigr)^2\Bigr]
+  \;\le\; \Bigl(\E_{x_1}\!\Bigl[\sqrt{\E_{x'}[(T_{t_q}^{(n)} g)(x_1, x')^4]}\Bigr]\Bigr)^2,
+\end{equation}
+and finally apply the induction hypothesis in $x'$ for each fixed $x_1$.
+
+\emph{Part (2).} Let $V := T_{t_q} F$ and $d := \E[V^2] = \E[F \cdot (T_{t_q} V)]$ (by self-adjointness of $T_{t_q}$). Writing $F \cdot (T_{t_q} V) = F \cdot (F \cdot T_{t_q} V)$ (since $F^2 = F$) and applying Cauchy--Schwarz twice together with Part~(1) yields
+\begin{align}
+  d^2 &\;=\; \bigl(\E[F \cdot (T_{t_q} V)]\bigr)^2
+  \;\le\; p\,\E\bigl[F \cdot (T_{t_q} V)^2\bigr] \nonumber \\
+  &\;\le\; p\sqrt{p}\,\sqrt{\E[(T_{t_q} V)^4]}
+  \;\le\; p^{3/2}\,\E[V^2] \;=\; p^{3/2}\, d.
+\end{align}
+Dividing by $d$ (or noting the case $d = 0$) proves $d \le p^{3/2}$.
+\end{IEEEproof}
+
+\begin{proposition}[Comparator Cubic-Moment Estimate]
+\label{prop:cubic}
+Let $q \ge 2$, $n \ge 1$, $0 < \rho \le 1 / (4 \sqrt{q})$, and let $F : [q]^n \to \{0, 1\}$ be an indicator of mean $p := \E[F]$ and higher-degree energy $\varepsilon := \varepsilon(F)$. Set $Q := p + \rho(F - p)$ and $H := T_\rho F - Q$. Then
+\begin{equation}
+  \E\bigl[|H|^3\bigr] \;\le\; 125\,\rho^3\,\varepsilon.
+  \label{eq:cubic-bound}
+\end{equation}
+\end{proposition}
+
+\begin{IEEEproof}
+Write $t := t_q = 1 / (2 q^{1/4})$, so $t^2 = 1 / (4\sqrt{q}) \ge \rho$ and $\rho / t \le t \le 1$. Because $F$ is $\{0, 1\}$-valued, $W := F - p$ satisfies $|W| \le 1$, each $b_i(a) = \E[F - p \mid X_i = a]$ satisfies $|b_i(a)| \le 1$, and $\varepsilon + \sum_i \E[b_i^2] = p(1 - p) \le 1/4$, so both $\varepsilon \le 1$ and $\sum_i \E[b_i^2] \le 1/4$. Lemma~\ref{lem:residual-cube} therefore gives $\E[|J|^3] \le 20\varepsilon$.
+
+Next, factor $T_\rho J = T_t(T_{\rho/t} J)$. By \eqref{eq:spec-resid} and $(\rho/t)^2 \le \rho$, we have $\E[(T_{\rho/t} J)^2] \le (\rho/t)^4 \varepsilon \le \rho^2 \varepsilon$. Applying Lemma~\ref{lem:hypercontractive}(1) gives $\E[(T_\rho J)^4] \le (\rho^2 \varepsilon)^2$, and Cauchy--Schwarz twice ($\E[U^2] \le \sqrt{\E[U^4]}$ and $\E[|U|^3] \le \sqrt{\E[U^2]\,\E[U^4]}$) yields
+\begin{equation}
+  \E\bigl[|T_\rho J|^3\bigr] \;\le\; (\rho^2 \varepsilon)^{3/2} \;=\; \rho^3 \varepsilon \sqrt{\varepsilon} \;\le\; \rho^3 \varepsilon.
+\end{equation}
+Finally, since $H = T_\rho J - \rho J$ and $|u - v|^3 \le 4(|u|^3 + |v|^3)$ for all $u, v \in \R$, we obtain
+\begin{equation}
+  \E\bigl[|H|^3\bigr]
+  \;\le\; 4\bigl(\E[|T_\rho J|^3] + \rho^3 \E[|J|^3]\bigr)
+  \;\le\; 4(1 + 20)\,\rho^3 \varepsilon \;=\; 84\,\rho^3 \varepsilon \;\le\; 125\,\rho^3 \varepsilon,
+\end{equation}
+where the convenient upper bound $125$ suffices for Proposition~\ref{prop:fiber-deficit}.
+\end{IEEEproof}
+
+\section{Fiberwise Bregman Deficit and Rare-Fiber Gap}
+\label{sec:deficits}
+
+We now convert the moment bounds of Section~\ref{sec:moments} into lower bounds on the entropy deficit of large fibers and rare fibers.
+
+\begin{proposition}[Large-Fiber Bregman Deficit]
+\label{prop:fiber-deficit}
+Let $q \ge 2$, $n \ge 1$, and let $F : [q]^n \to \{0, 1\}$ have positive mean $p := \E[F] > 0$ and higher-degree energy $\varepsilon := \varepsilon(F)$. If $0 < \rho \le \min\bigl(p / 256,\; 1 / (4 \sqrt{q})\bigr)$, then
+\begin{equation}
+  G_\rho(p) - \E\bigl[\phi_p(T_\rho F)\bigr] \;\ge\; \frac{\rho^2\,\varepsilon}{6 p}.
+  \label{eq:fiber-deficit}
+\end{equation}
+\end{proposition}
+
+\begin{IEEEproof}
+Set $P := T_\rho F \ge 0$, $Q := p + \rho(F - p)$, $H := P - Q$, $B := -\E[F H]$, and $m := \frac{255}{256} p > 0$. Since $\rho \le p/256 \le 1/256$, we have $1 - \rho \ge 255/256$ and $Q(x) \ge p(1 - \rho) \ge m$ pointwise. By \eqref{eq:spec-lin}--\eqref{eq:spec-sq} and Proposition~\ref{prop:cubic}, we have $\E[H] = 0$, $B \ge \rho(1 - \rho)\varepsilon \ge \frac{255}{256}\rho\varepsilon \ge 0$, $\E[H^2] \le \rho B$, and $\E[|H|^3] \le 125 \rho^3 \varepsilon \le 126 \rho^2 B$ (as $125 \le 126 \cdot \frac{255}{256}$).
+
+Because $\E[\phi_p(Q)] = G_\rho(p)$, applying the scalar cubic Bregman inequality (Lemma~\ref{lem:scalar}(2) in Appendix~\ref{app:scalar}) pointwise at $(P(x), Q(x))$ and bounding $Q(x) \ge m$ gives
+\begin{equation}
+  \E[\phi_p(P)] - G_\rho(p) - \E\bigl[\ln(Q/p)\, H\bigr]
+  \;\le\; \frac{1}{2 m}\,\E[H^2] + \frac{1}{2 m^2}\,\E[|H|^3].
+  \label{eq:breg-avg}
+\end{equation}
+Since $F$ is $\{0, 1\}$-valued, $\ln(Q/p) = \ln(1 - \rho) + L F$, where $L := \ln\bigl(\frac{p + \rho(1 - p)}{p(1 - \rho)}\bigr)$. Using $\E[H] = 0$, the linear term evaluates exactly to $\E[\ln(Q/p)\, H] = -L B$. By Lemma~\ref{lem:scalar}(3) and $p + \rho(1 - p) \le \frac{257}{256} p$, we have
+\begin{equation}
+  L \;\ge\; \frac{\rho}{p + \rho(1 - p)} \;\ge\; \frac{256}{257}\,\frac{\rho}{p} \;\ge\; \frac{99}{100}\,\frac{\rho}{p}.
+\end{equation}
+Meanwhile, the quadratic and cubic error terms satisfy
+\begin{align}
+  \frac{1}{2 m}\,\E[H^2] &\;\le\; \frac{128}{255}\,\frac{\rho B}{p} \;\le\; \frac{51}{100}\,\frac{\rho B}{p}, \\
+  \frac{1}{2 m^2}\,\E[|H|^3] &\;\le\; \frac{63}{(255/256)^2}\,\frac{\rho}{p}\,\frac{\rho B}{p}
+  \;\le\; \frac{63}{(255/256)^2}\cdot \frac{1}{256}\,\frac{\rho B}{p}
+  \;\le\; \frac{1}{4}\,\frac{\rho B}{p}.
+\end{align}
+Substituting into \eqref{eq:breg-avg} yields
+\begin{equation}
+  G_\rho(p) - \E[\phi_p(P)]
+  \;\ge\; \left(\frac{99}{100} - \frac{51}{100} - \frac{1}{4}\right)\!\frac{\rho B}{p}
+  \;\ge\; \frac{1}{5}\,\frac{\rho B}{p}
+  \;\ge\; \frac{1}{5}\cdot \frac{255}{256}\,\frac{\rho^2 \varepsilon}{p}
+  \;\ge\; \frac{\rho^2 \varepsilon}{6 p}.
+\end{equation}
+\end{IEEEproof}
+
+Next, let $s := 1 / q \le 1/2$ and define the affine tangent line to $G_\rho$ at $s$:
+\begin{equation}
+  \tau_{\rho, s}(p) \;:=\; G_\rho(s) + G'_\rho(s)\,(p - s).
+  \label{eq:tangent-def}
+\end{equation}
+
+\begin{proposition}[Rare-Fiber Tangent Gap]
+\label{prop:rare-fiber}
+Let $q \ge 2$, $n \ge 1$, $0 < \rho \le 2^{-17}/q$, and let $F : [q]^n \to \{0, 1\}$ satisfy $p := \E[F] < 2^{-9}/q$. Then (including the empty-fiber case $p = 0$)
+\begin{equation}
+  \tau_{\rho, 1/q}(p) - \E\bigl[\phi_p(T_\rho F)\bigr] \;\ge\; \frac{\rho^2}{80}.
+  \label{eq:rare-gap}
+\end{equation}
+\end{proposition}
+
+\begin{IEEEproof}
+Put $s := 1/q \le 1/2$; then $\rho/s = q\rho \le 2^{-17} \le 1/256$ and $p \le s$. By Lemma~\ref{lem:scalar}(5) in Appendix~\ref{app:scalar}, the affine function $\tau_{\rho, s}$ satisfies $\tau_{\rho, s}(0) \ge \frac{\rho^2}{2(1 - \rho + \rho/s)} \ge \frac{\rho^2}{5}$ and $\tau_{\rho, s}(s) = G_\rho(s) \ge \frac{\rho^2(1 - s)}{2(1 + \rho/s)} \ge \frac{\rho^2}{5}$, so by affinity $\tau_{\rho, s}(p) \ge \rho^2 / 5$ for all $p \in [0, s]$.
+
+If $p = 0$, then $F \equiv 0$, $T_\rho F \equiv 0$, and $\E[\phi_0(T_\rho F)] = 0$, so \eqref{eq:rare-gap} holds with $\frac{1}{5} > \frac{1}{80}$.
+
+Now assume $0 < p < 2^{-9}/q$, and set $t := t_q = 1/(2 q^{1/4})$ and $U := T_t F$. Since $q \ge 2$ gives $\sqrt{q} \le q$, we have $\rho \le 2^{-17}/q \le 1/(4\sqrt{q}) = t^2$ and $\rho / t \le 1$. By the chi-square upper bound $\phi_p(u) \le (u - p)^2 / p$ (Lemma~\ref{lem:scalar}(1)), the spectral contraction $\E[(T_{\rho/t} U - p)^2] \le (\rho/t)^2 \E[(U - p)^2] \le (\rho/t)^2 \E[U^2]$ (since $\E[U] = p$), and Lemma~\ref{lem:hypercontractive}(2) ($\E[U^2] \le p^{3/2}$), we obtain
+\begin{equation}
+  \E\bigl[\phi_p(T_\rho F)\bigr]
+  \;\le\; \frac{1}{p}\,\E\bigl[(T_{\rho/t} U - p)^2\bigr]
+  \;\le\; \frac{1}{p}\!\left(\frac{\rho}{t}\right)^{\!2} p^{3/2}
+  \;=\; \rho^2\,\frac{\sqrt{p}}{t^2}
+  \;=\; 4\,\rho^2 \sqrt{p q}.
+\end{equation}
+Because $p q < 1/512 < (3/64)^2 = 9/4096$, we have $4 \sqrt{p q} \le 3/16$. Subtracting from $\tau_{\rho, s}(p) \ge \rho^2 / 5$ yields $\tau_{\rho, s}(p) - \E[\phi_p(T_\rho F)] \ge \bigl(\frac{1}{5} - \frac{3}{16}\bigr)\rho^2 = \frac{\rho^2}{80}$.
+\end{IEEEproof}
+
+\section{Main Quantitative High-Noise Theorem and Equality Cases}
+\label{sec:main}
+
+\begin{theorem}[Inverse-Alphabet High-Noise $q$-ary Courtade--Kumar Inequality]
+\label{thm:main}
+Let $q \ge 2$, $n \ge 1$, and $\alpha \in [0, 1]$ satisfy $0 < \rho := 1 - \frac{q}{q - 1}\alpha \le 2^{-17}/q$. For every deterministic function $f : [q]^n \to [q]$, let $p_z := \Prob(f(X) = z)$ and $\varepsilon_z := \varepsilon(\mathbf{1}\{f = z\})$ for $z \in [q]$. Then:
+\begin{enumerate}
+\item \textbf{Quantitative fiber-deficit bound (in nats):} For any coordinate $i \in [n]$,
+  \begin{equation}
+    \ln 2 \cdot \Bigl(I(X_i; Y) - I(f(X); Y)\Bigr)
+    \;\ge\; \frac{\rho^2}{6} \sum_{z :\, p_z \ge 2^{-9}/q} \frac{\varepsilon_z}{p_z}
+    \;+\; \frac{\rho^2}{80}\, \#\bigl\{z \in [q] : p_z < 2^{-9}/q\bigr\}.
+    \label{eq:thm-deficit}
+  \end{equation}
+\item \textbf{Optimality and exact equality characterization:} Every $f : [q]^n \to [q]$ obeys
+  \begin{equation}
+    I(f(X); Y) \;\le\; \log_2 q - h_2(\alpha) - \alpha \log_2(q - 1),
+    \label{eq:thm-ck}
+  \end{equation}
+  with equality if and only if there exist a coordinate $j \in [n]$ and a bijection $\pi : [q] \to [q]$ such that $f(x) = \pi(x_j)$ for all $x \in [q]^n$.
+\end{enumerate}
+\end{theorem}
+
+\begin{IEEEproof}
+\emph{Part (1).} Set $s := 1/q$. Since $\sum_{z \in [q]} p_z = 1 = q s$, summing the affine tangent \eqref{eq:tangent-def} over all $z \in [q]$ cancels the slope term and yields
+\begin{equation}
+  \sum_{z \in [q]} \tau_{\rho, s}(p_z) \;=\; q\, G_\rho(s) \;=\; \ln 2 \cdot I(X_i; Y),
+\end{equation}
+by \eqref{eq:proj-nats}. Define the per-fiber penalty $\psi(z) := \rho^2/80$ if $p_z < 2^{-9}/q$ and $\psi(z) := \rho^2 \varepsilon_z / (6 p_z)$ otherwise. For each $z \in [q]$:
+\begin{itemize}
+\item If $p_z < 2^{-9}/q$, Proposition~\ref{prop:rare-fiber} gives $\tau_{\rho, s}(p_z) - \E[\phi_{p_z}(T_\rho F_z)] \ge \rho^2/80 = \psi(z)$.
+\item If $p_z \ge 2^{-9}/q$, then $\rho \le 2^{-17}/q = (2^{-9}/q)/256 \le p_z/256$ and $\rho \le 1/(4\sqrt{q})$, so Proposition~\ref{prop:fiber-deficit} gives $G_\rho(p_z) - \E[\phi_{p_z}(T_\rho F_z)] \ge \rho^2 \varepsilon_z / (6 p_z) = \psi(z)$. Moreover, strict concavity of $G_\rho$ (Lemma~\ref{lem:scalar}(4)) gives $G_\rho(p_z) \le \tau_{\rho, s}(p_z)$, hence $\tau_{\rho, s}(p_z) - \E[\phi_{p_z}(T_\rho F_z)] \ge \psi(z)$.
+\end{itemize}
+Summing over $z \in [q]$ and applying \eqref{eq:mi-fibers} proves \eqref{eq:thm-deficit}.
+
+\emph{Part (2).} Because every term on the right-hand side of \eqref{eq:thm-deficit} is nonnegative and $\ln 2 \cdot I(X_i; Y) = \ln q - h_{\mathrm{nat}}(\alpha) - \alpha \ln(q - 1)$ by \eqref{eq:proj-nats} (note $\rho \in (0, 2^{-17}/q]$ forces $0 < \alpha < 1$), dividing by $\ln 2$ yields \eqref{eq:thm-ck}. Conversely, every relabeled projection $f(x) = \pi(x_j)$ achieves equality by \eqref{eq:proj-nats}.
+
+Now suppose $f$ attains equality in \eqref{eq:thm-ck}. Then the right-hand side of \eqref{eq:thm-deficit} must vanish identically, which forces $p_z \ge 2^{-9}/q > 0$ and $\varepsilon_z = 0$ for every $z \in [q]$. For each fixed $z$, $\varepsilon_z = 0$ implies $J_z \equiv 0$, so the $\{0, 1\}$-valued indicator $F_z$ is purely additive: $F_z(x) = p_z + \sum_{i=1}^n b_{z, i}(x_i)$. We claim that at most one coordinate function $b_{z, i}$ is nonconstant: if two distinct coordinates $i_1 \neq i_2$ had $b_{z, i_1}(a_1) < b_{z, i_1}(a'_1)$ and $b_{z, i_2}(a_2) < b_{z, i_2}(a'_2)$, then varying $(x_{i_1}, x_{i_2})$ through $(a_1, a_2)$, $(a'_1, a_2)$, and $(a'_1, a'_2)$ (holding all other coordinates fixed) would produce three strictly increasing values of $F_z$, impossible for a $\{0, 1\}$-valued function. Since $0 < p_z < 1$ (as every label has $p_z > 0$ and $q \ge 2$), $F_z$ is nonconstant, so each $F_z$ depends exclusively on a unique coordinate $j(z) \in [n]$ via a nonempty subset $A_z \subsetneq [q]$.
+
+If two distinct labels $z \neq w$ depended on different coordinates $j(z) \neq j(w)$, choosing $x_{j(z)} \in A_z$ and $x_{j(w)} \in A_w$ independently would yield a point $x \in [q]^n$ with $F_z(x) = F_w(x) = 1$, contradicting disjointness of fibers. Therefore all labels share a single coordinate $j \in [n]$, so $f(x) = \pi(x_j)$ for a single-letter map $\pi : [q] \to [q]$. Because every $z \in [q]$ has $p_z > 0$, $\pi$ is surjective on the finite set $[q]$ and hence a bijection.
+\end{IEEEproof}
+
+\section{Conclusion and Open Problems}
+\label{sec:conclusion}
+
+Theorem~\ref{thm:main} resolves the $q$-ary Courtade--Kumar inequality and its exact dictator equality cases for every $q \ge 2$ and $n \ge 1$ on the natural inverse-alphabet high-noise range $0 < \rho \le 2^{-17}/q$, accompanied by an explicit fiberwise quantitative stability bound. Two fundamental limitations point directly to open problems:
+\begin{enumerate}
+\item \emph{Beyond the $O(1/q)$ threshold:} In Proposition~\ref{prop:fiber-deficit}, the cubic Bregman error scales as $(\rho/p)$ relative to the leading quadratic gain, which inherently caps any local Bregman comparison around the two-valued comparator $Q = p + \rho(F - p)$ at $\rho = O(p) = O(1/q)$. Moreover, global convex-order domination of $T_\rho F$ by $Q$ fails at every interior noise level $0 < \rho < 1$ (for example, on balanced product fibers in $[4]^2$, where the posterior $T_\rho F$ takes values strictly below the lower comparator atom $p(1 - \rho)$ with positive probability). Determining whether \eqref{eq:qary-ck} holds across the full noise range $0 < \rho < 1$ for $q \ge 3$ will therefore require non-perturbative techniques beyond two-valued comparator expansion.
+\item \emph{Sharpening the numerical constant $2^{-17}$:} Optimizing the stopping threshold in Lemma~\ref{lem:residual-cube} and the smoothing exponent in Lemma~\ref{lem:hypercontractive} can significantly enlarge the absolute prefactor while preserving the $1/q$ scaling.
+\end{enumerate}
+
+\appendix
+
+\section{Elementary Scalar Entropy and Concavity Inequalities}
+\label{app:scalar}
+
+\begin{lemma}[Scalar Bregman, Chi-Square, and Comparator Bounds]
+\label{lem:scalar}
+Let $\phi_p(u) := u \ln(u/p) - u + p$ and let $G_\rho(p)$ and $\tau_{\rho, s}(p)$ be defined by \eqref{eq:G-def} and \eqref{eq:tangent-def}.
+\begin{enumerate}
+\item \emph{Chi-square upper bound:} For all $p > 0$ and $u \ge 0$, $\phi_p(u) \le (u - p)^2 / p$.
+\item \emph{Cubic Bregman bound:} For all $p > 0$, $Q > 0$, and $P \ge 0$,
+  \begin{equation}
+    \phi_p(P) - \phi_p(Q) - \ln\!\left(\frac{Q}{p}\right)(P - Q)
+    \;\le\; \frac{(P - Q)^2}{2 Q} + \frac{|P - Q|^3}{2 Q^2}.
+  \end{equation}
+\item \emph{Comparator slope gap:} For $p > 0$ and $0 \le \rho < 1$,
+  \begin{equation}
+    \ln\!\left(\frac{p + \rho(1 - p)}{p(1 - \rho)}\right) \;\ge\; \frac{\rho}{p + \rho(1 - p)}.
+  \end{equation}
+\item \emph{Strict concavity of $G_\rho$:} For $0 < \rho < 1$ and distinct $s, p > 0$, $G_\rho(p) < \tau_{\rho, s}(p)$.
+\item \emph{Tangent endpoint lower bounds:} For $0 \le \rho < 1$ and $s \in (0, 1)$,
+  \begin{equation}
+    \tau_{\rho, s}(0) \;\ge\; \frac{\rho^2}{2(1 - \rho + \rho/s)},
+    \qquad
+    G_\rho(s) \;\ge\; \frac{\rho^2(1 - s)}{2(1 + \rho/s)}.
+  \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{IEEEproof}
+\emph{Part (1)} follows directly from $\ln t \le t - 1$ at $t = u/p$ (and at $u = 0$, $\phi_p(0) = p = (0 - p)^2/p$).
+
+\emph{Part (2).} Dividing by $Q$ and setting $v := P/Q \ge 0$, the desired inequality is equivalent to $v \ln v - v + 1 \le \frac{1}{2}(v - 1)^2 + \frac{1}{2}|v - 1|^3$. At $v = 0$ both sides equal $1$. For $0 < v \le 1$, comparing derivatives shows $\ln v \le \frac{2(v - 1)}{v + 1}$ (as $\frac{1}{v} - \frac{4}{(v+1)^2} = \frac{(v-1)^2}{v(v+1)^2} \ge 0$), whence $v \ln v - v + 1 \le \frac{(1 - v)^2}{1 + v} \le \frac{1}{2}(1 - v)^2(2 - v) = \frac{1}{2}(v - 1)^2 + \frac{1}{2}|v - 1|^3$. For $v \ge 1$, $\ln v \le \frac{1}{2}(v - 1/v)$ gives $v \ln v - v + 1 \le \frac{1}{2}(v - 1)^2$.
+
+\emph{Part (3).} Let $q_1 := p + \rho(1 - p)$ and $q_0 := p(1 - \rho)$; then $q_1 - q_0 = \rho$, and $\ln x \ge 1 - 1/x$ at $x = q_1/q_0$ gives $\ln(q_1/q_0) \ge 1 - q_0/q_1 = \rho/q_1$.
+
+\emph{Part (4).} Write $a := 1 - \rho > 0$ and $c := \rho / a > 0$. Expanding \eqref{eq:G-def} yields $G_\rho(p) = p \ln a + a p(p + c)\ln(1 + c/p)$, with first derivative $G'_\rho(p) = \ln a + a\bigl[(2p + c)\ln(1 + c/p) - c\bigr]$ and second derivative $G''_\rho(p) = a\bigl[2\ln(1 + x) - x(2 + x)/(1 + x)\bigr]$ at $x := c/p > 0$. Since $\psi(x) := 2\ln(1 + x) - x(2 + x)/(1 + x)$ satisfies $\psi(0) = 0$ and $\psi'(x) = -x^2/(1 + x)^2 < 0$ for $x > 0$, we have $G''_\rho(p) < 0$ everywhere on $(0, \infty)$, proving strict concavity.
+
+\emph{Part (5).} Evaluating $\tau_{\rho, s}(0) = G_\rho(s) - s G'_\rho(s) = a s^2\bigl[c/s - \ln(1 + c/s)\bigr]$ and applying $\ln(1 + x) \le \frac{x(x + 2)}{2(x + 1)}$ (equivalent to $v \ln v \le \frac{1}{2}(v^2 - 1)$ at $v = 1 + x \ge 1$, proved via derivative comparison) gives $\tau_{\rho, s}(0) \ge a s^2 \cdot \frac{(c/s)^2}{2(1 + c/s)} = \frac{\rho^2}{2(a + \rho/s)}$. For $G_\rho(s)$, the mean-value curvature bound $\phi_s(u) \ge \frac{(u - s)^2}{2 M}$ on $0 < u \le M := s + \rho(1 - s) \le s(1 + \rho/s)$ (as $\phi''_s(u) = 1/u \ge 1/M$) yields $G_\rho(s) \ge \frac{s[\rho(1 - s)]^2 + (1 - s)(\rho s)^2}{2 s(1 + \rho/s)} = \frac{\rho^2(1 - s)}{2(1 + \rho/s)}$.
+\end{IEEEproof}
+
+\section*{Acknowledgment}
+This work was carried out by AI agents under human direction. The main results were validated by
+machine-checked Lean~4 proofs and were cross-checked by independent AI referee agents; no separate
+human review was performed.
+The research of G\"okhan Mergen was conducted in his personal capacity and outside the scope of his employment with Alphabet Inc. The views expressed are his own and do not necessarily reflect those of his employer.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

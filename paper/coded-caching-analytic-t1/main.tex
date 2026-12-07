@@ -1,0 +1,451 @@
+\documentclass[12pt,draftclsnofoot,onecolumn,journal]{IEEEtran}
+\usepackage{newtxtext}
+
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{mathtools}
+\usepackage{bm}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{cite}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
+\hypersetup{
+  pdftitle={An Analytic Coded-Placement Converse and Exact Optimality at the t = 1 Maddah-Ali--Niesen Caching Corner},
+  pdfauthor={G\"okhan Mergen},
+  pdfsubject={Information Theory Preprint},
+  pdfkeywords={Coded caching, coded placement, rate-memory tradeoff, Shannon outer bound, Maddah-Ali--Niesen scheme, polymatroids}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Rman}{R_{\mathrm{MAN}}}
+\newcommand{\tx}{\tilde{x}}
+\newcommand{\tg}{\tilde{g}}
+
+\title{An Analytic Coded-Placement Converse and Exact Optimality at the $t = 1$ Maddah-Ali--Niesen Caching Corner}
+
+\author{G\"okhan Mergen%
+\thanks{G\"okhan Mergen (e-mail: \href{mailto:gokhanmergen@gmail.com}{gokhanmergen@gmail.com}).
+Prepared with the assistance of AI research agents; the main results are validated by Lean~4
+proofs and cross-checked by independent agents.
+Companion page: \url{https://www.gokhanmergen.com/agentic-information-theory/papers/coded-caching-analytic-t1.html};
+source and verification artifacts: \url{https://github.com/gokhanmergen/agentic-information-theory}.}\\[0.6ex]{\normalsize\upshape December~6, 2026} % PAPER-DATE
+}
+
+\markboth{Analytic Coded-Placement Converse at the $t = 1$ Caching Corner}{Analytic Coded-Placement Converse at the $t = 1$ Caching Corner}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\begin{abstract}
+We prove a parameter-uniform analytic Shannon converse for centralized $(N, K)$ coded caching with arbitrary coded cache placement and delivery. For every $K \ge 7$ and every integer file count $N$ satisfying $\lceil (K - 1)^2 / 2 \rceil \le N \le \binom{K}{2}$, as well as $(N, K) \in \{(5, 4), (13, 6)\}$, every zero-error achievable memory--rate pair $(M, R)$ satisfies $R + \frac{K(K - 2) + K 2^{-(K - 3)}}{2 N} M \ge K - \frac{3}{2} + 2^{-(K - 2)}$. Evaluating at the $t = 1$ Maddah-Ali--Niesen (MAN) memory point $M = N / K$ settles the exact optimal rate $R^*(N, K, N/K) = (K - 1)/2$ under unrestricted coded placement. At $M = N/K$, the converse strictly improves the peak-rate envelope of Yu, Maddah-Ali, and Avestimehr (2019, Theorem~2) by exactly $(\binom{K}{2} - N) / (K(N - 1))$ across all $\lfloor (K - 1)/2 \rfloor$ integer file counts strictly below $\binom{K}{2}$ for every $K \ge 7$ (tying at $N = \binom{K}{2}$, while their Theorem~4 already covers $(5, 4)$). The proof symmetrizes the code polymatroid over $S_N \times S_K$, centers it at the MAN entropy profile, derives a width-$d$ geometric concavity telescope from five homogeneous Shannon inequality families, and eliminates every intermediate variable analytically via closed-form cache-index credits. All operational converse, telescope, sign, and achievability theorems are formally verified in Lean~4.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Coded caching, coded placement, Maddah-Ali--Niesen scheme, polymatroids, rate--memory tradeoff, Shannon outer bound.
+\end{IEEEkeywords}
+
+\section{Introduction}
+\label{sec:intro}
+
+\IEEEPARstart{I}{n} the centralized $(N, K)$ coded caching problem introduced by Maddah-Ali and Niesen~\cite{MaddahAliNiesen14}, a server holds $N$ independent files of $F$ bits each and serves $K$ users over a shared error-free broadcast link, where each user possesses a local cache of capacity $M F$ bits ($0 \le M \le N$). In the placement phase, caches are filled before user demands are revealed; in the delivery phase, each user requests one file and the server transmits a broadcast message of at most $R F$ bits enabling zero-error reconstruction for every demand vector. At integer cache parameter $t \in \{0, 1, \dots, K\}$ and memory $M = t N / K$ (with $N \ge K$), the Maddah-Ali--Niesen (MAN) uncoded-placement scheme achieves broadcast rate $\Rman(t N / K) = (K - t)/(t + 1)$.
+
+When placement is restricted to uncoded prefetching, Yu, Maddah-Ali, and Avestimehr~\cite{YMA18} determined the exact optimal rate--memory tradeoff completely, and in~\cite{YMA19} proved that it lies within a multiplicative factor of $2$ of the general coded-placement optimum $R^*(N, K, M)$. Under \emph{unrestricted coded placement}, however, coded prefetching strictly outperforms uncoded placement in the small-memory regime $M < N/K$~\cite{ChenFanLetaief16,TianChen18,GomezVilardebo18}. Determining whether coded placement can ever improve on the MAN corner points $M = t N / K$ ($1 \le t \le K - 2$) for general $N \ge K$ remains a central open problem. Prior general coded-placement converses include the cut-set bound~\cite{MaddahAliNiesen14}, the Wang--Lim--Gastpar converse~\cite{WangLimGastpar16}, the tree-labeling converse of Ghasemi and Ramamoorthy~\cite{GhasemiRamamoorthy17} (factor-$4$ gap), the improved converses of Wang, Saeedi Bidokhti, and Wigger~\cite{WangBidokhtiWigger18} (factor-$2.315$ worst-case gap), the computer-aided symmetry-reduced Shannon linear programs of Tian~\cite{Tian18}, and the peak-rate converses of Yu, Maddah-Ali, and Avestimehr~\cite{YMA19} (Theorems~2 and~4), which establish exact $t = 1$ MAN optimality for $N \ge \binom{K}{2}$ and small sporadic cases such as $(N, K) = (5, 4)$ (while a recent preprint of Tuninetti~\cite{Tuninetti26} analyzes row-wise coded placements).
+
+\subsection{Main Contributions and Quantitative Positioning}
+
+We resolve the exact coded-placement rate $R^*(N, K, N/K) = (K - 1)/2$ analytically across a new infinite two-parameter family of file counts strictly below $\binom{K}{2}$, proving that diagonal-only converses miss these corners whereas adding two-cache submodularity closes them completely. Table~\ref{tab:prior-art} compares our bound at $M = N/K$ against prior general coded-placement converses.
+
+\begin{table}[t]
+\centering
+\caption{Comparison of General Coded-Placement Converses at the $t = 1$ MAN Corner $M = N/K$ ($N \ge K$)}
+\label{tab:prior-art}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{3.5cm} >{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}p{3.1cm} >{\raggedright\arraybackslash}X @{}}
+\toprule
+Converse & Core Mechanism & Bound at $M = N/K$ & Exact $t = 1$ Regime ($K \ge 7$) \\
+\midrule
+Maddah-Ali--Niesen~\cite{MaddahAliNiesen14} & Cut-set bound & $\le K/4$ & Never tight for $K \ge 3$ \\
+Wang--Lim--Gastpar~\cite{WangLimGastpar16} & Joint-request recursion & $\le K/4$ & Never tight for $K \ge 3$ \\
+YMA Thm.~2~\cite{YMA19} & Diagonal chain bounds & $\frac{K-1}{2} - \frac{\binom{K}{2} - N}{K(N-1)}$ (for $\lceil(K-1)^2/2\rceil \le N \le \binom{K}{2}$) & Tight only for $N \ge \binom{K}{2}$ \\
+YMA Thm.~4~\cite{YMA19} & Auxiliary-cut family & Covers $(5, 4)$ & No $t = 1$ corner for $K \ge 5, N \ge K$ \\
+\midrule
+\textbf{Theorem~\ref{thm:main} (this work)} & \textbf{MAN-centered $G_2$ concavity telescope + credits} & \textbf{Exact $(K - 1)/2$} & \textbf{All $\lceil (K - 1)^2 / 2 \rceil \le N \le \binom{K}{2}$ ($\lfloor(K-1)/2\rfloor$ new corners per $K$) + $(5, 4), (13, 6)$} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{enumerate}
+\item \textbf{Parameter-uniform analytic converse and exact $t = 1$ optimality (Theorem~\ref{thm:main}):} For every $K \ge 7$ with $(K - 1)^2 \le 2N$ and $N \le \binom{K}{2}$, as well as $(N, K) \in \{(5, 4), (13, 6)\}$, every zero-error achievable pair $(M, R)$ under arbitrary coded placement obeys
+  \begin{equation}
+    R + \frac{K(K - 2) + K\cdot 2^{-(K - 3)}}{2 N}\, M
+    \;\ge\; K - \frac{3}{2} + 2^{-(K - 2)}.
+    \label{eq:intro-converse}
+  \end{equation}
+  Together with the zero-error MAN pair-XOR scheme at $M = N/K$, this establishes $R^*(N, K, N/K) = (K - 1)/2$ identically throughout this range.
+\item \textbf{Exact quantitative improvement over YMA (2019) Theorem~2 (Remark~\ref{rem:yma-gap}):} Evaluating the full peak-rate envelope of~\cite[Thm.~2]{YMA19} at $M = N/K$ yields $\frac{K - 1}{2} - \frac{\binom{K}{2} - N}{K(N - 1)}$ throughout our range, so \eqref{eq:intro-converse} strictly improves YMA Theorem~2 by $\frac{\binom{K}{2} - N}{K(N - 1)} > 0$ on $\lfloor (K - 1)/2 \rfloor$ integer file counts per $K \ge 7$ (tying at $N = \binom{K}{2}$), as well as at $(13, 6)$, while YMA Theorem~4 lies strictly below $(K - 1)/2$ at $M = N/K$ for every $K \ge 5, N \ge K$.
+\item \textbf{Geometric concavity telescope and closed-form credit elimination (Lemma~\ref{lem:b1-and-gd} and Propositions~\ref{prop:row-sum}--\ref{prop:credits}):} Centering the $S_N \times S_K$-symmetrized code polymatroid at the MAN entropy profile cancels all constant and linear offsets simultaneously across five homogeneous Shannon inequalities. Combining the diagonal chain bound $B_1(0)$ with the width-$2$ geometric concavity telescope $G_2$ (built from cache--cache submodularity) yields a coupled row system whose intermediate variables eliminate cleanly through explicit closed-form credits $U_u$ and four symbolic sign conditions.
+\end{enumerate}
+
+\subsection{Formal Verification Scope}
+
+Every numbered theorem, proposition, lemma, and definition in this paper (Definition~\ref{def:caching}, Lemmas~\ref{lem:centered-shannon}--\ref{lem:signs}, Propositions~\ref{prop:row-sum}--\ref{prop:credits}, and Theorem~\ref{thm:main}) is formally verified in Lean~4~\cite{MouraUllrich21} and Mathlib~\cite{Mathlib20} using only standard foundational axioms. The quantitative comparison with the published closed-form formulas of~\cite[Thms.~2 and~4]{YMA19} in Remark~\ref{rem:yma-gap} is an elementary algebraic calculation verified on paper and is not formalized in Lean~4.
+
+\subsection{Organization}
+
+Section~\ref{sec:prelim} defines the zero-error operational model, $S_N \times S_K$-symmetrization, and the MAN-centered Shannon inequalities (Lemma~\ref{lem:centered-shannon}). Section~\ref{sec:telescopes} proves the diagonal bound $B_1(0)$ and the general width-$d$ geometric concavity telescope $G_d$ (Lemma~\ref{lem:b1-and-gd}). Section~\ref{sec:credits} constructs the row identity (Proposition~\ref{prop:row-sum}), the closed-form credit elimination (Proposition~\ref{prop:credits}), and the symbolic sign verification (Lemma~\ref{lem:signs}). Section~\ref{sec:main} proves Theorem~\ref{thm:main} and evaluates the exact improvement over YMA (2019) Theorems~2 and~4 (Remark~\ref{rem:yma-gap}). Section~\ref{sec:conclusion} concludes with open problems.
+
+\section{Operational Model, Symmetrization, and MAN-Centered Coordinates}
+\label{sec:prelim}
+
+Fix integers $N \ge K \ge 3$. Write $[N] := \{0, \dots, N - 1\}$ for the file indices and $[K] := \{0, \dots, K - 1\}$ for the user indices. A demand vector is a map $d : [K] \to [N]$.
+
+\begin{definition}[Zero-Error Coded-Placement Caching Model]
+\label{def:caching}
+A memory--rate pair $(M, R) \in \R_{\ge 0}^2$ is \emph{achievable} in the centralized $(N, K)$ coded caching network if for every $\varepsilon > 0$ there exist positive integers $F, C, B \ge 1$ satisfying $\log_2 C \le (M + \varepsilon) F$ and $\log_2 B \le (R + \varepsilon) F$, together with deterministic placement maps $\mathrm{place}_k : (\{0, 1\}^F)^N \to [C]$ ($k \in [K]$), a delivery map $\mathrm{deliver} : [N]^K \times (\{0, 1\}^F)^N \to [B]$, and decoders $\mathrm{dec}_k : [N]^K \times [C] \times [B] \to \{0, 1\}^F$ such that
+\begin{equation}
+  \mathrm{dec}_k\bigl(d,\, \mathrm{place}_k(W),\, \mathrm{deliver}(d, W)\bigr) \;=\; W_{d(k)}
+\end{equation}
+for every demand vector $d \in [N]^K$, every file library $W \in (\{0, 1\}^F)^N$, and every user $k \in [K]$. The \emph{exact optimal broadcast rate} is $R^*(N, K, M) := \inf\{R \ge 0 : (M, R)\text{ is achievable}\}$.
+\end{definition}
+
+Given any $(F, C, B)$ zero-error code attaining $(M + \varepsilon, R + \varepsilon)$, equip the file library $W$ with the uniform distribution over $(\{0, 1\}^F)^N$, and normalize the joint Shannon entropy of any subset of the finite label set $\mathcal{L}_{N,K} := \{W_i : i \in [N]\} \sqcup \{Z_k : k \in [K]\} \sqcup \{X_d : d \in [N]^K\}$ by $F$. This produces a \emph{caching polymatroid} $h : 2^{\mathcal{L}_{N,K}} \to \R$ satisfying $h(\emptyset) = 0$, monotonicity, submodularity, independent unit-size files ($h(\{W_i : i \in S\}) = |S|$), cache and broadcast ceilings ($h(\{Z_k\}) \le M + \varepsilon$, $h(\{X_d\}) \le R + \varepsilon$), full-library determinism ($h(A) \le N$ for all $A$), and exact decoding ($h(\{Z_k, X_d, W_{d(k)}\}) = h(\{Z_k, X_d\})$ for all $k, d$).
+
+The finite symmetry group $S_N \times S_K$ acts on $\mathcal{L}_{N,K}$ by sending $W_i \mapsto W_{\pi(i)}$, $Z_k \mapsto Z_{\sigma(k)}$, and $X_d \mapsto X_{\pi \circ d \circ \sigma^{-1}}$ for $(\pi, \sigma) \in S_N \times S_K$~\cite{Tian18}. Averaging $h$ over all $N!\, K!$ group elements yields an $S_N \times S_K$-symmetric caching polymatroid $\bar h$ preserving every axiom above (with the same ceilings $M + \varepsilon$ and $R + \varepsilon$).
+
+Fix the canonical distinct demand $d^* : [K] \to [N]$ given by $d^*(k) := k$. For integers $0 \le a \le K$, $0 \le f \le N$, $0 \le m \le K$, and $0 \le r \le N - K$, define the uncentered symmetric rank coordinates
+\begin{align}
+  x(a, f) &\;:=\; \bar h\bigl(\{Z_0, \dots, Z_{a-1}\} \cup \{W_0, \dots, W_{f-1}\}\bigr), \\
+  g(a, m, r) &\;:=\; \bar h\bigl(\{X_{d^*}\} \cup \{Z_0, \dots, Z_{a-1}\} \cup \{W_0, \dots, W_{m-1}\} \cup \{W_K, \dots, W_{K+r-1}\}\bigr).
+\end{align}
+Here $m$ counts requested files (whose indices belong to $\{0, \dots, K - 1\}$) and $r$ counts unrequested files (from $\{K, \dots, N - 1\}$); whenever $a \le m$, every cache $Z_0, \dots, Z_{a-1}$ has its requested file present in $\{W_0, \dots, W_{m-1}\}$.
+
+Define the exact $t = 1$ MAN reference profiles (attained by splitting each file into $K$ subfiles, storing one bit per file per user, and broadcasting all $\binom{K}{2}$ pairwise XORs):
+\begin{align}
+  x_{\mathrm{MAN}}(a, f) &\;:=\; f + \frac{a(N - f)}{K}, \\
+  g_{\mathrm{MAN}}(a, m, r) &\;:=\; \frac{a(N - K - r)}{K} + r + \frac{K - 1}{2} + \frac{m(2K - m + 1)}{2K},
+\end{align}
+and define the \emph{MAN-centered coordinates}
+\begin{equation}
+  \tx(a, f) \;:=\; x(a, f) - x_{\mathrm{MAN}}(a, f),
+  \qquad
+  \tg(a, m, r) \;:=\; g(a, m, r) - g_{\mathrm{MAN}}(a, m, r).
+\end{equation}
+Notice that $\tx(1, 0) = \bar h(Z_0) - N/K \le M + \varepsilon - N/K$ and $\tg(0, 0, 0) = \bar h(X_{d^*}) - (K - 1)/2 \le R + \varepsilon - (K - 1)/2$.
+
+\begin{lemma}[MAN-Centered Homogeneous Shannon Inequalities]
+\label{lem:centered-shannon}
+For any $S_N \times S_K$-symmetric caching polymatroid $\bar h$ on $\mathcal{L}_{N,K}$ ($3 \le K \le N$), the centered coordinates $(\tx, \tg)$ satisfy:
+\begin{enumerate}
+\item \emph{Boundary conditions:} $\tx(0, f) = 0$ ($f \le N$), $\tx(a, N) = 0$ ($a \le K$), $\tx(K, f) \le 0$ ($f \le N$), and $\tg(a, K, N - K) = 0$ ($a \le K$).
+\item \emph{Five homogeneous mixed inequalities} (for $0 \le r \le N - K$, with $r < N - K$ in \eqref{eq:iwxr}; and $a \le m \le K$ in \eqref{eq:iwxr}, $m < K$ in \eqref{eq:iwxd}, $a \le m < K$ in \eqref{eq:izx}, $a + 2 \le m \le K$ in \eqref{eq:izzoo}, $a + 1 \le m < K$ in \eqref{eq:izzon}):
+  \begin{align}
+    \tg(a, m, r + 1) + \tx(a, m + r) &\;\le\; \tg(a, m, r) + \tx(a, m + r + 1), \label{eq:iwxr} \\
+    \tg(m, m + 1, r) + \tx(m, m + r) &\;\le\; \tg(m, m, r) + \tx(m, m + r + 1), \label{eq:iwxd} \\
+    \tg(a + 1, m + 1, r) + \tx(a, m + r) &\;\le\; \tg(a, m, r) + \tx(a + 1, m + r), \label{eq:izx} \\
+    \tg(a, m, r) + \tg(a + 2, m, r) &\;\le\; 2\,\tg(a + 1, m, r), \label{eq:izzoo} \\
+    \tg(a, m, r) + \tg(a + 2, m + 1, r) &\;\le\; \tg(a + 1, m, r) + \tg(a + 1, m + 1, r), \label{eq:izzon}
+  \end{align}
+\item \emph{File and cache concavities of $\tx$:}
+  \begin{align}
+    \tx(a, f) + \tx(a, f + 2) &\;\le\; 2\,\tx(a, f + 1), & (a \le K,\; f + 2 \le N) \label{eq:xww} \\
+    \tx(a, f) + \tx(a + 2, f) &\;\le\; 2\,\tx(a + 1, f). & (a + 2 \le K,\; f \le N) \label{eq:xzz}
+  \end{align}
+\end{enumerate}
+\end{lemma}
+
+\begin{IEEEproof}
+Part~(1) follows immediately from $x(0, f) = f$, $x(a, N) = N$, $x(K, f) \le N = x_{\mathrm{MAN}}(K, f)$, and $g(a, K, N - K) = N = g_{\mathrm{MAN}}(a, K, N - K)$.
+
+For Parts~(2) and~(3), every MAN reference difference cancels identically in all seven inequalities (verified by direct polynomial algebra in $a, m, r, f$); it therefore suffices to prove the identical inequalities for the uncentered coordinates $(x, g)$ by submodularity $\bar h(U \cup \{u, v\}) + \bar h(U) \le \bar h(U \cup \{u\}) + \bar h(U \cup \{v\})$ and $S_N \times S_K$-symmetry:
+\begin{itemize}
+\item \eqref{eq:iwxr} and \eqref{eq:iwxd}: Take $U = \{Z_0, \dots, Z_{a-1}\} \cup \{W_0, \dots, W_{m-1}, W_K, \dots, W_{K+r-1}\}$, $u = X_{d^*}$, and $v = W_{K+r}$ (for \eqref{eq:iwxr}) or $v = W_m$ with $a = m$ (for \eqref{eq:iwxd}); since $U$ has $m + r$ files, symmetry identifies $\bar h(U) = x(a, m + r)$ and $\bar h(U \cup \{v\}) = x(a, m + r + 1)$.
+\item \eqref{eq:izx}: Take the same $U$ with $u = X_{d^*}$ and $v = Z_m$. In $U \cup \{X_{d^*}, Z_m\}$, decoding adds $W_m$ for free; applying the paired swap $(a, m)$ on both users and files (leaving $d^*$ invariant) maps $\{Z_0, \dots, Z_{a-1}, Z_m\}$ to $\{Z_0, \dots, Z_a\}$ while keeping $\{W_0, \dots, W_m\}$ fixed, yielding $g(a + 1, m + 1, r)$.
+\item \eqref{eq:izzoo}: Take $U = \{X_{d^*}, Z_0, \dots, Z_{a-1}, W_0, \dots, W_{m-1}, W_K, \dots, W_{K+r-1}\}$ with $u = Z_a$ and $v = Z_{a+1}$; because $a + 2 \le m$, both $W_a$ and $W_{a+1}$ are already in $U$, so swapping users $a, a + 1$ with files $a, a + 1$ shows $\bar h(U \cup \{Z_{a+1}\}) = \bar h(U \cup \{Z_a\}) = g(a + 1, m, r)$.
+\item \eqref{eq:izzon}: Take the same $U$ with $u = Z_a$ and $v = Z_m$. In both $U \cup \{Z_m\}$ and $U \cup \{Z_a, Z_m\}$, decoding adds $W_m$ for free; the paired swap $(a, m)$ maps $U \cup \{Z_m, W_m\}$ to $g(a + 1, m + 1, r)$, and the paired swap $(a + 1, m)$ maps $U \cup \{Z_a, Z_m, W_m\}$ to $g(a + 2, m + 1, r)$.
+\item \eqref{eq:xww}--\eqref{eq:xzz}: Apply submodularity to two distinct files (resp.\ two distinct caches) added to $\{Z_0, \dots, Z_{a-1}, W_0, \dots, W_{f-1}\}$ and use $S_N \times S_K$-symmetry.
+\end{itemize}
+\end{IEEEproof}
+
+\section{Geometric Concavity Telescopes}
+\label{sec:telescopes}
+
+Using only the centered axioms of Lemma~\ref{lem:centered-shannon}, we derive two linear bounds on $\tg(0, 0, 0)$ and $\tg(1, 1, 0)$: the diagonal chain bound $B_1(0)$ and the general width-$d$ geometric concavity telescope $G_d$.
+
+First note two immediate consequences of \eqref{eq:iwxr}: summing \eqref{eq:iwxr} over $r' = s, \dots, r - 1$ yields the horizontal shift $\tg(a, m, r) + \tx(a, m + s) \le \tg(a, m, s) + \tx(a, m + r)$ ($0 \le a \le m \le K$, $s \le r \le N - K$); evaluating at $m = K$ and $r = N - K$ (using $\tg(a, K, N - K) = \tx(a, N) = 0$) gives the terminal lower bound
+\begin{equation}
+  \tx(a, K + s) \;\le\; \tg(a, K, s) \qquad (0 \le a \le K,\;\; 0 \le s \le N - K).
+  \label{eq:terminal}
+\end{equation}
+Similarly, any concave sequence $f(s + i) + f(s + i + 2) \le 2 f(s + i + 1)$ ($0 \le i < d - 1$) satisfies the discrete secant inequality (by induction on $d \ge 1$)
+\begin{equation}
+  f(s) + (d - 1)\, f(s + d) \;\le\; d\, f(s + d - 1).
+  \label{eq:secant}
+\end{equation}
+
+\begin{lemma}[Diagonal Chain Bound $B_1(0)$ and Geometric Telescope $G_d$]
+\label{lem:b1-and-gd}
+Let $(\tx, \tg)$ satisfy Lemma~\ref{lem:centered-shannon} with $3 \le K \le N$.
+\begin{enumerate}
+\item \textbf{Diagonal chain bound $B_1(0)$:}
+  \begin{equation}
+    \tx(K, K) + \sum_{j=0}^{K-1} \bigl(\tx(j, j) - \tx(j + 1, j)\bigr) \;\le\; \tg(0, 0, 0).
+    \label{eq:B1}
+  \end{equation}
+\item \textbf{Width-$d$ geometric telescope $G_d$:} For any integers $d \ge 2$, $d - 1 \le k < K$, and $0 \le r \le N - K$, set $\rho := (d - 1)/d$. For either choice of prefix term $P_j \in \bigl\{\tx(j - 1, j) - \tx(j, j),\; \tx(j, j) - \tx(j + 1, j)\bigr\}$,
+  \begin{align}
+    &\sum_{j=1}^{k-1} P_j
+    + \bigl(\tx(k, k) - \tx(k, k + 1 + r)\bigr) \nonumber \\
+    &\quad + \rho^{K - 1 - k}\tx(K - 1, K + r)
+    + \bigl(1 - \rho^{K - 1 - k}\bigr)\tx(K - d, K + r) \nonumber \\
+    &\quad + \sum_{j=k+1}^{K-1} \Bigl[\bigl(1 - \rho^{j - k}\bigr)\bigl(\tx(j - d, j + r) - \tx(j - d + 1, j + r)\bigr) \nonumber \\
+    &\qquad\qquad\quad + \rho^{j - k}\bigl(\tx(j, j + r) - \tx(j, j + 1 + r)\bigr)\Bigr]
+    \;\le\; \tg(1, 1, 0).
+    \label{eq:Gd}
+  \end{align}
+\end{enumerate}
+\end{lemma}
+
+\begin{IEEEproof}
+\emph{Part (1).} Summing \eqref{eq:izx} at $a = m = j$, $r = 0$ over $j = 0, \dots, K - 1$ gives $\tg(K, K, 0) + \sum_{j=0}^{K-1}(\tx(j, j) - \tx(j + 1, j)) \le \tg(0, 0, 0)$, and \eqref{eq:terminal} gives $\tx(K, K) \le \tg(K, K, 0)$.
+
+\emph{Part (2).} First, for any $1 \le i < k$, \eqref{eq:izx} at $(i, i, 0)$ gives $\tg(i + 1, i + 1, 0) + (\tx(i, i) - \tx(i + 1, i)) \le \tg(i, i, 0)$, while summing \eqref{eq:izx} at $(i - 1, i, 0)$ and \eqref{eq:izzon} at $(i - 1, i, 0)$ eliminates both $\tg(i, i + 1, 0)$ and $\tg(i - 1, i, 0)$, giving $\tg(i + 1, i + 1, 0) + (\tx(i - 1, i) - \tx(i, i)) \le \tg(i, i, 0)$. Telescoping from $i = 1$ to $k - 1$ gives $\tg(k, k, 0) + \sum_{j=1}^{k-1} P_j \le \tg(1, 1, 0)$ in both prefix variants. Next, combining the horizontal shift $\tg(k, k, r) + \tx(k, k) \le \tg(k, k, 0) + \tx(k, k + r)$ with \eqref{eq:iwxd} at $(k, r)$ gives
+\begin{equation}
+  \tg(k, k + 1, r) + \bigl(\tx(k, k) - \tx(k, k + 1 + r)\bigr) \;\le\; \tg(k, k, 0).
+  \label{eq:g-start}
+\end{equation}
+
+Now define $A_j := \tg(j - 1, j, r)$, $B_j := \tg(j - d, j, r)$, $X_j := \tx(j - d, j + r) - \tx(j - d + 1, j + r)$, $Y_j := \tx(j, j + r) - \tx(j, j + 1 + r)$, and the weighted state
+\begin{equation}
+  S_j \;:=\; \bigl(1 - \rho^{j - 1 - k}\bigr) B_j + \rho^{j - 1 - k} A_j
+  \qquad (k + 1 \le j \le K).
+\end{equation}
+For each $k + 1 \le j < K$:
+\begin{itemize}
+\item Applying \eqref{eq:secant} to the concave sequence $a \mapsto \tg(a, j, r)$ (by \eqref{eq:izzoo}) on $[j - d, j]$ yields $(1 - \rho) B_j + \rho\,\tg(j, j, r) \le A_j$.
+\item Inequality \eqref{eq:izx} at $(j - d, j, r)$ gives $B_{j+1} + X_j \le B_j$.
+\item Inequality \eqref{eq:iwxd} at $(j, r)$ gives $A_{j+1} + Y_j \le \tg(j, j, r)$.
+\end{itemize}
+Taking the nonnegative linear combination with weights $\rho^{j - 1 - k}$, $1 - \rho^{j - k}$, and $\rho^{j - k}$ (using $\rho^{j - k} = \rho^{j - 1 - k}\rho$) yields the exact one-step telescope
+\begin{equation}
+  S_{j+1} + \bigl(1 - \rho^{j - k}\bigr) X_j + \rho^{j - k} Y_j \;\le\; S_j.
+\end{equation}
+Summing from $j = k + 1$ to $K - 1$ gives $S_K + \sum_{j=k+1}^{K-1} [(1 - \rho^{j-k})X_j + \rho^{j-k}Y_j] \le S_{k+1} = \tg(k, k + 1, r)$. Bounding $S_K$ below via \eqref{eq:terminal} at $a = K - 1$ and $a = K - d$, and combining with \eqref{eq:g-start} and the prefix sum, proves \eqref{eq:Gd}.
+\end{IEEEproof}
+
+\section{Row Decomposition, Credit Elimination, and Sign Verification}
+\label{sec:credits}
+
+Set $b := K - 2 \ge 2$, $\beta_u := 2^{-(u - 2)}$ for $u \ge 2$ (so $\beta_2 = 1$ and $\beta_{u+1} = \beta_u / 2$), and define the boundary-adjusted coefficient and row form
+\begin{align}
+  \alpha_{b, u} &\;:=\; \begin{cases} 1 - \beta_{u+1}, & u = b, \\ 1 - \beta_{u+2}, & u \neq b, \end{cases} \\
+  \mathrm{row}_b(u) &\;:=\; -\tx(u, u - 1) + (1 + \beta_u)\tx(u, u) - (1 + \beta_{u+1})\tx(u, u + 1) + \alpha_{b, u}\,\tx(u, u + 2).
+\end{align}
+
+\begin{proposition}[Cache-Indexed Row Inequality]
+\label{prop:row-sum}
+Let $b = K - 2 \ge 2$ and $N \ge K$. Any centered profile $(\tx, \tg)$ satisfying Lemma~\ref{lem:centered-shannon} obeys
+\begin{align}
+  &\frac{1}{2}\,\tx(1, 3)
+  + \sum_{u=2}^{b} \mathrm{row}_b(u)
+  + \Bigl[(1 + \beta_{b+1})\tx(b + 1, b + 1) - \tx(b + 1, b)\Bigr] \nonumber \\
+  &\quad + \bigl[\tx(b + 2, b + 2) - \tx(b + 2, b + 1)\bigr]
+  \;\le\; 2\bigl(\tg(0, 0, 0) + \tx(1, 0)\bigr).
+  \label{eq:row-sum}
+\end{align}
+\end{proposition}
+
+\begin{IEEEproof}
+Combine three inequalities from Lemmas~\ref{lem:centered-shannon} and~\ref{lem:b1-and-gd}:
+\begin{enumerate}
+\item $B_1(0)$ from \eqref{eq:B1}, rewritten (using $\tx(0, 0) = 0$) as $\tx(1, 1) - \tx(1, 0) + \sum_{u=2}^{b+2} (\tx(u, u) - \tx(u, u - 1)) \le \tg(0, 0, 0)$;
+\item $G_2$ from \eqref{eq:Gd} at $d = 2$ ($\rho = 1/2$), $k = 2$, $r = 0$, with prefix $P_1 = \tx(0, 1) - \tx(1, 1) = -\tx(1, 1)$ (using $\tx(0, 1) = 0$):
+  \begin{align}
+    &-\tx(1, 1) + \bigl(\tx(2, 2) - \tx(2, 3)\bigr)
+    + \beta_{b+1}\tx(b + 1, b + 2) + (1 - \beta_{b+1})\tx(b, b + 2) \nonumber \\
+    &\quad + \sum_{j=3}^{b+1} \Bigl[(1 - \beta_j)\bigl(\tx(j - 2, j) - \tx(j - 1, j)\bigr)
+      + \beta_j\bigl(\tx(j, j) - \tx(j, j + 1)\bigr)\Bigr] \;\le\; \tg(1, 1, 0);
+  \end{align}
+\item \eqref{eq:izx} at $(0, 0, 0)$: $\tg(1, 1, 0) \le \tg(0, 0, 0) + \tx(1, 0)$.
+\end{enumerate}
+Summing these three inequalities cancels $\tx(1, 1)$ and $\tg(1, 1, 0)$, leaving $2(\tg(0, 0, 0) + \tx(1, 0))$ on the right-hand side. Regrouping the left-hand side by cache index $u$---extracting the single $j = 3$ term $(1 - \beta_3)\tx(1, 3) = \frac{1}{2}\tx(1, 3)$, merging $(1 - \beta_{u+2})\tx(u, u + 2)$ (for $2 \le u < b$) and $(1 - \beta_{b+1})\tx(b, b + 2)$ (for $u = b$), and canceling $\beta_{b+1}\tx(b + 1, b + 2)$ against the $j = b + 1$ term $-\beta_{b+1}\tx(b + 1, b + 2)$---produces the exact left-hand side of \eqref{eq:row-sum}.
+\end{IEEEproof}
+
+Now define the normalized centered coordinates $y(u, f) := \tx(u, f) / (N - f)$ for $f < N$. By \eqref{eq:secant} applied to file concavity \eqref{eq:xww} (anchored at $\tx(u, N) = 0$) and cache concavity \eqref{eq:xzz} (anchored at $\tx(0, f) = 0$), these satisfy two universal monotonicity laws:
+\begin{align}
+  y(u, f) &\;\le\; y(u, f + 1) & (u \le K,\;\; f + 1 < N), \label{eq:y-file} \\
+  \frac{u - 1}{u}\, y(u, f) &\;\le\; y(u - 1, f) & (1 \le u \le K,\;\; f < N). \label{eq:y-cache}
+\end{align}
+
+For integers $N, b \ge 2$, define the closed-form credit sequences:
+\begin{align}
+  U^{\mathrm{raw}}_u &\;:=\; 2N + 1 - u(u + 1) + \bigl(u^2 - 2 - N(u + 2)\bigr) 2^{-u}, \label{eq:Uraw} \\
+  U_u &\;:=\; \begin{cases} U^{\mathrm{raw}}_{b-1} + b(-2 + 3\beta_{b+1}), & u = b, \\ U^{\mathrm{raw}}_u, & 1 \le u < b, \end{cases} \label{eq:Uu} \\
+  E &\;:=\; \beta_{b+1}(N - b - 1) - 1, \qquad
+  \Delta \;:=\; 2N - (b + 2) b - (b + 2)\beta_{b+1}, \label{eq:E-Delta} \\
+  c_u &\;:=\; \frac{U_u - \Delta}{u} \qquad (1 \le u \le b), \nonumber \\
+  D_u &\;:=\; \frac{u - 1}{u}\, c_{u-1} - (1 - \beta_u)(N - u) - \beta_{u+1}(N - u - 1) \qquad (2 \le u \le b). \label{eq:cu-Du}
+\end{align}
+Direct algebra verifies $U^{\mathrm{raw}}_1 = (N - 3)/2$ and the credit-sum increment
+\begin{equation}
+  U_u - U_{u-1} \;=\; u\Bigl(\alpha_{b, u}(N - u - 2) - (1 - \beta_u)(N - u) - \beta_{u+1}(N - u - 1)\Bigr)
+  \qquad (2 \le u \le b),
+\end{equation}
+from which dividing by $u$ immediately gives the step recurrence
+\begin{equation}
+  c_u \;=\; \alpha_{b, u}(N - u - 2) + D_u \qquad (2 \le u \le b);
+  \label{eq:credit-step}
+\end{equation}
+moreover, the terminal conservation identity $U_b + (b + 1) E = \Delta$ holds identically, equivalently
+\begin{equation}
+  \frac{b}{b + 1}\, c_b + E \;=\; 0.
+  \label{eq:credit-end}
+\end{equation}
+
+\begin{proposition}[Closed-Form Credit Elimination]
+\label{prop:credits}
+Let $b = K - 2 \ge 2$ and $N > K$. Suppose the four sign conditions hold:
+\begin{equation}
+  \Delta \ge 0, \qquad
+  E \le 0, \qquad
+  c_u \ge 0 \;\; (1 \le u \le b), \qquad
+  D_u \le 0 \;\; (2 \le u \le b).
+  \label{eq:credit-signs}
+\end{equation}
+Then every centered profile $(\tx, \tg)$ satisfying Lemma~\ref{lem:centered-shannon} obeys
+\begin{equation}
+  0 \;\le\; \tg(0, 0, 0) + \frac{K(K - 2) + K\cdot 2^{-(K - 3)}}{2 N}\,\tx(1, 0).
+  \label{eq:closed-form}
+\end{equation}
+\end{proposition}
+
+\begin{IEEEproof}
+Start at $u = 1$: since $\Delta \ge 0$, file monotonicity \eqref{eq:y-file} gives $\Delta\, y(1, 0) \le \Delta\, y(1, 3)$, and because $c_1 = \frac{N - 3}{2} - \Delta$ and $(N - 3) y(1, 3) = \tx(1, 3)$, we obtain
+\begin{equation}
+  \Delta\, y(1, 0) + c_1\, y(1, 3) \;\le\; \frac{1}{2}\,\tx(1, 3).
+  \label{eq:credit-base}
+\end{equation}
+For each intermediate row $2 \le u \le b$, we claim
+\begin{equation}
+  c_u\, y(u, u + 2) \;\le\; \mathrm{row}_b(u) + c_{u-1}\, y(u - 1, u + 1).
+  \label{eq:row-credit}
+\end{equation}
+Indeed, substitute $\tx(u, f) = (N - f) y(u, f)$ for $f \in \{u, u + 1, u + 2\}$, subtract file concavity $\tx(u, u - 1) + \tx(u, u + 1) \le 2\tx(u, u)$ from $\mathrm{row}_b(u)$, bound $c_{u-1} y(u - 1, u + 1) \ge \frac{u - 1}{u} c_{u-1} y(u, u + 1)$ via \eqref{eq:y-cache} (using $c_{u-1} \ge 0$), and apply file monotonicity \eqref{eq:y-file} twice with the nonnegative weights $(1 - \beta_u)(N - u)$ (on $y(u, u) \le y(u, u + 1)$) and $-D_u \ge 0$ (on $y(u, u + 1) \le y(u, u + 2)$); by \eqref{eq:credit-step}, every remaining coefficient matches $c_u y(u, u + 2)$ identically!
+
+Summing \eqref{eq:row-credit} over $u = 2, \dots, b$ and adding \eqref{eq:credit-base} gives
+\begin{equation}
+  \Delta\, y(1, 0) + c_b\, y(b, b + 2) \;\le\; \frac{1}{2}\,\tx(1, 3) + \sum_{u=2}^{b} \mathrm{row}_b(u).
+\end{equation}
+At the last two rows of \eqref{eq:row-sum}:
+\begin{itemize}
+\item For $u = b + 1$: using $c_b \ge 0$ with \eqref{eq:y-cache} gives $c_b y(b, b + 2) \ge \frac{b}{b + 1} c_b y(b + 1, b + 2) = (-E) y(b + 1, b + 2)$ by \eqref{eq:credit-end}. Applying \eqref{eq:y-file} twice with nonnegative weights $(N - b)$ (on $y(b + 1, b) \le y(b + 1, b + 1)$) and $-E \ge 0$ (on $y(b + 1, b + 1) \le y(b + 1, b + 2)$) yields
+  \begin{equation}
+    0 \;\le\; \Bigl[(1 + \beta_{b+1})\tx(b + 1, b + 1) - \tx(b + 1, b)\Bigr] + c_b\, y(b, b + 2).
+  \end{equation}
+\item For $u = b + 2 = K$: since $\tx(K, K - 1) \le 0$ implies $y(K, K - 1) \le 0$, and $y(K, K - 1) \le y(K, K)$ by \eqref{eq:y-file}, we have $\tx(K, K) - \tx(K, K - 1) = (N - K)(y(K, K) - y(K, K - 1)) - y(K, K - 1) \ge 0$.
+\end{itemize}
+Combining with Proposition~\ref{prop:row-sum} yields $\Delta\, y(1, 0) \le 2(\tg(0, 0, 0) + \tx(1, 0))$. Substituting $y(1, 0) = \tx(1, 0)/N$ and $2 - \Delta/N = \frac{K(K - 2) + K\cdot 2^{-(K - 3)}}{N}$ gives \eqref{eq:closed-form}.
+\end{IEEEproof}
+
+\begin{lemma}[Symbolic Verification of the Credit Sign Conditions]
+\label{lem:signs}
+The four sign conditions \eqref{eq:credit-signs} and $N > K$ hold in every case of the analytic range:
+\begin{enumerate}
+\item For every integer $K \ge 7$ (i.e.\ $b = K - 2 \ge 5$) and every integer $N$ satisfying $(K - 1)^2 \le 2N$ and $N \le \binom{K}{2}$;
+\item At the two sporadic pairs $(N, K) = (5, 4)$ ($b = 2$) and $(N, K) = (13, 6)$ ($b = 4$).
+\end{enumerate}
+\end{lemma}
+
+\begin{IEEEproof}
+\emph{Part (1).} Let $b = K - 2 \ge 5$. Since $2N \ge (b + 1)^2$ and $b \ge 5$, we have $N \ge 3(b + 1) > b + 2 = K$. By induction on $b \ge 5$, $b(b + 1) 2^{-(b - 1)} \le 2$ (at $b = 5$, $30/16 = 15/8 < 2$, and the ratio $(b+2)/(2b) < 1$). Consequently:
+\begin{itemize}
+\item $(b + 2)\beta_{b+1} \le \frac{1}{2} b(b + 1)\beta_{b+1} \le 1$, so $\Delta = 2N - (b + 2)b - (b + 2)\beta_{b+1} \ge (b + 1)^2 - b^2 - 2b - 1 = 0$.
+\item $N - b - 1 \le \frac{1}{2}(b + 2)(b + 1) - (b + 1) = \frac{1}{2} b(b + 1)$, so $E = \beta_{b+1}(N - b - 1) - 1 \le \frac{1}{2} b(b + 1)\beta_{b+1} - 1 \le 0$.
+\item For $c_u \ge 0$ ($1 \le u \le b$): at $u = 1$, $U_1 - \Delta = \frac{N - 3}{2} - \Delta = \frac{1}{2}(2(b + 2)b - 3N - 3 + 2(b + 2)\beta_{b+1}) \ge 0$ since $3N \le \frac{3}{2}(b + 2)(b + 1)$ and $b \ge 5$. At $u = b$, $U_b - \Delta = -(b + 1) E \ge 0$. For $1 \le t \le b - 2$, the increment $U^{\mathrm{raw}}_{t+1} - U^{\mathrm{raw}}_t = (t + 1)\bigl(2^{-(t+1)}(N - t + 3) - 2\bigr)$ has a factor decreasing in $t$, so $t \mapsto U^{\mathrm{raw}}_t$ is unimodal (increases then decreases) on $\{1, \dots, b - 1\}$; since the boundary step $U_b - U^{\mathrm{raw}}_{b-1} = b(-2 + 3\beta_{b+1}) \le 0$, the minimum of $U_u$ over $1 \le u \le b$ occurs at an endpoint $u \in \{1, b\}$, proving $c_u \ge 0$ for all $1 \le u \le b$.
+\item For $D_u \le 0$ ($2 \le u \le b$): note $\frac{u - 1}{u} c_{u-1} = (U^{\mathrm{raw}}_{u-1} - \Delta)/u$. At $u = 2$ and $u = 3$, substituting $U^{\mathrm{raw}}_1 = (N - 3)/2$ and $U^{\mathrm{raw}}_2 = N - 9/2$ gives $D_2 = -\frac{1}{4}N - \frac{1}{2}\Delta + \frac{3}{4} \le 0$ and $D_3 = -\frac{5}{12}N - \frac{1}{3}\Delta + 1 \le 0$ (both immediate since $N \ge 18$ and $\Delta \ge 0$). For $4 \le u \le b$, $(u - 1)^2 - 2 - N(u + 1) \le 0$ implies $U^{\mathrm{raw}}_{u-1} \le 2N$, hence $(U^{\mathrm{raw}}_{u-1} - \Delta)/u \le N/2$. Meanwhile $\beta_u \le 1/4$ and $N - u - 1 \ge 2N/3$ (since $N \ge 3(b + 1)$), so $(1 - \beta_u)(N - u) + \beta_{u+1}(N - u - 1) \ge (1 - \beta_u/2)(2N/3) \ge \frac{7}{8}\cdot\frac{2}{3} N = \frac{7}{12} N > \frac{1}{2} N$, proving $D_u \le 0$.
+\end{itemize}
+
+\emph{Part (2).} Direct rational evaluation verifies every sign condition: at $(N, K) = (5, 4)$ ($b = 2$), $\Delta = 0$, $E = 0$, $(c_1, c_2) = (1, 0)$, and $D_2 = -1/2$; at $(N, K) = (13, 6)$ ($b = 4$), $\Delta = 5/4$, $E = 0$, $(c_1, c_2, c_3, c_4) = (15/4, 29/8, 13/6, 0)$, and $(D_2, D_3, D_4) = (-25/8, -29/6, -49/8)$.
+\end{IEEEproof}
+
+\section{Main Theorem and Quantitative Comparison with YMA (2019)}
+\label{sec:main}
+
+\begin{theorem}[Analytic Coded-Placement Converse and Exact $t = 1$ MAN Optimality]
+\label{thm:main}
+Let $(N, K)$ satisfy either $K \ge 7$ with $\lceil (K - 1)^2 / 2 \rceil \le N \le \binom{K}{2}$, or $(N, K) \in \{(5, 4), (13, 6)\}$.
+\begin{enumerate}
+\item \textbf{Analytic coded-placement converse:} Every achievable pair $(M, R)$ satisfies
+  \begin{equation}
+    R + \frac{K(K - 2) + K\cdot 2^{-(K - 3)}}{2 N}\, M
+    \;\ge\; K - \frac{3}{2} + 2^{-(K - 2)}.
+    \label{eq:thm-converse}
+  \end{equation}
+\item \textbf{Exact $t = 1$ MAN optimality:} Under arbitrary coded cache placement and delivery,
+  \begin{equation}
+    R^*\!\left(N, K, \frac{N}{K}\right) \;=\; \frac{K - 1}{2}.
+    \label{eq:thm-corner}
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{IEEEproof}
+\emph{Part (1).} Write $\lambda := \frac{K(K - 2) + K\cdot 2^{-(K - 3)}}{2N} > 0$ and $\gamma := K - \frac{3}{2} + 2^{-(K - 2)} = \frac{K - 1}{2} + \lambda \frac{N}{K}$. Given any achievable $(M, R)$ and any $\varepsilon > 0$, Definition~\ref{def:caching} supplies a zero-error code whose symmetrized MAN-centered polymatroid satisfies $\tx(1, 0) \le M + \varepsilon - N/K$ and $\tg(0, 0, 0) \le R + \varepsilon - (K - 1)/2$. By Lemma~\ref{lem:signs} and Proposition~\ref{prop:credits}, $0 \le \tg(0, 0, 0) + \lambda\,\tx(1, 0) \le (R + \lambda M - \gamma) + (1 + \lambda)\varepsilon$. Letting $\varepsilon \to 0^+$ proves \eqref{eq:thm-converse}.
+
+\emph{Part (2).} Evaluating \eqref{eq:thm-converse} at $M = N/K$ gives $R \ge \gamma - \lambda(N/K) = (K - 1)/2$ for every achievable $R$, so $R^*(N, K, N/K) \ge (K - 1)/2$. For achievability, the MAN pair-XOR code at file size $F = K$ stores bit $k$ of every file $i \in [N]$ in user $k$'s cache ($C = 2^N$, $\log_2 C = (N/K) F$) and, for any demand vector $d \in [N]^K$ (including repeated demands), broadcasts the $\binom{K}{2}$ pairwise XORs $W_{d(j), i} \oplus W_{d(i), j}$ for $0 \le i < j < K$ ($B = 2^{\binom{K}{2}}$, $\log_2 B = \frac{K - 1}{2} F$). User $k$ already holds $W_{d(k), k}$ and recovers every $W_{d(k), j}$ ($j \neq k$) by XORing its cached bit $W_{d(j), k}$ with the corresponding broadcast bit. Hence $(N/K, (K - 1)/2)$ is achievable, giving $R^*(N, K, N/K) = (K - 1)/2$.
+\end{IEEEproof}
+
+\begin{remark}[Quantitative Comparison With YMA (2019) Theorems~2 and~4]
+\label{rem:yma-gap}
+We compare Theorem~\ref{thm:main} algebraically against the published closed-form converses of Yu, Maddah-Ali, and Avestimehr~\cite[Thms.~2 and~4]{YMA19} (this elementary formula evaluation is checked on paper and is not formalized in Lean~4).
+
+Write $C_s := \binom{s}{2}$. In~\cite[Thm.~2]{YMA19}, each peak-rate line indexed by $s \in \{1, \dots, \min(N, K)\}$ and $\alpha \in [0, 1]$ has intercept $A := s - 1 + \alpha$ and negative slope $\min_{1 \le \ell \le s}\!\left(-\frac{s A - C_s - C_\ell}{N - \ell + 1}\right) = -\max_{1 \le \ell \le s} \frac{s A - C_s - C_\ell}{N - \ell + 1}$. Writing $m_\ell := \frac{s A - C_s - C_\ell}{N - \ell + 1}$, the step difference $m_{\ell+1} - m_\ell$ has the sign of $s A - C_s - C_\ell - \ell(N - \ell + 1)$, whose threshold $C_\ell + \ell(N - \ell + 1)$ increases in $\ell \le s \le N$. Evaluating the envelope at $M = N/K$ for every $K \ge 7$ with $\lceil (K - 1)^2 / 2 \rceil \le N \le \binom{K}{2}$ (and also at $(N, K) = (13, 6)$):
+\begin{itemize}
+\item For $s \le K - 2$, the $\ell = 1$ bound gives at most $A - \frac{s A - C_s}{K} \le s - \frac{s(s + 1)}{2K} \le \frac{K - 1}{2} - \frac{1}{K}$.
+\item For $s = K - 1$, $s A - C_s \le C_K \le 2N - 1$, so the maximizing slope index satisfies $\ell \le 2$; since $N > K$, both $\ell = 1$ and $\ell = 2$ lines are nondecreasing in $\alpha$ at $M = N/K$, maximizing at $\alpha = 1$ ($A = K - 1$, $s A - C_s = C_K$).
+\item For $s = K$, every $\ell$-line is nonincreasing in $\alpha$ at $M = N/K$, maximizing at $\alpha = 0$ ($A = K - 1$, $s A - C_s = C_K$).
+\end{itemize}
+At $(A, sA - C_s) = (K - 1, C_K)$, $\ell = 1$ gives $\frac{K - 1}{2}$ while $\ell = 2$ gives $(K - 1) - \frac{C_K - 1}{N - 1}\cdot\frac{N}{K} = \frac{K - 1}{2} - \frac{C_K - N}{K(N - 1)}$. Because $N \le C_K$, the $\ell = 2$ line attains the minimum (and dominates $s \le K - 2$ since $C_K - N < N - 1$), yielding the exact YMA Theorem~2 envelope value
+\begin{equation}
+  R_{\mathrm{YMA,2}}\!\left(N, K, \frac{N}{K}\right)
+  \;=\; \frac{K - 1}{2} - \frac{\binom{K}{2} - N}{K(N - 1)}.
+  \label{eq:yma-gap}
+\end{equation}
+Thus Theorem~\ref{thm:main} strictly improves~\cite[Thm.~2]{YMA19} by $\frac{\binom{K}{2} - N}{K(N - 1)} > 0$ on all $\lfloor (K - 1)/2 \rfloor$ integer file counts $\lceil (K - 1)^2/2 \rceil \le N < \binom{K}{2}$ per $K \ge 7$ (tying at $N = \binom{K}{2}$), as well as at $(13, 6)$ where $R_{\mathrm{YMA,2}}(13, 6, 13/6) = 89/36 < 5/2$.
+
+For~\cite[Thm.~4]{YMA19}, each $n \in \{\max(1, K - N + 1), \dots, K - 1\}$ with $N = \alpha(K - n) + \beta$ ($\beta \in \{1, \dots, K - n\}$) yields two branches according to the sign of $\beta + \alpha\frac{K - 2n - 1}{2}$: when nonpositive, the bound is the MAN chord $\frac{2K - n + 1}{n + 1} - \frac{K(K + 1)}{n(n + 1)}\frac{M}{N}$; when positive, it is $\frac{2K - n + 1}{n + 1} - \frac{2K(K - n)}{n(n + 1)}\frac{M}{N - \beta}$. Setting $n = 2, \alpha = 2, \beta = 1$ recovers $(N, K) = (5, 4)$ exactly. For every $K \ge 5$ and $N \ge K$, however, every admissible $n$ lies strictly below $(K - 1)/2$ at $M = N/K$:
+\begin{itemize}
+\item At $n = 1$, $\beta \ge 1$ and $K - 3 > 0$ force the second branch, giving $K - (K - 1)\frac{N}{N - \beta} < 1 < \frac{K - 1}{2}$.
+\item At $n = 2$, $\beta \ge 1$ and $K - 5 \ge 0$ force the second branch, giving $\frac{2K - 1}{3} - \frac{K - 2}{3}\frac{N}{N - \beta} < \frac{K + 1}{3} \le \frac{K - 1}{2}$.
+\item At $n \ge 3$, using $N - \beta = \alpha(K - n)$ gives $\frac{2(K - n)}{N - \beta} - \frac{K + 1}{N} = \frac{2\beta + \alpha(K - 2n - 1)}{\alpha N}$, so whenever the second branch triggers it is strictly looser than the first-branch MAN chord, which itself lies below $(K - 1)/2$ by $\frac{(n - 1)(n - 2)(K + 1)}{2 n(n + 1)} > 0$.
+\end{itemize}
+In particular, at $(13, 6)$, YMA Theorem~4 gives at most $20/9 < 5/2$.
+\end{remark}
+
+\section{Conclusion and Open Problems}
+\label{sec:conclusion}
+
+Theorem~\ref{thm:main} proves a parameter-uniform coded-placement converse settling $R^*(N, K, N/K) = (K - 1)/2$ across a new infinite family of $(N, K)$ pairs strictly below $\binom{K}{2}$, isolating cache--cache concavity (\eqref{eq:izzoo}--\eqref{eq:izzon}) as the exact ingredient that bridges the gap left by diagonal-only converses. Two natural open problems remain:
+\begin{enumerate}
+\item \emph{Smaller file counts $K \le N < \lceil (K - 1)^2 / 2 \rceil$ at $t = 1$:} Our analytic credit certificate uses only width-$2$ telescope $G_2$ and requires $(K - 1)^2 \le 2N$. Combining higher-width geometric telescopes $G_d$ ($d \ge 3$) from Lemma~\ref{lem:b1-and-gd}(2) with multi-demand constraints is a promising route toward smaller $N$ (including the smallest open case $(N, K) = (5, 5)$ at $M = 1$).
+\item \emph{Higher memory corners $t \ge 2$:} Extending MAN-centered geometric concavity telescopes to $M = t N / K$ for $2 \le t \le K - 2$ under arbitrary coded placement remains wide open.
+\end{enumerate}
+
+\section*{Acknowledgment}
+This work was carried out by AI agents under human direction. The main results were validated by
+machine-checked Lean~4 proofs and were cross-checked by independent AI referee agents; no separate
+human review was performed.
+The research of G\"okhan Mergen was conducted in his personal capacity and outside the scope of his employment with Alphabet Inc. The views expressed are his own and do not necessarily reflect those of his employer.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}
