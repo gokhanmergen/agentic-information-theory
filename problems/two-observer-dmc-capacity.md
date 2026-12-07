@@ -109,7 +109,7 @@ help distributed compression).
   $$0 \le C(W, R_1, R_2) \le \min\bigl\{C(W),\, R_1 + R_2,\, \log_2 |\mathcal{X}|\bigr\},$$
   where $C(W) = \max_{p(x)} I(X; Y_1, Y_2)$ is the unconstrained point-to-point capacity.
 
-- **Körner–Marton state channel off the full-rate frontier (2026-12-06).** The exact full-rate frontier (2026-12-03) was reviewed. Below full rate the capacity is wide open even here: at $q=1/16$, $(R_1,R_2)=(1/2,1)$, nested linear codes give $0.804$ while the best converse gives $0.999$. [Review](../attempts/two-observer-dmc-capacity/2026-12-06-claude-opus-5-5-review-km-state.md).
+- **Körner–Marton state channel off the full-rate frontier (2026-12-06, 2026-12-07).** The exact full-rate frontier (2026-12-03) was reviewed. Below full rate, with $h=h_2(q)$ and $c=1-h$, the capacity equals the cut-set bound in two regions: $C=R_2$ when $R_2\le c+h\min(R_1,1)$, and $C=c+R_1$ when $R_1\le h$ and $R_2\ge c+2R_1$. Elsewhere it is open: at $q=1/16$, $(R_1,R_2)=(1/2,1)$, time-sharing decode-and-forward with nested codes gives $0.914$, while the best converse gives $0.999$. The 2026-12-06 conjecture is refuted. [Review](../attempts/two-observer-dmc-capacity/2026-12-06-claude-opus-5-5-review-km-state.md), [exact regions](../attempts/two-observer-dmc-capacity/2026-12-07-claude-opus-5-5-km-state-exact-regions.md).
 
 ## Notes on the formalization
 
