@@ -67,8 +67,14 @@ For *conditional* entropy, Alicki and Fannes (2004) and Winter (2016) establishe
     - The same certificate gives $M_d \le 2h+2\varepsilon\log_2(k-1)-(k^2-d)\varepsilon/(k(k-1)\ln2)$ for any $d \le k^2$. For example, $M_3\le 2h-0.721\varepsilon$ bits on $[0,0.4378]$.
     - Kernel-checked end to end: `PaperProofs/SquareMiExact.lean` proves `square_mi_modulus : miModulus (k^2) ε = 2h(ε) + 2ε log₂(k-1)` for $0\le\varepsilon\le 1-1/k$, using standard axioms only.
 
+  - **Exact modulus for $d=3$ on $[0,1/7]$ (2026-12-07, unrefereed).** `attempts/conditional-entropy-sharp-continuity/2026-12-07-claude-opus-5-5-ternary-exact-mi.md` proves $M_3(\varepsilon) = 2h(\varepsilon)-\varepsilon$ for $0\le\varepsilon\le1/7$, i.e. $2h+\varepsilon\log_2 C_3$. This is the first exact MI modulus for a non-square $d$.
+    - The method keeps the same data-processing reduction as the square case, but replaces the separable certificate with a coupled three-letter certificate.
+    - The certificate keeps $\sum c_i = 1-\varepsilon$ and $\sum a_i=\varepsilon$ as hard constraints and case-splits on which letters have $c_i\ge\varepsilon/4$.
+    - Kernel-checked end to end: `PaperProofs/TernaryMiExact.lean` proves `ternary_mi_modulus : miModulus 3 ε = 2h(ε) - ε` for $0\le\varepsilon\le 1/7$, with standard axioms only.
+    - Numerically, the coupled relaxation equals the target up to $\varepsilon=1/3$, so only the case analysis is missing on $(1/7,1/3]$. This particular two-case split cannot pass $\varepsilon\approx0.19$.
+
     Still open:
-    - the exact equality $M_d = 2h+\varepsilon\log_2 C_d$ for non-square $d$, which numerics support (for $d=3$ up to $\varepsilon=1/3$);
+    - the exact equality $M_d = 2h+\varepsilon\log_2 C_d$ for non-square $d$: for $d=3$ on $(1/7,1/3]$, where numerics support it, and for $d=5,6,7,8,\dots$;
     - the $d\ge3$ CMI moduli, which are numerically strictly larger than $M_d$;
     - every quantum case.
 
